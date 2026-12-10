@@ -41,14 +41,14 @@ _Z19func_ov120_0218da30v kind:function(arm,size=0x54) addr:0x0218da30
 _Z19func_ov120_0218da84v kind:function(arm,size=0x54) addr:0x0218da84
 _Z19func_ov120_0218dad8v kind:function(arm,size=0x54) addr:0x0218dad8
 __arraydtor$3795 kind:function(arm,size=0x24) addr:0x0218db2c local
-data_ov120_0218db50 kind:data(any) addr:0x0218db50
-data_ov120_0218db6c kind:data(any) addr:0x0218db6c
-data_ov120_0218db88 kind:data(any) addr:0x0218db88
-data_ov120_0218dba4 kind:data(any) addr:0x0218dba4
-data_ov120_0218dbc0 kind:data(any) addr:0x0218dbc0
-data_ov120_0218dbdc kind:data(any) addr:0x0218dbdc
-data_ov120_0218dbf8 kind:data(any) addr:0x0218dbf8
-data_ov120_0218dc14 kind:data(any) addr:0x0218dc14
+gITestKuiCase0SecondColliderParams kind:data(any) addr:0x0218db50
+gITestKuiCase1FirstColliderParams kind:data(any) addr:0x0218db6c
+gITestKuiCase1SecondColliderParams kind:data(any) addr:0x0218db88
+gITestKuiCase2FirstColliderParams kind:data(any) addr:0x0218dba4
+gITestKuiCase2SecondColliderParams kind:data(any) addr:0x0218dbc0
+gITestKuiCase0FirstColliderParams kind:data(any) addr:0x0218dbdc
+gITestKuiCase3FirstColliderParams kind:data(any) addr:0x0218dbf8
+gITestKuiCase3SecondColliderParams kind:data(any) addr:0x0218dc14
 gShortEaseTable kind:data(any) addr:0x0218dc30
 @3532 kind:data(any) addr:0x0218dc68 local
 gMediumEaseTable kind:data(any) addr:0x0218dca8

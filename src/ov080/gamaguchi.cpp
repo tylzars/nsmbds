@@ -104,7 +104,7 @@ void Gamaguchi::ReactToStomp() {
     mVelocity.z = 0;
     mStompCount = mStompCount + 1;
     if (mStompCount >= 3) {
-        SetCurrentFunc(&data_ov080_0217db38);
+        SetCurrentFunc(&gGamaguchiHideThenEndFuncEntry);
         StartSoundId(SE_EMY_GAMA_LAST, &mPos);
         return;
     }
@@ -150,7 +150,7 @@ void Gamaguchi::ReactToProjectile() {
         mProjectileReactCount = mProjectileReactCount + 1;
         if (mProjectileReactCount >= 5) {
             StartSoundId(SE_EMY_KAME_KERU, &mPos);
-            SetCurrentFunc(&data_ov080_0217db38);
+            SetCurrentFunc(&gGamaguchiHideThenEndFuncEntry);
             StartSoundId(SE_EMY_GAMA_LAST, &mPos);
             return;
         }
@@ -159,7 +159,7 @@ void Gamaguchi::ReactToProjectile() {
         CreateCoinAtOffsetY();
         if (!func_ov080_0217c5f8_inline(mCurrentFuncEntry, &gGamaguchiHopWithSoundFuncEntry) &&
             !func_ov080_0217c5f8_inline(mCurrentFuncEntry, &gPulseScaleYThenHopFuncEntry) &&
-            !func_ov080_0217c5f8_inline(mCurrentFuncEntry, &data_ov080_0217db38)) {
+            !func_ov080_0217c5f8_inline(mCurrentFuncEntry, &gGamaguchiHideThenEndFuncEntry)) {
             mFaceNearestTimer = 0x5a;
             SetCurrentFunc(&gGamaguchiHopWithSoundFuncEntry);
         }
@@ -311,7 +311,7 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
         }
         AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing);
         if (((mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000) != 0x8000 || mHopStep != 0) {
-            if (!func_ov080_0217c5f8_inline(mCurrentFuncEntry, &data_ov080_0217db18)) {
+            if (!func_ov080_0217c5f8_inline(mCurrentFuncEntry, &gGamaguchiAnimationUntilWithinFuncEntry)) {
                 mModel.mFrameIndexCounter.AdvanceFrame();
             }
         }
@@ -480,11 +480,11 @@ s32 Gamaguchi::DrawObject() {
 }
 
 GamaguchiFn gGamaguchiUntilWithinFuncEntry = &Gamaguchi::AdvanceUntilPlayerWithin;
-GamaguchiFn data_ov080_0217db18 = &Gamaguchi::AdvanceAnimationUntilPlayerWithin;
+GamaguchiFn gGamaguchiAnimationUntilWithinFuncEntry = &Gamaguchi::AdvanceAnimationUntilPlayerWithin;
 GamaguchiFn gGamaguchiFallFuncEntry = &Gamaguchi::AdvanceFallUntilFirstTimerEnds;
 GamaguchiFn gGamaguchiHopWithSoundFuncEntry = &Gamaguchi::AdvanceHopWithSoundAndEmitters;
 GamaguchiFn gPulseScaleYThenHopFuncEntry = &Gamaguchi::AdvancePulseScaleYThenHop;
-GamaguchiFn data_ov080_0217db38 = &Gamaguchi::AdvanceHideThenEndWithContent;
+GamaguchiFn gGamaguchiHideThenEndFuncEntry = &Gamaguchi::AdvanceHideThenEndWithContent;
 GamaguchiFn gGamaguchiHandler = &Gamaguchi::AdvanceCreateCoinsThenRequestEnd;
 
 const s32 gGamaguchiHopVelocityXByFacing[2] = {0x1e00, -0x1e00};

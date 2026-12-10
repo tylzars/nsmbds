@@ -85,7 +85,7 @@ void Crasher::ReactToStomp() {
         mCollider.RemoveFromColliderList();
         StartAnimationAndClearAngleY();
     } else {
-        SetCurrentFunc(&data_ov108_0218b028);
+        SetCurrentFunc(&gCrasherStompedFuncEntry);
         mIsFogEnabled = 1;
         mFogTimer = 0x11;
     }
@@ -574,7 +574,7 @@ PendulumChainFn gCrasherFlipFacingFuncEntry = &Crasher::AdvanceFlipFacingState;
 PendulumChainFn data_ov108_0218b040 = &Crasher::func_ov108_0218a278;
 PendulumChainFn gCrasherJumpFuncEntry = &Crasher::AdvanceJumpState;
 PendulumChainFn gCrasherApproachVelocityFuncEntry = &Crasher::AdvanceApproachVelocityState;
-PendulumChainFn data_ov108_0218b028 = &Crasher::AdvanceStompedState;
+PendulumChainFn gCrasherStompedFuncEntry = &Crasher::AdvanceStompedState;
 
 const s32 gCrasherVelocityXByFacing[2] = {0x800, -0x800};
 const s32 gCrasherTargetVelocityXByFacing[2] = {0x1800, -0x1800};

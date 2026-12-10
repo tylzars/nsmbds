@@ -28,8 +28,8 @@ _Z13LoadWBenFilesv kind:function(arm,size=0x34) addr:0x0218ddf0
 _Z10CreateWBenv kind:function(arm,size=0x6c) addr:0x0218de24
 gDrawBitsByIndex kind:data(any) addr:0x0218de90
 gListIndexByKind kind:data(word[2]) addr:0x0218de94
-data_ov117_0218de9c kind:data(any) addr:0x0218de9c
-data_ov117_0218deb8 kind:data(any) addr:0x0218deb8
+gWBenFacing4ColliderParams kind:data(any) addr:0x0218de9c
+gWBenFacing6ColliderParams kind:data(any) addr:0x0218deb8
 gIDokanYajirushiRecord kind:data(any) addr:0x0218dee0 ambiguous
 @3475 kind:data(any) addr:0x0218e000 local
 @3468 kind:data(any) addr:0x0218e008 local

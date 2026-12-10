@@ -9,4 +9,4 @@ OamSourceEntry *data_ov128_02102e2c[4] = {data_ov128_02102e14, data_ov128_02102e
                                           data_ov128_02102e54};
 OamSourceEntry data_ov128_02102e0c[1] = {{0x81f000f8, 0xffff1010}};
 OamSourceEntry data_ov128_02102e14[1] = {{0xd1f080e0, 0xffff001c}};
-OamSourceEntry *data_ov128_02102e08 = data_ov128_02102e0c;
+OamSourceEntry *gFallerOamEntry = data_ov128_02102e0c;

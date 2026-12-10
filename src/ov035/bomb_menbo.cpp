@@ -19,8 +19,8 @@ inline Vector::Vector() {}
 ProcessKindRecord gBombMenboRecord = {{CreateBombMenbo, 0x51, 0x66}, LoadBombMenboFiles};
 const ColliderParams gBombMenboColliderParams = {0, 0x6000, 0xa000, 0x6000, 5,
                                                  0, 0x93,   -2,     0,      ResolveEnemyOrPlayerContact};
-const s32 data_ov035_02143a00[2] = {0x4000, -0x4000};
-const s32 data_ov035_02143a08[2] = {0x6000, -0x6000};
+const s32 gBombMenboInViewStartVelocityXByFacing[2] = {0x4000, -0x4000};
+const s32 gBombMenboOutsideViewStartVelocityXByFacing[2] = {0x6000, -0x6000};
 const TileBoundsRecord gBombMenboBoundsRecord = {0, 0x14000, 0x8000};
 
 Process *CreateBombMenbo(void) {
@@ -149,11 +149,11 @@ BOOL BombMenbo::func_ov035_02142944() {
             mVelocity.x = gSignByDirection[mFacing] << 13;
             mSpeedPerCall = 0x80;
         } else if (isOutsideViewX != 0) {
-            s32 baseVelocityX = data_ov035_02143a08[mFacing];
+            s32 baseVelocityX = gBombMenboOutsideViewStartVelocityXByFacing[mFacing];
             mVelocity.x = baseVelocityX + nearestSlotObject->mVelocity.x;
             mSpeedPerCall = 0x110;
         } else {
-            s32 baseVelocityX = data_ov035_02143a00[mFacing];
+            s32 baseVelocityX = gBombMenboInViewStartVelocityXByFacing[mFacing];
             mVelocity.x = baseVelocityX + nearestSlotObject->mVelocity.x;
             mSpeedPerCall = ((((AdvanceRandomAndSetCaller() & 0x7fff) * 17) >> 15) << 4) + 0x100;
         }
@@ -162,7 +162,7 @@ BOOL BombMenbo::func_ov035_02142944() {
             absVelocityX = -absVelocityX;
         }
         if (absVelocityX > 0x6000) {
-            mVelocity.x = data_ov035_02143a08[mFacing];
+            mVelocity.x = gBombMenboOutsideViewStartVelocityXByFacing[mFacing];
         }
         mTargetVelocity.x = 0;
         mUnk_4b4 = 0;

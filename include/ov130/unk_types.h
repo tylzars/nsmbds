@@ -1058,9 +1058,9 @@ extern s16 gLevelAdjustButtonColumns[];
 
 extern const s32 gEntryCellRecordsByteSize;
 
-extern const Vec3 data_ov130_02137bf4;
+extern const Vec3 gDrawWithScaleAddressDefaultScale;
 
-extern const Vec3 data_ov130_02137c00;
+extern const Vec3 gDrawWithScaleDefaultScale;
 
 extern s32 gPickedRecordIndex;
 
@@ -1247,8 +1247,8 @@ extern WindowEdgeRow gWindowEdgeTables[2][192];
 extern u16 gFadeOutColorDefault;
 extern u16 gFadeInColorDefault;
 extern u8 gPopupMenuButtonCenterRows[];
-extern u16 data_ov130_02139524[];
-extern u16 data_ov130_02139528[];
+extern u16 gConfirmButtonOtherImageIndexTable[];
+extern u16 gConfirmButtonOwnImageIndexTable[];
 extern u16 gLevelButtonImageIndexTable[];
 extern u8 gLevelButtonHalfSizes[][2];
 
@@ -1305,7 +1305,7 @@ extern const Quaternion gIdentityQuaternion;
 
 extern u8 gLevelButtonInitPosX[];
 extern u8 gLevelButtonInitPosY[];
-extern u16 data_ov130_02139530[];
-extern u16 data_ov130_02139538[];
+extern u16 gMenuButtonOtherImageIndexTable[];
+extern u16 gMenuButtonOwnImageIndexTable[];
 
 extern s32 gCursorIndex;

@@ -2191,8 +2191,8 @@ inline TitleMenuFn TitleMenu::GetAdvanceSlotPairSlideOutToSlotList() {
     return &TitleMenu::AdvanceSlotPairSlideOutToSlotList;
 }
 
-void *gSlotWorldSourceEntries[8] = {data_ov009_020db6cc,    data_ov009_020db65c,    data_ov009_020db6ac,
-                                    data_ov009_020db68c,    gSlotWorldSourceEntry4, gSlotWorldSourceEntry5,
+void *gSlotWorldSourceEntries[8] = {gSlotWorldSourceEntry0, gSlotWorldSourceEntry1, gSlotWorldSourceEntry2,
+                                    gSlotWorldSourceEntry3, gSlotWorldSourceEntry4, gSlotWorldSourceEntry5,
                                     gSlotWorldSourceEntry6, gSlotWorldSourceEntry7};
 inline TitleMenuFn TitleMenu::GetAdvanceSlotPairCancelFirstSlideOut() {
     return &TitleMenu::AdvanceSlotPairCancelFirstSlideOut;
@@ -2385,7 +2385,7 @@ void TitleMenu::DrawMenu() {
     if (mStep == 0) {
         return;
     }
-    AddSubOamEntriesAtEntryPos(0, data_ov009_020db304, 0, 0, 0, 0, 0, NULL, 0, 0, -(mSlideCounter << 6) / 12);
+    AddSubOamEntriesAtEntryPos(0, gMenuSlidingSourceEntries, 0, 0, 0, 0, 0, NULL, 0, 0, -(mSlideCounter << 6) / 12);
     slideX = mSlideCounter * 250 / 12;
     i = 0;
     if (i < 4) {
@@ -2419,11 +2419,11 @@ void TitleMenu::DrawSlotList() {
         DrawSlotPanel(i, ComputeSlotPanelImage(i));
     }
     u8 extraButtonImage = ComputeFirstExtraButtonImage();
-    AddSubOamEntriesAtEntryPos(21, data_ov009_020db914, 0, extraButtonImage, 0, 0, 0, NULL, 0, mFirstButtonOffset,
-                               mMenuEntryOffset + mFirstButtonOffset);
+    AddSubOamEntriesAtEntryPos(21, gFirstExtraButtonSourceEntries, 0, extraButtonImage, 0, 0, 0, NULL, 0,
+                               mFirstButtonOffset, mMenuEntryOffset + mFirstButtonOffset);
     extraButtonImage = ComputeSecondExtraButtonImage();
-    AddSubOamEntriesAtEntryPos(22, data_ov009_020db854, 0, extraButtonImage, 0, 0, 0, NULL, 0, mSecondButtonOffset,
-                               mMenuEntryOffset + mSecondButtonOffset);
+    AddSubOamEntriesAtEntryPos(22, gSecondExtraButtonSourceEntries, 0, extraButtonImage, 0, 0, 0, NULL, 0,
+                               mSecondButtonOffset, mMenuEntryOffset + mSecondButtonOffset);
     DrawBackButton();
     DrawHeader(0);
 }
@@ -2466,10 +2466,10 @@ void TitleMenu::DrawSlotPair() {
                 mIndicatorImageIndex++;
             }
         }
-        AddSubOamEntriesAtEntryPos(20, data_ov009_020db64c, 0, mIndicatorImageIndex, 0, 0, 0, NULL, 0, 0, 0);
+        AddSubOamEntriesAtEntryPos(20, gIndicatorSourceEntries, 0, mIndicatorImageIndex, 0, 0, 0, NULL, 0, 0, 0);
     }
     if (mStep == 11 && mSubCanvasSlideTimer == 0) {
-        AddSubOamEntriesAtEntryPos(1, data_ov009_020db644, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
+        AddSubOamEntriesAtEntryPos(1, gSubCanvasSettledSourceEntries, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     }
     if (mBackButtonHidden == 0) {
         DrawBackButton();
@@ -2493,7 +2493,7 @@ void TitleMenu::DrawSingleSlot() {
                                    mSecondButtonOffset, mMenuEntryOffset + mSecondButtonOffset);
     }
     if (mStep == 13 && mSubCanvasSlideTimer == 0) {
-        AddSubOamEntriesAtEntryPos(1, data_ov009_020db644, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
+        AddSubOamEntriesAtEntryPos(1, gSubCanvasSettledSourceEntries, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     }
     if (mBackButtonHidden == 0) {
         DrawBackButton();
@@ -2592,16 +2592,16 @@ void TitleMenu::DrawSlotPanel(s32 panelIndex, u8 panelImage) {
                                mSlotPanels[panelIndex].mOffsetX, mSlotPanels[panelIndex].mOffsetY);
     SlotSummary *slotInfo = &mSlotInfos[panelIndex];
     if ((mSlotInfos[panelIndex].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) == 0) {
-        AddSubOamEntriesAtEntryPos(panelIndex + 8, data_ov009_020db744, 0, panelImage, 0, 0, 0, NULL, 0,
+        AddSubOamEntriesAtEntryPos(panelIndex + 8, gSlotPanelUnwrittenSourceEntries, 0, panelImage, 0, 0, 0, NULL, 0,
                                    mSlotPanels[panelIndex].mOffsetX, mSlotPanels[panelIndex].mOffsetY);
     } else {
-        AddSubOamEntriesAtEntryPos(panelIndex + 11, data_ov009_020db704, 0, panelImage, 0, 0, 0, NULL, 0,
+        AddSubOamEntriesAtEntryPos(panelIndex + 11, gSlotPanelWrittenSourceEntries, 0, panelImage, 0, 0, 0, NULL, 0,
                                    mSlotPanels[panelIndex].mOffsetX, mSlotPanels[panelIndex].mOffsetY);
         AddSubOamEntriesAtEntryPos(panelIndex + 14, gSlotWorldSourceEntries[mSlotInfos[panelIndex].mWorldIndex], 0,
                                    panelImage, 0, 0, 0, NULL, 0, mSlotPanels[panelIndex].mOffsetX,
                                    mSlotPanels[panelIndex].mOffsetY);
     }
-    AddSubOamEntriesAtEntryPos(panelIndex + 2, data_ov009_020db974, 0, panelImage, 0, 0, 0, NULL, 0,
+    AddSubOamEntriesAtEntryPos(panelIndex + 2, gSlotPanelAlwaysSourceEntries, 0, panelImage, 0, 0, 0, NULL, 0,
                                mSlotPanels[panelIndex].mOffsetX, mSlotPanels[panelIndex].mOffsetY);
     s32 statusBits = slotInfo->mStatusBits;
     s32 highestStatusBit = 0;
@@ -2634,7 +2634,7 @@ void TitleMenu::DrawBackButton() {
 }
 
 void TitleMenu::DrawHeader(u8 headerImage) {
-    AddSubOamEntriesWithScale(data_ov009_020db724, 128, 16 - mSlideOffset, 16, headerImage, 0, NULL, 0, NULL, 0);
+    AddSubOamEntriesWithScale(gHeaderSourceEntries, 128, 16 - mSlideOffset, 16, headerImage, 0, NULL, 0, NULL, 0);
 }
 
 u8 TitleMenu::ComputeSlotPanelImage(s32 panelIndex) {
@@ -3903,7 +3903,7 @@ inline TitleLogoPartFn TitleLogoPart::GetThirdStartSlide() {
     return &TitleLogoPart::ThirdStartSlide;
 }
 
-void *gMenuEntryOamSourceEntries[4] = {data_ov009_020db4ac, data_ov009_020db56c, data_ov009_020db34c,
+void *gMenuEntryOamSourceEntries[4] = {gMenuEntryOamSourceEntry0, gMenuEntryOamSourceEntry1, gMenuEntryOamSourceEntry2,
                                        gMenuEntryOamSourceEntry3};
 inline TitleMenuFn TitleMenu::GetResetSlotList() {
     return &TitleMenu::ResetSlotList;

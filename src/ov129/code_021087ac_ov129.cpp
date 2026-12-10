@@ -611,11 +611,11 @@ void Thrower::InitModelsAndSequences(s32 playerIndex) {
     mHeadModel.SetRenderObjectCallback(SetMaterialPaletteWrapper, NULL, 4, 2);
     mBodyModel.mFrameIndexCounter.mSpeedPerCall = 0x800;
     mPlayerIndex = playerIndex;
-    mRunMarkerSequence.SetupFromTable(&data_ov129_0211e8d8, 2, 0, 1, 1);
+    mRunMarkerSequence.SetupFromTable(&gRunMarkerSequenceTable, 2, 0, 1, 1);
     mRunMarkerSequence.mIsShown = 0;
     mRunMarkerSequence.mScreenGap = GetScreenGap();
     mRunMarkerSequence.mPriorityOverride = 2;
-    mAimMarkerSequence.SetupFromTable(&data_ov129_0211e8a8, 2, 0, 1, 1);
+    mAimMarkerSequence.SetupFromTable(&gAimMarkerSequenceTable, 2, 0, 1, 1);
     mAimMarkerSequence.mIsShown = 0;
     mAimMarkerSequence.mScreenGap = GetScreenGap();
     mAimMarkerSequence.mPriorityOverride = 0;

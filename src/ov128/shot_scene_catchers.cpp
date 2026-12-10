@@ -644,9 +644,9 @@ void ShotScene::DrawThrownShots() {
             row = mThrownShots[shotIndex].mPosY >> 12;
             imageIndex = mThrownShots[shotIndex].mImageIndex;
             if (imageIndex != 0) {
-                DrawEntriesOnBoth(data_ov128_02103250[imageIndex - 1], column, row, -1, -1);
+                DrawEntriesOnBoth(gThrownShotOamEntriesByImage[imageIndex - 1], column, row, -1, -1);
             } else {
-                DrawScaledEntryByRow(data_ov128_02103184, column, row, -1, -1, 0x1000, mThrownShots[shotIndex].mAngle);
+                DrawScaledEntryByRow(gThrownShotOamEntry, column, row, -1, -1, 0x1000, mThrownShots[shotIndex].mAngle);
             }
         }
     }
@@ -1671,7 +1671,7 @@ void ShotScene::DrawCatchers() {
     s32 catcherIndex;
     for (catcherIndex = 0; catcherIndex < 3; catcherIndex++) {
         if (mCatchers[catcherIndex].mIsShown != 0) {
-            DrawEntriesOnBoth(data_ov128_0210123c, mCatchers[catcherIndex].mPosX >> 12,
+            DrawEntriesOnBoth(gCatcherOamEntry, mCatchers[catcherIndex].mPosX >> 12,
                               mCatchers[catcherIndex].mPosY >> 12, -1, -1);
         }
     }

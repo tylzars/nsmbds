@@ -2308,7 +2308,7 @@ gShakePresets kind:data(word[60]) addr:0x021275d8
 _ZTV12PathFollower kind:data(word[3]) addr:0x021276c8
 gZoomFactorLimits kind:data(word[2]) addr:0x021276d4
 @3557 kind:data(any) addr:0x021276dc local
-data_ov010_021276e4 kind:data(any) addr:0x021276e4
+gDropInOamSourceEntryByVariant kind:data(any) addr:0x021276e4
 @3539 kind:data(any) addr:0x021276ec local
 @3545 kind:data(any) addr:0x021276f4 local
 @3731 kind:data(any) addr:0x021276fc local
@@ -2322,9 +2322,9 @@ gRoundBannerDrawArgumentsByVariant kind:data(any) addr:0x0212771c
 @3641 kind:data(any) addr:0x0212773c local
 @3629 kind:data(any) addr:0x02127744 local
 data_ov010_0212774c kind:data(any) addr:0x0212774c
-data_ov010_02127754 kind:data(any) addr:0x02127754
+gLinkSlideInOamSourceEntryByVariant kind:data(any) addr:0x02127754
 @3623 kind:data(any) addr:0x0212775c local
-data_ov010_02127764 kind:data(any) addr:0x02127764
+gSlideInOamSourceEntryByVariant kind:data(any) addr:0x02127764
 @3617 kind:data(any) addr:0x0212776c local
 @3551 kind:data(any) addr:0x02127774 local
 @3605 kind:data(any) addr:0x0212777c local

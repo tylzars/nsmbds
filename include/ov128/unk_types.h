@@ -160,7 +160,7 @@ typedef struct FigureShownFrameLimits {
     /* 00 */ s32 mShownFrameLimits[14];
 } FigureShownFrameLimits;
 extern const FigureShownFrameLimits gFigureShownFrameLimits;
-extern OamSourceEntry *data_ov128_02104348[];
+extern OamSourceEntry *gParticleOamEntriesByAge[];
 extern OamSourceEntry *gPieceZoneSceneOamEntryTable[];
 extern OamSourceEntry *gPieceZoneSceneOamEntry;
 extern const s32 gZoneActorX[];
@@ -168,7 +168,7 @@ extern const s32 gZoneActorY[];
 extern const s32 gEntranceActorX[];
 extern const s32 gEntranceActorY[];
 extern const s32 gCycleActorY[];
-extern OamSourceEntry *data_ov128_021042d0[];
+extern OamSourceEntry *gWrongFigureOamEntriesByImage[];
 
 typedef struct WrongFigureFrameOrder {
     /* 00 */ s32 mImageIndices[13];
@@ -814,7 +814,7 @@ extern s32 gPiecesPerKind;
 extern s32 gKindCount;
 extern void *gPieceImages[];
 extern OamSourceEntry *gPieceSceneOamEntry;
-extern OamSourceEntry *data_ov128_02104358;
+extern OamSourceEntry *gRockerOamEntry;
 extern const s32 gRockerX[];
 
 extern s32 gPiecesRemaining;

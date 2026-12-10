@@ -357,7 +357,7 @@ s32 LaneBridgeScene::DrawObject() {
             }
             for (s32 particleIndex = 0; particleIndex < 128; particleIndex++) {
                 if (mParticles[particleIndex].mIsActive != 0) {
-                    DrawEntriesOnBoth(data_ov128_02104348[mParticles[particleIndex].mAgeFrames / 4],
+                    DrawEntriesOnBoth(gParticleOamEntriesByAge[mParticles[particleIndex].mAgeFrames / 4],
                                       mParticles[particleIndex].mPos.mX >> 12, mParticles[particleIndex].mPos.mY >> 12,
                                       -1, 0);
                 }
@@ -411,7 +411,7 @@ void LaneBridgeScene::DrawLanesAndTokens() {
                 }
             }
             c = wrongFigureFrameOrder;
-            DrawEntriesOnBoth(data_ov128_021042d0[c.mImageIndices[mWrongFigureFrameIndex[laneIndex]]],
+            DrawEntriesOnBoth(gWrongFigureOamEntriesByImage[c.mImageIndices[mWrongFigureFrameIndex[laneIndex]]],
                               laneIndex * 64 + 32, 184, -1, 0);
         }
     }

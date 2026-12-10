@@ -152,11 +152,11 @@ void func_0204dad8(s32 value) {
 void SetCurrentSoundArchive(s32 archiveChoice) {
     switch (archiveChoice) {
         case 0:
-            gCurrentSoundArchive = NNS_SndArcSetCurrent(&data_0208fc28);
+            gCurrentSoundArchive = NNS_SndArcSetCurrent(&gFileSndArc);
             data_0208fba8 = 1;
             break;
         case 1:
-            gCurrentSoundArchive = NNS_SndArcSetCurrent(&data_0208fcb8);
+            gCurrentSoundArchive = NNS_SndArcSetCurrent(&gOnMemorySndArc);
             break;
     }
 }

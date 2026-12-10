@@ -50,8 +50,8 @@
 inline EndFadeProcess::~EndFadeProcess() {}
 
 const s32 gEntryCellRecordsByteSize = 360;
-const Vec3 data_ov130_02137c00 = {0x1000, 0x1000, 0x1000};
-const Vec3 data_ov130_02137bf4 = {0x1000, 0x1000, 0x1000};
+const Vec3 gDrawWithScaleDefaultScale = {0x1000, 0x1000, 0x1000};
+const Vec3 gDrawWithScaleAddressDefaultScale = {0x1000, 0x1000, 0x1000};
 static const s32 data_ov130_unused = 1;
 
 void FrameSequence::SetupFromTable(FrameSequenceTable *table, s32 listIndex, u8 cycleCount, u8 isRunning,
@@ -193,7 +193,7 @@ void ModelRenderDefaultScale::DrawWithScale(const Vec3 *scale) {
     if (scale != NULL) {
         NNS_G3dGlbSetBaseScale(scale);
     } else {
-        NNS_G3dGlbSetBaseScale(&data_ov130_02137c00);
+        NNS_G3dGlbSetBaseScale(&gDrawWithScaleDefaultScale);
     }
     FlushGlobalState();
     DrawRenderObject();
@@ -210,7 +210,7 @@ void ModelRenderDefaultScale::DrawWithScaleAddress(const Vec3 *scale) {
     if (scale != NULL) {
         NNS_G3dGlbSetBaseScale(scale);
     } else {
-        NNS_G3dGlbSetBaseScale(&data_ov130_02137bf4);
+        NNS_G3dGlbSetBaseScale(&gDrawWithScaleAddressDefaultScale);
     }
     FlushGlobalState();
     DrawRenderObject();

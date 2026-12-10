@@ -3206,11 +3206,11 @@ gSupplySequenceTable kind:data(any) addr:0x0211e878
 gSupplySequenceFirstImage kind:data(any) addr:0x0211e880
 gSupplySequenceSecondImage kind:data(any) addr:0x0211e888
 gSupplySequenceRows kind:data(any) addr:0x0211e890
-data_ov129_0211e8a8 kind:data(any) addr:0x0211e8a8
+gAimMarkerSequenceTable kind:data(any) addr:0x0211e8a8
 gAimMarkerEntry1 kind:data(any) addr:0x0211e8b0
 gAimMarkerEntry0 kind:data(any) addr:0x0211e8b8
 gAimMarkerRows kind:data(word[6]) addr:0x0211e8c0
-data_ov129_0211e8d8 kind:data(any) addr:0x0211e8d8
+gRunMarkerSequenceTable kind:data(any) addr:0x0211e8d8
 gRunMarkerSequenceFrame2Image kind:data(any) addr:0x0211e8e0
 gRunMarkerSequenceRepeatedImage kind:data(any) addr:0x0211e908
 gRunMarkerSequenceFrame0Image kind:data(any) addr:0x0211e930

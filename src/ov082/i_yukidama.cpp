@@ -195,9 +195,9 @@ s32 IYukidama::TryInitOnCreate() {
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
-    mUnk_48c = data_ov082_0217b858;
-    mUnk_49c = data_ov082_0217b868;
-    mUnk_4ac = data_ov082_0217b878;
+    mUnk_48c = gIYukidamaUndersideBoundsRecord;
+    mUnk_49c = gIYukidamaTopBoundsRecord;
+    mUnk_4ac = gIYukidamaSideBoundsRecord;
     mMainTileContact.SetBoundsFromObject(this, (TileBoundsRecord *) &mUnk_49c, (TileBoundsRecord *) &mUnk_48c,
                                          (TileBoundsRecord *) &mUnk_4ac, NULL);
     mVerticalAcceleration = -0x300;
@@ -215,7 +215,7 @@ BOOL IYukidama::AdvanceNormalState() {
 }
 
 ProcessKindRecord gIYukidamaRecord = {{CreateIYukidama, 0x9c, 0xb5}, LoadIYukidamaNsbmd};
-const FixedTileBoundsRecord data_ov082_0217b868 = {1, -0x4000, 0x3000, 0};
+const FixedTileBoundsRecord gIYukidamaTopBoundsRecord = {1, -0x4000, 0x3000, 0};
 
 s32 IYukidama::DrawObject() {
     Vector drawPos = mPos;
@@ -275,7 +275,7 @@ void IYukidama::StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAc
     mRotation.mAngleY = savedAngleY;
 }
 
-const FixedTileBoundsRecord data_ov082_0217b878 = {1, 0x6000, 0x7000, 0x7000};
-const FixedTileBoundsRecord data_ov082_0217b858 = {1, -0x4000, 0x3000, 0x8000};
+const FixedTileBoundsRecord gIYukidamaSideBoundsRecord = {1, 0x6000, 0x7000, 0x7000};
+const FixedTileBoundsRecord gIYukidamaUndersideBoundsRecord = {1, -0x4000, 0x3000, 0x8000};
 const ColliderParams gIYukidamaColliderParams = {
     0, 0x8000, 0x7000, 0x7000, 4, 10, 0x93, 0, 0, (ColliderContactFn) ResolveIYukidamaContact};

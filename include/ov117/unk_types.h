@@ -87,8 +87,8 @@ public:
 
 extern const u8 gDrawBitsByIndex[4];
 extern const u8 gListIndexByKind[8];
-extern const ColliderParams data_ov117_0218de9c;
-extern const ColliderParams data_ov117_0218deb8;
+extern const ColliderParams gWBenFacing4ColliderParams;
+extern const ColliderParams gWBenFacing6ColliderParams;
 
 void func_ov117_0218dd34(WBen *a, ReactiveObject *reactiveObject);
 void ResolveWBenTopContact(WBen *wben, ReactiveObject *reactiveObject);

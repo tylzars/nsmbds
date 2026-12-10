@@ -19,8 +19,10 @@ static inline BOOL func_ov027_0213bff8_inline(BasabasaFn *funcPtr, BasabasaFn ot
 inline Vector::Vector() {}
 
 ProcessKindRecord gBasabasaRecord = {{CreateBasabasa, 0x5a, 0x7e}, LoadBasabasaFiles};
-const ColliderParams data_ov027_0213cc8c = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0x83, -2, 0, ResolveEnemyOrPlayerContact};
-const ColliderParams data_ov027_0213cca8 = {0, 0xc000, 0xc000, 0xc000, 4, 0, 0x83, -2, 0, ResolveEnemyOrPlayerContact};
+const ColliderParams gBasabasaBit0ClearColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
+                                                         0, 0x83,   -2,     0,      ResolveEnemyOrPlayerContact};
+const ColliderParams gBasabasaBit0SetColliderParams = {0, 0xc000, 0xc000, 0xc000, 4,
+                                                       0, 0x83,   -2,     0,      ResolveEnemyOrPlayerContact};
 const s32 gBasabasaTargetVelocityXByFacing[2] = {0x1000, -0x1000};
 
 Process *CreateBasabasa(void) {
@@ -208,7 +210,7 @@ s32 Basabasa::TryInitOnCreate() {
         mScale.x = 0x2000;
         mScale.y = 0x2000;
         mScale.z = 0x2000;
-        mCollider.SetupCollider(this, &data_ov027_0213cca8, 0);
+        mCollider.SetupCollider(this, &gBasabasaBit0SetColliderParams, 0);
         mCenterOffset.x = 0;
         mCenterOffset.y = 0x10000;
         mCenterOffset.z = 0;
@@ -216,7 +218,7 @@ s32 Basabasa::TryInitOnCreate() {
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
-        mCollider.SetupCollider(this, &data_ov027_0213cc8c, 0);
+        mCollider.SetupCollider(this, &gBasabasaBit0ClearColliderParams, 0);
         mCenterOffset.x = 0;
         mCenterOffset.y = 0x8000;
         mCenterOffset.z = 0;

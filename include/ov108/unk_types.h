@@ -83,7 +83,7 @@ extern const s32 gCrasherTargetVelocityXByFacing[2];
 extern const s32 gCrasherVelocityXByFacing[2];
 extern const ColliderParams gCrasherColliderParams;
 extern PendulumChainFn gCrasherDefaultFuncEntry;
-extern PendulumChainFn data_ov108_0218b028;
+extern PendulumChainFn gCrasherStompedFuncEntry;
 extern PendulumChainFn gCrasherApproachVelocityFuncEntry;
 extern PendulumChainFn gCrasherJumpFuncEntry;
 extern PendulumChainFn data_ov108_0218b040;

@@ -18,8 +18,8 @@ struct LoserPoseOrders {
     /* 00 */ PoseOrder mPoseOrders[2];
 };
 
-extern FrameSequenceTable data_ov129_0211e8d8;
-extern FrameSequenceTable data_ov129_0211e8a8;
+extern FrameSequenceTable gRunMarkerSequenceTable;
+extern FrameSequenceTable gAimMarkerSequenceTable;
 extern const s32 gPlayerTexPlttOffsets[];
 extern const HalfScaleMatrix gHalfScaleMatrix;
 extern const LoserPoseOrders gLoserPoseOrders;

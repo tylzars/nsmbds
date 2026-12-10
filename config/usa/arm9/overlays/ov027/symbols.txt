@@ -16,8 +16,8 @@ _ZN8Basabasa14SetCurrentFuncEMS_FivE kind:function(arm,size=0x9c) addr:0x0213cb3
 _Z17LoadBasabasaFilesv kind:function(arm,size=0x54) addr:0x0213cbd4
 _Z14CreateBasabasav kind:function(arm,size=0x5c) addr:0x0213cc28
 gBasabasaTargetVelocityXByFacing kind:data(any) addr:0x0213cc84
-data_ov027_0213cc8c kind:data(any) addr:0x0213cc8c
-data_ov027_0213cca8 kind:data(any) addr:0x0213cca8
+gBasabasaBit0ClearColliderParams kind:data(any) addr:0x0213cc8c
+gBasabasaBit0SetColliderParams kind:data(any) addr:0x0213cca8
 @3590 kind:data(any) addr:0x0213cce0 local
 @3516 kind:data(any) addr:0x0213cce8 local
 @3551 kind:data(any) addr:0x0213ccf0 local

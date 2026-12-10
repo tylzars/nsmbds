@@ -557,8 +557,8 @@ _Z27WriteRotationMatrixAtOriginP10QuaternionP7MtxFx43 kind:function(arm,size=0x2
 _Z19WriteRotationMatrixP10QuaternionP7MtxFx43 kind:function(arm,size=0x168) addr:0x021379dc
 _ZN10Quaternion9NormalizeEv kind:function(arm,size=0xac) addr:0x02137b44
 gEntryCellRecordsByteSize kind:data(any) addr:0x02137bf0
-data_ov130_02137bf4 kind:data(any) addr:0x02137bf4
-data_ov130_02137c00 kind:data(word[3]) addr:0x02137c00
+gDrawWithScaleAddressDefaultScale kind:data(any) addr:0x02137bf4
+gDrawWithScaleDefaultScale kind:data(word[3]) addr:0x02137c00
 gEntryMenuRepeatFrameCounts kind:data(word[3]) addr:0x02137c0c
 gTitleButtonHalfSizes kind:data(any) addr:0x02137c18
 gTitleButtonImageIndices kind:data(any) addr:0x02137c1c
@@ -688,11 +688,11 @@ gFadeInColorDefault kind:data(byte[2]) addr:0x02139198
 data_ov130_021391cc kind:data(word[212]) addr:0x021391cc
 gPopupMenuButtonCenterRows kind:data(byte[2]) addr:0x0213951c
 gLevelButtonInitPosX kind:data(any) addr:0x02139520
-data_ov130_02139524 kind:data(any) addr:0x02139524
-data_ov130_02139528 kind:data(any) addr:0x02139528
+gConfirmButtonOtherImageIndexTable kind:data(any) addr:0x02139524
+gConfirmButtonOwnImageIndexTable kind:data(any) addr:0x02139528
 gLevelButtonInitPosY kind:data(any) addr:0x0213952c
-data_ov130_02139530 kind:data(any) addr:0x02139530
-data_ov130_02139538 kind:data(any) addr:0x02139538
+gMenuButtonOtherImageIndexTable kind:data(any) addr:0x02139530
+gMenuButtonOwnImageIndexTable kind:data(any) addr:0x02139538
 gLevelButtonHalfSizes kind:data(word[3]) addr:0x02139540
 gLevelButtonImageIndexTable kind:data(any) addr:0x0213954c
 gRoundCount kind:data(any) addr:0x021395cc

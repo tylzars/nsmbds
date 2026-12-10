@@ -3,5 +3,5 @@
 
 s32 gAimMarkerEntry0[2] = {0x41f800f8, -0xcf5d};
 s32 gAimMarkerEntry1[2] = {0x41f800f8, -0xdf5d};
-FrameSequenceTable data_ov129_0211e8a8 = {gAimMarkerRows, 2};
+FrameSequenceTable gAimMarkerSequenceTable = {gAimMarkerRows, 2};
 FrameSequenceRow gAimMarkerRows[2] = {gAimMarkerEntry0, 8, 0, gAimMarkerEntry1, 8, 0};

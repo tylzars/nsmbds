@@ -28,8 +28,8 @@ inline Vector::Vector() {}
 inline ModelObject::~ModelObject() {}
 
 WAwaFn gWAwaDefaultFuncEntry = &WAwa::AdvanceScaleCycleThenShrink;
-WAwaFn data_ov110_0218a958 = &WAwa::AdvanceShrinkState;
-WAwaFn data_ov110_0218a950 = &WAwa::AdvanceHiddenState;
+WAwaFn gWAwaShrinkFuncEntry = &WAwa::AdvanceShrinkState;
+WAwaFn gWAwaHiddenFuncEntry = &WAwa::AdvanceHiddenState;
 WAwaFn gWAwaGrowFuncEntry = &WAwa::AdvanceGrowState;
 
 Process *CreateWAwa(void) {
@@ -229,7 +229,7 @@ BOOL WAwa::AdvanceScaleCycleThenShrink() {
             AdvanceScaleCycle(0);
         }
         if (((Unk0209bf10B *) this)->mFlagHandles != 0 && (mFlagMask & gFlags) != 0) {
-            SetCurrentFunc(&data_ov110_0218a958);
+            SetCurrentFunc(&gWAwaShrinkFuncEntry);
         }
     }
     return TRUE;
@@ -249,7 +249,7 @@ BOOL WAwa::AdvanceShrinkState() {
         mScale.x -= 0x400;
         if (mScale.x <= 0) {
             mScale.x = 0;
-            SetCurrentFunc(&data_ov110_0218a950);
+            SetCurrentFunc(&gWAwaHiddenFuncEntry);
         }
         mScale.y = mScale.x;
         mScale.z = mScale.x;
@@ -327,7 +327,7 @@ s32 WAwa::TryInitOnCreate() {
     mUnk_4ce[0] = -1;
     mUnk_4ce[1] = -1;
     if (gCreationFlagHandles.mUnk_00 != 0 && (gCreationFlagMask.mUnk_00 & gFlags) != 0) {
-        SetCurrentFunc(&data_ov110_0218a950);
+        SetCurrentFunc(&gWAwaHiddenFuncEntry);
         return 1;
     }
     SetCurrentFunc(&gWAwaDefaultFuncEntry);

@@ -13,39 +13,39 @@ extern OamSourceEntry data_ov009_020db214[];
 extern OamSourceEntry data_ov009_020db274[];
 
 // code_020db304
-extern OamSourceEntry data_ov009_020db304[];
-extern OamSourceEntry data_ov009_020db34c[];
+extern OamSourceEntry gMenuSlidingSourceEntries[];
+extern OamSourceEntry gMenuEntryOamSourceEntry2[];
 extern OamSourceEntry gMenuEntryOamSourceEntry3[];
-extern OamSourceEntry data_ov009_020db4ac[];
-extern OamSourceEntry data_ov009_020db56c[];
+extern OamSourceEntry gMenuEntryOamSourceEntry0[];
+extern OamSourceEntry gMenuEntryOamSourceEntry1[];
 
 // code_020db644
-extern OamSourceEntry data_ov009_020db644[];
-extern OamSourceEntry data_ov009_020db64c[];
+extern OamSourceEntry gSubCanvasSettledSourceEntries[];
+extern OamSourceEntry gIndicatorSourceEntries[];
 extern OamSourceEntry gSlotStatusSourceEntry0[];
-extern OamSourceEntry data_ov009_020db65c[];
+extern OamSourceEntry gSlotWorldSourceEntry1[];
 extern OamSourceEntry gSlotWorldSourceEntry4[];
 extern OamSourceEntry gSlotWorldSourceEntry5[];
-extern OamSourceEntry data_ov009_020db68c[];
+extern OamSourceEntry gSlotWorldSourceEntry3[];
 extern OamSourceEntry gSlotStatusSourceEntry1[];
-extern OamSourceEntry data_ov009_020db6ac[];
+extern OamSourceEntry gSlotWorldSourceEntry2[];
 extern OamSourceEntry gSlotWorldSourceEntry7[];
-extern OamSourceEntry data_ov009_020db6cc[];
+extern OamSourceEntry gSlotWorldSourceEntry0[];
 extern OamSourceEntry gSlotWorldSourceEntry6[];
 extern OamSourceEntry gSlotStatusSourceEntry2[];
 
 // code_020db704
-extern OamSourceEntry data_ov009_020db704[];
-extern OamSourceEntry data_ov009_020db724[];
-extern OamSourceEntry data_ov009_020db744[];
+extern OamSourceEntry gSlotPanelWrittenSourceEntries[];
+extern OamSourceEntry gHeaderSourceEntries[];
+extern OamSourceEntry gSlotPanelUnwrittenSourceEntries[];
 extern OamSourceEntry gSlotPanelSourceEntry0[];
 extern OamSourceEntry gSlotPanelSourceEntry1[];
 extern OamSourceEntry gSlotPanelSourceEntry2[];
 extern OamSourceEntry gFirstChoiceButtonEntries[];
-extern OamSourceEntry data_ov009_020db854[];
+extern OamSourceEntry gSecondExtraButtonSourceEntries[];
 extern OamSourceEntry gSecondChoiceButtonEntries[];
-extern OamSourceEntry data_ov009_020db914[];
-extern OamSourceEntry data_ov009_020db974[];
+extern OamSourceEntry gFirstExtraButtonSourceEntries[];
+extern OamSourceEntry gSlotPanelAlwaysSourceEntries[];
 
 // code_020db9e4
 extern OamSourceEntry data_ov009_020db9e4[];

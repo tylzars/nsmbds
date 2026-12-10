@@ -40,9 +40,9 @@ _ZN5Gabon31AdvanceHoldThenProjectileFlightEv kind:function(arm,size=0x108) addr:
 _ZN5Gabon18AdvanceCurrentFuncEv kind:function(arm,size=0x3c) addr:0x0217b704
 _ZN5Gabon14SetCurrentFuncEMS_FivE kind:function(arm,size=0xac) addr:0x0217b740
 _Z11CreateGabonv kind:function(arm,size=0x6c) addr:0x0217b7ec
-data_ov082_0217b858 kind:data(any) addr:0x0217b858
-data_ov082_0217b868 kind:data(any) addr:0x0217b868
-data_ov082_0217b878 kind:data(any) addr:0x0217b878
+gIYukidamaUndersideBoundsRecord kind:data(any) addr:0x0217b858
+gIYukidamaTopBoundsRecord kind:data(any) addr:0x0217b868
+gIYukidamaSideBoundsRecord kind:data(any) addr:0x0217b878
 gIYukidamaColliderParams kind:data(word[7]) addr:0x0217b888
 gGabonYawByFacing kind:data(any) addr:0x0217b8a4
 gGabonCarriedNodeByFacing kind:data(any) addr:0x0217b8a8

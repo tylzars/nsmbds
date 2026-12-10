@@ -216,10 +216,10 @@ inline SettingsScreenFn SettingsScreen::GetSlideInToEntriesFunc() {
     return &SettingsScreen::AdvanceSlideInToEntries;
 }
 
-void *gDecidedRoundCountOamEntries[5] = {data_ov052_0215b884, data_ov052_0215b894, data_ov052_0215b944,
-                                         gDecidedRoundCountOamEntry3, gDecidedRoundCountOamEntry4};
-void *gEntryOamEntries[5] = {data_ov052_0215ba34, data_ov052_0215ba14, data_ov052_0215b9f4, data_ov052_0215b994,
-                             gEntryOamEntry4};
+void *gDecidedRoundCountOamEntries[5] = {gDecidedRoundCountOamEntry0, gDecidedRoundCountOamEntry1,
+                                         gDecidedRoundCountOamEntry2, gDecidedRoundCountOamEntry3,
+                                         gDecidedRoundCountOamEntry4};
+void *gEntryOamEntries[5] = {gEntryOamEntry0, gEntryOamEntry1, gEntryOamEntry2, gEntryOamEntry3, gEntryOamEntry4};
 void *gLivesLevelOamEntries[3] = {gLivesLevelOamEntry0, gLivesLevelOamEntry1, gLivesLevelOamEntry2};
 void *gFirstRowLevelOamEntries[3] = {gFirstRowLevelOamEntry0, gFirstRowLevelOamEntry1, gFirstRowLevelOamEntry2};
 s32 gSecondRowLevelOamIndex[3] = {0x7, 0x8, 0x9};
@@ -963,14 +963,14 @@ void SettingsScreen::DrawRowsAndButtons() {
     } else {
         selectionValue = 2;
     }
-    AddSubOamEntriesAtEntryPos(2, &data_ov052_0215b864, 0, selectionValue, 0, 0, 0, NULL, 0, 0, z);
+    AddSubOamEntriesAtEntryPos(2, &gFirstRowOamEntries, 0, selectionValue, 0, 0, 0, NULL, 0, 0, z);
     AddSubOamEntriesAtEntryPos(3, gFirstRowLevelOamEntries[gFirstRowLevel], 0, selectionValue, 0, 0, 0, NULL, 0, 0, z);
     if (mSelectedRow == 1) {
         selectionValue = 0;
     } else {
         selectionValue = 2;
     }
-    AddSubOamEntriesAtEntryPos(6, &data_ov052_0215b904, 0, selectionValue, 0, 0, 0, NULL, 0, 0, z);
+    AddSubOamEntriesAtEntryPos(6, &gSecondRowOamEntries, 0, selectionValue, 0, 0, 0, NULL, 0, 0, z);
     AddSubOamEntriesAtEntryPos(gSecondRowLevelOamIndex[gSecondRowLevel], gSecondRowLevelOamEntries[gSecondRowLevel], 0,
                                selectionValue, 0, 0, 0, NULL, 0, 0, z);
     if (mSelectedRow == 2) {
@@ -988,7 +988,7 @@ void SettingsScreen::DrawRowsAndButtons() {
     } else {
         selectionValue = 2;
     }
-    AddSubOamEntriesAtEntryPos(0xf, &data_ov052_0215b914, 0, selectionValue, 0, 0, 0, NULL, 0, 0, z);
+    AddSubOamEntriesAtEntryPos(0xf, &gManualSelectionRowOamEntries, 0, selectionValue, 0, 0, 0, NULL, 0, 0, z);
     AddSubOamEntriesAtEntryPos(gManualSelectionOamIndex[gManualSelection], gManualSelectionOamEntries[gManualSelection],
                                0, selectionValue, 0, 0, 0, NULL, 0, 0, z);
     if (IsMultiBootParentActive() == 1) {
@@ -1049,7 +1049,7 @@ void SettingsScreen::DrawRowsAndButtons() {
         } else {
             lastRowValue = 2;
         }
-        AddSubOamEntriesAtEntryPos(1, &data_ov052_0215b9d4, 0, lastRowValue, 0, 0, 0, NULL, 0, x, y);
+        AddSubOamEntriesAtEntryPos(1, &gLastRowOamEntries, 0, lastRowValue, 0, 0, 0, NULL, 0, x, y);
     }
     RequestSubBgScroll(1, -x, -y);
     RequestSubBgScroll(2, mSlideOffset.mX >> 12, -z);
@@ -1092,7 +1092,7 @@ void SettingsScreen::DrawEntriesAndBackButton() {
     mTextPanel.Draw();
     AddSubOamEntriesAtEntryPos(1, gDecidedRoundCountOamEntries[gDecidedRoundCount], 0, 0, 0, 0, 0, NULL, 0, 0,
                                verticalOffset);
-    AddSubOamEntriesAtEntryPos(0, &data_ov052_0215ba84, 0, 0, 0, 0, 0, NULL, 0, 0, verticalOffset);
+    AddSubOamEntriesAtEntryPos(0, &gEntriesFixedOamEntries, 0, 0, 0, 0, 0, NULL, 0, 0, verticalOffset);
     s32 i;
     for (i = 0; i < 5; i++) {
         u8 isHighlighted;
@@ -1110,7 +1110,7 @@ void SettingsScreen::DrawEntriesAndBackButton() {
         } else {
             isBackHighlighted = 0;
         }
-        AddSubOamEntriesAtEntryPos(0xb, &data_ov052_0215b87c, 0, isBackHighlighted, 0, 0, 0, NULL, 0, 0,
+        AddSubOamEntriesAtEntryPos(0xb, &gBackButtonOamEntries, 0, isBackHighlighted, 0, 0, 0, NULL, 0, 0,
                                    -verticalOffset);
     }
     RequestSubBgScroll(1, mDrawOffset.mX >> 12, mDrawOffset.mY >> 12);

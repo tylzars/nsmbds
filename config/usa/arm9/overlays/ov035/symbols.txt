@@ -46,8 +46,8 @@ _ZN7Bakudan19ResolveEnemyContactEP8ColliderP14ReactiveObject kind:function(arm,s
 _ZN7Bakudan30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0xa0) addr:0x021438dc
 _Z16LoadBakudanFilesv kind:function(arm,size=0x40) addr:0x0214397c
 _Z13CreateBakudanv kind:function(arm,size=0x44) addr:0x021439bc
-data_ov035_02143a00 kind:data(any) addr:0x02143a00
-data_ov035_02143a08 kind:data(any) addr:0x02143a08
+gBombMenboInViewStartVelocityXByFacing kind:data(any) addr:0x02143a00
+gBombMenboOutsideViewStartVelocityXByFacing kind:data(any) addr:0x02143a08
 gBombMenboBoundsRecord kind:data(any) addr:0x02143a10
 gBombMenboColliderParams kind:data(word[7]) addr:0x02143a1c
 gBakudanBoundsRecord kind:data(any) addr:0x02143a38

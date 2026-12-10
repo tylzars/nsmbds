@@ -129,7 +129,7 @@ BOOL NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile(s32 funcArgument) {
                 absTravelledXRecheck = -absTravelledXRecheck;
             }
             if (absTravelledXRecheck >= 0x8000) {
-                if (GetFlaggedTileValueAtBounds(&data_ov034_02144f5c) == 0) {
+                if (GetFlaggedTileValueAtBounds(&gNetNokonokoSideBounds) == 0) {
                     mPos.x = mPrevPos.x;
                     SetCurrentFunc(RotateToOtherDepthFromMoveAlongX(), 0);
                     return TRUE;
@@ -160,13 +160,13 @@ BOOL NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile(s32 funcArgument) {
             mFacing = mFacing ^ 1;
             mPos.y = mPrevPos.y;
             mVelocity.y = -mVelocity.y;
-        } else if (GetFlaggedTileValueAtBounds(&data_ov034_02144f74) == 0) {
+        } else if (GetFlaggedTileValueAtBounds(&gNetNokonokoTopBounds) == 0) {
             mPos.y = mPrevPos.y;
             if (mFacing != FACING_RIGHT) {
                 mFacing = mFacing ^ 1;
                 mVelocity.y = -mVelocity.y;
             }
-        } else if (GetFlaggedTileValueAtBounds(&data_ov034_02144f68) == 0) {
+        } else if (GetFlaggedTileValueAtBounds(&gNetNokonokoUndersideBounds) == 0) {
             SetCurrentFunc(FlipFacingFromMoveAlongY(), 0);
             return TRUE;
         }
@@ -282,7 +282,8 @@ s32 NetNokonoko::TryInitOnCreate() {
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
-    mMainTileContact.SetBoundsFromObject(this, &data_ov034_02144f74, &data_ov034_02144f68, &data_ov034_02144f5c, NULL);
+    mMainTileContact.SetBoundsFromObject(this, &gNetNokonokoTopBounds, &gNetNokonokoUndersideBounds,
+                                         &gNetNokonokoSideBounds, NULL);
     mCollider.SetupCollider(this, &gNetNokonokoColliderParams, 0);
     mCollider.AddToColliderList();
     mStompReachIndex = 4;
@@ -458,9 +459,9 @@ const s16 gNetNokonokoFastVelocityByFacing[2] = {0xc00, -0xc00};
 const s16 gAngleYByDepthIndex[2] = {-0x8000, 0};
 const s16 gNetNokonokoVelocityByFacing[2] = {0x800, -0x800};
 const u16 gNetNokonokoPaletteOffsetByIndex[2] = {0, 2};
-const TileBoundsRecord data_ov034_02144f5c = {0, 0x3000, 0x6000};
-const TileBoundsRecord data_ov034_02144f68 = {0, 0, 0xc000};
-const TileBoundsRecord data_ov034_02144f74 = {0, 0, 0};
+const TileBoundsRecord gNetNokonokoSideBounds = {0, 0x3000, 0x6000};
+const TileBoundsRecord gNetNokonokoUndersideBounds = {0, 0, 0xc000};
+const TileBoundsRecord gNetNokonokoTopBounds = {0, 0, 0};
 const ColliderParams gNetNokonokoColliderParams = {0, 0xb000, 0x8000, 0xb000, 4,
                                                    0, 0x93,   0xfffe, 0,      ResolveNetNokonokoContact};
 

@@ -10,4 +10,4 @@ OamSourceEntry gDrifterParticle3Entries[1] = {{0x1fc00fc, 0xffff0083}};
 OamSourceEntry gDrifterParticle4Entries[1] = {{0x1fc00fc, 0xffff0084}};
 OamSourceEntry gStartPosEntries[1] = {{0x81f000f0, 0xffff2000}};
 OamSourceEntry gDrifterParticle0Entries[1] = {{0x1fc00fc, 0xffff0080}};
-OamSourceEntry *data_ov128_02104144 = gStartPosEntries;
+OamSourceEntry *gStartPosOamEntry = gStartPosEntries;

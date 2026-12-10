@@ -19,13 +19,13 @@
 const s16 gShortEaseTable[28] = {0x8,  0xf,  0x17, 0x20, 0x28, 0x31, 0x3a, 0x43, 0x4d, 0x56, 0x60,  0x6b,  0x75,  0x80,
                                  0x8b, 0x96, 0xa2, 0xad, 0xb9, 0xc6, 0xd2, 0xdf, 0xec, 0xf9, 0x100, 0x100, 0x100, 0x0};
 u8 data_ov120_0218e040;
-const ColliderParams data_ov120_0218dbf8 = {-0xe0000, 0x0,  0xd0000, 0x1d000, 4,
-                                            0,        0xd1, 0x0,     0x0,     ResolveEnemyOrPlayerContact};
+const ColliderParams gITestKuiCase3FirstColliderParams = {
+    -0xe0000, 0x0, 0xd0000, 0x1d000, 4, 0, 0xd1, 0x0, 0x0, ResolveEnemyOrPlayerContact};
 s32 gLastUpdateStamp = -1;
-const ColliderParams data_ov120_0218dc14 = {-0x8000, 0x0,  0x8000, 0x8000, 4,
-                                            0,       0xd1, 0x0,    0x0,    ResolveEnemyOrPlayerContact};
-const ColliderParams data_ov120_0218db50 = {0x0, 0x8000, 0x18000, 0x8000, 4,
-                                            0,   0xd1,   0x0,     0x0,    ResolveEnemyOrPlayerContact};
+const ColliderParams gITestKuiCase3SecondColliderParams = {-0x8000, 0x0,  0x8000, 0x8000, 4,
+                                                           0,       0xd1, 0x0,    0x0,    ResolveEnemyOrPlayerContact};
+const ColliderParams gITestKuiCase0SecondColliderParams = {0x0, 0x8000, 0x18000, 0x8000, 4,
+                                                           0,   0xd1,   0x0,     0x0,    ResolveEnemyOrPlayerContact};
 const s16 gLongEaseTable[112] = {
     0x1,  0x2,  0x3,  0x4,  0x5,  0x6,  0x7,  0x8,  0x9,  0xa,  0xb,  0xc,  0xd,  0xe,  0xf,  0x10, 0x10, 0x10, 0x10,
     0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x11, 0x11, 0x12, 0x13, 0x15, 0x16, 0x18, 0x1a, 0x1c, 0x1e, 0x21, 0x24,
@@ -33,22 +33,22 @@ const s16 gLongEaseTable[112] = {
     0x60, 0x63, 0x66, 0x69, 0x6c, 0x6f, 0x72, 0x75, 0x78, 0x7b, 0x7e, 0x81, 0x84, 0x87, 0x8a, 0x8d, 0x90, 0x93, 0x96,
     0x99, 0x9c, 0x9f, 0xa2, 0xa5, 0xa8, 0xab, 0xae, 0xb1, 0xb4, 0xb7, 0xba, 0xbd, 0xc0, 0xc3, 0xc6, 0xc9, 0xcc, 0xcf,
     0xd2, 0xd5, 0xd8, 0xdb, 0xde, 0xe1, 0xe4, 0xe7, 0xea, 0xed, 0xf0, 0xf3, 0xf6, 0xf9, 0xfc, 0xff, 0x100};
-const ColliderParams data_ov120_0218db6c = {0x0, -0xe0000, 0x1d000, 0xd0000, 4,
-                                            0,   0xd1,     0x0,     0x0,     ResolveEnemyOrPlayerContact};
-const ColliderParams data_ov120_0218db88 = {0x0, -0x8000, 0x18000, 0x8000, 4,
-                                            0,   0xd1,    0x0,     0x0,    ResolveEnemyOrPlayerContact};
-const ColliderParams data_ov120_0218dba4 = {0xe0000, 0x0,  0xd0000, 0x1d000, 4,
-                                            0,       0xd1, 0x0,     0x0,     ResolveEnemyOrPlayerContact};
-const ColliderParams data_ov120_0218dbc0 = {0x8000, 0x0,  0x8000, 0x8000, 4,
-                                            0,      0xd1, 0x0,    0x0,    ResolveEnemyOrPlayerContact};
+const ColliderParams gITestKuiCase1FirstColliderParams = {0x0, -0xe0000, 0x1d000, 0xd0000, 4,
+                                                          0,   0xd1,     0x0,     0x0,     ResolveEnemyOrPlayerContact};
+const ColliderParams gITestKuiCase1SecondColliderParams = {0x0, -0x8000, 0x18000, 0x8000, 4,
+                                                           0,   0xd1,    0x0,     0x0,    ResolveEnemyOrPlayerContact};
+const ColliderParams gITestKuiCase2FirstColliderParams = {0xe0000, 0x0,  0xd0000, 0x1d000, 4,
+                                                          0,       0xd1, 0x0,     0x0,     ResolveEnemyOrPlayerContact};
+const ColliderParams gITestKuiCase2SecondColliderParams = {0x8000, 0x0,  0x8000, 0x8000, 4,
+                                                           0,      0xd1, 0x0,    0x0,    ResolveEnemyOrPlayerContact};
 const s16 gMediumEaseTable[48] = {0x1,  0x2,  0x3,  0x4,  0x5,  0x6,  0x7,  0x8,  0x9,  0xa,  0xb,   0xc,
                                   0xd,  0xe,  0xf,  0x10, 0x10, 0x11, 0x13, 0x15, 0x19, 0x1d, 0x22,  0x29,
                                   0x30, 0x37, 0x40, 0x4a, 0x54, 0x5e, 0x68, 0x72, 0x7c, 0x86, 0x90,  0x9a,
                                   0xa4, 0xae, 0xb8, 0xc2, 0xcc, 0xd6, 0xe0, 0xea, 0xf4, 0xfe, 0x100, 0x100};
 ProcessKindRecord data_ov120_0218de74 = {{func_ov120_0218d8e0, 0xde, 0x10e}, LoadITestKuiNsbmd};
 ProcessKindRecord data_ov120_0218de8c = {{func_ov120_0218d934, 0xdd, 0x10d}, LoadITestKuiNsbmd};
-const ColliderParams data_ov120_0218dbdc = {0x0, 0xe0000, 0x1d000, 0xd0000, 4,
-                                            0,   0xd1,    0x0,     0x0,     ResolveEnemyOrPlayerContact};
+const ColliderParams gITestKuiCase0FirstColliderParams = {0x0, 0xe0000, 0x1d000, 0xd0000, 4,
+                                                          0,   0xd1,    0x0,     0x0,     ResolveEnemyOrPlayerContact};
 ProcessKindRecord data_ov120_0218de98 = {{func_ov120_0218d988, 0xdc, 0x10c}, LoadITestKuiNsbmd};
 ProcessKindRecord data_ov120_0218deb0 = {{func_ov120_0218da30, 0xda, 0x10a}, LoadITestKuiNsbmd};
 ProcessKindRecord data_ov120_0218debc = {{func_ov120_0218d9dc, 0xdb, 0x10b}, LoadITestKuiNsbmd};
@@ -446,8 +446,8 @@ void ITestKui::InitCurves() {
 void ITestKui::InitColliders() {
     switch (mUnk_3f3) {
         case 0:
-            mUnk_488.SetupCollider(this, &data_ov120_0218dbdc, 0);
-            mUnk_538.SetupCollider(this, &data_ov120_0218db50, 0);
+            mUnk_488.SetupCollider(this, &gITestKuiCase0FirstColliderParams, 0);
+            mUnk_538.SetupCollider(this, &gITestKuiCase0SecondColliderParams, 0);
             mUnk_538.mShapeKind = 3;
             mUnk_538.mFirstEdgeStartOffset = -0x10000;
             mUnk_538.mSecondEdgeStartOffset = 0x10000;
@@ -455,8 +455,8 @@ void ITestKui::InitColliders() {
             mUnk_538.mSecondEdgeEndOffset = 0x1000;
             break;
         case 1:
-            mUnk_488.SetupCollider(this, &data_ov120_0218db6c, 0);
-            mUnk_538.SetupCollider(this, &data_ov120_0218db88, 0);
+            mUnk_488.SetupCollider(this, &gITestKuiCase1FirstColliderParams, 0);
+            mUnk_538.SetupCollider(this, &gITestKuiCase1SecondColliderParams, 0);
             mUnk_538.mShapeKind = 3;
             mUnk_538.mFirstEdgeStartOffset = -0x1000;
             mUnk_538.mSecondEdgeStartOffset = 0x1000;
@@ -464,8 +464,8 @@ void ITestKui::InitColliders() {
             mUnk_538.mSecondEdgeEndOffset = 0x10000;
             break;
         case 2:
-            mUnk_488.SetupCollider(this, &data_ov120_0218dba4, 0);
-            mUnk_538.SetupCollider(this, &data_ov120_0218dbc0, 0);
+            mUnk_488.SetupCollider(this, &gITestKuiCase2FirstColliderParams, 0);
+            mUnk_538.SetupCollider(this, &gITestKuiCase2SecondColliderParams, 0);
             mUnk_538.mShapeKind = 2;
             mUnk_538.mFirstEdgeStartOffset = 0x1000;
             mUnk_538.mSecondEdgeStartOffset = -0x1000;
@@ -473,8 +473,8 @@ void ITestKui::InitColliders() {
             mUnk_538.mSecondEdgeEndOffset = -0x10000;
             break;
         case 3:
-            mUnk_488.SetupCollider(this, &data_ov120_0218dbf8, 0);
-            mUnk_538.SetupCollider(this, &data_ov120_0218dc14, 0);
+            mUnk_488.SetupCollider(this, &gITestKuiCase3FirstColliderParams, 0);
+            mUnk_538.SetupCollider(this, &gITestKuiCase3SecondColliderParams, 0);
             mUnk_538.mShapeKind = 2;
             mUnk_538.mFirstEdgeStartOffset = 0x10000;
             mUnk_538.mSecondEdgeStartOffset = -0x10000;

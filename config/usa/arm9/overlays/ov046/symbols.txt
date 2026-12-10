@@ -38,8 +38,8 @@ gBakubakuVelocityYIncrements kind:data(any) addr:0x021483fc
 gBakubakuVelocityYLimits kind:data(any) addr:0x02148404
 gBakubakuVelocityXByFacing kind:data(any) addr:0x0214840c
 gBakubakuTargetVelocityXByPatrol kind:data(any) addr:0x02148414
-data_ov046_0214841c kind:data(any) addr:0x0214841c
-data_ov046_02148438 kind:data(any) addr:0x02148438
+gBakubakuSecondColliderParams kind:data(any) addr:0x0214841c
+gBakubakuMainColliderParams kind:data(any) addr:0x02148438
 __sinit_bakubaku.cpp kind:function(arm,size=0xb0) addr:0x02148454 local
 .p__sinit_bakubaku.cpp kind:data(word) addr:0x02148504 local
 @3413 kind:data(any) addr:0x02148520 local

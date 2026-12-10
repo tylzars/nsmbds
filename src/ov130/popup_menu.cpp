@@ -35,12 +35,12 @@
 inline Vector::Vector() {}
 
 u8 gPopupMenuButtonCenterRows[2] = {0x78, 0xa4};
-u16 data_ov130_02139528[2] = {0xcb, 0xcd};
+u16 gConfirmButtonOwnImageIndexTable[2] = {0xcb, 0xcd};
 u8 gLevelButtonInitPosY[4] = {0x60, 0x60, 0x60, 0xac};
-u16 data_ov130_02139524[2] = {0xcf, 0xd1};
+u16 gConfirmButtonOtherImageIndexTable[2] = {0xcf, 0xd1};
 u8 gLevelButtonInitPosX[4] = {0x80, 0x20, 0xe0, 0x80};
-u16 data_ov130_02139538[4] = {0x6c, 0x6e, 0x70, 0xd7};
-u16 data_ov130_02139530[4] = {0xb9, 0xbb, 0xbd, 0xd7};
+u16 gMenuButtonOwnImageIndexTable[4] = {0x6c, 0x6e, 0x70, 0xd7};
+u16 gMenuButtonOtherImageIndexTable[4] = {0xb9, 0xbb, 0xbd, 0xd7};
 u8 gLevelButtonHalfSizes[6][2] = {{0x50, 0x10}, {0x50, 0x10}, {0x50, 0x10}, {0x08, 0x0c}, {0x08, 0x0c}, {0x20, 0x10}};
 u16 gLevelButtonImageIndexTable[6] = {0x76, 0x72, 0x74, 0x48, 0x4a, 0x78};
 
@@ -410,9 +410,9 @@ MenuButton::~MenuButton() {}
 
 void MenuButton::InitMenuButton(s32 buttonIndex, s32 imageKind, s32 nextState, s32 slotIndex) {
     if (slotIndex == gOwnParticipantIndex) {
-        mImageIndex = data_ov130_02139538[imageKind];
+        mImageIndex = gMenuButtonOwnImageIndexTable[imageKind];
     } else {
-        mImageIndex = data_ov130_02139530[imageKind];
+        mImageIndex = gMenuButtonOtherImageIndexTable[imageKind];
     }
     mNextState = nextState;
     InitMovingWidget(1, 384, (s16) (48 * (buttonIndex + 1)), 72, 16);
@@ -482,9 +482,9 @@ ConfirmButton::~ConfirmButton() {}
 
 void ConfirmButton::InitConfirmButton(s32 buttonIndex, s32 slotIndex) {
     if (slotIndex == gOwnParticipantIndex) {
-        mImageIndex = data_ov130_02139528[buttonIndex];
+        mImageIndex = gConfirmButtonOwnImageIndexTable[buttonIndex];
     } else {
-        mImageIndex = data_ov130_02139524[buttonIndex];
+        mImageIndex = gConfirmButtonOtherImageIndexTable[buttonIndex];
     }
     InitMovingWidget(1, 384, gPopupMenuButtonCenterRows[buttonIndex], 40, 16);
 }

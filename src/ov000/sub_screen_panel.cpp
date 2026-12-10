@@ -1143,7 +1143,7 @@ void SubScreenPanel::DrawBoxAndContent(s32 slot) {
                 if (!func_020bd6b4_inline1()) {
                     AddSubOamEntriesAtEntryPos(16, gBoxHintEntries, 0, 0, 0, 0, 0, NULL, 0, screenX, screenY);
                 } else {
-                    AddSubOamEntriesAtEntryPos(10, data_ov052_0215c2fc, 0, 0, 0, 0, 0, NULL, 0, screenX, screenY);
+                    AddSubOamEntriesAtEntryPos(10, gBoxHintAlternateEntries, 0, 0, 0, 0, 0, NULL, 0, screenX, screenY);
                 }
             }
         }
@@ -1201,7 +1201,7 @@ void SubScreenPanel::DrawProgressBar(s32 originX, s32 originY) {
         }
     }
     for (j = 0; j < (s32) gProgressMarkerCount; j++) {
-        AddSubOamEntriesAtEntryPos(2, data_ov052_0215c2ac, 0, 0, 0, 0, 0, NULL, 0,
+        AddSubOamEntriesAtEntryPos(2, gProgressMarkerSourceEntries, 0, 0, 0, 0, 0, NULL, 0,
                                    originX + gProgressMarkerValues[j] * 209 / 4096, originY);
     }
     DrawProgressMarker(originX, originY);
@@ -1236,12 +1236,12 @@ void SubScreenPanel::DrawProgressMarker(s32 originX, s32 originY) {
     if (gProgressMarkerPresent == 0) {
         return;
     }
-    AddSubOamEntriesAtEntryPos(2, data_ov052_0215c2ac, 0, 0, 0, (s32) &mMarkerPulse, 0, NULL, 0,
+    AddSubOamEntriesAtEntryPos(2, gProgressMarkerSourceEntries, 0, 0, 0, (s32) &mMarkerPulse, 0, NULL, 0,
                                originX + gProgressMarkerValue * 209 / 4096, originY);
 }
 
 void SubScreenPanel::DrawButton(s32 slot) {
-    AddSubOamEntriesAtEntryPos(11, data_ov052_0215c36c, 0, mUnk_b2[slot], 0, 0, 0, NULL, 0,
+    AddSubOamEntriesAtEntryPos(11, gSubScreenPanelButtonEntries, 0, mUnk_b2[slot], 0, 0, 0, NULL, 0,
                                mButtonOffset[slot].mUnk_00 >> 12, mButtonOffset[slot].mUnk_04 >> 12);
 }
 

@@ -102,7 +102,7 @@ void func_0204f20c(u8 *a) {
     data_0208fbfc = 0;
     data_0208fbdc = 0x7f;
     NNS_SndInit();
-    NNS_SndArcInitOnMemory(&data_0208fcb8, a);
+    NNS_SndArcInitOnMemory(&gOnMemorySndArc, a);
     NNS_SndArcPlayerSetup(0);
     p = data_0208fd48;
     for (i = 0; i < 16; i++, p++) {
@@ -157,10 +157,10 @@ void func_0204ef5c(void) {
     gSeqStartDelayCount = -1;
     data_0208fbc4 = 0;
     data_0208fbc0 = 0;
-    func_0205f0c0(&data_0208fc28, data_02085304, gSndHeap, 1);
+    func_0205f0c0(&gFileSndArc, data_02085304, gSndHeap, 1);
     NNS_SndArcPlayerSetup(gSndHeap);
     if (data_0208fba8 != 0) {
-        gCurrentSoundArchive = NNS_SndArcSetCurrent(&data_0208fcb8);
+        gCurrentSoundArchive = NNS_SndArcSetCurrent(&gOnMemorySndArc);
     }
     if (gSndHeap != 0) {
         NNS_SndArcLoadGroup(4, gSndHeap);

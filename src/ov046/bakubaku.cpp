@@ -581,14 +581,14 @@ BOOL Bakubaku::TryInitOnCreate() {
     mColliderOffsetY = 0;
     mColliderHalfWidth = 0x10000;
     mColliderHalfHeight = 0x10000;
-    mCollider.SetupCollider(this, &data_ov046_02148438, 0);
+    mCollider.SetupCollider(this, &gBakubakuMainColliderParams, 0);
     mCollider.mParams.mOffsetX = mColliderOffsetX;
     mCollider.mParams.mOffsetY = mColliderOffsetY;
     mCollider.mParams.mHalfWidth = mColliderHalfWidth;
     mCollider.mParams.mHalfHeight = mColliderHalfHeight;
     mCollider.mShapeKind = 1;
     mCollider.AddToColliderList();
-    mSecondCollider.SetupCollider(this, &data_ov046_0214841c, 0);
+    mSecondCollider.SetupCollider(this, &gBakubakuSecondColliderParams, 0);
     mSecondCollider.AddToColliderList();
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotationOffset.mX = 0;
@@ -669,7 +669,7 @@ BOOL Bakubaku::IsOutsideView() {
 
 const s32 gBakubakuVelocityYLimits[2] = {-0x400, 0x400};
 const s32 gBakubakuVelocityYIncrements[2] = {-0x100, 0x100};
-const ColliderParams data_ov046_0214841c = {0, 0, 0xc000, 0xc000, 4, 0, 0x93, -2, 0, NULL};
+const ColliderParams gBakubakuSecondColliderParams = {0, 0, 0xc000, 0xc000, 4, 0, 0x93, -2, 0, NULL};
 BakubakuFn gBakubakuEatenFuncEntry = &Bakubaku::AdvanceEatenUntilTimerEnds;
-const ColliderParams data_ov046_02148438 = {0, 0x6000, 0xc000, 0xc000, 4,
-                                            0, 0x83,   0x406,  0,      ResolveEnemyOrPlayerContact};
+const ColliderParams gBakubakuMainColliderParams = {0, 0x6000, 0xc000, 0xc000, 4,
+                                                    0, 0x83,   0x406,  0,      ResolveEnemyOrPlayerContact};

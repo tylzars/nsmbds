@@ -99,8 +99,8 @@ Process *CreateBakudan(void);
 BOOL LoadBombMenboFiles(void);
 Process *CreateBombMenbo(void);
 
-extern const s32 data_ov035_02143a00[];
-extern const s32 data_ov035_02143a08[];
+extern const s32 gBombMenboInViewStartVelocityXByFacing[];
+extern const s32 gBombMenboOutsideViewStartVelocityXByFacing[];
 extern const TileBoundsRecord gBombMenboBoundsRecord;
 extern const ColliderParams gBombMenboColliderParams;
 extern const TileBoundsRecord gBakudanBoundsRecord;

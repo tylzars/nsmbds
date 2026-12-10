@@ -28,8 +28,8 @@ Process *CreateRoundBanner(void) {
 u8 gRoundBannerDrawArgumentsByVariant0[12] = {14, 14, 14, 14, 15, 15, 15, 15, 1, 1, 0, 0};
 
 u8 *gRoundBannerDrawArgumentsByVariant[2] = {gRoundBannerDrawArgumentsByVariant0, gRoundBannerDrawArgumentsByVariant1};
-OamSourceEntry *data_ov010_021276e4[2] = {data_ov052_0215c84c, data_ov052_0215c84c};
-OamSourceEntry *data_ov010_02127764[2] = {data_ov054_0216f6c8, data_ov054_0216f6c8};
+OamSourceEntry *gDropInOamSourceEntryByVariant[2] = {data_ov052_0215c84c, data_ov052_0215c84c};
+OamSourceEntry *gSlideInOamSourceEntryByVariant[2] = {data_ov054_0216f6c8, data_ov054_0216f6c8};
 inline RoundBannerFn RoundBanner::InitStartOnCreate() {
     return &RoundBanner::InitStart;
 }
@@ -176,7 +176,7 @@ s32 RoundBanner::AdvanceOnExecute() {
     return 1;
 }
 
-OamSourceEntry *data_ov010_02127754[2] = {gLinkRoundBannerEntries, gLinkRoundBannerEntries};
+OamSourceEntry *gLinkSlideInOamSourceEntryByVariant[2] = {gLinkRoundBannerEntries, gLinkRoundBannerEntries};
 
 s32 gOvershootScales[11] = {2048, 2432, 2816, 3200, 3584, 3968, 4352, 4736, 4352, 4096, 0};
 
@@ -276,10 +276,10 @@ void RoundBanner::InitSlideIn() {
     mStep = 0;
     mScaleTableIndex = 0;
     if (func_ov010_020fc214_inline() != 0) {
-        mOamSourceEntry = data_ov010_02127754[mVariant];
+        mOamSourceEntry = gLinkSlideInOamSourceEntryByVariant[mVariant];
         UploadSlotFileToMainObjVram(data_ov010_0212774c[mVariant], 0);
     } else {
-        mOamSourceEntry = data_ov010_02127764[mVariant];
+        mOamSourceEntry = gSlideInOamSourceEntryByVariant[mVariant];
         UploadSlotFileToMainObjVram(data_ov010_0212770c[mVariant], 0);
     }
 }
@@ -355,7 +355,7 @@ void RoundBanner::InitDropIn() {
     mStep = 0;
     mScaleTableIndex = 0;
     mTimer = 20;
-    mOamSourceEntry = data_ov010_021276e4[mVariant];
+    mOamSourceEntry = gDropInOamSourceEntryByVariant[mVariant];
     UploadSlotFileToMainObjVram(data_ov010_02127704[mVariant], 0);
 }
 

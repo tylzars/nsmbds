@@ -556,8 +556,8 @@ data_0208fbfc kind:bss addr:0x0208fbfc
 data_0208fc00 kind:bss(size=0x8) addr:0x0208fc00
 data_0208fc08 kind:bss addr:0x0208fc08
 data_0208fc18 kind:bss addr:0x0208fc18
-data_0208fc28 kind:bss addr:0x0208fc28
-data_0208fcb8 kind:bss addr:0x0208fcb8
+gFileSndArc kind:bss addr:0x0208fc28
+gOnMemorySndArc kind:bss addr:0x0208fcb8
 data_0208fd48 kind:bss(size=0x140) addr:0x0208fd48
 gParticleRandomState kind:bss addr:0x0208fe88
 sRootListInitialized kind:bss addr:0x0208fe8c

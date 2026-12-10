@@ -775,8 +775,8 @@ s32 BallScene::DrawObject() {
         mPieceCycleFrames = 0;
     }
     s32 progressY = ((mPos.mY >> 12) - mFinishY) * 124 / (mStartY - mFinishY);
-    DrawEntriesOnBoth(data_ov128_02104230[0], 240, progressY + 34, -1, 0);
-    DrawEntriesOnBoth(data_ov128_02104230[1], 240, 96, -1, 0);
+    DrawEntriesOnBoth(gBallProgressAndFixedOamEntries[0], 240, progressY + 34, -1, 0);
+    DrawEntriesOnBoth(gBallProgressAndFixedOamEntries[1], 240, 96, -1, 0);
     Vector lightVector(0, 0, -4088);
     RotateYZ(lightVector, -8192);
     NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);
@@ -799,10 +799,10 @@ s32 BallScene::DrawObject() {
                         if (mPieceTouched[i] == 1) {
                             pieceFrameIndex += 8;
                         }
-                        DrawEntriesOnBoth(data_ov128_02103270[pieceFrameIndex], mPiecePos[i].mX - mScrollPos.mX >> 12,
-                                          (v3 - v5 >> 12) - 272, -1, -1);
+                        DrawEntriesOnBoth(gPieceOamEntriesByFrame[pieceFrameIndex],
+                                          mPiecePos[i].mX - mScrollPos.mX >> 12, (v3 - v5 >> 12) - 272, -1, -1);
                     } else {
-                        DrawEntriesOnBoth(data_ov128_02104130[0], mPiecePos[i].mX - mScrollPos.mX >> 12,
+                        DrawEntriesOnBoth(gNotUpperPieceOamEntry[0], mPiecePos[i].mX - mScrollPos.mX >> 12,
                                           (v3 - v5 >> 12) - 272, -1, 2);
                     }
                 }
@@ -819,7 +819,7 @@ s32 BallScene::DrawObject() {
                         case 0:
                         case 1:
                         case 2:
-                            DrawEntriesOnBoth(data_ov128_02104224[0], mDecorPos[i].mX - mScrollPos.mX >> 12,
+                            DrawEntriesOnBoth(gDecorOamEntry[0], mDecorPos[i].mX - mScrollPos.mX >> 12,
                                               (v3 - v5 >> 12) - 272, -1, 1);
                             break;
                         case BALL_SCENE_DECOR_KIND_BY_SIDE: {
@@ -830,7 +830,7 @@ s32 BallScene::DrawObject() {
                             } else {
                                 decorEntryIndex = 0;
                             }
-                            DrawEntriesOnBoth(data_ov128_0210418c[decorEntryIndex], decorX - mScrollPos.mX >> 12,
+                            DrawEntriesOnBoth(gDecorOamEntriesBySide[decorEntryIndex], decorX - mScrollPos.mX >> 12,
                                               (v3 - v5 >> 12) - 272, -1, 1);
                             break;
                         }
@@ -839,7 +839,7 @@ s32 BallScene::DrawObject() {
             }
         }
     }
-    DrawEntriesOnBoth(data_ov128_02104144[0], mStartPos.mX - mScrollPos.mX >> 12,
+    DrawEntriesOnBoth(gStartPosOamEntry[0], mStartPos.mX - mScrollPos.mX >> 12,
                       (mStartPos.mY - mScrollPos.mY >> 12) - 272, -1, 2);
     s32 countdownRemaining = mCountdownRemaining;
     if (countdownRemaining <= 240 && countdownRemaining > 60) {

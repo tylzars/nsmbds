@@ -560,7 +560,7 @@ s32 Karon::TryInitOnCreate() {
         mScale.y = 0x1e00;
         mScale.z = 0x1e00;
         mCollider.SetupCollider(this, &gKaronColliderParams, 0);
-        mMainTileContact.SetBoundsFromObject(this, &data_ov024_0213f0fc, NULL, &data_ov024_0213f108, NULL);
+        mMainTileContact.SetBoundsFromObject(this, &gKaronMainTopBounds, NULL, &gKaronSmallSideBounds, NULL);
         mHeadRotationOffsetY = 0x8000;
         mIsLarge = 0;
         mCenterOffset.x = 0;
@@ -579,7 +579,7 @@ s32 Karon::TryInitOnCreate() {
         mScale.y = 0x3000;
         mScale.z = 0x3000;
         mCollider.SetupCollider(this, &gLargeKaronColliderParams, 0);
-        mMainTileContact.SetBoundsFromObject(this, &data_ov024_0213f0fc, NULL, &data_ov024_0213f114, NULL);
+        mMainTileContact.SetBoundsFromObject(this, &gKaronMainTopBounds, NULL, &gKaronLargeSideBounds, NULL);
         mHeadRotationOffsetY = 0xa000;
         mIsLarge = 1;
         mCenterOffset.x = 0;
@@ -594,8 +594,8 @@ s32 Karon::TryInitOnCreate() {
     }
     mMainTileContact.mPrevPos.mX = mPos.x;
     mCollider.AddToColliderList();
-    mHeadTileContact.SetBoundsFromPointers(&mHeadPos, &mHeadVelocity, &mOwnerSlot, &data_ov024_0213f120,
-                                           &data_ov024_0213f12c, &data_ov024_0213f138, NULL);
+    mHeadTileContact.SetBoundsFromPointers(&mHeadPos, &mHeadVelocity, &mOwnerSlot, &gKaronHeadTopBounds,
+                                           &gKaronHeadUndersideBounds, &gKaronHeadSideBounds, NULL);
     mHeadTileContact.mOwner = this;
     mHeadTileContact.mLineAttachment = &mHeadLineAttachment;
     mHeadLineAttachment.SetupPosition(&mHeadPos, 0);
@@ -691,11 +691,11 @@ KaronFn gKaronFlipFacingFuncEntry = &Karon::AdvanceFlipFacingAndRotateYaw;
 const ColliderParams gKaronColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
                                              0, 0xd3,   0xfffc, 0,      ResolveEnemyOrPlayerContact};
 
-const TileBoundsRecord data_ov024_0213f120 = {0, 0, 0};
+const TileBoundsRecord gKaronHeadTopBounds = {0, 0, 0};
 
-const TileBoundsRecord data_ov024_0213f12c = {-0x40000000, 0, 0x8000};
+const TileBoundsRecord gKaronHeadUndersideBounds = {-0x40000000, 0, 0x8000};
 
-const TileBoundsRecord data_ov024_0213f138 = {0, 0x2000, 0x3000};
+const TileBoundsRecord gKaronHeadSideBounds = {0, 0x2000, 0x3000};
 
 KaronFn gKaronNodeAngleOscillationFuncEntry = &Karon::AdvanceNodeAngleOscillation;
 
@@ -703,16 +703,16 @@ ProcessKindRecord gLargeKaronRecord = {{CreateLargeKaron, 0x38, 0x46}, LoadKaron
 
 KaronFn gKaronDetachAnimationFuncEntry = &Karon::AdvanceDetachAnimation;
 
-const TileBoundsRecord data_ov024_0213f108 = {0, 0x4000, 0x6000};
+const TileBoundsRecord gKaronSmallSideBounds = {0, 0x4000, 0x6000};
 
-const TileBoundsRecord data_ov024_0213f114 = {0, 0x6000, 0x6000};
+const TileBoundsRecord gKaronLargeSideBounds = {0, 0x6000, 0x6000};
 
 const s16 gKaronNodeAngleLimits[12] = {-0x1000, 0x1000, -0xc00, 0xc00, -0x800, 0x800,
                                        -0x400,  0x400,  -0x200, 0x200, -0x100, 0x100};
 
 KaronFn gKaronHoldDetachedFuncEntry = &Karon::AdvanceHoldDetached;
 
-const TileBoundsRecord data_ov024_0213f0fc = {0, 0, 0};
+const TileBoundsRecord gKaronMainTopBounds = {0, 0, 0};
 
 const s16 gKaronHeadAnglePerCall[2] = {0x400, -0x400};
 

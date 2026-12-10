@@ -145,11 +145,11 @@ gCountdownThenCurveFuncEntry kind:bss addr:0x0217daf8
 gNearOrLengthDownFuncEntry kind:bss addr:0x0217db00
 gUntilSlotObjectNearFuncEntry kind:bss(size=0x8) addr:0x0217db08
 gGasagosoCreatorInRectFuncEntry kind:bss(size=0x8) addr:0x0217db10
-data_ov080_0217db18 kind:bss addr:0x0217db18
+gGamaguchiAnimationUntilWithinFuncEntry kind:bss addr:0x0217db18
 gGamaguchiFallFuncEntry kind:bss addr:0x0217db20
 gGamaguchiUntilWithinFuncEntry kind:bss addr:0x0217db28
 gGamaguchiHandler kind:bss addr:0x0217db30
-data_ov080_0217db38 kind:bss addr:0x0217db38
+gGamaguchiHideThenEndFuncEntry kind:bss addr:0x0217db38
 gPulseScaleYThenHopFuncEntry kind:bss addr:0x0217db40
 gGamaguchiHopWithSoundFuncEntry kind:bss(size=0x8) addr:0x0217db48
 _ZTV15GasagosoCreator kind:data(word[69]) addr:0x0217d81c

@@ -31,6 +31,6 @@ __sinit_w_awa.cpp kind:function(arm,size=0x90) addr:0x0218a740 local
 gWAwaRecord kind:data(any) addr:0x0218a800 ambiguous
 gWAwaDefaultFuncEntry kind:bss addr:0x0218a940
 gWAwaGrowFuncEntry kind:bss addr:0x0218a948
-data_ov110_0218a950 kind:bss addr:0x0218a950
-data_ov110_0218a958 kind:bss addr:0x0218a958
+gWAwaHiddenFuncEntry kind:bss addr:0x0218a950
+gWAwaShrinkFuncEntry kind:bss addr:0x0218a958
 _ZTV4WAwa kind:data(word[71]) addr:0x0218a80c

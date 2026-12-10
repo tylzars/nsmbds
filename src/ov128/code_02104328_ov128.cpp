@@ -1,8 +1,8 @@
 #include "main/sub_oam.h"
 #include "ov128/code_02104328_ov128.h"
 
-OamSourceEntry *data_ov128_02104348[4] = {gLaneBridgeParticleEntry0, gLaneBridgeParticleEntry1,
-                                          gLaneBridgeParticleEntry2, gLaneBridgeParticleEntry3};
+OamSourceEntry *gParticleOamEntriesByAge[4] = {gLaneBridgeParticleEntry0, gLaneBridgeParticleEntry1,
+                                               gLaneBridgeParticleEntry2, gLaneBridgeParticleEntry3};
 OamSourceEntry gLaneBridgeParticleEntry1[1] = {{0x1f800f8, 0xffff003f}};
 OamSourceEntry gLaneBridgeParticleEntry2[1] = {{0x1f800f8, 0xffff005f}};
 OamSourceEntry gLaneBridgeParticleEntry0[1] = {{0x1f800f8, 0xffff001f}};

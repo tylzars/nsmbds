@@ -94,9 +94,9 @@ public:
     /* 59d */ u8 pad_59d[3];
 };
 
-extern const FixedTileBoundsRecord data_ov082_0217b858;
-extern const FixedTileBoundsRecord data_ov082_0217b868;
-extern const FixedTileBoundsRecord data_ov082_0217b878;
+extern const FixedTileBoundsRecord gIYukidamaUndersideBoundsRecord;
+extern const FixedTileBoundsRecord gIYukidamaTopBoundsRecord;
+extern const FixedTileBoundsRecord gIYukidamaSideBoundsRecord;
 extern const ColliderParams gIYukidamaColliderParams;
 extern const s16 gGabonYawByFacing[2];
 extern const s32 gGabonCarriedNodeByFacing[2];

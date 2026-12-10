@@ -40,5 +40,5 @@ public:
 };
 
 extern const s32 gBasabasaTargetVelocityXByFacing[2];
-extern const ColliderParams data_ov027_0213cc8c;
-extern const ColliderParams data_ov027_0213cca8;
+extern const ColliderParams gBasabasaBit0ClearColliderParams;
+extern const ColliderParams gBasabasaBit0SetColliderParams;

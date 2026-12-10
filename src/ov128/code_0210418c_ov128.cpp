@@ -7,4 +7,4 @@ OamSourceEntry gDecorBySide1Entries[10] = {
 OamSourceEntry gDecorBySide0Entries[8] = {{0x41f900e0, 0x504e}, {0x41f400f2, 0x500d},    {0x1f40005, 0x504d},
                                           {0x1f3000d, 0x506d},  {0x81f000e7, 0x5009},    {0x81f000f8, 0x5089},
                                           {0x81e280e5, 0x701c}, {0x41f280e5, 0xffff701e}};
-OamSourceEntry *data_ov128_0210418c[2] = {gDecorBySide0Entries, gDecorBySide1Entries};
+OamSourceEntry *gDecorOamEntriesBySide[2] = {gDecorBySide0Entries, gDecorBySide1Entries};

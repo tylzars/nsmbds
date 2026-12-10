@@ -442,10 +442,10 @@ BOOL WBen::AdvanceUntilNearestOutOfRange(s32 a) {
     return TRUE;
 }
 
-const ColliderParams data_ov117_0218deb8 = {-0x18000, -0x4000, 0x10000, 0xc000, 4,
-                                            0,        3,       0,       0,      (ColliderContactFn) ResolveWBenContact};
-const ColliderParams data_ov117_0218de9c = {0x18000, -0x4000, 0x10000, 0xc000, 4,
-                                            0,       3,       0,       0,      (ColliderContactFn) ResolveWBenContact};
+const ColliderParams gWBenFacing6ColliderParams = {
+    -0x18000, -0x4000, 0x10000, 0xc000, 4, 0, 3, 0, 0, (ColliderContactFn) ResolveWBenContact};
+const ColliderParams gWBenFacing4ColliderParams = {
+    0x18000, -0x4000, 0x10000, 0xc000, 4, 0, 3, 0, 0, (ColliderContactFn) ResolveWBenContact};
 
 BOOL WBen::AdvanceQuiver(s32 a) {
     s16 funcStep = mCurrentFuncStep;
@@ -644,10 +644,10 @@ s32 WBen::TryInitOnCreate() {
             break;
     }
     if (mFacing == 4) {
-        mCollider.SetupCollider(this, &data_ov117_0218de9c, 0);
+        mCollider.SetupCollider(this, &gWBenFacing4ColliderParams, 0);
         mCollider.AddToColliderList();
     } else if (mFacing == 6) {
-        mCollider.SetupCollider(this, &data_ov117_0218deb8, 0);
+        mCollider.SetupCollider(this, &gWBenFacing6ColliderParams, 0);
         mCollider.AddToColliderList();
     }
     mBounds.AddToList();
