@@ -6,7 +6,7 @@
 
 extern Vector gSlotEntryPositions[];
 extern s32 data_ov000_020cad58;
-extern u32 data_ov000_020c9dd4[];
+extern u32 gBg2ScreenFileIds[];
 extern u8 gCycleFrameIndex;
 extern u8 gHoldFrameIndex;
 

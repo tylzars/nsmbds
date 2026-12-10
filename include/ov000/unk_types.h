@@ -149,7 +149,7 @@ extern u8 gPendingScreenWriteCount;
 
 extern u8 gMirrorTransitionState;
 
-extern u8 data_ov000_020cac7c;
+extern u8 gPaletteCycleMode;
 
 extern u8 data_ov000_020cac98;
 

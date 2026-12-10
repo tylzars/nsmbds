@@ -7,8 +7,8 @@ class TileMapView;
 
 typedef void (TileMapView::*Unk020bc67cFn)(s32);
 
-extern u32 data_ov000_020c9914[];
-extern u32 data_ov000_020c97e4[];
+extern u32 gBg1ScreenFileIds[];
+extern u32 gBg3ScreenFileIds[];
 extern u32 gFirstPaletteFileIds[];
 extern u32 gCyclePaletteFileIds[];
 extern u32 gSecondPaletteFileIds[];

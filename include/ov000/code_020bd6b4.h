@@ -19,24 +19,26 @@ public:
 };
 
 struct Unk020bde4cA {
-    s32 func_ov000_020bde4c();
+    s32 AdvanceRememberedMarkerOffsetY();
     /* 00 */ u8 pad_00[4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 04 */ s32 mRememberedMarkerPrevOffsetYFixed;
+// One per call of the function that steps the remembered marker offset, not per frame; zero when the marker motion
+// starts and at each step of the coefficient index.
+    /* 08 */ s32 mRememberedMarkerFrames;
     /* 0c */ s32 mRememberedMarkerOffsetY;
     /* 10 */ u8 pad_10[0x74 - 0x10];
-    /* 74 */ u8 mUnk_74;
+    /* 74 */ u8 mRememberedMarkerCoefficientIndex;
 };
 
-extern const s32 data_ov000_020c2d88[3];
-extern const u16 data_ov000_020c2d68[4];
-extern const u8 data_ov000_020c2dec[28];
+extern const s32 gRememberedMarkerLinearCoefficients[3];
+extern const u16 gSubBg1CycleTiles[4];
+extern const u8 gSubBg1PaletteOffsets[28];
 extern const u32 gSubScreenPanelBg3FileIds[5];
-extern void *data_ov000_020ca05c[];
-extern void *data_ov000_020ca150[12];
-extern u32 data_ov000_020ca180[12];
-extern void *data_ov000_020c9fe4[];
-extern u32 data_ov000_020ca01c[];
+extern void *gSlotCharacterMarkerEntries[];
+extern void *gBoxContentEntries[12];
+extern u32 gBoxContentEntryIndices[12];
+extern void *gBoxFrameEntries[];
+extern u32 gBoxFrameEntryIndices[];
 extern s32 gProgressMarkerValues[];
 extern u8 data_ov000_020ca86c;
 extern PlaneVector gBoxScales[2];

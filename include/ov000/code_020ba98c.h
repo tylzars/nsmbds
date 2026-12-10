@@ -23,7 +23,7 @@ struct Unk020c9388 {
     /* 08 */ BOOL (*mUnk_08)(void);
 };
 
-extern u8 data_ov000_020c93b8[];
+extern u8 gBg1ScreenPaletteIndices[];
 extern u8 gSelectionScreenState;
 s32 GetRectPaletteIndex(u32 rectId);
 void Upload1PGameInSubObjGraphics(void);

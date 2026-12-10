@@ -42,7 +42,7 @@ static inline SubScreenPanelIndexFn func_ov000_020ca004_inline() {
     return &SubScreenPanel::GrowBoxScaleFromZero;
 }
 
-u32 data_ov000_020cc0d4;
+u32 gIsCheckpointFlagDefeated;
 
 static inline SubScreenPanelIndexFn func_ov000_020c9ff4_inline() {
     return &SubScreenPanel::ShrinkButtonScale;
@@ -57,16 +57,16 @@ static inline SubScreenPanelIndexFn func_ov000_020ca02c_inline() {
 }
 
 static inline SubScreenPanelIndexFn func_ov000_020ca034_inline() {
-    return &SubScreenPanel::func_ov000_020bfd38;
+    return &SubScreenPanel::DrawBoxProgressAndButtonForFadeOut;
 }
 
-extern "C" const s32 data_ov000_020c2d88[3] = {0x0, 0x83, 0x42};
+extern "C" const s32 gRememberedMarkerLinearCoefficients[3] = {0x0, 0x83, 0x42};
 
 static inline SubScreenPanelIndexFn func_ov000_020ca04c_inline() {
     return &SubScreenPanel::AdvanceFadeOutAfterTimer;
 }
 
-void *data_ov000_020ca00c[2] = {data_ov054_0216f424, data_ov054_0216f474};
+void *gLivesDigitEntriesByCharacter[2] = {gLivesDigitEntriesCharacterZero, gLivesDigitEntriesCharacterOne};
 
 static inline SubScreenPanelIndexFn func_ov000_020ca0ec_inline() {
     return &SubScreenPanel::RefreshBoxScaleFromTable;
@@ -84,7 +84,7 @@ static inline SubScreenPanelIndexFn func_ov000_020ca0dc_inline() {
     return &SubScreenPanel::RefreshBoxScaleFromTable;
 }
 
-void *data_ov000_020c9fe4[2] = {data_ov054_0216f374, data_ov052_0215c2dc};
+void *gBoxFrameEntries[2] = {gBoxFrameEntriesNoLink, data_ov052_0215c2dc};
 
 static inline SubScreenPanelIndexFn func_ov000_020ca074_inline() {
     return &SubScreenPanel::EnterBoxResetScaleState;
@@ -94,14 +94,15 @@ static inline SubScreenPanelIndexFn func_ov000_020c9fd4_inline() {
     return &SubScreenPanel::GrowButtonScale;
 }
 
-void *data_ov000_020ca05c[2] = {data_ov052_0215c344, data_ov052_0215c31c};
+void *gSlotCharacterMarkerEntries[2] = {data_ov052_0215c344, data_ov052_0215c31c};
 u32 gBoxYOffsets[2];
-void *data_ov000_020ca104[2] = {data_ov054_0216f3d4, data_ov054_0216f3fc};
-extern "C" const s32 data_ov000_020c2e38[12] = {0x1, 0x3, 0x8, 0xa, 0xd, 0x10, 0x0, 0x0, 0x2, 0x4, 0x8, 0x10};
-extern "C" const u16 data_ov000_020c2d68[4] = {0x80e0, 0x80e1, 0x8100, 0x8101};
+void *gProgressMarkerEntriesByCharacter[2] = {gProgressMarkerEntriesCharacterZero, gProgressMarkerEntriesCharacterOne};
+extern "C" const s32 gPickLimitsFewerCoinsGoalCount3[12] = {0x1, 0x3, 0x8, 0xa, 0xd, 0x10,
+                                                            0x0, 0x0, 0x2, 0x4, 0x8, 0x10};
+extern "C" const u16 gSubBg1CycleTiles[4] = {0x80e0, 0x80e1, 0x8100, 0x8101};
 
 static inline SubScreenPanelIndexFn func_ov000_020ca114_inline() {
-    return &SubScreenPanel::func_ov000_020bfd88;
+    return &SubScreenPanel::DrawBoxProgressAndButtonForGrow;
 }
 
 static inline SubScreenPanelIndexFn func_ov000_020c9fec_inline() {
@@ -120,10 +121,10 @@ static inline SubScreenPanelIndexFn func_ov000_020c9fc4_inline() {
     return &SubScreenPanel::DrawBoxAndProgressBarWrapper;
 }
 
-extern "C" const u32 data_ov000_020c2dbc[6] = {0x1099, 0x1088, 0x1089, 0x108b, 0x1081, 0x1085};
+extern "C" const u32 gPickedCreateParams[6] = {0x1099, 0x1088, 0x1089, 0x108b, 0x1081, 0x1085};
 
 static inline SubScreenPanelIndexFn func_ov000_020ca11c_inline() {
-    return &SubScreenPanel::func_ov000_020bfd60;
+    return &SubScreenPanel::DrawBoxProgressAndButtonForShrink;
 }
 
 static inline SubScreenPanelIndexFn func_ov000_020ca044_inline() {
@@ -133,18 +134,18 @@ static inline SubScreenPanelIndexFn func_ov000_020ca044_inline() {
 s32 gLastNonNegativeSlotProgress[2];
 extern "C" const u32 gSubScreenPanelBg3FileIds[5] = {0x755, 0x757, 0x756, 0x758, 0x759};
 u32 gBoxStateTimers[2];
-extern "C" const u16 data_ov000_020c2d70[6] = {0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x0};
-extern "C" const s32 data_ov000_020c2dd4[6] = {0x2, 0x9, 0xc, 0xd, 0x10, 0x10};
+extern "C" const u16 gStoredPowerCreateKinds[6] = {0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x0};
+extern "C" const s32 gPickLimitsEqualCoins[6] = {0x2, 0x9, 0xc, 0xd, 0x10, 0x10};
 
 static inline SubScreenPanelIndexFn func_ov000_020ca0f4_inline() {
     return &SubScreenPanel::DrawBoxProgressAndButton;
 }
 
-extern "C" const s32 data_ov000_020c2eb0[18] = {0x3, 0xa,  0xe,  0xf, 0x10, 0x10, 0x3,  0x8,  0xc,
-                                                0xe, 0x10, 0x10, 0x8, 0xe,  0xf,  0x10, 0x10, 0x10};
+extern "C" const s32 gPickLimitsMoreCoinsGoalCount10[18] = {0x3, 0xa,  0xe,  0xf, 0x10, 0x10, 0x3,  0x8,  0xc,
+                                                            0xe, 0x10, 0x10, 0x8, 0xe,  0xf,  0x10, 0x10, 0x10};
 u16 gBoxAngles[2];
 u8 gSubBg3ScreenIndex;
-u32 data_ov000_020ca01c[2] = {0xe, 0x3};
+u32 gBoxFrameEntryIndices[2] = {0xe, 0x3};
 
 static inline SubScreenPanelIndexFn func_ov000_020ca0d4_inline() {
     return &SubScreenPanel::DrawBoxProgressAndScrollSubBgs;
@@ -172,10 +173,10 @@ static inline SubScreenPanelIndexFn func_ov000_020ca0a4_inline() {
     return &SubScreenPanel::AdvanceCurrentSlotFadeOutAfterTimer;
 }
 
-extern "C" const s32 data_ov000_020c2ef8[18] = {0x2, 0x6, 0xb,  0xd, 0x10, 0x10, 0x1, 0x3, 0x6,
-                                                0x9, 0xd, 0x10, 0x0, 0x0,  0x2,  0x4, 0x8, 0x10};
-extern "C" const s32 data_ov000_020c2f40[18] = {0x2, 0x6, 0xb,  0xd, 0x10, 0x10, 0x1, 0x3, 0x6,
-                                                0x9, 0xd, 0x10, 0x0, 0x0,  0x2,  0x4, 0x8, 0x10};
+extern "C" const s32 gPickLimitsFewerCoinsGoalCount5[18] = {0x2, 0x6, 0xb,  0xd, 0x10, 0x10, 0x1, 0x3, 0x6,
+                                                            0x9, 0xd, 0x10, 0x0, 0x0,  0x2,  0x4, 0x8, 0x10};
+extern "C" const s32 gPickLimitsFewerCoinsGoalCount10[18] = {0x2, 0x6, 0xb,  0xd, 0x10, 0x10, 0x1, 0x3, 0x6,
+                                                             0x9, 0xd, 0x10, 0x0, 0x0,  0x2,  0x4, 0x8, 0x10};
 
 static inline SubScreenPanelIndexFn func_ov000_020ca064_inline() {
     return &SubScreenPanel::CreateObjectAndResetBox;
@@ -185,7 +186,7 @@ static inline SubScreenPanelIndexFn func_ov000_020ca06c_inline() {
     return &SubScreenPanel::EnterBoxShrinkToNormalState;
 }
 
-extern "C" const u32 data_ov000_020c2da8[5] = {0x1088, 0x1089, 0x108b, 0x1099, 0x1085};
+extern "C" const u32 gStoredPowerCreateParams[5] = {0x1088, 0x1089, 0x108b, 0x1099, 0x1085};
 
 static inline SubScreenPanelIndexFn func_ov000_020ca09c_inline() {
     return &SubScreenPanel::MoveButtonIn;
@@ -198,37 +199,38 @@ PlaneVector gBoxScaleByState[4] = {
     PlaneVector(0x1199, 0xe66),
     PlaneVector(0x10cc, 0xefe),
 };
-extern "C" const s32 data_ov000_020c2e68[18] = {0x3, 0xa,  0xe,  0xf, 0x10, 0x10, 0x3,  0x8,  0xc,
-                                                0xe, 0x10, 0x10, 0x8, 0xe,  0xf,  0x10, 0x10, 0x10};
+extern "C" const s32 gPickLimitsMoreCoinsGoalCount5[18] = {0x3, 0xa,  0xe,  0xf, 0x10, 0x10, 0x3,  0x8,  0xc,
+                                                           0xe, 0x10, 0x10, 0x8, 0xe,  0xf,  0x10, 0x10, 0x10};
 
 static inline SubScreenPanelIndexFn func_ov000_020ca0fc_inline() {
-    return &SubScreenPanel::func_ov000_020bfdb0;
+    return &SubScreenPanel::DrawBoxProgressAndButtonForStart;
 }
 
-extern "C" const u16 data_ov000_020c2d7c[6] = {0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f};
+extern "C" const u16 gPickedCreateKinds[6] = {0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f};
 
 static inline SubScreenPanelIndexFn func_ov000_020c9fcc_inline() {
     return &SubScreenPanel::RefreshBoxScaleFromTable;
 }
 
-extern "C" const s32 data_ov000_020c2e08[12] = {0x3, 0xa, 0xe, 0xf, 0x10, 0x10, 0x8, 0xe, 0xf, 0x10, 0x10, 0x10};
+extern "C" const s32 gPickLimitsMoreCoinsGoalCount3[12] = {0x3, 0xa, 0xe, 0xf,  0x10, 0x10,
+                                                           0x8, 0xe, 0xf, 0x10, 0x10, 0x10};
 u32 gBoxStates[2];
 
 static inline SubScreenPanelIndexFn func_ov000_020c9ffc_inline() {
     return &SubScreenPanel::EnterNextBoxState;
 }
 
-extern "C" const u32 data_ov000_020c2f88[20] = {0x10cc, 0x1198, 0x1264, 0x1330, 0x13fc, 0x14c8, 0x1594,
-                                                0x1660, 0x172c, 0x17f8, 0x17f8, 0x172c, 0x1660, 0x1594,
-                                                0x14c8, 0x13fc, 0x1330, 0x1264, 0x1198, 0x10cc};
+extern "C" const u32 gCollectiblePulseScales[20] = {0x10cc, 0x1198, 0x1264, 0x1330, 0x13fc, 0x14c8, 0x1594,
+                                                    0x1660, 0x172c, 0x17f8, 0x17f8, 0x172c, 0x1660, 0x1594,
+                                                    0x14c8, 0x13fc, 0x1330, 0x1264, 0x1198, 0x10cc};
 
 static inline SubScreenPanelIndexFn func_ov000_020ca094_inline() {
     return &SubScreenPanel::StartHintAndEnterNextBoxState;
 }
 
-extern "C" const u8 data_ov000_020c2dec[28] = {0x0,  0x4,  0x6,  0x8,  0xa,  0xc,  0xe,  0x10, 0x12, 0x14,
-                                               0x16, 0x18, 0x1a, 0x1c, 0x1e, 0x1c, 0x1a, 0x18, 0x16, 0x14,
-                                               0x12, 0x10, 0xe,  0xc,  0xa,  0x8,  0x6,  0x4};
+extern "C" const u8 gSubBg1PaletteOffsets[28] = {0x0,  0x4,  0x6,  0x8,  0xa,  0xc,  0xe,  0x10, 0x12, 0x14,
+                                                 0x16, 0x18, 0x1a, 0x1c, 0x1e, 0x1c, 0x1a, 0x18, 0x16, 0x14,
+                                                 0x12, 0x10, 0xe,  0xc,  0xa,  0x8,  0x6,  0x4};
 
 static inline SubScreenPanelIndexFn func_ov000_020ca0bc_inline() {
     return &SubScreenPanel::AdvanceBoxFall;
@@ -353,7 +355,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 slot) {
     } else {
         mRememberedMarkerState = 0;
     }
-    data_ov000_020cc0d4 = 0;
+    gIsCheckpointFlagDefeated = 0;
     mButtonState[slot] = 0;
     n = 0;
     if (gLinkSessionKind != 0) {
@@ -394,8 +396,8 @@ void SubScreenPanel::RefreshSlotPanel(s32 slot) {
 
     if (!func_020c03c8_inline1()) {
         WriteDecimalDigitTiles(gScoreDigitEntries, gDecimalDigitEntryLists, GetScore(slot), 8, 1);
-        WriteDecimalDigitTiles((OamSourceEntry *) data_ov000_020ca00c[gCharacterIndex], gDecimalDigitEntryLists,
-                               func_02020570(slot), 2, 3);
+        WriteDecimalDigitTiles((OamSourceEntry *) gLivesDigitEntriesByCharacter[gCharacterIndex],
+                               gDecimalDigitEntryLists, func_02020570(slot), 2, 3);
     } else {
         slotWins = gWinsBySlot[slot];
         otherSlotWins = gWinsBySlot[slot ^ 1];
@@ -467,8 +469,8 @@ void SubScreenPanel::RefreshSlotPanel(s32 slot) {
         Vector slotPos(*slotPosPtr);
 
         v4 = v4 - 1;
-        mCreateKind[slot] = data_ov000_020c2d70[v4];
-        mCreateParam[slot] = data_ov000_020c2da8[v4] | ((slot & 1) << 16);
+        mCreateKind[slot] = gStoredPowerCreateKinds[v4];
+        mCreateParam[slot] = gStoredPowerCreateParams[v4] | ((slot & 1) << 16);
         mCreateX[slot] = slotPos.x;
         mCreateY[slot] = -0x20000 - gViewTop[slot];
         v5 = gCurrentSlot;
@@ -631,22 +633,22 @@ void SubScreenPanel::DrawBoxProgressAndButton(s32 slot) {
     DrawButton(slot);
 }
 
-void SubScreenPanel::func_ov000_020bfdb0(s32 slot) {
+void SubScreenPanel::DrawBoxProgressAndButtonForStart(s32 slot) {
     DrawBoxAndProgressBar(slot);
     DrawButton(slot);
 }
 
-void SubScreenPanel::func_ov000_020bfd88(s32 slot) {
+void SubScreenPanel::DrawBoxProgressAndButtonForGrow(s32 slot) {
     DrawBoxAndProgressBar(slot);
     DrawButton(slot);
 }
 
-void SubScreenPanel::func_ov000_020bfd60(s32 slot) {
+void SubScreenPanel::DrawBoxProgressAndButtonForShrink(s32 slot) {
     DrawBoxAndProgressBar(slot);
     DrawButton(slot);
 }
 
-void SubScreenPanel::func_ov000_020bfd38(s32 slot) {
+void SubScreenPanel::DrawBoxProgressAndButtonForFadeOut(s32 slot) {
     DrawBoxAndProgressBar(slot);
     DrawButton(slot);
 }
@@ -858,7 +860,7 @@ void SubScreenPanel::RefreshDigitsAndCollectibleScales(s32 slot) {
         if (mCollectiblePulseIndex[i] == 0 || mCollectiblePulseIndex[i] == 0xff) {
             continue;
         }
-        pulseScale = data_ov000_020c2f88[mCollectiblePulseIndex[i]];
+        pulseScale = gCollectiblePulseScales[mCollectiblePulseIndex[i]];
         mCollectibleScales[i].mUnk_04 = pulseScale;
         mCollectibleScales[i].mUnk_08 = pulseScale;
         mCollectiblePulseIndex[i]++;
@@ -893,18 +895,18 @@ void CreatePickedProcessByCoinsAndSound(s32 slotIndex) {
         coinDifference = -coinDifference;
     }
     if ((s32) GetCollectedCoinCount(slotIndex) == (s32) GetCollectedCoinCount(i)) {
-        thresholds = data_ov000_020c2dd4;
+        thresholds = gPickLimitsEqualCoins;
     } else if ((s32) GetCollectedCoinCount(slotIndex) > (s32) GetCollectedCoinCount(i)) {
         switch (GetGoalCount()) {
             case 3:
-                thresholds = data_ov000_020c2e08;
+                thresholds = gPickLimitsMoreCoinsGoalCount3;
                 if (coinDifference >= 2) {
                     thresholds += 6;
                 }
                 break;
 
             case 5:
-                thresholds = data_ov000_020c2e68;
+                thresholds = gPickLimitsMoreCoinsGoalCount5;
                 if (coinDifference >= 2) {
                     if (coinDifference == 2) {
                         thresholds += 6;
@@ -915,7 +917,7 @@ void CreatePickedProcessByCoinsAndSound(s32 slotIndex) {
                 break;
 
             case 10:
-                thresholds = data_ov000_020c2eb0;
+                thresholds = gPickLimitsMoreCoinsGoalCount10;
                 if (coinDifference >= 3) {
                     if (coinDifference <= 4) {
                         thresholds += 6;
@@ -929,14 +931,14 @@ void CreatePickedProcessByCoinsAndSound(s32 slotIndex) {
     } else {
         switch (GetGoalCount()) {
             case 3:
-                thresholds = data_ov000_020c2e38;
+                thresholds = gPickLimitsFewerCoinsGoalCount3;
                 if (coinDifference >= 2) {
                     thresholds += 6;
                 }
                 break;
 
             case 5:
-                thresholds = data_ov000_020c2ef8;
+                thresholds = gPickLimitsFewerCoinsGoalCount5;
                 if (coinDifference >= 2) {
                     if (coinDifference == 2) {
                         thresholds += 6;
@@ -947,7 +949,7 @@ void CreatePickedProcessByCoinsAndSound(s32 slotIndex) {
                 break;
 
             case 10:
-                thresholds = data_ov000_020c2f40;
+                thresholds = gPickLimitsFewerCoinsGoalCount10;
                 if (coinDifference >= 3) {
                     if (coinDifference <= 4) {
                         thresholds += 6;
@@ -970,7 +972,7 @@ void CreatePickedProcessByCoinsAndSound(s32 slotIndex) {
             i = 4;
         }
     }
-    CreateWithStartValues(data_ov000_020c2d7c[i], data_ov000_020c2dbc[i] | (slotIndex & 1) << 16, &createPos, 0, 0, 0);
+    CreateWithStartValues(gPickedCreateKinds[i], gPickedCreateParams[i] | (slotIndex & 1) << 16, &createPos, 0, 0, 0);
     StartSoundId(SE_SYS_STOCK_ITEM_USE, 0);
 }
 
@@ -979,7 +981,7 @@ void SubScreenPanel::DrawPanel(s32 slot) {
         return;
     }
     DrawBoxAndContent(slot);
-    func_ov000_020beef0();
+    DrawWorldAndNodeKindEntries();
     if (gNodeKind != 12 && gNodeKind != 16 && (data_02085acc & 0x20) == 0) {
         DrawAndAdvanceProgressMarkers();
     }
@@ -988,16 +990,18 @@ void SubScreenPanel::DrawPanel(s32 slot) {
     DrawCollectiblesAndStartPulses();
 }
 
-void SubScreenPanel::func_ov000_020beef0() {
+void SubScreenPanel::DrawWorldAndNodeKindEntries() {
     if (gNodeKind == 21) {
-        AddSubOamEntriesAtEntryPos(4, (data_ov000_020ca1b0 + 1)[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, 0, 0,
+        AddSubOamEntriesAtEntryPos(4, (gWorldAndNodeKindEntries + 1)[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, 0, 0,
                                    -gSubBgScrollHorizontal, 0);
-        AddSubOamEntriesAtEntryPos(5, data_ov000_020ca1b0[gNodeKind], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
+        AddSubOamEntriesAtEntryPos(5, gWorldAndNodeKindEntries[gNodeKind], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal,
+                                   0);
         AddSubOamEntriesAtEntryPos(3, data_ov054_0216f354, 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
     } else {
-        AddSubOamEntriesAtEntryPos(1, (data_ov000_020ca1b0 + 1)[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, 0, 0,
+        AddSubOamEntriesAtEntryPos(1, (gWorldAndNodeKindEntries + 1)[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, 0, 0,
                                    -gSubBgScrollHorizontal, 0);
-        AddSubOamEntriesAtEntryPos(2, data_ov000_020ca1b0[gNodeKind], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
+        AddSubOamEntriesAtEntryPos(2, gWorldAndNodeKindEntries[gNodeKind], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal,
+                                   0);
         AddSubOamEntriesAtEntryPos(0, data_ov054_0216f354, 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal, 0);
     }
 }
@@ -1021,7 +1025,7 @@ void SubScreenPanel::DrawAndAdvanceProgressMarkers() {
         slotMarkerX = 212;
     }
     if ((markerMask & gCourseSceneFrames) != 0) {
-        AddSubOamEntriesAtEntryPos(7, data_ov000_020ca104[gCharacterIndex], 0, 0, 0, 0, 0, 0, 0,
+        AddSubOamEntriesAtEntryPos(7, gProgressMarkerEntriesByCharacter[gCharacterIndex], 0, 0, 0, 0, 0, 0, 0,
                                    slotMarkerX - gSubBgScrollHorizontal, 6);
     }
     if (IsRememberedCourseCurrent() == 0) {
@@ -1030,33 +1034,33 @@ void SubScreenPanel::DrawAndAdvanceProgressMarkers() {
     savedMarkerX = (s32) (gRememberedProgress * 212) / 4096;
     switch (mRememberedMarkerState) {
         case 2:
-            AddSubOamEntriesAtEntryPos(8, &data_ov054_0216f164, 0, 0, 0, 0, 0, 0, 0,
+            AddSubOamEntriesAtEntryPos(8, &gRememberedMarkerEntry, 0, 0, 0, 0, 0, 0, 0,
                                        savedMarkerX - gSubBgScrollHorizontal, 4);
             break;
         case 0:
-            if (data_ov000_020cc0d4 == 0) {
+            if (gIsCheckpointFlagDefeated == 0) {
                 return;
             }
             mRememberedMarkerState = 1;
-            mUnk_04 = -0x52000;
+            mRememberedMarkerPrevOffsetYFixed = -0x52000;
             mRememberedMarkerOffsetY = -0x52;
-            mUnk_08 = 0;
-            mUnk_74 = 0;
+            mRememberedMarkerFrames = 0;
+            mRememberedMarkerCoefficientIndex = 0;
             break;
         case 1:
-            AddSubOamEntriesAtEntryPos(8, &data_ov054_0216f164, 0, 0, 0, 0, 0, 0, 0,
+            AddSubOamEntriesAtEntryPos(8, &gRememberedMarkerEntry, 0, 0, 0, 0, 0, 0, 0,
                                        savedMarkerX - gSubBgScrollHorizontal, mRememberedMarkerOffsetY);
-            if (((Unk020bde4cA *) this)->func_ov000_020bde4c() != 0) {
+            if (((Unk020bde4cA *) this)->AdvanceRememberedMarkerOffsetY() != 0) {
                 mRememberedMarkerState = 2;
-                data_ov000_020cc0d4 = 0;
+                gIsCheckpointFlagDefeated = 0;
             }
             break;
     }
 }
 
 void SubScreenPanel::DrawLivesDigits() {
-    AddSubOamEntriesAtEntryPos(6, data_ov000_020ca00c[gCharacterIndex], 0, 0, 0, 0, 0, 0, 0, -gSubBgScrollHorizontal,
-                               0);
+    AddSubOamEntriesAtEntryPos(6, gLivesDigitEntriesByCharacter[gCharacterIndex], 0, 0, 0, 0, 0, 0, 0,
+                               -gSubBgScrollHorizontal, 0);
 }
 
 void SubScreenPanel::DrawScoreDigits() {
@@ -1086,7 +1090,7 @@ void SubScreenPanel::DrawCollectiblesAndStartPulses() {
                 v1 = 10;
             }
         }
-        AddSubOamEntriesAtEntryPos(i + 11, &data_ov054_0216f13c, 0, v1, 0, (s32) collectibleScale, 0, 0, 0,
+        AddSubOamEntriesAtEntryPos(i + 11, &gCollectibleEntry, 0, v1, 0, (s32) collectibleScale, 0, 0, 0,
                                    -gSubBgScrollHorizontal, 0);
     }
     for (j = 0; j < 3; j++) {
@@ -1118,7 +1122,7 @@ void SubScreenPanel::DrawBoxAndContent(s32 slot) {
         if (mHintTimer[slot] != 0) {
             if ((s32) gBoxStates[slot] <= 3) {
                 if (!func_020bd6b4_inline1()) {
-                    AddSubOamEntriesAtEntryPos(16, data_ov054_0216f3b4, 0, 0, 0, 0, 0, 0, 0, screenX, screenY);
+                    AddSubOamEntriesAtEntryPos(16, gBoxHintEntries, 0, 0, 0, 0, 0, 0, 0, screenX, screenY);
                 } else {
                     AddSubOamEntriesAtEntryPos(10, data_ov052_0215c2fc, 0, 0, 0, 0, 0, 0, 0, screenX, screenY);
                 }
@@ -1137,12 +1141,12 @@ void SubScreenPanel::DrawBoxAndContent(s32 slot) {
         v3 = GetSlotStoredPower(slot) + 6;
     }
     if (mIsContentShown[slot] != 0 && (s32) gBoxYOffsets[slot] > -192) {
-        AddSubOamEntriesAtEntryPos(data_ov000_020ca180[v3], data_ov000_020ca150[v3], 0, w, 0,
+        AddSubOamEntriesAtEntryPos(gBoxContentEntryIndices[v3], gBoxContentEntries[v3], 0, w, 0,
                                    (s32) ((u8 *) gBoxScales + slotByteOffset), gBoxAngles[slot], 0, 0, screenX,
                                    screenY + gBoxYOffsets[slot]);
     }
     e = func_020bd6b4_inline1();
-    AddSubOamEntriesAtEntryPos(data_ov000_020ca01c[e != 0], data_ov000_020c9fe4[e != 0], 0, 0, 0, 0, 0, 0, 0, screenX,
+    AddSubOamEntriesAtEntryPos(gBoxFrameEntryIndices[e != 0], gBoxFrameEntries[e != 0], 0, 0, 0, 0, 0, 0, 0, screenX,
                                screenY);
     if (gStuckWatchMode == 0) {
         return;
@@ -1152,7 +1156,7 @@ void SubScreenPanel::DrawBoxAndContent(s32 slot) {
     } else {
         w = 0;
     }
-    AddSubOamEntriesAtEntryPos(17, data_ov054_0216f1c4, 0, w, 0, 0, 0, 0, 0, screenX, screenY);
+    AddSubOamEntriesAtEntryPos(17, gStuckWatchEntries, 0, w, 0, 0, 0, 0, 0, screenX, screenY);
 }
 
 void SubScreenPanel::DrawBoxAndProgressBar(s32 slot) {
@@ -1205,8 +1209,8 @@ void SubScreenPanel::DrawPlayerProgressMarker(s32 slot, s32 originX, s32 originY
     markerX += originX;
     markerY += originY;
     slotCharacter = GetSlotCharacter(slot);
-    AddSubOamEntriesAtEntryPos(slotCharacter, data_ov000_020ca05c[GetSlotCharacter(slot)], 0, 0, 0, 0, 0, 0, 0, markerX,
-                               markerY);
+    AddSubOamEntriesAtEntryPos(slotCharacter, gSlotCharacterMarkerEntries[GetSlotCharacter(slot)], 0, 0, 0, 0, 0, 0, 0,
+                               markerX, markerY);
 }
 
 void SubScreenPanel::DrawProgressMarker(s32 originX, s32 originY) {
@@ -1331,7 +1335,7 @@ void SubScreenPanel::CycleSubBg1ScreenAndPalette() {
                 mTileFrameIndex = 0;
             }
             i = (j = 0);
-            tileTable = data_ov000_020c2d68;
+            tileTable = gSubBg1CycleTiles;
             mTileFrameTimer = 6;
             tileTopLeft = tileTable[0];
             tileTopRight = tileTable[1];
@@ -1364,31 +1368,32 @@ void SubScreenPanel::CycleSubBg1ScreenAndPalette() {
         } else {
             mPaletteTimer = 4;
         }
-        MI_CpuCopy8((void *) (data_ov000_020c2dec[mPaletteIndex] + 0x05000500), (void *) (0x05000400 + 0x102), 2);
+        MI_CpuCopy8((void *) (gSubBg1PaletteOffsets[mPaletteIndex] + 0x05000500), (void *) (0x05000400 + 0x102), 2);
     }
 }
 
-s32 Unk020bde4cA::func_ov000_020bde4c() {
+s32 Unk020bde4cA::AdvanceRememberedMarkerOffsetY() {
     s32 stepSquared;
     s32 newValue;
     s32 stepIndex;
     s32 multiplier;
 
-    stepIndex = mUnk_08;
+    stepIndex = mRememberedMarkerFrames;
     stepSquared = stepIndex * stepIndex;
-    multiplier = (mUnk_74 == 0) ? 1 : 5;
-    newValue =
-        (mRememberedMarkerOffsetY << 12) - multiplier * (stepIndex * data_ov000_020c2d88[mUnk_74] - stepSquared * 14);
+    multiplier = (mRememberedMarkerCoefficientIndex == 0) ? 1 : 5;
+    newValue = (mRememberedMarkerOffsetY << 12) -
+               multiplier * (stepIndex * gRememberedMarkerLinearCoefficients[mRememberedMarkerCoefficientIndex] -
+                             stepSquared * 14);
     mRememberedMarkerOffsetY = newValue >> 12;
-    if (mUnk_74 >= 3) {
+    if (mRememberedMarkerCoefficientIndex >= 3) {
         return 1;
     }
-    if (newValue > 0x4000 && newValue > mUnk_04) {
-        mUnk_08 = 0;
-        mUnk_74++;
+    if (newValue > 0x4000 && newValue > mRememberedMarkerPrevOffsetYFixed) {
+        mRememberedMarkerFrames = 0;
+        mRememberedMarkerCoefficientIndex++;
     }
-    mUnk_04 = newValue;
-    mUnk_08++;
+    mRememberedMarkerPrevOffsetYFixed = newValue;
+    mRememberedMarkerFrames++;
     return 0;
 }
 

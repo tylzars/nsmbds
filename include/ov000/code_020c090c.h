@@ -48,7 +48,7 @@ struct SubScreenPanel {
     void DrawScoreDigits();
     void DrawLivesDigits();
     void DrawAndAdvanceProgressMarkers();
-    void func_ov000_020beef0();
+    void DrawWorldAndNodeKindEntries();
     void DrawPanel(s32 b);
     void RefreshDigitsAndCollectibleScales(s32 b);
     void EnterBoxShrinkToNormalState(s32 b);
@@ -70,10 +70,10 @@ struct SubScreenPanel {
     u8 ComputeDigitCount(u32 b);
     u32 ComputePackedDigits(u32 b);
     void DrawBoxAndProgressBarWrapper(s32 b);
-    void func_ov000_020bfd38(s32 b);
-    void func_ov000_020bfd60(s32 b);
-    void func_ov000_020bfd88(s32 b);
-    void func_ov000_020bfdb0(s32 b);
+    void DrawBoxProgressAndButtonForFadeOut(s32 b);
+    void DrawBoxProgressAndButtonForShrink(s32 b);
+    void DrawBoxProgressAndButtonForGrow(s32 b);
+    void DrawBoxProgressAndButtonForStart(s32 b);
     void DrawBoxProgressAndButton(s32 b);
     void DrawBoxProgressAndScrollSubBgs(s32 b);
     void DrawPanelOrBoxAndProgressBar(s32 b);
@@ -89,8 +89,10 @@ struct SubScreenPanel {
     void AdvanceButtonState(s32 b);
     void LoadSubScreenGraphics(s32 b);
     /* 00 */ u8 pad_00[4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 04 */ s32 mRememberedMarkerPrevOffsetYFixed;
+// One per call of the function that steps the remembered marker offset, not per frame; zero when the marker motion
+// starts and at each step of the coefficient index.
+    /* 08 */ s32 mRememberedMarkerFrames;
     /* 0c */ s32 mRememberedMarkerOffsetY;
     /* 10 */ s32 mCreateX[2];
     /* 18 */ s32 mCreateY[2];
@@ -113,7 +115,7 @@ struct SubScreenPanel {
     /* 71 */ u8 mPaletteIndex;
     /* 72 */ u8 mPaletteTimer;
     /* 73 */ u8 mRememberedMarkerState;
-    /* 74 */ u8 mUnk_74;
+    /* 74 */ u8 mRememberedMarkerCoefficientIndex;
     /* 75 */ u8 pad_75[0x7c - 0x75];
     /* 7c */ Unk020c090cB mPanelOffset[2];
     /* 94 */ Unk020c090cB mButtonOffset[2];
@@ -130,7 +132,7 @@ struct SubScreenPanel {
 extern s32 gCurrentSlot;
 extern u8 gSubBg3ScreenIndex;
 extern u8 gStarCoinPulseFlags;
-extern u32 data_ov000_020cc0d4;
+extern u32 gIsCheckpointFlagDefeated;
 extern u16 gBoxAngles[];
 extern u32 gBoxYOffsets[];
 extern u32 gBoxStates[];

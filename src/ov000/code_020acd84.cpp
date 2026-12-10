@@ -5684,9 +5684,9 @@ void TileMapView::ApplyPendingScreenChanges() {
     if (gRegionMovePending[slotIndex] != 0) {
         p->MovePlayerToRegionPart(slotIndex);
     }
-    if (data_ov000_020cac7c != 0 && (u8) (gExecuteBlockedMask & 4) == 0 &&
+    if (gPaletteCycleMode != 0 && (u8) (gExecuteBlockedMask & 4) == 0 &&
         (gCourseEndFlags & COURSE_END_SLOT_BITS) == 0 && gMenuOpen == 0) {
-        (p->*data_ov000_020cae80[data_ov000_020cac7c - 1])();
+        (p->*data_ov000_020cae80[gPaletteCycleMode - 1])();
     }
     if (gPendingScreenWriteCount != 0) {
         screenEntries = gBg2ScreenEntryTable;
@@ -6842,7 +6842,7 @@ LineScrollRow gBg3LineScrollRowsKind5[2] = {
 };
 u16 gGlobalTimerCycle;
 u16 data_ov000_020cae98[16];
-u8 data_ov000_020cac7c;
+u8 gPaletteCycleMode;
 LineScrollRow gBg1LineScrollRowsKind10[5] = {
     {0xe7, {}, 0x400, 0x2, {}},  {0x107, {}, 0x300, 0x3, {}},   {0x14f, {}, 0x200, 0x4, {}},
     {0x15f, {}, 0x100, 0x5, {}}, {0x7fff, {}, 0x1000, 0x0, {}},

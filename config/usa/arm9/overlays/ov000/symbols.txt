@@ -626,7 +626,7 @@ _ZN18UnkStruct_020bdcc8D1Ev kind:function(arm,size=0x24) addr:0x020bdca4
 _ZN18UnkStruct_020bdcc8C1Ev kind:function(arm,size=0x24) addr:0x020bdcc8
 _ZN14SubScreenPanel18AdvanceMarkerPulseEv kind:function(arm,size=0x13c) addr:0x020bdcec
 _ZN14SubScreenPanel16ResetMarkerPulseEv kind:function(arm,size=0x24) addr:0x020bde28
-_ZN12Unk020bde4cA19func_ov000_020bde4cEv kind:function(arm,size=0x9c) addr:0x020bde4c
+_ZN12Unk020bde4cA30AdvanceRememberedMarkerOffsetYEv kind:function(arm,size=0x9c) addr:0x020bde4c
 _ZN14SubScreenPanel27CycleSubBg1ScreenAndPaletteEv kind:function(arm,size=0x19c) addr:0x020bdee8
 _Z20UploadSubObjPalettesPv kind:function(arm,size=0xc0) addr:0x020be084
 _ZN14SubScreenPanel11IsBoxActiveEi kind:function(arm,size=0xf0) addr:0x020be144
@@ -646,7 +646,7 @@ _ZN14SubScreenPanel30DrawCollectiblesAndStartPulsesEv kind:function(arm,size=0x1
 _ZN14SubScreenPanel15DrawScoreDigitsEv kind:function(arm,size=0x54) addr:0x020bec0c
 _ZN14SubScreenPanel15DrawLivesDigitsEv kind:function(arm,size=0x64) addr:0x020bec60
 _ZN14SubScreenPanel29DrawAndAdvanceProgressMarkersEv kind:function(arm,size=0x22c) addr:0x020becc4
-_ZN14SubScreenPanel19func_ov000_020beef0Ev kind:function(arm,size=0x1d8) addr:0x020beef0
+_ZN14SubScreenPanel27DrawWorldAndNodeKindEntriesEv kind:function(arm,size=0x1d8) addr:0x020beef0
 _ZN14SubScreenPanel9DrawPanelEi kind:function(arm,size=0x88) addr:0x020bf0c8
 CreatePickedProcessByCoinsAndSound kind:function(arm,size=0x27c) addr:0x020bf150
 _ZN14SubScreenPanel33RefreshDigitsAndCollectibleScalesEi kind:function(arm,size=0x140) addr:0x020bf3cc
@@ -669,10 +669,10 @@ _ZN14SubScreenPanel15AdvanceBoxStateEi kind:function(arm,size=0x308) addr:0x020b
 _ZN14SubScreenPanel17ComputeDigitCountEj kind:function(arm,size=0x30) addr:0x020bfc60
 _ZN14SubScreenPanel19ComputePackedDigitsEj kind:function(arm,size=0x9c) addr:0x020bfc90
 _ZN14SubScreenPanel28DrawBoxAndProgressBarWrapperEi kind:function(arm,size=0xc) addr:0x020bfd2c
-_ZN14SubScreenPanel19func_ov000_020bfd38Ei kind:function(arm,size=0x28) addr:0x020bfd38
-_ZN14SubScreenPanel19func_ov000_020bfd60Ei kind:function(arm,size=0x28) addr:0x020bfd60
-_ZN14SubScreenPanel19func_ov000_020bfd88Ei kind:function(arm,size=0x28) addr:0x020bfd88
-_ZN14SubScreenPanel19func_ov000_020bfdb0Ei kind:function(arm,size=0x28) addr:0x020bfdb0
+_ZN14SubScreenPanel34DrawBoxProgressAndButtonForFadeOutEi kind:function(arm,size=0x28) addr:0x020bfd38
+_ZN14SubScreenPanel33DrawBoxProgressAndButtonForShrinkEi kind:function(arm,size=0x28) addr:0x020bfd60
+_ZN14SubScreenPanel31DrawBoxProgressAndButtonForGrowEi kind:function(arm,size=0x28) addr:0x020bfd88
+_ZN14SubScreenPanel32DrawBoxProgressAndButtonForStartEi kind:function(arm,size=0x28) addr:0x020bfdb0
 _ZN14SubScreenPanel24DrawBoxProgressAndButtonEi kind:function(arm,size=0x28) addr:0x020bfdd8
 _ZN14SubScreenPanel30DrawBoxProgressAndScrollSubBgsEi kind:function(arm,size=0x5c) addr:0x020bfe00
 _ZN14SubScreenPanel28DrawPanelOrBoxAndProgressBarEi kind:function(arm,size=0x40) addr:0x020bfe5c
@@ -753,22 +753,22 @@ gForcedUndersideProfiles kind:data(any) addr:0x020c28f4
 gTopSlopeProfiles kind:data(any) addr:0x020c29d8
 gUndersideProfiles kind:data(any) addr:0x020c2abc
 gSlopeRunScales kind:data(word[114]) addr:0x020c2ba0
-data_ov000_020c2d68 kind:data(any) addr:0x020c2d68
-data_ov000_020c2d70 kind:data(any) addr:0x020c2d70
-data_ov000_020c2d7c kind:data(any) addr:0x020c2d7c
-data_ov000_020c2d88 kind:data(any) addr:0x020c2d88
+gSubBg1CycleTiles kind:data(any) addr:0x020c2d68
+gStoredPowerCreateKinds kind:data(any) addr:0x020c2d70
+gPickedCreateKinds kind:data(any) addr:0x020c2d7c
+gRememberedMarkerLinearCoefficients kind:data(any) addr:0x020c2d88
 gSubScreenPanelBg3FileIds kind:data(any) addr:0x020c2d94
-data_ov000_020c2da8 kind:data(any) addr:0x020c2da8
-data_ov000_020c2dbc kind:data(any) addr:0x020c2dbc
-data_ov000_020c2dd4 kind:data(any) addr:0x020c2dd4
-data_ov000_020c2dec kind:data(any) addr:0x020c2dec
-data_ov000_020c2e08 kind:data(any) addr:0x020c2e08
-data_ov000_020c2e38 kind:data(any) addr:0x020c2e38
-data_ov000_020c2e68 kind:data(any) addr:0x020c2e68
-data_ov000_020c2eb0 kind:data(any) addr:0x020c2eb0
-data_ov000_020c2ef8 kind:data(any) addr:0x020c2ef8
-data_ov000_020c2f40 kind:data(any) addr:0x020c2f40
-data_ov000_020c2f88 kind:data(any) addr:0x020c2f88
+gStoredPowerCreateParams kind:data(any) addr:0x020c2da8
+gPickedCreateParams kind:data(any) addr:0x020c2dbc
+gPickLimitsEqualCoins kind:data(any) addr:0x020c2dd4
+gSubBg1PaletteOffsets kind:data(any) addr:0x020c2dec
+gPickLimitsMoreCoinsGoalCount3 kind:data(any) addr:0x020c2e08
+gPickLimitsFewerCoinsGoalCount3 kind:data(any) addr:0x020c2e38
+gPickLimitsMoreCoinsGoalCount5 kind:data(any) addr:0x020c2e68
+gPickLimitsMoreCoinsGoalCount10 kind:data(any) addr:0x020c2eb0
+gPickLimitsFewerCoinsGoalCount5 kind:data(any) addr:0x020c2ef8
+gPickLimitsFewerCoinsGoalCount10 kind:data(any) addr:0x020c2f40
+gCollectiblePulseScales kind:data(any) addr:0x020c2f88
 __sinit_code_020a10f0.cpp kind:function(arm,size=0x4) addr:0x020c2fd8 local
 __sinit_code_020a12dc.cpp kind:function(arm,size=0x168) addr:0x020c2fdc local
 __sinit_code_020a3a5c.cpp kind:function(arm,size=0x50) addr:0x020c3144 local
@@ -1138,17 +1138,17 @@ gTileMapViewProcessRecord kind:data(any) addr:0x020c9388
 gFirstPaletteTableFileIds kind:data(any) addr:0x020c9394
 gPaletteCycleTableFileIds kind:data(any) addr:0x020c93a0
 gSecondPaletteTableFileIds kind:data(any) addr:0x020c93ac
-data_ov000_020c93b8 kind:data(word[19]) addr:0x020c93b8
+gBg1ScreenPaletteIndices kind:data(word[19]) addr:0x020c93b8
 _ZTV18TileMapViewProcess kind:data(any) addr:0x020c9404
 gBg1CharFileIds kind:data(any) addr:0x020c9454
 gBg2CharFileIds kind:data(any) addr:0x020c9584
 gBg3CharFileIds kind:data(any) addr:0x020c96b4
-data_ov000_020c97e4 kind:data(any) addr:0x020c97e4
-data_ov000_020c9914 kind:data(any) addr:0x020c9914
+gBg3ScreenFileIds kind:data(any) addr:0x020c97e4
+gBg1ScreenFileIds kind:data(any) addr:0x020c9914
 gFirstPaletteFileIds kind:data(any) addr:0x020c9a44
 gCyclePaletteFileIds kind:data(any) addr:0x020c9b74
 gSecondPaletteFileIds kind:data(any) addr:0x020c9ca4
-data_ov000_020c9dd4 kind:data(word[76]) addr:0x020c9dd4
+gBg2ScreenFileIds kind:data(word[76]) addr:0x020c9dd4
 @3909 kind:data(any) addr:0x020c9f04 local
 @3923 kind:data(any) addr:0x020c9f0c local
 @3911 kind:data(any) addr:0x020c9f14 local
@@ -1177,14 +1177,14 @@ data_ov000_020c9fbc kind:data(word[2]) addr:0x020c9fbc
 @4003 kind:data(any) addr:0x020c9fcc local
 @3876 kind:data(any) addr:0x020c9fd4 local
 @3900 kind:data(any) addr:0x020c9fdc local
-data_ov000_020c9fe4 kind:data(any) addr:0x020c9fe4
+gBoxFrameEntries kind:data(any) addr:0x020c9fe4
 @3888 kind:data(any) addr:0x020c9fec local
 @3816 kind:data(any) addr:0x020c9ff4 local
 @4009 kind:data(any) addr:0x020c9ffc local
 @3810 kind:data(any) addr:0x020ca004 local
-data_ov000_020ca00c kind:data(any) addr:0x020ca00c
+gLivesDigitEntriesByCharacter kind:data(any) addr:0x020ca00c
 @4390 kind:data(any) addr:0x020ca014 local
-data_ov000_020ca01c kind:data(any) addr:0x020ca01c
+gBoxFrameEntryIndices kind:data(any) addr:0x020ca01c
 @4841 kind:data(any) addr:0x020ca024 local
 @3828 kind:data(any) addr:0x020ca02c local
 @3834 kind:data(any) addr:0x020ca034 local
@@ -1192,7 +1192,7 @@ data_ov000_020ca01c kind:data(any) addr:0x020ca01c
 @3918 kind:data(any) addr:0x020ca044 local
 @3840 kind:data(any) addr:0x020ca04c local
 @3894 kind:data(any) addr:0x020ca054 local
-data_ov000_020ca05c kind:data(any) addr:0x020ca05c
+gSlotCharacterMarkerEntries kind:data(any) addr:0x020ca05c
 @3966 kind:data(any) addr:0x020ca064 local
 @3972 kind:data(any) addr:0x020ca06c local
 @3870 kind:data(any) addr:0x020ca074 local
@@ -1213,16 +1213,16 @@ data_ov000_020ca05c kind:data(any) addr:0x020ca05c
 @3846 kind:data(any) addr:0x020ca0ec local
 @3924 kind:data(any) addr:0x020ca0f4 local
 @3997 kind:data(any) addr:0x020ca0fc local
-data_ov000_020ca104 kind:data(any) addr:0x020ca104
+gProgressMarkerEntriesByCharacter kind:data(any) addr:0x020ca104
 @4845 kind:data(any) addr:0x020ca10c local
 @3882 kind:data(any) addr:0x020ca114 local
 @3912 kind:data(any) addr:0x020ca11c local
 _ZTV18UnkStruct_020c0e18 kind:data(word[4]) addr:0x020ca124
 data_ov000_020ca12c kind:data(any) addr:0x020ca12c
 gDecimalPlaceValues kind:data(any) addr:0x020ca134
-data_ov000_020ca150 kind:data(any) addr:0x020ca150
-data_ov000_020ca180 kind:data(any) addr:0x020ca180
-data_ov000_020ca1b0 kind:data(word[24]) addr:0x020ca1b0
+gBoxContentEntries kind:data(any) addr:0x020ca150
+gBoxContentEntryIndices kind:data(any) addr:0x020ca180
+gWorldAndNodeKindEntries kind:data(word[24]) addr:0x020ca1b0
 gRowPairOamEntries kind:data(any) addr:0x020ca210
 gSecondRowValueOamEntries kind:data(any) addr:0x020ca218
 gSecondRowValuePairOamEntries kind:data(any) addr:0x020ca220
@@ -1342,7 +1342,7 @@ gPendingScreenWriteCount kind:bss(size=0x1) addr:0x020cac6c
 data_ov000_020cac70 kind:bss(size=0x1) addr:0x020cac70
 gMirrorTransitionState kind:bss(size=0x1) addr:0x020cac74
 data_ov000_020cac78 kind:bss(size=0x1) addr:0x020cac78
-data_ov000_020cac7c kind:bss(size=0x1) addr:0x020cac7c
+gPaletteCycleMode kind:bss(size=0x1) addr:0x020cac7c
 gViewScrollMode kind:bss(size=0x1) addr:0x020cac80
 gTileMapViewVisible kind:bss(size=0x1) addr:0x020cac84
 data_ov000_020cac88 kind:bss(size=0x1) addr:0x020cac88
@@ -1446,7 +1446,7 @@ gBg3ScreenHandlers kind:bss addr:0x020cb3e0
 gRandomTileValueHandlers kind:bss addr:0x020cb640
 gBg1ScreenHandlers kind:bss addr:0x020cb8a0
 data_ov000_020cbb00 kind:bss(size=0x260) addr:0x020cbb00
-data_ov000_020cbd60 kind:bss(size=0x260) addr:0x020cbd60
+gBg3ScreenResetHandlers kind:bss(size=0x260) addr:0x020cbd60
 data_ov000_020cbfc0 kind:bss(size=0x2) addr:0x020cbfc0
 data_ov000_020cbfc4 kind:bss(size=0x2) addr:0x020cbfc4
 gSubObjGraphicsSize kind:bss addr:0x020cbfc8
@@ -1474,7 +1474,7 @@ _ZGVv1$4396 kind:bss addr:0x020cc0c4 local
 _ZGVv1$4280 kind:bss addr:0x020cc0c8 local
 _ZGVv1$4105 kind:bss addr:0x020cc0cc local
 gBoxAngles kind:bss addr:0x020cc0d0
-data_ov000_020cc0d4 kind:bss addr:0x020cc0d4
+gIsCheckpointFlagDefeated kind:bss addr:0x020cc0d4
 gBoxYOffsets kind:bss addr:0x020cc0d8
 gBoxStates kind:bss addr:0x020cc0e0
 gBoxStateTimers kind:bss addr:0x020cc0e8

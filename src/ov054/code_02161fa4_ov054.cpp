@@ -189,7 +189,7 @@ void CheckpointFlag::NotifyEndRequested() {}
 
 s32 CheckpointFlag::Release() {
     if (mDefeated != 0) {
-        data_ov000_020cc0d4 = 1;
+        gIsCheckpointFlagDefeated = 1;
     }
     return 1;
 }
