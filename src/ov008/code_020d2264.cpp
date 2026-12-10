@@ -754,7 +754,7 @@ BOOL WorldMap::TryCreateModelsOrLocateTexture() {
     s32 worldIndex = gSaveCache.mWorldIndex;
     s32 mapNsbmdFileId = GetWorldFileId(worldIndex, 0);
     s32 moveNsbcaFileId = GetWorldFileId(worldIndex, 1);
-    mUnk_2270 = GetWorldFileId(worldIndex, 2);
+    mMapAnimationFileId = GetWorldFileId(worldIndex, 2);
     mMapNsbtaFileId = GetWorldFileId(worldIndex, 3);
     mMapNsbtpFileId = GetWorldFileId(worldIndex, 4);
     mTreeNsbmdFileId = GetWorldFileId(worldIndex, 5);
@@ -767,9 +767,9 @@ BOOL WorldMap::TryCreateModelsOrLocateTexture() {
     if (mMapNsbmd.InitModelRenderObject(FindSlotFileData(mapNsbmdFileId), 0, 0) == 0) {
         return FALSE;
     }
-    if (mUnk_2270 != 0) {
-        if (mUnk_c94.InitAnimationObjectAndCounter(&mMapNsbmd.mRenderObject, FindSlotFileData(mUnk_2270), 0, NULL) ==
-            0) {
+    if (mMapAnimationFileId != 0) {
+        if (mMapAnimation.InitAnimationObjectAndCounter(&mMapNsbmd.mRenderObject, FindSlotFileData(mMapAnimationFileId),
+                                                        0, NULL) == 0) {
             return FALSE;
         }
     }
@@ -1091,8 +1091,8 @@ s32 WorldMap::AdvanceOnExecute() {
                                       gFixedObjectPositions[positionIndex], NULL, NULL, NULL, NULL);
         }
     }
-    if (mUnk_2270 != 0) {
-        mUnk_c94.AdvanceAnimationFrame();
+    if (mMapAnimationFileId != 0) {
+        mMapAnimation.AdvanceAnimationFrame();
     }
     if (mMapNsbtaFileId != 0) {
         mMapNsbta.AdvanceAnimationFrame();

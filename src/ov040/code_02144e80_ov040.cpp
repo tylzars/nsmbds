@@ -91,12 +91,12 @@ BOOL KoopaKey::EnterCarriedStateOnContact() {
 }
 
 void KoopaKey::CreateTrackedEmitterPair() {
-    mUnk_520 = KeepOrAddEmitterEntry(mUnk_520, 0xcd, mPos, 0, 0, 0, 0);
-    mUnk_524 = KeepOrAddEmitterEntry(mUnk_524, 0xce, mPos, 0, 0, 0, 0);
+    mPairEmitterFirst = KeepOrAddEmitterEntry(mPairEmitterFirst, 0xcd, mPos, 0, 0, 0, 0);
+    mPairEmitterSecond = KeepOrAddEmitterEntry(mPairEmitterSecond, 0xce, mPos, 0, 0, 0, 0);
 }
 
 void KoopaKey::CreateTrackedEmitter() {
-    mUnk_528 = KeepOrAddEmitterEntry(mUnk_528, 0xcc, mPos, 0, 0, 0, 0);
+    mSingleEmitter = KeepOrAddEmitterEntry(mSingleEmitter, 0xcc, mPos, 0, 0, 0, 0);
 }
 
 BOOL KoopaKey::AdvancePathToMarkerThenDrop() {
@@ -104,34 +104,34 @@ BOOL KoopaKey::AdvancePathToMarkerThenDrop() {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         mVerticalAcceleration = -0x300;
-        u32 fallbackIndex = mUnk_518;
+        u32 fallbackIndex = mParamIndex;
         if (fallbackIndex >= 8) {
             fallbackIndex = 0;
         }
         mMoveSpeed = 0;
         PositionMarker *marker = (PositionMarker *) FindNextObjectOfKind(PROCESS_KIND_POSITION_MARKER, NULL);
-        mUnk_4c8.x = gNoMarkerPositionsByIndex[fallbackIndex][0];
-        mUnk_4c8.y = gNoMarkerPositionsByIndex[fallbackIndex][1];
-        mUnk_4c8.z = gNoMarkerPositionsByIndex[fallbackIndex][2];
+        mPathTargetPos.x = gNoMarkerPositionsByIndex[fallbackIndex][0];
+        mPathTargetPos.y = gNoMarkerPositionsByIndex[fallbackIndex][1];
+        mPathTargetPos.z = gNoMarkerPositionsByIndex[fallbackIndex][2];
         if (marker != NULL) {
             Vec3 *x = &marker->mPos;
-            mUnk_4c8.x = x->x;
-            mUnk_4c8.y = x->y;
-            mUnk_4c8.z = x->z;
-            mUnk_4c8.y = mUnk_4c8.y - 0x10000;
-            mUnk_4c8.x = mUnk_4c8.x - 0x8000;
+            mPathTargetPos.x = x->x;
+            mPathTargetPos.y = x->y;
+            mPathTargetPos.z = x->z;
+            mPathTargetPos.y = mPathTargetPos.y - 0x10000;
+            mPathTargetPos.x = mPathTargetPos.x - 0x8000;
         }
-        mUnk_4d8.StartPath(&mUnk_4c8, &mPos, 0x50000, 0x28);
-        mUnk_4c8.x = mUnk_4c8.x + 0x10000;
-        mUnk_520 = 0;
-        mUnk_524 = 0;
-        mUnk_528 = 0;
+        mPath.StartPath(&mPathTargetPos, &mPos, 0x50000, 0x28);
+        mPathTargetPos.x = mPathTargetPos.x + 0x10000;
+        mPairEmitterFirst = 0;
+        mPairEmitterSecond = 0;
+        mSingleEmitter = 0;
         CreateTrackedEmitterPair();
         CreateTrackedEmitter();
         StartSoundId(SE_OBJ_KEY_APP, &mPos);
     } else if (step != -1) {
         if (step == 1) {
-            if (mUnk_4d8.AdvancePath(&mPos) != 0) {
+            if (mPath.AdvancePath(&mPos) != 0) {
                 mVelocity.x = 0;
                 mMoveSpeed = 0;
                 mCollider.AddToColliderList();
@@ -177,14 +177,14 @@ BOOL KoopaKey::AdvancePathToMarkerThenDrop() {
 }
 
 BOOL KoopaKey::AdvanceBreakTilesDownUntilCount(u32 countLimit) {
-    gTileMapView->WriteTileValueFromTable(mUnk_4b8.x >> 12, -mUnk_4b8.y >> 12, 0, 0);
-    AddBreakTransientAndScore(mUnk_4b8.x, mUnk_4b8.y, 2, 1, 0, 3, 7);
-    Vector breakPos(mUnk_4b8);
+    gTileMapView->WriteTileValueFromTable(mBreakPos.x >> 12, -mBreakPos.y >> 12, 0, 0);
+    AddBreakTransientAndScore(mBreakPos.x, mBreakPos.y, 2, 1, 0, 3, 7);
+    Vector breakPos(mBreakPos);
     breakPos.z = mPos.z;
     CreateEmitters121And122At(breakPos);
-    mUnk_4b8.y = mUnk_4b8.y - 0x10000;
-    mUnk_532 = mUnk_532 + 1;
-    if (mUnk_532 >= countLimit) {
+    mBreakPos.y = mBreakPos.y - 0x10000;
+    mBreakCount = mBreakCount + 1;
+    if (mBreakCount >= countLimit) {
         return TRUE;
     }
     return FALSE;
@@ -194,66 +194,66 @@ BOOL KoopaKey::AdvanceCarriedState() {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mUnk_504 = 80;
+        mStepTimer = 80;
         mRotation.mAngleY = 0;
-        mUnk_530 = 0;
+        mCarriedState = 0;
         mUnk_51c = 0;
         StartZoomChange(0xc00, 30, 0, 0);
     } else if (step != -1) {
         if (GetObjectBySlot(data_ov000_020ca298)->mActionsBlocked != 0) {
-            mUnk_536 = 0;
+            mVisible = 0;
         }
-        switch (mUnk_530) {
+        switch (mCarriedState) {
             case 0:
                 if ((gCourseEndFlags & 0x80000) != 0) {
                     gCourseEndFlags |= 0x20000;
-                    if (IsNodeKindWorldFlagSet() == 0 || mUnk_518 == 0 || mUnk_518 == 2) {
-                        mUnk_4b8.x = mUnk_4c8.x;
-                        mUnk_4b8.y = mUnk_4c8.y;
-                        mUnk_4b8.z = mUnk_4c8.z;
-                        mUnk_4b8.x = mUnk_4b8.x + 0x10000;
-                        mUnk_4b8.y = mUnk_4b8.y + 0x40000;
+                    if (IsNodeKindWorldFlagSet() == 0 || mParamIndex == 0 || mParamIndex == 2) {
+                        mBreakPos.x = mPathTargetPos.x;
+                        mBreakPos.y = mPathTargetPos.y;
+                        mBreakPos.z = mPathTargetPos.z;
+                        mBreakPos.x = mBreakPos.x + 0x10000;
+                        mBreakPos.y = mBreakPos.y + 0x40000;
                         if ((mCreationParam & 1) != 0) {
-                            mUnk_50c = (gViewLeft[0] + (gViewWidth[0] + 0xa0000)) & 0x0ffff000;
+                            mScrollTargetX = (gViewLeft[0] + (gViewWidth[0] + 0xa0000)) & 0x0ffff000;
                         } else {
-                            mUnk_50c = (gViewLeft[0] + gViewWidth[0]) & 0x0ffff000;
+                            mScrollTargetX = (gViewLeft[0] + gViewWidth[0]) & 0x0ffff000;
                         }
-                        if (mUnk_518 != 5) {
-                            switch (mUnk_518) {
+                        if (mParamIndex != 5) {
+                            switch (mParamIndex) {
                                 case 0:
                                 case 3:
                                 case 4:
                                     break;
                                 case 1:
                                 case 2:
-                                    mUnk_4b8.y = mUnk_4b8.y + 0x10000;
+                                    mBreakPos.y = mBreakPos.y + 0x10000;
                                     break;
                             }
                             Vector z(0, 0, 0);
-                            mUnk_532 = z.x;
-                            mUnk_504 = 68;
-                            mUnk_530 = 2;
+                            mBreakCount = z.x;
+                            mStepTimer = 68;
+                            mCarriedState = 2;
                         } else {
-                            mUnk_504 = 68;
-                            mUnk_530 = 41;
+                            mStepTimer = 68;
+                            mCarriedState = 41;
                         }
                     } else {
-                        mUnk_530 = 30;
+                        mCarriedState = 30;
                     }
                 }
                 break;
             case 1:
                 break;
             case 2:
-                mUnk_504 = mUnk_504 - 1;
-                if (mUnk_504 == 0) {
-                    if (mUnk_532 == 0) {
+                mStepTimer = mStepTimer - 1;
+                if (mStepTimer == 0) {
+                    if (mBreakCount == 0) {
                         gCourseEndFlags |= 0x4000000;
                         gCourseSceneFlags |= COURSE_SCENE_FLAG_COUNTER_OFFSET;
                     }
-                    mUnk_504 = 8;
+                    mStepTimer = 8;
                     BOOL reachedCountLimit = FALSE;
-                    switch (mUnk_518) {
+                    switch (mParamIndex) {
                         case 0:
                             reachedCountLimit = AdvanceBreakTilesDownUntilCount(4);
                             break;
@@ -276,114 +276,114 @@ BOOL KoopaKey::AdvanceCarriedState() {
                             break;
                     }
                     if (reachedCountLimit != 0) {
-                        mUnk_504 = 31;
-                        mUnk_530 = 40;
+                        mStepTimer = 31;
+                        mCarriedState = 40;
                     }
                 }
                 break;
             case 40:
-                mUnk_504 = mUnk_504 - 1;
-                if (mUnk_504 == 0) {
+                mStepTimer = mStepTimer - 1;
+                if (mStepTimer == 0) {
                     StartZoomChange(0x1000, 20, 0, 0);
-                    data_ov000_020cacf4 = mUnk_50c;
+                    data_ov000_020cacf4 = mScrollTargetX;
                     gHorizontalToTargetActive = 1;
-                    if (mUnk_518 != 5) {
-                        mUnk_504 = 30;
+                    if (mParamIndex != 5) {
+                        mStepTimer = 30;
                     } else {
-                        mUnk_504 = 10;
+                        mStepTimer = 10;
                     }
-                    mUnk_530 = 3;
+                    mCarriedState = 3;
                 }
                 break;
             case 41:
-                mUnk_504 = mUnk_504 - 1;
-                if (mUnk_504 == 0) {
+                mStepTimer = mStepTimer - 1;
+                if (mStepTimer == 0) {
                     gCourseEndFlags |= 0x4000000;
-                    mUnk_504 = 8;
-                    mUnk_530 = 40;
+                    mStepTimer = 8;
+                    mCarriedState = 40;
                 }
                 break;
             case 3:
-                mUnk_504 = mUnk_504 - 1;
-                if (mUnk_504 == 0) {
+                mStepTimer = mStepTimer - 1;
+                if (mStepTimer == 0) {
                     gCourseEndFlags |= 0x40000;
-                    mUnk_530 = 4;
+                    mCarriedState = 4;
                 }
                 break;
             case 4:
-                if (gViewLeft[0] >= mUnk_50c - 0x50000) {
+                if (gViewLeft[0] >= mScrollTargetX - 0x50000) {
                     gCourseEndFlags &= ~0x40000;
                     if (IsNodeKindWorldFlagSet() == 0) {
-                        mUnk_530 = 5;
+                        mCarriedState = 5;
                     } else {
-                        mUnk_504 = 30;
-                        mUnk_530 = 10;
+                        mStepTimer = 30;
+                        mCarriedState = 10;
                     }
                 }
                 break;
             case 5:
-                if (gViewLeft[0] >= mUnk_50c - 0x38000) {
+                if (gViewLeft[0] >= mScrollTargetX - 0x38000) {
                     gCourseEndFlags |= 0x200000;
-                    mUnk_530 = 6;
+                    mCarriedState = 6;
                 }
                 break;
             case 6:
-                if (mUnk_50c == gViewLeft[0]) {
-                    gTileMapView->StoreScrollLimit((mUnk_50c << 4) >> 16, 1);
-                    gTileMapView->StoreScrollLimit((s16) ((mUnk_50c >> 12) + 0x100), 0);
+                if (mScrollTargetX == gViewLeft[0]) {
+                    gTileMapView->StoreScrollLimit((mScrollTargetX << 4) >> 16, 1);
+                    gTileMapView->StoreScrollLimit((s16) ((mScrollTargetX >> 12) + 0x100), 0);
                     gViewScrollMode = 1;
                     StartZoomChange(0xc00, 20, 0, 0);
-                    mUnk_530 = 7;
-                    mUnk_504 = 300;
+                    mCarriedState = 7;
+                    mStepTimer = 300;
                 }
                 break;
             case 7:
                 if ((gCourseEndFlags & 0x100000) != 0) {
                     gCourseEndFlags |= 0x10;
-                    mUnk_530 = 20;
+                    mCarriedState = 20;
                 }
                 break;
             case 8:
             case 9:
                 break;
             case 10:
-                mUnk_504 = mUnk_504 - 1;
-                if (mUnk_504 == 0) {
+                mStepTimer = mStepTimer - 1;
+                if (mStepTimer == 0) {
                     Vector soundPos(GetObjectBySlot(0)->mPos);
                     StartSoundId(SE_VOC_JRDM_UN_02, &soundPos);
                     ((PeachAndSign *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, NULL))->mAdvanceRequested = 1;
-                    mUnk_504 = 60;
-                    mUnk_530 = 11;
+                    mStepTimer = 60;
+                    mCarriedState = 11;
                 }
                 break;
             case 11:
-                mUnk_504 = mUnk_504 - 1;
-                if (mUnk_504 == 0) {
+                mStepTimer = mStepTimer - 1;
+                if (mStepTimer == 0) {
                     gCourseEndFlags |= 0x40000;
-                    mUnk_504 = 120;
-                    mUnk_530 = 12;
+                    mStepTimer = 120;
+                    mCarriedState = 12;
                 }
                 break;
             case 12:
-                mUnk_504 = mUnk_504 - 1;
-                if (mUnk_504 == 0) {
+                mStepTimer = mStepTimer - 1;
+                if (mStepTimer == 0) {
                     gCourseEndFlags |= 0x10;
-                    mUnk_530 = 20;
+                    mCarriedState = 20;
                 }
                 break;
             case 30:
                 if ((gCourseEndFlags & 0x20000) == 0) {
-                    mUnk_504 = 90;
-                    mUnk_530 = 31;
+                    mStepTimer = 90;
+                    mCarriedState = 31;
                 }
                 break;
             case 31:
-                mUnk_504 = mUnk_504 - 1;
-                if (mUnk_504 == 0) {
+                mStepTimer = mStepTimer - 1;
+                if (mStepTimer == 0) {
                     u32 courseEndFlags = gCourseEndFlags;
                     gScreenTransitionHolder.mScreenTransition.mPlacementKind = 3;
                     gCourseEndFlags = courseEndFlags | 0x10;
-                    mUnk_530 = 20;
+                    mCarriedState = 20;
                 }
                 break;
         }
@@ -450,11 +450,11 @@ s32 KoopaKey::TryInitOnCreate() {
         u16 roundedViewTop = ((u32) (gViewTop[0] << 4) >> 16) + 15 & 0xfff0;
         gTileMapView->CopyTileRegion(roundedViewLeft + 0x180, roundedViewTop, 0, roundedViewTop + 0x100);
     }
-    mUnk_4a4 = FindNextObjectOfKind(0x72, NULL)->mId;
-    mUnk_510 = FindObjectById(mUnk_4a4)->mCreationParam;
-    mUnk_518 = mUnk_510 & 0xf;
-    mUnk_514 = mUnk_510 >> 20 & 0xff;
-    if (mUnk_518 == 3) {
+    mParamObjectId = FindNextObjectOfKind(0x72, NULL)->mId;
+    mParamObjectParam = FindObjectById(mParamObjectId)->mCreationParam;
+    mParamIndex = mParamObjectParam & 0xf;
+    mUnk_514 = mParamObjectParam >> 20 & 0xff;
+    if (mParamIndex == 3) {
         Vector effectPos;
         ReactiveObject *blockObject = (ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_BLOCK, NULL);
         Vector *blockPos = &blockObject->mPos;
@@ -487,7 +487,7 @@ s32 KoopaKey::TryInitOnCreate() {
     SetCurrentFunc(&gKoopaKeyDefaultFuncEntry);
     mPendingReactions = 1;
     mIsExecuteHoldSkipped = 1;
-    mUnk_536 = 1;
+    mVisible = 1;
     return 1;
 }
 
@@ -522,7 +522,7 @@ void KoopaKey::UpdateCarriedPlacement() {
 }
 
 s32 KoopaKey::DrawObject() {
-    if (mUnk_536 != 0) {
+    if (mVisible != 0) {
         UpdateCarriedPlacement();
         Vector drawPos(mPos);
         Rotation drawRotation(mRotation);

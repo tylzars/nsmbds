@@ -5,11 +5,11 @@
 class Vector;
 
 struct ObjectEntry {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u32 mUnk_08;
+    /* 00 */ u16 mKindIndex;
+    /* 02 */ u16 mTileX;
+    /* 04 */ u16 mTileY;
+    /* 06 */ u16 mCreationFlagHandles;
+    /* 08 */ u32 mCreationParam;
 };
 
 struct Path {
@@ -25,22 +25,22 @@ struct Path {
 };
 
 struct Unk0209da0c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
+    /* 00 */ s32 mPosX;
+    /* 04 */ s32 mPosY;
+    /* 08 */ u16 mSortKey;
 };
 
 struct ObjectKindRow {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
+    /* 00 */ s16 mPosOffsetX;
+    /* 02 */ s16 mPosOffsetY;
+    /* 04 */ u16 mEndBoundsSizeX;
+    /* 06 */ u16 mEndBoundsSizeY;
+    /* 08 */ s16 mRectOffsetX;
+    /* 0a */ s16 mRectOffsetY;
+    /* 0c */ s16 mBoundsOffsetX;
+    /* 0e */ s16 mBoundsOffsetY;
+    /* 10 */ u16 mFlags;
+    /* 12 */ u16 mExtraFlags;
 };
 
 extern u16 data_0203c83c[];

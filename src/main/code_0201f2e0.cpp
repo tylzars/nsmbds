@@ -310,44 +310,44 @@ void LoadAndSetupCourseTables(s32 a, s32 b) {
         q = r;
         c = 0;
         for (u = 0; u < n; p++, q++, u++) {
-            d = (Unk0201f518 *) func_ov000_02098788(p->mUnk_00);
+            d = (Unk0201f518 *) func_ov000_02098788(p->mKindIndex);
             if (d->mUnk_01 != 0 && d->mUnk_01 != ((u8 *) gCourseTables[13])[d->mUnk_00]) {
                 *q = 0xff;
-                p->mUnk_00 = 0xffff;
+                p->mKindIndex = 0xffff;
                 continue;
             }
-            if (p->mUnk_00 == 0xd2) {
-                if (c < 32 && p->mUnk_08 != 0) {
-                    gCoinPositions[c].mUnk_00 = p->mUnk_02 << 16;
-                    gCoinPositions[c].mUnk_04 = -p->mUnk_04 << 16;
-                    gCoinPositions[c].mUnk_08 = p->mUnk_08;
+            if (p->mKindIndex == 0xd2) {
+                if (c < 32 && p->mCreationParam != 0) {
+                    gCoinPositions[c].mPosX = p->mTileX << 16;
+                    gCoinPositions[c].mPosY = -p->mTileY << 16;
+                    gCoinPositions[c].mSortKey = p->mCreationParam;
                     c++;
                 }
                 *q = 0xff;
-                p->mUnk_00 = 0xffff;
+                p->mKindIndex = 0xffff;
                 continue;
             }
-            if (gKindIndexRows[p->mUnk_00].mUnk_12 & 1) {
+            if (gKindIndexRows[p->mKindIndex].mExtraFlags & 1) {
                 if (func_0201f624_inline() != 0) {
                     *q = 0xff;
-                    p->mUnk_00 = 0xffff;
+                    p->mKindIndex = 0xffff;
                     continue;
                 }
             }
-            if (gKindIndexRows[p->mUnk_00].mUnk_12 & 2) {
+            if (gKindIndexRows[p->mKindIndex].mExtraFlags & 2) {
                 if (func_0201f624_inline() == 0) {
                     *q = 0xff;
-                    p->mUnk_00 = 0xffff;
+                    p->mKindIndex = 0xffff;
                     continue;
                 }
             }
-            k = GetProcessKindByKindIndex(p->mUnk_00);
+            k = GetProcessKindByKindIndex(p->mKindIndex);
             v1 = 1;
             if (k == 0x45 || k == 0x105) {
                 v1 = 0;
                 for (j = 0, g = data_02085a1c; j < 2; j++) {
                     if (k == w[j]) {
-                        u32 fl = p->mUnk_08;
+                        u32 fl = p->mCreationParam;
                         if (g != 0) {
                             if (fl & 0x10) {
                                 v1 = 1;
@@ -362,20 +362,20 @@ void LoadAndSetupCourseTables(s32 a, s32 b) {
             }
             if (v1 == 0) {
                 *q = 0xff;
-                p->mUnk_00 = 0xffff;
+                p->mKindIndex = 0xffff;
                 continue;
             }
-            if (gKindIndexRows[p->mUnk_00].mUnk_12 & 8) {
+            if (gKindIndexRows[p->mKindIndex].mExtraFlags & 8) {
                 *q = 31;
             } else {
-                v.x = p->mUnk_02 << 16;
-                v.y = -p->mUnk_04 << 16;
+                v.x = p->mTileX << 16;
+                v.y = -p->mTileY << 16;
                 *q = GetContainingRectId(&v);
             }
             if (*q < 32) {
                 gRectEntryCount[*q]++;
             } else {
-                p->mUnk_00 = 0xffff;
+                p->mKindIndex = 0xffff;
             }
         }
         m = n - 1;
@@ -385,23 +385,23 @@ void LoadAndSetupCourseTables(s32 a, s32 b) {
             sortP = (ObjectEntry *) gCourseTables[6];
             for (pos = 0; pos < left; pos++, sortP++, sortQ++) {
                 if (*(const u8 *) sortQ > *(sortQ + 1)) {
-                    save00 = sortP[0].mUnk_00;
-                    save02 = sortP[0].mUnk_02;
-                    save04 = sortP[0].mUnk_04;
-                    save06 = sortP[0].mUnk_06;
-                    save08 = sortP[0].mUnk_08;
+                    save00 = sortP[0].mKindIndex;
+                    save02 = sortP[0].mTileX;
+                    save04 = sortP[0].mTileY;
+                    save06 = sortP[0].mCreationFlagHandles;
+                    save08 = sortP[0].mCreationParam;
                     saveQ = sortQ[0];
-                    sortP[0].mUnk_00 = sortP[1].mUnk_00;
-                    sortP[0].mUnk_02 = sortP[1].mUnk_02;
-                    sortP[0].mUnk_04 = sortP[1].mUnk_04;
-                    sortP[0].mUnk_06 = sortP[1].mUnk_06;
-                    sortP[0].mUnk_08 = sortP[1].mUnk_08;
+                    sortP[0].mKindIndex = sortP[1].mKindIndex;
+                    sortP[0].mTileX = sortP[1].mTileX;
+                    sortP[0].mTileY = sortP[1].mTileY;
+                    sortP[0].mCreationFlagHandles = sortP[1].mCreationFlagHandles;
+                    sortP[0].mCreationParam = sortP[1].mCreationParam;
                     sortQ[0] = sortQ[1];
-                    sortP[1].mUnk_00 = save00;
-                    sortP[1].mUnk_02 = save02;
-                    sortP[1].mUnk_04 = save04;
-                    sortP[1].mUnk_06 = save06;
-                    sortP[1].mUnk_08 = save08;
+                    sortP[1].mKindIndex = save00;
+                    sortP[1].mTileX = save02;
+                    sortP[1].mTileY = save04;
+                    sortP[1].mCreationFlagHandles = save06;
+                    sortP[1].mCreationParam = save08;
                     sortQ[1] = saveQ;
                 }
             }
@@ -528,7 +528,7 @@ void RunObjectKindLoadFuncs(void) {
     p = (ObjectEntry *) gCourseTables[6];
     b = n;
     for (i = 0; i < b; i++) {
-        f[p->mUnk_00] = 1;
+        f[p->mKindIndex] = 1;
         p++;
     }
 

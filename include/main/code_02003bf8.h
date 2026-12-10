@@ -59,9 +59,9 @@ extern OamSourceEntry *gSubScreenEntryLists[7];
 
 void SetSecondLayoutSet(Unk02055978 *a, LayoutFile *layoutFile, void *rectTable);
 void GetFirstLayoutEntryPos(Unk02003bf8D *out, s32 idx);
-void AddMainOamEntriesAtEntryPos(s32 idx, void *sourceEntries, s32 flags, u8 c, u8 listRecordIndex, s32 scale,
+void AddMainOamEntriesAtEntryPos(s32 idx, void *sourceEntries, s32 flags, u8 addend, u8 listRecordIndex, s32 scale,
                                  u16 angle, void *rotationCenter, u8 h, s32 dx, s32 dy);
-void AddSubOamEntriesAtEntryPos(s32 idx, void *sourceEntries, s32 flags, u8 c, u8 listRecordIndex, s32 scale, u16 angle,
-                                void *rotationCenter, u8 h, s32 dx, s32 dy);
+void AddSubOamEntriesAtEntryPos(s32 idx, void *sourceEntries, s32 flags, u8 addend, u8 listRecordIndex, s32 scale,
+                                u16 angle, void *rotationCenter, u8 h, s32 dx, s32 dy);
 void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternateEntry, s32 useSubScreen,
-                                 PlaneVector *scale, u16 angle, s32 dx, s32 dy, u8 f, s32 flags);
+                                 PlaneVector *scale, u16 angle, s32 dx, s32 dy, u8 addend, s32 flags);

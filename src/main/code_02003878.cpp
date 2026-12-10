@@ -57,7 +57,7 @@ void SetSecondLayoutSet(Unk02055978 *a, LayoutFile *layoutFile, void *rectTable)
 }
 
 void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternateEntry, s32 useSubScreen,
-                                 PlaneVector *scale, u16 angle, s32 offsetX, s32 offsetY, u8 f, s32 flags) {
+                                 PlaneVector *scale, u16 angle, s32 offsetX, s32 offsetY, u8 addend, s32 flags) {
     OamSourceEntry oamSourceEntry;
     RotationCenter rotationCenter;
     s32 i;
@@ -141,9 +141,10 @@ void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternat
             oamSourceEntry.mUnk_04 = oamSourceEntry.mUnk_04 & ~0x3ff | alternateRecord->mUnk_08 & 0x3ff;
         }
         if (useSubScreen == 0) {
-            AddMainOamEntriesWithScale(&oamSourceEntry, x, y, flags, f, z1, scale, angle, &rotationCenter, 1);
+            AddMainOamEntriesWithScale(&oamSourceEntry, x, y, flags, addend, z1, scale, angle, &rotationCenter, 1);
         } else {
-            AddSubOamEntriesWithScale(&oamSourceEntry, x, y, flags, f, z2, (s32 *) scale, angle, &rotationCenter, 1);
+            AddSubOamEntriesWithScale(&oamSourceEntry, x, y, flags, addend, z2, (s32 *) scale, angle, &rotationCenter,
+                                      1);
         }
         sourceRecord++;
         alternateRecord++;
@@ -157,22 +158,22 @@ void GetFirstLayoutEntryPos(Unk02003bf8D *outPos, s32 entryIndex) {
     outPos->y = layoutEntries[entryIndex].mY;
 }
 
-void AddMainOamEntriesAtEntryPos(s32 entryIndex, void *sourceEntries, s32 flags, u8 c, u8 listRecordIndex, s32 scale,
-                                 u16 angle, void *rotationCenter, u8 h, s32 offsetX, s32 offsetY) {
+void AddMainOamEntriesAtEntryPos(s32 entryIndex, void *sourceEntries, s32 flags, u8 addend, u8 listRecordIndex,
+                                 s32 scale, u16 angle, void *rotationCenter, u8 h, s32 offsetX, s32 offsetY) {
     LayoutEntry *layoutEntries = gLayoutFiles[0]->mEntries;
     s32 x = layoutEntries[entryIndex].mX;
     s32 y = layoutEntries[entryIndex].mY;
-    AddMainOamEntriesWithScale((OamSourceEntry *) sourceEntries, x + offsetX, y + offsetY, flags, c, listRecordIndex,
-                               (PlaneVector *) scale, angle, (RotationCenter *) rotationCenter, h);
+    AddMainOamEntriesWithScale((OamSourceEntry *) sourceEntries, x + offsetX, y + offsetY, flags, addend,
+                               listRecordIndex, (PlaneVector *) scale, angle, (RotationCenter *) rotationCenter, h);
 }
 
-void AddSubOamEntriesAtEntryPos(s32 entryIndex, void *sourceEntries, s32 flags, u8 c, u8 listRecordIndex, s32 scale,
-                                u16 angle, void *rotationCenter, u8 h, s32 offsetX, s32 offsetY) {
+void AddSubOamEntriesAtEntryPos(s32 entryIndex, void *sourceEntries, s32 flags, u8 addend, u8 listRecordIndex,
+                                s32 scale, u16 angle, void *rotationCenter, u8 h, s32 offsetX, s32 offsetY) {
     LayoutEntry *layoutEntries = gLayoutFiles[1]->mEntries;
     s32 x = layoutEntries[entryIndex].mX;
     s32 y = layoutEntries[entryIndex].mY;
-    AddSubOamEntriesWithScale((OamSourceEntry *) sourceEntries, x + offsetX, y + offsetY, flags, c, listRecordIndex,
-                              (s32 *) scale, angle, (RotationCenter *) rotationCenter, h);
+    AddSubOamEntriesWithScale((OamSourceEntry *) sourceEntries, x + offsetX, y + offsetY, flags, addend,
+                              listRecordIndex, (s32 *) scale, angle, (RotationCenter *) rotationCenter, h);
 }
 
 void SubScreenAnimation::LoadSubScreen() {

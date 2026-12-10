@@ -635,10 +635,10 @@ void Kuribo::AdvanceFogTable() {
             mUnk_7db = 0;
             G3X_SetFog(1, 0, 2, 0x1800);
             mFogTableByte = 0x80;
-            u32 c = mFogTableByte;
-            u32 v = (c << 24) | (c << 16) | (c << 8) | c;
+            u32 fogByte = mFogTableByte;
+            u32 fogTableEntry = (fogByte << 24) | (fogByte << 16) | (fogByte << 8) | fogByte;
             for (s32 i = 0; i < 8; i++) {
-                mFogTable[i] = v;
+                mFogTable[i] = fogTableEntry;
             }
             G3X_SetFogTable(mFogTable);
             reg_G3X_FOG_COLOR = 0x1f7fff;
@@ -674,10 +674,10 @@ void Kuribo::AdvanceFogTable() {
                     }
                 }
             }
-            u32 c = mFogTableByte;
-            u32 v = (c << 24) | (c << 16) | (c << 8) | c;
+            u32 fogByte = mFogTableByte;
+            u32 fogTableEntry = (fogByte << 24) | (fogByte << 16) | (fogByte << 8) | fogByte;
             for (s32 i = 0; i < 8; i++) {
-                mFogTable[i] = v;
+                mFogTable[i] = fogTableEntry;
             }
             G3X_SetFogTable(mFogTable);
             break;
@@ -693,10 +693,10 @@ void Kuribo::AdvanceFogTable() {
                 mFogPulseTimer = 20;
                 mFogState = 4;
             }
-            u32 c = mFogTableByte;
-            u32 v = (c << 24) | (c << 16) | (c << 8) | c;
+            u32 fogByte = mFogTableByte;
+            u32 fogTableEntry = (fogByte << 24) | (fogByte << 16) | (fogByte << 8) | fogByte;
             for (s32 i = 0; i < 8; i++) {
-                mFogTable[i] = v;
+                mFogTable[i] = fogTableEntry;
             }
             G3X_SetFogTable(mFogTable);
             break;

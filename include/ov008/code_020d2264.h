@@ -136,7 +136,7 @@ public:
     /* 8d0 */ Unk020d2264D mRoamingModels[2];
     /* c00 */ ModelRender mMapNsbmd;
     /* c90 */ ModelRender *mMapNsbmdPtr;
-    /* c94 */ AnimationHolder mUnk_c94;
+    /* c94 */ AnimationHolder mMapAnimation;
     /* cc0 */ AnimationHolder mMapNsbta;
     /* cec */ AnimationHolder mMapNsbtp;
     /* d18 */ ModelRender mTreeNsbmd;
@@ -220,7 +220,7 @@ public:
     /* 2258 */ Unk020d2264C mRevealObjects[2];
     /* 2268 */ s32 mRequiredCount;
     /* 226c */ s32 mScriptIndex;
-    /* 2270 */ s32 mUnk_2270;
+    /* 2270 */ s32 mMapAnimationFileId;
     /* 2274 */ s32 mMapNsbtaFileId;
     /* 2278 */ s32 mMapNsbtpFileId;
     /* 227c */ s32 mTreeNsbmdFileId;

@@ -271,10 +271,10 @@ BOOL FlagGate::IsEveryEntryInZoneFlagged() {
     FindZoneRectById(mEntryZoneId, zoneRect);
     s32 rectRight = zoneRect[0] + zoneRect[2];
     s32 rectBottom = zoneRect[1] - zoneRect[3];
-    for (; entry->mUnk_00 != 0xffff; entry++, entryFlag++) {
-        s32 entryColumn = entry->mUnk_02 << 16;
-        s32 entryRow = -(entry->mUnk_04 << 16);
-        if ((gKindIndexRows[entry->mUnk_00].mUnk_10 & 0x2000) == 0 && zoneRect[0] <= entryColumn &&
+    for (; entry->mKindIndex != 0xffff; entry++, entryFlag++) {
+        s32 entryColumn = entry->mTileX << 16;
+        s32 entryRow = -(entry->mTileY << 16);
+        if ((gKindIndexRows[entry->mKindIndex].mFlags & 0x2000) == 0 && zoneRect[0] <= entryColumn &&
             entryColumn <= rectRight && zoneRect[1] >= entryRow && entryRow >= rectBottom) {
             if ((*entryFlag & 8) == 0) {
                 return FALSE;

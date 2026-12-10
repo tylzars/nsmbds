@@ -319,7 +319,7 @@ BOOL Mominoki::AdvanceFallState(s32 a) {
         s32 containingRect[4];
         s32 v4 = mBoundsOffset.mY << 12;
         s32 v5 = mEndBoundsSize.mY << 11;
-        if (FindRectById(mContainingRectId, containingRect) == 0) {
+        if (FindRectById(mContainingRectId, containingRect) == NULL) {
             return TRUE;
         }
         PlaneVector v6;

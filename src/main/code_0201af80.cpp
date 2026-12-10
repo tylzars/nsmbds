@@ -140,7 +140,8 @@ s32 LineAttachment::TrySnapToLineByKind(Unk0201cd7c *line, s32 topResult, s32 li
         tableColumn = 1;
     }
     u8 lineKind = line->mUnk_50;
-    s32 snapped = (this->*gLineSnapHandlers.mUnk_00[lineKind][tableColumn])(line, topResult, lineFlags, 0, extendEnds);
+    s32 snapped =
+        (this->*gLineSnapHandlers.mSnapHandlers[lineKind][tableColumn])(line, topResult, lineFlags, 0, extendEnds);
     if (snapped != 0) {
         mLineKind = lineKind;
         if (mTileContact != NULL) {
@@ -175,7 +176,7 @@ s32 LineAttachment::TrySnapToLineByKindWithWrap(Unk0201cd7c *line, s32 topResult
         tableColumn = 1;
     }
     lineKind = line->mUnk_50;
-    handlerEntry = &gLineSnapHandlers.mUnk_00[lineKind][tableColumn];
+    handlerEntry = &gLineSnapHandlers.mSnapHandlers[lineKind][tableColumn];
     snapped = (this->*handlerEntry[0])(line, topResult, lineFlags, 0, extendEnds);
     if (snapped == 0) {
         wrapMask = gWrapMask;
