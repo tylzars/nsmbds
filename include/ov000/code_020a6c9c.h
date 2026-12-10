@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-s32 ComputeFixedScaleByIndex(s32 a, s32 b);
-BOOL IsTileKindAtFixedPos(s32 a, s32 b, u32 c);
+s32 ComputeFixedScaleByIndex(s32 value, s32 index);
+BOOL IsTileKindAtFixedPos(s32 posX, s32 posY, u32 expectedKind);
 
 extern const s32 gFixedScaleFactors[5];

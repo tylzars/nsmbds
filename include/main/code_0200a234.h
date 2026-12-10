@@ -105,9 +105,9 @@ public:
     virtual ~Vector();
 };
 
-s32 func_ov000_0209c590(Vector &pos, Vector *b, s32 c, BOOL d);
-BOOL TryFindTileTopBelow(Vector &pos, Vector *b);
-void CreateCoinTileEmitter(Vector &pos, u32 b);
+s32 func_ov000_0209c590(Vector &pos, Vector *prevPos, s32 rippleAmplitudeIndex, BOOL startSpraySound);
+BOOL TryFindTileTopBelow(Vector &pos, Vector *out);
+void CreateCoinTileEmitter(Vector &pos, u32 tileValue);
 void SetEndKpjrPos(Vector &position);
 void CreateWithVelocityAtThis(Vector &pos, Vector *b);
 BOOL AddKindThreeProjectile(Vector &pos, u8 b);

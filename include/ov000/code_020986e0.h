@@ -43,7 +43,7 @@ BOOL TryAddPosXAndFlagDirection(SlotPlayer *a, s32 b);
 void TryAddClampedPosX(SlotPlayer *a, s32 b);
 BOOL func_ov011_0212bb90(SlotPlayer *a);
 Vector func_ov011_0212bbdc(SlotPlayer *a);
-BOOL func_ov000_020a6c9c(void *a);
+BOOL func_ov000_020a6c9c(void *tileContact);
 class Rotation;
 class Process;
 Process *CreateWithStartValues(u16 kind, u32 param, Vector *position, Rotation *rotation, s32 *scale, s8 *ownerSlot);
@@ -52,16 +52,16 @@ BOOL IsColliderOffViewTop(s32 ownerY, Collider *collider, s32 slot);
 
 void ResolveSlideOrThrownContact(Collider *ownCollider, Collider *otherCollider);
 void RecordPlayerContact(Collider *ownCollider, Collider *otherCollider);
-BOOL TryCreateTileRunProcess(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, s8 g);
+BOOL TryCreateTileRunProcess(s32 posX, s32 posY, u32 c, u32 d, u8 e, u8 f, s8 g);
 u32 AdvanceRandomAndSetCallerWrapper(void);
-void func_ov000_0209a990(Vector *a, u32 b, s32 c);
-void AddScoreAtPosition(Vector *position, u32 b, s32 slot);
+void func_ov000_0209a990(Vector *position, u32 scoreIndex, s32 slot);
+void AddScoreAtPosition(Vector *position, u32 scoreIndex, s32 slot);
 void AddCoinTransient(Vector *position, u32 coinIndex, s32 slot);
 void AddScoreAboveSlotPlayer(s32 scoreIndex, s32 slot);
-void AddScoreAtPositionUnlessTwoSlots(Vector *position, u32 b, s32 slot);
-u8 GetNearestVerticalSignBit(void *a, Vector *b);
-u8 GetNearestHorizontalSignBit(void *a, Vector *b);
-BOOL IsBoundsOutsideRectById(Vector *a, const BoundsRect *b, u32 c);
+void AddScoreAtPositionUnlessTwoSlots(Vector *position, u32 scoreIndex, s32 slot);
+u8 GetNearestVerticalSignBit(void *a, Vector *position);
+u8 GetNearestHorizontalSignBit(void *a, Vector *position);
+BOOL IsBoundsOutsideRectById(Vector *position, const BoundsRect *bounds, u32 rectId);
 
 class Process;
 class SlotPlayer;
@@ -330,9 +330,9 @@ class SlotPlayer;
 
 extern "C" {}
 
-u16 func_ov000_02099590(u32 a);
-u16 *func_ov000_02098788(u32 a);
-s32 GetTileValueAtFixedPos(s32 a, s32 b);
+u16 func_ov000_02099590(u32 index);
+u16 *func_ov000_02098788(u32 index);
+s32 GetTileValueAtFixedPos(s32 posX, s32 posY);
 s32 GetBlueShellSlideKind(ColliderObject *a);
 BOOL TryUnlinkObject(SlotPlayer *a, ReactiveObject *b);
 void CreateEmitters121And122At(Vector &a);
@@ -372,13 +372,13 @@ struct Unk0209dab8C {
 class TileMapView;
 BOOL AddTransientForSlotToPool(s8 a, Vector *b, s8 c);
 
-void CreateTimedBumpAndAddScore(s32 a, s32 b, u8 c, u32 d, u8 e, s8 f, u16 g);
-void AddBreakTransientAndScore(s32 a, s32 b, u32 c, s32 d, u8 e, s8 f, u16 g);
+void CreateTimedBumpAndAddScore(s32 posX, s32 posY, u8 c, u32 d, u8 e, s8 f, u16 g);
+void AddBreakTransientAndScore(s32 posX, s32 posY, u32 c, s32 d, u8 e, s8 f, u16 g);
 u32 AddStrikeAtTile(s32 strikeX, s32 strikeY);
-BOOL ResolveTileStrike(u32 a, s32 b, u32 c, s32 d, u8 e, u8 f, s8 g, u8 h);
-BOOL WriteTileAndBreakBlock(u32 a, s32 b, u32 c, s32 d, u8 e, s8 f, u8 g);
-void ClearTileCreateCoin(u32 a, u32 b, s32 c);
-void CreateFallingBlockOrPlatform(u32 a, s32 b, s32 c);
+BOOL ResolveTileStrike(u32 posX, s32 posY, u32 c, s32 d, u8 e, u8 f, s8 slot, u8 h);
+BOOL WriteTileAndBreakBlock(u32 posX, s32 posY, u32 c, s32 d, u8 e, s8 f, u8 g);
+void ClearTileCreateCoin(u32 posX, u32 posY, s32 c);
+void CreateFallingBlockOrPlatform(u32 posX, s32 posY, s32 c);
 void CreateRandomViewTopObjectCreator(void);
 
 extern TileMapView *gTileMapView;
@@ -441,16 +441,17 @@ extern "C" {}
 void InitFogAndClearTables(void);
 void ResetPrevViewAndCreateEntryObjects(s32 slot);
 void DecrementEntryTimersAndClearFlags(void);
-Unk0209bf10B *CreateObjectByKind(u32 a, u32 b, Vector *c);
-Unk0209bf10B *CreateObjectFromEntry(ObjectEntry *a, Unk0209b040B *b, u8 *c, u16 *d, u8 e, s32 f);
-BOOL IsEntryInSlotView(ObjectEntry *a, Unk0209b040B *b, s32 c);
-void CreateEntriesAtEdge(EntryScanRange *a, s32 b, s32 c);
-void CreateEntryObjectsForSlotView(s32 a);
+Unk0209bf10B *CreateObjectByKind(u32 kindIndex, u32 startValues, Vector *position);
+Unk0209bf10B *CreateObjectFromEntry(ObjectEntry *entry, Unk0209b040B *kindRow, u8 *entryFlags, u16 *entryTimer,
+                                    u8 containingRectId, s32 f);
+BOOL IsEntryInSlotView(ObjectEntry *entry, Unk0209b040B *kindRow, s32 slot);
+void CreateEntriesAtEdge(EntryScanRange *scanRange, s32 slot, s32 c);
+void CreateEntryObjectsForSlotView(s32 slot);
 void AdvanceEntryObjects(void);
-void CreateObjectForEachEntry(s32 a);
+void CreateObjectForEachEntry(s32 slot);
 void CreateEntryObjectsByRectId(s32 slot);
 void CreateEntryObjectsFromRectTable(s32 slot);
-void CreateEntryObjectsForSlot(s32 slot, BOOL b);
+void CreateEntryObjectsForSlot(s32 slot, BOOL useRectTable);
 
 extern s32 gPrevZoom[2];
 extern u8 gEntryFlagTable[];

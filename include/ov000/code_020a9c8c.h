@@ -14,8 +14,8 @@ struct UndersideSlopeProfile {
 };
 
 u32 GetTileValueAt(u32 coordColumn, u16 coordRow);
-s32 TrySetBestTileType(void *a, s32 b);
-BOOL TryGetTopBounds(void *a, Vector *b);
+s32 TrySetBestTileType(void *a, s32 tileType);
+BOOL TryGetTopBounds(void *a, Vector *out);
 
 class TileMapView;
 extern "C" {
