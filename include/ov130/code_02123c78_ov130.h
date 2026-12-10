@@ -17,11 +17,6 @@ struct Unk02124000A {
     ~Unk02124000A() {}
 };
 
-typedef struct Unk02123e40 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-} Unk02123e40;
-
 extern u8 gSlideRowByPlayerCountAndPlayer[][4];
 
 NNSG3dResFileHeader *AcquireFileHeader(ReferenceCountedFile *referenceCountedFile);
