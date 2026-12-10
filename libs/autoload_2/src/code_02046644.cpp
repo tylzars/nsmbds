@@ -2744,7 +2744,7 @@ void *func_02047c0c(void *a, s32 b, void *c) {
     u32 s;
 
     s = ExchangeHeapBits(data_0208b7fc, 0x8000);
-    ExchangeHeapBits(data_0208b7fc, s | 0x2000);
+    ExchangeHeapBits(data_0208b7fc, s | HEAP_FLAG_LOCK_ANY_PROC_MODE);
     if (c == 0) {
         c = AllocFromHeapEx(data_0208b7fc, b, 0x20);
     } else {

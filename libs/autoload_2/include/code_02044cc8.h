@@ -29,6 +29,11 @@ typedef struct Unk0208514c {
     /* 3c */ u32 (*mUnk_3c)(struct Heap *self, s32 a);
 } Unk0208514c;
 
+#define HEAP_FLAG_ALLOC_HOOK 0x400
+#define HEAP_FLAG_FREE_HOOK 0x800
+#define HEAP_FLAG_LOCK_ANY_PROC_MODE 0x2000
+#define HEAP_FLAG_HALT_ON_ZERO_RESULT 0x4000
+
 class Heap {
 public:
     virtual Heap *func_v0();

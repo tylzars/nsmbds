@@ -154,7 +154,7 @@ void InitHeapFields(Heap *self, void *start, void *extent, Heap *parent) {
     self->mExtent = (u32) extent;
     self->mParent = parent;
     self->mBits = 0;
-    self->mBits = 0x4000;
+    self->mBits = HEAP_FLAG_HALT_ON_ZERO_RESULT;
 }
 
 Heap *InitExpHeapWithMutex(Heap *self, void *a, s32 b, Heap *c, NNSFndHeapHandle d) {
@@ -313,7 +313,7 @@ Heap *CreateFrameHeap(s32 a, Heap *b) {
 }
 
 void LockHeap(Heap *self) {
-    if (OS_GetProcMode() != 31 && !(self->mBits & 0x2000)) {
+    if (OS_GetProcMode() != 31 && !(self->mBits & HEAP_FLAG_LOCK_ANY_PROC_MODE)) {
         HaltWithRegisters();
     }
     self->Lock();
@@ -380,10 +380,10 @@ void *AllocFromHeapEx(Heap *self, u32 a, s32 b) {
         a = GetHeapAllocatableSize(self, b);
     }
     r = self->AllocBlock(a, b);
-    if (gAllocHook != NULL && (self->mBits & 0x400)) {
+    if (gAllocHook != NULL && (self->mBits & HEAP_FLAG_ALLOC_HOOK)) {
         gAllocHook(self, r, a, b);
     }
-    if (r == NULL && (self->mBits & 0x4000)) {
+    if (r == NULL && (self->mBits & HEAP_FLAG_HALT_ON_ZERO_RESULT)) {
         HaltWithRegisters();
     }
     UnlockHeap(self);
@@ -504,7 +504,7 @@ void FreeToHeap(Heap *self, void *a) {
         return;
     }
     LockHeap(self);
-    if (gFreeHook != NULL && (self->mBits & 0x800)) {
+    if (gFreeHook != NULL && (self->mBits & HEAP_FLAG_FREE_HOOK)) {
         gFreeHook(self, a);
     }
     self->FreeBlock(a);

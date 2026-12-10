@@ -61,7 +61,7 @@ s32 AdjustHeap(Heap *heap) {
 
     LockHeap(heap);
     result = heap->ShrinkToUsed();
-    if (result == 0 && (heap->mBits & 0x4000)) {
+    if (result == 0 && (heap->mBits & HEAP_FLAG_HALT_ON_ZERO_RESULT)) {
         HaltWithRegisters();
     }
     UnlockHeap(heap);

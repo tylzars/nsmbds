@@ -531,7 +531,7 @@ void *LoadOpenFileStreamed(FSFile *a, s32 b) {
             r = AllocFromHeapExWrapper(h, s, 4);
             if (r != 0) {
                 t = ExchangeHeapBits(g, 0);
-                ExchangeHeapBits(g, t & ~0x4000);
+                ExchangeHeapBits(g, t & ~HEAP_FLAG_HALT_ON_ZERO_RESULT);
                 m = AllocFromHeapExWrapper(g, n - 4, -4);
                 if (m != 0) {
                     MI_CpuCopy8(&v1[1], m, 4);
