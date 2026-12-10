@@ -32,9 +32,9 @@ extern Collider gModelProjectileCollider;
 
 extern Vector gDrawScale;
 extern PlaneVector data_ov010_0212af9c;
-extern PlaneVector data_ov010_0212afa8;
-extern Vector data_ov010_0212afc0;
-extern Vector data_ov010_0212afd0;
+extern PlaneVector gSlopeFollowHalfExtents;
+extern Vector gDrawPosition;
+extern Vector gDrawModelScale;
 extern Vector gContactPosition;
 
 class SceneDriver : public WorldObject {
@@ -899,9 +899,9 @@ extern s16 gThrottledPartsLive;
 
 extern u16 gZoomHoldTimer;
 
-extern s32 data_ov010_0212af60;
+extern s32 gContactHalfOverlapRow;
 
-extern s32 data_ov010_0212af68;
+extern s32 gContactHalfOverlapRowLimit;
 
 extern ProjectilePool *gProjectilePool;
 

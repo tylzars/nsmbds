@@ -136,9 +136,9 @@ extern const s32 gPowerChangeScaleRows[7][7];
 extern const s32 gPowerChangeOffsetRows[7][7];
 extern StartAnimationRow gStartAnimationTable[];
 extern const SecondAnimationRow gSecondAnimationTable[];
-extern const u32 data_ov010_0212274c[2][2];
-extern const u32 data_ov010_0212275c[2][2];
-extern const u32 data_ov010_0212276c[2][2];
-extern const u32 data_ov010_0212277c[2][2];
+extern const u32 gWaitAnimationFileEntries[2][2];
+extern const u32 gWalkAnimationFileEntries[2][2];
+extern const u32 gRunAnimationFileEntries[2][2];
+extern const u32 gJumpedAnimationFileEntries[2][2];
 
 Process *CreateSlotPlayer(void);

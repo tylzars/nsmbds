@@ -9,5 +9,5 @@ extern const u32 data_ov010_021227bc[][2];
 extern const u32 data_ov010_021226d8[];
 extern const u32 data_ov010_021226e0[];
 extern const u32 data_ov010_021226e8[];
-extern const s32 data_ov010_02122d84[32];
-extern const s32 data_ov010_02122d04[32];
+extern const s32 gHangAnimationSpeeds[32];
+extern const s32 gWallAnimationSpeeds[32];

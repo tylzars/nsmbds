@@ -6,4 +6,4 @@
 class SlotPlayer;
 
 extern const s32 data_ov010_02122e04[2][17];
-extern const s32 data_ov010_02122948[2][5];
+extern const s32 gVerticalTargetTables[2][5];

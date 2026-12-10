@@ -4,5 +4,5 @@
 
 struct BoundsRect;
 
-extern const BoundsRect data_ov010_021228c4;
-extern const BoundsRect data_ov010_021228d4;
+extern const BoundsRect gSecondColliderBoundsPower0;
+extern const BoundsRect gSecondColliderBoundsDefault;

@@ -1791,13 +1791,13 @@ gTimerDigitBurstCircles1 kind:data(any) addr:0x02122710
 data_ov010_0212271c kind:data(any) addr:0x0212271c
 data_ov010_0212272c kind:data(any) addr:0x0212272c
 data_ov010_0212273c kind:data(any) addr:0x0212273c
-data_ov010_0212274c kind:data(any) addr:0x0212274c
+gWaitAnimationFileEntries kind:data(any) addr:0x0212274c
 data_ov010_02122750 kind:data(any) addr:0x02122750
-data_ov010_0212275c kind:data(any) addr:0x0212275c
+gWalkAnimationFileEntries kind:data(any) addr:0x0212275c
 data_ov010_02122760 kind:data(any) addr:0x02122760
-data_ov010_0212276c kind:data(any) addr:0x0212276c
+gRunAnimationFileEntries kind:data(any) addr:0x0212276c
 data_ov010_02122770 kind:data(any) addr:0x02122770
-data_ov010_0212277c kind:data(any) addr:0x0212277c
+gJumpedAnimationFileEntries kind:data(any) addr:0x0212277c
 data_ov010_02122780 kind:data(any) addr:0x02122780
 data_ov010_0212278c kind:data(any) addr:0x0212278c
 data_ov010_0212279c kind:data(any) addr:0x0212279c
@@ -1814,34 +1814,34 @@ gTimerDigitBurstCircles2 kind:data(any) addr:0x0212285c
 data_ov010_02122874 kind:data(any) addr:0x02122874
 data_ov010_0212288c kind:data(any) addr:0x0212288c
 data_ov010_021228a8 kind:data(word[7]) addr:0x021228a8
-data_ov010_021228c4 kind:data(any) addr:0x021228c4
-data_ov010_021228d4 kind:data(any) addr:0x021228d4
+gSecondColliderBoundsPower0 kind:data(any) addr:0x021228c4
+gSecondColliderBoundsDefault kind:data(any) addr:0x021228d4
 gSoundIdByPower kind:data(any) addr:0x021228e4
-data_ov010_02122904 kind:data(any) addr:0x02122904
-data_ov010_02122924 kind:data(any) addr:0x02122924
-data_ov010_02122948 kind:data(any) addr:0x02122948
-data_ov010_02122970 kind:data(any) addr:0x02122970
+gSurfaceRippleAmplitudeIndices kind:data(any) addr:0x02122904
+gTimerDigitBurstCircles3 kind:data(any) addr:0x02122924
+gVerticalTargetTables kind:data(any) addr:0x02122948
+gEntranceInvulnerableTimers kind:data(any) addr:0x02122970
 gStarRollSideBoundsTable kind:data(any) addr:0x0212299c
 gTimerDigitBurstCircles4 kind:data(any) addr:0x021229cc
 gJumpStartAnimationTable kind:data(any) addr:0x021229fc
-data_ov010_02122a34 kind:data(any) addr:0x02122a34
-data_ov010_02122a70 kind:data(any) addr:0x02122a70
+gTimerDigitBurstCircles5 kind:data(any) addr:0x02122a34
+gRandomEmitterIdRows kind:data(any) addr:0x02122a70
 gCenterTransientOffsetXTable kind:data(any) addr:0x02122aac
 data_ov010_02122aec kind:data(any) addr:0x02122aec
 gTimerDigitBurstCircles6 kind:data(any) addr:0x02122b2c
 gTimerDigitBurstCircles7 kind:data(any) addr:0x02122b74
-data_ov010_02122bc8 kind:data(any) addr:0x02122bc8
+gTimerDigitBurstCircles8 kind:data(any) addr:0x02122bc8
 gTimerDigitBurstCircles9 kind:data(any) addr:0x02122c28
 gPowerTable kind:data(any) addr:0x02122c94
-data_ov010_02122d04 kind:data(any) addr:0x02122d04
-data_ov010_02122d84 kind:data(any) addr:0x02122d84
+gWallAnimationSpeeds kind:data(any) addr:0x02122d04
+gHangAnimationSpeeds kind:data(any) addr:0x02122d84
 data_ov010_02122e04 kind:data(any) addr:0x02122e04
 gPowerChangeScaleRows kind:data(any) addr:0x02122e8c
 gPowerChangeOffsetRows kind:data(any) addr:0x02122f50
-data_ov010_02123014 kind:data(any) addr:0x02123014
+gPowerBoundsSetRow4 kind:data(any) addr:0x02123014
 gPowerBoundsSetRow0 kind:data(any) addr:0x02123114
 gPowerBoundsSetRows1256 kind:data(any) addr:0x02123214
-data_ov010_02123314 kind:data(any) addr:0x02123314
+gPowerBoundsSetRow3 kind:data(any) addr:0x02123314
 __sinit_code_020cd5c8_ov010.cpp kind:function(arm,size=0x4) addr:0x02123414 local
 __sinit_code_020cdd1c_ov010.cpp kind:function(arm,size=0x80) addr:0x02123418 local
 __sinit_code_020cf544_ov010.cpp kind:function(arm,size=0x90) addr:0x02123498 local
@@ -2718,11 +2718,11 @@ _ZTV11RoundBanner kind:data(word[22]) addr:0x02127838
 @4896 kind:data(any) addr:0x02128440 local
 @4890 kind:data(any) addr:0x02128448 local
 @4884 kind:data(any) addr:0x02128450 local
-data_ov010_02128458 kind:data(word[3]) addr:0x02128458
+gSlotPlayerRecord kind:data(word[3]) addr:0x02128458
 _ZTV15JumpStartParams kind:data(word[4]) addr:0x02128464
 _ZTV19SpinJumpStartParams kind:data(word[4]) addr:0x02128474
-data_ov010_02128484 kind:data(word[4]) addr:0x02128484
-data_ov010_02128494 kind:data(word[5]) addr:0x02128494
+gJumpStageEndAnimationTables kind:data(word[4]) addr:0x02128484
+gJumpStage1And2EndAnimationTable kind:data(word[5]) addr:0x02128494
 gJumpKindFallAnimationTable kind:data(word[7]) addr:0x021284a8
 gJumpKindEndAnimationTable kind:data(word[7]) addr:0x021284c4
 _ZTV10SlotPlayer kind:data(word[73]) addr:0x021284e0
@@ -2830,18 +2830,18 @@ handlers$3723 kind:bss(size=0x38) addr:0x0212aee8 local
 handlers$3690 kind:bss(size=0x38) addr:0x0212af20 local
 _ZGVstartFuncs$9011 kind:bss addr:0x0212af58 local
 _ZGVsetupFuncs$9083 kind:bss addr:0x0212af5c local
-data_ov010_0212af60 kind:bss addr:0x0212af60
+gContactHalfOverlapRow kind:bss addr:0x0212af60
 gContactSide kind:bss addr:0x0212af64
-data_ov010_0212af68 kind:bss addr:0x0212af68
+gContactHalfOverlapRowLimit kind:bss addr:0x0212af68
 @5833 kind:bss addr:0x0212af6c local
 @5924 kind:bss addr:0x0212af78 local
 @6507 kind:bss addr:0x0212af84 local
 @6711 kind:bss addr:0x0212af90 local
 data_ov010_0212af9c kind:bss addr:0x0212af9c
-data_ov010_0212afa8 kind:bss addr:0x0212afa8
+gSlopeFollowHalfExtents kind:bss addr:0x0212afa8
 @6712 kind:bss addr:0x0212afb4 local
-data_ov010_0212afc0 kind:bss addr:0x0212afc0
-data_ov010_0212afd0 kind:bss addr:0x0212afd0
+gDrawPosition kind:bss addr:0x0212afc0
+gDrawModelScale kind:bss addr:0x0212afd0
 gContactPosition kind:bss addr:0x0212afe0
 startFuncs$9011 kind:bss addr:0x0212aff0 local
 setupFuncs$9083 kind:bss(size=0xb0) addr:0x0212b0a0 local

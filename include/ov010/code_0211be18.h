@@ -10,10 +10,10 @@ typedef struct BurstCircle {
 
 extern const BurstCircle gTimerDigitBurstCircles1;
 extern const BurstCircle gTimerDigitBurstCircles2[2];
-extern const BurstCircle data_ov010_02122924[3];
+extern const BurstCircle gTimerDigitBurstCircles3[3];
 extern const BurstCircle gTimerDigitBurstCircles4[4];
-extern const BurstCircle data_ov010_02122a34[5];
+extern const BurstCircle gTimerDigitBurstCircles5[5];
 extern const BurstCircle gTimerDigitBurstCircles6[6];
 extern const BurstCircle gTimerDigitBurstCircles7[7];
-extern const BurstCircle data_ov010_02122bc8[8];
+extern const BurstCircle gTimerDigitBurstCircles8[8];
 extern const BurstCircle gTimerDigitBurstCircles9[9];

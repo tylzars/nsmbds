@@ -811,8 +811,8 @@ const PowerRow gPowerTable[7] = {
     {&data_ov011_0212e2f8, &gPowerBoundsSetRow0, &data_ov010_021227cc, 1, 0},
     {&data_ov011_0212e338, &gPowerBoundsSetRows1256, &data_ov010_0212272c, 0, 0},
     {&data_ov011_0212e338, &gPowerBoundsSetRows1256, &data_ov010_0212272c, 0, 1},
-    {&data_ov011_0212e378, &data_ov010_02123314, &data_ov010_0212273c, 0, 0},
-    {&data_ov011_0212e2b8, &data_ov010_02123014, &data_ov010_0212271c, 1, 0},
+    {&data_ov011_0212e378, &gPowerBoundsSetRow3, &data_ov010_0212273c, 0, 0},
+    {&data_ov011_0212e2b8, &gPowerBoundsSetRow4, &data_ov010_0212271c, 1, 0},
     {&data_ov011_0212e338, &gPowerBoundsSetRows1256, &data_ov010_0212272c, 0, 0},
     {&data_ov011_0212e338, &gPowerBoundsSetRows1256, &data_ov010_0212272c, 0, 0},
 };
@@ -945,7 +945,7 @@ static inline SlotPlayerFn func_ov010_02115aac_inline12() {
     return &SlotPlayer::AdvanceGroundMove;
 }
 
-s32 data_ov010_02128494[5] = {0xa, 0xa, 0xa, 0xa, 0xa};
+s32 gJumpStage1And2EndAnimationTable[5] = {0xa, 0xa, 0xa, 0xa, 0xa};
 
 static inline SlotPlayerFn func_ov010_0211c61c_inline1() {
     return &SlotPlayer::AdvanceExitDoor;
@@ -959,7 +959,7 @@ static inline SlotPlayerFn func_ov010_02110dc0_inline1() {
     return &SlotPlayer::AdvanceAddProjectile;
 }
 
-const PowerBoundsSet data_ov010_02123014 = {{
+const PowerBoundsSet gPowerBoundsSetRow4 = {{
     {0x344001, -0x2000, 0x1000, 0},
     {0x1740005, -0x1000, 0, 0x6000},
     {0x340009, 0x3000, 0x4000, 0x3000},
@@ -1054,7 +1054,7 @@ static inline SlotPlayerFn func_ov010_02112a20_inline1() {
     return &SlotPlayer::AdvanceSpinJump;
 }
 
-const s32 data_ov010_02122d04[32] = {
+const s32 gWallAnimationSpeeds[32] = {
     0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1200, 0x1400, 0x1600, 0x1800,
     0x1a00, 0x1c00, 0x1e00, 0x2000, 0x2200, 0x2400, 0x2600, 0x2800, 0x2a00, 0x2c00, 0x2e00,
     0x3000, 0x3200, 0x3400, 0x3600, 0x3800, 0x3a00, 0x3c00, 0x3e00, 0x4000, 0x4200,
@@ -1064,7 +1064,7 @@ static inline SlotPlayerFn func_ov010_02119b24_inline1() {
     return &SlotPlayer::AdvanceDeath;
 }
 
-Vector data_ov010_0212afc0;
+Vector gDrawPosition;
 
 static inline SlotPlayerFn func_ov010_02115aac_inline47() {
     return &SlotPlayer::AdvanceGroundMove;
@@ -1106,8 +1106,8 @@ static inline SlotPlayerFn func_ov010_02111888_inline12() {
     return &SlotPlayer::AdvanceSquat;
 }
 
-const s32 data_ov010_02122948[2][5] = {{-0x4000, -0x2000, -0x2800, -0x6000, -0x8000},
-                                       {-0x1000, -0x800, -0xc00, -0x1800, -0x2000}};
+const s32 gVerticalTargetTables[2][5] = {{-0x4000, -0x2000, -0x2800, -0x6000, -0x8000},
+                                         {-0x1000, -0x800, -0xc00, -0x1800, -0x2000}};
 
 static inline SlotPlayerFn func_ov010_021135b8_inline13() {
     return &SlotPlayer::AdvanceFall;
@@ -1117,7 +1117,7 @@ static inline SlotPlayerFn func_ov010_0210dd94_inline7() {
     return &SlotPlayer::AdvanceSwim;
 }
 
-const BurstCircle data_ov010_02122a34[5] = {
+const BurstCircle gTimerDigitBurstCircles5[5] = {
     {0x3d000, -0x28000, 0x12}, {0xb1000, -0x3d000, 0xc},  {0xd8000, -0x20000, 0xa},
     {0x64000, -0x3d000, 0x12}, {0x8a000, -0x28000, 0x12},
 };
@@ -1179,7 +1179,7 @@ StartAnimationRow gStartAnimationTable[148] = {
     {0x6e6, 0x4b, 0x40000000, 0xa, 0x0},
 };
 
-const s32 data_ov010_02122d84[32] = {
+const s32 gHangAnimationSpeeds[32] = {
     0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1200, 0x1400, 0x1600, 0x1800,
     0x1a00, 0x1c00, 0x1e00, 0x2000, 0x2200, 0x2400, 0x2600, 0x2800, 0x2a00, 0x2c00, 0x2e00,
     0x3000, 0x3200, 0x3400, 0x3600, 0x3800, 0x3a00, 0x3c00, 0x3e00, 0x4000, 0x4200,
@@ -1192,7 +1192,7 @@ static inline SlotPlayerFn func_ov010_0210e85c_inline() {
     return &SlotPlayer::AdvanceCarryThrow;
 }
 
-Vector data_ov010_0212afd0;
+Vector gDrawModelScale;
 static inline SlotPlayerFn func_ov010_021135b8_inline14() {
     return &SlotPlayer::AdvanceFall;
 }
@@ -1217,13 +1217,13 @@ static inline SlotPlayerFn func_ov010_0211e670_inline10() {
     return &SlotPlayer::AdvanceDefaultAction;
 }
 
-const BurstCircle data_ov010_02122924[3] = {
+const BurstCircle gTimerDigitBurstCircles3[3] = {
     {0x3d000, -0x28000, 0x14},
     {0xcd000, -0x1c000, 0xa},
     {0x84000, -0x43000, 0x14},
 };
 
-const BoundsRect data_ov010_021228d4 = {0x1000, 0x2000, 0x3000, 0x2000};
+const BoundsRect gSecondColliderBoundsDefault = {0x1000, 0x2000, 0x3000, 0x2000};
 
 static inline SlotPlayerFn func_ov010_02112a20_inline4() {
     return &SlotPlayer::AdvanceSpinJump;
@@ -1305,7 +1305,7 @@ static inline SlotPlayerFn func_ov010_02115aac_inline62() {
     return &SlotPlayer::AdvanceGroundMove;
 }
 
-const s32 data_ov010_02122904[8] = {
+const s32 gSurfaceRippleAmplitudeIndices[8] = {
     1, 2, 2, 3, 0, 2, 2, 2,
 };
 static inline SlotPlayerFn func_ov010_02115aac_inline40() {
@@ -1315,7 +1315,7 @@ static inline SlotPlayerVoidNoArgFn func_ov010_0211f5f0_inline() {
     return &SlotPlayer::StartExitPipeUpShort;
 }
 
-const BurstCircle data_ov010_02122bc8[8] = {
+const BurstCircle gTimerDigitBurstCircles8[8] = {
     {0x3d000, -0x28000, 0x10}, {0xb1000, -0x36000, 0xc},  {0x47000, -0x50000, 0x10}, {0xd8000, -0x21000, 0xc},
     {0x8a000, -0x4b000, 0x10}, {0x8a000, -0x1e000, 0x10}, {0x64000, -0x37000, 0x10}, {0xd8000, -0x21000, 0xc},
 };
@@ -1340,8 +1340,8 @@ static inline SlotPlayerFn func_ov010_02115aac_inline71() {
     return &SlotPlayer::AdvanceGroundMove;
 }
 
-s32 *data_ov010_02128484[4] = {gJumpKindEndAnimationTable, data_ov010_02128494, data_ov010_02128494,
-                               gJumpKindEndAnimationTable};
+s32 *gJumpStageEndAnimationTables[4] = {gJumpKindEndAnimationTable, gJumpStage1And2EndAnimationTable,
+                                        gJumpStage1And2EndAnimationTable, gJumpKindEndAnimationTable};
 
 static inline SlotPlayerFn func_ov010_02111888_inline13() {
     return &SlotPlayer::AdvanceSquat;
@@ -1472,7 +1472,7 @@ static inline SlotPlayerFn func_ov010_021135b8_inline31() {
     return &SlotPlayer::AdvanceFall;
 }
 
-const s16 data_ov010_02122970[22] = {
+const s16 gEntranceInvulnerableTimers[22] = {
     -1, -1, -1, 0x23, 0x23, 0x23, 0x23, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0x23, 0x23, 0x23, 0x23, -1, -1,
 };
 
@@ -1516,7 +1516,7 @@ static inline SlotPlayerFn func_ov010_0210dd94_inline20() {
     return &SlotPlayer::AdvanceSwim;
 }
 
-ProcessKindRecord data_ov010_02128458 = {{CreateSlotPlayer, 0x15, 0x1c}, LoadSlotPlayerFiles};
+ProcessKindRecord gSlotPlayerRecord = {{CreateSlotPlayer, 0x15, 0x1c}, LoadSlotPlayerFiles};
 
 static inline SlotPlayerFn func_ov010_02115aac_inline45() {
     return &SlotPlayer::AdvanceGroundMove;
@@ -1558,7 +1558,7 @@ static inline SlotPlayerFn func_ov010_0211b408_inline() {
     return &SlotPlayer::AdvanceTimeUp;
 }
 
-const BoundsRect data_ov010_021228c4 = {0x2000, 0x3000, 0x5000, 0x3000};
+const BoundsRect gSecondColliderBoundsPower0 = {0x2000, 0x3000, 0x5000, 0x3000};
 
 static inline SlotPlayerFn func_ov010_021106d8_inline6() {
     return &SlotPlayer::AdvanceKnockBackLight;
@@ -1616,7 +1616,7 @@ static inline SlotPlayerFn func_ov010_0210b5ec_inline2() {
     return &SlotPlayer::AdvanceTreeOrRopeClimb;
 }
 
-PlaneVector data_ov010_0212afa8(0x6000, 0x6000);
+PlaneVector gSlopeFollowHalfExtents(0x6000, 0x6000);
 
 static inline SlotPlayerVoidNoArgFn func_ov010_0211f3f8_inline() {
     return &SlotPlayer::StartEntranceBehindLayer;
@@ -1633,10 +1633,10 @@ static inline SlotPlayerFn func_ov010_02111180_inline14() {
 static inline SlotPlayerFn func_ov010_021135b8_inline29() {
     return &SlotPlayer::AdvanceFall;
 }
-s32 data_ov010_0212af68;
-s32 data_ov010_0212af60;
+s32 gContactHalfOverlapRowLimit;
+s32 gContactHalfOverlapRow;
 
-const PowerBoundsSet data_ov010_02123314 = {{
+const PowerBoundsSet gPowerBoundsSetRow3 = {{
     {0x4306001, -0x11000, 0x10000, 0},
     {0x16703005, -0x11000, 0x10000, 0x69000},
     {0x16302009, 0x6000, 0x64000, 0x14000},
@@ -1667,7 +1667,7 @@ static inline SlotPlayerFn func_ov010_02112a20_inline2() {
     return &SlotPlayer::AdvanceSpinJump;
 }
 
-const u32 data_ov010_02122a70[3][5] = {
+const u32 gRandomEmitterIdRows[3][5] = {
     {0x47, 0x48, 0x49, 0x4a, 0x4b}, {0x42, 0x43, 0x44, 0x45, 0x46}, {0x3d, 0x3e, 0x3f, 0x40, 0x41}};
 
 static inline SlotPlayerFn func_ov010_02112a20_inline3() {
@@ -1782,13 +1782,13 @@ PlaneVector data_ov010_0212af9c(0x6000, 0x4000);
 
 Vector gContactPosition(0, 0, 0);
 
-static inline BOOL func_ov010_02120130_inline(u32 a) {
-    if ((a & 0x2a) != 0) {
-        if ((a & 0x15) != 0) {
-            return 1;
+static inline BOOL HasContactOnBothSides(u32 contactFlags) {
+    if ((contactFlags & TILE_CONTACT_SIDE_LEFT_MASK) != 0) {
+        if ((contactFlags & TILE_CONTACT_SIDE_RIGHT_MASK) != 0) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL GrowingPartQuadBar::AdvanceTimerBlinkAndRequestEnd(s32 funcArgument) {
@@ -1848,8 +1848,8 @@ void SlotPlayer::StartAnm(s32 animationIndex, s32 blendFlag, s32 startFrameKind,
     u32 entryIndex;
     switch (mAnimationIndex) {
         case PLAYER_ANIMATION_WAIT:
-            entryIndex = data_ov010_0212274c[tableSetIndex][0];
-            fileId = data_ov010_0212274c[tableSetIndex][1];
+            entryIndex = gWaitAnimationFileEntries[tableSetIndex][0];
+            fileId = gWaitAnimationFileEntries[tableSetIndex][1];
             break;
         case PLAYER_ANIMATION_WALK:
             switch (mPower) {
@@ -1858,8 +1858,8 @@ void SlotPlayer::StartAnm(s32 animationIndex, s32 blendFlag, s32 startFrameKind,
                     fileId = 0x6e0;
                     break;
                 default:
-                    entryIndex = data_ov010_0212275c[tableSetIndex][0];
-                    fileId = data_ov010_0212275c[tableSetIndex][1];
+                    entryIndex = gWalkAnimationFileEntries[tableSetIndex][0];
+                    fileId = gWalkAnimationFileEntries[tableSetIndex][1];
                     break;
             }
             break;
@@ -1870,8 +1870,8 @@ void SlotPlayer::StartAnm(s32 animationIndex, s32 blendFlag, s32 startFrameKind,
                     fileId = 0x6e0;
                     break;
                 default:
-                    entryIndex = data_ov010_0212276c[tableSetIndex][0];
-                    fileId = data_ov010_0212276c[tableSetIndex][1];
+                    entryIndex = gRunAnimationFileEntries[tableSetIndex][0];
+                    fileId = gRunAnimationFileEntries[tableSetIndex][1];
                     break;
             }
             break;
@@ -1899,8 +1899,8 @@ void SlotPlayer::StartAnm(s32 animationIndex, s32 blendFlag, s32 startFrameKind,
             break;
         case PLAYER_ANIMATION_JUMPED:
             if (mModelIndex == 1) {
-                entryIndex = data_ov010_0212277c[tableSetIndex][0];
-                fileId = data_ov010_0212277c[tableSetIndex][1];
+                entryIndex = gJumpedAnimationFileEntries[tableSetIndex][0];
+                fileId = gJumpedAnimationFileEntries[tableSetIndex][1];
             } else {
                 entryIndex = row->mEntryIndex;
             }
@@ -2171,7 +2171,7 @@ void SlotPlayer::SaveAnimationAndStartPowerGrow() {
     mSavedAnimationSpeed = GetAnimationSpeed();
     mSavedAnimationFrame = GetAnimationFrame();
     if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0 ||
-        func_ov010_02120130_inline(mMainTileContact.mContactFlags) != 0) {
+        HasContactOnBothSides(mMainTileContact.mContactFlags) != 0) {
         StartPowerRevert(0);
         return;
     }
@@ -2196,7 +2196,7 @@ void SlotPlayer::SaveAnimationAndStartPowerGrow() {
 
 BOOL SlotPlayer::AdvancePowerGrow() {
     if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0 ||
-        func_ov010_02120130_inline(mMainTileContact.mContactFlags) != 0) {
+        HasContactOnBothSides(mMainTileContact.mContactFlags) != 0) {
         StartPowerRevert(mCharacterModel.GetAnimationFrameIndexFixed());
         return TRUE;
     }
@@ -2214,7 +2214,7 @@ BOOL SlotPlayer::AdvancePowerGrow() {
         mMainTileContact.RefreshPlayerContacts((Unk020a94c8D *) this);
         data_ov000_020cab18 = 0;
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) != 0 ||
-            func_ov010_02120130_inline(mMainTileContact.mContactFlags) != 0) {
+            HasContactOnBothSides(mMainTileContact.mContactFlags) != 0) {
             StartPowerRevert(mCharacterModel.GetAnimationFrameIndexFixed());
             return TRUE;
         }
@@ -4234,13 +4234,13 @@ void SlotPlayer::CreateTimerDigitScoreBurst() {
             row = &gTimerDigitBurstCircles2[1 - mUnk_b6a];
             break;
         case 3:
-            row = &data_ov010_02122924[2 - mUnk_b6a];
+            row = &gTimerDigitBurstCircles3[2 - mUnk_b6a];
             break;
         case 4:
             row = &gTimerDigitBurstCircles4[3 - mUnk_b6a];
             break;
         case 5:
-            row = &data_ov010_02122a34[4 - mUnk_b6a];
+            row = &gTimerDigitBurstCircles5[4 - mUnk_b6a];
             break;
         case 6:
             row = &gTimerDigitBurstCircles6[5 - mUnk_b6a];
@@ -4249,7 +4249,7 @@ void SlotPlayer::CreateTimerDigitScoreBurst() {
             row = &gTimerDigitBurstCircles7[6 - mUnk_b6a];
             break;
         case 8:
-            row = &data_ov010_02122bc8[7 - mUnk_b6a];
+            row = &gTimerDigitBurstCircles8[7 - mUnk_b6a];
             break;
         case 9:
             row = &gTimerDigitBurstCircles9[8 - mUnk_b6a];
@@ -5722,7 +5722,7 @@ void SlotPlayer::SetupByEntranceType(u8 entranceType) {
         return;
     }
     (this->*setupFuncs[entranceType])();
-    s16 tableValue = data_ov010_02122970[entranceType];
+    s16 tableValue = gEntranceInvulnerableTimers[entranceType];
     if (tableValue >= 0) {
         mInvulnerableTimer = tableValue;
     }
@@ -7306,7 +7306,7 @@ void SlotPlayer::StartWallAnimationBySpeedSign() {
     s32 moveSpeed = mMoveSpeed;
     startFrameKind = 1;
     blendFlag = 0;
-    animationSpeed = data_ov010_02122d04[((moveSpeed < 0 ? -moveSpeed : moveSpeed) >> 8) & 0x1f];
+    animationSpeed = gWallAnimationSpeeds[((moveSpeed < 0 ? -moveSpeed : moveSpeed) >> 8) & 0x1f];
     if (moveSpeed != 0) {
         switch (mPower) {
             case SLOT_PLAYER_STATE_POWER_GIANT: {
@@ -7416,7 +7416,7 @@ void SlotPlayer::StartHangAnimationBySpeedSign() {
     s32 blendFlag = 0;
     s32 animationSpeed;
     s32 moveSpeed = mMoveSpeed;
-    animationSpeed = data_ov010_02122d84[((moveSpeed < 0 ? -moveSpeed : moveSpeed) >> 8) & 0x1f];
+    animationSpeed = gHangAnimationSpeeds[((moveSpeed < 0 ? -moveSpeed : moveSpeed) >> 8) & 0x1f];
     if (IsGiantInJump(this) != 0) {
         animationSpeed >>= 1;
         if (animationSpeed < 0x1000) {
@@ -8231,7 +8231,7 @@ BOOL SlotPlayer::TryLandFromFall() {
                         tableColumn = 0;
                         break;
                 }
-                StartAnm(data_ov010_02128484[jumpStage][tableColumn], 0, 0, 0x1000, 0);
+                StartAnm(gJumpStageEndAnimationTables[jumpStage][tableColumn], 0, 0, 0x1000, 0);
                 if (mJumpStage == 2) {
                     CreateEmitterUnlessSurfaceBit();
                 }
@@ -10288,10 +10288,10 @@ BOOL SlotPlayer::AdvanceSlip(s32 b) {
                 const BoundsRect *v9;
                 switch (mPower) {
                     case 0:
-                        v9 = &data_ov010_021228c4;
+                        v9 = &gSecondColliderBoundsPower0;
                         break;
                     default:
-                        v9 = &data_ov010_021228d4;
+                        v9 = &gSecondColliderBoundsDefault;
                         break;
                 }
                 s32 v11 = MUL_FIXED12_ROUNDED(v9->mOffsetY, mPowerScale);
@@ -12196,7 +12196,7 @@ s32 SlotPlayer::ComputeContactSide(SlotPlayer *other) {
     Vector *otherPos = &other->mPos;
     s32 otherVerticalPosition = otherPos->y;
     s32 thisVerticalPosition = thisPos->y;
-    if (thisVerticalPosition != otherVerticalPosition && data_ov010_0212af60 < data_ov010_0212af68) {
+    if (thisVerticalPosition != otherVerticalPosition && gContactHalfOverlapRow < gContactHalfOverlapRowLimit) {
         if (thisVerticalPosition < otherVerticalPosition) {
             return 3;
         }
@@ -12685,11 +12685,11 @@ void Collider::ResolveSlotObjectContact(Collider *self, Collider *otherCollider)
     if (func_ov010_02109614_inline2(firstObject) || func_ov010_02109614_inline2(secondObject)) {
         return;
     }
-    data_ov010_0212af60 = j < 0 ? -j : j;
+    gContactHalfOverlapRow = j < 0 ? -j : j;
     if (j > k) {
-        data_ov010_0212af68 = MUL_FIXED12_ROUNDED(firstObject->mPowerRecord->mScale, 0x4000);
+        gContactHalfOverlapRowLimit = MUL_FIXED12_ROUNDED(firstObject->mPowerRecord->mScale, 0x4000);
     } else {
-        data_ov010_0212af68 = MUL_FIXED12_ROUNDED(secondObject->mPowerRecord->mScale, 0x4000);
+        gContactHalfOverlapRowLimit = MUL_FIXED12_ROUNDED(secondObject->mPowerRecord->mScale, 0x4000);
     }
     gContactSide = firstObject->ComputeContactSide(secondObject);
     if ((u16) (self->mPrevContactCategoryBits & 1) == 0) {
@@ -13216,8 +13216,8 @@ void SlotPlayer::RefreshColliderFromPowerTable() {
     mColliderOffset.mY = tableRow->mBoundsRect->mOffsetY;
     if (mMainTileContact.mSlopeFollowActive != 0) {
         s32 powerScale = mPowerScale;
-        s32 v3 = MUL_FIXED12_ROUNDED(data_ov010_0212afa8.mY, powerScale);
-        s32 v4 = MUL_FIXED12_ROUNDED(data_ov010_0212afa8.mX, powerScale);
+        s32 v3 = MUL_FIXED12_ROUNDED(gSlopeFollowHalfExtents.mY, powerScale);
+        s32 v4 = MUL_FIXED12_ROUNDED(gSlopeFollowHalfExtents.mX, powerScale);
         mCollider.mParams.mHalfWidth = v4;
         mCollider.mParams.mHalfHeight = v3;
     } else {
@@ -13257,8 +13257,8 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
         f = rowExtents->mHalfHeight;
     } else {
         s32 v5 = mPowerScale;
-        e = MUL_FIXED12_ROUNDED(data_ov010_0212afa8.mX, v5);
-        f = MUL_FIXED12_ROUNDED(data_ov010_0212afa8.mY, v5);
+        e = MUL_FIXED12_ROUNDED(gSlopeFollowHalfExtents.mX, v5);
+        f = MUL_FIXED12_ROUNDED(gSlopeFollowHalfExtents.mY, v5);
     }
     switch (mAnimationIndex) {
         case PLAYER_ANIMATION_HIPSR:
@@ -14504,7 +14504,7 @@ void SlotPlayer::UpdateTargetVerticalSpeed() {
     SlotPlayerFn v3 = func_ov010_0210dd94_inline10();
     const s32 *verticalSpeedTable;
     if (func_ov010_02105558_inline2(&mCurrentFunc, &v3)) {
-        verticalSpeedTable = data_ov010_02122948[0];
+        verticalSpeedTable = gVerticalTargetTables[0];
     } else {
         verticalSpeedTable = mVerticalTargetTable;
     }
@@ -16142,7 +16142,7 @@ void SlotPlayer::RefreshSpeedTables(u8 b) {
         v1 = mSpeedTableIndex;
     }
     mVerticalAccelerationTable = data_ov010_02122e04[v1];
-    mVerticalTargetTable = data_ov010_02122948[mSpeedTableIndex];
+    mVerticalTargetTable = gVerticalTargetTables[mSpeedTableIndex];
 }
 
 BOOL SlotPlayer::TryEnterStruggleState() {
@@ -17588,7 +17588,7 @@ void SlotPlayer::CreateEmittersOnSurfaceBitFlip() {
             if (data_ov000_020cace0[mOwnerSlot] == 1) {
                 if (((mContactFlags & 0x400000) != 0 && (mPrevContactFlags & 0x400000) == 0) ||
                     ((mContactFlags & 0x400000) == 0 && (mPrevContactFlags & 0x400000) != 0)) {
-                    AddSurfaceRipple(mPos.x, data_ov010_02122904[mPower]);
+                    AddSurfaceRipple(mPos.x, gSurfaceRippleAmplitudeIndices[mPower]);
                 }
             }
         }
@@ -17872,7 +17872,7 @@ void SlotPlayer::CreateSingleEmitterAtBody() {
 void SlotPlayer::CreateRandomEmitterRowAtPoint(Vector *emitterPos) {
     s32 i;
     u32 rowIndex = ((AdvanceRandomAndSetCaller() & 0x7fff) * 3) >> 15;
-    const u32 *idRow = data_ov010_02122a70[rowIndex];
+    const u32 *idRow = gRandomEmitterIdRows[rowIndex];
     for (i = 0; i < 5; i++) {
         CreateEmitterAt(*idRow, emitterPos);
         idRow++;
@@ -18197,17 +18197,17 @@ void SlotPlayer::DrawModelWithViewFlag() {
     if (gWrapLevel == 1) {
         v1 = mUnk_7b5 == 0;
         DrawModel(v1);
-        if (data_ov010_0212afc0.x < 0x30000) {
-            data_ov010_0212afc0.x += 0x100000;
-            matrix->mRows[3].x = data_ov010_0212afc0.x;
+        if (gDrawPosition.x < 0x30000) {
+            gDrawPosition.x += 0x100000;
+            matrix->mRows[3].x = gDrawPosition.x;
             DrawModel(v1);
             return;
         }
-        if (data_ov010_0212afc0.x <= 0xd0000) {
+        if (gDrawPosition.x <= 0xd0000) {
             return;
         }
-        data_ov010_0212afc0.x -= 0x100000;
-        matrix->mRows[3].x = data_ov010_0212afc0.x;
+        gDrawPosition.x -= 0x100000;
+        matrix->mRows[3].x = gDrawPosition.x;
         DrawModel(v1);
         return;
     }
@@ -18216,13 +18216,13 @@ void SlotPlayer::DrawModelWithViewFlag() {
     } else if (func_ov010_020fd00c_inline(this)) {
         drawFlag = FALSE;
     } else {
-        drawFlag = IsBoundsOutsideView(&data_ov010_0212afc0, &mViewBounds, mOwnerSlot);
+        drawFlag = IsBoundsOutsideView(&gDrawPosition, &mViewBounds, mOwnerSlot);
     }
     DrawModel(drawFlag);
 }
 
 void SlotPlayer::DrawModel(s32 drawFlag) {
-    mCharacterModel.Draw(&gScratchMatrix, &data_ov010_0212afd0, mPaletteRow, drawFlag,
+    mCharacterModel.Draw(&gScratchMatrix, &gDrawModelScale, mPaletteRow, drawFlag,
                          (u16) ((mDiffuseColor.mChannels[0] >> 8) | ((mDiffuseColor.mChannels[1] >> 8) << 5) |
                                 ((mDiffuseColor.mChannels[2] >> 8) << 10)),
                          (u16) ((mAmbientColor.mChannels[0] >> 8) | ((mAmbientColor.mChannels[1] >> 8) << 5) |
@@ -18248,29 +18248,29 @@ BOOL SlotPlayer::DrawObject() {
     if (func_ov010_020fcacc_inline1(this)) {
         PlaceAtSlotObject();
     }
-    data_ov010_0212afc0.x = mPos.x;
-    data_ov010_0212afc0.y = mPos.y;
-    data_ov010_0212afc0.z = mPos.z;
+    gDrawPosition.x = mPos.x;
+    gDrawPosition.y = mPos.y;
+    gDrawPosition.z = mPos.z;
     func_ov010_02105640_inline(
-        data_ov010_0212afd0,
+        gDrawModelScale,
         func_ov010_020fcacc_inline3(func_ov010_020fcacc_inline3(mScale.x, mDrawScaleFactor), mDrawScaleXZFactor),
         func_ov010_020fcacc_inline3(
             func_ov010_020fcacc_inline3(func_ov010_020fcacc_inline3(mScale.y, mDrawScaleFactor), mDrawScaleYFactor),
             mScaleYFactor),
         func_ov010_020fcacc_inline3(func_ov010_020fcacc_inline3(mScale.z, mDrawScaleFactor), mDrawScaleXZFactor));
     Rotation v1(mRotation);
-    CallWrapPositionFunc(&data_ov010_0212afc0, &v1, 1);
+    CallWrapPositionFunc(&gDrawPosition, &v1, 1);
     switch (mAnimationIndex) {
         case PLAYER_ANIMATION_LOW_WALK:
-            data_ov010_0212afc0.y += 0x4000;
+            gDrawPosition.y += 0x4000;
             break;
         case PLAYER_ANIMATION_DOOR_WALK:
             break;
         default:
-            data_ov010_0212afc0.y -= 0x1000;
+            gDrawPosition.y -= 0x1000;
             break;
     }
-    data_ov010_0212afc0.y = data_ov010_0212afc0.y + mModelVerticalOffset;
+    gDrawPosition.y = gDrawPosition.y + mModelVerticalOffset;
     s32 v5 = 0;
     if (func_ov010_020fcacc_inline2(this, func_ov010_02115aac_inline73())) {
         v4 = 0;
@@ -18313,9 +18313,9 @@ BOOL SlotPlayer::DrawObject() {
     ConcatTranslationMatrix(&gScratchMatrix, 0, -v4, 0);
     ConcatRotationMatrixZ(&gScratchMatrix, v1.mAngleZ);
     v3 = gScratchMatrix;
-    func_020449f8(&gScratchMatrix, data_ov010_0212afd0.x, data_ov010_0212afd0.y, data_ov010_0212afd0.z);
+    func_020449f8(&gScratchMatrix, gDrawModelScale.x, gDrawModelScale.y, gDrawModelScale.z);
     mAttachMatrix = gScratchMatrix;
-    WriteTranslationMatrix(&gScratchMatrix, data_ov010_0212afc0.x, data_ov010_0212afc0.y, data_ov010_0212afc0.z);
+    WriteTranslationMatrix(&gScratchMatrix, gDrawPosition.x, gDrawPosition.y, gDrawPosition.z);
     MTX_Concat43(&v3, &gScratchMatrix, &gScratchMatrix);
     if ((mUnk_77c & 0x1000) != 0) {
         mCharacterModel.mDrawFlags |= CHARACTER_MODEL_DRAW_FLAG_PART_INDEX_LOW;
