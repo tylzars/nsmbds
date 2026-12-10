@@ -31,9 +31,9 @@ ProcessKindRecord data_ov054_0216d9c4 = {{func_ov054_021592cc, 0xfd, 0x6c}, 0};
 
 inline Vector::Vector() {}
 
-Unk0216d9f4Fn gRotatingBlockRotateFuncEntry = &RotatingBlock::AdvanceRotating;
-Unk0216d9f4Fn gRotatingBlockBumpUpFuncEntry = &RotatingBlock::AdvanceBumpUp;
-Unk0216d9f4Fn gRotatingBlockBumpDownFuncEntry = &RotatingBlock::AdvanceBumpDown;
+RotatingBlockFn gRotatingBlockRotateFuncEntry = &RotatingBlock::AdvanceRotating;
+RotatingBlockFn gRotatingBlockBumpUpFuncEntry = &RotatingBlock::AdvanceBumpUp;
+RotatingBlockFn gRotatingBlockBumpDownFuncEntry = &RotatingBlock::AdvanceBumpDown;
 
 Process *CreateRotatingBlock(void) {
     return new RotatingBlock;
@@ -47,7 +47,7 @@ Process *func_ov054_021592cc(void) {
     return new UnkStruct_0216db08;
 }
 
-BOOL RotatingBlock::SetCurrentFunc(Unk0216d9f4Fn *a) {
+BOOL RotatingBlock::SetCurrentFunc(RotatingBlockFn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;

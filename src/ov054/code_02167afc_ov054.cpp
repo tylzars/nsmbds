@@ -15,13 +15,13 @@
 #include "main/code_0201f624.h"
 #include "main/code_020204d0.h"
 
-Unk0217084cFn gFlagGateDefaultFuncEntry = &FlagGate::NopHandler;
-Unk0217084cFn gWriteOnAllFlagsFuncEntry = &FlagGate::AdvanceWriteOnAllFlags;
-Unk0217084cFn gWriteOnAnyFlagFuncEntry = &FlagGate::AdvanceWriteOnAnyFlag;
-Unk0217084cFn gWriteRandomFlagFuncEntry = &FlagGate::AdvanceWriteRandomFlag;
-Unk0217084cFn gWriteTimedFlagFuncEntry = &FlagGate::AdvanceWriteTimedFlag;
-Unk0217084cFn gWriteOnPlayerConditionsFuncEntry = &FlagGate::AdvanceWriteOnPlayerConditions;
-Unk0217084cFn gWriteFlagSequenceFuncEntry = &FlagGate::AdvanceWriteFlagSequence;
+FlagGateFn gFlagGateDefaultFuncEntry = &FlagGate::NopHandler;
+FlagGateFn gWriteOnAllFlagsFuncEntry = &FlagGate::AdvanceWriteOnAllFlags;
+FlagGateFn gWriteOnAnyFlagFuncEntry = &FlagGate::AdvanceWriteOnAnyFlag;
+FlagGateFn gWriteRandomFlagFuncEntry = &FlagGate::AdvanceWriteRandomFlag;
+FlagGateFn gWriteTimedFlagFuncEntry = &FlagGate::AdvanceWriteTimedFlag;
+FlagGateFn gWriteOnPlayerConditionsFuncEntry = &FlagGate::AdvanceWriteOnPlayerConditions;
+FlagGateFn gWriteFlagSequenceFuncEntry = &FlagGate::AdvanceWriteFlagSequence;
 
 ProcessKindRecord gFlagGateRecord = {{CreateFlagGate, 0x14, 0x1b}, 0};
 ProcessKindRecord gAllFlagsGateRecord = {{CreateAllFlagsGate, 0x89, 0x71}, 0};
@@ -67,7 +67,7 @@ Process *CreateFlagSequenceGate(void) {
     return new FlagSequenceGate;
 }
 
-BOOL FlagGate::SetCurrentFunc(Unk0217084cFn *a) {
+BOOL FlagGate::SetCurrentFunc(FlagGateFn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;
@@ -227,7 +227,7 @@ BOOL FlagGate::AdvanceWriteTimedFlag() {
         u32 repeatMode = (mParameter >> 4) & 0xf;
         u8 isTimedMode = mUnk_416b ^ 1;
         u8 conditionCount = 0;
-        if (mUnk_417b == 0) {
+        if (mIsWatchedFlagInverted == 0) {
             if ((gFlags & ((u64) 1 << mWatchedFlagIndex)) != 0) {
                 conditionCount++;
             }
@@ -645,7 +645,7 @@ s32 FlagGate::TryInitOnCreate() {
         SetCurrentFunc(&gWriteRandomFlagFuncEntry);
     } else if (v1 == 0x8c) {
         mFlagTimerValue = (u8) (mParameter >> 24);
-        mUnk_417b = (mParameter >> 16) & 0xf;
+        mIsWatchedFlagInverted = (mParameter >> 16) & 0xf;
         mUnk_416b = (mParameter >> 20) & 0xf;
         mWatchedFlagIndex = gCreationFlagHandles.mUnk_00b[1] - 1;
         mFlagMask |= (u64) 1 << mWatchedFlagIndex;
@@ -660,10 +660,10 @@ s32 FlagGate::TryInitOnCreate() {
         SetCurrentFunc(&gWriteOnPlayerConditionsFuncEntry);
     } else if (v1 == 0x8e) {
         mStartFlagIndex = gCreationFlagHandles.mUnk_00b[1] - 1;
-        mUnk_415d = mParameter >> 24;
+        mPeriodTens = mParameter >> 24;
         mNextFlagIndex = mStartFlagIndex;
         mIsRepeating = (mParameter >> 4) & 0xf;
-        mPeriodFrameCounts = mUnk_415d * 10;
+        mPeriodFrameCounts = mPeriodTens * 10;
         SetCurrentFunc(&gWriteFlagSequenceFuncEntry);
     } else {
         u32 v11 = mParameter;

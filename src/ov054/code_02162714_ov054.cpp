@@ -68,6 +68,6 @@ s32 EfWater::AdvanceOnExecute() {
         this->RequestEnd();
     }
     mEfWaterNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
-    *mEfWaterNsbma.mUnk_00.mAnimationObject = mEfWaterNsbmdAndNsbca.mFrameIndexCounter.mFramePosition;
+    *mEfWaterNsbma.mHolder.mAnimationObject = mEfWaterNsbmdAndNsbca.mFrameIndexCounter.mFramePosition;
     return 1;
 }

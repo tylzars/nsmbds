@@ -37,7 +37,7 @@ extern "C" const u16 gHammerBrosPaletteOffsetByIndex[2] = {0, 0};
 inline Vector::Vector() {}
 
 u16 gHammerBrosTexPlttBase;
-Unk0215d25cFn gHammerBrosFuncEntry = &HammerBros::AdvanceJumpAndThrowHammers;
+HammerBrosFn gHammerBrosFuncEntry = &HammerBros::AdvanceJumpAndThrowHammers;
 
 inline HammerBros::~HammerBros() {}
 
@@ -85,7 +85,7 @@ BOOL LoadHammerBrosFilesAndTexPlttBase(void) {
     return TRUE;
 }
 
-BOOL HammerBros::SetCurrentFunc(Unk0215d25cFn *a) {
+BOOL HammerBros::SetCurrentFunc(HammerBrosFn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;

@@ -6,7 +6,7 @@
 struct ProcessKindRecord;
 
 extern const ColliderParams gHammerBrosColliderParams;
-extern Unk0215d25cFn gHammerBrosFuncEntry;
+extern HammerBrosFn gHammerBrosFuncEntry;
 
 void HammerBrosWriteNodeRotationY(NNSG3dRS *a);
 

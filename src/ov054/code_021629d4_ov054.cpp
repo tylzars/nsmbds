@@ -39,7 +39,7 @@ extern "C" const TileBoundsRecord data_ov054_0216c23c = {0x86002000, 0, -32768};
 
 inline Vector::Vector() {}
 
-static inline BOOL func_ov054_02162c44_inline(Unk02170144Fn *a, Unk02170144Fn b) {
+static inline BOOL func_ov054_02162c44_inline(WYouganFn *a, WYouganFn b) {
     return *a == b;
 }
 
@@ -55,7 +55,7 @@ Process *CreateWYougan(void) {
     return new WYougan;
 }
 
-BOOL WYougan::SetCurrentFunc(Unk02170144Fn a) {
+BOOL WYougan::SetCurrentFunc(WYouganFn a) {
     if (mCurrentFunc != a) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;

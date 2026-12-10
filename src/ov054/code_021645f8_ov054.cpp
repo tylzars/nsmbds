@@ -30,22 +30,22 @@ extern "C" const WaveSegmentSigns gWaveSegmentSigns[6] = {{1, 1}, {-1, -1}, {1, 
 
 inline Vector::Vector() {}
 
-static inline Unk021702c8Fn func_ov054_02170280_inline();
-static inline Unk021702c8Fn func_ov054_02170270_inline();
+static inline SurfaceFn func_ov054_02170280_inline();
+static inline SurfaceFn func_ov054_02170270_inline();
 
-static inline Unk021702c8Fn func_ov054_02170278_inline() {
+static inline SurfaceFn func_ov054_02170278_inline() {
     return &Surface::DrawIfSetAndNotBelowBound;
 }
 
-static inline Unk021702c8Fn func_ov054_02170258_inline() {
+static inline SurfaceFn func_ov054_02170258_inline() {
     return &Surface::AdvanceMoveClampedToView;
 }
 
-static inline Unk021702c8Fn func_ov054_02170288_inline() {
+static inline SurfaceFn func_ov054_02170288_inline() {
     return &Surface::RefreshHoldFrameCounts;
 }
 
-static inline Unk021702c8Fn func_ov054_02170250_inline() {
+static inline SurfaceFn func_ov054_02170250_inline() {
     return &Surface::DrawIfSetAndNotBelowBound;
 }
 
@@ -54,19 +54,19 @@ SurfaceStateEntry gStateEntries[3] = {{0, func_ov054_02170270_inline(), 0},
                                       {func_ov054_02170288_inline(), func_ov054_02170280_inline(), 0}};
 SurfaceWaves gSurfaceWaves;
 
-static inline Unk021702c8Fn func_ov054_02170268_inline() {
+static inline SurfaceFn func_ov054_02170268_inline() {
     return &Surface::DrawIfSetAndNotBelowBound;
 }
 
-static inline Unk021702c8Fn func_ov054_02170280_inline() {
+static inline SurfaceFn func_ov054_02170280_inline() {
     return &Surface::AdvanceWave;
 }
 
-static inline Unk021702c8Fn func_ov054_02170270_inline() {
+static inline SurfaceFn func_ov054_02170270_inline() {
     return &Surface::AdvanceMoveByFlags;
 }
 
-static inline Unk021702c8Fn func_ov054_02170260_inline() {
+static inline SurfaceFn func_ov054_02170260_inline() {
     return &Surface::DrawQuadIfInRange;
 }
 
@@ -98,7 +98,7 @@ Process *CreatePoisonSurface(void) {
     return new Surface;
 }
 
-BOOL Surface::SetDrawFunc(Unk021702c8Fn a) {
+BOOL Surface::SetDrawFunc(SurfaceFn a) {
     mDrawFunc = a;
     return TRUE;
 }

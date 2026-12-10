@@ -36,7 +36,7 @@ template <class T> static inline void func_ov054_0215b024_inline(T *a, s32 b) {
     a->SetCurrentFunc(&T::AdvanceBumpUp, b);
 }
 
-template <class T> static inline Unk0216ded8Fn func_v9_inline(T *a) {
+template <class T> static inline FlyingBlockFn func_v9_inline(T *a) {
     return &T::AdvanceFlying;
 }
 
@@ -64,7 +64,7 @@ s32 FlyingBlock::TryCreateModelsOrLocateTexture() {
     return mIHatenaBlockNsbmd.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0) != 0;
 }
 
-void FlyingBlock::SetCurrentFunc(Unk0216ded8Fn b, s32 c) {
+void FlyingBlock::SetCurrentFunc(FlyingBlockFn b, s32 c) {
     if (mCurrentFunc != 0) {
         mCurrentFuncStep = -1;
         (this->*(mCurrentFunc))(c);
@@ -217,7 +217,7 @@ BOOL FlyingBlock::TryStartStrike(s32 a) {
 extern "C" const TileBoundsRecord gFlyingBlockUndersideBounds = {0xc0000000, 0, 0x20000};
 
 BOOL FlyingBlock::TryCreateContent(s32 a) {
-    Unk0216ded8Fn v1 = &FlyingBlock::AdvanceFlying;
+    FlyingBlockFn v1 = &FlyingBlock::AdvanceFlying;
     BOOL v2 = mCurrentFunc == v1;
     if (v2 == 0) {
         return 0;
@@ -509,7 +509,7 @@ BOOL FlyingBlock::AdvanceNormalState() {
                 return 1;
             }
             u32 v1 = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
-            Unk0216ded8Fn v2 = &FlyingBlock::AdvanceUsedBlock;
+            FlyingBlockFn v2 = &FlyingBlock::AdvanceUsedBlock;
             s32 v3;
             BOOL v4 = mCurrentFunc == v2;
             if (v4) {
@@ -578,13 +578,13 @@ s32 FlyingBlock::DrawObject() {
         v1.x = mPos.x;
         v1.y = mPos.y;
         v1.z = mPos.z;
-        Unk0216ded8Fn v2 = func_v9_inline(this);
+        FlyingBlockFn v2 = func_v9_inline(this);
         ModelRender *v3;
         BOOL v5 = mCurrentFunc == v2;
         if (v5) {
             v3 = &mPataBlockNsbmdAndNsbca;
         } else {
-            Unk0216ded8Fn v4 = &FlyingBlock::AdvanceBumpUp;
+            FlyingBlockFn v4 = &FlyingBlock::AdvanceBumpUp;
             BOOL v6 = mCurrentFunc == v4;
             if (v6) {
                 v1.y = v1.y + 0x8000;

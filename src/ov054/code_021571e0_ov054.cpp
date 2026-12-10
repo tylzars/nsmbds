@@ -11,8 +11,8 @@
 #include "ov000/code_020a0500.h"
 #include "ov054/code_021565ac_ov054.h"
 
-Unk0216d620Fn gViewTopInRectFuncEntry = &ViewTopObjectCreator::AdvanceCreateInRect;
-Unk0216d620Fn gViewTopOnceFuncEntry = &ViewTopObjectCreator::AdvanceCreateOnce;
+ViewTopObjectCreatorFn gViewTopInRectFuncEntry = &ViewTopObjectCreator::AdvanceCreateInRect;
+ViewTopObjectCreatorFn gViewTopOnceFuncEntry = &ViewTopObjectCreator::AdvanceCreateOnce;
 
 ProcessKindRecord gViewTopObjectCreatorRecord = {{CreateViewTopObjectCreator, 0x3e, 0x4c},
                                                  ViewTopObjectCreator::NopLoadFiles};
@@ -34,7 +34,7 @@ BOOL ViewTopObjectCreator::NopLoadFiles() {
     return 1;
 }
 
-BOOL ViewTopObjectCreator::SetCurrentFunc(Unk0216d620Fn *a) {
+BOOL ViewTopObjectCreator::SetCurrentFunc(ViewTopObjectCreatorFn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;

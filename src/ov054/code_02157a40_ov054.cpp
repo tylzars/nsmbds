@@ -9,9 +9,9 @@
 #include "ov010/code_020ced44.h"
 #include "ov010/code_020d0da4.h"
 
-Unk0216d774Fn gRouletteBlockCycleIconFuncEntry = &RouletteBlock::AdvanceCycleIcon;
-Unk0216d774Fn gRouletteBlockBumpUpFuncEntry = &RouletteBlock::AdvanceBumpUp;
-Unk0216d774Fn gRouletteBlockBumpDownFuncEntry = &RouletteBlock::AdvanceBumpDown;
+RouletteBlockFn gRouletteBlockCycleIconFuncEntry = &RouletteBlock::AdvanceCycleIcon;
+RouletteBlockFn gRouletteBlockBumpUpFuncEntry = &RouletteBlock::AdvanceBumpUp;
+RouletteBlockFn gRouletteBlockBumpDownFuncEntry = &RouletteBlock::AdvanceBumpDown;
 
 ProcessKindRecord gRouletteBlockRecord = {{CreateRouletteBlock, 0x101, 0x89}, 0};
 
@@ -34,7 +34,7 @@ Process *CreateRouletteBlock(void) {
     return new RouletteBlock;
 }
 
-BOOL RouletteBlock::SetCurrentFunc(Unk0216d774Fn *a) {
+BOOL RouletteBlock::SetCurrentFunc(RouletteBlockFn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;

@@ -4,10 +4,10 @@
 
 class Process;
 
-extern Unk0216d3c8Fn gFlagTileRectTrackFlagFuncEntry;
-extern Unk0216d4f0Fn gCoinCreatorFuncEntry;
-extern Unk0216d620Fn gViewTopOnceFuncEntry;
-extern Unk0216d620Fn gViewTopInRectFuncEntry;
+extern FlagTileRectFn gFlagTileRectTrackFlagFuncEntry;
+extern CoinCreatorFn gCoinCreatorFuncEntry;
+extern ViewTopObjectCreatorFn gViewTopOnceFuncEntry;
+extern ViewTopObjectCreatorFn gViewTopInRectFuncEntry;
 
 Process *CreateEntranceCollider(void);
 Process *CreateFlagTileRect(void);

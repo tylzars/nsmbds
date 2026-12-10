@@ -12,7 +12,7 @@ ProcessKindRecord gCoinCreatorRecord = {{CreateCoinCreator, 0x5c, 0x77}, 0};
 
 inline Vector::Vector() {}
 
-Unk0216d4f0Fn gCoinCreatorFuncEntry = &CoinCreator::AdvanceCreateCoins;
+CoinCreatorFn gCoinCreatorFuncEntry = &CoinCreator::AdvanceCreateCoins;
 
 inline CoinCreator::~CoinCreator() {}
 
@@ -20,7 +20,7 @@ Process *CreateCoinCreator(void) {
     return new CoinCreator;
 }
 
-BOOL CoinCreator::SetCurrentFunc(Unk0216d4f0Fn *a) {
+BOOL CoinCreator::SetCurrentFunc(CoinCreatorFn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;

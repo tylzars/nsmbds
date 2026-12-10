@@ -10,7 +10,7 @@ ProcessKindRecord gFallingPlatformRecord = {{CreateFallingPlatform, 0x48, 0x54},
 
 inline Vector::Vector() {}
 
-Unk021706acFn gFallingPlatformDefaultFuncEntry = &FallingPlatform::AdvanceJitterThenFall;
+FallingPlatformFn gFallingPlatformDefaultFuncEntry = &FallingPlatform::AdvanceJitterThenFall;
 
 inline FallingPlatform::~FallingPlatform() {}
 
@@ -18,7 +18,7 @@ Process *CreateFallingPlatform(void) {
     return new FallingPlatform;
 }
 
-BOOL FallingPlatform::SetCurrentFunc(Unk021706acFn *a) {
+BOOL FallingPlatform::SetCurrentFunc(FallingPlatformFn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;

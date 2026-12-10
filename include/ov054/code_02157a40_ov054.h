@@ -8,10 +8,10 @@ class Process;
 struct ProcessKindRecord;
 
 extern BoundsRecord gRouletteBlockBoundsRecord;
-extern Unk0216d774Fn gRouletteBlockBumpUpFuncEntry;
-extern Unk0216d774Fn gRouletteBlockCycleIconFuncEntry;
-extern Unk0216d774Fn gRouletteBlockBumpDownFuncEntry;
-extern Unk0216d9f4Fn gRotatingBlockRotateFuncEntry;
+extern RouletteBlockFn gRouletteBlockBumpUpFuncEntry;
+extern RouletteBlockFn gRouletteBlockCycleIconFuncEntry;
+extern RouletteBlockFn gRouletteBlockBumpDownFuncEntry;
+extern RotatingBlockFn gRotatingBlockRotateFuncEntry;
 
 Process *CreateRouletteBlock(void);
 

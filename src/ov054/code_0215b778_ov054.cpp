@@ -18,51 +18,51 @@
 #include "code_0205a094.h"
 #include "ov000/code_020a03ac.h"
 
-static inline Unk0216e058Fn func_ov054_0215b778_inline7() {
+static inline FlyingRandomBlockCurrentFn func_ov054_0215b778_inline7() {
     return &FlyingRandomBlock::AdvanceUsedBlock;
 }
 
-static inline Unk0216e058FnB func_ov054_0215b778_inline6() {
+static inline FlyingRandomBlockEndTestFn func_ov054_0215b778_inline6() {
     return &FlyingRandomBlock::IsFarFromPlayer;
 }
 
-static inline Unk0216e058FnB func_ov054_0215b778_inline5() {
+static inline FlyingRandomBlockEndTestFn func_ov054_0215b778_inline5() {
     return &FlyingRandomBlock::func_ov054_0215bc40;
 }
 
-static inline Unk0216e058Fn func_ov054_0215b778_inline8() {
+static inline FlyingRandomBlockCurrentFn func_ov054_0215b778_inline8() {
     return &FlyingRandomBlock::AdvanceBumpUp;
 }
 
-static inline Unk0216e058Fn func_ov054_0215b778_inline3() {
+static inline FlyingRandomBlockCurrentFn func_ov054_0215b778_inline3() {
     return &FlyingRandomBlock::AdvanceUsedBlock;
 }
 
-static inline Unk0216e058Fn func_ov054_0215b778_inline9() {
+static inline FlyingRandomBlockCurrentFn func_ov054_0215b778_inline9() {
     return &FlyingRandomBlock::AdvanceUsedBlock;
 }
 
-static inline Unk0216e058Fn func_ov054_0215b778_inline4() {
+static inline FlyingRandomBlockCurrentFn func_ov054_0215b778_inline4() {
     return &FlyingRandomBlock::AdvanceFlying;
 }
 
-static inline Unk0216e058Fn func_ov054_0215b778_inline1() {
+static inline FlyingRandomBlockCurrentFn func_ov054_0215b778_inline1() {
     return &FlyingRandomBlock::AdvanceFlying;
 }
 
-static inline Unk0216e058FnB func_ov054_0215b778_inline2() {
+static inline FlyingRandomBlockEndTestFn func_ov054_0215b778_inline2() {
     return &FlyingRandomBlock::IsFarFromPlayerOrMovingAway;
 }
 
-static inline Unk0216e058Fn func_ov054_0215b778_inline12() {
+static inline FlyingRandomBlockCurrentFn func_ov054_0215b778_inline12() {
     return &FlyingRandomBlock::AdvanceUsedBlock;
 }
 
-static inline Unk0216e058Fn func_ov054_0215b778_inline11() {
+static inline FlyingRandomBlockCurrentFn func_ov054_0215b778_inline11() {
     return &FlyingRandomBlock::AdvanceFlying;
 }
 
-static inline Unk0216e058Fn func_ov054_0215b778_inline10() {
+static inline FlyingRandomBlockCurrentFn func_ov054_0215b778_inline10() {
     return &FlyingRandomBlock::AdvanceBumpUp;
 }
 
@@ -114,7 +114,7 @@ s32 FlyingRandomBlock::TryCreateModelsOrLocateTexture() {
     return mIHatenaBlockNsbmd.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0) != 0;
 }
 
-void FlyingRandomBlock::SetCurrentFunc(Unk0216e058Fn a, s32 b) {
+void FlyingRandomBlock::SetCurrentFunc(FlyingRandomBlockCurrentFn a, s32 b) {
     if (mCurrentFunc != 0) {
         mCurrentFuncStep = -1;
         (this->*mCurrentFunc)(b);
@@ -245,7 +245,7 @@ BOOL FlyingRandomBlock::TryStartStrike(s32 a) {
 }
 
 BOOL FlyingRandomBlock::TryCreateContent(s32 a) {
-    Unk0216e058Fn v2 = func_ov054_0215b778_inline1();
+    FlyingRandomBlockCurrentFn v2 = func_ov054_0215b778_inline1();
     BOOL v3 = mCurrentFunc == v2;
     if (v3 == 0) {
         return 0;
@@ -312,7 +312,7 @@ s32 FlyingRandomBlock::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return 0;
     }
-    *mPataBlockNsbtp.mUnk_00.mAnimationObject = 0x1000;
+    *mPataBlockNsbtp.mHolder.mAnimationObject = 0x1000;
     if (((mUnk_08 >> 12) & 0xf) == 2) {
         mSavedVelocityX = 0;
         mVelocity.x = 0;
@@ -329,7 +329,7 @@ s32 FlyingRandomBlock::TryInitOnCreate() {
         mVelocity.y = 0;
         mVelocity.z = 0;
     }
-    Unk0216e058FnB v1[3];
+    FlyingRandomBlockEndTestFn v1[3];
     v1[0] = func_ov054_0215b778_inline2();
     v1[1] = func_ov054_0215b778_inline5();
     v1[2] = func_ov054_0215b778_inline6();
@@ -548,7 +548,7 @@ BOOL FlyingRandomBlock::AdvanceNormalState() {
                 return 1;
             }
             s32 v2 = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
-            Unk0216e058Fn v3 = func_ov054_0215b778_inline12();
+            FlyingRandomBlockCurrentFn v3 = func_ov054_0215b778_inline12();
             BOOL v4 = mCurrentFunc == v3;
             s32 v5;
             if (v4) {
@@ -676,18 +676,18 @@ s32 FlyingRandomBlock::DrawObject() {
     v2.mAngleY = mRotation.mAngleY;
     v2.mAngleZ = mRotation.mAngleZ;
     ModelRender *v3;
-    Unk0216e058Fn v4 = func_ov054_0215b778_inline11();
+    FlyingRandomBlockCurrentFn v4 = func_ov054_0215b778_inline11();
     BOOL v5 = mCurrentFunc == v4;
     if (v5) {
         v3 = &mPataBlockNsbmdAndNsbca;
     } else {
-        Unk0216e058Fn v6 = func_ov054_0215b778_inline8();
+        FlyingRandomBlockCurrentFn v6 = func_ov054_0215b778_inline8();
         BOOL v7 = mCurrentFunc == v6;
         if (v7) {
             v1.y = v1.y + 0x8000;
             v3 = &mIHatenaPataNsbmd;
         } else {
-            Unk0216e058Fn v8 = func_ov054_0215b778_inline7();
+            FlyingRandomBlockCurrentFn v8 = func_ov054_0215b778_inline7();
             BOOL v9 = mCurrentFunc == v8;
             if (v9) {
                 v1.y = v1.y + 0x8000;

@@ -151,12 +151,12 @@ s32 ObjE3Ring::TryCreateModelsOrLocateTexture() {
     if (mObjE3RingNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_OBJ_E3_RING_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
-    if (((AnimationHolder *) &mTexturePatternAnimation.mUnk_00)
+    if (((AnimationHolder *) &mTexturePatternAnimation.mHolder)
             ->InitAnimationObject(&mObjE3RingNsbmd.mRenderObject, FindSlotFileData(FILE_ENEMY_OBJ_E3_RING_NSBTP), 0,
                                   mObjE3RingNsbmd.mTextureResource) == 0) {
         return FALSE;
     }
-    ((AnimationHolder *) &mTexturePatternAnimation.mUnk_00)->SetupAnimationAndFrame(0, 0);
+    ((AnimationHolder *) &mTexturePatternAnimation.mHolder)->SetupAnimationAndFrame(0, 0);
     return TRUE;
 }
 
@@ -224,7 +224,7 @@ s32 ObjE3Ring::TryInitOnCreate() {
         mPrevPlayerOffsets[i].mX = mPlayerOffsets[i].mX;
         mPrevPlayerOffsets[i].mY = mPlayerOffsets[i].mY;
     }
-    *mTexturePatternAnimation.mUnk_00.mAnimationObject = 0x1000;
+    *mTexturePatternAnimation.mHolder.mAnimationObject = 0x1000;
     SetCurrentFunc(&ObjE3Ring::AdvanceUntilPlayerInside, 0);
     return TRUE;
 }

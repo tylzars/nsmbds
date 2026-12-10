@@ -8,9 +8,9 @@ class Process;
 struct ProcessKindRecord;
 
 extern BoundsRecord gFlagToggleBlockBoundsRecord;
-extern Unk0216dd70Fn gFlagToggleBlockBumpDownFuncEntry;
-extern Unk0216dd70Fn gFlagToggleBlockBumpUpFuncEntry;
-extern Unk0216dd70Fn gFlagToggleBlockTrackFlagFuncEntry;
+extern FlagToggleBlockFn gFlagToggleBlockBumpDownFuncEntry;
+extern FlagToggleBlockFn gFlagToggleBlockBumpUpFuncEntry;
+extern FlagToggleBlockFn gFlagToggleBlockTrackFlagFuncEntry;
 
 Process *CreateFlagToggleBlock(void);
 

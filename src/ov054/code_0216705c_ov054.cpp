@@ -12,7 +12,7 @@ ProcessKindRecord gFallingBlockRecord = {{CreateFallingBlock, 0x47, 0x53}, 0};
 
 inline Vector::Vector() {}
 
-Unk02170568Fn gFallingBlockDefaultFuncEntry = &FallingBlock::AdvanceJitterThenFall;
+FallingBlockFn gFallingBlockDefaultFuncEntry = &FallingBlock::AdvanceJitterThenFall;
 
 inline FallingBlock::~FallingBlock() {}
 
@@ -20,7 +20,7 @@ Process *CreateFallingBlock(void) {
     return new FallingBlock;
 }
 
-BOOL FallingBlock::SetCurrentFunc(Unk02170568Fn *a) {
+BOOL FallingBlock::SetCurrentFunc(FallingBlockFn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;

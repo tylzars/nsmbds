@@ -7,7 +7,7 @@ extern "C" const ColliderParams gEntranceColliderParams = {0, 0, 0x10000, 0x1000
 
 inline Vector::Vector() {}
 
-Unk0216d298Fn gEntranceColliderFuncEntry = &EntranceCollider::AdvanceContactThenStartEntrance;
+EntranceColliderFn gEntranceColliderFuncEntry = &EntranceCollider::AdvanceContactThenStartEntrance;
 
 inline EntranceCollider::~EntranceCollider() {}
 
@@ -15,7 +15,7 @@ Process *CreateEntranceCollider(void) {
     return new EntranceCollider;
 }
 
-BOOL EntranceCollider::SetCurrentFunc(Unk0216d298Fn *a) {
+BOOL EntranceCollider::SetCurrentFunc(EntranceColliderFn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;

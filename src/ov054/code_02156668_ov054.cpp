@@ -16,7 +16,7 @@ extern "C" const u16 gFlagTileRectTileValues[6] = {0x84, 2, 0x10, 0x81, 0x14, 0}
 
 inline Vector::Vector() {}
 
-Unk0216d3c8Fn gFlagTileRectTrackFlagFuncEntry = &FlagTileRect::AdvanceTrackFlag;
+FlagTileRectFn gFlagTileRectTrackFlagFuncEntry = &FlagTileRect::AdvanceTrackFlag;
 
 inline FlagTileRect::~FlagTileRect() {}
 
@@ -24,7 +24,7 @@ Process *CreateFlagTileRect(void) {
     return new FlagTileRect;
 }
 
-BOOL FlagTileRect::SetCurrentFunc(Unk0216d3c8Fn *a) {
+BOOL FlagTileRect::SetCurrentFunc(FlagTileRectFn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;

@@ -6,9 +6,9 @@
 #include "main/code_0200ce10.h"
 #include "ov010/code_020ced44.h"
 
-Unk0216dd70Fn gFlagToggleBlockTrackFlagFuncEntry = &FlagToggleBlock::AdvanceTrackFlag;
-Unk0216dd70Fn gFlagToggleBlockBumpUpFuncEntry = &FlagToggleBlock::AdvanceBumpUp;
-Unk0216dd70Fn gFlagToggleBlockBumpDownFuncEntry = &FlagToggleBlock::AdvanceBumpDown;
+FlagToggleBlockFn gFlagToggleBlockTrackFlagFuncEntry = &FlagToggleBlock::AdvanceTrackFlag;
+FlagToggleBlockFn gFlagToggleBlockBumpUpFuncEntry = &FlagToggleBlock::AdvanceBumpUp;
+FlagToggleBlockFn gFlagToggleBlockBumpDownFuncEntry = &FlagToggleBlock::AdvanceBumpDown;
 
 ProcessKindRecord gFlagToggleBlockRecord = {{CreateFlagToggleBlock, 0x56, 0x6d}, 0};
 
@@ -25,7 +25,7 @@ Process *CreateFlagToggleBlock(void) {
     return new FlagToggleBlock;
 }
 
-BOOL FlagToggleBlock::SetCurrentFunc(Unk0216dd70Fn *a) {
+BOOL FlagToggleBlock::SetCurrentFunc(FlagToggleBlockFn *a) {
     if (mCurrentFuncEntry != a) {
         if (mCurrentFuncEntry != 0) {
             mCurrentFuncStep = -1;

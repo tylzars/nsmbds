@@ -22,11 +22,11 @@
 class SlotPlayer;
 
 struct Ripple;
-typedef void (Ripple::*Unk0217199cFn)();
+typedef void (Ripple::*RippleFn)();
 
 struct Ripple {
     /* 000 */ s32 mHeights[64];
-    /* 100 */ Unk0217199cFn mHandlerFunc;
+    /* 100 */ RippleFn mHandlerFunc;
     /* 108 */ s32 mPosX;
     /* 10c */ s32 mAmplitude;
     /* 110 */ u16 mAnglePerCall;
@@ -93,7 +93,7 @@ extern const WaveParameters gWaveParameters[3];
 extern s32 data_ov000_020cacf0;
 
 class HammerBros;
-typedef BOOL (HammerBros::*Unk0215d25cFn)();
+typedef BOOL (HammerBros::*HammerBrosFn)();
 
 class Collider;
 
@@ -130,10 +130,10 @@ public:
     void AddPendingThrow(s32 a);
     void CreateRandomContent();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0215d25cFn *a);
+    BOOL SetCurrentFunc(HammerBrosFn *a);
 
     /* 4bc */ ModelRender mProjectileModel;
-    /* 54c */ Unk0215d25cFn *mCurrentFuncEntry;
+    /* 54c */ HammerBrosFn *mCurrentFuncEntry;
     /* 550 */ Vector mThrowNodePos;
     /* 560 */ Vector mProjectilePos;
     /* 570 */ Rotation mProjectileRotation;
@@ -255,7 +255,7 @@ public:
 };
 
 class FlagGate;
-typedef BOOL (FlagGate::*Unk0217084cFn)();
+typedef BOOL (FlagGate::*FlagGateFn)();
 
 class FlagGate : public ReactiveObject {
 public:
@@ -275,9 +275,9 @@ public:
     BOOL AdvanceWriteOnAllFlags();
     BOOL NopHandler();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0217084cFn *a);
+    BOOL SetCurrentFunc(FlagGateFn *a);
 
-    /* 3f4 */ Unk0217084cFn *mCurrentFuncEntry;
+    /* 3f4 */ FlagGateFn *mCurrentFuncEntry;
     /* 3f8 */ u64 mFlagMask;
     /* 400 */ u64 mPrevMaskedFlags;
     /* 408 */ u32 mParameter;
@@ -294,7 +294,7 @@ public:
         u8 mFirstChoiceFlag;
         u8 mWatchedFlagIndex;
         u8 mPositionZoneId;
-        u8 mUnk_415d;
+        u8 mPeriodTens;
     };
     /* 416 */ union {
         u8 mSecondChoiceFlag;
@@ -304,7 +304,7 @@ public:
     };
     /* 417 */ union {
         u8 mThirdChoiceFlag;
-        u8 mUnk_417b;
+        u8 mIsWatchedFlagInverted;
         u8 mPowerCondition;
     };
     /* 418 */ union {
@@ -355,13 +355,13 @@ public:
     virtual ~FlagSequenceGate() {}
 };
 
-extern Unk0217084cFn gWriteRandomFlagFuncEntry;
-extern Unk0217084cFn gWriteOnAllFlagsFuncEntry;
-extern Unk0217084cFn gWriteOnAnyFlagFuncEntry;
-extern Unk0217084cFn gFlagGateDefaultFuncEntry;
-extern Unk0217084cFn gWriteFlagSequenceFuncEntry;
-extern Unk0217084cFn gWriteOnPlayerConditionsFuncEntry;
-extern Unk0217084cFn gWriteTimedFlagFuncEntry;
+extern FlagGateFn gWriteRandomFlagFuncEntry;
+extern FlagGateFn gWriteOnAllFlagsFuncEntry;
+extern FlagGateFn gWriteOnAnyFlagFuncEntry;
+extern FlagGateFn gFlagGateDefaultFuncEntry;
+extern FlagGateFn gWriteFlagSequenceFuncEntry;
+extern FlagGateFn gWriteOnPlayerConditionsFuncEntry;
+extern FlagGateFn gWriteTimedFlagFuncEntry;
 extern BlockFn gBlockEndOrHideFuncEntry;
 extern BlockFn gBlockFallUntilContactFuncEntry;
 extern BlockFn gBlockHoldThenResetFuncEntry;
@@ -382,7 +382,7 @@ extern const BoundsContactFn gBlockTopCallbackByOrientation[2];
 extern const ColliderParams gBlockColliderParams;
 
 class EntranceCollider;
-typedef BOOL (EntranceCollider::*Unk0216d298Fn)();
+typedef BOOL (EntranceCollider::*EntranceColliderFn)();
 
 class EntranceCollider : public ReactiveObject {
 public:
@@ -394,11 +394,11 @@ public:
     BOOL TryStartOnPlayerContact();
     void StartEntrance(SlotPlayer *a);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0216d298Fn *a);
+    BOOL SetCurrentFunc(EntranceColliderFn *a);
 
     /* 3f4 */ s32 mColliderRect[4];
     /* 404 */ SlotPlayer *mContactPlayer;
-    /* 408 */ Unk0216d298Fn *mCurrentFuncEntry;
+    /* 408 */ EntranceColliderFn *mCurrentFuncEntry;
     /* 40c */ s32 mAllowsGiant;
     /* 410 */ u8 mEntryId;
     /* 411 */ u8 mItemHandle;
@@ -414,7 +414,7 @@ public:
 };
 
 class FlagTileRect;
-typedef BOOL (FlagTileRect::*Unk0216d3c8Fn)();
+typedef BOOL (FlagTileRect::*FlagTileRectFn)();
 
 class FlagTileRect : public ReactiveObject {
 public:
@@ -424,9 +424,9 @@ public:
     BOOL AdvanceTrackFlag();
     void RefreshTiles(s32 a, s32 b);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0216d3c8Fn *a);
+    BOOL SetCurrentFunc(FlagTileRectFn *a);
 
-    /* 3f4 */ Unk0216d3c8Fn *mCurrentFuncEntry;
+    /* 3f4 */ FlagTileRectFn *mCurrentFuncEntry;
     /* 3f8 */ u64 mPrevFlagBits;
     /* 400 */ u32 mColumnCount;
     /* 404 */ u32 mRowCount;
@@ -439,7 +439,7 @@ public:
 };
 
 class CoinCreator;
-typedef BOOL (CoinCreator::*Unk0216d4f0Fn)();
+typedef BOOL (CoinCreator::*CoinCreatorFn)();
 
 class CoinCreator : public ReactiveObject {
 public:
@@ -448,9 +448,9 @@ public:
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceCreateCoins();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0216d4f0Fn *a);
+    BOOL SetCurrentFunc(CoinCreatorFn *a);
 
-    /* 3f4 */ Unk0216d4f0Fn *mCurrentFuncEntry;
+    /* 3f4 */ CoinCreatorFn *mCurrentFuncEntry;
     /* 3f8 */ u32 mUsesGlobalCount;
     /* 3fc */ u32 mCountRemaining;
     /* 400 */ u32 mReloadCount;
@@ -460,7 +460,7 @@ public:
 };
 
 class ViewTopObjectCreator;
-typedef BOOL (ViewTopObjectCreator::*Unk0216d620Fn)();
+typedef BOOL (ViewTopObjectCreator::*ViewTopObjectCreatorFn)();
 
 class ViewTopObjectCreator : public ReactiveObject {
 public:
@@ -475,12 +475,12 @@ public:
     s32 GetEmptyChildIndex();
     BOOL IsInsideRect(SlotPlayer *a);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0216d620Fn *a);
+    BOOL SetCurrentFunc(ViewTopObjectCreatorFn *a);
     static BOOL NopLoadFiles();
 
     /* 3f4 */ s32 mChildIds[8];
     /* 414 */ u16 mObjectKinds[2];
-    /* 418 */ Unk0216d620Fn *mCurrentFuncEntry;
+    /* 418 */ ViewTopObjectCreatorFn *mCurrentFuncEntry;
     /* 41c */ SlotPlayer *mPlayers[2];
     /* 424 */ u8 mKindIndex;
     /* 425 */ u8 mIsOneShot;
@@ -513,7 +513,7 @@ public:
 };
 
 class RouletteBlock;
-typedef BOOL (RouletteBlock::*Unk0216d774Fn)();
+typedef BOOL (RouletteBlock::*RouletteBlockFn)();
 
 class RouletteBlock : public UnkStruct_0216d888 {
 public:
@@ -529,10 +529,10 @@ public:
     void CreateAtPosition();
     BOOL TryResolveContacts();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0216d774Fn *a);
+    BOOL SetCurrentFunc(RouletteBlockFn *a);
 
     /* 41c */ Bounds mBounds;
-    /* 488 */ Unk0216d774Fn *mCurrentFuncEntry;
+    /* 488 */ RouletteBlockFn *mCurrentFuncEntry;
     /* 48c */ Vector mBoundsScale;
     /* 49c */ Vector mPointValuePos;
     /* 4ac */ PlaneVector mIconScale;
@@ -549,7 +549,7 @@ public:
 };
 
 class RotatingBlock;
-typedef BOOL (RotatingBlock::*Unk0216d9f4Fn)();
+typedef BOOL (RotatingBlock::*RotatingBlockFn)();
 
 class RotatingBlock : public UnkStruct_0216d888 {
 public:
@@ -566,9 +566,9 @@ public:
     void DamageSlotPlayer(SlotPlayer *a);
     void CreateContent();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0216d9f4Fn *a);
+    BOOL SetCurrentFunc(RotatingBlockFn *a);
 
-    /* 41c */ Unk0216d9f4Fn *mCurrentFuncEntry;
+    /* 41c */ RotatingBlockFn *mCurrentFuncEntry;
     /* 420 */ Bounds mBounds;
     /* 48c */ Vector mBoundsScale;
     /* 49c */ PlaneVector mTilePos;
@@ -600,7 +600,7 @@ public:
 };
 
 class FlagToggleBlock;
-typedef BOOL (FlagToggleBlock::*Unk0216dd70Fn)();
+typedef BOOL (FlagToggleBlock::*FlagToggleBlockFn)();
 
 class FlagToggleBlock : public UnkStruct_0216d888 {
 public:
@@ -616,10 +616,10 @@ public:
     BOOL AdvanceTrackFlag();
     BOOL TryStartBump();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk0216dd70Fn *a);
+    BOOL SetCurrentFunc(FlagToggleBlockFn *a);
 
     /* 41c */ Bounds mBounds;
-    /* 488 */ Unk0216dd70Fn *mCurrentFuncEntry;
+    /* 488 */ FlagToggleBlockFn *mCurrentFuncEntry;
     /* 48c */ u64 mFlagMask;
     /* 494 */ Vector mBoundsScale;
     /* 4a4 */ u16 mFlagIndex;
@@ -630,7 +630,7 @@ public:
 };
 
 class FlyingBlock;
-typedef BOOL (FlyingBlock::*Unk0216ded8Fn)(s32);
+typedef BOOL (FlyingBlock::*FlyingBlockFn)(s32);
 
 class Collider;
 
@@ -657,14 +657,14 @@ public:
     BOOL AdvanceBumpUp(s32 a);
     BOOL AdvanceFlying(s32 a);
     void AdvanceCurrentFunc(s32 a);
-    void SetCurrentFunc(Unk0216ded8Fn b, s32 c);
+    void SetCurrentFunc(FlyingBlockFn b, s32 c);
 
     /* 3f4 */ ModelRenderAnimation mPataBlockNsbmdAndNsbca;
     /* 49c */ ModelRender mIHatenaNormalNsbmd;
     /* 52c */ ModelRender mIHatenaBlockNsbmd;
     /* 5bc */ s8 mIsVisible;
     /* 5bd */ u8 pad_5bd[3];
-    /* 5c0 */ Unk0216ded8Fn mCurrentFunc;
+    /* 5c0 */ FlyingBlockFn mCurrentFunc;
     /* 5c8 */ s8 mCurrentFuncStep;
     /* 5c9 */ s8 mCallbackTimer;
     /* 5ca */ u8 pad_5ca[2];
@@ -687,14 +687,14 @@ public:
     /* 6c0 */ Bounds mBounds;
 };
 
-struct Unk02018f28E {
-    /* 00 */ AnimationHolderBase mUnk_00;
+struct AnimationHolderPadded {
+    /* 00 */ AnimationHolderBase mHolder;
     /* 18 */ u8 pad_18[8];
 };
 
 class FlyingRandomBlock;
-typedef BOOL (FlyingRandomBlock::*Unk0216e058Fn)(s32);
-typedef BOOL (FlyingRandomBlock::*Unk0216e058FnB)();
+typedef BOOL (FlyingRandomBlock::*FlyingRandomBlockCurrentFn)(s32);
+typedef BOOL (FlyingRandomBlock::*FlyingRandomBlockEndTestFn)();
 
 class FlyingRandomBlock : public ReactiveObject {
 public:
@@ -721,19 +721,19 @@ public:
     BOOL AdvanceBumpUp(s32 a);
     BOOL AdvanceFlying(s32 a);
     void AdvanceCurrentFunc(s32 a);
-    void SetCurrentFunc(Unk0216e058Fn a, s32 b);
+    void SetCurrentFunc(FlyingRandomBlockCurrentFn a, s32 b);
 
     /* 3f4 */ ModelRenderAnimation mPataBlockNsbmdAndNsbca;
     /* 49c */ ModelRender mIHatenaPataNsbmd;
     /* 52c */ ModelRender mIHatenaBlockNsbmd;
-    /* 5bc */ Unk02018f28E mPataBlockNsbtp;
-    /* 5dc */ Unk02018f28E mUnk_5dc;
-    /* 5fc */ Unk0216e058FnB mEndTestFunc;
+    /* 5bc */ AnimationHolderPadded mPataBlockNsbtp;
+    /* 5dc */ AnimationHolderPadded mUnk_5dc;
+    /* 5fc */ FlyingRandomBlockEndTestFn mEndTestFunc;
     /* 604 */ u8 mUnk_604;
     /* 605 */ s8 mRemovesBoundsOnPause;
     /* 606 */ u8 mUnk_606;
     /* 607 */ u8 pad_607[9];
-    /* 610 */ Unk0216e058Fn mCurrentFunc;
+    /* 610 */ FlyingRandomBlockCurrentFn mCurrentFunc;
     /* 618 */ s8 mCurrentFuncStep;
     /* 619 */ u8 pad_619[3];
     /* 61c */ s32 mSavedVelocityX;
@@ -807,11 +807,11 @@ public:
     virtual ~EfWater();
 
     /* 120 */ ModelRenderAnimation mEfWaterNsbmdAndNsbca;
-    /* 1c8 */ Unk02018f28E mEfWaterNsbma;
+    /* 1c8 */ AnimationHolderPadded mEfWaterNsbma;
 };
 
 class WYougan;
-typedef BOOL (WYougan::*Unk02170144Fn)();
+typedef BOOL (WYougan::*WYouganFn)();
 
 // WYougan: yougan is Japanese for lava.
 class WYougan : public ReactiveObject {
@@ -835,10 +835,10 @@ public:
     void SetupSlotAtOwner(s32 a);
     s32 GetFreeSlotIndex();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk02170144Fn a);
+    BOOL SetCurrentFunc(WYouganFn a);
 
     /* 3f4 */ ModelRender mWYouganNsbmd;
-    /* 484 */ Unk02170144Fn mCurrentFunc;
+    /* 484 */ WYouganFn mCurrentFunc;
     /* 48c */ Collider mSlotColliders[10];
     /* b6c */ PlaneVector mSlotPositions[10];
     /* be4 */ PlaneVector mSlotVelocities[10];
@@ -862,12 +862,12 @@ public:
 };
 
 class Surface;
-typedef void (Surface::*Unk021702c8Fn)();
+typedef void (Surface::*SurfaceFn)();
 
 typedef struct SurfaceStateEntry {
-    /* 00 */ Unk021702c8Fn mEnterFunc;
-    /* 08 */ Unk021702c8Fn mHandlerFunc;
-    /* 10 */ Unk021702c8Fn mExitFunc;
+    /* 00 */ SurfaceFn mEnterFunc;
+    /* 08 */ SurfaceFn mHandlerFunc;
+    /* 10 */ SurfaceFn mExitFunc;
 } SurfaceStateEntry;
 extern SurfaceStateEntry gStateEntries[];
 
@@ -893,7 +893,7 @@ public:
     void InitSurface();
     void DrawIfSetAndNotBelowBound();
     void DrawQuadIfInRange();
-    BOOL SetDrawFunc(Unk021702c8Fn a);
+    BOOL SetDrawFunc(SurfaceFn a);
     void UpdateHorizontalPos();
     void AdvanceState();
     BOOL SetState(s32 a);
@@ -904,7 +904,7 @@ public:
 
     /* 3f4 */ u8 pad_3f4[4];
     /* 3f8 */ TextureHolder mTextureAnimation;
-    /* 400 */ Unk021702c8Fn mDrawFunc;
+    /* 400 */ SurfaceFn mDrawFunc;
     /* 408 */ SurfaceStateEntry *mStateEntry;
     /* 40c */ Vector mOffsetPosition;
     /* 41c */ u32 mTexImageParam;
@@ -978,7 +978,7 @@ public:
 };
 
 class FallingBlock;
-typedef BOOL (FallingBlock::*Unk02170568Fn)();
+typedef BOOL (FallingBlock::*FallingBlockFn)();
 
 class FallingBlock : public ReactiveObject {
 public:
@@ -993,9 +993,9 @@ public:
     void UpdateContactTimerAndEnd();
     static void RecordPlayerContactSlot(FallingBlock *self, ReactiveObject *a);
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk02170568Fn *a);
+    BOOL SetCurrentFunc(FallingBlockFn *a);
 
-    /* 3f4 */ Unk02170568Fn *mCurrentFuncEntry;
+    /* 3f4 */ FallingBlockFn *mCurrentFuncEntry;
     /* 3f8 */ Bounds mBounds;
     /* 464 */ Vector mBoundsScale;
     /* 474 */ s32 mOffsetX;
@@ -1008,7 +1008,7 @@ public:
 };
 
 class FallingPlatform;
-typedef BOOL (FallingPlatform::*Unk021706acFn)();
+typedef BOOL (FallingPlatform::*FallingPlatformFn)();
 
 class FallingPlatform : public ReactiveObject {
 public:
@@ -1020,9 +1020,9 @@ public:
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceJitterThenFall();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk021706acFn *a);
+    BOOL SetCurrentFunc(FallingPlatformFn *a);
 
-    /* 3f4 */ Unk021706acFn *mCurrentFuncEntry;
+    /* 3f4 */ FallingPlatformFn *mCurrentFuncEntry;
     /* 3f8 */ Bounds mBounds;
     /* 464 */ Vector mBoundsScale;
     /* 474 */ s32 mOffsetX;
@@ -1033,19 +1033,19 @@ public:
     /* 47f */ u8 pad_47f;
 };
 
-extern Unk02170568Fn gFallingBlockDefaultFuncEntry;
-extern Unk021706acFn gFallingPlatformDefaultFuncEntry;
+extern FallingBlockFn gFallingBlockDefaultFuncEntry;
+extern FallingPlatformFn gFallingPlatformDefaultFuncEntry;
 extern BoundsRecord gFallingBlockBoundsRecord;
 extern BoundsRecord gFallingPlatformBoundsRecord;
 
 class ValueGauge;
-typedef BOOL (ValueGauge::*Unk0215fe4cFn)();
-typedef void (ValueGauge::*Unk0215fe4cFnB)(Vector *a, s32 b);
-typedef void (ValueGauge::*Unk0215fe4cFnC)();
+typedef BOOL (ValueGauge::*ValueGaugeEnterFn)();
+typedef void (ValueGauge::*ValueGaugeCreateFn)(Vector *a, s32 b);
+typedef void (ValueGauge::*ValueGaugeVoidNoArgFn)();
 
 typedef struct GaugeStateEntry {
-    /* 00 */ Unk0215fe4cFn mEnterFunc;
-    /* 08 */ Unk0215fe4cFnC mStateFunc;
+    /* 00 */ ValueGaugeEnterFn mEnterFunc;
+    /* 08 */ ValueGaugeVoidNoArgFn mStateFunc;
 } GaugeStateEntry;
 
 #define VALUE_GAUGE_STATE_SLIDE_IN_ON_COLOR_TIMER 0
@@ -1107,9 +1107,9 @@ public:
     /* 87 */ u8 mUnk_87;
     /* 88 */ s8 mLaunchedIcon;
     /* 89 */ u8 pad_89[0x3];
-    /* 8c */ Unk0215fe4cFnC mStateFunc;
-    /* 94 */ Unk0215fe4cFnC mLaunchStateFunc;
-    /* 9c */ Unk0215fe4cFnB mCreateFunc;
+    /* 8c */ ValueGaugeVoidNoArgFn mStateFunc;
+    /* 94 */ ValueGaugeVoidNoArgFn mLaunchStateFunc;
+    /* 9c */ ValueGaugeCreateFn mCreateFunc;
 };
 
 #define ROPE_CURVE_KIND_MIDPOINT_ENDS 2
@@ -1138,7 +1138,7 @@ public:
 extern u16 gHammerBrosTexPlttBase;
 
 extern ValueGauge *gValueGauge;
-extern Unk0215fe4cFnC gGaugeLaunchStateFuncs[2];
+extern ValueGaugeVoidNoArgFn gGaugeLaunchStateFuncs[2];
 extern GaugeStateEntry gGaugeStateFuncs[5];
 extern OamSourceEntry *gGaugeCellEntriesPtr;
 extern OamSourceEntry *gGaugeAnchorEntriesPtr;

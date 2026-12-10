@@ -50,7 +50,7 @@ public:
     BOOL SetCurrentFunc(Unk0216cda4Fn a, s32 b);
 
     /* 3f4 */ ModelRender mObjE3RingNsbmd;
-    /* 484 */ Unk02018f28E mTexturePatternAnimation;
+    /* 484 */ AnimationHolderPadded mTexturePatternAnimation;
     /* 4a4 */ Unk0216cda4Fn mCurrentFunc;
     /* 4ac */ Unk0216cda4Fn mPrevFunc;
     /* 4b4 */ PlaneVector mPlayerOffsets[2];

@@ -161,7 +161,7 @@ struct Shot {
     /* 30 */ u16 mAngle;
     /* 32 */ u16 mAngleStep;
     /* 34 */ u16 mAimAngle;
-    /* 36 */ u16 mUnk_36;
+    /* 36 */ u16 mCounter;
     /* 38 */ u8 mIsActive;
     /* 39 */ u8 mState;
     /* 3a */ u8 mIsShown;
@@ -518,7 +518,7 @@ public:
             /* 3abc */ Scroll mScrolls[1];
         };
         struct {
-            /* 2520 */ Shot mUnk_2520B[48];
+            /* 2520 */ Shot mThrownShots[48];
             /* 3120 */ Catcher mCatchers[3];
             /* 31e0 */ CatchBurst mCatchBursts[16];
             /* 3360 */ ValuePopup mValuePopups[16];
