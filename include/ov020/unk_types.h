@@ -49,7 +49,7 @@ public:
     s32 ComputeBodyRightX();
     s32 ComputeBodyLeftX();
     BOOL EnterFuncByCyclePosition();
-    BOOL AdvancePause(s32 a);
+    BOOL AdvancePause(s32 funcArgument);
     BOOL AdvanceSlowDown(s32 funcArgument);
     BOOL AdvanceCruise(s32 funcArgument);
     BOOL AdvanceSpeedUp(s32 funcArgument);

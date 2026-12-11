@@ -167,17 +167,17 @@ u32 Karon::RefreshContactBits() {
     if (mMainTileContact.RefreshContactFlags(0) != 0) {
         contactBits |= 2;
     }
-    s32 a = 0;
-    s32 b = 0;
+    s32 velocityIfMovingLeft = 0;
+    s32 velocityIfNotMovingLeft = 0;
     if (mPos.x < mPrevPos.x) {
-        a = -1;
+        velocityIfMovingLeft = -1;
     } else {
-        b = -1;
+        velocityIfNotMovingLeft = -1;
     }
-    if (mMainTileContact.RefreshSideContactFlags((u32 *) &a, 0) != 0) {
+    if (mMainTileContact.RefreshSideContactFlags((u32 *) &velocityIfMovingLeft, 0) != 0) {
         contactBits |= 4;
     }
-    mMainTileContact.RefreshSideContactFlags((u32 *) &b, 0);
+    mMainTileContact.RefreshSideContactFlags((u32 *) &velocityIfNotMovingLeft, 0);
     return contactBits;
 }
 

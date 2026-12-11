@@ -32,7 +32,8 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void NudgeUpLight();
-    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
+    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
+                                     u8 unreadStoredByte);
     virtual void StartDefeatedFlightWithSound(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration);
     BOOL AdvanceDefeatedFall(s32 funcArgument);
     BOOL AdvanceHoldThenHop(s32 funcArgument);

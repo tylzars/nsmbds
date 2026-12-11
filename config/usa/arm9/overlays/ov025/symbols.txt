@@ -137,8 +137,8 @@ gGessoSegmentHalfHeights kind:data(any) addr:0x021414e0
 gGessoSegmentHalfWidths kind:data(any) addr:0x021414f4
 gGessoColliderParams kind:data(word[7]) addr:0x02141508
 gGessoChildVelocitySigns kind:data(any) addr:0x02141524
-data_ov025_02141528 kind:data(any) addr:0x02141528
-data_ov025_0214152c kind:data(any) addr:0x0214152c
+gGessoChildReversalCountYByFacing kind:data(any) addr:0x02141528
+gGessoChildReversalCountXByFacing kind:data(any) addr:0x0214152c
 gGessoChildStartVelocityYNegated kind:data(any) addr:0x02141530
 gGessoChildStartVelocityXByFacing kind:data(any) addr:0x02141534
 gGessoChildVelocityTargets kind:data(any) addr:0x02141538

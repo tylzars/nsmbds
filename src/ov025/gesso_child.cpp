@@ -12,10 +12,10 @@
 inline Vector::Vector() {}
 
 const s8 gGessoChildStartVelocityYNegated[] = {-8, 8, 8, -8};
-const u8 data_ov025_0214152c[] = {0, 1, 1, 0};
+const u8 gGessoChildReversalCountXByFacing[] = {0, 1, 1, 0};
 const s8 gGessoChildStartVelocityXByFacing[] = {8, 8, -8, -8};
 const s8 gGessoChildVelocitySigns[] = {1, -1, 0, 0};
-const u8 data_ov025_02141528[] = {0, 0, 1, 1};
+const u8 gGessoChildReversalCountYByFacing[] = {0, 0, 1, 1};
 const s32 gGessoChildVelocityTargets[] = {0x1000, -0x1000};
 const u8 gGessoChildBobOffsetByFrame[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1};
 const ColliderParams gGessoChildColliderParams = {0, 0,    0x4000, 0x4000, 4,
@@ -61,15 +61,15 @@ BOOL GessoChild::AdvanceLifetimeMoveAndAnimation() {
             return TRUE;
         }
         if ((gCourseFrames & 7) == 0) {
-            s32 verticalIndex = mUnk_4a6 & 1;
+            s32 verticalIndex = mReversalCountY & 1;
             mVelocity.y = mVelocity.y + (-gGessoChildVelocitySigns[verticalIndex] << 8);
             if (mVelocity.y == -gGessoChildVelocityTargets[verticalIndex]) {
-                mUnk_4a6 = mUnk_4a6 + 1;
+                mReversalCountY = mReversalCountY + 1;
             }
-            s32 horizontalIndex = mUnk_4a4 & 1;
+            s32 horizontalIndex = mReversalCountX & 1;
             mVelocity.x = mVelocity.x + (gGessoChildVelocitySigns[horizontalIndex] << 8);
             if (mVelocity.x == gGessoChildVelocityTargets[horizontalIndex]) {
-                mUnk_4a4 = mUnk_4a4 + 1;
+                mReversalCountX = mReversalCountX + 1;
             }
         }
         AdvancePosByVelocity();
@@ -92,8 +92,8 @@ s32 GessoChild::TryInitOnCreate() {
     mFlags = 0x230;
     mFacing = mCreationParam & 3;
     mLifetimeRemaining = (mCreationParam & 0xff0) >> 4;
-    mUnk_4a4 = data_ov025_0214152c[mFacing];
-    mUnk_4a6 = data_ov025_02141528[mFacing];
+    mReversalCountX = gGessoChildReversalCountXByFacing[mFacing];
+    mReversalCountY = gGessoChildReversalCountYByFacing[mFacing];
     mVelocity.x = gGessoChildStartVelocityXByFacing[mFacing] << 8;
     mVelocity.y = -gGessoChildStartVelocityYNegated[mFacing] << 8;
     mCollider.SetupCollider(this, &gGessoChildColliderParams, 0);

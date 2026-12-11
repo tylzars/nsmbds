@@ -312,8 +312,9 @@ s32 FSnake::Release() {
 
 void FSnake::NudgeUpLight() {}
 
-void FSnake::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
-    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
+void FSnake::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
+                                 u8 unreadStoredByte) {
+    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, unreadStoredByte);
     mBehaviorState = 0;
     SetCurrentFunc(&FSnake::AdvanceDefeatedFall, 0);
 }

@@ -65,19 +65,19 @@ BOOL StraightQuadPlatform::AdvanceNormalState() {
     AdvancePosByVelocity();
     mLine.RefreshPointsFromOwner();
     if (mVelocity.y > 0) {
-        s32 a = 0x7fffffff;
+        s32 lowestSlotTopBound = 0x7fffffff;
         u32 remainingSlotMask = GetSlotMask();
         for (s32 slotIndex = 0; slotIndex < 2; slotIndex++) {
             if (remainingSlotMask & 1) {
                 s32 slotTableValue = gSlotTopBounds[slotIndex];
-                if (slotTableValue < a) {
-                    a = slotTableValue;
+                if (slotTableValue < lowestSlotTopBound) {
+                    lowestSlotTopBound = slotTableValue;
                 }
             }
             remainingSlotMask = remainingSlotMask >> 1;
         }
-        a = -a;
-        if (mPos.y >= a + 0x20000) {
+        lowestSlotTopBound = -lowestSlotTopBound;
+        if (mPos.y >= lowestSlotTopBound + 0x20000) {
             RequestEnd();
             return TRUE;
         }

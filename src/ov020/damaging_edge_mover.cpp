@@ -23,8 +23,8 @@ const TravelSpeedRow gDamagingEdgeSpeedRows[] = {
     {0x400, 0x10, 0x40, 0x40}, {0x800, 0x40, 0x20, 0x20}, {0x1000, 0x100, 0x10, 0x10}, {0x2000, 0x400, 8, 8}};
 const u8 gDamagingEdgeQuadBits[] = {0, 1, 2, 3, 4, 8, 0xc, 0};
 
-static inline BOOL func_ov020_02130a54_inline(s32 a, s32 b) {
-    if (a == b) {
+static inline BOOL func_ov020_02130a54_inline(s32 value, s32 expected) {
+    if (value == expected) {
         return TRUE;
     }
     return FALSE;
@@ -372,15 +372,15 @@ BOOL DamagingEdgeMover::AdvanceSlowDown(s32 funcArgument) {
     return TRUE;
 }
 
-BOOL DamagingEdgeMover::AdvancePause(s32 a) {
+BOOL DamagingEdgeMover::AdvancePause(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
         mAxisSpeed = 0;
         mAxisOffset = mCurrentLeg->mEndOffset;
     } else if (mCurrentFuncStep == -1) {
-        s32 a = (mLegIndex + 1) & 1;
-        mLegIndex = a;
-        mCurrentLeg = &mTravelLegs[a];
+        s32 nextLegIndex = (mLegIndex + 1) & 1;
+        mLegIndex = nextLegIndex;
+        mCurrentLeg = &mTravelLegs[nextLegIndex];
     } else {
         mCurrentFuncTimer--;
         if (mCurrentFuncTimer == 0) {

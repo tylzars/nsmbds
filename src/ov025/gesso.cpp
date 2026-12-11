@@ -540,11 +540,12 @@ void ResolveGessoContact(Collider *gessoCollider, Collider *otherCollider) {
     }
 }
 
-void Gesso::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
+void Gesso::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
+                                u8 unreadStoredByte) {
     for (s32 i = 0; i < mSegmentCount; i++) {
         mSegmentColliders[i].RemoveFromColliderList();
     }
-    ReactiveObject::StartDefeatedFlight(0, verticalVelocity, verticalAcceleration, d);
+    ReactiveObject::StartDefeatedFlight(0, verticalVelocity, verticalAcceleration, unreadStoredByte);
     mDetachTimer = 0;
     mTargetVelocity.y = -0x4000;
     mVerticalAcceleration = -0x300;

@@ -5,7 +5,8 @@
 #include "ov000/reactive_object.h"
 #include "main/file_slot.h"
 
-// mKind values that select the clearing in AdvanceClearTilesAndCameraByStep: 8 is also stored when no marker object was found.
+// mKind values that select the clearing in AdvanceClearTilesAndCameraByStep: 8 is also stored when no marker object was
+// found.
 #define TILE_CLEAR_SWITCH_KIND_CLEAR_COLUMN_DOWN_FIRST 6
 #define TILE_CLEAR_SWITCH_KIND_CLEAR_COLUMN_DOWN_SECOND 7
 #define TILE_CLEAR_SWITCH_KIND_CLEAR_ROW_RIGHT_OF_PEACH_AND_SIGN 8

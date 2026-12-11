@@ -111,7 +111,7 @@ void Bosspuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
     if (mKnockBackTimer != 0) {
         return;
     }
-    s32 r = 0;
+    s32 stompResult = 0;
     if (GetBlueShellSlideKind(reactiveObject) == 1) {
         s32 nearestHorizontalSignBit = GetNearestHorizontalSignBit(this, &mPos);
         PlaneVector knockBack;
@@ -123,16 +123,16 @@ void Bosspuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
         CreateEmitterAt(0x56, &slotPlayerPos);
         CreateEmitterAt(0x57, &slotPlayerPos);
     } else {
-        BosspukuFn t = &Bosspuku::AdvanceJumpArc;
-        if (func_ov018_021317f0_inline(&mCurrentFunc, &t)) {
+        BosspukuFn jumpArcFunc = &Bosspuku::AdvanceJumpArc;
+        if (func_ov018_021317f0_inline(&mCurrentFunc, &jumpArcFunc)) {
             s32 savedStompSoundId = mStompSoundId;
             if (slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                 mStompSoundId = -1;
             }
-            r = ResolveStompContact(collider, 0x480, 1, 1);
+            stompResult = ResolveStompContact(collider, 0x480, 1, 1);
             mStompSoundId = savedStompSoundId;
         }
-        if (r == 1) {
+        if (stompResult == 1) {
             if (func_ov018_021318d8_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                 StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
                 AddDamageAndStartHurt(90);
@@ -146,9 +146,9 @@ void Bosspuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
             }
             if (mDamage < 90) {
                 if (slotPlayerPos.x < mPos.x) {
-                    r = 0;
-                } else if (r == 1) {
-                    r = 1;
+                    stompResult = 0;
+                } else if (stompResult == 1) {
+                    stompResult = 1;
                 }
             } else {
                 if (func_ov018_021318d8_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
@@ -157,22 +157,22 @@ void Bosspuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
                     SetCurrentFunc(&Bosspuku::AdvanceDefeatFog, 0);
                 }
             }
-        } else if (r == 2) {
+        } else if (stompResult == 2) {
             StartSoundId(SE_PLY_JUMP_3, &mPos);
         } else if (func_ov018_021318d8_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             if (mGiantContactHandled == 0) {
-                r = 1;
+                stompResult = 1;
                 if (mFacing == FACING_RIGHT) {
                     if (mPos.x > slotPlayerPos.x) {
-                        r = 0;
+                        stompResult = 0;
                     }
                 } else {
                     if (mPos.x < slotPlayerPos.x) {
-                        r = 0;
+                        stompResult = 0;
                     }
                 }
                 slotPlayer->mMoveSpeed = GetNearestHorizontalSignBit(this, &mPos) != 0 ? -0x3000 : 0x3000;
-                if (r != 0) {
+                if (stompResult != 0) {
                     mVelocity.x = -mVelocity.x;
                 }
                 mGiantContactHandled = 1;
@@ -882,8 +882,8 @@ BOOL Bosspuku::AdvanceNormalState() {
     mCollider.mParams.mHalfHeight = mColliderHalfHeight;
     UpdateChildCreation();
     UpdateFlash();
-    BosspukuFn t = &Bosspuku::AdvanceUntilBitSet;
-    if (!func_ov018_0212fbd4_inline(&mCurrentFunc, &t)) {
+    BosspukuFn untilBitSetFunc = &Bosspuku::AdvanceUntilBitSet;
+    if (!func_ov018_0212fbd4_inline(&mCurrentFunc, &untilBitSetFunc)) {
         {
             Vector nodeOffsetPosCopy(mNodeOffsetPosition);
             SetAimPosFromVector(&nodeOffsetPosCopy);
@@ -956,8 +956,8 @@ void Bosspuku::UpdateFlash() {
     if (mFlashRemaining != 0) {
         return;
     }
-    BosspukuFn t = &Bosspuku::AdvanceDefeatFog;
-    if (!func_ov018_0212fbd4_inline(&mCurrentFunc, &t)) {
+    BosspukuFn defeatFogFunc = &Bosspuku::AdvanceDefeatFog;
+    if (!func_ov018_0212fbd4_inline(&mCurrentFunc, &defeatFogFunc)) {
         mCollider.AddToColliderList();
     }
     mFlashToggle = 0;
