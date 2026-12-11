@@ -205,7 +205,7 @@ void DrawEntryAndNumber(s32 value) {
 
 void ValueTableScene::DrawValueByKind(s32 drawX, s32 drawY, s32 value) {
     s32 cappedNumber = 0;
-    if (gPickedPlainEntryCell.mKind == 5) {
+    if (gPickedPlainEntryCell.mKind == PLAIN_ENTRY_KIND_SIXTIETHS_ROWS) {
         if (value < 0) {
             return;
         }
@@ -215,19 +215,19 @@ void ValueTableScene::DrawValueByKind(s32 drawX, s32 drawY, s32 value) {
         DrawNumber(drawX, drawY, (value % 60) * 100 / 60 % 10, 0, -1, 1, 10);
         return;
     }
-    if (gPickedPlainEntryCell.mKind == 3) {
+    if (gPickedPlainEntryCell.mKind == PLAIN_ENTRY_KIND_CAPPED_ROWS) {
         cappedNumber = 1;
     }
     switch (gPickedPlainEntryCell.mKind) {
-        case 1:
+        case PLAIN_ENTRY_KIND_PREFIXED_ROWS:
             DrawEntriesOnLower(gOamSourceEntries[9], 88, drawY, -1, -1);
             DrawEntriesOnLower(gOamSourceEntries[1], 104, drawY, -1, -1);
             break;
-        case 2:
+        case PLAIN_ENTRY_KIND_SINGLE_ROW:
             DrawEntriesOnLower(gOamSourceEntries[2], 88, drawY, -1, -1);
             DrawEntriesOnLower(gOamSourceEntries[1], 104, drawY, -1, -1);
             break;
-        case 3:
+        case PLAIN_ENTRY_KIND_CAPPED_ROWS:
             cappedNumber = 1;
             break;
     }

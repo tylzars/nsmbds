@@ -61,6 +61,12 @@ typedef struct PlainEntryCell {
     /* 2a */ s16 mSecondTextIndex;
 } PlainEntryCell;
 extern PlainEntryCell gPickedPlainEntryCell;
+// Values of PlainEntryCell.mKind: the row layout of the picked value (5 also keeps the lowest value as best). No cell
+// has 0 or 4.
+#define PLAIN_ENTRY_KIND_PREFIXED_ROWS 1
+#define PLAIN_ENTRY_KIND_SINGLE_ROW 2
+#define PLAIN_ENTRY_KIND_CAPPED_ROWS 3
+#define PLAIN_ENTRY_KIND_SIXTIETHS_ROWS 5
 
 class ReservedFourBytes {
 public:

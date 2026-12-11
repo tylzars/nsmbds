@@ -1085,7 +1085,7 @@ extern s32 gUnreadLowMusicStepFlag;
 
 extern u8 gIsSoundGroupSetUp;
 
-extern u8 data_ov130_0213acb4;
+extern u8 gRouletteNumberIndex;
 
 extern u8 gMessageCycleCount;
 

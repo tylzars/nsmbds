@@ -731,7 +731,7 @@ gHasReadBlocks kind:bss(size=0x1) addr:0x0213ac64
 data_ov130_0213ac68 kind:bss addr:0x0213ac68
 gBackgroundAffineWriter kind:bss(size=0x34) addr:0x0213ac78
 gCellUsedFlags kind:bss(size=0x8) addr:0x0213acac
-data_ov130_0213acb4 kind:bss(size=0x1) addr:0x0213acb4
+gRouletteNumberIndex kind:bss(size=0x1) addr:0x0213acb4
 gSubBgControlWriter kind:bss(size=0x4) addr:0x0213acb8
 gMessageCycleCount kind:bss(size=0x1) addr:0x0213acbc
 gMessageCycleIndex kind:bss(size=0x1) addr:0x0213acc0

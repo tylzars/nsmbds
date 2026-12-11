@@ -112,7 +112,7 @@ s32 PickedEntryScreen::TryInitOnCreate() {
         if (GetMenuLevel() == 2) {
             LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER14_NSC_BIN, G2S_GetBG2ScrPtr());
         } else {
-            if (gPickedPlainEntryKind != 2) {
+            if (gPickedPlainEntryKind != PLAIN_ENTRY_KIND_SINGLE_ROW) {
                 LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER09_NSC_BIN, G2S_GetBG2ScrPtr());
             } else {
                 LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER10_NSC_BIN, G2S_GetBG2ScrPtr());
@@ -156,7 +156,7 @@ s32 PickedEntryScreen::TryInitOnCreate() {
                 mRankBanner.InitRankBanner(ownPlayerIndex, gPlayerRanks[ownPlayerIndex]);
             } else {
                 mNumber = 4;
-                data_ov130_0213acb4 = mNumber;
+                gRouletteNumberIndex = mNumber;
                 mIncreaseNumberButton.InitNumberAdjustButton(1);
                 mDecreaseNumberButton.InitNumberAdjustButton(0);
             }
@@ -343,7 +343,7 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
               func_ov130_02133578_inline(mBackButton.mMoveState))) {
             if (mProceedButton.TryTakeProceedPress(slotIndex) != 0) {
                 if (GetPressedEntry() == 2) {
-                    data_ov130_0213acb4 = mNumber;
+                    gRouletteNumberIndex = mNumber;
                 }
                 gSelectedLevel = mSelectedIndex;
                 SetActiveObjectFade(&gWindowFade);
@@ -446,7 +446,7 @@ void PickedEntryScreen::DrawCornerIcon() {
 
 void PickedEntryScreen::RefreshValueDigits() {
     switch (gPickedPlainEntryKind) {
-        case 1: {
+        case PLAIN_ENTRY_KIND_PREFIXED_ROWS: {
             for (s32 rowIndex = 0; rowIndex < 5; rowIndex++) {
                 u32 tableValue = UnpackTableValue(gPickedTableIndex, rowIndex);
                 s32 digitIndex = 0;
@@ -461,7 +461,7 @@ void PickedEntryScreen::RefreshValueDigits() {
             break;
         }
 
-        case 2: {
+        case PLAIN_ENTRY_KIND_SINGLE_ROW: {
             u32 tableValue = UnpackTableValue(gPickedTableIndex, 0);
             u32 divisor = 100000;
             for (s32 digitIndex = 0; digitIndex < 6; digitIndex++) {
@@ -473,7 +473,7 @@ void PickedEntryScreen::RefreshValueDigits() {
             break;
         }
 
-        case 3: {
+        case PLAIN_ENTRY_KIND_CAPPED_ROWS: {
             for (s32 rowIndex = 0; rowIndex < 5; rowIndex++) {
                 u32 tableValue = UnpackTableValue(gPickedTableIndex, rowIndex);
                 u32 divisor = 100000;
@@ -487,7 +487,7 @@ void PickedEntryScreen::RefreshValueDigits() {
             break;
         }
 
-        case 5: {
+        case PLAIN_ENTRY_KIND_SIXTIETHS_ROWS: {
             for (s32 rowIndex = 0; rowIndex < 5; rowIndex++) {
                 u32 tableValue = UnpackTableValue(gPickedTableIndex, rowIndex);
                 u32 quotient = tableValue / 60;
@@ -511,7 +511,7 @@ void PickedEntryScreen::RefreshValueDigits() {
 
 void PickedEntryScreen::DrawValueDigitsAndImages() {
     switch (gPickedPlainEntryKind) {
-        case 1: {
+        case PLAIN_ENTRY_KIND_PREFIXED_ROWS: {
             s32 rowIndex;
             s32 digitIndex;
             s32 hasShownDigit;
@@ -535,7 +535,7 @@ void PickedEntryScreen::DrawValueDigitsAndImages() {
             }
             break;
         }
-        case 2: {
+        case PLAIN_ENTRY_KIND_SINGLE_ROW: {
             s32 hasShownDigit;
             s32 columnX = 96;
             AddOamEntriesToSecondList(gOamSourceEntryTable[60], columnX, 64);
@@ -550,7 +550,7 @@ void PickedEntryScreen::DrawValueDigitsAndImages() {
             }
             break;
         }
-        case 3: {
+        case PLAIN_ENTRY_KIND_CAPPED_ROWS: {
             s32 hasShownDigit;
             s32 rowIndex;
             s32 rowY;
@@ -570,7 +570,7 @@ void PickedEntryScreen::DrawValueDigitsAndImages() {
             }
             break;
         }
-        case 5: {
+        case PLAIN_ENTRY_KIND_SIXTIETHS_ROWS: {
             s32 hasShownDigit;
             s32 rowIndex;
             s32 rowY;

@@ -305,7 +305,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
                             } while (recordIndex < recordCount);
                         }
                         LoadCursorCellPalette(0);
-                        data_ov130_0213acb4 = 0;
+                        gRouletteNumberIndex = 0;
                         RenderTextToScreenMap(129, 0, 0, 1, 0);
                         mPlayingSoundId = 0;
                         mTimer = 90;
@@ -333,16 +333,16 @@ s32 RouletteScreen::AdvanceOnExecute() {
             } else {
                 if (mRoundIndex == GetRoundCount()) {
                     if (GetRoundCount() < 3) {
-                        data_ov130_0213acb4 = (AdvanceRandomAndSetCaller() >> 16) % 3;
+                        gRouletteNumberIndex = (AdvanceRandomAndSetCaller() >> 16) % 3;
                     } else if (GetRoundCount() < 5) {
-                        data_ov130_0213acb4 = ((AdvanceRandomAndSetCaller() >> 16) & 3) + 4;
+                        gRouletteNumberIndex = ((AdvanceRandomAndSetCaller() >> 16) & 3) + 4;
                     } else {
-                        data_ov130_0213acb4 = (AdvanceRandomAndSetCaller() >> 16) % 5 + 5;
+                        gRouletteNumberIndex = (AdvanceRandomAndSetCaller() >> 16) % 5 + 5;
                     }
                 } else if (GetRoundCount() > 2) {
-                    data_ov130_0213acb4 = (AdvanceRandomAndSetCaller() >> 16) % 3 + 1;
+                    gRouletteNumberIndex = (AdvanceRandomAndSetCaller() >> 16) % 3 + 1;
                 } else {
-                    data_ov130_0213acb4 = (AdvanceRandomAndSetCaller() >> 16) % 3;
+                    gRouletteNumberIndex = (AdvanceRandomAndSetCaller() >> 16) % 3;
                 }
                 StartSound(NCS_SE_VS_MENU_STARDECISION);
                 RenderTextToScreenMap(130, 0, 0, 1, 0);
@@ -393,7 +393,7 @@ void RouletteScreen::RefreshSubScreenScroll() {
 }
 
 u8 GetRouletteNumber(void) {
-    return data_ov130_0213acb4;
+    return gRouletteNumberIndex;
 }
 
 void RouletteScreen::LoadSubBgPaletteByEntry() {
@@ -471,19 +471,19 @@ void RouletteScreen::DrawRevealedNumber() {
         AddOamEntriesToSecondListEx(gOamSourceEntryTable[randomNumber % 10 + 34], 152, 112, -1, 1);
         return;
     }
-    if (data_ov130_0213acb4 + 1 == 10) {
+    if (gRouletteNumberIndex + 1 == 10) {
         digitX = 100;
     } else {
         digitX = 104;
     }
     AddOamEntriesToSecondListEx(gOamSourceEntryTable[52], digitX, 112, -1, 1);
-    if (data_ov130_0213acb4 + 1 == 10) {
+    if (gRouletteNumberIndex + 1 == 10) {
         AddOamEntriesToSecondListEx(gOamSourceEntryTable[35], (u8) (digitX + 24), 112, -1, 1);
         digitX = digitX + 40;
     } else {
         digitX = digitX + 32;
     }
-    AddOamEntriesToSecondListEx(gOamSourceEntryTable[(data_ov130_0213acb4 + 1) % 10 + 34], digitX, 112, -1, 1);
+    AddOamEntriesToSecondListEx(gOamSourceEntryTable[(gRouletteNumberIndex + 1) % 10 + 34], digitX, 112, -1, 1);
     AddOamEntriesToSecondListEx(gOamSourceEntryTable[34], (u8) (digitX + 16), 112, -1, 1);
 }
 
@@ -526,6 +526,6 @@ const u32 gSubBgScrollYByEntry[4] = {0, 0, 0x100, 0x100};
 
 const u32 gPaletteFileIdByEntry[4] = {0xd816, 0xd818, 0xd819, 0xd815};
 
-u8 data_ov130_0213acb4;
+u8 gRouletteNumberIndex;
 
 const u32 gSubBgScrollXByEntry[4] = {0, 0x100, 0, 0x100};

@@ -8,6 +8,7 @@
 #include "ov128/value_table_scene.h"
 #include "ov128/code_020ba9ac_ov128.h"
 #include "ov128/oam_source_entries.h"
+#include "main/unk_types.h"
 
 s16 gStatus;
 s32 gSlotCountLimit = 5;
@@ -460,7 +461,7 @@ void AdvanceSetLatestValueAndFinish(void) {
     if (ApproachTargetValue(&gTimer, 0, 1) == 0) {
         return;
     }
-    if (GetKindIfLive() == 2) {
+    if (GetKindIfLive() == PLAIN_ENTRY_KIND_SINGLE_ROW) {
         SetLatestValueAndBeatBestIfLive(gLiveObject != NULL ? gLiveObject->mTargetAmount : 0);
     }
     gTimer = 0;
