@@ -183,7 +183,7 @@ void CourseCamera::AdvanceState() {
 
 Vector CourseCamera::ComputeWrappedPosition(s32 horizontal, s32 vertical, s32 depth) {
     Vector wrapped;
-    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP) != 0) {
+    if ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_WRAP) != 0) {
         wrapped.x = horizontal & gWrapMask;
         if (gWrapLevel == 2) {
             s32 wrapSize = gSlotRectLeftRightFixed[gCurrentSlot][1];

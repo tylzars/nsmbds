@@ -308,7 +308,7 @@ Process *CreateHiddenBlock(void) {
 
 const u32 gIDokanTextureIndices[6] = {0x12, 0x13, 0x14, 0x15, 6, 8};
 
-void Collider::ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *otherCollider) {
+void HiddenBlock::ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *otherCollider) {
     ReactiveObject *other = (ReactiveObject *) otherCollider->mOwner;
     HiddenBlock *owner = (HiddenBlock *) self->mOwner;
     if (other->mGroup != 1) {

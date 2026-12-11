@@ -301,7 +301,7 @@ void LoadAndSetupCourseTables(s32 flatIndex, s32 doEntryAndPathWork) {
         gRectFirstEntryIndex[i] = 0;
     }
     entryCount = gTableRecordCounts[6];
-    objectCursor = (ObjectEntry *) gCourseTables[6];
+    objectCursor = gCourseTables[6].mObjectEntries;
     Vector entryPos;
     entryPos.z = 0;
     if (entryCount != 0) {
@@ -311,7 +311,7 @@ void LoadAndSetupCourseTables(s32 flatIndex, s32 doEntryAndPathWork) {
         for (entryIndex = 0; entryIndex < entryCount; objectCursor++, keyCursor++, entryIndex++) {
             lookupRecord = (CourseByteRequirement *) GetObjectKindRecord(objectCursor->mKindIndex);
             if (lookupRecord->mRequiredCourseByte != 0 &&
-                lookupRecord->mRequiredCourseByte != ((u8 *) gCourseTables[13])[lookupRecord->mCourseByteIndex]) {
+                lookupRecord->mRequiredCourseByte != gCourseTables[13].mBytes[lookupRecord->mCourseByteIndex]) {
                 *keyCursor = 0xff;
                 objectCursor->mKindIndex = OBJECT_ENTRY_KIND_INDEX_LIST_END;
                 continue;
@@ -384,7 +384,7 @@ void LoadAndSetupCourseTables(s32 flatIndex, s32 doEntryAndPathWork) {
         for (pass = 0; pass < passLimit; pass++) {
             left = passLimit - pass;
             sortQ = bucketKeys;
-            sortP = (ObjectEntry *) gCourseTables[6];
+            sortP = gCourseTables[6].mObjectEntries;
             for (pos = 0; pos < left; pos++, sortP++, sortQ++) {
                 if (*(const u8 *) sortQ > *(sortQ + 1)) {
                     save00 = sortP[0].mKindIndex;
@@ -408,7 +408,7 @@ void LoadAndSetupCourseTables(s32 flatIndex, s32 doEntryAndPathWork) {
                 }
             }
         }
-        bucketCursor = (ObjectEntry *) gCourseTables[6];
+        bucketCursor = gCourseTables[6].mObjectEntries;
         bucketFirstIndex = 0;
         for (bucket = 0; bucket < 32; bucket++) {
             gRectFirstEntry[bucket] = bucketCursor;
@@ -424,7 +424,7 @@ void LoadAndSetupCourseTables(s32 flatIndex, s32 doEntryAndPathWork) {
         gTableRecordCounts[6] = total;
         operator delete(bucketKeys);
     }
-    pathCursor = (Path *) gCourseTables[10];
+    pathCursor = gCourseTables[10].mPaths;
     cnt = gTableRecordCounts[10];
     add = gTableRecordCounts[11];
     for (entry = 0; entry < cnt; entry++) {
@@ -478,9 +478,9 @@ u32 ComputeFlatItemIndex(u32 group, u32 subgroup, u32 item) {
 
 u8 GetCourseTable0Byte(s32 byteSelector) {
     if (byteSelector == 0) {
-        return gCourseTables[0]->mFirstEntryId;
+        return gCourseTables[0].mRecord->mFirstEntryId;
     }
-    return gCourseTables[0]->mSecondEntryId;
+    return gCourseTables[0].mRecord->mSecondEntryId;
 }
 
 BOOL SplitFlatItemIndex(s32 flatIndex, s32 *group, s32 *subgroup, s32 *item) {
@@ -527,7 +527,7 @@ void RunObjectKindLoadFuncs(void) {
     }
 
     entryCount = gTableRecordCounts[6];
-    entryCursor = (ObjectEntry *) gCourseTables[6];
+    entryCursor = gCourseTables[6].mObjectEntries;
     b = entryCount;
     for (i = 0; i < b; i++) {
         seenFlags[entryCursor->mKindIndex] = 1;
@@ -549,7 +549,7 @@ FollowRecord *FindFollowRecordOrFirst(u32 lookupKey) {
     u32 i;
     u32 entryCount;
     FollowRecord *firstEntry;
-    firstEntry = (FollowRecord *) gCourseTables[1];
+    firstEntry = gCourseTables[1].mFollowRecords;
     entryCount = gTableRecordCounts[1];
     entry = firstEntry;
     for (i = 0; i < entryCount; i++, entry++) {
@@ -567,7 +567,7 @@ BackgroundEntry *GetBg1EntryOrFirst(u32 backgroundId) {
     u32 i;
     u32 entryCount;
     BackgroundEntry *firstEntry;
-    firstEntry = (BackgroundEntry *) gCourseTables[2];
+    firstEntry = gCourseTables[2].mBackgroundEntries;
     entryCount = gTableRecordCounts[2];
     entry = firstEntry;
     for (i = 0; i < entryCount; i++, entry++) {

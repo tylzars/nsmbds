@@ -27,22 +27,22 @@ static inline BOOL IsPlayerGiant(SlotPlayer *slotPlayer) {
     return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
-extern "C" const s32 gFirstKindVelocityXs[2] = {0x2000, -0x2000};
-extern "C" const s32 gFirstKindVelocityYLimits[2] = {-0x1200, 0x1200};
-extern "C" const s32 gFirstKindVelocityXPerCall[2] = {0x100, -0x100};
-extern "C" const s32 gFirstKindVelocityXStages[2] = {1, 0};
+const s32 gFirstKindVelocityXs[2] = {0x2000, -0x2000};
+const s32 gFirstKindVelocityYLimits[2] = {-0x1200, 0x1200};
+const s32 gFirstKindVelocityXPerCall[2] = {0x100, -0x100};
+const s32 gFirstKindVelocityXStages[2] = {1, 0};
 TileContact gModelProjectileContact;
-extern "C" const s32 gFirstKindVelocityYPerCall[2] = {-0x100, 0x100};
-extern "C" const BoundsRect gFirstKindBoundsRect = {0, 0x8000, 0x40000, 0x8000};
-extern "C" const ColliderParams gFirstKindAngleAbove4000Params = {
+const s32 gFirstKindVelocityYPerCall[2] = {-0x100, 0x100};
+const BoundsRect gFirstKindBoundsRect = {0, 0x8000, 0x40000, 0x8000};
+const ColliderParams gFirstKindAngleAbove4000Params = {
     0x4000, 0x7000, 0x4000, 0xd000, 4, 0, 0x11, 0, 0, SetColliderFlagOnBoomerangBros};
 LineAttachment gModelProjectilePlacement;
-extern "C" const ColliderParams gFirstKindAngle0To4000Params = {
+const ColliderParams gFirstKindAngle0To4000Params = {
     0, 0xd000, 0x8000, 0x3000, 4, 0, 0x11, 0, 0, SetColliderFlagOnBoomerangBros};
 ModelProjectilePool *gModelProjectilePool;
-extern "C" const ColliderParams gFirstKindAngleBelowMinus4000Params = {
+const ColliderParams gFirstKindAngleBelowMinus4000Params = {
     0, 0x1000, 0x8000, 0x3000, 4, 0, 0x11, 0, 0, SetColliderFlagOnBoomerangBros};
-extern "C" const ColliderParams gFirstKindAngleMinus4000To0Params = {
+const ColliderParams gFirstKindAngleMinus4000To0Params = {
     -0x4000, 0x7000, 0x4000, 0xd000, 4, 0, 0x11, 0, 0, SetColliderFlagOnBoomerangBros};
 Collider gModelProjectileCollider;
 ModelProjectileFn gKindSetupTable[5] = {&ModelProjectile::SetupFirstKind, &ModelProjectile::SetupSecondKind,
@@ -190,8 +190,7 @@ BOOL ModelProjectile::SetupWithDirection(s32 kind, Vector *startPos, s32 startVa
 }
 
 BOOL ModelProjectile::SetupWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale,
-                                        s32 rotationAddress) {
-    Rotation *rotation = (Rotation *) rotationAddress;
+                                        Rotation *rotation) {
     mKind = kind;
     mPos.x = startPos->x;
     mPos.y = startPos->y;
@@ -231,9 +230,8 @@ BOOL ModelProjectile::SetupWithRotation(s32 kind, Vector *startPos, s32 startVal
 void ModelProjectile::RemoveFromPool() {
     mPresent = 0;
     mOwnerSlot = -1;
-    ModelProjectileFn nullFunc = 0;
-    mCurrentFunc = nullFunc;
-    mDrawFunc = nullFunc;
+    mCurrentFunc = 0;
+    mDrawFunc = 0;
     mInitValue = 0;
 }
 
@@ -378,12 +376,12 @@ BOOL ModelProjectilePool::AddWithDirection(s32 kind, Vector *startPos, s32 start
 }
 
 BOOL ModelProjectilePool::AddWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale,
-                                          s32 rotationAddress) {
+                                          Rotation *rotation) {
     ModelProjectile *projectile = mModelProjectiles;
     s32 i = 0;
     for (; i < 32; i++) {
         if (projectile->mPresent == 0) {
-            return projectile->SetupWithRotation(kind, startPos, startValue, initValue, scale, rotationAddress);
+            return projectile->SetupWithRotation(kind, startPos, startValue, initValue, scale, rotation);
         }
         projectile++;
     }
@@ -451,8 +449,8 @@ BOOL AddModelProjectileWithDirection(s32 kind, Vector *startPos, s32 startValue,
 }
 
 void AddModelProjectileWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale,
-                                    s32 rotationAddress) {
-    gModelProjectilePool->AddWithRotation(kind, startPos, startValue, initValue, scale, rotationAddress);
+                                    Rotation *rotation) {
+    gModelProjectilePool->AddWithRotation(kind, startPos, startValue, initValue, scale, rotation);
 }
 
 void ReleaseKindModelsInPool(void) {

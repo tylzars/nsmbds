@@ -19,7 +19,7 @@ Process *CreateGrowingPartQuadBar(void) {
     return new GrowingPartQuadBar();
 }
 
-void FlagSameSlotContact(GrowingPartQuadBar *owner, ReactiveObject *other) {
+void GrowingPartQuadBar::FlagSameSlotContact(GrowingPartQuadBar *owner, ReactiveObject *other) {
     if (other == NULL) {
         return;
     }
@@ -37,9 +37,8 @@ BOOL LoadPartQuadBarFilesWrapper(void) {
 }
 
 GrowingPartQuadBar::GrowingPartQuadBar() {
-    GrowingPartQuadBarFn emptyFunc = 0;
-    mCurrentFunc = emptyFunc;
-    mPrevFunc = emptyFunc;
+    mCurrentFunc = 0;
+    mPrevFunc = 0;
 }
 
 GrowingPartQuadBar::~GrowingPartQuadBar() {}
@@ -54,7 +53,7 @@ s32 GrowingPartQuadBar::TryInitOnCreate() {
     }
     mPartQuadBarLength = 0;
     mHasSlotContact = 0;
-    mBounds.InitWithBounds((ReactiveObject *) this, -0x10000, mPartQuadBarLength, 0xf000, 0, FlagSameSlotContact, 0, 0,
+    mBounds.InitWithBounds(this, -0x10000, mPartQuadBarLength, 0xf000, 0, GrowingPartQuadBar::FlagSameSlotContact, 0, 0,
                            0, 0, 0);
     mBounds.AddToList();
     mPartQuadBar.SetupLengthAndParts(mPartQuadBarLength, 0, 0, 0, 1, 0);

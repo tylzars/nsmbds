@@ -24,7 +24,7 @@ BackgroundEntry *GetBg2EntryOrFirst(u32 backgroundId) {
     u32 i;
     u32 entryCount;
     s32 entryBackgroundId;
-    BackgroundEntry *firstEntry = (BackgroundEntry *) gCourseTables[3];
+    BackgroundEntry *firstEntry = gCourseTables[3].mBackgroundEntries;
     entry = firstEntry;
     entryCount = gTableRecordCounts[3];
     for (i = 0; i < entryCount; i++, entry++) {
@@ -42,7 +42,7 @@ BackgroundEntry *GetBg3EntryOrFirst(u32 backgroundId) {
     BackgroundEntry *entry;
     u32 i;
     u32 entryCount;
-    BackgroundEntry *firstEntry = (BackgroundEntry *) gCourseTables[4];
+    BackgroundEntry *firstEntry = gCourseTables[4].mBackgroundEntries;
     entry = firstEntry;
     entryCount = gTableRecordCounts[4];
     for (i = 0; i < (b = entryCount); i++, entry++) {
@@ -55,7 +55,7 @@ BackgroundEntry *GetBg3EntryOrFirst(u32 backgroundId) {
 }
 
 RectRecord *FindRectById(u32 rectId, s32 *out) {
-    RectRecord *rect = (RectRecord *) gCourseTables[7];
+    RectRecord *rect = gCourseTables[7].mRectRecords;
     u32 i = 0;
     u32 count = gTableRecordCounts[7];
     for (; i < count; i++, rect++) {
@@ -113,7 +113,7 @@ u32 GetRectHeight(u32 rectId) {
 }
 
 u8 GetContainingRectId(Vector *position) {
-    RectRecord *rect = (RectRecord *) gCourseTables[7];
+    RectRecord *rect = gCourseTables[7].mRectRecords;
     u32 i;
     for (i = 0; i < gTableRecordCounts[7]; i++, rect++) {
         if (IsPointInExpandedRectRecord(position, rect)) {
@@ -125,7 +125,7 @@ u8 GetContainingRectId(Vector *position) {
 }
 
 u8 GetFirstOverlappingRectId(Rect *rect) {
-    RectRecord *rectRecord = (RectRecord *) gCourseTables[7];
+    RectRecord *rectRecord = gCourseTables[7].mRectRecords;
     u32 i;
     for (i = 0; i < gTableRecordCounts[7]; i++, rectRecord++) {
         if (IsRectOverlappingRect(rect, rectRecord)) {
@@ -137,7 +137,7 @@ u8 GetFirstOverlappingRectId(Rect *rect) {
 }
 
 ZoneRect *FindZoneRectById(u32 zoneRectId, s32 *out) {
-    ZoneRect *zoneRect = (ZoneRect *) gCourseTables[8];
+    ZoneRect *zoneRect = gCourseTables[8].mZoneRects;
     u32 i;
     for (i = 0; i < gTableRecordCounts[8]; i++, zoneRect++) {
         if (zoneRect->mId == zoneRectId) {

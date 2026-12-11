@@ -4,6 +4,7 @@
 #include "ov013/code_02130e58.h"
 
 class Vector;
+class Rotation;
 class KoopaNew;
 
 struct SpeedXBySide {
@@ -17,4 +18,4 @@ struct SpeedByKindTable {
 typedef void (KoopaNew::*KoopaNewVectorFn)(Vector *);
 
 void AddModelProjectileWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale,
-                                    s32 rotationAddress);
+                                    Rotation *rotation);

@@ -54,35 +54,35 @@ inline const CoinFn &Coin::GetAdvanceAngledMoveWithTrailFunc() {
     return &Coin::AdvanceAngledMoveWithTrail;
 }
 
-extern "C" const s32 gScatterThresholdByLevel[3] = {0x1000, 0x3000, 0x4000};
+const s32 gScatterThresholdByLevel[3] = {0x1000, 0x3000, 0x4000};
 CoinFn gAngledMoveWithTrailFuncEntry;
-extern "C" const s32 gScatterSubtractByLevel[3] = {0, 0x1000, 0x4000};
+const s32 gScatterSubtractByLevel[3] = {0, 0x1000, 0x4000};
 CoinFn gUntilCreatorGoneFuncEntry;
-extern "C" const s32 gTrailOffsetXByCount[3] = {0, 0x30000, 0x18000};
+const s32 gTrailOffsetXByCount[3] = {0, 0x30000, 0x18000};
 CoinFn gFallToFacingSideFuncEntry;
-extern "C" const s32 gTrailOffsetYByCount[3] = {0, 0, 0x10000};
-extern "C" const s32 gScatterVelocityYByRandom[8] = {0x3800, 0x4000, 0x2800, 0x3000, 0x2000, 0x2c00, 0x3400, 0x3c00};
-extern "C" const TileBoundsRecord gCoinSideBounds = {0, 0x8000, 0x8000};
+const s32 gTrailOffsetYByCount[3] = {0, 0, 0x10000};
+const s32 gScatterVelocityYByRandom[8] = {0x3800, 0x4000, 0x2800, 0x3000, 0x2000, 0x2c00, 0x3400, 0x3c00};
+const TileBoundsRecord gCoinSideBounds = {0, 0x8000, 0x8000};
 CoinFn gScatterFuncEntry;
-extern "C" const s32 gLandingVelocityY[4] = {0, 0x2000, 0x1000, 0};
+const s32 gLandingVelocityY[4] = {0, 0x2000, 0x1000, 0};
 CoinFn gScatterThenSlideFuncEntry;
-extern "C" const s32 gScatterMaskByLevel[3] = {0x1fff, 0x3fff, 0x7fff};
-extern "C" const s32 gSideVelocityXByFacing[2] = {0x1000, -4096};
+const s32 gScatterMaskByLevel[3] = {0x1fff, 0x3fff, 0x7fff};
+const s32 gSideVelocityXByFacing[2] = {0x1000, -4096};
 CoinFn gStraightMoveFuncEntry;
-extern "C" const s16 gMoveAngleByIndex[4] = {0, 0x1000, 0x2000, 0};
-BoundsRecord gCoinBoundsRecord = {-0x8000, 0x10000, 0x8000, 0, NULL, (BoundsContactFn) TakeOnUndersideContact, NULL};
-extern "C" const s32 gSlideSpeedBySlope[5] = {0x800, 0x600, 0x400, 0x200, 0};
+const s16 gMoveAngleByIndex[4] = {0, 0x1000, 0x2000, 0};
+BoundsRecord gCoinBoundsRecord = {-0x8000, 0x10000, 0x8000, 0, NULL, (BoundsContactFn) Coin::TakeOnUndersideContact, NULL};
+const s32 gSlideSpeedBySlope[5] = {0x800, 0x600, 0x400, 0x200, 0};
 CoinFn gMoveThenFallFuncEntry;
-extern "C" const TileBoundsRecord gCoinTopBounds = {0, 0, 0};
+const TileBoundsRecord gCoinTopBounds = {0, 0, 0};
 CoinFn gStationaryFuncEntry;
-extern "C" const s32 gContentVelocityX[5] = {-1365, -768, 0, 0x300, 0x555};
+const s32 gContentVelocityX[5] = {-1365, -768, 0, 0x300, 0x555};
 CoinFn gCollectedThenAddCoinFuncEntry;
-extern "C" const s32 gDropVelocityXByFacing[2] = {0x555, -1365};
-extern "C" const s32 gContentVelocityY[5] = {0x555, 0x6aa, 0x800, 0x6aa, 0x555};
-extern "C" const s32 gStraightVelocityXByFacing[2] = {0x1800, -6144};
+const s32 gDropVelocityXByFacing[2] = {0x555, -1365};
+const s32 gContentVelocityY[5] = {0x555, 0x6aa, 0x800, 0x6aa, 0x555};
+const s32 gStraightVelocityXByFacing[2] = {0x1800, -6144};
 ProcessKindRecord gCoinRecord = {{CreateCoin, 0x42, 0x9e}, 0};
 CoinFn gDropFallFuncEntry;
-extern "C" const TileBoundsRecord gCoinUndersideBounds = {0, 0, 0x10000};
+const TileBoundsRecord gCoinUndersideBounds = {0, 0, 0x10000};
 
 struct Init {
     Init() {
@@ -124,7 +124,7 @@ void Coin::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-void TakeOnUndersideContact(Coin *self, ReactiveObject *other) {
+void Coin::TakeOnUndersideContact(Coin *self, ReactiveObject *other) {
     BOOL isGroupTwo = other->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
     if (isGroupTwo) {
         u16 otherKind = other->mKindNumber;
@@ -530,7 +530,7 @@ BOOL Coin::AdvanceUntilCreatorGone() {
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
     } else if (funcStep != -1) {
-        if (FindObjectById((s32) mCreatorId) == NULL) {
+        if (FindObjectById(mCreatorId) == NULL) {
             SetCurrentFunc(&gMoveThenFallFuncEntry);
         }
     }
@@ -904,7 +904,7 @@ s32 Coin::DrawObject() {
 
 void Coin::AdvanceVisualsAfterMove() {}
 
-void Coin::SetCreatorId(void *creatorId) {
+void Coin::SetCreatorId(s32 creatorId) {
     mCreatorId = creatorId;
 }
 

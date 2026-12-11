@@ -124,10 +124,10 @@ s32 FillSubgroupTableAndFindRemembered(s32 a) {
         GetGroupTagFirstChar(group);
         for (i = 0; i < itemCount; i++) {
             if (TryLoadCourseTables(a)) {
-                gItemSeqIds[i] = ((u8 *) gCourseTables[7])[10];
+                gItemSeqIds[i] = gCourseTables[7].mBytes[10];
                 RefreshPathLengths();
                 if (IsRememberedCourseCurrent()) {
-                    if (gCourseTables[0]->mSecondEntryId != 0) {
+                    if (gCourseTables[0].mRecord->mSecondEntryId != 0) {
                         resultIndex = a;
                     }
                 }
@@ -150,14 +150,14 @@ BOOL TryLoadCourseTables(s32 flatIndex) {
     }
     if (courseFileData != NULL) {
         for (i = 0; i < 14; i++) {
-            gCourseTables[i] = (CourseTableRecord *) ((u8 *) courseFileData + courseFileData[i].mTableOffset);
+            gCourseTables[i].mBytes = (u8 *) courseFileData + courseFileData[i].mTableOffset;
             gTableSizes[i] = courseFileData[i].mTableSize;
             gTableRecordCounts[i] = _u32_div_f(gTableSizes[i], gTableRecordSizes[i]);
         }
         return TRUE;
     }
     for (i = 0; i < 14; i++) {
-        gCourseTables[i] = NULL;
+        gCourseTables[i].mBytes = NULL;
     }
     return FALSE;
 }

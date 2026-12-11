@@ -18,7 +18,7 @@ const s16 gSlotDownHighNibbleValues[16] = {0, 16384, -16384, 16384, -32768, 2457
 BOOL IsBoundsOutsideView(const Vector *position, const BoundsRect *boundsRect, s8 slotIndex) {
     u8 wrapBit;
 
-    wrapBit = gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP;
+    wrapBit = gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_WRAP;
     if (wrapBit) {
         return IsBoundsOutsideViewWrapped(position, boundsRect, slotIndex);
     }

@@ -14,6 +14,7 @@ typedef BOOL (GrowingPartQuadBar::*GrowingPartQuadBarFn)(s32);
 
 class GrowingPartQuadBar : public WorldObject {
 public:
+    static void FlagSameSlotContact(GrowingPartQuadBar *owner, ReactiveObject *other);
     GrowingPartQuadBar();
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
@@ -39,6 +40,5 @@ public:
 
 Process *CreateGrowingPartQuadBar(void);
 BOOL LoadPartQuadBarFilesWrapper(void);
-void FlagSameSlotContact(GrowingPartQuadBar *owner, ReactiveObject *other);
 
 extern ProcessKindRecord data_ov010_021291bc;

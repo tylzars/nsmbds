@@ -28,7 +28,7 @@ void ResetPathProgress(void) {
 
 void RefreshPathLengths(void) {
     u8 pathId;
-    Path *path = (Path *) gCourseTables[9];
+    Path *path = gCourseTables[9].mPaths;
     u32 i;
     for (i = 0; i < gTableRecordCounts[9]; i++, path++) {
         pathId = path->mId;
@@ -134,7 +134,7 @@ s32 PathProgressTracker::ComputeProgress(u8 rectId) {
     if (mPath != NULL) {
         s32 stepAllowed = 1;
         while (1) {
-            points = (PathPoint *) gCourseTables[11] + mPath->mFirstPointIndex;
+            points = gCourseTables[11].mPathPoints + mPath->mFirstPointIndex;
             point = points + mSegmentIndex;
             maskedX = mOwner->mPos.x & gWrapMask;
             maskedX = (u32) maskedX;
@@ -170,7 +170,7 @@ s32 PathProgressTracker::ComputeProgress(u8 rectId) {
 void PathProgressTracker::RefreshSegment() {
     mSegmentStartOffset = mPathStartOffset + mPath->ComputeLengthToPoint(mSegmentIndex);
     mSegmentLength = mPath->ComputeSegmentLength(mSegmentIndex);
-    PathPoint *points = (PathPoint *) gCourseTables[11] + mPath->mFirstPointIndex;
+    PathPoint *points = gCourseTables[11].mPathPoints + mPath->mFirstPointIndex;
     PathPoint *point = points + mSegmentIndex;
     mSegmentAngle =
         -ComputeAngleFromComponents((-(point[1].mY - point->mY)) << 12, (point[1].mX - points[mSegmentIndex].mX) << 12);

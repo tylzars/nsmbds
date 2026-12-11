@@ -20,6 +20,7 @@ typedef BOOL (Coin::*CoinFn)();
 
 class Coin : public ReactiveObject {
 public:
+    static void TakeOnUndersideContact(Coin *self, ReactiveObject *other);
     Coin() {}
     virtual ~Coin() {}
     virtual s32 TryInitOnCreate();
@@ -29,7 +30,7 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual s32 ReactToHazard();
     virtual void RequestEndOnEvent(ReactiveObject *taker);
-    void SetCreatorId(void *creatorId);
+    void SetCreatorId(s32 creatorId);
     void StartDropFall(s32 facing, u8 b);
     void DrawExtraEntry();
     BOOL SetCurrentFunc(CoinFn *newFuncEntry);
@@ -61,7 +62,7 @@ public:
     BOOL TryEndIfCollected();
     void AdvanceCurrentFuncOrDefault();
 
-    /* 3f4 */ void *mCreatorId;
+    /* 3f4 */ s32 mCreatorId;
     /* 3f8 */ Vector mTrailPos;
     /* 408 */ Vector mTilePos;
     /* 418 */ PlaneVector mPulseScale;

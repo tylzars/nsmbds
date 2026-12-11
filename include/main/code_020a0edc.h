@@ -31,7 +31,7 @@ public:
     void AdvanceVelocityY();
     void ApproachTargetVelocityX();
     void AdvancePosByVelocity();
-    BOOL IsBelowViewBottom(Vector *vector, u32 viewIndex);
+    BOOL IsBelowViewBottom(BoundsRect *bounds, u32 viewIndex);
     Vector ComputeCenterPos();
     void DecayExtraVelocity();
     void AdvancePosFromSpeed(s32 unused);

@@ -7,7 +7,7 @@ static inline BOOL IsValueEqual(s32 value, s32 expected) {
     return value == expected;
 }
 
-void ResolveVerticalTopContact(VerticalMover *mover, SlotPlayer *other) {
+void VerticalMover::ResolveTopContact(VerticalMover *mover, SlotPlayer *other) {
     if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
@@ -28,7 +28,7 @@ void ResolveVerticalTopContact(VerticalMover *mover, SlotPlayer *other) {
     }
 }
 
-void ResolveVerticalUndersideContact(VerticalMover *mover, SlotPlayer *other) {
+void VerticalMover::ResolveUndersideContact(VerticalMover *mover, SlotPlayer *other) {
     if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
@@ -45,7 +45,7 @@ void ResolveVerticalUndersideContact(VerticalMover *mover, SlotPlayer *other) {
     }
 }
 
-void ResolveVerticalSideContact(VerticalMover *mover, ReactiveObject *other) {
+void VerticalMover::ResolveSideContact(VerticalMover *mover, ReactiveObject *other) {
     s32 centerHorizontal;
     if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;

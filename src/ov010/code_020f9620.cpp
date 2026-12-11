@@ -126,7 +126,7 @@ void StartShake(s32 presetIndex, u32 bitIndex, u32 slotIndex, BOOL applyBits) {
 
 void LoadNinePartQuadFiles(void) {
     const u32 *idCursor = gNinePartQuadFileIds;
-    const u32 *idEnd = gAngleYByFacing;
+    const u32 *idEnd = gNinePartQuadFileIds + 5;
     u8 v3 = 0;
     do {
         AcquireHeapFileInActiveSlots(*idCursor, v3);
@@ -134,10 +134,10 @@ void LoadNinePartQuadFiles(void) {
     } while (idCursor < idEnd);
 }
 
-BOOL TextureHolder::TryLocateAllNinePartQuadTexture() {
-    TextureHolder *holdersEnd = this + 5;
+BOOL NinePartQuad::TryLocateAllTextures() {
+    TextureHolder *holdersEnd = mTextureParts + 5;
     const u32 *idCursor = gNinePartQuadFileIds;
-    TextureHolder *holder = this;
+    TextureHolder *holder = mTextureParts;
     do {
         if (holder->LocateTexture(FindSlotFileData(*idCursor)) == 0) {
             return FALSE;

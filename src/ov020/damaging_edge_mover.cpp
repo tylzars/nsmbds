@@ -47,7 +47,7 @@ BOOL LoadDamagingEdgeMoverFiles() {
 }
 
 BOOL DamagingEdgeMover::TryCreateModelsOrLocateTexture() {
-    return mNinePartTextureParts->TryLocateAllNinePartQuadTexture();
+    return mNinePartQuad.TryLocateAllTextures();
 }
 
 BOOL DamagingEdgeMover::SetCurrentFunc(DamagingEdgeMoverFn newFunc, s32 funcArgument) {
@@ -656,7 +656,7 @@ s32 DamagingEdgeMover::TryInitOnCreate() {
             centerWidthCount -= 2;
             break;
     }
-    mNinePartTextureParts[0].SetupNinePartQuadSize(centerWidthCount, centerHeightCount,
+    mNinePartQuad.SetupSize(centerWidthCount, centerHeightCount,
                                                    gDamagingEdgeQuadBits[edgeKind & 7]);
     InitDrawOffset(edgeKind, widthCount, negHeightCount);
     s32 travelCount = (parameter & 0x7000) >> 12;
@@ -715,7 +715,7 @@ s32 DamagingEdgeMover::TryInitOnCreate() {
 }
 
 BOOL DamagingEdgeMover::AdvanceNormalState() {
-    if (!(u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP)) {
+    if (!(u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_WRAP)) {
         if (RequestEndIfOutOfBounds(0)) {
             return TRUE;
         }
@@ -770,7 +770,7 @@ s32 DamagingEdgeMover::DrawObject() {
     drawPos.z = drawPos.z + 0x800;
     drawPos.x = drawPos.x & ~0xfff;
     drawPos.y = drawPos.y & ~0xfff;
-    DrawNinePartQuad(mNinePartTextureParts, &drawPos);
+    DrawNinePartQuad(&mNinePartQuad, &drawPos);
     return TRUE;
 }
 

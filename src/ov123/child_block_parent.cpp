@@ -97,7 +97,7 @@ BOOL ChildBlockParent::AdvanceCreateItemsThenShuffle() {
         mModel.StartAnimation(0, 0, 0x1000, 0);
         mStep = 0;
         mItemIndex = 0;
-        mUnk_51d = 0;
+        mChildCount = 0;
         mUnk_51e = 0;
         mWaitTimer = 32;
         mIsGatherStarted = 0;
@@ -140,7 +140,7 @@ BOOL ChildBlockParent::AdvanceCreateItemsThenShuffle() {
             }
         } else if (mStep == 2) {
             if (mWaitTimer == 0) {
-                mUnk_51d = mItemIndex + 1;
+                mChildCount = mItemIndex + 1;
                 mWaitTimer = 16;
                 mItemIndex = mItemIndex + 1;
                 if (mItemIndex == 5) {
@@ -190,7 +190,7 @@ BOOL ChildBlockParent::AdvanceChildMaskAndRepick() {
                 mSoundPending = 1;
                 SetSoundRequest(29);
             }
-            if (otherBlocksMask == (mUnk_514 & allButSecondMask)) {
+            if (otherBlocksMask == (mChildArrivedMask & allButSecondMask)) {
                 SetCurrentFunc(&gUntilWaitTimerEndsFuncEntry);
             } else if (CountByRegisteredId(this, PROCESS_KIND_CONTENT_CHILD) == 0) {
                 SetCurrentFunc(&gRegisteredIdOrTimeoutFuncEntry);
@@ -394,7 +394,7 @@ s32 ChildBlockParent::TryInitOnCreate() {
         mSecondSpecialIndex = PickRandomFreeIndex(usedMask);
         mIsThirdRepickRequested = 0;
         mIsSecondRepickRequested = 0;
-        mUnk_514 = 0;
+        mChildArrivedMask = 0;
         mUnk_515 = 0;
         SetCurrentFunc(&gCreateItemsThenShuffleFuncEntry);
         mEndBoundsSize.mX = 32;

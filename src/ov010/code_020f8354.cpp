@@ -12,7 +12,7 @@
 #include "registers.h"
 #include "ov010/code_020f8354.h"
 
-const u8 gSoundIdsByCharacter[8] = {0x45, 0, 0, 0, 0x41, 1, 0, 0};
+const u32 gSoundIdsByCharacter[2] = {0x45, 0x141};
 const ChainParams gChainParams[4] = {{0x8500, 0x2600, 0x4000, 6, 0},
                                      {0x8500, 0x5a00, -16384, 6, 0},
                                      {0x7200, 0x3800, 0x4000, 8, 0},
@@ -62,7 +62,7 @@ void NinePartQuad::SetupTextureParams() {
     TextureHolder *holder;
     TextureParams *nextParams = mTextureParts[0].WriteTextureParamsForRange(&mTextureParams[0], 0x30000, 0, 9);
     holder = &mTextureParts[1];
-    for (; holder < (TextureHolder *) (&mTextureParams[0]); holder++, nextParams++) {
+    for (; holder < mTextureParts + 5; holder++, nextParams++) {
         WriteTextureParams(holder, nextParams, 0x30000, 0, 0);
     }
 }
@@ -204,18 +204,16 @@ void NinePartQuad::DrawLeftMargin() {
                      mMarginLeftX, mOuterLeftX);
 }
 
-void TextureHolder::SetupNinePartQuadSize(s32 centerWidth, s32 centerHeight, s32 marginBits) {
-    NinePartQuad *ninePartQuad = (NinePartQuad *) this;
-    ninePartQuad->mCenterWidth = centerWidth;
-    ninePartQuad->mCenterHeight = centerHeight;
-    ninePartQuad->mMarginBits = marginBits;
-    ninePartQuad->RefreshExtents(centerWidth, centerHeight);
-    ninePartQuad->RefreshVertexCoords(centerWidth, centerHeight);
-    ninePartQuad->SetupTextureParams();
+void NinePartQuad::SetupSize(s32 centerWidth, s32 centerHeight, s32 marginBits) {
+    mCenterWidth = centerWidth;
+    mCenterHeight = centerHeight;
+    mMarginBits = marginBits;
+    RefreshExtents(centerWidth, centerHeight);
+    RefreshVertexCoords(centerWidth, centerHeight);
+    SetupTextureParams();
 }
 
-void DrawNinePartQuad(TextureHolder *holders, Vector *pos) {
-    NinePartQuad *ninePartQuad = (NinePartQuad *) holders;
+void DrawNinePartQuad(NinePartQuad *ninePartQuad, Vector *pos) {
     WriteMtxTrans(pos->x, pos->y, pos->z);
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
@@ -377,7 +375,7 @@ BOOL SegmentChain::AdvanceSquashGrowth(s32 funcArgument) {
         if (mTimer == 0) {
             carried->TryLaunchFromCarriedState(this, mParams->mLaunchSpeed, mTiltAngle, mParams->mFacingAngle, 0, 1,
                                                mParams->mUnk_06);
-            StartSoundIdStacked(((u32 *) gSoundIdsByCharacter)[GetSlotCharacter(mCarriedSlot)], &mPos);
+            StartSoundIdStacked(gSoundIdsByCharacter[GetSlotCharacter(mCarriedSlot)], &mPos);
             {
                 Vector tipPos(mPos.x + mTipOffset.mX, mPos.y + mTipOffset.mY, mPos.z + 0x1000);
                 s16 angleSineCosine[3];
@@ -443,7 +441,7 @@ s32 CarryingSegmentChain::TryInitOnCreate() {
     if (SegmentChain::TryInitOnCreate() == 0) {
         return 0;
     }
-    s32 endBoundsHeight = ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_SHORT_VIEW_PADDING) != 0) ? 0x1e0 : 0x260;
+    s32 endBoundsHeight = ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_SHORT_VIEW_PADDING) != 0) ? 0x1e0 : 0x260;
     mEndBoundsSize.mX = 0x260;
     mEndBoundsSize.mY = endBoundsHeight;
     mBoundsOffset.mX = 0;

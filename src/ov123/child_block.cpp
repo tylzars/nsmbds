@@ -605,8 +605,8 @@ s32 ChildBlock::TryInitOnCreate() {
     mBoundsScale.x = mScale.x;
     mBoundsScale.y = mScale.y;
     mBoundsScale.z = mScale.z;
-    mBoundsRecord.mTopContactFunc = RecordContactSlotAndStrikeObject;
-    mBoundsRecord.mUndersideContactFunc = (BoundsContactFn) RecordStrikerSlotAndStartBump;
+    mBoundsRecord.mTopContactFunc = BumpingBlock::RecordContactSlotAndStrikeObject;
+    mBoundsRecord.mUndersideContactFunc = (BoundsContactFn) BumpingBlock::RecordStrikerSlotAndStartBump;
     mBoundsRecord.mSideContactFunc = NULL;
     if (mKind == 0) {
         mBoundsRecord.mLeft = -0x8000;

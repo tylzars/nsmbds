@@ -29,6 +29,14 @@ u16 gPartQuadBarFirstPartKinds[26] = {0, 2, 2, 0, 0, 1, 0, 2, 1, 2, 0, 2, 1, 0, 
 
 ProcessKindRecord data_ov010_0212704c = {{CreateTiledPartQuadBar, 0xd3, 0x101}, NULL};
 
+static inline void SetBoundsSizesFromLength(TiledPartQuadBar *bar, s32 length) {
+    length = (length >> 12) << 1;
+    bar->mEndBoundsSize.mX = length;
+    bar->mEndBoundsSize.mY = length;
+    bar->mViewBoundsSize.mX = length;
+    bar->mViewBoundsSize.mY = length;
+}
+
 s32 TiledPartQuadBar::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
@@ -75,11 +83,7 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
             mBounds.InitWithBounds(this, -0x10000, v2, 0x10000, -v2, NopPartQuadBarBoundsCallback,
                                    (BoundsContactFn) NopPartQuadBarUndersideContact,
                                    (BoundsContactFn) NopPartQuadBarSideContact, 0, 0, NULL);
-            v2 = (v2 >> 12) << 1;
-            mEndBoundsSize.mX = v2;
-            mEndBoundsSize.mY = v2;
-            mViewBoundsSize.mX = v2;
-            mViewBoundsSize.mY = v2;
+            SetBoundsSizesFromLength(this, v2);
             break;
         case 25:
         case 26:
@@ -104,11 +108,7 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
                                    (BoundsContactFn) NopPartQuadBarUndersideContact,
                                    (BoundsContactFn) NopPartQuadBarSideContact, 0, 0, NULL);
             mHalfTileBit = 0x100;
-            v2 = (v2 >> 12) << 1;
-            mEndBoundsSize.mX = v2;
-            mEndBoundsSize.mY = v2;
-            mViewBoundsSize.mX = v2;
-            mViewBoundsSize.mY = v2;
+            SetBoundsSizesFromLength(this, v2);
             break;
         case 17:
         case 18:
@@ -123,11 +123,7 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
             mBounds.InitWithBounds(this, -v2, 0x10000, v2, -0x10000, NopPartQuadBarBoundsCallback,
                                    (BoundsContactFn) NopPartQuadBarUndersideContact,
                                    (BoundsContactFn) NopPartQuadBarSideContact, 0, 0, NULL);
-            v2 = (v2 >> 12) << 1;
-            mEndBoundsSize.mX = v2;
-            mEndBoundsSize.mY = v2;
-            mViewBoundsSize.mX = v2;
-            mViewBoundsSize.mY = v2;
+            SetBoundsSizesFromLength(this, v2);
             break;
         case 42:
         case 43:
@@ -143,11 +139,7 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
                                    (BoundsContactFn) NopPartQuadBarUndersideContact,
                                    (BoundsContactFn) NopPartQuadBarSideContact, 0, 0, NULL);
             mHalfTileBit = 0x100;
-            v2 = (v2 >> 12) << 1;
-            mEndBoundsSize.mX = v2;
-            mEndBoundsSize.mY = v2;
-            mViewBoundsSize.mX = v2;
-            mViewBoundsSize.mY = v2;
+            SetBoundsSizesFromLength(this, v2);
             break;
     }
     mHomePos.x = mPos.x;

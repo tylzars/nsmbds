@@ -213,10 +213,10 @@ void InitQuadGrid(QuadGrid *owner) {
     FillQuadGridWithEntry(owner, 0);
 }
 
-void FlushAndDrawQuadGrid(QuadGrid *owner, void *pos, void *viewCenterOffset, u32 alpha, u16 rotationAngle) {
+void FlushAndDrawQuadGrid(QuadGrid *owner, Vector *pos, Vector *viewCenterOffset, u32 alpha, u16 rotationAngle) {
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&gViewMatrix);
-    DrawQuadGrid(&owner->mCells[0][0], (Vector *) pos, (s32) viewCenterOffset, alpha, rotationAngle);
+    DrawQuadGrid(&owner->mCells[0][0], pos, viewCenterOffset, alpha, rotationAngle);
 }
 
 s32 FillQuadGrid(void *grid, s32 value) {
@@ -227,7 +227,7 @@ s32 FillQuadGrid(void *grid, s32 value) {
     return value;
 }
 
-void DrawQuadGrid(TextureParams **cells, Vector *pos, s32 viewCenterOffset, u32 alpha, u16 rotationAngle) {
+void DrawQuadGrid(TextureParams **cells, Vector *pos, Vector *viewCenterOffset, u32 alpha, u16 rotationAngle) {
     s16 rowY;
     s16 columnX;
     s32 translateDepth = pos->z;

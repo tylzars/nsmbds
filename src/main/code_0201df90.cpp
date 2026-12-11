@@ -267,9 +267,9 @@ Vector SetSlotEntryAndComputePosition(s32 slot) {
     s32 isLinkSessionKindSet = gLinkSessionKind != 0;
     if (isLinkSessionKindSet) {
         if (GetSlotCharacter(slot) == 0) {
-            entryId = gCourseTables[0]->mFirstEntryId;
+            entryId = gCourseTables[0].mRecord->mFirstEntryId;
         } else {
-            entryId = gCourseTables[0]->mSecondEntryId;
+            entryId = gCourseTables[0].mRecord->mSecondEntryId;
         }
         SetSlotEntryById(entryId, slot);
         return ComputeEntryPositionAndSetSlotBit(entryId, (s8) slot);
@@ -315,7 +315,7 @@ s32 ComputeEntryZoom(s32 entryId) {
 }
 
 CourseEntry *GetEntries(void) {
-    return (CourseEntry *) gCourseTables[5];
+    return gCourseTables[5].mCourseEntries;
 }
 
 CourseEntry *GetEntryById(s32 entryId) {

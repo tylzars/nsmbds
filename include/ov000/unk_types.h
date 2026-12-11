@@ -85,11 +85,9 @@ public:
     void SetRotatedOffset(s16 angle, s32 vectorX, s32 vectorY);
     void SetupCollider(WorldObject *owner, const ColliderParams *params, u8 depthFilter);
     void ClearListLinks();
-    static void ResolveSlotObjectContact(Collider *self, Collider *otherCollider);
     BOOL DoesContainCollider(Collider *other);
     void SlotColliderCallback(Collider *other);
     void SetColliderFlagOnBoomerangBros(Collider *other);
-    static void ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *otherCollider);
     static void StopPlayerAtGoalFlag(Collider *ownerCollider, Collider *otherCollider);
     static void FlagTopContactOnGoalFlag(Collider *ownerCollider, Collider *otherCollider);
     void ResolveEdgeColliderContact(Collider *otherCollider);

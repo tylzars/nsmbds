@@ -64,7 +64,7 @@ Process *CreateRotatingPlatformKind256(void) {
     return new RotatingPlatformKind256();
 }
 
-void RecordSlotAndStartTimer(RotatingPlatform *platform, ReactiveObject *otherObject) {
+void RotatingPlatform::RecordSlotAndStartTimer(RotatingPlatform *platform, ReactiveObject *otherObject) {
     if (IsGroupValueEqual(otherObject->mGroup, 1)) {
         s8 slotIndex = otherObject->mOwnerSlot;
         platform->mSlotTimers[slotIndex] = 8;
@@ -326,7 +326,7 @@ s32 RotatingPlatform::TryInitOnCreate() {
     mBoundsRecord.mRight = 0xc000;
     mBoundsRecord.mTop = 0x1d000;
     mBoundsRecord.mBottom = 0xc000;
-    mBoundsRecord.mTopContactFunc = RecordSlotAndStartTimer;
+    mBoundsRecord.mTopContactFunc = RotatingPlatform::RecordSlotAndStartTimer;
     mBoundsRecord.mUndersideContactFunc = NopRotatingPlatformBoundsCallback;
     mBoundsRecord.mSideContactFunc = NULL;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);

@@ -67,10 +67,8 @@ public:
 
     /* 4bc */ ChildBlockParentFn *mCurrentFuncEntry;
     /* 4c0 */ Vector mJointPos;
-    /* 4d0 */ s32 mChildHomeX[4];
-    /* 4e0 */ u8 pad_4e0[8];
-    /* 4e8 */ s32 mChildHomeY[4];
-    /* 4f8 */ u8 pad_4f8[8];
+    /* 4d0 */ s32 mChildHomeX[6];
+    /* 4e8 */ s32 mChildHomeY[6];
     /* 500 */ u32 mChildMask;
     /* 504 */ u32 mEmitterHandle;
     /* 508 */ u16 mStep;
@@ -80,16 +78,16 @@ public:
     /* 510 */ u8 pad_510[2];
     /* 512 */ u8 mSoundPending;
     /* 513 */ u8 mTimeoutLatch;
-    /* 514 */ u8 mUnk_514;
+    /* 514 */ u8 mChildArrivedMask;
     /* 515 */ u8 mUnk_515;
     /* 516 */ u8 mIsFinished;
     /* 517 */ u8 mIsSecondRepickRequested;
     /* 518 */ u8 mIsThirdRepickRequested;
-    /* 519 */ u8 pad_519;
+    /* 519 */ u8 mUnk_519;
     /* 51a */ u8 mFirstSpecialIndex;
     /* 51b */ u8 mSecondSpecialIndex;
     /* 51c */ u8 mThirdSpecialIndex;
-    /* 51d */ u8 mUnk_51d;
+    /* 51d */ u8 mChildCount;
     /* 51e */ u8 mUnk_51e;
     /* 51f */ u8 mIsGatherStarted;
     /* 520 */ u8 mIsSpreadStarted;

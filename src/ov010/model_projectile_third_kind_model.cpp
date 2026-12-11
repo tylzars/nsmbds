@@ -15,10 +15,10 @@ static inline BOOL IsPlayerGiant(SlotPlayer *slotPlayer) {
     return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
-extern "C" const ColliderParams gThirdKindAbsAngle2000To6000Params = {0, 0x10000, 0x4000, 0x8000, 4, 0, 1, 0, 0, NULL};
-extern "C" const ColliderParams gThirdKindAbsAngleOutsideParams = {0, 0x10000, 0x8000, 0x4000, 4, 0, 1, 0, 0, NULL};
-extern "C" const BoundsRect gThirdKindBoundsRect = {0, 0x10000, 0x10000, 0x10000};
-extern "C" const s32 gThirdKindVelocityXs[2] = {0x1400, -0x1400};
+const ColliderParams gThirdKindAbsAngle2000To6000Params = {0, 0x10000, 0x4000, 0x8000, 4, 0, 1, 0, 0, NULL};
+const ColliderParams gThirdKindAbsAngleOutsideParams = {0, 0x10000, 0x8000, 0x4000, 4, 0, 1, 0, 0, NULL};
+const BoundsRect gThirdKindBoundsRect = {0, 0x10000, 0x10000, 0x10000};
+const s32 gThirdKindVelocityXs[2] = {0x1400, -0x1400};
 
 inline AngleLine::~AngleLine() {}
 

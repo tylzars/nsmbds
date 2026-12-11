@@ -1691,7 +1691,7 @@ void CreateRandomViewTopObjectCreator(void) {
     if (func_0209e13c_inline()) {
         return;
     }
-    h = gCourseTables[0]->mUnk_1e;
+    h = gCourseTables[0].mRecord->mUnk_1e;
     if (h == 0) {
         randomIndex = ((AdvanceRandomAndSetCaller() & 0x7fff) * 3) >> 15;
         if (randomIndex == 2) {
@@ -2465,7 +2465,7 @@ void ResetPrevViewAndCreateEntryObjects(s32 slot) {
 void DecrementEntryTimersAndClearFlags(void) {
     u8 *flagCursor = gEntryFlagTable;
     u16 *timerCursor = gEntryTimerTable;
-    ObjectEntry *entryCursor = (ObjectEntry *) gCourseTables[6];
+    ObjectEntry *entryCursor = gCourseTables[6].mObjectEntries;
 
     if (entryCursor->mKindIndex == OBJECT_ENTRY_KIND_INDEX_LIST_END) {
         return;
@@ -2590,7 +2590,7 @@ BOOL IsEntryInSlotView(ObjectEntry *entry, ObjectKindRow *kindRow, s32 slot) {
     s32 viewCenterX;
     s32 viewCenterY;
 
-    courseBits = gCourseTables[0]->mBits;
+    courseBits = gCourseTables[0].mRecord->mBits;
     endBoundsSizeY = kindRow->mEndBoundsSizeY << 4;
     halfViewWidth = gViewWidth[slot] >> 13;
     halfViewHeight = gViewHeight[slot] >> 13;
@@ -2695,7 +2695,7 @@ void CreateEntriesAtEdge(EntryScanRange *scanRange, s32 slot, s32 isZoomUnchange
             y0 = entryCursor->mTileY + kindRow->mRectOffsetY;
             x1 = x0 + kindRow->mEndBoundsSizeX;
             y1 = y0 + kindRow->mEndBoundsSizeY;
-            if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP)) {
+            if ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_WRAP)) {
                 wrapMask = gWrapMask;
                 if (wrapMask != 0xfffff) {
                     x0 &= wrapMask >> 16;
@@ -2778,7 +2778,7 @@ void CreateEntryObjectsForSlotView(s32 slot) {
     s32 viewTopDelta;
     s32 wrapMask;
 
-    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP)) {
+    if ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_WRAP)) {
         wrapMask = gWrapMask;
         if (wrapMask != 0xfffff) {
             scanRight &= wrapMask >> 16;
@@ -2885,7 +2885,7 @@ void AdvanceEntryObjects(void) {
 void CreateObjectForEachEntry(s32 slot) {
     ObjectKindRow *kindRow;
     Rect entryRect;
-    ObjectEntry *entryCursor = (ObjectEntry *) gCourseTables[6];
+    ObjectEntry *entryCursor = gCourseTables[6].mObjectEntries;
     u8 *flagCursor = gEntryFlagTable;
     u16 *timerCursor = gEntryTimerTable;
 
@@ -2910,7 +2910,7 @@ void CreateObjectForEachEntry(s32 slot) {
 
 void CreateEntryObjectsByRectId(s32 slot) {
     ObjectKindRow *kindRow;
-    ObjectEntry *entryCursor = (ObjectEntry *) gCourseTables[6];
+    ObjectEntry *entryCursor = gCourseTables[6].mObjectEntries;
     u16 *timerCursor = gEntryTimerTable;
     u8 *flagCursor = gEntryFlagTable;
     u8 rectId = GetObjectBySlot(slot)->mContainingRectId;
@@ -2976,7 +2976,7 @@ void CreateEntryObjectsByRectId(s32 slot) {
                 entryRectId = GetFirstOverlappingRectId(&entryRect);
                 if (entryRectId == rectId) {
                     if (entryCursor->mKindIndex == 0x12a) {
-                        if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP)) {
+                        if ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_WRAP)) {
                             if (gWrapMask != 0xfffff) {
                                 hitCount++;
                             }
@@ -2989,7 +2989,7 @@ void CreateEntryObjectsByRectId(s32 slot) {
                                        ((entrySizeX = kindRow->mEndBoundsSizeX << 4) >> 1);
                         entryCenterY = (entryCursor->mTileY + kindRow->mRectOffsetY << 4) +
                                        ((entrySizeY = kindRow->mEndBoundsSizeY << 4) >> 1);
-                        if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP)) {
+                        if ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_WRAP)) {
                             if (gWrapLevel != 1) {
                                 centerDelta = viewCenterX - entryCenterX;
                                 if (centerDelta < 0) {
@@ -3095,7 +3095,7 @@ void CreateEntryObjectsFromRectTable(s32 slot) {
             kindRow = &gKindIndexRows[entryCursor->mKindIndex];
             hitCount = 0;
             if (entryCursor->mKindIndex == 0x12a) {
-                if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP)) {
+                if ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_WRAP)) {
                     if (gWrapMask != 0xfffff) {
                         hitCount++;
                     }
@@ -3167,7 +3167,7 @@ BOOL IsBoundsOutsideRectById(Vector *position, const BoundsRect *bounds, u32 rec
     l2.mX = l2.mX * 2;
     l2.mY = l2.mY * 2;
     if (!(gCourseSceneFlags & COURSE_SCENE_FLAG_WRAP_LEVEL_1) &&
-        !((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP))) {
+        !((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_WRAP))) {
         if ((u32) (rectRelativeMinCorner.mX + l2.mX) > (u32) (rectValues[2] + l2.mX)) {
             return TRUE;
         }
@@ -4378,7 +4378,7 @@ u8 ReactiveObject::ComputeStateDrawFlags(u32 rowOverride) {
     if (rowOverride != 0) {
         rowBase = rowOverride << 2;
     } else {
-        rowBase = gCourseTables[0]->mUnk_1c << 2;
+        rowBase = gCourseTables[0].mRecord->mUnk_1c << 2;
     }
     columnIndex = 0;
     if (mFallSlowed != 0 || mDepthIndex != 0) {

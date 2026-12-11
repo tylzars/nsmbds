@@ -33,7 +33,7 @@ void ClearFlagRangesAndStoreCourseValue(s32 storeWholeHalfword) {
     }
 
     gFlags = flags;
-    s32 courseValue = gCourseTables[0]->mUnk_18;
+    s32 courseValue = gCourseTables[0].mRecord->mUnk_18;
     if (storeWholeHalfword != 0) {
         *((u16 *) (&gFlags)) = courseValue;
     } else {

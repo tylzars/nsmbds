@@ -22,9 +22,9 @@ BoundsRecord gRouletteBlockBoundsRecord = {-0xb000,
                                            0x13000,
                                            0xa000,
                                            0,
-                                           RecordContactSlotAndStrikeObject,
-                                           (BoundsContactFn) RecordStrikerSlotAndStartBump,
-                                           (BoundsContactFn) RecordSideContact};
+                                           BumpingBlock::RecordContactSlotAndStrikeObject,
+                                           (BoundsContactFn) BumpingBlock::RecordStrikerSlotAndStartBump,
+                                           (BoundsContactFn) BumpingBlock::RecordSideContact};
 
 inline RouletteBlock::~RouletteBlock() {}
 

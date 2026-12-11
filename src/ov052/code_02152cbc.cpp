@@ -40,7 +40,7 @@ static inline BOOL func_ov052_02152cbc_inline(s32 value) {
 inline void CourseScene::InitWrapLevel(s32 currentSlot) {
     gCourseSceneFlags &= ~COURSE_SCENE_FLAG_WRAP_LEVEL_1;
     s32 wrapLevel = 0;
-    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP) != 0) {
+    if ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_WRAP) != 0) {
         s32 slotWrapMask = gSlotRectLeftRightFixed[currentSlot][1] - 1;
         gWrapMask = slotWrapMask;
         wrapLevel = 2;
@@ -108,7 +108,7 @@ void CourseScene::InitUpperFileIdSetup() {
         gFlagTableIndex = splitResult;
         LoadCourseTablesAndPathsIfLinked();
     }
-    LoadOrReleaseOverlaysByRowValues((u8 *) gCourseTables[13], 1);
+    LoadOrReleaseOverlaysByRowValues(gCourseTables[13].mBytes, 1);
     u8 slotEntryIds[2];
     slotEntryIds[1] = ((u8 *) &params)[1];
     slotEntryIds[0] = slotEntryIds[1];
@@ -120,11 +120,11 @@ void CourseScene::InitUpperFileIdSetup() {
     s32 currentSlot = gCurrentSlot;
     if (slotEntryIds[0] == 0xff) {
         if (GetSlotCharacter(0) == 0) {
-            slotEntryIds[0] = gCourseTables[0]->mFirstEntryId;
-            slotEntryIds[1] = gCourseTables[0]->mSecondEntryId;
+            slotEntryIds[0] = gCourseTables[0].mRecord->mFirstEntryId;
+            slotEntryIds[1] = gCourseTables[0].mRecord->mSecondEntryId;
         } else {
-            slotEntryIds[0] = gCourseTables[0]->mSecondEntryId;
-            slotEntryIds[1] = gCourseTables[0]->mFirstEntryId;
+            slotEntryIds[0] = gCourseTables[0].mRecord->mSecondEntryId;
+            slotEntryIds[1] = gCourseTables[0].mRecord->mFirstEntryId;
         }
         initialZoom = 0x800;
         targetZoom = ComputeEntryZoom(slotEntryIds[currentSlot]);
@@ -146,7 +146,7 @@ void CourseScene::InitUpperFileIdSetup() {
     gTileMapViewVisible = 1;
     gGlobalReactionFlags = 0;
     if (gIsChildCreatePending != 0) {
-        u16 startTime = gCourseTables[0]->mStartTime;
+        u16 startTime = gCourseTables[0].mRecord->mStartTime;
         if (startTime != 0) {
             gTimeRemaining = startTime << 12;
         }
@@ -181,7 +181,7 @@ void CourseScene::InitUpperFileIdSetup() {
     InitKindModelsInPool();
     mEmitterManagers.InitEmitterManagers(0);
     ForwardToProjectilePoolNop();
-    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_SETS_SLOT_POWER) != 0) {
+    if ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_SETS_SLOT_POWER) != 0) {
         SetSlotPower(0, 4);
         SetSlotPower(1, 4);
     }
@@ -213,7 +213,7 @@ void CourseScene::InitUpperFileIdSetup() {
     ApplyRectLighting(gSlotEntries[gCurrentSlot]->mContainingRectId);
     u32 slotMask = GetSlotMask();
     BOOL courseBitSet = FALSE;
-    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_PASSED_TO_SLOT_OBJECT) != 0) {
+    if ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_PASSED_TO_SLOT_OBJECT) != 0) {
         courseBitSet = TRUE;
     }
     Rotation *nullRotation = NULL;

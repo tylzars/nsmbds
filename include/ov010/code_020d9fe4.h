@@ -21,7 +21,6 @@ public:
 void WriteNodeTranslation(NNSG3dRS *renderState);
 BOOL LoadRotatingPlatformModel(void);
 void NopRotatingPlatformBoundsCallback(void *platform, void *otherObject);
-void RecordSlotAndStartTimer(RotatingPlatform *platform, ReactiveObject *otherObject);
 Process *CreateRotatingPlatformKind256(void);
 Process *CreateRotatingPlatformKind255(void);
 Process *CreateRotatingPlatform(void);

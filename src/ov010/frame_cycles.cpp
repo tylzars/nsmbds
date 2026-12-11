@@ -18,8 +18,8 @@ u8 gHoldFrameIndex;
 Rotation gSpinRotation;
 Rotation gQuarterRotation;
 
-extern "C" const u8 gHoldFrameCounts[4] = {0x32, 6, 6, 6};
-extern "C" const u8 gQuarterFrameCounts[4] = {0xc, 8, 8, 8};
+const u8 gHoldFrameCounts[4] = {0x32, 6, 6, 6};
+const u8 gQuarterFrameCounts[4] = {0xc, 8, 8, 8};
 
 FrameCycles::FrameCycles() {
     gSpinRotation.mAngleX = 0;

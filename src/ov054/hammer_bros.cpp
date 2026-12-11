@@ -40,13 +40,13 @@ HammerBrosFn gHammerBrosFuncEntry = &HammerBros::AdvanceJumpAndThrowHammers;
 inline HammerBros::~HammerBros() {}
 
 void ReleaseOverlaysAndSlotFilesBothSets(void) {
-    LoadOrReleaseOverlaysByRowValues((u8 *) gCourseTables[13], 0);
+    LoadOrReleaseOverlaysByRowValues(gCourseTables[13].mBytes, 0);
     ReleaseAllSlotFilesInBothSets();
 }
 
 void ReleaseFilesAndCombineCourseBits(void) {
     NopCourseScene();
-    LoadOrReleaseOverlaysByRowValues((u8 *) gCourseTables[13], 0);
+    LoadOrReleaseOverlaysByRowValues(gCourseTables[13].mBytes, 0);
     ReleaseAllSlotFiles(gAlternateFileSlots, 0x80);
     if ((u8) (gObjectRequestBits & 2) != 0) {
         ReleaseAllSlotFiles(gFileSlots, 0x80);
@@ -288,7 +288,7 @@ void HammerBros::AdvanceNodeAngle() {
 
 void HammerBros::RefreshFacing() {
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP) == 0) {
+    if ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_WRAP) == 0) {
         return;
     }
     if (gWrapMask != 0xfffff) {

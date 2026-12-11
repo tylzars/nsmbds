@@ -28,7 +28,7 @@ u16 gBackgroundPalette[2];
 
 void ReleaseAlternateFilesAndResetTempo(void) {
     NopCourseScene();
-    LoadOrReleaseOverlaysByRowValues((u8 *) gCourseTables[13], 0);
+    LoadOrReleaseOverlaysByRowValues(gCourseTables[13].mBytes, 0);
     ReleaseAllSlotFiles(gAlternateFileSlots, 0x80);
     TrySetTempoRatio(0x100);
 }

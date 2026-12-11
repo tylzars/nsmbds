@@ -13,7 +13,7 @@
 #include "main/code_020204d0.h"
 #include "ov010/code_020e6320.h"
 
-extern "C" const TileBoundsRecord gTimedBumpBounds = {0x10080000, 0, 0x11000};
+const TileBoundsRecord gTimedBumpBounds = {0x10080000, 0, 0x11000};
 
 ProcessKindRecord gTimedBumpRecord = {{CreateTimedBump, 0xf1, 0x115}, 0};
 
@@ -108,8 +108,8 @@ s32 TimedBump::TryInitOnCreate() {
             mBoundsScale.x = mScale.x;
             mBoundsScale.y = mScale.y;
             mBoundsScale.z = mScale.z;
-            mBoundsRecord.mTopContactFunc = RecordContactSlotAndStrikeObject;
-            mBoundsRecord.mUndersideContactFunc = (BoundsContactFn) RecordStrikerSlotAndStartBump;
+            mBoundsRecord.mTopContactFunc = BumpingBlock::RecordContactSlotAndStrikeObject;
+            mBoundsRecord.mUndersideContactFunc = (BoundsContactFn) BumpingBlock::RecordStrikerSlotAndStartBump;
             mBoundsRecord.mSideContactFunc = NULL;
             mBoundsRecord.mLeft = -0x8000;
             mBoundsRecord.mTop = 0x10000;

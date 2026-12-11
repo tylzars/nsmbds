@@ -67,22 +67,22 @@ void SetupCourseEntries(u32 packedValue) {
     } else {
         ResetHeapAndLoadFixedSeqs();
     }
-    LoadOrReleaseOverlaysByRowValues((u8 *) gCourseTables[13], 1);
+    LoadOrReleaseOverlaysByRowValues(gCourseTables[13].mBytes, 1);
     gUnreadPressToggle = 0;
     gStartEntrySetup.mEntryIds[1] = ((u8 *) &packedValue)[1];
     gStartEntrySetup.mEntryIds[0] = gStartEntrySetup.mEntryIds[1];
     if (gStartEntrySetup.mEntryIds[0] == 0xff) {
         if (IsRememberedCourseCurrent() != 0) {
-            gStartEntrySetup.mEntryIds[0] = gCourseTables[0]->mSecondEntryId;
+            gStartEntrySetup.mEntryIds[0] = gCourseTables[0].mRecord->mSecondEntryId;
             gIsRememberedGameStateSet = 1;
         } else {
-            gStartEntrySetup.mEntryIds[0] = gCourseTables[0]->mFirstEntryId;
+            gStartEntrySetup.mEntryIds[0] = gCourseTables[0].mRecord->mFirstEntryId;
             if ((gSceneStateFlags & 0x20) == 0) {
                 ResetRememberedGameState();
                 gIsRememberedGameStateSet = 0;
             }
         }
-        gStartEntrySetup.mEntryIds[1] = gCourseTables[0]->mSecondEntryId;
+        gStartEntrySetup.mEntryIds[1] = gCourseTables[0].mRecord->mSecondEntryId;
         if ((gSceneStateFlags & 0x20) != 0) {
             gStartEntrySetup.mStartZoom = 0x1000;
             gStartEntrySetup.mTargetZoom = 0x1000;

@@ -430,7 +430,6 @@ void Goomba::AdvanceStepsToLanding() {
 }
 
 BOOL Goomba::AdvanceDrawIndex() {
-// Does not run in this build: the member tested here is only ever set to 0.
     if (mIsClearingWings != 0) {
         if (mClearWingsTimer != 0) {
             mClearWingsTimer = mClearWingsTimer - 1;

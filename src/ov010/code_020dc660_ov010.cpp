@@ -14,7 +14,7 @@ BOOL LoadNinePartQuadFilesWrapper(void) {
 }
 
 BOOL NinePartQuadObject::TryCreateModelsOrLocateTexture() {
-    return mNinePartTextureParts->TryLocateAllNinePartQuadTexture();
+    return mNinePartQuad.TryLocateAllTextures();
 }
 
 s32 NinePartQuadObject::TryInitOnCreate() {
@@ -27,7 +27,7 @@ s32 NinePartQuadObject::TryInitOnCreate() {
 }
 
 void NinePartQuadObject::SetupSizeFromUnits(s32 lengthUnits, s32 heightUnits) {
-    mNinePartTextureParts->SetupNinePartQuadSize(lengthUnits - 2, heightUnits - 1, 0);
+    mNinePartQuad.SetupSize(lengthUnits - 2, heightUnits - 1, 0);
 }
 
 NinePartQuadObject::~NinePartQuadObject() {}

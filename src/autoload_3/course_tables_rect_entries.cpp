@@ -4,7 +4,7 @@
 
 u8 gItemSeqIds[4];
 u32 gTableRecordCounts[14];
-CourseTableRecord *gCourseTables[14];
+CourseTablePointer gCourseTables[14];
 ObjectEntry *gRectFirstEntry[32];
 u32 gTableSizes[14];
 u32 gRectEntryCount[32];

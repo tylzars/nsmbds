@@ -7,7 +7,7 @@
 const ColliderParams gTiledPartQuadBarColliderParams = {0, 0, 0x10000, 0x10000, 4,
                                                         7, 2, 0x18,    0,       ResolveEnemyOrPlayerContact};
 const ColliderParams gHiddenBlockColliderParams = {0, 0, 0x8000, 0x8000, 4,
-                                                   0, 3, 0,      0,      Collider::ShiftPlayerAndFlagUpwardContact};
+                                                   0, 3, 0,      0,      HiddenBlock::ShiftPlayerAndFlagUpwardContact};
 
 Process *CreateTiledPartQuadBar(void) {
     return new TiledPartQuadBar;

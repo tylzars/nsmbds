@@ -866,7 +866,7 @@ void PathTileChain::InitPathEndHandler() {
 
 void PathTileChain::InitEnds() {
     Path *path = FindPathById((mCreationParam >> 4) & 0xf);
-    PathPoint *points = &((PathPoint *) gCourseTables[11])[path->mFirstPointIndex];
+    PathPoint *points = &gCourseTables[11].mPathPoints[path->mFirstPointIndex];
     s32 startIndex = (mCreationParam >> 16) & 0xff;
     PathPoint *startPoint = &points[startIndex];
     s32 startHorizontal = (startPoint[0].mX << 12) & 0xffff0000;
@@ -973,7 +973,7 @@ void PathTileChain::ClearPositionTiles() {
 void PathTileChain::InitDirectionCodes() {
     Path *path = FindPathById((mCreationParam >> 4) & 0xf);
     u8 startIndex = (mCreationParam >> 16) & 0xff;
-    PathPoint *points = (PathPoint *) gCourseTables[11] + path->mFirstPointIndex;
+    PathPoint *points = gCourseTables[11].mPathPoints + path->mFirstPointIndex;
     s32 stepCount = 0;
     s32 pointIndex;
     s32 horizontalSteps;

@@ -15,6 +15,9 @@ typedef BOOL (VerticalMover::*VerticalMoverFn)(s32);
 
 class VerticalMover : public BoundedNinePartQuadObject {
 public:
+    static void ResolveSideContact(VerticalMover *mover, ReactiveObject *other);
+    static void ResolveUndersideContact(VerticalMover *mover, SlotPlayer *other);
+    static void ResolveTopContact(VerticalMover *mover, SlotPlayer *other);
     VerticalMover() {}
     virtual ~VerticalMover() {}
     virtual s32 TryInitOnCreate();
@@ -41,6 +44,9 @@ typedef void (HorizontalMover::*HorizontalMoverVoidNoArgFn)();
 
 class HorizontalMover : public NinePartQuadObject {
 public:
+    static void ResolveSideContact(HorizontalMover *mover, SlotPlayer *other);
+    static void ResolveUndersideContact(HorizontalMover *mover, ReactiveObject *other);
+    static void ResolveTopContact(HorizontalMover *mover, ReactiveObject *other);
     HorizontalMover() {}
     virtual ~HorizontalMover() {}
     virtual s32 TryInitOnCreate();
@@ -192,19 +198,13 @@ public:
     /* 473 */ s8 mCurrentFuncStep;
 };
 
-void ResolveVerticalSideContact(VerticalMover *mover, ReactiveObject *other);
-void ResolveVerticalUndersideContact(VerticalMover *mover, SlotPlayer *other);
-void ResolveVerticalTopContact(VerticalMover *mover, SlotPlayer *other);
 Process *CreateVerticalMover(void);
 
-void ResolveHorizontalSideContact(HorizontalMover *mover, SlotPlayer *other);
-void ResolveHorizontalUndersideContact(HorizontalMover *mover, ReactiveObject *other);
-void ResolveHorizontalTopContact(HorizontalMover *mover, ReactiveObject *other);
 Process *CreateHorizontalMover(void);
 Process *CreateHorizontalMoverKind166(void);
 BOOL LoadKoopaTroopaObjVramFiles(void);
 
-void DrawNinePartQuad(TextureHolder *holders, Vector *pos);
+void DrawNinePartQuad(NinePartQuad *ninePartQuad, Vector *pos);
 
 extern const s16 gVerticalMoverMaxSpeeds[2];
 extern const s16 gHorizontalMoverMaxSpeeds[2];

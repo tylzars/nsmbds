@@ -13,6 +13,7 @@ typedef BOOL (RotatingPlatform::*RotatingPlatformFn)();
 
 class RotatingPlatform : public ModelObject {
 public:
+    static void RecordSlotAndStartTimer(RotatingPlatform *platform, ReactiveObject *otherObject);
     RotatingPlatform() {}
     virtual ~RotatingPlatform();
     virtual s32 TryInitOnCreate();
@@ -46,7 +47,6 @@ public:
 
 Process *CreateCoin(void);
 
-void TakeOnUndersideContact(Coin *self, ReactiveObject *other);
 
 extern CoinFn gMoveThenFallFuncEntry;
 extern CoinFn gAngledMoveWithTrailFuncEntry;

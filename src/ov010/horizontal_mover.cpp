@@ -27,7 +27,7 @@ inline HorizontalMoverVoidNoArgFn HorizontalMover::GetNopDrawFromAdvanceHiddenSt
     return &HorizontalMover::NopDraw;
 }
 
-extern "C" const s16 gHorizontalMoverMaxSpeeds[2] = {0x1000, 0x800};
+const s16 gHorizontalMoverMaxSpeeds[2] = {0x1000, 0x800};
 
 inline HorizontalMoverBoolS32ArgFn HorizontalMover::GetAdvanceMovingStateFromAdvanceHiddenState() {
     return &HorizontalMover::AdvanceMovingState;
@@ -74,7 +74,7 @@ void HorizontalMover::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-void ResolveHorizontalTopContact(HorizontalMover *mover, ReactiveObject *other) {
+void HorizontalMover::ResolveTopContact(HorizontalMover *mover, ReactiveObject *other) {
     if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
@@ -83,7 +83,7 @@ void ResolveHorizontalTopContact(HorizontalMover *mover, ReactiveObject *other) 
     }
 }
 
-void ResolveHorizontalUndersideContact(HorizontalMover *mover, ReactiveObject *other) {
+void HorizontalMover::ResolveUndersideContact(HorizontalMover *mover, ReactiveObject *other) {
     if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
@@ -92,7 +92,7 @@ void ResolveHorizontalUndersideContact(HorizontalMover *mover, ReactiveObject *o
     }
 }
 
-void ResolveHorizontalSideContact(HorizontalMover *mover, SlotPlayer *other) {
+void HorizontalMover::ResolveSideContact(HorizontalMover *mover, SlotPlayer *other) {
     s32 otherHorizontal;
     if ((gCourseEndFlags & COURSE_END_SLOT_BITS) == 0) {
         s32 otherKind = other->mGroup;
@@ -137,7 +137,7 @@ void HorizontalMover::FlushAndDraw() {
     position.y = position.y & -0x1000;
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&gViewMatrix);
-    DrawNinePartQuad(mNinePartTextureParts, &position);
+    DrawNinePartQuad(&mNinePartQuad, &position);
 }
 
 BOOL HorizontalMover::AdvanceHiddenState(s32 funcArgument) {
@@ -240,8 +240,8 @@ s32 HorizontalMover::TryInitOnCreate() {
     mCenterOffset.z = 0;
     mBoundsLength = length - 0x2000;
     mBounds.InitWithBounds(this, 0x1000, heightUnits << 15, length - 0x2000, 0x1000 - (heightUnits << 15),
-                           ResolveHorizontalTopContact, (BoundsContactFn) ResolveHorizontalUndersideContact,
-                           (BoundsContactFn) ResolveHorizontalSideContact, 0, 0xff, 0);
+                           HorizontalMover::ResolveTopContact, (BoundsContactFn) HorizontalMover::ResolveUndersideContact,
+                           (BoundsContactFn) HorizontalMover::ResolveSideContact, 0, 0xff, 0);
     mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT;
     if ((initWord & 0x100000) != 0) {
         mBounds.mOptionFlags = mBounds.mOptionFlags | 0x80;

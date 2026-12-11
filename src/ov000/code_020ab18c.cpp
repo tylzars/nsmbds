@@ -541,7 +541,7 @@ void Bounds::ClearLinks() {
     mInList = 0;
 }
 
-void Bounds::InitWithBounds(ReactiveObject *owner, s32 left, s32 top, s32 right, s32 bottom, void *topContactFunc,
+void Bounds::InitWithBounds(WorldObject *owner, s32 left, s32 top, s32 right, s32 bottom, void *topContactFunc,
                             BoundsContactFn undersideContactFunc, BoundsContactFn sideContactFunc, u32 boundsValue,
                             u8 depthFilter, Vector *scale) {
     mOwner = owner;
@@ -557,7 +557,7 @@ void Bounds::InitWithBounds(ReactiveObject *owner, s32 left, s32 top, s32 right,
     RefreshBounds();
 }
 
-void Bounds::InitFromRecord(ReactiveObject *owner, BoundsRecord *record, u32 boundsValue, u8 depthFilter,
+void Bounds::InitFromRecord(WorldObject *owner, BoundsRecord *record, u32 boundsValue, u8 depthFilter,
                             Vector *scale) {
     mOwner = owner;
     mOptionFlags = 0;

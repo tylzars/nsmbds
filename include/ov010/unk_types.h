@@ -329,7 +329,7 @@ public:
     void RemoveFromPool();
     void DrawWithKindModelInPool();
     BOOL SetupWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale,
-                           s32 rotationAddress);
+                           Rotation *rotation);
     BOOL SetupWithDirection(s32 kind, Vector *startPos, s32 startValue, u8 direction, Vector *scale);
     BOOL ApplyFirstKindContact();
     BOOL AdvanceFirstKind();
@@ -404,7 +404,7 @@ public:
     void UpdateModelProjectiles();
     void DrawWithKindModel(ModelProjectile *projectile);
     void DrawModelProjectiles();
-    BOOL AddWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale, s32 rotationAddress);
+    BOOL AddWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale, Rotation *rotation);
     BOOL AddWithDirection(s32 kind, Vector *startPos, s32 startValue, u8 direction, Vector *scale);
     BOOL InitKindModels();
 
@@ -605,8 +605,8 @@ public:
     void SetWaveParams(u32 initWord);
 
     /* 3f4 */ u8 pad_3f4[0x3f8 - 0x3f4];
-    /* 3f8 */ s32 mTexImageParam;
-    /* 3fc */ s32 mTexPlttBase;
+    /* 3f8 */ u32 mTexImageParam;
+    /* 3fc */ u32 mTexPlttBase;
     /* 400 */ Vector mDrawPos;
     /* 410 */ PlaneVector mQuadOffset;
     /* 41c */ PlaneVector mScrollPos;

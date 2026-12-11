@@ -22,7 +22,7 @@ void BoundedNinePartQuadObject::FlushAndDraw() {
     drawPos.y = drawPos.y & -0x1000;
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(&gViewMatrix);
-    DrawNinePartQuad(mNinePartTextureParts, &drawPos);
+    DrawNinePartQuad(&mNinePartQuad, &drawPos);
 }
 
 s32 BoundedNinePartQuadObject::TryInitOnCreate() {
@@ -45,8 +45,8 @@ s32 BoundedNinePartQuadObject::TryInitOnCreate() {
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
     mBounds.InitWithBounds(this, 0x1000, heightUnits << 15, length - 0x2000, 0x1000 - (heightUnits << 15),
-                           ResolveVerticalTopContact, (BoundsContactFn) ResolveVerticalUndersideContact,
-                           (BoundsContactFn) ResolveVerticalSideContact, 0, 0xff, 0);
+                           VerticalMover::ResolveTopContact, (BoundsContactFn) VerticalMover::ResolveUndersideContact,
+                           (BoundsContactFn) VerticalMover::ResolveSideContact, 0, 0xff, 0);
     mBounds.AddToList();
     return 1;
 }

@@ -13,6 +13,11 @@
 
 class BumpingBlock : public ReactiveObject {
 public:
+    static void RecordStrikerSlot(BumpingBlock *block, ReactiveObject *touchingObject);
+    static void RecordSideContact(BumpingBlock *block, ReactiveObject *touchingObject);
+    static void RecordStrikerSlotAndStartBump(BumpingBlock *block, ReactiveObject *touchingObject);
+    static void RecordContactSlotAndMarkContent(BumpingBlock *block, ReactiveObject *touchingObject);
+    static void RecordContactSlotAndStrikeObject(BumpingBlock *block, ReactiveObject *touchingObject);
     BumpingBlock() {}
     virtual ~BumpingBlock() {}
     void ResetBumpState();
@@ -103,11 +108,6 @@ public:
 };
 
 void StrikeObjectTouchingBlock(Collider *blockCollider, Collider *touchingCollider);
-void RecordStrikerSlot(BumpingBlock *block, ReactiveObject *touchingObject);
-void RecordSideContact(BumpingBlock *block, ReactiveObject *touchingObject);
-void RecordStrikerSlotAndStartBump(BumpingBlock *block, ReactiveObject *touchingObject);
-void RecordContactSlotAndMarkContent(BumpingBlock *block, ReactiveObject *touchingObject);
-void RecordContactSlotAndStrikeObject(BumpingBlock *block, ReactiveObject *touchingObject);
 
 extern const s32 gContentBlockOrbitCenterXByFacing[2];
 extern const TileBoundsRecord gContentBlockTopBounds;

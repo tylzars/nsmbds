@@ -6,6 +6,7 @@
 class TileContact;
 
 class ReactiveObject;
+class WorldObject;
 
 typedef void (*BoundsContactFn)(void *, void *);
 
@@ -42,13 +43,13 @@ struct Bounds {
     void SetBoundsFromRecord(const BoundsRecord *record, Vector *scale);
     void SetLocalBoundsFromVectors(PlaneVector *topLeft, PlaneVector *bottomRight, PlaneVector *scale);
     void SetLocalBoundsFromInts(s32 left, s32 top, s32 right, s32 bottom, Vector *scale);
-    void InitFromRecord(ReactiveObject *owner, BoundsRecord *record, u32 boundsValue, u8 depthFilter, Vector *scale);
-    void InitWithBounds(ReactiveObject *owner, s32 left, s32 top, s32 right, s32 bottom, void *topContactFunc,
+    void InitFromRecord(WorldObject *owner, BoundsRecord *record, u32 boundsValue, u8 depthFilter, Vector *scale);
+    void InitWithBounds(WorldObject *owner, s32 left, s32 top, s32 right, s32 bottom, void *topContactFunc,
                         BoundsContactFn undersideContactFunc, BoundsContactFn sideContactFunc, u32 i, u8 depthFilter,
                         Vector *scale);
     void ClearLinks();
 
-    /* 00 */ ReactiveObject *mOwner;
+    /* 00 */ WorldObject *mOwner;
     /* 04 */ Bounds *mNext;
     /* 08 */ Bounds *mPrev;
     /* 0c */ TileContact *mAttachedContacts[3];

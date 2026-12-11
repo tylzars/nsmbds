@@ -9,4 +9,4 @@ extern const u32 gEShockSoundIds[];
 extern const u8 gKnockBackAnimationIds[];
 extern const u8 gKnockBackAnimationFrameLimits[];
 
-void StartReversalByKeyOrGroundMove(SlotPlayer *slotPlayer, s32 funcArgument, s32 unusedC, s32 unusedD);
+void StartReversalByKeyOrGroundMove(SlotPlayer *slotPlayer, s32 funcArgument);

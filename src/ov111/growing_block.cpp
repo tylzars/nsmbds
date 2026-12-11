@@ -188,8 +188,8 @@ s32 GrowingBlock::TryInitOnCreate() {
     mBoundsScale.x = mScale.x;
     mBoundsScale.y = mScale.y;
     mBoundsScale.z = mScale.z;
-    mBoundsRecord.mTopContactFunc = RecordContactSlotAndStrikeObject;
-    mBoundsRecord.mUndersideContactFunc = (BoundsContactFn) RecordStrikerSlotAndStartBump;
+    mBoundsRecord.mTopContactFunc = BumpingBlock::RecordContactSlotAndStrikeObject;
+    mBoundsRecord.mUndersideContactFunc = (BoundsContactFn) BumpingBlock::RecordStrikerSlotAndStartBump;
     mBoundsRecord.mSideContactFunc = NULL;
     mBoundsRecord.mLeft = -0x8000;
     mBoundsRecord.mTop = 0x10000;

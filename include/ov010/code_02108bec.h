@@ -179,6 +179,7 @@ public:
     SlotPlayer();
     virtual ~SlotPlayer();
     BOOL TryStartBlockedWithAnimation(s32 actionArgument);
+    static void ResolveSlotObjectContact(Collider *self, Collider *otherCollider);
     virtual s32 TryInitOnCreate();
     virtual void SetPosX(s32 posX);
     virtual void AddPosX(s32 offsetX);

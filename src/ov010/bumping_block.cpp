@@ -17,7 +17,7 @@ static inline BOOL IsInReactiveObjectGroup(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
 }
 
-void RecordContactSlotAndStrikeObject(BumpingBlock *block, ReactiveObject *touchingObject) {
+void BumpingBlock::RecordContactSlotAndStrikeObject(BumpingBlock *block, ReactiveObject *touchingObject) {
     if (func_ov010_020cf0f0_inline(touchingObject)) {
         s8 power = ((SlotPlayer *) touchingObject)->mPower;
         s8 slot = touchingObject->mOwnerSlot;
@@ -77,7 +77,7 @@ void RecordContactSlotAndStrikeObject(BumpingBlock *block, ReactiveObject *touch
     }
 }
 
-void RecordContactSlotAndMarkContent(BumpingBlock *block, ReactiveObject *touchingObject) {
+void BumpingBlock::RecordContactSlotAndMarkContent(BumpingBlock *block, ReactiveObject *touchingObject) {
     if (func_ov010_020cf0f0_inline(touchingObject)) {
         s8 power = ((SlotPlayer *) touchingObject)->mPower;
         s8 slot = touchingObject->mOwnerSlot;
@@ -118,7 +118,7 @@ void RecordContactSlotAndMarkContent(BumpingBlock *block, ReactiveObject *touchi
     }
 }
 
-void RecordStrikerSlotAndStartBump(BumpingBlock *block, ReactiveObject *touchingObject) {
+void BumpingBlock::RecordStrikerSlotAndStartBump(BumpingBlock *block, ReactiveObject *touchingObject) {
     if (!func_ov010_020cf0f0_inline(touchingObject)) {
         return;
     }
@@ -139,7 +139,7 @@ void RecordStrikerSlotAndStartBump(BumpingBlock *block, ReactiveObject *touching
     block->mContactKind = 1;
 }
 
-void RecordStrikerSlot(BumpingBlock *block, ReactiveObject *touchingObject) {
+void BumpingBlock::RecordStrikerSlot(BumpingBlock *block, ReactiveObject *touchingObject) {
     if (!func_ov010_020cf0f0_inline(touchingObject)) {
         return;
     }
@@ -159,7 +159,7 @@ void RecordStrikerSlot(BumpingBlock *block, ReactiveObject *touchingObject) {
     block->mContactKind = 1;
 }
 
-void RecordSideContact(BumpingBlock *block, ReactiveObject *touchingObject) {
+void BumpingBlock::RecordSideContact(BumpingBlock *block, ReactiveObject *touchingObject) {
     if (!func_ov010_020cf0f0_inline(touchingObject)) {
         return;
     }

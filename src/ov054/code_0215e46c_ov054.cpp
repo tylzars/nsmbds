@@ -51,22 +51,22 @@ void CourseScene::InitCourseSetup() {
             LoadCourseTablesAndPathsIfLinked();
             SetStuckWatchMode(flatIndex);
         }
-        LoadOrReleaseOverlaysByRowValues((u8 *) gCourseTables[13], 1);
+        LoadOrReleaseOverlaysByRowValues(gCourseTables[13].mBytes, 1);
         gUnreadPressToggle = 0;
         gStartEntrySetup.mEntryIds[1] = ((u8 *) &params)[1];
         gStartEntrySetup.mEntryIds[0] = gStartEntrySetup.mEntryIds[1];
         if (gStartEntrySetup.mEntryIds[0] == 0xff) {
             if (IsRememberedCourseCurrent() != 0) {
-                gStartEntrySetup.mEntryIds[0] = gCourseTables[0]->mSecondEntryId;
+                gStartEntrySetup.mEntryIds[0] = gCourseTables[0].mRecord->mSecondEntryId;
                 gIsRememberedGameStateSet = 1;
             } else {
-                gStartEntrySetup.mEntryIds[0] = gCourseTables[0]->mFirstEntryId;
+                gStartEntrySetup.mEntryIds[0] = gCourseTables[0].mRecord->mFirstEntryId;
                 if ((gSceneStateFlags & 0x20) == 0) {
                     ResetRememberedGameState();
                     gIsRememberedGameStateSet = 0;
                 }
             }
-            gStartEntrySetup.mEntryIds[1] = gCourseTables[0]->mSecondEntryId;
+            gStartEntrySetup.mEntryIds[1] = gCourseTables[0].mRecord->mSecondEntryId;
             gStartEntrySetup.mStartZoom = 0x800;
             gStartEntrySetup.mTargetZoom = ComputeEntryZoom(gStartEntrySetup.mEntryIds[gCurrentSlot]);
         } else {
@@ -90,7 +90,7 @@ void CourseScene::InitCourseSetup() {
     gTileMapViewVisible = 1;
     gGlobalReactionFlags = 0;
     if (gIsChildCreatePending != 0) {
-        u16 timeLimitSeconds = gCourseTables[0]->mStartTime;
+        u16 timeLimitSeconds = gCourseTables[0].mRecord->mStartTime;
         if (timeLimitSeconds != 0) {
             gTimeRemaining = timeLimitSeconds << 12;
         }
@@ -144,7 +144,7 @@ void CourseScene::InitCourseSetup() {
     UploadExtendedPalettes(gSlotEntries[gCurrentSlot]->mContainingRectId);
     InitKindModelsInPool();
     ForwardToProjectilePoolNop();
-    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_SETS_SLOT_POWER) != 0) {
+    if ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_SETS_SLOT_POWER) != 0) {
         SetSlotPower(0, 4);
         SetSlotPower(1, 4);
     }
@@ -175,7 +175,7 @@ void CourseScene::InitCourseSetup() {
     gTileMapView = (TileMapView *) CreateChildOrNullIfEndRequested(PROCESS_KIND_TILE_MAP_VIEW_PROCESS, this, 0, 0);
     gCourseSceneFlags &= ~COURSE_SCENE_FLAG_WRAP_LEVEL_1;
     s32 wrapLevel = 0;
-    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP) != 0) {
+    if ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_WRAP) != 0) {
         s32 slotWrapMask = gSlotRectLeftRightFixed[gCurrentSlot][1] - 1;
         gWrapMask = slotWrapMask;
         wrapLevel = 2;
@@ -194,7 +194,7 @@ void CourseScene::InitCourseSetup() {
     ApplyRectLighting(gSlotEntries[gCurrentSlot]->mContainingRectId);
     u32 slotMask = GetSlotMask();
     BOOL isPassedToSlotObject = FALSE;
-    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_PASSED_TO_SLOT_OBJECT) != 0) {
+    if ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_PASSED_TO_SLOT_OBJECT) != 0) {
         isPassedToSlotObject = TRUE;
     }
     s32 slotIndex;

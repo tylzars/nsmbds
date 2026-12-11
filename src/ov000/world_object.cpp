@@ -334,12 +334,12 @@ Vector WorldObject::ComputeCenterPos() {
     return center;
 }
 
-BOOL WorldObject::IsBelowViewBottom(Vector *vector, u32 viewIndex) {
-    s32 vectorX = vector->x;
+BOOL WorldObject::IsBelowViewBottom(BoundsRect *bounds, u32 viewIndex) {
+    s32 boundsOffsetY = bounds->mOffsetY;
     s32 viewBottom = gViewTop[viewIndex] + gViewHeight[viewIndex];
-    s32 sumY = mPos.y + vectorX + 0x18000;
+    s32 sumY = mPos.y + boundsOffsetY + 0x18000;
 
-    return sumY + vector->z < -viewBottom;
+    return sumY + bounds->mHalfHeight < -viewBottom;
 }
 
 SlotPlayer *ReactiveObject::FindNearestSlotObject(void *horizontalOut, void *verticalOut) {

@@ -88,7 +88,7 @@ public:
     /* 6b4 */ u8 pad_6b4[4];
 };
 
-void DrawQuadGrid(TextureParams **cells, Vector *pos, s32 viewCenterOffset, u32 alpha, u16 rotationAngle);
+void DrawQuadGrid(TextureParams **cells, Vector *pos, Vector *viewCenterOffset, u32 alpha, u16 rotationAngle);
 void FillQuadGridWithEntry(QuadGrid *owner, s32 entryHandle);
 void InitTextureParamTable(QuadGrid *owner);
 s32 ComputeWeightedSum(s32 firstValue, s32 middleValue, s32 lastValue, s64 firstWeight, s64 middleWeight,

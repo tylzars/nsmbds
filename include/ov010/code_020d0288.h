@@ -12,20 +12,7 @@ class Process;
 
 class ContentBlock;
 
-struct ChildBlockParentView {
-    /* 000 */ u8 pad_000[0x4d0];
-    /* 4d0 */ s32 mChildHomeX[6];
-    /* 4e8 */ s32 mChildHomeY[6];
-    /* 500 */ u32 mChildMask;
-    /* 504 */ u8 pad_504[0x514 - 0x504];
-    /* 514 */ u8 mChildArrivedMask;
-    /* 515 */ u8 mUnk_515;
-    /* 516 */ u8 pad_516[0x519 - 0x516];
-    /* 519 */ u8 mUnk_519;
-    /* 51a */ u8 pad_51a[0x51d - 0x51a];
-    /* 51d */ u8 mChildCount;
-    /* 51e */ u8 mUnk_51e;
-};
+class ChildBlockParent;
 
 class ContentObject;
 typedef BOOL (ContentObject::*ContentObjectFn)();
@@ -113,7 +100,7 @@ public:
     ContentObjectFn GetFlyUntilPlayerContactFromInitPrizeKind();
     ContentObjectFn GetLaunchFromTryInitOnCreateInMode5();
 
-    /* 3f4 */ ChildBlockParentView *mParent;
+    /* 3f4 */ ChildBlockParent *mParent;
     /* 3f8 */ ModelRenderAnimation mModelAndAnimation;
     /* 4a0 */ ModelRender mModelRender;
     /* 530 */ TileBoundsRecord mTopBounds;

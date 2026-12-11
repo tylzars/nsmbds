@@ -14,26 +14,26 @@
 #include "ov000/code_020b2408.h"
 #include "ov010/content_block.h"
 
-extern "C" const s32 gContentBlockTripleObjectY[2] = {0x10000, -0x10000};
-extern "C" const s32 gContentBlockObjectSideXByFacing[2] = {0, -0xc000};
-extern "C" const s32 gContentBlockContentSideXByFacing[2] = {0x6000, -0x6000};
-extern "C" const s32 gContentBlockTripleSoundObjectY[2] = {0x18000, -0xc000};
+const s32 gContentBlockTripleObjectY[2] = {0x10000, -0x10000};
+const s32 gContentBlockObjectSideXByFacing[2] = {0, -0xc000};
+const s32 gContentBlockContentSideXByFacing[2] = {0x6000, -0x6000};
+const s32 gContentBlockTripleSoundObjectY[2] = {0x18000, -0xc000};
 ProcessKindRecord gContentBlockRecord = {{CreateContentBlock, 0xf0, 0x2b}, 0};
-extern "C" const s32 gContentBlockTripleEmitterY[2] = {0x18000, -0x8000};
-extern "C" const TileBoundsRecord gContentBlockTopBounds = {0x80000000, 0, 0};
-extern "C" const TileBoundsRecord gContentBlockUndersideBounds = {0x90080000, 0, 0x10000};
-extern "C" const s32 gContentBlockOrbitCenterXByFacing[2] = {0x20000, -0x20000};
-extern "C" const s32 gContentBlockTripleSoundEmitterY[2] = {0x1a000, -0xa000};
-extern "C" const u16 gContentBlockTileValueByTileIndex[10] = {1, 2, 0, 0, 1, 1, 3, 5, 0x11, 0};
+const s32 gContentBlockTripleEmitterY[2] = {0x18000, -0x8000};
+const TileBoundsRecord gContentBlockTopBounds = {0x80000000, 0, 0};
+const TileBoundsRecord gContentBlockUndersideBounds = {0x90080000, 0, 0x10000};
+const s32 gContentBlockOrbitCenterXByFacing[2] = {0x20000, -0x20000};
+const s32 gContentBlockTripleSoundEmitterY[2] = {0x1a000, -0xa000};
+const u16 gContentBlockTileValueByTileIndex[10] = {1, 2, 0, 0, 1, 1, 3, 5, 0x11, 0};
 u8 gContentKindFlags[32] = {1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1,
                             0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0};
-extern "C" const ColliderParams gContentBlockColliderParams = {0, 0x8000, 0x9000, 0x9000, 4,
+const ColliderParams gContentBlockColliderParams = {0, 0x8000, 0x9000, 0x9000, 4,
                                                                0, 0x2d0,  0,      0,      StrikeObjectTouchingBlock};
 ContentBlockFn gBumpUpFuncEntry = &ContentBlock::AdvanceBumpUp;
 ContentBlockFn gBumpDownFuncEntry = &ContentBlock::AdvanceBumpDown;
 ContentBlockFn data_ov010_02129358 = &ContentBlock::AdvanceIncrementStepOnce;
 ContentBlockFn gOrbitFuncEntry = &ContentBlock::AdvanceOrbit;
-extern "C" const s32 gContentBlockEntryIndexByBlockKind[9] = {0, 5, 0, 0, 0, 0, 0, 0, 4};
+const s32 gContentBlockEntryIndexByBlockKind[9] = {0, 5, 0, 0, 0, 0, 0, 0, 4};
 
 Process *CreateContentBlock(void) {
     return new ContentBlock();
@@ -200,7 +200,7 @@ void ContentBlock::UpdateContentCreation() {
     Process *createdObject =
         CreateWithStartValues(PROCESS_KIND_COIN, ((mContentRemaining - 1) << 4) | 7, &position, NULL, NULL, NULL);
     if (createdObject != NULL) {
-        ((Coin *) createdObject)->SetCreatorId((void *) mId);
+        ((Coin *) createdObject)->SetCreatorId(mId);
     }
     mContentRemaining--;
 }
@@ -536,8 +536,8 @@ s32 ContentBlock::TryInitOnCreate() {
     mBoundsScale.x = mScale.x;
     mBoundsScale.y = mScale.y;
     mBoundsScale.z = mScale.z;
-    mBoundsRecord.mTopContactFunc = RecordContactSlotAndMarkContent;
-    mBoundsRecord.mUndersideContactFunc = (BoundsContactFn) RecordStrikerSlot;
+    mBoundsRecord.mTopContactFunc = BumpingBlock::RecordContactSlotAndMarkContent;
+    mBoundsRecord.mUndersideContactFunc = (BoundsContactFn) BumpingBlock::RecordStrikerSlot;
     mBoundsRecord.mSideContactFunc = NULL;
     mBoundsRecord.mLeft = -0x8000;
     mBoundsRecord.mTop = 0x10000;

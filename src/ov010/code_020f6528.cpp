@@ -254,7 +254,7 @@ s32 SegmentChain::DrawObject() {
     } else {
         drawPos.z = 0;
     }
-    DrawSegmentChainAtPos(mTextureParams, &drawPos, mSegments, (ChainSegment *) &mTargetAngle, mSquashAmount);
+    DrawSegmentChainAtPos(mTextureParams, &drawPos, mSegments, &mSegments[5], mSquashAmount);
     return 1;
 }
 
@@ -749,7 +749,7 @@ void PartQuadBar::DrawDoubleHorizontal(Vector *pos, u16 angle) {
 void LoadPartQuadBarFiles(void) {
     BOOL hasSmallLimit = gLinkSessionKind != 0;
     const u8 *indexCursor = gPartQuadBarTextureSourceIndices;
-    const u8 *indexEnd = gSoundIdsByCharacter;
+    const u8 *indexEnd = gPartQuadBarTextureSourceIndices + 56;
     u32 rowLimit = hasSmallLimit != 0 ? 0x44 : 0x8e;
     do {
         if (*indexCursor < rowLimit) {
@@ -778,7 +778,7 @@ BOOL TryFillPartQuadBarTextureParams(TextureParams *textureParams) {
         }
         indexCursor++;
         textureParams++;
-    } while (indexCursor < gSoundIdsByCharacter);
+    } while (indexCursor < gPartQuadBarTextureSourceIndices + 56);
     return TRUE;
 }
 

@@ -29,19 +29,19 @@ static inline BOOL func_ov010_020e481c_inline(SlotPlayer *slotObject) {
 
 s16 gThrottledPartsLive;
 TransientPool *gTransientPool;
-extern "C" const s32 gFallInWorldVelocityXs[2] = {0x1800, -0x1800};
-extern "C" const u16 gDrawParamCycle[4] = {0, 1, 0xe, 1};
-extern "C" const u8 gSequenceStepCounts[8] = {5, 4, 3, 4, 3, 0, 0, 0};
-extern "C" const u8 gSequenceStepFrameCounts[8] = {3, 3, 6, 3, 6, 0, 0, 0};
-extern "C" const s32 gFirstPartVelocityXs[4] = {0x2000, 0x2400, 0x2c00, 0x3000};
-extern "C" const s32 gScatterPartVelocityXs[4] = {-0x1000, 0x1000, -0x1000, 0x1000};
-extern "C" const s32 gCountPositionXs[8] = {0x10000, 0x20000, 0x30000, 0x40000, 0x50000, 0x60000, 0x70000, 0x80000};
-extern "C" const s32 gScatterPartOffsets[8] = {-0x4000, 0x4000, -0x4000, 0x4000, 0x4000, 0x4000, -0x4000, -0x4000};
-extern "C" const u8 gSequenceFrameIndices[40] = {0,    1,    2,    3,    4,    0xff, 0xff, 0xff, 5,    6,
+const s32 gFallInWorldVelocityXs[2] = {0x1800, -0x1800};
+const u16 gDrawParamCycle[4] = {0, 1, 0xe, 1};
+const u8 gSequenceStepCounts[8] = {5, 4, 3, 4, 3, 0, 0, 0};
+const u8 gSequenceStepFrameCounts[8] = {3, 3, 6, 3, 6, 0, 0, 0};
+const s32 gFirstPartVelocityXs[4] = {0x2000, 0x2400, 0x2c00, 0x3000};
+const s32 gScatterPartVelocityXs[4] = {-0x1000, 0x1000, -0x1000, 0x1000};
+const s32 gCountPositionXs[8] = {0x10000, 0x20000, 0x30000, 0x40000, 0x50000, 0x60000, 0x70000, 0x80000};
+const s32 gScatterPartOffsets[8] = {-0x4000, 0x4000, -0x4000, 0x4000, 0x4000, 0x4000, -0x4000, -0x4000};
+const u8 gSequenceFrameIndices[40] = {0,    1,    2,    3,    4,    0xff, 0xff, 0xff, 5,    6,
                                                  7,    8,    0xff, 0xff, 0xff, 0xff, 9,    10,   0xb,  0xff,
                                                  0xff, 0xff, 0xff, 0xff, 0xc,  0xd,  0xe,  0xf,  0xff, 0xff,
                                                  0xff, 0xff, 0x10, 0x11, 0x12, 0xff, 0xff, 0xff, 0xff, 0xff};
-extern "C" const s32 gFirstPartVelocityYRows[4][4] = {{0x2d00, 0x3f00, 0x3c00, 0x3e00},
+const s32 gFirstPartVelocityYRows[4][4] = {{0x2d00, 0x3f00, 0x3c00, 0x3e00},
                                                       {0x3c00, 0x3800, 0x3b00, 0x2900},
                                                       {0x3f00, 0x4500, 0x3c00, 0x3600},
                                                       {0x4200, 0x3900, 0x3e00, 0x3800}};
@@ -60,7 +60,7 @@ extern "C" const s32 gThrottledPartRowsPlainFirst[40] = {
     0x4000,  0,      0x3000, 0x1800, -0x3000, 0x1800, 0x1000,  0x2800, 0x1000,  0x1000,
     -0x4000, 0x6c00, 0x3000, 0x1800, -0x3000, 0x1800, -0x1800, 0x3000, -0x1800, 0x1800,
     0x4000,  0x6c00, 0x2800, 0x800,  -0x2800, 0x800,  0x1800,  0x3000, 0x1800,  0x1800};
-extern "C" const s32 *gThrottledPartTables[4] = {gThrottledPartRowsPlainFirst, gThrottledPartRowsPlainSecond,
+const s32 *gThrottledPartTables[4] = {gThrottledPartRowsPlainFirst, gThrottledPartRowsPlainSecond,
                                                  gThrottledPartRowsGiantFirst, gThrottledPartRowsGiantSecond};
 
 TransientPool::TransientPool() {
@@ -173,7 +173,7 @@ inline TransientFn Transient::CopySlotValueForKind0() {
     return &Transient::CopySlotValue;
 }
 
-extern "C" const s32 gThrottledPartRowsPlainSecond[40] = {
+const s32 gThrottledPartRowsPlainSecond[40] = {
     0,       0,      0x2800, 0x800,  -0x2800, 0x800,  -0x1000, 0x2800, -0x1000, 0x1000,
     -0x4000, 0x3600, 0x3000, 0x1800, -0x3000, 0x1800, 0x1000,  0x2800, 0x1000,  0x1000,
     0x4000,  0x3c00, 0x3000, 0x1800, -0x3000, 0x1800, -0x1800, 0x3000, -0x1800, 0x1800,

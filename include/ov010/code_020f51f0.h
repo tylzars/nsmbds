@@ -22,6 +22,7 @@ public:
     BOOL IsOffsetTileValueZero();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(HiddenBlockFn *newEntry);
+    static void ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *otherCollider);
 
     /* 3f4 */ HiddenBlockFn *mCurrentFuncEntry;
     /* 3f8 */ s32 mUnk_3f8;
@@ -55,7 +56,7 @@ extern const ColliderParams gTiledPartQuadBarColliderParams;
 extern const ColliderParams gHiddenBlockColliderParams;
 extern const u32 gIDokanTextureIndices[6];
 extern const u8 gPartQuadBarTextureSourceIndices[56];
-extern const u8 gSoundIdsByCharacter[];
+extern const u32 gSoundIdsByCharacter[2];
 
 void NopPartQuadBarSideContact(void);
 void NopPartQuadBarUndersideContact(void);

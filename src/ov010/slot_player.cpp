@@ -6497,7 +6497,7 @@ void SlotPlayer::StartMoveToFirstPathPoint() {
     PlaneVector offsetToPoint;
     Path *path = FindPathById(pathId);
     mUnk_b60 = isReversed == 1 ? (s16) (path->mPointCount - 2) : 1;
-    PathPoint *point = (PathPoint *) gCourseTables[11] + (path->mFirstPointIndex + mUnk_b60);
+    PathPoint *point = gCourseTables[11].mPathPoints + (path->mFirstPointIndex + mUnk_b60);
     offsetToPoint.mX = (point->mX << 12) - mPos.x;
     offsetToPoint.mY = (-point->mY << 12) - mPos.y;
     s32 distance = offsetToPoint.ComputeLength() & -0x1000;
@@ -6512,7 +6512,7 @@ BOOL SlotPlayer::FollowPath(u16 *pointBitsOut) {
     u8 isReversed = gIsSlotPathReversed[mOwnerSlot];
     Path *path = FindPathById(pathId);
     PlaneVector offsetToNext;
-    PathPoint *point = (PathPoint *) gCourseTables[11] + (path->mFirstPointIndex + mUnk_b60);
+    PathPoint *point = gCourseTables[11].mPathPoints + (path->mFirstPointIndex + mUnk_b60);
     *pointBitsOut = point->mBits;
     mUnk_b62 = mUnk_b62 - 1;
     if (mUnk_b62 < 0) {
@@ -6529,7 +6529,7 @@ BOOL SlotPlayer::FollowPath(u16 *pointBitsOut) {
                 return TRUE;
             }
         }
-        PathPoint *nextPoint = (PathPoint *) gCourseTables[11] + (path->mFirstPointIndex + mUnk_b60);
+        PathPoint *nextPoint = gCourseTables[11].mPathPoints + (path->mFirstPointIndex + mUnk_b60);
         *pointBitsOut = nextPoint->mBits;
         offsetToNext.mX = (nextPoint->mX << 12) - mPos.x;
         offsetToNext.mY = (-nextPoint->mY << 12) - mPos.y;
@@ -7597,9 +7597,9 @@ BOOL SlotPlayer::ApproachFacingAngle(s32 useFixedTable) {
 
 void SlotPlayer::SetFacingAngleFromTable() {
     if ((mUnk_b52 ^ 1) == mFacing) {
-        mRotation.mAngleY = ((s16 *) gAngleYByFacing)[mUnk_b52];
+        mRotation.mAngleY = gAngleYByFacing[mUnk_b52];
     } else {
-        mRotation.mAngleY = ((s16 *) gAngleYByFacing)[mFacing];
+        mRotation.mAngleY = gAngleYByFacing[mFacing];
     }
 }
 
@@ -9293,7 +9293,7 @@ static inline BOOL IsProjectileCountAtLeastTwo(SlotPlayer *slotPlayer) {
 }
 
 static inline u8 GetCourseTableBitForProjectile() {
-    return gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP;
+    return gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_WRAP;
 }
 
 BOOL SlotPlayer::TryJumpFromGround() {
@@ -10077,7 +10077,7 @@ BOOL SlotPlayer::IsLeftRightOrUpKeyDownOnGround() {
     return FALSE;
 }
 
-void StartReversalByKeyOrGroundMove(SlotPlayer *slotPlayer, s32 funcArgument, s32 unusedC, s32 unusedD) {
+void StartReversalByKeyOrGroundMove(SlotPlayer *slotPlayer, s32 funcArgument) {
     if (slotPlayer->IsLeftKeyDown() != 0 && slotPlayer->mFacing != FACING_LEFT && slotPlayer->mMoveSpeed > 0) {
         slotPlayer->mFacing = FACING_LEFT;
         slotPlayer->mRotation.mAngleY = slotPlayer->ComputeFacingAngle(0);
@@ -10155,7 +10155,7 @@ BOOL SlotPlayer::AdvanceSlip(s32 funcArgument) {
                 }
                 if (isFacingAtTarget != 0) {
                     if (IsLeftRightOrUpKeyDownOnGround() != 0) {
-                        ((void (*)(SlotPlayer *, s32)) StartReversalByKeyOrGroundMove)(this, 0);
+                        StartReversalByKeyOrGroundMove(this, 0);
                         return TRUE;
                     }
                 }
@@ -10276,7 +10276,7 @@ BOOL SlotPlayer::AdvanceSlip(s32 funcArgument) {
                 }
             } else {
                 if (IsAnimationAtEnd() != 0) {
-                    ((void (*)(SlotPlayer *, s32)) StartReversalByKeyOrGroundMove)(this, 1);
+                    StartReversalByKeyOrGroundMove(this, 1);
                     return TRUE;
                 }
             }
@@ -12609,7 +12609,7 @@ static inline BOOL IsInvincibleForSlotContact(SlotPlayer *slotPlayer) {
     return gInvincibleTimers[slotPlayer->mOwnerSlot] != 0;
 }
 
-void Collider::ResolveSlotObjectContact(Collider *self, Collider *otherCollider) {
+void SlotPlayer::ResolveSlotObjectContact(Collider *self, Collider *otherCollider) {
     SlotPlayer *firstObject = (SlotPlayer *) self->mOwner;
     SlotPlayer *secondObject = (SlotPlayer *) otherCollider->mOwner;
     if (!IsSameValueForSlotContact(secondObject->mGroup, 1)) {
@@ -13086,7 +13086,7 @@ void SlotPlayer::AddPosX(s32 offsetX) {
 
 BOOL SlotPlayer::ClampPosXToBounds() {
     s32 slotIndex = mOwnerSlot;
-    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP) == 0) {
+    if ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_WRAP) == 0) {
         s32 leftBound = gSlotRectLeftRightFixed[slotIndex][0];
         s32 horizontalPosition = mPos.x;
         if (horizontalPosition <= leftBound) {
@@ -15238,7 +15238,7 @@ void SlotPlayer::StartDeathAtFixedDepthBelowView() {
     if (IsSameValueForDamageChecks(mKind, 7) != 0) {
         return;
     }
-    if (IsBelowViewBottom((Vector *) &mViewBounds, mOwnerSlot) == 0) {
+    if (IsBelowViewBottom(&mViewBounds, mOwnerSlot) == 0) {
         return;
     }
     if (IsDeathStarted(mOwnerSlot) != 0) {

@@ -111,7 +111,7 @@ BOOL VerticalQuadMover::AdvanceMovingState(s32 funcArgument) {
     return TRUE;
 }
 
-extern "C" const s16 gVerticalQuadMoverMaxSpeeds[2] = {0x1000, 0x800};
+const s16 gVerticalQuadMoverMaxSpeeds[2] = {0x1000, 0x800};
 
 s32 VerticalQuadMover::TryInitOnCreate() {
     if (ThreePartQuadObject::TryInitOnCreate() == 0) {

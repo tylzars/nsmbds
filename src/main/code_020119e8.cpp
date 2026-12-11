@@ -1,6 +1,7 @@
 #include "main/code_020119e8.h"
 #include "autoload_3/data_02088b4c.h"
 #include "autoload_3/course_tables_rect_entries.h"
+#include "main/smoothed_value.h"
 #include "main/code_02025a44.h"
 #include "ov000/tile_contact_find.h"
 #include "main/frame_counter.h"
@@ -386,7 +387,7 @@ void LoadGroupWhenIdDiffers(void) {
     if (gIsPlayerHeapCreated == 0) {
         LoadSlotSeqIfPending();
     }
-    groupId = gCourseTables[0]->mUnk_1a;
+    groupId = gCourseTables[0].mRecord->mUnk_1a;
     if (groupId == 0) {
         groupId = 7;
     }
@@ -432,7 +433,7 @@ void CreatePlayerHeapOrLoadSequences(void) {
     RestoreSoundHeapBaseState();
     gIsPlayerHeapCreated = 0;
     if (gEntryMenuCycleValue != -2) {
-        if (IsScreenIndexListed(gTileMapView, gCourseTables[2]->mBits) != 0) {
+        if (IsScreenIndexListed(gTileMapView, gCourseTables[2].mBackgroundEntries->mScreenIndex) != 0) {
             if (CreatePlayerHeapAndSaveState() != 0) {
                 gIsPlayerHeapCreated = 1;
             }

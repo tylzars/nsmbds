@@ -20,6 +20,8 @@ struct NinePartQuad {
     void RefreshVertexCoords(s32 centerWidth, s32 centerHeight);
     void RefreshExtents(s32 centerWidth, s32 centerHeight);
     void SetupTextureParams();
+    void SetupSize(s32 centerWidth, s32 centerHeight, s32 marginBits);
+    BOOL TryLocateAllTextures();
     /* 00 */ TextureHolder mTextureParts[5];
     /* 28 */ TextureParams mTextureParams[13];
     /* 90 */ s32 mMarginTopY;
@@ -60,7 +62,7 @@ struct Shake {
 extern const ChainParams gChainParams[4];
 extern const ChainParams gDefaultChainParams[2];
 extern const u32 gNinePartQuadFileIds[5];
-extern const u32 gAngleYByFacing[];
+extern const s16 gAngleYByFacing[2];
 extern u32 gShakePresets[10][6];
 extern Shake gShakes[2];
 

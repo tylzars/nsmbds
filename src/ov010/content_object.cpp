@@ -465,8 +465,8 @@ void ContentObject::EndIfCenterInTile() {
         s32 slotIndex = 0;
         while (slotIndex < GetSlotCount()) {
             SlotPlayer *object = GetObjectBySlot(slotIndex);
-            if (object != NULL && object->mLinkedObject == (ReactiveObject *) this) {
-                TryUnlinkObject(object, (ReactiveObject *) this);
+            if (object != NULL && object->mLinkedObject == this) {
+                TryUnlinkObject(object, this);
             }
             slotIndex++;
         }
@@ -554,7 +554,7 @@ BOOL ContentObject::AdvanceRise() {
     giveHeight = (u32) giveHeight;
     if (mPos.y >= giveHeight) {
         if (mStartKind != 3) {
-            ((Collider *) (&mCollider))->AddToColliderList();
+            mCollider.AddToColliderList();
         }
         TryGiveToPlayer();
     }
@@ -1289,7 +1289,7 @@ BOOL ContentObject::AdvanceRiseIntoPlace() {
         mVelocity.y = 0x2000;
         mStep = 0;
     } else if (mStep == 0) {
-        ChildBlockParentView *parent = (ChildBlockParentView *) FindNextObjectOfKind(0x86, NULL);
+        ChildBlockParent *parent = (ChildBlockParent *) FindNextObjectOfKind(0x86, NULL);
         if (parent != NULL) {
             mParent = parent;
             mStep = 1;
@@ -1406,7 +1406,7 @@ BOOL ContentObject::AdvanceMoveToChildHome() {
         mStep = 0;
         mDrawFlags = 0;
     } else if (mStep == 0) {
-        ChildBlockParentView *parent = (ChildBlockParentView *) FindNextObjectOfKind(0x86, NULL);
+        ChildBlockParent *parent = (ChildBlockParent *) FindNextObjectOfKind(0x86, NULL);
         if (parent != NULL) {
             mParent = parent;
             mStep = 1;
@@ -1470,7 +1470,7 @@ BOOL ContentObject::AdvanceFlyUntilPlayerContact() {
         mVelocity.y = 0x5000;
         mStep = 0;
     } else if (mStep == 0) {
-        ChildBlockParentView *parent = (ChildBlockParentView *) FindNextObjectOfKind(0x86, NULL);
+        ChildBlockParent *parent = (ChildBlockParent *) FindNextObjectOfKind(0x86, NULL);
         if (parent != NULL) {
             mParent = parent;
             mStep = 1;

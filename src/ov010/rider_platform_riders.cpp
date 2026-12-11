@@ -49,7 +49,7 @@ void RiderPlatform::UpdateRiders() {
     LineAttachment *entry = mLine.mFirstRider;
     if (entry != NULL) {
         do {
-            ReactiveObject *carried = ((ReactiveObject **) entry)[1];
+            ReactiveObject *carried = entry->mOwner;
             if (carried->mGroup == 1) {
                 s32 index = carried->mOwnerSlot;
                 if ((u32) index < 2) {

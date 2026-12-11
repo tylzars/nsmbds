@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ov010/unk_types.h"
+#include "ov010/code_020f8464.h"
 #include "ov000/code_020abcfc.h"
 #include "main/file_slot.h"
 #include "main/code_02018b1c.h"
@@ -79,8 +80,7 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     void SetupSizeFromUnits(s32 lengthUnits, s32 heightUnits);
 
-    /* 3f4 */ TextureHolder mNinePartTextureParts[5];
-    /* 41c */ u8 pad_41c[0x4bc - 0x41c];
+    /* 3f4 */ NinePartQuad mNinePartQuad;
 };
 
 class BoundedNinePartQuadObject;

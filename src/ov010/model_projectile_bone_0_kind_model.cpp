@@ -56,8 +56,8 @@ BOOL ModelProjectile::SetupFifthKind() {
     return TRUE;
 }
 
-extern "C" const BoundsRect gFifthKindBoundsRect = {0, 0x8000, 0x10000, 0x10000};
-extern "C" const ColliderParams gFifthKindColliderParams = {0, 0, 0x6000, 0x6000, 4, 0, 1, 0, 0, NULL};
+const BoundsRect gFifthKindBoundsRect = {0, 0x8000, 0x10000, 0x10000};
+const ColliderParams gFifthKindColliderParams = {0, 0, 0x6000, 0x6000, 4, 0, 1, 0, 0, NULL};
 
 BOOL ModelProjectile::DrawFifthKindModelAfterFirstCall() {
     if (mDrawFuncStep == 0) {

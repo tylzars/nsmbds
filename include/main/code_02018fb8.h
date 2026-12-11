@@ -118,8 +118,6 @@ public:
     u32 GetPlttBase(u32 index);
     u32 GetTexImageParam(u32 index);
     BOOL TryLocateIKaitenAmiTexture();
-    void SetupNinePartQuadSize(s32 centerWidth, s32 centerHeight, s32 marginBits);
-    BOOL TryLocateAllNinePartQuadTexture();
 
     /* 04 */ NNSG3dResTex *mTextureResource;
 };

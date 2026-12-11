@@ -75,7 +75,7 @@
 
 const u8 gKnockBackAnimationIds[4] = {0x13, 0x2d, 0x3b, 0x3c};
 const u8 gKnockBackAnimationFrameLimits[4] = {9, 0xa, 0, 0};
-const u32 gAngleYByFacing[1] = {0xb0005000};
+const s16 gAngleYByFacing[2] = {0x5000, -0x5000};
 const u32 gDeathRiseSoundIds[2] = {0x80, 0x81};
 const u32 gSpinJumpSoundIds[2] = {0xc7, 0x180};
 const u32 gJumpHangSoundIds[2] = {0x47, 0x143};
@@ -115,5 +115,5 @@ const BurstCircle gTimerDigitBurstCircles2[2] = {{0x3d000, -163840, 0x1a}, {0xa8
 const u32 gWallJumpSoundIds[2][3] = {{0xc8, 0xc9, 0xca}, {0x181, 0x182, 0x183}};
 const SecondAnimationRow gSecondAnimationTable[2] = {{0x6e2, 0x16, 0x40000000}, {0x6e2, 0x17, 0x40000000}};
 const ColliderParams gSlotPlayerColliderParams = {0, 0x8000, 0x3000, 0x8000, 0,
-                                                  0, 0x3f7,  0xfffe, 0,      Collider::ResolveSlotObjectContact};
+                                                  0, 0x3f7,  0xfffe, 0,      SlotPlayer::ResolveSlotObjectContact};
 const ColliderParams gSlotPlayerSecondColliderParams = {0, 0x8000, 0x6000, 0x6000, 1, 3, 0x131, 0, 0, NULL};

@@ -57,7 +57,7 @@ void BulgeCurveStrip::InitControlPoints(s32 curveLength, s32 endDistance, u16 en
 
 void BulgeCurveStrip::DrawCurveStripAt(Vector *position) {
     PlaneVector *curveEnd =
-        WriteCurveFromControlPoints((PlaneVector *) this, &mControlPoints[3], &mControlPoints[3], 8, 0x200);
+        WriteCurveFromControlPoints(mControlPoints, &mControlPoints[3], &mControlPoints[3], 8, 0x200);
     s32 z = position->z;
     s32 y = position->y;
     s32 x = position->x;

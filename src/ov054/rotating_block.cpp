@@ -17,9 +17,9 @@ BoundsRecord gRotatingBlockBoundsRecord = {-0x8000,
                                            0x8000,
                                            0x8000,
                                            -0x8000,
-                                           RecordContactSlotAndStrikeObject,
-                                           (BoundsContactFn) RecordStrikerSlotAndStartBump,
-                                           (BoundsContactFn) RecordSideContact};
+                                           BumpingBlock::RecordContactSlotAndStrikeObject,
+                                           (BoundsContactFn) BumpingBlock::RecordStrikerSlotAndStartBump,
+                                           (BoundsContactFn) BumpingBlock::RecordSideContact};
 
 const u16 gRotatingBlockBumpBreakVariants[2] = {5, 6};
 const s32 gRotatingBlockContentKinds[4] = {0, 1, 3, 3};

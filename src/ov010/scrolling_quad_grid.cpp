@@ -245,8 +245,8 @@ BOOL ScrollingQuadGrid::TryCreateModelsOrLocateTexture() {
     if (textureBlock == NULL) {
         return FALSE;
     }
-    TryReadTextureImageParam(textureBlock, 0, (u32 *) &mTexImageParam);
-    TryReadTexturePaletteBase(textureBlock, 0, (u32 *) &mTexPlttBase);
+    TryReadTextureImageParam(textureBlock, 0, &mTexImageParam);
+    TryReadTexturePaletteBase(textureBlock, 0, &mTexPlttBase);
     mTexImageParam &= ~0xf0000;
     mTexImageParam |= 0x20000;
     mTexImageParam |= 0x10000;
@@ -266,6 +266,13 @@ void ScrollingQuadGrid::SetTextureOffsetFine(u32 initWord) {
 void ScrollingQuadGrid::SetTextureOffsetCoarse(u32 initWord) {
     mTextureOffset.mY = (initWord & 0x30000) << 2;
     mTextureOffset.mX = initWord & 0xc0000;
+}
+
+static inline void CopyTextureOffsetToDrawOffsetAndClear(ScrollingQuadGrid *grid) {
+    grid->mDrawOffset.mY = grid->mTextureOffset.mY;
+    grid->mDrawOffset.mX = grid->mTextureOffset.mX;
+    grid->mTextureOffset.mY = 0;
+    grid->mTextureOffset.mX = 0;
 }
 
 s32 ScrollingQuadGrid::TryInitOnCreate() {
@@ -342,19 +349,13 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
             mKind = 8;
             SetTextureOffsetCoarse(initWord);
             SetWaveParams(initWord);
-            mDrawOffset.mY = mTextureOffset.mY;
-            mDrawOffset.mX = mTextureOffset.mX;
-            mTextureOffset.mY = 0;
-            mTextureOffset.mX = 0;
+            CopyTextureOffsetToDrawOffsetAndClear(this);
             break;
         case PROCESS_KIND_QUAD_GRID_TREE_B:
             mKind = 9;
             SetTextureOffsetCoarse(initWord);
             SetWaveParams(initWord);
-            mDrawOffset.mY = mTextureOffset.mY;
-            mDrawOffset.mX = mTextureOffset.mX;
-            mTextureOffset.mY = 0;
-            mTextureOffset.mX = 0;
+            CopyTextureOffsetToDrawOffsetAndClear(this);
             break;
         case PROCESS_KIND_QUAD_GRID_TCLOUD_A:
             mKind = 12;
@@ -557,7 +558,7 @@ s32 ScrollingQuadGrid::DrawObject() {
     ComputePosY();
     drawPos.x = mDrawPos.x;
     drawPos.y = mDrawPos.y;
-    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP)) {
+    if ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_WRAP)) {
         if (gWrapMaskAtLevel2 >= 0x100000) {
             CallWrapPositionFunc(&drawPos, NULL, 1);
         }

@@ -17,11 +17,11 @@ static inline BOOL IsPlayerPowerGiant(SlotPlayer *slotPlayer) {
     return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
-extern "C" const ColliderParams gFourthKindColliderParams = {0, 0, 0x6000, 0x6000, 4, 0, 1, 0, 0, NULL};
-extern "C" const BoundsRect gFourthKindBoundsRect = {0, 0x8000, 0x10000, 0x10000};
-extern "C" const TileBoundsRecord gModelProjectileSideBounds = {0, 0x4000, 0};
-extern "C" const TileBoundsRecord gModelProjectileUndersideBounds = {0, 0, 0x4000};
-extern "C" const TileBoundsRecord gModelProjectileTopBounds = {0, 0, -0x4000};
+const ColliderParams gFourthKindColliderParams = {0, 0, 0x6000, 0x6000, 4, 0, 1, 0, 0, NULL};
+const BoundsRect gFourthKindBoundsRect = {0, 0x8000, 0x10000, 0x10000};
+const TileBoundsRecord gModelProjectileSideBounds = {0, 0x4000, 0};
+const TileBoundsRecord gModelProjectileUndersideBounds = {0, 0, 0x4000};
+const TileBoundsRecord gModelProjectileTopBounds = {0, 0, -0x4000};
 
 inline AngleLine::~AngleLine() {}
 

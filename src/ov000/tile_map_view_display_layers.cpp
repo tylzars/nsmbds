@@ -189,7 +189,7 @@ void TileMapView::LoadBgCharFiles() {
         LoadCompressedFileUnlessLoaded(this, fileIndex);
     }
     bgCharBase = BG1_CHAR_U8();
-    fileIndex = gCourseTables[0]->mBg1CharFileIndex;
+    fileIndex = gCourseTables[0].mRecord->mBg1CharFileIndex;
     if (fileIndex != 0xffff) {
         if (gBg1CharFileIds[fileIndex] != FILE_TABLE_ENTRY_END_FILE_ID) {
             LoadCompressedFileInto(gBg1CharFileIds[fileIndex], bgCharBase + 0x9000);
@@ -197,7 +197,7 @@ void TileMapView::LoadBgCharFiles() {
         LoadCompressedFileUnlessLoaded(this, fileIndex);
     }
     bgCharBase = BG3_CHAR_U8();
-    fileIndex = gCourseTables[0]->mBg3CharFileIndex;
+    fileIndex = gCourseTables[0].mRecord->mBg3CharFileIndex;
     if (fileIndex == 0xffff) {
         return;
     }
@@ -272,7 +272,7 @@ void TileMapView::FreeBuffersAndLoadBgPalettes() {
         gSecondPaletteTable = NULL;
     }
     paletteBuffer = BG2_SCR_U8();
-    backgroundEntry = (BackgroundEntry *) gCourseTables[2];
+    backgroundEntry = gCourseTables[2].mBackgroundEntries;
     paletteIndex = backgroundEntry->mPaletteIndex;
     if (paletteIndex != 0xffff && gFirstPaletteFileIds[paletteIndex] != FILE_TABLE_ENTRY_END_FILE_ID) {
         LoadCompressedFileInto(gFirstPaletteFileIds[paletteIndex], paletteBuffer);
@@ -283,7 +283,7 @@ void TileMapView::FreeBuffersAndLoadBgPalettes() {
         GX_EndLoadBGExtPltt();
     }
     gPaletteCycleMode = 0;
-    backgroundEntry = (BackgroundEntry *) gCourseTables[3];
+    backgroundEntry = gCourseTables[3].mBackgroundEntries;
     paletteIndex = backgroundEntry->mPaletteIndex;
     if (paletteIndex != 0xffff && gCyclePaletteFileIds[paletteIndex] != FILE_TABLE_ENTRY_END_FILE_ID) {
         LoadCompressedFileInto(gCyclePaletteFileIds[paletteIndex], paletteBuffer);
@@ -293,7 +293,7 @@ void TileMapView::FreeBuffersAndLoadBgPalettes() {
         GX_LoadBGExtPltt(paletteBuffer, 0x4400, 0x800);
         GX_EndLoadBGExtPltt();
     }
-    backgroundEntry = (BackgroundEntry *) gCourseTables[4];
+    backgroundEntry = gCourseTables[4].mBackgroundEntries;
     paletteIndex = backgroundEntry->mPaletteIndex;
     if (paletteIndex == 0xffff) {
         return;
@@ -326,7 +326,7 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
     currentSlot = gCurrentSlot;
     decompressBuffer = (u8 *) AllocFromHeapEx(gMainHeap, 0x2000, -4);
     bg1ScreenBase = BG1_SCR_U8();
-    bg1Entry = (BackgroundEntry *) gCourseTables[2];
+    bg1Entry = gCourseTables[2].mBackgroundEntries;
     for (i = 0; i < gTableRecordCounts[2]; i++, bg1Entry++) {
         if (bg1Entry->mScreenIndex != BACKGROUND_ENTRY_SCREEN_INDEX_NONE &&
             bg1Entry->mVerticalMode != BACKGROUND_ENTRY_VERTICAL_MODE_NONE) {
@@ -347,7 +347,7 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
     mBg3Layers[(u32) currentSlot].mVerticalMode =
         GetBg3EntryOrFirst(GetRectBg3BackgroundId(gSlotEntries[currentSlot]->mContainingRectId))->mVerticalMode;
     bg3ScreenBase = BG3_SCR_U8();
-    bg3Entry = (BackgroundEntry *) gCourseTables[4];
+    bg3Entry = gCourseTables[4].mBackgroundEntries;
     for (i = 0; i < gTableRecordCounts[4]; bg3Entry++, i++) {
         screenIndex = bg3Entry->mScreenIndex;
         if (screenIndex != BACKGROUND_ENTRY_SCREEN_INDEX_NONE) {
@@ -561,7 +561,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
     if (GetSlotRectRight(slot) != 0xffff) {
         gSlotRectLeftRightFixed[slot][1] = GetSlotRectRight(slot) << 12;
     }
-    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP) == 0) {
+    if ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_WRAP) == 0) {
         mWrapMask = 0xfff0;
     } else {
         mWrapMask = (u16) ((gSlotRectLeftRightFixed[slot][1] - gSlotRectLeftRightFixed[slot][0]) >> 12) - 1;
@@ -755,8 +755,8 @@ s32 TileMapViewProcess::TryInitOnCreate() {
     mRotationAngle = 0;
     mTrackedFlagValue = 0;
     mMirrorWidth = 0;
-    SetFileAndHandlerTableIndex(gCourseTables[0]->mFileAndHandlerTableIndex);
-    mUnk_476 = gCourseTables[0]->mUnk_0e;
+    SetFileAndHandlerTableIndex(gCourseTables[0].mRecord->mFileAndHandlerTableIndex);
+    mUnk_476 = gCourseTables[0].mRecord->mUnk_0e;
     LoadTileMap();
     LoadTileFlagTable();
     if (gFileAndHandlerTableIndex != 0xffff) {
@@ -1106,7 +1106,7 @@ void TileMapView::AdvanceBg2ScreenFillAndLineScroll(s32 slot) {
     if (mBg2Screens[slot].mScreenIndex == BG2_SCREEN_INDEX_MIRRORED) {
         x += mMirrorWidth;
     }
-    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP) != 0) {
+    if ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_WRAP) != 0) {
         AdvanceFilledRightWithWrapMask(slot, x);
         AdvanceFilledLeftWithWrapMask(slot, x);
     } else {

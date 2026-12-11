@@ -9,6 +9,7 @@
 #include "main/code_02018b1c.h"
 #include "main/file_slot.h"
 #include "ov010/unk_types.h"
+#include "ov010/code_020f8464.h"
 #include "ov010/code_020f9900.h"
 #include "ov000/code_020a6c28.h"
 
@@ -72,8 +73,7 @@ public:
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(DamagingEdgeMoverFn newFunc, s32 funcArgument);
 
-    /* 3f4 */ TextureHolder mNinePartTextureParts[5];
-    /* 41c */ u8 pad_41c[0x4bc - 0x41c];
+    /* 3f4 */ NinePartQuad mNinePartQuad;
     /* 4bc */ Bounds mBounds;
     /* 528 */ BoundsRect mViewBounds;
     /* 538 */ Collider mEdgeColliders[3];

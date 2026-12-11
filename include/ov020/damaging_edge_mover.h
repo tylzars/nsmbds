@@ -7,12 +7,12 @@ struct ProcessKindRecord;
 
 struct ColliderParams;
 class Process;
-class TextureHolder;
+struct NinePartQuad;
 class Vector;
 class Collider;
 class DamagingEdgeMover;
 
-void DrawNinePartQuad(TextureHolder *holders, Vector *pos);
+void DrawNinePartQuad(NinePartQuad *ninePartQuad, Vector *pos);
 
 struct TravelSpeedRow {
     /* 00 */ s16 mCruiseSpeed;
