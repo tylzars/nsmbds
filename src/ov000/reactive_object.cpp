@@ -1748,7 +1748,7 @@ ReactiveObject::ReactiveObject() {
     mStompSoundId = 110;
     mContainingRectId = GetContainingRectId(&mPos);
     mUnk_3ed = 0;
-    mUnk_3ef = 0;
+    mIsExecuteHoldLatched = 0;
     mOwnerSlot = -1;
     mUnk_3df = 0;
     mHasFallSlowdownEnded = 0;
@@ -1766,7 +1766,8 @@ BOOL ReactiveObject::TryPassExecuteGate() {
     u32 firstKnockUpBits;
     u32 nudgeKindBits;
 
-    if (!ColliderObject::TryPassExecuteGate() || ((gIsExecuteHoldActive | mUnk_3ef) && mIsExecuteHoldSkipped == 0)) {
+    if (!ColliderObject::TryPassExecuteGate() ||
+        ((gIsExecuteHoldActive | mIsExecuteHoldLatched) && mIsExecuteHoldSkipped == 0)) {
         return FALSE;
     }
     topContact = mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK;
@@ -1804,7 +1805,7 @@ BOOL ReactiveObject::TryPassExecuteGate() {
             if (mSlotContactBlockRemaining[1] != 0) {
                 mSlotContactBlockRemaining[1]--;
             }
-            mUnk_3ef = 1;
+            mIsExecuteHoldLatched = 1;
         }
     } else if (pendingReactions & REACTIVE_OBJECT_REACTION_ENEMY_CONTACT) {
         mPendingReactions &= ~REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;

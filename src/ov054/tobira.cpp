@@ -14,7 +14,7 @@ inline Vector::Vector() {}
 BOOL LoadTobiraFiles(void) {
     u32 modelFileId;
     u32 animationFileId;
-    switch (gCourseTables[0]->mUnk_0c) {
+    switch (gCourseTables[0]->mFileAndHandlerTableIndex) {
         case 0x28:
             modelFileId = 0x607;
             animationFileId = 0x606;
@@ -26,7 +26,7 @@ BOOL LoadTobiraFiles(void) {
     }
     AcquireHeapFileInActiveSlots(modelFileId, 0);
     AcquireHeapFileInActiveSlots(animationFileId, 0);
-    switch (gCourseTables[0]->mUnk_0c) {
+    switch (gCourseTables[0]->mFileAndHandlerTableIndex) {
         case 1:
         case 0x27:
         case 0x3a:
@@ -54,7 +54,7 @@ BOOL Tobira::TryInitModelAndAnimationByKind(s32 kind) {
     mKind = kind;
     switch (mKind) {
         case 1: {
-            u16 courseTableValue = gCourseTables[0]->mUnk_0c;
+            u16 courseTableValue = gCourseTables[0]->mFileAndHandlerTableIndex;
             if (courseTableValue != 1 && courseTableValue == 0x2d) {
                 mStyleIndex = 3;
                 mModelFileId = 0x605;
@@ -70,7 +70,7 @@ BOOL Tobira::TryInitModelAndAnimationByKind(s32 kind) {
         }
         case 0:
         default:
-            if (gCourseTables[0]->mUnk_0c == 0x28) {
+            if (gCourseTables[0]->mFileAndHandlerTableIndex == 0x28) {
                 mStyleIndex = 1;
                 mModelFileId = 0x607;
                 mAnimationFileId = 0x606;

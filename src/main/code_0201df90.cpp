@@ -266,9 +266,9 @@ Vector SetSlotEntryAndComputePosition(s32 slot) {
     s32 isLinkSessionKindSet = gLinkSessionKind != 0;
     if (isLinkSessionKindSet) {
         if (GetSlotCharacter(slot) == 0) {
-            entryId = gCourseTables[0]->mUnk_00;
+            entryId = gCourseTables[0]->mFirstEntryId;
         } else {
-            entryId = gCourseTables[0]->mUnk_01;
+            entryId = gCourseTables[0]->mSecondEntryId;
         }
         SetSlotEntryById(entryId, slot);
         return ComputeEntryPositionAndSetSlotBit(entryId, (s8) slot);

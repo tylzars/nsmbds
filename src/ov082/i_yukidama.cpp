@@ -105,7 +105,7 @@ BOOL IYukidama::AdvanceRollAndGrow(s32 funcArgument) {
                 }
             }
             mVelocity.y = 0;
-            mUnk_4d4 = KeepOrAddEmitterEntry(mUnk_4d4, 0xf2, mPos, NULL, NULL, NULL, NULL);
+            mEmitter242Handle = KeepOrAddEmitterEntry(mEmitter242Handle, 0xf2, mPos, NULL, NULL, NULL, NULL);
             StartSoundIdUnlessRunning(SE_OBJ_YUKIDAMA_ROLL, &mPos);
         }
         if (mMainTileContact.RefreshContactFlags(topContactResult) != 0) {
@@ -181,15 +181,15 @@ s32 IYukidama::TryInitOnCreate() {
     mScale.y = 0x400;
     mScale.z = 0x400;
     mSizeFactor = 0x1000;
-    mUnk_4bc = 0;
-    mUnk_4c0 = 0x8000;
-    mUnk_4c4 = 0x7000;
-    mUnk_4c8 = 0x7000;
+    mColliderOffsetX = 0;
+    mColliderOffsetY = 0x8000;
+    mColliderHalfWidth = 0x7000;
+    mColliderHalfHeight = 0x7000;
     mCollider.SetupCollider(this, &gIYukidamaColliderParams, 0);
-    mCollider.mParams.mOffsetX = mUnk_4bc;
-    mCollider.mParams.mOffsetY = mUnk_4c0;
-    mCollider.mParams.mHalfWidth = mUnk_4c4;
-    mCollider.mParams.mHalfHeight = mUnk_4c8;
+    mCollider.mParams.mOffsetX = mColliderOffsetX;
+    mCollider.mParams.mOffsetY = mColliderOffsetY;
+    mCollider.mParams.mHalfWidth = mColliderHalfWidth;
+    mCollider.mParams.mHalfHeight = mColliderHalfHeight;
     mCollider.mShapeKind = 1;
     mCollider.AddToColliderList();
     mCenterOffset.x = 0;

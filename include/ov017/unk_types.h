@@ -191,7 +191,7 @@ public:
     /* 57e */ u8 mGroundPoundCount;
     /* 57f */ u8 mStompCount;
     /* 580 */ u8 mEdgeZoomActive;
-    /* 581 */ u8 mUnk_581;
+    /* 581 */ u8 mSlotIndex;
     /* 582 */ u8 mStomperSlot;
     /* 583 */ u8 mUnk_583;
     /* 584 */ s8 mCurrentFuncStep;

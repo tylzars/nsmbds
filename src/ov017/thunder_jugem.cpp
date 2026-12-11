@@ -657,9 +657,9 @@ BOOL ThunderJugem::AdvanceUntilFlag() {
     } else if (step != -1) {
         if ((gFlags & ((u64) 1 << (mFirstFlagHandle - 1))) != 0) {
             mCollider.AddToColliderList();
-            mUnk_581 = 0;
+            mSlotIndex = 0;
             mVisible = 1;
-            mPos.x = gViewLeft[mUnk_581] + gViewWidth[mUnk_581] - 0x40000;
+            mPos.x = gViewLeft[mSlotIndex] + gViewWidth[mSlotIndex] - 0x40000;
             SetCurrentFunc(&gIntroGrowFuncEntry);
             mUnk_534 |= 0x80000001;
             gViewScrollMode = 1;
@@ -782,7 +782,7 @@ BOOL ThunderJugem::AdvanceIntroEnd() {
     } else if (step != -1) {
         AdvanceSidewaysFlight(1);
         if (mFirstTimer == 0) {
-            StartDefaultActionWithGroundMove(GetObjectBySlot(mUnk_581));
+            StartDefaultActionWithGroundMove(GetObjectBySlot(mSlotIndex));
             data_ov000_020ca880 &= ~1;
             gTimeRemainingGateFlags &= ~0x10;
             SetCurrentFunc(&gCircleAndSwoopFuncEntry);
@@ -1236,10 +1236,10 @@ BOOL ThunderJugem::AdvanceSquash() {
         CreateSecondEmitterAt(26, emitterPos);
         CreateSecondEmitterAt(27, emitterPos);
     } else if (step == -1) {
-        GetObjectBySlot(mUnk_581)->EnterDefaultAction();
+        GetObjectBySlot(mSlotIndex)->EnterDefaultAction();
     } else {
         AdvancePositionByAngle();
-        SlotPlayer *objectBySlot = GetObjectBySlot(mUnk_581);
+        SlotPlayer *objectBySlot = GetObjectBySlot(mSlotIndex);
         Vector *slotObjectPosPtr = &objectBySlot->mPos;
         Vector carryPos(*slotObjectPosPtr);
         carryPos.y = mCarryNodePos.y;

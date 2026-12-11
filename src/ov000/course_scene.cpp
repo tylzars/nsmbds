@@ -209,7 +209,7 @@ s32 CourseScene::TryInitOnCreate() {
     BOOL hasLinkSessionKind = gLinkSessionKind != 0;
     if (hasLinkSessionKind) {
         ResetCourseFrameCounters();
-        mUnk_60 = 8;
+        mObjPaletteIndex = 8;
     }
     gIsExecuteHoldActive = 0;
     StartSubBgScrollWrites();

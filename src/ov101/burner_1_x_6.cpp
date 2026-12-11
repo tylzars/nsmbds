@@ -107,7 +107,7 @@ s32 Burner1x6::TryInitOnCreate() {
     mBounds.InitFromRecord(this, (BoundsRecord *) &gBurner1x6BoundsRecord, 0, 0, NULL);
     mBounds.AddToList();
     SetCurrentFunc(&Burner1x6::AdvanceBurnerShown, 0);
-    if (gCourseTables[0]->mUnk_0c == 0x2f) {
+    if (gCourseTables[0]->mFileAndHandlerTableIndex == 0x2f) {
         mIsExecuteHoldSkipped = 1;
     }
     return TRUE;

@@ -119,8 +119,8 @@ s32 OpponentSearchScreen::TryInitOnCreate() {
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     reg_G2S_DB_BG3OFS = 0;
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
-    mUnk_5c = 0x9c;
-    mUnk_60 = 0xf;
+    mLinkLevelTileIndex = 0x9c;
+    mObjPaletteIndex = 0xf;
     mNextPage = NULL;
     mSearchKind = OPPONENT_SEARCH_KIND_UNDECIDED;
     mStep = 0;
@@ -478,7 +478,7 @@ void OpponentSearchScreen::AdvanceThirdPage() {
             return;
         }
         if (TryStartSearch() != 0) {
-            UploadObjPltt(mUnk_5c, mUnk_60, 0);
+            UploadObjPltt(mLinkLevelTileIndex, mObjPaletteIndex, 0);
             mStep = 1;
             mTextPanel.StartCycle();
             return;

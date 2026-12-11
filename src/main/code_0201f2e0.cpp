@@ -480,9 +480,9 @@ u32 ComputeFlatItemIndex(u32 group, u32 subgroup, u32 item) {
 
 u8 GetCourseTable0Byte(s32 byteSelector) {
     if (byteSelector == 0) {
-        return gCourseTables[0]->mUnk_00;
+        return gCourseTables[0]->mFirstEntryId;
     }
-    return gCourseTables[0]->mUnk_01;
+    return gCourseTables[0]->mSecondEntryId;
 }
 
 BOOL SplitFlatItemIndex(s32 flatIndex, s32 *group, s32 *subgroup, s32 *item) {

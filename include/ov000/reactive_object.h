@@ -320,7 +320,7 @@ public:
     /* 3ec */ u8 mStompReachIndex;
     /* 3ed */ u8 mUnk_3ed;
     /* 3ee */ u8 mContactSide;
-    /* 3ef */ u8 mUnk_3ef;
+    /* 3ef */ u8 mIsExecuteHoldLatched;
     /* 3f0 */ u8 mDepthIndex;
     /* 3f1 */ u8 mIsLimitedSlide;
     /* 3f2 */ s8 mCurrentFuncStep;

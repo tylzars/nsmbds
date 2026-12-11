@@ -126,7 +126,7 @@ s32 FillSubgroupTableAndFindRemembered(s32 a) {
                 data_0208b0f4[i] = ((u8 *) gCourseTables[7])[10];
                 RefreshPathLengths();
                 if (IsRememberedCourseCurrent()) {
-                    if (gCourseTables[0]->mUnk_01 != 0) {
+                    if (gCourseTables[0]->mSecondEntryId != 0) {
                         resultIndex = a;
                     }
                 }

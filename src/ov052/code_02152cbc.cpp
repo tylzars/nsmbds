@@ -67,11 +67,11 @@ void CourseScene::InitUpperFileIdSetup() {
     s32 currentSlot = gCurrentSlot;
     if (slotEntryIds[0] == 0xff) {
         if (GetSlotCharacter(0) == 0) {
-            slotEntryIds[0] = gCourseTables[0]->mUnk_00;
-            slotEntryIds[1] = gCourseTables[0]->mUnk_01;
+            slotEntryIds[0] = gCourseTables[0]->mFirstEntryId;
+            slotEntryIds[1] = gCourseTables[0]->mSecondEntryId;
         } else {
-            slotEntryIds[0] = gCourseTables[0]->mUnk_01;
-            slotEntryIds[1] = gCourseTables[0]->mUnk_00;
+            slotEntryIds[0] = gCourseTables[0]->mSecondEntryId;
+            slotEntryIds[1] = gCourseTables[0]->mFirstEntryId;
         }
         initialZoom = 0x800;
         targetZoom = ComputeEntryZoom(slotEntryIds[currentSlot]);

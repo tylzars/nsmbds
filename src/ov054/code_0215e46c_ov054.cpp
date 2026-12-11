@@ -59,16 +59,16 @@ void CourseScene::InitCourseSetup() {
         gStartEntrySetup.mEntryIds[0] = gStartEntrySetup.mEntryIds[1];
         if (gStartEntrySetup.mEntryIds[0] == 0xff) {
             if (IsRememberedCourseCurrent() != 0) {
-                gStartEntrySetup.mEntryIds[0] = gCourseTables[0]->mUnk_01;
+                gStartEntrySetup.mEntryIds[0] = gCourseTables[0]->mSecondEntryId;
                 gIsRememberedGameStateSet = 1;
             } else {
-                gStartEntrySetup.mEntryIds[0] = gCourseTables[0]->mUnk_00;
+                gStartEntrySetup.mEntryIds[0] = gCourseTables[0]->mFirstEntryId;
                 if ((data_02085acc & 0x20) == 0) {
                     ResetRememberedGameState();
                     gIsRememberedGameStateSet = 0;
                 }
             }
-            gStartEntrySetup.mEntryIds[1] = gCourseTables[0]->mUnk_01;
+            gStartEntrySetup.mEntryIds[1] = gCourseTables[0]->mSecondEntryId;
             gStartEntrySetup.mStartZoom = 0x800;
             gStartEntrySetup.mTargetZoom = ComputeEntryZoom(gStartEntrySetup.mEntryIds[gCurrentSlot]);
         } else {

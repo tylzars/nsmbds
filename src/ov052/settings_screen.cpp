@@ -391,7 +391,7 @@ s32 SettingsScreen::TryInitOnCreate() {
     }
     StartSubBgScrollWrites();
     StartSeqUnlessCurrent(BGM_VS_SELECT, 0);
-    mUnk_5c = 0x20;
+    mLinkLevelTileIndex = 0x20;
     return 1;
 }
 

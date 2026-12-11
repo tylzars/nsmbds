@@ -81,7 +81,7 @@ void ValueExchangeScreen::SetupMainAndSubScreens() {
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     GX_DispOn();
     reg_GXS_DB_DISPCNT |= 0x10000;
-    mUnk_5c = 0x3de;
+    mLinkLevelTileIndex = 0x3de;
     if (data_0208884c[1] == 1) {
         gParticipantCharacterIndices[0] = 1;
         gParticipantCharacterIndices[1] = 0;

@@ -79,13 +79,13 @@ BOOL ScreenTransitionProcess::TryPassCreateGate() {
     if (mKindNumber != PROCESS_KIND_STARTUP_SCREEN) {
         gScreenTransitionHolder.mScreenTransition.SetupTransition(SCREEN_TRANSITION_MODE_BRIGHTNESS_BLEND, 0, 1);
     }
-    mUnk_5c = 0x1fc;
-    mUnk_60 = 15;
+    mLinkLevelTileIndex = 0x1fc;
+    mObjPaletteIndex = 15;
     return TRUE;
 }
 
 void ScreenTransitionProcess::ProcessCreateResult(s32 createResult) {
-    UploadObjPltt(mUnk_5c, mUnk_60, 1);
+    UploadObjPltt(mLinkLevelTileIndex, mObjPaletteIndex, 1);
     if (createResult == 2) {
         gScreenTransition = &gScreenTransitionHolder.mScreenTransition;
     }
@@ -177,7 +177,7 @@ s32 ScreenTransitionProcess::TryPassDrawGate() {
     if (this->Process::TryPassDrawGate() == 0) {
         return 0;
     }
-    DrawLinkLevelTiles(mUnk_5c, mUnk_60, 1);
+    DrawLinkLevelTiles(mLinkLevelTileIndex, mObjPaletteIndex, 1);
     return 1;
 }
 

@@ -315,8 +315,8 @@ public:
     virtual s32 TryPassDrawGate();
     virtual void ProcessDrawResult(s32 drawResult);
 
-    /* 5c */ u32 mUnk_5c;
-    /* 60 */ u32 mUnk_60;
+    /* 5c */ u32 mLinkLevelTileIndex;
+    /* 60 */ u32 mObjPaletteIndex;
 };
 
 #define VALUE_EXCHANGE_SCREEN_STATE_START_STARTUP_CALLBACK 0

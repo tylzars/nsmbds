@@ -38,13 +38,13 @@ public:
     /* 48c */ FixedTileBoundsRecord mUnk_48c;
     /* 49c */ FixedTileBoundsRecord mUnk_49c;
     /* 4ac */ FixedTileBoundsRecord mUnk_4ac;
-    /* 4bc */ s32 mUnk_4bc;
-    /* 4c0 */ s32 mUnk_4c0;
-    /* 4c4 */ s32 mUnk_4c4;
-    /* 4c8 */ s32 mUnk_4c8;
+    /* 4bc */ s32 mColliderOffsetX;
+    /* 4c0 */ s32 mColliderOffsetY;
+    /* 4c4 */ s32 mColliderHalfWidth;
+    /* 4c8 */ s32 mColliderHalfHeight;
     /* 4cc */ s32 mSizeFactor;
     /* 4d0 */ s32 mRolledDistance;
-    /* 4d4 */ s32 mUnk_4d4;
+    /* 4d4 */ s32 mEmitter242Handle;
     /* 4d8 */ u8 pad_4d8;
     /* 4d9 */ s8 mCurrentFuncStep;
     /* 4da */ u8 pad_4da[2];

@@ -755,7 +755,7 @@ s32 TileMapViewProcess::TryInitOnCreate() {
     mRotationAngle = 0;
     mTrackedFlagValue = 0;
     mMirrorWidth = 0;
-    SetFileAndHandlerTableIndex(gCourseTables[0]->mUnk_0c);
+    SetFileAndHandlerTableIndex(gCourseTables[0]->mFileAndHandlerTableIndex);
     mUnk_476 = gCourseTables[0]->mUnk_0e;
     LoadTileMap();
     LoadTileFlagTable();

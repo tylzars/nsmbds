@@ -16,13 +16,13 @@ struct BoundsRect {
 };
 
 struct CourseTableRecord {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
+    /* 00 */ u8 mFirstEntryId;
+    /* 01 */ u8 mSecondEntryId;
     /* 02 */ u16 mBits;
     /* 04 */ u16 mStartTime;
     /* 06 */ u16 mBg1CharFileIndex;
     /* 08 */ u8 pad_08[0x4];
-    /* 0c */ u16 mUnk_0c;
+    /* 0c */ u16 mFileAndHandlerTableIndex;
     /* 0e */ u16 mUnk_0e;
     /* 10 */ u8 pad_10[0x2];
     /* 12 */ u16 mBg3CharFileIndex;
