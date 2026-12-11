@@ -208,7 +208,7 @@ void CoinIcons::StaggerPulseAngles() {
 
 void CoinIcons::Init(PlayerPanel *panel) {
     const s32 *layoutIndexPtr = gCoinIconsLayoutByCharacter[panel->mCharacter].mIconIndices;
-    UnkStruct_02026014 *positionPtr = &mIconPositions[0][0];
+    S16PointXY *positionPtr = &mIconPositions[0][0];
     s32 i;
     s32 j;
     s32 k;

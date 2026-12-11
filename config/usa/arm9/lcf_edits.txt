@@ -2222,7 +2222,7 @@ alias StaggerPulseAngles _ZN9CoinIcons18StaggerPulseAnglesEv 0
 alias ResetPulse _ZN9CoinIcons10ResetPulseEv 0
 alias func_ov052_0215a960 _ZN9CoinIconsD1Ev 0
 alias func_ov052_0215a9a0 _ZN9CoinIconsC1Ev 0
-alias func_ov052_0215aa00 _ZN18UnkStruct_02026014C1Ev 0
+alias func_ov052_0215aa00 _ZN10S16PointXYC1Ev 0
 alias SaveCoinCount _ZN13PanelSlotInfo13SaveCoinCountEv 0
 alias RefreshCoinCount _ZN13PanelSlotInfo16RefreshCoinCountEv 0
 alias InitForSlot _ZN13PanelSlotInfo11InitForSlotEh 0
@@ -4161,8 +4161,8 @@ alias AdvanceUntilBump _ZN12GrowingBlock16AdvanceUntilBumpEv 0
 alias UpdateBoundsFromHeight _ZN12GrowingBlock22UpdateBoundsFromHeightEv 0
 alias StartBumpUpIfBumped _ZN12GrowingBlock19StartBumpUpIfBumpedEv 0
 alias CreateGrowingBlock _Z18CreateGrowingBlockv 0
-alias func_ov111_0218a3b8 _ZN18UnkStruct_0218a640D1Ev 0
-alias func_ov111_0218a418 _ZN18UnkStruct_0218a640D0Ev 0
+alias func_ov111_0218a3b8 _ZN16GrowingBlockBaseD1Ev 0
+alias func_ov111_0218a418 _ZN16GrowingBlockBaseD0Ev 0
 
 
 alias func_ov099_02185600 _ZN8PuyoLiftD1Ev 0

@@ -23,10 +23,10 @@ typedef struct StartEntrySetup {
 } StartEntrySetup;
 extern StartEntrySetup gStartEntrySetup;
 
-typedef struct Unk020cac04 {
+typedef struct MemberFunctionPointer {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-} Unk020cac04;
+} MemberFunctionPointer;
 class WorldObject;
 
 extern PlaneVector gBoxScaleByState[4];

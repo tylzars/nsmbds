@@ -9,10 +9,10 @@ struct CourseFileTableEntry {
     /* 04 */ u32 mTableSize;
 };
 
-class UnkStruct_0201ff20 : public WorldObject {
+class ExecuteGatedObject : public WorldObject {
 public:
-    UnkStruct_0201ff20();
-    virtual ~UnkStruct_0201ff20() {}
+    ExecuteGatedObject();
+    virtual ~ExecuteGatedObject() {}
     virtual BOOL TryPassExecuteGate();
 
     /* 120 */ u8 mUnk_120;

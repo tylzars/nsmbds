@@ -11,7 +11,7 @@
 #include "code_01ff83fc.h"
 #include "ov000/tile_map_view_ov000.h"
 
-static inline void func_01fff93c_inlineB(u8 *objectBytes, const Unk020cac04 *entry) {
+static inline void func_01fff93c_inlineB(u8 *objectBytes, const MemberFunctionPointer *entry) {
     u8 *adjustedObject;
     void (*handler)(void *);
 
@@ -222,6 +222,6 @@ u32 TileContact::RefreshTopContactFlags(u32 canRetryNeighbors) {
     mSurfaceVelocity.x = 0;
     mSurfaceVelocity.y = 0;
     mSurfaceVelocity.z = 0;
-    func_01fff93c_inlineB((u8 *) this, (const Unk020cac04 *) &gTileRankFunctions[mBestTileRank]);
+    func_01fff93c_inlineB((u8 *) this, (const MemberFunctionPointer *) &gTileRankFunctions[mBestTileRank]);
     return contactFlags;
 }

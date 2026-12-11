@@ -26,8 +26,8 @@ static inline u8 ComputeRankStrength(u8 rankIndex) {
 }
 
 u64 gDeckRefillMask;
-const Unk02115608 gRankTimerTopFlagsInitial = {1, 1, 1, 1};
-const Unk0211554c gOtherStartPosYByPlayerCount = {-0x1000, -0x48000, -0x70000};
+const IsTopByPlayerFlags gRankTimerTopFlagsInitial = {1, 1, 1, 1};
+const YByPlayerCountTable gOtherStartPosYByPlayerCount = {-0x1000, -0x48000, -0x70000};
 
 s32 gCurrentBannerId = 0x2f;
 void **gCardImageEntryListsPointer = gCardImageEntryLists;
@@ -37,10 +37,10 @@ KindTableRecord data_ov129_021199f8 = {
 
 s32 gPlayerOrderOffset;
 u64 gDeckAvailableMask;
-const Unk0211554c gOtherSpacingYByPlayerCount = {0, 0x38000, 0x38000};
+const YByPlayerCountTable gOtherSpacingYByPlayerCount = {0, 0x38000, 0x38000};
 s32 gCounterPosXByPlayer[4] = {0x18000, 0x58000, 0x98000, 0xd8000};
-const Unk02115608 gWinnerFlagsInitial = {1, 1, 1, 1};
-const Unk02115608 gRankMessageTopFlagsInitial = {1, 1, 1, 1};
+const IsTopByPlayerFlags gWinnerFlagsInitial = {1, 1, 1, 1};
+const IsTopByPlayerFlags gRankMessageTopFlagsInitial = {1, 1, 1, 1};
 
 inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetAdvanceArrivalAndStartTokensFromStartArrival() {
     return &MultiPlayerCardScene::AdvanceArrivalAndStartTokens;
@@ -168,8 +168,8 @@ void MultiPlayerCardScene::ResetForStartCode(s32 startCode) {
     gHighestTally = 0;
     gConfirmedCount = 0;
     mTokenPool.ClearSlots();
-    Unk0211554c startPosYByCount = gOtherStartPosYByPlayerCount;
-    Unk0211554c spacingYByCount = gOtherSpacingYByPlayerCount;
+    YByPlayerCountTable startPosYByCount = gOtherStartPosYByPlayerCount;
+    YByPlayerCountTable spacingYByCount = gOtherSpacingYByPlayerCount;
     s32 countIndex = gPresentParticipantCount - 2;
     PlaneVector otherPos = PlaneVector(0, startPosYByCount.mYByPlayerCount[countIndex]);
     s32 playerSpacing = spacingYByCount.mYByPlayerCount[countIndex];
@@ -459,7 +459,7 @@ void MultiPlayerCardScene::AdvanceTimerThenFlagWinners() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
-    Unk02115608 winnerFlags = gWinnerFlagsInitial;
+    IsTopByPlayerFlags winnerFlags = gWinnerFlagsInitial;
     for (s32 i = 0; i < 4; i++) {
         if (mPlayerCounters[i].mHasGivenUp != 0) {
             winnerFlags.mIsTopByPlayer[i] = 0;
@@ -561,7 +561,7 @@ void MultiPlayerCardScene::AdvanceCountersToFinalPositions() {
 
 void MultiPlayerCardScene::FlagTopAmountAndStartRankTimer() {
     RemoveButtonsOfKind(47);
-    Unk02115608 topFlags = gRankTimerTopFlagsInitial;
+    IsTopByPlayerFlags topFlags = gRankTimerTopFlagsInitial;
     if ((gMainDispcntFlags & 8) != 0) {
         gMainDispcntFlags &= ~12;
         gMainDispcntFlags |= 1;
@@ -602,7 +602,7 @@ void MultiPlayerCardScene::AdvanceTimerThenStartRankMessage() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
     }
-    Unk02115608 topFlags = gRankMessageTopFlagsInitial;
+    IsTopByPlayerFlags topFlags = gRankMessageTopFlagsInitial;
     s32 isAllEqual = 1;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {

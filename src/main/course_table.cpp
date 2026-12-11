@@ -252,7 +252,7 @@ void LoadAndSetupCourseTables(s32 flatIndex, s32 doEntryAndPathWork) {
     ObjectEntry *objectCursor;
     u8 *keyCursor;
     s32 storedEntryCount;
-    Unk0201f518 *lookupRecord;
+    CourseByteRequirement *lookupRecord;
     s32 mappedId;
     s32 isKept;
     u8 requireBitSet;
@@ -311,7 +311,7 @@ void LoadAndSetupCourseTables(s32 flatIndex, s32 doEntryAndPathWork) {
         keyCursor = bucketKeys;
         storedEntryCount = 0;
         for (entryIndex = 0; entryIndex < entryCount; objectCursor++, keyCursor++, entryIndex++) {
-            lookupRecord = (Unk0201f518 *) GetObjectKindRecord(objectCursor->mKindIndex);
+            lookupRecord = (CourseByteRequirement *) GetObjectKindRecord(objectCursor->mKindIndex);
             if (lookupRecord->mRequiredCourseByte != 0 &&
                 lookupRecord->mRequiredCourseByte != ((u8 *) gCourseTables[13])[lookupRecord->mCourseByteIndex]) {
                 *keyCursor = 0xff;

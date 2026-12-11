@@ -29,7 +29,7 @@ Camera *gSceneFirstCamera;
 const u8 gSoundSeqOffsetTable[5] = {0, 0x40, 0x80, 0xc0, 0xc0};
 Camera *gSceneSecondCamera;
 void *gSceneObjCharsFile;
-Unk02087fe0 gSceneSubOamCopy[128];
+OamMatrixRecord gSceneSubOamCopy[128];
 Camera *gSceneCurrentCamera;
 void *gSceneObjPlttFile;
 

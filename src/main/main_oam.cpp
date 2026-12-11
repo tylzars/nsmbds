@@ -59,7 +59,7 @@ void RefreshZoomAndFourMatrices(void) {
         if (*flipBitsPtr & 2) {
             boundsRect.mHalfHeight = -boundsRect.mHalfHeight;
         }
-        Unk02087fe0 *matrixRecords = &gMainOamRecords[recordIndex];
+        OamMatrixRecord *matrixRecords = &gMainOamRecords[recordIndex];
         matrixRecords[0].mMatrixValue = boundsRect.mOffsetX >> 4;
         matrixRecords[1].mMatrixValue = boundsRect.mOffsetY >> 4;
         matrixRecords[2].mMatrixValue = boundsRect.mHalfWidth >> 4;
@@ -90,7 +90,7 @@ void BuildAndUploadOam(void) {
     for (listIndex = 0; listIndex < 8; listIndex++) {
         entryCount = gMainEntryLists[listIndex].mUnk_04h;
         destIndex = groupStart + entryCount - 1;
-        sourceIndex = gMainEntryLists[listIndex].mUnk_00h;
+        sourceIndex = gMainEntryLists[listIndex].mFirstListHead;
         for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             gMainOamRecords[destIndex].mUnk_00 = gMainEntryPool[sourceIndex].mUnk_00;
             gMainOamRecords[destIndex].mUnk_04h = gMainEntryPool[sourceIndex].mUnk_04h;
@@ -113,7 +113,7 @@ void BuildAndUploadOam(void) {
     for (listIndex = 0; listIndex < 8; listIndex++) {
         entryCount = gSubEntryLists[listIndex].mUnk_04h;
         destIndex = groupStart + entryCount - 1;
-        sourceIndex = gSubEntryLists[listIndex].mUnk_00h;
+        sourceIndex = gSubEntryLists[listIndex].mFirstListHead;
         for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             gSubOamRecords[destIndex].mUnk_00 = gSubEntryPool[sourceIndex].mUnk_00;
             gSubOamRecords[destIndex].mUnk_04h = gSubEntryPool[sourceIndex].mUnk_04h;
@@ -154,8 +154,8 @@ s32 gMainMatrixRecordCount;
 PlaneVector gMatrixInverseScales[4];
 OamSourceEntry gSubEntryLists[8];
 OamSourceEntry gMainEntryLists[8] __attribute__((aligned(32)));
-Unk02087fe0 gMainOamRecords[128];
-Unk02087fe0 gSubOamRecords[128];
+OamMatrixRecord gMainOamRecords[128];
+OamMatrixRecord gSubOamRecords[128];
 OamSourceEntry gSubEntryPool[128];
 OamSourceEntry gMainEntryPool[128];
 
@@ -307,9 +307,9 @@ BOOL AddMainOamEntriesUnscaled(OamSourceEntry *entries, s32 anchorColumn, s32 an
             }
             if (x >= -gEntrySizes[sizeIndex].mWidth && x < 256) {
                 if (flipY != 0) {
-                    y = anchorRow - entries->mUnk_00s - gEntrySizes[sizeIndex].mHeight;
+                    y = anchorRow - entries->mYSigned - gEntrySizes[sizeIndex].mHeight;
                 } else {
-                    y = anchorRow + entries->mUnk_00s;
+                    y = anchorRow + entries->mYSigned;
                 }
                 if (y >= -gEntrySizes[sizeIndex].mHeight && y < 192) {
                     entry.mUnk_00 = entries->mUnk_00 & 0xc000fc00;
@@ -327,9 +327,9 @@ BOOL AddMainOamEntriesUnscaled(OamSourceEntry *entries, s32 anchorColumn, s32 an
                         gMainEntryLists[listRecordIndex].mUnk_06++;
                         gMainSecondNextIndex--;
                     } else {
-                        entry.mUnk_06 = gMainEntryLists[listRecordIndex].mUnk_00h;
+                        entry.mUnk_06 = gMainEntryLists[listRecordIndex].mFirstListHead;
                         gMainEntryPool[gMainFirstNextIndex] = entry;
-                        gMainEntryLists[listRecordIndex].mUnk_00h = gMainFirstNextIndex;
+                        gMainEntryLists[listRecordIndex].mFirstListHead = gMainFirstNextIndex;
                         gMainEntryLists[listRecordIndex].mUnk_04h++;
                         gMainFirstNextIndex++;
                     }
@@ -356,7 +356,7 @@ BOOL AddMainOamEntriesWithMatrix(OamSourceEntry *entries, s32 anchorColumn, s32 
     s16 entryX;
     OamSourceEntry entry;
     s32 entryHeight;
-    Unk02087fe0 *matrixRecords;
+    OamMatrixRecord *matrixRecords;
     s32 y;
     u8 flagsBits4To5;
     u8 flagsBits6To7;
@@ -408,11 +408,11 @@ BOOL AddMainOamEntriesWithMatrix(OamSourceEntry *entries, s32 anchorColumn, s32 
             if (x >= -entryWidth && x < 256) {
                 if (flags & 2) {
                     s32 halfHeight = entryHeight / 2;
-                    y = anchorRow - (s32) ((((s64) inverseScale.mY * (entries->mUnk_00s + halfHeight)) + 0x800) >> 12) -
+                    y = anchorRow - (s32) ((((s64) inverseScale.mY * (entries->mYSigned + halfHeight)) + 0x800) >> 12) -
                         halfHeight;
                 } else {
                     s32 halfHeight = entryHeight / 2;
-                    y = anchorRow + (s32) ((((s64) inverseScale.mY * (entries->mUnk_00s + halfHeight)) + 0x800) >> 12) -
+                    y = anchorRow + (s32) ((((s64) inverseScale.mY * (entries->mYSigned + halfHeight)) + 0x800) >> 12) -
                         halfHeight;
                 }
                 if (y >= -entryHeight && y < 192) {
@@ -431,9 +431,9 @@ BOOL AddMainOamEntriesWithMatrix(OamSourceEntry *entries, s32 anchorColumn, s32 
                         gMainEntryLists[listRecordIndex].mUnk_06++;
                         gMainSecondNextIndex--;
                     } else {
-                        entry.mUnk_06 = gMainEntryLists[listRecordIndex].mUnk_00h;
+                        entry.mUnk_06 = gMainEntryLists[listRecordIndex].mFirstListHead;
                         gMainEntryPool[gMainFirstNextIndex] = entry;
-                        gMainEntryLists[listRecordIndex].mUnk_00h = gMainFirstNextIndex;
+                        gMainEntryLists[listRecordIndex].mFirstListHead = gMainFirstNextIndex;
                         gMainEntryLists[listRecordIndex].mUnk_04h++;
                         gMainFirstNextIndex++;
                     }

@@ -5,12 +5,12 @@
 
 struct Unk0208c3c0;
 
-typedef struct Unk0208b920 {
+typedef struct ChildRecord {
     u8 mUnk_00[22];
     u8 mUnk_16[6];
     u16 mUnk_1c;
-} Unk0208b920;
-extern Unk0208b920 data_0208b920[3];
+} ChildRecord;
+extern ChildRecord data_0208b920[3];
 extern u8 data_0208b980[];
 extern ParticipantRecord gParticipantRecords[4];
 extern u8 data_0208bb40[];

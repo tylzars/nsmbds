@@ -30,13 +30,13 @@ static inline u8 *func_ov129_020d87a0_inline() {
 }
 
 s32 gMultiValueWeights[6] = {5, 5, 5, 5, 5, 5};
-const Unk0211554c gGroupSpacingYByPlayerCount = {0, 0x40000, 0x40000};
+const YByPlayerCountTable gGroupSpacingYByPlayerCount = {0, 0x40000, 0x40000};
 s32 gPlayerOrderIndex;
 const IsTopByPlayer gInitialTopAmountFlags = {1, 1, 1, 1};
 
 s32 gMultiReplacedValueCounts[6];
 
-const Unk0211554c gGroupStartPosYByPlayerCount = {0, -0x40000, -0x80000};
+const YByPlayerCountTable gGroupStartPosYByPlayerCount = {0, -0x40000, -0x80000};
 void *gMultiDieImages[15] = {gImageEntryLists.mFirstFrameEntries,
                              gImageEntryLists.mSecondFrameEntries,
                              gImageEntryLists.mThirdFrameEntries,
@@ -143,8 +143,8 @@ void MultiDiceScene::ResetForStartCode(s32 startCode) {
     gHighestTally = 0;
     gConfirmedCount = 0;
     mTokenPool.ClearSlots();
-    Unk0211554c startPosYTable = gGroupStartPosYByPlayerCount;
-    Unk0211554c spacingYTable = gGroupSpacingYByPlayerCount;
+    YByPlayerCountTable startPosYTable = gGroupStartPosYByPlayerCount;
+    YByPlayerCountTable spacingYTable = gGroupSpacingYByPlayerCount;
     s32 countIndex = gPresentParticipantCount - 2;
     PlaneVector groupPos = PlaneVector(0, startPosYTable.mYByPlayerCount[countIndex]);
     s32 spacingY = spacingYTable.mYByPlayerCount[countIndex];

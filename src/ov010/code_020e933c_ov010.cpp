@@ -10,5 +10,5 @@ inline AngleLine::~AngleLine() {}
 ProcessKindRecord data_ov010_02126be0 = {{CreateKind22, 0x16, 0x1d}, 0};
 
 Process *CreateKind22(void) {
-    return new UnkStruct_02126bf4();
+    return new BareReactiveObject();
 }

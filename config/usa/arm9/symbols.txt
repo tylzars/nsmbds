@@ -90,7 +90,7 @@ _Z23ReceiveSlotValueWrapperiP19ValueExchangeScreen kind:function(arm,size=0x18) 
 _Z26RunStartupThenLoadOverlaysi kind:function(arm,size=0x30) addr:0x020037b4
 _Z33LoadOverlaysArchivesAndSoundGroupi kind:function(arm,size=0x60) addr:0x020037e4
 _Z25CreateValueExchangeScreenv kind:function(arm,size=0x34) addr:0x02003844
-_ZN18UnkStruct_02026014D1Ev kind:function(arm,size=0x4) addr:0x02003878
+_ZN10S16PointXYD1Ev kind:function(arm,size=0x4) addr:0x02003878
 _ZN18SubScreenAnimation10DrawTargetEv kind:function(arm,size=0x88) addr:0x0200387c
 _ZN18SubScreenAnimation16DrawSecondMarkerEv kind:function(arm,size=0x3c) addr:0x02003904
 _ZN18SubScreenAnimation12AdvanceLeaveEv kind:function(arm,size=0x88) addr:0x02003940
@@ -1085,12 +1085,12 @@ _ZN12FrameCounter16ReplaceClampBitsEj kind:function(arm,size=0x14) addr:0x0201fe
 _ZN12FrameCounter13GetFrameCountEv kind:function(arm,size=0x14) addr:0x0201fe88
 _ZN12FrameCounter17ResetFrameCounterEjjit kind:function(arm,size=0x1c) addr:0x0201fe9c
 _ZN12FrameCounter12AdvanceFrameEv kind:function(arm,size=0x68) addr:0x0201feb8
-_ZN18UnkStruct_0201ff20D1Ev kind:function(arm,size=0x20) addr:0x0201ff20 weak
-_ZN18UnkStruct_0201ff20D0Ev kind:function(arm,size=0x28) addr:0x0201ff40 weak
+_ZN18ExecuteGatedObjectD1Ev kind:function(arm,size=0x20) addr:0x0201ff20 weak
+_ZN18ExecuteGatedObjectD0Ev kind:function(arm,size=0x28) addr:0x0201ff40 weak
 _ZN11WorldObject7SetPosXEi kind:function(arm,size=0x8) addr:0x0201ff68
 _ZN11WorldObject7AddPosXEi kind:function(arm,size=0x10) addr:0x0201ff70
-_ZN18UnkStruct_0201ff2018TryPassExecuteGateEv kind:function(arm,size=0x44) addr:0x0201ff80
-_ZN18UnkStruct_0201ff20C2Ev kind:function(arm,size=0x48) addr:0x0201ffc4
+_ZN18ExecuteGatedObject18TryPassExecuteGateEv kind:function(arm,size=0x44) addr:0x0201ff80
+_ZN18ExecuteGatedObjectC2Ev kind:function(arm,size=0x48) addr:0x0201ffc4
 _Z20SetSurpriseRequestedi kind:function(arm,size=0x10) addr:0x0202000c
 _Z19IsSurpriseRequestedv kind:function(arm,size=0x10) addr:0x0202001c
 _Z15SetAimRequestedi kind:function(arm,size=0x10) addr:0x0202002c
@@ -1784,7 +1784,7 @@ gTableRecordSizes kind:data(any) addr:0x0203c8c8
 gItemCounts kind:data(any) addr:0x0203c900
 gIndexedFileIds kind:data(any) addr:0x0203c960
 gCourseTableFileIds kind:data(word[185]) addr:0x0203cc44
-_ZTV18UnkStruct_0201ff20 kind:data(word[22]) addr:0x0203cf28
+_ZTV18ExecuteGatedObject kind:data(word[22]) addr:0x0203cf28
 gEmitterAdvanceAllowed kind:data(byte) addr:0x0203cf80
 _ZTV20EmitterManagerHolder kind:data(any) addr:0x0203cf84
 _ZTV15ExpireAllKeeper kind:data(any) addr:0x0203cf94

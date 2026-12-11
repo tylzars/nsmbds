@@ -43,7 +43,7 @@ struct LayoutFile {
     /* 8 */ LayoutEntry mEntries[1];
 };
 
-struct Unk02003bf8C {
+struct LayoutOamRecord {
     /* 0 */ u32 mUnk_00;
     /* 4 */ u32 mUnk_04;
     /* 8 */ u16 mUnk_08;

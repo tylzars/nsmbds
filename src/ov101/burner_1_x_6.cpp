@@ -25,7 +25,8 @@ const ColliderParams gBurner1x6ColliderParams[4] = {
     {-0x38000, 0, 0x30000, 0x5000, 4, 0, 1, 0, 0, Burner1x6ContactCallback},
     {0, 0x38000, 0x5000, 0x30000, 4, 0, 1, 0, 0, Burner1x6ContactCallback},
     {0, -0x38000, 0x5000, 0x30000, 4, 0, 1, 0, 0, Burner1x6ContactCallback}};
-const Unk0218738c gBurner1x6OffsetByDirection[4] = {{0x8000, 0, 0}, {-0x8000, 0, 0}, {0, 0x8000, 0}, {0, -0x8000, 0}};
+const Burner1x6Offset gBurner1x6OffsetByDirection[4] = {
+    {0x8000, 0, 0}, {-0x8000, 0, 0}, {0, 0x8000, 0}, {0, -0x8000, 0}};
 const s16 gBurner1x6EmitterDirections[4][3] = {{0x1000, 0, 0}, {-0x1000, 0, 0}, {0, 0x1000, 0}, {0, -0x1000, 0}};
 const BoundsRecord gBurner1x6BoundsRecord = {-0x8000, 0x8000, 0x8000, -0x8000, 0, 0, 0};
 const s16 gFireCannonAngleZByDirection[4] = {0, 0, 0x4000, 0x4000};
@@ -125,7 +126,7 @@ s32 Burner1x6::DrawObject() {
     Burner1x6Fn shownFunc = &Burner1x6::AdvanceBurnerShown;
     BOOL isBurnerShown = mCurrentFunc == shownFunc;
     if (isBurnerShown != 0) {
-        const Unk0218738c *offsetRow = &gBurner1x6OffsetByDirection[mDirection];
+        const Burner1x6Offset *offsetRow = &gBurner1x6OffsetByDirection[mDirection];
         s32 drawX = mPos.x + offsetRow->mOffsetX;
         s32 drawZ = mPos.z + offsetRow->mOffsetZ;
         s32 drawY = mPos.y + offsetRow->mOffsetY;
@@ -181,7 +182,7 @@ BOOL Burner1x6::AdvanceBurnerHidden(s32 funcArgument) {
     } else if (step != -1) {
         if ((gCourseEndFlags & COURSE_END_SLOT_BITS) == 0) {
             if (mTimer < 0x2d) {
-                const Unk0218738c *offsetRow = &gBurner1x6OffsetByDirection[mDirection];
+                const Burner1x6Offset *offsetRow = &gBurner1x6OffsetByDirection[mDirection];
                 Vector emitterPos(mPos.x + offsetRow->mOffsetX, mPos.y + offsetRow->mOffsetY, mPos.z);
                 mEmitterHandle =
                     KeepOrAddEmitterEntry(mEmitterHandle, 0x6a, emitterPos, mEmitterDirection, NULL, NULL, NULL);

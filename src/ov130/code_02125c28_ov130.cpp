@@ -84,7 +84,7 @@ void AddOamEntriesWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColu
         if (entryColumn >= 256) {
             entryColumn -= 512;
         }
-        entryRow = entry->mUnk_00s;
+        entryRow = entry->mYSigned;
         v7 = GetOamWidth((entry->mUnk_00 << 16) >> 30, entry->mUnk_00 >> 30);
         v8 = GetOamHeight((entry->mUnk_00 << 16) >> 30, entry->mUnk_00 >> 30);
         if (horizontalScale != 0x1000 || verticalScale != 0x1000 || angle != 0) {

@@ -6,17 +6,17 @@
 #include "main/code_02018fb8.h"
 #include "ov000/code_020a6c28.h"
 
-typedef struct Unk02151aa4 {
+typedef struct TileBoundsValues {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-} Unk02151aa4;
-extern const Unk02151aa4 gTogezoUndersideBounds;
-extern const Unk02151aa4 gTogezoTopBounds;
-extern const Unk02151aa4 gTogezoSideBounds;
-extern const Unk02151aa4 gPaipoUndersideBounds;
-extern const Unk02151aa4 gPaipoTopBounds;
-extern const Unk02151aa4 gPaipoSideBounds;
+} TileBoundsValues;
+extern const TileBoundsValues gTogezoUndersideBounds;
+extern const TileBoundsValues gTogezoTopBounds;
+extern const TileBoundsValues gTogezoSideBounds;
+extern const TileBoundsValues gPaipoUndersideBounds;
+extern const TileBoundsValues gPaipoTopBounds;
+extern const TileBoundsValues gPaipoSideBounds;
 
 extern const ColliderParams gColliderParams;
 extern const s16 gSlideVelocityXByFacing[2];

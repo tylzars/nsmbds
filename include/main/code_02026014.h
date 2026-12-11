@@ -3,11 +3,11 @@
 #include "types.h"
 #include "main/code_02003bf8.h"
 
-class UnkStruct_02026014 : public CopyableS16Point {
+class S16PointXY : public CopyableS16Point {
 public:
-    UnkStruct_02026014() {}
-    UnkStruct_02026014(s16 initialX, s16 initialY);
-    ~UnkStruct_02026014();
+    S16PointXY() {}
+    S16PointXY(s16 initialX, s16 initialY);
+    ~S16PointXY();
 };
 
-extern UnkStruct_02026014 gZeroPoint;
+extern S16PointXY gZeroPoint;

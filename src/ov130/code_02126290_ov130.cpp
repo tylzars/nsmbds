@@ -83,7 +83,7 @@ void AddOamEntryWithMatrix(s32 listIndex, void *entries, s32 anchorColumn, s32 a
     if (column >= 256) {
         column -= 512;
     }
-    row = v1->mUnk_00s;
+    row = v1->mYSigned;
     column += anchorColumn;
     row += anchorRow;
     oamWidth = GetOamWidth((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
@@ -169,7 +169,7 @@ OamRecord *AddOamEntryWithScaleAndAngle(s32 listIndex, void *entries, s32 anchor
     if (column >= 256) {
         column -= 512;
     }
-    row = v1->mUnk_00s;
+    row = v1->mYSigned;
     v7 = GetOamWidth((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
     oamHeight = GetOamHeight((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
     if (angle != 0) {

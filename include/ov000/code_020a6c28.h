@@ -10,7 +10,7 @@
 
 struct Bounds;
 class ReactiveObject;
-struct Unk020abcfcF;
+struct UndersideStrikeRecord;
 class SlotPlayer;
 
 struct TileStrikeRecord;
@@ -105,7 +105,7 @@ public:
     BOOL TrySetTileBlock(s32 tileColumn, s32 tileRow);
     void KeepBestUndersideTile(u32 tileValue);
     u32 SnapToUndersideSlope(u32 flags);
-    u32 ProbeUndersideBumpTile(s32 offsetX, s32 offsetY, u32 flags, Unk020abcfcF *strikeRecord);
+    u32 ProbeUndersideBumpTile(s32 offsetX, s32 offsetY, u32 flags, UndersideStrikeRecord *strikeRecord);
     u32 ProbeTileSpan(const TileBoundsRecord *bounds, u32 flags);
     u32 ProbeTilePoint(const TileBoundsRecord *bounds, u32 flags);
     void ApplyLeftDrift();

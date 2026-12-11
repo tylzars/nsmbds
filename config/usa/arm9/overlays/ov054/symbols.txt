@@ -143,8 +143,8 @@ _ZN13RouletteBlock18TryResolveContactsEv kind:function(arm,size=0x1f0) addr:0x02
 _ZN13RouletteBlock27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x021584a0
 _ZN13RouletteBlock14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x021584e8
 _Z19CreateRouletteBlockv kind:function(arm,size=0x70) addr:0x02158574
-_ZN18UnkStruct_0216d888D1Ev kind:function(arm,size=0x60) addr:0x021585e4 weak
-_ZN18UnkStruct_0216d888D0Ev kind:function(arm,size=0x68) addr:0x02158644 weak
+_ZN13BumpableBlockD1Ev kind:function(arm,size=0x60) addr:0x021585e4 weak
+_ZN13BumpableBlockD0Ev kind:function(arm,size=0x68) addr:0x02158644 weak
 _ZN13RotatingBlockD1Ev kind:function(arm,size=0x88) addr:0x021586ac weak
 _ZN13RotatingBlockD0Ev kind:function(arm,size=0x90) addr:0x02158734 weak
 _ZN13RotatingBlock7ReleaseEv kind:function(arm,size=0x1c) addr:0x021587c4
@@ -301,7 +301,7 @@ _ZN10ValueGauge15TryInitOnCreateEv kind:function(arm,size=0xc0) addr:0x0215fcf4
 _ZN10ValueGaugeD0Ev kind:function(arm,size=0x50) addr:0x0215fdb4
 _ZN10ValueGaugeD1Ev kind:function(arm,size=0x48) addr:0x0215fe04
 _ZN10ValueGaugeC1Ev kind:function(arm,size=0x58) addr:0x0215fe4c
-_ZN18UnkStruct_02026014C1Ev kind:function(arm,size=0x4) addr:0x0215fea4 local
+_ZN10S16PointXYC1Ev kind:function(arm,size=0x4) addr:0x0215fea4 local
 _Z16CreateValueGaugev kind:function(arm,size=0x28) addr:0x0215fea8
 _ZN4Rope4DrawEP6Vector kind:function(arm,size=0x248) addr:0x0215fed0
 _ZN4Rope17InitTextureParamsEv kind:function(arm,size=0x54) addr:0x02160118
@@ -711,7 +711,7 @@ _ZTV20ViewTopObjectCreator kind:data(word[69]) addr:0x0216d618
 gRouletteBlockRecord kind:data(any) addr:0x0216d744 ambiguous
 gRouletteBlockBoundsRecord kind:data(any) addr:0x0216d750
 _ZTV13RouletteBlock kind:data(any) addr:0x0216d76c
-_ZTV18UnkStruct_0216d888 kind:data(word[69]) addr:0x0216d880 weak
+_ZTV13BumpableBlock kind:data(word[69]) addr:0x0216d880 weak
 @3859 kind:data(any) addr:0x0216d994 local
 @3863 kind:data(any) addr:0x0216d99c local
 @3861 kind:data(any) addr:0x0216d9a4 local

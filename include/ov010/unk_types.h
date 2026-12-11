@@ -850,7 +850,7 @@ public:
     /* 42f */ u8 pad_42f;
 };
 
-class CountdownTimer : public UnkStruct_0201ff20 {
+class CountdownTimer : public ExecuteGatedObject {
 public:
     virtual ~CountdownTimer() {}
     virtual s32 TryInitOnCreate();
@@ -907,7 +907,7 @@ public:
     /* 4d5 */ u8 pad_4d5[3];
 };
 
-class RoundBanner : public UnkStruct_0201ff20 {
+class RoundBanner : public ExecuteGatedObject {
 public:
     virtual ~RoundBanner() {}
     virtual s32 TryInitOnCreate();

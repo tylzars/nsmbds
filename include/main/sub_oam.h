@@ -6,9 +6,9 @@ struct OamSourceEntry {
     void DrawOnLowerWithMatrix(s32 column, s32 row, void *matrix);
     union {
         u32 mUnk_00;
-        s8 mUnk_00s;
+        s8 mYSigned;
         struct {
-            u16 mUnk_00h;
+            u16 mFirstListHead;
             u16 mUnk_02;
         };
         struct {
@@ -71,7 +71,7 @@ struct Unk020883e0 {
     };
 };
 
-struct Unk02087fe0 {
+struct OamMatrixRecord {
     /* 00 */ u32 mUnk_00;
     union {
         /* 04 */ u32 mUnk_04;

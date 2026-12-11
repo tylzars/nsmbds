@@ -3,13 +3,13 @@
 #include "types.h"
 #include "ov129/code_020d8980_ov129.h"
 
-typedef struct Unk02115608 {
+typedef struct IsTopByPlayerFlags {
     /* 00 */ s32 mIsTopByPlayer[4];
-} Unk02115608;
+} IsTopByPlayerFlags;
 
-extern const Unk02115608 gWinnerFlagsInitial;
-extern const Unk02115608 gRankTimerTopFlagsInitial;
-extern const Unk02115608 gRankMessageTopFlagsInitial;
+extern const IsTopByPlayerFlags gWinnerFlagsInitial;
+extern const IsTopByPlayerFlags gRankTimerTopFlagsInitial;
+extern const IsTopByPlayerFlags gRankMessageTopFlagsInitial;
 extern s32 gCounterPosXByPlayer[];
 
 void ResetDeckMasks(s32 a);

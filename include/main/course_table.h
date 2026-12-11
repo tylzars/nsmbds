@@ -14,7 +14,7 @@ struct FollowRecord {
     /* 14 */ u8 pad_14[4];
 };
 
-struct Unk0201f518 {
+struct CourseByteRequirement {
     /* 00 */ u8 mCourseByteIndex;
     /* 01 */ u8 mRequiredCourseByte;
 };

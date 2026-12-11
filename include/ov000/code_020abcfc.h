@@ -68,7 +68,7 @@ struct Bounds {
     /* 6b */ u8 mOptionFlags;
 };
 
-struct Unk020abcfcF {
+struct UndersideStrikeRecord {
     /* 00 */ s32 mStrikePosX;
     /* 04 */ s32 mStrikePosY;
     /* 08 */ u32 mStrikeTileBits;

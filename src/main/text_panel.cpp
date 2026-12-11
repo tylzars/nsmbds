@@ -97,8 +97,8 @@ void TextPanel::SetupTwoSubCanvases(u32 isSelectedOpponentKindZero, u32 c) {
     mDrawFunc = &TextPanel::AddTwoCanvasSubOamEntrySets;
     ResetOamEntries();
     firstEntryIndex = 0;
-    canvas = CreateCanvasFromEntry(GetTextRenderer(), func_02017a90_inline4(0x2000), 0x1c, 4, mMessages,
-                                   &firstEntryIndex);
+    canvas =
+        CreateCanvasFromEntry(GetTextRenderer(), func_02017a90_inline4(0x2000), 0x1c, 4, mMessages, &firstEntryIndex);
     if (canvas != NULL) {
         SetCanvasTileRecords(canvas, gTwoSubCanvasTileRecords, 4);
         canvas->mFirstLineRow = ComputeFirstLineRow(0x20, CountCanvasLines(canvas), 0);
@@ -111,8 +111,8 @@ void TextPanel::SetupTwoSubCanvases(u32 isSelectedOpponentKindZero, u32 c) {
         WriteSubOamSourceEntries(gTwoSubCanvasTileRecords, 4, mOamEntries, 0x100, isSelectedOpponentKindZero, 0);
     }
     secondEntryIndex = 1;
-    canvas = CreateCanvasFromEntry(GetTextRenderer(), func_02017a90_inline4(0x2e00), 0x1c, 4, mMessages,
-                                   &secondEntryIndex);
+    canvas =
+        CreateCanvasFromEntry(GetTextRenderer(), func_02017a90_inline4(0x2e00), 0x1c, 4, mMessages, &secondEntryIndex);
     if (canvas != NULL) {
         SetCanvasTileRecords(canvas, gTwoSubCanvasTileRecords, 4);
         canvas->mFirstLineRow = ComputeFirstLineRow(0x20, CountCanvasLines(canvas), 0);
@@ -157,8 +157,7 @@ void TextPanel::SetupTwoMainCanvases(s32 firstPositionX, s32 firstPositionY, s32
     ResetOamEntries();
     renderer = GetTextRenderer();
     firstEntryIndex = 0x13;
-    canvas =
-        CreateCanvasFromEntry(renderer, func_02017a90_inline3(0x1d700), 0x12, 2, mMessages, &firstEntryIndex);
+    canvas = CreateCanvasFromEntry(renderer, func_02017a90_inline3(0x1d700), 0x12, 2, mMessages, &firstEntryIndex);
     if (canvas != NULL) {
         SetCanvasTileRecords(canvas, gTwoMainCanvasTileRecords, 5);
         canvas->mFirstLineRow = ComputeFirstLineRow(0x10, CountCanvasLines(canvas), 0);
@@ -167,8 +166,7 @@ void TextPanel::SetupTwoMainCanvases(s32 firstPositionX, s32 firstPositionY, s32
     }
     secondEntryIndex = 0x14;
     CopyToArgumentText(renderer, 0, &gArgumentSourceText);
-    canvas =
-        CreateCanvasFromEntry(renderer, func_02017a90_inline3(0x1db80), 0x12, 2, mMessages, &secondEntryIndex);
+    canvas = CreateCanvasFromEntry(renderer, func_02017a90_inline3(0x1db80), 0x12, 2, mMessages, &secondEntryIndex);
     if (canvas != NULL) {
         SetCanvasTileRecords(canvas, gTwoMainCanvasTileRecords, 5);
         canvas->mFirstLineRow = ComputeFirstLineRow(0x10, CountCanvasLines(canvas), 0);
@@ -192,8 +190,7 @@ void TextPanel::SetupSubCanvas(s32 *entryIndexPtr, s32 firstPositionX, s32 first
 
     mDrawFunc = &TextPanel::AddCanvasSubOamEntrySet;
     ResetOamEntries();
-    canvas = CreateCanvasFromEntry(GetTextRenderer(), func_02017a90_inline4(0x3000), 0x20, 4, mMessages,
-                                   entryIndexPtr);
+    canvas = CreateCanvasFromEntry(GetTextRenderer(), func_02017a90_inline4(0x3000), 0x20, 4, mMessages, entryIndexPtr);
     if (canvas != NULL) {
         SetCanvasTileRecords(canvas, gSubCanvasTileRecords, 4);
         canvas->mFirstLineRow = ComputeFirstLineRow(0x20, CountCanvasLines(canvas), 0);
@@ -254,7 +251,8 @@ void TextPanel::SetupMainCanvas(s32 *entryIndexPtr, u32 baseTile, u32 lhValue) {
 
     mDrawFunc = &TextPanel::AddCycleAndCanvasMainOamEntries;
     ResetOamEntries();
-    canvas = CreateCanvasFromEntry(GetTextRenderer(), OBJ_VRAM_U8 + (baseTile << 5), 0x1b, 0xc, mMessages, entryIndexPtr);
+    canvas =
+        CreateCanvasFromEntry(GetTextRenderer(), OBJ_VRAM_U8 + (baseTile << 5), 0x1b, 0xc, mMessages, entryIndexPtr);
     if (canvas == NULL) {
         return;
     }
@@ -311,12 +309,12 @@ void TextPanel::ResetOamEntries() {
     if (entry >= endEntry) {
         return;
     }
-    u16 first = gEmptyOamSourceEntry.mUnk_00h;
+    u16 first = gEmptyOamSourceEntry.mFirstListHead;
     u16 second = gEmptyOamSourceEntry.mUnk_02;
     u16 third = gEmptyOamSourceEntry.mUnk_04h;
     u16 fourth = gEmptyOamSourceEntry.mUnk_06;
     do {
-        entry->mUnk_00h = first;
+        entry->mFirstListHead = first;
         entry->mUnk_02 = second;
         entry->mUnk_04h = third;
         entry->mUnk_06 = fourth;

@@ -43,7 +43,7 @@ LiveScene *gLiveScene;
 Camera *gSecondCamera;
 void *gObjCharsFile;
 void *gObjPlttFile;
-Unk02087fe0 gSubOamCopy[128];
+OamMatrixRecord gSubOamCopy[128];
 Camera *gFirstCamera;
 
 s32 gPlayerOrder[4] = {0, 1, 2, 3};

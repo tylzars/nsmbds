@@ -523,13 +523,13 @@ u32 DecrementWordUnlessZero(u32 *counter) {
     return *counter;
 }
 
-inline UnkStruct_02026014::UnkStruct_02026014(s16 initialX, s16 initialY) {
+inline S16PointXY::S16PointXY(s16 initialX, s16 initialY) {
     x = initialX;
     y = initialY;
 }
 
 s32 gElapsedFrames;
-UnkStruct_02026014 gZeroPoint(0, 0);
+S16PointXY gZeroPoint(0, 0);
 u16 gAngleByRatioTable[1026] = {
     0x0,    0xa,    0x14,   0x1f,   0x29,   0x33,   0x3d,   0x47,   0x51,   0x5c,   0x66,   0x70,   0x7a,   0x84,
     0x8f,   0x99,   0xa3,   0xad,   0xb7,   0xc2,   0xcc,   0xd6,   0xe0,   0xea,   0xf4,   0xff,   0x109,  0x113,
@@ -606,4 +606,4 @@ u16 gAngleByRatioTable[1026] = {
     0x1fae, 0x1fb3, 0x1fb8, 0x1fbd, 0x1fc3, 0x1fc8, 0x1fcd, 0x1fd2, 0x1fd7, 0x1fdc, 0x1fe1, 0x1fe6, 0x1fec, 0x1ff1,
     0x1ff6, 0x1ffb, 0x2000, 0x0};
 s32 data_0208b66c;
-UnkStruct_02026014 data_0208b670(1, 1);
+S16PointXY data_0208b670(1, 1);

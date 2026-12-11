@@ -24,7 +24,7 @@ struct BurnerOffset {
     /* 08 */ s32 mOffsetZ;
 };
 
-struct Unk0218738c {
+struct Burner1x6Offset {
     /* 00 */ s32 mOffsetX;
     /* 04 */ s32 mOffsetY;
     /* 08 */ s32 mOffsetZ;
@@ -39,7 +39,7 @@ extern const s16 gBurner1x6AngleZByDirection[];
 extern const s16 gFireCannonAngleZByDirection[];
 extern const s16 gBurner1x6EmitterDirections[][3];
 extern const BoundsRecord gBurner1x6BoundsRecord;
-extern const Unk0218738c gBurner1x6OffsetByDirection[];
+extern const Burner1x6Offset gBurner1x6OffsetByDirection[];
 extern const ColliderParams gBurner1x6ColliderParams[];
 extern const s16 data_ov101_0218742c[];
 extern const s32 gITekkyuPointDistances[];

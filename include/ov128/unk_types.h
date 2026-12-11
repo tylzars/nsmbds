@@ -366,7 +366,7 @@ public:
     /* 2ea8 */ s32 mUnk_2ea8;
 };
 
-extern Unk02087fe0 gSceneSubOamCopy[128];
+extern OamMatrixRecord gSceneSubOamCopy[128];
 
 #include "ov130/code_02123944_ov130.h"
 

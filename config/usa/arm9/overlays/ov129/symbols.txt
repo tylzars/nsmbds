@@ -1888,7 +1888,7 @@ _ZN17MultiFallOutScene17ResetForStartCodeEi kind:function(arm,size=0xe4) addr:0x
 _ZN17MultiFallOutScene15TryInitOnCreateEv kind:function(arm,size=0x290) addr:0x0211498c
 _ZN17MultiFallOutScene20LoadBgAndObjGraphicsEv kind:function(arm,size=0x194) addr:0x02114c1c
 _Z23CreateMultiFallOutScenev kind:function(arm,size=0x10c) addr:0x02114db0
-_ZN18UnkStruct_02026014C1Ev kind:function(arm,size=0x4) addr:0x02114ebc local
+_ZN10S16PointXYC1Ev kind:function(arm,size=0x4) addr:0x02114ebc local
 _ZN13FallOutMarkerC1Ev kind:function(arm,size=0x3c) addr:0x02114ec0
 _ZN11MultiRibbonC1Ev kind:function(arm,size=0x2c) addr:0x02114efc
 gEightSoundIdOffsets kind:data(word[2]) addr:0x02114f28

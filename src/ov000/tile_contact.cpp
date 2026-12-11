@@ -571,7 +571,7 @@ u32 TileContact::RefreshContactFlags(u32 a) {
 
 u32 TileContact::ProbeTilePoint(const TileBoundsRecord *bounds, u32 flags) {
     u32 contactBits = ProbeUndersideTile(bounds->mFirst, bounds->mSecond, flags) & 0x7fffffff;
-    Unk020abcfcF strikeRecord;
+    UndersideStrikeRecord strikeRecord;
     gLastTileBlockRow = 0xffff;
     gLastTileBlockColumn = 0xffff;
     strikeRecord.mStrikeTileBits = 0;
@@ -594,7 +594,7 @@ u32 TileContact::ProbeTileSpan(const TileBoundsRecord *bounds, u32 flags) {
     s32 first;
     s32 offsetY;
     s32 i;
-    Unk020abcfcF strikeRecord;
+    UndersideStrikeRecord strikeRecord;
     contactBits = 0;
     spanEndX = bounds->mSecond;
     first = bounds->mFirst;
@@ -745,7 +745,7 @@ u32 TileContact::ProbeUndersideTile(s32 offsetX, s32 offsetY, u32 flags) {
     return contactBits;
 }
 
-u32 TileContact::ProbeUndersideBumpTile(s32 offsetX, s32 offsetY, u32 flags, Unk020abcfcF *strikeRecord) {
+u32 TileContact::ProbeUndersideBumpTile(s32 offsetX, s32 offsetY, u32 flags, UndersideStrikeRecord *strikeRecord) {
     u32 contactBits;
     u16 tileColumn;
     u16 tileRow;

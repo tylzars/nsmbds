@@ -12,7 +12,7 @@ struct PendingScreenWrite {
     /* 0a */ u8 pad_0a[2];
 };
 
-struct Unk020af0ccB {
+struct Bg2Screen {
     /* 00 */ u16 mScreenIndex;
     /* 02 */ u16 mUnk_02;
     /* 04 */ u8 pad_04[8];

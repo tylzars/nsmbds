@@ -57,6 +57,6 @@ extern u8 gEndFadeRequestBlocked;
 extern OamSourceEntry gMainEntryLists[8];
 extern OamSourceEntry gMainEntryPool[128];
 extern OamSourceEntry gSubEntryLists[8];
-extern Unk02087fe0 gMainOamRecords[128];
-extern Unk02087fe0 gSubOamRecords[128];
+extern OamMatrixRecord gMainOamRecords[128];
+extern OamMatrixRecord gSubOamRecords[128];
 extern OamSourceEntry gSubEntryPool[128];

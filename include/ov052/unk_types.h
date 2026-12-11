@@ -537,7 +537,7 @@ public:
 
     /* 00 */ CoinIconsVoidPlayerPanelS32ArgFn mStateFunc;
     /* 08 */ s32 mRowIndex;
-    /* 0c */ UnkStruct_02026014 mIconPositions[2][5];
+    /* 0c */ S16PointXY mIconPositions[2][5];
     /* 34 */ PlaneVector mIconScales[6];
     /* 7c */ s16 mIconOffsetX[5];
     /* 86 */ s16 mIconOffsetPerCallX[5];

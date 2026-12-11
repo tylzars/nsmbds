@@ -15,13 +15,13 @@ struct Unk020f73d8B {
     s32 mY;
 };
 
-struct Unk020f73d8C : public Unk020f73d8B {
-    Unk020f73d8C() {}
-    Unk020f73d8C(s32 a, s32 b) {
+struct S32PointXY : public Unk020f73d8B {
+    S32PointXY() {}
+    S32PointXY(s32 a, s32 b) {
         mX = a;
         mY = b;
     }
-    ~Unk020f73d8C() {}
+    ~S32PointXY() {}
 };
 
 void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, ChainSegment *segmentsEnd, s32 squashAmount);

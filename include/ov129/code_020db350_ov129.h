@@ -4,10 +4,10 @@
 
 class Process;
 
-struct Unk0211554c;
+struct YByPlayerCountTable;
 class MultiPlayerCardScene;
 
-extern const Unk0211554c gOtherStartPosYByPlayerCount;
-extern const Unk0211554c gOtherSpacingYByPlayerCount;
+extern const YByPlayerCountTable gOtherStartPosYByPlayerCount;
+extern const YByPlayerCountTable gOtherSpacingYByPlayerCount;
 
 Process *CreateMultiPlayerCardScene(void);

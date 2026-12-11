@@ -17,7 +17,7 @@ BOOL AddSubOamEntriesWithScaleAndAngle(OamSourceEntry *entries, s32 anchorColumn
     s32 height;
     s32 cosTimesScaleColumn;
     s32 y;
-    Unk02087fe0 *matrixRecords;
+    OamMatrixRecord *matrixRecords;
     s32 sine;
     s32 inverseScaleColumn;
     s32 sinTimesScaleColumn;
@@ -73,10 +73,10 @@ BOOL AddSubOamEntriesWithScaleAndAngle(OamSourceEntry *entries, s32 anchorColumn
             }
             if (flags & 2) {
                 s32 halfV4 = height / 2;
-                y = -MUL_FIXED12_ROUNDED(inverseScaleRow, entries->mUnk_00s + halfV4);
+                y = -MUL_FIXED12_ROUNDED(inverseScaleRow, entries->mYSigned + halfV4);
             } else {
                 s32 halfV4 = height / 2;
-                y = (((s64) inverseScaleRow * (entries->mUnk_00s + halfV4)) + 0x800) >> 12;
+                y = (((s64) inverseScaleRow * (entries->mYSigned + halfV4)) + 0x800) >> 12;
             }
             if (angle != 0) {
                 s32 centerColumn = center->mCenterX;
@@ -111,9 +111,9 @@ BOOL AddSubOamEntriesWithScaleAndAngle(OamSourceEntry *entries, s32 anchorColumn
                     gSubEntryLists[listRecordIndex].mUnk_06++;
                     gSubSecondNextIndex--;
                 } else {
-                    newEntry.mUnk_06 = gSubEntryLists[listRecordIndex].mUnk_00h;
+                    newEntry.mUnk_06 = gSubEntryLists[listRecordIndex].mFirstListHead;
                     gSubEntryPool[gSubFirstNextIndex] = newEntry;
-                    gSubEntryLists[listRecordIndex].mUnk_00h = gSubFirstNextIndex;
+                    gSubEntryLists[listRecordIndex].mFirstListHead = gSubFirstNextIndex;
                     gSubEntryLists[listRecordIndex].mUnk_04h++;
                     gSubFirstNextIndex++;
                 }

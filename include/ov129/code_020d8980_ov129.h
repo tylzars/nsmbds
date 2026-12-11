@@ -10,12 +10,12 @@
 
 class Process;
 
-typedef struct Unk0211554c {
+typedef struct YByPlayerCountTable {
     /* 00 */ s32 mYByPlayerCount[3];
-} Unk0211554c;
+} YByPlayerCountTable;
 
-extern const Unk0211554c gGroupStartPosYByPlayerCount;
-extern const Unk0211554c gGroupSpacingYByPlayerCount;
+extern const YByPlayerCountTable gGroupStartPosYByPlayerCount;
+extern const YByPlayerCountTable gGroupSpacingYByPlayerCount;
 extern const u8 gSuitOrderBySuit[];
 extern void **gCardImageEntryListsPointer;
 extern s32 data_ov129_02121d98;

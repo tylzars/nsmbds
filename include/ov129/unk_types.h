@@ -1492,7 +1492,7 @@ void StartAllFloatersFlyAway(void);
 void StartParkedFloaterFromLateRecords(void);
 void ClearScoreAndStartFloaters(void *a, s32 layoutIndex);
 
-extern Unk02087fe0 gSubOamCopy[128];
+extern OamMatrixRecord gSubOamCopy[128];
 
 extern s32 data_ov129_02118550;
 extern s32 gIsPressEnabled;

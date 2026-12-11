@@ -69,8 +69,8 @@ public:
     /* 29e4 */ s32 mSwipeSoundHandle;
     /* 29e8 */ u8 pad_29e8[0xc];
     /* 29f4 */ s32 mUnk_29f4;
-    /* 29f8 */ UnkStruct_02026014 mTouchPos[4];
-    /* 2a08 */ UnkStruct_02026014 mSwipeStartPos[4];
+    /* 29f8 */ S16PointXY mTouchPos[4];
+    /* 2a08 */ S16PointXY mSwipeStartPos[4];
     /* 2a18 */ u8 pad_2a18[0x200];
     /* 2c18 */ s16 mTouchEnabled;
 // Only ever stored 0 in this tree; non-zero would skip drawing the objects.

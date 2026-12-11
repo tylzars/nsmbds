@@ -695,8 +695,8 @@ _ZN14CountdownTimer16AdvanceOnExecuteEv kind:function(arm,size=0x1c) addr:0x020e
 _ZN14CountdownTimer15TryInitOnCreateEv kind:function(arm,size=0x28) addr:0x020e92e8
 _Z20CreateCountdownTimerv kind:function(arm,size=0x2c) addr:0x020e9310
 _Z12CreateKind22v kind:function(arm,size=0x2c) addr:0x020e933c
-_ZN18UnkStruct_02126bf4D1Ev kind:function(arm,size=0x5c) addr:0x020e9368 weak
-_ZN18UnkStruct_02126bf4D0Ev kind:function(arm,size=0x64) addr:0x020e93c4 weak
+_ZN18BareReactiveObjectD1Ev kind:function(arm,size=0x5c) addr:0x020e9368 weak
+_ZN18BareReactiveObjectD0Ev kind:function(arm,size=0x64) addr:0x020e93c4 weak
 _ZN13RiderPlatformD0Ev kind:function(arm,size=0xa4) addr:0x020e9428
 _ZN13RiderPlatformD1Ev kind:function(arm,size=0x9c) addr:0x020e94cc
 _ZN13RiderPlatform12IsAnyRiderOnEv kind:function(arm,size=0x30) addr:0x020e9568
@@ -2243,7 +2243,7 @@ _ZTV19GuidedByObjectState kind:data(word[4]) addr:0x02126b6c
 gCountdownTimerRecord kind:data(any) addr:0x02126b7c
 _ZTV14CountdownTimer kind:data(word[22]) addr:0x02126b88
 data_ov010_02126be0 kind:data(any) addr:0x02126be0
-_ZTV18UnkStruct_02126bf4 kind:data(word[69]) addr:0x02126bec weak
+_ZTV18BareReactiveObject kind:data(word[69]) addr:0x02126bec weak
 @3143 kind:data(any) addr:0x02126d00 local
 @3126 kind:data(any) addr:0x02126d08 local
 _ZTV13RiderPlatform kind:data(word[69]) addr:0x02126d10

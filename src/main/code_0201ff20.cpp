@@ -260,13 +260,13 @@ void SetSurpriseRequested(s32 value) {
     gIsSurpriseRequested = value;
 }
 
-UnkStruct_0201ff20::UnkStruct_0201ff20() {
+ExecuteGatedObject::ExecuteGatedObject() {
     mGroup = 3;
     mGroupMask = (1 << mGroup) | 0x80;
     mGroupMask |= 0x40;
 }
 
-BOOL UnkStruct_0201ff20::TryPassExecuteGate() {
+BOOL ExecuteGatedObject::TryPassExecuteGate() {
     if (!WorldObject::TryPassExecuteGate() || data_0208b320 != 0 && mUnk_120 == 0) {
         return FALSE;
     }

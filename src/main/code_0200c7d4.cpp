@@ -35,7 +35,7 @@ BOOL AddMainOamEntriesRotatedScaled(OamSourceEntry *sourceEntry, s32 offsetX, s3
         scaledValues[2] = (((s64) -sine * scale[3]) + 0x800) >> 12;
         scaledValues[3] = (((s64) cosine * scale[3]) + 0x800) >> 12;
         entryMatrixIndex = gMainMatrixRecordCount / 4;
-        Unk02087fe0 *matrixRecords = &gMainOamRecords[gMainMatrixRecordCount];
+        OamMatrixRecord *matrixRecords = &gMainOamRecords[gMainMatrixRecordCount];
         matrixRecords[0].mMatrixValue = scaledValues[0] >> 4;
         matrixRecords[1].mMatrixValue = scaledValues[1] >> 4;
         matrixRecords[2].mMatrixValue = scaledValues[2] >> 4;
@@ -71,10 +71,10 @@ BOOL AddMainOamEntriesRotatedScaled(OamSourceEntry *sourceEntry, s32 offsetX, s3
             }
             if (flags & 2) {
                 s32 halfV4 = height / 2;
-                y = -MUL_FIXED12_ROUNDED(inverseScale.mY, sourceEntry->mUnk_00s + halfV4);
+                y = -MUL_FIXED12_ROUNDED(inverseScale.mY, sourceEntry->mYSigned + halfV4);
             } else {
                 s32 halfV4 = height / 2;
-                y = (((s64) inverseScale.mY * (sourceEntry->mUnk_00s + halfV4)) + 0x800) >> 12;
+                y = (((s64) inverseScale.mY * (sourceEntry->mYSigned + halfV4)) + 0x800) >> 12;
             }
             if (angle != 0) {
                 s16 x0 = rotationCenter->mCenterX;
@@ -110,9 +110,9 @@ BOOL AddMainOamEntriesRotatedScaled(OamSourceEntry *sourceEntry, s32 offsetX, s3
                     gMainEntryLists[listRecordIndex].mUnk_06++;
                     gMainSecondNextIndex--;
                 } else {
-                    outputEntry.mUnk_06 = gMainEntryLists[listRecordIndex].mUnk_00h;
+                    outputEntry.mUnk_06 = gMainEntryLists[listRecordIndex].mFirstListHead;
                     gMainEntryPool[gMainFirstNextIndex] = outputEntry;
-                    gMainEntryLists[listRecordIndex].mUnk_00h = gMainFirstNextIndex;
+                    gMainEntryLists[listRecordIndex].mFirstListHead = gMainFirstNextIndex;
                     gMainEntryLists[listRecordIndex].mUnk_04h++;
                     gMainFirstNextIndex++;
                 }

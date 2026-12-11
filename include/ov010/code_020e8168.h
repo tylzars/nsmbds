@@ -6,9 +6,9 @@
 
 class CountdownTimer;
 
-class UnkStruct_02126bf4 : public ReactiveObject {
+class BareReactiveObject : public ReactiveObject {
 public:
-    virtual ~UnkStruct_02126bf4() {}
+    virtual ~BareReactiveObject() {}
 };
 
 extern const TileBoundsRecord gModelProjectileSideBounds;

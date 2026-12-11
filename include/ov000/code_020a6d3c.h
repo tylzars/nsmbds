@@ -8,7 +8,7 @@ class TileContact;
 class TileMapView;
 #include "code_01ffe8e0.h"
 
-struct Unk020c70a0 {
+struct DirectionValuePair {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
 };
@@ -25,8 +25,8 @@ extern TilePair gTileRunWriterHeadTilePairs[4];
 extern s32 gDoorEntranceResultByTileValue[6];
 extern u16 gTilePairValues[12];
 extern TilePair gRowPairTailTilePairs[8];
-extern Unk020c70a0 gCursorStepByDirection[4];
-extern Unk020c70a0 gTestMasksByDirection[4];
+extern DirectionValuePair gCursorStepByDirection[4];
+extern DirectionValuePair gTestMasksByDirection[4];
 extern TilePair gRowTailTilePairs[8];
 extern TilePair gColumnPairTailTilePairs[13];
 extern TilePair gColumnTailTilePairs[13];

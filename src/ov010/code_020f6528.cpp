@@ -46,48 +46,48 @@ static inline s32 func_ov010_020f73d8_inline2(s32 firstFactor, s32 secondFactor)
     return ((s64) firstFactor * secondFactor + 0x800) >> 12;
 }
 
-static inline void func_ov010_020f73d8_inline3(ChainPoint *chainPoint, const Unk020f73d8C &source) {
+static inline void func_ov010_020f73d8_inline3(ChainPoint *chainPoint, const S32PointXY &source) {
     chainPoint->mX = source.mX >> 5;
     chainPoint->mY = source.mY >> 5;
 }
 
-static inline Unk020f73d8C &func_ov010_020f73d8_inline4(Unk020f73d8C &xyPair, s32 factor) {
+static inline S32PointXY &func_ov010_020f73d8_inline4(S32PointXY &xyPair, s32 factor) {
     xyPair.mX = func_ov010_020f73d8_inline2(factor, xyPair.mX);
     xyPair.mY = func_ov010_020f73d8_inline2(factor, xyPair.mY);
     return xyPair;
 }
 
-static inline Unk020f73d8C &func_ov010_020f73d8_inline5(Unk020f73d8C &a, s32 b, s32 c) {
+static inline S32PointXY &func_ov010_020f73d8_inline5(S32PointXY &a, s32 b, s32 c) {
     a.mX += b;
     a.mY += c;
     return a;
 }
 
-static inline Unk020f73d8C &func_ov010_020f73d8_inline5(Unk020f73d8C &a, const Unk020f73d8B &b) {
+static inline S32PointXY &func_ov010_020f73d8_inline5(S32PointXY &a, const Unk020f73d8B &b) {
     a.mX += b.mX;
     a.mY += b.mY;
     return a;
 }
 
-static inline Unk020f73d8C &func_ov010_020f73d8_inline6(Unk020f73d8C &xyPair, s32 shift) {
+static inline S32PointXY &func_ov010_020f73d8_inline6(S32PointXY &xyPair, s32 shift) {
     xyPair.mX <<= shift;
     xyPair.mY <<= shift;
     return xyPair;
 }
 
-static inline Unk020f73d8C &func_ov010_020f73d8_inline7(Unk020f73d8C &xyPair, s32 shift) {
+static inline S32PointXY &func_ov010_020f73d8_inline7(S32PointXY &xyPair, s32 shift) {
     xyPair.mX >>= shift;
     xyPair.mY >>= shift;
     return xyPair;
 }
 
-static inline Unk020f73d8C &func_ov010_020f73d8_inline8(Unk020f73d8C &xyPair, const Unk020f73d8C &addend) {
+static inline S32PointXY &func_ov010_020f73d8_inline8(S32PointXY &xyPair, const S32PointXY &addend) {
     xyPair.mX += addend.mX;
     xyPair.mY += addend.mY;
     return xyPair;
 }
 
-static inline Unk020f73d8C &func_ov010_020f73d8_inline11(Unk020f73d8C &result, const Unk020f73d8C &source, s32 factor) {
+static inline S32PointXY &func_ov010_020f73d8_inline11(S32PointXY &result, const S32PointXY &source, s32 factor) {
     result.mX = func_ov010_020f73d8_inline2(factor, source.mX);
     result.mY = func_ov010_020f73d8_inline2(factor, source.mY);
     return result;
@@ -316,47 +316,47 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
     s32 segmentLength = segment->mLength;
     segment++;
     {
-        Unk020f73d8C v38(data_02080304[(((u16) (segmentAngle + 0x4000) >> 4) << 1) + 1],
-                         data_02080304[((u16) (segmentAngle + 0x4000) >> 4) << 1]);
-        Unk020f73d8C v39(v38.mX << 4, v38.mY << 4);
+        S32PointXY v38(data_02080304[(((u16) (segmentAngle + 0x4000) >> 4) << 1) + 1],
+                       data_02080304[((u16) (segmentAngle + 0x4000) >> 4) << 1]);
+        S32PointXY v39(v38.mX << 4, v38.mY << 4);
         func_ov010_020f73d8_inline3(&plusEdgePoint, v39);
     }
     {
-        Unk020f73d8C v38(data_02080304[(((u16) (segmentAngle - 0x4000) >> 4) << 1) + 1],
-                         data_02080304[((u16) (segmentAngle - 0x4000) >> 4) << 1]);
-        Unk020f73d8C v39(v38.mX << 4, v38.mY << 4);
+        S32PointXY v38(data_02080304[(((u16) (segmentAngle - 0x4000) >> 4) << 1) + 1],
+                       data_02080304[((u16) (segmentAngle - 0x4000) >> 4) << 1]);
+        S32PointXY v39(v38.mX << 4, v38.mY << 4);
         func_ov010_020f73d8_inline3(&minusEdgePoint, v39);
     }
     {
-        Unk020f73d8C v38(positionX, positionY);
+        S32PointXY v38(positionX, positionY);
         func_ov010_020f73d8_inline3(&centerPoint, v38);
     }
     u16 nextSegmentAngle;
     do {
         nextRemainingLength = remainingLength - segmentLength;
         {
-            Unk020f73d8C v38(func_ov010_020f73d8_inline2(data_02080304[((segmentAngle >> 4) << 1) + 1], segmentLength),
-                             func_ov010_020f73d8_inline2(data_02080304[(segmentAngle >> 4) << 1], segmentLength));
+            S32PointXY v38(func_ov010_020f73d8_inline2(data_02080304[((segmentAngle >> 4) << 1) + 1], segmentLength),
+                           func_ov010_020f73d8_inline2(data_02080304[(segmentAngle >> 4) << 1], segmentLength));
             func_ov010_020f73d8_inline5(v38, positionX, positionY);
             positionX = v38.mX;
             positionY = v38.mY;
         }
         {
-            Unk020f73d8C v38(positionX, positionY);
+            S32PointXY v38(positionX, positionY);
             func_ov010_020f73d8_inline3(&nextCenterPoint, v38);
         }
         nextSegmentAngle = segment->mAngle;
         u16 midAngle = segmentAngle + ((u32) (((u16) (nextSegmentAngle - segmentAngle) << 16) >> 1) >> 16);
         {
-            Unk020f73d8C v38(data_02080304[(((u16) (midAngle + 0x4000) >> 4) << 1) + 1],
-                             data_02080304[((u16) (midAngle + 0x4000) >> 4) << 1]);
+            S32PointXY v38(data_02080304[(((u16) (midAngle + 0x4000) >> 4) << 1) + 1],
+                           data_02080304[((u16) (midAngle + 0x4000) >> 4) << 1]);
             func_ov010_020f73d8_inline3(
                 &nextPlusEdgePoint,
                 func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline6(v38, 4), positionX, positionY));
         }
         {
-            Unk020f73d8C v38(data_02080304[(((u16) (midAngle - 0x4000) >> 4) << 1) + 1],
-                             data_02080304[((u16) (midAngle - 0x4000) >> 4) << 1]);
+            S32PointXY v38(data_02080304[(((u16) (midAngle - 0x4000) >> 4) << 1) + 1],
+                           data_02080304[((u16) (midAngle - 0x4000) >> 4) << 1]);
             func_ov010_020f73d8_inline3(
                 &nextMinusEdgePoint,
                 func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline6(v38, 4), positionX, positionY));
@@ -393,24 +393,24 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
         s32 arcCosine = data_02080304[((arcAngle >> 4) << 1) + 1];
         s32 arcDistance;
         {
-            Unk020f73d8C v40(func_ov010_020f73d8_inline1(arcCosine, arcLength >> 1), 0);
-            Unk020f73d8C v41(arcLength, 0);
+            S32PointXY v40(func_ov010_020f73d8_inline1(arcCosine, arcLength >> 1), 0);
+            S32PointXY v41(arcLength, 0);
             func_ov010_020f73d8_inline8(v40, func_ov010_020f73d8_inline7(v41, 1));
             arcDistance = v40.mX;
         }
         s32 arcRemainingLength = nextRemainingLength - arcDistance;
         {
-            Unk020f73d8C v38(func_ov010_020f73d8_inline1(lastCosine, arcDistance),
-                             func_ov010_020f73d8_inline1(lastSine, arcDistance));
+            S32PointXY v38(func_ov010_020f73d8_inline1(lastCosine, arcDistance),
+                           func_ov010_020f73d8_inline1(lastSine, arcDistance));
             arcPosition = func_ov010_020f73d8_inline5(v38, positionX, positionY);
         }
         {
-            Unk020f73d8C v38(arcPosition.mX, arcPosition.mY);
+            S32PointXY v38(arcPosition.mX, arcPosition.mY);
             func_ov010_020f73d8_inline3(&arcCenterPoint, v38);
         }
         s32 edgeScale = func_ov010_020f73d8_inline1(squashAmount, arcSine) + 0x10000;
         {
-            Unk020f73d8C v38;
+            S32PointXY v38;
             v38.mY = plusSine;
             v38.mX = plusCosine;
             func_ov010_020f73d8_inline3(
@@ -418,7 +418,7 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
                 func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline4(v38, edgeScale), arcPosition));
         }
         {
-            Unk020f73d8C v38;
+            S32PointXY v38;
             v38.mY = minusSine;
             v38.mX = minusCosine;
             func_ov010_020f73d8_inline3(
@@ -443,24 +443,24 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
     } while (arcStepCount < 4);
     Unk020f73d8B endPosition;
     {
-        Unk020f73d8C v39((s64) lastCosine, (s64) lastSine);
-        Unk020f73d8C v38;
+        S32PointXY v39((s64) lastCosine, (s64) lastSine);
+        S32PointXY v38;
         func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline11(v38, v39, 0x10000), arcPosition);
         endPosition = v38;
     }
     {
-        Unk020f73d8C v38(endPosition.mX, endPosition.mY);
+        S32PointXY v38(endPosition.mX, endPosition.mY);
         func_ov010_020f73d8_inline3(&endCenterPoint, v38);
     }
     {
-        Unk020f73d8C v38(data_02080304[(((u16) (nextSegmentAngle + 0x4000) >> 4) << 1) + 1],
-                         data_02080304[((u16) (nextSegmentAngle + 0x4000) >> 4) << 1]);
+        S32PointXY v38(data_02080304[(((u16) (nextSegmentAngle + 0x4000) >> 4) << 1) + 1],
+                       data_02080304[((u16) (nextSegmentAngle + 0x4000) >> 4) << 1]);
         func_ov010_020f73d8_inline3(&endPlusEdgePoint,
                                     func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline6(v38, 4), endPosition));
     }
     {
-        Unk020f73d8C v38(data_02080304[(((u16) (nextSegmentAngle - 0x4000) >> 4) << 1) + 1],
-                         data_02080304[((u16) (nextSegmentAngle - 0x4000) >> 4) << 1]);
+        S32PointXY v38(data_02080304[(((u16) (nextSegmentAngle - 0x4000) >> 4) << 1) + 1],
+                       data_02080304[((u16) (nextSegmentAngle - 0x4000) >> 4) << 1]);
         func_ov010_020f73d8_inline3(&endMinusEdgePoint,
                                     func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline6(v38, 4), endPosition));
     }

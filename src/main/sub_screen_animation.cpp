@@ -59,8 +59,8 @@ void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternat
     RotationCenter rotationCenter;
     s32 i;
     u8 *entryBytes;
-    Unk02003bf8C *sourceRecord;
-    Unk02003bf8C *alternateRecord;
+    LayoutOamRecord *sourceRecord;
+    LayoutOamRecord *alternateRecord;
     s32 recordCount;
     Unk02055978 *layoutBncdFile;
     s32 z1;
@@ -119,9 +119,9 @@ void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternat
     }
 
     recordCount = GetLayoutEntryRecordCount(layoutBncdFile, layoutEntry->mUnk_04);
-    sourceRecord = (Unk02003bf8C *) GetLayoutEntryFirstRecord(layoutBncdFile, layoutEntry->mUnk_04);
+    sourceRecord = (LayoutOamRecord *) GetLayoutEntryFirstRecord(layoutBncdFile, layoutEntry->mUnk_04);
     if (alternateEntry != NULL) {
-        alternateRecord = (Unk02003bf8C *) GetLayoutEntryFirstRecord(layoutBncdFile, alternateEntry->mUnk_04);
+        alternateRecord = (LayoutOamRecord *) GetLayoutEntryFirstRecord(layoutBncdFile, alternateEntry->mUnk_04);
     }
     i = 0;
     if (recordCount <= 0) {
@@ -427,7 +427,7 @@ void SubScreenAnimation::DrawTarget() {
     mTargetAnimation.AddCurrentRowSubOamEntries(mTargetPosX, mTargetPosY, 0, mPaletteOffset, 0, &scale, 0, NULL, 0);
 }
 
-UnkStruct_02026014::~UnkStruct_02026014() {}
+S16PointXY::~S16PointXY() {}
 
 u8 data_02085880[4];
 Unk02055978 *gLayoutBncdFiles[2];

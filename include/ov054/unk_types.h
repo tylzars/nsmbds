@@ -500,10 +500,10 @@ public:
     /* 42a */ s8 mCurrentFuncStep;
 };
 
-class UnkStruct_0216d888 : public ReactiveObject {
+class BumpableBlock : public ReactiveObject {
 public:
-    UnkStruct_0216d888() {}
-    virtual ~UnkStruct_0216d888() {}
+    BumpableBlock() {}
+    virtual ~BumpableBlock() {}
 
     /* 3f4 */ PlaneVector mBumpScale;
     /* 400 */ s32 mHomeY;
@@ -525,7 +525,7 @@ public:
 class RouletteBlock;
 typedef BOOL (RouletteBlock::*RouletteBlockFn)();
 
-class RouletteBlock : public UnkStruct_0216d888 {
+class RouletteBlock : public BumpableBlock {
 public:
     RouletteBlock() {}
     virtual ~RouletteBlock();
@@ -561,7 +561,7 @@ public:
 class RotatingBlock;
 typedef BOOL (RotatingBlock::*RotatingBlockFn)();
 
-class RotatingBlock : public UnkStruct_0216d888 {
+class RotatingBlock : public BumpableBlock {
 public:
     RotatingBlock() {}
     virtual ~RotatingBlock() {}
@@ -612,7 +612,7 @@ public:
 class FlagToggleBlock;
 typedef BOOL (FlagToggleBlock::*FlagToggleBlockFn)();
 
-class FlagToggleBlock : public UnkStruct_0216d888 {
+class FlagToggleBlock : public BumpableBlock {
 public:
     FlagToggleBlock() {}
     virtual ~FlagToggleBlock();
@@ -1136,7 +1136,7 @@ public:
     /* 5e */ s16 mAnchorPosY;
     /* 60 */ s16 mFillPosX;
     /* 62 */ s16 mFillPosY;
-    /* 64 */ UnkStruct_02026014 mIconPositions[5];
+    /* 64 */ S16PointXY mIconPositions[5];
     /* 78 */ s16 mAnchorOffsetY;
     /* 7a */ s16 mIconOffsetY;
     /* 7c */ u8 mAnchorVisible;

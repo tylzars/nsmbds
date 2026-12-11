@@ -6,10 +6,10 @@
 #include "ov000/reactive_object.h"
 #include "ov000/code_020abcfc.h"
 
-class UnkStruct_0218a640 : public ReactiveObject {
+class GrowingBlockBase : public ReactiveObject {
 public:
-    UnkStruct_0218a640() {}
-    virtual ~UnkStruct_0218a640() {}
+    GrowingBlockBase() {}
+    virtual ~GrowingBlockBase() {}
 
     /* 3f4 */ PlaneVector mBumpScale;
     /* 400 */ u8 pad_400[5];
@@ -25,7 +25,7 @@ public:
 class GrowingBlock;
 typedef BOOL (GrowingBlock::*GrowingBlockFn)();
 
-class GrowingBlock : public UnkStruct_0218a640 {
+class GrowingBlock : public GrowingBlockBase {
 public:
     GrowingBlock() {}
     virtual ~GrowingBlock() {}

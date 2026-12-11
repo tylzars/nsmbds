@@ -537,7 +537,7 @@ public:
     /* 478 */ u8 mRegionIndex[2];
     /* 47a */ u8 pad_47a[2];
     /* 47c */ BgLayer mBg1Layers[2];
-    /* 494 */ Unk020af0ccB mBg2Screens[2];
+    /* 494 */ Bg2Screen mBg2Screens[2];
     /* 4ac */ BgLayer mBg3Layers[2];
     /* 4c4 */ u16 mShownCycleFrame;
     /* 4c6 */ u16 mShownQuarterFrame;
