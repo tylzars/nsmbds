@@ -430,14 +430,14 @@ void ResolveNetNokonokoContact(Collider *ownCollider, Collider *otherCollider) {
     ownObject->mSlotContactBlockRemaining[otherObject->mOwnerSlot] = 5;
     if (otherCollider->mParams.mSecondCategory != 9) {
         u8 depthFilter = ownCollider->mDepthFilter;
-        BOOL isHalfTurn = FALSE;
+        BOOL isHalfTurnAtZeroDepthFilter = FALSE;
         if (depthFilter == 0) {
             BOOL isRotationHalfTurn = ((SlotPlayer *) otherObject)->mRotationAngle == 0x8000;
             if (isRotationHalfTurn != 0) {
-                isHalfTurn = TRUE;
+                isHalfTurnAtZeroDepthFilter = TRUE;
             }
         }
-        if (!isHalfTurn) {
+        if (!isHalfTurnAtZeroDepthFilter) {
             if (depthFilter != 1) {
                 return;
             }

@@ -20,7 +20,7 @@ Process *CreateFlagRamp() {
 s32 FlagRamp::TryInitOnCreate() {
     FlagRampCreationView creationValue;
     creationValue.mWord = mCreationParam;
-    mFacing = creationValue.mFields.mFacingBits & 1;
+    mFacing = creationValue.mFields.mFacing & 1;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -31,7 +31,7 @@ s32 FlagRamp::TryInitOnCreate() {
     if (mUnk_40c > 4) {
         mUnk_40c = 4;
     }
-    s32 bitNumber = (u8) creationValue.mFields.mBitNumberBits;
+    s32 bitNumber = (u8) creationValue.mFields.mBitNumber;
     if (bitNumber < 1) {
         bitNumber = 1;
     }

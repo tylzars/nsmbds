@@ -3,11 +3,11 @@
 #include "types.h"
 #include "main/sub_oam.h"
 
-typedef struct Unk020b32dc {
+typedef struct UpperEntryRecord {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mEndMarker;
-} Unk020b32dc;
+} UpperEntryRecord;
 
 typedef struct ImageEntryLists {
     /* 00 */ void *mFirstFrameEntries;
@@ -316,8 +316,8 @@ extern s32 gDiceSceneUpperRowEntry2[];
 extern s32 gDiceSceneUpperRowEntry0[];
 extern void *gDiceSceneUpperRowEntries[];
 
-extern Unk020b32dc *gUpperEntryRecordsPointer;
-extern Unk020b32dc gUpperEntryRecords[];
+extern UpperEntryRecord *gUpperEntryRecordsPointer;
+extern UpperEntryRecord gUpperEntryRecords[];
 
 extern ConfirmButtonEntries gConfirmButtonEntries;
 extern s32 gConfirmButtonNotAllDiceHomeEntries[];

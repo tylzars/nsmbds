@@ -83,7 +83,7 @@ s32 DiceScene::TryInitOnCreate() {
     FreeBlockIfNotNull(subObjPalette);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 1, 16, 8);
     reg_G2S_DB_BLDCNT = 0;
-    Unk020b32dc *entryRecord = gUpperEntryRecordsPointer;
+    UpperEntryRecord *entryRecord = gUpperEntryRecordsPointer;
     s32 endMarker;
     do {
         entryRecord->mUnk_00 = (entryRecord->mUnk_00 & ~0xc00) | 0x400;

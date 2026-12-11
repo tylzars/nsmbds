@@ -20,9 +20,9 @@ union PuyoLiftCreationView {
 
 struct FlagRampCreationBits {
     u32 pad_00 : 20;
-    u32 mBitNumberBits : 4;
+    u32 mBitNumber : 4;
     u32 mUnk_18 : 4;
-    u32 mFacingBits : 4;
+    u32 mFacing : 4;
 };
 
 union FlagRampCreationView {

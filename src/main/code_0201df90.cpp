@@ -321,9 +321,9 @@ CourseEntry *GetEntries(void) {
 }
 
 CourseEntry *GetEntryById(s32 entryId) {
-    s8 signedEntryId = entryId;
-    if (signedEntryId < 0) {
-        return gSlotEntries[-1 - signedEntryId];
+    s8 entryIdNarrowed = entryId;
+    if (entryIdNarrowed < 0) {
+        return gSlotEntries[-1 - entryIdNarrowed];
     }
     return GetEntries() + GetEntryIndexById(entryId);
 }

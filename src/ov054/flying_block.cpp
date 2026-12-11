@@ -504,9 +504,9 @@ BOOL FlyingBlock::AdvanceNormalState() {
     }
     if (mCallbackTimer <= 0) {
         if ((mBounds.mContactFlags & 0x20000000) != 0) {
-            u8 executeBlockedBits = gExecuteBlockedMask & 0x24;
+            u8 groupBits = gExecuteBlockedMask & 0x24;
             s32 currentSlot = gCurrentSlot;
-            if (executeBlockedBits != 0) {
+            if (groupBits != 0) {
                 return TRUE;
             }
             u32 invertedSignBit = GetNearestHorizontalSignBit(this, &mPos) ^ 1;

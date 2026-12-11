@@ -135,7 +135,7 @@ void Kabochan::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
         return;
     }
     s32 halfOverlapColumn = collider->mHalfOverlapColumns[0];
-    u8 overlapSignBit = (u32) (halfOverlapColumn & 0x80000000) >> 31;
+    u8 overlapSignBit = (halfOverlapColumn & 0x80000000) >> 31;
     if (GetBlueShellSlideKind(reactiveObject) == 1) {
         if (halfOverlapColumn > 0 && reactiveObject->mMoveSpeed > 0) {
             reactiveObject->mMoveSpeed = 0;
@@ -308,8 +308,8 @@ void Kabochan::UpdateScaleFromPulse() {
 void Kabochan::UpdatePulse() {
     s32 pulseScale = mPulseScale;
     mPulseTimer = mPulseTimer - 1;
-    BOOL isPulseScaleGrowing = (mPulseTimer & 4) != 0;
-    if (isPulseScaleGrowing != 0) {
+    BOOL isPulseTimerBit2Set = (mPulseTimer & 4) != 0;
+    if (isPulseTimerBit2Set != 0) {
         DecayPulseStep();
         pulseScale = pulseScale + mPulseStep;
     } else {
