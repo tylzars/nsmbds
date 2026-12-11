@@ -111,7 +111,7 @@ BOOL LiveScene::TryPassCreateGate() {
         gPlayerOrder[i] = i;
     }
     SetupBanksAndLoadObjFiles();
-    mUnk_5c = 600;
+    mLinkLevelTileIndex = 600;
     mObjPaletteIndex = 15;
     return TRUE;
 }

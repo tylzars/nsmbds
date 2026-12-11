@@ -458,7 +458,7 @@ BOOL ValueTableScene::TryPassCreateGate() {
     gMainDispcntBits13to15 = 0;
     gSubDispcntBits13to15 = 0;
     SetupAfterCreateGate();
-    mUnk_5c = 512;
+    mLinkLevelTileIndex = 512;
     mObjPaletteIndex = 14;
     return TRUE;
 }

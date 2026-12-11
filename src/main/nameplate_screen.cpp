@@ -99,7 +99,7 @@ s32 NameplateScreen::TryInitOnCreate() {
     SetMainBg2Scroll(0, 0);
     SetMainBg3Scroll(0, 0);
     gMainDispcntFlags = 31;
-    mUnk_5c = 0x3de;
+    mLinkLevelTileIndex = 0x3de;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 3;
     SetSubBg3Scroll(0, 0);
     gSubDispcntFlags = 24;

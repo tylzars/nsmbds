@@ -67,13 +67,13 @@ BOOL EndFadeProcess::TryPassCreateGate() {
         return FALSE;
     }
     ResetDisplayAndSetupG3xLight();
-    mUnk_5c = 0x3ff;
+    mLinkLevelTileIndex = 0x3ff;
     mObjPaletteIndex = 15;
     return TRUE;
 }
 
 void EndFadeProcess::ProcessCreateResult(s32 createResult) {
-    UploadObjPltt(mUnk_5c, mObjPaletteIndex, 0);
+    UploadObjPltt(mLinkLevelTileIndex, mObjPaletteIndex, 0);
     EndOnFailedCreateProcess::ProcessCreateResult(createResult);
 }
 
@@ -164,7 +164,7 @@ s32 EndFadeProcess::TryPassDrawGate() {
     if (this->Process::TryPassDrawGate() == 0) {
         return 0;
     }
-    DrawLinkLevelTiles(mUnk_5c, mObjPaletteIndex, 0);
+    DrawLinkLevelTiles(mLinkLevelTileIndex, mObjPaletteIndex, 0);
     return 1;
 }
 

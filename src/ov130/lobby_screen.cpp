@@ -140,7 +140,7 @@ s32 LobbyScreen::TryInitOnCreate() {
     if (mKind <= 1) {
         gSubDispcntFlags |= 5;
     }
-    mUnk_5c = 0;
+    mLinkLevelTileIndex = 0;
     SetupTextTargetsAndClearMap(SUB_BG0_CHAR_U8(), 0, 15, SUB_BG0_SCR_U16(), 0, 32, 32);
     SetupTextTargetsAndClearMap(BG0_CHAR_U8(), 0, 15, BG0_SCR_U16(), 0, 32, 32);
     if (mKind <= 1) {

@@ -42,7 +42,7 @@ public:
     virtual s32 TryPassDrawGate();
     virtual void ProcessDrawResult(s32 result);
 
-    /* 5c */ s32 mUnk_5c;
+    /* 5c */ s32 mLinkLevelTileIndex;
     /* 60 */ s32 mObjPaletteIndex;
 };
 

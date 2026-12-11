@@ -267,7 +267,7 @@ ExecuteGatedObject::ExecuteGatedObject() {
 }
 
 BOOL ExecuteGatedObject::TryPassExecuteGate() {
-    if (!WorldObject::TryPassExecuteGate() || gUnwrittenExecuteGateFlag != 0 && mUnk_120 == 0) {
+    if (!WorldObject::TryPassExecuteGate() || gUnwrittenExecuteGateFlag != 0 && mIgnoresExecuteGateFlag == 0) {
         return FALSE;
     }
     return TRUE;

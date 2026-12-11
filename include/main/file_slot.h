@@ -56,7 +56,7 @@ public:
     /* 04 */ u16 mUnk_04;
     /* 06 */ s16 mReferenceCount;
     /* 08 */ u16 mId;
-    /* 0a */ u8 mUnk_0a;
+    /* 0a */ u8 mCompressionMode;
     /* 0c */ u32 mSize;
     /* 10 */ Heap *mHeap;
     /* 14 */ void *mData;

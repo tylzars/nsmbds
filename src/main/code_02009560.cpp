@@ -33,7 +33,7 @@ void *LoadFileIntoSlot(FileSlot *slot, u32 fileId, u8 compression) {
     gSlotBufferNext = (u8 *) slot->mData + alignedSize;
     gSlotBufferRemaining = gSlotBufferRemaining - alignedSize;
     slot->mId = fileId;
-    slot->mUnk_0a = compression;
+    slot->mCompressionMode = compression;
     slot->mHeap = NULL;
     DC_StoreRange(slot->mData, slot->mSize);
     return slot->mData;
@@ -43,7 +43,7 @@ void *AllocHeapBlockIntoSlot(FileSlot *slot, u32 size) {
     slot->mData = AllocFromCurrentHeap(size);
     if (slot->mData != NULL) {
         slot->mId = FILE_TABLE_ENTRY_END_FILE_ID;
-        slot->mUnk_0a = 0;
+        slot->mCompressionMode = 0;
         slot->mHeap = gCurrentHeap;
         slot->mSize = GetHeapBlockSize(gCurrentHeap, slot->mData);
     }

@@ -85,7 +85,7 @@ void InitSoundHeapAndCapture(void) {
 }
 
 void InitSoundArchiveOnMemory(void) {
-    InitSoundArcOnMemoryAndSlots(data_02037450);
+    InitSoundArcOnMemoryAndSlots(gSoundArchiveMemory);
 }
 
 void SetCurrentSoundArchiveToZero(void) {

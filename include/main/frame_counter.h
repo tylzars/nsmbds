@@ -15,7 +15,7 @@ public:
     virtual ~ExecuteGatedObject() {}
     virtual BOOL TryPassExecuteGate();
 
-    /* 120 */ u8 mUnk_120;
+    /* 120 */ u8 mIgnoresExecuteGateFlag;
 };
 
 extern u32 gCourseTableFileIds[];

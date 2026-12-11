@@ -60,7 +60,7 @@ _Z35StartSleepInSoundFrameCountNotChildv kind:function(thumb,size=0xc) addr:0x02
 _ZN19SecondStartupScreen19ProcessDeleteResultEi kind:function(arm,size=0x78) addr:0x020017bc
 _ZN19SecondStartupScreen16AdvanceOnExecuteEv kind:function(arm,size=0xb8) addr:0x02001834
 _ZN19SecondStartupScreen15TryInitOnCreateEv kind:function(arm,size=0xd4) addr:0x020018ec
-data_020019c0 kind:data(any) addr:0x020019c0
+gUnusedZeroTextBytes kind:data(any) addr:0x020019c0
 main kind:function(arm,size=0x70) addr:0x02003000
 _ZN8RotationD1Ev kind:function(arm,size=0x10) addr:0x02003070
 _ZN6VectorD1Ev kind:function(arm,size=0x10) addr:0x02003080
@@ -1454,7 +1454,7 @@ gOamWidthTable kind:data(any) addr:0x02026cc8
 gOamHeightTable kind:data(word[3]) addr:0x02026cd4
 gMenuCommonArchiveMemory kind:data(any) addr:0x02026ce0
 gMessageCommonArchiveMemory kind:data(any) addr:0x0203267c
-data_02037450 kind:data(any) addr:0x02037450
+gSoundArchiveMemory kind:data(any) addr:0x02037450
 __sinit__ kind:data(word) addr:0x02039170
 .p__sinit_file_system_loaded_overlays.cpp kind:data(word) addr:0x02039174 local
 .p__sinit_file_slot.cpp kind:data(word) addr:0x02039178 local
@@ -1796,7 +1796,7 @@ gBackupString kind:data(word[2]) addr:0x0203cfe4
 _ZTV19BlendBrightnessFade kind:data(any) addr:0x0203cfec
 _ZTV14BrightnessFade kind:data(word[12]) addr:0x0203d01c
 _ZTV11VirtualRoot kind:data(any) addr:0x0203d04c
-data_0203d05c kind:data(byte[32]) addr:0x0203d05c
+gUnusedZeroBytes kind:data(byte[32]) addr:0x0203d05c
 gIsG3xEnabled kind:data(byte[1]) addr:0x0203d07c
 _ZTV10SceneHooks kind:data(word[6]) addr:0x0203d080
 gIplNcgPath kind:data(any) addr:0x0203d098

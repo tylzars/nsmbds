@@ -14,7 +14,7 @@
 FileSlot::FileSlot() {
     mReferenceCount = 0;
     mId = 0xffff;
-    mUnk_0a = 0;
+    mCompressionMode = 0;
     mHeap = NULL;
     mData = NULL;
 }
@@ -38,7 +38,7 @@ void *FileSlot::LoadFile(u32 fileId, u32 loadMode) {
     }
     if (mData != NULL) {
         mId = fileId;
-        mUnk_0a = loadMode;
+        mCompressionMode = loadMode;
         mHeap = gCurrentHeap;
         mSize = GetHeapBlockSize(gCurrentHeap, mData);
         DC_StoreRange(mData, mSize);

@@ -8,6 +8,6 @@ gMenuCommonArchiveMemory:
     .global gMessageCommonArchiveMemory
 gMessageCommonArchiveMemory:
     .incbin "extract/usa/arm9/arm9.bin", 0x3267c, 0x4dd4
-    .global data_02037450
-data_02037450:
+    .global gSoundArchiveMemory
+gSoundArchiveMemory:
     .incbin "extract/usa/arm9/arm9.bin", 0x37450, 0x1d20

@@ -38,7 +38,7 @@ data_020982b0
 data_020982d4
 data_02085ad0
 gArchiveHeap
-data_0203d05c
+gUnusedZeroBytes
 _ZN24EndOnFailedCreateProcessD1Ev
 _ZN24EndOnFailedCreateProcessD0Ev
 func_0207e52c
@@ -47,7 +47,7 @@ _ZTV24EndOnFailedCreateProcess
 NopWithArgument
 gKindRecord304
 data_ov129_0211e744
-data_020019c0
+gUnusedZeroTextBytes
 func_0207daac
 func_0207dc54
 func_0207ddfc

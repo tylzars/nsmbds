@@ -2050,7 +2050,8 @@ void MultiBallScene::ResolvePlayerContacts() {
                             PlaneVector offset;
                             MultiBall *pairSecondPtr = mPlayers[otherIndex];
                             MultiBall *firstBallPtr = mPlayers[i];
-                            offset.SetXY(firstBallPtr->mPos.mX - pairSecondPtr->mPos.mX, firstBallPtr->mPos.mY - pairSecondPtr->mPos.mY);
+                            offset.SetXY(firstBallPtr->mPos.mX - pairSecondPtr->mPos.mX,
+                                         firstBallPtr->mPos.mY - pairSecondPtr->mPos.mY);
                             if (offset.ComputeLengthSquared() < firstReachSquared + secondReachSquared) {
                                 PlaneVector firstVelocity;
                                 PlaneVector secondVelocity;

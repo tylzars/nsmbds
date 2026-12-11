@@ -12,7 +12,7 @@ extern s32 gZoom[];
 extern s32 gViewLeft[];
 extern s32 gViewTop[];
 extern u32 gSoundSeqArcTable[451][2];
-extern u8 data_02037450[];
+extern u8 gSoundArchiveMemory[];
 
 extern "C" {
 BOOL StartSoundId(u32 soundId, Vector *position);
