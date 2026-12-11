@@ -41,8 +41,8 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void StampLinePoint(s32 centerColumn, s32 centerRow, s32 color, s32 size);
-    virtual void ResetForStartCode(s32 a);
-    virtual BOOL TryAllowSceneFinish(s32 a);
+    virtual void ResetForStartCode(s32 startCode);
+    virtual BOOL TryAllowSceneFinish(s32 callerState);
     virtual BOOL TryContinueFrameStart();
     virtual BOOL TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();

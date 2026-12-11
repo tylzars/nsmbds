@@ -81,7 +81,7 @@ public:
 
 class HeightBump {
 public:
-    BOOL TryStart(s32 bumpColumn, s32 b);
+    BOOL TryStart(s32 bumpColumn, s32 ownerSlot);
     void AdvanceHandler();
     void Init(s32 bumpColumn);
     void StartRise();

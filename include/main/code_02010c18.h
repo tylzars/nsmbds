@@ -23,7 +23,7 @@ extern u8 gReceivedByteCounts[4];
 extern u8 gReceiveLengths[4];
 extern u8 gRandomAdvanceCount;
 
-void operator delete(void *a);
+void operator delete(void *memory);
 
 BOOL TrySendExchangeMessage(u32 handlerIndex, u32 bufferSize, u8 *dataPtr);
 void ClearExchangeHandlerSlot(u32 handlerIndex);

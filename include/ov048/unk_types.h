@@ -65,7 +65,7 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceFallState(s32 a);
+    BOOL AdvanceFallState(s32 funcArgument);
     BOOL AdvanceTiltState(s32 a);
     void UpdateTiltSpeed();
     void AdvanceCurrentFunc(s32 funcArgument);
@@ -94,7 +94,7 @@ public:
     virtual BOOL AdvanceDefeatedFlightState();
     virtual BOOL AdvanceSoundStartedFlightState();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     BOOL AdvanceReboundState();
     void AddRippleAndEmitterOnCrossing();
     BOOL IsEndPosAtOffset(s32 yOffset);

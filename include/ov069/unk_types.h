@@ -30,7 +30,7 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject);
     virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     virtual void StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAcceleration, u8 d);
     virtual void RefreshNodePositionsAfterDraw();

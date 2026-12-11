@@ -41,7 +41,7 @@ public:
     void RemoveContactSegmentOrDefeat();
     void StartSoundStartedFlight();
     void StartDefeatedFlight();
-    BOOL AdvanceMoveSwayAndFall(s32 a);
+    BOOL AdvanceMoveSwayAndFall(s32 funcArgument);
     void AdvanceCurrentFuncOrDefault(s32 funcArgument);
     BOOL SetCurrentFunc(SanboFn newFunc, s32 funcArgument);
 

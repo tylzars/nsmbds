@@ -36,7 +36,7 @@ public:
     virtual void NotifyEndRequested();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    virtual BOOL TryClaimContactFromPlayer(Collider *a, Collider *b);
+    virtual BOOL TryClaimContactFromPlayer(Collider *ownCollider, Collider *otherCollider);
     void InitCycleFrames();
     void InitColliders();
     void InitCurves();

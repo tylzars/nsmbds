@@ -32,11 +32,11 @@ public:
     virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
     s32 GetFlaggedTileValueAtBounds(const TileBoundsRecord *tileBounds);
-    BOOL AdvanceJumpRotateYawAndLand(s32 a);
-    BOOL AdvanceFlipFacingAndAnimate(s32 a);
-    BOOL AdvanceRotateToOtherDepth(s32 a);
-    BOOL AdvanceMoveAlongYUntilNoFlaggedTile(s32 a);
-    BOOL AdvanceMoveAlongXUntilNoFlaggedTile(s32 a);
+    BOOL AdvanceJumpRotateYawAndLand(s32 funcArgument);
+    BOOL AdvanceFlipFacingAndAnimate(s32 funcArgument);
+    BOOL AdvanceRotateToOtherDepth(s32 funcArgument);
+    BOOL AdvanceMoveAlongYUntilNoFlaggedTile(s32 funcArgument);
+    BOOL AdvanceMoveAlongXUntilNoFlaggedTile(s32 funcArgument);
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(NetNokonokoFn newFunc, s32 funcArgument);
     NetNokonokoFn JumpFromFlipFacing();

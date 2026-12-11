@@ -33,8 +33,8 @@ struct ScrollLimitTracker {
     void UpdateSpeed();
     void Resume();
     void Halt();
-    void SetMaxSpeedAndSpeedPerCall(s32 a, s32 b);
-    void SetTargetOffsetX(s32 a);
+    void SetMaxSpeedAndSpeedPerCall(s32 maxSpeed, s32 speedPerCall);
+    void SetTargetOffsetX(s32 targetOffsetX);
     void Reset(ReactiveObject *owner, s32 targetOffsetX, s32 speedX, s32 maxSpeed, s32 speedPerCall, s8 limitIndex);
     BOOL Update();
 
@@ -79,12 +79,12 @@ public:
     virtual void NudgeUpLight();
     virtual void NudgeUpHeavy();
     virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
-    virtual void StartPlayerStompJump(SlotPlayer *slotPlayer, s32 b);
+    virtual void StartPlayerStompJump(SlotPlayer *slotPlayer, s32 extraJumpSpeed);
     void ResetFogTable();
     void StartDefeatByGiant();
-    void AddDamageAndStartHurtOrDefeat(s32 a);
+    void AddDamageAndStartHurtOrDefeat(s32 damageAdded);
     void RefreshNodeOffsetPosition();
-    void RefreshNodeOffset(s32 a);
+    void RefreshNodeOffset(s32 bodyIndex);
     void UpdateChoropu();
     void AdvanceChoropuDefeatFall();
     void AdvanceChoropuHideAfterHurt();
@@ -103,17 +103,17 @@ public:
     void AdvanceChoropuReady();
     void UpdateChoropuFallSpeed();
     void AdvanceBodyStates();
-    void AdvanceBodyFallAway(s32 a);
-    void AdvanceBodyActivate(s32 a);
-    void AdvanceBodyRequestNext(s32 a);
-    void AdvanceBodySweepFire(s32 a);
-    void AdvanceBodyFire(s32 a);
-    void KeepBodyTrailEmitters(s32 a);
-    void KeepBodyShotEmitters(s32 a);
-    void CreateBodyShotEmitters(s32 a);
-    void AdvanceBodyFlipSide(s32 a);
-    void AdvanceBodyUntilActivated(s32 a);
-    void AdvanceBodyReady(s32 a);
+    void AdvanceBodyFallAway(s32 bodyIndex);
+    void AdvanceBodyActivate(s32 bodyIndex);
+    void AdvanceBodyRequestNext(s32 bodyIndex);
+    void AdvanceBodySweepFire(s32 bodyIndex);
+    void AdvanceBodyFire(s32 bodyIndex);
+    void KeepBodyTrailEmitters(s32 bodyIndex);
+    void KeepBodyShotEmitters(s32 bodyIndex);
+    void CreateBodyShotEmitters(s32 bodyIndex);
+    void AdvanceBodyFlipSide(s32 bodyIndex);
+    void AdvanceBodyUntilActivated(s32 bodyIndex);
+    void AdvanceBodyReady(s32 bodyIndex);
 
     void AdvanceDefeatFinish();
     void AdvanceDefeatFog();
@@ -123,7 +123,7 @@ public:
     void AdvanceAttack();
     void AdvanceIntroDrive();
     void AdvanceUntilFlag();
-    void SetBodyState(s32 a, s32 b);
+    void SetBodyState(s32 bodyIndex, s32 newState);
     void UpdateTires();
     void AdvanceCurrentFunc();
     void SetCurrentFunc(ChorotankVoidNoArgFn newFunc);

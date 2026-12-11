@@ -58,8 +58,8 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void ResetForStartCode(s32 a);
-    virtual BOOL TryAllowSceneFinish(s32 a);
+    virtual void ResetForStartCode(s32 startCode);
+    virtual BOOL TryAllowSceneFinish(s32 callerState);
     void DrawEntriesAndPiecesToStart();
     void DrawCountPanels();
     void NopHandler();

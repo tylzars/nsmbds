@@ -81,9 +81,9 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceGrowState(s32 a);
-    BOOL AdvanceShrinkState(s32 a);
-    BOOL AdvanceTimerThenShrinkState(s32 a);
+    BOOL AdvanceGrowState(s32 funcArgument);
+    BOOL AdvanceShrinkState(s32 funcArgument);
+    BOOL AdvanceTimerThenShrinkState(s32 funcArgument);
     void StartSoundAboveUnlessRunning();
     BOOL AdvanceCurrentFuncOrDefault(s32 funcArgument);
     BOOL SetCurrentFunc(WaterlandUzuFn newFunc, s32 funcArgument);

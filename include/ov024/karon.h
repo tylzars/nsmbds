@@ -27,13 +27,13 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual BOOL TryPassExecuteGate();
-    virtual void ProcessExecuteResult(s32 a);
+    virtual void ProcessExecuteResult(s32 result);
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ReactToPlayerAttack();
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject);
     virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     virtual void RefreshNodePositionsAfterDraw();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback);

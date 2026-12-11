@@ -69,7 +69,7 @@ struct ObjectLinks : public ObjectTreeLink {
 class Process {
 public:
     static void *operator new(unsigned long size);
-    static void operator delete(void *p);
+    static void operator delete(void *memory);
     Process();
     virtual s32 TryInitOnCreate();
     virtual BOOL TryPassCreateGate();
@@ -79,10 +79,10 @@ public:
     virtual void ProcessDeleteResult(s32 state);
     virtual s32 AdvanceOnExecute();
     virtual BOOL TryPassExecuteGate();
-    virtual void ProcessExecuteResult(s32 a);
+    virtual void ProcessExecuteResult(s32 result);
     virtual s32 DrawObject();
     virtual s32 TryPassDrawGate();
-    virtual void ProcessDrawResult(s32 a);
+    virtual void ProcessDrawResult(s32 result);
     virtual void NotifyEndRequested();
     virtual BOOL TryCreateFittedHeap(u32 size, Heap *parentHeap);
     virtual BOOL TryCreateExactHeap(u32 size, Heap *parentHeap);

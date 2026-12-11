@@ -176,7 +176,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void ResetForStartCode(s32 a);
+    virtual void ResetForStartCode(s32 startCode);
     virtual ~MultiDropBinScene();
     void AdvanceTimerAndAlternatingOffset();
     void WriteBinMarkerTiles(s32 binIndex);
@@ -228,7 +228,7 @@ public:
     void AdvanceSpinnerTimerThenFall(s32 spinnerIndex);
     void AdvanceSpinnerRise(s32 spinnerIndex);
     void StartSpinnerRise();
-    void NopSpinnerStateHandler(s32 a);
+    void NopSpinnerStateHandler(s32 spinnerIndex);
     void AdvanceSpinner();
     void InitSpinner();
     void ClearSpinnerActiveAndShown();
@@ -261,7 +261,7 @@ public:
     void StartDropRiseFromBin(s32 binIndex);
     void DrawDrops();
     void AdvanceDropRiseThenStartMove(s32 dropIndex);
-    void NopDropStateHandler(s32 a);
+    void NopDropStateHandler(s32 dropIndex);
     void AdvanceDropIntoBin(s32 dropIndex);
     void AdvanceDropSeekBin(s32 dropIndex);
     void AdvanceDropFallThroughRows(s32 dropIndex);

@@ -99,7 +99,7 @@ class MaterialShapeModel {
 public:
     MaterialShapeModel();
     virtual ~MaterialShapeModel();
-    void DrawTwiceWithPolyAttr(MtxFx43 *matrix, s32 b, s32 c, s32 d, u8 polyAttrValue);
+    void DrawTwiceWithPolyAttr(MtxFx43 *matrix, s32 firstWord, s32 secondWord, s32 thirdWord, u8 polyAttrValue);
     void DrawMaterialShape(void *matrix, s32 b, void *threeWords, s32 materialIndex, s32 shapeIndex);
     void LocateModelAndTex(NNSG3dResFileHeader *modelFile, s32 modelIndex, NNSG3dResFileHeader *textureFile);
 

@@ -62,12 +62,12 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    BOOL AdvanceTowardStartHeight(s32 a);
-    BOOL AdvanceTowardRiddenHeight(s32 a);
-    BOOL AdvanceOneWayToRiddenHeight(s32 a);
-    BOOL AdvanceUntilRidden(s32 a);
-    BOOL AdvanceRemoved(s32 a);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    BOOL AdvanceTowardStartHeight(s32 funcArgument);
+    BOOL AdvanceTowardRiddenHeight(s32 funcArgument);
+    BOOL AdvanceOneWayToRiddenHeight(s32 funcArgument);
+    BOOL AdvanceUntilRidden(s32 funcArgument);
+    BOOL AdvanceRemoved(s32 funcArgument);
     BOOL TryEnterRemovedState();
     void StartParticlesAtTop();
     s32 GetRiderContactCode();

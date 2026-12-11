@@ -40,10 +40,10 @@ public:
     BOOL AdvanceMoveUntilWall(s32 handlerArg);
     BOOL ResetStateValueAndStartExplode();
     BOOL SetCurrentFunc(BombheiFn newFunc, s32 funcArgument);
-    BOOL AdvanceMoveFromParamVelocity(s32 a);
-    BOOL AdvanceWhileCarried(s32 a);
-    BOOL AdvanceExplodeAndBreakTiles(s32 a);
-    BOOL AdvanceMoveAndReverseAtWalls(s32 a);
+    BOOL AdvanceMoveFromParamVelocity(s32 funcArgument);
+    BOOL AdvanceWhileCarried(s32 funcArgument);
+    BOOL AdvanceExplodeAndBreakTiles(s32 funcArgument);
+    BOOL AdvanceMoveAndReverseAtWalls(s32 funcArgument);
     void SetFacingAndPushVelocity();
     BOOL TryExpireFuse();
     void AdvanceCurrentFunc(s32 funcArgument);

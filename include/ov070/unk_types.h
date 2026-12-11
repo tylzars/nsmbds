@@ -15,7 +15,7 @@ public:
     virtual ~KeronpaCreator() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
-    BOOL AdvanceCreateWhileInRect(s32 a);
+    BOOL AdvanceCreateWhileInRect(s32 funcArgument);
     s32 CreateChildAtRightEdge(ReactiveObject *slotObject);
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(KeronpaCreatorFn newFunc, s32 funcArgument);
@@ -48,10 +48,10 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject);
-    BOOL AdvanceFall(s32 a);
-    BOOL AdvanceBurst(s32 a);
-    BOOL AdvanceShootSegment(s32 a);
-    BOOL AdvanceChase(s32 a);
+    BOOL AdvanceFall(s32 funcArgument);
+    BOOL AdvanceBurst(s32 funcArgument);
+    BOOL AdvanceShootSegment(s32 funcArgument);
+    BOOL AdvanceChase(s32 funcArgument);
     void UpdateChaseVelocity();
     u16 RefreshAimAngle();
     void WriteOffsetToNearestPlayer(PlaneVector *offset);
@@ -101,9 +101,9 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     void CreateEmittersThenRequestEnd();
-    void SetVelocityFactorsFromAngle(s32 a);
+    void SetVelocityFactorsFromAngle(s32 angle);
 
     /* 3f4 */ ModelRender mKeronpaBodyNsbmd;
     /* 484 */ AnimationHolderBase mKeronpaBodyNsbtp;

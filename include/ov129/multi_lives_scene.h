@@ -37,7 +37,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void ResetForStartCode(s32 restartArg);
-    virtual BOOL TryAllowSceneFinish(s32 a);
+    virtual BOOL TryAllowSceneFinish(s32 callerState);
     virtual BOOL TryContinueVBlankWrite();
     void EnterUntilAtMostOneHasLives();
     void AdvanceBottomRaiseThenStartLaunch();

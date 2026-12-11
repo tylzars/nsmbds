@@ -93,7 +93,7 @@ public:
     void StartTopActorFrameUp();
     void DrawTopActor();
     void AdvanceTopFrameDown(s32 actorIndex);
-    void NopTopActorStateHandler(s32 a);
+    void NopTopActorStateHandler(s32 actorIndex);
     void AdvanceTopFrameUp(s32 actorIndex);
     void ClearTopActorCounter(s32 actorIndex);
     void AdvanceTopActor();
@@ -110,7 +110,7 @@ public:
     void ClearZoneActorFlags();
     void DrawEntranceActors();
     void AdvanceEntranceFrameDown(s32 actorIndex);
-    void NopEntranceActorStateHandler(s32 a);
+    void NopEntranceActorStateHandler(s32 actorIndex);
     void AdvanceEntranceFrameUp(s32 actorIndex);
     void ClearEntranceActorCounter(s32 actorIndex);
     void AdvanceEntranceActors();
@@ -127,9 +127,9 @@ public:
     void ReflectAtWalls(s32 pieceIndex);
     void DrawPieces();
     void AssignGridSlots();
-    void NopPieceStepHandler(s32 a);
+    void NopPieceStepHandler(s32 pieceIndex);
     void AdvanceMoveToGridSlot(s32 pieceIndex);
-    void NopStateHandler(s32 a);
+    void NopStateHandler(s32 pieceIndex);
     void AdvanceMoveOffScreen(s32 pieceIndex);
     void AdvanceMoveToSideEdge(s32 pieceIndex);
     void AdvanceByStep(s32 pieceIndex);
@@ -156,7 +156,7 @@ public:
     void ResetAll();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void ResetForStartCode(s32 a);
+    virtual void ResetForStartCode(s32 startCode);
     static PieceZoneSceneVoidNoArgFn GetAdvanceTimerThenMovePiecesToEdgeFunc();
     static PieceZoneSceneVoidNoArgFn GetSetFlagsOnceAndEnterStateFunc();
     static PieceZoneSceneIndexFn GetAdvanceLifeTimerAndMoveFunc();

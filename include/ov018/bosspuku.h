@@ -55,12 +55,12 @@ public:
     void ClearChild(s32 childIndex);
     Unk02130324 *CreateChild(s32 childIndex);
     void AdvanceCurrentFunc(s32 funcArgument);
-    BOOL AdvanceDefeatFog(s32 a);
-    BOOL AdvanceDefeatSquash(s32 a);
-    BOOL AdvanceJumpArc(s32 a);
-    BOOL AdvanceDiveThenRise(s32 a);
-    BOOL AdvanceMoveBetweenLimits(s32 a);
-    BOOL AdvanceUntilBitSet(s32 a);
+    BOOL AdvanceDefeatFog(s32 funcArgument);
+    BOOL AdvanceDefeatSquash(s32 funcArgument);
+    BOOL AdvanceJumpArc(s32 funcArgument);
+    BOOL AdvanceDiveThenRise(s32 funcArgument);
+    BOOL AdvanceMoveBetweenLimits(s32 funcArgument);
+    BOOL AdvanceUntilBitSet(s32 funcArgument);
     BOOL SetCurrentFunc(BosspukuFn newFunc, s32 funcArgument);
     void AddDamageAndStartHurt(s32 amount);
     static BOOL LoadBosspukuFiles();

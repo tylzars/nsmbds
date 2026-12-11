@@ -407,15 +407,15 @@ public:
     void StartShowingWins(PlayerPanel *panel);
     void DrawMarks(PlayerPanel *panel);
     void Update(PlayerPanel *panel);
-    BOOL EnterHiddenState(PlayerPanel *a);
+    BOOL EnterHiddenState(PlayerPanel *panel);
     void AdvanceNewMarkHidden(PlayerPanel *panel);
-    BOOL EnterNewMarkHiddenState(PlayerPanel *a);
+    BOOL EnterNewMarkHiddenState(PlayerPanel *panel);
     void AdvanceNewMarkShown(PlayerPanel *panel);
-    BOOL EnterNewMarkShownState(PlayerPanel *a);
+    BOOL EnterNewMarkShownState(PlayerPanel *panel);
     void AdvanceShrinkNewMark(PlayerPanel *panel);
-    BOOL EnterShrinkNewMarkState(PlayerPanel *a);
+    BOOL EnterShrinkNewMarkState(PlayerPanel *panel);
     void AdvanceShowWins(PlayerPanel *panel);
-    BOOL EnterShowWinsState(PlayerPanel *a);
+    BOOL EnterShowWinsState(PlayerPanel *panel);
     void EnterStateByIndex(s32 stateIndex, PlayerPanel *panel);
     void Init(PlayerPanel *panel);
 
@@ -471,9 +471,9 @@ public:
     BOOL EnterLastLifeHiddenState();
     void AdvanceWhilePlayerDying(PlayerPanel *panel);
     BOOL EnterRemoveLifeState();
-    void AdvanceBlinkShown(PlayerPanel *a);
+    void AdvanceBlinkShown(PlayerPanel *panel);
     BOOL EnterBlinkShownState();
-    void AdvanceBlinkHidden(PlayerPanel *a);
+    void AdvanceBlinkHidden(PlayerPanel *panel);
     BOOL func_ov052_02159e54();
     void AdvanceUntilPlayerDying(PlayerPanel *panel);
     void EnterStateByIndex(s32 stateIndex);
@@ -520,13 +520,13 @@ public:
 
     void DrawIcons(PlayerPanel *panel);
     void Update(PlayerPanel *panel, s32 winnerSlot);
-    void AdvanceSlideIconsApart(PlayerPanel *a, s32 b);
+    void AdvanceSlideIconsApart(PlayerPanel *panel, s32 winnerSlot);
     BOOL EnterSlideIconsApartState();
-    void AdvanceSlideIconsTogether(PlayerPanel *a, s32 b);
+    void AdvanceSlideIconsTogether(PlayerPanel *panel, s32 winnerSlot);
     BOOL EnterSlideIconsTogetherState();
-    void AdvanceBlinkShown(PlayerPanel *a, s32 b);
+    void AdvanceBlinkShown(PlayerPanel *panel, s32 winnerSlot);
     BOOL EnterBlinkShownState();
-    void AdvanceBlinkHidden(PlayerPanel *a, s32 b);
+    void AdvanceBlinkHidden(PlayerPanel *panel, s32 winnerSlot);
     BOOL EnterBlinkHiddenState();
     void AdvanceFollowCoinCount(PlayerPanel *panel, s32 winnerSlot);
     BOOL EnterFollowCoinCountState();

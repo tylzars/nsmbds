@@ -33,7 +33,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void func_v47();
-    virtual void StartDefeatedFlight(s32 a, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
+    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
     virtual void StartDefeatedFlightWithSound(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration);
     virtual void UpdateVerticalVelocityToTarget();
     void UpdateSegmentsAndHistory();
@@ -41,9 +41,9 @@ public:
     void IncrementHistoryIndices();
     void InitSegmentsAndHistory();
     void SetupAndAddColliders();
-    BOOL AdvanceRise(s32 a);
-    BOOL AdvanceSink(s32 a);
-    BOOL AdvanceGrowIn(s32 a);
+    BOOL AdvanceRise(s32 funcArgument);
+    BOOL AdvanceSink(s32 funcArgument);
+    BOOL AdvanceGrowIn(s32 funcArgument);
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(GessoFn newFunc, s32 funcArgument);
 

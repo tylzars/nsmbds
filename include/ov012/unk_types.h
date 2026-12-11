@@ -22,7 +22,7 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual ~SFlag();
 
-    BOOL AdvanceUntilPoleRunDoneThenRise(s32 a);
+    BOOL AdvanceUntilPoleRunDoneThenRise(s32 funcArgument);
     void AdvanceCurrentFuncOrDefault(s32 funcArgument);
     BOOL SetCurrentFunc(SFlagFn newFunc, s32 funcArgument);
 
@@ -42,9 +42,9 @@ public:
     virtual ~TileFollowerPlatform() {}
     virtual BOOL AdvanceNormalState();
 
-    BOOL AdvanceFollowTiles(s32 a);
-    BOOL AdvanceUntilRiddenThenFollow(s32 a);
-    BOOL AdvanceHiddenState(s32 a);
+    BOOL AdvanceFollowTiles(s32 funcArgument);
+    BOOL AdvanceUntilRiddenThenFollow(s32 funcArgument);
+    BOOL AdvanceHiddenState(s32 funcArgument);
     void StartTileFollower();
     BOOL IsPlayerOnLine();
     void AdvanceCurrentFunc(s32 funcArgument);

@@ -34,8 +34,8 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual void UpdateScalePulse();
     void RefreshNodePositionsAfterDraw();
-    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc a);
-    void SetRenderObjectUser(void *a);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc callbackFn);
+    void SetRenderObjectUser(void *userObject);
     BOOL AdvanceDefeatFinish();
     void UpdateDefeatParts();
     BOOL AdvanceDefeat();
@@ -96,7 +96,7 @@ public:
     void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     void DamageOrKnockBackPlayer(SlotPlayer *slotPlayer);
     void ResolveEnemyContact(Collider *a, ReactiveObject *b);
-    BOOL StartHurtOrDefeat(s32 a);
+    BOOL StartHurtOrDefeat(s32 isProjectileHit);
 
 // mGroundModel: jimen is Japanese for ground, from the name of its model file.
     /* 4bc */ ModelRender mGroundModel;

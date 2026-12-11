@@ -36,11 +36,11 @@ public:
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *otherObject);
     void AdvanceCurrentFunc(s32 funcArg);
-    BOOL AdvanceClearChildAndEnd(s32 a);
+    BOOL AdvanceClearChildAndEnd(s32 funcArgument);
     BOOL AdvanceDefeatedFall(s32 defeatKind);
-    BOOL AdvanceJumpArc(s32 a);
-    BOOL AdvanceDiveThenRise(s32 a);
-    BOOL AdvanceMoveBelowSurface(s32 a);
+    BOOL AdvanceJumpArc(s32 funcArgument);
+    BOOL AdvanceDiveThenRise(s32 funcArgument);
+    BOOL AdvanceMoveBelowSurface(s32 funcArgument);
     BOOL SetCurrentFunc(SurfaceJumperFn newFunc, s32 funcArg);
     SurfaceJumperFn JumpArcFromContact();
     SurfaceJumperFn MoveBelowFromInit();

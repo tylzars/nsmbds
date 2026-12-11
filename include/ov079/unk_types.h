@@ -29,7 +29,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     virtual void NotifyBeforeDraw();
     virtual void RefreshNodePositionsAfterDraw();
     BOOL AdvanceStrike();
@@ -43,7 +43,8 @@ public:
     void FlipAtViewEdge(s32 slot);
     BOOL IsBeyondViewEdge(s32 slot);
     void RefreshBodyColliders();
-    void RefreshSegmentBounds(Vector *firstNode, Vector *secondNode, s32 c, s32 d, s32 e, s32 f);
+    void RefreshSegmentBounds(Vector *firstNode, Vector *secondNode, s32 firstNodeMarginPlus, s32 firstNodeMarginMinus,
+                              s32 secondNodeMarginPlus, s32 secondNodeMarginMinus);
     void RefreshColliderBounds();
     void KnockBackCurrentPlayer();
     void StartDefeatedFlight();

@@ -49,7 +49,7 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceStepOnly(s32 a);
+    BOOL AdvanceStepOnly(s32 funcArgument);
     void AdvanceCurrentFuncOrDefault(s32 funcArgument);
     BOOL SetCurrentFunc(SandTornadoFn newFunc, s32 funcArgument);
 

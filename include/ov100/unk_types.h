@@ -56,16 +56,16 @@ public:
     virtual ~Lift() {}
     virtual s32 TryInitOnCreate();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceBalance(s32 a);
-    BOOL AdvanceHiddenBeforeBalance(s32 a);
-    BOOL AdvanceStepBackward(s32 a);
-    BOOL AdvancePauseBackward(s32 a);
-    BOOL AdvanceHiddenBeforePauseBackward(s32 a);
-    BOOL AdvanceStepForward(s32 a);
-    BOOL AdvancePauseForward(s32 a);
-    BOOL AdvanceHiddenBeforePauseForward(s32 a);
-    BOOL AdvanceSpin(s32 a);
-    BOOL AdvanceHiddenBeforeSpin(s32 a);
+    BOOL AdvanceBalance(s32 funcArgument);
+    BOOL AdvanceHiddenBeforeBalance(s32 funcArgument);
+    BOOL AdvanceStepBackward(s32 funcArgument);
+    BOOL AdvancePauseBackward(s32 funcArgument);
+    BOOL AdvanceHiddenBeforePauseBackward(s32 funcArgument);
+    BOOL AdvanceStepForward(s32 funcArgument);
+    BOOL AdvancePauseForward(s32 funcArgument);
+    BOOL AdvanceHiddenBeforePauseForward(s32 funcArgument);
+    BOOL AdvanceSpin(s32 funcArgument);
+    BOOL AdvanceHiddenBeforeSpin(s32 funcArgument);
     s32 GetSideBalance();
     void StartHide();
     void ResetToHomeAndStartScaleWave();
@@ -145,8 +145,8 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceSpinThenHold(s32 a);
-    BOOL AdvanceHoldThenSpin(s32 a);
+    BOOL AdvanceSpinThenHold(s32 funcArgument);
+    BOOL AdvanceHoldThenSpin(s32 funcArgument);
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(RLiftFn newFunc, s32 funcArgument);
 

@@ -82,7 +82,8 @@ public:
     BOOL TryInitPartModels();
     void SetRenderCallback(NNSG3dSbcCallBackFunc renderCallback);
     void SetRenderUserData(void *userData);
-    void Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d, u32 diffuseColor, u32 ambientColor, BOOL g);
+    void Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL drawFlag, u32 diffuseColor, u32 ambientColor,
+              BOOL drawUntexturedPass);
     void SetBodyPolygonModeTwo(ModelRender *modelRender);
     void SetPartPolygonModeTwo(ModelRender *modelRender);
     void SetBodyPolygonModeZero(ModelRender *modelRender);

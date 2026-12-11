@@ -12,7 +12,7 @@ class WavePlatform;
 class NLiftLineQuad {
 public:
     BOOL TryLocateNLiftLineTexture();
-    void DrawQuadAtPosition(Vector *position, s32 b, s32 angle);
+    void DrawQuadAtPosition(Vector *position, s32 scaleY, s32 angle);
 
     /* 00 */ TextureHolder mUnk_00;
     /* 08 */ TextureParams mUnk_08;

@@ -37,10 +37,10 @@ public:
     virtual s32 DrawObject();
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceUntilPlayerClaimed(s32 a);
-    BOOL AdvanceLaunchCorkThenReduceHeight(s32 a);
-    BOOL AdvanceGrowHeight(s32 a);
-    BOOL AdvanceUntilBellowsContact(s32 a);
+    BOOL AdvanceUntilPlayerClaimed(s32 funcArgument);
+    BOOL AdvanceLaunchCorkThenReduceHeight(s32 funcArgument);
+    BOOL AdvanceGrowHeight(s32 funcArgument);
+    BOOL AdvanceUntilBellowsContact(s32 funcArgument);
     BOOL TryClaimAttachedPlayer();
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(BellowsCorkParentFn newFunc, s32 funcArgument);
@@ -82,8 +82,8 @@ public:
     void UpdateBoundsTopAndJointScales(s32 topY);
     void UpdateJointScales(s32 a);
     s32 UpdateContactLevel();
-    void AdvanceCurrentFunc(s32 a);
-    BOOL SetCurrentFunc(ObjBellowsFn newFunc, s32 b);
+    void AdvanceCurrentFunc(s32 funcArgument);
+    BOOL SetCurrentFunc(ObjBellowsFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRender mObjBellowsNsbmd;
     /* 484 */ Bounds mUnk_484;
@@ -106,8 +106,8 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceMoveSpinAndEmit(s32 a);
-    BOOL AdvanceFirstStepOnly(s32 a);
+    BOOL AdvanceMoveSpinAndEmit(s32 funcArgument);
+    BOOL AdvanceFirstStepOnly(s32 funcArgument);
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(ObjCorkFn newFunc, s32 funcArgument);
 

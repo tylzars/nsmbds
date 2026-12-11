@@ -186,9 +186,9 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceStopped(s32 a);
-    BOOL AdvanceMoving(s32 a);
-    BOOL AdvanceUntilEnoughRiders(s32 a);
+    BOOL AdvanceStopped(s32 funcArgument);
+    BOOL AdvanceMoving(s32 funcArgument);
+    BOOL AdvanceUntilEnoughRiders(s32 funcArgument);
     void AdvanceRotationToward(s16 targetAngle);
     s32 ScanRidersAndDefeatGroupTwo(s32 *offsetSum, s32 *diveFlag, s32 *contactFlags);
     void AdvanceCurrentFunc(s32 funcArgument);
@@ -291,7 +291,7 @@ public:
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback);
     void SetRenderObjectUser(void *user);
     BOOL AdvanceMovingState(s32 a);
-    BOOL AdvanceUntilPlayerContact(s32 a);
+    BOOL AdvanceUntilPlayerContact(s32 funcArgument);
     void CarryFlaggedPlayers();
     void RecordSlotCarried(u32 slot);
     void AdvanceCurrentFunc(s32 funcArgument);

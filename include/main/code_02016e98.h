@@ -27,7 +27,7 @@ public:
     void AddTwoCanvasMainOamEntrySets();
     void AddTwoCanvasSubOamEntrySets();
     void AddCycleAndCanvasMainOamEntries();
-    void SetupMainCanvas(s32 *entryIndexPtr, u32 baseTile, u32 c);
+    void SetupMainCanvas(s32 *entryIndexPtr, u32 baseTile, u32 lhValue);
     void StopCycle();
     void AdvanceCycle();
     void StartCycle();
@@ -35,7 +35,7 @@ public:
     void SetupSubCanvas(s32 *entryIndexPtr, s32 firstPositionX, s32 firstPositionY);
     void SetupTwoMainCanvases(s32 firstPositionX, s32 firstPositionY, s32 secondPositionX, s32 secondPositionY);
     void SetupMainCanvasWrapper(s32 *entryIndexPtr);
-    void SetupTwoSubCanvases(u32 b, u32 c);
+    void SetupTwoSubCanvases(u32 isSelectedOpponentKindZero, u32 c);
     void SetupMainCanvasWithArgument(s32 *entryIndexPtr);
     void Reset();
     void Draw();

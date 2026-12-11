@@ -34,17 +34,17 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceTiltBonesUntilPlayerNear(s32 a);
+    BOOL AdvanceTiltBonesUntilPlayerNear(s32 funcArgument);
     void RefreshNodePosition();
     BOOL AdvanceCurrentFunc(s32 funcArgument);
-    BOOL AdvanceCreateKoopaJr(s32 a);
-    BOOL AdvanceUntilSignaled(s32 a);
-    BOOL AdvanceRotateToSecondAngle(s32 a);
-    BOOL AdvanceAnimationBeforeSecondAngle(s32 a);
-    BOOL AdvancePotSequence(s32 a);
-    BOOL AdvanceRotateToFirstAngle(s32 a);
-    BOOL AdvanceFlyBones(s32 a);
-    BOOL AdvanceAnimationBeforeFlyBones(s32 a);
+    BOOL AdvanceCreateKoopaJr(s32 funcArgument);
+    BOOL AdvanceUntilSignaled(s32 funcArgument);
+    BOOL AdvanceRotateToSecondAngle(s32 funcArgument);
+    BOOL AdvanceAnimationBeforeSecondAngle(s32 funcArgument);
+    BOOL AdvancePotSequence(s32 funcArgument);
+    BOOL AdvanceRotateToFirstAngle(s32 funcArgument);
+    BOOL AdvanceFlyBones(s32 funcArgument);
+    BOOL AdvanceAnimationBeforeFlyBones(s32 funcArgument);
     BOOL SetCurrentFunc(PotKoopaJrFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRenderAnimation mPotModel;

@@ -38,10 +38,10 @@ public:
     void RefreshAngle(s16 angle, u32 lineBits);
     u16 GetLineBits(u16 mask);
     BOOL IsWithinDistanceOfLineEnd(s32 maxDistance, s32 fromStart);
-    BOOL TrySnapToFlatLineWithBounds(PointLine *line, s32 topResult, s32 c, s32 wrapOffset);
-    BOOL TrySnapToCircleLowerHalf(CircleLine *line, s32 b, s32 c, s32 d);
-    BOOL TrySnapToCircleUpperHalf(CircleLine *line, s32 b, s32 c, s32 d);
-    BOOL TrySnapToThreePartLine(ThreePartLine *line, s32 topResult, s32 lineFlags, s32 d);
+    BOOL TrySnapToFlatLineWithBounds(PointLine *line, s32 topResult, s32 lineFlags, s32 wrapOffset);
+    BOOL TrySnapToCircleLowerHalf(CircleLine *line, s32 topResult, s32 lineFlags, s32 wrapOffset);
+    BOOL TrySnapToCircleUpperHalf(CircleLine *line, s32 topResult, s32 lineFlags, s32 wrapOffset);
+    BOOL TrySnapToThreePartLine(ThreePartLine *line, s32 topResult, s32 lineFlags, s32 wrapOffset);
     BOOL TrySnapToLineByKind(PointLine *line, BOOL topResult, BOOL lineFlags, BOOL extendEnds);
     BOOL TrySnapToLineByKindWithWrap(PointLine *line, BOOL topResult, BOOL lineFlags, BOOL extendEnds);
     BOOL TrySnapToSlopedLine(PointLine *line, BOOL topResult, u32 lineFlags, BOOL wrapOffset, BOOL extendEnds);

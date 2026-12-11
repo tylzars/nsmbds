@@ -34,18 +34,18 @@ public:
     virtual void DrawWithScale(Vec3 *a);
     virtual void DrawWithMatrixAndScale(MtxFx43 *matrix, Vec3 *scale);
     virtual void DrawWithoutTransformSetup();
-    BOOL InitModelRenderObject(NNSG3dResFileHeader *a, u32 b, s32 polygonId);
+    BOOL InitModelRenderObject(NNSG3dResFileHeader *modelFileData, u32 modelIndex, s32 polygonId);
     void DrawRenderObject();
     void FlushGlobalState();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc callbackFn, u8 *b, u8 c, u32 d);
     NNSG3dResMatData *GetMatData(u32 matIndex);
     NNSG3dResMat *GetMatBlock();
-    s32 GetMatIndexByName(u8 *a);
+    s32 GetMatIndexByName(u8 *name);
     NNSG3dResDict *GetNodeDict();
-    s32 GetNodeIndexByName(u8 *a);
-    BOOL TryGetNodeMatrix(s32 a, MtxFx43 *b);
-    BOOL TryGetNodePosition(s32 a, Vector *nodePosition);
-    BOOL TryRestoreNodeMatrix(s32 a);
+    s32 GetNodeIndexByName(u8 *name);
+    BOOL TryGetNodeMatrix(s32 nodeIndex, MtxFx43 *matrixOut);
+    BOOL TryGetNodePosition(s32 nodeIndex, Vector *nodePosition);
+    BOOL TryRestoreNodeMatrix(s32 nodeIndex);
     static void *operator new(unsigned long a);
 
     /* 04 */ NNSG3dRenderObj mRenderObject;
@@ -75,7 +75,7 @@ public:
     virtual void DrawWithoutTransformSetup();
     BOOL TryInitModelAndAnm(NNSG3dResFileHeader *modelFile, NNSG3dResFileHeader *animationFile, u32 modelIndex,
                             s32 animationIndex, s32 e);
-    void StartAnimation(s32 animationIndex, s32 b, s32 c, u16 d);
+    void StartAnimation(s32 animationIndex, s32 counterFlags, s32 animationSpeed, u16 startFrame);
     void SetNetNokonokoTexPlttBase(u32 materialIndex, u32 paletteIndex);
     void SetKabochanTexPlttBase(u32 materialIndex, s32 paletteIndex);
 
@@ -94,7 +94,7 @@ public:
     virtual ~AnimationHolder();
     void SetFrameIndex(s32 frame);
     void AdvanceAnimationFrame();
-    void StartAnimation(s32 a, u32 b, s32 c, u16 d);
+    void StartAnimation(s32 animationIndex, u32 counterFlags, s32 animationSpeed, u16 startFrame);
     BOOL InitAnimationObjectAndCounter(NNSG3dRenderObj *renderObject, void *animationFile, s32 animationIndex,
                                        NNSG3dResTex *textureResource);
     void RemoveAnimationObject();
@@ -113,8 +113,8 @@ class TextureHolder {
 public:
     TextureHolder();
     virtual ~TextureHolder();
-    BOOL TryReadPaletteBase(u32 *a, u32 b);
-    BOOL TryReadImageParam(u32 *a, u32 b);
+    BOOL TryReadPaletteBase(u32 *paletteBaseOut, u32 paletteIndex);
+    BOOL TryReadImageParam(u32 *imageParamOut, u32 textureIndex);
     BOOL LocateTexture(NNSG3dResFileHeader *textureFileData);
     TextureParams *WriteTextureParamsForRange(TextureParams *records, u32 flags, u32 index, u32 endIndex);
     u32 GetPlttBase(u32 index);
@@ -137,10 +137,11 @@ public:
     virtual void DrawWithoutTransformSetup();
     BOOL TryInitModelAndAnmEntries(NNSG3dResFileHeader *modelFile, NNSG3dResFileHeader *animationFile, u32 modelIndex,
                                    s32 animationIndex, s32 e);
-    void AddAnimationObjectEntry(AnimationObjectEntry *a);
-    void RemoveAnimationObjectEntry(AnimationObjectEntry *a);
+    void AddAnimationObjectEntry(AnimationObjectEntry *entry);
+    void RemoveAnimationObjectEntry(AnimationObjectEntry *entry);
     void AdvanceAnimationBlend();
-    void StartAnimationBlend(s32 animationIndex, s32 b, s32 c, s32 d, u16 e);
+    void StartAnimationBlend(s32 animationIndex, s32 blendCallsMinusOne, s32 counterFlags, s32 animationSpeed,
+                             u16 startFrame);
 
     /* 90 */ FrameCounter mFrameIndexCounter;
     /* 9c */ NNSG3dResFileHeader *mAnimationFile;

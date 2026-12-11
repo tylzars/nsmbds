@@ -19,7 +19,7 @@ public:
     Koopafire() {}
     virtual ~Koopafire();
     virtual s32 TryCreateModelsOrLocateTexture();
-    virtual void RequestEndOnEvent(ReactiveObject *a);
+    virtual void RequestEndOnEvent(ReactiveObject *other);
     BOOL AdvanceCurrentFunc(s32 funcArgument);
     s32 ResolvePlayerContact();
     BOOL AdvanceConstantLeftVelocity(s32 handlerArg);

@@ -26,7 +26,7 @@ public:
     virtual void NotifyEndRequested();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     BOOL AdvanceBarRotation();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(Firebar1Fn *newFuncEntry);

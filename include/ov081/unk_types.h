@@ -31,7 +31,7 @@ public:
     virtual void ReactToSpinJumpContact();
     virtual void ReactToBlueShellSlide();
     BOOL AdvanceShrinkCreateThenEnd(s32 a);
-    BOOL AdvanceRotateToSlotObjectAndSound(s32 a);
+    BOOL AdvanceRotateToSlotObjectAndSound(s32 funcArgument);
     void RefreshNodeOffsetPosition();
     void AdvanceCurrentFuncOrDefault(s32 funcArgument);
     BOOL SetCurrentFunc(PakkunWithBubbleFn newFunc, s32 funcArgument);
@@ -72,7 +72,7 @@ public:
     virtual void ReactToBlueShellSlide();
     BOOL AdvanceShrinkCreateThenEnd(s32 a);
     BOOL AdvanceFaceUntilAnimationEnds(s32 argument);
-    BOOL AdvanceRotateAndAddProjectile(s32 a);
+    BOOL AdvanceRotateAndAddProjectile(s32 funcArgument);
     void RefreshColliderNodePosition();
     void RefreshNodeOffsetPosition();
     void AdvanceCurrentFunc(s32 funcArgument);

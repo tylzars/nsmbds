@@ -34,8 +34,8 @@ public:
     virtual s32 Release();
     virtual s32 DrawObject();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceFall(s32 a);
-    BOOL AdvanceUntilRiddenThenFall(s32 a);
+    BOOL AdvanceFall(s32 funcArgument);
+    BOOL AdvanceUntilRiddenThenFall(s32 funcArgument);
     BOOL IsPlayerOnLine();
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(FallingQuadPlatformFn newFunc, s32 funcArgument);
@@ -59,8 +59,8 @@ public:
     virtual BOOL AdvanceNormalState();
     void DrawModelWithAngleZ();
     void NopDraw();
-    BOOL AdvanceShownState(s32 a);
-    BOOL AdvanceHiddenState(s32 a);
+    BOOL AdvanceShownState(s32 funcArgument);
+    BOOL AdvanceHiddenState(s32 funcArgument);
     BOOL TrySetAngleAccelerationFromRiders();
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(SeesawCurrentFn newFunc, s32 funcArgument);

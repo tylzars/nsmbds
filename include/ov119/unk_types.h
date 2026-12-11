@@ -32,7 +32,7 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
-    s32 GetNegatedY(s32 a);
+    s32 GetNegatedY(s32 x);
     BOOL IsSegmentOutOfBounds(s32 segmentIndex);
 
     /* 3f4 */ PathFollower mUnk_3f4;

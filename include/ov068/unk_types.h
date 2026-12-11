@@ -37,15 +37,15 @@ public:
     virtual void ReactToGroundPoundDive();
     virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *otherObject);
     virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject);
-    virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
+    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
     BOOL TryResolveContactAndSetFacing(ReactiveObject *otherObject);
-    BOOL AdvanceFlipFacingAndRotateYaw(s32 a);
-    BOOL AdvanceUpsideDownUntilRecovered(s32 a);
+    BOOL AdvanceFlipFacingAndRotateYaw(s32 funcArgument);
+    BOOL AdvanceUpsideDownUntilRecovered(s32 funcArgument);
     BOOL AdvanceRecoveryCountdown();
-    BOOL AdvanceMoveAlongCeiling(s32 a);
-    BOOL AdvanceMoveOnGround(s32 a);
+    BOOL AdvanceMoveAlongCeiling(s32 funcArgument);
+    BOOL AdvanceMoveOnGround(s32 funcArgument);
     void AdvanceUpsideDownPitchAndFunc(s32 funcArgument);
-    BOOL SetCurrentFunc(MetFn newFunc, s32 b);
+    BOOL SetCurrentFunc(MetFn newFunc, s32 funcArgument);
     MetFn FlipFacingAndRotateYawFromResolveContactWithPlayer();
     MetFn MoveAlongCeilingFromStartSlide();
     MetFn UpsideDownUntilRecoveredFromReactToGroundPoundDive();
@@ -117,8 +117,8 @@ public:
     virtual s32 ReactToHazard();
     virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *otherObject);
     virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
-    BOOL ReverseCrawlAndTurn(s32 a);
-    BOOL AdvanceCrawl(s32 a);
+    BOOL ReverseCrawlAndTurn(s32 funcArgument);
+    BOOL AdvanceCrawl(s32 funcArgument);
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(TogeMetBodyFn newFunc, s32 funcArgument);
 
@@ -171,8 +171,8 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject);
-    BOOL AdvanceElecHidden(s32 a);
-    BOOL AdvanceElecShown(s32 a);
+    BOOL AdvanceElecHidden(s32 funcArgument);
+    BOOL AdvanceElecShown(s32 funcArgument);
     void UpdateBobOffset();
     void AdvanceCurrentFuncOrDefault(s32 funcArgument);
     BOOL SetCurrentFunc(BilikyuFn newFunc, s32 funcArgument);

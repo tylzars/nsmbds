@@ -23,7 +23,7 @@ public:
     virtual void ReactToMovingPlayer();
     virtual void func_v47();
     virtual void ReactToGroundPoundDive();
-    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject);
     virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     BOOL AdvanceRemoveColliderRotateXThenEnd();
     BOOL AdvanceTimerThenEnterByPlayer();

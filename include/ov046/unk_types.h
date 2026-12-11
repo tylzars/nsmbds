@@ -27,7 +27,7 @@ public:
     virtual s32 ReactToHazard();
     virtual void ReactToProjectile();
     virtual void ReactToStomp();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *otherObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject);
     virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
     virtual void NotifyBeforeDraw();
     virtual void RefreshNodePositionsAfterDraw();

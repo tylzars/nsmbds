@@ -60,8 +60,8 @@ public:
     virtual void ProcessCreateResult(s32 createResult);
     virtual void ProcessDeleteResult(s32 deleteResult);
     virtual void StampLinePoint(s32 centerColumn, s32 centerRow, s32 color, s32 size);
-    virtual void ResetForStartCode(s32 a);
-    virtual BOOL TryAllowSceneFinish(s32 a);
+    virtual void ResetForStartCode(s32 startCode);
+    virtual BOOL TryAllowSceneFinish(s32 callerState);
     virtual void NotifyDealCycleReached();
     virtual s32 UpdateBeforeGeometryFlush() = 0;
     virtual BOOL TryContinueFrameStart() = 0;
@@ -71,7 +71,7 @@ public:
     virtual s32 GetScreenMode() = 0;
     virtual s32 GetOpenCount() = 0;
 
-    void ResetWithStartCode(s32 a);
+    void ResetWithStartCode(s32 startCode);
     void DrawLine(s32 startColumn, s32 startRow, s32 endColumn, s32 endRow, s32 color, s32 size);
     void ResetDrawingBg(u8 isMainDrawn, s32 bgIndex, s32 paletteBank);
 

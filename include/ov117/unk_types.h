@@ -51,7 +51,7 @@ public:
     BOOL AdvanceUntilNearestOutOfRange(s32 a);
     BOOL AdvanceRotateAway(s32 a);
     BOOL AdvanceUntilContactThenRotate(s32 a);
-    BOOL SetCurrentFunc(WBenFn newFunc, s32 b);
+    BOOL SetCurrentFunc(WBenFn newFunc, s32 funcArgument);
     WBenFn GetAdvanceUntilContactThenRotateAfterRotateBackFacing6();
     WBenFn GetAdvanceQuiverFunc();
     WBenFn GetAdvanceUntilContactThenRotateAfterRotateBackFacing4();

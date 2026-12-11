@@ -55,7 +55,7 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceAnimationAndSound(s32 a);
+    BOOL AdvanceAnimationAndSound(s32 funcArgument);
     void AdvanceCurrentFuncOrDefault(s32 funcArgument);
     BOOL SetCurrentFunc(Burner1x3Fn newFunc, s32 funcArgument);
 
@@ -91,8 +91,8 @@ public:
     void UpdateColliderUp();
     void UpdateColliderLeft();
     void UpdateColliderRight();
-    BOOL AdvanceBurnerShown(s32 a);
-    BOOL AdvanceBurnerHidden(s32 a);
+    BOOL AdvanceBurnerShown(s32 funcArgument);
+    BOOL AdvanceBurnerHidden(s32 funcArgument);
     void AdvanceCurrentFuncOrDefault(s32 funcArgument);
     BOOL SetCurrentFunc(Burner1x6Fn newFunc, s32 funcArgument);
 
@@ -125,7 +125,7 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void UpdateColliderAndPointsFromAngle();
-    BOOL AdvanceRotationState(s32 a);
+    BOOL AdvanceRotationState(s32 funcArgument);
     void AdvanceCurrentFuncOrDefault(s32 funcArgument);
     BOOL SetCurrentFunc(ITekkyuFn newFunc, s32 funcArgument);
 

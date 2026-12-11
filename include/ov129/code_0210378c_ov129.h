@@ -181,7 +181,7 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void ResetForStartCode(s32 a);
+    virtual void ResetForStartCode(s32 startCode);
     virtual s32 TryContinueFrameStart();
     virtual BOOL TryContinueVBlankWrite();
     virtual s32 UpdateOnVBlank();
