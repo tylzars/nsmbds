@@ -658,18 +658,6 @@ static inline BOOL func_ov013_02132570_inline(u16 value) {
     return value == 0;
 }
 
-static inline BOOL func_021388a8_v20_inline(const KoopaNewFnWordsView *firstRecord,
-                                            const KoopaNewFnWordsView *secondRecord) {
-    const KoopaNewFnWordsView *firstRecordCopy = firstRecord;
-    const KoopaNewFnWordsView *secondRecordCopy = secondRecord;
-    BOOL isDifferent = TRUE;
-    if (firstRecordCopy->mUnk_00 == secondRecordCopy->mUnk_00) {
-        if (firstRecordCopy->mUnk_04 == secondRecordCopy->mUnk_04 || firstRecordCopy->mUnk_00 == 0) {
-            isDifferent = 0;
-        }
-    }
-    return isDifferent == 0;
-}
 
 BOOL KoopaNew::NopTryInterrupt() {
     return FALSE;
@@ -3717,9 +3705,8 @@ BOOL KoopaNew::AdvanceNormalState() {
     if (mIsEdgeZoomRequested != 0) {
         RequestEdgeZoom(mPos.x);
     }
-    KoopaNewFnWordsView listedFuncs;
-    listedFuncs.mFunc = GetAdvanceUntilFlagFunc();
-    if (!func_021388a8_v20_inline((const KoopaNewFnWordsView *) &mCurrentFunc, &listedFuncs) && mEndProgress != 2) {
+    KoopaNewCurrentFn listedFuncs = GetAdvanceUntilFlagFunc();
+    if (!func_ov013_02137a14_inline_fn(&mCurrentFunc, &listedFuncs) && mEndProgress != 2) {
         Vector focusPos;
         focusPos.SetComponents(mHeadPos.x, mHeadPos.y - 0x8000, mHeadPos.z);
         {

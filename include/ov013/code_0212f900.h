@@ -15,15 +15,6 @@ class KoopaNew;
 
 typedef BOOL (KoopaNew::*KoopaNewBoolNoArgFn)();
 
-struct KoopaNewFnWordsView {
-    union {
-        KoopaNewCurrentFn mFunc;
-        struct {
-            /* 00 */ s32 mUnk_00;
-            /* 04 */ s32 mUnk_04;
-        };
-    };
-};
 
 struct BoundEdgeOffsetTable {
     /* 00 */ s32 mOffsets[2][2];

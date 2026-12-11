@@ -67,7 +67,7 @@ s32 StaffrollScene::TryInitOnCreate() {
     gDispcntLayerBits = 0x11;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     gIsAlternateFileSlotsActive = 0;
-    gCameraObject = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_FIXED_ORTHOGRAPHIC_CAMERA, this, 0, 0);
+    gCameraObject = (CameraPose *) CreateChildOrNullIfEndRequested(PROCESS_KIND_FIXED_ORTHOGRAPHIC_CAMERA, this, 0, 0);
     gViewWidth[0] = 0x100000;
     gViewHeight[0] = 0xc0000;
     StaffrollSceneClearQueuedUploads();

@@ -20,11 +20,11 @@ public:
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual BOOL AdvanceNormalState();
+    static void RecordContactByIndex(Collider *ownCollider, Collider *otherCollider);
     BOOL AdvanceStrike(s32 funcArgument);
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(ThunderJugemLightningFn newFunc, s32 funcArgument);
     void SetOwner(ThunderJugem *owner);
-    static void RecordContactByIndex(Collider *ownCollider, Collider *otherCollider);
 
     /* 3f4 */ ThunderJugemLightningFn mCurrentFunc;
     /* 3fc */ ThunderJugem *mOwner;

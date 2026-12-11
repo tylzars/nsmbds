@@ -11,6 +11,7 @@ class CircleLine;
 
 class LineAttachment;
 
+class TileContact;
 class ReactiveObject;
 
 class WorldObject;
@@ -52,7 +53,7 @@ public:
     /* 0c */ LineAttachment *mNextObject;
     /* 10 */ PointLine *mLine;
     /* 14 */ PointLine *mFoundLine;
-    /* 18 */ void *mTileContact;
+    /* 18 */ TileContact *mTileContact;
     /* 1c */ PlaneVector mCenterOffset;
     /* 28 */ s32 mLineDistance;
     /* 2c */ s16 mAngle;

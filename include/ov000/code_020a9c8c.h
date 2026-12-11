@@ -5,6 +5,7 @@
 
 class Vector;
 
+class TileContact;
 class TileMapView;
 
 struct UndersideSlopeProfile {
@@ -14,8 +15,8 @@ struct UndersideSlopeProfile {
 };
 
 u32 GetTileValueAt(u32 coordColumn, u16 coordRow);
-BOOL TrySetBestTileType(void *tileContactPtr, s32 tileType);
-BOOL TryGetTopBounds(void *tileContactPtr, Vector *out);
+BOOL TrySetBestTileType(TileContact *tileContactPtr, s32 tileType);
+BOOL TryGetTopBounds(TileContact *tileContactPtr, Vector *out);
 
 class TileMapView;
 extern "C" {

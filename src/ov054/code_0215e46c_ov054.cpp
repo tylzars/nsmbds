@@ -209,7 +209,7 @@ void CourseScene::InitCourseSetup() {
                              &gSlotEntryPositions[slotIndex], nullRotation);
         }
     }
-    gCameraObject = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_COURSE_CAMERA, this, 0, 0);
+    gCameraObject = (CameraPose *) CreateChildOrNullIfEndRequested(PROCESS_KIND_COURSE_CAMERA, this, 0, 0);
     InitFogAndClearTables();
     NopAfterFogInit();
     gScreenTransitionHolder.mScreenTransition.SetupTransition(SCREEN_TRANSITION_MODE_DRAWN_MODEL, 0, 0);

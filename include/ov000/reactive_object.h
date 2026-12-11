@@ -36,14 +36,13 @@ struct SecondContactRecord {
 class SlotPlayer;
 extern SlotPlayer *(*gNearestFinder)(s32 goalColumn, s32 goalRow, void *outColumn, void *outRow);
 
-extern "C" {}
 struct ParticleEmitter;
 BOOL AddTransientForSlotToPool(s8 kind, Vector *pos, s8 slotIndex);
 BOOL TryAddPosXAndFlagDirection(SlotPlayer *slotPlayer, s32 delta);
 void TryAddClampedPosX(SlotPlayer *slotPlayer, s32 delta);
 BOOL IsSpeedTableIndexOne(SlotPlayer *slotPlayer);
 Vector GetSlotPlayerNodePosRaised(SlotPlayer *slotPlayer);
-BOOL GetTileContactMaskedFlags(void *tileContact);
+BOOL GetTileContactMaskedFlags(TileContact *tileContact);
 class Rotation;
 class Process;
 Process *CreateWithStartValues(u16 kind, u32 param, Vector *position, Rotation *rotation, s32 *scale, s8 *ownerSlot);
@@ -239,8 +238,8 @@ public:
     void EnterState4AndClearContactHandler();
     u8 IsRightOfOther(WorldObject *other);
     void AddTransientAtOffsetToPool(s32 offsetX, s32 offsetY, u32 c);
-    CreatedObjectView *CreateContentObjectWithSound(Vector *position, u32 b, u32 slot, u32 startValues, u8 e);
-    CreatedObjectView *CreateContentObjectBySlotSide(Vector *position, u32 b, u32 slot, u32 startValues, u8 e, u8 f);
+    Process *CreateContentObjectWithSound(Vector *position, u32 b, u32 slot, u32 startValues, u8 e);
+    Process *CreateContentObjectBySlotSide(Vector *position, u32 b, u32 slot, u32 startValues, u8 e, u8 f);
     SlotPlayer *FindNearestSlotObject(void *horizontalOut, void *verticalOut);
     BOOL IsAnySlotObjectInSameRect();
     void PlaceAtCarrier(s32 depth, s32 vertical, s32 horizontal);
@@ -274,7 +273,8 @@ public:
     };
     /* 33e */ u8 pad_33e[2];
     /* 340 */ s32 mBehaviorState;
-    /* 344 */ u8 pad_344[0x34c - 0x344];
+    /* 344 */ u8 pad_344[4];
+    /* 348 */ s32 mUnk_348;
     /* 34c */ s32 mStompSoundId;
     /* 350 */ s32 mRippleAmplitudeIndex;
     /* 354 */ u32 mThrowRequestBits;
@@ -331,7 +331,6 @@ public:
 
 class SlotPlayer;
 
-extern "C" {}
 
 u16 GetProcessKindByKindIndex(u32 index);
 u16 *GetObjectKindRecord(u32 index);
@@ -425,23 +424,19 @@ struct ReactiveObjectCreationView {
     /* 3e0 */ u8 mUnk_3e0;
 };
 
-union CreationFlagMask {
-    u64 mUnk_00;
-};
 
 union CreationFlagHandles {
     u16 mUnk_00;
     u8 mUnk_00b[2];
 };
 
-extern "C" {}
 
 void InitFogAndClearTables(void);
 void ResetPrevViewAndCreateEntryObjects(s32 slot);
 void DecrementEntryTimersAndClearFlags(void);
-ReactiveObjectCreationView *CreateObjectByKind(u32 kindIndex, u32 startValues, Vector *position);
-ReactiveObjectCreationView *CreateObjectFromEntry(ObjectEntry *entry, ObjectKindRow *kindRow, u8 *entryFlags,
-                                                  u16 *entryTimer, u8 containingRectId, s32 f);
+ReactiveObject *CreateObjectByKind(u32 kindIndex, u32 startValues, Vector *position);
+ReactiveObject *CreateObjectFromEntry(ObjectEntry *entry, ObjectKindRow *kindRow, u8 *entryFlags,
+                                      u16 *entryTimer, u8 containingRectId, s32 f);
 BOOL IsEntryInSlotView(ObjectEntry *entry, ObjectKindRow *kindRow, s32 slot);
 void CreateEntriesAtEdge(EntryScanRange *scanRange, s32 slot, s32 isZoomUnchanged);
 void CreateEntryObjectsForSlotView(s32 slot);
@@ -571,7 +566,7 @@ extern u32 gGlobalReactionFlags;
 extern s32 gPrevEntryViewLeft[2];
 extern s32 gPrevEntryEdgeX[2];
 extern u32 gKnockUpRectMasks[2];
-extern CreationFlagMask gCreationFlagMask;
+extern u64 gCreationFlagMask;
 extern s32 gPrevEntryEdgeY[2];
 extern s32 gPrevEntryViewTop[2];
 extern u8 gRedCoinCounts[8];

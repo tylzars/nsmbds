@@ -3,6 +3,7 @@
 #include "types.h"
 
 class TileMapViewProcess;
+class Process;
 class SubScreen;
 
 extern u32 gTenPaletteSize;
@@ -20,7 +21,7 @@ void AdvanceThirdRowOffsetShrink(void);
 void AdvanceTimerThenZeroProgressOffsets(void);
 void AdvanceRowOffsetsGrowThenWrite(void);
 
-TileMapViewProcess *CreateTileMapViewProcess(void);
+Process *CreateTileMapViewProcess(void);
 void UploadSubObjGraphicsAndPalette(void);
 void UploadMenuOptionSubObjGraphics(void);
 void LoadSubObjGraphicsFiles(void);

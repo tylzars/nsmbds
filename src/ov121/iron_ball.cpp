@@ -194,7 +194,7 @@ s32 IronBall::TryInitOnCreate() {
         return 0;
     }
     if (gCreationFlagHandles.mUnk_00b[0] != 0) {
-        if ((gCreationFlagMask.mUnk_00 & gFlags) != 0) {
+        if ((gCreationFlagMask & gFlags) != 0) {
             return 0;
         }
     }

@@ -383,7 +383,7 @@ s32 RideHeightMushroom::TryInitOnCreate() {
     mMovesBothWays = movesBothWays;
     mDrawFunc = &RideHeightMushroom::FlushBufferAndDrawAtPosition;
     mCurrentFunc = 0;
-    if (gCreationFlagMask.mUnk_00 != 0) {
+    if (gCreationFlagMask != 0) {
         mIsFlagControlled = 1;
         SetCurrentFunc(&RideHeightMushroom::AdvanceRemoved, 0);
     } else {

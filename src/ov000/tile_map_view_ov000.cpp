@@ -6406,7 +6406,7 @@ BOOL TileMapView::UpdateStuckWatch() {
 u16 *gSecondBg1LineScrollBuffer;
 Vector gSlotViewCenterPos[2];
 u8 *gTileImageFileBuffer;
-volatile u16 gBg1LineScrollKinds[2];
+u16 gBg1LineScrollKinds[2];
 u8 gQuadGridValuesTilePairs[4] = {0x5e, 0x5a, 0x0, 0x0};
 s32 gFocusCenterY;
 u16 data_ov000_020c7244[2] = {0xa, 0xa};

@@ -285,7 +285,7 @@ void Surface::InitSurface() {
     mPrevViewLeft = gViewLeft[slot];
     if ((parameter & 0xff000000) != 0) {
         SetState(SURFACE_STATE_WAVE);
-    } else if (gCreationFlagMask.mUnk_00 != 0) {
+    } else if (gCreationFlagMask != 0) {
         SetState(SURFACE_STATE_MOVE_BY_FLAGS);
     } else {
         SetState(SURFACE_STATE_MOVE_CLAMPED_TO_VIEW);
@@ -302,7 +302,7 @@ void Surface::InitSurface() {
     mScale.z = 0x1000;
     mOffsetLimit = (parameter & 0xff00) << 8;
     mRaisedFlagBits = 0;
-    mFirstFlagBit = gCreationFlagMask.mUnk_00;
+    mFirstFlagBit = gCreationFlagMask;
 }
 
 BOOL Surface::TryInitWater() {
@@ -340,7 +340,7 @@ BOOL Surface::TryInitLava() {
     }
     InitSurface();
     gSurfaceWaves.SetupRowOrHalt(&mTextureAnimation, 1);
-    if (gCreationFlagMask.mUnk_00 != 0) {
+    if (gCreationFlagMask != 0) {
         SetState(SURFACE_STATE_MOVE_BY_FLAGS);
     } else {
         SetState(SURFACE_STATE_MOVE_CLAMPED_TO_VIEW);
@@ -357,7 +357,7 @@ BOOL Surface::TryInitLava() {
     AdvanceNormalState();
     UpdateHorizontalPos();
     RequestEndIfOutOfBounds(2);
-    if (gIsRememberedGameStateSet != 0 && mSpeedPerCall != 0 && gCreationFlagMask.mUnk_00 == 0) {
+    if (gIsRememberedGameStateSet != 0 && mSpeedPerCall != 0 && gCreationFlagMask == 0) {
         s32 viewSlot = gCurrentSlot;
         mOffsetY = -(gViewTop[viewSlot] + gViewHeight[viewSlot]);
         mOffsetY = mOffsetY - mPos.y;

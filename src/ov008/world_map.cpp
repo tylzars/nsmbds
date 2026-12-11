@@ -558,7 +558,8 @@ s32 WorldMap::TryInitOnCreate() {
             }
         } else {
             mKinokoIndex = v6;
-            if ((u16) (gSaveCache.mWorldFlags.mWords[worldIndex] & WORLD_FLAG_KINOKO_SET) != 0) {
+            u16 kinokoSetFlag = gSaveCache.mWorldFlags.mWords[worldIndex] & WORLD_FLAG_KINOKO_SET;
+            if (kinokoSetFlag != 0) {
                 if ((gWorldMapFlags & 0x100) != 0 && courseIndex == 0) {
                     mKinokoFlags[i] = 15;
                     mIsKinokoRemovePending = 1;
@@ -567,7 +568,8 @@ s32 WorldMap::TryInitOnCreate() {
                     mKinokoFlags[i] = 27;
                 }
             } else if ((gWorldMapFlags & 0x100) != 0) {
-                if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & WORLD_MAP_NODE_BIT_KINOKO_SET) != 0) {
+                u16 kinokoSetBit = gCurrentNodes[gSaveCache.mCourseIndex].mBits & WORLD_MAP_NODE_BIT_KINOKO_SET;
+                if (kinokoSetBit != 0) {
                     s32 valueMod100 = gTimeRemainingRoundedUp % 100;
                     for (v6 = 1; v6 < 10; v6++) {
                         if (v6 * 11 == valueMod100) {
@@ -679,7 +681,7 @@ s32 WorldMap::TryInitOnCreate() {
             mUnk_22e2 = 1;
         }
     }
-    SetNodeKindFromNode((s32) this, courseIndex);
+    SetNodeKindFromNode(this, courseIndex);
     if ((gWorldMapFlags & 0x100) != 0 &&
         (u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][courseIndex] & 0x80) != 0) {
         for (i = 0; i < 4; i++) {
@@ -1513,7 +1515,7 @@ void WorldMap::AdvanceTravel() {
     FinishCursorFrame();
     SetState(WORLD_MAP_STATE_INPUT);
     gSaveCache.mCourseIndex = mDestinationNode;
-    SetNodeKindFromNode((s32) this, mDestinationNode);
+    SetNodeKindFromNode(this, mDestinationNode);
     RefreshRoamingKindAndEnableHandlers();
     gWorldMapFlags = gWorldMapFlags & ~0x20;
     SetStuckWatchMode(gCurrentNodes[gSaveCache.mCourseIndex].mFlatItemIndex);
@@ -3248,16 +3250,16 @@ void WorldMap::ApplyPathAlphaAndPolygonId(NNSG3dRS *renderState) {
     NNS_G3dMdlSetMdlPolygonIDAll(mMapNsbmdPtr->mModelResource, mPathPolygonIds[3]);
 }
 
-static inline void AddTargetVelocityStartingAtY(Vector *vector, WorldObject *worldObject) {
+static inline void AddTargetVelocityStartingAtY(Vector *vector, CameraPose *cameraPose) {
     Vec3 *vecStartingAtY = PTR_AT(Vec3, vector, 4);
-    VEC_Add(vecStartingAtY, &worldObject->mTargetVelocity, vecStartingAtY);
+    VEC_Add(vecStartingAtY, &cameraPose->mCamPos, vecStartingAtY);
 }
 
 void WorldMap::DrawWindow(s32 windowScale) {
     Vector position;
     Vector scale;
     s32 windowScaleY;
-    WorldObject *cameraObject = gCameraObject;
+    CameraPose *cameraObject = gCameraObject;
     position.x = 0;
     position.y = 0;
     position.z = -0x10000;
@@ -3274,7 +3276,7 @@ void WorldMap::DrawWindow(s32 windowScale) {
     AddTargetVelocityStartingAtY(&position, cameraObject);
     translationY = position.y;
     WriteTranslationMatrix(matrix, position.x, translationY, position.z);
-    Rotation *cameraRotation = PTR_AT(Rotation, cameraObject, 0xfc);
+    Rotation *cameraRotation = &cameraObject->mRotation;
     cameraAngleZ = cameraRotation->mAngleZ;
     ConcatRotationsYXZ(matrix, cameraRotation->mAngleX, cameraRotation->mAngleY, cameraAngleZ);
     NNS_G3dMdlSetMdlAlphaAll(mWindowNsbmd.mModelResource, mWindowScaleAndAlpha.z >> 4);

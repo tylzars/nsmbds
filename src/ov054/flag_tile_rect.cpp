@@ -165,7 +165,7 @@ s32 FlagTileRect::TryInitOnCreate() {
         mRowCount = mRowCount + 1;
     }
     mIsInverted = (packedFields >> 8) & 0xf;
-    mPrevFlagBits = gCreationFlagMask.mUnk_00 & gFlags;
+    mPrevFlagBits = gCreationFlagMask & gFlags;
     if (mPrevFlagBits != 0) {
         if (mIsInverted == 0) {
             RefreshTiles(0, 1);

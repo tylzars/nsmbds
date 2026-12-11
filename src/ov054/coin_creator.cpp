@@ -83,7 +83,7 @@ s32 CoinCreator::TryInitOnCreate() {
     u32 packedParams = mCreationParam;
     mUsesGlobalCount = (packedParams >> 28) & 0xf;
     if (mUsesGlobalCount == 0 && gCreationFlagHandles.mUnk_00 != 0) {
-        if ((gCreationFlagMask.mUnk_00 & gFlags) != 0) {
+        if ((gCreationFlagMask & gFlags) != 0) {
             return 0;
         }
     }

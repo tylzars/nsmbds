@@ -808,7 +808,7 @@ void Block::SetupTileForm() {
 
 BOOL Block::TryEnterStartState() {
     if (mIsFlagInverted == 0) {
-        if ((gCreationFlagMask.mUnk_00 & gFlags) != 0) {
+        if ((gCreationFlagMask & gFlags) != 0) {
             if (mDurationTens == 0) {
                 return FALSE;
             }
@@ -822,7 +822,7 @@ BOOL Block::TryEnterStartState() {
         if (gFlags == 0) {
             flagsAreClear = 1;
         }
-        if ((gCreationFlagMask.mUnk_00 & flagsAreClear) != 0) {
+        if ((gCreationFlagMask & flagsAreClear) != 0) {
             if (mDurationTens == 0) {
                 return FALSE;
             }
@@ -967,7 +967,7 @@ s32 Block::TryInitOnCreate() {
         mFlagIndex = 0;
     }
     if (gCreationFlagHandles.mUnk_00b[1] != 0) {
-        gCreationFlagMask.mUnk_00 &= ~((u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1));
+        gCreationFlagMask &= ~((u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1));
     }
     if (mIsTileKind == 0) {
         mUnk_5e6 = ComputeStateDrawFlags(0);

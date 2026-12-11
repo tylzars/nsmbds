@@ -38,7 +38,7 @@ void NopGoalFlagTopContact(void) {}
 
 void NopGoalFlagSideContact(void) {}
 
-void Collider::FlagTopContactOnGoalFlag(Collider *ownerCollider, Collider *otherCollider) {
+void GoalFlag::FlagTopContactOnGoalFlag(Collider *ownerCollider, Collider *otherCollider) {
     SlotPlayer *player = (SlotPlayer *) otherCollider->mOwner;
     GoalFlag *goalFlag = (GoalFlag *) ownerCollider->mOwner;
     if (!func_ov012_0212fcac_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
@@ -46,7 +46,7 @@ void Collider::FlagTopContactOnGoalFlag(Collider *ownerCollider, Collider *other
     }
 }
 
-void Collider::StopPlayerAtGoalFlag(Collider *ownerCollider, Collider *otherCollider) {
+void GoalFlag::StopPlayerAtGoalFlag(Collider *ownerCollider, Collider *otherCollider) {
     SlotPlayer *player = (SlotPlayer *) otherCollider->mOwner;
     if (func_ov012_0212fcac_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         return;
@@ -383,7 +383,7 @@ s32 GoalFlag::Release() {
 
 GoalFlagFn gGoalFlagKnockedAwayFuncEntry;
 const ColliderParams gGoalFlagBlockerColliderParams = {
-    0x8000, 0x210000, 0x6000, 0x180000, 4, 0, 3, 0, 0, Collider::StopPlayerAtGoalFlag};
+    0x8000, 0x210000, 0x6000, 0x180000, 4, 0, 3, 0, 0, GoalFlag::StopPlayerAtGoalFlag};
 GoalFlagFn gGoalFlagLowerFlagFuncEntry;
 GoalFlagFn gGoalFlagAtBottomFuncEntry;
 const u16 gGoalFlagAwardHandles[8] = {8, 7, 6, 5, 4, 3, 2, 1};
@@ -392,7 +392,7 @@ BoundsRecord gGoalFlagBoundsRecord = {
 const s32 gGoalFlagKnockedVelocityXByFacing[2] = {-0x4000, 0x4000};
 const ColliderParams gGoalFlagColliderParams = {0, 0x48000, 0x3000, 0x48000, 4, 0, 3, 0, 0, 0};
 const ColliderParams gGoalFlagTopColliderParams = {0, 0x93000, 0x3000, 0x3000, 4,
-                                                   0, 3,       0,      0,      Collider::FlagTopContactOnGoalFlag};
+                                                   0, 3,       0,      0,      GoalFlag::FlagTopContactOnGoalFlag};
 
 struct Init {
     Init() {

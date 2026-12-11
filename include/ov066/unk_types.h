@@ -29,7 +29,7 @@ public:
     BOOL AdvanceCreateWhileInRect();
     void SetChildFlagIfNotNull(ReactiveObject *childObject);
     void CreateChildWhenAbsentAndTimerEnds(SlotPlayer *player, s32 slotIndex);
-    ReactiveObjectCreationView *CreateChildAtRightEdge(SlotPlayer *player);
+    ReactiveObject *CreateChildAtRightEdge(SlotPlayer *player);
     BOOL IsInsideRect(SlotPlayer *slotPlayer);
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(JugemCreatorFn *newFuncEntry);

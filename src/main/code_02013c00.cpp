@@ -15,8 +15,8 @@
 const u32 gModelIndices[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 8};
 u8 gCharacterShapeIndices[4] = {3, 4, 0, 0};
 
-static inline void AddWorldObjectVelocityToPosition(Vector *position, WorldObject *worldObject) {
-    VEC_Add(position, &worldObject->mVelocity, position);
+static inline void AddWorldObjectVelocityToPosition(Vector *position, CameraPose *cameraPose) {
+    VEC_Add(position, &cameraPose->mCamTarget, position);
 }
 
 ScreenTransition::ScreenTransition() {}
@@ -39,7 +39,7 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
     Vector scale;
     s16 h;
     s32 scaleFactor = gCameraZoom;
-    WorldObject *cameraObject = gCameraObject;
+    CameraPose *cameraObject = gCameraObject;
     s32 currentSlot;
 
     scale.x = MUL_FIXED12_ROUNDED(scaleAndLevel[0], scaleFactor);

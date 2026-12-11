@@ -25,6 +25,8 @@ public:
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual BOOL TryCreateModelsOrLocateTexture();
+    static void StopPlayerAtGoalFlag(Collider *ownerCollider, Collider *otherCollider);
+    static void FlagTopContactOnGoalFlag(Collider *ownerCollider, Collider *otherCollider);
     BOOL AdvanceAtBottom();
     BOOL AdvanceLowerFlag();
     BOOL AdvanceKnockedAway();

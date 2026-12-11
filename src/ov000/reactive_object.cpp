@@ -31,51 +31,51 @@
 #include "ov000/course_scene.h"
 #include "ov000/tile_map_view_ov000.h"
 
-extern "C" const u16 gPlayerContactBitBySlot[2] = {1, 2};
-extern "C" const s16 gSlideVelocityXHighByFacing[2] = {0x3000, -12288};
-extern "C" const u16 gSecondContactBitBySlot[2] = {0x10, 0x20};
-extern "C" const u8 gFlipDepthFilterByIndex[4] = {0, 1, 0, 0};
-extern "C" const s16 gStrikerSlideVelocityXByFacing[2] = {0x4000, -16384};
-extern "C" const s16 gSlideVelocityXLowByFacing[2] = {0x2800, -10240};
-extern "C" const s32 gDefeatedFlightVelocityXByFacing[2] = {0x5000, -20480};
-extern "C" const s32 gStrikeCompareOffsetXByFacing[2] = {0x2000, -8192};
-extern "C" const s32 gFlipDepthPosZByIndex[2] = {0x80000, -1048576};
-extern "C" const s8 gOffsetTransientIds[8] = {0xa, 0xb, 0xc, 0xd, 0xe, 0, 0, 0};
-extern "C" const s32 gLimitedSlideEndVelocityXByFacing[2] = {0x600, -1536};
-extern "C" const s8 gStompChainTransientIds[12] = {3, 4, 5, 6, 7, 8, 8, 8, 8, 9, 0, 0};
-extern "C" const s32 gThrowSpeedByKind[3] = {0, 0x100, 0x2000};
-extern "C" const s8 gScoreTransientIdsUnlessTwoSlots[12] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0};
-extern "C" const s8 gScoreTransientIds[12] = {4, 4, 5, 6, 7, 8, 8, 8, 8, 8, 0, 0};
-extern "C" const TileBoundsRecord gTileContactTopBounds = {0x300001, -12288, 0x2000, {0}};
-extern "C" const u16 gBreakVariantsKind2[8] = {6, 1, 2, 5, 5, 0, 0, 0};
-extern "C" const u8 gStateDrawFlags[16] = {0,    0x10, 0x20, 0x20, 0x10, 0x20, 0x30, 0x30,
+const u16 gPlayerContactBitBySlot[2] = {1, 2};
+const s16 gSlideVelocityXHighByFacing[2] = {0x3000, -0x3000};
+const u16 gSecondContactBitBySlot[2] = {0x10, 0x20};
+const u8 gFlipDepthFilterByIndex[4] = {0, 1, 0, 0};
+const s16 gStrikerSlideVelocityXByFacing[2] = {0x4000, -0x4000};
+const s16 gSlideVelocityXLowByFacing[2] = {0x2800, -0x2800};
+const s32 gDefeatedFlightVelocityXByFacing[2] = {0x5000, -0x5000};
+const s32 gStrikeCompareOffsetXByFacing[2] = {0x2000, -0x2000};
+const s32 gFlipDepthPosZByIndex[2] = {0x80000, -0x100000};
+const s8 gOffsetTransientIds[8] = {0xa, 0xb, 0xc, 0xd, 0xe, 0, 0, 0};
+const s32 gLimitedSlideEndVelocityXByFacing[2] = {0x600, -0x600};
+const s8 gStompChainTransientIds[12] = {3, 4, 5, 6, 7, 8, 8, 8, 8, 9, 0, 0};
+const s32 gThrowSpeedByKind[3] = {0, 0x100, 0x2000};
+const s8 gScoreTransientIdsUnlessTwoSlots[12] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0};
+const s8 gScoreTransientIds[12] = {4, 4, 5, 6, 7, 8, 8, 8, 8, 8, 0, 0};
+const TileBoundsRecord gTileContactTopBounds = {0x300001, -12288, 0x2000, {0}};
+const u16 gBreakVariantsKind2[8] = {6, 1, 2, 5, 5, 0, 0, 0};
+const u8 gStateDrawFlags[16] = {0,    0x10, 0x20, 0x20, 0x10, 0x20, 0x30, 0x30,
                                            0x20, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30};
-extern "C" const s32 gScoreOffsetYByRequestedPower[6] = {0x18000, 0x28000, 0x28000, 0x78000, 0x12000, 0x28000};
-extern "C" const u8 gInitFogTable[32] = {0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60,
+const s32 gScoreOffsetYByRequestedPower[6] = {0x18000, 0x28000, 0x28000, 0x78000, 0x12000, 0x28000};
+const u8 gInitFogTable[32] = {0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60,
                                          0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60,
                                          0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60};
-extern "C" const u16 gStrikeTileValuesKind1[16] = {0x39, 0x3a, 0x3b, 0x3c, 0x3d, 0x3e, 0x3f, 0x40,
+const u16 gStrikeTileValuesKind1[16] = {0x39, 0x3a, 0x3b, 0x3c, 0x3d, 0x3e, 0x3f, 0x40,
                                                    0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48};
-extern "C" const u16 gBreakTileValuesKind2[16] = {0x39, 0x3a, 0x3b, 0x3c, 0x3d, 0x3e, 0x3f, 0x40,
+const u16 gBreakTileValuesKind2[16] = {0x39, 0x3a, 0x3b, 0x3c, 0x3d, 0x3e, 0x3f, 0x40,
                                                   0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48};
-extern "C" const s32 gStompChainScores[10] = {0x320, 0x3e8, 0x7d0, 0xfa0, 0x1f40, 0, 0, 0, 0, 0xa};
-extern "C" const s32 gScoresAtPositionUnlessTwoSlots[10] = {0x64,  0xc8,  0x190,  0x320, 0x3e8,
+const s32 gStompChainScores[10] = {0x320, 0x3e8, 0x7d0, 0xfa0, 0x1f40, 0, 0, 0, 0, 0xa};
+const s32 gScoresAtPositionUnlessTwoSlots[10] = {0x64,  0xc8,  0x190,  0x320, 0x3e8,
                                                             0x7d0, 0xfa0, 0x1f40, 0,     0xa};
-extern "C" const s32 gStompReachLimits[2][5] = {{0x2000, 0x7000, 0xa000, 0xe000, 0x4000},
+const s32 gStompReachLimits[2][5] = {{0x2000, 0x7000, 0xa000, 0xe000, 0x4000},
                                                 {0x8000, 0x7000, 0xa000, 0xe000, 0x4000}};
-extern "C" const s32 gScoresAtPosition[10] = {0x3e8, 0x3e8, 0x7d0, 0xfa0, 0x1f40, 0, 0, 0, 0, 0};
-extern "C" const s32 gStrikeObjectCodesKind1[16] = {0xf, 0,   1,   7,   2,   4,   0xa, 0x1f,
+const s32 gScoresAtPosition[10] = {0x3e8, 0x3e8, 0x7d0, 0xfa0, 0x1f40, 0, 0, 0, 0, 0};
+const s32 gStrikeObjectCodesKind1[16] = {0xf, 0,   1,   7,   2,   4,   0xa, 0x1f,
                                                     0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf};
-extern "C" const s32 gContentObjectCodes[16] = {2, 0, 1, 7, 9, 0x19, 0xb, 5, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf};
-extern "C" const u16 gStrikeTileValuesKind0[56] = {
+const s32 gContentObjectCodes[16] = {2, 0, 1, 7, 9, 0x19, 0xb, 5, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0xf};
+const u16 gStrikeTileValuesKind0[56] = {
     1,    2,    3,    4,    5,    6,    7,    8,    9,    9,    0xb,  0xc,  0xd,  0xe,  0xf,  0x10, 0x11, 0x12, 0x13,
     0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x19, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26,
     0x27, 0x28, 0x29, 0x29, 0x2b, 0x2c, 0x2d, 0x2e, 0x2f, 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38};
-extern "C" const s32 gStrikeObjectCodesKind0[54] = {
+const s32 gStrikeObjectCodesKind0[54] = {
     0,   1,   0x1b, 7,   0xd, 0x19, 0x1a, 2,   0xa, 0x15, 0x18, 0x11, 0x1e, 5,   0xf, 0xf, 0,   0x1d,
     0xf, 0xf, 0xf,  0xf, 0xf, 0xf,  0xf,  0xf, 0xf, 0xf,  0xf,  0xf,  0xf,  0xf, 0xf, 0xf, 0xf, 0xf,
     0xf, 0xf, 0xf,  0xf, 0xf, 0xf,  0xf,  0xf, 0xf, 0xf,  0xf,  0xf,  0,    1,   7,   2,   0xa, 0x18};
-extern "C" const u16 gProcessKindsByKindIndex[326] = {PROCESS_KIND_SLOT_PLAYER,
+const u16 gProcessKindsByKindIndex[326] = {PROCESS_KIND_SLOT_PLAYER,
                                                       PROCESS_KIND_SLOT_PLAYER,
                                                       PROCESS_KIND_SLOT_PLAYER,
                                                       PROCESS_KIND_SLOT_PLAYER,
@@ -401,16 +401,16 @@ extern "C" const u16 gProcessKindsByKindIndex[326] = {PROCESS_KIND_SLOT_PLAYER,
                                                       0xc9,
                                                       0x12b,
                                                       0x12c};
-extern "C" s8 gSignByDirection[4] = {1, -1, 0, 0};
-extern "C" s16 gFacingAngleY[2] = {0x2000, -8192};
-extern "C" s16 gRotateYawPerCallHighByFacing[2] = {0xc00, -3072};
-extern "C" u8 gDepthFilterByIndex[4] = {0, 1, 0, 0};
-extern "C" s16 gRotateYawPerCallByFacing[2] = {0x400, -1024};
-extern "C" s16 gSideVelocityX[2] = {0x1000, -4096};
-extern "C" s32 gDepthPosZByIndex[2] = {0x80000, -1048576};
-extern "C" u16 gEntryKindsSkippingRectTest[14] = {0x64,  0x62,  0xc6,  0xc7,  0xc3,  0xc4,  0xda,
+s8 gSignByDirection[4] = {1, -1, 0, 0};
+s16 gFacingAngleY[2] = {0x2000, -0x2000};
+s16 gRotateYawPerCallHighByFacing[2] = {0xc00, -0xc00};
+u8 gDepthFilterByIndex[4] = {0, 1, 0, 0};
+s16 gRotateYawPerCallByFacing[2] = {0x400, -0x400};
+s16 gSideVelocityX[2] = {0x1000, -0x1000};
+s32 gDepthPosZByIndex[2] = {0x80000, -0x100000};
+u16 gEntryKindsSkippingRectTest[14] = {0x64,  0x62,  0xc6,  0xc7,  0xc3,  0xc4,  0xda,
                                                   0x114, 0x118, 0x125, 0x126, 0x131, 0x132, 0xffff};
-extern "C" u16 gObjectKindWords[326] = {
+u16 gObjectKindWords[326] = {
     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
     0,     0,     0,     0,     0,     0x30f, 0,     0x101, 0x101, 0x101, 0x101, 0x104, 0x104, 0x901, 0x80f, 0x400,
     0x10f, 0,     0,     0x204, 0x300, 0x104, 0x603, 0x901, 0x103, 0x20f, 0x202, 0x202, 0,     0,     0x609, 0x60f,
@@ -432,7 +432,7 @@ extern "C" u16 gObjectKindWords[326] = {
     0,     0x608, 0,     0,     0x309, 0,     0,     0x50f, 0,     0,     0x90f, 0x408, 0x309, 0x809, 0x809, 0x607,
     0x509, 0,     0,     0x509, 0x509, 0x509, 0,     0,     0x804, 0,     0,     0,     0,     0,     0,     0,
     0,     0,     0,     0x502, 0,     0};
-extern "C" ObjectKindRow gKindIndexRows[326] = {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+ObjectKindRow gKindIndexRows[326] = {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
                                                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
                                                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
                                                 {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
@@ -775,7 +775,7 @@ s32 gHorizontalLimit;
 s32 gIsGroundPoundSoundSuppressed;
 u32 gGlobalReactionFlags;
 u8 *gLastEntryFlagsPointer;
-CreationFlagMask gCreationFlagMask;
+u64 gCreationFlagMask;
 u8 gRedCoinCounts[8];
 s32 gPrevEntryEdgeY[2];
 s32 gPrevEntryViewTop[2];
@@ -1372,9 +1372,8 @@ u32 AddStrikeAtTile(s32 strikeX, s32 strikeY) {
     startPos.z = 0;
     for (i = 0; i < 10; i++) {
         if (gTileStrikeEntries[i].mObjectId == 0) {
-            gTileStrikeEntries[i].mObjectId = ((CreatedObjectView *) CreateWithStartValues(
-                                                   PROCESS_KIND_COUNTDOWN_TIMER, 0, &startPos, NULL, NULL, NULL))
-                                                  ->mId;
+            gTileStrikeEntries[i].mObjectId =
+                CreateWithStartValues(PROCESS_KIND_COUNTDOWN_TIMER, 0, &startPos, NULL, NULL, NULL)->mId;
             gTileStrikeEntries[i].mPosX = strikeX;
             gTileStrikeEntries[i].mPosY = strikeY;
             gTileStrikeEntries[i].mCallCount = 1;
@@ -1566,9 +1565,9 @@ void ClearTileCreateCoin(u32 posX, u32 posY, s32 slotIndex) {
     CreateWithStartValues(PROCESS_KIND_COIN, (((u8) slotIndex & 0xf) << 12) | 9, &coinPos, NULL, NULL, NULL);
 }
 
-CreatedObjectView *ReactiveObject::CreateContentObjectBySlotSide(Vector *position, u32 contentIndex, u32 slot,
-                                                                 u32 startValues, u8 e, u8 f) {
-    CreatedObjectView *createdObject;
+Process *ReactiveObject::CreateContentObjectBySlotSide(Vector *position, u32 contentIndex, u32 slot, u32 startValues,
+                                                       u8 e, u8 f) {
+    Process *createdObject;
     s32 k;
     Vector *slotPositionPtr = &GetObjectBySlot(slot)->mPos;
     Vector slotPositionCopy = *slotPositionPtr;
@@ -1580,8 +1579,7 @@ CreatedObjectView *ReactiveObject::CreateContentObjectBySlotSide(Vector *positio
     if (f != 0) {
         startValues |= 0x1000;
     }
-    createdObject = (CreatedObjectView *) CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, startValues, position,
-                                                                NULL, NULL, NULL);
+    createdObject = CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, startValues, position, NULL, NULL, NULL);
     if (contentObjectCode == 2) {
         StartSoundId(SE_OBJ_GET_COIN, &mPos);
     } else if (contentObjectCode == 5) {
@@ -1592,13 +1590,12 @@ CreatedObjectView *ReactiveObject::CreateContentObjectBySlotSide(Vector *positio
     return createdObject;
 }
 
-CreatedObjectView *ReactiveObject::CreateContentObjectWithSound(Vector *position, u32 contentIndex, u32 slot,
-                                                                u32 startValues, u8 e) {
-    CreatedObjectView *createdObject;
+Process *ReactiveObject::CreateContentObjectWithSound(Vector *position, u32 contentIndex, u32 slot, u32 startValues,
+                                                      u8 e) {
+    Process *createdObject;
     u32 contentObjectCode = gContentObjectCodes[contentIndex];
     startValues = startValues | contentObjectCode | (e << 31) | (slot << 16) | 0x1000;
-    createdObject = (CreatedObjectView *) CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, startValues, position,
-                                                                NULL, NULL, NULL);
+    createdObject = CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, startValues, position, NULL, NULL, NULL);
     if (contentObjectCode == 2) {
         StartSoundId(SE_OBJ_GET_COIN, &mPos);
     } else if (contentObjectCode == 5) {
@@ -1881,13 +1878,12 @@ s32 ReactiveObject::TryPassDrawGate() {
 }
 
 void ClearCoinPositions(void) {
-    u16 i = 0;
-    do {
+    u16 i;
+    for (i = 0; i < 32; i++) {
         gCoinPositions[i].mPosX = 0;
         gCoinPositions[i].mPosY = 0;
         gCoinPositions[i].mSortKey = 0;
-        i++;
-    } while (i < 32);
+    }
 }
 
 void ClearCoinPositionsWrapper(void) {
@@ -2467,31 +2463,25 @@ void DecrementEntryTimersAndClearFlags(void) {
     u16 *timerCursor = gEntryTimerTable;
     ObjectEntry *entryCursor = gCourseTables[6].mObjectEntries;
 
-    if (entryCursor->mKindIndex == OBJECT_ENTRY_KIND_INDEX_LIST_END) {
-        return;
-    }
-    do {
+    for (; entryCursor->mKindIndex != OBJECT_ENTRY_KIND_INDEX_LIST_END; entryCursor++, flagCursor++, timerCursor++) {
         if (*timerCursor != 0) {
             (*timerCursor)--;
             if (*timerCursor == 1) {
                 *flagCursor &= ~1;
             }
         }
-        entryCursor++;
-        flagCursor++;
-        timerCursor++;
-    } while (entryCursor->mKindIndex != OBJECT_ENTRY_KIND_INDEX_LIST_END);
+    }
 }
 
-ReactiveObjectCreationView *CreateObjectByKind(u32 kindIndex, u32 startValues, Vector *position) {
-    ReactiveObjectCreationView *createdObject;
+ReactiveObject *CreateObjectByKind(u32 kindIndex, u32 startValues, Vector *position) {
+    ReactiveObject *createdObject;
     ObjectKindRow *kindRow;
 
     if (gProcessKindsByKindIndex[kindIndex] == 0x145) {
         return NULL;
     }
     kindRow = &gKindIndexRows[kindIndex];
-    createdObject = (ReactiveObjectCreationView *) CreateWithStartValues(gProcessKindsByKindIndex[kindIndex],
+    createdObject = (ReactiveObject *) CreateWithStartValues(gProcessKindsByKindIndex[kindIndex],
                                                                          startValues, position, NULL, NULL, NULL);
     if (createdObject == NULL) {
         return createdObject;
@@ -2502,27 +2492,27 @@ ReactiveObjectCreationView *CreateObjectByKind(u32 kindIndex, u32 startValues, V
     createdObject->mFlags = kindRow->mFlags;
     createdObject->mUnk_2c8 = kindRow->mExtraFlags;
     createdObject->mUnk_3e0 = 0;
-    if (createdObject->mEndBoundsSizeX == 0 && createdObject->mEndBoundsSizeY == 0) {
-        createdObject->mEndBoundsSizeX = kindRow->mEndBoundsSizeX << 4;
-        createdObject->mEndBoundsSizeY = kindRow->mEndBoundsSizeY << 4;
+    if (createdObject->mEndBoundsSize.mX == 0 && createdObject->mEndBoundsSize.mY == 0) {
+        createdObject->mEndBoundsSize.mX = kindRow->mEndBoundsSizeX << 4;
+        createdObject->mEndBoundsSize.mY = kindRow->mEndBoundsSizeY << 4;
     }
-    if (createdObject->mBoundsOffsetX == 0 && createdObject->mBoundsOffsetY == 0) {
-        createdObject->mBoundsOffsetX = kindRow->mBoundsOffsetX;
-        createdObject->mBoundsOffsetY = -kindRow->mBoundsOffsetY;
+    if (createdObject->mBoundsOffset.mX == 0 && createdObject->mBoundsOffset.mY == 0) {
+        createdObject->mBoundsOffset.mX = kindRow->mBoundsOffsetX;
+        createdObject->mBoundsOffset.mY = -kindRow->mBoundsOffsetY;
     }
-    if (createdObject->mViewBoundsSizeX != 0) {
+    if (createdObject->mViewBoundsSize.mX != 0) {
         return createdObject;
     }
-    if (createdObject->mViewBoundsSizeY == 0) {
-        createdObject->mViewBoundsSizeX = createdObject->mEndBoundsSizeX;
-        createdObject->mViewBoundsSizeY = createdObject->mEndBoundsSizeY;
+    if (createdObject->mViewBoundsSize.mY == 0) {
+        createdObject->mViewBoundsSize.mX = createdObject->mEndBoundsSize.mX;
+        createdObject->mViewBoundsSize.mY = createdObject->mEndBoundsSize.mY;
     }
     return createdObject;
 }
 
-ReactiveObjectCreationView *CreateObjectFromEntry(ObjectEntry *entry, ObjectKindRow *kindRow, u8 *entryFlags,
+ReactiveObject *CreateObjectFromEntry(ObjectEntry *entry, ObjectKindRow *kindRow, u8 *entryFlags,
                                                   u16 *entryTimer, u8 containingRectId, s32 f) {
-    ReactiveObjectCreationView *createdObject;
+    ReactiveObject *createdObject;
 
     if (gProcessKindsByKindIndex[entry->mKindIndex] == 0x145) {
         return NULL;
@@ -2531,14 +2521,14 @@ ReactiveObjectCreationView *CreateObjectFromEntry(ObjectEntry *entry, ObjectKind
                     -(((entry->mTileY << 4) + kindRow->mPosOffsetY) << 12), 0x80000);
     gLastEntryFlagsPointer = entryFlags;
     gCreationFlagHandles.mUnk_00 = entry->mCreationFlagHandles;
-    gCreationFlagMask.mUnk_00 = 0;
+    gCreationFlagMask = 0;
     if (gCreationFlagHandles.mUnk_00b[0] != 0) {
-        gCreationFlagMask.mUnk_00 |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[0] - 1);
+        gCreationFlagMask |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[0] - 1);
     }
     if (gCreationFlagHandles.mUnk_00b[1] != 0) {
-        gCreationFlagMask.mUnk_00 |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1);
+        gCreationFlagMask |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1);
     }
-    createdObject = (ReactiveObjectCreationView *) CreateWithStartValues(
+    createdObject = (ReactiveObject *) CreateWithStartValues(
         gProcessKindsByKindIndex[entry->mKindIndex], entry->mCreationParam, &entryPos, NULL, NULL, NULL);
     if (createdObject != NULL) {
         if (entry->mKindIndex >= OBJECT_KIND_INDEX_FIRST_WITH_ROW_DATA) {
@@ -2546,23 +2536,23 @@ ReactiveObjectCreationView *CreateObjectFromEntry(ObjectEntry *entry, ObjectKind
             createdObject->mEntryFlagsPointer = entryFlags;
             createdObject->mEntryTimerPointer = entryTimer;
             createdObject->mFlagHandles = gCreationFlagHandles.mUnk_00;
-            createdObject->mFlagMask = gCreationFlagMask.mUnk_00;
+            createdObject->mFlagMask = gCreationFlagMask;
             createdObject->mFlags = kindRow->mFlags;
             createdObject->mUnk_2c8 = kindRow->mExtraFlags;
             createdObject->mUnk_3e0 = 0;
-            if (createdObject->mEndBoundsSizeX == 0 && createdObject->mEndBoundsSizeY == 0) {
-                createdObject->mEndBoundsSizeX = kindRow->mEndBoundsSizeX << 4;
-                createdObject->mEndBoundsSizeY = kindRow->mEndBoundsSizeY << 4;
+            if (createdObject->mEndBoundsSize.mX == 0 && createdObject->mEndBoundsSize.mY == 0) {
+                createdObject->mEndBoundsSize.mX = kindRow->mEndBoundsSizeX << 4;
+                createdObject->mEndBoundsSize.mY = kindRow->mEndBoundsSizeY << 4;
             }
-            if (createdObject->mBoundsOffsetX == 0 && createdObject->mBoundsOffsetY == 0) {
-                createdObject->mBoundsOffsetX = kindRow->mBoundsOffsetX;
-                createdObject->mBoundsOffsetY = -kindRow->mBoundsOffsetY;
+            if (createdObject->mBoundsOffset.mX == 0 && createdObject->mBoundsOffset.mY == 0) {
+                createdObject->mBoundsOffset.mX = kindRow->mBoundsOffsetX;
+                createdObject->mBoundsOffset.mY = -kindRow->mBoundsOffsetY;
             }
-            if (createdObject->mViewBoundsSizeX == 0 && createdObject->mViewBoundsSizeY == 0) {
-                createdObject->mViewBoundsSizeX = createdObject->mEndBoundsSizeX;
-                createdObject->mViewBoundsSizeY = createdObject->mEndBoundsSizeY;
+            if (createdObject->mViewBoundsSize.mX == 0 && createdObject->mViewBoundsSize.mY == 0) {
+                createdObject->mViewBoundsSize.mX = createdObject->mEndBoundsSize.mX;
+                createdObject->mViewBoundsSize.mY = createdObject->mEndBoundsSize.mY;
             }
-            createdObject->mUnk_340 = 0;
+            createdObject->mBehaviorState = 0;
             createdObject->mUnk_348 = f;
         }
         *entryFlags |= 1;
@@ -3759,7 +3749,7 @@ void ResolveSlideOrThrownContact(Collider *ownCollider, Collider *otherCollider)
             ownObject->mUnk_3df = 1;
             p0 = (PlaneVector *) &ownObject->mTargetVelocity;
             d = (PlaneVector *) (&ownObject->mVelocity);
-            slideVelocityX = *((volatile s16 *) (&gSlideVelocityXHighByFacing[t]));
+            slideVelocityX = gSlideVelocityXHighByFacing[t];
             p0->mX = slideVelocityX + (otherObject->mVelocity.x >> 1);
             d->mX = p0->mX;
             ownObject->AddScoreAtOffsetUnlessTwoSlots(0, 0, 0x18000, ownObject->mOwnerSlot);

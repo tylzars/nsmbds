@@ -123,7 +123,7 @@ s32 WorldSelectScene::TryInitOnCreate() {
         MI_CpuCopy8(&fillByte, subBgCharPtr, 1);
         subBgCharPtr++;
     }
-    gCameraObject = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_WORLD_SELECT_CAMERA, this, 0, 0);
+    gCameraObject = (CameraPose *) CreateChildOrNullIfEndRequested(PROCESS_KIND_WORLD_SELECT_CAMERA, this, 0, 0);
     CreateWithStartValues(PROCESS_KIND_WORLD_SELECT_RING, creationParam, NULL, NULL, NULL, NULL);
     ResetHeapAndLoadSeqAndGroupZero(-1);
     return 1;

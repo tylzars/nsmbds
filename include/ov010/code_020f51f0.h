@@ -18,11 +18,11 @@ public:
     virtual ~HiddenBlock() {}
     virtual s32 TryInitOnCreate();
     virtual BOOL AdvanceNormalState();
+    static void ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *otherCollider);
     BOOL AdvanceCreateOnUpwardContact();
     BOOL IsOffsetTileValueZero();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(HiddenBlockFn *newEntry);
-    static void ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *otherCollider);
 
     /* 3f4 */ HiddenBlockFn *mCurrentFuncEntry;
     /* 3f8 */ s32 mUnk_3f8;

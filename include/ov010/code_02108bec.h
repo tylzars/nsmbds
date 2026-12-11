@@ -178,8 +178,8 @@ class SlotPlayer : public SlotPlayerState {
 public:
     SlotPlayer();
     virtual ~SlotPlayer();
-    BOOL TryStartBlockedWithAnimation(s32 actionArgument);
     static void ResolveSlotObjectContact(Collider *self, Collider *otherCollider);
+    BOOL TryStartBlockedWithAnimation(s32 actionArgument);
     virtual s32 TryInitOnCreate();
     virtual void SetPosX(s32 posX);
     virtual void AddPosX(s32 offsetX);

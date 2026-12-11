@@ -313,7 +313,7 @@ s32 BulgeCurveBlock::TryInitOnCreate() {
     mCurveStartPos.z = mPos.z - 0x20000;
     mCurve.InitAtPosition(&mCurveStartPos, mFirstCurveExtent, mSecondCurveExtent);
     u16 startedCount = 0;
-    if (gCreationFlagHandles.mUnk_00 == 0 || (gCreationFlagMask.mUnk_00 & gFlags) != 0) {
+    if (gCreationFlagHandles.mUnk_00 == 0 || (gCreationFlagMask & gFlags) != 0) {
         mCurve.StartCycle(0, 0);
         startedCount++;
     }

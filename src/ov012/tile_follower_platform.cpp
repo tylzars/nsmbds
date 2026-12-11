@@ -160,7 +160,7 @@ s32 TileFollowerPlatform::TryInitOnCreate() {
         mStartPos.x = mPos.x;
         mStartPos.y = mPos.y;
         mStartPos.z = mPos.z;
-        if ((gCreationFlagMask.mUnk_00 & gFlags) != 0) {
+        if ((gCreationFlagMask & gFlags) != 0) {
             mLine.AddToList();
             SetScaleFull();
             if (((creationValue & 0x100000) >> 20) != 0) {

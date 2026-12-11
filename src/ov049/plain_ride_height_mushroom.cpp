@@ -397,7 +397,7 @@ s32 PlainRideHeightMushroom::TryInitOnCreate() {
     mMovesBothWays = ((creationValue & 0x1000) >> 12);
     mDrawFunc = DrawFromInit();
     mCurrentFunc = 0;
-    if (gCreationFlagMask.mUnk_00 != 0) {
+    if (gCreationFlagMask != 0) {
         mIsFlagControlled = 1;
         SetCurrentFunc(RemovedFromInit(), 0);
     } else {

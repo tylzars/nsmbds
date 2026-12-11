@@ -89,7 +89,7 @@ void WorldSelectRing::NotifyEndRequested() {}
 s32 WorldSelectRing::DrawObject() {
     Vector position;
     Vector scale;
-    s16 rotationAngleX = *(s16 *) &gCameraObject->mExtraVelocity.x;
+    s16 rotationAngleX = gCameraObject->mRotation.mAngleX;
     position.y = 0;
     for (s32 i = 0; i < 8; i++) {
         u16 elementAngle;

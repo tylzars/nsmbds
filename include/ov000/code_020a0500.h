@@ -25,7 +25,6 @@ class SlotPlayer;
 extern SlotPlayer *(*gNearestFinder)(s32 goalColumn, s32 goalRow, void *outColumn, void *outRow);
 extern const s16 data_02080304[];
 
-extern "C" {}
 
 BOOL NopAlwaysTrueBeforeLoadShape(void);
 

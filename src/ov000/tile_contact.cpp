@@ -298,9 +298,9 @@ void TileContact::SetBoundsFromObject(ReactiveObject *owner, const TileBoundsRec
     mUndersideBounds = undersideBounds;
     mSideBounds = sideBounds;
     mBodyBounds = bodyBounds;
-    mPosition = (Vector *) ((s32) owner + 0x5c);
-    mVelocity = (Vector *) ((s32) owner + 0xcc);
-    mOwnerSlotPtr = (s8 *) ((s32) owner + 0x11e);
+    mPosition = &owner->mPos;
+    mVelocity = &owner->mVelocity;
+    mOwnerSlotPtr = &owner->mOwnerSlot;
     mOwnerSlot = *mOwnerSlotPtr;
 }
 
@@ -318,8 +318,8 @@ void TileContact::SetBoundsFromPointers(Vector *position, Vector *velocity, s8 *
     mOwnerSlot = *mOwnerSlotPtr;
 }
 
-BOOL TryGetTopBounds(void *tileContactPtr, Vector *out) {
-    TileContact *tileContact = (TileContact *) tileContactPtr;
+BOOL TryGetTopBounds(TileContact *tileContactPtr, Vector *out) {
+    TileContact *tileContact = tileContactPtr;
     const TileBoundsRecord *topBounds = tileContact->mTopBounds;
     if (topBounds != NULL) {
         switch (topBounds->mFlags & 1) {
@@ -479,8 +479,8 @@ BOOL TileContact::TryStoreBestTile(u32 tileValue) {
     return TRUE;
 }
 
-BOOL TrySetBestTileType(void *tileContactPtr, s32 tileType) {
-    TileContact *tileContact = (TileContact *) tileContactPtr;
+BOOL TrySetBestTileType(TileContact *tileContactPtr, s32 tileType) {
+    TileContact *tileContact = tileContactPtr;
     u32 tileValue = (tileType << 12) & 0xf0ff;
     tileContact->mBestTileRank = gTileRankByKind[tileValue >> 12];
     tileContact->mBestTileValue = tileValue;
@@ -521,49 +521,48 @@ void TileContact::ApplyLeftDrift() {
 }
 
 u32 TileContact::RefreshContactFlags(u32 requestFlags) {
-    TileContact *thisContact = this;
     u32 contactBits;
     u32 probeFlags;
     gLastTileBlockRow = 0xffff;
     gLastTileBlockColumn = 0xffff;
-    thisContact->mPrevUndersideTileRank = thisContact->mUndersideTileRank;
-    thisContact->mUndersideTileRank = 16;
+    mPrevUndersideTileRank = mUndersideTileRank;
+    mUndersideTileRank = 16;
     contactBits = 0;
-    thisContact->mUndersideTileValue = 0;
-    thisContact->mDamageFlags &= ~2;
-    thisContact->mAttachedTo[1] = NULL;
-    if (thisContact->mUndersideBounds != NULL) {
-        probeFlags = thisContact->mUndersideBounds->mFlags;
+    mUndersideTileValue = 0;
+    mDamageFlags &= ~2;
+    mAttachedTo[1] = NULL;
+    if (mUndersideBounds != NULL) {
+        probeFlags = mUndersideBounds->mFlags;
         if (gIsTileProbeBitsMasked != 0) {
             probeFlags &= ~0x1800;
         }
         if (requestFlags & 0x1f40) {
             probeFlags |= 0x80000000;
         }
-        contactBits = thisContact->SnapToUndersideSlope(probeFlags);
+        contactBits = SnapToUndersideSlope(probeFlags);
         if (contactBits == 0) {
-            thisContact->mUndersideSlopeIndex = 10;
+            mUndersideSlopeIndex = 10;
             switch (probeFlags & 1) {
                 case 0:
-                    contactBits = thisContact->ProbeTilePoint(thisContact->mUndersideBounds, probeFlags);
+                    contactBits = ProbeTilePoint(mUndersideBounds, probeFlags);
                     break;
                 case 1:
-                    contactBits = thisContact->ProbeTileSpan(thisContact->mUndersideBounds, probeFlags);
+                    contactBits = ProbeTileSpan(mUndersideBounds, probeFlags);
                     break;
             }
             if (!(probeFlags & 0x200)) {
-                u32 undersideContacts = (thisContact->*gFindUndersideContactsFunc)(probeFlags, 0);
+                u32 undersideContacts = (this->*gFindUndersideContactsFunc)(probeFlags, 0);
                 if (undersideContacts != 0) {
                     contactBits = (contactBits & ~TILE_CONTACT_UNDERSIDE_MASK) | undersideContacts;
                 }
             }
         }
     }
-    if (thisContact->mDamageFlags & 0x80) {
-        thisContact->mDamageFlags &= ~0x82;
+    if (mDamageFlags & 0x80) {
+        mDamageFlags &= ~0x82;
     }
-    thisContact->mContactFlags &= 0x7fef1fff;
-    thisContact->mContactFlags |= contactBits;
+    mContactFlags &= 0x7fef1fff;
+    mContactFlags |= contactBits;
     return contactBits;
 }
 
@@ -1391,26 +1390,23 @@ u32 TileContact::ProbeBodyCornerTiles(s32 rowTop, s32 rowBottom, s32 columnRight
 
 u32 TileContact::RefreshTopContactWithLine() {
     u32 contactBits;
-    TileContact *thisContact = this;
 
     contactBits = 0;
-    thisContact->mDamageKind = -1;
+    mDamageKind = -1;
     contactBits |= RefreshTopContactFlags(0);
-    if (thisContact->mLineAttachment != NULL) {
-        if (thisContact->mLineAttachment->TryFindLine(contactBits, 0, 0)) {
+    if (mLineAttachment != NULL) {
+        if (mLineAttachment->TryFindLine(contactBits, 0, 0)) {
             contactBits |= TILE_CONTACT_FLAG_LINE_FOUND;
-            thisContact->mContactFlags |= TILE_CONTACT_FLAG_LINE_FOUND;
+            mContactFlags |= TILE_CONTACT_FLAG_LINE_FOUND;
         }
     }
     return contactBits;
 }
 
 u32 TileContact::RefreshSideContactFlagsAndStorePrev(s32 *velocityPtr, u32 extraFlags) {
-    TileContact *thisContact = this;
-
     u32 result = 0;
     result |= RefreshSideContactFlags((u32 *) velocityPtr, extraFlags);
-    thisContact->mPrevPos.mX = thisContact->mPosition->x;
+    mPrevPos.mX = mPosition->x;
     return result;
 }
 
@@ -2623,8 +2619,8 @@ u8 TileContact::GetOwnerGroup() {
     return 0;
 }
 
-BOOL GetTileContactMaskedFlags(void *tileContact) {
-    return ((TileContact *) tileContact)->mContactFlags & 0x1c40;
+BOOL GetTileContactMaskedFlags(TileContact *tileContact) {
+    return tileContact->mContactFlags & 0x1c40;
 }
 
 BOOL TileContact::IsOnSlope() {

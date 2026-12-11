@@ -111,45 +111,43 @@ u16 Collider::RecordListContacts(s32 unused) {
         secondCategoryIndex = mParams.mSecondCategory;
         categoryMask = mParams.mCategoryMask;
         secondCategoryBit = 1 << secondCategoryIndex;
-        if (other != NULL) {
-            u16 otherCategoryBit;
-            do {
-                u16 otherSecondMaskValue;
-                if (other != this) {
-                    if ((u8) (mDisabledBits & COLLIDER_DISABLED_ANY) == 0) {
-                        if ((u8) (other->mDisabledBits & COLLIDER_DISABLED_ANY) == 0) {
-                            ColliderParams *otherParamsAlias = &other->mParams;
-                            currentCategoryIndex = otherParamsAlias->mCategory;
-                            otherCategoryBit = 1 << currentCategoryIndex;
-                            otherCategoryMask = otherParamsAlias->mCategoryMask;
-                            otherSecondMaskValue = *(volatile u16 *) &otherParamsAlias->mSecondCategoryMask;
-                            otherSecondMaskValue = (u16) otherSecondMaskValue;
-                            otherSecondMask = otherSecondMaskValue;
-                            if ((categoryMask & otherCategoryBit) != 0) {
-                                if ((otherCategoryMask & categoryBit) != 0) {
-                                    otherParams = &other->mParams;
-                                    if (mDepthFilter == COLLIDER_DEPTH_FILTER_ANY ||
-                                        other->mDepthFilter == COLLIDER_DEPTH_FILTER_ANY ||
-                                        mDepthFilter == other->mDepthFilter) {
-                                        if (gOverlapFuncs[(u8) (mShapeKind + other->mShapeKind * 4)](this, other) !=
-                                            0) {
-                                            mContactCategoryBits |= otherCategoryBit;
-                                            other->mContactCategoryBits |= categoryBit;
-                                            if (secondCategoryIndex != 0) {
-                                                if ((otherSecondMask & secondCategoryBit) != 0) {
-                                                    other->mContactSecondCategoryBits =
-                                                        other->mContactSecondCategoryBits | secondCategoryBit;
-                                                } else {
-                                                    mSecondMismatchBits |= COLLIDER_SECOND_MISMATCH_FIRST_BIT;
-                                                    other->mSecondMismatchBits |= COLLIDER_SECOND_MISMATCH_SECOND_BIT;
-                                                }
+        u16 otherCategoryBit;
+        for (; other != NULL; other = other->mNext) {
+            u16 otherSecondMaskValue;
+            if (other != this) {
+                if ((u8) (mDisabledBits & COLLIDER_DISABLED_ANY) == 0) {
+                    if ((u8) (other->mDisabledBits & COLLIDER_DISABLED_ANY) == 0) {
+                        ColliderParams *otherParamsAlias = &other->mParams;
+                        currentCategoryIndex = otherParamsAlias->mCategory;
+                        otherCategoryBit = 1 << currentCategoryIndex;
+                        otherCategoryMask = otherParamsAlias->mCategoryMask;
+                        otherSecondMaskValue = *(volatile u16 *) &otherParamsAlias->mSecondCategoryMask;
+                        otherSecondMaskValue = (u16) otherSecondMaskValue;
+                        otherSecondMask = otherSecondMaskValue;
+                        if ((categoryMask & otherCategoryBit) != 0) {
+                            if ((otherCategoryMask & categoryBit) != 0) {
+                                otherParams = &other->mParams;
+                                if (mDepthFilter == COLLIDER_DEPTH_FILTER_ANY ||
+                                    other->mDepthFilter == COLLIDER_DEPTH_FILTER_ANY ||
+                                    mDepthFilter == other->mDepthFilter) {
+                                    if (gOverlapFuncs[(u8) (mShapeKind + other->mShapeKind * 4)](this, other) !=
+                                        0) {
+                                        mContactCategoryBits |= otherCategoryBit;
+                                        other->mContactCategoryBits |= categoryBit;
+                                        if (secondCategoryIndex != 0) {
+                                            if ((otherSecondMask & secondCategoryBit) != 0) {
+                                                other->mContactSecondCategoryBits =
+                                                    other->mContactSecondCategoryBits | secondCategoryBit;
+                                            } else {
+                                                mSecondMismatchBits |= COLLIDER_SECOND_MISMATCH_FIRST_BIT;
+                                                other->mSecondMismatchBits |= COLLIDER_SECOND_MISMATCH_SECOND_BIT;
                                             }
-                                            if (mParams.mContactCallback != NULL) {
-                                                mParams.mContactCallback(this, other);
-                                            }
-                                            if (otherParams->mContactCallback != NULL) {
-                                                otherParams->mContactCallback(other, this);
-                                            }
+                                        }
+                                        if (mParams.mContactCallback != NULL) {
+                                            mParams.mContactCallback(this, other);
+                                        }
+                                        if (otherParams->mContactCallback != NULL) {
+                                            otherParams->mContactCallback(other, this);
                                         }
                                     }
                                 }
@@ -157,8 +155,7 @@ u16 Collider::RecordListContacts(s32 unused) {
                         }
                     }
                 }
-                other = other->mNext;
-            } while (other != NULL);
+            }
         }
     }
     return mContactCategoryBits;

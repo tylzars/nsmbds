@@ -438,16 +438,15 @@ void CourseScene::AdvanceActiveState() {
                 BOOL usesUpperFileIds = gLinkSessionKind != 0;
                 if (usesUpperFileIds) {
                     BOOL speedUpMusic = FALSE;
-                    s32 slotIndex = 0;
-                    do {
+                    s32 slotIndex;
+                    for (slotIndex = 0; slotIndex < 2; slotIndex++) {
                         s32 goalCount = GetGoalCount();
                         if (goalCount - (s32) GetCollectedCoinCount(slotIndex) < 2 ||
                             GetSlotLivesRemaining(slotIndex) == 1) {
                             speedUpMusic = TRUE;
                             break;
                         }
-                        slotIndex++;
-                    } while (slotIndex < 2);
+                    }
                     if (speedUpMusic) {
                         TrySetTempoRatio(0x166);
                     } else {
@@ -850,16 +849,15 @@ void CourseScene::AdvanceCourseEndState() {
         if (gTimeRemaining != 0) {
             StartSoundIdUnlessRunning(SE_SYS_SLOT, NULL);
             s32 bonusScore = 0;
-            s32 drainCount = 0;
-            do {
+            s32 drainCount;
+            for (drainCount = 0; drainCount < 3; drainCount++) {
                 bonusScore += 50;
                 gTimeRemaining -= 0x1000;
                 if (gTimeRemaining < 0) {
                     gTimeRemaining = 0;
                     break;
                 }
-                drainCount++;
-            } while (drainCount < 3);
+            }
             AddScore(0, bonusScore);
         } else {
             gCourseEndFlags &= ~0x20000;
@@ -910,7 +908,8 @@ void RequestFadeOutByFlags(u32 flags) {
             if (flags & 8) {
                 fadeArgument |= 0x2000;
                 gSceneStateFlags &= ~4;
-                if (!(u16) (gSaveCache.mWorldFlags.mWords[flagWordIndex] & WORLD_FLAG_MAP_ENTERED)) {
+                u16 mapEnteredFlag = gSaveCache.mWorldFlags.mWords[flagWordIndex] & WORLD_FLAG_MAP_ENTERED;
+                if (!mapEnteredFlag) {
                     fadeArgument |= 0x1000;
                 }
             }

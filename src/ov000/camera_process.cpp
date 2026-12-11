@@ -6,7 +6,7 @@
 #include "ov000/unk_types.h"
 #include "code_020580c4.h"
 
-extern "C" const LightMaterialRow gLightMaterialTable[6] = {
+const LightMaterialRow gLightMaterialTable[6] = {
     {0, -0x1000, -0x1000, 0x7fff, 0x7fff, 0x18c6, 0x212a},
     {-0x300, 0xa00, -0x1000, 0x7ffb, 0x7fff, 0x18c6, 0x212a},
     {0, 0x1000, -0x1000, 0x7fff, 0x7fff, 0x18c6, 0x212a},
@@ -56,7 +56,7 @@ u16 gMaterialDiffuse;
 u16 gMaterialAmbient;
 u16 gMaterialEmission;
 u16 gArchiveHeap;
-WorldObject *gCameraObject;
+CameraPose *gCameraObject;
 s32 gCameraZoom;
 u16 gLightColors[4];
 MtxFx43 gCameraRotationMatrix;

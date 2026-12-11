@@ -233,14 +233,14 @@ BOOL FlyingBlock::TryCreateContent(s32 strikeValue) {
         }
         u32 childCreationBits = (((mCreationParam >> 24) & 0xf) << 16) & 0xf0000;
         gCreationFlagHandles.mUnk_00 = mFlagHandles;
-        gCreationFlagMask.mUnk_00 = 0;
+        gCreationFlagMask = 0;
         if (gCreationFlagHandles.mUnk_00b[0] != 0) {
-            gCreationFlagMask.mUnk_00 |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[0] - 1);
+            gCreationFlagMask |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[0] - 1);
         }
         if (gCreationFlagHandles.mUnk_00b[1] != 0) {
-            gCreationFlagMask.mUnk_00 |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1);
+            gCreationFlagMask |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1);
         }
-        ReactiveObjectCreationView *childObject =
+        ReactiveObject *childObject =
             CreateObjectByKind(gChildKindIds[mKind - 4], childCreationBits | 0x10000100, &contentPosition);
         if (childObject == NULL) {
             return FALSE;
@@ -248,7 +248,7 @@ BOOL FlyingBlock::TryCreateContent(s32 strikeValue) {
         CreateEmitters118To120At(burstPosition);
         StartSoundId(SE_OBJ_SWITCH_APP, &contentPosition);
         childObject->mFlagHandles = gCreationFlagHandles.mUnk_00;
-        childObject->mFlagMask = gCreationFlagMask.mUnk_00;
+        childObject->mFlagMask = gCreationFlagMask;
         mChildId = childObject->mId;
     } else {
         if (strikeValue == 0x80000) {

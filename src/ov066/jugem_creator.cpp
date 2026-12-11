@@ -54,7 +54,7 @@ BOOL JugemCreator::IsInsideRect(SlotPlayer *slotPlayer) {
     return FALSE;
 }
 
-ReactiveObjectCreationView *JugemCreator::CreateChildAtRightEdge(SlotPlayer *player) {
+ReactiveObject *JugemCreator::CreateChildAtRightEdge(SlotPlayer *player) {
     Vector createPos(0, mPos.y, 0x80000);
     s32 slotIndex = player->mOwnerSlot;
     u32 param = mChildParam | 0x110;
@@ -64,7 +64,7 @@ ReactiveObjectCreationView *JugemCreator::CreateChildAtRightEdge(SlotPlayer *pla
         param = param | slotIndex << 12;
     }
     createPos.x = gViewLeft[slotIndex] + gViewWidth[slotIndex] + 0x8000;
-    ReactiveObjectCreationView *createdObject = CreateObjectByKind(0x28, param, &createPos);
+    ReactiveObject *createdObject = CreateObjectByKind(0x28, param, &createPos);
     if (createdObject != NULL) {
         ((Jugem *) createdObject)->mCreatorObjectId = mId;
     }

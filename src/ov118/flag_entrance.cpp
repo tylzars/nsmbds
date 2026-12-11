@@ -160,7 +160,7 @@ s32 FlagEntrance::TryInitOnCreate() {
     }
     mCollider.SetupCollider(this, &gFlagEntranceColliderParams, 0);
     mCollider.AddToColliderList();
-    if ((gCreationFlagMask.mUnk_00 & gFlags) != 0) {
+    if ((gCreationFlagMask & gFlags) != 0) {
         mBitSet = 1;
         mPrevBitSet = 1;
         mEnabled = 1;

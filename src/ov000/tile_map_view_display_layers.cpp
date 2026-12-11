@@ -41,6 +41,7 @@
 #include "ov000/world_object.h"
 #include "ov000/course_scene.h"
 #include "ov000/tile_map_view_ov000.h"
+#include "autoload_2/process_create_delete.h"
 
 void SubScreen::DrawByButtonStateWrapper(s32 slot) {
     mPanel.DrawByButtonState(slot);
@@ -172,7 +173,7 @@ void SubScreen::DrawSelectionRowsWrapper(s32 slot) {
     DrawSelectionRows();
 }
 
-TileMapViewProcess *CreateTileMapViewProcess(void) {
+Process *CreateTileMapViewProcess(void) {
     return new TileMapViewProcess;
 }
 
@@ -1296,7 +1297,7 @@ inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen20Func() {
 inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen21Func() {
     return &TileMapView::SetAllDisplayLayers;
 }
-TileMapViewProcessRecord gTileMapViewProcessRecord = {CreateTileMapViewProcess, 0x123012f, 0};
+ProcessKindRecord gTileMapViewProcessRecord = {{CreateTileMapViewProcess, 0x12f, 0x123}, 0};
 inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen23Func() {
     return &TileMapView::SetAllDisplayLayers;
 }

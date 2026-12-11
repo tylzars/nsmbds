@@ -49,7 +49,7 @@ alias _Z23LoadSeqAndSaveHeapStatei LoadSeqAndSaveHeapState 0
 
 
 
-alias TryGetTopBounds _Z15TryGetTopBoundsPvP6Vector 0
+alias TryGetTopBounds _Z15TryGetTopBoundsP11TileContactP6Vector 0
 
 
 alias _Z19func_ov011_0212dbacPv _ZN14CharacterModelD1Ev 0
@@ -185,8 +185,8 @@ alias AdvanceKnockedAway _ZN8GoalFlag18AdvanceKnockedAwayEv 0
 alias AdvanceUntilGrabbed _ZN8GoalFlag19AdvanceUntilGrabbedEv 0
 alias WritePoleTiles _ZN8GoalFlag14WritePoleTilesEv 0
 alias TryStartGrabAndAward _ZN8GoalFlag20TryStartGrabAndAwardEv 0
-alias StopPlayerAtGoalFlag _ZN8Collider20StopPlayerAtGoalFlagEPS_S0_ 0
-alias FlagTopContactOnGoalFlag _ZN8Collider24FlagTopContactOnGoalFlagEPS_S0_ 0
+alias StopPlayerAtGoalFlag _ZN8GoalFlag20StopPlayerAtGoalFlagEP8ColliderS1_ 0
+alias FlagTopContactOnGoalFlag _ZN8GoalFlag24FlagTopContactOnGoalFlagEP8ColliderS1_ 0
 alias NopGoalFlagSideContact _Z22NopGoalFlagSideContactv 0
 alias NopGoalFlagTopContact _Z21NopGoalFlagTopContactv 0
 alias LoadGoalFlagAndSFlagFiles _Z25LoadGoalFlagAndSFlagFilesv 0

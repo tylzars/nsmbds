@@ -2847,7 +2847,7 @@ void TitleSequence::InitVramLoadFilesAndEnterState(TitleMenu *titleMenu) {
     LoadFilesAndInitEmitterManagers();
     mLogo.LoadMenuTitleLogoUBncl();
     SetLightAndMaterialFromTable(0);
-    gCameraObject = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_ORTHOGRAPHIC_CAMERA, gTitleMenu, 0, 0);
+    gCameraObject = (CameraPose *) CreateChildOrNullIfEndRequested(PROCESS_KIND_ORTHOGRAPHIC_CAMERA, gTitleMenu, 0, 0);
     CreateChildren();
     mScrollingBackground.InitBuffersAndLoadCastleNcg();
     mAlternateSequence = 0;
@@ -3835,7 +3835,7 @@ void ViewOscillation::Advance() {
         }
         mRequestedKind = 0;
     }
-    WorldObject *cameraObject = gCameraObject;
+    CameraPose *cameraObject = gCameraObject;
     mAngle += mAnglePerFrame;
     mAmplitude += mAmplitudePerFrame;
     if (mAmplitude < 0) {
@@ -3846,7 +3846,7 @@ void ViewOscillation::Advance() {
     s16 angle = mAngle;
     u16 b = angle;
     mHeightOffset = (mAmplitude * data_02080304[(b >> 4) * 2 + 1]) >> 12;
-    cameraObject->mVelocity =
+    cameraObject->mCamTarget =
         Vector(gViewLeft[0] & -0x1000, -((gViewTop[0] & -0x1000) + gViewHeight[0] + mHeightOffset), 0);
 }
 

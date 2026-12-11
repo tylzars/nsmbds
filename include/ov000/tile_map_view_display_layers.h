@@ -17,11 +17,6 @@ public:
     virtual void NotifyEndRequested();
 };
 
-struct TileMapViewProcessRecord {
-    /* 00 */ TileMapViewProcess *(*mUnk_00)(void);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ BOOL (*mUnk_08)(void);
-};
 
 extern u8 gBg1ScreenPaletteIndices[];
 extern u8 gSelectionScreenState;
@@ -38,4 +33,5 @@ void Upload1PGameInSubObjGraphics(void);
 class TileMapView;
 class Vector;
 
-extern TileMapViewProcessRecord gTileMapViewProcessRecord;
+struct ProcessKindRecord;
+extern ProcessKindRecord gTileMapViewProcessRecord;

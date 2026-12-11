@@ -23,5 +23,6 @@ extern u16 gMaterialEmission;
 void SetMaterialColors(void);
 void SetLightAndMaterialFromTable(u32 tableIndex);
 void NormalizeAndStoreLightVector(s32 index, Vector *vector);
-extern WorldObject *gCameraObject;
+class CameraPose;
+extern CameraPose *gCameraObject;
 extern s32 gCameraZoom;

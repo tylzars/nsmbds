@@ -1638,7 +1638,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     gFadeInBlendEv2 = 0x10;
     SetLightAndMaterialFromTable(0);
     mEmitterManagers.InitEmitterManagers(1);
-    gCameraObject = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_WORLD_MAP_CAMERA, this, 0, 0);
+    gCameraObject = (CameraPose *) CreateChildOrNullIfEndRequested(PROCESS_KIND_WORLD_MAP_CAMERA, this, 0, 0);
     gWorldMap = (WorldMap *) CreateWithStartValues(PROCESS_KIND_WORLD_MAP, worldIndex, NULL, NULL, NULL, NULL);
     CreateChildOrNullIfEndRequested(PROCESS_KIND_NODE_MARKER_PROCESS, this, 0, 0);
     if (creationFlagBit == 0) {

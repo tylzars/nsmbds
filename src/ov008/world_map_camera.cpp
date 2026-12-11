@@ -54,11 +54,12 @@ s32 gWorldMapCameraShakeDirections[8][2] = {{0, 1}, {1, 1}, {1, 0}, {1, -1}, {0,
 inline CameraProcess::~CameraProcess() {}
 inline CameraPose::~CameraPose() {}
 
-void SetNodeKindFromNode(s32 a, s32 nodeIndex) {
+void SetNodeKindFromNode(WorldMap *a, s32 nodeIndex) {
     u8 kind = gCurrentNodes[nodeIndex].mKind;
     u32 worldIndex = gSaveCache.mWorldIndex;
     if (nodeIndex == 0) {
-        if ((u16) (gSaveCache.mWorldFlags.mWords[worldIndex] & WORLD_FLAG_KINOKO_SET) != 0) {
+        u16 kinokoSetFlag = gSaveCache.mWorldFlags.mWords[worldIndex] & WORLD_FLAG_KINOKO_SET;
+        if (kinokoSetFlag != 0) {
             u8 entryFlags = gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][0];
             kind = 0x11;
             switch (entryFlags) {

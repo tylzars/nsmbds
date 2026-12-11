@@ -400,7 +400,7 @@ s32 Lift::TryInitOnCreate() {
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
     mRotation.mAngleZ = 0;
-    u8 isFlagControlled = gCreationFlagMask.mUnk_00 != 0;
+    u8 isFlagControlled = gCreationFlagMask != 0;
     mIsFlagControlled = isFlagControlled;
     u32 startOnLeftTile = (param & 0x100000) >> 20;
     mStartOnLeftTile = startOnLeftTile;
@@ -419,7 +419,7 @@ s32 Lift::TryInitOnCreate() {
             mAnglePerCall = gLiftStepAnglePerCall[tableIndex][directionBit];
             if (directionBit != 0) {
                 if (isFlagControlled != 0) {
-                    if ((gCreationFlagMask.mUnk_00 & gFlags) != 0) {
+                    if ((gCreationFlagMask & gFlags) != 0) {
                         ResetToHomeAndStartScaleWave();
                         SetFullScale();
                         SetCurrentFunc(&Lift::AdvancePauseBackward, 0);
@@ -433,7 +433,7 @@ s32 Lift::TryInitOnCreate() {
                 }
             } else {
                 if (isFlagControlled != 0) {
-                    if ((gCreationFlagMask.mUnk_00 & gFlags) != 0) {
+                    if ((gCreationFlagMask & gFlags) != 0) {
                         ResetToHomeAndStartScaleWave();
                         SetFullScale();
                         SetCurrentFunc(&Lift::AdvancePauseForward, 0);
@@ -449,7 +449,7 @@ s32 Lift::TryInitOnCreate() {
             break;
         case LIFT_KIND_BALANCE:
             if (isFlagControlled != 0) {
-                if ((gCreationFlagMask.mUnk_00 & gFlags) != 0) {
+                if ((gCreationFlagMask & gFlags) != 0) {
                     ResetToHomeAndStartScaleWave();
                     SetFullScale();
                     SetCurrentFunc(&Lift::AdvanceBalance, 0);
@@ -465,7 +465,7 @@ s32 Lift::TryInitOnCreate() {
         default:
             mAnglePerCall = gLiftSpinAnglePerCall[tableIndex][(param & 0x10000) >> 16];
             if (isFlagControlled != 0) {
-                if ((gCreationFlagMask.mUnk_00 & gFlags) != 0) {
+                if ((gCreationFlagMask & gFlags) != 0) {
                     ResetToHomeAndStartScaleWave();
                     SetFullScale();
                     SetCurrentFunc(&Lift::AdvanceSpin, 0);

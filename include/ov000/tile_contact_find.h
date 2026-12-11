@@ -78,7 +78,7 @@ extern u8 gRegionMovePending[2];
 extern u8 gSurfaceInitValueBySlot[2];
 extern u16 gGlobalTimerCycle;
 extern u16 gGlobalTimerRemaining;
-extern volatile u16 gBg1LineScrollKinds[2];
+extern u16 gBg1LineScrollKinds[2];
 extern s32 gScrollLockBits;
 extern s32 gSFlagPosY;
 extern u8 *gTileImageFileBuffer;
