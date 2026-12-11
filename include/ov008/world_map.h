@@ -18,7 +18,6 @@ typedef struct RevealObject {
     /* 04 */ u32 mUnk_04;
 } RevealObject;
 
-
 class WorldMapCharacterModel {
 public:
     WorldMapCharacterModel();
