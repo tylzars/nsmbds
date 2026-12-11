@@ -921,7 +921,7 @@ void MultiClimbScene::EnterMicStateOrAdvanceOffsets(s32 playerIndex, s32 followe
         s32 micLevel = GetParticipantByte(playerIndex, mMicLevelByte.mReservedByteIndex);
         mPlayers[playerIndex].mFollowerState[followerIndex] = MULTI_FOLLOWER_STATE_MIC_STATE_STEPS;
         mPlayers[playerIndex].mFollowerMicHoldTimer[followerIndex] = 0;
-        mPlayers[playerIndex].mFollowerStep[followerIndex] = 0;
+        mPlayers[playerIndex].mFollowerStep[followerIndex] = MULTI_FOLLOWER_MIC_STEP_RAISE_FIRST;
         mPlayers[playerIndex].mFollowerMicVelocityY[followerIndex] = micLevel << 8;
         mPlayers[playerIndex].mFollowerOffsetSpeedPerCall[followerIndex] = 1792;
         mPlayers[playerIndex].mFollowerTargetOffsetY[followerIndex] =
@@ -997,7 +997,7 @@ void MultiClimbScene::EnterMicStateOrAdvanceOffsets(s32 playerIndex, s32 followe
 }
 
 void MultiClimbScene::AdvanceMicStateSteps(s32 playerIndex, s32 followerIndex) {
-    if (mPlayers[playerIndex].mFollowerStep[followerIndex] == 0) {
+    if (mPlayers[playerIndex].mFollowerStep[followerIndex] == MULTI_FOLLOWER_MIC_STEP_RAISE_FIRST) {
         mPlayers[playerIndex].mFollowerOffsetY[followerIndex] +=
             mPlayers[playerIndex].mFollowerMicVelocityY[followerIndex];
         if (mPlayers[playerIndex].mFollowerTargetOffsetY[followerIndex] <
@@ -1018,7 +1018,7 @@ void MultiClimbScene::AdvanceMicStateSteps(s32 playerIndex, s32 followerIndex) {
             mPlayers[playerIndex].mFollowerTargetOffsetX[followerIndex] =
                 mPlayers[playerIndex].mFollowerTargetOffsetX[followerIndex] * 3 >> 1;
         }
-    } else if (mPlayers[playerIndex].mFollowerStep[followerIndex] == 1) {
+    } else if (mPlayers[playerIndex].mFollowerStep[followerIndex] == MULTI_FOLLOWER_MIC_STEP_HOLD_THEN_LOWER) {
         if (mPlayers[playerIndex].mFollowerMicHoldTimer[followerIndex] != 0) {
             mPlayers[playerIndex].mFollowerMicHoldTimer[followerIndex]--;
             mPlayers[playerIndex].mFollowerPosX[followerIndex] =
@@ -1045,7 +1045,7 @@ void MultiClimbScene::AdvanceMicStateSteps(s32 playerIndex, s32 followerIndex) {
                     mPlayers[playerIndex].mFollowerTargetOffsetX[followerIndex] >> 8;
             }
         }
-    } else if (mPlayers[playerIndex].mFollowerStep[followerIndex] == 2) {
+    } else if (mPlayers[playerIndex].mFollowerStep[followerIndex] == MULTI_FOLLOWER_MIC_STEP_RAISE_SECOND) {
         mPlayers[playerIndex].mFollowerOffsetY[followerIndex] +=
             mPlayers[playerIndex].mFollowerMicVelocityY[followerIndex];
         if (mPlayers[playerIndex].mFollowerTargetOffsetY[followerIndex] <

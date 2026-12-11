@@ -346,7 +346,15 @@ const s32 gEllipseFallTargetsX[9] = {0x28, 0xd8, 0x34, 0x80, 0xcc, 0x28, 0x80, 0
 const s32 gEllipseFallTargetsY[9] = {-0x80, -0x80, -0xa4, -0x3e, -0xa4, -0x80, -0x3e, -0x80, -0xc2};
 const s32 gTwoAngleFallTargetsX[9] = {0x28, 0xd8, 0x28, 0xd8, 0x80, 0x40, 0x40, 0xc0, 0xc0};
 const s32 gTwoAngleFallTargetsY[9] = {-0x80, -0x80, -0x80, -0x80, -0x80, -0xc8, -0x38, -0xc8, -0x38};
-const s32 gRectangleStartThreePlayers[9] = {-0x18, 0x80, 0x118, 0x400, 0, -0x400, 1, 0, 3};
+const s32 gRectangleStartThreePlayers[9] = {-0x18,
+                                            0x80,
+                                            0x118,
+                                            0x400,
+                                            0,
+                                            -0x400,
+                                            MULTI_CATCHER_RECT_EDGE_MOVE_POS_Y,
+                                            MULTI_CATCHER_RECT_EDGE_MOVE_NEG_X,
+                                            MULTI_CATCHER_RECT_EDGE_MOVE_NEG_Y};
 const s32 gCatcherTargetsX[9] = {0x50, 0xb0, 0x30, 0x80, 0xd0, 0x20, 0x60, 0xa0, 0xe0};
 const s32 gMultiCatcherExitVelocityX[9] = {-0x400, 0x400, -0x400, 0, 0x400, -0x400, -0x400, 0x400, 0x400};
 const s32 gRectangleFallTargetsX[9] = {0x28, 0xd8, 0x28, 0x80, 0xd8, 0x28, 0x80, 0xd8, 0x80};
@@ -354,7 +362,18 @@ const s32 gRectangleFallTargetsY[9] = {-0x80, -0x80, -0x80, -0xc8, -0x80, -0x80,
 const s32 gTwoAngleStartThreePlayers[12] = {-0x18, 0x118, 0x80, 0x400, -0x400, 0, 0x8000, 0, 0x4000, 0x8000, 0x8000, 0};
 const s32 gEllipseStartThreePlayers[12] = {6,      0xb0,   0xfa,   0x400,  -0x400, -0x400,
                                            0x9555, 0x4000, 0xeaaa, 0x9555, 0x4000, 0xeaaa};
-const s32 gRectangleStartFourPlayers[12] = {-0x18, 0xc0, 0x118, 0x40, 0x400, -0x400, -0x400, 0x400, 1, 0, 3, 2};
+const s32 gRectangleStartFourPlayers[12] = {-0x18,
+                                            0xc0,
+                                            0x118,
+                                            0x40,
+                                            0x400,
+                                            -0x400,
+                                            -0x400,
+                                            0x400,
+                                            MULTI_CATCHER_RECT_EDGE_MOVE_POS_Y,
+                                            MULTI_CATCHER_RECT_EDGE_MOVE_NEG_X,
+                                            MULTI_CATCHER_RECT_EDGE_MOVE_NEG_Y,
+                                            MULTI_CATCHER_RECT_EDGE_MOVE_POS_X};
 const s32 gTwoAngleStartFourPlayers[16] = {-8,     0x88,   0x108,  0x78,   0x400,  -0x400, -0x400, 0x400,
                                            0xa000, 0x6000, 0x2000, 0xe000, 0xc000, 0x4000, 0xc000, 0x4000};
 const s32 gEllipseStartFourPlayers[16] = {-0x18,  0xb0,   0x118, 0x50,   0x400,  -0x400, -0x400, 0x400,
@@ -389,7 +408,8 @@ const u16 *gMultiRunnerStandImages[2] = {gMultiRunnerStandImage0, gMultiRunnerSt
 const u16 gMultiRunnerStandImageShownFrames[8] = {5, 5, 0x50, 8, 0x50, 5, 0x4b, 0};
 const s32 gTwoAngleStartRowsYFourPlayers[4] = {-0x188, -0xf8, -0x188, -0xf8};
 const s32 gMultiRunnerLeftLimitsX[6] = {0x20, 0xa0, 0x28, 0xa8, 0x40, 0xc0};
-const s32 gRectangleStartTwoPlayers[6] = {-0x18, 0x118, 0x400, -0x400, 1, 3};
+const s32 gRectangleStartTwoPlayers[6] = {
+    -0x18, 0x118, 0x400, -0x400, MULTI_CATCHER_RECT_EDGE_MOVE_POS_Y, MULTI_CATCHER_RECT_EDGE_MOVE_NEG_Y};
 s32 gMultiCatcherSceneArchiveSlots[3] = {0x1d, 0x2b, 0x2f};
 const s32 *gTwoAngleStartByPlayerCount[5] = {gTwoAngleStartTwoPlayers, gTwoAngleStartTwoPlayers,
                                              gTwoAngleStartTwoPlayers, gTwoAngleStartThreePlayers,
@@ -1307,10 +1327,10 @@ void MultiCatcherScene::AdvanceFallIntoRectangle(s32 catcherIndex) {
 }
 
 void MultiCatcherScene::AdvanceRectangleCycle(s32 catcherIndex) {
-    if ((mCatchers[catcherIndex].mRectangleEdge & 1) == 0) {
+    if ((mCatchers[catcherIndex].mRectangleEdge & MULTI_CATCHER_RECT_EDGE_FLAG_MOVES_Y) == 0) {
         mCatchers[catcherIndex].mPosX += mCatchers[catcherIndex].mVelocityX;
         s32 column = mCatchers[catcherIndex].mPosX >> 12;
-        if ((mCatchers[catcherIndex].mRectangleEdge & 2) != 0) {
+        if ((mCatchers[catcherIndex].mRectangleEdge & MULTI_CATCHER_RECT_EDGE_FLAG_SECOND_OF_AXIS) != 0) {
             if (column >= 192 && mCatchers[catcherIndex].mVelocityX > 0x800) {
                 mCatchers[catcherIndex].mVelocityX -= 16;
             } else if (mCatchers[catcherIndex].mVelocityX < 0x1000) {
@@ -1322,7 +1342,7 @@ void MultiCatcherScene::AdvanceRectangleCycle(s32 catcherIndex) {
             mCatchers[catcherIndex].mPosX = 0xd8000;
             mCatchers[catcherIndex].mVelocityX = 0;
             mCatchers[catcherIndex].mVelocityY = 0;
-            mCatchers[catcherIndex].mRectangleEdge = 3;
+            mCatchers[catcherIndex].mRectangleEdge = MULTI_CATCHER_RECT_EDGE_MOVE_NEG_Y;
         } else {
             if (column <= 64 && mCatchers[catcherIndex].mVelocityX < -0x800) {
                 mCatchers[catcherIndex].mVelocityX += 16;
@@ -1335,12 +1355,12 @@ void MultiCatcherScene::AdvanceRectangleCycle(s32 catcherIndex) {
             mCatchers[catcherIndex].mPosX = 0x28000;
             mCatchers[catcherIndex].mVelocityX = 0;
             mCatchers[catcherIndex].mVelocityY = 0;
-            mCatchers[catcherIndex].mRectangleEdge = 1;
+            mCatchers[catcherIndex].mRectangleEdge = MULTI_CATCHER_RECT_EDGE_MOVE_POS_Y;
         }
     } else {
         mCatchers[catcherIndex].mPosY += mCatchers[catcherIndex].mVelocityY;
         s32 row = mCatchers[catcherIndex].mPosY >> 12;
-        if ((mCatchers[catcherIndex].mRectangleEdge & 2) != 0) {
+        if ((mCatchers[catcherIndex].mRectangleEdge & MULTI_CATCHER_RECT_EDGE_FLAG_SECOND_OF_AXIS) != 0) {
             if (row <= -160 && mCatchers[catcherIndex].mVelocityY < -0x800) {
                 mCatchers[catcherIndex].mVelocityY += 16;
             } else if (mCatchers[catcherIndex].mVelocityY > -0x1000) {
@@ -1352,7 +1372,7 @@ void MultiCatcherScene::AdvanceRectangleCycle(s32 catcherIndex) {
             mCatchers[catcherIndex].mPosY = -0xc8000;
             mCatchers[catcherIndex].mVelocityY = 0;
             mCatchers[catcherIndex].mVelocityX = 0;
-            mCatchers[catcherIndex].mRectangleEdge = 0;
+            mCatchers[catcherIndex].mRectangleEdge = MULTI_CATCHER_RECT_EDGE_MOVE_NEG_X;
         } else {
             if (row >= -96 && mCatchers[catcherIndex].mVelocityY > 0x800) {
                 mCatchers[catcherIndex].mVelocityY -= 16;
@@ -1365,7 +1385,7 @@ void MultiCatcherScene::AdvanceRectangleCycle(s32 catcherIndex) {
             mCatchers[catcherIndex].mPosY = -0x38000;
             mCatchers[catcherIndex].mVelocityY = 0;
             mCatchers[catcherIndex].mVelocityX = 0;
-            mCatchers[catcherIndex].mRectangleEdge = 2;
+            mCatchers[catcherIndex].mRectangleEdge = MULTI_CATCHER_RECT_EDGE_MOVE_POS_X;
         }
     }
 }

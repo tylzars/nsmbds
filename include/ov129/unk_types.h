@@ -362,6 +362,12 @@ public:
 
 #define MULTI_FOLLOWER_STATE_ENTER_MIC_STATE_OR_ADVANCE_OFFSETS 1
 #define MULTI_FOLLOWER_STATE_MIC_STATE_STEPS 2
+// MultiPlayer.mFollowerStep in AdvanceMicStateSteps: raise the offset by the mic velocity until it passes the target.
+#define MULTI_FOLLOWER_MIC_STEP_RAISE_FIRST 0
+// MultiPlayer.mFollowerStep in AdvanceMicStateSteps: count the hold timer down, then lower the offset.
+#define MULTI_FOLLOWER_MIC_STEP_HOLD_THEN_LOWER 1
+// MultiPlayer.mFollowerStep in AdvanceMicStateSteps: raise the offset again until it passes the target.
+#define MULTI_FOLLOWER_MIC_STEP_RAISE_SECOND 2
 
 #define MULTI_OBSTACLE_STATE_TIMER_THEN_ENTER_MOVE_STATE 0
 #define MULTI_OBSTACLE_STATE_MOVE_TO_SIDE_EDGE 1

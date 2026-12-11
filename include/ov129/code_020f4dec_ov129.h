@@ -161,6 +161,17 @@ struct Unk020f53e4E {
 #define MULTI_CATCHER_STEP_START_FALL 0
 #define MULTI_CATCHER_STEP_ADVANCE_FALL 1
 #define MULTI_CATCHER_STEP_ORBIT_OR_CYCLE 2
+// MultiCatcher.mRectangleEdge: the value 1 bit set = the catcher moves along Y, clear = along X.
+#define MULTI_CATCHER_RECT_EDGE_FLAG_MOVES_Y 1
+// MultiCatcher.mRectangleEdge: the value 2 bit picks the second move of the axis (X: positive velocity, Y: negative
+// velocity).
+#define MULTI_CATCHER_RECT_EDGE_FLAG_SECOND_OF_AXIS 2
+// MultiCatcher.mRectangleEdge: the four moves of AdvanceRectangleCycle; each one ends by entering the next in the order
+// 0, 1, 2, 3, then 0 again.
+#define MULTI_CATCHER_RECT_EDGE_MOVE_NEG_X 0
+#define MULTI_CATCHER_RECT_EDGE_MOVE_POS_Y 1
+#define MULTI_CATCHER_RECT_EDGE_MOVE_POS_X 2
+#define MULTI_CATCHER_RECT_EDGE_MOVE_NEG_Y 3
 
 class MultiCatcherScene;
 typedef void (MultiCatcherScene::*MultiCatcherSceneFn)(s32);

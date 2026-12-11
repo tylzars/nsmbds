@@ -953,12 +953,12 @@ BOOL MultiBall::TryMarkPieceTouchedOrRemoved(PlaneVector *pointPtr) {
                             (s32) ((s64) rowDelta * rowDelta + 0x800 >> 12) / 4 <=
                         0x100000) {
                         mScene->mPieceTouched[i] = TRUE;
-                        if (mScene->mPieceKind[i] == 1) {
+                        if (mScene->mPieceKind[i] == MULTI_BALL_PIECE_KIND_CYCLE_AND_RECORD_UPPER) {
                             mUpperPieceTouched = TRUE;
                             PlaneVector *piecePtr = &mScene->mPiecePos[i];
                             mUpperPiecePos.mX = piecePtr->mX;
                             mUpperPiecePos.mY = piecePtr->mY;
-                        } else if (mScene->mPieceKind[i] == 2) {
+                        } else if (mScene->mPieceKind[i] == MULTI_BALL_PIECE_KIND_SEQUENCE_REMOVED_ON_TOUCH) {
                             mScene->mPieceIsRemoved[i] = TRUE;
                             mScene->mPieceSequences[i].mIsRunning = TRUE;
                         }
@@ -1520,7 +1520,7 @@ s32 MultiBallScene::DrawObject() {
             ownParticipantIndex = mPiecePos[i].mY;
             if (ownParticipantIndex >= mScrollPosByPlayer[gOwnParticipantIndex].mY - 0x20000) {
                 if (ownParticipantIndex < mScrollPosByPlayer[localPlayerIndex].mY + 0x1a0000 + (GetScreenGap() << 12)) {
-                    if (mPieceKind[i] == 1) {
+                    if (mPieceKind[i] == MULTI_BALL_PIECE_KIND_CYCLE_AND_RECORD_UPPER) {
                         s32 imageIndex = (mPieceCycleFrames / 4) & 7;
                         if (mPieceTouched[i] == TRUE) {
                             imageIndex += 8;
@@ -1529,7 +1529,7 @@ s32 MultiBallScene::DrawObject() {
                             gKind1PieceCycleEntries[imageIndex],
                             (mPiecePos[i].mX - mScrollPosByPlayer[gOwnParticipantIndex].mX) >> 12,
                             ((ownParticipantIndex - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12) - 272, -1, -1);
-                    } else if (mPieceKind[i] == 2) {
+                    } else if (mPieceKind[i] == MULTI_BALL_PIECE_KIND_SEQUENCE_REMOVED_ON_TOUCH) {
                         mPieceSequences[i].DrawImage(
                             (mPiecePos[i].mX - mScrollPosByPlayer[gOwnParticipantIndex].mX) >> 12,
                             ((ownParticipantIndex - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12) - 272);

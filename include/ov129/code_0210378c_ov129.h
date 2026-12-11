@@ -130,6 +130,10 @@ struct MultiDrifter {
 #define MULTI_BALL_SCENE_WALL_SLOPE_NONE 0
 #define MULTI_BALL_SCENE_WALL_SLOPE_NARROWS 1
 #define MULTI_BALL_SCENE_WALL_SLOPE_WIDENS 2
+// MultiBallScene.mPieceKind: drawn from the cycling image table; a touch records the piece position as the upper piece.
+#define MULTI_BALL_PIECE_KIND_CYCLE_AND_RECORD_UPPER 1
+// MultiBallScene.mPieceKind: drawn by its image sequence; a touch removes the piece and runs the sequence.
+#define MULTI_BALL_PIECE_KIND_SEQUENCE_REMOVED_ON_TOUCH 2
 #define MULTI_BALL_SCENE_DECOR_KIND_BY_SIDE 3
 #define MULTI_BALL_SCENE_STATE_COUNTDOWN 0
 #define MULTI_BALL_SCENE_STATE_FRAMES_REMAINING 1
