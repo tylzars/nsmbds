@@ -95,7 +95,7 @@ struct AngleLineRecord {
     /* 0c */ s32 mEndDistance;
     /* 10 */ s32 mStartDistance;
     /* 14 */ s16 mAngle;
-    /* 16 */ u8 mUnk_16;
+    /* 16 */ u8 mLayer;
 };
 
 // AngleLine: end points are the owner position plus mOffset, moved along mAngle and across it by mSideOffset.

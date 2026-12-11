@@ -64,7 +64,7 @@ struct PathScroll {
     /* 0x30 */ s32 mHorizontalOffset;
     /* 0x34 */ u16 mPointCount;
     /* 0x36 */ u16 mContainingRectId;
-    /* 0x38 */ u8 mUnk_38;
+    /* 0x38 */ u8 mPathCodeNibble;
     /* 0x39 */ u8 mLoopStartIndex;
     /* 0x3a */ u8 mEndAction;
     /* 0x3b */ u8 mAxisMode;

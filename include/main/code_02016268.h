@@ -31,7 +31,7 @@ struct TextCommand {
     /* 04 */ s32 mCommandId;
     /* 08 */ s32 mPayloadSize;
     /* 0c */ u8 *mPayload;
-    /* 10 */ u8 *mUnk_10;
+    /* 10 */ u8 *mCommandBytes;
 };
 
 class TextBuffer;

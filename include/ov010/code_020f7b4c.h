@@ -19,7 +19,7 @@ struct ChainParams {
     /* 00 */ u16 mLaunchSpeed;
     /* 02 */ u16 mTargetAngle;
     /* 04 */ s16 mFacingAngle;
-    /* 06 */ u8 mUnk_06;
+    /* 06 */ u8 mVerticalHoldFrameCount;
     /* 07 */ u8 pad_07;
 };
 

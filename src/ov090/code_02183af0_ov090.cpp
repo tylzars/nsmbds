@@ -302,7 +302,7 @@ void TiltingMushroom::AdvanceTiltAngle(s32 side) {
         case TILTING_MUSHROOM_SIDE_INCREASE_TILT_ANGLE:
             if (mSide == 0) {
                 AngleAccelerations accelerationTable = gAngleAccelerations;
-                mAngleAcceleration = accelerationTable.mUnk_00[mCreationParam & 3];
+                mAngleAcceleration = accelerationTable.mAngleAccelerationByCreationParam[mCreationParam & 3];
             }
             mAngleSpeed = mAngleSpeed + mAngleAcceleration;
             if (mAngleSpeed > 0x180) {
@@ -317,7 +317,7 @@ void TiltingMushroom::AdvanceTiltAngle(s32 side) {
         case TILTING_MUSHROOM_SIDE_DECREASE_TILT_ANGLE:
             if (mSide == 0) {
                 AngleAccelerations accelerationTable = gAngleAccelerations;
-                mAngleAcceleration = accelerationTable.mUnk_00[mCreationParam & 3];
+                mAngleAcceleration = accelerationTable.mAngleAccelerationByCreationParam[mCreationParam & 3];
             }
             mAngleSpeed = mAngleSpeed + mAngleAcceleration;
             if (mAngleSpeed > 0x180) {
@@ -348,7 +348,7 @@ s32 TiltingMushroom::TryInitOnCreate() {
     mSide = 0;
     mAngleSpeed = 0;
     AngleAccelerations accelerationTable = gAngleAccelerations;
-    mAngleAcceleration = accelerationTable.mUnk_00[mCreationParam & 3];
+    mAngleAcceleration = accelerationTable.mAngleAccelerationByCreationParam[mCreationParam & 3];
     s32 drawDepth = mPos.z;
     s32 drawHorizontal = mPos.x;
     u32 drawVertical = mPos.y - 0x32000;

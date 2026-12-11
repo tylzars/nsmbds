@@ -29,8 +29,8 @@ struct PowerRecord {
     /* 1c */ s32 mSpeedLimit;
     /* 20 */ s32 mJumpSpeed;
     /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
+    /* 28 */ s32 mJumpSpeedFlagClear;
+    /* 2c */ s32 mJumpSpeedFlagSet;
     /* 30 */ s32 mWallJumpMoveSpeed;
     /* 34 */ s32 mHeight;
     /* 38 */ s32 mDrawScaleXZFactor;

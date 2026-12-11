@@ -132,12 +132,12 @@ u32 ResolveEntryAtPositionForSlot(s32 positionX, s32 positionY, s32 slot) {
             gIsSlotPathReversed[slot] = entry->mUnk_09;
             return 2;
         }
-        if (entry->mUnk_11 != 0) {
+        if (entry->mUnreadSlotEntryHandle != 0) {
             u8 slotEntryValue;
             gFlatItemIndex = -1;
             gEntryId = i;
             gSlotEntrySetupPending[slot] = 2;
-            slotEntryValue = entry->mUnk_11 - 1;
+            slotEntryValue = entry->mUnreadSlotEntryHandle - 1;
             if (slotEntryValue >= 8) {
                 slotEntryValue = 0;
             }
@@ -230,7 +230,7 @@ u32 StopSeqAndRequestEntryFadeOut(void) {
         }
     }
     *((u32 *) (&argumentRecord)) = 0;
-    argumentRecord.mUnk_02 = gFlatItemIndex;
+    argumentRecord.mFlatItemIndex = gFlatItemIndex;
     argumentRecord.mUnk_01 = gEntryId;
     argumentWord = *((u32 *) (&argumentRecord));
     RequestFadeOutAndEnableSubScreen(3, argumentWord);
@@ -375,7 +375,7 @@ void SetupSlotEntryAtPosition(s32 positionX, s32 positionY, s32 slot, u8 entranc
     gSlotPositionEntries[slot].mEntranceType = entranceType;
     gSlotPositionEntries[slot].mFlags = flags;
     gSlotPositionEntries[slot].mUnk_10 = 0;
-    gSlotPositionEntries[slot].mUnk_11 = 0;
+    gSlotPositionEntries[slot].mUnreadSlotEntryHandle = 0;
     gSlotPositionEntries[slot].mContainingRectId = containingRectId;
     gSlotPositionEntries[slot].mNextCourseNumber = 0;
     gSlotEntries[slot] = &gSlotPositionEntries[slot];

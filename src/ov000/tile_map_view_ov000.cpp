@@ -2232,8 +2232,8 @@ void TileMapView::StartPathScroll(u32 pathCode, u16 rectId) {
     mPathScroll[1].mContainingRectId = rectId;
     nibble = (u8) (pathCode >> 4) & 0xf;
     shifted = pathCode >> 8;
-    mPathScroll[0].mUnk_38 = nibble;
-    mPathScroll[1].mUnk_38 = nibble;
+    mPathScroll[0].mPathCodeNibble = nibble;
+    mPathScroll[1].mPathCodeNibble = nibble;
     mPathScroll[0].mLoopStartIndex = shifted;
     mPathScroll[1].mLoopStartIndex = shifted;
     mPathScroll[0].mEndAction = (u8) (pathCode >> 16) & 0xf;
@@ -3689,7 +3689,7 @@ void TileMapView::ApproachTopScrollBound(TilePointRecord *pointRecord, s32 perCa
             }
         }
     }
-    if (mVerticalFollows[slot].mBottomFollowY >= pointRecord->mUnk_00.mY || gZoom[slot] != 0x1000) {
+    if (mVerticalFollows[slot].mBottomFollowY >= pointRecord->mPos.mY || gZoom[slot] != 0x1000) {
         previousSuspendedTarget = mVerticalFollows[slot].mSuspendedMinVerticalTarget;
         SuspendOrResumeMinVerticalTarget(slot);
         if (mVerticalFollows[slot].mSuspendedMinVerticalTarget == 0 && previousSuspendedTarget != 0 &&
@@ -3799,7 +3799,7 @@ void TileMapView::UpdateScrollBounds(s32 xPosition, s32 yPosition, u32 slot, s32
     pointRecord.mBottom = -gSlotRectTopBottomNegatedFixed[slot][1] >> 12;
     pointRecord.mLeft = gSlotRectLeftRightFixed[slot][0] >> 12;
     pointRecord.mRight = gSlotRectLeftRightFixed[slot][1] >> 12;
-    pointRecord.mUnk_00.mY = yPosition << 12;
+    pointRecord.mPos.mY = yPosition << 12;
     e = 0x4000;
     s32 verticalVelocity = GetSlotViewVelocity(slot)->y;
     if (verticalVelocity < 0) {
@@ -4454,11 +4454,12 @@ void TileMapView::UpdateActiveRegionPart(Vector *playerPos, u8 slot) {
                 if (entry->mIsPassed != 0) {
                     continue;
                 }
-                mRegionRecords[recordIndex].mParts[partIndex].mUnk_06 =
+                mRegionRecords[recordIndex].mParts[partIndex].mRowOffsetFromFilledTop =
                     (u16) ((u16) (negatedVerticalPos >> 12) & 0xfff0) - mFilledTop;
                 destinationColumn =
                     (u16) (mRegionRecords[recordIndex].mParts[partIndex].mDestinationPosX >> 12) & 0xfff0;
-                mRegionRecords[recordIndex].mParts[partIndex].mUnk_04 = destinationColumn - mFilledLeft;
+                mRegionRecords[recordIndex].mParts[partIndex].mColumnOffsetFromFilledLeft =
+                    destinationColumn - mFilledLeft;
                 if (mRegionRecords[recordIndex].mParts[partIndex].mExtendsLeft != 0) {
                     mLeftFillSourceColumn = destinationColumn;
                     mFilledLeft += 0x70;

@@ -6,7 +6,7 @@
 struct LogoPartDrawEntry {
     /* 00 */ s32 mEntryIndex;
     /* 04 */ void *mOamEntries;
-    /* 08 */ u8 mUnk_08;
+    /* 08 */ u8 mAddend;
     /* 09 */ s8 mOffsetX;
     /* 0a */ s8 mOffsetY;
 };

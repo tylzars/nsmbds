@@ -32,10 +32,10 @@ struct CourseTableRecord {
     /* 10 */ u8 pad_10[0x2];
     /* 12 */ u16 mBg3CharFileIndex;
     /* 14 */ u8 pad_14[0x4];
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ s16 mUnk_1a;
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u16 mUnk_1e;
+    /* 18 */ u16 mCourseFlags;
+    /* 1a */ s16 mSoundGroupId;
+    /* 1c */ u16 mStateDrawRow;
+    /* 1e */ u16 mViewTopObjectCreatorMode;
 };
 
 extern const s16 gSlotDownHighNibbleValues[16];

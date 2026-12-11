@@ -412,7 +412,7 @@ s32 RegisterExchangeHandler(u8 **buffers, u8 bufferSize, void (*receiveFunc)(u32
         }
         gExchangeHandlers[i].mReceiveFunc = receiveFunc;
         gExchangeHandlers[i].mUserData = userData;
-        gExchangeHandlers[i].mUnk_18 = bufferSize;
+        gExchangeHandlers[i].mBufferSize = bufferSize;
         return i;
     }
     return -1;

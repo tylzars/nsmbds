@@ -374,7 +374,7 @@ BOOL SegmentChain::AdvanceSquashGrowth(s32 funcArgument) {
         mTimer--;
         if (mTimer == 0) {
             carried->TryLaunchFromCarriedState(this, mParams->mLaunchSpeed, mTiltAngle, mParams->mFacingAngle, 0, 1,
-                                               mParams->mUnk_06);
+                                               mParams->mVerticalHoldFrameCount);
             StartSoundIdStacked(gSoundIdsByCharacter[GetSlotCharacter(mCarriedSlot)], &mPos);
             {
                 Vector tipPos(mPos.x + mTipOffset.mX, mPos.y + mTipOffset.mY, mPos.z + 0x1000);

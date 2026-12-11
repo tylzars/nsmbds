@@ -368,13 +368,13 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 slot) {
         mInitialWins[slot] = 0;
     }
     mIsContentShown[slot] = 1;
-    mPanelOffset[slot].mUnk_00 = 0;
+    mPanelOffset[slot].mOffsetX = 0;
     mPanelOffset[slot].mUnk_04 = 0;
-    mButtonOffset[slot].mUnk_00 = 0x100000;
+    mButtonOffset[slot].mOffsetX = 0x100000;
     mButtonOffset[slot].mUnk_04 = 0;
     MI_CpuFill8(&mButtonOffset[1].mUnk_08, 0, 4);
-    mUnk_b2[0] = 0;
-    mUnk_b2[1] = 0xfb;
+    mButtonAddend[0] = 0;
+    mButtonAddend[1] = 0xfb;
     ResetMarkerPulse();
 }
 
@@ -510,7 +510,7 @@ void SubScreenPanel::MoveButtonAfterTimer(s32 slot) {
 }
 
 void SubScreenPanel::MoveButtonIn(s32 slot) {
-    if (ApproachTargetValueByFraction(&mButtonOffset[slot].mUnk_00, 0, 0x400, 0x28000, 0x5000) == 0) {
+    if (ApproachTargetValueByFraction(&mButtonOffset[slot].mOffsetX, 0, 0x400, 0x28000, 0x5000) == 0) {
         mButtonState[slot] = SUB_SCREEN_PANEL_BUTTON_STATE_START_IF_TOUCHED_OR_PRESSED;
     }
 }
@@ -534,7 +534,7 @@ void SubScreenPanel::StartIfTouchedOrPressed(s32 slot) {
     mButtonState[slot] = SUB_SCREEN_PANEL_BUTTON_STATE_GROW_BUTTON_SCALE;
     mButtonOffset[1].mUnk_08H[slot] = 3;
     if (slot == 0) {
-        mUnk_b2[slot] = 3;
+        mButtonAddend[slot] = 3;
     }
     StartSoundId(SE_SYS_DECIDE, NULL);
 }
@@ -542,7 +542,7 @@ void SubScreenPanel::StartIfTouchedOrPressed(s32 slot) {
 void SubScreenPanel::GrowButtonScale(s32 slot) {
     s32 offset = (3 - mButtonOffset[1].mUnk_08H[slot]) << 12;
 
-    mButtonOffset[slot].mUnk_00 = offset;
+    mButtonOffset[slot].mOffsetX = offset;
     mButtonOffset[slot].mUnk_04 = offset;
     mButtonOffset[1].mUnk_08H[slot]--;
     if (mButtonOffset[1].mUnk_08H[slot] == 0) {
@@ -554,7 +554,7 @@ void SubScreenPanel::GrowButtonScale(s32 slot) {
 void SubScreenPanel::ShrinkButtonScale(s32 slot) {
     s32 offset = mButtonOffset[1].mUnk_08H[slot] << 12;
 
-    mButtonOffset[slot].mUnk_00 = offset;
+    mButtonOffset[slot].mOffsetX = offset;
     mButtonOffset[slot].mUnk_04 = offset;
     mButtonOffset[1].mUnk_08H[slot]--;
     if (mButtonOffset[1].mUnk_08H[slot] == 0) {
@@ -630,7 +630,7 @@ void SubScreenPanel::DrawBoxProgressAndScrollSubBgs(s32 slot) {
     s32 scrollX;
     s32 scrollY;
 
-    scrollX = mPanelOffset[slot].mUnk_00 >> 12;
+    scrollX = mPanelOffset[slot].mOffsetX >> 12;
     scrollY = mPanelOffset[slot].mUnk_04 >> 12;
     DrawBoxAndProgressBar(slot);
     RequestSubBgScroll(0, scrollX, scrollY);
@@ -1135,7 +1135,7 @@ void SubScreenPanel::DrawBoxAndContent(s32 slot) {
     s32 isLinkSession;
 
     slotByteOffset = slot * 12;
-    panelOffsetX = (PTR_AT(SubScreenPanel, this, slotByteOffset))->mPanelOffset[0].mUnk_00 >> 12;
+    panelOffsetX = (PTR_AT(SubScreenPanel, this, slotByteOffset))->mPanelOffset[0].mOffsetX >> 12;
     panelOffsetY = (PTR_AT(SubScreenPanel, this, slotByteOffset))->mPanelOffset[0].mUnk_04 >> 12;
     subBgScrollHorizontal = gSubBgScrollHorizontal;
     screenX = panelOffsetX - subBgScrollHorizontal;
@@ -1183,7 +1183,7 @@ void SubScreenPanel::DrawBoxAndContent(s32 slot) {
 
 void SubScreenPanel::DrawBoxAndProgressBar(s32 slot) {
     DrawBoxAndContent(slot);
-    DrawProgressBar(mPanelOffset[slot].mUnk_00 >> 12, -(mPanelOffset[slot].mUnk_04 >> 12));
+    DrawProgressBar(mPanelOffset[slot].mOffsetX >> 12, -(mPanelOffset[slot].mUnk_04 >> 12));
 }
 
 void SubScreenPanel::DrawProgressBar(s32 originX, s32 originY) {
@@ -1244,8 +1244,8 @@ void SubScreenPanel::DrawProgressMarker(s32 originX, s32 originY) {
 }
 
 void SubScreenPanel::DrawButton(s32 slot) {
-    AddSubOamEntriesAtEntryPos(11, gSubScreenPanelButtonEntries, 0, mUnk_b2[slot], 0, 0, 0, NULL, 0,
-                               mButtonOffset[slot].mUnk_00 >> 12, mButtonOffset[slot].mUnk_04 >> 12);
+    AddSubOamEntriesAtEntryPos(11, gSubScreenPanelButtonEntries, 0, mButtonAddend[slot], 0, 0, 0, NULL, 0,
+                               mButtonOffset[slot].mOffsetX >> 12, mButtonOffset[slot].mUnk_04 >> 12);
 }
 
 s32 ComputeSavedProgressX(void) {

@@ -860,7 +860,7 @@ void AngleLine::SetupFromRecord(WorldObject *owner, AngleLineRecord *record, con
         mStartDistance = (((s64) record->mStartDistance * scale->x + 0x800) >> 12);
     }
     mAngle = record->mAngle;
-    mLayer = record->mUnk_16;
+    mLayer = record->mLayer;
     mLength = mEndDistance - mStartDistance;
     RefreshPointsFromOwner();
 }

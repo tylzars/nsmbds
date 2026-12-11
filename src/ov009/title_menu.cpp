@@ -3451,7 +3451,7 @@ void TitleLogoPart::Draw(s32 partIndex) {
         angle = 0;
     }
     AddMainOamEntriesAtEntryPos(
-        partEntry->mEntryIndex, partEntry->mOamEntries, 16, partEntry->mUnk_08, 0, 0, angle, NULL, 0,
+        partEntry->mEntryIndex, partEntry->mOamEntries, 16, partEntry->mAddend, 0, 0, angle, NULL, 0,
         partEntry->mOffsetX, partEntry->mOffsetY + ((mOffset - gTitleSequence->mViewOscillation.mHeightOffset) >> 12));
 }
 

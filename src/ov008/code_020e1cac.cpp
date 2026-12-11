@@ -267,7 +267,7 @@ Process *CreateStaffrollAndEnd(void) {
 
 BOOL IsTextureEntryFlagged(s32 rowIndex) {
     if (rowIndex >= 0 && (u32) rowIndex < 0x69) {
-        if (gStaffrollTextureEntries[rowIndex].mUnk_18 != 0) {
+        if (gStaffrollTextureEntries[rowIndex].mFlagBitSelector != 0) {
             if ((u8) (gSaveCache.mFirstEntryFlags
                           .mFlagsByEntry[gStaffrollTextureEntries[rowIndex].mWorldIndex]
                                         [gStaffrollTextureEntries[rowIndex].mSaveCacheEntryIndex] &
@@ -290,7 +290,7 @@ void SetTextureEntryFlag(s32 rowIndex, s32 isSet) {
     if (rowIndex < 0 || (u32) rowIndex >= 0x69) {
         return;
     }
-    if (gStaffrollTextureEntries[rowIndex].mUnk_18 != 0) {
+    if (gStaffrollTextureEntries[rowIndex].mFlagBitSelector != 0) {
         if (isSet != 0) {
             gSaveCache.mFirstEntryFlags.mFlagsByEntry[gStaffrollTextureEntries[rowIndex].mWorldIndex]
                                                      [gStaffrollTextureEntries[rowIndex].mSaveCacheEntryIndex] |= 0x10;

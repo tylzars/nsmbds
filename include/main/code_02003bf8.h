@@ -35,7 +35,7 @@ struct LayoutEntry {
     /* 0 */ u16 mXMode : 2;
     /* 2 */ s16 mY : 12;
     /* 2 */ u16 mYMode : 2;
-    /* 4 */ u32 mUnk_04;
+    /* 4 */ u32 mBncdEntryIndex;
 };
 
 struct LayoutFile {

@@ -14,8 +14,8 @@ struct DirectionValuePair {
 };
 
 struct TilePair {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
+    /* 00 */ u16 mTileWhenFlagSet;
+    /* 02 */ u16 mTileWhenFlagClear;
 };
 
 extern TilePair gRowPairHeadTilePairs[4];

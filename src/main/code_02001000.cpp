@@ -163,7 +163,7 @@ BOOL TryStartParentSessionWithInfo(ParentSessionInfo *parentInfo) {
         return FALSE;
     }
     TryDisableWirelessOutsideConnection();
-    parentInfo->mUnk_1c = gLanguage;
+    parentInfo->mLanguage = gLanguage;
     if (TryStartMultiBootParentSession(gSessionGgid, (u32) parentInfo) == 0) {
         return FALSE;
     }

@@ -390,7 +390,7 @@ TextCommand *InitCommand(TextCommand *command, u8 *commandBytes) {
     command->mCommandId = -1;
     command->mPayloadSize = 0;
     command->mPayload = NULL;
-    command->mUnk_10 = NULL;
+    command->mCommandBytes = NULL;
     if (commandBytes != NULL) {
         ReadCommand(command, commandBytes);
     }
@@ -410,7 +410,7 @@ void ReadCommand(TextCommand *command, u8 *commandBytes) {
     command->mCommandId = commandId;
     command->mPayloadSize = commandSize - 6;
     command->mPayload = commandBytes + 6;
-    command->mUnk_10 = commandBytes;
+    command->mCommandBytes = commandBytes;
 }
 
 void ReadPayloadHalfword(TextCommand *command, u16 *output) {

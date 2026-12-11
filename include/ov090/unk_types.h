@@ -12,7 +12,7 @@
 #include "code_0204baf0.h"
 
 typedef struct AngleAccelerations {
-    /* 00 */ s16 mUnk_00[4];
+    /* 00 */ s16 mAngleAccelerationByCreationParam[4];
 } AngleAccelerations;
 extern const AngleAccelerations gAngleAccelerations;
 

@@ -15,7 +15,7 @@
 #define TILE_ATTRIBUTE_FLAG_VERTICAL_SCROLL_BOUND 0x800
 
 struct TilePointRecord {
-    /* 00 */ PlaneVector mUnk_00;
+    /* 00 */ PlaneVector mPos;
     /* 0c */ s16 mTop;
     /* 0e */ s16 mBottom;
     /* 10 */ s16 mLeft;

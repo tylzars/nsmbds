@@ -661,31 +661,31 @@ inline void Moray::InitBigMorayLayout(u32 params, u32 boundToRect) {
 }
 
 inline void Moray::InitColliderOffsetsAndStartValues() {
-mCollider.SetupCollider(this, &gMorayColliderParams, 0);
-mColliderOffsetX = (((s64) mScale.x << 13) + 0x800 >> 12);
-mColliderOffsetY = (((s64) mScale.y << 13) + 0x800 >> 12);
-mColliderHalfWidth = ((s64) mScale.x * 0x5c000 + 0x800 >> 12);
-mColliderHalfHeight = ((s64) mScale.y * 0x8000 + 0x800 >> 12);
-mOffsetXPerRotation = -MUL_FIXED12_ROUNDED(mScale.z, 6);
-mHalfWidthPerRotation = ((s64) mScale.z * 22 + 0x800 >> 12);
-mUnk_e08 = 0;
-mHalfWidthExtra = 0;
-mRotationOffset.mX = 0;
-mRotationOffset.mY = 0x6000;
-mDrawOffset.mX = 0;
-mDrawOffset.mY = 0;
-mCenterOffset.x = 0;
-mCenterOffset.y = 0;
-mCenterOffset.z = 0;
-mAlpha = 0xff;
-mIsFogEnabled = 0;
-mUnk_49c = -1;
-mUnk_e20 = 0;
-mHomePosX = mPos.x;
-mVelocity.x = 0;
-mVelocity.y = 0;
-mVelocity.z = 0;
-mHasPartColliders = 0;
+    mCollider.SetupCollider(this, &gMorayColliderParams, 0);
+    mColliderOffsetX = (((s64) mScale.x << 13) + 0x800 >> 12);
+    mColliderOffsetY = (((s64) mScale.y << 13) + 0x800 >> 12);
+    mColliderHalfWidth = ((s64) mScale.x * 0x5c000 + 0x800 >> 12);
+    mColliderHalfHeight = ((s64) mScale.y * 0x8000 + 0x800 >> 12);
+    mOffsetXPerRotation = -MUL_FIXED12_ROUNDED(mScale.z, 6);
+    mHalfWidthPerRotation = ((s64) mScale.z * 22 + 0x800 >> 12);
+    mUnk_e08 = 0;
+    mHalfWidthExtra = 0;
+    mRotationOffset.mX = 0;
+    mRotationOffset.mY = 0x6000;
+    mDrawOffset.mX = 0;
+    mDrawOffset.mY = 0;
+    mCenterOffset.x = 0;
+    mCenterOffset.y = 0;
+    mCenterOffset.z = 0;
+    mAlpha = 0xff;
+    mIsFogEnabled = 0;
+    mUnk_49c = -1;
+    mUnk_e20 = 0;
+    mHomePosX = mPos.x;
+    mVelocity.x = 0;
+    mVelocity.y = 0;
+    mVelocity.z = 0;
+    mHasPartColliders = 0;
 }
 
 s32 Moray::TryInitOnCreate() {
@@ -894,8 +894,7 @@ s32 Moray::TryInitOnCreate() {
     if (rotationMagnitude < 0) {
         rotationMagnitude = -rotationMagnitude;
     }
-    mColliderHalfWidth =
-        mHalfWidthExtra + MUL_FIXED12_ROUNDED(mHalfWidthPerRotation, rotationMagnitude << 12);
+    mColliderHalfWidth = mHalfWidthExtra + MUL_FIXED12_ROUNDED(mHalfWidthPerRotation, rotationMagnitude << 12);
     mCollider.mParams.mOffsetX = mColliderOffsetX;
     mCollider.mParams.mOffsetY = mColliderOffsetY;
     mCollider.mParams.mHalfWidth = mColliderHalfWidth;

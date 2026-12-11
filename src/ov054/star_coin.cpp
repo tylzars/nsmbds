@@ -108,8 +108,8 @@ BOOL StarCoin::IsVerticallyOutsideView(Vector *objectPos, OutsideViewBounds *bou
     PlaneVector extentOffset;
     PlaneVector extentSize;
     Vector position;
-    extentOffset.mY = bounds->mUnk_04;
-    extentSize.mY = bounds->mUnk_0c;
+    extentOffset.mY = bounds->mExtentOffsetY;
+    extentSize.mY = bounds->mExtentSizeY;
     position.y = objectPos->y + extentOffset.mY;
     return (extentSize.mY * 2 - (position.y + extentSize.mY + gViewTop[slotIndex])) >
            (u32) (gViewHeight[slotIndex] + extentSize.mY * 2);
@@ -183,10 +183,10 @@ BOOL StarCoin::AdvanceRiseHoldAndFall() {
             }
             AdvancePositionByAngle();
             OutsideViewBounds bounds;
-            bounds.mUnk_00 = mBoundsOffset.mX << 12;
-            bounds.mUnk_04 = mBoundsOffset.mY << 12;
-            bounds.mUnk_08 = mEndBoundsSize.mX << 11;
-            bounds.mUnk_0c = 0x80000;
+            bounds.mExtentOffsetX = mBoundsOffset.mX << 12;
+            bounds.mExtentOffsetY = mBoundsOffset.mY << 12;
+            bounds.mExtentSizeX = mEndBoundsSize.mX << 11;
+            bounds.mExtentSizeY = 0x80000;
             if (IsVerticallyOutsideView(&mPos, &bounds, (s8) gCurrentSlot) != 0) {
                 gStarCoinPulseFlags = gStarCoinBitByIndex[mCoinIndex];
                 mIsNewlyCollected = 0;

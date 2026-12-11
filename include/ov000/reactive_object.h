@@ -48,7 +48,7 @@ class Process;
 Process *CreateWithStartValues(u16 kind, u32 param, Vector *position, Rotation *rotation, s32 *scale, s8 *ownerSlot);
 template <class T>
 static inline T *CreateWithStartValuesAs(u16 kind, u32 param, Vector *position, Rotation *rotation, s32 *scale,
-                                     s8 *ownerSlot) {
+                                         s8 *ownerSlot) {
     return (T *) CreateWithStartValues(kind, param, position, rotation, scale, ownerSlot);
 }
 SlotPlayer *GetContactSlotPlayer(Collider *collider);
@@ -333,7 +333,6 @@ public:
 
 class SlotPlayer;
 
-
 u16 GetProcessKindByKindIndex(u32 index);
 u16 *GetObjectKindRecord(u32 index);
 s32 GetTileValueAtFixedPos(s32 posX, s32 posY);
@@ -426,19 +425,17 @@ struct ReactiveObjectCreationView {
     /* 3e0 */ u8 mUnk_3e0;
 };
 
-
 union CreationFlagHandles {
     u16 mUnk_00;
     u8 mUnk_00b[2];
 };
 
-
 void InitFogAndClearTables(void);
 void ResetPrevViewAndCreateEntryObjects(s32 slot);
 void DecrementEntryTimersAndClearFlags(void);
 ReactiveObject *CreateObjectByKind(u32 kindIndex, u32 startValues, Vector *position);
-ReactiveObject *CreateObjectFromEntry(ObjectEntry *entry, ObjectKindRow *kindRow, u8 *entryFlags,
-                                      u16 *entryTimer, u8 containingRectId, s32 f);
+ReactiveObject *CreateObjectFromEntry(ObjectEntry *entry, ObjectKindRow *kindRow, u8 *entryFlags, u16 *entryTimer,
+                                      u8 containingRectId, s32 f);
 BOOL IsEntryInSlotView(ObjectEntry *entry, ObjectKindRow *kindRow, s32 slot);
 void CreateEntriesAtEdge(EntryScanRange *scanRange, s32 slot, s32 isZoomUnchanged);
 void CreateEntryObjectsForSlotView(s32 slot);

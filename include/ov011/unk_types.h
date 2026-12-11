@@ -139,7 +139,7 @@ typedef struct AccelerationTable {
     /* 08 */ s32 mBelowThresholdAcceleration;
     /* 0c */ s32 mAboveThresholdAcceleration;
     /* 10 */ s32 mBrakeAcceleration;
-    /* 14 */ s32 mUnk_14;
+    /* 14 */ s32 mFlaggedGroundSpeedPerCall;
     /* 18 */ s32 mAgainstFacingAcceleration;
     /* 1c */ s32 mTurnAcceleration;
     /* 20 */ s32 mUnk_20;
@@ -150,7 +150,7 @@ typedef struct AccelerationTable {
     /* 34 */ s32 mUnderSurfaceNoTargetAcceleration;
     /* 38 */ s32 mUnderSurfaceAcceleration;
     /* 3c */ s32 mUnderSurfaceBrakeAcceleration;
-    /* 40 */ s32 mUnk_40;
+    /* 40 */ s32 mBlockedSpeedPerCall;
     /* 44 */ s32 mUnk_44;
-    /* 48 */ s32 mUnk_48;
+    /* 48 */ s32 mAssignedSpeedPerCall;
 } AccelerationTable;

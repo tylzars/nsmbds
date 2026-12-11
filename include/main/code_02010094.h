@@ -40,8 +40,8 @@ struct ParentSessionInfo {
     /* 10 */ const char *mUnk_10;
     /* 14 */ u32 mUnk_14;
     /* 18 */ u32 mUnk_18;
-    /* 1c */ u8 mUnk_1c;
-    /* 1d */ u8 mUnk_1d;
+    /* 1c */ u8 mLanguage;
+    /* 1d */ u8 mSelectedCharacter;
     /* 1e */ u8 mUnk_1e[0x1e];
 };
 

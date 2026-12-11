@@ -45,7 +45,7 @@ struct CourseEntry {
     /* 0e */ u8 mEntranceType;
     /* 0f */ u8 mFlags;
     /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
+    /* 11 */ u8 mUnreadSlotEntryHandle;
     /* 12 */ u8 mContainingRectId;
     /* 13 */ u8 mNextCourseNumber;
 };

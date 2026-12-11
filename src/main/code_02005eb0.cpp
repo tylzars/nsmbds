@@ -68,7 +68,7 @@ void SetupCourseAndRequestObject(u32 objectId, s32 linkSessionKind, u8 groupInde
     SetSlotPower(0, slotPower);
     SetSlotPower(1, slotPower);
     *((u32 *) (&argumentFields)) = 0;
-    argumentFields.mUnk_02 = flatItemIndex;
+    argumentFields.mFlatItemIndex = flatItemIndex;
     argumentFields.mUnk_01 = subitemIndex;
     objectArgument = *((u32 *) (&argumentFields));
     if (setupBits & 1) {
@@ -222,7 +222,7 @@ void CopyGameStateToSaved(void) {
     }
     gSavedGameState.mCourseIndex = gRememberedCourseIndex;
     gSavedGameState.mWorldIndex = gRememberedWorldIndex;
-    gSavedGameState.mUnk_18 = gIsRememberedGameStateSet;
+    gSavedGameState.mIsRememberedGameStateSet = gIsRememberedGameStateSet;
     gSavedGameState.mProgress = gRememberedProgress;
 }
 
@@ -243,7 +243,7 @@ void RestoreSavedGameState(void) {
     }
     gRememberedCourseIndex = gSavedGameState.mCourseIndex;
     gRememberedWorldIndex = gSavedGameState.mWorldIndex;
-    gIsRememberedGameStateSet = gSavedGameState.mUnk_18;
+    gIsRememberedGameStateSet = gSavedGameState.mIsRememberedGameStateSet;
     gRememberedProgress = gSavedGameState.mProgress;
 }
 
@@ -320,7 +320,7 @@ void PrintMemoryWordsToMap(u16 *mapEntry, u32 rangeStart, u32 rangeSize) {
     wordPtr = (u32 *) (rangeStart & ~3);
     endPtr = (u32 *) (rangeStart + rangeSize);
     MapTextBits mapTextBits;
-    mapTextBits.mUnk_00 = entryBits;
+    mapTextBits.mInitialEntryBits = entryBits;
     mapTextBits.mEntryBits = entryBits;
     if (wordPtr >= endPtr) {
         return;
@@ -342,7 +342,7 @@ void PrintStackDumpToSubMap(void) {
     u16 *haltScreenSubMap;
     u32 stackPointer;
 
-    mapTextBits.mUnk_00 = 0xd000;
+    mapTextBits.mInitialEntryBits = 0xd000;
     mapTextBits.mEntryBits = 0xd000;
     haltScreenSubMap = gHaltScreenSubMap;
     if (gRegisterSnapshot != NULL) {
@@ -365,7 +365,7 @@ void PrintHaltScreenInfo(void) {
     s32 loopProcNumber;
     u16 profNameNumber;
 
-    mapTextBits.mUnk_00 = 0xd000;
+    mapTextBits.mInitialEntryBits = 0xd000;
     mapTextBits.mEntryBits = 0xd000;
     PrintStringToMapWithBits(&mapTextBits, haltScreenMainMap, gBuildtimeText);
     if (CARD_IsPulledOut() != 0) {

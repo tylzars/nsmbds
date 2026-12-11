@@ -55,7 +55,7 @@ public:
 typedef struct StaffrollTextureEntry {
     /* 00 */ u32 mFileId;
     /* 04 */ char mUnk_04[20];
-    /* 18 */ u8 mUnk_18;
+    /* 18 */ u8 mFlagBitSelector;
     /* 19 */ u8 mWorldIndex;
     /* 1a */ u8 mSaveCacheEntryIndex;
     /* 1b */ u8 pad_1b;

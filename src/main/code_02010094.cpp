@@ -204,7 +204,7 @@ BOOL SetGgidAndTryStartParentEntry(void) {
 BOOL SetGgidAndTryStartParentSession(u8 selectedCharacter) {
     gSessionGgid = GetGgidForRegionCode();
     ParentSessionInfo *parentInfo = GetParentSessionInfoForRegionCode();
-    parentInfo->mUnk_1d = selectedCharacter;
+    parentInfo->mSelectedCharacter = selectedCharacter;
     return TryStartParentSessionWithInfo(parentInfo);
 }
 

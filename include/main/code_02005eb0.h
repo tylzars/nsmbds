@@ -9,7 +9,7 @@ class ScreenTransitionHolder;
 struct OSThread;
 
 typedef struct MapTextBits {
-    /* 0x00 */ u16 mUnk_00;
+    /* 0x00 */ u16 mInitialEntryBits;
     /* 0x02 */ u16 mEntryBits;
 } MapTextBits;
 
@@ -26,7 +26,7 @@ typedef struct SavedGameState {
     /* 0x15 */ u8 mSlotStoredPower;
     /* 0x16 */ u8 mCourseIndex;
     /* 0x17 */ u8 mWorldIndex;
-    /* 0x18 */ u8 mUnk_18;
+    /* 0x18 */ u8 mIsRememberedGameStateSet;
     /* 0x19 */ u8 mRoamingCourseIndices[2];
     /* 0x1b */ u8 mRoamingKindIndices[2];
 } SavedGameState;
@@ -34,7 +34,7 @@ typedef struct SavedGameState {
 typedef struct ObjectArgument {
     /* 0x00 */ u8 mUnk_00;
     /* 0x01 */ u8 mUnk_01;
-    /* 0x02 */ u16 mUnk_02;
+    /* 0x02 */ u16 mFlatItemIndex;
 } ObjectArgument;
 
 extern ScreenTransitionHolder gScreenTransitionHolder;

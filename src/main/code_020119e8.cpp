@@ -387,7 +387,7 @@ void LoadGroupWhenIdDiffers(void) {
     if (gIsPlayerHeapCreated == 0) {
         LoadSlotSeqIfPending();
     }
-    groupId = gCourseTables[0].mRecord->mUnk_1a;
+    groupId = gCourseTables[0].mRecord->mSoundGroupId;
     if (groupId == 0) {
         groupId = 7;
     }

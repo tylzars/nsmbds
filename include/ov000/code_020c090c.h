@@ -4,7 +4,7 @@
 #include "ov000/code_020bec0c.h"
 
 struct Unk020c090cB {
-    /* 0 */ s32 mUnk_00;
+    /* 0 */ s32 mOffsetX;
     /* 4 */ s32 mUnk_04;
     union {
         /* 8 */ s32 mUnk_08;
@@ -162,7 +162,7 @@ struct SubScreenPanel {
     /* ac */ u8 mButtonState[2];
     /* ae */ u8 mInitialWins[2];
     /* b0 */ u8 mIsContentShown[2];
-    /* b2 */ u8 mUnk_b2[2];
+    /* b2 */ u8 mButtonAddend[2];
     /* b4 */ MarkerPulse mMarkerPulse;
     /* c4 */ Unk020c090cB mCollectibleScales[3];
     /* e8 */ s32 mCollectiblePulseIndex[3];

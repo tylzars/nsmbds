@@ -7780,9 +7780,9 @@ s32 SlotPlayer::ComputeJumpSpeed() {
         }
     } else if ((mContactFlags & 0x30000) != 0) {
         if ((mContactFlags & 0x20000) != 0) {
-            jumpSpeed = mPowerRecord->mUnk_2c;
+            jumpSpeed = mPowerRecord->mJumpSpeedFlagSet;
         } else {
-            jumpSpeed = mPowerRecord->mUnk_28;
+            jumpSpeed = mPowerRecord->mJumpSpeedFlagClear;
         }
     } else {
         s32 magnitudeToCompare = mMoveSpeed < 0 ? -mMoveSpeed : mMoveSpeed;
@@ -13766,7 +13766,7 @@ void SlotPlayer::UpdateAccelerationByAnimation() {
 
 void SlotPlayer::UpdateAccelerationOnGround() {
     if ((mContactFlags & 0x800000) != 0) {
-        mSpeedPerCall = gAccelerationTable.mUnk_14;
+        mSpeedPerCall = gAccelerationTable.mFlaggedGroundSpeedPerCall;
     } else {
         if (mMainTileContact.IsOnSlope() == 0 &&
             GetAbsoluteValueForAcceleration(mMoveSpeed) > mPowerRecord->mRunSpeed) {
@@ -13961,11 +13961,11 @@ void SlotPlayer::UpdateAcceleration() {
     if ((contactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) != 0) {
         SlotPlayerFn knockBackLightFunc = GetAdvanceKnockBackLightFromUpdateAcceleration();
         if (IsFuncSameForAcceleration(&mCurrentFunc, &knockBackLightFunc)) {
-            mSpeedPerCall = gAccelerationTable.mUnk_40;
+            mSpeedPerCall = gAccelerationTable.mBlockedSpeedPerCall;
             return;
         }
         if (IsSameValueForAcceleration(mKind, 4)) {
-            mSpeedPerCall = gAccelerationTable.mUnk_40;
+            mSpeedPerCall = gAccelerationTable.mBlockedSpeedPerCall;
             return;
         }
         UpdateAccelerationOnGround();
@@ -13975,7 +13975,7 @@ void SlotPlayer::UpdateAcceleration() {
 }
 
 void SlotPlayer::SetAccelerationFromTable() {
-    mSpeedPerCall = gAccelerationTable.mUnk_48;
+    mSpeedPerCall = gAccelerationTable.mAssignedSpeedPerCall;
 }
 
 static inline BOOL IsGiantForTargetSpeed(SlotPlayer *slotPlayer) {
