@@ -18,6 +18,7 @@
 #include "code_02059220.h"
 #include "code_0205a70c.h"
 #include "code_01ffc968.h"
+#include "fixed12.h"
 static inline void PlaceOnRowAndWalkToRightLimit(RibbonCharacter *character);
 static inline BOOL IsNotAtStartHandler(RibbonCharacter *character);
 static inline BOOL IsNeitherFallOutNorAtStart(RibbonCharacter *character);
@@ -587,7 +588,7 @@ void RibbonCharacter::StartRisingMove() {
     if (mPos.x > 0) {
         mVelocity.x = -mVelocity.x;
     }
-    mVelocity.y = mVelocity.y + (s32) (((s64) gLaunchSpeedY * 2048 + 0x800) >> 12);
+    mVelocity.y = mVelocity.y + MUL_FIXED12_ROUNDED(gLaunchSpeedY, 2048);
     ClearRibbonContactKind();
     mAnimationIndex = 0;
     mModelAndAnimation.StartAnm(*gRibbonAnimationTable[mAnimationIndex], 0, 0x40000000, 2048, 0);
@@ -985,7 +986,7 @@ void RibbonCharacter::AdvanceHandlerAndMove() {
         (this->*mHandlerFunc)();
     }
     AdvanceVelocityAndPosition();
-    if (mVelocity.y > (s32) ((s64) mLaunchVelocityY * 2891 + 0x800 >> 12)) {
+    if (mVelocity.y > MUL_FIXED12_ROUNDED(mLaunchVelocityY, 2891)) {
         if (mModelAndAnimation.mAnimationResource == GetFileEntryByIndex(gRibbonRollJumpAnimationFile.mData, 0)) {
             s32 currentZ = mPos.z;
             s32 currentY = mPos.y;

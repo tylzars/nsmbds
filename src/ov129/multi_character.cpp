@@ -21,6 +21,7 @@
 #include "code_02059220.h"
 #include "code_0205a70c.h"
 #include "code_01ffc968.h"
+#include "fixed12.h"
 
 static inline BOOL IsTouchPressed(s32 playerIndex) {
     if (gTouchRecords[playerIndex].mDown != 0 && gTouchRecords[playerIndex].mDownChanged != 0) {
@@ -207,7 +208,7 @@ void MultiCharacter::AdvanceHiddenTimerThenAppear() {
         mVelocity.y = 0;
         s32 launchFactor = gCharacterLaunchVelocityXPerPixel;
         s32 randomOffset = (AdvanceRandomAndSetCallerShifted() - 2048) << 1;
-        mVelocity.x = (s32) (((s64) randomOffset * launchFactor + 0x800) >> 12);
+        mVelocity.x = MUL_FIXED12_ROUNDED(randomOffset, launchFactor);
         mModelAndAnimation.StartAnm(gCharacterWjmpAnm, 0, 0x40000000, 2048, 0);
         if (gIsEnding != 0) {
             StartHidden();
@@ -615,7 +616,7 @@ void MultiCharacter::AdvanceTimerThenRestart() {
         StartHiddenTimer();
         return;
     }
-    mVelocity.x = (s32) (((s64) mVelocity.x * 3072 + 0x800) >> 12);
+    mVelocity.x = MUL_FIXED12_ROUNDED(mVelocity.x, 3072);
     s32 positionX = mPos.x;
     if (positionX < -442368) {
         mPos.x = -442368;

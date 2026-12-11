@@ -26,6 +26,7 @@
 #include "main/code_02010094.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "ov127/matrix_entry.h"
+#include "fixed12.h"
 
 static inline s32 func_ov129_020f4128_inline1(s32 touchRecordIndex) {
     return gTouchRecords[touchRecordIndex].mX;
@@ -330,24 +331,24 @@ void MultiFlyerShotScene::ReflectOffOtherFlyingShots(s32 shotIndex) {
                 s32 shotSpeed = mShots[shotIndex].mSpeed;
                 s32 shotAlongLine = data_02080304[(relativeAngle >> 4) * 2 + 1];
                 s32 shotAcrossLine = data_02080304[(relativeAngle >> 4) * 2];
-                shotAlongLine = (s32) (((s64) shotAlongLine * shotSpeed + 0x800) >> 12);
+                shotAlongLine = MUL_FIXED12_ROUNDED(shotAlongLine, shotSpeed);
                 relativeAngle = mShots[i].mAimAngle - lineAngle;
                 s32 otherAlongLine = data_02080304[(relativeAngle >> 4) * 2 + 1];
-                shotAcrossLine = (s32) (((s64) shotAcrossLine * shotSpeed + 0x800) >> 12);
+                shotAcrossLine = MUL_FIXED12_ROUNDED(shotAcrossLine, shotSpeed);
                 shotSpeed = mShots[i].mSpeed;
                 s32 otherAcrossLine = data_02080304[(relativeAngle >> 4) * 2];
-                otherAlongLine = (s32) (((s64) otherAlongLine * shotSpeed + 0x800) >> 12);
-                otherAcrossLine = (s32) (((s64) otherAcrossLine * shotSpeed + 0x800) >> 12);
+                otherAlongLine = MUL_FIXED12_ROUNDED(otherAlongLine, shotSpeed);
+                otherAcrossLine = MUL_FIXED12_ROUNDED(otherAcrossLine, shotSpeed);
                 s32 lineCosine = data_02080304[(lineAngle >> 4) * 2 + 1];
                 s32 lineSine = data_02080304[(lineAngle >> 4) * 2];
-                s32 shotNewVelocityX = (s32) (((s64) lineCosine * otherAlongLine + 0x800) >> 12) -
-                                       (s32) (((s64) lineSine * shotAcrossLine + 0x800) >> 12);
-                s32 shotNewVelocityY = (s32) (((s64) lineSine * otherAlongLine + 0x800) >> 12) +
-                                       (s32) (((s64) lineCosine * shotAcrossLine + 0x800) >> 12);
-                s32 otherNewVelocityX = (s32) (((s64) lineCosine * shotAlongLine + 0x800) >> 12) -
-                                        (s32) (((s64) lineSine * otherAcrossLine + 0x800) >> 12);
-                s32 otherNewVelocityY = (s32) (((s64) lineSine * shotAlongLine + 0x800) >> 12) +
-                                        (s32) (((s64) lineCosine * otherAcrossLine + 0x800) >> 12);
+                s32 shotNewVelocityX =
+                    MUL_FIXED12_ROUNDED(lineCosine, otherAlongLine) - MUL_FIXED12_ROUNDED(lineSine, shotAcrossLine);
+                s32 shotNewVelocityY =
+                    MUL_FIXED12_ROUNDED(lineSine, otherAlongLine) + MUL_FIXED12_ROUNDED(lineCosine, shotAcrossLine);
+                s32 otherNewVelocityX =
+                    MUL_FIXED12_ROUNDED(lineCosine, shotAlongLine) - MUL_FIXED12_ROUNDED(lineSine, otherAcrossLine);
+                s32 otherNewVelocityY =
+                    MUL_FIXED12_ROUNDED(lineSine, shotAlongLine) + MUL_FIXED12_ROUNDED(lineCosine, otherAcrossLine);
                 mShots[shotIndex].mAimAngle = ComputeAngleFromComponents(shotNewVelocityY, shotNewVelocityX);
                 mShots[shotIndex].mSpeed = ComputeSquareRoot((s64) shotNewVelocityX * shotNewVelocityX +
                                                              (s64) shotNewVelocityY * shotNewVelocityY);
@@ -1371,9 +1372,9 @@ void MultiFlyerShotScene::AdvanceOrbitUntilRepeatsEnd(s32 flyerIndex) {
     mFlyers[flyerIndex].mAngle += mFlyers[flyerIndex].mAngleStep;
     cosineIndex = (mFlyers[flyerIndex].mAngle >> 4) * 2 + 1;
     mFlyers[flyerIndex].mPosX =
-        (s32) ((s64) data_02080304[cosineIndex] * mFlyers[flyerIndex].mAmplitude + 0x800 >> 12) + 0x80000;
+        MUL_FIXED12_ROUNDED(data_02080304[cosineIndex], mFlyers[flyerIndex].mAmplitude) + 0x80000;
     sineIndex = (mFlyers[flyerIndex].mAngle >> 4) * 2;
-    verticalOffset = (s32) ((s64) (*((&data_02080304[sineIndex]))) * mFlyers[flyerIndex].mAmplitude + 0x800 >> 12) * 3;
+    verticalOffset = MUL_FIXED12_ROUNDED((*((&data_02080304[sineIndex]))), mFlyers[flyerIndex].mAmplitude) * 3;
     mFlyers[flyerIndex].mPosY = mFlyers[flyerIndex].mCenterPosY + (verticalOffset >> 2);
     u32 completionAngle = 0;
     if ((s16) mFlyers[flyerIndex].mAngleStep < 0) {
@@ -1401,9 +1402,9 @@ void MultiFlyerShotScene::AdvanceOrbitUntilOffScreen(s32 flyerIndex) {
     mFlyers[flyerIndex].mAngle += mFlyers[flyerIndex].mAngleStep;
     cosineIndex = (mFlyers[flyerIndex].mAngle >> 4) * 2 + 1;
     mFlyers[flyerIndex].mPosX =
-        (s32) ((s64) data_02080304[cosineIndex] * mFlyers[flyerIndex].mAmplitude + 0x800 >> 12) + 0x80000;
+        MUL_FIXED12_ROUNDED(data_02080304[cosineIndex], mFlyers[flyerIndex].mAmplitude) + 0x80000;
     sineValue = data_02080304[(mFlyers[flyerIndex].mAngle >> 4) * 2];
-    verticalOffset = (s32) ((s64) sineValue * mFlyers[flyerIndex].mAmplitude + 0x800 >> 12) * 3 >> 2;
+    verticalOffset = MUL_FIXED12_ROUNDED(sineValue, mFlyers[flyerIndex].mAmplitude) * 3 >> 2;
     mFlyers[flyerIndex].mPosY = mFlyers[flyerIndex].mCenterPosY + verticalOffset;
     s32 horizontalPos = mFlyers[flyerIndex].mPosX >> 12;
     if (horizontalPos < 272 && horizontalPos > -16) {
@@ -1462,7 +1463,7 @@ void MultiFlyerShotScene::AdvanceWaveUntilOffScreen(s32 flyerIndex) {
     *anglePtr += mFlyers[flyerIndex].mAngleStep;
     mFlyers[flyerIndex].mPosX += mFlyers[flyerIndex].mVelocityX;
     sineValue = data_02080304[(*anglePtr >> 4) * 2];
-    mFlyers[flyerIndex].mPosY = (s32) ((s64) mFlyers[flyerIndex].mAmplitude * sineValue + 0x800 >> 12) - 0x10000;
+    mFlyers[flyerIndex].mPosY = MUL_FIXED12_ROUNDED(mFlyers[flyerIndex].mAmplitude, sineValue) - 0x10000;
     s32 horizontalPos = mFlyers[flyerIndex].mPosX >> 12;
     if (mFlyers[flyerIndex].mDirection) {
         if (horizontalPos >= 272) {
@@ -1982,9 +1983,9 @@ void MultiFlyerShotScene::AdvanceContactSparks() {
     for (i = 0; i < 64; i++) {
         if (mContactSparks[i].mIsActive != 0) {
             cosineValue = data_02080304[(mContactSparks[i].mAngle >> 4 << 1) + 1];
-            mContactSparks[i].mPosX += (s32) ((s64) cosineValue * mContactSparks[i].mSpeed + 0x800 >> 12);
+            mContactSparks[i].mPosX += MUL_FIXED12_ROUNDED(cosineValue, mContactSparks[i].mSpeed);
             sineValue = data_02080304[mContactSparks[i].mAngle >> 4 << 1];
-            mContactSparks[i].mPosY += (s32) ((s64) sineValue * mContactSparks[i].mSpeed + 0x800 >> 12);
+            mContactSparks[i].mPosY += MUL_FIXED12_ROUNDED(sineValue, mContactSparks[i].mSpeed);
             mContactSparks[i].mImageShownFrames++;
             if (mContactSparks[i].mImageShownFrames >=
                 gContactSparkImageFrameCounts[mContactSparks[i].mSequenceIndex]) {

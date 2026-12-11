@@ -24,6 +24,7 @@
 #include "ov129/live_scene.h"
 #include "ov129/multi_character.h"
 #include "code_01ffc968.h"
+#include "fixed12.h"
 
 RiseSwayMarker::RiseSwayMarker() {}
 
@@ -137,8 +138,8 @@ s32 MultiLivesScene::TryInitOnCreate() {
 }
 
 void MultiLivesScene::AddGravityToCharactersAndScroll() {
-    s32 scaleSquared = (s32) (((s64) mLaunchGravityScale * mLaunchGravityScale + 0x800) >> 12);
-    s32 gravity = (s32) (((s64) scaleSquared * -768 + 0x800) >> 12);
+    s32 scaleSquared = MUL_FIXED12_ROUNDED(mLaunchGravityScale, mLaunchGravityScale);
+    s32 gravity = MUL_FIXED12_ROUNDED(scaleSquared, -768);
     if (gravity < -10240) {
         gravity = -10240;
     }
@@ -407,7 +408,7 @@ void RiseSwayMarker::StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex)
 
 void RiseSwayMarker::UpdateLiveItem() {
     mSwayAngle += 512;
-    mSwayAmplitude = (s32) (((s64) mSwayAmplitude * mSwayAmplitudeFactor + 0x800) >> 12);
+    mSwayAmplitude = MUL_FIXED12_ROUNDED(mSwayAmplitude, mSwayAmplitudeFactor);
     mVelocity.mY -= 48;
     ApproachTargetValue(&mSwayAmplitudeFactor, 2048, 16);
     if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {

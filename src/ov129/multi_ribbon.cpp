@@ -17,6 +17,7 @@
 #include "code_01ff9010.h"
 #include "code_01ffc968.h"
 #include "ov130/mgvs_sound_ids.h"
+#include "fixed12.h"
 
 static inline s32 ComputeAbsoluteShortFromPtr(s16 *valuePtr) {
     s16 magnitude = *valuePtr;
@@ -291,10 +292,10 @@ void MultiRibbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoin
         scaleFactor = FX_Div(length, 0x80000);
         s32 inverseScale = FX_Inv(scaleFactor);
         length = 0x80000;
-        firstVec.x = (s32) (((s64) firstVec.x * inverseScale + 0x800) >> 12);
-        firstVec.y = (s32) (((s64) firstVec.y * inverseScale + 0x800) >> 12);
-        secondVec.x = (s32) (((s64) secondVec.x * inverseScale + 0x800) >> 12);
-        secondVec.y = (s32) (((s64) secondVec.y * inverseScale + 0x800) >> 12);
+        firstVec.x = MUL_FIXED12_ROUNDED(firstVec.x, inverseScale);
+        firstVec.y = MUL_FIXED12_ROUNDED(firstVec.y, inverseScale);
+        secondVec.x = MUL_FIXED12_ROUNDED(secondVec.x, inverseScale);
+        secondVec.y = MUL_FIXED12_ROUNDED(secondVec.y, inverseScale);
     }
     mHalfLength = length >> 1;
     s32 thirdLength = length / 3;
@@ -308,18 +309,17 @@ void MultiRibbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoin
             s32 complement = 4096 - columnWeight;
             s32 columnFactor = 4096 - (384 - func_ov129_020c4ea8_inline2(columnOffset));
             s32 rowFactor = 4096 - (384 - func_ov129_020c4ea8_inline2(rowOffset));
-            s32 factorProduct = (s32) (((s64) columnFactor * rowFactor + 0x800) >> 12);
-            s32 secondWeight = (s32) (((s64) columnWeight * factorProduct + 0x800) >> 12);
-            gridPoint->x = (s32) (((s64) secondVec.x * secondWeight + 0x800) >> 12);
+            s32 factorProduct = MUL_FIXED12_ROUNDED(columnFactor, rowFactor);
+            s32 secondWeight = MUL_FIXED12_ROUNDED(columnWeight, factorProduct);
+            gridPoint->x = MUL_FIXED12_ROUNDED(secondVec.x, secondWeight);
             gridPoint->x +=
                 (s32) (((s64) firstVec.x * (s32) (((s64) complement * factorProduct + 0x800) >> 12) + 0x800) >> 12);
-            gridPoint->y = (s32) (((s64) secondVec.y * secondWeight + 0x800) >> 12);
+            gridPoint->y = MUL_FIXED12_ROUNDED(secondVec.y, secondWeight);
             gridPoint->y +=
                 (s32) (((s64) firstVec.y * (s32) (((s64) complement * factorProduct + 0x800) >> 12) + 0x800) >> 12);
             gridPoint->z = i * thirdLength - mHalfLength;
             gridPoint->z =
-                (s32) (((s64) gridPoint->z * (s32) (((s64) factorProduct * factorProduct + 0x800) >> 12) + 0x800) >>
-                       12);
+                (s32) (((s64) gridPoint->z * MUL_FIXED12_ROUNDED(factorProduct, factorProduct) + 0x800) >> 12);
             *initialGridPoint = *gridPoint;
             gridPoint++;
             initialGridPoint++;
@@ -721,9 +721,9 @@ void MultiRibbon::UpdateGridNormals() {
             }
             VEC_CrossProduct(&columnDelta, &rowDelta, normal);
             VEC_Normalize(normal, normal);
-            normal->x = (s32) (((s64) normal->x * 4088 + 0x800) >> 12);
-            normal->y = (s32) (((s64) normal->y * 4088 + 0x800) >> 12);
-            normal->z = (s32) (((s64) normal->z * 4088 + 0x800) >> 12);
+            normal->x = MUL_FIXED12_ROUNDED(normal->x, 4088);
+            normal->y = MUL_FIXED12_ROUNDED(normal->y, 4088);
+            normal->z = MUL_FIXED12_ROUNDED(normal->z, 4088);
             *packedNormal =
                 ((normal->x >> 3) & 0x3ff) | (((normal->y >> 3) & 0x3ff) << 10) | (((normal->z >> 3) & 0x3ff) << 20);
             point++;
@@ -744,8 +744,8 @@ void MultiRibbon::RefreshGridOffsets(Vector *hitPoint, Vector *hitVector) {
             VEC_Subtract(initialPoint, hitPoint, &delta);
             s32 halfLength = mHalfLength;
             s32 ratio = FX_Div(halfLength, halfLength + VEC_Mag(&delta));
-            s32 scaledDot = (s32) (((s64) crossDot * *weight + 0x800) >> 12);
-            *gridOffset = (s32) (((s64) scaledDot * ratio + 0x800) >> 12);
+            s32 scaledDot = MUL_FIXED12_ROUNDED(crossDot, *weight);
+            *gridOffset = MUL_FIXED12_ROUNDED(scaledDot, ratio);
             initialPoint++;
             weight++;
             gridOffset++;

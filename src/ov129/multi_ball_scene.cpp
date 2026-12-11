@@ -45,6 +45,7 @@
 // in the scene setup.
 #define MULTI_BALL_SCENE_PIECE_KIND_REMOVABLE 2
 #include "code_01ffc968.h"
+#include "fixed12.h"
 
 u8 gIsSwitchSoundStarted;
 s32 gMultiBallSceneArchiveSlots[3] = {0x1f, 0x29, 0x2f};
@@ -783,20 +784,20 @@ void MultiBall::ResolveContacts() {
     }
     if (normal.mX != 0 || normal.mY != 0) {
         normal.TryNormalize();
-        s32 speedIntoNormal = (s32) (((s64) mVelocity.mX * normal.mX + 0x800) >> 12) +
-                              (s32) (((s64) mVelocity.mY * normal.mY + 0x800) >> 12);
+        s32 speedIntoNormal =
+            MUL_FIXED12_ROUNDED(mVelocity.mX, normal.mX) + MUL_FIXED12_ROUNDED(mVelocity.mY, normal.mY);
         if (mPieceContact == TRUE) {
-            s32 pieceReflectSpeed = (s32) (((s64) speedIntoNormal * 0x1800 + 0x800) >> 12);
-            mVelocity.mX -= (s32) (((s64) pieceReflectSpeed * normal.mX + 0x800) >> 12);
-            mVelocity.mY -= (s32) (((s64) pieceReflectSpeed * normal.mY + 0x800) >> 12);
+            s32 pieceReflectSpeed = MUL_FIXED12_ROUNDED(speedIntoNormal, 0x1800);
+            mVelocity.mX -= MUL_FIXED12_ROUNDED(pieceReflectSpeed, normal.mX);
+            mVelocity.mY -= MUL_FIXED12_ROUNDED(pieceReflectSpeed, normal.mY);
             u16 velocityAngle = ComputeAngleFromComponents(mVelocity.mY, mVelocity.mX);
             s32 angleTableValue = data_02080304[(velocityAngle >> 4) * 2];
-            mVelocity.mX = mVelocity.mX / 8 + (s32) (((s64) mVelocity.mX * angleTableValue + 0x800) >> 12) / 4;
-            mVelocity.mY = mVelocity.mY / 8 + (s32) (((s64) mVelocity.mY * angleTableValue + 0x800) >> 12) / 4;
+            mVelocity.mX = mVelocity.mX / 8 + MUL_FIXED12_ROUNDED(mVelocity.mX, angleTableValue) / 4;
+            mVelocity.mY = mVelocity.mY / 8 + MUL_FIXED12_ROUNDED(mVelocity.mY, angleTableValue) / 4;
         } else {
-            s32 terrainReflectSpeed = (s32) (((s64) speedIntoNormal * 0x1200 + 0x800) >> 12);
-            mVelocity.mX -= (s32) (((s64) terrainReflectSpeed * normal.mX + 0x800) >> 12);
-            mVelocity.mY -= (s32) (((s64) terrainReflectSpeed * normal.mY + 0x800) >> 12);
+            s32 terrainReflectSpeed = MUL_FIXED12_ROUNDED(speedIntoNormal, 0x1200);
+            mVelocity.mX -= MUL_FIXED12_ROUNDED(terrainReflectSpeed, normal.mX);
+            mVelocity.mY -= MUL_FIXED12_ROUNDED(terrainReflectSpeed, normal.mY);
         }
     }
 }
@@ -966,8 +967,7 @@ BOOL MultiBall::TryMarkPieceTouchedOrRemoved(PlaneVector *pointPtr) {
                 if (pointRow < pieceRow + 0x8000 && pointRow >= pieceRow - 0x8000) {
                     s32 rowDelta = pieceRow - pointRow;
                     s32 columnDelta = pieceColumn - pointColumn;
-                    if ((s32) ((s64) columnDelta * columnDelta + 0x800 >> 12) +
-                            (s32) ((s64) rowDelta * rowDelta + 0x800 >> 12) / 4 <=
+                    if (MUL_FIXED12_ROUNDED(columnDelta, columnDelta) + MUL_FIXED12_ROUNDED(rowDelta, rowDelta) / 4 <=
                         0x100000) {
                         mScene->mPieceTouched[i] = TRUE;
                         if (mScene->mPieceKind[i] == MULTI_BALL_PIECE_KIND_CYCLE_AND_RECORD_UPPER) {
@@ -2041,12 +2041,12 @@ void MultiBallScene::ResolvePlayerContacts() {
             MultiBall *pairFirstPtr = mPlayers[i];
             if (pairFirstPtr->mContactTimer <= 0 && pairFirstPtr->mIsFinished == FALSE) {
                 s32 firstReach = pairFirstPtr->mRadius * 5 / 4;
-                s32 firstReachSquared = (s32) (((s64) firstReach * firstReach + 0x800) >> 12);
+                s32 firstReachSquared = MUL_FIXED12_ROUNDED(firstReach, firstReach);
                 for (s32 otherIndex = i + 1; otherIndex < 4; otherIndex++) {
                     if ((gParticipantFlags[otherIndex] & 2) != 0) {
                         if (mPlayers[otherIndex]->mContactTimer <= 0 && mPlayers[otherIndex]->mIsFinished == FALSE) {
                             s32 secondReach = mPlayers[otherIndex]->mRadius * 5 / 4;
-                            s32 secondReachSquared = (s32) (((s64) secondReach * secondReach + 0x800) >> 12);
+                            s32 secondReachSquared = MUL_FIXED12_ROUNDED(secondReach, secondReach);
                             PlaneVector offset;
                             MultiBall *pairSecondPtr = mPlayers[otherIndex];
                             MultiBall *firstBallPtr = mPlayers[i];

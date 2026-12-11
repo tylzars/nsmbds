@@ -17,6 +17,7 @@
 #include "registers.h"
 #include "code_02063894.h"
 #include "code_02067258.h"
+#include "fixed12.h"
 
 u16 gCardSlotsSixteen[32] = {0xb0, 0xa8, 0x90, 0xa8, 0x70, 0xa8, 0x50, 0xa8, 0xb0, 0x78, 0x90,
                              0x78, 0x70, 0x78, 0x50, 0x78, 0xb0, 0x48, 0x90, 0x48, 0x70, 0x48,
@@ -953,10 +954,10 @@ void PairScene::AdvanceMistakeIconFly(s32 iconIndex) {
         ComputeAngleFromComponents(-44 - (mMistakeIcons[iconIndex].mPosY >> 12), offsetHorizontal);
     mMistakeIcons[iconIndex].mSpeedPerCall += 512;
     directionX = data_02080304[(mMistakeIcons[iconIndex].mAngle >> 4) * 2 + 1];
-    mMistakeIcons[iconIndex].mPosX += (s32) ((s64) directionX * mMistakeIcons[iconIndex].mSpeedPerCall + 0x800 >> 12);
+    mMistakeIcons[iconIndex].mPosX += MUL_FIXED12_ROUNDED(directionX, mMistakeIcons[iconIndex].mSpeedPerCall);
     directionYIndex = (mMistakeIcons[iconIndex].mAngle >> 4) * 2;
     mMistakeIcons[iconIndex].mPosY +=
-        (s32) ((s64) data_02080304[directionYIndex] * mMistakeIcons[iconIndex].mSpeedPerCall + 0x800 >> 12);
+        MUL_FIXED12_ROUNDED(data_02080304[directionYIndex], mMistakeIcons[iconIndex].mSpeedPerCall);
     s32 newOffsetHorizontal = iconIndex * 16 + 12 - (mMistakeIcons[iconIndex].mPosX >> 12);
     s32 newOffsetVertical = -44 - (mMistakeIcons[iconIndex].mPosY >> 12);
     if (newOffsetHorizontal < -3 || newOffsetHorizontal > 3 || newOffsetVertical < -3 || newOffsetVertical > 3) {

@@ -18,6 +18,7 @@
 #include "ov127/scene.h"
 #include "code_01ffc968.h"
 #include "autoload_3/data_0208b6e8.h"
+#include "fixed12.h"
 
 BOOL MultiRibbonCharacter::TryInitArray(s32 objectCount) {
     gObjectCount = objectCount;
@@ -41,11 +42,11 @@ void MultiRibbonCharacter::RefreshSpeedsFromSquared(s32 speedSquared) {
     }
     s32 speedRoot = FX_Sqrt(speedSquared);
     mSpeedSquared = speedSquared;
-    mVelocityYLimit = (s32) (((s64) speedRoot * -6144 + 0x800) >> 12);
-    mGravity = (s32) (((s64) speedSquared * 192 + 0x800) >> 12);
-    mLaunchSpeedY = (s32) (((s64) speedRoot * 22528 + 0x800) >> 12);
-    mMaxSpeedY = (s32) (((s64) speedRoot * 24576 + 0x800) >> 12);
-    mLaunchSpeedX = (s32) (((s64) speedRoot * 384 + 0x800) >> 12);
+    mVelocityYLimit = MUL_FIXED12_ROUNDED(speedRoot, -6144);
+    mGravity = MUL_FIXED12_ROUNDED(speedSquared, 192);
+    mLaunchSpeedY = MUL_FIXED12_ROUNDED(speedRoot, 22528);
+    mMaxSpeedY = MUL_FIXED12_ROUNDED(speedRoot, 24576);
+    mLaunchSpeedX = MUL_FIXED12_ROUNDED(speedRoot, 384);
 }
 
 void MultiRibbonCharacter::RefreshSpeedsAddingToSquared(s32 squaredIncrease) {
@@ -355,7 +356,7 @@ void MultiRibbonCharacter::AdvanceFallOut() {
         }
         StartTimerBeforeLaunchAtRandomX();
     } else {
-        mVelocity.x = (s32) (((s64) mVelocity.x * 3072 + 0x800) >> 12);
+        mVelocity.x = MUL_FIXED12_ROUNDED(mVelocity.x, 3072);
         s32 posX = mPos.x;
         if (posX < -442368) {
             mPos.x = -442368;
@@ -431,7 +432,7 @@ void MultiRibbonCharacter::StartImpulseMove() {
     Vector contactVector(*crossDirectionPtr);
     s32 velocityAlongContact = ComputeDotProduct(&mVelocity, contactVector);
     {
-        Vector removedPart = contactVector.ComputeMultiplied((s32) (((s64) velocityAlongContact * 4608 + 0x800) >> 12));
+        Vector removedPart = contactVector.ComputeMultiplied(MUL_FIXED12_ROUNDED(velocityAlongContact, 4608));
         func_ov129_020c1ed0_inline(&mVelocity, removedPart);
     }
     {
@@ -448,13 +449,13 @@ void MultiRibbonCharacter::StartImpulseMove() {
     }
     mVelocity.x = clampedVelocityX;
     if (mPos.y > 0) {
-        s32 limitedVelocityY = (s32) (((s64) -mLaunchSpeedY * 1536 + 0x800) >> 12);
+        s32 limitedVelocityY = MUL_FIXED12_ROUNDED(-mLaunchSpeedY, 1536);
         if (mVelocity.y <= limitedVelocityY) {
             limitedVelocityY = mVelocity.y;
         }
         mVelocity.y = limitedVelocityY;
     } else {
-        s32 limitedVelocityY = (s32) (((s64) mLaunchSpeedY * 1536 + 0x800) >> 12);
+        s32 limitedVelocityY = MUL_FIXED12_ROUNDED(mLaunchSpeedY, 1536);
         if (mVelocity.y >= limitedVelocityY) {
             limitedVelocityY = mVelocity.y;
         }
@@ -490,7 +491,7 @@ void MultiRibbonCharacter::AdvanceRisingMove() {
         }
         mPos.x = posX;
         if (ApproachTargetValue(&mEdgeContactCount, 5, 1) == 0) {
-            s32 reboundVelocityX = (s32) (((s64) -mVelocity.x * 4608 + 0x800) >> 12);
+            s32 reboundVelocityX = MUL_FIXED12_ROUNDED(-mVelocity.x, 4608);
             if (reboundVelocityX < -5120) {
                 reboundVelocityX = -5120;
             } else if (reboundVelocityX > 5120) {
@@ -520,7 +521,7 @@ void MultiRibbonCharacter::AdvanceRisingMove() {
         }
     } else if (mRibbonContactKind == RIBBON_TARGET_CONTACT_KIND_ENDPOINT) {
         ClearRibbonContactKind();
-        mVelocity.x = (s32) (((s64) mVelocity.x * -3584 + 0x800) >> 12);
+        mVelocity.x = MUL_FIXED12_ROUNDED(mVelocity.x, -3584);
     }
     s32 velocityX = mVelocity.x;
     if (velocityX > 8192) {
@@ -543,7 +544,7 @@ void MultiRibbonCharacter::StartImpulseMoveWithEmitters() {
     Vector contactVector(*crossDirectionPtr);
     s32 velocityAlongContact = ComputeDotProduct(&mVelocity, contactVector);
     {
-        Vector removedPart = contactVector.ComputeMultiplied((s32) (((s64) velocityAlongContact * 5120 + 0x800) >> 12));
+        Vector removedPart = contactVector.ComputeMultiplied(MUL_FIXED12_ROUNDED(velocityAlongContact, 5120));
         func_ov129_020c1ed0_inline(&mVelocity, removedPart);
     }
     {
@@ -559,13 +560,13 @@ void MultiRibbonCharacter::StartImpulseMoveWithEmitters() {
     }
     mVelocity.x = clampedVelocityX;
     if (mPos.y > 0) {
-        s32 limitedVelocityY = (s32) (((s64) -mMaxSpeedY * 3072 + 0x800) >> 12);
+        s32 limitedVelocityY = MUL_FIXED12_ROUNDED(-mMaxSpeedY, 3072);
         if (mVelocity.y <= limitedVelocityY) {
             limitedVelocityY = mVelocity.y;
         }
         mVelocity.y = limitedVelocityY;
     } else {
-        s32 limitedVelocityY = (s32) (((s64) mMaxSpeedY * 3072 + 0x800) >> 12);
+        s32 limitedVelocityY = MUL_FIXED12_ROUNDED(mMaxSpeedY, 3072);
         if (mVelocity.y >= limitedVelocityY) {
             limitedVelocityY = mVelocity.y;
         }
@@ -624,7 +625,7 @@ void MultiRibbonCharacter::AdvanceRisingMoveWithFrameSounds() {
             mModelAndAnimation.StartAnm(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
             mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
             StartIdOffsetSoundForLocalPlayer(mAnimationIndex, mPos.x);
-            s32 reboundVelocityX = (s32) (((s64) -mVelocity.x * 4608 + 0x800) >> 12);
+            s32 reboundVelocityX = MUL_FIXED12_ROUNDED(-mVelocity.x, 4608);
             if (reboundVelocityX < -5120) {
                 reboundVelocityX = -5120;
             } else if (reboundVelocityX > 5120) {
@@ -819,7 +820,7 @@ inline const MultiRibbonCharacterFn &MultiRibbonCharacter::GetClearPosYFromReset
 }
 static s32 data_ov129_unused_03[2] = {1, 1}; // no code reads it; the link drops it
 static s32 data_ov129_unused_08[2] = {1, 1}; // no code reads it; the link drops it
-static s32 data_ov129_unused_04[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_04[2] = {1, 1};
 
 BOOL MultiRibbonCharacter::IsCrossable() {
     BOOL result = FALSE;

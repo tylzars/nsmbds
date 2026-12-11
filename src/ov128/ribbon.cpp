@@ -12,6 +12,7 @@
 #include "code_01ffbcac.h"
 #include "code_02061d7c.h"
 #include "code_01ffc968.h"
+#include "fixed12.h"
 
 s32 gApplyCrossedPitchCenter = 280;
 s32 gSetupSmallOffsetPitchCenter = 280;
@@ -92,8 +93,7 @@ void Ribbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
             gridPoint->y +=
                 (s32) (((s64) firstVec.y * (s32) (((s64) complement * combinedFactor + 0x800) >> 12) + 0x800) >> 12);
             gridPoint->z = row * thirdLength - mHalfLength;
-            gridPoint->z =
-                (((s64) gridPoint->z * (s32) (((s64) combinedFactor * combinedFactor + 0x800) >> 12) + 0x800) >> 12);
+            gridPoint->z = (((s64) gridPoint->z * MUL_FIXED12_ROUNDED(combinedFactor, combinedFactor) + 0x800) >> 12);
             *initialGridPoint = *gridPoint;
             gridPoint++;
             initialGridPoint++;

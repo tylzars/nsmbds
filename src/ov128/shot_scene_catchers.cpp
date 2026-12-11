@@ -30,6 +30,7 @@
 #include "code_02066e64.h"
 #include "code_0206320c.h"
 #include "code_02067258.h"
+#include "fixed12.h"
 
 static inline s32 GetTouchRecordXForThrownShot(s32 k) {
     return gTouchRecords[k].mX;
@@ -450,10 +451,9 @@ void CatcherScene::AdvanceFlightThenEnterFall(s32 shotIndex) {
     s32 tableIndex;
     if (data_02080304[(mThrownShots[shotIndex].mAimAngle >> 4) * 2] <= 0) {
         tableIndex = (mThrownShots[shotIndex].mAimAngle >> 4) * 2 + 1;
-        mThrownShots[shotIndex].mPosX +=
-            (s32) ((s64) data_02080304[tableIndex] * mThrownShots[shotIndex].mSpeed + 0x800 >> 12);
+        mThrownShots[shotIndex].mPosX += MUL_FIXED12_ROUNDED(data_02080304[tableIndex], mThrownShots[shotIndex].mSpeed);
         sineValue = data_02080304[(mThrownShots[shotIndex].mAimAngle >> 4) * 2];
-        mThrownShots[shotIndex].mPosY += (s32) ((s64) sineValue * mThrownShots[shotIndex].mSpeed + 0x800 >> 12);
+        mThrownShots[shotIndex].mPosY += MUL_FIXED12_ROUNDED(sineValue, mThrownShots[shotIndex].mSpeed);
         mThrownShots[shotIndex].mAcceleration += 16;
         mThrownShots[shotIndex].mSpeed -= mThrownShots[shotIndex].mAcceleration;
         if (mThrownShots[shotIndex].mAcceleration >= 1536) {
@@ -1536,7 +1536,7 @@ void CatcherScene::AdvanceTimerThenFlyToCenter(s32 catcherIndex) {
     mCatchers[catcherIndex].mPosX +=
         (s32) ((s64) data_02080304[tableIndex + 1] * mCatchers[catcherIndex].mApproachSpeed + 0x800 >> 12);
     sineValue = data_02080304[(mCatchers[catcherIndex].mAngle >> 4) * 2];
-    mCatchers[catcherIndex].mPosY += (s32) ((s64) sineValue * mCatchers[catcherIndex].mApproachSpeed + 0x800 >> 12);
+    mCatchers[catcherIndex].mPosY += MUL_FIXED12_ROUNDED(sineValue, mCatchers[catcherIndex].mApproachSpeed);
     mCatchers[catcherIndex].mApproachSpeed += 256;
     columnDelta = (mCatchers[catcherIndex].mPosX >> 12) - 128;
     rowDelta = (mCatchers[catcherIndex].mPosY >> 12) - endRow;

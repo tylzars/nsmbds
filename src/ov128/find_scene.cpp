@@ -33,6 +33,7 @@
 #include "code_02067258.h"
 #include "code_01ffa438.h"
 #include "ov128/oam_source_entries.h"
+#include "fixed12.h"
 // FindRound.mState: start the curtains and refresh the target kind.
 #define FIND_STATE_START_CURTAINS 0
 // FindRound.mState: place the pieces while the curtains move.
@@ -848,7 +849,7 @@ void FindScene::AdvanceMoveAndReflect(s32 pieceIndex) {
     mRound.mPosX[pieceIndex] +=
         (s32) ((s64) data_02080304[angleIndex * 2 + 1] * gReflectSpeeds[mRound.mKind[pieceIndex]] + 0x800 >> 12);
     tableValueY = data_02080304[(mRound.mAngleOrStep[pieceIndex] >> 4) * 2];
-    mRound.mPosY[pieceIndex] += (s32) ((s64) tableValueY * gReflectSpeeds[mRound.mKind[pieceIndex]] + 0x800 >> 12);
+    mRound.mPosY[pieceIndex] += MUL_FIXED12_ROUNDED(tableValueY, gReflectSpeeds[mRound.mKind[pieceIndex]]);
     s32 pixelX = mRound.mPosX[pieceIndex] >> 12;
     s32 pixelY = mRound.mPosY[pieceIndex] >> 12;
     if (pixelX > 248) {

@@ -33,6 +33,7 @@
 #include "code_02067258.h"
 #include "code_01ffc968.h"
 #include "ov128/oam_source_entries.h"
+#include "fixed12.h"
 
 static inline void func_ov128_020efb20_inline(void *dest, u16 value, u32 size) {
     MIi_CpuClear16(value, dest, size);
@@ -1433,20 +1434,20 @@ void BallScene::ResolveContacts() {
     }
     if (negatedContactDirection.mX != 0 || negatedContactDirection.mY != 0) {
         negatedContactDirection.TryNormalize();
-        s32 velocityProjection = (s32) (((s64) mVelocity.mX * negatedContactDirection.mX + 0x800) >> 12) +
-                                 (s32) (((s64) mVelocity.mY * negatedContactDirection.mY + 0x800) >> 12);
+        s32 velocityProjection = MUL_FIXED12_ROUNDED(mVelocity.mX, negatedContactDirection.mX) +
+                                 MUL_FIXED12_ROUNDED(mVelocity.mY, negatedContactDirection.mY);
         if (mPieceContact == 1) {
-            s32 pieceRemovedSpeed = (s32) (((s64) velocityProjection * 0x1800 + 0x800) >> 12);
-            mVelocity.mX -= (s32) (((s64) pieceRemovedSpeed * negatedContactDirection.mX + 0x800) >> 12);
-            mVelocity.mY -= (s32) (((s64) pieceRemovedSpeed * negatedContactDirection.mY + 0x800) >> 12);
+            s32 pieceRemovedSpeed = MUL_FIXED12_ROUNDED(velocityProjection, 0x1800);
+            mVelocity.mX -= MUL_FIXED12_ROUNDED(pieceRemovedSpeed, negatedContactDirection.mX);
+            mVelocity.mY -= MUL_FIXED12_ROUNDED(pieceRemovedSpeed, negatedContactDirection.mY);
             u16 velocityAngle = ComputeAngleFromComponents(mVelocity.mY, mVelocity.mX);
             s32 angleFactor = data_02080304[(velocityAngle >> 4) * 2];
-            mVelocity.mX = mVelocity.mX / 8 + (s32) (((s64) mVelocity.mX * angleFactor + 0x800) >> 12) / 4;
-            mVelocity.mY = mVelocity.mY / 8 + (s32) (((s64) mVelocity.mY * angleFactor + 0x800) >> 12) / 4;
+            mVelocity.mX = mVelocity.mX / 8 + MUL_FIXED12_ROUNDED(mVelocity.mX, angleFactor) / 4;
+            mVelocity.mY = mVelocity.mY / 8 + MUL_FIXED12_ROUNDED(mVelocity.mY, angleFactor) / 4;
         } else {
-            s32 removedSpeed = (s32) (((s64) velocityProjection * 0x1200 + 0x800) >> 12);
-            mVelocity.mX -= (s32) (((s64) removedSpeed * negatedContactDirection.mX + 0x800) >> 12);
-            mVelocity.mY -= (s32) (((s64) removedSpeed * negatedContactDirection.mY + 0x800) >> 12);
+            s32 removedSpeed = MUL_FIXED12_ROUNDED(velocityProjection, 0x1200);
+            mVelocity.mX -= MUL_FIXED12_ROUNDED(removedSpeed, negatedContactDirection.mX);
+            mVelocity.mY -= MUL_FIXED12_ROUNDED(removedSpeed, negatedContactDirection.mY);
         }
     }
 }
@@ -1567,8 +1568,7 @@ BOOL BallScene::TryMarkPieceTouched(PlaneVector *point) {
             }
             s32 rowDelta = pieceRow - pointRow;
             s32 columnDelta = pieceColumn - pointColumn;
-            if ((s32) (((s64) columnDelta * columnDelta + 0x800) >> 12) +
-                    (s32) (((s64) rowDelta * rowDelta + 0x800) >> 12) / 4 >
+            if (MUL_FIXED12_ROUNDED(columnDelta, columnDelta) + MUL_FIXED12_ROUNDED(rowDelta, rowDelta) / 4 >
                 0x100000) {
                 continue;
             }

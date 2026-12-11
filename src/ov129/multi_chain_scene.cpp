@@ -32,6 +32,7 @@
 // MultiChain.mSegmentPos[1]: the anchor position is clamped to these values.
 #define MULTI_CHAIN_ANCHOR_MIN_POS_Y 98304
 #include "code_01ffc968.h"
+#include "fixed12.h"
 
 const s16 gMultiMoveKindByLatestValue[8] = {0, 0, 1, 1, 2, 2, 3, 3};
 const s32 gMultiChainCountByLatestValue[8] = {3, 4, 3, 4, 3, 4, 0xf, 0xf};
@@ -707,10 +708,10 @@ void MultiChain::InitInThreeColumnGrid(s32 chainIndex) {
         endHorizontal = 40960;
     }
     PlaneVector startPos(0, 0);
-    startPos.mX = (s32) (((s64) startHorizontal * columnFractionFromStart + 0x800) >> 12) +
-                  (s32) (((s64) endHorizontal * columnFractionFromEnd + 0x800) >> 12);
-    startPos.mY = (s32) ((((s64) rowFractionFromStart << 16) + 0x800) >> 12) +
-                  (s32) (((s64) rowFractionFromEnd * 720896 + 0x800) >> 12);
+    startPos.mX = MUL_FIXED12_ROUNDED(startHorizontal, columnFractionFromStart) +
+                  MUL_FIXED12_ROUNDED(endHorizontal, columnFractionFromEnd);
+    startPos.mY =
+        (s32) ((((s64) rowFractionFromStart << 16) + 0x800) >> 12) + MUL_FIXED12_ROUNDED(rowFractionFromEnd, 720896);
     for (s32 i = 0; i < 5; i++) {
         mSegmentPos[i].mX = startPos.mX;
         mSegmentPos[i].mY = startPos.mY;

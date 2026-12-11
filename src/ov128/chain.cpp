@@ -19,6 +19,7 @@
 #include "ov128/code_020d4838_ov128.h"
 #include "main/unk_types.h"
 #include "ov128/oam_source_entries.h"
+#include "fixed12.h"
 
 s32 gInitialTargetAmount = 10;
 s32 gChainCount = 3;
@@ -697,10 +698,9 @@ void Chain::InitInThreeColumnGrid(s32 chainIndex) {
         firstColumnPosX = 40960;
     }
     PlaneVector basePos(0, 0);
-    basePos.mX = (s32) (((s64) lastColumnPosX * columnFraction + 0x800) >> 12) +
-                 (s32) (((s64) firstColumnPosX * columnComplement + 0x800) >> 12);
-    basePos.mY =
-        (s32) ((((s64) rowFraction << 16) + 0x800) >> 12) + (s32) (((s64) rowComplement * 720896 + 0x800) >> 12);
+    basePos.mX =
+        MUL_FIXED12_ROUNDED(lastColumnPosX, columnFraction) + MUL_FIXED12_ROUNDED(firstColumnPosX, columnComplement);
+    basePos.mY = (s32) ((((s64) rowFraction << 16) + 0x800) >> 12) + MUL_FIXED12_ROUNDED(rowComplement, 720896);
     for (s32 i = 0; i < 5; i++) {
         mSegmentPos[i].mX = basePos.mX;
         mSegmentPos[i].mY = basePos.mY;

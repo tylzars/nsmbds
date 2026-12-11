@@ -30,6 +30,7 @@
 #include "code_02067258.h"
 #include "code_01ffc968.h"
 #include "ov128/oam_source_entries.h"
+#include "fixed12.h"
 
 static inline s32 MultiplyFx32Rounded(s32 multiplicand, s32 multiplier) {
     return ((s64) multiplicand * multiplier + 0x800) >> 12;
@@ -121,7 +122,7 @@ void RibbonScene::ResetForStartCode(s32 startCode) {
     }
     s32 roundInCycle = mRoundIndex % 5;
     s32 roundBlend = (roundInCycle << 12) / 4;
-    mScrollY = (s32) (((s64) (4096 - roundBlend) * 32 + 0x800) >> 12) + (s32) (((s64) roundBlend * 80 + 0x800) >> 12);
+    mScrollY = (s32) (((s64) (4096 - roundBlend) * 32 + 0x800) >> 12) + MUL_FIXED12_ROUNDED(roundBlend, 80);
     mTargetScrollY = mScrollY;
     mJitterRemaining = 0;
     ResetArrayAndSpeeds(mRoundIndex, mScrollY);

@@ -17,6 +17,7 @@
 #include "code_02066e64.h"
 #include "code_02067258.h"
 #include "ov127/data_ov127.h"
+#include "fixed12.h"
 
 const u16 gBallStartAngles[4] = {0xf000, 0x3000, 0x7000, 0xb000};
 const s32 gEdgePointPosX[4] = {-0x10, 0x80, 0x110, 0x80};
@@ -468,9 +469,9 @@ void PaddleBallScene::AdvancePosAndHeight(s32 ballIndex) {
     s16 columnFactor;
     mBalls[ballIndex].mHeightVelocity += mBalls[ballIndex].mHeightVelocityPerCall;
     columnFactor = data_02080304[(mBalls[ballIndex].mAngle >> 4) * 2 + 1];
-    mBalls[ballIndex].mPosX += (s32) ((s64) mBalls[ballIndex].mSpeed * columnFactor + 0x800 >> 12);
+    mBalls[ballIndex].mPosX += MUL_FIXED12_ROUNDED(mBalls[ballIndex].mSpeed, columnFactor);
     lineFactor = data_02080304[(mBalls[ballIndex].mAngle >> 4) * 2];
-    mBalls[ballIndex].mPosY += (s32) ((s64) mBalls[ballIndex].mSpeed * lineFactor + 0x800 >> 12);
+    mBalls[ballIndex].mPosY += MUL_FIXED12_ROUNDED(mBalls[ballIndex].mSpeed, lineFactor);
     s32 line = mBalls[ballIndex].mPosY >> 12;
     if (line > 8 || line < -40 || mBalls[ballIndex].mIsBeforeFirstReflect != 0 ||
         mBalls[ballIndex].mHeightVelocity < 0) {
@@ -622,7 +623,7 @@ BOOL PaddleBallScene::ReflectOrMissAtPaddles(s32 ballIndex) {
     if (overlapCount != 0) {
         s32 tableIndex = (mBalls[ballIndex].mAngle >> 4) * 2;
         s32 columnMove = (s32) (((s64) data_02080304[tableIndex + 1] * mBalls[ballIndex].mSpeed + 0x800) >> 12);
-        s32 lineMove = (s32) (((s64) data_02080304[tableIndex] * mBalls[ballIndex].mSpeed + 0x800) >> 12);
+        s32 lineMove = MUL_FIXED12_ROUNDED(data_02080304[tableIndex], mBalls[ballIndex].mSpeed);
         mPaddles[paddleIndex].mScaleState = 1;
         if (columnDistance < -8) {
             columnMove -= mBalls[ballIndex].mSpeed * 3;

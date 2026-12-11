@@ -1167,7 +1167,7 @@ const s32 gTeamRowTwoPlayers[4] = {0, 1, 2, 3};
 s32 gModelTexPltt;
 Thrower *gPlayers;
 static s32 data_ov129_unused_07[2] = {1, 1}; // no code reads it; the link drops it
-static s32 data_ov129_unused_10[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_10[2] = {1, 1};
 AnimationFile gThrowAnmFile(0xe007);
 static s32 data_ov129_unused_03[2] = {1, 1}; // no code reads it; the link drops it
 s32 gMissileCount;
@@ -1199,10 +1199,10 @@ s32 gPlayerCount;
 const s32 gTeamRowsFourPlayers[3][4] = {0, 1, 2, 3, 0, 2, 1, 3, 0, 1, 3, 2};
 KindTableRecord gMultiMissileSceneRecord = {
     {CreateMultiMissileScene, 0x17e, 0x17e}, 1, 9, gMultiMissileSceneArchiveSlots};
-static s32 data_ov129_unused_06[2] = {1, 1}; // no code reads it; the link drops it
-static s32 data_ov129_unused_01[2] = {1, 1}; // no code reads it; the link drops it
-static s32 data_ov129_unused_11[2] = {1, 1}; // no code reads it; the link drops it
-static s32 data_ov129_unused_02[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_06[2] = {1, 1};
+static s32 data_ov129_unused_01[2] = {1, 1};
+static s32 data_ov129_unused_11[2] = {1, 1};
+static s32 data_ov129_unused_02[2] = {1, 1};
 AnimationFile gStruckAnmFile(0xe008);
 const Vec3 gMissileScale = {0x4b00, 0x4b00, 0x4b00};
 AnimationFile gWinnerAnmFile(0xe005);
@@ -1217,10 +1217,10 @@ s32 gIsHintActive;
 const s32 gTeamRowsThreePlayers[3][4] = {0, 1, 2, 3, 0, 2, 1, 3, 1, 0, 2, 3};
 s32 gMultiMissileSceneArchiveSlots[4] = {0x1f, 0x29, 0x20, 0x2f};
 Missile *gMissiles;
-static s32 data_ov129_unused_13[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_13[2] = {1, 1};
 const u16 gShadowVertices[24] = {0xff00, 0,      0, 0xff4b, 0x5a, 0, 0xff4b, 0xffa5, 0, 0,     0x80, 0,
                                  0,      0xff80, 0, 0xb5,   0x5a, 0, 0xb5,   0xffa5, 0, 0x100, 0,    0};
-static s32 data_ov129_unused_05[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_05[2] = {1, 1};
 
 BOOL Missile::TryContactTargets() {
     MissileTarget *targetPtr = gTargetListHead;

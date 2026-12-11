@@ -26,6 +26,7 @@
 #include "code_020625d8.h"
 #include "code_02055adc.h"
 #include "code_01ffc968.h"
+#include "fixed12.h"
 
 const u16 gMultiDrawingBgColors[16] = {0, 0, 0x7fff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
@@ -587,7 +588,7 @@ void FallOutMarker::UpdateLiveItem() {
         return;
     }
     mSwayAngle += 0x200;
-    mSwayAmplitude = (s32) (((s64) mSwayAmplitude * mSwayAmplitudeFactor + 0x800) >> 12);
+    mSwayAmplitude = MUL_FIXED12_ROUNDED(mSwayAmplitude, mSwayAmplitudeFactor);
     if (mPos.mY > 0) {
         mVelocity.mY -= 0x40;
     } else {

@@ -45,6 +45,7 @@
 // MultiThrownShot.mPosY: where a landed shot is placed.
 #define MULTI_THROWN_SHOT_GROUND_POS_Y 0xa8000
 #include "ov127/matrix_entry.h"
+#include "fixed12.h"
 
 static inline void FillHalfwordRun(void *destination, u16 data, u32 size) {
     MIi_CpuClear16(data, destination, size);
@@ -689,9 +690,9 @@ void MultiCatcherScene::AdvanceFlightThenEnterFall(s32 shotIndex) {
     s16 cosineValue;
     if (data_02080304[(mShots[shotIndex].mAimAngle >> 4) * 2] <= 0) {
         cosineValue = *((&data_02080304[(mShots[shotIndex].mAimAngle >> 4) * 2 + 1]));
-        mShots[shotIndex].mPosX += (s32) ((s64) cosineValue * mShots[shotIndex].mSpeed + 0x800 >> 12);
+        mShots[shotIndex].mPosX += MUL_FIXED12_ROUNDED(cosineValue, mShots[shotIndex].mSpeed);
         tableIndex = (mShots[shotIndex].mAimAngle >> 4) * 2;
-        mShots[shotIndex].mPosY += (s32) ((s64) data_02080304[tableIndex] * mShots[shotIndex].mSpeed + 0x800 >> 12);
+        mShots[shotIndex].mPosY += MUL_FIXED12_ROUNDED(data_02080304[tableIndex], mShots[shotIndex].mSpeed);
         mShots[shotIndex].mAcceleration += 16;
         mShots[shotIndex].mSpeed -= mShots[shotIndex].mAcceleration;
         if (mShots[shotIndex].mAcceleration >= 0x600) {
@@ -1290,7 +1291,7 @@ void MultiCatcherScene::AdvanceEllipseOrbit(s32 catcherIndex) {
         0x80000;
     s32 verticalTableIndex = (mCatchers[catcherIndex].mHorizontalOrbitAngle >> 4) * 2;
     s32 verticalPart =
-        (s32) (((s64) data_02080304[verticalTableIndex] * mCatchers[catcherIndex].mVerticalOrbitRadius + 0x800) >> 12);
+        MUL_FIXED12_ROUNDED(data_02080304[verticalTableIndex], mCatchers[catcherIndex].mVerticalOrbitRadius);
     mCatchers[catcherIndex].mPosY = (verticalPart >> 1) + (verticalPart >> 2) - 0x80000;
     mCatchers[catcherIndex].mHorizontalOrbitAngle += mCatchers[catcherIndex].mVelocityX;
     mCatchers[catcherIndex].mHorizontalOrbitAngle &= 0xffff;
@@ -1475,8 +1476,7 @@ void MultiCatcherScene::AdvanceTwoAngleOrbit(s32 catcherIndex) {
         0x80000;
     s32 verticalTableIndex = (mCatchers[catcherIndex].mVerticalOrbitAngle >> 4) * 2;
     mCatchers[catcherIndex].mPosY =
-        (s32) (((s64) data_02080304[verticalTableIndex] * mCatchers[catcherIndex].mVerticalOrbitRadius + 0x800) >> 12) -
-        0x80000;
+        MUL_FIXED12_ROUNDED(data_02080304[verticalTableIndex], mCatchers[catcherIndex].mVerticalOrbitRadius) - 0x80000;
     mCatchers[catcherIndex].mHorizontalOrbitAngle += mCatchers[catcherIndex].mVelocityX;
     mCatchers[catcherIndex].mHorizontalOrbitAngle &= 0xffff;
     mCatchers[catcherIndex].mVerticalOrbitAngle += mCatchers[catcherIndex].mVelocityY;

@@ -26,6 +26,7 @@
 #include "ov129/live_scene.h"
 #include "ov129/multi_character.h"
 #include "code_01ffc968.h"
+#include "fixed12.h"
 // gScore at which gFloaterCount becomes 4
 #define MULTI_JUMP_SCORE_FOR_4_FLOATERS 3
 // gScore at which gFloaterCount becomes 5
@@ -561,7 +562,7 @@ void MultiJumpFallOutRemoveToken::StartAtPosWithIndex(PlaneVector *startPos, s16
 
 void MultiJumpFallOutRemoveToken::UpdateLiveItem() {
     mSwayAngle += 512;
-    mSwayAmplitude = (s32) (((s64) mSwayAmplitude * mSwayAmplitudeFactor + 0x800) >> 12);
+    mSwayAmplitude = MUL_FIXED12_ROUNDED(mSwayAmplitude, mSwayAmplitudeFactor);
     mVelocity.mY -= 64;
     ApproachTargetValue(&mSwayAmplitudeFactor, 2048, 16);
     if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {

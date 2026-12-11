@@ -481,7 +481,7 @@ void ShotScene::AdvanceShotAlongAngleThenClear(s32 shotIndex) {
     mShots[shotIndex].mPosX +=
         (s32) ((s64) data_02080304[(mShots[shotIndex].mAngle >> 4) * 2 + 1] * 0x800 + 0x800 >> 12);
     sineValue = data_02080304[(mShots[shotIndex].mAngle >> 4) * 2];
-    mShots[shotIndex].mPosY += (s32) ((s64) mShots[shotIndex].mSpeed * sineValue + 0x800 >> 12);
+    mShots[shotIndex].mPosY += MUL_FIXED12_ROUNDED(mShots[shotIndex].mSpeed, sineValue);
     if (mShots[shotIndex].mTimer != 0) {
         mShots[shotIndex].mTimer--;
         if ((s16) mShots[shotIndex].mTimer < 0) {

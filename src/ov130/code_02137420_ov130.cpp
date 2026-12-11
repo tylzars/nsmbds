@@ -50,10 +50,10 @@ void Quaternion::Normalize() {
     runningSquareSum += (s64) zCopy * zCopy;
     runningSquareSum += (s64) wCopy * wCopy;
     s32 normalizeScale = ComputeInverseSqrt((runningSquareSum >> 12));
-    mX = (s32) ((s64) normalizeScale * mX + 0x800 >> 12);
-    mY = (s32) ((s64) normalizeScale * mY + 0x800 >> 12);
-    mZ = (s32) ((s64) normalizeScale * mZ + 0x800 >> 12);
-    mW = (s32) ((s64) normalizeScale * mW + 0x800 >> 12);
+    mX = MUL_FIXED12_ROUNDED(normalizeScale, mX);
+    mY = MUL_FIXED12_ROUNDED(normalizeScale, mY);
+    mZ = MUL_FIXED12_ROUNDED(normalizeScale, mZ);
+    mW = MUL_FIXED12_ROUNDED(normalizeScale, mW);
 }
 
 void WriteRotationMatrix(Quaternion *quat, MtxFx43 *matrix) {

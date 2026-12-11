@@ -40,6 +40,7 @@
 #include "code_02060d78.h"
 #include "ov130/tally_screen.h"
 #include "main/data_0203d378.h"
+#include "fixed12.h"
 
 static inline BOOL func_ov130_0212bf6c_inline(s32 recordIndex) {
     BOOL isPressed = FALSE;
@@ -1018,8 +1019,8 @@ void TallyScreen::LoadBackground() {
         mMaxSpeed = 0x8000;
         mBackgroundPosY = mBackgroundPosY + 160;
     }
-    mBackgroundMatrix.mElements[0] = (s32) (((s64) data_02080304[1] * matrixScale + 0x800) >> 12);
-    mBackgroundMatrix.mElements[1] = (s32) (((s64) data_02080304[0] * matrixScale + 0x800) >> 12);
+    mBackgroundMatrix.mElements[0] = MUL_FIXED12_ROUNDED(data_02080304[1], matrixScale);
+    mBackgroundMatrix.mElements[1] = MUL_FIXED12_ROUNDED(data_02080304[0], matrixScale);
     mBackgroundMatrix.mElements[2] = -mBackgroundMatrix.mElements[1];
     mBackgroundMatrix.mElements[3] = mBackgroundMatrix.mElements[0];
     gBackgroundAffineWriter.ResetBackgroundAffine(&mBackgroundMatrix, 128, 152, 0, mBackgroundPosY, isSubScreen);
@@ -1360,8 +1361,8 @@ void BackgroundAffineWriter::UpdateScalePulse() {
             mDirection = 0;
         }
     }
-    mMatrix.mElements[0] = (s32) (((s64) data_02080304[1] * mAmplitude + 0x800) >> 12);
-    mMatrix.mElements[1] = (s32) (((s64) data_02080304[0] * mAmplitude + 0x800) >> 12);
+    mMatrix.mElements[0] = MUL_FIXED12_ROUNDED(data_02080304[1], mAmplitude);
+    mMatrix.mElements[1] = MUL_FIXED12_ROUNDED(data_02080304[0], mAmplitude);
     mMatrix.mElements[2] = -mMatrix.mElements[1];
     mMatrix.mElements[3] = mMatrix.mElements[0];
 }

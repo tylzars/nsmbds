@@ -19,6 +19,7 @@
 #include "ov127/matrix_entry.h"
 #include "ov129/live_scene.h"
 #include "registers.h"
+#include "fixed12.h"
 
 static inline const s16 *GetSineTableEntryPtr(s32 i) {
     return &data_02080304[i];
@@ -534,9 +535,9 @@ void MultiRoamerTrapScene::EnterFadeForMovingRoamers() {
 
 void MultiRoamerTrapScene::MoveAlongAngle(s32 roamerIndex) {
     s16 cosine = *GetSineTableEntryPtr((mRoamers[roamerIndex].mAngle >> 4) * 2 + 1);
-    mRoamers[roamerIndex].mPosX += (s32) ((s64) cosine * mRoamers[roamerIndex].mSpeed + 0x800 >> 12);
+    mRoamers[roamerIndex].mPosX += MUL_FIXED12_ROUNDED(cosine, mRoamers[roamerIndex].mSpeed);
     s16 sine = data_02080304[(mRoamers[roamerIndex].mAngle >> 4) * 2];
-    mRoamers[roamerIndex].mPosY += (s32) ((s64) sine * mRoamers[roamerIndex].mSpeed + 0x800 >> 12);
+    mRoamers[roamerIndex].mPosY += MUL_FIXED12_ROUNDED(sine, mRoamers[roamerIndex].mSpeed);
 }
 
 void MultiRoamerTrapScene::ReflectAtWalls(s32 roamerIndex) {
@@ -1445,10 +1446,10 @@ void MultiRoamerTrapScene::AdvanceMoveAndReflect(s32 reflectingImageIndex) {
     s16 cosine;
     cosine = data_02080304[(mReflectingImages[reflectingImageIndex].mAngle >> 4) * 2 + 1];
     mReflectingImages[reflectingImageIndex].mPosX +=
-        (s32) ((s64) mReflectingImages[reflectingImageIndex].mSpeed * cosine + 0x800 >> 12);
+        MUL_FIXED12_ROUNDED(mReflectingImages[reflectingImageIndex].mSpeed, cosine);
     sine = data_02080304[(mReflectingImages[reflectingImageIndex].mAngle >> 4) * 2];
     mReflectingImages[reflectingImageIndex].mPosY +=
-        (s32) ((s64) mReflectingImages[reflectingImageIndex].mSpeed * sine + 0x800 >> 12);
+        MUL_FIXED12_ROUNDED(mReflectingImages[reflectingImageIndex].mSpeed, sine);
     s32 pixelColumn = mReflectingImages[reflectingImageIndex].mPosX >> 12;
     s32 pixelRow = mReflectingImages[reflectingImageIndex].mPosY >> 12;
     s32 reflectCount = 0;

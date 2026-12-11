@@ -45,6 +45,7 @@
 // MultiDraggedActor.mPos: clamped to these limits in AdvanceMoveToTouch.
 #define MULTI_DRAGGED_ACTOR_MAX_POS_Y 0xa8000
 #include "code_01ffc968.h"
+#include "fixed12.h"
 
 static inline const s16 *GetSineTableEntryPtr(s32 i) {
     return &data_02080304[i];
@@ -119,8 +120,8 @@ BOOL MultiEdgeShot::IsWithinRadius(PlaneVector *targetPos) {
     PlaneVector delta = ComputePairDifference(&mPos, &targetPos->mX);
     s32 verticalDelta = delta.mY;
     s32 horizontalDelta = delta.mX;
-    s32 verticalSquare = (s32) (((s64) verticalDelta * verticalDelta + 0x800) >> 12);
-    s32 horizontalSquare = (s32) (((s64) horizontalDelta * horizontalDelta + 0x800) >> 12);
+    s32 verticalSquare = MUL_FIXED12_ROUNDED(verticalDelta, verticalDelta);
+    s32 horizontalSquare = MUL_FIXED12_ROUNDED(horizontalDelta, horizontalDelta);
     return horizontalSquare + verticalSquare <= 0x24000;
 }
 
@@ -397,8 +398,8 @@ BOOL MultiDraggedActor::TrySeparateFrom(MultiDraggedActor *otherActor) {
     PlaneVector separation;
     s32 verticalDelta = mPos.mY - otherActor->mPos.mY;
     s32 horizontalDelta = mPos.mX - otherActor->mPos.mX;
-    s32 distanceSquared = (s32) (((s64) horizontalDelta * horizontalDelta + 0x800) >> 12) +
-                          (s32) (((s64) verticalDelta * verticalDelta + 0x800) >> 12);
+    s32 distanceSquared =
+        MUL_FIXED12_ROUNDED(horizontalDelta, horizontalDelta) + MUL_FIXED12_ROUNDED(verticalDelta, verticalDelta);
     separation.mX = horizontalDelta;
     separation.mY = verticalDelta;
     if (distanceSquared <= 0x100000) {
@@ -533,8 +534,8 @@ BOOL MultiFaller::IsWithinRadius(PlaneVector *targetPos) {
         return FALSE;
     }
     PlaneVector delta = ComputePairDifference(&mPos, &targetPos->mX);
-    s32 verticalSquare = (s32) (((s64) delta.mY * delta.mY + 0x800) >> 12);
-    s32 horizontalSquare = (s32) (((s64) delta.mX * delta.mX + 0x800) >> 12);
+    s32 verticalSquare = MUL_FIXED12_ROUNDED(delta.mY, delta.mY);
+    s32 horizontalSquare = MUL_FIXED12_ROUNDED(delta.mX, delta.mX);
     return horizontalSquare + verticalSquare <= 0x310000;
 }
 

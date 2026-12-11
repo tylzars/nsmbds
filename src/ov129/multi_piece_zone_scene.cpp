@@ -15,6 +15,7 @@
 #include "code_02066e64.h"
 #include "code_02067258.h"
 #include "ov127/data_ov127.h"
+#include "fixed12.h"
 
 s32 gMultiPieceZoneSceneArchiveSlots[2] = {0xc, 0x2f};
 
@@ -467,7 +468,7 @@ void MultiPieceZoneScene::AdvanceLifeTimerAndMove(s32 pieceIndex) {
     columnFactor = (s64) columnFactor;
     mPieces[pieceIndex].mPosX += (s32) (columnFactor * mPieces[pieceIndex].mSpeed + 0x800 >> 12);
     tableIndex = (mPieces[pieceIndex].mAngle >> 4) * 2;
-    mPieces[pieceIndex].mPosY += (s32) ((s64) data_02080304[tableIndex] * mPieces[pieceIndex].mSpeed + 0x800 >> 12);
+    mPieces[pieceIndex].mPosY += MUL_FIXED12_ROUNDED(data_02080304[tableIndex], mPieces[pieceIndex].mSpeed);
     ReflectAtWallsAndCorners(pieceIndex);
     StartDragIfPressed(pieceIndex);
     mPieces[pieceIndex].mLastPosX = mPieces[pieceIndex].mPosX;
@@ -524,9 +525,9 @@ void MultiPieceZoneScene::AdvanceMoveInZone(s32 pieceIndex) {
     s16 lineFactor;
     s16 columnFactor;
     columnFactor = data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2 + 1];
-    mPieces[pieceIndex].mPosX += (s32) ((s64) columnFactor * mPieces[pieceIndex].mSpeed + 0x800 >> 12);
+    mPieces[pieceIndex].mPosX += MUL_FIXED12_ROUNDED(columnFactor, mPieces[pieceIndex].mSpeed);
     lineFactor = data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2];
-    mPieces[pieceIndex].mPosY += (s32) ((s64) lineFactor * mPieces[pieceIndex].mSpeed + 0x800 >> 12);
+    mPieces[pieceIndex].mPosY += MUL_FIXED12_ROUNDED(lineFactor, mPieces[pieceIndex].mSpeed);
     s32 column = mPieces[pieceIndex].mPosX >> 12;
     s32 line = mPieces[pieceIndex].mPosY >> 12;
     if (mPieces[pieceIndex].mSide != 0) {

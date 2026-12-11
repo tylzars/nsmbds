@@ -26,6 +26,7 @@
 #include "code_02066e64.h"
 #include "code_02067258.h"
 #include "ov128/oam_source_entries.h"
+#include "fixed12.h"
 
 static inline void func_ov128_020efb20_inline(void *dest, u16 value, u32 size) {
     MIi_CpuClear16(value, dest, size);
@@ -74,15 +75,15 @@ void RisingTarget::StartParticlesAndScorePopup(s32 touchIndex, s32 scoreChange) 
         s32 columnDirection = data_02080304[(angle >> 4) * 2 + 1];
         s32 speedFactor = data_02080304[(speedAngle >> 4) * 2 + 1];
         s32 rowDirection = data_02080304[(angle >> 4) * 2];
-        s32 columnReach = (s32) (((s64) columnDirection * 0x8000 + 0x800) >> 12);
-        mParticlePositions[i].mX = (s32) (((s64) speedFactor * columnReach + 0x800) >> 12);
-        s32 rowReach = (s32) (((s64) rowDirection * 0x8000 + 0x800) >> 12);
-        mParticlePositions[i].mY = (s32) (((s64) speedFactor * rowReach + 0x800) >> 12);
-        s32 columnVelocityBase = (s32) (((s64) columnDirection * 0x4000 + 0x800) >> 12);
-        s32 columnVelocity = (s32) (((s64) speedFactor * columnVelocityBase + 0x800) >> 12);
+        s32 columnReach = MUL_FIXED12_ROUNDED(columnDirection, 0x8000);
+        mParticlePositions[i].mX = MUL_FIXED12_ROUNDED(speedFactor, columnReach);
+        s32 rowReach = MUL_FIXED12_ROUNDED(rowDirection, 0x8000);
+        mParticlePositions[i].mY = MUL_FIXED12_ROUNDED(speedFactor, rowReach);
+        s32 columnVelocityBase = MUL_FIXED12_ROUNDED(columnDirection, 0x4000);
+        s32 columnVelocity = MUL_FIXED12_ROUNDED(speedFactor, columnVelocityBase);
         mParticlePositions[i].mX += mHomePos.mX;
-        s32 rowVelocityBase = (s32) (((s64) rowDirection * 0x4000 + 0x800) >> 12);
-        s32 rowVelocity = (s32) (((s64) speedFactor * rowVelocityBase + 0x800) >> 12);
+        s32 rowVelocityBase = MUL_FIXED12_ROUNDED(rowDirection, 0x4000);
+        s32 rowVelocity = MUL_FIXED12_ROUNDED(speedFactor, rowVelocityBase);
         mParticlePositions[i].mY += mHomePos.mY;
         mParticleVelocities[i].mX = columnVelocity;
         mParticleVelocities[i].mY = rowVelocity;
@@ -452,11 +453,11 @@ void ParticlePool::AddBurst(PlaneVector *burstPos) {
             u16 speedAngle = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 1;
             s32 speedFactor = data_02080304[(speedAngle >> 4) * 2 + 1];
             s32 columnDirection = data_02080304[(angle >> 4) * 2 + 1];
-            s32 columnVelocityBase = (s32) (((s64) columnDirection * 0x4000 + 0x800) >> 12);
-            mVelocities[j].mX = (s32) (((s64) speedFactor * columnVelocityBase + 0x800) >> 12);
+            s32 columnVelocityBase = MUL_FIXED12_ROUNDED(columnDirection, 0x4000);
+            mVelocities[j].mX = MUL_FIXED12_ROUNDED(speedFactor, columnVelocityBase);
             s32 rowDirection = data_02080304[(angle >> 4) * 2];
-            s32 rowVelocityBase = (s32) (((s64) rowDirection * 0x2000 + 0x800) >> 12);
-            mVelocities[j].mY = (s32) (((s64) speedFactor * rowVelocityBase + 0x800) >> 12);
+            s32 rowVelocityBase = MUL_FIXED12_ROUNDED(rowDirection, 0x2000);
+            mVelocities[j].mY = MUL_FIXED12_ROUNDED(speedFactor, rowVelocityBase);
             mActiveFlags[j] = 1;
             mLifeFrames[j] = 0;
             mAngles[j] = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 16 >> 15;

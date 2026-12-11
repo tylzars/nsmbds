@@ -20,6 +20,7 @@
 #include "code_02066e64.h"
 #include "code_02067258.h"
 #include "ov128/oam_source_entries.h"
+#include "fixed12.h"
 
 const s32 gSeekRowExtent[6] = {0x10, 0x10, 0x10, 0x18, 0x18, 0x18};
 const s32 gIntoBinRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
@@ -797,8 +798,7 @@ void DropBinScene::AddFragmentsAtBin(s32 binIndex) {
             s32 angleTableIndex = (gFragmentAngles[fragmentIndex] >> 4) * 2;
             mFragments[fragmentIndex].mVelocityX =
                 (s32) (((s64) data_02080304[angleTableIndex + 1] * 0x2000 + 0x800) >> 12);
-            mFragments[fragmentIndex].mVelocityY =
-                (s32) (((s64) data_02080304[angleTableIndex] * 0x2000 + 0x800) >> 12);
+            mFragments[fragmentIndex].mVelocityY = MUL_FIXED12_ROUNDED(data_02080304[angleTableIndex], 0x2000);
             mFragments[fragmentIndex].mTimer = 24;
         }
     }

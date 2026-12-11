@@ -19,6 +19,7 @@
 #include "code_02061d7c.h"
 #include "code_02063894.h"
 #include "code_02067258.h"
+#include "fixed12.h"
 
 s32 gMultiRisingTargetSceneArchiveSlots[3] = {0x26, 0x2e, 0x2f};
 KindTableRecord gMultiRisingTargetSceneRecord = {
@@ -63,15 +64,13 @@ void MultiRisingTarget::StartParticlesAndScorePopup(s32 playerIndex, s32 scoreCh
         s32 columnDirection = data_02080304[(angle >> 4) * 2 + 1];
         s32 speedFactor = data_02080304[(speedAngle >> 4) * 2 + 1];
         mParticlePositions[i].mX =
-            (s32) (((s64) speedFactor * (s32) (((s64) columnDirection * 0x8000 + 0x800) >> 12) + 0x800) >> 12);
+            (s32) (((s64) speedFactor * MUL_FIXED12_ROUNDED(columnDirection, 0x8000) + 0x800) >> 12);
         s32 rowDirection = data_02080304[(angle >> 4) * 2];
         mParticlePositions[i].mY =
-            (s32) (((s64) speedFactor * (s32) (((s64) rowDirection * 0x8000 + 0x800) >> 12) + 0x800) >> 12);
-        s32 columnVelocity =
-            (s32) (((s64) speedFactor * (s32) (((s64) columnDirection * 0x4000 + 0x800) >> 12) + 0x800) >> 12);
+            (s32) (((s64) speedFactor * MUL_FIXED12_ROUNDED(rowDirection, 0x8000) + 0x800) >> 12);
+        s32 columnVelocity = (s32) (((s64) speedFactor * MUL_FIXED12_ROUNDED(columnDirection, 0x4000) + 0x800) >> 12);
         mParticlePositions[i].mX += mHomePos.mX;
-        s32 rowVelocity =
-            (s32) (((s64) speedFactor * (s32) (((s64) rowDirection * 0x4000 + 0x800) >> 12) + 0x800) >> 12);
+        s32 rowVelocity = (s32) (((s64) speedFactor * MUL_FIXED12_ROUNDED(rowDirection, 0x4000) + 0x800) >> 12);
         mParticlePositions[i].mY += mHomePos.mY;
         mParticleVelocities[i].mX = columnVelocity;
         mParticleVelocities[i].mY = rowVelocity;
@@ -372,7 +371,7 @@ BOOL MultiRisingTarget::IsPressedWithinRadius(s32 playerIndex) {
     s32 horizontalDelta = gTouchRecords[playerIndex].mX - (mHomePos.mX >> 12);
     s32 verticalDelta = gTouchRecords[playerIndex].mY - (mHomePos.mY >> 12);
     s32 squaredDistance = horizontalDelta * horizontalDelta + verticalDelta * verticalDelta;
-    return squaredDistance <= 256 ? 1 : 0;
+    return squaredDistance <= 256;
 }
 
 BOOL MultiRisingTarget::IsGainPressed(s32 playerIndex) {
@@ -565,11 +564,11 @@ void MultiParticlePool::AddBurst(PlaneVector *burstPos) {
             u16 speedAngle = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 1;
             s32 speedFactor = data_02080304[(speedAngle >> 4) * 2 + 1];
             s32 columnDirection = data_02080304[(angle >> 4) * 2 + 1];
-            s32 columnVelocityBase = (s32) (((s64) columnDirection * 0x4000 + 0x800) >> 12);
-            mVelocities[j].mX = (s32) (((s64) speedFactor * columnVelocityBase + 0x800) >> 12);
+            s32 columnVelocityBase = MUL_FIXED12_ROUNDED(columnDirection, 0x4000);
+            mVelocities[j].mX = MUL_FIXED12_ROUNDED(speedFactor, columnVelocityBase);
             s32 rowDirection = data_02080304[(angle >> 4) * 2];
-            s32 rowVelocityBase = (s32) (((s64) rowDirection * 0x2000 + 0x800) >> 12);
-            mVelocities[j].mY = (s32) (((s64) speedFactor * rowVelocityBase + 0x800) >> 12);
+            s32 rowVelocityBase = MUL_FIXED12_ROUNDED(rowDirection, 0x2000);
+            mVelocities[j].mY = MUL_FIXED12_ROUNDED(speedFactor, rowVelocityBase);
             mActiveFlags[j] = 1;
             mLifeFrames[j] = 0;
             mAngles[j] = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 16 >> 15;
