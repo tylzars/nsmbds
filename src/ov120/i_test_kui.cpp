@@ -167,8 +167,8 @@ BOOL AdvanceGroups(s32 a) {
     for (s32 groupIndex = 0; groupIndex < 3; groupIndex++) {
         ITestKuiGroup *group = &gGroups[groupIndex];
         if (group->mMemberCount != 0) {
-            BOOL v3 = group->mIsStarted == 0;
-            if (v3) {
+            BOOL isNotStarted = group->mIsStarted == 0;
+            if (isNotStarted) {
                 group->StartIfAnyMemberInView();
             } else {
                 group->AdvanceMembers();

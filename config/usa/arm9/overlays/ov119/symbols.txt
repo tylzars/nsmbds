@@ -13,7 +13,7 @@ _ZN11PathWiggler30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x138)
 _Z20LoadPathWigglerFilesv kind:function(arm,size=0x50) addr:0x0218df34
 _Z17CreatePathWigglerv kind:function(arm,size=0x15c) addr:0x0218df84
 gWaveTimerStart kind:data(any) addr:0x0218e0e0
-data_ov119_0218e0e4 kind:data(any) addr:0x0218e0e4
+gNoGravityTimerByWaveKind kind:data(any) addr:0x0218e0e4
 gWaveAnglePerFrame kind:data(any) addr:0x0218e0e8
 gVelocityYByWaveKind kind:data(any) addr:0x0218e0f0
 gPathWigglerJumpSpeedByWaveKind kind:data(any) addr:0x0218e0f8

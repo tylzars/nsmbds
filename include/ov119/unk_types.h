@@ -13,7 +13,7 @@ extern const u32 gSegmentModelFileIds[5];
 extern const s32 gSegmentSpacing[5];
 extern const s32 gSegmentExtent[5];
 extern const u8 gWaveTimerStart[4];
-extern const s8 data_ov119_0218e0e4[4];
+extern const s8 gNoGravityTimerByWaveKind[4];
 extern const s16 gWaveAnglePerFrame[4];
 extern const s16 gVelocityYByWaveKind[4];
 extern const s16 gPathWigglerJumpSpeedByWaveKind[4];

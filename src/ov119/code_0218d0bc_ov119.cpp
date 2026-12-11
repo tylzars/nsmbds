@@ -137,7 +137,7 @@ BOOL PathWiggler::AdvanceNormalState() {
                                     ((SlotPlayer *) riderOwner)
                                         ->TryJumpWithSpeedIgnoreJumpKey(
                                             gPathWigglerJumpSpeedByWaveKind[waveKindAtSegment],
-                                            data_ov119_0218e0e4[waveKindAtSegment], 0, 1, 0);
+                                            gNoGravityTimerByWaveKind[waveKindAtSegment], 0, 1, 0);
                                 }
                             }
                             mRiderCarryLines[i].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
@@ -183,7 +183,7 @@ BOOL PathWiggler::AdvanceNormalState() {
                                         ((SlotPlayer *) riderOwner)
                                             ->TryJumpWithSpeedIgnoreJumpKey(
                                                 gPathWigglerJumpSpeedByWaveKind[waveKindAtSegment],
-                                                data_ov119_0218e0e4[waveKindAtSegment], 0, 1, 0);
+                                                gNoGravityTimerByWaveKind[waveKindAtSegment], 0, 1, 0);
                                     }
                                 }
                                 mRiderCarryLines[29].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
@@ -235,7 +235,7 @@ BOOL PathWiggler::AdvanceNormalState() {
     return TRUE;
 }
 
-const s8 data_ov119_0218e0e4[4] = {0, 0, 0x10, 0};
+const s8 gNoGravityTimerByWaveKind[4] = {0, 0, 0x10, 0};
 const u8 gWaveTimerStart[4] = {0x30, 0x30, 0x30, 0x30};
 const s16 gVelocityYByWaveKind[4] = {0, 0, 0x5000, 0};
 const s16 gPathWigglerJumpSpeedByWaveKind[4] = {0, 0, 0x2000, 0};

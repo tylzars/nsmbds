@@ -271,7 +271,7 @@ void Character::StartFallingMove() {
 }
 
 void Character::AdvanceFallingMove() {
-    s32 hasNewPress;
+    BOOL hasNewPress;
     s32 horizontalOffset;
     u16 requestCode = mRequestCode;
     u8 b;
@@ -296,11 +296,11 @@ void Character::AdvanceFallingMove() {
         StartHurtWithPush();
         return;
     }
-    hasNewPress = 0;
+    hasNewPress = FALSE;
     touchIndex = gTouchRecordIndex;
     if (gTouchRecords[touchIndex].mDown != 0) {
         if (gTouchRecords[touchIndex].mDownChanged != 0) {
-            hasNewPress = 1;
+            hasNewPress = TRUE;
         }
     }
     if (hasNewPress != 0) {
@@ -388,11 +388,11 @@ void Character::StartHurtWithPush() {
 }
 
 void Character::AdvanceHurtTimer() {
-    s32 hasNewPress = 0;
+    BOOL hasNewPress = FALSE;
     u8 touchIndex = gTouchRecordIndex;
     if (gTouchRecords[touchIndex].mDown != 0) {
         if (gTouchRecords[touchIndex].mDownChanged != 0) {
-            hasNewPress = 1;
+            hasNewPress = TRUE;
         }
     }
     if (hasNewPress != 0) {

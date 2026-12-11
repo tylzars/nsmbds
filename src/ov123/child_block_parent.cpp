@@ -336,9 +336,9 @@ BOOL ChildBlockParent::AdvanceUntilNoRegisteredIds() {
         s32 throwingBrosCount = CountByRegisteredId(this, PROCESS_KIND_THROWING_BROS);
         s32 fireBrosCount = CountByRegisteredId(this, PROCESS_KIND_FIRE_BROS);
         s32 boomerangBrosCount = CountByRegisteredId(this, PROCESS_KIND_BOOMERANG_BROS);
-        s32 v5 = CountByRegisteredId(this, 0x46);
-        s32 v6 = CountByRegisteredId(this, 0x5b);
-        if (throwingBrosCount + fireBrosCount + boomerangBrosCount + v5 + v6 == 0) {
+        s32 sledgeBrosCount = CountByRegisteredId(this, 0x46);
+        s32 donketuCount = CountByRegisteredId(this, 0x5b);
+        if (throwingBrosCount + fireBrosCount + boomerangBrosCount + sledgeBrosCount + donketuCount == 0) {
             SetCurrentFunc(&gRequestEndAfterFirstTimerFuncEntry);
         }
     }
