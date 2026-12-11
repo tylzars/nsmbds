@@ -82,7 +82,7 @@ void Killer::StartPlayerStompJump(SlotPlayer *player, s32 inputAmount) {
     s32 scaledAmount = inputAmount + player->mPowerRecord->mJumpSpeed;
     if (player->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
         scaledAmount = (s32) (((s64) scaledAmount * 0xd00 + 0x800) >> 12);
-    } else if (func_ov011_0212bb90(player)) {
+    } else if (IsSpeedTableIndexOne(player)) {
         scaledAmount = (s32) (((s64) scaledAmount * 0xd80 + 0x800) >> 12);
     }
     if (player->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) {
@@ -92,7 +92,7 @@ void Killer::StartPlayerStompJump(SlotPlayer *player, s32 inputAmount) {
         CreateEmitterAt(0xf7, &burstPosition);
     }
     if (mHighParamNibble != 0) {
-        player->func_ov011_0212be70(scaledAmount, 0, 0, 1, player->mStompJumpKind);
+        player->TryJumpWithSpeedAlwaysRiseBands(scaledAmount, 0, 0, 1, player->mStompJumpKind);
     } else {
         player->TryJumpWithSpeed(scaledAmount, 0, 0, 1, player->mStompJumpKind);
     }
@@ -274,7 +274,7 @@ BOOL Killer::TryResolveSlopeLineContacts() {
                 s32 scaledAmount = kindOneObject->mPowerRecord->mJumpSpeed + 0x480;
                 if (kindOneObject->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                     scaledAmount = (s32) (((s64) scaledAmount * 0xd00 + 0x800) >> 12);
-                } else if (func_ov011_0212bb90(kindOneObject)) {
+                } else if (IsSpeedTableIndexOne(kindOneObject)) {
                     scaledAmount = (s32) (((s64) scaledAmount * 0xd80 + 0x800) >> 12);
                 }
                 if (kindOneObject->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) {

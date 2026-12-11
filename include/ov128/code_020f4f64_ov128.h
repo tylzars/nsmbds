@@ -10,7 +10,7 @@ class Process;
 
 class RisingTargetScene;
 
-Process *func_ov128_020f5434();
+Process *CreateRisingTargetScene();
 
 class EdgeShot {
 public:

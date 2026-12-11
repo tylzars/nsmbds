@@ -6,4 +6,4 @@ class Process;
 
 class RibbonScene;
 
-Process *func_ov128_020ee494(void);
+Process *CreateRibbonScene(void);

@@ -878,7 +878,7 @@ s32 MultiDiceScene::DrawObject() {
             }
             DrawNumberByDivision(drawX, drawY, payoutAmount, drawMode, -1, alignment, glyphBase);
             DrawEntryOnScreenWithNullMatrix(signImage, drawX - 16, drawY, drawMode, -1);
-            func_ov129_020b9194(drawX - 32, drawY, drawMode, -1);
+            DrawMultiEntryList2(drawX - 32, drawY, drawMode, -1);
         }
     }
 

@@ -191,7 +191,7 @@ void SetButtonShownByKind(s32 kind, u8 shownValue) {
     }
 }
 
-s32 func_ov127_02099664(void) {
+s32 GetActiveSceneRoundIndex(void) {
     if (gActiveScene != NULL) {
         return gActiveScene->mRoundIndex;
     }

@@ -102,7 +102,7 @@ u8 PopupMenu::UpdateMenu() {
                     break;
 
                 case 3:
-                    func_ov130_02136cf8();
+                    AdvanceConfirmEndWirelessOrMenu();
                     break;
 
                 case POPUP_MENU_STATE_OK_THEN_POWER_OFF:
@@ -110,11 +110,11 @@ u8 PopupMenu::UpdateMenu() {
                     break;
 
                 case 7:
-                    func_ov130_02136c18();
+                    AdvanceConfirmPrintMessageOrMenu();
                     break;
 
                 case 8:
-                    func_ov130_02136bb0();
+                    AdvanceConfirmToState10OrState0();
                     break;
 
                 case POPUP_MENU_STATE_CHOICE_BUTTONS:
@@ -169,7 +169,7 @@ void PopupMenu::AdvanceMenuButtons() {
     }
     if (buttonIndex < 3) {
         StartStateTimer(mMenuButtons[buttonIndex].mNextState, 20);
-    } else if (func_ov130_02122758(mSlotIndex) != 0) {
+    } else if (GetStartPressedBit(mSlotIndex) != 0) {
         StartStateTimer(0, 20);
         StartSound(NCS_SE_SYS_PAUSE_OPTION);
     }
@@ -207,7 +207,7 @@ void PopupMenu::AdvanceOutputLevelButtons() {
     StartSound(NCS_SE_SYS_OPTION_SOUNDMODE);
 }
 
-void PopupMenu::func_ov130_02136cf8() {
+void PopupMenu::AdvanceConfirmEndWirelessOrMenu() {
     if (mConfirmButtons[0].TryTakeConfirmPress(mSlotIndex) != 0) {
         StartStateTimer(POPUP_MENU_STATE_END_WIRELESS_RESET_AND_REQUEST_TITLE, 20);
         StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
@@ -226,7 +226,7 @@ void PopupMenu::AdvanceOkButtonThenPowerOff() {
     }
 }
 
-void PopupMenu::func_ov130_02136c18() {
+void PopupMenu::AdvanceConfirmPrintMessageOrMenu() {
     if (mConfirmButtons[0].TryTakeConfirmPress(-1) != 0) {
         PrintSubScreenMessage(160);
         StartStateTimer(10, 120);
@@ -239,7 +239,7 @@ void PopupMenu::func_ov130_02136c18() {
     }
 }
 
-void PopupMenu::func_ov130_02136bb0() {
+void PopupMenu::AdvanceConfirmToState10OrState0() {
     if (mConfirmButtons[0].TryTakeConfirmPress(-1) != 0) {
         StartStateTimer(10, 20);
         StartSound(NCS_SE_SYS_TITLE_RETBUTTON);

@@ -222,8 +222,8 @@ _ZN15TileClearSwitch17ClearNextTileDownEj kind:function(arm,size=0xf0) addr:0x02
 _ZN15TileClearSwitch28AdvanceContactThenEnterClearEi kind:function(arm,size=0x218) addr:0x0213aef8
 _ZN15TileClearSwitch27AdvanceReadKindUntilContactEi kind:function(arm,size=0xcc) addr:0x0213b110
 _ZN15TileClearSwitch14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf8) addr:0x0213b1dc
-_Z19func_ov013_0213b2d4Pv kind:function(arm,size=0x4) addr:0x0213b2d4
-_Z19func_ov013_0213b2d8Pv kind:function(arm,size=0x4) addr:0x0213b2d8
+_Z29NopTileClearSwitchSideContactPv kind:function(arm,size=0x4) addr:0x0213b2d4
+_Z34NopTileClearSwitchUndersideContactPv kind:function(arm,size=0x4) addr:0x0213b2d8
 _Z13FlagContactedP15TileClearSwitchP14ReactiveObject kind:function(arm,size=0x30) addr:0x0213b2dc
 _Z21CreateTileClearSwitchv kind:function(arm,size=0x48) addr:0x0213b30c
 gRotationPerCallByDirection kind:data(any) addr:0x0213b354

@@ -242,7 +242,7 @@ void Goomba::StartPlayerStompJump(SlotPlayer *player, s32 inputAmount) {
         jumpSpeed = 0x1000;
     } else if (player->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
         jumpSpeed = (s32) (((s64) jumpSpeed * 0xd00 + 0x800) >> 12);
-    } else if (func_ov011_0212bb90(player)) {
+    } else if (IsSpeedTableIndexOne(player)) {
         jumpSpeed = (s32) (((s64) jumpSpeed * 0xd80 + 0x800) >> 12);
     }
     if (player->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) {

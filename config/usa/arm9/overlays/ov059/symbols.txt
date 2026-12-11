@@ -1,5 +1,5 @@
 _ZN14WaveQuadDrawer14DrawAtPositionEP6Vector kind:function(arm,size=0xbc) addr:0x021726c0
-_ZN14WaveQuadDrawer19func_ov059_0217277cEi kind:function(arm,size=0x64) addr:0x0217277c
+_ZN14WaveQuadDrawer31SetHeightAndComputeScaledHeightEi kind:function(arm,size=0x64) addr:0x0217277c
 _ZN14WaveQuadDrawer13DrawWaveQuadsEi kind:function(arm,size=0x5b8) addr:0x021727e0
 _ZN14WaveQuadDrawer22ComputeWhiteToRedColorEi kind:function(arm,size=0x3c) addr:0x02172d98
 _ZN17BellowsCorkParentD1Ev kind:function(arm,size=0x70) addr:0x02172dd4 weak

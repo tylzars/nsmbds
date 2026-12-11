@@ -99,15 +99,15 @@ ITestKuiGroup::ITestKuiGroup() {
 
 ITestKuiGroup::~ITestKuiGroup() {}
 
-void func_ov120_0218d848(void) {
+void ClearSoundStartedFlag(void) {
     data_ov120_0218e040 = 0;
 }
 
-void func_ov120_0218d834(void) {
+void SetSoundStartedFlag(void) {
     data_ov120_0218e040 = 1;
 }
 
-BOOL func_ov120_0218d818(void) {
+BOOL IsSoundStartedFlagClear(void) {
     return data_ov120_0218e040 == 0;
 }
 
@@ -119,7 +119,7 @@ void ITestKuiGroup::AdvanceMembers() {
     }
 }
 
-void ITestKuiGroup::func_ov120_0218d780() {
+void ITestKuiGroup::StartIfAnyMemberInView() {
     for (s32 slot = 0; slot < 12; slot++) {
         if (mMembers[slot] != NULL) {
             if (mMembers[slot]->IsInsideNearestSlotView() != 0) {
@@ -163,13 +163,13 @@ BOOL ITestKuiGroup::RemoveMember(ITestKui *member) {
 }
 
 BOOL AdvanceGroups(s32 a) {
-    func_ov120_0218d848();
+    ClearSoundStartedFlag();
     for (s32 groupIndex = 0; groupIndex < 3; groupIndex++) {
         ITestKuiGroup *group = &gGroups[groupIndex];
         if (group->mMemberCount != 0) {
             BOOL v3 = group->mUnk_00 == 0;
             if (v3) {
-                group->func_ov120_0218d780();
+                group->StartIfAnyMemberInView();
             } else {
                 group->AdvanceMembers();
             }
@@ -298,7 +298,7 @@ s32 ITestKui::func_ov120_0218d230(s32 frame) {
 
 void ITestKui::StartShakeAndSoundOncePerUpdate() {
     StartShakeOnMatchingSlots(4, mContainingRectId);
-    if (func_ov120_0218d818() == 0) {
+    if (IsSoundStartedFlagClear() == 0) {
         return;
     }
     Vector soundPos;
@@ -308,7 +308,7 @@ void ITestKui::StartShakeAndSoundOncePerUpdate() {
     soundPos.y = viewCenterY;
     soundPos.z = depthZ;
     StartSoundId(SE_EMY_BATTAN_FALLDOWN, &soundPos);
-    func_ov120_0218d834();
+    SetSoundStartedFlag();
 }
 
 s32 ITestKui::ComputeCycleStage(s32 *outFrame, u8 *outHoldStart, u32 cycleFrame) {

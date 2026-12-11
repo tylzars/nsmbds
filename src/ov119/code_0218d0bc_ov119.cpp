@@ -134,8 +134,9 @@ BOOL PathWiggler::AdvanceNormalState() {
                             if (currentHeight > earlierHeight) {
                                 if (currentHeight << 12 > gWaveAmplitude[waveKindAtSegment] >> 1) {
                                     ((SlotPlayer *) riderOwner)
-                                        ->func_ov011_0212beb8(data_ov119_0218e0f8[waveKindAtSegment],
-                                                              data_ov119_0218e0e4[waveKindAtSegment], 0, 1, 0);
+                                        ->TryJumpWithSpeedIgnoreJumpKey(data_ov119_0218e0f8[waveKindAtSegment],
+                                                                        data_ov119_0218e0e4[waveKindAtSegment], 0, 1,
+                                                                        0);
                                 }
                             }
                             mRiderCarryLines[i].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
@@ -179,8 +180,9 @@ BOOL PathWiggler::AdvanceNormalState() {
                                 if (currentHeight > earlierHeight) {
                                     if (currentHeight << 12 > gWaveAmplitude[waveKindAtSegment] >> 1) {
                                         ((SlotPlayer *) riderOwner)
-                                            ->func_ov011_0212beb8(data_ov119_0218e0f8[waveKindAtSegment],
-                                                                  data_ov119_0218e0e4[waveKindAtSegment], 0, 1, 0);
+                                            ->TryJumpWithSpeedIgnoreJumpKey(data_ov119_0218e0f8[waveKindAtSegment],
+                                                                            data_ov119_0218e0e4[waveKindAtSegment], 0,
+                                                                            1, 0);
                                     }
                                 }
                                 mRiderCarryLines[29].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;

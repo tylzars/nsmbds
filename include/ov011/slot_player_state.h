@@ -51,11 +51,11 @@ class Tobira;
 // Bit of SlotPlayerState.mUnk_77c, set while an action hides the model; the per-frame updates set mIsVisible to 0 while
 // it is set.
 #define PLAYER_FLAG_HIDDEN 8
-// Bit of SlotPlayerState.mUnk_778, set by SetTargetPosAndFlag (from GoalFlag::TryStartGrabAndAward); AdvanceDefaultAction
-// starts AdvanceGoalPole while it is set.
+// Bit of SlotPlayerState.mUnk_778, set by SetTargetPosAndFlag (from GoalFlag::TryStartGrabAndAward);
+// AdvanceDefaultAction starts AdvanceGoalPole while it is set.
 #define PLAYER_FLAG_GOAL_POLE_GRABBED 0x2000
-// Bit of SlotPlayerState.mUnk_778, set by AdvanceGoalPole when its animation ends, with StartTreePose; GoalFlag::AdvanceLowerFlag
-// lowers the flag only while it is set.
+// Bit of SlotPlayerState.mUnk_778, set by AdvanceGoalPole when its animation ends, with StartTreePose;
+// GoalFlag::AdvanceLowerFlag lowers the flag only while it is set.
 #define PLAYER_FLAG_GOAL_POLE_TREE_POSE_STARTED 0x4000
 // Bit of SlotPlayerState.mUnk_778, set by GoalFlag::AdvanceLowerFlag when the flag reaches its bottom;
 // AdvanceTreeWaitFacingAngle turns the player only while it is set.
@@ -127,8 +127,8 @@ public:
     SlotPlayerState();
     virtual ~SlotPlayerState();
     BOOL TryAddPosX(s32 delta, ...);
-    BOOL func_ov011_0212be28(s32 b, s16 c, u8 d, u8 e, s8 f);
-    BOOL func_ov011_0212beb8(s32 b, s16 c, u8 d, u8 e, s8 f);
+    BOOL TryJumpWithSpeedAndFlagFastRise(s32 b, s16 c, u8 d, u8 e, s8 f);
+    BOOL TryJumpWithSpeedIgnoreJumpKey(s32 b, s16 c, u8 d, u8 e, s8 f);
     virtual BOOL TryJumpWithSpeed(s32 a, s16 b, u8 c, u8 d, s8 e);
     virtual BOOL TryJumpWithSpeedAndTimer(s32 a, s16 b, u8 c, u8 d, u8 e, s8 f);
     virtual BOOL TryForceJumpWithSpeed(s32 a);

@@ -6,5 +6,5 @@ class Process;
 
 class MultiTokenScene;
 
-Process *func_ov129_020c952c();
+Process *CreateMultiTokenScene();
 Process *func_ov129_020c961c();

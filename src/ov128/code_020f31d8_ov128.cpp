@@ -33,13 +33,13 @@ static inline void func_ov128_020efb20_inline(void *dest, u16 value, u32 size) {
 
 RisingTarget::RisingTarget() {}
 
-Process *func_ov128_020f5434() {
+Process *CreateRisingTargetScene() {
     return new RisingTargetScene;
 }
 
 s32 data_ov128_0210092c[3] = {38, 46, 47};
 
-KindTableRecord data_ov128_02100938 = {{func_ov128_020f5434, 356, 356}, 1, 11, data_ov128_0210092c};
+KindTableRecord data_ov128_02100938 = {{CreateRisingTargetScene, 356, 356}, 1, 11, data_ov128_0210092c};
 
 s32 gGainStartsAvailable;
 s32 gPenaltyTouchCount;

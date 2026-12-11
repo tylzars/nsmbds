@@ -22,7 +22,7 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual ~SFlag();
 
-    BOOL func_ov012_02131944(s32 a);
+    BOOL AdvanceUntilPoleRunDoneThenRise(s32 a);
     void AdvanceCurrentFuncOrDefault(s32 funcArgument);
     BOOL SetCurrentFunc(SFlagFn newFunc, s32 funcArgument);
 

@@ -71,7 +71,7 @@ s32 KeronpaBody::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mUnk_4a4 = 0x3000;
-    func_ov070_02177108(0);
+    SetVelocityFactorsFromAngle(0);
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
@@ -113,7 +113,7 @@ s32 KeronpaBody::DrawObject() {
     return TRUE;
 }
 
-void KeronpaBody::func_ov070_02177108(s32 angle) {
+void KeronpaBody::SetVelocityFactorsFromAngle(s32 angle) {
     s32 pairIndex = angle >> 4;
     mUnk_4a8 = data_02080304[pairIndex * 2 + 1];
     mUnk_4aa = data_02080304[pairIndex * 2];

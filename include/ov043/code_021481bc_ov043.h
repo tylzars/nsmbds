@@ -11,5 +11,5 @@ extern const s16 gTiltCenterAngle[4];
 
 BOOL LoadThirdKindFiles();
 BOOL LoadKoopaJrFilesAndObjVramFiles(void);
-BOOL func_ov043_021487d0(void);
-Process *func_ov043_02148888(void);
+BOOL LoadPotKoopaJrFiles(void);
+Process *CreatePotKoopaJr(void);

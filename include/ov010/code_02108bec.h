@@ -698,7 +698,7 @@ public:
     void SetSlotObject(s32 slotIndex);
     s32 ComputeScaleLevel();
     void LinkObject(ReactiveObject *object);
-    BOOL func_ov011_0212be70(s32 b, s16 c, u8 d, u8 e, s8 f);
+    BOOL TryJumpWithSpeedAlwaysRiseBands(s32 b, s16 c, u8 d, u8 e, s8 f);
     SlotPlayerFn GetAdvanceBuriedFromTryEnterStruggleState();
     SlotPlayerFn GetAdvanceGroundMoveFromAdvanceSquat();
     SlotPlayerFn GetAdvanceSwimFromAdvanceBlueShellSlideFirst();

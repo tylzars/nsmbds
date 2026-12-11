@@ -186,7 +186,7 @@ s32 NameplateScreen::AdvanceOnExecute() {
             if (DoesAllHaveSyncBitWrapper(0)) {
                 ClearOwnSyncBitWrapper(0);
                 InitByteExchangeRandomState();
-                RunOrQueueCallbackWithStage(func_ov130_02122770, 0, 90, 1);
+                RunOrQueueCallbackWithStage(SetupSoundGroup5Callback, 0, 90, 1);
                 data_ov130_02137de4 = 0x14a;
                 mState = NAMEPLATE_SCREEN_STATE_REQUEST_OBJECT;
             } else {

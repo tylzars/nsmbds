@@ -36,9 +36,9 @@ BOOL LoadGoalFlagAndSFlagFiles(void) {
     return TRUE;
 }
 
-void func_ov012_02130860(void) {}
+void NopGoalFlagTopContact(void) {}
 
-void func_ov012_0213085c(void) {}
+void NopGoalFlagSideContact(void) {}
 
 void Collider::FlagTopContactOnGoalFlag(Collider *ownerCollider, Collider *otherCollider) {
     SlotPlayer *player = (SlotPlayer *) otherCollider->mOwner;
@@ -390,7 +390,7 @@ GoalFlagFn gGoalFlagLowerFlagFuncEntry;
 GoalFlagFn gGoalFlagAtBottomFuncEntry;
 const u16 gGoalFlagAwardHandles[8] = {8, 7, 6, 5, 4, 3, 2, 1};
 BoundsRecord gGoalFlagBoundsRecord = {
-    -0x10000, 0, 0x10000, -0x10000, func_ov012_02130860, 0, (BoundsContactFn) func_ov012_0213085c};
+    -0x10000, 0, 0x10000, -0x10000, NopGoalFlagTopContact, 0, (BoundsContactFn) NopGoalFlagSideContact};
 const s32 gGoalFlagKnockedVelocityXByFacing[2] = {-0x4000, 0x4000};
 const ColliderParams gGoalFlagColliderParams = {0, 0x48000, 0x3000, 0x48000, 4, 0, 3, 0, 0, 0};
 const ColliderParams gGoalFlagTopColliderParams = {0, 0x93000, 0x3000, 0x3000, 4,

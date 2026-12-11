@@ -68,7 +68,7 @@ void BigIronBall::RefreshSpeedFromSlope() {
     }
 }
 
-BOOL BigIronBall::func_ov121_0218d850() {
+BOOL BigIronBall::AdvanceMoveAlongSlope() {
     s8 currentFuncStep = mCurrentFuncStep;
     if (currentFuncStep == 0) {
         mCurrentFuncStep = currentFuncStep + 1;
@@ -243,7 +243,7 @@ s32 BigIronBall::TryInitOnCreate() {
     } else {
         mIsDecayingVelocity = 1;
     }
-    SetCurrentFunc(&BigIronBall::func_ov121_0218d850);
+    SetCurrentFunc(&BigIronBall::AdvanceMoveAlongSlope);
     mPendingReactions = 1;
     return TRUE;
 }

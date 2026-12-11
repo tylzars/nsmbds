@@ -23,7 +23,7 @@ inline Vector::Vector() {}
 
 BigPukupukuFn gVelocityYFromTablesFuncEntry = &BigPukupuku::AdvanceVelocityYFromTablesAndMove;
 
-BigPukupukuFn gBigPukupukuHandler = &BigPukupuku::func_ov067_02175cfc;
+BigPukupukuFn gBigPukupukuHandler = &BigPukupuku::AdvanceUntilNearestInBoxThenChase;
 
 u16 gBigPukupukuTexPlttBase;
 const u16 data_ov067_02176698[2] = {0, 0x20};
@@ -174,7 +174,7 @@ BOOL BigPukupuku::AdvanceVelocityYFromTablesAndMove() {
     return TRUE;
 }
 
-BOOL BigPukupuku::func_ov067_02175cfc() {
+BOOL BigPukupuku::AdvanceUntilNearestInBoxThenChase() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;

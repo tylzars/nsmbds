@@ -25,6 +25,5 @@ public:
     /* 00 */ WavePlatform *mPlatform;
 };
 
-BOOL func_ov010_020e9a54(void);
+BOOL LoadThreePartQuadTextureFile(void);
 Process *CreateWavePlatform(void);
-

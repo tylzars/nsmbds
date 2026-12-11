@@ -6,4 +6,4 @@ class Process;
 
 class MultiClimbScene;
 
-Process *func_ov129_020d0ae8(void);
+Process *CreateMultiClimbScene(void);

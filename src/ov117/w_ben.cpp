@@ -149,7 +149,7 @@ void ResolveWBenTopContact(WBen *wben, ReactiveObject *reactiveObject) {
     }
 }
 
-void func_ov117_0218dd34(WBen *a, ReactiveObject *reactiveObject) {
+void NopWBenUndersideContact(WBen *a, ReactiveObject *reactiveObject) {
     BOOL isReactiveObjectGroup = reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
     if (isReactiveObjectGroup) {
         return;
@@ -595,8 +595,8 @@ s32 WBen::TryInitOnCreate() {
             mPos.x = mPos.x - 0x1000;
         case 0:
             mBounds.InitWithBounds(this, -0x8000, 0x2a000, 0x8000, 0, ResolveWBenTopContact,
-                                   (BoundsContactFn) func_ov117_0218dd34, (BoundsContactFn) ResolveWBenSideContact, 0,
-                                   0, NULL);
+                                   (BoundsContactFn) NopWBenUndersideContact, (BoundsContactFn) ResolveWBenSideContact,
+                                   0, 0, NULL);
             mRotation.mAngleZ = 0;
             mModelIndex = mFacing & 1;
             break;
@@ -604,23 +604,23 @@ s32 WBen::TryInitOnCreate() {
         case 3:
             mPos.y = mPos.y + 0x1000;
             mBounds.InitWithBounds(this, -0x8000, 0, 0x8000, -0x28000, ResolveWBenTopContact,
-                                   (BoundsContactFn) func_ov117_0218dd34, (BoundsContactFn) ResolveWBenSideContact, 0,
-                                   0, NULL);
+                                   (BoundsContactFn) NopWBenUndersideContact, (BoundsContactFn) ResolveWBenSideContact,
+                                   0, 0, NULL);
             mRotation.mAngleZ = -0x8000;
             mModelIndex = (mFacing & 1) ^ 1;
             break;
         case 4:
             mBounds.InitWithBounds(this, 0, 0x8000, 0x2a000, 0x2000, ResolveWBenTopContact,
-                                   (BoundsContactFn) func_ov117_0218dd34, (BoundsContactFn) ResolveWBenSideContact, 0,
-                                   0, NULL);
+                                   (BoundsContactFn) NopWBenUndersideContact, (BoundsContactFn) ResolveWBenSideContact,
+                                   0, 0, NULL);
             mRotation.mAngleZ = -0x4000;
             mModelIndex = (mFacing & 1) ^ 1;
             break;
         case 5:
             mPos.y = mPos.y + 0x1000;
             mBounds.InitWithBounds(this, 0, 0x8000, 0x2a000, -0x8000, ResolveWBenTopContact,
-                                   (BoundsContactFn) func_ov117_0218dd34, (BoundsContactFn) ResolveWBenSideContact, 0,
-                                   0, NULL);
+                                   (BoundsContactFn) NopWBenUndersideContact, (BoundsContactFn) ResolveWBenSideContact,
+                                   0, 0, NULL);
             mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_TOP_CONTACT_FLAGS;
             mRotation.mAngleZ = -0x4000;
             mModelIndex = (mFacing & 1) ^ 1;
@@ -628,16 +628,16 @@ s32 WBen::TryInitOnCreate() {
         case 6:
             mPos.x = mPos.x - 0x1000;
             mBounds.InitWithBounds(this, -0x2a000, 0x8000, 0, 0x2000, ResolveWBenTopContact,
-                                   (BoundsContactFn) func_ov117_0218dd34, (BoundsContactFn) ResolveWBenSideContact, 0,
-                                   0, NULL);
+                                   (BoundsContactFn) NopWBenUndersideContact, (BoundsContactFn) ResolveWBenSideContact,
+                                   0, 0, NULL);
             mRotation.mAngleZ = 0x4000;
             mModelIndex = mFacing & 1;
             break;
         case 7:
             mPos.y = mPos.y + 0x2000;
             mBounds.InitWithBounds(this, -0x2a000, 0x8000, 0, -0x8000, ResolveWBenTopContact,
-                                   (BoundsContactFn) func_ov117_0218dd34, (BoundsContactFn) ResolveWBenSideContact, 0,
-                                   0, NULL);
+                                   (BoundsContactFn) NopWBenUndersideContact, (BoundsContactFn) ResolveWBenSideContact,
+                                   0, 0, NULL);
             mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_TOP_CONTACT_FLAGS;
             mRotation.mAngleZ = 0x4000;
             mModelIndex = mFacing & 1;

@@ -37,7 +37,7 @@ class PartDropper {
 public:
     PartDropper();
     ~PartDropper();
-    void func_ov127_0209f53c();
+    void NopHateFileAnmHandler();
     void StartHateFileAnm();
     void NopLikeFileAnmHandler();
     void StartLikeFileAnm();

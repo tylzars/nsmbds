@@ -672,7 +672,7 @@ inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetAdvanceActorTimer()
 }
 
 inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetNopSpinnerStateHandler() {
-    return &MultiDropBinScene::func_ov129_020dcb0c;
+    return &MultiDropBinScene::NopSpinnerStateHandler;
 }
 
 inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetAdvanceActorCycleThenTimer() {
@@ -1198,7 +1198,7 @@ void MultiDropBinScene::AdvanceSpinner() {
     (this->*gMultiSpinnerStateAdvanceFuncs[mSpinnerBlock.mSpinners[0].mState])(0);
 }
 
-void MultiDropBinScene::func_ov129_020dcb0c(s32 spinnerIndex) {}
+void MultiDropBinScene::NopSpinnerStateHandler(s32 spinnerIndex) {}
 
 void MultiDropBinScene::StartSpinnerRise() {
     mSpinnerBlock.mSpinners[0].mState = MULTI_SPINNER_STATE_RISE;

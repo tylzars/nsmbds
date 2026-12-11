@@ -90,7 +90,7 @@ extern const u8 gListIndexByKind[8];
 extern const ColliderParams gWBenFacing4ColliderParams;
 extern const ColliderParams gWBenFacing6ColliderParams;
 
-void func_ov117_0218dd34(WBen *a, ReactiveObject *reactiveObject);
+void NopWBenUndersideContact(WBen *a, ReactiveObject *reactiveObject);
 void ResolveWBenTopContact(WBen *wben, ReactiveObject *reactiveObject);
 
 BOOL ResolveWBenContact(Collider *collider, Collider *b);

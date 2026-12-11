@@ -337,7 +337,7 @@ s32 EntryPickScreen::AdvanceOnExecute() {
         AdvanceBackMenu();
     } else if (mIsMenuOpenWithSavedPalettes == 1) {
         AdvanceMenuWithSavedPalettes();
-    } else if (mChoiceLatch == 0 && func_ov130_02122758(GetChoiceIndex()) != 0) {
+    } else if (mChoiceLatch == 0 && GetStartPressedBit(GetChoiceIndex()) != 0) {
         mIsMenuOpenWithSavedPalettes = TRUE;
         CopyBgPalettesAndFlush();
         LoadWholeSubBgPalette();
@@ -656,7 +656,7 @@ void EntryPickScreen::OpenBackMenuIfBackPressed() {
         return;
     }
     mPopupMenu.Open(9);
-    mPopupMenu.func_ov130_021302f8();
+    mPopupMenu.PrintBackMenuSubScreenMessage();
     mIsBackMenuOpen = TRUE;
 }
 
@@ -708,7 +708,7 @@ void EntryPickPopupMenu::PrintSubScreenMessage(s32 messageIndex) {
     gSubDispcntFlags |= 6;
 }
 
-void EntryPickPopupMenu::func_ov130_021302f8() {
+void EntryPickPopupMenu::PrintBackMenuSubScreenMessage() {
     PrintSubScreenMessage(135);
 }
 

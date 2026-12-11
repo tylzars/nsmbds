@@ -157,7 +157,7 @@ public:
     void RequestDasherStop();
     void DrawDasher();
     void AdvanceEndPoseRiseThenImages(s32 dasherIndex);
-    void func_ov128_020e9344(s32 a);
+    void NopDasherStateAdvance(s32 a);
     void AdvanceStopAndLoadImages(s32 dasherIndex);
     void AdvanceRunOutThenEnterStop(s32 dasherIndex);
     void AdvanceTimerThenEnterOppositeRun(s32 dasherIndex);

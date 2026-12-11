@@ -247,7 +247,7 @@ s32 EntryScreen::AdvanceOnExecute() {
                     mRoundCount = mRoundCount - 1;
                     StartSound(NCS_SE_SYS_CURSOR);
                 }
-                if (func_ov130_02122758(0) != 0) {
+                if (GetStartPressedBit(0) != 0) {
                     mPopupMenu.Open(1);
                 }
             }

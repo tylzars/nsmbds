@@ -1153,7 +1153,7 @@ BOOL Kuribo::AdvanceHurtThrowPlayerAway(s32 a) {
         slotPlayer->mVelocity.x = x;
         slotPlayer->mVelocity.y = y;
         slotPlayer->mVelocity.z = z;
-        (slotPlayer)->func_ov011_0212beb8(0x3800, 8, 1, 1, 0);
+        (slotPlayer)->TryJumpWithSpeedIgnoreJumpKey(0x3800, 8, 1, 1, 0);
         s32 newPosY = mStomperPosY;
         s32 slotPlayerZ = slotPlayerPos.z;
         s32 a = slotPlayerPos.x;

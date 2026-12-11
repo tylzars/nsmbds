@@ -1964,10 +1964,10 @@ void Chorotank::StartPlayerStompJump(SlotPlayer *slotPlayer, s32 extraJumpSpeed)
     s32 jumpSpeed = extraJumpSpeed + slotPlayer->mPowerRecord->mJumpSpeed;
     if (slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
         jumpSpeed = MUL_FIXED12_ROUNDED(jumpSpeed, 0xd00);
-    } else if (func_ov011_0212bb90(slotPlayer)) {
+    } else if (IsSpeedTableIndexOne(slotPlayer)) {
         jumpSpeed = MUL_FIXED12_ROUNDED(jumpSpeed, 0xd80);
     }
-    slotPlayer->func_ov011_0212be70(jumpSpeed, 0, 0, 1, slotPlayer->mStompJumpKind);
+    slotPlayer->TryJumpWithSpeedAlwaysRiseBands(jumpSpeed, 0, 0, 1, slotPlayer->mStompJumpKind);
     gPostStompTimer = 4;
 }
 
@@ -2016,7 +2016,7 @@ void Chorotank::ReactToPlayerAttack() {
     SlotPlayer *slotPlayer = GetObjectBySlot(mOwnerSlot);
     PlaneVector scoreOffset;
     slotPlayer->mMoveSpeed = gChorotankMoveSpeedBySide[mContactSide ^ 1];
-    slotPlayer->func_ov011_0212be70(0x4000, 0, 0, 1, 0);
+    slotPlayer->TryJumpWithSpeedAlwaysRiseBands(0x4000, 0, 0, 1, 0);
     s32 damageBefore = (s64) mDamage;
     AddDamageAndStartHurtOrDefeat(0x1000);
     s32 damageLevel = mDamage >> 12;
@@ -2037,7 +2037,7 @@ void Chorotank::ReactToGroundPoundDive() {
         StartSoundId(SE_EMY_BOSS_HIP, &mPos);
     }
     slotPlayer->mMoveSpeed = gChorotankMoveSpeedBySide[mContactSide ^ 1];
-    slotPlayer->func_ov011_0212be70(0x4000, 0, 0, 1, 0);
+    slotPlayer->TryJumpWithSpeedAlwaysRiseBands(0x4000, 0, 0, 1, 0);
     s32 damageBefore = mDamage;
     AddDamageAndStartHurtOrDefeat(0x2000);
     s32 damageLevel = mDamage >> 12;
@@ -2116,7 +2116,7 @@ void Chorotank::ReactToBlueShellSlide() {
     SlotPlayer *slotPlayer = GetObjectBySlot(mOwnerSlot);
     PlaneVector scoreOffset;
     slotPlayer->mMoveSpeed = gChorotankMoveSpeedBySide[mContactSide ^ 1];
-    slotPlayer->func_ov011_0212be70(0x4000, 0, 0, 1, 0);
+    slotPlayer->TryJumpWithSpeedAlwaysRiseBands(0x4000, 0, 0, 1, 0);
     s32 damageBefore = mDamage;
     AddDamageAndStartHurtOrDefeat(0x1000);
     s32 damageLevel = mDamage >> 12;

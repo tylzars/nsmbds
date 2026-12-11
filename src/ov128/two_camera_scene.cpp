@@ -157,7 +157,7 @@ void TwoCameraScene::SetupBanksAndLoadObjFiles() {
     gSceneSecondCamera = &mCameras[1];
 }
 
-void TwoCameraScene::func_ov128_020bb91c() {
+void TwoCameraScene::ClearMainOamOnly() {
     gIsMainOamOnly = 0;
 }
 
@@ -210,7 +210,7 @@ void TwoCameraScene::ProcessDeleteResult(s32 result) {
         NNS_G3dGlbLightColor(0, 0x7fff);
         NNS_G3dGlbLightVector(1, 0, -2896, -2896);
         NNS_G3dGlbLightColor(1, 0x7fff);
-        func_ov128_020bb91c();
+        ClearMainOamOnly();
         FreeBlockIfNotNull(gSceneObjCharsFile);
         FreeBlockIfNotNull(gSceneObjPlttFile);
     }
@@ -254,7 +254,7 @@ s32 TwoCameraScene::GetScreenMode() {
     return 2;
 }
 
-void func_ov128_020bb608(s32 offsetTableIndex, s32 b, s32 fixedX) {
+void StartSoundSeqWithPanFromX(s32 offsetTableIndex, s32 b, s32 fixedX) {
     b += data_ov128_020fb2c4[offsetTableIndex];
     StartSoundSeqArcAndSetupTracks(0, b, 4, 0, 0, func_ov128_020bb5f8(fixedX));
 }

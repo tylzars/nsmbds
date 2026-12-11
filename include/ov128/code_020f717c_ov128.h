@@ -253,4 +253,4 @@ public:
     /* 2b39 */ u8 mIsPrevRowOrbit;
 };
 
-Process *func_ov128_020f7860();
+Process *CreateDraggedActorScene();

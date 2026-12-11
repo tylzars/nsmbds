@@ -54,7 +54,7 @@ s32 SFlag::TryInitOnCreate() {
     }
     gIsGoalPoleRunDone = 0;
     mUnk_1d8 = -0x30000;
-    SetCurrentFunc(&SFlag::func_ov012_02131944, 0);
+    SetCurrentFunc(&SFlag::AdvanceUntilPoleRunDoneThenRise, 0);
     return 1;
 }
 
@@ -95,12 +95,12 @@ BOOL SFlag::SetCurrentFunc(SFlagFn newFunc, s32 funcArgument) {
 
 void SFlag::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     if (mCurrentFunc == 0) {
-        SetCurrentFunc(&SFlag::func_ov012_02131944, 0);
+        SetCurrentFunc(&SFlag::AdvanceUntilPoleRunDoneThenRise, 0);
     }
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL SFlag::func_ov012_02131944(s32 funcArgument) {
+BOOL SFlag::AdvanceUntilPoleRunDoneThenRise(s32 funcArgument) {
     s32 step;
     step = mCurrentFuncStep;
     if (step != -1) {

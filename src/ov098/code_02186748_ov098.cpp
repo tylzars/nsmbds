@@ -27,7 +27,7 @@ inline Vector::Vector() {}
 
 inline ModelObject::~ModelObject() {}
 
-Process *func_ov098_021879e0(void) {
+Process *CreateHangingStripBlock(void) {
     return new HangingStripBlock();
 }
 
@@ -550,6 +550,6 @@ BoundsRecord gStripBoundsRecord = {-0x8000,
                                    (BoundsContactFn) HangingStripBlock::RecordVerticalStrikeAndBreak,
                                    (BoundsContactFn) HangingStripBlock::RecordSideAndBreakOnGiant};
 HangingStripBlockFn gStripDefaultFuncEntry;
-ProcessKindRecord gStripRecord = {{func_ov098_021879e0, 0x102, 0xab}, func_ov098_0218778c};
+ProcessKindRecord gStripRecord = {{CreateHangingStripBlock, 0x102, 0xab}, func_ov098_0218778c};
 HangingStripBlockFn gStripStruckFuncEntry;
 static Init sInit;

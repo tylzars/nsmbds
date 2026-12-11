@@ -1499,7 +1499,7 @@ void RoamerTrapScene::AdvanceStopAndLoadImages(s32 dasherIndex) {
     FreeBlockIfNotNull(fileData);
 }
 
-void RoamerTrapScene::func_ov128_020e9344(s32 dasherIndex) {}
+void RoamerTrapScene::NopDasherStateAdvance(s32 dasherIndex) {}
 
 void RoamerTrapScene::AdvanceEndPoseRiseThenImages(s32 dasherIndex) {
     if ((mDashers[dasherIndex].mPosY >> 12) == 192) {
@@ -1630,7 +1630,7 @@ inline RoamerTrapSceneVoidNoArgFn RoamerTrapScene::AdvanceIntroFunc() {
 }
 
 inline RoamerTrapSceneIndexFn RoamerTrapScene::NopDasherStateAdvanceFunc() {
-    return &RoamerTrapScene::func_ov128_020e9344;
+    return &RoamerTrapScene::NopDasherStateAdvance;
 }
 
 RoamerTrapSceneIndexFn gRoamerStateAdvanceFuncs[8] = {

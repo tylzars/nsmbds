@@ -594,7 +594,7 @@ void RibbonCharacter::StartRisingMove() {
     mAnimationIndex = 0;
     mModelAndAnimation.StartAnm(*gRibbonAnimationTable[mAnimationIndex], 0, 0x40000000, 2048, 0);
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
-    func_ov128_020bb608(0, mAnimationIndex, mPos.x);
+    StartSoundSeqWithPanFromX(0, mAnimationIndex, mPos.x);
     mHandlerFunc = GetAdvanceRisingMoveFromStartRisingMove();
     AdvanceRisingMove();
 }
@@ -638,7 +638,7 @@ void RibbonCharacter::StartImpulseMove() {
     }
     mModelAndAnimation.StartAnm(*gRibbonAnimationTable[mAnimationIndex], 0, 0x40000000, 2048, 0);
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
-    func_ov128_020bb608(0, mAnimationIndex, mPos.x);
+    StartSoundSeqWithPanFromX(0, mAnimationIndex, mPos.x);
     mHandlerFunc = GetAdvanceRisingMoveFromStartImpulseMove();
     AdvanceRisingMove();
 }
@@ -678,7 +678,7 @@ void RibbonCharacter::AdvanceRisingMove() {
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gRibbonAnimationTable[mAnimationIndex], 0, 0x40000000, 2048, 0);
             mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
-            func_ov128_020bb608(0, mAnimationIndex, mPos.x);
+            StartSoundSeqWithPanFromX(0, mAnimationIndex, mPos.x);
         }
         StartSoundWithPanFromFixedX(NCS_SE_MGS_MCLASH, mPos.x + 524288);
         mVelocity.x *= -1;
@@ -755,7 +755,7 @@ void RibbonCharacter::StartImpulseMoveWithEmitters() {
     }
     mModelAndAnimation.StartAnm(gRibbonRollJumpAnimation, 0, 0x40000000, 2048, 0);
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
-    func_ov128_020bb608(0, 4, mPos.x);
+    StartSoundSeqWithPanFromX(0, 4, mPos.x);
     StartSoundWithPanFromFixedX(NCS_SE_MGS_MJUMP1, mPos.x + 524288);
     mUnk_74 = 0;
     mHandlerFunc = GetAdvanceRisingMoveWithFrameSoundsFunc();
@@ -804,7 +804,7 @@ void RibbonCharacter::AdvanceRisingMoveWithFrameSounds() {
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gRibbonAnimationTable[mAnimationIndex], 0, 0x40000000, 2048, 0);
             mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
-            func_ov128_020bb608(0, mAnimationIndex, mPos.x);
+            StartSoundSeqWithPanFromX(0, mAnimationIndex, mPos.x);
         }
         StartSoundWithPanFromFixedX(NCS_SE_MGS_MCLASH, mPos.x + 524288);
         mVelocity.x *= -1;
@@ -871,7 +871,7 @@ void RibbonCharacter::StartApproachRowHeight() {
     mVelocity.y = (s32) gZeroVector.mY;
     mVelocity.z = (s32) gZeroVector.mZ;
     mModelAndAnimation.StartAnm(gRibbonHangUpAnimation, 0, 0x40000000, 2048, 0);
-    func_ov128_020bb608(0, 23, mPos.x);
+    StartSoundSeqWithPanFromX(0, 23, mPos.x);
     mHandlerFunc = GetAdvanceApproachRowHeightFunc();
     mPos.y = mPos.y + 131072;
     AdvanceApproachRowHeight();
@@ -903,7 +903,7 @@ void RibbonCharacter::StartMoveOffscreen() {
     mPos.y = gHeightByRow[mRow];
     mVelocity.x = 0;
     mVelocity.y = 0;
-    func_ov128_020bb608(0, 16, mPos.x);
+    StartSoundSeqWithPanFromX(0, 16, mPos.x);
     mModelAndAnimation.StartAnm(gRibbonRollJumpEndAnimation, 0, 0x40000000, 2048, 0);
     gSideSwapBlockCount = gSideSwapBlockCount + 1;
     mHandlerFunc = GetAdvanceMoveOffscreenThenResetFunc();

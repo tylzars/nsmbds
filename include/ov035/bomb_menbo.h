@@ -37,9 +37,9 @@ public:
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     ReactiveObject *FindNearestSlotObjectAndOffsets(s32 *outOffsetX, s32 *outOffsetY);
-    BOOL func_ov035_02142568();
+    BOOL AdvanceCreateBakudanThenPickNextFunc();
     BOOL AdvanceFlipFacingYawThenEnterState();
-    BOOL func_ov035_02142944();
+    BOOL AdvanceMoveThenPickNextFunc();
     BOOL AdvanceCurrentFunc();
     BOOL SetCurrentFunc(BombMenboFn newFunc);
 
@@ -75,8 +75,8 @@ public:
     virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject);
     virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
-    void func_ov035_02143428();
-    void func_ov035_02143484();
+    void RequestEndWithEmitters121And122();
+    void ApproachFallVelocityLimit();
     BOOL AdvanceFallWithRipple(s32 a);
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(BakudanFn newFunc, s32 funcArgument);

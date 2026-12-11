@@ -17,7 +17,7 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov123_0218d7b0(void) {
+Process *CreateChildBlockParent(void) {
     return new ChildBlockParent();
 }
 
@@ -466,5 +466,5 @@ ChildBlockParentFn gFrameOnlyFuncEntry = &ChildBlockParent::AdvanceFrameOnly;
 ChildBlockParentFn gUntilNoRegisteredIdsFuncEntry = &ChildBlockParent::AdvanceUntilNoRegisteredIds;
 ChildBlockParentFn gRequestEndAfterFirstTimerFuncEntry = &ChildBlockParent::AdvanceRequestEndAfterFirstTimer;
 
-ProcessKindRecord data_ov123_0218f3e8 = {{func_ov123_0218d7b0, 0x86, 0x98}, LoadKinojiFilesAndObjVramFiles};
+ProcessKindRecord data_ov123_0218f3e8 = {{CreateChildBlockParent, 0x86, 0x98}, LoadKinojiFilesAndObjVramFiles};
 const u32 gContentChildStartValueByItem[6] = {1, 1, 1, 2, 3, 4};

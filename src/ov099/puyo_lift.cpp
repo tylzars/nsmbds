@@ -143,7 +143,7 @@ void PuyoLift::AdvanceLaunchPulseState() {
                 u8 group = owner->mGroup;
                 BOOL isGroupOne = group == 1;
                 if (isGroupOne != 0) {
-                    ((SlotPlayer *) owner)->func_ov011_0212be28(0x4000, 0x18, 1, 1, 0);
+                    ((SlotPlayer *) owner)->TryJumpWithSpeedAndFlagFastRise(0x4000, 0x18, 1, 1, 0);
                 } else {
                     BOOL isGroupTwo = group == 2;
                     if (isGroupTwo != 0) {

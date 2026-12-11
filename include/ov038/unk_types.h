@@ -28,11 +28,11 @@ public:
     virtual void ReactToGroundPoundDive();
     virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject);
     virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
-    BOOL func_ov038_02142414();
-    BOOL func_ov038_021425b4();
+    BOOL AdvanceArcCapped();
+    BOOL AdvanceApproachVelocityTargets();
     BOOL AdvanceDiveState();
-    BOOL func_ov038_021429cc();
-    BOOL func_ov038_02142c00();
+    BOOL AdvanceArcThenPickDiveOrArcCapped();
+    BOOL AdvanceMoveUntilPastViewCenter();
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(CrowFn newFunc);
 

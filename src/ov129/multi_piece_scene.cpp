@@ -37,7 +37,7 @@ inline MultiPieceSceneFn MultiPieceScene::GetAdvanceDealThenCountdownFunc() {
     return &MultiPieceScene::AdvanceDealThenCountdown;
 }
 
-KindTableRecord data_ov129_0211a78c = {{func_ov129_020f09f4, 0x17f, 0x17f}, 2, 6, gMultiPieceSceneArchiveSlotList};
+KindTableRecord data_ov129_0211a78c = {{CreateMultiPieceScene, 0x17f, 0x17f}, 2, 6, gMultiPieceSceneArchiveSlotList};
 
 inline MultiPieceSceneFn MultiPieceScene::GetAdvanceTimerThenShowResultFunc() {
     return &MultiPieceScene::AdvanceTimerThenShowResult;
@@ -55,7 +55,7 @@ s32 gMultiKindCount;
 
 MultiPiece::MultiPiece() : mPrevPiece(NULL), mNextPiece(NULL) {}
 
-Process *func_ov129_020f09f4(void) {
+Process *CreateMultiPieceScene(void) {
     return new MultiPieceScene();
 }
 

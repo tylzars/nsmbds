@@ -22,11 +22,11 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov043_02148888(void) {
+Process *CreatePotKoopaJr(void) {
     return new PotKoopaJr();
 }
 
-BOOL func_ov043_021487d0(void) {
+BOOL LoadPotKoopaJrFiles(void) {
     AcquireBufferFileInActiveSlots(FILE_ENEMY_POT_NSBMD, 0);
     AcquireBufferFileInActiveSlots(FILE_ENEMY_POT_NSBCA, 0);
     AcquireHeapFileInActiveSlots(FILE_ENEMY_KOOPA_JR_NSBMD, 0);
@@ -68,7 +68,7 @@ BOOL PotKoopaJr::TryCreateModelsOrLocateTexture() {
 }
 
 const TileBoundsRecord gTopBounds = {0, 0, -0x8000};
-ProcessKindRecord gKindRecord116 = {{func_ov043_02148888, 0x74, 0x86}, func_ov043_021487d0};
+ProcessKindRecord gKindRecord116 = {{CreatePotKoopaJr, 0x74, 0x86}, LoadPotKoopaJrFiles};
 const s16 gTiltAmplitude[4] = {0x400, 0x400, 0x200, 0};
 const u8 gTiltTimers[4] = {4, 4, 3, 0};
 const s16 gTiltCenterAngle[4] = {0, 0, 0x4000, 0};

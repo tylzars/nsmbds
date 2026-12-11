@@ -122,7 +122,7 @@ Process *CreateObjE3Ring(void);
 void RunCourseLoadThread(CourseIntroScreen *courseIntroScreen);
 Process *CreateCourseIntroScreen(void);
 
-void func_ov054_0215e444(void);
+void ReleaseOverlaysAndSlotFilesBothSets(void);
 Process *CreateRedCoin(void);
 void SetupCourseEntries(u32 packedValue);
 

@@ -48,7 +48,7 @@ static inline void func_ov090_02182cac_inline(PulsingMushroom *pulsingMushroom) 
             widthScale = FX_InvFx64c(extraWidth, prevExtraWidth);
         }
         for (rider = pulsingMushroom->mLines[2].mFirstRider; rider != NULL; rider = rider->mNextObject) {
-            if (pulsingMushroom->func_ov090_0218306c(rider) != 0) {
+            if (pulsingMushroom->IsOwnerReactiveObjectInSlideState(rider) != 0) {
                 rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
             } else {
                 s32 shiftedDistance = rider->mLineDistance - pulsingMushroom->mPrevExtraWidth / 2 - 0x19509;
@@ -62,7 +62,7 @@ static inline void func_ov090_02182cac_inline(PulsingMushroom *pulsingMushroom) 
             }
         }
         for (rider = pulsingMushroom->mLines[0].mFirstRider; rider != NULL; rider = rider->mNextObject) {
-            if (pulsingMushroom->func_ov090_0218306c(rider) != 0) {
+            if (pulsingMushroom->IsOwnerReactiveObjectInSlideState(rider) != 0) {
                 rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
             } else {
                 s32 shiftedDistance = rider->mLineDistance - pulsingMushroom->mPrevExtraWidth / 2 - 0xe000;
@@ -73,7 +73,7 @@ static inline void func_ov090_02182cac_inline(PulsingMushroom *pulsingMushroom) 
             }
         }
         for (rider = pulsingMushroom->mLines[1].mFirstRider; rider != NULL; rider = rider->mNextObject) {
-            if (pulsingMushroom->func_ov090_0218306c(rider) != 0) {
+            if (pulsingMushroom->IsOwnerReactiveObjectInSlideState(rider) != 0) {
                 rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
             } else {
                 s32 shiftedDistance = rider->mLineDistance + pulsingMushroom->mPrevExtraWidth / 2 + 0xe000;
@@ -88,7 +88,7 @@ static inline void func_ov090_02182cac_inline(PulsingMushroom *pulsingMushroom) 
     } else {
         widthScale = FX_InvFx64c(pulsingMushroom->mExtraWidth + 0x32a12, pulsingMushroom->mPrevExtraWidth + 0x32a12);
         for (rider = pulsingMushroom->mLines[2].mFirstRider; rider != NULL; rider = rider->mNextObject) {
-            if (pulsingMushroom->func_ov090_0218306c(rider) != 0) {
+            if (pulsingMushroom->IsOwnerReactiveObjectInSlideState(rider) != 0) {
                 rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
             } else {
                 s32 newDistance = (((s64) widthScale * rider->mLineDistance + 0x80000000LL) >> 32);
@@ -99,7 +99,7 @@ static inline void func_ov090_02182cac_inline(PulsingMushroom *pulsingMushroom) 
             }
         }
         for (rider = pulsingMushroom->mLines[0].mFirstRider; rider != NULL; rider = rider->mNextObject) {
-            if (pulsingMushroom->func_ov090_0218306c(rider) != 0) {
+            if (pulsingMushroom->IsOwnerReactiveObjectInSlideState(rider) != 0) {
                 rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
             } else {
                 s32 shiftedDistance = rider->mLineDistance + 0xb509;
@@ -108,7 +108,7 @@ static inline void func_ov090_02182cac_inline(PulsingMushroom *pulsingMushroom) 
         }
         s32 distanceOffset = 0xb509;
         for (rider = pulsingMushroom->mLines[1].mFirstRider; rider != NULL; rider = rider->mNextObject) {
-            if (pulsingMushroom->func_ov090_0218306c(rider) != 0) {
+            if (pulsingMushroom->IsOwnerReactiveObjectInSlideState(rider) != 0) {
                 rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
             } else {
                 s32 shiftedDistance = rider->mLineDistance + distanceOffset;
@@ -188,7 +188,7 @@ void PulsingMushroom::RefreshLines() {
     func_ov000_020a8de8_inline(lines[2].mOffset, negatedHalfWidth, height);
 }
 
-BOOL PulsingMushroom::func_ov090_0218306c(LineAttachment *lineAttachment) {
+BOOL PulsingMushroom::IsOwnerReactiveObjectInSlideState(LineAttachment *lineAttachment) {
     ReactiveObject *owner = lineAttachment->mOwner;
     if (func_ov090_0218306c_inline(owner->mGroup, 2)) {
         return func_ov090_0218306c_inline(owner->mBehaviorState, 9);

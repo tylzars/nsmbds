@@ -140,10 +140,10 @@ void PartDropper::NopLikeFileAnmHandler() {}
 
 void PartDropper::StartHateFileAnm() {
     mModel.StartAnm(mHateAnimationFile.mData, 0, 0x40000000, 0x800, 0);
-    mHandlerFunc = &PartDropper::func_ov127_0209f53c;
+    mHandlerFunc = &PartDropper::NopHateFileAnmHandler;
 }
 
-void PartDropper::func_ov127_0209f53c() {}
+void PartDropper::NopHateFileAnmHandler() {}
 
 const Vec3 gUpVector = {0, 0x1000, 0};
 

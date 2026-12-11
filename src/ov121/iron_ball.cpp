@@ -67,7 +67,7 @@ void IronBall::RefreshSpeedFromSlope() {
     }
 }
 
-BOOL IronBall::func_ov121_0218cd6c() {
+BOOL IronBall::AdvanceMoveAlongSlope() {
     s8 currentFuncStep = mCurrentFuncStep;
     if (currentFuncStep == 0) {
         mCurrentFuncStep = currentFuncStep + 1;
@@ -253,7 +253,7 @@ s32 IronBall::TryInitOnCreate() {
     } else {
         mIsDecayingVelocity = 1;
     }
-    SetCurrentFunc(&IronBall::func_ov121_0218cd6c);
+    SetCurrentFunc(&IronBall::AdvanceMoveAlongSlope);
     mPendingReactions = 1;
     return TRUE;
 }

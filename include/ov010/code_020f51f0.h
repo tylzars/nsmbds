@@ -60,7 +60,7 @@ extern const u8 data_ov010_02122630[];
 void NopPartQuadBarSideContact(void);
 void NopPartQuadBarUndersideContact(void);
 void NopPartQuadBarBoundsCallback(void);
-Process *func_ov010_020f584c(void);
+Process *CreateTiledPartQuadBar(void);
 Process *CreateHiddenBlock(void);
 void ApplyRotZByAngle(s32 angle);
 void LoadIKaitenAmiNsbtx(void);

@@ -37,7 +37,7 @@ public:
     /* 395 */ u8 pad_395[3];
 };
 
-Process *func_ov010_021213e0(void);
+Process *CreateGrowingPartQuadBar(void);
 BOOL LoadPartQuadBarFilesWrapper(void);
 void FlagSameSlotContact(GrowingPartQuadBar *owner, ReactiveObject *other);
 

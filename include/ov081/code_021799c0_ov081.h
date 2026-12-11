@@ -7,7 +7,7 @@ struct ProcessKindRecord;
 class Process;
 
 BOOL LoadPakkunFilesAndBubbleNsbmd(void);
-Process *func_ov081_0217a704(void);
+Process *CreatePakkunWithBubble(void);
 Process *func_ov081_0217a764(void);
 
 extern ProcessKindRecord gKindRecord99;

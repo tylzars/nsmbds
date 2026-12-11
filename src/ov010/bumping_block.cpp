@@ -211,7 +211,7 @@ void BumpingBlock::KnockBackContactSlots() {
 void BumpingBlock::JumpSlotPlayer(u32 slot) {
     SlotPlayer *slotPlayer = GetObjectBySlot(slot);
     s32 jumpSpeed = slotPlayer->mPowerRecord->mJumpSpeed + 0x480;
-    if (func_ov011_0212bb90(slotPlayer)) {
+    if (IsSpeedTableIndexOne(slotPlayer)) {
         jumpSpeed = MUL_FIXED12_ROUNDED(jumpSpeed, 0xd80);
     }
     slotPlayer->TryJumpWithSpeed(jumpSpeed, 0, 1, 1, 0);

@@ -655,11 +655,11 @@ void ValueTableSceneStateMachine::EnterKindThenLatestValueDigits() {
     mTimer = 180;
     OpenButton(5, gKind5ButtonColumn, gKind5ButtonRow, -1, -1, 16);
     StartJingle(1);
-    mHandlerFunc = &ValueTableSceneStateMachine::func_ov128_020bc934;
+    mHandlerFunc = &ValueTableSceneStateMachine::AdvanceFadeOutThenResetIfAllowed;
     mDrawFunc = &ValueTableSceneStateMachine::DrawLatestValueDigitsAndEntries;
 }
 
-void ValueTableSceneStateMachine::func_ov128_020bc934() {
+void ValueTableSceneStateMachine::AdvanceFadeOutThenResetIfAllowed() {
     ValueTableScene *liveObject;
     if (gLastSetObjectFade->IsFaded() != 0) {
         liveObject = gLiveObject;
@@ -693,7 +693,7 @@ void ValueTableSceneStateMachine::EnterKindOneSecondThenFadeOut() {
     mTimer = 60;
     OpenButton(15, gButtonColumn, gButtonRow, -1, -1, 16);
     StartJingle(2);
-    mHandlerFunc = &ValueTableSceneStateMachine::func_ov128_020bc934;
+    mHandlerFunc = &ValueTableSceneStateMachine::AdvanceFadeOutThenResetIfAllowed;
 }
 
 void ValueTableSceneStateMachine::EnterValueTableByTopValueBeaten() {

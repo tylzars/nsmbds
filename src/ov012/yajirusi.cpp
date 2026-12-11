@@ -46,7 +46,7 @@ BOOL Yajirusi::func_ov012_02130dc0() {
     return FALSE;
 }
 
-BOOL Yajirusi::func_ov012_02130d84() {
+BOOL Yajirusi::AdvanceDefaultFunc() {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -135,7 +135,7 @@ s32 Yajirusi::Release() {
     return 1;
 }
 
-YajirusiFn gYajirusiHandler = &Yajirusi::func_ov012_02130d84;
+YajirusiFn gYajirusiHandler = &Yajirusi::AdvanceDefaultFunc;
 
 const s32 gYajirusiOffsetsX[3] = {0, -0x20000, 0x20000};
 const s16 gYajirusiAngleZTable[8] = {0, 0x2000, 0x4000, 0x6000, -0x8000, -0x6000, -0x4000, -0x2000};

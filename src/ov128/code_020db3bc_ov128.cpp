@@ -329,7 +329,7 @@ s32 PieceScene::AdvanceOnExecute() {
 
     AdvanceSlotsAndHandlerFunc();
     mDealer.AdvanceHandlerLightsAndPathModel();
-    func_ov128_020db4c8();
+    AdvancePiecesAndRemovePair();
     return 1;
 }
 
@@ -726,7 +726,7 @@ void StartAllPiecesMoveOffLeft(void) {
     } while (slotIndex < gActivePieceCountFixed >> 12);
 }
 
-void func_ov128_020db4c8(void) {
+void AdvancePiecesAndRemovePair(void) {
     Piece *piece = gFirstPiece;
     s16 v2;
     s16 v3;

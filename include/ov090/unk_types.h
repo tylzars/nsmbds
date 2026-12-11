@@ -375,7 +375,7 @@ public:
     void RefreshLinesAndRescaleRiders();
     void RescaleRiderDistances();
     void RefreshLines();
-    BOOL func_ov090_0218306c(LineAttachment *lineAttachment);
+    BOOL IsOwnerReactiveObjectInSlideState(LineAttachment *lineAttachment);
     s32 ComputeExtraWidthAndSetCapThickness(u16 widthAngle);
     void AdvanceCurrentFunc(s32 funcArg);
     BOOL SetCurrentFunc(PulsingMushroomFn newFunc, s32 funcArg);

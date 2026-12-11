@@ -6,7 +6,7 @@ struct ProcessKindRecord;
 
 class Process;
 
-BOOL func_ov098_02186414(void);
-Process *func_ov098_02186664(void);
+BOOL LoadBulgeCurveBlockFiles(void);
+Process *CreateBulgeCurveBlock(void);
 
 extern ProcessKindRecord gCurveRecord;

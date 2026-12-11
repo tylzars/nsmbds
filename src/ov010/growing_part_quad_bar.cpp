@@ -9,13 +9,13 @@
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
 
-ProcessKindRecord data_ov010_021291bc = {{func_ov010_021213e0, 0x10b, 0x110}, LoadPartQuadBarFilesWrapper};
+ProcessKindRecord data_ov010_021291bc = {{CreateGrowingPartQuadBar, 0x10b, 0x110}, LoadPartQuadBarFilesWrapper};
 
 static inline BOOL func_ov010_021213a0_inline(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
-Process *func_ov010_021213e0(void) {
+Process *CreateGrowingPartQuadBar(void) {
     return new GrowingPartQuadBar();
 }
 

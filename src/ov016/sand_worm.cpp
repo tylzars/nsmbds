@@ -1176,7 +1176,7 @@ BOOL SandWorm::AdvanceThrowPlayerAway() {
         slotPlayer->mVelocity.x = velocityX;
         slotPlayer->mVelocity.y = velocityY;
         slotPlayer->mVelocity.z = velocityZ;
-        (slotPlayer)->func_ov011_0212beb8(0x3800, 8, 1, 1, 0);
+        (slotPlayer)->TryJumpWithSpeedIgnoreJumpKey(0x3800, 8, 1, 1, 0);
         s32 y = mGrabbedPosY;
         s32 z = playerPosition.z;
         s32 playerX = playerPosition.x;

@@ -26,7 +26,7 @@ inline Vector::Vector() {}
 
 inline ModelObject::~ModelObject() {}
 
-Process *func_ov098_02186664(void) {
+Process *CreateBulgeCurveBlock(void) {
     return new BulgeCurveBlock();
 }
 
@@ -108,7 +108,7 @@ void BulgeCurveBlock::RecordSideAndBreakOnGiant(BulgeCurveBlock *self, ReactiveO
     }
 }
 
-BOOL func_ov098_02186414(void) {
+BOOL LoadBulgeCurveBlockFiles(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_I_HATENA_NORMAL_NSBMD, 0);
     AcquireHeapFileInActiveSlots(0xc50b0528, 0);
     return TRUE;
@@ -441,6 +441,6 @@ struct Init {
 const u16 gCurveBreakValues[2] = {3, 6};
 BulgeCurveBlockFn gCurveDefaultFuncEntry;
 BulgeCurveBlockFn gCurveInitialFuncEntry;
-ProcessKindRecord gCurveRecord = {{func_ov098_02186664, 0xfa, 0x6a}, func_ov098_02186414};
+ProcessKindRecord gCurveRecord = {{CreateBulgeCurveBlock, 0xfa, 0x6a}, LoadBulgeCurveBlockFiles};
 BulgeCurveBlockFn gCurveBrokenFuncEntry;
 static Init sInit;

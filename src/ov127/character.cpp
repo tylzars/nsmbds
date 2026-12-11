@@ -203,7 +203,7 @@ void Character::AdvanceRisingMove() {
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gAnimationTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);
             mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
-            func_ov128_020bb608(0, mAnimationIndex, mPos.x);
+            StartSoundSeqWithPanFromX(0, mAnimationIndex, mPos.x);
         }
     } else if (mPos.x > 0x6c000 && mVelocity.x > 0) {
         mVelocity.x = -MUL_FIXED12_ROUNDED(mVelocity.x, 0xd00);
@@ -211,7 +211,7 @@ void Character::AdvanceRisingMove() {
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gAnimationTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);
             mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
-            func_ov128_020bb608(0, mAnimationIndex, mPos.x);
+            StartSoundSeqWithPanFromX(0, mAnimationIndex, mPos.x);
         }
     } else if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_RISE_WITH_SOUND) {
         mRequestCode = 0;
@@ -236,7 +236,7 @@ void Character::StartRisingMoveWithSound() {
     if (mHandlerFunc == &Character::AdvanceLaunchAfterTimer) {
         StartSoundWithPanFromFixedX(NCS_SE_MGH_YAHHA, mScreenPosX << 12);
     } else {
-        func_ov128_020bb608(0, 4, mPos.x);
+        StartSoundSeqWithPanFromX(0, 4, mPos.x);
     }
     StartSoundWithPanFromFixedX(NCS_SE_MGS_MJUMP1, mScreenPosX << 12);
     mHandlerFunc = &Character::AdvanceRisingMove;
@@ -336,7 +336,7 @@ void Character::AdvanceFallingMove() {
                 Vector d(penPos.x, penPos.y, penPos.z);
                 CreateEmitterAt(2, &d);
             }
-            func_ov128_020bb608(0, mAnimationIndex, mPos.x);
+            StartSoundSeqWithPanFromX(0, mAnimationIndex, mPos.x);
             StartSoundWithPanFromFixedX(NCS_SE_MGS_MPUSH, mScreenPosX << 12);
             StartRisingMove();
         }
@@ -351,7 +351,7 @@ void Character::AdvanceFallingMove() {
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gAnimationTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);
             mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
-            func_ov128_020bb608(0, mAnimationIndex, mPos.x);
+            StartSoundSeqWithPanFromX(0, mAnimationIndex, mPos.x);
         }
     } else if (mPos.x > 0x6c000 && mVelocity.x > 0) {
         mVelocity.x = -((s32) ((s64) mVelocity.x * 0xd00 + 0x800 >> 12));
@@ -359,7 +359,7 @@ void Character::AdvanceFallingMove() {
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gAnimationTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);
             mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
-            func_ov128_020bb608(0, mAnimationIndex, mPos.x);
+            StartSoundSeqWithPanFromX(0, mAnimationIndex, mPos.x);
         }
     }
     if (mVelocity.x > 0) {
@@ -381,7 +381,7 @@ void Character::StartHurtWithPush() {
     }
     mModelAndAnimation.StartAnm(gSdownAnimation, 0, 0x40000000, 0x800, 0);
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
-    func_ov128_020bb608(0, 6, mPos.x);
+    StartSoundSeqWithPanFromX(0, 6, mPos.x);
     mTimer = 32;
     mHandlerFunc = &Character::AdvanceHurtTimer;
 }

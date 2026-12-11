@@ -11,7 +11,7 @@ const ColliderParams gHiddenBlockColliderParams = {0, 0, 0x8000, 0x8000, 4,
 
 inline Vector::Vector() {}
 
-Process *func_ov010_020f584c(void) {
+Process *CreateTiledPartQuadBar(void) {
     return new TiledPartQuadBar;
 }
 

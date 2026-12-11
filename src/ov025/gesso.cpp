@@ -166,7 +166,7 @@ BOOL Gesso::AdvanceSink(s32 funcArgument) {
                 s32 verticalOffset;
                 SlotPlayer *nearestPlayer = FindNearestSlotObject(NULL, &verticalOffset);
                 {
-                    Vector playerNodePos = func_ov011_0212bbdc(nearestPlayer);
+                    Vector playerNodePos = GetSlotPlayerNodePosRaised(nearestPlayer);
                     playerPos.x = playerNodePos.x;
                     playerPos.y = playerNodePos.y;
                     playerPos.z = playerNodePos.z;

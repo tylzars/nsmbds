@@ -9,4 +9,4 @@ class BoardScene;
 
 extern FrameSequenceTable gCellSwitchImage;
 
-Process *func_ov129_02100318(void);
+Process *CreateBoardScene(void);

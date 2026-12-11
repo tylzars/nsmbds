@@ -149,7 +149,7 @@ void FSnake::UpdateTrail() {
     } while (collider < collidersEnd);
 }
 
-void FSnake::func_ov023_0213e490() {
+void FSnake::ResetTrailColliderContacts() {
     Collider *trailCollider = mTrailColliders;
     Collider *trailCollidersEnd = trailCollider + 4;
     do {
@@ -290,7 +290,7 @@ BOOL FSnake::AdvanceNormalState() {
     *mFSnakeNsbtp.mAnimationObject = patternFrame;
     *mFBodyNsbtp.mAnimationObject = patternFrame;
     UpdateTrail();
-    func_ov023_0213e490();
+    ResetTrailColliderContacts();
     return TRUE;
 }
 

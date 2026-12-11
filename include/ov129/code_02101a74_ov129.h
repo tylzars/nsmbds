@@ -8,4 +8,4 @@ class MultiDraggableCardScene;
 
 extern void *gPlayableCardHintEntry;
 
-Process *func_ov129_02102ec4();
+Process *CreateMultiDraggableCardScene();

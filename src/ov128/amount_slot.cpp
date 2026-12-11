@@ -269,7 +269,7 @@ void AdvanceRemoveFromBack(void) {
         return;
     }
     gTimer = 60;
-    gHandlerFunc = func_ov128_020bf1d8;
+    gHandlerFunc = AdvanceAmountTimerThenFinish;
 }
 
 void AdvanceRemoveOneMoreFromBack(void) {
@@ -297,10 +297,10 @@ void AdvanceRemoveOneMoreFromBack(void) {
         return;
     }
     gTimer = 60;
-    gHandlerFunc = func_ov128_020bf1d8;
+    gHandlerFunc = AdvanceAmountTimerThenFinish;
 }
 
-void func_ov128_020bf1d8(void) {
+void AdvanceAmountTimerThenFinish(void) {
     if (ApproachTargetValue(&gTimer, 0, 1) == 0) {
         return;
     }

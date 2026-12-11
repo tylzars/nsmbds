@@ -103,7 +103,7 @@ public:
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject);
     void CreateEmittersThenRequestEnd();
-    void func_ov070_02177108(s32 a);
+    void SetVelocityFactorsFromAngle(s32 a);
 
     /* 3f4 */ ModelRender mKeronpaBodyNsbmd;
     /* 484 */ AnimationHolderBase mKeronpaBodyNsbtp;

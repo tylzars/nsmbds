@@ -35,7 +35,7 @@ static inline s32 func_ov128_020eb6b4_inline(s32 multiplicand, s32 multiplier) {
     return ((s64) multiplicand * multiplier + 0x800) >> 12;
 }
 
-Process *func_ov128_020ee494(void) {
+Process *CreateRibbonScene(void) {
     return new RibbonScene();
 }
 
@@ -725,4 +725,4 @@ u32 gPixelRowScratch;
 s32 gSideSwapBlocked;
 
 s32 data_ov128_021006f0[3] = {19, 26, 47};
-KindTableRecord data_ov128_021006fc = {{func_ov128_020ee494, 352, 352}, 1, 13, data_ov128_021006f0};
+KindTableRecord data_ov128_021006fc = {{CreateRibbonScene, 352, 352}, 1, 13, data_ov128_021006f0};

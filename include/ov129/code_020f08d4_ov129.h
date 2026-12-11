@@ -282,4 +282,4 @@ public:
     /* 208b */ u8 mIsCountdownStarted;
 };
 
-Process *func_ov129_020f09f4(void);
+Process *CreateMultiPieceScene(void);

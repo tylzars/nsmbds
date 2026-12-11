@@ -710,7 +710,7 @@ _ZN13RiderPlatform18AdvanceCurrentFuncEi kind:function(arm,size=0x3c) addr:0x020
 _ZN13RiderPlatform14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x020e98cc
 _ZN13RiderPlatform12FlushAndDrawEv kind:function(arm,size=0x8c) addr:0x020e99b0
 _ZN13RiderPlatform30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x18) addr:0x020e9a3c
-_Z19func_ov010_020e9a54v kind:function(arm,size=0x20) addr:0x020e9a54
+_Z28LoadThreePartQuadTextureFilev kind:function(arm,size=0x20) addr:0x020e9a54
 _ZN12WavePlatformD1Ev kind:function(arm,size=0xa8) addr:0x020e9a74 weak
 _ZN12WavePlatformD0Ev kind:function(arm,size=0xb0) addr:0x020e9b1c weak
 _ZN13RiderPlatform9StartWaveEv kind:function(arm,size=0x30) addr:0x020e9bcc
@@ -861,7 +861,7 @@ _Z25NopPartQuadBarSideContactv kind:function(arm,size=0x4) addr:0x020f5830
 _Z30NopPartQuadBarUndersideContactv kind:function(arm,size=0x4) addr:0x020f5834
 _Z28NopPartQuadBarBoundsCallbackv kind:function(arm,size=0x4) addr:0x020f5838
 _ZN16TiledPartQuadBar30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x10) addr:0x020f583c
-_Z19func_ov010_020f584cv kind:function(arm,size=0x4c) addr:0x020f584c
+_Z22CreateTiledPartQuadBarv kind:function(arm,size=0x4c) addr:0x020f584c
 _ZN11HiddenBlockD1Ev kind:function(arm,size=0x5c) addr:0x020f5898 weak
 _ZN11HiddenBlockD0Ev kind:function(arm,size=0x64) addr:0x020f58f4 weak
 _ZN11HiddenBlock18AdvanceNormalStateEv kind:function(arm,size=0x2c) addr:0x020f5958
@@ -1608,7 +1608,7 @@ _ZN18GrowingPartQuadBarD1Ev kind:function(arm,size=0x2c) addr:0x021212fc
 _ZN18GrowingPartQuadBarC1Ev kind:function(arm,size=0x60) addr:0x02121328
 _Z27LoadPartQuadBarFilesWrapperv kind:function(arm,size=0x18) addr:0x02121388
 _Z19FlagSameSlotContactP18GrowingPartQuadBarP14ReactiveObject kind:function(arm,size=0x40) addr:0x021213a0
-_Z19func_ov010_021213e0v kind:function(arm,size=0x28) addr:0x021213e0
+_Z24CreateGrowingPartQuadBarv kind:function(arm,size=0x28) addr:0x021213e0
 gContentBlockTripleSoundObjectY kind:data(any) addr:0x02121408
 gContentBlockTripleEmitterY kind:data(any) addr:0x02121410
 gContentBlockTripleObjectY kind:data(any) addr:0x02121418

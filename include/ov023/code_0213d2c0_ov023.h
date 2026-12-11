@@ -40,7 +40,7 @@ public:
     void UpdateRotationToNearest();
     void DrawTrail();
     void RemoveTrailCollidersWrapper();
-    void func_ov023_0213e490();
+    void ResetTrailColliderContacts();
     void UpdateTrail();
     void RemoveTrailColliders();
     void InitTrail();

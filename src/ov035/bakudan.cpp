@@ -62,17 +62,17 @@ ProcessKindRecord gBakudanRecord = {{CreateBakudan, 0x7a, 0x8d}, LoadBakudanFile
 
 void Bakudan::ReactToStomp() {
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
-    func_ov035_02143428();
+    RequestEndWithEmitters121And122();
 }
 
 s32 Bakudan::ReactToHazard() {
     mFacing = mHazardSide;
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
-    func_ov035_02143428();
+    RequestEndWithEmitters121And122();
 }
 
 void Bakudan::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
-    func_ov035_02143428();
+    RequestEndWithEmitters121And122();
 }
 
 BOOL Bakudan::AdvanceDefeatedFlightState() {
@@ -116,7 +116,7 @@ BOOL Bakudan::AdvanceFallWithRipple(s32 a) {
         mUnk_4ce = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        func_ov035_02143484();
+        ApproachFallVelocityLimit();
         AdvancePositionByAngle();
         s32 surfaceHeight = gSurfaceHeights[gCurrentSlot];
         if (mPos.y <= surfaceHeight) {
@@ -159,7 +159,7 @@ BOOL Bakudan::AdvanceFallWithRipple(s32 a) {
     return TRUE;
 }
 
-void Bakudan::func_ov035_02143484() {
+void Bakudan::ApproachFallVelocityLimit() {
     Vector *velocity = &mVelocity;
     velocity->y = velocity->y + 0x400;
     if (velocity->y > -0xa00) {
@@ -167,7 +167,7 @@ void Bakudan::func_ov035_02143484() {
     }
 }
 
-void Bakudan::func_ov035_02143428() {
+void Bakudan::RequestEndWithEmitters121And122() {
     Vector a;
     Vector *pos = &mPos;
     a.x = pos->x;

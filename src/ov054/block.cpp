@@ -248,10 +248,10 @@ void ResolveBlockColliderContact(Collider *ownCollider, Collider *otherCollider)
 
 void Block::StartTopPlayersJump() {
     if (mTopContactSlotPlayerOne != -1 && mPlayerColliderLatches[0] != 0) {
-        (GetObjectBySlot(mTopContactSlotPlayerOne))->func_ov011_0212beb8(0x6000, 0, 1, 1, 0);
+        (GetObjectBySlot(mTopContactSlotPlayerOne))->TryJumpWithSpeedIgnoreJumpKey(0x6000, 0, 1, 1, 0);
     }
     if (mTopContactSlotPlayerTwo != -1 && mPlayerColliderLatches[1] != 0) {
-        (GetObjectBySlot(mTopContactSlotPlayerTwo))->func_ov011_0212beb8(0x6000, 0, 1, 1, 0);
+        (GetObjectBySlot(mTopContactSlotPlayerTwo))->TryJumpWithSpeedIgnoreJumpKey(0x6000, 0, 1, 1, 0);
     }
 }
 

@@ -571,10 +571,10 @@ public:
     void StartStateTimer(s32 nextState, s32 timerFrames);
     void CloseWhenRestored();
     void AdvanceChoiceButtons();
-    void func_ov130_02136bb0();
-    void func_ov130_02136c18();
+    void AdvanceConfirmToState10OrState0();
+    void AdvanceConfirmPrintMessageOrMenu();
     void AdvanceOkButtonThenPowerOff();
-    void func_ov130_02136cf8();
+    void AdvanceConfirmEndWirelessOrMenu();
     void AdvanceOutputLevelButtons();
     void AdvanceMenuButtons();
     void InitButtonsForSlot(s32 slotIndex);
@@ -632,7 +632,7 @@ public:
     virtual void HideMainScreenMessage();
     virtual void HideSubScreenMessage();
     virtual void StartSoundForPressedButton(s32 buttonIndex);
-    void func_ov130_021302f8();
+    void PrintBackMenuSubScreenMessage();
 
     /* 20f */ u8 pad_20f[0x1];
     /* 210 */ SubBg2Control mSavedSubBg2Control;

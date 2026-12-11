@@ -14,7 +14,7 @@ public:
     ~ITestKuiGroup();
     BOOL RemoveMember(ITestKui *member);
     BOOL AddMember(ITestKui *member);
-    void func_ov120_0218d780();
+    void StartIfAnyMemberInView();
     void AdvanceMembers();
 
     /* 00 */ u8 mUnk_00;

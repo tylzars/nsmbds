@@ -34,7 +34,7 @@ public:
     BOOL AdvanceStompedState();
     BOOL AdvanceApproachVelocityState();
     BOOL AdvanceJumpState();
-    BOOL func_ov108_0218a278();
+    BOOL AdvanceOscillateThenJumpOrFlip();
     BOOL AdvanceFlipFacingState();
     BOOL AdvanceMoveByFacingState();
     BOOL AdvancePendingRotation();

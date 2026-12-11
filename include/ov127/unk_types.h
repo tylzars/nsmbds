@@ -397,11 +397,11 @@ void AddOamEntryWithMatrix(s32 listIndex, void *entries, s32 anchorColumn, s32 a
 void WriteQuaternionBetweenVectors(Quaternion *quat, Vector *firstVector, Vector *secondVector);
 void WriteRotationMatrixAtOrigin(Quaternion *quat, MtxFx43 *matrix);
 
-void func_ov128_020bb608(s32 offsetTableIndex, s32 b, s32 fixedX);
+void StartSoundSeqWithPanFromX(s32 offsetTableIndex, s32 b, s32 fixedX);
 void StartSound2(s32 soundId);
 void *func_ov130_02124a5c(void *file, u32 fileId);
 void *func_ov130_021249ec(void *file, u32 fileId);
-ReferenceCountedFile *func_ov130_02124a48(ReferenceCountedFile *referenceCountedFile);
+ReferenceCountedFile *SetFileIdGlobalAndReturnFile(ReferenceCountedFile *referenceCountedFile);
 ReferenceCountedFile *func_ov130_021249d8(ReferenceCountedFile *referenceCountedFile);
 NNSG3dResFileHeader *AcquireFileHeaderWithResSetup(ReferenceCountedFile *referenceCountedFile);
 NNSG3dResFileHeader *AcquireFileHeader(ReferenceCountedFile *referenceCountedFile);

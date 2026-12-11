@@ -62,8 +62,8 @@ public:
 
 Process *CreateKoopafire();
 
-void func_ov013_0213b2d4(void *callbackArg);
-void func_ov013_0213b2d8(void *callbackArg);
+void NopTileClearSwitchSideContact(void *callbackArg);
+void NopTileClearSwitchUndersideContact(void *callbackArg);
 void FlagContacted(TileClearSwitch *owner, ReactiveObject *other);
 Process *CreateTileClearSwitch();
 

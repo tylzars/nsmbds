@@ -41,7 +41,7 @@ HammerBrosFn gHammerBrosFuncEntry = &HammerBros::AdvanceJumpAndThrowHammers;
 
 inline HammerBros::~HammerBros() {}
 
-void func_ov054_0215e444(void) {
+void ReleaseOverlaysAndSlotFilesBothSets(void) {
     LoadOrReleaseOverlaysByRowValues((u8 *) gCourseTables[13], 0);
     ReleaseAllSlotFilesInBothSets();
 }

@@ -39,7 +39,7 @@ Process *CreateSPulley(void) {
 BOOL LoadSPulleyFilesAndResetNextZIndex(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_S_PULLEY_NSBMD, 0);
     LoadNLiftLineNsbtx();
-    func_ov010_020e9a54();
+    LoadThreePartQuadTextureFile();
     return ResetNextZIndex();
 }
 

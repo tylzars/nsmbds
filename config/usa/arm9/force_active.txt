@@ -52,4 +52,4 @@ func_0207daac
 func_0207dc54
 func_0207ddfc
 _Z19func_ov130_02124a5cPvj
-_Z19func_ov130_02124a48P20ReferenceCountedFile
+_Z28SetFileIdGlobalAndReturnFileP20ReferenceCountedFile

@@ -181,7 +181,7 @@ BOOL VPakkun::AdvanceHoldThenForwardMove(s32 funcArgument) {
             return TRUE;
         }
         nearestOffset.mY = nearestSlotObject->mPos.y - (mPos.y + mCenterOffset.y);
-        func_ov011_0212bbdc(nearestSlotObject);
+        GetSlotPlayerNodePosRaised(nearestSlotObject);
         s32 distanceX = nearestOffset.mX;
         if (distanceX < 0) {
             distanceX = -distanceX;

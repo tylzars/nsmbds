@@ -64,7 +64,7 @@ void *func_ov130_02124a5c(void *file, u32 fileId) {
     return file;
 }
 
-ReferenceCountedFile *func_ov130_02124a48(ReferenceCountedFile *referenceCountedFile) {
+ReferenceCountedFile *SetFileIdGlobalAndReturnFile(ReferenceCountedFile *referenceCountedFile) {
     SetFileIdGlobal(referenceCountedFile);
     return referenceCountedFile;
 }

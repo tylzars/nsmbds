@@ -20,8 +20,8 @@ _ZN10PotKoopaJr30AdvanceAnimationBeforeFlyBonesEi kind:function(arm,size=0x11c) 
 _ZN10PotKoopaJr31AdvanceTiltBonesUntilPlayerNearEi kind:function(arm,size=0x3c4) addr:0x021481bc
 _ZN10PotKoopaJr14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xf8) addr:0x02148580
 _ZN10PotKoopaJr30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x158) addr:0x02148678
-_Z19func_ov043_021487d0v kind:function(arm,size=0xb8) addr:0x021487d0
-_Z19func_ov043_02148888v kind:function(arm,size=0x128) addr:0x02148888
+_Z19LoadPotKoopaJrFilesv kind:function(arm,size=0xb8) addr:0x021487d0
+_Z16CreatePotKoopaJrv kind:function(arm,size=0x128) addr:0x02148888
 gTiltCounts kind:data(any) addr:0x021489b0
 gTiltTimers kind:data(any) addr:0x021489b4
 gTiltAmplitude kind:data(any) addr:0x021489b8

@@ -126,4 +126,4 @@ public:
     /* 3d9c */ MultiRisingTargetSceneFn mHandlerFunc;
 };
 
-Process *func_ov129_020ec1c4(void);
+Process *CreateMultiPairScene(void);

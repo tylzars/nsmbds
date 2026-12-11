@@ -332,7 +332,7 @@ PathTileChain::~PathTileChain() {
     }
 }
 
-BOOL func_ov109_0218b7e0() {
+BOOL NopLoadPathTileChainFiles() {
     return TRUE;
 }
 
@@ -1123,7 +1123,7 @@ BOOL PathTileChain::IsOutsideView() {
 
 const s32 gDirectionOffsetX[5] = {0, 0, 0, -1, 1};
 const s32 gDirectionOffsetY[5] = {0, 1, -1, 0, 0};
-ProcessKindRecord gPathTileChainRecord = {{CreatePathTileChain, 0xd6, 0x114}, func_ov109_0218b7e0};
+ProcessKindRecord gPathTileChainRecord = {{CreatePathTileChain, 0xd6, 0x114}, NopLoadPathTileChainFiles};
 BoundsRecord gPathTileChainElementBoundsRecord = {0, 0, 0x10000, -0x10000, 0, 0, 0};
 BoundsRecord gPathTileChainEndBoundsRecord = {0,
                                               0,

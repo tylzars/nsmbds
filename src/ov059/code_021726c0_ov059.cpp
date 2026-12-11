@@ -139,7 +139,7 @@ static inline void func_ov059_021726c0_inline_b(s32 scaleX, s32 scaleY, s32 scal
     reg_G3_MTX_SCALE = scaleZ;
 }
 
-s32 WaveQuadDrawer::func_ov059_0217277c(s32 height) {
+s32 WaveQuadDrawer::SetHeightAndComputeScaledHeight(s32 height) {
     mUnk_30 = height;
     s32 coordFactor = MUL_FIXED12_ROUNDED((height >> 1) + 0x20000, 0x80);
     mUnk_34 = coordFactor;

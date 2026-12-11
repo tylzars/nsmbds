@@ -180,7 +180,7 @@ BOOL Keronpa::AdvanceShootSegment(s32 funcArgument) {
             Process *shotObject = CreateWithStartValues(PROCESS_KIND_KERONPA_BODY, 0, &shotPos, NULL, NULL, NULL);
             if (shotObject != NULL) {
                 StartSoundId(SE_EMY_BUBBLE, &mPos);
-                ((KeronpaBody *) shotObject)->func_ov070_02177108(mAimAngle);
+                ((KeronpaBody *) shotObject)->SetVelocityFactorsFromAngle(mAimAngle);
             }
         } else if (mTimer == 0) {
             mSegmentsRemaining = mSegmentsRemaining - 1;

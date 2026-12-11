@@ -7,7 +7,7 @@
 
 inline Vector::Vector() {}
 
-ProcessKindRecord data_ov010_02126e2c = {{CreateWavePlatform, 0xb0, 0xd7}, func_ov010_020e9a54};
+ProcessKindRecord data_ov010_02126e2c = {{CreateWavePlatform, 0xb0, 0xd7}, LoadThreePartQuadTextureFile};
 
 inline AngleLine::~AngleLine() {}
 

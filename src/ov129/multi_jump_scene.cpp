@@ -48,7 +48,7 @@ inline MultiJumpSceneFn MultiJumpScene::GetAdvanceFinishTimerThenStartResultFrom
 }
 
 s32 data_ov129_0211a00c[4] = {0x13, 0x1c, 0x11, 0x2f};
-KindTableRecord data_ov129_0211a01c = {{func_ov129_020e701c, 0x168, 0x168}, 1, 0xc, data_ov129_0211a00c};
+KindTableRecord data_ov129_0211a01c = {{CreateMultiJumpScene, 0x168, 0x168}, 1, 0xc, data_ov129_0211a00c};
 
 MultiJumpCounterAddToken::MultiJumpCounterAddToken() {}
 
@@ -58,7 +58,7 @@ MultiJumpContactRemoveToken::MultiJumpContactRemoveToken() {}
 
 MultiJumpFallOutRemoveToken::MultiJumpFallOutRemoveToken() {}
 
-Process *func_ov129_020e701c(void) {
+Process *CreateMultiJumpScene(void) {
     return new MultiJumpScene();
 }
 

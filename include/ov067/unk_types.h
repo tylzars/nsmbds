@@ -25,7 +25,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject);
     virtual void NotifyBeforeDraw();
-    BOOL func_ov067_02175cfc();
+    BOOL AdvanceUntilNearestInBoxThenChase();
     BOOL AdvanceVelocityYFromTablesAndMove();
     BOOL ClampHeightToLimit();
     void AdvanceCurrentFuncOrDefault();

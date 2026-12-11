@@ -232,7 +232,7 @@ void StartLiveSceneState(s32 state) {
     gLiveScene->mStateMachine.StartState(state);
 }
 
-void func_ov129_020b9194(s32 drawX, s32 drawY, s32 drawMode, s32 drawArg) {
+void DrawMultiEntryList2(s32 drawX, s32 drawY, s32 drawMode, s32 drawArg) {
     DrawEntryOnScreenWithNullMatrix(gMultiEntryLists[2], drawX, drawY, drawMode, drawArg);
 }
 

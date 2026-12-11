@@ -225,6 +225,6 @@ public:
 extern u8 *gMultiLayoutStylesByLevel[];
 
 void SetBothGlobalLights(void);
-Process *func_ov129_020e701c(void);
+Process *CreateMultiJumpScene(void);
 void RemoveFromCounterAndStartToken(MultiCharacter *character);
 void StartContactCounterTokens(MultiCharacter *addCharacter, MultiCharacter *removeCharacter);

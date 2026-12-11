@@ -516,7 +516,7 @@ void SlotPlayerState::CreateEmitterPair() {
     CreateEmitterAt(0xab, &mPos);
 }
 
-BOOL SlotPlayerState::func_ov011_0212beb8(s32 jumpSpeed, s16 c, u8 d, u8 e, s8 jumpKind) {
+BOOL SlotPlayerState::TryJumpWithSpeedIgnoreJumpKey(s32 jumpSpeed, s16 c, u8 d, u8 e, s8 jumpKind) {
     if (TryJumpWithSpeed(jumpSpeed, c, d, e, jumpKind)) {
         mUnk_780 |= 0x2000;
         return TRUE;
@@ -524,7 +524,7 @@ BOOL SlotPlayerState::func_ov011_0212beb8(s32 jumpSpeed, s16 c, u8 d, u8 e, s8 j
     return FALSE;
 }
 
-BOOL SlotPlayer::func_ov011_0212be70(s32 jumpSpeed, s16 c, u8 d, u8 e, s8 jumpKind) {
+BOOL SlotPlayer::TryJumpWithSpeedAlwaysRiseBands(s32 jumpSpeed, s16 c, u8 d, u8 e, s8 jumpKind) {
     if (TryJumpWithSpeed(jumpSpeed, c, d, e, jumpKind)) {
         mUnk_780 |= 0x40000;
         return TRUE;
@@ -532,7 +532,7 @@ BOOL SlotPlayer::func_ov011_0212be70(s32 jumpSpeed, s16 c, u8 d, u8 e, s8 jumpKi
     return FALSE;
 }
 
-BOOL SlotPlayerState::func_ov011_0212be28(s32 jumpSpeed, s16 c, u8 d, u8 e, s8 jumpKind) {
+BOOL SlotPlayerState::TryJumpWithSpeedAndFlagFastRise(s32 jumpSpeed, s16 c, u8 d, u8 e, s8 jumpKind) {
     if (TryJumpWithSpeed(jumpSpeed, c, d, e, jumpKind)) {
         mUnk_778 |= PLAYER_FLAG_FAST_RISE;
         return TRUE;
@@ -607,7 +607,7 @@ BOOL SlotPlayerState::TryAddPosY(s32 delta) {
     return FALSE;
 }
 
-Vector func_ov011_0212bbdc(SlotPlayer *slotPlayer) {
+Vector GetSlotPlayerNodePosRaised(SlotPlayer *slotPlayer) {
     Vector position;
     Vec3 *nodeTranslation = &slotPlayer->mCharacterModel.mNodeMatrices[4].mRows[3];
     position.x = nodeTranslation->x;
@@ -631,7 +631,7 @@ s32 GetBlueShellSlideKind(ColliderObject *collider) {
     return 0;
 }
 
-BOOL func_ov011_0212bb90(SlotPlayer *slotPlayer) {
+BOOL IsSpeedTableIndexOne(SlotPlayer *slotPlayer) {
     return slotPlayer->mSpeedTableIndex == 1;
 }
 

@@ -1058,7 +1058,7 @@ void TouchButton::DrawEntriesAndNumber() {
     currentColumn = mPos.mUnk_00;
     currentColumn = (s16) currentColumn;
     currentColumn = (u32) currentColumn;
-    number = func_ov127_02099664() + 1;
+    number = GetActiveSceneRoundIndex() + 1;
     number = (s32) number;
     if (numberColumn > 256) {
         numberColumn -= 512;

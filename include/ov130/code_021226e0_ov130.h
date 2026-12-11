@@ -7,8 +7,8 @@ struct NNSSndHandle;
 struct SoundEntryPool;
 
 u8 GetRecordTableIndex(s32 recordIndex);
-s32 func_ov130_02122758(s32 entryIndex);
-void func_ov130_02122770(s32 a);
+s32 GetStartPressedBit(s32 entryIndex);
+void SetupSoundGroup5Callback(s32 a);
 s32 QueueNextObjectArchiveLoad(void);
 void LoadNextObjectArchivesAndSoundGroup(s32 a);
 void SetupSoundGroupByCode(s32 musicId);

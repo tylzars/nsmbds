@@ -208,7 +208,7 @@ s32 BellowsCorkParent::TryInitOnCreate() {
     mEntryId = creationValue & 0xf;
     mUnk_4b8 = (creationValue & 0xf00000) >> 20;
     mHeight = 0;
-    s32 scaledHeight = mDrawer.func_ov059_0217277c(mHeight);
+    s32 scaledHeight = mDrawer.SetHeightAndComputeScaledHeight(mHeight);
     mBounds.InitWithBounds(this, -0x10000, scaledHeight + 0x10000, 0x10000, 0, NULL, NULL, NULL, 0, 0, NULL);
     mBounds.AddToList();
     mCurrentFunc = 0;
@@ -221,7 +221,7 @@ BOOL BellowsCorkParent::AdvanceNormalState() {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    s32 scaledHeight = mDrawer.func_ov059_0217277c(mHeight);
+    s32 scaledHeight = mDrawer.SetHeightAndComputeScaledHeight(mHeight);
     {
         PlaneVector *topLeftPtr = &mBounds.mLocalTopLeft;
         PlaneVector topLeft = *topLeftPtr;

@@ -24,11 +24,11 @@ inline BoardSceneFn BoardScene::GetStartQueueAdvanceFromAdvanceElimination() {
     return &BoardScene::StartQueueAdvance;
 }
 
-KindTableRecord data_ov129_0211b294 = {{func_ov129_02100318, 0x17c, 0x17c}, 2, 0x1d, data_ov129_0211b1dc};
+KindTableRecord data_ov129_0211b294 = {{CreateBoardScene, 0x17c, 0x17c}, 2, 0x1d, data_ov129_0211b1dc};
 
 BoardCell::BoardCell() {}
 
-Process *func_ov129_02100318(void) {
+Process *CreateBoardScene(void) {
     return new BoardScene();
 }
 

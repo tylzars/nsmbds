@@ -26,7 +26,7 @@ static inline BOOL func_ov129_020eba2c_inline(PlayerCycle *playerCycle) {
     return FALSE;
 }
 
-Process *func_ov129_020ec1c4(void) {
+Process *CreateMultiPairScene(void) {
     return new MultiPairScene();
 }
 
@@ -73,14 +73,14 @@ MultiPairSceneVoidNoArgFn gMultiPairDealStepAdvanceFuncs[6] = {
     &MultiPairScene::StartDealSequenceAfterCycle, &MultiPairScene::AdvanceDealFirstRow,
     &MultiPairScene::AdvanceDealSecondRow,        &MultiPairScene::AdvanceDealThirdRow,
     &MultiPairScene::AdvanceDealFourthRow,        &MultiPairScene::EnterMatchStateAndBlinkEntry};
-KindTableRecord data_ov129_0211a460 = {{func_ov129_020ec1c4, 0x16e, 0x16e}, 2, 6, data_ov129_0211a450};
+KindTableRecord data_ov129_0211a460 = {{CreateMultiPairScene, 0x16e, 0x16e}, 2, 6, data_ov129_0211a450};
 u16 gMultiCardImageIndices[56] = {0,    0,   0, 0, 0,   0,    1,    2, 4, 3,   0,    1,    2, 6, 5,   0,    1,    2, 8,
                                   7,    0,   1, 2, 0xa, 9,    0,    1, 2, 0xc, 0xb,  0,    1, 2, 0xe, 0xd,  0,    1, 2,
                                   0x10, 0xf, 0, 1, 2,   0x12, 0x11, 0, 1, 2,   0x14, 0x13, 0, 1, 2,   0x16, 0x15, 0};
 u16 gMultiCardImageShownFrames[6] = {8, 6, 4, 6, 0x18, 0x18};
 const s32 gMultiFourthRowEndCounts[3] = {0x10, 0x12, 0x14};
 MultiPairSceneVoidNoArgFn gMultiPairResultStepAdvanceFuncs[2] = {&MultiPairScene::AdvanceResultTimerThenShowRank,
-                                                                 &MultiPairScene::func_ov129_020eb6e4};
+                                                                 &MultiPairScene::NopResultStepAdvance};
 MultiPairSceneIndexFn gMultiPairCardStateAdvanceFuncs[7] = {
     &MultiPairScene::AdvanceCardToSlot,       &MultiPairScene::NopCardStateHandler,
     &MultiPairScene::AdvanceCardUntilPressed, &MultiPairScene::AdvanceCardOpenThenHideMarkers,
@@ -399,7 +399,7 @@ void MultiPairScene::AdvanceResultTimerThenShowRank() {
     }
 }
 
-void MultiPairScene::func_ov129_020eb6e4() {}
+void MultiPairScene::NopResultStepAdvance() {}
 
 void MultiPairScene::AdvanceCardToSlot(s32 cardIndex) {
     s32 slotOffset = cardIndex * 2;

@@ -6,7 +6,7 @@ struct ProcessKindRecord;
 
 class Process;
 
-Process *func_ov123_0218d7b0(void);
+Process *CreateChildBlockParent(void);
 BOOL LoadKinojiFilesAndObjVramFiles(void);
 
 extern ProcessKindRecord data_ov123_0218f3e8;

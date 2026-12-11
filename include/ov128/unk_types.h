@@ -54,7 +54,7 @@ public:
     void AdvanceValueTableUntilTouch();
     void EnterValueTableByTopValueBeaten();
     void EnterKindOneSecondThenFadeOut();
-    void func_ov128_020bc934();
+    void AdvanceFadeOutThenResetIfAllowed();
     void EnterKindThenLatestValueDigits();
     void AdvanceShowButtonsThenChoice();
     void EnterButtons();
@@ -358,7 +358,7 @@ public:
     virtual void RestoreDisplayAndObjCopies();
     virtual void SetupAfterCreateGate();
     virtual void SetupBanksAndLoadObjFiles();
-    void func_ov128_020bb91c();
+    void ClearMainOamOnly();
 
     /* 2520 */ u8 pad_2520[0x4];
     /* 2524 */ Camera mCameras[2];
@@ -409,7 +409,7 @@ void AddFallMarker(s32 screenColumn, s32 screenRow);
 NNSG3dResFileHeader *AcquireFileHeaderWithResSetup(ReferenceCountedFile *referenceCountedFile);
 NNSG3dResFileHeader *AcquireFileHeader(ReferenceCountedFile *referenceCountedFile);
 void *func_ov130_02124a5c(void *file, u32 fileId);
-ReferenceCountedFile *func_ov130_02124a48(ReferenceCountedFile *referenceCountedFile);
+ReferenceCountedFile *SetFileIdGlobalAndReturnFile(ReferenceCountedFile *referenceCountedFile);
 
 typedef struct RiseMarker {
     /* 00 */ s32 mPosX;

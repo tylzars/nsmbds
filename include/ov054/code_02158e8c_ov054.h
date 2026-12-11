@@ -7,6 +7,6 @@ class Process;
 extern RotatingBlockFn gRotatingBlockBumpUpFuncEntry;
 extern RotatingBlockFn gRotatingBlockBumpDownFuncEntry;
 
-Process *func_ov054_021592cc(void);
-Process *func_ov054_02159338(void);
+Process *CreateRotatingBlockKind253(void);
+Process *CreateRotatingBlockKind252(void);
 Process *CreateRotatingBlock(void);

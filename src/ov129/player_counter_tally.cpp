@@ -57,7 +57,7 @@ void PlayerCounter::DrawMarkerAmountAndTally() {
         }
     }
     if (mIsTallyShown != 0) {
-        func_ov129_020b9194(tallyDrawX, tallyDrawY, mLayer, -1);
+        DrawMultiEntryList2(tallyDrawX, tallyDrawY, mLayer, -1);
         if (mTally < 100) {
             DrawNumberByDivision(tallyDrawX + 18, tallyDrawY, mTally, mLayer, -1, 2, 0);
         } else {
@@ -65,7 +65,7 @@ void PlayerCounter::DrawMarkerAmountAndTally() {
         }
     }
     if (mIsAmountHidden == 0 || (gElapsedFrames & 16)) {
-        func_ov129_020b9194(amountDrawX, amountDrawY, mLayer, -1);
+        DrawMultiEntryList2(amountDrawX, amountDrawY, mLayer, -1);
         if (mAmount >= 100) {
             DrawSixDigitNumber(amountDrawX + 12, amountDrawY, mAmount, mLayer, -1, 2, 50);
         } else if (mAmount >= 0) {
@@ -253,7 +253,7 @@ void LiveToken::UpdateLiveItem() {
 
 void LiveToken::DrawLiveItem() {
     PlaneVector pos = mPos;
-    func_ov129_020b9194(pos.mX >> 12, pos.mY >> 12, -1, -1);
+    DrawMultiEntryList2(pos.mX >> 12, pos.mY >> 12, -1, -1);
 }
 
 LivePool::LivePool() {

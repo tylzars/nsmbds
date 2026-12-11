@@ -18,7 +18,7 @@ typedef BOOL (ObjCork::*ObjCorkFn)(s32);
 struct WaveQuadDrawer {
     u16 ComputeWhiteToRedColor(s32 scaleFactor);
     void DrawAtPosition(Vector *position);
-    s32 func_ov059_0217277c(s32 height);
+    s32 SetHeightAndComputeScaledHeight(s32 height);
     void DrawWaveQuads(s32 amplitude);
 
     /* 00 */ TextureParams mTextureParams[4];

@@ -9,7 +9,7 @@ void StartAddGridToAmount(s32 amount);
 void AdvanceAddAllToAmount(void);
 void func_ov128_020bf008(void);
 void AdvanceRemoveFromFront(void);
-void func_ov128_020bf1d8(void);
+void AdvanceAmountTimerThenFinish(void);
 void AdvanceRemoveOneMoreFromBack(void);
 void AdvanceRemoveFromBack(void);
 void StartAddAllToAmount(void);

@@ -70,7 +70,7 @@ BOOL CheckpointFlagFlight::AdvanceFlight() {
         mScale.z = scale;
         mViewPos.x = (player->mPos.x & gWrapMask) - 0x10000 - gViewLeft[0];
         {
-            Vector v4 = func_ov011_0212bbdc(player);
+            Vector v4 = GetSlotPlayerNodePosRaised(player);
             mViewPos.y = v4.y + 0x8000 + gViewTop[0];
         }
         target.x = ComputeSavedProgressX() << 12;

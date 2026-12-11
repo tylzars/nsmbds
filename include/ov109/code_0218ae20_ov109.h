@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-BOOL func_ov109_0218b7e0();
+BOOL NopLoadPathTileChainFiles();

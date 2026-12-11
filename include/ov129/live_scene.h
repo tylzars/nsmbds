@@ -9,7 +9,7 @@ void DrawNumberByDivision(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 dra
 void DrawNumberPlusOneAndEntry(s32 valueMinusOne, s32 drawX, s32 drawY, s32 drawMode, s32 drawArg);
 void DrawEntryByIndex(s32 entryIndex, s32 drawX, s32 drawY, s32 drawMode, s32 drawArg);
 void DrawCenteredTimerAndEntry(s32 value);
-void func_ov129_020b9194(s32 drawX, s32 drawY, s32 drawMode, s32 drawArg);
+void DrawMultiEntryList2(s32 drawX, s32 drawY, s32 drawMode, s32 drawArg);
 void StartLiveSceneState(s32 state);
 s32 GetPlayerInOrder(s32 slot);
 s32 ComputeSoundPanFromCenterX(s32 centerOffset);

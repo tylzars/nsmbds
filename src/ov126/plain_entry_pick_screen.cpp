@@ -358,7 +358,7 @@ s32 PlainEntryPickScreen::AdvanceOnExecute() {
         }
         mBackButton.UpdateItem();
         mCornerBadge.UpdateItem();
-        if (mChoiceLatch == 0 && func_ov130_02122758(0) != 0) {
+        if (mChoiceLatch == 0 && GetStartPressedBit(0) != 0) {
             mIsMenuOpen = TRUE;
             mPopupMenu.Open(1);
         } else {

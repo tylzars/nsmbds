@@ -72,9 +72,9 @@ s32 BombMenbo::TryInitOnCreate() {
     mStompSoundId = 0x6f;
     mUnk_4b4 = 0;
     if ((mCreationParam & 1) != 0) {
-        SetCurrentFunc(&BombMenbo::func_ov035_02142568);
+        SetCurrentFunc(&BombMenbo::AdvanceCreateBakudanThenPickNextFunc);
     } else {
-        SetCurrentFunc(&BombMenbo::func_ov035_02142944);
+        SetCurrentFunc(&BombMenbo::AdvanceMoveThenPickNextFunc);
     }
     return TRUE;
 }
@@ -130,7 +130,7 @@ BOOL BombMenbo::AdvanceNormalState() {
     return TRUE;
 }
 
-BOOL BombMenbo::func_ov035_02142944() {
+BOOL BombMenbo::AdvanceMoveThenPickNextFunc() {
     s32 nearestOffsetX;
     s32 nearestOffsetY;
     ReactiveObject *nearestSlotObject;
@@ -185,12 +185,12 @@ BOOL BombMenbo::func_ov035_02142944() {
                 if (mFacing != (u8) (((u32) nearestOffsetX & 0x80000000) >> 31)) {
                     SetCurrentFunc(&BombMenbo::AdvanceFlipFacingYawThenEnterState);
                 } else {
-                    SetCurrentFunc(&BombMenbo::func_ov035_02142944);
+                    SetCurrentFunc(&BombMenbo::AdvanceMoveThenPickNextFunc);
                 }
             } else if (data_ov000_020ca294 != 0) {
-                SetCurrentFunc(&BombMenbo::func_ov035_02142944);
+                SetCurrentFunc(&BombMenbo::AdvanceMoveThenPickNextFunc);
             } else {
-                SetCurrentFunc(&BombMenbo::func_ov035_02142568);
+                SetCurrentFunc(&BombMenbo::AdvanceCreateBakudanThenPickNextFunc);
             }
         }
     }
@@ -212,9 +212,9 @@ BOOL BombMenbo::AdvanceFlipFacingYawThenEnterState() {
         if (mRotation.mAngleY == gFacingAngleY[mFacing]) {
             if (mHitSideContact != 0) {
                 if (data_ov000_020ca294 != 0) {
-                    SetCurrentFunc(&BombMenbo::func_ov035_02142944);
+                    SetCurrentFunc(&BombMenbo::AdvanceMoveThenPickNextFunc);
                 } else {
-                    SetCurrentFunc(&BombMenbo::func_ov035_02142568);
+                    SetCurrentFunc(&BombMenbo::AdvanceCreateBakudanThenPickNextFunc);
                 }
                 return TRUE;
             }
@@ -222,7 +222,7 @@ BOOL BombMenbo::AdvanceFlipFacingYawThenEnterState() {
                 SetCurrentFunc(&BombMenbo::AdvanceFlipFacingYawThenEnterState);
                 return TRUE;
             }
-            SetCurrentFunc(&BombMenbo::func_ov035_02142944);
+            SetCurrentFunc(&BombMenbo::AdvanceMoveThenPickNextFunc);
             return TRUE;
         }
         mBombMenboNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -230,7 +230,7 @@ BOOL BombMenbo::AdvanceFlipFacingYawThenEnterState() {
     return TRUE;
 }
 
-BOOL BombMenbo::func_ov035_02142568() {
+BOOL BombMenbo::AdvanceCreateBakudanThenPickNextFunc() {
     s32 nearestOffsetX;
     s32 nearestOffsetY;
     s8 currentStep = mCurrentFuncStep;
@@ -262,7 +262,7 @@ BOOL BombMenbo::func_ov035_02142568() {
                     isOutsideViewX = 1;
                 }
                 if (mHitSideContact != 0) {
-                    SetCurrentFunc(&BombMenbo::func_ov035_02142944);
+                    SetCurrentFunc(&BombMenbo::AdvanceMoveThenPickNextFunc);
                 } else {
                     u8 facingBit;
                     if (isOutsideViewX != 0) {
@@ -273,7 +273,7 @@ BOOL BombMenbo::func_ov035_02142568() {
                         facingBit = (((AdvanceRandomAndSetCaller() & 0x7fff) << 1) >> 15);
                     }
                     if (mFacing == facingBit) {
-                        SetCurrentFunc(&BombMenbo::func_ov035_02142944);
+                        SetCurrentFunc(&BombMenbo::AdvanceMoveThenPickNextFunc);
                     } else {
                         SetCurrentFunc(&BombMenbo::AdvanceFlipFacingYawThenEnterState);
                     }

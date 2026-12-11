@@ -263,7 +263,7 @@ BOOL Crasher::AdvanceFlipFacingState() {
     return TRUE;
 }
 
-BOOL Crasher::func_ov108_0218a278() {
+BOOL Crasher::AdvanceOscillateThenJumpOrFlip() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -571,7 +571,7 @@ BOOL Crasher::AdvanceNormalState() {
 
 PendulumChainFn gCrasherDefaultFuncEntry = &Crasher::AdvanceMoveByFacingState;
 PendulumChainFn gCrasherFlipFacingFuncEntry = &Crasher::AdvanceFlipFacingState;
-PendulumChainFn data_ov108_0218b040 = &Crasher::func_ov108_0218a278;
+PendulumChainFn data_ov108_0218b040 = &Crasher::AdvanceOscillateThenJumpOrFlip;
 PendulumChainFn gCrasherJumpFuncEntry = &Crasher::AdvanceJumpState;
 PendulumChainFn gCrasherApproachVelocityFuncEntry = &Crasher::AdvanceApproachVelocityState;
 PendulumChainFn gCrasherStompedFuncEntry = &Crasher::AdvanceStompedState;

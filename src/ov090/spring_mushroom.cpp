@@ -78,7 +78,7 @@ void SpringMushroom::LaunchPlayersAndStartSpring() {
                     }
                     StartSoundId(SE_OBJ_TRAMPOLINE_JUMP, &mPos);
                 }
-                player->func_ov011_0212beb8(0x4000, launchFrames, 0, 1, 0);
+                player->TryJumpWithSpeedIgnoreJumpKey(0x4000, launchFrames, 0, 1, 0);
                 mSpringAmplitude = 0x4000;
                 mSpringAngle = 0;
             }
@@ -167,7 +167,7 @@ BOOL SpringMushroom::AdvanceNormalState() {
                 boostWindow[0] = boostWindow[0] - 1;
                 if (boostWindow[0] == 0) {
                     if (boostWindow[1] != 0) {
-                        (player)->func_ov011_0212beb8(0x4c00, 16, 0, 1, 0);
+                        (player)->TryJumpWithSpeedIgnoreJumpKey(0x4c00, 16, 0, 1, 0);
                         StartSoundId(SE_OBJ_TRAMPOLINE_JUMP2, &mPos);
                     }
                 }

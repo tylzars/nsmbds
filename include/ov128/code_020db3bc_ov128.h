@@ -29,7 +29,7 @@ public:
     /* 4412 */ s16 mDealSequenceCount;
 };
 
-void func_ov128_020db4c8(void);
+void AdvancePiecesAndRemovePair(void);
 void StartAllPiecesMoveOffLeft(void);
 u8 ComputeWeightedKindAndLowerCount(void);
 BOOL IsEveryPieceReady(void);

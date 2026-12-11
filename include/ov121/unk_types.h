@@ -17,7 +17,7 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual s32 ReactToHazard();
-    BOOL func_ov121_0218cd6c();
+    BOOL AdvanceMoveAlongSlope();
     void RefreshSpeedFromSlope();
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(IronBallFn newFunc);
@@ -51,7 +51,7 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual s32 ReactToHazard();
-    BOOL func_ov121_0218d850();
+    BOOL AdvanceMoveAlongSlope();
     void RefreshSpeedFromSlope();
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(BigIronBallFn newFunc);

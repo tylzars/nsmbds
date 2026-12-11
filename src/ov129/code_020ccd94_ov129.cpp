@@ -567,7 +567,7 @@ const s32 *gMultiFollowerTargetXByCount[4] = {&gMultiFollowerTargetXSingle, &gMu
                                               gMultiFollowerTargetXPair, gMultiFollowerTargetXTriple};
 const s32 *gMultiFollowerTargetYByCount[4] = {&gMultiFollowerTargetYSingle, &gMultiFollowerTargetYSingle,
                                               gMultiFollowerTargetYPair, gMultiFollowerTargetYTriple};
-KindTableRecord gKindRecord381 = {{func_ov129_020d0ae8, 0x17d, 0x17d}, 1, 0xc, gKindRecord381ArchiveSlots};
+KindTableRecord gKindRecord381 = {{CreateMultiClimbScene, 0x17d, 0x17d}, 1, 0xc, gKindRecord381ArchiveSlots};
 
 void MultiClimbScene::AdvanceTimerThenSetCrashEndImages(s32 playerIndex) {
     if (mPlayers[playerIndex].mCrashEndTimer == 0) {

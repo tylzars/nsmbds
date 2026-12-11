@@ -32,7 +32,7 @@ const Unk0211554c gOtherStartPosYByPlayerCount = {-0x1000, -0x48000, -0x70000};
 s32 gCurrentBannerId = 0x2f;
 void **data_ov129_02119964 = gCardImageEntryLists;
 s32 data_ov129_021199e4[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
-KindTableRecord data_ov129_021199f8 = {{func_ov129_020dbb30, 0x17b, 0x17b}, 2, 6, data_ov129_021199e4};
+KindTableRecord data_ov129_021199f8 = {{CreateMultiPlayerCardScene, 0x17b, 0x17b}, 2, 6, data_ov129_021199e4};
 
 s32 gPlayerOrderOffset;
 u64 gDeckAvailableMask;
@@ -87,7 +87,7 @@ inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetAdvanceCountersToFinalPos
 
 PlayerCard::PlayerCard() {}
 
-Process *func_ov129_020dbb30(void) {
+Process *CreateMultiPlayerCardScene(void) {
     return new MultiPlayerCardScene();
 }
 
@@ -683,7 +683,7 @@ s32 MultiPlayerCardScene::DrawObject() {
     mUnk_c0.ResetView();
     if ((gMainDispcntFlags & 4) != 0) {
         DrawNumberByDivision(192, 184, gHighestTally, 1, -1, 2, 0);
-        func_ov129_020b9194(176, 184, 1, -1);
+        DrawMultiEntryList2(176, 184, 1, -1);
     }
     if (mIsPayoutShown != 0) {
         void *payoutImage = gMultiEntryLists[10];
@@ -694,7 +694,7 @@ s32 MultiPlayerCardScene::DrawObject() {
         }
         DrawNumberByDivision(144, 96, shownAmount, 0, -1, 2, 0);
         DrawMatrixEntryOnLowerAsIs(payoutImage, 128, 96, NULL);
-        func_ov129_020b9194(112, 96, 0, -1);
+        DrawMultiEntryList2(112, 96, 0, -1);
     }
     DrawOtherPlayerEntry();
     mTokenPool.DrawLiveItems();

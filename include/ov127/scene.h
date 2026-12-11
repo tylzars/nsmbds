@@ -15,7 +15,7 @@ void StartJingle(s32 jingleId);
 void StopMusicOrStartSceneMusic(void);
 void StopMusicIfKindZeroElseStart(void);
 void RequestNextScene(void);
-s32 func_ov127_02099664(void);
+s32 GetActiveSceneRoundIndex(void);
 void SetButtonShownByKind(s32 kind, u8 shownValue);
 void RemoveButtonsOfKind(s32 kind);
 BOOL TryActivateButtonOfKind(s32 kind);

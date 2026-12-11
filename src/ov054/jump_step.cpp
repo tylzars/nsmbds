@@ -179,9 +179,9 @@ void JumpStep::AdvancePlayerLaunch(s32 slot) {
             return;
         }
         if (mLaunchKinds[slot] == 2) {
-            player->func_ov011_0212be70(mLaunchSpeeds[slot], 0, 0, 1, 0);
+            player->TryJumpWithSpeedAlwaysRiseBands(mLaunchSpeeds[slot], 0, 0, 1, 0);
         } else {
-            player->func_ov011_0212be70(mLaunchSpeeds[slot], 0, 1, 1, 0);
+            player->TryJumpWithSpeedAlwaysRiseBands(mLaunchSpeeds[slot], 0, 1, 1, 0);
         }
         player->mMoveSpeed = 0;
         mLaunchKinds[slot] = 0;

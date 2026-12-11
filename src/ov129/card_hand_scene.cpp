@@ -19,11 +19,11 @@
 #include "ov127/matrix_entry.h"
 
 s32 data_ov129_02118fbc[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
-KindTableRecord data_ov129_02118fd0 = {{func_ov129_020ccc6c, 0x176, 0x176}, 2, 6, data_ov129_02118fbc};
+KindTableRecord data_ov129_02118fd0 = {{CreateCardHandScene, 0x176, 0x176}, 2, 6, data_ov129_02118fbc};
 
 DrawPosCard::DrawPosCard() {}
 
-Process *func_ov129_020ccc6c(void) {
+Process *CreateCardHandScene(void) {
     return new CardHandScene();
 }
 
@@ -47,7 +47,7 @@ void MovingImage::DrawIfActive() {
     if (mIsActive == 0) {
         return;
     }
-    func_ov129_020b9194(mPos.mX / 0x1000, mPos.mY / 0x1000, -1, -1);
+    DrawMultiEntryList2(mPos.mX / 0x1000, mPos.mY / 0x1000, -1, -1);
 }
 
 void MovingImage::StartMoveBetween(PlaneVector *startPos, PlaneVector *targetPos, s32 callCount) {
@@ -391,7 +391,7 @@ void CardHandScene::DrawPlayerEntriesAndScores() {
             s32 entryColumn = mPlayerEntryPositions[i].mX >> 12;
             s32 entryRow = mPlayerEntryPositions[i].mY >> 12;
             DrawEntryByIndex(i, entryColumn, entryRow, -1, -1);
-            func_ov129_020b9194(entryColumn - 8, entryRow + 24, -1, -1);
+            DrawMultiEntryList2(entryColumn - 8, entryRow + 24, -1, -1);
             entryColumn += 8;
             s32 score = mScores[i];
             if (score < 0) {
@@ -489,7 +489,7 @@ void CardHandScene::DrawResultLinesAndNet() {
             if (difference < 10) {
                 digitShift += 16;
             }
-            func_ov129_020b9194(totalColumn, lineRow, -1, -1);
+            DrawMultiEntryList2(totalColumn, lineRow, -1, -1);
             if (mIsWinnerByPlayer[gOwnParticipantIndex] == 1) {
                 DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[10], totalColumn + 16 + digitShift, lineRow, NULL);
             } else {
@@ -523,7 +523,7 @@ void CardHandScene::DrawResultLinesAndNet() {
         return;
     }
     DrawEntriesOnLower(gAfterLinesEntries, 128, lineRow - 10, -1, -1);
-    func_ov129_020b9194(144, lineRow + 4, -1, -1);
+    DrawMultiEntryList2(144, lineRow + 4, -1, -1);
     s32 netAmount = mLocalNetAmount;
     void *signEntry = gMultiEntryLists[10];
     if (netAmount < 0) {
@@ -539,7 +539,7 @@ void CardHandScene::DrawResultLinesAndNet() {
 }
 
 void CardHandScene::DrawTieResult() {
-    func_ov129_020b9194(112, 60, -1, -1);
+    DrawMultiEntryList2(112, 60, -1, -1);
     DrawMatrixEntryOnBothAsIs(gMultiEntryLists[10], 128, 60, NULL);
     DrawNumberByDivision(144, 60, 0, -1, -1, 1, 0);
 }
@@ -558,7 +558,7 @@ void CardHandScene::DrawNetAmountsByPlayer() {
                 }
             }
             s32 entryRow = ComputePlayerEntryPosY(i) / 4096 + 16;
-            func_ov129_020b9194(200, entryRow, -1, -1);
+            DrawMultiEntryList2(200, entryRow, -1, -1);
             void *signEntry = gMultiEntryLists[10];
             if (netAmount < 0) {
                 netAmount = -netAmount;

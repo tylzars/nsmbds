@@ -227,11 +227,11 @@ s32 QueueNextObjectArchiveLoad(void) {
     return RunOrQueueCallbackWithStage(LoadNextObjectArchivesAndSoundGroup, 0, 10, 1);
 }
 
-void func_ov130_02122770(s32 a) {
+void SetupSoundGroup5Callback(s32 a) {
     SetupSoundGroupWithOne(5);
 }
 
-s32 func_ov130_02122758(s32 entryIndex) {
+s32 GetStartPressedBit(s32 entryIndex) {
     return data_02087650[entryIndex].mPressedBits & 8;
 }
 

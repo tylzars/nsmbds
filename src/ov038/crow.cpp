@@ -34,7 +34,7 @@ void Crow::AdvanceCurrentFunc() {
     (this->*mCurrentFunc)();
 }
 
-BOOL Crow::func_ov038_02142c00() {
+BOOL Crow::AdvanceMoveUntilPastViewCenter() {
     if (mCurrentFuncStep == 0) {
         mCrowNsbmdAndNsbca.StartAnimation(0, 0, 0x1800, 0);
         mVelocity.x = gVelocityXOrMoveSpeedByFacing[mFacing];
@@ -47,9 +47,10 @@ BOOL Crow::func_ov038_02142c00() {
         Vector *slotViewVelocity = &gSlotViewVelocity[nearestOwnerSlot];
         mPos.x = mPos.x + slotViewVelocity->x;
         s32 viewCenterX = ComputeViewCenterX(nearestOwnerSlot);
-        if ((mFacing == FACING_RIGHT && mPos.x > viewCenterX + 0x20000) || (mFacing != FACING_RIGHT && mPos.x < viewCenterX - 0x20000)) {
+        if ((mFacing == FACING_RIGHT && mPos.x > viewCenterX + 0x20000) ||
+            (mFacing != FACING_RIGHT && mPos.x < viewCenterX - 0x20000)) {
             mUnk_4e6 = nearestOwnerSlot;
-            SetCurrentFunc(&Crow::func_ov038_021429cc);
+            SetCurrentFunc(&Crow::AdvanceArcThenPickDiveOrArcCapped);
             return TRUE;
         }
         mCrowNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -57,7 +58,7 @@ BOOL Crow::func_ov038_02142c00() {
     return TRUE;
 }
 
-BOOL Crow::func_ov038_021429cc() {
+BOOL Crow::AdvanceArcThenPickDiveOrArcCapped() {
     if (mCurrentFuncStep == 0) {
         mCrowNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
         mMoveSpeed = gVelocityXOrMoveSpeedByFacing[mFacing];
@@ -79,7 +80,7 @@ BOOL Crow::func_ov038_021429cc() {
             if (mUnk_4c8.y + 0x28000 <= mPos.y) {
                 SetCurrentFunc(&Crow::AdvanceDiveState);
             } else {
-                SetCurrentFunc(&Crow::func_ov038_02142414);
+                SetCurrentFunc(&Crow::AdvanceArcCapped);
             }
             return TRUE;
         }
@@ -133,7 +134,7 @@ BOOL Crow::AdvanceDiveState() {
         ApproachTargetAngle(&mRotation.mAngleX, targetAngleX, 0x200);
         if ((mFacing == FACING_RIGHT && mPos.x > slotPlayerPos->x + 0x10000) ||
             (mFacing != FACING_RIGHT && mPos.x < slotPlayerPos->x - 0x10000)) {
-            SetCurrentFunc(&Crow::func_ov038_021425b4);
+            SetCurrentFunc(&Crow::AdvanceApproachVelocityTargets);
             return TRUE;
         }
         mCrowNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -144,7 +145,7 @@ BOOL Crow::AdvanceDiveState() {
 const s16 gCrowAngleYByFacing[2] = {0x3000, -0x3000};
 const s16 data_ov038_021432f8[8] = {0x100, 0xc0, 0xa0, 0x80, 0x60, 0x50, 0x48, 0x40};
 
-BOOL Crow::func_ov038_021425b4() {
+BOOL Crow::AdvanceApproachVelocityTargets() {
     if (mCurrentFuncStep == 0) {
         mCrowNsbmdAndNsbca.StartAnimation(0, 0, 0x2000, 0);
         mTargetVelocity.x = gCrowTargetVelocityXByFacing[mFacing];
@@ -170,7 +171,7 @@ BOOL Crow::func_ov038_021425b4() {
     return TRUE;
 }
 
-BOOL Crow::func_ov038_02142414() {
+BOOL Crow::AdvanceArcCapped() {
     if (mCurrentFuncStep == 0) {
         mCrowNsbmdAndNsbca.StartAnimation(0, 0, 0x1800, 0);
         mMoveSpeed = gMoveSpeedOrTargetByFacing[mFacing];
@@ -226,7 +227,7 @@ s32 Crow::TryInitOnCreate() {
     mUnk_4ac = gCrowColliderParams;
     mCollider.SetupCollider(this, &mUnk_4ac, 0);
     mCollider.AddToColliderList();
-    SetCurrentFunc(&Crow::func_ov038_02142c00);
+    SetCurrentFunc(&Crow::AdvanceMoveUntilPastViewCenter);
     return TRUE;
 }
 

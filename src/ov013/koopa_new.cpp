@@ -1055,7 +1055,7 @@ void KoopaNew::PushSlotObjectBack(SlotPlayer *slotObject) {
             slotObject->mMoveSpeed = -0x1b00;
         }
     }
-    slotObject->func_ov011_0212beb8(pushValue, 0, 1, 1, 0);
+    slotObject->TryJumpWithSpeedIgnoreJumpKey(pushValue, 0, 1, 1, 0);
 }
 
 void KoopaNew::KnockBackSlotObjectBySide(SlotPlayer *slotObject) {
@@ -3655,7 +3655,7 @@ void KoopaNew::UpdateSecondParticlePos() {
 
 void KoopaNew::UpdateHeadAngleTowardSlotObject() {
     SlotPlayer *slotObject = GetObjectBySlot(0);
-    Vector slotPos = func_ov011_0212bbdc(slotObject);
+    Vector slotPos = GetSlotPlayerNodePosRaised(slotObject);
     Vec3 *jointPtr = &slotObject->mCharacterModel.mNodeMatrices[4].mRows[3];
     Vector jointPos(*jointPtr);
     s16 angleToSlot = ComputeAngleFromComponents(slotPos.x - mHeadPos.x, -(slotPos.y - mHeadPos.y));
@@ -3687,7 +3687,7 @@ BOOL KoopaNew::EaseHeadAngleToZero() {
 
 void KoopaNew::EaseHeadAngleByHeight() {
     SlotPlayer *slotObject = GetObjectBySlot(0);
-    Vector slotPos = func_ov011_0212bbdc(slotObject);
+    Vector slotPos = GetSlotPlayerNodePosRaised(slotObject);
     Vec3 *jointPtr = &slotObject->mCharacterModel.mNodeMatrices[4].mRows[3];
     Vector jointPos(*jointPtr);
     if (slotPos.y - 0x10000 >= mHeadPos.y) {

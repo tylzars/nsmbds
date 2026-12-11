@@ -69,7 +69,7 @@ public:
     void AdvanceCardUntilPressed(s32 cardIndex);
     void NopCardStateHandler(s32 cardIndex);
     void AdvanceCardToSlot(s32 cardIndex);
-    void func_ov129_020eb6e4();
+    void NopResultStepAdvance();
     void AdvanceResultTimerThenShowRank();
     void EnterMatchStateAndBlinkEntry();
     void AdvanceDealFourthRow();

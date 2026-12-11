@@ -65,7 +65,7 @@ public:
     virtual void NotifyEndRequested();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL func_ov012_02130d84();
+    BOOL AdvanceDefaultFunc();
     BOOL func_ov012_02130dc0();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(YajirusiFn *newFuncEntry);
@@ -98,8 +98,8 @@ extern OamSourceEntry *gHandleOrKindEntries[];
 class TileMapView;
 extern TileMapView *gTileMapView;
 
-void func_ov012_0213085c(void);
-void func_ov012_02130860(void);
+void NopGoalFlagSideContact(void);
+void NopGoalFlagTopContact(void);
 BOOL LoadGoalFlagAndSFlagFiles(void);
 Process *CreateGoalFlag(void);
 
