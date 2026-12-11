@@ -271,7 +271,7 @@ BOOL FlagGate::IsEveryEntryInZoneFlagged() {
     FindZoneRectById(mEntryZoneId, zoneRect);
     s32 rectRight = zoneRect[0] + zoneRect[2];
     s32 rectBottom = zoneRect[1] - zoneRect[3];
-    for (; entry->mKindIndex != 0xffff; entry++, entryFlag++) {
+    for (; entry->mKindIndex != OBJECT_ENTRY_KIND_INDEX_LIST_END; entry++, entryFlag++) {
         s32 entryColumn = entry->mTileX << 16;
         s32 entryRow = -(entry->mTileY << 16);
         if ((gKindIndexRows[entry->mKindIndex].mFlags & 0x2000) == 0 && zoneRect[0] <= entryColumn &&

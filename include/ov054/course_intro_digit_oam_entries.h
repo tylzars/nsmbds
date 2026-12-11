@@ -28,7 +28,7 @@ extern OamSourceEntry gCourseIntroEntriesByNodeKind13[2];
 extern OamSourceEntry gCourseIntroEntriesByNodeKind14[2];
 extern OamSourceEntry gCourseIntroEntriesByNodeKind7[2];
 extern OamSourceEntry gFileTableSlot2Tables0Entry20[2];
-extern OamSourceEntry data_ov054_0216eea4[2];
+extern OamSourceEntry gCourseIntroEntriesByNodeKind0[2];
 extern OamSourceEntry gCourseIntroEntriesByNodeKind2[2];
 extern OamSourceEntry gCourseIntroEntriesByNodeKind21[4];
 extern OamSourceEntry gCourseIntroEntriesCharacterOne[7];

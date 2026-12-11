@@ -369,7 +369,7 @@ ThreePartBandPoint *ThreePartCurveBand::AssignParts(ThreePartBandPoint *point, T
     if (point->mDistance < 0x20000) {
         ThreePartBandPoint *firstLoopLastPoint = bandEnd - 1;
         do {
-            point->mPart = 0;
+            point->mPart = THREE_PART_BAND_PART_FIRST;
             s32 nextDistanceFirst = point[1].mDistance;
             if (nextDistanceFirst == 0x20000) {
                 point++;
@@ -401,7 +401,7 @@ ThreePartBandPoint *ThreePartCurveBand::AssignParts(ThreePartBandPoint *point, T
             }
             point++;
             if (point == firstLoopLastPoint) {
-                point->mPart = 0;
+                point->mPart = THREE_PART_BAND_PART_FIRST;
                 return bandEnd;
             }
         } while (1);
@@ -410,7 +410,7 @@ ThreePartBandPoint *ThreePartCurveBand::AssignParts(ThreePartBandPoint *point, T
     if (point->mDistance < doubledTotalLength - 0x20000) {
         ThreePartBandPoint *secondLoopLastPoint = bandEnd - 1;
         do {
-            point->mPart = 1;
+            point->mPart = THREE_PART_BAND_PART_SECOND;
             s32 nextDistanceSecond = point[1].mDistance;
             if (nextDistanceSecond == doubledTotalLength - 0x20000) {
                 point++;
@@ -444,13 +444,13 @@ ThreePartBandPoint *ThreePartCurveBand::AssignParts(ThreePartBandPoint *point, T
             }
             point++;
             if (point == secondLoopLastPoint) {
-                point->mPart = 1;
+                point->mPart = THREE_PART_BAND_PART_SECOND;
                 return bandEnd;
             }
         } while (1);
     }
     do {
-        point->mPart = 2;
+        point->mPart = THREE_PART_BAND_PART_THIRD;
         point++;
     } while (point < bandEnd);
     return bandEnd;

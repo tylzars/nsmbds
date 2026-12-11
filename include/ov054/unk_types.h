@@ -1217,6 +1217,11 @@ public:
     /* 2b0 */ s32 mLeadingExtendedLength;
     /* 2b4 */ s32 mExtendedLengths[3];
 };
+// ThreePartBandPoint.mPart: which of the three part textures (mFirstPartTextureParams, mSecondPartTextureParams,
+// mThirdPartTextureParams) the point is drawn with.
+#define THREE_PART_BAND_PART_FIRST 0
+#define THREE_PART_BAND_PART_SECOND 1
+#define THREE_PART_BAND_PART_THIRD 2
 
 class ThreePartBandPoint {
 public:

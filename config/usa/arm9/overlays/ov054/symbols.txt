@@ -716,8 +716,8 @@ _ZTV13BumpableBlock kind:data(word[69]) addr:0x0216d880 weak
 @3863 kind:data(any) addr:0x0216d99c local
 @3861 kind:data(any) addr:0x0216d9a4 local
 gRotatingBlockRecord kind:data(any) addr:0x0216d9ac ambiguous
-data_ov054_0216d9b8 kind:data(any) addr:0x0216d9b8 ambiguous
-data_ov054_0216d9c4 kind:data(any) addr:0x0216d9c4 ambiguous
+gRotatingBlockSequence0Record kind:data(any) addr:0x0216d9b8 ambiguous
+gRotatingBlockKind253Record kind:data(any) addr:0x0216d9c4 ambiguous
 gRotatingBlockBoundsRecord kind:data(any) addr:0x0216d9d0
 _ZTV13RotatingBlock kind:data(any) addr:0x0216d9ec
 _ZTV20RotatingBlockKind253 kind:data(any) addr:0x0216db00 weak
@@ -902,7 +902,7 @@ gDigit5Entry kind:data(any) addr:0x0216ee84
 gDigit8Entry kind:data(any) addr:0x0216ee8c
 gDigit7Entry kind:data(any) addr:0x0216ee94
 gDigit0Entry kind:data(any) addr:0x0216ee9c
-data_ov054_0216eea4 kind:data(any) addr:0x0216eea4
+gCourseIntroEntriesByNodeKind0 kind:data(any) addr:0x0216eea4
 gCourseIntroEntriesByNodeKind12 kind:data(any) addr:0x0216eeb4
 gCourseIntroEntriesByNodeKind9 kind:data(any) addr:0x0216eec4
 gCourseIntroEntriesByNodeKind10 kind:data(any) addr:0x0216eed4

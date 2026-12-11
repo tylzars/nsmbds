@@ -26,7 +26,7 @@ extern "C" OamSourceEntry gCourseIntroEntriesByNodeKind13[2] = {{0x41f700f7, 0xb
 extern "C" OamSourceEntry gCourseIntroEntriesByNodeKind14[2] = {{0x41f700f7, 0x19}, {0x41f800f8, 0xffff1019}};
 extern "C" OamSourceEntry gCourseIntroEntriesByNodeKind7[2] = {{0x41f700f7, 0x1012}, {0x41f800f8, 0xffff1012}};
 extern "C" OamSourceEntry gFileTableSlot2Tables0Entry20[2] = {{0x41f700f7, 0x15}, {0x41f800f8, 0xffff0015}};
-extern "C" OamSourceEntry data_ov054_0216eea4[2] = {{0x41f700f7, 0x16}, {0x41f800f8, 0xffff1016}};
+extern "C" OamSourceEntry gCourseIntroEntriesByNodeKind0[2] = {{0x41f700f7, 0x16}, {0x41f800f8, 0xffff1016}};
 extern "C" OamSourceEntry gCourseIntroEntriesByNodeKind2[2] = {{0x41f700f7, 0x100d}, {0x41f800f8, 0xffff100d}};
 extern "C" OamSourceEntry gCourseIntroEntriesByNodeKind21[4] = {
     {0x580f7, 0xa}, {0x680f8, 0xa}, {0x41f700f7, 0xb}, {0x41f800f8, 0xffff000b}};
@@ -61,7 +61,7 @@ extern "C" OamSourceEntry *gFileTableSlot2Tables0[32] = {&gDigit0Entry,
                                                          gCourseIntroEntriesByNodeKind8,
                                                          gCourseIntroEntriesByNodeKind22,
                                                          gFileTableSlot2Tables0Entry20,
-                                                         data_ov054_0216eea4,
+                                                         gCourseIntroEntriesByNodeKind0,
                                                          gCourseIntroEntriesByNodeKind12,
                                                          gCourseIntroEntriesByNodeKind16,
                                                          gCourseIntroEntriesByNodeKind13,

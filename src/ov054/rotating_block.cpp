@@ -26,8 +26,8 @@ extern "C" const s32 gRotatingBlockContentKinds[4] = {0, 1, 3, 3};
 extern "C" const s32 gRotatingBlockImageIndices[3] = {9, 9, 4};
 
 ProcessKindRecord gRotatingBlockRecord = {{CreateRotatingBlock, 0xfb, 0x69}, NULL};
-ProcessKindRecord data_ov054_0216d9b8 = {{CreateRotatingBlockKind252, 0xfc, 0x6b}, NULL};
-ProcessKindRecord data_ov054_0216d9c4 = {{CreateRotatingBlockKind253, 0xfd, 0x6c}, NULL};
+ProcessKindRecord gRotatingBlockSequence0Record = {{CreateRotatingBlockKind252, 0xfc, 0x6b}, NULL};
+ProcessKindRecord gRotatingBlockKind253Record = {{CreateRotatingBlockKind253, 0xfd, 0x6c}, NULL};
 
 inline Vector::Vector() {}
 

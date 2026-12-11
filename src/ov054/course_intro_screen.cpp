@@ -34,30 +34,15 @@ ProcessKind gCourseIntroScreenKind = {CreateCourseIntroScreen, 0xd, 0x14};
 OamSourceEntry *gDigitEntries[10] = {&gDigit0Entry, &gDigit1Entry, &gDigit2Entry, &gDigit3Entry, &gDigit4Entry,
                                      &gDigit5Entry, &gDigit6Entry, &gDigit7Entry, &gDigit8Entry, &gDigit9Entry};
 
-void *gCourseIntroEntriesByNodeKind[24] = {data_ov054_0216eea4,
-                                           gCourseIntroEntriesByNodeKind1,
-                                           gCourseIntroEntriesByNodeKind2,
-                                           gCourseIntroEntriesByNodeKind3,
-                                           gCourseIntroEntriesByNodeKind4,
-                                           gCourseIntroEntriesByNodeKind5,
-                                           gCourseIntroEntriesByNodeKind6,
-                                           gCourseIntroEntriesByNodeKind7,
-                                           gCourseIntroEntriesByNodeKind8,
-                                           gCourseIntroEntriesByNodeKind9,
-                                           gCourseIntroEntriesByNodeKind10,
-                                           gCourseIntroEntriesByNodeKind11,
-                                           gCourseIntroEntriesByNodeKind12,
-                                           gCourseIntroEntriesByNodeKind13,
-                                           gCourseIntroEntriesByNodeKind14,
-                                           data_ov054_0216eea4,
-                                           gCourseIntroEntriesByNodeKind16,
-                                           data_ov054_0216eea4,
-                                           data_ov054_0216eea4,
-                                           data_ov054_0216eea4,
-                                           data_ov054_0216eea4,
-                                           gCourseIntroEntriesByNodeKind21,
-                                           gCourseIntroEntriesByNodeKind22,
-                                           data_ov054_0216eea4};
+void *gCourseIntroEntriesByNodeKind[24] = {
+    gCourseIntroEntriesByNodeKind0,  gCourseIntroEntriesByNodeKind1,  gCourseIntroEntriesByNodeKind2,
+    gCourseIntroEntriesByNodeKind3,  gCourseIntroEntriesByNodeKind4,  gCourseIntroEntriesByNodeKind5,
+    gCourseIntroEntriesByNodeKind6,  gCourseIntroEntriesByNodeKind7,  gCourseIntroEntriesByNodeKind8,
+    gCourseIntroEntriesByNodeKind9,  gCourseIntroEntriesByNodeKind10, gCourseIntroEntriesByNodeKind11,
+    gCourseIntroEntriesByNodeKind12, gCourseIntroEntriesByNodeKind13, gCourseIntroEntriesByNodeKind14,
+    gCourseIntroEntriesByNodeKind0,  gCourseIntroEntriesByNodeKind16, gCourseIntroEntriesByNodeKind0,
+    gCourseIntroEntriesByNodeKind0,  gCourseIntroEntriesByNodeKind0,  gCourseIntroEntriesByNodeKind0,
+    gCourseIntroEntriesByNodeKind21, gCourseIntroEntriesByNodeKind22, gCourseIntroEntriesByNodeKind0};
 u16 gCourseIntroSubBgPalette[2];
 u16 gCourseIntroMainBgPalette[2];
 

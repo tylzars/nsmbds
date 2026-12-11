@@ -11,6 +11,6 @@ extern const s32 gRotatingBlockImageIndices[3];
 extern const s32 gRotatingBlockContentKinds[4];
 
 extern ProcessKindRecord gRotatingBlockRecord;
-extern ProcessKindRecord data_ov054_0216d9b8;
-extern ProcessKindRecord data_ov054_0216d9c4;
+extern ProcessKindRecord gRotatingBlockSequence0Record;
+extern ProcessKindRecord gRotatingBlockKind253Record;
 extern BoundsRecord gRotatingBlockBoundsRecord;

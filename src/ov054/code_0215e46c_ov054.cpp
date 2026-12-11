@@ -195,9 +195,9 @@ void CourseScene::InitCourseSetup() {
     SetFindContactFuncsByWrapLevel(wrapLevel);
     ApplyRectLighting(gSlotEntries[gCurrentSlot]->mContainingRectId);
     u32 slotMask = GetSlotMask();
-    BOOL isCourseBit2Set = FALSE;
+    BOOL isPassedToSlotObject = FALSE;
     if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_PASSED_TO_SLOT_OBJECT) != 0) {
-        isCourseBit2Set = TRUE;
+        isPassedToSlotObject = TRUE;
     }
     s32 slotIndex;
     Rotation *nullRotation = NULL;
@@ -207,7 +207,7 @@ void CourseScene::InitCourseSetup() {
         if ((slotMask & (1 << slotIndex)) != 0) {
             s32 entranceTypeValue = LookupEntryEntranceTypeValue(gStartEntrySetup.mEntryIds[slotIndex]);
             CreateSlotObject(slotIndex, GetSlotCharacter(slotIndex),
-                             ((isCourseBit2Set & 0xf) << 16) | ((u8) entranceTypeValue << 24),
+                             ((isPassedToSlotObject & 0xf) << 16) | ((u8) entranceTypeValue << 24),
                              &gSlotEntryPositions[slotIndex], nullRotation);
         }
     }

@@ -504,7 +504,7 @@ BOOL FlyingBlock::AdvanceNormalState() {
         StoreFingerTargetPos();
     }
     if (mCallbackTimer <= 0) {
-        if ((mBounds.mContactFlags & 0x20000000) != 0) {
+        if ((mBounds.mContactFlags & BOUNDS_CONTACT_FLAG_BUMP_HIT) != 0) {
             u8 groupBits = gExecuteBlockedMask & 0x24;
             s32 currentSlot = gCurrentSlot;
             if (groupBits != 0) {
