@@ -86,16 +86,16 @@ void Ribbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
             s32 columnFactor = 4096 - (384 - (columnOffset < 0 ? -columnOffset : columnOffset));
             s32 rowFactor = 4096 - (384 - (rowOffset < 0 ? -rowOffset : rowOffset));
             s32 combinedFactor = func_ov128_020c39d8_inline3(columnFactor, rowFactor);
-            s32 x = (s32) (((s64) secondWeight * combinedFactor + 0x800) >> 12);
-            gridPoint->x = (s32) (((s64) secondVec.x * x + 0x800) >> 12);
+            s32 x = (((s64) secondWeight * combinedFactor + 0x800) >> 12);
+            gridPoint->x = (((s64) secondVec.x * x + 0x800) >> 12);
             gridPoint->x +=
                 (s32) (((s64) firstVec.x * (s32) (((s64) complement * combinedFactor + 0x800) >> 12) + 0x800) >> 12);
-            gridPoint->y = (s32) (((s64) secondVec.y * x + 0x800) >> 12);
+            gridPoint->y = (((s64) secondVec.y * x + 0x800) >> 12);
             gridPoint->y +=
                 (s32) (((s64) firstVec.y * (s32) (((s64) complement * combinedFactor + 0x800) >> 12) + 0x800) >> 12);
             gridPoint->z = row * thirdLength - mHalfLength;
             gridPoint->z =
-                (s32) (((s64) gridPoint->z * (s32) (((s64) combinedFactor * combinedFactor + 0x800) >> 12) + 0x800) >>
+                (((s64) gridPoint->z * (s32) (((s64) combinedFactor * combinedFactor + 0x800) >> 12) + 0x800) >>
                        12);
             *initialGridPoint = *gridPoint;
             gridPoint++;
@@ -314,8 +314,8 @@ void Ribbon::AdvanceApplyTargetsAndMoveGrid() {
     ApplyCrossedTargets();
     mAngle = mAngle + mAngleStep;
     s32 sineValue = data_02080304[(mAngle >> 4) * 2];
-    s32 scaledCrossX = (s32) (((s64) mCrossDirection.x * -sineValue + 0x800) >> 12);
-    s32 scaledCrossY = (s32) (((s64) mCrossDirection.y * -sineValue + 0x800) >> 12);
+    s32 scaledCrossX = (((s64) mCrossDirection.x * -sineValue + 0x800) >> 12);
+    s32 scaledCrossY = (((s64) mCrossDirection.y * -sineValue + 0x800) >> 12);
     Vec3 *initialPoint = mInitialGridPoints;
     Vec3 *gridPoint = mGridPoints;
     s32 *gridOffset = mGridOffsets;
@@ -352,8 +352,8 @@ void Ribbon::AdvanceAlphaFadeAndMoveGrid() {
     }
     mAngle = mAngle + mAngleStep;
     s32 sineValue = data_02080304[(mAngle >> 4) * 2];
-    s32 scaledCrossX = (s32) (((s64) mCrossDirection.x * -sineValue + 0x800) >> 12);
-    s32 scaledCrossY = (s32) (((s64) mCrossDirection.y * -sineValue + 0x800) >> 12);
+    s32 scaledCrossX = (((s64) mCrossDirection.x * -sineValue + 0x800) >> 12);
+    s32 scaledCrossY = (((s64) mCrossDirection.y * -sineValue + 0x800) >> 12);
     Vec3 *initialPoint = mInitialGridPoints;
     Vec3 *gridPoint = mGridPoints;
     s32 *gridOffset = mGridOffsets;
@@ -486,9 +486,9 @@ void Ribbon::UpdateGridNormals() {
             }
             VEC_CrossProduct(&columnDelta, &rowDelta, normal);
             VEC_Normalize(normal, normal);
-            normal->x = (s32) (((s64) normal->x * 4088 + 0x800) >> 12);
-            normal->y = (s32) (((s64) normal->y * 4088 + 0x800) >> 12);
-            normal->z = (s32) (((s64) normal->z * 4088 + 0x800) >> 12);
+            normal->x = (((s64) normal->x * 4088 + 0x800) >> 12);
+            normal->y = (((s64) normal->y * 4088 + 0x800) >> 12);
+            normal->z = (((s64) normal->z * 4088 + 0x800) >> 12);
             *packedNormal =
                 ((normal->x >> 3) & 0x3ff) | (((normal->y >> 3) & 0x3ff) << 10) | (((normal->z >> 3) & 0x3ff) << 20);
             point++;
@@ -510,8 +510,8 @@ void Ribbon::RefreshGridOffsets(Vector *hitPoint, Vector *hitNormal) {
             VEC_Subtract(point, hitPoint, &delta);
             s32 halfLength = mHalfLength;
             s32 ratio = FX_Div(halfLength, halfLength + VEC_Mag(&delta));
-            s32 scaledDot = (s32) ((normalDot * *weight + 0x800) >> 12);
-            *offset = (s32) (((s64) scaledDot * ratio + 0x800) >> 12);
+            s32 scaledDot = ((normalDot * *weight + 0x800) >> 12);
+            *offset = (((s64) scaledDot * ratio + 0x800) >> 12);
             point++;
             weight++;
             offset++;

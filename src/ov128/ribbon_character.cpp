@@ -355,8 +355,8 @@ void RibbonCharacter::ResetToStart() {
     mPos.x = -589824;
     mPos.z = 0;
     mVelocity.x = gZeroVector.mX;
-    mVelocity.y = (s32) gZeroVector.mY;
-    mVelocity.z = (s32) gZeroVector.mZ;
+    mVelocity.y = gZeroVector.mY;
+    mVelocity.z = gZeroVector.mZ;
     mGravity = 0;
     mModelAndAnimation.StartAnm(gRibbonWalkAnimation, 0, 0, 2048, 0);
     mHandlerFunc = GetSetYToFirstRowHeightFunc();
@@ -547,7 +547,7 @@ void RibbonCharacter::AdvanceFallingMove() {
     } else if (currentVelocityX < -32768) {
         ApproachTargetAngle(&mRotation.mAngleY, -16384, 3072);
     } else {
-        ApproachTargetAngle(&mRotation.mAngleY, (s16) currentVelocityX, 3072);
+        ApproachTargetAngle(&mRotation.mAngleY, currentVelocityX, 3072);
     }
     if (mPos.y < -819200) {
         StartFallOut();
@@ -575,7 +575,7 @@ void RibbonCharacter::AdvanceFallOut() {
         ResetToStart();
         return;
     }
-    mVelocity.x = (s32) (((s64) mVelocity.x * 3072 + 0x800) >> 12);
+    mVelocity.x = (((s64) mVelocity.x * 3072 + 0x800) >> 12);
     if (mPos.x < -442368) {
         mPos.x = -442368;
     } else if (mPos.x > 442368) {
@@ -609,13 +609,13 @@ void RibbonCharacter::StartImpulseMove() {
     Vector contactVector(*crossDirection);
     {
         Vector removedPart = contactVector.ComputeMultiplied(
-            (s32) (((s64) func_ov128_020c0abc_inline2(mVelocity, contactVector) * 4608 + 0x800) >> 12));
+            (((s64) func_ov128_020c0abc_inline2(mVelocity, contactVector) * 4608 + 0x800) >> 12));
         func_ov128_020c0abc_inline(mVelocity, removedPart);
     }
     s32 crossShare = FX_Div(halfLength, halfLength + offsetMagnitude);
     mGravity = gGravity;
     {
-        Vector impulse = contactVector.ComputeMultiplied((s32) (((s64) gLaunchSpeedY * crossShare + 0x800) >> 12));
+        Vector impulse = contactVector.ComputeMultiplied((((s64) gLaunchSpeedY * crossShare + 0x800) >> 12));
         func_ov000_020a0aac_inline(mVelocity, impulse);
     }
     s32 clampedVelocityX = mVelocity.x;
@@ -695,7 +695,7 @@ void RibbonCharacter::AdvanceRisingMove() {
         ApproachTargetAngle(&mRotation.mAngleY, -16384, 3072);
         return;
     }
-    ApproachTargetAngle(&mRotation.mAngleY, (s16) currentVelocityX, 3072);
+    ApproachTargetAngle(&mRotation.mAngleY, currentVelocityX, 3072);
 }
 
 static inline void func_ov128_020c0abc_inline1(u32 emitterIndex, s32 x, s32 y, s32 z, s16 *shortDirection) {
@@ -719,7 +719,7 @@ void RibbonCharacter::StartImpulseMoveWithEmitters() {
     Vector contactVector(*crossDirection);
     {
         Vector removedPart = contactVector.ComputeMultiplied(
-            (s32) (((s64) func_ov128_020c0abc_inline2(mVelocity, contactVector) * 5120 + 0x800) >> 12));
+            (((s64) func_ov128_020c0abc_inline2(mVelocity, contactVector) * 5120 + 0x800) >> 12));
         func_ov128_020c0abc_inline(mVelocity, removedPart);
     }
     b = FX_Div(b, b + offsetMagnitude);
@@ -731,7 +731,7 @@ void RibbonCharacter::StartImpulseMoveWithEmitters() {
     func_ov128_020c0abc_inline1(7, mPos.x, mPos.y, mPos.z, shortDirection);
     mObjectId = func_ov128_020c0abc_inline3(mObjectId, mPos.x, mPos.y, mPos.z);
     {
-        Vector impulse = contactVector.ComputeMultiplied((s32) (((s64) gMaxSpeedY * b + 0x800) >> 12));
+        Vector impulse = contactVector.ComputeMultiplied((((s64) gMaxSpeedY * b + 0x800) >> 12));
         func_ov000_020a0aac_inline(mVelocity, impulse);
     }
     s32 clampedVelocityX = mVelocity.x;
@@ -821,7 +821,7 @@ void RibbonCharacter::AdvanceRisingMoveWithFrameSounds() {
         ApproachTargetAngle(&mRotation.mAngleY, -24576, 3072);
         return;
     }
-    ApproachTargetAngle(&mRotation.mAngleY, (s16) currentVelocityX, 3072);
+    ApproachTargetAngle(&mRotation.mAngleY, currentVelocityX, 3072);
 }
 
 void RibbonCharacter::StartLandOnRow() {
@@ -868,8 +868,8 @@ void RibbonCharacter::AdvanceLandOnRow() {
 
 void RibbonCharacter::StartApproachRowHeight() {
     mVelocity.x = gZeroVector.mX;
-    mVelocity.y = (s32) gZeroVector.mY;
-    mVelocity.z = (s32) gZeroVector.mZ;
+    mVelocity.y = gZeroVector.mY;
+    mVelocity.z = gZeroVector.mZ;
     mModelAndAnimation.StartAnm(gRibbonHangUpAnimation, 0, 0x40000000, 2048, 0);
     StartSoundSeqWithPanFromX(0, 23, mPos.x);
     mHandlerFunc = GetAdvanceApproachRowHeightFunc();
@@ -957,8 +957,8 @@ void RibbonCharacter::AdvanceMoveOffscreenThenReset() {
     mPos.y = startPosition->mY;
     mPos.z = startPosition->mZ;
     mVelocity.x = gZeroVector.mX;
-    mVelocity.y = (s32) gZeroVector.mY;
-    mVelocity.z = (s32) gZeroVector.mZ;
+    mVelocity.y = gZeroVector.mY;
+    mVelocity.z = gZeroVector.mZ;
     ResetToStart();
 }
 

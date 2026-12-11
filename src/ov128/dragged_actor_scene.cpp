@@ -80,8 +80,8 @@ void EdgeShot::Draw() {
 
 BOOL EdgeShot::IsWithinRadius(PlaneVector *targetPos) {
     PlaneVector delta = ComputePairDifference(&mPos, &targetPos->mX);
-    s32 firstSquare = (s32) (((s64) delta.mX * delta.mX + 0x800) >> 12);
-    s32 secondSquare = (s32) (((s64) delta.mY * delta.mY + 0x800) >> 12);
+    s32 firstSquare = (((s64) delta.mX * delta.mX + 0x800) >> 12);
+    s32 secondSquare = (((s64) delta.mY * delta.mY + 0x800) >> 12);
     return firstSquare + secondSquare <= 147456;
 }
 
@@ -380,8 +380,8 @@ void Faller::Draw() {
 
 BOOL Faller::IsWithinRadius(PlaneVector *targetPos) {
     PlaneVector delta = ComputePairDifference(&mPos, &targetPos->mX);
-    s32 firstSquare = (s32) (((s64) delta.mX * delta.mX + 0x800) >> 12);
-    s32 secondSquare = (s32) (((s64) delta.mY * delta.mY + 0x800) >> 12);
+    s32 firstSquare = (((s64) delta.mX * delta.mX + 0x800) >> 12);
+    s32 secondSquare = (((s64) delta.mY * delta.mY + 0x800) >> 12);
     return firstSquare + secondSquare <= 3211264;
 }
 

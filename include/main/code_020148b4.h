@@ -92,7 +92,7 @@ public:
     /* 008 */ u8 *mPixelBuffer;
     /* 00c */ u8 *mTileBuffer;
     /* 010 */ s32 mBufferSize;
-    /* 014 */ u32 mDestination;
+    /* 014 */ void *mDestination;
     /* 018 */ u32 mWidthInTiles;
     /* 01c */ u32 mHeightInTiles;
     /* 020 */ CanvasText mText;

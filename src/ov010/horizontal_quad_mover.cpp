@@ -222,7 +222,7 @@ BOOL HorizontalQuadMover::IsOutsideView() {
     }
     Vector overlapPos(mPos);
     overlapPos.x = overlapPos.x + mOffsetX;
-    if (IsBoundsOutsideView(&overlapPos, &mOverlapBox, (s8) gCurrentSlot) != 0) {
+    if (IsBoundsOutsideView(&overlapPos, &mOverlapBox, gCurrentSlot) != 0) {
         return TRUE;
     }
     return FALSE;

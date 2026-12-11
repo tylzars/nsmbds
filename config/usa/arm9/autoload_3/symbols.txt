@@ -308,7 +308,7 @@ gSlotEntryIds kind:bss addr:0x0208b094
 data_0208b098 kind:bss addr:0x0208b098
 gFlatItemIndex kind:bss addr:0x0208b09c
 gSlotEntries kind:bss addr:0x0208b0a0
-@1465 kind:bss addr:0x0208b0a8 local
+@1469 kind:bss addr:0x0208b0a8 local
 gSlotPositions kind:bss addr:0x0208b0b4
 gSlotPositionEntries kind:bss(size=0x28) addr:0x0208b0cc
 data_0208b0f4 kind:bss addr:0x0208b0f4

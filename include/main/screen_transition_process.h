@@ -4,6 +4,7 @@
 #include "ov052/two_player_course_intro_screen.h"
 
 class ScreenTransition;
+class Process;
 
 extern u8 gIsRequestedObjectCreated;
 extern u16 gPreviousKind;
@@ -16,7 +17,7 @@ void InitTextRendering(void);
 void ShutDownConnection(void);
 void UpdateSleepWhileStateThenForward(u32 a);
 
-u32 CreateMainLoopRequestedObject(void);
+Process *CreateMainLoopRequestedObject(void);
 void SetupScreenTransitionAndFirstKind(void);
 u8 GetShapeIndexForCharacter(s32 character);
 s32 DrawShapeModelWrapper(ScreenTransition *transition, u8 shapeIndex, s32 *scaleAndLevel, s32 diffuse, s32 alpha,

@@ -675,7 +675,7 @@ s32 MeasureCanvasLineWidth(Unk02015258 *canvas, s32 lineIndex) {
 }
 
 Unk02015258::Unk02015258()
-    : mMeasurer(NULL), mPixelBuffer(NULL), mTileBuffer(NULL), mBufferSize(0), mDestination(0), mWidthInTiles(0),
+    : mMeasurer(NULL), mPixelBuffer(NULL), mTileBuffer(NULL), mBufferSize(0), mDestination(NULL), mWidthInTiles(0),
       mHeightInTiles(0), mFont(NULL), mAlignment(0), mLetterSpacing(0), mLineSpacing(0), mFirstLineRow(0),
       mHasShadow(1), mTileRecords(NULL), mTileRecordCount(0) {}
 
@@ -683,7 +683,7 @@ Unk02015258::~Unk02015258() {
     CloseCanvas();
 }
 
-void ResetCanvas(Unk02015258 *canvas, u32 destination, s32 widthInTiles, s32 heightInTiles, NNSG2dFont *font) {
+void ResetCanvas(Unk02015258 *canvas, void *destination, s32 widthInTiles, s32 heightInTiles, NNSG2dFont *font) {
     u32 i;
 
     canvas->mPixelBuffer = NULL;
@@ -710,7 +710,7 @@ void ResetCanvas(Unk02015258 *canvas, u32 destination, s32 widthInTiles, s32 hei
 
 void Unk02015258::CloseCanvas() {
     FreeCanvasBuffers(this);
-    mDestination = 0;
+    mDestination = NULL;
 }
 
 u32 TryInitCanvasBuffers(Unk02015258 *canvas) {
@@ -887,7 +887,7 @@ void TextMeasurer::InsertFourthArgumentText(TextCommand *) {
     PushAndReplaceReadPtr(mRenderer->mArgumentTexts[3].GetTextBuffer());
 }
 
-Unk02015258 *CreateCanvasFromEntry(TextRenderer *renderer, u32 destination, s32 widthInTiles, s32 heightInTiles,
+Unk02015258 *CreateCanvasFromEntry(TextRenderer *renderer, void *destination, s32 widthInTiles, s32 heightInTiles,
                                    void *fileData, s32 *entryIndexPtr) {
     Unk02015258 *canvas = renderer->FindFreeCanvas();
     if (canvas != NULL) {
@@ -908,7 +908,7 @@ Unk02015258 *CreateCanvasFromEntry(TextRenderer *renderer, u32 destination, s32 
     return canvas;
 }
 
-Unk02015258 *CreateCanvasFromText(TextRenderer *renderer, u32 destination, s32 widthInTiles, s32 heightInTiles,
+Unk02015258 *CreateCanvasFromText(TextRenderer *renderer, void *destination, s32 widthInTiles, s32 heightInTiles,
                                   TextBuffer *sourceBuffer, NNSG2dFont *font) {
     Unk02015258 *canvas = renderer->FindFreeCanvas();
     if (canvas != NULL) {
@@ -975,7 +975,7 @@ void TextRenderer::RenderBusyCanvases() {
     Unk02015258 *canvasEnd = &mCanvases[16];
     Unk02015258 *canvas = mCanvases;
     for (; canvas < canvasEnd; canvas++) {
-        if (canvas->mDestination != 0) {
+        if (canvas->mDestination != NULL) {
             RenderCanvas(canvas);
         }
     }
@@ -985,9 +985,9 @@ void TextRenderer::FlushCanvasesToDestination() {
     Unk02015258 *canvasEnd = &mCanvases[16];
     Unk02015258 *canvas = mCanvases;
     for (; canvas < canvasEnd; canvas++) {
-        if (canvas->mDestination != 0) {
+        if (canvas->mDestination != NULL) {
             DC_FlushRange(canvas->mTileBuffer, canvas->mBufferSize);
-            MIi_CpuCopyFast(canvas->mTileBuffer, (void *) canvas->mDestination, canvas->mBufferSize);
+            MIi_CpuCopyFast(canvas->mTileBuffer, canvas->mDestination, canvas->mBufferSize);
             canvas->CloseCanvas();
         }
     }
@@ -1040,7 +1040,7 @@ Unk02015258 *TextRenderer::FindFreeCanvas() {
     Unk02015258 *canvas = mCanvases;
     Unk02015258 *freeCanvas = NULL;
     for (; canvas < canvasEnd; canvas++) {
-        if (canvas->mDestination == 0) {
+        if (canvas->mDestination == NULL) {
             freeCanvas = canvas;
             break;
         }
@@ -1367,7 +1367,7 @@ Unk02015258 *ChoicePanel::CreateLinesCanvasAt(void *fileData, s32 *entryIndexPtr
     u32 tile = (destinationOffset << 11) >> 16;
 
     WriteMainOamSourceEntries(gLineTileRecords, 8, mLineEntries, tile, 0, 0);
-    canvas = CreateCanvasFromEntry(GetTextRenderer(), (tile << 5) + 0x6400000, 0x1c, 0xc, fileData, entryIndexPtr);
+    canvas = CreateCanvasFromEntry(GetTextRenderer(), OBJ_VRAM_U8 + (tile << 5), 0x1c, 0xc, fileData, entryIndexPtr);
     for (i = 0; i < 6; i++) {
         mLineLeftX[i] = 0x30;
         mLineRightX[i] = 0xd0;
@@ -1504,7 +1504,7 @@ Unk02015258 *CreateOptionCanvas(void *a, void *fileData, s32 *entryIndexPtr, u32
     Unk02015258 *canvas;
 
     WriteMainOamSourceEntries(gOptionTileRecords, 2, entries, tile, 0, 0);
-    canvas = CreateCanvasFromEntry(GetTextRenderer(), (tile << 5) + 0x6400000, 8, 2, fileData, entryIndexPtr);
+    canvas = CreateCanvasFromEntry(GetTextRenderer(), OBJ_VRAM_U8 + (tile << 5), 8, 2, fileData, entryIndexPtr);
     if (canvas != NULL) {
         SetCanvasTileRecords(canvas, gOptionTileRecords, 2);
         canvas->mAlignment = 1;

@@ -191,8 +191,8 @@ void MultiRibbonCharacter::ResetToStart() {
     mPos.x = 0;
     mPos.z = 0;
     mVelocity.x = gZeroVector.mX;
-    mVelocity.y = (s32) gZeroVector.mY;
-    mVelocity.z = (s32) gZeroVector.mZ;
+    mVelocity.y = gZeroVector.mY;
+    mVelocity.z = gZeroVector.mZ;
     mGravity = 0;
     mEdgeContactCount = 0;
     mModelAndAnimation.StartAnm(data_ov129_02121af8, 0, 0, 2048, 0);

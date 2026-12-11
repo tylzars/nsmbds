@@ -312,7 +312,7 @@ BOOL KindModel::TryCreateModel() {
     return TRUE;
 }
 
-void KindModel::DrawProjectileModel(s32 a) {}
+void KindModel::DrawProjectileModel(ModelProjectile *projectile) {}
 
 ModelProjectilePool::ModelProjectilePool() {
     gModelProjectilePool = this;
@@ -405,7 +405,7 @@ void ModelProjectilePool::DrawModelProjectiles() {
 }
 
 void ModelProjectilePool::DrawWithKindModel(ModelProjectile *projectile) {
-    mKindModels[projectile->mKindModelIndex]->DrawProjectileModel((s32) projectile);
+    mKindModels[projectile->mKindModelIndex]->DrawProjectileModel(projectile);
 }
 
 void ModelProjectilePool::UpdateModelProjectiles() {

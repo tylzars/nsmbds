@@ -733,9 +733,9 @@ void ShotScene::AdvanceFallerTimerAndAddFaller() {
                     mFallers[v1].mAngle = mFallers[v1].mMoveAngle - 0x4000;
                     mFallers[v1].mPosY = -0x60000;
                     mFallers[v1].mVelocityX =
-                        (s32) ((s64) data_02080304[(mFallers[v1].mMoveAngle >> 4) * 2 + 1] * 0xe80 + 0x800 >> 12);
+                        ((s64) data_02080304[(mFallers[v1].mMoveAngle >> 4) * 2 + 1] * 0xe80 + 0x800 >> 12);
                     mFallers[v1].mVelocityY =
-                        (s32) ((s64) data_02080304[(mFallers[v1].mMoveAngle >> 4) * 2] * 0xe80 + 0x800 >> 12);
+                        ((s64) data_02080304[(mFallers[v1].mMoveAngle >> 4) * 2] * 0xe80 + 0x800 >> 12);
                     mFallers[v1].mState = FALLER_ENTRY_STATE_ACCELERATING_FALL;
                     mFallers[v1].mIsShown = 1;
                     mFallers[v1].mImageIndex = 0;
@@ -786,16 +786,16 @@ void ShotScene::SendFallerAwayIfNearShot(s32 fallerIndex) {
                 mFallers[fallerIndex].mState = FALLER_ENTRY_STATE_SPINNING_AWAY;
                 mFallers[fallerIndex].mAngle = mShots[shotIndex].mAngle;
                 mFallers[fallerIndex].mVelocityX =
-                    (s32) ((s64) data_02080304[(mFallers[fallerIndex].mAngle >> 4) * 2 + 1] * 0x2000 + 0x800 >> 12);
+                    ((s64) data_02080304[(mFallers[fallerIndex].mAngle >> 4) * 2 + 1] * 0x2000 + 0x800 >> 12);
                 mFallers[fallerIndex].mVelocityY =
-                    (s32) ((s64) data_02080304[(mFallers[fallerIndex].mAngle >> 4) * 2] * 0x2000 + 0x800 >> 12);
+                    ((s64) data_02080304[(mFallers[fallerIndex].mAngle >> 4) * 2] * 0x2000 + 0x800 >> 12);
                 mFallers[fallerIndex].mDrawOffsetLength = 0;
                 cosineValue = data_02080304[(mFallers[fallerIndex].mAngle >> 4) * 2 + 1];
                 mFallers[fallerIndex].mDrawOffsetX =
-                    (s32) ((s64) mFallers[fallerIndex].mDrawOffsetLength * cosineValue + 0x800 >> 12);
+                    ((s64) mFallers[fallerIndex].mDrawOffsetLength * cosineValue + 0x800 >> 12);
                 sineValue = data_02080304[(mFallers[fallerIndex].mAngle >> 4) * 2];
                 mFallers[fallerIndex].mDrawOffsetY =
-                    (s32) ((s64) mFallers[fallerIndex].mDrawOffsetLength * sineValue + 0x800 >> 12);
+                    ((s64) mFallers[fallerIndex].mDrawOffsetLength * sineValue + 0x800 >> 12);
                 sentAwayIndex = mShots[shotIndex].mSentAwayCount;
                 if (sentAwayIndex >= 5) {
                     sentAwayIndex = 5;
@@ -1048,10 +1048,10 @@ void ShotScene::AdvanceFallerSpinningAway(s32 fallerIndex) {
     }
     cosineIndex = (mFallers[fallerIndex].mAngle >> 4) * 2;
     cosineIndex += 1;
-    offsetValue = (s32) ((s64) data_02080304[cosineIndex] * mFallers[fallerIndex].mDrawOffsetLength + 0x800 >> 12);
+    offsetValue = ((s64) data_02080304[cosineIndex] * mFallers[fallerIndex].mDrawOffsetLength + 0x800 >> 12);
     mFallers[fallerIndex].mDrawOffsetX = offsetValue;
     sineValue = data_02080304[(mFallers[fallerIndex].mAngle >> 4) * 2];
-    offsetValue = (s32) ((s64) sineValue * mFallers[fallerIndex].mDrawOffsetLength + 0x800 >> 12);
+    offsetValue = ((s64) sineValue * mFallers[fallerIndex].mDrawOffsetLength + 0x800 >> 12);
     mFallers[fallerIndex].mDrawOffsetY = offsetValue;
     drawColumn = mFallers[fallerIndex].mPosX + mFallers[fallerIndex].mDrawOffsetX >> 12;
     drawRow = mFallers[fallerIndex].mPosY + mFallers[fallerIndex].mDrawOffsetY >> 12;
@@ -1360,7 +1360,7 @@ void ShotScene::StartMoversCycle(s32 isEndless) {
         if (mMovers[i].mIsActive != 0) {
             mMovers[i].mState = MOVER_STATE_CYCLE_THEN_RESTART;
             mMovers[i].mCycleCount = 0;
-            mMovers[i].mUnk_14 = (u8) isEndless;
+            mMovers[i].mUnk_14 = isEndless;
         }
     }
 }

@@ -298,21 +298,21 @@ s32 LaneBridgeScene::AdvanceOnExecute() {
                                 s32 tableValueX = data_02080304[tableIndex + 1];
                                 s32 tableValueY = data_02080304[tableIndex];
                                 mParticles[particleSlot].mPos.mX =
-                                    (s32) ((s64) tableScale * (s32) ((s64) tableValueX * 0x8000 + 0x800 >> 12) +
+                                    ((s64) tableScale * (s32) ((s64) tableValueX * 0x8000 + 0x800 >> 12) +
                                                0x800 >>
                                            12);
                                 mParticles[particleSlot].mPos.mY =
-                                    (s32) ((s64) tableScale * (s32) ((s64) tableValueY * 0x8000 + 0x800 >> 12) +
+                                    ((s64) tableScale * (s32) ((s64) tableValueY * 0x8000 + 0x800 >> 12) +
                                                0x800 >>
                                            12);
                                 mParticles[particleSlot].mPos.mX += mFigurePositions[laneIndex].mX;
                                 mParticles[particleSlot].mPos.mY += mFigurePositions[laneIndex].mY;
                                 mParticles[particleSlot].mVelocity.mX =
-                                    (s32) ((s64) tableScale * (s32) ((s64) tableValueX * 0x1000 + 0x800 >> 12) +
+                                    ((s64) tableScale * (s32) ((s64) tableValueX * 0x1000 + 0x800 >> 12) +
                                                0x800 >>
                                            12);
                                 mParticles[particleSlot].mVelocity.mY =
-                                    (s32) ((s64) tableScale * (s32) ((s64) tableValueY * 0x1000 + 0x800 >> 12) +
+                                    ((s64) tableScale * (s32) ((s64) tableValueY * 0x1000 + 0x800 >> 12) +
                                                0x800 >>
                                            12);
                                 mParticles[particleSlot].mVelocity.mY -= 1024;

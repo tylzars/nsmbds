@@ -385,9 +385,9 @@ s32 NetNokonoko::GetFlaggedTileValueAtBounds(const TileBoundsRecord *tileBounds)
     }
     tilePosY = (s64) (mPos.y + tileBounds->mSecond);
     tilePosY = tilePosY + 0x1000;
-    s32 tileValue = GetTileValueAtFixedPos(tilePosX, tilePosY);
+    u32 tileValue = GetTileValueAtFixedPos(tilePosX, tilePosY);
     if (tileValue & 0x4000000) {
-        if ((u32) tileValue >= 0x4000002) {
+        if (tileValue >= 0x4000002) {
             return tileValue;
         }
     }
@@ -432,7 +432,7 @@ void ResolveNetNokonokoContact(Collider *ownCollider, Collider *otherCollider) {
         u8 depthFilter = ownCollider->mDepthFilter;
         BOOL isHalfTurn = FALSE;
         if (depthFilter == 0) {
-            BOOL isRotationHalfTurn = (s32) ((SlotPlayer *) otherObject)->mRotationAngle == 0x8000;
+            BOOL isRotationHalfTurn = ((SlotPlayer *) otherObject)->mRotationAngle == 0x8000;
             if (isRotationHalfTurn != 0) {
                 isHalfTurn = TRUE;
             }
@@ -441,7 +441,7 @@ void ResolveNetNokonokoContact(Collider *ownCollider, Collider *otherCollider) {
             if (depthFilter != 1) {
                 return;
             }
-            BOOL isRotationZero = (s32) ((SlotPlayer *) otherObject)->mRotationAngle == 0;
+            BOOL isRotationZero = ((SlotPlayer *) otherObject)->mRotationAngle == 0;
             if (isRotationZero == 0) {
                 return;
             }

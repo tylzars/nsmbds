@@ -296,7 +296,7 @@ void SubScreenAnimation::EnterFirstPulseState() {
 }
 
 void SubScreenAnimation::AdvanceFirstPulse() {
-    u32 randomValue;
+    s32 randomValue;
 
     if (mLevel == 1) {
         mTargetAnimation.AdvanceEntryTable();
@@ -312,7 +312,7 @@ void SubScreenAnimation::AdvanceFirstPulse() {
     }
     if (func_020434d8(&mTimer, 0, 1)) {
         randomValue = AdvanceRandomAndCount() >> 20;
-        if (mLevel == 1 && mRoundCount != 0 && (mRoundCount == 1 || (s32) randomValue > 0x800)) {
+        if (mLevel == 1 && mRoundCount != 0 && (mRoundCount == 1 || randomValue > 0x800)) {
             ResetAnimation();
             return;
         }
@@ -403,7 +403,7 @@ void SubScreenAnimation::AdvanceLeave() {
         return;
     }
     if (mRoundCount == 2) {
-        randomValue = (u32) AdvanceRandomAndCount() >> 20;
+        randomValue = AdvanceRandomAndCount() >> 20;
         if (randomValue > 0x800) {
             ResetAnimation();
             return;

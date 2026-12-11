@@ -848,7 +848,7 @@ void PairScene::DrawCards() {
                     gPairCardImageEntryLists[imageEntryIndex = *(
                                                  (volatile u16 *) (&gCardImageIndices[mCards[cardIndex].mKind * 5 +
                                                                                       mCards[cardIndex].mImageIndex]))],
-                    mCards[cardIndex].mPosX >> 12, mCards[cardIndex].mPosY >> 12, (u32) (-1), priority);
+                    mCards[cardIndex].mPosX >> 12, mCards[cardIndex].mPosY >> 12, (-1), priority);
             }
             cardIndex++;
         } while (cardIndex < 20);
@@ -930,7 +930,7 @@ void PairScene::AdvanceMistakeIconWait(s32 iconIndex) {
     u16 timer = mMistakeIcons[iconIndex].mTimer;
     if (timer != 0) {
         mMistakeIcons[iconIndex].mTimer = timer - 1;
-        if ((s16) mMistakeIcons[iconIndex].mTimer < 0) {
+        if (mMistakeIcons[iconIndex].mTimer < 0) {
             mMistakeIcons[iconIndex].mTimer = 0;
         }
         return;

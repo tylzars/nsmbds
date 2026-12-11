@@ -116,7 +116,7 @@ s32 SmoothedValue::AdvanceSpringToTarget(s32 target, s32 forceRetarget) {
     }
     if (mRecomputePending != 0) {
         mRecomputePending = 0;
-        mSpeedPerCall = (s32) (((s64) mPullFraction * (target - mValue) + 0x800) >> 12);
+        mSpeedPerCall = (((s64) mPullFraction * (target - mValue) + 0x800) >> 12);
         if (mSpeedPerCall > mMaxSpeed) {
             mSpeedPerCall = mMaxSpeed;
         }
@@ -129,7 +129,7 @@ s32 SmoothedValue::AdvanceSpringToTarget(s32 target, s32 forceRetarget) {
             mRecomputesRemaining = 16;
             mReached = 1;
         } else {
-            mSlowdownPerCall = (s32) (((s64) step * mSlowdownFraction + 0x800) >> 12);
+            mSlowdownPerCall = (((s64) step * mSlowdownFraction + 0x800) >> 12);
             mRecomputesRemaining--;
         }
     }

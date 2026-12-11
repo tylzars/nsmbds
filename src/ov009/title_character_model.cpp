@@ -60,7 +60,7 @@ void TitleCharacterModel::StartAnimation(s32 animationIndex, s32 keepCurrentFram
         if (tableRow->mAnimationSpeed >= 0) {
             startFrame = 0;
         } else {
-            startFrame = (u16) (mCharacterModel.GetAnimationFrameCount() - 1);
+            startFrame = (mCharacterModel.GetAnimationFrameCount() - 1);
         }
     } else {
         startFrame = mCharacterModel.GetAnimationFrameIndex();

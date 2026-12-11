@@ -1206,7 +1206,7 @@ public:
     /* 08 */ s32 mPrimitiveType;
     /* 0c */ TextureParams mTextureParams;
     /* 14 */ s32 mTextureHeight;
-    /* 18 */ u8 mHalfWidth;
+    /* 18 */ s8 mHalfWidth;
     /* 19 */ u8 pad_19[3];
     /* 1c */ PlaneVector mCurvePoints[9];
     /* 88 */ s32 mCurveDistances[8];

@@ -97,7 +97,7 @@ void TextPanel::SetupTwoSubCanvases(u32 isSelectedOpponentKindZero, u32 c) {
     mDrawFunc = &TextPanel::AddTwoCanvasSubOamEntrySets;
     ResetOamEntries();
     firstEntryIndex = 0;
-    canvas = CreateCanvasFromEntry(GetTextRenderer(), (u32) func_02017a90_inline4(0x2000), 0x1c, 4, mMessages,
+    canvas = CreateCanvasFromEntry(GetTextRenderer(), func_02017a90_inline4(0x2000), 0x1c, 4, mMessages,
                                    &firstEntryIndex);
     if (canvas != NULL) {
         SetCanvasTileRecords(canvas, gTwoSubCanvasTileRecords, 4);
@@ -108,10 +108,10 @@ void TextPanel::SetupTwoSubCanvases(u32 isSelectedOpponentKindZero, u32 c) {
         } else {
             canvas->mColorPaletteIndices[0] = 0xb;
         }
-        WriteSubOamSourceEntries(gTwoSubCanvasTileRecords, 4, mOamEntries, 0x100, (u16) isSelectedOpponentKindZero, 0);
+        WriteSubOamSourceEntries(gTwoSubCanvasTileRecords, 4, mOamEntries, 0x100, isSelectedOpponentKindZero, 0);
     }
     secondEntryIndex = 1;
-    canvas = CreateCanvasFromEntry(GetTextRenderer(), (u32) func_02017a90_inline4(0x2e00), 0x1c, 4, mMessages,
+    canvas = CreateCanvasFromEntry(GetTextRenderer(), func_02017a90_inline4(0x2e00), 0x1c, 4, mMessages,
                                    &secondEntryIndex);
     if (canvas != NULL) {
         SetCanvasTileRecords(canvas, gTwoSubCanvasTileRecords, 4);
@@ -123,7 +123,7 @@ void TextPanel::SetupTwoSubCanvases(u32 isSelectedOpponentKindZero, u32 c) {
             canvas->mColorPaletteIndices[0] = 0xb;
         }
         WriteSubOamSourceEntries(gTwoSubCanvasTileRecords, 4, &mOamEntries[4], 0x170,
-                                 (u16) (isSelectedOpponentKindZero ? 0 : 1), 0);
+                                 isSelectedOpponentKindZero ? 0 : 1, 0);
     }
     mFirstPositionX = 0;
     mFirstPositionY = 0;
@@ -158,7 +158,7 @@ void TextPanel::SetupTwoMainCanvases(s32 firstPositionX, s32 firstPositionY, s32
     renderer = GetTextRenderer();
     firstEntryIndex = 0x13;
     canvas =
-        CreateCanvasFromEntry(renderer, (u32) func_02017a90_inline3(0x1d700), 0x12, 2, mMessages, &firstEntryIndex);
+        CreateCanvasFromEntry(renderer, func_02017a90_inline3(0x1d700), 0x12, 2, mMessages, &firstEntryIndex);
     if (canvas != NULL) {
         SetCanvasTileRecords(canvas, gTwoMainCanvasTileRecords, 5);
         canvas->mFirstLineRow = ComputeFirstLineRow(0x10, CountCanvasLines(canvas), 0);
@@ -168,7 +168,7 @@ void TextPanel::SetupTwoMainCanvases(s32 firstPositionX, s32 firstPositionY, s32
     secondEntryIndex = 0x14;
     CopyToArgumentText(renderer, 0, &gArgumentSourceText);
     canvas =
-        CreateCanvasFromEntry(renderer, (u32) func_02017a90_inline3(0x1db80), 0x12, 2, mMessages, &secondEntryIndex);
+        CreateCanvasFromEntry(renderer, func_02017a90_inline3(0x1db80), 0x12, 2, mMessages, &secondEntryIndex);
     if (canvas != NULL) {
         SetCanvasTileRecords(canvas, gTwoMainCanvasTileRecords, 5);
         canvas->mFirstLineRow = ComputeFirstLineRow(0x10, CountCanvasLines(canvas), 0);
@@ -192,7 +192,7 @@ void TextPanel::SetupSubCanvas(s32 *entryIndexPtr, s32 firstPositionX, s32 first
 
     mDrawFunc = &TextPanel::AddCanvasSubOamEntrySet;
     ResetOamEntries();
-    canvas = CreateCanvasFromEntry(GetTextRenderer(), (u32) func_02017a90_inline4(0x3000), 0x20, 4, mMessages,
+    canvas = CreateCanvasFromEntry(GetTextRenderer(), func_02017a90_inline4(0x3000), 0x20, 4, mMessages,
                                    entryIndexPtr);
     if (canvas != NULL) {
         SetCanvasTileRecords(canvas, gSubCanvasTileRecords, 4);
@@ -234,7 +234,7 @@ void TextPanel::AdvanceCycle() {
     cycleText.WriteCharacter(characterCode);
     TextRenderer *renderer = GetTextRenderer();
     Unk02015258 *canvas =
-        CreateCanvasFromText(renderer, (u32) func_02017a90_inline3(0x1c600), 2, 2, &cycleText, GetSecondFont());
+        CreateCanvasFromText(renderer, func_02017a90_inline3(0x1c600), 2, 2, &cycleText, GetSecondFont());
     if (canvas != NULL) {
         SetCanvasTileRecords(canvas, gCycleTileRecords, 1);
         canvas->mColorPaletteIndices[0] = 0xd;
@@ -254,7 +254,7 @@ void TextPanel::SetupMainCanvas(s32 *entryIndexPtr, u32 baseTile, u32 lhValue) {
 
     mDrawFunc = &TextPanel::AddCycleAndCanvasMainOamEntries;
     ResetOamEntries();
-    canvas = CreateCanvasFromEntry(GetTextRenderer(), (baseTile << 5) + 0x6400000, 0x1b, 0xc, mMessages, entryIndexPtr);
+    canvas = CreateCanvasFromEntry(GetTextRenderer(), OBJ_VRAM_U8 + (baseTile << 5), 0x1b, 0xc, mMessages, entryIndexPtr);
     if (canvas == NULL) {
         return;
     }

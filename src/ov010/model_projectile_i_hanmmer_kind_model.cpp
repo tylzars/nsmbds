@@ -32,8 +32,7 @@ BOOL IHanmmerKindModel::TryCreateModel() {
     return FALSE;
 }
 
-void IHanmmerKindModel::DrawProjectileModel(s32 projectileAddress) {
-    ModelProjectile *projectile = (ModelProjectile *) projectileAddress;
+void IHanmmerKindModel::DrawProjectileModel(ModelProjectile *projectile) {
     Vector drawPos;
     Vector *posAddress = &projectile->mPos;
     drawPos.x = posAddress->x;

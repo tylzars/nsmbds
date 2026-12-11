@@ -341,7 +341,7 @@ void MultiMissileScene::AdvanceEndTimerThenEnterResult() {
                 if (winningTeam == GetTeamOfPlayer(i)) {
                     throwerPtr->EnterWinnerState();
                 } else {
-                    throwerPtr->EnterLoserState((s16) poseOrderPtr->mPoseIndices[startPoseIndex]);
+                    throwerPtr->EnterLoserState(poseOrderPtr->mPoseIndices[startPoseIndex]);
                     startPoseIndex++;
                     if (startPoseIndex > 2) {
                         startPoseIndex = 0;
@@ -880,20 +880,20 @@ void Thrower::AdvanceRotationToFront() {
 }
 
 void Thrower::EnterLoserState(s32 poseIndex) {
-    s32 poseFile;
+    NNSG3dResFileHeader *poseFile;
     switch (poseIndex) {
         case 0:
-            poseFile = (s32) gLoserFirstAnmFile.mData;
+            poseFile = gLoserFirstAnmFile.mData;
             break;
         case 1:
-            poseFile = (s32) gLoserSecondAnmFile.mData;
+            poseFile = gLoserSecondAnmFile.mData;
             break;
         case 2:
         default:
-            poseFile = (s32) gLoserThirdAnmFile.mData;
+            poseFile = gLoserThirdAnmFile.mData;
             break;
     }
-    mBodyModel.StartAnimationBlend((NNSG3dResFileHeader *) poseFile, 0, 4, 0, 0x800, 0);
+    mBodyModel.StartAnimationBlend(poseFile, 0, 4, 0, 0x800, 0);
     mHandlerFunc = gAdvanceRotationToFrontInLoserFunc;
 }
 

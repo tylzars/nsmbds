@@ -12,8 +12,8 @@ class Process;
 typedef struct Unk0208b748 {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mX;
-    /* 08 */ void *mY;
-    /* 0c */ void *mZ;
+    /* 08 */ s32 mY;
+    /* 0c */ s32 mZ;
 } Unk0208b748;
 extern Unk0208b748 gZeroVector;
 

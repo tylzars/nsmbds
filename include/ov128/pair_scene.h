@@ -56,7 +56,7 @@ struct MistakeIcon {
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mSpeedPerCall;
     /* 0c */ u16 mAngle;
-    /* 0e */ u16 mTimer;
+    /* 0e */ s16 mTimer;
     /* 10 */ u8 mUnk_10;
     /* 11 */ u8 mUnk_11;
     /* 12 */ u8 mState;

@@ -43,8 +43,7 @@ BOOL FourthKindModel::TryCreateModel() {
     return FALSE;
 }
 
-void FourthKindModel::DrawProjectileModel(s32 projectileAddress) {
-    ModelProjectile *projectile = (ModelProjectile *) projectileAddress;
+void FourthKindModel::DrawProjectileModel(ModelProjectile *projectile) {
     Vector drawPos;
     Vector *posAddress = &projectile->mPos;
     drawPos.x = posAddress->x;

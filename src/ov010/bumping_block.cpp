@@ -22,7 +22,8 @@ void RecordContactSlotAndStrikeObject(BumpingBlock *block, ReactiveObject *touch
         s8 power = ((SlotPlayer *) touchingObject)->mPower;
         s8 slot = touchingObject->mOwnerSlot;
         if (power == 3) {
-            if ((u8) (gExecuteBlockedMask & 0x24)) {
+            u8 groupBits = gExecuteBlockedMask & 0x24;
+            if (groupBits) {
                 block->mHasGiantContact = 0;
             } else {
                 block->mUnk_40d[slot] = slot;
@@ -81,7 +82,8 @@ void RecordContactSlotAndMarkContent(BumpingBlock *block, ReactiveObject *touchi
         s8 power = ((SlotPlayer *) touchingObject)->mPower;
         s8 slot = touchingObject->mOwnerSlot;
         if (power == 3) {
-            if ((u8) (gExecuteBlockedMask & 0x24)) {
+            u8 groupBits = gExecuteBlockedMask & 0x24;
+            if (groupBits) {
                 block->mHasGiantContact = 0;
             } else {
                 block->mUnk_40d[slot] = slot;
@@ -123,7 +125,8 @@ void RecordStrikerSlotAndStartBump(BumpingBlock *block, ReactiveObject *touching
     s8 power = ((SlotPlayer *) touchingObject)->mPower;
     s8 slot = touchingObject->mOwnerSlot;
     if (power == 3) {
-        if ((u8) (gExecuteBlockedMask & 0x24)) {
+        u8 groupBits = gExecuteBlockedMask & 0x24;
+        if (groupBits) {
             block->mHasGiantContact = 0;
         } else {
             block->mUnk_40d[slot] = slot;
@@ -143,7 +146,8 @@ void RecordStrikerSlot(BumpingBlock *block, ReactiveObject *touchingObject) {
     s8 power = ((SlotPlayer *) touchingObject)->mPower;
     s8 slot = touchingObject->mOwnerSlot;
     if (power == 3) {
-        if ((u8) (gExecuteBlockedMask & 0x24)) {
+        u8 groupBits = gExecuteBlockedMask & 0x24;
+        if (groupBits) {
             block->mHasGiantContact = 0;
         } else {
             block->mUnk_40d[slot] = slot;
@@ -181,7 +185,7 @@ void BumpingBlock::KnockBackSlotPlayer(u32 slot) {
         return;
     }
     SlotPlayer *slotPlayer = GetObjectBySlot(slot);
-    u8 sideIndex = (((u32) (slotPlayer->mPos.x - mPos.x)) & 0x80000000) >> 31;
+    u8 sideIndex = (((slotPlayer->mPos.x - mPos.x)) & 0x80000000) >> 31;
     PlaneVector knockBackSpeed;
     knockBackSpeed.mX = gSignByDirection[sideIndex] * 0xc00;
     knockBackSpeed.mY = 0x3000;

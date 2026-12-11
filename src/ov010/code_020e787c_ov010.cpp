@@ -27,8 +27,7 @@ BOOL BoomerangKindModel::TryCreateModel() {
     return FALSE;
 }
 
-void BoomerangKindModel::DrawProjectileModel(s32 projectileAddress) {
-    ModelProjectile *projectile = (ModelProjectile *) projectileAddress;
+void BoomerangKindModel::DrawProjectileModel(ModelProjectile *projectile) {
     Vector drawPos;
     Vector *posAddress = &projectile->mPos;
     drawPos.x = posAddress->x;

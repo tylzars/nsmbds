@@ -33,8 +33,7 @@ BOOL Bone0KindModel::TryCreateModel() {
     return FALSE;
 }
 
-void Bone0KindModel::DrawProjectileModel(s32 projectileAddress) {
-    ModelProjectile *projectile = (ModelProjectile *) projectileAddress;
+void Bone0KindModel::DrawProjectileModel(ModelProjectile *projectile) {
     Vector drawPos;
     Vector *posAddress = &projectile->mPos;
     drawPos.x = posAddress->x;

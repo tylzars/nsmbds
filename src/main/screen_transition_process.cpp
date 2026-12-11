@@ -217,12 +217,12 @@ void SetupScreenTransitionAndFirstKind(void) {
     gIsRequestedObjectCreated = 0;
 }
 
-u32 CreateMainLoopRequestedObject(void) {
+Process *CreateMainLoopRequestedObject(void) {
     u16 requestedKind;
-    u32 requestedObject;
+    Process *requestedObject;
 
     if (gIsRequestedObjectCreated != 0 || gRequestedKind == 0x181) {
-        return 0;
+        return NULL;
     }
     requestedKind = gRequestedKind;
     gPreviousKind = gCurrentKind;
@@ -235,9 +235,9 @@ u32 CreateMainLoopRequestedObject(void) {
     if (requestedKind == 0x146) {
         UpdateSleepWhileStateThenForward(0x10101);
     }
-    requestedObject = (s32) CreateObjectOrNullIfEndRequested(gRequestedKind, gRequestedKindParam, 1);
+    requestedObject = CreateObjectOrNullIfEndRequested(gRequestedKind, gRequestedKindParam, 1);
     if (requestedObject == 0) {
-        return 0;
+        return NULL;
     }
     gRequestedKind = 0x181;
     gIsRequestedObjectCreated = 1;

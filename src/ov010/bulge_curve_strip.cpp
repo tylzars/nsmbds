@@ -140,7 +140,7 @@ void BulgeCurveStrip::AdvanceFirstQuarter() {
             mUpdateFunc = &BulgeCurveStrip::AdvanceWaveCycle;
         }
     } else {
-        s16 amplitude = (s16) mWaveAmplitude;
+        s16 amplitude = mWaveAmplitude;
         if (amplitude < 0) {
             amplitude = 0;
         }

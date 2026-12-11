@@ -4,6 +4,7 @@
 #include "types.h"
 #include "main/file_slot.h"
 struct OSThread;
+class Process;
 
 extern u16 gHeapOptionFlags;
 extern const s32 gIdentityAffineMatrix[4];
@@ -25,7 +26,7 @@ void SetupKindOverlayHooks(void);
 void NopAfterInitGlobalDefaults(void);
 void UpdateTouchRecords(void);
 void ResetOamBuffersWrapper(void);
-u32 CreateMainLoopRequestedObject(void);
+Process *CreateMainLoopRequestedObject(void);
 void AdvanceConnection(void);
 void WriteBgScrollThenBuildAndUploadOam(void);
 void InitTouchAndClearSourcePointers(void);

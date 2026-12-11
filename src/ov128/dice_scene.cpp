@@ -51,8 +51,8 @@ void *gDieImages[15] = {gImageEntryLists.mFirstFrameEntries,
 void **gValueImageLists[6] = {gValueImageList0, gValueImageList1, gValueImageList2,
                               gValueImageList3, gValueImageList4, gValueImageList5};
 
-static inline void func_020cbb68_v0_inline(u16 fillValue, void *baseAddress, u32 byteOffset, u32 clearSize) {
-    MIi_CpuClear16(fillValue, (void *) ((u32) baseAddress + byteOffset), clearSize);
+static inline void func_020cbb68_v0_inline(u16 fillValue, u8 *baseAddress, u32 byteOffset, u32 clearSize) {
+    MIi_CpuClear16(fillValue, baseAddress + byteOffset, clearSize);
 }
 
 static inline s32 func_ov128_020cd144_inline(void) {
@@ -73,7 +73,7 @@ s32 DiceScene::TryInitOnCreate() {
     void *subObjGraphics = LoadFileToHeapAndStoreCache(FILE_CARD_US_D_2D_MG_CARD_NCG_BIN);
     void *subObjPalette = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_NCL_BIN);
     UncompressToHalfwords(mainObjGraphics, OBJ_VRAM_PTR);
-    func_020cbb68_v0_inline(0, OBJ_VRAM_PTR, 0x3000, 0x1000);
+    func_020cbb68_v0_inline(0, OBJ_VRAM_U8, 0x3000, 0x1000);
     GX_LoadOBJPltt(mainObjPalette, 0, 32);
     UncompressToHalfwords(subObjGraphics, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(subObjPalette, 0, 256);

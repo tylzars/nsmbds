@@ -268,7 +268,7 @@ void ChainScene::InitChainsAndTarget() {
         } while (i < (a = gChainCount));
     }
     randomValue = AdvanceRandomAndSetCallerShifted();
-    a = (s32) randomValue * a >> 12;
+    a = randomValue * a >> 12;
     mTargetChain = &mChains[a];
     mTargetChain->mIsSilent = 0;
     mStartTimer = 60;
@@ -547,7 +547,7 @@ void Chain::InitAtAlternatingSide(s32 chainIndex) {
     for (s32 i = 1; i < 5; i++) {
         s32 j = i - 1;
         PlaneVector segmentOffset(0, (16 + i * 2) << 12);
-        Rotate(segmentOffset, (s16) (mSegmentAngle[j] + 8192));
+        Rotate(segmentOffset, (mSegmentAngle[j] + 8192));
         mSegmentAngle[i] = mSegmentAngle[j] + 8192;
         func_ov128_020d2ea4_inline(&mSegmentPos[i], ComputeSum(mSegmentPos[j], &segmentOffset.mX));
     }
@@ -1213,13 +1213,13 @@ void Chain::DrawSegments() {
         Rotate(offsetDirection, drawAngle);
         if (mIsStiff == 0) {
             if (i == 0) {
-                drawAngle += (s16) (data_02080304[((u16) segmentWaveAngle >> 4) * 2] >> 1);
+                drawAngle += (data_02080304[((u16) segmentWaveAngle >> 4) * 2] >> 1);
             } else {
                 drawAngle += (s16) data_02080304_inline1(data_02080304_inline2(segmentWaveAngle), 6144 - i * 512);
             }
         }
         if (gChainCount >= 6) {
-            drawAngle = (s16) (drawAngle & 0xfc00);
+            drawAngle = (drawAngle & 0xfc00);
         }
         func_ov128_020d1844_inline(
             &drawPos, offsetDirection.ComputeMultiplied(data_02080304[((u16) (segmentWaveAngle << 1) >> 4) * 2]));
@@ -1253,7 +1253,7 @@ void Chain::DrawSegments() {
                     headReactionImagePos.mY += drawPos.mY;
                     AddOamEntryWithScaleAndAngle(1, data_ov127_020b3ee4[reactionImageIndex],
                                                  headReactionImagePos.mX >> 12, headReactionImagePos.mY >> 12, -1, -1,
-                                                 4096, (u16) (drawAngle & 0xf800));
+                                                 4096, (drawAngle & 0xf800));
                 }
             }
         }
@@ -1280,7 +1280,7 @@ void Chain::DrawSegmentsInRow() {
         Rotate(offsetDirection, drawAngle);
         if (mIsStiff == 0) {
             if (i == 0) {
-                drawAngle += (s16) (data_02080304[((u16) segmentWaveAngle >> 4) * 2] >> 1);
+                drawAngle += (data_02080304[((u16) segmentWaveAngle >> 4) * 2] >> 1);
             } else {
                 drawAngle += (s16) data_02080304_inline1(data_02080304_inline2(segmentWaveAngle), 6144 - i * 512);
             }
@@ -1439,7 +1439,7 @@ void UpdateRiseMarker(s32 *secondsRemaining) {
                 gRiseMarker[i].mVelocityY -= 0x100;
                 if (gRiseMarker[i].mCounter != 0) {
                     gRiseMarker[i].mCounter--;
-                    if ((s32) (u8) gRiseMarker[i].mCounter < 0) {
+                    if ((s32) gRiseMarker[i].mCounter < 0) {
                         gRiseMarker[i].mCounter = 0;
                     }
                     return;
@@ -1449,7 +1449,7 @@ void UpdateRiseMarker(s32 *secondsRemaining) {
             } else if (gRiseMarker[i].mStep == 1) {
                 if (gRiseMarker[i].mCounter != 0) {
                     gRiseMarker[i].mCounter--;
-                    if ((s32) (u8) gRiseMarker[i].mCounter < 0) {
+                    if ((s32) gRiseMarker[i].mCounter < 0) {
                         gRiseMarker[i].mCounter = 0;
                     }
                     return;

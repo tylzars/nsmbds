@@ -282,7 +282,7 @@ void ResetTitleCharacter(TitleCharacter *titleCharacter) {
 }
 
 BOOL TitleCharacter::TryCreateModelsOrLocateTexture() {
-    return mModel.TryInitModel((u8) (mCreationParam & 1), 0);
+    return mModel.TryInitModel((mCreationParam & 1), 0);
 }
 
 s32 TitleCharacter::Release() {

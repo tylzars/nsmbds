@@ -687,9 +687,9 @@ void ShotScene::AddDroppedShot(s32 startColumn, s32 startRow, s32 isOddCount) {
             mThrownShots[shotIndex].mPosX = startColumn << 12;
             mThrownShots[shotIndex].mPosY = (startRow - 18) << 12;
             mThrownShots[shotIndex].mVelocityX =
-                (s32) (((s64) data_02080304[(mThrownShots[shotIndex].mAimAngle >> 4) * 2 + 1] * 0x2000 + 0x800) >> 12);
+                (((s64) data_02080304[(mThrownShots[shotIndex].mAimAngle >> 4) * 2 + 1] * 0x2000 + 0x800) >> 12);
             mThrownShots[shotIndex].mVelocityY =
-                (s32) (((s64) data_02080304[(mThrownShots[shotIndex].mAimAngle >> 4) * 2] * 0x2000 + 0x800) >> 12);
+                (((s64) data_02080304[(mThrownShots[shotIndex].mAimAngle >> 4) * 2] * 0x2000 + 0x800) >> 12);
             mThrownShots[shotIndex].mAcceleration = 0;
             StartSound2(NCS_SE_MGM_BALL_COUNT);
             return;

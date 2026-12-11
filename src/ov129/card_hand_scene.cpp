@@ -206,7 +206,7 @@ BOOL CardHandScene::IsAnotherRoundAllowed() {
             roundLimit = 7;
             break;
     }
-    return (u32) mScoredRoundCount < roundLimit;
+    return mScoredRoundCount < roundLimit;
 }
 
 BOOL CardHandScene::TryAllowSceneFinish(s32 callerState) {

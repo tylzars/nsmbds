@@ -83,7 +83,7 @@ void AddCenteredScreenOamEntry(u32 screenIndex, u32 centerX, u32 centerY, u32 ti
         entry = gOamBufferSecondScreen + j;
     }
     j = (attributes & 0xc000) >> 14;
-    centerY = (u32) (centerY - (GetOamHeight(j, (s32) (((u32) attributes & 0xc0000000) >> 30)) >> 1));
+    centerY = (u32) (centerY - (GetOamHeight(j, ((u32) attributes & 0xc0000000) >> 30) >> 1));
     centerY = (u32) centerY;
     k = func_020247c8_inline(((u32) attributes & 0xc0000000) >> 30, (s64) j, centerX);
     entry->mUnk_00 = k | (attributes | centerY & 0xff);

@@ -579,7 +579,7 @@ void CurveBand::Draw(Vector *pos, BandPoint *point, BandPoint *bandPointsEnd) {
     reg_G3_MTX_TRANS = 0;
     reg_G3_MTX_MODE = 2;
     SetTexImageParamAndPlttBase(&mTextureParams);
-    s32 halfWidth = (s8) mHalfWidth;
+    s32 halfWidth = mHalfWidth;
     s32 textureHeight = mTextureHeight;
     reg_G3_BEGIN_VTXS = mPrimitiveType;
     u16 segmentAngle = FX_Atan2Idx(pointOffset.mY, pointOffset.mX);

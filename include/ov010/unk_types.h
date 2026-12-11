@@ -392,7 +392,7 @@ public:
     KindModel();
     virtual ~KindModel();
     virtual BOOL TryCreateModel();
-    virtual void DrawProjectileModel(s32 a);
+    virtual void DrawProjectileModel(ModelProjectile *projectile);
     static void *operator new(unsigned long a);
 };
 
@@ -945,7 +945,7 @@ public:
     BoomerangKindModel();
     virtual ~BoomerangKindModel();
     virtual BOOL TryCreateModel();
-    virtual void DrawProjectileModel(s32 projectileAddress);
+    virtual void DrawProjectileModel(ModelProjectile *projectile);
 
     /* 04 */ ModelRender mModelRender;
 };
@@ -955,7 +955,7 @@ public:
     IHanmmerKindModel();
     virtual ~IHanmmerKindModel();
     virtual BOOL TryCreateModel();
-    virtual void DrawProjectileModel(s32 projectileAddress);
+    virtual void DrawProjectileModel(ModelProjectile *projectile);
 
     /* 04 */ ModelRender mModelRender;
 };
@@ -965,7 +965,7 @@ public:
     ThirdKindModel();
     virtual ~ThirdKindModel();
     virtual BOOL TryCreateModel();
-    virtual void DrawProjectileModel(s32 projectileAddress);
+    virtual void DrawProjectileModel(ModelProjectile *projectile);
 
     /* 04 */ ModelRender mModelRender;
 };
@@ -975,7 +975,7 @@ public:
     FourthKindModel();
     virtual ~FourthKindModel();
     virtual BOOL TryCreateModel();
-    virtual void DrawProjectileModel(s32 projectileAddress);
+    virtual void DrawProjectileModel(ModelProjectile *projectile);
 
     /* 04 */ ModelRender mModelRender;
 };
@@ -985,7 +985,7 @@ public:
     Bone0KindModel();
     virtual ~Bone0KindModel();
     virtual BOOL TryCreateModel();
-    virtual void DrawProjectileModel(s32 projectileAddress);
+    virtual void DrawProjectileModel(ModelProjectile *projectile);
 
     /* 04 */ ModelRender mModelRender;
 };

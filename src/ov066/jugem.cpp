@@ -954,9 +954,9 @@ void Jugem::ReactToPlayerAttack() {
     if (player->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
         player->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
     }
-    s32 chainCount = player->mAttackChainCount;
+    u32 chainCount = player->mAttackChainCount;
     AddScoreAtOffset(chainCount, 0, 0x18000, mOwnerSlot);
-    if ((u32) chainCount < 8) {
+    if (chainCount < 8) {
         StartSoundId(chainCount + 0x70, &mPos);
     } else {
         StartSoundId(SE_EMY_KAME_HIT_7, &mPos);

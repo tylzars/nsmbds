@@ -288,7 +288,7 @@ void ScreenTransition::UpdateWindowShape(s32 slot) {
             a = 4096 - mLevel[slot];
             reciprocal = FX_Div(0x1000, a);
             for (linePair = 0; linePair < 96; linePair++) {
-                b = (s32) ((s64) (96 - linePair) * reciprocal + 0x800 >> 12);
+                b = ((s64) (96 - linePair) * reciprocal + 0x800 >> 12);
                 if (b >= 192 || a == 0) {
                     inset = 128;
                 } else {

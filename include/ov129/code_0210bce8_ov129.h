@@ -11,7 +11,7 @@ struct HalfScaleMatrix {
 };
 
 struct PoseOrder {
-    /* 00 */ u16 mPoseIndices[3];
+    /* 00 */ s16 mPoseIndices[3];
 };
 
 struct LoserPoseOrders {

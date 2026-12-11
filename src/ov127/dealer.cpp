@@ -189,8 +189,8 @@ BOOL Dealer::LoadModelsAndStart() {
     mCharacterModel.StartAnimationBlend(mLuigiDWaitFile.mData, 0, 0, 0, 0x800, 0);
     SetIdentityMatrices();
     mUnk_08.x = gZeroVector.mX;
-    mUnk_08.y = (s32) gZeroVector.mY;
-    mUnk_08.z = (s32) gZeroVector.mZ;
+    mUnk_08.y = gZeroVector.mY;
+    mUnk_08.z = gZeroVector.mZ;
     mUnk_18.mAngleX = gZeroRotation.mAngleX;
     mUnk_18.mAngleY = gZeroRotation.mAngleY;
     mUnk_18.mAngleZ = gZeroRotation.mAngleZ;
@@ -603,8 +603,8 @@ void PathModel::LoadModelsAndStart() {
     mUnk_104.y = 0x1000;
     mUnk_104.z = 0x1000;
     mPos.x = gZeroVector.mX;
-    mPos.y = (s32) gZeroVector.mY;
-    mPos.z = (s32) gZeroVector.mZ;
+    mPos.y = gZeroVector.mY;
+    mPos.z = gZeroVector.mZ;
     mRotation.mAngleX = gZeroRotation.mAngleX;
     mRotation.mAngleY = gZeroRotation.mAngleY;
     mRotation.mAngleZ = gZeroRotation.mAngleZ;
