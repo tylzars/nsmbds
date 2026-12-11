@@ -267,7 +267,7 @@ gManualSelectionOamIndex kind:data(any) addr:0x0215b6a0
 @3757 kind:data(any) addr:0x0215b6a8 local
 gManualSelectionOamEntries kind:data(any) addr:0x0215b6b0
 @3785 kind:data(any) addr:0x0215b6b8 local
-data_ov052_0215b6c0 kind:data(any) addr:0x0215b6c0
+gKindRecord5 kind:data(any) addr:0x0215b6c0
 @3918 kind:data(any) addr:0x0215b6c8 local
 @3911 kind:data(any) addr:0x0215b6d0 local
 @3904 kind:data(any) addr:0x0215b6d8 local
@@ -349,7 +349,7 @@ gOtherWinsOamEntriesKindOne0 kind:data(any) addr:0x0215bb74
 @2053 kind:data(any) addr:0x0215bb84 local
 @2004 kind:data(any) addr:0x0215bb8c local
 gOtherWinsOamIndexIfLastWinner kind:data(any) addr:0x0215bb94
-data_ov052_0215bb9c kind:data(any) addr:0x0215bb9c
+gKindRecord10 kind:data(any) addr:0x0215bb9c
 gOwnWinsOamEntriesKindZero0 kind:data(any) addr:0x0215bba4
 gOwnWinsOamEntriesKindOne0 kind:data(any) addr:0x0215bbac
 @2088 kind:data(any) addr:0x0215bbb4 local
@@ -377,7 +377,7 @@ gSecondButtonOamEntries kind:data(word[24]) addr:0x0215bd54
 @2627 kind:data(any) addr:0x0215bdd4 local
 @2625 kind:data(any) addr:0x0215bddc local
 @2659 kind:data(any) addr:0x0215bde4 local
-data_ov052_0215bdec kind:data(any) addr:0x0215bdec
+gKindRecord6 kind:data(any) addr:0x0215bdec
 @2616 kind:data(any) addr:0x0215bdf4 local
 @2670 kind:data(any) addr:0x0215bdfc local
 @2681 kind:data(any) addr:0x0215be04 local
@@ -398,44 +398,44 @@ data_ov052_0215bdec kind:data(any) addr:0x0215bdec
 gAnchorEntry6 kind:data(any) addr:0x0215beec
 gButtonImage0Entries kind:data(any) addr:0x0215bef4
 gButtonImageOamSourceEntries kind:data(any) addr:0x0215befc
-data_ov052_0215bf18 kind:data(any) addr:0x0215bf18
-data_ov052_0215bf58 kind:data(any) addr:0x0215bf58
+gButtonImage4Entries kind:data(any) addr:0x0215bf18
+gButtonImage3Entries kind:data(any) addr:0x0215bf58
 gButtonImage1Entries kind:data(any) addr:0x0215bf98
 gButtonImage2Entries kind:data(any) addr:0x0215bfe8
-data_ov052_0215c038 kind:data(word[32]) addr:0x0215c038
-data_ov052_0215c0b8 kind:data(any) addr:0x0215c0b8
-data_ov052_0215c0c0 kind:data(any) addr:0x0215c0c0
-data_ov052_0215c0c8 kind:data(any) addr:0x0215c0c8
+gButtonImage5Entries kind:data(word[32]) addr:0x0215c038
+gFileTableSlot8Tables0Entry3 kind:data(any) addr:0x0215c0b8
+gFileTableSlot8Tables0Entry4 kind:data(any) addr:0x0215c0c0
+gFileTableSlot8Tables0Entry2 kind:data(any) addr:0x0215c0c8
 gFileTableSlot8Tables0Entry24 kind:data(any) addr:0x0215c0d0
 gFileTableSlot8Tables0Entry23 kind:data(any) addr:0x0215c0d8
-data_ov052_0215c0e0 kind:data(any) addr:0x0215c0e0
-data_ov052_0215c0e8 kind:data(any) addr:0x0215c0e8
-data_ov052_0215c0f0 kind:data(any) addr:0x0215c0f0
-data_ov052_0215c0f8 kind:data(any) addr:0x0215c0f8
-data_ov052_0215c100 kind:data(any) addr:0x0215c100
+gFileTableSlot8Tables0Entry1 kind:data(any) addr:0x0215c0e0
+gFileTableSlot8Tables0Entry0 kind:data(any) addr:0x0215c0e8
+gFileTableSlot8Tables0Entry19 kind:data(any) addr:0x0215c0f0
+gFileTableSlot8Tables0Entry18 kind:data(any) addr:0x0215c0f8
+gFileTableSlot8Tables0Entry17 kind:data(any) addr:0x0215c100
 gFileTableSlot8Tables0Entry16 kind:data(any) addr:0x0215c108
 gFileTableSlot8Tables0Entry15 kind:data(any) addr:0x0215c110
-data_ov052_0215c118 kind:data(any) addr:0x0215c118
+gFileTableSlot8Tables0Entry12 kind:data(any) addr:0x0215c118
 gFileTableSlot8Tables0Entry11 kind:data(any) addr:0x0215c120
 gFileTableSlot8Tables0Entry20 kind:data(any) addr:0x0215c128
-data_ov052_0215c130 kind:data(any) addr:0x0215c130
-data_ov052_0215c138 kind:data(any) addr:0x0215c138
-data_ov052_0215c140 kind:data(any) addr:0x0215c140
-data_ov052_0215c148 kind:data(any) addr:0x0215c148
-data_ov052_0215c150 kind:data(any) addr:0x0215c150
-data_ov052_0215c158 kind:data(any) addr:0x0215c158
+gFileTableSlot8Tables0Entry9 kind:data(any) addr:0x0215c130
+gFileTableSlot8Tables0Entry8 kind:data(any) addr:0x0215c138
+gFileTableSlot8Tables0Entry7 kind:data(any) addr:0x0215c140
+gFileTableSlot8Tables0Entry6 kind:data(any) addr:0x0215c148
+gFileTableSlot8Tables0Entry5 kind:data(any) addr:0x0215c150
+gFileTableSlot8Tables0Entry14 kind:data(any) addr:0x0215c158
 gLinkSessionCounterEntries kind:data(any) addr:0x0215c178
-data_ov052_0215c198 kind:data(any) addr:0x0215c198
+gFileTableSlot8Tables0Entry13 kind:data(any) addr:0x0215c198
 gFileTableSlot8Tables0Entry22 kind:data(any) addr:0x0215c1b8
 gFileTableSlot8Tables0Entry21 kind:data(any) addr:0x0215c1f8
 gFileTableSlot8Tables0 kind:data(word[25]) addr:0x0215c238
 gBoxContentEntry8 kind:data(any) addr:0x0215c29c
 gBoxContentEntry10 kind:data(any) addr:0x0215c2a4
 gProgressMarkerSourceEntries kind:data(any) addr:0x0215c2ac
-data_ov052_0215c2b4 kind:data(any) addr:0x0215c2b4
+gBoxContentEntry7 kind:data(any) addr:0x0215c2b4
 gBoxContentEntry11 kind:data(any) addr:0x0215c2bc
 gBoxContentEntry9 kind:data(any) addr:0x0215c2c4
-data_ov052_0215c2cc kind:data(any) addr:0x0215c2cc
+gBoxContentEntry6 kind:data(any) addr:0x0215c2cc
 gBoxFrameEntry1 kind:data(any) addr:0x0215c2dc
 gBoxHintAlternateEntries kind:data(any) addr:0x0215c2fc
 gSlotCharacterMarkerEntry1 kind:data(any) addr:0x0215c31c
@@ -449,17 +449,17 @@ gTransientFixedFrameEntryList kind:data(any) addr:0x0215c438
 gFileTableSlot11Tables3 kind:data(any) addr:0x0215c43c
 gDigit7OamEntries kind:data(any) addr:0x0215c440
 gDigit5OamEntries kind:data(any) addr:0x0215c448
-data_ov052_0215c450 kind:data(any) addr:0x0215c450
-data_ov052_0215c458 kind:data(any) addr:0x0215c458
-data_ov052_0215c460 kind:data(any) addr:0x0215c460
+gDigit1OamEntries kind:data(any) addr:0x0215c450
+gDigit0OamEntries kind:data(any) addr:0x0215c458
+gDigit3OamEntries kind:data(any) addr:0x0215c460
 gSlotValueFixedPosEntryLists kind:data(any) addr:0x0215c468
 gDigit8OamEntries kind:data(any) addr:0x0215c470
 gPickupCoinEntries kind:data(any) addr:0x0215c478
 gSlotValueBeforeDigit2Entries kind:data(any) addr:0x0215c480
 gSlotValueBeforeDigit1Entries kind:data(any) addr:0x0215c488
 gSlotValueBeforeDigit0Entries kind:data(any) addr:0x0215c490
-data_ov052_0215c498 kind:data(any) addr:0x0215c498
-data_ov052_0215c4a0 kind:data(any) addr:0x0215c4a0
+gDigit4OamEntries kind:data(any) addr:0x0215c498
+gDigit2OamEntries kind:data(any) addr:0x0215c4a0
 gTransientFixedFrameEntry0 kind:data(any) addr:0x0215c4a8
 gDigit9OamEntries kind:data(any) addr:0x0215c4b0
 gDigit6OamEntries kind:data(any) addr:0x0215c4b8
@@ -481,7 +481,7 @@ gCoinIconsOamEntries kind:data(any) addr:0x0215c634
 @4216 kind:data(any) addr:0x0215c664 local
 @4258 kind:data(any) addr:0x0215c66c local
 @4252 kind:data(any) addr:0x0215c674 local
-data_ov052_0215c67c kind:data(any) addr:0x0215c67c
+gKindRecord304 kind:data(any) addr:0x0215c67c
 @4282 kind:data(any) addr:0x0215c684 local
 @4276 kind:data(any) addr:0x0215c68c local
 @4234 kind:data(any) addr:0x0215c694 local

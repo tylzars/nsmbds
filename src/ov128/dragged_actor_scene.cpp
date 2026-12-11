@@ -42,7 +42,7 @@ Process *CreateDraggedActorScene() {
 
 s32 gDraggedActorSceneArchiveSlots[2] = {36, 47};
 
-KindTableRecord data_ov128_02100a34 = {{CreateDraggedActorScene, 357, 357}, 1, 30, gDraggedActorSceneArchiveSlots};
+KindTableRecord gKindRecord357 = {{CreateDraggedActorScene, 357, 357}, 1, 30, gDraggedActorSceneArchiveSlots};
 
 void EdgeShot::Clear() {
     mPos.mX = 0;

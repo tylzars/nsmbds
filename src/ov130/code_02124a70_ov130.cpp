@@ -459,7 +459,7 @@ void MaterialShapeModel::LocateModelAndTex(NNSG3dResFileHeader *modelFile, s32 m
 }
 
 void MaterialShapeModel::DrawMaterialShape(void *matrix, s32 b, void *threeWords, s32 materialIndex, s32 shapeIndex) {
-    NNS_G3dGeBufferOP_N(0x17, &data_027e0114, 12);
+    NNS_G3dGeBufferOP_N(0x17, &gCameraMatrix, 12);
     NNS_G3dGeBufferOP_N(0x19, matrix, 12);
     if (threeWords != NULL) {
         NNS_G3dGeBufferOP_N(0x1b, threeWords, 3);

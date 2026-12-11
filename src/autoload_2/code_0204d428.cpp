@@ -28,7 +28,7 @@ void StopMatchingSeqArcSlots(s32 a, s32 b) {
     s32 i;
     SeqArcSlot *slot;
 
-    if (data_0208fbbc == 0 && data_0208fba8 == 0) {
+    if (gFileSoundInitDone == 0 && gSoundSetupDone == 0) {
         return;
     }
     slot = gSeqArcSlots;
@@ -46,7 +46,7 @@ void StopAllSeqArcSlots(s32 fadeSteps) {
     s32 i;
     SeqArcSlot *slot;
 
-    if (data_0208fbbc == 0 && data_0208fba8 == 0) {
+    if (gFileSoundInitDone == 0 && gSoundSetupDone == 0) {
         return;
     }
     slot = gSeqArcSlots;
@@ -63,7 +63,7 @@ void SetAndMovePlayerVolume(s32 volume, s32 steps) {
     if (IsCurrentSeqHandleSet() == 0) {
         return;
     }
-    NNS_SndPlayerMoveVolume(&data_0208fc08[data_0208fbf8].mUnk_00, gPlayerVolume, steps);
+    NNS_SndPlayerMoveVolume(&gSeqPlayerSlots[gCurrentSeqPlayerIndex].mUnk_00, gPlayerVolume, steps);
 }
 
 void SetCaptureOutputEffectUnguarded(u32 type) {
@@ -120,7 +120,7 @@ void CopySeqVariables(s32 *out) {
     if (IsCurrentSeqHandleSet() == 0) {
         return;
     }
-    s = data_0208fbd8;
+    s = gCurrentSeqNo;
     if (s == 13 || s == 100 || s == 101 || s == 102 || s == 103 || s == 104 || s == 106 || s == 107 || s == 6 ||
         s == 11 || s == 9 || s == 12 || s == 14 || s == 24 || s == 26) {
         for (i = 0; i < 4; i++) {
@@ -153,7 +153,7 @@ void SetCurrentSoundArchive(s32 archiveChoice) {
     switch (archiveChoice) {
         case 0:
             gCurrentSoundArchive = NNS_SndArcSetCurrent(&gFileSndArc);
-            data_0208fba8 = 1;
+            gSoundSetupDone = 1;
             break;
         case 1:
             gCurrentSoundArchive = NNS_SndArcSetCurrent(&gOnMemorySndArc);
@@ -176,13 +176,13 @@ s32 CreatePlayerHeapAndSaveState(void) {
 
 void SetTrackMuteByFlag(s32 flag) {
     gTrackMuteFlag = flag;
-    if (data_0208fbd8 != 0x6b) {
+    if (gCurrentSeqNo != 0x6b) {
         return;
     }
     if (flag != 0) {
-        NNS_SndPlayerSetTrackMuteEx(&data_0208fc08[data_0208fbf8].mUnk_00, 0xffff, 0);
+        NNS_SndPlayerSetTrackMuteEx(&gSeqPlayerSlots[gCurrentSeqPlayerIndex].mUnk_00, 0xffff, 0);
     } else {
-        NNS_SndPlayerSetTrackMuteEx(&data_0208fc08[data_0208fbf8].mUnk_00, 0x102, 1);
+        NNS_SndPlayerSetTrackMuteEx(&gSeqPlayerSlots[gCurrentSeqPlayerIndex].mUnk_00, 0x102, 1);
     }
 }
 

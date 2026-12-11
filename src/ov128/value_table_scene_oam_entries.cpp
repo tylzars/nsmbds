@@ -16,7 +16,7 @@ OamSourceEntry gValueTableScene2Entries[17] = {
     {0x801840f0, 0x1b}, {0x81f84000, 0x3b},      {0x81f840f0, 0x1b}, {0x81d84000, 0x3b}, {0x81d840f0, 0x1b},
     {0x81b84000, 0x3a}, {0x81b840f0, 0x1a},      {0x401b400b, 0xb0}, {0x41fb400b, 0xb0}, {0x41db400b, 0xb0},
     {0x41bb400b, 0xb0}, {0x803b80f3, 0xffff0052}};
-OamSourceEntry data_ov128_0210106c[17] = {
+OamSourceEntry gValueTableScene3Entries[17] = {
     {0x81e240fa, 0x1040}, {0x800240fa, 0x1044},    {0x403a0002, 0x103e}, {0x403a00f2, 0x101e}, {0x801a4002, 0x103b},
     {0x801a40f2, 0x101b}, {0x81fa4002, 0x103b},    {0x81fa40f2, 0x101b}, {0x81da4002, 0x103b}, {0x81da40f2, 0x101b},
     {0x81ba4002, 0x103a}, {0x81ba40f2, 0x101a},    {0x401b400b, 0xb0},   {0x41fb400b, 0xb0},   {0x41db400b, 0xb0},
@@ -25,18 +25,18 @@ OamSourceEntry gValueTableScene7Entries[12] = {{0x81e240f6, 0x10c0}, {0x800240f6
                                                {0x1a4002, 0x10be},   {0x81fa40f2, 0x107b}, {0x41fa4002, 0x10bb},
                                                {0x81da40f2, 0x107a}, {0x41da4002, 0x10ba}, {0x401b00f3, 0x72},
                                                {0x1b4003, 0xb2},     {0x41fb4003, 0xb0},   {0x41db4003, 0xffff00b0}};
-OamSourceEntry data_ov128_02100ec4[12] = {{0x81e240f6, 0x1080}, {0x800240f6, 0x1084}, {0x401a00f2, 0x1078},
-                                          {0x1a4002, 0x10b8},   {0x81fa40f2, 0x1075}, {0x41fa4002, 0x10b5},
-                                          {0x81da40f2, 0x1074}, {0x41da4002, 0x10b4}, {0x401b00f3, 0x72},
-                                          {0x1b4003, 0xb2},     {0x41fb4003, 0xb0},   {0x41db4003, 0xffff00b0}};
+OamSourceEntry gValueTableScene5Entries[12] = {{0x81e240f6, 0x1080}, {0x800240f6, 0x1084}, {0x401a00f2, 0x1078},
+                                               {0x1a4002, 0x10b8},   {0x81fa40f2, 0x1075}, {0x41fa4002, 0x10b5},
+                                               {0x81da40f2, 0x1074}, {0x41da4002, 0x10b4}, {0x401b00f3, 0x72},
+                                               {0x1b4003, 0xb2},     {0x41fb4003, 0xb0},   {0x41db4003, 0xffff00b0}};
 OamSourceEntry gValueTableScene6Entries[12] = {{0x81e040f4, 0xc0}, {0x800040f4, 0xc4}, {0x401800f0, 0x7e},
                                                {0x184000, 0xbe},   {0x81f840f0, 0x7b}, {0x41f84000, 0xbb},
                                                {0x81d840f0, 0x7a}, {0x41d84000, 0xba}, {0x401b00f3, 0x72},
                                                {0x1b4003, 0xb2},   {0x41fb4003, 0xb0}, {0x41db4003, 0xffff00b0}};
-OamSourceEntry data_ov128_02100f84[12] = {{0x81e040f4, 0x80}, {0x800040f4, 0x84}, {0x401800f0, 0x78},
-                                          {0x184000, 0xb8},   {0x81f840f0, 0x75}, {0x41f84000, 0xb5},
-                                          {0x81d840f0, 0x74}, {0x41d84000, 0xb4}, {0x401b00f3, 0x72},
-                                          {0x1b4003, 0xb2},   {0x41fb4003, 0xb0}, {0x41db4003, 0xffff00b0}};
+OamSourceEntry gValueTableScene4Entries[12] = {{0x81e040f4, 0x80}, {0x800040f4, 0x84}, {0x401800f0, 0x78},
+                                               {0x184000, 0xb8},   {0x81f840f0, 0x75}, {0x41f84000, 0xb5},
+                                               {0x81d840f0, 0x74}, {0x41d84000, 0xb4}, {0x401b00f3, 0x72},
+                                               {0x1b4003, 0xb2},   {0x41fb4003, 0xb0}, {0x41db4003, 0xffff00b0}};
 OamSourceEntry *gValueTableSceneOamEntryTable[8] = {
-    gValueTableScene0Entries, gValueTableScene1Entries, gValueTableScene2Entries, data_ov128_0210106c,
-    data_ov128_02100f84,      data_ov128_02100ec4,      gValueTableScene6Entries, gValueTableScene7Entries};
+    gValueTableScene0Entries, gValueTableScene1Entries, gValueTableScene2Entries, gValueTableScene3Entries,
+    gValueTableScene4Entries, gValueTableScene5Entries, gValueTableScene6Entries, gValueTableScene7Entries};

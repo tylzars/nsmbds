@@ -27,7 +27,7 @@ u16 gPartQuadBarLastPartKinds[26] = {2, 0, 2, 0, 1, 0, 0, 1, 2, 2, 2, 0, 1, 1, 0
 
 u16 gPartQuadBarFirstPartKinds[26] = {0, 2, 2, 0, 0, 1, 0, 2, 1, 2, 0, 2, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0};
 
-ProcessKindRecord data_ov010_0212704c = {{CreateTiledPartQuadBar, 0xd3, 0x101}, NULL};
+ProcessKindRecord gKindRecord211 = {{CreateTiledPartQuadBar, 0xd3, 0x101}, NULL};
 
 static inline void SetBoundsSizesFromLength(TiledPartQuadBar *bar, s32 length) {
     length = (length >> 12) << 1;

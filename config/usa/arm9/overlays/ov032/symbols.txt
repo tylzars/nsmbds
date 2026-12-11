@@ -67,8 +67,8 @@ gVPakkunNodeAngleXTargets kind:data(any) addr:0x02143938
 @3754 kind:data(any) addr:0x021439b0 local
 @3806 kind:data(any) addr:0x021439b8 local
 @3420 kind:data(any) addr:0x021439c0 local
-data_ov032_021439c8 kind:data(any) addr:0x021439c8
-data_ov032_021439d4 kind:data(any) addr:0x021439d4
-data_ov032_021439e0 kind:data(any) addr:0x021439e0
-data_ov032_021439ec kind:data(any) addr:0x021439ec ambiguous
+gKindRecord23 kind:data(any) addr:0x021439c8
+gKindRecord24 kind:data(any) addr:0x021439d4
+gKindRecord25 kind:data(any) addr:0x021439e0
+gKindRecord26 kind:data(any) addr:0x021439ec ambiguous
 _ZTV7VPakkun kind:data(word[69]) addr:0x021439f8

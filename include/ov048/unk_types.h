@@ -14,7 +14,7 @@ typedef BOOL (BalanceA::*BalanceAFn)(s32);
 typedef BOOL (SurfaceRebounder::*SurfaceRebounderFn)();
 
 extern const u16 gWRiftTiltAngleLimits[4];
-extern const u16 data_ov048_02148700[2];
+extern const u16 gSurfaceRebounderOamFlagsByAtEndPos[2];
 extern const u16 gSurfaceRebounderImageIndices[16];
 extern const s32 gSurfaceRebounderLaunchValues[25];
 extern const ColliderParams gSurfaceRebounderColliderParams;

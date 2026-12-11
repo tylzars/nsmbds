@@ -4,4 +4,4 @@
 
 struct KindTableRecord;
 
-extern KindTableRecord data_ov128_020ff3a8;
+extern KindTableRecord gKindRecord346;

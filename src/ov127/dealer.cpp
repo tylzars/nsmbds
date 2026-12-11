@@ -781,7 +781,7 @@ void Camera::RefreshMatrices() {
     NNS_G3dGlb.mCamPos = mCamPos;
     NNS_G3dGlb.mCamUp = *&upDirection;
     NNS_G3dGlb.mCamTarget = mCamTarget;
-    G3i_LookAt_(&mCamPos, &upDirection, &mCamTarget, 0, &data_027e0114);
+    G3i_LookAt_(&mCamPos, &upDirection, &mCamTarget, 0, &gCameraMatrix);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xe8;
     WriteMatrixAndInverse(&mViewMatrix);
 }

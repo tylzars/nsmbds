@@ -371,7 +371,7 @@ void NNSi_G3dFuncSbc_BB(Unk02058424 *state, u32 mode) {
             MTX_Copy43To44_(NNS_G3dGlbGetWV(), &t1);
             MTX_Concat44(&c, &t1, &c);
         } else if (NNS_G3dGlb.mFlag & 2) {
-            MTX_Copy43To44_(&data_027e0114, &t2);
+            MTX_Copy43To44_(&gCameraMatrix, &t2);
             MTX_Concat44(&c, &t2, &c);
         }
         g0[0] = c.mRows[3].x;
@@ -467,7 +467,7 @@ void NNSi_G3dFuncSbc_BBY(Unk02058424 *state, u32 mode) {
             MTX_Copy43To44_(NNS_G3dGlbGetWV(), &t1);
             MTX_Concat44(&c, &t1, &c);
         } else if (NNS_G3dGlb.mFlag & 2) {
-            MTX_Copy43To44_(&data_027e0114, &t2);
+            MTX_Copy43To44_(&gCameraMatrix, &t2);
             MTX_Concat44(&c, &t2, &c);
         }
         g0[0] = c.mRows[3].x;
@@ -726,11 +726,11 @@ void NNSi_G3dFuncSbc_ENVMAP(Unk02058424 *state) {
             lc = 3;
             NNS_G3dGeBufferOP_N(16, &lc, 1);
             if (NNS_G3dGlb.mFlag & 1) {
-                NNS_G3dGeBufferOP_N(26, &data_027e0114, 9);
+                NNS_G3dGeBufferOP_N(26, &gCameraMatrix, 9);
                 NNS_G3dGeBufferOP_N(26, &data_027e0184, 9);
                 NNS_G3dGeBufferOP_N(26, m, 9);
             } else if (NNS_G3dGlb.mFlag & 2) {
-                NNS_G3dGeBufferOP_N(26, &data_027e0114, 9);
+                NNS_G3dGeBufferOP_N(26, &gCameraMatrix, 9);
                 NNS_G3dGeBufferOP_N(26, m, 9);
             } else {
                 NNS_G3dGeBufferOP_N(26, m, 9);

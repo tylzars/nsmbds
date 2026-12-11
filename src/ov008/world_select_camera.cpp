@@ -82,7 +82,7 @@ s32 WorldSelectCamera::DrawObject() {
     NNS_G3dGlb.mCamPos = *camPos;
     NNS_G3dGlb.mCamUp = *camUp;
     NNS_G3dGlb.mCamTarget = *camTarget;
-    G3i_LookAt_(camPos, camUp, camTarget, 0, &data_027e0114);
+    G3i_LookAt_(camPos, camUp, camTarget, 0, &gCameraMatrix);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xe8;
     return CameraProcess::DrawObject();
 }

@@ -14,7 +14,7 @@
 
 const s32 gVPakkunMoveVelocities[2] = {0x1000, -0x1000};
 const s16 gVPakkunTimerFrameCounts[2] = {0x30, 0x60};
-ProcessKindRecord data_ov032_021439e0 = {{CreateVPakkun, 0x19, 0x21}, LoadVPakkunFiles};
+ProcessKindRecord gKindRecord25 = {{CreateVPakkun, 0x19, 0x21}, LoadVPakkunFiles};
 const s16 gVPakkunAngleYPerCall[2] = {0x600, -0x600};
 const s16 gVPakkunAngleZByKindIndex[4] = {0, -0x8000, -0x4000, 0x4000};
 const Vec3 gVPakkunLocalPoint = {0, 0xc000, 0};
@@ -24,13 +24,13 @@ const s32 gVPakkunCoinOffsetsY[4] = {0x20000, -0x30000, -0x8000, -0x8000};
 const s32 gVPakkunSecondColliderOffsetsX[4] = {0, 0, 0x8000, -0x8000};
 const s32 gVPakkunCoinVelocityXByKind[4] = {0, 0, 0x1000, -0x1000};
 const s32 gVPakkunSecondColliderOffsetsY[4] = {0, -0x10000, -0x8000, -0x8000};
-ProcessKindRecord data_ov032_021439c8 = {{CreateVPakkunKind23, 0x17, 0x1f}, LoadVPakkunFiles};
+ProcessKindRecord gKindRecord23 = {{CreateVPakkunKind23, 0x17, 0x1f}, LoadVPakkunFiles};
 const s32 gVPakkunCenterOffsetsY[4] = {0x10000, -0x10000, 0, 0};
 const s32 gVPakkunTileCheckOffsetsX[4] = {0, 0, 0x18000, -0x18000};
 const s32 gVPakkunTileCheckOffsetsY[4] = {0x18000, -0x18000, 0, 0};
 const s32 gVPakkunCenterOffsetsX[4] = {0, 0, 0x10000, -0x10000};
 const s32 gVPakkunCoinVelocityYByKind[4] = {0x1800, 0, 0, 0};
-ProcessKindRecord data_ov032_021439d4 = {{CreateVPakkunKind24, 0x18, 0x20}, LoadVPakkunFiles};
+ProcessKindRecord gKindRecord24 = {{CreateVPakkunKind24, 0x18, 0x20}, LoadVPakkunFiles};
 const ColliderParams gVPakkunColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
                                                0, 0x93,   -2,     2,      ResolveEnemyOrPlayerContact};
 
@@ -82,7 +82,7 @@ void VPakkun::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-ProcessKindRecord data_ov032_021439ec = {{CreateVPakkunKind26, 0x1a, 0x22}, LoadVPakkunFiles};
+ProcessKindRecord gKindRecord26 = {{CreateVPakkunKind26, 0x1a, 0x22}, LoadVPakkunFiles};
 
 void VPakkun::RefreshFacingAndYaw() {
     if ((mKindIndex & 2) != 0) {

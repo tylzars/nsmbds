@@ -464,5 +464,5 @@ ChildBlockParentFn gFrameOnlyFuncEntry = &ChildBlockParent::AdvanceFrameOnly;
 ChildBlockParentFn gUntilNoRegisteredIdsFuncEntry = &ChildBlockParent::AdvanceUntilNoRegisteredIds;
 ChildBlockParentFn gRequestEndAfterFirstTimerFuncEntry = &ChildBlockParent::AdvanceRequestEndAfterFirstTimer;
 
-ProcessKindRecord data_ov123_0218f3e8 = {{CreateChildBlockParent, 0x86, 0x98}, LoadKinojiFilesAndObjVramFiles};
+ProcessKindRecord gKindRecord134 = {{CreateChildBlockParent, 0x86, 0x98}, LoadKinojiFilesAndObjVramFiles};
 const u32 gContentChildStartValueByItem[6] = {1, 1, 1, 2, 3, 4};

@@ -8,7 +8,7 @@
 #include "main/code_020204d0.h"
 #include "ov010/cross_watcher.h"
 
-ProcessKindRecord data_ov010_02125088 = {{CreateCrossWatcher, 0x31, 0x3f}, 0};
+ProcessKindRecord gKindRecord49 = {{CreateCrossWatcher, 0x31, 0x3f}, 0};
 
 Process *CreateCrossWatcher(void) {
     return new CrossWatcher();

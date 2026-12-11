@@ -45,7 +45,7 @@ typedef struct Unk0208fc08 {
     /* 0c */ u32 mUnk_0c;
 } Unk0208fc08;
 
-extern Unk0208fc08 data_0208fc08[];
+extern Unk0208fc08 gSeqPlayerSlots[];
 extern Unk0208fc08 data_0208fc18;
 
 typedef struct NNSSndPlayer {

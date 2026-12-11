@@ -118,5 +118,5 @@ extern const s32 gContentBlockEntryIndexByBlockKind[9];
 extern u8 gContentKindFlags[32];
 extern ContentBlockFn gBumpDownFuncEntry;
 extern ContentBlockFn gBumpUpFuncEntry;
-extern ContentBlockFn data_ov010_02129358;
+extern ContentBlockFn gUnreadIncrementStepOnceFuncEntry;
 extern ContentBlockFn gOrbitFuncEntry;

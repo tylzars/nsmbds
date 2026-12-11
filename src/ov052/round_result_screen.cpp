@@ -80,7 +80,7 @@ inline RoundResultScreenFn RoundResultScreen::GetButtonOffsetShrinkFunc() {
     return &RoundResultScreen::AdvanceButtonOffsetShrink;
 }
 
-ProcessKind data_ov052_0215bb9c = {CreateRoundResultScreen, 0xa, 0x11};
+ProcessKind gKindRecord10 = {CreateRoundResultScreen, 0xa, 0x11};
 inline RoundResultScreenFn RoundResultScreen::GetDrawWinsAndButtonsFunc() {
     return &RoundResultScreen::DrawWinsAndButtons;
 }

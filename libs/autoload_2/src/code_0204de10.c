@@ -11,14 +11,14 @@ char data_02085310[] = "/sound_data.sdat";
 s32 ResumeCurrentSeqAndStopSecondSeq(s32 a, s32 b) {
     s32 i;
 
-    if (data_0208fbbc == 0) {
+    if (gFileSoundInitDone == 0) {
         return 0;
     }
     if (IsCurrentSeqHandleSet()) {
-        NNS_SndPlayerPause(&data_0208fc08[data_0208fbf8].mUnk_00, 0);
-        i = data_0208fbf8;
-        data_0208fc08[i].mUnk_04 = 0;
-        NNS_SndPlayerMoveVolume(&data_0208fc08[i].mUnk_00, gPlayerVolume, a);
+        NNS_SndPlayerPause(&gSeqPlayerSlots[gCurrentSeqPlayerIndex].mUnk_00, 0);
+        i = gCurrentSeqPlayerIndex;
+        gSeqPlayerSlots[i].mUnk_04 = 0;
+        NNS_SndPlayerMoveVolume(&gSeqPlayerSlots[i].mUnk_00, gPlayerVolume, a);
     }
     NNS_SndPlayerStopSeq(&data_0208fc18.mUnk_00, b);
     data_0208fc18.mUnk_08 = 0;
@@ -29,50 +29,50 @@ s32 StartSeqInPlayerSlot(s32 a) {
     s32 i;
     Unk0208fc08 *p;
 
-    if (data_0208fbbc == 0) {
+    if (gFileSoundInitDone == 0) {
         return 0;
     }
     if (data_0208fba0 != 0) {
         return 1;
     }
-    i = data_0208fbf8;
-    if (!(data_0208fbd8 == a && IsCurrentSeqHandleSet()) && a != 2 && a != 18 && a != 3) {
-        i = WrapValueOnceIntoRange(data_0208fbf8 + 1, 0, 1);
-        p = &data_0208fc08[i];
+    i = gCurrentSeqPlayerIndex;
+    if (!(gCurrentSeqNo == a && IsCurrentSeqHandleSet()) && a != 2 && a != 18 && a != 3) {
+        i = WrapValueOnceIntoRange(gCurrentSeqPlayerIndex + 1, 0, 1);
+        p = &gSeqPlayerSlots[i];
         NNS_SndPlayerStopSeq(&p->mUnk_00, 30);
-        if (data_0208fbd8 == -1 || a == 4 || a == 28 || a == 5 || a == 20 || a == 22 || a == 19 || a == 111 || a == 33
-            || a == 34 || a == 108 || a == 8) {
+        if (gCurrentSeqNo == -1 || a == 4 || a == 28 || a == 5 || a == 20 || a == 22 || a == 19 || a == 111 ||
+            a == 33 || a == 34 || a == 108 || a == 8) {
             NNS_SndArcPlayerStartSeq(p, a);
             gTempoRaised = 0;
             gSeqStartDelayCount = -1;
         } else {
             gSeqStartDelayCount = 30;
         }
-        data_0208fc08[i].mUnk_08 = 1;
+        gSeqPlayerSlots[i].mUnk_08 = 1;
     } else if (a == 2 || a == 3 || a == 18) {
-        i = WrapValueOnceIntoRange(data_0208fbf8 + 1, 0, 1);
-        p = &data_0208fc08[i];
+        i = WrapValueOnceIntoRange(gCurrentSeqPlayerIndex + 1, 0, 1);
+        p = &gSeqPlayerSlots[i];
         NNS_SndPlayerStopSeq(&p->mUnk_00, 1);
         NNS_SndArcPlayerStartSeq(p, a);
         gTempoRaised = 0;
-        data_0208fc08[i].mUnk_08 = 1;
+        gSeqPlayerSlots[i].mUnk_08 = 1;
         gSeqStartDelayCount = -1;
     } else if (IsCurrentSeqHandleSet()) {
-        if (data_0208fc08[i].mUnk_04 != 0) {
-            NNS_SndPlayerPause(&data_0208fc08[i].mUnk_00, 0);
+        if (gSeqPlayerSlots[i].mUnk_04 != 0) {
+            NNS_SndPlayerPause(&gSeqPlayerSlots[i].mUnk_00, 0);
         }
     }
-    data_0208fc08[i].mUnk_04 = 0;
+    gSeqPlayerSlots[i].mUnk_04 = 0;
     if (data_0208fbe8 != 0) {
         SetAndMovePlayerVolume(0, 0);
     }
-    data_0208fbf8 = i;
-    data_0208fbd8 = a;
+    gCurrentSeqPlayerIndex = i;
+    gCurrentSeqNo = a;
     if (a == 107) {
         if (gTrackMuteFlag != 0) {
-            NNS_SndPlayerSetTrackMuteEx(&data_0208fc08[i].mUnk_00, 0xffff, 0);
+            NNS_SndPlayerSetTrackMuteEx(&gSeqPlayerSlots[i].mUnk_00, 0xffff, 0);
         } else {
-            NNS_SndPlayerSetTrackMuteEx(&data_0208fc08[i].mUnk_00, 0x102, 1);
+            NNS_SndPlayerSetTrackMuteEx(&gSeqPlayerSlots[i].mUnk_00, 0x102, 1);
         }
     }
     for (i = 0; i < 4; i++) {
@@ -90,10 +90,10 @@ s32 SetSeqTempoRatio(s32 a) {
         if (!IsCurrentSeqHandleSet()) {
             return 0;
         }
-        if (data_0208fbd8 == 111) {
+        if (gCurrentSeqNo == 111) {
             return 0;
         }
-        p = &data_0208fc08[data_0208fbf8];
+        p = &gSeqPlayerSlots[gCurrentSeqPlayerIndex];
         data_0208530c = a;
     }
     return func_0204e4d0(p, a);
@@ -120,21 +120,21 @@ void SetCurrentSeqPaused(s32 a) {
     if (!IsCurrentSeqHandleSet()) {
         return;
     }
-    NNS_SndPlayerPause(&data_0208fc08[data_0208fbf8].mUnk_00, a);
-    data_0208fc08[data_0208fbf8].mUnk_04 = a;
+    NNS_SndPlayerPause(&gSeqPlayerSlots[gCurrentSeqPlayerIndex].mUnk_00, a);
+    gSeqPlayerSlots[gCurrentSeqPlayerIndex].mUnk_04 = a;
     func_0205dd5c(a);
 }
 
 void StopCurrentSeqAndClearState(s32 a) {
-    data_0208fc08[data_0208fbf8].mUnk_04 = 0;
-    data_0208fc08[data_0208fbf8].mUnk_08 = 0;
+    gSeqPlayerSlots[gCurrentSeqPlayerIndex].mUnk_04 = 0;
+    gSeqPlayerSlots[gCurrentSeqPlayerIndex].mUnk_08 = 0;
     if (IsCurrentSeqHandleSet()) {
-        NNS_SndPlayerStopSeq(&data_0208fc08[data_0208fbf8].mUnk_00, a);
+        NNS_SndPlayerStopSeq(&gSeqPlayerSlots[gCurrentSeqPlayerIndex].mUnk_00, a);
     }
 }
 
 BOOL IsCurrentSeqHandleSet(void) {
-    return data_0208fc08[data_0208fbf8].mUnk_00.mPlayer != 0;
+    return gSeqPlayerSlots[gCurrentSeqPlayerIndex].mUnk_00.mPlayer != 0;
 }
 
 SeqArcSlot *func_0204e358(s32 a) {
@@ -178,7 +178,7 @@ s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c) {
     s32 v;
     s32 w;
 
-    if (data_0208fbbc == 0 && data_0208fba8 == 0) {
+    if (gFileSoundInitDone == 0 && gSoundSetupDone == 0) {
         return 0;
     }
     if (gSoundCharacterIndex != 0) {

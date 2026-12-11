@@ -1944,11 +1944,11 @@ data_ov010_02124484 kind:data(word[67]) addr:0x02124484
 gTimedBumpRecord kind:data(any) addr:0x021245a8
 _ZTV9TimedBump kind:data(word[69]) addr:0x021245b4
 gAttributeRectMarkerRecord kind:data(any) addr:0x021246c8
-data_ov010_021246d4 kind:data(any) addr:0x021246d4
+gKindRecord271 kind:data(any) addr:0x021246d4
 gAttributeEdgeMarkerRightRecord kind:data(any) addr:0x021247f4
 gAttributeEdgeMarkerLeftRecord kind:data(any) addr:0x02124800
 gAttributeEdgeRowMarkerRecord kind:data(any) addr:0x02124920
-data_ov010_0212492c kind:data(any) addr:0x0212492c
+gKindRecord283 kind:data(any) addr:0x0212492c
 gAttributeEdgeRowMarkerRightRecord kind:data(any) addr:0x02124938
 gAttributeEdgeRowMarkerLeftRecord kind:data(any) addr:0x02124944
 gScrollZoneMarkerRecord kind:data(any) addr:0x02124a64
@@ -1988,7 +1988,7 @@ gRowCountByKind kind:data(any) addr:0x02124f04
 gQuadHeightByKind kind:data(any) addr:0x02124f20
 gColumnCountByKind kind:data(any) addr:0x02124f3c
 gAlphaByKind kind:data(any) addr:0x02124f58
-data_ov010_02125088 kind:data(any) addr:0x02125088
+gKindRecord49 kind:data(any) addr:0x02125088
 _ZTV12CrossWatcher kind:data(word[69]) addr:0x02125094
 @3469 kind:data(any) addr:0x021251a8 local
 @3444 kind:data(any) addr:0x021251b0 local
@@ -2016,7 +2016,7 @@ _ZTV19ThreePartQuadObject kind:data(word[69]) addr:0x021257c8
 @2662 kind:data(any) addr:0x021258ec local
 @2637 kind:data(any) addr:0x021258f4 local
 @2602 kind:data(any) addr:0x021258fc local
-data_ov010_02125904 kind:data(any) addr:0x02125904
+gKindRecord161 kind:data(any) addr:0x02125904
 @2671 kind:data(any) addr:0x02125a24 local
 @2675 kind:data(any) addr:0x02125a2c local
 @2667 kind:data(any) addr:0x02125a34 local
@@ -2032,7 +2032,7 @@ _ZTV18NinePartQuadObject kind:data(any) addr:0x02125b78
 @2627 kind:data(any) addr:0x02125dc0 local
 @2681 kind:data(any) addr:0x02125dc8 local
 @2685 kind:data(any) addr:0x02125dd0 local
-data_ov010_02125dd8 kind:data(any) addr:0x02125dd8
+gKindRecord165 kind:data(any) addr:0x02125dd8
 @3136 kind:data(any) addr:0x02125ef8 local
 @3143 kind:data(any) addr:0x02125f00 local
 @3122 kind:data(any) addr:0x02125f08 local
@@ -2242,7 +2242,7 @@ _ZTV13ColorApproach kind:data(any) addr:0x02126b5c
 _ZTV19GuidedByObjectState kind:data(word[4]) addr:0x02126b6c
 gCountdownTimerRecord kind:data(any) addr:0x02126b7c
 _ZTV14CountdownTimer kind:data(word[22]) addr:0x02126b88
-data_ov010_02126be0 kind:data(any) addr:0x02126be0
+gKindRecord22 kind:data(any) addr:0x02126be0
 _ZTV18BareReactiveObject kind:data(word[69]) addr:0x02126bec weak
 @3127 kind:data(any) addr:0x02126d00 local
 @3110 kind:data(any) addr:0x02126d08 local
@@ -2281,7 +2281,7 @@ _ZTV8QuadGrid kind:data(word[4]) addr:0x0212701c
 @2726 kind:data(any) addr:0x02127034 local
 @2737 kind:data(any) addr:0x0212703c local
 @2686 kind:data(any) addr:0x02127044 local
-data_ov010_0212704c kind:data(any) addr:0x0212704c
+gKindRecord211 kind:data(any) addr:0x0212704c
 gPartQuadBarFirstPartKinds kind:data(any) addr:0x02127058
 gPartQuadBarLastPartKinds kind:data(any) addr:0x0212708c
 _ZTV16TiledPartQuadBar kind:data(word[69]) addr:0x021270c0
@@ -2732,7 +2732,7 @@ gStartAnimationTable kind:data(word[740]) addr:0x02128604
 @2727 kind:data(any) addr:0x021291a4 local
 @2705 kind:data(any) addr:0x021291ac local
 @2648 kind:data(any) addr:0x021291b4 local
-data_ov010_021291bc kind:data(any) addr:0x021291bc
+gKindRecord267 kind:data(any) addr:0x021291bc
 _ZTV18GrowingPartQuadBar kind:data(any) addr:0x021291c8
 gPointValues kind:bss(size=0x100) addr:0x02129220
 data_ov010_02129320 kind:bss addr:0x02129320
@@ -2741,7 +2741,7 @@ gCamStateEnterFuncs kind:bss addr:0x02129328
 gCamStateUpdateFuncs kind:bss(size=0x10) addr:0x02129338
 gBumpDownFuncEntry kind:bss addr:0x02129348
 gBumpUpFuncEntry kind:bss addr:0x02129350
-data_ov010_02129358 kind:bss addr:0x02129358
+gUnreadIncrementStepOnceFuncEntry kind:bss addr:0x02129358
 gOrbitFuncEntry kind:bss(size=0x8) addr:0x02129360
 gMatTexPlttBaseAddend kind:bss(size=0x2) addr:0x02129368
 gWaveAdvanceFuncs kind:bss(size=0x70) addr:0x0212936c

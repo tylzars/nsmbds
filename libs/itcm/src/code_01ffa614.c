@@ -5,7 +5,7 @@ void (*OS_GetIrqFunction(u32 a))(u32) {
     s32 i;
     u32 *p;
 
-    p = (u32 *) data_027e0000;
+    p = (u32 *) gWordBase;
     for (i = 0; i < 22; i++, a >>= 1, p++) {
         if ((a & 1) != 0) {
             if (i >= 8 && i <= 11) {

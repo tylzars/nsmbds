@@ -5,7 +5,7 @@
 #include "code_02060f04.h"
 #include "autoload_2/data_02084408.h"
 
-extern u8 data_027e0000[];
+extern u8 gWordBase[];
 #include "autoload_3/data_02094248.h"
 #include "autoload_3/data_02094264.h"
 #include "code_02062530.h"

@@ -613,7 +613,7 @@ gValueTableObjPltt kind:data(word[40]) addr:0x021387c8
 _ZTV15EntryMenuScreen kind:data(word[23]) addr:0x02138868
 gTitleScreenRecord kind:data(any) addr:0x021388c4
 @2130 kind:data(any) addr:0x0213894c local
-data_ov130_02138954 kind:data(any) addr:0x02138954
+gKindRecord329 kind:data(any) addr:0x02138954
 @2133 kind:data(byte[13]) addr:0x0213895c local
 @2134 kind:data(byte[18]) addr:0x0213896c local
 gMenuEntryLabels kind:data(any) addr:0x02138980
@@ -623,7 +623,7 @@ gLobbyKindButtonHalfSizes kind:data(word[1]) addr:0x02138a24
 gLobbyKindScreenRecord kind:data(any) addr:0x02138a28
 gLobbyKindButtonStartPositions kind:data(word[2]) addr:0x02138a30
 gStartButtonPosX kind:data(any) addr:0x02138aa0
-data_ov130_02138aa4 kind:data(any) addr:0x02138aa4
+gKindRecord334 kind:data(any) addr:0x02138aa4
 gSlotButtonRowByCount kind:data(any) addr:0x02138aac
 gContinueButtonImageIndices kind:data(byte[2]) addr:0x02138b40
 gExitButtonImageIndices kind:data(byte[2]) addr:0x02138b44
@@ -637,7 +637,7 @@ gEntryButtonRows kind:data(byte[5]) addr:0x02138c18
 gEntryScreenRecord kind:data(any) addr:0x02138c20
 gEntryButtonImageIndices kind:data(byte[10]) addr:0x02138c28
 gCursorImageSequence kind:data(any) addr:0x02138ce0
-data_ov130_02138ce4 kind:data(any) addr:0x02138ce4
+gKindRecord332 kind:data(any) addr:0x02138ce4
 gCursorCellPosY kind:data(byte[14]) addr:0x02138cec
 gCursorCellPosX kind:data(byte[14]) addr:0x02138cfc
 gObjectIdByEntryAndCell kind:data(any) addr:0x02138d0c
@@ -673,7 +673,7 @@ gHubScreenRecord kind:data(any) addr:0x02138f90
 @2545 kind:data(any) addr:0x02139080 local
 @2564 kind:data(any) addr:0x02139088 local
 @2547 kind:data(any) addr:0x02139090 local
-data_ov130_02139098 kind:data(any) addr:0x02139098
+gKindRecord338 kind:data(any) addr:0x02139098
 @2540 kind:data(byte[9]) addr:0x021390a0 local
 @2541 kind:data(byte[9]) addr:0x021390ac local
 @2546 kind:data(byte[9]) addr:0x021390b8 local

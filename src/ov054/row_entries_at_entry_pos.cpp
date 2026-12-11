@@ -1,34 +1,33 @@
 #include "ov054/row_entries_at_entry_pos.h"
 
-OamSourceEntry data_ov054_0216e3bc[2] = {{0x81f780ef, 0x1a5}, {0x81f880f0, 0xffff01a5}};
-OamSourceEntry data_ov054_0216e3ac[2] = {{0x81f780ef, 0x1ad}, {0x81f880f0, 0xffff01ad}};
+OamSourceEntry gRowPairOamEntry1[2] = {{0x81f780ef, 0x1a5}, {0x81f880f0, 0xffff01a5}};
+OamSourceEntry gRowPairOamEntry0[2] = {{0x81f780ef, 0x1ad}, {0x81f880f0, 0xffff01ad}};
 OamSourceEntry gSecondRowEntriesAtEntryPos9[4] = {
     {0x40200010, 0x30f8}, {0x40100020, 0x30fc}, {0x40100000, 0x3100}, {0x40000010, 0xffff3104}};
 OamSourceEntry gFirstRowEntriesAtEntryPos2[4] = {
     {0x81df40f7, 0x109}, {0x81ff40f7, 0x111}, {0x81e040f8, 0x109}, {0x800040f8, 0xffff0111}};
-OamSourceEntry data_ov054_0216e42c[4] = {
+OamSourceEntry gSecondRowValuePairOamEntry0[4] = {
     {0x81df40f7, 0x185}, {0x81ff40f7, 0x18d}, {0x81e040f8, 0x185}, {0x800040f8, 0xffff018d}};
-OamSourceEntry data_ov054_0216e3ec[4] = {
+OamSourceEntry gSecondRowValuePairOamEntry1[4] = {
     {0x81df40f7, 0x195}, {0x81ff40f7, 0x19d}, {0x81e040f8, 0x195}, {0x800040f8, 0xffff019d}};
-OamSourceEntry data_ov054_0216e44c[5] = {
+OamSourceEntry gSecondRowValueOamEntry1[5] = {
     {0xc00000e0, 0x98}, {0xa1e00000, 0xd8}, {0x81e000e0, 0xd8}, {0xa1c00000, 0xe8}, {0x81c000e0, 0xffff00e8}};
-OamSourceEntry data_ov054_0216e474[5] = {
+OamSourceEntry gSecondRowValueOamEntry0[5] = {
     {0xe00000e0, 0x98}, {0x81e000e0, 0xd8}, {0xa1e00000, 0xd8}, {0x81c000e0, 0xe8}, {0xa1c00000, 0xffff00e8}};
-OamSourceEntry gSecondRowEntriesAtEntryPos6[6] = {{0x81cf40f7, 0x16d}, {0x81ef40f7, 0x175},
-                                                             {0x800f40f7, 0x17d}, {0x81d040f8, 0x16d},
-                                                             {0x81f040f8, 0x175}, {0x801040f8, 0xffff017d}};
+OamSourceEntry gSecondRowEntriesAtEntryPos6[6] = {{0x81cf40f7, 0x16d}, {0x81ef40f7, 0x175}, {0x800f40f7, 0x17d},
+                                                  {0x81d040f8, 0x16d}, {0x81f040f8, 0x175}, {0x801040f8, 0xffff017d}};
 OamSourceEntry gThirdRowEntries[7] = {{0x81e840f4, 0x1b5},     {0x400800f4, 0x1bd}, {0x81e940f5, 0x1b5},
-                                                 {0x400900f5, 0x1bd},     {0x800000f0, 0x1c1}, {0x402080f0, 0x1d1},
-                                                 {0x81e000f0, 0xffff01d5}};
-OamSourceEntry data_ov054_0216e544[8] = {{0x81c740f7, 0x135}, {0x81e740f7, 0x13d},     {0x800740f7, 0x145},
-                                                    {0x402700f7, 0x14d}, {0x81c840f8, 0x135},     {0x81e840f8, 0x13d},
-                                                    {0x800840f8, 0x145}, {0x402800f8, 0xffff014d}};
-OamSourceEntry data_ov054_0216e584[8] = {{0x81c740f7, 0x151}, {0x81e740f7, 0x159},     {0x800740f7, 0x161},
-                                                    {0x402700f7, 0x169}, {0x81c840f8, 0x151},     {0x81e840f8, 0x159},
-                                                    {0x800840f8, 0x161}, {0x402800f8, 0xffff0169}};
-OamSourceEntry data_ov054_0216e504[8] = {{0x81c740f7, 0x119}, {0x81e740f7, 0x121},     {0x800740f7, 0x129},
-                                                    {0x402700f7, 0x131}, {0x81c840f8, 0x119},     {0x81e840f8, 0x121},
-                                                    {0x800840f8, 0x129}, {0x402800f8, 0xffff0131}};
+                                      {0x400900f5, 0x1bd},     {0x800000f0, 0x1c1}, {0x402080f0, 0x1d1},
+                                      {0x81e000f0, 0xffff01d5}};
+OamSourceEntry gFirstRowValueOamEntry2[8] = {{0x81c740f7, 0x135}, {0x81e740f7, 0x13d},     {0x800740f7, 0x145},
+                                             {0x402700f7, 0x14d}, {0x81c840f8, 0x135},     {0x81e840f8, 0x13d},
+                                             {0x800840f8, 0x145}, {0x402800f8, 0xffff014d}};
+OamSourceEntry gFirstRowValueOamEntry0[8] = {{0x81c740f7, 0x151}, {0x81e740f7, 0x159},     {0x800740f7, 0x161},
+                                             {0x402700f7, 0x169}, {0x81c840f8, 0x151},     {0x81e840f8, 0x159},
+                                             {0x800840f8, 0x161}, {0x402800f8, 0xffff0169}};
+OamSourceEntry gFirstRowValueOamEntry1[8] = {{0x81c740f7, 0x119}, {0x81e740f7, 0x121},     {0x800740f7, 0x129},
+                                             {0x402700f7, 0x131}, {0x81c840f8, 0x119},     {0x81e840f8, 0x121},
+                                             {0x800840f8, 0x129}, {0x402800f8, 0xffff0131}};
 OamSourceEntry gFirstRowEntriesAtEntryPos0[22] = {
     {0x81ef40ff, 0},    {0x81ef40ef, 8},         {0x804340ff, 0x10}, {0x804340ef, 0x18}, {0x802340ff, 0},
     {0x802340ef, 8},    {0x800340ff, 0},         {0x800340ef, 8},    {0x81db40ff, 0},    {0x81db40ef, 8},

@@ -5,7 +5,7 @@
 u32 gDecimalPlaceValues[7] = {0x989680, 0xf4240, 0x186a0, 0x2710, 0x3e8, 0x64, 0xa};
 void *gBoxContentEntries[12] = {gBoxContentPower0Entries, &gBoxContentPower1Entry, &gBoxContentPower2Entry,
                                 &gBoxContentPower3Entry,  &gBoxContentPower4Entry, &gBoxContentPower5Entry,
-                                data_ov052_0215c2cc,      data_ov052_0215c2b4,     gBoxContentEntry8,
+                                gBoxContentEntry6,        gBoxContentEntry7,       gBoxContentEntry8,
                                 gBoxContentEntry9,        gBoxContentEntry10,      gBoxContentEntry11};
 u32 gBoxContentEntryIndices[12] = {0xf, 0xf, 0xf, 0xf, 0xf, 0xf, 0x9, 0x4, 0x5, 0x6, 0x8, 0x7};
 void *gWorldAndNodeKindEntries[24] = {

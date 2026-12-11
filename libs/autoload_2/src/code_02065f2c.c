@@ -2,7 +2,7 @@
 #include "code_02065778.h"
 #include "autoload_3/data_0209450c.h"
 
-extern u8 data_027e0000[];
+extern u8 gWordBase[];
 extern void SDK_SYS_STACKSIZE(void);
 extern void SDK_IRQ_STACKSIZE(void);
 
@@ -21,7 +21,7 @@ void *OS_GetInitArenaHi(s32 id) {
             return (void *) 0x2000000;
 
         case 4: {
-            u32 lo = (u32) data_027e0000;
+            u32 lo = (u32) gWordBase;
             u32 hi = lo + 0x3f80 - (u32) SDK_IRQ_STACKSIZE;
             s32 k = (s32) SDK_SYS_STACKSIZE;
             if (k == 0) {

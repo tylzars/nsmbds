@@ -17,7 +17,7 @@ void OS_SetIrqFunction(u32 intrBit, void (*function)(u32)) {
             } else if (i >= 3 && i <= 6) {
                 p = &data_027e0058[i + 1];
             } else {
-                ((void (**)(u32)) data_027e0000)[i] = function;
+                ((void (**)(u32)) gWordBase)[i] = function;
             }
             if (p != 0) {
                 p->mUnk_00 = function;

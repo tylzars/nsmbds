@@ -49,7 +49,7 @@ _ZN16SurfaceRebounder14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr
 _Z33LoadFileTableToObjVramOnceWrapperv kind:function(arm,size=0x1c) addr:0x02148680
 _Z22CreateSurfaceRebounderv kind:function(arm,size=0x5c) addr:0x0214869c
 gWRiftTiltAngleLimits kind:data(word[2]) addr:0x021486f8
-data_ov048_02148700 kind:data(any) addr:0x02148700
+gSurfaceRebounderOamFlagsByAtEndPos kind:data(any) addr:0x02148700
 gSurfaceRebounderColliderParams kind:data(any) addr:0x02148704
 gSurfaceRebounderImageIndices kind:data(any) addr:0x02148720
 gSurfaceRebounderLaunchValues kind:data(any) addr:0x02148740

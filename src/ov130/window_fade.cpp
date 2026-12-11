@@ -332,9 +332,9 @@ void WriteFirstWindowRow(void) {
 void HBlankWindowHandler(void) {
     u32 nextScanline;
     u32 sharedMemory;
-    sharedMemory = (u32) data_027e0000;
+    sharedMemory = (u32) gWordBase;
     sharedMemory = (s32) sharedMemory;
-    ((u32 *) (sharedMemory + 0x3000))[0x3fe] = ((u32 *) ((u32) data_027e0000 + 0x3000))[0x3fe] | 2;
+    ((u32 *) (sharedMemory + 0x3000))[0x3fe] = ((u32 *) ((u32) gWordBase + 0x3000))[0x3fe] | 2;
     nextScanline = reg_GX_VCOUNT + 1;
     if ((s32) nextScanline >= 192) {
         if (gWindowFirstRowWritten == 1) {

@@ -3170,7 +3170,7 @@ s32 CreateTileRun(u32 tileValue, s32 coordColumn, s32 coordRow, u8 direction, s8
     if ((s32) scan.mKindAndSetIndex >= 50) {
         return -1;
     }
-    return data_ov000_020c7168[scan.mKindAndSetIndex & 0x1f];
+    return gTileRunResultByKindAndSetIndex[scan.mKindAndSetIndex & 0x1f];
 }
 
 u16 TileRunWriter::ComputeTileInSet(u16 tileNumber) {

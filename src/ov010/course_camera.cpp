@@ -79,7 +79,7 @@ s32 CourseCamera::DrawObject() {
     NNS_G3dGlb.mCamPos = *cameraPos;
     NNS_G3dGlb.mCamUp = *cameraUp;
     NNS_G3dGlb.mCamTarget = *cameraTarget;
-    G3i_LookAt_(cameraPos, cameraUp, cameraTarget, 0, &data_027e0114);
+    G3i_LookAt_(cameraPos, cameraUp, cameraTarget, 0, &gCameraMatrix);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xe8;
     return CameraProcess::DrawObject();
 }

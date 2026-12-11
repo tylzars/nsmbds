@@ -28,10 +28,10 @@ const u16 gContentBlockTileValueByTileIndex[10] = {1, 2, 0, 0, 1, 1, 3, 5, 0x11,
 u8 gContentKindFlags[32] = {1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1,
                             0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0};
 const ColliderParams gContentBlockColliderParams = {0, 0x8000, 0x9000, 0x9000, 4,
-                                                               0, 0x2d0,  0,      0,      StrikeObjectTouchingBlock};
+                                                    0, 0x2d0,  0,      0,      StrikeObjectTouchingBlock};
 ContentBlockFn gBumpUpFuncEntry = &ContentBlock::AdvanceBumpUp;
 ContentBlockFn gBumpDownFuncEntry = &ContentBlock::AdvanceBumpDown;
-ContentBlockFn data_ov010_02129358 = &ContentBlock::AdvanceIncrementStepOnce;
+ContentBlockFn gUnreadIncrementStepOnceFuncEntry = &ContentBlock::AdvanceIncrementStepOnce;
 ContentBlockFn gOrbitFuncEntry = &ContentBlock::AdvanceOrbit;
 const s32 gContentBlockEntryIndexByBlockKind[9] = {0, 5, 0, 0, 0, 0, 0, 0, 4};
 

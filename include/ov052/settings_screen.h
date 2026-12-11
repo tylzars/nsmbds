@@ -30,4 +30,4 @@ extern void *gManualSelectionOamEntries[2];
 extern s32 gButtonAnchorIndices[8];
 extern void *gButtonOamEntries[2];
 
-extern ProcessKind data_ov052_0215b6c0;
+extern ProcessKind gKindRecord5;

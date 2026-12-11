@@ -4614,14 +4614,14 @@ alias _ZN30WigglerTexturePatternAnimationD1Ev _ZN19AnimationHolderBaseD1Ev 0
 alias data_ov010_02126a0c _ZTV13TransientPool 8
 alias data_ov010_02126a2c _ZTV9Transient 8
 inner kindFuncs$4054 0x258
-alias data_027e0021 data_027e0000 33
+alias data_027e0021 gWordBase 33
 alias data_027e005c data_027e0058 4
 alias data_027e0060 data_027e0058 8
 alias data_027e0088 data_027e0058 48
 alias data_027e008c data_027e0058 52
 alias data_027e0090 data_027e0058 56
 alias gProjectionMatrix NNS_G3dGlb 8
-alias data_027e0114 NNS_G3dGlb 76
+alias gCameraMatrix NNS_G3dGlb 76
 alias data_027e0148 NNS_G3dGlb 128
 alias data_027e0170 NNS_G3dGlb 168
 alias data_027e0184 NNS_G3dGlb 188

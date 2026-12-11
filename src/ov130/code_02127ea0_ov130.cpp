@@ -50,7 +50,7 @@ void ModeMenuScreen::RequestEntryScene(s32 entryIndex) {
     mIsTouchPickEnabled = 0;
 }
 
-ProcessKind data_ov130_02138954 = {CreateKind329, 0x149, 0x149};
+ProcessKind gKindRecord329 = {CreateKind329, 0x149, 0x149};
 
 char *gMenuEntryLabels[5] = {"1P MODE", "MULTIBOOT VS MENU MODE", "ROM VS MENU MODE - PARENT", "ROM VS CHILD",
                              "ROM VS FAKE CHILD"};

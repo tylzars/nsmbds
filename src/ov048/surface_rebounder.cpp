@@ -200,7 +200,7 @@ BOOL SurfaceRebounder::AdvanceReboundState() {
         if (IsEndPosAtOffset(0) != 0) {
             isAtEndPos = 1;
         }
-        mOamFlags = data_ov048_02148700[isAtEndPos];
+        mOamFlags = gSurfaceRebounderOamFlagsByAtEndPos[isAtEndPos];
         AddRippleAndEmitterOnCrossing();
     }
     return TRUE;
@@ -270,7 +270,7 @@ s32 SurfaceRebounder::DrawObject() {
 
 ProcessKindRecord gSurfaceRebounderRecord = {{CreateSurfaceRebounder, 0x39, 0x47}, LoadFileTableToObjVramOnceWrapper};
 
-const u16 data_ov048_02148700[2] = {0, 0x20};
+const u16 gSurfaceRebounderOamFlagsByAtEndPos[2] = {0, 0x20};
 const ColliderParams gSurfaceRebounderColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
                                                         0, 0x83,   4,      0,      ResolveEnemyOrPlayerContact};
 const u16 gSurfaceRebounderImageIndices[16] = {0, 1, 2, 1, 0, 3, 4, 3, 0, 1, 5, 1, 0, 3, 6, 3};

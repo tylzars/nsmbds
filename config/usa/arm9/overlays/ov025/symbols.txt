@@ -167,9 +167,9 @@ gObjWakameRecord kind:data(any) addr:0x02141a50
 @3574 kind:data(any) addr:0x02141b88 local
 @3423 kind:data(any) addr:0x02141b90 local
 @3498 kind:data(any) addr:0x02141b98 local
-data_ov025_02141ba0 kind:data(any) addr:0x02141ba0
+gKindRecord144 kind:data(any) addr:0x02141ba0
 gGessoRecord kind:data(any) addr:0x02141bac
-data_ov025_02141bb8 kind:data(any) addr:0x02141bb8
+gKindRecord143 kind:data(any) addr:0x02141bb8
 @3260 kind:data(any) addr:0x02141cdc local
 gGessoChildRecord kind:data(any) addr:0x02141ce4
 gPukupukuCreatorInRectFuncEntry kind:bss addr:0x02141e20

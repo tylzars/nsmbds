@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_02018fb8.h"
 
-extern u8 data_027e0000[];
+extern u8 gWordBase[];
 extern u32 gCircleEdgeTable[192];
 extern s32 gCurrentSlot;
 extern u32 gFadeInBlendPlane1;

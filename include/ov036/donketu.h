@@ -83,7 +83,7 @@ extern const TileBoundsRecord gDonketuSideBounds;
 extern const ColliderParams gDonketuColliderParams;
 extern DonketuFn gDonketuInitialFuncEntry;
 extern DonketuFn gDonketuDefaultFuncEntry;
-extern DonketuFn data_ov036_021438b0;
+extern DonketuFn gUnreadRemoveColliderRotateXThenEnd;
 extern DonketuFn gDonketuTimerThenEnterFuncEntry;
 extern DonketuFn gDonketuSlideUntilZeroFuncEntry;
 extern DonketuFn gDonketuFlipFacingAndBoxFuncEntry;

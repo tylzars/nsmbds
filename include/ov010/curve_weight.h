@@ -23,4 +23,4 @@ union TiledPartQuadBarCreationView {
 
 extern u16 gPartQuadBarFirstPartKinds[];
 extern u16 gPartQuadBarLastPartKinds[];
-extern ProcessKindRecord data_ov010_0212704c;
+extern ProcessKindRecord gKindRecord211;

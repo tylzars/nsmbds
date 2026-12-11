@@ -62,14 +62,14 @@ gLastUpdateStamp kind:data(any) addr:0x0218de40
 @3700 kind:data(any) addr:0x0218de5c local
 @3696 kind:data(any) addr:0x0218de64 local
 @3707 kind:data(any) addr:0x0218de6c local
-data_ov120_0218de74 kind:data(any) addr:0x0218de74 ambiguous
-data_ov120_0218de80 kind:data(any) addr:0x0218de80
-data_ov120_0218de8c kind:data(any) addr:0x0218de8c
-data_ov120_0218de98 kind:data(any) addr:0x0218de98 ambiguous
-data_ov120_0218dea4 kind:data(any) addr:0x0218dea4 ambiguous
-data_ov120_0218deb0 kind:data(any) addr:0x0218deb0 ambiguous
-data_ov120_0218debc kind:data(any) addr:0x0218debc ambiguous
-data_ov120_0218dec8 kind:data(any) addr:0x0218dec8 ambiguous
+gKindRecord222 kind:data(any) addr:0x0218de74 ambiguous
+gKindRecord223 kind:data(any) addr:0x0218de80
+gKindRecord221 kind:data(any) addr:0x0218de8c
+gKindRecord220 kind:data(any) addr:0x0218de98 ambiguous
+gKindRecord217 kind:data(any) addr:0x0218dea4 ambiguous
+gKindRecord218 kind:data(any) addr:0x0218deb0 ambiguous
+gKindRecord219 kind:data(any) addr:0x0218debc ambiguous
+gKindRecord216 kind:data(any) addr:0x0218dec8 ambiguous
 fallingCurves$3703 kind:data(any) addr:0x0218ded4 local
 risingCurves$3694 kind:data(any) addr:0x0218def8 local
 _ZTV8ITestKui kind:data(word[69]) addr:0x0218df1c

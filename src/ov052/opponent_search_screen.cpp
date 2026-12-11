@@ -43,7 +43,7 @@
 #include "main/code_020a0edc.h"
 #include "main/input_repeat.h"
 
-ProcessKind data_ov052_0215bdec = {CreateOpponentSearchScreen, 6, 0xe};
+ProcessKind gKindRecord6 = {CreateOpponentSearchScreen, 6, 0xe};
 
 void StartShowingAllWins(void) {
     s32 i;

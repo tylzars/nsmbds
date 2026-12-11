@@ -1,5 +1,5 @@
     .text
-    .extern data_027e0000
+    .extern gWordBase
     .extern data_027e0021
     .arm
 
@@ -93,7 +93,7 @@ func_02000a5c_region3_gba_slot:
     .word 0x08000035
 func_02000a5c_dtcm:
     // data TCM base
-    .word data_027e0000
+    .word gWordBase
 func_02000a5c_region5_itcm:
     // size field 0x17 (16 MB), enabled
     .word 0x0100002f

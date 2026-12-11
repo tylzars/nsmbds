@@ -1,5 +1,5 @@
     .text
-    .extern data_027e0000
+    .extern gWordBase
     .extern OSi_CpuClear32
 
     .arm
@@ -12,7 +12,7 @@ OSi_DoBoot:
     // write the register base address to IME: bit 0 is 0, interrupts off
     mov ip, #67108864
     str ip, [ip, #520]
-    // r1 = the last word of the data_027e0000 block: clear it
+    // r1 = the last word of the gWordBase block: clear it
     ldr r1, OSi_DoBoot_base
     add r1, r1, #16320
     add r1, r1, #60
@@ -62,7 +62,7 @@ OSi_DoBoot_wait_while_1:
     mov fp, #0
     bx ip
 OSi_DoBoot_base:
-    .word data_027e0000
+    .word gWordBase
 OSi_DoBoot_reg:
     .word 0x04000180
 OSi_DoBoot_kept:

@@ -303,7 +303,7 @@ BOOL IsRangeInRamOrDtcm(u32 rangeStart, u32 rangeSize) {
     rangeEnd = rangeStart + rangeSize;
     dtcmBase = OS_GetDTCMAddress();
     dtcmEnd = dtcmBase + 0x4000;
-    ramEnd = (OSi_MainExArenaEnabled != 0) ? ((s32) data_027e0000) : (0x023ff000);
+    ramEnd = (OSi_MainExArenaEnabled != 0) ? ((s32) gWordBase) : (0x023ff000);
     if (rangeStart >= 0x2000000 && rangeEnd <= ramEnd || dtcmBase <= rangeStart && rangeEnd <= dtcmEnd) {
         return TRUE;
     }

@@ -66,7 +66,7 @@ __sinit_child_block.cpp kind:function(arm,size=0x110) addr:0x0218f274 local
 @3940 kind:data(any) addr:0x0218f3d0 local
 @3938 kind:data(any) addr:0x0218f3d8 local
 @3936 kind:data(any) addr:0x0218f3e0 local
-data_ov123_0218f3e8 kind:data(any) addr:0x0218f3e8
+gKindRecord134 kind:data(any) addr:0x0218f3e8
 @3901 kind:data(any) addr:0x0218f510 local
 @3895 kind:data(any) addr:0x0218f518 local
 @3865 kind:data(any) addr:0x0218f520 local

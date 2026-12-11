@@ -10,4 +10,4 @@ class ModeMenuScreen;
 
 Process *CreateKind329(void);
 
-extern ProcessKind data_ov130_02138954;
+extern ProcessKind gKindRecord329;

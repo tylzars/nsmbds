@@ -208,7 +208,7 @@ inline TitleLogoPartFn TitleLogoPart::GetFirstFinishSlide() {
     return &TitleLogoPart::FirstFinishSlide;
 }
 
-void *gFirstRowLevelSourceEntries[3] = {data_ov054_0216e584, data_ov054_0216e504, data_ov054_0216e544};
+void *gFirstRowLevelSourceEntries[3] = {gFirstRowValueOamEntry0, gFirstRowValueOamEntry1, gFirstRowValueOamEntry2};
 inline TitleMenuFn TitleMenu::GetAdvanceSlotPair() {
     return &TitleMenu::AdvanceSlotPair;
 }
@@ -748,7 +748,7 @@ inline TitleMenuFn TitleMenu::GetAdvanceSlotPairSlideIn() {
 }
 
 s32 gIsShortNoInputLimit = 1;
-void *gSecondRowFlagSourceEntries[2] = {data_ov054_0216e474, data_ov054_0216e44c};
+void *gSecondRowFlagSourceEntries[2] = {gSecondRowValueOamEntry0, gSecondRowValueOamEntry1};
 inline TitleMenuFn TitleMenu::GetAdvanceSlotPairBranchOnEntry() {
     return &TitleMenu::AdvanceSlotPairBranchOnEntry;
 }
@@ -2281,7 +2281,7 @@ inline TitleSequenceFn TitleSequence::GetNopStateHandlerForState9() {
     return &TitleSequence::NopStateHandler;
 }
 
-void *gRowButtonSourceEntries[2] = {data_ov054_0216e3ac, data_ov054_0216e3bc};
+void *gRowButtonSourceEntries[2] = {gRowPairOamEntry0, gRowPairOamEntry1};
 s32 gSecondRowButtonEntryIndices[2] = {16, 17};
 inline TitleLogoPartFn TitleLogoPart::GetThirdReverseAtLimit() {
     return &TitleLogoPart::ThirdReverseAtLimit;
@@ -2324,7 +2324,7 @@ inline TitleSequenceFn TitleSequence::GetNopStateHandlerForState23() {
     return &TitleSequence::NopStateHandler;
 }
 
-void *gSecondRowFlagButtonSourceEntries[2] = {data_ov054_0216e42c, data_ov054_0216e3ec};
+void *gSecondRowFlagButtonSourceEntries[2] = {gSecondRowValuePairOamEntry0, gSecondRowValuePairOamEntry1};
 inline TitleMenuFn TitleMenu::GetAdvanceSlotPairDeclineSlideOut() {
     return &TitleMenu::AdvanceSlotPairDeclineSlideOut;
 }
@@ -2349,7 +2349,7 @@ inline TitleSequenceFn TitleSequence::GetNopStateHandlerForState7() {
     return &TitleSequence::NopStateHandler;
 }
 
-void *data_ov009_020da814[2] = {CreateTitleMenu, (void *) 0xc0004};
+void *gKindRecord4[2] = {CreateTitleMenu, (void *) 0xc0004};
 inline TitleSequenceFn TitleSequence::GetNopStateHandlerForState13() {
     return &TitleSequence::NopStateHandler;
 }

@@ -1,13 +1,13 @@
     .text
     .extern CP_SaveContext
     .extern CPi_RestoreContext
-    .extern data_027e0000
+    .extern gWordBase
     .extern OSi_IrqThreadQueue
     .extern gOSThreadInfo
     .arm
 
 // IRQ dispatch: when IME is on and IE & IF has a bit set, takes the lowest set bit, acknowledges it in IF, and jumps to
-// its handler in the table at data_027e0000 (one word per bit) with lr = OS_IrqHandler_ThreadSwitch, which runs when
+// its handler in the table at gWordBase (one word per bit) with lr = OS_IrqHandler_ThreadSwitch, which runs when
 // the handler returns.
     .global OS_IrqHandler
     .type OS_IrqHandler, @function
@@ -44,7 +44,7 @@ func_01ffd5e4_find_lowest_bit:
     bx r0
 func_01ffd5e4_handler_table:
     // the IRQ handler table, one word per IE bit
-    .word data_027e0000
+    .word gWordBase
 func_01ffd5e4_after_handler:
     // runs when the handler returns
     .word OS_IrqHandler_ThreadSwitch

@@ -12,7 +12,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "code_02044cc8.h"
 
-const s16 data_ov101_0218742c[2] = {0x80, -0x80};
+const s16 gITekkyuAngleZPerFrameByOptionBit[2] = {0x80, -0x80};
 const s32 gITekkyuPointDistances[2] = {0x48000, 0x20000};
 const s16 gITekkyuAngleZTable[4] = {0, 0x4000, -0x8000, -0x4000};
 const ColliderParams gITekkyuColliderParams = {0, 0, 0x10000, 0x10000, 4, 0, 0x83, 0, 0, ResolveEnemyOrPlayerContact};
@@ -55,7 +55,7 @@ s32 ITekkyu::TryInitOnCreate() {
     mViewBoundsSize.mX = 0xb0;
     mViewBoundsSize.mY = 0xb0;
     u32 optionBits = mCreationParam;
-    mAngleZPerFrame = data_ov101_0218742c[(optionBits >> 4) & 1];
+    mAngleZPerFrame = gITekkyuAngleZPerFrameByOptionBit[(optionBits >> 4) & 1];
     mRotation.mAngleZ = gITekkyuAngleZTable[optionBits & 3];
     for (s32 i = 0; i < 2; i++) {
         mUnk_4ac[i].z = mPos.z;

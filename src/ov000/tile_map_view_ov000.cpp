@@ -491,7 +491,8 @@ void TileMapView::UpdateHorizontalScroll(ViewTransform *viewTransform, Vector *v
         gHorizontalScrolls[slotIndex].mMainScroll = newScroll;
         return;
     }
-    if ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_WRAP) == 0 || t->mWrapMask >= TILE_MAP_VIEW_WRAP_MASK_LIMIT) {
+    if ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_WRAP) == 0 ||
+        t->mWrapMask >= TILE_MAP_VIEW_WRAP_MASK_LIMIT) {
         if (gMirrorTransitionState == 0 && (u8) (gCourseGateFlags & COURSE_START_BANNER_ACTIVE) == 0 &&
             t->mScrollCatchUps[slotIndex].mHorizontalState == 0 && t->mScrollCatchUps[slotIndex].mHorizontalGap == 0) {
             t->AdvanceKeyScrollOffset(slotIndex);
@@ -518,7 +519,8 @@ void TileMapView::UpdateHorizontalScroll(ViewTransform *viewTransform, Vector *v
     if (t->mScrollCatchUps[slotIndex].mHorizontalState != 0) {
         scroll = t->AdvanceHorizontalCatchUp(scroll, position->x, slotIndex);
     }
-    if ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_WRAP) == 0 || t->mWrapMask < TILE_MAP_VIEW_WRAP_MASK_LIMIT) {
+    if ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_WRAP) == 0 ||
+        t->mWrapMask < TILE_MAP_VIEW_WRAP_MASK_LIMIT) {
         scroll = ClampHorizontalScrollToBounds(viewTransform, scroll, slotIndex);
     }
     gHorizontalScrolls[slotIndex].mMainScroll = scroll;
@@ -6409,7 +6411,7 @@ u8 *gTileImageFileBuffer;
 u16 gBg1LineScrollKinds[2];
 u8 gQuadGridValuesTilePairs[4] = {0x5e, 0x5a, 0x0, 0x0};
 s32 gFocusCenterY;
-u16 data_ov000_020c7244[2] = {0xa, 0xa};
+u16 gBg3SequenceFrameTable1[2] = {0xa, 0xa};
 u16 gBg1ScreenIndexBySlot[2];
 s32 gSurfaceAlpha;
 u8 gQuadGridTileListValues[4] = {0x78, 0x79, 0x79, 0x0};
@@ -6733,7 +6735,7 @@ s32 gViewTop[2];
 u8 gDeathStartedForScroll[2];
 BgScrolls gHorizontalScrolls[2];
 s32 gPrevSurfaceHeights[2];
-u16 data_ov000_020c7250[2] = {0xa, 0xa};
+u16 gBg3SequenceFrameTable0[2] = {0xa, 0xa};
 TileMapViewIndexFn gBg1VerticalModeHandlers[6] = {
     TileMapView::TileMapViewRefreshBg1FromBottomFunc(),
     TileMapView::TileMapViewRefreshBg1FromTopFunc(),
@@ -6754,8 +6756,8 @@ TileMapViewIndexFn gBg3VerticalModeHandlers[6] = {
     TileMapView::RefreshBg3FromBottomCopyHalvesFunc(),
     TileMapView::RefreshBg3FromTopCopyHalvesFunc(),
 };
-u16 data_ov000_020c7240[2] = {0x14, 0x30};
-u16 data_ov000_020c7254[2] = {0x4, 0x5};
+u16 gBg3SequenceFrameTable2[2] = {0x14, 0x30};
+u16 gBg3SequenceImageTable2[2] = {0x4, 0x5};
 s32 gZoomFactorMax[2];
 u8 gQuadGridValuesTile5f0[9] = {
     0x7a, 0x7b, 0x7c, 0x7d, 0x7e, 0x7f, 0x80, 0x81, 0x82,
@@ -6983,18 +6985,18 @@ inline TileMapViewIndexFn TileMapView::TileMapViewRefreshBg1FromTopFunc() {
     return &TileMapView::TileMapViewRefreshBg1FromTop;
 }
 u16 *gBg3SequenceFrameTables[4] = {
-    data_ov000_020c7250,
-    data_ov000_020c7244,
-    data_ov000_020c7240,
-    data_ov000_020c7250,
+    gBg3SequenceFrameTable0,
+    gBg3SequenceFrameTable1,
+    gBg3SequenceFrameTable2,
+    gBg3SequenceFrameTable0,
 };
 s32 gSFlagPosY;
 Unk020cad48 *gNeverAssignedBuffer;
 u16 *gBg3SequenceImageTables[4] = {
-    data_ov000_020c7248,
-    data_ov000_020c724c,
-    data_ov000_020c7254,
-    data_ov000_020c7248,
+    gBg3SequenceImageTable0,
+    gBg3SequenceImageTable1,
+    gBg3SequenceImageTable2,
+    gBg3SequenceImageTable0,
 };
 u8 gQuadGridValuesTile315[9] = {
     0x62, 0x63, 0x64, 0x65, 0x66, 0x67, 0x68, 0x69, 0x6a,
@@ -7306,7 +7308,7 @@ u16 gFiveTileImageOffsets[8] = {
 u8 gQuadGridValuesTile300[13] = {
     0x46, 0x47, 0x48, 0x4a, 0x4b, 0x4d, 0x4e, 0x50, 0x51, 0x52, 0x53, 0x55, 0x45,
 };
-u16 data_ov000_020c724c[2] = {0x2, 0x3};
+u16 gBg3SequenceImageTable1[2] = {0x2, 0x3};
 u8 gIsAlternateFollowActive[2];
 s32 data_ov000_020cad58;
 u16 *gFirstBg1LineScrollBuffer;
@@ -7359,7 +7361,7 @@ s32 gVerticalScrollOffsets[2];
 u8 gScrollEdgeKind[2];
 u32 *gTileFlagTable;
 u8 gPhaseRampState;
-u16 data_ov000_020c7248[2] = {0x0, 0x1};
+u16 gBg3SequenceImageTable0[2] = {0x0, 0x1};
 LineScrollRow gBg3LineScrollRowsKind8[3] = {
     {0x138, {}, 0x400, 0x2, {}},
     {0x158, {}, 0x200, 0x3, {}},

@@ -41,4 +41,4 @@ public:
 Process *CreateGrowingPartQuadBar(void);
 BOOL LoadPartQuadBarFilesWrapper(void);
 
-extern ProcessKindRecord data_ov010_021291bc;
+extern ProcessKindRecord gKindRecord267;

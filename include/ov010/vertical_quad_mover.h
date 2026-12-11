@@ -4,4 +4,4 @@
 
 struct ProcessKindRecord;
 
-extern ProcessKindRecord data_ov010_02125904;
+extern ProcessKindRecord gKindRecord161;

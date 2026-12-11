@@ -16,7 +16,7 @@ extern const LogoPartDrawEntry gLogoPartDrawEntries[][2];
 extern TitleLogoPartFn gOffsetStateHandlers[];
 extern TitleSequenceFn gStateHandlers[];
 extern s32 gIsShortNoInputLimit;
-extern void *data_ov009_020da814[2];
+extern void *gKindRecord4[2];
 
 void ResetTitleFlasher(TitleFlasher *flasher);
 void StartSHanaAnimationForObject(SHana *sHana, WorldObject *triggerObject, s32 animationIndex);

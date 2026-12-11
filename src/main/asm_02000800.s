@@ -1,6 +1,6 @@
     .text
     .extern _Z22RunInitFunctionByIndexv
-    .extern data_027e0000
+    .extern gWordBase
     .extern OS_IrqHandler
     .extern INITi_CpuClear32
     .extern MIi_UncompressBackward
@@ -105,7 +105,7 @@ Entry_flush_zeroed_section_lines:
     bx r1
 Entry_dtcm:
     // data TCM base: the stacks and the IRQ handler address
-    .word data_027e0000
+    .word gWordBase
 Entry_irq_stack_size:
     // bytes kept for the IRQ stack
     .word 0x00000600

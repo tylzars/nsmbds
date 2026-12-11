@@ -157,7 +157,7 @@ inline SettingsScreenFn SettingsScreen::GetDrawRowsForEnterRowsStateFunc() {
 
 void *gManualSelectionOamEntries[2] = {gManualSelectionOamEntry0, gManualSelectionOamEntry1};
 
-ProcessKind data_ov052_0215b6c0 = {CreateSettingsScreen, 5, 0xd};
+ProcessKind gKindRecord5 = {CreateSettingsScreen, 5, 0xd};
 
 inline SettingsScreenFn SettingsScreen::GetDrawRowsForUntilParticipantsReadyFunc() {
     return &SettingsScreen::DrawRowsForUntilParticipantsReady;

@@ -14,7 +14,7 @@ void IrqWakeThreads(void) {
 
     OS_WakeupThread(&gIrqCountThreadQueue);
     OS_WakeupThread(&gNextIrqThreadQueue);
-    words = (u32 *) data_027e0000 + 0xc00;
+    words = (u32 *) gWordBase + 0xc00;
     words[0x3fe] |= 1;
 }
 
@@ -23,7 +23,7 @@ void IrqWakeThreadsAndStopOrResetDma(void) {
 
     OS_WakeupThread(&gIrqCountThreadQueue);
     OS_WakeupThread(&gNextIrqThreadQueue);
-    words = (u32 *) data_027e0000 + 0xc00;
+    words = (u32 *) gWordBase + 0xc00;
     words[0x3fe] |= 1;
     gTileMapView->StopOrResetDmaChannels();
 }
@@ -33,7 +33,7 @@ void IrqWakeThreadsAndWriteScroll(void) {
 
     OS_WakeupThread(&gIrqCountThreadQueue);
     OS_WakeupThread(&gNextIrqThreadQueue);
-    words = (u32 *) data_027e0000 + 0xc00;
+    words = (u32 *) gWordBase + 0xc00;
     words[0x3fe] |= 1;
     gIrqTitleSequence->mScrollingBackground.WriteScrollAndTileData();
 }

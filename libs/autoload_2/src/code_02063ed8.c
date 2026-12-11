@@ -4,7 +4,7 @@
 #include "code_01ff80e0.h"
 #include "code_02060f04.h"
 
-extern u8 data_027e0000[];
+extern u8 gWordBase[];
 #include "autoload_3/data_02094248.h"
 #include "autoload_3/data_02094264.h"
 
@@ -24,12 +24,12 @@ void OSi_EnterTimerCallback(s32 timerNo, u32 callback, s32 arg) {
 extern void SDK_IRQ_STACKSIZE(void);
 
 void OS_SetIrqStackChecker(void) {
-    *(u32 *) ((u32) data_027e0000 + 0x3000 + 0xf7c) = 0xfddb597d;
-    *(u32 *) ((u32) data_027e0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE) = 0x7bf9dd5b;
+    *(u32 *) ((u32) gWordBase + 0x3000 + 0xf7c) = 0xfddb597d;
+    *(u32 *) ((u32) gWordBase + 0x3f80 - (u32) SDK_IRQ_STACKSIZE) = 0x7bf9dd5b;
 }
 
 s32 GetIrqStackErrorNumber(void) {
-    u32 *p = (u32 *) ((u32) data_027e0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE);
+    u32 *p = (u32 *) ((u32) gWordBase + 0x3f80 - (u32) SDK_IRQ_STACKSIZE);
 
     if (*p != 0x7bf9dd5b) {
         return 1;
@@ -37,7 +37,7 @@ s32 GetIrqStackErrorNumber(void) {
     if (data_02094294 != 0 && *(u32 *) (data_02094294 + (u32) p) != 0x597dfbd9) {
         return 2;
     }
-    if (*(u32 *) ((u32) data_027e0000 + 0x3000 + 0xf7c) != 0xfddb597d) {
+    if (*(u32 *) ((u32) gWordBase + 0x3000 + 0xf7c) != 0xfddb597d) {
         return 3;
     }
     return 0;

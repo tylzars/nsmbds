@@ -15,7 +15,7 @@ static inline void SetFlushAndDrawFunc(VerticalMover *mover) {
     mover->mDrawFunc = &BoundedNinePartQuadObject::FlushAndDraw;
 }
 
-ProcessKindRecord data_ov010_02125dd8 = {{CreateVerticalMover, 0xa5, 0xcc}, LoadNinePartQuadFilesWrapper};
+ProcessKindRecord gKindRecord165 = {{CreateVerticalMover, 0xa5, 0xcc}, LoadNinePartQuadFilesWrapper};
 
 Process *CreateVerticalMover(void) {
     return new VerticalMover();

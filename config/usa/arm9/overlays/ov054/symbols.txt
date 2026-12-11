@@ -775,19 +775,19 @@ gValueGaugeRecord kind:data(any) addr:0x0216e2b0 ambiguous
 _ZTV10ValueGauge kind:data(word[20]) addr:0x0216e308
 data_ov054_0216e310 kind:data(word[18]) addr:0x0216e310
 gCellTileEntries kind:data(word[21]) addr:0x0216e358
-data_ov054_0216e3ac kind:data(any) addr:0x0216e3ac ambiguous
-data_ov054_0216e3bc kind:data(any) addr:0x0216e3bc ambiguous
+gRowPairOamEntry0 kind:data(any) addr:0x0216e3ac ambiguous
+gRowPairOamEntry1 kind:data(any) addr:0x0216e3bc ambiguous
 gFirstRowEntriesAtEntryPos2 kind:data(any) addr:0x0216e3cc ambiguous
-data_ov054_0216e3ec kind:data(any) addr:0x0216e3ec ambiguous
+gSecondRowValuePairOamEntry1 kind:data(any) addr:0x0216e3ec ambiguous
 gSecondRowEntriesAtEntryPos9 kind:data(any) addr:0x0216e40c ambiguous
-data_ov054_0216e42c kind:data(any) addr:0x0216e42c ambiguous
-data_ov054_0216e44c kind:data(any) addr:0x0216e44c ambiguous
-data_ov054_0216e474 kind:data(any) addr:0x0216e474 ambiguous
+gSecondRowValuePairOamEntry0 kind:data(any) addr:0x0216e42c ambiguous
+gSecondRowValueOamEntry1 kind:data(any) addr:0x0216e44c ambiguous
+gSecondRowValueOamEntry0 kind:data(any) addr:0x0216e474 ambiguous
 gSecondRowEntriesAtEntryPos6 kind:data(any) addr:0x0216e49c ambiguous
 gThirdRowEntries kind:data(any) addr:0x0216e4cc ambiguous
-data_ov054_0216e504 kind:data(any) addr:0x0216e504 ambiguous
-data_ov054_0216e544 kind:data(any) addr:0x0216e544 ambiguous
-data_ov054_0216e584 kind:data(any) addr:0x0216e584 ambiguous
+gFirstRowValueOamEntry1 kind:data(any) addr:0x0216e504 ambiguous
+gFirstRowValueOamEntry2 kind:data(any) addr:0x0216e544 ambiguous
+gFirstRowValueOamEntry0 kind:data(any) addr:0x0216e584 ambiguous
 gFirstRowEntriesAtEntryPos0 kind:data(any) addr:0x0216e5c4 ambiguous
 gSecondRowEntriesAtEntryPos1 kind:data(word[46]) addr:0x0216e674 ambiguous
 gStoredPowerSourceEntries2 kind:data(any) addr:0x0216e72c

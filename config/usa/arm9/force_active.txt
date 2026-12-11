@@ -1,17 +1,17 @@
 # Data symbols the link keeps although nothing references them.
-data_ov054_0216e3bc
-data_ov054_0216e3ac
+gRowPairOamEntry1
+gRowPairOamEntry0
 gSecondRowEntriesAtEntryPos9
 gFirstRowEntriesAtEntryPos2
-data_ov054_0216e42c
-data_ov054_0216e3ec
-data_ov054_0216e44c
-data_ov054_0216e474
+gSecondRowValuePairOamEntry0
+gSecondRowValuePairOamEntry1
+gSecondRowValueOamEntry1
+gSecondRowValueOamEntry0
 gSecondRowEntriesAtEntryPos6
 gThirdRowEntries
-data_ov054_0216e544
-data_ov054_0216e584
-data_ov054_0216e504
+gFirstRowValueOamEntry2
+gFirstRowValueOamEntry0
+gFirstRowValueOamEntry1
 gFirstRowEntriesAtEntryPos0
 gSecondRowEntriesAtEntryPos1
 gDecimalDigitEntryLists
@@ -45,7 +45,7 @@ func_0207e52c
 func_0207e534
 _ZTV24EndOnFailedCreateProcess
 NopWithArgument
-data_ov052_0215c67c
+gKindRecord304
 data_ov129_0211e744
 data_020019c0
 func_0207daac

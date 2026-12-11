@@ -19,7 +19,7 @@ void OSi_IrqCallback(int index) {
     if (b != 0) {
         b(data_027e0060[index].mUnk_00);
     }
-    d = (u32 *) data_027e0000 + 0xc00;
+    d = (u32 *) gWordBase + 0xc00;
     d[0x3fe] |= c;
     if (data_027e005c[index].mUnk_00 == 0) {
         OS_DisableIrqMask(c);

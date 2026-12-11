@@ -5,7 +5,7 @@
 #include "code_01ff8160.h"
 #include "code_01ffa438.h"
 
-extern u8 data_027e0000[];
+extern u8 gWordBase[];
 #include "autoload_3/data_02094248.h"
 #include "autoload_3/data_02094264.h"
 #include "autoload_3/data_02094384.h"
@@ -69,10 +69,10 @@ void OS_InitThread(void) {
     data_02094384.mProfiler = 0;
     gOSThreadInfo.mUnk_08 = &data_02094384;
     gOSThreadInfo.mUnk_04 = &data_02094384;
-    e = (s32) SDK_SYS_STACKSIZE <= 0 ? (u8 *) 0x027e0840 - (s32) SDK_SYS_STACKSIZE
-                                 : (u8 *) ((u32) data_027e0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE)
-                                       - (s32) SDK_SYS_STACKSIZE;
-    t = (u8 *) ((u32) data_027e0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE);
+    e = (s32) SDK_SYS_STACKSIZE <= 0
+            ? (u8 *) 0x027e0840 - (s32) SDK_SYS_STACKSIZE
+            : (u8 *) ((u32) gWordBase + 0x3f80 - (u32) SDK_IRQ_STACKSIZE) - (s32) SDK_SYS_STACKSIZE;
+    t = (u8 *) ((u32) gWordBase + 0x3f80 - (u32) SDK_IRQ_STACKSIZE);
     data_02094384.mStackBottom = t;
     data_02094384.mStackTop = e;
     data_02094384.mStackWarningOffset = 0;

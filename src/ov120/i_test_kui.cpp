@@ -45,14 +45,14 @@ const s16 gMediumEaseTable[48] = {0x1,  0x2,  0x3,  0x4,  0x5,  0x6,  0x7,  0x8,
                                   0xd,  0xe,  0xf,  0x10, 0x10, 0x11, 0x13, 0x15, 0x19, 0x1d, 0x22,  0x29,
                                   0x30, 0x37, 0x40, 0x4a, 0x54, 0x5e, 0x68, 0x72, 0x7c, 0x86, 0x90,  0x9a,
                                   0xa4, 0xae, 0xb8, 0xc2, 0xcc, 0xd6, 0xe0, 0xea, 0xf4, 0xfe, 0x100, 0x100};
-ProcessKindRecord data_ov120_0218de74 = {{CreateITestKuiKind222, 0xde, 0x10e}, LoadITestKuiNsbmd};
-ProcessKindRecord data_ov120_0218de8c = {{CreateITestKuiKind221, 0xdd, 0x10d}, LoadITestKuiNsbmd};
+ProcessKindRecord gKindRecord222 = {{CreateITestKuiKind222, 0xde, 0x10e}, LoadITestKuiNsbmd};
+ProcessKindRecord gKindRecord221 = {{CreateITestKuiKind221, 0xdd, 0x10d}, LoadITestKuiNsbmd};
 const ColliderParams gITestKuiCase0FirstColliderParams = {0x0, 0xe0000, 0x1d000, 0xd0000, 4,
                                                           0,   0xd1,    0x0,     0x0,     ResolveEnemyOrPlayerContact};
-ProcessKindRecord data_ov120_0218de98 = {{CreateITestKuiKind220, 0xdc, 0x10c}, LoadITestKuiNsbmd};
-ProcessKindRecord data_ov120_0218deb0 = {{CreateITestKuiKind218, 0xda, 0x10a}, LoadITestKuiNsbmd};
-ProcessKindRecord data_ov120_0218debc = {{CreateITestKuiKind219, 0xdb, 0x10b}, LoadITestKuiNsbmd};
-ProcessKindRecord data_ov120_0218de80 = {{CreateITestKui, 0xdf, 0x10f}, LoadITestKuiNsbmd};
+ProcessKindRecord gKindRecord220 = {{CreateITestKuiKind220, 0xdc, 0x10c}, LoadITestKuiNsbmd};
+ProcessKindRecord gKindRecord218 = {{CreateITestKuiKind218, 0xda, 0x10a}, LoadITestKuiNsbmd};
+ProcessKindRecord gKindRecord219 = {{CreateITestKuiKind219, 0xdb, 0x10b}, LoadITestKuiNsbmd};
+ProcessKindRecord gKindRecord223 = {{CreateITestKui, 0xdf, 0x10f}, LoadITestKuiNsbmd};
 
 Process *CreateITestKuiKind216(void) {
     return new ITestKui;
@@ -547,6 +547,6 @@ BOOL ITestKui::TryClaimContactFromPlayer(Collider *ownCollider, Collider *otherC
     return FALSE;
 }
 
-ProcessKindRecord data_ov120_0218dea4 = {{CreateITestKuiKind217, 0xd9, 0x109}, LoadITestKuiNsbmd};
+ProcessKindRecord gKindRecord217 = {{CreateITestKuiKind217, 0xd9, 0x109}, LoadITestKuiNsbmd};
 ITestKuiGroup gGroups[3];
-ProcessKindRecord data_ov120_0218dec8 = {{CreateITestKuiKind216, 0xd8, 0x108}, LoadITestKuiNsbmd};
+ProcessKindRecord gKindRecord216 = {{CreateITestKuiKind216, 0xd8, 0x108}, LoadITestKuiNsbmd};

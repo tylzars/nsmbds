@@ -40,7 +40,7 @@ typedef struct ObjectArgument {
 extern ScreenTransitionHolder gScreenTransitionHolder;
 extern s32 gLoopProcNumber;
 extern u32 OSi_MainExArenaEnabled;
-extern u8 data_027e0000[];
+extern u8 gWordBase[];
 extern void (*gWrapPositionFunc)(void *a, s32 b);
 extern void (*gWrapPositionFuncs[3])(void *a, s32 b);
 extern u8 gCurrentGroup;

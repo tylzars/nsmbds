@@ -1472,9 +1472,9 @@ void WriteMultiCircleWindowFirstLine(void) {
 void WriteMultiCircleWindowNextLine(void) {
     u32 nextLine;
     u32 baseAddress;
-    baseAddress = (u32) data_027e0000;
+    baseAddress = (u32) gWordBase;
     baseAddress = (s32) baseAddress;
-    ((u32 *) (baseAddress + 0x3000))[0x3fe] = ((u32 *) ((u32) data_027e0000 + 0x3000))[0x3fe] | 2;
+    ((u32 *) (baseAddress + 0x3000))[0x3fe] = ((u32 *) ((u32) gWordBase + 0x3000))[0x3fe] | 2;
     nextLine = reg_GX_VCOUNT + 1;
     if ((s32) nextLine >= 192) {
         WriteMultiCircleWindowFirstLine();

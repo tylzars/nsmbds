@@ -209,7 +209,7 @@ void CountIrqWakeThreadsUpdateSceneHooks(void) {
         WriteVBlankRegisters();
     }
     OS_WakeupThread(&gNextIrqThreadQueue);
-    wordBase = (u32 *) data_027e0000;
+    wordBase = (u32 *) gWordBase;
     wordBase[0xffe] |= 1;
     UpdateSceneHooksOnVBlank();
 }

@@ -47,7 +47,7 @@ gDonketuRecord kind:data(any) addr:0x02143770
 _ZTV7Donketu kind:data(word[71]) addr:0x0214377c
 gDonketuInitialFuncEntry kind:bss addr:0x021438a0
 gDonketuDefaultFuncEntry kind:bss addr:0x021438a8
-data_ov036_021438b0 kind:bss addr:0x021438b0
+gUnreadRemoveColliderRotateXThenEnd kind:bss addr:0x021438b0
 gDonketuTimerThenEnterFuncEntry kind:bss addr:0x021438b8
 gDonketuSlideUntilZeroFuncEntry kind:bss addr:0x021438c0
 gDonketuFlipFacingAndBoxFuncEntry kind:bss addr:0x021438c8

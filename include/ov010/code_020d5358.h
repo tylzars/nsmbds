@@ -29,7 +29,7 @@ extern ProcessKindRecord gTimedBumpRecord;
 
 extern ProcessKindRecord gAttributeRectMarkerRecord;
 
-extern ProcessKindRecord data_ov010_021246d4;
+extern ProcessKindRecord gKindRecord271;
 
 extern ProcessKindRecord gAttributeEdgeMarkerRightRecord;
 
@@ -37,7 +37,7 @@ extern ProcessKindRecord gAttributeEdgeMarkerLeftRecord;
 
 extern ProcessKindRecord gAttributeEdgeRowMarkerRecord;
 
-extern ProcessKindRecord data_ov010_0212492c;
+extern ProcessKindRecord gKindRecord283;
 
 extern ProcessKindRecord gAttributeEdgeRowMarkerRightRecord;
 

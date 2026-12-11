@@ -14,7 +14,7 @@
 
 ProcessKindRecord gAttributeEdgeRowMarkerLeftRecord = {{CreateAttributeEdgeRowMarkerLeft, 0x112, 0x11a}, 0};
 ProcessKindRecord gAttributeEdgeRowMarkerRightRecord = {{CreateAttributeEdgeRowMarkerRight, 0x113, 0x11b}, 0};
-ProcessKindRecord data_ov010_0212492c = {{CreateAttributeEdgeRowMarkerKind283, 0x11b, 0x11f}, 0};
+ProcessKindRecord gKindRecord283 = {{CreateAttributeEdgeRowMarkerKind283, 0x11b, 0x11f}, 0};
 ProcessKindRecord gAttributeEdgeRowMarkerRecord = {{CreateAttributeEdgeRowMarker, 0x11c, 0x120}, 0};
 
 Process *CreateAttributeEdgeRowMarkerLeft(void) {

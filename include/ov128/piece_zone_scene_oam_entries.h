@@ -4,13 +4,13 @@
 #include "main/sub_oam.h"
 
 extern OamSourceEntry gPieceSceneOamEntries[1];
-extern OamSourceEntry data_ov128_021012d0[4];
+extern OamSourceEntry gPieceZoneSceneTable3Entries[4];
 extern OamSourceEntry gPieceZoneSceneTable8Entries[4];
-extern OamSourceEntry data_ov128_02101310[5];
+extern OamSourceEntry gPieceZoneSceneTable0Entries[5];
 extern OamSourceEntry gPieceZoneSceneTable5Entries[5];
 extern OamSourceEntry gPieceZoneSceneTable6Entries[6];
 extern OamSourceEntry gPieceZoneSceneTable7Entries[8];
-extern OamSourceEntry data_ov128_021013f8[8];
-extern OamSourceEntry data_ov128_02101438[8];
+extern OamSourceEntry gPieceZoneSceneTable2Entries[8];
+extern OamSourceEntry gPieceZoneSceneTable4Entries[8];
 extern OamSourceEntry gPieceZoneSceneTable9Entries[8];
-extern OamSourceEntry data_ov128_021014b8[10];
+extern OamSourceEntry gPieceZoneSceneTable1Entries[10];

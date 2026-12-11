@@ -194,9 +194,9 @@ void ApplyWindowInsetsOnHBlank(void) {
         reg_G2_WIN1H = 256 - win1Inset & 0xff | 0x8000;
         reg_G2_WIN1V = 192;
     }
-    workBase = (u32) data_027e0000;
+    workBase = (u32) gWordBase;
     workBase = (s32) workBase;
-    ((u32 *) (workBase + 0x3000))[0x3fe] = ((u32 *) ((u32) data_027e0000 + 0x3000))[0x3fe] | 2;
+    ((u32 *) (workBase + 0x3000))[0x3fe] = ((u32 *) ((u32) gWordBase + 0x3000))[0x3fe] | 2;
 }
 
 void ScreenTransition::SetupHBlankWindows(u32 flags, s32 slot) {

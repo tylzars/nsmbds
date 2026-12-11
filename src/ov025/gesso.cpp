@@ -14,8 +14,8 @@
 #include "code_02044cc8.h"
 #include "code_02059220.h"
 
-ProcessKindRecord data_ov025_02141bb8 = {{CreateGessoKind143, 0x8f, 0xa6}, LoadGessoFiles};
-ProcessKindRecord data_ov025_02141ba0 = {{CreateGessoKind144, 0x90, 0xa7}, LoadGessoFiles};
+ProcessKindRecord gKindRecord143 = {{CreateGessoKind143, 0x8f, 0xa6}, LoadGessoFiles};
+ProcessKindRecord gKindRecord144 = {{CreateGessoKind144, 0x90, 0xa7}, LoadGessoFiles};
 ProcessKindRecord gGessoRecord = {{CreateGesso, 0x91, 0xa8}, LoadGessoFiles};
 const TileBoundsRecord gGessoUndersideBounds = {0x0, 0x0, 0x8000};
 const TileBoundsRecord gGessoTopBounds = {0x0, 0x0, -0x8000};

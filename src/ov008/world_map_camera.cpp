@@ -187,7 +187,7 @@ s32 WorldMapCamera::DrawObject() {
     NNS_G3dGlb.mCamPos = *posVec;
     NNS_G3dGlb.mCamUp = *upVec;
     NNS_G3dGlb.mCamTarget = *targetVec;
-    G3i_LookAt_(posVec, upVec, targetVec, 0, &data_027e0114);
+    G3i_LookAt_(posVec, upVec, targetVec, 0, &gCameraMatrix);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xe8;
     return CameraProcess::DrawObject();
 }

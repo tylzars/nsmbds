@@ -513,7 +513,7 @@ gIsShortNoInputLimit kind:data(any) addr:0x020da620
 @4590 kind:data(any) addr:0x020da7fc local
 @5029 kind:data(any) addr:0x020da804 local
 gFirstRowButtonEntryIndices kind:data(any) addr:0x020da80c
-data_ov009_020da814 kind:data(any) addr:0x020da814
+gKindRecord4 kind:data(any) addr:0x020da814
 gRowButtonSourceEntries kind:data(any) addr:0x020da81c
 @4557 kind:data(any) addr:0x020da824 local
 @4551 kind:data(any) addr:0x020da82c local

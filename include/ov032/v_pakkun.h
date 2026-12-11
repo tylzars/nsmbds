@@ -88,7 +88,7 @@ extern const s32 gVPakkunCoinVelocityYByKind[];
 extern const ColliderParams gVPakkunColliderParams;
 extern const s16 gVPakkunNodeAngleXTargets[];
 
-extern ProcessKindRecord data_ov032_021439c8;
-extern ProcessKindRecord data_ov032_021439d4;
-extern ProcessKindRecord data_ov032_021439e0;
-extern ProcessKindRecord data_ov032_021439ec;
+extern ProcessKindRecord gKindRecord23;
+extern ProcessKindRecord gKindRecord24;
+extern ProcessKindRecord gKindRecord25;
+extern ProcessKindRecord gKindRecord26;

@@ -93,6 +93,6 @@ Process *CreateGessoKind144(void);
 Process *CreateGessoKind143(void);
 void ResolveGessoContact(Collider *gessoCollider, Collider *otherCollider);
 
-extern ProcessKindRecord data_ov025_02141bb8;
-extern ProcessKindRecord data_ov025_02141ba0;
+extern ProcessKindRecord gKindRecord143;
+extern ProcessKindRecord gKindRecord144;
 extern ProcessKindRecord gGessoRecord;

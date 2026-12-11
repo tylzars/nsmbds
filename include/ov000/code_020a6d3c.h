@@ -30,7 +30,7 @@ extern DirectionValuePair gTestMasksByDirection[4];
 extern TilePair gRowTailTilePairs[8];
 extern TilePair gColumnPairTailTilePairs[13];
 extern TilePair gColumnTailTilePairs[13];
-extern u16 data_ov000_020c7168[50];
+extern u16 gTileRunResultByKindAndSetIndex[50];
 
 BOOL IsInFlaggedTileOrBelowLimit(s32 posX, s32 posY, s32 *outY, s32 tableIndex);
 u32 GetTileBitsAlongDirection(s32 startX, s32 startY, s32 length, s32 directionIndex);

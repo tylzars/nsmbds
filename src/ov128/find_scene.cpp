@@ -1454,9 +1454,9 @@ void WriteCircleWindowFirstLine(void) {
 void WriteCircleWindowNextLine(void) {
     u32 nextLine;
     u32 a;
-    a = (u32) data_027e0000;
+    a = (u32) gWordBase;
     a = (s32) a;
-    ((u32 *) (a + 0x3000))[0x3fe] = ((u32 *) ((u32) data_027e0000 + 0x3000))[0x3fe] | 2;
+    ((u32 *) (a + 0x3000))[0x3fe] = ((u32 *) ((u32) gWordBase + 0x3000))[0x3fe] | 2;
     nextLine = reg_GX_VCOUNT + 1;
     if ((s32) nextLine >= 192) {
         WriteCircleWindowFirstLine();

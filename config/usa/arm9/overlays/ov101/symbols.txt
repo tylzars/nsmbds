@@ -55,7 +55,7 @@ gBurner1x6EmitterDirections kind:data(any) addr:0x02187358
 gBurner1x6BoundsRecord kind:data(any) addr:0x02187370
 gBurner1x6OffsetByDirection kind:data(any) addr:0x0218738c
 gBurner1x6ColliderParams kind:data(word[28]) addr:0x021873bc
-data_ov101_0218742c kind:data(any) addr:0x0218742c
+gITekkyuAngleZPerFrameByOptionBit kind:data(any) addr:0x0218742c
 gITekkyuPointDistances kind:data(any) addr:0x02187430
 gITekkyuAngleZTable kind:data(any) addr:0x02187438
 gITekkyuColliderParams kind:data(any) addr:0x02187440

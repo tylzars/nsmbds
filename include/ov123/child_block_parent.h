@@ -9,4 +9,4 @@ class Process;
 Process *CreateChildBlockParent(void);
 BOOL LoadKinojiFilesAndObjVramFiles(void);
 
-extern ProcessKindRecord data_ov123_0218f3e8;
+extern ProcessKindRecord gKindRecord134;

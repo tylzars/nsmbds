@@ -864,7 +864,7 @@ gTestMasksByDirection kind:data(any) addr:0x020c70c0
 gRowTailTilePairs kind:data(any) addr:0x020c70e0
 gColumnPairTailTilePairs kind:data(any) addr:0x020c7100
 gColumnTailTilePairs kind:data(any) addr:0x020c7134
-data_ov000_020c7168 kind:data(word[25]) addr:0x020c7168
+gTileRunResultByKindAndSetIndex kind:data(word[25]) addr:0x020c7168
 @3448 kind:data(any) addr:0x020c71cc local
 @3438 kind:data(any) addr:0x020c71d4 local
 @3434 kind:data(any) addr:0x020c71dc local
@@ -881,12 +881,12 @@ data_ov000_020c7168 kind:data(word[25]) addr:0x020c7168
 gQuadGridValuesTilePairs kind:data(any) addr:0x020c7234
 gFlagFadeMasks kind:data(any) addr:0x020c7238
 gQuadGridTileListValues kind:data(any) addr:0x020c723c
-data_ov000_020c7240 kind:data(any) addr:0x020c7240
-data_ov000_020c7244 kind:data(any) addr:0x020c7244
-data_ov000_020c7248 kind:data(any) addr:0x020c7248
-data_ov000_020c724c kind:data(any) addr:0x020c724c
-data_ov000_020c7250 kind:data(any) addr:0x020c7250
-data_ov000_020c7254 kind:data(any) addr:0x020c7254
+gBg3SequenceFrameTable2 kind:data(any) addr:0x020c7240
+gBg3SequenceFrameTable1 kind:data(any) addr:0x020c7244
+gBg3SequenceImageTable0 kind:data(any) addr:0x020c7248
+gBg3SequenceImageTable1 kind:data(any) addr:0x020c724c
+gBg3SequenceFrameTable0 kind:data(any) addr:0x020c7250
+gBg3SequenceImageTable2 kind:data(any) addr:0x020c7254
 gFileLoadBuffer kind:data(any) addr:0x020c7258
 gBg3SequenceLengths kind:data(any) addr:0x020c725c
 gFlagFadeCharOffsets kind:data(any) addr:0x020c7264

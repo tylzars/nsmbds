@@ -20,13 +20,13 @@
 WinMarksLayout gWinMarksLayoutByCharacter[2] = {{0x21,
                                                  gFileTableSlot8Tables0Entry21,
                                                  0x22,
-                                                 data_ov052_0215c198,
+                                                 gFileTableSlot8Tables0Entry13,
                                                  {{0x24, 0x24, 0x24}, {0x26, 0x27, 0x27}, {0x23, 0x24, 0x25}},
                                                  gFileTableSlot8Tables0Entry23},
                                                 {0x28,
                                                  gFileTableSlot8Tables0Entry22,
                                                  0x29,
-                                                 data_ov052_0215c158,
+                                                 gFileTableSlot8Tables0Entry14,
                                                  {{0x2b, 0x2b, 0x2b}, {0x2d, 0x2e, 0x2e}, {0x2a, 0x2b, 0x2c}},
                                                  gFileTableSlot8Tables0Entry24}};
 LifeIconsLayout gLifeIconLayoutByCharacter[2] = {{gFileTableSlot8Tables0Entry15, {0x2f, 0x30, 0x31, 0x32, 0x33}},
@@ -861,7 +861,7 @@ inline LifeIconsEnterFn LifeIcons::EnterBlinkShownStateFunc() {
     return &LifeIcons::EnterBlinkShownState;
 }
 
-ProcessKind data_ov052_0215c67c = {CreateRoundScoreboard, 0x130, 5};
+ProcessKind gKindRecord304 = {CreateRoundScoreboard, 0x130, 5};
 
 inline WinMarksVoidPlayerPanelArgFn WinMarks::AdvanceShrinkNewMarkFunc() {
     return &WinMarks::AdvanceShrinkNewMark;
