@@ -10,19 +10,19 @@ typedef struct ParticleEmitter ParticleEmitter;
 extern "C" {
 #endif
 
-void func_0204e924(void);
+void UpdateSoundPlayers(void);
 s32 func_0204ecbc(s32 a);
-s32 func_0204eda8(s32 a);
+s32 LoadSoundGroupUnlessCurrent(s32 a);
 void RestoreSoundHeapState(void);
-void func_0204ee84(s32 a);
-void func_0204ef04(void);
+void RestoreSoundHeapStateBy(s32 a);
+void RestoreSoundHeapBaseState(void);
 void func_0204ef5c(void);
-s32 func_0204f194(s32 a);
+s32 LoadSeqAndSaveHeapState(s32 a);
 void CreateCaptureThreadAndStartEffect(void *a, s32 b);
-void func_0204f20c(u8 *a);
-void func_0204f2d4(void);
+void InitSoundArcOnMemoryAndSlots(u8 *a);
+void InitSoundFromFileArchive(void);
 void InitSoundAndCreateHeap(void *a, s32 b);
-void func_0204f324(SPLManager *a, ParticleEmitter *b);
+void EmitParticlesFromManagerList(SPLManager *a, ParticleEmitter *b);
 ParticleEmitter *SPLManager_CreateEmitterWithCallback(SPLManager *mgr, s32 resourceId, Vec3 *pos, void *param,
                                                       void (*initCallback)(ParticleEmitter *, void *));
 ParticleEmitter *SPLManager_CreateEmitter(SPLManager *mgr, s32 resourceId, Vec3 *pos);

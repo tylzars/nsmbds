@@ -98,7 +98,7 @@ static inline BOOL func_0201fbfc_inline(void) {
     return gLinkSessionKind != 0;
 }
 
-s32 func_0201fbfc(s32 a) {
+s32 FillSubgroupTableAndFindRemembered(s32 a) {
     s32 itemCount;
     s32 resultIndex;
     s32 i;

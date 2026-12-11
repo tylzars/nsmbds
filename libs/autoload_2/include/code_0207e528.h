@@ -8,7 +8,7 @@ extern "C" {
 
 u32 func_0207e534(void);
 u32 func_0207e52c(void);
-void func_0207e528(void);
+void NopBeforeRunInitFunction(void);
 
 #ifdef __cplusplus
 }

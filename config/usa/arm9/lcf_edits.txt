@@ -15,7 +15,7 @@ alias _Z13SetRandomSeedPvj SetRandomSeed 0
 
 
 alias _Z21ComputeLowEntropySeedv ComputeLowEntropySeed 0
-alias _Z13func_0204ef04v func_0204ef04 0
+alias _Z25RestoreSoundHeapBaseStatev RestoreSoundHeapBaseState 0
 
 
 
@@ -44,7 +44,7 @@ alias func_02021edc _ZN17EmitOnStartKeeperC2Ev 0
 
 
 
-alias _Z13func_0204f194i func_0204f194 0
+alias _Z23LoadSeqAndSaveHeapStatei LoadSeqAndSaveHeapState 0
 
 
 
@@ -4567,7 +4567,7 @@ alias _Z26RecordContactAndScoreChainP17HangingStripBlockP14ReactiveObject _ZN17H
 
 
 alias _Z12OS_GetTickLov OS_GetTickLo 0
-alias _Z13func_02044a50Pv func_02044a50 0
+alias _Z17FreeToCurrentHeapPv FreeToCurrentHeap 0
 alias _Z23DC_WaitWriteBufferEmptyv DC_WaitWriteBufferEmpty 0
 alias _Z13func_0207077cPFvPvEP11Unk0207077c WM_StartScan 0
 alias _Z17WM_MeasureChannelPFvPvEiiit WM_MeasureChannel 0

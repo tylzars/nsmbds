@@ -46,7 +46,7 @@ class FileSlot {
 public:
     FileSlot();
     virtual ~FileSlot();
-    void *func_0200a234(u32 fileId, u32 loadMode);
+    void *LoadFile(u32 fileId, u32 loadMode);
 
     /* 04 */ u16 mUnk_04;
     /* 06 */ s16 mReferenceCount;

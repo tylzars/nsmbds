@@ -73,7 +73,7 @@ BOOL TryEndFakeScanAndFreeBuffer(void) {
     if (TryShutDownWireless() == 0) {
         return 0;
     }
-    func_02044a50(data_0208b7d8);
+    FreeToCurrentHeap(data_0208b7d8);
     data_0208b7d8 = 0;
     return 1;
 }
@@ -96,7 +96,7 @@ BOOL TryEntryToFakeParent(void *a) {
     return 0;
 }
 
-BOOL func_02046220(void) {
+BOOL IsFakeChildState11(void) {
     return GetFakeChildState() == 11;
 }
 
@@ -104,7 +104,7 @@ s32 IsFakeScanActive(void) {
     return gFakeScanActive;
 }
 
-BOOL func_020461c0(void) {
+BOOL IsFakeChildStateOneOfFour(void) {
     if (GetFakeChildState() == 4 || GetFakeChildState() == 3 || GetFakeChildState() == 6 || GetFakeChildState() == 19) {
         return 1;
     }

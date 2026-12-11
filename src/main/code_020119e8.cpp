@@ -10,6 +10,9 @@
 #include "main/code_02006b64.h"
 #include "main/screen_transition_process.h"
 
+#define SOUND_HEAP_SIZE 0xc0000
+#define SOUND_CAPTURE_BUFFER_SIZE 0x1000
+
 u32 gSoundSeqArcTable[451][2] = {
     {0, 0},       {0, 1},       {0, 2},       {0, 3},       {0, 4},       {0, 5},       {0, 6},       {0, 7},
     {0, 8},       {0, 9},       {0x0, 0xa},   {0x0, 0xb},   {0x0, 0xc},   {0x0, 0xd},   {0x0, 0xe},   {0x0, 0xf},
@@ -74,14 +77,14 @@ void func_02012624(void) {
 }
 
 void InitSoundHeapAndCapture(void) {
-    InitSoundAndCreateHeap(func_02044a6c(0xc0000), 0xc0000);
-    CreateCaptureThreadAndStartEffect(func_02044a8c(0x1000, 32), 0x1000);
-    func_0204f2d4();
+    InitSoundAndCreateHeap(AllocFromCurrentHeap(SOUND_HEAP_SIZE), SOUND_HEAP_SIZE);
+    CreateCaptureThreadAndStartEffect(AllocFromCurrentHeapEx(SOUND_CAPTURE_BUFFER_SIZE, 32), SOUND_CAPTURE_BUFFER_SIZE);
+    InitSoundFromFileArchive();
     ResetSoundStateSeqCountAndGroupId();
 }
 
 void InitSoundArchiveOnMemory(void) {
-    func_0204f20c(data_02037450);
+    InitSoundArcOnMemoryAndSlots(data_02037450);
 }
 
 void SetCurrentSoundArchiveToZero(void) {
@@ -134,8 +137,8 @@ void UpdateSoundRequest(void) {
             }
         }
     }
-    func_0204e924();
-    func_0204db48(data_02088b94);
+    UpdateSoundPlayers();
+    CopySeqVariables(data_02088b94);
     RefreshSoundBounds();
 }
 
@@ -210,14 +213,14 @@ BOOL StartSeqArcIfWithinBounds(u32 seqArc, u32 index, Vector *position, s32 volu
             return FALSE;
         }
         positionAndVolume[2] = volume;
-        func_0204e2f8(index, seqArc, positionAndVolume, level);
+        StartSeqArcWithPositionAndLevel(index, seqArc, positionAndVolume, level);
     } else if (volume != 127) {
         positionAndVolume[2] = volume;
         positionAndVolume[0] = 128;
         positionAndVolume[1] = 96;
-        func_0204e2f8(index, seqArc, positionAndVolume, level);
+        StartSeqArcWithPositionAndLevel(index, seqArc, positionAndVolume, level);
     } else {
-        func_0204e2f8(index, seqArc, NULL, level);
+        StartSeqArcWithPositionAndLevel(index, seqArc, NULL, level);
     }
     return TRUE;
 }
@@ -253,8 +256,8 @@ s32 StartSeqUnlessCurrent(s32 sequenceId, s32 force) {
     if (gCurrentSeqId != sequenceId || force != 0) {
         if (sequenceId < 112) {
             gCurrentSeqId = sequenceId;
-            startResult = func_0204e5ac(sequenceId);
-            func_0204e52c(gTempoRatio);
+            startResult = StartSeqInPlayerSlot(sequenceId);
+            SetSeqTempoRatio(gTempoRatio);
         } else {
             StopSeqAndClearRequest(0);
         }
@@ -266,7 +269,7 @@ void StopSeqAndClearRequest(s32 a) {
     gCurrentSeqId = -1;
     gSoundRequest = -2;
     gLastSoundRequest = -1;
-    func_0204e420(a);
+    StopCurrentSeqAndClearState(a);
 }
 
 static inline BOOL func_02011df4_inline(void) {
@@ -281,7 +284,7 @@ void StopSeqIfNoRequestAndSetLoadPending(s32 fadeFrames) {
 }
 
 BOOL IsCurrentSeqSlotEmpty(void) {
-    return func_0204e3f8() == 0;
+    return IsCurrentSeqHandleSet() == 0;
 }
 
 void SetSoundRequest(s32 request) {
@@ -300,7 +303,7 @@ s32 TrySetTempoRatio(u16 ratio) {
         return 0;
     }
     gTempoRatio = ratio;
-    return func_0204e52c(ratio);
+    return SetSeqTempoRatio(ratio);
 }
 
 void StopSeqAndAllSeqArcSlots(void) {
@@ -309,30 +312,30 @@ void StopSeqAndAllSeqArcSlots(void) {
 }
 
 void ResetHeapAndLoadGroup(s32 groupId) {
-    func_0204ef04();
-    func_0204eda8(groupId);
+    RestoreSoundHeapBaseState();
+    LoadSoundGroupUnlessCurrent(groupId);
     ResetSoundStateSeqCountAndGroupId();
 }
 
 void ResetHeapAndLoadSeqAndGroup(s32 sequenceId, s32 groupId) {
-    func_0204ef04();
+    RestoreSoundHeapBaseState();
     if (sequenceId != 112) {
-        func_0204f194(sequenceId);
+        LoadSeqAndSaveHeapState(sequenceId);
     }
     if (groupId != 57) {
-        func_0204eda8(groupId);
+        LoadSoundGroupUnlessCurrent(groupId);
     }
     ResetSoundStateSeqCountAndGroupId();
 }
 
 void ResetHeapAndLoadSeqAndGroupLists(const u32 *sequenceIds, const u32 *groupIds) {
-    func_0204ef04();
+    RestoreSoundHeapBaseState();
     if (sequenceIds != NULL) {
         for (;;) {
             if (*sequenceIds == 112) {
                 break;
             }
-            func_0204f194(*sequenceIds);
+            LoadSeqAndSaveHeapState(*sequenceIds);
             sequenceIds++;
         }
     }
@@ -341,7 +344,7 @@ void ResetHeapAndLoadSeqAndGroupLists(const u32 *sequenceIds, const u32 *groupId
             if (*groupIds == 57) {
                 break;
             }
-            func_0204eda8(*groupIds);
+            LoadSoundGroupUnlessCurrent(*groupIds);
             groupIds++;
         }
     }
@@ -349,31 +352,31 @@ void ResetHeapAndLoadSeqAndGroupLists(const u32 *sequenceIds, const u32 *groupId
 }
 
 void LoadGroupSixAndSetPlayableCountTwo(void) {
-    func_0204eda8(6);
+    LoadSoundGroupUnlessCurrent(6);
     SetThreePlayersPlayableSeqCount(2);
 }
 
 void ResetHeapAndLoadSeqAndGroupZero(s32 sequenceId) {
-    func_0204ef04();
+    RestoreSoundHeapBaseState();
     if (sequenceId != -1) {
-        func_0204f194(sequenceId);
+        LoadSeqAndSaveHeapState(sequenceId);
     }
-    func_0204eda8(0);
+    LoadSoundGroupUnlessCurrent(0);
     ResetSoundStateSeqCountAndGroupId();
 }
 
 void ResetHeapLoadSeqListAndGroupZero(u32 *sequenceIds) {
-    func_0204ef04();
+    RestoreSoundHeapBaseState();
     if (sequenceIds != NULL) {
         for (;;) {
             if (*sequenceIds == 112) {
                 break;
             }
-            func_0204f194(*sequenceIds);
+            LoadSeqAndSaveHeapState(*sequenceIds);
             sequenceIds++;
         }
     }
-    func_0204eda8(0);
+    LoadSoundGroupUnlessCurrent(0);
     ResetSoundStateSeqCountAndGroupId();
 }
 
@@ -392,7 +395,7 @@ void LoadGroupWhenIdDiffers(void) {
     }
     if (gCurrentGroupId != groupId) {
         RestoreSoundHeapState();
-        func_0204eda8(groupId);
+        LoadSoundGroupUnlessCurrent(groupId);
         SetThreePlayersPlayableSeqCount(GetSlotCount());
         gCurrentGroupId = groupId;
     }
@@ -400,8 +403,8 @@ void LoadGroupWhenIdDiffers(void) {
 }
 
 void ResetHeapAndLoadGroupOne(void) {
-    func_0204ef04();
-    func_0204eda8(1);
+    RestoreSoundHeapBaseState();
+    LoadSoundGroupUnlessCurrent(1);
     ResetSoundStateSeqCountAndGroupId();
 }
 
@@ -413,9 +416,9 @@ void LoadSlotSeqIfPending(void) {
         return;
     }
     if (gIsSlotSeqLoaded != 0) {
-        ((void (*)(void)) func_0204ee84)();
+        ((void (*)(void)) RestoreSoundHeapStateBy)();
     }
-    func_0204f194(GetSlotSeqId(gCurrentSlot));
+    LoadSeqAndSaveHeapState(GetSlotSeqId(gCurrentSlot));
     gIsSlotSeqLoaded = 1;
     gIsSlotSeqLoadPending = 0;
     gCurrentGroupId = 57;
@@ -426,7 +429,7 @@ static inline BOOL func_020119e8_inline(void) {
 }
 
 void CreatePlayerHeapOrLoadSequences(void) {
-    func_0204ef04();
+    RestoreSoundHeapBaseState();
     gIsPlayerHeapCreated = 0;
     if (data_02085a90 != -2) {
         if (IsScreenIndexListed(gTileMapView, gCourseTables[2]->mBits) != 0) {
@@ -435,14 +438,14 @@ void CreatePlayerHeapOrLoadSequences(void) {
             }
         }
         if (gIsPlayerHeapCreated == 0) {
-            func_0204f194(4);
-            func_0204f194(28);
-            func_0204f194(5);
-            func_0204f194(2);
-            func_0204f194(3);
-            func_0204f194(18);
+            LoadSeqAndSaveHeapState(4);
+            LoadSeqAndSaveHeapState(28);
+            LoadSeqAndSaveHeapState(5);
+            LoadSeqAndSaveHeapState(2);
+            LoadSeqAndSaveHeapState(3);
+            LoadSeqAndSaveHeapState(18);
             if (func_020119e8_inline()) {
-                func_0204f194(8);
+                LoadSeqAndSaveHeapState(8);
             }
         }
     }

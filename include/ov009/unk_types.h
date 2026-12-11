@@ -207,7 +207,7 @@ typedef struct TitleSequence {
     void StartHanaAnimationOnPass(WorldObject *passingObject);
     void ShowChildrenWhenReady();
     void Update();
-    void func_ov009_020cd994();
+    void DrawEmitterManagersAndLogo();
     void EnableMainAndSubScreensWrapper();
     void Release();
     void CreateChildren();
@@ -315,7 +315,7 @@ public:
     }
     BOOL TryInitModel(u8 characterIndex, s32 animationIndex);
     void SetBodyIndex(s32 bodyIndex);
-    void func_ov009_020d46d0(s32 bodyRowIndex);
+    void SetBodyRowIndex(s32 bodyRowIndex);
     void StartTexturePatternAnimation(s32 animationIndex);
     void StartAnimation(s32 animationIndex, s32 keepCurrentFrame);
     void AdvanceAnimation();

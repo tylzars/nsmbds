@@ -114,7 +114,7 @@ BOOL ModelProjectile::ApplySecondKindContact() {
     return FALSE;
 }
 
-void func_ov010_020e7ac4(Collider *self, Collider *other) {
+void SetColliderFlagOnBoomerangBros(Collider *self, Collider *other) {
     ReactiveObject *otherOwner = (ReactiveObject *) other->mOwner;
     if (otherOwner->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if (otherOwner->mKindNumber == PROCESS_KIND_BOOMERANG_BROS) {

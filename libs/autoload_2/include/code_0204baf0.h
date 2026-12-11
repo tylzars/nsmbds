@@ -31,7 +31,7 @@ u32 TrySetParentParameter(void);
 void RecordFirstWirelessResult(s32 result);
 void SetWirelessState(s32 state);
 void func_0204c0ac(void *a);
-void *func_0204c0c4(u32 a);
+void *AllocBufferFromCurrentHeap(u32 a);
 void *func_0204c0d0(u32 a);
 void FreeToCurrentHeapViaWrapper(void *a);
 void *func_0204c0f8(u32 a);

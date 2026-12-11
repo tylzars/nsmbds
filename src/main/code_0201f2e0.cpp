@@ -307,11 +307,11 @@ void LoadAndSetupCourseTables(s32 flatIndex, s32 doEntryAndPathWork) {
     Vector entryPos;
     entryPos.z = 0;
     if (entryCount != 0) {
-        bucketKeys = (u8 *) func_0204c0c4(entryCount);
+        bucketKeys = (u8 *) AllocBufferFromCurrentHeap(entryCount);
         keyCursor = bucketKeys;
         storedEntryCount = 0;
         for (entryIndex = 0; entryIndex < entryCount; objectCursor++, keyCursor++, entryIndex++) {
-            lookupRecord = (Unk0201f518 *) func_ov000_02098788(objectCursor->mKindIndex);
+            lookupRecord = (Unk0201f518 *) GetObjectKindRecord(objectCursor->mKindIndex);
             if (lookupRecord->mUnk_01 != 0 &&
                 lookupRecord->mUnk_01 != ((u8 *) gCourseTables[13])[lookupRecord->mUnk_00]) {
                 *keyCursor = 0xff;
@@ -478,7 +478,7 @@ u32 ComputeFlatItemIndex(u32 group, u32 subgroup, u32 item) {
     return total + item;
 }
 
-u8 func_0201f518(s32 byteSelector) {
+u8 GetCourseTable0Byte(s32 byteSelector) {
     if (byteSelector == 0) {
         return gCourseTables[0]->mUnk_00;
     }
@@ -546,7 +546,7 @@ void RunObjectKindLoadFuncs(void) {
     }
 }
 
-FollowRecord *func_0201f340(u32 lookupKey) {
+FollowRecord *FindFollowRecordOrFirst(u32 lookupKey) {
     FollowRecord *entry;
     u32 i;
     u32 entryCount;

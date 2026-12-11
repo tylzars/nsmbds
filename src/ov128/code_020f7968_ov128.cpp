@@ -179,8 +179,8 @@ s32 ClimbScene::TryInitOnCreate() {
     GXS_LoadBGExtPltt(fileData, 0x6000, 512);
     GXS_EndLoadBGExtPltt();
     FreeBlockIfNotNull(fileData);
-    mMicRingBuffer = func_02044a8c(1024, 32);
-    mMicCopyBuffer = func_02044a8c(1024, 32);
+    mMicRingBuffer = AllocFromCurrentHeapEx(1024, 32);
+    mMicCopyBuffer = AllocFromCurrentHeapEx(1024, 32);
     mMicSetup.mRingBuffer = mMicRingBuffer;
     mMicSetup.mRingBufferSize = 1024;
     mMicSetup.mCopyBuffer = mMicCopyBuffer;
@@ -233,11 +233,11 @@ ClimbScene::~ClimbScene() {
         StopMicSampleAnalysis();
     }
     if (mMicRingBuffer != NULL) {
-        func_02044a50(mMicRingBuffer);
+        FreeToCurrentHeap(mMicRingBuffer);
         mMicRingBuffer = NULL;
     }
     if (mMicCopyBuffer != NULL) {
-        func_02044a50(mMicCopyBuffer);
+        FreeToCurrentHeap(mMicCopyBuffer);
         mMicCopyBuffer = NULL;
     }
 }

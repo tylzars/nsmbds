@@ -403,7 +403,7 @@ void ScriptedCursor::AdvanceState() {
     (this->*mStateFunc)();
 }
 
-BOOL func_ov008_020db28c(void) {
+BOOL AcquireScriptedCursorFiles(void) {
     AcquireHeapFileInActiveSlots(FILE_MAP_CURSOR_KOOPA_JR_NSBMD, 0);
     AcquireHeapFileInActiveSlots(FILE_MAP_CURSOR_KOOPA_JR_NSBCA, 0);
     AcquireHeapFileInActiveSlots(FILE_MAP_CURSOR_PEACH_NSBMD, 0);
@@ -413,4 +413,4 @@ BOOL func_ov008_020db28c(void) {
 
 inline ScriptedCursor::~ScriptedCursor() {}
 
-ProcessKindRecord gScriptedCursorRecord = {{CreateScriptedCursor, 0x140, 0x127}, func_ov008_020db28c};
+ProcessKindRecord gScriptedCursorRecord = {{CreateScriptedCursor, 0x140, 0x127}, AcquireScriptedCursorFiles};

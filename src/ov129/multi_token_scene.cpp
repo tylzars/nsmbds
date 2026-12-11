@@ -78,15 +78,15 @@ Process *CreateMultiTokenScene() {
 
 void MultiTokenScene::ProcessDeleteResult(s32 deleteResult) {
     if (deleteResult == 2) {
-        func_02044a50(mStrokeMap);
-        func_02044a50(mInkMap);
+        FreeToCurrentHeap(mStrokeMap);
+        FreeToCurrentHeap(mInkMap);
     }
     LiveScene::ProcessDeleteResult(deleteResult);
 }
 
 s32 MultiTokenScene::TryInitOnCreate() {
-    mStrokeMap = (u8 *) func_02044a6c(0x15000);
-    mInkMap = (u8 *) func_02044a6c(0x15000);
+    mStrokeMap = (u8 *) AllocFromCurrentHeap(0x15000);
+    mInkMap = (u8 *) AllocFromCurrentHeap(0x15000);
     mBottomY = 152;
     mTopY = -184;
     for (s32 i = 0; i < gPresentParticipantCount; i++) {

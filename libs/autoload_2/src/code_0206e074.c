@@ -267,7 +267,7 @@ void CARDi_RequestStreamCommandCore(CARDiCommon *common) {
     void (*j)(void *common);
     void *k;
     u32 l;
-    func_02000b44(0x02000b6c);
+    NopWithArgument(0x02000b6c);
     e = common->mBackupCachePageBuf;
     f = 0x100;
     g = 9;
@@ -328,7 +328,7 @@ s32 CARDi_RequestStreamCommand(u32 src, u32 dst, u32 len, u32 callback, void *ca
     CARDiCommon *const p = &cardi_common;
     u32 j;
     u32 k = 0x02000b6c;
-    func_02000b44(k);
+    NopWithArgument(k);
     j = OS_DisableInterrupts();
     while (p->mFlag & 4) {
         OS_SleepThread(&p->mBusyQ);
@@ -363,7 +363,7 @@ s32 CARD_IdentifyBackup(s32 type) {
     void (*d)(void *type);
     void *e;
 
-    func_02000b44(0x02000b6c);
+    NopWithArgument(0x02000b6c);
     if (type == 0) {
         HaltWithRegisters();
     }

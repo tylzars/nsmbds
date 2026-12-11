@@ -559,7 +559,7 @@ void TouchButton::StartGrowThenPulseWithBurst() {
     s32 i;
     mProgress = 0;
     mProgressEnd = ((mEntryCount + 1) * 4 + 30) << 12;
-    if (func_0202334c(gEndFadeProcess->mKindNumber) == 0) {
+    if (IsKindNumberInOv128Range(gEndFadeProcess->mKindNumber) == 0) {
         return;
     }
     PlaneVector rotatingVelocity;

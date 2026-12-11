@@ -100,7 +100,7 @@ BOOL IsGlyphBlinkOnInAnyRipple(s32 glyphIndex);
 void AdvanceRippleBlinkTimers(void);
 void AdvanceTouchRipples(void);
 void SetSubBlendFadeRequested(void);
-BOOL func_ov008_020df0bc(void);
+BOOL IsFlyOffStageNonZero(void);
 void DrawGlyphsIfStateInRange(void);
 void AdvanceSubScreenState(void);
 void LoadScreenGraphics(void);

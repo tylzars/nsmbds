@@ -1390,7 +1390,7 @@ void BoardScene::AdvanceEndTimerThenRank() {
 
 void BoardScene::StartFinalRankMessage() {
     mHandlerFunc = GetNopHandlerFunc();
-    u16 ownIndex = func_02046c28();
+    u16 ownIndex = GetOwnParticipantIndex();
     SetKindLayer(1);
     if (mEntriesAndCounters.DoCounterValuesMatch() == 1) {
         gTimerKindX = 128;

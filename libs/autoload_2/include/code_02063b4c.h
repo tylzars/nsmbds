@@ -29,7 +29,7 @@ void GX_EndLoadTex(void);
 void GX_LoadTex(const void *src, u32 offset, u32 size);
 void GX_BeginLoadTex(void);
 void GX_SendFifo48B(const void *pSrc, void *pDest);
-s32 func_02063ed8(void);
+s32 GetIrqStackErrorNumber(void);
 void OS_SetIrqStackChecker(void);
 void OSi_EnterTimerCallback(s32 timerNo, u32 callback, s32 arg);
 

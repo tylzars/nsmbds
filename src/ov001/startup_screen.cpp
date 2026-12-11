@@ -45,7 +45,7 @@ Process *CreateStartupScreen(void) {
 
 s32 StartupScreen::TryInitOnCreate() {
     gScreenTransitionHolder.mScreenTransition.SetupTransition(SCREEN_TRANSITION_MODE_BRIGHTNESS_BLEND, 1, 0);
-    if (func_0200563c() == 0) {
+    if (GetStartupScreenValue() == 0) {
         ::DisableEachBank();
         GX_SetBankForBG(1);
         GX_SetBankForOBJ(2);
@@ -88,7 +88,7 @@ s32 StartupScreen::TryInitOnCreate() {
         gDispcntLayerBits = 1;
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x400;
     }
-    if (func_0200563c() == 0) {
+    if (GetStartupScreenValue() == 0) {
         mTimer = 0x78;
     } else {
         mTimer = 0;
@@ -97,13 +97,13 @@ s32 StartupScreen::TryInitOnCreate() {
     mSelectionOffTimer = 0;
     mStateHoldTimer = 0;
     SetIrqsPerFrame(1);
-    if (func_0200563c() == 0) {
+    if (GetStartupScreenValue() == 0) {
         ResetHeapAndLoadSeqAndGroupZero(-1);
         StartSoundId(SE_SYS_NINTENDO_LOGO, NULL);
     }
     gStartupThreadDone =
         StartThreadOrRunDirectly((void (*)(u32)) InitSoundLoadOverlayFilesAndHooks, 0, 0xf, NULL, 0x1000);
-    if (func_0200563c() == 0) {
+    if (GetStartupScreenValue() == 0) {
         gScreenTransitionHolder.mScreenTransition.mLevel[0] = 0x1000;
         gScreenTransitionHolder.mScreenTransition.mLevel[1] = 0x1000;
     }
@@ -154,20 +154,20 @@ s32 StartupScreen::AdvanceOnExecute() {
                 if (mTimer == 0) {
                     RefreshResultMasks();
                     if (mResultMasks[1] != 0) {
-                        func_020131d8(6);
+                        RequestSaveResetSceneAndClearFlag(6);
                     } else if (mResultMasks[3] != 0) {
-                        func_020131d8(8);
+                        RequestSaveResetSceneAndClearFlag(8);
                     } else if (mResultMasks[2] != 0) {
                         if (mResultMasks[2] & 0x1000) {
-                            func_020131d8(mResultMasks[2] | 7);
+                            RequestSaveResetSceneAndClearFlag(mResultMasks[2] | 7);
                         } else {
-                            func_020131d8(mResultMasks[2] | 5);
+                            RequestSaveResetSceneAndClearFlag(mResultMasks[2] | 5);
                         }
                     } else {
                         gButtonLayouts[0] = gSaveCache.mSlotIndexBlock.mButtonLayout;
-                        func_02006444(gSaveCache.mSlotIndexBlock.mCaptureOutputLevel);
+                        SetCaptureOutputLevel(gSaveCache.mSlotIndexBlock.mCaptureOutputLevel);
                         if (data_02087650[gOwnParticipantInputIndex].mDownBits == 0xf03) {
-                            func_020131d8(11);
+                            RequestSaveResetSceneAndClearFlag(11);
                         } else {
                             RequestObjectAndFadeOut(4, 0);
                         }

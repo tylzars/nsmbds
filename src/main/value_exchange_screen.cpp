@@ -202,7 +202,7 @@ void ValueExchangeScreen::ReceiveSlotValue(s32 slotIndex) {
         deliveredValue = mValueExchange.mParticipantBuffers[slotIndex];
         gButtonLayouts[0] = deliveredValue[0];
         gButtonLayouts[1] = deliveredValue[0];
-        func_02006444(deliveredValue[1]);
+        SetCaptureOutputLevel(deliveredValue[1]);
     }
     mReceivedMask |= 1 << slotIndex;
 }

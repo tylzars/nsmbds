@@ -44,7 +44,7 @@ _ZN24EndOnFailedCreateProcessD0Ev
 func_0207e52c
 func_0207e534
 _ZTV24EndOnFailedCreateProcess
-func_02000b44
+NopWithArgument
 data_ov052_0215c67c
 data_ov129_0211e744
 data_020019c0

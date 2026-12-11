@@ -394,7 +394,7 @@ BOOL Gabon::RequestEndIfEveryPartOutside() {
     if ((gCourseSetupFlags & 2) != 0) {
         return FALSE;
     }
-    if (func_ov000_020a6c9c(&mMainTileContact) != 0) {
+    if (GetTileContactMaskedFlags(&mMainTileContact) != 0) {
         return FALSE;
     }
     BoundsRect bounds;

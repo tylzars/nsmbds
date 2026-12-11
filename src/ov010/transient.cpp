@@ -78,7 +78,7 @@ TransientPool::~TransientPool() {
     gTransientPool = NULL;
 }
 
-BOOL TransientPool::func_ov010_020e6834() {
+BOOL TransientPool::NopAlwaysTrue() {
     return TRUE;
 }
 
@@ -139,8 +139,8 @@ void TransientPool::RemoveTransient(s32 poolIndex) {
     }
 }
 
-BOOL func_ov010_020e65b4(void) {
-    return gTransientPool->func_ov010_020e6834();
+BOOL ForwardToTransientPoolNop(void) {
+    return gTransientPool->NopAlwaysTrue();
 }
 
 BOOL AddTransientForSlotToPool(s8 kind, Vector *pos, s8 slotIndex) {
@@ -458,7 +458,7 @@ inline TransientFn Transient::AdvanceFallOnScreenForKind16() {
 }
 
 inline TransientFn Transient::SetupForKind24() {
-    return &Transient::func_ov010_020e57c0;
+    return &Transient::NopSetupForKind24;
 }
 
 inline TransientFn Transient::DrawByKindForKind2() {
@@ -622,7 +622,7 @@ void Transient::AdvanceUntilTimerOrChange() {
     }
 }
 
-void Transient::func_ov010_020e57c0() {}
+void Transient::NopSetupForKind24() {}
 
 void Transient::DrawByInitValue() {
     PlaneVector scale;

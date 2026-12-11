@@ -546,7 +546,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                         for (v3 = 0; v3 < mCount; v3++) {
                             StorePlayerRankOrLast(v3, mIndices[v3]);
                         }
-                        func_02024ab8();
+                        SetObjectFadeActiveAndStopped();
                         RequestObjectIfChangedWithValue(0x14a, 0, 0x7fff);
                         StartSound(NCS_SE_SYS_DECIDE);
                         ClearOwnSyncBitWrapper(0);
@@ -594,7 +594,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                     for (v3 = 0; v3 < mCount; v3++) {
                         StorePlayerRankOrLast(v3, mIndices[v3]);
                     }
-                    func_02024ab8();
+                    SetObjectFadeActiveAndStopped();
                     RequestObjectIfChangedWithValue(0x14a, 0, 0x7fff);
                     StartSound(NCS_SE_SYS_DECIDE);
                     ClearOwnSyncBitWrapper(0);
@@ -611,7 +611,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                     mContinueButton.mIsEnabled = 0;
                     mExitButton.mIsEnabled = 0;
                 } else if (mExitButton.TryTakeExitPress(mChoiceIndex) != 0) {
-                    func_02024ab8();
+                    SetObjectFadeActiveAndStopped();
                     RequestObjectIfChangedWithValue(0x150, 0, 0x7fff);
                     StartSound(NCS_SE_SYS_DECIDE);
                     mContinueButton.mIsEnabled = 0;
@@ -678,7 +678,7 @@ s32 TallyScreen::DrawObject() {
 
 s32 TallyScreen::Release() {
     gSceneHooks = NULL;
-    func_0200e798();
+    ClearOwnPayloadByte42();
     return 1;
 }
 

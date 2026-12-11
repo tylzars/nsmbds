@@ -70,11 +70,11 @@ MultiClimbScene::~MultiClimbScene() {
         StopMicSampleAnalysis();
     }
     if (mMicRingBuffer != NULL) {
-        func_02044a50(mMicRingBuffer);
+        FreeToCurrentHeap(mMicRingBuffer);
         mMicRingBuffer = NULL;
     }
     if (mMicCopyBuffer != NULL) {
-        func_02044a50(mMicCopyBuffer);
+        FreeToCurrentHeap(mMicCopyBuffer);
         mMicCopyBuffer = NULL;
     }
 }

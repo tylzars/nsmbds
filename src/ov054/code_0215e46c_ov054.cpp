@@ -84,7 +84,7 @@ void CourseScene::InitCourseSetup() {
     }
     gVerticalScrollOffsets[0] = 0;
     gVerticalScrollOffsets[1] = 0;
-    func_0201de54(data_02085a5c);
+    ClearFlagRangesAndStoreCourseValue(data_02085a5c);
     gLayoutFiles[0] = gAcquiredLayoutFile;
     gExecuteBlockedMask = 6;
     gDrawBlockedMask = 0;
@@ -139,13 +139,13 @@ void CourseScene::InitCourseSetup() {
     gObjVramLoadOffset = gSavedObjVramLoadOffset;
     RestoreFramePaletteVramState();
     mEmitterManagers.InitEmitterManagers(0);
-    func_ov000_020a16f0();
+    RunObjectKindLoadFuncsAndSetFlag();
     LoadTobiraFiles();
     LoadMainObjPalette(0xc0080787, 0, 0);
     LoadMainObjExtendedPalette(0xc002069d, 0xc00, 1);
     UploadExtendedPalettes(gSlotEntries[gCurrentSlot]->mContainingRectId);
     InitKindModelsInPool();
-    func_ov010_020e3e6c();
+    ForwardToProjectilePoolNop();
     if ((u8) (gCourseTables[0]->mBits & 1) != 0) {
         SetSlotPower(0, 4);
         SetSlotPower(1, 4);
@@ -269,5 +269,5 @@ void CourseScene::InitCourseSetup() {
     mDisplayedValue = ComputeTotalsDifference();
     mDecrementTimer = 0;
     data_02085a5c = 0;
-    func_02005a60();
+    SetIrqStopOrResetDmaHandler();
 }

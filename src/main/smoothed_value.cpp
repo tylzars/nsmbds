@@ -15,7 +15,7 @@ void ClearFlagsAndTimers(void) {
     }
 }
 
-void func_0201de54(s32 storeWholeHalfword) {
+void ClearFlagRangesAndStoreCourseValue(s32 storeWholeHalfword) {
     ApplyPendingFlagTimers();
     u64 flags = gFlags;
     s32 i;

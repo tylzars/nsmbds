@@ -498,7 +498,7 @@ BOOL Karon::IsHeadOutsideViewsWithoutContact() {
     if (gCourseSetupFlags & 2) {
         return FALSE;
     }
-    if (func_ov000_020a6c9c(&mHeadTileContact) != 0) {
+    if (GetTileContactMaskedFlags(&mHeadTileContact) != 0) {
         return FALSE;
     }
     BoundsRect headBounds;

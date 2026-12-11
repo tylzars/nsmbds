@@ -26,7 +26,7 @@ void AdvanceConnectionParentEntry(void) {
         case 1:
             if (func_02046f9c()) {
                 gConnectionStep = 2;
-                gOwnParticipantIndex = func_02046c28();
+                gOwnParticipantIndex = GetOwnParticipantIndex();
                 ResetStages();
             } else {
                 data_02088844--;
@@ -52,7 +52,7 @@ void AdvanceConnectionParentEntry(void) {
     if (gIsMultiBootOrFakeScan == 0) {
         return;
     }
-    participantMask = func_02046ba8();
+    participantMask = GetParticipantBitMask();
     for (i = 0; i < gMaxParticipantCount; i++) {
         if (participantMask & (1 << i)) {
             gParticipantFlags[i] |= 4;
@@ -122,7 +122,7 @@ u32 ExchangeAndReadParticipantRecords(u8 payloadCode) {
         }
     }
     while (TryShareParticipantRecords(&gOwnParticipantRecord) == 0) {
-        if (func_02046bb4()) {
+        if (IsWirelessState8To10()) {
             for (i = 0; i < gMaxParticipantCount; i++) {
                 gParticipantFlags[i] &= ~1;
             }

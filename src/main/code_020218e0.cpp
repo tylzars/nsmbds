@@ -27,14 +27,14 @@ static inline BOOL func_02022c3c_inline(void) {
     return gLinkSessionKind != 0;
 }
 
-BOOL func_0202334c(u32 a) {
+BOOL IsKindNumberInOv128Range(u32 a) {
     if (a >= 0x154 && a <= 0x165) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL func_02023328(u32 a) {
+BOOL IsKindNumberWithoutOverlay(u32 a) {
     if (a >= 0x166 && a <= 0x180) {
         return TRUE;
     }
@@ -125,7 +125,7 @@ void EmitterManagerHolder::InitEmitterManagers(s32 resourceFileIndex) {
         gEmitterEntryCount = 40;
         poolSize = 0x8c00;
     }
-    poolBase = (u32 *) func_0204c0c4(poolSize);
+    poolBase = (u32 *) AllocBufferFromCurrentHeap(poolSize);
     gEmitterPool = poolBase;
     gEmitterPoolCursor = (u32) poolBase;
     gEmitterPoolEnd = (u32) poolBase + poolSize;
@@ -157,7 +157,7 @@ void EmitterManagerHolder::InitEmitterManagers(s32 resourceFileIndex) {
     if (GetMainFunctionIndex() == 0 && !func_02022c3c_inline()) {
         u32 currentHeap = (u32) gCurrentHeap;
         s32 blockSize = mFirstResourceFile->mUnk_18;
-        func_02044b14((Heap *) currentHeap);
+        GetHeapBlockSizeWrapper((Heap *) currentHeap);
         ResizeHeapBlock((struct Heap *) currentHeap, (s32) mFirstResourceFile, blockSize);
     }
     if (GetMainFunctionIndex() == 0 && (gCourseSetupFlags & 0x40) != 0 &&
@@ -205,7 +205,7 @@ void EmitterManagerHolder::InitSecondEmitterManager() {
     SPLManager_UploadPalettes(mSecondEmitterManager);
     blockSize = mSecondResourceFile->mUnk_18;
     currentHeap = (u32) gCurrentHeap;
-    func_02044b14((Heap *) currentHeap);
+    GetHeapBlockSizeWrapper((Heap *) currentHeap);
     ResizeHeapBlock((struct Heap *) currentHeap, (s32) mSecondResourceFile, blockSize);
 }
 
@@ -270,7 +270,7 @@ ParticleEmitter *CreateEmitterAtWithThreeHalfwords(u32 resourceId, Vector *posit
     return CreateEmitterAtWithOptionalCallback(resourceId, position, callbackData, StoreEmitterThreeHalfwords);
 }
 
-void func_02022a70(ParticleEmitter *particleEmitter, void *sourceWord) {
+void StoreEmitterWordForSecondManager(ParticleEmitter *particleEmitter, void *sourceWord) {
     particleEmitter->mUnk_78 = *(s32 *) sourceWord;
 }
 
@@ -290,7 +290,7 @@ void *CreateEmitterAtWithHalfword(u32 resourceId, Vector &position, void *callba
     return CreateEmitterAtWithOptionalCallback(resourceId, &position, callbackData, StoreEmitterHalfword);
 }
 
-ParticleEmitter *func_02022a04(u32 handle) {
+ParticleEmitter *GetEmitterByHandleUnchecked(u32 handle) {
     return FindEmitterEntry(&gEmitterManagers->mEntryTable, handle)->mEmitter;
 }
 
@@ -584,7 +584,7 @@ void *CreateSecondEmitterAt(u32 resourceId, Vector &position) {
     return SPLManager_CreateEmitter(gEmitterManagers->mSecondEmitterManager, resourceId, &wrappedPosition);
 }
 
-void *func_020220d8(u32 resourceId, Vector &position, void *callbackData) {
+void *CreateSecondManagerEmitterWithWord(u32 resourceId, Vector &position, void *callbackData) {
     SPLManager *secondEmitterManager = gEmitterManagers->mSecondEmitterManager;
     void *createdEmitter;
 
@@ -592,7 +592,8 @@ void *func_020220d8(u32 resourceId, Vector &position, void *callbackData) {
         return NULL;
     }
     gActiveEmitterManager = secondEmitterManager;
-    createdEmitter = CreateEmitterAtWithOptionalCallback(resourceId, &position, callbackData, func_02022a70);
+    createdEmitter =
+        CreateEmitterAtWithOptionalCallback(resourceId, &position, callbackData, StoreEmitterWordForSecondManager);
     gActiveEmitterManager = gEmitterManagers->mFirstEmitterManager;
     return createdEmitter;
 }
@@ -644,7 +645,7 @@ void func_02022008(u32 handle, s32 b) {
     }
 }
 
-void func_02021ff0(u32 handle, u16 b) {
+void SetEmitterHalfwordByHandle(u32 handle, u16 b) {
     ParticleEmitter *particleEmitter = FindEmitterByHandle(handle);
 
     if (particleEmitter != NULL) {
@@ -652,8 +653,8 @@ void func_02021ff0(u32 handle, u16 b) {
     }
 }
 
-u32 func_02021f7c(u32 handle, u32 emitterIndex, Vector &position, s16 *optionalHalfwords, s32 *optionalWord,
-                  s16 *optionalHalfword, s16 *g, s32 *keeper) {
+u32 KeepOrAddEmitterEntryEx(u32 handle, u32 emitterIndex, Vector &position, s16 *optionalHalfwords, s32 *optionalWord,
+                            s16 *optionalHalfword, s16 *g, s32 *keeper) {
     u32 newHandle = KeepOrAddEmitterEntry(handle, emitterIndex, position, optionalHalfwords, optionalWord,
                                           optionalHalfword, keeper);
     EmitterEntry *emitterEntry = FindEmitterEntry(&gEmitterManagers->mEntryTable, handle);
@@ -709,7 +710,7 @@ EmitOnStartKeeper::EmitOnStartKeeper() {
 void EmitOnStartKeeper::InitStartedRecord(ParticleEmitter *particleEmitter) {
     particleEmitter->mUnk_24 |= 2;
     particleEmitter->mUnk_4e = mKeptEmitFraction;
-    func_0204f324(gActiveEmitterManager, particleEmitter);
+    EmitParticlesFromManagerList(gActiveEmitterManager, particleEmitter);
 }
 
 BOOL EmitOnStartKeeper::TryKeepRecord(ParticleEmitter *particleEmitter, s32 c) {

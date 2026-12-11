@@ -8,5 +8,4 @@ u32 func_0207e52c(void) {
     return 0;
 }
 
-void func_0207e528(void) {
-}
+void NopBeforeRunInitFunction(void) {}

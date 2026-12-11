@@ -88,7 +88,7 @@ void AllocTextureOffsetFromEnd(u32 *offsetOut, s32 size);
 
 ParticleEmitter *CreateEmitterAtWithWord(u32 resourceId, Vector *position, void *callbackData);
 void StoreEmitterWord(ParticleEmitter *particleEmitter, void *sourceWord);
-void func_02022a70(ParticleEmitter *particleEmitter, void *sourceWord);
+void StoreEmitterWordForSecondManager(ParticleEmitter *particleEmitter, void *sourceWord);
 ParticleEmitter *CreateEmitterAtWithThreeHalfwords(u32 resourceId, Vector *position, void *callbackData);
 void StoreEmitterThreeHalfwords(ParticleEmitter *particleEmitter, void *sourceHalfwords);
 ParticleEmitter *CreateEmitterAtWithOptionalCallback(u32 resourceId, Vector *position, void *callbackData,
@@ -104,5 +104,5 @@ LoadedFile *GetEmitterResourceFile(void);
 void SetEmitterResourceFile(LoadedFile *loadedFile);
 LoadedFile *GetMgvsEmitterResourceFile(void);
 void SetMgvsEmitterResourceFile(LoadedFile *loadedFile);
-BOOL func_02023328(u32 a);
-BOOL func_0202334c(u32 a);
+BOOL IsKindNumberWithoutOverlay(u32 a);
+BOOL IsKindNumberInOv128Range(u32 a);

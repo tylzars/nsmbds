@@ -102,16 +102,12 @@ void SubScreen::LoadSubScreenGraphics(s32 slot) {
 
 void SubScreen::AdvanceSubScreen() {
     static SubScreenFn v1[1] = {&SubScreen::AdvanceButtonStateUnlessZero};
-    static SubScreenFn menuOpenHandlers[10] = {&SubScreen::AdvanceBySelectionStateAndCopyState,
-                                               &SubScreen::func_ov000_020bd158,
-                                               &SubScreen::AdvanceRowsOrScrollAndCopyState,
-                                               &SubScreen::AdvanceSelectionInputAndCopyState,
-                                               &SubScreen::AdvanceBySelectionStateAndCopyState,
-                                               &SubScreen::AdvanceBySelectionStateAndCopyState,
-                                               &SubScreen::AdvanceBySelectionStateAndCopyState,
-                                               &SubScreen::AdvanceBySelectionStateAndCopyState,
-                                               &SubScreen::func_ov000_020bd108,
-                                               &SubScreen::AdvanceRowsOrScrollAndCopyState};
+    static SubScreenFn menuOpenHandlers[10] = {
+        &SubScreen::AdvanceBySelectionStateAndCopyState, &SubScreen::InitSelectionRowsAndCopyState,
+        &SubScreen::AdvanceRowsOrScrollAndCopyState,     &SubScreen::AdvanceSelectionInputAndCopyState,
+        &SubScreen::AdvanceBySelectionStateAndCopyState, &SubScreen::AdvanceBySelectionStateAndCopyState,
+        &SubScreen::AdvanceBySelectionStateAndCopyState, &SubScreen::AdvanceBySelectionStateAndCopyState,
+        &SubScreen::UploadGameShowBgsAndCopyState,       &SubScreen::AdvanceRowsOrScrollAndCopyState};
     s32 slot;
 
     for (slot = 0; slot < func_020bd6b4_inline2(); slot++) {

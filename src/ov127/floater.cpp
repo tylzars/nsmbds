@@ -1121,7 +1121,7 @@ void Floater::AddScoreAndPark() {
             camera->ProjectToScreenInts(&mPos, &screenColumn, &screenRow);
         }
         screenRow = screenRow - 32;
-        if (func_0202334c(kindNumber)) {
+        if (IsKindNumberInOv128Range(kindNumber)) {
             AddNumberPopup(screenColumn << 12, screenRow << 12, (s16) gScore);
         }
     }

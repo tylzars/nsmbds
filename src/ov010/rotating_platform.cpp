@@ -51,18 +51,18 @@ inline RotatingPlatform::~RotatingPlatform() {}
 RotatingPlatformFn gRotatingPlatformDefaultFuncEntry = &RotatingPlatform::AdvanceMotion;
 
 ProcessKindRecord gRotatingPlatformRecord = {{&CreateRotatingPlatform, 0xfe, 0x5b}, &LoadRotatingPlatformModel};
-ProcessKindRecord data_ov010_0212533c = {{&func_ov010_020daa78, 0xff, 0x5c}, 0};
-ProcessKindRecord data_ov010_02125354 = {{&func_ov010_020daa04, 0x100, 0x5d}, 0};
+ProcessKindRecord data_ov010_0212533c = {{&CreateRotatingPlatformKind255, 0xff, 0x5c}, 0};
+ProcessKindRecord data_ov010_02125354 = {{&CreateRotatingPlatformKind256, 0x100, 0x5d}, 0};
 
 Process *CreateRotatingPlatform(void) {
     return new RotatingPlatform();
 }
 
-Process *func_ov010_020daa78(void) {
+Process *CreateRotatingPlatformKind255(void) {
     return new RotatingPlatformKind255();
 }
 
-Process *func_ov010_020daa04(void) {
+Process *CreateRotatingPlatformKind256(void) {
     return new RotatingPlatformKind256();
 }
 

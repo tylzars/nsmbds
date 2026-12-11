@@ -216,7 +216,7 @@ void func_0201e808(u8 a) {
     gCourseSceneFlags |= 0x400;
 }
 
-u32 func_0201e744(void) {
+u32 StopSeqAndRequestEntryFadeOut(void) {
     s32 itemInSubgroup;
     ObjectArgument argumentRecord;
     u32 argumentWord;
@@ -274,7 +274,7 @@ Vector SetSlotEntryAndComputePosition(s32 slot) {
         return ComputeEntryPositionAndSetSlotBit(entryId, (s8) slot);
     }
     if (gSlotPositions[slot].mX == 0 && gSlotPositions[slot].mY == 0) {
-        entryId = func_0201f518(slot);
+        entryId = GetCourseTable0Byte(slot);
         SetSlotEntryById(entryId, slot);
         return ComputeEntryPositionAndSetSlotBit(entryId, (s8) slot);
     }

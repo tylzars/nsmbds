@@ -199,7 +199,7 @@ BOOL Dealer::LoadModelsAndStart() {
     EnterReadyState();
     mBoardModelHeader = AcquireFileHeaderWithResSetup(&mCasinoBackModelFile);
     mBoardModel.InitRenderObject(mBoardModelHeader, 0, 0);
-    func_0205a270(mBoardModel.mModelResource, 1, 15);
+    CombineOrClearPolyAttrMasks(mBoardModel.mModelResource, 1, 15);
     s32 boardMaterial = NNS_G3dGetResDictIdxByName(
         &PTR_AT(NNSG3dResMat, mBoardModel.mModelResource, mBoardModel.mModelResource->mOfsMat)->mDict,
         (const Unk0205a390K *) gBoardMaterialName);
@@ -773,11 +773,11 @@ void Camera::RefreshMatrices() {
         }
     }
     NNS_G3dGeFlushBuffer();
-    func_02062f5c(data_02080304[(mFovAngle >> 4) * 2], data_02080304[(mFovAngle >> 4) * 2 + 1], 0x1555, 0x1000,
-                  0x1388000, 0x1000, 1, &mProjectionMatrix);
+    LoadOrWriteMatrix44(data_02080304[(mFovAngle >> 4) * 2], data_02080304[(mFovAngle >> 4) * 2 + 1], 0x1555, 0x1000,
+                        0x1388000, 0x1000, 1, &mProjectionMatrix);
     G3i_LookAt_(&mCamPos, &upDirection, &mCamTarget, 1, &mViewMatrix);
-    func_02062f5c(data_02080304[(mFovAngle >> 4) * 2], data_02080304[(mFovAngle >> 4) * 2 + 1], 0x1555, 0x1000,
-                  0x1388000, 0x1000, 0, &data_027e00d0);
+    LoadOrWriteMatrix44(data_02080304[(mFovAngle >> 4) * 2], data_02080304[(mFovAngle >> 4) * 2 + 1], 0x1555, 0x1000,
+                        0x1388000, 0x1000, 0, &data_027e00d0);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
     NNS_G3dGlb.mCamPos = mCamPos;
     NNS_G3dGlb.mCamUp = *&upDirection;

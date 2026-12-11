@@ -132,7 +132,7 @@ void AdvanceSelectionInput(void) {
                 gSelectionStateTimer = 3;
                 StartSoundId(SE_SYS_DECIDE, NULL);
                 if (TryWriteMarkedSlotIndexBlock(&gSaveCache.mSlotIndexBlock) == 0) {
-                    func_020131d8(15);
+                    RequestSaveResetSceneAndClearFlag(15);
                 }
                 break;
         }
@@ -147,7 +147,7 @@ void AdvanceSelectionInput(void) {
             } else {
                 StartSoundId(SE_SYS_DECIDE, NULL);
                 if (TryWriteMarkedSlotIndexBlock(&gSaveCache.mSlotIndexBlock) == 0) {
-                    func_020131d8(15);
+                    RequestSaveResetSceneAndClearFlag(15);
                 }
             }
         } else {
@@ -194,7 +194,7 @@ void AdvanceSelectionInput(void) {
         }
     }
     if (gFirstRowValue != valueBefore) {
-        func_02006444(gFirstRowValue);
+        SetCaptureOutputLevel(gFirstRowValue);
     }
     if (gSecondRowValue != flagBefore) {
         gButtonLayouts[0] = gSecondRowValue;
@@ -249,7 +249,7 @@ void AdvanceRowOffsetsGrowThenWrite(void) {
     } else {
         gSelectionScreenState++;
         if (TryWriteMarkedSlotIndexBlock(&gSaveCache.mSlotIndexBlock) == 0) {
-            func_020131d8(15);
+            RequestSaveResetSceneAndClearFlag(15);
         }
     }
 }

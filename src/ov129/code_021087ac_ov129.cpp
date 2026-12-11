@@ -526,8 +526,8 @@ void StartBurstAtPos(Vector &pos) {
         Vector secondBurstPos(pos.x, pos.y, pos.z);
         secondBurstId = KeepOrAddEmitterEntry(0, 5, secondBurstPos, NULL, NULL, NULL, NULL);
     }
-    ParticleEmitter *firstBurstPtr = func_02022a04(firstBurstId);
-    ParticleEmitter *secondBurstPtr = func_02022a04(secondBurstId);
+    ParticleEmitter *firstBurstPtr = GetEmitterByHandleUnchecked(firstBurstId);
+    ParticleEmitter *secondBurstPtr = GetEmitterByHandleUnchecked(secondBurstId);
     if (firstBurstPtr != NULL) {
         firstBurstPtr->mUnk_70 = 0x1000;
         firstBurstPtr->mUnk_68 = 0xc00;
@@ -966,7 +966,7 @@ void Thrower::DrawModelsAndMarkers() {
     MtxFx43 scaledMatrix;
     MtxFx43 plainMatrix;
     MTX_Concat43(&gScratchMatrix, &gViewMatrix, &plainMatrix);
-    func_020449f8(&gScratchMatrix, 0xc00, 0xc00, 0xc00);
+    ConcatScaleMatrix(&gScratchMatrix, 0xc00, 0xc00, 0xc00);
     MTX_Concat43(&gScratchMatrix, &gViewMatrix, &scaledMatrix);
     s32 v6 = 2;
     NNS_G3dGeBufferOP_N(16, &v6, 1);

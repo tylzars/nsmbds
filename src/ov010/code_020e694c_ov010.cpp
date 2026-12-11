@@ -36,16 +36,16 @@ extern "C" const s32 gFirstKindVelocityXStages[2] = {1, 0};
 TileContact gModelProjectileContact;
 extern "C" const s32 gFirstKindVelocityYPerCall[2] = {-0x100, 0x100};
 extern "C" const BoundsRect gFirstKindBoundsRect = {0, 0x8000, 0x40000, 0x8000};
-extern "C" const ColliderParams gFirstKindAngleAbove4000Params = {0x4000, 0x7000, 0x4000, 0xd000, 4,
-                                                                  0,      0x11,   0,      0,      func_ov010_020e7ac4};
+extern "C" const ColliderParams gFirstKindAngleAbove4000Params = {
+    0x4000, 0x7000, 0x4000, 0xd000, 4, 0, 0x11, 0, 0, SetColliderFlagOnBoomerangBros};
 LineAttachment gModelProjectilePlacement;
-extern "C" const ColliderParams gFirstKindAngle0To4000Params = {0, 0xd000, 0x8000, 0x3000, 4,
-                                                                0, 0x11,   0,      0,      func_ov010_020e7ac4};
+extern "C" const ColliderParams gFirstKindAngle0To4000Params = {
+    0, 0xd000, 0x8000, 0x3000, 4, 0, 0x11, 0, 0, SetColliderFlagOnBoomerangBros};
 ModelProjectilePool *gModelProjectilePool;
-extern "C" const ColliderParams gFirstKindAngleBelowMinus4000Params = {0, 0x1000, 0x8000, 0x3000, 4,
-                                                                       0, 0x11,   0,      0,      func_ov010_020e7ac4};
+extern "C" const ColliderParams gFirstKindAngleBelowMinus4000Params = {
+    0, 0x1000, 0x8000, 0x3000, 4, 0, 0x11, 0, 0, SetColliderFlagOnBoomerangBros};
 extern "C" const ColliderParams gFirstKindAngleMinus4000To0Params = {
-    -0x4000, 0x7000, 0x4000, 0xd000, 4, 0, 0x11, 0, 0, func_ov010_020e7ac4};
+    -0x4000, 0x7000, 0x4000, 0xd000, 4, 0, 0x11, 0, 0, SetColliderFlagOnBoomerangBros};
 Collider gModelProjectileCollider;
 ModelProjectileFn gKindSetupTable[5] = {&ModelProjectile::SetupFirstKind, &ModelProjectile::SetupSecondKind,
                                         &ModelProjectile::SetupThirdKind, &ModelProjectile::SetupFourthKind,

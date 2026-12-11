@@ -47,6 +47,6 @@ public:
 };
 
 extern "C" {
-void func_02024ab8(void);
+void SetObjectFadeActiveAndStopped(void);
 void SetActiveObjectFade(void *fade);
 }

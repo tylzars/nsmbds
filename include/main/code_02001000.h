@@ -2,10 +2,10 @@
 
 #include "types.h"
 
-void func_02001000(void);
-u8 *func_0200102c(u32 entryIndex);
-u8 *func_02001050(u32 entryIndex);
-void func_020010a8(void);
+void ClearEntryResetStagesStartState5(void);
+u8 *GetParentEntryId(u32 entryIndex);
+u8 *GetParentEntryInfo(u32 entryIndex);
+void StartParentSessionStepTimer(void);
 BOOL TryStartFakeScanConnection(void);
 void AdvanceParticipantConnection(void);
 void NopConnectionStateHandler(void);

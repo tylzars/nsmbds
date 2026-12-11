@@ -4,8 +4,9 @@
 #include "code_01ffc968.h"
 #include "main/code_020a0edc.h"
 
-BOOL func_0200c7d4(OamSourceEntry *sourceEntry, s32 offsetX, s32 offsetY, s32 flags, u8 addend, u8 listRecordIndex,
-                   s32 *scale, s32 matrixIndex, s32 angle, RotationCenter *rotationCenter, u8 singleEntryBits) {
+BOOL AddMainOamEntriesRotatedScaled(OamSourceEntry *sourceEntry, s32 offsetX, s32 offsetY, s32 flags, u8 addend,
+                                    u8 listRecordIndex, s32 *scale, s32 matrixIndex, s32 angle,
+                                    RotationCenter *rotationCenter, u8 singleEntryBits) {
     s32 x;
     u8 k;
     u32 sizeTableIndex;

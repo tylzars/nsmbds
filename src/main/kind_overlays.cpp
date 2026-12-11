@@ -45,7 +45,7 @@ extern "C" u8 gEndFadeRequestBlocked = 1;
 extern "C" u8 gEndFadeLatch = 1;
 
 static inline BOOL func_0200e0f8_inline(void) {
-    return (gCurrentStage != 0 && func_02046bb4() != 0) || (gStatusBits & 0x2000) != 0;
+    return (gCurrentStage != 0 && IsWirelessState8To10() != 0) || (gStatusBits & 0x2000) != 0;
 }
 
 static inline BOOL func_0200e198_inline(void) {
@@ -122,10 +122,10 @@ void NopBeforeSetWrapPositionFunc(void) {}
 void NopAfterInitGlobalDefaults(void) {}
 
 s32 GetOverlayIdForHighKind(s32 kindNumber) {
-    if (func_0202334c(kindNumber) != 0) {
+    if (IsKindNumberInOv128Range(kindNumber) != 0) {
         return (s32) SDK_OVERLAY_OV128_ID;
     }
-    if (func_02023328(kindNumber) != 0) {
+    if (IsKindNumberWithoutOverlay(kindNumber) != 0) {
         return -1;
     }
     switch (kindNumber) {

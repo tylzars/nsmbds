@@ -32,7 +32,7 @@ s32 NameplateScreen::Release() {
         mElements = NULL;
     }
     ClearFourWordTable();
-    func_02024f1c();
+    SetNextAndLoadedObjectId181();
     SetCaptureOutputFromLevel(0);
     return 1;
 }

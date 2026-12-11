@@ -13,10 +13,10 @@ const u8 gOamHeightTable[12] = {0x8, 0x10, 0x20, 0x40, 0x8, 0x8, 0x10, 0x20, 0x1
 
 void InitScreenOamBuffers(void) {
     if (gOamBufferFirstScreen == NULL) {
-        gOamBufferFirstScreen = (OamRecord *) func_02044a8c(0x400, 32);
+        gOamBufferFirstScreen = (OamRecord *) AllocFromCurrentHeapEx(0x400, 32);
     }
     if (gOamBufferSecondScreen == NULL) {
-        gOamBufferSecondScreen = (OamRecord *) func_02044a8c(0x400, 32);
+        gOamBufferSecondScreen = (OamRecord *) AllocFromCurrentHeapEx(0x400, 32);
     }
     ResetScreenOamBuffers();
 }

@@ -522,7 +522,7 @@ void StartJingle(s32 jingleId) {
     }
     GetMusicKind();
     s32 mainVolume;
-    if (func_02023328(gActiveScene->mKindNumber)) {
+    if (IsKindNumberWithoutOverlay(gActiveScene->mKindNumber)) {
         mainVolume = 0;
     } else {
         mainVolume = 0x40;

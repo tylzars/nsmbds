@@ -84,9 +84,9 @@ u32 TryReadSlotSaveBlockIntoCounters(u32 slotIndex, u32 startLives, SlotSaveBloc
     u32 readResult = StoreIndexAndReadSlotSaveBlock(slotIndex, block);
     if (readResult != 0) {
         if (readResult - 2 <= 1) {
-            func_020131d8((0x100 << slotIndex) | 5);
+            RequestSaveResetSceneAndClearFlag((0x100 << slotIndex) | 5);
         } else {
-            func_020131d8(6);
+            RequestSaveResetSceneAndClearFlag(6);
         }
         return 0;
     }
@@ -105,7 +105,7 @@ u32 TryReadSlotSaveBlockIntoCounters(u32 slotIndex, u32 startLives, SlotSaveBloc
 }
 
 void CopyGameCountersToCache(void) {
-    gSaveCache.mLivesRemaining = func_02020570(0);
+    gSaveCache.mLivesRemaining = GetSlotLivesRemaining(0);
     gSaveCache.mCoinCount = GetCoinCount(0);
     gSaveCache.mScore = GetScore(0);
     gSaveCache.mPower = GetSlotPower(0);

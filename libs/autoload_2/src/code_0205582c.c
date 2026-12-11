@@ -27,27 +27,27 @@ s32 RectTableFindContaining(RectTable *table, s32 pointX, s32 pointY) {
     return -1;
 }
 
-u16 func_020559f4(Unk02055978 *a, s32 b) {
+u16 GetLayoutEntryRecordCount(Unk02055978 *a, s32 b) {
     return ((u16 *) ((u8 *) a + a->mUnk_08 + b * 6))[2];
 }
 
-void *func_020559cc(Unk02055978 *a, s32 b) {
+void *GetLayoutEntryFirstRecord(Unk02055978 *a, s32 b) {
     return (u8 *) a + a->mUnk_0c + ((u16 *) ((u8 *) a + a->mUnk_08 + b * 6))[1] * 12;
 }
 
-void *func_020559c0(Unk02055978 *a) {
+void *GetLayoutObjData(Unk02055978 *a) {
     return (u8 *) a + a->mUnk_10;
 }
 
-u32 func_020559b8(Unk02055978 *a) {
+u32 GetLayoutObjDataSize(Unk02055978 *a) {
     return a->mUnk_14;
 }
 
-void *func_020559a4(Unk02055978 *a, s32 b) {
+void *GetLayoutEntry(Unk02055978 *a, s32 b) {
     return (u8 *) a + a->mUnk_08 + b * 6;
 }
 
-u32 func_02055978(Unk02055978 *a) {
+u32 ComputeLayoutDispcntBits(Unk02055978 *a) {
     if (a->mUnk_04 < 0x101) {
         return 0x10;
     }

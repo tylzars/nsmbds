@@ -48,9 +48,9 @@ s32 EfWater::TryInitOnCreate() {
         return 0;
     }
     mEfWaterNsbmdAndNsbca.mFrameIndexCounter.ReplaceClampBits(0x40000000);
-    func_0205a270(mEfWaterNsbmdAndNsbca.mModelResource, 1, 0x8000);
+    CombineOrClearPolyAttrMasks(mEfWaterNsbmdAndNsbca.mModelResource, 1, 0x8000);
     NNS_G3dMdlSetMdlFogEnableFlagAll(mEfWaterNsbmdAndNsbca.mModelResource, 0);
-    func_0205a270(mEfWaterNsbmdAndNsbca.mModelResource, 1, 0x3f000000);
+    CombineOrClearPolyAttrMasks(mEfWaterNsbmdAndNsbca.mModelResource, 1, 0x3f000000);
     NNS_G3dMdlSetMdlPolygonID(mEfWaterNsbmdAndNsbca.mModelResource, 0, 5);
     NNS_G3dMdlSetMdlPolygonID(mEfWaterNsbmdAndNsbca.mModelResource, 1, 6);
     return 1;

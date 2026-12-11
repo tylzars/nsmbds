@@ -57,7 +57,7 @@ void NNS_SndPlayerStopSeq(NNSSndHandle *handle, s32 fadeSteps) {
     NNSi_SndPlayerStopSeq(handle->mPlayer, fadeSteps);
 }
 
-void func_0205de34(s32 a, s32 b) {
+void StopAllSeqsOfPlayer(s32 a, s32 b) {
     s32 i;
     NNSSndSeqPlayer *p;
     NNSSndPlayer *g;
@@ -71,7 +71,7 @@ void func_0205de34(s32 a, s32 b) {
     }
 }
 
-void func_0205ddc8(s32 a, s32 b, s32 c) {
+void StopSeqPlayersBySeqNoAndArc(s32 a, s32 b, s32 c) {
     s32 i;
     NNSSndSeqPlayer *p = sSeqPlayer;
 

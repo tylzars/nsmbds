@@ -113,7 +113,7 @@
 | libs/itcm/src/code_01ffa244.c | 1/1 | 0/1 | 1.2/base (MI_SendGXCommandAsync only on base) |
 | libs/itcm/src/code_01ffa438.c | 2/3 | 0/3 | 1.2/base (StartDmaTransfer, MIi_FIFOCallback only on base) |
 | libs/itcm/src/code_01ffa6f0.c | 2/5 | 1/5 | 1.2/base (OS_SetIrqFunction only on base) |
-| libs/itcm/src/code_01ff83fc.c | 2/2 | 1/2 | 1.2/base (func_01ff8420 matches only on base) |
+| libs/itcm/src/code_01ff83fc.c | 2/2 | 1/2 | 1.2/base (WaitAndStartDmaTransfer matches only on base) |
 | libs/itcm/src/code_01ff8548.c | 5/5 | 3/5 | 1.2/base (OSi_RescheduleThread, OS_WakeupThread only on base) |
 
 ## C++ in autoload_2

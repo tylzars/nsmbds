@@ -121,7 +121,7 @@ s32 CourseIntroScreen::TryInitOnCreate() {
     ClearFileTableLoadedFlags();
     gObjVramLoadOffset = 0x1c000;
     LoadFileTableToObjVramOnce(2);
-    void *paletteBuffer = func_0204c0c4(0x200);
+    void *paletteBuffer = AllocBufferFromCurrentHeap(0x200);
     LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_1P_COURSE_IN_DEMO_O_U_NCL_BIN, paletteBuffer);
     FlushCacheRangeOrAll(paletteBuffer, 0x200);
     GX_LoadOBJPltt(paletteBuffer, 0, 0x200);
@@ -159,7 +159,7 @@ s32 CourseIntroScreen::DrawObject() {
     if (GetSlotCharacter(0) == 1) {
         baseEntry = gCourseIntroEntriesCharacterOne;
     }
-    s32 number = func_02020570(0);
+    s32 number = GetSlotLivesRemaining(0);
     s32 tensDigit = number / 10;
     MI_CpuCopy8(baseEntry, &entryCopy, sizeof(Unk0216efe4));
     entryCopy.mUnk_04 = gDigitEntries[number % 10]->mT;

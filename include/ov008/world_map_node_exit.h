@@ -35,6 +35,6 @@ void WriteRoamingExit(u8 *exitIndices, s32 roamingIndex, s32 recordedExitIndex, 
 s32 ComputeExitTableIndex(s32 roamingIndex, s32 recordedExitIndex, s32 pairIndex);
 BOOL IsNodeOfOtherRoaming(s32 node, s32 roamingIndex, s32 *roamingNodes);
 Process *CreateWorldMap(void);
-BOOL func_ov008_020db28c(void);
+BOOL AcquireScriptedCursorFiles(void);
 Process *CreateScriptedCursor(void);
 BOOL LoadFilesAndTexPlttBase(void);

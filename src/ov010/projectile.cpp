@@ -64,7 +64,7 @@ ProjectilePool::~ProjectilePool() {
     gProjectilePool = NULL;
 }
 
-BOOL ProjectilePool::func_ov010_020e4008() {
+BOOL ProjectilePool::NopAlwaysTrue() {
     return TRUE;
 }
 
@@ -120,12 +120,12 @@ BOOL ProjectilePool::AddProjectile(s8 kind, Vector *pos, u8 direction, Vector *u
     return FALSE;
 }
 
-BOOL func_ov010_020e3e84(void) {
+BOOL NopAlwaysTrueBeforeLoadShape(void) {
     return TRUE;
 }
 
-BOOL func_ov010_020e3e6c(void) {
-    return gProjectilePool->func_ov010_020e4008();
+BOOL ForwardToProjectilePoolNop(void) {
+    return gProjectilePool->NopAlwaysTrue();
 }
 
 void DrawProjectilePool(void) {

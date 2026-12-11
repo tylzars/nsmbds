@@ -25,7 +25,7 @@ void OS_InitException(void) {
     OSi_UserExceptionHandler = 0;
 }
 
-void func_020663e4(u32 a, u32 b) {
+void SetUserExceptionHandlerAndArg(u32 a, u32 b) {
     OSi_UserExceptionHandler = a;
     data_02094518 = b;
 }

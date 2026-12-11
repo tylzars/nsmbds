@@ -56,7 +56,7 @@ inline WorldMapFn WorldMap::GetEnterScriptedTravelTimer() {
 }
 
 inline WorldMapFn WorldMap::GetNopEnterForState12() {
-    return &WorldMap::func_ov008_020d4784;
+    return &WorldMap::NopEnterScrollView;
 }
 
 inline WorldMapFn WorldMap::GetAdvanceLeaveTimer() {
@@ -198,7 +198,7 @@ inline WorldMapFn WorldMap::GetAdvanceBlinkFanfareAndPulseScale() {
 }
 
 inline WorldMapFn WorldMap::GetNopEnterForState13() {
-    return &WorldMap::func_ov008_020d45c0;
+    return &WorldMap::NopEnterApproachCursor;
 }
 
 inline WorldMapFn WorldMap::GetAdvanceScriptedTravelTimer() {
@@ -2303,7 +2303,7 @@ void WorldMap::AdvanceAppearKinoko() {
     }
 }
 
-void WorldMap::func_ov008_020d4784() {}
+void WorldMap::NopEnterScrollView() {}
 
 void WorldMap::AdvanceScrollView() {
     gIsWorldTouchEnabled = 1;
@@ -2345,7 +2345,7 @@ void WorldMap::AdvanceScrollView() {
     mScrollIndicatorOffset.mY = indicatorOffset;
 }
 
-void WorldMap::func_ov008_020d45c0() {}
+void WorldMap::NopEnterApproachCursor() {}
 
 void WorldMap::AdvanceApproachCursor() {
     gIsWorldTouchEnabled = 1;

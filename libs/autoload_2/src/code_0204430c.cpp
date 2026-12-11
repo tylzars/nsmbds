@@ -123,7 +123,7 @@ void FreeToHeapWrapper(Heap *a, void *b) {
     FreeToHeap(a, b);
 }
 
-void func_02044b14(Heap *a) {
+void GetHeapBlockSizeWrapper(Heap *a) {
     ((void (*)(void)) GetHeapBlockSize)();
 }
 
@@ -145,15 +145,15 @@ void FreeToHeapOrCurrent(void *a, Heap *b) {
     FreeToHeap(b, a);
 }
 
-void *func_02044a8c(s32 a, u32 b) {
+void *AllocFromCurrentHeapEx(s32 a, u32 b) {
     return AllocFromHeapEx(gCurrentHeap, a, b);
 }
 
-void *func_02044a6c(u32 a) {
+void *AllocFromCurrentHeap(u32 a) {
     return AllocFromHeapEx(gCurrentHeap, a, 4);
 }
 
-void func_02044a50(void *a) {
+void FreeToCurrentHeap(void *a) {
     FreeToHeap(gCurrentHeap, a);
 }
 
@@ -164,7 +164,7 @@ void ConcatTranslationMatrix(MtxFx43 *matrix, s32 horizontal, s32 vertical, s32 
     MTX_Concat43(&translation, matrix, matrix);
 }
 
-void func_020449f8(MtxFx43 *a, s32 b, s32 c, s32 d) {
+void ConcatScaleMatrix(MtxFx43 *a, s32 b, s32 c, s32 d) {
     MtxFx43 e;
 
     MTX_Scale43_(&e, b, c, d);
@@ -357,7 +357,7 @@ ReferenceCountedFile *SetFileIdGlobal(ReferenceCountedFile *a) {
     return a;
 }
 
-void func_02044418(ReferenceCountedFile *a, u16 b) {
+void InitReferenceCountedFile(ReferenceCountedFile *a, u16 b) {
     a->mData = 0;
     a->mReferenceCount = 0;
     a->mUnk_03 = 0;
@@ -375,7 +375,7 @@ void *func_020443d4(ReferenceCountedFile *a) {
 
 void func_020443a8(ReferenceCountedFile *a) {
     data_0208b694 = a->mId;
-    func_02044a50(a->mData);
+    FreeToCurrentHeap(a->mData);
     a->mData = 0;
 }
 

@@ -97,7 +97,7 @@ BOOL CharacterModel::TryInitBodyModelsAndAnimation(u32 animationFileId) {
         if (mModelSets[i].mBodyModel->mModelResource->mInfo.mFirstUnusedMtxStackID > 30) {
             return FALSE;
         }
-        func_0205a270(mModelSets[i].mBodyModel->mModelResource, 1, 0x30);
+        CombineOrClearPolyAttrMasks(mModelSets[i].mBodyModel->mModelResource, 1, 0x30);
     }
     bodyModel = mModelSets[mBodyIndex].mBodyModel;
     modelRes = bodyModel->mModelResource;
@@ -111,7 +111,7 @@ BOOL CharacterModel::TryInitBodyModelsAndAnimation(u32 animationFileId) {
     }
     animationSize = NNS_G3dAnmObjCalcSizeRequired(animation, modelRes);
     for (j = 0; j < 2; j++) {
-        mBodyAnimationObjects[j] = (NNSG3dAnmObj *) func_0204c0c4(animationSize);
+        mBodyAnimationObjects[j] = (NNSG3dAnmObj *) AllocBufferFromCurrentHeap(animationSize);
         if (mBodyAnimationObjects[j] == NULL) {
             return FALSE;
         }
@@ -120,7 +120,7 @@ BOOL CharacterModel::TryInitBodyModelsAndAnimation(u32 animationFileId) {
     animationObject = mBodyAnimationObjects[mCurrentAnimationIndex];
     NNS_G3dRenderObjAddAnmObj(&bodyModel->mRenderObject, animationObject);
     mBodyFrameCounter.ResetFrameCounter(animation->mUnk_04, 0, 0x1000, 0);
-    mSavedMapData = (u16 *) func_0204c0c4(animationObject->mNumMapData * 2);
+    mSavedMapData = (u16 *) AllocBufferFromCurrentHeap(animationObject->mNumMapData * 2);
     if (mSavedMapData == NULL) {
         return FALSE;
     }
@@ -129,7 +129,7 @@ BOOL CharacterModel::TryInitBodyModelsAndAnimation(u32 animationFileId) {
     }
     mBodyAnimation = animation;
     mPrevBodyAnimation = NULL;
-    mOverlayAnimationObject = (NNSG3dAnmObj *) func_0204c0c4(animationSize);
+    mOverlayAnimationObject = (NNSG3dAnmObj *) AllocBufferFromCurrentHeap(animationSize);
     if (mOverlayAnimationObject == NULL) {
         return FALSE;
     }
@@ -165,7 +165,7 @@ BOOL CharacterModel::TryInitPartModels() {
                 return FALSE;
             }
             NNS_G3dMdlSetMdlPolygonIDAll(mModelSets[i].mPartModels[j]->mModelResource, 1);
-            func_0205a270(mModelSets[i].mPartModels[j]->mModelResource, 1, 0x30);
+            CombineOrClearPolyAttrMasks(mModelSets[i].mPartModels[j]->mModelResource, 1, 0x30);
         }
     }
     modelRes = mModelSets[0].mPartModels[0]->mModelResource;
@@ -177,7 +177,8 @@ BOOL CharacterModel::TryInitPartModels() {
     if (animation == NULL) {
         return FALSE;
     }
-    mPartAnimationObject = (NNSG3dAnmObj *) func_0204c0c4(NNS_G3dAnmObjCalcSizeRequired(animation, modelRes));
+    mPartAnimationObject =
+        (NNSG3dAnmObj *) AllocBufferFromCurrentHeap(NNS_G3dAnmObjCalcSizeRequired(animation, modelRes));
     if (mPartAnimationObject == NULL) {
         return FALSE;
     }

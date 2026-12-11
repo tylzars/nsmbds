@@ -34,7 +34,7 @@ void StopMatchingSeqArcSlots(s32 a, s32 b) {
     slot = gSeqArcSlots;
     for (i = 0; i < 16; i++) {
         if (a == slot->mUnk_04 && b == slot->mUnk_08 && slot->mUnk_00.mPlayer != NULL) {
-            func_0205ddc8(slot->mUnk_08, slot->mUnk_04, 0);
+            StopSeqPlayersBySeqNoAndArc(slot->mUnk_08, slot->mUnk_04, 0);
             slot->mUnk_04 = -1;
             slot->mUnk_08 = -1;
         }
@@ -60,7 +60,7 @@ void StopAllSeqArcSlots(s32 fadeSteps) {
 
 void SetAndMovePlayerVolume(s32 volume, s32 steps) {
     gPlayerVolume = volume;
-    if (func_0204e3f8() == 0) {
+    if (IsCurrentSeqHandleSet() == 0) {
         return;
     }
     NNS_SndPlayerMoveVolume(&data_0208fc08[data_0208fbf8].mUnk_00, gPlayerVolume, steps);
@@ -113,11 +113,11 @@ BOOL IsValueInRange(s32 value, s32 low, s32 high) {
     return FALSE;
 }
 
-void func_0204db48(s32 *out) {
+void CopySeqVariables(s32 *out) {
     s32 i;
     s32 s;
 
-    if (func_0204e3f8() == 0) {
+    if (IsCurrentSeqHandleSet() == 0) {
         return;
     }
     s = data_0208fbd8;
@@ -145,7 +145,7 @@ void SetThreePlayersPlayableSeqCount(s32 count) {
     }
 }
 
-void func_0204dad8(s32 value) {
+void SetSoundCharacterIndex(s32 value) {
     data_0208fbc4 = value;
 }
 
@@ -186,7 +186,7 @@ void SetTrackMuteByFlag(s32 flag) {
     }
 }
 
-void Unk0204d82c::func_0204d908() {
+void Unk0204d82c::RunV3OnEntriesInReverse() {
     if (mUnk_08 == NULL) {
         return;
     }
@@ -200,7 +200,7 @@ void Unk0204d82c::func_0204d908() {
     }
 }
 
-s16 Unk0204d82c::func_0204d860(s32 advanceAll) {
+s16 Unk0204d82c::AdvanceEntries(s32 advanceAll) {
     if (mUnk_08 == NULL || mUnk_04 == 2) {
         return 2;
     }
@@ -217,9 +217,9 @@ s16 Unk0204d82c::func_0204d860(s32 advanceAll) {
     return mUnk_04;
 }
 
-BOOL Unk0204d82c::func_0204d82c() {
+BOOL Unk0204d82c::AdvanceIfState1ThenIsNotState1() {
     if (mUnk_04 == 1) {
-        mUnk_04 = func_0204d860(0);
+        mUnk_04 = AdvanceEntries(0);
     }
     if (mUnk_04 == 1) {
         return FALSE;

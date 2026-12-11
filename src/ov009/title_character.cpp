@@ -250,7 +250,7 @@ s32 TitleCharacter::TryInitOnCreate() {
     return TryCreateFittedHeap(0x700, gProcessHeap);
 }
 
-void func_ov009_020d75ac(TitleCharacter *titleCharacter) {
+void ResetTitleCharacter(TitleCharacter *titleCharacter) {
     titleCharacter->mPos.x = -0x40000;
     titleCharacter->mPos.y = -0xa0000;
     titleCharacter->mPos.z = 0;
@@ -263,7 +263,7 @@ void func_ov009_020d75ac(TitleCharacter *titleCharacter) {
     titleCharacter->mScale.x = 0x2000;
     titleCharacter->mScale.y = 0x2000;
     titleCharacter->mScale.z = 0x2000;
-    titleCharacter->mModel.func_ov009_020d46d0(1);
+    titleCharacter->mModel.SetBodyRowIndex(1);
     titleCharacter->mVerticalAcceleration = 0;
     titleCharacter->mVerticalTarget = 0;
     titleCharacter->mVelocity.y = 0;
@@ -574,7 +574,7 @@ void TitleCharacter::StopAtLeftLimitAndNotifyCreator() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mModel.func_ov009_020d46d0(0);
+    mModel.SetBodyRowIndex(0);
 }
 
 void TitleCharacter::MoveRightFromEdgeOnCreator() {
@@ -682,7 +682,7 @@ void TitleCharacter::ResetScaleAtLeftLimit() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mModel.func_ov009_020d46d0(0);
+    mModel.SetBodyRowIndex(0);
     SetState(TITLE_CHARACTER_STATE_MOVE_RIGHT_ON_CREATOR_STATE);
 }
 
@@ -923,7 +923,7 @@ void TitleCharacter::StopAtLeftLimitAndResetScale() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mModel.func_ov009_020d46d0(0);
+    mModel.SetBodyRowIndex(0);
     mModel.StartAnimation(0x10, 0);
     SetState(TITLE_CHARACTER_STATE_MOVE_RIGHT_LUIGI_RUN_ON_CREATOR_STATE);
 }

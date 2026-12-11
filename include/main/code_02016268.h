@@ -5,7 +5,7 @@
 class ReadPtrStack {
 public:
     void Init();
-    void func_020171c0();
+    void NopAfterClearReadPtrs();
     BOOL IsEmpty();
     void Push(u8 **readPtrAddress);
     u8 **GetTop();

@@ -601,7 +601,7 @@ s32 FlyingBlock::DrawObject() {
         CombineOrClearAllMaterialFlags(drawModel->mModelResource, 1, 0x400);
         drawModel->mDrawMatrix = gScratchMatrix;
         if (mIsFading != 0) {
-            func_0205a270(drawModel->mModelResource, 1, 0x1f0000);
+            CombineOrClearPolyAttrMasks(drawModel->mModelResource, 1, 0x1f0000);
             NNS_G3dMdlSetMdlAlphaAll(drawModel->mModelResource, mFadeAlpha);
         }
         drawModel->DrawWithScale(&mScale);

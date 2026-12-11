@@ -194,8 +194,8 @@ BOOL AddMainOamEntriesWithScale(OamSourceEntry *entries, s32 anchorColumn, s32 a
             pivot.mCenterY = rotationCenter->mCenterY;
         }
         CopyableRotationCenter pivotCopy = pivot;
-        return func_0200c7d4(entries, anchorColumn, anchorRow, flags, addend, listRecordIndex, matrix.mElements, -1,
-                             angle, &pivotCopy, optionBits);
+        return AddMainOamEntriesRotatedScaled(entries, anchorColumn, anchorRow, flags, addend, listRecordIndex,
+                                              matrix.mElements, -1, angle, &pivotCopy, optionBits);
     } else {
         return AddMainOamEntriesWithMatrix(entries, anchorColumn, anchorRow, flags, addend, listRecordIndex,
                                            matrix.mElements, -1, optionBits);
@@ -264,8 +264,8 @@ void AddMainOamEntriesScrolled(OamSourceEntry *entries, s32 anchorColumn, s32 an
             pivot.mCenterY = rotationCenter->mCenterY;
         }
         CopyableRotationCenter pivotCopy = pivot;
-        func_0200c7d4(entries, anchorColumn, anchorRow, flags, addend, listRecordIndex, matrix, matrixIndex, angle,
-                      &pivotCopy, optionBits);
+        AddMainOamEntriesRotatedScaled(entries, anchorColumn, anchorRow, flags, addend, listRecordIndex, matrix,
+                                       matrixIndex, angle, &pivotCopy, optionBits);
     } else {
         AddMainOamEntriesWithMatrix(entries, anchorColumn, anchorRow, flags, addend, listRecordIndex, matrix,
                                     matrixIndex, optionBits);

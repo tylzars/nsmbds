@@ -820,7 +820,7 @@ void InitDisplay(void) {
     MIi_CpuClearFast(0, (u32 *) 0x6800000, 0xa4000);
     GX_DisableBankForLCDC();
     MIi_CpuClearFast(0xc0, (u32 *) 0x7000000, 0x400);
-    if (func_0200563c() == 0) {
+    if (GetStartupScreenValue() == 0) {
         paletteFill = -1;
         brightness = 16;
     } else {
@@ -937,7 +937,7 @@ void InitGlobalDefaults(void) {
 
 void ResetSlotsAndRememberedState(void) {
     ResetAllSlots();
-    func_02006c7c();
+    ResetRevealPathAndFlagWord();
     ResetRememberedGameState();
     gPendingCourseLowBits = 0;
     gRememberedLowBits = 0;
@@ -945,8 +945,8 @@ void ResetSlotsAndRememberedState(void) {
     gStuckWatchMode = 0;
 }
 
-void func_02006c7c(void) {
-    func_020068f0(0);
+void ResetRevealPathAndFlagWord(void) {
+    SetRevealPathRowIndexFromBit28(0);
     data_02085acc = 0;
 }
 

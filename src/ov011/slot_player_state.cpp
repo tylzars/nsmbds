@@ -762,7 +762,7 @@ void SlotPlayerState::StopSoundById(u32 soundId) {
 }
 
 void SlotPlayerState::StopSequence(s32 sequenceId) {
-    func_0204e87c(sequenceId, 30);
+    ResumeCurrentSeqAndStopSecondSeq(sequenceId, 30);
     StopSeqAndClearRequest(sequenceId);
 }
 

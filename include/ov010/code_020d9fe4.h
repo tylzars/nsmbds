@@ -22,8 +22,8 @@ void WriteNodeTranslation(NNSG3dRS *renderState);
 BOOL LoadRotatingPlatformModel(void);
 void NopRotatingPlatformBoundsCallback(void *platform, void *otherObject);
 void RecordSlotAndStartTimer(RotatingPlatform *platform, ReactiveObject *otherObject);
-Process *func_ov010_020daa04(void);
-Process *func_ov010_020daa78(void);
+Process *CreateRotatingPlatformKind256(void);
+Process *CreateRotatingPlatformKind255(void);
 Process *CreateRotatingPlatform(void);
 
 BOOL ResetNextZIndex(void);

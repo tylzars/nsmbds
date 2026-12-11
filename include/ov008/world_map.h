@@ -147,9 +147,9 @@ public:
     void AdvanceScriptedCursor();
     void EnterScriptedCursor();
     void AdvanceApproachCursor();
-    void func_ov008_020d45c0();
+    void NopEnterApproachCursor();
     void AdvanceScrollView();
-    void func_ov008_020d4784();
+    void NopEnterScrollView();
     void AdvanceAppearKinoko();
     void EnterAppearKinoko();
     void AdvanceRemoveKinoko();

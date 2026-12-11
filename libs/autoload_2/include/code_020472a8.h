@@ -17,12 +17,12 @@ typedef struct Unk0208c3c0 {
 } Unk0208c3c0;
 
 void AddScannedParentDescription(ParentEntry *a);
-u32 func_02047694(void);
-u32 func_020476a4(void);
+u32 GetMpParameterFlag(void);
+u32 TrySetMpParameterRaisingFlag(void);
 void func_020476ec(u16 *a);
-u32 func_02047708(void);
+u32 TrySetMpParameterClearingFlag(void);
 void func_02047750(u16 *a);
-void func_0204776c(u64 a);
+void InitParentSessionState(u64 a);
 u32 TryMeasureChannelAndShutDown(void);
 u32 TryInitWirelessWithTimeout(s32 a);
 u32 func_02047bdc(u8 *a);

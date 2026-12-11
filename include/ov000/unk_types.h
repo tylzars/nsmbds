@@ -75,7 +75,7 @@ public:
     static void ResolveSlotObjectContact(Collider *self, Collider *otherCollider);
     BOOL DoesContainCollider(Collider *other);
     void SlotColliderCallback(Collider *b);
-    void func_ov010_020e7ac4(Collider *b);
+    void SetColliderFlagOnBoomerangBros(Collider *b);
     static void ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *otherCollider);
     static void StopPlayerAtGoalFlag(Collider *a, Collider *otherCollider);
     static void FlagTopContactOnGoalFlag(Collider *ownerCollider, Collider *otherCollider);
@@ -122,9 +122,9 @@ public:
     void LoadSubScreenGraphics(s32 slot);
     void InitSubScreen();
     void DrawSelectionRowsWrapper(s32 slot);
-    void func_ov000_020bd108(s32 slot);
+    void UploadGameShowBgsAndCopyState(s32 slot);
     void AdvanceSelectionInputAndCopyState(s32 slot);
-    void func_ov000_020bd158(s32 slot);
+    void InitSelectionRowsAndCopyState(s32 slot);
     void AdvanceRowsOrScrollAndCopyState(s32 slot);
     void AdvanceBySelectionStateAndCopyState(s32 slot);
     void DrawByButtonStateWrapper(s32 slot);

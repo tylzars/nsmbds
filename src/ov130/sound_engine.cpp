@@ -104,7 +104,7 @@ void InitSoundEngineWithZero(void) {
 
 void InitSoundEngine(s32 a) {
     NNS_SndInit();
-    gSoundHeap = NNS_SndHeapCreate(func_02044a6c(0x100000), 0x100000);
+    gSoundHeap = NNS_SndHeapCreate(AllocFromCurrentHeap(0x100000), 0x100000);
     if (NNS_SndArcInit(&gSoundArc, a ? "/mgvs_sound_data.sdat" : "/mgvs_sound_data.sdat", gSoundHeap, 0) == 0) {
         if (ConnectionMB_IsMultiBootChild() != 0) {
             OS_ExitThread();
@@ -187,11 +187,11 @@ void RestoreSavedVolumeTargets(void) {
 }
 
 void StopSeqsOfFivePlayers(s32 frameCount) {
-    func_0205de34(0, frameCount);
-    func_0205de34(1, frameCount);
-    func_0205de34(14, frameCount);
-    func_0205de34(21, frameCount);
-    func_0205de34(31, frameCount);
+    StopAllSeqsOfPlayer(0, frameCount);
+    StopAllSeqsOfPlayer(1, frameCount);
+    StopAllSeqsOfPlayer(14, frameCount);
+    StopAllSeqsOfPlayer(21, frameCount);
+    StopAllSeqsOfPlayer(31, frameCount);
 }
 
 void AdvanceMusicVolume(void) {
@@ -390,7 +390,7 @@ void StopSeqsAndClearCountsExceptOne(void) {
     for (rowIndex = 0; rowIndex < 22; rowIndex++) {
         s32 playerNo = gPlayableSeqCounts[rowIndex].mPlayerNo;
         if (playerNo != 13) {
-            func_0205de34(playerNo, 0);
+            StopAllSeqsOfPlayer(playerNo, 0);
             NNS_SndPlayerSetPlayableSeqCount(playerNo, 0);
         }
         SND_FlushCommand(1);

@@ -34,7 +34,7 @@ void (*gSleepStartHook)(void) = (void (*)(void)) NopHook;
 s32 (*gSleepInHook)(void) = NopHook;
 s32 (*gSleepOutHook)(void) = NopHook;
 void (*gMainInitFunctions[2])(void) = {InitOsCardCallbackAndMainHeap, InitOsCardCallbackAndMainHeap};
-void (*gMainFunctions[2])(void) = {func_02004e5c, InitAndRunMainLoop};
+void (*gMainFunctions[2])(void) = {InitTickThenSystemAndMainLoop, InitAndRunMainLoop};
 u16 gHaltScreenBgPalette[48] = {0x0, 0x0, 0x7fff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
                                 0x0, 0x0, 0x3c0,  0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
                                 0x0, 0x0, 0x1f,   0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
@@ -181,22 +181,22 @@ void ResetIrqQueuesAndSetWakeHandler(void) {
     data_02085998 = 1;
 }
 
-void func_02005a88(void) {
+void SetIrqWakeThreadsHandler(void) {
     OS_DisableInterrupts_IrqAndFiq();
     OS_SetIrqFunction(1, (void (*)(u32)) IrqWakeThreads);
-    func_01ffa600();
+    EnableIrqAndFiq();
 }
 
-void func_02005a60(void) {
+void SetIrqStopOrResetDmaHandler(void) {
     OS_DisableInterrupts_IrqAndFiq();
     OS_SetIrqFunction(1, (void (*)(u32)) IrqWakeThreadsAndStopOrResetDma);
-    func_01ffa600();
+    EnableIrqAndFiq();
 }
 
-void func_02005a38(void) {
+void SetIrqWriteScrollHandler(void) {
     OS_DisableInterrupts_IrqAndFiq();
     OS_SetIrqFunction(1, (void (*)(u32)) IrqWakeThreadsAndWriteScroll);
-    func_01ffa600();
+    EnableIrqAndFiq();
 }
 
 void CountIrqWakeThreadsUpdateSceneHooks(void) {
@@ -301,7 +301,7 @@ void RequestSubBgScroll(s32 bgIndex, u32 horizontal, u32 vertical) {
     gSubBgScrollRequests.mRequested[bgIndex] = 1;
 }
 
-void func_020056a8(void) {
+void RunMainInitFunction(void) {
     gMainInitFunctions[gMainFunctionIndex]();
 }
 
@@ -317,11 +317,11 @@ BOOL GetMainFunctionIndex(void) {
     return gMainFunctionIndex;
 }
 
-void func_0200564c(u32 a) {
+void SetStartupScreenValue(u32 a) {
     data_02085994 = a;
 }
 
-BOOL func_0200563c(void) {
+BOOL GetStartupScreenValue(void) {
     return data_02085994;
 }
 

@@ -263,7 +263,7 @@ BOOL ModelRenderDefaultScaleAnimation::TryInitModelAndAnm(NNSG3dResFileHeader *m
     }
     u32 animationObjectSize = NNS_G3dAnmObjCalcSizeRequired(animationResource, mModelResource);
     mAnimationResource = animationResource;
-    mAnimationObject = (NNSG3dAnmObj *) func_0204c0c4(animationObjectSize);
+    mAnimationObject = (NNSG3dAnmObj *) AllocBufferFromCurrentHeap(animationObjectSize);
     if (mAnimationObject == NULL) {
         return FALSE;
     }
@@ -348,7 +348,7 @@ BOOL ModelRenderDefaultScaleBlend::TryInitModelAndAnmEntries(NNSG3dResFileHeader
     }
     animationObjectSize = NNS_G3dAnmObjCalcSizeRequired(animationResource, mModelResource);
     for (i = 0; i < 2; i++) {
-        mAnimationEntries[i].mAnimationObject = (NNSG3dAnmObj *) func_0204c0c4(animationObjectSize);
+        mAnimationEntries[i].mAnimationObject = (NNSG3dAnmObj *) AllocBufferFromCurrentHeap(animationObjectSize);
         if (mAnimationEntries[i].mAnimationObject == NULL) {
             return FALSE;
         }

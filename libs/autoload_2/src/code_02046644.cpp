@@ -208,7 +208,7 @@ void *func_0204c0d0(u32 a) {
     return func_0204c0f8(a);
 }
 
-void *func_0204c0c4(u32 a) {
+void *AllocBufferFromCurrentHeap(u32 a) {
     return func_0204c0f8(a);
 }
 
@@ -2843,7 +2843,7 @@ L_done:
     return r;
 }
 
-void func_0204776c(u64 a) {
+void InitParentSessionState(u64 a) {
     Heap *p = gCurrentHeap;
 
     data_0208b7fc = p;
@@ -2871,7 +2871,7 @@ void func_02047750(u16 *a) {
     }
 }
 
-u32 func_02047708(void) {
+u32 TrySetMpParameterClearingFlag(void) {
     if (data_0208b800 != 0) {
         func_02047ea8(0);
     }
@@ -2888,7 +2888,7 @@ void func_020476ec(u16 *a) {
     }
 }
 
-u32 func_020476a4(void) {
+u32 TrySetMpParameterRaisingFlag(void) {
     if (data_0208b800 != 0) {
         func_02047ea8(func_02047ed4());
     }
@@ -2899,7 +2899,7 @@ u32 func_020476a4(void) {
     }
 }
 
-u32 func_02047694(void) {
+u32 GetMpParameterFlag(void) {
     return data_0208b7f4;
 }
 
@@ -2942,7 +2942,7 @@ u32 TryStartParentWithUserGameInfo(u32 a, u8 b, u32 c, u16 d) {
         StartParentBlockSession(1, (void (*)(s32 a)) func_02047c00, func_02047c0c, NULL, 0xfc, 0, 1);
         func_02047ea8(0);
         t = OS_GetTick();
-        while (func_02047694() == 0) {
+        while (GetMpParameterFlag() == 0) {
             if (func_020473bc_inline(t)) {
                 TryShutDownWireless();
                 return 0;
@@ -3013,7 +3013,7 @@ ParentEntry *GetParentEntries(void) {
     return data_0208c0c0;
 }
 
-u32 func_02046fdc(u32 a) {
+u32 TryConnectToParentEntryOrShutDown(u32 a) {
     u64 t;
     u32 r;
 
@@ -3157,7 +3157,7 @@ u32 IsMultiBootParentActive(void) {
     return gMultiBootParentActive;
 }
 
-u32 func_02046c5c(void) {
+u32 IsMultiBootParentInactive(void) {
     return gMultiBootParentActive == 0;
 }
 
@@ -3172,7 +3172,7 @@ u32 GetParticipantCount(void) {
     return gParticipantCount;
 }
 
-u16 func_02046c28(void) {
+u16 GetOwnParticipantIndex(void) {
     return func_0204a76c();
 }
 
@@ -3183,14 +3183,14 @@ u32 GetLinkLevel(void) {
     return WM_GetLinkLevel();
 }
 
-u32 func_02046bb4(void) {
+u32 IsWirelessState8To10(void) {
     if (GetWirelessState() == 8 || GetWirelessState() == 9 || GetWirelessState() == 10) {
         return 1;
     }
     return 0;
 }
 
-u32 func_02046ba8(void) {
+u32 GetParticipantBitMask(void) {
     return func_0204afdc();
 }
 
@@ -3271,7 +3271,7 @@ u32 AdvanceMultiBootParentSession(u32 a) {
     return GetMultiBootParentState();
 }
 
-u8 *func_0204688c(u32 a) {
+u8 *FindChildRecordUnlessStage0Or1(u32 a) {
     u32 r = GetChildStage(a);
     u8 *p;
 
@@ -3285,14 +3285,14 @@ u8 *func_0204688c(u32 a) {
     return 0;
 }
 
-void *func_02046860(void) {
+void *GetBootDataPointerIfMultiBootChild(void) {
     if (func_02046c88_inline()) {
         return (void *) 0x027ffbe0;
     }
     return 0;
 }
 
-u8 *func_02046828(u32 a) {
+u8 *FindChildMacAddressUnlessStage0Or1(u32 a) {
     u32 r = GetChildStage(a);
     u8 *p;
 
@@ -3344,7 +3344,7 @@ u32 TryStartFakeScan(u32 a) {
     b.mUnk_01 = b.mUnk_16.mNickNameLength;
     MI_CpuCopy8(b.mUnk_16.mNickName, b.mUnk_02, b.mUnk_01 * 2);
     b.mUnk_00 = (b.mUnk_00 & ~0xf0) | 0x70;
-    data_0208b7d8 = func_02044a8c(MB_FakeGetWorkSize(), 32);
+    data_0208b7d8 = AllocFromCurrentHeapEx(MB_FakeGetWorkSize(), 32);
     SetupFakeChild((Unk0207b6e4 *) data_0208b7d8, &b);
     MB_FakeSetCStateCallback((void (*)(u32)) SetFakeChildState);
     StartFakeScan((void (*)(u16)) SetFakeScanState, data_0208b7d4);

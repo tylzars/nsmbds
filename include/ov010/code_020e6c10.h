@@ -3,7 +3,7 @@
 #include "ov010/unk_types.h"
 #include "types.h"
 
-void func_ov010_020e7ac4(Collider *self, Collider *other);
+void SetColliderFlagOnBoomerangBros(Collider *self, Collider *other);
 
 extern const s32 gFirstKindVelocityYPerCall[2];
 extern const s32 gFirstKindVelocityYLimits[2];

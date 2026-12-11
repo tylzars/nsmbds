@@ -135,7 +135,7 @@ s32 Process::Release() {
 }
 
 s32 Process::TryPassDeleteGate() {
-    if (mUnk_54 != NULL && mUnk_54->func_0204d82c() == 0 || mLinks.mFirstChild != NULL) {
+    if (mUnk_54 != NULL && mUnk_54->AdvanceIfState1ThenIsNotState1() == 0 || mLinks.mFirstChild != NULL) {
         return 0;
     }
     return 1;
@@ -152,7 +152,7 @@ void Process::ProcessDeleteResult(s32 state) {
         DeleteHeapWrapper(mHeap);
     }
     if (mUnk_54 != NULL) {
-        mUnk_54->func_0204d908();
+        mUnk_54->RunV3OnEntriesInReverse();
     }
     this->~Process();
     FreeToHeapOrCurrent(this, gProcessHeap);

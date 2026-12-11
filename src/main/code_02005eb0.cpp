@@ -114,7 +114,7 @@ void func_02006918(void) {
     }
 }
 
-void func_020068f0(u32 flagWord) {
+void SetRevealPathRowIndexFromBit28(u32 flagWord) {
     gRevealSetIndices[0] = (flagWord >> 28) & 1;
     gRevealSetIndices[1] = 0;
     gRevealSetIndices[2] = 0;
@@ -186,7 +186,7 @@ void ResetRememberedGameState(void) {
     gIsRememberedGameStateSet = 0;
 }
 
-void func_02006690(void) {
+void SetCurrentCourseFirstEntryFlags(void) {
     u8 entryFlags;
     s32 worldIndex;
 
@@ -210,7 +210,7 @@ void CopyGameStateToSaved(void) {
     s32 i;
     u8 *p;
 
-    gSavedGameState.mLivesRemaining = func_02020570(0);
+    gSavedGameState.mLivesRemaining = GetSlotLivesRemaining(0);
     gSavedGameState.mCoinCount = GetCoinCount(0);
     gSavedGameState.mScore = GetScore(0);
     gSavedGameState.mSlotPower = GetSlotPower(0);
@@ -247,7 +247,7 @@ void RestoreSavedGameState(void) {
     gRememberedProgress = gSavedGameState.mProgress;
 }
 
-void func_02006444(u32 captureOutputLevel) {
+void SetCaptureOutputLevel(u32 captureOutputLevel) {
     gSaveCache.mSlotIndexBlock.mCaptureOutputLevel = captureOutputLevel;
     switch (captureOutputLevel) {
         case 0:
@@ -412,7 +412,7 @@ void PrintHaltScreenInfo(void) {
     PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x40, "ID:%u mode:%02x", thread->mId, g);
     PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x60, "S:%08x-%08x", thread->mStackTop,
                                 thread->mStackBottom);
-    g = func_02063ed8();
+    g = GetIrqStackErrorNumber();
     if (g != 0) {
         PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x80, "IrqStkErr%u", g);
         return;

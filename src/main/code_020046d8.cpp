@@ -119,7 +119,7 @@ BOOL StopAllDma(void) {
     return TRUE;
 }
 
-void func_02004f3c(void) {
+void InitSystem(void) {
     u32 isMultiBootChild;
     u16 b;
 
@@ -157,7 +157,7 @@ void func_02004f3c(void) {
     } else {
         InitSoundHeapAndCapture();
     }
-    func_02043d10();
+    ClearElapsedFramesAndWord();
     gKindRecordsByNumber = (KindTableRecord **) gKindRecordTable;
     ClearTouchState();
     SetupScreenTransitionAndFirstKind();
@@ -203,12 +203,12 @@ void InitTickAlarmThreadThenSetHandler(void) {
     OS_InitTick();
     OS_InitAlarm();
     OS_InitThread();
-    func_020663e4((u32) func_020046c0, (u32) &data_02094384);
+    SetUserExceptionHandlerAndArg((u32) StoreSnapshotAndRunHaltScreen, (u32) &data_02094384);
 }
 
-void func_02004e5c(void) {
+void InitTickThenSystemAndMainLoop(void) {
     InitTickAlarmThreadThenSetHandler();
-    func_02004f3c();
+    InitSystem();
     MainLoop();
 }
 
@@ -279,7 +279,7 @@ BOOL TryFreeThreadStackIfTerminated(void) {
 }
 
 void RunInitFunctionByIndex(void) {
-    func_020056a8();
+    RunMainInitFunction();
 }
 
 void DisableEachVramBank(void) {
@@ -299,7 +299,7 @@ void DisableEachVramBank(void) {
 }
 
 void ResetDisplayRegisters(void) {
-    if (func_0200563c() == 0 || GetMainFunctionIndex() == 1) {
+    if (GetStartupScreenValue() == 0 || GetMainFunctionIndex() == 1) {
         MIi_CpuClear16(0xffff, BG_PLTT_PTR, 2);
         MIi_CpuClear16(0xffff, SUB_BG_PLTT_PTR, 2);
     } else {

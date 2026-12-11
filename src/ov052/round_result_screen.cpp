@@ -394,7 +394,7 @@ void RoundResultScreen::AdvanceHoldThenRequestScene() {
             StopSeqAndClearRequest(30);
             return;
         }
-        if (func_02046c5c() != 0) {
+        if (IsMultiBootParentInactive() != 0) {
             gButtonLayouts[0] = gButtonLayouts[1];
         }
         ShutDownConnection();

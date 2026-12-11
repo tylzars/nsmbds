@@ -904,11 +904,11 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *o
         }
         SetCurrentFunc(GetAdvanceUntilCounterEndsFromResolveContactWithPlayerFourth());
     } else {
-        func_ov010_020de770(other);
+        TryReflectOffObjectAfterV25(other);
     }
 }
 
-BOOL KoopaTroopa::func_ov010_020de770(ReactiveObject *other) {
+BOOL KoopaTroopa::TryReflectOffObjectAfterV25(ReactiveObject *other) {
     if (other->func_v25(this, 0, 0x4000, 0) == 0) {
         return FALSE;
     }

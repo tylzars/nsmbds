@@ -6,7 +6,7 @@
     .extern MIi_UncompressBackward
     .extern do_autoload
     .extern init_cp15
-    .extern func_0207e528
+    .extern NopBeforeRunInitFunction
     .extern __call_static_initializers
     .extern main
     .arm
@@ -96,7 +96,7 @@ Entry_flush_zeroed_section_lines:
     ldr r0, Entry_irq_handler
     str r0, [r1]
     // three init calls
-    bl func_0207e528
+    bl NopBeforeRunInitFunction
     bl _Z22RunInitFunctionByIndexv
     bl __call_static_initializers
     // jump to main; a return from main goes to Entry_return_address

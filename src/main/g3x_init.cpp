@@ -31,7 +31,7 @@ void InitG3xAndG3d(u32 clearAlpha) {
     reg_G3X_DISP3DCNT = reg_G3X_DISP3DCNT & 0xcfdf;
     G3X_SetClearColor(0, clearAlpha, 0x7fff, 63, 0);
     reg_G3_VIEWPORT = 0xbfff0000;
-    func_02062f5c(0x579, 0xf09, 0x1555, 0x1000, 0x3e8000, 0x1000, 1, NULL);
+    LoadOrWriteMatrix44(0x579, 0xf09, 0x1555, 0x1000, 0x3e8000, 0x1000, 1, NULL);
     reg_G3_MTX_STORE = 0;
     reg_G3_SWAP_BUFFERS = 3;
     NNS_G3dInit();
@@ -54,4 +54,4 @@ void ResetG3xAndSetIdentity(void) {
 
 void NopAfterG3xInit(void) {}
 
-void func_020236bc(void) {}
+void NopBeforeUpdateActiveEndFade(void) {}

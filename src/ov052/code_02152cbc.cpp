@@ -46,7 +46,7 @@ void CourseScene::InitUpperFileIdSetup() {
     ClearCoinPositionsWrapper();
     gTileMapView->SetGraphicsModeAndBgControl();
     if (data_02085a5c != 0) {
-        flatIndex = func_0201fbfc(flatIndex);
+        flatIndex = FillSubgroupTableAndFindRemembered(flatIndex);
     }
     if (flatIndex != gCurrentFlatItemIndex) {
         s32 splitResult;
@@ -85,7 +85,7 @@ void CourseScene::InitUpperFileIdSetup() {
     gVerticalScrollOffsets[0] = 0;
     gVerticalScrollOffsets[1] = 0;
     ResetSoundState();
-    func_0201de54(data_02085a5c);
+    ClearFlagRangesAndStoreCourseValue(data_02085a5c);
     gLayoutFiles[0] = gAcquiredLayoutFile;
     gExecuteBlockedMask = 0x26;
     gDrawBlockedMask = 0;
@@ -134,13 +134,13 @@ void CourseScene::InitUpperFileIdSetup() {
     ClearFileTableLoadedFlags();
     gObjVramLoadOffset = gSavedObjVramLoadOffset;
     RestoreFramePaletteVramState();
-    func_ov000_020a16f0();
+    RunObjectKindLoadFuncsAndSetFlag();
     LoadCompressedFileInto(FILE_DAT_2D_D_2D_UI_O_2P_GAME_IN_O_UD_NCL_BIN, OBJ_PLTT_PTR);
     LoadMainObjExtendedPalette(0xc002069d, 0xc00, 1);
     UploadExtendedPalettes(gSlotEntries[currentSlot]->mContainingRectId);
     InitKindModelsInPool();
     mEmitterManagers.InitEmitterManagers(0);
-    func_ov010_020e3e6c();
+    ForwardToProjectilePoolNop();
     if ((u8) (gCourseTables[0]->mBits & 1) != 0) {
         SetSlotPower(0, 4);
         SetSlotPower(1, 4);

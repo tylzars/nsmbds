@@ -570,12 +570,12 @@ void OpponentSearchScreen::AdvanceFourthPage() {
                     mButtons[mSelectedAnswer].StartNudge();
                     mButtons[mSelectedAnswer ^ 1].mPaletteOffset = 2;
                     if (mSearchKind == OPPONENT_SEARCH_KIND_PARENT_SESSION) {
-                        func_020010a8();
+                        StartParentSessionStepTimer();
                         mCounter = 30;
                         mStep = OPPONENT_SEARCH_FOURTH_PAGE_STEP_COUNT_DOWN_THEN_CONNECT;
                         StartSoundId(SE_SYS_DECIDE, 0);
                     } else if (mSearchKind == OPPONENT_SEARCH_KIND_MESSAGE_THREAD) {
-                        func_02001000();
+                        ClearEntryResetStagesStartState5();
                         RequestPageAndStartTimer(&gConnectPage, 30, 1);
                     } else {
                         RequestPageAndStartTimer(&gEntryRequestPage, 30, 1);
@@ -795,7 +795,7 @@ void OpponentSearchScreen::AdvanceConnectPage() {
             break;
         }
         case OPPONENT_SEARCH_CONNECT_STEP_START_MAIN_SCREEN_THREAD:
-            if (IsAnyParticipantMultiBootChild() == 0 || func_02047694() != 0) {
+            if (IsAnyParticipantMultiBootChild() == 0 || GetMpParameterFlag() != 0) {
                 StartThreadOrRunDirectly(InitMainScreenThreadEntry, 0, 20, NULL, 0x1000);
                 mStep = OPPONENT_SEARCH_CONNECT_STEP_WAIT_THREAD_END;
             }
@@ -928,9 +928,9 @@ u8 *OpponentSearchScreen::FindEntry() {
     if (mSearchKind == OPPONENT_SEARCH_KIND_FIND_ENTRY) {
         s32 i;
         for (i = 0; i < 4; i++) {
-            u8 *candidateEntry = func_02001050(i);
+            u8 *candidateEntry = GetParentEntryInfo(i);
             if (candidateEntry != NULL) {
-                u8 *candidateId = func_0200102c(i);
+                u8 *candidateId = GetParentEntryId(i);
                 if (mHasLastFoundId == 0 || memcmp(candidateId, mLastFoundId, 6) != 0) {
                     mFoundIndex = i;
                     MI_CpuCopy8(candidateId, mLastFoundId, sizeof(mLastFoundId));

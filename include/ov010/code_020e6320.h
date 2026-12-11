@@ -7,7 +7,7 @@ class Vector;
 void UpdateTransientPool(void);
 void AddTransientToPool(u32 kind, Vector *pos, u32 c, s16 direction, s8 slotIndex, u32 initValue);
 BOOL AddTransientForSlotToPool(s8 kind, Vector *pos, s8 slotIndex);
-BOOL func_ov010_020e65b4(void);
+BOOL ForwardToTransientPoolNop(void);
 void ReleaseKindModelsInPool(void);
 void AddModelProjectileWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale,
                                     s32 rotationAddress);

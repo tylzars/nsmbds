@@ -74,7 +74,7 @@ BOOL IsPlayerDying(s32 slotIndex) {
 }
 
 BOOL RoundScoreboard::IsNewDeathOnLastLife(s32 slotIndex) {
-    if (func_02020570(slotIndex) <= 1 && mWasDying[slotIndex] == 0 && IsPlayerDying(slotIndex) != 0) {
+    if (GetSlotLivesRemaining(slotIndex) <= 1 && mWasDying[slotIndex] == 0 && IsPlayerDying(slotIndex) != 0) {
         return TRUE;
     }
     return FALSE;
@@ -506,7 +506,7 @@ void LifeIcons::Init(PlayerPanel *panel) {
         mLivesRemaining = 0;
         EnterStateByIndex(6);
     } else {
-        mLivesRemaining = func_02020570(panel->mSlotIndex);
+        mLivesRemaining = GetSlotLivesRemaining(panel->mSlotIndex);
         EnterStateByIndex(LIFE_ICONS_STATE_UNTIL_PLAYER_DYING);
     }
     mShownIconBits = 0;

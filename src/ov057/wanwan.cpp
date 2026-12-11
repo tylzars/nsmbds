@@ -34,12 +34,24 @@ static inline void func_ov057_0217501c_inline2(Wanwan *wanwanObject) {
     wanwanObject->RequestEnd();
 }
 
-inline WanwanFn Wanwan::PatrolFromPostLungeRight() { return &Wanwan::AdvancePatrol; }
-inline WanwanFn Wanwan::FaceTargetFromPostLungeLeft() { return &Wanwan::AdvanceFaceTarget; }
-inline WanwanFn Wanwan::FaceTargetFromPostLungeRight() { return &Wanwan::AdvanceFaceTarget; }
-inline WanwanFn Wanwan::FaceTargetFromPatrolLeft() { return &Wanwan::AdvanceFaceTarget; }
-inline WanwanFn Wanwan::FlyApartFromPowerThree() { return &Wanwan::AdvanceFlyApart; }
-inline WanwanChainFn Wanwan::GetHangFunc() { return &WanwanChain::AdvanceHang; }
+inline WanwanFn Wanwan::PatrolFromPostLungeRight() {
+    return &Wanwan::AdvancePatrol;
+}
+inline WanwanFn Wanwan::FaceTargetFromPostLungeLeft() {
+    return &Wanwan::AdvanceFaceTarget;
+}
+inline WanwanFn Wanwan::FaceTargetFromPostLungeRight() {
+    return &Wanwan::AdvanceFaceTarget;
+}
+inline WanwanFn Wanwan::FaceTargetFromPatrolLeft() {
+    return &Wanwan::AdvanceFaceTarget;
+}
+inline WanwanFn Wanwan::FlyApartFromPowerThree() {
+    return &Wanwan::AdvanceFlyApart;
+}
+inline WanwanChainFn Wanwan::GetHangFunc() {
+    return &WanwanChain::AdvanceHang;
+}
 
 ChainLink::ChainLink() {}
 
@@ -177,7 +189,7 @@ BOOL Wanwan::TryRequestEndIfAllOutOfBounds() {
     if ((gCourseSetupFlags & 2) != 0) {
         return FALSE;
     }
-    if (func_ov000_020a6c9c(&mMainTileContact) != 0) {
+    if (GetTileContactMaskedFlags(&mMainTileContact) != 0) {
         return FALSE;
     }
     BoundsRect bounds;
@@ -651,11 +663,21 @@ BOOL Wanwan::AdvanceNormalState() {
     return TRUE;
 }
 
-inline WanwanFn Wanwan::PatrolFromInit() { return &Wanwan::AdvancePatrol; }
-inline WanwanFn Wanwan::MoveAwayFromAnchorStart() { return &Wanwan::AdvanceMoveAwayFromAnchor; }
-inline WanwanFn Wanwan::PatrolFromPostLungeLeft() { return &Wanwan::AdvancePatrol; }
-inline WanwanFn Wanwan::FaceTargetFromPatrolRight() { return &Wanwan::AdvanceFaceTarget; }
-inline WanwanFn Wanwan::PostLungeFromLunge() { return &Wanwan::AdvancePatrolAfterLunge; }
+inline WanwanFn Wanwan::PatrolFromInit() {
+    return &Wanwan::AdvancePatrol;
+}
+inline WanwanFn Wanwan::MoveAwayFromAnchorStart() {
+    return &Wanwan::AdvanceMoveAwayFromAnchor;
+}
+inline WanwanFn Wanwan::PatrolFromPostLungeLeft() {
+    return &Wanwan::AdvancePatrol;
+}
+inline WanwanFn Wanwan::FaceTargetFromPatrolRight() {
+    return &Wanwan::AdvanceFaceTarget;
+}
+inline WanwanFn Wanwan::PostLungeFromLunge() {
+    return &Wanwan::AdvancePatrolAfterLunge;
+}
 
 s32 Wanwan::DrawObject() {
     RefreshDrawScale();
@@ -725,7 +747,9 @@ const s32 gWanwanAccelerationXByFacing[2] = {0x20, -0x20};
 const s32 gWanwanMaxVelocityXByFacing[2] = {0x999, -0x999};
 const ColliderParams gWanwanColliderParams = {0, 0, 0xc000, 0xc000, 5, 0, 0x91, 0x400, 0, ResolveEnemyOrPlayerContact};
 
-inline WanwanFn Wanwan::FlyApartFromBlueShellSlide() { return &Wanwan::AdvanceFlyApart; }
+inline WanwanFn Wanwan::FlyApartFromBlueShellSlide() {
+    return &Wanwan::AdvanceFlyApart;
+}
 
 static inline void func_ov057_0217501c_inline1(Wanwan *wanwanObject) {
     if (wanwanObject->mCurrentFunc == &Wanwan::AdvanceMoveAwayFromAnchor) {
@@ -734,8 +758,15 @@ static inline void func_ov057_0217501c_inline1(Wanwan *wanwanObject) {
     func_ov057_0217501c_inline2(wanwanObject);
 }
 
-inline WanwanFn Wanwan::FlyApartFromEnemyContact() { return &Wanwan::AdvanceFlyApart; }
-inline WanwanFn Wanwan::FlyApartFromPlayerAttack() { return &Wanwan::AdvanceFlyApart; }
-inline WanwanFn Wanwan::LungeFromFaceTarget() { return &Wanwan::AdvanceLunge; }
-inline WanwanChainFn Wanwan::GetStretchToAnchorFunc() { return &WanwanChain::AdvanceStretchToAnchor; }
-
+inline WanwanFn Wanwan::FlyApartFromEnemyContact() {
+    return &Wanwan::AdvanceFlyApart;
+}
+inline WanwanFn Wanwan::FlyApartFromPlayerAttack() {
+    return &Wanwan::AdvanceFlyApart;
+}
+inline WanwanFn Wanwan::LungeFromFaceTarget() {
+    return &Wanwan::AdvanceLunge;
+}
+inline WanwanChainFn Wanwan::GetStretchToAnchorFunc() {
+    return &WanwanChain::AdvanceStretchToAnchor;
+}

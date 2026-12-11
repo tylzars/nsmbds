@@ -41,9 +41,9 @@ OS_EnableInterrupts:
     .size OS_EnableInterrupts, . - OS_EnableInterrupts
 
 // Enables IRQ and FIQ (clears cpsr bits 6 and 7) and returns the old bits (cpsr & 0xc0).
-    .global func_01ffa600
-    .type func_01ffa600, @function
-func_01ffa600:
+    .global EnableIrqAndFiq
+    .type EnableIrqAndFiq, @function
+EnableIrqAndFiq:
     // cpsr &= ~0xc0 (IRQ and FIQ enabled)
     mrs r0, cpsr
     bic r1, r0, #192
@@ -51,4 +51,4 @@ func_01ffa600:
     // return the old IRQ and FIQ bits
     and r0, r0, #192
     bx lr
-    .size func_01ffa600, . - func_01ffa600
+    .size EnableIrqAndFiq, . - EnableIrqAndFiq

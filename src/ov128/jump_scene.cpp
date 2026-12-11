@@ -233,7 +233,7 @@ void JumpScene::NopHandler() {}
 
 s32 JumpScene::AdvanceOnExecute() {
     mEmitterHandle = KeepEmitterWithExpireAllKeeper(mEmitterHandle, 3, 524288, 1048576, -589824, NULL);
-    ParticleEmitter *emitter = func_02022a04(mEmitterHandle);
+    ParticleEmitter *emitter = GetEmitterByHandleUnchecked(mEmitterHandle);
     if (emitter != NULL) {
         emitter->mUnk_70 = 16384;
         emitter->mUnk_84 = 44;

@@ -1386,7 +1386,7 @@ u32 AddStrikeAtTile(s32 strikeX, s32 strikeY) {
     return 0;
 }
 
-BOOL ReactiveObject::func_ov000_0209ec28(s32 a, s32 slotObjectX, s32 c, u8 d, u8 e) {
+BOOL ReactiveObject::ComputeStrikeSideFlag(s32 a, s32 slotObjectX, s32 c, u8 d, u8 e) {
     BOOL result;
     if (gWrapLevel == 1) {
         slotObjectX &= gWrapMask;
@@ -1449,7 +1449,7 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 c, s32 tableKind, u8 e, u8 f, s8 
     originalTileCode = c;
     slotObject = (ReactiveObject *) GetObjectBySlot(slot);
     slotObjectPos = &slotObject->mPos;
-    r = slotObject->func_ov000_0209ec28(unwrappedPosX + 0x8000, slotObjectPos->x, e, h, 0);
+    r = slotObject->ComputeStrikeSideFlag(unwrappedPosX + 0x8000, slotObjectPos->x, e, h, 0);
     if (tableKind == 1) {
         tileValue = gStrikeTileValuesKind1[c & 0x3f];
         c = gStrikeObjectCodesKind1[c & 0x3f];
@@ -1485,7 +1485,7 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 c, s32 tableKind, u8 e, u8 f, s8 
                 c &= 0x3f;
                 tileValue = gStrikeTileValuesKind0[c];
                 c = gStrikeObjectCodesKind0[c];
-                r = slotObject->func_ov000_0209ec28((s32) unwrappedPosX + 0x8000, slotObjectPos->x, e, h, 1);
+                r = slotObject->ComputeStrikeSideFlag((s32) unwrappedPosX + 0x8000, slotObjectPos->x, e, h, 1);
                 break;
             default:
                 tileValue = gStrikeTileValuesKind0[c & 0x3f];
@@ -3184,7 +3184,7 @@ BOOL ReactiveObject::RequestEndIfOutOfBounds(u32 checkFlags) {
     if (gCourseSetupFlags & 2) {
         return FALSE;
     }
-    if (func_ov000_020a6c9c(&mMainTileContact)) {
+    if (GetTileContactMaskedFlags(&mMainTileContact)) {
         return FALSE;
     }
     endBounds.mOffsetX = mBoundsOffset.mX << 12;
@@ -4393,6 +4393,6 @@ u8 ReactiveObject::ComputeStateDrawFlags(u32 rowOverride) {
     return result;
 }
 
-u16 *func_ov000_02098788(u32 index) {
+u16 *GetObjectKindRecord(u32 index) {
     return &gObjectKindWords[index];
 }

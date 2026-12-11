@@ -254,5 +254,5 @@ void ShowTextScreenAndRestoreLcd(u32 textIndex, u32 subBg1ScrollY, BOOL useFullS
         StopMusic(0);
         AdvanceSound();
     }
-    func_020045cc();
+    HaltSkippingHaltScreen();
 }

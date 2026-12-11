@@ -85,15 +85,15 @@ const BridgeLayout gLayouts[10] = {
 
 void LaneBridgeScene::ProcessDeleteResult(s32 deleteResult) {
     if (deleteResult == 2) {
-        func_02044a50(mStrokeMap);
-        func_02044a50(mInkMap);
+        FreeToCurrentHeap(mStrokeMap);
+        FreeToCurrentHeap(mInkMap);
         ValueTableScene::ProcessDeleteResult(deleteResult);
     }
 }
 
 s32 LaneBridgeScene::TryInitOnCreate() {
-    mStrokeMap = (u8(*)[344]) func_02044a6c(88064);
-    mInkMap = (u8(*)[344]) func_02044a6c(88064);
+    mStrokeMap = (u8(*)[344]) AllocFromCurrentHeap(88064);
+    mInkMap = (u8(*)[344]) AllocFromCurrentHeap(88064);
     mBottomY = 152;
     mLineColor = 2;
     SetIrqsPerFrame(1);

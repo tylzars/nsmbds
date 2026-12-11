@@ -138,7 +138,7 @@ Vector ComputeEntryPositionAndSetSlotBit(u32 entryId, s32 slot);
 
 void UpdateFlagTimers(void);
 void ApplyPendingFlagTimers(void);
-void func_0201de54(s32 storeWholeHalfword);
+void ClearFlagRangesAndStoreCourseValue(s32 storeWholeHalfword);
 void ClearFlagsAndTimers(void);
 void SetSlotPositionAndCopyFlag(s32 slot, s32 positionX, s32 positionY);
 void ToggleSeqIdOverride(void);

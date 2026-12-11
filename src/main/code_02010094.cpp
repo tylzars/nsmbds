@@ -132,7 +132,7 @@ void ValueExchange::SetupBuffersAndHandler(u8 bufferSize, void (*receiveFunc)(s3
         return;
     }
     for (i = 0; i < 4; i++) {
-        mParticipantBuffers[i] = (u8 *) func_0204c0c4(bufferSize);
+        mParticipantBuffers[i] = (u8 *) AllocBufferFromCurrentHeap(bufferSize);
     }
     mHandlerIndex =
         RegisterExchangeHandler(mParticipantBuffers, bufferSize, (void (*)(u32, u32)) receiveFunc, (u32) userData);
@@ -322,7 +322,7 @@ BOOL IsTimeLimitExceeded(CallbackQueueEntry *entry) {
 void InitConnectionState(u32 a) {
     Unk02044444 touch;
     OwnerInfo ownerInfo;
-    func_0204776c(0x1ff621);
+    InitParentSessionState(0x1ff621);
     InitByteExchange();
     gStatusBits = 0;
     gByteExchangeSeed = 0;
@@ -338,7 +338,7 @@ void InitConnectionState(u32 a) {
     gOwnParticipantIndex = 0;
     if (ConnectionMB_IsMultiBootChild() != 0) {
         gIsMultiBootOrFakeScan = 1;
-        MI_CpuCopy8(func_02046860(), data_0208884c, 2);
+        MI_CpuCopy8(GetBootDataPointerIfMultiBootChild(), data_0208884c, 2);
         gLanguage = data_0208884c[0];
     } else {
         gIsMultiBootOrFakeScan = 0;
@@ -354,9 +354,9 @@ void InitConnectionState(u32 a) {
     data_02088820 = 1;
     data_02088834 = 0;
     data_02088824 = 0;
-    gParticipantInfos = (ParticipantInfo *) func_02044a8c(gMaxParticipantCount * 30, 32);
+    gParticipantInfos = (ParticipantInfo *) AllocFromCurrentHeapEx(gMaxParticipantCount * 30, 32);
     MI_CpuFill8(gParticipantInfos, 0, gMaxParticipantCount * 30);
-    gParticipantFlags = (u8 *) func_02044a8c(gMaxParticipantCount, 4);
+    gParticipantFlags = (u8 *) AllocFromCurrentHeapEx(gMaxParticipantCount, 4);
     MI_CpuFill8(gParticipantFlags, 0, gMaxParticipantCount);
     MI_CpuFill8(&gOwnParticipantRecord, 0, sizeof(SharedRecord));
     gOwnParticipantRecord.mPayloadCode = 0;
@@ -472,7 +472,7 @@ void AdvanceConnection(void) {
         } else if ((participantFlags[gOwnParticipantIndex] & 1) == 0) {
             gStatusBits |= 0x20;
         }
-        if (func_02046bb4() != 0) {
+        if (IsWirelessState8To10() != 0) {
             if (gCurrentStage != 0) {
                 gStatusBits |= 0x2000;
             }

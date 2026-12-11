@@ -19,7 +19,7 @@ PlaneVector ComputeRotatedPair(s32 vectorX, s32 vectorY, s16 angle) {
     return rotated;
 }
 
-PlaneVector func_0200b288(PlaneVector *planeVector, s16 angle) {
+PlaneVector ComputeRotatedPlaneVector(PlaneVector *planeVector, s16 angle) {
     return ComputeRotatedPair(planeVector->mX, planeVector->mY, angle);
 }
 
@@ -34,7 +34,7 @@ void CopyMatrix(s32 *source, s32 *destination) {
 // The wrapped x test runs only under the same two conditions as in IsBoundsOutsideViewPadded.
 BOOL IsBoundsOutsideViewPaddedWrapped(Vector *position, const BoundsRect *boundsRect, s8 slotIndex, s32 rectId) {
     u8 k = 0;
-    if (!(gCourseSceneFlags & COURSE_SCENE_FLAG_WRAP_LEVEL_1) && func_0200b0f0(rectId) != 0x27) {
+    if (!(gCourseSceneFlags & COURSE_SCENE_FLAG_WRAP_LEVEL_1) && GetBg3EntryScreenIndex(rectId) != 0x27) {
         u32 viewLeft;
         u32 bound;
         u32 maskPlusOne;
@@ -82,7 +82,7 @@ BOOL IsBoundsOutsideViewPaddedWrapped(Vector *position, const BoundsRect *bounds
     return (u32) (v.y + o2.y * 2) > (u32) (gViewHeight[slotIndex] + o2.y * 2);
 }
 
-u16 func_0200b0f0(s32 tableIndex) {
+u16 GetBg3EntryScreenIndex(s32 tableIndex) {
     return gBg3EntryScreenIndices[tableIndex];
 }
 
@@ -96,7 +96,7 @@ BOOL IsBoundsOutsideViewPadded(Vector *position, const BoundsRect *boundsRect, s
     s32 relX = (position->x + boundsRect->mOffsetX) - o.x - gViewLeft[slotIndex];
     s32 relY = -(py + o.y + gViewTop[slotIndex]);
     Vector u(relX, relY, 0);
-    if (!(gCourseSceneFlags & COURSE_SCENE_FLAG_WRAP_LEVEL_1) && func_0200b0f0(rectId) != 0x27) {
+    if (!(gCourseSceneFlags & COURSE_SCENE_FLAG_WRAP_LEVEL_1) && GetBg3EntryScreenIndex(rectId) != 0x27) {
         if ((u32) (u.x + o.x * 2) > (u32) (gViewWidth[slotIndex] + o.x * 2)) {
             return TRUE;
         }

@@ -231,7 +231,7 @@ void SetActiveObjectFade(void *fade) {
     gActiveObjectFade = b;
 }
 
-void func_02024ab8(void) {
+void SetObjectFadeActiveAndStopped(void) {
     SetActiveObjectFade(&gObjectFade);
     gObjectFade.mFadeLevelPerFrame = 0;
 }

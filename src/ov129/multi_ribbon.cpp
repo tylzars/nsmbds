@@ -641,7 +641,7 @@ void MultiRibbon::DrawVertexGrid() {
     MtxFx43 centerMatrix;
     WriteTranslationMatrix(&gScratchMatrix, mCenter.x, mCenter.y, mCenter.z);
     MTX_Concat43(&gScratchMatrix, &gViewMatrix, &centerMatrix);
-    func_020449f8(&gScratchMatrix, mScale.x, mScale.y, mScale.z);
+    ConcatScaleMatrix(&gScratchMatrix, mScale.x, mScale.y, mScale.z);
     MTX_Concat43(&gScratchMatrix, &gViewMatrix, &scaleMatrix);
     reg_G3_MTX_MODE = 2;
     G3_LoadMtx43(&centerMatrix);

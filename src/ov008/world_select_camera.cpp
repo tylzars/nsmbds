@@ -132,8 +132,8 @@ s32 WorldSelectCamera::AdvanceOnExecute() {
     MTX_MultVec43(&rotatedDistance, &gScratchMatrix, &rotatedDistance);
     func_ov000_020a0aac_inline(rotatedDistance, a);
     func_ov008_020ccd7c_inline(&mCamPos, rotatedDistance.x, rotatedDistance.y, rotatedDistance.z);
-    func_02062f5c(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 1, NULL);
-    func_02062f5c(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 0, &data_027e00d0);
+    LoadOrWriteMatrix44(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 1, NULL);
+    LoadOrWriteMatrix44(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 0, &data_027e00d0);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
     return 1;
 }

@@ -70,7 +70,7 @@ void EntryCodeMenu::RequestEntryScene(s32 entryIndex) {
         }
     }
     if (entryCode == 328 || entryCode == 0x14e) {
-        func_02024ab8();
+        SetObjectFadeActiveAndStopped();
         RequestObjectIfChangedWithValue(entryCode, 0, 0);
     } else {
         SetActiveObjectFade(&gWindowFade);
@@ -111,7 +111,7 @@ s32 EntryCodeMenu::TryInitOnCreate() {
 }
 
 s32 EntryCodeMenu::Release() {
-    if (func_02023328(gRequestedObjectId) == 0 && gRequestedObjectId != 0x151) {
+    if (IsKindNumberWithoutOverlay(gRequestedObjectId) == 0 && gRequestedObjectId != 0x151) {
         func_ov130_02122f60();
         UnloadUnloadableArchiveSlotList();
     }

@@ -30,7 +30,7 @@ FileSlot::~FileSlot() {
     }
 }
 
-void *FileSlot::func_0200a234(u32 fileId, u32 loadMode) {
+void *FileSlot::LoadFile(u32 fileId, u32 loadMode) {
     if (loadMode == 1) {
         mData = LoadCompressedFileToHeap(fileId);
     } else {

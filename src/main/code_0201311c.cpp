@@ -42,7 +42,7 @@ void RequestObjectAndFadeOut(u32 objectId, u32 objectArgument) {
     gScreenTransitionHolder.mScreenTransition.RequestFadeOutBothSlots();
 }
 
-void func_020131d8(u32 objectArgument) {
+void RequestSaveResetSceneAndClearFlag(u32 objectArgument) {
     data_02088f30 = 0;
     RequestObjectAndFadeOut(PROCESS_KIND_SAVE_RESET_SCENE, objectArgument);
 }

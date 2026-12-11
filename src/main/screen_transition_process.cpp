@@ -53,7 +53,7 @@ ScreenTransitionProcess::ScreenTransitionProcess() {
 ScreenTransitionProcess::~ScreenTransitionProcess() {
     if (gIsObjectRequestLocked != 0) {
         if (func_020137b8_inline5()) {
-            if (func_02046c5c() != 0) {
+            if (IsMultiBootParentInactive() != 0) {
                 if (ConnectionMB_IsMultiBootChild() == 0) {
                     gButtonLayouts[0] = gSaveCache.mSlotIndexBlock.mButtonLayout;
                 }
@@ -191,7 +191,7 @@ void SetupScreenTransitionAndFirstKind(void) {
     new (&gScreenTransitionHolder) ScreenTransitionHolder;
     if (ConnectionMB_IsMultiBootChild() != 0) {
         gRequestedKind = 1;
-    } else if (func_0200563c() == 0) {
+    } else if (GetStartupScreenValue() == 0) {
         gRequestedKind = 0;
     } else {
         InitSoundLoadOverlayFilesAndHooks(0);
@@ -202,7 +202,7 @@ void SetupScreenTransitionAndFirstKind(void) {
         if (readResult == 0) {
             gRequestedKind = 4;
             gButtonLayouts[0] = gSaveCache.mSlotIndexBlock.mButtonLayout;
-            func_02006444(gSaveCache.mSlotIndexBlock.mCaptureOutputLevel);
+            SetCaptureOutputLevel(gSaveCache.mSlotIndexBlock.mCaptureOutputLevel);
         } else {
             if ((u32) (readResult - 2) <= 1) {
                 gRequestedKindParam = 7;

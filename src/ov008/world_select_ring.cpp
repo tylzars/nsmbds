@@ -189,14 +189,14 @@ void WorldSelectRing::AdvanceState() {
     (this->*mStateFunc)();
 }
 
-BOOL func_ov008_020cd478(void) {
+BOOL AcquireWorldSelectRingFiles(void) {
     for (s32 i = 0; i < 8; i++) {
         AcquireHeapFileInActiveSlots(gWorldNsbmdFileIds[i], 0);
     }
     return TRUE;
 }
 
-ProcessKindRecord gWorldSelectRingRecord = {{CreateWorldSelectRing, 0x13d, 0x124}, func_ov008_020cd478};
+ProcessKindRecord gWorldSelectRingRecord = {{CreateWorldSelectRing, 0x13d, 0x124}, AcquireWorldSelectRingFiles};
 
 inline WorldSelectRing::~WorldSelectRing() {}
 

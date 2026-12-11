@@ -99,7 +99,7 @@ BOOL ModelProjectile::AdvanceFourthKind() {
             CreateSecondEmitterAt(0x1c, emitterPos);
             CreateSecondEmitterAt(0x1d, emitterPos);
             s32 emitterArgument = -0xa0000 - gViewTop[gCurrentSlot];
-            func_020220d8(0x1e, emitterPos, &emitterArgument);
+            CreateSecondManagerEmitterWithWord(0x1e, emitterPos, &emitterArgument);
             StartSoundId(SE_OBJ_BLOCK_BREAK, &mPos);
             RemoveFromPool();
         } else if (ApplyFourthKindContact() != 0) {
@@ -166,7 +166,7 @@ BOOL ModelProjectile::ApplyFourthKindContact() {
                 CreateSecondEmitterAt(0x1b, emitterPos);
                 CreateSecondEmitterAt(0x1c, emitterPos);
                 CreateSecondEmitterAt(0x1d, emitterPos);
-                func_020220d8(0x1e, emitterPos, &emitterArgument);
+                CreateSecondManagerEmitterWithWord(0x1e, emitterPos, &emitterArgument);
                 object->TryTakeDamage(NULL, 0, 0x4000, 0);
             }
             return TRUE;

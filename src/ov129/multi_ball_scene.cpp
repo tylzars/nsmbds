@@ -806,14 +806,14 @@ void MultiBall::ShrinkRadiusWithBurst(s32 shrinkAmount, PlaneVector *contactPosP
         Vector secondBurstPos(burstPos);
         secondBurstId = KeepOrAddEmitterEntry(0, 5, secondBurstPos, NULL, NULL, NULL, NULL);
     }
-    ParticleEmitter *firstBurstPtr = func_02022a04(firstBurstId);
+    ParticleEmitter *firstBurstPtr = GetEmitterByHandleUnchecked(firstBurstId);
     if (firstBurstPtr != NULL) {
         firstBurstPtr->mUnk_5c = (s16) ((mRadius - 0x4000) * 11 / 60 + 0x3000);
         firstBurstPtr->mUnk_68 = (s16) ((mRadius - 0x4000) * 36 / 10 / 60 + 0x1333);
         firstBurstPtr->mUnk_6c = (s16) ((mRadius - 0x4000) * 26 / 10 / 60 + 0x1666);
         firstBurstPtr->mUnk_70 = (s16) ((mRadius - 0x4000) * 8 / 10 / 60 + 0x666);
     }
-    ParticleEmitter *secondBurstPtr = func_02022a04(secondBurstId);
+    ParticleEmitter *secondBurstPtr = GetEmitterByHandleUnchecked(secondBurstId);
     if (secondBurstPtr != NULL) {
         secondBurstPtr->mUnk_68 = (s16) ((mRadius - 0x4000) * 62 / 10 / 60 + 0x1ccc);
         secondBurstPtr->mUnk_70 = (s16) ((mRadius - 0x4000) * 45 / 10 / 60 + 0x1800);
@@ -1278,14 +1278,14 @@ s32 MultiBallScene::AdvanceOnExecute() {
                                 Vector secondBurstPos(burstPos);
                                 secondBurstId = KeepOrAddEmitterEntry(0, 5, secondBurstPos, NULL, NULL, NULL, NULL);
                             }
-                            ParticleEmitter *firstBurstPtr = func_02022a04(firstBurstId);
+                            ParticleEmitter *firstBurstPtr = GetEmitterByHandleUnchecked(firstBurstId);
                             if (firstBurstPtr != NULL) {
                                 firstBurstPtr->mUnk_5c = -32222;
                                 firstBurstPtr->mUnk_68 = 0x2e14;
                                 firstBurstPtr->mUnk_6c = 0x29cf;
                                 firstBurstPtr->mUnk_70 = 0xc5f;
                             }
-                            ParticleEmitter *secondBurstPtr = func_02022a04(secondBurstId);
+                            ParticleEmitter *secondBurstPtr = GetEmitterByHandleUnchecked(secondBurstId);
                             if (secondBurstPtr != NULL) {
                                 secondBurstPtr->mUnk_68 = 0x4b17;
                                 secondBurstPtr->mUnk_70 = 0x3999;

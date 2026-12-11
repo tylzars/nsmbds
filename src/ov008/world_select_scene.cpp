@@ -41,7 +41,7 @@ s32 WorldSelectScene::TryInitOnCreate() {
     ShutDownConnection();
     gCurrentSlot = 0;
     gCourseSetupFlags = gCourseSetupFlags & 0x7fffffff;
-    func_02006c7c();
+    ResetRevealPathAndFlagWord();
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
@@ -104,7 +104,7 @@ s32 WorldSelectScene::TryInitOnCreate() {
     reg_G2S_DB_BG3OFS = 0;
     MIi_CpuClearFast(0, G2S_GetBG0ScrPtr(), 0x800);
     data_02085e0c = 0;
-    func_ov008_020cd478();
+    AcquireWorldSelectRingFiles();
     LoadMainObjPalette(0xc0080787, 0, 0);
     u8 *objVramPtr = (u8 *) HW_OBJ_VRAM;
     fillByte = 0xff;

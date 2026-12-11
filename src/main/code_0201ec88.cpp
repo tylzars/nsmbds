@@ -215,7 +215,7 @@ u32 GetStuckWatchModeOfFlatItem(u32 index) {
     return index < 0xb9 ? gStuckWatchModeByFlatItem[index] : 0;
 }
 
-BOOL func_0201ed0c(u32 index) {
+BOOL IsFlatItemTableEntrySet(u32 index) {
     if (index < 0xb9) {
         return gFlatItemFlagTable[index] != 0;
     }

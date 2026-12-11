@@ -186,7 +186,7 @@ s32 SaveResetScene::AdvanceOnExecute() {
 
 void SaveResetScene::AdvanceEnableLcdAndHalt() {
     EnableLcdPowerAndRestoreBacklight();
-    func_020045cc();
+    HaltSkippingHaltScreen();
 }
 
 void SaveResetScene::AdvanceStateTimer() {
@@ -242,7 +242,7 @@ void SaveResetScene::AdvanceResetState() {
         SetupMessage(10);
         mTimer = 120;
         gButtonLayouts[0] = gSaveCache.mSlotIndexBlock.mButtonLayout;
-        func_02006444(gSaveCache.mSlotIndexBlock.mCaptureOutputLevel);
+        SetCaptureOutputLevel(gSaveCache.mSlotIndexBlock.mCaptureOutputLevel);
     } else {
         SetupMessage(8);
         mState = SAVE_RESET_SCENE_STATE_WAIT_TO_ENABLE_LCD;

@@ -71,7 +71,7 @@ void InitTextRendering(void) {
     } else {
         lineBufferBlockCount = 0x3c;
     }
-    lineBuffers = func_02044a6c(lineBufferBlockCount << 6);
+    lineBuffers = AllocFromCurrentHeap(lineBufferBlockCount << 6);
     gTopLineBuffer = (u32 *) lineBuffers;
     gBottomLineBuffer = PTR_AT(u32, lineBuffers, lineBufferBlockCount * 32);
     gGlyphWidths = gGlyphWidthTable;

@@ -253,7 +253,7 @@ public:
     void CycleBg2TenTileImages();
     void CycleBg2QuarterTileImages();
     void CycleBg2HoldTileImages();
-    void func_ov000_020b8184();
+    void CopyBg2BlockImagesByTimerParity();
     void CopyBg2FrameImages(s32 frameIndex);
     void InsertSortedScrollEdge(s32 edge, s32 isLeft, u8 regionIndex, s32 slotIndex);
     void RefreshBg3ParallaxAndSwapHalves(s32 slotIndex);
@@ -483,7 +483,7 @@ public:
     void ReplaceFourTileValuesAtRandom(TileRectWriter *writer);
     void ReplaceThreeTileValuesAtRandom(TileRectWriter *writer);
     void func_ov000_020b5810(TileRectWriter *writer);
-    void func_ov000_020b585c(TileRectWriter *writer);
+    void ReplaceTileFromViewTableAtRandom(TileRectWriter *writer);
     void ReplaceSixAndHighTileValuesAtRandom(TileRectWriter *writer);
     void ReplaceSixTileValuesAtRandom(TileRectWriter *writer);
 

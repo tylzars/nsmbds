@@ -1074,7 +1074,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                         }
                     }
                     if (isLanded) {
-                        func_020220d8(0x12, mPos, &mPos.y);
+                        CreateSecondManagerEmitterWithWord(0x12, mPos, &mPos.y);
                         CreateSecondEmitterAt(0x13, mPos);
                         if (mHasPlayerContact != 0) {
                             mAnimationIndex = 5;
@@ -1210,13 +1210,13 @@ BOOL BossPackun::AdvanceSlamAndCreateEmitters(s32 funcArgument) {
             StartSoundId(SE_EMY_BP_UPSIDE_DOWN, &mPos);
             StartShakeOnMatchingSlots(6, mContainingRectId);
             if (mFacing != FACING_RIGHT) {
-                func_020220d8(8, mPos, &mPos.y);
-                func_020220d8(9, mPos, &mPos.y);
-                func_020220d8(10, mPos, &mPos.y);
+                CreateSecondManagerEmitterWithWord(8, mPos, &mPos.y);
+                CreateSecondManagerEmitterWithWord(9, mPos, &mPos.y);
+                CreateSecondManagerEmitterWithWord(10, mPos, &mPos.y);
             } else {
-                func_020220d8(11, mPos, &mPos.y);
-                func_020220d8(12, mPos, &mPos.y);
-                func_020220d8(13, mPos, &mPos.y);
+                CreateSecondManagerEmitterWithWord(11, mPos, &mPos.y);
+                CreateSecondManagerEmitterWithWord(12, mPos, &mPos.y);
+                CreateSecondManagerEmitterWithWord(13, mPos, &mPos.y);
             }
             SetCurrentFunc(DamageableWithEmitterFromSlamAndCreateEmitters(), 0);
         }

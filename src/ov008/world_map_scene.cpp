@@ -1139,7 +1139,7 @@ void WorldMapScene::DrawEntries() {
                                 -gSubBgScrollHorizontal, 0, 0, 0x10);
     AddOamEntriesForLayoutEntry(&mEntries[0x12], NULL, 1, NULL, 0, -gSubBgScrollHorizontal, 0, 0, 0x10);
     for (i = 0; i < 2; i++) {
-        s32 number = func_02020570(0);
+        s32 number = GetSlotLivesRemaining(0);
         s32 digit;
         if (i != 0) {
             digit = number / 10;
@@ -1597,7 +1597,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     UploadSubObjGraphicsAndPalette();
     gSelectionScreenState = 0;
     gSubBgScrollHorizontal = 0;
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | func_02055978(gLayoutBncdFiles[1]);
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | ComputeLayoutDispcntBits(gLayoutBncdFiles[1]);
     mEntries = gLayoutFiles[1]->mEntries;
     if ((gCurrentFlags & 2) != 0) {
         reg_G3X_FOG_COLOR = 0x1f7fff;
@@ -1608,7 +1608,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     LoadFilesAndSetMatTexParams();
     LoadFilesAndTexPlttBase();
     LoadWorldMapFiles();
-    func_ov008_020db28c();
+    AcquireScriptedCursorFiles();
     gLayoutFiles[0] = (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_U_BNCL, 0);
     ClearFileTableLoadedFlags();
     gObjVramLoadOffset = 0x80;
@@ -1642,7 +1642,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     gWorldMap = (WorldMap *) CreateWithStartValues(PROCESS_KIND_WORLD_MAP, worldIndex, NULL, NULL, NULL, NULL);
     CreateChildOrNullIfEndRequested(PROCESS_KIND_NODE_MARKER_PROCESS, this, 0, 0);
     if (creationFlagBit == 0) {
-        func_0204dad8(gCharacterIndex);
+        SetSoundCharacterIndex(gCharacterIndex);
         ResetHeapLoadSeqListAndGroupZero(gWorldMapSeqIds);
     } else {
         gScaleWave.StartWave(2);
@@ -1792,7 +1792,7 @@ s32 WorldMapScene::DrawObject() {
     AddMainOamEntriesAtEntryPos(7, gWorldMapDigitEntryList35, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     if (gStuckWatchEnabled != 0) {
         u8 stuckWatchAddend;
-        if (func_0201ed0c(gCurrentNodes[gSaveCache.mCourseIndex].mFlatItemIndex) != 0 &&
+        if (IsFlatItemTableEntrySet(gCurrentNodes[gSaveCache.mCourseIndex].mFlatItemIndex) != 0 &&
             (u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][courseIndex] & 0x80) != 0) {
             stuckWatchAddend = 0;
         } else {
@@ -1901,7 +1901,7 @@ void EnterMapMenuState(void) {
     gIsMapPaused = 1;
     gIsEnterPending = 1;
     gIsMapHandlersEnabled = 0;
-    func_0204e47c(1);
+    SetCurrentSeqPaused(1);
     StartSoundId(SE_SYS_PAUSE, NULL);
     CreateCanvasForSubState();
 }
@@ -1951,7 +1951,7 @@ void WorldMapScene::AdvanceMenuState() {
             mSelectedIndex = 0;
             gMenuSubState = 0;
             gIsMapHandlersEnabled = 1;
-            func_0204e47c(0);
+            SetCurrentSeqPaused(0);
             break;
     }
     if (gWindowScale != 0x1000) {
@@ -2035,7 +2035,7 @@ void WorldMapScene::AdvanceMenuState() {
                             data_02088f30 = 1;
                             mSaveStep = WORLD_MAP_SCENE_MENU_SAVE_STEP_UNTIL_CONFIRMED;
                         } else {
-                            func_020131d8(0xf);
+                            RequestSaveResetSceneAndClearFlag(0xf);
                         }
                         gSleepFlags &= ~0x10;
                     }
@@ -2153,7 +2153,7 @@ void WorldMapScene::AdvanceSaveChoiceState() {
                 data_02088f30 = 1;
                 mSaveStep = WORLD_MAP_SCENE_SAVE_CHOICE_STEP_UNTIL_CONFIRMED;
             } else {
-                func_020131d8(0xf);
+                RequestSaveResetSceneAndClearFlag(0xf);
             }
             gSleepFlags &= ~0x10;
             break;

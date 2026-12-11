@@ -730,14 +730,14 @@ s32 BallScene::AdvanceOnExecute() {
                         u32 firstEmitterEntry = KeepOrAddEmitterEntry(0, 4, Vector(emitterPos), NULL, NULL, NULL, NULL);
                         u32 secondEmitterEntry =
                             KeepOrAddEmitterEntry(0, 5, Vector(emitterPos), NULL, NULL, NULL, NULL);
-                        ParticleEmitter *emitter = func_02022a04(firstEmitterEntry);
+                        ParticleEmitter *emitter = GetEmitterByHandleUnchecked(firstEmitterEntry);
                         if (emitter != NULL) {
                             emitter->mUnk_5c = -32222;
                             emitter->mUnk_68 = 0x2e14;
                             emitter->mUnk_6c = 0x29cf;
                             emitter->mUnk_70 = 0xc5f;
                         }
-                        emitter = func_02022a04(secondEmitterEntry);
+                        emitter = GetEmitterByHandleUnchecked(secondEmitterEntry);
                         if (emitter != NULL) {
                             emitter->mUnk_68 = 0x4b17;
                             emitter->mUnk_70 = 0x3999;
@@ -1392,14 +1392,14 @@ void BallScene::ResolveContacts() {
             Vector emitterPos(contactPoint.mX - 0x80000, mScrollPos.mY - contactPoint.mY + 0x110000, mRadius);
             u32 firstEmitterEntry = KeepOrAddEmitterEntry(0, 4, Vector(emitterPos), NULL, NULL, NULL, NULL);
             u32 secondEmitterEntry = KeepOrAddEmitterEntry(0, 5, Vector(emitterPos), NULL, NULL, NULL, NULL);
-            ParticleEmitter *emitter = func_02022a04(firstEmitterEntry);
+            ParticleEmitter *emitter = GetEmitterByHandleUnchecked(firstEmitterEntry);
             if (emitter != NULL) {
                 emitter->mUnk_5c = (s16) ((mRadius - 0x4000) * 11 / 60 + 0x3000);
                 emitter->mUnk_68 = (s16) ((mRadius - 0x4000) * 36 / 10 / 60 + 0x1333);
                 emitter->mUnk_6c = (s16) ((mRadius - 0x4000) * 26 / 10 / 60 + 0x1666);
                 emitter->mUnk_70 = (s16) (((mRadius - 0x4000) << 3) / 10 / 60 + 0x666);
             }
-            emitter = func_02022a04(secondEmitterEntry);
+            emitter = GetEmitterByHandleUnchecked(secondEmitterEntry);
             if (emitter != NULL) {
                 emitter->mUnk_68 = (s16) ((mRadius - 0x4000) * 62 / 10 / 60 + 0x1ccc);
                 emitter->mUnk_70 = (s16) ((mRadius - 0x4000) * 45 / 10 / 60 + 0x1800);

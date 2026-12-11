@@ -100,7 +100,7 @@ void InitSystemBeforeMainLoop(void) {
     }
     CreateProcessHeap(0x3b000, NULL);
     InitDisplayAndG3x();
-    func_02043d10();
+    ClearElapsedFramesAndWord();
     gKindRecordsByNumber = (KindTableRecord **) gKindRecordTable;
     InitRandomFromTicks();
     StartDisplayAndRequestObject();

@@ -113,7 +113,7 @@ public:
     void UpdateSlotKindsOrRemove();
     void UpdateProjectiles();
     void DrawProjectiles();
-    BOOL func_ov010_020e4008();
+    BOOL NopAlwaysTrue();
     static void operator delete(void *a) {
         ::operator delete(a);
     }
@@ -159,7 +159,7 @@ public:
     void SetupFrameSequence();
     void AdvanceRiseAndPulse();
     void DrawByInitValue();
-    void func_ov010_020e57c0();
+    void NopSetupForKind24();
     void AdvanceUntilTimerOrChange();
     void DrawByKind();
     void CopySlotValue();
@@ -304,7 +304,7 @@ public:
     void UpdateTransients();
     void DrawTransients();
     BOOL AddTransient(s32 kind, Vector *pos, u32 c, s16 direction, s8 slotIndex, u32 initValue);
-    BOOL func_ov010_020e6834();
+    BOOL NopAlwaysTrue();
     static void operator delete(void *a) {
         ::operator delete(a);
     }

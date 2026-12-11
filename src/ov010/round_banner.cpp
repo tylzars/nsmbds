@@ -378,7 +378,7 @@ void RoundBanner::AdvanceDropInAndOut() {
             return;
         }
         mStep = 1;
-        func_020210dc(8);
+        ResumeAndStartSeqAtNormalTempo(8);
         return;
     }
     if (mStep == 1) {
@@ -511,7 +511,7 @@ void RoundBanner::AdvanceScaleInThenCompare() {
             mTargetPosY = 0x44000;
             StartSeqUnlessCurrent(BGM_VS_LOSE_FANFARE, 0);
         }
-        func_0204e52c(0x100);
+        SetSeqTempoRatio(0x100);
         return;
     }
     if (mStep != 2) {
@@ -548,7 +548,7 @@ void RoundBanner::AdvanceHoldThenSlide() {
     }
     mState = 1;
     StartSeqUnlessCurrent(BGM_COURSE_CLEAR, 0);
-    func_0204e52c(0x100);
+    SetSeqTempoRatio(0x100);
     StartShowingAllWins();
 }
 
@@ -560,7 +560,7 @@ void RoundBanner::AdvanceHoldThenDrop() {
     mTimer = 20;
     mState = 2;
     StartSeqUnlessCurrent(BGM_VS_LOSE_FANFARE, 0);
-    func_0204e52c(0x100);
+    SetSeqTempoRatio(0x100);
     StartShowingAllWins();
 }
 

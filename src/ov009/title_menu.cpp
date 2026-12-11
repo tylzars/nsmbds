@@ -149,7 +149,7 @@ s32 TitleMenu::TryInitOnCreate() {
         }
         mTextPanel.LoadMessages(1);
         gCharacterIndex = 0;
-        func_0204dad8(0);
+        SetSoundCharacterIndex(0);
         ResetHeapAndLoadSeqAndGroup(27, 46);
         StartSeqUnlessCurrent(BGM_SELECT, 0);
     }
@@ -515,7 +515,7 @@ void TitleMenu::AdvanceSlotListSelectionInput() {
                         gCharacterIndex = 1;
                         StartSoundId(SE_VOC_LUIGI_DECIDE, NULL);
                     }
-                    func_0204dad8(gCharacterIndex);
+                    SetSoundCharacterIndex(gCharacterIndex);
                     return;
                 case 3:
                     if (IsAnySlotInUse() == 1) {
@@ -546,7 +546,7 @@ void TitleMenu::AdvanceSlotListSelectionInput() {
                     gCharacterIndex = 1;
                     StartSoundId(SE_VOC_LUIGI_DECIDE, NULL);
                 }
-                func_0204dad8(gCharacterIndex);
+                SetSoundCharacterIndex(gCharacterIndex);
                 break;
             default:
                 StartSoundId(SE_SYS_DECIDE, NULL);
@@ -1183,18 +1183,18 @@ void TitleMenu::AdvanceSlotPairIndicatorSlideIn() {
 void TitleMenu::AdvanceSlotPairCopyAfterTimer() {
     if (mStepTimer == 0) {
         if (TryReadSlotSaveBlockIntoCounters(mSlotPairFirst, 0, &gSaveCache) == 0) {
-            func_020131d8(17);
+            RequestSaveResetSceneAndClearFlag(17);
             mStateUpdateStopped = 1;
         }
         if (TryWriteMarkedSlotSaveBlockWrapper(mSlotPairSecond, &gSaveCache) != 1) {
-            func_020131d8(17);
+            RequestSaveResetSceneAndClearFlag(17);
             mStateUpdateStopped = 1;
         }
         if (gRequestedKind != 11) {
             mStep = 11;
             RefreshSlotInfos();
             if (gRequestedKind == 11) {
-                func_020131d8(17);
+                RequestSaveResetSceneAndClearFlag(17);
                 mStateUpdateStopped = 1;
             }
         }
@@ -1717,14 +1717,14 @@ void TitleMenu::AdvanceSingleSlotSlideAndSound() {
 void TitleMenu::AdvanceSingleSlotEraseAfterTimer() {
     if (mStepTimer == 0) {
         if (TryResetAndWriteSlotSaveBlock(mSingleSlotSelected, &gSaveCache) == 0) {
-            func_020131d8(16);
+            RequestSaveResetSceneAndClearFlag(16);
             mStateUpdateStopped = 1;
         }
         if (gRequestedKind != 11) {
             mStep = 13;
             RefreshSlotInfos();
             if (gRequestedKind == 11) {
-                func_020131d8(16);
+                RequestSaveResetSceneAndClearFlag(16);
                 mStateUpdateStopped = 1;
             }
         }
@@ -2083,7 +2083,7 @@ void TitleMenu::AdvanceButtonRowsSelectionInput() {
         }
     }
     if (mFirstRowLevel != startFirstRowLevel) {
-        func_02006444(mFirstRowLevel);
+        SetCaptureOutputLevel(mFirstRowLevel);
     }
     if (mSecondRowFlag != startSecondRowFlag) {
         gButtonLayouts[0] = mSecondRowFlag;
@@ -2137,7 +2137,7 @@ void TitleMenu::AdvanceButtonRowsSlideOutToMenu() {
         mState = 0;
         mStep = 0;
         if (TryWriteMarkedSlotIndexBlock(&gSaveCache.mSlotIndexBlock) == 0) {
-            func_020131d8(15);
+            RequestSaveResetSceneAndClearFlag(15);
             mStateUpdateStopped = 1;
         }
     }
@@ -2375,7 +2375,7 @@ s32 TitleMenu::DrawObject() {
         GetDrawMenu(), GetDrawSlotList(), GetDrawSlotPair(), GetDrawSingleSlot(), GetDrawButtonRows(),
     };
     (this->*v1[mState])();
-    mTitleSequence.func_ov009_020cd994();
+    mTitleSequence.DrawEmitterManagersAndLogo();
     return 1;
 }
 
@@ -2861,16 +2861,16 @@ void TitleSequence::InitVramLoadFilesAndEnterState(TitleMenu *titleMenu) {
 
 void ScrollingBackground::InitBuffersAndLoadCastleNcg() {
     if (mFirstLineBuffer == NULL) {
-        mFirstLineBuffer = func_0204c0c4(0x180);
+        mFirstLineBuffer = AllocBufferFromCurrentHeap(0x180);
     }
     if (mSecondLineBuffer == NULL) {
-        mSecondLineBuffer = func_0204c0c4(0x180);
+        mSecondLineBuffer = AllocBufferFromCurrentHeap(0x180);
     }
     if (mTileData == NULL) {
-        mTileData = func_0204c0c4(0x2000);
+        mTileData = AllocBufferFromCurrentHeap(0x2000);
         LoadCompressedFileInto(FILE_BG_NCG_D_2D_TEN_I_DEMO_CASTLE_NCG_BIN, mTileData);
     }
-    func_02005a38();
+    SetIrqWriteScrollHandler();
 }
 
 void ScrollingBackground::Advance() {
@@ -2902,7 +2902,7 @@ void ScrollingBackground::StopDmaAndFreeBuffers() {
         if (MI_IsDmaBusy(1) == 1) {
             MI_StopDma(1);
         }
-        func_02005a88();
+        SetIrqWakeThreadsHandler();
         mBufferIndex = 0;
     }
     if (mFirstLineBuffer != NULL) {
@@ -2952,7 +2952,8 @@ void ScrollingBackground::WriteScrollAndTileData() {
         }
     } else {
         MI_StopDma(1);
-        func_01ff8420(1, mBufferIndex == 1 ? mSecondLineBuffer : mFirstLineBuffer, (void *) &reg_G2_BG1OFS, 2);
+        WaitAndStartDmaTransfer(1, mBufferIndex == 1 ? mSecondLineBuffer : mFirstLineBuffer, (void *) &reg_G2_BG1OFS,
+                                2);
     }
     u8 *characterMemory = BG3_CHAR_U8();
     u8 *tileFramePtr = (u8 *) mTileData + gTileImageByteOffsets[mImageIndex];
@@ -3095,9 +3096,9 @@ void TitleSequence::ResetToLogoScreen() {
 }
 
 void TitleSequence::ResetAndEnterHiddenState() {
-    func_ov009_020d75ac(mFirstCharacter);
+    ResetTitleCharacter(mFirstCharacter);
     if (mSecondLuigiCharacter != NULL) {
-        func_ov009_020d75ac(mSecondLuigiCharacter);
+        ResetTitleCharacter(mSecondLuigiCharacter);
     }
     ResetTitleKoopajr(mKoopajr);
     ResetTitlePeach(mPeach);
@@ -3132,7 +3133,7 @@ void TitleSequence::EnableMainAndSubScreensWrapper() {
     mTransitionRequest.EnableMainAndSubScreens();
 }
 
-void TitleSequence::func_ov009_020cd994() {
+void TitleSequence::DrawEmitterManagersAndLogo() {
     DrawEmitterManagers();
     mLogo.Draw();
 }

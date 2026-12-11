@@ -43,4 +43,4 @@ extern "C" {
 void ClearFourWordTable(void);
 }
 
-void func_02024f1c(void);
+void SetNextAndLoadedObjectId181(void);

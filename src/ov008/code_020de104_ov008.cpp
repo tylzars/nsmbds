@@ -45,7 +45,7 @@ void DrawGlyphsIfStateInRange(void) {
     DrawGlyphs();
 }
 
-BOOL func_ov008_020df0bc(void) {
+BOOL IsFlyOffStageNonZero(void) {
     return gFlyOffStage != 0;
 }
 

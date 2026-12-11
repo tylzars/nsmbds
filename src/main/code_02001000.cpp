@@ -53,10 +53,10 @@ void AdvanceFakeScanConnection(void) {
     if (gConnectionStep != 1) {
         return;
     }
-    if (func_02046220() != 0) {
+    if (IsFakeChildState11() != 0) {
         TryEndFakeScanAndFreeBuffer();
         TryStartParentEntry();
-    } else if (func_020461c0() != 0) {
+    } else if (IsFakeChildStateOneOfFour() != 0) {
         gStatusBits = 4;
     }
 }
@@ -69,13 +69,13 @@ void AdvanceParticipantConnection(void) {
     if ((ExchangeAndReadParticipantRecords(SHARED_RECORD_PAYLOAD_CODE_PARTICIPANT_INFO) & 0x10) == 0) {
         UpdateParticipantFlagsAndCount();
         if (gIsMultiBootOrFakeScan != 0 && gPresentParticipantCount >= gParticipantCountThreshold) {
-            func_02001000();
+            ClearEntryResetStagesStartState5();
         }
     }
     if (gIsMultiBootOrFakeScan == 0) {
         return;
     }
-    participantBits = func_02046ba8();
+    participantBits = GetParticipantBitMask();
     participantBitCount = 0;
     for (participantIndex = 0; participantIndex < gMaxParticipantCount; participantIndex++) {
         if (participantBits & (1 << participantIndex)) {
@@ -108,14 +108,14 @@ void CopyChildInfoAndCountParticipants(void) {
 
     participantCount = 1;
     for (childIndex = 1; childIndex < gMaxParticipantCount; childIndex++) {
-        childInfo = (ParticipantInfo *) func_0204688c(childIndex);
+        childInfo = (ParticipantInfo *) FindChildRecordUnlessStage0Or1(childIndex);
         if (childInfo != NULL) {
             gParticipantFlags[childIndex] |= 2;
             participant = &gParticipantInfos[childIndex];
             gParticipantInfos[childIndex].mUnk_00 = childInfo->mUnk_00;
             participant->mNickNameLength = childInfo->mNickNameLength;
             participant->mNickName = childInfo->mNickName;
-            MI_CpuCopy8(func_02046828(childIndex), &gParticipantInfos[childIndex].mMacAddress, 6);
+            MI_CpuCopy8(FindChildMacAddressUnlessStage0Or1(childIndex), &gParticipantInfos[childIndex].mMacAddress, 6);
             gParticipantInfos[childIndex].mIsFilled = 1;
             participantCount++;
         } else {
@@ -190,7 +190,7 @@ BOOL TryStartFakeScanConnection(void) {
     return TRUE;
 }
 
-void func_020010a8(void) {
+void StartParentSessionStepTimer(void) {
     if (gConnectionState != CONNECTION_STATE_PARENT_SESSION_STEP) {
         return;
     }
@@ -200,7 +200,7 @@ void func_020010a8(void) {
     }
 }
 
-u8 *func_02001050(u32 entryIndex) {
+u8 *GetParentEntryInfo(u32 entryIndex) {
     u8 *parentEntry = (u8 *) FindParentEntry(entryIndex);
     u8 *infoRecord;
 
@@ -217,7 +217,7 @@ u8 *func_02001050(u32 entryIndex) {
     return NULL;
 }
 
-u8 *func_0200102c(u32 entryIndex) {
+u8 *GetParentEntryId(u32 entryIndex) {
     u8 *parentEntry = (u8 *) FindParentEntry(entryIndex);
 
     if (parentEntry != NULL) {
@@ -226,7 +226,7 @@ u8 *func_0200102c(u32 entryIndex) {
     return NULL;
 }
 
-void func_02001000(void) {
+void ClearEntryResetStagesStartState5(void) {
     if (IsMultiBootParentActive() == 0) {
         return;
     }

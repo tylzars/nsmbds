@@ -21,7 +21,7 @@ void NNS_G3dMdlSetMdlLightEnableFlag(NNSG3dResMdl *mdl, s32 matId, u32 light);
 void NNS_G3dMdlSetMdlEmi(NNSG3dResMdl *mdl, s32 matId, u32 color);
 void NNS_G3dMdlSetMdlAmb(NNSG3dResMdl *mdl, s32 matId, u32 color);
 void NNS_G3dMdlSetMdlDiff(NNSG3dResMdl *mdl, s32 matId, u32 color);
-void func_0205a270(NNSG3dResMdl *a, s32 b, u32 c);
+void CombineOrClearPolyAttrMasks(NNSG3dResMdl *a, s32 b, u32 c);
 void CombineOrClearAllMaterialFlags(NNSG3dResMdl *a, s32 b, u16 c);
 
 #ifdef __cplusplus

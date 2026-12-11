@@ -32,7 +32,7 @@ extern "C" const ColliderParams gContentBlockColliderParams = {0, 0x8000, 0x9000
                                                                0, 0x2d0,  0,      0,      StrikeObjectTouchingBlock};
 ContentBlockFn gBumpUpFuncEntry = &ContentBlock::AdvanceBumpUp;
 ContentBlockFn gBumpDownFuncEntry = &ContentBlock::AdvanceBumpDown;
-ContentBlockFn data_ov010_02129358 = &ContentBlock::func_ov010_020cfdf0;
+ContentBlockFn data_ov010_02129358 = &ContentBlock::AdvanceIncrementStepOnce;
 ContentBlockFn gOrbitFuncEntry = &ContentBlock::AdvanceOrbit;
 extern "C" const s32 gContentBlockEntryIndexByBlockKind[9] = {0, 5, 0, 0, 0, 0, 0, 0, 4};
 
@@ -201,7 +201,7 @@ void ContentBlock::UpdateContentCreation() {
     Process *createdObject =
         CreateWithStartValues(PROCESS_KIND_COIN, ((mContentRemaining - 1) << 4) | 7, &position, NULL, NULL, NULL);
     if (createdObject != NULL) {
-        createdObject->func_ov010_020d823c((void *) mId);
+        createdObject->SetCoinCreatorId((void *) mId);
     }
     mContentRemaining--;
 }
@@ -394,7 +394,7 @@ BOOL ContentBlock::AdvanceBumpDown() {
     return TRUE;
 }
 
-BOOL ContentBlock::func_ov010_020cfdf0() {
+BOOL ContentBlock::AdvanceIncrementStepOnce() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;

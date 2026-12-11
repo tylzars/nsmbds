@@ -8,7 +8,7 @@ extern const MtxFx43 gNoRotationMatrix;
 
 extern "C" {}
 
-void func_020236bc(void);
+void NopBeforeUpdateActiveEndFade(void);
 void NopAfterG3xInit(void);
 void ResetG3xAndSetIdentity(void);
 void InitG3xTextureBanksAndMatrix(void);

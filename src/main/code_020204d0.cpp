@@ -19,10 +19,10 @@ static inline NNSG3dResMatData *func_020207f4_inline4(NNSG3dResMat *materialTabl
 
 static inline NNSG3dResMdl *func_020207f4_inline2(NNSG3dResMdlSet *modelSet, u32 index);
 
-void func_020210dc(s32 sequenceId) {
-    func_0204e87c(0, 30);
+void ResumeAndStartSeqAtNormalTempo(s32 sequenceId) {
+    ResumeCurrentSeqAndStopSecondSeq(0, 30);
     StartSeqUnlessCurrent(sequenceId, 0);
-    func_0204e52c(0x100);
+    SetSeqTempoRatio(0x100);
 }
 
 s32 LoadMarioMatTextureParams(void) {
@@ -237,7 +237,7 @@ void SetLivesRemaining(s32 slotIndex, s32 lives) {
     gLivesRemaining[slotIndex] = lives;
 }
 
-s32 func_02020570(s32 slotIndex) {
+s32 GetSlotLivesRemaining(s32 slotIndex) {
     return gLivesRemaining[slotIndex];
 }
 

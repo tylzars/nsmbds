@@ -185,7 +185,7 @@ BOOL ReadPtrStack::IsEmpty() {
     return mCount == 0;
 }
 
-void ReadPtrStack::func_020171c0() {}
+void ReadPtrStack::NopAfterClearReadPtrs() {}
 
 void ReadPtrStack::Init() {
     u32 i;
@@ -435,7 +435,7 @@ TextReader::TextReader() {
 
 TextReader::~TextReader() {
     ClearReadPtrs();
-    mReadPtrStack.func_020171c0();
+    mReadPtrStack.NopAfterClearReadPtrs();
 }
 
 void TextReader::ResetForNewText() {}
@@ -715,8 +715,8 @@ void Unk02015258::CloseCanvas() {
 
 u32 TryInitCanvasBuffers(Unk02015258 *canvas) {
     u32 bufferSize = (canvas->mWidthInTiles * canvas->mHeightInTiles) << 5;
-    u8 *pixelBuffer = (u8 *) func_02044a8c(bufferSize, -4);
-    u8 *tileBuffer = (u8 *) func_02044a8c(bufferSize, -4);
+    u8 *pixelBuffer = (u8 *) AllocFromCurrentHeapEx(bufferSize, -4);
+    u8 *tileBuffer = (u8 *) AllocFromCurrentHeapEx(bufferSize, -4);
     canvas->mPixelBuffer = pixelBuffer;
     canvas->mTileBuffer = tileBuffer;
     canvas->mBufferSize = bufferSize;
@@ -728,11 +728,11 @@ u32 TryInitCanvasBuffers(Unk02015258 *canvas) {
 
 void FreeCanvasBuffers(Unk02015258 *canvas) {
     if (canvas->mPixelBuffer != NULL) {
-        func_02044a50(canvas->mPixelBuffer);
+        FreeToCurrentHeap(canvas->mPixelBuffer);
         canvas->mPixelBuffer = NULL;
     }
     if (canvas->mTileBuffer != NULL) {
-        func_02044a50(canvas->mTileBuffer);
+        FreeToCurrentHeap(canvas->mTileBuffer);
         canvas->mTileBuffer = NULL;
     }
     canvas->mBufferSize = 0;

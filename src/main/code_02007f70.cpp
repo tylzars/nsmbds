@@ -37,7 +37,7 @@ void *LoadOpenFileViaTemporaryBuffer(FSFile *file, s32 storeCache) {
     s32 bytesRead;
 
     c = file->mProp.p.mUnk_08 - file->mProp.p.mUnk_04;
-    temporaryBuffer = func_02044a8c(c, -4);
+    temporaryBuffer = AllocFromCurrentHeapEx(c, -4);
     FlushCacheRangeOrAll(temporaryBuffer, c);
     bytesRead = ReadFileOrHalt(file, temporaryBuffer, c);
     if (bytesRead != c) {
@@ -45,13 +45,13 @@ void *LoadOpenFileViaTemporaryBuffer(FSFile *file, s32 storeCache) {
     }
     if (DoesStartWithLz77Signature(temporaryBuffer) != 0) {
         c = GetUncompressedSize(PTR_AT(u32, temporaryBuffer, 4));
-        resultBuffer = func_02044a6c(c);
+        resultBuffer = AllocFromCurrentHeap(c);
         UncompressToHalfwords(PTR_AT(u8, temporaryBuffer, 4), resultBuffer);
     } else {
-        resultBuffer = func_02044a6c(c);
+        resultBuffer = AllocFromCurrentHeap(c);
         MI_CpuCopy8(temporaryBuffer, resultBuffer, c);
     }
-    func_02044a50(temporaryBuffer);
+    FreeToCurrentHeap(temporaryBuffer);
     FS_CloseFile(file);
     UnloadLookupLoadedArchive();
     if (storeCache != 0) {
@@ -100,13 +100,13 @@ void *LoadFileIdToHeap(u32 fileId, s32 storeCache) {
         if (DoesStartWithLz77Signature(archiveData) != 0) {
             compressedPayload = (u8 *) archiveData + 4;
             bufferSize = GetUncompressedSize((u32 *) compressedPayload);
-            resultBuffer = func_02044a6c(bufferSize);
+            resultBuffer = AllocFromCurrentHeap(bufferSize);
             UncompressToHalfwords(compressedPayload, resultBuffer);
         } else {
             OpenFileByIdOrHalt(&file, fileId);
             bufferSize = file.mProp.p.mUnk_08 - file.mProp.p.mUnk_04;
             FS_CloseFile(&file);
-            resultBuffer = func_02044a8c(bufferSize, 32);
+            resultBuffer = AllocFromCurrentHeapEx(bufferSize, 32);
             MI_CpuCopy8(archiveData, resultBuffer, bufferSize);
         }
         UnloadLookupLoadedArchive();
@@ -137,7 +137,7 @@ void *LoadFileIdToHeapAndStoreCache(u32 fileId) {
 
 void FreeBlockIfNotNull(void *block) {
     if (block != NULL) {
-        func_02044a50(block);
+        FreeToCurrentHeap(block);
     }
 }
 
@@ -167,23 +167,23 @@ void *LoadCompressedFileToHeap(u32 fileId) {
     compressedData = FindOrLoadArchiveFile(fileTableId);
     if (compressedData != NULL) {
         e = GetUncompressedSize((u32 *) compressedData);
-        resultBuffer = func_02044a6c(e);
+        resultBuffer = AllocFromCurrentHeap(e);
         UncompressToHalfwords(compressedData, resultBuffer);
         UnloadLookupLoadedArchive();
         StoreCacheRangeOrAll(resultBuffer, e);
     } else {
         OpenFileByIdOrHalt(&file, fileTableId);
         e = file.mProp.p.mUnk_08 - file.mProp.p.mUnk_04;
-        compressedData = func_02044a8c(e, -4);
+        compressedData = AllocFromCurrentHeapEx(e, -4);
         FlushCacheRangeOrAll(compressedData, e);
         bytesRead = ReadFileOrHalt(&file, compressedData, e);
         if (bytesRead != e) {
             return NULL;
         }
         e = GetUncompressedSize((u32 *) compressedData);
-        resultBuffer = func_02044a6c(e);
+        resultBuffer = AllocFromCurrentHeap(e);
         UncompressToHalfwords(compressedData, resultBuffer);
-        func_02044a50(compressedData);
+        FreeToCurrentHeap(compressedData);
         FS_CloseFile(&file);
         UnloadLookupLoadedArchive();
         StoreCacheRangeOrAll(resultBuffer, e);

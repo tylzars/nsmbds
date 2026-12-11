@@ -180,7 +180,7 @@ void AdvanceFadeAndSelectionState(void) {
             if (TryClearPositionsAndWriteSlot(gSaveCache.mSlotIndexBlock.mSlotIndex, &gSaveCache) != 0) {
                 StartLinesWithTimer();
             } else {
-                func_020131d8(15);
+                RequestSaveResetSceneAndClearFlag(15);
             }
             gSleepFlags = gSleepFlags & ~0x10;
             break;
@@ -449,7 +449,7 @@ void DrawQuadWithModelTexture(s32 zTranslation, NNSG3dResMdl *model, u32 texture
     reg_G3_TEXIMAGE_PARAM = materialData->mTexImageParam + (textureOffset >> 3);
     reg_G3_TEXPLTT_BASE = materialData->mTexPlttBase + (paletteOffset >> 4);
     WriteTranslationMatrix(&gScratchMatrix, 0x80000, -0x60000, zTranslation);
-    func_020449f8(&gScratchMatrix, 0x20000, 0x20000, 0x20000);
+    ConcatScaleMatrix(&gScratchMatrix, 0x20000, 0x20000, 0x20000);
     MTX_Concat43(&gScratchMatrix, &gViewMatrix, &combinedMatrix);
     reg_G3_MTX_MODE = 1;
     G3_LoadMtx43(&combinedMatrix);

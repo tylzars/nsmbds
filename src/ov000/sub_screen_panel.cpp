@@ -401,7 +401,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 slot) {
     if (!func_020c03c8_inline1()) {
         WriteDecimalDigitTiles(gScoreDigitEntries, gDecimalDigitEntryLists, GetScore(slot), 8, 1);
         WriteDecimalDigitTiles(gLivesDigitEntriesByCharacter[gCharacterIndex], gDecimalDigitEntryLists,
-                               func_02020570(slot), 2, 3);
+                               GetSlotLivesRemaining(slot), 2, 3);
     } else {
         slotWins = gWinsBySlot[slot];
         otherSlotWins = gWinsBySlot[slot ^ 1];
@@ -865,7 +865,7 @@ void SubScreenPanel::RefreshDigitsAndCollectibleScales(s32 slot) {
     s32 pulseScale;
     s32 i;
 
-    number = func_02020570(slot);
+    number = GetSlotLivesRemaining(slot);
     mLivesDigits[slot] = ComputePackedDigits(number);
     mLivesDigitCount[slot] = ComputeDigitCount(number);
     number = GetScore(slot);

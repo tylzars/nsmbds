@@ -680,8 +680,8 @@ void MultiRingPieceScene::StartRankMessage() {
     if (mEntriesAndCounters.DoCounterValuesMatch() == 1) {
         StartLiveSceneState(12);
     } else {
-        StartLiveSceneState(ComputeCounterRankIfLive(func_02046c28()) + 13);
-        if (ComputeCounterRankIfLive(func_02046c28()) == 0) {
+        StartLiveSceneState(ComputeCounterRankIfLive(GetOwnParticipantIndex()) + 13);
+        if (ComputeCounterRankIfLive(GetOwnParticipantIndex()) == 0) {
             mPartDropper.StartLikeFileAnm();
             mCenterImageIndex = 0;
         } else {

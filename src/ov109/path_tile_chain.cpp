@@ -1002,7 +1002,7 @@ void PathTileChain::InitDirectionCodes() {
         stepCount += xDistance + yDistance;
     }
     mDirectionCodeCount = stepCount;
-    mDirectionCodes = (s8 *) func_0204c0c4(stepCount + 2);
+    mDirectionCodes = (s8 *) AllocBufferFromCurrentHeap(stepCount + 2);
     writeIndex = 1;
     for (pointIndex = startIndex; pointIndex < path->mPointCount - 1; pointIndex++) {
         s32 xDifference = (points[pointIndex + 1].mX >> 4) - (points[pointIndex].mX >> 4);

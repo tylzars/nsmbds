@@ -122,8 +122,8 @@ s32 MultiClimbScene::TryInitOnCreate() {
     GXS_LoadBGExtPltt(fileData, 0x6000, 512);
     GXS_EndLoadBGExtPltt();
     FreeBlockIfNotNull(fileData);
-    mMicRingBuffer = func_02044a8c(1024, 32);
-    mMicCopyBuffer = func_02044a8c(1024, 32);
+    mMicRingBuffer = AllocFromCurrentHeapEx(1024, 32);
+    mMicCopyBuffer = AllocFromCurrentHeapEx(1024, 32);
     mMicSetup.mRingBuffer = mMicRingBuffer;
     mMicSetup.mRingBufferSize = 1024;
     mMicSetup.mCopyBuffer = mMicCopyBuffer;

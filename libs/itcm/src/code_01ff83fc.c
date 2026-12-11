@@ -3,7 +3,7 @@
 #include "code_01ffa358.h"
 #include "code_01ffa438.h"
 
-void func_01ff8420(u32 a, const void *b, void *c, u32 d) {
+void WaitAndStartDmaTransfer(u32 a, const void *b, void *c, u32 d) {
     MIi_CheckAnotherAutoDMA(a, 0x10000000);
     MIi_CheckDma0SourceAddress(a, b, d, 0);
     if (d == 0) {

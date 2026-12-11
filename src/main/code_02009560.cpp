@@ -39,7 +39,7 @@ void *LoadFileIntoSlot(FileSlot *slot, u32 fileId, u8 compression) {
 }
 
 void *AllocHeapBlockIntoSlot(FileSlot *slot, u32 size) {
-    slot->mData = func_02044a6c(size);
+    slot->mData = AllocFromCurrentHeap(size);
     if (slot->mData != NULL) {
         slot->mId = 0x7a5;
         slot->mUnk_0a = 0;
@@ -85,7 +85,7 @@ FileSlot *FindOrLoadHeapFileSlot(u32 fileId, FileSlot *slots, s32 slotCount, s32
         }
     }
     if (freeSlot != NULL) {
-        if (freeSlot->func_0200a234(fileId, compression) == NULL) {
+        if (freeSlot->LoadFile(fileId, compression) == NULL) {
             return NULL;
         }
     }
@@ -393,7 +393,7 @@ void LoadSubBgPalette(u32 fileId, u32 offset) {
     FreeBlockIfNotNull(paletteData);
 }
 
-void *func_02009864(void *file, u32 fileId) {
+void *InitReferenceCountedFileAndReturn(void *file, u32 fileId) {
     InitReferenceCountedFileById(file, fileId);
     return file;
 }
@@ -403,7 +403,7 @@ void SetFileLoadCallback(void) {
 }
 
 void InitReferenceCountedFileById(void *file, u32 fileId) {
-    func_02044418((struct ReferenceCountedFile *) file, ComputeFileTableId(fileId));
+    InitReferenceCountedFile((struct ReferenceCountedFile *) file, ComputeFileTableId(fileId));
 }
 
 void *LoadFileIdToHeapCallback(u32 fileId) {
@@ -433,7 +433,7 @@ void InvalidateOverlayCaches(FSOverlayInfo *overlayInfo) {
 }
 
 static inline BOOL func_02009560_inline(u32 d) {
-    if ((gCurrentStage != 0 && func_02046bb4() != 0) || (gStatusBits & 0x2000) != 0) {
+    if ((gCurrentStage != 0 && IsWirelessState8To10() != 0) || (gStatusBits & 0x2000) != 0) {
         return TRUE;
     }
     return d;
@@ -504,7 +504,7 @@ BOOL TryLoadOverlayAndCountReference(u32 overlayId) {
     }
     loadResult = LoadOverlayWrapper(0, overlayId);
     if (gCurrentStage != 0) {
-        func_02046bb4();
+        IsWirelessState8To10();
     }
     return loadResult != 0;
 }

@@ -60,7 +60,7 @@ u8 gSlideRowByPlayerCountAndPlayer[4][4] = {
 };
 
 void *func_ov130_02124a5c(void *file, u32 fileId) {
-    func_02009864(file, fileId);
+    InitReferenceCountedFileAndReturn(file, fileId);
     return file;
 }
 
@@ -83,7 +83,7 @@ NNSG3dResFileHeader *AcquireFileHeaderWithResSetup(ReferenceCountedFile *referen
 }
 
 void *func_ov130_021249ec(void *file, u32 fileId) {
-    func_02009864(file, fileId);
+    InitReferenceCountedFileAndReturn(file, fileId);
     return file;
 }
 

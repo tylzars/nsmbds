@@ -121,7 +121,7 @@ void UploadSubObjGraphicsAndPalette(void) {
     gLayoutBncdFiles[1] = (Unk02055978 *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_D_NCE_BNCD);
     gLayoutFiles[1] = (LayoutFile *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_D_BNCL);
     gRectTables[1] = (RectTable *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_D_BNBL);
-    GXS_LoadOBJ(func_020559c0(gLayoutBncdFiles[1]), 0, func_020559b8(gLayoutBncdFiles[1]));
+    GXS_LoadOBJ(GetLayoutObjData(gLayoutBncdFiles[1]), 0, GetLayoutObjDataSize(gLayoutBncdFiles[1]));
     MIi_CpuCopyFast(gSubObjPaletteData, SUB_OBJ_PLTT_PTR, gSubObjPaletteSize);
 }
 
@@ -155,7 +155,7 @@ void SubScreen::AdvanceRowsOrScrollAndCopyState(s32 slot) {
     gSubScreenStateBySlot[slot] = gSelectionScreenState;
 }
 
-void SubScreen::func_ov000_020bd158(s32 slot) {
+void SubScreen::InitSelectionRowsAndCopyState(s32 slot) {
     InitSelectionRows();
     gSubScreenStateBySlot[slot] = gSelectionScreenState;
 }
@@ -165,7 +165,7 @@ void SubScreen::AdvanceSelectionInputAndCopyState(s32 slot) {
     gSubScreenStateBySlot[slot] = gSelectionScreenState;
 }
 
-void SubScreen::func_ov000_020bd108(s32 slot) {
+void SubScreen::UploadGameShowBgsAndCopyState(s32 slot) {
     UploadGameShowBgsStartShrink();
     gSubScreenStateBySlot[slot] = gSelectionScreenState;
 }
@@ -214,7 +214,7 @@ void LoadFirstPaletteTable(void *a, u16 paletteIndex) {
 
     for (i = 0; gFirstPaletteIndices[i] != 0x4c; i++) {
         if (paletteIndex == gFirstPaletteIndices[i]) {
-            gFirstPaletteTable = (u8 *) func_0204c0c4(gFirstPaletteSizes[i] << 1);
+            gFirstPaletteTable = (u8 *) AllocBufferFromCurrentHeap(gFirstPaletteSizes[i] << 1);
             LoadCompressedFileInto(gFirstPaletteTableFileIds[i], gFirstPaletteTable);
             return;
         }
@@ -233,7 +233,7 @@ void TileMapView::SetupPaletteCyclesAndModeForIndex(u16 paletteIndex) {
     }
     for (i = 0; gPaletteCycleIndices[i] != 0x4c; i++) {
         if (paletteIndex == gPaletteCycleIndices[i]) {
-            gPaletteCycleTable = (u16 *) func_0204c0c4(gPaletteCycleSizes[i] << 1);
+            gPaletteCycleTable = (u16 *) AllocBufferFromCurrentHeap(gPaletteCycleSizes[i] << 1);
             LoadCompressedFileInto(gPaletteCycleTableFileIds[i], gPaletteCycleTable);
             for (j = 0; j < 4; j++) {
                 mPaletteCycles[j].mTimer = 0;
@@ -249,7 +249,7 @@ void LoadSecondPaletteTable(void *a, u16 paletteIndex) {
 
     for (i = 0; gSecondPaletteIndices[i] != 0x4c; i++) {
         if (paletteIndex == gSecondPaletteIndices[i]) {
-            gSecondPaletteTable = (u8 *) func_0204c0c4(gSecondPaletteSizes[i] << 1);
+            gSecondPaletteTable = (u8 *) AllocBufferFromCurrentHeap(gSecondPaletteSizes[i] << 1);
             LoadCompressedFileInto(gSecondPaletteTableFileIds[i], gSecondPaletteTable);
             return;
         }
@@ -365,7 +365,7 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
             if (verticalMode != 0xffff && ((s32) (verticalMode & 0xf0)) >= 0x40) {
                 if (screenFileId != 0x7a5) {
                     if (gSavedBg3ScreenBySlot[currentSlot] == NULL) {
-                        gSavedBg3ScreenBySlot[currentSlot] = (u8 *) func_0204c0c4(0x1000);
+                        gSavedBg3ScreenBySlot[currentSlot] = (u8 *) AllocBufferFromCurrentHeap(0x1000);
                     }
                     bg3ScreenBase = BG3_SCR_U8();
                     if (((s32) (verticalMode & 0xf0)) == 0x40) {
@@ -381,7 +381,7 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
                 }
             } else if (screenIndex == 8) {
                 if (gSavedBg3ScreenBySlot[currentSlot] == NULL) {
-                    gSavedBg3ScreenBySlot[currentSlot] = (u8 *) func_0204c0c4(0x1000);
+                    gSavedBg3ScreenBySlot[currentSlot] = (u8 *) AllocBufferFromCurrentHeap(0x1000);
                 }
                 bg3ScreenBase = BG3_SCR_U8();
                 MIi_CpuCopy16(bg3ScreenBase + 0x1000, gSavedBg3ScreenBySlot[currentSlot], 0x1000);
@@ -599,7 +599,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
     }
     rectId = gSlotEntries[slot]->mContainingRectId;
     mRegionIndex[slot] = rectId;
-    followRecord = func_0201f340(FindRectById(rectId, NULL)->mFollowRecordId);
+    followRecord = FindFollowRecordOrFirst(FindRectById(rectId, NULL)->mFollowRecordId);
     if (followRecord->mUnk_12 != 15) {
         mVerticalFollows[slot].mMinVerticalTarget =
             -0xc0000 - gSlotRectTopBottomNegatedFixed[slot][1] - (followRecord->mUnk_12 << 16);
@@ -620,12 +620,12 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
         }
     }
     followRecordId = GetRectFollowRecordId(rectId);
-    k = func_0201f340(followRecordId)->mUnk_00;
+    k = FindFollowRecordOrFirst(followRecordId)->mUnk_00;
     mVerticalFollows[slot].mTopFollowTarget = k << 12;
-    k = func_0201f340(followRecordId)->mUnk_04 << 12;
+    k = FindFollowRecordOrFirst(followRecordId)->mUnk_04 << 12;
     mVerticalFollows[slot].mBottomFollowTarget = k;
-    mVerticalFollows[slot].mTopAlternateFollowTarget = func_0201f340(followRecordId)->mUnk_08 << 12;
-    mVerticalFollows[slot].mBottomAlternateFollowTarget = func_0201f340(followRecordId)->mUnk_0c << 12;
+    mVerticalFollows[slot].mTopAlternateFollowTarget = FindFollowRecordOrFirst(followRecordId)->mUnk_08 << 12;
+    mVerticalFollows[slot].mBottomAlternateFollowTarget = FindFollowRecordOrFirst(followRecordId)->mUnk_0c << 12;
     mVerticalFollows[slot].mTopFollowOffset = mVerticalFollows[slot].mTopFollowTarget;
     mVerticalFollows[slot].mBottomFollowOffset = mVerticalFollows[slot].mBottomFollowTarget;
     k = gSlotRectLeftRightFixed[slot][1] - gSlotRectLeftRightFixed[slot][0];

@@ -26,7 +26,7 @@ public:
     BOOL NopTryEnterState();
     void AdvanceState();
     BOOL TryEnterState(s32 state);
-    BOOL func_ov008_020e0f98();
+    BOOL NopRelease();
     BOOL DrawModelAndUpdateTransition();
     BOOL AdvanceStateWrapper();
     BOOL InitPosAndStartAnimation();

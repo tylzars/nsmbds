@@ -7,7 +7,7 @@ extern "C" void *__cxa_vec_new(u32 a, u32 b, u32 c, void (*d)(u8 *), void (*e)(u
     u8 *q;
     u8 *r;
 
-    p = (u8 *) func_0204c0c4(a * b + c);
+    p = (u8 *) AllocBufferFromCurrentHeap(a * b + c);
     if (p == NULL) {
         return NULL;
     }

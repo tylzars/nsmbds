@@ -8,14 +8,14 @@ class Vector;
 void SkipNextEmitterAdvance(void);
 void func_02021f30(void);
 void func_02021f58(s32 a);
-u32 func_02021f7c(u32 handle, u32 emitterIndex, Vector &position, s16 *optionalHalfwords, s32 *optionalWord,
-                  s16 *optionalHalfword, s16 *g, s32 *keeper);
-void func_02021ff0(u32 handle, u16 b);
+u32 KeepOrAddEmitterEntryEx(u32 handle, u32 emitterIndex, Vector &position, s16 *optionalHalfwords, s32 *optionalWord,
+                            s16 *optionalHalfword, s16 *g, s32 *keeper);
+void SetEmitterHalfwordByHandle(u32 handle, u16 b);
 void func_02022008(u32 handle, s32 b);
 BOOL TryStopEmitInSecondManager(u32 handle);
 BOOL TryStopEmitByHandle(u32 handle);
 ParticleEmitter *FindEmitterByHandle(u32 handle);
-void *func_020220d8(u32 resourceId, Vector &position, void *callbackData);
+void *CreateSecondManagerEmitterWithWord(u32 resourceId, Vector &position, void *callbackData);
 void *CreateSecondEmitterAt(u32 resourceId, Vector &position);
 void CreateEmitters163And164At(Vector &position);
 void CreateEmitters161And162At(Vector &position);
@@ -39,6 +39,6 @@ u32 KeepOrCreateSecondEmitterEntry(u32 handle, u32 emitterIndex, Vector &positio
                                    const s32 *optionalWord, const s16 *optionalHalfword, s32 *keeper);
 u32 KeepOrAddEmitterEntry(u32 handle, u32 emitterIndex, const Vector &position, const s16 *optionalHalfwords,
                           const s32 *optionalWord, const s16 *optionalHalfword, s32 *keeper);
-ParticleEmitter *func_02022a04(u32 handle);
+ParticleEmitter *GetEmitterByHandleUnchecked(u32 handle);
 void *CreateEmitterAtWithHalfword(u32 resourceId, Vector &position, void *callbackData);
 void StoreEmitterHalfword(ParticleEmitter *particleEmitter, void *sourceHalfword);

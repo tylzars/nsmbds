@@ -43,7 +43,7 @@ BOOL TryAddPosXAndFlagDirection(SlotPlayer *slotPlayer, s32 delta);
 void TryAddClampedPosX(SlotPlayer *slotPlayer, s32 delta);
 BOOL IsSpeedTableIndexOne(SlotPlayer *slotPlayer);
 Vector GetSlotPlayerNodePosRaised(SlotPlayer *slotPlayer);
-BOOL func_ov000_020a6c9c(void *tileContact);
+BOOL GetTileContactMaskedFlags(void *tileContact);
 class Rotation;
 class Process;
 Process *CreateWithStartValues(u16 kind, u32 param, Vector *position, Rotation *rotation, s32 *scale, s8 *ownerSlot);
@@ -237,7 +237,7 @@ public:
     void AddTransientAtOffsetToPool(s32 offsetX, s32 offsetY, u32 c);
     CreatedObjectView *CreateContentObjectWithSound(Vector *position, u32 b, u32 slot, u32 startValues, u8 e);
     CreatedObjectView *CreateContentObjectBySlotSide(Vector *position, u32 b, u32 slot, u32 startValues, u8 e, u8 f);
-    BOOL func_ov000_0209ec28(s32 a, s32 b, s32 c, u8 d, u8 e);
+    BOOL ComputeStrikeSideFlag(s32 a, s32 b, s32 c, u8 d, u8 e);
     SlotPlayer *FindNearestSlotObject(void *horizontalOut, void *verticalOut);
     BOOL IsAnySlotObjectInSameRect();
     BOOL IsLeftKeyDownWrapper();
@@ -332,7 +332,7 @@ class SlotPlayer;
 extern "C" {}
 
 u16 GetProcessKindByKindIndex(u32 index);
-u16 *func_ov000_02098788(u32 index);
+u16 *GetObjectKindRecord(u32 index);
 s32 GetTileValueAtFixedPos(s32 posX, s32 posY);
 s32 GetBlueShellSlideKind(ColliderObject *collider);
 BOOL TryUnlinkObject(SlotPlayer *slotPlayer, ReactiveObject *reactiveObject);

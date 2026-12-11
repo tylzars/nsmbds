@@ -79,7 +79,7 @@ u8 *NNS_FndGetArchiveFileByIndex(NNSFndArchive *a, u32 b) {
     return d;
 }
 
-u32 func_02056a5c(FSFile *a, NNSFndArchive *b, u32 c) {
+u32 TryOpenArchiveFileById(FSFile *a, NNSFndArchive *b, u32 c) {
     FSFileID d;
     u32 e;
 

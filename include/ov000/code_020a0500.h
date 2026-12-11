@@ -27,18 +27,18 @@ extern const s16 data_02080304[];
 
 extern "C" {}
 
-BOOL func_ov010_020e3e84(void);
+BOOL NopAlwaysTrueBeforeLoadShape(void);
 
 SlotPlayer *FindNearestWrapped(s32 goalColumn, s32 goalRow, s32 *outColumn, s32 *outRow);
 SlotPlayer *FindNearest(s32 goalColumn, s32 goalRow, s32 *outColumn, s32 *outRow);
 void SetInitialValueInputs(Vector *position, Rotation *rotation, s32 *scale, s8 *ownerSlot);
 s32 CountByRegisteredId(void *unused, s32 registeredId);
-void func_ov000_020a140c(void);
+void UnblockExecuteAndSetSceneFlag4000(void);
 void OpenMenuPageAndWriteNumber(u32 tableIndex, u32 useOptionsLayout);
 void DrawChoicePanelByKind(void *a, s32 panelKind, s32 cursorRow);
 void CreateLinesCanvasForMenuPage(void);
 void UploadExtendedPalettes(u8 rectId);
-void func_ov000_020a16f0(void);
+void RunObjectKindLoadFuncsAndSetFlag(void);
 void RestoreFramePaletteVramState(void);
 void RunCallbacksAndSavePaletteState(void);
 void RequestFadeOutAndEnableSubScreen(s32 objectId, u32 objectArgument);

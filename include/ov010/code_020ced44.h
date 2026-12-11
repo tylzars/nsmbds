@@ -54,7 +54,7 @@ public:
     virtual void NotifyEndRequested();
     BOOL AdvanceOrbit();
     void RefreshOrbitAngleAndPos();
-    BOOL func_ov010_020cfdf0();
+    BOOL AdvanceIncrementStepOnce();
     BOOL AdvanceBumpDown();
     BOOL AdvanceBumpUp();
     void FinishBump();

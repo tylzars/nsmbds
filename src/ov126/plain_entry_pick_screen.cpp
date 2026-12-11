@@ -52,7 +52,7 @@ s32 PlainEntryPickScreen::Release() {
         NopPickedPlainRecord(gPickedPlainRecordIndex);
     }
     func_ov130_02122f60();
-    if (func_0202334c(gRequestedObjectId) == 0) {
+    if (IsKindNumberInOv128Range(gRequestedObjectId) == 0) {
         UnloadArchiveSlot(20);
         UnloadUnloadableArchiveSlotList();
     }
@@ -676,7 +676,7 @@ void PlainEntryPickScreen::RequestObjectIfBackPressed() {
     if (mBackButton.TryTakeBackPress(-1) == 0) {
         return;
     }
-    func_02024ab8();
+    SetObjectFadeActiveAndStopped();
     RequestObjectIfChangedWithValue(328, 0, 0);
     StopMusic(30);
     mChoiceLatch = TRUE;

@@ -40,12 +40,12 @@ void SPLRandom_VecFx32_XY(Vec3 *vec);
 void SPLRandom_VecFx32(Vec3 *vec);
 s32 GetLayoutAxisStartY(Unk02055930 axis, s32 size);
 s32 GetLayoutAxisStartX(Unk02055930 axis, s32 size);
-u32 func_02055978(Unk02055978 *a);
-void *func_020559a4(Unk02055978 *a, s32 b);
-u32 func_020559b8(Unk02055978 *a);
-void *func_020559c0(Unk02055978 *a);
-void *func_020559cc(Unk02055978 *a, s32 b);
-u16 func_020559f4(Unk02055978 *a, s32 b);
+u32 ComputeLayoutDispcntBits(Unk02055978 *a);
+void *GetLayoutEntry(Unk02055978 *a, s32 b);
+u32 GetLayoutObjDataSize(Unk02055978 *a);
+void *GetLayoutObjData(Unk02055978 *a);
+void *GetLayoutEntryFirstRecord(Unk02055978 *a, s32 b);
+u16 GetLayoutEntryRecordCount(Unk02055978 *a, s32 b);
 s32 RectTableFindContaining(RectTable *table, s32 pointX, s32 pointY);
 u16 RectTableGetCount(RectTable *table);
 

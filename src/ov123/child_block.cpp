@@ -298,7 +298,7 @@ BOOL ChildBlock::AdvanceCycleUntilBump() {
     } else if (mCurrentFuncStep != -1) {
         if (TryStartBump()) {
             mUnk_4d3 = 8;
-            func_02006690();
+            SetCurrentCourseFirstEntryFlags();
             GetObjectBySlot(gCurrentSlot)->mUnk_780 |= 0x20000000;
         }
         if (mWaitTimer != 0) {

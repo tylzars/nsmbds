@@ -519,7 +519,7 @@ void EntryPickScreen::AdvanceBackMenu() {
         return;
     }
     if (mPopupMenu.mPressedButtonIndex == 0) {
-        func_02024ab8();
+        SetObjectFadeActiveAndStopped();
         RequestObjectIfChangedWithValue(0x14a, 0, 0);
         StopMusic(30);
         mChoiceLatch = TRUE;

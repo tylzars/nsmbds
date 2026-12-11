@@ -8,13 +8,13 @@ s32 data_02085308 = 0x100;
 char *data_02085304 = data_02085310;
 char data_02085310[] = "/sound_data.sdat";
 
-s32 func_0204e87c(s32 a, s32 b) {
+s32 ResumeCurrentSeqAndStopSecondSeq(s32 a, s32 b) {
     s32 i;
 
     if (data_0208fbbc == 0) {
         return 0;
     }
-    if (func_0204e3f8()) {
+    if (IsCurrentSeqHandleSet()) {
         NNS_SndPlayerPause(&data_0208fc08[data_0208fbf8].mUnk_00, 0);
         i = data_0208fbf8;
         data_0208fc08[i].mUnk_04 = 0;
@@ -25,7 +25,7 @@ s32 func_0204e87c(s32 a, s32 b) {
     return 1;
 }
 
-s32 func_0204e5ac(s32 a) {
+s32 StartSeqInPlayerSlot(s32 a) {
     s32 i;
     Unk0208fc08 *p;
 
@@ -36,7 +36,7 @@ s32 func_0204e5ac(s32 a) {
         return 1;
     }
     i = data_0208fbf8;
-    if (!(data_0208fbd8 == a && func_0204e3f8()) && a != 2 && a != 18 && a != 3) {
+    if (!(data_0208fbd8 == a && IsCurrentSeqHandleSet()) && a != 2 && a != 18 && a != 3) {
         i = WrapValueOnceIntoRange(data_0208fbf8 + 1, 0, 1);
         p = &data_0208fc08[i];
         NNS_SndPlayerStopSeq(&p->mUnk_00, 30);
@@ -57,7 +57,7 @@ s32 func_0204e5ac(s32 a) {
         gTempoRaised = 0;
         data_0208fc08[i].mUnk_08 = 1;
         gSeqStartDelayCount = -1;
-    } else if (func_0204e3f8()) {
+    } else if (IsCurrentSeqHandleSet()) {
         if (data_0208fc08[i].mUnk_04 != 0) {
             NNS_SndPlayerPause(&data_0208fc08[i].mUnk_00, 0);
         }
@@ -81,13 +81,13 @@ s32 func_0204e5ac(s32 a) {
     return 1;
 }
 
-s32 func_0204e52c(s32 a) {
+s32 SetSeqTempoRatio(s32 a) {
     Unk0208fc08 *p;
     if (data_0208fc18.mUnk_00.mPlayer != 0) {
         data_02085308 = a;
         p = &data_0208fc18;
     } else {
-        if (!func_0204e3f8()) {
+        if (!IsCurrentSeqHandleSet()) {
             return 0;
         }
         if (data_0208fbd8 == 111) {
@@ -116,8 +116,8 @@ s32 func_0204e4d0(Unk0208fc08 *p, s32 a) {
     return 1;
 }
 
-void func_0204e47c(s32 a) {
-    if (!func_0204e3f8()) {
+void SetCurrentSeqPaused(s32 a) {
+    if (!IsCurrentSeqHandleSet()) {
         return;
     }
     NNS_SndPlayerPause(&data_0208fc08[data_0208fbf8].mUnk_00, a);
@@ -125,15 +125,15 @@ void func_0204e47c(s32 a) {
     func_0205dd5c(a);
 }
 
-void func_0204e420(s32 a) {
+void StopCurrentSeqAndClearState(s32 a) {
     data_0208fc08[data_0208fbf8].mUnk_04 = 0;
     data_0208fc08[data_0208fbf8].mUnk_08 = 0;
-    if (func_0204e3f8()) {
+    if (IsCurrentSeqHandleSet()) {
         NNS_SndPlayerStopSeq(&data_0208fc08[data_0208fbf8].mUnk_00, a);
     }
 }
 
-BOOL func_0204e3f8(void) {
+BOOL IsCurrentSeqHandleSet(void) {
     return data_0208fc08[data_0208fbf8].mUnk_00.mPlayer != 0;
 }
 
@@ -166,7 +166,7 @@ SeqArcSlot *func_0204e304(s32 a, s32 b) {
     return 0;
 }
 
-s32 func_0204e2f8(s32 a, s32 b, s32 *p, s32 c) {
+s32 StartSeqArcWithPositionAndLevel(s32 a, s32 b, s32 *p, s32 c) {
     return func_0204de10(a, b, p, c);
 }
 

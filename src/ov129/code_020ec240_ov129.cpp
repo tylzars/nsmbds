@@ -854,7 +854,7 @@ void MultiRisingTargetScene::ShowRankAndEnterAdvanceTargets() {
         StartLiveSceneState(12);
         return;
     }
-    StartLiveSceneState(ComputeCounterRankIfLive(func_02046c28()) + 13);
+    StartLiveSceneState(ComputeCounterRankIfLive(GetOwnParticipantIndex()) + 13);
 }
 
 void MultiRisingTargetScene::AdvanceTargets() {

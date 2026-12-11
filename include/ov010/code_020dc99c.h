@@ -110,7 +110,7 @@ public:
     void SetupDirectionAndKind(s32 direction, u32 kind);
     void AdvanceEndTimerAndToggle();
     void StartEndTimer();
-    BOOL func_ov010_020de770(ReactiveObject *other);
+    BOOL TryReflectOffObjectAfterV25(ReactiveObject *other);
     BOOL AdvanceResetDirectionYEntry();
     BOOL AdvanceFlipDirectionEntry();
     BOOL AdvanceFacingEntry();

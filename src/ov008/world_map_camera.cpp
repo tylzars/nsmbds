@@ -262,9 +262,10 @@ s32 WorldMapCamera::AdvanceOnExecute() {
     func_ov008_020d1884_inline(&mCamPos, b.x, b.y, b.z);
     s32 degrees = mAngleDegrees >> 12;
     s32 shiftedDegrees = (degrees + 90) % 360;
-    func_02062f5c(gSineByDegree[degrees], gSineByDegree[shiftedDegrees], 0x1555, 0x1000, 0x800000, 0x1000, 1, NULL);
-    func_02062f5c(gSineByDegree[degrees], gSineByDegree[shiftedDegrees], 0x1555, 0x1000, 0x800000, 0x1000, 0,
-                  &data_027e00d0);
+    LoadOrWriteMatrix44(gSineByDegree[degrees], gSineByDegree[shiftedDegrees], 0x1555, 0x1000, 0x800000, 0x1000, 1,
+                        NULL);
+    LoadOrWriteMatrix44(gSineByDegree[degrees], gSineByDegree[shiftedDegrees], 0x1555, 0x1000, 0x800000, 0x1000, 0,
+                        &data_027e00d0);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
     return 1;
 }

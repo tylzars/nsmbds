@@ -187,12 +187,12 @@ s32 LobbyScreen::AdvanceOnExecute() {
             s32 playerCount = gPresentParticipantCount;
             if (playerCount == 4 || (playerCount > 1 && mStartButton.TryTakeStartPress(0) != 0)) {
                 if (mKind == LOBBY_SCREEN_KIND_START_PARENT) {
-                    func_020010a8();
+                    StartParentSessionStepTimer();
                     mState = LOBBY_SCREEN_STATE_START_PRESS_RENEW_SOUND;
                     mStateCounter = 0;
                     gEndFadeRequestBlocked = 1;
                 } else {
-                    func_02001000();
+                    ClearEntryResetStagesStartState5();
                     mIsStartCounting = 1;
                     mState = LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_START_FRAMES;
                 }
@@ -236,7 +236,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             }
             s32 presentCount = 0;
             for (s32 slotIndex = 0; slotIndex < 4; slotIndex++) {
-                u8 *slotRecord = func_02001050(slotIndex);
+                u8 *slotRecord = GetParentEntryInfo(slotIndex);
                 if (slotRecord != NULL) {
                     ((ParticipantInfo *) slotRecord)->RenderTextToObjVram(1, slotIndex, 0, 0);
                     presentCount++;
@@ -245,7 +245,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             if (mTouchedSlotIndex != presentCount) {
                 s32 rowIndex = 0;
                 for (s32 slotButtonIndex = 0; slotButtonIndex < 4; slotButtonIndex++) {
-                    if (func_02001050(slotButtonIndex) != NULL) {
+                    if (GetParentEntryInfo(slotButtonIndex) != NULL) {
                         mSlotButtons[slotButtonIndex].StartSlideToRow(presentCount, rowIndex);
                         rowIndex++;
                     } else {
@@ -283,7 +283,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             break;
         }
         case LOBBY_SCREEN_STATE_SLOT_PRESS_POLL:
-            if (func_020461c0() != 0) {
+            if (IsFakeChildStateOneOfFour() != 0) {
                 PrintMainScreenMessage(148);
                 mStateCounter = 180;
                 mState = LOBBY_SCREEN_STATE_COUNT_DOWN_THEN_SLOT_PRESS;
@@ -297,7 +297,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 mSlotButtons[mTouchedSlotIndex].ResetAndSlideOut();
                 break;
             }
-            if (func_02046220() != 0) {
+            if (IsFakeChildState11() != 0) {
                 break;
             }
             if (mBackButton.TryTakeBackPress(-1) == 0) {
@@ -334,7 +334,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                     TryClearEntryFlag();
                 }
                 gSubDispcntFlags &= ~5;
-                func_0200edd4(2);
+                RequestStageUnlessInStage2(2);
                 mState = LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_START_FRAMES;
                 mStateCounter = 0;
                 mIsMessageTimerActive = 1;
@@ -378,7 +378,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             }
             ClearOwnSyncBitWrapper(0);
             InitByteExchangeRandomState();
-            func_0200edd4(1);
+            RequestStageUnlessInStage2(1);
             gObjectIdToRequest = 0x14a;
             mState = LOBBY_SCREEN_STATE_REQUEST_OBJECT;
             break;
@@ -469,7 +469,7 @@ s32 LobbyScreen::Release() {
         }
     } else if (gRequestedObjectId == 0x14a) {
         ClearFourWordTable();
-        func_02024f1c();
+        SetNextAndLoadedObjectId181();
     }
     UnloadArchiveSlot(21);
     return 1;

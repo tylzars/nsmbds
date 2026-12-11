@@ -20,7 +20,7 @@ extern "C" {
 #endif
 
 u32 OS_DisableInterrupts_IrqAndFiq(void);
-u32 func_01ffa600(void);
+u32 EnableIrqAndFiq(void);
 u32 OS_GetProcMode(void);
 #ifdef __cplusplus
 }
@@ -38,12 +38,12 @@ void SaveBacklight(void);
 void NopAfterSystemInit(void);
 s32 NopHook(void);
 void func_0200562c(u32 a);
-BOOL func_0200563c(void);
-void func_0200564c(u32 a);
+BOOL GetStartupScreenValue(void);
+void SetStartupScreenValue(u32 a);
 BOOL GetMainFunctionIndex(void);
 void SetMainFunctionIndex(u32 functionIndex);
 void RunMainFunction(void);
-void func_020056a8(void);
+void RunMainInitFunction(void);
 void RequestSubBgScroll(s32 bgIndex, u32 horizontal, u32 vertical);
 void StopSubBgScrollWrites(void);
 void StartSubBgScrollWrites(void);
@@ -57,9 +57,9 @@ void SuspendUntilNextIrq(void);
 void SetIrqCount(s32 irqCount);
 void ResetIrqQueuesAndSetCountHandler(void);
 void CountIrqWakeThreadsUpdateSceneHooks(void);
-void func_02005a38(void);
-void func_02005a60(void);
-void func_02005a88(void);
+void SetIrqWriteScrollHandler(void);
+void SetIrqStopOrResetDmaHandler(void);
+void SetIrqWakeThreadsHandler(void);
 void ResetIrqQueuesAndSetWakeHandler(void);
 void RunHaltScreenLoop(u32 p);
 void UpdateHaltScreen(void);

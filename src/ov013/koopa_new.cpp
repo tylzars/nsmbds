@@ -4019,7 +4019,7 @@ s32 KoopaNew::GetMaxBoundEdgePosX() {
 void KoopaNew::GetEmitterParticlePositions(Vector *positions, u32 handle, u32 maxCount) {
     Unk0204f4e0P *node;
     u32 count;
-    ParticleEmitter *record = func_02022a04(handle);
+    ParticleEmitter *record = GetEmitterByHandleUnchecked(handle);
     if (record == NULL) {
         return;
     }

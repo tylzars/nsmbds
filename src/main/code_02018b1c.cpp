@@ -238,7 +238,8 @@ BOOL ModelRenderAnimation::TryInitModelAndAnm(NNSG3dResFileHeader *modelFile, NN
     if (animationResource == NULL) {
         return FALSE;
     }
-    mAnimationObject = (NNSG3dAnmObj *) func_0204c0c4(NNS_G3dAnmObjCalcSizeRequired(animationResource, mModelResource));
+    mAnimationObject =
+        (NNSG3dAnmObj *) AllocBufferFromCurrentHeap(NNS_G3dAnmObjCalcSizeRequired(animationResource, mModelResource));
     if (mAnimationObject == NULL) {
         return FALSE;
     }
@@ -315,7 +316,7 @@ BOOL ModelRenderAnimationBlend::TryInitModelAndAnmEntries(NNSG3dResFileHeader *m
     }
     animationObjectSize = NNS_G3dAnmObjCalcSizeRequired(animationResource, mModelResource);
     for (i = 0; i < 2; i++) {
-        mAnimationEntries[i].mAnimationObject = (NNSG3dAnmObj *) func_0204c0c4(animationObjectSize);
+        mAnimationEntries[i].mAnimationObject = (NNSG3dAnmObj *) AllocBufferFromCurrentHeap(animationObjectSize);
         if (mAnimationEntries[i].mAnimationObject == NULL) {
             return FALSE;
         }
@@ -437,7 +438,8 @@ BOOL AnimationHolder::InitAnimationObject(NNSG3dRenderObj *renderObject, void *a
     mRenderObject = renderObject;
     mModelResource = renderObject->mResMdl;
     mTextureResource = textureResource;
-    mAnimationObject = (u32 *) func_0204c0c4(NNS_G3dAnmObjCalcSizeRequired(animationResource, mModelResource));
+    mAnimationObject =
+        (u32 *) AllocBufferFromCurrentHeap(NNS_G3dAnmObjCalcSizeRequired(animationResource, mModelResource));
     if (mAnimationObject == NULL) {
         return FALSE;
     }

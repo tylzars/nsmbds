@@ -53,7 +53,7 @@ void func_ov054_0215e3a4(void) {
     if ((u8) (data_02085a20 & 2) != 0) {
         ReleaseAllSlotFiles(gFileSlots, 0x80);
     }
-    func_02005a88();
+    SetIrqWakeThreadsHandler();
     if ((data_02085acc & 4) == 0) {
         return;
     }

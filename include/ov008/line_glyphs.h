@@ -36,7 +36,7 @@ public:
     void AdvanceInitialState();
     BOOL NopTryEnterState();
     void AdvanceState();
-    BOOL func_ov008_020e090c();
+    BOOL NopRelease();
     BOOL DrawModel();
     BOOL AdvanceStateAndSetPos();
     BOOL InitPosAndStartAnimation();

@@ -16,7 +16,6 @@
 
 inline ScreenTransitionHolder::~ScreenTransitionHolder() {}
 
-
 BOOL StaffrollAndEnd::TryCreateModelsOrLocateTexture() {
     if (mStaffroll.TryInitModelsAndAnimations() == 0) {
         return FALSE;
@@ -55,8 +54,8 @@ s32 StaffrollAndEnd::DrawObject() {
 
 s32 StaffrollAndEnd::Release() {
     mStaffroll.Release();
-    mEndKp.func_ov008_020e0f98();
-    mEndKpjr.func_ov008_020e090c();
+    mEndKp.NopRelease();
+    mEndKpjr.NopRelease();
     return 1;
 }
 
@@ -273,7 +272,7 @@ BOOL Staffroll::InitModelTexture() {
 }
 
 void Staffroll::AdvanceInitialState() {
-    if (func_ov008_020df0bc() != 0) {
+    if (IsFlyOffStageNonZero() != 0) {
         TryEnterState(1);
     }
 }
@@ -400,7 +399,7 @@ BOOL EndKp::DrawModelAndUpdateTransition() {
     return TRUE;
 }
 
-BOOL EndKp::func_ov008_020e0f98() {
+BOOL EndKp::NopRelease() {
     return TRUE;
 }
 
@@ -574,7 +573,7 @@ BOOL EndKpjr::DrawModel() {
     return TRUE;
 }
 
-BOOL EndKpjr::func_ov008_020e090c() {
+BOOL EndKpjr::NopRelease() {
     return TRUE;
 }
 

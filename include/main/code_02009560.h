@@ -33,7 +33,7 @@ BOOL TryLoadUnloadableArchiveSlotList(void);
 void *LoadFileIdToHeapCallback(u32 fileId);
 void InitReferenceCountedFileById(void *file, u32 fileId);
 void SetFileLoadCallback(void);
-void *func_02009864(void *file, u32 fileId);
+void *InitReferenceCountedFileAndReturn(void *file, u32 fileId);
 void LoadSubBgPalette(u32 fileId, u32 offset);
 void UploadMainBgExtendedPalette(u32 fileId, u32 offset);
 void LoadMainBgPalette(u32 fileId, u32 offset, s32 isCompressed);

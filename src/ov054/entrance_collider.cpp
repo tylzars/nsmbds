@@ -42,7 +42,7 @@ void EntranceCollider::StartEntrance(SlotPlayer *slotPlayer) {
         data_0208b098[slotPlayer->mOwnerSlot] = data_0208b098[slotPlayer->mOwnerSlot] | 2;
     }
     if (mItemHandle != 0) {
-        func_0201e744();
+        StopSeqAndRequestEntryFadeOut();
         return;
     }
     SetSlotEntryById(gEntryId, slotPlayer->mOwnerSlot);

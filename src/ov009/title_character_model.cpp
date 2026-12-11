@@ -96,7 +96,7 @@ void TitleCharacterModel::StartTexturePatternAnimation(s32 animationIndex) {
                                        row->mSpeedPerCall, row->mStartFrame);
 }
 
-void TitleCharacterModel::func_ov009_020d46d0(s32 bodyRowIndex) {
+void TitleCharacterModel::SetBodyRowIndex(s32 bodyRowIndex) {
     if (bodyRowIndex == mBodyRowIndex) {
         return;
     }

@@ -402,14 +402,14 @@ BOOL Killer::AdvanceFlyAndCreateEmitter() {
                 if (GetSlotCount() != 2) {
                     if (shotCount < 8) {
                         func_02022008(mEmitterHandle, 0x13b);
-                        func_02021ff0(mEmitterHandle, 0x16);
+                        SetEmitterHalfwordByHandle(mEmitterHandle, 0x16);
                     } else {
                         func_02022008(mEmitterHandle, 0xee);
-                        func_02021ff0(mEmitterHandle, 0x11);
+                        SetEmitterHalfwordByHandle(mEmitterHandle, 0x11);
                     }
                 } else {
                     func_02022008(mEmitterHandle, 0xee);
-                    func_02021ff0(mEmitterHandle, 0x11);
+                    SetEmitterHalfwordByHandle(mEmitterHandle, 0x11);
                 }
             }
         }

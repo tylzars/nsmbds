@@ -1181,7 +1181,7 @@ void LoadCompressedFileUnlessLoaded(void *tileMapView, s32 tableIndex) {
         return;
     }
     if (buffer == NULL) {
-        buffer = (u8 *) func_0204c0c4(0x3400);
+        buffer = (u8 *) AllocBufferFromCurrentHeap(0x3400);
         gTileImageFileBuffer = buffer;
     }
     LoadCompressedFileInto(gTileImageFileIds[tableIndex], buffer);
@@ -1215,7 +1215,7 @@ void TileMapView::CopyBg2FrameImages(s32 frameIndex) {
     }
 }
 
-void TileMapView::func_ov000_020b8184() {
+void TileMapView::CopyBg2BlockImagesByTimerParity() {
     u8 *charData;
     s32 imageOffset;
     u8 holdFrame;
@@ -1848,7 +1848,7 @@ void TileMapView::CycleThemeTileImages() {
     if (gMenuOpen != 0) {
         return;
     }
-    func_ov000_020b8184();
+    CopyBg2BlockImagesByTimerParity();
     CycleBg2HoldTileImages();
     CycleBg2QuarterTileImages();
     CycleBg2TenTileImages();
@@ -2353,7 +2353,7 @@ void TileMapView::GetOrCreateTilePage(TileRectWriter *writer) {
             ((u8 *) this + pageTableIndex)[0x264] = pageIndex;
         }
         if (gTilePages[pageIndex] == NULL) {
-            newPage = (u16 *) func_0204c0c4(0x200);
+            newPage = (u16 *) AllocBufferFromCurrentHeap(0x200);
             MIi_CpuClear16(gTileValueTable[14], newPage, 0x200);
             gTilePages[pageIndex] = newPage;
         }
@@ -2390,7 +2390,7 @@ void TileMapView::ReplaceSixAndHighTileValuesAtRandom(TileRectWriter *writer) {
     }
 }
 
-void TileMapView::func_ov000_020b585c(TileRectWriter *writer) {
+void TileMapView::ReplaceTileFromViewTableAtRandom(TileRectWriter *writer) {
     u32 randomValue;
 
     randomValue = (AdvanceRandomAndSetCaller() << 8) >> 16;
@@ -3413,7 +3413,7 @@ u32 TileMapView::GetOrCreateAttributePage(u16 xPosition, u16 yPosition) {
             pageIndex = newPageIndex;
             mAttributePageIndices[pageTableIndex] = newPageIndex;
             if (gAttributePages[newPageIndex] == NULL) {
-                gAttributePages[newPageIndex] = (u16 *) func_0204c0c4(0x200);
+                gAttributePages[newPageIndex] = (u16 *) AllocBufferFromCurrentHeap(0x200);
             }
             MIi_CpuClear16(0, gAttributePages[newPageIndex], 0x200);
             mNextAttributePageIndex = nextPageIndex + 1;
@@ -4109,10 +4109,10 @@ void TileMapView::ResetBg1LineScroll(s32 slot, u16 screenIndex) {
         return;
     }
     if (gFirstBg1LineScrollBuffer == NULL) {
-        gFirstBg1LineScrollBuffer = (u16 *) func_0204c0c4(0x180);
+        gFirstBg1LineScrollBuffer = (u16 *) AllocBufferFromCurrentHeap(0x180);
     }
     if (gSecondBg1LineScrollBuffer == NULL) {
-        gSecondBg1LineScrollBuffer = (u16 *) func_0204c0c4(0x180);
+        gSecondBg1LineScrollBuffer = (u16 *) AllocBufferFromCurrentHeap(0x180);
     }
     func_020b1d6c_inline(this, (s64) slot)->mUnk_42 = 0;
     if (gBg1LineScrollKinds[slot] == 1) {
@@ -4139,10 +4139,10 @@ void TileMapView::ResetBg3LineScroll(s32 slot, u16 screenIndex) {
         return;
     }
     if (gFirstBg3LineScrollBuffer == NULL) {
-        gFirstBg3LineScrollBuffer = (s32 *) func_0204c0c4(0x300);
+        gFirstBg3LineScrollBuffer = (s32 *) AllocBufferFromCurrentHeap(0x300);
     }
     if (gSecondBg3LineScrollBuffer == NULL) {
-        gSecondBg3LineScrollBuffer = (s32 *) func_0204c0c4(0x300);
+        gSecondBg3LineScrollBuffer = (s32 *) AllocBufferFromCurrentHeap(0x300);
     }
     func_020b1d6c_inline(this, slot)->mUnk_62 = 0;
     for (i = 0; i < 4; i++) {
@@ -4736,7 +4736,7 @@ void TileMapView::ToggleMirrorAndBuildScreen(s32 slotIndex) {
     u16 mirroredLeft;
     s32 h;
     u16 mirroredTop;
-    mMirrorBuffer = (u16 *) func_0204c0c4(0x2000);
+    mMirrorBuffer = (u16 *) AllocBufferFromCurrentHeap(0x2000);
     mirroredTop = (u16) ((u16) (mMirroredScrollY >> 12) & 0xfff0);
     endY = (u16) (mirroredTop + 0x170);
     startY = (u16) (mirroredTop - 0x80);
@@ -4835,7 +4835,7 @@ void TileMapView::LoadTileMap() {
     for (i = 0; i < 0x80; i++) {
         gTilePages[i] = NULL;
     }
-    page = (u16 *) func_0204c0c4(0x200);
+    page = (u16 *) AllocBufferFromCurrentHeap(0x200);
     MIi_CpuClear16(gTileValueTable[14], page, 0x200);
     gTilePages[0] = page;
     LoadTileMapFiles(gCurrentFlatItemIndex);
@@ -4852,7 +4852,7 @@ void TileMapView::LoadTileMap() {
     }
     if (isLinkSession) {
         for (i = 0; i < mNextTilePageIndex; i++) {
-            page = (u16 *) func_0204c0c4(0x200);
+            page = (u16 *) AllocBufferFromCurrentHeap(0x200);
             gTilePages[i + 0x40] = page;
             MIi_CpuCopy16(gTilePages[i], page, 0x200);
         }
@@ -5168,7 +5168,7 @@ void TileMapView::LoadTileFlagTable() {
     u16 tableIndex;
 
     if (gTileFlagTable == NULL) {
-        gTileFlagTable = (u32 *) func_0204c0c4(0x1400);
+        gTileFlagTable = (u32 *) AllocBufferFromCurrentHeap(0x1400);
     }
     MIi_CpuClear16(0, gTileFlagTable, 0x1400);
     tableIndex = gFileAndHandlerTableIndex;
@@ -6438,7 +6438,7 @@ inline TileMapViewVoidNoArgFn TileMapView::CycleIndexEveryEightCallsForTableInde
     return &TileMapView::CycleIndexEveryEightCalls;
 }
 inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForTableIndex2Func() {
-    return &TileMapView::func_ov000_020b585c;
+    return &TileMapView::ReplaceTileFromViewTableAtRandom;
 }
 inline TileMapViewIndexFn TileMapView::RefreshBg1FromTopAndBg1ControlFunc() {
     return &TileMapView::RefreshBg1FromTopAndBg1Control;
@@ -6520,7 +6520,7 @@ inline TileMapViewVoidNoArgFn TileMapView::CycleBg3FourTileImagesFunc() {
     return &TileMapView::CycleBg3FourTileImages;
 }
 inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForTableIndex52Func() {
-    return &TileMapView::func_ov000_020b585c;
+    return &TileMapView::ReplaceTileFromViewTableAtRandom;
 }
 inline TileMapViewVoidNoArgFn TileMapView::CycleBg3FiveTileImageSetForScreen41Func() {
     return &TileMapView::CycleBg3FiveTileImageSet;
@@ -6532,13 +6532,13 @@ inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForTableIndex8
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
 inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForTableIndex57Func() {
-    return &TileMapView::func_ov000_020b585c;
+    return &TileMapView::ReplaceTileFromViewTableAtRandom;
 }
 inline TileMapViewVoidNoArgFn TileMapView::CycleFourBgPalettesForHandler1Func() {
     return &TileMapView::CycleFourBgPalettes;
 }
 inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForTableIndex6Func() {
-    return &TileMapView::func_ov000_020b585c;
+    return &TileMapView::ReplaceTileFromViewTableAtRandom;
 }
 inline RandomTileValueFn TileMapView::ReplaceSixAndHighTileValuesAtRandomForTableIndex36Func() {
     return &TileMapView::ReplaceSixAndHighTileValuesAtRandom;
@@ -6584,7 +6584,7 @@ inline TileMapViewVoidNoArgFn TileMapView::AdvanceBg3ImageSequenceForScreen16Fun
     return &TileMapView::AdvanceBg3ImageSequence;
 }
 inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForTableIndex53Func() {
-    return &TileMapView::func_ov000_020b585c;
+    return &TileMapView::ReplaceTileFromViewTableAtRandom;
 }
 inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForTableIndex12Func() {
     return &TileMapView::ReplaceSixTileValuesAtRandom;
@@ -7367,7 +7367,7 @@ LineScrollRow gBg3LineScrollRowsKind8[3] = {
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
 inline RandomTileValueFn TileMapView::ReplaceTileValueFromTileMapViewTableAtRandomForTableIndex5Func() {
-    return &TileMapView::func_ov000_020b585c;
+    return &TileMapView::ReplaceTileFromViewTableAtRandom;
 }
 LineScrollRow gBg1LineScrollRowsKind12[3] = {
     {0x147, {}, 0x400, 0x2, {}},

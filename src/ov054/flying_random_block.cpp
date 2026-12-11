@@ -591,7 +591,7 @@ BOOL FlyingRandomBlock::IsReadyToEnd() {
     if ((gCourseSetupFlags & 2) != 0) {
         return FALSE;
     }
-    if (func_ov000_020a6c9c(&mTileContact) != 0) {
+    if (GetTileContactMaskedFlags(&mTileContact) != 0) {
         return FALSE;
     }
     if ((u8) (gCourseTables[0]->mBits & 0x20) != 0) {

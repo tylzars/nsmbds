@@ -77,7 +77,7 @@ void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternat
     v3 = gLayoutBncdFiles[1];
     x = layoutEntry->mX;
     y = layoutEntry->mY;
-    entryBytes = (u8 *) func_020559a4(v3, layoutEntry->mUnk_04);
+    entryBytes = (u8 *) GetLayoutEntry(v3, layoutEntry->mUnk_04);
     switch (layoutEntry->mXMode) {
         case LAYOUT_ENTRY_X_MODE_NO_SHIFT:
             x += offsetX;
@@ -118,10 +118,10 @@ void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternat
             break;
     }
 
-    recordCount = func_020559f4(v3, layoutEntry->mUnk_04);
-    sourceRecord = (Unk02003bf8C *) func_020559cc(v3, layoutEntry->mUnk_04);
+    recordCount = GetLayoutEntryRecordCount(v3, layoutEntry->mUnk_04);
+    sourceRecord = (Unk02003bf8C *) GetLayoutEntryFirstRecord(v3, layoutEntry->mUnk_04);
     if (alternateEntry != NULL) {
-        alternateRecord = (Unk02003bf8C *) func_020559cc(v3, alternateEntry->mUnk_04);
+        alternateRecord = (Unk02003bf8C *) GetLayoutEntryFirstRecord(v3, alternateEntry->mUnk_04);
     }
     i = 0;
     if (recordCount <= 0) {

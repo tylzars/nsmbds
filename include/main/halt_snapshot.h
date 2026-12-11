@@ -13,7 +13,7 @@ void HaltWithStackSnapshot(void);
 
 void RunHaltScreenLoop(u32 imeBefore);
 
-void func_020046c0(u32 registerSnapshot, void *b);
+void StoreSnapshotAndRunHaltScreen(u32 registerSnapshot, void *b);
 void SendPxiWordWithRetry(s32 data, s32 waitArgument);
 void HaltWithSnapshot(void *registerSnapshot);
-void func_020045cc(void);
+void HaltSkippingHaltScreen(void);

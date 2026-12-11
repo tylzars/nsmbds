@@ -63,7 +63,7 @@ s16 ComputeAngleToPointXZ(Vector *startPoint, Vector *endPoint) {
     return ComputeAngleFromComponents(endPoint->x - startPoint->x, endPoint->z - startPoint->z);
 }
 
-void func_02043d10(void) {
+void ClearElapsedFramesAndWord(void) {
     gElapsedFrames = 0;
     data_0208b66c = 0;
 }

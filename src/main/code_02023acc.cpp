@@ -57,10 +57,10 @@ void ResetFrameAndUpdateFades(void) {
     if (gIsG3xEnabled != 0) {
         ResetG3xAndSetIdentity();
     }
-    func_020236bc();
+    NopBeforeUpdateActiveEndFade();
     UpdateActiveEndFade();
     UpdateActiveObjectFade();
-    func_02023af8();
+    UpdateActiveBrightnessFade();
 }
 
 void WriteVBlankRegisters(void) {
@@ -163,7 +163,7 @@ void UpdateActiveObjectFade(void) {
     }
 }
 
-void func_02023af8(void) {
+void UpdateActiveBrightnessFade(void) {
     if (gActiveBrightnessFade != NULL) {
         gActiveBrightnessFade->UpdateFade();
     }

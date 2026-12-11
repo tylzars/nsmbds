@@ -227,11 +227,11 @@ void BalloonTeresa::UpdateShrinkEmitters() {
     s16 emitterParamA = scaleAboveMin * 42 + 0x3000;
     s16 emitterParamB = scaleAboveMin * 11 + 0x990;
     if (mFacing == FACING_RIGHT) {
-        mFirstShrinkEmitterHandle = func_02021f7c(mFirstShrinkEmitterHandle, 0x11, mShrinkEmitterPos, NULL, NULL,
-                                                  &emitterParamA, &emitterParamB, NULL);
+        mFirstShrinkEmitterHandle = KeepOrAddEmitterEntryEx(mFirstShrinkEmitterHandle, 0x11, mShrinkEmitterPos, NULL,
+                                                            NULL, &emitterParamA, &emitterParamB, NULL);
     } else {
-        mSecondShrinkEmitterHandle = func_02021f7c(mSecondShrinkEmitterHandle, 0x12, mShrinkEmitterPos, NULL, NULL,
-                                                   &emitterParamA, &emitterParamB, NULL);
+        mSecondShrinkEmitterHandle = KeepOrAddEmitterEntryEx(mSecondShrinkEmitterHandle, 0x12, mShrinkEmitterPos, NULL,
+                                                             NULL, &emitterParamA, &emitterParamB, NULL);
     }
 }
 

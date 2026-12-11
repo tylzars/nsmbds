@@ -26,13 +26,13 @@ static inline BOOL func_02011058_inline() {
 }
 
 void ResetHeapAndLoadFixedSeqs(void) {
-    func_0204ef04();
+    RestoreSoundHeapBaseState();
     gIsPlayerHeapCreated = 0;
     if (data_02085a90 != -2) {
-        func_0204f194(5);
-        func_0204f194(2);
-        func_0204f194(3);
-        func_0204f194(29);
+        LoadSeqAndSaveHeapState(5);
+        LoadSeqAndSaveHeapState(2);
+        LoadSeqAndSaveHeapState(3);
+        LoadSeqAndSaveHeapState(29);
     }
     ResetSoundState();
 }

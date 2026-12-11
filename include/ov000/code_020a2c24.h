@@ -26,7 +26,7 @@ extern u8 gFingerTargetActive;
 void DrawProjectilePool(void);
 void DrawModelProjectilePool(void);
 void ReleaseKindModelsInPool(void);
-BOOL func_ov010_020e65b4(void);
+BOOL ForwardToTransientPoolNop(void);
 void ResetPointValues(void);
 void ReleaseAlternateFilesAndResetTempo(void);
 void func_ov054_0215e3a4(void);

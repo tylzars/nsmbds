@@ -2769,7 +2769,7 @@ BOOL SlotPlayer::AdvanceDefaultAction(s32 funcArgument) {
             UnblockActions();
             RequestResumeOtherSlotObjects();
             mUnk_77c &= ~PLAYER_FLAG_HIDDEN;
-            func_ov000_020a140c();
+            UnblockExecuteAndSetSceneFlag4000();
             break;
         case -1:
             mRideId = 0;
@@ -4156,10 +4156,10 @@ s32 SlotPlayer::StartSequenceByTimerDigits() {
         case 77:
         case 88:
         case 99:
-            func_020210dc(0x1c);
+            ResumeAndStartSeqAtNormalTempo(0x1c);
             return lastDigit;
         default:
-            func_020210dc(4);
+            ResumeAndStartSeqAtNormalTempo(4);
             return 0;
     }
 }
@@ -4588,7 +4588,7 @@ BOOL SlotPlayer::AdvanceJrCrearPowerChangeSurprise(s32 funcArgument) {
                     if (AdvanceAngleToTarget() != 0) {
                         mActionFuncStep++;
                         StartJrCrearAnimationAndSound();
-                        func_020210dc(0x16);
+                        ResumeAndStartSeqAtNormalTempo(0x16);
                     }
                     break;
                 case SLOT_PLAYER_JR_CREAR_SURPRISE_STEP_ANIMATION_END:
@@ -4872,11 +4872,11 @@ BOOL SlotPlayer::AdvanceBossKeyGetEscortShyKiss(s32 funcArgument) {
                         mActionFuncStep++;
                         StartBossKeyGetAnimationAndSound();
                         if ((mUnk_784 & 1) != 0) {
-                            func_020210dc(19);
+                            ResumeAndStartSeqAtNormalTempo(19);
                             SetAnimationSpeed(0);
                             mUnk_b60 = 200;
                         } else {
-                            func_020210dc(22);
+                            ResumeAndStartSeqAtNormalTempo(22);
                             mUnk_b60 = 0;
                         }
                         gCourseEndFlags |= 0x20000;
@@ -5234,7 +5234,7 @@ void SlotPlayer::StartDeath() {
     mIsVisible = 1;
     RequestPauseOtherSlotObjects();
     gIsSoundRequestSkippedForSlot[slot] = 1;
-    if (func_02020570(slot) > 1) {
+    if (GetSlotLivesRemaining(slot) > 1) {
         ((ReactiveObject *) this)->RemoveCoinsCreateSecondPickupCoin(1, 0);
     }
     mPower = 0;
@@ -5453,7 +5453,7 @@ void SlotPlayer::StartEntranceOrEndLevel(s32 b) {
         SetActionFunc(GetAdvanceEntranceSetupAndStart(), 0);
         return;
     }
-    func_0201e744();
+    StopSeqAndRequestEntryFadeOut();
     mPaused = 1;
 }
 
@@ -10041,7 +10041,7 @@ void SlotPlayer::StartSequenceForCurrentSlot(s32 sequenceId) {
     if (mOwnerSlot != gCurrentSlot) {
         return;
     }
-    func_020210dc(sequenceId);
+    ResumeAndStartSeqAtNormalTempo(sequenceId);
 }
 
 s32 SlotPlayer::ComputeInputDirectionSpeed(s32 unusedArgument) {
@@ -13505,7 +13505,7 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
             mCollider.mParams.mOffsetY = mCharacterModel.mNodeMatrices[5].mRows[3].y - mPos.y;
             break;
         default:
-            tiltedOffset = func_0200b288(&mColliderOffset, mSlopeTiltAngle);
+            tiltedOffset = ComputeRotatedPlaneVector(&mColliderOffset, mSlopeTiltAngle);
             mCollider.mParams.mOffsetX = tiltedOffset.mX;
             mCollider.mParams.mOffsetY = tiltedOffset.mY;
             break;
@@ -18377,7 +18377,7 @@ BOOL SlotPlayer::DrawObject() {
     ConcatTranslationMatrix(&gScratchMatrix, 0, -rotationOffsetY, 0);
     ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     rotationMatrix = gScratchMatrix;
-    func_020449f8(&gScratchMatrix, gDrawModelScale.x, gDrawModelScale.y, gDrawModelScale.z);
+    ConcatScaleMatrix(&gScratchMatrix, gDrawModelScale.x, gDrawModelScale.y, gDrawModelScale.z);
     mAttachMatrix = gScratchMatrix;
     WriteTranslationMatrix(&gScratchMatrix, gDrawPosition.x, gDrawPosition.y, gDrawPosition.z);
     MTX_Concat43(&rotationMatrix, &gScratchMatrix, &gScratchMatrix);

@@ -20,7 +20,7 @@ void CombineOrClearAllMaterialFlags(NNSG3dResMdl *a, s32 b, u16 c) {
     }
 }
 
-void func_0205a270(NNSG3dResMdl *a, s32 b, u32 c) {
+void CombineOrClearPolyAttrMasks(NNSG3dResMdl *a, s32 b, u32 c) {
     u32 n = a->mInfo.mNumMat;
     u32 i;
     NNSG3dResMat *p = PTR_AT(NNSG3dResMat, a, a->mOfsMat);

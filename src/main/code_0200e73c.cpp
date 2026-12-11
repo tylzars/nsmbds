@@ -85,7 +85,7 @@ u32 TryEntryToParent(u32 parentIndex) {
         gConnectionStep = 1;
         return 1;
     }
-    if (!func_02046fdc(parentIndex)) {
+    if (!TryConnectToParentEntryOrShutDown(parentIndex)) {
         gStatusBits = 1;
         return 0;
     }
@@ -95,7 +95,7 @@ u32 TryEntryToParent(u32 parentIndex) {
 }
 
 void SetOwnIndexLevelAndStartState5(void) {
-    gOwnParticipantIndex = func_02046c28();
+    gOwnParticipantIndex = GetOwnParticipantIndex();
     gConnectionLevel = 1;
     data_020887f4 = 1;
     StartConnectionState(CONNECTION_STATE_EXCHANGE_RECORDS_UNTIL_LEVEL);
@@ -188,7 +188,7 @@ BOOL IsQueuedCallbackDone(s32 entryIndex) {
     return FALSE;
 }
 
-void func_0200edd4(u32 stage) {
+void RequestStageUnlessInStage2(u32 stage) {
     BOOL f = FALSE;
     BOOL t = FALSE;
 
@@ -240,7 +240,7 @@ void SetStageAndStartConnectionState(u32 stage) {
         return;
     }
     if (IsMultiBootParentActive()) {
-        func_020476a4();
+        TrySetMpParameterRaisingFlag();
     }
     gCurrentStage = stage;
     if (stage == 2) {
@@ -252,7 +252,7 @@ void SetStageAndStartConnectionState(u32 stage) {
 
 void ResetStages(void) {
     if (IsMultiBootParentActive()) {
-        func_02047708();
+        TrySetMpParameterClearingFlag();
     }
     gCurrentStage = 0;
     gRequestedStage = 0;
@@ -460,7 +460,7 @@ s32 DoesAllHaveSyncBitWrapper(u32 bit) {
     return DoesEveryParticipantHaveSyncBit(bit);
 }
 
-void func_0200e798(void) {
+void ClearOwnPayloadByte42(void) {
     SetOwnPayloadByte(42, 0);
 }
 

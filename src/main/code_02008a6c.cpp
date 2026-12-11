@@ -440,7 +440,8 @@ BOOL OpenFileByIdOrHalt(FSFile *file, u32 fileId) {
                         return FALSE;
                     }
                 }
-                result = func_02056a5c(file, (struct NNSFndArchive *) slot->mArchive, fileId - slot->mFirstFileId);
+                result =
+                    TryOpenArchiveFileById(file, (struct NNSFndArchive *) slot->mArchive, fileId - slot->mFirstFileId);
                 break;
             }
         }

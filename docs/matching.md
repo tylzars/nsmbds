@@ -353,7 +353,7 @@
   its first parameter (PairScene::AdvanceCardToSlot).
 - Products through an inline function and through the macro set up the sign words of their operands in a different order
   before a loop; values in locals of their own (`v3 = mul(y, c);`) and an in-place update (`x -= x0;`) go with the
-  inline (AddSubOamEntriesWithScaleAndAngle, func_0200c7d4).
+  inline (AddSubOamEntriesWithScaleAndAngle, AddMainOamEntriesRotatedScaled).
 - `umull` and two `mla` in a loop, with `asr #31` of the factors before the loop -> an inline with s64 parameters around
   the product, the factors halfword locals set after the counters (DrawSegmentChain).
 - Everything equal but the operand order of a few `smull`, and swapping the factors moves the registers -> swap the
@@ -893,7 +893,7 @@
 - Three members stored twice into a new object and the vtable word stored only after them -> a constructor whose base
   class constructor copies the members (`: Base(*a) {}`), followed by `v = v;` (SandWorm::func_v49).
 - A local with a vtable store at each return -> a real class with an inline destructor; a member copy from an array of
-  the class is one assignment (AddMainOamEntriesWithMatrix, func_0200c7d4).
+  the class is one assignment (AddMainOamEntriesWithMatrix, AddMainOamEntriesRotatedScaled).
 - A vtable address kept in one register for several locals -> the locals declared together (default constructed) and
   filled later, not built one at a time (SetupBoundsBetweenEnds).
 - A class local's vtable store late among the first statements -> declare it after the other locals are set.

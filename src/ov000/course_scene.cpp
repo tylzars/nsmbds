@@ -266,7 +266,7 @@ void LoadCourseTablesAndPathsIfLinked(void) {
 }
 
 BOOL CourseScene::TryCreateModelsOrLocateTexture() {
-    return func_ov010_020e65b4() != 0;
+    return ForwardToTransientPoolNop() != 0;
 }
 
 s32 CourseScene::Release() {
@@ -446,7 +446,7 @@ void CourseScene::AdvanceActiveState() {
             s32 slotIndex = 0;
             do {
                 s32 goalCount = GetGoalCount();
-                if (goalCount - (s32) GetCollectedCoinCount(slotIndex) < 2 || func_02020570(slotIndex) == 1) {
+                if (goalCount - (s32) GetCollectedCoinCount(slotIndex) < 2 || GetSlotLivesRemaining(slotIndex) == 1) {
                     speedUpMusic = TRUE;
                     break;
                 }
@@ -509,7 +509,7 @@ void CourseScene::AdvanceActiveState() {
     }
     if (openRequested != 0) {
         if (gMenuIsPagePreselected == 0) {
-            func_0204e47c(1);
+            SetCurrentSeqPaused(1);
             StartSoundId(SE_SYS_PAUSE, NULL);
         }
         openRequested = 1;
@@ -650,7 +650,7 @@ void CourseScene::AdvancePauseMenuState() {
                         StartSoundId(SE_SYS_DECIDE, NULL);
                         if (gMenuChoiceIndex == 0) {
                             if (func_ov000_020a1d3c_inline2()) {
-                                if (func_02046c5c()) {
+                                if (IsMultiBootParentInactive()) {
                                     if (ConnectionMB_IsMultiBootChild() == 0) {
                                         gButtonLayouts[0] = gSaveCache.mSlotIndexBlock.mButtonLayout;
                                     }
@@ -807,7 +807,7 @@ void CourseScene::AdvancePauseMenuState() {
         u8 skipPauseSound = gMenuIsPagePreselected;
         gMenuNumberPageIsOptionsLayout = 0;
         if (skipPauseSound == 0) {
-            func_0204e47c(0);
+            SetCurrentSeqPaused(0);
             StartSoundId(SE_SYS_PAUSE, NULL);
         }
         gMenuIsPagePreselected = 0;
@@ -904,7 +904,7 @@ void RequestFadeOutByFlags(u32 flags) {
         if (flags & 2) {
             data_02085acc |= 2;
         } else if (flags & 1) {
-            func_02006690();
+            SetCurrentCourseFirstEntryFlags();
             if (!(data_02085acc & 0x20)) {
                 ResetRememberedGameState();
                 gIsRememberedGameStateSet = 0;
@@ -966,7 +966,7 @@ void RunCallbacksAndSavePaletteState(void) {
             entryIdPtr = gNonLinkLoadEntryIds;
         }
     }
-    func_ov010_020e3e84();
+    NopAlwaysTrueBeforeLoadShape();
     LoadShapeModelFile();
     GetHeapAllocatableSizeWordAligned(gMainHeap);
     SaveFrmTexVramRanges(gSavedFrmTexVramRanges);
@@ -978,7 +978,7 @@ void RestoreFramePaletteVramState(void) {
     NNS_GfdSetFrmPlttVramState(gSavedFramePlttVramState);
 }
 
-void func_ov000_020a16f0(void) {
+void RunObjectKindLoadFuncsAndSetFlag(void) {
     data_02085e0c = 1;
     GetHeapAllocatableSizeWordAligned(gMainHeap);
     RunObjectKindLoadFuncs();
@@ -1069,7 +1069,7 @@ void OpenMenuPageAndWriteNumber(u32 tableIndex, u32 useOptionsLayout) {
     gMenuIsPagePreselected = 1;
 }
 
-void func_ov000_020a140c(void) {
+void UnblockExecuteAndSetSceneFlag4000(void) {
     if (func_ov000_020a1758_inline(gLinkSessionKind)) {
         return;
     }

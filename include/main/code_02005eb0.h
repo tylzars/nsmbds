@@ -53,7 +53,7 @@ extern "C" {
 #endif
 u32 OS_GetProcMode(void);
 u32 OS_GetDTCMAddress(void);
-void func_02006444(u32 captureOutputLevel);
+void SetCaptureOutputLevel(u32 captureOutputLevel);
 void SetIrqsPerFrame(s32 irqsPerFrame);
 u32 AdvanceRandomAndCount(void);
 void SetCoinCount(s32 slotIndex, u32 coins);
@@ -83,7 +83,7 @@ void PrintStringToMap(u16 *mapEntry, u16 entryBits, const char *text);
 void WriteMapEntry(u16 *mapEntry, u16 entryBits, s8 character);
 void RestoreSavedGameState(void);
 void CopyGameStateToSaved(void);
-void func_02006690(void);
+void SetCurrentCourseFirstEntryFlags(void);
 void ResetRememberedGameState(void);
 void SetRememberedCourseAndLowBits(void);
 BOOL IsRememberedCourseCurrent(void);
@@ -92,7 +92,7 @@ void WrapPositionXAddPeriodBelowLimit(Vector *position, BOOL applyLimit);
 void WrapPositionX(Vector *position);
 void NopWrapPositionFunc(void);
 s32 AddBitPendingOrRememberedAndCount(u32 coinIndex);
-void func_020068f0(u32 flagWord);
+void SetRevealPathRowIndexFromBit28(u32 flagWord);
 void func_02006918(void);
 void SetupCourseAndRequestObject(u32 objectId, s32 linkSessionKind, u8 groupIndex, u8 subgroupIndex, u8 itemIndex,
                                  u8 slotIndex, u8 slotMask, u8 firstSlotCharacter, u8 secondSlotCharacter, u8 slotPower,

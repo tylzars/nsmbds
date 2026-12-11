@@ -37,14 +37,14 @@ struct Path;
 Path *FindPathById(u8 pathId);
 void RequestFadeOutAndEnableSubScreen(s32 objectId, u32 objectArgument);
 
-u32 func_0201e744(void);
+u32 StopSeqAndRequestEntryFadeOut(void);
 void func_0201e808(u8 a);
 void SetFlatItemIndexAndEntryId(u8 entryId, s32 itemHandle);
 void SetFlatItemIndexAndEntryIdFromEntry(CourseEntry *entry);
 u32 ResolveEntryAtPositionForSlot(s32 positionX, s32 positionY, s32 slot);
 u32 SetFlatItemIndexAndEntryIdFromId(u32 entryId);
 u8 SetStuckWatchMode(u32 index);
-BOOL func_0201ed0c(u32 index);
+BOOL IsFlatItemTableEntrySet(u32 index);
 u32 GetStuckWatchModeOfFlatItem(u32 index);
 u32 TryLoadIndexedFile(u32 index, void *destination);
 BOOL IsRectOverlappingRect(Rect *firstRect, Rect *secondRect);

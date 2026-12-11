@@ -22,16 +22,16 @@ extern s32 data_0208530c;
 extern char data_02085310[];
 
 s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c);
-s32 func_0204e2f8(s32 a, s32 b, s32 *p, s32 c);
+s32 StartSeqArcWithPositionAndLevel(s32 a, s32 b, s32 *p, s32 c);
 SeqArcSlot *func_0204e304(s32 a, s32 b);
 SeqArcSlot *func_0204e358(s32 a);
-BOOL func_0204e3f8(void);
-void func_0204e420(s32 a);
-void func_0204e47c(s32 a);
+BOOL IsCurrentSeqHandleSet(void);
+void StopCurrentSeqAndClearState(s32 a);
+void SetCurrentSeqPaused(s32 a);
 s32 func_0204e4d0(Unk0208fc08 *p, s32 a);
-s32 func_0204e52c(s32 a);
-s32 func_0204e5ac(s32 a);
-s32 func_0204e87c(s32 a, s32 b);
+s32 SetSeqTempoRatio(s32 a);
+s32 StartSeqInPlayerSlot(s32 a);
+s32 ResumeCurrentSeqAndStopSecondSeq(s32 a, s32 b);
 
 #ifdef __cplusplus
 }

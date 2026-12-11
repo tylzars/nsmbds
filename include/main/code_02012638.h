@@ -178,5 +178,5 @@ void ClearSaveCache(void);
 void NopAfterLoadFonts(void);
 Process *CreateObjectOrNullIfEndRequested(u32 objectId, u32 objectArgument, u32 category);
 Process *CreateChildOrNullIfEndRequested(u16 objectId, Process *parentProcess, u32 creationParam, u32 category);
-void func_020131d8(u32 objectArgument);
+void RequestSaveResetSceneAndClearFlag(u32 objectArgument);
 void DisableEachBank(void);

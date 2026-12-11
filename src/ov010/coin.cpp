@@ -906,7 +906,7 @@ s32 Coin::DrawObject() {
 
 void Coin::AdvanceVisualsAfterMove() {}
 
-void Process::func_ov010_020d823c(void *creatorId) {
+void Process::SetCoinCreatorId(void *creatorId) {
     ((Coin *) this)->mCreatorId = creatorId;
 }
 

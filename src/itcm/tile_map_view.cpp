@@ -107,13 +107,15 @@ void TileMapView::StopOrResetDmaChannels() {
     } else {
         if (gBg1LineScrollKinds[currentSlot] != 0) {
             MI_StopDma(2);
-            func_01ff8420(2, gLineScrollBufferIndex == 1 ? gSecondBg1LineScrollBuffer : gFirstBg1LineScrollBuffer,
-                          (void *) &reg_G2_BG1OFS, 2);
+            WaitAndStartDmaTransfer(
+                2, gLineScrollBufferIndex == 1 ? gSecondBg1LineScrollBuffer : gFirstBg1LineScrollBuffer,
+                (void *) &reg_G2_BG1OFS, 2);
         }
         if (gBg3LineScrollKinds[currentSlot] != 0) {
             MI_StopDma(1);
-            func_01ff8420(1, gLineScrollBufferIndex == 1 ? gSecondBg3LineScrollBuffer : gFirstBg3LineScrollBuffer,
-                          (void *) 0x04000038, 4);
+            WaitAndStartDmaTransfer(
+                1, gLineScrollBufferIndex == 1 ? gSecondBg3LineScrollBuffer : gFirstBg3LineScrollBuffer,
+                (void *) 0x04000038, 4);
         }
     }
 }

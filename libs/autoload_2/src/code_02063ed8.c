@@ -28,7 +28,7 @@ void OS_SetIrqStackChecker(void) {
     *(u32 *) ((u32) data_027e0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE) = 0x7bf9dd5b;
 }
 
-s32 func_02063ed8(void) {
+s32 GetIrqStackErrorNumber(void) {
     u32 *p = (u32 *) ((u32) data_027e0000 + 0x3f80 - (u32) SDK_IRQ_STACKSIZE);
 
     if (*p != 0x7bf9dd5b) {

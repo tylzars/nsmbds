@@ -2624,7 +2624,7 @@ u8 TileContact::GetOwnerGroup() {
     return 0;
 }
 
-BOOL func_ov000_020a6c9c(void *tileContact) {
+BOOL GetTileContactMaskedFlags(void *tileContact) {
     return ((TileContact *) tileContact)->mContactFlags & 0x1c40;
 }
 

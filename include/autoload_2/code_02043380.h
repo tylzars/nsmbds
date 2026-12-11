@@ -53,7 +53,7 @@ BOOL AddTreeLinkAsLastChildOrRoot(ObjectTree *tree, ObjectTreeLink *link, TreeLi
 void ClearTreeLinks(TreeLink *link);
 TreeLink *ClearTreeLinksAndReturnLink(TreeLink *link);
 s16 ComputeAngleFromComponents(s32 firstComponent, s32 secondComponent);
-void func_02043d10(void);
+void ClearElapsedFramesAndWord(void);
 s16 ComputeAngleToPointXZ(Vector *startPoint, Vector *endPoint);
 BOOL ApproachTargetPairByDistance(PlaneVector *position, PlaneVector *target, s32 distance);
 BOOL ApproachTargetVectorByDistance(Vector *position, Vector *target, s32 distance);

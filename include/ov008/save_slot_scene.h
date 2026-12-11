@@ -15,7 +15,7 @@ struct ProcessKind;
 Process *CreateSaveSlotScene(void);
 Process *CreateWorldSelectScene(void);
 Process *CreateWorldSelectCamera(void);
-BOOL func_ov008_020cd478(void);
+BOOL AcquireWorldSelectRingFiles(void);
 
 extern void (WorldSelectCamera::*gWorldSelectCameraStateFuncs[])();
 extern void (WorldSelectCamera::*gWorldSelectCameraEnterFuncs[])();

@@ -39,7 +39,7 @@ void ResetOamBuffers(void);
 void DC_StoreAll(void);
 void DC_FlushAll(void);
 
-void func_02006c7c(void);
+void ResetRevealPathAndFlagWord(void);
 void WriteActiveWindowSwitchRegisters(void);
 void UpdateScreenTransition(void);
 void RunFrameHookIfSet(void);
