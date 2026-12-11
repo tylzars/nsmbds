@@ -74,7 +74,7 @@ inline const ChainSceneFn &ChainScene::GetAdvanceRevealThenEnterByTouchFromEnter
 }
 
 inline const ChainSceneFn &ChainScene::GetFuncFromEnterNopHandler() {
-    return &ChainScene::func_ov128_020d3edc;
+    return &ChainScene::NopHandlerFromRevealTouched;
 }
 
 inline const ChainFn &Chain::GetAdvanceHeadAngleToTargetAngleFromTouchOrCountdownTouched() {
@@ -138,7 +138,7 @@ inline const ChainFn &Chain::GetAdvanceHeadAngleToTargetAngleFromStartReactionOr
 }
 
 inline const ChainSceneFn &ChainScene::GetFuncFromDrawObject() {
-    return &ChainScene::func_ov128_020d3edc;
+    return &ChainScene::NopHandlerFromRevealTouched;
 }
 
 inline const ChainFn &Chain::GetAdvanceTargetAngleToRandomPointFromStartReactionOrHeadBlink() {
@@ -412,7 +412,7 @@ void ChainScene::EnterNopHandler() {
     mHandlerFunc = GetFuncFromEnterNopHandler();
 }
 
-void ChainScene::func_ov128_020d3edc() {}
+void ChainScene::NopHandlerFromRevealTouched() {}
 
 void ChainScene::EnterUntilTimerOrTouch() {
     mTimer = 180;

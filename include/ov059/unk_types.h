@@ -107,7 +107,7 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceMoveSpinAndEmit(s32 a);
-    BOOL func_ov059_02174514(s32 a);
+    BOOL AdvanceFirstStepOnly(s32 a);
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(ObjCorkFn newFunc, s32 funcArgument);
 

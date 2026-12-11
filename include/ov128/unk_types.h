@@ -61,7 +61,7 @@ public:
     void EnterButtonsWrapper();
     void AdvanceCenteredThenFinishIfAllowed();
     void EnterLatestValueCentered();
-    void func_ov128_020bcd9c();
+    void AdvanceButtonsFadeOutOrNextScene();
     void AdvanceShowButtonsKindZeroOne();
     void EnterKindThenShowButtons();
     void AdvanceFinishWithMusicAfterTimer();
@@ -1230,7 +1230,7 @@ public:
     void NopHandler();
     void AdvanceUntilTimerOrTouch();
     void EnterUntilTimerOrTouch();
-    void func_ov128_020d3edc();
+    void NopHandlerFromRevealTouched();
     void EnterNopHandler();
     void AdvanceRevealThenEnterByTouch();
     void EnterReveal();

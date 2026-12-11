@@ -195,7 +195,7 @@ public:
     void StartInvincibleTimer(s32 timerValue);
     void UnblockActions();
     void BlockActions();
-    void func_ov011_0212b954();
+    void ApplyMaterialTextureIdsIfFlagSet();
     void ClearInvincibleDrawFlag();
     void SetInvincibleDrawFlag();
     void func_ov011_0212b9a8();

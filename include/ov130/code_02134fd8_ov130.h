@@ -6,7 +6,7 @@ class Process;
 
 class EntryCodeMenu;
 
-Process *func_ov130_021351f8(void);
+Process *CreateEntryCodeMenu(void);
 void StopAndResetWindowFade(void);
 void HBlankWindowHandler(void);
 void WriteFirstWindowRow(void);

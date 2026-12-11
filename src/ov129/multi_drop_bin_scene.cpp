@@ -535,7 +535,7 @@ void MultiDropBinScene::AdvanceDropIntoBin(s32 dropIndex) {
     mDrops[dropIndex].mIsShown = 0;
 }
 
-void MultiDropBinScene::func_ov129_020dddf4(s32 dropIndex) {}
+void MultiDropBinScene::NopDropStateHandler(s32 dropIndex) {}
 
 void MultiDropBinScene::AdvanceDropRiseThenStartMove(s32 dropIndex) {
     s32 oldVelocityY = mDrops[dropIndex].mVelocityY;
@@ -604,7 +604,7 @@ inline const MultiDropBinSceneVoidNoArgFn &MultiDropBinScene::GetAdvanceDropsBin
 }
 
 inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetNopDropStateHandler() {
-    return &MultiDropBinScene::func_ov129_020dddf4;
+    return &MultiDropBinScene::NopDropStateHandler;
 }
 
 inline const MultiDropBinSceneVoidNoArgFn &MultiDropBinScene::GetAdvanceTimerShowingRankMessage() {

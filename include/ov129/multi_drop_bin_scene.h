@@ -261,7 +261,7 @@ public:
     void StartDropRiseFromBin(s32 binIndex);
     void DrawDrops();
     void AdvanceDropRiseThenStartMove(s32 dropIndex);
-    void func_ov129_020dddf4(s32 a);
+    void NopDropStateHandler(s32 a);
     void AdvanceDropIntoBin(s32 dropIndex);
     void AdvanceDropSeekBin(s32 dropIndex);
     void AdvanceDropFallThroughRows(s32 dropIndex);

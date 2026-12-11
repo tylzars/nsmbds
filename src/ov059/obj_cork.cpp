@@ -39,7 +39,7 @@ void ObjCork::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL ObjCork::func_ov059_02174514(s32 funcArgument) {
+BOOL ObjCork::AdvanceFirstStepOnly(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -91,7 +91,7 @@ s32 ObjCork::TryInitOnCreate() {
     mUnk_484.AddToList();
     mUnk_4f8 = 0;
     mCurrentFunc = 0;
-    SetCurrentFunc(&ObjCork::func_ov059_02174514, 0);
+    SetCurrentFunc(&ObjCork::AdvanceFirstStepOnly, 0);
     return TRUE;
 }
 

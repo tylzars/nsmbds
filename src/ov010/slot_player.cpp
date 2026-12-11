@@ -5229,7 +5229,7 @@ void SlotPlayer::StartDeath() {
     SetColorTimer(mOwnerSlot, 0);
     gInvincibleTimers[mOwnerSlot] = 0;
     data_0208b344[mOwnerSlot] = 0;
-    func_ov011_0212b954();
+    ApplyMaterialTextureIdsIfFlagSet();
     ClearInvincibleDrawFlag();
     mIsVisible = 1;
     RequestPauseOtherSlotObjects();

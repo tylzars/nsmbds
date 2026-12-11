@@ -711,7 +711,7 @@ void SlotPlayerState::ClearInvincibleDrawFlag() {
     }
 }
 
-void SlotPlayerState::func_ov011_0212b954() {
+void SlotPlayerState::ApplyMaterialTextureIdsIfFlagSet() {
     if (mUnk_780 & 0x40) {
         mUnk_780 &= ~0x40;
         mCharacterModel.ApplyMaterialTextureIds();

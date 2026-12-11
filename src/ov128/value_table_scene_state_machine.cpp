@@ -560,10 +560,10 @@ void ValueTableSceneStateMachine::AdvanceShowButtonsKindZeroOne() {
     }
     OpenButton(TOUCH_BUTTON_KIND_TITLE_BUTTON, gFirstButtonX, gFirstButtonY, -1, -1, 16);
     OpenButton(1, gSecondButtonX, gSecondButtonY, -1, -1, 16);
-    mHandlerFunc = &ValueTableSceneStateMachine::func_ov128_020bcd9c;
+    mHandlerFunc = &ValueTableSceneStateMachine::AdvanceButtonsFadeOutOrNextScene;
 }
 
-void ValueTableSceneStateMachine::func_ov128_020bcd9c() {
+void ValueTableSceneStateMachine::AdvanceButtonsFadeOutOrNextScene() {
     if (TryActivateButtonOfKind(0) != 0) {
         gLastSetObjectFade->StartFadeOut(30, 0);
         mHandlerFunc = &ValueTableSceneStateMachine::AdvanceFinishWhenFadedOut;
