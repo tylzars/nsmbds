@@ -50,11 +50,11 @@ static inline void func_ov129_0210a924_inline(Vector *vector, const Vec3 &subtra
     VEC_Subtract(vector, &subtrahend, vector);
 }
 
-static inline void WriteGeBufferOp1bTriple(s32 a, s32 b, s32 c) {
+static inline void WriteGeBufferOp1bTriple(s32 x, s32 y, s32 z) {
     s32 q[3];
-    q[0] = a;
-    q[1] = b;
-    q[2] = c;
+    q[0] = x;
+    q[1] = y;
+    q[2] = z;
     NNS_G3dGeBufferOP_N(0x1b, q, 3);
 }
 

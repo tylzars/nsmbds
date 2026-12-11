@@ -260,29 +260,30 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 funcArgument) {
             }
             mPukupukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
             if (mRotation.mAngleY == gFacingAngleY[mFacing]) {
-                s32 v8 = 1;
+                s32 canDive = 1;
                 if (mUnk_4c2 == 0) {
                     PlaneVector nearestOffset;
                     FindNearestSlotObject(&nearestOffset.mX, &nearestOffset.mY);
                     if (mFacing == FACING_RIGHT) {
                         if (nearestOffset.mX >= 0x20 && nearestOffset.mX < 0x80) {
-                            v8 = 1;
+                            canDive = 1;
                         }
                     } else {
                         if (nearestOffset.mX <= -0x20 && nearestOffset.mX > -0x80) {
-                            v8 = 1;
+                            canDive = 1;
                         }
                     }
                 } else {
-                    v8 = 0;
+                    canDive = 0;
                 }
-                if (v8 != 0) {
+                if (canDive != 0) {
                     if (mBosspukuId != 0) {
                         Process *boss = FindObjectById(mBosspukuId);
+                        s32 actionOrderResult = canDive;
                         if (boss != NULL) {
-                            v8 = ((Bosspuku *) boss)->AdvanceActionOrder(mActorIndex);
+                            actionOrderResult = ((Bosspuku *) boss)->AdvanceActionOrder(mActorIndex);
                         }
-                        if (v8 == 0) {
+                        if (actionOrderResult == 0) {
                             mUnk_4c2 = 1;
                             SetCurrentFunc(DiveThenRiseFromBossOrder(), 0);
                         }

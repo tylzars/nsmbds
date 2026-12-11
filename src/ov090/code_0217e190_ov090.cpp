@@ -311,12 +311,12 @@ void PulsingCapDrawer::DrawWithExtraWidth(Vector *drawPos, s32 extraWidth) {
     s32 halfNegatedWidth = negatedWidth >> 1;
     u16 vertexXFirst = (halfNegatedWidth - 0x10000) << 10 >> 16;
     u16 vertexXSecond = halfNegatedWidth << 10 >> 16;
-    extraWidth = extraWidth + (negatedWidth >> 1);
-    u16 vertexXThird = extraWidth << 10 >> 16;
+    s32 thirdVertexBase = extraWidth + (negatedWidth >> 1);
+    u16 vertexXThird = thirdVertexBase << 10 >> 16;
     u16 top = mTopVertexY;
     u16 bottom = mBottomVertexY;
     reg_G3_TEXCOORD = 0;
-    u16 vertexXFourth = (extraWidth + 0x10000) << 10 >> 16;
+    u16 vertexXFourth = (thirdVertexBase + 0x10000) << 10 >> 16;
     reg_G3_VTX_16 = vertexXFirst | top << 16;
     reg_G3_VTX_16 = 0;
     reg_G3_TEXCOORD = 0x1000000;

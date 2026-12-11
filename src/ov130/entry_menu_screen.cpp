@@ -170,19 +170,21 @@ void EntryMenuScreen::RefreshBg1Scr() {
     s32 firstVisibleIndex = mSelectedEntryIndex;
     s32 buildtimeStartColumn = 0;
     s32 textStartColumn = 0;
-    s32 v4;
+    s32 rowIndex;
+    s32 entryCount;
     s8 *buildtimeCursor;
-    s32 v5;
+    s32 bannerColumn;
+    s32 selectedEntryIndex;
     if (mEntryCount <= 10) {
         firstVisibleIndex = 0;
     } else if (firstVisibleIndex > mEntryCount - 10) {
         firstVisibleIndex = mEntryCount - 10;
     }
-    for (v4 = 0; v4 < 24; v4++) {
-        if (v4 < 4) {
-            if (v4 == 0) {
+    for (rowIndex = 0; rowIndex < 24; rowIndex++) {
+        if (rowIndex < 4) {
+            if (rowIndex == 0) {
                 buildtimeCursor = (s8 *) gBuildtimeText;
-                v5 = buildtimeStartColumn;
+                bannerColumn = buildtimeStartColumn;
                 do {
                     if (*buildtimeCursor != 0) {
                         MIi_CpuClear16(*buildtimeCursor, mainScrCursor, 2);
@@ -192,10 +194,10 @@ void EntryMenuScreen::RefreshBg1Scr() {
                         MIi_CpuClear16(32, mainScrCursor, 2);
                         MIi_CpuClear16(32, subScrCursor, 2);
                     }
-                    v5++;
+                    bannerColumn++;
                     mainScrCursor++;
                     subScrCursor++;
-                } while (v5 < 32);
+                } while (bannerColumn < 32);
             } else {
                 MIi_CpuClear16(32, mainScrCursor, 64);
                 MIi_CpuClear16(32, subScrCursor, 64);
@@ -203,7 +205,7 @@ void EntryMenuScreen::RefreshBg1Scr() {
                 subScrCursor += 32;
             }
         } else {
-            s32 entryIndex = firstVisibleIndex + (v4 - 4);
+            s32 entryIndex = firstVisibleIndex + (rowIndex - 4);
             s32 columnIndex;
             char *textCursor;
             if (entryIndex >= 0 && entryIndex < mEntryCount) {
@@ -235,26 +237,25 @@ void EntryMenuScreen::RefreshBg1Scr() {
             subScrCursor += 32;
         }
     }
-    v4 = mEntryCount;
-    if (v4 <= 10) {
+    entryCount = mEntryCount;
+    if (entryCount <= 10) {
         MIi_CpuClear16(0x103e, BG1_SCR_U16() + (mSelectedEntryIndex * 2 + 4) * 32 + 2, 2);
         MIi_CpuClear16(0x103e, SUB_BG1_SCR_U16() + (mSelectedEntryIndex * 2 + 4) * 32 + 2, 2);
         return;
     }
-    v5 = mSelectedEntryIndex;
-    if (v5 <= v4 - 10) {
+    selectedEntryIndex = mSelectedEntryIndex;
+    if (selectedEntryIndex <= entryCount - 10) {
         u16 *mainCell = BG1_SCR_U16() + 130;
         MIi_CpuClear16(0x103e, mainCell, 2);
         u16 *subCell = SUB_BG1_SCR_U16() + 130;
         MIi_CpuClear16(0x103e, subCell, 2);
         return;
     }
-    u16 *mainCell = BG1_SCR_U16() + ((v5 - v4 + 10) * 2 + 4) * 32 + 2;
+    u16 *mainCell = BG1_SCR_U16() + ((selectedEntryIndex - entryCount + 10) * 2 + 4) * 32 + 2;
     MIi_CpuClear16(0x103e, mainCell, 2);
     u16 *subCell = SUB_BG1_SCR_U16() + ((mSelectedEntryIndex - mEntryCount + 10) * 2 + 4) * 32 + 2;
     MIi_CpuClear16(0x103e, subCell, 2);
 }
-
 
 BOOL EntryMenuScreen::TryPassCreateGate() {
     u8 *subBg1CharDest;

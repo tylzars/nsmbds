@@ -674,10 +674,12 @@ void ShotScene::ClearAllShots() {
 }
 
 void ShotScene::AdvanceFallerTimerAndAddFaller() {
-    s32 v1;
+    s32 fallerIndex;
+    s32 addedCountRemainder;
     u32 offsetRandom;
     u32 columnRandom;
-    s32 v4;
+    s32 sideEntryIndex;
+    s32 tensCount;
     s32 levelGroup;
     u32 timerRandom;
     if (mFallerTimer != 0) {
@@ -688,74 +690,74 @@ void ShotScene::AdvanceFallerTimerAndAddFaller() {
         return;
     }
     mFallerTimer = 80;
-    for (v1 = 0; v1 < 30; v1++) {
-        if (mFallers[v1].mIsActive == 0) {
-            mFallers[v1].mIsActive = 1;
+    for (fallerIndex = 0; fallerIndex < 30; fallerIndex++) {
+        if (mFallers[fallerIndex].mIsActive == 0) {
+            mFallers[fallerIndex].mIsActive = 1;
             offsetRandom = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
             columnRandom = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
-            mFallers[v1].mPosX =
+            mFallers[fallerIndex].mPosX =
                 gFallerColumnX[(columnRandom >> 16 & 0x7fff) * 5 >> 15] + ((offsetRandom >> 16 & 0x7fff) * 4 >> 15) * 8
                 << 12;
-            mFallers[v1].mPosY = -0x100000;
-            mFallers[v1].mVelocityX = 0;
-            mFallers[v1].mVelocityY = 0;
-            mFallers[v1].mState = FALLER_ENTRY_STATE_TIMER_THEN_START_FALL;
-            mFallers[v1].mHasStarted = 0;
+            mFallers[fallerIndex].mPosY = -0x100000;
+            mFallers[fallerIndex].mVelocityX = 0;
+            mFallers[fallerIndex].mVelocityY = 0;
+            mFallers[fallerIndex].mState = FALLER_ENTRY_STATE_TIMER_THEN_START_FALL;
+            mFallers[fallerIndex].mHasStarted = 0;
             timerRandom = AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16;
-            mFallers[v1].mTimer = ((timerRandom & 0x7fff) * 8 >> 15) * 16;
-            mFallers[v1].mAngle = 0;
-            mFallers[v1].mPlayingSoundId = 0;
-            mFallers[v1].mLevel = mLevel;
+            mFallers[fallerIndex].mTimer = ((timerRandom & 0x7fff) * 8 >> 15) * 16;
+            mFallers[fallerIndex].mAngle = 0;
+            mFallers[fallerIndex].mPlayingSoundId = 0;
+            mFallers[fallerIndex].mLevel = mLevel;
             mAddedFallerCount++;
             if (mLevel != 0) {
-                v4 = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15;
+                sideEntryIndex = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15;
                 levelGroup = mLevel >> 1;
                 if (levelGroup >= 4) {
                     levelGroup = 4;
                 }
-                if (gSideEntryFlagsByLevel[v4 + levelGroup * 4] != 0) {
+                if (gSideEntryFlagsByLevel[sideEntryIndex + levelGroup * 4] != 0) {
                     if ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15 != 0) {
-                        mFallers[v1].mPosX = 0x100000;
-                        mFallers[v1].mMoveAngle =
+                        mFallers[fallerIndex].mPosX = 0x100000;
+                        mFallers[fallerIndex].mMoveAngle =
                             0xc000 -
                             (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 12 >> 15) + 1
                              << 9);
                     } else {
-                        mFallers[v1].mPosX = 0;
-                        mFallers[v1].mMoveAngle =
+                        mFallers[fallerIndex].mPosX = 0;
+                        mFallers[fallerIndex].mMoveAngle =
                             0xc000 +
                             (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 12 >> 15) + 1
                              << 9);
                     }
-                    mFallers[v1].mDrawOffsetLength = 0;
-                    mFallers[v1].mDrawOffsetX = 0;
-                    mFallers[v1].mDrawOffsetY = 0;
-                    mFallers[v1].mAngle = mFallers[v1].mMoveAngle - 0x4000;
-                    mFallers[v1].mPosY = -0x60000;
-                    mFallers[v1].mVelocityX =
-                        ((s64) data_02080304[(mFallers[v1].mMoveAngle >> 4) * 2 + 1] * 0xe80 + 0x800 >> 12);
-                    mFallers[v1].mVelocityY =
-                        ((s64) data_02080304[(mFallers[v1].mMoveAngle >> 4) * 2] * 0xe80 + 0x800 >> 12);
-                    mFallers[v1].mState = FALLER_ENTRY_STATE_ACCELERATING_FALL;
-                    mFallers[v1].mIsShown = 1;
-                    mFallers[v1].mImageIndex = 0;
-                    mFallers[v1].mScale = 0x1000;
-                    mFallers[v1].mTimer = 16;
+                    mFallers[fallerIndex].mDrawOffsetLength = 0;
+                    mFallers[fallerIndex].mDrawOffsetX = 0;
+                    mFallers[fallerIndex].mDrawOffsetY = 0;
+                    mFallers[fallerIndex].mAngle = mFallers[fallerIndex].mMoveAngle - 0x4000;
+                    mFallers[fallerIndex].mPosY = -0x60000;
+                    mFallers[fallerIndex].mVelocityX =
+                        ((s64) data_02080304[(mFallers[fallerIndex].mMoveAngle >> 4) * 2 + 1] * 0xe80 + 0x800 >> 12);
+                    mFallers[fallerIndex].mVelocityY =
+                        ((s64) data_02080304[(mFallers[fallerIndex].mMoveAngle >> 4) * 2] * 0xe80 + 0x800 >> 12);
+                    mFallers[fallerIndex].mState = FALLER_ENTRY_STATE_ACCELERATING_FALL;
+                    mFallers[fallerIndex].mIsShown = 1;
+                    mFallers[fallerIndex].mImageIndex = 0;
+                    mFallers[fallerIndex].mScale = 0x1000;
+                    mFallers[fallerIndex].mTimer = 16;
                 }
             }
             break;
         }
     }
 
-    v1 = mAddedFallerCount;
-    v4 = 0;
-    while (v1 >= 10) {
-        v1 -= 10;
-        v4++;
+    addedCountRemainder = mAddedFallerCount;
+    tensCount = 0;
+    while (addedCountRemainder >= 10) {
+        addedCountRemainder -= 10;
+        tensCount++;
     }
 
-    if (v4 != 0) {
-        if (v1 == 0) {
+    if (tensCount != 0) {
+        if (addedCountRemainder == 0) {
             mLevel++;
         }
     }

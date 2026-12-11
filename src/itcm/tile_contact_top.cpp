@@ -30,30 +30,31 @@ u32 TileContact::ProbeTopTileSpan(const TileBoundsRecord *bounds, u32 requestFla
     u32 result;
     s32 spanCursor;
     s32 spanEnd;
-    s32 boundsValue;
+    s32 spanEndpoint;
     s32 probeOffset;
+    s32 offsetY;
     TileStrikeRecord pending;
     spanEnd = bounds->mSecond;
-    boundsValue = bounds->mFirst;
+    spanEndpoint = bounds->mFirst;
     result = 0;
-    if (boundsValue < spanEnd) {
-        spanCursor = boundsValue;
+    if (spanEndpoint < spanEnd) {
+        spanCursor = spanEndpoint;
     } else {
         spanCursor = spanEnd;
-        spanEnd = boundsValue;
+        spanEnd = spanEndpoint;
     }
     probeOffset = spanCursor;
-    boundsValue = bounds->mThirdValues[0];
+    offsetY = bounds->mThirdValues[0];
     if (spanCursor < spanEnd) {
         do {
-            result |= ProbeTopTile(probeOffset, boundsValue, requestFlags);
+            result |= ProbeTopTile(probeOffset, offsetY, requestFlags);
             probeOffset += 0x10000;
         } while (probeOffset < spanEnd);
     }
-    result |= ProbeTopTile(spanEnd, boundsValue, requestFlags);
+    result |= ProbeTopTile(spanEnd, offsetY, requestFlags);
     gLastTileBlockRow = 0xffff;
     gLastTileBlockColumn = 0xffff;
-    boundsValue = bounds->mThirdValues[0];
+    offsetY = bounds->mThirdValues[0];
     if (result & 0x80000000) {
         spanCursor -= 0x1000;
         spanEnd += 0x1000;
@@ -62,11 +63,11 @@ u32 TileContact::ProbeTopTileSpan(const TileBoundsRecord *bounds, u32 requestFla
     pending.mStrikeTileBits = 0;
     if (spanCursor < spanEnd) {
         do {
-            result |= ProbeTopBumpTile(spanCursor, boundsValue, requestFlags, &pending);
+            result |= ProbeTopBumpTile(spanCursor, offsetY, requestFlags, &pending);
             spanCursor += 0x10000;
         } while (spanCursor < spanEnd);
     }
-    result |= ProbeTopBumpTile(spanEnd, boundsValue, requestFlags, &pending);
+    result |= ProbeTopBumpTile(spanEnd, offsetY, requestFlags, &pending);
     if (pending.mStrikeTileBits != 0 && pending.mStrikeTileBits & TILE_VALUE_STRIKE_BLOCK) {
         ResolveTileStrike(pending.mStrikePosX, pending.mStrikePosY, pending.mStrikeTileBits & TILE_STRIKE_RESOLVE_MASK,
                           0, 3, 0, mOwnerSlot, GetOwnerGroup());
@@ -90,7 +91,10 @@ u32 TileContact::ProbeTopTile(s32 offsetX, s32 offsetY, u32 requestFlags) {
     u32 tileTestMask;
     s32 tableKind;
     s32 maskedTileBits;
-    s32 r;
+    s32 prevPosY;
+    s32 deltaLimit;
+    s32 snappedPosY;
+    s32 snapDeltaY;
     s32 isBlockFlagAllowed;
 
     position = mPosition;
@@ -177,9 +181,9 @@ u32 TileContact::ProbeTopTile(s32 offsetX, s32 offsetY, u32 requestFlags) {
             }
             maskedTileBits = tileValue & 0x80000400;
             if (maskedTileBits != 0 && (tileValue & 0xf000) != 0x3000) {
-                r = mPrevPos.mY;
-                if (r != 0) {
-                    if (-r > cellNegY) {
+                prevPosY = mPrevPos.mY;
+                if (prevPosY != 0) {
+                    if (-prevPosY > cellNegY) {
                         passesTileTest = 0;
                     }
                 } else if (mOwner != NULL) {
@@ -196,21 +200,21 @@ u32 TileContact::ProbeTopTile(s32 offsetX, s32 offsetY, u32 requestFlags) {
                 }
                 if (TryStoreBestTileSevenAsZero(tileValue) != 0 &&
                     (requestFlags & TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS) == 0) {
-                    offsetY = -positionY & -0x1000;
-                    offsetX = -(probeY & yMask);
+                    snappedPosY = -positionY & -0x1000;
+                    snapDeltaY = -(probeY & yMask);
                     if (mPosDelta.mY != 0) {
-                        r = mPosDelta.mY - 0x1000;
-                        if (r > -0x2000) {
-                            r = -0x2000;
+                        deltaLimit = mPosDelta.mY - 0x1000;
+                        if (deltaLimit > -0x2000) {
+                            deltaLimit = -0x2000;
                         }
-                        if (offsetX < r) {
-                            offsetX = r;
+                        if (snapDeltaY < deltaLimit) {
+                            snapDeltaY = deltaLimit;
                         }
-                        if (offsetX > 0) {
-                            offsetX = 0;
+                        if (snapDeltaY > 0) {
+                            snapDeltaY = 0;
                         }
                     }
-                    mPosition->y = -(offsetY + offsetX);
+                    mPosition->y = -(snappedPosY + snapDeltaY);
                 }
                 result |= 0x100;
             }

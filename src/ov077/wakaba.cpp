@@ -614,39 +614,40 @@ BOOL Wakaba::AdvanceCrawl() {
     } else if (mCurrentFuncStep != -1) {
         s32 horizontalSpan;
         s32 verticalSpan;
-        s32 v3;
+        s32 colliderOffsetX;
+        s32 segment0Y;
         s32 verticalOffset;
         s32 surfaceAngle;
         surfaceAngle = mSurfaceAngle;
         if ((surfaceAngle & 0x4000) == 0) {
-            v3 = mSegmentPositions[0].x - mPos.x;
+            colliderOffsetX = mSegmentPositions[0].x - mPos.x;
             horizontalSpan = mSegmentPositions[0].x - mSegmentPositions[2].x;
             if (horizontalSpan < 0) {
                 horizontalSpan = -horizontalSpan;
             }
             if ((surfaceAngle & 0x8000) == 0) {
                 if (mFacing == FACING_RIGHT) {
-                    v3 = v3 - 0x4000;
+                    colliderOffsetX = colliderOffsetX - 0x4000;
                 } else {
-                    v3 = v3 + 0x4000;
+                    colliderOffsetX = colliderOffsetX + 0x4000;
                 }
-                mBodyCollider.mParams.mOffsetX = v3;
+                mBodyCollider.mParams.mOffsetX = colliderOffsetX;
                 mBodyCollider.mParams.mOffsetY = 0x4000;
             } else {
                 if (mFacing == FACING_RIGHT) {
-                    v3 = v3 + 0x4000;
+                    colliderOffsetX = colliderOffsetX + 0x4000;
                 } else {
-                    v3 = v3 - 0x4000;
+                    colliderOffsetX = colliderOffsetX - 0x4000;
                 }
-                mBodyCollider.mParams.mOffsetX = v3;
+                mBodyCollider.mParams.mOffsetX = colliderOffsetX;
                 mBodyCollider.mParams.mOffsetY = -0x4000;
             }
             mBodyCollider.mParams.mHalfWidth = horizontalSpan;
             mBodyCollider.mParams.mHalfHeight = 0x4000;
         } else {
-            v3 = mSegmentPositions[0].y;
-            verticalOffset = v3 - mPos.y;
-            verticalSpan = v3 - mSegmentPositions[2].y;
+            segment0Y = mSegmentPositions[0].y;
+            verticalOffset = segment0Y - mPos.y;
+            verticalSpan = segment0Y - mSegmentPositions[2].y;
             if (verticalSpan < 0) {
                 verticalSpan = -verticalSpan;
             }

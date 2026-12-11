@@ -274,6 +274,7 @@ void PairScene::AssignCardKinds() {
     s32 startCardIndexTwelve;
     s32 startCardIndexSixteen;
     s32 kindCardIndexEight;
+    s32 startCardIndexEight;
     for (index = 0; index < 11; index++) {
         mKindUseCounts[index] = 0;
     }
@@ -297,12 +298,12 @@ void PairScene::AssignCardKinds() {
             }
         }
 
-        for (kind = 0; kind < 8; kind++) {
-            mCards[kind].mPosX = 0x80000;
-            mCards[kind].mPosY = -0x80000;
-            mCards[kind].mSpeedPerCall = 0x8000;
-            mCards[kind].mIsVisible = 1;
-            mCards[kind].mState = PAIR_CARD_STATE_TO_SLOT;
+        for (startCardIndexEight = 0; startCardIndexEight < 8; startCardIndexEight++) {
+            mCards[startCardIndexEight].mPosX = 0x80000;
+            mCards[startCardIndexEight].mPosY = -0x80000;
+            mCards[startCardIndexEight].mSpeedPerCall = 0x8000;
+            mCards[startCardIndexEight].mIsVisible = 1;
+            mCards[startCardIndexEight].mState = PAIR_CARD_STATE_TO_SLOT;
         }
 
     } else if (mTier == 1) {

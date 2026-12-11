@@ -955,7 +955,11 @@ void Floater::StartDodge() {
 void Floater::AdvanceDodge() {
     BOOL hasReachedTargetHorizontal;
     BOOL hasReachedTargetVertical;
-    s32 c;
+    s32 velocityDotOffset;
+    s32 clampedX;
+    s32 clampedY;
+    s32 speed;
+    s32 deltaX;
     s32 nearestDistance;
     s32 distance;
     ContactTarget *nearestTarget;
@@ -994,10 +998,11 @@ void Floater::AdvanceDodge() {
                 targetVelocity.z = vectorPtr->z;
                 if (targetVelocity.TryNormalize()) {
                     Vector closestPoint;
-                    c = ComputeVectorDotProduct(targetVelocity, offsetFromTarget);
-                    if (c > 0) {
-                        func_ov127_020a0f94_inline(&closestPoint,
-                                                   ComputeVectorSum(targetPos, targetVelocity.ComputeMultiplied(c)));
+                    velocityDotOffset = ComputeVectorDotProduct(targetVelocity, offsetFromTarget);
+                    if (velocityDotOffset > 0) {
+                        func_ov127_020a0f94_inline(
+                            &closestPoint,
+                            ComputeVectorSum(targetPos, targetVelocity.ComputeMultiplied(velocityDotOffset)));
                         distance = mPos.ComputeDistanceTo(&closestPoint);
                         if (distance < nearestDistance) {
                             nearestDistance = distance;
@@ -1018,36 +1023,36 @@ void Floater::AdvanceDodge() {
                 awayFromPoint.z = 0;
             }
             func_ov127_020a0f94_inline(&mTargetPos, ComputeVectorSum(mPos, awayFromPoint.ComputeMultiplied(0x40000)));
-            c = mTargetPos.x;
-            if (c < -0x68000) {
-                c = -0x68000;
-            } else if (c > 0x68000) {
-                c = 0x68000;
+            clampedX = mTargetPos.x;
+            if (clampedX < -0x68000) {
+                clampedX = -0x68000;
+            } else if (clampedX > 0x68000) {
+                clampedX = 0x68000;
             }
-            mTargetPos.x = c;
-            c = mTargetPos.y;
-            if (c < -0xa8000) {
-                c = -0xa8000;
-            } else if (c > 0xa0000) {
-                c = 0xa0000;
+            mTargetPos.x = clampedX;
+            clampedY = mTargetPos.y;
+            if (clampedY < -0xa8000) {
+                clampedY = -0xa8000;
+            } else if (clampedY > 0xa0000) {
+                clampedY = 0xa0000;
             }
-            mTargetPos.y = c;
+            mTargetPos.y = clampedY;
             Vector toDestination = ComputeVectorDifference(mTargetPos, mPos);
-            c = VEC_Mag((Vec3 *) &mStartVelocityX);
+            speed = VEC_Mag((Vec3 *) &mStartVelocityX);
             if (toDestination.TryNormalize()) {
-                func_ov127_020a0f94_inline(&mVelocity, toDestination.ComputeMultiplied(c));
+                func_ov127_020a0f94_inline(&mVelocity, toDestination.ComputeMultiplied(speed));
             } else {
-                c = MUL_FIXED12_ROUNDED(c, 0xb50);
-                mVelocity.x = c;
-                mVelocity.y = c;
+                speed = MUL_FIXED12_ROUNDED(speed, 0xb50);
+                mVelocity.x = speed;
+                mVelocity.y = speed;
             }
             mTimer = ((AdvanceRandomAndSetCallerShifted() * 45) >> 12) + 15;
         }
     } else {
-        c = mTargetPos.x - mPos.x;
-        if (c > 0) {
+        deltaX = mTargetPos.x - mPos.x;
+        if (deltaX > 0) {
             ApproachTargetAngle(&mRotation.mAngleY, 0x3000, 0x200);
-        } else if (c < 0) {
+        } else if (deltaX < 0) {
             ApproachTargetAngle(&mRotation.mAngleY, -0x3000, 0x200);
         }
     }

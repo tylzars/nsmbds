@@ -253,14 +253,14 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
         if (mFaceNearestTimer != 0) {
             mFaceNearestTimer = mFaceNearestTimer - 1;
         }
-        s32 v3 = 0;
+        s32 hopStarted = 0;
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
-            mVelocity.y = v3;
+            mVelocity.y = 0;
             if (mHopStep == 0) {
                 mHopStep = 1;
-                mVelocity.x = v3;
+                mVelocity.x = 0;
             }
             if (mHopStep == 1 && mModel.mFrameIndexCounter.IsAtEnd() == 1) {
                 mModel.mFrameIndexCounter.mFramePosition = 0;
@@ -286,13 +286,13 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
                     mVelocity.x = 0;
                     mVelocity.y = 0x3000;
                     mVelocity.z = 0;
-                    v3 = 1;
+                    hopStarted = 1;
                 } else {
                     mFacing = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
                     mVelocity.x = gGamaguchiHopVelocityXByFacing[mFacing];
                     mVelocity.y = 0x4000;
                     mVelocity.z = 0;
-                    v3 = 1;
+                    hopStarted = 1;
                 }
                 mHopStep = 0;
             }
@@ -304,7 +304,7 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
             mVelocity.x = 0;
             mFacing = GetNearestHorizontalSignBit(this, &mPos);
         }
-        if (v3 != 0) {
+        if (hopStarted != 0) {
             StartSoundId(SE_EMY_GAMA_JUMP, &mPos);
             Vector hopEmitterPos(mPos.x + gGamaguchiEmitterOffsetXByFacing[mFacing], mPos.y, mPos.z);
             CreateEmitterAt(0x6e, &hopEmitterPos);

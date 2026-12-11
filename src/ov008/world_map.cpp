@@ -348,8 +348,10 @@ s32 WorldMap::TryInitOnCreate() {
     s32 worldIndex;
     u8 courseIndex;
     s32 i;
-    s32 v4;
+    s32 j;
+    s32 prevWorldIndex;
     u8 nodeIndex;
+    s32 roamingRowIndex;
     s32 v6;
     u8 nameBuffer[16];
     worldIndex = gSaveCache.mWorldIndex;
@@ -388,8 +390,8 @@ s32 WorldMap::TryInitOnCreate() {
         mObjectKinds[i] = gObjectKindsByWorld[worldIndex][i];
     }
     for (i = 0; i < 2; i++) {
-        for (v4 = 0; v4 < 3; v4++) {
-            mFixedObjectIds[i][v4] = 0;
+        for (j = 0; j < 3; j++) {
+            mFixedObjectIds[i][j] = 0;
         }
     }
     mFacingIndex = 0;
@@ -469,18 +471,18 @@ s32 WorldMap::TryInitOnCreate() {
     }
     gSaveCache.mRunningScore = runningScore % 50000;
     for (i = 0; i < 2; i++) {
-        v4 = gSaveCache.mPrevWorldIndex;
-        if (gSaveCache.mRoamingEntries.mEntries[v4][i][0] == 0xff && scoreSubtractCount != 0) {
+        prevWorldIndex = gSaveCache.mPrevWorldIndex;
+        if (gSaveCache.mRoamingEntries.mEntries[prevWorldIndex][i][0] == 0xff && scoreSubtractCount != 0) {
             scoreSubtractCount--;
             nodeIndex = ComputeRandomChoiceWrapper();
             if (nodeIndex != 0xff) {
-                gSaveCache.mRoamingEntries.mEntries[v4][i][0] = nodeIndex;
+                gSaveCache.mRoamingEntries.mEntries[prevWorldIndex][i][0] = nodeIndex;
             }
         }
     }
     for (i = 0; i < 2; i++) {
         nodeIndex = gSaveCache.mRoamingEntries.mEntries[worldIndex][i][0];
-        v6 = gCurrentRoamingEntries[i][1];
+        roamingRowIndex = gCurrentRoamingEntries[i][1];
         if (nodeIndex != 0xff) {
             mRoamingModels[i].StartAnimations(1);
             mRoamingCursorNsbmdAndMoveNsbca[i].StartAnimation(
@@ -493,11 +495,11 @@ s32 WorldMap::TryInitOnCreate() {
             }
             mRoamingEndFrame[i] = mRoamingFrame[i];
             mIsRoamingMoving[i] = 0;
-            mRoamingOffset[i] = GetRoamingOffset(v6);
+            mRoamingOffset[i] = GetRoamingOffset(roamingRowIndex);
             mRoamingExtraOffset[i].x = 0;
             mRoamingExtraOffset[i].y = 0;
             mRoamingExtraOffset[i].z = 0;
-            if (v6 == 0) {
+            if (roamingRowIndex == 0) {
                 mRoamingExtraSpeedPerCall[i] = 0xc00;
                 mRoamingFacingAngle[i] = 0x4000;
                 mUnk_2298[i] = 0;
@@ -729,11 +731,11 @@ s32 WorldMap::TryInitOnCreate() {
     }
     for (i = 0; i < 2; i++) {
         mPathMaterialIndices[i] = -1;
-        for (v4 = 0; v4 < 2; v4++) {
+        for (j = 0; j < 2; j++) {
             for (v6 = 0; v6 < 16; v6++) {
                 nameBuffer[v6] = 0;
             }
-            strcpy(nameBuffer, gMaterialNames[i][v4]);
+            strcpy(nameBuffer, gMaterialNames[i][j]);
             s32 materialIndex = mMapNsbmdPtr->GetMatIndexByName(nameBuffer);
             if (materialIndex >= 0) {
                 mPathMaterialIndices[i] = materialIndex;
@@ -3268,14 +3270,15 @@ void WorldMap::DrawWindow(s32 windowScale) {
     MtxFx43 *matrix;
     matrix = &gScratchMatrix;
     *matrix = gCameraRotationMatrix;
-    u32 d;
+    u32 translationY;
+    u32 cameraAngleZ;
     MTX_MultVec43(&position, matrix, &position);
     AddTargetVelocityStartingAtY(&position, cameraObject);
-    d = position.y;
-    WriteTranslationMatrix(matrix, position.x, d, position.z);
+    translationY = position.y;
+    WriteTranslationMatrix(matrix, position.x, translationY, position.z);
     Rotation *cameraRotation = PTR_AT(Rotation, cameraObject, 0xfc);
-    d = cameraRotation->mAngleZ;
-    ConcatRotationsYXZ(matrix, cameraRotation->mAngleX, cameraRotation->mAngleY, d);
+    cameraAngleZ = cameraRotation->mAngleZ;
+    ConcatRotationsYXZ(matrix, cameraRotation->mAngleX, cameraRotation->mAngleY, cameraAngleZ);
     NNS_G3dMdlSetMdlAlphaAll(mWindowNsbmd.mModelResource, mWindowScaleAndAlpha.z >> 4);
     mWindowNsbmd.DrawWithMatrixAndScale(matrix, &scale);
 }

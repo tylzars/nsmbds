@@ -815,7 +815,8 @@ void PieceZoneScene::NopStateHandler(s32 pieceIndex) {}
 
 void PieceZoneScene::AdvanceMoveToGridSlot(s32 pieceIndex) {
     s32 pieceX;
-    s32 b;
+    s32 gridColumn;
+    s32 columnOffsetX;
     s32 gridRow;
     s32 targetY;
     s32 targetX;
@@ -827,15 +828,15 @@ void PieceZoneScene::AdvanceMoveToGridSlot(s32 pieceIndex) {
         }
         return;
     }
-    b = mPieces[pieceIndex].mGridSlot;
+    gridColumn = mPieces[pieceIndex].mGridSlot;
     gridRow = 0;
-    while (b >= 10) {
-        b -= 10;
+    while (gridColumn >= 10) {
+        gridColumn -= 10;
         gridRow++;
     }
     targetY = gridRow * 20 - 192;
-    b *= 16;
-    targetX = b + 56;
+    columnOffsetX = gridColumn * 16;
+    targetX = columnOffsetX + 56;
     pieceX = mPieces[pieceIndex].mPosX >> 12;
     pieceY = mPieces[pieceIndex].mPosY >> 12;
     if (targetX == pieceX && targetY == pieceY) {
@@ -969,7 +970,7 @@ void PieceZoneScene::ReflectAtWalls(s32 pieceIndex) {
     if (pieceX + 12 > 192 && pieceYAfterReflect + 12 > 64 && pieceYAfterReflect - 12 < 128) {
         s32 f = pieceX - 192;
         s32 g = pieceYAfterReflect - 64;
-        s32 h = 128 - pieceYAfterReflect;
+        s32 bottomDistance = 128 - pieceYAfterReflect;
         if (pieceX <= 192 && pieceYAfterReflect >= 64 && pieceYAfterReflect <= 128) {
             mPieces[pieceIndex].mAngle = 0x8000 - mPieces[pieceIndex].mAngle;
             mPieces[pieceIndex].mPosX = 0xb4000;
@@ -980,7 +981,7 @@ void PieceZoneScene::ReflectAtWalls(s32 pieceIndex) {
             mPieces[pieceIndex].mAngle = -mPieces[pieceIndex].mAngle;
             mPieces[pieceIndex].mPosY = 0x8c000;
         } else if (pieceX > 192 && pieceYAfterReflect > 64 && pieceYAfterReflect < 128) {
-            if (g < h) {
+            if (g < bottomDistance) {
                 if (f < g) {
                     mPieces[pieceIndex].mAngle = 0x8000 - mPieces[pieceIndex].mAngle;
                     mPieces[pieceIndex].mPosX = 0xb4000;
@@ -989,7 +990,7 @@ void PieceZoneScene::ReflectAtWalls(s32 pieceIndex) {
                     mPieces[pieceIndex].mPosY = 0x34000;
                 }
             } else {
-                if (f < h) {
+                if (f < bottomDistance) {
                     mPieces[pieceIndex].mAngle = 0x8000 - mPieces[pieceIndex].mAngle;
                     mPieces[pieceIndex].mPosX = 0xb4000;
                 } else {
@@ -999,14 +1000,16 @@ void PieceZoneScene::ReflectAtWalls(s32 pieceIndex) {
             }
         } else {
             s32 i;
+            s32 cornerDeltaY;
             if (pieceYAfterReflect >= 96) {
                 i = 192 - pieceX;
+                cornerDeltaY = bottomDistance;
             } else {
                 i = 192 - pieceX;
-                h = 64 - pieceYAfterReflect;
+                cornerDeltaY = 64 - pieceYAfterReflect;
             }
-            ComputeSquareRoot(i * i + h * h);
-            s32 angleIndex = (u16) ComputeAngleFromComponents(h, i) >> 4;
+            ComputeSquareRoot(i * i + cornerDeltaY * cornerDeltaY);
+            s32 angleIndex = (u16) ComputeAngleFromComponents(cornerDeltaY, i) >> 4;
             mPieces[pieceIndex].mPosX = (192 - MUL_FIXED12_ROUNDED(data_02080304[angleIndex * 2 + 1], 15)) << 12;
             if (pieceYAfterReflect >= 96) {
                 mPieces[pieceIndex].mPosY = (128 - MUL_FIXED12_ROUNDED(data_02080304[angleIndex * 2], 15)) << 12;

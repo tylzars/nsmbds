@@ -390,27 +390,28 @@ void UpdateSleep(void) {
     u8 connectionState;
     u8 sleepState;
     s32 delayTimer;
-    BOOL d;
+    BOOL isConnectionOrWirelessActive;
     u8 flags;
     BOOL hasHighFlags;
     BOOL isLcdCutMode;
     u16 buttonXyBits;
     u8 amountPerCall;
     BOOL isConnectionStateNotZeroOrNine;
+    BOOL buttonXyBit15;
     connectionState = gConnectionState;
     sleepState = gSleepState;
     delayTimer = gSleepDelayTimer;
-    d = TRUE;
+    isConnectionOrWirelessActive = TRUE;
     isConnectionStateNotZeroOrNine = FALSE;
     if (connectionState != 0) {
         isConnectionStateNotZeroOrNine = connectionState != CONNECTION_STATE_SHUT_DOWN;
     }
     if (!isConnectionStateNotZeroOrNine) {
         if (IsWirelessEnabled() == 0) {
-            d = FALSE;
+            isConnectionOrWirelessActive = FALSE;
         }
     }
-    if (d) {
+    if (isConnectionOrWirelessActive) {
         gSleepFlags |= 2;
     } else {
         gSleepFlags &= ~2;
@@ -420,8 +421,8 @@ void UpdateSleep(void) {
     isLcdCutMode = (flags & 0x1f) != 0;
     buttonXyBits = ((OSSystemWork *) 0x027ffc00)->mButtonXY;
     amountPerCall = gSleepIrqsPerFrame;
-    d = (buttonXyBits & 0x8000) >> 15;
-    if (sleepState == 0 && d != 0 && !hasHighFlags) {
+    buttonXyBit15 = (buttonXyBits & 0x8000) >> 15;
+    if (sleepState == 0 && buttonXyBit15 != 0 && !hasHighFlags) {
         gSleepStartHook();
         SaveBacklight();
         sleepState = 1;
@@ -431,7 +432,7 @@ void UpdateSleep(void) {
         sleepState = 2;
     }
     if (sleepState == 2) {
-        if (!d) {
+        if (!buttonXyBit15) {
             RestoreBacklightOrHalt();
             sleepState = 5;
             delayTimer = 1;
@@ -451,7 +452,7 @@ void UpdateSleep(void) {
             StopDmaByStartTiming();
             PM_GoSleepMode(12, 0, 0);
             sleepState = 4;
-        } else if (!d) {
+        } else if (!buttonXyBit15) {
             sleepState = 4;
         }
     }
@@ -480,7 +481,7 @@ void UpdateSleep(void) {
             sleepState = 0;
         }
     }
-    if (gIsRecentlySlept != 0 && !d) {
+    if (gIsRecentlySlept != 0 && !buttonXyBit15) {
         gFramesSinceSleep += amountPerCall;
         if (gFramesSinceSleep >= 30) {
             gIsRecentlySlept = 0;

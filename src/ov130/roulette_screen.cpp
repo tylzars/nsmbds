@@ -459,31 +459,32 @@ void RouletteScreen::DrawCursor() {
 }
 
 void RouletteScreen::DrawRevealedNumber() {
-    u8 v1;
+    u8 randomNumber;
+    u8 digitX;
     if (mState < ROULETTE_SCREEN_STATE_SPIN_UNTIL_FRAME_COUNT) {
         return;
     }
     if (mState < ROULETTE_SCREEN_STATE_TIMER_THEN_SET_ROUND_INDEX) {
         AddOamEntriesToSecondListEx(gOamSourceEntryTable[52], 104, 112, -1, 1);
-        v1 = AdvanceRandomAndSetCaller() % 100;
-        AddOamEntriesToSecondListEx(gOamSourceEntryTable[v1 / 10 + 34], 136, 112, -1, 1);
-        AddOamEntriesToSecondListEx(gOamSourceEntryTable[v1 % 10 + 34], 152, 112, -1, 1);
+        randomNumber = AdvanceRandomAndSetCaller() % 100;
+        AddOamEntriesToSecondListEx(gOamSourceEntryTable[randomNumber / 10 + 34], 136, 112, -1, 1);
+        AddOamEntriesToSecondListEx(gOamSourceEntryTable[randomNumber % 10 + 34], 152, 112, -1, 1);
         return;
     }
     if (data_ov130_0213acb4 + 1 == 10) {
-        v1 = 100;
+        digitX = 100;
     } else {
-        v1 = 104;
+        digitX = 104;
     }
-    AddOamEntriesToSecondListEx(gOamSourceEntryTable[52], v1, 112, -1, 1);
+    AddOamEntriesToSecondListEx(gOamSourceEntryTable[52], digitX, 112, -1, 1);
     if (data_ov130_0213acb4 + 1 == 10) {
-        AddOamEntriesToSecondListEx(gOamSourceEntryTable[35], (u8) (v1 + 24), 112, -1, 1);
-        v1 = v1 + 40;
+        AddOamEntriesToSecondListEx(gOamSourceEntryTable[35], (u8) (digitX + 24), 112, -1, 1);
+        digitX = digitX + 40;
     } else {
-        v1 = v1 + 32;
+        digitX = digitX + 32;
     }
-    AddOamEntriesToSecondListEx(gOamSourceEntryTable[(data_ov130_0213acb4 + 1) % 10 + 34], v1, 112, -1, 1);
-    AddOamEntriesToSecondListEx(gOamSourceEntryTable[34], (u8) (v1 + 16), 112, -1, 1);
+    AddOamEntriesToSecondListEx(gOamSourceEntryTable[(data_ov130_0213acb4 + 1) % 10 + 34], digitX, 112, -1, 1);
+    AddOamEntriesToSecondListEx(gOamSourceEntryTable[34], (u8) (digitX + 16), 112, -1, 1);
 }
 
 void RouletteScreen::DrawRoundNumbers(s32 isFixed) {

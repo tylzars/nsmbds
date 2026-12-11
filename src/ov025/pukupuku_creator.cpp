@@ -324,7 +324,7 @@ BOOL PukupukuCreator::AdvanceCreateRuns() {
         mTravelDistance = 0;
         mLastCreateTimer = 0;
     } else if (mCurrentFuncStep != -1) {
-        u8 scratchFlag = 0;
+        u8 isCreateDelayed = 0;
         SlotPlayer *firstPlayer;
         SlotPlayer *secondPlayer;
         if (GetSlotCount() == 1) {
@@ -337,10 +337,10 @@ BOOL PukupukuCreator::AdvanceCreateRuns() {
             if (mCreateRemaining == 1) {
                 if (mLastCreateTimer != 0) {
                     mLastCreateTimer = mLastCreateTimer - 1;
-                    scratchFlag = 1;
+                    isCreateDelayed = 1;
                 }
             }
-            if (scratchFlag == 0) {
+            if (isCreateDelayed == 0) {
                 CreateNextRunChild(firstPlayer);
             }
         }
@@ -363,9 +363,9 @@ BOOL PukupukuCreator::AdvanceCreateRuns() {
             mTimer = mTimer - 1;
         }
         if (mTimer == 0 || mTravelDistance > travelLimit) {
-            scratchFlag = 0;
+            u8 timerExpired = 0;
             if (mTimer == 0) {
-                scratchFlag += 1;
+                timerExpired += 1;
             }
             if (mChildKind != 6) {
                 mTimer = (AdvanceRandomAndSetCallerWrapper() >> 16 & 0x3f) + 0x140;
@@ -378,7 +378,7 @@ BOOL PukupukuCreator::AdvanceCreateRuns() {
                 firstPlayer = GetCurrentSlotObject();
                 BOOL isFirstPlayerGuided = (firstPlayer->mKind == SLOT_PLAYER_KIND_GUIDED) ? (1) : (0);
                 if (isFirstPlayerGuided != 0) {
-                    if (scratchFlag == 0) {
+                    if (timerExpired == 0) {
                         isStartAllowed = 0;
                     }
                 }
@@ -408,13 +408,14 @@ BOOL PukupukuCreator::AdvanceCreateRuns() {
                 firstPlayer = GetObjectBySlot(0);
                 secondPlayer = GetObjectBySlot(1);
                 u8 insideMask = 0;
+                u8 offsetIndex;
                 if (IsInsideRect(firstPlayer) != 0) {
                     insideMask |= 1;
                 }
                 if (IsInsideRect(secondPlayer) != 0) {
                     insideMask = insideMask | 2;
                 }
-                if (scratchFlag == 0) {
+                if (timerExpired == 0) {
                     BOOL isPlayerGuided = (firstPlayer->mKind == SLOT_PLAYER_KIND_GUIDED) ? (1) : (0);
                     if (isPlayerGuided != 0) {
                         insideMask = insideMask & ~1;
@@ -426,9 +427,9 @@ BOOL PukupukuCreator::AdvanceCreateRuns() {
                 }
                 if (insideMask != 0) {
                     if (insideMask == 3) {
-                        scratchFlag = AdvanceRandomAndSetCallerWrapper() >> 18 & 2;
-                        CreateChildAtFacingEdge(firstPlayer, secondPlayer, scratchFlag);
-                        CreateChildAtFacingEdge(secondPlayer, firstPlayer, scratchFlag + 1);
+                        offsetIndex = AdvanceRandomAndSetCallerWrapper() >> 18 & 2;
+                        CreateChildAtFacingEdge(firstPlayer, secondPlayer, offsetIndex);
+                        CreateChildAtFacingEdge(secondPlayer, firstPlayer, offsetIndex + 1);
                     } else {
                         if (insideMask == 2) {
                             firstPlayer = secondPlayer;

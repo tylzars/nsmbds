@@ -601,10 +601,10 @@ BOOL Gasagoso::AdvanceMoveOnGround() {
             AdvanceVelocityY();
             AdvancePositionByAngle();
         }
-        s32 v2 = 0;
+        s32 isOnTopLine = 0;
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
-            mVelocity.y = v2;
-            v2 = 1;
+            mVelocity.y = 0;
+            isOnTopLine = 1;
         }
         if (RefreshSideContactsByMove() != 0) {
             SetCurrentFunc(&gReverseFacingToMoveFuncEntry);
@@ -616,7 +616,7 @@ BOOL Gasagoso::AdvanceMoveOnGround() {
                 func_ov080_0217a3c8_inline(mCurrentFuncEntry, &gMoveOnGroundFuncEntry)) {
                 if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
                     SetCurrentFunc(&gReverseFacingToJumpFuncEntry);
-                } else if (v2 != 0) {
+                } else if (isOnTopLine != 0) {
                     SetCurrentFunc(&gJumpFuncEntry);
                 }
             }
@@ -637,12 +637,12 @@ BOOL Gasagoso::AdvanceReverseFacingToJump() {
     } else if (funcStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
-        s32 v2 = 0;
+        s32 isOnTopLine = 0;
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
-            mVelocity.y = v2;
-            v2 = 1;
+            mVelocity.y = 0;
+            isOnTopLine = 1;
         }
-        if (AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing) != 0 && v2 != 0) {
+        if (AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing) != 0 && isOnTopLine != 0) {
             SetCurrentFunc(&gJumpFuncEntry);
         }
         mColliderOffsetHorizontal = 0;

@@ -117,15 +117,16 @@ void *gPieceImages[19] = {gImageEntryLists.mFirstFrameEntries,
 s32 gPairMatchFound = 1;
 
 s32 PieceScene::TryInitOnCreate() {
-    void *v1;
+    void *graphicsFile;
     void *paletteFile;
+    s32 tallyCount;
     SetScreenGap(32);
     LoadSubBg3();
-    v1 = LoadFileToHeapAndStoreCache(FILE_CARD_US_D_2D_MG_CARD_NCG_BIN);
+    graphicsFile = LoadFileToHeapAndStoreCache(FILE_CARD_US_D_2D_MG_CARD_NCG_BIN);
     paletteFile = LoadFileToHeapAndStoreCache(FILE_CARD_D_2D_MG_CARD_NCL_BIN);
-    UncompressToHalfwords(v1, SUB_OBJ_VRAM_PTR);
+    UncompressToHalfwords(graphicsFile, SUB_OBJ_VRAM_PTR);
     GXS_LoadOBJPltt(paletteFile, 0, 256);
-    FreeBlockIfNotNull(v1);
+    FreeBlockIfNotNull(graphicsFile);
     FreeBlockIfNotNull(paletteFile);
     gMainDispcntFlags = 17;
     gSubDispcntFlags = 24;
@@ -138,9 +139,9 @@ s32 PieceScene::TryInitOnCreate() {
     SetKindPositions();
     mTargetAmount = GetTableFirstOrDefaultIfLive();
     mShownAmount = mTargetAmount;
-    v1 = (void *) GetTableSecondIfLive();
+    tallyCount = GetTableSecondIfLive();
     if (gLiveObject != NULL) {
-        gLiveObject->mTallyCount = (s32) v1;
+        gLiveObject->mTallyCount = tallyCount;
     }
     ResetForStartCode(-1);
     mTimer = 0;
@@ -162,7 +163,8 @@ void PieceScene::ResetForStartCode(s32 a) {
 
 BOOL PieceScene::TryAllowSceneFinish(s32 a) {
     Piece *piece;
-    s32 v2;
+    s32 stepIndex;
+    s32 targetAmount;
     s32 stepsBack;
     switch (mState) {
         case PIECE_SCENE_STATE_REMOVE_BUTTONS:
@@ -187,15 +189,15 @@ BOOL PieceScene::TryAllowSceneFinish(s32 a) {
                     mTimer = 16;
                     stepsBack = mDealSequenceCount;
                     piece = gLastVisiblePiece;
-                    v2 = 0;
+                    stepIndex = 0;
                     if (stepsBack > 0) {
                         do {
                             if (piece == NULL) {
                                 break;
                             }
-                            v2++;
+                            stepIndex++;
                             piece = piece->mPrevPiece;
-                        } while (v2 < stepsBack);
+                        } while (stepIndex < stepsBack);
                     }
                     if (piece != NULL) {
                         piece->mIsShown = 0;
@@ -207,8 +209,8 @@ BOOL PieceScene::TryAllowSceneFinish(s32 a) {
             }
             break;
         case PIECE_SCENE_STATE_MOVE_PIECES_OFF_UNLESS_TARGET_AMOUNT:
-            v2 = gLiveObject != NULL ? gLiveObject->mTargetAmount : 0;
-            if (v2 != 0) {
+            targetAmount = gLiveObject != NULL ? gLiveObject->mTargetAmount : 0;
+            if (targetAmount != 0) {
                 return TRUE;
             }
             StartAllPiecesMoveOffLeft();
@@ -229,7 +231,8 @@ s32 PieceScene::AdvanceOnExecute() {
     s32 targetActiveCount;
     ValueTableScene *liveObject;
     s32 piecesRemaining;
-    s32 v6;
+    s32 targetMinusRemaining;
+    s32 targetAmount;
     s32 tallyCount;
     switch (mState) {
         case 1:
@@ -296,8 +299,10 @@ s32 PieceScene::AdvanceOnExecute() {
                             StartStateAndClearRevealIfLive(5);
                             piecesRemaining = gPiecesRemaining;
                             liveObject = gLiveObject;
-                            v6 = ((liveObject != NULL) ? (liveObject->mTargetAmount) : (0)) - piecesRemaining;
-                            SetTableFirstTwoIfLive(v6, (liveObject != NULL) ? (liveObject->mTallyCount) : (0));
+                            targetMinusRemaining =
+                                ((liveObject != NULL) ? (liveObject->mTargetAmount) : (0)) - piecesRemaining;
+                            SetTableFirstTwoIfLive(targetMinusRemaining,
+                                                   (liveObject != NULL) ? (liveObject->mTallyCount) : (0));
                             mIsEntryEnabled = 0;
                             mState++;
                         }
@@ -315,9 +320,9 @@ s32 PieceScene::AdvanceOnExecute() {
                         mDealer.StartWin();
                         StartStateAndClearRevealIfLive(4);
                         liveObject = gLiveObject;
-                        v6 = (liveObject != NULL) ? (liveObject->mTargetAmount) : (0);
+                        targetAmount = (liveObject != NULL) ? (liveObject->mTargetAmount) : (0);
                         tallyCount = (liveObject != NULL) ? (liveObject->mTallyCount) : (0);
-                        SetTableFirstTwoIfLive(gWinAmount + v6, tallyCount);
+                        SetTableFirstTwoIfLive(gWinAmount + targetAmount, tallyCount);
                         mIsEntryEnabled = 0;
                         mState++;
                     }
@@ -729,15 +734,16 @@ void StartAllPiecesMoveOffLeft(void) {
 void AdvancePiecesAndRemovePair(void) {
     Piece *piece = gFirstPiece;
     s16 slotIndex;
-    s16 v3;
+    s16 firstSlotIndex;
+    s16 pieceCount;
     if (gFirstTouchedPiece != NULL && gSecondTouchedPiece != NULL) {
         if (ApproachTargetValueHalfword(&gPairRemoveTimer, 0, 1) != 0) {
             slotIndex = gSecondTouchedPiece->mSlotIndex;
-            v3 = gFirstTouchedPiece->mSlotIndex;
-            if (v3 > slotIndex) {
+            firstSlotIndex = gFirstTouchedPiece->mSlotIndex;
+            if (firstSlotIndex > slotIndex) {
                 gActivePieceCountFixed = slotIndex << 12;
             } else {
-                gActivePieceCountFixed = v3 << 12;
+                gActivePieceCountFixed = firstSlotIndex << 12;
             }
             RemovePieceFromList(gFirstTouchedPiece);
             RemovePieceFromList(gSecondTouchedPiece);
@@ -760,11 +766,11 @@ void AdvancePiecesAndRemovePair(void) {
             piece = piece->mNextPiece;
         } while (slotIndex < gActivePieceCountFixed >> 12);
     } else {
-        v3 = gPiecesRemaining;
-        if (v3 > 20) {
-            v3 = 20;
+        pieceCount = gPiecesRemaining;
+        if (pieceCount > 20) {
+            pieceCount = 20;
         }
-        ApproachTargetValue(&gActivePieceCountFixed, v3 << 12, 2048);
+        ApproachTargetValue(&gActivePieceCountFixed, pieceCount << 12, 2048);
         slotIndex = 0;
         if (gActivePieceCountFixed >> 12 <= 0) {
             return;

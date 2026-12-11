@@ -740,7 +740,8 @@ void GridScene::ToggleCellAndNeighboursAtTouch() {
     s32 cell;
     s32 penHorizontal;
     s32 penVertical;
-    s32 v4;
+    s32 penHorizontalOffset;
+    s32 blockCellIndex;
     s32 penVerticalOffset;
     s32 gridSide;
     s32 columnCount;
@@ -773,9 +774,10 @@ void GridScene::ToggleCellAndNeighboursAtTouch() {
     penHorizontal = touchRecord->mX;
     penVertical = touchRecord->mY;
     do {
-        v4 = penHorizontal - (mCellPosX[cell] >> 12);
+        penHorizontalOffset = penHorizontal - (mCellPosX[cell] >> 12);
         penVerticalOffset = penVertical - (mCellPosY[cell] >> 12);
-        if (v4 < -16 || v4 > 16 || penVerticalOffset < -16 || penVerticalOffset > 16) {
+        if (penHorizontalOffset < -16 || penHorizontalOffset > 16 || penVerticalOffset < -16 ||
+            penVerticalOffset > 16) {
             continue;
         }
         mTouchedCells[mTouchedCellCount] = cell;
@@ -801,10 +803,10 @@ void GridScene::ToggleCellAndNeighboursAtTouch() {
         }
         for (rowIndex = 0; rowIndex < rowCount; rowIndex++) {
             for (columnIndex = 0; columnIndex < columnCount; columnIndex++) {
-                v4 = blockColumn + columnIndex + mGridSide * (blockRow + rowIndex);
-                mCellStates[v4] = GRID_CELL_STATE_FLIP;
-                mCellValues[v4] ^= 1;
-                mCellTimer[v4] = 8;
+                blockCellIndex = blockColumn + columnIndex + mGridSide * (blockRow + rowIndex);
+                mCellStates[blockCellIndex] = GRID_CELL_STATE_FLIP;
+                mCellValues[blockCellIndex] ^= 1;
+                mCellTimer[blockCellIndex] = 8;
             }
         }
 
@@ -1050,10 +1052,13 @@ void GridScene::AdvanceToggleAllCells() {
 
 void GridScene::AdvanceRebuildScrambledCells() {
     s32 scrambledValues[36];
-    s32 v2;
+    s32 cellCount;
+    s32 j;
     s32 scrambleCellCount;
-    s32 v3;
-    s32 v4;
+    s32 activeCellCount;
+    s32 blockColumn;
+    s32 i;
+    s32 blockRow;
     s32 valueIndex;
     s32 scrambleIndex;
     s32 scrambleCell;
@@ -1070,30 +1075,30 @@ void GridScene::AdvanceRebuildScrambledCells() {
         }
         return;
     }
-    v2 = mCellCount;
-    v2 = (u32) v2;
-    v3 = 0;
-    for (v4 = 0; v4 < v2; v4++) {
-        if (mCellStates[v4] != GRID_CELL_STATE_NONE) {
-            v3++;
+    cellCount = mCellCount;
+    cellCount = (u32) cellCount;
+    activeCellCount = 0;
+    for (i = 0; i < cellCount; i++) {
+        if (mCellStates[i] != GRID_CELL_STATE_NONE) {
+            activeCellCount++;
             break;
         }
     }
 
-    if (v3 != 0) {
+    if (activeCellCount != 0) {
         return;
     }
-    for (v4 = 0; v4 < 36; v4++) {
-        scrambledValues[v4] = 0;
+    for (i = 0; i < 36; i++) {
+        scrambledValues[i] = 0;
     }
 
-    if (v2 > 0) {
+    if (cellCount > 0) {
         patternCells = gPatternCells[mPatternIndex];
         valueIndex = 0;
         do {
             scrambledValues[valueIndex] = *(patternCells++);
             valueIndex++;
-        } while (valueIndex < v2);
+        } while (valueIndex < cellCount);
     }
     scrambleCellCount = mScrambleCellCount;
     scrambleIndex = 0;
@@ -1103,36 +1108,36 @@ void GridScene::AdvanceRebuildScrambledCells() {
             scrambleCell = mScrambleCells[scrambleIndex];
             columnCount = 3;
             rowCount = 3;
-            v3 = scrambleCell % gridSide;
-            v4 = scrambleCell / gridSide;
-            if (v3 == 0 || v3 == gridSide - 1) {
+            blockColumn = scrambleCell % gridSide;
+            blockRow = scrambleCell / gridSide;
+            if (blockColumn == 0 || blockColumn == gridSide - 1) {
                 columnCount = 2;
             }
-            if (v4 == 0 || v4 == gridSide - 1) {
+            if (blockRow == 0 || blockRow == gridSide - 1) {
                 rowCount = 2;
             }
-            v3--;
-            if (v3 < 0) {
-                v3 = 0;
+            blockColumn--;
+            if (blockColumn < 0) {
+                blockColumn = 0;
             }
-            v4--;
-            if (v4 < 0) {
-                v4 = 0;
+            blockRow--;
+            if (blockRow < 0) {
+                blockRow = 0;
             }
             for (rowIndex = 0; rowIndex < rowCount; rowIndex++) {
                 for (columnIndex = 0; columnIndex < columnCount; columnIndex++) {
-                    scrambledValues[v3 + columnIndex + gridSide * (v4 + rowIndex)] ^= 1;
+                    scrambledValues[blockColumn + columnIndex + gridSide * (blockRow + rowIndex)] ^= 1;
                 }
             }
 
             scrambleIndex++;
         } while (scrambleIndex < scrambleCellCount);
     }
-    for (v2 = 0; v2 < mCellCount; v2++) {
-        if (mCellValues[v2] != scrambledValues[v2]) {
-            mCellStates[v2] = GRID_CELL_STATE_FLIP;
-            mCellValues[v2] ^= 1;
-            mUnk_2e4a[v2] = 1;
+    for (j = 0; j < mCellCount; j++) {
+        if (mCellValues[j] != scrambledValues[j]) {
+            mCellStates[j] = GRID_CELL_STATE_FLIP;
+            mCellValues[j] ^= 1;
+            mUnk_2e4a[j] = 1;
         }
     }
 
@@ -1480,8 +1485,10 @@ void GridScene::StartScroll() {
 void GridScene::AdvanceAlternatingOffsetThenScroll() {
     u32 firstRandom;
     u32 secondRandom;
-    s32 v4;
+    s32 spawnY;
     s32 v3;
+    s32 scrollPixelY;
+    s32 particleY;
     if (mScrollStep == 0) {
         mScrollFrames++;
         if (mScrollFrames >> 1 & 1) {
@@ -1493,8 +1500,8 @@ void GridScene::AdvanceAlternatingOffsetThenScroll() {
             mParticleTimer--;
         } else {
             v3 = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 7 >> 15) * 5;
-            v4 = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) << 4 >> 15) + 176;
-            AddParticle(v3 << 12, v4 << 12, 0);
+            spawnY = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) << 4 >> 15) + 176;
+            AddParticle(v3 << 12, spawnY << 12, 0);
             firstRandom = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
             secondRandom = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
             AddParticle(256 - ((firstRandom >> 16 & 0x7fff) * 7 >> 15) * 5 << 12,
@@ -1517,27 +1524,28 @@ void GridScene::AdvanceAlternatingOffsetThenScroll() {
         if (mParticleTimer != 0) {
             mParticleTimer--;
         } else {
-            v4 = mScrollY >> 12;
-            if (v4 >= 0 && v4 <= 192) {
-                v4 = 192 - v4 << 12;
-            } else if (v4 >= 256) {
-                v4 = -32 - (v4 - 256) << 12;
+            scrollPixelY = mScrollY >> 12;
+            particleY = scrollPixelY;
+            if (scrollPixelY >= 0 && scrollPixelY <= 192) {
+                particleY = 192 - scrollPixelY << 12;
+            } else if (scrollPixelY >= 256) {
+                particleY = -32 - (scrollPixelY - 256) << 12;
             }
             v3 = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 7 >> 15) * 5;
-            AddParticle(v3 << 12, v4, 1);
+            AddParticle(v3 << 12, particleY, 1);
             v3 = 256 - ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 7 >> 15) * 5;
-            AddParticle(v3 << 12, v4, 1);
+            AddParticle(v3 << 12, particleY, 1);
             mParticleTimer = 2;
         }
     }
     v3 = mOffsetSteps[0].mOffsetX >> 12;
     v3 = (s32) v3;
-    v4 = mScrollY >> 12;
-    SetMainBg2Scroll(v3, v4);
-    if (v4 >= 256) {
-        v4 = 256;
+    scrollPixelY = mScrollY >> 12;
+    SetMainBg2Scroll(v3, scrollPixelY);
+    if (scrollPixelY >= 256) {
+        scrollPixelY = 256;
     }
-    SetSubBg2Scroll(v3, v4);
+    SetSubBg2Scroll(v3, scrollPixelY);
 }
 
 void GridScene::ClearParticles() {

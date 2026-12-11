@@ -150,7 +150,9 @@ void RankRows::AdvanceRankAndPlaceRows() {
     s32 ranks[4];
     s32 timeValues[4];
     BOOL hasDifferentRank;
-    s32 v7;
+    s32 unrankedCount;
+    s32 tieCount;
+    s32 presentParticipantCount;
     s32 i;
     s32 j;
     s32 lowestValue;
@@ -158,7 +160,8 @@ void RankRows::AdvanceRankAndPlaceRows() {
     s32 unrankedSearchIndex;
     s32 rankCheckIndex;
     s32 nextRank;
-    s32 v6 = 0;
+    s32 rankedRowCount = 0;
+    s32 placedRowCount;
     if (mIsTimeMode == 0) {
         s32 highestValue;
         for (i = 0; i < 4; i++) {
@@ -176,18 +179,18 @@ void RankRows::AdvanceRankAndPlaceRows() {
         }
 
         nextRank = 0;
-        v6 = 0;
+        rankedRowCount = 0;
         while (1) {
-            v7 = 0;
+            unrankedCount = 0;
             for (unrankedSearchIndex = 0; unrankedSearchIndex < 4; unrankedSearchIndex++) {
                 if (ranks[unrankedSearchIndex] == -1) {
-                    v7++;
+                    unrankedCount++;
                     highestValue = values[unrankedSearchIndex];
                     break;
                 }
             }
 
-            if (v7 == 0) {
+            if (unrankedCount == 0) {
                 break;
             }
             for (j = 0; j < 4; j++) {
@@ -199,11 +202,11 @@ void RankRows::AdvanceRankAndPlaceRows() {
             for (j = 0; j < 4; j++) {
                 if (highestValue == values[j]) {
                     ranks[j] = nextRank;
-                    v6++;
+                    rankedRowCount++;
                 }
             }
 
-            nextRank += v6;
+            nextRank += rankedRowCount;
         }
 
         if (mIsRankSet == 0) {
@@ -224,18 +227,18 @@ void RankRows::AdvanceRankAndPlaceRows() {
         }
 
         nextRank = 0;
-        v6 = 0;
+        rankedRowCount = 0;
         while (1) {
-            v7 = 0;
+            unrankedCount = 0;
             for (j = 0; j < 4; j++) {
                 if (timeRanks[j] == -1 && timeValues[j] > 0) {
                     lowestValue = timeValues[j];
-                    v7++;
+                    unrankedCount++;
                     break;
                 }
             }
 
-            if (v7 == 0) {
+            if (unrankedCount == 0) {
                 break;
             }
             for (j = 0; j < 4; j++) {
@@ -244,15 +247,15 @@ void RankRows::AdvanceRankAndPlaceRows() {
                 }
             }
 
-            v7 = 0;
+            tieCount = 0;
             for (j = 0; j < 4; j++) {
                 if (lowestValue == timeValues[j]) {
                     timeRanks[j] = nextRank;
-                    v7++;
+                    tieCount++;
                 }
             }
 
-            nextRank += v7;
+            nextRank += tieCount;
         }
 
         for (j = 0; j < 4; j++) {
@@ -278,13 +281,14 @@ void RankRows::AdvanceRankAndPlaceRows() {
     if (hasDifferentRank == 0) {
         mIsAllTied = 1;
     }
-    v6 = 0;
-    v7 = gPresentParticipantCount;
+    placedRowCount = 0;
+    presentParticipantCount = gPresentParticipantCount;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 4; j++) {
             if (i == mRows[j].mRank && (gParticipantFlags[j] & 2) != 0) {
-                mRows[j].mPosY = v6 * gRankRowLayoutYByCount[v7 * 2 + 1] + gRankRowLayoutYByCount[v7 * 2];
-                v6++;
+                mRows[j].mPosY = placedRowCount * gRankRowLayoutYByCount[presentParticipantCount * 2 + 1] +
+                                 gRankRowLayoutYByCount[presentParticipantCount * 2];
+                placedRowCount++;
             }
         }
     }

@@ -102,9 +102,9 @@ u32 TileContact::SnapToTopSlope(u32 requestFlags, s32 canRetryNeighbors) {
                     }
                 }
                 slopeShape = tileValue & 0xff;
-                surfaceDepth = gTopSlopeProfiles[slopeShape].mLeftDepth +
-                               (s32) (((s64) (posX & 0xffff) * gTopSlopeProfiles[slopeShape].mDepthSlope + 0x800) >>
-                                      12);
+                surfaceDepth =
+                    gTopSlopeProfiles[slopeShape].mLeftDepth +
+                    (s32) (((s64) (posX & 0xffff) * gTopSlopeProfiles[slopeShape].mDepthSlope + 0x800) >> 12);
                 if ((workY & 0xffff) >= surfaceDepth - 1) {
                     slopeSnapSkipBits = GetSlopeSnapSkipBits(tileValue, requestFlags);
                     if (slopeSnapSkipBits != 0) {
@@ -338,8 +338,12 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
     s32 column;
     u32 tileValue;
     u32 sampleColumnMask;
-    s32 s;
-    s32 t;
+    s32 breakKind;
+    s32 isRequestAllowed;
+    s32 tileRunResult;
+    s32 deltaLimit;
+    s32 columnDelta;
+    s32 isDamaging;
 
     positionPtr = mPosition;
     resultBits = 0;
@@ -372,14 +376,15 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
             CollectCoinTile(tileColumn, tileRow, tileValue, &tileCenterPos);
         }
     } else if ((requestFlags & 0x2000) && (tileValue & 0x1c0000) && !(tileValue & 0x20000000)) {
-        s = 1;
+        breakKind = 1;
         if (tileValue & TILE_VALUE_STRIKE_BLOCK) {
-            s = 0;
+            breakKind = 0;
         }
         if (tileValue & 0x80000) {
-            s = 2;
+            breakKind = 2;
         }
-        WriteTileAndBreakBlock(tileLeft, tileTop, tileValue & 0xff, s, side & 0xff, mOwnerSlot, GetOwnerGroup());
+        WriteTileAndBreakBlock(tileLeft, tileTop, tileValue & 0xff, breakKind, side & 0xff, mOwnerSlot,
+                               GetOwnerGroup());
         if (GetOwnerGroup() == 1) {
             AddGaugeValueClamped(mOwnerSlot, 10);
         }
@@ -398,8 +403,8 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
             }
         }
         if (tileValue & solidMask) {
-            s = func_01ffe0e4_inline(tileValue, requestFlags);
-            if (s != 0) {
+            isRequestAllowed = func_01ffe0e4_inline(tileValue, requestFlags);
+            if (isRequestAllowed != 0) {
                 if (ResolveTileStrike(tileLeft, tileTop, tileValue & 0xff, 1, side & 0xff, 0, mOwnerSlot,
                                       GetOwnerGroup()) != 0) {
                     resultBits |= 0x80000000;
@@ -418,10 +423,10 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
                 if (mVelocity->x < 0) {
                     direction = 1;
                 }
-                t = CreateTileRun(tileValue, tileColumn, tileRow, direction, mOwnerSlot);
-                if (t >= 0) {
+                tileRunResult = CreateTileRun(tileValue, tileColumn, tileRow, direction, mOwnerSlot);
+                if (tileRunResult >= 0) {
                     mUnk_a8 |= 2;
-                    if (t == 0) {
+                    if (tileRunResult == 0) {
                         return 0x200000;
                     }
                 }
@@ -438,36 +443,36 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
             if (pushed != 0) {
                 column &= ~0xfff;
                 if (side != 0) {
-                    s = mPosDelta.mX;
-                    t = sampleColumnMask - (sampleColumnMask & sampleColumn);
-                    if (s != 0) {
-                        s = -s;
-                        if (s < 0x2000) {
-                            s = 0x2000;
+                    deltaLimit = mPosDelta.mX;
+                    columnDelta = sampleColumnMask - (sampleColumnMask & sampleColumn);
+                    if (deltaLimit != 0) {
+                        deltaLimit = -deltaLimit;
+                        if (deltaLimit < 0x2000) {
+                            deltaLimit = 0x2000;
                         }
-                        if (t > s) {
-                            t = s;
+                        if (columnDelta > deltaLimit) {
+                            columnDelta = deltaLimit;
                         }
                     }
                 } else {
-                    s = mPosDelta.mX;
-                    t = -(sampleColumn & sampleColumnMask);
-                    if (s != 0) {
-                        s = -s;
-                        if (s > -0x2000) {
-                            s = -0x2000;
+                    deltaLimit = mPosDelta.mX;
+                    columnDelta = -(sampleColumn & sampleColumnMask);
+                    if (deltaLimit != 0) {
+                        deltaLimit = -deltaLimit;
+                        if (deltaLimit > -0x2000) {
+                            deltaLimit = -0x2000;
                         }
-                        if (t < s) {
-                            t = s;
+                        if (columnDelta < deltaLimit) {
+                            columnDelta = deltaLimit;
                         }
                     }
                     column += 0xfffLL;
                 }
-                column += t;
-                if (t != 0 && !(requestFlags & TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS)) {
+                column += columnDelta;
+                if (columnDelta != 0 && !(requestFlags & TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS)) {
                     mPosition->x = column;
                 }
-                if (t != 0) {
+                if (columnDelta != 0) {
                     if (side != 0) {
                         resultBits |= 2;
                     } else {
@@ -482,17 +487,17 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
                 KeepBestSideTile(tileValue, side);
             }
         }
-        s = 0;
+        isDamaging = 0;
         if (tileValue & 0x10000000) {
             if (tileValue & 4) {
-                s = 1;
+                isDamaging = 1;
             } else if (side == wallSide && (tileValue & 3) == wallSide) {
                 if ((side == 0 && mPosDelta.mX > 0) || (side == 1 && mPosDelta.mX < 0)) {
-                    s = 1;
+                    isDamaging = 1;
                 }
             }
         }
-        if (s != 0) {
+        if (isDamaging != 0) {
             if (wallSide != 0) {
                 mDamageFlags |= 4;
             } else {

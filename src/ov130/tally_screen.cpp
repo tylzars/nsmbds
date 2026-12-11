@@ -241,7 +241,9 @@ s32 TallyScreen::TryInitOnCreate() {
 s32 TallyScreen::AdvanceOnExecute() {
     BOOL isUnfinished = FALSE;
     s32 rowIndex;
-    u8 v3;
+    u8 i;
+    u8 firstPlaceAloneFlag;
+    u8 lowerRowIndex;
     s32 soundId;
     u8 roundsLeft;
     if (gElapsedFrames & 1) {
@@ -284,8 +286,8 @@ s32 TallyScreen::AdvanceOnExecute() {
         case TALLY_SCREEN_STATE_COUNT_DOWN_THEN_SHOW_REMAINING:
             mTimer = mTimer - gIrqsPerFrame;
             if (mTimer == 0) {
-                for (v3 = 0; v3 < mCount; v3++) {
-                    mTallyRows[v3].mIsRemainingShown = 1;
+                for (i = 0; i < mCount; i++) {
+                    mTallyRows[i].mIsRemainingShown = 1;
                 }
                 mTimer = 120;
                 StartSound(NCS_SE_VS_RES_DISPLAYPOINT);
@@ -299,17 +301,17 @@ s32 TallyScreen::AdvanceOnExecute() {
             }
             break;
         case TALLY_SCREEN_STATE_ADD_REMAINING_TO_COUNT:
-            for (v3 = 0; v3 < mCount; v3++) {
-                mTallyRows[v3].AddOneRemainingToCount();
-                if (mTallyRows[v3].mCountRemaining != 0) {
+            for (i = 0; i < mCount; i++) {
+                mTallyRows[i].AddOneRemainingToCount();
+                if (mTallyRows[i].mCountRemaining != 0) {
                     isUnfinished = TRUE;
                 }
             }
             if (isUnfinished != 0) {
                 break;
             }
-            for (v3 = 0; v3 < mCount; v3++) {
-                mTallyRows[v3].mIsRemainingShown = 0;
+            for (i = 0; i < mCount; i++) {
+                mTallyRows[i].mIsRemainingShown = 0;
             }
             mTimer = 30;
             mState = TALLY_SCREEN_STATE_SLIDE_OUT_LEFT;
@@ -317,8 +319,8 @@ s32 TallyScreen::AdvanceOnExecute() {
         case TALLY_SCREEN_STATE_SLIDE_OUT_LEFT:
             mTimer = mTimer - gIrqsPerFrame;
             if (mTimer == 0) {
-                v3 = GetRoundCount() - GetRoundIndex();
-                if (GetPressedEntry() == 1 && v3 == 0) {
+                roundsLeft = GetRoundCount() - GetRoundIndex();
+                if (GetPressedEntry() == 1 && roundsLeft == 0) {
                     mTimer = 60;
                 } else {
                     mStep = TALLY_SCREEN_STEP_SLIDE_OUT_LEFT;
@@ -343,8 +345,8 @@ s32 TallyScreen::AdvanceOnExecute() {
             roundsLeft = GetRoundCount() - GetRoundIndex();
             mIsGoalReached = 0;
             if (GetPressedEntry() == 2) {
-                for (v3 = 0; v3 < mCount; v3++) {
-                    if (gPlayerCounts[v3] >= 200) {
+                for (i = 0; i < mCount; i++) {
+                    if (gPlayerCounts[i] >= 200) {
                         mIsGoalReached = 1;
                     }
                 }
@@ -465,17 +467,18 @@ s32 TallyScreen::AdvanceOnExecute() {
                         isFirstPlaceAlone = 1;
                         break;
                 }
-                v3 = isFirstPlaceAlone;
+                firstPlaceAloneFlag = isFirstPlaceAlone;
                 for (rowIndex = 0; rowIndex <= mTopTieCount; rowIndex++) {
                     mTallyRows[mIndices[rowIndex]].ResetForRankDisplay(gTiedRowPositions[rowIndex + mTopTieCount * 4],
-                                                                       1, v3);
+                                                                       1, firstPlaceAloneFlag);
                 }
                 mTimer = 80;
                 StartSound(gRankSoundIds[gPlayerRanks[mIndices[mIndex]]]);
                 mState = TALLY_SCREEN_STATE_COUNT_DOWN_THEN_START_JINGLE;
             } else {
-                v3 = mIndices[mIndex];
-                mTallyRows[v3].ResetForRankDisplay(gLowerRowPositions[mCount + mLowerTableRow * 4 - mIndex], 2, 2);
+                lowerRowIndex = mIndices[mIndex];
+                mTallyRows[lowerRowIndex].ResetForRankDisplay(gLowerRowPositions[mCount + mLowerTableRow * 4 - mIndex],
+                                                              2, 2);
                 StartSound(gRankSoundIds[gPlayerRanks[mIndices[mIndex]]]);
                 mIndex = mIndex - 1;
                 if (mIndex == mTopTieCount) {
@@ -543,8 +546,8 @@ s32 TallyScreen::AdvanceOnExecute() {
                         if (DoesAllHaveSyncBitWrapper(0) == 0) {
                             break;
                         }
-                        for (v3 = 0; v3 < mCount; v3++) {
-                            StorePlayerRankOrLast(v3, mIndices[v3]);
+                        for (i = 0; i < mCount; i++) {
+                            StorePlayerRankOrLast(i, mIndices[i]);
                         }
                         SetObjectFadeActiveAndStopped();
                         RequestObjectIfChangedWithValue(0x14a, 0, 0x7fff);
@@ -591,8 +594,8 @@ s32 TallyScreen::AdvanceOnExecute() {
                     if (DoesAllHaveSyncBitWrapper(0) == 0) {
                         break;
                     }
-                    for (v3 = 0; v3 < mCount; v3++) {
-                        StorePlayerRankOrLast(v3, mIndices[v3]);
+                    for (i = 0; i < mCount; i++) {
+                        StorePlayerRankOrLast(i, mIndices[i]);
                     }
                     SetObjectFadeActiveAndStopped();
                     RequestObjectIfChangedWithValue(0x14a, 0, 0x7fff);
