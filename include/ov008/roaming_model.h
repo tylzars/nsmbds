@@ -36,7 +36,7 @@ typedef struct NodePositionTable {
 } NodePositionTable;
 
 typedef BOOL (NodeMarker::*NodeMarkerEnterFn)(s32, s32);
-typedef BOOL (NodeMarker::*NodeMarkerBlinkHandlerFn)(BlinkTimers *);
+typedef void (NodeMarker::*NodeMarkerBlinkHandlerFn)(u16 *);
 typedef BOOL (NodeCursor::*NodeCursorStateFn)(PlayerNodeMarker *, BlinkTimers *);
 typedef BOOL (PlayerNodeMarker::*PlayerNodeMarkerStateFn)(BlinkTimers *);
 

@@ -109,7 +109,7 @@ BOOL EntranceCollider::AdvanceContactThenStartEntrance() {
         mCurrentFuncStep = funcStep + 1;
     } else if (funcStep != -1) {
         u8 isConditionMet = 0;
-        if (*(u16 *) &mFirstFlagHandle != 0) {
+        if (mFlagHandles != 0) {
             if ((gFlags & mFlagMask) != 0) {
                 isConditionMet++;
             }

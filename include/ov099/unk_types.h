@@ -19,7 +19,15 @@ union PuyoLiftCreationView {
 };
 
 struct FlagRampCreationBits {
-    u32 mUnk_00;
+    u32 pad_00 : 20;
+    u32 mBitNumberBits : 4;
+    u32 mUnk_18 : 4;
+    u32 mFacingBits : 4;
+};
+
+union FlagRampCreationView {
+    u32 mWord;
+    FlagRampCreationBits mFields;
 };
 
 typedef void (PuyoLift::*PuyoLiftStateFn)();

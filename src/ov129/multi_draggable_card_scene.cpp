@@ -8,8 +8,8 @@
 #include "main/code_02007f70.h"
 #include "main/code_0200da60.h"
 #include "main/unk_types.h"
+#include "ov127/data_ov127.h"
 #include "ov127/matrix_entry.h"
-#include "ov128/shared_ov129.h"
 #include "ov129/live_scene.h"
 #include "ov129/code_020b9e04_ov129.h"
 #include "registers.h"
@@ -184,7 +184,7 @@ s32 MultiDraggableCardScene::TryInitOnCreate() {
     FreeBlockIfNotNull(subObjectPaletteFile);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 1, 16, 8);
     reg_G2S_DB_BLDCNT = 0;
-    Unk020b32dc *recordPtr = (Unk020b32dc *) gUpperEntryRecordsPointer;
+    Unk020b32dc *recordPtr = gUpperEntryRecordsPointer;
     s32 endMarker;
     do {
         recordPtr->mUnk_00 = (recordPtr->mUnk_00 & ~0xc00) | 0x400;

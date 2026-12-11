@@ -584,8 +584,9 @@ s32 WBen::TryInitOnCreate() {
         return FALSE;
     }
     mPendingReactions = 1;
-    WBenCreationBits creationValue = *(WBenCreationBits *) &mCreationParam;
-    mFacing = creationValue.mFacing;
+    WBenCreationView creationValue;
+    creationValue.mWord = mCreationParam;
+    mFacing = creationValue.mFields.mFacing;
     mPos.z = 0x60000;
     mScale.x = 0x1000;
     mScale.y = 0x1000;

@@ -18,19 +18,20 @@ Process *CreateFlagRamp() {
 }
 
 s32 FlagRamp::TryInitOnCreate() {
-    FlagRampCreationBits creationValue = *(FlagRampCreationBits *) &mCreationParam;
-    mFacing = creationValue.mUnk_00 >> 28 & 1;
+    FlagRampCreationView creationValue;
+    creationValue.mWord = mCreationParam;
+    mFacing = creationValue.mFields.mFacingBits & 1;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_40c = creationValue.mUnk_00 << 4 >> 28;
+    mUnk_40c = creationValue.mFields.mUnk_18;
     if (mUnk_40c < 1) {
         mUnk_40c = 1;
     }
     if (mUnk_40c > 4) {
         mUnk_40c = 4;
     }
-    s32 bitNumber = (u8) (creationValue.mUnk_00 << 8 >> 28);
+    s32 bitNumber = (u8) creationValue.mFields.mBitNumberBits;
     if (bitNumber < 1) {
         bitNumber = 1;
     }

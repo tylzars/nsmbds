@@ -20,6 +20,11 @@ struct PendulumChainCreationBits {
     /* 1c */ u32 pad_1c : 4;
 };
 
+union PendulumChainCreationView {
+    u32 mWord;
+    PendulumChainCreationBits mFields;
+};
+
 BOOL LoadTextureById(u32 fileId);
 s32 ComputeAngleFromSineRatio(s32 numerator, s32 denominator);
 

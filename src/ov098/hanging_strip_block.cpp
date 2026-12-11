@@ -324,7 +324,7 @@ void HangingStripBlock::UpdateStripScaleState() {
                 mIsShrinkPending = 1;
                 mFirstTimer = 0xf0;
             }
-        } else if (*(u16 *) &mFirstFlagHandle != 0) {
+        } else if (mFlagHandles != 0) {
             if ((mFlagMask & gFlags) == 0) {
                 mUnk_a78 = 0x1000;
                 mIsShrinkPending = 1;
@@ -337,7 +337,7 @@ void HangingStripBlock::UpdateStripScaleState() {
     }
     s32 shouldStretch = 0;
     if (mUnk_a70 == 0) {
-        if (*(u16 *) &mFirstFlagHandle != 0) {
+        if (mFlagHandles != 0) {
             if ((mFlagMask & gFlags) != 0) {
                 shouldStretch = 1;
             }

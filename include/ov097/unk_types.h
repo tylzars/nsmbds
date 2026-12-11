@@ -28,6 +28,11 @@ struct SunaSurfaceCreationBits {
     u32 mEaseKind : 4;
 };
 
+union SunaSurfaceCreationView {
+    u32 mWord;
+    SunaSurfaceCreationBits mFields;
+};
+
 struct PointRecord {
     /* 00 */ s32 mX;
     /* 04 */ s32 mY;

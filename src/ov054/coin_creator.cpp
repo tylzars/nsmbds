@@ -61,7 +61,7 @@ BOOL CoinCreator::AdvanceCreateCoins() {
                 }
             }
         } else {
-            if (*(u16 *) &mFirstFlagHandle != 0) {
+            if (mFlagHandles != 0) {
                 if ((mFlagMask & gFlags) != 0) {
                     mIsActive = 1;
                 }

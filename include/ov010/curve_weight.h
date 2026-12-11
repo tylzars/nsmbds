@@ -16,6 +16,11 @@ struct TiledPartQuadBarCreationBits {
     u32 mSlotIndex : 1;
 };
 
+union TiledPartQuadBarCreationView {
+    u32 mWord;
+    TiledPartQuadBarCreationBits mFields;
+};
+
 extern u16 gPartQuadBarFirstPartKinds[];
 extern u16 gPartQuadBarLastPartKinds[];
 extern ProcessKindRecord data_ov010_0212704c;

@@ -12,6 +12,11 @@ struct WBenCreationBits {
     u32 mUnk_28 : 4;
 };
 
+union WBenCreationView {
+    u32 mWord;
+    WBenCreationBits mFields;
+};
+
 class IDokanYajirushi;
 class WBen;
 

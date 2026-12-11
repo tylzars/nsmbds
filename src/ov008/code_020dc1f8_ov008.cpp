@@ -196,7 +196,7 @@ void NodeMarker::AdvanceShownBlink(u16 *timers) {
 
 void NodeMarker::AdvanceBlinkHandler(BlinkTimers *timers) {
     if (mBlinkHandlerFunc != 0) {
-        (this->*mBlinkHandlerFunc)(timers);
+        (this->*mBlinkHandlerFunc)(timers->mTimers);
     }
 }
 
@@ -514,8 +514,8 @@ BlinkStateEntry gBlinkStateEntries[4] = {
     {(NodeMarkerEnterFn) &NodeMarker::EnterHiddenState, 0},
     {(NodeMarkerEnterFn) &NodeMarker::EnterShownState, 0},
     {(NodeMarkerEnterFn) &NodeMarker::EnterHiddenBlinkState,
-     (NodeMarkerBlinkHandlerFn) &NodeMarker::AdvanceHiddenBlink},
-    {(NodeMarkerEnterFn) &NodeMarker::EnterShownBlinkState, (NodeMarkerBlinkHandlerFn) &NodeMarker::AdvanceShownBlink}};
+     &NodeMarker::AdvanceHiddenBlink},
+    {(NodeMarkerEnterFn) &NodeMarker::EnterShownBlinkState, &NodeMarker::AdvanceShownBlink}};
 
 const NodeTileEntry data_ov008_020e2f74 = {0x40000, gNodeTilePairsWorld3Index3, 4};
 const NodePosition gNodePositionsWorld7[19] = {{0x1b, 0x37}, {0x33, 0x37}, {0x4b, 0x37}, {0x6f, 0x37}, {0x8f, 0x37},

@@ -9,13 +9,24 @@ class WorldMap;
 class ScriptedCursor;
 
 typedef struct CursorFilePairParam {
-    u32 mUnk_00;
+    u32 pad_00 : 28;
+    u32 mUnk_1c : 4;
 } CursorFilePairParam;
+
+typedef union CursorFilePairView {
+    u32 mWord;
+    CursorFilePairParam mFields;
+} CursorFilePairView;
 
 typedef struct CursorScriptParam {
     u32 mUnk_00 : 4;
     u32 pad_04 : 28;
 } CursorScriptParam;
+
+typedef union CursorScriptView {
+    u32 mWord;
+    CursorScriptParam mFields;
+} CursorScriptView;
 
 typedef struct CursorFilePair {
     /* 00 */ u32 mModelFileId;

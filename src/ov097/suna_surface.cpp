@@ -36,7 +36,8 @@ Process *CreateSunaSurface(void) {
 
 s32 SunaSurface::TryInitOnCreate() {
     u32 i;
-    SunaSurfaceCreationBits creationValue = *(SunaSurfaceCreationBits *) &mCreationParam;
+    SunaSurfaceCreationView creationValue;
+    creationValue.mWord = mCreationParam;
     if (!TryCreateFittedHeap(0x40, gProcessHeap)) {
         return FALSE;
     }
@@ -51,13 +52,13 @@ s32 SunaSurface::TryInitOnCreate() {
         return FALSE;
     }
     mPos.z = 0;
-    mUsesFractionEase = creationValue.mEaseKind & 1;
+    mUsesFractionEase = creationValue.mFields.mEaseKind & 1;
     mScale.x = 0x100000;
     mScale.y = 0x100000;
     mScale.z = 0x100000;
     SetState(SUNA_SURFACE_STATE_UNTIL_FLAG_SET);
     mHeightFraction.Reset(0x400, 0x180, 0, 0x7fffffff);
-    u8 shapeIndex = creationValue.mShapeIndex & 1;
+    u8 shapeIndex = creationValue.mFields.mShapeIndex & 1;
     const PointRecord *shapePoints = gPointTables[shapeIndex];
     mFillBottomY = gFillBottomYs[shapeIndex];
     for (i = 0; i < 12; i++) {

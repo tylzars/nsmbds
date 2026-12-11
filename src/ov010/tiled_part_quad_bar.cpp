@@ -36,14 +36,15 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
         return 0;
     }
     mFlags = 0x10;
-    TiledPartQuadBarCreationBits recordBits = *(TiledPartQuadBarCreationBits *) &mCreationParam;
+    TiledPartQuadBarCreationView recordBits;
+    recordBits.mWord = mCreationParam;
     mHalfTileBit = 0;
-    mLengthInTiles = recordBits.mLengthInTiles;
-    mSplitTileCount = recordBits.mSplitTileCount;
-    mSetIndex = recordBits.mSetIndex;
-    mKind = recordBits.mKind;
-    mDirection = recordBits.mDirection;
-    mSlotIndex = recordBits.mSlotIndex;
+    mLengthInTiles = recordBits.mFields.mLengthInTiles;
+    mSplitTileCount = recordBits.mFields.mSplitTileCount;
+    mSetIndex = recordBits.mFields.mSetIndex;
+    mKind = recordBits.mFields.mKind;
+    mDirection = recordBits.mFields.mDirection;
+    mSlotIndex = recordBits.mFields.mSlotIndex;
     mInitialPos.x = mPos.x;
     mInitialPos.y = mPos.y;
     mInitialPos.z = mPos.z;

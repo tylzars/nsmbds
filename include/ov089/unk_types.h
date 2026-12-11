@@ -16,6 +16,11 @@ struct WCannonCreationBits {
     u32 mUnk_28 : 4;
 };
 
+union WCannonCreationView {
+    u32 mWord;
+    WCannonCreationBits mFields;
+};
+
 class FallingQuadPlatform;
 class Seesaw;
 class WCannon;

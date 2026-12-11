@@ -35,13 +35,14 @@ s32 PendulumChain::TryInitOnCreate() {
     if (!TryCreateFittedHeap(0x40, gProcessHeap)) {
         return FALSE;
     }
-    PendulumChainCreationBits spawnParams = *(PendulumChainCreationBits *) &mCreationParam;
+    PendulumChainCreationView spawnParams;
+    spawnParams.mWord = mCreationParam;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mRotation.mAngleZ = 0;
     mRiderCount = 0;
-    s32 lengthSteps = (u8) spawnParams.mExtraLengthCount;
+    s32 lengthSteps = (u8) spawnParams.mFields.mExtraLengthCount;
     if (lengthSteps > 4) {
         lengthSteps = 4;
     }
@@ -62,12 +63,12 @@ s32 PendulumChain::TryInitOnCreate() {
     mHistoryIndex = 0;
     mPastPositivePeak = 0;
     mRiderDriven = 0;
-    if ((u8) spawnParams.mRiderDriven != 0) {
+    if ((u8) spawnParams.mFields.mRiderDriven != 0) {
         mRiderDriven = 1;
     }
     if (mRiderDriven == 0) {
-        mAmplitude = spawnParams.mStartAmplitude << 10;
-        mPhase = mPhasePerCall * gCourseFrames + (s16) (spawnParams.mPhaseOffset << 12);
+        mAmplitude = spawnParams.mFields.mStartAmplitude << 10;
+        mPhase = mPhasePerCall * gCourseFrames + (s16) (spawnParams.mFields.mPhaseOffset << 12);
         RefreshAngle();
         for (historyIndex = 0; historyIndex < 32; historyIndex++) {
             mAngleHistory[historyIndex] = mRotation.mAngleZ;
@@ -75,7 +76,7 @@ s32 PendulumChain::TryInitOnCreate() {
     }
     u8 v6 = 1;
     if (mRiderDriven == 0) {
-        if ((((s32) (spawnParams.mStartAmplitude << 26)) >> 16) == 0) {
+        if ((((s32) (spawnParams.mFields.mStartAmplitude << 26)) >> 16) == 0) {
             v6 = 0;
         }
     }

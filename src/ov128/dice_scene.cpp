@@ -16,7 +16,6 @@
 #include "ov128/code_020bb930_ov128.h"
 #include "ov128/amount_slot.h"
 #include "ov128/code_020bf87c_ov128.h"
-#include "ov128/shared_ov129.h"
 #include "registers.h"
 #include "code_02061d7c.h"
 #include "code_02063894.h"
@@ -84,7 +83,7 @@ s32 DiceScene::TryInitOnCreate() {
     FreeBlockIfNotNull(subObjPalette);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 1, 16, 8);
     reg_G2S_DB_BLDCNT = 0;
-    Unk020b32dc *entryRecord = (Unk020b32dc *) gUpperEntryRecordsPointer;
+    Unk020b32dc *entryRecord = gUpperEntryRecordsPointer;
     s32 endMarker;
     do {
         entryRecord->mUnk_00 = (entryRecord->mUnk_00 & ~0xc00) | 0x400;

@@ -744,7 +744,7 @@ BOOL KoopaJr::AdvanceIntro() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         RefreshTileContactsClearVelocityY();
-        if (mEndIntroOnFlag != 0 && *(u16 *) &mFirstFlagHandle != 0) {
+        if (mEndIntroOnFlag != 0 && mFlagHandles != 0) {
             if ((mFlagMask & gFlags) != 0) {
                 SetCurrentFunc(&gKoopaJrReadyEntry);
             }

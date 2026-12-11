@@ -262,8 +262,13 @@ public:
     /* 32c */ s32 mUnk_32c;
     /* 330 */ s32 mThrowVelocityY;
     /* 334 */ u64 mFlagMask;
-    /* 33c */ u8 mFirstFlagHandle;
-    /* 33d */ u8 mSecondFlagHandle;
+    union {
+        /* 33c */ u16 mFlagHandles;
+        struct {
+            /* 33c */ u8 mFirstFlagHandle;
+            /* 33d */ u8 mSecondFlagHandle;
+        };
+    };
     /* 33e */ u8 pad_33e[2];
     /* 340 */ s32 mBehaviorState;
     /* 344 */ u8 pad_344[0x34c - 0x344];
