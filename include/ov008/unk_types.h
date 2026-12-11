@@ -272,7 +272,7 @@ extern u8 gDisplayedValueDrawMode;
 
 extern u8 gSelectedChoiceIndex;
 
-extern u8 data_ov008_020ee3a8;
+extern u8 gUnreadRoamingKind;
 
 extern u8 gIsTargetFromCameraHorizontal;
 

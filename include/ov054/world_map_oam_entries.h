@@ -22,7 +22,7 @@ extern OamSourceEntry gWorldMapDigit8Entries[2];
 extern OamSourceEntry gWorldMapOamEntries2[2];
 extern OamSourceEntry gWorldMapOamEntries1[2];
 extern OamSourceEntry gWorldMapDigit9Entries[2];
-extern OamSourceEntry data_ov054_0216e7a4[2];
+extern OamSourceEntry gWorldMapSharedOamEntries[2];
 extern OamSourceEntry gWorldMapDigit7Entries[2];
 extern OamSourceEntry gWorldMapDigit6Entries[2];
 extern OamSourceEntry gWorldMapDigit2Entries[2];

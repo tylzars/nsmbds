@@ -140,7 +140,7 @@ void AdvanceLineGlyphRipples(s32 lineIndex) {
 }
 
 void ApplyRipplesToGlyph(s32 glyphIndex) {
-    s32 isPositionRead = 0;
+    BOOL isPositionRead = FALSE;
     s32 glyphX;
     s32 glyphY;
     for (s32 i = 0; i < 4; i++) {
@@ -148,7 +148,7 @@ void ApplyRipplesToGlyph(s32 glyphIndex) {
             if (isPositionRead == 0) {
                 glyphX = gGlyphHomeX[glyphIndex];
                 glyphY = gGlyphHomeY[glyphIndex];
-                isPositionRead = 1;
+                isPositionRead = TRUE;
             }
             gRippleGlyphSpeeds[i][glyphIndex] = gTouchRipples[i].ReachGlyphAndGetSpeed(glyphX, glyphY, glyphIndex, i);
         }

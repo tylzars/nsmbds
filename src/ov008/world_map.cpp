@@ -272,10 +272,10 @@ BOOL IsEntryEligibleForRandomChoice(s32 currentWorldIndex, s32 worldIndex, s32 e
             }
         }
     }
-    s32 isRoamingEntry = 0;
+    BOOL isRoamingEntry = FALSE;
     for (s32 roamingIndex = 0; roamingIndex < 2; roamingIndex++) {
         if (entryIndex == gSaveCache.mRoamingEntries.mEntries[worldIndex][roamingIndex][0]) {
-            isRoamingEntry = 1;
+            isRoamingEntry = TRUE;
             break;
         }
     }
@@ -349,7 +349,7 @@ s32 WorldMap::TryInitOnCreate() {
     u8 courseIndex;
     s32 i;
     s32 v4;
-    u8 v5;
+    u8 nodeIndex;
     s32 v6;
     u8 nameBuffer[16];
     worldIndex = gSaveCache.mWorldIndex;
@@ -472,23 +472,23 @@ s32 WorldMap::TryInitOnCreate() {
         v4 = gSaveCache.mPrevWorldIndex;
         if (gSaveCache.mRoamingEntries.mEntries[v4][i][0] == 0xff && scoreSubtractCount != 0) {
             scoreSubtractCount--;
-            v5 = ComputeRandomChoiceWrapper();
-            if (v5 != 0xff) {
-                gSaveCache.mRoamingEntries.mEntries[v4][i][0] = v5;
+            nodeIndex = ComputeRandomChoiceWrapper();
+            if (nodeIndex != 0xff) {
+                gSaveCache.mRoamingEntries.mEntries[v4][i][0] = nodeIndex;
             }
         }
     }
     for (i = 0; i < 2; i++) {
-        v5 = gSaveCache.mRoamingEntries.mEntries[worldIndex][i][0];
+        nodeIndex = gSaveCache.mRoamingEntries.mEntries[worldIndex][i][0];
         v6 = gCurrentRoamingEntries[i][1];
-        if (v5 != 0xff) {
+        if (nodeIndex != 0xff) {
             mRoamingModels[i].StartAnimations(1);
             mRoamingCursorNsbmdAndMoveNsbca[i].StartAnimation(
-                gCurrentPaths[gCurrentNodes[v5].mRecords->mPathIndex].mAnimationIndex, 0x40000000, 0x1000, 0);
+                gCurrentPaths[gCurrentNodes[nodeIndex].mRecords->mPathIndex].mAnimationIndex, 0x40000000, 0x1000, 0);
             mRoamingCursorNsbmdAndMoveNsbca[i].mRenderObject.mFlag |= 4;
             mRoamingReversedOrAbsent[i] = 0;
             mRoamingFrame[i] = 0;
-            if ((gCurrentNodes[v5].mRecords->mExitBits & WORLD_MAP_EXIT_BIT_CURSOR_REVERSED) != 0) {
+            if ((gCurrentNodes[nodeIndex].mRecords->mExitBits & WORLD_MAP_EXIT_BIT_CURSOR_REVERSED) != 0) {
                 mRoamingFrame[i] = mRoamingCursorNsbmdAndMoveNsbca[i].mFrameIndexCounter.GetFrameCount() << 12;
             }
             mRoamingEndFrame[i] = mRoamingFrame[i];
@@ -2896,7 +2896,7 @@ void WorldMap::AdvanceState() {
 BOOL WorldMap::TryEnterScriptedCursorOrTravelTimer() {
     s32 worldIndex = gSaveCache.mWorldIndex;
     u16 worldFlags = gSaveCache.mWorldFlags.mWords[worldIndex];
-    s32 isScriptStarted = 0;
+    BOOL isScriptStarted = FALSE;
     if ((u16) (worldFlags & WORLD_FLAG_INTRO_SCRIPT_STARTED) == 0) {
         gSaveCache.mWorldFlags.mWords[worldIndex] |= WORLD_FLAG_INTRO_SCRIPT_STARTED;
         mScriptIndex = 0;
@@ -3056,7 +3056,7 @@ void WorldMap::RefreshRoamingKindAndEnableHandlers() {
             roamingKind = roamingEntries[i][1];
         }
     }
-    data_ov008_020ee3a8 = roamingKind;
+    gUnreadRoamingKind = roamingKind;
     gIsMapHandlersEnabled = 1;
 }
 
@@ -3250,8 +3250,8 @@ void WorldMap::ApplyPathAlphaAndPolygonId(NNSG3dRS *renderState) {
 }
 
 static inline void func_ov008_020d2264_inline(Vector *vector, WorldObject *worldObject) {
-    Vec3 *v = PTR_AT(Vec3, vector, 4);
-    VEC_Add(v, &worldObject->mTargetVelocity, v);
+    Vec3 *vecStartingAtY = PTR_AT(Vec3, vector, 4);
+    VEC_Add(vecStartingAtY, &worldObject->mTargetVelocity, vecStartingAtY);
 }
 
 void WorldMap::DrawWindow(s32 windowScale) {

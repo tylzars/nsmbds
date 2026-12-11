@@ -26,7 +26,7 @@ Process *CreateSaveSlotScene(void) {
     return new SaveSlotScene();
 }
 
-ProcessKind data_ov008_020e5820 = {CreateSaveSlotScene, 7, 0xf};
+ProcessKind gSaveSlotSceneRecord = {CreateSaveSlotScene, 7, 0xf};
 
 s32 SaveSlotScene::TryInitOnCreate() {
     ShutDownConnection();

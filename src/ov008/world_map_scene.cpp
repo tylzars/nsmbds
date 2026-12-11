@@ -373,7 +373,7 @@ WorldMapPath gWorld8Paths[22] = {{0x0},
                                  {0x10, 0x0, 0x40},
                                  {0x11, 0x0, 0x40},
                                  {0x12, 0x0, 0x40}};
-u8 data_ov008_020ee3a8 __attribute__((aligned(4)));
+u8 gUnreadRoamingKind __attribute__((aligned(4)));
 u8 *gWorld6ScriptPairs[4] = {gWorld6ScriptPair0, gWorld6ScriptPair1, gWorld6ScriptPair2, gWorld6ScriptPair3};
 WorldMapNodeExit gWorld2Node12Exits[4] = {{0x3, 0xb, 0x42}, {0xd, 0xc, 0x3}, {0xe, 0xd, 0x1}, {0xff}};
 u8 gIsTargetFromCameraHorizontal __attribute__((aligned(4)));
@@ -962,11 +962,12 @@ inline const WorldMapSceneFn &WorldMapScene::GetAdvanceMapStateFunc() {
 WorldMapNodeExit gWorld2Node18Exits[2] = {{0x8, 0x12, 0x40}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit gWorld2Node19Exits[3] = {{0xa, 0x13, 0x2}, {0xe, 0x14, 0x50}, {0xff}};
 void *gWorldMapOamEntries[24] = {
-    &gWorldMapOamEntries0,  gWorldMapOamEntries1,  gWorldMapOamEntries2,  gWorldMapOamEntries3,  gWorldMapOamEntries4,
-    gWorldMapOamEntries5,   gWorldMapOamEntries6,  gWorldMapOamEntries7,  gWorldMapOamEntries8,  gWorldMapOamEntries9,
-    gWorldMapOamEntries10,  gWorldMapOamEntries11, gWorldMapOamEntries12, gWorldMapOamEntries13, gWorldMapOamEntries14,
-    gWorldMapOamEntries15,  gWorldMapOamEntries16, data_ov054_0216e7a4,   data_ov054_0216e7a4,   data_ov054_0216e7a4,
-    &gWorldMapOamEntries20, gWorldMapOamEntries21, gWorldMapOamEntries22, data_ov054_0216e7a4};
+    &gWorldMapOamEntries0,  gWorldMapOamEntries1,      gWorldMapOamEntries2,      gWorldMapOamEntries3,
+    gWorldMapOamEntries4,   gWorldMapOamEntries5,      gWorldMapOamEntries6,      gWorldMapOamEntries7,
+    gWorldMapOamEntries8,   gWorldMapOamEntries9,      gWorldMapOamEntries10,     gWorldMapOamEntries11,
+    gWorldMapOamEntries12,  gWorldMapOamEntries13,     gWorldMapOamEntries14,     gWorldMapOamEntries15,
+    gWorldMapOamEntries16,  gWorldMapSharedOamEntries, gWorldMapSharedOamEntries, gWorldMapSharedOamEntries,
+    &gWorldMapOamEntries20, gWorldMapOamEntries21,     gWorldMapOamEntries22,     gWorldMapSharedOamEntries};
 WorldMapNodeExit gWorld3Node5Exits[3] = {{0x4, 0x4, 0x43}, {0x7, 0x5, 0x1}, {0xff}};
 WorldMapNodeExit gWorld7Node14Exits[3] = {{0x2, 0xd, 0x43}, {0x5, 0xe, 0x1}, {0xff}};
 WorldMapNodeRevealPosition *gCurrentNodePositionsAndReveals;
@@ -1417,7 +1418,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     gWorldMapFlags = 0;
     gIsMapHandlersEnabled = 0;
     gIsWorldTouchEnabled = 0;
-    data_ov008_020ee3a8 = 0xff;
+    gUnreadRoamingKind = 0xff;
     gIsWorldMapTimerExpired = 0;
     gViewOffsetZScale = 0x1000;
     gCameraShakeAmount = 0;

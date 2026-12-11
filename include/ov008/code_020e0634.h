@@ -123,7 +123,7 @@ extern const u32 gPaletteOffsets[2];
 extern const char gStaffrollMaterialName[11];
 extern const StaffrollTextureEntry gStaffrollTextureEntries[105];
 extern ProcessKindRecord gStaffrollAndEndRecord;
-extern u8 data_ov008_020f146c;
+extern u8 gEndStateGateFlag;
 
 s32 ComputeFirstFlaggedTextureEntry(void);
 s32 ComputeNextFlaggedTextureEntry(s16 previousIndex);

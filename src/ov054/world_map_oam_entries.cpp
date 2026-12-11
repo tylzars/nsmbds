@@ -20,7 +20,7 @@ extern "C" OamSourceEntry gWorldMapDigit8Entries[2] = {{0x80f8, 8}, {0x180f9, 0x
 extern "C" OamSourceEntry gWorldMapOamEntries2[2] = {{0x41f700f7, 0x100b}, {0x41f800f8, 0xffff100b}};
 extern "C" OamSourceEntry gWorldMapOamEntries1[2] = {{0x41f700f7, 0x100a}, {0x41f800f8, 0xffff100a}};
 extern "C" OamSourceEntry gWorldMapDigit9Entries[2] = {{0x80f8, 9}, {0x180f9, 0xffff0009}};
-extern "C" OamSourceEntry data_ov054_0216e7a4[2] = {{0x41f700f7, 0x3016}, {0x41f800f8, 0xffff3017}};
+extern "C" OamSourceEntry gWorldMapSharedOamEntries[2] = {{0x41f700f7, 0x3016}, {0x41f800f8, 0xffff3017}};
 extern "C" OamSourceEntry gWorldMapDigit7Entries[2] = {{0x80f8, 7}, {0x180f9, 0xffff0007}};
 extern "C" OamSourceEntry gWorldMapDigit6Entries[2] = {{0x80f8, 6}, {0x180f9, 0xffff0006}};
 extern "C" OamSourceEntry gWorldMapDigit2Entries[2] = {{0x80f8, 2}, {0x180f9, 0xffff0002}};
@@ -78,7 +78,7 @@ extern "C" OamSourceEntry *gWorldMapDigitEntryLists[47] = {gWorldMapDigit0Entrie
                                                            gWorldMapOamEntries10,
                                                            gWorldMapOamEntries11,
                                                            gWorldMapOamEntries15,
-                                                           data_ov054_0216e7a4,
+                                                           gWorldMapSharedOamEntries,
                                                            gWorldMapOamEntries12,
                                                            gWorldMapOamEntries16,
                                                            gWorldMapOamEntries13,

@@ -804,7 +804,7 @@ gStoredPowerSourceEntries5 kind:data(any) addr:0x0216e77c
 gStoredPowerSourceEntries4 kind:data(any) addr:0x0216e784
 gWorldMapOamEntries0 kind:data(any) addr:0x0216e78c
 gWorldMapOamEntries15 kind:data(any) addr:0x0216e794
-data_ov054_0216e7a4 kind:data(any) addr:0x0216e7a4
+gWorldMapSharedOamEntries kind:data(any) addr:0x0216e7a4
 gWorldMapOamEntries12 kind:data(any) addr:0x0216e7b4
 gWorldMapOamEntries13 kind:data(any) addr:0x0216e7c4
 gWorldMapDigit2Entries kind:data(any) addr:0x0216e7d4

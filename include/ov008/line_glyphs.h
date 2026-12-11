@@ -89,7 +89,7 @@ extern s32 gGlyphTileIndices[];
 extern s32 gGlyphWavePhaseOrSpeed[];
 extern s32 gGlyphWavePeriods[];
 extern s32 gGlyphDistances[];
-extern u8 data_ov008_020f1468;
+extern u8 gUnreadFirstAnimationStarted;
 
 void StartSubBlendFade(void);
 BOOL AdvanceLinesFlyOff(void);
@@ -104,7 +104,7 @@ void UpdateGlyphOffsetsAndLevel(s32 glyphIndex);
 void AddSineToLineGlyphOffsetY(s32 lineIndex, s32 isDistanceLimited);
 BOOL AdvanceToNextGroup(void);
 void StartGroupLines(s32 groupIndex);
-void AddLineGlyphs(s32 homeY, u8 *text, s32 c);
+void AddLineGlyphs(s32 homeY, u8 *text, s32 unusedValue);
 s32 ComputeTextWidth(u8 *text, s32 count);
 s32 GetGlyphWidth(u32 code);
 s32 GetGlyphLeftShift(u32 code);

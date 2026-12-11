@@ -30,7 +30,7 @@ s32 StaffrollAndEnd::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x200, gProcessHeap) == 0) {
         return 0;
     }
-    data_ov008_020f146c = 0;
+    gEndStateGateFlag = 0;
     RefreshTextureCountsFromFlags();
     mStaffroll.InitBuffersAndEnterState();
     mEndKpjr.InitPosAndStartAnimation();
@@ -246,7 +246,7 @@ inline StaffrollBoolFn Staffroll::NopTryEnterStateFunc() {
     return &Staffroll::NopTryEnterState;
 }
 s32 gTextureFrameCount = 1;
-u8 data_ov008_020f1468 __attribute__((aligned(4)));
+u8 gUnreadFirstAnimationStarted __attribute__((aligned(4)));
 inline StaffrollVoidFn Staffroll::NopStateHandlerFunc() {
     return &Staffroll::NopStateHandler;
 }
@@ -351,7 +351,7 @@ void Staffroll::AdvanceTextureState() {
     }
     if (IsAnyUploadQueued() == 0 && mUploadFrames >= 5) {
         if (mPastLastEntry != 0) {
-            data_ov008_020f146c = 1;
+            gEndStateGateFlag = 1;
         }
         mUploadPending = 0;
         mStaffrollNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -446,7 +446,7 @@ BOOL EndKp::NopTryEnterState() {
 }
 
 void EndKp::AdvanceInitialState() {
-    if (data_ov008_020f146c != 0) {
+    if (gEndStateGateFlag != 0) {
         TryEnterState(1);
     }
 }
@@ -462,7 +462,7 @@ void EndKp::AdvanceFollowPosUntilFlagClear() {
     mPos.x = position->x;
     mPos.y = position->y;
     mPos.z = position->z;
-    if (data_ov008_020f146c == 0 && TryEnterState(2) != 0) {
+    if (gEndStateGateFlag == 0 && TryEnterState(2) != 0) {
         return;
     }
     mModelAndAnimation.AdvanceAnimationBlend();
@@ -475,7 +475,7 @@ BOOL EndKp::StartFirstAnimationOnce() {
 }
 
 void EndKp::AdvanceAnimationUntilFlagSet() {
-    if (data_ov008_020f146c != 0 && TryEnterState(3) != 0) {
+    if (gEndStateGateFlag != 0 && TryEnterState(3) != 0) {
         return;
     }
     mModelAndAnimation.AdvanceAnimationBlend();
@@ -539,7 +539,7 @@ void EndKp::AdvanceFollowPosAndTransition() {
         return;
     }
     StartChoicePanelAndSetProgressFlag();
-    data_ov008_020f146c = 0;
+    gEndStateGateFlag = 0;
     mTransitionFinished = 1;
 }
 
@@ -606,7 +606,7 @@ BOOL EndKpjr::TryEnterState(s32 state) {
 
 inline Vector::Vector() {}
 Vector gEndKpjrPos;
-u8 data_ov008_020f146c __attribute__((aligned(4)));
+u8 gEndStateGateFlag __attribute__((aligned(4)));
 inline StaffrollBoolFn Staffroll::InitModelTextureFunc() {
     return &Staffroll::InitModelTexture;
 }
@@ -631,7 +631,7 @@ BOOL EndKpjr::NopTryEnterState() {
 }
 
 void EndKpjr::AdvanceInitialState() {
-    if (data_ov008_020f146c != 0) {
+    if (gEndStateGateFlag != 0) {
         TryEnterState(1);
     }
 }
@@ -648,7 +648,7 @@ void EndKpjr::AdvanceMoveSoundAndNextState() {
         StartSoundId(SE_OBJ_KOOPA_CORPSE, &mPos);
     }
     if (mState == 1 && (u16) (mModelAndAnimation.mFrameIndexCounter.mFramePosition >> 12) == 0 && mPos.x >= 0x80000) {
-        data_ov008_020f146c = 0;
+        gEndStateGateFlag = 0;
         TryEnterState(2);
         return;
     }
@@ -659,7 +659,7 @@ void EndKpjr::AdvanceMoveSoundAndNextState() {
 BOOL EndKpjr::StartFirstAnimationOnceAndSetFlag() {
     mModelAndAnimation.StartAnimationBlend(0, 4, 0x40000000, 0x1000, 0);
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
-    data_ov008_020f1468 = 1;
+    gUnreadFirstAnimationStarted = 1;
     return TRUE;
 }
 
@@ -675,7 +675,7 @@ void EndKpjr::AdvanceAnimationAndSoundUntilEnd() {
 
 BOOL EndKpjr::TryStartSecondAnimationAndSetFlag() {
     if (StartSecondAnimation() != 0) {
-        data_ov008_020f146c = 1;
+        gEndStateGateFlag = 1;
         return TRUE;
     }
     return FALSE;

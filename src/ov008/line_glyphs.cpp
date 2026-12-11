@@ -1213,7 +1213,7 @@ void DrawGlyphs(void) {
     }
 }
 
-void AddLineGlyphs(s32 homeY, u8 *text, s32 c) {
+void AddLineGlyphs(s32 homeY, u8 *text, s32 unusedValue) {
     s32 glyphX = 128 - (ComputeTextWidth(text, 40) >> 1);
     s32 rowDistance = homeY - 88;
     s32 i;

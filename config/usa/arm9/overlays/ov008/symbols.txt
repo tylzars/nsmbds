@@ -674,7 +674,7 @@ __sinit_code_020e2b48.cpp kind:function(arm,size=0x4) addr:0x020e57e0 local
 .p__sinit_code_020e0634.cpp kind:data(word) addr:0x020e5808 local
 .p__sinit_code_020e1cac.cpp kind:data(word) addr:0x020e580c local
 .p__sinit_code_020e2b48.cpp kind:data(word) addr:0x020e5810 local
-data_ov008_020e5820 kind:data(any) addr:0x020e5820
+gSaveSlotSceneRecord kind:data(any) addr:0x020e5820
 gWorldSelectSceneRecord kind:data(any) addr:0x020e5878
 gWorldSelectCameraRecord kind:data(any) addr:0x020e58d0
 @1473 kind:data(any) addr:0x020e58d8 local
@@ -1273,7 +1273,7 @@ gWindowDrawMode kind:bss(size=0x1) addr:0x020ee398
 gIsRequirementMet kind:bss(size=0x1) addr:0x020ee39c
 gDisplayedValueDrawMode kind:bss(size=0x1) addr:0x020ee3a0
 gSelectedChoiceIndex kind:bss(size=0x1) addr:0x020ee3a4
-data_ov008_020ee3a8 kind:bss(size=0x1) addr:0x020ee3a8
+gUnreadRoamingKind kind:bss(size=0x1) addr:0x020ee3a8
 gIsTargetFromCameraHorizontal kind:bss(size=0x1) addr:0x020ee3ac
 gBuildingIndex kind:bss(size=0x1) addr:0x020ee3b0
 gCurrentPaths kind:bss addr:0x020ee3b4
@@ -1372,8 +1372,8 @@ gRippleGlyphAngles kind:bss addr:0x020f0064
 gRippleGlyphSpeeds kind:bss addr:0x020f0464
 gRippleGlyphDisplacements kind:bss(size=0x800) addr:0x020f0c64
 gTransitionFramesStarted kind:bss(size=0x1) addr:0x020f1464
-data_ov008_020f1468 kind:bss(size=0x1) addr:0x020f1468
-data_ov008_020f146c kind:bss(size=0x1) addr:0x020f146c
+gUnreadFirstAnimationStarted kind:bss(size=0x1) addr:0x020f1468
+gEndStateGateFlag kind:bss(size=0x1) addr:0x020f146c
 _ZGVv1$2306 kind:bss addr:0x020f1470 local
 _ZGVv1$1941 kind:bss addr:0x020f1474 local
 _ZGVv1$2116 kind:bss addr:0x020f1478 local
