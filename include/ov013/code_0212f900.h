@@ -15,7 +15,7 @@ class KoopaNew;
 
 typedef BOOL (KoopaNew::*KoopaNewBoolNoArgFn)();
 
-struct Unk0212f900A {
+struct KoopaNewFnWordsView {
     union {
         KoopaNewBoolNoArgFn mFunc;
         struct {

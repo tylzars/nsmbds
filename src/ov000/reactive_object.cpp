@@ -1374,9 +1374,9 @@ u32 AddStrikeAtTile(s32 strikeX, s32 strikeY) {
     startPos.z = 0;
     for (i = 0; i < 10; i++) {
         if (gTileStrikeEntries[i].mObjectId == 0) {
-            gTileStrikeEntries[i].mObjectId =
-                ((Unk0209dab8A *) CreateWithStartValues(PROCESS_KIND_COUNTDOWN_TIMER, 0, &startPos, NULL, NULL, NULL))
-                    ->mId;
+            gTileStrikeEntries[i].mObjectId = ((CreatedObjectView *) CreateWithStartValues(
+                                                   PROCESS_KIND_COUNTDOWN_TIMER, 0, &startPos, NULL, NULL, NULL))
+                                                  ->mId;
             gTileStrikeEntries[i].mPosX = strikeX;
             gTileStrikeEntries[i].mPosY = strikeY;
             gTileStrikeEntries[i].mCallCount = 1;
@@ -1431,7 +1431,7 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 c, s32 tableKind, u8 e, u8 f, s8 
     u32 originalTileCode;
     ReactiveObject *slotObject;
     Vector *slotObjectPos;
-    Unk0209dab8A *createdObject;
+    CreatedObjectView *createdObject;
     u16 tileValue;
     posX &= gWrapMask;
     if (slot == -1) {
@@ -1504,7 +1504,7 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 c, s32 tableKind, u8 e, u8 f, s8 
     tilePos.x = posX;
     tilePos.y = posY;
     tilePos.z = 0;
-    createdObject = (Unk0209dab8A *) CreateWithStartValues(
+    createdObject = (CreatedObjectView *) CreateWithStartValues(
         0xf0,
         ((originalTileCode >= 0x30) ? 0x800000 : 0) |
             ((c & 31) | r << 31 | (tableKind & 7) << 5 | k2 | k1 | slot << 16 | k5 | k6),
@@ -1568,9 +1568,9 @@ void ClearTileCreateCoin(u32 posX, u32 posY, s32 slotIndex) {
     CreateWithStartValues(PROCESS_KIND_COIN, (((u8) slotIndex & 0xf) << 12) | 9, &coinPos, NULL, NULL, NULL);
 }
 
-Unk0209dab8A *ReactiveObject::CreateContentObjectBySlotSide(Vector *position, u32 contentIndex, u32 slot,
-                                                            u32 startValues, u8 e, u8 f) {
-    Unk0209dab8A *createdObject;
+CreatedObjectView *ReactiveObject::CreateContentObjectBySlotSide(Vector *position, u32 contentIndex, u32 slot,
+                                                                 u32 startValues, u8 e, u8 f) {
+    CreatedObjectView *createdObject;
     s32 k;
     Vector *slotPositionPtr = &GetObjectBySlot(slot)->mPos;
     Vector slotPositionCopy = *slotPositionPtr;
@@ -1582,8 +1582,8 @@ Unk0209dab8A *ReactiveObject::CreateContentObjectBySlotSide(Vector *position, u3
     if (f != 0) {
         startValues |= 0x1000;
     }
-    createdObject =
-        (Unk0209dab8A *) CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, startValues, position, NULL, NULL, NULL);
+    createdObject = (CreatedObjectView *) CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, startValues, position,
+                                                                NULL, NULL, NULL);
     if (contentObjectCode == 2) {
         StartSoundId(SE_OBJ_GET_COIN, &mPos);
     } else if (contentObjectCode == 5) {
@@ -1594,13 +1594,13 @@ Unk0209dab8A *ReactiveObject::CreateContentObjectBySlotSide(Vector *position, u3
     return createdObject;
 }
 
-Unk0209dab8A *ReactiveObject::CreateContentObjectWithSound(Vector *position, u32 contentIndex, u32 slot,
-                                                           u32 startValues, u8 e) {
-    Unk0209dab8A *createdObject;
+CreatedObjectView *ReactiveObject::CreateContentObjectWithSound(Vector *position, u32 contentIndex, u32 slot,
+                                                                u32 startValues, u8 e) {
+    CreatedObjectView *createdObject;
     u32 contentObjectCode = gContentObjectCodes[contentIndex];
     startValues = startValues | contentObjectCode | (e << 31) | (slot << 16) | 0x1000;
-    createdObject =
-        (Unk0209dab8A *) CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, startValues, position, NULL, NULL, NULL);
+    createdObject = (CreatedObjectView *) CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, startValues, position,
+                                                                NULL, NULL, NULL);
     if (contentObjectCode == 2) {
         StartSoundId(SE_OBJ_GET_COIN, &mPos);
     } else if (contentObjectCode == 5) {

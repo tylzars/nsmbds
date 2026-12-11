@@ -36,7 +36,7 @@ inline SubScreenAnimationFn SubScreenAnimation::AdvanceFirstApproachFunc() {
 }
 
 OamSourceEntry gFirstPartEntries[2] = {{{0x1f840f8}, {0x24}}, {{0x41f800e8}, {0xffff0026}}};
-Unk0203974c gAnimationTables = {gTargetFrames, 8, gSecondMarkerFrames, 2};
+EntryTablePair gAnimationTables = {gTargetFrames, 8, gSecondMarkerFrames, 2};
 Unk02039774 gSecondMarkerFrames[2] = {{&gSecondMarkerFirstEntry, 0xc, 0}, {&gSecondMarkerSecondEntry, 0xc, 0}};
 OamSourceEntry gSecondPartEntries[3] = {{{0x81d040f8}, {0x0}}, {{0x81f040f8}, {0x8}}, {{0x801040f8}, {0xffff0010}}};
 Unk02039774 gTargetFrames[8] = {

@@ -55,14 +55,14 @@ struct Unk02039774 {
     /* 08 */ s32 mUnk_08;
 };
 
-struct Unk0203974c {
+struct EntryTablePair {
     /* 00 */ const Unk02039774 *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ const Unk02039774 *mUnk_08;
     /* 0c */ s32 mUnk_0c;
 };
 
-extern Unk0203974c gAnimationTables;
+extern EntryTablePair gAnimationTables;
 extern OamSourceEntry *gSubScreenEntryLists[7];
 
 void SetSecondLayoutSet(Unk02055978 *a, LayoutFile *layoutFile, void *rectTable);

@@ -68,7 +68,7 @@ class SlotPlayer;
 
 class Vector;
 
-struct Unk0209dab8A;
+struct CreatedObjectView;
 
 struct TileBoundsRecord;
 
@@ -235,8 +235,8 @@ public:
     u8 IsRightOfOther(ReactiveObject *other);
     void RemoveCoinsCreateSecondPickupCoin(BOOL a, BOOL b);
     void AddTransientAtOffsetToPool(s32 offsetX, s32 offsetY, u32 c);
-    Unk0209dab8A *CreateContentObjectWithSound(Vector *position, u32 b, u32 slot, u32 startValues, u8 e);
-    Unk0209dab8A *CreateContentObjectBySlotSide(Vector *position, u32 b, u32 slot, u32 startValues, u8 e, u8 f);
+    CreatedObjectView *CreateContentObjectWithSound(Vector *position, u32 b, u32 slot, u32 startValues, u8 e);
+    CreatedObjectView *CreateContentObjectBySlotSide(Vector *position, u32 b, u32 slot, u32 startValues, u8 e, u8 f);
     BOOL func_ov000_0209ec28(s32 a, s32 b, s32 c, u8 d, u8 e);
     SlotPlayer *FindNearestSlotObject(void *horizontalOut, void *verticalOut);
     BOOL IsAnySlotObjectInSameRect();
@@ -350,7 +350,7 @@ void ClearCoinPositionsWrapper(void);
 
 class Process;
 
-struct Unk0209dab8A {
+struct CreatedObjectView {
     /* 000 */ u8 pad_000[4];
     /* 004 */ s32 mId;
     /* 008 */ u8 pad_008[0x412];

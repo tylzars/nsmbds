@@ -23,7 +23,7 @@ struct TouchRecord {
     /* 03 */ u8 mY;
 };
 
-struct Unk02021654 {
+struct TouchSource {
     /* 00 */ u8 pad_00[4];
     /* 04 */ TouchData mTouch;
 };
@@ -110,7 +110,7 @@ extern s32 gStripPointCount;
 extern u32 gStripTexturePaletteBase;
 extern Vector gStripScale;
 extern TouchRecord gTouchRecords[];
-extern Unk02021654 *gTouchSources[];
+extern TouchSource *gTouchSources[];
 
 extern "C" {}
 
