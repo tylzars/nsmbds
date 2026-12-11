@@ -105,7 +105,7 @@ u16 CopyMicSamples() {
 
             case MICROPHONE_SAMPLE_TYPE_COPY_HALFWORDS_FOURTH:
                 halfwordDestination = (s16 *) gMicState.mCopyBuffer;
-                sourcePtrAddress = (s16 **) (&data_ov127_020b88d8);
+                sourcePtrAddress = (s16 **) (&gMicReadPtr);
                 break;
         }
 
@@ -114,7 +114,7 @@ u16 CopyMicSamples() {
                 case MICROPHONE_SAMPLE_TYPE_COPY_BYTES_FIRST:
 
                 case MICROPHONE_SAMPLE_TYPE_COPY_BYTES_SECOND:
-                    *byteDestination = *(data_ov127_020b88d8++);
+                    *byteDestination = *(gMicReadPtr++);
                     sampleValue = *(byteDestination++);
                     break;
 
@@ -133,8 +133,7 @@ u16 CopyMicSamples() {
             micState = &gMicState;
             flagsLoaded = micState->mPeakFlags;
             flagsCopy = flagsLoaded;
-            if (gMicState.mPeakFlags & PEAK_FLAG_TRACK_INDEX ||
-                flagsCopy & PEAK_FLAG_TRACK_AMPLITUDE) {
+            if (gMicState.mPeakFlags & PEAK_FLAG_TRACK_INDEX || flagsCopy & PEAK_FLAG_TRACK_AMPLITUDE) {
                 s16 amplitude = (sampleValue < 0) ? (-sampleValue) : (sampleValue);
                 if (peakAmplitude < amplitude) {
                     flagsReread = gMicState.mPeakFlags;

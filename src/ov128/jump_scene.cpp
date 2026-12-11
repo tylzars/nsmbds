@@ -143,24 +143,24 @@ void JumpScene::EnterScroll() {
 
 void JumpScene::AdvanceScrollAndLatestValue() {
     s32 previousScore = gScore;
-    s32 b = 0;
+    s32 isFloaterDue = 0;
     mScrollY += mScrollYPerCall;
     switch (gActiveFloaterCount) {
         case 0:
-            b = 1;
+            isFloaterDue = 1;
             break;
         case 1:
-            if (ApproachTargetValueHalfword(&mTimer, b, 2)) {
-                b = 1;
+            if (ApproachTargetValueHalfword(&mTimer, isFloaterDue, 2)) {
+                isFloaterDue = 1;
             }
             break;
         default:
-            if (ApproachTargetValueHalfword(&mTimer, b, 1)) {
-                b = 1;
+            if (ApproachTargetValueHalfword(&mTimer, isFloaterDue, 1)) {
+                isFloaterDue = 1;
             }
             break;
     }
-    if (b != 0 && gActiveFloaterCount < gFloaterCount) {
+    if (isFloaterDue != 0 && gActiveFloaterCount < gFloaterCount) {
         if (gScore > 9) {
             StartParkedFloaterFromLateRecords();
         } else {

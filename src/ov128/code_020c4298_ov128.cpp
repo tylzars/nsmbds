@@ -121,18 +121,22 @@ Ribbon *TryAllocRibbonFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint
         if (gRibbons[slot].mStatus == 0) {
             for (s32 otherSlot = 0; otherSlot < 4; otherSlot++) {
                 if (slot != otherSlot && gRibbons[otherSlot].mStatus == 1) {
-                    TouchPoint n = secondPoint->ComputeDifference(firstPoint);
-                    TouchPoint o = gRibbons[otherSlot].mFirstPoint.ComputeDifference(firstPoint);
-                    TouchPoint p = gRibbons[otherSlot].mSecondPoint.ComputeDifference(firstPoint);
-                    if ((n.mPosX * o.mPosY - n.mPosY * o.mPosX) * (n.mPosX * p.mPosY - n.mPosY * p.mPosX) <= 0) {
+                    TouchPoint edgeVector = secondPoint->ComputeDifference(firstPoint);
+                    TouchPoint firstEndVector = gRibbons[otherSlot].mFirstPoint.ComputeDifference(firstPoint);
+                    TouchPoint secondEndVector = gRibbons[otherSlot].mSecondPoint.ComputeDifference(firstPoint);
+                    if ((edgeVector.mPosX * firstEndVector.mPosY - edgeVector.mPosY * firstEndVector.mPosX) *
+                            (edgeVector.mPosX * secondEndVector.mPosY - edgeVector.mPosY * secondEndVector.mPosX) <=
+                        0) {
                         TouchPoint otherRibbonDelta =
                             gRibbons[otherSlot].mSecondPoint.ComputeDifference(&gRibbons[otherSlot].mFirstPoint);
-                        n = otherRibbonDelta;
+                        edgeVector = otherRibbonDelta;
                         TouchPoint firstPointOffset = firstPoint->ComputeDifference(&gRibbons[otherSlot].mFirstPoint);
-                        o = firstPointOffset;
+                        firstEndVector = firstPointOffset;
                         TouchPoint secondPointOffset = secondPoint->ComputeDifference(&gRibbons[otherSlot].mFirstPoint);
-                        p = secondPointOffset;
-                        if ((n.mPosX * o.mPosY - n.mPosY * o.mPosX) * (n.mPosX * p.mPosY - n.mPosY * p.mPosX) <= 0) {
+                        secondEndVector = secondPointOffset;
+                        if ((edgeVector.mPosX * firstEndVector.mPosY - edgeVector.mPosY * firstEndVector.mPosX) *
+                                (edgeVector.mPosX * secondEndVector.mPosY - edgeVector.mPosY * secondEndVector.mPosX) <=
+                            0) {
                             return NULL;
                         }
                     }

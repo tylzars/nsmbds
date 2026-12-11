@@ -1312,7 +1312,7 @@ gFallMarkerImages kind:bss addr:0x020b881c
 @1021 kind:bss addr:0x020b8820 local
 gFallMarkers kind:bss(size=0x78) addr:0x020b882c
 gMicState kind:bss(size=0x40) addr:0x020b88a4
-data_ov127_020b88d8 kind:bss addr:0x020b88d8
+gMicReadPtr kind:bss addr:0x020b88d8
 gMicLevel kind:bss(size=0x1) addr:0x020b88e4
 gMicPeakAmplitude kind:bss addr:0x020b88e8
 gAnalysisMicState kind:bss addr:0x020b88ec

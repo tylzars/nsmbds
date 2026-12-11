@@ -4495,7 +4495,7 @@ alias data_0203bd40 _ZTV23ScreenTransitionProcess 8
 alias data_ov008_020e9958 _ZTV12RoamingModel 8
 alias data_ov129_021188b4 _ZTV18EntriesAndCounters 8
 alias data_ov129_0211b508 _ZTV9MultiBall 8
-alias data_ov127_020b88d8 gMicState 0x34
+alias gMicReadPtr gMicState 0x34
 alias data_02085260 _ZTV7Process 8
 alias data_020802bd data_020802bc 1
 alias data_020802be data_020802bc 2

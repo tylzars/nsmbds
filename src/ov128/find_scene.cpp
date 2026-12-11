@@ -1407,16 +1407,16 @@ void FindScene::RefreshCircleWindowEdges(s32 windowIndex) {
     s32 leftEdge;
     s32 rightEdge;
     s32 mirrorLine;
-    s32 v9;
+    s32 i;
     s32 diameter;
     tableIndex = (gShownWindowEdgeTableIndex == 0) ? (1) : (0);
     radiusPixels = mCircleWindow[windowIndex].mRadius >> 12;
     WindowEdgeRow *edgeRows = gWindowEdgeTables[tableIndex];
     lineIndex = 0;
     while (lineIndex < 96) {
-        v9 = 96 - radiusPixels;
+        i = 96 - radiusPixels;
         diameter = radiusPixels * 2;
-        if (v9 <= lineIndex) {
+        if (i <= lineIndex) {
             leftEdge = (mCircleCenterX >> 12) -
                        (halfWidth = ComputeSquareRoot(
                             (s64) ((diameter - (lineOffset = lineIndex - 96 + radiusPixels)) * lineOffset)));
@@ -1437,9 +1437,9 @@ void FindScene::RefreshCircleWindowEdges(s32 windowIndex) {
     }
 
     mirrorLine = 95;
-    for (v9 = 0; v9 < 96; v9++, mirrorLine--) {
-        edgeRows[v9 + 96].mFirstLeftEdge = edgeRows[mirrorLine].mFirstLeftEdge;
-        edgeRows[v9 + 96].mFirstRightEdge = edgeRows[mirrorLine].mFirstRightEdge;
+    for (i = 0; i < 96; i++, mirrorLine--) {
+        edgeRows[i + 96].mFirstLeftEdge = edgeRows[mirrorLine].mFirstLeftEdge;
+        edgeRows[i + 96].mFirstRightEdge = edgeRows[mirrorLine].mFirstRightEdge;
     }
 
     FlushCacheRangeOrAll(gWindowEdgeTables, 1536);
@@ -1453,10 +1453,10 @@ void WriteCircleWindowFirstLine(void) {
 
 void WriteCircleWindowNextLine(void) {
     u32 nextLine;
-    u32 a;
-    a = (u32) gWordBase;
-    a = (s32) a;
-    ((u32 *) (a + 0x3000))[0x3fe] = ((u32 *) ((u32) gWordBase + 0x3000))[0x3fe] | 2;
+    u32 baseAddress;
+    baseAddress = (u32) gWordBase;
+    baseAddress = (s32) baseAddress;
+    ((u32 *) (baseAddress + 0x3000))[0x3fe] = ((u32 *) ((u32) gWordBase + 0x3000))[0x3fe] | 2;
     nextLine = reg_GX_VCOUNT + 1;
     if ((s32) nextLine >= 192) {
         WriteCircleWindowFirstLine();

@@ -265,14 +265,14 @@ void DropBinScene::AdvanceFinishAfterTimerOrTouch() {
         return;
     }
     mTimer--;
-    s32 isTouchDownChanged = 0;
+    BOOL isTouchDownChanged = FALSE;
     u8 touchRecordIndex = gTouchRecordIndex;
     if (gTouchRecords[touchRecordIndex].mDown != 0) {
         if (gTouchRecords[touchRecordIndex].mDownChanged != 0) {
-            isTouchDownChanged = 1;
+            isTouchDownChanged = TRUE;
         }
     }
-    if (isTouchDownChanged != 0 && mTimer <= 128) {
+    if (isTouchDownChanged != FALSE && mTimer <= 128) {
         mTimer = 0;
         StartSound2(NCS_SE_SYS_TITLE_BUTTON);
     } else if (mTimer < 128) {
@@ -655,14 +655,14 @@ void DropBinScene::AdvanceBinImageAndHandleTouch(s32 binIndex) {
     if (mState != DROP_BIN_SCENE_STATE_DROPS_BINS_UNTIL_ALL_TOUCHED) {
         return;
     }
-    s32 isTouchDownChanged = 0;
+    BOOL isTouchDownChanged = FALSE;
     u8 touchRecordIndex = gTouchRecordIndex;
     if (gTouchRecords[touchRecordIndex].mDown != 0) {
         if (gTouchRecords[touchRecordIndex].mDownChanged != 0) {
-            isTouchDownChanged = 1;
+            isTouchDownChanged = TRUE;
         }
     }
-    if (isTouchDownChanged == 0) {
+    if (isTouchDownChanged == FALSE) {
         return;
     }
     s32 touchOffsetX = gTouchRecords[touchRecordIndex].mX - (mBins[binIndex].mPosX >> 12);
@@ -737,13 +737,13 @@ void DropBinScene::DrawBinsAndCounts() {
         s32 isClearActive = binState == BIN_STATE_CLEAR_ACTIVE ? 1 : 0;
         s32 posXPixels = mBins[i].mPosX >> 12;
         s32 posYPixels = mBins[i].mPosY >> 12;
-        s32 e = mState == DROP_BIN_SCENE_STATE_FINISH_AFTER_TIMER_OR_TOUCH ? 1 : 0;
+        s32 drawPriority = mState == DROP_BIN_SCENE_STATE_FINISH_AFTER_TIMER_OR_TOUCH ? 1 : 0;
         if (binState == BIN_STATE_CLEAR_ACTIVE) {
-            e = 1;
+            drawPriority = 1;
         }
         if (mState != DROP_BIN_SCENE_STATE_FINISH_AFTER_TIMER_OR_TOUCH) {
             if (mBins[i].mIsShown != 0) {
-                DrawEntriesOnBoth(gDropBinClearEntryTable[isClearActive], posXPixels, posYPixels, -1, e);
+                DrawEntriesOnBoth(gDropBinClearEntryTable[isClearActive], posXPixels, posYPixels, -1, drawPriority);
             }
         } else if (mBins[i].mIsTouched == 0 && mBins[i].mDropCount != 0) {
             DrawNumberUncapped(posXPixels, posYPixels, mBins[i].mDropCount, 0, -1, 0, 0);

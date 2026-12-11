@@ -96,22 +96,22 @@ s32 PairScene::DrawObject() {
     return 1;
 }
 
-void PairScene::ResetForStartCode(s32 a) {
+void PairScene::ResetForStartCode(s32 startCode) {
     ResetCardsAndCounters();
-    s32 v1 = 0;
-    mState = v1;
+    s32 mistakeLimit = 0;
+    mState = mistakeLimit;
     if (gLiveObject != NULL) {
-        v1 = gLiveObject->mTargetAmount;
+        mistakeLimit = gLiveObject->mTargetAmount;
     }
-    if (v1 >= 3) {
-        v1 = 3;
+    if (mistakeLimit >= 3) {
+        mistakeLimit = 3;
     }
     ResetSlots();
     gSignedNumberEnabled = 1;
-    mMistakeLimit = v1;
+    mMistakeLimit = mistakeLimit;
 }
 
-BOOL PairScene::TryAllowSceneFinish(s32 a) {
+BOOL PairScene::TryAllowSceneFinish(s32 callerState) {
     if (mState == PAIR_STATE_RESULT_STEP && mStep == PAIR_RESULT_STEP_TIMER_THEN_CHANGE_TALLY) {
         if (mDealer.IsReady() == 0) {
             return FALSE;
@@ -736,7 +736,7 @@ void PairScene::AdvanceCardToSlot(s32 cardIndex) {
     mCards[cardIndex].mState = PAIR_CARD_STATE_IDLE;
 }
 
-void PairScene::NopCardStateHandler(s32 a) {}
+void PairScene::NopCardStateHandler(s32 cardIndex) {}
 
 void PairScene::AdvanceCardUntilPressed(s32 cardIndex) {
     if (mOpenedCount >= 2) {
@@ -781,7 +781,7 @@ void PairScene::AdvanceCardOpen(s32 cardIndex) {
     }
 }
 
-void PairScene::NopOpenedIdleCardStateHandler(s32 a) {}
+void PairScene::NopOpenedIdleCardStateHandler(s32 cardIndex) {}
 
 void PairScene::AdvanceCardClose(s32 cardIndex) {
     mCards[cardIndex].mImageShownFrames++;
@@ -967,7 +967,7 @@ void PairScene::AdvanceMistakeIconFly(s32 iconIndex) {
     mMistakeIcons[iconIndex].mState = PAIR_MISTAKE_ICON_STATE_IDLE;
 }
 
-void PairScene::NopIconStateHandler(s32 a) {}
+void PairScene::NopIconStateHandler(s32 iconIndex) {}
 
 void PairScene::HideTouchPrompt() {
     mIsPromptBlinking = 0;

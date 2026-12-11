@@ -419,10 +419,10 @@ void LaneBridgeScene::SetupLayout() {
     if (mCurrentValue > LANE_BRIDGE_SCENE_CURRENT_VALUE_MAX) {
         mCurrentValue = LANE_BRIDGE_SCENE_CURRENT_VALUE_MAX;
     }
-    s32 isRandomLayout = 0;
+    BOOL isRandomLayout = FALSE;
     s32 layoutIndex = mRoundIndex;
     if (layoutIndex >= 10) {
-        isRandomLayout = 1;
+        isRandomLayout = TRUE;
         layoutIndex = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 5 >> 15) + 4;
         if (layoutIndex == mLayoutIndex) {
             layoutIndex = 9;
@@ -484,7 +484,7 @@ void LaneBridgeScene::SetupLayout() {
     for (i = 0; i < 11; i++) {
         skipFlags[i] = 0;
     }
-    if (isRandomLayout == 1) {
+    if (isRandomLayout == TRUE) {
         switch (gLayouts[mLayoutIndex].mUpperBridgeKind) {
             case 0:
                 break;
@@ -1185,13 +1185,13 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
 }
 
 void LaneBridgeScene::RefreshSpeedUpFromTouch() {
-    s32 isNewTouch = 0;
+    BOOL isNewTouch = FALSE;
     if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
         if (gTouchRecords[gTouchRecordIndex].mDownChanged != 0) {
-            isNewTouch = 1;
+            isNewTouch = TRUE;
         }
     }
-    if (isNewTouch != 0) {
+    if (isNewTouch != FALSE) {
         mIsTouchInSpeedZone = 0;
         mSpeedUpHoldFrames = 0;
     }

@@ -284,18 +284,18 @@ void DiceScene::AdvanceStateAndDice() {
             s32 touchX = gTouchRecords[touchPosIndex].mX;
             s32 touchY = gTouchRecords[touchPosIndex].mY;
             if (mTouchDice->DoesEveryDieHaveState(DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) != 0) {
-                s32 f = touchX - 128;
-                if (f < 0) {
-                    f = -f;
+                s32 centerDistance = touchX - 128;
+                if (centerDistance < 0) {
+                    centerDistance = -centerDistance;
                 }
-                if (f >= 72) {
+                if (centerDistance >= 72) {
                     break;
                 }
-                f = touchY - 88;
-                if (f < 0) {
-                    f = -f;
+                centerDistance = touchY - 88;
+                if (centerDistance < 0) {
+                    centerDistance = -centerDistance;
                 }
-                if (f >= 20) {
+                if (centerDistance >= 20) {
                     break;
                 }
                 gConfirmEvent = 1;
@@ -307,18 +307,18 @@ void DiceScene::AdvanceStateAndDice() {
                 s32 tallyCount = (gLiveObject != NULL) ? (gLiveObject->mTallyCount) : (0);
                 SetTableFirstTwoIfLive(targetAmount, tallyCount);
             } else {
-                s32 f = touchX - 128;
-                if (f < 0) {
-                    f = -f;
+                s32 centerDistance = touchX - 128;
+                if (centerDistance < 0) {
+                    centerDistance = -centerDistance;
                 }
-                if (f >= 72) {
+                if (centerDistance >= 72) {
                     break;
                 }
-                f = touchY - 88;
-                if (f < 0) {
-                    f = -f;
+                centerDistance = touchY - 88;
+                if (centerDistance < 0) {
+                    centerDistance = -centerDistance;
                 }
-                if (f >= 20) {
+                if (centerDistance >= 20) {
                     break;
                 }
                 gConfirmEvent = 1;

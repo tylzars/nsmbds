@@ -343,7 +343,7 @@ extern s32 gFallOutCount;
 extern void **gFallMarkerImages;
 extern s32 gIsMicAnalysisActive;
 extern MicState *gAnalysisMicState;
-extern s8 *data_ov127_020b88d8;
+extern s8 *gMicReadPtr;
 extern u8 gMicPeriodBuckets[4];
 
 extern s32 gWasKindOneOrTwoPressed;
@@ -361,7 +361,8 @@ public:
     void AdvanceBetweenPoints();
     void AdvanceWithDragAndGravity();
     void AdvanceByKind();
-    void Start(s32 a, s16 b, PlaneVector *c, PlaneVector *d, PlaneVector *e, void (*f)());
+    void Start(s32 kind, s16 frames, PlaneVector *position, PlaneVector *velocityOrStartPos,
+               PlaneVector *gravityOrEndPos, void (*arrivalFunc)());
 
     static ParticleFn GetAdvanceBetweenPointsFunc();
     static ParticleFn GetDrawFixedEntryFunc();
@@ -415,8 +416,8 @@ NNSG3dResFileHeader *AcquireFileHeader(ReferenceCountedFile *referenceCountedFil
 
 class ReferenceCountedFileById : public ReferenceCountedFile {
 public:
-    ReferenceCountedFileById(u32 a) {
-        InitAnimationFileAndReturn(this, a);
+    ReferenceCountedFileById(u32 fileId) {
+        InitAnimationFileAndReturn(this, fileId);
     }
     ~ReferenceCountedFileById() {
         SetFileIdGlobalAndReturnFile2(this);

@@ -386,17 +386,17 @@ void AdvanceMoveGridToCorner(void) {
     if (ApproachTargetValue(&gTimer, 0, 1) == 0) {
         return;
     }
-    s32 b = *((s32 *) (&gAmountRemaining));
+    s32 j = *((s32 *) (&gAmountRemaining));
     s32 delayStep = 8;
-    s32 shownCount = (b > 20) ? (20) : (b);
-    if (b > 20) {
+    s32 shownCount = (j > 20) ? (20) : (j);
+    if (j > 20) {
         delayStep >>= 1;
     }
     s32 index;
     index = 0;
-    b = index;
+    j = index;
     if (index < shownCount) {
-        b = index;
+        j = index;
         do {
             s32 columnOffset = index % 5 << 16;
             s32 rowOffset = -(index / 5 << 16);
@@ -407,8 +407,8 @@ void AdvanceMoveGridToCorner(void) {
             startPoint.mX += columnOffset;
             startPoint.mY += rowOffset;
             gSlots[index].StartMoveToCorner(&startPoint);
-            gSlots[index].mTimer += b;
-            index++, b += delayStep;
+            gSlots[index].mTimer += j;
+            index++, j += delayStep;
         } while (index < shownCount);
     }
     gTimer = 0;
@@ -416,9 +416,9 @@ void AdvanceMoveGridToCorner(void) {
 }
 
 void AdvanceMoveNextGridToCorner(void) {
-    s32 a;
-    for (a = 0; a < 20; a++) {
-        if (gSlots[a].mPresent != 0) {
+    s32 i;
+    for (i = 0; i < 20; i++) {
+        if (gSlots[i].mPresent != 0) {
             return;
         }
     }
@@ -432,9 +432,9 @@ void AdvanceMoveNextGridToCorner(void) {
         }
         s32 index;
         index = 0;
-        a = index;
+        i = index;
         if (index < moveCount) {
-            a = index;
+            i = index;
             do {
                 s32 columnOffset = index % 5 << 16;
                 s32 rowOffset = -(index / 5 << 16);
@@ -445,8 +445,8 @@ void AdvanceMoveNextGridToCorner(void) {
                 startPos.mX += columnOffset;
                 startPos.mY += rowOffset;
                 gSlots[index].StartMoveToCorner(&startPos);
-                gSlots[index].mTimer = a;
-                index++, a += delayStep;
+                gSlots[index].mTimer = i;
+                index++, i += delayStep;
             } while (index < moveCount);
         }
         gTimer = 0;

@@ -92,8 +92,8 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void ResetForStartCode(s32 a);
-    virtual BOOL TryAllowSceneFinish(s32 a);
+    virtual void ResetForStartCode(s32 startCode);
+    virtual BOOL TryAllowSceneFinish(s32 callerState);
     virtual void NotifyDealCycleReached();
     void AdvanceCloseRevealCards();
     void AdvanceOpenRevealCards();
@@ -116,7 +116,7 @@ public:
     void AdvanceTouchPromptBlink();
     void ShowTouchPrompt();
     void HideTouchPrompt();
-    void NopIconStateHandler(s32 a);
+    void NopIconStateHandler(s32 iconIndex);
     void AdvanceMistakeIconFly(s32 iconIndex);
     void AdvanceMistakeIconWait(s32 iconIndex);
     void StartMistakeIcons();
@@ -126,10 +126,10 @@ public:
     void AdvanceCards();
     void AdvanceCardSlideOff(s32 cardIndex);
     void AdvanceCardClose(s32 cardIndex);
-    void NopOpenedIdleCardStateHandler(s32 a);
+    void NopOpenedIdleCardStateHandler(s32 cardIndex);
     void AdvanceCardOpen(s32 cardIndex);
     void AdvanceCardUntilPressed(s32 cardIndex);
-    void NopCardStateHandler(s32 a);
+    void NopCardStateHandler(s32 cardIndex);
     void AdvanceCardToSlot(s32 cardIndex);
     void AdvanceUntilTouchThenEnd();
     void OpenRemainingCardsAndShowPrompt();

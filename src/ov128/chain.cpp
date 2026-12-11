@@ -237,11 +237,11 @@ void ChainScene::ResetForStartCode(s32 startCode) {
 }
 
 void ChainScene::InitChainsAndTarget() {
-    s32 a = mRoundIndex;
+    s32 roundIndex = mRoundIndex;
     s32 randomValue;
-    if (a < 10) {
-        gMoveKind = gMoveKindByLatestValue[a];
-        gChainCount = gChainCountByLatestValue[a];
+    if (roundIndex < 10) {
+        gMoveKind = gMoveKindByLatestValue[roundIndex];
+        gChainCount = gChainCountByLatestValue[roundIndex];
     } else {
         s32 moveKind = ComputeRandomMoveKind();
         gMoveKind = moveKind;
@@ -260,16 +260,16 @@ void ChainScene::InitChainsAndTarget() {
     Chain *chain;
     i = 0;
     chain = mChains;
-    if (i < (a = gChainCount)) {
+    if (i < (roundIndex = gChainCount)) {
         chain = mChains;
         do {
             chain->InitForMoveKind(i, mRoundIndex);
             i++, chain++;
-        } while (i < (a = gChainCount));
+        } while (i < (roundIndex = gChainCount));
     }
     randomValue = AdvanceRandomAndSetCallerShifted();
-    a = randomValue * a >> 12;
-    mTargetChain = &mChains[a];
+    roundIndex = randomValue * roundIndex >> 12;
+    mTargetChain = &mChains[roundIndex];
     mTargetChain->mIsSilent = 0;
     mStartTimer = 60;
     OpenButton(14, 128, 80, 1, -1, 16);
@@ -297,14 +297,14 @@ void ChainScene::EnterTouch() {
 }
 
 void ChainScene::AdvanceTouchOrCountdown() {
-    s32 isNewlyDown = 0;
+    BOOL isNewlyDown = FALSE;
     u8 touchRecordIndex = gTouchRecordIndex;
     if (gTouchRecords[touchRecordIndex].mDown != 0) {
         if (gTouchRecords[touchRecordIndex].mDownChanged != 0) {
-            isNewlyDown = 1;
+            isNewlyDown = TRUE;
         }
     }
-    if (isNewlyDown != 0) {
+    if (isNewlyDown != FALSE) {
         PlaneVector touchPoint(gTouchRecords[touchRecordIndex].mX << 12, gTouchRecords[touchRecordIndex].mY << 12);
         PlaneVector firstSegmentPos = mTargetChain->mSegmentPos[0];
         if (mTargetChain->IsTouchable() && mTargetChain->IsAnySegmentNearPoint(&touchPoint)) {
@@ -425,14 +425,14 @@ void ChainScene::AdvanceUntilTimerOrTouch() {
         return;
     }
     if (mTimer != 0) {
-        s32 isNewlyDown = 0;
+        BOOL isNewlyDown = FALSE;
         u8 touchRecordIndex = gTouchRecordIndex;
         if (gTouchRecords[touchRecordIndex].mDown != 0) {
             if (gTouchRecords[touchRecordIndex].mDownChanged != 0) {
-                isNewlyDown = 1;
+                isNewlyDown = TRUE;
             }
         }
-        if (isNewlyDown == 0) {
+        if (isNewlyDown == FALSE) {
             return;
         }
     }
@@ -531,10 +531,10 @@ void Chain::InitAtAlternatingSide(s32 chainIndex) {
     s32 lastChainIndex = gChainCount - 1;
     s32 chainFraction = FX_Div(chainIndex << 12, lastChainIndex << 12);
     s32 complementFraction = FX_Div((lastChainIndex - chainIndex) << 12, lastChainIndex << 12);
-    s32 m = (lastChainIndex - 2) * 8;
+    s32 spanGrowth = (lastChainIndex - 2) * 8;
     PlaneVector basePos(0, 0);
-    basePos.mY = (s32) (((s64) ((64 - m) << 12) * chainFraction + 0x800) >> 12) +
-                 (s32) (((s64) ((m + 152) << 12) * complementFraction + 0x800) >> 12);
+    basePos.mY = (s32) (((s64) ((64 - spanGrowth) << 12) * chainFraction + 0x800) >> 12) +
+                 (s32) (((s64) ((spanGrowth + 152) << 12) * complementFraction + 0x800) >> 12);
     if (chainIndex & 1) {
         basePos.mX = 688128;
     } else {
@@ -570,10 +570,10 @@ void Chain::InitRowWithRandomTargetAngle(s32 chainIndex) {
     s32 lastChainIndex = gChainCount - 1;
     s32 chainFraction = FX_Div(chainIndex << 12, lastChainIndex << 12);
     s32 complementFraction = FX_Div((lastChainIndex - chainIndex) << 12, lastChainIndex << 12);
-    s32 m = (lastChainIndex - 2) * 8;
+    s32 spanGrowth = (lastChainIndex - 2) * 8;
     PlaneVector basePos(0, 0);
-    basePos.mY = (s32) (((s64) ((40 - m) << 12) * chainFraction + 0x800) >> 12) +
-                 (s32) (((s64) ((m + 152) << 12) * complementFraction + 0x800) >> 12);
+    basePos.mY = (s32) (((s64) ((40 - spanGrowth) << 12) * chainFraction + 0x800) >> 12) +
+                 (s32) (((s64) ((spanGrowth + 152) << 12) * complementFraction + 0x800) >> 12);
     if (AdvanceRandomAndSetCaller() & 0x8000000) {
         mTargetAngle = -16384;
         basePos.mX = 524288;

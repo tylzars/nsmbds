@@ -338,7 +338,7 @@ void GridScene::AdvanceSolutionState() {
 void GridScene::AdvanceResultState() {
     s32 activeCount;
     s32 cell;
-    s32 isTouchStarted;
+    BOOL isTouchStarted;
     ValueTableScene *tallyOwner;
     AdvanceTouchCounter();
     activeCount = 0;
@@ -354,13 +354,13 @@ void GridScene::AdvanceResultState() {
     if (mStateTimer != 0) {
         mStateTimer--;
         if (mIsSolved == 0) {
-            isTouchStarted = 0;
+            isTouchStarted = FALSE;
             if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
                 if (gTouchRecords[gTouchRecordIndex].mDownChanged != 0) {
-                    isTouchStarted = 1;
+                    isTouchStarted = TRUE;
                 }
             }
-            if (isTouchStarted != 0) {
+            if (isTouchStarted != FALSE) {
                 mStateTimer = 0;
             }
         }
@@ -560,19 +560,19 @@ void GridScene::ResetScrambleHistory() {
 
 BOOL GridScene::TryAddScrambleToHistory() {
     s32 historyRow;
-    s32 isDifferent;
+    BOOL isDifferent;
     s32 position;
     s32 shiftRow;
     s32 copyPosition;
     for (historyRow = 0; historyRow < 5; historyRow++) {
-        isDifferent = 0;
+        isDifferent = FALSE;
         for (position = 0; position < 10; position++) {
             if (mScrambleCells[position] != mScrambleHistory[historyRow][position]) {
-                isDifferent = 1;
+                isDifferent = TRUE;
                 break;
             }
         }
-        if (isDifferent == 0) {
+        if (isDifferent == FALSE) {
             return FALSE;
         }
     }
@@ -749,19 +749,19 @@ void GridScene::ToggleCellAndNeighboursAtTouch() {
     s32 cellCount;
     s32 blockRow;
     s32 rowIndex;
-    s32 isTouchStarted;
+    BOOL isTouchStarted;
     TouchRecord *touchRecord;
     s32 columnIndex;
     if (mBusyCellCount != 0) {
         return;
     }
-    isTouchStarted = 0;
+    isTouchStarted = FALSE;
     if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
         if (gTouchRecords[gTouchRecordIndex].mDownChanged != 0) {
-            isTouchStarted = 1;
+            isTouchStarted = TRUE;
         }
     }
-    if (isTouchStarted == 0) {
+    if (isTouchStarted == FALSE) {
         return;
     }
     cell = 0;
@@ -996,20 +996,20 @@ void GridScene::AdvanceSolutionStep() {
 
 void GridScene::StartSolutionOnButtonTouch() {
     s32 touchIndex;
-    s32 isTouchStarted;
+    BOOL isTouchStarted;
     s32 horizontalFromButton;
     s32 verticalFromButton;
     if (mBusyCellCount != 0) {
         return;
     }
     touchIndex = gTouchRecordIndex;
-    isTouchStarted = 0;
+    isTouchStarted = FALSE;
     if (gTouchRecords[touchIndex].mDown != 0) {
         if (gTouchRecords[touchIndex].mDownChanged != 0) {
-            isTouchStarted = 1;
+            isTouchStarted = TRUE;
         }
     }
-    if (isTouchStarted == 0) {
+    if (isTouchStarted == FALSE) {
         return;
     }
     horizontalFromButton = gTouchRecords[touchIndex].mX - 232;
@@ -1420,7 +1420,7 @@ void GridScene::AdvanceOffsetStep() {
     (this->*gGridOffsetStepAdvanceFuncs[mOffsetSteps[0].mStep])(0);
 }
 
-void GridScene::NopOffsetStepHandler(s32 a) {}
+void GridScene::NopOffsetStepHandler(s32 offsetIndex) {}
 
 void GridScene::AdvanceLargeOffsetStep(s32 offsetIndex) {
     mOffsetSteps[offsetIndex].mStepFrames++;
@@ -1485,7 +1485,7 @@ void GridScene::AdvanceAlternatingOffsetThenScroll() {
     u32 firstRandom;
     u32 secondRandom;
     s32 spawnY;
-    s32 v3;
+    s32 pixelX;
     s32 scrollPixelY;
     s32 particleY;
     if (mScrollStep == 0) {
@@ -1498,9 +1498,9 @@ void GridScene::AdvanceAlternatingOffsetThenScroll() {
         if (mParticleTimer != 0) {
             mParticleTimer--;
         } else {
-            v3 = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 7 >> 15) * 5;
+            pixelX = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 7 >> 15) * 5;
             spawnY = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) << 4 >> 15) + 176;
-            AddParticle(v3 << 12, spawnY << 12, 0);
+            AddParticle(pixelX << 12, spawnY << 12, 0);
             firstRandom = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
             secondRandom = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
             AddParticle(256 - ((firstRandom >> 16 & 0x7fff) * 7 >> 15) * 5 << 12,
@@ -1530,21 +1530,21 @@ void GridScene::AdvanceAlternatingOffsetThenScroll() {
             } else if (scrollPixelY >= 256) {
                 particleY = -32 - (scrollPixelY - 256) << 12;
             }
-            v3 = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 7 >> 15) * 5;
-            AddParticle(v3 << 12, particleY, 1);
-            v3 = 256 - ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 7 >> 15) * 5;
-            AddParticle(v3 << 12, particleY, 1);
+            pixelX = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 7 >> 15) * 5;
+            AddParticle(pixelX << 12, particleY, 1);
+            pixelX = 256 - ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 7 >> 15) * 5;
+            AddParticle(pixelX << 12, particleY, 1);
             mParticleTimer = 2;
         }
     }
-    v3 = mOffsetSteps[0].mOffsetX >> 12;
-    v3 = (s32) v3;
+    pixelX = mOffsetSteps[0].mOffsetX >> 12;
+    pixelX = (s32) pixelX;
     scrollPixelY = mScrollY >> 12;
-    SetMainBg2Scroll(v3, scrollPixelY);
+    SetMainBg2Scroll(pixelX, scrollPixelY);
     if (scrollPixelY >= 256) {
         scrollPixelY = 256;
     }
-    SetSubBg2Scroll(v3, scrollPixelY);
+    SetSubBg2Scroll(pixelX, scrollPixelY);
 }
 
 void GridScene::ClearParticles() {

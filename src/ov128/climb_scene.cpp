@@ -484,12 +484,12 @@ void ClimbScene::AdvancePlayer() {
 }
 
 void ClimbScene::DrawFollowersAndPlayer() {
-    s32 isDrawn = 1;
+    BOOL isDrawn = TRUE;
     u8 imageId;
     if (mPlayers[0].mInvulnerableTimer != 0 && (mPlayers[0].mInvulnerableTimer & 8) != 0) {
-        isDrawn = 0;
+        isDrawn = FALSE;
     }
-    if (isDrawn == 0) {
+    if (isDrawn == FALSE) {
         return;
     }
     for (s32 followerIndex = 0; followerIndex < 2; followerIndex++) {

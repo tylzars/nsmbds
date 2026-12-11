@@ -779,29 +779,29 @@ s32 BallScene::DrawObject() {
     lightVector.RotateYZ(-8192);
     NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
-    s32 v5 = mRadius;
-    s32 v3 = v5 / 2 + v5 * 4;
-    Vec3 scale = {v3, v3, v3};
+    s32 j = mRadius;
+    s32 k = j / 2 + j * 4;
+    Vec3 scale = {k, k, k};
     if (mRadius > 0) {
         mModel.DrawWithScale(&scale);
     }
     WriteVisibleTileRows();
     for (s32 i = 0; i < 128; i++) {
         if (mPieceActive[i] == 1) {
-            v3 = mPiecePos[i].mY;
-            v5 = mScrollPos.mY;
-            if (v3 >= v5 - 0x20000) {
-                if (v3 < v5 + 0x1a0000 + (GetScreenGap() << 12)) {
+            k = mPiecePos[i].mY;
+            j = mScrollPos.mY;
+            if (k >= j - 0x20000) {
+                if (k < j + 0x1a0000 + (GetScreenGap() << 12)) {
                     if (mPieceIsUpper[i] == 1) {
                         s32 pieceFrameIndex = mPieceCycleFrames / 4 & 7;
                         if (mPieceTouched[i] == 1) {
                             pieceFrameIndex += 8;
                         }
                         DrawEntriesOnBoth(gPieceOamEntriesByFrame[pieceFrameIndex],
-                                          mPiecePos[i].mX - mScrollPos.mX >> 12, (v3 - v5 >> 12) - 272, -1, -1);
+                                          mPiecePos[i].mX - mScrollPos.mX >> 12, (k - j >> 12) - 272, -1, -1);
                     } else {
                         DrawEntriesOnBoth(gNotUpperPieceOamEntry[0], mPiecePos[i].mX - mScrollPos.mX >> 12,
-                                          (v3 - v5 >> 12) - 272, -1, 2);
+                                          (k - j >> 12) - 272, -1, 2);
                     }
                 }
             }
@@ -809,16 +809,16 @@ s32 BallScene::DrawObject() {
     }
     for (s32 i = 0; i < 128; i++) {
         if (mDecorActive[i] == 1) {
-            v3 = mDecorPos[i].mY;
-            v5 = mScrollPos.mY;
-            if (v3 >= v5 - 0x40000) {
-                if (v3 < v5 + 0x1c0000 + (GetScreenGap() << 12)) {
+            k = mDecorPos[i].mY;
+            j = mScrollPos.mY;
+            if (k >= j - 0x40000) {
+                if (k < j + 0x1c0000 + (GetScreenGap() << 12)) {
                     switch (mDecorKind[i]) {
                         case 0:
                         case 1:
                         case 2:
                             DrawEntriesOnBoth(gDecorOamEntry[0], mDecorPos[i].mX - mScrollPos.mX >> 12,
-                                              (v3 - v5 >> 12) - 272, -1, 1);
+                                              (k - j >> 12) - 272, -1, 1);
                             break;
                         case BALL_SCENE_DECOR_KIND_BY_SIDE: {
                             s32 decorX = mDecorPos[i].mX;
@@ -829,7 +829,7 @@ s32 BallScene::DrawObject() {
                                 decorEntryIndex = 0;
                             }
                             DrawEntriesOnBoth(gDecorOamEntriesBySide[decorEntryIndex], decorX - mScrollPos.mX >> 12,
-                                              (v3 - v5 >> 12) - 272, -1, 1);
+                                              (k - j >> 12) - 272, -1, 1);
                             break;
                         }
                     }
@@ -923,7 +923,7 @@ void BallScene::ResetGame() {
     mUnk_5c50.x = unitVectorY.x;
     mUnk_5c50.y = unitVectorY.y;
     mUnk_5c50.z = unitVectorY.z;
-    { Vector v2 = mUnk_5c50.Normalize(); }
+    { Vector unitVector = mUnk_5c50.Normalize(); }
     mOrientation = gInitialQuaternion;
     WriteQuaternionBetweenVectors(&mOrientation, &unitVectorY, &mUnk_5c50);
     mOrientation.Normalize();
