@@ -89,7 +89,7 @@ void SinkingSurface::UpdateTargetsFromRiders() {
             }
             s32 powerBefore = rider->mPower;
             u32 groundPoundDive = rider->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE;
-            if ((powerBefore == 4 ? 1 : 0) != 0 && groundPoundDive == 0) {
+            if ((powerBefore == 4 ? 1 : 0) && groundPoundDive == 0) {
                 rider->mUnk_784 |= 0x10;
                 continue;
             }
@@ -108,19 +108,19 @@ void SinkingSurface::UpdateTargetsFromRiders() {
             s32 drawColumn = segmentIndex;
             s32 drawEndColumn;
             const s32 *drawProfilePtr;
-            if ((power == 3 ? 1 : 0) != 0) {
+            if (power == 3 ? 1 : 0) {
                 surfaceColumn -= 2;
                 drawColumn -= 1;
                 surfaceProfilePtr = gSurfaceTargetsPowerGiant;
                 surfaceEndColumn = surfaceColumn + 7;
                 drawProfilePtr = gDrawTargetsPowerGiant;
                 drawEndColumn = drawColumn + 7;
-            } else if ((power == 4 ? 1 : 0) != 0) {
+            } else if (power == 4 ? 1 : 0) {
                 surfaceEndColumn = segmentIndex + 2;
                 surfaceProfilePtr = gSurfaceTargetsPowerTiny;
                 drawProfilePtr = gDrawTargetsPowerTiny;
                 drawEndColumn = surfaceEndColumn;
-            } else if ((power == 0 ? 1 : 0) != 0) {
+            } else if (power == 0 ? 1 : 0) {
                 surfaceColumn -= 1;
                 surfaceProfilePtr = gSurfaceTargetsPower0;
                 drawProfilePtr = gDrawTargetsPower0;

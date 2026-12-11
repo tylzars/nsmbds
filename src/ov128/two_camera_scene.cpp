@@ -97,7 +97,7 @@ void InitSubOamEntries(void) {
                 gSceneSubOamCopy[entryIndex].mUnk_04h = tileColumn + (tileRow << 5) | 0xf000;
                 colLeft += 64;
                 tileColumn += 8;
-                entryIndex = entryIndex + 1u;
+                entryIndex++;
             } while (colLeft < 256);
         }
     }

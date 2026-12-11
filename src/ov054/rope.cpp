@@ -179,8 +179,8 @@ void Rope::Draw(Vector *translation) {
     s32 translationX;
     PlaneVector *point;
     s32 *thickness;
-    u32 firstTexCoord;
-    u32 texCoord;
+    u16 firstTexCoord;
+    u16 texCoord;
     PlaneVector *curveEnd;
     if (mCurveKind == 0) {
         return;
@@ -207,7 +207,7 @@ void Rope::Draw(Vector *translation) {
     reg_G3_TEXPLTT_BASE = mTexPlttBase;
     reg_G3_BEGIN_VTXS = 3;
     thickness = mThicknesses;
-    firstTexCoord = (u16) (s16) (point->mX >> 7);
+    firstTexCoord = (s16) (point->mX >> 7);
     reg_G3_TEXCOORD = firstTexCoord;
     reg_G3_VTX_16 = (u16) (s16) (point->mX >> 6) | (u16) (s16) (point->mY >> 6) << 16;
     reg_G3_VTX_16 = 0;
@@ -216,7 +216,7 @@ void Rope::Draw(Vector *translation) {
     point++;
     thickness++;
     while (point < curveEnd) {
-        texCoord = (u16) (s16) (point->mX >> 7);
+        texCoord = (s16) (point->mX >> 7);
         reg_G3_TEXCOORD = texCoord;
         reg_G3_VTX_XY = (u16) (s16) (point->mX >> 6) | (u16) (s16) (point->mY >> 6) << 16;
         reg_G3_TEXCOORD = texCoord | 0x800000;

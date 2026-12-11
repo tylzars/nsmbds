@@ -1875,11 +1875,11 @@ __sinit_slot_player.cpp kind:function(arm,size=0xec) addr:0x02123ad0 local
 .p__sinit_path_progress_tracker.cpp kind:data(word) addr:0x02123bf4 local
 .p__sinit_slot_player.cpp kind:data(word) addr:0x02123bf8 local
 @3066 kind:data(word[2]) addr:0x02123c00 local
-@3043 kind:data(any) addr:0x02123c08 local
-@3041 kind:data(any) addr:0x02123c10 local
-@3032 kind:data(any) addr:0x02123c18 local
-@3012 kind:data(any) addr:0x02123c20 local
-@3077 kind:data(word[2]) addr:0x02123c28 local
+@3045 kind:data(any) addr:0x02123c08 local
+@3043 kind:data(any) addr:0x02123c10 local
+@3034 kind:data(any) addr:0x02123c18 local
+@3014 kind:data(any) addr:0x02123c20 local
+@3079 kind:data(word[2]) addr:0x02123c28 local
 @3120 kind:data(any) addr:0x02123c30 local
 @3112 kind:data(any) addr:0x02123c38 local
 @3082 kind:data(any) addr:0x02123c40 local

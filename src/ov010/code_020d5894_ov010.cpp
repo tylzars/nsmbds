@@ -33,8 +33,7 @@ s32 AttributeRectMarker::TryInitOnCreate() {
     record.mContainingBottom = rect->mTop + rect->mHeight;
     record.mContainingLeft = rect->mLeft;
     record.mContainingRight = rect->mLeft + rect->mWidth;
-    record.mLeft = mPos.x >> 12;
-    record.mRight = record.mLeft;
+    record.mRight = record.mLeft = mPos.x >> 12;
     s16 rightExtension = (initWord & 0xf00) >> 4;
     record.mRight += rightExtension;
     s16 bottomOffset = initWord & 0xff;

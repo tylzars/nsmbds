@@ -1486,10 +1486,9 @@ s32 MultiBallScene::DrawObject() {
         localPlayerIndex = gOwnParticipantIndex;
         if (i != localPlayerIndex && mPlayers[i] != NULL) {
             if (mState == MULTI_BALL_SCENE_STATE_COUNTDOWN || mMarkerRemainingByPlayer[i] > 0) {
-                MultiBall *otherBallPtr = ((const MultiBallScene *) this)->mPlayers[i];
                 DrawEntryByIndex(
-                    i, (otherBallPtr->mPos.mX - mScrollPosByPlayer[localPlayerIndex].mX) >> 12,
-                    ((otherBallPtr->mPos.mY - otherBallPtr->mRadius - mScrollPosByPlayer[localPlayerIndex].mY) >> 12) -
+                    i, (mPlayers[i]->mPos.mX - mScrollPosByPlayer[localPlayerIndex].mX) >> 12,
+                    ((mPlayers[i]->mPos.mY - mPlayers[i]->mRadius - mScrollPosByPlayer[localPlayerIndex].mY) >> 12) -
                         280,
                     -1, -1);
             }

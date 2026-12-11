@@ -4184,7 +4184,8 @@ void TileMapView::RefreshLineScrollBuffers(s32 slot) {
             }
         }
     }
-    if ((u8) (gExecuteBlockedMask & 4) != 0) {
+    u8 executeBlocked = gExecuteBlockedMask & 4;
+    if (executeBlocked != 0) {
         suspendCount++;
     }
     bg1Angle = mBg1Wave[slot].mAngle;
@@ -5467,7 +5468,7 @@ void TileMapView::DrawQuadGrid(s32 slotIndex) {
     x = -q;
     viewBottom = viewTop;
     viewBottom += viewHeight;
-    q = slotIndex ? q & -0x10000 : q & -0x10000;
+    q = q & 0xffff0000;
     y = x - viewBottom;
     position.x &= -0x10000;
     position.y = q;

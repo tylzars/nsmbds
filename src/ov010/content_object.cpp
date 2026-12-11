@@ -430,7 +430,7 @@ BOOL ContentObject::TryGiveToPlayer() {
                     giveResult = 1;
                 }
             } else if (mMode == 25) {
-                if ((u8) (s8) (currentPower - 3) <= 1) {
+                if (currentPower == 3 || currentPower == 4) {
                     StorePowerIfStoredAllows(slotIndex, 4, storedPower);
                     giveResult = 3;
                 } else if (collisionObject->TryRequestAllowedPower(4) != 0) {

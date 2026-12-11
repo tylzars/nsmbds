@@ -119,8 +119,10 @@ void TipCurveStrip::DrawTipQuad() {
     reg_G3_VTX_16 = 0;
     reg_G3_VTX_XY = 0x4000ff80;
     u16 scaledY = (s16) (mOffset.y >> 5);
-    reg_G3_VTX_XY = (u16) ((s16) ((mOffset.x - 0x1000) >> 5)) | (scaledY << 16);
-    reg_G3_VTX_XY = (u16) ((s16) ((mOffset.x + 0x1000) >> 5)) | (scaledY << 16);
+    u16 leftX = (s16) ((mOffset.x - 0x1000) >> 5);
+    reg_G3_VTX_XY = leftX | (scaledY << 16);
+    u16 rightX = (s16) ((mOffset.x + 0x1000) >> 5);
+    reg_G3_VTX_XY = rightX | (scaledY << 16);
     reg_G3_END_VTXS = 0;
 }
 

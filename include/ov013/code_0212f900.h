@@ -17,7 +17,7 @@ typedef BOOL (KoopaNew::*KoopaNewBoolNoArgFn)();
 
 struct KoopaNewFnWordsView {
     union {
-        KoopaNewBoolNoArgFn mFunc;
+        KoopaNewCurrentFn mFunc;
         struct {
             /* 00 */ s32 mUnk_00;
             /* 04 */ s32 mUnk_04;
@@ -170,7 +170,7 @@ public:
     BOOL AdvanceIntroLandingSecondKind(s32 a);
     BOOL AdvanceIntroLandingFirstKind(s32 a);
     BOOL AdvanceFallToGround(s32 a);
-    BOOL AdvanceUntilFlag();
+    BOOL AdvanceUntilFlag(s32);
     BOOL AdvancePauseAtEdge(s32 a);
     BOOL NopTryInterrupt();
     static KoopaNewBoolNoArgFn GetNopTryInterruptFirstKindFunc();
@@ -231,7 +231,7 @@ public:
     static KoopaNewCurrentFn GetAdvanceRotateAndAccelerateInAdvanceThrowsFunc();
     static KoopaNewCurrentFn GetAdvanceIntroThirdKindFunc();
     static KoopaNewCurrentFn GetAdvanceAccelerateToBoundFunc();
-    static KoopaNewBoolNoArgFn GetAdvanceUntilFlagFunc();
+    static KoopaNewCurrentFn GetAdvanceUntilFlagFunc();
     static KoopaNewCurrentFn GetAdvanceRotateAndAccelerateInAdvanceRecoilAfterDamageFunc();
     static KoopaNewVoidNoArgFn GetSetBodyBoxSmallSecondKindFunc();
     static KoopaNewVoidNoArgFn GetDrawThirdKindFunc();

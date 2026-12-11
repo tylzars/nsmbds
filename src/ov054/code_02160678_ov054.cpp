@@ -77,10 +77,10 @@ void ThreePartCurveBand::Draw(Vector *pos, ThreePartBandPoint *point, ThreePartB
         firstSideOffset.mX <<= 4;
         firstSideOffset.mY = data_02080304[firstTableIndex * 2];
         firstSideOffset.mY <<= 4;
-        u32 firstDistanceTexCoord;
+        u16 firstDistanceTexCoord;
         {
             PlaneVector firstPointPlusOffset = ComputeSum(point->mPos, &firstSideOffset.mX);
-            firstDistanceTexCoord = (u16) (s16) (distanceInPart >> 8);
+            firstDistanceTexCoord = (s16) (distanceInPart >> 8);
             vertexX = firstPointPlusOffset.mX >> 6;
             vertexY = firstPointPlusOffset.mY >> 6;
             u32 firstPlusPacked = (u16) vertexX | ((u16) vertexY << 16);
@@ -115,10 +115,10 @@ void ThreePartCurveBand::Draw(Vector *pos, ThreePartBandPoint *point, ThreePartB
         s16 interiorPlusVertexX;
         s16 interiorPlusVertexY;
         u32 interiorMinusPacked;
-        u32 interiorDistanceTexCoord;
+        u16 interiorDistanceTexCoord;
         {
             PlaneVector interiorPointPlusOffset = ComputeSum(point->mPos, &interiorSideOffset.mX);
-            interiorDistanceTexCoord = (u16) (s16) (interiorDistanceInPart >> 8);
+            interiorDistanceTexCoord = (s16) (interiorDistanceInPart >> 8);
             interiorPlusVertexX = interiorPointPlusOffset.mX >> 6;
             interiorPlusVertexY = interiorPointPlusOffset.mY >> 6;
             reg_G3_TEXCOORD = firstVertexTexCoordBits | interiorDistanceTexCoord;
@@ -158,10 +158,10 @@ void ThreePartCurveBand::Draw(Vector *pos, ThreePartBandPoint *point, ThreePartB
         lastSideOffset.mX <<= 4;
         lastSideOffset.mY = data_02080304[lastTableIndex * 2];
         lastSideOffset.mY <<= 4;
-        u32 lastDistanceTexCoord;
+        u16 lastDistanceTexCoord;
         {
             PlaneVector lastPointPlusOffset = ComputeSum(point->mPos, &lastSideOffset.mX);
-            lastDistanceTexCoord = (u16) (s16) (lastDistanceInPart >> 8);
+            lastDistanceTexCoord = (s16) (lastDistanceInPart >> 8);
             vertexX = lastPointPlusOffset.mX >> 6;
             vertexY = lastPointPlusOffset.mY >> 6;
             u32 lastPlusPacked = (u16) vertexX | ((u16) vertexY << 16);

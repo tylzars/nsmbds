@@ -209,7 +209,7 @@ inline KoopaNewIntNoArgFn KoopaNew::GetEdgeReachedSecondKindFunc() {
 }
 
 static inline KoopaNewCurrentFn func_ov013_0213b788_inline() {
-    return (KoopaNewCurrentFn) &KoopaNew::AdvanceUntilFlag;
+    return &KoopaNew::AdvanceUntilFlag;
 }
 
 inline KoopaNewCurrentFn KoopaNew::GetAdvanceRotateAndAccelerateInAdvanceRotateThenMoveToEdgeFunc() {
@@ -406,7 +406,7 @@ inline KoopaNewCurrentFn KoopaNew::GetAdvanceAccelerateToBoundFunc() {
     return &KoopaNew::AdvanceAccelerateToBound;
 }
 
-inline KoopaNewBoolNoArgFn KoopaNew::GetAdvanceUntilFlagFunc() {
+inline KoopaNewCurrentFn KoopaNew::GetAdvanceUntilFlagFunc() {
     return &KoopaNew::AdvanceUntilFlag;
 }
 
@@ -1377,7 +1377,7 @@ BOOL KoopaNew::AdvancePauseAtEdge(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceUntilFlag() {
+BOOL KoopaNew::AdvanceUntilFlag(s32) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mVelocity.x = 0;

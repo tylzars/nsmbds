@@ -972,7 +972,7 @@ BOOL TileContact::TrySetTileBlock(s32 tileColumn, s32 tileRow) {
 }
 
 u32 GetTileValueAt(u32 coordColumn, u16 coordRow) {
-    return gTileMapView->GetTileFlagsForSlot((u16) (coordColumn & ((s32) gWrapMask >> 12)), coordRow, gCurrentSlot);
+    return gTileMapView->GetTileFlagsForSlot(coordColumn & ((s32) gWrapMask >> 12), coordRow, gCurrentSlot);
 }
 
 u32 TileContact::ClearDeltaRefreshTopContactWithLine() {
