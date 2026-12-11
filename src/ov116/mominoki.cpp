@@ -307,16 +307,16 @@ BOOL Mominoki::AdvanceFallState(s32 funcArgument) {
         if (FindRectById(mContainingRectId, containingRect) == NULL) {
             return TRUE;
         }
-        PlaneVector v6;
-        PlaneVector v7;
-        PlaneVector v8;
+        PlaneVector rectRelativeEdgeVec;
+        PlaneVector negatedEdgeVec;
+        PlaneVector paddedHalfSizeVec;
         s32 paddedHalfEndBoundsSizeY = halfEndBoundsSizeY + 0x30000;
-        v8.mY = paddedHalfEndBoundsSizeY;
-        s32 v10 = mYukiPos.y + scaledBoundsOffsetY;
-        v10 = -(v10 + paddedHalfEndBoundsSizeY);
-        v7.mY = v10;
-        v6.mY = v10 + containingRect[1];
-        if ((v6.mY + paddedHalfEndBoundsSizeY) >= (u32) containingRect[3]) {
+        paddedHalfSizeVec.mY = paddedHalfEndBoundsSizeY;
+        s32 negatedEdgeY = mYukiPos.y + scaledBoundsOffsetY;
+        negatedEdgeY = -(negatedEdgeY + paddedHalfEndBoundsSizeY);
+        negatedEdgeVec.mY = negatedEdgeY;
+        rectRelativeEdgeVec.mY = negatedEdgeY + containingRect[1];
+        if ((rectRelativeEdgeVec.mY + paddedHalfEndBoundsSizeY) >= (u32) containingRect[3]) {
             mPos.x = mHomePos.x;
             mPos.y = mHomePos.y;
             mPos.z = mHomePos.z;

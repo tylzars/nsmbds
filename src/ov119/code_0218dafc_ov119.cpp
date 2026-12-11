@@ -50,7 +50,7 @@ s32 PathWiggler::GetNegatedY(s32 x) {
 }
 
 s32 PathWiggler::TryInitOnCreate() {
-    Vector v1;
+    Vector unusedVector;
     s32 i;
     if (TryCreateFittedHeap(0xa0, gProcessHeap) == 0) {
         return FALSE;

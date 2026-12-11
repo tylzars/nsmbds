@@ -72,13 +72,14 @@ s32 PendulumChain::TryInitOnCreate() {
             mAngleHistory[historyIndex] = mRotation.mAngleZ;
         }
     }
-    u8 v6 = 1;
+    u8 riderDrivenOrHasStartAmplitude = 1;
     if (mRiderDriven == 0) {
         if ((((s32) (spawnParams.mFields.mStartAmplitude << 26)) >> 16) == 0) {
-            v6 = 0;
+            riderDrivenOrHasStartAmplitude = 0;
         }
     }
-    mSegmentChain.SetupLine(this, mFirstLength, mSecondLength, mThirdLength, 0, 0, 0, 0, NULL, 1, v6);
+    mSegmentChain.SetupLine(this, mFirstLength, mSecondLength, mThirdLength, 0, 0, 0, 0, NULL, 1,
+                            riderDrivenOrHasStartAmplitude);
     mSegmentChain.AddToList();
     mUnk_730 = 0;
     PlaneVector pointOffset;

@@ -323,8 +323,9 @@ s32 WTurntable::ComputeSineFactor(s32 amplitude, s32 angle) {
     if (shiftedAngle >= -0x4000 && shiftedAngle <= 0x4000) {
         return (MUL_FIXED12_ROUNDED(amplitude, data_02080304[(((u16) shiftedAngle) >> 4) * 2 + 1]) >> 7) + 0x1000;
     }
-    s16 v3 = angle - 0x4000;
-    s32 factor = (MUL_FIXED12_ROUNDED(amplitude, data_02080304[(((u16) v3) >> 4) * 2 + 1]) >> 8) + 0x1000;
+    s16 shiftedAngleOutsideRange = angle - 0x4000;
+    s32 factor =
+        (MUL_FIXED12_ROUNDED(amplitude, data_02080304[(((u16) shiftedAngleOutsideRange) >> 4) * 2 + 1]) >> 8) + 0x1000;
     if (factor < 0x800) {
         factor = 0x800;
     }

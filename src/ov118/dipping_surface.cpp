@@ -179,17 +179,17 @@ void DippingSurface::UpdateContactsAndStartDips() {
     do {
         for (TileContact *contact = segment->mBounds.mAttachedContacts[0]; contact != NULL;
              contact = contact->mNextAttached[0]) {
-            SlotPlayerStateView *owner = (SlotPlayerStateView *) contact->mOwner;
+            SlotPlayerState *owner = (SlotPlayerState *) contact->mOwner;
             if (owner != NULL && owner->mGroup == 1) {
-                PlaneVector *position = &owner->mPos;
-                position->mY = segment->mBounds.mLocalTopLeft.mY + mPos.y;
-                if (owner->mPlayerFlags & PLAYER_FLAG_GROUND_POUND_DIVE) {
+                Vector *position = &owner->mPos;
+                position->y = segment->mBounds.mLocalTopLeft.mY + mPos.y;
+                if (owner->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
                     s8 slot = owner->mOwnerSlot;
                     if ((u32) slot < 2) {
                         PlaneVector dipPos;
-                        dipPos.mX = position->mX;
+                        dipPos.mX = position->x;
                         dipPos.mX = dipPos.mX - mPos.x;
-                        dipPos.mY = position->mY;
+                        dipPos.mY = position->y;
                         dipPos.mY = dipPos.mY - mPos.y;
                         mDips[slot].Start(&dipPos, slot, mMinLowestY);
                     }

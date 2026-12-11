@@ -173,17 +173,6 @@ public:
     /* 5db */ u8 mUnk_5db;
 };
 
-struct SlotPlayerStateView {
-    /* 00 */ u8 pad_00[0x5c];
-    /* 5c */ PlaneVector mPos;
-    /* 68 */ u8 pad_68[0x11c - 0x68];
-    /* 11c */ u8 mGroup;
-    /* 11d */ u8 pad_11d;
-    /* 11e */ s8 mOwnerSlot;
-    /* 11f */ u8 pad_11f[0x778 - 0x11f];
-    /* 778 */ u32 mPlayerFlags;
-};
-
 struct Segment {
     Segment();
 

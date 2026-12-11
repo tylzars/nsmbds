@@ -356,8 +356,8 @@ void PathTileChain::ResolveEndTopContact(PathTileChain *chain, SlotPlayer *playe
 }
 
 void PathTileChain::ResolveEndSideContact(PathTileChain *chain, SlotPlayer *player) {
-    Vector v4;
-    Vector v5;
+    Vector unusedVector1;
+    Vector unusedVector2;
     if (player->mKindNumber != PROCESS_KIND_SLOT_PLAYER) {
         return;
     }

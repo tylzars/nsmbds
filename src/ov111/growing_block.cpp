@@ -42,13 +42,13 @@ void GrowingBlock::AdvanceCurrentFuncOrDefault() {
 BOOL GrowingBlock::StartBumpUpIfBumped() {
     if (mBumpActive != 0) {
         mUnk_4d7 = 0;
-        s8 v1 = mUnk_407;
-        if (v1 != -1) {
-            mUnk_4d7 = v1;
+        s8 strikerSlot = mUnk_407;
+        if (strikerSlot != -1) {
+            mUnk_4d7 = strikerSlot;
         }
-        v1 = mUnk_408;
-        if (v1 != -1) {
-            mUnk_4d7 = v1;
+        strikerSlot = mUnk_408;
+        if (strikerSlot != -1) {
+            mUnk_4d7 = strikerSlot;
         }
         if (func_ov111_0218a1b4_inline(&gGrowingBlockHoldFuncEntry) ||
             func_ov111_0218a1b4_inline(&gGrowingBlockUntilBumpFuncEntry)) {
