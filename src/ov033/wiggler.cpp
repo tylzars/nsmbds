@@ -797,8 +797,8 @@ s32 Wiggler::DrawObject() {
     s32 fullScale = 0x1000 << sizeFlag;
     s32 i = 0;
     s32 depthOffset = 0;
-    s32 v5 = 0;
-    s32 v6 = 0;
+    s32 zeroWithPositiveY = 0;
+    s32 zeroWithNegativeY = 0;
     for (; i < 5; i++) {
         if ((mHiddenSegmentMask & (1 << i)) == 0) {
             segmentPos.x = mSegmentPositions[i].x;
@@ -814,9 +814,9 @@ s32 Wiggler::DrawObject() {
             ConcatRotationMatrixY(&gScratchMatrix, segmentRotation.mAngleY);
             ConcatRotationMatrixX(&gScratchMatrix, segmentRotation.mAngleX);
             s32 centerOffset = gDrawCenterOffsets[sizeFlag];
-            ConcatTranslationMatrix(&gScratchMatrix, v5, centerOffset, v5);
+            ConcatTranslationMatrix(&gScratchMatrix, zeroWithPositiveY, centerOffset, zeroWithPositiveY);
             ConcatRotationMatrixZ(&gScratchMatrix, segmentRotation.mAngleZ);
-            ConcatTranslationMatrix(&gScratchMatrix, v6, -centerOffset, v6);
+            ConcatTranslationMatrix(&gScratchMatrix, zeroWithNegativeY, -centerOffset, zeroWithNegativeY);
             mSegmentModels[i].mDrawMatrix = gScratchMatrix;
             if (mIsPulsing != 0) {
                 mDrawScale.x = fullScale;

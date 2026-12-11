@@ -115,7 +115,7 @@ BOOL GessoChild::AdvanceNormalState() {
 
 s32 GessoChild::DrawObject() {
     Vector drawPos;
-    Vector v2;
+    Vector unusedVector;
     Rotation drawRotation;
     drawPos.x = mPos.x;
     drawPos.y = mPos.y;

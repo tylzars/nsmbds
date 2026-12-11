@@ -16,10 +16,6 @@
 #include "code_02044cc8.h"
 #include "ov000/tile_map_view_ov000.h"
 
-static inline BOOL IsEitherInvulnerableTimerSet(ReactiveObject *reactiveObject) {
-    SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
-    return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
-}
 
 const u8 gPukupukuCrawlSides[] = {0, 1, 2, 3};
 const u16 gPukupukuTexPlttOffsets[] = {0, 2};
@@ -144,7 +140,7 @@ void Pukupuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
         mReflectTimer = 2;
         mDrawAngleY = gPukupukuAngleYByFacing[rightOfOther];
     } else {
-        if (IsEitherInvulnerableTimerSet(reactiveObject)) {
+        if (((SlotPlayer *) reactiveObject)->IsAnyInvulnerableTimerRunning()) {
             return;
         }
         if (GetBlueShellSlideKind(reactiveObject) == 1) {

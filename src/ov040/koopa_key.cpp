@@ -32,10 +32,6 @@ inline KoopaKeyFn KoopaKey::AdvancePathToMarkerThenDropFunc() {
 
 inline ModelObject::~ModelObject() {}
 
-static inline BOOL func_ov040_021450e0_inline(s32 a, s32 b) {
-    return a == b;
-}
-
 Process *CreateKoopaKey(void) {
     return new KoopaKey();
 }
@@ -402,7 +398,7 @@ void KoopaKey::StartBeingThrown() {
 }
 
 void KoopaKey::StopBeingThrown() {
-    mCollider.mParams.mContactCallback = (ColliderContactFn) RecordPlayerContact;
+    mCollider.mParams.mContactCallback = RecordPlayerContact;
     SetCurrentFunc(&gKoopaKeyDefaultFuncEntry);
 }
 
@@ -507,14 +503,18 @@ void KoopaKey::UpdateCarriedPlacement() {
     mOwnerSlot = gSharedSlotIndex;
     SlotPlayer *slotPlayer = GetObjectBySlot(gSharedSlotIndex);
     s32 power = slotPlayer->mPower;
-    if (func_ov040_021450e0_inline(power, 0)) {
+    BOOL isPowerZero = power == 0;
+    if (isPowerZero != 0) {
         depthOffset += 0x1000;
         if (slotPlayer->IsDownKeyDownWrapper()) {
             verticalOffset += 0x2000;
         }
-    } else if (func_ov040_021450e0_inline(power, 1)) {
-        if (slotPlayer->IsDownKeyDownWrapper()) {
-            verticalOffset += 0x1000;
+    } else {
+        BOOL isPowerOne = power == 1;
+        if (isPowerOne != 0) {
+            if (slotPlayer->IsDownKeyDownWrapper()) {
+                verticalOffset += 0x1000;
+            }
         }
     }
     PlaceAtCarrier(depthOffset, verticalOffset, 0);

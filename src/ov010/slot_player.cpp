@@ -15044,10 +15044,6 @@ void SlotPlayer::UnlinkObjectIfLinked() {
     }
 }
 
-static inline BOOL IsAnyInvulnerableTimerRunning(SlotPlayer *slotPlayer) {
-    return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
-}
-
 BOOL SlotPlayer::TryStartDamageReaction(ColliderObject *other, s32 knockBackSpeedX, s32 knockBackSpeedY,
                                         s32 reactionKind) {
     switch (mKind) {
@@ -15109,7 +15105,7 @@ BOOL SlotPlayer::TryTakeDamage(ColliderObject *other, s32 knockBackSpeedX, u32 k
         IsCurrentFuncEqualForDamageChecks(this, GetAdvanceAnimationZeroAndSkipMovementFromTryTakeDamage()) != 0) {
         return FALSE;
     }
-    if (IsAnyInvulnerableTimerRunning(this) == 0 && (mUnk_780 & 0x80000000) == 0 &&
+    if (IsAnyInvulnerableTimerRunning() == 0 && (mUnk_780 & 0x80000000) == 0 &&
         IsNonZeroForDamageChecks(gInvincibleTimers[mOwnerSlot]) == 0 &&
         IsSameValueForDamageChecks(mPower, SLOT_PLAYER_STATE_POWER_GIANT) == 0) {
         return TryStartDamageReaction(other, knockBackSpeedX, knockBackSpeedY, reactionKind);

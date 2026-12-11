@@ -166,7 +166,7 @@ BOOL VPakkun::AdvanceHoldThenForwardMove(s32 funcArgument) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
         mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask | 2;
-        mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveEnemyOrPlayerContact;
+        mCollider.mParams.mContactCallback = ResolveEnemyOrPlayerContact;
     } else {
         PlaneVector nearestOffset;
         SlotPlayer *nearestSlotObject = FindNearestSlotObject(&nearestOffset.mX, NULL);
@@ -193,7 +193,7 @@ BOOL VPakkun::AdvanceHoldThenForwardMove(s32 funcArgument) {
 }
 
 BOOL VPakkun::AdvanceForwardMoveAndAnimation(s32 funcArgument) {
-    PlaneVector v1;
+    PlaneVector unusedVector;
     if (mCurrentFuncStep == 0) {
         mVPakkunNsbmdAndNsbca.StartAnimation(gVPakkunAnimationIndices[mVariant], 0x40000000, 0x1000, 0);
         u8 kindIndex = mKindIndex;
@@ -324,7 +324,7 @@ BOOL VPakkun::AdvanceRotateAndAddProjectiles(s32 funcArgument) {
 }
 
 BOOL VPakkun::AdvanceReverseMoveAndAnimation(s32 funcArgument) {
-    PlaneVector v1;
+    PlaneVector unusedVector;
     if (mCurrentFuncStep == 0) {
         mVPakkunNsbmdAndNsbca.StartAnimation(gVPakkunAnimationIndices[mVariant], 0x40000000, -0x1000, 0);
         mVPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition =

@@ -63,6 +63,10 @@ static inline SlotPlayer *func_ov025_0213c544_inline(u32 slotIndex) {
     return GetObjectBySlot(slotIndex);
 }
 
+static inline ReactiveObject *CreatePukupukuAtPos(u32 param, Vector *position) {
+    return (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_PUKUPUKU, param, position, NULL, NULL, NULL);
+}
+
 void PukupukuCreator::CreateChildAtRightEdge(SlotPlayer *player, s32 childIndex) {
     Vector createPos(0, 0, 0x80000);
     u8 isNegativeSpeed = 0;
@@ -85,14 +89,13 @@ void PukupukuCreator::CreateChildAtRightEdge(SlotPlayer *player, s32 childIndex)
     }
     mPrevRow = row;
     createPos.y = -0x20000 - (gViewTop[slotIndex] + (row << 16));
-    Process *child = CreateWithStartValues(PROCESS_KIND_PUKUPUKU, mChildKind | 0x80000000 | childFlag << 12, &createPos,
-                                           NULL, NULL, NULL);
+    ReactiveObject *child = CreatePukupukuAtPos(mChildKind | 0x80000000 | childFlag << 12, &createPos);
     if (child != NULL) {
         mChildIds[childIndex] = child->mId;
         viewTop = gViewTop[slotIndex];
         createPos.x = gViewLeft[slotIndex] + 0x80000;
         createPos.y = -0x10000 - viewTop;
-        ((ReactiveObject *) child)->RefreshRectIdAt(&createPos);
+        child->RefreshRectIdAt(&createPos);
     }
 }
 
@@ -221,12 +224,11 @@ void PukupukuCreator::CreateNextRunChild(SlotPlayer *player) {
     mUsedRowMask = mUsedRowMask | (1 << row);
     mUsedThirdPickMask = mUsedThirdPickMask | (1 << thirdPick);
     createPos.y = -0x20000 - (gViewTop[slotIndex] + (row << 16));
-    Process *child = CreateWithStartValues(PROCESS_KIND_PUKUPUKU, mChildKind | (facingBit << 31) | (childFlag << 12),
-                                           &createPos, NULL, NULL, NULL);
+    ReactiveObject *child = CreatePukupukuAtPos(mChildKind | (facingBit << 31) | (childFlag << 12), &createPos);
     if (child != NULL) {
         createPos.x = gViewLeft[slotIndex] + 0x80000;
         createPos.y = -0x10000 - gViewTop[slotIndex];
-        ((ReactiveObject *) child)->RefreshRectIdAt(&createPos);
+        child->RefreshRectIdAt(&createPos);
     }
     if (mCreateRemaining != 0) {
         mCreateRemaining = mCreateRemaining - 1;
@@ -273,12 +275,11 @@ void PukupukuCreator::CreateChildAtFacingEdge(SlotPlayer *player, SlotPlayer *ot
             createPos.x = gViewLeft[otherSlotIndex] + gViewWidth[otherSlotIndex] + 0x8000;
         }
     }
-    Process *child =
-        CreateWithStartValues(PROCESS_KIND_PUKUPUKU, mChildKind | (facingBit << 31), &createPos, NULL, NULL, NULL);
+    ReactiveObject *child = CreatePukupukuAtPos(mChildKind | (facingBit << 31), &createPos);
     if (child != NULL) {
         createPos.x = gViewLeft[slotIndex] + 0x80000;
         createPos.y = -0x10000 - gViewTop[slotIndex];
-        ((ReactiveObject *) child)->RefreshRectIdAt(&createPos);
+        child->RefreshRectIdAt(&createPos);
     }
 }
 

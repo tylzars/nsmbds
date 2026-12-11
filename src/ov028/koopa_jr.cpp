@@ -163,8 +163,7 @@ void KoopaJr::DamageOrKnockBackPlayer(ReactiveObject *reactiveObject) {
         mKnockBackTimer = 10;
         return;
     }
-    BOOL isInvulnerable = ((SlotPlayer *) reactiveObject)->mInvulnerableTimer != 0 ||
-                          ((SlotPlayer *) reactiveObject)->mSecondInvulnerableTimer != 0;
+    BOOL isInvulnerable = ((SlotPlayer *) reactiveObject)->IsAnyInvulnerableTimerRunning();
     if (isInvulnerable != 0) {
         return;
     }
@@ -219,7 +218,7 @@ void KoopaJr::CreateEmittersAtMidpoint() {
 void KoopaJr::ResolveContactKindZeroOrThree(Collider *collider, ReactiveObject *reactiveObject) {
     s32 checkStomp = 0;
     KoopaJrFn *currentFuncEntry = mCurrentFuncEntry;
-    s32 v2 = 1;
+    s32 shouldDamage = 1;
     s32 skipPushBack = 0;
     BOOL isCurrentGuardEntry = func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrGuardEntry);
     if (isCurrentGuardEntry != 0 || func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrGuardEndEntry) != 0) {
@@ -236,9 +235,9 @@ void KoopaJr::ResolveContactKindZeroOrThree(Collider *collider, ReactiveObject *
         skipPushBack = 1;
     }
     if (func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrKnockedUpEntry) != 0 || isCurrentStunnedEntry != 0) {
-        v2 = 0;
+        shouldDamage = 0;
         if (isCurrentStunnedEntry != 0) {
-            skipPushBack = v2;
+            skipPushBack = shouldDamage;
         }
     }
     if (checkStomp != 0) {
@@ -254,14 +253,14 @@ void KoopaJr::ResolveContactKindZeroOrThree(Collider *collider, ReactiveObject *
             } else {
                 StartSoundId(SE_PLY_JUMP_3, &mPos);
             }
-            v2 = 0;
+            shouldDamage = 0;
         } else if (skipPushBack == 0) {
             TryAddClampedPosX((SlotPlayer *) reactiveObject, -collider->mHalfOverlapColumns[0] << 1);
-            v2 = 0;
-            (reactiveObject)->mMoveSpeed = v2;
+            shouldDamage = 0;
+            (reactiveObject)->mMoveSpeed = shouldDamage;
         }
     }
-    if (v2 == 0) {
+    if (shouldDamage == 0) {
         return;
     }
     DamageOrKnockBackPlayer(reactiveObject);

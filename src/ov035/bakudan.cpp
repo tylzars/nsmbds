@@ -14,9 +14,6 @@
 #include "ov035/bakudan.h"
 #include "ov000/tile_map_view_ov000.h"
 
-static inline BOOL func_ov000_02098a10_inline(SlotPlayer *slotPlayer) {
-    return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
-}
 
 Process *CreateBakudan(void) {
     return new Bakudan;
@@ -48,7 +45,7 @@ BOOL Bakudan::TryCreateModelsOrLocateTexture() {
 void Bakudan::ResolveEnemyContact(Collider *a, ReactiveObject *b) {}
 
 void Bakudan::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject) {
-    if (func_ov000_02098a10_inline((SlotPlayer *) reactiveObject)) {
+    if (((SlotPlayer *) reactiveObject)->IsAnyInvulnerableTimerRunning()) {
         return;
     }
     reactiveObject->TryTakeDamage(this, 0, 0x4000, 0);
@@ -120,11 +117,11 @@ BOOL Bakudan::AdvanceFallWithRipple(s32 a) {
         if (mPos.y <= surfaceHeight) {
             Vector effectPos;
             if (mUnk_4cd == 0) {
-                s32 v2 = mPos.z;
-                s32 v1 = mPos.x;
-                effectPos.x = v1;
+                s32 posZ = mPos.z;
+                s32 posX = mPos.x;
+                effectPos.x = posX;
                 effectPos.y = surfaceHeight;
-                effectPos.z = v2;
+                effectPos.z = posZ;
                 CreateEmitters165And166At(effectPos);
                 StartSoundId(SE_OBJ_SPRAY, &mPos);
                 AddSurfaceRipple(mPos.x, 1);
@@ -133,11 +130,11 @@ BOOL Bakudan::AdvanceFallWithRipple(s32 a) {
                 s32 posY = mPos.y;
                 if (posY <= surfaceHeight - 0x16a00) {
                     if (mUnk_4ce != 0) {
-                        s32 v4 = mPos.z;
-                        s32 v3 = mPos.x;
-                        effectPos.x = v3;
+                        s32 posZ = mPos.z;
+                        s32 posX = mPos.x;
+                        effectPos.x = posX;
                         effectPos.y = posY + 0x8000;
-                        effectPos.z = v4;
+                        effectPos.z = posZ;
                         CreateEmitterAt(0xdb, &effectPos);
                         CreateEmitterAt(0xdc, &effectPos);
                     }

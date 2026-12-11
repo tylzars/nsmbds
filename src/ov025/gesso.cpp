@@ -185,10 +185,6 @@ BOOL Gesso::AdvanceSink(s32 funcArgument) {
     return TRUE;
 }
 
-static inline BOOL func_0213f5fc_inline(s32 first, s32 second) {
-    return first == second;
-}
-
 BOOL Gesso::AdvanceRise(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mRiseCount = mRiseCount + 1;
@@ -501,7 +497,8 @@ void ResolveGessoContact(Collider *gessoCollider, Collider *otherCollider) {
         if (IsColliderOffViewTop(gesso->mPos.y, gessoCollider, other->mOwnerSlot) != 0) {
             return;
         }
-        if (func_0213f5fc_inline(((SlotPlayer *) other)->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        BOOL isGiant = ((SlotPlayer *) other)->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
+        if (isGiant != 0) {
             if (gesso->TryRequestPowerThreeContact(other) != 0) {
                 gesso->mContactSegmentIndex = segmentIndex;
                 return;

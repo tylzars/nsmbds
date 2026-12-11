@@ -72,11 +72,11 @@ void Donketu::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveOb
 }
 
 void Donketu::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
-    u32 v1 = 0;
+    u32 isGroundPoundDive = 0;
     s32 jumpSpeed = 0x480;
     if ((((SlotPlayer *) reactiveObject)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
-        jumpSpeed = v1;
-        v1 = 1;
+        jumpSpeed = isGroundPoundDive;
+        isGroundPoundDive = 1;
     }
     s32 stompResult = ResolveStompContact(collider, jumpSpeed, 1, 1);
     if (stompResult != 0) {
@@ -88,7 +88,7 @@ void Donketu::ResolveContactWithPlayer(Collider *collider, ReactiveObject *react
         if (func_ov036_02142724_inline(mCurrentFuncEntry, &gDonketuJumpUntilGroundFuncEntry)) {
             mContactKind = 1;
         }
-        if (v1 != 0) {
+        if (isGroundPoundDive != 0) {
             mContactKind = 2;
         }
         mSavedFuncEntry = mCurrentFuncEntry;
@@ -100,7 +100,7 @@ void Donketu::ResolveContactWithPlayer(Collider *collider, ReactiveObject *react
             largeVelocityMagnitude = 0x7000;
         }
         if (mUnk_3eb != 0) {
-            if (v1 != 0) {
+            if (isGroundPoundDive != 0) {
                 mSlideSpeedPerCall = 0x7a0;
             } else {
                 mSlideSpeedPerCall = 0x850;
@@ -108,7 +108,7 @@ void Donketu::ResolveContactWithPlayer(Collider *collider, ReactiveObject *react
         } else {
             mSlideSpeedPerCall = 0x500;
         }
-        if (v1 != 0) {
+        if (isGroundPoundDive != 0) {
             Vector emitterPos;
             s32 midpointY = (reactiveObject->mCollider.mBoxCenter.mY + collider->mBoxCenter.mY) >> 1;
             s32 midpointX = (reactiveObject->mCollider.mBoxCenter.mX + collider->mBoxCenter.mX) >> 1;

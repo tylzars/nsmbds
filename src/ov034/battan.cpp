@@ -105,7 +105,7 @@ BOOL Battan::ResolveContactWithSlot(s32 slot) {
             BurstAddScoreAndHideForSlot(slot);
             AddGaugeValueClamped((s8) slot, 10);
         } else if (mCurrentFuncEntry != &gTiltBackToZeroFuncEntry) {
-            if (((ReactiveObject *) slotPlayer)->TryTakeDamage(this, 0, 0x4000, 0) != 0) {
+            if (slotPlayer->TryTakeDamage(this, 0, 0x4000, 0) != 0) {
                 BattanFn *currentEntry = mCurrentFuncEntry;
                 if (func_ov034_02144a6c_inline(currentEntry, &gPatrolFlipOrMoveFastFuncEntry) != 0 ||
                     func_ov034_02144a6c_inline(currentEntry, &gFlipFacingAndRotateYawFuncEntry) != 0 ||
@@ -176,11 +176,11 @@ BOOL Battan::ResolveTiltedContactWithSlot(s32 slot) {
         } else {
             if (mCurrentFuncEntry != &gTiltedTimerAlternateYawFuncEntry &&
                 mCurrentFuncEntry != &gTiltedTimerAlternateDrawYawFuncEntry && (resultBits & 4) != 0) {
-                ((ReactiveObject *) slotPlayer)->TryTakeDamage(this, 0, 0x4000, 0);
+                slotPlayer->TryTakeDamage(this, 0, 0x4000, 0);
             }
             if (mCurrentFuncEntry == &gTiltToLimitAndShakeSlotsFuncEntry ||
                 mCurrentFuncEntry == &gTiltToLimitAndCreateEmittersFuncEntry) {
-                ((ReactiveObject *) slotPlayer)->TryTakeDamage(this, 0, 0x4000, 0);
+                slotPlayer->TryTakeDamage(this, 0, 0x4000, 0);
             }
         }
     }
