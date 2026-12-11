@@ -10,7 +10,7 @@
 class Hojiro;
 class HojiroCreator;
 
-typedef BOOL (Hojiro::*Unk021799c0Fn)();
+typedef BOOL (Hojiro::*GasagosoFn)();
 typedef BOOL (HojiroCreator::*HojiroCreatorFn)();
 
 class Collider;
@@ -44,7 +44,7 @@ public:
     void StartDefeatedFlight();
     void RemoveSecondColliderIfAny();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk021799c0Fn *newFuncEntry);
+    BOOL SetCurrentFunc(GasagosoFn *newFuncEntry);
 
     /* 4bc */ Collider mSecondCollider;
     /* 56c */ s32 mColliderOffsetHorizontal;
@@ -55,7 +55,7 @@ public:
     /* 580 */ s32 mSecondColliderOffsetVertical;
     /* 584 */ s32 mSecondColliderSizeHorizontal;
     /* 588 */ s32 mSecondColliderSizeVertical;
-    /* 58c */ Unk021799c0Fn *mCurrentFuncEntry;
+    /* 58c */ GasagosoFn *mCurrentFuncEntry;
     /* 590 */ s32 mStartPosX;
     /* 594 */ s32 mCenterOffsetHorizontalFactor;
     /* 598 */ s32 mCenterOffsetVertical;
@@ -111,8 +111,8 @@ public:
     /* 427 */ u8 pad_427;
 };
 
-extern Unk021799c0Fn gMoveBackAndForthFuncEntry;
-extern Unk021799c0Fn gStopThenAccelerateFuncEntry;
+extern GasagosoFn gMoveBackAndForthFuncEntry;
+extern GasagosoFn gStopThenAccelerateFuncEntry;
 extern HojiroCreatorFn gHojiroCreatorInRectFuncEntry;
 
 extern const s16 gAngleYPerCallByFacing[2];

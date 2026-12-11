@@ -26,8 +26,8 @@
 inline Vector::Vector() {}
 
 static inline BOOL func_ov071_021772e4_inline(ReactiveObject *reactiveObject) {
-    SlotPlayer *p = (SlotPlayer *) reactiveObject;
-    return p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0;
+    SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
+    return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
 }
 
 const s16 gRotationPerCallSlow[] = {0x100, -0x100};
@@ -415,20 +415,20 @@ void BalloonTeresa::UpdateScaleAndCollider(s32 scaleRequest) {
         TryFinishRotation();
         if (mKind == 1) {
             s32 scaleAction = 0;
-            s32 v2 = 0;
+            s32 noScaleAction = 0;
             if (scaleRequest == 0) {
                 mUniformScale = mUniformScale - 0x40;
                 scaleAction = 1;
                 if (mUniformScale <= 0xc00) {
                     mUniformScale = 0xc00;
-                    scaleAction = v2;
+                    scaleAction = noScaleAction;
                 }
             } else if (scaleRequest == 1) {
                 mUniformScale = mUniformScale + 0x10;
                 scaleAction = 2;
                 if (mUniformScale >= 0x3000) {
                     mUniformScale = 0x3000;
-                    scaleAction = v2;
+                    scaleAction = noScaleAction;
                 }
             }
             s32 uniformScale = mUniformScale;
@@ -477,7 +477,7 @@ void BalloonTeresa::UpdateScaleAndCollider(s32 scaleRequest) {
 }
 
 void BalloonTeresa::UpdateApproachSlotObject() {
-    u32 v1 = 0;
+    u32 stopKind = 0;
     u32 scaleRequest = 0;
     SlotPlayer *nearestSlotObject = FindNearestSlotObject(NULL, NULL);
     Vector *slotObjectPosPtr = &nearestSlotObject->mPos;
@@ -496,7 +496,7 @@ void BalloonTeresa::UpdateApproachSlotObject() {
                     if (mStopTimer != 0) {
                         mSequenceKind = 2;
                     } else {
-                        mSequenceKind = v1;
+                        mSequenceKind = stopKind;
                     }
                 }
                 if (mStopTimer == 1) {
@@ -509,20 +509,20 @@ void BalloonTeresa::UpdateApproachSlotObject() {
             }
         } else {
             mStopTimer = 16;
-            v1 = 1;
+            stopKind = 1;
         }
     } else {
         mStopTimer = 16;
-        v1 = 1;
+        stopKind = 1;
     }
-    if (v1 != 0) {
+    if (stopKind != 0) {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mFirstTimer = 4;
         mSequenceKind = 2;
         scaleRequest = 1;
     }
-    mStopKind = v1;
+    mStopKind = stopKind;
     UpdateScaleAndCollider(scaleRequest);
 }
 

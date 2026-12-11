@@ -118,7 +118,7 @@ BOOL TogeMetBody::AdvanceCrawl(s32 funcArgument) {
         mMoveSpeed = gMoveSpeedByCrawlDirection[mCrawlDirection];
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1 && mMoveSpeed != 0) {
-        Vector v2;
+        Vector unusedVector;
         s32 slopeTableIndex = (u16) mMainTileContact.mSlopeAngle >> 4;
         mVelocity.x = (((s64) mMoveSpeed * data_02080304[slopeTableIndex * 2 + 1] + 0x800) >> 12);
         mVelocity.y = (((s64) mMoveSpeed * data_02080304[slopeTableIndex * 2] + 0x800) >> 12);

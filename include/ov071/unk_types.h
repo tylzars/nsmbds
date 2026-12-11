@@ -20,7 +20,7 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceApproachAngleAndAnimation(s32 a);
+    BOOL AdvanceApproachAngleAndAnimation(s32 funcArgument);
     void AdvanceCurrentFuncOrDefault(s32 funcArgument);
     BOOL SetCurrentFunc(FingerFn newFunc, s32 funcArgument);
 
@@ -47,9 +47,9 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject);
-    BOOL AdvanceHoldShownThenPatrol(s32 a);
-    BOOL AdvancePatrolHidden(s32 a);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    BOOL AdvanceHoldShownThenPatrol(s32 funcArgument);
+    BOOL AdvancePatrolHidden(s32 funcArgument);
     void AdvanceCurrentFuncOrDefault(s32 funcArgument);
     BOOL SetCurrentFunc(FingerTargetFn newFunc, s32 funcArgument);
 
@@ -85,10 +85,10 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual void ReactToStomp();
     virtual BOOL TryClaimContactFromPlayer(Collider *firstCollider, Collider *secondCollider);
-    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *otherObject);
     virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
-    BOOL AdvanceFlipFacingAndRotateYaw(s32 a);
-    BOOL AdvanceMoveUntilSideContact(s32 a);
+    BOOL AdvanceFlipFacingAndRotateYaw(s32 funcArgument);
+    BOOL AdvanceMoveUntilSideContact(s32 funcArgument);
     void DecayPulseStep();
     void UpdatePulse();
     void UpdateScaleFromPulse();

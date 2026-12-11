@@ -97,8 +97,8 @@ BOOL PakkunWithBubble::AdvanceRotateToSlotObjectAndSound(s32 funcArgument) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (RefreshSurfaceVelocity() != 0) {
-            Vector v4(0, 0, 0);
-            mVelocity.y = v4.y;
+            Vector zeroVector(0, 0, 0);
+            mVelocity.y = zeroVector.y;
         }
         if (nearestSlotVector.mY < 0) {
             nearestSlotVector.mY = -nearestSlotVector.mY;

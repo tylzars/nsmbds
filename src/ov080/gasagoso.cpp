@@ -22,14 +22,14 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov080_0217b068_inline(Unk021799c0Fn *funcEntry, Unk021799c0Fn *otherEntry) {
+static inline BOOL func_ov080_0217b068_inline(GasagosoFn *funcEntry, GasagosoFn *otherEntry) {
     if (funcEntry == otherEntry) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_ov080_0217a3c8_inline(Unk021799c0Fn *funcEntry, Unk021799c0Fn *otherEntry) {
+static inline BOOL func_ov080_0217a3c8_inline(GasagosoFn *funcEntry, GasagosoFn *otherEntry) {
     if (funcEntry == otherEntry) {
         return TRUE;
     }
@@ -48,7 +48,7 @@ BOOL LoadGasagosoFiles() {
     return TRUE;
 }
 
-BOOL Gasagoso::SetCurrentFunc(Unk021799c0Fn *newFuncEntry) {
+BOOL Gasagoso::SetCurrentFunc(GasagosoFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
@@ -294,11 +294,11 @@ BOOL Gasagoso::AdvanceNearOrLengthDown() {
     return TRUE;
 }
 
-inline const Unk021799c0Fn &Gasagoso::GetAdvanceSpinWithOscillationFunc() {
+inline const GasagosoFn &Gasagoso::GetAdvanceSpinWithOscillationFunc() {
     return &Gasagoso::AdvanceSpinWithOscillation;
 }
 
-inline const Unk021799c0Fn &Gasagoso::GetAdvanceReverseFacingToMoveFunc() {
+inline const GasagosoFn &Gasagoso::GetAdvanceReverseFacingToMoveFunc() {
     return &Gasagoso::AdvanceReverseFacingToMove;
 }
 
@@ -306,19 +306,19 @@ inline const TipCurveStripFn &TipCurveStrip::GetAdvanceWaveDirectionFunc() {
     return &TipCurveStrip::AdvanceWaveDirection;
 }
 
-inline const Unk021799c0Fn &Gasagoso::GetAdvanceSlowToStopFunc() {
+inline const GasagosoFn &Gasagoso::GetAdvanceSlowToStopFunc() {
     return &Gasagoso::AdvanceSlowToStop;
 }
 
-inline const Unk021799c0Fn &Gasagoso::GetAdvanceUntilSlotObjectNearFunc() {
+inline const GasagosoFn &Gasagoso::GetAdvanceUntilSlotObjectNearFunc() {
     return &Gasagoso::AdvanceUntilSlotObjectNear;
 }
 
-inline const Unk021799c0Fn &Gasagoso::GetAdvanceUntilSlotObjectCloseFunc() {
+inline const GasagosoFn &Gasagoso::GetAdvanceUntilSlotObjectCloseFunc() {
     return &Gasagoso::AdvanceUntilSlotObjectClose;
 }
 
-inline const Unk021799c0Fn &Gasagoso::GetAdvanceCountdownThenCurveFunc() {
+inline const GasagosoFn &Gasagoso::GetAdvanceCountdownThenCurveFunc() {
     return &Gasagoso::AdvanceCountdownThenCurve;
 }
 
@@ -326,58 +326,58 @@ inline const TipCurveStripFn &TipCurveStrip::GetAdvanceLengthToTargetFunc() {
     return &TipCurveStrip::AdvanceLengthToTarget;
 }
 
-inline const Unk021799c0Fn &Gasagoso::GetAdvanceLengthDownToStartFunc() {
+inline const GasagosoFn &Gasagoso::GetAdvanceLengthDownToStartFunc() {
     return &Gasagoso::AdvanceLengthDownToStart;
 }
 
-inline const Unk021799c0Fn &Gasagoso::GetAdvanceDropToGroundFunc() {
+inline const GasagosoFn &Gasagoso::GetAdvanceDropToGroundFunc() {
     return &Gasagoso::AdvanceDropToGround;
 }
 
-inline const Unk021799c0Fn &Gasagoso::GetAdvanceMoveOnGroundFunc() {
+inline const GasagosoFn &Gasagoso::GetAdvanceMoveOnGroundFunc() {
     return &Gasagoso::AdvanceMoveOnGround;
 }
 
-inline const Unk021799c0Fn &Gasagoso::GetAdvanceReverseFacingToJumpFunc() {
+inline const GasagosoFn &Gasagoso::GetAdvanceReverseFacingToJumpFunc() {
     return &Gasagoso::AdvanceReverseFacingToJump;
 }
 
-inline const Unk021799c0Fn &Gasagoso::GetAdvanceJumpFunc() {
+inline const GasagosoFn &Gasagoso::GetAdvanceJumpFunc() {
     return &Gasagoso::AdvanceJump;
 }
 
-inline const Unk021799c0Fn &Gasagoso::GetAdvanceMoveFastFunc() {
+inline const GasagosoFn &Gasagoso::GetAdvanceMoveFastFunc() {
     return &Gasagoso::AdvanceMoveFast;
 }
 
-inline const Unk021799c0Fn &Gasagoso::GetAdvanceNearOrLengthDownFunc() {
+inline const GasagosoFn &Gasagoso::GetAdvanceNearOrLengthDownFunc() {
     return &Gasagoso::AdvanceNearOrLengthDown;
 }
 
-inline const Unk021799c0Fn &Gasagoso::GetAdvanceSquashThenEndFunc() {
+inline const GasagosoFn &Gasagoso::GetAdvanceSquashThenEndFunc() {
     return &Gasagoso::AdvanceSquashThenEnd;
 }
 
-Unk021799c0Fn gUntilSlotObjectNearFuncEntry;
+GasagosoFn gUntilSlotObjectNearFuncEntry;
 const s32 gLengthAccelPerCall[2] = {0x200, 0x100};
 const s32 gNearRangeByIndex[2] = {0x100, 0x100};
 const s32 gCurveLengthDownPerCall[2] = {0x4000, 0x8000};
 const s32 gMoveTargetSpeedByFacing[2] = {0x800, -0x800};
 const s32 gFastTargetSpeedByFacing[2] = {0x1000, -0x1000};
 const s32 gMaxLengthSpeed[2] = {0x2000, 0x1000};
-Unk021799c0Fn gNearOrLengthDownFuncEntry;
-Unk021799c0Fn gCountdownThenCurveFuncEntry;
-Unk021799c0Fn gSpinWithOscillationFuncEntry;
-Unk021799c0Fn gUntilSlotObjectCloseFuncEntry;
-Unk021799c0Fn gLengthDownToStartFuncEntry;
-Unk021799c0Fn gDropToGroundFuncEntry;
-Unk021799c0Fn gMoveOnGroundFuncEntry;
-Unk021799c0Fn gSquashThenEndFuncEntry;
-Unk021799c0Fn gReverseFacingToJumpFuncEntry;
-Unk021799c0Fn gJumpFuncEntry;
-Unk021799c0Fn gMoveFastFuncEntry;
-Unk021799c0Fn gSlowToStopFuncEntry;
-Unk021799c0Fn gReverseFacingToMoveFuncEntry;
+GasagosoFn gNearOrLengthDownFuncEntry;
+GasagosoFn gCountdownThenCurveFuncEntry;
+GasagosoFn gSpinWithOscillationFuncEntry;
+GasagosoFn gUntilSlotObjectCloseFuncEntry;
+GasagosoFn gLengthDownToStartFuncEntry;
+GasagosoFn gDropToGroundFuncEntry;
+GasagosoFn gMoveOnGroundFuncEntry;
+GasagosoFn gSquashThenEndFuncEntry;
+GasagosoFn gReverseFacingToJumpFuncEntry;
+GasagosoFn gJumpFuncEntry;
+GasagosoFn gMoveFastFuncEntry;
+GasagosoFn gSlowToStopFuncEntry;
+GasagosoFn gReverseFacingToMoveFuncEntry;
 
 struct Init {
     Init() {

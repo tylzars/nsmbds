@@ -24,7 +24,7 @@ BOOL LoadHojiroFiles() {
     return TRUE;
 }
 
-BOOL Hojiro::SetCurrentFunc(Unk021799c0Fn *newFuncEntry) {
+BOOL Hojiro::SetCurrentFunc(GasagosoFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
             mCurrentFuncStep = -1;
@@ -495,8 +495,8 @@ s32 Hojiro::Release() {
     return TRUE;
 }
 
-Unk021799c0Fn gMoveBackAndForthFuncEntry = &Hojiro::AdvanceMoveBackAndForth;
-Unk021799c0Fn gStopThenAccelerateFuncEntry = &Hojiro::AdvanceStopThenAccelerate;
+GasagosoFn gMoveBackAndForthFuncEntry = &Hojiro::AdvanceMoveBackAndForth;
+GasagosoFn gStopThenAccelerateFuncEntry = &Hojiro::AdvanceStopThenAccelerate;
 
 ProcessKindRecord gHojiroRecord = {{CreateHojiro, 0x4a, 0x56}, LoadHojiroFiles};
 const s16 gAngleYLimitByFacing[2] = {0x4000, -0x4000};
