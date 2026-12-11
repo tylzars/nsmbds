@@ -101,8 +101,8 @@ void StalkStrip::SetStripAndDrawTexturedStrip(Vector *drawPos, u16 unusedTiltAng
     gStripScale.z = 0x100000;
     gStripTextureImageParam = mTexImageParam;
     gStripTexturePaletteBase = mTexPlttBase;
-    Vector stripDrawPos = *drawPos;
-    DrawTexturedStrip(&stripDrawPos);
+    Vector v2 = *drawPos;
+    DrawTexturedStrip(&v2);
 }
 
 void MushroomCap::RefreshOutline() {

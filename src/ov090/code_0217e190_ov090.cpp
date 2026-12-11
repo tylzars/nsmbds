@@ -26,9 +26,21 @@
 #include "main/textured_strip.h"
 #include "ov090/unk_types.h"
 #include "main/file_ids.h"
-#include "main/geometry_write.h"
 
 const u32 gRideHeightCapFileIds[] = {FILE_ENEMY_I_KINOKO_ASHIB_U_NSBTX, FILE_ENEMY_I_KINOKO_ASHIB2U_NSBTX};
+
+static inline void func_ov090_0217db60_inline1(s16 horizontalTextureCoord, s16 verticalTextureCoord) {
+    reg_G3_TEXCOORD = (u16) horizontalTextureCoord | (verticalTextureCoord << 16);
+}
+
+static inline void func_ov090_0217db60_inline2(s16 x, s16 y, s16 z) {
+    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
+    reg_G3_VTX_16 = z;
+}
+
+static inline void func_ov090_0217db60_inline3(s16 x, s16 y) {
+    reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
+}
 
 void LoadRideHeightMushroomDrawerFiles(void) {
     LoadRideHeightMushroomCapFiles();
@@ -144,35 +156,35 @@ void RideHeightCapDrawer::DrawAtPosition(Vector *drawPos) {
     s16 top = mTopVertexY;
     s16 bottom = mBottomVertexY;
     s16 vertexX = leftEdge + 0x400;
-    WriteTexCoord(0, 0);
-    WriteVertexXYZ(leftEdge, top, 0);
-    WriteTexCoord(0, 0x180);
-    WriteVertexXY(leftEdge, bottom);
-    WriteTexCoord(0x100, 0x180);
-    WriteVertexXY(vertexX, bottom);
-    WriteTexCoord(0x100, 0);
-    WriteVertexXY(vertexX, top);
+    func_ov090_0217db60_inline1(0, 0);
+    func_ov090_0217db60_inline2(leftEdge, top, 0);
+    func_ov090_0217db60_inline1(0, 0x180);
+    func_ov090_0217db60_inline3(leftEdge, bottom);
+    func_ov090_0217db60_inline1(0x100, 0x180);
+    func_ov090_0217db60_inline3(vertexX, bottom);
+    func_ov090_0217db60_inline1(0x100, 0);
+    func_ov090_0217db60_inline3(vertexX, top);
     s16 middleEndX = mMiddleEndVertexX;
     while (vertexX < middleEndX) {
-        WriteTexCoord(0x100, 0);
-        WriteVertexXY(vertexX, top);
-        WriteTexCoord(0x100, 0x180);
-        WriteVertexXY(vertexX, bottom);
+        func_ov090_0217db60_inline1(0x100, 0);
+        func_ov090_0217db60_inline3(vertexX, top);
+        func_ov090_0217db60_inline1(0x100, 0x180);
+        func_ov090_0217db60_inline3(vertexX, bottom);
         vertexX += 0x400;
-        WriteTexCoord(0x200, 0x180);
-        WriteVertexXY(vertexX, bottom);
-        WriteTexCoord(0x200, 0);
-        WriteVertexXY(vertexX, top);
+        func_ov090_0217db60_inline1(0x200, 0x180);
+        func_ov090_0217db60_inline3(vertexX, bottom);
+        func_ov090_0217db60_inline1(0x200, 0);
+        func_ov090_0217db60_inline3(vertexX, top);
     }
-    WriteTexCoord(0x700, 0);
-    WriteVertexXY(vertexX, top);
-    WriteTexCoord(0x700, 0x180);
-    WriteVertexXY(vertexX, bottom);
+    func_ov090_0217db60_inline1(0x700, 0);
+    func_ov090_0217db60_inline3(vertexX, top);
+    func_ov090_0217db60_inline1(0x700, 0x180);
+    func_ov090_0217db60_inline3(vertexX, bottom);
     vertexX += 0x400;
-    WriteTexCoord(0x800, 0x180);
-    WriteVertexXY(vertexX, bottom);
-    WriteTexCoord(0x800, 0);
-    WriteVertexXY(vertexX, top);
+    func_ov090_0217db60_inline1(0x800, 0x180);
+    func_ov090_0217db60_inline3(vertexX, bottom);
+    func_ov090_0217db60_inline1(0x800, 0);
+    func_ov090_0217db60_inline3(vertexX, top);
     reg_G3_END_VTXS = 0;
 }
 
@@ -397,21 +409,21 @@ void SpringCapDrawer::DrawWithDisplacement(Vector *drawPos, s32 displacement) {
     top = mTopVertexY;
     bottom = mBottomVertexY;
     vertexX = -0xc00;
-    WriteTexCoord(0, 0);
+    func_ov090_0217db60_inline1(0, 0);
     reg_G3_VTX_16 = (u16) vertexX | ((u16) top << 16);
     reg_G3_VTX_16 = 0;
-    WriteTexCoord(0, 0x180);
-    WriteVertexXY(vertexX, bottom);
+    func_ov090_0217db60_inline1(0, 0x180);
+    func_ov090_0217db60_inline3(vertexX, bottom);
     vertexX += 0x600;
     angle = 0x2000;
     texCoordS = 0x180;
     for (i = 0; i < 4; i++) {
         sineValue = data_02080304[(angle >> 4) * 2];
         vertexYOffset = MUL_FIXED12_ROUNDED(displacement, sineValue) >> 6;
-        WriteTexCoord(texCoordS, 0);
-        WriteVertexXY(vertexX, top + vertexYOffset);
-        WriteTexCoord(texCoordS, 0x180);
-        WriteVertexXY(vertexX, bottom - vertexYOffset);
+        func_ov090_0217db60_inline1(texCoordS, 0);
+        func_ov090_0217db60_inline3(vertexX, top + vertexYOffset);
+        func_ov090_0217db60_inline1(texCoordS, 0x180);
+        func_ov090_0217db60_inline3(vertexX, bottom - vertexYOffset);
         vertexX += 0x600;
         angle = (u16) (angle + 0x2000);
         texCoordS += 0x180;

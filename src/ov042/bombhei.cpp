@@ -1077,7 +1077,7 @@ BOOL Bombhei::ResetStateValueAndStartExplode() {
 }
 
 Bombhei *CreateBombheiByKind(Vector *position, s32 kind) {
-    return CreateWithStartValues<Bombhei>(PROCESS_KIND_BOMBHEI, kind == 0 ? 0x80000000 : 0x20000000, position, NULL,
+    return CreateWithStartValuesAs<Bombhei>(PROCESS_KIND_BOMBHEI, kind == 0 ? 0x80000000 : 0x20000000, position, NULL,
                                           NULL, NULL);
 }
 

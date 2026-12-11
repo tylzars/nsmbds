@@ -35,6 +35,97 @@ inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
 ProcessKindRecord gPulsingMushroomRecord = {{CreatePulsingMushroom, 0xc1, 0xef}, LoadPulsingMushroomFiles};
 
+static inline void func_ov090_02182cac_inline(PulsingMushroom *pulsingMushroom) {
+    s64 widthScale;
+    LineAttachment *rider;
+    if (pulsingMushroom->mCurrentFunc == &PulsingMushroom::AdvanceNarrow) {
+        s32 prevExtraWidth = pulsingMushroom->mPrevExtraWidth;
+        s32 extraWidth = pulsingMushroom->mExtraWidth;
+        if (prevExtraWidth > -0x1000 && prevExtraWidth < 0x1000) {
+            widthScale = extraWidth << 20;
+        } else {
+            widthScale = FX_InvFx64c(extraWidth, prevExtraWidth);
+        }
+        for (rider = pulsingMushroom->mLines[2].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+            if (pulsingMushroom->IsOwnerReactiveObjectInSlideState(rider) != 0) {
+                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
+            } else {
+                s32 shiftedDistance = rider->mLineDistance - pulsingMushroom->mPrevExtraWidth / 2 - 0x19509;
+                s32 newDistance = (((s64) widthScale * shiftedDistance + 0x80000000LL) >> 32);
+                newDistance += pulsingMushroom->mExtraWidth / 2;
+                newDistance += 0x19509;
+                if (newDistance < 0) {
+                    newDistance = 0;
+                }
+                rider->mLineDistance = newDistance;
+            }
+        }
+        for (rider = pulsingMushroom->mLines[0].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+            if (pulsingMushroom->IsOwnerReactiveObjectInSlideState(rider) != 0) {
+                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
+            } else {
+                s32 shiftedDistance = rider->mLineDistance - pulsingMushroom->mPrevExtraWidth / 2 - 0xe000;
+                s32 newDistance = (((s64) widthScale * shiftedDistance + 0x80000000LL) >> 32);
+                newDistance += pulsingMushroom->mExtraWidth / 2;
+                newDistance += 0xe000;
+                rider->mLineDistance = newDistance;
+            }
+        }
+        for (rider = pulsingMushroom->mLines[1].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+            if (pulsingMushroom->IsOwnerReactiveObjectInSlideState(rider) != 0) {
+                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
+            } else {
+                s32 shiftedDistance = rider->mLineDistance + pulsingMushroom->mPrevExtraWidth / 2 + 0xe000;
+                s32 newDistance = (s32) ((widthScale * shiftedDistance + 0x80000000LL) >> 32) -
+                                  pulsingMushroom->mExtraWidth / 2 - 0xe000;
+                if (newDistance > 0xb509) {
+                    newDistance = 0xb509;
+                }
+                rider->mLineDistance = newDistance;
+            }
+        }
+    } else {
+        widthScale = FX_InvFx64c(pulsingMushroom->mExtraWidth + 0x32a12, pulsingMushroom->mPrevExtraWidth + 0x32a12);
+        for (rider = pulsingMushroom->mLines[2].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+            if (pulsingMushroom->IsOwnerReactiveObjectInSlideState(rider) != 0) {
+                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
+            } else {
+                s32 newDistance = (((s64) widthScale * rider->mLineDistance + 0x80000000LL) >> 32);
+                if (newDistance < 0) {
+                    newDistance = 0;
+                }
+                rider->mLineDistance = newDistance;
+            }
+        }
+        for (rider = pulsingMushroom->mLines[0].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+            if (pulsingMushroom->IsOwnerReactiveObjectInSlideState(rider) != 0) {
+                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
+            } else {
+                s32 shiftedDistance = rider->mLineDistance + 0xb509;
+                rider->mLineDistance = (s32) ((widthScale * shiftedDistance + 0x80000000LL) >> 32) - 0xb509;
+            }
+        }
+        s32 distanceOffset = 0xb509;
+        for (rider = pulsingMushroom->mLines[1].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+            if (pulsingMushroom->IsOwnerReactiveObjectInSlideState(rider) != 0) {
+                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
+            } else {
+                s32 shiftedDistance = rider->mLineDistance + distanceOffset;
+                shiftedDistance += pulsingMushroom->mPrevExtraWidth;
+                shiftedDistance += 0x1c000;
+                s32 newDistance = (((s64) widthScale * shiftedDistance + 0x80000000LL) >> 32);
+                newDistance -= distanceOffset;
+                newDistance -= pulsingMushroom->mExtraWidth;
+                newDistance -= 0x1c000;
+                if (newDistance > distanceOffset) {
+                    newDistance = distanceOffset;
+                }
+                rider->mLineDistance = newDistance;
+            }
+        }
+    }
+}
+
 static inline s32 func_ov090_021830a4_inline(const s32 &extraWidth) {
     return (extraWidth >> 1) + 0xe000;
 }
@@ -105,94 +196,7 @@ BOOL PulsingMushroom::IsOwnerReactiveObjectInSlideState(LineAttachment *lineAtta
 }
 
 void PulsingMushroom::RescaleRiderDistances() {
-    s64 widthScale;
-    LineAttachment *rider;
-    if (mCurrentFunc == &PulsingMushroom::AdvanceNarrow) {
-        s32 prevExtraWidth = mPrevExtraWidth;
-        s32 extraWidth = mExtraWidth;
-        if (prevExtraWidth > -0x1000 && prevExtraWidth < 0x1000) {
-            widthScale = extraWidth << 20;
-        } else {
-            widthScale = FX_InvFx64c(extraWidth, prevExtraWidth);
-        }
-        for (rider = mLines[2].mFirstRider; rider != NULL; rider = rider->mNextObject) {
-            if (IsOwnerReactiveObjectInSlideState(rider) != 0) {
-                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
-            } else {
-                s32 shiftedDistance = rider->mLineDistance - mPrevExtraWidth / 2 - 0x19509;
-                s32 newDistance = (((s64) widthScale * shiftedDistance + 0x80000000LL) >> 32);
-                newDistance += mExtraWidth / 2;
-                newDistance += 0x19509;
-                if (newDistance < 0) {
-                    newDistance = 0;
-                }
-                rider->mLineDistance = newDistance;
-            }
-        }
-        for (rider = mLines[0].mFirstRider; rider != NULL; rider = rider->mNextObject) {
-            if (IsOwnerReactiveObjectInSlideState(rider) != 0) {
-                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
-            } else {
-                s32 shiftedDistance = rider->mLineDistance - mPrevExtraWidth / 2 - 0xe000;
-                s32 newDistance = (((s64) widthScale * shiftedDistance + 0x80000000LL) >> 32);
-                newDistance += mExtraWidth / 2;
-                newDistance += 0xe000;
-                rider->mLineDistance = newDistance;
-            }
-        }
-        for (rider = mLines[1].mFirstRider; rider != NULL; rider = rider->mNextObject) {
-            if (IsOwnerReactiveObjectInSlideState(rider) != 0) {
-                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
-            } else {
-                s32 shiftedDistance = rider->mLineDistance + mPrevExtraWidth / 2 + 0xe000;
-                s32 newDistance = (s32) ((widthScale * shiftedDistance + 0x80000000LL) >> 32) -
-                                  mExtraWidth / 2 - 0xe000;
-                if (newDistance > 0xb509) {
-                    newDistance = 0xb509;
-                }
-                rider->mLineDistance = newDistance;
-            }
-        }
-    } else {
-        widthScale = FX_InvFx64c(mExtraWidth + 0x32a12, mPrevExtraWidth + 0x32a12);
-        for (rider = mLines[2].mFirstRider; rider != NULL; rider = rider->mNextObject) {
-            if (IsOwnerReactiveObjectInSlideState(rider) != 0) {
-                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
-            } else {
-                s32 newDistance = (((s64) widthScale * rider->mLineDistance + 0x80000000LL) >> 32);
-                if (newDistance < 0) {
-                    newDistance = 0;
-                }
-                rider->mLineDistance = newDistance;
-            }
-        }
-        for (rider = mLines[0].mFirstRider; rider != NULL; rider = rider->mNextObject) {
-            if (IsOwnerReactiveObjectInSlideState(rider) != 0) {
-                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
-            } else {
-                s32 shiftedDistance = rider->mLineDistance + 0xb509;
-                rider->mLineDistance = (s32) ((widthScale * shiftedDistance + 0x80000000LL) >> 32) - 0xb509;
-            }
-        }
-        s32 distanceOffset = 0xb509;
-        for (rider = mLines[1].mFirstRider; rider != NULL; rider = rider->mNextObject) {
-            if (IsOwnerReactiveObjectInSlideState(rider) != 0) {
-                rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
-            } else {
-                s32 shiftedDistance = rider->mLineDistance + distanceOffset;
-                shiftedDistance += mPrevExtraWidth;
-                shiftedDistance += 0x1c000;
-                s32 newDistance = (((s64) widthScale * shiftedDistance + 0x80000000LL) >> 32);
-                newDistance -= distanceOffset;
-                newDistance -= mExtraWidth;
-                newDistance -= 0x1c000;
-                if (newDistance > distanceOffset) {
-                    newDistance = distanceOffset;
-                }
-                rider->mLineDistance = newDistance;
-            }
-        }
-    }
+    func_ov090_02182cac_inline(this);
 }
 
 void PulsingMushroom::RefreshLinesAndRescaleRiders() {

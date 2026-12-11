@@ -16,7 +16,7 @@
 #include "code_02065a28.h"
 #include "code_02066e98.h"
 
-static inline BOOL IsConnectionStateActiveNotState8(void) {
+static inline BOOL IsOwnConnectionActiveNotState8(void) {
     BOOL isConnectionStateActiveNotState8 = FALSE;
     BOOL isStateNotZeroOrNine = FALSE;
 
@@ -169,7 +169,7 @@ void DeleteMessageThread(void) {
 
 s32 RunOrQueueCallbackWithStage(void (*callbackFunction)(s32), s32 callbackArgument, s32 timeLimit, u32 stage) {
     s32 entryIndex;
-    BOOL isConnectionStateActiveNotState8 = IsConnectionStateActiveNotState8();
+    BOOL isConnectionStateActiveNotState8 = IsOwnConnectionActiveNotState8();
     if (!isConnectionStateActiveNotState8) {
         callbackFunction(callbackArgument);
         return 1;
@@ -193,7 +193,7 @@ BOOL IsQueuedCallbackDone(s32 entryIndex) {
 }
 
 void RequestStageUnlessInStage2(u32 stage) {
-    BOOL isConnectionStateActiveNotState8 = IsConnectionStateActiveNotState8();
+    BOOL isConnectionStateActiveNotState8 = IsOwnConnectionActiveNotState8();
     if (!isConnectionStateActiveNotState8) {
         return;
     }
@@ -281,7 +281,7 @@ u32 ComputeParentGgid(void) {
 }
 
 SharedRecord *FindParticipantRecordOrOwn(u32 participantIndex) {
-    BOOL isConnectionStateActiveNotState8 = IsConnectionStateActiveNotState8();
+    BOOL isConnectionStateActiveNotState8 = IsOwnConnectionActiveNotState8();
     if (isConnectionStateActiveNotState8) {
         SharedRecord *participantRecord = (SharedRecord *) FindParticipantRecord((u16) participantIndex);
         if (participantRecord) {
@@ -365,7 +365,7 @@ void UploadObjTilePair(void *vramBase, const void *firstTile, const void *second
 }
 
 void UploadObjPltt(u32 a, u32 paletteIndex, u32 isSubDisplay) {
-    BOOL isConnectionStateActiveNotState8 = IsConnectionStateActiveNotState8();
+    BOOL isConnectionStateActiveNotState8 = IsOwnConnectionActiveNotState8();
     if (!isConnectionStateActiveNotState8 && !IsWirelessEnabled()) {
         return;
     }
@@ -382,7 +382,7 @@ void DrawLinkLevelTiles(u32 tileIndex, u32 paletteIndex, u8 isSubDisplay) {
     if (!(gConnectionInitBits & 2)) {
         return;
     }
-    BOOL isConnectionStateActiveNotState8 = IsConnectionStateActiveNotState8();
+    BOOL isConnectionStateActiveNotState8 = IsOwnConnectionActiveNotState8();
     if (!isConnectionStateActiveNotState8 && !IsWirelessEnabled()) {
         return;
     }

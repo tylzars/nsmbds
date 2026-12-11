@@ -1244,14 +1244,14 @@ BOOL SandWorm::AdvanceSquash() {
         mSquashStep = 0;
         mCarryStartPosY = mPos.y;
         SlotPlayer *slotPlayer = GetObjectBySlot(mGrabbedSlot);
-        slotPlayer->TryEnterInertAction(1);
+        ((void (*)(SlotPlayer *, s32))(*(void ***) slotPlayer)[45])(slotPlayer, 1);
         mIsFogEnabled = 1;
         mFlashToggle = 0;
         mFlashIntervalTimer = 0;
         mFlashRemaining = 0x20;
     } else if (currentFuncStep == -1) {
         SlotPlayer *slotPlayer = GetObjectBySlot(mGrabbedSlot);
-        slotPlayer->EnterDefaultAction();
+        ((void (*)(SlotPlayer *))(*(void ***) slotPlayer)[46])(slotPlayer);
     } else {
         AdvancePositionByAngle();
         SlotPlayer *slotPlayer = GetObjectBySlot(mGrabbedSlot);
@@ -1763,25 +1763,93 @@ SandWormFn gSandWormRisePartialFuncEntry;
 SandWormFn gSandWormUntilFlagFuncEntry;
 SandWormFn gSandWormDefeatFuncEntry;
 
+inline SandWormFn SandWorm::GetAdvanceCarryPlayerDownFunc() {
+    return &SandWorm::AdvanceCarryPlayerDown;
+}
+
+inline SandWormFn SandWorm::GetAdvanceHoldBeforeSubmergeFunc() {
+    return &SandWorm::AdvanceHoldBeforeSubmerge;
+}
+
+inline SandWormFn SandWorm::GetAdvanceSubmergeFunc() {
+    return &SandWorm::AdvanceSubmerge;
+}
+
+inline SandWormFn SandWorm::GetAdvanceRiseFullFunc() {
+    return &SandWorm::AdvanceRiseFull;
+}
+
+inline SandWormFn SandWorm::GetAdvanceSquashFunc() {
+    return &SandWorm::AdvanceSquash;
+}
+
+inline SandWormFn SandWorm::GetAdvanceUntilFlagFunc() {
+    return &SandWorm::AdvanceUntilFlag;
+}
+
+inline SandWormFn SandWorm::GetAdvanceDefeatFunc() {
+    return &SandWorm::AdvanceDefeat;
+}
+
+inline SandWormFn SandWorm::GetAdvanceDefeatFinishFunc() {
+    return &SandWorm::AdvanceDefeatFinish;
+}
+
+inline SandWormFn SandWorm::GetAdvanceThrowPlayerAwayFunc() {
+    return &SandWorm::AdvanceThrowPlayerAway;
+}
+
+inline SandWormFn SandWorm::GetAdvancePartialRiseHoldFunc() {
+    return &SandWorm::AdvancePartialRiseHold;
+}
+
+inline SandWormFn SandWorm::GetAdvanceAimAndShootFunc() {
+    return &SandWorm::AdvanceAimAndShoot;
+}
+
+inline SandWormFn SandWorm::GetAdvanceRisePartialFunc() {
+    return &SandWorm::AdvanceRisePartial;
+}
+
+inline SandWormFn SandWorm::GetAdvanceRelocateWhileHiddenFunc() {
+    return &SandWorm::AdvanceRelocateWhileHidden;
+}
+
+inline SandWormFn SandWorm::GetAdvanceIntroEndFunc() {
+    return &SandWorm::AdvanceIntroEnd;
+}
+
+inline SandWormFn SandWorm::GetAdvanceStopThenSubmergeFunc() {
+    return &SandWorm::AdvanceStopThenSubmerge;
+}
+
+inline SandWormFn SandWorm::GetAdvanceFallToHiddenFunc() {
+    return &SandWorm::AdvanceFallToHidden;
+}
+
+inline SandWormFn SandWorm::GetAdvanceIntroRiseFunc() {
+    return &SandWorm::AdvanceIntroRise;
+}
+
 struct Init {
     Init() {
-        gSandWormUntilFlagFuncEntry = &SandWorm::AdvanceUntilFlag;
-        gSandWormIntroRiseFuncEntry = &SandWorm::AdvanceIntroRise;
-        gSandWormIntroEndFuncEntry = &SandWorm::AdvanceIntroEnd;
-        gRelocateWhileHiddenFuncEntry = &SandWorm::AdvanceRelocateWhileHidden;
-        gSandWormRisePartialFuncEntry = &SandWorm::AdvanceRisePartial;
-        gSandWormPartialRiseHoldFuncEntry = &SandWorm::AdvancePartialRiseHold;
-        gSandWormRiseFullFuncEntry = &SandWorm::AdvanceRiseFull;
-        gSandWormAimAndShootFuncEntry = &SandWorm::AdvanceAimAndShoot;
-        gHoldBeforeSubmergeFuncEntry = &SandWorm::AdvanceHoldBeforeSubmerge;
-        gSandWormSubmergeFuncEntry = &SandWorm::AdvanceSubmerge;
-        gSandWormFallToHiddenFuncEntry = &SandWorm::AdvanceFallToHidden;
-        gSandWormCarryPlayerDownFuncEntry = &SandWorm::AdvanceCarryPlayerDown;
-        gSandWormThrowPlayerAwayFuncEntry = &SandWorm::AdvanceThrowPlayerAway;
-        gSandWormStopThenSubmergeFuncEntry = &SandWorm::AdvanceStopThenSubmerge;
-        gSandWormSquashFuncEntry = &SandWorm::AdvanceSquash;
-        gSandWormDefeatFuncEntry = &SandWorm::AdvanceDefeat;
-        gSandWormDefeatFinishFuncEntry = &SandWorm::AdvanceDefeatFinish;
+        gSandWormUntilFlagFuncEntry = SandWorm::GetAdvanceUntilFlagFunc();
+        gSandWormIntroRiseFuncEntry = SandWorm::GetAdvanceIntroRiseFunc();
+        gSandWormIntroEndFuncEntry = SandWorm::GetAdvanceIntroEndFunc();
+        gRelocateWhileHiddenFuncEntry = SandWorm::GetAdvanceRelocateWhileHiddenFunc();
+        gSandWormRisePartialFuncEntry = SandWorm::GetAdvanceRisePartialFunc();
+        gSandWormPartialRiseHoldFuncEntry = SandWorm::GetAdvancePartialRiseHoldFunc();
+        gSandWormRiseFullFuncEntry = SandWorm::GetAdvanceRiseFullFunc();
+        gSandWormAimAndShootFuncEntry = SandWorm::GetAdvanceAimAndShootFunc();
+        gHoldBeforeSubmergeFuncEntry = SandWorm::GetAdvanceHoldBeforeSubmergeFunc();
+        gSandWormSubmergeFuncEntry = SandWorm::GetAdvanceSubmergeFunc();
+        gSandWormFallToHiddenFuncEntry = SandWorm::GetAdvanceFallToHiddenFunc();
+        gSandWormCarryPlayerDownFuncEntry = SandWorm::GetAdvanceCarryPlayerDownFunc();
+        gSandWormThrowPlayerAwayFuncEntry = SandWorm::GetAdvanceThrowPlayerAwayFunc();
+        gSandWormStopThenSubmergeFuncEntry = SandWorm::GetAdvanceStopThenSubmergeFunc();
+        gSandWormSquashFuncEntry = SandWorm::GetAdvanceSquashFunc();
+        gSandWormDefeatFuncEntry = SandWorm::GetAdvanceDefeatFunc();
+        gSandWormDefeatFinishFuncEntry = SandWorm::GetAdvanceDefeatFinishFunc();
     }
 };
 static Init sInit;

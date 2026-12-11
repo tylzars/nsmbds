@@ -47,7 +47,7 @@ class Rotation;
 class Process;
 Process *CreateWithStartValues(u16 kind, u32 param, Vector *position, Rotation *rotation, s32 *scale, s8 *ownerSlot);
 template <class T>
-static inline T *CreateWithStartValues(u16 kind, u32 param, Vector *position, Rotation *rotation, s32 *scale,
+static inline T *CreateWithStartValuesAs(u16 kind, u32 param, Vector *position, Rotation *rotation, s32 *scale,
                                      s8 *ownerSlot) {
     return (T *) CreateWithStartValues(kind, param, position, rotation, scale, ownerSlot);
 }

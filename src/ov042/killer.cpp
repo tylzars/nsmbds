@@ -629,7 +629,7 @@ Killer *TryCreateSmallShotBelowCount(Vector *position, u32 parameter, u32 maxCou
     } else {
         StartSoundId(SE_EMY_KILLER_SHOT, position);
     }
-    return CreateWithStartValues<Killer>(PROCESS_KIND_KILLER, parameter, position, NULL, NULL, NULL);
+    return CreateWithStartValuesAs<Killer>(PROCESS_KIND_KILLER, parameter, position, NULL, NULL, NULL);
 }
 
 Process *CreateBigShot(Vector *position, u32 parameter) {

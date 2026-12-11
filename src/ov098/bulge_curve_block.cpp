@@ -151,7 +151,7 @@ void BulgeCurveBlock::UpdateContentOffsetAndPos() {
     if (mContentDirection == 0) {
         return;
     }
-    mContentObject = FindObjectById<ContentObject>(mContentObjectId);
+    mContentObject = (ContentObject *) FindObjectById(mContentObjectId);
     ContentObject *contentObject = mContentObject;
     if (contentObject == NULL) {
         mContentDirection = 0;

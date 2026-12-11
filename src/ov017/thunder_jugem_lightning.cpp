@@ -186,7 +186,7 @@ s32 ThunderJugemLightning::Release() {
 }
 
 ThunderJugemLightning *CreateThunderJugemLightningObject(Vector *position) {
-    return CreateWithStartValues<ThunderJugemLightning>(PROCESS_KIND_THUNDER_JUGEM_LIGHTNING, 0, position, NULL, NULL,
+    return CreateWithStartValuesAs<ThunderJugemLightning>(PROCESS_KIND_THUNDER_JUGEM_LIGHTNING, 0, position, NULL, NULL,
                                                         NULL);
 }
 

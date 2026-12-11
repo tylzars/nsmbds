@@ -200,6 +200,13 @@ public:
     s32 ComputeContactKind();
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(MHoleFn newFunc, s32 funcArgument);
+    MHoleFn WaveFromPosDecay();
+    MHoleFn WaveFromInit();
+    MHoleFn WaveFromNegDecay();
+    MHoleFn PosDecayFromNegDecay();
+    MHoleFn NegDecayFromWave();
+    MHoleFn PosDecayFromWave();
+    MHoleFn NegDecayFromPosDecay();
 
     /* 3f4 */ MHoleFn mCurrentFunc;
     /* 3fc */ ModelRender mModel;

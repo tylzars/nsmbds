@@ -148,12 +148,12 @@ void SPulley::CreatePlatforms() {
     platformPos.y = platformPos.y - mOffsetY;
     platformPos.y = platformPos.y - 0x8000;
     platforms[0].SetPlatform(
-        CreateWithStartValues<WavePlatform>(PROCESS_KIND_WAVE_PLATFORM, 3, &platformPos, NULL, NULL, NULL));
+        CreateWithStartValuesAs<WavePlatform>(PROCESS_KIND_WAVE_PLATFORM, 3, &platformPos, NULL, NULL, NULL));
     platformPos.x = platformPos.x + mPlatformSpacing;
     platformPos.y = mOffsetY + (mPos.y - mOffsetYLimit);
     platformPos.y = platformPos.y - 0x8000;
     platforms[1].SetPlatform(
-        CreateWithStartValues<WavePlatform>(PROCESS_KIND_WAVE_PLATFORM, 3, &platformPos, NULL, NULL, NULL));
+        CreateWithStartValuesAs<WavePlatform>(PROCESS_KIND_WAVE_PLATFORM, 3, &platformPos, NULL, NULL, NULL));
 }
 
 void SPulley::RequestEndAndClearPlatforms() {

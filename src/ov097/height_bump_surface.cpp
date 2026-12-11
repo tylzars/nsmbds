@@ -17,6 +17,19 @@
 #include "main/code_02025a44.h"
 #include "code_02044cc8.h"
 
+
+static inline BOOL func_ov097_02186c40_inline(HeightBump *heightBump) {
+    return heightBump->mUnk_00 == &HeightBump::NopHandler;
+}
+
+static inline BOOL func_ov097_021872d0_inline(ReactiveObject *reactiveObject) {
+    return reactiveObject->mGroup == 1;
+}
+
+static inline BOOL func_ov097_021872d0_inline2(ReactiveObject *reactiveObject) {
+    return reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
+}
+
 inline StraightLine::StraightLine() {}
 
 inline StraightLine::~StraightLine() {}
@@ -40,7 +53,7 @@ void HeightBumpSurface::UpdateContactsAndStartBump() {
         do {
             ReactiveObject *chain1Owner = chain1Contact->mOwner;
             if (chain1Owner != NULL) {
-                if (chain1Owner->IsGroupOne()) {
+                if (func_ov097_021872d0_inline(chain1Owner)) {
                     s32 contactOwnerSlot = chain1Contact->mOwnerSlot;
                     if ((u32) contactOwnerSlot < 2) {
                         s32 contactPosX = chain1Contact->mPosition->x;
@@ -64,11 +77,11 @@ void HeightBumpSurface::UpdateContactsAndStartBump() {
         ReactiveObject *chain0Owner = chain0Contact->mOwner;
         if (chain0Owner != NULL) {
             HeightBump *bump = mBumps;
-            HeightBump *bumpEnd = &mBumps[1];
+            HeightBump *bumpEnd = (HeightBump *) mColumnHeights;
             do {
-                if (!bump->HasNopHandler()) {
+                if (!func_ov097_02186c40_inline(bump)) {
                     s32 bumpWorldX = bump->mCenterX + mPos.x;
-                    if (chain0Owner->IsGroupOne()) {
+                    if (func_ov097_021872d0_inline(chain0Owner)) {
                         s32 knockDeltaX = chain0Owner->mPos.x - bumpWorldX;
                         if (knockDeltaX >= -0x10000 && knockDeltaX < 0x10000) {
                             PlaneVector knockVector;
@@ -82,7 +95,7 @@ void HeightBumpSurface::UpdateContactsAndStartBump() {
                             break;
                         }
                     } else {
-                        if (chain0Owner->IsReactiveObjectGroup()) {
+                        if (func_ov097_021872d0_inline2(chain0Owner)) {
                             s32 hazardDeltaX = chain0Owner->mPos.x - bumpWorldX;
                             if (hazardDeltaX >= -0x10000 && hazardDeltaX < 0x10000 &&
                                 chain0Owner->mBehaviorState != REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED &&
@@ -140,7 +153,7 @@ BOOL HeightBumpSurface::AdvanceNormalState() {
     HeightBump *bump = mBumps;
     HeightBump *bumpEnd = bump + 1;
     for (; bump < bumpEnd; bump++) {
-        BOOL isNopHandler = bump->HasNopHandler();
+        BOOL isNopHandler = func_ov097_02186c40_inline(bump);
         if (!isNopHandler) {
             mMainTileContact.RefreshContactFlags(0);
         }
@@ -202,7 +215,7 @@ s32 HeightBumpSurface::DrawObject() {
     HeightBump *bumpEnd = bump + 1;
     BOOL isBumpActive = FALSE;
     do {
-        BOOL isNopHandler = bump->HasNopHandler();
+        BOOL isNopHandler = func_ov097_02186c40_inline(bump);
         if (!isNopHandler) {
             isBumpActive = TRUE;
             break;

@@ -436,7 +436,7 @@ void Sanbo::ReactToProjectile() {
     if (mContactSegmentIndex == 0) {
         Vector spawnPos = ComputeVectorSum(mPos, mSegmentOffsets[mContactSegmentIndex]);
         spawnPos.x = spawnPos.x & gWrapMask;
-        Coin *coin = CreateWithStartValues<Coin>(PROCESS_KIND_COIN, 5, &spawnPos, NULL, NULL, NULL);
+        Coin *coin = CreateWithStartValuesAs<Coin>(PROCESS_KIND_COIN, 5, &spawnPos, NULL, NULL, NULL);
         if (coin != NULL) {
             coin->mPos.x = coin->mPos.x - 0x8000;
         }

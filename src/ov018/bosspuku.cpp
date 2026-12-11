@@ -773,7 +773,7 @@ void Bosspuku::AdvanceCurrentFunc(s32 funcArgument) {
 
 SurfaceJumper *Bosspuku::CreateChild(s32 childIndex) {
     Vector spawnPos(mChildCreatePos.x, mChildCreatePos.y, 0x80000);
-    SurfaceJumper *createdChild = CreateWithStartValues<SurfaceJumper>(PROCESS_KIND_SURFACE_JUMPER, childIndex | 0x10,
+    SurfaceJumper *createdChild = CreateWithStartValuesAs<SurfaceJumper>(PROCESS_KIND_SURFACE_JUMPER, childIndex | 0x10,
                                                                        &spawnPos, NULL, NULL, NULL);
     mActorActive[childIndex] = 0;
     return createdChild;

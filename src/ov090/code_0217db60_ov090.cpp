@@ -27,10 +27,22 @@
 #include "ov054/unk_types.h"
 #include "ov090/unk_types.h"
 #include "main/file_ids.h"
-#include "main/geometry_write.h"
 
 const u32 gCapTextureFileIds[] = {FILE_ENEMY_I_KINOKO_ASHIBA_NSBTX, FILE_ENEMY_I_KINOKO_ASHIBA2_NSBTX,
                                   FILE_ENEMY_I_KINOKO_ASHIB_S_NSBTX};
+
+static inline void func_ov090_0217db60_inline1(s16 horizontalTextureCoord, s16 verticalTextureCoord) {
+    reg_G3_TEXCOORD = horizontalTextureCoord | (verticalTextureCoord << 16);
+}
+
+static inline void func_ov090_0217db60_inline2(s16 x, s16 y, s16 z) {
+    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
+    reg_G3_VTX_16 = z;
+}
+
+static inline void func_ov090_0217db60_inline3(s16 x, s16 y) {
+    reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
+}
 
 RockingMushroomDrawer::~RockingMushroomDrawer() {}
 
@@ -144,34 +156,34 @@ void AngledCapDrawer::DrawAtAngle(Vector *drawPos, s32 angle) {
     s16 top = mTopVertexY;
     s16 bottom = mBottomVertexY;
     s16 segmentRightX = leftEdge + 0x800;
-    WriteTexCoordSignExtended(0, 0);
-    WriteVertexXYZ(leftEdge, top, 0);
-    WriteTexCoordSignExtended(0, 0x180);
-    WriteVertexXY(leftEdge, bottom);
-    WriteTexCoordSignExtended(0x200, 0x180);
-    WriteVertexXY(segmentRightX, bottom);
-    WriteTexCoordSignExtended(0x200, 0);
-    WriteVertexXY(segmentRightX, top);
+    func_ov090_0217db60_inline1(0, 0);
+    func_ov090_0217db60_inline2(leftEdge, top, 0);
+    func_ov090_0217db60_inline1(0, 0x180);
+    func_ov090_0217db60_inline3(leftEdge, bottom);
+    func_ov090_0217db60_inline1(0x200, 0x180);
+    func_ov090_0217db60_inline3(segmentRightX, bottom);
+    func_ov090_0217db60_inline1(0x200, 0);
+    func_ov090_0217db60_inline3(segmentRightX, top);
     s16 middleEndX = mMiddleEndVertexX;
     while (segmentRightX < middleEndX) {
-        WriteTexCoordSignExtended(0x200, 0);
-        WriteVertexXY(segmentRightX, top);
-        WriteTexCoordSignExtended(0x200, 0x180);
-        WriteVertexXY(segmentRightX, bottom);
+        func_ov090_0217db60_inline1(0x200, 0);
+        func_ov090_0217db60_inline3(segmentRightX, top);
+        func_ov090_0217db60_inline1(0x200, 0x180);
+        func_ov090_0217db60_inline3(segmentRightX, bottom);
         segmentRightX += 0x800;
-        WriteTexCoordSignExtended(0x400, 0x180);
-        WriteVertexXY(segmentRightX, bottom);
-        WriteTexCoordSignExtended(0x400, 0);
-        WriteVertexXY(segmentRightX, top);
+        func_ov090_0217db60_inline1(0x400, 0x180);
+        func_ov090_0217db60_inline3(segmentRightX, bottom);
+        func_ov090_0217db60_inline1(0x400, 0);
+        func_ov090_0217db60_inline3(segmentRightX, top);
     }
-    WriteTexCoordSignExtended(0x600, 0);
-    WriteVertexXY(segmentRightX, top);
-    WriteTexCoordSignExtended(0x600, 0x180);
-    WriteVertexXY(segmentRightX, bottom);
+    func_ov090_0217db60_inline1(0x600, 0);
+    func_ov090_0217db60_inline3(segmentRightX, top);
+    func_ov090_0217db60_inline1(0x600, 0x180);
+    func_ov090_0217db60_inline3(segmentRightX, bottom);
     segmentRightX += 0x800;
-    WriteTexCoordSignExtended(0x800, 0x180);
-    WriteVertexXY(segmentRightX, bottom);
-    WriteTexCoordSignExtended(0x800, 0);
-    WriteVertexXY(segmentRightX, top);
+    func_ov090_0217db60_inline1(0x800, 0x180);
+    func_ov090_0217db60_inline3(segmentRightX, bottom);
+    func_ov090_0217db60_inline1(0x800, 0);
+    func_ov090_0217db60_inline3(segmentRightX, top);
     reg_G3_END_VTXS = 0;
 }
