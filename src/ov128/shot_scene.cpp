@@ -32,15 +32,15 @@
 #include "code_0206320c.h"
 #include "code_02067258.h"
 
-static inline s32 func_ov128_020e0554_inline1(s32 recordIndex) {
+static inline s32 GetTouchRecordXForShot(s32 recordIndex) {
     return gTouchRecords[recordIndex].mX;
 }
 
-static inline s32 func_ov128_020e0554_inline2(s32 recordIndex) {
+static inline s32 GetTouchRecordYForShot(s32 recordIndex) {
     return gTouchRecords[recordIndex].mY;
 }
 
-static inline BOOL func_ov128_020dbe9c_inline(u8 recordIndex) {
+static inline BOOL IsTouchDownAndChanged(u8 recordIndex) {
     if (gTouchRecords[recordIndex].mDown != 0) {
         if (gTouchRecords[recordIndex].mDownChanged != 0) {
             return TRUE;
@@ -49,7 +49,7 @@ static inline BOOL func_ov128_020dbe9c_inline(u8 recordIndex) {
     return FALSE;
 }
 
-static inline BOOL func_ov128_020dbe9c_inline2(u8 recordIndex) {
+static inline BOOL IsTouchJustPressed(u8 recordIndex) {
     BOOL isPressed = FALSE;
     if (gTouchRecords[recordIndex].mDown != 0) {
         isPressed = gTouchRecords[recordIndex].mDownChanged != 0;
@@ -564,8 +564,8 @@ void ShotScene::AdvanceShotDragThenLaunch(s32 shotIndex) {
         if (y <= 8) {
             mShots[shotIndex].mPosY = 0x8000;
         }
-        v2 = (mShots[shotIndex].mPosX >> 12) - func_ov128_020e0554_inline1(gTouchRecordIndex);
-        v3 = (mShots[shotIndex].mPosY >> 12) - func_ov128_020e0554_inline2(gTouchRecordIndex);
+        v2 = (mShots[shotIndex].mPosX >> 12) - GetTouchRecordXForShot(gTouchRecordIndex);
+        v3 = (mShots[shotIndex].mPosY >> 12) - GetTouchRecordYForShot(gTouchRecordIndex);
         mShots[shotIndex].mGrabOffsetX = v2 << 12;
         mShots[shotIndex].mGrabOffsetY = v3 << 12;
         v3 = 128 - (mShots[shotIndex].mPosX >> 12);

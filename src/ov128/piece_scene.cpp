@@ -31,15 +31,15 @@
 
 s32 gPiecesRemaining = 0x50;
 
-static inline s32 func_ov128_020e4e88_inline2(s32 k) {
+static inline s32 GetTouchRecordYForThrownShot(s32 k) {
     return gTouchRecords[k].mY;
 }
 
-static inline s32 func_ov128_020e0554_inline2(s32 recordIndex) {
+static inline s32 GetTouchRecordYForShot(s32 recordIndex) {
     return gTouchRecords[recordIndex].mY;
 }
 
-static inline BOOL func_ov128_020dbe9c_inline(u8 recordIndex) {
+static inline BOOL IsTouchDownAndChanged(u8 recordIndex) {
     if (gTouchRecords[recordIndex].mDown != 0) {
         if (gTouchRecords[recordIndex].mDownChanged != 0) {
             return TRUE;
@@ -48,7 +48,7 @@ static inline BOOL func_ov128_020dbe9c_inline(u8 recordIndex) {
     return FALSE;
 }
 
-static inline BOOL func_ov128_020dbe9c_inline2(u8 recordIndex) {
+static inline BOOL IsTouchJustPressed(u8 recordIndex) {
     BOOL isPressed = FALSE;
     if (gTouchRecords[recordIndex].mDown != 0) {
         isPressed = gTouchRecords[recordIndex].mDownChanged != 0;
@@ -468,7 +468,7 @@ BOOL Piece::IsTouchedWhenReady() {
     }
     if (IsAnyPieceBusy() == 0) {
         touchRecordIndex = gTouchRecordIndex;
-        if (func_ov128_020dbe9c_inline2(touchRecordIndex)) {
+        if (IsTouchJustPressed(touchRecordIndex)) {
             touchOffsetX = gTouchRecords[touchRecordIndex].mX - (mPos.mX >> 12);
             touchOffsetY = gTouchRecords[touchRecordIndex].mY - (mPos.mY >> 12);
             if (touchOffsetX > 7 && touchOffsetX < 40 && touchOffsetY > 0 && touchOffsetY < 49) {

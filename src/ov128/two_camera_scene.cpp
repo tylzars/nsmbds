@@ -41,7 +41,7 @@ static inline void *GetObjPlttCopy(ValueTableScene *scene) {
     return scene->mObjPlttCopy;
 }
 
-static inline s16 func_ov128_020b9850_inline(s16 value) {
+static inline s16 ComputeAbsoluteShort(s16 value) {
     if (value < 0) {
         value = -value;
     }

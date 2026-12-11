@@ -42,7 +42,7 @@ const s32 gSeekRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
 const u8 gActorCycleFrameCounts[4] = {0x4, 0x4, 0x6, 0x4};
 const s32 gSpinnerRowExtent[6] = {0x12, 0x12, 0x12, 0x1a, 0x1a, 0x1a};
 
-static inline void func_ov128_020d1844_inline(PlaneVector *destination, const PlaneVector &addend) {
+static inline void AddPlaneVectorInPlace(PlaneVector *destination, const PlaneVector &addend) {
     destination->mX += addend.mX;
     destination->mY += addend.mY;
 }

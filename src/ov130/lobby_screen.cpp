@@ -48,7 +48,7 @@ static inline BOOL func_ov130_02128fb8_inline_c(void) {
     return gConnectionLevel == 2;
 }
 
-static inline BOOL func_ov130_02128b88_inline(s32 moveState) {
+static inline BOOL IsMoveStateNonzero(s32 moveState) {
     return moveState != 0;
 }
 
@@ -525,18 +525,18 @@ void LobbyStartButton::InitLobbyStartButton() {
 
 void LobbyStartButton::UpdateItem() {
     MovingWidget::UpdateItem();
-    BOOL hadMoveState = func_ov130_02128b88_inline(mMoveState);
+    BOOL hadMoveState = IsMoveStateNonzero(mMoveState);
     if (mIsShown != 0 && gPresentParticipantCount > 1) {
         StartSlideToColumn(1);
         if (hadMoveState == 0) {
-            if (func_ov130_02128b88_inline(mMoveState) != 0) {
+            if (IsMoveStateNonzero(mMoveState) != 0) {
                 StartSound(NCS_SE_SYS_VSENTRY_APPENDED);
             }
         }
     } else {
         StartSlideToColumn(0);
         if (hadMoveState == 0) {
-            if (func_ov130_02128b88_inline(mMoveState) != 0) {
+            if (IsMoveStateNonzero(mMoveState) != 0) {
                 if (mIsEnabled != 0) {
                     StartSound(NCS_SE_SYS_VSENTRY_REMOVED);
                 }

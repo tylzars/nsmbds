@@ -55,7 +55,7 @@ static inline BOOL func_ov130_02131120_inline_b(s32 moveState) {
     return moveState != 0;
 }
 
-static inline SubBg2Control func_ov130_021304e0_inline() {
+static inline SubBg2Control ReadSubBg2Control() {
     volatile SubBg2Control &subBg2Control = *(volatile SubBg2Control *) &reg_G2S_DB_BG2CNT;
     return subBg2Control;
 }
@@ -667,7 +667,7 @@ EntryPickPopupMenu::~EntryPickPopupMenu() {}
 void EntryPickPopupMenu::SaveScreenState() {
     gMainDispcntFlags = 24;
     gSubDispcntFlags = 24;
-    mSavedSubBg2Control = func_ov130_021304e0_inline();
+    mSavedSubBg2Control = ReadSubBg2Control();
     reg_G2S_DB_BG2CNT = (mSavedSubBg2Control.mUnk_07 << 7) | (reg_G2S_DB_BG2CNT & 0x43) |
                         ((mSavedSubBg2Control.mUnk_08 + 2) << 8) | (mSavedSubBg2Control.mUnk_02 << 2);
     SetMainBg3Scroll(256, 0);

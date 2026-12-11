@@ -58,7 +58,7 @@ static inline BOOL func_ov130_02133578_inlineC(void) {
     return gConnectionLevel == 2;
 }
 
-static inline BOOL func_ov130_021333e0_inline(s32 moveState) {
+static inline BOOL IsBackButtonMoveStateNonzero(s32 moveState) {
     return moveState != 0;
 }
 
@@ -424,7 +424,7 @@ s32 PickedEntryScreen::DrawObject() {
     } else {
         DrawValueDigitsAndImages();
         if (mIsControlsShown != 0) {
-            BOOL isBackButtonNotMoving = !func_ov130_021333e0_inline(mBackButton.mMoveState);
+            BOOL isBackButtonNotMoving = !IsBackButtonMoveStateNonzero(mBackButton.mMoveState);
             if (isBackButtonNotMoving != 0) {
                 DrawCornerIcon();
             }

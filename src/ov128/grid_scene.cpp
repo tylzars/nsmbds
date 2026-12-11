@@ -38,19 +38,19 @@
 const s32 gLargeStepOffsets[5] = {0x2, -0x2, 0x2, -0x2, 0x2};
 const s32 gSmallStepOffsets[5] = {0x1, -0x1, 0x1, -0x1, 0x1};
 
-static inline s32 func_ov128_020eb6b4_inline(s32 multiplicand, s32 multiplier) {
+static inline s32 MultiplyFx32Rounded(s32 multiplicand, s32 multiplier) {
     return ((s64) multiplicand * multiplier + 0x800) >> 12;
 }
 
-static inline s32 func_ov128_020e4e88_inline2(s32 k) {
+static inline s32 GetTouchRecordYForThrownShot(s32 k) {
     return gTouchRecords[k].mY;
 }
 
-static inline s32 func_ov128_020e0554_inline2(s32 recordIndex) {
+static inline s32 GetTouchRecordYForShot(s32 recordIndex) {
     return gTouchRecords[recordIndex].mY;
 }
 
-static inline BOOL func_ov128_020dbe9c_inline(u8 recordIndex) {
+static inline BOOL IsTouchDownAndChanged(u8 recordIndex) {
     if (gTouchRecords[recordIndex].mDown != 0) {
         if (gTouchRecords[recordIndex].mDownChanged != 0) {
             return TRUE;
@@ -59,7 +59,7 @@ static inline BOOL func_ov128_020dbe9c_inline(u8 recordIndex) {
     return FALSE;
 }
 
-static inline BOOL func_ov128_020dbe9c_inline2(u8 recordIndex) {
+static inline BOOL IsTouchJustPressed(u8 recordIndex) {
     BOOL isPressed = FALSE;
     if (gTouchRecords[recordIndex].mDown != 0) {
         isPressed = gTouchRecords[recordIndex].mDownChanged != 0;

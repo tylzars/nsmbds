@@ -18,14 +18,14 @@
 #include "code_02059220.h"
 #include "code_0205a70c.h"
 #include "code_01ffc968.h"
-static inline void func_ov128_020c18f4_inline(RibbonCharacter *character);
-static inline BOOL func_ov128_020bff08_inline2(RibbonCharacter *character);
-static inline BOOL func_ov128_020bff08_inline1(RibbonCharacter *character);
-static inline BOOL func_ov128_020c21d4_inline();
-static inline void func_ov128_020c01bc_inline2(RibbonCharacter *character);
-static inline void func_ov128_020c1a24_inline(RibbonCharacter *character);
-static inline BOOL func_ov128_020c1d4c_inline(RibbonCharacter *character);
-static inline void func_ov128_020c01bc_inline1(RibbonCharacter *character);
+static inline void PlaceOnRowAndWalkToRightLimit(RibbonCharacter *character);
+static inline BOOL IsNotAtStartHandler(RibbonCharacter *character);
+static inline BOOL IsNeitherFallOutNorAtStart(RibbonCharacter *character);
+static inline BOOL IsWholeArrayAtStart();
+static inline void StartStruggleFallUnlessOffscreen(RibbonCharacter *character);
+static inline void PlaceAtFirstRowAndWalkRight(RibbonCharacter *character);
+static inline BOOL IsAtStartHandler(RibbonCharacter *character);
+static inline void StartStruggleUnlessStartOrOffscreen(RibbonCharacter *character);
 
 inline Vector::Vector() {}
 
@@ -41,7 +41,7 @@ AnimationFile gRibbonJmpedAnimationFile(0xd304);
 AnimationFile gRibbonTurnAnimationFile(0xd30d);
 NNSG3dResFileHeader *gRibbonJumpAnimation;
 AnimationFile gRibbonTrnedAnimationFile(0xd30c);
-static inline BOOL func_ov128_020bff08_inline2(RibbonCharacter *character) {
+static inline BOOL IsNotAtStartHandler(RibbonCharacter *character) {
     return character->mHandlerFunc != &RibbonCharacter::SetYToFirstRowHeight;
 }
 NNSG3dResFileHeader *gRibbonWalkAnimation;
@@ -67,17 +67,17 @@ inline RibbonCharacterFn RibbonCharacter::GetAdvanceFallingMoveFunc() {
 }
 NNSG3dResFileHeader *gRibbonRollJumpAnimation;
 NNSG3dResFileHeader *gRibbonHangUpAnimation;
-static inline void func_ov128_020c01bc_inline1(RibbonCharacter *character) {
+static inline void StartStruggleUnlessStartOrOffscreen(RibbonCharacter *character) {
     if (character->mHandlerFunc == &RibbonCharacter::SetYToFirstRowHeight) {
         return;
     }
-    func_ov128_020c01bc_inline2(character);
+    StartStruggleFallUnlessOffscreen(character);
 }
 s32 gOffscreenCount;
 // objects that left the start state and have not yet fallen out or gone offscreen.
 s32 gActiveCount;
 static s32 data_ov128_unused_01[2] = {1, 1}; // no code reads it; the link drops it
-static inline BOOL func_ov128_020c21d4_inline() {
+static inline BOOL IsWholeArrayAtStart() {
     for (s32 index = 0; index < gArrayCount; index++) {
         if (gArray[index].mHandlerFunc != &RibbonCharacter::SetYToFirstRowHeight) {
             return FALSE;
@@ -92,11 +92,11 @@ s32 gSideSwapBlockCount;
 inline RibbonCharacterFn RibbonCharacter::GetAdvanceRisingMoveFromStartImpulseMove() {
     return &RibbonCharacter::AdvanceRisingMove;
 }
-static inline BOOL func_ov128_020bff08_inline1(RibbonCharacter *character) {
-    return character->mHandlerFunc != &RibbonCharacter::AdvanceFallOut && func_ov128_020bff08_inline2(character);
+static inline BOOL IsNeitherFallOutNorAtStart(RibbonCharacter *character) {
+    return character->mHandlerFunc != &RibbonCharacter::AdvanceFallOut && IsNotAtStartHandler(character);
 }
 NNSG3dResFileHeader *gRibbonAlternateJumpAnimation;
-static inline void func_ov128_020c1a24_inline(RibbonCharacter *character) {
+static inline void PlaceAtFirstRowAndWalkRight(RibbonCharacter *character) {
     character->mGravity = 0;
     character->mPos.y = gHeightByRow[0];
     character->mPos.z = 0;
@@ -141,7 +141,7 @@ inline RibbonCharacterFn RibbonCharacter::GetAdvanceFallOutFunc() {
 }
 static s32 data_ov128_unused_04[2] = {1, 1}; // no code reads it; the link drops it
 s32 gVelocityYLimit = gInitialVelocityYLimit;
-static inline void func_ov128_020c01bc_inline2(RibbonCharacter *character) {
+static inline void StartStruggleFallUnlessOffscreen(RibbonCharacter *character) {
     if (character->mHandlerFunc == &RibbonCharacter::AdvanceMoveOffscreenThenReset) {
         return;
     }
@@ -176,7 +176,7 @@ inline RibbonCharacterFn RibbonCharacter::GetAdvanceRisingMoveFromStartRisingMov
 const s32 gInitialVelocityYLimit = -0x2400;
 const s32 gInitialMaxSpeedY = 0x5400;
 static s32 data_ov128_unused_03[2] = {1, 1}; // no code reads it; the link drops it
-static inline BOOL func_ov128_020c1d4c_inline(RibbonCharacter *character) {
+static inline BOOL IsAtStartHandler(RibbonCharacter *character) {
     return character->mHandlerFunc == &RibbonCharacter::SetYToFirstRowHeight;
 }
 inline RibbonCharacterFn RibbonCharacter::GetAdvanceLandOnRowFunc() {
@@ -190,7 +190,7 @@ inline RibbonCharacterFn RibbonCharacter::GetAdvanceApproachRowHeightFunc() {
     return &RibbonCharacter::AdvanceApproachRowHeight;
 }
 const s32 gRemovalTimerLength = 0x14;
-static inline void func_ov128_020c18f4_inline(RibbonCharacter *character) {
+static inline void PlaceOnRowAndWalkToRightLimit(RibbonCharacter *character) {
     character->mGravity = 0;
     character->mPos.y = gHeightByRow[character->mRow];
     character->mPos.z = 0;
@@ -291,7 +291,7 @@ void StartArrayLaunchUp(void) {
 }
 
 BOOL IsEveryArrayEntryAtStart(void) {
-    return func_ov128_020c21d4_inline();
+    return IsWholeArrayAtStart();
 }
 
 RibbonCharacter::RibbonCharacter() {}
@@ -367,7 +367,7 @@ void RibbonCharacter::SetYToFirstRowHeight() {
 }
 
 BOOL RibbonCharacter::IsAtStart() {
-    return func_ov128_020c1d4c_inline(this);
+    return IsAtStartHandler(this);
 }
 
 void RibbonCharacter::StartMoveToLeftLimit() {
@@ -420,7 +420,7 @@ void RibbonCharacter::AdvanceMoveToLeftLimitAndTurn() {
 }
 
 void RibbonCharacter::StartMoveRight() {
-    func_ov128_020c1a24_inline(this);
+    PlaceAtFirstRowAndWalkRight(this);
 }
 
 void RibbonCharacter::AdvanceMoveRightThenRise() {
@@ -432,7 +432,7 @@ void RibbonCharacter::AdvanceMoveRightThenRise() {
 }
 
 void RibbonCharacter::StartMoveToRightLimit() {
-    func_ov128_020c18f4_inline(this);
+    PlaceOnRowAndWalkToRightLimit(this);
 }
 
 void RibbonCharacter::AdvanceMoveToRightLimitAndTurn() {
@@ -698,12 +698,12 @@ void RibbonCharacter::AdvanceRisingMove() {
     ApproachTargetAngle(&mRotation.mAngleY, currentVelocityX, 3072);
 }
 
-static inline void func_ov128_020c0abc_inline1(u32 emitterIndex, s32 x, s32 y, s32 z, s16 *shortDirection) {
+static inline void AddEmitterEntryWithDirection(u32 emitterIndex, s32 x, s32 y, s32 z, s16 *shortDirection) {
     Vector position(x, y, z);
     KeepOrAddEmitterEntry(0, emitterIndex, position, shortDirection, 0, 0, 0);
 }
 
-static inline u32 func_ov128_020c0abc_inline3(u32 emitterHandle, s32 x, s32 y, s32 z) {
+static inline u32 KeepOrAddFixedIndexEmitterEntry(u32 emitterHandle, s32 x, s32 y, s32 z) {
     Vector position(x, y, z);
     return KeepOrAddEmitterEntry(emitterHandle, 8, position, 0, 0, 0, 0);
 }
@@ -727,9 +727,9 @@ void RibbonCharacter::StartImpulseMoveWithEmitters() {
     shortDirection[0] = contactVector.x;
     shortDirection[1] = contactVector.y;
     shortDirection[2] = contactVector.z;
-    func_ov128_020c0abc_inline1(6, mPos.x, mPos.y, mPos.z, shortDirection);
-    func_ov128_020c0abc_inline1(7, mPos.x, mPos.y, mPos.z, shortDirection);
-    mObjectId = func_ov128_020c0abc_inline3(mObjectId, mPos.x, mPos.y, mPos.z);
+    AddEmitterEntryWithDirection(6, mPos.x, mPos.y, mPos.z, shortDirection);
+    AddEmitterEntryWithDirection(7, mPos.x, mPos.y, mPos.z, shortDirection);
+    mObjectId = KeepOrAddFixedIndexEmitterEntry(mObjectId, mPos.x, mPos.y, mPos.z);
     {
         Vector impulse = contactVector.ComputeMultiplied((((s64) gMaxSpeedY * b + 0x800) >> 12));
         AddVectorInPlace(mVelocity, impulse);
@@ -963,7 +963,7 @@ void RibbonCharacter::AdvanceMoveOffscreenThenReset() {
 }
 
 void RibbonCharacter::StartLaunchUpThenReset() {
-    func_ov128_020c01bc_inline1(this);
+    StartStruggleUnlessStartOrOffscreen(this);
 }
 
 void RibbonCharacter::ResetIfBelowBottom() {
@@ -1024,7 +1024,7 @@ Vector *RibbonCharacter::GetPrevPosition() {
 }
 
 BOOL RibbonCharacter::IsCrossable() {
-    return func_ov128_020bff08_inline1(this);
+    return IsNeitherFallOutNorAtStart(this);
 }
 
 Vector *RibbonCharacter::GetVelocity() {

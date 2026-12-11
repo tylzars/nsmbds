@@ -27,7 +27,7 @@
 #include "code_01ffc968.h"
 #include "ov128/oam_source_entries.h"
 
-static inline BOOL func_ov128_020d5e14_inline() {
+static inline BOOL IsConnectionStateNotEightOrStepZero() {
     return gConnectionState != CONNECTION_STATE_NOP_HANDLER || gConnectionStep == 0;
 }
 

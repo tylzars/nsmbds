@@ -81,7 +81,7 @@ const s32 gCurtainStartXs[2] = {-0x40, 0x140};
 // Per pattern index: the piece count PlaceNextPiece reads for the patterns it places on random cells.
 u16 gPatternPieceCounts[20] = {4, 16, 48, 80, 100, 48, 80, 100, 100, 8, 80, 80, 100, 80, 100, 90, 100, 110, 90, 110};
 
-static inline BOOL func_ov128_020d5e14_inline() {
+static inline BOOL IsConnectionStateNotEightOrStepZero() {
     return gConnectionState != CONNECTION_STATE_NOP_HANDLER || gConnectionStep == 0;
 }
 
@@ -1343,7 +1343,7 @@ void FindScene::AdvanceCircleWindow() {
 }
 
 void FindScene::EnableCircleWindow(s32 windowIndex) {
-    if (!func_ov128_020d5e14_inline()) {
+    if (!IsConnectionStateNotEightOrStepZero()) {
         return;
     }
     gShownWindowEdgeTableIndex = 0;

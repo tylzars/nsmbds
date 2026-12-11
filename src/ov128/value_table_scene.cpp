@@ -47,7 +47,7 @@ static inline void *GetObjPlttCopy(ValueTableScene *scene) {
     return scene->mObjPlttCopy;
 }
 
-static inline s16 func_ov128_020b9850_inline(s16 value) {
+static inline s16 ComputeAbsoluteShort(s16 value) {
     if (value < 0) {
         value = -value;
     }
@@ -652,12 +652,11 @@ void ValueTableScene::AdvanceButtons() {
         TouchPoint firstOffset = touchPos.ComputeDifference(&mFirstButtonPos);
         TouchPoint secondOffset = touchPos.ComputeDifference(&mSecondButtonPos);
         TouchPoint thirdOffset = touchPos.ComputeDifference(&mThirdButtonPos);
-        if (func_ov128_020b9850_inline(firstOffset.mPosX) < 96 && func_ov128_020b9850_inline(firstOffset.mPosY) < 24) {
+        if (ComputeAbsoluteShort(firstOffset.mPosX) < 96 && ComputeAbsoluteShort(firstOffset.mPosY) < 24) {
             StartSound(NCS_SE_SYS_TITLE_BUTTON);
             mButtonChoice = 0;
             mButtonChoiceRemaining = 16;
-        } else if (func_ov128_020b9850_inline(secondOffset.mPosX) < 64 &&
-                   func_ov128_020b9850_inline(secondOffset.mPosY) < 19) {
+        } else if (ComputeAbsoluteShort(secondOffset.mPosX) < 64 && ComputeAbsoluteShort(secondOffset.mPosY) < 19) {
             StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
             mButtonChoice = 1;
             mButtonChoiceRemaining = 0;

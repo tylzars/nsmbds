@@ -31,7 +31,7 @@
 #include "code_01ffc968.h"
 #include "ov128/oam_source_entries.h"
 
-static inline s32 func_ov128_020eb6b4_inline(s32 multiplicand, s32 multiplier) {
+static inline s32 MultiplyFx32Rounded(s32 multiplicand, s32 multiplier) {
     return ((s64) multiplicand * multiplier + 0x800) >> 12;
 }
 

@@ -18,7 +18,7 @@
 #include "code_01ffc968.h"
 #include "ov130/mgvs_sound_ids.h"
 
-static inline s32 func_ov129_020c5a38_inline(s16 *valuePtr) {
+static inline s32 ComputeAbsoluteShortFromPtr(s16 *valuePtr) {
     s16 magnitude = *valuePtr;
     if (magnitude < 0) {
         magnitude = -magnitude;
@@ -62,7 +62,7 @@ MultiRibbon *TryAllocMultiRibbonFromPoints(TouchPoint *firstPoint, TouchPoint *s
         return NULL;
     }
     TouchPoint difference = firstPoint->ComputeDifference(secondPoint);
-    if (func_ov129_020c5a38_inline((s16 *) &difference) < 8) {
+    if (ComputeAbsoluteShortFromPtr((s16 *) &difference) < 8) {
         return NULL;
     }
     PlaneVector fullDelta(difference.mPosX << 12, difference.mPosY << 12);

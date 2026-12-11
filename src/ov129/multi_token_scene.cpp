@@ -22,7 +22,7 @@
 #include "code_02063894.h"
 #include "code_02066e64.h"
 
-static inline void func_ov129_020c7574_inline(PlaneVector *planeVector, s32 x, s32 y) {
+static inline void SetPlaneVector(PlaneVector *planeVector, s32 x, s32 y) {
     planeVector->mX = x;
     planeVector->mY = y;
 }
@@ -894,7 +894,7 @@ BOOL MultiTokenScene::TryStepToken(s32 tokenIndex, s32 direction) {
 BOOL MultiTokenScene::DoesLineTouchInk(PlaneVector *firstPoint, PlaneVector *secondPoint) {
     mProbeTouchedInk = 0;
     mIsProbingLine = 1;
-    func_ov129_020c7574_inline(&mLastProbePoint, firstPoint->mX, firstPoint->mY);
+    SetPlaneVector(&mLastProbePoint, firstPoint->mX, firstPoint->mY);
     DrawLine(firstPoint->mX, firstPoint->mY, secondPoint->mX, secondPoint->mY, mLineColor, 1);
     mIsProbingLine = 0;
     return mProbeTouchedInk;

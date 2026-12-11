@@ -20,7 +20,7 @@
 #include "ov129/live_scene.h"
 #include "registers.h"
 
-static inline const s16 *func_ov129_02112668_inline(s32 i) {
+static inline const s16 *GetSineTableEntryPtr(s32 i) {
     return &data_02080304[i];
 }
 
@@ -533,7 +533,7 @@ void MultiRoamerTrapScene::EnterFadeForMovingRoamers() {
 }
 
 void MultiRoamerTrapScene::MoveAlongAngle(s32 roamerIndex) {
-    s16 cosine = *func_ov129_02112668_inline((mRoamers[roamerIndex].mAngle >> 4) * 2 + 1);
+    s16 cosine = *GetSineTableEntryPtr((mRoamers[roamerIndex].mAngle >> 4) * 2 + 1);
     mRoamers[roamerIndex].mPosX += (s32) ((s64) cosine * mRoamers[roamerIndex].mSpeed + 0x800 >> 12);
     s16 sine = data_02080304[(mRoamers[roamerIndex].mAngle >> 4) * 2];
     mRoamers[roamerIndex].mPosY += (s32) ((s64) sine * mRoamers[roamerIndex].mSpeed + 0x800 >> 12);

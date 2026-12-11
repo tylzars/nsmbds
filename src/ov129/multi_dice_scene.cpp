@@ -25,7 +25,7 @@
 #include "code_02067258.h"
 #include "ov127/data_ov127.h"
 
-static inline u8 *func_ov129_020d87a0_inline() {
+static inline u8 *GetSubObjVramU8() {
     return SUB_OBJ_VRAM_U8;
 }
 
@@ -299,7 +299,7 @@ inline MultiDiceSceneFn MultiDiceScene::GetAdvanceCountersToFinalPositionsFunc()
 }
 
 void LoadChangeIconsToSubObjVram(void) {
-    u8 *iconDest = func_ov129_020d87a0_inline() + 0x3000;
+    u8 *iconDest = GetSubObjVramU8() + 0x3000;
     for (s32 i = 0; i < 4; i++) {
         void *iconFile = LoadFileToHeapAndStoreCache(gChangeIconFileIds[i]);
         UncompressToHalfwords(iconFile, iconDest);
@@ -309,7 +309,7 @@ void LoadChangeIconsToSubObjVram(void) {
 }
 
 void LoadKonomamaIconsToSubObjVram(void) {
-    u8 *iconDest = func_ov129_020d87a0_inline() + 0x3000;
+    u8 *iconDest = GetSubObjVramU8() + 0x3000;
     for (s32 i = 0; i < 4; i++) {
         void *iconFile = LoadFileToHeapAndStoreCache(gKonomamaIconFileIds[i]);
         UncompressToHalfwords(iconFile, iconDest);

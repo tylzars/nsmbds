@@ -42,7 +42,7 @@ static inline void func_ov129_0210a924_inline(Vector *vector, const Vec3 &subtra
     VEC_Subtract(vector, &subtrahend, vector);
 }
 
-static inline void func_ov129_0210a1ac_inline1(s32 x, s32 y, s32 z) {
+static inline void WriteGeBufferOp1bTriple(s32 x, s32 y, s32 z) {
     s32 geVector[3];
     geVector[0] = x;
     geVector[1] = y;
@@ -1275,7 +1275,7 @@ void Missile::DrawModelAndTail() {
     b = 1;
     NNS_G3dGeBufferOP_N(0x10, &b, 1);
     NNS_G3dGeBufferOP_N(0x17, &positionMatrix, 12);
-    func_ov129_0210a1ac_inline1(0x100000, 0x100000, 0x100000);
+    WriteGeBufferOp1bTriple(0x100000, 0x100000, 0x100000);
     c = 3;
     NNS_G3dGeBufferOP_N(0x10, &c, 1);
     NNS_G3dGeBufferOP_N(0x15, NULL, 0);

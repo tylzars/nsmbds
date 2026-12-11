@@ -35,7 +35,7 @@ static inline s32 func_ov128_020ca088_inline(s32 multiplicand, s32 multiplier) {
     return ((s64) multiplicand * multiplier + 0x800) >> 12;
 }
 
-static inline s32 func_ov128_020c51b4_inline(s32 value) {
+static inline s32 ComputeAbsoluteInt(s32 value) {
     return value < 0 ? -value : value;
 }
 
@@ -46,8 +46,7 @@ static inline BOOL func_ov128_020c51b4_inlineB(TouchRecord *touchRecord) {
     return FALSE;
 }
 
-static inline BOOL func_ov128_020c51b4_inline2(LaneBridgeScene *scene, PlaneVector *firstPoint,
-                                               PlaneVector *secondPoint) {
+static inline BOOL IsLineClearOfInk(LaneBridgeScene *scene, PlaneVector *firstPoint, PlaneVector *secondPoint) {
     PlaneVector firstPointCopy;
     firstPointCopy.mX = firstPoint->mX;
     firstPointCopy.mY = firstPoint->mY;
@@ -57,8 +56,7 @@ static inline BOOL func_ov128_020c51b4_inline2(LaneBridgeScene *scene, PlaneVect
     return scene->DoesLineTouchInk(&firstPointCopy, &secondPointCopy) == 0;
 }
 
-static inline BOOL func_ov128_020c51b4_inline3(LaneBridgeScene *scene, PlaneVector *firstPoint,
-                                               PlaneVector *secondPoint) {
+static inline BOOL IsLineTouchingInk(LaneBridgeScene *scene, PlaneVector *firstPoint, PlaneVector *secondPoint) {
     PlaneVector firstPointCopy;
     firstPointCopy.mX = firstPoint->mX;
     firstPointCopy.mY = firstPoint->mY;
@@ -1007,8 +1005,8 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
     } else if (func_ov128_020c51b4_inlineB(&gTouchRecords[touchIndex])) {
         if (mStrokeStart.mX != -1 && mStrokeStart.mY != -1 && lastX != -1 && lastY != -1) {
             if (mHasBridgeFirst == 0) {
-                if (func_ov128_020c51b4_inline(lastX - mStrokeStart.mX) >= 16 ||
-                    func_ov128_020c51b4_inline(lastY - mStrokeStart.mY) >= 16) {
+                if (ComputeAbsoluteInt(lastX - mStrokeStart.mX) >= 16 ||
+                    ComputeAbsoluteInt(lastY - mStrokeStart.mY) >= 16) {
                     if (lastX >= 33 && lastX <= 63) {
                         if (mStrokeStart.mX >= 65 && mStrokeStart.mX <= 95) {
                             mBridgeFirstPoint.mX = 96;
@@ -1054,7 +1052,7 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
                     }
                     if (mBridgeFirstPoint.mX >= 0) {
                         if (mBridgeSecondPoint.mX >= 0) {
-                            if (func_ov128_020c51b4_inline2(this, &mBridgeFirstPoint, &mBridgeSecondPoint)) {
+                            if (IsLineClearOfInk(this, &mBridgeFirstPoint, &mBridgeSecondPoint)) {
                                 mHasBridgeFirst = 1;
                                 mHasBridgeSecond = 1;
                             }
@@ -1063,10 +1061,10 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
                 }
             } else if (mHasBridgeSecond == 0) {
                 s32 i = mBridgeFirstPoint.mX;
-                s32 lastDistance = func_ov128_020c51b4_inline(lastX - i);
-                s32 startDistance = func_ov128_020c51b4_inline(mStrokeStart.mX - i);
+                s32 lastDistance = ComputeAbsoluteInt(lastX - i);
+                s32 startDistance = ComputeAbsoluteInt(mStrokeStart.mX - i);
                 if (lastDistance >= startDistance) {
-                    if (func_ov128_020c51b4_inline(lastX - i) >= 32) {
+                    if (ComputeAbsoluteInt(lastX - i) >= 32) {
                         if (lastX < i) {
                             mBridgeSecondPoint.mX = i - 64;
                         } else {
@@ -1076,7 +1074,7 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
                         mBridgeSecondPoint.mY = mLastTouchPoint.mY;
                     }
                 } else {
-                    if (func_ov128_020c51b4_inline(mStrokeStart.mX - i) >= 32) {
+                    if (ComputeAbsoluteInt(mStrokeStart.mX - i) >= 32) {
                         if (mStrokeStart.mX < i) {
                             mBridgeSecondPoint.mX = i - 64;
                         } else {
@@ -1086,7 +1084,7 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
                     }
                 }
                 if (mBridgeFirstPoint.mX >= 0 && mBridgeSecondPoint.mX >= 0) {
-                    if (func_ov128_020c51b4_inline2(this, &mBridgeFirstPoint, &mBridgeSecondPoint)) {
+                    if (IsLineClearOfInk(this, &mBridgeFirstPoint, &mBridgeSecondPoint)) {
                         mHasBridgeSecond = 1;
                     }
                 }
@@ -1124,7 +1122,7 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
                 trimmedFirst.mX -= 2;
                 trimmedSecond.mX += 2;
             }
-            if (func_ov128_020c51b4_inline3(this, &trimmedFirst, &trimmedSecond)) {
+            if (IsLineTouchingInk(this, &trimmedFirst, &trimmedSecond)) {
                 if (mIsTouchInSpeedZone == 0 && mUnk_36e1 == 0) {
                     StartSound(NCS_SE_SYS_BUZZER);
                 }

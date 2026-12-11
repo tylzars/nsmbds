@@ -1931,13 +1931,13 @@ const u16 gMultiTileEntries[33][4] = {
     0xf38e, 0xf3df, 0xf3ae, 0xf3ff, 0xf240, 0xf241, 0xf260, 0xf261, 0xf243, 0xf244, 0xf263, 0xf264, 0xf2a0, 0xf2a1,
     0xf2c0, 0xf2c1, 0xf2a3, 0xf2a4, 0xf2c3, 0xf2c4};
 
-static inline void func_ov129_0210302c_inline(Camera *camera, s32 targetX, s32 targetY, s32 targetZ) {
+static inline void SetCameraTargetXyz(Camera *camera, s32 targetX, s32 targetY, s32 targetZ) {
     camera->mCamTarget.x = targetX;
     camera->mCamTarget.y = targetY;
     camera->mCamTarget.z = targetZ;
 }
 
-static inline void func_ov129_0210302c_inline2(Camera *camera, s32 posX, s32 posY, s32 posZ) {
+static inline void SetCameraPosXyz(Camera *camera, s32 posX, s32 posY, s32 posZ) {
     camera->mCamPos.x = posX;
     camera->mCamPos.y = posY;
     camera->mCamPos.z = posZ;
@@ -1948,7 +1948,7 @@ static inline void func_ov129_021030ec_inline(PlaneVector &vector, const PlaneVe
     vector.mY += addend.mY;
 }
 
-static inline void func_ov129_021030ec_inline2(PlaneVector &vector, const PlaneVector &subtrahend) {
+static inline void SubtractPlaneVectorInPlace(PlaneVector &vector, const PlaneVector &subtrahend) {
     vector.mX -= subtrahend.mX;
     vector.mY -= subtrahend.mY;
 }
@@ -2068,7 +2068,7 @@ void MultiBallScene::ResolvePlayerContacts() {
                                 if (offset.TryNormalize() != 0) {
                                     offset.MultiplyInPlace(offsetScale);
                                     func_ov129_021030ec_inline(firstVelocity, offset);
-                                    func_ov129_021030ec_inline2(secondVelocity, offset);
+                                    SubtractPlaneVectorInPlace(secondVelocity, offset);
                                 }
                                 if (mPlayers[i]->mPos.mY < mPlayers[otherIndex]->mPos.mY) {
                                     if (mPlayers[i]->mPos.mX < mPlayers[otherIndex]->mPos.mX) {
@@ -2106,11 +2106,11 @@ void MultiBallScene::ResolvePlayerContacts() {
 
 void MultiBallScene::RefreshCamerasAndModelMatrices() {
     s32 cameraDepth = FX_Div(0xc0000, data_02080304[0x80]);
-    func_ov129_0210302c_inline(gFirstCamera, 0, -0x60000, 0);
-    func_ov129_0210302c_inline2(gFirstCamera, 0, 0, cameraDepth);
+    SetCameraTargetXyz(gFirstCamera, 0, -0x60000, 0);
+    SetCameraPosXyz(gFirstCamera, 0, 0, cameraDepth);
     gFirstCamera->mFovAngle = 0x200;
-    func_ov129_0210302c_inline(gSecondCamera, 0, 0xb0000, 0);
-    func_ov129_0210302c_inline2(gSecondCamera, 0, 0, cameraDepth);
+    SetCameraTargetXyz(gSecondCamera, 0, 0xb0000, 0);
+    SetCameraPosXyz(gSecondCamera, 0, 0, cameraDepth);
     gSecondCamera->mFovAngle = 0x200;
     for (s32 i = 0; i < 4; i++) {
         if (mPlayers[i] != NULL) {

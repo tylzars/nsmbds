@@ -29,7 +29,7 @@
 
 const u16 gMultiDrawingBgColors[16] = {0, 0, 0x7fff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
-static inline s16 func_ov129_0211baac_inline(volatile s16 *sourcePtr) {
+static inline s16 GetVolatileShort(volatile s16 *sourcePtr) {
     return *sourcePtr;
 }
 
@@ -40,7 +40,7 @@ static inline BOOL func_ov129_02114414_inline(u32 touchIndex) {
     return FALSE;
 }
 
-static inline const s16 *func_ov129_02112668_inline(s32 i) {
+static inline const s16 *GetSineTableEntryPtr(s32 i) {
     return &data_02080304[i];
 }
 
@@ -451,7 +451,7 @@ BOOL MultiFallOutScene::TryContinueFrameStart() {
             } else {
                 TouchPoint startPoint;
                 TouchPoint endPoint;
-                startPoint.mPosX = func_ov129_0211baac_inline(&mSwipeStartPos[i].x);
+                startPoint.mPosX = GetVolatileShort(&mSwipeStartPos[i].x);
                 startPoint.mPosY = mSwipeStartPos[i].y;
                 endPoint.mPosX = mTouchPos[i].x;
                 endPoint.mPosY = mTouchPos[i].y;

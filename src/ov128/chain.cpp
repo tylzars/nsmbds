@@ -169,12 +169,12 @@ inline const ChainFn &Chain::GetAdvanceTargetAngleToRandomPointFromInitRandomPos
     return &Chain::AdvanceTargetAngleToRandomPoint;
 }
 
-static inline void func_ov128_020d2ea4_inline(PlaneVector *destination, const PlaneVector &source) {
+static inline void CopyPlaneVector(PlaneVector *destination, const PlaneVector &source) {
     destination->mX = source.mX;
     destination->mY = source.mY;
 }
 
-static inline void func_ov128_020d1844_inline(PlaneVector *destination, const PlaneVector &addend) {
+static inline void AddPlaneVectorInPlace(PlaneVector *destination, const PlaneVector &addend) {
     destination->mX += addend.mX;
     destination->mY += addend.mY;
 }
@@ -549,13 +549,13 @@ void Chain::InitAtAlternatingSide(s32 chainIndex) {
         PlaneVector segmentOffset(0, (16 + i * 2) << 12);
         Rotate(segmentOffset, (mSegmentAngle[j] + 8192));
         mSegmentAngle[i] = mSegmentAngle[j] + 8192;
-        func_ov128_020d2ea4_inline(&mSegmentPos[i], ComputeSum(mSegmentPos[j], &segmentOffset.mX));
+        CopyPlaneVector(&mSegmentPos[i], ComputeSum(mSegmentPos[j], &segmentOffset.mX));
     }
     RefreshSegmentsFromAnchor();
     PlaneVector firstSegmentOffset(0, -65536);
     mSegmentAngle[0] = mTargetAngle - 8192;
     Rotate(firstSegmentOffset, mSegmentAngle[0]);
-    func_ov128_020d2ea4_inline(&mSegmentPos[0], ComputeSum(mSegmentPos[1], &firstSegmentOffset.mX));
+    CopyPlaneVector(&mSegmentPos[0], ComputeSum(mSegmentPos[1], &firstSegmentOffset.mX));
     mHandlerFunc = GetAdvanceHeadAngleToTargetAngleFromInitAtAlternatingSide();
     mMoveHandlerFunc = mHandlerFunc;
 }
@@ -750,13 +750,12 @@ void Chain::RefreshSegmentsFromAnchor() {
             mSegmentAngle[i] = y;
             Rotate(segmentOffset, x - (y - mSegmentAngle[i]));
         }
-        func_ov128_020d2ea4_inline(&mSegmentPos[i], ComputeSum(*(&mSegmentPos[0] + j), &segmentOffset.mX));
+        CopyPlaneVector(&mSegmentPos[i], ComputeSum(*(&mSegmentPos[0] + j), &segmentOffset.mX));
     }
     PlaneVector firstSegmentOffset(0, -65536);
     mSegmentAngle[0] = mSegmentAngle[1] + (((mSegmentAngle[1] - mSegmentAngle[2]) << 14) >> 16);
     Rotate(firstSegmentOffset, mSegmentAngle[0]);
-    func_ov128_020d2ea4_inline(&mSegmentPos[0],
-                               ComputeSum(*((PlaneVector *) &mSegmentPos[0] + 1), &firstSegmentOffset.mX));
+    CopyPlaneVector(&mSegmentPos[0], ComputeSum(*((PlaneVector *) &mSegmentPos[0] + 1), &firstSegmentOffset.mX));
 }
 
 void Chain::RefreshSegmentsFromTail() {
@@ -778,12 +777,11 @@ void Chain::RefreshSegmentsFromTail() {
             }
             Rotate(segmentOffset, x - (y - mSegmentAngle[i]));
         }
-        func_ov128_020d2ea4_inline(&mSegmentPos[j], ComputePairDifference(&mSegmentPos[i], &segmentOffset.mX));
+        CopyPlaneVector(&mSegmentPos[j], ComputePairDifference(&mSegmentPos[i], &segmentOffset.mX));
     }
     PlaneVector firstSegmentOffset(0, -65536);
     Rotate(firstSegmentOffset, mSegmentAngle[0]);
-    func_ov128_020d2ea4_inline(&mSegmentPos[0],
-                               ComputeSum(*((PlaneVector *) &mSegmentPos[0] + 1), &firstSegmentOffset.mX));
+    CopyPlaneVector(&mSegmentPos[0], ComputeSum(*((PlaneVector *) &mSegmentPos[0] + 1), &firstSegmentOffset.mX));
 }
 
 void Chain::UpdateSegmentAngles() {
@@ -813,15 +811,14 @@ void Chain::UpdateSegmentAngles() {
             approachedAngle = (s16) approachedAngle;
             Rotate(segmentOffset, x - (y - approachedAngle));
         }
-        func_ov128_020d2ea4_inline(&mSegmentPos[i], ComputeSum(mSegmentPos[j], &segmentOffset.mX));
+        CopyPlaneVector(&mSegmentPos[i], ComputeSum(mSegmentPos[j], &segmentOffset.mX));
     }
 
     s16 targetAngleDelta = mTargetAngle - mSegmentAngle[1];
     PlaneVector firstSegmentOffset(0, -65536);
     ApproachTargetAngleByDivisorNoMin(&mSegmentAngle[0], (s16) (mSegmentAngle[1] + targetAngleDelta), 8, 256);
     Rotate(firstSegmentOffset, mSegmentAngle[0]);
-    func_ov128_020d2ea4_inline(&mSegmentPos[0],
-                               ComputeSum(*((PlaneVector *) &mSegmentPos[0] + 1), &firstSegmentOffset.mX));
+    CopyPlaneVector(&mSegmentPos[0], ComputeSum(*((PlaneVector *) &mSegmentPos[0] + 1), &firstSegmentOffset.mX));
 }
 
 u8 Chain::ClampAnchorPosAndGetEdges() {
@@ -1221,7 +1218,7 @@ void Chain::DrawSegments() {
         if (gChainCount >= 6) {
             drawAngle = (drawAngle & 0xfc00);
         }
-        func_ov128_020d1844_inline(
+        AddPlaneVectorInPlace(
             &drawPos, offsetDirection.ComputeMultiplied(data_02080304[((u16) (segmentWaveAngle << 1) >> 4) * 2]));
         s32 drawArg = ComputeSegmentDrawArg(i);
         s32 x = drawPos.mY >> 12;
@@ -1285,7 +1282,7 @@ void Chain::DrawSegmentsInRow() {
                 drawAngle += (s16) ComputeFixed12ProductForSineTable(LookupSine(segmentWaveAngle), 6144 - i * 512);
             }
         }
-        func_ov128_020d1844_inline(
+        AddPlaneVectorInPlace(
             &drawPos, offsetDirection.ComputeMultiplied(data_02080304[((u16) (segmentWaveAngle << 1) >> 4) * 2]));
         s32 drawArg = ComputeSegmentDrawArg(i);
         s32 x = drawPos.mY >> 12;

@@ -17,7 +17,7 @@
 #include "code_02063894.h"
 #include "code_02067258.h"
 
-static inline u8 func_ov129_02100d04_inline(const TouchRecord *touchRecord) {
+static inline u8 GetTouchRecordDown(const TouchRecord *touchRecord) {
     return touchRecord->mDown;
 }
 
@@ -627,7 +627,7 @@ void MultiDraggableCardScene::AdvanceCardDragsAndFinishes() {
                             break;
                         }
                     }
-                } else if (func_ov129_02100d04_inline(&gTouchRecords[i]) != 0) {
+                } else if (GetTouchRecordDown(&gTouchRecords[i]) != 0) {
                     mDraggedCards[i]->AdvanceDrag();
                 } else {
                     PlaneVector cardPos = mDraggedCards[i]->mPos;

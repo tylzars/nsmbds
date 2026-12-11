@@ -38,11 +38,11 @@
 #include "ov129/code_020e7774_ov129.h"
 #include "code_01ffc968.h"
 
-static inline const s16 *func_ov129_02112668_inline(s32 i) {
+static inline const s16 *GetSineTableEntryPtr(s32 i) {
     return &data_02080304[i];
 }
 
-static inline PlaneVector *func_ov129_0210dfb8_inline(MultiDraggedActor *multiDraggedActor) {
+static inline PlaneVector *GetPosPtr(MultiDraggedActor *multiDraggedActor) {
     return &multiDraggedActor->mPos;
 }
 
@@ -50,7 +50,7 @@ static inline void func_ov129_0210a924_inline(Vector *vector, const Vec3 &subtra
     VEC_Subtract(vector, &subtrahend, vector);
 }
 
-static inline void func_ov129_0210a1ac_inline1(s32 a, s32 b, s32 c) {
+static inline void WriteGeBufferOp1bTriple(s32 a, s32 b, s32 c) {
     s32 q[3];
     q[0] = a;
     q[1] = b;
@@ -850,15 +850,15 @@ void MultiDraggedActorScene::AdvanceRound() {
                 for (s32 j = i + 1; j < gPresentParticipantCount; j++) {
                     if (mActors[j].mState == 1) {
                         MultiDraggedActor *otherActor = &mActors[j];
-                        PlaneVector otherPosCopy = *func_ov129_0210dfb8_inline(otherActor);
-                        PlaneVector otherPosSecondCopy = *func_ov129_0210dfb8_inline(otherActor);
+                        PlaneVector otherPosCopy = *GetPosPtr(otherActor);
+                        PlaneVector otherPosSecondCopy = *GetPosPtr(otherActor);
                         if (mActors[i].TrySeparateFrom(otherActor)) {
                             isAnyPairTouching = 1;
                             soundHorizontalPos = (otherPosCopy.mX + otherPosSecondCopy.mX) / 2;
                             mActors[i].StartPushedAwayFrom(&PlaneVector(otherPosCopy),
-                                                           &PlaneVector(*func_ov129_0210dfb8_inline(otherActor)));
+                                                           &PlaneVector(*GetPosPtr(otherActor)));
                             otherActor->StartPushedAwayFrom(&PlaneVector(otherPosSecondCopy),
-                                                            &PlaneVector(*func_ov129_0210dfb8_inline(&mActors[i])));
+                                                            &PlaneVector(*GetPosPtr(&mActors[i])));
                             wasSeparated = 1;
                         }
                     }

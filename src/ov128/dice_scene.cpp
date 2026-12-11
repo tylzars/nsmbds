@@ -55,7 +55,7 @@ static inline void func_020cbb68_v0_inline(u16 fillValue, u8 *baseAddress, u32 b
     MIi_CpuClear16(fillValue, baseAddress + byteOffset, clearSize);
 }
 
-static inline s32 func_ov128_020cd144_inline(void) {
+static inline s32 GetUsedSlotCount(void) {
     return gUsedSlotCount;
 }
 
@@ -482,7 +482,7 @@ void DiceScene::AdvanceStateAndDice() {
             } else if (repeatComparison == 1) {
                 s32 targetAmount = (gLiveObject != NULL) ? (gLiveObject->mTargetAmount) : (0);
                 s32 newTargetAmount =
-                    gSlotCountMultiplierByRepeatKind[touchRepeatKind] * func_ov128_020cd144_inline() + targetAmount;
+                    gSlotCountMultiplierByRepeatKind[touchRepeatKind] * GetUsedSlotCount() + targetAmount;
                 SetTableFirstTwoIfLive(newTargetAmount, ((gLiveObject != NULL) ? (gLiveObject->mTallyCount) : (0)) + 1);
                 mTimer = 30;
             } else {

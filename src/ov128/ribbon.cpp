@@ -21,7 +21,7 @@ s32 gApplySmallOffsetPitchCenter = 280;
 
 inline Vector::Vector() {}
 
-static inline void func_ov128_020c39d8_inline(Vector *firstVec, const Vec3 &secondVec) {
+static inline void SubtractVec3FromVector(Vector *firstVec, const Vec3 &secondVec) {
     VEC_Subtract(firstVec, &secondVec, firstVec);
 }
 
@@ -70,8 +70,8 @@ void Ribbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
     mCrossedVelocity.y = -mCrossDirection.y;
     mCrossedVelocity.z = -mCrossDirection.z;
     mCrossedVelocity.MultiplyInPlace(2048);
-    func_ov128_020c39d8_inline(&firstVec, mCenter);
-    func_ov128_020c39d8_inline(&secondVec, mCenter);
+    SubtractVec3FromVector(&firstVec, mCenter);
+    SubtractVec3FromVector(&secondVec, mCenter);
     s32 length = firstVec.ComputeDistanceTo(&secondVec);
     mHalfLength = length >> 1;
     s32 thirdLength = length / 3;
@@ -95,8 +95,7 @@ void Ribbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
                 (s32) (((s64) firstVec.y * (s32) (((s64) complement * combinedFactor + 0x800) >> 12) + 0x800) >> 12);
             gridPoint->z = row * thirdLength - mHalfLength;
             gridPoint->z =
-                (((s64) gridPoint->z * (s32) (((s64) combinedFactor * combinedFactor + 0x800) >> 12) + 0x800) >>
-                       12);
+                (((s64) gridPoint->z * (s32) (((s64) combinedFactor * combinedFactor + 0x800) >> 12) + 0x800) >> 12);
             *initialGridPoint = *gridPoint;
             gridPoint++;
             initialGridPoint++;
@@ -122,7 +121,7 @@ void Ribbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
         }
         Vector targetOffsetFromCenter(*gRibbonTargets[targetIndex]->GetPosition());
         Vector targetVelocity(*gRibbonTargets[targetIndex]->GetVelocity());
-        func_ov128_020c39d8_inline(&targetOffsetFromCenter, mCenter);
+        SubtractVec3FromVector(&targetOffsetFromCenter, mCenter);
         s32 alongPosition = func_ov128_020c39d8_inlineB(&mDirection, targetOffsetFromCenter);
         s32 crossPosition = func_ov128_020c39d8_inlineB(&mCrossDirection, targetOffsetFromCenter);
         s32 crossSpeed = func_ov128_020c39d8_inlineB(&mCrossDirection, targetVelocity);
@@ -177,7 +176,7 @@ void Ribbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
     }
 }
 
-static inline void func_ov128_020c3350_inline(Vector *firstVec, Vec3 &secondVec) {
+static inline void SubtractVec3FromVectorForTargets(Vector *firstVec, Vec3 &secondVec) {
     VEC_Subtract(firstVec, &secondVec, firstVec);
 }
 
@@ -185,7 +184,7 @@ static inline s32 func_ov128_020c3350_inlineB(Vector *firstVec, Vec3 &secondVec)
     return VEC_DotProduct(firstVec, &secondVec);
 }
 
-static inline s32 func_ov128_020c3350_inline3(s32 firstFactor, s32 secondFactor) {
+static inline s32 MultiplyFx32RoundedForTargets(s32 firstFactor, s32 secondFactor) {
     return ((s64) firstFactor * secondFactor + 0x800) >> 12;
 }
 
@@ -202,8 +201,8 @@ BOOL Ribbon::ApplyCrossedTargets() {
         Vector targetOffsetFromCenter(*gRibbonTargets[j]->GetPosition());
         Vector previousOffsetFromCenter(*gRibbonTargets[j]->GetPrevPosition());
         Vector targetMovement = ComputeVectorDifference(targetOffsetFromCenter, previousOffsetFromCenter);
-        func_ov128_020c3350_inline(&targetOffsetFromCenter, mCenter);
-        func_ov128_020c3350_inline(&previousOffsetFromCenter, mCenter);
+        SubtractVec3FromVectorForTargets(&targetOffsetFromCenter, mCenter);
+        SubtractVec3FromVectorForTargets(&previousOffsetFromCenter, mCenter);
         s32 alongPosition = func_ov128_020c3350_inlineB(&mDirection, targetOffsetFromCenter);
         s32 crossPosition = func_ov128_020c3350_inlineB(&mCrossDirection, targetOffsetFromCenter);
         s32 previousAlongPosition = func_ov128_020c3350_inlineB(&mDirection, previousOffsetFromCenter);
@@ -258,7 +257,7 @@ BOOL Ribbon::ApplyCrossedTargets() {
             mCrossedVelocity.y = targetMovement.y;
             mCrossedVelocity.z = targetMovement.z;
             s32 alongRatio = FX_Div((alongPosition < 0 ? -alongPosition : alongPosition), mHalfLength);
-            if (func_ov128_020c3350_inline3((alongPosition < 0 ? -alongPosition : alongPosition), mHalfLength) <
+            if (MultiplyFx32RoundedForTargets((alongPosition < 0 ? -alongPosition : alongPosition), mHalfLength) <
                 0x400000) {
                 s32 soundPitch =
                     (gApplySmallOffsetPitchEnd * alongRatio + gApplySmallOffsetPitchCenter * (4096 - alongRatio)) >> 12;

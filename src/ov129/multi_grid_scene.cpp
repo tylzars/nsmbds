@@ -21,7 +21,7 @@
 #include "code_0206320c.h"
 #include "code_02067258.h"
 
-static inline void func_ov129_020f9c68_inline(LivePool *livePool, PlaneVector *startPos, s16 playerIndex) {
+static inline void StartFirstFreeSlotAtPosCopy(LivePool *livePool, PlaneVector *startPos, s16 playerIndex) {
     PlaneVector startPosCopy = *startPos;
     livePool->StartFirstFreeSlotAtPos(&startPosCopy, playerIndex);
 }
@@ -1357,7 +1357,7 @@ BOOL MultiGridScene::TryEnterRoundEndAndStartToken() {
     mState = MULTI_GRID_STATE_ROUND_END;
     PlaneVector tokenStart(mPenMarkers.mMarkers[solverIndex].mPosX << 12,
                            mPenMarkers.mMarkers[solverIndex].mPosY << 12);
-    func_ov129_020f9c68_inline(PTR_AT(LivePool, this, 0x394), &tokenStart, solverIndex);
+    StartFirstFreeSlotAtPosCopy(PTR_AT(LivePool, this, 0x394), &tokenStart, solverIndex);
     return TRUE;
 }
 
@@ -1402,7 +1402,7 @@ void MultiGridScene::StartSinkingTokensByPenaltyByte() {
         if (GetParticipantByte(playerIndex, mPenaltyByte.mReservedByteIndex)) {
             PlaneVector tokenStart(mPenMarkers.mMarkers[playerIndex].mPosX << 12,
                                    mPenMarkers.mMarkers[playerIndex].mPosY << 12);
-            func_ov129_020f9c68_inline(PTR_AT(LivePool, this, 0x4a0), &tokenStart, playerIndex);
+            StartFirstFreeSlotAtPosCopy(PTR_AT(LivePool, this, 0x4a0), &tokenStart, playerIndex);
             mPenMarkers.HideMarkers(playerIndex);
             RemoveFromCounterIfLive(playerIndex, 1);
         }

@@ -30,11 +30,11 @@ static inline void func_020f53e4_v0_inline(void *destination, u16 data, u32 size
     MIi_CpuClear16(data, destination, size);
 }
 
-static inline s32 func_ov129_020f8484_inline1(s32 touchRecordIndex) {
+static inline s32 GetTouchRecordX(s32 touchRecordIndex) {
     return gTouchRecords[touchRecordIndex].mX;
 }
 
-static inline s32 func_ov129_020f8484_inline2(s32 touchRecordIndex) {
+static inline s32 GetTouchRecordY(s32 touchRecordIndex) {
     return gTouchRecords[touchRecordIndex].mY;
 }
 
@@ -758,8 +758,8 @@ void MultiCatcherScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
         }
         s32 deltaColumn;
         s32 deltaRow;
-        deltaColumn = (mShots[shotIndex].mPosX >> 12) - func_ov129_020f8484_inline1(playerIndex);
-        deltaRow = (mShots[shotIndex].mPosY >> 12) - func_ov129_020f8484_inline2(playerIndex);
+        deltaColumn = (mShots[shotIndex].mPosX >> 12) - GetTouchRecordX(playerIndex);
+        deltaRow = (mShots[shotIndex].mPosY >> 12) - GetTouchRecordY(playerIndex);
         mShots[shotIndex].mGrabOffsetX = deltaColumn << 12;
         mShots[shotIndex].mGrabOffsetY = deltaRow << 12;
         deltaColumn = 128 - (mShots[shotIndex].mPosX >> 12);

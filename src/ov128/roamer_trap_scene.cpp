@@ -25,7 +25,7 @@
 #include "code_02067258.h"
 #include "ov128/oam_source_entries.h"
 
-static inline s32 func_ov128_020eb6b4_inline(s32 multiplicand, s32 multiplier) {
+static inline s32 MultiplyFx32Rounded(s32 multiplicand, s32 multiplier) {
     return ((s64) multiplicand * multiplier + 0x800) >> 12;
 }
 
@@ -532,10 +532,9 @@ void RoamerTrapScene::MoveAlongAngle(s32 roamerIndex) {
     s32 tableOffset;
     tableOffset = (mRoamers[roamerIndex].mAngle >> 4) * 2;
     tableOffset += 1;
-    mRoamers[roamerIndex].mPosX +=
-        func_ov128_020eb6b4_inline(*(data_02080304 + tableOffset), mRoamers[roamerIndex].mSpeed);
-    mRoamers[roamerIndex].mPosY += func_ov128_020eb6b4_inline(data_02080304[(mRoamers[roamerIndex].mAngle >> 4) * 2],
-                                                              mRoamers[roamerIndex].mSpeed);
+    mRoamers[roamerIndex].mPosX += MultiplyFx32Rounded(*(data_02080304 + tableOffset), mRoamers[roamerIndex].mSpeed);
+    mRoamers[roamerIndex].mPosY +=
+        MultiplyFx32Rounded(data_02080304[(mRoamers[roamerIndex].mAngle >> 4) * 2], mRoamers[roamerIndex].mSpeed);
 }
 
 void RoamerTrapScene::ReflectAtWalls(s32 roamerIndex) {

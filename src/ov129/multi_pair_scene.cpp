@@ -19,7 +19,7 @@
 #include "code_02063894.h"
 #include "code_02067258.h"
 
-static inline BOOL func_ov129_020eba2c_inline(PlayerCycle *playerCycle) {
+static inline BOOL IsPlayerCycleTimerNegative(PlayerCycle *playerCycle) {
     if (playerCycle->mTimer < 0) {
         return TRUE;
     }
@@ -290,7 +290,7 @@ void MultiPairScene::AssignCardKinds() {
 }
 
 void MultiPairScene::StartDealSequenceAfterCycle() {
-    if (!func_ov129_020eba2c_inline(&mPlayerCycle)) {
+    if (!IsPlayerCycleTimerNegative(&mPlayerCycle)) {
         return;
     }
     mDealSequenceCount = 0;

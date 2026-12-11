@@ -51,8 +51,8 @@ static inline BOOL func_ov130_0212bf6c_inline(s32 recordIndex) {
     return isPressed;
 }
 
-static inline u32 func_02022890_inline(u32 emitterHandle, u32 emitterIndex, s32 positionX, s32 positionY,
-                                       s32 positionZ) {
+static inline u32 KeepOrAddEmitterEntryAtPosition(u32 emitterHandle, u32 emitterIndex, s32 positionX, s32 positionY,
+                                                  s32 positionZ) {
     Vector position(positionX, positionY, positionZ);
     return KeepOrAddEmitterEntry(emitterHandle, emitterIndex, position, NULL, NULL, NULL, NULL);
 }
@@ -488,8 +488,8 @@ s32 TallyScreen::AdvanceOnExecute() {
         case TALLY_SCREEN_STATE_COUNT_DOWN_THEN_START_JINGLE:
             mTimer = mTimer - gIrqsPerFrame;
             if (gPlayerRanks[gOwnParticipantIndex] == 0) {
-                mFirstEmitterHandle = func_02022890_inline(mFirstEmitterHandle, 11, 0, 0, 0);
-                mSecondEmitterHandle = func_02022890_inline(mSecondEmitterHandle, 12, 0, 0, 0);
+                mFirstEmitterHandle = KeepOrAddEmitterEntryAtPosition(mFirstEmitterHandle, 11, 0, 0, 0);
+                mSecondEmitterHandle = KeepOrAddEmitterEntryAtPosition(mSecondEmitterHandle, 12, 0, 0, 0);
             }
             if (mTimer == 0) {
                 if (mTopTieCount != 3) {
@@ -513,8 +513,8 @@ s32 TallyScreen::AdvanceOnExecute() {
             break;
         case TALLY_SCREEN_STATE_TAKE_PRESS:
             if (gPlayerRanks[gOwnParticipantIndex] == 0) {
-                mFirstEmitterHandle = func_02022890_inline(mFirstEmitterHandle, 11, 0, 0, 0);
-                mSecondEmitterHandle = func_02022890_inline(mSecondEmitterHandle, 12, 0, 0, 0);
+                mFirstEmitterHandle = KeepOrAddEmitterEntryAtPosition(mFirstEmitterHandle, 11, 0, 0, 0);
+                mSecondEmitterHandle = KeepOrAddEmitterEntryAtPosition(mSecondEmitterHandle, 12, 0, 0, 0);
             }
             if (mSoundStage == 0 && CountPlayingSeqsOfPlayerOne() == 0) {
                 SetMusicVolumeTargetAndIsReached(127, 0x21dd);

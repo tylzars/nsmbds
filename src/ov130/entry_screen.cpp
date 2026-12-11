@@ -32,12 +32,12 @@
 #include "ov130/entry_screen.h"
 #include "main/data_0203d378.h"
 
-static inline BOOL func_ov130_0212dff4_inline(MovingWidget *movingWidget) {
+static inline BOOL IsWidgetMoveStateNonzero(MovingWidget *movingWidget) {
     return movingWidget->mMoveState != 0;
 }
 
-static inline BOOL func_ov130_0212dff4_inline2(MovingWidget *movingWidget) {
-    return !func_ov130_0212dff4_inline(movingWidget);
+static inline BOOL IsWidgetMoveStateZero(MovingWidget *movingWidget) {
+    return !IsWidgetMoveStateNonzero(movingWidget);
 }
 
 inline EndFadeProcess::~EndFadeProcess() {}
@@ -190,7 +190,7 @@ s32 EntryScreen::AdvanceOnExecute() {
             }
             break;
         case ENTRY_SCREEN_STATE_WAIT_BACK_BUTTON:
-            if (func_ov130_0212dff4_inline2(&mBackButton)) {
+            if (IsWidgetMoveStateZero(&mBackButton)) {
                 mState = ENTRY_SCREEN_STATE_TAKE_ENTRY_PRESS;
             }
             break;

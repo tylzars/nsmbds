@@ -29,7 +29,7 @@
 #include "ov130/lobby_kind_screen.h"
 #include "main/data_0203d378.h"
 
-static inline BOOL func_ov130_021282ec_inline(void) {
+static inline BOOL IsConnectionStateNonzeroNotShutDown(void) {
     BOOL result = FALSE;
     if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
         result = TRUE;
@@ -99,7 +99,7 @@ s32 LobbyKindScreen::AdvanceOnExecute() {
     mFirstLobbyKindButton.UpdateItem();
     mSecondLobbyKindButton.UpdateItem();
     mBackButton.UpdateItem();
-    if (gLastSetObjectFade->IsFadeClear() == 0 || func_ov130_021282ec_inline() != 0) {
+    if (gLastSetObjectFade->IsFadeClear() == 0 || IsConnectionStateNonzeroNotShutDown() != 0) {
         return 1;
     }
     if (mHasStartedButtonMoves == 0) {

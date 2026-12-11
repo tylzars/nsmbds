@@ -75,7 +75,7 @@ u32 gRibbonTexPlttOffset;
 
 inline Vector::Vector() {}
 
-static inline s32 func_ov128_020c44c8_inline(TouchPoint *touchPoint) {
+static inline s32 ComputeAbsoluteTouchPosX(TouchPoint *touchPoint) {
     s16 absPosX = touchPoint->mPosX;
     if (absPosX < 0) {
         absPosX = -absPosX;
@@ -91,7 +91,7 @@ inline Ribbon::~Ribbon() {}
 
 Ribbon *TryAllocRibbonFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
     TouchPoint pointDelta = firstPoint->ComputeDifference(secondPoint);
-    if (func_ov128_020c44c8_inline(&pointDelta) < 8) {
+    if (ComputeAbsoluteTouchPosX(&pointDelta) < 8) {
         return NULL;
     }
     PlaneVector fixedDelta(pointDelta.mPosX << 12, pointDelta.mPosY << 12);

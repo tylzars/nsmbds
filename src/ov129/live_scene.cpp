@@ -25,7 +25,7 @@
 #include "code_02067258.h"
 #include "ov130/code_021226e0_ov130.h"
 
-static inline s32 func_ov129_020b9018_inline(s32 level) {
+static inline s32 LookupLevelNumber(s32 level) {
     s32 result = 3;
     switch (level) {
         case 1:
@@ -257,7 +257,7 @@ void DrawEntryByIndex(s32 entryIndex, s32 drawX, s32 drawY, s32 drawMode, s32 dr
 
 void DrawNumberPlusOneAndEntry(s32 valueMinusOne, s32 drawX, s32 drawY, s32 drawMode, s32 drawArg) {
     void *entry;
-    switch (func_ov129_020b9018_inline(gSelectedLevel)) {
+    switch (LookupLevelNumber(gSelectedLevel)) {
         case 3:
             entry = gSelectedLevelEntries[0];
             break;
