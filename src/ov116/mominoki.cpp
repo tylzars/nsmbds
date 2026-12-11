@@ -128,14 +128,14 @@ BOOL Mominoki::AdvanceUntilPlayerNear(s32 a) {
 
 BOOL Mominoki::AdvanceSwayState(s32 a) {
     if (mCurrentFuncStep == 0) {
-        mUnk_6ac = 46;
+        mTimer = 46;
         mSwayOffset = 0;
         mIsSwayMovingDown = 0;
         StartSoundId(SE_OBJ_SNOW_FALL, &mYukiPos);
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
-        mUnk_6ac--;
-        if (mUnk_6ac == 0) {
+        mTimer--;
+        if (mTimer == 0) {
             if (mIsMirrored != 0) {
                 mEdaRotation.mAngleZ = -0xc00;
             } else {
@@ -179,7 +179,7 @@ BOOL Mominoki::AdvanceSwayState(s32 a) {
 
 BOOL Mominoki::AdvanceStartFallState(s32 a) {
     if (mCurrentFuncStep == 0) {
-        mUnk_6ac = 16;
+        mTimer = 16;
         mGravity = 0x80;
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
@@ -197,8 +197,8 @@ BOOL Mominoki::AdvanceStartFallState(s32 a) {
         mPos.x = savedPos.x;
         mPos.y = savedPos.y;
         mPos.z = savedPos.z;
-        mUnk_6ac--;
-        if (mUnk_6ac == 0) {
+        mTimer--;
+        if (mTimer == 0) {
             SetCurrentFunc(GetFallAfterStartFall(), 0);
         }
     }
@@ -209,23 +209,23 @@ BOOL Mominoki::AdvanceFallState(s32 a) {
     if (mCurrentFuncStep == 0) {
         mSwayOffset = 0;
         mIsSwayMovingDown = 0;
-        mUnk_6ac = 20;
+        mTimer = 20;
         mRotation.mAngleZ = 0;
         mVelocity.y = 0;
         mGravity = 0x300;
         mUnk_6b0 = 14;
-        mUnk_6c6 = 0;
+        mEdaAngleZUnits = 0;
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_6b0 == 0) {
-            if (mUnk_6c6 < 13) {
-                mUnk_6c6 += 3;
+            if (mEdaAngleZUnits < 13) {
+                mEdaAngleZUnits += 3;
                 if (mIsMirrored == 0) {
-                    mEdaRotation.mAngleZ = (mUnk_6c6 << 8) + 0xc00;
+                    mEdaRotation.mAngleZ = (mEdaAngleZUnits << 8) + 0xc00;
                 } else {
-                    mEdaRotation.mAngleZ = -0xc00 - (mUnk_6c6 << 8);
+                    mEdaRotation.mAngleZ = -0xc00 - (mEdaAngleZUnits << 8);
                 }
-            } else if (mUnk_6ac == 0) {
+            } else if (mTimer == 0) {
                 if (mIsMirrored != 0) {
                     mEdaRotation.mAngleZ = -0x1800;
                 } else {
@@ -253,7 +253,7 @@ BOOL Mominoki::AdvanceFallState(s32 a) {
                         mEdaRotation.mAngleZ = -0x1800 - mSwayOffset;
                     }
                 }
-                mUnk_6ac--;
+                mTimer--;
             }
         } else {
             mUnk_6b0--;
@@ -347,14 +347,14 @@ BOOL Mominoki::AdvanceShrinkYukiState(s32 a) {
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_6b0 == 0) {
-            if (mUnk_6c6 < 13) {
-                mUnk_6c6 += 3;
+            if (mEdaAngleZUnits < 13) {
+                mEdaAngleZUnits += 3;
                 if (mIsMirrored == 0) {
-                    mEdaRotation.mAngleZ = (mUnk_6c6 << 8) + 0xc00;
+                    mEdaRotation.mAngleZ = (mEdaAngleZUnits << 8) + 0xc00;
                 } else {
-                    mEdaRotation.mAngleZ = -0xc00 - (mUnk_6c6 << 8);
+                    mEdaRotation.mAngleZ = -0xc00 - (mEdaAngleZUnits << 8);
                 }
-            } else if (mUnk_6ac == 0) {
+            } else if (mTimer == 0) {
                 if (mIsMirrored != 0) {
                     mEdaRotation.mAngleZ = -0x1800;
                 } else {
@@ -382,7 +382,7 @@ BOOL Mominoki::AdvanceShrinkYukiState(s32 a) {
                         mEdaRotation.mAngleZ = -0x1800 - mSwayOffset;
                     }
                 }
-                mUnk_6ac--;
+                mTimer--;
             }
         } else {
             mUnk_6b0--;
@@ -410,7 +410,7 @@ BOOL Mominoki::AdvanceHoldThenNoYuki(s32 a) {
         }
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
-        if (mUnk_6ac == 0) {
+        if (mTimer == 0) {
             if (mIsMirrored != 0) {
                 mEdaRotation.mAngleZ = -0x1800;
             } else {
@@ -438,7 +438,7 @@ BOOL Mominoki::AdvanceHoldThenNoYuki(s32 a) {
                     mEdaRotation.mAngleZ = -0x1800 - mSwayOffset;
                 }
             }
-            mUnk_6ac--;
+            mTimer--;
         }
         if (mContactPlayer == NULL && mUnk_6b0 < 70 && mLandedYukiScale.y > 0) {
             mLandedYukiScale.y -= 0x40;
@@ -572,7 +572,7 @@ s32 Mominoki::TryInitOnCreate() {
     mYukiHomePos.x = mYukiPos.x;
     mYukiHomePos.y = mYukiPos.y;
     mYukiHomePos.z = mYukiPos.z;
-    mUnk_6c6 = 0;
+    mEdaAngleZUnits = 0;
     mContactPlayer = NULL;
     mLandedYukiScale.x = mScale.x;
     mLandedYukiScale.y = mScale.y;

@@ -107,10 +107,10 @@ public:
     /* cf8 */ s32 mSegmentHalfHeight;
     /* cfc */ SlotPlayer *mNearestPlayer;
     /* d00 */ MorayFn mCurrentFunc;
-    /* d08 */ s32 mUnk_d08;
-    /* d0c */ s32 mUnk_d0c;
-    /* d10 */ s32 mUnk_d10;
-    /* d14 */ s32 mUnk_d14;
+    /* d08 */ s32 mSegmentFirstEdgeStartOffset;
+    /* d0c */ s32 mSegmentSecondEdgeStartOffset;
+    /* d10 */ s32 mSegmentFirstEdgeEndOffset;
+    /* d14 */ s32 mSegmentSecondEdgeEndOffset;
     /* d18 */ Vector mUnk_d18;
     /* d28 */ Vector mFirstPartPos;
     /* d38 */ Vector mSecondPartPos;

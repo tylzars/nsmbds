@@ -94,7 +94,7 @@ public:
     /* 509 */ u8 mUnk_509;
     /* 50a */ u8 mIsOrbitReturning;
     /* 50b */ u8 mUnk_50b;
-    /* 50c */ u8 mUnk_50c;
+    /* 50c */ u8 mCreatedGlobalTimerId;
     /* 50d */ u8 pad_50d;
     /* 50e */ u8 mCreatorSlot;
     /* 50f */ u8 mStrikeKind;

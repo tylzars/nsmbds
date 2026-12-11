@@ -12,10 +12,18 @@
 #include "code_01ff9010.h"
 #include "ov057/wanwan_anchor.h"
 
-inline WanwanAnchorFn WanwanAnchor::SinkFromGiantPound() { return &WanwanAnchor::AdvanceSinkToTarget; }
-inline WanwanAnchorFn WanwanAnchor::GroundPoundedFromSink() { return &WanwanAnchor::AdvanceUntilGroundPounded; }
-inline WanwanAnchorFn WanwanAnchor::GroundPoundedFromInit() { return &WanwanAnchor::AdvanceUntilGroundPounded; }
-inline WanwanAnchorFn WanwanAnchor::SinkFromNormalPound() { return &WanwanAnchor::AdvanceSinkToTarget; }
+inline WanwanAnchorFn WanwanAnchor::SinkFromGiantPound() {
+    return &WanwanAnchor::AdvanceSinkToTarget;
+}
+inline WanwanAnchorFn WanwanAnchor::GroundPoundedFromSink() {
+    return &WanwanAnchor::AdvanceUntilGroundPounded;
+}
+inline WanwanAnchorFn WanwanAnchor::GroundPoundedFromInit() {
+    return &WanwanAnchor::AdvanceUntilGroundPounded;
+}
+inline WanwanAnchorFn WanwanAnchor::SinkFromNormalPound() {
+    return &WanwanAnchor::AdvanceSinkToTarget;
+}
 
 inline Vector::Vector() {}
 

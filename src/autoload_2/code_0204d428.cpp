@@ -394,7 +394,7 @@ inline ObjectTree::ObjectTree(const Unk0204d46cM &handlerFunc) {
 
 inline ObjectPassList::ObjectPassList(const Unk0204d46cM &handlerFunc) {
     mUnk_00 = NULL;
-    mUnk_04 = NULL;
+    mLastLink = NULL;
     mHandlerFunc = handlerFunc;
 }
 

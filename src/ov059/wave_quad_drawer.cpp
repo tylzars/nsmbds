@@ -25,7 +25,7 @@ static inline void func_ov059_021727e0_inline(TextureParams *textureParams) {
 
 void WaveQuadDrawer::DrawWaveQuads(s32 amplitude) {
     s32 v13;
-    s16 coordFactor = mUnk_34;
+    s16 coordFactor = mCoordFactor;
     s32 coordMultiple = 0x4000;
     s32 nextTexCoord = 0x20000;
     u16 waveAngle = 0x1000;
@@ -140,16 +140,16 @@ static inline void func_ov059_021726c0_inline_b(s32 scaleX, s32 scaleY, s32 scal
 }
 
 s32 WaveQuadDrawer::SetHeightAndComputeScaledHeight(s32 height) {
-    mUnk_30 = height;
+    mHeight = height;
     s32 coordFactor = MUL_FIXED12_ROUNDED((height >> 1) + 0x20000, 0x80);
-    mUnk_34 = coordFactor;
+    mCoordFactor = coordFactor;
     return MUL_FIXED12_ROUNDED(coordFactor, 0x20000);
 }
 
 void WaveQuadDrawer::DrawAtPosition(Vector *position) {
     func_ov059_021726c0_inline(position->x, position->y, position->z);
     func_ov059_021726c0_inline_b(0x10000, 0x10000, 0x10000);
-    s32 height = mUnk_30;
+    s32 height = mHeight;
     reg_G3_DIF_AMB = ComputeWhiteToRedColor(height) | 0x8000;
     reg_G3_SPE_EMI = 0;
     reg_G3_POLYGON_ATTR = 0x1f00c0;

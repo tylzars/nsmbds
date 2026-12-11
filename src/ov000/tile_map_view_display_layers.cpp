@@ -600,9 +600,9 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
     rectId = gSlotEntries[slot]->mContainingRectId;
     mRegionIndex[slot] = rectId;
     followRecord = FindFollowRecordOrFirst(FindRectById(rectId, NULL)->mFollowRecordId);
-    if (followRecord->mUnk_12 != 15) {
+    if (followRecord->mMinVerticalTargetOffset != 15) {
         mVerticalFollows[slot].mMinVerticalTarget =
-            -0xc0000 - gSlotRectTopBottomNegatedFixed[slot][1] - (followRecord->mUnk_12 << 16);
+            -0xc0000 - gSlotRectTopBottomNegatedFixed[slot][1] - (followRecord->mMinVerticalTargetOffset << 16);
     }
     bg1BackgroundId = GetRectBg1BackgroundId(rectId);
     u16 horizontalMode = GetBg1EntryOrFirst(bg1BackgroundId)->mHorizontalMode;
@@ -620,12 +620,14 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
         }
     }
     followRecordId = GetRectFollowRecordId(rectId);
-    k = FindFollowRecordOrFirst(followRecordId)->mUnk_00;
+    k = FindFollowRecordOrFirst(followRecordId)->mTopFollowTarget;
     mVerticalFollows[slot].mTopFollowTarget = k << 12;
-    k = FindFollowRecordOrFirst(followRecordId)->mUnk_04 << 12;
+    k = FindFollowRecordOrFirst(followRecordId)->mBottomFollowTarget << 12;
     mVerticalFollows[slot].mBottomFollowTarget = k;
-    mVerticalFollows[slot].mTopAlternateFollowTarget = FindFollowRecordOrFirst(followRecordId)->mUnk_08 << 12;
-    mVerticalFollows[slot].mBottomAlternateFollowTarget = FindFollowRecordOrFirst(followRecordId)->mUnk_0c << 12;
+    mVerticalFollows[slot].mTopAlternateFollowTarget =
+        FindFollowRecordOrFirst(followRecordId)->mTopAlternateFollowTarget << 12;
+    mVerticalFollows[slot].mBottomAlternateFollowTarget =
+        FindFollowRecordOrFirst(followRecordId)->mBottomAlternateFollowTarget << 12;
     mVerticalFollows[slot].mTopFollowOffset = mVerticalFollows[slot].mTopFollowTarget;
     mVerticalFollows[slot].mBottomFollowOffset = mVerticalFollows[slot].mBottomFollowTarget;
     k = gSlotRectLeftRightFixed[slot][1] - gSlotRectLeftRightFixed[slot][0];

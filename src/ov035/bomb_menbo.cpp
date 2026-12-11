@@ -111,16 +111,16 @@ s32 BombMenbo::DrawObject() {
         mBombMenboNsbmdAndNsbca.mRenderObject.mFlag = mBombMenboNsbmdAndNsbca.mRenderObject.mFlag & ~4;
     }
     mBombMenboNsbmdAndNsbca.DrawWithScale(&mScale);
-    mBombMenboNsbmdAndNsbca.TryGetNodePosition(1, &mUnk_4a4);
-    func_ov128_020c0abc_inline(mUnk_4a4, mPos);
+    mBombMenboNsbmdAndNsbca.TryGetNodePosition(1, &mNode1Position);
+    func_ov128_020c0abc_inline(mNode1Position, mPos);
     return TRUE;
 }
 
 BOOL BombMenbo::AdvanceNormalState() {
     mPos.y = gSurfaceHeights[gCurrentSlot];
     AdvanceCurrentFunc();
-    s32 offsetY = mUnk_4a4.y + 0x4000;
-    mCollider.mParams.mOffsetX = mUnk_4a4.x;
+    s32 offsetY = mNode1Position.y + 0x4000;
+    mCollider.mParams.mOffsetX = mNode1Position.x;
     mCollider.mParams.mOffsetY = offsetY;
     if ((mCreationParam & 0x100) != 0) {
         RequestEndIfOutOfBounds(2);

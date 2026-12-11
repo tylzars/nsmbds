@@ -130,7 +130,7 @@ public:
     /* 6a0 */ s32 mColliderHalfHeight;
     /* 6a4 */ u8 pad_6a4[4];
     /* 6a8 */ s32 mGravity;
-    /* 6ac */ s32 mUnk_6ac;
+    /* 6ac */ s32 mTimer;
     /* 6b0 */ s32 mUnk_6b0;
     /* 6b4 */ s32 mSwayOffset;
     /* 6b8 */ MominokiFn mCurrentFunc;
@@ -138,6 +138,6 @@ public:
     /* 6c2 */ u16 mYukiModelKind;
     /* 6c4 */ u8 mIsMirrored;
     /* 6c5 */ u8 mIsSwayMovingDown;
-    /* 6c6 */ u8 mUnk_6c6;
+    /* 6c6 */ u8 mEdaAngleZUnits;
     /* 6c7 */ u8 pad_6c7;
 };

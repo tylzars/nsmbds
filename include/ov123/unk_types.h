@@ -75,7 +75,7 @@ public:
     /* 504 */ u32 mEmitterHandle;
     /* 508 */ u16 mStep;
     /* 50a */ u16 mWaitTimer;
-    /* 50c */ u16 mUnk_50c;
+    /* 50c */ u16 mItemIndex;
     /* 50e */ u16 mCreateStep;
     /* 510 */ u8 pad_510[2];
     /* 512 */ u8 mSoundPending;

@@ -47,11 +47,11 @@ void MessageQueue::ResetQueue() {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        mUnk_04[i].mUnk_05 = 0;
+        mEntries[i].mHandlerIndex = 0;
     }
-    mUnk_24 = 0;
-    mUnk_25 = 0;
-    mUnk_26 = 0;
+    mWriteIndex = 0;
+    mReadIndex = 0;
+    mPopState = 0;
 }
 
 BOOL MessageQueue::PushMessage(u32 handlerIndex, u32 bufferSize, u8 *dataPtr) {
@@ -60,17 +60,17 @@ BOOL MessageQueue::PushMessage(u32 handlerIndex, u32 bufferSize, u8 *dataPtr) {
     BOOL isSlotFree;
     u8 writeIndex;
 
-    writeIndex = mUnk_24;
-    isSlotFree = mUnk_04[writeIndex].mUnk_05 == 0;
+    writeIndex = mWriteIndex;
+    isSlotFree = mEntries[writeIndex].mHandlerIndex == 0;
     if (isSlotFree) {
-        entries = mUnk_04;
-        entries[writeIndex].mUnk_00 = dataPtr;
+        entries = mEntries;
+        entries[writeIndex].mDataPtr = dataPtr;
         entry = &entries[writeIndex];
-        entry->mUnk_04 = bufferSize;
-        entry->mUnk_05 = handlerIndex;
-        mUnk_24++;
-        if (mUnk_24 >= 4) {
-            mUnk_24 = 0;
+        entry->mBytesRemaining = bufferSize;
+        entry->mHandlerIndex = handlerIndex;
+        mWriteIndex++;
+        if (mWriteIndex >= 4) {
+            mWriteIndex = 0;
         }
         return TRUE;
     }
@@ -85,37 +85,37 @@ u8 MessageQueue::PopMessageByte() {
     MessageQueueEntry *entry;
     isSlotEmpty = 0;
     resultByte = 0;
-    state = mUnk_26;
+    state = mPopState;
     switch (state) {
         case 0:
-            readIndex = mUnk_25;
+            readIndex = mReadIndex;
             readIndex = (u8) readIndex;
-            isSlotEmpty = mUnk_04[readIndex].mUnk_05 == 0;
+            isSlotEmpty = mEntries[readIndex].mHandlerIndex == 0;
             if (!isSlotEmpty) {
-                readIndex = mUnk_25;
-                resultByte = mUnk_04[readIndex].mUnk_05;
-                mUnk_26++;
+                readIndex = mReadIndex;
+                resultByte = mEntries[readIndex].mHandlerIndex;
+                mPopState++;
             }
             break;
 
         case 1:
-            resultByte = mUnk_04[mUnk_25].mUnk_04;
-            mUnk_26 = state + 1;
+            resultByte = mEntries[mReadIndex].mBytesRemaining;
+            mPopState = state + 1;
             break;
 
         case 2:
-            entry = &mUnk_04[mUnk_25];
-            resultByte = *entry->mUnk_00;
-            entry->mUnk_04--;
-            if (entry->mUnk_04 == 0) {
-                entry->mUnk_05 = 0;
-                mUnk_25++;
-                if (mUnk_25 >= 4) {
-                    mUnk_25 = 0;
+            entry = &mEntries[mReadIndex];
+            resultByte = *entry->mDataPtr;
+            entry->mBytesRemaining--;
+            if (entry->mBytesRemaining == 0) {
+                entry->mHandlerIndex = 0;
+                mReadIndex++;
+                if (mReadIndex >= 4) {
+                    mReadIndex = 0;
                 }
-                mUnk_26 = 0;
+                mPopState = 0;
             } else {
-                entry->mUnk_00++;
+                entry->mDataPtr++;
             }
             break;
     }

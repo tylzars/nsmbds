@@ -68,9 +68,9 @@ BOOL Togepuku::AdvanceFollowSurfaceThenDive() {
                 if ((velocityX > 0 && gViewLeft[ownerSlot] + gViewWidth[ownerSlot] - 0x40000 < mPos.x) ||
                     (velocityX < 0 && gViewLeft[ownerSlot] + 0x40000 > mPos.x)) {
                     mTargetVelocity.x = -mTargetVelocity.x;
-                    mUnk_4b6 = mUnk_4b6 + 1;
-                    if ((mUnk_4b6 & 1) == 0) {
-                        mUnk_4b4 = 0x42;
+                    mTurnCount = mTurnCount + 1;
+                    if ((mTurnCount & 1) == 0) {
+                        mTimer = 0x42;
                     }
                 }
             }
@@ -93,9 +93,9 @@ BOOL Togepuku::AdvanceFollowSurfaceThenDive() {
         ApproachTargetAngle(&mRotation.mAngleX,
                             ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * gSignByDirection[mFacing]), 0x180);
         mTogepukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
-        if (mUnk_4b4 != 0) {
-            mUnk_4b4 = mUnk_4b4 - 1;
-            if (mUnk_4b4 == 0) {
+        if (mTimer != 0) {
+            mTimer = mTimer - 1;
+            if (mTimer == 0) {
                 SetCurrentFunc(&Togepuku::AdvanceDiveThenRise);
                 return TRUE;
             }
@@ -137,12 +137,12 @@ BOOL Togepuku::AdvanceJumpUntilBelowSurface() {
     if (step == 0) {
         mVelocity.y = 0x4e00;
         mVerticalTarget = -0x4e00;
-        mUnk_4b0 = mVelocity.x;
+        mSavedVelocityX = mVelocity.x;
         mVelocity.x = gSignByDirection[mFacing] << 13;
         mVerticalAcceleration = -0x300;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
-        mVelocity.x = mUnk_4b0;
+        mVelocity.x = mSavedVelocityX;
         mVerticalTarget = 0;
         mVerticalAcceleration = 0;
     } else {
@@ -188,7 +188,7 @@ s32 Togepuku::TryInitOnCreate() {
     mCenterOffset.z = 0;
     mCollider.SetupCollider(this, &gTogepukuColliderParams, 0);
     mCollider.AddToColliderList();
-    mUnk_4b6 = 0;
+    mTurnCount = 0;
     mUnk_4b5 = 0;
     mVelocity.x = gTogepukuVelocityXByFacing[mFacing];
     mTargetVelocity.x = mVelocity.x;
@@ -242,7 +242,7 @@ void Togepuku::NotifyEndRequested() {}
 
 s32 Togepuku::Release() {
     if ((mCreationParam & 0x10) != 0) {
-        ReactiveObject *reactiveObject = (ReactiveObject *) FindObjectById(mUnk_4ac);
+        ReactiveObject *reactiveObject = (ReactiveObject *) FindObjectById(mCreatorId);
         if (reactiveObject != NULL) {
             reactiveObject->mFirstTimer = 0xff;
         }

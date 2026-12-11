@@ -89,10 +89,10 @@ BOOL Hanabi::AdvanceFlipFacingAndRotateYaw() {
             mVelocity.y = 0;
         }
         s32 yawPerCall = gRotateYawPerCallByFacing[mFacing];
-        if (mUnk_4f0 != 0) {
-            mUnk_4e0 = KeepOrAddEmitterEntry(mUnk_4e0, 0xb0, mUnk_4cc, NULL, NULL, NULL, NULL);
-            mUnk_4e4 = KeepOrAddEmitterEntry(mUnk_4e4, 0xb1, mUnk_4cc, NULL, NULL, NULL, NULL);
-            if (mUnk_4ec < 0x30) {
+        if (mIsIgnited != 0) {
+            mEmitter176Handle = KeepOrAddEmitterEntry(mEmitter176Handle, 0xb0, mNode2Position, NULL, NULL, NULL, NULL);
+            mEmitter177Handle = KeepOrAddEmitterEntry(mEmitter177Handle, 0xb1, mNode2Position, NULL, NULL, NULL, NULL);
+            if (mTimer < 0x30) {
                 SetCurrentFunc(&Hanabi::AdvanceIgnitedStandUntilTimerEnds);
                 return TRUE;
             }
@@ -101,7 +101,7 @@ BOOL Hanabi::AdvanceFlipFacingAndRotateYaw() {
         }
         mRotation.mAngleY = mRotation.mAngleY + yawPerCall;
         if (mRotation.mAngleY == gFacingAngleY[mFacing]) {
-            if (mUnk_4f0 != 0) {
+            if (mIsIgnited != 0) {
                 SetCurrentFunc(&Hanabi::AdvanceIgnitedMoveUntilFlipOrTimer);
             } else {
                 SetCurrentFunc(&Hanabi::AdvanceMoveUntilTopLostOrSide);
@@ -114,10 +114,10 @@ BOOL Hanabi::AdvanceFlipFacingAndRotateYaw() {
 }
 
 BOOL Hanabi::IgniteAndTryJump() {
-    if (mUnk_4f0 != 0) {
+    if (mIsIgnited != 0) {
         return FALSE;
     }
-    mUnk_4f0 = 1;
+    mIsIgnited = 1;
     if (func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::AdvanceMoveUntilTopLostOrSide) ||
         func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::AdvanceFlipFacingAndRotateYaw)) {
         SetCurrentFunc(&Hanabi::AdvanceIgnitedJumpUntilLanded);
@@ -133,14 +133,14 @@ BOOL Hanabi::AdvanceIgnitedJumpUntilLanded() {
         mVelocity.y = 0x2000;
         mVelocity.z = 0;
         mRotation.mAngleY = gFacingAngleY[mFacing];
-        mUnk_4ec = 0x120;
+        mTimer = 0x120;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        if (mUnk_4ec > 0x116) {
-            mUnk_4dc = KeepOrAddEmitterEntry(mUnk_4dc, 0xaf, mUnk_4cc, NULL, NULL, NULL, NULL);
+        if (mTimer > 0x116) {
+            mEmitter175Handle = KeepOrAddEmitterEntry(mEmitter175Handle, 0xaf, mNode2Position, NULL, NULL, NULL, NULL);
         }
-        mUnk_4e0 = KeepOrAddEmitterEntry(mUnk_4e0, 0xb0, mUnk_4cc, NULL, NULL, NULL, NULL);
-        mUnk_4e4 = KeepOrAddEmitterEntry(mUnk_4e4, 0xb1, mUnk_4cc, NULL, NULL, NULL, NULL);
+        mEmitter176Handle = KeepOrAddEmitterEntry(mEmitter176Handle, 0xb0, mNode2Position, NULL, NULL, NULL, NULL);
+        mEmitter177Handle = KeepOrAddEmitterEntry(mEmitter177Handle, 0xb1, mNode2Position, NULL, NULL, NULL, NULL);
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -166,14 +166,14 @@ BOOL Hanabi::AdvanceIgnitedMoveUntilFlipOrTimer() {
         mVelocity.x = gHanabiIgnitedVelocityXByFacing[mFacing];
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        mUnk_4e0 = KeepOrAddEmitterEntry(mUnk_4e0, 0xb0, mUnk_4cc, NULL, NULL, NULL, NULL);
-        mUnk_4e4 = KeepOrAddEmitterEntry(mUnk_4e4, 0xb1, mUnk_4cc, NULL, NULL, NULL, NULL);
+        mEmitter176Handle = KeepOrAddEmitterEntry(mEmitter176Handle, 0xb0, mNode2Position, NULL, NULL, NULL, NULL);
+        mEmitter177Handle = KeepOrAddEmitterEntry(mEmitter177Handle, 0xb1, mNode2Position, NULL, NULL, NULL, NULL);
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (mUnk_4ec < 0x30) {
+        if (mTimer < 0x30) {
             SetCurrentFunc(&Hanabi::AdvanceIgnitedStandUntilTimerEnds);
             return TRUE;
         }
@@ -185,7 +185,7 @@ BOOL Hanabi::AdvanceIgnitedMoveUntilFlipOrTimer() {
         }
         if ((mCreationParam & 1) != 0) {
             s32 horizontalOffset;
-            mUnk_4f2 = FindNearestSlotObject(&horizontalOffset, NULL)->mOwnerSlot;
+            mTargetSlot = FindNearestSlotObject(&horizontalOffset, NULL)->mOwnerSlot;
             s32 absHorizontalOffset;
             if (horizontalOffset < 0) {
                 absHorizontalOffset = -horizontalOffset;
@@ -227,14 +227,14 @@ BOOL Hanabi::AdvanceIgnitedStandUntilTimerEnds() {
         mRotation.mAngleY = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        mUnk_4e0 = KeepOrAddEmitterEntry(mUnk_4e0, 0xb0, mUnk_4cc, NULL, NULL, NULL, NULL);
-        mUnk_4e4 = KeepOrAddEmitterEntry(mUnk_4e4, 0xb1, mUnk_4cc, NULL, NULL, NULL, NULL);
+        mEmitter176Handle = KeepOrAddEmitterEntry(mEmitter176Handle, 0xb0, mNode2Position, NULL, NULL, NULL, NULL);
+        mEmitter177Handle = KeepOrAddEmitterEntry(mEmitter177Handle, 0xb1, mNode2Position, NULL, NULL, NULL, NULL);
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (mUnk_4ec == 0) {
+        if (mTimer == 0) {
             SetCurrentFunc(&Hanabi::AdvanceRiseAndRotateYaw);
             return TRUE;
         }
@@ -248,13 +248,13 @@ BOOL Hanabi::AdvanceIgnitedStandUntilTimerEnds() {
 BOOL Hanabi::AdvanceRiseAndRotateYaw() {
     if (mCurrentFuncStep == 0) {
         mVelocity.y = 0x4000;
-        mUnk_4ec = ((AdvanceRandomAndSetCaller() & 0x7fff) * 3 >> 15) * 4 + 0x10;
+        mTimer = ((AdvanceRandomAndSetCaller() & 0x7fff) * 3 >> 15) * 4 + 0x10;
         StartSoundId(SE_OBJ_HANABI_HYU, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         AdvancePositionByAngle();
         mRotation.mAngleY = mRotation.mAngleY + (gRotateYawPerCallByFacing[mFacing] << 2);
-        if (mUnk_4ec == 0) {
+        if (mTimer == 0) {
             SetCurrentFunc(&Hanabi::AdvanceBurstEnlargeColliderThenEnd);
             return TRUE;
         }
@@ -325,28 +325,28 @@ s32 Hanabi::TryInitOnCreate() {
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
-    mUnk_4f0 = 0;
+    mIsIgnited = 0;
     mStompSoundId = 0x6f;
     mCollider.SetupCollider(this, &gHanabiColliderParams, 0);
     mCollider.AddToColliderList();
     mMainTileContact.SetBoundsFromObject(this, &gHanabiTopBounds, NULL, &gHanabiSideBounds, NULL);
-    mUnk_4dc = 0;
-    mUnk_4e0 = 0;
-    mUnk_4e4 = 0;
+    mEmitter175Handle = 0;
+    mEmitter176Handle = 0;
+    mEmitter177Handle = 0;
     SetCurrentFunc(&Hanabi::AdvanceMoveUntilTopLostOrSide);
     return TRUE;
 }
 
 BOOL Hanabi::AdvanceNormalState() {
-    if (mUnk_4ec != 0) {
-        mUnk_4ec = mUnk_4ec - 1;
-        if (mUnk_4ec > 0xe0) {
+    if (mTimer != 0) {
+        mTimer = mTimer - 1;
+        if (mTimer > 0xe0) {
             if (gCourseFrames & 4) {
                 *mHanabiNsbtp.mAnimationObject = 0x1000;
             } else {
                 *mHanabiNsbtp.mAnimationObject = 0;
             }
-        } else if (mUnk_4ec > 0x30) {
+        } else if (mTimer > 0x30) {
             *mHanabiNsbtp.mAnimationObject = 0x1000;
         } else {
             if (gCourseFrames & 2) {
@@ -415,7 +415,7 @@ void Hanabi::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObj
         return;
     }
     if (reactiveObject->mKindNumber == PROCESS_KIND_HANABI) {
-        if (((Hanabi *) reactiveObject)->mUnk_4f0 != 0) {
+        if (((Hanabi *) reactiveObject)->mIsIgnited != 0) {
             return;
         }
     }
@@ -478,8 +478,8 @@ s32 Hanabi::DrawObject() {
         mHanabiNsbmdAndNsbca.mRenderObject.mFlag &= ~4;
     }
     mHanabiNsbmdAndNsbca.DrawWithScale(&mDrawScale);
-    if (mUnk_4f0 != 0) {
-        mHanabiNsbmdAndNsbca.TryGetNodePosition(2, &mUnk_4cc);
+    if (mIsIgnited != 0) {
+        mHanabiNsbmdAndNsbca.TryGetNodePosition(2, &mNode2Position);
     }
     return TRUE;
 }
@@ -505,7 +505,7 @@ void ResolveHanabiContact(Collider *ownCollider, Collider *otherCollider) {
             return;
         }
         otherObject->mContactSide = isLeftOfOther ^ 1;
-        otherObject->SetOwnerSlot(hanabi->mUnk_4f2);
+        otherObject->SetOwnerSlot(hanabi->mTargetSlot);
         otherObject->mPendingReactions = otherObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
         ownCollider->mDisabledBits = ownCollider->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
         if (otherObject->mScoreKind == REACTIVE_OBJECT_SCORE_KIND_NO_SCORE) {
@@ -517,9 +517,9 @@ void ResolveHanabiContact(Collider *ownCollider, Collider *otherCollider) {
         }
         hanabi->mChainCount = chainCount;
         if (otherObject->mScoreKind == 0) {
-            otherObject->AddScoreAtOffsetUnlessTwoSlots(chainCount, 0, 0x18000, hanabi->mUnk_4f2);
+            otherObject->AddScoreAtOffsetUnlessTwoSlots(chainCount, 0, 0x18000, hanabi->mTargetSlot);
         } else if (otherObject->mScoreKind == 1) {
-            otherObject->AddScoreAtOffset(chainCount, 0, 0x18000, hanabi->mUnk_4f2);
+            otherObject->AddScoreAtOffset(chainCount, 0, 0x18000, hanabi->mTargetSlot);
         }
         if (chainCount < 8) {
             StartSoundId(0x70 + chainCount, &otherObject->mPos);

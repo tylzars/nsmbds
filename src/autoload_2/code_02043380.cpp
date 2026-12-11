@@ -213,7 +213,7 @@ BOOL AddObjectLinkAfterOrToFront(LinkList *list, ObjectLink *link, ObjectLink *a
         if (followingLink != NULL) {
             followingLink->mPrevLink = link;
         } else {
-            list->mUnk_04 = link;
+            list->mLastLink = link;
         }
     } else {
         return FALSE;
@@ -234,8 +234,8 @@ BOOL RemoveObjectLink(LinkList *list, ObjectLink *link) {
         neighborLink = link->mNextLink;
         if (neighborLink != NULL) {
             neighborLink->mPrevLink = link->mPrevLink;
-        } else if (link == list->mUnk_04) {
-            list->mUnk_04 = link->mPrevLink;
+        } else if (link == list->mLastLink) {
+            list->mLastLink = link->mPrevLink;
         }
         link->mPrevLink = NULL;
         link->mNextLink = NULL;
@@ -249,14 +249,14 @@ BOOL AddObjectLinkToBack(LinkList *list, ObjectLink *link) {
     ObjectLink *lastLink;
 
     if (link != NULL) {
-        lastLink = list->mUnk_04;
+        lastLink = list->mLastLink;
         if (lastLink != NULL) {
             lastLink->mNextLink = link;
-            link->mPrevLink = list->mUnk_04;
+            link->mPrevLink = list->mLastLink;
         } else {
             list->mUnk_00 = link;
         }
-        list->mUnk_04 = link;
+        list->mLastLink = link;
     } else {
         return FALSE;
     }
@@ -272,7 +272,7 @@ BOOL AddObjectLinkToFront(LinkList *list, ObjectLink *link) {
             firstLink->mPrevLink = link;
             link->mNextLink = list->mUnk_00;
         } else {
-            list->mUnk_04 = link;
+            list->mLastLink = link;
         }
         list->mUnk_00 = link;
     } else {

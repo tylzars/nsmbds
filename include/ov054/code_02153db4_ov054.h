@@ -98,8 +98,8 @@ public:
     /* 4b4 */ Vector mTopNodePos;
     /* 4c4 */ s32 mLaunchSpeeds[2];
     /* 4cc */ s32 mPlayerPosXs[2];
-    /* 4d4 */ s32 mUnk_4d4;
-    /* 4d8 */ s32 mUnk_4d8;
+    /* 4d4 */ s32 mUnsquashedColliderOffsetY;
+    /* 4d8 */ s32 mUnsquashedColliderHalfHeight;
     /* 4dc */ s32 mSavedSurfaceVelocityX;
     /* 4e0 */ s32 mSizeIndex;
     /* 4e4 */ s32 mSquashScale;

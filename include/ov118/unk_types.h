@@ -176,7 +176,7 @@ struct SlotPlayerStateView {
     /* 11d */ u8 pad_11d;
     /* 11e */ s8 mOwnerSlot;
     /* 11f */ u8 pad_11f[0x778 - 0x11f];
-    /* 778 */ u32 mUnk_778;
+    /* 778 */ u32 mPlayerFlags;
 };
 
 struct Segment {

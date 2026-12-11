@@ -45,7 +45,7 @@ void ObjBellows::AdvanceCurrentFunc(s32 funcArgument) {
 
 s32 ObjBellows::UpdateContactLevel() {
     s32 contactLevel = 0;
-    TileContact *contact = mUnk_484.mAttachedContacts[0];
+    TileContact *contact = mBounds.mAttachedContacts[0];
     while (contact != NULL) {
         ReactiveObject *owner = contact->mOwner;
         if (owner != NULL && owner->mGroup == 1) {
@@ -77,14 +77,14 @@ void ObjBellows::UpdateJointScales(s32 a) {
 
 void ObjBellows::UpdateBoundsTopAndJointScales(s32 topY) {
     {
-        PlaneVector *localTopLeft = &mUnk_484.mLocalTopLeft;
+        PlaneVector *localTopLeft = &mBounds.mLocalTopLeft;
         PlaneVector topLeft = *localTopLeft;
-        PlaneVector *localBottomRight = &mUnk_484.mLocalBottomRight;
+        PlaneVector *localBottomRight = &mBounds.mLocalBottomRight;
         PlaneVector bottomRight = *localBottomRight;
         topLeft.mY = topY;
         PlaneVector v5 = topLeft;
         PlaneVector v6 = bottomRight;
-        mUnk_484.SetLocalBoundsFromVectors(&v5, &v6, NULL);
+        mBounds.SetLocalBoundsFromVectors(&v5, &v6, NULL);
     }
     UpdateJointScales(topY);
 }
@@ -107,12 +107,12 @@ BOOL ObjBellows::AdvanceUntilContactThenLower(s32 a) {
     } else if (step != -1) {
         switch (mContactLevel) {
             case 1:
-                mUnk_500 = mUnk_500 | 1;
+                mContactFlags = mContactFlags | 1;
                 mLowerShift = 2;
                 SetCurrentFunc(&ObjBellows::AdvanceLowerTopUntilNoContact, 0);
                 break;
             case OBJ_BELLOWS_CONTACT_LEVEL_GROUND_POUND_DIVE:
-                mUnk_500 = mUnk_500 | 2;
+                mContactFlags = mContactFlags | 2;
                 mLowerShift = 0;
                 SetCurrentFunc(&ObjBellows::AdvanceLowerTopUntilNoContact, 0);
                 break;
@@ -127,7 +127,7 @@ BOOL ObjBellows::AdvanceLowerTopUntilNoContact(s32 a) {
         mCurrentFuncStep = step + 1;
         StartSoundId(SE_OBJ_CORK_PUSH, &mPos);
     } else if (step != -1) {
-        s32 topY = mUnk_484.mLocalTopLeft.mY;
+        s32 topY = mBounds.mLocalTopLeft.mY;
         s32 v3 = 0x10000;
         v3 -= topY;
         v3 = (v3 >> mLowerShift) - 0x200;
@@ -152,7 +152,7 @@ BOOL ObjBellows::AdvanceRiseTop(s32 a) {
         mCurrentFuncStep = step + 1;
         StartSoundId(SE_OBJ_CORK_PULL, &mPos);
     } else if (step != -1) {
-        s32 topY = mUnk_484.mLocalTopLeft.mY;
+        s32 topY = mBounds.mLocalTopLeft.mY;
         s32 v3 = 0x20000;
         v3 -= topY;
         v3 = (v3 >> 2) + 0x200;
@@ -185,9 +185,9 @@ s32 ObjBellows::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_484.InitWithBounds(this, -0xf000, 0x20000, 0xf000, 0, NULL, NULL, NULL, 0, 0, NULL);
-    mUnk_484.AddToList();
-    mUnk_500 = 0;
+    mBounds.InitWithBounds(this, -0xf000, 0x20000, 0xf000, 0, NULL, NULL, NULL, 0, 0, NULL);
+    mBounds.AddToList();
+    mContactFlags = 0;
     mContactLevel = 0;
     mJointScale = 0x1000;
     mInverseJointScale = 0x1000;
@@ -201,7 +201,7 @@ s32 ObjBellows::TryInitOnCreate() {
 BOOL ObjBellows::AdvanceNormalState() {
     UpdateContactLevel();
     AdvanceCurrentFunc(0);
-    mUnk_484.RefreshBounds();
+    mBounds.RefreshBounds();
     return TRUE;
 }
 
@@ -218,7 +218,7 @@ s32 ObjBellows::Release() {
         offsetPos.y += 0x8000;
         CreateEmitters118To120At(offsetPos);
     }
-    mUnk_484.RemoveFromList();
+    mBounds.RemoveFromList();
     return TRUE;
 }
 

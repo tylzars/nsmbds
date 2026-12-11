@@ -45,7 +45,7 @@ public:
 
     /* 3f4 */ ModelRenderAnimation mBombMenboNsbmdAndNsbca;
     /* 49c */ BombMenboFn mCurrentFunc;
-    /* 4a4 */ Vector mUnk_4a4;
+    /* 4a4 */ Vector mNode1Position;
     /* 4b4 */ u8 mUnk_4b4;
     /* 4b5 */ u8 mHitSideContact;
     /* 4b6 */ u8 mTimer;

@@ -696,10 +696,10 @@ BOOL SandWorm::AdvanceRelocateWhileHidden() {
                 mPositionIndex = reselectedIndex;
             }
         }
-        mUnk_980 = ((AdvanceRandomAndSetCaller() & 0x7fff) << 1) >> 15;
+        mPositionHalfOffset = ((AdvanceRandomAndSetCaller() & 0x7fff) << 1) >> 15;
     } else if (currentFuncStep != -1) {
         u8 positionIndex = mPositionIndex;
-        s32 targetX = mHomePos.x + 0x20000 + (positionIndex << 16) + (mUnk_980 << 15);
+        s32 targetX = mHomePos.x + 0x20000 + (positionIndex << 16) + (mPositionHalfOffset << 15);
         if (mHandlerTimer != 0) {
             mHandlerTimer--;
         } else {
@@ -784,10 +784,10 @@ BOOL SandWorm::AdvanceRisePartial() {
         mModel.StartAnimation(2, 0x40000000, 0x800, z);
         mHandlerTimer = 0x20;
         mPartialRiseLimitPosY = mHiddenPosY + 0x38000;
-        mUnk_924 = mHiddenPosY + 0x30000;
+        mPartialRiseShakeEndPosY = mHiddenPosY + 0x30000;
         if (mPartialRiseKind != 0 && mPartialRiseKind != 2) {
             mPartialRiseLimitPosY = mHiddenPosY + 0x20000;
-            mUnk_924 = mHiddenPosY + 0x18000;
+            mPartialRiseShakeEndPosY = mHiddenPosY + 0x18000;
         }
         StartSoundId(SE_EMY_SB_PREAPP, &mPos);
     } else if (currentFuncStep != -1) {
@@ -808,7 +808,7 @@ BOOL SandWorm::AdvanceRisePartial() {
                 mPos.y = mPartialRiseLimitPosY;
                 reachedRiseLimit = 1;
             }
-            if (mPos.y >= mUnk_924) {
+            if (mPos.y >= mPartialRiseShakeEndPosY) {
                 if (mUnk_94c != 0) {
                     ClearShakesWrapper();
                     mUnk_94c = 0;
@@ -922,7 +922,7 @@ BOOL SandWorm::AdvanceRiseFull() {
                 mPos.y = mRiseLimitPosY;
                 reachedRiseLimit = 1;
             }
-            if (mPos.y >= mUnk_918) {
+            if (mPos.y >= mFullRiseShakeEndPosY) {
                 if (mUnk_94c != 0) {
                     ClearShakesWrapper();
                     mUnk_94c = 0;
@@ -1529,7 +1529,7 @@ s32 SandWorm::TryInitOnCreate() {
     mRiseLimitPosY = mHomePos.y;
     mHiddenPosY = mHomePos.y - 0x59000;
     mPos.y = mHiddenPosY;
-    mUnk_918 = mPos.y + 0x50000;
+    mFullRiseShakeEndPosY = mPos.y + 0x50000;
     mPartialRiseLimitPosY = mPos.y + 0x38000;
     mScale.x = 0x1000;
     mScale.y = 0x1000;

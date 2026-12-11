@@ -217,7 +217,7 @@ void Kuribo::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
 void Kuribo::UpdateScalePulse() {
     ReactiveObject *p = this;
     if ((u16) (mCollider.mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SCALE_PULSE) != 0 ||
-        (u16) (mUnk_4e8.mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SCALE_PULSE) != 0) {
+        (u16) (mSecondCollider.mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SCALE_PULSE) != 0) {
         p->mScalePulseRemaining = 0x18;
         p->mScalePulse = 0x1000;
     }
@@ -455,7 +455,7 @@ void Kuribo::ResolveBoundsContacts() {
 void Kuribo::EnableContacts() {
     mBoundsActive = 1;
     mCollider.AddToColliderList();
-    mUnk_4e8.AddToColliderList();
+    mSecondCollider.AddToColliderList();
     mMiddleBounds.AddToList();
     mLeftBounds.AddToList();
     mRightBounds.AddToList();
@@ -464,7 +464,7 @@ void Kuribo::EnableContacts() {
 void Kuribo::DisableContacts() {
     mBoundsActive = 0;
     mCollider.RemoveFromColliderList();
-    mUnk_4e8.RemoveFromColliderList();
+    mSecondCollider.RemoveFromColliderList();
     mMiddleBounds.RemoveFromList();
     mLeftBounds.RemoveFromList();
     mRightBounds.RemoveFromList();
@@ -904,9 +904,9 @@ BOOL Kuribo::AdvanceGrow(s32 a) {
         EnableContacts();
     } else {
         mScale.x += 0x400;
-        mUnk_754 += 0x3d7;
-        if (mUnk_754 >= 0x6000) {
-            mUnk_754 = 0x6000;
+        mDrawOffsetY += 0x3d7;
+        if (mDrawOffsetY >= 0x6000) {
+            mDrawOffsetY = 0x6000;
         }
         if (mScale.x >= 0x7330) {
             mScale.x = 0x7330;
@@ -920,8 +920,8 @@ BOOL Kuribo::AdvanceGrow(s32 a) {
             PlaceAndAddMiddleBounds();
             PlaceAndAddLeftBounds();
             PlaceAndAddRightBounds();
-            mUnk_754 = 0x6000;
-            mDrawOffset.mY = mUnk_754;
+            mDrawOffsetY = 0x6000;
+            mDrawOffset.mY = mDrawOffsetY;
             ClearShakesWrapper();
             SetCurrentFunc(MoveInFacingFromGrow(), 0);
         }
@@ -1417,8 +1417,8 @@ s32 Kuribo::TryInitOnCreate() {
     mCollider.mUnk_9c = 0;
     mPlayerIsGiant = 0xff;
     RefreshColliderBounds();
-    mUnk_4e8.SetupCollider(this, &gKuriboSecondColliderParams, 0);
-    mUnk_4e8.mUnk_9c = 1;
+    mSecondCollider.SetupCollider(this, &gKuriboSecondColliderParams, 0);
+    mSecondCollider.mUnk_9c = 1;
     mStompReachIndex = 2;
     mScale.x = 0x1200;
     mScale.y = 0x1200;
@@ -1426,9 +1426,9 @@ s32 Kuribo::TryInitOnCreate() {
     mMainTileContact.SetBoundsFromObject(this, &gKuriboTopBounds, NULL, &gKuriboSideBounds, NULL);
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = gFacingAngleY[mFacing];
-    mUnk_754 = 0;
+    mDrawOffsetY = 0;
     mDamageLevel = 0;
-    s32 t = mUnk_754;
+    s32 t = mDrawOffsetY;
     mRotationOffset.mX = 0;
     mRotationOffset.mY = 0x40000;
     mDrawOffset.mX = 0;
@@ -1504,7 +1504,7 @@ BOOL Kuribo::AdvanceNormalState() {
         RequestEdgeZoom(mPos.x);
         mUnk_760 &= ~4;
     }
-    mUnk_4e8.ResetContactsKeepPrevBits();
+    mSecondCollider.ResetContactsKeepPrevBits();
     mPlayerVelocityY = GetObjectBySlot(gCurrentSlot)->mVelocity.y;
     return TRUE;
 }
@@ -1517,7 +1517,7 @@ void Kuribo::RefreshNodePositionsAfterDraw() {
 }
 
 s32 Kuribo::Release() {
-    mUnk_4e8.RemoveFromColliderList();
+    mSecondCollider.RemoveFromColliderList();
     mMiddleBounds.RemoveFromList();
     mLeftBounds.RemoveFromList();
     mRightBounds.RemoveFromList();

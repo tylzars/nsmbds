@@ -105,7 +105,7 @@ void HeightBumpSurface::UpdateContactsAndStartBump() {
                                     chain0Owner->mFlags = chain0Owner->mFlags & ~1;
                                 }
                                 chain0Owner->mHazardTimer = 8;
-                                chain0Owner->SetOwnerSlot(bump->mUnk_14);
+                                chain0Owner->SetOwnerSlot(bump->mOwnerSlot);
                                 chain0Owner->mPendingReactions =
                                     chain0Owner->mPendingReactions | REACTIVE_OBJECT_REACTION_HAZARD;
                                 chain0Owner->mHazardSide = (hazardDeltaX & 0x80000000) >> 31;

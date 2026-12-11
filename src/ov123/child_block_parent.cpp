@@ -51,7 +51,7 @@ void ChildBlockParent::AdvanceCurrentFuncOrDefault() {
 }
 
 void ChildBlockParent::CreateItemObject() {
-    u16 itemIndex = mUnk_50c;
+    u16 itemIndex = mItemIndex;
     Vector itemPosition = mPos;
     itemPosition.x -= 0x10000;
     itemPosition.y += 0x18000;
@@ -98,7 +98,7 @@ BOOL ChildBlockParent::AdvanceCreateItemsThenShuffle() {
         mCurrentFuncStep = funcStep + 1;
         mModel.StartAnimation(0, 0, 0x1000, 0);
         mStep = 0;
-        mUnk_50c = 0;
+        mItemIndex = 0;
         mUnk_51d = 0;
         mUnk_51e = 0;
         mWaitTimer = 32;
@@ -121,34 +121,34 @@ BOOL ChildBlockParent::AdvanceCreateItemsThenShuffle() {
                     StartSoundId(SE_OBJ_STICK, &mPos);
                     mCreateStep = 1;
                     CreateItemObject();
-                    mUnk_50c = mUnk_50c + 1;
+                    mItemIndex = mItemIndex + 1;
                     CreateItemObject();
-                    mUnk_50c = mUnk_50c + 1;
+                    mItemIndex = mItemIndex + 1;
                 }
             } else if (mCreateStep == 1) {
                 CreateItemObject();
-                mUnk_50c = mUnk_50c + 1;
+                mItemIndex = mItemIndex + 1;
                 CreateItemObject();
-                mUnk_50c = mUnk_50c + 1;
-                if (mUnk_50c >= 6) {
+                mItemIndex = mItemIndex + 1;
+                if (mItemIndex >= 6) {
                     mCreateStep = 2;
                 }
             }
             if (mModel.mFrameIndexCounter.IsAtEnd() != 0 && mCreateStep == 2) {
                 mModel.StartAnimation(0, 0, 0x1000, 0);
                 mStep = 2;
-                mUnk_50c = 0;
+                mItemIndex = 0;
                 mWaitTimer = 60;
             }
         } else if (mStep == 2) {
             if (mWaitTimer == 0) {
-                mUnk_51d = mUnk_50c + 1;
+                mUnk_51d = mItemIndex + 1;
                 mWaitTimer = 16;
-                mUnk_50c = mUnk_50c + 1;
-                if (mUnk_50c == 5) {
+                mItemIndex = mItemIndex + 1;
+                if (mItemIndex == 5) {
                     mWaitTimer = 32;
                 }
-                if (mUnk_50c >= 6) {
+                if (mItemIndex >= 6) {
                     mStep = 3;
                     mWaitTimer = 32;
                 }
@@ -292,7 +292,7 @@ BOOL ChildBlockParent::AdvanceCreateBlockUntilBumpReady() {
             if (mModel.mFrameIndexCounter.IsAtEnd() != 0 && mCreateStep == 1) {
                 mModel.StartAnimation(0, 0, 0x1000, 0);
                 mStep = 2;
-                mUnk_50c = 0;
+                mItemIndex = 0;
             }
         } else if (mStep == 2) {
             if (mIsBumpReady != 0) {

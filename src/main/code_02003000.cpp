@@ -32,7 +32,7 @@ BandPoint::BandPoint() {}
 
 EmptyLinkList::EmptyLinkList() {
     mUnk_00 = 0;
-    mUnk_04 = 0;
+    mLastLink = 0;
 }
 
 ObjectIdList::ObjectIdList() {}

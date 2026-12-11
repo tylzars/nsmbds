@@ -118,10 +118,10 @@ public:
     /* 90c */ SandWormFn *mCurrentFuncEntry;
     /* 910 */ s32 mLastShotFrame;
     /* 914 */ s32 mRiseLimitPosY;
-    /* 918 */ s32 mUnk_918;
+    /* 918 */ s32 mFullRiseShakeEndPosY;
     /* 91c */ s32 mHiddenPosY;
     /* 920 */ s32 mPartialRiseLimitPosY;
-    /* 924 */ s32 mUnk_924;
+    /* 924 */ s32 mPartialRiseShakeEndPosY;
     /* 928 */ s32 mGrabbedVelocityY;
     /* 92c */ s32 mGrabbedPosY;
     /* 930 */ s32 mCarryStartPosY;
@@ -163,7 +163,7 @@ public:
     /* 97d */ u8 mStomperSlot;
     /* 97e */ u8 mUnk_97e;
     /* 97f */ u8 mPositionIndex;
-    /* 980 */ u8 mUnk_980;
+    /* 980 */ u8 mPositionHalfOffset;
     /* 981 */ u8 mGrabbedSlot;
     /* 982 */ u8 mUnk_982;
     /* 983 */ u8 mThrownSlot;

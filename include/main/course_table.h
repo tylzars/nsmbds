@@ -5,18 +5,18 @@
 #include "autoload_2/process_create_delete.h"
 
 struct FollowRecord {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
+    /* 00 */ s32 mTopFollowTarget;
+    /* 04 */ s32 mBottomFollowTarget;
+    /* 08 */ s32 mTopAlternateFollowTarget;
+    /* 0c */ s32 mBottomAlternateFollowTarget;
+    /* 10 */ u16 mFollowRecordId;
+    /* 12 */ u16 mMinVerticalTargetOffset;
     /* 14 */ u8 pad_14[4];
 };
 
 struct Unk0201f518 {
-    /* 00 */ u8 mUnk_00;
-    /* 01 */ u8 mUnk_01;
+    /* 00 */ u8 mCourseByteIndex;
+    /* 01 */ u8 mRequiredCourseByte;
 };
 
 struct KindTableRecord {

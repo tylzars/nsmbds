@@ -11,9 +11,9 @@ struct ExchangeHandler {
 };
 
 struct MessageQueueEntry {
-    /* 00 */ u8 *mUnk_00;
-    /* 04 */ u8 mUnk_04;
-    /* 05 */ u8 mUnk_05;
+    /* 00 */ u8 *mDataPtr;
+    /* 04 */ u8 mBytesRemaining;
+    /* 05 */ u8 mHandlerIndex;
     /* 06 */ u8 pad_06[2];
 };
 
@@ -25,10 +25,10 @@ public:
     BOOL PushMessage(u32 handlerIndex, u32 bufferSize, u8 *dataPtr);
     void ResetQueue();
 
-    /* 0x04 */ MessageQueueEntry mUnk_04[4];
-    /* 0x24 */ u8 mUnk_24;
-    /* 0x25 */ u8 mUnk_25;
-    /* 0x26 */ u8 mUnk_26;
+    /* 0x04 */ MessageQueueEntry mEntries[4];
+    /* 0x24 */ u8 mWriteIndex;
+    /* 0x25 */ u8 mReadIndex;
+    /* 0x26 */ u8 mPopState;
     /* 0x27 */ u8 pad_27;
 };
 

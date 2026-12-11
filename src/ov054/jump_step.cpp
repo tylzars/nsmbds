@@ -260,10 +260,10 @@ BOOL JumpStep::AdvanceCompressAndLaunch() {
         u8 compressTimer = mCompressTimer;
         if (compressTimer != 0) {
             if (compressTimer == 1) {
-                mColliderOffsetY = mUnk_4d4;
-                mColliderHalfHeight = mUnk_4d8;
+                mColliderOffsetY = mUnsquashedColliderOffsetY;
+                mColliderHalfHeight = mUnsquashedColliderHalfHeight;
             } else {
-                s32 quotient = FX_Div(mUnk_4d4, 0x2000 - mSquashScale);
+                s32 quotient = FX_Div(mUnsquashedColliderOffsetY, 0x2000 - mSquashScale);
                 mColliderOffsetY = quotient;
                 mColliderHalfHeight = quotient;
             }
@@ -416,12 +416,12 @@ s32 JumpStep::TryInitOnCreate() {
     }
     mMainTileContact.mPrevPos.mX = mPos.x;
     mCollider.SetupCollider(this, &gJumpStepColliderParams, 0);
-    mUnk_4d4 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
-    mUnk_4d8 = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
+    mUnsquashedColliderOffsetY = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
+    mUnsquashedColliderHalfHeight = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
     mColliderOffsetX = 0;
-    mColliderOffsetY = mUnk_4d4;
+    mColliderOffsetY = mUnsquashedColliderOffsetY;
     mColliderHalfWidth = MUL_FIXED12_ROUNDED(mScale.x, 0x8000);
-    mColliderHalfHeight = mUnk_4d8;
+    mColliderHalfHeight = mUnsquashedColliderHalfHeight;
     mCollider.mParams.mOffsetX = mColliderOffsetX;
     mCollider.mParams.mOffsetY = mColliderOffsetY;
     mCollider.mParams.mHalfWidth = mColliderHalfWidth;

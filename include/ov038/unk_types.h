@@ -40,12 +40,12 @@ public:
     /* 49c */ CrowFn mCurrentFunc;
     /* 4a4 */ CrowFn mPrevFunc;
     /* 4ac */ ColliderParams mUnk_4ac;
-    /* 4c8 */ Vector mUnk_4c8;
+    /* 4c8 */ Vector mTargetPos;
     /* 4d8 */ u32 mUnk_4d8;
-    /* 4dc */ u32 mUnk_4dc;
-    /* 4e0 */ s32 mUnk_4e0;
-    /* 4e4 */ u16 mUnk_4e4;
-    /* 4e6 */ s8 mUnk_4e6;
+    /* 4dc */ u32 mDiveVelocityYAngle;
+    /* 4e0 */ s32 mAngleZTurnRemaining;
+    /* 4e4 */ u16 mDiveTableIndex;
+    /* 4e6 */ s8 mTargetSlot;
     /* 4e7 */ s8 mCurrentFuncStep;
 };
 

@@ -112,7 +112,7 @@ public:
     static BOOL LoadKuriboFiles();
 
     /* 4bc */ AnimationHolder mKuriboNsbtp;
-    /* 4e8 */ Collider mUnk_4e8;
+    /* 4e8 */ Collider mSecondCollider;
     /* 598 */ s32 mColliderOffsetX;
     /* 59c */ s32 mColliderOffsetY;
     /* 5a0 */ s32 mColliderHalfWidth;
@@ -129,7 +129,7 @@ public:
     /* 748 */ s32 mHomePosX;
     /* 74c */ s32 mSquashScaleY;
     /* 750 */ s32 mSquashPerCall;
-    /* 754 */ s32 mUnk_754;
+    /* 754 */ s32 mDrawOffsetY;
     /* 758 */ s32 mStomperPosY;
     /* 75c */ s32 mPlayerVelocityY;
     /* 760 */ u32 mUnk_760;

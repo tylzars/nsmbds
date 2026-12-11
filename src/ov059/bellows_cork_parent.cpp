@@ -91,9 +91,9 @@ BOOL BellowsCorkParent::AdvanceUntilBellowsContact(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mBellows->mUnk_500 = mBellows->mUnk_500 & ~3;
+        mBellows->mContactFlags = mBellows->mContactFlags & ~3;
     } else if (step != -1) {
-        u32 bellowsBits = mBellows->mUnk_500;
+        u32 bellowsBits = mBellows->mContactFlags;
         if ((bellowsBits & 1) != 0) {
             mHeightPerCall = 0x200;
             SetCurrentFunc(&BellowsCorkParent::AdvanceGrowHeight, 0);
@@ -164,7 +164,7 @@ BOOL BellowsCorkParent::AdvanceUntilPlayerClaimed(s32 funcArgument) {
             approachPos.y += 0x30000;
             approachPos.z = -0x80000;
             ((SlotPlayer *) claimedPlayer)->StartApproachTargetPosBelow(&approachPos);
-            SetFlatItemIndexAndEntryId(mEntryId, mUnk_4b8);
+            SetFlatItemIndexAndEntryId(mEntryId, mItemHandle);
             SetSlotEntryById(gEntryId, claimedPlayer->mOwnerSlot);
         }
     }
@@ -206,7 +206,7 @@ s32 BellowsCorkParent::TryInitOnCreate() {
         }
     }
     mEntryId = creationValue & 0xf;
-    mUnk_4b8 = (creationValue & 0xf00000) >> 20;
+    mItemHandle = (creationValue & 0xf00000) >> 20;
     mHeight = 0;
     s32 scaledHeight = mDrawer.SetHeightAndComputeScaledHeight(mHeight);
     mBounds.InitWithBounds(this, -0x10000, scaledHeight + 0x10000, 0x10000, 0, NULL, NULL, NULL, 0, 0, NULL);

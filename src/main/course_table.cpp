@@ -312,8 +312,8 @@ void LoadAndSetupCourseTables(s32 flatIndex, s32 doEntryAndPathWork) {
         storedEntryCount = 0;
         for (entryIndex = 0; entryIndex < entryCount; objectCursor++, keyCursor++, entryIndex++) {
             lookupRecord = (Unk0201f518 *) GetObjectKindRecord(objectCursor->mKindIndex);
-            if (lookupRecord->mUnk_01 != 0 &&
-                lookupRecord->mUnk_01 != ((u8 *) gCourseTables[13])[lookupRecord->mUnk_00]) {
+            if (lookupRecord->mRequiredCourseByte != 0 &&
+                lookupRecord->mRequiredCourseByte != ((u8 *) gCourseTables[13])[lookupRecord->mCourseByteIndex]) {
                 *keyCursor = 0xff;
                 objectCursor->mKindIndex = OBJECT_ENTRY_KIND_INDEX_LIST_END;
                 continue;
@@ -555,7 +555,7 @@ FollowRecord *FindFollowRecordOrFirst(u32 lookupKey) {
     entryCount = gTableRecordCounts[1];
     entry = firstEntry;
     for (i = 0; i < entryCount; i++, entry++) {
-        if ((entry->mUnk_10 & 0xff) == lookupKey) {
+        if ((entry->mFollowRecordId & 0xff) == lookupKey) {
             return entry;
         }
     }

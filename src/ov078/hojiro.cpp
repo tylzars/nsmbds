@@ -225,12 +225,12 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
                 mStopTimer = 16;
                 mVelocity.x = 0;
                 mSpeedPerCall = 0;
-                mUnk_5ba = 0;
-                mUnk_5b4 = 0;
+                mIsTilting = 0;
+                mTiltDelayTimer = 0;
                 if (mMoveKind == 2) {
-                    mUnk_5ba = 1;
-                    mUnk_5a0 = 0;
-                    mUnk_5b4 = 60;
+                    mIsTilting = 1;
+                    mTiltAngleZ = 0;
+                    mTiltDelayTimer = 60;
                 } else if (mMoveKind == 0 || mMoveKind == 2) {
                     mStopTimer = 24;
                 }
@@ -258,18 +258,18 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
             }
         } else {
             ReduceAnimationSpeed(0x100);
-            if (mUnk_5b4 != 0) {
-                mUnk_5b4--;
+            if (mTiltDelayTimer != 0) {
+                mTiltDelayTimer--;
             }
-            if (mUnk_5ba != 0) {
-                if (mUnk_5b4 == 0) {
-                    mUnk_5a0 += 0x100;
-                    if (mUnk_5a0 >= 0x4000) {
-                        mUnk_5a0 = 0x4000;
+            if (mIsTilting != 0) {
+                if (mTiltDelayTimer == 0) {
+                    mTiltAngleZ += 0x100;
+                    if (mTiltAngleZ >= 0x4000) {
+                        mTiltAngleZ = 0x4000;
                         mStopTimer = 0;
-                        mUnk_5ba = 0;
+                        mIsTilting = 0;
                     }
-                    mRotation.mAngleZ = mUnk_5a0;
+                    mRotation.mAngleZ = mTiltAngleZ;
                 }
                 UpdateCollidersFromAngleZ();
             } else if (mMoveKind == 0) {
@@ -304,7 +304,7 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
             }
             if (mFacing != FACING_RIGHT) {
                 u8 isAtAngleCap = 0;
-                if (mUnk_5a0 == 0x4000) {
+                if (mTiltAngleZ == 0x4000) {
                     isAtAngleCap++;
                 }
                 mTargetVelocity.x += mSpeedPerCall;

@@ -5,7 +5,7 @@ static inline BOOL func_ov097_0218629c_inline(HeightBump *heightBump, s32 bumpCo
     BOOL hasNopHandler = heightBump->mUnk_00 == &HeightBump::NopHandler;
     if (hasNopHandler) {
         heightBump->mCenterX = bumpColumn;
-        heightBump->mUnk_14 = ownerSlot;
+        heightBump->mOwnerSlot = ownerSlot;
         heightBump->StartRise();
     }
     return hasNopHandler;
@@ -43,7 +43,7 @@ void HeightBump::StartRise() {
 
 void HeightBump::Init(s32 bumpColumn) {
     mCenterX = bumpColumn;
-    mUnk_14 = -1;
+    mOwnerSlot = -1;
     Reset();
 }
 

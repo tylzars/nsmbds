@@ -23,8 +23,8 @@ struct WaveQuadDrawer {
 
     /* 00 */ TextureParams mTextureParams[4];
     /* 20 */ u8 pad_20[0x10];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s16 mUnk_34;
+    /* 30 */ s32 mHeight;
+    /* 34 */ s16 mCoordFactor;
     /* 36 */ u8 pad_36[2];
 };
 
@@ -58,7 +58,7 @@ public:
     /* 4b5 */ u8 mTimer;
     /* 4b6 */ u8 mUnk_4b6;
     /* 4b7 */ u8 mEntryId;
-    /* 4b8 */ u8 mUnk_4b8;
+    /* 4b8 */ u8 mItemHandle;
     /* 4b9 */ u8 pad_4b9[3];
 };
 
@@ -86,11 +86,11 @@ public:
     BOOL SetCurrentFunc(ObjBellowsFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRender mObjBellowsNsbmd;
-    /* 484 */ Bounds mUnk_484;
+    /* 484 */ Bounds mBounds;
     /* 4f0 */ s32 mJointScale;
     /* 4f4 */ s32 mInverseJointScale;
     /* 4f8 */ ObjBellowsFn mCurrentFunc;
-    /* 500 */ u32 mUnk_500;
+    /* 500 */ u32 mContactFlags;
     /* 504 */ s8 mCurrentFuncStep;
     /* 505 */ u8 mContactLevel;
     /* 506 */ u8 mLowerShift;
@@ -112,9 +112,9 @@ public:
     BOOL SetCurrentFunc(ObjCorkFn newFunc, s32 funcArgument);
 
     /* 3f4 */ ModelRender mObjCorkNsbmd;
-    /* 484 */ Bounds mUnk_484;
+    /* 484 */ Bounds mBounds;
     /* 4f0 */ ObjCorkFn mCurrentFunc;
-    /* 4f8 */ u32 mUnk_4f8;
+    /* 4f8 */ u32 mEmitter154Handle;
     /* 4fc */ s8 mCurrentFuncStep;
     /* 4fd */ u8 pad_4fd[3];
 };

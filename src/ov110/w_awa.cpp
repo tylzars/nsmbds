@@ -78,14 +78,14 @@ void WAwa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactive
     v6 = NormalizeUnlessZero(v6);
     v6.MultiplyInPlace(0x1700);
     s32 slot = reactiveObject->mOwnerSlot;
-    mUnk_4d3[slot] = slot;
+    mPushedSlot[slot] = slot;
     mPushTimer[slot] = 4;
-    mUnk_4a4[slot].mX = -v6.x;
-    mUnk_4a4[slot].mY = -v6.y;
-    mUnk_4d1 = 1;
+    mPushVelocity[slot].mX = -v6.x;
+    mPushVelocity[slot].mY = -v6.y;
+    mIsTimerRunning = 1;
     mUnk_4d0 = 0;
     mTimer = 0x40;
-    mUnk_4c0 = 0x1300;
+    mScaleLimit = 0x1300;
     mUnk_4c4 = 0x100;
 }
 
@@ -109,22 +109,22 @@ void WAwa::AdvanceSlotPush(s32 slot) {
         pushTimers[slot] = pushTimers[slot] - 1;
     }
     if (mPushTimer[slot] != 0) {
-        SlotPlayer *slotPlayer = GetObjectBySlot(mUnk_4d3[slot]);
-        slotPlayer->mMoveSpeed = mUnk_4a4[slot].mX;
-        slotPlayer->mVelocity.y = mUnk_4a4[slot].mY;
+        SlotPlayer *slotPlayer = GetObjectBySlot(mPushedSlot[slot]);
+        slotPlayer->mMoveSpeed = mPushVelocity[slot].mX;
+        slotPlayer->mVelocity.y = mPushVelocity[slot].mY;
         mUnk_4ce[slot] = slot;
         StartSoundId(SE_OBJ_TRAMPOLINE_JUMP2, &mPos);
     } else {
-        mUnk_4d3[slot] = -1;
+        mPushedSlot[slot] = -1;
         mPushTimer[slot] = 0;
     }
 }
 
 void WAwa::AdvanceSlotPushes() {
-    if (mUnk_4d3[0] >= 0) {
+    if (mPushedSlot[0] >= 0) {
         AdvanceSlotPush(0);
     }
-    if (mUnk_4d3[1] < 0) {
+    if (mPushedSlot[1] < 0) {
         return;
     }
     AdvanceSlotPush(1);
@@ -133,47 +133,47 @@ void WAwa::AdvanceSlotPushes() {
 void WAwa::AdvanceScaleCycle(s32 isTimerRunning) {
     s32 scaleLimit;
     if (isTimerRunning != 0) {
-        mUnk_4bc = 0x100;
-        scaleLimit = mUnk_4c0;
+        mScalePerCall = 0x100;
+        scaleLimit = mScaleLimit;
     } else {
-        if (mUnk_4c0 > 0x1200) {
-            mUnk_4c0 = mUnk_4c0 - 8;
+        if (mScaleLimit > 0x1200) {
+            mScaleLimit = mScaleLimit - 8;
         } else {
-            mUnk_4c0 = 0x1200;
+            mScaleLimit = 0x1200;
         }
-        if (mUnk_4bc > 0x20) {
-            mUnk_4bc = mUnk_4bc - 4;
+        if (mScalePerCall > 0x20) {
+            mScalePerCall = mScalePerCall - 4;
         } else {
-            mUnk_4bc = 0x20;
+            mScalePerCall = 0x20;
         }
-        scaleLimit = mUnk_4c0;
+        scaleLimit = mScaleLimit;
     }
     if (mScaleCycleStep == 0) {
-        mScale.y = mScale.y + mUnk_4bc;
-        mScale.x = mScale.x - (mUnk_4bc >> 1);
+        mScale.y = mScale.y + mScalePerCall;
+        mScale.x = mScale.x - (mScalePerCall >> 1);
         if (mScale.y >= scaleLimit) {
             mScaleCycleStep = (mScaleCycleStep + 1) & 3;
         }
         return;
     }
     if (mScaleCycleStep == 1) {
-        mScale.y = mScale.y - mUnk_4bc;
-        mScale.x = mScale.x + (mUnk_4bc >> 1);
+        mScale.y = mScale.y - mScalePerCall;
+        mScale.x = mScale.x + (mScalePerCall >> 1);
         if (mScale.y <= 0x1000) {
             mScaleCycleStep = (mScaleCycleStep + 1) & 3;
         }
         return;
     }
     if (mScaleCycleStep == 2) {
-        mScale.x = mScale.x + mUnk_4bc;
-        mScale.y = mScale.y - (mUnk_4bc >> 1);
+        mScale.x = mScale.x + mScalePerCall;
+        mScale.y = mScale.y - (mScalePerCall >> 1);
         if (mScale.x >= scaleLimit) {
             mScaleCycleStep = (mScaleCycleStep + 1) & 3;
         }
         return;
     }
-    mScale.x = mScale.x - mUnk_4bc;
-    mScale.y = mScale.y + (mUnk_4bc >> 1);
+    mScale.x = mScale.x - mScalePerCall;
+    mScale.y = mScale.y + (mScalePerCall >> 1);
     if (mScale.x > 0x1000) {
         return;
     }
@@ -186,10 +186,10 @@ BOOL WAwa::AdvanceScaleCycleThenShrink() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mUnk_4d1 = 0;
+        mIsTimerRunning = 0;
         mTimer = 0;
-        mUnk_4d3[0] = -1;
-        mUnk_4d3[1] = -1;
+        mPushedSlot[0] = -1;
+        mPushedSlot[1] = -1;
         mPushTimer[0] = 0;
         mPushTimer[1] = 0;
         mScaleCycleStep = ((AdvanceRandomAndSetCaller() & 0x7fff) << 2) >> 15;
@@ -203,12 +203,12 @@ BOOL WAwa::AdvanceScaleCycleThenShrink() {
         }
     } else if (step != -1) {
         AdvanceSlotPushes();
-        if (mUnk_4d1 != 0) {
+        if (mIsTimerRunning != 0) {
             if (mTimer != 0) {
                 mTimer = mTimer - 1;
             }
             if (mTimer == 0) {
-                mUnk_4d1 = 0;
+                mIsTimerRunning = 0;
                 mUnk_4ce[0] = -1;
                 mUnk_4ce[1] = -1;
                 AdvanceScaleCycle(0);

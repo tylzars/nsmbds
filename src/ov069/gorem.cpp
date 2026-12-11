@@ -125,7 +125,7 @@ void Gorem::ReactToStomp() {
     raisedPos.y += 0x10000;
     CreateEmitters118To120At(raisedPos);
     CreateDropFromIndex();
-    mUnk_5a4.RemoveFromList();
+    mAngleLine.RemoveFromList();
     mCollider.RemoveFromColliderList();
     RequestEndAndAdjustEntry(1);
 }
@@ -133,7 +133,7 @@ void Gorem::ReactToStomp() {
 void Gorem::ReactToPowerThreeContact() {
     RemoveAllHeads();
     if (mHeadsRemaining == 0) {
-        mUnk_5a4.RemoveFromList();
+        mAngleLine.RemoveFromList();
     } else {
         mHeadBounds.RemoveFromList();
     }
@@ -147,7 +147,7 @@ void Gorem::ReactToProjectile() {}
 
 void Gorem::ReactToBlueShellSlide() {
     if (mHeadsRemaining == 0) {
-        mUnk_5a4.RemoveFromList();
+        mAngleLine.RemoveFromList();
     } else {
         mHeadBounds.RemoveFromList();
     }
@@ -155,7 +155,7 @@ void Gorem::ReactToBlueShellSlide() {
 }
 
 void Gorem::StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAcceleration, u8 d) {
-    mUnk_5a4.RemoveFromList();
+    mAngleLine.RemoveFromList();
     mHeadBounds.RemoveFromList();
     ReactiveObject::StartDefeatedFlight(velocityX, velocityY, verticalAcceleration, d);
 }
@@ -174,9 +174,9 @@ void Gorem::RemoveAllHeads() {
     }
     mHeadsRemaining = 0;
     mHeadBounds.RemoveFromList();
-    mUnk_5a4.SetupFromRecord(this, &gGoremAngleLineRecord, &mScale);
-    mUnk_5a4.mCarryByMovement = 1;
-    mUnk_5a4.AddToList();
+    mAngleLine.SetupFromRecord(this, &gGoremAngleLineRecord, &mScale);
+    mAngleLine.mCarryByMovement = 1;
+    mAngleLine.AddToList();
     mHeadBounds.RemoveFromList();
 }
 
@@ -275,9 +275,9 @@ void Gorem::RemoveHeadOnRequest() {
     }
     if (mHeadsRemaining == 0) {
         mHeadBounds.RemoveFromList();
-        mUnk_5a4.SetupFromRecord(this, &gGoremAngleLineRecord, &mScale);
-        mUnk_5a4.mCarryByMovement = 1;
-        mUnk_5a4.AddToList();
+        mAngleLine.SetupFromRecord(this, &gGoremAngleLineRecord, &mScale);
+        mAngleLine.mCarryByMovement = 1;
+        mAngleLine.AddToList();
     }
     GoremFn *entryAfter = mCurrentFuncEntry;
     BOOL isFirstEntry = entryAfter == &gUntilPlayerNearFuncEntry;
@@ -290,7 +290,7 @@ void Gorem::RemoveHeadOnRequest() {
 
 void Gorem::EndIfPlayerCrushes() {
     u8 crusherCount = 0;
-    LineAttachment *contact = mUnk_5a4.mFirstRider;
+    LineAttachment *contact = mAngleLine.mFirstRider;
     while (contact != NULL) {
         SlotPlayer *player = (SlotPlayer *) contact->mOwner;
         if (player->mGroup == 1) {
@@ -321,7 +321,7 @@ void Gorem::EndIfPlayerCrushes() {
     raisedPos.y += 0x10000;
     CreateEmitters118To120At(raisedPos);
     CreateDropFromIndex();
-    mUnk_5a4.RemoveFromList();
+    mAngleLine.RemoveFromList();
     mCollider.RemoveFromColliderList();
     RequestEndAndAdjustEntry(1);
 }
@@ -338,7 +338,7 @@ void Gorem::RefreshHeadBoundsFixed() {
         s32 countShiftedSecond = mHeadsRemaining << 12;
         mUnk_6b4.mSecond = (s32) (((s64) countShiftedSecond * 0x10000 + 0x800) >> 12) + 0xc000;
     } else {
-        mUnk_5a4.SetScaledSideOffset(mNodePos.y - mPos.y + gGoremFixedHeadBoundsOffsetsY[headCount], mScale.y);
+        mAngleLine.SetScaledSideOffset(mNodePos.y - mPos.y + gGoremFixedHeadBoundsOffsetsY[headCount], mScale.y);
         mUnk_6b4.mSecond = 0x10000;
     }
 }
@@ -354,7 +354,7 @@ void Gorem::RefreshHeadBoundsFromNode() {
         s32 countShiftedSecond = mHeadsRemaining << 12;
         mUnk_6b4.mSecond = (s32) (((s64) countShiftedSecond * 0x10000 + 0x800) >> 12) + 0xc000;
     } else {
-        mUnk_5a4.SetScaledSideOffset(mNodePos.y - mPos.y + gGoremNodeHeadBoundsOffsetsY[headCount], mScale.y);
+        mAngleLine.SetScaledSideOffset(mNodePos.y - mPos.y + gGoremNodeHeadBoundsOffsetsY[headCount], mScale.y);
         mUnk_6b4.mSecond = 0x10000;
     }
 }
@@ -400,7 +400,7 @@ BOOL Gorem::TryBoostOnContact(s32 applyBoost) {
                     mVelocity.y = 0x6000;
                 }
                 if (mHeadsRemaining == 0) {
-                    mUnk_5a4.mLineFlags |= 0x2000;
+                    mAngleLine.mLineFlags |= 0x2000;
                 }
                 CreateEmitterAt(0xa0, &mPos);
                 mAirborne = 1;
@@ -418,7 +418,7 @@ void Gorem::CreateLandingEmitterIfAirborne() {
     CreateEmitterAt(0xa0, &mPos);
     mAirborne = 0;
     if (mHeadsRemaining == 0) {
-        mUnk_5a4.mLineFlags &= ~0x2000;
+        mAngleLine.mLineFlags &= ~0x2000;
     }
 }
 
@@ -614,7 +614,7 @@ BOOL Gorem::AdvanceLeap() {
         CreateEmitterAt(0xa0, &mPos);
         StartSoundId(SE_EMY_GOREM_JUMP, &mPos);
         if (mHeadsRemaining == 0) {
-            mUnk_5a4.mLineFlags |= 0x2000;
+            mAngleLine.mLineFlags |= 0x2000;
         }
     } else if (step != -1) {
         AdvanceVelocityY();
@@ -625,7 +625,7 @@ BOOL Gorem::AdvanceLeap() {
             SetCurrentFunc(&gLandAnimationFuncEntry);
             CreateEmitterAt(0xa0, &mPos);
             if (mHeadsRemaining == 0) {
-                mUnk_5a4.mLineFlags &= ~0x2000;
+                mAngleLine.mLineFlags &= ~0x2000;
             }
         }
         if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
@@ -1033,7 +1033,7 @@ BOOL Gorem::AdvanceNormalState() {
     }
     AdvanceCurrentFuncOrDefault();
     if (mHeadsRemaining == 0) {
-        mUnk_5a4.RefreshPointsFromOwner();
+        mAngleLine.RefreshPointsFromOwner();
     } else {
         mHeadBounds.RefreshBounds();
     }
@@ -1046,7 +1046,7 @@ BOOL Gorem::AdvanceNormalState() {
 
 s32 Gorem::Release() {
     if (mHeadsRemaining == 0) {
-        mUnk_5a4.RemoveFromList();
+        mAngleLine.RemoveFromList();
     } else {
         mHeadBounds.RemoveFromList();
     }

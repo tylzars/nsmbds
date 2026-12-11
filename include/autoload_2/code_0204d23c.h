@@ -23,7 +23,7 @@ struct ObjectLink {
 struct LinkList {
     ObjectLink *FindLinkByObjectId(s32 objectId);
     /* 00 */ ObjectLink *mUnk_00;
-    /* 04 */ ObjectLink *mUnk_04;
+    /* 04 */ ObjectLink *mLastLink;
 };
 
 struct ObjectPriorityLink : public ObjectLink {

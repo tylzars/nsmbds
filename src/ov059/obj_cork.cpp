@@ -67,7 +67,7 @@ BOOL ObjCork::AdvanceMoveSpinAndEmit(s32 funcArgument) {
         mRotation.mAngleX = mRotation.mAngleX + 0x1000;
         Vector emitterPos = mPos;
         emitterPos.y -= 0x18000;
-        mUnk_4f8 = KeepOrAddEmitterEntry(mUnk_4f8, 0x9a, emitterPos, NULL, NULL, NULL, NULL);
+        mEmitter154Handle = KeepOrAddEmitterEntry(mEmitter154Handle, 0x9a, emitterPos, NULL, NULL, NULL, NULL);
     }
     return TRUE;
 }
@@ -87,9 +87,9 @@ s32 ObjCork::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mRotation.mAngleX = 0;
-    mUnk_484.InitWithBounds(this, -0xc000, 0x18000, 0xc000, -0x18000, NULL, NULL, NULL, 0, 0, NULL);
-    mUnk_484.AddToList();
-    mUnk_4f8 = 0;
+    mBounds.InitWithBounds(this, -0xc000, 0x18000, 0xc000, -0x18000, NULL, NULL, NULL, 0, 0, NULL);
+    mBounds.AddToList();
+    mEmitter154Handle = 0;
     mCurrentFunc = 0;
     SetCurrentFunc(&ObjCork::AdvanceFirstStepOnly, 0);
     return TRUE;
@@ -97,7 +97,7 @@ s32 ObjCork::TryInitOnCreate() {
 
 BOOL ObjCork::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    mUnk_484.RefreshBounds();
+    mBounds.RefreshBounds();
     return TRUE;
 }
 
@@ -110,7 +110,7 @@ s32 ObjCork::DrawObject() {
 }
 
 s32 ObjCork::Release() {
-    mUnk_484.RemoveFromList();
+    mBounds.RemoveFromList();
     return TRUE;
 }
 

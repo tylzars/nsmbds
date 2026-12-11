@@ -91,7 +91,7 @@ Process *CreateITestKui(void) {
 ITestKuiGroup::ITestKuiGroup() {
     mMemberCount = 0;
     mStartStamp = 0;
-    mUnk_00 = 0;
+    mIsStarted = 0;
     for (s32 memberIndex = 0; memberIndex < 12; memberIndex++) {
         mMembers[memberIndex] = NULL;
     }
@@ -124,7 +124,7 @@ void ITestKuiGroup::StartIfAnyMemberInView() {
         if (mMembers[slot] != NULL) {
             if (mMembers[slot]->IsInsideNearestSlotView() != 0) {
                 mStartStamp = gCourseFrames;
-                mUnk_00 = 1;
+                mIsStarted = 1;
                 return;
             }
         }
@@ -154,7 +154,7 @@ BOOL ITestKuiGroup::RemoveMember(ITestKui *member) {
             mMembers[slot] = NULL;
             mMemberCount = mMemberCount - 1;
             if (mMemberCount == 0) {
-                mUnk_00 = 0;
+                mIsStarted = 0;
             }
             return TRUE;
         }
@@ -167,7 +167,7 @@ BOOL AdvanceGroups(s32 a) {
     for (s32 groupIndex = 0; groupIndex < 3; groupIndex++) {
         ITestKuiGroup *group = &gGroups[groupIndex];
         if (group->mMemberCount != 0) {
-            BOOL v3 = group->mUnk_00 == 0;
+            BOOL v3 = group->mIsStarted == 0;
             if (v3) {
                 group->StartIfAnyMemberInView();
             } else {
@@ -194,9 +194,9 @@ void ITestKui::AdvanceMotion() {
     if (((mCreationParam >> 24) & 3) == 0) {
         ITestKuiGroup *group = &gGroups[mGroupIndex];
         cycleFrame = (mCycleOffset + gCourseFrames - group->mStartStamp) %
-                     (mUnk_610 + mDelayFrameCount + mUnk_618 + mHoldFrameCount);
+                     (mFallingFrameCount + mDelayFrameCount + mRisingFrameCount + mHoldFrameCount);
     } else {
-        s32 cycleLength = mUnk_610 + mDelayFrameCount + mUnk_618 + mHoldFrameCount;
+        s32 cycleLength = mFallingFrameCount + mDelayFrameCount + mRisingFrameCount + mHoldFrameCount;
         mCycleFrameIndex++;
         mCycleFrameIndex %= cycleLength;
         cycleFrame = mCycleFrameIndex;
@@ -210,14 +210,14 @@ void ITestKui::AdvanceMotion() {
             break;
         case 1: {
             s32 k = stageFrame;
-            offset = (this->*mUnk_5f8)(k);
+            offset = (this->*mRisingCurveFunc)(k);
         } break;
         case 2:
             offset = 0x100000;
             break;
         case 3: {
             s32 k = stageFrame;
-            offset = (this->*mUnk_600)(k);
+            offset = (this->*mFallingCurveFunc)(k);
         } break;
         case -1:
             return;
@@ -285,7 +285,7 @@ s32 ITestKui::LookupLongEase(s32 frame) {
 }
 
 s32 ITestKui::ComputeLinearDecrease(s32 frame) {
-    return 0x100000 - (0x100000 / mUnk_610) * frame;
+    return 0x100000 - (0x100000 / mFallingFrameCount) * frame;
 }
 
 s32 ITestKui::LookupShortEaseReversed(s32 frame) {
@@ -293,7 +293,7 @@ s32 ITestKui::LookupShortEaseReversed(s32 frame) {
 }
 
 s32 ITestKui::func_ov120_0218d230(s32 frame) {
-    return 0x100000 - (0x100000 / mUnk_610) * frame;
+    return 0x100000 - (0x100000 / mFallingFrameCount) * frame;
 }
 
 void ITestKui::StartShakeAndSoundOncePerUpdate() {
@@ -315,9 +315,9 @@ s32 ITestKui::ComputeCycleStage(s32 *outFrame, u8 *outHoldStart, u32 cycleFrame)
     s32 stageBounds[5];
     stageBounds[0] = 0;
     stageBounds[1] = mDelayFrameCount;
-    stageBounds[2] = stageBounds[1] + mUnk_618;
+    stageBounds[2] = stageBounds[1] + mRisingFrameCount;
     stageBounds[3] = stageBounds[2] + mHoldFrameCount;
-    stageBounds[4] = stageBounds[3] + mUnk_610;
+    stageBounds[4] = stageBounds[3] + mFallingFrameCount;
     *outHoldStart = 0;
     if (cycleFrame == stageBounds[2]) {
         *outHoldStart = 1;
@@ -437,61 +437,61 @@ void ITestKui::InitCurves() {
         {0x1b, &ITestKui::LookupShortEaseReversed},
         {0xc8, &ITestKui::func_ov120_0218d230},
     };
-    mUnk_618 = risingCurves[mGroupIndex].mFrameCount;
-    mUnk_5f8 = risingCurves[mGroupIndex].mCurveFunc;
-    mUnk_610 = fallingCurves[mGroupIndex].mFrameCount;
-    mUnk_600 = fallingCurves[mGroupIndex].mCurveFunc;
+    mRisingFrameCount = risingCurves[mGroupIndex].mFrameCount;
+    mRisingCurveFunc = risingCurves[mGroupIndex].mCurveFunc;
+    mFallingFrameCount = fallingCurves[mGroupIndex].mFrameCount;
+    mFallingCurveFunc = fallingCurves[mGroupIndex].mCurveFunc;
 }
 
 void ITestKui::InitColliders() {
     switch (mUnk_3f3) {
         case 0:
-            mUnk_488.SetupCollider(this, &gITestKuiCase0FirstColliderParams, 0);
-            mUnk_538.SetupCollider(this, &gITestKuiCase0SecondColliderParams, 0);
-            mUnk_538.mShapeKind = 3;
-            mUnk_538.mFirstEdgeStartOffset = -0x10000;
-            mUnk_538.mSecondEdgeStartOffset = 0x10000;
-            mUnk_538.mFirstEdgeEndOffset = -0x1000;
-            mUnk_538.mSecondEdgeEndOffset = 0x1000;
+            mFirstCollider.SetupCollider(this, &gITestKuiCase0FirstColliderParams, 0);
+            mSecondCollider.SetupCollider(this, &gITestKuiCase0SecondColliderParams, 0);
+            mSecondCollider.mShapeKind = 3;
+            mSecondCollider.mFirstEdgeStartOffset = -0x10000;
+            mSecondCollider.mSecondEdgeStartOffset = 0x10000;
+            mSecondCollider.mFirstEdgeEndOffset = -0x1000;
+            mSecondCollider.mSecondEdgeEndOffset = 0x1000;
             break;
         case 1:
-            mUnk_488.SetupCollider(this, &gITestKuiCase1FirstColliderParams, 0);
-            mUnk_538.SetupCollider(this, &gITestKuiCase1SecondColliderParams, 0);
-            mUnk_538.mShapeKind = 3;
-            mUnk_538.mFirstEdgeStartOffset = -0x1000;
-            mUnk_538.mSecondEdgeStartOffset = 0x1000;
-            mUnk_538.mFirstEdgeEndOffset = -0x10000;
-            mUnk_538.mSecondEdgeEndOffset = 0x10000;
+            mFirstCollider.SetupCollider(this, &gITestKuiCase1FirstColliderParams, 0);
+            mSecondCollider.SetupCollider(this, &gITestKuiCase1SecondColliderParams, 0);
+            mSecondCollider.mShapeKind = 3;
+            mSecondCollider.mFirstEdgeStartOffset = -0x1000;
+            mSecondCollider.mSecondEdgeStartOffset = 0x1000;
+            mSecondCollider.mFirstEdgeEndOffset = -0x10000;
+            mSecondCollider.mSecondEdgeEndOffset = 0x10000;
             break;
         case 2:
-            mUnk_488.SetupCollider(this, &gITestKuiCase2FirstColliderParams, 0);
-            mUnk_538.SetupCollider(this, &gITestKuiCase2SecondColliderParams, 0);
-            mUnk_538.mShapeKind = 2;
-            mUnk_538.mFirstEdgeStartOffset = 0x1000;
-            mUnk_538.mSecondEdgeStartOffset = -0x1000;
-            mUnk_538.mFirstEdgeEndOffset = 0x10000;
-            mUnk_538.mSecondEdgeEndOffset = -0x10000;
+            mFirstCollider.SetupCollider(this, &gITestKuiCase2FirstColliderParams, 0);
+            mSecondCollider.SetupCollider(this, &gITestKuiCase2SecondColliderParams, 0);
+            mSecondCollider.mShapeKind = 2;
+            mSecondCollider.mFirstEdgeStartOffset = 0x1000;
+            mSecondCollider.mSecondEdgeStartOffset = -0x1000;
+            mSecondCollider.mFirstEdgeEndOffset = 0x10000;
+            mSecondCollider.mSecondEdgeEndOffset = -0x10000;
             break;
         case 3:
-            mUnk_488.SetupCollider(this, &gITestKuiCase3FirstColliderParams, 0);
-            mUnk_538.SetupCollider(this, &gITestKuiCase3SecondColliderParams, 0);
-            mUnk_538.mShapeKind = 2;
-            mUnk_538.mFirstEdgeStartOffset = 0x10000;
-            mUnk_538.mSecondEdgeStartOffset = -0x10000;
-            mUnk_538.mFirstEdgeEndOffset = 0x1000;
-            mUnk_538.mSecondEdgeEndOffset = -0x1000;
+            mFirstCollider.SetupCollider(this, &gITestKuiCase3FirstColliderParams, 0);
+            mSecondCollider.SetupCollider(this, &gITestKuiCase3SecondColliderParams, 0);
+            mSecondCollider.mShapeKind = 2;
+            mSecondCollider.mFirstEdgeStartOffset = 0x10000;
+            mSecondCollider.mSecondEdgeStartOffset = -0x10000;
+            mSecondCollider.mFirstEdgeEndOffset = 0x1000;
+            mSecondCollider.mSecondEdgeEndOffset = -0x1000;
             break;
     }
-    mUnk_488.mDepthFilter = gDepthFilterByIndex[(mCreationParam >> 31) & 1];
-    mUnk_538.mDepthFilter = gDepthFilterByIndex[(mCreationParam >> 31) & 1];
-    mUnk_488.AddToColliderList();
-    mUnk_538.AddToColliderList();
+    mFirstCollider.mDepthFilter = gDepthFilterByIndex[(mCreationParam >> 31) & 1];
+    mSecondCollider.mDepthFilter = gDepthFilterByIndex[(mCreationParam >> 31) & 1];
+    mFirstCollider.AddToColliderList();
+    mSecondCollider.AddToColliderList();
 }
 
 void ITestKui::InitCycleFrames() {
     u32 creationParam = mCreationParam;
     if (((creationParam >> 24) & 3) == 2) {
-        mCycleFrameIndex = mDelayFrameCount + mUnk_618;
+        mCycleFrameIndex = mDelayFrameCount + mRisingFrameCount;
         return;
     }
     if ((creationParam & 0x8000000) != 0) {
@@ -540,8 +540,8 @@ void ITestKui::NotifyEndRequested() {}
 
 s32 ITestKui::Release() {
     gGroups[mGroupIndex].RemoveMember(this);
-    mUnk_488.RemoveFromColliderList();
-    mUnk_538.RemoveFromColliderList();
+    mFirstCollider.RemoveFromColliderList();
+    mSecondCollider.RemoveFromColliderList();
     return TRUE;
 }
 

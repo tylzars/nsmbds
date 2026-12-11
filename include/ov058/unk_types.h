@@ -31,11 +31,11 @@ public:
     /* 3f4 */ ModelRenderAnimation mTogepukuNsbmdAndNsbca;
     /* 49c */ TogepukuFn mCurrentFunc;
     /* 4a4 */ TogepukuFn mPrevFunc;
-    /* 4ac */ s32 mUnk_4ac;
-    /* 4b0 */ s32 mUnk_4b0;
-    /* 4b4 */ u8 mUnk_4b4;
+    /* 4ac */ s32 mCreatorId;
+    /* 4b0 */ s32 mSavedVelocityX;
+    /* 4b4 */ u8 mTimer;
     /* 4b5 */ u8 mUnk_4b5;
-    /* 4b6 */ u8 mUnk_4b6;
+    /* 4b6 */ u8 mTurnCount;
     /* 4b7 */ s8 mCurrentFuncStep;
 };
 

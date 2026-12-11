@@ -17,7 +17,7 @@ public:
     void StartIfAnyMemberInView();
     void AdvanceMembers();
 
-    /* 00 */ u8 mUnk_00;
+    /* 00 */ u8 mIsStarted;
     /* 01 */ u8 mMemberCount;
     /* 02 */ u8 pad_02[2];
     /* 04 */ s32 mStartStamp;
@@ -54,19 +54,19 @@ public:
     /* 3f4 */ s8 mKind;
     /* 3f5 */ u8 pad_3f5[3];
     /* 3f8 */ ModelRender mITestKuiNsbmd;
-    /* 488 */ Collider mUnk_488;
-    /* 538 */ Collider mUnk_538;
+    /* 488 */ Collider mFirstCollider;
+    /* 538 */ Collider mSecondCollider;
     /* 5e8 */ u8 pad_5e8[0xa];
     /* 5f2 */ s8 mAtOrBelowLimit;
     /* 5f3 */ u8 mGroupIndex;
     /* 5f4 */ s32 mHomeCoord;
-    /* 5f8 */ ITestKuiFn mUnk_5f8;
-    /* 600 */ ITestKuiFn mUnk_600;
+    /* 5f8 */ ITestKuiFn mRisingCurveFunc;
+    /* 600 */ ITestKuiFn mFallingCurveFunc;
     /* 608 */ u32 mCycleOffset;
     /* 60c */ u32 mCycleFrameIndex;
-    /* 610 */ s32 mUnk_610;
+    /* 610 */ s32 mFallingFrameCount;
     /* 614 */ s32 mDelayFrameCount;
-    /* 618 */ s32 mUnk_618;
+    /* 618 */ s32 mRisingFrameCount;
     /* 61c */ s32 mHoldFrameCount;
 };
 
