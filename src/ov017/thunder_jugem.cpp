@@ -960,7 +960,7 @@ BOOL ThunderJugem::AdvanceCreateAndThrow() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        Togezo *createdTogezo = (Togezo *) CreateWithMaskedParam(&mPos, 0x1001);
+        Togezo *createdTogezo = CreateWithMaskedParam(&mPos, 0x1001);
         if (createdTogezo != NULL) {
             createdTogezo->mSecondCarrierObjectId = mId;
             createdTogezo->mIsCarried = 1;
@@ -972,7 +972,7 @@ BOOL ThunderJugem::AdvanceCreateAndThrow() {
     } else {
         AdvanceSidewaysFlight(0);
         if ((((u32) mModel.mFrameIndexCounter.mFramePosition << 4) >> 16) == 0x37 && mCarriedObjectId != 0) {
-            Togezo *carriedTogezo = (Togezo *) FindObjectById(mCarriedObjectId);
+            Togezo *carriedTogezo = FindObjectById<Togezo>(mCarriedObjectId);
             if (carriedTogezo != NULL) {
                 carriedTogezo->mIsCarried = 0;
                 SetThrownVelocity(carriedTogezo);

@@ -1,4 +1,5 @@
 #include "ov023/sanbo.h"
+#include "ov010/code_020d775c.h"
 #include "main/code_020119e8.h"
 #include "ov000/reactive_object.h"
 #include "ov011/slot_player_state.h"
@@ -437,8 +438,7 @@ void Sanbo::ReactToProjectile() {
     if (mContactSegmentIndex == 0) {
         Vector spawnPos = ComputeVectorSum(mPos, mSegmentOffsets[mContactSegmentIndex]);
         spawnPos.x = spawnPos.x & gWrapMask;
-        ReactiveObject *coin =
-            (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_COIN, 5, &spawnPos, NULL, NULL, NULL);
+        Coin *coin = CreateWithStartValues<Coin>(PROCESS_KIND_COIN, 5, &spawnPos, NULL, NULL, NULL);
         if (coin != NULL) {
             coin->mPos.x = coin->mPos.x - 0x8000;
         }
@@ -541,17 +541,17 @@ void ResolveSegmentContact(Collider *ownCollider, Collider *otherCollider) {
             return;
         }
         if (func_ov023_0213c1bc_inline(otherObject->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-            if (sanbo->TryRequestPowerThreeContact((ReactiveObject *) otherObject) != 0) {
+            if (sanbo->TryRequestPowerThreeContact(otherObject) != 0) {
                 return;
             }
         }
         if (func_ov023_0213c1bc_inlineB(gInvincibleTimers[otherObject->mOwnerSlot])) {
-            if (sanbo->TryRequestPlayerAttack((ReactiveObject *) otherObject) != 0) {
+            if (sanbo->TryRequestPlayerAttack(otherObject) != 0) {
                 return;
             }
         }
         if (GetBlueShellSlideKind(otherObject) == 2) {
-            if (sanbo->TryRequestBlueShellSlide((ReactiveObject *) otherObject) != 0) {
+            if (sanbo->TryRequestBlueShellSlide(otherObject) != 0) {
                 sanbo->TrySetContactSegment(ownCollider);
                 return;
             }
@@ -573,7 +573,7 @@ void ResolveSegmentContact(Collider *ownCollider, Collider *otherCollider) {
             return;
         }
         if (func_ov023_0213c1bc_inlineC(otherObject)) {
-            if (sanbo->TryRequestSpinJumpContact((ReactiveObject *) otherObject) != 0) {
+            if (sanbo->TryRequestSpinJumpContact(otherObject) != 0) {
                 sanbo->TrySetContactSegment(ownCollider);
                 return;
             }

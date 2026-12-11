@@ -1,4 +1,5 @@
 #include "ov018/bosspuku.h"
+#include "ov050/unk_types.h"
 #include "ov000/reactive_object.h"
 #include "ov018/code_021303c4_ov018.h"
 #include "main/code_020119e8.h"
@@ -576,67 +577,135 @@ const u8 gBosspukuActionOrders[8][4] = {{0, 2, 1, 3}, {1, 3, 2, 0}, {3, 2, 1, 0}
                                         {1, 3, 0, 2}, {2, 1, 0, 3}, {0, 2, 3, 1}, {3, 0, 1, 2}};
 const s32 gBosspukuFogStartAdjustments[11] = {-0x14, -0x14, -0x14, -0x14, -0xa, 0, 5, 0xa, 0xf, 0x14, 0x32};
 
+inline void Bosspuku::StartDefeatFog() {
+    GetObjectBySlot(0)->mStompChainCount = 0;
+    gSharedSlotIndex = 0;
+    gCourseEndFlags |= COURSE_END_SLOT0_BIT;
+    StopSeqAndClearRequest(60);
+    mIsExecuteHoldSkipped = 1;
+    mCollider.RemoveFromColliderList();
+    mUnk_579 = 0;
+    mDefeatStep = BOSSPUKU_DEFEAT_STEP_WAIT_FIRST_ANIMATION_END;
+    mFirstDefeatEmitterEntry = 0;
+    mSecondDefeatEmitterEntry = 0;
+    mDefeatTimerRunning = 1;
+    mDefeatFrames = 0;
+    mFogStartAdjustment = gBosspukuFogStartAdjustments[(((mPos.y + 0x8000) & 0xf0000) >> 16) - 4];
+    if (mFogStartAdjustment < -20) {
+        mFogStartAdjustment = -20;
+    }
+    if (mFogStartAdjustment > 20) {
+        mFogStartAdjustment = 20;
+    }
+    if ((u32) mPos.y < (u32) -0x1b0000) {
+        mFogStartAdjustment = -30;
+    }
+}
+
+inline void Bosspuku::StartFogPulseOnAnimationEnd() {
+    if (mBosspukuNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0 && mFlashToggle == 0) {
+        mBosspukuNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x800, 0);
+        mBosspukuNsbtp.StartAnimation(1, 0x40000000, 0x800, 0);
+        mFogState = BOSSPUKU_FOG_STATE_PULSE_RAISE;
+        mFogPulseTimer = 6;
+        mUnk_543 = 0;
+        mFogPulseCount = 0;
+        G3X_SetFog(1, 0, 2, 0x1800);
+        mFogTableByte = 0x80;
+        u32 fogByte = mFogTableByte;
+        for (s32 i = 0; i < 8; i++) {
+            mFogTable[i] = fogByte << 24 | fogByte << 16 | fogByte << 8 | fogByte;
+        }
+        G3X_SetFogTable(mFogTable);
+        reg_G3X_FOG_COLOR = 0x1f7fff;
+        mFlashToggle = 1;
+        SetSecondManagerPolygonAttrBits(0x8000);
+        mDefeatStep = BOSSPUKU_DEFEAT_STEP_WAIT_SECOND_ANIMATION_END;
+    }
+}
+
+inline void Bosspuku::StartFallOnAnimationEnd() {
+    if (mBosspukuNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
+        mBosspukuNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
+        mBosspukuNsbtp.StartAnimation(2, 0, 0x800, 0);
+        mSpeedPerCall = 0;
+        mVelocity.x = 0;
+        mVelocity.y = 0;
+        mVerticalAcceleration = -0x300;
+        mTargetVelocity.y = -0x4000;
+        mDefeatStep = BOSSPUKU_DEFEAT_STEP_FALL;
+    }
+}
+
+inline void Bosspuku::AdvanceFogTableAndDefeatEmitters() {
+    if (mDefeatTimerRunning != 0) {
+        mDefeatFrames++;
+        if (mDefeatFrames >= mFogStartAdjustment + 0x4e) {
+            if (mFogState == BOSSPUKU_FOG_STATE_PULSE_RAISE) {
+                mFogTableByte += 12;
+                mFogPulseTimer--;
+                if (mFogPulseTimer == 0) {
+                    mFogPulseTimer = 4;
+                    mFogState = BOSSPUKU_FOG_STATE_PULSE_LOWER;
+                }
+            } else if (mFogState == BOSSPUKU_FOG_STATE_PULSE_LOWER) {
+                mFogTableByte -= 12;
+                mFogPulseTimer--;
+                if (mFogPulseTimer == 0) {
+                    mFogPulseTimer = 6;
+                    mFogState = BOSSPUKU_FOG_STATE_PULSE_RAISE;
+                    mFogPulseCount++;
+                    if (mFogPulseCount == 2) {
+                        mFogState = BOSSPUKU_FOG_STATE_RAISE_TO_FULL;
+                    }
+                }
+            } else if (mFogState == BOSSPUKU_FOG_STATE_RAISE_TO_FULL) {
+                if (mFogTableByte < 0xff) {
+                    if (mFogTableByte >= 0xf8) {
+                        mFogTableByte = 0xff;
+                    } else {
+                        mFogTableByte += 8;
+                    }
+                } else {
+                    mFogState = 4;
+                }
+            }
+            u32 fogByte = mFogTableByte;
+            for (s32 i = 0; i < 8; i++) {
+                mFogTable[i] = fogByte << 24 | fogByte << 16 | fogByte << 8 | fogByte;
+            }
+            G3X_SetFogTable(mFogTable);
+            if (mFirstDefeatEmitterEntry == 0) {
+                StartSoundId(SE_EMY_BOSS_DEATH, &mPos);
+            }
+            mFirstDefeatEmitterEntry =
+                KeepOrCreateSecondEmitterEntry(mFirstDefeatEmitterEntry, 6, mPos, NULL, NULL, NULL, GetEmitterKeeper());
+            mSecondDefeatEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondDefeatEmitterEntry, 7, mPos, NULL, NULL,
+                                                                       NULL, GetEmitterKeeper());
+        }
+    }
+}
+
+inline void Bosspuku::ReduceDefeatFallVelocity() {
+    mUnk_579 = 2;
+    mVelocity.y = mVelocity.y >> 10;
+    mTargetVelocity.y = mTargetVelocity.y >> 2;
+    mVerticalAcceleration = -0x300;
+}
+
 BOOL Bosspuku::AdvanceDefeatFog(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
-        GetObjectBySlot(0)->mStompChainCount = 0;
-        gSharedSlotIndex = 0;
-        gCourseEndFlags |= COURSE_END_SLOT0_BIT;
-        StopSeqAndClearRequest(60);
-        mIsExecuteHoldSkipped = 1;
-        mCollider.RemoveFromColliderList();
-        mUnk_579 = 0;
-        mDefeatStep = BOSSPUKU_DEFEAT_STEP_WAIT_FIRST_ANIMATION_END;
-        mFirstDefeatEmitterEntry = 0;
-        mSecondDefeatEmitterEntry = 0;
-        mDefeatTimerRunning = 1;
-        mDefeatFrames = 0;
-        mFogStartAdjustment = gBosspukuFogStartAdjustments[(((mPos.y + 0x8000) & 0xf0000) >> 16) - 4];
-        if (mFogStartAdjustment < -20) {
-            mFogStartAdjustment = -20;
-        }
-        if (mFogStartAdjustment > 20) {
-            mFogStartAdjustment = 20;
-        }
-        if ((u32) mPos.y < (u32) -0x1b0000) {
-            mFogStartAdjustment = -30;
-        }
+        StartDefeatFog();
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         mBosspukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         mBosspukuNsbtp.AdvanceAnimationFrame();
         switch (mDefeatStep) {
             case BOSSPUKU_DEFEAT_STEP_WAIT_FIRST_ANIMATION_END:
-                if (mBosspukuNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0 && mFlashToggle == 0) {
-                    mBosspukuNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x800, 0);
-                    mBosspukuNsbtp.StartAnimation(1, 0x40000000, 0x800, 0);
-                    mFogState = BOSSPUKU_FOG_STATE_PULSE_RAISE;
-                    mFogPulseTimer = 6;
-                    mUnk_543 = 0;
-                    mFogPulseCount = 0;
-                    G3X_SetFog(1, 0, 2, 0x1800);
-                    mFogTableByte = 0x80;
-                    u32 fogByte = mFogTableByte;
-                    for (s32 i = 0; i < 8; i++) {
-                        mFogTable[i] = fogByte << 24 | fogByte << 16 | fogByte << 8 | fogByte;
-                    }
-                    G3X_SetFogTable(mFogTable);
-                    reg_G3X_FOG_COLOR = 0x1f7fff;
-                    mFlashToggle = 1;
-                    SetSecondManagerPolygonAttrBits(0x8000);
-                    mDefeatStep = BOSSPUKU_DEFEAT_STEP_WAIT_SECOND_ANIMATION_END;
-                }
+                StartFogPulseOnAnimationEnd();
                 break;
             case BOSSPUKU_DEFEAT_STEP_WAIT_SECOND_ANIMATION_END:
-                if (mBosspukuNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
-                    mBosspukuNsbmdAndNsbca.StartAnimation(2, 0, 0x800, 0);
-                    mBosspukuNsbtp.StartAnimation(2, 0, 0x800, 0);
-                    mSpeedPerCall = 0;
-                    mVelocity.x = 0;
-                    mVelocity.y = 0;
-                    mVerticalAcceleration = -0x300;
-                    mTargetVelocity.y = -0x4000;
-                    mDefeatStep = BOSSPUKU_DEFEAT_STEP_FALL;
-                }
+                StartFallOnAnimationEnd();
                 break;
             case BOSSPUKU_DEFEAT_STEP_FALL:
             case BOSSPUKU_DEFEAT_STEP_FALL_AFTER_KEY:
@@ -688,62 +757,14 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 funcArgument) {
                     RequestEndAndAdjustEntry(1);
                 }
                 if (mPos.y + 0x10000 < gSurfaceHeights[gCurrentSlot] && mUnk_579 == 1) {
-                    mUnk_579 = 2;
-                    mVelocity.y = mVelocity.y >> 10;
-                    mTargetVelocity.y = mTargetVelocity.y >> 2;
-                    mVerticalAcceleration = -0x300;
+                    ReduceDefeatFallVelocity();
                 }
                 if (mPos.y + 0x60000 < gSurfaceHeights[gCurrentSlot]) {
                     RequestEndAndAdjustEntry(1);
                 }
                 break;
         }
-        if (mDefeatTimerRunning != 0) {
-            mDefeatFrames++;
-            if (mDefeatFrames >= mFogStartAdjustment + 0x4e) {
-                if (mFogState == BOSSPUKU_FOG_STATE_PULSE_RAISE) {
-                    mFogTableByte += 12;
-                    mFogPulseTimer--;
-                    if (mFogPulseTimer == 0) {
-                        mFogPulseTimer = 4;
-                        mFogState = BOSSPUKU_FOG_STATE_PULSE_LOWER;
-                    }
-                } else if (mFogState == BOSSPUKU_FOG_STATE_PULSE_LOWER) {
-                    mFogTableByte -= 12;
-                    mFogPulseTimer--;
-                    if (mFogPulseTimer == 0) {
-                        mFogPulseTimer = 6;
-                        mFogState = BOSSPUKU_FOG_STATE_PULSE_RAISE;
-                        mFogPulseCount++;
-                        if (mFogPulseCount == 2) {
-                            mFogState = BOSSPUKU_FOG_STATE_RAISE_TO_FULL;
-                        }
-                    }
-                } else if (mFogState == BOSSPUKU_FOG_STATE_RAISE_TO_FULL) {
-                    if (mFogTableByte < 0xff) {
-                        if (mFogTableByte >= 0xf8) {
-                            mFogTableByte = 0xff;
-                        } else {
-                            mFogTableByte += 8;
-                        }
-                    } else {
-                        mFogState = 4;
-                    }
-                }
-                u32 fogByte = mFogTableByte;
-                for (s32 i = 0; i < 8; i++) {
-                    mFogTable[i] = fogByte << 24 | fogByte << 16 | fogByte << 8 | fogByte;
-                }
-                G3X_SetFogTable(mFogTable);
-                if (mFirstDefeatEmitterEntry == 0) {
-                    StartSoundId(SE_EMY_BOSS_DEATH, &mPos);
-                }
-                mFirstDefeatEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstDefeatEmitterEntry, 6, mPos, NULL, NULL,
-                                                                          NULL, GetEmitterKeeper());
-                mSecondDefeatEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondDefeatEmitterEntry, 7, mPos, NULL,
-                                                                           NULL, NULL, GetEmitterKeeper());
-            }
-        }
+        AdvanceFogTableAndDefeatEmitters();
     }
     return TRUE;
 }
@@ -752,10 +773,10 @@ void Bosspuku::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-Unk02130324 *Bosspuku::CreateChild(s32 childIndex) {
+SurfaceJumper *Bosspuku::CreateChild(s32 childIndex) {
     Vector spawnPos(mChildCreatePos.x, mChildCreatePos.y, 0x80000);
-    Unk02130324 *createdChild = (Unk02130324 *) CreateWithStartValues(PROCESS_KIND_SURFACE_JUMPER, childIndex | 0x10,
-                                                                      &spawnPos, NULL, NULL, NULL);
+    SurfaceJumper *createdChild = CreateWithStartValues<SurfaceJumper>(PROCESS_KIND_SURFACE_JUMPER, childIndex | 0x10,
+                                                                       &spawnPos, NULL, NULL, NULL);
     mActorActive[childIndex] = 0;
     return createdChild;
 }
@@ -838,21 +859,21 @@ void Bosspuku::UpdateChildCreation() {
     if (mUnk_57a == 0) {
         return;
     }
-    Unk02130324 *createdChild = NULL;
+    SurfaceJumper *createdChild = NULL;
     if (mChildCreateTimer == 0) {
         if (mFirstChild == NULL && mChildCreated[0] == 0) {
             createdChild = CreateChild(0);
-            mFirstChildId = createdChild->mUnk_04;
+            mFirstChildId = createdChild->mId;
             mFirstChild = FindObjectById(mFirstChildId);
             mChildCreated[0] = 1;
         } else if (mSecondChild == NULL && mChildCreated[1] == 0) {
             createdChild = CreateChild(1);
-            mSecondChildId = createdChild->mUnk_04;
+            mSecondChildId = createdChild->mId;
             mSecondChild = FindObjectById(mSecondChildId);
             mChildCreated[1] = 1;
         } else if (mThirdChild == NULL && mChildCreated[2] == 0) {
             createdChild = CreateChild(2);
-            mThirdChildId = createdChild->mUnk_04;
+            mThirdChildId = createdChild->mId;
             mThirdChild = FindObjectById(mThirdChildId);
             mChildCreated[2] = 1;
             mUnk_57a = 0;
@@ -860,7 +881,7 @@ void Bosspuku::UpdateChildCreation() {
         if (createdChild == NULL) {
             return;
         }
-        createdChild->mUnk_49c = mId;
+        createdChild->mBosspukuId = mId;
         if (mUnk_57a < 4) {
             mUnk_57a++;
             mChildCreateTimer = 80;

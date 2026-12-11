@@ -96,7 +96,7 @@ public:
     /* 4ba */ u8 mStartTimer;
 };
 
-Process *CreateBombheiByKind(Vector *position, s32 kind);
+Bombhei *CreateBombheiByKind(Vector *position, s32 kind);
 void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider);
 void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider);
 void ResolveExplosionContact(Collider *ownCollider, Collider *otherCollider);

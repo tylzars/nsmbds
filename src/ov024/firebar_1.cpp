@@ -87,11 +87,11 @@ BOOL Firebar1::AdvanceBarRotation() {
                 mSegmentOffsets[i + mBarSegmentCount].x = multiplier * data_02080304[halfTurnTableIndex + 1];
                 mSegmentOffsets[i + mBarSegmentCount].y = multiplier * data_02080304[halfTurnTableIndex];
                 s32 k = i + mBarSegmentCount;
-                s32 x = mSegmentOffsets[k].x;
-                s32 y = mSegmentOffsets[k].y + 0x8000;
+                s32 oppositeX = mSegmentOffsets[k].x;
+                s32 oppositeY = mSegmentOffsets[k].y + 0x8000;
                 Collider *oppositeCollider = &mSegmentColliders[k];
-                oppositeCollider->mParams.mOffsetX = x;
-                oppositeCollider->mParams.mOffsetY = y;
+                oppositeCollider->mParams.mOffsetX = oppositeX;
+                oppositeCollider->mParams.mOffsetY = oppositeY;
             }
             multiplier += 12;
         }

@@ -70,7 +70,7 @@ public:
 Process *CreateMagnumBattery();
 Process *CreateKillerCannon();
 Process *CreateBigShot(Vector *position, u32 parameter);
-Process *TryCreateSmallShotBelowCount(Vector *position, u32 parameter, u32 maxCount);
+Killer *TryCreateSmallShotBelowCount(Vector *position, u32 parameter, u32 maxCount);
 
 extern const s16 gShotYawByFacing[2];
 extern const u16 gTiltSpeedPerCallByKind[2];

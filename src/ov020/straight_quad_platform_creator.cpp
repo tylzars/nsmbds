@@ -34,13 +34,13 @@ s32 StraightQuadPlatformCreator::TryInitOnCreate() {
     Vector platformPos;
     platformPos.x = mPos.x;
     platformPos.y = mPos.y;
-    creationValue = *((volatile u32 *) (&gPlatformCreationRecords[rowIndex].mCreationValue));
+    creationValue = creationRecord->mCreationValue;
     platformPos.z = mPos.z;
     const PlatformVelocityRecord *velocityRecord = &gPlatformVelocityRecords[creationRecord->mVelocityIndex];
     s32 spacingX = velocityRecord->mVelocityX << 7;
     s32 spacingY = velocityRecord->mVelocityY << 7;
     if (createdCount < 4) {
-        creationValue = *((volatile u32 *) (&gPlatformCreationRecords[rowIndex].mCreationValue));
+        creationValue = creationRecord->mCreationValue;
         do {
             CreateWithStartValues(PROCESS_KIND_STRAIGHT_QUAD_PLATFORM, creationValue | isEndSkipped << 28, &platformPos,
                                   NULL, NULL, NULL);

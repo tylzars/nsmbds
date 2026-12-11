@@ -15,12 +15,7 @@ class SlotPlayer;
 
 typedef BOOL (Bosspuku::*BosspukuFn)(s32);
 
-struct Unk02130324 {
-    /* 000 */ u8 pad_000[4];
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ u8 pad_008[0x49c - 0x8];
-    /* 49c */ s32 mUnk_49c;
-};
+class SurfaceJumper;
 
 class Collider;
 
@@ -53,9 +48,14 @@ public:
     void FinishActorAction(s32 actorIndex);
     BOOL AdvanceActionOrder(s32 actorIndex);
     void ClearChild(s32 childIndex);
-    Unk02130324 *CreateChild(s32 childIndex);
+    SurfaceJumper *CreateChild(s32 childIndex);
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL AdvanceDefeatFog(s32 funcArgument);
+    void StartDefeatFog();
+    void StartFogPulseOnAnimationEnd();
+    void StartFallOnAnimationEnd();
+    void ReduceDefeatFallVelocity();
+    void AdvanceFogTableAndDefeatEmitters();
     BOOL AdvanceDefeatSquash(s32 funcArgument);
     BOOL AdvanceJumpArc(s32 funcArgument);
     BOOL AdvanceDiveThenRise(s32 funcArgument);

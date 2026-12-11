@@ -49,6 +49,9 @@ public:
     s32 ComputeBodyRightX();
     s32 ComputeBodyLeftX();
     BOOL EnterFuncByCyclePosition();
+    void InitBounds(u32 parameter, u32 isHorizontal);
+    void InitViewBounds(s32 width, s32 negHeight, s32 travelCount);
+    void InitDrawOffset(u32 edgeKind, u32 widthCount, s32 negHeightCount);
     BOOL AdvancePause(s32 funcArgument);
     BOOL AdvanceSlowDown(s32 funcArgument);
     BOOL AdvanceCruise(s32 funcArgument);

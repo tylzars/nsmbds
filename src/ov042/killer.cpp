@@ -619,7 +619,7 @@ s32 Killer::Release() {
     return 1;
 }
 
-Process *TryCreateSmallShotBelowCount(Vector *position, u32 parameter, u32 maxCount) {
+Killer *TryCreateSmallShotBelowCount(Vector *position, u32 parameter, u32 maxCount) {
     if (maxCount != 0 && gSmallShotCount >= maxCount) {
         return NULL;
     }
@@ -630,7 +630,7 @@ Process *TryCreateSmallShotBelowCount(Vector *position, u32 parameter, u32 maxCo
     } else {
         StartSoundId(SE_EMY_KILLER_SHOT, position);
     }
-    return CreateWithStartValues(PROCESS_KIND_KILLER, parameter, position, NULL, NULL, NULL);
+    return CreateWithStartValues<Killer>(PROCESS_KIND_KILLER, parameter, position, NULL, NULL, NULL);
 }
 
 Process *CreateBigShot(Vector *position, u32 parameter) {

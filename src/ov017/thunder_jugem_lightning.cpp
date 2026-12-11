@@ -188,15 +188,15 @@ s32 ThunderJugemLightning::Release() {
 }
 
 ThunderJugemLightning *CreateThunderJugemLightningObject(Vector *position) {
-    return (ThunderJugemLightning *) CreateWithStartValues(PROCESS_KIND_THUNDER_JUGEM_LIGHTNING, 0, position, NULL,
-                                                           NULL, NULL);
+    return CreateWithStartValues<ThunderJugemLightning>(PROCESS_KIND_THUNDER_JUGEM_LIGHTNING, 0, position, NULL, NULL,
+                                                        NULL);
 }
 
 void ThunderJugemLightning::SetOwner(ThunderJugem *owner) {
     mOwner = owner;
 }
 
-void Collider::RecordContactByIndex(Collider *ownCollider, Collider *otherCollider) {
+void ThunderJugemLightning::RecordContactByIndex(Collider *ownCollider, Collider *otherCollider) {
     ThunderJugemLightning *lightning = (ThunderJugemLightning *) ownCollider->mOwner;
     ReactiveObject *reactiveObject = (ReactiveObject *) otherCollider->mOwner;
     if (reactiveObject->mGroup != 1) {
@@ -220,4 +220,4 @@ void Collider::RecordContactByIndex(Collider *ownCollider, Collider *otherCollid
 
 ProcessKindRecord gThunderJugemLightningRecord = {{CreateThunderJugemLightning, 0x61, 0xfd}, 0};
 const ColliderParams gThunderJugemLightningColliderParams = {
-    0, -0x60000, 0x4000, 0x60000, 6, 0, 3, 0, 0, Collider::RecordContactByIndex};
+    0, -0x60000, 0x4000, 0x60000, 6, 0, 3, 0, 0, ThunderJugemLightning::RecordContactByIndex};

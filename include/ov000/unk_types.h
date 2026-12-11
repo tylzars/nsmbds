@@ -92,7 +92,6 @@ public:
     static void ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *otherCollider);
     static void StopPlayerAtGoalFlag(Collider *ownerCollider, Collider *otherCollider);
     static void FlagTopContactOnGoalFlag(Collider *ownerCollider, Collider *otherCollider);
-    static void RecordContactByIndex(Collider *ownCollider, Collider *otherCollider);
     void ResolveEdgeColliderContact(Collider *otherCollider);
     void ResolveGessoContact(Collider *otherCollider);
     void ResolveRideHeightPlayerContact(Collider *otherCollider);

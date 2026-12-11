@@ -172,6 +172,9 @@ void UpdateObjectLists(void);
 Process *FindNextObjectOfCategory(s32 category, Process *previous);
 Process *FindNextObjectOfKind(s32 kind, Process *previous);
 Process *FindObjectById(s32 objectId);
+template <class T> static inline T *FindObjectById(s32 objectId) {
+    return (T *) FindObjectById(objectId);
+}
 s32 LookupLoopProcName(s32 loopNumber);
 void SetTrackMuteByFlag(s32 flag);
 s32 CreatePlayerHeapAndSaveState(void);

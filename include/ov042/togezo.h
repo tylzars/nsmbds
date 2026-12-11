@@ -12,7 +12,7 @@ struct CarrierThrowNodeView {
     /* 59c */ Vector mUnk_59c;
 };
 
-Process *CreateWithMaskedParam(Vector *pos, u32 param);
+Togezo *CreateWithMaskedParam(Vector *pos, u32 param);
 BOOL LoadTogezoPaipoAndShellFiles(void);
 
 extern ProcessKindRecord gTogezoRecord;

@@ -525,6 +525,62 @@ BOOL DamagingEdgeMover::EnterFuncByCyclePosition() {
 const ColliderParams gDamagingEdgeSpanColliderParams = {0, 0, 0, 0x8000, 4, 0, 0x81, 0, 0, ResolveEdgeColliderContact};
 ProcessKindRecord gDamagingEdgeMoverRecord = {{CreateDamagingEdgeMover, 0xa8, 0xcf}, LoadDamagingEdgeMoverFiles};
 
+inline void DamagingEdgeMover::InitBounds(u32 parameter, u32 isHorizontal) {
+    if (isHorizontal != 0) {
+        mBounds.InitWithBounds(this, mAxisOffset + mBodyCorners[0].mX, mBodyCorners[0].mY,
+                               mAxisOffset + mBodyCorners[1].mX, mBodyCorners[1].mY, ResolveEdgeTopContact,
+                               (BoundsContactFn) ResolveEdgeUndersideContact, (BoundsContactFn) ResolveEdgeSideContact,
+                               0, 0xff, NULL);
+    } else {
+        mBounds.InitWithBounds(this, mBodyCorners[0].mX, mAxisOffset + mBodyCorners[0].mY, mBodyCorners[1].mX,
+                               mAxisOffset + mBodyCorners[1].mY, ResolveEdgeTopContact,
+                               (BoundsContactFn) ResolveEdgeUndersideContact, (BoundsContactFn) ResolveEdgeSideContact,
+                               0, 0xff, NULL);
+    }
+    mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT;
+    switch ((parameter & 0x60000000) >> 29) {
+        case DAMAGING_EDGE_SCAN_MODE_NO_TOP_AND_SIDE_CONTACT:
+            mBounds.mScanFlags = BOUNDS_SCAN_FLAG_NO_TOP_CONTACT | BOUNDS_SCAN_FLAG_NO_SIDE_CONTACT;
+            break;
+        case DAMAGING_EDGE_SCAN_MODE_NO_UNDERSIDE_CONTACT:
+            mBounds.mScanFlags = BOUNDS_SCAN_FLAG_NO_UNDERSIDE_CONTACT;
+            break;
+    }
+}
+
+inline void DamagingEdgeMover::InitViewBounds(s32 width, s32 negHeight, s32 travelCount) {
+    mViewBounds.mOffsetX = width >> 1;
+    mViewBounds.mOffsetY = negHeight >> 1;
+    mViewBounds.mHalfWidth = width >> 1;
+    mViewBounds.mHalfHeight = -negHeight >> 1;
+    if (mIsHorizontal != 0) {
+        mViewBoundsSize.mX = (travelCount << 5) + 0x100;
+        mViewBoundsSize.mY = 0x100;
+    } else {
+        mViewBoundsSize.mX = 0x100;
+        mViewBoundsSize.mY = (travelCount << 5) + 0x100;
+    }
+}
+
+inline void DamagingEdgeMover::InitDrawOffset(u32 edgeKind, u32 widthCount, s32 negHeightCount) {
+    mDrawOffset.mX = widthCount << 15;
+    mDrawOffset.mY = negHeightCount << 15;
+    switch (edgeKind) {
+        case DAMAGING_EDGE_KIND_TOP:
+            mDrawOffset.mY -= 0x8000;
+            break;
+        case DAMAGING_EDGE_KIND_UNDERSIDE:
+            mDrawOffset.mY += 0x8000;
+            break;
+        case DAMAGING_EDGE_KIND_RIGHT:
+            mDrawOffset.mX -= 0x8000;
+            break;
+        case DAMAGING_EDGE_KIND_LEFT:
+            mDrawOffset.mX += 0x8000;
+            break;
+    }
+}
+
 s32 DamagingEdgeMover::TryInitOnCreate() {
     if (!TryCreateFittedHeap(0x40, gProcessHeap)) {
         return FALSE;
@@ -604,22 +660,7 @@ s32 DamagingEdgeMover::TryInitOnCreate() {
     }
     mNinePartTextureParts[0].SetupNinePartQuadSize(centerWidthCount, centerHeightCount,
                                                    gDamagingEdgeQuadBits[edgeKind & 7]);
-    mDrawOffset.mX = widthCount << 15;
-    mDrawOffset.mY = negHeightCount << 15;
-    switch (edgeKind) {
-        case DAMAGING_EDGE_KIND_TOP:
-            mDrawOffset.mY -= 0x8000;
-            break;
-        case DAMAGING_EDGE_KIND_UNDERSIDE:
-            mDrawOffset.mY += 0x8000;
-            break;
-        case DAMAGING_EDGE_KIND_RIGHT:
-            mDrawOffset.mX -= 0x8000;
-            break;
-        case DAMAGING_EDGE_KIND_LEFT:
-            mDrawOffset.mX += 0x8000;
-            break;
-    }
+    InitDrawOffset(edgeKind, widthCount, negHeightCount);
     s32 travelCount = (parameter & 0x7000) >> 12;
     s32 travel = travelCount << 16;
     if (parameter & 0x8000) {
@@ -669,37 +710,8 @@ s32 DamagingEdgeMover::TryInitOnCreate() {
     } else {
         SetCurrentFunc(&DamagingEdgeMover::AdvanceStill, 0);
     }
-    mViewBounds.mOffsetX = width >> 1;
-    mViewBounds.mOffsetY = negHeight >> 1;
-    mViewBounds.mHalfWidth = width >> 1;
-    mViewBounds.mHalfHeight = -negHeight >> 1;
-    if (mIsHorizontal != 0) {
-        mViewBoundsSize.mX = (travelCount << 5) + 0x100;
-        mViewBoundsSize.mY = 0x100;
-    } else {
-        mViewBoundsSize.mX = 0x100;
-        mViewBoundsSize.mY = (travelCount << 5) + 0x100;
-    }
-    if (isHorizontal != 0) {
-        mBounds.InitWithBounds(this, mAxisOffset + mBodyCorners[0].mX, mBodyCorners[0].mY,
-                               mAxisOffset + mBodyCorners[1].mX, mBodyCorners[1].mY, ResolveEdgeTopContact,
-                               (BoundsContactFn) ResolveEdgeUndersideContact, (BoundsContactFn) ResolveEdgeSideContact,
-                               0, 0xff, NULL);
-    } else {
-        mBounds.InitWithBounds(this, mBodyCorners[0].mX, mAxisOffset + mBodyCorners[0].mY, mBodyCorners[1].mX,
-                               mAxisOffset + mBodyCorners[1].mY, ResolveEdgeTopContact,
-                               (BoundsContactFn) ResolveEdgeUndersideContact, (BoundsContactFn) ResolveEdgeSideContact,
-                               0, 0xff, NULL);
-    }
-    mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT;
-    switch ((parameter & 0x60000000) >> 29) {
-        case DAMAGING_EDGE_SCAN_MODE_NO_TOP_AND_SIDE_CONTACT:
-            mBounds.mScanFlags = BOUNDS_SCAN_FLAG_NO_TOP_CONTACT | BOUNDS_SCAN_FLAG_NO_SIDE_CONTACT;
-            break;
-        case DAMAGING_EDGE_SCAN_MODE_NO_UNDERSIDE_CONTACT:
-            mBounds.mScanFlags = BOUNDS_SCAN_FLAG_NO_UNDERSIDE_CONTACT;
-            break;
-    }
+    InitViewBounds(width, negHeight, travelCount);
+    InitBounds(parameter, isHorizontal);
     mBounds.AddToList();
     return TRUE;
 }

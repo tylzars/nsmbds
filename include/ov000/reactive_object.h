@@ -47,6 +47,11 @@ BOOL GetTileContactMaskedFlags(void *tileContact);
 class Rotation;
 class Process;
 Process *CreateWithStartValues(u16 kind, u32 param, Vector *position, Rotation *rotation, s32 *scale, s8 *ownerSlot);
+template <class T>
+static inline T *CreateWithStartValues(u16 kind, u32 param, Vector *position, Rotation *rotation, s32 *scale,
+                                     s8 *ownerSlot) {
+    return (T *) CreateWithStartValues(kind, param, position, rotation, scale, ownerSlot);
+}
 SlotPlayer *GetContactSlotPlayer(Collider *collider);
 BOOL IsColliderOffViewTop(s32 ownerY, Collider *collider, s32 slot);
 
@@ -213,11 +218,11 @@ public:
     void AddScoreAtOffsetUnlessTwoSlots(s32 scoreIndex, s32 offsetX, s32 offsetY, s32 slot);
     void AddScoreAtOffset(s32 scoreIndex, s32 offsetX, s32 offsetY, s32 slot);
     u8 IsLeftOfOther(ReactiveObject *other);
-    BOOL TryRequestPowerThreeContact(ReactiveObject *other);
-    BOOL TryRequestPlayerAttack(ReactiveObject *other);
-    BOOL TryRequestBlueShellSlide(ReactiveObject *other);
+    BOOL TryRequestPowerThreeContact(WorldObject *other);
+    BOOL TryRequestPlayerAttack(WorldObject *other);
+    BOOL TryRequestBlueShellSlide(WorldObject *other);
     BOOL TryRequestMovingPlayer(ReactiveObject *other);
-    BOOL TryRequestSpinJumpContact(ReactiveObject *other);
+    BOOL TryRequestSpinJumpContact(WorldObject *other);
     BOOL TryRequestNetAttackContact(ReactiveObject *other);
     BOOL RefreshFallSlowdown(Vector *position, s32 normalAcceleration);
     void RefreshFallSlowdownOrEnd(Vector *position, s32 normalAcceleration);

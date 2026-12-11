@@ -285,7 +285,7 @@ void Chorotank::AdvanceUntilFlag() {
             }
             mIntroStartTimer--;
         } else {
-            SetCurrentFunc(GetIntroDriveFromUntilFlag());
+            SetCurrentFunc(&Chorotank::AdvanceIntroDrive);
         }
     }
 }
@@ -329,7 +329,7 @@ void Chorotank::AdvanceIntroDrive() {
         DecayVelocityOnGround(0x300, 0x1000, 0x800);
         if (mScrollLimitTracker.mReachedTarget != 0) {
             if (mIntroStep != 0) {
-                SetCurrentFunc(GetAttackFromIntroDrive());
+                SetCurrentFunc(&Chorotank::AdvanceAttack);
             } else {
                 Vector effectPosition;
                 PlaneVector knockBack;
@@ -463,7 +463,7 @@ void Chorotank::AdvanceAttack() {
             mSecondTimer = 0;
         }
         if (mPendingActivations != 0 || mPlayerOnTopTooLong != 0) {
-            SetCurrentFunc(GetStopForSweepFromAttack());
+            SetCurrentFunc(&Chorotank::AdvanceStopForSweep);
         }
     }
 }
@@ -496,7 +496,7 @@ void Chorotank::AdvanceStopForSweep() {
             mStopTimer--;
             return;
         }
-        SetCurrentFunc(GetSweepAcrossFromStopForSweep());
+        SetCurrentFunc(&Chorotank::AdvanceSweepAcross);
     }
 }
 
@@ -522,7 +522,7 @@ void Chorotank::AdvanceSweepAcross() {
         } else {
             s32 distanceFromViewCenterX = offsetFromViewCenterX < 0 ? -offsetFromViewCenterX : offsetFromViewCenterX;
             if (distanceFromViewCenterX < 0x20000) {
-                SetCurrentFunc(GetStopSweepFromSweepAcross());
+                SetCurrentFunc(&Chorotank::AdvanceStopSweep);
                 return;
             }
         }
@@ -563,9 +563,9 @@ void Chorotank::AdvanceStopSweep() {
             return;
         }
         if (mPendingActivations != 0) {
-            SetCurrentFunc(GetStopForSweepFromStopSweep());
+            SetCurrentFunc(&Chorotank::AdvanceStopForSweep);
         } else {
-            SetCurrentFunc(GetAttackFromStopSweep());
+            SetCurrentFunc(&Chorotank::AdvanceAttack);
         }
     }
 }
@@ -654,7 +654,7 @@ void Chorotank::AdvanceDefeatFog() {
             if (mDefeatEndTimer != 0) {
                 mDefeatEndTimer--;
             } else {
-                SetCurrentFunc(GetDefeatFinishFromDefeatFog());
+                SetCurrentFunc(&Chorotank::AdvanceDefeatFinish);
             }
         }
         if (mFogPulseStarted != 0) {
@@ -791,7 +791,7 @@ s32 Chorotank::TryInitOnCreate() {
     mChoropuRotation.mAngleY = gChorotankChoropuAngleY[0];
     mChoropuRotation.mAngleZ = 0;
     mChoropuCurrentFunc = 0;
-    SetChoropuCurrentFunc(GetChoropuReadyFromTryInitOnCreate());
+    SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuReady);
     mMainTileContact.SetBoundsFromObject(this, &gChorotankTileBounds, NULL, NULL, NULL);
     mTireHalfSize.mX = 0x12000;
     mTireHalfSize.mY = 0x6000;
@@ -846,7 +846,7 @@ s32 Chorotank::TryInitOnCreate() {
     mDefeatedByGiant = 0;
     mFogState = 0;
     mScoreKind = REACTIVE_OBJECT_SCORE_KIND_NO_SCORE;
-    SetCurrentFunc(GetUntilFlagFromTryInitOnCreate());
+    SetCurrentFunc(&Chorotank::AdvanceUntilFlag);
     mPendingReactions = 1;
     return 1;
 }
@@ -887,7 +887,7 @@ void Chorotank::UpdateTires() {
     mTireRotations[2].mAngleX += mVelocity.x >> 1;
     if (mDriveSoundOn == 0) {
         mDriveSoundOn = 1;
-        ChorotankVoidNoArgFn sweepAcrossFunc = GetSweepAcrossFromUpdateTires();
+        ChorotankVoidNoArgFn sweepAcrossFunc = &Chorotank::AdvanceSweepAcross;
         if (func_ov019_0213454c_inline(&mCurrentFunc, &sweepAcrossFunc)) {
             StartSoundId(SE_EMY_CHORO_BOUSOU, &mPos);
         }
@@ -926,7 +926,7 @@ void Chorotank::AdvanceBodyReady(s32 bodyIndex) {
     } else if (mBodyStateSteps[bodyIndex] == -1) {
         mReadyBodyBits &= (u8) ~(1 << bodyIndex);
     } else if (mPendingActivations != 0 || mPlayerOnTopTooLong != 0) {
-        ChorotankVoidNoArgFn sweepAcrossFunc = GetSweepAcrossFromBodyReady();
+        ChorotankVoidNoArgFn sweepAcrossFunc = &Chorotank::AdvanceSweepAcross;
         if (func_ov019_0213454c_inline(&mCurrentFunc, &sweepAcrossFunc)) {
             SetBodyState(bodyIndex, CHOROTANK_BODY_STATE_SWEEP_FIRE);
         }
@@ -1070,7 +1070,7 @@ void Chorotank::AdvanceBodyFire(s32 bodyIndex) {
                                          gSignByDirection[(s64) mBodySides[bodyIndex]] * 0xd000;
                         shotPosition.y = mPos.y + mShotNodeOffsets[bodyIndex].y;
                         shotPosition.z = 0;
-                        WorldObject *smallShot = (WorldObject *) TryCreateSmallShotBelowCount(
+                        Killer *smallShot = TryCreateSmallShotBelowCount(
                             &shotPosition, mBodySides[bodyIndex] << 4 | 0x10000001, 0);
                         smallShot->mVelocity.x = gChorotankSmallShotVelocityX[mBodySides[bodyIndex]];
                         StartShakeOnMatchingSlots(4, mContainingRectId);
@@ -1112,7 +1112,7 @@ void Chorotank::AdvanceBodySweepFire(s32 bodyIndex) {
                     position.x = mPos.x + mShotNodeOffsets[bodyIndex].x - 0xd000;
                     position.z = 0;
                     position.y = mPos.y + mShotNodeOffsets[bodyIndex].y;
-                    WorldObject *smallShot = (WorldObject *) TryCreateSmallShotBelowCount(&position, 0x20000011, 0);
+                    Killer *smallShot = TryCreateSmallShotBelowCount(&position, 0x20000011, 0);
                     smallShot->mVelocity.x = -0x2800;
                     mSweepShotTimers[bodyIndex] = 6;
                     CreateBodyShotEmitters(bodyIndex);
@@ -1123,7 +1123,7 @@ void Chorotank::AdvanceBodySweepFire(s32 bodyIndex) {
                     position.x = mPos.x + mShotNodeOffsets[bodyIndex].x + 0xd000;
                     position.z = 0;
                     position.y = mPos.y + mShotNodeOffsets[bodyIndex].y;
-                    WorldObject *smallShot = (WorldObject *) TryCreateSmallShotBelowCount(&position, 0x20000001, 0);
+                    Killer *smallShot = TryCreateSmallShotBelowCount(&position, 0x20000001, 0);
                     smallShot->mVelocity.x = 0x2000;
                     mSweepShotTimers[bodyIndex] = 6;
                     CreateBodyShotEmitters(bodyIndex);
@@ -1279,7 +1279,7 @@ void Chorotank::AdvanceChoropuReady() {
         mChoropuModel.StartAnimation(5, 0x40000000, 0x800, 0);
         mChoropuModel.mFrameIndexCounter.mFramePosition = 0;
         if (mCarriedBombheiId != 0) {
-            Bombhei *carriedBombhei = (Bombhei *) FindObjectById(mCarriedBombheiId);
+            Bombhei *carriedBombhei = FindObjectById<Bombhei>(mCarriedBombheiId);
             if (carriedBombhei != NULL) {
                 carriedBombhei->mIsCarried = 0;
                 carriedBombhei->ResetStateValueAndStartExplode();
@@ -1298,12 +1298,12 @@ void Chorotank::AdvanceChoropuReady() {
         ApproachTargetAngle(&mChoropuRotation.mAngleY, gChorotankChoropuAngleY[mChoropuFacing], 0x100);
         mChoropuModel.mFrameIndexCounter.AdvanceFrame();
         if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
-            ChorotankVoidNoArgFn untilFlagFunc = GetUntilFlagFromChoropuReady();
+            ChorotankVoidNoArgFn untilFlagFunc = &Chorotank::AdvanceUntilFlag;
             if (!func_ov019_02133008_inline(&mCurrentFunc, &untilFlagFunc)) {
-                ChorotankVoidNoArgFn introDriveFunc = GetIntroDriveFromChoropuReady();
+                ChorotankVoidNoArgFn introDriveFunc = &Chorotank::AdvanceIntroDrive;
                 if (!func_ov019_02133008_inline(&mCurrentFunc, &introDriveFunc) && mSecondTimer == 0 &&
                     mPendingActivations == 0 && mPlayerOnTopTooLong == 0) {
-                    SetChoropuCurrentFunc(GetChoropuJumpStartFromChoropuReady());
+                    SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuJumpStart);
                     return;
                 }
             }
@@ -1327,7 +1327,7 @@ void Chorotank::AdvanceChoropuJumpStart() {
         mChoropuPos.z += mBodyPos[0].z;
         mChoropuModel.mFrameIndexCounter.AdvanceFrame();
         if (mChoropuModel.mFrameIndexCounter.mFramePosition > 0xa000) {
-            SetChoropuCurrentFunc(GetChoropuJumpRiseFromChoropuJumpStart());
+            SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuJumpRise);
         }
     }
 }
@@ -1350,7 +1350,7 @@ void Chorotank::AdvanceChoropuJumpRise() {
                 mChoropuPos.y = lowestY;
                 mChoropuVelocity.y = 0;
                 if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
-                    SetChoropuCurrentFunc(GetChoropuJumpLandFromChoropuJumpRise());
+                    SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuJumpLand);
                 }
             }
         }
@@ -1374,10 +1374,10 @@ void Chorotank::AdvanceChoropuJumpLand() {
         mChoropuModel.mFrameIndexCounter.AdvanceFrame();
         if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
             if (mSecondTimer != 0) {
-                SetChoropuCurrentFunc(GetChoropuDuckAfterContactFromChoropuJumpLand());
+                SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuDuckAfterContact);
             } else {
                 mBombThrowTimer = 0;
-                SetChoropuCurrentFunc(GetChoropuAimFromChoropuJumpLand());
+                SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuAim);
             }
         }
     }
@@ -1405,14 +1405,14 @@ void Chorotank::AdvanceChoropuAim() {
         mChoropuPos.y += mBodyPos[0].y + gChorotankChoropuOffsetsY[mLastBodyIndex];
         mChoropuPos.z += mBodyPos[0].z;
         if (mSecondTimer != 0) {
-            SetChoropuCurrentFunc(GetChoropuDuckAfterContactFromChoropuAim());
+            SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuDuckAfterContact);
             return;
         }
         if (mBombThrowTimer != 0) {
             mBombThrowTimer--;
         } else if (mChoropuRotation.mAngleY == gFacingAngleY[mChoropuFacing] &&
                    CountByRegisteredId(this, PROCESS_KIND_BOMBHEI) < 4) {
-            SetChoropuCurrentFunc(GetChoropuThrowBombFromChoropuAim());
+            SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuThrowBomb);
             return;
         }
         mChoropuModel.mFrameIndexCounter.AdvanceFrame();
@@ -1440,7 +1440,7 @@ void Chorotank::AdvanceChoropuThrowBomb() {
         mChoropuModel.StartAnimation(6, 0x40000000, 0x800, 0);
         mChoropuModel.mFrameIndexCounter.mFramePosition = 0;
         if (mCarriedBombheiId == 0) {
-            Bombhei *newBombhei = (Bombhei *) CreateBombheiByKind(&mPos, 0);
+            Bombhei *newBombhei = CreateBombheiByKind(&mPos, 0);
             if (newBombhei != NULL) {
                 newBombhei->mCarrierObjectId = mId;
                 newBombhei->mIsCarried = 1;
@@ -1461,13 +1461,13 @@ void Chorotank::AdvanceChoropuThrowBomb() {
         mChoropuModel.mFrameIndexCounter.AdvanceFrame();
         if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
             if (mSecondTimer != 0) {
-                SetChoropuCurrentFunc(GetChoropuDuckAfterContactFromChoropuThrowBomb());
+                SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuDuckAfterContact);
             } else {
                 mBombThrowTimer = 0x1a0;
-                SetChoropuCurrentFunc(GetChoropuAimFromChoropuThrowBomb());
+                SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuAim);
             }
         } else if (mChoropuModel.mFrameIndexCounter.mFramePosition == 0x18000 && mCarriedBombheiId != 0) {
-            Bombhei *carriedBombhei = (Bombhei *) FindObjectById(mCarriedBombheiId);
+            Bombhei *carriedBombhei = FindObjectById<Bombhei>(mCarriedBombheiId);
             if (carriedBombhei != NULL) {
                 carriedBombhei->mIsCarried = 0;
                 ThrowBombhei(carriedBombhei);
@@ -1495,7 +1495,7 @@ void Chorotank::AdvanceChoropuDuckAfterContact() {
             mChoropuPos.y = lowestY;
             mChoropuVelocity.y = 0;
             if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
-                SetChoropuCurrentFunc(GetChoropuHideAfterContactFromChoropuDuckAfterContact());
+                SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuHideAfterContact);
                 return;
             }
         }
@@ -1519,7 +1519,7 @@ void Chorotank::AdvanceChoropuHideAfterContact() {
         mChoropuPos.z += mBodyPos[0].z;
         mChoropuModel.mFrameIndexCounter.AdvanceFrame();
         if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
-            SetChoropuCurrentFunc(GetChoropuReadyFromChoropuHideAfterContact());
+            SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuReady);
         }
     }
 }
@@ -1537,7 +1537,7 @@ void Chorotank::AdvanceChoropuHurtNewLevel() {
         mChoropuPos.z = mPos.z + mBodyPos[0].z;
         mChoropuModel.mFrameIndexCounter.AdvanceFrame();
         if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
-            SetChoropuCurrentFunc(GetChoropuDuckAfterHurtFromChoropuHurtNewLevel());
+            SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuDuckAfterHurt);
         }
     }
 }
@@ -1564,7 +1564,7 @@ void Chorotank::AdvanceChoropuHurtSameLevel() {
             mChoropuVelocity.y = 0;
             if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
                 if (mSecondTimer != 0) {
-                    SetChoropuCurrentFunc(GetChoropuDuckAfterHurtFromChoropuHurtSameLevel());
+                    SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuDuckAfterHurt);
                 } else {
                     SetChoropuCurrentFunc(mChoropuPrevFunc);
                 }
@@ -1608,7 +1608,7 @@ void Chorotank::AdvanceChoropuDuckAfterHurt() {
             mChoropuPos.y = lowestY;
             mChoropuVelocity.y = 0;
             if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
-                SetChoropuCurrentFunc(GetChoropuHideAfterHurtFromChoropuDuckAfterHurt());
+                SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuHideAfterHurt);
             }
         }
         mChoropuModel.mFrameIndexCounter.AdvanceFrame();
@@ -1629,7 +1629,7 @@ void Chorotank::AdvanceChoropuHideAfterHurt() {
         mChoropuPos.z += mBodyPos[0].z;
         mChoropuModel.mFrameIndexCounter.AdvanceFrame();
         if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
-            SetChoropuCurrentFunc(GetChoropuReadyFromChoropuHideAfterHurt());
+            SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuReady);
         }
     }
 }
@@ -1686,7 +1686,7 @@ void Chorotank::UpdateChoropu() {
         mHurtTimer--;
     }
     (this->*mChoropuCurrentFunc)();
-    ChorotankVoidNoArgFn untilFlagFunc = GetUntilFlagFromUpdateChoropu();
+    ChorotankVoidNoArgFn untilFlagFunc = &Chorotank::AdvanceUntilFlag;
     if (!func_ov019_02131c54_inline(&mCurrentFunc, &untilFlagFunc)) {
         a.x = mChoropuPos.x;
         a.y = mChoropuPos.y;
@@ -1927,9 +1927,9 @@ void Chorotank::NotifyEndRequested() {}
 
 s32 Chorotank::Release() {
     if (mCarriedBombheiId != 0) {
-        Process *carriedBombhei = FindObjectById(mCarriedBombheiId);
+        ReactiveObject *carriedBombhei = FindObjectById<ReactiveObject>(mCarriedBombheiId);
         if (carriedBombhei != NULL) {
-            ((ReactiveObject *) carriedBombhei)->RequestEndAndAdjustEntry(0);
+            carriedBombhei->RequestEndAndAdjustEntry(0);
         }
     }
     mTireCollider.RemoveFromList();
@@ -1950,15 +1950,15 @@ void Chorotank::AddDamageAndStartHurtOrDefeat(s32 damageAdded) {
     mDamage = damage + damageAdded;
     s32 damageLevel = mDamage >> 12;
     if (damageLevel == (damage >> 12)) {
-        SetChoropuCurrentFunc(GetChoropuHurtSameLevelFromAddDamageAndStartHurtOrDefeat());
+        SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuHurtSameLevel);
         return;
     }
     if (mDamage >= 0x3000) {
-        SetCurrentFunc(GetDefeatFogFromAddDamageAndStartHurtOrDefeat());
-        SetChoropuCurrentFunc(GetChoropuDefeatFallFromAddDamageAndStartHurtOrDefeat());
+        SetCurrentFunc(&Chorotank::AdvanceDefeatFog);
+        SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuDefeatFall);
         return;
     }
-    SetChoropuCurrentFunc(GetChoropuHurtNewLevelFromAddDamageAndStartHurtOrDefeat());
+    SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuHurtNewLevel);
 }
 
 void Chorotank::StartPlayerStompJump(SlotPlayer *slotPlayer, s32 extraJumpSpeed) {
@@ -2085,8 +2085,8 @@ void Chorotank::StartDefeatByGiant() {
     mTireVelocity.x = gSignByDirection[mContactSide] * 0xe00;
     mTireVelocity.y = 0x5000;
     mTireVelocity.z = 0;
-    SetCurrentFunc(GetDefeatFinishFromStartDefeatByGiant());
-    SetChoropuCurrentFunc(GetChoropuBlownOffFromStartDefeatByGiant());
+    SetCurrentFunc(&Chorotank::AdvanceDefeatFinish);
+    SetChoropuCurrentFunc(&Chorotank::AdvanceChoropuBlownOff);
     StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
     if (slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
         StartSoundId(SE_EMY_BOSS_HIP, &mPos);
@@ -2167,23 +2167,23 @@ void ResolveBodyTopContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     }
 }
 
-void ExplodeBombheiOnContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
+void ExplodeBombheiOnContact(Chorotank *chorotank, ReactiveObject *other) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (!func_ov019_0212f99c_inline(slotPlayer->mGroup, 2)) {
+    if (!func_ov019_0212f99c_inline(other->mGroup, 2)) {
         return;
     }
-    if (slotPlayer->mKindNumber != PROCESS_KIND_BOMBHEI) {
+    if (other->mKindNumber != PROCESS_KIND_BOMBHEI) {
         return;
     }
-    if (((ReactiveObject *) slotPlayer)->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
+    if (other->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
         return;
     }
-    ((Bombhei *) slotPlayer)->ResetStateValueAndStartExplode();
+    ((Bombhei *) other)->ResetStateValueAndStartExplode();
 }
 
 void ResolveTireContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
@@ -2514,185 +2514,9 @@ void Chorotank::NudgeUpHeavy() {
     mVelocity.y = 0x4000;
 }
 
-inline ChorotankVoidNoArgFn Chorotank::GetUntilFlagFromTryInitOnCreate() {
-    return &Chorotank::AdvanceUntilFlag;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetChoropuDuckAfterContactFromChoropuAim() {
-    return &Chorotank::AdvanceChoropuDuckAfterContact;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetUntilFlagFromUpdateChoropu() {
-    return &Chorotank::AdvanceUntilFlag;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetChoropuThrowBombFromChoropuAim() {
-    return &Chorotank::AdvanceChoropuThrowBomb;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetAttackFromIntroDrive() {
-    return &Chorotank::AdvanceAttack;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetChoropuJumpLandFromChoropuJumpRise() {
-    return &Chorotank::AdvanceChoropuJumpLand;
-}
-
-inline ChorotankIndexFn Chorotank::GetBodyFlipSideForBodyStateTable() {
-    return &Chorotank::AdvanceBodyFlipSide;
-}
-
-inline ChorotankIndexFn Chorotank::GetBodyFireForBodyStateTable() {
-    return &Chorotank::AdvanceBodyFire;
-}
-
-inline ChorotankIndexFn Chorotank::GetBodySweepFireForBodyStateTable() {
-    return &Chorotank::AdvanceBodySweepFire;
-}
-
-inline ChorotankIndexFn Chorotank::GetBodyRequestNextForBodyStateTable() {
-    return &Chorotank::AdvanceBodyRequestNext;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetChoropuDuckAfterHurtFromChoropuHurtNewLevel() {
-    return &Chorotank::AdvanceChoropuDuckAfterHurt;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetSweepAcrossFromStopForSweep() {
-    return &Chorotank::AdvanceSweepAcross;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetChoropuReadyFromTryInitOnCreate() {
-    return &Chorotank::AdvanceChoropuReady;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetChoropuJumpRiseFromChoropuJumpStart() {
-    return &Chorotank::AdvanceChoropuJumpRise;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetChoropuDuckAfterHurtFromChoropuHurtSameLevel() {
-    return &Chorotank::AdvanceChoropuDuckAfterHurt;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetAttackFromStopSweep() {
-    return &Chorotank::AdvanceAttack;
-}
-
-inline ChorotankIndexFn Chorotank::GetBodyActivateForBodyStateTable() {
-    return &Chorotank::AdvanceBodyActivate;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetStopForSweepFromStopSweep() {
-    return &Chorotank::AdvanceStopForSweep;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetDefeatFogFromAddDamageAndStartHurtOrDefeat() {
-    return &Chorotank::AdvanceDefeatFog;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetDefeatFinishFromStartDefeatByGiant() {
-    return &Chorotank::AdvanceDefeatFinish;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetChoropuHideAfterHurtFromChoropuDuckAfterHurt() {
-    return &Chorotank::AdvanceChoropuHideAfterHurt;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetChoropuReadyFromChoropuHideAfterHurt() {
-    return &Chorotank::AdvanceChoropuReady;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetChoropuDefeatFallFromAddDamageAndStartHurtOrDefeat() {
-    return &Chorotank::AdvanceChoropuDefeatFall;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetUntilFlagFromChoropuReady() {
-    return &Chorotank::AdvanceUntilFlag;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetStopSweepFromSweepAcross() {
-    return &Chorotank::AdvanceStopSweep;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetIntroDriveFromUntilFlag() {
-    return &Chorotank::AdvanceIntroDrive;
-}
-
-inline ChorotankIndexFn Chorotank::GetBodyFallAwayForBodyStateTable() {
-    return &Chorotank::AdvanceBodyFallAway;
-}
-
-inline ChorotankIndexFn Chorotank::GetBodyUntilActivatedForBodyStateTable() {
-    return &Chorotank::AdvanceBodyUntilActivated;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetChoropuHideAfterContactFromChoropuDuckAfterContact() {
-    return &Chorotank::AdvanceChoropuHideAfterContact;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetChoropuAimFromChoropuJumpLand() {
-    return &Chorotank::AdvanceChoropuAim;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetChoropuAimFromChoropuThrowBomb() {
-    return &Chorotank::AdvanceChoropuAim;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetSweepAcrossFromBodyReady() {
-    return &Chorotank::AdvanceSweepAcross;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetStopForSweepFromAttack() {
-    return &Chorotank::AdvanceStopForSweep;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetChoropuBlownOffFromStartDefeatByGiant() {
-    return &Chorotank::AdvanceChoropuBlownOff;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetChoropuDuckAfterContactFromChoropuJumpLand() {
-    return &Chorotank::AdvanceChoropuDuckAfterContact;
-}
-
-inline ChorotankIndexFn Chorotank::GetBodyReadyForBodyStateTable() {
-    return &Chorotank::AdvanceBodyReady;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetChoropuHurtNewLevelFromAddDamageAndStartHurtOrDefeat() {
-    return &Chorotank::AdvanceChoropuHurtNewLevel;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetChoropuDuckAfterContactFromChoropuThrowBomb() {
-    return &Chorotank::AdvanceChoropuDuckAfterContact;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetChoropuReadyFromChoropuHideAfterContact() {
-    return &Chorotank::AdvanceChoropuReady;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetSweepAcrossFromUpdateTires() {
-    return &Chorotank::AdvanceSweepAcross;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetChoropuJumpStartFromChoropuReady() {
-    return &Chorotank::AdvanceChoropuJumpStart;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetIntroDriveFromChoropuReady() {
-    return &Chorotank::AdvanceIntroDrive;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetDefeatFinishFromDefeatFog() {
-    return &Chorotank::AdvanceDefeatFinish;
-}
-
-inline ChorotankVoidNoArgFn Chorotank::GetChoropuHurtSameLevelFromAddDamageAndStartHurtOrDefeat() {
-    return &Chorotank::AdvanceChoropuHurtSameLevel;
-}
-
 ChorotankIndexFn gChorotankBodyStateFuncs[8] = {
-    Chorotank::GetBodyReadyForBodyStateTable(),     Chorotank::GetBodyUntilActivatedForBodyStateTable(),
-    Chorotank::GetBodyFlipSideForBodyStateTable(),  Chorotank::GetBodyFireForBodyStateTable(),
-    Chorotank::GetBodySweepFireForBodyStateTable(), Chorotank::GetBodyRequestNextForBodyStateTable(),
-    Chorotank::GetBodyActivateForBodyStateTable(),  Chorotank::GetBodyFallAwayForBodyStateTable(),
+    &Chorotank::AdvanceBodyReady,     &Chorotank::AdvanceBodyUntilActivated,
+    &Chorotank::AdvanceBodyFlipSide,  &Chorotank::AdvanceBodyFire,
+    &Chorotank::AdvanceBodySweepFire, &Chorotank::AdvanceBodyRequestNext,
+    &Chorotank::AdvanceBodyActivate,  &Chorotank::AdvanceBodyFallAway,
 };
