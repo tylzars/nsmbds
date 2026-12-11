@@ -91,24 +91,24 @@ public:
 
 class TitleLogoPart {
 public:
-    void ShowFinalState(s32 funcArgument);
+    void ShowFinalState(s32 partIndex);
     void SetState(s32 newState);
-    void NopStateHandler(s32 funcArgument);
-    void ThirdStopAtZero(s32 funcArgument);
-    void ThirdStartRise(s32 funcArgument);
-    void ThirdStopAtZeroAndSwitchTable(s32 funcArgument);
-    void ThirdRequestViewOscillation(s32 funcArgument);
-    void ThirdStopAtLimit(s32 funcArgument);
-    void ThirdReverseAtLimit(s32 funcArgument);
-    void ThirdStartSlide(s32 funcArgument);
-    void SecondStopAtZero(s32 funcArgument);
-    void SecondStartRise(s32 funcArgument);
-    void SecondStopAtZeroAndSwitchTable(s32 funcArgument);
-    void SecondReverseAtLimit(s32 funcArgument);
-    void SecondStartSlide(s32 funcArgument);
-    void FirstNotifyAfterFrames(s32 funcArgument);
-    void FirstFinishSlide(s32 funcArgument);
-    void FirstStartSlide(s32 funcArgument);
+    void NopStateHandler(s32 partIndex);
+    void ThirdStopAtZero(s32 partIndex);
+    void ThirdStartRise(s32 partIndex);
+    void ThirdStopAtZeroAndSwitchTable(s32 partIndex);
+    void ThirdRequestViewOscillation(s32 partIndex);
+    void ThirdStopAtLimit(s32 partIndex);
+    void ThirdReverseAtLimit(s32 partIndex);
+    void ThirdStartSlide(s32 partIndex);
+    void SecondStopAtZero(s32 partIndex);
+    void SecondStartRise(s32 partIndex);
+    void SecondStopAtZeroAndSwitchTable(s32 partIndex);
+    void SecondReverseAtLimit(s32 partIndex);
+    void SecondStartSlide(s32 partIndex);
+    void FirstNotifyAfterFrames(s32 partIndex);
+    void FirstFinishSlide(s32 partIndex);
+    void FirstStartSlide(s32 partIndex);
     void UpdateMotionAndState(s32 partIndex);
     void Draw(s32 partIndex);
     void ResetFromTable(s32 partIndex);
@@ -469,6 +469,10 @@ public:
 
 class TitleCharacter;
 typedef void (TitleCharacter::*TitleCharacterFn)();
+#define TITLE_CHARACTER_PARAM_MOVE_ON_CREATOR_STATE 2
+#define TITLE_CHARACTER_PARAM_LARGEST_OSCILLATION 4
+#define TITLE_FLASHER_FLASH_STEP_NO_FLASH 0xf0
+#define TITLE_FLASHER_EMITTER_PARAMETER_START 0x99a
 
 #define TITLE_CHARACTER_STATE_STOP_ON_CREATOR_HALT 0
 #define TITLE_CHARACTER_STATE_START_SOUND_AFTER_ANIMATION_END 1

@@ -2344,7 +2344,7 @@ u32 ComputeSecondTotalAndCombineFlags(void) {
         entryCount = gWorldMapTables[worldIndex].mPathCount;
         entry = gWorldMapTables[worldIndex].mPaths;
         for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
-            if ((entry->mBits & 2) != 0) {
+            if ((entry->mBits & WORLD_MAP_PATH_BIT_COUNT_GATED) != 0) {
                 if ((u8) (gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
                     secondTotal += entry->mRequiredCount;
                 }
@@ -2426,7 +2426,7 @@ u32 CountSecondHighBitsAndCombineFlags(void) {
                 if ((u8) (gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
                     topClearHighSetCount++;
                 }
-                if ((entry->mBits & 2) != 0) {
+                if ((entry->mBits & WORLD_MAP_PATH_BIT_COUNT_GATED) != 0) {
                     if ((u8) (gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
                         bit1HighSetCount++;
                     }
@@ -2506,7 +2506,7 @@ BOOL IsAnyFlaggedEntryHighBitSet(s32 worldIndex) {
     WorldMapNode *entry = gWorldMapTables[worldIndex].mNodes;
     u8 entryCount = gWorldMapTables[worldIndex].mNodeCount;
     for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
-        if ((entry->mBits & 0x10) != 0 &&
+        if ((entry->mBits & WORLD_MAP_NODE_BIT_NEXT_WORLD_TRAVEL) != 0 &&
             (u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
             return TRUE;
         }
