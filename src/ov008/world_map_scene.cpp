@@ -1175,7 +1175,8 @@ void WorldMapScene::DrawEntries() {
         s32 shiftedScaleDeficit = worldIndex != gTouchedWorldIndex ? 0 : (0x1000 - gScaleWave.mScaleFactor) << 4;
         u8 worldAddend = 0;
         s32 drawOffset = shiftedScaleDeficit >> 12;
-        if ((u16) (gSaveCache.mWorldFlags.mWords[worldIndex] & 0x40) != 0) {
+        u16 maskedBits = gSaveCache.mWorldFlags.mWords[worldIndex] & 0x40;
+        if (maskedBits != 0) {
             switch (worldIndex) {
                 case 0:
                 case 7:
@@ -1210,7 +1211,8 @@ void WorldMapScene::DrawEntries() {
     }
     s32 isAnyLaterWorldFlagged = 0;
     for (i = 1; i <= 7; i++) {
-        if ((u16) (gSaveCache.mWorldFlags.mWords[i] & 0x40) != 0) {
+        u16 maskedBits = gSaveCache.mWorldFlags.mWords[i] & 0x40;
+        if (maskedBits != 0) {
             isAnyLaterWorldFlagged = 1;
             break;
         }
@@ -1273,7 +1275,8 @@ void WorldMapScene::RecordTouchedEntry() {
         case 5:
         case 6:
         case 7:
-            if ((u16) (gSaveCache.mWorldFlags.mWords[touchedIndex] & 0x40) == 0) {
+            u16 maskedBits = gSaveCache.mWorldFlags.mWords[touchedIndex] & 0x40;
+            if (maskedBits == 0) {
                 return;
             }
             gTouchedWorldIndex = touchedIndex & 7;
@@ -1443,7 +1446,8 @@ s32 WorldMapScene::TryInitOnCreate() {
     gCameraTargetPos.x = gClampedCameraHorizontal;
     gCameraTargetPos.y = 0;
     gCameraTargetPos.z = 0;
-    if ((u16) (gSaveCache.mWorldFlags.mWords[worldIndex] & 1) == 0) {
+    u16 maskedBits = gSaveCache.mWorldFlags.mWords[worldIndex] & 1;
+    if (maskedBits == 0) {
         gSaveCache.mWorldFlags.mWords[worldIndex] |= 1;
         for (i = 0; i < 2; i++) {
             gSaveCache.mRoamingEntries.mEntries[(u8) worldIndex][i][0] = gCurrentRoamingEntries[i][0];
@@ -1717,7 +1721,8 @@ s32 WorldMapScene::DrawObject() {
     AddMainOamEntriesAtEntryPos(1, (gWorldMapOamEntries + 1)[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     AddMainOamEntriesAtEntryPos(2, gWorldMapOamEntries[gNodeKind], 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     AddMainOamEntriesAtEntryPos(0, gWorldMapDigitEntryList30, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
-    if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & 1) != 0) {
+    u16 maskedBits = gCurrentNodes[gSaveCache.mCourseIndex].mBits & 1;
+    if (maskedBits != 0) {
         u8 courseBit = 1;
         u32 courseBits = GetCourseLowBits(worldIndex, courseIndex);
         u8 rememberedBits = 0;
@@ -2345,7 +2350,8 @@ u32 ComputeSecondTotalAndCombineFlags(void) {
         entry = gWorldMapTables[worldIndex].mPaths;
         for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             if ((entry->mBits & 2) != 0) {
-                if ((u8) (gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
+                u8 maskedBits = gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80;
+                if (maskedBits != 0) {
                     secondTotal += entry->mRequiredCount;
                 }
                 requiredTotal += entry->mRequiredCount;
@@ -2386,13 +2392,15 @@ u32 CountFirstHighBitsAndCombineFlags(void) {
         for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             if ((entry->mBits & 1) != 0) {
                 bit0Count++;
-                if ((u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
+                u8 maskedBits = gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80;
+                if (maskedBits != 0) {
                     bit0HighSetCount++;
                 }
             }
             if (entry->mKind == 0x10) {
                 kind16Count++;
-                if ((u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
+                u8 maskedBits = gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80;
+                if (maskedBits != 0) {
                     kind16HighSetCount++;
                 }
             }
@@ -2423,11 +2431,13 @@ u32 CountSecondHighBitsAndCombineFlags(void) {
         for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
             if ((entry->mBits & 0xc0) == 0) {
                 topClearCount++;
-                if ((u8) (gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
+                u8 maskedBits = gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80;
+                if (maskedBits != 0) {
                     topClearHighSetCount++;
                 }
                 if ((entry->mBits & 2) != 0) {
-                    if ((u8) (gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
+                    u8 maskedBits = gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80;
+                    if (maskedBits != 0) {
                         bit1HighSetCount++;
                     }
                     bit1Count++;

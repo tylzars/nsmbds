@@ -55,7 +55,8 @@ s32 NodeMarkerProcess::TryInitOnCreate() {
 // World 7 maps to index 8 when bit 0x80 of the flags of its entry 6 is set; the world tables have nine entries.
 s32 RemapWorldIndex(s32 worldIndex) {
     if (worldIndex == 7) {
-        if ((u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[7][6] & 0x80) != 0) {
+        u8 maskedBits = gSaveCache.mFirstEntryFlags.mFlagsByEntry[7][6] & 0x80;
+        if (maskedBits != 0) {
             return 8;
         }
     }
@@ -446,7 +447,8 @@ u32 ComputeFlaggedPathMask(void) {
     s32 node;
     u32 worldIndex = gSaveCache.mWorldIndex;
     for (node = 0; node < nodeCount; node++) {
-        if ((u8) (gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][(u8) node] & 0x40) != 0) {
+        u8 maskedBits = gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][(u8) node] & 0x40;
+        if (maskedBits != 0) {
             mask = mask | (1 << node);
         }
     }

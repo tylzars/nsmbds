@@ -252,7 +252,8 @@ BOOL IsExitEligibleForRandomChoice(s32 worldIndex, WorldMapNodeExit *worldMapNod
     if ((worldMapNodeExit->mExitBits & 0x10) != 0) {
         return FALSE;
     }
-    if ((u8) (gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][worldMapNodeExit->mPathIndex] & 0x40) == 0) {
+    u8 maskedBits = gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][worldMapNodeExit->mPathIndex] & 0x40;
+    if (maskedBits == 0) {
         if (GetPathBits(worldIndex, worldMapNodeExit->mPathIndex, 1) != 0) {
             return FALSE;
         }
@@ -407,7 +408,8 @@ s32 WorldMap::TryInitOnCreate() {
         mIsScriptedTravelPending = 1;
         gIsCharacterModelDrawn = 0;
         u16 nodeBits = gCurrentNodes[gSaveCache.mCourseIndex].mBits;
-        if ((u16) (nodeBits & 2) != 0) {
+        u16 maskedBits = nodeBits & 2;
+        if (maskedBits != 0) {
             mScriptIndex = 1;
         } else if ((u16) (nodeBits & 4) != 0) {
             mScriptIndex = 2;
@@ -518,7 +520,8 @@ s32 WorldMap::TryInitOnCreate() {
             break;
         }
         u8 initialPathFlags = gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][initialRevealPathIndex];
-        if ((u8) (initialPathFlags & 0x80) == 0) {
+        u8 maskedBits = initialPathFlags & 0x80;
+        if (maskedBits == 0) {
             gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][initialRevealPathIndex] = initialPathFlags | 0xc0;
         }
     }
@@ -544,7 +547,8 @@ s32 WorldMap::TryInitOnCreate() {
             } else {
                 if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_FIRST_NODES_HIGH_SET) == 0 &&
                     (u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][kinokoNodeIndex] & 0x80) != 0) {
-                    if ((u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][kinokoNodeIndex] & 0x40) != 0) {
+                    u8 maskedBits = gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][kinokoNodeIndex] & 0x40;
+                    if (maskedBits != 0) {
                         mKinokoFlags[v3] = 2;
                     } else {
                         gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][kinokoNodeIndex] |= 0x20;
@@ -557,7 +561,8 @@ s32 WorldMap::TryInitOnCreate() {
             }
         } else {
             mKinokoIndex = v6;
-            if ((u16) (gSaveCache.mWorldFlags.mWords[worldIndex] & 0x1000) != 0) {
+            u16 maskedBits = gSaveCache.mWorldFlags.mWords[worldIndex] & 0x1000;
+            if (maskedBits != 0) {
                 if ((gWorldMapFlags & 0x100) != 0 && courseIndex == 0) {
                     mKinokoFlags[v3] = 15;
                     mIsKinokoRemovePending = 1;
@@ -566,7 +571,8 @@ s32 WorldMap::TryInitOnCreate() {
                     mKinokoFlags[v3] = 27;
                 }
             } else if ((gWorldMapFlags & 0x100) != 0) {
-                if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & 1) != 0) {
+                u16 maskedBits = gCurrentNodes[gSaveCache.mCourseIndex].mBits & 1;
+                if (maskedBits != 0) {
                     s32 valueMod100 = gTimeRemainingRoundedUp % 100;
                     for (v6 = 1; v6 < 10; v6++) {
                         if (v6 * 11 == valueMod100) {
@@ -634,8 +640,10 @@ s32 WorldMap::TryInitOnCreate() {
             mBuildingPos[buildingIndex].y = gCurrentBuildingPositions[v3].mPosY;
             mBuildingPos[buildingIndex].z = gCurrentBuildingPositions[v3].mPosZ;
             u8 buildingNodeFlags = gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][(u8) buildingNodeIndex];
-            if ((u8) (buildingNodeFlags & 0x80) != 0) {
-                if ((u8) (buildingNodeFlags & 0x10) != 0) {
+            u8 maskedBits = buildingNodeFlags & 0x80;
+            if (maskedBits != 0) {
+                u8 maskedBits = buildingNodeFlags & 0x10;
+                if (maskedBits != 0) {
                     mBuildings[buildingIndex].StartAnimation(1, 0, 0x1000, 0);
                     mBuildingFlags[buildingIndex] |= 0x44;
                 } else if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & 0x66) != 0 &&
@@ -658,7 +666,8 @@ s32 WorldMap::TryInitOnCreate() {
         mBridgePos.y = 0;
         mBridgePos.z = 0;
         mBridgeNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
-        if ((u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[7][6] & 0x40) != 0) {
+        u8 maskedBits = gSaveCache.mFirstEntryFlags.mFlagsByEntry[7][6] & 0x40;
+        if (maskedBits != 0) {
             mBridgeNsbmdAndNsbca.mFrameIndexCounter.mFramePosition =
                 mBridgeNsbmdAndNsbca.mFrameIndexCounter.GetFrameCount() << 12;
         }
@@ -687,9 +696,11 @@ s32 WorldMap::TryInitOnCreate() {
             if (revealPathIndex == 0) {
                 break;
             }
-            if ((u8) (gCurrentPaths[revealPathIndex].mBits & 2) == 0) {
+            u8 maskedBits = gCurrentPaths[revealPathIndex].mBits & 2;
+            if (maskedBits == 0) {
                 u8 pathFlags = gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][revealPathIndex];
-                if ((u8) (pathFlags & 0x80) == 0) {
+                u8 maskedBits = pathFlags & 0x80;
+                if (maskedBits == 0) {
                     gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][revealPathIndex] = pathFlags | 0x80;
                     mIsPathRevealPending = 1;
                 }
@@ -711,10 +722,12 @@ s32 WorldMap::TryInitOnCreate() {
         s32 pathNodeIndex = mMapNsbmdPtr->GetNodeIndexByName(nameBuffer);
         mPathNodeIndices[v3] = pathNodeIndex;
         if (pathNodeIndex >= 0) {
-            if ((u8) (gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][(u8) v3] & 0x40) != 0) {
+            u8 maskedBits = gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][(u8) v3] & 0x40;
+            if (maskedBits != 0) {
                 mPathAlphas[v3] = 30;
             } else {
-                if ((u8) (gCurrentPaths[(u8) v3].mBits & 1) != 0) {
+                u8 maskedBits = gCurrentPaths[(u8) v3].mBits & 1;
+                if (maskedBits != 0) {
                     mPathAlphas[v3] = 0;
                 } else {
                     mPathAlphas[v3] = 8;
@@ -1038,7 +1051,8 @@ s32 WorldMap::DrawObject() {
         mTreeNsbmd.DrawWithMatrixAndScale(&mapMatrix, &mScale);
     }
     for (index = 0; index < gCurrentNodeCount; index++) {
-        if ((u16) (gCurrentNodes[index].mBits & 8) != 0) {
+        u16 maskedBits = gCurrentNodes[index].mBits & 8;
+        if (maskedBits != 0) {
             if (mNodePointIndices[index] != 4) {
                 position.x = gCurrentNodePositionsAndReveals[index].mPosX << 12;
                 position.y = gCurrentNodePositionsAndReveals[index].mPosY << 12;
@@ -1213,7 +1227,8 @@ s32 WorldMap::AdvanceOnExecute() {
                         mBuildingFlags[index] = mBuildingFlags[index] & ~2;
                         mBuildingFlags[index] = mBuildingFlags[index] | 4;
                         mBuildings[index].StartAnimation(1, 0, 0x1000, 0);
-                        if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & 0x80) != 0) {
+                        u16 maskedBits = gCurrentNodes[gSaveCache.mCourseIndex].mBits & 0x80;
+                        if (maskedBits != 0) {
                             gCameraHorizontal = mCursorPos.x;
                             SetState(WORLD_MAP_STATE_BRIDGE);
                         }
@@ -1367,7 +1382,8 @@ void WorldMap::AdvanceInput() {
             }
             if (isExitMatch != 0) {
                 u8 pathIndex = nodeExit->mPathIndex;
-                if ((u8) ((worldRow + pathIndex)[0x138] & 0x80) != 0) {
+                u8 maskedBits = (worldRow + pathIndex)[0x138] & 0x80;
+                if (maskedBits != 0) {
                     mTakenExit = nodeExit;
                     mDirectionHoldTimer = 16;
                     gIsMapHandlersEnabled = 0;
@@ -1445,7 +1461,8 @@ void WorldMap::EnterTravel() {
     ((u8 *) &data_02085acc)[6] = pathIndex;
     mUnk_22ef = 0;
     s32 animationSpeed = mCharacterAnimationSpeed;
-    if ((u8) (gCurrentPaths[pathIndex].mBits & 4) != 0) {
+    u8 maskedBits = gCurrentPaths[pathIndex].mBits & 4;
+    if (maskedBits != 0) {
         mCharacterModels[mCharacterIndex].StartAnimation(3, 0);
         mAnimationFreezeFlags = 1;
         mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.mFramePosition = 0;
@@ -1627,7 +1644,8 @@ void WorldMap::AdvanceScriptedTravel() {
             if ((gWorldMapFlags & 0x200) == 0) {
                 startBuildingAnimation = 1;
             }
-            if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & 0x10) != 0) {
+            u16 maskedBits = gCurrentNodes[gSaveCache.mCourseIndex].mBits & 0x10;
+            if (maskedBits != 0) {
                 if ((gWorldMapFlags & 0x400) == 0) {
                     startBuildingAnimation = 1;
                 }
@@ -1668,7 +1686,8 @@ void WorldMap::AdvanceScriptedTravel() {
             }
             s32 nextWorldIndex = ComputeNextWorldIndex(gSaveCache.mWorldIndex);
             mScriptPairPtr = mScriptPairPtr + 2;
-            if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & 0x10) != 0) {
+            u16 maskedBits = gCurrentNodes[gSaveCache.mCourseIndex].mBits & 0x10;
+            if (maskedBits != 0) {
                 if ((gWorldMapFlags & 0x100) != 0) {
                     if ((gWorldMapFlags & 0x200) != 0 ||
                         (u16) (gSaveCache.mWorldFlags.mWords[nextWorldIndex] & 0x40) == 0) {
@@ -2118,7 +2137,8 @@ BOOL WorldMap::AdvancePathReveal() {
             s32 worldIndex = gSaveCache.mWorldIndex;
             if (gPathRevealAlphas[mPathRevealIndex] != 0) {
                 for (s32 i = 0; i < gCurrentPathCount; i++) {
-                    if ((u8) (gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][(u8) i] & 0x20) != 0) {
+                    u8 maskedBits = gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][(u8) i] & 0x20;
+                    if (maskedBits != 0) {
                         mPathAlphas[i] = gPathRevealAlphas[mPathRevealIndex];
                     }
                 }
@@ -2126,7 +2146,8 @@ BOOL WorldMap::AdvancePathReveal() {
                 s32 pathIndex;
                 s32 pathCount = gCurrentPathCount;
                 for (pathIndex = 0; pathIndex < pathCount; pathIndex++) {
-                    if ((u8) (gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][(u8) pathIndex] & 0x20) != 0) {
+                    u8 maskedBits = gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][(u8) pathIndex] & 0x20;
+                    if (maskedBits != 0) {
                         gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][(u8) pathIndex] =
                             gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][(u8) pathIndex] & ~0x20;
                         gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][(u8) pathIndex] =
@@ -2390,7 +2411,8 @@ void WorldMap::AdvanceScriptedCursor() {
     if (TryEnterRevealPathsState(gCameraHorizontal) != 0) {
         return;
     }
-    if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & 0x10) != 0) {
+    u16 maskedBits = gCurrentNodes[gSaveCache.mCourseIndex].mBits & 0x10;
+    if (maskedBits != 0) {
         SetState(WORLD_MAP_STATE_SCRIPTED_TRAVEL);
         return;
     }
@@ -2892,7 +2914,8 @@ BOOL WorldMap::TryEnterScriptedCursorOrTravelTimer() {
     s32 worldIndex = gSaveCache.mWorldIndex;
     u16 worldFlags = gSaveCache.mWorldFlags.mWords[worldIndex];
     s32 isScriptStarted = 0;
-    if ((u16) (worldFlags & 2) == 0) {
+    u16 maskedBits = worldFlags & 2;
+    if (maskedBits == 0) {
         gSaveCache.mWorldFlags.mWords[worldIndex] |= 2;
         mScriptIndex = 0;
         isScriptStarted = 1;
@@ -3092,7 +3115,8 @@ void WorldMap::RefreshNodePointIndices(s32 createEmitters) {
         WorldMapNode *recordPtr = &gCurrentNodes[i];
         u8 nodeKind = recordPtr->mKind;
         if (nodeKind == 23) {
-            if ((u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][nodeByte] & 0x80) != 0) {
+            u8 maskedBits = gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][nodeByte] & 0x80;
+            if (maskedBits != 0) {
                 mNodePointIndices[i] = 0;
             } else {
                 mNodePointIndices[i] = 4;
@@ -3125,7 +3149,8 @@ void WorldMap::RefreshNodePointIndices(s32 createEmitters) {
                 if (nodeExit->mDestinationNodeIndex == WORLD_MAP_NODE_EXIT_LIST_END) {
                     break;
                 }
-                if ((u8) (gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][nodeExit->mPathIndex] & 0x80) != 0) {
+                u8 maskedBits = gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][nodeExit->mPathIndex] & 0x80;
+                if (maskedBits != 0) {
                     pointIndex = 3;
                     if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_FIRST_NODES_HIGH_SET) != 0 &&
                         (u8) (nodeKind + 0xef) <= 2) {
@@ -3161,7 +3186,8 @@ void WorldMap::UpdateRevealObjects() {
         if (node->mKind == 23 || gCurrentNodes[i].mKind == 0) {
             continue;
         }
-        if ((u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][nodeByte] & 0x80) != 0) {
+        u8 maskedBits = gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][nodeByte] & 0x80;
+        if (maskedBits != 0) {
             continue;
         }
         pointIndex = 1;
@@ -3170,7 +3196,8 @@ void WorldMap::UpdateRevealObjects() {
             if (nodeExit->mDestinationNodeIndex == WORLD_MAP_NODE_EXIT_LIST_END) {
                 break;
             }
-            if ((u8) (gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][nodeExit->mPathIndex] & 0x80) != 0) {
+            u8 maskedBits = gSaveCache.mSecondEntryFlags.mFlagsByEntry[worldIndex][nodeExit->mPathIndex] & 0x80;
+            if (maskedBits != 0) {
                 pointIndex = 3;
                 break;
             }

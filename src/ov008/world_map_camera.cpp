@@ -59,7 +59,8 @@ void SetNodeKindFromNode(s32 a, s32 nodeIndex) {
     u8 kind = gCurrentNodes[nodeIndex].mKind;
     u32 worldIndex = gSaveCache.mWorldIndex;
     if (nodeIndex == 0) {
-        if ((u16) (gSaveCache.mWorldFlags.mWords[worldIndex] & 0x1000) != 0) {
+        u16 maskedBits = gSaveCache.mWorldFlags.mWords[worldIndex] & 0x1000;
+        if (maskedBits != 0) {
             u8 entryFlags = gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][0];
             kind = 0x11;
             switch (entryFlags) {

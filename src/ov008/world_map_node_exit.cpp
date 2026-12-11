@@ -8,7 +8,8 @@ Process *CreateWorldMap(void) {
 
 BOOL WorldMapNodeExit::IsDestinationNodeBitsMatching() {
     u16 nodeBits = gCurrentNodes[mDestinationNodeIndex].mBits;
-    if ((u16) (nodeBits & 8) == 0) {
+    u16 maskedBits = nodeBits & 8;
+    if (maskedBits == 0) {
         return FALSE;
     }
     if ((u16) (nodeBits & 1) == 0) {
@@ -24,8 +25,10 @@ BOOL WorldMapNodeExit::IsExitAndPathBitsMatching() {
     if ((mExitBits & 0x10) != 0) {
         return FALSE;
     }
-    if ((u8) (gSaveCache.mSecondEntryFlags.mFlagsByEntry[gSaveCache.mWorldIndex][mPathIndex] & 0x40) == 0) {
-        if ((u8) (gCurrentPaths[mPathIndex].mBits & 1) != 0) {
+    u8 maskedBits = gSaveCache.mSecondEntryFlags.mFlagsByEntry[gSaveCache.mWorldIndex][mPathIndex] & 0x40;
+    if (maskedBits == 0) {
+        u8 maskedBits = gCurrentPaths[mPathIndex].mBits & 1;
+        if (maskedBits != 0) {
             return FALSE;
         }
     }
