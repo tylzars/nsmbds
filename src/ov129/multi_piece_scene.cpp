@@ -37,7 +37,7 @@ inline MultiPieceSceneFn MultiPieceScene::GetAdvanceDealThenCountdownFunc() {
     return &MultiPieceScene::AdvanceDealThenCountdown;
 }
 
-KindTableRecord data_ov129_0211a78c = {{CreateMultiPieceScene, 0x17f, 0x17f}, 2, 6, gMultiPieceSceneArchiveSlotList};
+KindTableRecord gKindRecord383 = {{CreateMultiPieceScene, 0x17f, 0x17f}, 2, 6, gMultiPieceSceneArchiveSlotList};
 
 inline MultiPieceSceneFn MultiPieceScene::GetAdvanceTimerThenShowResultFunc() {
     return &MultiPieceScene::AdvanceTimerThenShowResult;

@@ -366,7 +366,7 @@ void MultiCharacter::AdvanceRiseOffscreen() {
 }
 
 void (*gContactCallback)(MultiCharacter *a, MultiCharacter *b);
-s32 data_ov129_0211875c = 0x180;
+s32 gUnreadCharacterScaleRootProduct = 0x180;
 s32 *gIndicator = gIndicatorEntry;
 
 void MultiCharacter::StartLowerOffscreen() {
@@ -913,6 +913,6 @@ void RefreshLaunchAndGravity(s32 speedScale) {
     gCharacterGravity = ((s64) gCharacterGravityPerScale * speedScale + 0x800) >> 12;
     gCharacterLaunchVelocityY = ((s64) scaleRoot * 19456 + 0x800) >> 12;
     gCharacterLaunchVelocityXPerPixel = ((s64) scaleRoot * 512 + 0x800) >> 12;
-    data_ov129_0211875c = ((s64) scaleRoot * 384 + 0x800) >> 12;
+    gUnreadCharacterScaleRootProduct = ((s64) scaleRoot * 384 + 0x800) >> 12;
     gCharacterRequestLaunchVelocityY = ((s64) scaleRoot * 20480 + 0x800) >> 12;
 }

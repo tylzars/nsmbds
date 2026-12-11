@@ -447,7 +447,7 @@ void MultiChainScene::EnterNopTargetUntouchedHandler() {
 void MultiChainScene::NopTargetUntouchedHandler() {}
 
 s32 MultiChainScene::AdvanceOnExecute() {
-    data_ov129_02121edc += 2048;
+    gUnreadMultiChainExecuteSum += 2048;
     (this->*mHandlerFunc)();
     for (s32 i = 0; i < gMultiChainCount; i++) {
         mChains[i].UpdateSpeedAndHandlerFunc();
@@ -823,7 +823,7 @@ void MultiChain::UpdateSegmentAngles() {
     func_ov129_020e2288_inline(&mSegmentPos[0], (*((PlaneVector *) (&mSegmentPos[0]) + 1)).ComputeSum(&headOffset.mX));
 }
 
-u16 data_ov129_02121edc;
+u16 gUnreadMultiChainExecuteSum;
 s16 gMultiMoveKind;
 u16 gMultiSharedAppearanceBits;
 u16 gMultiSharedAppearanceIndices[4];

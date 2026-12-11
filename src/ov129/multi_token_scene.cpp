@@ -65,9 +65,8 @@ static inline s32 func_ov129_020c69f4_inline(s32 touchIndex) {
 const Unk02115078 gMultiWrongFigureFrameOrder = {0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 2, 1, 0};
 s32 gMultiTokenSceneArchiveSlots[2] = {0x22, 0x2f};
 s32 gMultiTokenSceneArchiveSlotList[2] = {0x22, 0x2f};
-KindTableRecord data_ov129_02118e0c = {{CreateMultiTokenScene, 0x16b, 0x16b}, 1, 0xa, gMultiTokenSceneArchiveSlotList};
-KindTableRecord data_ov129_02118e20 = {
-    {CreateMultiTokenSceneKind362, 0x16a, 0x16a}, 1, 0xa, gMultiTokenSceneArchiveSlots};
+KindTableRecord gKindRecord363 = {{CreateMultiTokenScene, 0x16b, 0x16b}, 1, 0xa, gMultiTokenSceneArchiveSlotList};
+KindTableRecord gKindRecord362 = {{CreateMultiTokenSceneKind362, 0x16a, 0x16a}, 1, 0xa, gMultiTokenSceneArchiveSlots};
 
 Process *CreateMultiTokenSceneKind362() {
     return new MultiTokenScene();

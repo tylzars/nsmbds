@@ -1365,7 +1365,7 @@ extern s32 gCharacterLaunchVelocityY;
 
 extern s32 gCharacterGravity;
 
-extern s32 data_ov129_0211875c;
+extern s32 gUnreadCharacterScaleRootProduct;
 
 extern s32 gAppearPosY;
 
@@ -1379,7 +1379,7 @@ extern void *gRiseSwayMarkerEntries[];
 extern void *gIconEntryLists[];
 extern const s16 gMultiMoveKindByLatestValue[];
 extern const s32 gMultiChainCountByLatestValue[];
-extern u16 data_ov129_02121edc;
+extern u16 gUnreadMultiChainExecuteSum;
 extern u16 gMultiSharedAppearanceBits;
 extern u16 gMultiSharedAppearanceIndices[];
 extern u16 gMultiAppearanceByIndex[];

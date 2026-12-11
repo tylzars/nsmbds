@@ -905,15 +905,15 @@ u8 *gBallImageFrameCountsByGroup[5] = {gBallMovingImageFrameCounts, gBallImageFr
                                        gBallImageFrameCountsOfGroup2, gBallRemovalImageFrameCounts,
                                        gBallMissedImageFrameCounts};
 void *gBallImageTable[48] = {
-    data_ov129_02120e80,  data_ov129_02120e78,  data_ov129_02120e70,  data_ov129_02120e68,  gPieceEntry4,
+    gBallImage0,          gBallImage1,          gBallImage2,          gBallImage3,          gPieceEntry4,
     gPieceEntry5,         gPieceEntry6,         gPieceEntry7,         gPieceEntry8,         gPieceEntry9,
     gPieceEntry10,        gPieceEntry11,        gPieceEntry12,        gPieceEntry13,        gPieceEntry14,
     gPieceEntry15,        gPieceEntry16,        gPieceEntry17,        gPieceEntry18,        gPieceEntry19,
-    gPieceImage20Entries, gPieceImage21Entries, gPieceImage22Entries, gPieceImage23Entries, data_ov129_02120fc4,
-    data_ov129_021210b4,  data_ov129_02121054,  data_ov129_02120f64,  data_ov129_02120f94,  data_ov129_02120ecc,
-    data_ov129_02120ed4,  data_ov129_02120eac,  data_ov129_02120ec4,  data_ov129_02120e9c,  data_ov129_02120ea4,
-    data_ov129_02120e94,  data_ov129_02120eb4,  data_ov129_02120ee4,  data_ov129_02120ef4,  data_ov129_02120edc,
-    data_ov129_02120ebc,  data_ov129_02120f04,  data_ov129_02120f14,  data_ov129_021211a4,  data_ov129_0212100c,
+    gPieceImage20Entries, gPieceImage21Entries, gPieceImage22Entries, gPieceImage23Entries, gBallImage24,
+    gBallImage25,         gBallImage26,         gBallImage27,         gBallImage28,         gBallImage29,
+    gBallImage30,         gBallImage31,         gBallImage32,         gBallImage33,         gBallImage34,
+    gBallImage35,         gBallImage36,         gBallImage37,         gBallImage38,         gBallImage39,
+    gBallImage40,         gBallImage41,         gBallImage42,         gBallImage43,         gBallImage44,
     gBallImage45,         gBallImage46,         gBallImage47};
 
 inline PaddleBallSceneIndexFn PaddleBallScene::AdvanceMoveAndLandFunc() {
