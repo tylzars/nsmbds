@@ -68,7 +68,7 @@ BOOL ModelProjectile::DrawKindModelAfterFirstCall() {
     if (mDrawFuncStep == 0) {
         mDrawFuncStep = mDrawFuncStep + 1;
     } else {
-        ((Transient *) this)->DrawWithKindModelInPool();
+        DrawWithKindModelInPool();
     }
     return TRUE;
 }

@@ -51,13 +51,13 @@ BOOL HorizontalQuadMover::AdvanceHiddenState(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        ((TileFollowerPlatform *) this)->StartScaleShrink();
+        StartScaleShrink();
         mLine.RemoveFromList();
     } else if (step == -1) {
         mOffsetX = 0;
         mVelocityX = 0;
         mFacing = mStartLimitIndex;
-        ((TileFollowerPlatform *) this)->StartScaleWave();
+        StartScaleWave();
     } else if ((gFlags & mFlagMask) != 0) {
         SetCurrentFunc(&HorizontalQuadMover::AdvanceMovingState, 0);
     }
@@ -137,7 +137,7 @@ s32 HorizontalQuadMover::TryInitOnCreate() {
     mDrawOffset.y = 0x8000;
     mDrawOffset.z = 0;
     mThreePartQuad.SetupWithFlipBits(0);
-    ((TileFollowerPlatform *) this)->ResetScale();
+    ResetScale();
     s32 halfLength = lengthUnits << 15;
     mHalfLength = halfLength;
     mOverlapBox.mOffsetX = halfLength;
@@ -168,13 +168,13 @@ s32 HorizontalQuadMover::TryInitOnCreate() {
     mFlagGated = flagGated;
     if (flagGated != 0) {
         if ((gCreationFlagMask.mUnk_00 & gFlags) != 0) {
-            ((TileFollowerPlatform *) this)->SetScaleFull();
+            SetScaleFull();
             SetCurrentFunc(&HorizontalQuadMover::AdvanceMovingState, 0);
         } else {
             SetCurrentFunc(&HorizontalQuadMover::AdvanceHiddenState, 0);
         }
     } else {
-        ((TileFollowerPlatform *) this)->SetScaleFull();
+        SetScaleFull();
         SetCurrentFunc(&HorizontalQuadMover::AdvanceMovingState, 0);
     }
     return 1;
@@ -185,7 +185,7 @@ BOOL HorizontalQuadMover::AdvanceNormalState() {
         return TRUE;
     }
     AdvanceCurrentFunc(0);
-    ((TileFollowerPlatform *) this)->AdvanceScale();
+    AdvanceScale();
     mLine.mOffset.mX = mHalfLength + mOffsetX;
     mLine.mOffset.mY = 0;
     mCenterOffset = Vector(mHalfLength + mOffsetX, 0, 0);

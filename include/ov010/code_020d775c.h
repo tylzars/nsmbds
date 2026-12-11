@@ -29,6 +29,7 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual s32 ReactToHazard();
     virtual void RequestEndOnEvent(ReactiveObject *taker);
+    void SetCreatorId(void *creatorId);
     void StartDropFall(s32 facing, u8 b);
     void DrawExtraEntry();
     BOOL SetCurrentFunc(CoinFn *newFuncEntry);

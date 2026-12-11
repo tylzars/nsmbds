@@ -1076,6 +1076,9 @@ struct ScreenPoint {
 class MissileTarget {
 public:
     virtual BOOL TryContactMissile(Missile *a) = 0;
+    void AddToTargetList();
+
+    /* 04 */ MissileTarget *mNext;
 };
 
 class Supply : public MissileTarget {
@@ -1096,10 +1099,8 @@ public:
     void EnterReadyState();
     void NopHandler();
     void EnterNopState();
-    void AddToTargetList();
     void SetPool(s32 supplyCount);
 
-    /* 04 */ Supply *mNext;
     /* 08 */ SupplyFn mHandlerFunc;
     /* 10 */ FrameSequence mSequence;
     /* 48 */ FrameSequence mHintSequence;
@@ -1191,7 +1192,6 @@ public:
     void InitModelsAndSequences(s32 playerIndex);
     void SetMaterialPalette(NNSG3dRS *renderState);
 
-    /* 004 */ u8 pad_004[0x4];
     /* 008 */ ThrowerFn mHandlerFunc;
     /* 010 */ ModelRenderDefaultScaleBlend mBodyModel;
     /* 0dc */ ModelRenderDefaultScaleBlend mHeadModel;
@@ -1344,7 +1344,7 @@ extern s32 gIsHintActive;
 
 extern s32 gSupplyCount;
 
-extern Supply *gTargetListHead;
+extern MissileTarget *gTargetListHead;
 
 extern s32 gCharacterRequestLaunchVelocityY;
 

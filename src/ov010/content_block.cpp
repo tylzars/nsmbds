@@ -2,6 +2,7 @@
 #include "main/code_020119e8.h"
 #include "ov010/code_02108bec.h"
 #include "ov010/code_020ced44.h"
+#include "ov010/code_020d775c.h"
 #include "ov000/reactive_object.h"
 #include "main/code_02025a44.h"
 #include "autoload_2/process_create_delete.h"
@@ -201,7 +202,7 @@ void ContentBlock::UpdateContentCreation() {
     Process *createdObject =
         CreateWithStartValues(PROCESS_KIND_COIN, ((mContentRemaining - 1) << 4) | 7, &position, NULL, NULL, NULL);
     if (createdObject != NULL) {
-        createdObject->SetCoinCreatorId((void *) mId);
+        ((Coin *) createdObject)->SetCreatorId((void *) mId);
     }
     mContentRemaining--;
 }

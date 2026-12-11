@@ -183,6 +183,12 @@ public:
     s32 ScaleForTinyPower(s32 value);
     void SetPosXY(Vector *point);
     BOOL RemoveLifeOnce();
+    void RemoveCoinsCreateSecondPickupCoin(BOOL a, BOOL b);
+    BOOL ComputeStrikeSideFlag(s32 a, s32 b, s32 c, u8 d, u8 e);
+    BOOL IsLeftKeyDownWrapper();
+    BOOL IsRightKeyDownWrapper();
+    BOOL IsRightKeyDown();
+    BOOL IsLeftKeyDown();
     void ClearOwnSoundRequest();
     void RequestSoundForCurrentSlot(s32 request);
     void StopSequenceForCurrentSlot(s32 sequenceId);

@@ -620,7 +620,7 @@ void Thrower::InitModelsAndSequences(s32 playerIndex) {
     mAimMarkerSequence.mScreenGap = GetScreenGap();
     mAimMarkerSequence.mPriorityOverride = 0;
     mEmptyWarningRemaining = 0;
-    ((Supply *) this)->AddToTargetList();
+    AddToTargetList();
     ResetPosAndAmmo();
     RefreshModelMatrix();
 }
@@ -1162,7 +1162,7 @@ Vec3 gTeamStartPositions[4] = {
     {0x40000, 0xa0000, 0},
 };
 const s32 gPlayerTexPlttOffsets[4] = {2, 0, 6, 4};
-Supply *gTargetListHead;
+MissileTarget *gTargetListHead;
 static s32 data_ov129_unused_14[2] = {1, 1}; // no code reads it; the link drops it
 const s32 gTeamRowTwoPlayers[4] = {0, 1, 2, 3};
 s32 gModelTexPltt;
@@ -1223,12 +1223,12 @@ const u16 gShadowVertices[24] = {0xff00, 0,      0, 0xff4b, 0x5a, 0, 0xff4b, 0xf
 static s32 data_ov129_unused_05[2] = {1, 1}; // no code reads it; the link drops it
 
 BOOL Missile::TryContactTargets() {
-    Supply *supplyPtr = gTargetListHead;
-    while (supplyPtr != NULL) {
-        if (supplyPtr->TryContactMissile(this) != 0) {
+    MissileTarget *targetPtr = gTargetListHead;
+    while (targetPtr != NULL) {
+        if (targetPtr->TryContactMissile(this) != 0) {
             return TRUE;
         }
-        supplyPtr = supplyPtr->mNext;
+        targetPtr = targetPtr->mNext;
     }
     return FALSE;
 }
@@ -1361,9 +1361,9 @@ void DrawMissiles() {
     }
 }
 
-void Supply::AddToTargetList() {
-    Supply **linkPtr = &gTargetListHead;
-    Supply *nodePtr = gTargetListHead;
+void MissileTarget::AddToTargetList() {
+    MissileTarget **linkPtr = &gTargetListHead;
+    MissileTarget *nodePtr = gTargetListHead;
     while (nodePtr != NULL) {
         if (nodePtr == this) {
             break;

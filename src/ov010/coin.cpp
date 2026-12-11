@@ -906,8 +906,8 @@ s32 Coin::DrawObject() {
 
 void Coin::AdvanceVisualsAfterMove() {}
 
-void Process::SetCoinCreatorId(void *creatorId) {
-    ((Coin *) this)->mCreatorId = creatorId;
+void Coin::SetCreatorId(void *creatorId) {
+    mCreatorId = creatorId;
 }
 
 void Coin::StartDropFall(s32 facing, u8 b) {

@@ -2778,7 +2778,7 @@ BOOL SlotPlayer::AdvanceDefaultAction(s32 funcArgument) {
         default:
             DecrementByteUnlessZero(&mDefaultActionTimer);
             if ((mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) != 0) {
-                if (((ReactiveObject *) this)->IsRightKeyDownWrapper() != 0) {
+                if (IsRightKeyDownWrapper() != 0) {
                     mRightKeyFrames++;
                     if (mRightKeyFrames > 10) {
                         mRightKeyFrames = 10;
@@ -2786,7 +2786,7 @@ BOOL SlotPlayer::AdvanceDefaultAction(s32 funcArgument) {
                 } else {
                     mRightKeyFrames = 0;
                 }
-                if (((ReactiveObject *) this)->IsLeftKeyDownWrapper() != 0) {
+                if (IsLeftKeyDownWrapper() != 0) {
                     mLeftKeyFrames++;
                     if (mLeftKeyFrames > 10) {
                         mLeftKeyFrames = 10;
@@ -5235,7 +5235,7 @@ void SlotPlayer::StartDeath() {
     RequestPauseOtherSlotObjects();
     gIsSoundRequestSkippedForSlot[slot] = 1;
     if (GetSlotLivesRemaining(slot) > 1) {
-        ((ReactiveObject *) this)->RemoveCoinsCreateSecondPickupCoin(1, 0);
+        RemoveCoinsCreateSecondPickupCoin(1, 0);
     }
     mPower = 0;
 }
@@ -6741,10 +6741,8 @@ void SlotPlayer::StartBigWalkAnimation(s32 animationSpeed) {
 }
 
 void SlotPlayer::StartBigWalkOrBigWaitAnimation(s32 blendFlag, s32 animationSpeed) {
-    if ((((ReactiveObject *) this)->IsRightKeyDown() != 0 &&
-         (mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED) == 0) ||
-        (((ReactiveObject *) this)->IsLeftKeyDown() != 0 &&
-         (mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED) == 0)) {
+    if ((IsRightKeyDown() != 0 && (mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED) == 0) ||
+        (IsLeftKeyDown() != 0 && (mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED) == 0)) {
         if (mAnimationIndex != PLAYER_ANIMATION_BIG_WALK) {
             StartBigWalkAnimation(animationSpeed);
         } else {
@@ -6756,10 +6754,8 @@ void SlotPlayer::StartBigWalkOrBigWaitAnimation(s32 blendFlag, s32 animationSpee
 }
 
 void SlotPlayer::StartWalkRunOrWaitAnimation(s32 blendFlag, s32 animationSpeed) {
-    if ((((ReactiveObject *) this)->IsRightKeyDown() != 0 &&
-         (mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED) == 0) ||
-        (((ReactiveObject *) this)->IsLeftKeyDown() != 0 &&
-         (mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED) == 0)) {
+    if ((IsRightKeyDown() != 0 && (mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED) == 0) ||
+        (IsLeftKeyDown() != 0 && (mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED) == 0)) {
         if ((mUnk_77c & PLAYER_FLAG_CARRYING) != 0) {
             mUnk_bae = 1;
             if (mAnimationIndex != PLAYER_ANIMATION_CARRY_WALK) {
@@ -7620,10 +7616,8 @@ BOOL SlotPlayer::AdvanceFacingReversal(s32 handlerArgument) {
                 s32 speed = mMoveSpeed;
                 s32 absoluteSpeed = speed < 0 ? -speed : speed;
                 if ((contactFlags & 0x4000) != 0) {
-                    if ((speed <= -0x2800 && ((ReactiveObject *) this)->IsRightKeyDown() != 0 &&
-                         mFacing == FACING_RIGHT) ||
-                        (mMoveSpeed >= 0x2800 && ((ReactiveObject *) this)->IsLeftKeyDown() != 0 &&
-                         mFacing == FACING_LEFT)) {
+                    if ((speed <= -0x2800 && IsRightKeyDown() != 0 && mFacing == FACING_RIGHT) ||
+                        (mMoveSpeed >= 0x2800 && IsLeftKeyDown() != 0 && mFacing == FACING_LEFT)) {
                         mUnk_7b1 = 1;
                         StartAnm(PLAYER_ANIMATION_TURN, 0, 0, 0x1000, 0);
                         mCurrentFuncStep++;
@@ -9506,7 +9500,7 @@ BOOL SlotPlayer::AdvanceKnockBackLight(s32 recordArgument) {
     switch (mCurrentFuncStep) {
         case 0:
             mCurrentFuncStep++;
-            ((ReactiveObject *) this)->RemoveCoinsCreateSecondPickupCoin(0, 0);
+            RemoveCoinsCreateSecondPickupCoin(0, 0);
             UnlinkObjectIfLinked();
             mUnk_77c |= 2;
             mUnk_780 |= 0x400;
@@ -9641,7 +9635,7 @@ BOOL SlotPlayer::AdvanceKnockBackHeavy(s32 recordArgument) {
                 mVelocity.y = 0x2000;
                 losesUpToThreeCoins = 0;
             }
-            ((ReactiveObject *) this)->RemoveCoinsCreateSecondPickupCoin(0, losesUpToThreeCoins);
+            RemoveCoinsCreateSecondPickupCoin(0, losesUpToThreeCoins);
             if (func_ov010_021103b8_inline1() != 0) {
                 if (func_ov010_021103b8_inline2(this) == 0) {
                     mSecondInvulnerableTimer = 2;
@@ -10086,14 +10080,12 @@ BOOL SlotPlayer::IsLeftRightOrUpKeyDownOnGround() {
 }
 
 void StartReversalByKeyOrGroundMove(SlotPlayer *slotPlayer, s32 funcArgument, s32 unusedC, s32 unusedD) {
-    if (((ReactiveObject *) slotPlayer)->IsLeftKeyDown() != 0 && slotPlayer->mFacing != FACING_LEFT &&
-        slotPlayer->mMoveSpeed > 0) {
+    if (slotPlayer->IsLeftKeyDown() != 0 && slotPlayer->mFacing != FACING_LEFT && slotPlayer->mMoveSpeed > 0) {
         slotPlayer->mFacing = FACING_LEFT;
         slotPlayer->mRotation.mAngleY = slotPlayer->ComputeFacingAngle(0);
         slotPlayer->SetCurrentFunc(SlotPlayer::GetAdvanceFacingReversalFromStartReversalByKeyOrGroundMoveForLeftKey(),
                                    0);
-    } else if (((ReactiveObject *) slotPlayer)->IsRightKeyDown() != 0 && slotPlayer->mFacing != FACING_RIGHT &&
-               slotPlayer->mMoveSpeed < 0) {
+    } else if (slotPlayer->IsRightKeyDown() != 0 && slotPlayer->mFacing != FACING_RIGHT && slotPlayer->mMoveSpeed < 0) {
         slotPlayer->mFacing = FACING_RIGHT;
         slotPlayer->mRotation.mAngleY = slotPlayer->ComputeFacingAngle(1);
         slotPlayer->SetCurrentFunc(SlotPlayer::GetAdvanceFacingReversalFromStartReversalByKeyOrGroundMoveForRightKey(),
@@ -11914,9 +11906,9 @@ BOOL SlotPlayer::AdvanceTreeOrRopeClimb(s32 funcArgument) {
                 fallArgument.mJumpSpeed = 0;
                 if (mUnk_b54 == 1) {
                     s32 leapSpeed = (s32) (((s64) (*(Vector *) (s32) &mMoveDelta).x * 0x1800 + 0x800) >> 12);
-                    if (((ReactiveObject *) this)->IsLeftKeyDown() != 0) {
+                    if (IsLeftKeyDown() != 0) {
                         leapSpeed -= 0x1800;
-                    } else if (((ReactiveObject *) this)->IsRightKeyDown() != 0) {
+                    } else if (IsRightKeyDown() != 0) {
                         leapSpeed += 0x1800;
                     }
                     if (leapSpeed < 0) {
@@ -15089,7 +15081,7 @@ BOOL SlotPlayer::TryStartDamageReaction(ColliderObject *other, s32 knockBackSpee
                 if (power == 0 || power == 4) {
                     SetActionFunc(GetAdvanceDeathFromTryStartDamageReactionDefaultKindPower0Or4(), 0);
                 } else {
-                    ((ReactiveObject *) this)->RemoveCoinsCreateSecondPickupCoin(0, 0);
+                    RemoveCoinsCreateSecondPickupCoin(0, 0);
                     RequestPowerOneForListedPowers();
                     if (reactionKind == 1) {
                         StartKnockBack((SlotPlayer *) other, knockBackSpeedX, knockBackSpeedY);
@@ -15642,7 +15634,7 @@ void SlotPlayer::RefreshContactFlags(BOOL checkCrushAndDepth) {
                 slotPlayer->mWallJumpLeftTimer = 0;
             } else if ((tileSideBits & 0x20) != 0) {
                 slotPlayer->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_TILE_SIDE_LEFT;
-                if (((ReactiveObject *) slotPlayer)->IsLeftKeyDown() != 0) {
+                if (slotPlayer->IsLeftKeyDown() != 0) {
                     if (slotPlayer->mVelocity.y < 0) {
                         slotPlayer->mWallJumpLeftTimer = 0x10;
                     }
@@ -15654,7 +15646,7 @@ void SlotPlayer::RefreshContactFlags(BOOL checkCrushAndDepth) {
                 slotPlayer->mWallJumpRightTimer = 0;
             } else if ((tileSideBits & 0x10) != 0) {
                 slotPlayer->mContactFlags |= SLOT_PLAYER_STATE_CONTACT_FLAG_TILE_SIDE_RIGHT;
-                if (((ReactiveObject *) slotPlayer)->IsRightKeyDown() != 0) {
+                if (slotPlayer->IsRightKeyDown() != 0) {
                     if (slotPlayer->mVelocity.y < 0) {
                         slotPlayer->mWallJumpRightTimer = 0x10;
                     }
@@ -16376,7 +16368,7 @@ BOOL SlotPlayer::TryApplyBlueShellSlideSpeed(s32 moveSpeed, s32 enableKindTwoBra
             return TRUE;
         case 2:
             if (enableKindTwoBranch != 0) {
-                ((ReactiveObject *) this)->RemoveCoinsCreateSecondPickupCoin(0, 0);
+                RemoveCoinsCreateSecondPickupCoin(0, 0);
                 mTargetSpeed = 0;
                 mMoveSpeed = mMoveSpeed >> 1;
                 if (func_ov010_021007b4_inline(this, GetAdvanceBlueShellSlideFromTryApplyBlueShellSlideSpeedThird()) ==
@@ -18119,11 +18111,11 @@ BOOL SlotPlayer::AdvanceOnExecute() {
     mUnk_774 = 0;
     if (mFacingReversalSpeed != 0) {
         if (mFacingReversalSpeed < 0) {
-            if (((ReactiveObject *) this)->IsLeftKeyDown() == 0) {
+            if (IsLeftKeyDown() == 0) {
                 mFacingReversalSpeed = 0;
             }
         } else {
-            if (((ReactiveObject *) this)->IsRightKeyDown() == 0) {
+            if (IsRightKeyDown() == 0) {
                 mFacingReversalSpeed = 0;
             }
         }

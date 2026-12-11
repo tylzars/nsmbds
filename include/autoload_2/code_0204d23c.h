@@ -102,7 +102,6 @@ public:
     static ProcessVoidS32ArgFn ProcessDeleteResultFunc();
     Process *GetParent();
     void RequestEnd();
-    void SetCoinCreatorId(void *creatorId);
     void RequestEndUnlessFlying();
     void StartMovingAwayFromAnchor();
     s32 AdvanceListMembership();

@@ -262,7 +262,6 @@ public:
     void UpdateVelocityY();
     void AddOffsetToPos(Vector *offset);
     void UpdatePos();
-    void DrawWithKindModelInPool();
 
     /* 04 */ TransientFn mDrawFunc;
     /* 0c */ TransientFn mCurrentFunc;
@@ -328,6 +327,7 @@ public:
     BOOL SetDrawFunc(ModelProjectileFn newFunc);
     void Draw();
     void RemoveFromPool();
+    void DrawWithKindModelInPool();
     BOOL SetupWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale,
                            s32 rotationAddress);
     BOOL SetupWithDirection(s32 kind, Vector *startPos, s32 startValue, u8 direction, s32 scaleAddress);
@@ -402,7 +402,7 @@ public:
     virtual ~ModelProjectilePool();
     void ReleaseKindModels();
     void UpdateModelProjectiles();
-    void DrawWithKindModel(Transient *projectile);
+    void DrawWithKindModel(ModelProjectile *projectile);
     void DrawModelProjectiles();
     BOOL AddWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale, s32 rotationAddress);
     BOOL AddWithDirection(s32 kind, Vector *startPos, s32 startValue, u8 direction, s32 scaleAddress);
@@ -803,6 +803,11 @@ public:
     virtual ~ThreePartQuadObject();
     virtual s32 TryInitOnCreate();
     virtual BOOL TryCreateModelsOrLocateTexture();
+    void SetScaleFull();
+    void StartScaleShrink();
+    void StartScaleWave();
+    void AdvanceScale();
+    void ResetScale();
 
     /* 3f4 */ ThreePartQuad mThreePartQuad;
     /* 428 */ s16 mScaleValue;

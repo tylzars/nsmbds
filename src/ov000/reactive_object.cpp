@@ -1386,7 +1386,7 @@ u32 AddStrikeAtTile(s32 strikeX, s32 strikeY) {
     return 0;
 }
 
-BOOL ReactiveObject::ComputeStrikeSideFlag(s32 a, s32 slotObjectX, s32 c, u8 d, u8 e) {
+BOOL SlotPlayerState::ComputeStrikeSideFlag(s32 a, s32 slotObjectX, s32 c, u8 d, u8 e) {
     BOOL result;
     if (gWrapLevel == 1) {
         slotObjectX &= gWrapMask;
@@ -1403,7 +1403,7 @@ BOOL ReactiveObject::ComputeStrikeSideFlag(s32 a, s32 slotObjectX, s32 c, u8 d, 
         }
     } else if (e == 0) {
         return result;
-    } else if (((SlotPlayer *) this)->mPower == 0 && c == 2) {
+    } else if (mPower == 0 && c == 2) {
         if (a < slotObjectX + gStrikeCompareOffsetXByFacing[mFacing]) {
             result = TRUE;
         }
@@ -1413,7 +1413,7 @@ BOOL ReactiveObject::ComputeStrikeSideFlag(s32 a, s32 slotObjectX, s32 c, u8 d, 
     return result;
 }
 
-static inline s32 func_ov000_0209e7d0_inline(ReactiveObject *object) {
+static inline s32 func_ov000_0209e7d0_inline(SlotPlayerState *object) {
     if (gInvincibleTimers[object->mOwnerSlot] != 0) {
         return 1;
     }
@@ -1429,7 +1429,7 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 c, s32 tableKind, u8 e, u8 f, s8 
     u32 k6;
     u32 k5;
     u32 originalTileCode;
-    ReactiveObject *slotObject;
+    SlotPlayer *slotObject;
     Vector *slotObjectPos;
     CreatedObjectView *createdObject;
     u16 tileValue;
@@ -1447,7 +1447,7 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 c, s32 tableKind, u8 e, u8 f, s8 
     k5 = (h << 24) & 0x3000000;
     k6 = e << 18;
     originalTileCode = c;
-    slotObject = (ReactiveObject *) GetObjectBySlot(slot);
+    slotObject = GetObjectBySlot(slot);
     slotObjectPos = &slotObject->mPos;
     r = slotObject->ComputeStrikeSideFlag(unwrappedPosX + 0x8000, slotObjectPos->x, e, h, 0);
     if (tableKind == 1) {
@@ -1496,7 +1496,7 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 c, s32 tableKind, u8 e, u8 f, s8 
                 break;
         }
     }
-    if (((SlotPlayer *) slotObject)->mPower == SLOT_PLAYER_STATE_POWER_TINY && k3 == 0) {
+    if (slotObject->mPower == SLOT_PLAYER_STATE_POWER_TINY && k3 == 0) {
         gTileMapView->WriteTileValueFromTable(posX >> 12, -(posY >> 12), 0x13, tileValue);
     } else {
         gTileMapView->WriteTileValueFromTable(posX >> 12, -(posY >> 12), 0, 0);
@@ -1645,7 +1645,7 @@ static inline BOOL func_0209e13c_inline(void) {
     return gLinkSessionKind != 0;
 }
 
-void ReactiveObject::RemoveCoinsCreateSecondPickupCoin(BOOL a, BOOL removesUpToThree) {
+void SlotPlayerState::RemoveCoinsCreateSecondPickupCoin(BOOL a, BOOL removesUpToThree) {
     u32 removedCoinCount;
     u8 ownerSlot;
     s32 collectedCoinCount;
@@ -1677,7 +1677,7 @@ void ReactiveObject::RemoveCoinsCreateSecondPickupCoin(BOOL a, BOOL removesUpToT
     coinPos.x &= gWrapMask;
     coinPos.y = mPos.y;
     coinPos.z = 0x80000;
-    if (((SlotPlayer *) this)->mPower == SLOT_PLAYER_STATE_POWER_TINY || ((SlotPlayer *) this)->mPower == 0) {
+    if (mPower == SLOT_PLAYER_STATE_POWER_TINY || mPower == 0) {
         coinPos.y -= 0x10000;
     }
     facingBit = (s64) mFacing << 31;

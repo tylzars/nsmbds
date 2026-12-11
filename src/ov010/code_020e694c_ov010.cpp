@@ -52,7 +52,7 @@ ModelProjectileFn gKindSetupTable[5] = {&ModelProjectile::SetupFirstKind, &Model
                                         &ModelProjectile::SetupFifthKind};
 
 BOOL ModelProjectile::DrawKindModel() {
-    ((Transient *) this)->DrawWithKindModelInPool();
+    DrawWithKindModelInPool();
     return TRUE;
 }
 
@@ -404,8 +404,8 @@ void ModelProjectilePool::DrawModelProjectiles() {
     }
 }
 
-void ModelProjectilePool::DrawWithKindModel(Transient *projectile) {
-    mKindModels[projectile->mPoolIndex]->DrawProjectileModel((s32) projectile);
+void ModelProjectilePool::DrawWithKindModel(ModelProjectile *projectile) {
+    mKindModels[projectile->mKindModelIndex]->DrawProjectileModel((s32) projectile);
 }
 
 void ModelProjectilePool::UpdateModelProjectiles() {
@@ -441,7 +441,7 @@ void DrawModelProjectilePool(void) {
     gModelProjectilePool->DrawModelProjectiles();
 }
 
-void Transient::DrawWithKindModelInPool() {
+void ModelProjectile::DrawWithKindModelInPool() {
     gModelProjectilePool->DrawWithKindModel(this);
 }
 

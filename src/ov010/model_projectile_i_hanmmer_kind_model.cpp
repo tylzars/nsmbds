@@ -62,7 +62,7 @@ extern "C" const BoundsRect gSecondKindBoundsRect = {0, 0x8000, 0x8000, 0x8000};
 extern "C" const ColliderParams gSecondKindColliderParams = {0, 0, 0x4000, 0x4000, 4, 0, 1, 0, 0, NULL};
 
 BOOL ModelProjectile::DrawSecondKindModel() {
-    ((Transient *) this)->DrawWithKindModelInPool();
+    DrawWithKindModelInPool();
     return TRUE;
 }
 

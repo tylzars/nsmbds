@@ -49,11 +49,6 @@ public:
     BOOL IsPlayerOnLine();
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(TileFollowerPlatformFn newFunc, s32 funcArgument);
-    void SetScaleFull();
-    void StartScaleShrink();
-    void StartScaleWave();
-    void AdvanceScale();
-    void ResetScale();
 
     /* 430 */ AngleLine mLine;
     /* 4a0 */ TileFollower mTileFollower;

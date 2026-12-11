@@ -2,6 +2,7 @@
 #include "ov000/code_020abcfc.h"
 #include "ov000/code_020ab18c.h"
 #include "ov000/code_020c341c.h"
+#include "ov011/slot_player_state.h"
 #include "main/code_02025a44.h"
 #include "ov010/code_02108bec.h"
 #include "autoload_2/code_02045760.h"
@@ -728,10 +729,10 @@ void Bounds::OffsetMembersByOwnerDelta() {
             owner = attachedContact->mOwner;
             if (owner != NULL && func_ov000_020ab18c_inline(owner) && deltaX != 0 &&
                 (deltaX < 0 ? -deltaX : deltaX) <= 0x800) {
-                if (owner->IsRightKeyDown() != 0 &&
+                if (((SlotPlayerState *) owner)->IsRightKeyDown() != 0 &&
                     (owner->mMainTileContact.mContactFlags & TILE_CONTACT_SIDE_RIGHT_MASK) && deltaX < 0) {
                     shiftsX = FALSE;
-                } else if (owner->IsLeftKeyDown() != 0 &&
+                } else if (((SlotPlayerState *) owner)->IsLeftKeyDown() != 0 &&
                            (owner->mMainTileContact.mContactFlags & TILE_CONTACT_SIDE_LEFT_MASK) && deltaX > 0) {
                     shiftsX = FALSE;
                 }

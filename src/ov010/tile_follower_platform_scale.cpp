@@ -38,14 +38,14 @@ s32 ThreePartQuadObject::TryInitOnCreate() {
     return ZIndexReactiveObject::TryInitOnCreate();
 }
 
-void TileFollowerPlatform::ResetScale() {
+void ThreePartQuadObject::ResetScale() {
     mScaleValue = 0;
     mAmplitude = 0x1000;
     mWaveAngle = 0;
     mScaleState = 0;
 }
 
-void TileFollowerPlatform::AdvanceScale() {
+void ThreePartQuadObject::AdvanceScale() {
     u8 state = mScaleState;
     if (state == 1) {
         s32 amplitudeBefore = mAmplitude;
@@ -77,14 +77,14 @@ void TileFollowerPlatform::AdvanceScale() {
     }
 }
 
-void TileFollowerPlatform::StartScaleWave() {
+void ThreePartQuadObject::StartScaleWave() {
     mScaleValue = 0;
     mAmplitude = 0x1000;
     mWaveAngle = 0x2000;
     mScaleState = 1;
 }
 
-void TileFollowerPlatform::StartScaleShrink() {
+void ThreePartQuadObject::StartScaleShrink() {
     if (mScaleValue != 0) {
         mScaleState = 3;
     } else {
@@ -92,7 +92,7 @@ void TileFollowerPlatform::StartScaleShrink() {
     }
 }
 
-void TileFollowerPlatform::SetScaleFull() {
+void ThreePartQuadObject::SetScaleFull() {
     mScaleValue = 0x1000;
     mThreePartQuad.SetScale(0x1000);
     mScaleState = 2;

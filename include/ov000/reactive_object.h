@@ -233,17 +233,11 @@ public:
     void EnterNormalStateAndFlipDepthFacing();
     void EnterState4AndClearContactHandler();
     u8 IsRightOfOther(ReactiveObject *other);
-    void RemoveCoinsCreateSecondPickupCoin(BOOL a, BOOL b);
     void AddTransientAtOffsetToPool(s32 offsetX, s32 offsetY, u32 c);
     CreatedObjectView *CreateContentObjectWithSound(Vector *position, u32 b, u32 slot, u32 startValues, u8 e);
     CreatedObjectView *CreateContentObjectBySlotSide(Vector *position, u32 b, u32 slot, u32 startValues, u8 e, u8 f);
-    BOOL ComputeStrikeSideFlag(s32 a, s32 b, s32 c, u8 d, u8 e);
     SlotPlayer *FindNearestSlotObject(void *horizontalOut, void *verticalOut);
     BOOL IsAnySlotObjectInSameRect();
-    BOOL IsLeftKeyDownWrapper();
-    BOOL IsRightKeyDownWrapper();
-    BOOL IsRightKeyDown();
-    BOOL IsLeftKeyDown();
     void CreateCoinAtOffsetX(u8 b);
     void DefeatAndAddScore();
     void PlaceAtCarrier(s32 depth, s32 vertical, s32 horizontal);

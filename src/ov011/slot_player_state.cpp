@@ -70,12 +70,12 @@ BOOL SlotPlayerState::IsDownKeyDown() {
     return mDownBits & SLOT_PLAYER_STATE_KEY_DOWN;
 }
 
-BOOL ReactiveObject::IsLeftKeyDown() {
-    return ((SlotPlayer *) this)->mDownBits & SLOT_PLAYER_STATE_KEY_LEFT;
+BOOL SlotPlayerState::IsLeftKeyDown() {
+    return mDownBits & SLOT_PLAYER_STATE_KEY_LEFT;
 }
 
-BOOL ReactiveObject::IsRightKeyDown() {
-    return ((SlotPlayer *) this)->mDownBits & SLOT_PLAYER_STATE_KEY_RIGHT;
+BOOL SlotPlayerState::IsRightKeyDown() {
+    return mDownBits & SLOT_PLAYER_STATE_KEY_RIGHT;
 }
 
 BOOL SlotPlayerState::IsDownKeyPressed() {
@@ -201,11 +201,11 @@ BOOL SlotPlayerState::IsUpKeyDownWrapper() {
     return IsUpKeyDown();
 }
 
-BOOL ReactiveObject::IsRightKeyDownWrapper() {
+BOOL SlotPlayerState::IsRightKeyDownWrapper() {
     return IsRightKeyDown();
 }
 
-BOOL ReactiveObject::IsLeftKeyDownWrapper() {
+BOOL SlotPlayerState::IsLeftKeyDownWrapper() {
     return IsLeftKeyDown();
 }
 

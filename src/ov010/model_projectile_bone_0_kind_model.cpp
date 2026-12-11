@@ -66,7 +66,7 @@ BOOL ModelProjectile::func_ov010_020e8dc8() {
     if (mDrawFuncStep == 0) {
         mDrawFuncStep = mDrawFuncStep + 1;
     } else {
-        ((Transient *) this)->DrawWithKindModelInPool();
+        DrawWithKindModelInPool();
     }
     return TRUE;
 }

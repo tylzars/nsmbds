@@ -583,11 +583,11 @@ BOOL Jugem::AdvanceCarryRider(s32 funcArgument) {
                 mVerticalAcceleration = -0x80;
                 mVerticalTarget = -0x300;
             }
-            if (((ReactiveObject *) rider)->IsLeftKeyDown() != 0) {
+            if (rider->IsLeftKeyDown() != 0) {
                 mFacing = FACING_LEFT;
                 mSpeedPerCall = 0x100;
                 mTargetVelocity.x = -0x1000;
-            } else if (((ReactiveObject *) rider)->IsRightKeyDown() == 0) {
+            } else if (rider->IsRightKeyDown() == 0) {
                 mSpeedPerCall = 0x80;
                 mTargetVelocity.x = 0;
             } else {
