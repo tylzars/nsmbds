@@ -802,7 +802,7 @@ void Block::SetupTileForm() {
     mBoundsRecord.mUndersideContactFunc = (BoundsContactFn) ResolveBlockBottomContact;
     mBoundsRecord.mSideContactFunc = (BoundsContactFn) ResolveBlockSideContact;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
-    mBounds.mUnk_60 = 0x100000;
+    mBounds.mTileValue = 0x100000;
     mBounds.AddToList();
 }
 

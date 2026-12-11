@@ -625,7 +625,7 @@ s32 ChildBlock::TryInitOnCreate() {
         mBoundsRecord.mBottom = -0xa000;
     }
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
-    mBounds.mUnk_60 = 0x5002f;
+    mBounds.mTileValue = 0x5002f;
     return TRUE;
 }
 

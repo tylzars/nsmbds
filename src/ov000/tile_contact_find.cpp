@@ -100,7 +100,7 @@ u32 TileContact::FindTopContacts(u32 requestFlags, s32 xShift) {
         if (topSpan.z < (s32) boundsBottom) {
             continue;
         }
-        boundsValue = bounds->mUnk_60;
+        boundsValue = bounds->mTileValue;
         if (boundsValue & 0x20000) {
             if (requestFlags & 0x100000) {
                 if (boundsValue != 0x20002) {

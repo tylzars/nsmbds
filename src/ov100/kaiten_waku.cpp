@@ -329,7 +329,7 @@ BOOL KaitenWaku::AdvanceFlip() {
         }
         UpdatePlayerPositions();
         UpdateCarriedObjects(mFlipAngle);
-        s32 isFlipDone = 0;
+        BOOL isFlipDone = FALSE;
         if (mIsStripKind != 0) {
             s16 flipAngleMagnitude = mFlipAngle;
             if (flipAngleMagnitude < 0) {
@@ -343,7 +343,7 @@ BOOL KaitenWaku::AdvanceFlip() {
                 isFlipDone = 1;
             }
         }
-        if (isFlipDone != 0) {
+        if (isFlipDone != FALSE) {
             mFlipAngle = -0x8000;
             mAngleTraveled = 0;
             EndPlayerRotations();

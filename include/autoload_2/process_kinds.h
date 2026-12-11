@@ -82,6 +82,8 @@
 #define PROCESS_KIND_TIMED_BUMP                      0xf1
 #define PROCESS_KIND_BLOCK 0xf2
 #define PROCESS_KIND_KILLER_CANNON                   0xf8
+// BulgeCurveBlock kind, skipped by the contact handlers of BulgeCurveBlock and HangingStripBlock.
+#define PROCESS_KIND_BULGE_CURVE_BLOCK 250
 #define PROCESS_KIND_CHILD_BLOCK                     0x108
 #define PROCESS_KIND_TILE_CLEAR_SWITCH 0x109
 #define PROCESS_KIND_POSITION_MARKER                 0x10a

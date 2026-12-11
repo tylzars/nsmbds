@@ -216,7 +216,7 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
         case 47:
         case 48:
         case 49:
-            mBounds.mUnk_60 = 0x1000000;
+            mBounds.mTileValue = 0x1000000;
             mBounds.AddToList();
             mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_ATTACHED_X_SHIFT;
             SetCurrentFunc(&TiledPartQuadBar::AdvanceMoveAndShorten, 0);
@@ -229,7 +229,7 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
         case 39:
         case 40:
         case 41:
-            mBounds.mUnk_60 = 0x1000000;
+            mBounds.mTileValue = 0x1000000;
             mBounds.AddToList();
             SetCurrentFunc(&TiledPartQuadBar::AdvanceMoveAndShorten, 0);
             break;

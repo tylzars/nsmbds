@@ -212,7 +212,7 @@ BOOL HangingStripBlock::ResolveStrikeBreakAndSide() {
             mStrikerSlot = secondBreakSlot;
             breakCode = mBreakCodes[1];
         }
-        mUnk_a78 = 0x1000;
+        mStripScaleTarget = 0x1000;
         mIsShrinkPending = 1;
         mFirstTimer = 0;
         mIsHidden = 1;
@@ -315,38 +315,38 @@ void HangingStripBlock::UpdateStripScaleState() {
     if (mIsHidden != 0) {
         return;
     }
-    if (mUnk_a78 == 0x4800) {
+    if (mStripScaleTarget == 0x4800) {
         if (mUnk_a70 != 0) {
             if (mIsShrinkPending == 0) {
-                mUnk_a78 = 0x1000;
+                mStripScaleTarget = 0x1000;
                 mIsShrinkPending = 1;
                 mFirstTimer = 0xf0;
             }
         } else if (mFlagHandles != 0) {
             if ((mFlagMask & gFlags) == 0) {
-                mUnk_a78 = 0x1000;
+                mStripScaleTarget = 0x1000;
                 mIsShrinkPending = 1;
                 mFirstTimer = gStripTimerValues[(AdvanceRandomAndSetCallerWrapper() >> 16) & 3];
             }
         }
     }
-    if (mUnk_a78 != 0x1000) {
+    if (mStripScaleTarget != 0x1000) {
         return;
     }
-    s32 shouldStretch = 0;
+    BOOL shouldStretch = FALSE;
     if (mUnk_a70 == 0) {
         if (mFlagHandles != 0) {
             if ((mFlagMask & gFlags) != 0) {
-                shouldStretch = 1;
+                shouldStretch = TRUE;
             }
         }
     }
-    if (shouldStretch == 0) {
+    if (shouldStretch == FALSE) {
         return;
     }
     mVisible = 1;
     mStripScale = 0x4800;
-    mUnk_a78 = mStripScale;
+    mStripScaleTarget = mStripScale;
     mIsShrinkPending = 0;
     mFirstTimer = 0;
     mIsStretched = 1;
@@ -428,7 +428,7 @@ s32 HangingStripBlock::TryInitOnCreate() {
         mVisible = 0;
         mStripScale = 0x1000;
     }
-    mUnk_a78 = mStripScale;
+    mStripScaleTarget = mStripScale;
     mStrip.mTargetLengthScale = mStripScale;
     PlaneVector endPoint;
     u16 endAngle;
@@ -439,7 +439,7 @@ s32 HangingStripBlock::TryInitOnCreate() {
     mBoundsScale.y = mScale.y;
     mBoundsScale.z = mScale.z;
     mBounds.InitFromRecord(this, &gStripBoundsRecord, 0, 0, &mBoundsScale);
-    mBounds.mUnk_60 = 0x80000;
+    mBounds.mTileValue = 0x80000;
     mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
     mBounds.AddToList();
     mUnk_a5c = mPos.y;

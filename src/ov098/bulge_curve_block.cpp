@@ -357,7 +357,7 @@ s32 BulgeCurveBlock::TryInitOnCreate() {
     mBoundsScale.y = mScale.y;
     mBoundsScale.z = mScale.z;
     mBounds.InitFromRecord(this, &gCurveBoundsRecord, 0, 0, &mBoundsScale);
-    mBounds.mUnk_60 = 0x80000;
+    mBounds.mTileValue = 0x80000;
     mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
     mBounds.AddToList();
     if (startedCount == 0) {

@@ -61,7 +61,7 @@ struct Bounds {
     /* 3c */ PlaneVector mLocalTopLeft;
     /* 48 */ PlaneVector mLocalBottomRight;
     /* 54 */ PlaneVector mPendingShift;
-    /* 60 */ u32 mUnk_60;
+    /* 60 */ u32 mTileValue;
     /* 64 */ u32 mContactFlags;
     /* 68 */ u8 mInList;
     /* 69 */ u8 mDepthFilter;

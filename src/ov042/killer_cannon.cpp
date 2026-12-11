@@ -496,7 +496,7 @@ s32 KillerCannon::TryInitOnCreate() {
     mBoundsScale.z = mScale.z;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
     if (mKind != 0) {
-        mBounds.mUnk_60 = 0x80000;
+        mBounds.mTileValue = 0x80000;
         mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
     }
     mBounds.AddToList();

@@ -73,7 +73,7 @@ u32 TileContact::FindUndersideContacts(u32 requestFlags, s32 wrapOffset) {
     bounds = gBoundsListHead;
     mAttachCandidates[1] = NULL;
     for (; bounds != NULL; bounds = bounds->mNext) {
-        boundsValue = bounds->mUnk_60;
+        boundsValue = bounds->mTileValue;
         if ((u8) (bounds->mOptionFlags & 1) && (requestFlags & 0x2000)) {
             continue;
         }
@@ -218,7 +218,7 @@ u32 TileContact::FindSideContacts(u32 requestFlags, u32 side, s32 wrapOffset) {
     bounds = gBoundsListHead;
     mAttachCandidates[2] = NULL;
     for (; bounds != NULL; bounds = bounds->mNext) {
-        boundsValue = bounds->mUnk_60;
+        boundsValue = bounds->mTileValue;
         if ((u8) (bounds->mOptionFlags & 1) && (requestFlags & 0x2000)) {
             continue;
         }
@@ -506,7 +506,7 @@ BOOL IsPointInsideAnyBoundsWithFilter(s32 pointX, s32 pointY, u32 depthFilter) {
     while (bounds != NULL) {
         if (depthFilter == bounds->mDepthFilter) {
             if (!(u8) (bounds->mScanFlags & BOUNDS_SCAN_FLAGS_EXCLUDED)) {
-                if (!(bounds->mUnk_60 & 0x20000)) {
+                if (!(bounds->mTileValue & 0x20000)) {
                     if (pointX >= bounds->mTopLeft.mX) {
                         if (pointY <= bounds->mTopLeft.mY) {
                             if (pointX < bounds->mBottomRight.mX) {
@@ -552,13 +552,12 @@ void Bounds::InitWithBounds(WorldObject *owner, s32 left, s32 top, s32 right, s3
     mTopContactFunc = topContactFunc;
     mUndersideContactFunc = undersideContactFunc;
     mSideContactFunc = sideContactFunc;
-    mUnk_60 = boundsValue;
+    mTileValue = boundsValue;
     mDepthFilter = depthFilter;
     RefreshBounds();
 }
 
-void Bounds::InitFromRecord(WorldObject *owner, BoundsRecord *record, u32 boundsValue, u8 depthFilter,
-                            Vector *scale) {
+void Bounds::InitFromRecord(WorldObject *owner, BoundsRecord *record, u32 boundsValue, u8 depthFilter, Vector *scale) {
     mOwner = owner;
     mOptionFlags = 0;
     SetBoundsFromRecord(record, scale);
@@ -567,7 +566,7 @@ void Bounds::InitFromRecord(WorldObject *owner, BoundsRecord *record, u32 bounds
     mTopContactFunc = record->mTopContactFunc;
     mUndersideContactFunc = record->mUndersideContactFunc;
     mSideContactFunc = record->mSideContactFunc;
-    mUnk_60 = boundsValue;
+    mTileValue = boundsValue;
     mDepthFilter = depthFilter;
     RefreshBounds();
 }

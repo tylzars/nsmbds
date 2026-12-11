@@ -125,7 +125,7 @@ public:
     /* a6c */ s32 mContentKind;
     /* a70 */ s32 mUnk_a70;
     /* a74 */ s32 mStripScale;
-    /* a78 */ s32 mUnk_a78;
+    /* a78 */ s32 mStripScaleTarget;
     /* a7c */ u16 mUnk_a7c;
     /* a7e */ u16 mSideKind;
     /* a80 */ u16 mUnk_a80;

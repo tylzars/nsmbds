@@ -545,7 +545,7 @@ s32 ContentBlock::TryInitOnCreate() {
     mBoundsRecord.mBottom = 0;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
     mBounds.mDepthFilter = BOUNDS_DEPTH_FILTER_ANY;
-    mBounds.mUnk_60 = 0x5002f;
+    mBounds.mTileValue = 0x5002f;
     mBounds.AddToList();
     mCollider.SetupCollider(this, &gContentBlockColliderParams, 0);
     mCollider.AddToColliderList();
