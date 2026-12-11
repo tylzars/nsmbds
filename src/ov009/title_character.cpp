@@ -454,7 +454,7 @@ void TitleCharacter::StartSoundAndAnimationAfterFrames() {
 }
 
 void TitleCharacter::StartSoundOnCreatorCatch() {
-    if (mCreator->mState != 7) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_KOOPAJR_SECOND_ANIMATION) {
         return;
     }
     if ((mCreationParam & 1) == 0) {
@@ -578,7 +578,7 @@ void TitleCharacter::StopAtLeftLimitAndNotifyCreator() {
 }
 
 void TitleCharacter::MoveRightFromEdgeOnCreator() {
-    if (mCreator->mState != 9) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_WINDOW_DISABLED) {
         return;
     }
     mPos.x = -0xa0000;
@@ -606,7 +606,7 @@ void TitleCharacter::NotifyCreatorAtRightLimit() {
 }
 
 void TitleCharacter::MoveLeftOnCreatorState() {
-    if (mCreator->mState != 0xd) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_DEMO_FINISHED) {
         return;
     }
     mTargetSpeed = 0x2300;
@@ -650,7 +650,7 @@ void TitleCharacter::FaceRightAfterAnimationEnd() {
     mRotation.mAngleX = 0;
     mRotation.mAngleY = 0x4000;
     mRotation.mAngleZ = 0;
-    mCreator->SetState(0xe);
+    mCreator->SetState(TITLE_SEQUENCE_STATE_CHARACTER_MOVING_LEFT);
     mModel.StartAnimation(0xd, 0);
     SetState(TITLE_CHARACTER_STATE_START_MOVING_LEFT_WITH_RUN_ANIMATION);
 }
@@ -687,7 +687,7 @@ void TitleCharacter::ResetScaleAtLeftLimit() {
 }
 
 void TitleCharacter::MoveRightOnCreatorState() {
-    if (mCreator->mState != 0x10) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_FIRST_CHARACTER_MOVING_RIGHT) {
         return;
     }
     StartSoundId(SE_VOC_OPDM_HOEE, &mPos);
@@ -760,8 +760,8 @@ void TitleCharacter::AdvanceJumpUntilLanding() {
     } else if (mVelocity.y > 0x1800) {
         mVerticalAcceleration = -0x400;
     } else {
-        if (mCreator->mState == 0x10) {
-            mCreator->SetState(0x11);
+        if (mCreator->mState == TITLE_SEQUENCE_STATE_FIRST_CHARACTER_MOVING_RIGHT) {
+            mCreator->SetState(TITLE_SEQUENCE_STATE_JUMP_LANDING);
             {
                 Vector emitterPoint = mPos;
                 emitterPoint.y += 0x18000;
@@ -833,7 +833,7 @@ void TitleCharacter::EmitUntilRightLimit() {
 }
 
 void TitleCharacter::StartCircleOnCreatorState() {
-    if (mCreator->mState != 0x17) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_BACKGROUND_TWO_IN_FRONT) {
         return;
     }
     mAngle = 0x6b00;
@@ -859,7 +859,7 @@ void TitleCharacter::AdvanceAroundCircleAndNotifyCreator() {
 }
 
 void TitleCharacter::StartMovingOnCreatorState() {
-    if (mCreator->mState != 0xc) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_LUIGI_MOVING) {
         return;
     }
     mMoveSpeed = 0x800;
@@ -871,7 +871,7 @@ void TitleCharacter::NotifyCreatorAtPosition() {
         return;
     }
     SetState(TITLE_CHARACTER_STATE_STOP_AT_POSITION_AND_START_SOUND);
-    mCreator->SetState(0xd);
+    mCreator->SetState(TITLE_SEQUENCE_STATE_DEMO_FINISHED);
 }
 
 void TitleCharacter::StopAtPositionAndStartSound() {
@@ -929,7 +929,7 @@ void TitleCharacter::StopAtLeftLimitAndResetScale() {
 }
 
 void TitleCharacter::MoveRightLuigiRunOnCreatorState() {
-    if (mCreator->mState != 0x15) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_LUIGI_MOVING_RIGHT) {
         return;
     }
     mTargetSpeed = 0x2300;
@@ -961,7 +961,7 @@ void TitleCharacter::StopAtRightLimitAndNotifyCreator() {
 }
 
 void TitleCharacter::StartCircleLuigiRunOnCreatorState() {
-    if (mCreator->mState != 0x17) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_BACKGROUND_TWO_IN_FRONT) {
         return;
     }
     mAngle = 0x5900;

@@ -77,7 +77,7 @@ s32 ShellGreenB::AdvanceOnExecute() {
 }
 
 void ShellGreenB::MoveLeftOnCreatorState() {
-    if (mCreator->mState != 0xe) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_CHARACTER_MOVING_LEFT) {
         return;
     }
     mMoveSpeed = 0x3100;

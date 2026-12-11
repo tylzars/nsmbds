@@ -2,6 +2,7 @@
 #include "main/code_02009560.h"
 #include "ov008/world_map.h"
 #include "ov011/code_0212d6a0.h"
+#include "ov011/slot_player_state.h"
 
 const s32 gThirdRecordEntryByCharacter[2] = {0, 6};
 const s32 gSecondRecordEntryByCharacter[2] = {2, 8};
@@ -26,7 +27,7 @@ BOOL WorldMapCharacterModel::TryInitModel(u8 characterIndex, s32 power, s32 anim
         case 2:
             mBodyRowIndex = power;
             break;
-        case 5:
+        case SLOT_PLAYER_STATE_POWER_BLUE_SHELL:
             mBodyRowIndex = 4;
             break;
         default:

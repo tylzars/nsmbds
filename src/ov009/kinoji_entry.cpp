@@ -194,7 +194,7 @@ void KinojiEntry::AdvanceRandomMotion() {
             break;
     }
     ClampPosX();
-    if (gKinoji->mCreator->mState >= 9) {
+    if (gKinoji->mCreator->mState >= TITLE_SEQUENCE_STATE_WINDOW_DISABLED) {
         if (mWaitFrames > mWaitLimit && mMotionFrames == 0) {
             mWaitFrames = 0;
             mState = KINOJI_ENTRY_STATE_TOWARD_POINT;

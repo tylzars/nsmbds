@@ -3227,28 +3227,28 @@ void TitleSequence::FinishDemoOrContinueAfterFrames() {
     if (mStateFrames < 80) {
         return;
     }
-    SetState(13);
+    SetState(TITLE_SEQUENCE_STATE_DEMO_FINISHED);
 }
 
 void TitleSequence::StartLuigiMovingAfterFrames() {
     if (mStateFrames < 30) {
         return;
     }
-    SetState(12);
+    SetState(TITLE_SEQUENCE_STATE_LUIGI_MOVING);
 }
 
 void TitleSequence::MoveFirstCharacterRightAfterFrames() {
     if (mStateFrames < 48) {
         return;
     }
-    SetState(16);
+    SetState(TITLE_SEQUENCE_STATE_FIRST_CHARACTER_MOVING_RIGHT);
 }
 
 void TitleSequence::MoveLuigiRightAfterFrames() {
     if (mStateFrames < 360) {
         return;
     }
-    SetState(21);
+    SetState(TITLE_SEQUENCE_STATE_LUIGI_MOVING_RIGHT);
 }
 
 void TitleSequence::PutBackgroundTwoInFrontAfterFrames() {
@@ -3469,7 +3469,7 @@ void TitleLogoPart::UpdateMotionAndState(s32 partIndex) {
 }
 
 void TitleLogoPart::FirstStartSlide(s32 a) {
-    if (gTitleSequence->mState != 17) {
+    if (gTitleSequence->mState != TITLE_SEQUENCE_STATE_JUMP_LANDING) {
         return;
     }
     Vector soundPosition(0x42000, -0x64000, 0);
@@ -3485,7 +3485,7 @@ void TitleLogoPart::FirstFinishSlide(s32 a) {
     Vector soundPosition(0x42000, 0x22000, 0);
     StartSoundId(SE_OBJ_OPDM_NEW_SET, &soundPosition);
     gTitleSequence->mViewOscillation.RequestLarge();
-    gTitleSequence->SetState(19);
+    gTitleSequence->SetState(TITLE_SEQUENCE_STATE_WAIT_AFTER_LOGO_FIRST_SLIDE);
     SetState(15);
 }
 
@@ -3493,7 +3493,7 @@ void TitleLogoPart::FirstNotifyAfterFrames(s32 a) {
     if (mStateFrames <= 180) {
         return;
     }
-    gTitleSequence->SetState(19);
+    gTitleSequence->SetState(TITLE_SEQUENCE_STATE_WAIT_AFTER_LOGO_FIRST_SLIDE);
     SetState(15);
 }
 
@@ -3540,7 +3540,7 @@ void TitleLogoPart::SecondStopAtZeroAndSwitchTable(s32 a) {
 }
 
 void TitleLogoPart::SecondStartRise(s32 a) {
-    if (gTitleSequence->mState != 17) {
+    if (gTitleSequence->mState != TITLE_SEQUENCE_STATE_JUMP_LANDING) {
         return;
     }
     mOffsetPerFrame = -0x4000;
@@ -3627,7 +3627,7 @@ void TitleLogoPart::ThirdStopAtZeroAndSwitchTable(s32 a) {
 }
 
 void TitleLogoPart::ThirdStartRise(s32 a) {
-    if (gTitleSequence->mState != 17) {
+    if (gTitleSequence->mState != TITLE_SEQUENCE_STATE_JUMP_LANDING) {
         return;
     }
     mOffsetPerFrame = -0x4000;

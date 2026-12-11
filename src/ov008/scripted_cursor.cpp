@@ -330,7 +330,7 @@ void ScriptedCursor::AdvanceFollowPath() {
         StartSoundId(SE_VOC_MAP_P_HELP, NULL);
     }
     if (mScriptPairPtr[0] == 0xff) {
-        if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & 0x10) != 0) {
+        if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & WORLD_MAP_NODE_BIT_NEXT_WORLD_TRAVEL) != 0) {
             this->RequestEnd();
             return;
         }

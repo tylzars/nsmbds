@@ -8,24 +8,24 @@ Process *CreateWorldMap(void) {
 
 BOOL WorldMapNodeExit::IsDestinationNodeBitsMatching() {
     u16 nodeBits = gCurrentNodes[mDestinationNodeIndex].mBits;
-    if ((u16) (nodeBits & 8) == 0) {
+    if ((u16) (nodeBits & WORLD_MAP_NODE_BIT_DRAWS_MAP_POINT) == 0) {
         return FALSE;
     }
-    if ((u16) (nodeBits & 1) == 0) {
+    if ((u16) (nodeBits & WORLD_MAP_NODE_BIT_KINOKO_SET) == 0) {
         return FALSE;
     }
-    if ((u16) (nodeBits & 4) != 0 || (u16) (nodeBits & 0x40) != 0) {
+    if ((u16) (nodeBits & WORLD_MAP_NODE_BIT_SECOND_SCRIPT) != 0 || (u16) (nodeBits & WORLD_MAP_NODE_BIT_FOURTH_SCRIPT) != 0) {
         return FALSE;
     }
     return TRUE;
 }
 
 BOOL WorldMapNodeExit::IsExitAndPathBitsMatching() {
-    if ((mExitBits & 0x10) != 0) {
+    if ((mExitBits & WORLD_MAP_EXIT_BIT_NOT_RANDOM_CHOICE) != 0) {
         return FALSE;
     }
     if ((u8) (gSaveCache.mSecondEntryFlags.mFlagsByEntry[gSaveCache.mWorldIndex][mPathIndex] & 0x40) == 0) {
-        if ((u8) (gCurrentPaths[mPathIndex].mBits & 1) != 0) {
+        if ((u8) (gCurrentPaths[mPathIndex].mBits & WORLD_MAP_PATH_BIT_ZERO_ALPHA) != 0) {
             return FALSE;
         }
     }

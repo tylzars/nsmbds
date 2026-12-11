@@ -72,7 +72,7 @@ s32 SLogo::AdvanceOnExecute() {
 }
 
 void SLogo::StartBlendAlphaOnCreatorState() {
-    if (mCreator->mState != 0x13) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_WAIT_AFTER_LOGO_FIRST_SLIDE) {
         return;
     }
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 0xe, 0, 0x1f);

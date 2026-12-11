@@ -1641,13 +1641,13 @@ void AdvanceSubScreenState(void) {
             gFadeFrames++;
             if (gFadeFrames >= 60) {
                 reg_G2S_DB_BLDCNT = 0;
-                gSubScreenState = 8;
+                gSubScreenState = SUB_SCREEN_STATE_AFTER_BLEND_FADE;
             } else {
                 s32 alpha = (gFadeFrames * 16) / 60;
                 G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 1, 32, alpha, 16 - alpha);
             }
             break;
-        case 8:
+        case SUB_SCREEN_STATE_AFTER_BLEND_FADE:
             break;
     }
     gSubScreenStateCounter++;

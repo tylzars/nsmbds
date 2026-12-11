@@ -115,7 +115,7 @@ s32 TitleKoopajr::AdvanceOnExecute() {
 }
 
 void TitleKoopajr::AdvanceHoldThenStartFirstAnimation() {
-    if (mCreator->mState != 6) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_KOOPAJR_STATE) {
         return;
     }
     mPos.x = 0x40000;
@@ -139,7 +139,7 @@ void TitleKoopajr::AdvanceFirstAnimation() {
     StartSHanaAnimationForObject(mCreator->mFirstHana, this, 2);
     mKoopajrDemoNsbmdAndKoopajrTtlNsbca.StartAnimation(1, 0x40000000, 0x1000, 0);
     SetState(TITLE_KOOPAJR_STATE_SECOND_ANIMATION);
-    mCreator->SetState(7);
+    mCreator->SetState(TITLE_SEQUENCE_STATE_KOOPAJR_SECOND_ANIMATION);
     mFrameTableIndex = 0;
 }
 
@@ -168,7 +168,7 @@ void TitleKoopajr::StopAtLeftLimit() {
 }
 
 void TitleKoopajr::AdvanceHoldThenMoveRight() {
-    if (mCreator->mState != 9) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_WINDOW_DISABLED) {
         return;
     }
     mMoveSpeed = 0x2600;
@@ -197,7 +197,7 @@ void TitleKoopajr::AdvanceUntilRightLimit() {
 }
 
 void TitleKoopajr::AdvanceHoldThenStartOrbit() {
-    if (mCreator->mState != 0x17) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_BACKGROUND_TWO_IN_FRONT) {
         return;
     }
     mAngle = 0x7400;

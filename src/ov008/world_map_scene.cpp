@@ -1175,7 +1175,7 @@ void WorldMapScene::DrawEntries() {
         s32 shiftedScaleDeficit = worldIndex != gTouchedWorldIndex ? 0 : (0x1000 - gScaleWave.mScaleFactor) << 4;
         u8 worldAddend = 0;
         s32 drawOffset = shiftedScaleDeficit >> 12;
-        if ((u16) (gSaveCache.mWorldFlags.mWords[worldIndex] & 0x40) != 0) {
+        if ((u16) (gSaveCache.mWorldFlags.mWords[worldIndex] & WORLD_FLAG_MAP_ENTERED) != 0) {
             switch (worldIndex) {
                 case 0:
                 case 7:
@@ -1210,7 +1210,7 @@ void WorldMapScene::DrawEntries() {
     }
     s32 isAnyLaterWorldFlagged = 0;
     for (i = 1; i <= 7; i++) {
-        if ((u16) (gSaveCache.mWorldFlags.mWords[i] & 0x40) != 0) {
+        if ((u16) (gSaveCache.mWorldFlags.mWords[i] & WORLD_FLAG_MAP_ENTERED) != 0) {
             isAnyLaterWorldFlagged = 1;
             break;
         }
@@ -1273,7 +1273,7 @@ void WorldMapScene::RecordTouchedEntry() {
         case 5:
         case 6:
         case 7:
-            if ((u16) (gSaveCache.mWorldFlags.mWords[touchedIndex] & 0x40) == 0) {
+            if ((u16) (gSaveCache.mWorldFlags.mWords[touchedIndex] & WORLD_FLAG_MAP_ENTERED) == 0) {
                 return;
             }
             gTouchedWorldIndex = touchedIndex & 7;
@@ -1290,19 +1290,19 @@ void WorldMapScene::RecordTouchedEntry() {
 
 void WorldMapScene::AdvanceBySelectionScreenState() {
     switch (gSelectionScreenState) {
-        case 1:
+        case SELECTION_SCREEN_STATE_SCROLL_GROW:
             AdvanceScrollGrowHideBgsSetOffsets();
             break;
-        case 5:
+        case SELECTION_SCREEN_STATE_THIRD_ROW_OFFSET_GROW:
             AdvanceThirdRowOffsetGrow();
             break;
-        case 6:
+        case SELECTION_SCREEN_STATE_THIRD_ROW_OFFSET_SHRINK:
             AdvanceThirdRowOffsetShrink();
             break;
-        case 7:
+        case SELECTION_SCREEN_STATE_TIMER_THEN_ZERO_PROGRESS_OFFSETS:
             AdvanceTimerThenZeroProgressOffsets();
             break;
-        case 8:
+        case SELECTION_SCREEN_STATE_ROW_OFFSETS_GROW_THEN_WRITE:
             AdvanceRowOffsetsGrowThenWrite();
             break;
     }
@@ -1313,7 +1313,7 @@ void WorldMapScene::InitSelectionRowsWrapper() {
 }
 
 void WorldMapScene::AdvanceRowOffsetsOrScrollShrink() {
-    if (gSelectionScreenState == 3) {
+    if (gSelectionScreenState == SELECTION_SCREEN_STATE_ROW_OFFSETS_TO_ZERO) {
         AdvanceRowOffsetsToZero();
     } else {
         AdvanceScrollShrinkUntilZero();
@@ -1389,11 +1389,11 @@ s32 WorldMapScene::TryInitOnCreate() {
     s32 i;
     gWorldMapCreationValue = worldIndex | 0x4000;
     gSaveCache.mWorldIndex = worldIndex;
-    gSaveCache.mWorldFlags.mWords[worldIndex] |= 0x40;
+    gSaveCache.mWorldFlags.mWords[worldIndex] |= WORLD_FLAG_MAP_ENTERED;
     gTargetWorldIndex = worldIndex;
     for (i = 0; i < 9; i++) {
-        if ((u16) (gSaveCache.mWorldFlags.mWords[gWorldPairs[i].mFirstWorldIndex] & 0x40) != 0 &&
-            (u16) (gSaveCache.mWorldFlags.mWords[gWorldPairs[i].mSecondWorldIndex] & 0x40) != 0) {
+        if ((u16) (gSaveCache.mWorldFlags.mWords[gWorldPairs[i].mFirstWorldIndex] & WORLD_FLAG_MAP_ENTERED) != 0 &&
+            (u16) (gSaveCache.mWorldFlags.mWords[gWorldPairs[i].mSecondWorldIndex] & WORLD_FLAG_MAP_ENTERED) != 0) {
             if (IsAnyFlaggedEntryHighBitSet(gWorldPairs[i].mFirstWorldIndex) != 0) {
                 pairBits |= gWorldPairs[i].mBit;
             }
@@ -1443,8 +1443,8 @@ s32 WorldMapScene::TryInitOnCreate() {
     gCameraTargetPos.x = gClampedCameraHorizontal;
     gCameraTargetPos.y = 0;
     gCameraTargetPos.z = 0;
-    if ((u16) (gSaveCache.mWorldFlags.mWords[worldIndex] & 1) == 0) {
-        gSaveCache.mWorldFlags.mWords[worldIndex] |= 1;
+    if ((u16) (gSaveCache.mWorldFlags.mWords[worldIndex] & WORLD_FLAG_ROAMING_ENTRIES_STORED) == 0) {
+        gSaveCache.mWorldFlags.mWords[worldIndex] |= WORLD_FLAG_ROAMING_ENTRIES_STORED;
         for (i = 0; i < 2; i++) {
             gSaveCache.mRoamingEntries.mEntries[(u8) worldIndex][i][0] = gCurrentRoamingEntries[i][0];
             gSaveCache.mRoamingEntries.mEntries[(u8) worldIndex][i][1] = gCurrentRoamingEntries[i][1];
@@ -1717,7 +1717,7 @@ s32 WorldMapScene::DrawObject() {
     AddMainOamEntriesAtEntryPos(1, (gWorldMapOamEntries + 1)[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     AddMainOamEntriesAtEntryPos(2, gWorldMapOamEntries[gNodeKind], 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     AddMainOamEntriesAtEntryPos(0, gWorldMapDigitEntryList30, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
-    if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & 1) != 0) {
+    if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & WORLD_MAP_NODE_BIT_KINOKO_SET) != 0) {
         u8 courseBit = 1;
         u32 courseBits = GetCourseLowBits(worldIndex, courseIndex);
         u8 rememberedBits = 0;
@@ -2226,7 +2226,7 @@ void CombineWorldFlagBitAndRequestScene(void) {
     s32 worldIndex = gSaveCache.mWorldIndex;
     gState = 4;
     gIsMapHandlersEnabled = 0;
-    gSaveCache.mWorldFlags.mWords[worldIndex] |= 0x80;
+    gSaveCache.mWorldFlags.mWords[worldIndex] |= WORLD_FLAG_SET_WITH_SCENE_REQUEST;
     if (worldIndex != 7) {
         worldIndex = ComputeNextWorldIndex(worldIndex);
     }
@@ -2448,7 +2448,7 @@ u32 CountSecondHighBitsAndCombineFlags(void) {
 void CombineWorldFlagBitsThrough(u32 lastWorldIndex) {
     u32 worldIndex = 0;
     do {
-        gSaveCache.mWorldFlags.mWords[worldIndex] |= 0x3e;
+        gSaveCache.mWorldFlags.mWords[worldIndex] |= WORLD_FLAGS_ALL_SCRIPTS_STARTED;
         worldIndex++;
     } while (worldIndex <= lastWorldIndex);
 }

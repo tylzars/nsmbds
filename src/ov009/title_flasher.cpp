@@ -146,7 +146,7 @@ void TitleFlasher::AdvanceFlashes() {
             StartSoundId(SE_AMB_OPDM_THUNDER, &mPos);
         }
     }
-    if (mCreator->mState != 6) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_KOOPAJR_STATE) {
         mStateFrames++;
         return;
     }
@@ -166,7 +166,7 @@ void TitleFlasher::AdvanceDeparture() {
     }
     mPos.x += mStateFrames * MUL_FIXED12_ROUNDED(data_02080304[((u16) mSwayAngle >> 4) * 2], 0x7b);
     mPos.y += 0x400;
-    if (mCreator->mState != 9) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_WINDOW_DISABLED) {
         mStateFrames++;
         return;
     }
