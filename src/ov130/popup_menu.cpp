@@ -30,7 +30,7 @@
 #include "autoload_3/data_0208596c.h"
 #include "main/code_02010094.h"
 #include "ov130/unk_types.h"
-#include "main/data_0203d378.h"
+#include "main/oam_source_entry_tables.h"
 
 u8 gPopupMenuButtonCenterRows[2] = {0x78, 0xa4};
 u16 gConfirmButtonOwnImageIndexTable[2] = {0xcb, 0xcd};

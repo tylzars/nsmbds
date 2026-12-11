@@ -38,7 +38,7 @@
 #include "code_02066e98.h"
 #include "main/file_ids.h"
 #include "main/input_repeat.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "ov000/camera_process.h"
 
 u32 gWorldNsbmdFileIds[8] = {FILE_MAP_WORLD1_NSBMD, FILE_MAP_WORLD2_NSBMD, FILE_MAP_WORLD3_NSBMD,

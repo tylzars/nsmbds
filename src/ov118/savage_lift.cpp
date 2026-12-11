@@ -10,7 +10,7 @@
 #include "code_01ffef50.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov118/unk_types.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "main/code_0201cd7c.h"
 #include "main/code_020204d0.h"
 #include "code_0205a340.h"

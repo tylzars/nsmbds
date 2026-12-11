@@ -7,7 +7,7 @@
 #include "ov129/live_pool.h"
 #include "ov129/entries_and_counters.h"
 #include "types.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "main/code_02010094.h"
 #include "main/code_02025f50.h"
 #include "autoload_2/code_02045760.h"

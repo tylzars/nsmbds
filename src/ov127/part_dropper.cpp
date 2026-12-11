@@ -1,6 +1,6 @@
 #include "main/file_ids.h"
 #include "ov127/part_dropper.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "autoload_2/code_02045760.h"
 #include "main/code_0200da60.h"
 #include "main/code_02019c88.h"

@@ -1,7 +1,7 @@
 #include "main/halt_snapshot.h"
 #include "code_020689fc.h"
 #include "autoload_3/data_0208589c.h"
-#include "autoload_3/data_020859dc.h"
+#include "autoload_3/halt_screen_state.h"
 #include "autoload_3/data_02094384.h"
 
 void StoreSnapshotAndRunHaltScreen(u32 *registerSnapshot, void *unusedArgument) {

@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/screen_oam.h"
-#include "main/data_02039210.h"
+#include "main/entry_menu_bg_data.h"
 
 struct NNSG3dResFileHeader;
 struct NNSG3dResMdl;

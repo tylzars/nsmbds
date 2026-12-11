@@ -6,7 +6,7 @@
 #include "code_01ffa438.h"
 
 extern u8 gWordBase[];
-#include "autoload_3/data_02094248.h"
+#include "autoload_3/vram_bank_masks.h"
 #include "autoload_3/data_02094264.h"
 #include "autoload_3/data_02094384.h"
 #include "code_01ff8548.h"

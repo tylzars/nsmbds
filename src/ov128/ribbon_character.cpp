@@ -5,7 +5,7 @@
 #include "ov128/code_020c0db8_ov128.h"
 #include "ov128/code_020eb6b4_ov128.h"
 #include "ov128/ribbon_character.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "autoload_3/data_02085b10.h"
 #include "main/code_0200da60.h"
 #include "main/code_02021d78.h"

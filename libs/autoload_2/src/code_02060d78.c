@@ -1,7 +1,7 @@
 #include "code_02060d78.h"
 #include "registers.h"
 
-#include "autoload_3/data_02094240.h"
+#include "autoload_3/display_mode_values.h"
 
 u16 data_02085710 = 1;
 

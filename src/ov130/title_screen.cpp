@@ -30,7 +30,7 @@
 #include "code_02060f04.h"
 #include "code_02061ac4.h"
 #include "code_0206320c.h"
-#include "main/data_0203d378.h"
+#include "main/oam_source_entry_tables.h"
 #include "main/input_repeat.h"
 
 static inline BOOL func_ov130_02127794_inline(s32 moveState) {

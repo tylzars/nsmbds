@@ -63,7 +63,7 @@ src/main/second_startup_screen.cpp:
     .text       start:0x020017bc end:0x020019c0
 
 // provisional: file name and boundaries
-src/main/data_020019c0.cpp:
+src/main/zero_filled_text_block.cpp:
     complete
     .text       start:0x020019c0 end:0x02003000
 
@@ -79,7 +79,7 @@ src/main/vector_rotation_plane_vector_destructors.cpp:
     .text       start:0x02003190 end:0x020031f0
 
 // provisional: file name and boundaries
-src/main/data_02039210.cpp:
+src/main/entry_menu_bg_data.cpp:
     complete
     .data       start:0x02039210 end:0x02039678
 
@@ -310,12 +310,12 @@ src/main/code_02013c00.cpp:
     .data       start:0x0203bd88 end:0x0203bd9c
 
 // provisional: file name and boundaries
-src/main/data_0203bd9c.cpp:
+src/main/link_level_tiles.cpp:
     complete
     .data       start:0x0203bd9c end:0x0203bf9c
 
 // provisional: file name and boundaries
-src/main/data_0203bf9c.cpp:
+src/main/connection_obj_palette.cpp:
     complete
     .data       start:0x0203bf9c end:0x0203bfbc
 
@@ -540,11 +540,11 @@ src/main/code_02026244.cpp:
     .ctor       start:0x020391cc end:0x020391d0
 
 // provisional: file name and boundaries
-src/main/data_0203d378.cpp:
+src/main/oam_source_entry_tables.cpp:
     complete
     .data       start:0x0203d378 end:0x02042928
 
 // provisional: file name and boundaries
-src/main/data_02042928.cpp:
+src/main/overlay_signatures.cpp:
     complete
     .data       start:0x02042928 end:0x02043378

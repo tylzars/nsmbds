@@ -27,7 +27,7 @@
 #include "code_02060d78.h"
 #include "code_02061ac4.h"
 #include "ov130/hub_screen.h"
-#include "main/data_0203d378.h"
+#include "main/oam_source_entry_tables.h"
 
 inline EndFadeProcess::~EndFadeProcess() {}
 

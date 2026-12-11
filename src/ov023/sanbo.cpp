@@ -7,7 +7,7 @@
 #include "ov023/code_0213d2c0_ov023.h"
 #include "ov023/code_0213e7a0_ov023.h"
 #include "autoload_2/process_create_delete.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "autoload_3/data_0208b320.h"
 #include "main/code_02025a44.h"
 #include "autoload_2/code_02045760.h"

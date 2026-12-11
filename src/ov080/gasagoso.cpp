@@ -17,7 +17,7 @@
 #include "main/code_02013c00.h"
 #include "main/unk_types.h"
 #include "ov010/code_02108bec.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "main/code_02025a44.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"

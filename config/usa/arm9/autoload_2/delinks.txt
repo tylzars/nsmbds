@@ -9,7 +9,7 @@ src/autoload_2/sine_table.cpp:
     .data       start:0x02080304 end:0x02084304
 
 // provisional: file name and boundaries
-src/autoload_2/data_02084304.cpp:
+src/autoload_2/arctangent_table.cpp:
     complete
     .data       start:0x02084304 end:0x02084408
 
@@ -34,7 +34,7 @@ src/autoload_2/data_020848d4.c:
     .data       start:0x020848d4 end:0x020848dc
 
 // provisional: file name and boundaries
-src/autoload_2/data_020848dc.c:
+src/autoload_2/ptmf_null.c:
     complete
     .data       start:0x020848dc end:0x020848e4
 

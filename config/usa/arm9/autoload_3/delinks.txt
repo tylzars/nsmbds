@@ -11,7 +11,7 @@ src/autoload_3/data_02088b4c.cpp:
     .bss        start:0x02088b4c end:0x02088bd4
 
 // provisional: file name and boundaries
-src/autoload_3/data_0208b6e8.cpp:
+src/autoload_3/scratch_matrix.cpp:
     complete
     .bss        start:0x0208b6e8 end:0x0208b718
 
@@ -171,12 +171,12 @@ src/autoload_3/data_02092bb0.cpp:
     .bss        start:0x02092bb0 end:0x02092bbc
 
 // provisional: file name and boundaries
-src/autoload_3/data_02094248.cpp:
+src/autoload_3/vram_bank_masks.cpp:
     complete
     .bss        start:0x02094248 end:0x02094264
 
 // provisional: file name and boundaries
-src/autoload_3/data_020859dc.cpp:
+src/autoload_3/halt_screen_state.cpp:
     complete
     .bss        start:0x020859dc end:0x02085a04
 

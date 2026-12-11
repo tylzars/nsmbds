@@ -17,7 +17,7 @@
 #include "main/code_02021d78.h"
 #include "ov127/scene.h"
 #include "code_01ffc968.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "fixed12.h"
 
 BOOL MultiRibbonCharacter::TryInitArray(s32 objectCount) {

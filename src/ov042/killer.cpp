@@ -3,7 +3,7 @@
 #include "ov000/reactive_object.h"
 #include "ov042/code_02149f0c.h"
 #include "ov010/code_02108bec.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "autoload_2/code_02045760.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/code_02009560.h"

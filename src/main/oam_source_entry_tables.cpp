@@ -1,4 +1,4 @@
-#include "main/data_0203d378.h"
+#include "main/oam_source_entry_tables.h"
 #include "main/sub_oam.h"
 
 OamSourceEntry gOamSourceEntry227[1] = {{0x81f040f6, 0xffff33c2}};

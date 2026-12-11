@@ -30,7 +30,7 @@
 #include "main/code_02018220.h"
 #include "code_02060d78.h"
 #include "ov130/entry_screen.h"
-#include "main/data_0203d378.h"
+#include "main/oam_source_entry_tables.h"
 
 static inline BOOL IsWidgetMoveStateNonzero(MovingWidget *movingWidget) {
     return movingWidget->mMoveState != 0;

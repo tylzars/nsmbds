@@ -2,8 +2,8 @@
 #include "registers.h"
 #include "code_02061d7c.h"
 
-#include "autoload_3/data_02094240.h"
-#include "autoload_3/data_02094248.h"
+#include "autoload_3/display_mode_values.h"
+#include "autoload_3/vram_bank_masks.h"
 #include "code_02060e68.h"
 #include "code_020668a4.h"
 

@@ -9,7 +9,7 @@
 #include "code_0204430c.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov098/unk_types.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "main/code_0201cd7c.h"
 #include "code_02044cc8.h"
 #include "ov011/slot_player_state.h"

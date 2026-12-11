@@ -1,4 +1,4 @@
-#include "autoload_3/data_02085a6c.h"
+#include "autoload_3/course_node_bits.h"
 #include "main/code_02025a44.h"
 #include "autoload_3/data_02085c24.h"
 #include "autoload_3/data_0208fb98.h"

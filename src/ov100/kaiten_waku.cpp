@@ -15,7 +15,7 @@
 #include "main/code_0200b8c8.h"
 #include "autoload_2/code_0204d23c.h"
 #include "code_01ffef50.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "main/code_020204d0.h"
 #include "code_02044cc8.h"
 

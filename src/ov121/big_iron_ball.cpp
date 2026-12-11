@@ -10,7 +10,7 @@
 #include "main/code_02021d78.h"
 #include "ov121/unk_types.h"
 #include "types.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "main/smoothed_value.h"
 #include "code_02044cc8.h"
 #include "ov121/big_iron_ball.h"

@@ -1,7 +1,7 @@
 #include "ov010/code_020cd7e0.h"
 #include "ov010/code_02108bec.h"
 #include "ov010/hanging_strip.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "itcm/pair_overlap.h"
 #include "code_0204430c.h"
 #include "code_02059220.h"

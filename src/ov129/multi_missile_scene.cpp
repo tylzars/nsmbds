@@ -14,7 +14,7 @@
 #include "main/code_02021d78.h"
 #include "code_01ff8f20.h"
 #include "main/unk_types.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "autoload_3/data_02085b10.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "autoload_2/code_02045760.h"

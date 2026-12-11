@@ -51,7 +51,7 @@
 #include "ov010/code_02113074.h"
 #include "ov000/course_scene.h"
 #include "main/input_repeat.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "ov010/code_021143ec.h"
 #include "ov010/code_02115948.h"
 #include "ov010/code_02117684.h"

@@ -2,7 +2,7 @@
 #include "fixed12.h"
 #include "ov011/slot_player_state.h"
 #include "ov010/code_02108bec.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "main/code_02025a44.h"
 #include "main/screen_transition.h"
 #include "main/code_02009560.h"

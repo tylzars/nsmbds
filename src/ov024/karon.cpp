@@ -4,7 +4,7 @@
 #include "ov024/dossun.h"
 #include "ov024/firebar_1.h"
 #include "autoload_2/process_create_delete.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "main/code_02025a44.h"
 #include "autoload_2/code_02045760.h"
 #include "main/code_02006b64.h"

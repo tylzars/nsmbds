@@ -6,7 +6,7 @@
 #include "ov128/code_020f2db4_ov128.h"
 #include "ov128/code_020f0a8c_ov128.h"
 #include "autoload_3/data_0208b4c4.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "autoload_2/code_02045760.h"
 #include "main/code_02005eb0.h"

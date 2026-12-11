@@ -262,7 +262,7 @@ src/itcm/irq_wake.cpp:
     .text       start:0x01ffd0b0 end:0x01ffd198
 
 // provisional: file name and boundaries
-src/itcm/data_01ffd198.cpp:
+src/itcm/process_member_function_pointers.cpp:
     complete
     .text       start:0x01ffd198 end:0x01ffd1c8
 

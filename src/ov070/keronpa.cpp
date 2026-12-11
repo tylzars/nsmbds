@@ -10,7 +10,7 @@
 #include "main/code_02022a50.h"
 #include "code_02044cc8.h"
 #include "code_01ffcedc.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 
 static const s32 data_ov070_unused[2] = {0, 0};
 

@@ -1,7 +1,7 @@
 #include "code_02061ac4.h"
 #include "registers.h"
 #include "code_02061d7c.h"
-#include "autoload_3/data_02094248.h"
+#include "autoload_3/vram_bank_masks.h"
 #include "code_02060e68.h"
 
 void GX_SetBankForBG(s32 bg) {

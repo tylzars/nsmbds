@@ -1,6 +1,6 @@
 #include "ov009/s_logo.h"
 #include "ov009/unk_types.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/code_02009560.h"
 #include "ov009/code_020cd84c.h"

@@ -1,4 +1,4 @@
-#include "main/data_02039210.h"
+#include "main/entry_menu_bg_data.h"
 
 u16 gEntryMenuBgPalette[4] = {0, 0, 0x7fff, 0};
 u16 gBg1CharDataCompressed[560] = {

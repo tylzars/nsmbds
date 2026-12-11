@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/data_02039210.h"
+#include "main/entry_menu_bg_data.h"
 
 struct SubBgScrollRequests;
 

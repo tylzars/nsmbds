@@ -38,7 +38,7 @@
 #include "autoload_2/vector.h"
 #include "autoload_3/data_02087650.h"
 #include "main/code_02025f18.h"
-#include "main/data_0203d378.h"
+#include "main/oam_source_entry_tables.h"
 #include "main/input_repeat.h"
 
 Process *CreatePlainEntryPickScreen(void) {

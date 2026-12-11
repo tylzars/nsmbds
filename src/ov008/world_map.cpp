@@ -12,7 +12,7 @@
 #include "ov008/world_map.h"
 #include "autoload_2/process_create_delete.h"
 #include "autoload_3/data_02088b4c.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "autoload_3/data_02087630.h"
 #include "autoload_3/data_02085a04.h"
 #include "autoload_3/data_02087650.h"

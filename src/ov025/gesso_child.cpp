@@ -4,7 +4,7 @@
 #include "ov010/code_02108bec.h"
 #include "main/code_020119e8.h"
 #include "ov000/reactive_object.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "main/code_02009560.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"

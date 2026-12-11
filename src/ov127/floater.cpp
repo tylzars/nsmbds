@@ -3,7 +3,7 @@
 #include "ov127/code_0209fd4c_ov127.h"
 #include "ov127/floater.h"
 #include "ov127/unk_types.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "main/code_02010094.h"
 #include "main/code_02025f50.h"
 #include "autoload_2/code_02045760.h"

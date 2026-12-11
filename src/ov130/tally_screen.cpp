@@ -38,7 +38,7 @@
 #include "code_02060d30.h"
 #include "code_02060d78.h"
 #include "ov130/tally_screen.h"
-#include "main/data_0203d378.h"
+#include "main/oam_source_entry_tables.h"
 #include "fixed12.h"
 
 static inline BOOL func_ov130_0212bf6c_inline(s32 recordIndex) {

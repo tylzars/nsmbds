@@ -34,7 +34,7 @@
 #include "code_02060f04.h"
 #include "code_02061ac4.h"
 #include "ov130/lobby_screen.h"
-#include "main/data_0203d378.h"
+#include "main/oam_source_entry_tables.h"
 
 static inline BOOL func_ov130_02128fb8_inline_a(void) {
     return gConnectionState == CONNECTION_STATE_FAKE_SCAN;

@@ -9,7 +9,7 @@
 #include "code_0204430c.h"
 #include "main/code_02009560.h"
 #include "types.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "autoload_3/data_02085b10.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov010/code_020d9fe4.h"

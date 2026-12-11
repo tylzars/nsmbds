@@ -3,7 +3,7 @@
 #include "ov127/character.h"
 #include "ov127/code_020a2064_ov127.h"
 #include "autoload_3/data_0208b4c4.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "main/code_02025f50.h"
 #include "autoload_2/code_02045760.h"
 #include "main/code_02019c88.h"

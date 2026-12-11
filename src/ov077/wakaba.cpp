@@ -1,7 +1,7 @@
 #include "ov077/wakaba.h"
 #include "main/code_020119e8.h"
 #include "ov000/reactive_object.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/code_02009560.h"
 #include "ov077/unk_types.h"

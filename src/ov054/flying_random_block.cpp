@@ -3,7 +3,7 @@
 #include "ov054/unk_types.h"
 #include "ov010/code_02108bec.h"
 #include "ov054/code_0215ccfc_ov054.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "autoload_3/course_tables_rect_entries.h"
 #include "main/code_02025a44.h"
 #include "autoload_2/process_create_delete.h"

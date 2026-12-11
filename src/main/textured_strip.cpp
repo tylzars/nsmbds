@@ -1,7 +1,7 @@
 #include "main/textured_strip.h"
 #include "main/file_slot.h"
 #include "registers.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "autoload_3/data_02085b10.h"
 #include "main/bounds_outside_view.h"
 #include "code_01ffbcac.h"

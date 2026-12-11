@@ -5,7 +5,7 @@
 #include "code_02060f04.h"
 
 extern u8 gWordBase[];
-#include "autoload_3/data_02094248.h"
+#include "autoload_3/vram_bank_masks.h"
 #include "autoload_3/data_02094264.h"
 
 void OSi_EnterTimerCallback(s32 timerNo, u32 callback, s32 arg) {

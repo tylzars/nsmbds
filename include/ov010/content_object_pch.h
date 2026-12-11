@@ -10,7 +10,7 @@
 #include "ov010/code_020d141c.h"
 #include "ov010/code_020d0da4.h"
 #include "autoload_3/data_02088b4c.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "autoload_3/data_02085a04.h"
 #include "main/code_02025a44.h"
 #include "autoload_2/code_02045760.h"

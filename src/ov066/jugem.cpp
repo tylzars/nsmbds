@@ -9,7 +9,7 @@
 #include "ov000/reactive_object.h"
 #include "ov042/unk_types.h"
 #include "ov042/togezo.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "main/code_02025a44.h"
 #include "main/code_02006b64.h"
 #include "main/code_02009560.h"

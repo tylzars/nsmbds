@@ -4,7 +4,7 @@
 #include "main/code_02009560.h"
 #include "main/code_0200da60.h"
 #include "code_01ffcedc.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 
 inline WanwanChainFn WanwanChain::GetFollowTrailFunc() {
     return &WanwanChain::AdvanceFollowTrail;

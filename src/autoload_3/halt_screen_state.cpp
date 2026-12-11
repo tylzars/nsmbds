@@ -1,4 +1,4 @@
-#include "autoload_3/data_020859dc.h"
+#include "autoload_3/halt_screen_state.h"
 
 u8 gHaltScreenState;
 u32 *gRegisterSnapshot;

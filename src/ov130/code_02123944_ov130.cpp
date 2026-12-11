@@ -46,7 +46,7 @@
 #include "main/code_02025f50.h"
 #include "ov130/unk_types.h"
 #include "code_0205a340.h"
-#include "main/data_0203d378.h"
+#include "main/oam_source_entry_tables.h"
 
 inline EndFadeProcess::~EndFadeProcess() {}
 

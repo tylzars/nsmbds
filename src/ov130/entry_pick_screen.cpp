@@ -38,7 +38,7 @@
 #include "main/code_02025f18.h"
 #include "ov130/unk_types.h"
 #include "ov130/entry_pick_screen.h"
-#include "main/data_0203d378.h"
+#include "main/oam_source_entry_tables.h"
 
 static inline BOOL func_ov130_02131120_inline(s32 touchIndex) {
     BOOL isDownChanged;

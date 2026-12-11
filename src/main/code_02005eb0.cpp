@@ -1,7 +1,7 @@
 #include "main/code_02005eb0.h"
 #include "autoload_3/data_02087660.h"
 #include "autoload_3/data_02088b4c.h"
-#include "autoload_3/data_020859dc.h"
+#include "autoload_3/halt_screen_state.h"
 #include "autoload_3/data_02085a04.h"
 #include "autoload_3/data_02094264.h"
 #include "main/code_02025a44.h"

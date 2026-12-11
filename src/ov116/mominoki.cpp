@@ -22,7 +22,7 @@
 #include "main/code_02022a50.h"
 #include "code_01ffef50.h"
 #include "autoload_2/process_create_delete.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "autoload_3/data_0208b320.h"
 #include "code_02044cc8.h"
 Process *CreateMominoki(void) {

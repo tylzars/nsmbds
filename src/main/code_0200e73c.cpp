@@ -1,5 +1,5 @@
 #include "main/code_0200e73c.h"
-#include "main/data_0203bd9c.h"
+#include "main/link_level_tiles.h"
 #include "registers.h"
 #include "main/code_02010094.h"
 #include "types.h"

@@ -22,7 +22,7 @@
 #include "ov012/code_02130e10.h"
 #include "ov000/code_020adc74.h"
 #include "main/bounds_outside_view.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "code_02044cc8.h"
 
 inline AngleLine::~AngleLine() {}

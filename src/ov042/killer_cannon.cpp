@@ -8,7 +8,7 @@
 #include "ov042/code_02147af0_ov042.h"
 #include "ov042/code_02148544.h"
 #include "ov042/code_02148c00.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/code_02009560.h"
 #include "main/code_0200da60.h"

@@ -43,7 +43,7 @@
 #include "ov000/reactive_object.h"
 #include "main/file_slot.h"
 #include "code_0207d1b8.h"
-#include "autoload_3/data_0208b6e8.h"
+#include "autoload_3/scratch_matrix.h"
 #include "ov130/unk_types.h"
 #include "code_0205a340.h"
 

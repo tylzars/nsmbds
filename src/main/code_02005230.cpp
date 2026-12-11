@@ -3,7 +3,7 @@
 #include "main/code_020046d8.h"
 #include "main/code_02023370.h"
 #include "autoload_3/data_0208596c.h"
-#include "autoload_3/data_020859dc.h"
+#include "autoload_3/halt_screen_state.h"
 #include "autoload_3/data_02085998.h"
 #include "main/code_02010094.h"
 #include "itcm/irq_wake.h"
