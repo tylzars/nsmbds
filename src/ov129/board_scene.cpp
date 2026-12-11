@@ -292,7 +292,7 @@ s32 BoardScene::DrawObject() {
         mQueuePieces[i].DrawImage(mQueueOffsetX / 4096 + (mQueuePositions[i].mX >> 12), mQueuePositions[i].mY >> 12);
         if (mIsShadowShownBySlot[i] == 1 && (mQueuePositions[i].mX >> 12) >= 96) {
             AddOamEntriesWithScaleAndAngle(0, gQueueShadowImage, (mQueuePositions[i].mX >> 12) + mQueueOffsetX / 4096,
-                                           176, -1, *((s8 *) ((FrameSequence *) this + i) + 0x74b), 4096, 4096, 0, 1);
+                                           176, -1, mQueuePieces[i].mPriorityOverride, 4096, 4096, 0, 1);
         }
     }
     for (s32 i = 0; i < 11; i++) {

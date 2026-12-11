@@ -439,7 +439,7 @@ void DropBinScene::AdvanceDropFallThroughRows(s32 dropIndex) {
     if (landingsRemaining != 0) {
         fallRowExtent = gFallRowExtent[currentRow];
         rowExtent = fallRowExtent;
-        rowY = *((volatile s32 *) (&gFallRowY[currentRow]));
+        rowY = gFallRowY[currentRow];
         if (posYPixels < rowY - rowExtent) {
             return;
         }

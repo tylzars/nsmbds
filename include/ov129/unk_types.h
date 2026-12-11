@@ -973,28 +973,6 @@ public:
     /* 47 */ u8 mIsRepeated;
 };
 
-class UnkStruct_020e717c {
-public:
-    UnkStruct_020e717c();
-    virtual s32 func_v0(s32 a);
-    virtual s32 func_v1();
-    virtual s32 func_v2();
-    virtual void func_v3(s32 a, s32 b);
-
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x8];
-    /* 20 */ s16 mUnk_20;
-    /* 22 */ u8 pad_22[0x12];
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ void *mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s16 mUnk_44;
-};
 
 class PlayerPieces;
 
@@ -1035,43 +1013,6 @@ public:
     /* 3f */ u8 mIsOpponent;
 };
 
-class UnkStruct_02102f54 {
-public:
-    UnkStruct_02102f54();
-    virtual void func_v0(s32 a);
-    virtual s32 func_v1();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-
-    /* 04 */ u8 pad_04[0x4];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x30];
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ u8 pad_48[0x4];
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ u8 pad_50[0x4];
-    /* 54 */ s32 mUnk_54;
-    /* 58 */ s32 mUnk_58;
-    /* 5c */ u8 pad_5c[0x10];
-    /* 6c */ s32 mUnk_6c;
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ u8 pad_74[0x4];
-    /* 78 */ s32 mUnk_78;
-    /* 7c */ s32 mUnk_7c;
-    /* 80 */ u8 pad_80[0x4];
-    /* 84 */ s32 mUnk_84;
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ void *mUnk_8c;
-    /* 90 */ u8 pad_90[0x4];
-    /* 94 */ s32 mUnk_94;
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ u8 pad_9c[0x4];
-    /* a0 */ s32 mUnk_a0;
-    /* a4 */ s32 mUnk_a4;
-};
 
 class Missile;
 class Supply;

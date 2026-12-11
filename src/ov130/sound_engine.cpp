@@ -461,7 +461,7 @@ void SoundEntryPool::InitEntries() {
     do {
         entry->mId = 0;
         entry++;
-    } while (entry != (SoundEntry *) mBucketHeads);
+    } while (entry != mEntries + 64);
     mLastId = 0;
     mFreeSearchIndex = 0;
     for (bucketIndex = 0; bucketIndex < 16; bucketIndex++) {
