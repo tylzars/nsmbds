@@ -35,7 +35,7 @@ gQuadOffsetsHorizontal kind:data(any) addr:0x0217eb30
 gQuadLengths kind:data(word[2]) addr:0x0217eb38
 gSandTornadoColliderParams kind:data(any) addr:0x0217eb40
 gWheelLiftRecord kind:data(any) addr:0x0217eb60 ambiguous
-@3365 kind:data(any) addr:0x0217ec80 local
+@3364 kind:data(any) addr:0x0217ec80 local
 gSandTornadoRecord kind:data(any) addr:0x0217ec88 ambiguous
 _ZGVmodelScale$3398 kind:bss addr:0x0217edc0 local
 @3401 kind:bss addr:0x0217edc4 local

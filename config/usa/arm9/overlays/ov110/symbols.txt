@@ -24,10 +24,10 @@ _Z10CreateWAwav kind:function(arm,size=0x88) addr:0x0218a69c
 gWAwaColliderParams kind:data(any) addr:0x0218a724
 __sinit_w_awa.cpp kind:function(arm,size=0x90) addr:0x0218a740 local
 .p__sinit_w_awa.cpp kind:data(word) addr:0x0218a7d0 local
-@3549 kind:data(any) addr:0x0218a7e0 local
-@3555 kind:data(any) addr:0x0218a7e8 local
-@3553 kind:data(any) addr:0x0218a7f0 local
-@3551 kind:data(any) addr:0x0218a7f8 local
+@3548 kind:data(any) addr:0x0218a7e0 local
+@3554 kind:data(any) addr:0x0218a7e8 local
+@3552 kind:data(any) addr:0x0218a7f0 local
+@3550 kind:data(any) addr:0x0218a7f8 local
 gWAwaRecord kind:data(any) addr:0x0218a800 ambiguous
 gWAwaDefaultFuncEntry kind:bss addr:0x0218a940
 gWAwaGrowFuncEntry kind:bss addr:0x0218a948
