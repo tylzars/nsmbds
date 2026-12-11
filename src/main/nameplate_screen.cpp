@@ -31,7 +31,7 @@ NameplateScreen *CreateNameplateScreen(void) {
     return new NameplateScreen();
 }
 
-void LoadTwoOverlaysIfFlagSet(s32 a) {
+void LoadTwoOverlaysIfFlagSet(s32 unusedArgument) {
     if (TryLoadUnloadableArchiveSlotList() == 0) {
         return;
     }
@@ -40,7 +40,7 @@ void LoadTwoOverlaysIfFlagSet(s32 a) {
     SetupSoundGroup(4, 0);
 }
 
-void LoadOverlaysAndSetMenuLevel(s32 a) {
+void LoadOverlaysAndSetMenuLevel(s32 unusedArgument) {
     LoadOverlayAndSetHandlers(0);
     SetMenuLevel(2);
     LoadTwoOverlaysIfFlagSet(0);

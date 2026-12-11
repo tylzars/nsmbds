@@ -433,11 +433,11 @@ void InvalidateOverlayCaches(FSOverlayInfo *overlayInfo) {
     DC_InvalidateRange(address, size);
 }
 
-static inline BOOL IsWirelessStageOrStatusBitOrValue(u32 d) {
+static inline BOOL IsWirelessStageOrStatusBitOrValue(u32 fallbackValue) {
     if ((gCurrentStage != 0 && IsWirelessState8To10() != 0) || (gStatusBits & 0x2000) != 0) {
         return TRUE;
     }
-    return d;
+    return fallbackValue;
 }
 
 BOOL TryLoadOverlayAndCountReference(u32 overlayId) {

@@ -120,23 +120,23 @@ void WorldMap::PickRoamingExits() {
     u8 recordedExitNodes[2][12];
     s32 i;
     u8 *tableCursor;
-    s32 n;
-    s32 e;
+    s32 nodeIndex;
+    s32 exitIndex;
     s32 roamingIndex;
     gWorldMapFlags = gWorldMapFlags | 0x40;
     worldIndex = gSaveCache.mWorldIndex;
     tableCursor = exitTable;
     for (i = 0; i < 2; i++) {
-        for (n = 0; n < 12; n++) {
-            for (e = 0; e < 2; e++) {
+        for (nodeIndex = 0; nodeIndex < 12; nodeIndex++) {
+            for (exitIndex = 0; exitIndex < 2; exitIndex++) {
                 *(tableCursor++) = 0xff;
             }
 
-            recordedExitNodes[i][n] = 0xff;
+            recordedExitNodes[i][nodeIndex] = 0xff;
         }
 
-        for (n = 0; n < 2; n++) {
-            mRoamingExitIndices[i][n] = 0xff;
+        for (nodeIndex = 0; nodeIndex < 2; nodeIndex++) {
+            mRoamingExitIndices[i][nodeIndex] = 0xff;
         }
 
         recordedExitCounts[i] = 0;
@@ -145,21 +145,21 @@ void WorldMap::PickRoamingExits() {
     secondPairIndex = 1;
     for (i = 0; i < 2; i++) {
         savedNodes[i] = gSaveCache.mRoamingEntries.mEntries[worldIndex][i][0];
-        s32 t1 = savedNodes[i];
-        roamingNodes[i] = t1;
-        roamingNode = t1;
+        s32 savedNode = savedNodes[i];
+        roamingNodes[i] = savedNode;
+        roamingNode = savedNode;
         if (roamingNode != 0xff) {
             exitRecord = gCurrentNodes[roamingNode].mRecords;
-            n = 0;
-            for (e = 0; e < 4; exitRecord++, e++) {
+            nodeIndex = 0;
+            for (exitIndex = 0; exitIndex < 4; exitRecord++, exitIndex++) {
                 if (exitRecord->mDestinationNodeIndex == WORLD_MAP_NODE_EXIT_LIST_END) {
                     break;
                 }
                 if (exitRecord->IsExitAndPathBitsMatching() != 0) {
                     if (exitRecord->IsDestinationNodeBitsMatching() != 0) {
-                        exitTable[ComputeExitTableIndex(i, n, 0)] = e;
-                        recordedExitNodes[i][n] = exitRecord->mDestinationNodeIndex;
-                        n++;
+                        exitTable[ComputeExitTableIndex(i, nodeIndex, 0)] = exitIndex;
+                        recordedExitNodes[i][nodeIndex] = exitRecord->mDestinationNodeIndex;
+                        nodeIndex++;
                     } else {
                         WorldMapNodeExit *destinationExit = gCurrentNodes[exitRecord->mDestinationNodeIndex].mRecords;
                         s32 destinationRecordIndex;
@@ -171,17 +171,18 @@ void WorldMap::PickRoamingExits() {
                             if (destinationExit->IsExitAndPathBitsMatching() != 0 &&
                                 destinationExit->IsDestinationNodeBitsMatching() != 0 &&
                                 destinationExit->mDestinationNodeIndex != roamingNode) {
-                                exitTable[ComputeExitTableIndex(i, n, 0)] = e;
-                                exitTable[ComputeExitTableIndex(i, n, secondPairIndex)] = destinationRecordIndex;
-                                recordedExitNodes[i][n] = destinationExit->mDestinationNodeIndex;
-                                n++;
+                                exitTable[ComputeExitTableIndex(i, nodeIndex, 0)] = exitIndex;
+                                exitTable[ComputeExitTableIndex(i, nodeIndex, secondPairIndex)] =
+                                    destinationRecordIndex;
+                                recordedExitNodes[i][nodeIndex] = destinationExit->mDestinationNodeIndex;
+                                nodeIndex++;
                             }
                         }
                     }
                 }
             }
 
-            recordedExitCounts[i] = n;
+            recordedExitCounts[i] = nodeIndex;
         }
     }
 

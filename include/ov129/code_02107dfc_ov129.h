@@ -10,7 +10,7 @@ public:
     virtual void StartFromRecord(LiveItemStartRecord *tokenRequestPtr);
     virtual void UpdateLiveItem() = 0;
     virtual void DrawLiveItem() = 0;
-    virtual void StartAtPosWithAmount(PlaneVector *a, s16 b, s16 c) = 0;
+    virtual void StartAtPosWithAmount(PlaneVector *startPos, s16 playerIndex, s16 amount) = 0;
 };
 
 class ScoreToken : public ScoreTokenBase {
@@ -63,8 +63,8 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void ResetForStartCode(s32 a);
-    virtual BOOL TryAllowSceneFinish(s32 a);
+    virtual void ResetForStartCode(s32 startCode);
+    virtual BOOL TryAllowSceneFinish(s32 callerState);
     virtual BOOL TryContinueVBlankWrite();
     void NopHandler();
     void EnterResultState();

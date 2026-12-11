@@ -682,7 +682,7 @@ s32 Wanwan::DrawObject() {
     return TRUE;
 }
 
-void Wanwan::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject) {
+void Wanwan::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     if (mContactTimer != 0) {
         return;
     }

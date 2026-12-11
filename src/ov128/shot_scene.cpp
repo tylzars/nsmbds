@@ -536,11 +536,11 @@ void ShotScene::AdvanceShotFlight(s32 shotIndex) {
 
 void ShotScene::AdvanceShotDragThenLaunch(s32 shotIndex) {
     u8 pointerIndex;
-    s32 v2;
+    s32 offsetX;
     s32 launchColumnDelta;
     s32 previousDragDistance;
     s32 dragDistance;
-    s32 v3;
+    s32 offsetY;
     s32 launchRowDelta;
     pointerIndex = gTouchRecordIndex;
     if (gTouchRecords[pointerIndex].mDown != 0) {
@@ -564,13 +564,13 @@ void ShotScene::AdvanceShotDragThenLaunch(s32 shotIndex) {
         if (y <= 8) {
             mShots[shotIndex].mPosY = 0x8000;
         }
-        v2 = (mShots[shotIndex].mPosX >> 12) - GetTouchRecordXForShot(gTouchRecordIndex);
-        v3 = (mShots[shotIndex].mPosY >> 12) - GetTouchRecordYForShot(gTouchRecordIndex);
-        mShots[shotIndex].mGrabOffsetX = v2 << 12;
-        mShots[shotIndex].mGrabOffsetY = v3 << 12;
-        v3 = 128 - (mShots[shotIndex].mPosX >> 12);
-        v2 = 32 - (mShots[shotIndex].mPosY >> 12);
-        dragDistance = ComputeSquareRoot(v3 * v3 + v2 * v2);
+        offsetX = (mShots[shotIndex].mPosX >> 12) - GetTouchRecordXForShot(gTouchRecordIndex);
+        offsetY = (mShots[shotIndex].mPosY >> 12) - GetTouchRecordYForShot(gTouchRecordIndex);
+        mShots[shotIndex].mGrabOffsetX = offsetX << 12;
+        mShots[shotIndex].mGrabOffsetY = offsetY << 12;
+        offsetY = 128 - (mShots[shotIndex].mPosX >> 12);
+        offsetX = 32 - (mShots[shotIndex].mPosY >> 12);
+        dragDistance = ComputeSquareRoot(offsetY * offsetY + offsetX * offsetX);
         previousDragDistance = mShots[shotIndex].mDragDistance;
         mShots[shotIndex].mDragDistance = dragDistance;
         if (dragDistance > previousDragDistance) {
@@ -1513,21 +1513,21 @@ void ShotScene::DrawLinesToShot() {
     mShots[shotIndex].mPrevPosY = mShots[shotIndex].mPosY;
 }
 
-void ShotScene::PlotBg2Block(s32 a, s32 pixelRow, s32 colorIndex) {
+void ShotScene::PlotBg2Block(s32 pixelColumn, s32 pixelRow, s32 colorIndex) {
     s32 i;
     s32 j;
     s32 rowByteOffset;
     s32 tileRowOffset;
-    s32 centerColumn = a;
+    s32 centerColumn = pixelColumn;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 2; j++) {
             s32 plotRow = pixelRow - 1 + i;
-            a = centerColumn - 1 + j;
+            pixelColumn = centerColumn - 1 + j;
             rowByteOffset = (plotRow & 7) << 2;
             tileRowOffset = plotRow >> 3;
             tileRowOffset <<= 5;
-            u8 *tilePtr = SUB_BG2_CHAR_U8() + ((tileRowOffset + (a >> 3)) << 5);
-            *(u32 *) (tilePtr + rowByteOffset) |= colorIndex << ((a & 7) << 2);
+            u8 *tilePtr = SUB_BG2_CHAR_U8() + ((tileRowOffset + (pixelColumn >> 3)) << 5);
+            *(u32 *) (tilePtr + rowByteOffset) |= colorIndex << ((pixelColumn & 7) << 2);
         }
     }
 }

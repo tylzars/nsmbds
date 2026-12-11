@@ -221,13 +221,13 @@ void InitOsCardCallbackAndMainHeap(void) {
     NopAfterMainHeapCreate();
 }
 
-void InitFileIdRangeInsideOverlay(u32 a) {
+void InitFileIdRangeInsideOverlay(u32 unusedArg) {
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV001_ID);
     InitFileIdRangeFromBuildtime();
     DecrementOverlayCountOrHalt((u32) SDK_OVERLAY_OV001_ID);
 }
 
-void InitSoundLoadOverlayFilesAndHooks(s32 p) {
+void InitSoundLoadOverlayFilesAndHooks(s32 unusedZero) {
     u32 isMultiBootChild;
 
     isMultiBootChild = ConnectionMB_IsMultiBootChild();

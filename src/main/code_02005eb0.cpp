@@ -43,8 +43,8 @@ const char gRegisterNames[] = "CPS"
 
 void SetupCourseAndRequestObject(u32 objectId, s32 linkSessionKind, u8 groupIndex, u8 subgroupIndex, u8 itemIndex,
                                  u8 slotIndex, u8 slotMask, u8 firstSlotCharacter, u8 secondSlotCharacter, u8 slotPower,
-                                 u8 subitemIndex, u8 setupBits, u32 param_13, u32 param_14, u32 param_15, u32 param_16,
-                                 u32 randomSeed) {
+                                 u8 subitemIndex, u8 setupBits, u32 param_13, u32 unusedParam14, u32 param_15,
+                                 u32 unusedParam16, u32 randomSeed) {
     ObjectArgument argumentFields;
     u16 flatItemIndex;
     u8 slotCount;
@@ -208,7 +208,7 @@ void SetIrqsPerFrame(s32 irqsPerFrame) {
 
 void CopyGameStateToSaved(void) {
     s32 i;
-    u8 *p;
+    u8 *unusedPtr;
 
     gSavedGameState.mLivesRemaining = GetSlotLivesRemaining(0);
     gSavedGameState.mCoinCount = GetCoinCount(0);
@@ -360,7 +360,7 @@ void PrintStackDumpToSubMap(void) {
 void PrintHaltScreenInfo(void) {
     u16 *const haltScreenMainMap = gHaltScreenMainMap;
     OSThread *thread;
-    s32 g;
+    s32 statusValue;
     MapTextBits mapTextBits;
     s32 loopProcNumber;
     u16 profNameNumber;
@@ -407,14 +407,14 @@ void PrintHaltScreenInfo(void) {
                                     gHaltScreenNumber);
         PrintStringToMapWithBits(&mapTextBits, haltScreenMainMap + 0x260, gHaltScreenMessage);
     }
-    g = OS_GetProcMode();
+    statusValue = OS_GetProcMode();
     thread = gThreadInfo.mUnk_04;
-    PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x40, "ID:%u mode:%02x", thread->mId, g);
+    PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x40, "ID:%u mode:%02x", thread->mId, statusValue);
     PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x60, "S:%08x-%08x", thread->mStackTop,
                                 thread->mStackBottom);
-    g = GetIrqStackErrorNumber();
-    if (g != 0) {
-        PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x80, "IrqStkErr%u", g);
+    statusValue = GetIrqStackErrorNumber();
+    if (statusValue != 0) {
+        PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x80, "IrqStkErr%u", statusValue);
         return;
     }
     s32 stackStatus = 0;

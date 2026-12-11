@@ -182,7 +182,7 @@ void SetThreePlayersPlayableSeqCount(s32 count);
 void CopySeqVariables(s32 *out);
 void SetCaptureOutputEffectUnguarded(u32 type);
 void StopAllSeqArcSlots(s32 fadeSteps);
-void StopMatchingSeqArcSlots(s32 a, s32 b);
+void StopMatchingSeqArcSlots(s32 firstKey, s32 secondKey);
 
 extern ObjectLinks *gPendingParentLinks;
 extern u32 gPendingCreationParam;

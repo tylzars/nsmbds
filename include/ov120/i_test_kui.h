@@ -8,7 +8,7 @@ class Process;
 
 BOOL LoadITestKuiNsbmd(void);
 s32 GetTotalMemberCount(void);
-BOOL AdvanceGroups(s32 a);
+BOOL AdvanceGroups(s32 funcArgument);
 BOOL IsSoundStartedFlagClear(void);
 void SetSoundStartedFlag(void);
 void ClearSoundStartedFlag(void);

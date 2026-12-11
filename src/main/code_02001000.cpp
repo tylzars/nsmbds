@@ -8,11 +8,11 @@ static inline BOOL IsConnectionInitBitsSet(void) {
 }
 
 static inline BOOL func_02001000_inline_b(void) {
-    BOOL r = FALSE;
+    BOOL result = FALSE;
     if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
-        r = TRUE;
+        result = TRUE;
     }
-    return r;
+    return result;
 }
 
 void AdvanceParentSessionByStep(void) {

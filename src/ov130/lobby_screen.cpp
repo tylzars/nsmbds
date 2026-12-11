@@ -387,16 +387,16 @@ s32 LobbyScreen::AdvanceOnExecute() {
             mState = LOBBY_SCREEN_STATE_OBJECT_REQUESTED;
             break;
         case LOBBY_SCREEN_STATE_AFTER_SHUT_DOWN_CONNECTION: {
-            BOOL v13 = FALSE;
-            BOOL v12 = FALSE;
+            BOOL shutDownFlag = FALSE;
+            BOOL isConnectionActive = FALSE;
             u8 connectionState = gConnectionState;
             if (connectionState != 0 && connectionState != CONNECTION_STATE_SHUT_DOWN) {
-                v12 = 1;
+                isConnectionActive = 1;
             }
-            if (v12 != 0 && connectionState != 8) {
-                v13 = 1;
+            if (isConnectionActive != 0 && connectionState != 8) {
+                shutDownFlag = 1;
             }
-            if (v13 == 0) {
+            if (shutDownFlag == 0) {
                 RequestObjectIfChangedWithValue(0x14d, 0, 0);
                 mState = LOBBY_SCREEN_STATE_OBJECT_REQUESTED;
             }
@@ -426,7 +426,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
         mStartFrames += 1;
         if (mSlideInEntryCount < gPresentParticipantCount) {
             if (mStartFrames == 1) {
-                PlaneVector v15(0x80000, 0x60000);
+                PlaneVector unusedTarget(0x80000, 0x60000);
                 {
                     PlaneVector easeTarget(0x80000, 0x60000);
                     mEntries[gOwnParticipantIndex].StartEasedMove(&easeTarget, 0x20000);

@@ -204,8 +204,8 @@ void Kuruma4::FlushBufferAndDrawWithModel() {
     }
     ConcatRotationMatrixZ(&gScratchMatrix, mAngle);
     mKuruma4Nsbmd.mDrawMatrix = gScratchMatrix;
-    static Vector v2(0x1000, 0x1000, 0x1000);
-    mKuruma4Nsbmd.DrawWithScale(&v2);
+    static Vector unitScale(0x1000, 0x1000, 0x1000);
+    mKuruma4Nsbmd.DrawWithScale(&unitScale);
 }
 
 BOOL Kuruma4::SetCurrentFunc(Kuruma4Fn newFunc, s32 funcArgument) {

@@ -25,5 +25,5 @@ extern u32 gFirstPaletteTableFileIds[];
 
 BOOL LoadWYouganNsbmdAndObjVramFiles(void);
 
-void LoadSecondPaletteTable(void *a, u16 paletteIndex);
-void LoadFirstPaletteTable(void *a, u16 paletteIndex);
+void LoadSecondPaletteTable(void *unusedTileMapView, u16 paletteIndex);
+void LoadFirstPaletteTable(void *unusedTileMapView, u16 paletteIndex);

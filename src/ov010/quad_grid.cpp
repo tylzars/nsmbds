@@ -163,7 +163,7 @@ QuadGrid::QuadGrid() {}
 
 QuadGrid::~QuadGrid() {}
 
-void LoadTextureParamTable(void *a) {
+void LoadTextureParamTable(void *unusedTileMapView) {
     TextureParams *tableRecord = gTextureParamTable;
     const TextureSource *sourceRow = gTextureSourceTable;
     BOOL limited = gLinkSessionKind != 0;

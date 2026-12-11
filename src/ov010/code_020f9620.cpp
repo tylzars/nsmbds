@@ -127,9 +127,9 @@ void StartShake(s32 presetIndex, u32 bitIndex, u32 slotIndex, BOOL applyBits) {
 void LoadNinePartQuadFiles(void) {
     const u32 *idCursor = gNinePartQuadFileIds;
     const u32 *idEnd = gNinePartQuadFileIds + 5;
-    u8 v3 = 0;
+    u8 compression = 0;
     do {
-        AcquireHeapFileInActiveSlots(*idCursor, v3);
+        AcquireHeapFileInActiveSlots(*idCursor, compression);
         idCursor++;
     } while (idCursor < idEnd);
 }

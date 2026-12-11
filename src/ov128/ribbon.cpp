@@ -211,12 +211,12 @@ BOOL Ribbon::ApplyCrossedTargets() {
         PlaneVector currentPoint(alongPosition, crossPosition);
         PlaneVector negativeEnd(-mHalfLength, 0);
         PlaneVector positiveEnd(mHalfLength, 0);
-        PlaneVector r = ComputePairDifference(&negativeEnd, &positiveEnd.mX);
-        PlaneVector s = ComputePairDifference(&negativeEnd, &previousPoint.mX);
-        PlaneVector t = ComputePairDifference(&negativeEnd, &currentPoint.mX);
+        PlaneVector negativeEndSpan = ComputePairDifference(&negativeEnd, &positiveEnd.mX);
+        PlaneVector previousSpan = ComputePairDifference(&negativeEnd, &previousPoint.mX);
+        PlaneVector currentSpan = ComputePairDifference(&negativeEnd, &currentPoint.mX);
         s32 didCross = 0;
-        firstSign = r.ComputeCrossProduct(&s.mX);
-        s32 secondSign = r.ComputeCrossProduct(&t.mX);
+        firstSign = negativeEndSpan.ComputeCrossProduct(&previousSpan.mX);
+        s32 secondSign = negativeEndSpan.ComputeCrossProduct(&currentSpan.mX);
         if (firstSign < -1) {
             firstSign = -1;
         } else if (firstSign > 1) {
@@ -228,11 +228,11 @@ BOOL Ribbon::ApplyCrossedTargets() {
             secondSign = 1;
         }
         if (firstSign * secondSign <= 0 && firstSign > secondSign) {
-            r = ComputePairDifference(&previousPoint, &currentPoint.mX);
-            s = ComputePairDifference(&previousPoint, &negativeEnd.mX);
-            t = ComputePairDifference(&previousPoint, &positiveEnd.mX);
-            secondTestFirstSign = r.ComputeCrossProduct(&s.mX);
-            secondSign = r.ComputeCrossProduct(&t.mX);
+            negativeEndSpan = ComputePairDifference(&previousPoint, &currentPoint.mX);
+            previousSpan = ComputePairDifference(&previousPoint, &negativeEnd.mX);
+            currentSpan = ComputePairDifference(&previousPoint, &positiveEnd.mX);
+            secondTestFirstSign = negativeEndSpan.ComputeCrossProduct(&previousSpan.mX);
+            secondSign = negativeEndSpan.ComputeCrossProduct(&currentSpan.mX);
             if (secondTestFirstSign < -1) {
                 secondTestFirstSign = -1;
             } else if (secondTestFirstSign > 1) {

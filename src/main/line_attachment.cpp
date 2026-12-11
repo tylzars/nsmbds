@@ -1039,14 +1039,15 @@ CircleLine::CircleLine() {
     mLineKind = 5;
 }
 
-void CircleLine::SetupFromArgs(WorldObject *owner, s32 radius, s32 offsetHorizontal, s32 offsetVertical, s32 e, s32 f,
-                               s16 angle, s32 startAngleOffset, s32 angleExtent, u8 j) {
+void CircleLine::SetupFromArgs(WorldObject *owner, s32 radius, s32 offsetHorizontal, s32 offsetVertical,
+                               s32 horizontalShift, s32 verticalShift, s16 angle, s32 startAngleOffset, s32 angleExtent,
+                               u8 j) {
     mOwner = owner;
     mRadius = radius;
     mOffset.mX = offsetHorizontal;
     mOffset.mY = offsetVertical;
-    mRotatingOffset.mX = offsetHorizontal - e;
-    mRotatingOffset.mY = offsetVertical - f;
+    mRotatingOffset.mX = offsetHorizontal - horizontalShift;
+    mRotatingOffset.mY = offsetVertical - verticalShift;
     mAngle = angle;
     mStartAngleOffset = startAngleOffset;
     mAngleSpan = startAngleOffset + angleExtent;
@@ -1102,20 +1103,20 @@ void CircleLine::RefreshPointsFromOwner() {
 }
 
 void CircleLine::CarryRidersAlongLine() {
-    PlaneVector l;
+    PlaneVector ownerMovement;
     LineAttachment *attachment;
     Vector *position;
     s16 angleDelta;
     if (mCarryByMovement == 1) {
-        l.mX = mOwner->mPos.x - mOwner->mPrevPos.x;
-        l.mY = mOwner->mPos.y - mOwner->mPrevPos.y;
+        ownerMovement.mX = mOwner->mPos.x - mOwner->mPrevPos.x;
+        ownerMovement.mY = mOwner->mPos.y - mOwner->mPrevPos.y;
         attachment = mFirstRider;
         while (attachment != NULL) {
             if ((u8) (attachment->mAttachFlags & LINE_ATTACHMENT_FLAG_NOT_CARRIED) == 0) {
                 position = attachment->mPosition;
-                position->x = position->x + l.mX;
+                position->x = position->x + ownerMovement.mX;
                 if ((mLineFlags & POINT_LINE_FLAG_Y_NOT_CARRIED) == 0) {
-                    position->y = position->y + l.mY;
+                    position->y = position->y + ownerMovement.mY;
                 }
             }
             attachment = attachment->mNextObject;
@@ -1128,10 +1129,11 @@ void CircleLine::CarryRidersAlongLine() {
             do {
                 if ((u8) (attachment->mAttachFlags & LINE_ATTACHMENT_FLAG_NOT_CARRIED) == 0) {
                     position = attachment->mPosition;
-                    l = ComputeRotatedPair(attachment->mCenterOffset.mX, attachment->mCenterOffset.mY, angleDelta);
-                    position->x = l.mX + mCenter.mX;
+                    ownerMovement =
+                        ComputeRotatedPair(attachment->mCenterOffset.mX, attachment->mCenterOffset.mY, angleDelta);
+                    position->x = ownerMovement.mX + mCenter.mX;
                     if ((mLineFlags & POINT_LINE_FLAG_Y_NOT_CARRIED) == 0) {
-                        position->y = l.mY + mCenter.mY;
+                        position->y = ownerMovement.mY + mCenter.mY;
                     }
                 }
                 attachment = attachment->mNextObject;

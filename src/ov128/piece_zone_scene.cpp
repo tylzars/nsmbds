@@ -968,8 +968,8 @@ void PieceZoneScene::ReflectAtWalls(s32 pieceIndex) {
     pieceX = mPieces[pieceIndex].mPosX >> 12;
     s32 pieceYAfterReflect = mPieces[pieceIndex].mPosY >> 12;
     if (pieceX + 12 > 192 && pieceYAfterReflect + 12 > 64 && pieceYAfterReflect - 12 < 128) {
-        s32 f = pieceX - 192;
-        s32 g = pieceYAfterReflect - 64;
+        s32 leftDistance = pieceX - 192;
+        s32 topDistance = pieceYAfterReflect - 64;
         s32 bottomDistance = 128 - pieceYAfterReflect;
         if (pieceX <= 192 && pieceYAfterReflect >= 64 && pieceYAfterReflect <= 128) {
             mPieces[pieceIndex].mAngle = 0x8000 - mPieces[pieceIndex].mAngle;
@@ -981,8 +981,8 @@ void PieceZoneScene::ReflectAtWalls(s32 pieceIndex) {
             mPieces[pieceIndex].mAngle = -mPieces[pieceIndex].mAngle;
             mPieces[pieceIndex].mPosY = 0x8c000;
         } else if (pieceX > 192 && pieceYAfterReflect > 64 && pieceYAfterReflect < 128) {
-            if (g < bottomDistance) {
-                if (f < g) {
+            if (topDistance < bottomDistance) {
+                if (leftDistance < topDistance) {
                     mPieces[pieceIndex].mAngle = 0x8000 - mPieces[pieceIndex].mAngle;
                     mPieces[pieceIndex].mPosX = 0xb4000;
                 } else {
@@ -990,7 +990,7 @@ void PieceZoneScene::ReflectAtWalls(s32 pieceIndex) {
                     mPieces[pieceIndex].mPosY = 0x34000;
                 }
             } else {
-                if (f < bottomDistance) {
+                if (leftDistance < bottomDistance) {
                     mPieces[pieceIndex].mAngle = 0x8000 - mPieces[pieceIndex].mAngle;
                     mPieces[pieceIndex].mPosX = 0xb4000;
                 } else {
@@ -1024,12 +1024,12 @@ void PieceZoneScene::ReflectAtWalls(s32 pieceIndex) {
         }
     }
     if (pieceX - 12 < 64 && pieceYAfterReflect + 12 > 64 && pieceYAfterReflect - 12 < 128) {
-        s32 g;
+        s32 topDistance;
         s32 i;
-        s32 h;
+        s32 bottomDistance;
         i = 64 - pieceX;
-        g = pieceYAfterReflect - 64;
-        h = 128 - pieceYAfterReflect;
+        topDistance = pieceYAfterReflect - 64;
+        bottomDistance = 128 - pieceYAfterReflect;
         if (pieceX >= 64 && pieceYAfterReflect >= 64 && pieceYAfterReflect <= 128) {
             mPieces[pieceIndex].mAngle = 0x8000 - mPieces[pieceIndex].mAngle;
             mPieces[pieceIndex].mPosX = 0x4c000;
@@ -1040,8 +1040,8 @@ void PieceZoneScene::ReflectAtWalls(s32 pieceIndex) {
             mPieces[pieceIndex].mAngle = -mPieces[pieceIndex].mAngle;
             mPieces[pieceIndex].mPosY = 0x8c000;
         } else if (pieceX < 64 && pieceYAfterReflect > 64 && pieceYAfterReflect < 128) {
-            if (g < h) {
-                if (i < g) {
+            if (topDistance < bottomDistance) {
+                if (i < topDistance) {
                     mPieces[pieceIndex].mAngle = 0x8000 - mPieces[pieceIndex].mAngle;
                     mPieces[pieceIndex].mPosX = 0x4c000;
                 } else {
@@ -1049,7 +1049,7 @@ void PieceZoneScene::ReflectAtWalls(s32 pieceIndex) {
                     mPieces[pieceIndex].mPosY = 0x34000;
                 }
             } else {
-                if (i < h) {
+                if (i < bottomDistance) {
                     mPieces[pieceIndex].mAngle = 0x8000 - mPieces[pieceIndex].mAngle;
                     mPieces[pieceIndex].mPosX = 0x4c000;
                 } else {
@@ -1059,10 +1059,10 @@ void PieceZoneScene::ReflectAtWalls(s32 pieceIndex) {
             }
         } else {
             if (pieceYAfterReflect < 96) {
-                h = 64 - pieceYAfterReflect;
+                bottomDistance = 64 - pieceYAfterReflect;
             }
-            ComputeSquareRoot(i * i + h * h);
-            s32 angleIndex = (u16) ComputeAngleFromComponents(h, i) >> 4;
+            ComputeSquareRoot(i * i + bottomDistance * bottomDistance);
+            s32 angleIndex = (u16) ComputeAngleFromComponents(bottomDistance, i) >> 4;
             mPieces[pieceIndex].mPosX = (64 - MUL_FIXED12_ROUNDED(data_02080304[angleIndex * 2 + 1], 15)) << 12;
             if (pieceYAfterReflect >= 96) {
                 mPieces[pieceIndex].mPosY = (128 - MUL_FIXED12_ROUNDED(data_02080304[angleIndex * 2], 15)) << 12;

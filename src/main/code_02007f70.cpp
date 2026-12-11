@@ -30,30 +30,30 @@ char gConvertPathToFileIdFunctionName[] = "dFS_ConvertPathToFileID";
 
 void *LoadOpenFileViaTemporaryBuffer(FSFile *file, s32 storeCache) {
     void *resultBuffer;
-    s32 c;
+    s32 fileSize;
     void *temporaryBuffer;
     s32 bytesRead;
 
-    c = file->mProp.p.mUnk_08 - file->mProp.p.mUnk_04;
-    temporaryBuffer = AllocFromCurrentHeapEx(c, -4);
-    FlushCacheRangeOrAll(temporaryBuffer, c);
-    bytesRead = ReadFileOrHalt(file, temporaryBuffer, c);
-    if (bytesRead != c) {
+    fileSize = file->mProp.p.mUnk_08 - file->mProp.p.mUnk_04;
+    temporaryBuffer = AllocFromCurrentHeapEx(fileSize, -4);
+    FlushCacheRangeOrAll(temporaryBuffer, fileSize);
+    bytesRead = ReadFileOrHalt(file, temporaryBuffer, fileSize);
+    if (bytesRead != fileSize) {
         return NULL;
     }
     if (DoesStartWithLz77Signature(temporaryBuffer) != 0) {
-        c = GetUncompressedSize(PTR_AT(u32, temporaryBuffer, 4));
-        resultBuffer = AllocFromCurrentHeap(c);
+        fileSize = GetUncompressedSize(PTR_AT(u32, temporaryBuffer, 4));
+        resultBuffer = AllocFromCurrentHeap(fileSize);
         UncompressToHalfwords(PTR_AT(u8, temporaryBuffer, 4), resultBuffer);
     } else {
-        resultBuffer = AllocFromCurrentHeap(c);
-        MI_CpuCopy8(temporaryBuffer, resultBuffer, c);
+        resultBuffer = AllocFromCurrentHeap(fileSize);
+        MI_CpuCopy8(temporaryBuffer, resultBuffer, fileSize);
     }
     FreeToCurrentHeap(temporaryBuffer);
     FS_CloseFile(file);
     UnloadLookupLoadedArchive();
     if (storeCache != 0) {
-        StoreCacheRangeOrAll(resultBuffer, c);
+        StoreCacheRangeOrAll(resultBuffer, fileSize);
     }
     return resultBuffer;
 }
@@ -158,33 +158,33 @@ void *LoadCompressedFileToHeap(u32 fileId) {
     u32 fileTableId;
     void *compressedData;
     void *resultBuffer;
-    u32 e;
+    u32 uncompressedSize;
     s32 bytesRead;
 
     fileTableId = ComputeFileTableId(fileId);
     compressedData = FindOrLoadArchiveFile(fileTableId);
     if (compressedData != NULL) {
-        e = GetUncompressedSize((u32 *) compressedData);
-        resultBuffer = AllocFromCurrentHeap(e);
+        uncompressedSize = GetUncompressedSize((u32 *) compressedData);
+        resultBuffer = AllocFromCurrentHeap(uncompressedSize);
         UncompressToHalfwords(compressedData, resultBuffer);
         UnloadLookupLoadedArchive();
-        StoreCacheRangeOrAll(resultBuffer, e);
+        StoreCacheRangeOrAll(resultBuffer, uncompressedSize);
     } else {
         OpenFileByIdOrHalt(&file, fileTableId);
-        e = file.mProp.p.mUnk_08 - file.mProp.p.mUnk_04;
-        compressedData = AllocFromCurrentHeapEx(e, -4);
-        FlushCacheRangeOrAll(compressedData, e);
-        bytesRead = ReadFileOrHalt(&file, compressedData, e);
-        if (bytesRead != e) {
+        uncompressedSize = file.mProp.p.mUnk_08 - file.mProp.p.mUnk_04;
+        compressedData = AllocFromCurrentHeapEx(uncompressedSize, -4);
+        FlushCacheRangeOrAll(compressedData, uncompressedSize);
+        bytesRead = ReadFileOrHalt(&file, compressedData, uncompressedSize);
+        if (bytesRead != uncompressedSize) {
             return NULL;
         }
-        e = GetUncompressedSize((u32 *) compressedData);
-        resultBuffer = AllocFromCurrentHeap(e);
+        uncompressedSize = GetUncompressedSize((u32 *) compressedData);
+        resultBuffer = AllocFromCurrentHeap(uncompressedSize);
         UncompressToHalfwords(compressedData, resultBuffer);
         FreeToCurrentHeap(compressedData);
         FS_CloseFile(&file);
         UnloadLookupLoadedArchive();
-        StoreCacheRangeOrAll(resultBuffer, e);
+        StoreCacheRangeOrAll(resultBuffer, uncompressedSize);
     }
     return resultBuffer;
 }

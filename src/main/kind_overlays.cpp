@@ -70,8 +70,8 @@ s32 AdvanceRandomAndSetCallerShifted(void) {
     return (AdvanceRandomState(&gByteExchangeRandomState.mStateWord) & 0x7fffffff) >> 19;
 }
 
-BOOL SetStatusBitsIfZero(s32 a) {
-    if (a != 0) {
+BOOL SetStatusBitsIfZero(s32 loadArcGroupResult) {
+    if (loadArcGroupResult != 0) {
         return TRUE;
     }
     gStatusBits |= 0x2000;

@@ -56,15 +56,16 @@ BOOL IsColliderOffViewTop(s32 ownerY, Collider *collider, s32 slot);
 
 void ResolveSlideOrThrownContact(Collider *ownCollider, Collider *otherCollider);
 void RecordPlayerContact(Collider *ownCollider, Collider *otherCollider);
-BOOL TryCreateTileRunProcess(s32 posX, s32 posY, u32 c, u32 d, u8 e, u8 f, s8 g);
+BOOL TryCreateTileRunProcess(s32 posX, s32 posY, u32 valueAtBit16, u32 valueAtBit0, u8 valueAtBit8, u8 valueAtBit28,
+                             s8 valueAtBit31);
 u32 AdvanceRandomAndSetCallerWrapper(void);
 void AddStompChainScoreAtPosition(Vector *position, u32 scoreIndex, s32 slot);
 void AddScoreAtPosition(Vector *position, u32 scoreIndex, s32 slot);
 void AddCoinTransient(Vector *position, u32 coinIndex, s32 slot);
 void AddScoreAboveSlotPlayer(s32 scoreIndex, s32 slot);
 void AddScoreAtPositionUnlessTwoSlots(Vector *position, u32 scoreIndex, s32 slot);
-u8 GetNearestVerticalSignBit(void *a, Vector *position);
-u8 GetNearestHorizontalSignBit(void *a, Vector *position);
+u8 GetNearestVerticalSignBit(void *unusedArg, Vector *position);
+u8 GetNearestHorizontalSignBit(void *unusedArg, Vector *position);
 BOOL IsBoundsOutsideRectById(Vector *position, const BoundsRect *bounds, u32 rectId);
 
 class Process;
@@ -144,7 +145,7 @@ public:
     virtual ~ReactiveObject() {}
     virtual s32 AdvanceOnExecute();
     virtual BOOL TryPassExecuteGate();
-    virtual void ProcessExecuteResult(s32 a);
+    virtual void ProcessExecuteResult(s32 result);
     virtual s32 TryPassDrawGate();
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
@@ -186,10 +187,10 @@ public:
     virtual void NudgeUpHeavy();
     virtual void ClearVelocityXYAndAcceleration();
     virtual BOOL TryClaimContactFromPlayer(Collider *ownCollider, Collider *otherCollider);
-    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *otherObject);
-    virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
-    virtual void StartDefeatedFlightWithSound(s32 a, s32 b, s32 c);
+    virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject);
+    virtual void StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAcceleration, u8 d);
+    virtual void StartDefeatedFlightWithSound(s32 velocityX, s32 velocityY, s32 verticalAcceleration);
     virtual BOOL ClearContactHandler();
     virtual void FlipFacingAndRestoreContactHandler();
     virtual void StartPlayerStompJump(SlotPlayer *player, s32 extraJumpSpeed);
@@ -199,7 +200,7 @@ public:
     u8 ComputeStateDrawFlags(u32 rowOverride);
     void ClearIndexBit(u32 bitIndex);
     void SetIndexBit(u32 bitIndex);
-    void WriteFlagAndFlagTimer(u8 flagIndex, s32 b, BOOL c, u8 d, BOOL e);
+    void WriteFlagAndFlagTimer(u8 flagIndex, s32 timerValue, BOOL isFlagSet, u8 d, BOOL setsTimerBit2);
     void RefreshRectIdAt(Vector *position);
     Vector NormalizeUnlessZero(Vector &vector);
     s32 RefreshSideContactsByMove();
@@ -212,7 +213,7 @@ public:
     BOOL IsPlayerWithinDistance(s32 maxDistance);
     BOOL AdvanceRotationToLimit(const s16 *limits, const s16 *steps);
     void RefreshDrawScale();
-    void RequestEndAndAdjustEntry(u8 a);
+    void RequestEndAndAdjustEntry(u8 isDefeated);
     void DecayVelocityOnGround(s32 minimumVelocity, s32 horizontalFactor, s32 verticalFactor);
 
     void AddStompChainScoreAtOffset(s32 scoreIndex, s32 offsetX, s32 offsetY, s32 slot);
@@ -233,13 +234,13 @@ public:
     BOOL TryRecordContactFromPlayer(ReactiveObject *other);
     void CreateCoinAtCenter();
     u32 TryFollowCarrier(s32 depth, s32 vertical, s32 horizontal);
-    BOOL RequestEndIfOutOfBounds(u32 a);
+    BOOL RequestEndIfOutOfBounds(u32 checkFlags);
     BOOL RefreshSideContactAndIsCenterSolid();
     BOOL TryStartBeingCarriedBy(SlotPlayer *player);
     void EnterNormalStateAndFlipDepthFacing();
     void EnterState4AndClearContactHandler();
     u8 IsRightOfOther(WorldObject *other);
-    void AddTransientAtOffsetToPool(s32 offsetX, s32 offsetY, u32 c);
+    void AddTransientAtOffsetToPool(s32 offsetX, s32 offsetY, u32 transientIndex);
     Process *CreateContentObjectWithSound(Vector *position, u32 b, u32 slot, u32 startValues, u8 e);
     Process *CreateContentObjectBySlotSide(Vector *position, u32 b, u32 slot, u32 startValues, u8 e, u8 f);
     SlotPlayer *FindNearestSlotObject(void *horizontalOut, void *verticalOut);
@@ -370,13 +371,17 @@ struct TileStrikeEntry {
 class TileMapView;
 BOOL AddTransientForSlotToPool(s8 kind, Vector *pos, s8 slotIndex);
 
-void CreateTimedBumpAndAddScore(s32 posX, s32 posY, u8 c, u32 d, u8 e, s8 slotIndex, u16 breakVariant);
-void AddBreakTransientAndScore(s32 posX, s32 posY, u32 c, s32 d, u8 e, s8 slotIndex, u16 breakVariant);
+void CreateTimedBumpAndAddScore(s32 posX, s32 posY, u8 valueAtBit4, u32 d, u8 twoBitValueAtBit24, s8 slotIndex,
+                                u16 breakVariant);
+void AddBreakTransientAndScore(s32 posX, s32 posY, u32 initValueLowBits, s32 d, u8 unusedValue, s8 slotIndex,
+                               u16 breakVariant);
 u32 AddStrikeAtTile(s32 strikeX, s32 strikeY);
-BOOL ResolveTileStrike(u32 posX, s32 posY, u32 c, s32 tableKind, u8 e, u8 f, s8 slot, u8 h);
-BOOL WriteTileAndBreakBlock(u32 posX, s32 posY, u32 tileCode, s32 tableKind, u8 e, s8 slotIndex, u8 g);
+BOOL ResolveTileStrike(u32 posX, s32 posY, u32 tileCode, s32 tableKind, u8 valueAtBit18, u8 f, s8 slot,
+                       u8 valueAtBit24);
+BOOL WriteTileAndBreakBlock(u32 posX, s32 posY, u32 tileCode, s32 tableKind, u8 valueAtBit4, s8 slotIndex,
+                            u8 twoBitValueAtBit24);
 void ClearTileCreateCoin(u32 posX, u32 posY, s32 slotIndex);
-void CreateFallingBlockOrPlatform(u32 posX, s32 posY, s32 c);
+void CreateFallingBlockOrPlatform(u32 posX, s32 posY, s32 tileCode);
 void CreateRandomViewTopObjectCreator(void);
 
 extern TileMapView *gTileMapView;
@@ -435,7 +440,7 @@ void ResetPrevViewAndCreateEntryObjects(s32 slot);
 void DecrementEntryTimersAndClearFlags(void);
 ReactiveObject *CreateObjectByKind(u32 kindIndex, u32 startValues, Vector *position);
 ReactiveObject *CreateObjectFromEntry(ObjectEntry *entry, ObjectKindRow *kindRow, u8 *entryFlags, u16 *entryTimer,
-                                      u8 containingRectId, s32 f);
+                                      u8 containingRectId, s32 slot);
 BOOL IsEntryInSlotView(ObjectEntry *entry, ObjectKindRow *kindRow, s32 slot);
 void CreateEntriesAtEdge(EntryScanRange *scanRange, s32 slot, s32 isZoomUnchanged);
 void CreateEntryObjectsForSlotView(s32 slot);

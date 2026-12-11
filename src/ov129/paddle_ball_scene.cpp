@@ -100,7 +100,7 @@ s32 PaddleBallScene::DrawObject() {
     return 1;
 }
 
-void PaddleBallScene::ResetForStartCode(s32 a) {
+void PaddleBallScene::ResetForStartCode(s32 startCode) {
     ResetAll();
     mState = 0;
 }

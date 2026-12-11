@@ -46,7 +46,7 @@ u32 TileContact::FindUndersideContacts(u32 requestFlags, s32 wrapOffset) {
     Bounds *bounds;
     u32 boundsValue;
     s32 rightEdge;
-    u32 g;
+    u32 tableKind;
     s32 j;
     s32 bottom;
 
@@ -129,15 +129,15 @@ u32 TileContact::FindUndersideContacts(u32 requestFlags, s32 wrapOffset) {
             if ((requestFlags & 0x2000) && (boundsValue & 0x1c0000)) {
                 contactBits = BOUNDS_CONTACT_FLAG_BUMP_HIT;
                 if (!(u8) (bounds->mOptionFlags & BOUNDS_OPTION_FLAG_NO_BUMP)) {
-                    g = 1;
+                    tableKind = 1;
                     if (boundsValue & TILE_VALUE_STRIKE_BLOCK) {
-                        g = 0;
+                        tableKind = 0;
                     }
                     if (boundsValue & 0x80000) {
-                        g = 2;
+                        tableKind = 2;
                     }
-                    CreateTimedBumpAndAddScore((left + rightEdge) >> 1, (j + bottom) >> 1, 2, g, GetOwnerGroup(),
-                                               *mOwnerSlotPtr, 0);
+                    CreateTimedBumpAndAddScore((left + rightEdge) >> 1, (j + bottom) >> 1, 2, tableKind,
+                                               GetOwnerGroup(), *mOwnerSlotPtr, 0);
                 }
             } else {
                 if (boundsValue & 0x100000) {
@@ -200,7 +200,7 @@ u32 TileContact::FindSideContacts(u32 requestFlags, u32 side, s32 wrapOffset) {
     u32 result;
     s32 left;
     s32 rightEdge;
-    u32 g;
+    u32 tableKind;
     Bounds *bounds;
     s32 bottom;
     s32 top;
@@ -301,15 +301,15 @@ u32 TileContact::FindSideContacts(u32 requestFlags, u32 side, s32 wrapOffset) {
                 if ((requestFlags & 0x2000) && (boundsValue & 0x1c0000)) {
                     contactBits = BOUNDS_CONTACT_FLAG_BUMP_HIT;
                     if (!(u8) (bounds->mOptionFlags & BOUNDS_OPTION_FLAG_NO_BUMP)) {
-                        g = 1;
+                        tableKind = 1;
                         if (boundsValue & TILE_VALUE_STRIKE_BLOCK) {
-                            g = 0;
+                            tableKind = 0;
                         }
                         if (boundsValue & 0x80000) {
-                            g = 2;
+                            tableKind = 2;
                         }
                         bottom = bounds->mBottomRight.mY;
-                        CreateTimedBumpAndAddScore((left + rightEdge) >> 1, (top + bottom) >> 1, side, g,
+                        CreateTimedBumpAndAddScore((left + rightEdge) >> 1, (top + bottom) >> 1, side, tableKind,
                                                    GetOwnerGroup(), *mOwnerSlotPtr, 0);
                     }
                 } else {

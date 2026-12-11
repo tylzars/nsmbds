@@ -549,8 +549,8 @@ void SandWorm::CreateEmittersAtHomeHeight() {
     CreateSecondEmitterAt(0x12, emitterPosition);
     s32 emitterY = mHomePos.y - 0x8000;
     emitterPosition.y = emitterY;
-    s32 w = emitterY;
-    CreateSecondManagerEmitterWithWord(0x13, emitterPosition, &w);
+    s32 emitterWord = emitterY;
+    CreateSecondManagerEmitterWithWord(0x13, emitterPosition, &emitterWord);
 }
 
 void SandWorm::KeepEmittersAtHomeHeight() {

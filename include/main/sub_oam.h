@@ -96,8 +96,8 @@ struct CopyableRotationCenter : RotationCenter {
     ~CopyableRotationCenter() {}
 };
 
-inline s32 ComputeFixed12Product(s32 a, s32 b) {
-    return ((s64) a * b + 0x800) >> 12;
+inline s32 ComputeFixed12Product(s32 firstFactor, s32 secondFactor) {
+    return ((s64) firstFactor * secondFactor + 0x800) >> 12;
 }
 
 extern s32 gSubMatrixRecordCount;

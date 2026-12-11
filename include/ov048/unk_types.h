@@ -31,7 +31,7 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void WriteLeftAndRightX(s32 *leftX, s32 *rightX);
-    BOOL AdvanceTiltState(s32 a);
+    BOOL AdvanceTiltState(s32 funcArgument);
     void UpdateOffsetAndPosY();
     void DecayOffsetSpeedAndOffsetTowardZero();
     void DecayAngleSpeedAndTiltTowardZero();
@@ -66,7 +66,7 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceFallState(s32 funcArgument);
-    BOOL AdvanceTiltState(s32 a);
+    BOOL AdvanceTiltState(s32 funcArgument);
     void UpdateTiltSpeed();
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(BalanceAFn newFunc, s32 funcArgument);

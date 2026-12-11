@@ -709,7 +709,7 @@ static inline u32 KeepOrAddFixedIndexEmitterEntry(u32 emitterHandle, s32 x, s32 
 
 void RibbonCharacter::StartImpulseMoveWithEmitters() {
     s32 offsetMagnitude = mCrossOffset;
-    s32 b = mCrossHalfLength;
+    s32 crossRatio = mCrossHalfLength;
     s16 shortDirection[3];
     if (offsetMagnitude < 0) {
         offsetMagnitude = -offsetMagnitude;
@@ -721,7 +721,7 @@ void RibbonCharacter::StartImpulseMoveWithEmitters() {
             contactVector.ComputeMultiplied((((s64) mVelocity.ComputeDotProduct(contactVector) * 5120 + 0x800) >> 12));
         mVelocity -= removedPart;
     }
-    b = FX_Div(b, b + offsetMagnitude);
+    crossRatio = FX_Div(crossRatio, crossRatio + offsetMagnitude);
     mGravity = gGravity;
     shortDirection[0] = contactVector.x;
     shortDirection[1] = contactVector.y;
@@ -730,7 +730,7 @@ void RibbonCharacter::StartImpulseMoveWithEmitters() {
     AddEmitterEntryWithDirection(7, mPos.x, mPos.y, mPos.z, shortDirection);
     mObjectId = KeepOrAddFixedIndexEmitterEntry(mObjectId, mPos.x, mPos.y, mPos.z);
     {
-        Vector impulse = contactVector.ComputeMultiplied((((s64) gMaxSpeedY * b + 0x800) >> 12));
+        Vector impulse = contactVector.ComputeMultiplied((((s64) gMaxSpeedY * crossRatio + 0x800) >> 12));
         mVelocity += impulse;
     }
     s32 clampedVelocityX = mVelocity.x;

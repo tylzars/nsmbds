@@ -163,26 +163,26 @@ void InitSlotInput(void) {
 BOOL UpdateSlotInputBits(void) {
     u32 i;
     u32 j;
-    s32 v;
+    s32 inputBits;
     u32 highNibble;
     u32 bit;
     s32 writeIndex;
 
     for (i = 0; i < 2; i++) {
         if (gInputBufferMode != 1) {
-            v = gParticipantInputBits[i].mDownBits;
+            inputBits = gParticipantInputBits[i].mDownBits;
         } else {
-            v = ReadInputBufferBits(i);
+            inputBits = ReadInputBufferBits(i);
         }
-        highNibble = (v & 0xf0) >> 4;
-        gSlotPressedBits[i] = v & (v ^ gSlotDownBits[i]);
-        gSlotDownBits[i] = v;
+        highNibble = (inputBits & 0xf0) >> 4;
+        gSlotPressedBits[i] = inputBits & (inputBits ^ gSlotDownBits[i]);
+        gSlotDownBits[i] = inputBits;
         gUnreadSlotDownHighNibble[i] = gSlotDownHighNibbleValues[highNibble];
-        v = gSlotPressedBits[i];
+        inputBits = gSlotPressedBits[i];
         gSlotRepeatBits[i] = 0;
         for (j = 0; j < 16; j++) {
             bit = 1 << j;
-            if (bit & v) {
+            if (bit & inputBits) {
                 gSlotRepeatBits[i] |= bit;
                 gSlotRepeatTimer[i] = gSlotRepeatDelay[i];
             } else if (bit & gSlotDownBits[i]) {
@@ -196,7 +196,7 @@ BOOL UpdateSlotInputBits(void) {
         }
         writeIndex = gSlotHistoryIndex;
         gSlotDownBitsHistory[i][writeIndex] = gSlotDownBits[i];
-        gSlotPressedBitsHistory[i][writeIndex] = v;
+        gSlotPressedBitsHistory[i][writeIndex] = inputBits;
     }
     gSlotHistoryIndex = writeIndex + 1;
     if (gSlotHistoryIndex >= 4) {

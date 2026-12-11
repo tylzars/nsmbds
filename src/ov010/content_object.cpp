@@ -160,12 +160,13 @@ BOOL LoadContentFiles(void) {
     LoadedFile *fileHeader = AcquireHeapFileInActiveSlots(0xc50b0528, 0);
     if (fileHeader != NULL) {
         NNSG3dResMdlSet *modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) fileHeader);
-        NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
-        NNSG3dResMdl *model = PTR_AT(NNSG3dResMdl, modelSet, e1->mUnk_04);
+        NNSG3dResDictEntryHeader *modelEntry =
+            PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
+        NNSG3dResMdl *model = PTR_AT(NNSG3dResMdl, modelSet, modelEntry->mUnk_04);
         NNSG3dResMat *materialBlock = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
-        NNSG3dResDictEntryHeader *e2 =
+        NNSG3dResDictEntryHeader *materialEntry =
             PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mDict, materialBlock->mDict.mOfsEntry);
-        NNSG3dResMatData *material = PTR_AT(NNSG3dResMatData, materialBlock, e2->mUnk_04);
+        NNSG3dResMatData *material = PTR_AT(NNSG3dResMatData, materialBlock, materialEntry->mUnk_04);
         gMatTexPlttBaseAddend = material->mTexPlttBase;
     }
     AcquireHeapFileInActiveSlots(0xc50b0528, 0);

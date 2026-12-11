@@ -95,7 +95,7 @@ public:
     void SetTierAndPairCount();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void ResetForStartCode(s32 a);
+    virtual void ResetForStartCode(s32 startCode);
 
     /* 097c */ Dealer mDealer;
     /* 0cec */ EntriesAndCounters mEntriesAndCounters;

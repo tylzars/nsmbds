@@ -208,7 +208,7 @@ void TileMapView::LoadBgCharFiles() {
     LoadCompressedFileUnlessLoaded(this, fileIndex);
 }
 
-void LoadFirstPaletteTable(void *a, u16 paletteIndex) {
+void LoadFirstPaletteTable(void *unusedTileMapView, u16 paletteIndex) {
     u16 i;
 
     for (i = 0; gFirstPaletteIndices[i] != 0x4c; i++) {
@@ -243,7 +243,7 @@ void TileMapView::SetupPaletteCyclesAndModeForIndex(u16 paletteIndex) {
     }
 }
 
-void LoadSecondPaletteTable(void *a, u16 paletteIndex) {
+void LoadSecondPaletteTable(void *unusedTileMapView, u16 paletteIndex) {
     u16 i;
 
     for (i = 0; gSecondPaletteIndices[i] != 0x4c; i++) {
@@ -445,13 +445,13 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
     Vector zeroVelocity;
     u32 rectId;
     u32 bg1BackgroundId;
-    u16 g;
+    u16 i;
     u32 bg3BackgroundId;
     u32 followRecordId;
     s32 k;
     FollowRecord *followRecord;
-    u8 q;
-    BoundsRect *t;
+    u8 slotByte;
+    BoundsRect *zoomBoundsRect;
     SlotView *slotView;
 
     gGlobalTimerId = 0;
@@ -495,8 +495,8 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
     mZoneOffset[slot] = 0;
     gIsKeyScrollDisabled[slot] = 0;
     mKeyScrollSoundOn[slot] = 0;
-    for (g = 0; g < 16; g++) {
-        mScrollZones[g].mCurrentOffset = 0;
+    for (i = 0; i < 16; i++) {
+        mScrollZones[i].mCurrentOffset = 0;
     }
     gBg1LineScrollKinds[slot] = 0;
     gLineScrollBufferIndex = 0;
@@ -543,9 +543,9 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
     mShake.mAmplitude = 0;
     mLastFlagBits = 0;
     mFadingFlagBits = 7;
-    for (g = 0; g < 3; g++) {
-        mImageSteps[g].mStepFrames = 0x100;
-        mImageSteps[g].mStepIndex = 3;
+    for (i = 0; i < 3; i++) {
+        mImageSteps[i].mStepFrames = 0x100;
+        mImageSteps[i].mStepIndex = 3;
     }
     if (gFileAndHandlerTableIndex == 0x17) {
         AdvanceFlagFadeImagesAndBg3Cycle();
@@ -568,22 +568,22 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
         mWrapMask = (u16) ((gSlotRectLeftRightFixed[slot][1] - gSlotRectLeftRightFixed[slot][0]) >> 12) - 1;
     }
     slotView = &mSlotViews[(u8) slot];
-    for (g = 0; g < 2; g++) {
-        slotView->mViews[g].mUnk_00 = 0;
-        slotView->mViews[g].mUnk_02 = 0;
-        slotView->mViews[g].mCenterX = 0;
-        slotView->mViews[g].mCenterY = 0;
-        slotView->mViews[g].mMatrixTopLeft = 0x1000;
-        slotView->mViews[g].mMatrixTopRight = 0;
-        slotView->mViews[g].mMatrixBottomLeft = 0;
-        slotView->mViews[g].mMatrixBottomRight = 0x1000;
+    for (i = 0; i < 2; i++) {
+        slotView->mViews[i].mUnk_00 = 0;
+        slotView->mViews[i].mUnk_02 = 0;
+        slotView->mViews[i].mCenterX = 0;
+        slotView->mViews[i].mCenterY = 0;
+        slotView->mViews[i].mMatrixTopLeft = 0x1000;
+        slotView->mViews[i].mMatrixTopRight = 0;
+        slotView->mViews[i].mMatrixBottomLeft = 0;
+        slotView->mViews[i].mMatrixBottomRight = 0x1000;
     }
-    t = gSlotZoomBoundsRect;
-    t[slot].mOffsetX = 0x1000;
-    t += slot;
-    t->mOffsetY = 0;
-    t->mHalfWidth = 0;
-    t->mHalfHeight = 0x1000;
+    zoomBoundsRect = gSlotZoomBoundsRect;
+    zoomBoundsRect[slot].mOffsetX = 0x1000;
+    zoomBoundsRect += slot;
+    zoomBoundsRect->mOffsetY = 0;
+    zoomBoundsRect->mHalfWidth = 0;
+    zoomBoundsRect->mHalfHeight = 0x1000;
     mFollowOffsetOverride[slot] = 0;
     if (slot == gOwnParticipantIndex || isInitOnCreate != 0) {
         gDisplayLayerMask = 23;
@@ -612,10 +612,10 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
     mBg3Layers[slot].mHorizontalMode = horizontalMode;
     gSurfaceHeights[slot] = 0xff000000;
     gPrevSurfaceHeights[slot] = 0xff000000;
-    g = GetBg3EntryOrFirst(bg3BackgroundId)->mScreenIndex;
-    if ((slot == gOwnParticipantIndex || isInitOnCreate != 0) && g != 0xffff) {
-        if (gBg3ScreenResetHandlers[(u8) g] != 0) {
-            (this->*gBg3ScreenResetHandlers[(u8) g])(bg3BackgroundId);
+    i = GetBg3EntryOrFirst(bg3BackgroundId)->mScreenIndex;
+    if ((slot == gOwnParticipantIndex || isInitOnCreate != 0) && i != 0xffff) {
+        if (gBg3ScreenResetHandlers[(u8) i] != 0) {
+            (this->*gBg3ScreenResetHandlers[(u8) i])(bg3BackgroundId);
         }
     }
     followRecordId = GetRectFollowRecordId(rectId);
@@ -657,9 +657,9 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
     mPrevLeadPosition[slot] = 0;
     UpdateScrollBounds((s16) (position->x >> 12), (s16) - (position->y >> 12), slot, 1);
     SetupRectRecordScroll(slot);
-    q = slot;
-    UpdateSlotScroll(position, &zeroVelocity, q);
-    RefreshViewCenter(position, q);
+    slotByte = slot;
+    UpdateSlotScroll(position, &zeroVelocity, slotByte);
+    RefreshViewCenter(position, slotByte);
     mUnk_534[slot] = 0;
     mUnk_53c[slot] = 0;
     if (slot == gCurrentSlot) {

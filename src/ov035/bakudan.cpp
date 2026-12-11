@@ -41,9 +41,9 @@ BOOL Bakudan::TryCreateModelsOrLocateTexture() {
     return TRUE;
 }
 
-void Bakudan::ResolveEnemyContact(Collider *a, ReactiveObject *b) {}
+void Bakudan::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject) {}
 
-void Bakudan::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject) {
+void Bakudan::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     if (((SlotPlayer *) reactiveObject)->IsAnyInvulnerableTimerRunning()) {
         return;
     }
@@ -65,7 +65,7 @@ s32 Bakudan::ReactToHazard() {
     RequestEndWithEmitters121And122();
 }
 
-void Bakudan::StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d) {
+void Bakudan::StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAcceleration, u8 unreadStoredByte) {
     RequestEndWithEmitters121And122();
 }
 
@@ -99,7 +99,7 @@ void Bakudan::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-BOOL Bakudan::AdvanceFallWithRipple(s32 a) {
+BOOL Bakudan::AdvanceFallWithRipple(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mBakudanNsbmdAndNsbca.StartAnimation(0, 0, 0x1000, 0);
         mVelocity.x = 0;
@@ -162,12 +162,12 @@ void Bakudan::ApproachFallVelocityLimit() {
 }
 
 void Bakudan::RequestEndWithEmitters121And122() {
-    Vector a;
+    Vector emitterPos;
     Vector *pos = &mPos;
-    a.x = pos->x;
-    a.y = pos->y;
-    a.z = pos->z;
-    a.z = 0x200000;
+    emitterPos.x = pos->x;
+    emitterPos.y = pos->y;
+    emitterPos.z = pos->z;
+    emitterPos.z = 0x200000;
     CreateEmitters121And122At(*pos);
     RequestEndAndAdjustEntry(1);
 }

@@ -32,10 +32,10 @@
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
 
-static inline BOOL IsCurrentFuncSame(SlotPlayer *v1, SlotPlayerFn a) {
-    return v1->mCurrentFunc == a;
+static inline BOOL IsCurrentFuncSame(SlotPlayer *slotPlayer, SlotPlayerFn expectedFunc) {
+    return slotPlayer->mCurrentFunc == expectedFunc;
 }
 
-static inline BOOL IsNetOrPeaPlantWaitAnimationCurrent(SlotPlayer *v1) {
-    return IsCurrentFuncSame(v1, &SlotPlayer::AdvanceNetOrPeaPlantWaitAnimation);
+static inline BOOL IsNetOrPeaPlantWaitAnimationCurrent(SlotPlayer *slotPlayer) {
+    return IsCurrentFuncSame(slotPlayer, &SlotPlayer::AdvanceNetOrPeaPlantWaitAnimation);
 }

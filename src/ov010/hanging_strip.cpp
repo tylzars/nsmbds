@@ -13,7 +13,7 @@ inline CameraPose::~CameraPose() {}
 
 void HangingStrip::UpdateLengthScale() {
     s32 scale;
-    s32 m;
+    s32 targetScale;
     s32 scaleVelocity = mLengthScaleVelocity;
     scale = mLengthScale + scaleVelocity;
     if (mIsCappedAtTarget != 0) {
@@ -21,10 +21,10 @@ void HangingStrip::UpdateLengthScale() {
             mState = 0;
             mSideOffset = 0;
         }
-        m = mTargetLengthScale;
-        if (scale > m) {
+        targetScale = mTargetLengthScale;
+        if (scale > targetScale) {
             scaleVelocity = (s32) ((s64) (-scaleVelocity) * 0xc00 + 0x800 >> 12);
-            scale = m;
+            scale = targetScale;
             if (mState == 1) {
                 mState = 2;
                 mSideOffset = 0x400;
@@ -32,9 +32,9 @@ void HangingStrip::UpdateLengthScale() {
         }
         scaleVelocity += 0x20;
     } else {
-        m = scaleVelocity;
-        m += (s32) ((s64) (mTargetLengthScale - scale) * 12 + 0x800 >> 12);
-        scaleVelocity = (s32) ((s64) m * 0xf85 + 0x800 >> 12);
+        targetScale = scaleVelocity;
+        targetScale += (s32) ((s64) (mTargetLengthScale - scale) * 12 + 0x800 >> 12);
+        scaleVelocity = (s32) ((s64) targetScale * 0xf85 + 0x800 >> 12);
     }
     mLengthScaleVelocity = scaleVelocity;
     mLengthScale = scale;
@@ -84,14 +84,14 @@ void HangingStrip::UpdateOffsetsAndVelocities() {
             s32 tableValue = data_02080304[(tableAngle >> 4) * 2 + 1];
             sideCursor--;
             s32 velocity = *sideCursor;
-            s32 t = MUL_FIXED12_ROUNDED(scaledSideOffset, tableValue);
-            velocity += t;
-            if (t < 0) {
-                if (t > velocity) {
-                    velocity = t;
+            s32 velocityStep = MUL_FIXED12_ROUNDED(scaledSideOffset, tableValue);
+            velocity += velocityStep;
+            if (velocityStep < 0) {
+                if (velocityStep > velocity) {
+                    velocity = velocityStep;
                 }
-            } else if (t < velocity) {
-                velocity = t;
+            } else if (velocityStep < velocity) {
+                velocity = velocityStep;
             }
             *sideCursor = velocity;
             tableAngle += 0x71c;

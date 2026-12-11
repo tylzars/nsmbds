@@ -156,7 +156,7 @@ s32 CardHandScene::TryInitOnCreate() {
     return 1;
 }
 
-void CardHandScene::ResetForStartCode(s32 a) {
+void CardHandScene::ResetForStartCode(s32 startCode) {
     mHandedOutCardCount = 0;
     mHandlerFunc = &CardHandScene::StartAdvanceUntilPlayerCycleEnds;
     mPlacedCardCount = 0;
@@ -386,8 +386,8 @@ void CardHandScene::DrawHandsAndTotals() {
 }
 
 void CardHandScene::DrawPlayerEntriesAndScores() {
-    void *v1 = NULL;
-    s32 v2 = 0;
+    void *entryMatrix = NULL;
+    s32 glyphBase = 0;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) && (i == gOwnParticipantIndex || mIsOtherPlayersShown != 0)) {
             s32 entryColumn = mPlayerEntryPositions[i].mX >> 12;
@@ -397,13 +397,14 @@ void CardHandScene::DrawPlayerEntriesAndScores() {
             entryColumn += 8;
             s32 score = mScores[i];
             if (score < 0) {
-                DrawMatrixEntryOnBothAsIs(gMultiEntryLists[16], entryColumn, entryRow + 24, v1);
+                DrawMatrixEntryOnBothAsIs(gMultiEntryLists[16], entryColumn, entryRow + 24, entryMatrix);
                 entryColumn += 16;
             }
             if (score < 0) {
                 score = -score;
             }
-            DrawNumberByDivision(entryColumn, entryRow + 24, score, -1, -1, NUMBER_ALIGNMENT_FIRST_DIGIT_AT_X, v2);
+            DrawNumberByDivision(entryColumn, entryRow + 24, score, -1, -1, NUMBER_ALIGNMENT_FIRST_DIGIT_AT_X,
+                                 glyphBase);
         }
     }
 }
@@ -548,10 +549,10 @@ void CardHandScene::DrawTieResult() {
 }
 
 void CardHandScene::DrawNetAmountsByPlayer() {
-    s32 v1 = 0;
-    void *v2 = NULL;
-    void *v3 = NULL;
-    s32 v4 = 0;
+    s32 unusedValue = 0;
+    void *matrixAtColumn232 = NULL;
+    void *matrixAtColumn216 = NULL;
+    s32 glyphBase = 0;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) && i != gOwnParticipantIndex) {
             s32 netAmount = 0;
@@ -568,11 +569,11 @@ void CardHandScene::DrawNetAmountsByPlayer() {
                 signEntry = gMultiEntryLists[16];
             }
             if (netAmount < 10) {
-                DrawMatrixEntryOnBothAsIs(signEntry, 232, entryRow, v2);
+                DrawMatrixEntryOnBothAsIs(signEntry, 232, entryRow, matrixAtColumn232);
             } else {
-                DrawMatrixEntryOnBothAsIs(signEntry, 216, entryRow, v3);
+                DrawMatrixEntryOnBothAsIs(signEntry, 216, entryRow, matrixAtColumn216);
             }
-            DrawNumberByDivision(248, entryRow, netAmount, -1, -1, NUMBER_ALIGNMENT_LAST_DIGIT_AT_X, v4);
+            DrawNumberByDivision(248, entryRow, netAmount, -1, -1, NUMBER_ALIGNMENT_LAST_DIGIT_AT_X, glyphBase);
         }
     }
 }
@@ -1186,41 +1187,47 @@ void CardHandScene::AddDeckCardToHand(s32 playerIndex) {
     DrawPosCard *card = mHandCards[mHandCounts[playerIndex]][playerIndex];
     if (mHandCounts[playerIndex] >= 6) {
         {
-            PlaneVector t1((((mHandCounts[playerIndex] << 4) + 64) << 12), ComputePlayerEntryPosY(playerIndex));
-            card->StartMoveToPosInFrames(&t1, 16);
+            PlaneVector handCardPos((((mHandCounts[playerIndex] << 4) + 64) << 12),
+                                    ComputePlayerEntryPosY(playerIndex));
+            card->StartMoveToPosInFrames(&handCardPos, 16);
         }
         {
-            PlaneVector t2((((mHandCounts[playerIndex] << 4) + 64) << 12), ComputePlayerEntryPosY(playerIndex));
-            card->StartDrawMoveToPosInFrames(&t2, 16);
+            PlaneVector drawCardPos((((mHandCounts[playerIndex] << 4) + 64) << 12),
+                                    ComputePlayerEntryPosY(playerIndex));
+            card->StartDrawMoveToPosInFrames(&drawCardPos, 16);
         }
     } else if (mHandCounts[playerIndex] == 5) {
         for (s32 i = 0; i < 5; i++) {
             DrawPosCard *handCard = mHandCards[i][playerIndex];
             {
-                PlaneVector t3(((64 + i * 16) << 12), ComputePlayerEntryPosY(playerIndex));
-                handCard->StartMoveToPosInFrames(&t3, 16);
+                PlaneVector handSlotPos(((64 + i * 16) << 12), ComputePlayerEntryPosY(playerIndex));
+                handCard->StartMoveToPosInFrames(&handSlotPos, 16);
             }
             {
-                PlaneVector t4(((64 + i * 16) << 12), ComputePlayerEntryPosY(playerIndex));
-                handCard->StartDrawMoveToPosInFrames(&t4, 16);
+                PlaneVector drawSlotPos(((64 + i * 16) << 12), ComputePlayerEntryPosY(playerIndex));
+                handCard->StartDrawMoveToPosInFrames(&drawSlotPos, 16);
             }
         }
         {
-            PlaneVector t1((((mHandCounts[playerIndex] << 4) + 64) << 12), ComputePlayerEntryPosY(playerIndex));
-            card->StartMoveToPosInFrames(&t1, 16);
+            PlaneVector handCardPos((((mHandCounts[playerIndex] << 4) + 64) << 12),
+                                    ComputePlayerEntryPosY(playerIndex));
+            card->StartMoveToPosInFrames(&handCardPos, 16);
         }
         {
-            PlaneVector t2((((mHandCounts[playerIndex] << 4) + 64) << 12), ComputePlayerEntryPosY(playerIndex));
-            card->StartDrawMoveToPosInFrames(&t2, 16);
+            PlaneVector drawCardPos((((mHandCounts[playerIndex] << 4) + 64) << 12),
+                                    ComputePlayerEntryPosY(playerIndex));
+            card->StartDrawMoveToPosInFrames(&drawCardPos, 16);
         }
     } else {
         {
-            PlaneVector t1((((mHandCounts[playerIndex] << 5) + 64) << 12), ComputePlayerEntryPosY(playerIndex));
-            card->StartMoveToPosInFrames(&t1, 16);
+            PlaneVector handCardPos((((mHandCounts[playerIndex] << 5) + 64) << 12),
+                                    ComputePlayerEntryPosY(playerIndex));
+            card->StartMoveToPosInFrames(&handCardPos, 16);
         }
         {
-            PlaneVector t2((((mHandCounts[playerIndex] << 5) + 64) << 12), ComputePlayerEntryPosY(playerIndex));
-            card->StartDrawMoveToPosInFrames(&t2, 16);
+            PlaneVector drawCardPos((((mHandCounts[playerIndex] << 5) + 64) << 12),
+                                    ComputePlayerEntryPosY(playerIndex));
+            card->StartDrawMoveToPosInFrames(&drawCardPos, 16);
         }
     }
     card->SetVisibleForAllPlayers();

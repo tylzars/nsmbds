@@ -75,12 +75,12 @@ public:
     virtual BOOL AdvanceNormalState();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback);
     void SetRenderObjectUser(void *user);
-    BOOL AdvanceRiseTop(s32 a);
-    BOOL AdvanceLowerTopUntilNoContact(s32 a);
-    BOOL AdvanceUntilContactThenLower(s32 a);
-    BOOL AdvanceStepThenSwitchToContactWait(s32 a);
+    BOOL AdvanceRiseTop(s32 funcArgument);
+    BOOL AdvanceLowerTopUntilNoContact(s32 funcArgument);
+    BOOL AdvanceUntilContactThenLower(s32 funcArgument);
+    BOOL AdvanceStepThenSwitchToContactWait(s32 funcArgument);
     void UpdateBoundsTopAndJointScales(s32 topY);
-    void UpdateJointScales(s32 a);
+    void UpdateJointScales(s32 scaleInput);
     s32 UpdateContactLevel();
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(ObjBellowsFn newFunc, s32 funcArgument);

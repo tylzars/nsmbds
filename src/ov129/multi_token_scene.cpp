@@ -33,24 +33,24 @@ static inline s32 func_ov129_020c6b74_inline(s32 value) {
 
 static inline s32 func_ov129_020c6b74_inline2(MultiTokenScene *multiTokenScene, PlaneVector *firstPoint,
                                               PlaneVector *secondPoint) {
-    PlaneVector v1;
-    v1.mX = firstPoint->mX;
-    v1.mY = firstPoint->mY;
-    PlaneVector v2;
-    v2.mX = secondPoint->mX;
-    v2.mY = secondPoint->mY;
-    return multiTokenScene->DoesLineTouchInk(&v1, &v2) == 0;
+    PlaneVector firstCopy;
+    firstCopy.mX = firstPoint->mX;
+    firstCopy.mY = firstPoint->mY;
+    PlaneVector secondCopy;
+    secondCopy.mX = secondPoint->mX;
+    secondCopy.mY = secondPoint->mY;
+    return multiTokenScene->DoesLineTouchInk(&firstCopy, &secondCopy) == 0;
 }
 
 static inline s32 func_ov129_020c6b74_inline3(MultiTokenScene *multiTokenScene, PlaneVector *firstPoint,
                                               PlaneVector *secondPoint) {
-    PlaneVector v1;
-    v1.mX = firstPoint->mX;
-    v1.mY = firstPoint->mY;
-    PlaneVector v2;
-    v2.mX = secondPoint->mX;
-    v2.mY = secondPoint->mY;
-    return multiTokenScene->DoesLineTouchInk(&v1, &v2) == 1;
+    PlaneVector firstCopy;
+    firstCopy.mX = firstPoint->mX;
+    firstCopy.mY = firstPoint->mY;
+    PlaneVector secondCopy;
+    secondCopy.mX = secondPoint->mX;
+    secondCopy.mY = secondPoint->mY;
+    return multiTokenScene->DoesLineTouchInk(&firstCopy, &secondCopy) == 1;
 }
 
 static inline s32 func_ov129_020c69f4_inline(s32 touchIndex) {
@@ -152,7 +152,7 @@ s32 MultiTokenScene::TryInitOnCreate() {
     return 1;
 }
 
-void MultiTokenScene::ResetForStartCode(s32 a) {
+void MultiTokenScene::ResetForStartCode(s32 startCode) {
     mUnk_358 = 0;
     mRoundIndex = 0;
     if ((u32) mRoundIndex > 9998) {

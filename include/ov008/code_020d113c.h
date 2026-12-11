@@ -17,4 +17,4 @@ WorldMapScene *CreateWorldMapScene(void);
 Process *CreateWorldMapCamera(void);
 void CreateBuildingEmitter(WorldMap *worldMap, s32 buildingIndex);
 BOOL LoadWorldMapFiles(void);
-void SetNodeKindFromNode(WorldMap *a, s32 nodeIndex);
+void SetNodeKindFromNode(WorldMap *unusedArgument, s32 nodeIndex);

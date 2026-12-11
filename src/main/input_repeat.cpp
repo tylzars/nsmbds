@@ -45,25 +45,25 @@ void UpdateInputAndRepeatBits(void) {
     }
 }
 
-void UpdateDownPressedReleasedBits(u32 participantIndex, u32 b) {
+void UpdateDownPressedReleasedBits(u32 participantIndex, u32 downBits) {
     u16 previousDownBits;
     u32 changedBits;
     DownAndPressedBits *participantInput;
-    if ((b & 0x30) == 0x30) {
-        b &= ~0x30;
+    if ((downBits & 0x30) == 0x30) {
+        downBits &= ~0x30;
     }
-    if ((b & 0xc0) == 0xc0) {
-        b &= ~0xc0;
+    if ((downBits & 0xc0) == 0xc0) {
+        downBits &= ~0xc0;
     }
-    if ((b & 0x30c) == 0x30c && participantIndex == gOwnParticipantInputIndex) {
+    if ((downBits & 0x30c) == 0x30c && participantIndex == gOwnParticipantInputIndex) {
         gIsEndFadeBitsHeld = TRUE;
     }
     participantInput = &gParticipantInputBits[participantIndex];
     previousDownBits = participantInput->mDownBits;
-    changedBits = b ^ previousDownBits;
-    participantInput->mDownBits = b;
-    b &= changedBits;
-    participantInput->mPressedBits = b;
+    changedBits = downBits ^ previousDownBits;
+    participantInput->mDownBits = downBits;
+    downBits &= changedBits;
+    participantInput->mPressedBits = downBits;
     gReleasedBits[participantIndex] = previousDownBits & changedBits;
 }
 

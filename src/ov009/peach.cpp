@@ -162,7 +162,7 @@ void Peach::MoveAfterAnimationEnd() {
 void Peach::FollowKoopajrAndStartSound() {
     mPos.x = mCreator->mKoopajr->mPos.x;
     if (mStateFrames == 4) {
-        Vector v1;
+        Vector unusedVector;
         StartSoundId(SE_VOC_OPDM_PEACH_HELP, &mPos);
     }
     if (mCreator->mState != TITLE_SEQUENCE_STATE_BACKGROUND_TWO_IN_FRONT) {

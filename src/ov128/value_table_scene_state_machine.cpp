@@ -731,7 +731,7 @@ void ValueTableSceneStateMachine::EnterValueTable() {
 
 void ValueTableSceneStateMachine::AdvanceValueTableShowKindThenTouch() {
     s32 kind;
-    s32 b;
+    s32 overrideKind;
     if (mTimer == 0) {
         if (TryGetChangedDownTouchIndex(NULL) != 0) {
             RemoveButtonsOfKind(7);
@@ -747,16 +747,16 @@ void ValueTableSceneStateMachine::AdvanceValueTableShowKindThenTouch() {
         gLiveObject->NotifyKindButtonOpening();
     }
     kind = 5;
-    b = gOverrideKind;
-    if (b != 47) {
+    overrideKind = gOverrideKind;
+    if (overrideKind != 47) {
         gOverrideKind = 47;
-        kind = b;
+        kind = overrideKind;
     }
-    b = gValueTableKindY;
-    if (b < 0) {
-        b -= GetScreenGap();
+    overrideKind = gValueTableKindY;
+    if (overrideKind < 0) {
+        overrideKind -= GetScreenGap();
     }
-    OpenButton(kind, gValueTableKindX, b, -1, -1, 16);
+    OpenButton(kind, gValueTableKindX, overrideKind, -1, -1, 16);
     StartJingle(1);
 }
 

@@ -345,7 +345,7 @@ void Floater::StartFlyAway() {
     }
     static Vector leftOffset(-0x100000, 0, 0);
     static Vector rightOffset(0x100000, 0, 0);
-    Vector t1;
+    Vector unusedVector;
     if (mPos.x > 0) {
         Vector rightTarget = ComputeVectorSum(mPos, rightOffset);
         mTargetPos.x = rightTarget.x;

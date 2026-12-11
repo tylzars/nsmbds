@@ -38,9 +38,9 @@ BOOL AddSubOamEntriesWithScale(OamSourceEntry *entries, s32 anchorColumn, s32 an
             centerPoint.mCenterX = center->mCenterX;
             centerPoint.mCenterY = center->mCenterY;
         }
-        CopyableRotationCenter w = centerPoint;
+        CopyableRotationCenter rotationCenter = centerPoint;
         return AddSubOamEntriesWithScaleAndAngle(entries, anchorColumn, anchorRow, flags, addend, listRecordIndex,
-                                                 scaleMatrix.mElements, angle, &w, stopBits);
+                                                 scaleMatrix.mElements, angle, &rotationCenter, stopBits);
     } else {
         return AddSubOamEntriesWithMatrix(entries, anchorColumn, anchorRow, flags, addend, listRecordIndex,
                                           scaleMatrix.mElements, stopBits);

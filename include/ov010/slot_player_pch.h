@@ -75,10 +75,10 @@
 #include "code_02044cc8.h"
 #include "code_01ffc968.h"
 
-static inline BOOL IsActionFuncEqual(SlotPlayer *v1, const SlotPlayerFn &a) {
-    return v1->mActionFunc == a;
+static inline BOOL IsActionFuncEqual(SlotPlayer *slotPlayer, const SlotPlayerFn &a) {
+    return slotPlayer->mActionFunc == a;
 }
 
-static inline BOOL IsDefaultActionCurrent(SlotPlayer *v1) {
-    return IsActionFuncEqual(v1, &SlotPlayer::AdvanceDefaultAction);
+static inline BOOL IsDefaultActionCurrent(SlotPlayer *slotPlayer) {
+    return IsActionFuncEqual(slotPlayer, &SlotPlayer::AdvanceDefaultAction);
 }

@@ -424,7 +424,7 @@ BOOL MultiMissileScene::TryContinueVBlankWrite() {
     return TRUE;
 }
 
-void MultiMissileScene::ResetForStartCode(s32 a) {
+void MultiMissileScene::ResetForStartCode(s32 startCode) {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 0x2e, 16, 16);
     ResetSupplies();
     ClearMissiles();
@@ -439,7 +439,7 @@ void MultiMissileScene::ResetForStartCode(s32 a) {
     EnterRouletteOrCountdownState();
 }
 
-BOOL MultiMissileScene::TryAllowSceneFinish(s32 a) {
+BOOL MultiMissileScene::TryAllowSceneFinish(s32 callerState) {
     return TRUE;
 }
 

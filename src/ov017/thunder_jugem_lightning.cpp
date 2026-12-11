@@ -89,16 +89,16 @@ BOOL ThunderJugemLightning::AdvanceStrike(s32 funcArgument) {
             mImpactEmitterTimer--;
         }
         if (mImpactEmitterTimer == 0 && mEnding == 0) {
-            s32 q;
+            s32 emitterWord;
             Vector impactPosition(mPos);
-            q = -0xe0000;
+            emitterWord = -0xe0000;
             impactPosition.y = -0xe0000;
-            mFirstImpactEmitterEntry =
-                KeepOrCreateSecondEmitterEntry(mFirstImpactEmitterEntry, 0x14, impactPosition, NULL, &q, NULL, NULL);
-            mSecondImpactEmitterEntry =
-                KeepOrCreateSecondEmitterEntry(mSecondImpactEmitterEntry, 0x15, impactPosition, NULL, &q, NULL, NULL);
-            mThirdImpactEmitterEntry =
-                KeepOrCreateSecondEmitterEntry(mThirdImpactEmitterEntry, 0x16, impactPosition, NULL, &q, NULL, NULL);
+            mFirstImpactEmitterEntry = KeepOrCreateSecondEmitterEntry(mFirstImpactEmitterEntry, 0x14, impactPosition,
+                                                                      NULL, &emitterWord, NULL, NULL);
+            mSecondImpactEmitterEntry = KeepOrCreateSecondEmitterEntry(mSecondImpactEmitterEntry, 0x15, impactPosition,
+                                                                       NULL, &emitterWord, NULL, NULL);
+            mThirdImpactEmitterEntry = KeepOrCreateSecondEmitterEntry(mThirdImpactEmitterEntry, 0x16, impactPosition,
+                                                                      NULL, &emitterWord, NULL, NULL);
         }
         mFirstLightningEmitterEntry =
             KeepOrCreateSecondEmitterEntry(mFirstLightningEmitterEntry, 0x11, mPos, NULL, NULL, NULL, NULL);

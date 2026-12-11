@@ -200,7 +200,7 @@ void ObjE3Ring::RefreshPlayerOffset(s32 slot) {
 }
 
 s32 ObjE3Ring::TryInitOnCreate() {
-    Vector a;
+    Vector unusedVector;
     if (TryCreateFittedHeap(0x60, gProcessHeap) == 0) {
         return FALSE;
     }

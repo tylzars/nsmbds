@@ -26,7 +26,7 @@ u8 ComputeMicLevelFromSamples() {
     s32 crossingsSeen;
     s32 requiredMatches;
     s32 windowSize;
-    u32 v20;
+    u32 rateQuotient;
     s32 bufferSize;
     s8 *buffer;
     s32 crossingCount;
@@ -55,8 +55,8 @@ u8 ComputeMicLevelFromSamples() {
     requiredMatches = 2;
     bufferSize = gAnalysisMicState->mAutoParam.mSize;
     windowSize = bufferSize;
-    v20 = _u32_div_f(0x1ff61fe, gAnalysisMicState->mAutoParam.mRate);
-    bucketWidth = v20 * 25 / 8000;
+    rateQuotient = _u32_div_f(0x1ff61fe, gAnalysisMicState->mAutoParam.mRate);
+    bucketWidth = rateQuotient * 25 / 8000;
     if (gIsMicAnalysisActive == 0) {
         return 0;
     }
@@ -225,11 +225,11 @@ u8 ComputeMicLevelFromSamples() {
     for (bucketIndex = 0; bucketIndex < 4; bucketIndex++) {
         gMicPeriodBuckets[bucketIndex] = gMicPeriodBuckets[bucketIndex] * windowScale / 10;
     }
-    v20 = _u32_div_f(8000, v20 / 10);
+    rateQuotient = _u32_div_f(8000, rateQuotient / 10);
     gMicPeakAmplitude = peakAmplitude;
     gMicCrossingRate = crossingRate;
     gMicLoudCount = scaledLoudCount;
-    scaledLongestPeriod = longestPeriod * v20 / 10;
+    scaledLongestPeriod = longestPeriod * rateQuotient / 10;
     gMicLongestPeriods[0] = scaledLongestPeriod;
     gMicLevel = 0;
     hasMatch = 0;

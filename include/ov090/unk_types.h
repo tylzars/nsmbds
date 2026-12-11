@@ -111,7 +111,7 @@ public:
 
 class PulsingCapDrawer {
 public:
-    void DrawWithExtraWidth(Vector *drawPos, s32 b);
+    void DrawWithExtraWidth(Vector *drawPos, s32 extraWidth);
     void SetupWithTopAndBottom(s32 top, s32 bottom);
     void RefreshBottomVertexY(s32 bottom);
     void RefreshTopVertexY(s32 top);
@@ -198,8 +198,8 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     void RefreshFromWaveAngle();
-    BOOL AdvanceRocking(s32 a);
-    BOOL AdvanceUntilRidden(s32 a);
+    BOOL AdvanceRocking(s32 funcArgument);
+    BOOL AdvanceUntilRidden(s32 funcArgument);
     BOOL IsPlayerOnLines();
     void RefreshLines(PlaneVector *centerPos, s32 angle);
     void AdvanceCurrentFunc(s32 funcArgument);
@@ -294,13 +294,13 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
-    BOOL AdvanceVanishing(s32 a);
-    BOOL AdvanceTowardStartHeight(s32 a);
-    BOOL AdvanceTowardRiddenHeight(s32 a);
-    BOOL AdvanceOneWayToRiddenHeight(s32 a);
-    BOOL AdvanceUntilRidden(s32 a);
-    BOOL AdvanceRemoved(s32 a);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    BOOL AdvanceVanishing(s32 funcArgument);
+    BOOL AdvanceTowardStartHeight(s32 funcArgument);
+    BOOL AdvanceTowardRiddenHeight(s32 funcArgument);
+    BOOL AdvanceOneWayToRiddenHeight(s32 funcArgument);
+    BOOL AdvanceUntilRidden(s32 funcArgument);
+    BOOL AdvanceRemoved(s32 funcArgument);
     void StartParticlesAtTop();
     s32 GetRiderContactCode();
     void StartMoveSound();
@@ -430,7 +430,7 @@ class StalkStrip {
 public:
     void SetStripAndDrawTexturedStrip(Vector *drawPos, u16 unusedTiltAngle);
     void RefreshStripPoints(Vector *tipPosition, s32 tiltAngle);
-    void ReadTextureParams(s32 a);
+    void ReadTextureParams(s32 tiltAngle);
 
     /* 00 */ TextureHolder mTextureHolder;
     /* 08 */ s16 mStripPoints[18][2];
@@ -475,7 +475,7 @@ public:
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceCurrentFunc(s32 funcArgument);
     void AdvanceTiltAngle(s32 side);
-    BOOL AdvanceTilt(s32 a);
+    BOOL AdvanceTilt(s32 funcArgument);
     BOOL SetCurrentFunc(TiltingMushroomFn newFunc, s32 funcArgument);
 
     /* 3f4 */ TiltingMushroomFn mCurrentFunc;

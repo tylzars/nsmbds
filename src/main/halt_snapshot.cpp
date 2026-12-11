@@ -4,23 +4,23 @@
 #include "autoload_3/data_020859dc.h"
 #include "autoload_3/data_02094384.h"
 
-void StoreSnapshotAndRunHaltScreen(u32 *registerSnapshot, void *b) {
+void StoreSnapshotAndRunHaltScreen(u32 *registerSnapshot, void *unusedArgument) {
     gRegisterSnapshot = registerSnapshot;
     RunHaltScreenLoop(registerSnapshot);
 }
 
 void SendPxiWordWithRetry(s32 data, s32 waitArgument) {
-    s32 c;
-    s32 d;
+    s32 tagFourteen;
+    s32 zeroValue;
 
     if (PXI_SendWordByFifo(14, data, 0) == 0) {
         return;
     }
-    c = 14;
-    d = 0;
+    tagFourteen = 14;
+    zeroValue = 0;
     do {
         WaitByLoop(waitArgument);
-    } while (PXI_SendWordByFifo(c, data, d) != 0);
+    } while (PXI_SendWordByFifo(tagFourteen, data, zeroValue) != 0);
 }
 
 void HaltWithSnapshot(u32 *registerSnapshot) {

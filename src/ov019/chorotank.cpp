@@ -1680,27 +1680,27 @@ void Chorotank::AdvanceChoropuDefeatFall() {
 }
 
 void Chorotank::UpdateChoropu() {
-    Vector a;
+    Vector aimPosition;
     if (mHurtTimer != 0) {
         mHurtTimer--;
     }
     (this->*mChoropuCurrentFunc)();
     ChorotankVoidNoArgFn untilFlagFunc = GetUntilFlagFromUpdateChoropu();
     if (!IsCurrentFuncEqualForChoropu(&mCurrentFunc, &untilFlagFunc)) {
-        a.x = mChoropuPos.x;
-        a.y = mChoropuPos.y;
-        a.z = mChoropuPos.z;
-        a.y += 0x6000;
+        aimPosition.x = mChoropuPos.x;
+        aimPosition.y = mChoropuPos.y;
+        aimPosition.z = mChoropuPos.z;
+        aimPosition.y += 0x6000;
         {
-            Vector b(a);
+            Vector b(aimPosition);
             SetAimPosFromVector(&b);
         }
         SetAimRequested(1);
     }
     s32 offsetX = mChoropuPos.x - mPos.x;
-    a.x = offsetX;
+    aimPosition.x = offsetX;
     s32 offsetY = mChoropuPos.y - mPos.y;
-    a.y = offsetY;
+    aimPosition.y = offsetY;
     mCollider.mParams.mOffsetX = offsetX;
     mCollider.mParams.mOffsetY = offsetY;
 }

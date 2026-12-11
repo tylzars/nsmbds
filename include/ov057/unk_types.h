@@ -138,7 +138,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     BOOL AdvanceFlyApart(s32 argument);
     BOOL AdvanceMoveAwayFromAnchor(s32 argument);
     BOOL AdvancePatrolAfterLunge(s32 argument);

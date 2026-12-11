@@ -39,7 +39,7 @@ void RunInitFunctionByIndex(void);
 BOOL TryFreeThreadStackIfTerminated(void);
 BOOL StartThreadOrRunDirectly(void (*a)(u32), u32 threadArgument, u32 priority, void *stackBlock, u32 stackSize);
 void InitSoundLoadOverlayFilesAndHooks(s32 isMultiBootChild);
-void InitFileIdRangeInsideOverlay(u32 a);
+void InitFileIdRangeInsideOverlay(u32 unusedArg);
 void InitOsCardCallbackAndMainHeap(void);
 void InitTickThenSystemAndMainLoop(void);
 void InitTickAlarmThreadThenSetHandler(void);

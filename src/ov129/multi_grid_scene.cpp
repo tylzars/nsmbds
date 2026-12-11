@@ -146,7 +146,7 @@ s32 MultiGridScene::DrawObject() {
     return 1;
 }
 
-void MultiGridScene::ResetForStartCode(s32 a) {
+void MultiGridScene::ResetForStartCode(s32 startCode) {
     InitByteExchangeRandomState();
     ResetRoundState();
     RefreshLevelAndPattern();

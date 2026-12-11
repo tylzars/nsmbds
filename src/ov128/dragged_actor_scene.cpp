@@ -592,7 +592,7 @@ void DraggedActorScene::AdvanceRound() {
     if (mShotProgress >= 200) {
         s32 rightEdge = 272;
         s32 bottomEdge = 208;
-        s32 v3 = 0x8000;
+        s32 unusedValue = 0x8000;
         s32 firstSlot = 0;
         do {
             mShotProgress -= 200;

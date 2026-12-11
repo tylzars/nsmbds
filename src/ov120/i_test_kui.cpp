@@ -160,7 +160,7 @@ BOOL ITestKuiGroup::RemoveMember(ITestKui *member) {
     return FALSE;
 }
 
-BOOL AdvanceGroups(s32 a) {
+BOOL AdvanceGroups(s32 funcArgument) {
     ClearSoundStartedFlag();
     for (s32 groupIndex = 0; groupIndex < 3; groupIndex++) {
         ITestKuiGroup *group = &gGroups[groupIndex];

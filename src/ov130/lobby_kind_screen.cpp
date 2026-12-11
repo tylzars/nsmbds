@@ -105,14 +105,14 @@ s32 LobbyKindScreen::AdvanceOnExecute() {
     if (mHasStartedButtonMoves == 0) {
         PlaneVector targetPos(0x80000, 0x2c000);
         {
-            PlaneVector v2(targetPos);
-            mFirstLobbyKindButton.StartEasedMove(&v2, 0x20000);
+            PlaneVector firstButtonTarget(targetPos);
+            mFirstLobbyKindButton.StartEasedMove(&firstButtonTarget, 0x20000);
         }
         targetPos.mX = 0x80000;
         targetPos.mY = 0x74000;
         {
-            PlaneVector v3(targetPos);
-            mSecondLobbyKindButton.StartEasedMove(&v3, 0x20000);
+            PlaneVector secondButtonTarget(targetPos);
+            mSecondLobbyKindButton.StartEasedMove(&secondButtonTarget, 0x20000);
         }
         mHasStartedButtonMoves = 1;
         mBackButton.mIsShown = 1;

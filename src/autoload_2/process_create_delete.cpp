@@ -25,13 +25,13 @@
 // Heap.mStart bit 0x10: when set, 16 bytes are allocated before the create call, otherwise after it.
 #define START_ALLOC_BEFORE_CREATE_BIT 0x10
 
-void (*gReleaseKindOverlaysHook)(u16 a);
+void (*gReleaseKindOverlaysHook)(u16 kindNumber);
 u8 gCreatingObjectStep;
 u32 gPendingCreationParam;
 u8 gPendingCategory;
 u16 gCreatingObjectId;
 ObjectLinks *gPendingParentLinks;
-s32 (*gLoadKindOverlaysHook)(u16 a);
+s32 (*gLoadKindOverlaysHook)(u16 kindNumber);
 u16 gPendingKindNumber;
 s32 gNextProcessId = 1;
 
@@ -74,9 +74,9 @@ static inline s32 TryCreateModelsOrLocateTextureInHeap(Process *process, Heap *h
 }
 
 static inline void SetListAndNextPriority(ObjectPriorityLink *priorityLink, u16 priority) {
-    ObjectPriorityLink *b = priorityLink;
-    b->mListPriority = priority;
-    b->mNextPriority = priority;
+    ObjectPriorityLink *link = priorityLink;
+    link->mListPriority = priority;
+    link->mNextPriority = priority;
 }
 
 Process::Process() : mLinks(this) {
@@ -117,13 +117,13 @@ BOOL Process::TryPassCreateGate() {
 }
 
 void Process::ProcessCreateResult(s32 state) {
-    u32 b;
+    u32 isLoopProcNumberThree;
     if (state != 2) {
         return;
     }
     gCreateList.Remove(&mLinks.mFirstPriorityLink);
-    b = gLoopProcNumber == 3;
-    if (b) {
+    isLoopProcNumberThree = gLoopProcNumber == 3;
+    if (isLoopProcNumberThree) {
         mJoinPending = 1;
         return;
     }
@@ -163,12 +163,12 @@ void Process::ProcessDeleteResult(s32 state) {
 void Process::NotifyEndRequested() {}
 
 void Process::RequestEnd() {
-    u32 a;
+    u32 isLifecycleStateTwo;
     if (mEndRequested != 0) {
         return;
     }
-    a = mLifecycleState == 2;
-    if (a) {
+    isLifecycleStateTwo = mLifecycleState == 2;
+    if (isLifecycleStateTwo) {
         return;
     }
     mEndRequested = 1;
@@ -187,9 +187,9 @@ BOOL Process::TryCreateFittedHeap(u32 size, Heap *parentHeap) {
     Heap *trialHeap;
     u32 alignedUsedSize;
     Heap *exactSizeHeap;
-    s32 r5;
+    s32 createResult;
     u32 heapExtent;
-    u32 t;
+    u32 heapBits;
     Heap *fallbackPreviousHeap;
     trialHeap = NULL;
     if (mHeap != NULL) {
@@ -198,24 +198,24 @@ BOOL Process::TryCreateFittedHeap(u32 size, Heap *parentHeap) {
     if (size != 0) {
         trialHeap = CreateFrameHeapEx(size, parentHeap, 32);
         if (trialHeap != NULL) {
-            t = trialHeap->mStart & START_ALLOC_BEFORE_CREATE_BIT;
-            if (t != 0) {
+            heapBits = trialHeap->mStart & START_ALLOC_BEFORE_CREATE_BIT;
+            if (heapBits != 0) {
                 AllocFromHeapEx(trialHeap, 16, 16);
             }
             previousHeap = SetCurrentHeap(trialHeap);
-            r5 = TryCreateModelsOrLocateTexture();
+            createResult = TryCreateModelsOrLocateTexture();
             SetCurrentHeap(previousHeap);
-            if (t == 0) {
+            if (heapBits == 0) {
                 if (AllocFromHeapEx(trialHeap, 16, 16) == NULL) {
-                    r5 = 0;
+                    createResult = 0;
                 }
             }
-            if (r5 == 0) {
+            if (createResult == 0) {
                 DeleteHeap(trialHeap);
                 trialHeap = NULL;
             } else {
-                t = trialHeap->mExtent;
-                alignedUsedSize = t - GetHeapAllocatableSizeWordAligned(trialHeap) + 31 & ~31;
+                heapBits = trialHeap->mExtent;
+                alignedUsedSize = heapBits - GetHeapAllocatableSizeWordAligned(trialHeap) + 31 & ~31;
                 if (size == alignedUsedSize) {
                     AdjustHeap(trialHeap);
                     mHeap = trialHeap;
@@ -232,14 +232,14 @@ BOOL Process::TryCreateFittedHeap(u32 size, Heap *parentHeap) {
             AllocFromHeapEx(trialHeap, 16, 16);
         }
         fallbackPreviousHeap = SetCurrentHeap(trialHeap);
-        r5 = TryCreateModelsOrLocateTexture();
+        createResult = TryCreateModelsOrLocateTexture();
         SetCurrentHeap(fallbackPreviousHeap);
         if (size == 0) {
             if (AllocFromHeapEx(trialHeap, 16, 16) == NULL) {
-                r5 = 0;
+                createResult = 0;
             }
         }
-        if (r5 == 0) {
+        if (createResult == 0) {
             DeleteHeap(trialHeap);
             RequestEnd();
             return FALSE;
@@ -250,8 +250,8 @@ BOOL Process::TryCreateFittedHeap(u32 size, Heap *parentHeap) {
     if (trialHeap != NULL) {
         exactSizeHeap = NULL;
         heapExtent = trialHeap->mExtent;
-        r5 = heapExtent - GetHeapAllocatableSizeWordAligned(trialHeap);
-        if ((r5 + 15 & ~15) + 0x30 < GetHeapAllocatableSizeWordAligned(parentHeap)) {
+        createResult = heapExtent - GetHeapAllocatableSizeWordAligned(trialHeap);
+        if ((createResult + 15 & ~15) + 0x30 < GetHeapAllocatableSizeWordAligned(parentHeap)) {
             exactSizeHeap = CreateFrameHeapEx(alignedUsedSize, parentHeap, 32);
         }
         if (exactSizeHeap != NULL) {
@@ -259,9 +259,9 @@ BOOL Process::TryCreateFittedHeap(u32 size, Heap *parentHeap) {
                 DeleteHeap(trialHeap);
                 trialHeap = NULL;
                 previousHeap = SetCurrentHeap(exactSizeHeap);
-                r5 = TryCreateModelsOrLocateTexture();
+                createResult = TryCreateModelsOrLocateTexture();
                 SetCurrentHeap(previousHeap);
-                if (r5 == 0) {
+                if (createResult == 0) {
                     DeleteHeap(exactSizeHeap);
                     exactSizeHeap = trialHeap;
                 }
@@ -473,22 +473,22 @@ s32 InitBackupAndStoreString(void *backupType, u8 *sourceString) {
 
 s32 WriteBackupBlockToBothHalves(u8 *data, u32 dataSize, u32 unitIndex) {
     u8 header[10];
-    s32 r7;
+    s32 halfBackupSize;
     u32 i;
     u16 mixedSum;
     s32 lockId;
-    u8 *p;
+    u8 *dataPtr;
     u32 stringIndex;
     u32 firstCopyOffset;
     if (ConnectionMB_IsMultiBootChild() != 0) {
         return 1;
     }
-    r7 = CARD_GetBackupTotalSize() >> 1;
+    halfBackupSize = CARD_GetBackupTotalSize() >> 1;
     firstCopyOffset = unitIndex << 7;
-    if (r7 <= firstCopyOffset) {
+    if (halfBackupSize <= firstCopyOffset) {
         return 1;
     }
-    if (dataSize > r7 - firstCopyOffset - 10) {
+    if (dataSize > halfBackupSize - firstCopyOffset - 10) {
         return 1;
     }
     mixedSum = 0;
@@ -499,9 +499,9 @@ s32 WriteBackupBlockToBothHalves(u8 *data, u32 dataSize, u32 unitIndex) {
     i = 0;
     while (i < dataSize) {
         mixedSum = (mixedSum << 1 & 0xfffe) | (mixedSum >> 15 & 1);
-        p = data;
-        p += i;
-        mixedSum = mixedSum ^ *p & 0xff;
+        dataPtr = data;
+        dataPtr += i;
+        mixedSum = mixedSum ^ *dataPtr & 0xff;
         i++;
     }
 
@@ -513,17 +513,17 @@ s32 WriteBackupBlockToBothHalves(u8 *data, u32 dataSize, u32 unitIndex) {
         return 1;
     }
     CARD_LockBackup(lockId);
-    r7 = r7 + firstCopyOffset;
-    p = header;
-    if (CARDi_RequestStreamCommand((u32) p, r7, 10, 0, NULL, 0, 8, 10, 2) != 1 ||
-        CARDi_RequestStreamCommand((u32) data, r7 + 10, dataSize, 0, NULL, 0, 8, 10, 2) != 1) {
+    halfBackupSize = halfBackupSize + firstCopyOffset;
+    dataPtr = header;
+    if (CARDi_RequestStreamCommand((u32) dataPtr, halfBackupSize, 10, 0, NULL, 0, 8, 10, 2) != 1 ||
+        CARDi_RequestStreamCommand((u32) data, halfBackupSize + 10, dataSize, 0, NULL, 0, 8, 10, 2) != 1) {
         CARD_UnlockBackup(lockId);
         OS_ReleaseLockID(lockId);
         return 1;
     }
     CARD_UnlockBackup(lockId);
     CARD_LockBackup(lockId);
-    if (CARDi_RequestStreamCommand((u32) p, firstCopyOffset, 10, 0, NULL, 0, 8, 10, 2) != 1 ||
+    if (CARDi_RequestStreamCommand((u32) dataPtr, firstCopyOffset, 10, 0, NULL, 0, 8, 10, 2) != 1 ||
         CARDi_RequestStreamCommand((u32) data, firstCopyOffset + 10, dataSize, 0, NULL, 0, 8, 10, 2) != 1) {
         CARD_UnlockBackup(lockId);
         OS_ReleaseLockID(lockId);

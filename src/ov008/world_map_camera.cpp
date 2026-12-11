@@ -54,7 +54,7 @@ s32 gWorldMapCameraShakeDirections[8][2] = {{0, 1}, {1, 1}, {1, 0}, {1, -1}, {0,
 inline CameraProcess::~CameraProcess() {}
 inline CameraPose::~CameraPose() {}
 
-void SetNodeKindFromNode(WorldMap *a, s32 nodeIndex) {
+void SetNodeKindFromNode(WorldMap *unusedArgument, s32 nodeIndex) {
     u8 kind = gCurrentNodes[nodeIndex].mKind;
     u32 worldIndex = gSaveCache.mWorldIndex;
     if (nodeIndex == 0) {
@@ -200,7 +200,7 @@ static inline void SetVectorComponentsByPointer(Vector *vector, s32 valueX, s32 
 
 s32 WorldMapCamera::AdvanceOnExecute() {
     Vector targetPoint;
-    Vector b;
+    Vector cameraTargetPos;
     NNS_G3dGeFlushBuffer();
     AdvanceState();
     s32 clampedHorizontal = mTargetPos.x;
@@ -219,13 +219,13 @@ s32 WorldMapCamera::AdvanceOnExecute() {
     gClampedCameraHorizontal = clampedHorizontal;
     mRotation.mAngleX = mViewOffset.x >> 4;
     s32 scaledViewOffsetZ = MUL_FIXED12_ROUNDED(mViewOffset.z, gViewOffsetZScale);
-    b.x = clampedHorizontal;
-    b.y = mTargetPos.y;
-    b.z = mTargetPos.z + scaledViewOffsetZ;
+    cameraTargetPos.x = clampedHorizontal;
+    cameraTargetPos.y = mTargetPos.y;
+    cameraTargetPos.z = mTargetPos.z + scaledViewOffsetZ;
     WriteRotationMatrixX(&gScratchMatrix, mRotation.mAngleX);
-    MTX_MultVec43(&b, &gScratchMatrix, &b);
+    MTX_MultVec43(&cameraTargetPos, &gScratchMatrix, &cameraTargetPos);
     if ((gCurrentFlags & 4) == 0) {
-        if (b.z < 0) {
+        if (cameraTargetPos.z < 0) {
             mCamUp.x = 0;
             mCamUp.y = -0x1000;
             mCamUp.z = 0;
@@ -238,14 +238,14 @@ s32 WorldMapCamera::AdvanceOnExecute() {
     targetPoint.x = clampedHorizontal;
     targetPoint.y = mTargetPos.y + mViewOffset.y;
     targetPoint.z = mTargetPos.z;
-    b.x = 0;
-    b.y = 0;
-    b.z = scaledViewOffsetZ;
+    cameraTargetPos.x = 0;
+    cameraTargetPos.y = 0;
+    cameraTargetPos.z = scaledViewOffsetZ;
     WriteRotationMatrixY(&gScratchMatrix, mRotation.mAngleY);
     ConcatRotationMatrixX(&gScratchMatrix, mRotation.mAngleX);
-    MTX_MultVec43(&b, &gScratchMatrix, &b);
+    MTX_MultVec43(&cameraTargetPos, &gScratchMatrix, &cameraTargetPos);
     gCameraRotationMatrix = gScratchMatrix;
-    b += targetPoint;
+    cameraTargetPos += targetPoint;
     Vector shakeOffset;
     s32 cameraShakeAmount = gCameraShakeAmount;
     if (cameraShakeAmount != 0) {
@@ -256,10 +256,10 @@ s32 WorldMapCamera::AdvanceOnExecute() {
         shakeOffset.z = 0;
         MTX_MultVec43(&shakeOffset, &gScratchMatrix, &shakeOffset);
         targetPoint += shakeOffset;
-        b += shakeOffset;
+        cameraTargetPos += shakeOffset;
     }
     SetVectorComponentsByPointer(&mCamTarget, targetPoint.x, targetPoint.y, targetPoint.z);
-    SetVectorComponentsByPointer(&mCamPos, b.x, b.y, b.z);
+    SetVectorComponentsByPointer(&mCamPos, cameraTargetPos.x, cameraTargetPos.y, cameraTargetPos.z);
     s32 degrees = mAngleDegrees >> 12;
     s32 shiftedDegrees = (degrees + 90) % 360;
     LoadOrWriteMatrix44(gSineByDegree[degrees], gSineByDegree[shiftedDegrees], 0x1555, 0x1000, 0x800000, 0x1000, 1,

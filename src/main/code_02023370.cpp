@@ -165,7 +165,7 @@ void InitAndRunMainLoop(void) {
     KeyHistoryMainLoop();
 }
 
-void LoadOverlayAndSetHandlers(u32 b) {
+void LoadOverlayAndSetHandlers(u32 unusedZero) {
     u32 isMultiBootChild;
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV130_ID);
     gIsOverlay130Loaded = 1;

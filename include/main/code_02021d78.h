@@ -9,7 +9,7 @@ void SkipNextEmitterAdvance(void);
 void ClearSecondManagerPolygonAttrBits(void);
 void SetSecondManagerPolygonAttrBits(s32 a);
 u32 KeepOrAddEmitterEntryEx(u32 handle, u32 emitterIndex, Vector &position, s16 *optionalHalfwords, s32 *optionalWord,
-                            s16 *optionalHalfword, s16 *g, s32 *keeper);
+                            s16 *optionalHalfword, s16 *secondOptionalHalfword, s32 *keeper);
 void SetEmitterHalfwordByHandle(u32 handle, u16 b);
 void SetEmitterWordByHandle(u32 handle, s32 b);
 BOOL TryStopEmitInSecondManager(u32 handle);

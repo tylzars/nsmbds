@@ -38,7 +38,7 @@ extern u8 gQuadGridTileListValues[];
 void InitQuadGrid(QuadGrid *owner);
 s32 FillQuadGrid(void *grid, s32 value);
 s32 NopAlwaysTrueAfterTextureParams(void *quadGrid);
-void LoadTextureParamTable(void *a);
+void LoadTextureParamTable(void *unusedTileMapView);
 void LoadIDokanNsbtx(void);
 
 extern "C" {

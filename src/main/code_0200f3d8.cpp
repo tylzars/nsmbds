@@ -284,12 +284,12 @@ void StartConnectionState(u8 connectionState) {
 }
 
 BOOL TryStartParentEntry(void) {
-    BOOL t;
+    BOOL isInitBitsSix;
     u8 connectionState;
     BOOL isStateNotZeroOrShutDown;
 
-    t = gConnectionInitBits == 6;
-    if (!t) {
+    isInitBitsSix = gConnectionInitBits == 6;
+    if (!isInitBitsSix) {
         return FALSE;
     }
     isStateNotZeroOrShutDown = FALSE;
@@ -305,8 +305,8 @@ BOOL TryStartParentEntry(void) {
     TryDisableWirelessOutsideConnection();
     if (ConnectionMB_IsMultiBootChild() != 0) {
         BootInfo *bootInfo = &SYSTEM_WORK_PTR->mWmBootBuf;
-        t = bootInfo->mBootType == BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD;
-        MI_CpuCopy8((t ? bootInfo->mParentBssDesc : NULL) + 4, gParentId, sizeof(gParentId));
+        isInitBitsSix = bootInfo->mBootType == BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD;
+        MI_CpuCopy8((isInitBitsSix ? bootInfo->mParentBssDesc : NULL) + 4, gParentId, sizeof(gParentId));
     }
     if (TryStartParentScan(gSessionGgid, gParentId) != 0) {
         ResetConnectionAndParticipants(FALSE);

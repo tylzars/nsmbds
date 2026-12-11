@@ -908,7 +908,7 @@ void Coin::SetCreatorId(s32 creatorId) {
     mCreatorId = creatorId;
 }
 
-void Coin::StartDropFall(s32 facing, u8 b) {
+void Coin::StartDropFall(s32 facing, u8 unusedIndex) {
     BOOL isDropFalling = mCurrentFuncEntry == &gDropFallFuncEntry;
     if (isDropFalling) {
         return;

@@ -34,8 +34,8 @@ struct ParticleEmitter;
 
 class EmitterKeeper {
 public:
-    virtual void InitStartedRecord(ParticleEmitter *a);
-    virtual BOOL TryKeepRecord(ParticleEmitter *a, s32 b);
+    virtual void InitStartedRecord(ParticleEmitter *particleEmitter);
+    virtual BOOL TryKeepRecord(ParticleEmitter *particleEmitter, s32 isKept);
 };
 
 #define EMITTER_ENTRY_HANDLE_CHAIN_MASK 15

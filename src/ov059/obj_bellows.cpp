@@ -63,12 +63,12 @@ s32 ObjBellows::UpdateContactLevel() {
     return contactLevel;
 }
 
-void ObjBellows::UpdateJointScales(s32 a) {
-    a = a - 0x8000;
-    if (a < 0x1000) {
-        a = 0x1000;
+void ObjBellows::UpdateJointScales(s32 scaleInput) {
+    scaleInput = scaleInput - 0x8000;
+    if (scaleInput < 0x1000) {
+        scaleInput = 0x1000;
     }
-    s32 jointScale = MUL_FIXED12_ROUNDED(a, 0xaa);
+    s32 jointScale = MUL_FIXED12_ROUNDED(scaleInput, 0xaa);
     mJointScale = jointScale;
     mInverseJointScale = FX_Inv(jointScale);
 }
@@ -87,7 +87,7 @@ void ObjBellows::UpdateBoundsTopAndJointScales(s32 topY) {
     UpdateJointScales(topY);
 }
 
-BOOL ObjBellows::AdvanceStepThenSwitchToContactWait(s32 a) {
+BOOL ObjBellows::AdvanceStepThenSwitchToContactWait(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -97,7 +97,7 @@ BOOL ObjBellows::AdvanceStepThenSwitchToContactWait(s32 a) {
     return TRUE;
 }
 
-BOOL ObjBellows::AdvanceUntilContactThenLower(s32 a) {
+BOOL ObjBellows::AdvanceUntilContactThenLower(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -119,7 +119,7 @@ BOOL ObjBellows::AdvanceUntilContactThenLower(s32 a) {
     return TRUE;
 }
 
-BOOL ObjBellows::AdvanceLowerTopUntilNoContact(s32 a) {
+BOOL ObjBellows::AdvanceLowerTopUntilNoContact(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -144,7 +144,7 @@ BOOL ObjBellows::AdvanceLowerTopUntilNoContact(s32 a) {
     return TRUE;
 }
 
-BOOL ObjBellows::AdvanceRiseTop(s32 a) {
+BOOL ObjBellows::AdvanceRiseTop(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;

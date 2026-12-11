@@ -53,8 +53,8 @@ Rotation::~Rotation() {}
 
 int main(void) {
     u32 mainFunctionIndex;
-    u32 b;
-    u32 c;
+    u32 startupScreenValue;
+    u32 fieldAtBit16;
 
     if (ConnectionMB_IsMultiBootChild() != 0) {
         if (DoesParentGgidMatchAnyInfo() != 0) {
@@ -62,15 +62,15 @@ int main(void) {
         } else {
             mainFunctionIndex = 1;
         }
-        b = 0;
+        startupScreenValue = 0;
     } else {
         mainFunctionIndex = SYSTEM_WORK_PTR->mUnk_020 & 0xf;
-        b = (SYSTEM_WORK_PTR->mUnk_020 & 0xf00) >> 8;
+        startupScreenValue = (SYSTEM_WORK_PTR->mUnk_020 & 0xf00) >> 8;
     }
-    c = (SYSTEM_WORK_PTR->mUnk_020 & 0xf0000) >> 16;
+    fieldAtBit16 = (SYSTEM_WORK_PTR->mUnk_020 & 0xf0000) >> 16;
     SetMainFunctionIndex(mainFunctionIndex);
-    SetStartupScreenValue(b);
-    SetStartupUnreadValue(c);
+    SetStartupScreenValue(startupScreenValue);
+    SetStartupUnreadValue(fieldAtBit16);
     while (1) {
         RunMainFunction();
     }

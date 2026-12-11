@@ -28,7 +28,7 @@ Process *CreateValueExchangeScreen(void) {
     return new ValueExchangeScreen;
 }
 
-void LoadOverlaysArchivesAndSoundGroup(s32 param_0) {
+void LoadOverlaysArchivesAndSoundGroup(s32 unusedArgument) {
     TryLoadArchiveSlotPositiveAlignment(9, NULL);
     TryLoadArchiveSlotPositiveAlignment(5, NULL);
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV011_ID);
@@ -46,8 +46,8 @@ void RunStartupThenLoadOverlays(s32 p) {
     gAreMainScreenOverlaysLoaded = TRUE;
 }
 
-static inline BOOL func_020032c8_inline(u8 v) {
-    return v == 2;
+static inline BOOL func_020032c8_inline(u8 value) {
+    return value == 2;
 }
 
 void ReceiveSlotValueWrapper(s32 slotIndex, ValueExchangeScreen *screen) {

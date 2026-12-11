@@ -4,6 +4,6 @@
 
 struct ProcessKind;
 
-void InitMainScreenThreadEntry(u32 a);
+void InitMainScreenThreadEntry(u32 unusedZero);
 
 extern ProcessKind gKindRecord6;

@@ -24,7 +24,7 @@
 #include "autoload_3/data_0208fae0.h"
 #include "autoload_3/data_0208fb98.h"
 
-void StopMatchingSeqArcSlots(s32 a, s32 b) {
+void StopMatchingSeqArcSlots(s32 firstKey, s32 secondKey) {
     s32 i;
     SeqArcSlot *slot;
 
@@ -33,7 +33,7 @@ void StopMatchingSeqArcSlots(s32 a, s32 b) {
     }
     slot = gSeqArcSlots;
     for (i = 0; i < 16; i++) {
-        if (a == slot->mUnk_04 && b == slot->mUnk_08 && slot->mUnk_00.mPlayer != NULL) {
+        if (firstKey == slot->mUnk_04 && secondKey == slot->mUnk_08 && slot->mUnk_00.mPlayer != NULL) {
             StopSeqPlayersBySeqNoAndArc(slot->mUnk_08, slot->mUnk_04, 0);
             slot->mUnk_04 = -1;
             slot->mUnk_08 = -1;
@@ -115,14 +115,16 @@ BOOL IsValueInRange(s32 value, s32 low, s32 high) {
 
 void CopySeqVariables(s32 *out) {
     s32 i;
-    s32 s;
+    s32 currentValue;
 
     if (IsCurrentSeqHandleSet() == 0) {
         return;
     }
-    s = gCurrentSeqNo;
-    if (s == 13 || s == 100 || s == 101 || s == 102 || s == 103 || s == 104 || s == 106 || s == 107 || s == 6 ||
-        s == 11 || s == 9 || s == 12 || s == 14 || s == 24 || s == 26) {
+    currentValue = gCurrentSeqNo;
+    if (currentValue == 13 || currentValue == 100 || currentValue == 101 || currentValue == 102 ||
+        currentValue == 103 || currentValue == 104 || currentValue == 106 || currentValue == 107 || currentValue == 6 ||
+        currentValue == 11 || currentValue == 9 || currentValue == 12 || currentValue == 14 || currentValue == 24 ||
+        currentValue == 26) {
         for (i = 0; i < 4; i++) {
             out[i] = gSeqVariableValues[i];
         }

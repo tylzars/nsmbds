@@ -22,7 +22,7 @@ public:
     virtual void StartFromRecord(LiveItemStartRecord *request);
     virtual void UpdateLiveItem() = 0;
     virtual void DrawLiveItem() = 0;
-    virtual void StartAtPosWithAmount(PlaneVector *a, s16 b, s16 c) = 0;
+    virtual void StartAtPosWithAmount(PlaneVector *startPos, s16 playerIndex, s16 amount) = 0;
 };
 
 class MultiJumpCounterAddToken : public PosAmountLiveItem {

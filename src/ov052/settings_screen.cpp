@@ -993,10 +993,10 @@ void SettingsScreen::DrawRowsAndButtons() {
                                0, selectionValue, 0, 0, 0, NULL, 0, 0, z);
     if (IsMultiBootParentActive() == 1) {
         s32 touchedRectIndex = RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]);
-        u8 d0 = 0;
-        u8 d1 = 0;
-        u8 d2 = 0;
-        u8 d3 = 0;
+        u8 firstZeroValue = 0;
+        u8 secondZeroValue = 0;
+        u8 thirdZeroValue = 0;
+        u8 fourthZeroValue = 0;
         s32 i;
         for (i = 0; i < 8; i++) {
             u8 buttonValue;
@@ -1013,25 +1013,25 @@ void SettingsScreen::DrawRowsAndButtons() {
                     case 0:
                     case 1:
                         if (mSelectedRow == 0) {
-                            buttonValue = d0;
+                            buttonValue = firstZeroValue;
                         }
                         break;
                     case 2:
                     case 3:
                         if (mSelectedRow == 1) {
-                            buttonValue = d1;
+                            buttonValue = secondZeroValue;
                         }
                         break;
                     case 4:
                     case 5:
                         if (mSelectedRow == 2) {
-                            buttonValue = d2;
+                            buttonValue = thirdZeroValue;
                         }
                         break;
                     case 6:
                     case 7:
                         if (mSelectedRow == 3) {
-                            buttonValue = d3;
+                            buttonValue = fourthZeroValue;
                         }
                         break;
                 }
@@ -1197,7 +1197,7 @@ void SettingsScreen::WriteSubBg2Tiles() {
     tileCursor = SUB_BG2_SCR_U16() + 0x420 + blockIndex * 3;
     for (; blockIndex < 3; blockIndex++) {
         for (j = 0; j < 3; j++) {
-            u16 *q = tileCursor + j * 32;
+            u16 *tileRow = tileCursor + j * 32;
             s32 rowTileBase = 0x60a0 + j * 32;
             for (k = 0; k < 3; k++) {
                 (&tileCursor[j * 32])[k] = k + rowTileBase;
@@ -1208,7 +1208,7 @@ void SettingsScreen::WriteSubBg2Tiles() {
     tileCursor = SUB_BG2_SCR_U16() + 0x43d;
     for (i = 0; i < rightWinCount; i++) {
         for (j = 0; j < 3; j++) {
-            u16 *q = tileCursor + j * 32;
+            u16 *tileRow = tileCursor + j * 32;
             s32 rowTileBase = 0x60a9 + j * 32;
             for (k = 0; k < 3; k++) {
                 (&tileCursor[j * 32])[k] = k + rowTileBase;
@@ -1220,7 +1220,7 @@ void SettingsScreen::WriteSubBg2Tiles() {
     tileCursor = SUB_BG2_SCR_U16() + 0x43d - blockIndex * 3;
     for (; blockIndex < 3; blockIndex++) {
         for (j = 0; j < 3; j++) {
-            u16 *q = tileCursor + j * 32;
+            u16 *tileRow = tileCursor + j * 32;
             s32 rowTileBase = 0x60a0 + j * 32;
             for (k = 0; k < 3; k++) {
                 (&tileCursor[j * 32])[k] = k + rowTileBase;

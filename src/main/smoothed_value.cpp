@@ -68,7 +68,7 @@ void UpdateFlagTimers(void) {
     s32 i;
     u32 x = 17;
     Vector *y = NULL;
-    u32 w = 16;
+    u32 soundId = 16;
     Vector *z = NULL;
     for (i = 0; i < 64; i++) {
         if (gFlagTimers[i] != 0) {
@@ -86,7 +86,7 @@ void UpdateFlagTimers(void) {
                 if (timerValue == 64 || timerValue == 128 || timerValue == 192) {
                     StartSoundId(x, y);
                 } else if ((timerValue & 63) == 0) {
-                    StartSoundId(w, z);
+                    StartSoundId(soundId, z);
                 }
             }
         }

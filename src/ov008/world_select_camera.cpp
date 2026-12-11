@@ -94,7 +94,7 @@ static inline void func_ov008_020ccd7c_inline(Vector *vector, s32 xValue, s32 yV
 }
 
 s32 WorldSelectCamera::AdvanceOnExecute() {
-    Vector a;
+    Vector zeroTarget;
     Vector rotatedDistance;
     NNS_G3dGeFlushBuffer();
     AdvanceState();
@@ -115,9 +115,9 @@ s32 WorldSelectCamera::AdvanceOnExecute() {
             mDistance = mDistance + 0x1000;
         }
     }
-    a.x = 0;
-    a.y = 0;
-    a.z = 0;
+    zeroTarget.x = 0;
+    zeroTarget.y = 0;
+    zeroTarget.z = 0;
     mCamTarget.x = 0;
     mCamTarget.y = 0;
     mCamTarget.z = 0;
@@ -129,7 +129,7 @@ s32 WorldSelectCamera::AdvanceOnExecute() {
     mRotation.mAngleZ = 0;
     WriteRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     MTX_MultVec43(&rotatedDistance, &gScratchMatrix, &rotatedDistance);
-    rotatedDistance += a;
+    rotatedDistance += zeroTarget;
     func_ov008_020ccd7c_inline(&mCamPos, rotatedDistance.x, rotatedDistance.y, rotatedDistance.z);
     LoadOrWriteMatrix44(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 1, NULL);
     LoadOrWriteMatrix44(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 0, &gProjectionMatrix);

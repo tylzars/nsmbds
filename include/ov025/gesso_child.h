@@ -21,7 +21,8 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     virtual s32 ReactToHazard();
-    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
+    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
+                                     u8 unreadStoredByte);
     BOOL AdvanceLifetimeMoveAndAnimation();
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(GessoChildFn newFunc);

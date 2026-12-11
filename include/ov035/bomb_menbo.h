@@ -72,12 +72,12 @@ public:
     virtual BOOL AdvanceDefeatedFlightState();
     virtual s32 ReactToHazard();
     virtual void ReactToStomp();
-    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject);
-    virtual void StartDefeatedFlight(s32 a, s32 b, s32 c, u8 d);
+    virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
+    virtual void StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAcceleration, u8 unreadStoredByte);
     void RequestEndWithEmitters121And122();
     void ApproachFallVelocityLimit();
-    BOOL AdvanceFallWithRipple(s32 a);
+    BOOL AdvanceFallWithRipple(s32 funcArgument);
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(BakudanFn newFunc, s32 funcArgument);
 

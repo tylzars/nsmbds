@@ -40,11 +40,11 @@ u8 GetShapeIndexForCharacter(s32 character) {
 }
 
 ScreenTransitionProcess::ScreenTransitionProcess() {
-    ScreenTransitionProcess *p;
+    ScreenTransitionProcess *process;
 
-    p = this;
-    p->mGateBlockFlags |= PROCESS_FLAG_BLOCK_CHILD_EXECUTE;
-    p->mGateBlockFlags |= PROCESS_FLAG_BLOCK_CHILD_DRAW;
+    process = this;
+    process->mGateBlockFlags |= PROCESS_FLAG_BLOCK_CHILD_EXECUTE;
+    process->mGateBlockFlags |= PROCESS_FLAG_BLOCK_CHILD_DRAW;
     gExecuteBlockedMask = 0;
     gDrawBlockedMask = 0;
     gIsObjectRequestLocked = FALSE;

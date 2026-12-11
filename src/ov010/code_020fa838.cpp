@@ -323,16 +323,16 @@ void ResetSlotZoom(s32 zoom, s32 slot) {
 void ClearZoomFactorCounts(s32 slot) {
     s32 i;
     u8 *counts = gZoomFactorCounts[slot];
-    s64 b;
-    u32 c;
+    s64 zeroByte;
+    u32 zeroValue;
     i = 0;
-    c = (s64) i;
-    i = c;
+    zeroValue = (s64) i;
+    i = zeroValue;
     if (i < 4) {
         do {
-            b = c;
+            zeroByte = zeroValue;
             i = i + 1;
-            *counts = b;
+            *counts = zeroByte;
             ++counts;
         } while (i < 4);
     }
@@ -349,16 +349,16 @@ void ResetFollowXAndHoldTimer(void) {
     gZoomHoldTimer = 0;
 }
 
-void UpdateSlotPositionsAndZoom(Vector &pos, u32 b, u8 rectId) {
+void UpdateSlotPositionsAndZoom(Vector &pos, u32 positionBits, u8 rectId) {
     s32 objectX;
-    u32 lowTwoBits = b & 3;
-    u32 topBit = b & 0x80000000;
-    u32 bitZeroAndThree = b & 9;
-    s32 v8;
+    u32 lowTwoBits = positionBits & 3;
+    u32 topBit = positionBits & 0x80000000;
+    u32 bitZeroAndThree = positionBits & 9;
+    s32 absoluteDifferenceX;
     ReactiveObject *object;
     u8 i;
     s32 differenceX;
-    b = b & 8;
+    positionBits = positionBits & 8;
     for (i = 0; i < 2; i++) {
         object = (ReactiveObject *) GetObjectBySlot(i);
         if (object == NULL) {
@@ -373,17 +373,17 @@ void UpdateSlotPositionsAndZoom(Vector &pos, u32 b, u8 rectId) {
             gFollowLatch[i] = 1;
             objectX = object->mPos.x;
             differenceX = pos.x - objectX;
-            v8 = differenceX < 0 ? -differenceX : differenceX;
+            absoluteDifferenceX = differenceX < 0 ? -differenceX : differenceX;
             s32 zoom = gZoom[i];
-            if (b == 0 && lowTwoBits == 0) {
+            if (positionBits == 0 && lowTwoBits == 0) {
                 if (topBit != 0) {
                     StartZoomChange(0x1200, 16, i, 1);
                 } else if (zoom >= 0x1000) {
-                    s32 clampedDistance = v8;
+                    s32 clampedDistance = absoluteDifferenceX;
                     s32 frameCount;
-                    if (v8 < 0x80000) {
+                    if (absoluteDifferenceX < 0x80000) {
                         clampedDistance = 0x80000;
-                    } else if (v8 > 0x100000) {
+                    } else if (absoluteDifferenceX > 0x100000) {
                         clampedDistance = 0x100000;
                     }
                     frameCount = (FX_Div(clampedDistance - 0x80000, 0x80000) << 4) / 4096;
@@ -396,18 +396,18 @@ void UpdateSlotPositionsAndZoom(Vector &pos, u32 b, u8 rectId) {
                 }
             }
             s32 maxDistance = (s32) (((s64) zoom * 0x68000 + 0x800) >> 12);
-            v8 /= 2;
-            if (v8 > maxDistance) {
-                v8 = maxDistance;
+            absoluteDifferenceX /= 2;
+            if (absoluteDifferenceX > maxDistance) {
+                absoluteDifferenceX = maxDistance;
             }
             if (differenceX < 0) {
-                v8 = -v8;
+                absoluteDifferenceX = -absoluteDifferenceX;
             }
-            s32 newX = objectX + v8;
+            s32 newX = objectX + absoluteDifferenceX;
             Vector *positionPointer = &object->mPos;
             Vector position(*positionPointer);
             if (bitZeroAndThree != 0) {
-                ApproachTargetValue(&gFollowX[i], b == 0 ? newX : position.x, 0x3000);
+                ApproachTargetValue(&gFollowX[i], positionBits == 0 ? newX : position.x, 0x3000);
                 position.x = gFollowX[i];
             } else {
                 gFollowX[i] = newX;

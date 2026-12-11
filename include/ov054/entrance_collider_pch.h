@@ -12,10 +12,10 @@
 #include "ov054/code_021550b8_ov054.h"
 #include "ov054/code_021565ac_ov054.h"
 
-static inline BOOL func_ov054_02156274_inline1(SlotPlayer *v1, SlotPlayerFn a) {
-    return v1->mCurrentFunc == a;
+static inline BOOL func_ov054_02156274_inline1(SlotPlayer *slotPlayer, SlotPlayerFn expectedFunc) {
+    return slotPlayer->mCurrentFunc == expectedFunc;
 }
 
-static inline BOOL IsShootFlightCurrent(SlotPlayer *v1) {
-    return func_ov054_02156274_inline1(v1, &SlotPlayer::AdvanceShootFlight);
+static inline BOOL IsShootFlightCurrent(SlotPlayer *slotPlayer) {
+    return func_ov054_02156274_inline1(slotPlayer, &SlotPlayer::AdvanceShootFlight);
 }

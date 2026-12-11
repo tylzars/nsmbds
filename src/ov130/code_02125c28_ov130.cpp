@@ -55,12 +55,12 @@ void AddOamEntriesWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColu
     s32 *recordCountPtr;
     s32 *matrixUsedCountPtr;
     s32 matrixIndex;
-    s32 v10;
-    s32 v7;
+    s32 fieldValue;
+    s32 oamWidth;
     OamRecord *record;
     s32 entryColumn;
     s32 entryRow;
-    s32 v8;
+    s32 oamHeight;
     s32 matrix[4];
     if (listIndex == 0) {
         record = gOamBufferFirstScreen + gFirstScreenOamEntryCount;
@@ -72,26 +72,26 @@ void AddOamEntriesWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColu
         matrixUsedCountPtr = &gSecondScreenMatrixRecordCount;
     }
     s32 rotationTableIndex = ((u16) (s16) angle >> 4) * 2;
-    s32 v18 = 0;
-    s32 v19 = 0x300;
-    s32 v20 = 0x100;
+    s32 defaultMatrixIndex = 0;
+    s32 fieldValueHigh = 0x300;
+    s32 fieldValueLow = 0x100;
     while (true) {
         if (*recordCountPtr >= 128) {
             return;
         }
-        OamSourceEntry *o = (OamSourceEntry *) entry;
-        entryColumn = o->mX;
+        OamSourceEntry *oamSource = (OamSourceEntry *) entry;
+        entryColumn = oamSource->mX;
         if (entryColumn >= 256) {
             entryColumn -= 512;
         }
         entryRow = entry->mYSigned;
-        v7 = GetOamWidth((entry->mUnk_00 << 16) >> 30, entry->mUnk_00 >> 30);
-        v8 = GetOamHeight((entry->mUnk_00 << 16) >> 30, entry->mUnk_00 >> 30);
+        oamWidth = GetOamWidth((entry->mUnk_00 << 16) >> 30, entry->mUnk_00 >> 30);
+        oamHeight = GetOamHeight((entry->mUnk_00 << 16) >> 30, entry->mUnk_00 >> 30);
         if (horizontalScale != 0x1000 || verticalScale != 0x1000 || angle != 0) {
-            s32 centerX = (entryColumn + (v7 >> 1)) << 12;
-            s32 centerY = (entryRow + (v8 >> 1)) << 12;
-            s32 halfWidth = v7 >> 1;
-            s32 halfHeight = v8 >> 1;
+            s32 centerX = (entryColumn + (oamWidth >> 1)) << 12;
+            s32 centerY = (entryRow + (oamHeight >> 1)) << 12;
+            s32 halfWidth = oamWidth >> 1;
+            s32 halfHeight = oamHeight >> 1;
             if (horizontalScale != 0x1000) {
                 centerX = FX_Div(centerX, horizontalScale);
             }
@@ -115,25 +115,25 @@ void AddOamEntriesWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColu
             }
             if (((entry->mUnk_00 << 22) >> 30) != 1) {
                 entryColumn -= halfWidth;
-                v7 <<= 1;
+                oamWidth <<= 1;
                 entryRow -= halfHeight;
-                v8 <<= 1;
+                oamHeight <<= 1;
             }
         }
         entryColumn += anchorColumn;
         entryRow += anchorRow;
         if (angle != 0) {
-            if (v7 < v8) {
-                v7 = v8;
+            if (oamWidth < oamHeight) {
+                oamWidth = oamHeight;
             }
-            if (entryColumn + v7 < 0 || entryColumn > 256) {
+            if (entryColumn + oamWidth < 0 || entryColumn > 256) {
                 if (entry->mUnk_06 == 0xffff) {
                     return;
                 }
                 entry++;
                 continue;
             }
-            if (entryRow + v7 < 0 || entryRow > 192) {
+            if (entryRow + oamWidth < 0 || entryRow > 192) {
                 if (entry->mUnk_06 == 0xffff) {
                     return;
                 }
@@ -141,14 +141,14 @@ void AddOamEntriesWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColu
                 continue;
             }
         } else {
-            if (entryColumn + v7 < 0 || entryColumn > 256) {
+            if (entryColumn + oamWidth < 0 || entryColumn > 256) {
                 if (entry->mUnk_06 == 0xffff) {
                     return;
                 }
                 entry++;
                 continue;
             }
-            if (entryRow + v8 < 0 || entryRow > 192) {
+            if (entryRow + oamHeight < 0 || entryRow > 192) {
                 if (entry->mUnk_06 == 0xffff) {
                     return;
                 }
@@ -169,9 +169,9 @@ void AddOamEntriesWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColu
             lowerValue = lowerField;
         }
         if (overrideField > 0) {
-            v8 = overrideField;
+            oamHeight = overrideField;
         } else {
-            v8 = (entry->mUnk_00 << 20) >> 30;
+            oamHeight = (entry->mUnk_00 << 20) >> 30;
         }
         if (horizontalScale != 0x1000 || verticalScale != 0x1000 || angle != 0) {
             s32 matrixTableIndex = (angle >> 4) * 2;
@@ -181,11 +181,11 @@ void AddOamEntriesWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColu
             matrix[1] = (sineForMatrix * horizontalScale + 0x800) >> 12;
             matrix[2] = -((sineForMatrix * verticalScale + 0x800) >> 12);
             matrix[3] = (cosineForMatrix * verticalScale + 0x800) >> 12;
-            if (o->mUnk_00 & 0x10000000) {
+            if (oamSource->mUnk_00 & 0x10000000) {
                 matrix[0] = -matrix[0];
                 matrix[1] = -matrix[1];
             }
-            if (o->mUnk_00 & 0x20000000) {
+            if (oamSource->mUnk_00 & 0x20000000) {
                 matrix[2] = -matrix[2];
                 matrix[3] = -matrix[3];
             }
@@ -198,16 +198,17 @@ void AddOamEntriesWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColu
                 continue;
             }
             if (((entry->mUnk_00 << 22) >> 30) == 1) {
-                v10 = v20;
+                fieldValue = fieldValueLow;
             } else {
-                v10 = v19;
+                fieldValue = fieldValueHigh;
             }
         } else {
-            matrixIndex = v18;
-            v10 = entry->mUnk_00 & 0x30000000;
+            matrixIndex = defaultMatrixIndex;
+            fieldValue = entry->mUnk_00 & 0x30000000;
         }
-        WriteOamRecordWords(record, entryColumn, entryRow, lowerValue, v8, o->mUnk_0c, v10, o->mUnk_00 & 0xc000c000,
-                            o->mUnk_0d, o->mT, upperValue, matrixIndex);
+        WriteOamRecordWords(record, entryColumn, entryRow, lowerValue, oamHeight, oamSource->mUnk_0c, fieldValue,
+                            oamSource->mUnk_00 & 0xc000c000, oamSource->mUnk_0d, oamSource->mT, upperValue,
+                            matrixIndex);
         record++;
         *recordCountPtr += 1;
         if (entry->mUnk_06 == 0xffff) {

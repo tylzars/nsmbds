@@ -25,8 +25,8 @@ extern u32 gMainPrevMatrixRecordCount;
 extern const u8 gOverlayIdRowOrder[16];
 extern const s32 gOverlayIdTable[16][10];
 extern const RowFifteenOverlayEntry gRowFifteenOverlayEntries[10];
-extern s32 (*gLoadKindOverlaysHook)(s32 a);
-extern void (*gReleaseKindOverlaysHook)(s32 a);
+extern s32 (*gLoadKindOverlaysHook)(s32 kindNumber);
+extern void (*gReleaseKindOverlaysHook)(s32 kindNumber);
 
 extern "C" {
 void BuildAndUploadOam(void);
@@ -47,7 +47,7 @@ s32 GetOverlayIdForHighKind(s32 kindNumber);
 void NopAfterInitGlobalDefaults(void);
 void UpdateEndFadeRequest(void);
 void ClearEndFadeRequestAndNotifyHook(void);
-BOOL SetStatusBitsIfZero(s32 a);
+BOOL SetStatusBitsIfZero(s32 loadArcGroupResult);
 s32 AdvanceRandomAndSetCallerShifted(void);
 u32 AdvanceRandomAndSetCaller(void);
 

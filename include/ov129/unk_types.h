@@ -466,7 +466,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void ResetForStartCode(s32 a);
+    virtual void ResetForStartCode(s32 startCode);
 
     /* c0 */ MultiPlayer mPlayers[4];
     union {
@@ -608,11 +608,11 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void ResetForStartCode(s32 a);
+    virtual void ResetForStartCode(s32 startCode);
     void WriteZoneTileBlock(s32 slotIndex);
     void StopZoneTileBlockAndWrite(s32 slotIndex);
     void AdvanceZoneTileBlockImage(s32 slotIndex);
-    void NopZoneTileBlockStateHandler(s32 a);
+    void NopZoneTileBlockStateHandler(s32 slotIndex);
     void StartLaunchOfZoneHalf(s32 slotIndex);
     void AdvanceZoneTileBlocks();
     void SetupZoneTileBlocks();
@@ -623,7 +623,7 @@ public:
     void StartEntranceActor(s32 isBottom, s32 side);
     void DrawEntranceActors();
     void AdvanceEntranceFrameDown(s32 recordIndex);
-    void NopEntranceActorStateHandler(s32 a);
+    void NopEntranceActorStateHandler(s32 recordIndex);
     void AdvanceEntranceFrameUp(s32 recordIndex);
     void ClearEntranceActorCounter(s32 recordIndex);
     void AdvanceEntranceActors();
@@ -642,7 +642,7 @@ public:
     void SetRiseSpeedAndNextStep(s32 pieceIndex);
     void AdvanceByStep(s32 pieceIndex);
     void AdvanceMoveInZone(s32 pieceIndex);
-    void NopStateHandler(s32 a);
+    void NopStateHandler(s32 pieceIndex);
     void AdvanceTimerThenStartRemoval(s32 pieceIndex);
     void AdvanceDragUntilRelease(s32 pieceIndex);
     void AdvanceLifeTimerAndMove(s32 pieceIndex);
@@ -797,7 +797,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void ResetForStartCode(s32 a);
+    virtual void ResetForStartCode(s32 startCode);
     void UploadTileCycleImage(s32 cycleIndex, s32 imageIndex);
     void AdvanceTileCycles();
     void ResetTileCycles();
@@ -1043,7 +1043,7 @@ struct ScreenPoint {
 
 class MissileTarget {
 public:
-    virtual BOOL TryContactMissile(Missile *a) = 0;
+    virtual BOOL TryContactMissile(Missile *missilePtr) = 0;
     void AddToTargetList();
 
     /* 04 */ MissileTarget *mNext;

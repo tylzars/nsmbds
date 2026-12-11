@@ -124,15 +124,15 @@ u8 PopupMenu::UpdateMenu() {
             if (DecrementHalfwordUnlessZero(&mTimer) == 0) {
                 u8 connectionState = gConnectionState;
                 BOOL needsSyncWait = FALSE;
-                BOOL v2 = FALSE;
+                BOOL isConnectionActive = FALSE;
                 if (connectionState != 0) {
                     if (connectionState != CONNECTION_STATE_SHUT_DOWN) {
-                        v2 = TRUE;
+                        isConnectionActive = TRUE;
                     } else {
-                        v2 = FALSE;
+                        isConnectionActive = FALSE;
                     }
                 }
-                if (v2 != 0) {
+                if (isConnectionActive != 0) {
                     if (connectionState != 8) {
                         needsSyncWait = TRUE;
                     }
@@ -369,7 +369,7 @@ void PopupMenu::SetupStateWidgets(s32 menuState) {
             return;
         case POPUP_MENU_STATE_CONFIRM_END_WIRELESS:
             PrintSubScreenMessage(156);
-            goto L1;
+            goto widgetsDone;
         case POPUP_MENU_STATE_OK_THEN_POWER_OFF:
             mConfirmButtons[0].ResetToOkButton();
             mActiveCount = 1;
@@ -377,11 +377,11 @@ void PopupMenu::SetupStateWidgets(s32 menuState) {
             return;
         case POPUP_MENU_STATE_CONFIRM_RESET_VALUE_TABLE:
             PrintSubScreenMessage(158);
-            goto L1;
+            goto widgetsDone;
         case POPUP_MENU_STATE_CONFIRM_POWER_OFF:
             PrintSubScreenMessage(161);
         case POPUP_MENU_STATE_CHOICE_BUTTONS:
-        L1:
+        widgetsDone:
             for (k = 0; k < 2; k++) {
                 mConfirmButtons[k].mIsAlternateImage = 0;
                 mConfirmButtons[k].StartSlideIn(k);

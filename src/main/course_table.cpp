@@ -521,15 +521,15 @@ void RunObjectKindLoadFuncs(void) {
     s32 mappedId;
     s32 i;
     s32 entryId;
-    s32 b;
+    s32 entryCountCopy;
     for (i = 0; i < 0x146; i++) {
         seenFlags[i] = 0;
     }
 
     entryCount = gTableRecordCounts[6];
     entryCursor = gCourseTables[6].mObjectEntries;
-    b = entryCount;
-    for (i = 0; i < b; i++) {
+    entryCountCopy = entryCount;
+    for (i = 0; i < entryCountCopy; i++) {
         seenFlags[entryCursor->mKindIndex] = 1;
         entryCursor++;
     }

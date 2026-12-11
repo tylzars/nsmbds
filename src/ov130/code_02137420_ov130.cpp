@@ -39,12 +39,12 @@ s32 gRoundIndex;
 
 void Quaternion::Normalize() {
     s64 runningSquareSum;
-    s64 a;
+    s64 squaredXWide;
     s64 squaredX;
     squaredX = (s64) mX * mX;
     runningSquareSum = (s64) mY * mY;
-    a = squaredX;
-    runningSquareSum = (s64) (a + runningSquareSum);
+    squaredXWide = squaredX;
+    runningSquareSum = (s64) (squaredXWide + runningSquareSum);
     s32 zCopy = mZ;
     s32 wCopy = mW;
     runningSquareSum += (s64) zCopy * zCopy;
@@ -114,24 +114,24 @@ void Quaternion::Blend(Quaternion *other, s32 blendWeight, Quaternion *result) {
 }
 
 void WriteQuaternionBetweenVectors(Quaternion *quat, Vector *firstVector, Vector *secondVector) {
-    Vector v1;
-    v1.x = secondVector->x;
-    v1.y = secondVector->y;
-    v1.z = secondVector->z;
+    Vector secondVectorCopy;
+    secondVectorCopy.x = secondVector->x;
+    secondVectorCopy.y = secondVector->y;
+    secondVectorCopy.z = secondVector->z;
     Vector normalizedFirstVector;
     normalizedFirstVector.x = firstVector->x;
     normalizedFirstVector.y = firstVector->y;
     normalizedFirstVector.z = firstVector->z;
-    if (v1.TryNormalize() != 0 && normalizedFirstVector.TryNormalize() != 0) {
-        s32 squareRoot = FX_Sqrt((normalizedFirstVector.ComputeDotProduct(v1) + 0x1000) << 1);
-        Vector crossInputCopy(v1.x, v1.y, v1.z);
-        v1 = v1.SetToCrossProduct(&normalizedFirstVector, &crossInputCopy);
+    if (secondVectorCopy.TryNormalize() != 0 && normalizedFirstVector.TryNormalize() != 0) {
+        s32 squareRoot = FX_Sqrt((normalizedFirstVector.ComputeDotProduct(secondVectorCopy) + 0x1000) << 1);
+        Vector crossInputCopy(secondVectorCopy.x, secondVectorCopy.y, secondVectorCopy.z);
+        secondVectorCopy = secondVectorCopy.SetToCrossProduct(&normalizedFirstVector, &crossInputCopy);
         s32 absSqrtValue = squareRoot < 0 ? -squareRoot : squareRoot;
         if (absSqrtValue > 4) {
             s32 reciprocal = FX_Div(0x1000, squareRoot);
-            quat->mX = MUL_FIXED12_ROUNDED(v1.x, reciprocal);
-            quat->mY = MUL_FIXED12_ROUNDED(v1.y, reciprocal);
-            quat->mZ = MUL_FIXED12_ROUNDED(v1.z, reciprocal);
+            quat->mX = MUL_FIXED12_ROUNDED(secondVectorCopy.x, reciprocal);
+            quat->mY = MUL_FIXED12_ROUNDED(secondVectorCopy.y, reciprocal);
+            quat->mZ = MUL_FIXED12_ROUNDED(secondVectorCopy.z, reciprocal);
             quat->mW = squareRoot >> 1;
         } else {
             *quat = gIdentityQuaternion;

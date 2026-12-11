@@ -652,16 +652,16 @@ void SetEmitterHalfwordByHandle(u32 handle, u16 b) {
 }
 
 u32 KeepOrAddEmitterEntryEx(u32 handle, u32 emitterIndex, Vector &position, s16 *optionalHalfwords, s32 *optionalWord,
-                            s16 *optionalHalfword, s16 *g, s32 *keeper) {
+                            s16 *optionalHalfword, s16 *secondOptionalHalfword, s32 *keeper) {
     u32 newHandle = KeepOrAddEmitterEntry(handle, emitterIndex, position, optionalHalfwords, optionalWord,
                                           optionalHalfword, keeper);
     EmitterEntry *emitterEntry = FindEmitterEntry(&gEmitterManagers->mEntryTable, handle);
 
-    if (emitterEntry != NULL && g != NULL) {
+    if (emitterEntry != NULL && secondOptionalHalfword != NULL) {
         ParticleEmitter *particleEmitter = emitterEntry->mEmitter;
 
         if (particleEmitter != NULL) {
-            particleEmitter->mUnk_6c = *g;
+            particleEmitter->mUnk_6c = *secondOptionalHalfword;
         }
     }
     return newHandle;
@@ -695,7 +695,7 @@ void SkipNextEmitterAdvance(void) {
     }
 }
 
-void EmitterKeeper::InitStartedRecord(ParticleEmitter *a) {}
+void EmitterKeeper::InitStartedRecord(ParticleEmitter *particleEmitter) {}
 
 BOOL EmitterKeeper::TryKeepRecord(ParticleEmitter *particleEmitter, s32 isKept) {
     return TRUE;
@@ -778,13 +778,13 @@ s32 CreateEmitterEntry(EmitterEntry *emitterEntry, u32 handle, u32 emitterIndex,
                        const s16 *optionalHalfwords, const s32 *optionalWord, const s16 *optionalHalfword,
                        EmitterKeeper *emitterKeeper) {
     SPLManager *activeEmitterManager = gActiveEmitterManager;
-    Unk0204f4e0R *p = activeEmitterManager->mUnk_28[emitterIndex].mUnk_00;
-    p->mUnk_00.mUnk_b14 = 0;
+    Unk0204f4e0R *emitterBlock = activeEmitterManager->mUnk_28[emitterIndex].mUnk_00;
+    emitterBlock->mUnk_00.mUnk_b14 = 0;
     emitterEntry->mEmitter = SPLManager_CreateEmitter(activeEmitterManager, emitterIndex, (Vec3 *) position);
     if (emitterEntry->mEmitter == NULL) {
         return 0;
     }
-    p->mUnk_40 = 0;
+    emitterBlock->mUnk_40 = 0;
     if (optionalHalfwords != NULL) {
         ParticleEmitter *emitter = emitterEntry->mEmitter;
         emitter->mUnk_50 = optionalHalfwords[0];
@@ -817,7 +817,7 @@ void FreeEmitterEntry(EmitterEntry *entry) {
 void ClearEmitterEntryTable(EmitterEntryTable *table) {
     EmitterEntry *entry = table->mEntries;
     s32 i;
-    EmitterEntry *e = &table->mEntries[64];
+    EmitterEntry *entryCursor = &table->mEntries[64];
     do {
         entry->mHandle = 0;
         entry++;

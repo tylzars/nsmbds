@@ -88,11 +88,11 @@ BOOL EndFadeProcess::TryPassDeleteGate() {
 }
 
 void EndFadeProcess::ProcessDeleteResult(s32 deleteResult) {
-    Process *c = this;
+    Process *process = this;
     if (deleteResult == 2) {
         gRequestedObjectLatch = 0;
     }
-    if (c->mKindNumber == 0x146) {
+    if (process->mKindNumber == 0x146) {
         SetActiveObjectFade(&gObjectFade);
     }
     if (gIsEndFadeRequested != 0) {
@@ -113,22 +113,22 @@ BOOL EndFadeProcess::TryPassExecuteGate() {
             gActiveEndFade = &gEndFade;
         } else if (gEndFade.IsFaded() != 0) {
             u32 connectionState;
-            u32 c;
-            u32 b;
+            u32 shutDownFlag;
+            u32 isConnectionActive;
             RequestObjectIfChangedWithValue(0, 0, 0);
             gObjectFade.StartFadeOut(0, 0);
             this->RequestEnd();
             gEndHook = &gEndResetHook;
-            c = 0;
-            b = c;
+            shutDownFlag = 0;
+            isConnectionActive = shutDownFlag;
             connectionState = gConnectionState;
             if (connectionState != 0 && connectionState != CONNECTION_STATE_SHUT_DOWN) {
-                b = 1;
+                isConnectionActive = 1;
             }
-            if (b != 0 && connectionState != 8) {
-                c = 1;
+            if (isConnectionActive != 0 && connectionState != 8) {
+                shutDownFlag = 1;
             }
-            if (c != 0) {
+            if (shutDownFlag != 0) {
                 ShutDownConnection();
             }
         }
@@ -219,16 +219,16 @@ Process *CreateRequestedObjectIfPending(void) {
 }
 
 void SetActiveObjectFade(void *fade) {
-    BrightnessFade *b = (BrightnessFade *) fade;
+    BrightnessFade *brightnessFade = (BrightnessFade *) fade;
     if (gLastSetObjectFade != NULL) {
         if (gLastSetObjectFade->IsFadeClear() != 0) {
-            b->SetFadeClear();
+            brightnessFade->SetFadeClear();
         } else if (gLastSetObjectFade->IsFaded() != 0) {
-            b->SetFaded();
+            brightnessFade->SetFaded();
         }
     }
-    gLastSetObjectFade = b;
-    gActiveObjectFade = b;
+    gLastSetObjectFade = brightnessFade;
+    gActiveObjectFade = brightnessFade;
 }
 
 void SetObjectFadeActiveAndStopped(void) {

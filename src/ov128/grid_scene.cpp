@@ -728,7 +728,7 @@ void GridScene::ToggleCellAndNeighbourValues(s32 cell) {
     }
 }
 
-void GridScene::SetAllCellsVisible(s32 a) {
+void GridScene::SetAllCellsVisible(s32 unusedArg) {
     s32 cell;
     for (cell = 0; cell < mCellCount; cell++) {
         mIsCellVisible[cell] = 1;

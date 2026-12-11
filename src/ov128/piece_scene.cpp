@@ -148,7 +148,7 @@ s32 PieceScene::TryInitOnCreate() {
     return 1;
 }
 
-void PieceScene::ResetForStartCode(s32 a) {
+void PieceScene::ResetForStartCode(s32 startCode) {
     InitPiecesUntilPairExists(mPieces);
     gPairMatchFound = 0;
     mDealSequenceCount = 0;
@@ -161,7 +161,7 @@ void PieceScene::ResetForStartCode(s32 a) {
     gSignedNumberEnabled = 1;
 }
 
-BOOL PieceScene::TryAllowSceneFinish(s32 a) {
+BOOL PieceScene::TryAllowSceneFinish(s32 callerState) {
     Piece *piece;
     s32 stepIndex;
     s32 targetAmount;

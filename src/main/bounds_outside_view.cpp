@@ -74,11 +74,11 @@ BOOL IsBoundsOutsideViewPaddedWrapped(Vector *position, const BoundsRect *bounds
         paddedHalfHeight = boundsRect->mHalfHeight + 0x100000;
     }
     s32 boundsY = position->y + boundsRect->mOffsetY;
-    Vector o2(0, paddedHalfHeight, 0);
-    s32 w = boundsY + o2.y + gViewTop[slotIndex];
-    w = -w;
-    Vector v(0, w, 0);
-    return (v.y + o2.y * 2) > (u32) (gViewHeight[slotIndex] + o2.y * 2);
+    Vector paddedHalfPos(0, paddedHalfHeight, 0);
+    s32 negatedTop = boundsY + paddedHalfPos.y + gViewTop[slotIndex];
+    negatedTop = -negatedTop;
+    Vector v(0, negatedTop, 0);
+    return (v.y + paddedHalfPos.y * 2) > (u32) (gViewHeight[slotIndex] + paddedHalfPos.y * 2);
 }
 
 u16 GetBg3EntryScreenIndex(s32 tableIndex) {
