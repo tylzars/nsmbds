@@ -657,7 +657,7 @@ __sinit_world_map_camera.cpp kind:function(arm,size=0x80) addr:0x020e4f0c local
 __sinit_world_map.cpp kind:function(arm,size=0x460) addr:0x020e4f8c local
 __sinit_scripted_cursor.cpp kind:function(arm,size=0xe0) addr:0x020e53ec local
 __sinit_code_020dc1f8_ov008.cpp kind:function(arm,size=0x1d0) addr:0x020e54cc local
-__sinit_code_020de104_ov008.cpp kind:function(arm,size=0x50) addr:0x020e569c local
+__sinit_fixed_orthographic_camera.cpp kind:function(arm,size=0x50) addr:0x020e569c local
 __sinit_line_glyphs.cpp kind:function(arm,size=0x50) addr:0x020e56ec local
 __sinit_code_020e0634.cpp kind:function(arm,size=0x70) addr:0x020e573c local
 __sinit_code_020e1cac.cpp kind:function(arm,size=0x34) addr:0x020e57ac local
@@ -669,7 +669,7 @@ __sinit_code_020e2b48.cpp kind:function(arm,size=0x4) addr:0x020e57e0 local
 .p__sinit_world_map.cpp kind:data(word) addr:0x020e57f4 local
 .p__sinit_scripted_cursor.cpp kind:data(word) addr:0x020e57f8 local
 .p__sinit_code_020dc1f8_ov008.cpp kind:data(word) addr:0x020e57fc local
-.p__sinit_code_020de104_ov008.cpp kind:data(word) addr:0x020e5800 local
+.p__sinit_fixed_orthographic_camera.cpp kind:data(word) addr:0x020e5800 local
 .p__sinit_line_glyphs.cpp kind:data(word) addr:0x020e5804 local
 .p__sinit_code_020e0634.cpp kind:data(word) addr:0x020e5808 local
 .p__sinit_code_020e1cac.cpp kind:data(word) addr:0x020e580c local

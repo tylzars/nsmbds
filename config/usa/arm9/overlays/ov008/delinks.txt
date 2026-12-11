@@ -115,14 +115,19 @@ src/ov008/staffroll_scene.cpp:
     .data       start:0x020e9b78 end:0x020e9be0
 
 // provisional: file name and boundaries
-src/ov008/code_020de104_ov008.cpp:
+src/ov008/fixed_orthographic_camera.cpp:
     complete
-    .text       start:0x020de104 end:0x020df110
+    .text       start:0x020de104 end:0x020de72c
     .init       start:0x020e569c end:0x020e56ec
-    .rodata     start:0x020e40a0 end:0x020e417c
     .ctor       start:0x020e5800 end:0x020e5804
     .data       start:0x020e9be0 end:0x020e9c48
     .bss        start:0x020ee888 end:0x020ee898
+
+// provisional: file name and boundaries
+src/ov008/touch_ripple.cpp:
+    complete
+    .text       start:0x020de72c end:0x020df110
+    .rodata     start:0x020e40a0 end:0x020e417c
 
 // provisional: file name and boundaries
 src/ov008/line_glyphs.cpp:

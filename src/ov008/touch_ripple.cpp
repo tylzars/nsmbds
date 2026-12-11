@@ -15,10 +15,6 @@
 #include "code_01ffcedc.h"
 #include "ov000/camera_process.h"
 
-static inline Vec3 *func_ov008_020de424_inline(Vector *vector) {
-    return vector;
-}
-
 const s32 gGlyphThirdSoundIds[7] = {0x15b, 0x15e, 0x16a, 0x163, 0x167, 0x177, 0x178};
 const s32 gGlyphFirstSoundIds[26] = {0x34,  0x35,  0x39,  0x6e,  0x6f,  0x70,  0xf5,  0xfa,  0x128,
                                      0x103, 0x123, 0x10b, 0x166, 0x14f, 0x149, 0x152, 0x153, 0x168,
@@ -164,8 +160,6 @@ void CombineLineIntoAllReachedMasks(s32 lineIndex) {
         gTouchRipples[i].CombineLineGlyphsIntoReachedMask(lineIndex);
     }
 }
-
-ProcessKind gFixedOrthographicCameraRecord = {CreateFixedOrthographicCamera, 0x144, 4};
 
 s32 GetInactiveRippleIndex(void) {
     for (s32 i = 0; i < 4; i++) {
@@ -362,107 +356,3 @@ void StartSoundAtPoint(s32 pointX, s32 pointY, s32 soundId) {
     StartSoundId(soundId, &position);
 }
 
-Process *CreateFixedOrthographicCamera(void) {
-    return new FixedOrthographicCamera();
-}
-
-s32 FixedOrthographicCamera::TryInitOnCreate() {
-    gCameraZoom = 0x1000;
-    MTX_Identity43_(&gCameraRotationMatrix);
-    mCamUp.x = 0;
-    mCamUp.y = 0x1000;
-    mCamUp.z = 0;
-    mRotation.mAngleX = 0;
-    mRotation.mAngleY = 0;
-    mRotation.mAngleZ = 0;
-    Vector lightVector(0, -0x1000, -0x1000);
-    { Vector normalizedLightVector = lightVector.Normalize(); }
-    for (s32 i = 0; i < 4; i++) {
-        {
-            Vector lightVectorCopy(lightVector.x, lightVector.y, lightVector.z);
-            NormalizeAndStoreLightVector(i, &lightVectorCopy);
-        }
-        gLightColors[i] = 0x7fff;
-    }
-    NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);
-    NNS_G3dGlbLightColor(0, 0x7fff);
-    NNS_G3dGlbMaterialColorDiffAmb(0x2954, 0x18c6, 0);
-    NNS_G3dGlbMaterialColorSpecEmi(0x20a, 0x38c6, 0);
-    NNS_G3dGlbPolygonAttr(0, 0, 2, 0, 0x1c, 0x800);
-    SetState(0);
-    gSwapBuffersBit0 = 1;
-    gSwapBuffersBit1 = 0;
-    AdvanceOnExecute();
-    return 1;
-}
-
-s32 FixedOrthographicCamera::DrawObject() {
-    NNS_G3dGeFlushBuffer();
-    G3i_LookAt_(func_ov008_020de424_inline(&mCamPos), func_ov008_020de424_inline(&mCamUp),
-                func_ov008_020de424_inline(&mCamTarget), 1, &mViewMatrix);
-    Vec3 *cameraTargetPtr = func_ov008_020de424_inline(&mCamTarget);
-    Vec3 *cameraUpPtr = func_ov008_020de424_inline(&mCamUp);
-    Vec3 *cameraPosPtr = func_ov008_020de424_inline(&mCamPos);
-    NNS_G3dGlb.mCamPos = *cameraPosPtr;
-    NNS_G3dGlb.mCamUp = *cameraUpPtr;
-    NNS_G3dGlb.mCamTarget = *cameraTargetPtr;
-    G3i_LookAt_(cameraPosPtr, cameraUpPtr, cameraTargetPtr, 0, &data_027e0114);
-    NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xe8;
-    return CameraProcess::DrawObject();
-}
-
-s32 FixedOrthographicCamera::AdvanceOnExecute() {
-    NNS_G3dGeFlushBuffer();
-    AdvanceState();
-    return 1;
-}
-
-void FixedOrthographicCamera::NopStateHandler() {}
-
-void FixedOrthographicCamera::AdvanceOrthoView() {
-    Vector targetPos = VectorWrapper(0, -0xc0000, 0);
-    s32 targetX = targetPos.x;
-    s32 targetZ = targetPos.z;
-    s32 targetY = targetPos.y;
-    mCamTarget.x = targetX;
-    mCamTarget.y = targetY;
-    mCamTarget.z = targetZ;
-    Vector w(0, 0, 0x400000);
-    s32 cameraPosX = targetPos.x + w.x;
-    s32 cameraPosY = targetPos.y + w.y;
-    s32 cameraPosZ = targetPos.z + w.z;
-    w.x = cameraPosX;
-    w.y = cameraPosY;
-    w.z = cameraPosZ;
-    mCamPos.x = cameraPosX;
-    mCamPos.y = cameraPosY;
-    mCamPos.z = cameraPosZ;
-    SetOrthoProjection(0xc0000, 0, 0, 0x100000);
-}
-
-void FixedOrthographicCamera::SetState(s32 stateIndex) {
-    mState = stateIndex;
-    mStateFunc = gFixedOrthographicCameraStateFuncs[stateIndex];
-    mEnterPending = 1;
-}
-
-void FixedOrthographicCamera::AdvanceState() {
-    if (mEnterPending != 0) {
-        (this->*gFixedOrthographicCameraEnterFuncs[mState])();
-        mEnterPending = 0;
-    }
-    (this->*mStateFunc)();
-}
-
-Vector FixedOrthographicCamera::VectorWrapper(s32 valueX, s32 valueY, s32 valueZ) {
-    return Vector(valueX, valueY, valueZ);
-}
-
-void FixedOrthographicCamera::SetOrthoProjection(s32 top, s32 bottom, s32 left, s32 right) {
-    G3i_OrthoW_(top, bottom, left, right, 0x1000, 0x800000, 0x80000, 1, NULL);
-    G3i_OrthoW_(top, bottom, left, right, 0x1000, 0x800000, 0x80000, 0, &data_027e00d0);
-    NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
-}
-
-void (FixedOrthographicCamera::*gFixedOrthographicCameraEnterFuncs[])() = {&FixedOrthographicCamera::NopStateHandler};
-void (FixedOrthographicCamera::*gFixedOrthographicCameraStateFuncs[])() = {&FixedOrthographicCamera::AdvanceOrthoView};
