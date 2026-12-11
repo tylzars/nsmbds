@@ -73,9 +73,9 @@ BOOL ObjE3Ring::AdvanceUntilPlayerInside(s32 funcArgument) {
                 u8 bits12 = (mCreationParam & 0xf000) >> 12;
                 flagIndex = mFirstFlagHandle - 1;
                 s32 flippedBits12 = bits12 ^ 1;
-                u8 v6 = bits20 != 0 ? UNK_020986e0_A_0 : UNK_020986e0_A_1;
+                u8 valueByBits20 = bits20 != 0 ? UNK_020986e0_A_0 : UNK_020986e0_A_1;
                 u8 flagIndexByte = flagIndex;
-                WriteFlagAndFlagTimer(flagIndexByte, bits20 != 0 ? 0 : 0x36, (u8) flippedBits12, bits12, v6);
+                WriteFlagAndFlagTimer(flagIndexByte, bits20 != 0 ? 0 : 0x36, (u8) flippedBits12, bits12, valueByBits20);
             }
             u8 bits16 = (mCreationParam & 0xf0000) >> 16;
             if (bits16 != 0) {

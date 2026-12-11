@@ -300,7 +300,7 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 funcArgument) {
                 mRotation.mAngleX = nonChildVelocityAngle;
                 ApproachTargetAngleByDivisorNoMin(&mRotation.mAngleX, nonChildVelocityAngle, 0x40, 0x800);
             }
-            s32 v15 = 0;
+            s32 isNearViewEdge = 0;
             s32 viewEdgeDistanceLimit = 0x30000;
             if (mUnk_4c2 == 0) {
                 u8 facing = mFacing;
@@ -314,21 +314,21 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 funcArgument) {
                 s32 viewLeft = gViewLeft[0];
                 if (facing != 0) {
                     if (mPos.x - (viewLeft + 0x100000) <= viewEdgeDistanceLimit) {
-                        v15 = 1;
+                        isNearViewEdge = 1;
                     }
                 } else {
                     if (viewLeft - mPos.x <= viewEdgeDistanceLimit) {
-                        v15 = 1;
+                        isNearViewEdge = 1;
                     }
                 }
-                if (mUnk_4c2 == 0 && v15 == 1) {
+                if (mUnk_4c2 == 0 && isNearViewEdge == 1) {
                     mUnk_4c2 = 1;
                     SetCurrentFunc(DiveThenRiseFromEnterView(), 0);
                 }
             } else {
                 mUnk_4c2 = mUnk_4c2 + 1;
                 if (mUnk_4c2 == 20) {
-                    SetCurrentFunc(DiveThenRiseFromTimer(), v15);
+                    SetCurrentFunc(DiveThenRiseFromTimer(), 0);
                 }
             }
             mPukupukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();

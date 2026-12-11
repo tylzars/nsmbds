@@ -212,7 +212,8 @@ BOOL FlyingBlock::TryStartStrike(s32 strikeValue) {
     return TRUE;
 }
 
-extern "C" const TileBoundsRecord gFlyingBlockUndersideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0, 0x20000};
+const TileBoundsRecord gFlyingBlockUndersideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0,
+                                                                 0x20000};
 
 BOOL FlyingBlock::TryCreateContent(s32 strikeValue) {
     FlyingBlockFn flyingFunc = &FlyingBlock::AdvanceFlying;
@@ -231,7 +232,7 @@ BOOL FlyingBlock::TryCreateContent(s32 strikeValue) {
             func_ov054_0215acd0_inline(burstPosition, mPos.x, mPos.y - 0x18000, 0x200000);
         }
         u32 childCreationBits = (((mCreationParam >> 24) & 0xf) << 16) & 0xf0000;
-        gCreationFlagHandles.mUnk_00 = ((ReactiveObjectCreationView *) this)->mFlagHandles;
+        gCreationFlagHandles.mUnk_00 = mFlagHandles;
         gCreationFlagMask.mUnk_00 = 0;
         if (gCreationFlagHandles.mUnk_00b[0] != 0) {
             gCreationFlagMask.mUnk_00 |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[0] - 1);
@@ -607,10 +608,11 @@ s32 FlyingBlock::DrawObject() {
     return 1;
 }
 
-extern "C" const TileBoundsRecord gFlyingBlockSideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0x18000, 0x8000};
-extern "C" const s32 gWaveHoldTimerStartValues[3] = {0, 0x180, 0x199};
-extern "C" const u16 gChildKindIds[4] = {0x6b, 0x42, 0x6c, 0};
-extern "C" const TileBoundsRecord gFlyingBlockTopBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0, -65536};
+const TileBoundsRecord gFlyingBlockSideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0x18000,
+                                                            0x8000};
+const s32 gWaveHoldTimerStartValues[3] = {0, 0x180, 0x199};
+const u16 gChildKindIds[4] = {0x6b, 0x42, 0x6c, 0};
+const TileBoundsRecord gFlyingBlockTopBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0, -65536};
 
 void FlyingBlock::NotifyEndRequested() {}
 

@@ -4,6 +4,7 @@
 #include "ov000/reactive_object.h"
 #include "ov010/code_02108bec.h"
 #include "ov042/code_0214c758.h"
+#include "ov019/chorotank.h"
 #include "ov000/code_020a3e04.h"
 #include "ov010/code_020f8464.h"
 #include "ov010/code_020e6320.h"
@@ -504,7 +505,7 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 funcArgument) {
             blockRow += gExplosionTileOffsets[offsetIndex + 9];
             s32 blockWorldY = -blockRow << 12;
             s32 l8 = cellIndex;
-            s32 v2 = cellIndex;
+            s32 zeroInitByte = cellIndex;
             s32 l14 = cellIndex;
             s32 transientKind = 22;
             for (; cellIndex < 2; cellIndex++) {
@@ -516,7 +517,7 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 funcArgument) {
                     if ((tileFlags & 0x40000) != 0) {
                         initByte = 3;
                     } else if ((tileFlags & 0x100000) != 0) {
-                        initByte = v2;
+                        initByte = zeroInitByte;
                     } else {
                         initByte = gTransientInitByteByTileValue[0x80003 - tileFlags];
                     }
@@ -756,13 +757,13 @@ BOOL Bombhei::AdvanceNormalState() {
 
 s32 Bombhei::DrawObject() {
     if (mIsCarried != 0) {
-        Unk0214c758A *carrier = (Unk0214c758A *) FindObjectById(mCarrierObjectId);
+        Chorotank *carrier = (Chorotank *) FindObjectById(mCarrierObjectId);
         if (carrier != NULL) {
-            Vector *carrierPosition = &carrier->mUnk_83c;
+            Vector *carrierPosition = &carrier->mNodeOffsetPos;
             mPos.x = carrierPosition->x;
             mPos.y = carrierPosition->y;
             mPos.z = carrierPosition->z;
-            Rotation *carrierAngles = &carrier->mUnk_84c;
+            Rotation *carrierAngles = &carrier->mChoropuRotation;
             mRotation.mAngleX = carrierAngles->mAngleX;
             mRotation.mAngleY = carrierAngles->mAngleY;
             mRotation.mAngleZ = carrierAngles->mAngleZ;

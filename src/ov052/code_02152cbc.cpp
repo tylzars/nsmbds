@@ -37,6 +37,61 @@ static inline BOOL func_ov052_02152cbc_inline(s32 value) {
     return value != 0;
 }
 
+inline void CourseScene::InitWrapLevel(s32 currentSlot) {
+    gCourseSceneFlags &= ~COURSE_SCENE_FLAG_WRAP_LEVEL_1;
+    s32 wrapLevel = 0;
+    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP) != 0) {
+        s32 slotWrapMask = gSlotRectLeftRightFixed[currentSlot][1] - 1;
+        gWrapMask = slotWrapMask;
+        wrapLevel = 2;
+        if (slotWrapMask == 0xfffff) {
+            gCourseSceneFlags |= COURSE_SCENE_FLAG_WRAP_LEVEL_1;
+            slotWrapMask = 0;
+            wrapLevel = 1;
+        }
+        gWrapMaskAtLevel2 = slotWrapMask;
+    }
+    gWrapLevel = wrapLevel;
+    SetWrapLevel(wrapLevel);
+    InitOverlapFuncs(wrapLevel);
+    SetHandler(wrapLevel);
+    SetFindContactFuncsByWrapLevel(wrapLevel);
+}
+
+inline void CourseScene::ResetFlagsAndMenu() {
+    gTimeRemainingGateFlags = 1;
+    if (func_ov052_02152cbc_inline(gLinkSessionKind)) {
+        gTimeRemainingGateFlags |= 4;
+    }
+    gMenuOpen = 0;
+    gCourseGateFlags = COURSE_START_BANNER_ACTIVE;
+    data_ov000_020ca888 = 0;
+    gCourseEndFlags = 0;
+    data_ov000_020ca87c = 0;
+    data_ov000_020ca878 = 0;
+    gMenuCursorRow = 0;
+    mInputClearPending[0] = 0;
+    mInputClearPending[1] = 0;
+    mMenuScale = 0;
+}
+
+inline void CourseScene::CreateBannerPanelAndScoreboard(s32 currentSlot) {
+    u32 createArgument = ComputeCreateArgument(0, GetSlotCharacter(currentSlot), gIsChildCreatePending);
+    CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, createArgument, NULL, NULL, NULL, NULL);
+    if (((gTimeRemaining + 0xfff) >> 12) <= 100) {
+        TrySetTempoRatio(0x166);
+    }
+    gMenuSecondRowEnabled = 0;
+    gMenuIsPagePreselected = 0;
+    gChoicePanel.HidePanel();
+    gChoicePanel.CreateAlternateOptionTexts();
+    gChoicePanel.SetupLinesLayout();
+    gCurrentLayoutId = -1;
+    mExitRequested = 0;
+    CreateChildOrNullIfEndRequested(PROCESS_KIND_ROUND_SCOREBOARD, this, 0, 0);
+    gIsChildCreatePending = 0;
+}
+
 void CourseScene::InitUpperFileIdSetup() {
     gIsAlternateFileSlotsActive = 1;
     u32 params = mCreationParam;
@@ -96,20 +151,7 @@ void CourseScene::InitUpperFileIdSetup() {
             gTimeRemaining = startTime << 12;
         }
     }
-    gTimeRemainingGateFlags = 1;
-    if (func_ov052_02152cbc_inline(gLinkSessionKind)) {
-        gTimeRemainingGateFlags |= 4;
-    }
-    gMenuOpen = 0;
-    gCourseGateFlags = COURSE_START_BANNER_ACTIVE;
-    data_ov000_020ca888 = 0;
-    gCourseEndFlags = 0;
-    data_ov000_020ca87c = 0;
-    data_ov000_020ca878 = 0;
-    gMenuCursorRow = 0;
-    mInputClearPending[0] = 0;
-    mInputClearPending[1] = 0;
-    mMenuScale = 0;
+    ResetFlagsAndMenu();
     if ((gCourseSetupFlags & 2) != 0) {
         data_ov000_020ca878 = 1;
     }
@@ -167,24 +209,7 @@ void CourseScene::InitUpperFileIdSetup() {
         gSlotViewVelocity[viewSlot].z = zeroVelocity;
     }
     gTileMapView = (TileMapView *) CreateChildOrNullIfEndRequested(PROCESS_KIND_TILE_MAP_VIEW_PROCESS, this, 0, 0);
-    gCourseSceneFlags &= ~COURSE_SCENE_FLAG_WRAP_LEVEL_1;
-    s32 wrapLevel = 0;
-    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP) != 0) {
-        s32 slotWrapMask = gSlotRectLeftRightFixed[currentSlot][1] - 1;
-        gWrapMask = slotWrapMask;
-        wrapLevel = 2;
-        if (slotWrapMask == 0xfffff) {
-            gCourseSceneFlags |= COURSE_SCENE_FLAG_WRAP_LEVEL_1;
-            slotWrapMask = 0;
-            wrapLevel = 1;
-        }
-        gWrapMaskAtLevel2 = slotWrapMask;
-    }
-    gWrapLevel = wrapLevel;
-    SetWrapLevel(wrapLevel);
-    InitOverlapFuncs(wrapLevel);
-    SetHandler(wrapLevel);
-    SetFindContactFuncsByWrapLevel(wrapLevel);
+    InitWrapLevel(currentSlot);
     ApplyRectLighting(gSlotEntries[gCurrentSlot]->mContainingRectId);
     u32 slotMask = GetSlotMask();
     BOOL courseBitSet = FALSE;
@@ -226,18 +251,5 @@ void CourseScene::InitUpperFileIdSetup() {
             slotPlayer->RefreshSurfaceFlagsAndClearBit();
         }
     }
-    u32 createArgument = ComputeCreateArgument(0, GetSlotCharacter(currentSlot), gIsChildCreatePending);
-    CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, createArgument, NULL, NULL, NULL, NULL);
-    if (((gTimeRemaining + 0xfff) >> 12) <= 100) {
-        TrySetTempoRatio(0x166);
-    }
-    gMenuSecondRowEnabled = 0;
-    gMenuIsPagePreselected = 0;
-    gChoicePanel.HidePanel();
-    gChoicePanel.CreateAlternateOptionTexts();
-    gChoicePanel.SetupLinesLayout();
-    gCurrentLayoutId = -1;
-    mExitRequested = 0;
-    CreateChildOrNullIfEndRequested(PROCESS_KIND_ROUND_SCOREBOARD, this, 0, 0);
-    gIsChildCreatePending = 0;
+    CreateBannerPanelAndScoreboard(currentSlot);
 }

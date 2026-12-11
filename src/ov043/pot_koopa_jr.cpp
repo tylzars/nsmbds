@@ -1,4 +1,5 @@
 #include "ov043/pot_koopa_jr.h"
+#include "ov040/peach_and_sign.h"
 #include "main/code_020119e8.h"
 #include "ov043/unk_types.h"
 #include "ov000/reactive_object.h"
@@ -158,7 +159,7 @@ BOOL PotKoopaJr::AdvanceTiltBonesUntilPlayerNear(s32 funcArgument) {
                     }
                     mPrevTiltIndex = mTiltIndex;
                 } else {
-                    ((Unk02146c60A *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, NULL))->mUnk_568 = 1;
+                    ((PeachAndSign *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, NULL))->mAdvanceRequested = 1;
                     SetCurrentFunc(&PotKoopaJr::AdvanceAnimationBeforeFlyBones, 0);
                     gIsEntryObjectsSkipped = 1;
                 }
@@ -317,11 +318,11 @@ BOOL PotKoopaJr::AdvancePotSequence(s32 funcArgument) {
                 if (mPotModel.mFrameIndexCounter.IsAtEnd() != 0) {
                     mPotHidden = 1;
                     u16 carriedValue =
-                        ((ReactiveObjectCreationView *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, NULL))
+                        ((ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, NULL))
                             ->mFlagHandles;
                     Vector spawnPosition(mPos);
                     spawnPosition.z = 0x80000;
-                    ((ReactiveObjectCreationView *) CreateWithStartValues(PROCESS_KIND_THIRD, 1, &spawnPosition, NULL,
+                    ((ReactiveObject *) CreateWithStartValues(PROCESS_KIND_THIRD, 1, &spawnPosition, NULL,
                                                                           NULL, NULL))
                         ->mFlagHandles = carriedValue << 8;
                     SetCurrentFunc(&PotKoopaJr::AdvanceAnimationBeforeSecondAngle, 0);
@@ -335,7 +336,7 @@ BOOL PotKoopaJr::AdvancePotSequence(s32 funcArgument) {
                     StartShakeOnMatchingSlots(2, (GetCurrentSlotObject())->mContainingRectId);
                     StartSeqRememberingId(BGM_FINAL_KUPPA);
                     StartSoundId(SE_OBJ_TSUBO_BREAK, &mPos);
-                    ((Unk02146c60A *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, NULL))->mUnk_568 = 1;
+                    ((PeachAndSign *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, NULL))->mAdvanceRequested = 1;
                 } else if ((u16) (mPotModel.mFrameIndexCounter.mFramePosition >> 12) == 14) {
                     ClearShakesWrapper();
                 }
@@ -420,13 +421,13 @@ BOOL PotKoopaJr::AdvanceCreateKoopaJr(s32 funcArgument) {
     } else if (step != -1) {
         mKoopaJrModel.mFrameIndexCounter.AdvanceFrame();
         if ((u16) (mKoopaJrModel.mFrameIndexCounter.mFramePosition >> 12) == 0x24) {
-            ((Unk02146c60A *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, NULL))->mUnk_568 = 1;
+            ((PeachAndSign *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, NULL))->mAdvanceRequested = 1;
             u16 carriedValue =
-                ((ReactiveObjectCreationView *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, NULL))
+                ((ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, NULL))
                     ->mFlagHandles;
             Vector spawnPosition(mKoopaJrPos);
             spawnPosition.z = 0x80000;
-            ((ReactiveObjectCreationView *) CreateKoopaJrObject(spawnPosition))->mFlagHandles = carriedValue;
+            ((ReactiveObject *) CreateKoopaJrObject(spawnPosition))->mFlagHandles = carriedValue;
             RequestEnd();
             gCourseSceneFlags = gCourseSceneFlags & ~COURSE_SCENE_FLAG_COUNTER_OFFSET;
         }

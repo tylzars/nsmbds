@@ -33,6 +33,9 @@ public:
     void NopStateHandler();
     void RefreshCounterDigits();
     void DrawCounters();
+    void InitWrapLevel(s32 currentSlot);
+    void ResetFlagsAndMenu();
+    void CreateBannerPanelAndScoreboard(s32 currentSlot);
     void InitUpperFileIdSetup();
     void InitCourseSetup();
 

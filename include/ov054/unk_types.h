@@ -383,7 +383,7 @@ extern BlockFn gBlockBumpUpFuncEntry;
 extern BlockFn gBlockContactResponseFuncEntry;
 extern BlockFn gBlockHideUntilFlagClearFuncEntry;
 void ResolveBlockBottomContact(Block *block, ReactiveObject *other);
-void ResolveBlockTopContact(Block *block, SlotPlayer *other);
+void ResolveBlockTopContact(Block *block, ReactiveObject *other);
 void ResolveBlockSideContact(Block *block, ReactiveObject *other);
 extern const BoundsContactFn gBlockBottomCallbackByOrientation[2];
 void ResolveBlockPlayerContact(Block *block, ReactiveObject *other);

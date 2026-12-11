@@ -129,10 +129,10 @@ void SurfaceRebounder::AddRippleAndEmitterOnCrossing() {
         (mPos.y <= surfaceHeight && surfaceHeight < previousHeight)) {
         AddSurfaceRipple(mPos.x, 1);
         Vector surfacePos;
-        s32 v4 = mPos.z;
+        s32 posZ = mPos.z;
         surfacePos.x = mPos.x;
         surfacePos.y = surfaceHeight;
-        surfacePos.z = v4;
+        surfacePos.z = posZ;
         CreateEmitters161And162At(surfacePos);
     }
 }

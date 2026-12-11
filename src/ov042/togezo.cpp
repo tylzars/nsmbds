@@ -1,4 +1,6 @@
 #include "ov042/togezo.h"
+#include "ov017/unk_types.h"
+#include "ov066/unk_types.h"
 #include "main/code_020119e8.h"
 #include "ov000/code_020a3e04.h"
 #include "ov000/reactive_object.h"
@@ -1174,16 +1176,16 @@ void Togezo::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *oth
 
 s32 Togezo::DrawObject() {
     if (mIsCarried != 0) {
-        CarrierThrowNodeView *carrier = (CarrierThrowNodeView *) FindObjectById(mFirstCarrierObjectId);
+        Jugem *carrier = (Jugem *) FindObjectById(mFirstCarrierObjectId);
         if (carrier != NULL) {
-            Vector *firstCarrierPos = &carrier->mUnk_59c;
+            Vector *firstCarrierPos = &carrier->mThrowNodePos;
             mPos.x = firstCarrierPos->x;
             mPos.y = firstCarrierPos->y;
             mPos.z = firstCarrierPos->z;
         } else {
-            carrier = (CarrierThrowNodeView *) FindObjectById(mSecondCarrierObjectId);
-            if (carrier != NULL) {
-                Vector *secondCarrierPos = &carrier->mUnk_4c8;
+            ThunderJugem *secondCarrier = (ThunderJugem *) FindObjectById(mSecondCarrierObjectId);
+            if (secondCarrier != NULL) {
+                Vector *secondCarrierPos = &secondCarrier->mThrowNodePos;
                 mPos.x = secondCarrierPos->x;
                 mPos.y = secondCarrierPos->y;
                 mPos.z = secondCarrierPos->z;

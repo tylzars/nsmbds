@@ -12,11 +12,6 @@ struct TileBoundsRecord;
 #define POT_KOOPA_JR_POT_SEQUENCE_STEP_UNTIL_ANIMATION_END_THEN_START_ANIMATION 2
 #define POT_KOOPA_JR_POT_SEQUENCE_STEP_UNTIL_ANIMATION_END_THEN_BREAK_POT 3
 
-struct Unk02146c60A {
-    /* 000 */ u8 pad_000[0x568];
-    /* 568 */ u8 mUnk_568;
-};
-
 extern const u8 gBoneModelIndex[8];
 extern const TileBoundsRecord gTopBounds;
 extern const s32 gBonePeakHeight[7];

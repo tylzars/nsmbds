@@ -16,10 +16,10 @@
 
 // StarCoin.mCollider.mContactCategoryBits: the bits that collect the coin.
 #define STAR_COIN_COLLECT_CATEGORY_MASK 3
-extern "C" const u8 gStarCoinBitByIndex[4] = {1, 2, 4, 0};
-extern "C" const ColliderParams gStarCoinRaisedColliderParams = {0, -4096, 0xc000, 0xd000, 6,
+const u8 gStarCoinBitByIndex[4] = {1, 2, 4, 0};
+const ColliderParams gStarCoinRaisedColliderParams = {0, -4096, 0xc000, 0xd000, 6,
                                                                  0, 0x93,  0x400,  0x8000, NULL};
-extern "C" const ColliderParams gStarCoinColliderParams = {0, -12288, 0xc000, 0xf000, 6, 0, 0x93, 0x400, 0x8000, NULL};
+const ColliderParams gStarCoinColliderParams = {0, -12288, 0xc000, 0xf000, 6, 0, 0x93, 0x400, 0x8000, NULL};
 ProcessKindRecord gStarCoinRecord = {{CreateStarCoin, 0x43, 0x9f}, LoadStarCoinFiles};
 StarCoinFn gStarCoinDefaultFuncEntry = &StarCoin::AdvanceSpinUntilCollected;
 StarCoinFn gRiseHoldAndFallFuncEntry = &StarCoin::AdvanceRiseHoldAndFall;

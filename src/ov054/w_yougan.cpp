@@ -20,22 +20,22 @@
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
 
-extern "C" const TileBoundsRecord gWYouganKindMaskSetTopBounds = {0x86002001, -49152, 0xb000, {-32768}};
+const TileBoundsRecord gWYouganKindMaskSetTopBounds = {0x86002001, -49152, 0xb000, {-32768}};
 ProcessKindRecord gWYouganRecord = {{CreateWYougan, 0x79, 0x8c}, LoadWYouganNsbmdAndObjVramFiles};
-extern "C" const u8 gSlotKinds[100] __attribute__((aligned(4))) = {
+const u8 gSlotKinds[100] __attribute__((aligned(4))) = {
     0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0,
     0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0,
     0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0};
-extern "C" const s32 gSlotVelocityY[3] = {-3328, -4864, -6400};
-extern "C" const s16 gSlotVelocityX[10] = {-2176, -896, -512, -128, 0x100, 0x280, 0x400, 0x800, 0x200, 0x80};
-extern "C" const u8 gSlotVelocityIndices[3][10] = {
+const s32 gSlotVelocityY[3] = {-3328, -4864, -6400};
+const s16 gSlotVelocityX[10] = {-2176, -896, -512, -128, 0x100, 0x280, 0x400, 0x800, 0x200, 0x80};
+const u8 gSlotVelocityIndices[3][10] = {
     {8, 3, 6, 0, 4, 7, 2, 5, 9, 1}, {1, 5, 8, 6, 2, 0, 3, 9, 4, 7}, {4, 7, 1, 3, 2, 9, 5, 6, 0, 8}};
-extern "C" const u16 gSlotOffsetX[60] = {0x80, 0xa0, 0x40, 0x70, 0xc0, 0x60, 0xb0, 0x30, 0x90, 0x50, 0xf0, 0x60,
+const u16 gSlotOffsetX[60] = {0x80, 0xa0, 0x40, 0x70, 0xc0, 0x60, 0xb0, 0x30, 0x90, 0x50, 0xf0, 0x60,
                                          0x90, 0x50, 0xc0, 0x20, 0x80, 0xa0, 0x60, 0x70, 0x40, 0xe0, 0x50, 0xf0,
                                          0x70, 0xa0, 0x60, 0xb0, 0xd0, 0xc0, 0x30, 0xb0, 0x80, 0x10, 0xe0, 0x40,
                                          0x60, 0x90, 0x50, 0x20, 0x80, 0x40, 0xe0, 0xc0, 0x90, 0x30, 0x70, 0x60,
                                          0x20, 0x40, 0xb0, 0xa0, 0x60, 0xf0, 0x30, 0xd0, 0xe0, 0x60, 0x30, 0x10};
-extern "C" const TileBoundsRecord gWYouganKindMaskClearTopBounds = {0x86002000, 0, -32768};
+const TileBoundsRecord gWYouganKindMaskClearTopBounds = {0x86002000, 0, -32768};
 
 static inline BOOL func_ov054_02162c44_inline(WYouganFn *handlerPtr, WYouganFn handler) {
     return *handlerPtr == handler;
@@ -357,18 +357,18 @@ BOOL ResolveWYouganContact(Collider *slotCollider, Collider *otherCollider) {
             s32 contactSlot = wYougan->GetColliderSlotIndex(slotCollider);
             if (contactSlot != -1) {
                 PlaneVector *slotPositionPtr = &wYougan->mSlotPositions[contactSlot];
-                Vector v4;
+                Vector slotContactPos;
                 wYougan->mContactMask |= (u16) (1 << contactSlot);
                 slotPosition = &wYougan->mSlotPositions[contactSlot];
                 y = slotPosition->mY;
-                v4.x = slotPositionPtr->mX;
-                v4.y = y;
-                v4.z = 0x80000;
-                StartSoundId(SE_PLY_STAR_ATTACK, &v4);
-                StartSoundId(SE_OBJ_ROCK, &v4);
-                v4.x -= wYougan->mPos.x;
-                v4.y -= wYougan->mPos.y;
-                wYougan->AddScoreAtOffsetUnlessTwoSlots(1, v4.x, v4.y, otherObject->mOwnerSlot);
+                slotContactPos.x = slotPositionPtr->mX;
+                slotContactPos.y = y;
+                slotContactPos.z = 0x80000;
+                StartSoundId(SE_PLY_STAR_ATTACK, &slotContactPos);
+                StartSoundId(SE_OBJ_ROCK, &slotContactPos);
+                slotContactPos.x -= wYougan->mPos.x;
+                slotContactPos.y -= wYougan->mPos.y;
+                wYougan->AddScoreAtOffsetUnlessTwoSlots(1, slotContactPos.x, slotContactPos.y, otherObject->mOwnerSlot);
             }
             slotCollider->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
             return TRUE;

@@ -10,16 +10,16 @@
 #include "code_02044cc8.h"
 #include "code_01ffc968.h"
 
-extern "C" const s32 gJumpStepPlayerOffsets[2] = {0x4000, 0x8000};
-extern "C" const s32 gJumpStepLaunchSpeeds[2] = {0x4400, 0x6800};
+const s32 gJumpStepPlayerOffsets[2] = {0x4000, 0x8000};
+const s32 gJumpStepLaunchSpeeds[2] = {0x4400, 0x6800};
 const ColliderParams gJumpStepColliderParams = {0, 0xc000, 0x8000, 0xc000, 4, 0, 3, 0, 0, ResolveJumpStepPlayerContact};
-extern "C" const TileBoundsRecord gJumpStepLargeUndersideBounds = {1, -49152, 0xc000, {0x1f000}};
-extern "C" const TileBoundsRecord gJumpStepLargeSideBounds = {1, 0x8000, 0x18000, {0xc000}};
-extern "C" const TileBoundsRecord gJumpStepSideBounds = {1, 0x3000, 0x13000, {0x8000}};
-extern "C" const TileBoundsRecord gJumpStepLargeTopBounds = {1, -49152, 0xc000, {0}};
-extern "C" const TileBoundsRecord gJumpStepUndersideBounds = {0, 0, 0xf000};
-extern "C" const u8 gJumpStepCompressFrameCounts[4] = {0x11, 0x21, 0, 0};
-extern "C" const TileBoundsRecord gJumpStepTopBounds = {0, 0, 0};
+const TileBoundsRecord gJumpStepLargeUndersideBounds = {1, -49152, 0xc000, {0x1f000}};
+const TileBoundsRecord gJumpStepLargeSideBounds = {1, 0x8000, 0x18000, {0xc000}};
+const TileBoundsRecord gJumpStepSideBounds = {1, 0x3000, 0x13000, {0x8000}};
+const TileBoundsRecord gJumpStepLargeTopBounds = {1, -49152, 0xc000, {0}};
+const TileBoundsRecord gJumpStepUndersideBounds = {0, 0, 0xf000};
+const u8 gJumpStepCompressFrameCounts[4] = {0x11, 0x21, 0, 0};
+const TileBoundsRecord gJumpStepTopBounds = {0, 0, 0};
 
 ProcessKindRecord gJumpStepRecord = {{CreateJumpStep, 0xed, 0x32}, JumpStep::LoadJumpStepNsbmd};
 
@@ -40,7 +40,7 @@ BOOL JumpStep::LoadJumpStepNsbmd() {
 }
 
 BOOL JumpStep::TryCatchPlayerOnTop(Collider *collider, SlotPlayer *slotPlayer) {
-    Vector v8;
+    Vector unusedVector;
     Vector *playerPos = &slotPlayer->mPos;
     s32 playerX = playerPos->x;
     s32 playerY = playerPos->y;
