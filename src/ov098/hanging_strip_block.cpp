@@ -155,7 +155,7 @@ void HangingStripBlock::UpdateContentOffsetAndPos() {
     if (mContentDirection == 0) {
         return;
     }
-    mContentObject = (ContentObject *) FindObjectById(mContentObjectId);
+    mContentObject = FindObjectById<ContentObject>(mContentObjectId);
     ContentObject *contentObject = mContentObject;
     if (contentObject == NULL) {
         mContentDirection = 0;
@@ -370,7 +370,7 @@ void HangingStripBlock::UpdateStripScaleThenEnd() {
         return;
     }
     if (mContentDirection != 0) {
-        mContentObject = (ContentObject *) FindObjectById(mContentObjectId);
+        mContentObject = FindObjectById<ContentObject>(mContentObjectId);
         ContentObject *contentObject = mContentObject;
         if (contentObject != NULL) {
             contentObject->mIsOffsetDone = 1;

@@ -32,20 +32,6 @@
 const s16 gWNegiFollowerSpeeds[2][4] = {{0x1000, 0x1800, 0x2000, 0x3000}, {-0x1000, -0x1800, -0x2000, -0x3000}};
 const s16 gWNegiAnglesPerCall[2][4] = {{-0x800, -0xc00, -0x1000, -0x1800}, {0x800, 0xc00, 0x1000, 0x1800}};
 
-static inline BOOL func_ov088_02181864_inline1(ReactiveObject *reactiveObject) {
-    if (reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
-        return TRUE;
-    }
-    return FALSE;
-}
-
-static inline BOOL func_ov088_02181864_inline2(ReactiveObject *reactiveObject) {
-    if (reactiveObject->mGroup == 1) {
-        return TRUE;
-    }
-    return FALSE;
-}
-
 Process *CreateWNegi(void) {
     return new WNegi();
 }
@@ -87,7 +73,7 @@ void WNegi::RecordSlotCarried(u32 slot) {
 }
 
 void WNegi::RecordContactAndCarriedSlot(ReactiveObject *reactiveObject) {
-    if (func_ov088_02181864_inline2(reactiveObject)) {
+    if (reactiveObject->IsGroupOne()) {
         mHasPlayerContact = 1;
         RecordSlotCarried(reactiveObject->mOwnerSlot);
     }
@@ -97,13 +83,13 @@ void ResolveWNegiTopContact(WNegi *owner, ReactiveObject *reactiveObject) {
     if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
-    if (func_ov088_02181864_inline1(reactiveObject)) {
+    if (reactiveObject->IsReactiveObjectGroup()) {
         reactiveObject->mPushedSideBits =
             reactiveObject->mPushedSideBits | COLLIDER_OBJECT_PUSHED_SIDE_UNDERSIDE_CONTACT;
         return;
     }
     if (owner->mMoveDelta.y > 0) {
-        if (func_ov088_02181864_inline2(reactiveObject)) {
+        if (reactiveObject->IsGroupOne()) {
             SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
             slotPlayer->mMoverPushedSideBits = slotPlayer->mMoverPushedSideBits | SLOT_PLAYER_MOVER_PUSHED_SIDE_CEILING;
         }
@@ -114,12 +100,12 @@ void ResolveWNegiUndersideContact(WNegi *owner, ReactiveObject *reactiveObject) 
     if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
-    if (func_ov088_02181864_inline1(reactiveObject)) {
+    if (reactiveObject->IsReactiveObjectGroup()) {
         reactiveObject->mPushedSideBits = reactiveObject->mPushedSideBits | COLLIDER_OBJECT_PUSHED_SIDE_TOP_CONTACT;
         return;
     }
     if (owner->mMoveDelta.y < 0) {
-        if (func_ov088_02181864_inline2(reactiveObject)) {
+        if (reactiveObject->IsGroupOne()) {
             SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
             slotPlayer->mMoverPushedSideBits = slotPlayer->mMoverPushedSideBits | SLOT_PLAYER_MOVER_PUSHED_SIDE_GROUND;
         }
@@ -127,7 +113,7 @@ void ResolveWNegiUndersideContact(WNegi *owner, ReactiveObject *reactiveObject) 
 }
 
 void WNegi::ResolveSideContact(ReactiveObject *reactiveObject, Bounds *bounds) {
-    if (func_ov088_02181864_inline1(reactiveObject)) {
+    if (reactiveObject->IsReactiveObjectGroup()) {
         s32 localXSum = bounds->mLocalTopLeft.mX;
         localXSum += bounds->mLocalBottomRight.mX;
         s32 centerX = mPos.x;
@@ -142,7 +128,7 @@ void WNegi::ResolveSideContact(ReactiveObject *reactiveObject, Bounds *bounds) {
         return;
     }
     RecordContactAndCarriedSlot(reactiveObject);
-    if (func_ov088_02181864_inline2(reactiveObject)) {
+    if (reactiveObject->IsGroupOne()) {
         s32 localXSum = bounds->mLocalTopLeft.mX;
         localXSum += bounds->mLocalBottomRight.mX;
         s32 centerX = mPos.x;
@@ -195,11 +181,6 @@ void WNegi::CarryFlaggedPlayers() {
             }
         }
     }
-}
-
-static inline void func_0218258c_v0_inline(u8 *flags) {
-    *flags++ = 0;
-    *flags++ = 0;
 }
 
 BOOL WNegi::AdvanceUntilPlayerContact(s32 funcArgument) {
@@ -264,7 +245,7 @@ s32 WNegi::TryInitOnCreate() {
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
-    func_0218258c_v0_inline(mIsSlotCarried);
+    ClearSlotCarried();
     packedBits = mCreationParam;
     widthExtra = packedBits & 3;
     heightExtra = (packedBits & 0x3000) >> 12;

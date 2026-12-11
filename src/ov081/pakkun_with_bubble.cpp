@@ -149,7 +149,7 @@ BOOL PakkunWithBubble::AdvanceShrinkCreateThenEnd(s32 funcArgument) {
                 scale = 1;
                 if (mCreateRemaining != 0) {
                     mCreateRemaining = mCreateRemaining - 1;
-                    CreateCoinAtOffsetX(mCreateRemaining);
+                    CreateCoinAtOffsetX(this, mCreateRemaining);
                 } else {
                     RequestEndAndAdjustEntry(mDefeated);
                 }
@@ -305,12 +305,12 @@ void PakkunWithBubble::ReactToBlueShellSlide() {
     SetCurrentFunc(&PakkunWithBubble::AdvanceShrinkCreateThenEnd, 0);
 }
 
-void ReactiveObject::CreateCoinAtOffsetX(u8 createRemaining) {
-    Vector *pos = &mPos;
+void CreateCoinAtOffsetX(ReactiveObject *object, u8 createRemaining) {
+    Vector *pos = &object->mPos;
     Vector coinPosition = *pos;
     coinPosition.x = coinPosition.x - 0x8000;
     u32 coinParam;
-    if (mKindNumber == 99 || mKindNumber == PROCESS_KIND_SMALL_PAKKUN) {
+    if (object->mKindNumber == 99 || object->mKindNumber == PROCESS_KIND_SMALL_PAKKUN) {
         coinParam = 5;
     } else {
         coinParam = 3;

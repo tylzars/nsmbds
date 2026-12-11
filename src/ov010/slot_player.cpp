@@ -16127,7 +16127,7 @@ void SlotPlayer::StartApproachTargetPosBelow(Vector *targetPos) {
 BOOL SlotPlayer::func_v63() {
     if (!IsSameValueForMovement(mPower, SLOT_PLAYER_STATE_POWER_GIANT) &&
         !IsNonZeroForInvincibleTimer(gInvincibleTimers[mOwnerSlot])) {
-        if (this->func_v64() != 0) {
+        if (this->AreActionsOpenForKind() != 0) {
             SetColorTimer(mOwnerSlot, 0);
             gInvincibleTimers[mOwnerSlot] = 0;
             UnlinkObjectIfLinked();

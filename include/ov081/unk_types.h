@@ -8,6 +8,9 @@
 
 class PakkunWithBubble;
 class Pakkun;
+class ReactiveObject;
+
+void CreateCoinAtOffsetX(ReactiveObject *object, u8 createRemaining);
 
 typedef BOOL (PakkunWithBubble::*PakkunWithBubbleFn)(s32);
 typedef BOOL (Pakkun::*PakkunFn)(s32);
@@ -77,16 +80,6 @@ public:
     void RefreshNodeOffsetPosition();
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(PakkunFn newFunc, s32 funcArgument);
-    PakkunFn ShrinkFromBlueShellSlide();
-    PakkunFn ShrinkFromPlayerAttack();
-    PakkunFn RotateFromFaceUntil();
-    PakkunFn ShrinkFromEnemyContact();
-    PakkunFn FaceUntilFromRotate();
-    PakkunFn ShrinkFromProjectileContactCount();
-    PakkunFn ShrinkFromSpinJump();
-    PakkunFn ShrinkFromPowerThree();
-    PakkunFn RotateFromInit();
-    PakkunFn ShrinkFromSmallProjectile();
 
     /* 3f4 */ ModelRenderAnimation mPakkunNsbmdAndNsbca;
     /* 49c */ PakkunFn mCurrentFunc;

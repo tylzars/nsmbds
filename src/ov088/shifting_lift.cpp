@@ -97,7 +97,7 @@ s32 ShiftingLift::ScanRidersAndDefeatGroupTwo(s32 *offsetSum, s32 *diveFlag, s32
             } else if (owner->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
                 if (owner->mMainTileContact.RefreshContactFlags(0) != 0) {
                     owner->mContactSide = ((attachment->mLineDistance - 0x3c000) >> 31) & 1;
-                    owner->DefeatAndAddScore();
+                    DefeatAndAddScore(owner);
                 }
             }
             attachment = attachment->mNextObject;
@@ -392,21 +392,21 @@ s32 ShiftingLift::Release() {
     return TRUE;
 }
 
-void ReactiveObject::DefeatAndAddScore() {
-    Vector *posPtr = &mPos;
+void DefeatAndAddScore(ReactiveObject *object) {
+    Vector *posPtr = &object->mPos;
     Vector pos = *posPtr;
-    Vector *centerOffsetPtr = &mCenterOffset;
+    Vector *centerOffsetPtr = &object->mCenterOffset;
     Vector centerOffset = *centerOffsetPtr;
-    mDefeated = 1;
+    object->mDefeated = 1;
     for (s32 i = 0; i < GetSlotCount(); i++) {
         SlotPlayer *player = GetObjectBySlot(i);
-        if (player != NULL && player->mLinkedObject == this) {
-            TryUnlinkObject(player, this);
+        if (player != NULL && player->mLinkedObject == object) {
+            TryUnlinkObject(player, object);
         }
     }
     pos += centerOffset;
     CreateEmitters121And122At(pos);
     StartSoundId(SE_EMY_KAME_KERU, &pos);
-    RequestEndAndAdjustEntry(1);
-    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, gCurrentSlot);
+    object->RequestEndAndAdjustEntry(1);
+    object->AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, gCurrentSlot);
 }

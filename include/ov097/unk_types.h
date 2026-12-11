@@ -93,8 +93,9 @@ public:
     void Reset();
     void AdvanceRiseAndFall();
     void NopHandler();
-    HeightBumpFn RiseAndFallFromStartRise();
-    HeightBumpFn NopFromReset();
+    BOOL HasNopHandler() {
+        return mUnk_00 == &HeightBump::NopHandler;
+    }
 
     /* 00 */ HeightBumpFn mUnk_00;
     /* 08 */ s32 mCenterX;

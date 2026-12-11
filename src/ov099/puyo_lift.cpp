@@ -14,15 +14,7 @@
 #include "autoload_3/data_02085b10.h"
 #include "code_02044cc8.h"
 #include "code_01ffc968.h"
-
-static inline void func_ov099_vtx_inline(s32 xCoord, s16 yCoord, s16 zCoord) {
-    reg_G3_VTX_16 = (u16) xCoord | (u16) yCoord << 16;
-    reg_G3_VTX_16 = zCoord;
-}
-
-static inline void func_ov099_tex_inline(s32 sCoord, s32 tCoord) {
-    reg_G3_TEXCOORD = sCoord | (u16) tCoord << 16;
-}
+#include "main/geometry_write.h"
 
 Process *CreatePuyoLift() {
     return new PuyoLift();
@@ -87,12 +79,12 @@ s32 PuyoLift::DrawObject() {
     s32 tablePos;
     s32 tCoordPos;
     for (i = 0, tablePos = 0, tCoordPos = 0; i < 9; i++) {
-        func_ov099_tex_inline(0, tCoordPos << 8 >> 16);
+        WriteTexCoordFromWide(0, tCoordPos << 8 >> 16);
         s32 tableValue = data_02080304[(u16) tablePos >> 4 << 1];
         s32 edgeOffset = MUL_FIXED12_ROUNDED(edgeOffsetScale, tableValue);
-        func_ov099_vtx_inline(-edgeOffset << 8 >> 16, mSegmentHeight * i, 0);
-        func_ov099_tex_inline(0x600, tCoordPos << 8 >> 16);
-        func_ov099_vtx_inline(edgeOffset + 0x60000 << 8 >> 16, mSegmentHeight * i, 0);
+        WriteVertexXYZFromWideX(-edgeOffset << 8 >> 16, mSegmentHeight * i, 0);
+        WriteTexCoordFromWide(0x600, tCoordPos << 8 >> 16);
+        WriteVertexXYZFromWideX(edgeOffset + 0x60000 << 8 >> 16, mSegmentHeight * i, 0);
         tablePos += 0x1000;
         tCoordPos = (s32) (tCoordPos - 0x8000);
     }

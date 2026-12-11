@@ -113,6 +113,11 @@ struct WTurntableCreationWord {
     u32 mUnk_1c : 4;
 };
 
+union WTurntableCreationView {
+    u32 mWord;
+    WTurntableCreationWord mFields;
+};
+
 class WTurntable : public ReactiveObject {
 public:
     WTurntable() {}

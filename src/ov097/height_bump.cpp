@@ -1,23 +1,6 @@
 #include "ov097/height_bump.h"
 #include "ov097/unk_types.h"
 
-static inline BOOL func_ov097_0218629c_inline(HeightBump *heightBump, s32 bumpColumn, s32 ownerSlot) {
-    BOOL hasNopHandler = heightBump->mUnk_00 == &HeightBump::NopHandler;
-    if (hasNopHandler) {
-        heightBump->mCenterX = bumpColumn;
-        heightBump->mOwnerSlot = ownerSlot;
-        heightBump->StartRise();
-    }
-    return hasNopHandler;
-}
-
-inline HeightBumpFn HeightBump::NopFromReset() {
-    return &HeightBump::NopHandler;
-}
-inline HeightBumpFn HeightBump::RiseAndFallFromStartRise() {
-    return &HeightBump::AdvanceRiseAndFall;
-}
-
 void HeightBump::NopHandler() {}
 
 void HeightBump::AdvanceRiseAndFall() {
@@ -33,12 +16,12 @@ void HeightBump::AdvanceRiseAndFall() {
 
 void HeightBump::Reset() {
     mHeight = 0;
-    mUnk_00 = NopFromReset();
+    mUnk_00 = &HeightBump::NopHandler;
 }
 
 void HeightBump::StartRise() {
     mRiseSpeed = 0x1000;
-    mUnk_00 = RiseAndFallFromStartRise();
+    mUnk_00 = &HeightBump::AdvanceRiseAndFall;
 }
 
 void HeightBump::Init(s32 bumpColumn) {
@@ -52,5 +35,11 @@ void HeightBump::AdvanceHandler() {
 }
 
 BOOL HeightBump::TryStart(s32 bumpColumn, s32 ownerSlot) {
-    return func_ov097_0218629c_inline(this, bumpColumn, ownerSlot);
+    BOOL hasNopHandler = mUnk_00 == &HeightBump::NopHandler;
+    if (hasNopHandler) {
+        mCenterX = bumpColumn;
+        mOwnerSlot = ownerSlot;
+        StartRise();
+    }
+    return hasNopHandler;
 }

@@ -446,7 +446,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 slot) {
         return;
     }
     slotPlayer = GetObjectBySlot(slot);
-    if (IsBoxActive(slot) == 0 || slotPlayer->func_v64() == 0) {
+    if (IsBoxActive(slot) == 0 || slotPlayer->AreActionsOpenForKind() == 0) {
         if (IsTouchDownChangedAtSlot(slot) == 0) {
             return;
         }

@@ -42,6 +42,18 @@ public:
     void AdvancePosAlongAngle(u32 angle);
     void AddPosVector(Vector *step);
     Vector ComputeClampedMovement(Vector *velocityPtr);
+    BOOL IsGroupOne() {
+        if (mGroup == 1) {
+            return TRUE;
+        }
+        return FALSE;
+    }
+    BOOL IsReactiveObjectGroup() {
+        if (mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
+            return TRUE;
+        }
+        return FALSE;
+    }
 
     /* 5c */ Vector mPos;
     /* 6c */ Vector mPrevPos;

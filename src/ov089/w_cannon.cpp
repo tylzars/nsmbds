@@ -16,13 +16,6 @@
 #include "code_02044cc8.h"
 #include "autoload_3/data_0208b6e8.h"
 
-static inline BOOL func_ov089_0217f738_inline(u8 group) {
-    if (group == 1) {
-        return TRUE;
-    }
-    return FALSE;
-}
-
 inline TwoPointLine::~TwoPointLine() {}
 
 Process *CreateWCannon(void) {
@@ -60,7 +53,7 @@ void WCannon::AdvanceCurrentFuncOrDefault() {
 }
 
 void RecordWCannonNearbyPlayer(WCannon *cannon, SlotPlayer *player) {
-    if (!func_ov089_0217f738_inline(player->mGroup)) {
+    if (!player->IsGroupOne()) {
         return;
     }
     s8 power = player->mPower;
@@ -89,8 +82,8 @@ BOOL WCannon::AdvanceUntilPlayerCarried() {
                 if (player->TryClaimForApproach() != 0) {
                     mClaimStep = 1;
                     Vector *playerPos = &player->mPos;
-                    Vector v2 = *playerPos;
-                    Vector approachTarget = v2;
+                    Vector playerPosAtClaim = *playerPos;
+                    Vector approachTarget = playerPosAtClaim;
                     approachTarget.x = mPos.x;
                     approachTarget.y = mPos.y + 0x18000;
                     player->StartApproachTargetPosAndFlag(&approachTarget);

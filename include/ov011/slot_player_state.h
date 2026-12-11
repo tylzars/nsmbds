@@ -180,7 +180,7 @@ public:
     virtual void StartApproachTargetPosVerticalOnly(Vector *a);
     virtual void StartApproachTargetPosBelow(Vector *a);
     virtual BOOL func_v63();
-    virtual BOOL func_v64();
+    virtual BOOL AreActionsOpenForKind();
     virtual BOOL TryEnterCapturedState();
     virtual void RefreshSpeedTables(u8 a);
     virtual BOOL TryEnterStruggleState();

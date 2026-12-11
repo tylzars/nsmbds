@@ -31,8 +31,17 @@ extern const TileBoundsRecord gTravelingBounds;
 
 BOOL LoadTextureById(u32 fileId);
 
+// CapDrawerBase: the head every mushroom cap drawer starts with (texture, texture params, top and bottom vertex y).
+class CapDrawerBase {
+public:
+    /* 00 */ TextureHolder mTextureHolder;
+    /* 08 */ TextureParams mTextureParams;
+    /* 10 */ s16 mTopVertexY;
+    /* 12 */ s16 mBottomVertexY;
+};
+
 // AngledCapDrawer: draws a run of quads turned about z by the angle it is given.
-class AngledCapDrawer {
+class AngledCapDrawer : public CapDrawerBase {
 public:
     void DrawAtAngle(Vector *drawPos, s32 angle);
     void SetupWithOffsetAndWidthIndex(s32 offset, s32 widthIndex);
@@ -40,10 +49,6 @@ public:
     BOOL TryLocateTextureByTableIndex(u32 tableIndex);
     BOOL TryLocateIKinokoAshibSTexture();
 
-    /* 00 */ TextureHolder mTextureHolder;
-    /* 08 */ TextureParams mTextureParams;
-    /* 10 */ s16 mTopVertexY;
-    /* 12 */ s16 mBottomVertexY;
     /* 14 */ s16 mLeftVertexX;
     /* 16 */ s16 mMiddleEndVertexX;
 };
@@ -86,17 +91,13 @@ public:
 };
 
 // SpringCapDrawer: draws a vertex strip; its top and bottom y move by a sine of the column angle times a displacement.
-class SpringCapDrawer {
+class SpringCapDrawer : public CapDrawerBase {
 public:
     void DrawWithDisplacement(Vector *drawPos, s32 displacement);
     void SetupWithOffset(s32 offset);
     void RefreshVertexYs(s32 offset);
     BOOL TryLocateIKinokoAshibTTexture();
 
-    /* 00 */ TextureHolder mTextureHolder;
-    /* 08 */ TextureParams mTextureParams;
-    /* 10 */ s16 mTopVertexY;
-    /* 12 */ s16 mBottomVertexY;
 };
 
 class SpringMushroomDrawer {
@@ -109,7 +110,7 @@ public:
     /* 14 */ StalkBand mStalkBand;
 };
 
-class PulsingCapDrawer {
+class PulsingCapDrawer : public CapDrawerBase {
 public:
     void DrawWithExtraWidth(Vector *drawPos, s32 b);
     void SetupWithTopAndBottom(s32 top, s32 bottom);
@@ -117,10 +118,6 @@ public:
     void RefreshTopVertexY(s32 top);
     BOOL TryLocateIKinokoAshibYTexture();
 
-    /* 00 */ TextureHolder mTextureHolder;
-    /* 08 */ TextureParams mTextureParams;
-    /* 10 */ s16 mTopVertexY;
-    /* 12 */ s16 mBottomVertexY;
 };
 
 class PulsingMushroomDrawer {
@@ -147,17 +144,13 @@ public:
     /* 18 */ StalkBand mStalkBand;
 };
 
-class RideHeightCapDrawer {
+class RideHeightCapDrawer : public CapDrawerBase {
 public:
     void DrawAtPosition(Vector *drawPos);
     void SetupWithOffsetAndWidthIndex(s32 offset, s32 widthIndex);
     void RefreshVertexYs(s32 offset);
     BOOL TryLocateTextureByTableIndex(u32 tableIndex);
 
-    /* 00 */ TextureHolder mTextureHolder;
-    /* 08 */ TextureParams mTextureParams;
-    /* 10 */ s16 mTopVertexY;
-    /* 12 */ s16 mBottomVertexY;
     /* 14 */ s16 mLeftVertexX;
     /* 16 */ s16 mMiddleEndVertexX;
 };
@@ -310,24 +303,6 @@ public:
     void AddLines();
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(RideHeightMushroomFn newFunc, s32 funcArgument);
-    RideHeightMushroomFn GetFlagControlledInitialFunc();
-    RideHeightMushroomVoidNoArgFn GetDrawFuncForTowardStartHeight();
-    RideHeightMushroomVoidNoArgFn GetNopDrawFuncForRemoved();
-    RideHeightMushroomFn GetRemovedToStartHeightFunc();
-    RideHeightMushroomFn GetRemovedToUntilRiddenFunc();
-    RideHeightMushroomVoidNoArgFn GetDrawFuncForUntilRidden();
-    RideHeightMushroomFn GetUntilRiddenToVanishingFunc();
-    RideHeightMushroomFn GetUntilRiddenToOneWayFunc();
-    RideHeightMushroomFn GetOneWayToVanishingFunc();
-    RideHeightMushroomVoidNoArgFn GetDrawFuncForTowardRiddenHeight();
-    RideHeightMushroomFn GetTowardRiddenToVanishingFunc();
-    RideHeightMushroomFn GetTowardRiddenToStartHeightFunc();
-    RideHeightMushroomVoidNoArgFn GetDrawFuncForInit();
-    RideHeightMushroomFn GetTowardStartToVanishingFunc();
-    RideHeightMushroomFn GetTowardStartToRiddenFunc();
-    RideHeightMushroomFn GetVanishingToRemovedFunc();
-    RideHeightMushroomFn GetInitialBothWaysFunc();
-    RideHeightMushroomFn GetInitialOneWayFunc();
     void FlushBufferAndDrawAtPosition();
     void NopDraw();
 

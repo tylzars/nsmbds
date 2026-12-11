@@ -418,11 +418,12 @@ s32 WTurntable::TryInitOnCreate() {
     mSecondNodeAngle.mAngleY = 0;
     mSecondNodeAngle.mAngleZ = 0;
     mPos.z = 0xc0000;
-    WTurntableCreationWord creationWord = *(WTurntableCreationWord *) &mCreationParam;
+    WTurntableCreationView creationView;
+    creationView.mWord = mCreationParam;
     mWasRiderAbsent = 1;
     SetState(0);
     mPos.x = mPos.x + 0x8000;
-    mFacing = (u8) creationWord.mFacingBits & 1;
+    mFacing = (u8) creationView.mFields.mFacingBits & 1;
     mRotation.mAngleY = gAngleBySide[mFacing];
     mRotation.mAngleZ = 0;
     mLine.SetupFromArgs(this, 0, 0x1000, 0, 0x8000, -0x8000, 0, 0, &mScale);

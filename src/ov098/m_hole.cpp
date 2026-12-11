@@ -16,29 +16,6 @@
 
 inline AngleLine::~AngleLine() {}
 
-// Definition order sets the order of the member-pointer constants.
-inline MHoleFn MHole::NegDecayFromPosDecay() {
-    return &MHole::AdvanceDecayFromNegativeOffset;
-}
-inline MHoleFn MHole::PosDecayFromWave() {
-    return &MHole::AdvanceDecayFromPositiveOffset;
-}
-inline MHoleFn MHole::NegDecayFromWave() {
-    return &MHole::AdvanceDecayFromNegativeOffset;
-}
-inline MHoleFn MHole::PosDecayFromNegDecay() {
-    return &MHole::AdvanceDecayFromPositiveOffset;
-}
-inline MHoleFn MHole::WaveFromNegDecay() {
-    return &MHole::AdvanceWaveOnContact;
-}
-inline MHoleFn MHole::WaveFromInit() {
-    return &MHole::AdvanceWaveOnContact;
-}
-inline MHoleFn MHole::WaveFromPosDecay() {
-    return &MHole::AdvanceWaveOnContact;
-}
-
 Process *CreateMHole(void) {
     return new MHole();
 }
@@ -137,7 +114,7 @@ BOOL MHole::AdvanceWaveOnContact(s32 funcArgument) {
         }
         mRotation.mAngleX = mPitchOffset + 0xc000;
         if (mHasPositiveContact != 0) {
-            SetCurrentFunc(PosDecayFromWave(), 0);
+            SetCurrentFunc(&MHole::AdvanceDecayFromPositiveOffset, 0);
         } else {
             switch (ComputeContactKind()) {
                 case 1:
@@ -151,7 +128,7 @@ BOOL MHole::AdvanceWaveOnContact(s32 funcArgument) {
                     mWasKindOneContact = 1;
                     break;
                 case MHOLE_CONTACT_KIND_GROUND_POUND_DIVE:
-                    SetCurrentFunc(NegDecayFromWave(), 0);
+                    SetCurrentFunc(&MHole::AdvanceDecayFromNegativeOffset, 0);
                     break;
                 default:
                     mWasKindOneContact = 0;
@@ -194,7 +171,7 @@ BOOL MHole::AdvanceDecayFromNegativeOffset(s32 funcArgument) {
                 hasFlaggedContact = mHasFlaggedContact;
             }
             if (hasPositiveContact != 0) {
-                SetCurrentFunc(PosDecayFromNegDecay(), 0);
+                SetCurrentFunc(&MHole::AdvanceDecayFromPositiveOffset, 0);
             } else if (hasFlaggedContact != 0) {
                 mTimer = 0x10;
                 mPitchOffset = (pitchOffset & 0xffff) - 0x70000;
@@ -202,7 +179,7 @@ BOOL MHole::AdvanceDecayFromNegativeOffset(s32 funcArgument) {
         } else {
             mWaveAmplitude = 0x3000;
             mTimer = 0x10;
-            SetCurrentFunc(WaveFromNegDecay(), 0);
+            SetCurrentFunc(&MHole::AdvanceWaveOnContact, 0);
         }
     }
     return TRUE;
@@ -239,7 +216,7 @@ BOOL MHole::AdvanceDecayFromPositiveOffset(s32 funcArgument) {
                 hasPositiveContact = mHasPositiveContact;
             }
             if (hasFlaggedContact != 0) {
-                SetCurrentFunc(NegDecayFromPosDecay(), 0);
+                SetCurrentFunc(&MHole::AdvanceDecayFromNegativeOffset, 0);
             } else if (hasPositiveContact != 0) {
                 mTimer = 0x10;
                 mPitchOffset = (pitchOffset & 0xffff) + 0x20000;
@@ -247,7 +224,7 @@ BOOL MHole::AdvanceDecayFromPositiveOffset(s32 funcArgument) {
         } else {
             mWaveAmplitude = 0x3000;
             mTimer = 0x10;
-            SetCurrentFunc(WaveFromPosDecay(), 0);
+            SetCurrentFunc(&MHole::AdvanceWaveOnContact, 0);
         }
     }
     return TRUE;
@@ -280,7 +257,7 @@ s32 MHole::TryInitOnCreate() {
     mWasKindOneContact = 0;
     mVerticalAcceleration = 0;
     mCurrentFunc = 0;
-    SetCurrentFunc(WaveFromInit(), 0);
+    SetCurrentFunc(&MHole::AdvanceWaveOnContact, 0);
     return TRUE;
 }
 

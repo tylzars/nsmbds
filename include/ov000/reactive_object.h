@@ -243,8 +243,6 @@ public:
     CreatedObjectView *CreateContentObjectBySlotSide(Vector *position, u32 b, u32 slot, u32 startValues, u8 e, u8 f);
     SlotPlayer *FindNearestSlotObject(void *horizontalOut, void *verticalOut);
     BOOL IsAnySlotObjectInSameRect();
-    void CreateCoinAtOffsetX(u8 b);
-    void DefeatAndAddScore();
     void PlaceAtCarrier(s32 depth, s32 vertical, s32 horizontal);
     u32 ResolvePlayerContactRecordOverlap(s32 a, u32 b, s32 slot);
     BOOL IsWithinStompReach(Collider *collider, SlotPlayer *player, s32 allowRising);

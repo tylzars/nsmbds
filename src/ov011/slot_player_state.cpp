@@ -470,7 +470,7 @@ BOOL SlotPlayerState::func_v63() {
     return FALSE;
 }
 
-BOOL SlotPlayerState::func_v64() {
+BOOL SlotPlayerState::AreActionsOpenForKind() {
     switch (mKind) {
         case 0:
         case SLOT_PLAYER_KIND_PUSH:

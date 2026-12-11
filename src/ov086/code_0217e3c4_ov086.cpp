@@ -41,7 +41,7 @@ void ResolveSandTornadoContact(Collider *ownerCollider, Collider *otherCollider)
     if (func_ov086_0217e8fc_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         return;
     }
-    if (slotPlayer->func_v64() == 0) {
+    if (slotPlayer->AreActionsOpenForKind() == 0) {
         if (!func_ov086_0217e8fc_inline(slotPlayer->mKind, 6)) {
             return;
         }

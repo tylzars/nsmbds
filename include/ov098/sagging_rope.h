@@ -16,6 +16,11 @@ struct SaggingRopeParams {
     u32 mHalfLengthUnits : 4;
 };
 
+union SaggingRopeCreationView {
+    u32 mWord;
+    SaggingRopeParams mFields;
+};
+
 Process *CreateSaggingRope(void);
 
 extern ProcessKindRecord gSaggingRopeRecord;

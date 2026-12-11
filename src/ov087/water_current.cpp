@@ -117,19 +117,19 @@ BOOL WaterCurrent::TryPushPlayer() {
     Vector referencePos = mPos;
     if ((mDirectionIndex & 2) != 0) {
         s32 moveSpeed = contactPlayer->mMoveSpeed;
-        s32 v4 = moveSpeed < 0 ? -moveSpeed : moveSpeed;
-        if (v4 < 0x2000) {
+        s32 magnitude = moveSpeed < 0 ? -moveSpeed : moveSpeed;
+        if (magnitude < 0x2000) {
             if ((mDirectionIndex & 1) == 0) {
                 referencePos.x = referencePos.x + 0x20000;
             }
-            v4 = contactPlayer->mPos.x + contactPlayer->mCenterOffset.x - referencePos.x;
-            if (v4 < 0) {
-                v4 = -v4;
+            magnitude = contactPlayer->mPos.x + contactPlayer->mCenterOffset.x - referencePos.x;
+            if (magnitude < 0) {
+                magnitude = -magnitude;
             }
             if ((mDirectionIndex & 1) != 0) {
-                moveSpeed = moveSpeed + gPushByDistance[v4 >> 16];
+                moveSpeed = moveSpeed + gPushByDistance[magnitude >> 16];
             } else {
-                moveSpeed = moveSpeed - gPushByDistance[v4 >> 16];
+                moveSpeed = moveSpeed - gPushByDistance[magnitude >> 16];
             }
             contactPlayer->mMoveSpeed = moveSpeed;
         }
@@ -137,24 +137,24 @@ BOOL WaterCurrent::TryPushPlayer() {
         s32 velocityY = contactPlayer->mVelocity.y;
         s32 pushVelocity = 0;
         u32 contactFlags;
-        s32 v4 = velocityY < 0 ? -velocityY : velocityY;
-        if (v4 <= 0x2000) {
+        s32 magnitude = velocityY < 0 ? -velocityY : velocityY;
+        if (magnitude <= 0x2000) {
             if ((mDirectionIndex & 1) != 0) {
                 referencePos.y = referencePos.y - 0x20000;
             }
-            v4 = contactPlayer->mPos.y + contactPlayer->mCenterOffset.y - referencePos.y;
-            if (v4 < 0) {
-                v4 = -v4;
+            magnitude = contactPlayer->mPos.y + contactPlayer->mCenterOffset.y - referencePos.y;
+            if (magnitude < 0) {
+                magnitude = -magnitude;
             }
             if (mDirectionIndex != 0) {
                 if (velocityY > -0x3b00) {
-                    pushVelocity = gPushByDistance[v4 >> 16];
+                    pushVelocity = gPushByDistance[magnitude >> 16];
                 }
             } else {
                 contactFlags = contactPlayer->mContactFlags;
                 if ((contactFlags & 2) == 0) {
                     if (velocityY < 0x3c00) {
-                        pushVelocity = -gPushByDistance[v4 >> 16];
+                        pushVelocity = -gPushByDistance[magnitude >> 16];
                     }
                 }
                 if ((contactFlags & 1) != 0) {
