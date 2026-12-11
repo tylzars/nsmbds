@@ -382,7 +382,7 @@ void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
 void Goomba::ReactToStomp() {
     mFlags = mFlags | 0xff0;
     mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask & 0xfffffbfd;
-    mCollider.mParams.mFlags = mCollider.mParams.mFlags | 0x8000;
+    mCollider.mParams.mFlags = mCollider.mParams.mFlags | COLLIDER_FLAG_IGNORED_BY_REACTIVE_OBJECTS;
 }
 
 void Goomba::NudgeUpLight() {
@@ -858,7 +858,7 @@ s32 Goomba::TryInitOnCreate() {
             SetCurrentFunc(GetAdvanceDefaultMoveFromTryInitOnCreateSmall(), 0);
         } else if ((initWord & 0xf) == 1) {
             if (GetSlotCount() == 1) {
-                mFallingTopBounds.mFlags = 0xc0000000;
+                mFallingTopBounds.mFlags = TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS;
                 mFallingTopBounds.mFirst = 0;
                 mFallingTopBounds.mSecond = 0;
                 mMainTileContact.SetBoundsFromObject(this, &mFallingTopBounds, NULL, &gGoombaSideBounds, NULL);

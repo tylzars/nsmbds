@@ -559,7 +559,7 @@ s32 ScrollingQuadGrid::DrawObject() {
     ComputePosY();
     drawPos.x = mDrawPos.x;
     drawPos.y = mDrawPos.y;
-    if ((u8) (gCourseTables[0]->mBits & 0x20)) {
+    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP)) {
         if (gWrapMaskAtLevel2 >= 0x100000) {
             CallWrapPositionFunc(&drawPos, NULL, 1);
         }

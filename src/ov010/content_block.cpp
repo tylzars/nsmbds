@@ -556,7 +556,7 @@ s32 ContentBlock::TryInitOnCreate() {
 }
 
 s32 ContentBlock::AdvanceOnExecute() {
-    if (mBounds.mContactFlags & 0x20000000) {
+    if (mBounds.mContactFlags & BOUNDS_CONTACT_FLAG_BUMP_HIT) {
         this->RequestEnd();
         return 1;
     }

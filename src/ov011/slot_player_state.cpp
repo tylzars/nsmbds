@@ -477,13 +477,13 @@ BOOL SlotPlayerState::func_v64() {
         case 0:
         case SLOT_PLAYER_KIND_PUSH:
         case SLOT_PLAYER_KIND_TREE_CLIMB:
-        case 6:
+        case SLOT_PLAYER_KIND_GUIDED:
             if (mActionsBlocked == 0) {
                 return TRUE;
             }
             break;
         case 3:
-        case 4:
+        case SLOT_PLAYER_KIND_KNOCK_BACK_OR_E_SHOCK:
         case SLOT_PLAYER_KIND_DEATH:
             break;
     }

@@ -313,8 +313,9 @@ BOOL Projectile::AdvanceSlotKind(s32 funcArgument) {
                 return TRUE;
             }
         }
-        if (TryContactForSlot() != 0 || (placement->GetLineOrFoundLine() != NULL &&
-                                         (u16) (placement->GetLineOrFoundLine()->mLineFlags & 0x1000) != 0)) {
+        if (TryContactForSlot() != 0 ||
+            (placement->GetLineOrFoundLine() != NULL &&
+             (u16) (placement->GetLineOrFoundLine()->mLineFlags & POINT_LINE_FLAG_SLOPED) != 0)) {
             if ((u16) (gProjectileCollider.mContactCategoryBits & 1) != 0) {
                 Collider *collider = (Collider *) &gProjectileCollider;
                 SlotPlayer *hitObject = GetContactSlotPlayer(collider);
@@ -444,7 +445,7 @@ BOOL Projectile::TryContactForSlot() {
     collider->ResetContactsKeepPrevBits();
     collider->RecordContactsAtPosition(&mPos, &gSlotColliderParams, slotObject->mCollider.mDepthFilter, 0);
     if ((u16) (collider->mContactCategoryBits & 0x331) != 0) {
-        if ((u8) (collider->mSecondMismatchBits & 1) != 0) {
+        if ((u8) (collider->mSecondMismatchBits & COLLIDER_SECOND_MISMATCH_FIRST_BIT) != 0) {
             StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
         }
         return TRUE;

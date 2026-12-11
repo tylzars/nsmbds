@@ -890,7 +890,7 @@ void TileFollower::StartOnCrossedTile() {
     for (; cell.mY < scanEnd.mY; cell.mY += 0x10000) {
         for (cell.mX = scanStart.mX; cell.mX < scanEnd.mX; cell.mX += 0x10000) {
             switch (GetTileValueAtFixedPos(cell.mX, cell.mY)) {
-                case 1: {
+                case TILE_FOLLOWER_TILE_DIAGONAL_RISE: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -900,7 +900,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 2: {
+                case TILE_FOLLOWER_TILE_DIAGONAL_LOWER: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -910,7 +910,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 4: {
+                case TILE_FOLLOWER_TILE_CORNER_BOTTOM_AND_RIGHT_EDGE: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -929,7 +929,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 5: {
+                case TILE_FOLLOWER_TILE_BOTTOM_EDGE: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -939,7 +939,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 6: {
+                case TILE_FOLLOWER_TILE_RIGHT_EDGE: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -949,7 +949,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 8: {
+                case TILE_FOLLOWER_TILE_SHALLOW_RISE_BOTTOM: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -959,7 +959,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 9: {
+                case TILE_FOLLOWER_TILE_SHALLOW_RISE_TOP: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -969,7 +969,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 10: {
+                case TILE_FOLLOWER_TILE_SHALLOW_LOWER_TOP: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -979,7 +979,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 11: {
+                case TILE_FOLLOWER_TILE_SHALLOW_LOWER_BOTTOM: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -989,7 +989,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 12: {
+                case TILE_FOLLOWER_TILE_STEEP_RISE_RIGHT: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -999,7 +999,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 13: {
+                case TILE_FOLLOWER_TILE_STEEP_RISE_LEFT: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -1009,7 +1009,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 14: {
+                case TILE_FOLLOWER_TILE_STEEP_LOWER_RIGHT: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -1019,7 +1019,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 15: {
+                case TILE_FOLLOWER_TILE_STEEP_LOWER_LEFT: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -1029,7 +1029,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 16: {
+                case TILE_FOLLOWER_TILE_CENTER_ORBIT: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -1039,7 +1039,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 17: {
+                case TILE_FOLLOWER_TILE_SMALL_ORBIT_BOTTOM_RIGHT: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -1049,7 +1049,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 18: {
+                case TILE_FOLLOWER_TILE_SMALL_ORBIT_BOTTOM_LEFT: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -1059,7 +1059,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 19: {
+                case TILE_FOLLOWER_TILE_SMALL_ORBIT_TOP_RIGHT: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -1069,7 +1069,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 20: {
+                case TILE_FOLLOWER_TILE_SMALL_ORBIT_TOP_LEFT: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -1079,7 +1079,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 26: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_LEFT_SHIFT_MINUS_X_PLUS_Y: {
                     shiftedCell.mX = cell.mX;
                     shiftedCell.mX -= 0x10000;
                     shiftedCell.mY = cell.mY;
@@ -1093,7 +1093,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 24: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_LEFT_SHIFT_MINUS_X: {
                     shiftedCell.mX = cell.mX;
                     shiftedCell.mY = cell.mY;
                     shiftedCell.mX -= 0x10000;
@@ -1106,7 +1106,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 23: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_LEFT_NO_SHIFT: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -1116,7 +1116,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 22: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_RIGHT_SHIFT_MINUS_X: {
                     shiftedCell.mX = cell.mX;
                     shiftedCell.mY = cell.mY;
                     shiftedCell.mX -= 0x10000;
@@ -1129,7 +1129,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 21: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_RIGHT_NO_SHIFT: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -1139,7 +1139,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 25: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_RIGHT_SHIFT_PLUS_Y: {
                     shiftedCell.mY = cell.mY;
                     shiftedCell.mX = cell.mX;
                     shiftedCell.mY += 0x10000;
@@ -1152,7 +1152,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 27: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_RIGHT_NO_SHIFT: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -1162,7 +1162,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 29: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_RIGHT_SHIFT_PLUS_Y: {
                     shiftedCell.mY = cell.mY;
                     shiftedCell.mX = cell.mX;
                     shiftedCell.mY += 0x10000;
@@ -1175,7 +1175,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 30: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_RIGHT_SHIFT_MINUS_X_PLUS_Y: {
                     shiftedCell.mX = cell.mX;
                     shiftedCell.mX -= 0x10000;
                     shiftedCell.mY = cell.mY;
@@ -1189,7 +1189,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 31: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_LEFT_SHIFT_PLUS_Y: {
                     shiftedCell.mX = cell.mX;
                     shiftedCell.mY = cell.mY;
                     shiftedCell.mY += 0x10000;
@@ -1202,7 +1202,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 32: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_LEFT_SHIFT_MINUS_X_PLUS_Y: {
                     shiftedCell.mX = cell.mX;
                     shiftedCell.mX -= 0x10000;
                     shiftedCell.mY = cell.mY;
@@ -1216,7 +1216,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case 28: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_LEFT_SHIFT_MINUS_X: {
                     shiftedCell.mX = cell.mX;
                     shiftedCell.mY = cell.mY;
                     shiftedCell.mX -= 0x10000;

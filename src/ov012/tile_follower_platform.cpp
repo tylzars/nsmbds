@@ -153,7 +153,7 @@ s32 TileFollowerPlatform::TryInitOnCreate() {
     mThreePartQuad.SetupWithFlipBits(0);
     ResetScale();
     mLine.SetupFromArgs(this, 0, 0, 0x8000, 0x24000, -0x24000, 0, 0, NULL);
-    mLine.mLineFlags = 4;
+    mLine.mLineFlags = POINT_LINE_FLAG_COMPARE_Y_MOVEMENT;
     u32 creationValue = mCreationParam;
     mCurrentFunc = 0;
     u32 flagGated = creationValue & 0x10000000;
