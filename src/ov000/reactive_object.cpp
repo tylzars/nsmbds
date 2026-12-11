@@ -3731,7 +3731,7 @@ void ResolveSlideOrThrownContact(Collider *ownCollider, Collider *otherCollider)
         ownCollider->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
         return;
     }
-    if ((u16) (otherCollider->mContactCategoryBits & 2) != 0) {
+    if ((u16) (otherCollider->mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SLOT_PLAYER_SECOND) != 0) {
         return;
     }
     if (otherObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) {
@@ -3830,7 +3830,7 @@ void ResolveCarriedContact(Collider *ownCollider, Collider *otherCollider) {
         ownCollider->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
         return;
     }
-    if ((u16) (otherCollider->mContactCategoryBits & 2)) {
+    if ((u16) (otherCollider->mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SLOT_PLAYER_SECOND)) {
         return;
     }
 }
@@ -4247,7 +4247,7 @@ void ResolveEnemyOrPlayerContact(Collider *ownCollider, Collider *otherCollider)
         ownCollider->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
         return;
     }
-    if ((u16) (otherCollider->mContactCategoryBits & 2)) {
+    if ((u16) (otherCollider->mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SLOT_PLAYER_SECOND)) {
         return;
     }
     owner->ResolveContactWithPlayer(ownCollider, otherOwner);

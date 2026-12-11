@@ -41,7 +41,7 @@ BOOL KoopaJrDemo::TryCreateModelsOrLocateTexture() {
                ->InitAnimationObject(&mModel.mRenderObject, visibilityFile, 0, NULL) != 0;
 }
 
-BOOL KoopaJrDemo::SetCurrentFunc(Unk02146734Fn *newFuncEntry) {
+BOOL KoopaJrDemo::SetCurrentFunc(KoopaJrDemoFn *newFuncEntry) {
     if (mCurrentFuncEntry != NULL) {
         mCurrentFuncStep = -1;
         (this->*(*mCurrentFuncEntry))();
@@ -768,39 +768,39 @@ s32 KoopaJrDemo::Release() {
     return TRUE;
 }
 
-Unk02146734Fn gDemoUntilPlayerNearFuncEntry = KoopaJrDemo::AdvanceUntilPlayerNearFunc();
-Unk02146734Fn gDemoFallFuncEntry = KoopaJrDemo::AdvanceFallFunc();
+KoopaJrDemoFn gDemoUntilPlayerNearFuncEntry = KoopaJrDemo::AdvanceUntilPlayerNearFunc();
+KoopaJrDemoFn gDemoFallFuncEntry = KoopaJrDemo::AdvanceFallFunc();
 const s32 gFormHeapSizes[2] = {0xc0, 0xc0};
-inline Unk02146734Fn KoopaJrDemo::AdvanceAnimationOnceFunc() {
+inline KoopaJrDemoFn KoopaJrDemo::AdvanceAnimationOnceFunc() {
     return &KoopaJrDemo::AdvanceAnimationOnce;
 }
-inline Unk02146734Fn KoopaJrDemo::AdvanceRotateToFacingFunc() {
+inline KoopaJrDemoFn KoopaJrDemo::AdvanceRotateToFacingFunc() {
     return &KoopaJrDemo::AdvanceRotateToFacing;
 }
-inline Unk02146734Fn KoopaJrDemo::AdvanceJumpSequenceFunc() {
+inline KoopaJrDemoFn KoopaJrDemo::AdvanceJumpSequenceFunc() {
     return &KoopaJrDemo::AdvanceJumpSequence;
 }
-inline Unk02146734Fn KoopaJrDemo::AdvanceJumpForwardFunc() {
+inline KoopaJrDemoFn KoopaJrDemo::AdvanceJumpForwardFunc() {
     return &KoopaJrDemo::AdvanceJumpForward;
 }
-inline Unk02146734Fn KoopaJrDemo::AdvanceReplaceTilesFunc() {
+inline KoopaJrDemoFn KoopaJrDemo::AdvanceReplaceTilesFunc() {
     return &KoopaJrDemo::AdvanceReplaceTiles;
 }
-inline Unk02146734Fn KoopaJrDemo::AdvanceFlagSequenceFunc() {
+inline KoopaJrDemoFn KoopaJrDemo::AdvanceFlagSequenceFunc() {
     return &KoopaJrDemo::AdvanceFlagSequence;
 }
-inline Unk02146734Fn KoopaJrDemo::AdvanceFallFunc() {
+inline KoopaJrDemoFn KoopaJrDemo::AdvanceFallFunc() {
     return &KoopaJrDemo::AdvanceFall;
 }
-inline Unk02146734Fn KoopaJrDemo::AdvanceUntilPlayerNearFunc() {
+inline KoopaJrDemoFn KoopaJrDemo::AdvanceUntilPlayerNearFunc() {
     return &KoopaJrDemo::AdvanceUntilPlayerNear;
 }
-Unk02146734Fn gAnimationOnceFuncEntry = KoopaJrDemo::AdvanceAnimationOnceFunc();
-Unk02146734Fn gRotateToFacingFuncEntry = KoopaJrDemo::AdvanceRotateToFacingFunc();
-Unk02146734Fn gJumpSequenceFuncEntry = KoopaJrDemo::AdvanceJumpSequenceFunc();
-Unk02146734Fn gJumpForwardFuncEntry = KoopaJrDemo::AdvanceJumpForwardFunc();
-Unk02146734Fn gReplaceTilesFuncEntry = KoopaJrDemo::AdvanceReplaceTilesFunc();
-Unk02146734Fn gFlagSequenceFuncEntry = KoopaJrDemo::AdvanceFlagSequenceFunc();
+KoopaJrDemoFn gAnimationOnceFuncEntry = KoopaJrDemo::AdvanceAnimationOnceFunc();
+KoopaJrDemoFn gRotateToFacingFuncEntry = KoopaJrDemo::AdvanceRotateToFacingFunc();
+KoopaJrDemoFn gJumpSequenceFuncEntry = KoopaJrDemo::AdvanceJumpSequenceFunc();
+KoopaJrDemoFn gJumpForwardFuncEntry = KoopaJrDemo::AdvanceJumpForwardFunc();
+KoopaJrDemoFn gReplaceTilesFuncEntry = KoopaJrDemo::AdvanceReplaceTilesFunc();
+KoopaJrDemoFn gFlagSequenceFuncEntry = KoopaJrDemo::AdvanceFlagSequenceFunc();
 const TileBoundsRecord gZeroTileBoundsRecord = {0, 0, 0};
 const s32 gTriggerDistances[] = {0x80, 0x80, 0x60, 0x90, 0x70, 0x80, 0x80, 0x80, 0x60};
 ProcessKindRecord gKindRecord114 = {{CreateKind114, 0x72, 0x84}, LoadKoopaJrDemoAndPeachFiles};

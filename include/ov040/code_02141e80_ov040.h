@@ -10,7 +10,7 @@ struct ProcessKindRecord;
 
 class KoopaJrDemo;
 
-typedef BOOL (KoopaJrDemo::*Unk02146734Fn)();
+typedef BOOL (KoopaJrDemo::*KoopaJrDemoFn)();
 
 class KoopaJrDemo : public AnimatedModelObject {
 public:
@@ -37,22 +37,22 @@ public:
     BOOL AdvanceFall();
     BOOL AdvanceUntilPlayerNear();
     void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(Unk02146734Fn *newFuncEntry);
-    static Unk02146734Fn AdvanceAnimationOnceFunc();
-    static Unk02146734Fn AdvanceRotateToFacingFunc();
-    static Unk02146734Fn AdvanceJumpSequenceFunc();
-    static Unk02146734Fn AdvanceJumpForwardFunc();
-    static Unk02146734Fn AdvanceReplaceTilesFunc();
-    static Unk02146734Fn AdvanceFlagSequenceFunc();
-    static Unk02146734Fn AdvanceFallFunc();
-    static Unk02146734Fn AdvanceUntilPlayerNearFunc();
+    BOOL SetCurrentFunc(KoopaJrDemoFn *newFuncEntry);
+    static KoopaJrDemoFn AdvanceAnimationOnceFunc();
+    static KoopaJrDemoFn AdvanceRotateToFacingFunc();
+    static KoopaJrDemoFn AdvanceJumpSequenceFunc();
+    static KoopaJrDemoFn AdvanceJumpForwardFunc();
+    static KoopaJrDemoFn AdvanceReplaceTilesFunc();
+    static KoopaJrDemoFn AdvanceFlagSequenceFunc();
+    static KoopaJrDemoFn AdvanceFallFunc();
+    static KoopaJrDemoFn AdvanceUntilPlayerNearFunc();
 
     /* 4bc */ AnimationHolderBase mVisibilityAnimation;
     /* 4d4 */ u8 pad_4d4[8];
     /* 4dc */ Process *mCreatedObject;
     /* 4e0 */ s32 mCreatedObjectId;
     /* 4e4 */ u8 pad_4e4[0x10];
-    /* 4f4 */ Unk02146734Fn *mCurrentFuncEntry;
+    /* 4f4 */ KoopaJrDemoFn *mCurrentFuncEntry;
     /* 4f8 */ Vector mTileMarkPos;
     /* 508 */ u8 pad_508[0xc];
     /* 514 */ s32 mScrollLimitX;
@@ -77,14 +77,14 @@ public:
 
 extern const s32 gFormHeapSizes[2];
 extern const TileBoundsRecord gZeroTileBoundsRecord;
-extern Unk02146734Fn gDemoUntilPlayerNearFuncEntry;
-extern Unk02146734Fn gDemoFallFuncEntry;
-extern Unk02146734Fn gFlagSequenceFuncEntry;
-extern Unk02146734Fn gReplaceTilesFuncEntry;
-extern Unk02146734Fn gJumpForwardFuncEntry;
-extern Unk02146734Fn gJumpSequenceFuncEntry;
-extern Unk02146734Fn gRotateToFacingFuncEntry;
-extern Unk02146734Fn gAnimationOnceFuncEntry;
+extern KoopaJrDemoFn gDemoUntilPlayerNearFuncEntry;
+extern KoopaJrDemoFn gDemoFallFuncEntry;
+extern KoopaJrDemoFn gFlagSequenceFuncEntry;
+extern KoopaJrDemoFn gReplaceTilesFuncEntry;
+extern KoopaJrDemoFn gJumpForwardFuncEntry;
+extern KoopaJrDemoFn gJumpSequenceFuncEntry;
+extern KoopaJrDemoFn gRotateToFacingFuncEntry;
+extern KoopaJrDemoFn gAnimationOnceFuncEntry;
 
 Process *CreateKind114(void);
 BOOL LoadKoopaJrDemoAndPeachFiles(void);

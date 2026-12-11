@@ -61,6 +61,9 @@ typedef struct ColliderParams {
 #define COLLIDER_SECOND_MISMATCH_FIRST_BIT 1
 #define COLLIDER_SECOND_MISMATCH_SECOND_BIT 2
 #define COLLIDER_FLAG_IGNORED_BY_REACTIVE_OBJECTS 0x8000
+// Collider.mContactCategoryBits: bit n is set while a collider of mCategory n overlaps; category 1 is the SlotPlayer
+// second collider.
+#define COLLIDER_CONTACT_CATEGORY_SLOT_PLAYER_SECOND 2
 #define COLLIDER_CONTACT_CATEGORY_SCALE_PULSE 0x80
 
 #define COLLIDER_SHAPE_KIND_CENTER_DISTANCE 1

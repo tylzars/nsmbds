@@ -963,7 +963,7 @@ void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
             ownCollider->mDisabledBits = ownCollider->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
             return;
         }
-        u16 otherWordBit = otherCollider->mContactCategoryBits & 2;
+        u16 otherWordBit = otherCollider->mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SLOT_PLAYER_SECOND;
         if (otherWordBit != 0) {
             return;
         }
@@ -1054,7 +1054,7 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
             ownCollider->mDisabledBits = ownCollider->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
             return;
         }
-        u16 otherWordBit = otherCollider->mContactCategoryBits & 2;
+        u16 otherWordBit = otherCollider->mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SLOT_PLAYER_SECOND;
         if (otherWordBit != 0) {
             return;
         }

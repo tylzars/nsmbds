@@ -111,9 +111,9 @@ BOOL Crow::AdvanceDiveState() {
         SlotPlayer *slotPlayer = GetObjectBySlot(mTargetSlot);
         Vector *slotPlayerPos = &slotPlayer->mPos;
         if (mUnk_4d8 < 0x10000000) {
-            mUnk_4d8 = mUnk_4d8 + (data_ov038_021432f8[mDiveTableIndex] << 12);
+            mUnk_4d8 = mUnk_4d8 + (gCrowDiveAnglePerCall[mDiveTableIndex] << 12);
         }
-        mDiveVelocityYAngle = mDiveVelocityYAngle + (data_ov038_02143308[mDiveTableIndex] << 12);
+        mDiveVelocityYAngle = mDiveVelocityYAngle + (gCrowDiveVelocityYAnglePerCall[mDiveTableIndex] << 12);
         if (mDiveVelocityYAngle > 0x8000000) {
             mDiveVelocityYAngle = 0x8000000;
         }
@@ -123,7 +123,7 @@ BOOL Crow::AdvanceDiveState() {
         }
         mVelocity.x =
             MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[((s32) ((mUnk_4d8 & 0xffff000) >> 12) >> 4) * 2 + 1]);
-        mVelocity.y = MUL_FIXED12_ROUNDED(-data_ov038_021432e8[mDiveTableIndex],
+        mVelocity.y = MUL_FIXED12_ROUNDED(-gCrowDiveSpeedY[mDiveTableIndex],
                                           data_02080304[((s32) ((mDiveVelocityYAngle & 0xffff000) >> 12) >> 4) * 2]);
         Vector *slotViewVelocity = &gSlotViewVelocity[mTargetSlot];
         mPos.x = mPos.x + slotViewVelocity->x;
@@ -143,7 +143,7 @@ BOOL Crow::AdvanceDiveState() {
 }
 
 const s16 gCrowAngleYByFacing[2] = {0x3000, -0x3000};
-const s16 data_ov038_021432f8[8] = {0x100, 0xc0, 0xa0, 0x80, 0x60, 0x50, 0x48, 0x40};
+const s16 gCrowDiveAnglePerCall[8] = {0x100, 0xc0, 0xa0, 0x80, 0x60, 0x50, 0x48, 0x40};
 
 BOOL Crow::AdvanceApproachVelocityTargets() {
     if (mCurrentFuncStep == 0) {
@@ -255,7 +255,7 @@ void Crow::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObj
 }
 
 const s32 gMoveSpeedOrTargetByFacing[2] = {0x3000, -0x3000};
-const s16 data_ov038_021432e8[8] = {0x1800, 0x1b6d, 0x1eda, 0x2247, 0x25b4, 0x2921, 0x2c8e, 0x2ffb};
+const s16 gCrowDiveSpeedY[8] = {0x1800, 0x1b6d, 0x1eda, 0x2247, 0x25b4, 0x2921, 0x2c8e, 0x2ffb};
 
 const s32 gCrowTargetVelocityXByFacing[2] = {0x2000, -0x2000};
 
@@ -267,7 +267,7 @@ void Crow::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32
     CreateEmitterAt(0x9e, &emitterPos);
 }
 
-const s16 data_ov038_02143308[8] = {0x280, 0x220, 0x1f0, 0x1c8, 0x1b0, 0x1a0, 0x190, 0x182};
+const s16 gCrowDiveVelocityYAnglePerCall[8] = {0x280, 0x220, 0x1f0, 0x1c8, 0x1b0, 0x1a0, 0x190, 0x182};
 const ColliderParams gCrowColliderParams = {0, 0, 0x8000, 0x4000, 4, 0, 0x93, -2, 0, ResolveEnemyOrPlayerContact};
 ProcessKindRecord gCrowRecord = {{CreateCrow, 0x94, 0xac}, LoadCrowFiles};
 

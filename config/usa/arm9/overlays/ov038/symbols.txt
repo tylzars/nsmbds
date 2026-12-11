@@ -33,9 +33,9 @@ gCrowAngleYByFacing kind:data(any) addr:0x021432cc
 gCrowTargetVelocityXByFacing kind:data(any) addr:0x021432d0
 gVelocityXOrMoveSpeedByFacing kind:data(any) addr:0x021432d8
 gMoveSpeedOrTargetByFacing kind:data(any) addr:0x021432e0
-data_ov038_021432e8 kind:data(any) addr:0x021432e8
-data_ov038_021432f8 kind:data(any) addr:0x021432f8
-data_ov038_02143308 kind:data(any) addr:0x02143308
+gCrowDiveSpeedY kind:data(any) addr:0x021432e8
+gCrowDiveAnglePerCall kind:data(any) addr:0x021432f8
+gCrowDiveVelocityYAnglePerCall kind:data(any) addr:0x02143308
 gCrowColliderParams kind:data(any) addr:0x02143318
 @3475 kind:data(any) addr:0x02143340 local
 @3479 kind:data(any) addr:0x02143348 local
