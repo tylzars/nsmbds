@@ -18,7 +18,6 @@ typedef struct RevealObject {
     /* 04 */ u32 mUnk_04;
 } RevealObject;
 
-typedef RoamingModel Unk020d2264D;
 
 class WorldMapCharacterModel {
 public:
@@ -223,7 +222,7 @@ public:
     static WorldMapFn GetAdvanceScriptedTravelTimer();
 
     /* 120 */ WorldMapCharacterModel mCharacterModels[2];
-    /* 8d0 */ Unk020d2264D mRoamingModels[2];
+    /* 8d0 */ RoamingModel mRoamingModels[2];
     /* c00 */ ModelRender mMapNsbmd;
     /* c90 */ ModelRender *mMapNsbmdPtr;
     /* c94 */ AnimationHolder mMapAnimation;

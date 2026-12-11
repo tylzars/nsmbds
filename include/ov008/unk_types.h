@@ -365,8 +365,8 @@ extern s32 gWindowScale;
 
 extern s32 gCameraHorizontal;
 
-typedef struct Unk020ee3f4 Unk020ee3f4;
-extern Unk020ee3f4 *gWorldMapMessageFile;
+struct LoadedFile;
+extern LoadedFile *gWorldMapMessageFile;
 
 typedef struct WorldMapNodePosition {
     /* 00 */ s32 mNodeIndex;

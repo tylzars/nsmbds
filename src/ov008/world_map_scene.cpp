@@ -378,7 +378,7 @@ u8 *gWorld6ScriptPairs[4] = {gWorld6ScriptPair0, gWorld6ScriptPair1, gWorld6Scri
 WorldMapNodeExit gWorld2Node12Exits[4] = {{0x3, 0xb, 0x42}, {0xd, 0xc, 0x3}, {0xe, 0xd, 0x1}, {0xff}};
 u8 gIsTargetFromCameraHorizontal __attribute__((aligned(4)));
 WorldMapNodeExit gWorld3Node10Exits[2] = {{0x9, 0x9, 0x43}, {0xff, 0x0, 0x0}};
-Unk020ee3f4 *gWorldMapMessageFile;
+LoadedFile *gWorldMapMessageFile;
 WorldMapPath *gCurrentPaths;
 WorldMapNodeExit gWorld1Node13Exits[2] = {{0x6, 0x11, 0x43}, {0xff, 0x0, 0x0}};
 WorldMap *gWorldMap;
@@ -1617,7 +1617,7 @@ s32 WorldMapScene::TryInitOnCreate() {
         MI_CpuCopy8(&fillByte, vramPtr, 1);
         vramPtr++;
     }
-    gWorldMapMessageFile = (Unk020ee3f4 *) AcquireHeapFileInActiveSlots(GetMessageFileId(0), 0);
+    gWorldMapMessageFile = AcquireHeapFileInActiveSlots(GetMessageFileId(0), 0);
     u32 progressFlags = gSaveCache.mProgressFlags;
     gCanvasMessageIndex = -1;
     gIsChoicePanelStarted = 0;
