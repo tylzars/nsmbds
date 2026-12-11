@@ -185,7 +185,7 @@ s32 ClimbScene::TryInitOnCreate() {
     mMicSetup.mRingBufferSize = 1024;
     mMicSetup.mCopyBuffer = mMicCopyBuffer;
     mMicSetup.mCopyCapacity = 1000;
-    mMicSetup.mSampleType = MIC_SAMPLE_TYPE_COPY_BYTES_SECOND;
+    mMicSetup.mSampleType = MICROPHONE_SAMPLE_TYPE_COPY_BYTES_SECOND;
     mMicSetup.mSampleRate = 8000;
     mMicSetup.mPeakFlags = PEAK_FLAG_TRACK_AMPLITUDE;
     InitMicHardware();
