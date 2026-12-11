@@ -1746,7 +1746,7 @@ func_020801c4 kind:function(arm,size=0x60) addr:0x020801c4
 data_02080224 kind:data(any) addr:0x02080224
 gNoRotationMatrix kind:data(any) addr:0x0208022c
 data_0208025c kind:data(any) addr:0x0208025c
-data_0208027c kind:data(any) addr:0x0208027c
+gLoopProcNames kind:data(any) addr:0x0208027c
 data_02080294 kind:data(byte[6]) addr:0x02080294
 data_0208029c kind:data(any) addr:0x0208029c
 data_020802bc kind:data(any) addr:0x020802bc

@@ -5,7 +5,7 @@
 #include "main/bounds_outside_view.h"
 
 // code_020db198
-extern OamSourceEntry *data_ov009_020db198[];
+extern OamSourceEntry *gFileTableSlot5Tables0[];
 extern FileTableEntry gFileTableSlot4Table[2];
 extern FileTableEntry gFileTableSlot5Table[2];
 extern OamSourceEntry gFileTableSlot5Tables0Entry0[];
@@ -54,7 +54,7 @@ extern OamSourceEntry gFileTableSlot4Tables0Entry4[];
 extern OamSourceEntry gFileTableSlot4Tables0Entry0[];
 extern OamSourceEntry gFileTableSlot4Tables0Entry1[];
 extern OamSourceEntry gFileTableSlot4Tables0Entry2[];
-extern OamSourceEntry *data_ov009_020dba4c[];
+extern OamSourceEntry *gFileTableSlot4Tables0[];
 extern OamSourceEntry gFileTableSlot4Tables0Entry3[];
 extern OamSourceEntry gFileTableSlot4Tables0Entry5[];
 extern OamSourceEntry gFileTableSlot4Tables0Entry6[];

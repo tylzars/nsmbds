@@ -315,10 +315,10 @@ void DrawSelectionRows(void) {
     }
     rowNotSelected = gSelectedRow != 0;
     firstRowOffsetX = gFirstRowOffsetX;
-    AddSubOamEntriesAtEntryPos(2, data_ov054_0216e3cc, 0, rowNotSelected, 0, 0, 0, NULL, 0, firstRowOffsetX, 0);
+    AddSubOamEntriesAtEntryPos(2, gFirstRowEntriesAtEntryPos2, 0, rowNotSelected, 0, 0, 0, NULL, 0, firstRowOffsetX, 0);
     AddSubOamEntriesAtEntryPos(gFirstRowValuePosIndices[gFirstRowValue], gFirstRowValueOamEntries[gFirstRowValue], 0,
                                rowNotSelected, 0, 0, 0, NULL, 0, firstRowOffsetX, 0);
-    AddSubOamEntriesAtEntryPos(0, data_ov054_0216e5c4, 0, rowNotSelected, 0, 0, 0, NULL, 0, firstRowOffsetX, 0);
+    AddSubOamEntriesAtEntryPos(0, gFirstRowEntriesAtEntryPos0, 0, rowNotSelected, 0, 0, 0, NULL, 0, firstRowOffsetX, 0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && touchedRect == 2) || (i == 1 && touchedRect == 3) ||
             (gSelectedRow == 0 &&
@@ -347,16 +347,18 @@ void DrawSelectionRows(void) {
             addend = 0;
         }
     }
-    AddSubOamEntriesAtEntryPos(9, data_ov054_0216e40c, 0, addend, 0, 0, 0, NULL, 0, secondRowOffsetX, 0);
+    AddSubOamEntriesAtEntryPos(9, gSecondRowEntriesAtEntryPos9, 0, addend, 0, 0, 0, NULL, 0, secondRowOffsetX, 0);
     rowNotSelected = gSelectedRow != 1;
-    AddSubOamEntriesAtEntryPos(6, data_ov054_0216e49c, 0, rowNotSelected, 0, 0, 0, NULL, 0, secondRowOffsetX, 0);
+    AddSubOamEntriesAtEntryPos(6, gSecondRowEntriesAtEntryPos6, 0, rowNotSelected, 0, 0, 0, NULL, 0, secondRowOffsetX,
+                               0);
     for (i = 0; i < 2; i++) {
         AddSubOamEntriesAtEntryPos(gSecondRowValuePairPosIndices[gSecondRowValue][i], gSecondRowValuePairOamEntries[i],
                                    0, rowNotSelected, 0, 0, 0, NULL, 0, secondRowOffsetX, 0);
     }
     AddSubOamEntriesAtEntryPos(gSecondRowValuePosIndices[gSecondRowValue], gSecondRowValueOamEntries[gSecondRowValue],
                                0, rowNotSelected, 0, 0, 0, NULL, 0, secondRowOffsetX, 0);
-    AddSubOamEntriesAtEntryPos(1, data_ov054_0216e674, 0, rowNotSelected, 0, 0, 0, NULL, 0, secondRowOffsetX, 0);
+    AddSubOamEntriesAtEntryPos(1, gSecondRowEntriesAtEntryPos1, 0, rowNotSelected, 0, 0, 0, NULL, 0, secondRowOffsetX,
+                               0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && touchedRect == 4) || (i == 1 && touchedRect == 5) ||
             (gSelectedRow == 1 &&
@@ -381,6 +383,6 @@ void DrawSelectionRows(void) {
         addend = 1;
     }
     thirdRowOffset = gThirdRowOffset;
-    AddSubOamEntriesAtEntryPos(0x12, data_ov054_0216e4cc, 0, addend, 0, 0, 0, NULL, 0, thirdRowOffset,
+    AddSubOamEntriesAtEntryPos(0x12, gThirdRowEntries, 0, addend, 0, 0, 0, NULL, 0, thirdRowOffset,
                                gThirdRowExtraOffsetY + thirdRowOffset);
 }

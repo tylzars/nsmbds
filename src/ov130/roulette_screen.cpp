@@ -293,7 +293,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
                                     gPickedRecordIndex = recordIndex;
                                     gNextObjectId = gEntryCellRecords[recordIndex].mObjectId;
                                     QueueNextObjectArchiveLoad();
-                                    data_ov130_021395ec = gEntryCellRecords[recordIndex].mObjectId;
+                                    gPickedObjectId = gEntryCellRecords[recordIndex].mObjectId;
                                     gFirstTextIndex = gEntryCellRecords[recordIndex].mFirstTextIndex;
                                     gSecondTextIndex = gEntryCellRecords[recordIndex].mSecondTextIndex;
                                     gPickedTableIndex = gEntryCellRecords[recordIndex].mTableIndex;

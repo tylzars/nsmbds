@@ -4,10 +4,10 @@
 
 extern OamSourceEntry gBoxContentPower1Entry;
 extern OamSourceEntry gBoxContentPower5Entry;
-extern OamSourceEntry data_ov054_0216f16c;
+extern OamSourceEntry gDecimalDigitEntryList47;
 extern OamSourceEntry gBoxContentPower2Entry;
 extern OamSourceEntry gRememberedMarkerEntry;
-extern OamSourceEntry data_ov054_0216f12c;
+extern OamSourceEntry gDecimalDigitEntryList38;
 extern OamSourceEntry gBoxContentPower4Entry;
 extern OamSourceEntry gBoxContentPower3Entry;
 extern OamSourceEntry gCollectibleEntry;

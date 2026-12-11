@@ -598,7 +598,7 @@ gFlyingRandomContentKinds kind:data(any) addr:0x0216c16c
 gFlyingRandomTopBounds kind:data(any) addr:0x0216c174
 gFlyingRandomUndersideBounds kind:data(any) addr:0x0216c180
 gFlyingRandomSideBounds kind:data(any) addr:0x0216c18c
-data_ov054_0216c198 kind:data(any) addr:0x0216c198
+gFlyingRandomWallSideBounds kind:data(any) addr:0x0216c198
 gFlyingRandomHoldTimerStartValues kind:data(any) addr:0x0216c1a4
 gFlyingRandomContentIndices kind:data(word[5]) addr:0x0216c1b0
 gHammerBrosPaletteOffsetByIndex kind:data(any) addr:0x0216c1c4
@@ -612,9 +612,9 @@ gHammerBrosUndersideBounds kind:data(any) addr:0x0216c1fc
 gHammerBrosSideBounds kind:data(any) addr:0x0216c208
 gHammerBrosColliderParams kind:data(word[7]) addr:0x0216c214
 gPartTextureOffsets kind:data(word[3]) addr:0x0216c230
-data_ov054_0216c23c kind:data(any) addr:0x0216c23c
+gWYouganKindMaskClearTopBounds kind:data(any) addr:0x0216c23c
 gSlotVelocityY kind:data(any) addr:0x0216c248
-data_ov054_0216c254 kind:data(any) addr:0x0216c254
+gWYouganKindMaskSetTopBounds kind:data(any) addr:0x0216c254
 gSlotVelocityX kind:data(any) addr:0x0216c264
 gWYouganColliderParams kind:data(any) addr:0x0216c278
 gSlotVelocityIndices kind:data(byte[30]) addr:0x0216c294
@@ -777,19 +777,19 @@ data_ov054_0216e310 kind:data(word[18]) addr:0x0216e310
 gCellTileEntries kind:data(word[21]) addr:0x0216e358
 data_ov054_0216e3ac kind:data(any) addr:0x0216e3ac ambiguous
 data_ov054_0216e3bc kind:data(any) addr:0x0216e3bc ambiguous
-data_ov054_0216e3cc kind:data(any) addr:0x0216e3cc ambiguous
+gFirstRowEntriesAtEntryPos2 kind:data(any) addr:0x0216e3cc ambiguous
 data_ov054_0216e3ec kind:data(any) addr:0x0216e3ec ambiguous
-data_ov054_0216e40c kind:data(any) addr:0x0216e40c ambiguous
+gSecondRowEntriesAtEntryPos9 kind:data(any) addr:0x0216e40c ambiguous
 data_ov054_0216e42c kind:data(any) addr:0x0216e42c ambiguous
 data_ov054_0216e44c kind:data(any) addr:0x0216e44c ambiguous
 data_ov054_0216e474 kind:data(any) addr:0x0216e474 ambiguous
-data_ov054_0216e49c kind:data(any) addr:0x0216e49c ambiguous
-data_ov054_0216e4cc kind:data(any) addr:0x0216e4cc ambiguous
+gSecondRowEntriesAtEntryPos6 kind:data(any) addr:0x0216e49c ambiguous
+gThirdRowEntries kind:data(any) addr:0x0216e4cc ambiguous
 data_ov054_0216e504 kind:data(any) addr:0x0216e504 ambiguous
 data_ov054_0216e544 kind:data(any) addr:0x0216e544 ambiguous
 data_ov054_0216e584 kind:data(any) addr:0x0216e584 ambiguous
-data_ov054_0216e5c4 kind:data(any) addr:0x0216e5c4 ambiguous
-data_ov054_0216e674 kind:data(word[46]) addr:0x0216e674 ambiguous
+gFirstRowEntriesAtEntryPos0 kind:data(any) addr:0x0216e5c4 ambiguous
+gSecondRowEntriesAtEntryPos1 kind:data(word[46]) addr:0x0216e674 ambiguous
 data_ov054_0216e72c kind:data(any) addr:0x0216e72c
 data_ov054_0216e734 kind:data(any) addr:0x0216e734
 data_ov054_0216e73c kind:data(any) addr:0x0216e73c
@@ -873,11 +873,11 @@ gCellTilePartial2Entry kind:data(any) addr:0x0216ec28
 gCellTilePartial1Entry kind:data(any) addr:0x0216ec30
 gCellTileEmptyEntry kind:data(any) addr:0x0216ec38
 gCellTilePartial19Entry kind:data(any) addr:0x0216ec40
-data_ov054_0216ec48 kind:data(any) addr:0x0216ec48
-data_ov054_0216ec50 kind:data(any) addr:0x0216ec50
+gCounterDigitEntryList17 kind:data(any) addr:0x0216ec48
+gCounterDigitEntryList16 kind:data(any) addr:0x0216ec50
 gCellTilePartial17Entry kind:data(any) addr:0x0216ec58
-data_ov054_0216ec60 kind:data(any) addr:0x0216ec60
-data_ov054_0216ec68 kind:data(any) addr:0x0216ec68
+gCounterDigitEntryList14 kind:data(any) addr:0x0216ec60
+gCounterDigitEntryList13 kind:data(any) addr:0x0216ec68
 data_ov054_0216ec70 kind:data(any) addr:0x0216ec70
 gCellTilePartial15Entry kind:data(any) addr:0x0216ec78
 gCourseValueDigit3Entry kind:data(any) addr:0x0216ec80
@@ -925,7 +925,7 @@ gCourseIntroEntriesDefault kind:data(any) addr:0x0216efe4
 gCourseIntroEntriesCharacterOne kind:data(any) addr:0x0216f01c
 data_ov054_0216f054 kind:data(any) addr:0x0216f054
 data_ov054_0216f0ac kind:data(word[32]) addr:0x0216f0ac
-data_ov054_0216f12c kind:data(any) addr:0x0216f12c
+gDecimalDigitEntryList38 kind:data(any) addr:0x0216f12c
 gBoxContentPower4Entry kind:data(any) addr:0x0216f134
 gCollectibleEntry kind:data(any) addr:0x0216f13c
 gBoxContentPower1Entry kind:data(any) addr:0x0216f144
@@ -933,7 +933,7 @@ gBoxContentPower3Entry kind:data(any) addr:0x0216f14c
 gBoxContentPower2Entry kind:data(any) addr:0x0216f154
 gBoxContentPower5Entry kind:data(any) addr:0x0216f15c
 gRememberedMarkerEntry kind:data(any) addr:0x0216f164
-data_ov054_0216f16c kind:data(any) addr:0x0216f16c
+gDecimalDigitEntryList47 kind:data(any) addr:0x0216f16c
 gWorldAndNodeKind12Entries kind:data(any) addr:0x0216f174
 gWorldAndNodeKind16Entries kind:data(any) addr:0x0216f184
 gWorldAndNodeKind13Entries kind:data(any) addr:0x0216f194
@@ -1095,32 +1095,32 @@ gImageEntry18 kind:data(any) addr:0x0216fac8
 gChildBlockKindZeroEntries kind:data(any) addr:0x0216fad8
 gImageEntry27 kind:data(any) addr:0x0216faec
 gImageEntry28 kind:data(any) addr:0x0216fb04
-data_ov054_0216fb1c kind:data(any) addr:0x0216fb1c
+gContentObjectFrameEntry1 kind:data(any) addr:0x0216fb1c
 gBalloonTeresaImageEntries kind:data(any) addr:0x0216fb34
-data_ov054_0216fb50 kind:data(any) addr:0x0216fb50 ambiguous
-data_ov054_0216fb70 kind:data(any) addr:0x0216fb70 ambiguous
-data_ov054_0216fb90 kind:data(any) addr:0x0216fb90 ambiguous
-data_ov054_0216fbb0 kind:data(any) addr:0x0216fbb0 ambiguous
-data_ov054_0216fbd0 kind:data(any) addr:0x0216fbd0 ambiguous
-data_ov054_0216fbf0 kind:data(any) addr:0x0216fbf0 ambiguous
-data_ov054_0216fc10 kind:data(any) addr:0x0216fc10 ambiguous
+gFileTableSlot22Table kind:data(any) addr:0x0216fb50 ambiguous
+gFileTableSlot23Table kind:data(any) addr:0x0216fb70 ambiguous
+gFileTableSlot1Table kind:data(any) addr:0x0216fb90 ambiguous
+gFileTableSlot2Table kind:data(any) addr:0x0216fbb0 ambiguous
+gFileTableSlot7Table kind:data(any) addr:0x0216fbd0 ambiguous
+gFileTableSlot18Table kind:data(any) addr:0x0216fbf0 ambiguous
+gFileTableSlot19Table kind:data(any) addr:0x0216fc10 ambiguous
 gDokanYajirushiEntries kind:data(any) addr:0x0216fc30
-data_ov054_0216fc50 kind:data(any) addr:0x0216fc50 ambiguous
+gFileTableSlot24Table kind:data(any) addr:0x0216fc50 ambiguous
 gScatteredPartEntries kind:data(any) addr:0x0216fc70
-data_ov054_0216fc90 kind:data(any) addr:0x0216fc90 ambiguous
-data_ov054_0216fcb0 kind:data(any) addr:0x0216fcb0 ambiguous
-data_ov054_0216fcd0 kind:data(any) addr:0x0216fcd0 ambiguous
-data_ov054_0216fcf0 kind:data(any) addr:0x0216fcf0 ambiguous
-data_ov054_0216fd10 kind:data(any) addr:0x0216fd10 ambiguous
-data_ov054_0216fd30 kind:data(any) addr:0x0216fd30 ambiguous
+gFileTableSlot20Table kind:data(any) addr:0x0216fc90 ambiguous
+gFileTableSlot25Table kind:data(any) addr:0x0216fcb0 ambiguous
+gFileTableSlot26Table kind:data(any) addr:0x0216fcd0 ambiguous
+gFileTableSlot21Table kind:data(any) addr:0x0216fcf0 ambiguous
+gFileTableSlot6Table kind:data(any) addr:0x0216fd10 ambiguous
+gFileTableSlot27Table kind:data(any) addr:0x0216fd30 ambiguous
 gHandleOrKindEntries kind:data(any) addr:0x0216fd50
 data_ov054_0216fd78 kind:data(any) addr:0x0216fd78
 gImageIndexOamEntries kind:data(any) addr:0x0216fda4
-data_ov054_0216fdd4 kind:data(any) addr:0x0216fdd4 ambiguous
-data_ov054_0216fe04 kind:data(any) addr:0x0216fe04 ambiguous
+gFileTableSlot12Table kind:data(any) addr:0x0216fdd4 ambiguous
+gFileTableSlot13Table kind:data(any) addr:0x0216fe04 ambiguous
 gScatteredPartVariant1Rows kind:data(any) addr:0x0216fe34
 gScatteredPartVariant0Rows kind:data(any) addr:0x0216fe64
-data_ov054_0216fe94 kind:data(any) addr:0x0216fe94 ambiguous
+gFileTableSlot10Table kind:data(any) addr:0x0216fe94 ambiguous
 gImageEntries kind:data(word[29]) addr:0x0216fee4
 gCheckpointFlagOffsetYRecord kind:data(any) addr:0x0216ff58 ambiguous
 gCheckpointFlagOffsetXRecord kind:data(any) addr:0x0216ff64 ambiguous

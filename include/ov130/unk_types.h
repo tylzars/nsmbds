@@ -1068,7 +1068,7 @@ extern s32 gJingleId;
 
 extern s32 gRoundCount;
 
-extern u16 data_ov130_021395ec;
+extern u16 gPickedObjectId;
 
 extern u8 data_ov130_02139630;
 

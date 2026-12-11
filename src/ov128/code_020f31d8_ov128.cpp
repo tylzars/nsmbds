@@ -185,8 +185,8 @@ void RisingTarget::Advance() {
 void RisingTarget::Draw() {
     if (mParticleFramesRemaining > 0) {
         for (s32 i = 0; i < 3; i++) {
-            DrawEntriesOnLower(data_ov127_020b4a34[0], mParticlePositions[i].mX >> 12, mParticlePositions[i].mY >> 12,
-                               -1, 0);
+            DrawEntriesOnLower(gRisingTargetParticleEntries[0], mParticlePositions[i].mX >> 12,
+                               mParticlePositions[i].mY >> 12, -1, 0);
         }
     }
     if (mScorePopupFramesRemaining > 0) {
@@ -374,11 +374,11 @@ void Pile::Draw() {
     mParticlePool.Draw();
     for (s32 i = 39; i >= 0; i--) {
         if (mActiveFlags[i] != 0) {
-            DrawEntriesOnUpper(data_ov127_020b4aa4[i % 4], mPositions[i].mX >> 12, mPositions[i].mY >> 12, -1, -1);
+            DrawEntriesOnUpper(gPileEntriesByIndexMod4[i % 4], mPositions[i].mX >> 12, mPositions[i].mY >> 12, -1, -1);
         }
     }
     if (mDropCount > 0) {
-        DrawEntriesOnUpper(data_ov127_020b4a70, mTargetPositions[0].mX >> 12, mTargetPositions[0].mY >> 12, -1, -1);
+        DrawEntriesOnUpper(gPileTargetEntries, mTargetPositions[0].mX >> 12, mTargetPositions[0].mY >> 12, -1, -1);
     }
 }
 
@@ -489,7 +489,7 @@ void ParticlePool::Advance() {
 void ParticlePool::Draw() {
     for (s32 i = 0; i < 40; i++) {
         if (mActiveFlags[i] != 0) {
-            DrawScaledEntryOnUpper(data_ov127_020b4a60[mImageIndices[i]], mPositions[i].mX >> 12,
+            DrawScaledEntryOnUpper(gParticlePoolEntriesByImage[mImageIndices[i]], mPositions[i].mX >> 12,
                                    mPositions[i].mY >> 12, -1, 0, 0x1000, mAngles[i]);
         }
     }

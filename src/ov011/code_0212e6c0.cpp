@@ -184,8 +184,8 @@ OamSourceEntry gGoombaDrawEntry30[2] = {{0x91f020e0, 0x2020}, {0x91ef60e8, 0xfff
 OamSourceEntry gGoombaDrawEntry31[2] = {{0x91f020e0, 0x2028}, {0x91ef60e6, 0xffff20d6}};
 OamSourceEntry gGoombaDrawEntry32[2] = {{0x91f020e0, 0x2030}, {0x91f060e5, 0xffff20da}};
 OamSourceEntry gGoombaDrawEntry33[2] = {{0x91f020e0, 0x2038}, {0x91f060e4, 0xffff20de}};
-OamSourceEntry *data_ov011_0212ec90[4] = {&gSelectedLeftEdgeEntry, &gSelectedRightEdgeEntry,
-                                          gFileTableSlot0Tables0Entry2, &gFileTableSlot0Tables0Entry3};
+OamSourceEntry *gFileTableSlot0Tables0[4] = {&gSelectedLeftEdgeEntry, &gSelectedRightEdgeEntry,
+                                             gFileTableSlot0Tables0Entry2, &gFileTableSlot0Tables0Entry3};
 OamSourceEntry gFileTableSlot17Tables0Entry23[2] = {{0x51f920f0, 0x204e}, {0x11f1a0f0, 0xffff2050}};
 OamSourceEntry data_ov011_0212ecb0[2] = {{0x11e720f3, 0x2088}, {0x91ef20e3, 0xffff2089}};
 OamSourceEntry gFileTableSlot17Tables0Entry27[2] = {{0x91fda0de, 0x205e}, {0x51f5a0de, 0xffff2062}};
@@ -232,13 +232,13 @@ FileTableEntry gFileTableSlot16Table[2] = {{0xc50e06a9, gGoombaDrawEntries, 0x22
                                            {FILE_TABLE_ENTRY_END_FILE_ID, 0, 1, 0}};
 OamSourceEntry gFileTableSlot17Tables0Entry26[4] = {
     {0x51fc20e2, 0x2059}, {0x11f4a0e2, 0x205b}, {0x11fc60f2, 0x205c}, {0x11f420f2, 0xffff205d}};
-FileTableEntry gFileTableSlot17Table[2] = {{0xc00706ad, data_ov011_0212f3e4, 0x2a, 0},
+FileTableEntry gFileTableSlot17Table[2] = {{0xc00706ad, gFileTableSlot17Tables0, 0x2a, 0},
                                            {FILE_TABLE_ENTRY_END_FILE_ID, 0, 1, 0}};
-OamSourceEntry *data_ov011_0212eef4[8] = {&gFileTableSlot9Tables1Entry0, &gFileTableSlot9Tables1Entry1,
-                                          &gFileTableSlot9Tables1Entry2, &gFileTableSlot9Tables1Entry3,
-                                          &gFileTableSlot9Tables1Entry4, &gFileTableSlot9Tables1Entry5,
-                                          &gFileTableSlot9Tables1Entry6, &gFileTableSlot9Tables1Entry7};
-FileTableEntry gFileTableSlot0Table[2] = {{0xc51a0799, data_ov011_0212ec90, 0x4, 0},
+OamSourceEntry *gFileTableSlot9Tables1[8] = {&gFileTableSlot9Tables1Entry0, &gFileTableSlot9Tables1Entry1,
+                                             &gFileTableSlot9Tables1Entry2, &gFileTableSlot9Tables1Entry3,
+                                             &gFileTableSlot9Tables1Entry4, &gFileTableSlot9Tables1Entry5,
+                                             &gFileTableSlot9Tables1Entry6, &gFileTableSlot9Tables1Entry7};
+FileTableEntry gFileTableSlot0Table[2] = {{0xc51a0799, gFileTableSlot0Tables0, 0x4, 0},
                                           {FILE_TABLE_ENTRY_END_FILE_ID, 0, 1, 0}};
 EntryTableRow gKoopaEntryTables2Rows[3] = {{&gFileTableSlot17Tables0Entry20, 3, 0},
                                            {&gFileTableSlot17Tables0Entry21, 3, 0},
@@ -317,12 +317,12 @@ OamSourceEntry *gGoombaDrawEntries[34] = {
     &data_ov011_0212ead8, data_ov011_0212ed30,  data_ov011_0212ed40,  data_ov011_0212ed50,  data_ov011_0212ed60,
     gGoombaDrawEntry30,   gGoombaDrawEntry31,   gGoombaDrawEntry32,   gGoombaDrawEntry33};
 FileTableEntry gFileTableSlot9Table[10] = {
-    {0xc50d06a8, gFileTableSlot9Tables0, 0x13, 0x0}, {0xc50a06a2, data_ov011_0212eef4, 0x8, 0x0},
+    {0xc50d06a8, gFileTableSlot9Tables0, 0x13, 0x0}, {0xc50a06a2, gFileTableSlot9Tables1, 0x8, 0x0},
     {0xc51106b2, gFileTableSlot9Tables2, 0x6, 0x0},  {0xc51006b1, gFileTableSlot9Tables3, 0x5, 0x0},
     {0xc509069b, gFirstPartsFrameEntries, 0x2, 0x0}, {0xc502068b, gFileTableSlot9Tables5, 0x17, 0x0},
     {0xc501068a, gFileTableSlot9Tables6, 0x20, 0x0}, {0xc50c06a3, gFileTableSlot9Tables7, 0x15, 0x0},
     {0xc51306bc, gFileTableSlot9Tables8, 0x8, 0x0},  {FILE_TABLE_ENTRY_END_FILE_ID, 0x0, 0x1, 0x0}};
-OamSourceEntry *data_ov011_0212f3e4[42] = {
+OamSourceEntry *gFileTableSlot17Tables0[42] = {
     &gFileTableSlot17Tables0Entry0,  &gFileTableSlot17Tables0Entry1,  &gFileTableSlot17Tables0Entry2,
     &gFileTableSlot17Tables0Entry3,  &gFileTableSlot17Tables0Entry4,  &gFileTableSlot17Tables0Entry5,
     &gFileTableSlot17Tables0Entry6,  &gFileTableSlot17Tables0Entry7,  &gFileTableSlot17Tables0Entry8,
@@ -354,31 +354,31 @@ OamSourceEntry gFileTableSlot0Tables0Entry2[28] = {
     {0xa1b00018, 0x9}, {0x81b00000, 0xd}, {0x81b000e0, 0xd},       {0x81b000c8, 0x9}, {0x81900000, 0x1},
     {0x819000e0, 0x1}, {0xa1900018, 0x5}, {0x819000c8, 0xffff0005}};
 FileTableSlot gFileTableSlots[29] = {{gFileTableSlot0Table, 0},
-                                     {&data_ov054_0216fb90, 0},
-                                     {&data_ov054_0216fbb0, 0},
+                                     {&gFileTableSlot1Table, 0},
+                                     {&gFileTableSlot2Table, 0},
                                      {gFileTableSlot3Table, 0},
                                      {gFileTableSlot4Table, 0},
                                      {gFileTableSlot5Table, 0},
-                                     {&data_ov054_0216fd10, 0},
-                                     {&data_ov054_0216fbd0, 0},
+                                     {&gFileTableSlot6Table, 0},
+                                     {&gFileTableSlot7Table, 0},
                                      {gFileTableSlot8Table, 0},
                                      {gFileTableSlot9Table, 0},
-                                     {&data_ov054_0216fe94, 0},
+                                     {&gFileTableSlot10Table, 0},
                                      {gFileTableSlot11Table, 0},
-                                     {&data_ov054_0216fdd4, 0},
-                                     {&data_ov054_0216fe04, 0},
+                                     {&gFileTableSlot12Table, 0},
+                                     {&gFileTableSlot13Table, 0},
                                      {gFileTableSlot14Table, 0},
                                      {gFileTableSlot15Table, 0},
                                      {gFileTableSlot16Table, 0},
                                      {gFileTableSlot17Table, 0},
-                                     {&data_ov054_0216fbf0, 0},
-                                     {&data_ov054_0216fc10, 0},
-                                     {&data_ov054_0216fc90, 0},
-                                     {&data_ov054_0216fcf0, 0},
-                                     {&data_ov054_0216fb50, 0},
-                                     {&data_ov054_0216fb70, 0},
-                                     {&data_ov054_0216fc50, 0},
-                                     {&data_ov054_0216fcb0, 0},
-                                     {&data_ov054_0216fcd0, 0},
-                                     {&data_ov054_0216fd30, 0},
+                                     {&gFileTableSlot18Table, 0},
+                                     {&gFileTableSlot19Table, 0},
+                                     {&gFileTableSlot20Table, 0},
+                                     {&gFileTableSlot21Table, 0},
+                                     {&gFileTableSlot22Table, 0},
+                                     {&gFileTableSlot23Table, 0},
+                                     {&gFileTableSlot24Table, 0},
+                                     {&gFileTableSlot25Table, 0},
+                                     {&gFileTableSlot26Table, 0},
+                                     {&gFileTableSlot27Table, 0},
                                      {NULL, 0}};

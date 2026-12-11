@@ -17,7 +17,7 @@
 #include "code_02066e98.h"
 #include "main/input_repeat.h"
 
-u32 data_ov008_020ee340;
+u32 gSaveSlotSceneBgPaletteSource;
 
 inline Vector::Vector() {}
 inline CameraProcess::~CameraProcess() {}
@@ -59,7 +59,7 @@ s32 SaveSlotScene::TryInitOnCreate() {
     reg_G2_BG1OFS = 0;
     MIi_CpuClearFast(0, G2_GetBG1ScrPtr(), 0x800);
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
-    GXS_LoadBGPltt(&data_ov008_020ee340, 0, 2);
+    GXS_LoadBGPltt(&gSaveSlotSceneBgPaletteSource, 0, 2);
     G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 0x3f, -16);
     mUnk_64 = 0;
     mSelectedIndex = 0;

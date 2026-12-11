@@ -686,7 +686,7 @@ _ZTV5SHana kind:data(word[22]) addr:0x020db0bc
 @2005 kind:data(any) addr:0x020db12c local
 gTtlBirdRecord kind:data(any) addr:0x020db134
 _ZTV7TtlBird kind:data(word[22]) addr:0x020db140
-data_ov009_020db198 kind:data(any) addr:0x020db198
+gFileTableSlot5Tables0 kind:data(any) addr:0x020db198
 gFileTableSlot4Table kind:data(any) addr:0x020db1a4
 gFileTableSlot5Table kind:data(any) addr:0x020db1c4
 gFileTableSlot5Tables0Entry0 kind:data(any) addr:0x020db1e4
@@ -727,13 +727,13 @@ gFileTableSlot4Tables0Entry4 kind:data(any) addr:0x020db9f4
 gFileTableSlot4Tables0Entry0 kind:data(any) addr:0x020db9fc
 gFileTableSlot4Tables0Entry1 kind:data(any) addr:0x020dba14
 gFileTableSlot4Tables0Entry2 kind:data(any) addr:0x020dba2c
-data_ov009_020dba4c kind:data(any) addr:0x020dba4c
+gFileTableSlot4Tables0 kind:data(any) addr:0x020dba4c
 gFileTableSlot4Tables0Entry3 kind:data(any) addr:0x020dba70
 gFileTableSlot4Tables0Entry5 kind:data(any) addr:0x020dba98
 gFileTableSlot4Tables0Entry6 kind:data(word[34]) addr:0x020dbae8
 gIsMenuSelectionConfirmed kind:bss(size=0x1) addr:0x020dbb80
 gMenuSelected kind:bss(size=0x1) addr:0x020dbb84
-data_ov009_020dbb88 kind:bss addr:0x020dbb88
+gTitleMenuBgPaletteSource kind:bss addr:0x020dbb88
 _ZGVv1$3814 kind:bss addr:0x020dbb8c local
 _ZGVv1$4253 kind:bss addr:0x020dbb90 local
 _ZGVv1$5069 kind:bss addr:0x020dbb94 local

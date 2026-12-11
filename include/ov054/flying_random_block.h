@@ -10,7 +10,7 @@ void ResolveFlyingRandomTopContact(FlyingRandomBlock *flyingRandomBlock, SlotPla
 void ResolveFlyingRandomBottomContact(FlyingRandomBlock *flyingRandomBlock, SlotPlayer *slotPlayer);
 
 extern const s32 gFlyingRandomHoldTimerStartValues[3];
-extern const Vec3 data_ov054_0216c198;
+extern const Vec3 gFlyingRandomWallSideBounds;
 extern const TileBoundsRecord gFlyingRandomSideBounds;
 extern const TileBoundsRecord gFlyingRandomUndersideBounds;
 extern const TileBoundsRecord gFlyingRandomTopBounds;

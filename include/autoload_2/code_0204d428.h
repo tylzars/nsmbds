@@ -16,7 +16,7 @@ void SetAndMovePlayerVolume(s32 volume, s32 steps);
 }
 #endif
 
-extern const char *const data_0208027c[6];
+extern const char *const gLoopProcNames[6];
 extern char gLoopProcNameDraw[];
 extern char gLoopProcNameDelete[];
 extern char gLoopProcNameCreate[];

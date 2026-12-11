@@ -63,7 +63,7 @@ public:
 
 extern const EntryMenuRow gEntryTable[];
 extern u8 gSlotCharacterPairs[][2];
-extern s32 data_ov002_020cd300;
+extern s32 gSlotPowerSetting;
 extern s32 gSlotSetupIndex;
 extern const u8 gChoiceBits[];
 extern u8 gEntryMenuProcessSlotMaskTable[];

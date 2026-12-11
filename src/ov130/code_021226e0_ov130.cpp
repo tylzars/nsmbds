@@ -111,7 +111,7 @@ s32 gSelectedEntryGroup;
 s32 gPickedPlainEntryKind;
 s32 gCurrentEntryIndex;
 s32 gSelectedLevel;
-u16 data_ov130_021395ec;
+u16 gPickedObjectId;
 PlainEntryCell gPickedPlainEntryCell;
 s32 data_ov130_021395fc;
 

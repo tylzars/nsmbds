@@ -593,22 +593,22 @@ extern s32 gRisingPenaltyRiseSecondEntries[];
 extern s32 gRisingPenaltyRiseFirstEntries[];
 extern RisingPenaltyEntries gRisingPenaltyEntries;
 
-extern void *data_ov127_020b4a34[];
+extern void *gRisingTargetParticleEntries[];
 extern s32 data_ov127_020b4a38[];
 extern s32 data_ov127_020b4a40[];
 extern s32 data_ov127_020b4a48[];
 extern s32 data_ov127_020b4a50[];
 extern s32 data_ov127_020b4a58[];
-extern void *data_ov127_020b4a60[];
+extern void *gParticlePoolEntriesByImage[];
 
-extern void *data_ov127_020b4a70;
+extern void *gPileTargetEntries;
 extern s32 data_ov127_020b4a74[];
 
 extern s32 data_ov127_020b4a84[];
 extern s32 data_ov127_020b4a8c[];
 extern s32 data_ov127_020b4a94[];
 extern s32 data_ov127_020b4a9c[];
-extern void *data_ov127_020b4aa4[];
+extern void *gPileEntriesByIndexMod4[];
 
 extern s32 gDraggedActor2Entries[];
 extern s32 gDraggedActor0Entries[];
@@ -657,17 +657,17 @@ extern s32 gFallerEntry[];
 
 extern void *data_ov127_020b53c8;
 extern s32 data_ov127_020b53cc[];
-extern s32 data_ov127_020b53d4[];
-extern s32 data_ov127_020b53dc[];
-extern s32 data_ov127_020b53e4[];
-extern s32 data_ov127_020b53ec[];
+extern s32 gTrailSequenceTable1Row3OamEntries[];
+extern s32 gTrailSequenceTable1Row4OamEntries[];
+extern s32 gTrailSequenceTable1Row0OamEntries[];
+extern s32 gTrailSequenceTable1Row2OamEntries[];
 extern s32 gTrailSequence0Row1Entries[];
-extern s32 data_ov127_020b53fc[];
-extern s32 data_ov127_020b5404[];
-extern s32 data_ov127_020b540c[];
-extern s32 data_ov127_020b5414[];
-extern s32 data_ov127_020b541c[];
-extern s32 data_ov127_020b5424[];
+extern s32 gTrailSequenceTable1Row1OamEntries[];
+extern s32 gTrailSequenceTable4Row4OamEntries[];
+extern s32 gTrailSequenceTable4Row3OamEntries[];
+extern s32 gTrailSequenceTable4Row2OamEntries[];
+extern s32 gTrailSequenceTable4Row1OamEntries[];
+extern s32 gTrailSequenceTable4Row0OamEntries[];
 extern s32 gTrailSequence3Row1Entries[];
 extern FrameSequenceRow gTrailSequenceTable3Rows[];
 extern FrameSequenceRow gTrailSequenceTable0Rows[];

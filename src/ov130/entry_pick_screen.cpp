@@ -636,7 +636,7 @@ void EntryPickScreen::UpdateCellPick() {
     gPickedRecordIndex = recordIndex;
     gNextObjectId = gEntryCellRecords[recordIndex].mObjectId;
     QueueNextObjectArchiveLoad();
-    data_ov130_021395ec = gEntryCellRecords[gPickedRecordIndex].mObjectId;
+    gPickedObjectId = gEntryCellRecords[gPickedRecordIndex].mObjectId;
     gFirstTextIndex = gEntryCellRecords[gPickedRecordIndex].mFirstTextIndex;
     gSecondTextIndex = gEntryCellRecords[gPickedRecordIndex].mSecondTextIndex;
     gPickedTableIndex = gEntryCellRecords[gPickedRecordIndex].mTableIndex;

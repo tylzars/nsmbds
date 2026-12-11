@@ -17,8 +17,8 @@ static inline BOOL IsPlayerGiant(SlotPlayer *slotPlayer) {
 
 inline Vector::Vector() {}
 
-extern "C" const ColliderParams data_ov010_02121e0c = {0, 0x10000, 0x4000, 0x8000, 4, 0, 1, 0, 0, NULL};
-extern "C" const ColliderParams data_ov010_02121e28 = {0, 0x10000, 0x8000, 0x4000, 4, 0, 1, 0, 0, NULL};
+extern "C" const ColliderParams gThirdKindAbsAngle2000To6000Params = {0, 0x10000, 0x4000, 0x8000, 4, 0, 1, 0, 0, NULL};
+extern "C" const ColliderParams gThirdKindAbsAngleOutsideParams = {0, 0x10000, 0x8000, 0x4000, 4, 0, 1, 0, 0, NULL};
 extern "C" const BoundsRect gThirdKindBoundsRect = {0, 0x10000, 0x10000, 0x10000};
 extern "C" const s32 gThirdKindVelocityXs[2] = {0x1400, -0x1400};
 
@@ -111,9 +111,9 @@ BOOL ModelProjectile::ApplyThirdKindContact() {
         angle = -angle;
     }
     if ((u32) (angle - 0x2000) <= 0x4000) {
-        colliderBits = collider->RecordContactsAtPosition(&mPos, &data_ov010_02121e0c, 0, 0);
+        colliderBits = collider->RecordContactsAtPosition(&mPos, &gThirdKindAbsAngle2000To6000Params, 0, 0);
     } else {
-        colliderBits = collider->RecordContactsAtPosition(&mPos, &data_ov010_02121e28, 0, 0);
+        colliderBits = collider->RecordContactsAtPosition(&mPos, &gThirdKindAbsAngleOutsideParams, 0, 0);
     }
     if ((colliderBits & 1) != 0) {
         SlotPlayer *object = GetContactSlotPlayer(collider);

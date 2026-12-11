@@ -7,7 +7,7 @@ OamSourceEntry gFileTableSlot4Tables0Entry1[3] = {{0xc1d040f0, 0x12}, {0x801000f
 OamSourceEntry gFileTableSlot4Tables0Entry0[3] = {{0xc1dc00e0, 0x1000}, {0x401c80e0, 0x1010}, {0x401c8000, 0xffff1011}};
 OamSourceEntry gFileTableSlot4Tables0Entry2[4] = {
     {0xc1a000e0, 0x1f}, {0xc1e000e0, 0x2f}, {0xc02000e0, 0x3f}, {0xc06080e0, 0xffff004f}};
-OamSourceEntry *data_ov009_020dba4c[9] = {
+OamSourceEntry *gFileTableSlot4Tables0[9] = {
     gFileTableSlot4Tables0Entry0, gFileTableSlot4Tables0Entry1, gFileTableSlot4Tables0Entry2,
     gFileTableSlot4Tables0Entry3, gFileTableSlot4Tables0Entry4, gFileTableSlot4Tables0Entry5,
     gFileTableSlot4Tables0Entry6, gFileTableSlot4Tables0Entry7, data_ov009_020db9e4};

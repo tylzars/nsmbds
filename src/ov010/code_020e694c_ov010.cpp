@@ -36,16 +36,16 @@ extern "C" const s32 gFirstKindVelocityXStages[2] = {1, 0};
 TileContact gModelProjectileContact;
 extern "C" const s32 gFirstKindVelocityYPerCall[2] = {-0x100, 0x100};
 extern "C" const BoundsRect gFirstKindBoundsRect = {0, 0x8000, 0x40000, 0x8000};
-extern "C" const ColliderParams data_ov010_02121da0 = {0x4000, 0x7000, 0x4000, 0xd000, 4,
-                                                       0,      0x11,   0,      0,      func_ov010_020e7ac4};
+extern "C" const ColliderParams gFirstKindAngleAbove4000Params = {0x4000, 0x7000, 0x4000, 0xd000, 4,
+                                                                  0,      0x11,   0,      0,      func_ov010_020e7ac4};
 LineAttachment gModelProjectilePlacement;
-extern "C" const ColliderParams data_ov010_02121d4c = {0, 0xd000, 0x8000, 0x3000, 4,
-                                                       0, 0x11,   0,      0,      func_ov010_020e7ac4};
+extern "C" const ColliderParams gFirstKindAngle0To4000Params = {0, 0xd000, 0x8000, 0x3000, 4,
+                                                                0, 0x11,   0,      0,      func_ov010_020e7ac4};
 ModelProjectilePool *gModelProjectilePool;
-extern "C" const ColliderParams data_ov010_02121d68 = {0, 0x1000, 0x8000, 0x3000, 4,
-                                                       0, 0x11,   0,      0,      func_ov010_020e7ac4};
-extern "C" const ColliderParams data_ov010_02121d84 = {-0x4000, 0x7000, 0x4000, 0xd000, 4,
-                                                       0,       0x11,   0,      0,      func_ov010_020e7ac4};
+extern "C" const ColliderParams gFirstKindAngleBelowMinus4000Params = {0, 0x1000, 0x8000, 0x3000, 4,
+                                                                       0, 0x11,   0,      0,      func_ov010_020e7ac4};
+extern "C" const ColliderParams gFirstKindAngleMinus4000To0Params = {
+    -0x4000, 0x7000, 0x4000, 0xd000, 4, 0, 0x11, 0, 0, func_ov010_020e7ac4};
 Collider gModelProjectileCollider;
 ModelProjectileFn gKindSetupTable[5] = {&ModelProjectile::SetupFirstKind, &ModelProjectile::SetupSecondKind,
                                         &ModelProjectile::SetupThirdKind, &ModelProjectile::SetupFourthKind,
@@ -125,13 +125,13 @@ BOOL ModelProjectile::ApplyFirstKindContact() {
     u16 colliderBits;
     s16 angle = mRotation.mAngleX;
     if (angle >= 0 && angle <= 0x4000) {
-        colliderBits = collider->RecordContactsAtPosition(&mPos, &data_ov010_02121d4c, 0, 0);
+        colliderBits = collider->RecordContactsAtPosition(&mPos, &gFirstKindAngle0To4000Params, 0, 0);
     } else if (angle < -0x4000) {
-        colliderBits = collider->RecordContactsAtPosition(&mPos, &data_ov010_02121d68, 0, 0);
+        colliderBits = collider->RecordContactsAtPosition(&mPos, &gFirstKindAngleBelowMinus4000Params, 0, 0);
     } else if (angle > 0x4000) {
-        colliderBits = collider->RecordContactsAtPosition(&mPos, &data_ov010_02121da0, 0, 0);
+        colliderBits = collider->RecordContactsAtPosition(&mPos, &gFirstKindAngleAbove4000Params, 0, 0);
     } else {
-        colliderBits = collider->RecordContactsAtPosition(&mPos, &data_ov010_02121d84, 0, 0);
+        colliderBits = collider->RecordContactsAtPosition(&mPos, &gFirstKindAngleMinus4000To0Params, 0, 0);
     }
     if ((colliderBits & 1) != 0) {
         if (IsColliderOffViewTop(mPos.y, collider, collider->mContactSlot) != 0) {

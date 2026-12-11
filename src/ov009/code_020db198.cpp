@@ -1,10 +1,10 @@
 #include "ov009/data_ov009.h"
 
-OamSourceEntry *data_ov009_020db198[3] = {gFileTableSlot5Tables0Entry0, gFileTableSlot5Tables0Entry1,
-                                          gFileTableSlot5Tables0Entry2};
-FileTableEntry gFileTableSlot4Table[2] = {{0x7a2, data_ov009_020dba4c, 8, 0},
+OamSourceEntry *gFileTableSlot5Tables0[3] = {gFileTableSlot5Tables0Entry0, gFileTableSlot5Tables0Entry1,
+                                             gFileTableSlot5Tables0Entry2};
+FileTableEntry gFileTableSlot4Table[2] = {{0x7a2, gFileTableSlot4Tables0, 8, 0},
                                           {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
-FileTableEntry gFileTableSlot5Table[2] = {{0x777, data_ov009_020db198, 3, 0},
+FileTableEntry gFileTableSlot5Table[2] = {{0x777, gFileTableSlot5Tables0, 3, 0},
                                           {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
 OamSourceEntry gFileTableSlot5Tables0Entry0[6] = {{0xc1c040e8, 0x3000}, {0xc00040e8, 0x3008}, {0x81c04008, 0x3010},
                                                   {0x81e04008, 0x3012}, {0x80004008, 0x3014}, {0x80204008, 0xffff3016}};

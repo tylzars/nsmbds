@@ -8,7 +8,8 @@
 
 FileTableEntry gFileTableSlot8Table[2] = {{0xc00f0798, gFileTableSlot8Tables0, 0x19, 0},
                                           {FILE_TABLE_ENTRY_END_FILE_ID, 0, 1, 0}};
-FileTableEntry gFileTableSlot3Table[2] = {{0x78d, data_ov052_0215c3d4, 3, 0}, {FILE_TABLE_ENTRY_END_FILE_ID, 0, 1, 0}};
+FileTableEntry gFileTableSlot3Table[2] = {{0x78d, gFileTableSlot3Tables0, 3, 0},
+                                          {FILE_TABLE_ENTRY_END_FILE_ID, 0, 1, 0}};
 OamSourceEntry gDigit7OamEntries[1] = {{0x40000000, 0xffff1007}};
 OamSourceEntry data_ov052_0215c4a0[1] = {{0x40000000, 0xffff1002}};
 OamSourceEntry gDigit5OamEntries[1] = {{0x40000000, 0xffff1005}};

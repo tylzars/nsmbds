@@ -2305,7 +2305,7 @@ inline TitleMenuFn TitleMenu::GetAdvanceSingleSlotSlideIn() {
     return &TitleMenu::AdvanceSingleSlotSlideIn;
 }
 
-u16 data_ov009_020dbb88[2];
+u16 gTitleMenuBgPaletteSource[2];
 inline TitleLogoPartFn TitleLogoPart::GetFirstStartSlide() {
     return &TitleLogoPart::FirstStartSlide;
 }
@@ -2516,10 +2516,10 @@ void TitleMenu::DrawButtonRows() {
     touchedRectIndex = RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]);
     rowImage = mButtonRowsSelected != 0;
     firstButtonOffset = mFirstButtonOffset;
-    AddSubOamEntriesAtEntryPos(2, data_ov054_0216e3cc, 0, rowImage, 0, 0, 0, NULL, 0, firstButtonOffset, 0);
+    AddSubOamEntriesAtEntryPos(2, gFirstRowEntriesAtEntryPos2, 0, rowImage, 0, 0, 0, NULL, 0, firstButtonOffset, 0);
     AddSubOamEntriesAtEntryPos(gFirstRowLevelEntryIndices[mFirstRowLevel], gFirstRowLevelSourceEntries[mFirstRowLevel],
                                0, rowImage, 0, 0, 0, NULL, 0, firstButtonOffset, 0);
-    AddSubOamEntriesAtEntryPos(0, data_ov054_0216e5c4, 0, rowImage, 0, 0, 0, NULL, 0, firstButtonOffset, 0);
+    AddSubOamEntriesAtEntryPos(0, gFirstRowEntriesAtEntryPos0, 0, rowImage, 0, 0, 0, NULL, 0, firstButtonOffset, 0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && touchedRectIndex == 2) || (i == 1 && touchedRectIndex == 3) ||
             (mButtonRowsSelected == 0 &&
@@ -2548,9 +2548,9 @@ void TitleMenu::DrawButtonRows() {
             entryImage = 0;
         }
     }
-    AddSubOamEntriesAtEntryPos(9, data_ov054_0216e40c, 0, entryImage, 0, 0, 0, NULL, 0, buttonOffsetSum, 0);
+    AddSubOamEntriesAtEntryPos(9, gSecondRowEntriesAtEntryPos9, 0, entryImage, 0, 0, 0, NULL, 0, buttonOffsetSum, 0);
     rowImage = mButtonRowsSelected != 1;
-    AddSubOamEntriesAtEntryPos(6, data_ov054_0216e49c, 0, rowImage, 0, 0, 0, NULL, 0, buttonOffsetSum, 0);
+    AddSubOamEntriesAtEntryPos(6, gSecondRowEntriesAtEntryPos6, 0, rowImage, 0, 0, 0, NULL, 0, buttonOffsetSum, 0);
     for (i = 0; i < 2; i++) {
         AddSubOamEntriesAtEntryPos(gSecondRowFlagButtonEntryIndices[mSecondRowFlag][i],
                                    gSecondRowFlagButtonSourceEntries[i], 0, rowImage, 0, 0, 0, NULL, 0, buttonOffsetSum,
@@ -2558,7 +2558,7 @@ void TitleMenu::DrawButtonRows() {
     }
     AddSubOamEntriesAtEntryPos(gSecondRowFlagEntryIndices[mSecondRowFlag], gSecondRowFlagSourceEntries[mSecondRowFlag],
                                0, rowImage, 0, 0, 0, NULL, 0, buttonOffsetSum, 0);
-    AddSubOamEntriesAtEntryPos(1, data_ov054_0216e674, 0, rowImage, 0, 0, 0, NULL, 0, buttonOffsetSum, 0);
+    AddSubOamEntriesAtEntryPos(1, gSecondRowEntriesAtEntryPos1, 0, rowImage, 0, 0, 0, NULL, 0, buttonOffsetSum, 0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && touchedRectIndex == 4) || (i == 1 && touchedRectIndex == 5) ||
             (mButtonRowsSelected == 1 &&
@@ -2583,7 +2583,7 @@ void TitleMenu::DrawButtonRows() {
     } else {
         entryImage = 1;
     }
-    AddSubOamEntriesAtEntryPos(0x12, data_ov054_0216e4cc, 0, entryImage, 0, 0, 0, NULL, 0, entryOffset,
+    AddSubOamEntriesAtEntryPos(0x12, gThirdRowEntries, 0, entryImage, 0, 0, 0, NULL, 0, entryOffset,
                                mLastEntrySlideOffsetY + entryOffset);
 }
 
@@ -2833,7 +2833,7 @@ void TitleSequence::InitVramLoadFilesAndEnterState(TitleMenu *titleMenu) {
     NNS_GfdInitFrmPlttVramManager(0x10000, 1);
     GX_SetGraphicsMode(1, 5, 1);
     reg_GX_POWCNT |= 0x8000;
-    GX_LoadBGPltt(data_ov009_020dbb88, 0, 2);
+    GX_LoadBGPltt(gTitleMenuBgPaletteSource, 0, 2);
     gDispcntLayerBits = 31;
     mFirstCharacterIndex = 0;
     if (gTitleMenu->mCreationParam != 0) {

@@ -11,9 +11,9 @@ public:
     virtual ~UnkStruct_02126bf4() {}
 };
 
-extern const TileBoundsRecord data_ov010_02121e44;
-extern const TileBoundsRecord data_ov010_02121e50;
-extern const TileBoundsRecord data_ov010_02121e5c;
+extern const TileBoundsRecord gModelProjectileSideBounds;
+extern const TileBoundsRecord gModelProjectileUndersideBounds;
+extern const TileBoundsRecord gModelProjectileTopBounds;
 extern const BoundsRect gFourthKindBoundsRect;
 extern const ColliderParams gFourthKindColliderParams;
 extern const BoundsRect gFifthKindBoundsRect;

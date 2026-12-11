@@ -700,7 +700,7 @@ gInitialQuaternion kind:data(any) addr:0x021395d0
 gIsValueTableWriteRequested kind:bss(size=0x1) addr:0x021395e0
 gPickedLevelImageGroupPlusOne kind:bss(size=0x1) addr:0x021395e4
 data_ov130_021395e8 kind:bss(size=0x1) addr:0x021395e8
-data_ov130_021395ec kind:bss(size=0x2) addr:0x021395ec
+gPickedObjectId kind:bss(size=0x2) addr:0x021395ec
 gSelectedEntryGroup kind:bss addr:0x021395f0
 gPickedPlainEntryKind kind:bss addr:0x021395f4
 gCurrentEntryIndex kind:bss addr:0x021395f8

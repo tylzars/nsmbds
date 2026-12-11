@@ -2,10 +2,10 @@
 
 extern "C" OamSourceEntry gBoxContentPower1Entry = {0xc1e000e0, 0xffff9088};
 extern "C" OamSourceEntry gBoxContentPower5Entry = {0xc1e000e0, 0xffffd148};
-extern "C" OamSourceEntry data_ov054_0216f16c = {0x1f800f8, 0xffff01f8};
+extern "C" OamSourceEntry gDecimalDigitEntryList47 = {0x1f800f8, 0xffff01f8};
 extern "C" OamSourceEntry gBoxContentPower2Entry = {0xc1e000e0, 0xffffa0c8};
 extern "C" OamSourceEntry gRememberedMarkerEntry = {0x81f380e0, 0xffff11e8};
-extern "C" OamSourceEntry data_ov054_0216f12c = {0x41f800f8, 0xffff11c4};
+extern "C" OamSourceEntry gDecimalDigitEntryList38 = {0x41f800f8, 0xffff11c4};
 extern "C" OamSourceEntry gBoxContentPower4Entry = {0x81f000f0, 0xffffc188};
 extern "C" OamSourceEntry gBoxContentPower3Entry = {0xc1e000e0, 0xffffb108};
 extern "C" OamSourceEntry gCollectibleEntry = {0x81f000f0, 0xffff51b4};
@@ -100,7 +100,7 @@ extern "C" OamSourceEntry *gDecimalDigitEntryLists[48] = {gDecimalDigit0Entries,
                                                           gBoxContentPower0Entries,
                                                           gBoxHintEntries,
                                                           &gCollectibleEntry,
-                                                          &data_ov054_0216f12c,
+                                                          &gDecimalDigitEntryList38,
                                                           gBoxFrameEntriesNoLink,
                                                           gProgressMarkerEntriesCharacterZero,
                                                           gProgressMarkerEntriesCharacterOne,
@@ -109,4 +109,4 @@ extern "C" OamSourceEntry *gDecimalDigitEntryLists[48] = {gDecimalDigit0Entries,
                                                           gWorldAndNodeKind11Entries,
                                                           &gRememberedMarkerEntry,
                                                           gStuckWatchEntries,
-                                                          &data_ov054_0216f16c};
+                                                          &gDecimalDigitEntryList47};

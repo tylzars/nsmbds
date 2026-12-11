@@ -181,12 +181,12 @@ Process *CreateContentBlock(void);
 
 void RecordSlotOrReverseVelocityX(Collider *self, Collider *other);
 
-extern const s32 data_ov010_02121408[2];
-extern const s32 data_ov010_02121410[2];
-extern const s32 data_ov010_02121418[2];
-extern const s32 data_ov010_02121420[2];
-extern const s32 data_ov010_02121428[2];
-extern const s32 data_ov010_02121430[2];
+extern const s32 gContentBlockTripleSoundObjectY[2];
+extern const s32 gContentBlockTripleEmitterY[2];
+extern const s32 gContentBlockTripleObjectY[2];
+extern const s32 gContentBlockObjectSideXByFacing[2];
+extern const s32 gContentBlockContentSideXByFacing[2];
+extern const s32 gContentBlockTripleSoundEmitterY[2];
 extern const u8 gPowerByTableIndex[8];
 extern const TileBoundsRecord gContentTopBounds;
 extern const TileBoundsRecord gContentUndersideBounds;

@@ -109,12 +109,12 @@ void RecordStrikerSlotAndStartBump(BumpingBlock *block, ReactiveObject *touching
 void RecordContactSlotAndMarkContent(BumpingBlock *block, ReactiveObject *touchingObject);
 void RecordContactSlotAndStrikeObject(BumpingBlock *block, ReactiveObject *touchingObject);
 
-extern const s32 data_ov010_02121438[2];
-extern const TileBoundsRecord data_ov010_02121440;
-extern const TileBoundsRecord data_ov010_0212144c;
-extern const u16 data_ov010_02121458[10];
-extern const ColliderParams data_ov010_0212146c;
-extern const s32 data_ov010_02121488[9];
+extern const s32 gContentBlockOrbitCenterXByFacing[2];
+extern const TileBoundsRecord gContentBlockTopBounds;
+extern const TileBoundsRecord gContentBlockUndersideBounds;
+extern const u16 gContentBlockTileValueByTileIndex[10];
+extern const ColliderParams gContentBlockColliderParams;
+extern const s32 gContentBlockEntryIndexByBlockKind[9];
 extern u8 gContentKindFlags[32];
 extern ContentBlockFn gBumpDownFuncEntry;
 extern ContentBlockFn gBumpUpFuncEntry;

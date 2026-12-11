@@ -15,26 +15,26 @@
 
 inline Vector::Vector() {}
 
-extern "C" const s32 data_ov010_02121418[2] = {0x10000, -0x10000};
-extern "C" const s32 data_ov010_02121420[2] = {0, -0xc000};
-extern "C" const s32 data_ov010_02121428[2] = {0x6000, -0x6000};
-extern "C" const s32 data_ov010_02121408[2] = {0x18000, -0xc000};
+extern "C" const s32 gContentBlockTripleObjectY[2] = {0x10000, -0x10000};
+extern "C" const s32 gContentBlockObjectSideXByFacing[2] = {0, -0xc000};
+extern "C" const s32 gContentBlockContentSideXByFacing[2] = {0x6000, -0x6000};
+extern "C" const s32 gContentBlockTripleSoundObjectY[2] = {0x18000, -0xc000};
 ProcessKindRecord gContentBlockRecord = {{CreateContentBlock, 0xf0, 0x2b}, 0};
-extern "C" const s32 data_ov010_02121410[2] = {0x18000, -0x8000};
-extern "C" const TileBoundsRecord data_ov010_02121440 = {0x80000000, 0, 0};
-extern "C" const TileBoundsRecord data_ov010_0212144c = {0x90080000, 0, 0x10000};
-extern "C" const s32 data_ov010_02121438[2] = {0x20000, -0x20000};
-extern "C" const s32 data_ov010_02121430[2] = {0x1a000, -0xa000};
-extern "C" const u16 data_ov010_02121458[10] = {1, 2, 0, 0, 1, 1, 3, 5, 0x11, 0};
+extern "C" const s32 gContentBlockTripleEmitterY[2] = {0x18000, -0x8000};
+extern "C" const TileBoundsRecord gContentBlockTopBounds = {0x80000000, 0, 0};
+extern "C" const TileBoundsRecord gContentBlockUndersideBounds = {0x90080000, 0, 0x10000};
+extern "C" const s32 gContentBlockOrbitCenterXByFacing[2] = {0x20000, -0x20000};
+extern "C" const s32 gContentBlockTripleSoundEmitterY[2] = {0x1a000, -0xa000};
+extern "C" const u16 gContentBlockTileValueByTileIndex[10] = {1, 2, 0, 0, 1, 1, 3, 5, 0x11, 0};
 u8 gContentKindFlags[32] = {1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1,
                             0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0};
-extern "C" const ColliderParams data_ov010_0212146c = {0, 0x8000, 0x9000, 0x9000, 4,
-                                                       0, 0x2d0,  0,      0,      StrikeObjectTouchingBlock};
+extern "C" const ColliderParams gContentBlockColliderParams = {0, 0x8000, 0x9000, 0x9000, 4,
+                                                               0, 0x2d0,  0,      0,      StrikeObjectTouchingBlock};
 ContentBlockFn gBumpUpFuncEntry = &ContentBlock::AdvanceBumpUp;
 ContentBlockFn gBumpDownFuncEntry = &ContentBlock::AdvanceBumpDown;
 ContentBlockFn data_ov010_02129358 = &ContentBlock::func_ov010_020cfdf0;
 ContentBlockFn gOrbitFuncEntry = &ContentBlock::AdvanceOrbit;
-extern "C" const s32 data_ov010_02121488[9] = {0, 5, 0, 0, 0, 0, 0, 0, 4};
+extern "C" const s32 gContentBlockEntryIndexByBlockKind[9] = {0, 5, 0, 0, 0, 0, 0, 0, 4};
 
 Process *CreateContentBlock(void) {
     return new ContentBlock();
@@ -183,11 +183,11 @@ void ContentBlock::CreateTripleEmittersAndObject() {
     if ((s8) rowIndex < 0) {
         mStrikeKind = 1;
     }
-    emitterPos.y += data_ov010_02121410[rowIndex];
+    emitterPos.y += gContentBlockTripleEmitterY[rowIndex];
     CreateEmitterAt(0x76, &emitterPos);
     CreateEmitterAt(0x77, &emitterPos);
     CreateEmitterAt(0x78, &emitterPos);
-    objectPos.y += data_ov010_02121418[rowIndex];
+    objectPos.y += gContentBlockTripleObjectY[rowIndex];
     CreateObjectByKind(0x21, 0, &objectPos);
 }
 
@@ -213,11 +213,11 @@ void ContentBlock::CreateTripleEmittersObjectAndSound() {
     if ((s8) rowIndex < 0) {
         mStrikeKind = 1;
     }
-    emitterPos.y += data_ov010_02121430[rowIndex];
+    emitterPos.y += gContentBlockTripleSoundEmitterY[rowIndex];
     CreateEmitterAt(0x76, &emitterPos);
     CreateEmitterAt(0x77, &emitterPos);
     CreateEmitterAt(0x78, &emitterPos);
-    objectPos.y += data_ov010_02121408[rowIndex];
+    objectPos.y += gContentBlockTripleSoundObjectY[rowIndex];
     CreateObjectByKind(0x26, 0, &objectPos);
     StartSoundIdStacked(SE_EMY_TERESA, &mPos);
 }
@@ -225,7 +225,7 @@ void ContentBlock::CreateTripleEmittersObjectAndSound() {
 void ContentBlock::CreateContentToFacingSide() {
     u32 contentParams = mCreationParam & 0x80ffff7f;
     Vector position(mPos);
-    position.x += data_ov010_02121428[mFacing];
+    position.x += gContentBlockContentSideXByFacing[mFacing];
     position.y += 0xc000;
     CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, contentParams | 0x40000000, &position, NULL, NULL, NULL);
     StartSoundIdStacked(SE_EMY_TERESA, &mPos);
@@ -237,7 +237,7 @@ void ContentBlock::CreateObjectToFacingSide() {
     position.x = blockHorizontal;
     position.y = mPos.y;
     position.z = mPos.z;
-    position.x = blockHorizontal + data_ov010_02121420[mFacing];
+    position.x = blockHorizontal + gContentBlockObjectSideXByFacing[mFacing];
     position.y += 0x1c000;
     CreateWithStartValues(PROCESS_KIND_COIN, mFacing << 28 | 10, &position, NULL, NULL, NULL);
 }
@@ -273,7 +273,7 @@ void ContentBlock::FinishBump() {
         tileIndex = 0;
     }
     gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12),
-                                          data_ov010_02121458[tileIndex], mUnk_41a);
+                                          gContentBlockTileValueByTileIndex[tileIndex], mUnk_41a);
     s32 currentContentKind = mContentKind;
     if (currentContentKind == 15) {
         return;
@@ -419,7 +419,7 @@ BOOL ContentBlock::AdvanceOrbit() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mOrbitCenter.mX = mPos.x + data_ov010_02121438[mFacing];
+        mOrbitCenter.mX = mPos.x + gContentBlockOrbitCenterXByFacing[mFacing];
         mOrbitCenter.mY = mPos.y;
         mOrbitAngle = 0;
         mOrbitSweep = 0;
@@ -489,7 +489,7 @@ s32 ContentBlock::TryInitOnCreate() {
     if (creatorDeltaX >= 0x8000) {
         mUnk_509 = 0;
     }
-    mMainTileContact.SetBoundsFromObject(this, NULL, &data_ov010_0212144c, NULL, NULL);
+    mMainTileContact.SetBoundsFromObject(this, NULL, &gContentBlockUndersideBounds, NULL, NULL);
     mMainTileContact.mOwnerSlot = mCreatorSlot;
     mPos.x = mPos.x + 0x8000;
     mPos.y = mPos.y - 0x10000;
@@ -521,7 +521,7 @@ s32 ContentBlock::TryInitOnCreate() {
         }
     }
     if (startsBumpDown != 0) {
-        mMainTileContact.SetBoundsFromObject(this, &data_ov010_02121440, NULL, NULL, NULL);
+        mMainTileContact.SetBoundsFromObject(this, &gContentBlockTopBounds, NULL, NULL, NULL);
         SetCurrentFunc(&gBumpDownFuncEntry);
     } else if (mMovementKind == 1) {
         SetCurrentFunc(&gOrbitFuncEntry);
@@ -548,7 +548,7 @@ s32 ContentBlock::TryInitOnCreate() {
     mBounds.mDepthFilter = BOUNDS_DEPTH_FILTER_ANY;
     mBounds.mUnk_60 = 0x5002f;
     mBounds.AddToList();
-    mCollider.SetupCollider(this, &data_ov010_0212146c, 0);
+    mCollider.SetupCollider(this, &gContentBlockColliderParams, 0);
     mCollider.AddToColliderList();
     ContentBlock::DrawObject();
     return 1;
@@ -576,7 +576,7 @@ s32 ContentBlock::DrawObject() {
     Rotation rotationCopy(mRotation);
     CallWrapPositionFunc(&drawPos, &rotationCopy, 1);
     s32 rowOffset;
-    s32 entryIndex = data_ov010_02121488[mBlockKind];
+    s32 entryIndex = gContentBlockEntryIndexByBlockKind[mBlockKind];
     if (entryIndex == 0) {
         entryIndex = gQuarterFrameIndex;
     }

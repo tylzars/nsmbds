@@ -734,7 +734,7 @@ gWorld7Node13Exits kind:data(any) addr:0x020e5b38
 gWorld8Node17Exits kind:data(any) addr:0x020e5b48
 gWorld8Node18Exits kind:data(any) addr:0x020e5b50
 gWorld8Node15Exits kind:data(any) addr:0x020e5b58
-data_ov008_020e5b60 kind:data(any) addr:0x020e5b60
+gWorld8ScriptPair3 kind:data(any) addr:0x020e5b60
 gWorld8Node16Exits kind:data(any) addr:0x020e5b68
 gWorld5Node14Exits kind:data(any) addr:0x020e5b70
 gWorld4Node15Exits kind:data(any) addr:0x020e5b78
@@ -794,7 +794,7 @@ gWorld4Node16Exits kind:data(any) addr:0x020e5d18
 gWorld5Node20Exits kind:data(any) addr:0x020e5d28
 gWorld1Node10Exits kind:data(any) addr:0x020e5d30
 gWorld2Node15Exits kind:data(any) addr:0x020e5d38
-data_ov008_020e5d40 kind:data(any) addr:0x020e5d40
+gWorld8ScriptPair0 kind:data(any) addr:0x020e5d40
 gWorld7Node17Exits kind:data(any) addr:0x020e5d4c
 gWorld3ScriptPairs kind:data(any) addr:0x020e5d58
 gWorld4Node3Exits kind:data(any) addr:0x020e5d64
@@ -820,7 +820,7 @@ gWorld5Node18Exits kind:data(any) addr:0x020e5e48
 gWorld5Node19Exits kind:data(any) addr:0x020e5e54
 gWorld5Node23Exits kind:data(any) addr:0x020e5e60
 gWorld5ScriptPairs kind:data(any) addr:0x020e5e6c
-data_ov008_020e5e78 kind:data(any) addr:0x020e5e78
+gWorld8ScriptPair1 kind:data(any) addr:0x020e5e78
 gWorld6Node2Exits kind:data(any) addr:0x020e5e84
 gWorld6Node5Exits kind:data(any) addr:0x020e5e90
 gWorld6Node8Exits kind:data(any) addr:0x020e5e9c
@@ -881,7 +881,7 @@ gFlatItemIndexByEntryFlag kind:data(any) addr:0x020e61ac
 gWorld6Node1Exits kind:data(any) addr:0x020e61bc
 gWorld6Node3Exits kind:data(any) addr:0x020e61cc
 gWorld6Node4Exits kind:data(any) addr:0x020e61dc
-data_ov008_020e61ec kind:data(any) addr:0x020e61ec
+gWorld8ScriptPair2 kind:data(any) addr:0x020e61ec
 gWorld6Node6Exits kind:data(any) addr:0x020e61fc
 gWorld6Node7Exits kind:data(any) addr:0x020e620c
 gWorld1Node1Exits kind:data(any) addr:0x020e621c
@@ -1255,7 +1255,7 @@ gStaffrollAndEndRecord kind:data(any) addr:0x020ee2c8
 _ZTV15StaffrollAndEnd kind:data(word[22]) addr:0x020ee2d4
 data_ov008_020ee2dc kind:data(word[20]) addr:0x020ee2dc
 gUploadChunkSizes kind:data(any) addr:0x020ee32c
-data_ov008_020ee340 kind:bss(size=0x4) addr:0x020ee340
+gSaveSlotSceneBgPaletteSource kind:bss(size=0x4) addr:0x020ee340
 gWorldSelectCameraStateFuncs kind:bss addr:0x020ee344
 gWorldSelectCameraEnterFuncs kind:bss(size=0x8) addr:0x020ee34c
 gWorldSelectRingStateEnterFuncs kind:bss addr:0x020ee354

@@ -22,7 +22,7 @@ extern void (WorldSelectCamera::*gWorldSelectCameraEnterFuncs[])();
 extern void (WorldSelectRing::*gWorldSelectRingStateEnterFuncs[])();
 extern void (WorldSelectRing::*gWorldSelectRingStateAdvanceFuncs[])();
 extern u32 gWorldNsbmdFileIds[8];
-extern u32 data_ov008_020ee340;
+extern u32 gSaveSlotSceneBgPaletteSource;
 extern MtxFx44 data_027e00d0;
 extern ProcessKind data_ov008_020e5820;
 

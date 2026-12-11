@@ -21,9 +21,9 @@ inline Vector::Vector() {}
 
 extern "C" const ColliderParams gFourthKindColliderParams = {0, 0, 0x6000, 0x6000, 4, 0, 1, 0, 0, NULL};
 extern "C" const BoundsRect gFourthKindBoundsRect = {0, 0x8000, 0x10000, 0x10000};
-extern "C" const TileBoundsRecord data_ov010_02121e44 = {0, 0x4000, 0};
-extern "C" const TileBoundsRecord data_ov010_02121e50 = {0, 0, 0x4000};
-extern "C" const TileBoundsRecord data_ov010_02121e5c = {0, 0, -0x4000};
+extern "C" const TileBoundsRecord gModelProjectileSideBounds = {0, 0x4000, 0};
+extern "C" const TileBoundsRecord gModelProjectileUndersideBounds = {0, 0, 0x4000};
+extern "C" const TileBoundsRecord gModelProjectileTopBounds = {0, 0, -0x4000};
 
 inline AngleLine::~AngleLine() {}
 
@@ -176,9 +176,9 @@ BOOL ModelProjectile::ApplyFourthKindContact() {
 }
 
 s32 ModelProjectile::ClassifyContact() {
-    u32 contactBits = gModelProjectileContact.SetupFromPointers(&mPos, &mVelocity, &mOwnerSlot, &data_ov010_02121e5c,
-                                                                &data_ov010_02121e50, &data_ov010_02121e44,
-                                                                &gModelProjectilePlacement, 0);
+    u32 contactBits = gModelProjectileContact.SetupFromPointers(
+        &mPos, &mVelocity, &mOwnerSlot, &gModelProjectileTopBounds, &gModelProjectileUndersideBounds,
+        &gModelProjectileSideBounds, &gModelProjectilePlacement, 0);
     if ((contactBits & TILE_CONTACT_TOP_MASK) != 0) {
         return 1;
     }

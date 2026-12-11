@@ -263,7 +263,7 @@ extern void *gSlotPanelSourceEntries[];
 extern void *gSlotStatusSourceEntries[];
 extern void *gSlotWorldSourceEntries[];
 extern OamSourceEntry gBackButtonSourceEntries[];
-extern u16 data_ov009_020dbb88[];
+extern u16 gTitleMenuBgPaletteSource[];
 
 void ResetTitleSLogo(SLogo *logo);
 void ResetTitleSHana(SHana *sHana);

@@ -283,7 +283,7 @@ ObjectTreeLink *ObjectTree::FindNextLinkOfCategory(s32 category, ObjectTreeLink 
 }
 
 s32 LookupLoopProcName(s32 loopNumber) {
-    return (s32) data_0208027c[loopNumber];
+    return (s32) gLoopProcNames[loopNumber];
 }
 
 s32 ObjectLinks::ComputeIdListIndex() {
@@ -405,8 +405,8 @@ s32 gLoopProcNumber = 1;
 char gLoopProcNameDelete[] = "DELETE";
 ObjectLink *gCurrentObject;
 char gLoopProcNameCreate[] = "CREATE";
-extern const char *const data_0208027c[6] = {gLoopProcNameNull,    gLoopProcNameConnect, gLoopProcNameCreate,
-                                             gLoopProcNameExecute, gLoopProcNameDelete,  gLoopProcNameDraw};
+extern const char *const gLoopProcNames[6] = {gLoopProcNameNull,    gLoopProcNameConnect, gLoopProcNameCreate,
+                                              gLoopProcNameExecute, gLoopProcNameDelete,  gLoopProcNameDraw};
 char gLoopProcNameNull[] = "NULL";
 ObjectPassList gCreateList(&Process::RunCreatePass);
 ObjectPassList gExecuteList(&Process::RunExecutePass);

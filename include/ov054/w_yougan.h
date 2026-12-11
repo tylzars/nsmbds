@@ -6,8 +6,8 @@ struct ProcessKindRecord;
 struct TileBoundsRecord;
 
 extern const s32 gSlotVelocityY[3];
-extern const TileBoundsRecord data_ov054_0216c23c;
-extern const TileBoundsRecord data_ov054_0216c254;
+extern const TileBoundsRecord gWYouganKindMaskClearTopBounds;
+extern const TileBoundsRecord gWYouganKindMaskSetTopBounds;
 
 extern const u8 gSlotVelocityIndices[3][10];
 extern const u8 gSlotKinds[100] __attribute__((aligned(4)));

@@ -46,7 +46,7 @@ void (EntryMenuProcess::*data_ov002_020cd308[2])() = {&EntryMenuProcess::Advance
 char gEntryTableTextSave[] = "SAVE";
 u8 gEntryMenuProcessSlotMaskTable[3] = {1, 1, 3};
 char gEntryTableTextTitle[] = "TITLE";
-s32 data_ov002_020cd300;
+s32 gSlotPowerSetting;
 char gEntryTableTextKino2[] = "KINO2";
 char gEntryTableTextKino3[] = "KINO3";
 char gEntryTableTextEntry[] = "ENTRY";
@@ -249,12 +249,12 @@ void EntryMenuProcess::AdvanceRowMenu() {
         case 6: {
             u32 rowRepeatBits = func_ov002_020cc514_inline();
             if ((rowRepeatBits & 0x10) != 0) {
-                if (++data_ov002_020cd300 > 5) {
-                    data_ov002_020cd300 = 0;
+                if (++gSlotPowerSetting > 5) {
+                    gSlotPowerSetting = 0;
                 }
             } else if ((rowRepeatBits & 0x20) != 0) {
-                if (--data_ov002_020cd300 < 0) {
-                    data_ov002_020cd300 = 5;
+                if (--gSlotPowerSetting < 0) {
+                    gSlotPowerSetting = 5;
                 }
             }
             break;
@@ -432,7 +432,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
     }
     gStuckWatchEnabled = mStuckWatchSetting;
     SetupCourseAndRequestObject(13, 0, mGroupIndex, mSubgroupIndex, mItemIndex, 0, slotMask, firstSlotCharacter,
-                                secondSlotCharacter, (u8) data_ov002_020cd300, mSubitemIndex, gChoiceBits[mChoiceIndex],
+                                secondSlotCharacter, (u8) gSlotPowerSetting, mSubitemIndex, gChoiceBits[mChoiceIndex],
                                 (u8) mUnk_1f0, (u8) mButtonLayout, (u8) mUnk_210, (u8) mStuckWatchSetting, -1);
     switch (mRoamingEntriesSetting) {
         case 0:

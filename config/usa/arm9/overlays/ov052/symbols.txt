@@ -441,7 +441,7 @@ gBoxHintAlternateEntries kind:data(any) addr:0x0215c2fc
 gSlotCharacterMarkerEntry1 kind:data(any) addr:0x0215c31c
 gSlotCharacterMarkerEntry0 kind:data(any) addr:0x0215c344
 gSubScreenPanelButtonEntries kind:data(word[26]) addr:0x0215c36c
-data_ov052_0215c3d4 kind:data(any) addr:0x0215c3d4
+gFileTableSlot3Tables0 kind:data(any) addr:0x0215c3d4
 gFileTableSlot3Tables0Entry2 kind:data(any) addr:0x0215c3e0
 gFileTableSlot3Tables0Entry0 kind:data(any) addr:0x0215c3f8
 gFileTableSlot3Tables0Entry1 kind:data(word[8]) addr:0x0215c418

@@ -20,7 +20,7 @@
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
 
-extern "C" const TileBoundsRecord data_ov054_0216c254 = {0x86002001, -49152, 0xb000, {-32768}};
+extern "C" const TileBoundsRecord gWYouganKindMaskSetTopBounds = {0x86002001, -49152, 0xb000, {-32768}};
 ProcessKindRecord gWYouganRecord = {{CreateWYougan, 0x79, 0x8c}, LoadWYouganNsbmdAndObjVramFiles};
 extern "C" const u8 gSlotKinds[100] __attribute__((aligned(4))) = {
     0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0,
@@ -35,7 +35,7 @@ extern "C" const u16 gSlotOffsetX[60] = {0x80, 0xa0, 0x40, 0x70, 0xc0, 0x60, 0xb
                                          0x70, 0xa0, 0x60, 0xb0, 0xd0, 0xc0, 0x30, 0xb0, 0x80, 0x10, 0xe0, 0x40,
                                          0x60, 0x90, 0x50, 0x20, 0x80, 0x40, 0xe0, 0xc0, 0x90, 0x30, 0x70, 0x60,
                                          0x20, 0x40, 0xb0, 0xa0, 0x60, 0xf0, 0x30, 0xd0, 0xe0, 0x60, 0x30, 0x10};
-extern "C" const TileBoundsRecord data_ov054_0216c23c = {0x86002000, 0, -32768};
+extern "C" const TileBoundsRecord gWYouganKindMaskClearTopBounds = {0x86002000, 0, -32768};
 
 inline Vector::Vector() {}
 
@@ -293,9 +293,9 @@ BOOL WYougan::AdvanceDropFromViewTop() {
                         KeepEmitter213At(slotWorldPos.x, y, slotWorldPos.z);
                     }
                     if ((u16) (mKindMask & slotBit) != 0) {
-                        mMainTileContact.SetBoundsFromObject(this, &data_ov054_0216c254, NULL, NULL, NULL);
+                        mMainTileContact.SetBoundsFromObject(this, &gWYouganKindMaskSetTopBounds, NULL, NULL, NULL);
                     } else {
-                        mMainTileContact.SetBoundsFromObject(this, &data_ov054_0216c23c, NULL, NULL, NULL);
+                        mMainTileContact.SetBoundsFromObject(this, &gWYouganKindMaskClearTopBounds, NULL, NULL, NULL);
                     }
                     {
                         Vector savedPos = mPos;

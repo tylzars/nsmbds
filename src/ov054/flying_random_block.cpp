@@ -71,7 +71,7 @@ ProcessKindRecord gFlyingRandomBlockRecord = {{CreateFlyingRandomBlock, 0x105, 0
 extern "C" const s8 gFlyingRandomContentIndices[2][10] = {{0, 0, 0, 3, 3, 3, 2, 1, 1, 1},
                                                           {0, 0, 3, 3, 4, 4, 4, 4, 1, 1}};
 extern "C" const TileBoundsRecord gFlyingRandomSideBounds = {0xc0000000, 0x18000, 0x8000};
-extern "C" const Vec3 data_ov054_0216c198 = {-1073741824, 0x18000, 0x8000};
+extern "C" const Vec3 gFlyingRandomWallSideBounds = {-1073741824, 0x18000, 0x8000};
 extern "C" const s32 gFlyingRandomHoldTimerStartValues[3] = {0, 0x180, 0x199};
 extern "C" const u8 gFlyingRandomContentKinds[8] = {4, 5, 3, 6, 7, 0, 0, 0};
 extern "C" const TileBoundsRecord gFlyingRandomTopBounds = {0xc0000000, 0, -65536};
@@ -287,7 +287,7 @@ BOOL FlyingRandomBlock::TryCreateContent(s32 strikeCode) {
 
 s32 FlyingRandomBlock::FindWallSide() {
     static TileContact tileContact;
-    Vec3 sideBounds = data_ov054_0216c198;
+    Vec3 sideBounds = gFlyingRandomWallSideBounds;
     for (s32 passIndex = 0; passIndex < 2; passIndex++) {
         tileContact.SetBoundsFromObject(this, NULL, NULL, (TileBoundsRecord *) &sideBounds, NULL);
         u32 velocityX = -0x1000;
