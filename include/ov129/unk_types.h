@@ -30,18 +30,18 @@ extern const s32 gRankRowLayoutYByCount[];
 
 extern const Vec3 gObjectDrawScale;
 
-typedef struct Unk0211e988 {
+typedef struct EntryListPair {
     /* 00 */ void *mFirstEntries;
     /* 04 */ void *mSecondEntries;
-} Unk0211e988;
-extern Unk0211e988 data_ov129_0211e988;
+} EntryListPair;
+extern EntryListPair data_ov129_0211e988;
 
-typedef struct Unk02121410 {
+typedef struct EntryListTriple {
     /* 00 */ void *mFirstEntries;
     /* 04 */ void *mSecondEntries;
     /* 08 */ void *mThirdEntries;
-} Unk02121410;
-extern Unk02121410 data_ov129_02121410;
+} EntryListTriple;
+extern EntryListTriple data_ov129_02121410;
 
 class LiveScene;
 extern LiveScene *gLiveScene;

@@ -7,14 +7,14 @@
 #include "ov000/code_020ab18c.h"
 #include "ov000/world_object.h"
 
-class UnkStruct_020c2fd8 {
+class ColliderObjectStaticInitStub {
 public:
-    UnkStruct_020c2fd8();
+    ColliderObjectStaticInitStub();
 };
 
-inline UnkStruct_020c2fd8::UnkStruct_020c2fd8() {}
+inline ColliderObjectStaticInitStub::ColliderObjectStaticInitStub() {}
 
-static UnkStruct_020c2fd8 sUnk_020c2fd8;
+static ColliderObjectStaticInitStub sUnk_020c2fd8;
 
 inline Vector::Vector() {}
 

@@ -373,10 +373,10 @@ void FlyingRandomBlock::RefreshContentIndex() {
     s32 contentTableRow = mCreationParam & 1;
     u32 randomValue = AdvanceRandomAndSetCaller();
     u32 scaledRandomValue = (vu32) (randomValue & 0x7fff) * 0x7fff >> 15;
-    s32 saveCacheUnk3c = gSaveCache.mUnk_3c;
+    s32 allowsContentIndexOne = gSaveCache.mUnk_3c;
     const s8 *contentRow = gFlyingRandomContentIndices[0] + contentTableRow * 10;
     s8 contentIndex = contentRow[scaledRandomValue % 10];
-    if (saveCacheUnk3c == 0 && contentIndex == 1) {
+    if (allowsContentIndexOne == 0 && contentIndex == 1) {
         if (contentTableRow == 0) {
             u32 rowZeroRandom = AdvanceRandomAndSetCaller();
             u32 rowZeroScaled = (vu32) (func_ov054_0215c490_inline(rowZeroRandom) * 0x7fff) >> 15;

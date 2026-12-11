@@ -121,7 +121,7 @@ void OpenButton(s32 kind, s32 column, s32 row, s32 screen, s32 priority, s16 ent
 
 BOOL TryActivateButtonOfKind(s32 kind) {
     u32 touchIndex;
-    Unk020b7260A buttonPos;
+    ColumnRowPos buttonPos;
     s32 buttonIndex;
     s32 deltaColumn;
     s32 deltaRow;

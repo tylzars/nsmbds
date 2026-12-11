@@ -1112,14 +1112,14 @@ void TouchButton::DrawEntriesAndPlayerMarker() {
 }
 
 void TouchButton::DrawEntriesAndPlayerEntries() {
-    Unk020b7260A drawPositions[2];
+    ColumnRowPos drawPositions[2];
     s16 entryOffset;
     s32 playerCount;
     s32 placedCount;
     s32 entryColumn;
     s32 playerMask;
     s32 i;
-    ((Unk020b7260A *) drawPositions)->mColumn = mPos.mColumn;
+    ((ColumnRowPos *) drawPositions)->mColumn = mPos.mColumn;
     drawPositions[0].mRow = mPos.mRow;
     drawPositions[1].mColumn = mPos.mColumn;
     drawPositions[1].mRow = mPos.mRow;
@@ -1177,8 +1177,8 @@ void TouchButton::AdvanceSlideDownThenBob() {
 }
 
 void TouchButton::DrawEntriesBobbing() {
-    Unk020b7260A positions[2];
-    ((Unk020b7260A *) positions)->mColumn = mPos.mColumn;
+    ColumnRowPos positions[2];
+    ((ColumnRowPos *) positions)->mColumn = mPos.mColumn;
     positions[0].mRow = mPos.mRow;
     positions[1].mColumn = mPos.mColumn;
     positions[1].mRow = mPos.mRow;

@@ -5,14 +5,14 @@
 #include "ov008/unk_types.h"
 #include "code_0205a050.h"
 
-class UnkStruct_020e57e0 {
+class UploadQueueStaticInitStub {
 public:
-    UnkStruct_020e57e0();
+    UploadQueueStaticInitStub();
 };
 
-inline UnkStruct_020e57e0::UnkStruct_020e57e0() {}
+inline UploadQueueStaticInitStub::UploadQueueStaticInitStub() {}
 
-static UnkStruct_020e57e0 sUnk020e57e0;
+static UploadQueueStaticInitStub sUnk020e57e0;
 
 u32 gUploadChunkSizes[5] = {0x4000, 0, 0, 0, 0};
 s32 gQueuedUploadCount;

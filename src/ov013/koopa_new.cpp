@@ -3895,11 +3895,11 @@ void KoopaNew::StartRotateThenMoveToEdgeAnimation() {
 }
 
 void KoopaNew::StartMoveAnimation() {
-    struct Unk021304bc {
+    struct ValuesByKind {
         u16 mUnk_00[3];
     };
-    Unk021304bc indicesByKind = *(Unk021304bc *) gMoveAnimationByKind;
-    Unk021304bc paramsByKind = *(Unk021304bc *) gMoveAnimationSpeedByKind;
+    ValuesByKind indicesByKind = *(ValuesByKind *) gMoveAnimationByKind;
+    ValuesByKind paramsByKind = *(ValuesByKind *) gMoveAnimationSpeedByKind;
     s32 kind = mKind;
     mBodyModel.StartAnimationBlend(indicesByKind.mUnk_00[kind], 10, 0, paramsByKind.mUnk_00[kind], 0);
 }

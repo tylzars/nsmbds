@@ -99,10 +99,10 @@ extern Scene *gActiveScene;
 
 typedef void (TouchButton::*TouchButtonFn)();
 
-typedef struct Unk020b7260A {
+typedef struct ColumnRowPos {
     /* 00 */ s16 mColumn;
     /* 02 */ s16 mRow;
-} Unk020b7260A;
+} ColumnRowPos;
 
 #define TOUCH_BUTTON_KIND_TITLE_BUTTON 0
 #define TOUCH_BUTTON_KIND_PLAYER_PASS 21
@@ -214,7 +214,7 @@ public:
 
     /* 00 */ TouchButtonFn mHandlerFunc;
     /* 08 */ TouchButtonFn mDrawFunc;
-    /* 10 */ Unk020b7260A mPos;
+    /* 10 */ ColumnRowPos mPos;
     /* 14 */ s16 mFinalPosX;
     /* 16 */ s16 mFinalPosY;
     /* 18 */ s32 mPriority;

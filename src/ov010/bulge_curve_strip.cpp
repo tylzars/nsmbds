@@ -9,14 +9,14 @@
 
 inline Vector::Vector() {}
 
-class UnkStruct_02123414 {
+class PointValueStaticInitStub {
 public:
-    UnkStruct_02123414();
+    PointValueStaticInitStub();
 };
 
-inline UnkStruct_02123414::UnkStruct_02123414() {}
+inline PointValueStaticInitStub::PointValueStaticInitStub() {}
 
-static UnkStruct_02123414 sUnk02123414;
+static PointValueStaticInitStub sUnk02123414;
 
 inline CameraProcess::~CameraProcess() {}
 
