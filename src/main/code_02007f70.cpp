@@ -314,7 +314,7 @@ void ScreenTransition::UpdateTransition() {
     s32 i;
     s32 alpha;
     u8 *shapeIndexPtr;
-    s32 isCurrentSlotActive;
+    BOOL isCurrentSlotActive;
     s32 currentSlot;
     Vector scaleVector;
 
@@ -325,7 +325,7 @@ void ScreenTransition::UpdateTransition() {
             continue;
         }
         if (i == currentSlot) {
-            isCurrentSlotActive = 1;
+            isCurrentSlotActive = TRUE;
         }
         if (mSkipLevelStep != 0) {
             continue;

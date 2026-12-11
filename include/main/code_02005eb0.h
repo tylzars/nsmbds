@@ -12,6 +12,7 @@ typedef struct MapTextBits {
     /* 0x00 */ u16 mInitialEntryBits;
     /* 0x02 */ u16 mEntryBits;
 } MapTextBits;
+#define HALT_SCREEN_MAP_ENTRY_BITS 0xd000
 
 class Vector;
 

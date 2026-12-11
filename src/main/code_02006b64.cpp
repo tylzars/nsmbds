@@ -302,10 +302,10 @@
 #include "ov013/tile_clear_switch.h"
 
 s32 gIrqsPerFrame = 1;
-void (*gWrapPositionFunc)(void *a, s32 b) = (void (*)(void *, s32)) NopWrapPositionFunc;
-void (*gWrapPositionFuncs[3])(void *a, s32 b) = {(void (*)(void *, s32)) NopWrapPositionFunc,
-                                                 (void (*)(void *, s32)) WrapPositionX,
-                                                 (void (*)(void *, s32)) WrapPositionXAddPeriodBelowLimit};
+void (*gWrapPositionFunc)(void *position, s32 applyLimit) = (void (*)(void *, s32)) NopWrapPositionFunc;
+void (*gWrapPositionFuncs[3])(void *position, s32 applyLimit) = {
+    (void (*)(void *, s32)) NopWrapPositionFunc, (void (*)(void *, s32)) WrapPositionX,
+    (void (*)(void *, s32)) WrapPositionXAddPeriodBelowLimit};
 void *gKindRecordTable[385] = {&gStartupScreenRecord,
                                &gValueExchangeScreenRecord,
                                &gEntryMenuProcessRecord,

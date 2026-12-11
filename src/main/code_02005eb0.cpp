@@ -343,7 +343,7 @@ void PrintStackDumpToSubMap(void) {
     u32 stackPointer;
 
     mapTextBits.mInitialEntryBits = 0xd000;
-    mapTextBits.mEntryBits = 0xd000;
+    mapTextBits.mEntryBits = HALT_SCREEN_MAP_ENTRY_BITS;
     haltScreenSubMap = gHaltScreenSubMap;
     if (gRegisterSnapshot != NULL) {
         stackPointer = gRegisterSnapshot[14];
@@ -366,7 +366,7 @@ void PrintHaltScreenInfo(void) {
     u16 profNameNumber;
 
     mapTextBits.mInitialEntryBits = 0xd000;
-    mapTextBits.mEntryBits = 0xd000;
+    mapTextBits.mEntryBits = HALT_SCREEN_MAP_ENTRY_BITS;
     PrintStringToMapWithBits(&mapTextBits, haltScreenMainMap, gBuildtimeText);
     if (CARD_IsPulledOut() != 0) {
         PrintStringToMapWithBits(&mapTextBits, haltScreenMainMap + 0x144, "GAME CARD is pulled out");

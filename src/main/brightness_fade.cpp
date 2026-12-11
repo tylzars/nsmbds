@@ -34,7 +34,7 @@ void BrightnessFade::UpdateFade() {
     }
 }
 
-s32 BrightnessFade::StartFadeIn(s32 stepDivisor, s32 b) {
+s32 BrightnessFade::StartFadeIn(s32 stepDivisor, s32 unusedArgument) {
     if (stepDivisor == 0) {
         mFadeLevelPerFrame = -0x1000;
     } else {
@@ -43,7 +43,7 @@ s32 BrightnessFade::StartFadeIn(s32 stepDivisor, s32 b) {
     return IsFadeClear();
 }
 
-s32 BrightnessFade::StartFadeOut(s32 stepDivisor, s32 b) {
+s32 BrightnessFade::StartFadeOut(s32 stepDivisor, s32 unusedArgument) {
     if (stepDivisor == 0) {
         mFadeLevelPerFrame = 0x1000;
     } else {

@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void NopWithArgument(u32 a);
+void NopWithArgument(u32 unusedArgument);
 
 #ifdef __cplusplus
 }

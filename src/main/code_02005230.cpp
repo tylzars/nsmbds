@@ -325,8 +325,8 @@ BOOL GetStartupScreenValue(void) {
     return gStartupScreenValue;
 }
 
-void SetStartupUnreadValue(u32 a) {
-    gStartupUnreadValue = a;
+void SetStartupUnreadValue(u32 startupUnreadValue) {
+    gStartupUnreadValue = startupUnreadValue;
 }
 
 s32 NopHook(void) {

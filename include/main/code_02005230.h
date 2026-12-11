@@ -37,7 +37,7 @@ void RestoreBacklightOrHalt(void);
 void SaveBacklight(void);
 void NopAfterSystemInit(void);
 s32 NopHook(void);
-void SetStartupUnreadValue(u32 a);
+void SetStartupUnreadValue(u32 startupUnreadValue);
 BOOL GetStartupScreenValue(void);
 void SetStartupScreenValue(u32 startupScreenValue);
 BOOL GetMainFunctionIndex(void);

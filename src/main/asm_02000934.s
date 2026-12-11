@@ -88,48 +88,48 @@ func_02000934_return:
     .type do_autoload, @function
 do_autoload:
     // r1 = list start, r2 = list end, r3 = the data to copy
-    ldr r0, func_020009e0_module_params
+    ldr r0, do_autoload_module_params
     ldr r1, [r0]
     ldr r2, [r0, #4]
     ldr r3, [r0, #8]
-func_020009e0_next_entry:
+do_autoload_next_entry:
     // end of the list: done
     cmp r1, r2
-    beq func_020009e0_done
+    beq do_autoload_done
     // r5 = destination, r6 = destination + size to copy, r4 = the write pointer
     ldr r5, [r1], #4
     ldr r7, [r1], #4
     add r6, r5, r7
     mov r4, r5
-func_020009e0_copy_word:
+do_autoload_copy_word:
     // copy a word from the data until the size to copy is done
     cmp r4, r6
     ldrmi r7, [r3], #4
     strmi r7, [r4], #4
-    bmi func_020009e0_copy_word
+    bmi do_autoload_copy_word
     // r6 = the end of the part to clear after it
     ldr r7, [r1], #4
     add r6, r4, r7
     mov r7, #0
-func_020009e0_clear_word:
+do_autoload_clear_word:
     // zero it a word at a time
     cmp r4, r6
     strcc r7, [r4], #4
-    bcc func_020009e0_clear_word
+    bcc do_autoload_clear_word
     // from the 32-byte line holding the destination
     bic r4, r5, #31
-func_020009e0_flush_line:
+do_autoload_flush_line:
     // drain the write buffer, invalidate the instruction cache line, clean and invalidate the data cache line
     mcr p15, 0, r7, c7, c10, 4
     mcr p15, 0, r4, c7, c5, 1
     mcr p15, 0, r4, c7, c14, 1
     add r4, r4, #32
     cmp r4, r6
-    blt func_020009e0_flush_line
-    b func_020009e0_next_entry
-func_020009e0_done:
+    blt do_autoload_flush_line
+    b do_autoload_next_entry
+do_autoload_done:
     b AutoloadCallback
-func_020009e0_module_params:
+do_autoload_module_params:
     // module parameters: autoload list start, end, data
     .word 0x02000b48
     .size do_autoload, . - do_autoload

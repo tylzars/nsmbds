@@ -52,6 +52,6 @@ s32 StartSleepOutSoundGetFrameCount(void);
 s32 StartSleepInSoundGetFrameCount(void);
 s32 StartSoundGetFrameCountUnlessState9(u32 soundId, u32 returnValue);
 u8 IsRecentlySlept(void);
-void UpdateSleepWhileStateThenForward(u32 a);
+void UpdateSleepWhileStateThenForward(u32 startupWord);
 void ClearSleepStateDelayedUpdateLoop(void);
 void EnableLcdPowerAndRestoreBacklight(void);

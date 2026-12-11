@@ -513,7 +513,7 @@ void *LoadOpenFileStreamed(FSFile *file, s32 shouldStoreCache) {
     s32 savedHeapBits;
     MIUncompContextLZ ctx;
     s32 heapAllocatableSize;
-    MIUncompContextLZ *c;
+    MIUncompContextLZ *ctxPointer;
 
     result = NULL;
     destHeap = NULL;
@@ -547,10 +547,10 @@ void *LoadOpenFileStreamed(FSFile *file, s32 shouldStoreCache) {
                     tempBuffer = AllocFromHeapExWrapper(mainHeap, heapAllocatableSize, -4);
                     if (tempBuffer != NULL) {
                         MI_InitUncompContextLZ(&ctx, (u8 *) result, (MICompressionHeader *) &headerWords[1]);
-                        c = &ctx;
+                        ctxPointer = &ctx;
                         s32 chunkBytesRead;
                         while ((chunkBytesRead = ReadFileOrHalt(file, tempBuffer, heapAllocatableSize)) != -1 &&
-                               MI_ReadUncompLZ8(c, tempBuffer, chunkBytesRead) != 0) {
+                               MI_ReadUncompLZ8(ctxPointer, tempBuffer, chunkBytesRead) != 0) {
                         }
                     }
                 }

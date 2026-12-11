@@ -68,7 +68,7 @@ void ClearSleepStateDelayedUpdateLoop(void) {
     }
 }
 
-void UpdateSleepWhileStateThenForward(u32 a) {
+void UpdateSleepWhileStateThenForward(u32 startupWord) {
     if (gSleepState != 0) {
         do {
             UpdateSleep();
@@ -76,7 +76,7 @@ void UpdateSleepWhileStateThenForward(u32 a) {
             gAfterIrqWaitHook();
         } while (gSleepState != 0);
     }
-    func_020666a8(a);
+    func_020666a8(startupWord);
 }
 
 u8 IsRecentlySlept(void) {
