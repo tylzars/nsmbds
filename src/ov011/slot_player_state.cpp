@@ -21,19 +21,19 @@
 const TexturePatternRow *gTexturePatternRowsByCharacter[2] = {gTexturePatternRowsByCharacter0,
                                                               gTexturePatternRowsByCharacter1};
 
-static inline BOOL func_ov011_0212b26c_inline(ReactiveObject *reactiveObject) {
+static inline BOOL IsSlotPlayerGroupObject(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
-static inline BOOL func_ov011_0212b740_inline() {
+static inline BOOL IsLinkSessionKindSet() {
     return gLinkSessionKind != 0;
 }
 
-static inline BOOL func_ov011_0212b9ac_inline(u8 kind, s32 expectedKind) {
+static inline BOOL IsKindEqual(u8 kind, s32 expectedKind) {
     return kind == expectedKind;
 }
 
-static inline BOOL func_ov011_0212bde0_inline(ReactiveObject *firstObject, ReactiveObject *secondObject) {
+static inline BOOL IsSameReactiveObject(ReactiveObject *firstObject, ReactiveObject *secondObject) {
     return firstObject == secondObject;
 }
 
@@ -541,7 +541,7 @@ BOOL SlotPlayerState::TryJumpWithSpeedAndFlagFastRise(s32 jumpSpeed, s16 c, u8 d
 
 BOOL TryUnlinkObject(SlotPlayer *slotPlayer, ReactiveObject *reactiveObject) {
     slotPlayer->mUnk_77c &= ~PLAYER_FLAG_CARRYING;
-    if (func_ov011_0212bde0_inline(slotPlayer->mLinkedObject, reactiveObject)) {
+    if (IsSameReactiveObject(slotPlayer->mLinkedObject, reactiveObject)) {
         slotPlayer->LinkObject(NULL);
         return TRUE;
     }
@@ -573,7 +573,7 @@ BOOL TryAddPosXAndFlagDirection(SlotPlayer *slotPlayer, s32 delta) {
 }
 
 BOOL SlotPlayerState::TryAddPosX(s32 delta, ...) {
-    if (!func_ov011_0212b9ac_inline(mKind, SLOT_PLAYER_KIND_TREE_CLIMB)) {
+    if (!IsKindEqual(mKind, SLOT_PLAYER_KIND_TREE_CLIMB)) {
         if (delta < 0) {
             if (!(mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED)) {
                 mPos.x += delta;
@@ -688,7 +688,7 @@ BOOL SlotPlayerState::TryRequestAllowedPower(s32 requestedPower) {
 }
 
 BOOL SlotPlayerState::TryRequestPower(s32 power) {
-    if (func_ov011_0212b9ac_inline(mKind, SLOT_PLAYER_KIND_DEATH)) {
+    if (IsKindEqual(mKind, SLOT_PLAYER_KIND_DEATH)) {
         return FALSE;
     }
     if (mRequestedPower == power) {
@@ -776,7 +776,7 @@ void SlotPlayerState::RequestSoundForCurrentSlot(s32 request) {
     if (mOwnerSlot != gCurrentSlot) {
         return;
     }
-    if (func_ov011_0212b740_inline() && request == 3) {
+    if (IsLinkSessionKindSet() && request == 3) {
         return;
     }
     mUnk_77c |= PLAYER_FLAG_SOUND_REQUESTED;
@@ -899,7 +899,7 @@ BOOL SlotPlayerState::RemoveLifeOnce() {
         if (gIsObjectRequestLocked == 0) {
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[mOwnerSlot] = 2;
         }
-        if (func_ov011_0212b740_inline()) {
+        if (IsLinkSessionKindSet()) {
             if (livesRemaining != 0) {
                 return TRUE;
             }
@@ -918,7 +918,7 @@ void SlotPlayer::LinkObject(ReactiveObject *object) {
     if (mLinkedObject == NULL) {
         return;
     }
-    if (func_ov011_0212b26c_inline(mLinkedObject)) {
+    if (IsSlotPlayerGroupObject(mLinkedObject)) {
         return;
     }
     mLinkedObject->SetOwnerSlot(mOwnerSlot);

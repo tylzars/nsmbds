@@ -102,7 +102,7 @@ inline WigglerFn Wiggler::FlipOverFromResolveContactWithPlayer() {
     return &Wiggler::AdvanceFlipOver;
 }
 
-static inline BOOL func_ov033_02142714_inline(WigglerFn *currentFuncEntry, WigglerFn expectedFunc) {
+static inline BOOL IsCurrentFuncEqualToFunc(WigglerFn *currentFuncEntry, WigglerFn expectedFunc) {
     return *currentFuncEntry == expectedFunc;
 }
 
@@ -627,10 +627,10 @@ void Wiggler::UpdateSegments() {
         UpdateSegmentAnimations();
         return;
     }
-    if (func_ov033_02142714_inline(&mCurrentFunc, FlipOverFromUpdateSegments()) ||
-        func_ov033_02142714_inline(&mCurrentFunc, FlipBackFromUpdateSegments())) {
+    if (IsCurrentFuncEqualToFunc(&mCurrentFunc, FlipOverFromUpdateSegments()) ||
+        IsCurrentFuncEqualToFunc(&mCurrentFunc, FlipBackFromUpdateSegments())) {
         UpdateSegmentHeights();
-    } else if (func_ov033_02142714_inline(&mCurrentFunc, AfterStompFromUpdateSegments())) {
+    } else if (IsCurrentFuncEqualToFunc(&mCurrentFunc, AfterStompFromUpdateSegments())) {
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
             UpdateSegmentPositions();
             AdvanceSegmentIndices();
@@ -699,8 +699,8 @@ BOOL Wiggler::AdvanceSoundStartedFlightState() {
 void Wiggler::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other) {
     SlotPlayer *player = (SlotPlayer *) other;
     s32 jumpSpeed = player->mPowerRecord->mJumpSpeed + 0x480;
-    if (func_ov033_02142714_inline(&mCurrentFunc, MoveAlongGroundFromResolveContactWithPlayer()) ||
-        func_ov033_02142714_inline(&mCurrentFunc, ReverseFromResolveContactWithPlayer())) {
+    if (IsCurrentFuncEqualToFunc(&mCurrentFunc, MoveAlongGroundFromResolveContactWithPlayer()) ||
+        IsCurrentFuncEqualToFunc(&mCurrentFunc, ReverseFromResolveContactWithPlayer())) {
         s32 stompResult = ResolveStompContact(collider, 0x480, 1, 1);
         if (stompResult != 0) {
             if (stompResult == 1) {
@@ -714,8 +714,8 @@ void Wiggler::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
             }
         } else if (GetBlueShellSlideKind(other) == 1) {
             u8 contactSide = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
-            if (!func_ov033_02142714_inline(&mCurrentFunc, MoveAlongGroundFromResolveContactWithPlayerShellSlide()) &&
-                !func_ov033_02142714_inline(&mCurrentFunc, ReverseFromResolveContactWithPlayerShellSlideCheck())) {
+            if (!IsCurrentFuncEqualToFunc(&mCurrentFunc, MoveAlongGroundFromResolveContactWithPlayerShellSlide()) &&
+                !IsCurrentFuncEqualToFunc(&mCurrentFunc, ReverseFromResolveContactWithPlayerShellSlideCheck())) {
                 return;
             }
             if ((contactSide == 0 && other->mMoveSpeed > 0) || (contactSide != 0 && other->mMoveSpeed < 0)) {
@@ -728,7 +728,7 @@ void Wiggler::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
         } else {
             other->TryTakeDamage(this, 0, 0x4000, 0);
         }
-    } else if (func_ov033_02142714_inline(&mCurrentFunc, FlipOverFromResolveContactWithPlayer())) {
+    } else if (IsCurrentFuncEqualToFunc(&mCurrentFunc, FlipOverFromResolveContactWithPlayer())) {
         player->TryJumpWithSpeed(jumpSpeed, 0, 1, 1, 0);
         StartSoundId(mStompSoundId, &mPos);
     } else {
@@ -746,8 +746,8 @@ void Wiggler::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
 
 void Wiggler::ResolveEnemyContact(Collider *collider, ReactiveObject *other) {
     s32 otherSpeed = collider->mHalfOverlapColumns[4];
-    if (!func_ov033_02142714_inline(&mCurrentFunc, MoveAlongGroundFromResolveEnemyContact()) &&
-        !func_ov033_02142714_inline(&mCurrentFunc, ReverseFromResolveEnemyContactCheck())) {
+    if (!IsCurrentFuncEqualToFunc(&mCurrentFunc, MoveAlongGroundFromResolveEnemyContact()) &&
+        !IsCurrentFuncEqualToFunc(&mCurrentFunc, ReverseFromResolveEnemyContactCheck())) {
         return;
     }
     u8 facing = mFacing;

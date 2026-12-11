@@ -15,7 +15,7 @@
 #include "ov010/transient.h"
 #include "ov052/slot_value_digit_oam_entries.h"
 
-static inline s32 func_ov010_020e51c8_inline(s32 slot) {
+static inline s32 GetViewLeftForSlot(s32 slot) {
     return gViewLeft[slot];
 }
 
@@ -23,7 +23,7 @@ static inline Vec3 *func_ov010_020e5920_inline(Vector *vector) {
     return vector;
 }
 
-static inline BOOL func_ov010_020e481c_inline(SlotPlayer *slotObject) {
+static inline BOOL IsSlotPlayerGiant(SlotPlayer *slotObject) {
     return slotObject->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
@@ -37,14 +37,13 @@ const s32 gFirstPartVelocityXs[4] = {0x2000, 0x2400, 0x2c00, 0x3000};
 const s32 gScatterPartVelocityXs[4] = {-0x1000, 0x1000, -0x1000, 0x1000};
 const s32 gCountPositionXs[8] = {0x10000, 0x20000, 0x30000, 0x40000, 0x50000, 0x60000, 0x70000, 0x80000};
 const s32 gScatterPartOffsets[8] = {-0x4000, 0x4000, -0x4000, 0x4000, 0x4000, 0x4000, -0x4000, -0x4000};
-const u8 gSequenceFrameIndices[40] = {0,    1,    2,    3,    4,    0xff, 0xff, 0xff, 5,    6,
-                                                 7,    8,    0xff, 0xff, 0xff, 0xff, 9,    10,   0xb,  0xff,
-                                                 0xff, 0xff, 0xff, 0xff, 0xc,  0xd,  0xe,  0xf,  0xff, 0xff,
-                                                 0xff, 0xff, 0x10, 0x11, 0x12, 0xff, 0xff, 0xff, 0xff, 0xff};
+const u8 gSequenceFrameIndices[40] = {0,    1,    2,    3,    4,    0xff, 0xff, 0xff, 5,    6,    7,    8,   0xff, 0xff,
+                                      0xff, 0xff, 9,    10,   0xb,  0xff, 0xff, 0xff, 0xff, 0xff, 0xc,  0xd, 0xe,  0xf,
+                                      0xff, 0xff, 0xff, 0xff, 0x10, 0x11, 0x12, 0xff, 0xff, 0xff, 0xff, 0xff};
 const s32 gFirstPartVelocityYRows[4][4] = {{0x2d00, 0x3f00, 0x3c00, 0x3e00},
-                                                      {0x3c00, 0x3800, 0x3b00, 0x2900},
-                                                      {0x3f00, 0x4500, 0x3c00, 0x3600},
-                                                      {0x4200, 0x3900, 0x3e00, 0x3800}};
+                                           {0x3c00, 0x3800, 0x3b00, 0x2900},
+                                           {0x3f00, 0x4500, 0x3c00, 0x3600},
+                                           {0x4200, 0x3900, 0x3e00, 0x3800}};
 extern "C" const s32 gThrottledPartRowsGiantFirst[40] = {
     -0x4000, 0,      0x6000, 0x1000, -0x6000, 0x1000, -0x1000, 0x2800, -0x1000, 0x1000,
     0x4000,  0,      0x5000, 0x3000, -0x5000, 0x3000, 0x1000,  0x2800, 0x1000,  0x1000,
@@ -61,7 +60,7 @@ extern "C" const s32 gThrottledPartRowsPlainFirst[40] = {
     -0x4000, 0x6c00, 0x3000, 0x1800, -0x3000, 0x1800, -0x1800, 0x3000, -0x1800, 0x1800,
     0x4000,  0x6c00, 0x2800, 0x800,  -0x2800, 0x800,  0x1800,  0x3000, 0x1800,  0x1800};
 const s32 *gThrottledPartTables[4] = {gThrottledPartRowsPlainFirst, gThrottledPartRowsPlainSecond,
-                                                 gThrottledPartRowsGiantFirst, gThrottledPartRowsGiantSecond};
+                                      gThrottledPartRowsGiantFirst, gThrottledPartRowsGiantSecond};
 
 TransientPool::TransientPool() {
     gTransientPool = this;
@@ -173,11 +172,11 @@ inline TransientFn Transient::CopySlotValueForKind0() {
     return &Transient::CopySlotValue;
 }
 
-const s32 gThrottledPartRowsPlainSecond[40] = {
-    0,       0,      0x2800, 0x800,  -0x2800, 0x800,  -0x1000, 0x2800, -0x1000, 0x1000,
-    -0x4000, 0x3600, 0x3000, 0x1800, -0x3000, 0x1800, 0x1000,  0x2800, 0x1000,  0x1000,
-    0x4000,  0x3c00, 0x3000, 0x1800, -0x3000, 0x1800, -0x1800, 0x3000, -0x1800, 0x1800,
-    0,       0x6c00, 0x2800, 0x800,  -0x2800, 0x800,  0x1800,  0x3000, 0x1800,  0x1800};
+const s32 gThrottledPartRowsPlainSecond[40] = {0,       0,      0x2800,  0x800,  -0x2800, 0x800,  -0x1000, 0x2800,
+                                               -0x1000, 0x1000, -0x4000, 0x3600, 0x3000,  0x1800, -0x3000, 0x1800,
+                                               0x1000,  0x2800, 0x1000,  0x1000, 0x4000,  0x3c00, 0x3000,  0x1800,
+                                               -0x3000, 0x1800, -0x1800, 0x3000, -0x1800, 0x1800, 0,       0x6c00,
+                                               0x2800,  0x800,  -0x2800, 0x800,  0x1800,  0x3000, 0x1800,  0x1800};
 
 inline TransientFn Transient::DrawByKindForKind5() {
     return &Transient::DrawByKind;
@@ -626,8 +625,8 @@ void Transient::DrawByInitValue() {
     PlaneVector scale;
     scale.mX = mScale.x;
     scale.mY = mScale.y;
-    AddMainOamEntriesScrolled(gFileTableSlot9Tables8[mInitValue], mPos.x, mPos.y + 0x8000, 0, mDrawParam, 3,
-                              &scale, 0, NULL, 0);
+    AddMainOamEntriesScrolled(gFileTableSlot9Tables8[mInitValue], mPos.x, mPos.y + 0x8000, 0, mDrawParam, 3, &scale, 0,
+                              NULL, 0);
 }
 
 void Transient::AdvanceRiseAndPulse() {
@@ -773,7 +772,7 @@ void Transient::AdvanceToCountPosition() {
         Vector relativePosition;
         Vector destination;
         s32 currentSlot = gCurrentSlot;
-        s32 viewLeft = func_ov010_020e51c8_inline(currentSlot);
+        s32 viewLeft = GetViewLeftForSlot(currentSlot);
         s32 viewVerticalOffset = gViewTop[currentSlot];
         s32 viewTop = -viewVerticalOffset;
         destination.x = gCountPositionXs[count - 1];
@@ -1024,7 +1023,7 @@ void Transient::SetupThrottledParts() {
         mUnk_90 = 4;
     }
     if (slot != 3) {
-        if (func_ov010_020e481c_inline(GetObjectBySlot(slot)) != 0) {
+        if (IsSlotPlayerGiant(GetObjectBySlot(slot)) != 0) {
             rowIndex = 2;
         }
     }

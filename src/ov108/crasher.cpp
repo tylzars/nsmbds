@@ -10,7 +10,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline BOOL Crasher::func_ov108_0218a5ec_inline(PendulumChainFn *funcEntry) {
+inline BOOL Crasher::IsCurrentFuncEntry(PendulumChainFn *funcEntry) {
     return mCurrentFuncEntry == funcEntry;
 }
 
@@ -54,7 +54,7 @@ void Crasher::ResolveContactWithPlayer(Collider *collider, ReactiveObject *react
         return;
     }
     if (ResolveBlueShellSlideContact(collider, reactiveObject) != 0) {
-        if (func_ov108_0218a5ec_inline(&gCrasherFlipFacingFuncEntry)) {
+        if (IsCurrentFuncEntry(&gCrasherFlipFacingFuncEntry)) {
             return;
         }
         SetCurrentFunc(&gCrasherFlipFacingFuncEntry);
@@ -64,7 +64,7 @@ void Crasher::ResolveContactWithPlayer(Collider *collider, ReactiveObject *react
     if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) == 0) {
         return;
     }
-    if (func_ov108_0218a5ec_inline(&gCrasherFlipFacingFuncEntry)) {
+    if (IsCurrentFuncEntry(&gCrasherFlipFacingFuncEntry)) {
         SetCurrentFunc(&gCrasherDefaultFuncEntry);
     }
     mVelocity.x = 0;
@@ -210,8 +210,7 @@ BOOL Crasher::AdvanceMoveByFacingState() {
             SetCurrentFunc(&gCrasherFlipFacingFuncEntry);
         }
         if (IsPlayerWithinXYDistance(0x80000, 0xa0000) != 0) {
-            if (GetBlueShellSlideKind(GetCurrentSlotObject()) != 1 &&
-                func_ov108_0218a5ec_inline(&gCrasherDefaultFuncEntry)) {
+            if (GetBlueShellSlideKind(GetCurrentSlotObject()) != 1 && IsCurrentFuncEntry(&gCrasherDefaultFuncEntry)) {
                 SetCurrentFunc(&gCrasherJumpFuncEntry);
             }
         }
@@ -225,13 +224,13 @@ BOOL Crasher::AdvanceMoveByFacingState() {
             isAtPatrolLimit = 1;
         }
         if (isAtPatrolLimit != 0) {
-            if (func_ov108_0218a5ec_inline(&gCrasherDefaultFuncEntry)) {
+            if (IsCurrentFuncEntry(&gCrasherDefaultFuncEntry)) {
                 SetCurrentFunc(&gCrasherFlipFacingFuncEntry);
             }
         }
         if (mNextStateTimer != 0) {
             mNextStateTimer--;
-        } else if (func_ov108_0218a5ec_inline(&gCrasherDefaultFuncEntry)) {
+        } else if (IsCurrentFuncEntry(&gCrasherDefaultFuncEntry)) {
             mNextStateTimer = (AdvanceRandomAndSetCallerWrapper() & 0x3f) + 0x20;
             SetCurrentFunc(&gCrasherOscillateJumpFlipFuncEntry);
         }
@@ -439,7 +438,7 @@ BOOL Crasher::AdvanceApproachVelocityState() {
             mUnk_522 = 0x30;
         }
         if (mIsRotationPending == 0 && IsPlayerWithinXYDistance(0x80000, 0xa0000) == 0 &&
-            func_ov108_0218a5ec_inline(&gCrasherApproachVelocityFuncEntry)) {
+            IsCurrentFuncEntry(&gCrasherApproachVelocityFuncEntry)) {
             SetCurrentFunc(&gCrasherDefaultFuncEntry);
             mPatrolCenterX = mPos.x;
         }

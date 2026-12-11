@@ -32,7 +32,7 @@ WinMarksLayout gWinMarksLayoutByCharacter[2] = {{0x21,
 LifeIconsLayout gLifeIconLayoutByCharacter[2] = {{gFileTableSlot8Tables0Entry15, {0x2f, 0x30, 0x31, 0x32, 0x33}},
                                                  {gFileTableSlot8Tables0Entry16, {0x34, 0x35, 0x36, 0x37, 0x38}}};
 
-static inline BOOL func_ov052_0215acf4_inline(SlotPlayer *slotPlayer) {
+static inline BOOL IsSlotPlayerKindDeath(SlotPlayer *slotPlayer) {
     return slotPlayer->mKind == SLOT_PLAYER_KIND_DEATH;
 }
 
@@ -67,7 +67,7 @@ BOOL RoundScoreboard::IsSecondAheadWithRandomTie(s32 firstCount, s32 secondCount
 
 BOOL IsPlayerDying(s32 slotIndex) {
     SlotPlayer *slotPlayer = GetObjectBySlot(slotIndex);
-    if (slotPlayer && func_ov052_0215acf4_inline(slotPlayer)) {
+    if (slotPlayer && IsSlotPlayerKindDeath(slotPlayer)) {
         return TRUE;
     }
     return FALSE;

@@ -20,7 +20,7 @@
 
 ProcessKindRecord gFlyingBlockRecord = {{CreateFlyingBlock, 0x104, 0x104}, LoadFlyingBlockFiles};
 
-static inline BOOL func_ov054_0215a6f4_inline(s8 power) {
+static inline BOOL IsGiantPowerValue(s8 power) {
     return power == 3;
 }
 
@@ -30,11 +30,11 @@ static inline void func_ov054_0215acd0_inline(Vector &outPosition, s32 posX, s32
     outPosition.z = posZ;
 }
 
-template <class T> static inline void func_ov054_0215b024_inline(T *block, s32 funcArgument) {
+template <class T> static inline void SetCurrentFuncAdvanceBumpUp(T *block, s32 funcArgument) {
     block->SetCurrentFunc(&T::AdvanceBumpUp, funcArgument);
 }
 
-template <class T> static inline FlyingBlockFn func_v9_inline(T *block) {
+template <class T> static inline FlyingBlockFn GetAdvanceFlyingFuncPtr(T *block) {
     return &T::AdvanceFlying;
 }
 
@@ -205,15 +205,14 @@ BOOL FlyingBlock::TryStartStrike(s32 strikeValue) {
     if (mIsVisible == 0) {
         SetCurrentFunc(&FlyingBlock::AdvanceRevealUsedBlock, strikeValue);
     } else if (strikeValue == 0x80000) {
-        func_ov054_0215b024_inline(this, strikeValue);
+        SetCurrentFuncAdvanceBumpUp(this, strikeValue);
     } else {
         SetCurrentFunc(&FlyingBlock::AdvanceUsedBlock, strikeValue);
     }
     return TRUE;
 }
 
-const TileBoundsRecord gFlyingBlockUndersideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0,
-                                                                 0x20000};
+const TileBoundsRecord gFlyingBlockUndersideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0, 0x20000};
 
 BOOL FlyingBlock::TryCreateContent(s32 strikeValue) {
     FlyingBlockFn flyingFunc = &FlyingBlock::AdvanceFlying;
@@ -382,7 +381,7 @@ void ResolveFlyingBlockBottomContact(FlyingBlock *flyingBlock, SlotPlayer *slotP
         return;
     }
     flyingBlock->mStrikerSlot = slotPlayer->mOwnerSlot;
-    if (!func_ov054_0215a6f4_inline(slotPlayer->mPower) && slotPlayer->mVelocity.y >= 0) {
+    if (!IsGiantPowerValue(slotPlayer->mPower) && slotPlayer->mVelocity.y >= 0) {
         flyingBlock->TryStartStrike(0x80000);
         return;
     }
@@ -399,15 +398,14 @@ void ResolveFlyingBlockTopContact(FlyingBlock *flyingBlock, SlotPlayer *slotPlay
     switch (slotPlayer->mKindNumber) {
         case PROCESS_KIND_SLOT_PLAYER: {
             flyingBlock->mStrikerSlot = slotPlayer->mOwnerSlot;
-            if ((slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0 &&
-                !func_ov054_0215a6f4_inline(slotPlayer->mPower)) {
+            if ((slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0 && !IsGiantPowerValue(slotPlayer->mPower)) {
                 flyingBlock->TryStartStrike(0xc0000);
                 return;
             }
             if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) == 0) {
                 return;
             }
-            if (func_ov054_0215a6f4_inline(slotPlayer->mPower)) {
+            if (IsGiantPowerValue(slotPlayer->mPower)) {
                 slotPlayer->TryResistCrush();
                 return;
             }
@@ -578,7 +576,7 @@ s32 FlyingBlock::DrawObject() {
         drawPos.x = mPos.x;
         drawPos.y = mPos.y;
         drawPos.z = mPos.z;
-        FlyingBlockFn flyingFunc = func_v9_inline(this);
+        FlyingBlockFn flyingFunc = GetAdvanceFlyingFuncPtr(this);
         ModelRender *drawModel;
         BOOL isFlying = mCurrentFunc == flyingFunc;
         if (isFlying) {
@@ -608,8 +606,7 @@ s32 FlyingBlock::DrawObject() {
     return 1;
 }
 
-const TileBoundsRecord gFlyingBlockSideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0x18000,
-                                                            0x8000};
+const TileBoundsRecord gFlyingBlockSideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0x18000, 0x8000};
 const s32 gWaveHoldTimerStartValues[3] = {0, 0x180, 0x199};
 const u16 gChildKindIds[4] = {0x6b, 0x42, 0x6c, 0};
 const TileBoundsRecord gFlyingBlockTopBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0, -65536};

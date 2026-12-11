@@ -21,7 +21,7 @@ const TravelSpeedRow gDamagingEdgeSpeedRows[] = {
     {0x400, 0x10, 0x40, 0x40}, {0x800, 0x40, 0x20, 0x20}, {0x1000, 0x100, 0x10, 0x10}, {0x2000, 0x400, 8, 8}};
 const u8 gDamagingEdgeQuadBits[] = {0, 1, 2, 3, 4, 8, 0xc, 0};
 
-static inline BOOL func_ov020_02130a54_inline(s32 value, s32 expected) {
+static inline BOOL IsGroupEqual(s32 value, s32 expected) {
     if (value == expected) {
         return TRUE;
     }
@@ -207,11 +207,11 @@ void ResolveEdgeTopContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher) {
     if (gCourseEndFlags & COURSE_END_SLOT_BITS) {
         return;
     }
-    if (func_ov020_02130a54_inline(toucher->mGroup, 2)) {
+    if (IsGroupEqual(toucher->mGroup, 2)) {
         (toucher)->mPushedSideBits |= COLLIDER_OBJECT_PUSHED_SIDE_UNDERSIDE_CONTACT;
         return;
     }
-    if (!func_ov020_02130a54_inline(toucher->mGroup, 1)) {
+    if (!IsGroupEqual(toucher->mGroup, 1)) {
         return;
     }
     if (edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_TOP || edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_TOP_UNDERSIDE) {
@@ -231,11 +231,11 @@ void ResolveEdgeUndersideContact(DamagingEdgeMover *edgeMover, SlotPlayer *touch
     if (gCourseEndFlags & COURSE_END_SLOT_BITS) {
         return;
     }
-    if (func_ov020_02130a54_inline(toucher->mGroup, 2)) {
+    if (IsGroupEqual(toucher->mGroup, 2)) {
         (toucher)->mPushedSideBits |= COLLIDER_OBJECT_PUSHED_SIDE_TOP_CONTACT;
         return;
     }
-    if (!func_ov020_02130a54_inline(toucher->mGroup, 1)) {
+    if (!IsGroupEqual(toucher->mGroup, 1)) {
         return;
     }
     if (edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_UNDERSIDE ||
@@ -256,7 +256,7 @@ void ResolveEdgeSideContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher) {
     if (gCourseEndFlags & COURSE_END_SLOT_BITS) {
         return;
     }
-    if (func_ov020_02130a54_inline(toucher->mGroup, 2)) {
+    if (IsGroupEqual(toucher->mGroup, 2)) {
         s32 pushCenter = edgeMover->mBodyCorners[0].mX;
         pushCenter += edgeMover->mBodyCorners[1].mX;
         pushCenter = edgeMover->mPos.x + (pushCenter >> 1);
@@ -271,7 +271,7 @@ void ResolveEdgeSideContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher) {
         }
         return;
     }
-    if (!func_ov020_02130a54_inline(toucher->mGroup, 1)) {
+    if (!IsGroupEqual(toucher->mGroup, 1)) {
         return;
     }
     s32 cornerSum = edgeMover->mBodyCorners[0].mX;
@@ -656,8 +656,7 @@ s32 DamagingEdgeMover::TryInitOnCreate() {
             centerWidthCount -= 2;
             break;
     }
-    mNinePartQuad.SetupSize(centerWidthCount, centerHeightCount,
-                                                   gDamagingEdgeQuadBits[edgeKind & 7]);
+    mNinePartQuad.SetupSize(centerWidthCount, centerHeightCount, gDamagingEdgeQuadBits[edgeKind & 7]);
     InitDrawOffset(edgeKind, widthCount, negHeightCount);
     s32 travelCount = (parameter & 0x7000) >> 12;
     s32 travel = travelCount << 16;

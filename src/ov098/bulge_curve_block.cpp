@@ -18,7 +18,7 @@
 #include "ov000/code_020b2408.h"
 #include "code_02044cc8.h"
 
-static inline s8 *func_ov098_02186124_inline(u8 i) {
+static inline s8 *GetSignByDirectionPtr(u8 i) {
     return &gSignByDirection[i];
 }
 
@@ -181,8 +181,8 @@ void BulgeCurveBlock::UpdateContentOffsetAndPos() {
 
 void BulgeCurveBlock::KnockBackSlot(s32 slot) {
     SlotPlayer *slotObject = GetObjectBySlot(slot);
-    PlaneVector knockVector(
-        *func_ov098_02186124_inline((slotObject->mPos.x - mPos.x & (vu32) 0x80000000) >> 31) * 0xc00, 0x3000);
+    PlaneVector knockVector(*GetSignByDirectionPtr((slotObject->mPos.x - mPos.x & (vu32) 0x80000000) >> 31) * 0xc00,
+                            0x3000);
     slotObject->TryKnockBackHeavy(&knockVector, 0);
 }
 

@@ -319,7 +319,7 @@ BOOL Wakaba::AdvanceLookAroundAfterEntry() {
     return TRUE;
 }
 
-static inline BOOL func_ov077_0217b078_inline(s32 facing, s32 entryKind) {
+static inline BOOL IsFacingEqualEntryKind(s32 facing, s32 entryKind) {
     return facing == entryKind;
 }
 
@@ -436,7 +436,7 @@ BOOL Wakaba::AdvanceLookAroundAfterLanding() {
                         mStateCounter = mStateCounter + 1;
                         if (mStateCounter >= 1) {
                             mFacing = GetNearestHorizontalSignBit(this, &mPos);
-                            if (func_ov077_0217b078_inline(mFacing, mEntryKind)) {
+                            if (IsFacingEqualEntryKind(mFacing, mEntryKind)) {
                                 mTimer = 8;
                                 mLookStep = 5;
                             } else {
@@ -494,7 +494,7 @@ BOOL Wakaba::AdvanceLookAroundAfterLanding() {
                         mStateCounter = mStateCounter + 1;
                         if (mStateCounter >= 1) {
                             mFacing = GetNearestHorizontalSignBit(this, &mPos);
-                            if (func_ov077_0217b078_inline(mFacing, mEntryKind)) {
+                            if (IsFacingEqualEntryKind(mFacing, mEntryKind)) {
                                 mTimer = 8;
                                 mLookStep = 5;
                             } else {

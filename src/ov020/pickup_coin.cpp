@@ -14,7 +14,7 @@
 #include "ov000/code_020bec0c.h"
 #include "ov052/slot_value_digit_oam_entries.h"
 
-static inline BOOL func_ov020_021316a8_inline(s32 value, s32 comparedValue) {
+static inline BOOL IsLinkSessionKindDifferent(s32 value, s32 comparedValue) {
     if (value != comparedValue) {
         return TRUE;
     }
@@ -535,7 +535,7 @@ BOOL PickupCoin::AdvanceNormalState() {
 }
 
 s32 PickupCoin::DrawObject() {
-    if (func_ov020_021316a8_inline(gLinkSessionKind, 0)) {
+    if (IsLinkSessionKindDifferent(gLinkSessionKind, 0)) {
         if (mBlinkHidden != 0) {
             return TRUE;
         }

@@ -74,7 +74,7 @@ s32 SaggingRope::TryInitOnCreate() {
     return TRUE;
 }
 
-static inline s32 func_v20_inline(s32 multiplicand, s32 multiplier) {
+static inline s32 ComputeFixed12ProductForRope(s32 multiplicand, s32 multiplier) {
     return ((s64) multiplicand * multiplier + 0x800) >> 12;
 }
 
@@ -154,8 +154,9 @@ BOOL SaggingRope::AdvanceNormalState() {
             if ((mPrevContactSlots & slotBit) == 0) {
                 (&mFirstSlotSag)[slot].mValue =
                     contactObjects[contactIndex]->mPos.y -
-                    (mPos.y + FX_Div(func_v20_inline(mCurvePoints[pointIndex].mX, mCurve.mPointDifference.mY),
-                                     mCurve.mPointDifference.mX));
+                    (mPos.y +
+                     FX_Div(ComputeFixed12ProductForRope(mCurvePoints[pointIndex].mX, mCurve.mPointDifference.mY),
+                            mCurve.mPointDifference.mX));
             }
             s32 alongOffset = mCurvePoints[pointIndex].mX;
             s32 targetSag = -0x18000;

@@ -7,11 +7,11 @@ inline NinePartQuadObject::~NinePartQuadObject() {}
 
 inline BoundedNinePartQuadObject::~BoundedNinePartQuadObject() {}
 
-static inline void func_ov010_020dd03c_inline(VerticalMover *mover) {
+static inline void SetNopDrawFunc(VerticalMover *mover) {
     mover->mDrawFunc = &BoundedNinePartQuadObject::NopDraw;
 }
 
-static inline void func_ov010_020dcee8_inline(VerticalMover *mover) {
+static inline void SetFlushAndDrawFunc(VerticalMover *mover) {
     mover->mDrawFunc = &BoundedNinePartQuadObject::FlushAndDraw;
 }
 
@@ -42,7 +42,7 @@ BOOL VerticalMover::AdvanceHiddenState(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        func_ov010_020dd03c_inline(this);
+        SetNopDrawFunc(this);
         mPos.y = mHomeY;
         mLimitIndex = mStartLimitIndex;
         mBounds.RemoveFromList();
@@ -65,7 +65,7 @@ BOOL VerticalMover::AdvanceMovingState(s32 funcArgument) {
     s32 v1 = mCurrentFuncStep;
     if (v1 == 0) {
         mCurrentFuncStep = v1 + 1;
-        func_ov010_020dcee8_inline(this);
+        SetFlushAndDrawFunc(this);
         mBounds.AddToList();
         mVelocity.x = 0;
         mVelocity.y = 0;

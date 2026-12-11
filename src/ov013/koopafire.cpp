@@ -22,7 +22,7 @@ const u32 gNsbtaFileIdByKind[4] = {0x579, 0x57b, 0x57b, 0x579};
 const ColliderParams gKoopafireColliderParams = {0, 0, 0x5000, 0x5000, 4, 0, 0x83, 4, 0, 0};
 ProcessKindRecord gKoopafireRecord = {{CreateKoopafire, 0x4e, 0x5a}, 0};
 
-static inline void func_ov013_02139e40_inline(Vector *vector, s32 xValue, s32 yValue, s32 zValue) {
+static inline void SetVectorXyzForBurst(Vector *vector, s32 xValue, s32 yValue, s32 zValue) {
     vector->x = xValue;
     vector->y = yValue;
     vector->z = zValue;
@@ -32,7 +32,7 @@ static inline BOOL func_ov013_02139290_inline(s16 timer) {
     return timer == 0;
 }
 
-static inline BOOL func_ov013_02139c88_inline(s16 invincibleTimer) {
+static inline BOOL IsTimerSet(s16 invincibleTimer) {
     return invincibleTimer != 0;
 }
 
@@ -44,7 +44,7 @@ static inline BOOL func_ov013_02139c88_inline_79c(SlotPlayer *slotPlayer) {
     return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
 }
 
-static inline void func_ov013_02138dec_inline(Vector *vector, s32 xValue, s32 yValue, s32 zValue) {
+static inline void SetVectorXyz(Vector *vector, s32 xValue, s32 yValue, s32 zValue) {
     vector->x = xValue;
     vector->y = yValue;
     vector->z = zValue;
@@ -93,7 +93,7 @@ BOOL Koopafire::SetCurrentFunc(KoopafireFn newFunc, s32 funcArgument) {
 
 void Koopafire::RequestEndOnEvent(ReactiveObject *other) {
     Vector burstPos;
-    func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
+    SetVectorXyzForBurst(&burstPos, mPos.x, mPos.y, 0x101000);
     CreateEmitters121And122At(burstPos);
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
     RequestEndAndAdjustEntry(1);
@@ -109,7 +109,7 @@ BOOL Koopafire::AdvanceCurrentFunc(s32 funcArgument) {
 s32 Koopafire::ResolvePlayerContact() {
     if ((u16) (mCollider.mContactCategoryBits & 1) != 0) {
         SlotPlayer *touchedObject = GetContactSlotPlayer(&mCollider);
-        if (func_ov013_02139c88_inline(gInvincibleTimers[touchedObject->mOwnerSlot]) == 0) {
+        if (IsTimerSet(gInvincibleTimers[touchedObject->mOwnerSlot]) == 0) {
             if (GetBlueShellSlideKind(touchedObject) == 1) {
                 StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                 return 1;
@@ -151,7 +151,7 @@ BOOL Koopafire::AdvanceConstantLeftVelocity(s32 handlerArg) {
         mTimer = mTimer - 1;
         if (func_ov013_02139290_inline(mTimer) != 0) {
             Vector burstPos;
-            func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
+            SetVectorXyzForBurst(&burstPos, mPos.x, mPos.y, 0x101000);
             CreateEmitters121And122At(burstPos);
             RequestEndAndAdjustEntry(1);
             return TRUE;
@@ -188,7 +188,7 @@ BOOL Koopafire::AdvanceReduceSpeedThenCoast(s32 handlerArg) {
         mTimer = mTimer - 1;
         if (func_ov013_02139290_inline(mTimer) != 0) {
             Vector burstPos;
-            func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
+            SetVectorXyzForBurst(&burstPos, mPos.x, mPos.y, 0x101000);
             CreateEmitters121And122At(burstPos);
             RequestEndAndAdjustEntry(1);
             return TRUE;
@@ -254,7 +254,7 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
             mTimer = mTimer - 1;
             if (func_ov013_02139290_inline(mTimer) != 0) {
                 Vector burstPos;
-                func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
+                SetVectorXyzForBurst(&burstPos, mPos.x, mPos.y, 0x101000);
                 CreateEmitters121And122At(burstPos);
                 RequestEndAndAdjustEntry(1);
                 return TRUE;
@@ -328,7 +328,7 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
             mTimer = mTimer - 1;
             if (func_ov013_02139290_inline(mTimer) != 0) {
                 Vector burstPos;
-                func_ov013_02139e40_inline(&burstPos, mPos.x, mPos.y, 0x101000);
+                SetVectorXyzForBurst(&burstPos, mPos.x, mPos.y, 0x101000);
                 CreateEmitters121And122At(burstPos);
                 RequestEndAndAdjustEntry(1);
                 return TRUE;
@@ -435,7 +435,7 @@ void Koopafire::SetAngleFromParam() {
 BOOL Koopafire::AdvanceNormalState() {
     AdvanceCurrentFunc(1);
     Vector emitterPos;
-    func_ov013_02138dec_inline(&emitterPos, mPos.x, mPos.y, mPos.z + 0x1000);
+    SetVectorXyz(&emitterPos, mPos.x, mPos.y, mPos.z + 0x1000);
     mFirstEmitterHandle =
         KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, mFirstEmitterId, emitterPos, NULL, NULL, NULL, NULL);
     mSecondEmitterHandle =
@@ -445,7 +445,7 @@ BOOL Koopafire::AdvanceNormalState() {
     if (contactResult != 0) {
         if (contactResult == 1) {
             Vector burstPos;
-            func_ov013_02138dec_inline(&burstPos, mPos.x, mPos.y, 0x101000);
+            SetVectorXyz(&burstPos, mPos.x, mPos.y, 0x101000);
             CreateEmitters121And122At(burstPos);
         }
         RequestEndAndAdjustEntry(1);

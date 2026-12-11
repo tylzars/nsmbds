@@ -59,7 +59,7 @@ BOOL PukupukuCreator::IsInsideRect(SlotPlayer *player) {
     return FALSE;
 }
 
-static inline SlotPlayer *func_ov025_0213c544_inline(u32 slotIndex) {
+static inline SlotPlayer *GetPlayerObjectBySlot(u32 slotIndex) {
     return GetObjectBySlot(slotIndex);
 }
 
@@ -296,7 +296,7 @@ void PukupukuCreator::AddPlayerTravelInRect() {
         mPrevFirstPlayerPos.x = currentPlayer->mPos.x;
         return;
     }
-    SlotPlayer *firstPlayer = func_ov025_0213c544_inline(0);
+    SlotPlayer *firstPlayer = GetPlayerObjectBySlot(0);
     SlotPlayer *secondPlayer = GetObjectBySlot(1);
     if (IsInsideRect(firstPlayer) != 0) {
         s32 firstTravel = mPrevFirstPlayerPos.x - firstPlayer->mPos.x;

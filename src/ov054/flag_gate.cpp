@@ -33,7 +33,7 @@ ProcessKindRecord gFlagSequenceGateRecord = {{CreateFlagSequenceGate, 0x8e, 0x76
 
 const u16 gRequiredPowers[6] = {0, 1, 2, 3, 4, 5};
 
-static inline BOOL func_ov054_02168418_inline(s16 *timers, s32 slot) {
+static inline BOOL IsTimerSetForSlot(s16 *timers, s32 slot) {
     return timers[slot] != 0;
 }
 
@@ -374,7 +374,7 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
                 } else {
                     SlotPlayer *slotPlayer = GetCurrentSlotObject();
                     if (mPowerCondition >= 7) {
-                        if (func_ov054_02168418_inline(gInvincibleTimers, slotPlayer->mOwnerSlot)) {
+                        if (IsTimerSetForSlot(gInvincibleTimers, slotPlayer->mOwnerSlot)) {
                             conditionBits |= 4;
                         }
                     } else if (playerSlot == slotPlayer->mOwnerSlot) {
@@ -398,7 +398,7 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
                 } else {
                     SlotPlayer *slotPlayer = GetCurrentSlotObject();
                     if (mPowerCondition >= 7) {
-                        if (func_ov054_02168418_inline(gInvincibleTimers, slotPlayer->mOwnerSlot)) {
+                        if (IsTimerSetForSlot(gInvincibleTimers, slotPlayer->mOwnerSlot)) {
                             conditionBits |= 4;
                         }
                     } else {

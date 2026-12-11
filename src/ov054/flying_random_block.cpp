@@ -77,7 +77,7 @@ extern "C" const u8 gFlyingRandomContentKinds[8] = {4, 5, 3, 6, 7, 0, 0, 0};
 extern "C" const TileBoundsRecord gFlyingRandomTopBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0, -65536};
 extern "C" const TileBoundsRecord gFlyingRandomUndersideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0, 0x20000};
 
-static inline u32 func_ov054_0215c490_inline(u32 v5) {
+static inline u32 GetLowFifteenBits(u32 v5) {
     return v5 & 0x7fff;
 }
 
@@ -377,7 +377,7 @@ void FlyingRandomBlock::RefreshContentIndex() {
     if (allowsContentIndexOne == 0 && contentIndex == 1) {
         if (contentTableRow == 0) {
             u32 rowZeroRandom = AdvanceRandomAndSetCaller();
-            u32 rowZeroScaled = (vu32) (func_ov054_0215c490_inline(rowZeroRandom) * 0x7fff) >> 15;
+            u32 rowZeroScaled = (vu32) (GetLowFifteenBits(rowZeroRandom) * 0x7fff) >> 15;
             contentIndex = gFlyingRandomContentIndices[0][rowZeroScaled % 7];
         } else if (contentTableRow == 1) {
             u32 rowOneRandom = AdvanceRandomAndSetCaller();
@@ -469,7 +469,8 @@ void ResolveFlyingRandomTopContact(FlyingRandomBlock *flyingRandomBlock, SlotPla
             return;
         case PROCESS_KIND_CONTENT_OBJECT: {
             Vector *slotPlayerPosPtr = &slotPlayer->mPos;
-            slotPlayer->mPos.SetComponents(slotPlayerPosPtr->x, flyingRandomBlock->mPos.y + 0x8000, slotPlayerPosPtr->z);
+            slotPlayer->mPos.SetComponents(slotPlayerPosPtr->x, flyingRandomBlock->mPos.y + 0x8000,
+                                           slotPlayerPosPtr->z);
             return;
         }
         default:

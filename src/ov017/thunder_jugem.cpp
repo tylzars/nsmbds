@@ -23,7 +23,7 @@
 #include "main/code_02006b64.h"
 #include "ov000/course_scene.h"
 
-static inline BOOL func_ov017_0212f9b8_inline(s32 first, s32 second) {
+static inline BOOL IsFuncEntryEqual(s32 first, s32 second) {
     return first == second;
 }
 
@@ -1540,8 +1540,8 @@ BOOL ThunderJugem::AdvanceNormalState() {
         if (mFlashRemaining == 1) {
             mUnk_572 = 0;
             mIsFogEnabled = 0;
-            if (!func_ov017_0212f9b8_inline((s32) mCurrentFuncEntry, (s32) &gSpinToHomeHeightFuncEntry) &&
-                !func_ov017_0212f9b8_inline((s32) mCurrentFuncEntry, (s32) &gDefeatFuncEntry)) {
+            if (!IsFuncEntryEqual((s32) mCurrentFuncEntry, (s32) &gSpinToHomeHeightFuncEntry) &&
+                !IsFuncEntryEqual((s32) mCurrentFuncEntry, (s32) &gDefeatFuncEntry)) {
                 mCollider.AddToColliderList();
             }
         }

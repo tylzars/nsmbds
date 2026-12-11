@@ -31,11 +31,11 @@ static inline BOOL func_ov018_021318d8_inline(s32 firstValue, s32 secondValue) {
     return firstValue == secondValue;
 }
 
-static inline BOOL func_ov018_021317f0_inline(BosspukuFn *leftFunc, BosspukuFn *rightFunc) {
+static inline BOOL IsCurrentFuncEqualForPlayerContact(BosspukuFn *leftFunc, BosspukuFn *rightFunc) {
     return *leftFunc == *rightFunc;
 }
 
-static inline BOOL func_ov018_0212fbd4_inline(BosspukuFn *leftFunc, BosspukuFn *rightFunc) {
+static inline BOOL IsCurrentFuncEqualForFlash(BosspukuFn *leftFunc, BosspukuFn *rightFunc) {
     return *leftFunc == *rightFunc;
 }
 
@@ -123,7 +123,7 @@ void Bosspuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
         CreateEmitterAt(0x57, &slotPlayerPos);
     } else {
         BosspukuFn jumpArcFunc = &Bosspuku::AdvanceJumpArc;
-        if (func_ov018_021317f0_inline(&mCurrentFunc, &jumpArcFunc)) {
+        if (IsCurrentFuncEqualForPlayerContact(&mCurrentFunc, &jumpArcFunc)) {
             s32 savedStompSoundId = mStompSoundId;
             if (slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                 mStompSoundId = -1;
@@ -774,7 +774,7 @@ void Bosspuku::AdvanceCurrentFunc(s32 funcArgument) {
 SurfaceJumper *Bosspuku::CreateChild(s32 childIndex) {
     Vector spawnPos(mChildCreatePos.x, mChildCreatePos.y, 0x80000);
     SurfaceJumper *createdChild = CreateWithStartValuesAs<SurfaceJumper>(PROCESS_KIND_SURFACE_JUMPER, childIndex | 0x10,
-                                                                       &spawnPos, NULL, NULL, NULL);
+                                                                         &spawnPos, NULL, NULL, NULL);
     mActorActive[childIndex] = 0;
     return createdChild;
 }
@@ -902,7 +902,7 @@ BOOL Bosspuku::AdvanceNormalState() {
     UpdateChildCreation();
     UpdateFlash();
     BosspukuFn untilBitSetFunc = &Bosspuku::AdvanceUntilBitSet;
-    if (!func_ov018_0212fbd4_inline(&mCurrentFunc, &untilBitSetFunc)) {
+    if (!IsCurrentFuncEqualForFlash(&mCurrentFunc, &untilBitSetFunc)) {
         {
             Vector nodeOffsetPosCopy(mNodeOffsetPosition);
             SetAimPosFromVector(&nodeOffsetPosCopy);
@@ -976,7 +976,7 @@ void Bosspuku::UpdateFlash() {
         return;
     }
     BosspukuFn defeatFogFunc = &Bosspuku::AdvanceDefeatFog;
-    if (!func_ov018_0212fbd4_inline(&mCurrentFunc, &defeatFogFunc)) {
+    if (!IsCurrentFuncEqualForFlash(&mCurrentFunc, &defeatFogFunc)) {
         mCollider.AddToColliderList();
     }
     mFlashToggle = 0;

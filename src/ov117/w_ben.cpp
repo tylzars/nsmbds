@@ -16,7 +16,7 @@
 #include "main/code_020204d0.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov117_0218dc30_inline(WBenFn *first, WBenFn *second) {
+static inline BOOL IsCurrentFuncDifferent(WBenFn *first, WBenFn *second) {
     return *first != *second;
 }
 
@@ -36,10 +36,10 @@ inline WBenFn WBen::GetAdvanceRotateBackFunc() {
     return &WBen::AdvanceRotateBack;
 }
 
-static inline BOOL func_ov117_0218dc30_inline2(Collider *collider) {
+static inline BOOL SetHasContactAtFacing4Or6(Collider *collider) {
     WBen *owner = (WBen *) collider->mOwner;
     WBenFn contactFunc = &WBen::AdvanceUntilContactThenRotate;
-    BOOL isContactFuncCurrent = !func_ov117_0218dc30_inline(&owner->mCurrentFunc, &contactFunc);
+    BOOL isContactFuncCurrent = !IsCurrentFuncDifferent(&owner->mCurrentFunc, &contactFunc);
     if (isContactFuncCurrent) {
         if (owner->mFacing == 4 || owner->mFacing == 6) {
             owner->mHasContact = 1;
@@ -108,7 +108,7 @@ inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackFacing3() {
     return &WBen::AdvanceUntilContactThenRotate;
 }
 
-static inline void func_ov117_0218dccc_inline(WBen *wben) {
+static inline void SetHasContactBelowFacing4(WBen *wben) {
     if (wben->mCurrentFunc == &WBen::AdvanceUntilContactThenRotate) {
         if (wben->mFacing < 4) {
             wben->mHasContact = 1;
@@ -159,11 +159,11 @@ void ResolveWBenSideContact(WBen *wben, ReactiveObject *reactiveObject) {
     if (isReactiveObjectGroup) {
         return;
     }
-    func_ov117_0218dccc_inline(wben);
+    SetHasContactBelowFacing4(wben);
 }
 
 BOOL ResolveWBenContact(Collider *collider, Collider *unusedCollider) {
-    return func_ov117_0218dc30_inline2(collider);
+    return SetHasContactAtFacing4Or6(collider);
 }
 
 BOOL WBen::SetCurrentFunc(WBenFn newFunc, s32 funcArgument) {

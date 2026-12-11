@@ -35,7 +35,7 @@ inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
 ProcessKindRecord gPulsingMushroomRecord = {{CreatePulsingMushroom, 0xc1, 0xef}, LoadPulsingMushroomFiles};
 
-static inline void func_ov090_02182cac_inline(PulsingMushroom *pulsingMushroom) {
+static inline void ScaleRidersWhileNarrowing(PulsingMushroom *pulsingMushroom) {
     s64 widthScale;
     LineAttachment *rider;
     if (pulsingMushroom->mCurrentFunc == &PulsingMushroom::AdvanceNarrow) {
@@ -126,7 +126,7 @@ static inline void func_ov090_02182cac_inline(PulsingMushroom *pulsingMushroom) 
     }
 }
 
-static inline s32 func_ov090_021830a4_inline(const s32 &extraWidth) {
+static inline s32 ComputeHalfExtraWidthOffset(const s32 &extraWidth) {
     return (extraWidth >> 1) + 0xe000;
 }
 
@@ -183,7 +183,7 @@ void PulsingMushroom::RefreshLines() {
     s32 negatedHalfWidth = -halfWidth;
     lines->SetDistancesAndLength(negatedHalfWidth, halfWidth);
     s32 height = mHeight;
-    lines[1].mOffset = PlaneVector(func_ov090_021830a4_inline(extraWidth), height);
+    lines[1].mOffset = PlaneVector(ComputeHalfExtraWidthOffset(extraWidth), height);
     lines[2].mOffset.SetXY(negatedHalfWidth, height);
 }
 
@@ -196,7 +196,7 @@ BOOL PulsingMushroom::IsOwnerReactiveObjectInSlideState(LineAttachment *lineAtta
 }
 
 void PulsingMushroom::RescaleRiderDistances() {
-    func_ov090_02182cac_inline(this);
+    ScaleRidersWhileNarrowing(this);
 }
 
 void PulsingMushroom::RefreshLinesAndRescaleRiders() {

@@ -16,7 +16,7 @@
 #include "ov010/code_02108bec.h"
 #include "ov059/bellows_cork_parent.h"
 
-static inline void func_ov059_021732fc_inline(ObjCork *cork) {
+static inline void SetCurrentFuncMoveSpinAndEmit(ObjCork *cork) {
     cork->SetCurrentFunc(&ObjCork::AdvanceMoveSpinAndEmit, 0);
 }
 
@@ -132,7 +132,7 @@ BOOL BellowsCorkParent::AdvanceLaunchCorkThenReduceHeight(s32 funcArgument) {
         mCurrentFuncStep = step + 1;
         mBellows->RequestEnd();
         mBellows = NULL;
-        func_ov059_021732fc_inline(mCork);
+        SetCurrentFuncMoveSpinAndEmit(mCork);
         mCork = NULL;
         Vector emitterPos(mPos.x, mPos.y + mBounds.mLocalTopLeft.mY, mPos.z + 0x1000);
         s16 angleSineCosine[3];

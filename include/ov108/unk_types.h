@@ -44,7 +44,7 @@ public:
     void StartAnimationAndClearAngleY();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(PendulumChainFn *newFuncEntry);
-    BOOL func_ov108_0218a5ec_inline(PendulumChainFn *funcEntry);
+    BOOL IsCurrentFuncEntry(PendulumChainFn *funcEntry);
 
     /* 4bc */ s32 mColliderOffsetX;
     /* 4c0 */ s32 mColliderOffsetY;

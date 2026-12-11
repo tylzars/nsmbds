@@ -17,7 +17,7 @@ ProcessKindRecord gTileFollowerPlatformRecord = {{CreateTileFollowerPlatform, 0x
 // Row picked by bit 16 of the creation word, column by bits 24 and 25: the speed of the tile follower.
 const s16 gTileFollowerPlatformSpeeds[2][4] = {{0x1000, 0x1800, 0x2000, 0x3000}, {-0x1000, -0x1800, -0x2000, -0x3000}};
 
-static inline BOOL func_ov012_02131100_inline(s32 value, s32 compareValue) {
+static inline BOOL IsScaleStateEqual(s32 value, s32 compareValue) {
     return value == compareValue;
 }
 
@@ -193,7 +193,7 @@ BOOL TileFollowerPlatform::AdvanceNormalState() {
 }
 
 s32 TileFollowerPlatform::DrawObject() {
-    if (func_ov012_02131100_inline(mScaleState, 0)) {
+    if (IsScaleStateEqual(mScaleState, 0)) {
         return 1;
     }
     Vector drawPos(mPos);

@@ -39,11 +39,11 @@ Vec3 gPath0Points[4] = {{0x27000, 0, -0x34000}, {0xc000, 0, -0x34000}, {-0x4000,
 Vec3 gPath1Points[4] = {{-0x27000, 0, -0x11000}, {-0x4000, 0, -0x11000}, {0xc000, 0, -0x34000}, {0x27000, 0, -0x34000}};
 WalkPath gPaths[4] = {{4, gPath0Points}, {4, gPath1Points}, {3, gPath2Points}, {3, gPath3Points}};
 
-static inline void func_ov127_0209d81c_inline(s32 maxStep, s32 divisor, s32 target, s16 *angle) {
+static inline void ApproachAngleByDivisorNoMin(s32 maxStep, s32 divisor, s32 target, s16 *angle) {
     ApproachTargetAngleByDivisorNoMin(angle, target, divisor, maxStep);
 }
 
-static inline BOOL func_ov127_0209dfc4_inline2(Dealer *dealer);
+static inline BOOL IsHandlerNotDealCycles(Dealer *dealer);
 
 inline PathModelFn PathModel::GetAdvanceAlongPathFromStartNextPath() {
     return &PathModel::AdvanceAlongPath;
@@ -61,7 +61,7 @@ inline DealerFn Dealer::GetAdvanceShuffleThenDealFromStartShuffleThenDeal() {
     return &Dealer::AdvanceShuffleThenDeal;
 }
 
-static inline BOOL func_ov127_0209e7d0_inline(Dealer *dealer) {
+static inline BOOL HasDealerNopHandler(Dealer *dealer) {
     return dealer->mHandlerFunc == &Dealer::NopHandler;
 }
 
@@ -69,7 +69,7 @@ inline PathModelFn PathModel::GetAdvanceTimerThenStartPathFromStartPause() {
     return &PathModel::AdvanceTimerThenStartPath;
 }
 
-static inline BOOL func_ov127_0209dfc4_inline2(Dealer *dealer) {
+static inline BOOL IsHandlerNotDealCycles(Dealer *dealer) {
     return dealer->mHandlerFunc != &Dealer::AdvanceDealCycles;
 }
 
@@ -89,19 +89,19 @@ inline DealerFn Dealer::GetAdvanceDealSequenceFromStartDeal() {
     return &Dealer::AdvanceDealSequence;
 }
 
-static inline BOOL func_ov127_0209dfc4_inline1(Dealer *dealer) {
-    return dealer->mHandlerFunc == &Dealer::AdvanceDealSequence || !func_ov127_0209dfc4_inline2(dealer);
+static inline BOOL IsDealSequenceOrNotDealCycles(Dealer *dealer) {
+    return dealer->mHandlerFunc == &Dealer::AdvanceDealSequence || !IsHandlerNotDealCycles(dealer);
 }
 
-static inline void func_ov127_0209d81c_inline2(PathModel *pathModel, s16 facingAngle, s16 angleDifference) {
+static inline void ApproachBodyAngleUnlessOnPath(PathModel *pathModel, s16 facingAngle, s16 angleDifference) {
     s32 bodyTargetAngle;
     if (pathModel->mHandlerFunc != &PathModel::AdvanceAlongPath) {
         bodyTargetAngle = (s16) ((vu32) (facingAngle - angleDifference));
-        func_ov127_0209d81c_inline(0x200, 8, bodyTargetAngle, &pathModel->mRotation.mAngleY);
+        ApproachAngleByDivisorNoMin(0x200, 8, bodyTargetAngle, &pathModel->mRotation.mAngleY);
     }
 }
 
-static inline BOOL func_ov127_0209e75c_inline(Dealer *dealer) {
+static inline BOOL IsNopHandlerWithWaitAnimation(Dealer *dealer) {
     BOOL isReadyInPose = FALSE;
     BOOL hasHandler = dealer->mHandlerFunc != &Dealer::NopHandler;
     if (hasHandler == 0) {
@@ -306,11 +306,11 @@ void Dealer::EnterReadyState() {
 void Dealer::NopHandler() {}
 
 BOOL Dealer::IsReady() {
-    return func_ov127_0209e7d0_inline(this);
+    return HasDealerNopHandler(this);
 }
 
 BOOL Dealer::IsReadyInWaitFilePose() {
-    return func_ov127_0209e75c_inline(this);
+    return IsNopHandlerWithWaitAnimation(this);
 }
 
 void Dealer::StartShuffleThenDeal(s32 a, s16 dealCycles, s16 *dealtCountPtr) {
@@ -479,7 +479,7 @@ void Dealer::AdvanceDealCycles() {
 }
 
 BOOL Dealer::IsDealing() {
-    return func_ov127_0209dfc4_inline1(this);
+    return IsDealSequenceOrNotDealCycles(this);
 }
 
 void Dealer::StartFail() {
@@ -627,7 +627,7 @@ void PathModel::AdvanceHandlerAndFacing() {
             angleDifference = 0x3000;
         }
         ApproachTargetAngleByDivisorNoMin((s16 *) (&mTiltAngle), angleDifference, 8, 0x200);
-        func_ov127_0209d81c_inline2(this, facingAngle, angleDifference);
+        ApproachBodyAngleUnlessOnPath(this, facingAngle, angleDifference);
     } else {
         ApproachTargetAngleByDivisorNoMin((s16 *) (&mTiltAngle), 0, 8, 0x200);
     }

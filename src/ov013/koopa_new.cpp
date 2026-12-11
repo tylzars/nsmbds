@@ -208,7 +208,7 @@ inline KoopaNewIntNoArgFn KoopaNew::GetEdgeReachedSecondKindFunc() {
     return &KoopaNew::GetEdgeReachedSecondKind;
 }
 
-static inline KoopaNewCurrentFn func_ov013_0213b788_inline() {
+static inline KoopaNewCurrentFn GetAdvanceUntilFlagFuncPtr() {
     return &KoopaNew::AdvanceUntilFlag;
 }
 
@@ -568,13 +568,13 @@ static inline BOOL func_ov013_02137bec_inline_s8(s8 value) {
     return value <= 0;
 }
 
-static inline void func_ov013_02138dec_inline(Vector *vector, s32 xValue, s32 yValue, s32 zValue) {
+static inline void SetVectorXyz(Vector *vector, s32 xValue, s32 yValue, s32 zValue) {
     vector->x = xValue;
     vector->y = yValue;
     vector->z = zValue;
 }
 
-static inline BOOL func_ov013_02137d88_inline(u16 value) {
+static inline BOOL IsTimerZeroForFlash(u16 value) {
     return value == 0;
 }
 
@@ -594,11 +594,11 @@ static inline BOOL func_ov013_02137a14_inline_s8(s8 value) {
     return value <= 0;
 }
 
-static inline BOOL func_ov013_02136b5c_inline(u16 value) {
+static inline BOOL IsTimerZeroForPauseAtEdge(u16 value) {
     return value == 0;
 }
 
-static inline void func_ov013_02136990_inline(Vector *vector, s32 xValue, s32 yValue, s32 zValue) {
+static inline void SetVectorXyzForFallToGround(Vector *vector, s32 xValue, s32 yValue, s32 zValue) {
     vector->x = xValue;
     vector->y = yValue;
     vector->z = zValue;
@@ -608,56 +608,55 @@ static inline BOOL func_ov013_02137a14_inline_fn(KoopaNewCurrentFn *firstFunc, K
     return *firstFunc == *secondFunc;
 }
 
-static inline BOOL func_ov013_021354c8_inline(u16 value) {
+static inline BOOL IsTimerZeroForImpact(u16 value) {
     return value == 0;
 }
 
-static inline void func_ov013_021352cc_inline(Vector *vector, s32 xValue, s32 yValue, s32 zValue) {
+static inline void SetVectorXyzForJumpAndThrow(Vector *vector, s32 xValue, s32 yValue, s32 zValue) {
     vector->x = xValue;
     vector->y = yValue;
     vector->z = zValue;
 }
 
-static inline BOOL func_ov013_02133c9c_inline(u16 value) {
+static inline BOOL IsTimerZeroForBreakIntoPieces(u16 value) {
     return value == 0;
 }
 
-static inline void func_ov013_021343c8_inline(SlotPlayer *slotPlayer, s32 xValue, s32 yValue, s32 zValue) {
+static inline void SetSlotPlayerPos(SlotPlayer *slotPlayer, s32 xValue, s32 yValue, s32 zValue) {
     slotPlayer->mPos.x = xValue;
     slotPlayer->mPos.y = yValue;
     slotPlayer->mPos.z = zValue;
 }
 
-static inline void func_ov013_02134054_inline(Vector *vector, s32 xValue, s32 yValue, s32 zValue) {
+static inline void SetVectorXyzForBreakPieces(Vector *vector, s32 xValue, s32 yValue, s32 zValue) {
     vector->x = xValue;
     vector->y = yValue;
     vector->z = zValue;
 }
 
-static inline BOOL func_ov013_02135080_inline(s16 value) {
+static inline BOOL IsTimerZeroForFace(s16 value) {
     return value == 0;
 }
 
-static inline void func_ov013_02132934_inline(Vector *vector, s32 xValue, s32 yValue, s32 zValue) {
+static inline void SetVectorXyzForEmitPos(Vector *vector, s32 xValue, s32 yValue, s32 zValue) {
     vector->x = xValue;
     vector->y = yValue;
     vector->z = zValue;
 }
 
-static inline BOOL func_ov013_02133008_inline(u16 value) {
+static inline BOOL IsTimerZero(u16 value) {
     return value == 0;
 }
 
-static inline void func_ov013_021322f4_inline(Vector *vector, s32 xValue, s32 yValue, s32 zValue) {
+static inline void SetVectorXyzForDefeatedPieces(Vector *vector, s32 xValue, s32 yValue, s32 zValue) {
     vector->y = yValue;
     vector->x = xValue;
     vector->z = zValue;
 }
 
-static inline BOOL func_ov013_02132570_inline(u16 value) {
+static inline BOOL IsTimerZeroForSecondAndThirdDefeat(u16 value) {
     return value == 0;
 }
-
 
 BOOL KoopaNew::NopTryInterrupt() {
     return FALSE;
@@ -824,7 +823,7 @@ void KoopaNew::StartDefeatFromContact(SlotPlayer *slotObject) {
         KoopaNewCurrentFn firstFunc = GetAdvanceJumpInStartDefeatFromContactFunc();
         if (func_ov013_02138154_inline_fn(&mCurrentFunc, &firstFunc)) {
             if (framePos >= 0x12000) {
-                func_ov013_02138dec_inline(&particlePos, mPos.x, mPos.y + 0x36000, mPos.z);
+                SetVectorXyz(&particlePos, mPos.x, mPos.y + 0x36000, mPos.z);
                 StartFiveParticlesAt(&particlePos);
                 SetKoopaNewCurrentFunc(this, GetAdvanceFinishAnimationThenBreakAfterJumpFunc(), 1);
                 return;
@@ -833,7 +832,7 @@ void KoopaNew::StartDefeatFromContact(SlotPlayer *slotObject) {
             KoopaNewCurrentFn secondFunc = GetAdvanceObjectThenImpactInStartDefeatFromContactFunc();
             if (func_ov013_02138154_inline_fn(&mCurrentFunc, &secondFunc)) {
                 if (framePos >= 0x18000 && framePos <= 0x2b000) {
-                    func_ov013_02138dec_inline(&particlePos, mPos.x, mPos.y + 0x36000, mPos.z);
+                    SetVectorXyz(&particlePos, mPos.x, mPos.y + 0x36000, mPos.z);
                     StartFiveParticlesAt(&particlePos);
                     SetKoopaNewCurrentFunc(this, GetAdvanceFinishAnimationThenBreakAfterObjectThenImpactFunc(), 1);
                     return;
@@ -841,7 +840,7 @@ void KoopaNew::StartDefeatFromContact(SlotPlayer *slotObject) {
             }
         }
     }
-    func_ov013_02138dec_inline(&particlePos, mPos.x, mPos.y + 0x4b000, mPos.z);
+    SetVectorXyz(&particlePos, mPos.x, mPos.y + 0x4b000, mPos.z);
     StartFiveParticlesAt(&particlePos);
     StartCarrySequence(1);
 }
@@ -918,7 +917,7 @@ void KoopaNew::DamageAndKnockBackSlotObject(SlotPlayer *slotObject) {
     PlaneVector pushVelocity;
     pushVelocity.mX = -0x3800;
     pushVelocity.mY = 0x6000;
-    if (func_ov013_02137d88_inline(mFlashTimer)) {
+    if (IsTimerZeroForFlash(mFlashTimer)) {
         slotObject->TryTakeDamage(this, 0, 0x4000, 0);
     }
     slotObject->mInvulnerableTimer = 127;
@@ -1356,7 +1355,7 @@ BOOL KoopaNew::AdvancePauseAtEdge(s32 funcArgument) {
         if (mTimer != 0) {
             mTimer = mTimer - 1;
         }
-        if (func_ov013_02136b5c_inline(mTimer)) {
+        if (IsTimerZeroForPauseAtEdge(mTimer)) {
             ToggleDirectionAndStartMoveToEdge();
         }
     }
@@ -1395,7 +1394,7 @@ BOOL KoopaNew::AdvanceFallToGround(s32 funcArgument) {
         AdvancePositionByAngle();
         Vector ownPos;
         Vector groundPos;
-        func_ov013_02136990_inline(&ownPos, mPos.x, mPos.y, mPos.z);
+        SetVectorXyzForFallToGround(&ownPos, mPos.x, mPos.y, mPos.z);
         if (TryFindTileTopBelow(ownPos, &groundPos) != 0) {
             if (mPos.y - groundPos.y <= 0x2000) {
                 if (mKind == 1) {
@@ -1779,7 +1778,7 @@ BOOL KoopaNew::AdvanceJump(s32 funcArgument) {
             AdvancePositionByAngle();
             Vector ownPos;
             Vector groundPos;
-            func_ov013_021352cc_inline(&ownPos, mPos.x, mPos.y, mPos.z);
+            SetVectorXyzForJumpAndThrow(&ownPos, mPos.x, mPos.y, mPos.z);
             BOOL hasGround = TryFindTileTopBelow(ownPos, &groundPos);
             if (mVelocity.y < 0 && hasGround != 0) {
                 if (mPos.y - groundPos.y <= 0x10000) {
@@ -1961,7 +1960,7 @@ BOOL KoopaNew::AdvanceObjectThenImpact(s32 funcArgument) {
             if (mTimer != 0) {
                 mTimer--;
             }
-            if (func_ov013_021354c8_inline(mTimer)) {
+            if (IsTimerZeroForImpact(mTimer)) {
                 StartMoveToEdge();
             }
         }
@@ -2021,7 +2020,7 @@ BOOL KoopaNew::AdvanceThrows(s32 funcArgument) {
 
 void KoopaNew::ThrowProjectile() {
     Vector impactPos;
-    func_ov013_021352cc_inline(&impactPos, mThrowPos.x, mThrowPos.y, mThrowPos.z - 0x10000);
+    SetVectorXyzForJumpAndThrow(&impactPos, mThrowPos.x, mThrowPos.y, mThrowPos.z - 0x10000);
     StartSoundId(SE_EMY_HAMMER, &impactPos);
     AddModelProjectileWithRotation(4, &impactPos, 0, 0, NULL, 0);
 }
@@ -2069,7 +2068,7 @@ void KoopaNew::CreateBarrageObjectAtPos(Vector *pos) {
 
 BOOL KoopaNew::TryFaceAfterTimer() {
     mFaceTimer--;
-    if (func_ov013_02135080_inline(mFaceTimer)) {
+    if (IsTimerZeroForFace(mFaceTimer)) {
         if (GetNearestHorizontalSignBit(this, &mPos) == 0) {
             return TRUE;
         }
@@ -2296,7 +2295,7 @@ BOOL KoopaNew::AdvanceCarryAndJumpSlotObject(s32 funcArgument) {
         Vector position = mSlotObject->mPos;
         s32 raisedHeight = mHeadPos.y + heightOffset / squashDivisor;
         position.y = raisedHeight;
-        func_ov013_021343c8_inline(mSlotObject, position.x, raisedHeight, position.z);
+        SetSlotPlayerPos(mSlotObject, position.x, raisedHeight, position.z);
         mScaleFactor += 0x5aa;
         if (mScaleFactor > 0x3200) {
             mScaleFactor = 0x3200;
@@ -2361,7 +2360,7 @@ BOOL KoopaNew::AdvanceCarrySlotObjectThenBreak(s32 funcArgument) {
         Vector slotPos = mSlotObject->mPos;
         s32 raisedHeight = mHeadPos.y + 0xc000 / squashValue;
         slotPos.y = raisedHeight;
-        func_ov013_021343c8_inline(mSlotObject, slotPos.x, raisedHeight, slotPos.z);
+        SetSlotPlayerPos(mSlotObject, slotPos.x, raisedHeight, slotPos.z);
         mScaleFactor += 0x680;
         if (mScaleFactor >= 0x7180) {
             mScaleFactor = 0x7800;
@@ -2384,7 +2383,7 @@ BOOL KoopaNew::AdvanceBreakIntoPieces(s32 funcArgument) {
         RequestEndAndAdjustEntry(1);
     } else if (funcStep == 1) {
         Vector startPos;
-        func_ov013_02134054_inline(&startPos, mPos.x, mPos.y + 0x18000, mPos.z);
+        SetVectorXyzForBreakPieces(&startPos, mPos.x, mPos.y + 0x18000, mPos.z);
         mFirstEmitterHandle =
             KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 0, startPos, NULL, NULL, NULL, GetEmitterKeeper());
         mSecondEmitterHandle =
@@ -2392,9 +2391,9 @@ BOOL KoopaNew::AdvanceBreakIntoPieces(s32 funcArgument) {
         if (mTimer != 0) {
             mTimer--;
         }
-        if (func_ov013_02133c9c_inline(mTimer)) {
+        if (IsTimerZeroForBreakIntoPieces(mTimer)) {
             Vector burstPos;
-            func_ov013_02134054_inline(&burstPos, mPos.x, mPos.y + 0x18000, mPos.z);
+            SetVectorXyzForBreakPieces(&burstPos, mPos.x, mPos.y + 0x18000, mPos.z);
             ResetPieces(&burstPos, gBreakPieceIndices, 8);
             mTimer = 200;
             mDrawFunc = GetDrawPiecesInAdvanceBreakIntoPiecesFunc();
@@ -2403,7 +2402,7 @@ BOOL KoopaNew::AdvanceBreakIntoPieces(s32 funcArgument) {
     } else if (funcStep == 2) {
         AdvanceVisualsAfterMove();
         Vector updatePos;
-        func_ov013_02134054_inline(&updatePos, mPos.x, mPos.y + 0x18000, mPos.z);
+        SetVectorXyzForBreakPieces(&updatePos, mPos.x, mPos.y + 0x18000, mPos.z);
         mFirstEmitterHandle =
             KeepOrCreateSecondEmitterEntry(mFirstEmitterHandle, 0, updatePos, NULL, NULL, NULL, GetEmitterKeeper());
         mSecondEmitterHandle =
@@ -2433,7 +2432,7 @@ BOOL KoopaNew::AdvanceBreakIntoPieces(s32 funcArgument) {
         if (mTimer != 0) {
             mTimer--;
         }
-        if (func_ov013_02133c9c_inline(mTimer)) {
+        if (IsTimerZeroForBreakIntoPieces(mTimer)) {
             mDrawFunc = 0;
             mCurrentFuncStep = -1;
         }
@@ -2651,7 +2650,7 @@ BOOL KoopaNew::AdvanceDefeatOnFlag(s32 funcArgument) {
         if (mTimer != 0) {
             mTimer--;
         }
-        if (func_ov013_02133008_inline(mTimer)) {
+        if (IsTimerZero(mTimer)) {
             mTimer = 1;
             mCurrentFuncStep = mCurrentFuncStep + 1;
         } else if (mPos.x >= mMaxBoundPosX - 0x8000) {
@@ -2673,7 +2672,7 @@ BOOL KoopaNew::AdvanceDefeatOnFlag(s32 funcArgument) {
         if (mTimer != 0) {
             mTimer--;
         }
-        if (func_ov013_02133008_inline(mTimer)) {
+        if (IsTimerZero(mTimer)) {
             StartDefeatSequence(1);
         }
     }
@@ -2728,7 +2727,7 @@ BOOL KoopaNew::AdvanceDefeatFirstKind(s32 funcArgument) {
             if (mTimer != 0) {
                 mTimer--;
             }
-            if (func_ov013_02133008_inline(mTimer)) {
+            if (IsTimerZero(mTimer)) {
                 StartSoundId(SE_EMY_OLKP_FALL_DOWN, &mPos);
             }
         }
@@ -2780,7 +2779,7 @@ BOOL KoopaNew::AdvanceJumpCyclesAfterDefeat(s32 funcArgument) {
         if (mTimer != 0) {
             mTimer--;
         }
-        if (func_ov013_02133008_inline(mTimer)) {
+        if (IsTimerZero(mTimer)) {
             SetKoopaNewCurrentFunc(this, GetAdvanceSecondModelRiseAndFallFunc(), 1);
         }
     }
@@ -2799,7 +2798,7 @@ BOOL KoopaNew::AdvanceJumpCycle() {
             if (mTimer != 0) {
                 mTimer--;
             }
-            if (func_ov013_02133008_inline(mTimer)) {
+            if (IsTimerZero(mTimer)) {
                 mVelocity.x = 0;
                 mVelocity.y = 0x1100;
                 mVelocity.z = 0;
@@ -2825,7 +2824,7 @@ BOOL KoopaNew::AdvanceJumpCycle() {
             if (mTimer != 0) {
                 mTimer--;
             }
-            if (func_ov013_02133008_inline(mTimer)) {
+            if (IsTimerZero(mTimer)) {
                 mVelocity.x = 0;
                 mVelocity.y = -0xd00;
                 mVelocity.z = 0;
@@ -2891,7 +2890,7 @@ BOOL KoopaNew::AdvanceSecondModelRiseAndFall(s32 funcArgument) {
         if (mTimer != 0) {
             mTimer--;
         }
-        if (func_ov013_02133008_inline(mTimer)) {
+        if (IsTimerZero(mTimer)) {
             mCurrentFuncStep = -1;
         }
     }
@@ -2926,15 +2925,15 @@ void KoopaNew::StartFiveParticlesAt(Vector *pos) {
 void KoopaNew::AdvanceMoveEventsWithShake() {
     Vector emitPos;
     if (mEventFlags & 2) {
-        func_ov013_02132934_inline(&emitPos, mFirstParticlePos.x, mFirstParticlePos.y - 0x8000,
-                                   mFirstParticlePos.z + 0xa000);
+        SetVectorXyzForEmitPos(&emitPos, mFirstParticlePos.x, mFirstParticlePos.y - 0x8000,
+                               mFirstParticlePos.z + 0xa000);
         CreateSecondEmitterAt(gEventParticleIdsByKind[mKind], mFirstParticlePos);
         StartShakeAndSoundId(0, 208);
         mEventFlags &= 0xfd;
         return;
     } else if (mEventFlags & 4) {
-        func_ov013_02132934_inline(&emitPos, mSecondParticlePos.x, mSecondParticlePos.y - 0x8000,
-                                   mSecondParticlePos.z + 0xa000);
+        SetVectorXyzForEmitPos(&emitPos, mSecondParticlePos.x, mSecondParticlePos.y - 0x8000,
+                               mSecondParticlePos.z + 0xa000);
         CreateSecondEmitterAt(gEventParticleIdsByKind[mKind], mSecondParticlePos);
         StartShakeAndSoundId(0, 208);
         mEventFlags &= 0xfb;
@@ -2983,15 +2982,15 @@ void KoopaNew::AdvanceMoveSoundEvents() {
 void KoopaNew::AdvanceStartEventsWithShake() {
     Vector emitPos;
     if (mEventFlags & 2) {
-        func_ov013_02132934_inline(&emitPos, mFirstParticlePos.x + 0x3000, mFirstParticlePos.y - 0x8000,
-                                   mFirstParticlePos.z + 0xa000);
+        SetVectorXyzForEmitPos(&emitPos, mFirstParticlePos.x + 0x3000, mFirstParticlePos.y - 0x8000,
+                               mFirstParticlePos.z + 0xa000);
         CreateSecondEmitterAt(gEventParticleIdsByKind[mKind], mFirstParticlePos);
         StartShakeAndSoundId(0, 208);
         mEventFlags &= 0xfd;
         return;
     } else if (mEventFlags & 4) {
-        func_ov013_02132934_inline(&emitPos, mSecondParticlePos.x + 0x3000, mSecondParticlePos.y - 0x8000,
-                                   mSecondParticlePos.z + 0xa000);
+        SetVectorXyzForEmitPos(&emitPos, mSecondParticlePos.x + 0x3000, mSecondParticlePos.y - 0x8000,
+                               mSecondParticlePos.z + 0xa000);
         CreateSecondEmitterAt(gEventParticleIdsByKind[mKind], mSecondParticlePos);
         StartShakeAndSoundId(0, 208);
         mEventFlags &= 0xfb;
@@ -3010,15 +3009,15 @@ void KoopaNew::AdvanceStartEventsWithShake() {
 void KoopaNew::AdvanceStartEventsWithSound() {
     Vector emitPos;
     if (mEventFlags & 2) {
-        func_ov013_02132934_inline(&emitPos, mFirstParticlePos.x + 0x3000, mFirstParticlePos.y - 0x8000,
-                                   mFirstParticlePos.z + 0xa000);
+        SetVectorXyzForEmitPos(&emitPos, mFirstParticlePos.x + 0x3000, mFirstParticlePos.y - 0x8000,
+                               mFirstParticlePos.z + 0xa000);
         CreateSecondEmitterAt(gEventParticleIdsByKind[mKind], mFirstParticlePos);
         StartSoundId(SE_EMY_HNKP_FOOT, &mPos);
         mEventFlags &= 0xfd;
         return;
     } else if (mEventFlags & 4) {
-        func_ov013_02132934_inline(&emitPos, mSecondParticlePos.x + 0x3000, mSecondParticlePos.y - 0x8000,
-                                   mSecondParticlePos.z + 0xa000);
+        SetVectorXyzForEmitPos(&emitPos, mSecondParticlePos.x + 0x3000, mSecondParticlePos.y - 0x8000,
+                               mSecondParticlePos.z + 0xa000);
         CreateSecondEmitterAt(gEventParticleIdsByKind[mKind], mSecondParticlePos);
         StartSoundId(SE_EMY_HNKP_FOOT, &mPos);
         mEventFlags &= 0xfb;
@@ -3117,7 +3116,7 @@ BOOL KoopaNew::AdvanceDefeatSecondKind(s32 funcArgument) {
         if (mTimer != 0) {
             mTimer--;
         }
-        if (func_ov013_02132570_inline(mTimer)) {
+        if (IsTimerZeroForSecondAndThirdDefeat(mTimer)) {
             StartShakeAndSoundId(6, 213);
             mTimer = 60;
             mCurrentFuncStep = 2;
@@ -3130,7 +3129,7 @@ BOOL KoopaNew::AdvanceDefeatSecondKind(s32 funcArgument) {
         if (mTimer != 0) {
             mTimer--;
         }
-        if (func_ov013_02132570_inline(mTimer)) {
+        if (IsTimerZeroForSecondAndThirdDefeat(mTimer)) {
             SetKoopaNewCurrentFunc(this, GetAdvanceDefeatedIntoPiecesFunc(), 1);
         }
     }
@@ -3143,7 +3142,7 @@ BOOL KoopaNew::AdvanceDefeatedIntoPieces(s32 funcArgument) {
         mIsHeadAngleEnabled = 0;
         mDrawFunc = GetDrawPiecesInAdvanceDefeatedIntoPiecesFunc();
         Vector burstPos;
-        func_ov013_021322f4_inline(&burstPos, mPos.x, gViewTop[gCurrentSlot] - 0x90000, mPos.z);
+        SetVectorXyzForDefeatedPieces(&burstPos, mPos.x, gViewTop[gCurrentSlot] - 0x90000, mPos.z);
         mFirstEmitterHandle = 0;
         ResetPieces(&burstPos, gDefeatPieceIndices, 8);
         mTimer = 200;
@@ -3172,7 +3171,7 @@ BOOL KoopaNew::AdvanceDefeatedIntoPieces(s32 funcArgument) {
         if (mTimer < 190) {
             SetDefeatProgress(2);
         }
-        if (func_ov013_02132570_inline(mTimer)) {
+        if (IsTimerZeroForSecondAndThirdDefeat(mTimer)) {
             mDrawFunc = 0;
             mCurrentFuncStep = -1;
         }
@@ -3231,7 +3230,7 @@ BOOL KoopaNew::AdvanceDefeatThirdKind(s32 funcArgument) {
         if (mTimer != 0) {
             mTimer--;
         }
-        if (func_ov013_02132570_inline(mTimer)) {
+        if (IsTimerZeroForSecondAndThirdDefeat(mTimer)) {
             StartShakeAndSoundId(9, 215);
             mTimer = 60;
             mCurrentFuncStep = 2;
@@ -3244,7 +3243,7 @@ BOOL KoopaNew::AdvanceDefeatThirdKind(s32 funcArgument) {
         if (mTimer != 0) {
             mTimer--;
         }
-        if (func_ov013_02132570_inline(mTimer)) {
+        if (IsTimerZeroForSecondAndThirdDefeat(mTimer)) {
             Vector emitterPos;
             emitterPos.x = gViewLeft[gCurrentSlot] + 0x80000;
             emitterPos.y = -0x1a0000;
@@ -3262,7 +3261,7 @@ BOOL KoopaNew::AdvanceDefeatThirdKind(s32 funcArgument) {
         if (mTimer != 0) {
             mTimer--;
         }
-        if (func_ov013_02132570_inline(mTimer)) {
+        if (IsTimerZeroForSecondAndThirdDefeat(mTimer)) {
             mCurrentFuncStep = -1;
         }
     }
@@ -3482,7 +3481,7 @@ void KoopaNew::InitTimersAndStartFirstFunc() {
         ToggleDirectionAndStartMoveToEdge();
         return;
     }
-    SetKoopaNewCurrentFunc(this, func_ov013_0213b788_inline(), 1);
+    SetKoopaNewCurrentFunc(this, GetAdvanceUntilFlagFuncPtr(), 1);
 }
 
 void KoopaNew::RefreshBounds() {

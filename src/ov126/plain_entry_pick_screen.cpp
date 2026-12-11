@@ -291,7 +291,7 @@ inline EndFadeProcess::~EndFadeProcess() {}
 
 BgVBlankWriter gBgVBlankWriter;
 
-static inline BOOL func_ov126_0209983c_inline(s32 value) {
+static inline BOOL IsMoveStateSet(s32 value) {
     return value != 0;
 }
 
@@ -333,8 +333,7 @@ s32 PlainEntryPickScreen::AdvanceOnExecute() {
                 mBackButton.UpdateItem();
                 mCornerBadge.UpdateItem();
                 mScrollFixedPos.ApproachTarget(&mScrollTargetFixedPos, 0x400, 0x20000, 0x800);
-                if ((!func_ov126_0209983c_inline(mBackButton.mMoveState)) == 1 &&
-                    (!func_ov126_0209983c_inline(mCornerBadge.mMoveState)) == 1 &&
+                if ((!IsMoveStateSet(mBackButton.mMoveState)) == 1 && (!IsMoveStateSet(mCornerBadge.mMoveState)) == 1 &&
                     mScrollFixedPos.mX == mScrollTargetFixedPos.mX) {
                     mState = PLAIN_ENTRY_PICK_STATE_TO_INPUT;
                     SetSubBg0Scroll(mScrollX, mScrollY);
@@ -557,7 +556,7 @@ void PlainEntryPickScreen::AdvancePopupMenu() {
     }
 }
 
-static inline BOOL func_ov126_02099184_inline(s32 touchIndex) {
+static inline BOOL IsTouchRecordDownChangedForSelection(s32 touchIndex) {
     BOOL isDownAndChanged = FALSE;
     if (gTouchRecords[touchIndex].mDown != 0) {
         if (gTouchRecords[touchIndex].mDownChanged != 0) {
@@ -583,7 +582,7 @@ void PlainEntryPickScreen::UpdateEntrySelection() {
             mSelectedTimer = 30;
         }
     }
-    if (func_ov126_02099184_inline(0) || (mSelectedTimer <= 0 && gTouchRecords[0].mDown != 0)) {
+    if (IsTouchRecordDownChangedForSelection(0) || (mSelectedTimer <= 0 && gTouchRecords[0].mDown != 0)) {
         for (s32 entryIndex = 0; entryIndex < 4; entryIndex++) {
             if (gCurrentEntryIndex != entryIndex && gTouchRecords[0].mX <= 80 &&
                 gTouchRecords[0].mY >= 2 + entryIndex * 48 && gTouchRecords[0].mY <= 46 + entryIndex * 48) {
@@ -607,7 +606,7 @@ void PlainEntryPickScreen::UpdateEntrySelection() {
     }
 }
 
-static inline BOOL func_ov126_02098ea8_inline(s32 touchIndex) {
+static inline BOOL IsTouchRecordDownChangedForCell(s32 touchIndex) {
     BOOL isDownAndChanged;
     if (gTouchRecords[touchIndex].mDown != 0 && gTouchRecords[touchIndex].mDownChanged != 0) {
         isDownAndChanged = TRUE;
@@ -629,7 +628,7 @@ void PlainEntryPickScreen::UpdateCellPick() {
         return;
     }
     recordIndex = -1;
-    if (func_ov126_02098ea8_inline(0)) {
+    if (IsTouchRecordDownChangedForCell(0)) {
         for (rowIndex = 0; rowIndex < 3; rowIndex++) {
             for (columnIndex = 0; columnIndex < 3; columnIndex++) {
                 if (gPlainEntryCounts[gCurrentEntryIndex] == 5) {

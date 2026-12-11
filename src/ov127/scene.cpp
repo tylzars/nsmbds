@@ -35,7 +35,7 @@ u32 gSecondRegionFreeEnd;
 u32 gSecondRegionFreeStart;
 SceneForwarder gSceneForwarder;
 
-static inline void func_ov127_020992bc_inline(void *destination, u16 fillValue, u32 size) {
+static inline void FillHalfwords(void *destination, u16 fillValue, u32 size) {
     MIi_CpuClear16(fillValue, destination, size);
 }
 
@@ -246,27 +246,27 @@ void Scene::ResetDrawingBg(u8 isMainDrawn, s32 bgIndex, s32 paletteBank) {
         switch (mDrawingBgIndex) {
             case 0:
                 if (mIsMainDrawn != 0) {
-                    func_ov127_020992bc_inline(BG0_SCR_U16() + i, screenEntry, 2);
+                    FillHalfwords(BG0_SCR_U16() + i, screenEntry, 2);
                 }
-                func_ov127_020992bc_inline(SUB_BG0_SCR_U16() + i, screenEntry, 2);
+                FillHalfwords(SUB_BG0_SCR_U16() + i, screenEntry, 2);
                 break;
             case 1:
                 if (mIsMainDrawn != 0) {
-                    func_ov127_020992bc_inline(BG1_SCR_U16() + i, screenEntry, 2);
+                    FillHalfwords(BG1_SCR_U16() + i, screenEntry, 2);
                 }
-                func_ov127_020992bc_inline(SUB_BG1_SCR_U16() + i, screenEntry, 2);
+                FillHalfwords(SUB_BG1_SCR_U16() + i, screenEntry, 2);
                 break;
             case 2:
                 if (mIsMainDrawn != 0) {
-                    func_ov127_020992bc_inline(BG2_SCR_U16() + i, screenEntry, 2);
+                    FillHalfwords(BG2_SCR_U16() + i, screenEntry, 2);
                 }
-                func_ov127_020992bc_inline(SUB_BG2_SCR_U16() + i, screenEntry, 2);
+                FillHalfwords(SUB_BG2_SCR_U16() + i, screenEntry, 2);
                 break;
             case 3:
                 if (mIsMainDrawn != 0) {
-                    func_ov127_020992bc_inline(BG3_SCR_U16() + i, screenEntry, 2);
+                    FillHalfwords(BG3_SCR_U16() + i, screenEntry, 2);
                 }
-                func_ov127_020992bc_inline(SUB_BG3_SCR_U16() + i, screenEntry, 2);
+                FillHalfwords(SUB_BG3_SCR_U16() + i, screenEntry, 2);
                 break;
             default:
                 return;

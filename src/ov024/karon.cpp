@@ -16,7 +16,7 @@
 #include "code_02044cc8.h"
 #include "ov000/world_object.h"
 
-static inline BOOL func_ov024_0213c1c4_inline(KaronFn *funcEntry, KaronFn *otherFuncEntry) {
+static inline BOOL IsSameFuncEntry(KaronFn *funcEntry, KaronFn *otherFuncEntry) {
     if (funcEntry == otherFuncEntry) {
         return TRUE;
     }
@@ -63,16 +63,16 @@ void Karon::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObje
     s32 halfOverlapColumn = mCollider.mHalfOverlapColumns[4];
     u8 facing = mFacing;
     if ((facing == 1 && halfOverlapColumn > 0) || (facing == 0 && halfOverlapColumn < 0)) {
-        if (func_ov024_0213c1c4_inline(mCurrentFuncEntry, &gKaronDefaultFuncEntry)) {
+        if (IsSameFuncEntry(mCurrentFuncEntry, &gKaronDefaultFuncEntry)) {
             SetCurrentFunc(&gKaronFlipFacingFuncEntry);
         }
     }
 }
 
 void Karon::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
-    if (!func_ov024_0213c1c4_inline(mCurrentFuncEntry, &gKaronDefaultFuncEntry) &&
-        !func_ov024_0213c1c4_inline(mCurrentFuncEntry, &gKaronNodeAngleOscillationFuncEntry) &&
-        !func_ov024_0213c1c4_inline(mCurrentFuncEntry, &gKaronFlipFacingFuncEntry)) {
+    if (!IsSameFuncEntry(mCurrentFuncEntry, &gKaronDefaultFuncEntry) &&
+        !IsSameFuncEntry(mCurrentFuncEntry, &gKaronNodeAngleOscillationFuncEntry) &&
+        !IsSameFuncEntry(mCurrentFuncEntry, &gKaronFlipFacingFuncEntry)) {
         return;
     }
     u8 notStomped = 0;
@@ -81,7 +81,7 @@ void Karon::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiv
         if (stompResult != 0) {
             if (stompResult != 2) {
                 KaronFn *funcEntry = mCurrentFuncEntry;
-                if (func_ov024_0213c1c4_inline(funcEntry, &gKaronNodeAngleOscillationFuncEntry)) {
+                if (IsSameFuncEntry(funcEntry, &gKaronNodeAngleOscillationFuncEntry)) {
                     mNodeAngleIndex = 0;
                 } else {
                     mSavedFuncEntry = funcEntry;
@@ -115,7 +115,7 @@ void Karon::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiv
         return;
     }
     mFacing = IsRightOfOther(reactiveObject);
-    if (func_ov024_0213c1c4_inline(mCurrentFuncEntry, &gKaronFlipFacingFuncEntry)) {
+    if (IsSameFuncEntry(mCurrentFuncEntry, &gKaronFlipFacingFuncEntry)) {
         SetCurrentFunc(&gKaronDefaultFuncEntry);
     }
     mRotation.mAngleY = gKaronAngleYByFacing[mFacing];
@@ -123,9 +123,9 @@ void Karon::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiv
 }
 
 void Karon::ReactToGroundPoundDive() {
-    if (!func_ov024_0213c1c4_inline(mCurrentFuncEntry, &gKaronDefaultFuncEntry) &&
-        !func_ov024_0213c1c4_inline(mCurrentFuncEntry, &gKaronNodeAngleOscillationFuncEntry) &&
-        !func_ov024_0213c1c4_inline(mCurrentFuncEntry, &gKaronFlipFacingFuncEntry)) {
+    if (!IsSameFuncEntry(mCurrentFuncEntry, &gKaronDefaultFuncEntry) &&
+        !IsSameFuncEntry(mCurrentFuncEntry, &gKaronNodeAngleOscillationFuncEntry) &&
+        !IsSameFuncEntry(mCurrentFuncEntry, &gKaronFlipFacingFuncEntry)) {
         return;
     }
     SlotPlayer *slotPlayer = GetObjectBySlot(mOwnerSlot);
@@ -629,8 +629,7 @@ s32 Karon::TryInitOnCreate() {
 BOOL Karon::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     KaronFn *funcEntry = mCurrentFuncEntry;
-    if (func_ov024_0213c1c4_inline(funcEntry, &gKaronDefaultFuncEntry) ||
-        func_ov024_0213c1c4_inline(funcEntry, &gKaronFlipFacingFuncEntry)) {
+    if (IsSameFuncEntry(funcEntry, &gKaronDefaultFuncEntry) || IsSameFuncEntry(funcEntry, &gKaronFlipFacingFuncEntry)) {
         RequestEndIfOutOfBounds(0);
     } else if (IsHeadOutsideViewsWithoutContact() != 0) {
         RequestEndIfOutOfBounds(0);

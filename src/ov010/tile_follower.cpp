@@ -23,7 +23,7 @@
 #include "ov010/code_020e9620.h"
 #include "main/code_02005230.h"
 
-static inline s32 func_ov010_020f40d0_inline(PlaneVector *planeVector) {
+static inline s32 GetPlaneXVolatile(PlaneVector *planeVector) {
     return *((volatile s32 *) (&planeVector->mX));
 }
 
@@ -82,7 +82,7 @@ BOOL TileFollower::TryGetCrossingOnSlopeLine(s32 lineSlope, s32 xLimit, PlaneVec
             if (stepIntercept != 0) {
                 return FALSE;
             }
-            crossing.mX = func_ov010_020f40d0_inline(pos);
+            crossing.mX = GetPlaneXVolatile(pos);
             crossing.mY = pos->mY;
         }
         if ((u32) crossing.mX < (u32) xLimit) {

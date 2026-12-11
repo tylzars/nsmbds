@@ -173,7 +173,7 @@ ParticleFn gParticleAdvanceFuncs[2] = {
     Particle::GetAdvanceBetweenPointsFunc(),
 };
 
-static inline BOOL AdvancePressedProgress_inline(TouchButton *touchButton) {
+static inline BOOL IsPressedProgressAtEnd(TouchButton *touchButton) {
     if (touchButton->mHandlerFunc == &TouchButton::AdvancePressedProgress) {
         if (touchButton->mProgress == touchButton->mProgressEnd) {
             return TRUE;
@@ -788,7 +788,7 @@ void TouchButton::DrawPressedEntry() {
 }
 
 BOOL TouchButton::IsPressFinished() {
-    return AdvancePressedProgress_inline(this);
+    return IsPressedProgressAtEnd(this);
 }
 
 void TouchButton::StartShrinkInThenRock() {

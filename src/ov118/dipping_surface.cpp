@@ -82,7 +82,7 @@ void Dip::Start(PlaneVector *position, u32 slot, s32 minLowestY) {
     mAdvanceFunc = &Dip::AdvanceEaseToLowestY;
 }
 
-static inline s32 func_ov118_0218f188_inline(s32 bottom) {
+static inline s32 ComputeMinLowestYFromBottom(s32 bottom) {
     return bottom + 0x8000;
 }
 
@@ -310,7 +310,7 @@ s32 DippingSurface::TryInitOnCreate() {
     u32 bottom = -(((creationValue & 0xf0) >> 4) + 1) << 16;
     mSegmentCount = segmentCount;
     mSegmentsEnd = &mSegments[segmentCount];
-    mMinLowestY = func_ov118_0218f188_inline(bottom);
+    mMinLowestY = ComputeMinLowestYFromBottom(bottom);
     SetVertexCoord(&mBottomCoord, bottom);
     InitSegments(bottom);
     ResetDips();

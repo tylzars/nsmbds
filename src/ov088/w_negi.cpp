@@ -32,7 +32,7 @@
 const s16 gWNegiFollowerSpeeds[2][4] = {{0x1000, 0x1800, 0x2000, 0x3000}, {-0x1000, -0x1800, -0x2000, -0x3000}};
 const s16 gWNegiAnglesPerCall[2][4] = {{-0x800, -0xc00, -0x1000, -0x1800}, {0x800, 0xc00, 0x1000, 0x1800}};
 
-static inline BOOL func_ov088_02181864_inline1(ReactiveObject *reactiveObject) {
+static inline BOOL IsReactiveGroupObject(ReactiveObject *reactiveObject) {
     if (reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         return TRUE;
     }
@@ -97,7 +97,7 @@ void ResolveWNegiTopContact(WNegi *owner, ReactiveObject *reactiveObject) {
     if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
-    if (func_ov088_02181864_inline1(reactiveObject)) {
+    if (IsReactiveGroupObject(reactiveObject)) {
         reactiveObject->mPushedSideBits =
             reactiveObject->mPushedSideBits | COLLIDER_OBJECT_PUSHED_SIDE_UNDERSIDE_CONTACT;
         return;
@@ -114,7 +114,7 @@ void ResolveWNegiUndersideContact(WNegi *owner, ReactiveObject *reactiveObject) 
     if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
-    if (func_ov088_02181864_inline1(reactiveObject)) {
+    if (IsReactiveGroupObject(reactiveObject)) {
         reactiveObject->mPushedSideBits = reactiveObject->mPushedSideBits | COLLIDER_OBJECT_PUSHED_SIDE_TOP_CONTACT;
         return;
     }
@@ -127,7 +127,7 @@ void ResolveWNegiUndersideContact(WNegi *owner, ReactiveObject *reactiveObject) 
 }
 
 void WNegi::ResolveSideContact(ReactiveObject *reactiveObject, Bounds *bounds) {
-    if (func_ov088_02181864_inline1(reactiveObject)) {
+    if (IsReactiveGroupObject(reactiveObject)) {
         s32 localXSum = bounds->mLocalTopLeft.mX;
         localXSum += bounds->mLocalBottomRight.mX;
         s32 centerX = mPos.x;
@@ -197,7 +197,7 @@ void WNegi::CarryFlaggedPlayers() {
     }
 }
 
-static inline void func_0218258c_v0_inline(u8 *flags) {
+static inline void ClearTwoFlagBytes(u8 *flags) {
     *flags++ = 0;
     *flags++ = 0;
 }
@@ -264,7 +264,7 @@ s32 WNegi::TryInitOnCreate() {
     mVelocity.x = 0;
     mVelocity.y = 0;
     mVelocity.z = 0;
-    func_0218258c_v0_inline(mIsSlotCarried);
+    ClearTwoFlagBytes(mIsSlotCarried);
     packedBits = mCreationParam;
     widthExtra = packedBits & 3;
     heightExtra = (packedBits & 0x3000) >> 12;

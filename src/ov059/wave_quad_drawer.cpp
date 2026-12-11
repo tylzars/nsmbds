@@ -3,7 +3,7 @@
 #include "ov059/unk_types.h"
 #include "registers.h"
 
-static inline s32 func_ov059_02172d98_inline(s32 value, s32 factor) {
+static inline s32 ScaleAroundThirtyOne(s32 value, s32 factor) {
     value -= 31;
     value *= factor;
     value >>= 16;
@@ -12,12 +12,12 @@ static inline s32 func_ov059_02172d98_inline(s32 value, s32 factor) {
 }
 
 u16 WaveQuadDrawer::ComputeWhiteToRedColor(s32 scaleFactor) {
-    s32 lowFieldValue = func_ov059_02172d98_inline(31, scaleFactor);
-    s32 upperFieldValue = func_ov059_02172d98_inline(0, scaleFactor);
+    s32 lowFieldValue = ScaleAroundThirtyOne(31, scaleFactor);
+    s32 upperFieldValue = ScaleAroundThirtyOne(0, scaleFactor);
     return lowFieldValue | (upperFieldValue << 5) | (upperFieldValue << 10);
 }
 
-static inline void func_ov059_021727e0_inline(TextureParams *textureParams) {
+static inline void WriteTexImageAndPlttRegs(TextureParams *textureParams) {
     TextureParams *textureParamsCopy = textureParams;
     reg_G3_TEXIMAGE_PARAM = textureParamsCopy->mTexImageParam;
     reg_G3_TEXPLTT_BASE = textureParamsCopy->mTexPlttBase;
@@ -34,7 +34,7 @@ void WaveQuadDrawer::DrawWaveQuads(s32 amplitude) {
     s16 waveValue = -0x1000;
     waveValue -= MUL_FIXED12_ROUNDED(amplitude, data_02080304[waveAngle >> 4 << 1]) >> 4;
     nextTexCoord -= 0x8000;
-    func_ov059_021727e0_inline(&mTextureParams[0]);
+    WriteTexImageAndPlttRegs(&mTextureParams[0]);
     coordMultiple += 0x4000;
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0x2000000;
@@ -48,7 +48,7 @@ void WaveQuadDrawer::DrawWaveQuads(s32 amplitude) {
     reg_G3_TEXCOORD = 0x1c00000;
     reg_G3_VTX_XY = (u16) waveValue | packedCoord;
     reg_G3_END_VTXS = 0;
-    func_ov059_021727e0_inline(&mTextureParams[2]);
+    WriteTexImageAndPlttRegs(&mTextureParams[2]);
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0x2000000;
     reg_G3_VTX_XY = 0;
@@ -67,7 +67,7 @@ void WaveQuadDrawer::DrawWaveQuads(s32 amplitude) {
     nextWaveValue = -0x1000;
     nextWaveValue -= MUL_FIXED12_ROUNDED(amplitude, data_02080304[waveAngle >> 4 << 1]) >> 4;
     for (s32 segmentIndex = 1; segmentIndex < 8; segmentIndex++) {
-        func_ov059_021727e0_inline(&mTextureParams[0]);
+        WriteTexImageAndPlttRegs(&mTextureParams[0]);
         u32 packedTexCoord = (u16) (texCoord << 8 >> 16) << 16;
         reg_G3_BEGIN_VTXS = 1;
         reg_G3_TEXCOORD = packedTexCoord;
@@ -81,7 +81,7 @@ void WaveQuadDrawer::DrawWaveQuads(s32 amplitude) {
         reg_G3_TEXCOORD = nextPackedTexCoord;
         reg_G3_VTX_XY = (u16) nextWaveValue | packedNextCoord;
         reg_G3_END_VTXS = 0;
-        func_ov059_021727e0_inline(&mTextureParams[2]);
+        WriteTexImageAndPlttRegs(&mTextureParams[2]);
         reg_G3_BEGIN_VTXS = 1;
         reg_G3_TEXCOORD = packedTexCoord;
         reg_G3_VTX_XY = (u16) coord << 16;
@@ -102,7 +102,7 @@ void WaveQuadDrawer::DrawWaveQuads(s32 amplitude) {
         nextWaveValue = -0x1000;
         nextWaveValue -= MUL_FIXED12_ROUNDED(amplitude, data_02080304[waveAngle >> 4 << 1]) >> 4;
     }
-    func_ov059_021727e0_inline(&mTextureParams[1]);
+    WriteTexImageAndPlttRegs(&mTextureParams[1]);
     u16 coordPlusOne = (s16) (coord + 0x1000);
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0x1000000;
@@ -114,7 +114,7 @@ void WaveQuadDrawer::DrawWaveQuads(s32 amplitude) {
     reg_G3_TEXCOORD = 0;
     reg_G3_VTX_XY = coordPlusOne << 16 | 0xf000;
     reg_G3_END_VTXS = 0;
-    func_ov059_021727e0_inline(&mTextureParams[3]);
+    WriteTexImageAndPlttRegs(&mTextureParams[3]);
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0x1000000;
     reg_G3_VTX_XY = packedNextCoord;

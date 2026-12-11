@@ -17,8 +17,7 @@
 #include "main/code_02025a44.h"
 #include "code_02044cc8.h"
 
-
-static inline BOOL func_ov097_02186c40_inline(HeightBump *heightBump) {
+static inline BOOL HasHeightBumpNopHandler(HeightBump *heightBump) {
     return heightBump->mUnk_00 == &HeightBump::NopHandler;
 }
 
@@ -79,7 +78,7 @@ void HeightBumpSurface::UpdateContactsAndStartBump() {
             HeightBump *bump = mBumps;
             HeightBump *bumpEnd = (HeightBump *) mColumnHeights;
             do {
-                if (!func_ov097_02186c40_inline(bump)) {
+                if (!HasHeightBumpNopHandler(bump)) {
                     s32 bumpWorldX = bump->mCenterX + mPos.x;
                     if (func_ov097_021872d0_inline(chain0Owner)) {
                         s32 knockDeltaX = chain0Owner->mPos.x - bumpWorldX;
@@ -153,7 +152,7 @@ BOOL HeightBumpSurface::AdvanceNormalState() {
     HeightBump *bump = mBumps;
     HeightBump *bumpEnd = bump + 1;
     for (; bump < bumpEnd; bump++) {
-        BOOL isNopHandler = func_ov097_02186c40_inline(bump);
+        BOOL isNopHandler = HasHeightBumpNopHandler(bump);
         if (!isNopHandler) {
             mMainTileContact.RefreshContactFlags(0);
         }
@@ -215,7 +214,7 @@ s32 HeightBumpSurface::DrawObject() {
     HeightBump *bumpEnd = bump + 1;
     BOOL isBumpActive = FALSE;
     do {
-        BOOL isNopHandler = func_ov097_02186c40_inline(bump);
+        BOOL isNopHandler = HasHeightBumpNopHandler(bump);
         if (!isNopHandler) {
             isBumpActive = TRUE;
             break;

@@ -15,13 +15,13 @@
 #include "code_01ffcedc.h"
 #include "ov057/wanwan.h"
 
-static inline u8 func_ov000_02098a10_inline2(Vector *position, void *object) {
+static inline u8 GetNearestHorizontalSignBitForPos(Vector *position, void *object) {
     return GetNearestHorizontalSignBit(object, position);
 }
 
-static inline void func_ov057_0217501c_inline1(Wanwan *wanwanObject);
+static inline void RequestEndUnlessAwayOrFlyApart(Wanwan *wanwanObject);
 
-static inline void func_ov057_0217501c_inline2(Wanwan *wanwanObject) {
+static inline void RequestEndUnlessFlyApart(Wanwan *wanwanObject) {
     if (wanwanObject->mCurrentFunc == &Wanwan::AdvanceFlyApart) {
         return;
     }
@@ -135,7 +135,7 @@ void Wanwan::StartMovingAwayFromAnchor() {
 }
 
 void Wanwan::RequestEndUnlessFlying() {
-    func_ov057_0217501c_inline1(this);
+    RequestEndUnlessAwayOrFlyApart(this);
 }
 
 u16 Wanwan::ComputeAngleToNearestSlotObject() {
@@ -691,7 +691,7 @@ void Wanwan::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObjec
         return;
     }
     if (GetBlueShellSlideKind(reactiveObject) == 1) {
-        PlaneVector knockBackVector(gWanwanKnockBackXBySide[func_ov000_02098a10_inline2(&mPos, this)], 0x4000);
+        PlaneVector knockBackVector(gWanwanKnockBackXBySide[GetNearestHorizontalSignBitForPos(&mPos, this)], 0x4000);
         slotPlayer->KnockBackOrNudgeLight(&knockBackVector);
         mContactTimer = 0x40;
     } else {
@@ -743,11 +743,11 @@ inline WanwanFn Wanwan::FlyApartFromBlueShellSlide() {
     return &Wanwan::AdvanceFlyApart;
 }
 
-static inline void func_ov057_0217501c_inline1(Wanwan *wanwanObject) {
+static inline void RequestEndUnlessAwayOrFlyApart(Wanwan *wanwanObject) {
     if (wanwanObject->mCurrentFunc == &Wanwan::AdvanceMoveAwayFromAnchor) {
         return;
     }
-    func_ov057_0217501c_inline2(wanwanObject);
+    RequestEndUnlessFlyApart(wanwanObject);
 }
 
 inline WanwanFn Wanwan::FlyApartFromEnemyContact() {

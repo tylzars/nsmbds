@@ -151,11 +151,11 @@ inline KuriboFn Kuribo::MoveInFacingFromFlipFacingAndRotateByChance() {
     return &Kuribo::AdvanceMoveInFacing;
 }
 
-static inline BOOL func_ov014_02132264_inline(KuriboFn *funcPtr, KuriboFn *otherFuncPtr) {
+static inline BOOL IsCurrentFuncEqualForBoundsContacts(KuriboFn *funcPtr, KuriboFn *otherFuncPtr) {
     return *funcPtr == *otherFuncPtr;
 }
 
-static inline BOOL func_ov014_021329ec_inline(KuriboFn *funcPtr, KuriboFn *otherFuncPtr) {
+static inline BOOL IsCurrentFuncEqualForSquash(KuriboFn *funcPtr, KuriboFn *otherFuncPtr) {
     return *funcPtr == *otherFuncPtr;
 }
 
@@ -256,7 +256,7 @@ void Kuribo::PlaceAndAddRightBounds() {
 void Kuribo::StartSquashAndRepelPlayerUp(SlotPlayer *player, s32 isSmallJump) {
     if (mSquashTimer < 0x12) {
         KuriboFn recoilFunc = RecoilFromStartSquashAndRepelPlayerUp();
-        if (!func_ov014_021329ec_inline(&mCurrentFunc, &recoilFunc)) {
+        if (!IsCurrentFuncEqualForSquash(&mCurrentFunc, &recoilFunc)) {
             mSquashTimer = 0x20;
             mSquashFrames = 0;
         }
@@ -384,9 +384,9 @@ void Kuribo::ResolveBoundsContacts() {
             return;
         } else if (groupOneRider->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
             KuriboFn throwFunc = HurtThrowPlayerAwayFromResolveBoundsContactsPowerTiny();
-            if (!func_ov014_02132264_inline(&mCurrentFunc, &throwFunc)) {
+            if (!IsCurrentFuncEqualForBoundsContacts(&mCurrentFunc, &throwFunc)) {
                 KuriboFn carryFunc = HurtCarryPlayerFromResolveBoundsContactsPowerTiny();
-                if (!func_ov014_02132264_inline(&mCurrentFunc, &carryFunc)) {
+                if (!IsCurrentFuncEqualForBoundsContacts(&mCurrentFunc, &carryFunc)) {
                     if ((groupOneRider->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                         Vector *pos = &groupOneRider->mPos;
                         riderPosition.x = pos->x;
@@ -407,9 +407,9 @@ void Kuribo::ResolveBoundsContacts() {
             }
         } else if ((groupOneRider->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
             KuriboFn groundPoundThrowFunc = HurtThrowPlayerAwayFromResolveBoundsContactsGroundPoundDive();
-            if (!func_ov014_02132264_inline(&mCurrentFunc, &groundPoundThrowFunc)) {
+            if (!IsCurrentFuncEqualForBoundsContacts(&mCurrentFunc, &groundPoundThrowFunc)) {
                 KuriboFn groundPoundCarryFunc = HurtCarryPlayerFromResolveBoundsContactsGroundPoundDive();
-                if (!func_ov014_02132264_inline(&mCurrentFunc, &groundPoundCarryFunc)) {
+                if (!IsCurrentFuncEqualForBoundsContacts(&mCurrentFunc, &groundPoundCarryFunc)) {
                     Vector *pos = &groupOneRider->mPos;
                     riderPosition.x = pos->x;
                     riderPosition.y = pos->y;
@@ -430,7 +430,7 @@ void Kuribo::ResolveBoundsContacts() {
             }
         } else {
             KuriboFn hurtThrowFunc = HurtThrowPlayerAwayFromResolveBoundsContacts();
-            if (func_ov014_02132264_inline(&mCurrentFunc, &hurtThrowFunc)) {
+            if (IsCurrentFuncEqualForBoundsContacts(&mCurrentFunc, &hurtThrowFunc)) {
                 if (groupOneRider->mVelocity.y < 0) {
                     groupOneRider->TryJumpWithSpeed(0x4000, 0, 1, 1, 0);
                 }
@@ -468,7 +468,7 @@ void Kuribo::DisableContacts() {
     mRightBounds.RemoveFromList();
 }
 
-static inline BOOL func_ov014_02130c10_inline(KuriboFn *funcPtr, KuriboFn *otherFuncPtr) {
+static inline BOOL IsCurrentFuncEqualForRecoil(KuriboFn *funcPtr, KuriboFn *otherFuncPtr) {
     return *funcPtr == *otherFuncPtr;
 }
 
@@ -499,11 +499,11 @@ void Kuribo::RefreshColliderBounds() {
     mCollider.mParams.mHalfHeight = mColliderHalfHeight;
 }
 
-static inline BOOL func_ov014_02130f30_inline(KuriboFn *funcPtr, KuriboFn *otherFuncPtr) {
+static inline BOOL IsCurrentFuncEqualForFlip(KuriboFn *funcPtr, KuriboFn *otherFuncPtr) {
     return *funcPtr == *otherFuncPtr;
 }
 
-static inline BOOL func_ov014_02131cf8_inline(KuriboFn *funcPtr, KuriboFn *otherFuncPtr) {
+static inline BOOL IsCurrentFuncEqualForPowerThree(KuriboFn *funcPtr, KuriboFn *otherFuncPtr) {
     return *funcPtr == *otherFuncPtr;
 }
 
@@ -596,7 +596,7 @@ void Kuribo::ReactToPowerThreeContact() {
         mKnockBackTimer = 0x10;
     }
     KuriboFn recoilFunc = RecoilFromReactToPowerThreeContactCheck();
-    if (!func_ov014_02131cf8_inline(&mCurrentFunc, &recoilFunc)) {
+    if (!IsCurrentFuncEqualForPowerThree(&mCurrentFunc, &recoilFunc)) {
         mRecoilTimer = 0x20;
         mVelocity.x = gKuriboRecoilVelocityX[nearestHorizontalSignBit ^ 1];
         mTargetVelocity.x = 0;
@@ -1001,7 +1001,7 @@ BOOL Kuribo::AdvanceMoveInFacing(s32 funcArgument) {
             }
             if (shouldFlip) {
                 KuriboFn flipFunc = FlipFacingAndRotateFromMoveInFacingCheck();
-                if (!func_ov014_02130f30_inline(&mCurrentFunc, &flipFunc)) {
+                if (!IsCurrentFuncEqualForFlip(&mCurrentFunc, &flipFunc)) {
                     SetCurrentFunc(FlipFacingAndRotateFromMoveInFacing(), 0);
                     mFlipByChance = 1;
                 }
@@ -1077,7 +1077,7 @@ BOOL Kuribo::AdvanceRecoil(s32 funcArgument) {
         RefreshTileContactsClearVelocityY();
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
             KuriboFn recoilFunc = RecoilFromRecoil();
-            if (func_ov014_02130c10_inline(&mCurrentFunc, &recoilFunc)) {
+            if (IsCurrentFuncEqualForRecoil(&mCurrentFunc, &recoilFunc)) {
                 SetCurrentFunc(mResumeFunc, 0);
             }
         }

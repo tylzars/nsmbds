@@ -86,15 +86,16 @@ static inline BOOL func_ov019_0212f99c_inline(s32 firstValue, s32 secondValue) {
     return FALSE;
 }
 
-static inline BOOL func_ov019_02131c54_inline(ChorotankVoidNoArgFn *firstFunc, ChorotankVoidNoArgFn *secondFunc) {
+static inline BOOL IsCurrentFuncEqualForChoropu(ChorotankVoidNoArgFn *firstFunc, ChorotankVoidNoArgFn *secondFunc) {
     return *firstFunc == *secondFunc;
 }
 
-static inline BOOL func_ov019_02133008_inline(ChorotankVoidNoArgFn *firstFunc, ChorotankVoidNoArgFn *secondFunc) {
+static inline BOOL IsCurrentFuncEqualForChoropuReady(ChorotankVoidNoArgFn *firstFunc,
+                                                     ChorotankVoidNoArgFn *secondFunc) {
     return *firstFunc == *secondFunc;
 }
 
-static inline BOOL func_ov019_0213454c_inline(ChorotankVoidNoArgFn *firstFunc, ChorotankVoidNoArgFn *secondFunc) {
+static inline BOOL IsCurrentFuncEqualForTires(ChorotankVoidNoArgFn *firstFunc, ChorotankVoidNoArgFn *secondFunc) {
     return *firstFunc == *secondFunc;
 }
 
@@ -886,7 +887,7 @@ void Chorotank::UpdateTires() {
     if (mDriveSoundOn == 0) {
         mDriveSoundOn = 1;
         ChorotankVoidNoArgFn sweepAcrossFunc = GetSweepAcrossFromUpdateTires();
-        if (func_ov019_0213454c_inline(&mCurrentFunc, &sweepAcrossFunc)) {
+        if (IsCurrentFuncEqualForTires(&mCurrentFunc, &sweepAcrossFunc)) {
             StartSoundId(SE_EMY_CHORO_BOUSOU, &mPos);
         }
         StartSoundId(SE_AMB_CHORO_MOVE, &mPos);
@@ -925,7 +926,7 @@ void Chorotank::AdvanceBodyReady(s32 bodyIndex) {
         mReadyBodyBits &= (u8) ~(1 << bodyIndex);
     } else if (mPendingActivations != 0 || mPlayerOnTopTooLong != 0) {
         ChorotankVoidNoArgFn sweepAcrossFunc = GetSweepAcrossFromBodyReady();
-        if (func_ov019_0213454c_inline(&mCurrentFunc, &sweepAcrossFunc)) {
+        if (IsCurrentFuncEqualForTires(&mCurrentFunc, &sweepAcrossFunc)) {
             SetBodyState(bodyIndex, CHOROTANK_BODY_STATE_SWEEP_FIRE);
         }
     }
@@ -1297,9 +1298,9 @@ void Chorotank::AdvanceChoropuReady() {
         mChoropuModel.mFrameIndexCounter.AdvanceFrame();
         if (mChoropuModel.mFrameIndexCounter.IsAtEnd() != 0) {
             ChorotankVoidNoArgFn untilFlagFunc = GetUntilFlagFromChoropuReady();
-            if (!func_ov019_02133008_inline(&mCurrentFunc, &untilFlagFunc)) {
+            if (!IsCurrentFuncEqualForChoropuReady(&mCurrentFunc, &untilFlagFunc)) {
                 ChorotankVoidNoArgFn introDriveFunc = GetIntroDriveFromChoropuReady();
-                if (!func_ov019_02133008_inline(&mCurrentFunc, &introDriveFunc) && mSecondTimer == 0 &&
+                if (!IsCurrentFuncEqualForChoropuReady(&mCurrentFunc, &introDriveFunc) && mSecondTimer == 0 &&
                     mPendingActivations == 0 && mPlayerOnTopTooLong == 0) {
                     SetChoropuCurrentFunc(GetChoropuJumpStartFromChoropuReady());
                     return;
@@ -1685,7 +1686,7 @@ void Chorotank::UpdateChoropu() {
     }
     (this->*mChoropuCurrentFunc)();
     ChorotankVoidNoArgFn untilFlagFunc = GetUntilFlagFromUpdateChoropu();
-    if (!func_ov019_02131c54_inline(&mCurrentFunc, &untilFlagFunc)) {
+    if (!IsCurrentFuncEqualForChoropu(&mCurrentFunc, &untilFlagFunc)) {
         a.x = mChoropuPos.x;
         a.y = mChoropuPos.y;
         a.z = mChoropuPos.z;

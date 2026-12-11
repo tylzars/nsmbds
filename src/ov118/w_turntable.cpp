@@ -141,7 +141,7 @@ void WTurntable::AdvanceFindObject() {
     }
 }
 
-static inline BOOL func_ov118_0218e288_inline(SlotPlayer *object) {
+static inline BOOL IsNotSlotPlayerGroup(SlotPlayer *object) {
     if (object->mGroup == 1) {
         return FALSE;
     }
@@ -336,7 +336,7 @@ SlotPlayer *WTurntable::FindMatchingObject(s32 *outValue) {
     LineAttachment *listEntry = mLine.mFirstRider;
     while (listEntry != NULL) {
         SlotPlayer *object = (SlotPlayer *) listEntry->mOwner;
-        if (func_ov118_0218e288_inline(object) == 0) {
+        if (IsNotSlotPlayerGroup(object) == 0) {
             if (mUnk_5db == 0) {
                 if (outValue != NULL) {
                     *outValue = listEntry->mLineDistance;

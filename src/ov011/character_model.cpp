@@ -347,7 +347,7 @@ void CharacterModel::SetPartPolygonModeZero(ModelRender *modelRender) {
     NNS_G3dMdlSetMdlPolygonModeAll(modelRender->mModelResource, 0);
 }
 
-static inline void func_ov011_0212cfe4_inline(NNSG3dResMat *materialBlock, u32 entryIndex, u32 index) {
+static inline void SetMaterialTexImageParam(NNSG3dResMat *materialBlock, u32 entryIndex, u32 index) {
     NNSG3dResDictEntryHeader *entryHeader =
         PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mDict, materialBlock->mDict.mOfsEntry);
     NNSG3dResMatData *matData =
@@ -377,7 +377,7 @@ void CharacterModel::ApplyMaterialTextureIds() {
             materialBlock = modelSets[i].mPartModels[j]->GetMatBlock();
             indexBase = partIndexBases[j];
             for (k = 0; k < materialBlock->mDict.mNumEntry; k++) {
-                func_ov011_0212cfe4_inline(materialBlock, k, indexBase + k);
+                SetMaterialTexImageParam(materialBlock, k, indexBase + k);
             }
         }
     }

@@ -23,7 +23,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline SlotPlayer *func_ov087_0217f388_inline2(Collider *collider) {
+static inline SlotPlayer *GetColliderOwnerAsPlayer(Collider *collider) {
     return (SlotPlayer *) collider->mOwner;
 }
 
@@ -46,7 +46,7 @@ BOOL LoadWaterlandUzuFiles(void) {
 
 void ResolveWaterlandUzuContact(Collider *collider, Collider *otherCollider) {
     SlotPlayer *ownerObject = (SlotPlayer *) collider->mOwner;
-    SlotPlayer *slotPlayer = func_ov087_0217f388_inline2(otherCollider);
+    SlotPlayer *slotPlayer = GetColliderOwnerAsPlayer(otherCollider);
     if (!func_ov087_0217f388_inline(slotPlayer->mGroup, 1)) {
         return;
     }

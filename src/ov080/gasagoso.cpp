@@ -29,7 +29,7 @@ static inline BOOL func_ov080_0217b068_inline(GasagosoFn *funcEntry, GasagosoFn 
     return FALSE;
 }
 
-static inline BOOL func_ov080_0217a3c8_inline(GasagosoFn *funcEntry, GasagosoFn *otherEntry) {
+static inline BOOL IsSameFuncEntryForMovement(GasagosoFn *funcEntry, GasagosoFn *otherEntry) {
     if (funcEntry == otherEntry) {
         return TRUE;
     }
@@ -611,7 +611,7 @@ BOOL Gasagoso::AdvanceMoveOnGround() {
         }
         if (mReverseTimer == 0 && mWallTimer == 0) {
             if (IsPlayerWithinXYDistance(0x50000, 0x50000) != 0 &&
-                func_ov080_0217a3c8_inline(mCurrentFuncEntry, &gMoveOnGroundFuncEntry)) {
+                IsSameFuncEntryForMovement(mCurrentFuncEntry, &gMoveOnGroundFuncEntry)) {
                 if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
                     SetCurrentFunc(&gReverseFacingToJumpFuncEntry);
                 } else if (isOnTopLine != 0) {
@@ -705,12 +705,12 @@ BOOL Gasagoso::AdvanceMoveFast() {
             }
         }
         if (IsPlayerWithinXYDistance(0x50000, 0x50000) == 0 &&
-            func_ov080_0217a3c8_inline(mCurrentFuncEntry, &gMoveFastFuncEntry)) {
+            IsSameFuncEntryForMovement(mCurrentFuncEntry, &gMoveFastFuncEntry)) {
             SetCurrentFunc(&gSlowToStopFuncEntry);
         }
         if (mReverseTimer == 0 && mWallTimer == 0) {
             if (mFacing != GetNearestHorizontalSignBit(this, &mPos) &&
-                func_ov080_0217a3c8_inline(mCurrentFuncEntry, &gMoveFastFuncEntry)) {
+                IsSameFuncEntryForMovement(mCurrentFuncEntry, &gMoveFastFuncEntry)) {
                 SetCurrentFunc(&gSlowToStopFuncEntry);
             }
         }
@@ -746,7 +746,7 @@ BOOL Gasagoso::AdvanceSlowToStop() {
                 mWallTimer = 0x6d;
             }
         }
-        if (mVelocity.x == 0 && func_ov080_0217a3c8_inline(mCurrentFuncEntry, &gSlowToStopFuncEntry)) {
+        if (mVelocity.x == 0 && IsSameFuncEntryForMovement(mCurrentFuncEntry, &gSlowToStopFuncEntry)) {
             SetCurrentFunc(&gReverseFacingToMoveFuncEntry);
         }
         UpdateMoveSound();

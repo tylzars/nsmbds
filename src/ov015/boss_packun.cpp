@@ -32,7 +32,7 @@
 
 inline AngleLine::~AngleLine() {}
 
-template <class T> static inline BOOL func_ov015_02132f80_inline(T value, s32 comparand) {
+template <class T> static inline BOOL IsPowerEqual(T value, s32 comparand) {
     return value == comparand;
 }
 
@@ -141,7 +141,7 @@ inline BossPackunFn BossPackun::IntroFromUntilBitSet() {
     return &BossPackun::AdvanceIntro;
 }
 
-static inline void func_ov015_02130100_inline(BossPackun *bossPackun) {
+static inline void SetColliderHalfWidthAndSlamOffset(BossPackun *bossPackun) {
     if (bossPackun->mCurrentFunc == &BossPackun::AdvanceSlamAndCreateEmitters) {
         bossPackun->mColliderOffsetX = bossPackun->mColliderAnchorPos.x - bossPackun->mPos.x;
         bossPackun->mColliderHalfWidth = 0x10000;
@@ -326,20 +326,20 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
         mStompSoundId = -1;
     }
     s32 contactFlags = 0x480;
-    if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+    if (IsPowerEqual(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         contactFlags = 0;
     }
     s32 contactResult = ResolveStompContact(ownCollider, contactFlags, 0, 1);
     mStompSoundId = savedValue;
     if (mDamageableKind == 1) {
         if (contactResult == 1) {
-            if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+            if (IsPowerEqual(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                 StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
                 AddDamageAndStartBlink(0x5a);
                 AddGaugeValueClamped(0, 10);
                 SetCurrentFunc(DefeatScaleUpThenDownFromResolveContactWithPlayer(), 0);
             } else {
-                if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_TINY)) {
+                if (IsPowerEqual(player->mPower, SLOT_PLAYER_STATE_POWER_TINY)) {
                     CreateEmitterAt(0xe2, &otherPos);
                 }
                 AddDamageAndStartBlink(0x1e);
@@ -407,7 +407,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
             }
         }
         player->mMoveSpeed = sidePushSpeed;
-        if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        if (IsPowerEqual(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             BossPackunFn fallFunc = FallThenSlamFromResolveContactWithPlayerCheck();
             if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &fallFunc) && mDamageableKind == 0 &&
                 mScalePulseRemaining == 0) {
@@ -518,7 +518,7 @@ void BossPackun::ReactToGroundPoundDive() {
     playerPos.y = playerPosPtr->y;
     playerPos.z = playerPosPtr->z;
     if (mDamageableKind == 1) {
-        if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        if (IsPowerEqual(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
             StartSoundId(SE_PLY_HIP_ATTACK_H, &mPos);
             AddDamageAndStartBlink(0x5a);
@@ -528,8 +528,7 @@ void BossPackun::ReactToGroundPoundDive() {
             AddDamageAndStartBlink(0x3c);
         }
         playerPos.z += 0x40000;
-        if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_TINY) ||
-            func_ov015_02132f80_inline(player->mPower, 0)) {
+        if (IsPowerEqual(player->mPower, SLOT_PLAYER_STATE_POWER_TINY) || IsPowerEqual(player->mPower, 0)) {
             CreateEmitterAt(0xe2, &playerPos);
         } else {
             CreateEmitterAt(0xe1, &playerPos);
@@ -550,7 +549,7 @@ void BossPackun::ReactToGroundPoundDive() {
             }
             player->mMoveSpeed = pushSpeed;
             SetCurrentFunc(AnimationThenResumeFromReactToGroundPoundDive(), 0);
-        } else if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        } else if (IsPowerEqual(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             SetCurrentFunc(DefeatScaleUpThenDownFromReactToGroundPoundDive(), 0);
         } else {
             player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
@@ -645,7 +644,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
         if ((GetObjectBySlot(0))->mPower != SLOT_PLAYER_STATE_POWER_TINY) {
             if ((player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                 playerPos.z += 0x40000;
-                if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+                if (IsPowerEqual(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                     StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
                     StartSoundId(SE_PLY_HIP_ATTACK_H, &mPos);
                     CreateEmitterAt(0xe1, &playerPos);
@@ -656,7 +655,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
                     CreateEmitterAt(0xe2, &playerPos);
                     damageAmount = 0x3c;
                 }
-            } else if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+            } else if (IsPowerEqual(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                 StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
                 damageAmount = 0x5a;
                 AddGaugeValueClamped(0, 10);
@@ -689,7 +688,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
             player->mMoveSpeed = speedAway;
             return 1;
         }
-        if (func_ov015_02132f80_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        if (IsPowerEqual(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             SetCurrentFunc(DefeatScaleUpThenDownFromApplyBoundsContactDamage(), 0);
         } else {
             player->TryJumpWithSpeed(0x2480, 0, 0, 1, 0);
@@ -1827,7 +1826,7 @@ BOOL BossPackun::AdvanceNormalState() {
             mColliderOffsetX = mColliderAnchorPos.x - mPos.x + 0x20000;
         }
         mColliderOffsetY = mColliderAnchorPos.y - mPos.y;
-        func_ov015_02130100_inline(this);
+        SetColliderHalfWidthAndSlamOffset(this);
         mColliderHalfHeight = 0x10000;
         mCollider.mParams.mOffsetX = mColliderOffsetX;
         mCollider.mParams.mOffsetY = mColliderOffsetY;

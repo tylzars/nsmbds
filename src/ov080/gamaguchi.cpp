@@ -63,7 +63,7 @@ static inline BOOL func_ov080_0217c5f8_inline(GamaguchiFn *firstEntry, Gamaguchi
     return FALSE;
 }
 
-static inline void func_ov080_0217c32c_inline(Gamaguchi *gamaguchi, u32 emitterId) {
+static inline void CreateEmitterAboveSelf(Gamaguchi *gamaguchi, u32 emitterId) {
     Vector emitterPos(gamaguchi->mPos.x, gamaguchi->mPos.y + 0xc000, gamaguchi->mPos.z);
     CreateEmitterAt(emitterId, &emitterPos);
 }
@@ -113,8 +113,8 @@ void Gamaguchi::ReactToStomp() {
 }
 
 void Gamaguchi::ReactToGroundPoundDive() {
-    func_ov080_0217c32c_inline(this, 0x6c);
-    func_ov080_0217c32c_inline(this, 0x6d);
+    CreateEmitterAboveSelf(this, 0x6c);
+    CreateEmitterAboveSelf(this, 0x6d);
     mDefeated = 1;
     mCollider.RemoveFromColliderList();
     SlotPlayer *slotPlayer = GetObjectBySlot(mOwnerSlot);
@@ -377,8 +377,8 @@ BOOL Gamaguchi::AdvanceHideThenEndWithContent() {
         mCoinCreateCount = 0;
     } else if (step != -1) {
         RequestEndAndAdjustEntry(1);
-        func_ov080_0217c32c_inline(this, 0x6c);
-        func_ov080_0217c32c_inline(this, 0x6d);
+        CreateEmitterAboveSelf(this, 0x6c);
+        CreateEmitterAboveSelf(this, 0x6d);
         Vector contentPos(mPos.x, mPos.y + 0x10000, 0);
         CreateContentObjectBySlotSide(&contentPos, 3, GetCurrentSlotObject()->mOwnerSlot, 0x30000000, 1, 0);
     }

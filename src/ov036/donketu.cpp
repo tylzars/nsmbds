@@ -9,7 +9,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov036_02143380_inline(DonketuFn *funcEntry, DonketuFn *otherFuncEntry) {
+static inline BOOL IsSameFuncEntryForEnemyContact(DonketuFn *funcEntry, DonketuFn *otherFuncEntry) {
     return funcEntry == otherFuncEntry;
 }
 
@@ -59,13 +59,13 @@ void Donketu::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveOb
         }
     }
     DonketuFn *funcEntry = mCurrentFuncEntry;
-    if (func_ov036_02143380_inline(funcEntry, &gDonketuFlipFacingAndBoxFuncEntry)) {
+    if (IsSameFuncEntryForEnemyContact(funcEntry, &gDonketuFlipFacingAndBoxFuncEntry)) {
         return;
     }
-    if (func_ov036_02143380_inline(funcEntry, &gDonketuSlideUntilZeroFuncEntry)) {
+    if (IsSameFuncEntryForEnemyContact(funcEntry, &gDonketuSlideUntilZeroFuncEntry)) {
         return;
     }
-    if (func_ov036_02143380_inline(funcEntry, &gDonketuTimerThenEnterFuncEntry)) {
+    if (IsSameFuncEntryForEnemyContact(funcEntry, &gDonketuTimerThenEnterFuncEntry)) {
         return;
     }
     SetCurrentFunc(&gDonketuFlipFacingAndBoxFuncEntry);

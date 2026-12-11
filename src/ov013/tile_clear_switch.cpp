@@ -19,7 +19,7 @@
 
 ProcessKindRecord gTileClearSwitchRecord = {{CreateTileClearSwitch, 0x109, 0x9b}, 0};
 
-static inline BOOL func_ov013_0213b2dc_inline(u8 group) {
+static inline BOOL IsSlotPlayerGroupValue(u8 group) {
     return group == 1;
 }
 
@@ -33,7 +33,7 @@ Process *CreateTileClearSwitch() {
 }
 
 void FlagContacted(TileClearSwitch *owner, ReactiveObject *other) {
-    if (func_ov013_0213b2dc_inline(other->mGroup)) {
+    if (IsSlotPlayerGroupValue(other->mGroup)) {
         if (owner->mUnk_4a6 == 0) {
             owner->mIsContacted = 1;
         }

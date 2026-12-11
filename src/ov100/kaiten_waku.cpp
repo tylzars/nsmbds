@@ -19,7 +19,7 @@
 #include "main/code_020204d0.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov100_02188ab0_inline(s32 value, s32 comparisonValue) {
+static inline BOOL IsRotationAngleEqual(s32 value, s32 comparisonValue) {
     return value == comparisonValue;
 }
 
@@ -56,7 +56,7 @@ void FlagKaitenWakuContact(Collider *wakuCollider, Collider *otherCollider) {
             return;
         }
         s32 horizontalOffset = otherOwner->mPos.x - waku->mPos.x;
-        if (func_ov100_02188ab0_inline(otherOwner->mRotationAngle, 0x8000) == 0) {
+        if (IsRotationAngleEqual(otherOwner->mRotationAngle, 0x8000) == 0) {
             if (horizontalOffset >= 0) {
                 waku->mDirection = 1;
             } else {

@@ -12,7 +12,7 @@
 
 const u16 gRippleAnglesPerCall[4] = {0x1000, 0x800, 0xaaa, 0};
 
-static inline u16 func_ov054_021665f0_inline(SurfaceWaves *surfaceWaves) {
+static inline u16 GetSurfaceWavesFirstAngle(SurfaceWaves *surfaceWaves) {
     return surfaceWaves->mFirstAngle;
 }
 
@@ -71,7 +71,7 @@ void Ripple::StartAtPosition(s32 posX, u32 amplitude) {
 void SurfaceWaves::AddSineWaves(s32 positionX) {
     const WaveParameters *parameters = mParameters;
     u16 firstAngle =
-        func_ov054_021665f0_inline(this) + (u16) (((s64) positionX * parameters->mFirstAngleScale + 0x800 >> 12));
+        GetSurfaceWavesFirstAngle(this) + (u16) (((s64) positionX * parameters->mFirstAngleScale + 0x800 >> 12));
     s32 *firstColumnCursor = &mStrip.mColumnHeights[0];
     s32 *firstColumnEnd = firstColumnCursor + 0xe0;
     do {
