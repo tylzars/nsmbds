@@ -1482,10 +1482,10 @@ void SetScreenGap(s32 gap);
 extern void *gUpperWrongFigureImages[];
 extern void *gLowerWrongFigureImages[];
 
-typedef struct Unk02115078 {
+typedef struct MultiWrongFigureFrameOrder {
     /* 00 */ s32 mImageIndices[13];
-} Unk02115078;
-extern const Unk02115078 gMultiWrongFigureFrameOrder;
+} MultiWrongFigureFrameOrder;
+extern const MultiWrongFigureFrameOrder gMultiWrongFigureFrameOrder;
 void StopSeqsOfFivePlayers(s32 frameCount);
 void StartSound2(s32 soundId);
 s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 archiveIndex, s32 index, s32 flags, s32 volume, s32 pitch,

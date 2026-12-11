@@ -18,7 +18,7 @@ struct OSThreadQueue;
 void OSi_InsertThreadToList(OSThread *thread) {
     OSThread *b;
     OSThread *c = 0;
-    OSThread *d = gOSThreadInfo.mUnk_08;
+    OSThread *d = gThreadInfo.mUnk_08;
     OSThread *e;
     b = d;
     while (b != 0 && b->mPriority < thread->mPriority) {
@@ -29,7 +29,7 @@ void OSi_InsertThreadToList(OSThread *thread) {
 
     if (c == 0) {
         thread->mNext = d;
-        gOSThreadInfo.mUnk_08 = thread;
+        gThreadInfo.mUnk_08 = thread;
     } else {
         thread->mNext = c->mNext;
         c->mNext = thread;
@@ -38,14 +38,14 @@ void OSi_InsertThreadToList(OSThread *thread) {
 
 void OSi_RemoveThreadFromList(OSThread *thread) {
     OSThread *b = 0;
-    OSThread *c = gOSThreadInfo.mUnk_08;
+    OSThread *c = gThreadInfo.mUnk_08;
 
     while (c != 0 && c != thread) {
         b = c;
         c = c->mNext;
     }
     if (b == 0) {
-        gOSThreadInfo.mUnk_08 = thread->mNext;
+        gThreadInfo.mUnk_08 = thread->mNext;
     } else {
         b->mNext = thread->mNext;
     }
@@ -61,14 +61,14 @@ void OS_InitThread(void) {
         return;
     }
     data_020942b0 = 1;
-    data_020942ac = &gOSThreadInfo.mUnk_04;
+    data_020942ac = &gThreadInfo.mUnk_04;
     data_02094384.mPriority = 16;
     data_02094384.mId = 0;
     data_02094384.mState = 1;
     data_02094384.mNext = 0;
     data_02094384.mProfiler = 0;
-    gOSThreadInfo.mUnk_08 = &data_02094384;
-    gOSThreadInfo.mUnk_04 = &data_02094384;
+    gThreadInfo.mUnk_08 = &data_02094384;
+    gThreadInfo.mUnk_04 = &data_02094384;
     e = (s32) SDK_SYS_STACKSIZE <= 0
             ? (u8 *) 0x027e0840 - (s32) SDK_SYS_STACKSIZE
             : (u8 *) ((u32) gWordBase + 0x3f80 - (u32) SDK_IRQ_STACKSIZE) - (s32) SDK_SYS_STACKSIZE;
@@ -80,9 +80,9 @@ void OS_InitThread(void) {
     *(u32 *) data_02094384.mStackTop = 0x7bf9dd5b;
     data_02094384.mJoinQueue.mTail = 0;
     data_02094384.mJoinQueue.mHead = 0;
-    gOSThreadInfo.mUnk_00 = 0;
-    gOSThreadInfo.mUnk_02 = 0;
-    ((OSSystemWork *) 0x027ffc00)->mUnk_3a0 = &gOSThreadInfo;
+    gThreadInfo.mUnk_00 = 0;
+    gThreadInfo.mUnk_02 = 0;
+    ((OSSystemWork *) 0x027ffc00)->mUnk_3a0 = &gThreadInfo;
     OS_SetSwitchThreadCallback(0);
     OS_CreateThread(&OSi_IdleThread, (void (*)(u32)) OSi_IdleThreadProc, 0, data_02094444 + sizeof(data_02094444),
                     sizeof(data_02094444), 31);
@@ -128,7 +128,7 @@ void OS_CreateThread(OSThread *thread, void (*func)(u32), u32 arg, u8 *stack, u3
 
 void OS_ExitThread(void) {
     OS_DisableInterrupts();
-    OSi_ExitThread_ArgSpecified(gOSThreadInfo.mUnk_04, 0);
+    OSi_ExitThread_ArgSpecified(gThreadInfo.mUnk_04, 0);
 }
 
 void OSi_ExitThread_ArgSpecified(OSThread *thread, u32 arg) {
@@ -228,7 +228,7 @@ void OS_SetThreadStackWarningOffset(OSThread *a, u32 b) {
 }
 
 s32 OS_SetThreadPriority(OSThread *thread, u32 prio) {
-    OSThread *c = gOSThreadInfo.mUnk_08;
+    OSThread *c = gThreadInfo.mUnk_08;
     OSThread *d = 0;
     u32 e = OS_DisableInterrupts();
 
@@ -242,7 +242,7 @@ s32 OS_SetThreadPriority(OSThread *thread, u32 prio) {
     }
     if (c->mPriority != prio) {
         if (d == 0) {
-            gOSThreadInfo.mUnk_08 = thread->mNext;
+            gThreadInfo.mUnk_08 = thread->mNext;
         } else {
             d->mNext = thread->mNext;
         }
@@ -260,9 +260,9 @@ u32 OS_GetThreadPriority(OSThread *thread) {
 
 void *OS_SetSwitchThreadCallback(void *callback) {
     u32 b = OS_DisableInterrupts();
-    void *c = gOSThreadInfo.mUnk_0c;
+    void *c = gThreadInfo.mUnk_0c;
 
-    gOSThreadInfo.mUnk_0c = (void (*)(OSThread *, OSThread *)) callback;
+    gThreadInfo.mUnk_0c = (void (*)(OSThread *, OSThread *)) callback;
     OS_RestoreInterrupts(b);
     return c;
 }

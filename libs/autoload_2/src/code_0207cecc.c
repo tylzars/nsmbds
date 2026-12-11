@@ -162,13 +162,13 @@ void exit(s32 status) {
 
 void ExitTail(s32 status) {
     if (OS_TryLockMutex((OSMutex *)data_020982d8) == 0) {
-        data_02098290[0] = gOSThreadInfo.mUnk_04->mId;
+        data_02098290[0] = gThreadInfo.mUnk_04->mId;
         data_020982b4[0] = 1;
-    } else if (data_02098290[0] == gOSThreadInfo.mUnk_04->mId) {
+    } else if (data_02098290[0] == gThreadInfo.mUnk_04->mId) {
         data_020982b4[0] = data_020982b4[0] + 1;
     } else {
         OS_LockMutex((OSMutex *)data_020982d8);
-        data_02098290[0] = gOSThreadInfo.mUnk_04->mId;
+        data_02098290[0] = gThreadInfo.mUnk_04->mId;
         data_020982b4[0] = 1;
     }
     while (data_02098188 > 0) {

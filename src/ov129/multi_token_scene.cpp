@@ -62,7 +62,7 @@ static inline s32 func_ov129_020c69f4_inline(s32 touchIndex) {
     return 0;
 }
 
-const Unk02115078 gMultiWrongFigureFrameOrder = {0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 2, 1, 0};
+const MultiWrongFigureFrameOrder gMultiWrongFigureFrameOrder = {0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 2, 1, 0};
 s32 gMultiTokenSceneArchiveSlots[2] = {0x22, 0x2f};
 s32 gMultiTokenSceneArchiveSlotList[2] = {0x22, 0x2f};
 KindTableRecord gKindRecord363 = {{CreateMultiTokenScene, 0x16b, 0x16b}, 1, 0xa, gMultiTokenSceneArchiveSlotList};
@@ -266,8 +266,8 @@ void MultiTokenScene::DrawLanesAndTokens() {
             }
         }
     }
-    Unk02115078 frameOrderCopy;
-    Unk02115078 frameOrder = gMultiWrongFigureFrameOrder;
+    MultiWrongFigureFrameOrder frameOrderCopy;
+    MultiWrongFigureFrameOrder frameOrder = gMultiWrongFigureFrameOrder;
     for (s32 i = 0; i < 2; i++) {
         for (s32 j = 0; j < 4; j++) {
             if (mCorrectLanesByEnd[j][i] != 0) {

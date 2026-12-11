@@ -21,5 +21,5 @@ u32 data_02094274;
 u32 data_02094270;
 u32 sOBJExtPltt;
 u32 data_02094268;
-OSThreadInfo gOSThreadInfo;
+OSThreadInfo gThreadInfo;
 OSThread OSi_IdleThread;

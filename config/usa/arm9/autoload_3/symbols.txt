@@ -620,7 +620,7 @@ OSi_ThreadIdCount kind:bss addr:0x020942a4
 data_020942a8 kind:bss addr:0x020942a8
 data_020942ac kind:bss addr:0x020942ac
 data_020942b0 kind:bss addr:0x020942b0
-gOSThreadInfo kind:bss addr:0x020942b4
+gThreadInfo kind:bss addr:0x020942b4
 OSi_IdleThread kind:bss(size=0xc0) addr:0x020942c4
 data_02094384 kind:bss addr:0x02094384
 data_02094444 kind:bss(size=0xc8) addr:0x02094444
