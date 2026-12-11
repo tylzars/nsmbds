@@ -15,7 +15,7 @@ extern u8 gCharacterShapeIndices[];
 
 void InitTextRendering(void);
 void ShutDownConnection(void);
-void UpdateSleepWhileStateThenForward(u32 a);
+void UpdateSleepWhileStateThenForward(u32 forwardedArgument);
 
 Process *CreateMainLoopRequestedObject(void);
 void SetupScreenTransitionAndFirstKind(void);

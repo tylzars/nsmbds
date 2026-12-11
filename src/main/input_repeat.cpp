@@ -13,7 +13,7 @@ void UpdateInputAndRepeatBits(void) {
     u32 pressedBits;
     u32 bitMask;
 
-    gIsEndFadeBitsHeld = 0;
+    gIsEndFadeBitsHeld = FALSE;
     if (gIsEndFadeRequested != 0) {
         for (i = 0; i < 4; i++) {
             UpdateDownPressedReleasedBits(i, 0);
@@ -56,7 +56,7 @@ void UpdateDownPressedReleasedBits(u32 participantIndex, u32 b) {
         b &= ~0xc0;
     }
     if ((b & 0x30c) == 0x30c && participantIndex == gOwnParticipantInputIndex) {
-        gIsEndFadeBitsHeld = 1;
+        gIsEndFadeBitsHeld = TRUE;
     }
     participantInput = &data_02087650[participantIndex];
     previousDownBits = participantInput->mDownBits;

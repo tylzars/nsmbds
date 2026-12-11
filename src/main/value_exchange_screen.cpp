@@ -21,7 +21,7 @@
 #include "code_02060f04.h"
 #include "main/screen_transition_process.h"
 
-s32 gIsSubScreenUpdateEnabled = 1;
+BOOL gIsSubScreenUpdateEnabled = TRUE;
 ProcessKind gValueExchangeScreenRecord = {CreateValueExchangeScreen, 1, 8};
 
 Process *CreateValueExchangeScreen(void) {
@@ -43,7 +43,7 @@ void LoadOverlaysArchivesAndSoundGroup(s32 param_0) {
 void RunStartupThenLoadOverlays(s32 p) {
     InitSoundLoadOverlayFilesAndHooks(0);
     LoadOverlaysArchivesAndSoundGroup(0);
-    gAreMainScreenOverlaysLoaded = 1;
+    gAreMainScreenOverlaysLoaded = TRUE;
 }
 
 static inline BOOL func_020032c8_inline(u8 v) {

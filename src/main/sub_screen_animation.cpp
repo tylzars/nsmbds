@@ -227,7 +227,7 @@ void SubScreenAnimation::LoadSubScreen() {
     backgroundPalette = LoadCompressedFileToHeap(FILE_MENU_COMMON_D_2D_UI_O_2P_GAME_DL_BOOT_B_D_NCL_BIN);
     objectPalette = LoadCompressedFileToHeap(FILE_MENU_COMMON_D_2D_UI_O_2P_GAME_DL_BOOT_O_D_NCL_BIN);
     GXS_LoadBGPltt(backgroundPalette, 0, 0x200);
-    GXS_LoadBGPltt(data_02085880, 0, 2);
+    GXS_LoadBGPltt(gSubBgPaletteFirstBytes, 0, 2);
     GXS_LoadOBJPltt(objectPalette, 0, 0x40);
     FreeBlockIfNotNull(backgroundPalette);
     FreeBlockIfNotNull(objectPalette);
@@ -264,7 +264,7 @@ inline SubScreenAnimationFn SubScreenAnimation::AdvanceLeaveFunc() {
 }
 
 void SubScreenAnimation::ResetAnimation() {
-    mIsFirstMarkerShown = 1;
+    mIsFirstMarkerShown = TRUE;
     mFirstMarkerPosX = mMarkerStartPosX;
     mFirstMarkerPosY = mMarkerStartPosY;
     mSecondMarkerAnimation.SetupEntryTable(&gAnimationTables, 1, 1, 0x1000, 0);
@@ -284,7 +284,7 @@ void SubScreenAnimation::AdvanceFirstApproach() {
 OamSourceEntry gSecondMarkerFirstEntry = {{0x41f800f0}, {0xffff002e}};
 
 void SubScreenAnimation::EnterFirstPulseState() {
-    mIsFirstMarkerShown = 0;
+    mIsFirstMarkerShown = FALSE;
     mTimer = 0x2c;
     mPulseCount = 0;
     mPulseFrames = 0;
@@ -430,7 +430,7 @@ void SubScreenAnimation::DrawTarget() {
 
 S16PointXY::~S16PointXY() {}
 
-u8 data_02085880[4];
+u8 gSubBgPaletteFirstBytes[4];
 Unk02055978 *gLayoutBncdFiles[2];
 RectTable *gRectTables[2];
 LayoutFile *gLayoutFiles[2];

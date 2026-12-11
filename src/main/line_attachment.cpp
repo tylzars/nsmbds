@@ -52,7 +52,7 @@ PointLine *LineAttachment::GetLineOrFoundLine() {
 }
 
 BOOL LineAttachment::TryFindLine(s32 topResult, s32 lineFlags, s32 extendEnds) {
-    s32 isAccepted;
+    BOOL isAccepted;
     u8 groupBits;
     PointLine *line;
     groupBits = gExecuteBlockedMask & 0x24;
@@ -63,11 +63,11 @@ BOOL LineAttachment::TryFindLine(s32 topResult, s32 lineFlags, s32 extendEnds) {
     mFoundLine = NULL;
     for (; line != NULL; line = line->mPrev) {
         if ((this->*gHandler)(line, topResult, lineFlags, extendEnds) != 0) {
-            isAccepted = 0;
+            isAccepted = FALSE;
             if (groupBits == 0) {
-                isAccepted = 1;
+                isAccepted = TRUE;
             } else if (line->mOwner != NULL && (groupBits & line->mOwner->mGroupMask) == 0) {
-                isAccepted = 1;
+                isAccepted = TRUE;
             }
             if (isAccepted != 0) {
                 mFoundLine = line;
@@ -95,17 +95,17 @@ void LineAttachment::ClearFoundLine() {
 }
 
 BOOL LineAttachment::TryAttachToFoundLine() {
-    s32 canAttach;
+    BOOL canAttach;
     LineAttachment *attachment;
     PointLine *foundLine;
 
     foundLine = mFoundLine;
     if (foundLine != NULL) {
-        canAttach = 1;
+        canAttach = TRUE;
         attachment = foundLine->mFirstRider;
         while (attachment != NULL) {
             if (attachment == this) {
-                canAttach = 0;
+                canAttach = FALSE;
                 break;
             }
             attachment = attachment->mNextObject;
@@ -218,14 +218,14 @@ BOOL LineAttachment::TrySnapToSlopedLine(PointLine *line, BOOL topResult, u32 li
     s32 rise;
     s32 distanceFromLeft;
     s32 accepted;
-    s32 isPlayerGroup;
+    BOOL isOwnerGroupOne;
     u32 snappedHeight;
     position = mPosition;
     PlaneVector offsetFromLeft;
     lineBits = line->mLineFlags;
     if (lineBits & POINT_LINE_FLAG_GROUP_ONE_ONLY) {
-        isPlayerGroup = mOwner->mGroup == 1;
-        if (isPlayerGroup == 0) {
+        isOwnerGroupOne = mOwner->mGroup == 1;
+        if (isOwnerGroupOne == FALSE) {
             return FALSE;
         }
     }
@@ -322,12 +322,12 @@ BOOL LineAttachment::TrySnapToRotatedLine(PointLine *line, BOOL topResult, u32 l
     s32 endShiftHorizontal;
     s32 sineIndex;
     s32 negatedAngle;
-    s32 isPlayerGroup;
+    BOOL isOwnerGroupOne;
     position = mPosition;
     lineBits = line->mLineFlags;
     if (lineBits & POINT_LINE_FLAG_GROUP_ONE_ONLY) {
-        isPlayerGroup = mOwner->mGroup == 1;
-        if (isPlayerGroup == 0) {
+        isOwnerGroupOne = mOwner->mGroup == 1;
+        if (isOwnerGroupOne == FALSE) {
             return FALSE;
         }
     }

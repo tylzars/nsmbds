@@ -89,7 +89,7 @@ const TileRecord gTwoSubCanvasTileRecords[4] = {{0x0, 0x0, 0x0, 0x0, 0xc0004000}
                                                 {0x10, 0x0, 0x40, 0x0, 0xc0004000},
                                                 {0x18, 0x0, 0x60, 0x0, 0x80000000}};
 
-void TextPanel::SetupTwoSubCanvases(u32 isSelectedOpponentKindZero, u32 c) {
+void TextPanel::SetupTwoSubCanvases(u32 isSelectedOpponentKindZero, u32 useAlternatePalette) {
     s32 firstEntryIndex;
     s32 secondEntryIndex;
     Unk02015258 *canvas;
@@ -103,7 +103,7 @@ void TextPanel::SetupTwoSubCanvases(u32 isSelectedOpponentKindZero, u32 c) {
         SetCanvasTileRecords(canvas, gTwoSubCanvasTileRecords, 4);
         canvas->mFirstLineRow = ComputeFirstLineRow(0x20, CountCanvasLines(canvas), 0);
         canvas->mAlignment = 1;
-        if (isSelectedOpponentKindZero != 0 && c != 0) {
+        if (isSelectedOpponentKindZero != 0 && useAlternatePalette != 0) {
             canvas->mColorPaletteIndices[0] = 0xd;
         } else {
             canvas->mColorPaletteIndices[0] = 0xb;
@@ -117,7 +117,7 @@ void TextPanel::SetupTwoSubCanvases(u32 isSelectedOpponentKindZero, u32 c) {
         SetCanvasTileRecords(canvas, gTwoSubCanvasTileRecords, 4);
         canvas->mFirstLineRow = ComputeFirstLineRow(0x20, CountCanvasLines(canvas), 0);
         canvas->mAlignment = 1;
-        if (isSelectedOpponentKindZero == 0 && c != 0) {
+        if (isSelectedOpponentKindZero == 0 && useAlternatePalette != 0) {
             canvas->mColorPaletteIndices[0] = 0xd;
         } else {
             canvas->mColorPaletteIndices[0] = 0xb;

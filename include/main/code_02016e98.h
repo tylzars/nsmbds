@@ -35,7 +35,7 @@ public:
     void SetupSubCanvas(s32 *entryIndexPtr, s32 firstPositionX, s32 firstPositionY);
     void SetupTwoMainCanvases(s32 firstPositionX, s32 firstPositionY, s32 secondPositionX, s32 secondPositionY);
     void SetupMainCanvasWrapper(s32 *entryIndexPtr);
-    void SetupTwoSubCanvases(u32 isSelectedOpponentKindZero, u32 c);
+    void SetupTwoSubCanvases(u32 isSelectedOpponentKindZero, u32 useAlternatePalette);
     void SetupMainCanvasWithArgument(s32 *entryIndexPtr);
     void Reset();
     void Draw();
@@ -78,7 +78,7 @@ void RunMessageScreen(void);
 void RunMessageScreenWithLcdAndSound(void);
 void EnableLcdPowerAndRestoreBacklight(void);
 void ClearSleepStateDelayedUpdateLoop(void);
-void UpdateSleepWhileStateThenForward(u32 a);
+void UpdateSleepWhileStateThenForward(u32 forwardedArgument);
 void AdvanceConnection(void);
 void UpdateSoundRequest(void);
 void WriteBgScrollThenBuildAndUploadOam(void);

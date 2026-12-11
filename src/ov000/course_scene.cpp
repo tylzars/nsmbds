@@ -306,7 +306,7 @@ s32 CourseScene::Release() {
         if (mExitRequested != 0) {
             ReleaseAllSlotFilesInBothSets();
             ReleaseMainScreenOverlaysAndFiles();
-            gAreMainScreenOverlaysLoaded = 0;
+            gAreMainScreenOverlaysLoaded = FALSE;
         }
     } else {
         ReleaseFilesAndCombineCourseBits();

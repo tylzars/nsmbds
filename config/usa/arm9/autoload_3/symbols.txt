@@ -1,4 +1,4 @@
-data_02085880 kind:bss addr:0x02085880
+gSubBgPaletteFirstBytes kind:bss addr:0x02085880
 gRectTables kind:bss addr:0x02085884
 gLayoutFiles kind:bss addr:0x0208588c
 gLayoutBncdFiles kind:bss(size=0x8) addr:0x02085894

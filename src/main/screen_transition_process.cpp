@@ -47,7 +47,7 @@ ScreenTransitionProcess::ScreenTransitionProcess() {
     p->mGateBlockFlags |= PROCESS_FLAG_BLOCK_CHILD_DRAW;
     gExecuteBlockedMask = 0;
     gDrawBlockedMask = 0;
-    gIsObjectRequestLocked = 0;
+    gIsObjectRequestLocked = FALSE;
 }
 
 ScreenTransitionProcess::~ScreenTransitionProcess() {
@@ -63,7 +63,7 @@ ScreenTransitionProcess::~ScreenTransitionProcess() {
         ReleaseAllSlotFilesInBothSets();
         if (func_020137b8_inline3(gLinkSessionKind) && gAreMainScreenOverlaysLoaded != 0) {
             ReleaseMainScreenOverlaysAndFiles();
-            gAreMainScreenOverlaysLoaded = 0;
+            gAreMainScreenOverlaysLoaded = FALSE;
         }
         gScreenTransitionHolder.mScreenTransition.mScreenFlags[0] |= SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN;
         gScreenTransitionHolder.mScreenTransition.mScreenFlags[1] |= SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN;
@@ -102,7 +102,7 @@ BOOL ScreenTransitionProcess::TryPassDeleteGate() {
 
 void ScreenTransitionProcess::ProcessDeleteResult(s32 deleteResult) {
     if (deleteResult == 2) {
-        gIsRequestedObjectCreated = 0;
+        gIsRequestedObjectCreated = FALSE;
     }
     Process::ProcessDeleteResult(deleteResult);
 }
@@ -159,7 +159,7 @@ BOOL ScreenTransitionProcess::TryPassExecuteGate() {
                 gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
                 gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
                 RequestObjectAndFadeOut(4, 0);
-                gIsObjectRequestLocked = 1;
+                gIsObjectRequestLocked = TRUE;
             }
             return FALSE;
         }
@@ -214,7 +214,7 @@ void SetupScreenTransitionAndFirstKind(void) {
         }
     }
     gIsEndFadeBitsReleased = 0;
-    gIsRequestedObjectCreated = 0;
+    gIsRequestedObjectCreated = FALSE;
 }
 
 Process *CreateMainLoopRequestedObject(void) {
@@ -236,15 +236,15 @@ Process *CreateMainLoopRequestedObject(void) {
         UpdateSleepWhileStateThenForward(0x10101);
     }
     requestedObject = CreateObjectOrNullIfEndRequested(gRequestedKind, gRequestedKindParam, 1);
-    if (requestedObject == 0) {
+    if (requestedObject == NULL) {
         return NULL;
     }
     gRequestedKind = 0x181;
-    gIsRequestedObjectCreated = 1;
+    gIsRequestedObjectCreated = TRUE;
     return requestedObject;
 }
 
-u8 gIsRequestedObjectCreated = 1;
+u8 gIsRequestedObjectCreated = TRUE;
 u16 gPreviousKind = 0x181;
 u16 gCurrentKind = 0x181;
 u16 gRequestedKind = 0x181;

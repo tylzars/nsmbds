@@ -16,10 +16,10 @@ class ValueExchangeScreen;
 class SubScreenAnimation;
 
 extern u8 gSecondStartupThreadDone;
-extern s32 gIsSubScreenUpdateEnabled;
+extern BOOL gIsSubScreenUpdateEnabled;
 extern ProcessKind gValueExchangeScreenRecord;
 extern ScreenTransitionHolder gScreenTransitionHolder;
-extern s32 gAreMainScreenOverlaysLoaded;
+extern BOOL gAreMainScreenOverlaysLoaded;
 extern u8 data_020391e8[];
 
 extern "C" {
@@ -288,7 +288,7 @@ public:
     /* 0x52 */ s16 mSecondPartPosY;
     /* 0x54 */ s16 mFirstPartPosX;
     /* 0x56 */ s16 mFirstPartPosY;
-    /* 0x58 */ s32 mIsFirstMarkerShown;
+    /* 0x58 */ BOOL mIsFirstMarkerShown;
     /* 0x5c */ s32 mPulseCount;
     /* 0x60 */ s32 mPulseFrames;
     /* 0x64 */ s32 mTargetScale;

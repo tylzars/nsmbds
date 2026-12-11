@@ -272,7 +272,7 @@ s32 RoundResultScreen::Release() {
         ReleaseAllSlotFilesInBothSets();
         if (gAreMainScreenOverlaysLoaded != 0) {
             ReleaseMainScreenOverlaysAndFiles();
-            gAreMainScreenOverlaysLoaded = 0;
+            gAreMainScreenOverlaysLoaded = FALSE;
         }
     }
     reg_G2_BG0OFS = 0;

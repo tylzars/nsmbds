@@ -41,8 +41,8 @@ const s32 gOverlayIdTable[16][10] = {
     {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1},           {12, 13, 14, 15, 16, 17, 18, 19, 20, 21},
 };
 
-extern "C" u8 gEndFadeRequestBlocked = 1;
-extern "C" u8 gEndFadeLatch = 1;
+extern "C" u8 gEndFadeRequestBlocked = TRUE;
+extern "C" u8 gEndFadeLatch = TRUE;
 
 static inline BOOL func_0200e0f8_inline(void) {
     return (gCurrentStage != 0 && IsWirelessState8To10() != 0) || (gStatusBits & 0x2000) != 0;
@@ -81,7 +81,7 @@ BOOL SetStatusBitsIfZero(s32 a) {
 void ClearEndFadeRequestAndNotifyHook(void) {
     EndHook *endHook = gEndHook;
 
-    gIsEndFadeRequested = 0;
+    gIsEndFadeRequested = FALSE;
     if (endHook != NULL) {
         endHook->NotifyEndFadeRequestCleared();
     }
@@ -93,7 +93,7 @@ void UpdateEndFadeRequest(void) {
     }
     if (gEndFadeLatch != 0) {
         if (gIsEndFadeBitsHeld == 0) {
-            gEndFadeLatch = 0;
+            gEndFadeLatch = FALSE;
         }
         return;
     }
@@ -106,8 +106,8 @@ void UpdateEndFadeRequest(void) {
     if (ConnectionMB_IsMultiBootChild() != 0) {
         gStatusBits |= 0x8000;
     } else {
-        gIsEndFadeRequested = 1;
-        gEndFadeLatch = 1;
+        gIsEndFadeRequested = TRUE;
+        gEndFadeLatch = TRUE;
     }
 }
 
@@ -295,7 +295,7 @@ void SetupKindOverlayHooks(void) {
 }
 
 void LoadOrReleaseOverlaysByRowValues(u8 *rowSelections, s32 shouldLoad) {
-    s32 hasFlaggedEntry;
+    BOOL hasFlaggedEntry;
     s32 flaggedColumn;
     s32 row;
     s32 column;
@@ -303,7 +303,7 @@ void LoadOrReleaseOverlaysByRowValues(u8 *rowSelections, s32 shouldLoad) {
     const u8 *rowOrderCursor;
 
     gCourseSetupFlags &= ~0x40;
-    hasFlaggedEntry = 0;
+    hasFlaggedEntry = FALSE;
     gSlotBufferNext = NULL;
     gSlotBufferRemaining = 0;
     if (rowSelections == NULL) {
@@ -323,7 +323,7 @@ void LoadOrReleaseOverlaysByRowValues(u8 *rowSelections, s32 shouldLoad) {
             }
             if (row == 15) {
                 if (gRowFifteenOverlayEntries[column].mSetsCourseSetupFlag != 0) {
-                    hasFlaggedEntry = 1;
+                    hasFlaggedEntry = TRUE;
                     gCourseSetupFlags |= 0x40;
                     flaggedColumn = column;
                 }

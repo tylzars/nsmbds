@@ -513,8 +513,7 @@ u32 GetSubBg0MapMaskFileId(s32 worldIndex) {
 BlinkStateEntry gBlinkStateEntries[4] = {
     {(NodeMarkerEnterFn) &NodeMarker::EnterHiddenState, 0},
     {(NodeMarkerEnterFn) &NodeMarker::EnterShownState, 0},
-    {(NodeMarkerEnterFn) &NodeMarker::EnterHiddenBlinkState,
-     &NodeMarker::AdvanceHiddenBlink},
+    {(NodeMarkerEnterFn) &NodeMarker::EnterHiddenBlinkState, &NodeMarker::AdvanceHiddenBlink},
     {(NodeMarkerEnterFn) &NodeMarker::EnterShownBlinkState, &NodeMarker::AdvanceShownBlink}};
 
 const NodeTileEntry data_ov008_020e2f74 = {0x40000, gNodeTilePairsWorld3Index3, 4};

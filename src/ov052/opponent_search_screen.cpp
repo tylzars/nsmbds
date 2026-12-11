@@ -77,7 +77,7 @@ void ReceiveSlotValueCallback(s32 slotIndex, ValueExchangeScreen *screen) {
 
 void InitMainScreenThreadEntry(u32 a) {
     InitMainScreenLoadOverlaysAndFiles();
-    gAreMainScreenOverlaysLoaded = 1;
+    gAreMainScreenOverlaysLoaded = TRUE;
 }
 
 s32 OpponentSearchScreen::TryInitOnCreate() {

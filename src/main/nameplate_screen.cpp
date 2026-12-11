@@ -119,7 +119,7 @@ s32 NameplateScreen::TryInitOnCreate() {
     mScrollPosX = 0;
     mElementSetupFrames = 0;
     mSetupElementCount = 0;
-    mHasElements = 0;
+    mHasElements = FALSE;
     SetIrqsPerFrame(1);
     return 1;
 }
@@ -156,7 +156,7 @@ s32 NameplateScreen::AdvanceOnExecute() {
         for (k = 0; k < 4; k++) {
             mElements[k].InitSlidingPlayerNameplate(k);
         }
-        mHasElements = 1;
+        mHasElements = TRUE;
     }
     switch (mState) {
         case NAMEPLATE_SCREEN_STATE_LOAD_OVERLAYS:
