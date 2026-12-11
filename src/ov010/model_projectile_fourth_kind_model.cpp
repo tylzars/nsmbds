@@ -63,12 +63,12 @@ void FourthKindModel::DrawProjectileModel(ModelProjectile *projectile) {
 
 BOOL ModelProjectile::SetupFourthKind() {
     mKindModelIndex = 3;
-    SetDrawFunc(&ModelProjectile::func_ov010_020e8904);
+    SetDrawFunc(&ModelProjectile::DrawFourthKindModelAfterFirstCall);
     SetCurrentFunc(&ModelProjectile::AdvanceFourthKind);
     return TRUE;
 }
 
-BOOL ModelProjectile::func_ov010_020e8904() {
+BOOL ModelProjectile::DrawFourthKindModelAfterFirstCall() {
     if (mDrawFuncStep == 0) {
         mDrawFuncStep = mDrawFuncStep + 1;
     } else {

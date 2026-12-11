@@ -18,7 +18,7 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov040_02143b4c(void) {
+Process *CreateKind114(void) {
     return new UnkStruct_02146734();
 }
 
@@ -803,4 +803,4 @@ Unk02146734Fn gReplaceTilesFuncEntry = UnkStruct_02146734::AdvanceReplaceTilesFu
 Unk02146734Fn gFlagSequenceFuncEntry = UnkStruct_02146734::AdvanceFlagSequenceFunc();
 const TileBoundsRecord data_ov040_02146474 = {0, 0, 0};
 const s32 gTriggerDistances[] = {0x80, 0x80, 0x60, 0x90, 0x70, 0x80, 0x80, 0x80, 0x60};
-ProcessKindRecord gKindRecord114 = {{func_ov040_02143b4c, 0x72, 0x84}, LoadKoopaJrDemoAndPeachFiles};
+ProcessKindRecord gKindRecord114 = {{CreateKind114, 0x72, 0x84}, LoadKoopaJrDemoAndPeachFiles};

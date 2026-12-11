@@ -155,7 +155,7 @@ void MultiDropBinScene::AdvanceDropsAndBinsBeforeTouch() {
 }
 
 void MultiDropBinScene::AdvanceDropsBinsUntilAllTouched() {
-    if (func_ov129_020dc130() != 0) {
+    if (NopAlwaysZero() != 0) {
         return;
     }
     for (s32 i = 0; i < 40; i++) {
@@ -1453,7 +1453,7 @@ void MultiDropBinScene::RefreshLocalButtonFlag() {
     }
 }
 
-s32 MultiDropBinScene::func_ov129_020dc130() {
+s32 MultiDropBinScene::NopAlwaysZero() {
     return 0;
 }
 

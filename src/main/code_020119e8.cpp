@@ -72,7 +72,7 @@ u32 gSoundSeqArcTable[451][2] = {
     {0x27, 0x1},  {0x27, 0x2},  {0x27, 0x3},  {0x27, 0x4},  {0x27, 0x5},  {0x27, 0x6},  {0x27, 0x7},  {0x28, 0x0},
     {0x28, 0x1},  {0x28, 0x2},  {0, 0}};
 
-void func_02012624(void) {
+void ClearUnreadSoundWord(void) {
     data_02088b58 = 0;
 }
 
@@ -166,7 +166,7 @@ void StartSoundIdStackedWithVolume(u32 soundId, Vector *position, s32 volume) {
     StartSeqArcIfWithinBounds(gSoundSeqArcTable[soundId][0], gSoundSeqArcTable[soundId][1], position, volume, 2);
 }
 
-void func_0201220c(u32 soundId, Vector *position) {
+void StartSoundIdUnlessRunning2(u32 soundId, Vector *position) {
     StartSeqArcIfWithinBounds(gSoundSeqArcTable[soundId][0], gSoundSeqArcTable[soundId][1], position, 127, 1);
 }
 
@@ -399,7 +399,7 @@ void LoadGroupWhenIdDiffers(void) {
         SetThreePlayersPlayableSeqCount(GetSlotCount());
         gCurrentGroupId = groupId;
     }
-    func_02012624();
+    ClearUnreadSoundWord();
 }
 
 void ResetHeapAndLoadGroupOne(void) {

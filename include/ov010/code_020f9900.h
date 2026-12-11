@@ -49,7 +49,7 @@ extern s32 gTargetZoom[];
 extern s32 gZoomFactor[];
 extern s32 gEdgeZoomRequestXs[];
 
-void func_ov010_020f9a38(void);
+void ClearShakesWrapper2(void);
 Path *FindProgressPathById(u32 pathId);
 void RequestEdgeZoom(s32 requestedX);
 void ResetFollowXAndHoldTimer(void);

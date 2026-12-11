@@ -8,7 +8,7 @@ inline EndFadeProcess::~EndFadeProcess() {}
 
 inline EntryMenuScreen::~EntryMenuScreen() {}
 
-Process *func_ov130_0212804c(void) {
+Process *CreateKind329(void) {
     return new UnkStruct_021389d0();
 }
 
@@ -50,7 +50,7 @@ void UnkStruct_021389d0::RequestEntryScene(s32 entryIndex) {
     mIsTouchPickEnabled = 0;
 }
 
-ProcessKind data_ov130_02138954 = {func_ov130_0212804c, 0x149, 0x149};
+ProcessKind data_ov130_02138954 = {CreateKind329, 0x149, 0x149};
 
 char *gMenuEntryLabels[5] = {"1P MODE", "MULTIBOOT VS MENU MODE", "ROM VS MENU MODE - PARENT", "ROM VS CHILD",
                              "ROM VS FAKE CHILD"};

@@ -28,4 +28,4 @@ void SetRenderCallbacks(NNSG3dRS *renderState);
 void SetMaterialPaletteWrapper(NNSG3dRS *renderState);
 void ApplyNodeScale(NNSG3dRS *renderState);
 void ConvertToScreenPoint(Vector *worldPosPtr, ScreenPoint *screenPointPtr);
-void func_ov129_0210c490(s32 playerIndex, ScreenPoint *screenPointPtr);
+void MirrorPointForSecondTeam2(s32 playerIndex, ScreenPoint *screenPointPtr);

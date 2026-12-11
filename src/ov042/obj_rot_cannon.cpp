@@ -229,7 +229,7 @@ s32 ObjRotCannon::TryInitOnCreate() {
     mBoundsRecord.mBottom = 0;
     mBoundsRecord.mTopContactFunc = FlagContactAndFallOnGiant;
     mBoundsRecord.mUndersideContactFunc = NULL;
-    mBoundsRecord.mSideContactFunc = (BoundsContactFn) func_ov042_0214b024;
+    mBoundsRecord.mSideContactFunc = (BoundsContactFn) FlagSideContactAndFallOnGiant;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mScale);
     mBounds.mUnk_60 = 0x80000;
     mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
@@ -271,7 +271,7 @@ void FlagContactAndFallOnGiant(ObjRotCannon *column, SlotPlayer *touchingObject)
     }
 }
 
-void func_ov042_0214b024(ObjRotCannon *column, SlotPlayer *touchingObject) {
+void FlagSideContactAndFallOnGiant(ObjRotCannon *column, SlotPlayer *touchingObject) {
     if ((u8) (gExecuteBlockedMask & 4) != 0) {
         return;
     }

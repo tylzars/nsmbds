@@ -42,7 +42,7 @@ void Yajirusi::AdvanceCurrentFuncOrDefault() {
     (this->*(*mCurrentFuncEntry))();
 }
 
-BOOL Yajirusi::func_ov012_02130dc0() {
+BOOL Yajirusi::NopAlwaysFalse() {
     return FALSE;
 }
 
@@ -51,7 +51,7 @@ BOOL Yajirusi::AdvanceDefaultFunc() {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
     } else if (step != -1) {
-        func_ov012_02130dc0();
+        NopAlwaysFalse();
     }
     return TRUE;
 }

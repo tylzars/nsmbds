@@ -114,7 +114,7 @@ BOOL Tobira::AdvanceFirstAnimation() {
     }
     mModelAndAnimation.mFrameIndexCounter.AdvanceFrame();
     if (mStyleIndex == 3 && mModelAndAnimation.mFrameIndexCounter.IsAtEnd() == 0) {
-        func_0201220c(gTobiraFirstSoundIds[mStyleIndex], &mPos);
+        StartSoundIdUnlessRunning2(gTobiraFirstSoundIds[mStyleIndex], &mPos);
     }
     return mModelAndAnimation.mFrameIndexCounter.IsAtEnd();
 }
@@ -130,7 +130,7 @@ BOOL Tobira::AdvanceSecondAnimation() {
     mModelAndAnimation.mFrameIndexCounter.AdvanceFrame();
     if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() == 0) {
         if (mStyleIndex == 3) {
-            func_0201220c(SE_OBJ_KPDOOR_MOVE, &mPos);
+            StartSoundIdUnlessRunning2(SE_OBJ_KPDOOR_MOVE, &mPos);
         }
     } else if (mIsSoundStarted == 0) {
         StartSoundIdStacked(gTobiraSecondSoundIds[mStyleIndex], &mPos);

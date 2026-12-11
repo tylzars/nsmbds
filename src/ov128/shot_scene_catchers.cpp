@@ -755,7 +755,7 @@ void ShotScene::RefreshBandLines() {
                     mBandLineError = absDeltaColumn / 2;
                     while (1) {
                         if (deltaColumn == 0) {
-                            func_ov128_020e46e8(cursorColumn, cursorRow, 2);
+                            PlotBg2Block2(cursorColumn, cursorRow, 2);
                             break;
                         }
                         if (deltaColumn > 0) {
@@ -769,7 +769,7 @@ void ShotScene::RefreshBandLines() {
                                 }
                                 mBandLineError -= absDeltaColumn;
                             }
-                            func_ov128_020e46e8(cursorColumn, cursorRow, 2);
+                            PlotBg2Block2(cursorColumn, cursorRow, 2);
                             if (cursorColumn == endColumn) {
                                 break;
                             }
@@ -784,7 +784,7 @@ void ShotScene::RefreshBandLines() {
                                 }
                                 mBandLineError -= absDeltaColumn;
                             }
-                            func_ov128_020e46e8(cursorColumn, cursorRow, 2);
+                            PlotBg2Block2(cursorColumn, cursorRow, 2);
                             if (cursorColumn == endColumn) {
                                 break;
                             }
@@ -795,7 +795,7 @@ void ShotScene::RefreshBandLines() {
                     mBandLineError = v4 / 2;
                     while (1) {
                         if (deltaRow == 0) {
-                            func_ov128_020e46e8(cursorColumn, cursorRow, 2);
+                            PlotBg2Block2(cursorColumn, cursorRow, 2);
                             break;
                         }
                         if (deltaRow > 0) {
@@ -809,7 +809,7 @@ void ShotScene::RefreshBandLines() {
                                 }
                                 mBandLineError -= v4;
                             }
-                            func_ov128_020e46e8(cursorColumn, cursorRow, 2);
+                            PlotBg2Block2(cursorColumn, cursorRow, 2);
                             if (cursorRow == endRow) {
                                 break;
                             }
@@ -824,7 +824,7 @@ void ShotScene::RefreshBandLines() {
                                 }
                                 mBandLineError -= v4;
                             }
-                            func_ov128_020e46e8(cursorColumn, cursorRow, 2);
+                            PlotBg2Block2(cursorColumn, cursorRow, 2);
                             if (cursorRow == endRow) {
                                 break;
                             }
@@ -839,7 +839,7 @@ void ShotScene::RefreshBandLines() {
     mThrownShots[shotIndex].mPrevPosY = mThrownShots[shotIndex].mPosY;
 }
 
-void ShotScene::func_ov128_020e46e8(s32 a, s32 centerRow, s32 color) {
+void ShotScene::PlotBg2Block2(s32 a, s32 centerRow, s32 color) {
     s32 i;
     s32 j;
     s32 rowByteOffset;

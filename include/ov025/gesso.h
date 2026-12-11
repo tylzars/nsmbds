@@ -88,8 +88,8 @@ extern const ColliderParams gGessoColliderParams;
 
 BOOL LoadGessoFiles(void);
 Process *CreateGesso(void);
-Process *func_ov025_02140ba4(void);
-Process *func_ov025_02140c70(void);
+Process *CreateGessoKind144(void);
+Process *CreateGessoKind143(void);
 void ResolveGessoContact(Collider *gessoCollider, Collider *otherCollider);
 
 extern ProcessKindRecord data_ov025_02141bb8;

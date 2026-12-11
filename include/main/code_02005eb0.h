@@ -93,7 +93,7 @@ void WrapPositionX(Vector *position);
 void NopWrapPositionFunc(void);
 s32 AddBitPendingOrRememberedAndCount(u32 coinIndex);
 void SetRevealPathRowIndexFromBit28(u32 flagWord);
-void func_02006918(void);
+void ClearUnreadByteArray(void);
 void SetupCourseAndRequestObject(u32 objectId, s32 linkSessionKind, u8 groupIndex, u8 subgroupIndex, u8 itemIndex,
                                  u8 slotIndex, u8 slotMask, u8 firstSlotCharacter, u8 secondSlotCharacter, u8 slotPower,
                                  u8 subitemIndex, u8 setupBits, u32 param_13, u32 param_14, u32 param_15, u32 param_16,

@@ -70,7 +70,7 @@ int main(void) {
     c = (SYSTEM_WORK_PTR->mUnk_020 & 0xf0000) >> 16;
     SetMainFunctionIndex(mainFunctionIndex);
     SetStartupScreenValue(b);
-    func_0200562c(c);
+    SetStartupUnreadValue(c);
     while (1) {
         RunMainFunction();
     }

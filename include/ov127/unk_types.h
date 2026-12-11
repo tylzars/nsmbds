@@ -120,7 +120,7 @@ public:
     void AdvanceGrowAndSlideThenBurst();
     void StartGrowAndSlide();
     void DrawEntriesShrinkInThenRock();
-    void func_ov127_0209bbd8();
+    void DrawEntriesShrinkInThenRock2();
     void AdvanceShrinkInThenRock();
     void StartShrinkInThenRock();
     void DrawPressedEntry();
@@ -132,16 +132,16 @@ public:
     void StartGrowThenPulse();
     void DrawEntriesGrowThenPulse();
     void DrawEntriesBigGrowThenPulse();
-    void func_ov127_0209c464();
+    void DrawEntriesGrowThenPulse2();
     void AdvanceGrowThenPulse();
     void StartGrowThenPulseWithBurst();
     void AdvanceSlideThenEnable();
     void StartSlideFromRight();
-    void func_ov127_0209c8dc();
+    void AdvanceSlideThenEnable2();
     void StartSlideFromLeft();
     void AdvanceSlideVertical();
     void StartSlideFromBottom();
-    void func_ov127_0209c93c();
+    void AdvanceSlideVertical2();
     void StartSlideFromTop();
     TouchButton();
     ~TouchButton();
@@ -160,7 +160,7 @@ public:
     void AdvanceFramesThenSlideAndRock();
     void StartSlideFromAboveScreen();
     void DrawEntriesPulse();
-    void func_ov127_0209b6a8();
+    void AdvanceProgressCycle2();
     void StartPulseWithBurst();
 
     static TouchButtonFn GetAdvanceFramesThenSlideAndRockFunc();
@@ -409,7 +409,7 @@ void StartSound2(s32 soundId);
 void *func_ov130_02124a5c(void *file, u32 fileId);
 void *func_ov130_021249ec(void *file, u32 fileId);
 ReferenceCountedFile *SetFileIdGlobalAndReturnFile(ReferenceCountedFile *referenceCountedFile);
-ReferenceCountedFile *func_ov130_021249d8(ReferenceCountedFile *referenceCountedFile);
+ReferenceCountedFile *SetFileIdGlobalAndReturnFile2(ReferenceCountedFile *referenceCountedFile);
 NNSG3dResFileHeader *AcquireFileHeaderWithResSetup(ReferenceCountedFile *referenceCountedFile);
 NNSG3dResFileHeader *AcquireFileHeader(ReferenceCountedFile *referenceCountedFile);
 
@@ -419,7 +419,7 @@ public:
         func_ov130_021249ec(this, a);
     }
     ~ReferenceCountedFileById() {
-        func_ov130_021249d8(this);
+        SetFileIdGlobalAndReturnFile2(this);
     }
 };
 

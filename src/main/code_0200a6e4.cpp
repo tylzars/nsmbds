@@ -114,9 +114,9 @@ BOOL TargetPath::AdvancePath(Vector *pos) {
     if (mCallCount < mCallLimit) {
         mCallCount++;
         offset = MUL_FIXED12_ROUNDED(mCallCount * (mCallLimit - mCallCount) << 1 << 11, mOffsetScale);
-        func_020434d8(&pos->x, mTargetPos.x, mSpeedPerCallX);
+        ApproachTargetValue2(&pos->x, mTargetPos.x, mSpeedPerCallX);
         pos->y -= mLastOffset;
-        func_020434d8(&pos->y, mTargetPos.y, mSpeedPerCallY);
+        ApproachTargetValue2(&pos->y, mTargetPos.y, mSpeedPerCallY);
         pos->y += offset;
         mLastOffset = offset;
         return FALSE;

@@ -963,13 +963,13 @@ void ResetFlagsSlotsAndRandom(void) {
     data_02085a5c = 1;
     data_02085a64 = 0;
     ClearFlagsAndTimers();
-    func_02006918();
+    ClearUnreadByteArray();
     for (i = 0; i < 2; i++) {
         SetLifeRemovalCount(i, lifeRemovalCount);
         SetCollectedCoinCount(i, collectedCoinCount);
         SetStarCoinCount(i, starCoinCount);
         SetInvincibleTimer(i, invincibleTimer);
-        func_02020164(i, e);
+        SetSlotUnreadValue(i, e);
         data_0208b098[i] = f;
         SetSlotPositionAndCopyFlag(i, f, f);
         gSlotCopiedFlags[i] = g;

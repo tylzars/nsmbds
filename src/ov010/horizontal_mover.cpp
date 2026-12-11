@@ -22,7 +22,7 @@ inline Vector::Vector() {}
 inline NinePartQuadObject::~NinePartQuadObject() {}
 
 ProcessKindRecord data_ov010_02125f28 = {{CreateHorizontalMover, 0xa7, 0xce}, LoadNinePartQuadFilesWrapper};
-ProcessKindRecord data_ov010_02125f34 = {{func_ov010_020ddd38, 0xa6, 0xcd}, LoadNinePartQuadFilesWrapper};
+ProcessKindRecord data_ov010_02125f34 = {{CreateHorizontalMoverKind166, 0xa6, 0xcd}, LoadNinePartQuadFilesWrapper};
 
 inline HorizontalMoverVoidNoArgFn HorizontalMover::GetNopDrawFromAdvanceHiddenState() {
     return &HorizontalMover::NopDraw;
@@ -50,7 +50,7 @@ inline HorizontalMoverBoolS32ArgFn HorizontalMover::GetAdvanceMovingStateFromTry
     return &HorizontalMover::AdvanceMovingState;
 }
 
-Process *func_ov010_020ddd38(void) {
+Process *CreateHorizontalMoverKind166(void) {
     return new HorizontalMover();
 }
 

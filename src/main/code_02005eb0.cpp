@@ -106,7 +106,7 @@ u32 AdvanceRandomAndCount(void) {
     return randomValue;
 }
 
-void func_02006918(void) {
+void ClearUnreadByteArray(void) {
     s32 i;
 
     for (i = 0; i < 8; i++) {

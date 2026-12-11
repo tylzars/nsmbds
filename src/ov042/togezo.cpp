@@ -205,13 +205,13 @@ const TileBoundsRecord gCeilingSlideTopBounds = {1, -0x3000, 0x2000, {0}};
 const ColliderParams gColliderParams = {0, 0x6000, 0x8000, 0x6000, 4, 0, 0x93, 0xfffe, 0, ResolveEnemyOrPlayerContact};
 
 ProcessKindRecord gTogezoRecord = {{CreateTogezo, 0x28, 0x36}, LoadTogezoPaipoAndShellFiles};
-ProcessKindRecord gCeilingTogezoRecord = {{func_ov042_02151744, 0x7b, 0x8e}, LoadTogezoPaipoAndShellFiles};
+ProcessKindRecord gCeilingTogezoRecord = {{CreateCeilingTogezo, 0x7b, 0x8e}, LoadTogezoPaipoAndShellFiles};
 
 Process *CreateTogezo(void) {
     return new Togezo();
 }
 
-Process *func_ov042_02151744(void) {
+Process *CreateCeilingTogezo(void) {
     return new Togezo();
 }
 

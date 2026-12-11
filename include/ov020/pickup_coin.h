@@ -16,7 +16,7 @@ extern const ColliderParams gPickupCoinColliderParams;
 void LoadNinePartQuadFiles(void);
 
 Process *CreatePickupCoin(void);
-Process *func_ov020_02132718(void);
+Process *CreateFirstPickupCoin(void);
 
 extern ProcessKindRecord gFirstPickupCoinRecord;
 extern ProcessKindRecord gSecondPickupCoinRecord;

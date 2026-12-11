@@ -149,7 +149,7 @@ BOOL SlotPlayerState::IsCarryKeyDownSettingTwo() {
     return IsRunMaskDown();
 }
 
-BOOL SlotPlayerState::func_ov011_0212c67c() {
+BOOL SlotPlayerState::IsCarryKeyPressedSettingTwo() {
     if (gKeySetting == 2) {
         return IsProjectileMaskPressed();
     }
@@ -699,7 +699,7 @@ BOOL SlotPlayerState::TryRequestPower(s32 power) {
     return mPower != mRequestedPower;
 }
 
-void SlotPlayerState::func_ov011_0212b9a8() {}
+void SlotPlayerState::NopAfterTryRequestAllowedPower() {}
 
 void SlotPlayerState::SetInvincibleDrawFlag() {
     mUnk_780 |= 0x20;

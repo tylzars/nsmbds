@@ -33,7 +33,7 @@ u8 DecrementByteUnlessZero(u8 *counter);
 s8 DecrementSignedByteUnlessZero(s8 *counter);
 BOOL ApproachTargetAngle(s16 *value, s16 target, s16 amount);
 BOOL ApproachTargetValue(s32 *value, s32 target, s32 amount);
-BOOL func_020434d8(s32 *value, s32 target, s32 amount);
+BOOL ApproachTargetValue2(s32 *value, s32 target, s32 amount);
 BOOL ApproachTargetValueHalfword(s16 *value, s32 target, s32 amount);
 BOOL ApproachTargetValueByte(u8 *value, s32 target, s32 amount);
 void ApproachTargetAngleByDivisorNoMin(s16 *angle, s32 target, s32 divisor, s32 maxStep);

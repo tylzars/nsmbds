@@ -5,13 +5,13 @@
 #include "ov000/code_020b2408.h"
 
 ProcessKindRecord gRegionPartMarkerRecord = {{CreateRegionPartMarker, 0x11d, 0x121}, 0};
-ProcessKindRecord gRegionPartEntryMarkerRecord = {{func_ov054_02166ad4, 0x11e, 0x122}, 0};
+ProcessKindRecord gRegionPartEntryMarkerRecord = {{CreateRegionPartEntryMarker, 0x11e, 0x122}, 0};
 
 Process *CreateRegionPartMarker(void) {
     return new RegionPartMarker;
 }
 
-Process *func_ov054_02166ad4(void) {
+Process *CreateRegionPartEntryMarker(void) {
     return new RegionPartMarker;
 }
 

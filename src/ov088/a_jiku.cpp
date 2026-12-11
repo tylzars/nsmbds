@@ -142,7 +142,7 @@ void AJiku::UpdateLineOffsets() {
     } while (line < linesEnd);
 }
 
-void AJiku::func_ov088_0217eeb4() {
+void AJiku::RemoveLinesFromList2() {
     AngleLine *line = mLines;
     AngleLine *linesEnd = line + 4;
     do {
@@ -165,7 +165,7 @@ BOOL AJiku::AdvanceHiddenState(s32 funcArgument) {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         mDrawFunc = &AJiku::NopDraw;
-        func_ov088_0217eeb4();
+        RemoveLinesFromList2();
     } else if (step != -1) {
         if ((gFlags & mFlagMask) != 0) {
             SetCurrentFunc(&AJiku::AdvanceShownState, 0);

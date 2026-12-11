@@ -182,7 +182,7 @@ void LoadTextureParamTable(void *a) {
     } while (sourceRow < rowsEnd);
 }
 
-s32 func_ov010_020f4658(void *quadGrid) {
+s32 NopAlwaysTrueAfterTextureParams(void *quadGrid) {
     return 1;
 }
 

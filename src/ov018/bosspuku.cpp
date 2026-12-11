@@ -622,7 +622,7 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 funcArgument) {
                     G3X_SetFogTable(mFogTable);
                     reg_G3X_FOG_COLOR = 0x1f7fff;
                     mFlashToggle = 1;
-                    func_02021f58(0x8000);
+                    SetSecondManagerPolygonAttrBits(0x8000);
                     mDefeatStep = BOSSPUKU_DEFEAT_STEP_WAIT_SECOND_ANIMATION_END;
                 }
                 break;
@@ -660,7 +660,7 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 funcArgument) {
                     CreateSecondEmitterAt(3, keySpawnPos);
                     CreateSecondEmitterAt(4, keySpawnPos);
                     CreateSecondEmitterAt(5, keySpawnPos);
-                    func_02021f30();
+                    ClearSecondManagerPolygonAttrBits();
                     RequestEndAndAdjustEntry(1);
                 }
                 if (mPos.y - 0x10000 < gSurfaceHeights[gCurrentSlot] && mUnk_579 == 0) {
@@ -684,7 +684,7 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 funcArgument) {
                     CreateSecondEmitterAt(3, spawnPosition);
                     CreateSecondEmitterAt(4, spawnPosition);
                     CreateSecondEmitterAt(5, spawnPosition);
-                    func_02021f30();
+                    ClearSecondManagerPolygonAttrBits();
                     RequestEndAndAdjustEntry(1);
                 }
                 if (mPos.y + 0x10000 < gSurfaceHeights[gCurrentSlot] && mUnk_579 == 1) {

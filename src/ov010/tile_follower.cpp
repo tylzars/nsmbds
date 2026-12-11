@@ -1486,7 +1486,7 @@ void TileFollower::AdvanceFall() {
     StartOnCrossedTile();
 }
 
-BOOL TileFollower::func_ov010_020f04ec() {
+BOOL TileFollower::StartRiseSegmentIfTileMatches() {
     PlaneVector lookupPos;
     lookupPos.mX = mPos.mX;
     lookupPos.mY = mPos.mY;
@@ -1530,7 +1530,7 @@ BOOL TileFollower::func_ov010_020f04ec() {
     return FALSE;
 }
 
-BOOL TileFollower::func_ov010_020f0348() {
+BOOL TileFollower::StartLowerSegmentIfTileMatches() {
     PlaneVector lookupPos;
     lookupPos.mX = mPos.mX;
     lookupPos.mY = mPos.mY;
@@ -1572,14 +1572,14 @@ BOOL TileFollower::func_ov010_020f0348() {
     return FALSE;
 }
 
-void TileFollower::func_ov010_020f00d0() {
+void TileFollower::StartRiseThenLowerSegmentLeft() {
     PlaneVector lookupPos;
     lookupPos.mX = mPos.mX;
     lookupPos.mY = mPos.mY;
     lookupPos.mY += 0x10000;
     lookupPos.mY &= -0x10000;
     GetTileValueAtFixedPos(lookupPos.mX, lookupPos.mY);
-    if (func_ov010_020f04ec()) {
+    if (StartRiseSegmentIfTileMatches()) {
         lookupPos.mX -= 0x10000;
         s32 tileValue = GetTileValueAtFixedPos(lookupPos.mX, lookupPos.mY);
         if (tileValue == 2) {
@@ -1635,7 +1635,7 @@ void TileFollower::func_ov010_020f00d0() {
         } else {
             s32 savedY = mPos.mY;
             mPos.mY = savedY - 0x10000;
-            if (func_ov010_020f0348()) {
+            if (StartLowerSegmentIfTileMatches()) {
                 mPos.mY = savedY;
                 StartFall();
             }
@@ -1643,7 +1643,7 @@ void TileFollower::func_ov010_020f00d0() {
     }
 }
 
-void TileFollower::func_ov010_020efd10() {
+void TileFollower::StartRiseThenLowerSegment() {
     PlaneVector lookupPos;
     lookupPos.mX = mPos.mX;
     lookupPos.mY = mPos.mY;
@@ -1743,7 +1743,7 @@ void TileFollower::func_ov010_020efd10() {
             mPos.mX = savedX + 0x10000;
             mPos.mX = mPos.mX & -0x10000;
             ReverseSpeed();
-            if (func_ov010_020f0348()) {
+            if (StartLowerSegmentIfTileMatches()) {
                 mPos.mX = savedX;
                 ReverseSpeed();
                 StartFall();
@@ -1752,17 +1752,17 @@ void TileFollower::func_ov010_020efd10() {
     }
 }
 
-void TileFollower::func_ov010_020efa74() {
+void TileFollower::StartLowerThenRiseSegmentLeft() {
     PlaneVector lookupPos;
     lookupPos.mX = mPos.mX;
     lookupPos.mY = mPos.mY;
     lookupPos.mY += 0x10000;
     lookupPos.mY &= -0x10000;
     GetTileValueAtFixedPos(lookupPos.mX, lookupPos.mY);
-    if (func_ov010_020f0348()) {
+    if (StartLowerSegmentIfTileMatches()) {
         s32 savedY = mPos.mY;
         mPos.mY = savedY + 0x10000;
-        if (func_ov010_020f04ec()) {
+        if (StartRiseSegmentIfTileMatches()) {
             mPos.mY = savedY;
             lookupPos.mY += 0x10000;
             GetTileValueAtFixedPos(lookupPos.mX, lookupPos.mY);
@@ -1827,7 +1827,7 @@ void TileFollower::func_ov010_020efa74() {
     }
 }
 
-void TileFollower::func_ov010_020ef6d8() {
+void TileFollower::StartLowerThenRiseSegment() {
     PlaneVector lookupPos;
     lookupPos.mX = mPos.mX;
     lookupPos.mY = mPos.mY;
@@ -1870,7 +1870,7 @@ void TileFollower::func_ov010_020ef6d8() {
         mPos.mX = savedX + 0x10000;
         mPos.mX = mPos.mX & -0x10000;
         ReverseSpeed();
-        if (func_ov010_020f04ec()) {
+        if (StartRiseSegmentIfTileMatches()) {
             mPos.mX = savedX;
             ReverseSpeed();
             lookupPos.mY -= 0x10000;
@@ -3465,9 +3465,9 @@ void TileFollower::AdvanceDiagonalRise() {
         s32 tileValue = GetTileValueAtFixedPos(lookupPos.mX, lookupPos.mY);
         if (tileValue != 1) {
             if ((lookupPos.mX & 0xffff) < 0x8000) {
-                func_ov010_020f00d0();
+                StartRiseThenLowerSegmentLeft();
             } else {
-                func_ov010_020efd10();
+                StartRiseThenLowerSegment();
             }
         }
     }
@@ -3499,9 +3499,9 @@ void TileFollower::AdvanceDiagonalLower() {
         s32 tileValue = GetTileValueAtFixedPos(lookupPos.mX, lookupPos.mY);
         if (tileValue != 2) {
             if ((lookupPos.mX & 0xffff) < 0x8000) {
-                func_ov010_020efa74();
+                StartLowerThenRiseSegmentLeft();
             } else {
-                func_ov010_020ef6d8();
+                StartLowerThenRiseSegment();
             }
         }
     }
@@ -3534,7 +3534,7 @@ void TileFollower::AdvanceCornerRightEdge() {
                 if (tileValue == 6) {
                     StartRightEdge();
                 } else {
-                    func_ov010_020f00d0();
+                    StartRiseThenLowerSegmentLeft();
                 }
             } else {
                 lookupPos.mX += 0x10000;
@@ -3547,9 +3547,9 @@ void TileFollower::AdvanceCornerRightEdge() {
     }
 }
 
-void TileFollower::func_ov010_020eb8c4() {
+void TileFollower::RaiseOneAndStartRiseThenLower() {
     mPos.mY -= 1;
-    func_ov010_020efd10();
+    StartRiseThenLowerSegment();
 }
 
 void TileFollower::AdvanceCornerBottomEdge() {
@@ -3578,7 +3578,7 @@ void TileFollower::AdvanceCornerBottomEdge() {
             } else if (tileValue == 5) {
                 StartBottomEdge();
             } else {
-                func_ov010_020eb8c4();
+                RaiseOneAndStartRiseThenLower();
             }
         }
     }
@@ -3607,9 +3607,9 @@ void TileFollower::AdvanceBottomEdge() {
         if (tileValue != 5) {
             if ((lookupPos.mX & 0xffff) < 0x8000) {
                 mPos.mY -= 1;
-                func_ov010_020efa74();
+                StartLowerThenRiseSegmentLeft();
             } else {
-                func_ov010_020eb8c4();
+                RaiseOneAndStartRiseThenLower();
             }
         }
     }
@@ -3639,7 +3639,7 @@ void TileFollower::AdvanceRightEdge() {
         s32 tileValue = GetTileValueAtFixedPos(lookupPos.mX, lookupPos.mY);
         if (tileValue != 6) {
             if ((mPos.mY & 0xffff) < 0x8000) {
-                func_ov010_020f00d0();
+                StartRiseThenLowerSegmentLeft();
             } else if (tileValue == 1) {
                 lookupPos.mX += 0x10000;
                 lookupPos.mX -= 1;
@@ -3807,7 +3807,7 @@ void TileFollower::AdvanceShallowRiseBottom() {
                     StartFall();
                 }
             } else {
-                func_ov010_020efd10();
+                StartRiseThenLowerSegment();
             }
         } else if ((mPos.mY & 0x8000) != 0) {
             StartFall();
@@ -3851,7 +3851,7 @@ void TileFollower::AdvanceShallowRiseTop() {
             if (tileValue == 8) {
                 StartShallowRiseBottom();
             } else if ((lookupPos.mX & 0xffff) < 0x8000) {
-                func_ov010_020f00d0();
+                StartRiseThenLowerSegmentLeft();
             } else if (tileValue == 10) {
                 StartShallowLowerTop();
             } else {
@@ -3903,7 +3903,7 @@ void TileFollower::AdvanceShallowLowerTop() {
                     StartFall();
                 }
             } else {
-                func_ov010_020ef6d8();
+                StartLowerThenRiseSegment();
             }
         } else if ((mPos.mY & 0x8000) == 0) {
             StartFall();
@@ -3949,7 +3949,7 @@ void TileFollower::AdvanceShallowLowerBottom() {
             if (tileValue == 10) {
                 StartShallowLowerTop();
             } else if ((lookupPos.mX & 0xffff) < 0x8000) {
-                func_ov010_020efa74();
+                StartLowerThenRiseSegmentLeft();
             } else if (tileValue == 8) {
                 StartShallowRiseBottom();
             } else {
@@ -4000,7 +4000,7 @@ void TileFollower::AdvanceSteepRiseRight() {
             if (tileValue == 13) {
                 StartSteepRiseLeft();
             } else if ((mPos.mY & 0xffff) < 0x8000) {
-                func_ov010_020f00d0();
+                StartRiseThenLowerSegmentLeft();
             } else if (tileValue == 14) {
                 StartSteepLowerRight();
             } else {
@@ -4053,7 +4053,7 @@ void TileFollower::AdvanceSteepRiseLeft() {
                     StartFall();
                 }
             } else {
-                func_ov010_020efd10();
+                StartRiseThenLowerSegment();
             }
         } else if ((lookupPos.mX & 0x8000) != 0) {
             StartFall();
@@ -4103,7 +4103,7 @@ void TileFollower::AdvanceSteepLowerRight() {
                     StartFall();
                 }
             } else {
-                func_ov010_020efa74();
+                StartLowerThenRiseSegmentLeft();
             }
         } else if ((lookupPos.mX & 0x8000) == 0) {
             StartFall();
@@ -4147,7 +4147,7 @@ void TileFollower::AdvanceSteepLowerLeft() {
             if (tileValue == 14) {
                 StartSteepLowerRight();
             } else if ((mPos.mY & 0xffff) < 0x8000) {
-                func_ov010_020ef6d8();
+                StartLowerThenRiseSegment();
             } else if (tileValue == 13) {
                 StartSteepRiseLeft();
             } else {

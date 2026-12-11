@@ -157,6 +157,6 @@ extern s32 gPickedPlainRecordIndex;
 void StartSound(s32 soundId);
 void StopMusic(s32 frameCount);
 s32 GetStartPressedBit(s32 entryIndex);
-void func_ov130_02122f60(void);
+void ClearUnreadSoundEngineByte(void);
 void StartMusicOrStopIfNegative(s32 musicId);
 void AddOamEntriesToSecondListEx(void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField, s32 lowerField);

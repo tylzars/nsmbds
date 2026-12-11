@@ -25,7 +25,7 @@ void StopSeqsAndClearCountsExceptOne(void);
 void ClearPlayableSeqCounts(void);
 s32 StartArcPlayerSeq(void *handle, u32 sequenceIndex);
 s32 StartSeqArcGated(void *handle, u32 archiveIndex, s32 index);
-void func_ov130_02122f60(void);
+void ClearUnreadSoundEngineByte(void);
 void SetupSoundGroupWithOne(s32 groupId);
 void SetupSoundGroup(s32 groupId, u8 b);
 s32 StartOrRenewSoundEntryId(s32 entryId, s32 index, s16 frameCount);

@@ -26,21 +26,21 @@ const s32 gVPakkunCoinOffsetsY[4] = {0x20000, -0x30000, -0x8000, -0x8000};
 const s32 gVPakkunSecondColliderOffsetsX[4] = {0, 0, 0x8000, -0x8000};
 const s32 gVPakkunCoinVelocityXByKind[4] = {0, 0, 0x1000, -0x1000};
 const s32 gVPakkunSecondColliderOffsetsY[4] = {0, -0x10000, -0x8000, -0x8000};
-ProcessKindRecord data_ov032_021439c8 = {{func_ov032_021437e4, 0x17, 0x1f}, LoadVPakkunFiles};
+ProcessKindRecord data_ov032_021439c8 = {{CreateVPakkunKind23, 0x17, 0x1f}, LoadVPakkunFiles};
 const s32 gVPakkunCenterOffsetsY[4] = {0x10000, -0x10000, 0, 0};
 const s32 gVPakkunTileCheckOffsetsX[4] = {0, 0, 0x18000, -0x18000};
 const s32 gVPakkunTileCheckOffsetsY[4] = {0x18000, -0x18000, 0, 0};
 const s32 gVPakkunCenterOffsetsX[4] = {0, 0, 0x10000, -0x10000};
 const s32 gVPakkunCoinVelocityYByKind[4] = {0x1800, 0, 0, 0};
-ProcessKindRecord data_ov032_021439d4 = {{func_ov032_0214377c, 0x18, 0x20}, LoadVPakkunFiles};
+ProcessKindRecord data_ov032_021439d4 = {{CreateVPakkunKind24, 0x18, 0x20}, LoadVPakkunFiles};
 const ColliderParams gVPakkunColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
                                                0, 0x93,   -2,     2,      ResolveEnemyOrPlayerContact};
 
-Process *func_ov032_021437e4(void) {
+Process *CreateVPakkunKind23(void) {
     return new VPakkun;
 }
 
-Process *func_ov032_0214377c(void) {
+Process *CreateVPakkunKind24(void) {
     return new VPakkun;
 }
 
@@ -48,7 +48,7 @@ Process *CreateVPakkun(void) {
     return new VPakkun;
 }
 
-Process *func_ov032_021436ac(void) {
+Process *CreateVPakkunKind26(void) {
     return new VPakkun;
 }
 
@@ -84,7 +84,7 @@ void VPakkun::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-ProcessKindRecord data_ov032_021439ec = {{func_ov032_021436ac, 0x1a, 0x22}, LoadVPakkunFiles};
+ProcessKindRecord data_ov032_021439ec = {{CreateVPakkunKind26, 0x1a, 0x22}, LoadVPakkunFiles};
 
 void VPakkun::RefreshFacingAndYaw() {
     if ((mKindIndex & 2) != 0) {

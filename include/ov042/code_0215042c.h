@@ -10,5 +10,5 @@ extern const s16 gLandedVelocityXByFacing[2];
 extern const s32 gMinReflectSpeedByParamBit[2];
 extern const s32 gReflectFactorByParamBit[2];
 
-Process *func_ov042_02151744(void);
+Process *CreateCeilingTogezo(void);
 Process *CreateTogezo(void);

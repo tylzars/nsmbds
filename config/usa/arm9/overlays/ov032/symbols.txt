@@ -31,10 +31,10 @@ _ZN7VPakkun27AdvanceCurrentFuncOrDefaultEi kind:function(arm,size=0x68) addr:0x0
 _ZN7VPakkun14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x0214353c
 _ZN7VPakkun30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x58) addr:0x02143620
 _Z16LoadVPakkunFilesv kind:function(arm,size=0x34) addr:0x02143678
-_Z19func_ov032_021436acv kind:function(arm,size=0x68) addr:0x021436ac
+_Z19CreateVPakkunKind26v kind:function(arm,size=0x68) addr:0x021436ac
 _Z13CreateVPakkunv kind:function(arm,size=0x68) addr:0x02143714
-_Z19func_ov032_0214377cv kind:function(arm,size=0x68) addr:0x0214377c
-_Z19func_ov032_021437e4v kind:function(arm,size=0x68) addr:0x021437e4
+_Z19CreateVPakkunKind24v kind:function(arm,size=0x68) addr:0x0214377c
+_Z19CreateVPakkunKind23v kind:function(arm,size=0x68) addr:0x021437e4
 gVPakkunTimerFrameCounts kind:data(any) addr:0x0214384c
 gVPakkunAngleYPerCall kind:data(any) addr:0x02143850
 gVPakkunAngleYTargets kind:data(any) addr:0x02143854

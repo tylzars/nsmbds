@@ -116,5 +116,5 @@ static inline BOOL func_ov010_020e0764_inline(GoombaFn *a, GoombaFn b) {
     return *a == b;
 }
 
-Process *func_ov010_020e0638(void);
+Process *CreateParatroopa(void);
 Process *CreateKoopaTroopa(void);

@@ -42,7 +42,7 @@ public:
     void InitCurves();
     s32 ComputeCycleStage(s32 *outFrame, u8 *outHoldStart, u32 cycleFrame);
     void StartShakeAndSoundOncePerUpdate();
-    s32 func_ov120_0218d230(s32 frame);
+    s32 ComputeLinearDecrease2(s32 frame);
     s32 LookupShortEaseReversed(s32 frame);
     s32 ComputeLinearDecrease(s32 frame);
     s32 LookupLongEase(s32 frame);

@@ -32,7 +32,7 @@ const Vec3 gPakkunNodeOffset = {0, 0x7000, 0};
 const ColliderParams gPakkunWithBubbleColliderParams = {0, 0x8000, 0x4000, 0x8000, 5,
                                                         0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 
-Process *func_ov081_0217a764(void) {
+Process *CreatePakkunWithBubbleKind99(void) {
     return new PakkunWithBubble;
 }
 
@@ -77,7 +77,7 @@ void PakkunWithBubble::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-ProcessKindRecord gKindRecord99 = {{func_ov081_0217a764, 0x63, 0xe3}, LoadPakkunFilesAndBubbleNsbmd};
+ProcessKindRecord gKindRecord99 = {{CreatePakkunWithBubbleKind99, 0x63, 0xe3}, LoadPakkunFilesAndBubbleNsbmd};
 
 void PakkunWithBubble::RefreshNodeOffsetPosition() {
     MtxFx43 nodeMatrix;

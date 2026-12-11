@@ -309,7 +309,7 @@ s32 CourseScene::Release() {
             gAreMainScreenOverlaysLoaded = 0;
         }
     } else {
-        func_ov054_0215e3a4();
+        ReleaseFilesAndCombineCourseBits();
         if (mUnk_6410 != gSaveCache.mUnk_38) {
             data_02085acc |= 0x10;
         }

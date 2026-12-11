@@ -27,7 +27,7 @@ inline FlyingRandomBlockEndTestFn FlyingRandomBlock::FarEndTestFromInit() {
 }
 
 inline FlyingRandomBlockEndTestFn FlyingRandomBlock::FarFromSlotObjectEndTestFromInit() {
-    return &FlyingRandomBlock::func_ov054_0215bc40;
+    return &FlyingRandomBlock::IsFarFromSlotObject;
 }
 
 inline FlyingRandomBlockCurrentFn FlyingRandomBlock::BumpUpFromDraw() {
@@ -70,14 +70,12 @@ ProcessKindRecord gFlyingRandomBlockRecord = {{CreateFlyingRandomBlock, 0x105, 0
 
 extern "C" const s8 gFlyingRandomContentIndices[2][10] = {{0, 0, 0, 3, 3, 3, 2, 1, 1, 1},
                                                           {0, 0, 3, 3, 4, 4, 4, 4, 1, 1}};
-extern "C" const TileBoundsRecord gFlyingRandomSideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0x18000,
-                                                             0x8000};
+extern "C" const TileBoundsRecord gFlyingRandomSideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0x18000, 0x8000};
 extern "C" const Vec3 gFlyingRandomWallSideBounds = {-1073741824, 0x18000, 0x8000};
 extern "C" const s32 gFlyingRandomHoldTimerStartValues[3] = {0, 0x180, 0x199};
 extern "C" const u8 gFlyingRandomContentKinds[8] = {4, 5, 3, 6, 7, 0, 0, 0};
 extern "C" const TileBoundsRecord gFlyingRandomTopBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0, -65536};
-extern "C" const TileBoundsRecord gFlyingRandomUndersideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0,
-                                                                  0x20000};
+extern "C" const TileBoundsRecord gFlyingRandomUndersideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0, 0x20000};
 
 inline Vector::Vector() {}
 
@@ -636,7 +634,7 @@ BOOL FlyingRandomBlock::IsFarFromPlayerOrMovingAway() {
     return FALSE;
 }
 
-BOOL FlyingRandomBlock::func_ov054_0215bc40() {
+BOOL FlyingRandomBlock::IsFarFromSlotObject() {
     Vector slotObjectPos(GetObjectBySlot(gCurrentSlot)->mPos);
     s32 absDeltaX = mPos.x - slotObjectPos.x;
     if (absDeltaX < 0) {

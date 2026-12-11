@@ -16,8 +16,8 @@
 
 inline Vector::Vector() {}
 
-ProcessKindRecord data_ov025_02141bb8 = {{func_ov025_02140c70, 0x8f, 0xa6}, LoadGessoFiles};
-ProcessKindRecord data_ov025_02141ba0 = {{func_ov025_02140ba4, 0x90, 0xa7}, LoadGessoFiles};
+ProcessKindRecord data_ov025_02141bb8 = {{CreateGessoKind143, 0x8f, 0xa6}, LoadGessoFiles};
+ProcessKindRecord data_ov025_02141ba0 = {{CreateGessoKind144, 0x90, 0xa7}, LoadGessoFiles};
 ProcessKindRecord gGessoRecord = {{CreateGesso, 0x91, 0xa8}, LoadGessoFiles};
 const TileBoundsRecord gGessoUndersideBounds = {0x0, 0x0, 0x8000};
 const TileBoundsRecord gGessoTopBounds = {0x0, 0x0, -0x8000};
@@ -27,11 +27,11 @@ const ColliderParams gGessoColliderParams = {0, 0, 0x8000, 0x8000, 4, 0, 0x83, 0
 const s32 gGessoSegmentHalfWidths[] = {0x8000, 0x4000, 0x4000, 0x4000, 0x4000};
 const s32 gGessoSegmentHalfHeights[] = {0x8000, 0x4000, 0x4000, 0x4000, 0x4000};
 
-Process *func_ov025_02140c70(void) {
+Process *CreateGessoKind143(void) {
     return new Gesso;
 }
 
-Process *func_ov025_02140ba4(void) {
+Process *CreateGessoKind144(void) {
     return new Gesso;
 }
 

@@ -334,7 +334,7 @@ void SetupSoundGroup(s32 groupId, u8 b) {
         if (groupId >= 21) {
             return;
         }
-        func_0200e660(LoadArcGroup(groupId, gSoundHeap));
+        SetStatusBitsIfZero(LoadArcGroup(groupId, gSoundHeap));
         data_ov130_02138598 = b;
         gLoadedGroupId = groupId;
         return;
@@ -363,7 +363,7 @@ void SetupSoundGroupWithOne(s32 groupId) {
     SetupSoundGroup(groupId, 1);
 }
 
-void func_ov130_02122f60(void) {
+void ClearUnreadSoundEngineByte(void) {
     data_ov130_02139630 = 0;
 }
 

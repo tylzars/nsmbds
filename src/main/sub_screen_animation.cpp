@@ -287,7 +287,7 @@ void SubScreenAnimation::EnterFirstPulseState() {
     mTimer = 0x2c;
     mPulseCount = 0;
     mPulseFrames = 0;
-    func_020434d8(&mLevel, 2, 1);
+    ApproachTargetValue2(&mLevel, 2, 1);
     if (mLevel == 2) {
         mUnk_68 = 0x2000;
     }
@@ -300,9 +300,9 @@ void SubScreenAnimation::AdvanceFirstPulse() {
 
     if (mLevel == 1) {
         mTargetAnimation.AdvanceEntryTable();
-    } else if (func_020434d8(&mPulseFrames, 5, 1)) {
+    } else if (ApproachTargetValue2(&mPulseFrames, 5, 1)) {
         mPulseFrames = 0;
-        if (!func_020434d8(&mPulseCount, 8, 1)) {
+        if (!ApproachTargetValue2(&mPulseCount, 8, 1)) {
             if (mPulseCount & 1) {
                 mTargetScale = 0x2000;
             } else {
@@ -310,7 +310,7 @@ void SubScreenAnimation::AdvanceFirstPulse() {
             }
         }
     }
-    if (func_020434d8(&mTimer, 0, 1)) {
+    if (ApproachTargetValue2(&mTimer, 0, 1)) {
         randomValue = AdvanceRandomAndCount() >> 20;
         if (mLevel == 1 && mRoundCount != 0 && (mRoundCount == 1 || randomValue > 0x800)) {
             ResetAnimation();
@@ -352,7 +352,7 @@ inline SubScreenAnimationFn SubScreenAnimation::AdvanceFirstPulseFunc() {
 
 void SubScreenAnimation::EnterSecondPulseState() {
     mIsFirstMarkerShown = 1;
-    if (func_020434d8(&mLevel, 0, 1) != 0) {
+    if (ApproachTargetValue2(&mLevel, 0, 1) != 0) {
         mTargetAnimation.SetupEntryTable(&gAnimationTables, 0, 4, 0x1000, 0);
     } else {
         mUnk_68 = 0x1000;
@@ -367,9 +367,9 @@ void SubScreenAnimation::EnterSecondPulseState() {
 void SubScreenAnimation::AdvanceSecondPulse() {
     if (mLevel == 0) {
         mTargetAnimation.AdvanceEntryTable();
-    } else if (func_020434d8(&mPulseFrames, 5, 1) != 0) {
+    } else if (ApproachTargetValue2(&mPulseFrames, 5, 1) != 0) {
         mPulseFrames = 0;
-        if (func_020434d8(&mPulseCount, 8, 1) == 0) {
+        if (ApproachTargetValue2(&mPulseCount, 8, 1) == 0) {
             if (mPulseCount & 1) {
                 mTargetScale = 0x1000;
             } else {
@@ -377,7 +377,7 @@ void SubScreenAnimation::AdvanceSecondPulse() {
             }
         }
     }
-    if (func_020434d8(&mTimer, 0, 1) != 0) {
+    if (ApproachTargetValue2(&mTimer, 0, 1) != 0) {
         EnterLeaveState();
     }
 }
@@ -398,7 +398,7 @@ void SubScreenAnimation::AdvanceLeave() {
         return;
     }
     if (mLevel == 0) {
-        func_020434d8(&mRoundCount, 2, 1);
+        ApproachTargetValue2(&mRoundCount, 2, 1);
         ResetAnimation();
         return;
     }
@@ -419,7 +419,7 @@ void SubScreenAnimation::DrawSecondMarker() {
 }
 
 void SubScreenAnimation::DrawTarget() {
-    func_020434d8(&mBlinkTimer, 0, 1);
+    ApproachTargetValue2(&mBlinkTimer, 0, 1);
     if (mBlinkTimer & 1) {
         return;
     }

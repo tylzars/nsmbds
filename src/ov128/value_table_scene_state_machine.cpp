@@ -764,10 +764,10 @@ void ValueTableSceneStateMachine::EnterKindThenTouch() {
     mTimer = 180;
     OpenButton(8, gButtonColumn, gButtonRow, -1, -1, 16);
     StartJingle(2);
-    mHandlerFunc = &ValueTableSceneStateMachine::func_ov128_020bc55c;
+    mHandlerFunc = &ValueTableSceneStateMachine::AdvanceTouchThenValueTable2;
 }
 
-void ValueTableSceneStateMachine::func_ov128_020bc55c() {
+void ValueTableSceneStateMachine::AdvanceTouchThenValueTable2() {
     ValueTableScene *liveObject = gLiveObject;
     if (mTimer >= 120) {
         return;

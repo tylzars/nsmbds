@@ -176,7 +176,7 @@ void Kuruma4::AddCrossingRipplesForLines() {
     } while (entry < entriesEnd);
 }
 
-void Kuruma4::func_ov096_02186654() {
+void Kuruma4::RemoveLinesFromList2() {
     Kuruma4Line *entry = mLines;
     Kuruma4Line *entriesEnd = mLines + 4;
     do {
@@ -289,7 +289,7 @@ BOOL Kuruma4::AdvanceHiddenState(s32 funcArgument) {
     if (step == 0) {
         mCurrentFuncStep = step + 1;
         mDrawFunc = &Kuruma4::NopDraw;
-        func_ov096_02186654();
+        RemoveLinesFromList2();
     } else if (step != -1) {
         if ((gFlags & mFlagMask) != 0) {
             SetCurrentFunc(&Kuruma4::AdvanceShownState, 0);

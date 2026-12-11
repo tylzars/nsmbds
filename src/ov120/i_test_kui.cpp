@@ -45,42 +45,42 @@ const s16 gMediumEaseTable[48] = {0x1,  0x2,  0x3,  0x4,  0x5,  0x6,  0x7,  0x8,
                                   0xd,  0xe,  0xf,  0x10, 0x10, 0x11, 0x13, 0x15, 0x19, 0x1d, 0x22,  0x29,
                                   0x30, 0x37, 0x40, 0x4a, 0x54, 0x5e, 0x68, 0x72, 0x7c, 0x86, 0x90,  0x9a,
                                   0xa4, 0xae, 0xb8, 0xc2, 0xcc, 0xd6, 0xe0, 0xea, 0xf4, 0xfe, 0x100, 0x100};
-ProcessKindRecord data_ov120_0218de74 = {{func_ov120_0218d8e0, 0xde, 0x10e}, LoadITestKuiNsbmd};
-ProcessKindRecord data_ov120_0218de8c = {{func_ov120_0218d934, 0xdd, 0x10d}, LoadITestKuiNsbmd};
+ProcessKindRecord data_ov120_0218de74 = {{CreateITestKuiKind222, 0xde, 0x10e}, LoadITestKuiNsbmd};
+ProcessKindRecord data_ov120_0218de8c = {{CreateITestKuiKind221, 0xdd, 0x10d}, LoadITestKuiNsbmd};
 const ColliderParams gITestKuiCase0FirstColliderParams = {0x0, 0xe0000, 0x1d000, 0xd0000, 4,
                                                           0,   0xd1,    0x0,     0x0,     ResolveEnemyOrPlayerContact};
-ProcessKindRecord data_ov120_0218de98 = {{func_ov120_0218d988, 0xdc, 0x10c}, LoadITestKuiNsbmd};
-ProcessKindRecord data_ov120_0218deb0 = {{func_ov120_0218da30, 0xda, 0x10a}, LoadITestKuiNsbmd};
-ProcessKindRecord data_ov120_0218debc = {{func_ov120_0218d9dc, 0xdb, 0x10b}, LoadITestKuiNsbmd};
+ProcessKindRecord data_ov120_0218de98 = {{CreateITestKuiKind220, 0xdc, 0x10c}, LoadITestKuiNsbmd};
+ProcessKindRecord data_ov120_0218deb0 = {{CreateITestKuiKind218, 0xda, 0x10a}, LoadITestKuiNsbmd};
+ProcessKindRecord data_ov120_0218debc = {{CreateITestKuiKind219, 0xdb, 0x10b}, LoadITestKuiNsbmd};
 ProcessKindRecord data_ov120_0218de80 = {{CreateITestKui, 0xdf, 0x10f}, LoadITestKuiNsbmd};
 
 inline Vector::Vector() {}
 
-Process *func_ov120_0218dad8(void) {
+Process *CreateITestKuiKind216(void) {
     return new ITestKui;
 }
 
-Process *func_ov120_0218da84(void) {
+Process *CreateITestKuiKind217(void) {
     return new ITestKui;
 }
 
-Process *func_ov120_0218da30(void) {
+Process *CreateITestKuiKind218(void) {
     return new ITestKui;
 }
 
-Process *func_ov120_0218d9dc(void) {
+Process *CreateITestKuiKind219(void) {
     return new ITestKui;
 }
 
-Process *func_ov120_0218d988(void) {
+Process *CreateITestKuiKind220(void) {
     return new ITestKui;
 }
 
-Process *func_ov120_0218d934(void) {
+Process *CreateITestKuiKind221(void) {
     return new ITestKui;
 }
 
-Process *func_ov120_0218d8e0(void) {
+Process *CreateITestKuiKind222(void) {
     return new ITestKui;
 }
 
@@ -292,7 +292,7 @@ s32 ITestKui::LookupShortEaseReversed(s32 frame) {
     return 0x100000 - (gShortEaseTable[frame] << 12);
 }
 
-s32 ITestKui::func_ov120_0218d230(s32 frame) {
+s32 ITestKui::ComputeLinearDecrease2(s32 frame) {
     return 0x100000 - (0x100000 / mFallingFrameCount) * frame;
 }
 
@@ -435,7 +435,7 @@ void ITestKui::InitCurves() {
     static ITestKuiCurve fallingCurves[3] = {
         {0x6e, &ITestKui::ComputeLinearDecrease},
         {0x1b, &ITestKui::LookupShortEaseReversed},
-        {0xc8, &ITestKui::func_ov120_0218d230},
+        {0xc8, &ITestKui::ComputeLinearDecrease2},
     };
     mRisingFrameCount = risingCurves[mGroupIndex].mFrameCount;
     mRisingCurveFunc = risingCurves[mGroupIndex].mCurveFunc;
@@ -549,6 +549,6 @@ BOOL ITestKui::TryClaimContactFromPlayer(Collider *ownCollider, Collider *otherC
     return FALSE;
 }
 
-ProcessKindRecord data_ov120_0218dea4 = {{func_ov120_0218da84, 0xd9, 0x109}, LoadITestKuiNsbmd};
+ProcessKindRecord data_ov120_0218dea4 = {{CreateITestKuiKind217, 0xd9, 0x109}, LoadITestKuiNsbmd};
 ITestKuiGroup gGroups[3];
-ProcessKindRecord data_ov120_0218dec8 = {{func_ov120_0218dad8, 0xd8, 0x108}, LoadITestKuiNsbmd};
+ProcessKindRecord data_ov120_0218dec8 = {{CreateITestKuiKind216, 0xd8, 0x108}, LoadITestKuiNsbmd};

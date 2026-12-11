@@ -51,7 +51,7 @@ class LivePool {
 public:
     void AdvanceLiveListAndTimer();
     void StartToken(PlaneVector *pos, s16 playerIndex, s16 remainingSigned);
-    void func_ov129_021091d8(PlaneVector *posPtr, s16 playerIndex, s16 amount);
+    void StartFirstFreeSlotAtPosWithAmount2(PlaneVector *posPtr, s16 playerIndex, s16 amount);
     LivePool();
     ~LivePool();
     void StartFirstFreeSlotAtPos(PlaneVector *position, s16 playerIndex);

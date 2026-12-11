@@ -96,8 +96,8 @@ public:
     void AdvanceTimerToStoreBytes();
     void AdvanceMaskSoundByOwnByteThenKind();
     void AdvanceMaskSoundAndKindsByOwnByte();
-    void func_ov129_020babf4();
-    void func_ov129_020bad70();
+    void AdvanceMaskSoundAndKindsByOwnByte2();
+    void EnterSetAllBitsByteThenMaskKinds2();
     void EnterSetStateByteThenMaskSoundKind();
     void func_ov129_020badd4();
     void EnterSetStateByteThenMaskKinds();

@@ -53,7 +53,7 @@ void Bone0KindModel::DrawProjectileModel(ModelProjectile *projectile) {
 
 BOOL ModelProjectile::SetupFifthKind() {
     mKindModelIndex = 4;
-    SetDrawFunc(&ModelProjectile::func_ov010_020e8dc8);
+    SetDrawFunc(&ModelProjectile::DrawFifthKindModelAfterFirstCall);
     SetCurrentFunc(&ModelProjectile::AdvanceFifthKind);
     return TRUE;
 }
@@ -61,7 +61,7 @@ BOOL ModelProjectile::SetupFifthKind() {
 extern "C" const BoundsRect gFifthKindBoundsRect = {0, 0x8000, 0x10000, 0x10000};
 extern "C" const ColliderParams gFifthKindColliderParams = {0, 0, 0x6000, 0x6000, 4, 0, 1, 0, 0, NULL};
 
-BOOL ModelProjectile::func_ov010_020e8dc8() {
+BOOL ModelProjectile::DrawFifthKindModelAfterFirstCall() {
     if (mDrawFuncStep == 0) {
         mDrawFuncStep = mDrawFuncStep + 1;
     } else {

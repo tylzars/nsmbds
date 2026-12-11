@@ -214,9 +214,9 @@ public:
     BOOL DoesAnimationReachListedFrame();
     void CreateCenterEmitters();
     void CreateTrackedEmitterAtBody();
-    void func_ov010_020fe96c();
+    void NopSlotPlayer();
     void CreateEmittersOnSurfaceBitFlip();
-    void func_ov010_020febf8();
+    void NopBeforeLifeRemovedReset();
     void CreateEmitterPairWhenSurfaceIsFar();
     void CreateEmitterPairAtCenterHeight();
     void CreateEmitterPairWhenBelowSurface();
@@ -487,7 +487,7 @@ public:
     BOOL TryStartSlipOnSlideSlope();
     BOOL StartSquatJumpOrSwim();
     void StartSquatRise();
-    void func_ov010_02111f08();
+    void ReadTileBitsAlongScaledSpan();
     BOOL AdvanceGroundPound(s32 startsAtHalt);
     void RefreshGroundPoundFallFlag();
     BOOL StopGroundPoundDive();
@@ -546,7 +546,7 @@ public:
     void StartFindAnimation();
     BOOL AdvanceDeathRiseAndFall();
     void StartDeathRise(s32 useFireJump);
-    BOOL func_ov010_021171fc();
+    BOOL NopAlwaysTrue();
     void StartDeadPose();
     BOOL FollowPath(u16 *pointBitsOut);
     void StartMoveToFirstPathPoint();

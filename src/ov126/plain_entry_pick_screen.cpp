@@ -51,7 +51,7 @@ s32 PlainEntryPickScreen::Release() {
     if (gPickedPlainRecordIndex >= 0) {
         NopPickedPlainRecord(gPickedPlainRecordIndex);
     }
-    func_ov130_02122f60();
+    ClearUnreadSoundEngineByte();
     if (IsKindNumberInOv128Range(gRequestedObjectId) == 0) {
         UnloadArchiveSlot(20);
         UnloadUnloadableArchiveSlotList();

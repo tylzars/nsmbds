@@ -336,10 +336,10 @@ void AdvanceRemoveFromFront(void) {
         return;
     }
     gTimer = 60;
-    gHandlerFunc = func_ov128_020bf008;
+    gHandlerFunc = AdvanceAmountTimerThenFinish2;
 }
 
-void func_ov128_020bf008(void) {
+void AdvanceAmountTimerThenFinish2(void) {
     if (ApproachTargetValue(&gTimer, 0, 1) == 0) {
         return;
     }
@@ -580,11 +580,11 @@ void AmountSlot::AdvanceApproachTargetPos() {
     ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
     PlaneVector distance = ComputePairDifference(&mTargetPos, &mPos.mX);
     if (distance.mX == 0 && distance.mY == 0) {
-        mHandlerFunc = &AmountSlot::func_ov128_020be520;
+        mHandlerFunc = &AmountSlot::AdvanceVerticalMoveThenRemove2;
     }
 }
 
-void AmountSlot::func_ov128_020be520() {
+void AmountSlot::AdvanceVerticalMoveThenRemove2() {
     s32 removalTimerLength = gRemovalTimerLength;
     s32 verticalSpeedFactor = (-((mTimer - (removalTimerLength >> 1)) << 12)) / removalTimerLength - 1536;
     mPos.mY += MUL_FIXED12_ROUNDED(verticalSpeedFactor, 0x4000);

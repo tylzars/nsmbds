@@ -346,11 +346,11 @@ public:
     s32 ClassifyContact();
     BOOL ApplyFourthKindContact();
     BOOL AdvanceFourthKind();
-    BOOL func_ov010_020e8904();
+    BOOL DrawFourthKindModelAfterFirstCall();
     BOOL SetupFourthKind();
     BOOL ApplyFifthKindContact();
     BOOL AdvanceFifthKind();
-    BOOL func_ov010_020e8dc8();
+    BOOL DrawFifthKindModelAfterFirstCall();
     BOOL SetupFifthKind();
 
     /* 04 */ ModelProjectileFn mDrawFunc;
@@ -727,17 +727,17 @@ public:
     void AdvanceSmallOrbitTopRight();
     void AdvanceSmallOrbitBottomLeft();
     void AdvanceSmallOrbitBottomRight();
-    void func_ov010_020eb8c4();
+    void RaiseOneAndStartRiseThenLower();
     void AdvanceOrbitTopLeft(s32 radius, s32 angleFactor);
     void AdvanceOrbitTopRight(s32 radius, s32 angleFactor);
     void AdvanceOrbitBottomRight(s32 radius, s32 angleFactor);
     void AdvanceOrbitBottomLeft(s32 radius, s32 angleFactor);
-    void func_ov010_020ef6d8();
-    void func_ov010_020efa74();
-    void func_ov010_020efd10();
-    void func_ov010_020f00d0();
-    BOOL func_ov010_020f0348();
-    BOOL func_ov010_020f04ec();
+    void StartLowerThenRiseSegment();
+    void StartLowerThenRiseSegmentLeft();
+    void StartRiseThenLowerSegment();
+    void StartRiseThenLowerSegmentLeft();
+    BOOL StartLowerSegmentIfTileMatches();
+    BOOL StartRiseSegmentIfTileMatches();
     void AdvanceFall();
     void NopHandler();
     void StartLargeOrbitTopLeft();

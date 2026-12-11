@@ -583,7 +583,7 @@ void Chorotank::AdvanceDefeatFog() {
     } else if (mCurrentFuncStep == -1) {
         mDefeatFogRunning = 0;
         mScrollLimitTracker.Halt();
-        func_02021f30();
+        ClearSecondManagerPolygonAttrBits();
         mFogState = 0;
     } else {
         mTireCollider.RefreshBounds();
@@ -602,7 +602,7 @@ void Chorotank::AdvanceDefeatFog() {
             if (mFogStartTimer == 0) {
                 mFogPulseStarted = 1;
                 mFogPulseTimer = 6;
-                func_02021f58(0x8000);
+                SetSecondManagerPolygonAttrBits(0x8000);
                 StartSoundId(SE_EMY_BOSS_DEATH, &mPos);
             }
         } else if (mFogState == 1) {

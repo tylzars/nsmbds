@@ -37,7 +37,7 @@ public:
     BOOL AdvanceUntilFirstTimerEnds();
     BOOL IsNearestInRangeWithTopContact();
     BOOL RequestEndIfOutsideEndBounds();
-    void func_ov036_0214302c();
+    void NopDonketu();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(DonketuFn *newFuncEntry);
     static DonketuFn AdvanceJumpUntilGroundFunc();

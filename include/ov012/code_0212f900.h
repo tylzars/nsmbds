@@ -66,7 +66,7 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceDefaultFunc();
-    BOOL func_ov012_02130dc0();
+    BOOL NopAlwaysFalse();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(YajirusiFn *newFuncEntry);
 

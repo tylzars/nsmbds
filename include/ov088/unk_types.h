@@ -131,7 +131,7 @@ public:
     BOOL AdvanceShownState(s32 a);
     BOOL AdvanceHiddenState(s32 a);
     void AddLinesToList();
-    void func_ov088_0217eeb4();
+    void RemoveLinesFromList2();
     void UpdateLineOffsets();
     void DrawAtFourOffsets();
     void UpdateLinePointsFromOwner();

@@ -138,7 +138,7 @@ s32 LobbyKindScreen::DrawObject() {
 
 s32 LobbyKindScreen::Release() {
     if (gRequestedObjectId == 0x148) {
-        func_ov130_02122f60();
+        ClearUnreadSoundEngineByte();
     }
     return 1;
 }

@@ -59,7 +59,7 @@ MultiFlyerShotSceneFn gMultiBonusStateAdvanceFuncs[3] = {&MultiFlyerShotScene::S
                                                          &MultiFlyerShotScene::AdvanceFollowFlyer,
                                                          &MultiFlyerShotScene::AdvanceFloatAwayThenAddBonus};
 MultiFlyerShotSceneFn gMultiFlyerMarkerStateAdvanceFuncs[2] = {&MultiFlyerShotScene::FollowFlyerAndRefreshTilt,
-                                                               &MultiFlyerShotScene::func_ov129_020f1700};
+                                                               &MultiFlyerShotScene::FollowFlyerAndRefreshTilt2};
 const u8 gBonusPuffImageIndices[8] = {2, 0, 1, 3, 6, 4, 5, 7};
 const u16 gContactSparkImageFrameCounts[4] = {8, 3, 2, 2};
 const u8 gContactSparkImageIndices[4] = {2, 0, 1, 2};
@@ -1767,7 +1767,7 @@ void MultiFlyerShotScene::FollowFlyerAndRefreshTilt(s32 markerIndex) {
     RefreshTiltEaseState(markerIndex);
 }
 
-void MultiFlyerShotScene::func_ov129_020f1700(s32 markerIndex) {
+void MultiFlyerShotScene::FollowFlyerAndRefreshTilt2(s32 markerIndex) {
     AdvanceTiltEase(markerIndex);
     s32 idx = mFlyerMarkers[markerIndex].mFlyerIndex;
     mFlyerMarkers[markerIndex].mPosX = mFlyers[idx].mPosX;

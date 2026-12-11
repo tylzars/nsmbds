@@ -392,7 +392,7 @@ void RouletteScreen::RefreshSubScreenScroll() {
     }
 }
 
-u8 func_ov130_0212f084(void) {
+u8 GetRouletteNumber(void) {
     return data_ov130_0213acb4;
 }
 

@@ -122,7 +122,7 @@ void ResetMenuArchivesAndSound(void) {
     UnloadArchiveSlotsLoadedFromFile();
     StopMusic(0);
     StopAndStartOutputEffect();
-    func_ov130_02122f60();
+    ClearUnreadSoundEngineByte();
     SetMenuLevel(0);
     gIsSoundGroupSetUp = 0;
 }

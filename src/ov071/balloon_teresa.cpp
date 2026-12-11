@@ -144,7 +144,7 @@ void BalloonTeresa::AdvanceImageSequence() {
     }
 }
 
-void BalloonTeresa::func_ov071_02177194() {
+void BalloonTeresa::SkipApproachIfSeqVariablePositive() {
     if (data_02088b94[2] > 0) {
         mIsApproachSkipped = 1;
         mUnk_58c = 0;
@@ -800,7 +800,7 @@ BOOL BalloonTeresa::AdvanceNormalState() {
     if (mKind != 0) {
         AdvanceCurrentFuncOrDefault();
     } else {
-        func_ov071_02177194();
+        SkipApproachIfSeqVariablePositive();
         if (mRotateTimer != 0) {
             mRotateTimer--;
         }

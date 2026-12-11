@@ -219,7 +219,7 @@ void CourseScene::InitUpperFileIdSetup() {
         } while (zoomSlot < 2);
     }
     gTileMapView->ApplyRectsAndRefreshSlots();
-    func_ov010_020f9a38();
+    ClearShakesWrapper2();
     ResetToonTable();
     s32 refreshSlot;
     for (refreshSlot = 0; refreshSlot < 2; refreshSlot++) {

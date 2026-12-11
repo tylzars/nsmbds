@@ -70,7 +70,7 @@ s32 AdvanceRandomAndSetCallerShifted(void) {
     return (AdvanceRandomState(&gByteExchangeRandomState.mStateWord) & 0x7fffffff) >> 19;
 }
 
-BOOL func_0200e660(s32 a) {
+BOOL SetStatusBitsIfZero(s32 a) {
     if (a != 0) {
         return TRUE;
     }

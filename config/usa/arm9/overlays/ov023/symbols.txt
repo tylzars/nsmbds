@@ -52,7 +52,7 @@ _ZN6FSnake14SetCurrentFuncEMS_FiiEi kind:function(arm,size=0xe4) addr:0x0213e6bc
 _ZN6FSnake30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x118) addr:0x0213e7a0
 _Z15LoadFSnakeFilesv kind:function(arm,size=0x54) addr:0x0213e8b8
 _Z12CreateFSnakev kind:function(arm,size=0xe8) addr:0x0213e90c
-_Z19func_ov023_0213e9f4v kind:function(arm,size=0xe8) addr:0x0213e9f4
+_Z18CreateSecondFSnakev kind:function(arm,size=0xe8) addr:0x0213e9f4
 gSanboAngleYTargetBySign kind:data(any) addr:0x0213eadc
 gSanboTopBounds kind:data(any) addr:0x0213eae0
 gSanboSideBounds kind:data(any) addr:0x0213eaec

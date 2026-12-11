@@ -10,4 +10,4 @@ void NopCourseScene(void);
 
 BOOL LoadHammerBrosFilesAndTexPlttBase(void);
 Process *CreateHammerBros(void);
-void func_ov054_0215e3a4(void);
+void ReleaseFilesAndCombineCourseBits(void);

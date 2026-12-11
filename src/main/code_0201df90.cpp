@@ -212,7 +212,7 @@ void SetFlatItemIndexAndEntryId(u8 entryId, s32 itemHandle) {
     gEntryId = entryId;
 }
 
-void func_0201e808(u8 a) {
+void SetCurrentSlotValuesAndFlatItem(u8 a) {
     data_ov000_020cbfc0[gCurrentSlot] = 2;
     data_ov000_020cbfc4[gCurrentSlot] = a;
     gFlatItemIndex = gCurrentFlatItemIndex;

@@ -105,7 +105,7 @@ s32 RibbonScene::TryInitOnCreate() {
 }
 
 inline RibbonScene::RibbonScene() {
-    mSideBlink.func_ov128_020ecba0();
+    mSideBlink.ClearActiveAndShown2();
 }
 
 void RibbonScene::ResetForStartCode(s32 startCode) {
@@ -676,7 +676,7 @@ void StackedNumberPopup::Draw() {
     DrawNumberUncapped(mPos.mX >> 12, mPos.mY >> 12, mNumber, -1, -1, 0, 0);
 }
 
-void SideBlink::func_ov128_020ecba0() {
+void SideBlink::ClearActiveAndShown2() {
     mIsActive = 0;
     mIsShown = 0;
 }

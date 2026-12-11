@@ -27,7 +27,7 @@ public:
     virtual s32 AdvanceOnExecute();
     void RequestEndIfNoPlayerInZone();
     BOOL AdvanceCreateWhileInRect();
-    void func_ov066_02175d78(ReactiveObject *childObject);
+    void SetChildFlagIfNotNull(ReactiveObject *childObject);
     void CreateChildWhenAbsentAndTimerEnds(SlotPlayer *player, s32 slotIndex);
     ReactiveObjectCreationView *CreateChildAtRightEdge(SlotPlayer *player);
     BOOL IsInsideRect(SlotPlayer *slotPlayer);

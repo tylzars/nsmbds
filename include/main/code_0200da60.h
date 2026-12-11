@@ -47,7 +47,7 @@ s32 GetOverlayIdForHighKind(s32 kindNumber);
 void NopAfterInitGlobalDefaults(void);
 void UpdateEndFadeRequest(void);
 void ClearEndFadeRequestAndNotifyHook(void);
-BOOL func_0200e660(s32 a);
+BOOL SetStatusBitsIfZero(s32 a);
 s32 AdvanceRandomAndSetCallerShifted(void);
 u32 AdvanceRandomAndSetCaller(void);
 

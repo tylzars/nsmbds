@@ -57,7 +57,7 @@ public:
 
 Process *CreateMagKiller();
 Process *CreateKiller();
-void func_ov042_0214b024(ObjRotCannon *column, SlotPlayer *touchingObject);
+void FlagSideContactAndFallOnGiant(ObjRotCannon *column, SlotPlayer *touchingObject);
 void FlagContactAndFallOnGiant(ObjRotCannon *column, SlotPlayer *touchingObject);
 
 extern const s16 gObjRotCannonYawByFacing[2];

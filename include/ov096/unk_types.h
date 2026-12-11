@@ -62,7 +62,7 @@ public:
     void FlushBufferAndDrawWithModel();
     void NopDraw();
     void AddLinesToList();
-    void func_ov096_02186654();
+    void RemoveLinesFromList2();
     void AddCrossingRipplesForLines();
     BOOL IsAnyLineSideOnTileBit();
     BOOL TryGetRiderLineAngle(s16 *angleOut);

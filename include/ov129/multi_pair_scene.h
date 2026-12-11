@@ -72,7 +72,7 @@ public:
     void AdvanceCards();
     void AdvanceCardSlideOff(s32 cardIndex);
     void AdvanceCardClose(s32 cardIndex);
-    void func_ov129_020eb320(s32 cardIndex);
+    void NopCardStateHandler2(s32 cardIndex);
     void AdvanceCardOpenThenHideMarkers(s32 cardIndex);
     void AdvanceCardUntilPressed(s32 cardIndex);
     void NopCardStateHandler(s32 cardIndex);

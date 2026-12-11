@@ -14,11 +14,11 @@ class ScrollEdgeMarker;
 
 Process *CreateTimedBump(void);
 Process *CreateAttributeRectMarker(void);
-Process *func_ov010_020d5ac4(void);
+Process *CreateAttributeRectMarkerKind271(void);
 Process *CreateAttributeEdgeMarker(void);
 Process *CreateAttributeEdgeMarkerLeft(void);
 Process *CreateAttributeEdgeRowMarker(void);
-Process *func_ov010_020d6140(void);
+Process *CreateAttributeEdgeRowMarkerKind283(void);
 Process *CreateAttributeEdgeRowMarkerRight(void);
 Process *CreateAttributeEdgeRowMarkerLeft(void);
 Process *CreateScrollZoneMarker(void);

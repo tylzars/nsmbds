@@ -440,7 +440,7 @@ BOOL ApproachTargetValueHalfword(s16 *value, s32 target, s32 amount) {
     return FALSE;
 }
 
-BOOL func_020434d8(s32 *value, s32 target, s32 amount) {
+BOOL ApproachTargetValue2(s32 *value, s32 target, s32 amount) {
     if (amount != 0) {
         if (*value > target) {
             amount = -amount;

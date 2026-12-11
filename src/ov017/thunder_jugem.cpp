@@ -398,7 +398,7 @@ void ThunderJugem::AdvanceFogTable() {
             mFogPulseTimer = 12;
             mFogState = THUNDER_JUGEM_FOG_STATE_PULSE;
             mUnk_5a9 = 0;
-            func_02021f58(0x8000);
+            SetSecondManagerPolygonAttrBits(0x8000);
             break;
         case THUNDER_JUGEM_FOG_STATE_PULSE:
             if (mFogDirection == 1) {

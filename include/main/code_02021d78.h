@@ -6,12 +6,12 @@ struct ParticleEmitter;
 class Vector;
 
 void SkipNextEmitterAdvance(void);
-void func_02021f30(void);
-void func_02021f58(s32 a);
+void ClearSecondManagerPolygonAttrBits(void);
+void SetSecondManagerPolygonAttrBits(s32 a);
 u32 KeepOrAddEmitterEntryEx(u32 handle, u32 emitterIndex, Vector &position, s16 *optionalHalfwords, s32 *optionalWord,
                             s16 *optionalHalfword, s16 *g, s32 *keeper);
 void SetEmitterHalfwordByHandle(u32 handle, u16 b);
-void func_02022008(u32 handle, s32 b);
+void SetEmitterWordByHandle(u32 handle, s32 b);
 BOOL TryStopEmitInSecondManager(u32 handle);
 BOOL TryStopEmitByHandle(u32 handle);
 ParticleEmitter *FindEmitterByHandle(u32 handle);

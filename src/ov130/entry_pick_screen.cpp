@@ -366,7 +366,7 @@ s32 EntryPickScreen::AdvanceOnExecute() {
         }
         AdvanceRandomState(&gTickSeededRandomState.mStateWord);
         AdvanceRandomAndSetCaller();
-        func_ov130_02130ef4();
+        NopAfterRandomAdvance();
         UpdateEntrySelection();
         UpdateCellPick();
         OpenBackMenuIfBackPressed();
@@ -379,7 +379,7 @@ s32 EntryPickScreen::AdvanceOnExecute() {
 
 s32 EntryPickScreen::DrawObject() {
     if (mIsBackMenuOpen == 1) {
-        func_ov130_02131080();
+        DrawMenuWrapper2();
     } else if (mIsMenuOpenWithSavedPalettes == 1) {
         DrawMenuWrapper();
     } else {
@@ -394,7 +394,7 @@ s32 SubBgControlWriter::UpdateOnVBlank() {
     return 1;
 }
 
-u8 EntryPickScreen::func_ov130_02131080() {
+u8 EntryPickScreen::DrawMenuWrapper2() {
     return mPopupMenu.DrawMenu();
 }
 
@@ -447,7 +447,7 @@ void EntryPickScreen::ClearTimerAndPrintEntryMessage(s32 entryIndex) {
 
 inline EntryPickScreen::~EntryPickScreen() {}
 
-void EntryPickScreen::func_ov130_02130ef4() {}
+void EntryPickScreen::NopAfterRandomAdvance() {}
 
 void EntryPickScreen::LoadSubBgPalettes() {
     s32 rowIndex;

@@ -160,8 +160,8 @@ s32 PickedEntryScreen::TryInitOnCreate() {
                 mIncreaseNumberButton.InitNumberAdjustButton(1);
                 mDecreaseNumberButton.InitNumberAdjustButton(0);
             }
-            mNumberCaption.ResetForNumber(func_ov130_0212f084());
-            mTensNumber.ResetForNumber(func_ov130_0212f084());
+            mNumberCaption.ResetForNumber(GetRouletteNumber());
+            mTensNumber.ResetForNumber(GetRouletteNumber());
             mProceedButton.InitProceedButton();
             if (gPickedLevelImageGroupPlusOne != 0) {
                 mIncreaseLevelButton.InitLevelAdjustButton(1);
@@ -603,9 +603,9 @@ void PickedEntryScreen::DrawValueDigitsAndImages() {
 
 u8 LookupRemainingCountForRank(s32 rank) {
     if (rank >= gPresentParticipantCount - 1) {
-        return gRemainingCountTable[func_ov130_0212f084() * 4 + 3];
+        return gRemainingCountTable[GetRouletteNumber() * 4 + 3];
     }
-    return gRemainingCountTable[rank + func_ov130_0212f084() * 4];
+    return gRemainingCountTable[rank + GetRouletteNumber() * 4];
 }
 
 CountColumn::CountColumn() {}

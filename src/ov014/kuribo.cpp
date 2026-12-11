@@ -652,7 +652,7 @@ void Kuribo::AdvanceFogTable() {
             mFogPulseTimer = 6;
             mFogState = KURIBO_FOG_STATE_PULSE_FOG;
             mUnk_7d9 = 0;
-            func_02021f58(0x8000);
+            SetSecondManagerPolygonAttrBits(0x8000);
             break;
         case KURIBO_FOG_STATE_PULSE_FOG: {
             if (mFogPulseDirection == KURIBO_FOG_PULSE_RAISE) {

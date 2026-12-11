@@ -718,7 +718,7 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
     BOOL IsFarFromPlayer();
-    BOOL func_ov054_0215bc40();
+    BOOL IsFarFromSlotObject();
     BOOL IsFarFromPlayerOrMovingAway();
     BOOL IsReadyToEnd();
     BOOL TryStartStrike(s32 strikeCode);

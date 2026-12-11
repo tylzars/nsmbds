@@ -47,7 +47,7 @@ public:
     void DrawLatestValueCentered();
     void AdvanceTouchThenValueTable();
     void EnterOverridableKindThenTouch();
-    void func_ov128_020bc55c();
+    void AdvanceTouchThenValueTable2();
     void EnterKindThenTouch();
     void AdvanceValueTableShowKindThenTouch();
     void EnterValueTable();
@@ -110,7 +110,7 @@ public:
     void StartMoveToCorner(PlaneVector *startPos);
     void AdvanceToTargetAddAmountAndRemove();
     void StartAddToAmount();
-    void func_ov128_020be520();
+    void AdvanceVerticalMoveThenRemove2();
     void AdvanceApproachTargetPos();
     void StartRemovalFromCorner();
     void AdvanceVerticalMoveThenRemove();
@@ -1154,7 +1154,7 @@ public:
     void InitInThreeColumnGrid(s32 chainIndex);
     void AdvanceTargetAngleToRandomPoint();
     void InitRandomPositions(s32 a);
-    void func_ov128_020d3500();
+    void WrapRowAtEdges2();
     void InitRowWithRandomTargetAngle(s32 chainIndex);
     void AdvanceHeadAngleToTargetAngle();
     void InitAtAlternatingSide(s32 chainIndex);

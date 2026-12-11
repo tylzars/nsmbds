@@ -5,7 +5,7 @@
 class Process;
 
 BOOL LoadVPakkunFiles(void);
-Process *func_ov032_021436ac(void);
+Process *CreateVPakkunKind26(void);
 Process *CreateVPakkun(void);
-Process *func_ov032_0214377c(void);
-Process *func_ov032_021437e4(void);
+Process *CreateVPakkunKind24(void);
+Process *CreateVPakkunKind23(void);

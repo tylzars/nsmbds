@@ -20,10 +20,11 @@
 inline Vector::Vector() {}
 
 const s16 gBurner1x6AngleZByDirection[4] = {0, -0x8000, 0x4000, -0x4000};
-const ColliderParams gBurner1x6ColliderParams[4] = {{0x38000, 0, 0x30000, 0x5000, 4, 0, 1, 0, 0, func_ov101_02186ac4},
-                                                    {-0x38000, 0, 0x30000, 0x5000, 4, 0, 1, 0, 0, func_ov101_02186ac4},
-                                                    {0, 0x38000, 0x5000, 0x30000, 4, 0, 1, 0, 0, func_ov101_02186ac4},
-                                                    {0, -0x38000, 0x5000, 0x30000, 4, 0, 1, 0, 0, func_ov101_02186ac4}};
+const ColliderParams gBurner1x6ColliderParams[4] = {
+    {0x38000, 0, 0x30000, 0x5000, 4, 0, 1, 0, 0, Burner1x6ContactCallback},
+    {-0x38000, 0, 0x30000, 0x5000, 4, 0, 1, 0, 0, Burner1x6ContactCallback},
+    {0, 0x38000, 0x5000, 0x30000, 4, 0, 1, 0, 0, Burner1x6ContactCallback},
+    {0, -0x38000, 0x5000, 0x30000, 4, 0, 1, 0, 0, Burner1x6ContactCallback}};
 const Unk0218738c gBurner1x6OffsetByDirection[4] = {{0x8000, 0, 0}, {-0x8000, 0, 0}, {0, 0x8000, 0}, {0, -0x8000, 0}};
 const s16 gBurner1x6EmitterDirections[4][3] = {{0x1000, 0, 0}, {-0x1000, 0, 0}, {0, 0x1000, 0}, {0, -0x1000, 0}};
 const BoundsRecord gBurner1x6BoundsRecord = {-0x8000, 0x8000, 0x8000, -0x8000, 0, 0, 0};
@@ -41,7 +42,7 @@ BOOL LoadBurner1x6Files(void) {
     return TRUE;
 }
 
-void func_ov101_02186ac4(Collider *ownCollider, Collider *otherCollider) {
+void Burner1x6ContactCallback(Collider *ownCollider, Collider *otherCollider) {
     ReactiveObject *ownOwner = (ReactiveObject *) ownCollider->mOwner;
     ReactiveObject *otherOwner = (ReactiveObject *) otherCollider->mOwner;
     BOOL v3 = otherOwner->mGroup == 1;
@@ -50,7 +51,7 @@ void func_ov101_02186ac4(Collider *ownCollider, Collider *otherCollider) {
     }
 }
 
-s8 func_ov101_02186ab4(u32 initWord) {
+s8 GetDirectionFromCreationParam2(u32 initWord) {
     return initWord & 3;
 }
 
@@ -58,7 +59,7 @@ Burner1x6::Burner1x6() {
     Burner1x6Fn v1 = 0;
     mCurrentFunc = v1;
     mPrevFunc = v1;
-    mDirection = func_ov101_02186ab4(mCreationParam);
+    mDirection = GetDirectionFromCreationParam2(mCreationParam);
 }
 
 Burner1x6::~Burner1x6() {}

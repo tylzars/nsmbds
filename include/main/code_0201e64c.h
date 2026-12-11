@@ -38,7 +38,7 @@ Path *FindPathById(u8 pathId);
 void RequestFadeOutAndEnableSubScreen(s32 objectId, u32 objectArgument);
 
 u32 StopSeqAndRequestEntryFadeOut(void);
-void func_0201e808(u8 a);
+void SetCurrentSlotValuesAndFlatItem(u8 a);
 void SetFlatItemIndexAndEntryId(u8 entryId, s32 itemHandle);
 void SetFlatItemIndexAndEntryIdFromEntry(CourseEntry *entry);
 u32 ResolveEntryAtPositionForSlot(s32 positionX, s32 positionY, s32 slot);

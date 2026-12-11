@@ -1653,7 +1653,7 @@ BOOL BossPackun::AdvanceDefeatFog(s32 funcArgument) {
                     mFogRampRemaining = 6;
                     mStep = BOSS_PACKUN_DEFEAT_FOG_STEP_RAMP_FOG_PULSES;
                     mFogFrames = 0;
-                    func_02021f58(0x8000);
+                    SetSecondManagerPolygonAttrBits(0x8000);
                 }
                 break;
             case BOSS_PACKUN_DEFEAT_FOG_STEP_RAMP_FOG_PULSES:
@@ -1720,7 +1720,7 @@ BOOL BossPackun::AdvanceDefeatFog(s32 funcArgument) {
                     CreateSecondEmitterAt(3, shiftedAnchorPos);
                     CreateSecondEmitterAt(4, shiftedAnchorPos);
                     CreateSecondEmitterAt(5, shiftedAnchorPos);
-                    func_02021f30();
+                    ClearSecondManagerPolygonAttrBits();
                     RequestEndAndAdjustEntry(1);
                 }
                 break;

@@ -14,10 +14,10 @@
 
 inline Vector::Vector() {}
 
-ProcessKindRecord data_ov010_021246d4 = {{func_ov010_020d5ac4, 0x10f, 0x117}, 0};
+ProcessKindRecord data_ov010_021246d4 = {{CreateAttributeRectMarkerKind271, 0x10f, 0x117}, 0};
 ProcessKindRecord gAttributeRectMarkerRecord = {{CreateAttributeRectMarker, 0x10e, 0x116}, 0};
 
-Process *func_ov010_020d5ac4(void) {
+Process *CreateAttributeRectMarkerKind271(void) {
     return new AttributeRectMarker();
 }
 

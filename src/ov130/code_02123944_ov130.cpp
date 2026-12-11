@@ -69,7 +69,7 @@ ReferenceCountedFile *SetFileIdGlobalAndReturnFile(ReferenceCountedFile *referen
     return referenceCountedFile;
 }
 
-BOOL func_ov130_02124a40(ReferenceCountedFile *referenceCountedFile) {
+BOOL NopAlwaysTrueAfterResSetup(ReferenceCountedFile *referenceCountedFile) {
     return TRUE;
 }
 
@@ -77,7 +77,7 @@ NNSG3dResFileHeader *AcquireFileHeaderWithResSetup(ReferenceCountedFile *referen
     NNSG3dResFileHeader *fileHeader = (NNSG3dResFileHeader *) AcquireFileReference(referenceCountedFile);
     if (referenceCountedFile->mReferenceCount == 1 && fileHeader != NULL) {
         NNS_G3dResDefaultSetup((u32 *) fileHeader);
-        func_ov130_02124a40(referenceCountedFile);
+        NopAlwaysTrueAfterResSetup(referenceCountedFile);
     }
     return fileHeader;
 }
@@ -87,7 +87,7 @@ void *func_ov130_021249ec(void *file, u32 fileId) {
     return file;
 }
 
-ReferenceCountedFile *func_ov130_021249d8(ReferenceCountedFile *referenceCountedFile) {
+ReferenceCountedFile *SetFileIdGlobalAndReturnFile2(ReferenceCountedFile *referenceCountedFile) {
     SetFileIdGlobal(referenceCountedFile);
     return referenceCountedFile;
 }

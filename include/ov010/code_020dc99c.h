@@ -201,7 +201,7 @@ void ResolveHorizontalSideContact(HorizontalMover *mover, SlotPlayer *other);
 void ResolveHorizontalUndersideContact(HorizontalMover *mover, ReactiveObject *other);
 void ResolveHorizontalTopContact(HorizontalMover *mover, ReactiveObject *other);
 Process *CreateHorizontalMover(void);
-Process *func_ov010_020ddd38(void);
+Process *CreateHorizontalMoverKind166(void);
 BOOL LoadKoopaTroopaObjVramFiles(void);
 
 void DrawNinePartQuad(TextureHolder *holders, Vector *pos);

@@ -192,7 +192,7 @@ void *LoadCompressedFileToHeap(u32 fileId) {
 }
 
 void ExitThreadWithFunctionName(const char *functionName) {
-    if (func_0200e660(0) == 0) {
+    if (SetStatusBitsIfZero(0) == 0) {
         return;
     }
     data_02085cf8 = (u32) functionName;

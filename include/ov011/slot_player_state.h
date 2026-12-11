@@ -208,7 +208,7 @@ public:
     void ApplyMaterialTextureIdsIfFlagSet();
     void ClearInvincibleDrawFlag();
     void SetInvincibleDrawFlag();
-    void func_ov011_0212b9a8();
+    void NopAfterTryRequestAllowedPower();
     BOOL TryRequestPower(s32 power);
     BOOL TryRequestAllowedPower(s32 requestedPower);
     void StartPowerTimerByPower();
@@ -233,7 +233,7 @@ public:
     BOOL IsJumpKeyDown();
     BOOL IsJumpKeyPressed();
     BOOL IsProjectileKeyPressed();
-    BOOL func_ov011_0212c67c();
+    BOOL IsCarryKeyPressedSettingTwo();
     BOOL IsCarryKeyDownSettingTwo();
     BOOL IsCarryKeyPressedSettingOneOrTwo();
     BOOL IsCarryKeyDownSettingOneOrTwo();

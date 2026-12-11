@@ -23,7 +23,7 @@ static inline BOOL func_ov020_021316a8_inline(s32 value, s32 comparedValue) {
     return FALSE;
 }
 
-Process *func_ov020_02132718() {
+Process *CreateFirstPickupCoin() {
     return new PickupCoin;
 }
 
@@ -570,7 +570,7 @@ const ColliderParams gPickupCoinColliderParams = {0, 0xd000, 0xc000, 0xf000, 6,
 PickupCoinFn gCreatePlacedCoinsFuncEntry = &PickupCoin::AdvanceCreatePlacedCoinsState;
 const s32 gUnlaunchedVelocityXByFacing[] = {0x1000, -0x1000};
 PickupCoinFn gPlacedCoinFuncEntry = &PickupCoin::AdvancePlacedCoinState;
-ProcessKindRecord gFirstPickupCoinRecord = {{func_ov020_02132718, 0x21, 0x2e}, 0};
+ProcessKindRecord gFirstPickupCoinRecord = {{CreateFirstPickupCoin, 0x21, 0x2e}, 0};
 PickupCoinFn gDroppedCoinFuncEntry = &PickupCoin::AdvanceDroppedCoinState;
 const s32 gExtraVelocityXByFacing[] = {0x1c00, -0x1c00};
 const s32 gLaunchedVelocityXByFacing[] = {0x1400, -0x1400};

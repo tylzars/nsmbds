@@ -23,4 +23,4 @@ extern TileContact gModelProjectileContact;
 
 Process *CreateCountdownTimer(void);
 
-Process *func_ov010_020e933c(void);
+Process *CreateKind22(void);

@@ -46,7 +46,7 @@ void ReleaseOverlaysAndSlotFilesBothSets(void) {
     ReleaseAllSlotFilesInBothSets();
 }
 
-void func_ov054_0215e3a4(void) {
+void ReleaseFilesAndCombineCourseBits(void) {
     NopCourseScene();
     LoadOrReleaseOverlaysByRowValues((u8 *) gCourseTables[13], 0);
     ReleaseAllSlotFiles(gAlternateFileSlots, 0x80);

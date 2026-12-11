@@ -105,7 +105,7 @@ BOOL LoadFileAndResetNextZIndex(void);
 
 Process *CreateVerticalQuadMover(void);
 Process *CreateHorizontalQuadMover(void);
-Process *func_ov010_020dc5e0(void);
+Process *CreateHorizontalQuadMoverKind162(void);
 BOOL LoadNinePartQuadFilesWrapper(void);
 
 void LoadNinePartQuadFiles(void);

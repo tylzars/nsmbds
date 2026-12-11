@@ -140,7 +140,7 @@ public:
     BOOL IsObjectInConfineRect(ReactiveObject *reactiveObject);
     BOOL TryFinishRotation();
     BOOL IsInsideViewBounds();
-    void func_ov071_02177194();
+    void SkipApproachIfSeqVariablePositive();
     void AdvanceImageSequence();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(BalloonTeresaFn *newFuncEntry);

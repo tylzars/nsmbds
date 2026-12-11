@@ -15,7 +15,7 @@
 
 inline Vector::Vector() {}
 
-Process *func_ov023_0213e9f4() {
+Process *CreateSecondFSnake() {
     return new FSnake;
 }
 
@@ -162,7 +162,7 @@ void FSnake::RemoveTrailCollidersWrapper() {
     RemoveTrailColliders();
 }
 
-ProcessKindRecord gSecondFSnakeRecord = {{func_ov023_0213e9f4, 0x6a, 0x7a}, LoadFSnakeFiles};
+ProcessKindRecord gSecondFSnakeRecord = {{CreateSecondFSnake, 0x6a, 0x7a}, LoadFSnakeFiles};
 const TileBoundsRecord gFSnakeZeroBoundsRecord = {0, 0, 0};
 const s32 gHopVelocityYByRandomBit[2] = {0x2000, 0x2800};
 

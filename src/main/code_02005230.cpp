@@ -325,7 +325,7 @@ BOOL GetStartupScreenValue(void) {
     return data_02085994;
 }
 
-void func_0200562c(u32 a) {
+void SetStartupUnreadValue(u32 a) {
     data_0208598c = a;
 }
 

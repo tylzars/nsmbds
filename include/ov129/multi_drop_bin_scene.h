@@ -214,7 +214,7 @@ public:
     static const MultiDropBinSceneIndexFn &GetAdvanceActorCycleThenTimer();
     static const MultiDropBinSceneIndexFn &GetAdvanceDropTimerThenFall();
     static const MultiDropBinSceneIndexFn &GetAdvanceDropFallThroughRows();
-    s32 func_ov129_020dc130();
+    s32 NopAlwaysZero();
     void RefreshLocalButtonFlag();
     void AdvanceButtons();
     void ShowButtons();

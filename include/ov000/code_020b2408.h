@@ -488,7 +488,7 @@ public:
     void ReplaceFourHighTileValuesAtRandom(TileRectWriter *writer);
     void ReplaceFourTileValuesAtRandom(TileRectWriter *writer);
     void ReplaceThreeTileValuesAtRandom(TileRectWriter *writer);
-    void func_ov000_020b5810(TileRectWriter *writer);
+    void ReplaceSixTileValuesAtRandom2(TileRectWriter *writer);
     void ReplaceTileFromViewTableAtRandom(TileRectWriter *writer);
     void ReplaceSixAndHighTileValuesAtRandom(TileRectWriter *writer);
     void ReplaceSixTileValuesAtRandom(TileRectWriter *writer);

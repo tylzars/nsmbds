@@ -63,7 +63,7 @@ s32 AllocTextureOffsetFromEndCallback(s32 size) {
     return offset;
 }
 
-void func_020232bc(ReactiveObject *reactiveObject, Vector *position) {
+void RefreshRectIdAtWrapper(ReactiveObject *reactiveObject, Vector *position) {
     reactiveObject->RefreshRectIdAt(position);
 }
 
@@ -152,7 +152,7 @@ void EmitterManagerHolder::InitEmitterManagers(s32 resourceFileIndex) {
         SPLManager_UploadPalettes(mFirstEmitterManager);
     } else {
         SPLManager_UploadTexturesEx(mFirstEmitterManager, (s32(*)(s32, s32)) AllocTextureOffsetFromEndCallback);
-        SPLManager_UploadPalettesEx(mFirstEmitterManager, (s32(*)(s32, s32)) func_020232bc);
+        SPLManager_UploadPalettesEx(mFirstEmitterManager, (s32(*)(s32, s32)) RefreshRectIdAtWrapper);
     }
     if (GetMainFunctionIndex() == 0 && !func_02022c3c_inline()) {
         u32 currentHeap = (u32) gCurrentHeap;
@@ -637,7 +637,7 @@ BOOL TryStopEmitInSecondManager(u32 handle) {
     return result;
 }
 
-void func_02022008(u32 handle, s32 b) {
+void SetEmitterWordByHandle(u32 handle, s32 b) {
     ParticleEmitter *particleEmitter = FindEmitterByHandle(handle);
 
     if (particleEmitter != NULL) {
@@ -669,7 +669,7 @@ u32 KeepOrAddEmitterEntryEx(u32 handle, u32 emitterIndex, Vector &position, s16 
     return newHandle;
 }
 
-void func_02021f58(s32 a) {
+void SetSecondManagerPolygonAttrBits(s32 a) {
     EmitterManagers *emitterManagers = gEmitterManagers;
 
     if (emitterManagers == NULL) {
@@ -680,7 +680,7 @@ void func_02021f58(s32 a) {
     }
 }
 
-void func_02021f30(void) {
+void ClearSecondManagerPolygonAttrBits(void) {
     EmitterManagers *emitterManagers = gEmitterManagers;
 
     if (emitterManagers == NULL) {

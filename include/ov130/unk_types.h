@@ -943,11 +943,11 @@ public:
     void CopyBgPalettesAndFlush();
     void LoadWholeSubBgPalette();
     void LoadSubBgPalettes();
-    void func_ov130_02130ef4();
+    void NopAfterRandomAdvance();
     void ClearTimerAndPrintEntryMessage(s32 entryIndex);
     u8 DrawMenuWrapper();
     void DrawTabsAndWidgets();
-    u8 func_ov130_02131080();
+    u8 DrawMenuWrapper2();
     void LoadPickedCellPalette(s32 recordIndex);
     void RefreshEntryScrollAndPalettes();
     void RefreshScroll();

@@ -58,7 +58,7 @@ void MultiSceneStateMachine::StartState(s32 state) {
                                                       &MultiSceneStateMachine::EnterSetStateByteWithSoundAndKind,
                                                       &MultiSceneStateMachine::EnterSetFlagByteThenMaskKinds,
                                                       &MultiSceneStateMachine::EnterSetAllBitsByteThenMaskKinds,
-                                                      &MultiSceneStateMachine::func_ov129_020bad70,
+                                                      &MultiSceneStateMachine::EnterSetAllBitsByteThenMaskKinds2,
                                                       &MultiSceneStateMachine::EnterKindWithSoundThenStoreBytes,
                                                       &MultiSceneStateMachine::EnterSetStateByteThenMaskKinds,
                                                       &MultiSceneStateMachine::EnterSetStateByteThenMaskKinds,
@@ -310,7 +310,7 @@ void MultiSceneStateMachine::EnterSetStateByteThenMaskKinds() {
 
 void MultiSceneStateMachine::func_ov129_020badd4() {
     SetReservedByte(mState + 47);
-    mHandlerFunc = &MultiSceneStateMachine::func_ov129_020babf4;
+    mHandlerFunc = &MultiSceneStateMachine::AdvanceMaskSoundAndKindsByOwnByte2;
 }
 
 void MultiSceneStateMachine::EnterSetStateByteThenMaskSoundKind() {
@@ -318,12 +318,12 @@ void MultiSceneStateMachine::EnterSetStateByteThenMaskSoundKind() {
     mHandlerFunc = &MultiSceneStateMachine::AdvanceMaskSoundByOwnByteThenKind;
 }
 
-void MultiSceneStateMachine::func_ov129_020bad70() {
+void MultiSceneStateMachine::EnterSetAllBitsByteThenMaskKinds2() {
     SetReservedByte(67);
-    mHandlerFunc = &MultiSceneStateMachine::func_ov129_020babf4;
+    mHandlerFunc = &MultiSceneStateMachine::AdvanceMaskSoundAndKindsByOwnByte2;
 }
 
-void MultiSceneStateMachine::func_ov129_020babf4() {
+void MultiSceneStateMachine::AdvanceMaskSoundAndKindsByOwnByte2() {
     s32 playerMask;
     s32 playerIndex;
     if (DoAllPlayersHaveFlag() == 0) {

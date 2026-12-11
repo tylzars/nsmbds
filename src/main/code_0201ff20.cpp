@@ -184,7 +184,7 @@ s32 GetInvincibleTimer(s8 slotIndex) {
     return gInvincibleTimers[slotIndex];
 }
 
-void func_02020164(s8 index, u32 value) {
+void SetSlotUnreadValue(s8 index, u32 value) {
     data_0208b344[index] = value;
 }
 

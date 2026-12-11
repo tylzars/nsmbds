@@ -474,7 +474,7 @@ public:
     void AdvanceBlinkShown(PlayerPanel *panel);
     BOOL EnterBlinkShownState();
     void AdvanceBlinkHidden(PlayerPanel *panel);
-    BOOL func_ov052_02159e54();
+    BOOL EnterLastLifeHiddenState2();
     void AdvanceUntilPlayerDying(PlayerPanel *panel);
     void EnterStateByIndex(s32 stateIndex);
     void Init(PlayerPanel *panel);

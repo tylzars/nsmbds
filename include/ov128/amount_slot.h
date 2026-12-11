@@ -7,7 +7,7 @@ void AdvanceMoveNextGridToCorner(void);
 void AdvanceMoveGridToCorner(void);
 void StartAddGridToAmount(s32 amount);
 void AdvanceAddAllToAmount(void);
-void func_ov128_020bf008(void);
+void AdvanceAmountTimerThenFinish2(void);
 void AdvanceRemoveFromFront(void);
 void AdvanceAmountTimerThenFinish(void);
 void AdvanceRemoveOneMoreFromBack(void);

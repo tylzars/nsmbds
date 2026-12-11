@@ -14,7 +14,7 @@ static inline BOOL func_ov010_020db664_inline(s32 value, s32 expected) {
 
 inline Vector::Vector() {}
 
-ProcessKindRecord data_ov010_02125a4c = {{func_ov010_020dc5e0, 0xa2, 0xc9}, LoadFileAndResetNextZIndex};
+ProcessKindRecord data_ov010_02125a4c = {{CreateHorizontalQuadMoverKind162, 0xa2, 0xc9}, LoadFileAndResetNextZIndex};
 ProcessKindRecord data_ov010_02125a58 = {{CreateHorizontalQuadMover, 0xa3, 0xca}, LoadFileAndResetNextZIndex};
 
 inline AngleLine::~AngleLine() {}
@@ -22,7 +22,7 @@ inline AngleLine::~AngleLine() {}
 inline ThreePartQuadObject::~ThreePartQuadObject() {}
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
-Process *func_ov010_020dc5e0(void) {
+Process *CreateHorizontalQuadMoverKind162(void) {
     return new HorizontalQuadMover();
 }
 

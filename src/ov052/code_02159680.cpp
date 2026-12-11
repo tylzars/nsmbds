@@ -537,7 +537,7 @@ void LifeIcons::AdvanceUntilPlayerDying(PlayerPanel *panel) {
     EnterStateByIndex(LIFE_ICONS_STATE_BLINK_HIDDEN);
 }
 
-BOOL LifeIcons::func_ov052_02159e54() {
+BOOL LifeIcons::EnterLastLifeHiddenState2() {
     mTimer = 10;
     mShownIconBits &= ~(1 << (mLivesRemaining - 1));
     return TRUE;
@@ -925,7 +925,7 @@ inline LifeIconsStateFn LifeIcons::AdvanceLastLifeShownFunc() {
 }
 
 inline LifeIconsEnterFn LifeIcons::EnterBlinkHiddenStateFunc() {
-    return &LifeIcons::func_ov052_02159e54;
+    return &LifeIcons::EnterLastLifeHiddenState2;
 }
 
 inline LifeIconsStateFn LifeIcons::AdvanceUntilPlayerDyingFunc() {

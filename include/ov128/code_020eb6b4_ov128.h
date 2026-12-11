@@ -22,7 +22,7 @@ public:
     void AdvanceBlink();
     void StartBlink(s16 side);
     void ClearActiveAndShown();
-    void func_ov128_020ecba0();
+    void ClearActiveAndShown2();
 
     /* 00 */ s16 mSide;
     /* 02 */ s16 mBlinkRemaining;

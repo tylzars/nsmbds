@@ -68,7 +68,7 @@ s32 GetMatTexImageParam(s32 index);
 void RefreshViewCenterAndVelocityBySlot(u32 slotIndex);
 void SetInvincibleTimer(s8 slotIndex, u32 value);
 s32 GetInvincibleTimer(s8 slotIndex);
-void func_02020164(s8 index, u32 value);
+void SetSlotUnreadValue(s8 index, u32 value);
 void SetColorTimer(s32 slotIndex, s32 value);
 s32 GetColorTimer(s8 slotIndex);
 void SetGaugeValue(s32 slotIndex, s32 value);

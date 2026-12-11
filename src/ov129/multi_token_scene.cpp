@@ -66,9 +66,10 @@ const Unk02115078 gMultiWrongFigureFrameOrder = {0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 2
 s32 gMultiTokenSceneArchiveSlots[2] = {0x22, 0x2f};
 s32 gMultiTokenSceneArchiveSlotList[2] = {0x22, 0x2f};
 KindTableRecord data_ov129_02118e0c = {{CreateMultiTokenScene, 0x16b, 0x16b}, 1, 0xa, gMultiTokenSceneArchiveSlotList};
-KindTableRecord data_ov129_02118e20 = {{func_ov129_020c961c, 0x16a, 0x16a}, 1, 0xa, gMultiTokenSceneArchiveSlots};
+KindTableRecord data_ov129_02118e20 = {
+    {CreateMultiTokenSceneKind362, 0x16a, 0x16a}, 1, 0xa, gMultiTokenSceneArchiveSlots};
 
-Process *func_ov129_020c961c() {
+Process *CreateMultiTokenSceneKind362() {
     return new MultiTokenScene();
 }
 
@@ -952,8 +953,7 @@ void MultiTokenScene::AdvanceBridgeDrawing() {
             isReleased = 0;
         }
         if (isReleased != 0) {
-            if (mStrokeStarts[i].mX != -1 && mStrokeStarts[i].mY != -1 && previousColumn != -1 &&
-                previousRow != -1) {
+            if (mStrokeStarts[i].mX != -1 && mStrokeStarts[i].mY != -1 && previousColumn != -1 && previousRow != -1) {
                 if (mHasBridgeFirstByPlayer[i] == 0) {
                     if (func_ov129_020c6b74_inline(previousColumn - mStrokeStarts[i].mX) >= 16 ||
                         func_ov129_020c6b74_inline(previousRow - mStrokeStarts[i].mY) >= 16) {
@@ -1001,8 +1001,8 @@ void MultiTokenScene::AdvanceBridgeDrawing() {
                             }
                         }
                         if (mBridgeFirstPoints[i].mX >= 0 && mBridgeSecondPoints[i].mX >= 0) {
-                            if (func_ov129_020c6b74_inline2(this, &mBridgeFirstPoints[i],
-                                                            &mBridgeSecondPoints[i]) != 0) {
+                            if (func_ov129_020c6b74_inline2(this, &mBridgeFirstPoints[i], &mBridgeSecondPoints[i]) !=
+                                0) {
                                 mHasBridgeFirstByPlayer[i] = 1;
                                 mHasBridgeSecondByPlayer[i] = 1;
                             }

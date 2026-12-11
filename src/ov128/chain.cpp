@@ -150,7 +150,7 @@ inline const ChainSceneFn &ChainScene::GetNopHandlerFunc() {
 }
 
 inline const ChainFn &Chain::GetFuncFromInitRowWithRandomTargetAngle() {
-    return &Chain::func_ov128_020d3500;
+    return &Chain::WrapRowAtEdges2;
 }
 
 inline const ChainFn &Chain::GetAdvanceHeadAngleToTargetAngleFromAdvanceWaveAngle() {
@@ -600,7 +600,7 @@ void Chain::InitRowWithRandomTargetAngle(s32 chainIndex) {
     mMoveHandlerFunc = mHandlerFunc;
 }
 
-void Chain::func_ov128_020d3500() {
+void Chain::WrapRowAtEdges2() {
     if (mTargetAngle < 0 && mSegmentPos[0].mX < -393216) {
         for (s32 i = 0; i < 5; i++) {
             mSegmentPos[i].mX += 1507328;

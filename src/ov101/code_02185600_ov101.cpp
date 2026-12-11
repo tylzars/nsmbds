@@ -18,10 +18,11 @@ const s16 gBurner1x3FireCannonAngleZ[4] = {0, 0, 0x4000, 0x4000};
 const s16 gBurner1x3AngleZByDirection[4] = {0, -0x8000, 0x4000, -0x4000};
 const BoundsRecord gBurner1x3BoundsRecord = {-0x8000, 0x8000, 0x8000, -0x8000, 0, 0, 0};
 const BurnerOffset gBurner1x3OffsetByDirection[4] = {{0x8000, 0, 0}, {-0x8000, 0, 0}, {0, 0x8000, 0}, {0, -0x8000, 0}};
-const ColliderParams gBurner1x3ColliderParams[4] = {{0x1c000, 0, 0x14000, 0x5000, 4, 0, 1, 0, 0, func_ov101_02185d9c},
-                                                    {-0x1c000, 0, 0x14000, 0x5000, 4, 0, 1, 0, 0, func_ov101_02185d9c},
-                                                    {0, 0x1c000, 0x5000, 0x14000, 4, 0, 1, 0, 0, func_ov101_02185d9c},
-                                                    {0, -0x20000, 0x5000, 0x18000, 4, 0, 1, 0, 0, func_ov101_02185d9c}};
+const ColliderParams gBurner1x3ColliderParams[4] = {
+    {0x1c000, 0, 0x14000, 0x5000, 4, 0, 1, 0, 0, Burner1x3ContactCallback},
+    {-0x1c000, 0, 0x14000, 0x5000, 4, 0, 1, 0, 0, Burner1x3ContactCallback},
+    {0, 0x1c000, 0x5000, 0x14000, 4, 0, 1, 0, 0, Burner1x3ContactCallback},
+    {0, -0x20000, 0x5000, 0x18000, 4, 0, 1, 0, 0, Burner1x3ContactCallback}};
 ProcessKindRecord gBurner1x3Record = {{CreateBurner1x3, 0xea, 0xc5}, LoadBurner1x3Files};
 
 Process *CreateBurner1x3(void) {
@@ -35,7 +36,7 @@ BOOL LoadBurner1x3Files(void) {
     return TRUE;
 }
 
-void func_ov101_02185d9c(Collider *firstCollider, Collider *secondCollider) {
+void Burner1x3ContactCallback(Collider *firstCollider, Collider *secondCollider) {
     ReactiveObject *firstOwner = (ReactiveObject *) firstCollider->mOwner;
     ReactiveObject *secondOwner = (ReactiveObject *) secondCollider->mOwner;
     BOOL isGroupOne = secondOwner->mGroup == 1;

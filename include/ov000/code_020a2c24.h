@@ -29,7 +29,7 @@ void ReleaseKindModelsInPool(void);
 BOOL ForwardToTransientPoolNop(void);
 void ResetPointValues(void);
 void ReleaseAlternateFilesAndResetTempo(void);
-void func_ov054_0215e3a4(void);
+void ReleaseFilesAndCombineCourseBits(void);
 extern "C" {
 void ResetPathProgress(void);
 void RefreshPathLengths(void);

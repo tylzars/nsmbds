@@ -256,10 +256,10 @@ s32 TwoCameraScene::GetScreenMode() {
 
 void StartSoundSeqWithPanFromX(s32 offsetTableIndex, s32 b, s32 fixedX) {
     b += gSoundSeqOffsetTable[offsetTableIndex];
-    StartSoundSeqArcAndSetupTracks(0, b, 4, 0, 0, func_ov128_020bb5f8(fixedX));
+    StartSoundSeqArcAndSetupTracks(0, b, 4, 0, 0, ComputeSoundPanFromCenterX2(fixedX));
 }
 
-s32 func_ov128_020bb5f8(s32 fixedX) {
+s32 ComputeSoundPanFromCenterX2(s32 fixedX) {
     return ComputeSoundPanFromFixedX(fixedX + 0x80000);
 }
 

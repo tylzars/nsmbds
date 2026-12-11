@@ -100,7 +100,7 @@ void JugemCreator::CreateChildWhenAbsentAndTimerEnds(SlotPlayer *player, s32 slo
     }
 }
 
-void JugemCreator::func_ov066_02175d78(ReactiveObject *childObject) {
+void JugemCreator::SetChildFlagIfNotNull(ReactiveObject *childObject) {
     if (childObject != NULL) {
         childObject->mUnk_2ca = 1;
     }
@@ -121,7 +121,7 @@ BOOL JugemCreator::AdvanceCreateWhileInRect() {
             if (IsInsideRect(currentPlayer) != 0) {
                 CreateChildWhenAbsentAndTimerEnds(currentPlayer, 0);
             } else {
-                func_ov066_02175d78(mFirstChild);
+                SetChildFlagIfNotNull(mFirstChild);
             }
         } else {
             mSecondChild = (ReactiveObject *) FindObjectById(mSecondChildId);
@@ -151,18 +151,18 @@ BOOL JugemCreator::AdvanceCreateWhileInRect() {
                 } else if (playerMask & 2) {
                     CreateChildWhenAbsentAndTimerEnds(secondPlayer, 0);
                 } else {
-                    func_ov066_02175d78(mFirstChild);
+                    SetChildFlagIfNotNull(mFirstChild);
                 }
             } else {
                 if (IsInsideRect(firstPlayer) != 0) {
                     CreateChildWhenAbsentAndTimerEnds(firstPlayer, 0);
                 } else {
-                    func_ov066_02175d78(mFirstChild);
+                    SetChildFlagIfNotNull(mFirstChild);
                 }
                 if (IsInsideRect(secondPlayer) != 0) {
                     CreateChildWhenAbsentAndTimerEnds(secondPlayer, 1);
                 } else {
-                    func_ov066_02175d78(mSecondChild);
+                    SetChildFlagIfNotNull(mSecondChild);
                 }
             }
         }

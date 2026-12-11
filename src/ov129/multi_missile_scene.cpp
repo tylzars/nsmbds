@@ -462,7 +462,7 @@ void MirrorPointForSecondTeam(s32 playerIndex, ScreenPoint *screenPointPtr) {
     screenPointPtr->mPosY = -1 - screenPointPtr->mPosY - screenHeight;
 }
 
-void func_ov129_0210c490(s32 playerIndex, ScreenPoint *screenPointPtr) {
+void MirrorPointForSecondTeam2(s32 playerIndex, ScreenPoint *screenPointPtr) {
     if (GetTeamOfPlayer(playerIndex) == 0) {
         return;
     }
@@ -500,7 +500,7 @@ void ConvertTeamPointToWorld(s32 playerIndex, ScreenPoint *screenPointPtr, Vecto
 
 void ConvertWorldToTeamPoint(s32 playerIndex, Vector *worldPosPtr, ScreenPoint *screenPointPtr) {
     ConvertToScreenPoint(worldPosPtr, screenPointPtr);
-    func_ov129_0210c490(playerIndex, screenPointPtr);
+    MirrorPointForSecondTeam2(playerIndex, screenPointPtr);
 }
 
 void ScreenPoint::StartScoreToken(s16 playerIndex, s16 amount) {
@@ -508,7 +508,7 @@ void ScreenPoint::StartScoreToken(s16 playerIndex, s16 amount) {
     s32 fixedColumn = mPosX << 12;
     PlaneVector v3(fixedColumn, fixedRow);
     PlaneVector tokenPos(fixedColumn, fixedRow);
-    PTR_AT(LivePool, gLiveScene, 0x29b8)->func_ov129_021091d8(&tokenPos, playerIndex, amount);
+    PTR_AT(LivePool, gLiveScene, 0x29b8)->StartFirstFreeSlotAtPosWithAmount2(&tokenPos, playerIndex, amount);
 }
 
 void AddTeamScore(s32 playerIndex, s32 amount) {
@@ -1730,7 +1730,7 @@ void UnkStruct_0210921c::StartFromRecord(LiveItemStartRecord *tokenRequestPtr) {
     StartAtPosWithAmount(&tokenPos, tokenRequestPtr->mPlayerIndex, tokenRequestPtr->mAmount);
 }
 
-void LivePool::func_ov129_021091d8(PlaneVector *posPtr, s16 playerIndex, s16 amount) {
+void LivePool::StartFirstFreeSlotAtPosWithAmount2(PlaneVector *posPtr, s16 playerIndex, s16 amount) {
     LiveItemStartRecord tokenRequest;
     tokenRequest.mStartPos.mX = posPtr->mX;
     tokenRequest.mStartPos.mY = posPtr->mY;

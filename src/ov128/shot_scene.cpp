@@ -291,7 +291,7 @@ s32 ShotScene::AdvanceOnExecute() {
                 mFreezeTimer--;
             } else {
                 AdvanceFallerTimerAndAddFaller();
-                func_ov128_020e0490();
+                IncrementIfZero();
                 AddShotAfterDelay();
                 AdvanceShots();
                 AdvanceFallers();
@@ -640,7 +640,7 @@ void ShotScene::AdvanceShotUntilGrabbed(s32 shotIndex) {
     DrawLinesToShot();
 }
 
-void ShotScene::func_ov128_020e0490() {
+void ShotScene::IncrementIfZero() {
     if (mUnk_3af2 == 0) {
         mUnk_3af2++;
     }

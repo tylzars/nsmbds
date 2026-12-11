@@ -111,7 +111,7 @@ void HangingStripBlock::RecordSideAndBreakOnGiant(HangingStripBlock *self, React
     }
 }
 
-BOOL func_ov098_0218778c(void) {
+BOOL LoadHangingStripBlockFiles(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_I_HATENA_NORMAL_NSBMD, 0);
     AcquireHeapFileInActiveSlots(0xc50b0528, 0);
     return TRUE;
@@ -550,6 +550,6 @@ BoundsRecord gStripBoundsRecord = {-0x8000,
                                    (BoundsContactFn) HangingStripBlock::RecordVerticalStrikeAndBreak,
                                    (BoundsContactFn) HangingStripBlock::RecordSideAndBreakOnGiant};
 HangingStripBlockFn gStripDefaultFuncEntry;
-ProcessKindRecord gStripRecord = {{CreateHangingStripBlock, 0x102, 0xab}, func_ov098_0218778c};
+ProcessKindRecord gStripRecord = {{CreateHangingStripBlock, 0x102, 0xab}, LoadHangingStripBlockFiles};
 HangingStripBlockFn gStripStruckFuncEntry;
 static Init sInit;

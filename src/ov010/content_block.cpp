@@ -284,7 +284,7 @@ void ContentBlock::FinishBump() {
         return;
     }
     if (currentContentKind == 16) {
-        func_0201e808(1);
+        SetCurrentSlotValuesAndFlatItem(1);
         return;
     }
     if (currentContentKind == 13) {

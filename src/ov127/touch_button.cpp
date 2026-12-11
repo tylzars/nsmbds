@@ -207,7 +207,7 @@ inline TouchButtonFn TouchButton::GetStartGrowThenPulseWithBurstForEntranceStyle
 }
 
 inline TouchButtonFn TouchButton::GetDrawEntriesShrinkInThenRockForEntranceStyle7() {
-    return &TouchButton::func_ov127_0209bbd8;
+    return &TouchButton::DrawEntriesShrinkInThenRock2;
 }
 
 void AddToParticlePool(s32 kind, s16 frames, PlaneVector *position, PlaneVector *velocityOrStartPos,
@@ -315,7 +315,7 @@ inline TouchButtonFn TouchButton::GetAdvanceSlideDownThenBobForEntranceStyle15()
 }
 
 inline TouchButtonFn TouchButton::GetAdvanceSlideVerticalForEntranceStyle1() {
-    return &TouchButton::func_ov127_0209c93c;
+    return &TouchButton::AdvanceSlideVertical2;
 }
 
 inline TouchButtonFn TouchButton::GetAdvanceSlideVerticalFunc() {
@@ -323,7 +323,7 @@ inline TouchButtonFn TouchButton::GetAdvanceSlideVerticalFunc() {
 }
 
 inline TouchButtonFn TouchButton::GetAdvanceSlideThenEnableForEntranceStyle3() {
-    return &TouchButton::func_ov127_0209c8dc;
+    return &TouchButton::AdvanceSlideThenEnable2;
 }
 
 inline TouchButtonFn TouchButton::GetAdvanceSlideDownThenBobFromStartSlideDownAndBob() {
@@ -383,7 +383,7 @@ inline TouchButtonFn TouchButton::GetDrawEntriesAndPlayerMarkerFunc() {
 }
 
 inline TouchButtonFn TouchButton::GetDrawEntriesGrowThenPulseForEntranceStyle5() {
-    return &TouchButton::func_ov127_0209c464;
+    return &TouchButton::DrawEntriesGrowThenPulse2;
 }
 
 inline TouchButtonFn TouchButton::GetDrawEntriesBigGrowThenPulseFunc() {
@@ -471,7 +471,7 @@ inline TouchButtonFn TouchButton::GetAdvanceShrinkInThenRockForEntranceStyle10()
 }
 
 inline TouchButtonFn TouchButton::GetApproachProgressThenClearFunc() {
-    return &TouchButton::func_ov127_0209b6a8;
+    return &TouchButton::AdvanceProgressCycle2;
 }
 
 inline TouchButtonFn TouchButton::GetStartShrinkInThenRockForEntranceStyle7() {
@@ -523,7 +523,7 @@ void TouchButton::StartSlideFromTop() {
     mPos.mRow = -8;
 }
 
-void TouchButton::func_ov127_0209c93c() {
+void TouchButton::AdvanceSlideVertical2() {
     ApproachTargetValueHalfword(&mPos.mRow, mFinalPosY, 4);
 }
 
@@ -539,7 +539,7 @@ void TouchButton::StartSlideFromLeft() {
     mPos.mColumn = -64;
 }
 
-void TouchButton::func_ov127_0209c8dc() {
+void TouchButton::AdvanceSlideThenEnable2() {
     if (ApproachTargetValueHalfword(&mPos.mColumn, mFinalPosX, gSlideSpeedPerCall)) {
         mIsEnabled = 1;
     }
@@ -589,7 +589,7 @@ void TouchButton::AdvanceGrowThenPulse() {
     }
 }
 
-void TouchButton::func_ov127_0209c464() {
+void TouchButton::DrawEntriesGrowThenPulse2() {
     if (mProgress == 0) {
         return;
     }
@@ -802,7 +802,7 @@ void TouchButton::AdvanceShrinkInThenRock() {
     }
 }
 
-void TouchButton::func_ov127_0209bbd8() {
+void TouchButton::DrawEntriesShrinkInThenRock2() {
     if (mProgress == 0) {
         return;
     }
@@ -957,7 +957,7 @@ inline TouchButtonFn TouchButton::GetAdvanceProgressCycleFunc() {
 }
 
 inline TouchButtonFn TouchButton::GetDrawEntriesGrowThenPulseForEntranceStyle8() {
-    return &TouchButton::func_ov127_0209c464;
+    return &TouchButton::DrawEntriesGrowThenPulse2;
 }
 
 inline TouchButtonFn TouchButton::GetDrawEntriesRockingFunc() {
@@ -968,7 +968,7 @@ inline TouchButtonFn TouchButton::GetDrawEntriesGrowAndSpreadFunc() {
     return &TouchButton::DrawEntriesGrowAndSpread;
 }
 
-void TouchButton::func_ov127_0209b6a8() {
+void TouchButton::AdvanceProgressCycle2() {
     if (ApproachTargetValue(&mProgress, mProgressEnd, 0x1000)) {
         mProgress = 0;
     }

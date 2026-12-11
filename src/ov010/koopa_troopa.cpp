@@ -36,7 +36,7 @@ extern "C" const ColliderParams gKoopaTroopaColliderParams = {0, 0x8000, 0x8000,
                                                               0, 0xb3,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 extern "C" const u8 gDrawParamByKind[4] = {0, 1, 2, 2};
 extern "C" const s16 gSpeedCycleVelocityByDirection[2] = {0x1000, -0x1000};
-ProcessKindRecord gParatroopaRecord = {{func_ov010_020e0638, 0x5f, 0xa4}, LoadKoopaTroopaObjVramFiles};
+ProcessKindRecord gParatroopaRecord = {{CreateParatroopa, 0x5f, 0xa4}, LoadKoopaTroopaObjVramFiles};
 extern "C" const s32 gJumpVelocityXByDirection[2] = {0xb00, -0xb00};
 extern "C" const s16 gGroundVelocityXByDirection[2] = {0x800, -0x800};
 extern "C" const u16 gAngleOffsets[2] = {0xa00, 0xf600};
@@ -221,7 +221,7 @@ Process *CreateKoopaTroopa(void) {
     return new KoopaTroopa();
 }
 
-Process *func_ov010_020e0638(void) {
+Process *CreateParatroopa(void) {
     return new KoopaTroopa();
 }
 
@@ -1111,7 +1111,7 @@ void KoopaTroopa::ReactToGroundPoundDive() {
             SetSlotPowerAndStartBoxState(mOwnerSlot, 3);
         } else {
             object->TryRequestAllowedPower(5);
-            object->func_ov011_0212b9a8();
+            object->NopAfterTryRequestAllowedPower();
         }
         RequestEndAndAdjustEntry(1);
     } else {

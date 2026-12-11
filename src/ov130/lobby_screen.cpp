@@ -361,7 +361,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             mStateCounter -= 1;
             if (mStateCounter == 0) {
                 StopAndStartOutputEffect();
-                func_ov130_02122f60();
+                ClearUnreadSoundEngineByte();
                 SetupSoundGroupWithOne(2);
                 SetOwnSyncBitWrapper(0);
                 mState = LOBBY_SCREEN_STATE_WAIT_OUTPUT_EFFECT;

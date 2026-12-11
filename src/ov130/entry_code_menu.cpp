@@ -112,7 +112,7 @@ s32 EntryCodeMenu::TryInitOnCreate() {
 
 s32 EntryCodeMenu::Release() {
     if (IsKindNumberWithoutOverlay(gRequestedObjectId) == 0 && gRequestedObjectId != 0x151) {
-        func_ov130_02122f60();
+        ClearUnreadSoundEngineByte();
         UnloadUnloadableArchiveSlotList();
     }
     return 1;

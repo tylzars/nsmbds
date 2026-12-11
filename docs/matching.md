@@ -112,7 +112,7 @@
 - A shift or sum of a local computed again after a call -> one of the two goes through a static inline whose parameter
   is a const reference (RefreshLines).
 - A table index in ip and the element pointer in a lower register -> the index has its own local (`s32 n = a[i].n;
-  b[n].f`), not a pointer local (func_ov129_020f1700, FollowFlyerAndRefreshTilt).
+  b[n].f`), not a pointer local (FollowFlyerAndRefreshTilt2, FollowFlyerAndRefreshTilt).
 - A table base kept in one register for two accesses, the second with its own index shift, or two fields read at one
   index -> a pointer to the element first, used for all the fields (AdvancePowerModelChange, InitEnds).
 - `add rX, this, #k` followed by a load at an inner offset -> the address is taken first (`(*(T *) (u32) &m).f`;
@@ -249,7 +249,7 @@
 - An array's zeros stored through a kept address, then single elements through sp (`add r4, sp, #8` with `str` through
   r4, then `str [sp, #8]`) -> `s32 m[4] = {0};` declared at that point and plain stores, not four stores or a clearing
   inline; the other locals declared where first used too (DrawEntriesPulse, DrawEntriesGrowThenPulse, DrawEntriesBigGrowThenPulse,
-  func_ov127_0209c464).
+  DrawEntriesGrowThenPulse2).
 
 ## Constants And Literal Pools
 - A run of constant stores to many symbols: the source order is the order of the stores, an array's elements kept apart

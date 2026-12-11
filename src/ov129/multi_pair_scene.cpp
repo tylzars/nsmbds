@@ -84,7 +84,7 @@ MultiPairSceneVoidNoArgFn gMultiPairResultStepAdvanceFuncs[2] = {&MultiPairScene
 MultiPairSceneIndexFn gMultiPairCardStateAdvanceFuncs[7] = {
     &MultiPairScene::AdvanceCardToSlot,       &MultiPairScene::NopCardStateHandler,
     &MultiPairScene::AdvanceCardUntilPressed, &MultiPairScene::AdvanceCardOpenThenHideMarkers,
-    &MultiPairScene::func_ov129_020eb320,     &MultiPairScene::AdvanceCardClose,
+    &MultiPairScene::NopCardStateHandler2,    &MultiPairScene::AdvanceCardClose,
     &MultiPairScene::AdvanceCardSlideOff};
 u16 gMultiCardSlotsEighteen[36] = {0x30, 0x90, 0x50, 0x90, 0x70, 0x90, 0x90, 0x90, 0xb0, 0x90, 0xd0, 0x90,
                                    0x30, 0x60, 0x50, 0x60, 0x70, 0x60, 0x90, 0x60, 0xb0, 0x60, 0xd0, 0x60,
@@ -496,7 +496,7 @@ void MultiPairScene::AdvanceCardOpenThenHideMarkers(s32 cardIndex) {
     }
 }
 
-void MultiPairScene::func_ov129_020eb320(s32 cardIndex) {}
+void MultiPairScene::NopCardStateHandler2(s32 cardIndex) {}
 
 void MultiPairScene::AdvanceCardClose(s32 cardIndex) {
     mCards[cardIndex].mImageShownFrames++;

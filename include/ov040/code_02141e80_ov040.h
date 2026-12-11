@@ -86,7 +86,7 @@ extern Unk02146734Fn gJumpSequenceFuncEntry;
 extern Unk02146734Fn gRotateToFacingFuncEntry;
 extern Unk02146734Fn gAnimationOnceFuncEntry;
 
-Process *func_ov040_02143b4c(void);
+Process *CreateKind114(void);
 BOOL LoadKoopaJrDemoAndPeachFiles(void);
 
 extern ProcessKindRecord gKindRecord114;

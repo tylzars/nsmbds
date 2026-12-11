@@ -98,7 +98,7 @@ void DrawEmitterManagers(void);
 u32 LookupSecondResourceFileId(void);
 const SecondResourceRow *FindSecondResourceRow(s32 flatIndex);
 u32 AllocEmitterPoolBytes(s32 byteCount);
-void func_020232bc(ReactiveObject *reactiveObject, Vector *position);
+void RefreshRectIdAtWrapper(ReactiveObject *reactiveObject, Vector *position);
 s32 AllocTextureOffsetFromEndCallback(s32 size);
 LoadedFile *GetEmitterResourceFile(void);
 void SetEmitterResourceFile(LoadedFile *loadedFile);

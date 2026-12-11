@@ -297,7 +297,7 @@ void LoadBuildtimeText(void) {
 
 void ResetSoundStateSeqCountAndGroupId(void) {
     ResetSoundState();
-    func_02012624();
+    ClearUnreadSoundWord();
     SetThreePlayersPlayableSeqCount(1);
     gCurrentGroupId = 57;
 }

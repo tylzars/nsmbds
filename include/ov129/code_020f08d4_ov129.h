@@ -202,7 +202,7 @@ public:
     void ClearBonusPuffs();
     void AdvanceTiltEase(s32 markerIndex);
     void RefreshTiltEaseState(s32 markerIndex);
-    void func_ov129_020f1700(s32 markerIndex);
+    void FollowFlyerAndRefreshTilt2(s32 markerIndex);
     void FollowFlyerAndRefreshTilt(s32 markerIndex);
     void DrawFlyerMarkers();
     void AdvanceFlyerMarkers();
