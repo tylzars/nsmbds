@@ -141,7 +141,7 @@ s32 ScriptedCursor::TryInitOnCreate() {
     mScale.z = 0x1000;
     mIsModelShown = 1;
     mCursorModel.StartAnimation(0, 0, 0x1000, 0);
-    Unk020daaacB creationParams = *(Unk020daaacB *) &mCreationParam;
+    CursorScriptParam creationParams = *(CursorScriptParam *) &mCreationParam;
     mScriptIndex = creationParams.mUnk_00;
     mScriptPairPtr = gCurrentScriptPairs[mScriptIndex];
     mIsAnimationReversed = 0;
@@ -172,7 +172,7 @@ s32 ScriptedCursor::TryInitOnCreate() {
 }
 
 BOOL ScriptedCursor::TryCreateModelsOrLocateTexture() {
-    Unk020daaacA creationParams = *(Unk020daaacA *) &mCreationParam;
+    CursorFilePairParam creationParams = *(CursorFilePairParam *) &mCreationParam;
     s32 worldIndex = gSaveCache.mWorldIndex;
     mFilePairIndex = (creationParams.mUnk_00 >> 28) & 1;
     NNSG3dResFileHeader *cursorModelFile = FindSlotFileData(gCursorFilePairs[mFilePairIndex].mModelFileId);

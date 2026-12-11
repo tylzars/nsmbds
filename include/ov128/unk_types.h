@@ -337,7 +337,7 @@ public:
     void LoadSubBg3();
 
     /* 2520 */ Camera mCamera;
-    /* 25e8 */ UnkStruct_02023180 mEmitterManagers;
+    /* 25e8 */ EmitterManagerHolder mEmitterManagers;
 };
 
 class TwoCameraScene : public ValueTableScene {
@@ -362,7 +362,7 @@ public:
 
     /* 2520 */ u8 pad_2520[0x4];
     /* 2524 */ Camera mCameras[2];
-    /* 26b4 */ UnkStruct_02023180 mEmitterManagers;
+    /* 26b4 */ EmitterManagerHolder mEmitterManagers;
     /* 2ea8 */ s32 mUnk_2ea8;
 };
 

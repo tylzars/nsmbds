@@ -5,7 +5,7 @@
 
 struct ProcessKindRecord;
 
-struct Unk0214e308B {
+struct CarrierThrowNodeView {
     /* 000 */ u8 pad_000[0x4c8];
     /* 4c8 */ Vector mUnk_4c8;
     /* 4d8 */ u8 pad_4d8[0x59c - 0x4d8];

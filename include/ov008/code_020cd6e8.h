@@ -163,7 +163,7 @@ public:
     static const WorldMapSceneFn &GetAdvanceInitialStateFunc();
     const WorldMapSceneFn &GetDrawSelectionRowsWrapperForDrawSelectionState5Func();
 
-    /* 064 */ UnkStruct_02023180 mEmitterManagers;
+    /* 064 */ EmitterManagerHolder mEmitterManagers;
     /* 858 */ PlaneVector mDrawScale;
     /* 864 */ s32 mClosePending;
     /* 868 */ s32 mSaveWriteTimer;

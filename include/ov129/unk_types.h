@@ -175,7 +175,7 @@ public:
     virtual void SetupBanksAndLoadObjFiles();
 
     /* c0 */ Camera mUnk_c0;
-    /* 188 */ UnkStruct_02023180 mEmitterManagers;
+    /* 188 */ EmitterManagerHolder mEmitterManagers;
 };
 
 class MultiCameraScene : public LiveScene {
@@ -196,7 +196,7 @@ public:
 
     /* c0 */ u8 pad_c0[0x8];
     /* c8 */ Camera mCameras[8];
-    /* 708 */ UnkStruct_02023180 mEmitterManagers;
+    /* 708 */ EmitterManagerHolder mEmitterManagers;
     /* efc */ s32 mUnk_efc;
     /* f00 */ s32 mIsSubDispBitCleared;
 };

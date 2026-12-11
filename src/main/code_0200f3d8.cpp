@@ -110,7 +110,7 @@ void AdvanceConnectionStageExchange(void) {
 u32 ExchangeAndReadParticipantRecords(u8 payloadCode) {
     u32 resultBits;
     u8 i;
-    Unk02046e98 *record;
+    SharedRecordView *record;
     u8 payloadCode51Count;
     u8 j;
 
@@ -148,7 +148,7 @@ u32 ExchangeAndReadParticipantRecords(u8 payloadCode) {
     }
     payloadCode51Count = 0;
     for (j = 0; j < gMaxParticipantCount; j++) {
-        record = (Unk02046e98 *) FindParticipantRecord(j);
+        record = (SharedRecordView *) FindParticipantRecord(j);
         if (record != NULL) {
             switch (record->mPayloadCode) {
                 case 2:

@@ -1285,10 +1285,10 @@ void MultiFindScene::DrawCurtains() {
         if (mCurtains[curtainIndex].mIsVisible != 0) {
             s32 curtainHorizontal = mCurtains[curtainIndex].mPosX >> 12;
             s32 curtainVertical = mCurtains[curtainIndex].mPosY >> 12;
-            Unk02099f14B *imageList = *(Unk02099f14B **) &data_ov127_020b39f0;
+            OamSourceEntryView *imageList = *(OamSourceEntryView **) &data_ov127_020b39f0;
             for (;;) {
-                Unk02099f14A *drawnImage = (Unk02099f14A *) DrawScaledEntryOnUpper(imageList, curtainHorizontal,
-                                                                                   curtainVertical, -1, 1, 0x1000, 0);
+                OamRecordView *drawnImage = (OamRecordView *) DrawScaledEntryOnUpper(imageList, curtainHorizontal,
+                                                                                     curtainVertical, -1, 1, 0x1000, 0);
                 if (drawnImage != NULL) {
                     u32 topNibble = (drawnImage->mUnk_04 << 16) >> 28;
                     drawnImage->mUnk_00 = (drawnImage->mUnk_00 & ~0xc00) | 0x800;

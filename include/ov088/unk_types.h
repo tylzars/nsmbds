@@ -258,7 +258,7 @@ typedef BOOL (WNegi::*WNegiFn)(s32);
 extern const s16 gWNegiAnglesPerCall[2][4];
 extern const s16 gWNegiFollowerSpeeds[2][4];
 
-struct Unk0218258cA {
+struct QuadDrawer {
     void DrawQuadsAtPosition(Vector *drawPosition);
     void InitQuadsFromSize(s32 sizeX, s32 sizeY);
     void DrawQuads();
@@ -300,7 +300,7 @@ public:
     void RecordContactAndCarriedSlot(ReactiveObject *reactiveObject);
 
     /* 3f4 */ ModelRender mWNegiNsbmd;
-    /* 484 */ Unk0218258cA mQuadDrawer;
+    /* 484 */ QuadDrawer mQuadDrawer;
     /* 4b0 */ Bounds mFullWidthBounds;
     /* 51c */ Bounds mLeftBounds;
     /* 588 */ Bounds mRightBounds;

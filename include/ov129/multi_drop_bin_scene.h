@@ -87,7 +87,7 @@ struct MultiSpinner {
     /* 1a */ u8 pad_1a[0x2];
 };
 
-struct Unk020dbc74J {
+struct SpinnerBlock {
     /* 00 */ u8 pad_00[0xc];
     /* 0c */ MultiSpinner mSpinners[1];
 };
@@ -289,7 +289,7 @@ public:
     /* 0e94 */ s32 mActorPosY;
     union {
         /* 0e98 */ MultiActor mActors[2];
-        /* 0e98 */ Unk020dbc74J mSpinnerBlock;
+        /* 0e98 */ SpinnerBlock mSpinnerBlock;
     };
     /* 0ec0 */ Penalty mPenalties[16];
     /* 1040 */ Button mButtons[4];

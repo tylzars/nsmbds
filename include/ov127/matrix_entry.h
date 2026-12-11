@@ -5,12 +5,12 @@
 struct OamSourceEntry;
 struct OamRecord;
 
-struct Unk02099f14A {
+struct OamRecordView {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;
 };
 
-struct Unk02099f14B {
+struct OamSourceEntryView {
     /* 00 */ u8 pad_00[0x6];
     /* 06 */ u16 mUnk_06;
 };

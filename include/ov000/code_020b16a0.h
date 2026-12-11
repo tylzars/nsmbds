@@ -3,7 +3,7 @@
 #include "types.h"
 #include "fixed12.h"
 
-struct Unk020b16a0A {
+struct TileMapViewSlotView {
     /* 00 */ u8 pad_00[0x38];
     /* 38 */ u16 mUnk_38;
     /* 3a */ u16 mUnk_3a;

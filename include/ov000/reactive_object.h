@@ -20,7 +20,7 @@ class Vector;
 class Rotation;
 class ReactiveObject;
 
-struct Unk0209a23cA {
+struct PlayerContactRecord {
     /* 00 */ ReactiveObject *mObject;
     /* 04 */ s32 mOffsetX;
     /* 08 */ s32 mOffsetY;
@@ -261,7 +261,7 @@ public:
     /* 2cd */ u8 mSecondTimer;
     /* 2ce */ u8 pad_2ce[2];
     /* 2d0 */ s32 mUnk_2d0;
-    /* 2d4 */ Unk0209a23cA mPlayerContactRecords[2];
+    /* 2d4 */ PlayerContactRecord mPlayerContactRecords[2];
     /* 2ec */ SecondContactRecord mSecondContactRecords[2];
     /* 30c */ Vector mUnk_30c;
     /* 31c */ Vector mSurfaceVelocity;
@@ -391,7 +391,7 @@ struct EntryScanRange {
     /* 1c */ s32 mDirectionY;
 };
 
-struct Unk0209bf10B {
+struct ReactiveObjectCreationView {
     /* 000 */ u8 pad_000[4];
     /* 004 */ s32 mId;
     /* 008 */ u8 pad_008[0x2b6];
@@ -427,7 +427,7 @@ union CreationFlagMask {
     u64 mUnk_00;
 };
 
-union Unk0209bf10D {
+union CreationFlagHandles {
     u16 mUnk_00;
     u8 mUnk_00b[2];
 };
@@ -437,9 +437,9 @@ extern "C" {}
 void InitFogAndClearTables(void);
 void ResetPrevViewAndCreateEntryObjects(s32 slot);
 void DecrementEntryTimersAndClearFlags(void);
-Unk0209bf10B *CreateObjectByKind(u32 kindIndex, u32 startValues, Vector *position);
-Unk0209bf10B *CreateObjectFromEntry(ObjectEntry *entry, ObjectKindRow *kindRow, u8 *entryFlags, u16 *entryTimer,
-                                    u8 containingRectId, s32 f);
+ReactiveObjectCreationView *CreateObjectByKind(u32 kindIndex, u32 startValues, Vector *position);
+ReactiveObjectCreationView *CreateObjectFromEntry(ObjectEntry *entry, ObjectKindRow *kindRow, u8 *entryFlags,
+                                                  u16 *entryTimer, u8 containingRectId, s32 f);
 BOOL IsEntryInSlotView(ObjectEntry *entry, ObjectKindRow *kindRow, s32 slot);
 void CreateEntriesAtEdge(EntryScanRange *scanRange, s32 slot, s32 isZoomUnchanged);
 void CreateEntryObjectsForSlotView(s32 slot);
@@ -559,7 +559,7 @@ extern u8 gNextTargetOffsetIndex;
 extern u8 gIsExecuteHoldActive;
 extern u8 data_ov000_020ca294;
 extern u16 data_ov000_020ca2a8;
-extern Unk0209bf10D gCreationFlagHandles;
+extern CreationFlagHandles gCreationFlagHandles;
 extern s32 gHorizontalLimit;
 extern u32 data_ov000_020ca2b8;
 extern u32 gNudgeRectMask;

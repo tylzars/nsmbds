@@ -55,10 +55,10 @@ public:
     /* 13f8 */ ModelRenderDefaultScaleAnimation mModel;
     /* 14a4 */ ModelFile mModelFile;
     /* 14ac */ ModelFile mFallingPartModelFile;
-    /* 14b4 */ UnkStruct_021249ec mWaitAnimationFile;
-    /* 14bc */ UnkStruct_021249ec mPickAnimationFile;
-    /* 14c4 */ UnkStruct_021249ec mLikeAnimationFile;
-    /* 14cc */ UnkStruct_021249ec mHateAnimationFile;
+    /* 14b4 */ ReferenceCountedFileById mWaitAnimationFile;
+    /* 14bc */ ReferenceCountedFileById mPickAnimationFile;
+    /* 14c4 */ ReferenceCountedFileById mLikeAnimationFile;
+    /* 14cc */ ReferenceCountedFileById mHateAnimationFile;
     /* 14d4 */ Vector mUnk_14d4;
     /* 14e4 */ Rotation mUnk_14e4;
 };

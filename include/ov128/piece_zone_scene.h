@@ -8,7 +8,7 @@ struct KindTableRecord;
 typedef void (PieceZoneScene::*PieceZoneSceneIndexFn)(s32);
 typedef void (PieceZoneScene::*PieceZoneSceneVoidNoArgFn)();
 
-typedef struct Unk020cbb38A {
+typedef struct PieceZoneActor {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ u16 mCounter;
@@ -17,7 +17,7 @@ typedef struct Unk020cbb38A {
     /* 0d */ u8 mIsActive;
     /* 0e */ u8 mUnk_0e;
     /* 0f */ u8 mUnk_0f;
-} Unk020cbb38A;
+} PieceZoneActor;
 
 #define PIECE_ZONE_PIECE_STATE_MOVING 1
 #define PIECE_ZONE_PIECE_STATE_DRAG_UNTIL_RELEASE 2
@@ -35,7 +35,7 @@ typedef struct Unk020cbb38A {
 
 #define PIECE_ZONE_PIECE_FRAME_KIND_REMOVAL 3
 
-typedef struct Unk020cbb38B {
+typedef struct PieceZonePiece {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mGrabOffsetX;
@@ -63,7 +63,7 @@ typedef struct Unk020cbb38B {
     /* 3d */ u8 mIsRemoving;
     /* 3e */ u8 mIsOverZone;
     /* 3f */ u8 pad_3f[0x1];
-} Unk020cbb38B;
+} PieceZonePiece;
 
 #define PIECE_ZONE_SCENE_STATE_SET_FLAGS_ONCE_AND_ENTER_STATE 1
 #define PIECE_ZONE_SCENE_STATE_ENTRANCE_ACTORS_AND_PIECES 2
@@ -191,11 +191,11 @@ public:
     static PieceZoneSceneIndexFn GetNopTopActorStateHandlerFunc();
     static PieceZoneSceneIndexFn GetAdvanceHoldStateOnRemovalFunc();
 
-    /* 2520 */ Unk020cbb38B mPieces[112];
-    /* 4120 */ Unk020cbb38A mEntranceActors[2];
-    /* 4140 */ Unk020cbb38A mZoneActors[2];
-    /* 4160 */ Unk020cbb38A mTopActor[1];
-    /* 4170 */ Unk020cbb38A mCycleActors[2];
+    /* 2520 */ PieceZonePiece mPieces[112];
+    /* 4120 */ PieceZoneActor mEntranceActors[2];
+    /* 4140 */ PieceZoneActor mZoneActors[2];
+    /* 4160 */ PieceZoneActor mTopActor[1];
+    /* 4170 */ PieceZoneActor mCycleActors[2];
     /* 4190 */ s32 mState;
     /* 4194 */ s32 mStep;
     /* 4198 */ s32 mAddedPieceCount;

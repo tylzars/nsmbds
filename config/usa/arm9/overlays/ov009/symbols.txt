@@ -195,8 +195,8 @@ _ZN18OrthographicCamera16AdvanceOnExecuteEv kind:function(arm,size=0x44) addr:0x
 _ZN18OrthographicCamera10DrawObjectEv kind:function(arm,size=0xd4) addr:0x020d3a94
 _ZN18OrthographicCamera15TryInitOnCreateEv kind:function(arm,size=0x20c) addr:0x020d3b68
 _Z24CreateOrthographicCamerav kind:function(arm,size=0x80) addr:0x020d3d74
-_ZN18UnkStruct_020dab3cD1Ev kind:function(arm,size=0x58) addr:0x020d3df4 weak
-_ZN18UnkStruct_020dab3cD0Ev kind:function(arm,size=0x60) addr:0x020d3e4c weak
+_ZN19LookAtCameraProcessD1Ev kind:function(arm,size=0x58) addr:0x020d3df4 weak
+_ZN19LookAtCameraProcessD0Ev kind:function(arm,size=0x60) addr:0x020d3e4c weak
 _Z20LoadMatTextureParamsv kind:function(arm,size=0x7dc) addr:0x020d3eac
 _ZN19TitleCharacterModel12SetBodyIndexEi kind:function(arm,size=0x48) addr:0x020d4688
 _ZN19TitleCharacterModel19func_ov009_020d46d0Ei kind:function(arm,size=0x48) addr:0x020d46d0
@@ -585,7 +585,7 @@ _ZTV9TitleMenu kind:data(any) addr:0x020daa8c
 gOrthographicCameraRecord kind:data(any) addr:0x020daadc
 _ZTV18OrthographicCamera kind:data(word[20]) addr:0x020daae4
 data_ov009_020daaec kind:data(any) addr:0x020daaec
-_ZTV18UnkStruct_020dab3c kind:data(word[20]) addr:0x020dab34 weak
+_ZTV19LookAtCameraProcess kind:data(word[20]) addr:0x020dab34 weak
 data_ov009_020dab3c kind:data(any) addr:0x020dab3c
 _ZTV19TitleCharacterModel kind:data(word[4]) addr:0x020dab84
 @1723 kind:data(any) addr:0x020dab94 local

@@ -8,7 +8,7 @@ struct OSMutex;
 struct ParticipantRecord;
 
 // The received record of a participant: its payload code and the participant info that code 1 carries.
-struct Unk02046e98 {
+struct SharedRecordView {
     /* 00 */ u8 pad_00[4];
     /* 04 */ u8 mPayloadCode;
     /* 05 */ u8 pad_05[3];

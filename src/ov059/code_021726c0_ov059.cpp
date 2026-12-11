@@ -11,7 +11,7 @@ static inline s32 func_ov059_02172d98_inline(s32 value, s32 factor) {
     return value;
 }
 
-u16 Unk0217472cA::ComputeWhiteToRedColor(s32 scaleFactor) {
+u16 WaveQuadDrawer::ComputeWhiteToRedColor(s32 scaleFactor) {
     s32 lowFieldValue = func_ov059_02172d98_inline(31, scaleFactor);
     s32 upperFieldValue = func_ov059_02172d98_inline(0, scaleFactor);
     return lowFieldValue | (upperFieldValue << 5) | (upperFieldValue << 10);
@@ -23,7 +23,7 @@ static inline void func_ov059_021727e0_inline(TextureParams *textureParams) {
     reg_G3_TEXPLTT_BASE = a->mTexPlttBase;
 }
 
-void Unk0217472cA::DrawWaveQuads(s32 amplitude) {
+void WaveQuadDrawer::DrawWaveQuads(s32 amplitude) {
     s32 v13;
     s16 coordFactor = mUnk_34;
     s32 coordMultiple = 0x4000;
@@ -139,14 +139,14 @@ static inline void func_ov059_021726c0_inline_b(s32 scaleX, s32 scaleY, s32 scal
     reg_G3_MTX_SCALE = scaleZ;
 }
 
-s32 Unk0217472cA::func_ov059_0217277c(s32 height) {
+s32 WaveQuadDrawer::func_ov059_0217277c(s32 height) {
     mUnk_30 = height;
     s32 coordFactor = MUL_FIXED12_ROUNDED((height >> 1) + 0x20000, 0x80);
     mUnk_34 = coordFactor;
     return MUL_FIXED12_ROUNDED(coordFactor, 0x20000);
 }
 
-void Unk0217472cA::DrawAtPosition(Vector *position) {
+void WaveQuadDrawer::DrawAtPosition(Vector *position) {
     func_ov059_021726c0_inline(position->x, position->y, position->z);
     func_ov059_021726c0_inline_b(0x10000, 0x10000, 0x10000);
     s32 height = mUnk_30;

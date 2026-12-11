@@ -233,7 +233,7 @@ BOOL FlyingBlock::TryCreateContent(s32 strikeValue) {
             func_ov054_0215acd0_inline(burstPosition, mPos.x, mPos.y - 0x18000, 0x200000);
         }
         u32 childCreationBits = (((mCreationParam >> 24) & 0xf) << 16) & 0xf0000;
-        gCreationFlagHandles.mUnk_00 = ((Unk0209bf10B *) this)->mFlagHandles;
+        gCreationFlagHandles.mUnk_00 = ((ReactiveObjectCreationView *) this)->mFlagHandles;
         gCreationFlagMask.mUnk_00 = 0;
         if (gCreationFlagHandles.mUnk_00b[0] != 0) {
             gCreationFlagMask.mUnk_00 |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[0] - 1);
@@ -241,7 +241,7 @@ BOOL FlyingBlock::TryCreateContent(s32 strikeValue) {
         if (gCreationFlagHandles.mUnk_00b[1] != 0) {
             gCreationFlagMask.mUnk_00 |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1);
         }
-        Unk0209bf10B *childObject =
+        ReactiveObjectCreationView *childObject =
             CreateObjectByKind(gChildKindIds[mKind - 4], childCreationBits | 0x10000100, &contentPosition);
         if (childObject == NULL) {
             return FALSE;

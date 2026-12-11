@@ -38,14 +38,14 @@ u16 gMenuEntryCodes[27] = {
 inline EndFadeProcess::~EndFadeProcess() {}
 
 Process *func_ov130_021351f8(void) {
-    return new UnkStruct_02139140();
+    return new EntryCodeMenu();
 }
 
-void UnkStruct_02139140::SetEntryCount() {
+void EntryCodeMenu::SetEntryCount() {
     mEntryCount = 27;
 }
 
-char *UnkStruct_02139140::GetEntryText(s32 entryIndex) {
+char *EntryCodeMenu::GetEntryText(s32 entryIndex) {
     char *labels[27] = {
         "HANACHAN",    "SNOWBALL", "LUIGI",    "COIN",       "MEMORY",  "BOMROOM", "PACHINKO", "TAMAIRE",   "JUMP",
         "JUMP2",       "AMIDA",    "FLOWER",   "BOMTHROW",   "SPEED",   "CARD",    "TERESA",   "BLACKJACK", "PANEL",
@@ -54,7 +54,7 @@ char *UnkStruct_02139140::GetEntryText(s32 entryIndex) {
     return labels[entryIndex];
 }
 
-void UnkStruct_02139140::RequestEntryScene(s32 entryIndex) {
+void EntryCodeMenu::RequestEntryScene(s32 entryIndex) {
     BOOL v2 = FALSE;
     BOOL v1 = FALSE;
     u16 entryCode = gMenuEntryCodes[entryIndex];
@@ -98,7 +98,7 @@ void UnkStruct_02139140::RequestEntryScene(s32 entryIndex) {
 
 inline EntryMenuScreen::~EntryMenuScreen() {}
 
-s32 UnkStruct_02139140::TryInitOnCreate() {
+s32 EntryCodeMenu::TryInitOnCreate() {
     gMainDispcntFlags |= 16;
     u8 savedValue = data_ov130_0213ace4;
     gIsSubBgCaptureSetUp = 0;
@@ -110,7 +110,7 @@ s32 UnkStruct_02139140::TryInitOnCreate() {
     return 1;
 }
 
-s32 UnkStruct_02139140::Release() {
+s32 EntryCodeMenu::Release() {
     if (func_02023328(gRequestedObjectId) == 0 && gRequestedObjectId != 0x151) {
         func_ov130_02122f60();
         UnloadUnloadableArchiveSlotList();

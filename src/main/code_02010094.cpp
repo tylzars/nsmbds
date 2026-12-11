@@ -102,7 +102,7 @@ inline MutexHolder::MutexHolder() {
     OS_InitMutex(&mMutex);
 }
 
-inline UnkStruct_02088920::UnkStruct_02088920() {
+inline InitializedCallbackQueue::InitializedCallbackQueue() {
     InitCallbackQueue(this);
 }
 
@@ -500,5 +500,5 @@ OSMessage gMessageThreadQueueBuffer[5];
 MutexHolder gMutexHolder;
 OSMessageQueue gMessageThreadQueue;
 SharedRecord gOwnParticipantRecord __attribute__((aligned(32)));
-UnkStruct_02088920 gCallbackQueue;
+InitializedCallbackQueue gCallbackQueue;
 OSThread gMessageThread;

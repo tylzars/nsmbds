@@ -30,7 +30,7 @@ Rotation::Rotation() {}
 
 BandPoint::BandPoint() {}
 
-UnkStruct_0200313c::UnkStruct_0200313c() {
+EmptyLinkList::EmptyLinkList() {
     mUnk_00 = 0;
     mUnk_04 = 0;
 }

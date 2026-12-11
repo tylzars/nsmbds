@@ -15,7 +15,7 @@ typedef BOOL (BellowsCorkParent::*BellowsCorkParentFn)(s32);
 typedef BOOL (ObjBellows::*ObjBellowsFn)(s32);
 typedef BOOL (ObjCork::*ObjCorkFn)(s32);
 
-struct Unk0217472cA {
+struct WaveQuadDrawer {
     u16 ComputeWhiteToRedColor(s32 scaleFactor);
     void DrawAtPosition(Vector *position);
     s32 func_ov059_0217277c(s32 height);
@@ -46,7 +46,7 @@ public:
     BOOL SetCurrentFunc(BellowsCorkParentFn newFunc, s32 funcArgument);
 
 // mDrawer: draws with the I_dokan texture (dokan is Japanese for a pipe).
-    /* 3f4 */ Unk0217472cA mDrawer;
+    /* 3f4 */ WaveQuadDrawer mDrawer;
     /* 42c */ Bounds mBounds;
     /* 498 */ BellowsCorkParentFn mCurrentFunc;
     /* 4a0 */ ObjCork *mCork;

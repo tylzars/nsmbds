@@ -62,8 +62,8 @@ public:
 
     /* 00 */ ModelFile mKinoDModelFile;
     /* 08 */ ModelFile mShadowCylinderModelFile;
-    /* 10 */ UnkStruct_021249ec mKinoWaitFile;
-    /* 18 */ UnkStruct_021249ec mKinoWalkFile;
+    /* 10 */ ReferenceCountedFileById mKinoWaitFile;
+    /* 18 */ ReferenceCountedFileById mKinoWalkFile;
     /* 20 */ ModelRenderDefaultScaleBlend mModel;
     /* ec */ ShadowModel mShadow;
     /* f8 */ WalkPath *mPath;

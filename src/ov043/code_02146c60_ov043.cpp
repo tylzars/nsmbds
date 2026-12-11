@@ -319,10 +319,12 @@ BOOL PotKoopaJr::AdvancePotSequence(s32 funcArgument) {
                 if (mPotModel.mFrameIndexCounter.IsAtEnd() != 0) {
                     mPotHidden = 1;
                     u16 carriedValue =
-                        ((Unk0209bf10B *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, NULL))->mFlagHandles;
+                        ((ReactiveObjectCreationView *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, NULL))
+                            ->mFlagHandles;
                     Vector spawnPosition(mPos);
                     spawnPosition.z = 0x80000;
-                    ((Unk0209bf10B *) CreateWithStartValues(PROCESS_KIND_THIRD, 1, &spawnPosition, NULL, NULL, NULL))
+                    ((ReactiveObjectCreationView *) CreateWithStartValues(PROCESS_KIND_THIRD, 1, &spawnPosition, NULL,
+                                                                          NULL, NULL))
                         ->mFlagHandles = carriedValue << 8;
                     SetCurrentFunc(&PotKoopaJr::AdvanceAnimationBeforeSecondAngle, 0);
                     CreateSecondEmitterAt(0, mPos);
@@ -422,10 +424,11 @@ BOOL PotKoopaJr::AdvanceCreateKoopaJr(s32 funcArgument) {
         if ((u16) (mKoopaJrModel.mFrameIndexCounter.mFramePosition >> 12) == 0x24) {
             ((Unk02146c60A *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, NULL))->mUnk_568 = 1;
             u16 carriedValue =
-                ((Unk0209bf10B *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, NULL))->mFlagHandles;
+                ((ReactiveObjectCreationView *) FindNextObjectOfKind(PROCESS_KIND_TILE_CLEAR_SWITCH, NULL))
+                    ->mFlagHandles;
             Vector spawnPosition(mKoopaJrPos);
             spawnPosition.z = 0x80000;
-            ((Unk0209bf10B *) CreateKoopaJrObject(spawnPosition))->mFlagHandles = carriedValue;
+            ((ReactiveObjectCreationView *) CreateKoopaJrObject(spawnPosition))->mFlagHandles = carriedValue;
             RequestEnd();
             gCourseSceneFlags = gCourseSceneFlags & ~COURSE_SCENE_FLAG_COUNTER_OFFSET;
         }

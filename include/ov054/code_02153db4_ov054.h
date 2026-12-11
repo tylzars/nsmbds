@@ -12,7 +12,7 @@ class Process;
 class StarCoin;
 typedef BOOL (StarCoin::*StarCoinFn)();
 
-struct Unk0216d030A {
+struct OutsideViewBounds {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -31,7 +31,7 @@ public:
     virtual void ReactToEnemyContact();
     BOOL AdvanceRiseHoldAndFall();
     BOOL AdvanceSpinUntilCollected();
-    BOOL IsVerticallyOutsideView(Vector *objectPos, Unk0216d030A *bounds, s32 slotIndex);
+    BOOL IsVerticallyOutsideView(Vector *objectPos, OutsideViewBounds *bounds, s32 slotIndex);
     BOOL TryCollectOnContact();
     void Collect();
     void AdvanceCurrentFuncOrDefault();

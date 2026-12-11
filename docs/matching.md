@@ -858,7 +858,7 @@
   NinePartQuad::DrawTexturedQuad). Where the first use must not go through an inline, its store is written out and the
   local is `s32` (SpringCapDrawer::DrawWithDisplacement).
 - A vertex member loaded before the texcoord member whose store comes first -> one inline that takes the texcoord and
-  the vertex pair and stores both (Unk0218258cA::DrawQuads).
+  the vertex pair and stores both (QuadDrawer::DrawQuads).
 - Two coordinates packed into one register word where the y half is converted first and finished last -> both in `s16`
   locals declared once for the whole function and set again for every point, y before x (`y = p.y >> 6; x = p.x >> 6; v
   = (u16) x | ((u16) y << 16);`); locals in an inner block, or an inline, fold back into the expression

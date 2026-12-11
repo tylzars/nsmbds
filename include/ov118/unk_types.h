@@ -168,7 +168,7 @@ public:
     /* 5db */ u8 mUnk_5db;
 };
 
-struct Unk0218f498A {
+struct SlotPlayerStateView {
     /* 00 */ u8 pad_00[0x5c];
     /* 5c */ PlaneVector mPos;
     /* 68 */ u8 pad_68[0x11c - 0x68];

@@ -228,7 +228,7 @@ BOOL WAwa::AdvanceScaleCycleThenShrink() {
         } else {
             AdvanceScaleCycle(0);
         }
-        if (((Unk0209bf10B *) this)->mFlagHandles != 0 && (mFlagMask & gFlags) != 0) {
+        if (((ReactiveObjectCreationView *) this)->mFlagHandles != 0 && (mFlagMask & gFlags) != 0) {
             SetCurrentFunc(&gWAwaShrinkFuncEntry);
         }
     }
@@ -261,7 +261,7 @@ BOOL WAwa::AdvanceHiddenState() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-    } else if (step != -1 && ((Unk0209bf10B *) this)->mFlagHandles != 0 && (mFlagMask & gFlags) == 0) {
+    } else if (step != -1 && ((ReactiveObjectCreationView *) this)->mFlagHandles != 0 && (mFlagMask & gFlags) == 0) {
         SetCurrentFunc(&gWAwaGrowFuncEntry);
     }
     return TRUE;

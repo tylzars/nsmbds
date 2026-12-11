@@ -9,7 +9,7 @@ struct LoadedFile;
 
 struct ParticleFileHeader;
 
-class UnkStruct_02023180;
+class EmitterManagerHolder;
 
 // SecondResourceRow: pairs a particle resource file id with a flat item index.
 struct SecondResourceRow {
@@ -42,17 +42,17 @@ public:
     virtual BOOL TryKeepRecord(ParticleEmitter *particleEmitter, s32 c);
 };
 
-struct Unk02021eb8 {
+struct KeptEmitterSlot {
     /* 00 */ u32 mUnk_00;
     /* 04 */ EmitOnStartKeeper mUnk_04;
 };
 
 typedef void (*ParticleEmitterStoreFn)(ParticleEmitter *, void *);
 
-class UnkStruct_02023180 {
+class EmitterManagerHolder {
 public:
-    UnkStruct_02023180();
-    virtual ~UnkStruct_02023180();
+    EmitterManagerHolder();
+    virtual ~EmitterManagerHolder();
     void AdvanceEmitterManagers();
     void InitSecondEmitterManager();
     void InitEmitterManagers(s32 a);
@@ -62,21 +62,21 @@ public:
     /* 0c */ SPLManager *mFirstEmitterManager;
     /* 10 */ SPLManager *mSecondEmitterManager;
     /* 14 */ EmitterEntryTable mEntryTable;
-    /* 75c */ Unk02021eb8 mUnk_75c;
+    /* 75c */ KeptEmitterSlot mUnk_75c;
     /* 768 */ u32 mUnk_768;
     /* 76c */ EmitOnStartExpireKeeper mEmitOnStartExpireKeeper;
     /* 774 */ StopEmitExpireKeeper mStopEmitExpireKeeper;
     /* 778 */ ExpireAllKeeper mExpireAllKeeper;
-    /* 77c */ Unk02021eb8 mUnk_77c;
-    /* 788 */ Unk02021eb8 mUnk_788;
-    /* 794 */ Unk02021eb8 mUnk_794;
-    /* 7a0 */ Unk02021eb8 mUnk_7a0;
-    /* 7ac */ Unk02021eb8 mUnk_7ac;
-    /* 7b8 */ Unk02021eb8 mUnk_7b8;
-    /* 7c4 */ Unk02021eb8 mUnk_7c4;
-    /* 7d0 */ Unk02021eb8 mUnk_7d0;
-    /* 7dc */ Unk02021eb8 mUnk_7dc;
-    /* 7e8 */ Unk02021eb8 mUnk_7e8;
+    /* 77c */ KeptEmitterSlot mUnk_77c;
+    /* 788 */ KeptEmitterSlot mUnk_788;
+    /* 794 */ KeptEmitterSlot mUnk_794;
+    /* 7a0 */ KeptEmitterSlot mUnk_7a0;
+    /* 7ac */ KeptEmitterSlot mUnk_7ac;
+    /* 7b8 */ KeptEmitterSlot mUnk_7b8;
+    /* 7c4 */ KeptEmitterSlot mUnk_7c4;
+    /* 7d0 */ KeptEmitterSlot mUnk_7d0;
+    /* 7dc */ KeptEmitterSlot mUnk_7dc;
+    /* 7e8 */ KeptEmitterSlot mUnk_7e8;
 };
 
 extern u8 gEmitterAdvanceAllowed;

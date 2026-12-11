@@ -406,12 +406,12 @@ ReferenceCountedFile *func_ov130_021249d8(ReferenceCountedFile *referenceCounted
 NNSG3dResFileHeader *AcquireFileHeaderWithResSetup(ReferenceCountedFile *referenceCountedFile);
 NNSG3dResFileHeader *AcquireFileHeader(ReferenceCountedFile *referenceCountedFile);
 
-class UnkStruct_021249ec : public ReferenceCountedFile {
+class ReferenceCountedFileById : public ReferenceCountedFile {
 public:
-    UnkStruct_021249ec(u32 a) {
+    ReferenceCountedFileById(u32 a) {
         func_ov130_021249ec(this, a);
     }
-    ~UnkStruct_021249ec() {
+    ~ReferenceCountedFileById() {
         func_ov130_021249d8(this);
     }
 };

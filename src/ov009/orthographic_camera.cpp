@@ -27,7 +27,7 @@
 inline Vector::Vector() {}
 
 inline CameraProcess::~CameraProcess() {}
-inline UnkStruct_020dab3c::~UnkStruct_020dab3c() {}
+inline LookAtCameraProcess::~LookAtCameraProcess() {}
 
 static inline Vec3 *func_ov009_020d3a94_inline(Vector *vector) {
     return vector;

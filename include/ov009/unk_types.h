@@ -292,7 +292,7 @@ typedef struct TitleSequence {
     /* 0eb */ u8 pad_0eb[0x1];
     /* 0ec */ BackgroundPriority mBackgroundPriority;
     /* 0f0 */ ScrollingBackground mScrollingBackground;
-    /* 110 */ UnkStruct_02023180 mEmitterManagers;
+    /* 110 */ EmitterManagerHolder mEmitterManagers;
     /* 904 */ u8 mFirstCharacterIndex;
     /* 905 */ u8 mAlternateSequence;
     /* 906 */ u8 mSkipUpdate;
@@ -815,9 +815,9 @@ public:
     /* 1cc */ TtlBirdEntry mEntries[2];
 };
 
-class UnkStruct_020dab3c : public CameraProcess {
+class LookAtCameraProcess : public CameraProcess {
 public:
-    virtual ~UnkStruct_020dab3c();
+    virtual ~LookAtCameraProcess();
 
     /* cc */ Vector mCamTarget;
     /* dc */ Vector mCamPos;
@@ -825,7 +825,7 @@ public:
     /* fc */ Rotation mRotation;
 };
 
-class OrthographicCamera : public UnkStruct_020dab3c {
+class OrthographicCamera : public LookAtCameraProcess {
 public:
     virtual ~OrthographicCamera() {}
     virtual s32 TryInitOnCreate();

@@ -85,16 +85,16 @@ static inline Vector *func_020b2408_inline(u32 slot) {
     return &gSlotViewVelocity[slot];
 }
 
-static inline Unk020b16a0A *func_020b1d6c_inline(TileMapView *tileMapView, s32 slot) {
-    return (Unk020b16a0A *) ((u8 *) tileMapView + slot * 16 + 0x600);
+static inline TileMapViewSlotView *func_020b1d6c_inline(TileMapView *tileMapView, s32 slot) {
+    return (TileMapViewSlotView *) ((u8 *) tileMapView + slot * 16 + 0x600);
 }
 
 static inline s32 func_020b16a0_mul(s32 multiplicand, s32 multiplier) {
     return MUL_FIXED12_ROUNDED(multiplicand, multiplier);
 }
 
-static inline Unk020b16a0A *func_020b063c_inline(TileMapView *tileMapView, s32 slot) {
-    return (Unk020b16a0A *) ((u8 *) tileMapView + slot * 16 + 0x600);
+static inline TileMapViewSlotView *func_020b063c_inline(TileMapView *tileMapView, s32 slot) {
+    return (TileMapViewSlotView *) ((u8 *) tileMapView + slot * 16 + 0x600);
 }
 
 static inline BOOL func_020b0c48_inline(void) {
@@ -4514,8 +4514,8 @@ void TileMapView::ActivateRegionPartAtPlayer(Vector *playerPos, u8 slot) {
 
 void TileMapView::AddRegionPartEntry(RegionPartBounds *bounds, u8 recordIndex, u8 partIndex) {
     u8 entryCount = mRegionRecords[recordIndex].mParts[partIndex].mEntryCount;
-    Unk020b063cH *nextEntryBase =
-        (Unk020b063cH *) ((s32) this + recordIndex * 0x304 + partIndex * 0xc0 + entryCount * 0x14);
+    TileMapViewRegionView *nextEntryBase =
+        (TileMapViewRegionView *) ((s32) this + recordIndex * 0x304 + partIndex * 0xc0 + entryCount * 0x14);
     u16 d;
     nextEntryBase->mUnk_7824.mEntries[0].mNegatedVerticalMin = bounds->mNegatedVerticalMin;
     nextEntryBase->mUnk_7824.mEntries[0].mNegatedVerticalMax = bounds->mNegatedVerticalMax;
@@ -4533,7 +4533,7 @@ void TileMapView::AddRegionPart(RegionPartBounds *bounds, s32 destinationPosX, u
     if (partBounds->mNegatedVerticalMin != 0) {
         return;
     }
-    Unk020b063cH *partBase = (Unk020b063cH *) ((u8 *) this + recordIndex * 0x304 + partIndex * 0xc0);
+    TileMapViewRegionView *partBase = (TileMapViewRegionView *) ((u8 *) this + recordIndex * 0x304 + partIndex * 0xc0);
     partBase->mUnk_7824.mDestinationPosX = destinationPosX;
     f = (u32) recordIndex;
     mRegionRecords[f].mParts[partIndex].mBounds.mNegatedVerticalMin = bounds->mNegatedVerticalMin;

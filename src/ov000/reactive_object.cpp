@@ -768,7 +768,7 @@ u8 gIsEntryObjectsSkipped;
 u8 gIsExecuteHoldActive;
 u8 gNudgeKindBits;
 u16 data_ov000_020ca2a8;
-Unk0209bf10D gCreationFlagHandles;
+CreationFlagHandles gCreationFlagHandles;
 u32 data_ov000_020ca2b8;
 u32 gNudgeRectMask;
 s32 gHorizontalLimit;
@@ -2484,16 +2484,16 @@ void DecrementEntryTimersAndClearFlags(void) {
     } while (entryCursor->mKindIndex != OBJECT_ENTRY_KIND_INDEX_LIST_END);
 }
 
-Unk0209bf10B *CreateObjectByKind(u32 kindIndex, u32 startValues, Vector *position) {
-    Unk0209bf10B *createdObject;
+ReactiveObjectCreationView *CreateObjectByKind(u32 kindIndex, u32 startValues, Vector *position) {
+    ReactiveObjectCreationView *createdObject;
     ObjectKindRow *kindRow;
 
     if (gProcessKindsByKindIndex[kindIndex] == 0x145) {
         return NULL;
     }
     kindRow = &gKindIndexRows[kindIndex];
-    createdObject = (Unk0209bf10B *) CreateWithStartValues(gProcessKindsByKindIndex[kindIndex], startValues, position,
-                                                           NULL, NULL, NULL);
+    createdObject = (ReactiveObjectCreationView *) CreateWithStartValues(gProcessKindsByKindIndex[kindIndex],
+                                                                         startValues, position, NULL, NULL, NULL);
     if (createdObject == NULL) {
         return createdObject;
     }
@@ -2521,9 +2521,9 @@ Unk0209bf10B *CreateObjectByKind(u32 kindIndex, u32 startValues, Vector *positio
     return createdObject;
 }
 
-Unk0209bf10B *CreateObjectFromEntry(ObjectEntry *entry, ObjectKindRow *kindRow, u8 *entryFlags, u16 *entryTimer,
-                                    u8 containingRectId, s32 f) {
-    Unk0209bf10B *createdObject;
+ReactiveObjectCreationView *CreateObjectFromEntry(ObjectEntry *entry, ObjectKindRow *kindRow, u8 *entryFlags,
+                                                  u16 *entryTimer, u8 containingRectId, s32 f) {
+    ReactiveObjectCreationView *createdObject;
 
     if (gProcessKindsByKindIndex[entry->mKindIndex] == 0x145) {
         return NULL;
@@ -2539,8 +2539,8 @@ Unk0209bf10B *CreateObjectFromEntry(ObjectEntry *entry, ObjectKindRow *kindRow, 
     if (gCreationFlagHandles.mUnk_00b[1] != 0) {
         gCreationFlagMask.mUnk_00 |= (u64) 1 << (gCreationFlagHandles.mUnk_00b[1] - 1);
     }
-    createdObject = (Unk0209bf10B *) CreateWithStartValues(gProcessKindsByKindIndex[entry->mKindIndex],
-                                                           entry->mCreationParam, &entryPos, NULL, NULL, NULL);
+    createdObject = (ReactiveObjectCreationView *) CreateWithStartValues(
+        gProcessKindsByKindIndex[entry->mKindIndex], entry->mCreationParam, &entryPos, NULL, NULL, NULL);
     if (createdObject != NULL) {
         if (entry->mKindIndex >= 10) {
             createdObject->mContainingRectId = containingRectId;

@@ -1225,10 +1225,10 @@ void FindScene::DrawCurtains() {
         if (mCurtains[curtainIndex].mIsVisible != 0) {
             s32 drawX = mCurtains[curtainIndex].mPosX >> 12;
             s32 drawY = mCurtains[curtainIndex].mPosY >> 12;
-            Unk02099f14B *entry = *(Unk02099f14B **) &data_ov127_020b39f0;
+            OamSourceEntryView *entry = *(OamSourceEntryView **) &data_ov127_020b39f0;
             for (;;) {
-                Unk02099f14A *drawnEntry =
-                    (Unk02099f14A *) DrawScaledEntryOnUpper(entry, drawX, drawY, -1, 1, 0x1000, 0);
+                OamRecordView *drawnEntry =
+                    (OamRecordView *) DrawScaledEntryOnUpper(entry, drawX, drawY, -1, 1, 0x1000, 0);
                 if (drawnEntry != NULL) {
                     u32 highNibble = (drawnEntry->mUnk_04 << 16) >> 28;
                     drawnEntry->mUnk_00 = (drawnEntry->mUnk_00 & ~0xc00) | 0x800;

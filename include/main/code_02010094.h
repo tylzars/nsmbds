@@ -27,9 +27,9 @@ struct CallbackQueue {
     /* 64 */ s32 mRunIndex;
 };
 
-class UnkStruct_02088920 : public CallbackQueue {
+class InitializedCallbackQueue : public CallbackQueue {
 public:
-    UnkStruct_02088920();
+    InitializedCallbackQueue();
 };
 
 struct ParentSessionInfo {

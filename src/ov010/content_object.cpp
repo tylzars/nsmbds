@@ -1291,7 +1291,7 @@ BOOL ContentObject::AdvanceRiseIntoPlace() {
         mVelocity.y = 0x2000;
         mStep = 0;
     } else if (mStep == 0) {
-        Unk020d0be4A *parent = (Unk020d0be4A *) FindNextObjectOfKind(0x86, NULL);
+        ChildBlockParentView *parent = (ChildBlockParentView *) FindNextObjectOfKind(0x86, NULL);
         if (parent != NULL) {
             mParent = parent;
             mStep = 1;
@@ -1408,7 +1408,7 @@ BOOL ContentObject::AdvanceMoveToChildHome() {
         mStep = 0;
         mDrawFlags = 0;
     } else if (mStep == 0) {
-        Unk020d0be4A *parent = (Unk020d0be4A *) FindNextObjectOfKind(0x86, NULL);
+        ChildBlockParentView *parent = (ChildBlockParentView *) FindNextObjectOfKind(0x86, NULL);
         if (parent != NULL) {
             mParent = parent;
             mStep = 1;
@@ -1472,7 +1472,7 @@ BOOL ContentObject::AdvanceFlyUntilPlayerContact() {
         mVelocity.y = 0x5000;
         mStep = 0;
     } else if (mStep == 0) {
-        Unk020d0be4A *parent = (Unk020d0be4A *) FindNextObjectOfKind(0x86, NULL);
+        ChildBlockParentView *parent = (ChildBlockParentView *) FindNextObjectOfKind(0x86, NULL);
         if (parent != NULL) {
             mParent = parent;
             mStep = 1;

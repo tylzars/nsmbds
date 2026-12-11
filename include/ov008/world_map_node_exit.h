@@ -8,14 +8,14 @@ struct ProcessKindRecord;
 class WorldMap;
 class ScriptedCursor;
 
-typedef struct Unk020daaacA {
+typedef struct CursorFilePairParam {
     u32 mUnk_00;
-} Unk020daaacA;
+} CursorFilePairParam;
 
-typedef struct Unk020daaacB {
+typedef struct CursorScriptParam {
     u32 mUnk_00 : 4;
     u32 pad_04 : 28;
-} Unk020daaacB;
+} CursorScriptParam;
 
 typedef struct CursorFilePair {
     /* 00 */ u32 mModelFileId;

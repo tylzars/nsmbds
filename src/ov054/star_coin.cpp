@@ -105,7 +105,7 @@ void StarCoin::ReactToEnemyContact() {
 
 s32 StarCoin::ReactToHazard() {}
 
-BOOL StarCoin::IsVerticallyOutsideView(Vector *objectPos, Unk0216d030A *bounds, s32 slotIndex) {
+BOOL StarCoin::IsVerticallyOutsideView(Vector *objectPos, OutsideViewBounds *bounds, s32 slotIndex) {
     PlaneVector extentOffset;
     PlaneVector extentSize;
     Vector position;
@@ -183,7 +183,7 @@ BOOL StarCoin::AdvanceRiseHoldAndFall() {
                 mVelocity.y = newVelocityY;
             }
             AdvancePositionByAngle();
-            Unk0216d030A bounds;
+            OutsideViewBounds bounds;
             bounds.mUnk_00 = mBoundsOffset.mX << 12;
             bounds.mUnk_04 = mBoundsOffset.mY << 12;
             bounds.mUnk_08 = mEndBoundsSize.mX << 11;

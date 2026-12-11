@@ -46,7 +46,7 @@ struct BonusSpark {
     /* 17 */ u8 mIsGravityUp;
 };
 
-struct Unk020f0ae8C {
+struct FlyerShotParticle {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mSpeed;
@@ -263,8 +263,8 @@ public:
     /* e50 */ MultiFlyer mFlyers[10];
     /* 1008 */ Bonus mBonuses[8];
     /* 10e8 */ FlyerMarker mFlyerMarkers[10];
-    /* 11b0 */ Unk020f0ae8C mBonusPuffs[64];
-    /* 16b0 */ Unk020f0ae8C mContactSparks[64];
+    /* 11b0 */ FlyerShotParticle mBonusPuffs[64];
+    /* 16b0 */ FlyerShotParticle mContactSparks[64];
     /* 1bb0 */ s32 mBackgroundScroll;
     /* 1bb4 */ s32 mBackgroundScrollPerCall;
     /* 1bb8 */ BonusSpark mBonusSparks[40];

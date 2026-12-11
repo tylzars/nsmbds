@@ -37,7 +37,7 @@ struct RegionRecord {
     /* 301 */ u8 pad_301[3];
 };
 
-struct Unk020b063cH {
+struct TileMapViewRegionView {
     /* 0000 */ u8 pad_0000[0x7824];
     /* 7824 */ RegionPart mUnk_7824;
 };

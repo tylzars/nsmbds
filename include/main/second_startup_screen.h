@@ -179,15 +179,15 @@ public:
     /* 0xc */ s32 mDistance;
 };
 
-class UnkStruct_0200313c : public LinkList {
+class EmptyLinkList : public LinkList {
 public:
-    UnkStruct_0200313c();
+    EmptyLinkList();
 };
 
 #define OBJECT_ID_LIST_MASK 7
 
 // ObjectIdList: one of eight lists of object links, picked by object id & 7 (the array gObjectIdLists).
-class ObjectIdList : public UnkStruct_0200313c {
+class ObjectIdList : public EmptyLinkList {
 public:
     ObjectIdList();
 };

@@ -180,7 +180,7 @@ void DippingSurface::UpdateContactsAndStartDips() {
     do {
         for (TileContact *contact = segment->mBounds.mAttachedContacts[0]; contact != NULL;
              contact = contact->mNextAttached[0]) {
-            Unk0218f498A *owner = (Unk0218f498A *) contact->mOwner;
+            SlotPlayerStateView *owner = (SlotPlayerStateView *) contact->mOwner;
             if (owner != NULL && owner->mGroup == 1) {
                 PlaneVector *position = &owner->mPos;
                 position->mY = segment->mBounds.mLocalTopLeft.mY + mPos.y;

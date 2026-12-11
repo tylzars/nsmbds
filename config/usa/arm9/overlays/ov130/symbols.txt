@@ -458,13 +458,13 @@ _ZN9HubScreen10DrawObjectEv kind:function(arm,size=0x70) addr:0x02134834
 _ZN9HubScreen16AdvanceOnExecuteEv kind:function(arm,size=0x1e4) addr:0x021348a4
 _ZN9HubScreen15TryInitOnCreateEv kind:function(arm,size=0x38c) addr:0x02134a88
 _Z15CreateHubScreenv kind:function(arm,size=0x7c) addr:0x02134e14
-_ZN18UnkStruct_02139140D1Ev kind:function(arm,size=0x44) addr:0x02134e90 weak
-_ZN18UnkStruct_02139140D0Ev kind:function(arm,size=0x4c) addr:0x02134ed4 weak
-_ZN18UnkStruct_021391407ReleaseEv kind:function(arm,size=0x4c) addr:0x02134f20
-_ZN18UnkStruct_0213914015TryInitOnCreateEv kind:function(arm,size=0x6c) addr:0x02134f6c
-_ZN18UnkStruct_0213914017RequestEntrySceneEi kind:function(arm,size=0x1d0) addr:0x02134fd8
-_ZN18UnkStruct_0213914012GetEntryTextEi kind:function(arm,size=0x44) addr:0x021351a8
-_ZN18UnkStruct_0213914013SetEntryCountEv kind:function(arm,size=0xc) addr:0x021351ec
+_ZN13EntryCodeMenuD1Ev kind:function(arm,size=0x44) addr:0x02134e90 weak
+_ZN13EntryCodeMenuD0Ev kind:function(arm,size=0x4c) addr:0x02134ed4 weak
+_ZN13EntryCodeMenu7ReleaseEv kind:function(arm,size=0x4c) addr:0x02134f20
+_ZN13EntryCodeMenu15TryInitOnCreateEv kind:function(arm,size=0x6c) addr:0x02134f6c
+_ZN13EntryCodeMenu17RequestEntrySceneEi kind:function(arm,size=0x1d0) addr:0x02134fd8
+_ZN13EntryCodeMenu12GetEntryTextEi kind:function(arm,size=0x44) addr:0x021351a8
+_ZN13EntryCodeMenu13SetEntryCountEv kind:function(arm,size=0xc) addr:0x021351ec
 _Z19func_ov130_021351f8v kind:function(arm,size=0x38) addr:0x021351f8
 _ZN10WindowFade15RequestFadeKindEi kind:function(arm,size=0x58) addr:0x02135230
 _ZN10WindowFade12SetFadeClearEv kind:function(arm,size=0xc) addr:0x02135288
@@ -797,7 +797,7 @@ _ZTV11CountColumn kind:data(any) addr:0x02138ef4
 _ZTV17PickedEntryScreen kind:data(word[20]) addr:0x02138f34
 _ZTV9HubButton kind:data(any) addr:0x02138f98
 _ZTV9HubScreen kind:data(word[20]) addr:0x02138fb0
-_ZTV18UnkStruct_02139140 kind:data(word[23]) addr:0x02139138
+_ZTV13EntryCodeMenu kind:data(word[23]) addr:0x02139138
 _ZTV10WindowFade kind:data(any) addr:0x0213919c
 _ZTV13ConfirmButton kind:data(any) addr:0x02139558
 _ZTV11LevelButton kind:data(any) addr:0x02139570

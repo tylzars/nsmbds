@@ -37,7 +37,7 @@ public:
     void InitCourseSetup();
 
     /* 0x0064 */ UnkStruct_020bdcc8 mSubScreen;
-    /* 0x0160 */ UnkStruct_02023180 mEmitterManagers;
+    /* 0x0160 */ EmitterManagerHolder mEmitterManagers;
     /* 0x0954 */ FrameCycles mUnk_954;
     /* 0x0958 */ ProjectilePool mUnk_958;
     /* 0x121c */ TransientPool mUnk_121c;

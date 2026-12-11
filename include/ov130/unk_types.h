@@ -765,7 +765,7 @@ public:
     /* 1a4 */ TallyRow mTallyRows[4];
     /* 394 */ ContinueButton mContinueButton;
     /* 3dc */ ExitButton mExitButton;
-    /* 424 */ UnkStruct_02023180 mEmitterManagers;
+    /* 424 */ EmitterManagerHolder mEmitterManagers;
     /* c18 */ MtxFx22 mBackgroundMatrix;
 // Set to 0 for each player index in TryInitOnCreate; never read.
     /* c28 */ u8 mUnk_c28[4];
@@ -1039,10 +1039,10 @@ public:
     /* 22f */ u8 pad_22f[0x1];
 };
 
-class UnkStruct_02139140 : public EntryMenuScreen {
+class EntryCodeMenu : public EntryMenuScreen {
 public:
-    UnkStruct_02139140() {}
-    virtual ~UnkStruct_02139140() {}
+    EntryCodeMenu() {}
+    virtual ~EntryCodeMenu() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual void SetEntryCount();

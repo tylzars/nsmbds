@@ -67,7 +67,7 @@ void func_020232bc(ReactiveObject *reactiveObject, Vector *position) {
     reactiveObject->RefreshRectIdAt(position);
 }
 
-UnkStruct_02023180::UnkStruct_02023180() {
+EmitterManagerHolder::EmitterManagerHolder() {
     gEmitterManagers = (EmitterManagers *) this;
     mFirstEmitterManager = NULL;
     mSecondEmitterManager = NULL;
@@ -84,7 +84,7 @@ UnkStruct_02023180::UnkStruct_02023180() {
     mUnk_7dc.mUnk_00 = 0;
 }
 
-UnkStruct_02023180::~UnkStruct_02023180() {
+EmitterManagerHolder::~EmitterManagerHolder() {
     if (gEmitterPool != NULL) {
         RemoveAllEmitterEntries(&mEntryTable);
         func_0204c0ac(gEmitterPool);
@@ -101,7 +101,7 @@ u32 AllocEmitterPoolBytes(s32 byteCount) {
     return oldCursor;
 }
 
-void UnkStruct_02023180::InitEmitterManagers(s32 resourceFileIndex) {
+void EmitterManagerHolder::InitEmitterManagers(s32 resourceFileIndex) {
     u32 poolSize;
     u32 *poolBase;
     s32 hasLinkSessionKind;
@@ -192,7 +192,7 @@ u32 LookupSecondResourceFileId(void) {
     return 0x6c3;
 }
 
-void UnkStruct_02023180::InitSecondEmitterManager() {
+void EmitterManagerHolder::InitSecondEmitterManager() {
     u32 currentHeap;
     s32 blockSize;
 
@@ -209,7 +209,7 @@ void UnkStruct_02023180::InitSecondEmitterManager() {
     ResizeHeapBlock((struct Heap *) currentHeap, (s32) mSecondResourceFile, blockSize);
 }
 
-void UnkStruct_02023180::AdvanceEmitterManagers() {
+void EmitterManagerHolder::AdvanceEmitterManagers() {
     if (gEmitterAdvanceAllowed != 0 || (GetMainFunctionIndex() == 0 && func_02022c3c_inline())) {
         RemoveDiscardedEmitterEntries(&mEntryTable);
         SPLManager_Update(mFirstEmitterManager);

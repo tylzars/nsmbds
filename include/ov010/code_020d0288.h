@@ -12,7 +12,7 @@ class Process;
 
 class ContentBlock;
 
-struct Unk020d0be4A {
+struct ChildBlockParentView {
     /* 000 */ u8 pad_000[0x4d0];
     /* 4d0 */ s32 mChildHomeX[6];
     /* 4e8 */ s32 mChildHomeY[6];
@@ -113,7 +113,7 @@ public:
     ContentObjectFn GetFlyUntilPlayerContactFromInitPrizeKind();
     ContentObjectFn GetLaunchFromTryInitOnCreateInMode5();
 
-    /* 3f4 */ Unk020d0be4A *mParent;
+    /* 3f4 */ ChildBlockParentView *mParent;
     /* 3f8 */ ModelRenderAnimation mModelAndAnimation;
     /* 4a0 */ ModelRender mModelRender;
     /* 530 */ TileBoundsRecord mTopBounds;

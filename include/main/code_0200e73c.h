@@ -16,8 +16,8 @@ struct ParentEntry;
 
 struct CallbackQueue;
 class MutexHolder;
-class UnkStruct_02088920;
-struct Unk02046e98;
+class InitializedCallbackQueue;
+struct SharedRecordView;
 
 struct NickName {
     /* 00 */ u16 mUnk_00[10];
@@ -68,7 +68,7 @@ extern OSMessage gMessageThreadQueueBuffer[];
 extern MutexHolder gMutexHolder;
 extern OSMessageQueue gMessageThreadQueue;
 extern SharedRecord gOwnParticipantRecord;
-extern UnkStruct_02088920 gCallbackQueue;
+extern InitializedCallbackQueue gCallbackQueue;
 extern OSThread gMessageThread;
 extern u8 gParentId[6];
 extern void *gLinkLevelTiles[4][2];

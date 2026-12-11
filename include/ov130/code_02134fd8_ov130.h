@@ -4,7 +4,7 @@
 
 class Process;
 
-class UnkStruct_02139140;
+class EntryCodeMenu;
 
 Process *func_ov130_021351f8(void);
 void StopAndResetWindowFade(void);
