@@ -2,4 +2,6 @@
 
 #include "types.h"
 
-extern void *gOamSourceEntryTable[230];
+struct OamSourceEntry;
+
+extern OamSourceEntry *gOamSourceEntryTable[230];

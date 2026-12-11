@@ -4,6 +4,7 @@
 #include "main/code_020a0edc.h"
 #include "ov130/code_02124a70_ov130.h"
 #include "main/file_slot.h"
+#include "ov127/unk_types.h"
 
 struct FloaterParams;
 
@@ -19,7 +20,7 @@ typedef void (Floater::*FloaterFn)();
 #define FLOATER_PATTERN_KIND_EDGES_CLOCKWISE 8
 #define FLOATER_PATTERN_KIND_EDGES_COUNTERCLOCKWISE 9
 #define FLOATER_PATTERN_KIND_DODGE 10
-class Floater {
+class Floater : public FloaterParams {
 public:
     Floater();
     ~Floater();
@@ -88,18 +89,6 @@ public:
     static const FloaterFn &GetNopHandlerFromStartParkedFloaterFromEarlyRecords();
     static const FloaterFn &GetNopHandlerFromIsEveryFloaterParked();
 
-    /* 00 */ s32 mStartScale;
-    /* 04 */ s32 mStartVelocityX;
-    /* 08 */ s32 mStartVelocityY;
-    /* 0c */ s32 mStartVelocityZ;
-    /* 10 */ s32 mBoundsMinX;
-    /* 14 */ s32 mBoundsMaxX;
-    /* 18 */ s32 mBoundsMinY;
-    /* 1c */ s32 mBoundsMaxY;
-    /* 20 */ s32 mHomePosX;
-    /* 24 */ s32 mHomePosY;
-    /* 28 */ s32 mHomePosZ;
-    /* 2c */ s32 mPatternKind;
     /* 30 */ FloaterFn mHandlerFunc;
     /* 38 */ ModelRenderDefaultScaleAnimation mModel;
     /* e4 */ Vector mPos;

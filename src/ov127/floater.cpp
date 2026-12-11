@@ -103,16 +103,16 @@ inline const FloaterFn &Floater::GetNopHandlerFromStartFlyAway() {
 void Floater::StartFromSideAtGameStart(const FloaterParams *params) {
     static Vector leftOffset(-0x100000, 0, 0);
     static Vector rightOffset(0x100000, 0, 0);
-    *(FloaterParams *) this = *params;
-    if (((const Floater *) this)->mHomePosX > 0) {
-        mPos.x = mHomePosX;
-        mPos.y = mHomePosY;
-        mPos.z = mHomePosZ;
+    FloaterParams::operator=(*params);
+    if (((const Floater *) this)->mHomePos.x > 0) {
+        mPos.x = mHomePos.x;
+        mPos.y = mHomePos.y;
+        mPos.z = mHomePos.z;
         func_ov127_020a2278_inline(&mPos, &rightOffset);
     } else {
-        mPos.x = mHomePosX;
-        mPos.y = mHomePosY;
-        mPos.z = mHomePosZ;
+        mPos.x = mHomePos.x;
+        mPos.y = mHomePos.y;
+        mPos.z = mHomePos.z;
         func_ov127_020a2278_inline(&mPos, &leftOffset);
     }
     mScaleFactors.x = 0x1400;
@@ -127,14 +127,14 @@ void Floater::StartFromSideAtGameStart(const FloaterParams *params) {
 
 void Floater::AdvanceApproachAtGameStart() {
     mSineAngle = mSineAngle + 0x200;
-    mVelocity.x = MUL_FIXED12_ROUNDED(mHomePosX - mPos.x, 0x100);
-    mVelocity.y = MUL_FIXED12_ROUNDED(mHomePosY - mPos.y, 0x100);
-    mVelocity.z = MUL_FIXED12_ROUNDED(mHomePosZ - mPos.z, 0x100);
+    mVelocity.x = MUL_FIXED12_ROUNDED(mHomePos.x - mPos.x, 0x100);
+    mVelocity.y = MUL_FIXED12_ROUNDED(mHomePos.y - mPos.y, 0x100);
+    mVelocity.z = MUL_FIXED12_ROUNDED(mHomePos.z - mPos.z, 0x100);
     func_ov127_020a2278_inline(&mPos, &mVelocity);
     if ((mVelocity.x < 0 ? -mVelocity.x : mVelocity.x) < 16 && (mVelocity.y < 0 ? -mVelocity.y : mVelocity.y) < 16) {
-        mPos.x = mHomePosX;
-        mPos.y = mHomePosY;
-        mPos.z = mHomePosZ;
+        mPos.x = mHomePos.x;
+        mPos.y = mHomePos.y;
+        mPos.z = mHomePos.z;
         switch (mPatternKind) {
             case 0:
                 StartWaveInPlace();
@@ -255,16 +255,16 @@ const FloaterParams gEarlyAppearRecords[9][2] = {
 void Floater::StartFromSideDuringPlay(const FloaterParams *params) {
     static Vector leftOffset(-0x100000, 0, 0);
     static Vector rightOffset(0x100000, 0, 0);
-    *(FloaterParams *) this = *params;
-    if (((const Floater *) this)->mHomePosX > 0) {
-        mPos.x = mHomePosX;
-        mPos.y = mHomePosY;
-        mPos.z = mHomePosZ;
+    FloaterParams::operator=(*params);
+    if (((const Floater *) this)->mHomePos.x > 0) {
+        mPos.x = mHomePos.x;
+        mPos.y = mHomePos.y;
+        mPos.z = mHomePos.z;
         func_ov127_020a2278_inline(&mPos, &rightOffset);
     } else {
-        mPos.x = mHomePosX;
-        mPos.y = mHomePosY;
-        mPos.z = mHomePosZ;
+        mPos.x = mHomePos.x;
+        mPos.y = mHomePos.y;
+        mPos.z = mHomePos.z;
         func_ov127_020a2278_inline(&mPos, &leftOffset);
     }
     mTimer = 8;
@@ -279,14 +279,14 @@ void Floater::StartFromSideDuringPlay(const FloaterParams *params) {
 
 void Floater::AdvanceApproachDuringPlay() {
     mSineAngle = mSineAngle + 0x200;
-    mVelocity.x = MUL_FIXED12_ROUNDED(mHomePosX - mPos.x, 0x100);
-    mVelocity.y = MUL_FIXED12_ROUNDED(mHomePosY - mPos.y, 0x100);
-    mVelocity.z = MUL_FIXED12_ROUNDED(mHomePosZ - mPos.z, 0x100);
+    mVelocity.x = MUL_FIXED12_ROUNDED(mHomePos.x - mPos.x, 0x100);
+    mVelocity.y = MUL_FIXED12_ROUNDED(mHomePos.y - mPos.y, 0x100);
+    mVelocity.z = MUL_FIXED12_ROUNDED(mHomePos.z - mPos.z, 0x100);
     func_ov127_020a2278_inline(&mPos, &mVelocity);
     if ((mVelocity.x < 0 ? -mVelocity.x : mVelocity.x) < 24 && (mVelocity.y < 0 ? -mVelocity.y : mVelocity.y) < 24) {
-        mPos.x = mHomePosX;
-        mPos.y = mHomePosY;
-        mPos.z = mHomePosZ;
+        mPos.x = mHomePos.x;
+        mPos.y = mHomePos.y;
+        mPos.z = mHomePos.z;
         switch (mPatternKind) {
             case 0:
                 StartWaveInPlace();
@@ -435,10 +435,10 @@ void Floater::StartReflectVertically() {
 }
 
 void Floater::AdvanceReflectVertically() {
-    if (mPos.y < mHomePosY + mBoundsMinY && mVelocity.y < 0) {
+    if (mPos.y < mHomePos.y + mBounds[2] && mVelocity.y < 0) {
         mVelocity.y = -mVelocity.y;
         mSineAngle = 0;
-    } else if (mPos.y > mHomePosY + mBoundsMaxY && mVelocity.y > 0) {
+    } else if (mPos.y > mHomePos.y + mBounds[3] && mVelocity.y > 0) {
         mVelocity.y = -mVelocity.y;
         mSineAngle = 0;
     }
@@ -449,24 +449,24 @@ s32 gScore;
 
 void Floater::StartReflectInFixedBox() {
     mRotation.mAngleY = 0;
-    mVelocity.x = mStartVelocityX;
-    mVelocity.y = mStartVelocityY;
-    mVelocity.z = mStartVelocityZ;
+    mVelocity.x = mStartVelocity.x;
+    mVelocity.y = mStartVelocity.y;
+    mVelocity.z = mStartVelocity.z;
     mHandlerFunc = GetAdvanceReflectInFixedBoxFunc();
 }
 
 void Floater::AdvanceReflectInFixedBox() {
-    if (mPos.y < mHomePosY && mVelocity.y < 0) {
+    if (mPos.y < mHomePos.y && mVelocity.y < 0) {
         mVelocity.y = -mVelocity.y;
         mSineAngle = 0;
-    } else if (mPos.y > mHomePosY + 0x60000 && mVelocity.y > 0) {
+    } else if (mPos.y > mHomePos.y + 0x60000 && mVelocity.y > 0) {
         mVelocity.y = -mVelocity.y;
         mSineAngle = 0;
     }
-    if (mPos.x < mHomePosX - 0x60000 && mVelocity.x < 0) {
+    if (mPos.x < mHomePos.x - 0x60000 && mVelocity.x < 0) {
         mVelocity.x = -mVelocity.x;
         mSineAngle = 0;
-    } else if (mPos.x > mHomePosX + 0x60000 && mVelocity.x > 0) {
+    } else if (mPos.x > mHomePos.x + 0x60000 && mVelocity.x > 0) {
         mVelocity.x = -mVelocity.x;
         mSineAngle = 0;
     }
@@ -485,13 +485,13 @@ void Floater::StartVShapeShuttle() {
     s32 distanceToRight;
     s32 distanceToMiddle;
     mRotation.mAngleY = 0;
-    mVelocity.x = mStartVelocityX;
-    mVelocity.y = mStartVelocityY;
-    mVelocity.z = mStartVelocityZ;
+    mVelocity.x = mStartVelocity.x;
+    mVelocity.y = mStartVelocity.y;
+    mVelocity.z = mStartVelocity.z;
     mSpeed = func_ov127_020a2064_inline(&mVelocity);
-    Vector leftCorner(mBoundsMinX, mBoundsMaxY, 0);
-    Vector rightCorner(mBoundsMaxX, mBoundsMaxY, 0);
-    Vector bottomMiddle((mBoundsMinX + mBoundsMaxX) >> 1, mBoundsMinY, 0);
+    Vector leftCorner(mBounds[0], mBounds[3], 0);
+    Vector rightCorner(mBounds[1], mBounds[3], 0);
+    Vector bottomMiddle((mBounds[0] + mBounds[1]) >> 1, mBounds[2], 0);
     {
         Vector toLeftCorner = ComputeVectorDifference(leftCorner, mPos);
         distanceToLeft = toLeftCorner.ComputeLength();
@@ -524,9 +524,9 @@ void Floater::StartVShapeShuttle() {
         mVelocity.z = toTarget.z;
     }
     if (mVelocity.TryNormalize() == 0) {
-        mVelocity.x = mStartVelocityX;
-        mVelocity.y = mStartVelocityY;
-        mVelocity.z = mStartVelocityZ;
+        mVelocity.x = mStartVelocity.x;
+        mVelocity.y = mStartVelocity.y;
+        mVelocity.z = mStartVelocity.z;
     } else {
         mVelocity.MultiplyInPlace(mSpeed);
     }
@@ -547,13 +547,13 @@ void Floater::AdvanceVShapeShuttle() {
     hasReachedTargetHorizontal =
         ApproachTargetValue(&mPos.x, mTargetPos.x, mVelocity.x < 0 ? -mVelocity.x : mVelocity.x);
     hasReachedTargetVertical = ApproachTargetValue(&mPos.y, mTargetPos.y, mVelocity.y < 0 ? -mVelocity.y : mVelocity.y);
-    if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMinY) {
+    if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBounds[2]) {
         if (mVelocity.x > 0) {
-            mTargetPos.x = mBoundsMaxX;
-            mTargetPos.y = mBoundsMaxY;
+            mTargetPos.x = mBounds[1];
+            mTargetPos.y = mBounds[3];
         } else {
-            mTargetPos.x = mBoundsMinX;
-            mTargetPos.y = mBoundsMaxY;
+            mTargetPos.x = mBounds[0];
+            mTargetPos.y = mBounds[3];
         }
         {
             Vector towardCorner = ComputeVectorDifference(mTargetPos, mPos);
@@ -564,9 +564,9 @@ void Floater::AdvanceVShapeShuttle() {
         { Vector normalizedVelocity = mVelocity.Normalize(); }
         mVelocity.MultiplyInPlace(mSpeed);
         mSineAngle = 0;
-    } else if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMaxY) {
-        mTargetPos.x = (mBoundsMinX + mBoundsMaxX) >> 1;
-        mTargetPos.y = mBoundsMinY;
+    } else if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBounds[3]) {
+        mTargetPos.x = (mBounds[0] + mBounds[1]) >> 1;
+        mTargetPos.y = mBounds[2];
         {
             Vector towardMiddle = ComputeVectorDifference(mTargetPos, mPos);
             mVelocity.x = towardMiddle.x;
@@ -593,9 +593,9 @@ inline const FloaterFn &Floater::GetAdvanceApproachAtGameStartFunc() {
 }
 
 void Floater::StartReflectInBounds() {
-    mVelocity.x = mStartVelocityX;
-    mVelocity.y = mStartVelocityY;
-    mVelocity.z = mStartVelocityZ;
+    mVelocity.x = mStartVelocity.x;
+    mVelocity.y = mStartVelocity.y;
+    mVelocity.z = mStartVelocity.z;
     mHandlerFunc = GetAdvanceReflectInBoundsFunc();
 }
 
@@ -603,15 +603,15 @@ void Floater::AdvanceReflectInBounds() {
     s32 horizontalVelocity;
     s32 verticalVelocity;
     horizontalVelocity = mVelocity.x;
-    if (horizontalVelocity < 0 && mPos.x < mHomePosX + mBoundsMinX) {
+    if (horizontalVelocity < 0 && mPos.x < mHomePos.x + mBounds[0]) {
         mVelocity.x = -horizontalVelocity;
-    } else if (horizontalVelocity > 0 && mPos.x > mHomePosX + mBoundsMaxX) {
+    } else if (horizontalVelocity > 0 && mPos.x > mHomePos.x + mBounds[1]) {
         mVelocity.x = -horizontalVelocity;
     }
     verticalVelocity = mVelocity.y;
-    if (verticalVelocity < 0 && mPos.y < mHomePosY + mBoundsMinY) {
+    if (verticalVelocity < 0 && mPos.y < mHomePos.y + mBounds[2]) {
         mVelocity.y = -verticalVelocity;
-    } else if (verticalVelocity > 0 && mPos.y > mHomePosY + mBoundsMaxY) {
+    } else if (verticalVelocity > 0 && mPos.y > mHomePos.y + mBounds[3]) {
         mVelocity.y = -verticalVelocity;
     }
     func_ov127_020a1440_inline(&mPos, &mVelocity);
@@ -640,13 +640,13 @@ inline const FloaterFn &Floater::GetNopHandlerFromEnterParkedState() {
 void Floater::StartDiagonalShuttleFalling() {
     s32 distanceToFirstCorner;
     s32 distanceToSecondCorner;
-    mVelocity.x = mStartVelocityX;
-    mVelocity.y = mStartVelocityY;
-    mVelocity.z = mStartVelocityZ;
+    mVelocity.x = mStartVelocity.x;
+    mVelocity.y = mStartVelocity.y;
+    mVelocity.z = mStartVelocity.z;
     mSpeed = func_ov127_020a1878_inline(&mVelocity);
     mRotation.mAngleY = 0;
-    Vector firstCorner(mBoundsMinX, mBoundsMaxY, 0);
-    Vector secondCorner(mBoundsMaxX, mBoundsMinY, 0);
+    Vector firstCorner(mBounds[0], mBounds[3], 0);
+    Vector secondCorner(mBounds[1], mBounds[2], 0);
     {
         Vector toFirstCorner = ComputeVectorDifference(firstCorner, mPos);
         distanceToFirstCorner = toFirstCorner.ComputeLength();
@@ -671,9 +671,9 @@ void Floater::StartDiagonalShuttleFalling() {
         mVelocity.z = toTarget.z;
     }
     if (!mVelocity.TryNormalize()) {
-        mVelocity.x = mStartVelocityX;
-        mVelocity.y = mStartVelocityY;
-        mVelocity.z = mStartVelocityZ;
+        mVelocity.x = mStartVelocity.x;
+        mVelocity.y = mStartVelocity.y;
+        mVelocity.z = mStartVelocity.z;
     } else {
         mVelocity.MultiplyInPlace(mSpeed);
     }
@@ -686,9 +686,9 @@ void Floater::AdvanceDiagonalShuttleFalling() {
     hasReachedTargetHorizontal =
         ApproachTargetValue(&mPos.x, mTargetPos.x, mVelocity.x < 0 ? -mVelocity.x : mVelocity.x);
     hasReachedTargetVertical = ApproachTargetValue(&mPos.y, mTargetPos.y, mVelocity.y < 0 ? -mVelocity.y : mVelocity.y);
-    if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMinY) {
-        mTargetPos.x = mBoundsMinX;
-        mTargetPos.y = mBoundsMaxY;
+    if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBounds[2]) {
+        mTargetPos.x = mBounds[0];
+        mTargetPos.y = mBounds[3];
         {
             Vector towardFirstTarget = ComputeVectorDifference(mTargetPos, mPos);
             mVelocity.x = towardFirstTarget.x;
@@ -698,9 +698,9 @@ void Floater::AdvanceDiagonalShuttleFalling() {
         { Vector normalizedVelocity = mVelocity.Normalize(); }
         mVelocity.MultiplyInPlace(mSpeed);
         mSineAngle = 0;
-    } else if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMaxY) {
-        mTargetPos.x = mBoundsMaxX;
-        mTargetPos.y = mBoundsMinY;
+    } else if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBounds[3]) {
+        mTargetPos.x = mBounds[1];
+        mTargetPos.y = mBounds[2];
         {
             Vector towardSecondTarget = ComputeVectorDifference(mTargetPos, mPos);
             mVelocity.x = towardSecondTarget.x;
@@ -731,13 +731,13 @@ inline const FloaterFn &Floater::GetNopHandlerFromStartParkedFloaterFromEarlyRec
 void Floater::StartDiagonalShuttleRising() {
     s32 distanceToMaxCorner;
     s32 distanceToMinCorner;
-    mVelocity.x = mStartVelocityX;
-    mVelocity.y = mStartVelocityY;
-    mVelocity.z = mStartVelocityZ;
+    mVelocity.x = mStartVelocity.x;
+    mVelocity.y = mStartVelocity.y;
+    mVelocity.z = mStartVelocity.z;
     mSpeed = func_ov127_020a1878_inline(&mVelocity);
     mRotation.mAngleY = 0;
-    Vector maxCorner(mBoundsMaxX, mBoundsMaxY, 0);
-    Vector minCorner(mBoundsMinX, mBoundsMinY, 0);
+    Vector maxCorner(mBounds[1], mBounds[3], 0);
+    Vector minCorner(mBounds[0], mBounds[2], 0);
     {
         Vector toMaxCorner = ComputeVectorDifference(maxCorner, mPos);
         distanceToMaxCorner = toMaxCorner.ComputeLength();
@@ -762,9 +762,9 @@ void Floater::StartDiagonalShuttleRising() {
         mVelocity.z = toTarget.z;
     }
     if (!mVelocity.TryNormalize()) {
-        mVelocity.x = mStartVelocityX;
-        mVelocity.y = mStartVelocityY;
-        mVelocity.z = mStartVelocityZ;
+        mVelocity.x = mStartVelocity.x;
+        mVelocity.y = mStartVelocity.y;
+        mVelocity.z = mStartVelocity.z;
     } else {
         mVelocity.MultiplyInPlace(mSpeed);
     }
@@ -777,9 +777,9 @@ void Floater::AdvanceDiagonalShuttleRising() {
     hasReachedTargetHorizontal =
         ApproachTargetValue(&mPos.x, mTargetPos.x, mVelocity.x < 0 ? -mVelocity.x : mVelocity.x);
     hasReachedTargetVertical = ApproachTargetValue(&mPos.y, mTargetPos.y, mVelocity.y < 0 ? -mVelocity.y : mVelocity.y);
-    if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMinY) {
-        mTargetPos.x = mBoundsMaxX;
-        mTargetPos.y = mBoundsMaxY;
+    if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBounds[2]) {
+        mTargetPos.x = mBounds[1];
+        mTargetPos.y = mBounds[3];
         {
             Vector towardMinCorner = ComputeVectorDifference(mTargetPos, mPos);
             mVelocity.x = towardMinCorner.x;
@@ -789,9 +789,9 @@ void Floater::AdvanceDiagonalShuttleRising() {
         { Vector normalizedVelocity = mVelocity.Normalize(); }
         mVelocity.MultiplyInPlace(mSpeed);
         mSineAngle = 0;
-    } else if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBoundsMaxY) {
-        mTargetPos.x = mBoundsMinX;
-        mTargetPos.y = mBoundsMinY;
+    } else if (hasReachedTargetHorizontal && hasReachedTargetVertical && mTargetPos.y == mBounds[3]) {
+        mTargetPos.x = mBounds[0];
+        mTargetPos.y = mBounds[2];
         {
             Vector towardMaxCorner = ComputeVectorDifference(mTargetPos, mPos);
             mVelocity.x = towardMaxCorner.x;
@@ -815,9 +815,9 @@ inline const FloaterFn &Floater::GetNopHandlerFromDrawModelUnlessParked() {
 
 void Floater::StartEdgesClockwise() {
     mRotation.mAngleY = 0;
-    mVelocity.x = mStartVelocityX;
-    mVelocity.y = mStartVelocityY;
-    mVelocity.z = mStartVelocityZ;
+    mVelocity.x = mStartVelocity.x;
+    mVelocity.y = mStartVelocity.y;
+    mVelocity.z = mStartVelocity.z;
     mHandlerFunc = GetAdvanceEdgesClockwiseFunc();
 }
 
@@ -903,9 +903,9 @@ s32 gUsedStartRowIndices[3];
 
 void Floater::StartEdgesCounterclockwise() {
     mRotation.mAngleY = 0;
-    mVelocity.x = mStartVelocityX;
-    mVelocity.y = mStartVelocityY;
-    mVelocity.z = mStartVelocityZ;
+    mVelocity.x = mStartVelocity.x;
+    mVelocity.y = mStartVelocity.y;
+    mVelocity.z = mStartVelocity.z;
     mHandlerFunc = GetAdvanceEdgesCounterclockwiseFunc();
 }
 
@@ -946,9 +946,9 @@ void Floater::StartDodge() {
     mTargetPos.x = mPos.x;
     mTargetPos.y = mPos.y;
     mTargetPos.z = mPos.z;
-    mVelocity.x = mStartVelocityX;
-    mVelocity.y = mStartVelocityY;
-    mVelocity.z = mStartVelocityZ;
+    mVelocity.x = mStartVelocity.x;
+    mVelocity.y = mStartVelocity.y;
+    mVelocity.z = mStartVelocity.z;
     mHandlerFunc = GetAdvanceDodgeFromStartDodge();
 }
 
@@ -1038,7 +1038,7 @@ void Floater::AdvanceDodge() {
             }
             mTargetPos.y = clampedY;
             Vector toDestination = ComputeVectorDifference(mTargetPos, mPos);
-            speed = VEC_Mag((Vec3 *) &mStartVelocityX);
+            speed = VEC_Mag(&mStartVelocity);
             if (toDestination.TryNormalize()) {
                 func_ov127_020a0f94_inline(&mVelocity, toDestination.ComputeMultiplied(speed));
             } else {

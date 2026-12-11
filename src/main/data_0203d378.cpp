@@ -803,7 +803,7 @@ OamSourceEntry data_02042438[43] = {
     {0x818a00e2, 0x225a}, {0x818a4002, 0x225e}, {0x418a4012, 0x2260},    {0x806b80e3, 0x5241}, {0x406b0003, 0x5243},
     {0x6b4013, 0x5244},   {0x404b4013, 0x524b}, {0x402b4013, 0x5252},    {0x400b4013, 0x5259}, {0x41eb4013, 0x5259},
     {0x41cb4013, 0x5259}, {0x41ab4013, 0x5259}, {0x418b4013, 0xffff5260}};
-void *gOamSourceEntryTable[230] = {
+OamSourceEntry *gOamSourceEntryTable[230] = {
     data_0203f158,      data_0203f1d8,      data_0203f258,      data_0203f2d8,      data_0203d3c0,
     data_0203d3f8,      data_0203d508,      data_0203d380,      data_0203d390,      data_0203d450,
     data_0203d4a0,      data_0203d3d0,      data_0203d3e8,      data_0203d398,      data_0203d458,
