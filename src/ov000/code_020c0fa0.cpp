@@ -44,7 +44,7 @@ static inline BOOL func_020c18f0_inline1(void) {
 
 void StartScrollGrow(void) {
     gScrollProgress = 0;
-    gSelectionScreenState = 1;
+    gSelectionScreenState = SELECTION_SCREEN_STATE_SCROLL_GROW;
 }
 
 // State 1: the progress counts up to 12 scrolling the sub BGs; at 12 they are hidden, offsets set, state advances.
@@ -128,7 +128,7 @@ void AdvanceSelectionInput(void) {
                 break;
             case 6:
                 gSelectedRow = 2;
-                gSelectionScreenState = 5;
+                gSelectionScreenState = SELECTION_SCREEN_STATE_THIRD_ROW_OFFSET_GROW;
                 gSelectionStateTimer = 3;
                 StartSoundId(SE_SYS_DECIDE, NULL);
                 if (TryWriteMarkedSlotIndexBlock(&gSaveCache.mSlotIndexBlock) == 0) {
@@ -140,7 +140,7 @@ void AdvanceSelectionInput(void) {
         firstPressedBits = data_02087650[0].mPressedBits;
         if (((firstPressedBits & 1) != 0 && gSelectedRow == 2) || (firstPressedBits & 2) != 0) {
             gSelectedRow = 2;
-            gSelectionScreenState = 5;
+            gSelectionScreenState = SELECTION_SCREEN_STATE_THIRD_ROW_OFFSET_GROW;
             gSelectionStateTimer = 3;
             if ((firstPressedBits & 2) != 0) {
                 StartSoundId(SE_SYS_BACK, NULL);
@@ -275,7 +275,7 @@ void InitSelectionRows(void) {
     gSelectedRow = 0;
     gSecondRowValue = gButtonLayouts[0];
     gFirstRowValue = gSaveCache.mSlotIndexBlock.mCaptureOutputLevel;
-    gSelectionScreenState = 3;
+    gSelectionScreenState = SELECTION_SCREEN_STATE_ROW_OFFSETS_TO_ZERO;
 }
 
 void UploadGameShowBgsStartShrink(void) {

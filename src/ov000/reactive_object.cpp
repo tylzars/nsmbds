@@ -870,8 +870,8 @@ void ReactiveObject::StartBeingCarried() {
     }
     mCollider.mDepthFilter = gDepthFilterByIndex[mDepthIndex];
     mMainTileContact.mDepthFilter = gDepthFilterByIndex[mDepthIndex];
-    mCollider.mParams.mCategoryMask |= 0x100;
-    mCollider.mParams.mSecondCategory = 10;
+    mCollider.mParams.mCategoryMask |= COLLIDER_CATEGORY_MASK_CARRIED;
+    mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_OR_SLIDING;
     mCollider.mParams.mContactCallback = ResolveCarriedContact;
 }
 
@@ -880,7 +880,7 @@ void ReactiveObject::StopBeingCarried() {
         return;
     }
     TryUnlinkObject(GetObjectBySlot(mOwnerSlot), this);
-    mCollider.mParams.mCategoryMask &= ~0x100;
+    mCollider.mParams.mCategoryMask &= ~COLLIDER_CATEGORY_MASK_CARRIED;
     mCollider.mParams.mSecondCategory = 0;
     mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveEnemyOrPlayerContact;
     mOwnerSlot = -1;
@@ -1017,15 +1017,15 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
 
 void ReactiveObject::StartBeingThrown() {
     mSlotContactBlockRemaining[mOwnerSlot] = 12;
-    mCollider.mParams.mCategoryMask |= 0x140;
+    mCollider.mParams.mCategoryMask |= COLLIDER_CATEGORY_MASK_THROWN_OR_SLIDING;
     if (mSlidesAfterThrow != 0) {
-        mCollider.mParams.mSecondCategory = 10;
+        mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_OR_SLIDING;
         mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveSlideOrThrownContact;
     }
 }
 
 void ReactiveObject::StopBeingThrown() {
-    mCollider.mParams.mCategoryMask &= ~0x140;
+    mCollider.mParams.mCategoryMask &= ~COLLIDER_CATEGORY_MASK_THROWN_OR_SLIDING;
     mCollider.mParams.mSecondCategory = 0;
     mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveEnemyOrPlayerContact;
     mSpeedPerCall = 0;
@@ -1198,8 +1198,8 @@ void ReactiveObject::StartSlide() {
     } else {
         mSlotContactBlockRemaining[mOwnerSlot] = 16;
     }
-    mCollider.mParams.mCategoryMask |= 0x140;
-    mCollider.mParams.mSecondCategory = 10;
+    mCollider.mParams.mCategoryMask |= COLLIDER_CATEGORY_MASK_THROWN_OR_SLIDING;
+    mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_OR_SLIDING;
     mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveSlideOrThrownContact;
     mSpeedPerCall = 0x100;
     mVerticalAcceleration = -0x300;
@@ -1214,7 +1214,7 @@ void ReactiveObject::StopSlide() {
     } else {
         mChainCount = 0;
     }
-    mCollider.mParams.mCategoryMask &= ~0x140;
+    mCollider.mParams.mCategoryMask &= ~COLLIDER_CATEGORY_MASK_THROWN_OR_SLIDING;
     mCollider.mParams.mSecondCategory = 0;
     mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveEnemyOrPlayerContact;
     mIsLimitedSlide = 0;
@@ -2276,7 +2276,7 @@ void ReactiveObject::StartDefeatedFlightWithSound(s32 velocityX, s32 velocityY, 
 }
 
 BOOL ReactiveObject::func_v34() {
-    mCollider.mParams.mSecondCategory = 10;
+    mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_OR_SLIDING;
     mCollider.mParams.mCategoryMask = 0x113;
     return FALSE;
 }
@@ -2498,7 +2498,7 @@ ReactiveObjectCreationView *CreateObjectByKind(u32 kindIndex, u32 startValues, V
     if (createdObject == NULL) {
         return createdObject;
     }
-    if (kindIndex < 10) {
+    if (kindIndex < OBJECT_KIND_INDEX_FIRST_WITH_ROW_DATA) {
         return createdObject;
     }
     createdObject->mFlags = kindRow->mFlags;
@@ -2543,7 +2543,7 @@ ReactiveObjectCreationView *CreateObjectFromEntry(ObjectEntry *entry, ObjectKind
     createdObject = (ReactiveObjectCreationView *) CreateWithStartValues(
         gProcessKindsByKindIndex[entry->mKindIndex], entry->mCreationParam, &entryPos, NULL, NULL, NULL);
     if (createdObject != NULL) {
-        if (entry->mKindIndex >= 10) {
+        if (entry->mKindIndex >= OBJECT_KIND_INDEX_FIRST_WITH_ROW_DATA) {
             createdObject->mContainingRectId = containingRectId;
             createdObject->mEntryFlagsPointer = entryFlags;
             createdObject->mEntryTimerPointer = entryTimer;
@@ -2604,7 +2604,7 @@ BOOL IsEntryInSlotView(ObjectEntry *entry, ObjectKindRow *kindRow, s32 slot) {
     entryTileX = entry->mTileX + kindRow->mRectOffsetX;
     entryCenterX = (entryTileX << 4) + halfEndBoundsSizeX;
     entryCenterY = entryTileYTimes16 + (endBoundsSizeY >> 1);
-    if ((u8) (courseBits & 0x20)) {
+    if ((u8) (courseBits & COURSE_TABLE_FLAG_WRAP)) {
         if (gWrapLevel != 1) {
             centerDeltaBeforeWrap = viewCenterX - entryCenterX;
             wrapMaskPlusOne = gWrapMask + 1;
@@ -2697,7 +2697,7 @@ void CreateEntriesAtEdge(EntryScanRange *scanRange, s32 slot, s32 isZoomUnchange
             y0 = entryCursor->mTileY + kindRow->mRectOffsetY;
             x1 = x0 + kindRow->mEndBoundsSizeX;
             y1 = y0 + kindRow->mEndBoundsSizeY;
-            if ((u8) (gCourseTables[0]->mBits & 0x20)) {
+            if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP)) {
                 wrapMask = gWrapMask;
                 if (wrapMask != 0xfffff) {
                     x0 &= wrapMask >> 16;
@@ -2780,7 +2780,7 @@ void CreateEntryObjectsForSlotView(s32 slot) {
     s32 viewTopDelta;
     s32 wrapMask;
 
-    if ((u8) (gCourseTables[0]->mBits & 0x20)) {
+    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP)) {
         wrapMask = gWrapMask;
         if (wrapMask != 0xfffff) {
             scanRight &= wrapMask >> 16;
@@ -2978,20 +2978,20 @@ void CreateEntryObjectsByRectId(s32 slot) {
                 entryRectId = GetFirstOverlappingRectId(&entryRect);
                 if (entryRectId == rectId) {
                     if (entryCursor->mKindIndex == 0x12a) {
-                        if ((u8) (gCourseTables[0]->mBits & 0x20)) {
+                        if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP)) {
                             if (gWrapMask != 0xfffff) {
                                 hitCount++;
                             }
                         }
                     }
-                    if (kindRow->mExtraFlags & 4) {
+                    if (kindRow->mExtraFlags & OBJECT_KIND_ROW_EXTRA_FLAG_COUNTS_AS_HIT) {
                         hitCount++;
                     } else {
                         entryCenterX = (entryCursor->mTileX + kindRow->mRectOffsetX << 4) +
                                        ((entrySizeX = kindRow->mEndBoundsSizeX << 4) >> 1);
                         entryCenterY = (entryCursor->mTileY + kindRow->mRectOffsetY << 4) +
                                        ((entrySizeY = kindRow->mEndBoundsSizeY << 4) >> 1);
-                        if ((u8) (gCourseTables[0]->mBits & 0x20)) {
+                        if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP)) {
                             if (gWrapLevel != 1) {
                                 centerDelta = viewCenterX - entryCenterX;
                                 if (centerDelta < 0) {
@@ -3097,13 +3097,13 @@ void CreateEntryObjectsFromRectTable(s32 slot) {
             kindRow = &gKindIndexRows[entryCursor->mKindIndex];
             hitCount = 0;
             if (entryCursor->mKindIndex == 0x12a) {
-                if ((u8) (gCourseTables[0]->mBits & 0x20)) {
+                if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP)) {
                     if (gWrapMask != 0xfffff) {
                         hitCount++;
                     }
                 }
             }
-            if (kindRow->mExtraFlags & 4) {
+            if (kindRow->mExtraFlags & OBJECT_KIND_ROW_EXTRA_FLAG_COUNTS_AS_HIT) {
                 hitCount++;
             } else {
                 entryCenterX = (entryCursor->mTileX + kindRow->mRectOffsetX << 4) +
@@ -3168,7 +3168,8 @@ BOOL IsBoundsOutsideRectById(Vector *position, const BoundsRect *bounds, u32 rec
     rectRelativeMinCorner.mY = boundsMinCorner.mY + rectValues[1];
     l2.mX = l2.mX * 2;
     l2.mY = l2.mY * 2;
-    if (!(gCourseSceneFlags & COURSE_SCENE_FLAG_WRAP_LEVEL_1) && !((u8) (gCourseTables[0]->mBits & 0x20))) {
+    if (!(gCourseSceneFlags & COURSE_SCENE_FLAG_WRAP_LEVEL_1) &&
+        !((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP))) {
         if ((u32) (rectRelativeMinCorner.mX + l2.mX) > (u32) (rectValues[2] + l2.mX)) {
             return TRUE;
         }
@@ -3645,14 +3646,14 @@ void ResolveSlideOrThrownContact(Collider *ownCollider, Collider *otherCollider)
     ownObject->mOtherContactPoint.mX = otherBoxCenter->mX;
     ownObject->mOtherContactPoint.mY = otherBoxCenter->mY;
     if (otherObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
-        if ((otherCollider->mParams.mSecondCategoryMask & 0x400) == 0) {
+        if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING) == 0) {
             if ((u16) (ownCollider->mContactSecondCategoryBits & COLLIDER_NONZERO_SECOND_CATEGORY_BITS) != 0) {
                 return;
             }
-            if ((u8) (ownCollider->mSecondMismatchBits & 1) == 0) {
+            if ((u8) (ownCollider->mSecondMismatchBits & COLLIDER_SECOND_MISMATCH_FIRST_BIT) == 0) {
                 return;
             }
-            if ((u16) (otherCollider->mParams.mFlags & 0x8000) != 0) {
+            if ((u16) (otherCollider->mParams.mFlags & COLLIDER_FLAG_IGNORED_BY_REACTIVE_OBJECTS) != 0) {
                 return;
             }
             if (otherCollider->mParams.mSecondCategory != 0) {
@@ -3779,7 +3780,7 @@ void ResolveCarriedContact(Collider *ownCollider, Collider *otherCollider) {
     contactSide = ownObject->IsLeftOfOther(otherObject);
     contactSide = contactSide;
     contactSide = contactSide;
-    if (!(otherCollider->mParams.mSecondCategoryMask & 0x400)) {
+    if (!(otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING)) {
         return;
     }
     PlaneVector *ownBoxCenter = &ownCollider->mBoxCenter;
@@ -4298,7 +4299,7 @@ BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *ownCollider, Collider *
         }
     }
     if (otherCollider->mParams.mCategory == 1) {
-        if (otherCollider->mParams.mSecondCategory == 9) {
+        if (otherCollider->mParams.mSecondCategory == COLLIDER_SECOND_CATEGORY_NET_ATTACK) {
             if (TryRequestNetAttackContact(otherObject)) {
                 return TRUE;
             }

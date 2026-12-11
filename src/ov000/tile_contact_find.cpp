@@ -1,6 +1,7 @@
 #include "autoload_3/course_tables_rect_entries.h"
 #include "ov011/slot_player_state.h"
 #include "ov000/tile_contact_find.h"
+#include "itcm/tile_contact_top.h"
 #include "ov000/code_020a9c8c.h"
 #include "ov000/code_020abcfc.h"
 #include "main/code_02006b64.h"
@@ -120,10 +121,10 @@ u32 TileContact::FindTopContacts(u32 requestFlags, s32 xShift) {
                 contactFlags |= 0x40;
             }
             if ((requestFlags & 0x2002000) == 0x2002000 && (boundsValue & 0x1c0000)) {
-                contactFlags = 0x20000000;
+                contactFlags = BOUNDS_CONTACT_FLAG_BUMP_HIT;
                 if (!(u8) (bounds->mOptionFlags & BOUNDS_OPTION_FLAG_NO_BUMP)) {
                     bumpKind = 1;
-                    if (boundsValue & 0x40000) {
+                    if (boundsValue & TILE_VALUE_STRIKE_BLOCK) {
                         bumpKind = 0;
                     }
                     if (boundsValue & 0x80000) {
@@ -133,7 +134,7 @@ u32 TileContact::FindTopContacts(u32 requestFlags, s32 xShift) {
                                                3, bumpKind, GetOwnerGroup(), *mOwnerSlotPtr, 0);
                 }
             } else {
-                if ((boundsValue & 0x40000) && (requestFlags & 0x400000)) {
+                if ((boundsValue & TILE_VALUE_STRIKE_BLOCK) && (requestFlags & 0x400000)) {
                     contactFlags |= 0x80000000;
                 } else if (boundsValue & 0x100000) {
                     if (requestFlags & 0x2000000) {
@@ -142,7 +143,7 @@ u32 TileContact::FindTopContacts(u32 requestFlags, s32 xShift) {
                         contactFlags |= 0x1000000;
                     }
                 }
-                if ((requestFlags & 0xc0000000) == 0) {
+                if ((requestFlags & TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS) == 0) {
                     if ((boundsValue & 0x1000000) && mOwner != NULL && func_ov000_020ac7bc_inline1(mOwner)) {
                         verticalOverlap = topSpan.z - boundsTop;
                         bounds->mOwner->mPos.y += verticalOverlap;

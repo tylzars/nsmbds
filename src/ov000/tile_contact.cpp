@@ -576,9 +576,10 @@ u32 TileContact::ProbeTilePoint(const TileBoundsRecord *bounds, u32 flags) {
     gLastTileBlockColumn = 0xffff;
     strikeRecord.mStrikeTileBits = 0;
     contactBits |= ProbeUndersideBumpTile(bounds->mFirst, bounds->mSecond, flags, &strikeRecord);
-    if (strikeRecord.mStrikeTileBits != 0 && (strikeRecord.mStrikeTileBits & 0x40000)) {
-        ResolveTileStrike(strikeRecord.mStrikePosX, strikeRecord.mStrikePosY, strikeRecord.mStrikeTileBits & 0xc3f, 0,
-                          2, 0, mOwnerSlot, GetOwnerGroup());
+    if (strikeRecord.mStrikeTileBits != 0 && (strikeRecord.mStrikeTileBits & TILE_VALUE_STRIKE_BLOCK)) {
+        ResolveTileStrike(strikeRecord.mStrikePosX, strikeRecord.mStrikePosY,
+                          strikeRecord.mStrikeTileBits & TILE_STRIKE_RESOLVE_MASK, 0, 2, 0, mOwnerSlot,
+                          GetOwnerGroup());
     }
     SnapBelowUndersideTile(contactBits, bounds->mSecond, flags);
     return contactBits;
@@ -641,9 +642,10 @@ u32 TileContact::ProbeTileSpan(const TileBoundsRecord *bounds, u32 flags) {
     if (contactBits & 0x100000) {
         n2++;
     }
-    if (strikeRecord.mStrikeTileBits != 0 && (strikeRecord.mStrikeTileBits & 0x40000)) {
-        ResolveTileStrike(strikeRecord.mStrikePosX, strikeRecord.mStrikePosY, strikeRecord.mStrikeTileBits & 0xc3f, 0,
-                          2, 0, mOwnerSlot, GetOwnerGroup());
+    if (strikeRecord.mStrikeTileBits != 0 && (strikeRecord.mStrikeTileBits & TILE_VALUE_STRIKE_BLOCK)) {
+        ResolveTileStrike(strikeRecord.mStrikePosX, strikeRecord.mStrikePosY,
+                          strikeRecord.mStrikeTileBits & TILE_STRIKE_RESOLVE_MASK, 0, 2, 0, mOwnerSlot,
+                          GetOwnerGroup());
     }
     SnapBelowUndersideTile(contactBits, offsetY, flags);
     if (undersideHitCount != n2) {
@@ -669,7 +671,7 @@ u32 TileContact::ProbeUndersideTile(s32 offsetX, s32 offsetY, u32 flags) {
     if (TrySetTileBlock(tileColumn, tileRow)) {
         tileValue = GetTileValueAt(tileColumn, tileRow);
         if (gIsTileProbeBitsMasked != 0) {
-            if (tileValue & 0x40000) {
+            if (tileValue & TILE_VALUE_STRIKE_BLOCK) {
                 tileValue &= ~0x10000;
             }
             tileValue &= ~0x1c0000;
@@ -699,7 +701,7 @@ u32 TileContact::ProbeUndersideTile(s32 offsetX, s32 offsetY, u32 flags) {
             }
             if ((flags & 0x2000) && (tileValue & 0x1c0000) && (!(tileValue & 0x20000000) || mVelocity->y > 0)) {
                 s32 m = 1;
-                if (tileValue & 0x40000) {
+                if (tileValue & TILE_VALUE_STRIKE_BLOCK) {
                     m = 0;
                 }
                 if (tileValue & 0x80000) {
@@ -761,7 +763,7 @@ u32 TileContact::ProbeUndersideBumpTile(s32 offsetX, s32 offsetY, u32 flags, Unk
         BOOL canStrike;
         tileValue = GetTileValueAt(tileColumn, tileRow);
         if (gIsTileProbeBitsMasked != 0) {
-            if (tileValue & 0x40000) {
+            if (tileValue & TILE_VALUE_STRIKE_BLOCK) {
                 tileValue &= ~0x10000;
             }
             tileValue &= ~0x1c0000;
@@ -779,7 +781,7 @@ u32 TileContact::ProbeUndersideBumpTile(s32 offsetX, s32 offsetY, u32 flags, Unk
             canStrike = TRUE;
         }
         if (canStrike) {
-            if (tileValue & 0x40000) {
+            if (tileValue & TILE_VALUE_STRIKE_BLOCK) {
                 if (flags & 0x400000) {
                     ResolveTileStrike(blockX, blockY, tileValue & 0x3f, 0, 2, 0, mOwnerSlot, GetOwnerGroup());
                     contactBits |= 0x80002000;
@@ -803,9 +805,10 @@ u32 TileContact::ProbeUndersideBumpTile(s32 offsetX, s32 offsetY, u32 flags, Unk
         }
     }
     if (strikeRecord != NULL && strikeRecord->mStrikeTileBits != 0) {
-        if (strikeRecord->mStrikeTileBits & 0x40000) {
+        if (strikeRecord->mStrikeTileBits & TILE_VALUE_STRIKE_BLOCK) {
             ResolveTileStrike(strikeRecord->mStrikePosX, strikeRecord->mStrikePosY,
-                              strikeRecord->mStrikeTileBits & 0xc3f, 0, 2, 0, mOwnerSlot, GetOwnerGroup());
+                              strikeRecord->mStrikeTileBits & TILE_STRIKE_RESOLVE_MASK, 0, 2, 0, mOwnerSlot,
+                              GetOwnerGroup());
         }
         strikeRecord->mStrikeTileBits = 0;
     }
@@ -817,7 +820,7 @@ void TileContact::SnapBelowUndersideTile(u32 contactBits, s32 offsetY, u32 flags
     s32 probeY = -(y + offsetY);
     s32 snapDelta;
     s32 negatedY;
-    if (flags & 0xc0000000) {
+    if (flags & TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS) {
         return;
     }
     if (contactBits & 0x8000) {
@@ -882,7 +885,7 @@ u32 TileContact::SnapToUndersideSlope(u32 flags) {
         slopeDepth =
             gUndersideProfiles[i].mLeftDepth + (t = (s32) ((s64) x * gUndersideProfiles[i].mDepthSlope + 0x800 >> 12));
         if ((probeY & 0xffff) <= slopeDepth - 1) {
-            if (!(flags & 0xc0000000)) {
+            if (!(flags & TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS)) {
                 mPosition->y = y + (probeY - ((probeY & -0x10000) + slopeDepth + 1));
                 mUndersideSlopeIndex = i;
             }
@@ -1041,7 +1044,7 @@ u32 TileContact::RefreshPlayerTopContacts(SlotPlayer *player) {
                     if (lineTileType != 0) {
                         TryStoreBestTile(lineTileType << 12);
                     }
-                    if ((u16) (lineRecord->mLineFlags & 0x200)) {
+                    if ((u16) (lineRecord->mLineFlags & POINT_LINE_FLAG_GROUP_ONE_ONLY)) {
                         result &= ~(TILE_CONTACT_FLAG_SLOPE | TILE_CONTACT_FLAG_LINE_FOUND);
                         mContactFlags &= ~(TILE_CONTACT_FLAG_SLOPE | TILE_CONTACT_FLAG_LINE_FOUND);
                     }
@@ -2027,7 +2030,7 @@ s16 TileContact::GetSlopeAngle(u32 facingIndex) {
     s16 angle = (&gSlopeAnglesByShape[mSlopeIndex].mAngle)[facingIndex];
     if ((mContactFlags & TILE_CONTACT_FLAG_LINE_FOUND) && mLineAttachment != NULL) {
         if (mLineAttachment->GetLineOrFoundLine() != NULL &&
-            (u16) (mLineAttachment->GetLineOrFoundLine()->mLineFlags & 0x4000)) {
+            (u16) (mLineAttachment->GetLineOrFoundLine()->mLineFlags & POINT_LINE_FLAG_ZERO_SLOPE_ANGLE)) {
             angle = 0;
         } else {
             angle = mLineAttachment->mAngle;
@@ -2353,7 +2356,7 @@ u32 GetSolidBitsAtPosition(s32 posX, s32 posY) {
     u16 y = -posY >> 12;
     u32 tileValue = GetTileValueAt(x, y);
     if (gIsTileProbeBitsMasked != 0) {
-        if (tileValue & 0x40000) {
+        if (tileValue & TILE_VALUE_STRIKE_BLOCK) {
             tileValue &= ~0x10000;
         }
         tileValue &= ~0x1c0000;
@@ -2434,7 +2437,7 @@ void Collider::ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot, u8
             }
             if (m2 != 0 && (tileValue & 0x1c0000) != 0) {
                 tableKind = 1;
-                if (tileValue & 0x40000) {
+                if (tileValue & TILE_VALUE_STRIKE_BLOCK) {
                     tableKind = 0;
                 }
                 if (tileValue & 0x80000) {
@@ -2464,7 +2467,7 @@ void Collider::ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot, u8
                     CreateCoinTileEmitter(tilePos, tileValue);
                     StartSoundId(SE_OBJ_GET_COIN, &tilePos);
                 }
-            } else if (tileValue & 0x40000) {
+            } else if (tileValue & TILE_VALUE_STRIKE_BLOCK) {
                 if (m6 != 0) {
                     ResolveTileStrike(blockColumn << 12, blockY, tileValue & 0xff, 0, direction, 0, ownerSlot,
                                       ownerGroup);

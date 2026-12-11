@@ -140,8 +140,8 @@ u16 Collider::RecordListContacts(s32 unused) {
                                                     other->mContactSecondCategoryBits =
                                                         other->mContactSecondCategoryBits | secondCategoryBit;
                                                 } else {
-                                                    mSecondMismatchBits |= 1;
-                                                    other->mSecondMismatchBits |= 2;
+                                                    mSecondMismatchBits |= COLLIDER_SECOND_MISMATCH_FIRST_BIT;
+                                                    other->mSecondMismatchBits |= COLLIDER_SECOND_MISMATCH_SECOND_BIT;
                                                 }
                                             }
                                             if (mParams.mContactCallback != NULL) {

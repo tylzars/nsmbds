@@ -57,7 +57,7 @@ static inline BOOL func_ov000_020a3b08_inline() {
 }
 
 static inline BOOL func_ov000_020a3b08_inline2() {
-    return func_ov000_020a3b08_inline() && gConnectionState != 8;
+    return func_ov000_020a3b08_inline() && gConnectionState != CONNECTION_STATE_NOP_HANDLER;
 }
 
 static inline BOOL func_ov000_020a1d3c_inline() {
@@ -65,7 +65,7 @@ static inline BOOL func_ov000_020a1d3c_inline() {
 }
 
 static inline BOOL func_ov000_020a1d3c_inline2() {
-    return func_ov000_020a1d3c_inline() && gConnectionState != 8;
+    return func_ov000_020a1d3c_inline() && gConnectionState != CONNECTION_STATE_NOP_HANDLER;
 }
 
 inline Vector::Vector() {}
@@ -479,7 +479,7 @@ void CourseScene::AdvanceActiveState() {
                 if (g) {
                     if (gTileMapView->UpdateStuckWatch()) {
                         gMenuChoiceIndex = 1;
-                        gMenuPage = 9;
+                        gMenuPage = COURSE_MENU_PAGE_CONFIRM_ONLY_SECOND;
                         CreateLinesCanvasIfLayoutChanged(15, 0, gMessageFile);
                         gMenuIsPagePreselected = 1;
                     }
@@ -712,12 +712,12 @@ void CourseScene::AdvancePauseMenuState() {
                                 gMenuPage = 1;
                                 gMenuChoiceIndex = 1;
                             } else if (gMenuCursorRow == 2) {
-                                gMenuPage = 2;
+                                gMenuPage = COURSE_MENU_PAGE_WAIT_SUB_SCREEN;
                                 gMenuChoiceIndex = 1;
                                 gSubScreenStateBySlot[0] = 1;
                                 StartScrollGrow();
                             } else if (gMenuCursorRow == 3) {
-                                gMenuPage = 3;
+                                gMenuPage = COURSE_MENU_PAGE_FADE_OUT_AND_SUB_SCREEN_CHOICE;
                                 gMenuChoiceIndex = 1;
                             }
                         }
@@ -727,7 +727,7 @@ void CourseScene::AdvancePauseMenuState() {
                     break;
                 }
                 case 1:
-                case 3: {
+                case COURSE_MENU_PAGE_FADE_OUT_AND_SUB_SCREEN_CHOICE: {
                     u16 repeatBits = gRepeatBits[0];
                     if (((repeatBits & 0x10) && gMenuChoiceIndex == 0) ||
                         ((repeatBits & 0x20) && gMenuChoiceIndex == 1)) {
@@ -742,7 +742,7 @@ void CourseScene::AdvancePauseMenuState() {
                                 RequestFadeOutByFlags(4);
                                 mMenuInputEnabled = 0;
                                 return;
-                            } else if (gMenuPage == 3) {
+                            } else if (gMenuPage == COURSE_MENU_PAGE_FADE_OUT_AND_SUB_SCREEN_CHOICE) {
                                 RequestFadeOutAndEnableSubScreen(4, 0);
                                 mMenuInputEnabled = 0;
                                 return;
@@ -758,15 +758,15 @@ void CourseScene::AdvancePauseMenuState() {
                     }
                     break;
                 }
-                case 2:
+                case COURSE_MENU_PAGE_WAIT_SUB_SCREEN:
                     if (gSubScreenStateBySlot[0] == 0) {
                         gMenuPage = 0;
                     }
                     break;
-                case 4:
-                case 5:
-                case 6:
-                case 7: {
+                case COURSE_MENU_PAGE_TWO_CHOICE_FIRST:
+                case COURSE_MENU_PAGE_TWO_CHOICE_SECOND:
+                case COURSE_MENU_PAGE_TWO_CHOICE_THIRD:
+                case COURSE_MENU_PAGE_TWO_CHOICE_FOURTH: {
                     u16 repeatBits = gRepeatBits[0];
                     if (((repeatBits & 0x10) && gMenuChoiceIndex == 0) ||
                         ((repeatBits & 0x20) && gMenuChoiceIndex == 1)) {
@@ -789,8 +789,8 @@ void CourseScene::AdvancePauseMenuState() {
                     }
                     break;
                 }
-                case 8:
-                case 9:
+                case COURSE_MENU_PAGE_CONFIRM_ONLY_FIRST:
+                case COURSE_MENU_PAGE_CONFIRM_ONLY_SECOND:
                     if (data_02087650[gOwnParticipantInputIndex].mPressedBits & 1) {
                         StartSoundId(SE_SYS_DECIDE, NULL);
                         gMenuChoiceAccepted = 0;
@@ -912,7 +912,7 @@ void RequestFadeOutByFlags(u32 flags) {
             if (flags & 8) {
                 fadeArgument |= 0x2000;
                 data_02085acc &= ~4;
-                if (!(u16) (gSaveCache.mWorldFlags.mWords[flagWordIndex] & 0x40)) {
+                if (!(u16) (gSaveCache.mWorldFlags.mWords[flagWordIndex] & WORLD_FLAG_MAP_ENTERED)) {
                     fadeArgument |= 0x1000;
                 }
             }
@@ -920,7 +920,7 @@ void RequestFadeOutByFlags(u32 flags) {
             data_02085acc |= 8;
         }
         if (gSaveCache.mWorldIndex == 7 && (u16) (gCourseNodeBits & 0x10) && (flags & 1)) {
-            gSaveCache.mWorldFlags.mWords[7] = gSaveCache.mWorldFlags.mWords[7] | 0x80;
+            gSaveCache.mWorldFlags.mWords[7] = gSaveCache.mWorldFlags.mWords[7] | WORLD_FLAG_SET_WITH_SCENE_REQUEST;
             gTransitionFrameCountOverride = 0x78;
             RequestFadeOutAndEnableSubScreen(12, 0);
         } else {
@@ -1040,11 +1040,11 @@ void CreateLinesCanvasForMenuPage(void) {
 
 void DrawChoicePanelByKind(void *a, s32 panelKind, s32 cursorRow) {
     switch (panelKind) {
-        case 1:
-        case 2:
+        case COURSE_CHOICE_PANEL_KIND_SELECTED_EDGES:
+        case COURSE_CHOICE_PANEL_KIND_SELECTED_EDGES_SECOND:
             gChoicePanel.DrawSelectedEdges(cursorRow, 0, 0);
             break;
-        case 3:
+        case COURSE_CHOICE_PANEL_KIND_SHIFTED_OAM:
             AddShiftedOamEntry(0, 0);
             break;
     }
@@ -1062,7 +1062,7 @@ void OpenMenuPageAndWriteNumber(u32 tableIndex, u32 useOptionsLayout) {
     if (useOptionsLayout != 0) {
         gMenuNumberPageIsOptionsLayout = 1;
     } else {
-        gMenuPage = 8;
+        gMenuPage = COURSE_MENU_PAGE_CONFIRM_ONLY_FIRST;
         layoutId = 14;
     }
     CreateLinesCanvasIfLayoutChanged(layoutId, useOptionsLayout, gMessageFile);

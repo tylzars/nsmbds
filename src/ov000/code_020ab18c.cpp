@@ -129,7 +129,7 @@ u32 TileContact::FindUndersideContacts(u32 requestFlags, s32 wrapOffset) {
         } else {
             contactBits = 0x2000;
             if ((requestFlags & 0x2000) && (boundsValue & 0x1c0000)) {
-                contactBits = 0x20000000;
+                contactBits = BOUNDS_CONTACT_FLAG_BUMP_HIT;
                 if (!(u8) (bounds->mOptionFlags & BOUNDS_OPTION_FLAG_NO_BUMP)) {
                     g = 1;
                     if (boundsValue & 0x40000) {
@@ -149,7 +149,7 @@ u32 TileContact::FindUndersideContacts(u32 requestFlags, s32 wrapOffset) {
                         contactBits |= 0x1000000;
                     }
                 }
-                if ((requestFlags & 0xc0000000) == 0) {
+                if ((requestFlags & TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS) == 0) {
                     position.y -= undersideSegment.z - bottom;
                 }
             }
@@ -301,7 +301,7 @@ u32 TileContact::FindSideContacts(u32 requestFlags, u32 side, s32 wrapOffset) {
             }
             if (pushAmount != 0) {
                 if ((requestFlags & 0x2000) && (boundsValue & 0x1c0000)) {
-                    contactBits = 0x20000000;
+                    contactBits = BOUNDS_CONTACT_FLAG_BUMP_HIT;
                     if (!(u8) (bounds->mOptionFlags & BOUNDS_OPTION_FLAG_NO_BUMP)) {
                         g = 1;
                         if (boundsValue & 0x40000) {
@@ -322,7 +322,7 @@ u32 TileContact::FindSideContacts(u32 requestFlags, u32 side, s32 wrapOffset) {
                             contactBits |= 0x1000000;
                         }
                     }
-                    if ((requestFlags & 0xc0000000) == 0) {
+                    if ((requestFlags & TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS) == 0) {
                         if (!(u8) (bounds->mOptionFlags & ((0x20 << side) & 0xff))) {
                             position.x -= pushAmount;
                         }
@@ -336,9 +336,9 @@ u32 TileContact::FindSideContacts(u32 requestFlags, u32 side, s32 wrapOffset) {
         }
         bounds->mContactFlags |= contactBits;
         result |= contactBits & ~BOUNDS_CONTACT_FLAG_COIN_COLLECTED;
-        bounds->mScanFlags &= ~8;
+        bounds->mScanFlags &= ~BOUNDS_SCAN_FLAG_SIDE_PARAM_SET;
         if (side != 0) {
-            bounds->mScanFlags |= 8;
+            bounds->mScanFlags |= BOUNDS_SCAN_FLAG_SIDE_PARAM_SET;
         }
         if (bounds->mSideContactFunc != NULL && mOwner != NULL) {
             bounds->mSideContactFunc(bounds->mOwner, mOwner);

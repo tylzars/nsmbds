@@ -127,19 +127,19 @@ void UploadSubObjGraphicsAndPalette(void) {
 
 void SubScreen::AdvanceBySelectionStateAndCopyState(s32 slot) {
     switch (gSelectionScreenState) {
-        case 1:
+        case SELECTION_SCREEN_STATE_SCROLL_GROW:
             AdvanceScrollGrowHideBgsSetOffsets();
             break;
-        case 5:
+        case SELECTION_SCREEN_STATE_THIRD_ROW_OFFSET_GROW:
             AdvanceThirdRowOffsetGrow();
             break;
-        case 6:
+        case SELECTION_SCREEN_STATE_THIRD_ROW_OFFSET_SHRINK:
             AdvanceThirdRowOffsetShrink();
             break;
-        case 7:
+        case SELECTION_SCREEN_STATE_TIMER_THEN_ZERO_PROGRESS_OFFSETS:
             AdvanceTimerThenZeroProgressOffsets();
             break;
-        case 8:
+        case SELECTION_SCREEN_STATE_ROW_OFFSETS_GROW_THEN_WRITE:
             AdvanceRowOffsetsGrowThenWrite();
             break;
     }
@@ -147,7 +147,7 @@ void SubScreen::AdvanceBySelectionStateAndCopyState(s32 slot) {
 }
 
 void SubScreen::AdvanceRowsOrScrollAndCopyState(s32 slot) {
-    if (gSelectionScreenState == 3) {
+    if (gSelectionScreenState == SELECTION_SCREEN_STATE_ROW_OFFSETS_TO_ZERO) {
         AdvanceRowOffsetsToZero();
     } else {
         AdvanceScrollShrinkUntilZero();
@@ -185,7 +185,7 @@ void TileMapView::LoadBgCharFiles() {
     bgCharBase = BG2_CHAR_U8();
     fileIndex = gFileAndHandlerTableIndex;
     if (fileIndex != 0xffff) {
-        if (gBg2CharFileIds[fileIndex] != 0x7a5) {
+        if (gBg2CharFileIds[fileIndex] != FILE_TABLE_ENTRY_END_FILE_ID) {
             LoadCompressedFileInto(gBg2CharFileIds[fileIndex], bgCharBase + 0x3000);
         }
         LoadCompressedFileUnlessLoaded(this, fileIndex);
@@ -193,7 +193,7 @@ void TileMapView::LoadBgCharFiles() {
     bgCharBase = BG1_CHAR_U8();
     fileIndex = gCourseTables[0]->mBg1CharFileIndex;
     if (fileIndex != 0xffff) {
-        if (gBg1CharFileIds[fileIndex] != 0x7a5) {
+        if (gBg1CharFileIds[fileIndex] != FILE_TABLE_ENTRY_END_FILE_ID) {
             LoadCompressedFileInto(gBg1CharFileIds[fileIndex], bgCharBase + 0x9000);
         }
         LoadCompressedFileUnlessLoaded(this, fileIndex);
@@ -203,7 +203,7 @@ void TileMapView::LoadBgCharFiles() {
     if (fileIndex == 0xffff) {
         return;
     }
-    if (gBg3CharFileIds[fileIndex] != 0x7a5) {
+    if (gBg3CharFileIds[fileIndex] != FILE_TABLE_ENTRY_END_FILE_ID) {
         LoadCompressedFileInto(gBg3CharFileIds[fileIndex], bgCharBase + 0x4000);
     }
     LoadCompressedFileUnlessLoaded(this, fileIndex);
@@ -276,7 +276,7 @@ void TileMapView::FreeBuffersAndLoadBgPalettes() {
     paletteBuffer = BG2_SCR_U8();
     backgroundEntry = (BackgroundEntry *) gCourseTables[2];
     paletteIndex = backgroundEntry->mPaletteIndex;
-    if (paletteIndex != 0xffff && gFirstPaletteFileIds[paletteIndex] != 0x7a5) {
+    if (paletteIndex != 0xffff && gFirstPaletteFileIds[paletteIndex] != FILE_TABLE_ENTRY_END_FILE_ID) {
         LoadCompressedFileInto(gFirstPaletteFileIds[paletteIndex], paletteBuffer);
         LoadFirstPaletteTable(this, paletteIndex);
         FlushCacheRangeOrAll(paletteBuffer, 0x400);
@@ -287,7 +287,7 @@ void TileMapView::FreeBuffersAndLoadBgPalettes() {
     gPaletteCycleMode = 0;
     backgroundEntry = (BackgroundEntry *) gCourseTables[3];
     paletteIndex = backgroundEntry->mPaletteIndex;
-    if (paletteIndex != 0xffff && gCyclePaletteFileIds[paletteIndex] != 0x7a5) {
+    if (paletteIndex != 0xffff && gCyclePaletteFileIds[paletteIndex] != FILE_TABLE_ENTRY_END_FILE_ID) {
         LoadCompressedFileInto(gCyclePaletteFileIds[paletteIndex], paletteBuffer);
         SetupPaletteCyclesAndModeForIndex(paletteIndex);
         FlushCacheRangeOrAll(paletteBuffer, 0x400);
@@ -300,7 +300,7 @@ void TileMapView::FreeBuffersAndLoadBgPalettes() {
     if (paletteIndex == 0xffff) {
         return;
     }
-    if (gSecondPaletteFileIds[paletteIndex] == 0x7a5) {
+    if (gSecondPaletteFileIds[paletteIndex] == FILE_TABLE_ENTRY_END_FILE_ID) {
         return;
     }
     LoadCompressedFileInto(gSecondPaletteFileIds[paletteIndex], paletteBuffer);
@@ -333,7 +333,7 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
         if (bg1Entry->mScreenIndex != BACKGROUND_ENTRY_SCREEN_INDEX_NONE &&
             bg1Entry->mVerticalMode != BACKGROUND_ENTRY_VERTICAL_MODE_NONE) {
             screenFileId = gBg1ScreenFileIds[(u8) bg1Entry->mScreenIndex];
-            if (screenFileId != 0x7a5) {
+            if (screenFileId != FILE_TABLE_ENTRY_END_FILE_ID) {
                 LoadCompressedFileInto(screenFileId, decompressBuffer);
                 copyDestination = bg1ScreenBase;
                 for (copyIndex = 0; copyIndex < 32; copyIndex++) {
@@ -355,7 +355,7 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
         if (screenIndex != BACKGROUND_ENTRY_SCREEN_INDEX_NONE) {
             if (bg3Entry->mVerticalMode != BACKGROUND_ENTRY_VERTICAL_MODE_NONE) {
                 screenFileId = gBg3ScreenFileIds[(u8) screenIndex];
-                if (screenFileId != 0x7a5) {
+                if (screenFileId != FILE_TABLE_ENTRY_END_FILE_ID) {
                     LoadCompressedFileInto(screenFileId, decompressBuffer);
                     MIi_CpuCopy16(decompressBuffer, bg3ScreenBase, 0x2000);
                 }
@@ -363,7 +363,7 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
             gBg3EntryScreenIndices[i] = (u8) screenIndex;
             verticalMode = mBg3Layers[currentSlot].mVerticalMode;
             if (verticalMode != 0xffff && ((s32) (verticalMode & 0xf0)) >= 0x40) {
-                if (screenFileId != 0x7a5) {
+                if (screenFileId != FILE_TABLE_ENTRY_END_FILE_ID) {
                     if (gSavedBg3ScreenBySlot[currentSlot] == NULL) {
                         gSavedBg3ScreenBySlot[currentSlot] = (u8 *) AllocBufferFromCurrentHeap(0x1000);
                     }
@@ -375,7 +375,7 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
                     }
                 }
                 if (verticalMode != 0xffff) {
-                    if (screenFileId == 0x7a5) {
+                    if (screenFileId == FILE_TABLE_ENTRY_END_FILE_ID) {
                         mBg3Layers[currentSlot].mVerticalMode = BG_LAYER_MODE_NONE;
                     }
                 }
@@ -563,7 +563,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
     if (GetSlotRectRight(slot) != 0xffff) {
         gSlotRectLeftRightFixed[slot][1] = GetSlotRectRight(slot) << 12;
     }
-    if ((u8) (gCourseTables[0]->mBits & 0x20) == 0) {
+    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP) == 0) {
         mWrapMask = 0xfff0;
     } else {
         mWrapMask = (u16) ((gSlotRectLeftRightFixed[slot][1] - gSlotRectLeftRightFixed[slot][0]) >> 12) - 1;
@@ -762,7 +762,7 @@ s32 TileMapViewProcess::TryInitOnCreate() {
     LoadTileMap();
     LoadTileFlagTable();
     if (gFileAndHandlerTableIndex != 0xffff) {
-        if (gBg2ScreenFileIds[gFileAndHandlerTableIndex] != 0x7a5) {
+        if (gBg2ScreenFileIds[gFileAndHandlerTableIndex] != FILE_TABLE_ENTRY_END_FILE_ID) {
             ReadFileToBufferWithLimit(gBg2ScreenFileIds[gFileAndHandlerTableIndex], gBg2ScreenEntryTable + 0x400,
                                       0x1800);
         }
@@ -1105,10 +1105,10 @@ void TileMapView::AdvanceBg2ScreenFillAndLineScroll(s32 slot) {
     if (gMirrorTransitionState == 5) {
         return;
     }
-    if (mBg2Screens[slot].mScreenIndex == 0xff00) {
+    if (mBg2Screens[slot].mScreenIndex == BG2_SCREEN_INDEX_MIRRORED) {
         x += mMirrorWidth;
     }
-    if ((u8) (gCourseTables[0]->mBits & 0x20) != 0) {
+    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP) != 0) {
         AdvanceFilledRightWithWrapMask(slot, x);
         AdvanceFilledLeftWithWrapMask(slot, x);
     } else {
