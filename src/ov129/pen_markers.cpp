@@ -50,17 +50,17 @@ void PenMarkers::DrawMarkers() {
             } else {
                 screenIndex = mMarkers[i].mScreenIndex;
             }
-            s32 isDrawAllowed;
+            BOOL isDrawAllowed;
             s32 currentCameraIndex = gCurrentCameraIndex;
             s32 isMainOamOnly = gIsMainOamOnly;
-            isDrawAllowed = 0;
+            isDrawAllowed = FALSE;
             if (isMainOamOnly == 1) {
                 if (currentCameraIndex == 0) {
-                    isDrawAllowed = 1;
+                    isDrawAllowed = TRUE;
                 }
             }
             if (isMainOamOnly == 0) {
-                isDrawAllowed = 1;
+                isDrawAllowed = TRUE;
             }
             if (isDrawAllowed != 0) {
                 if (mMarkers[i].mKind == PEN_MARKER_KIND_WITH_EXTRA_OAM_ENTRIES) {

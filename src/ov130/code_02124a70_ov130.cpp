@@ -145,9 +145,9 @@ BOOL FrameSequence::TryStartFirstImage() {
     return TryStartImage(0);
 }
 
-UnkStruct_02125700::UnkStruct_02125700() {}
+ModelRenderDefaultScaleRoot::ModelRenderDefaultScaleRoot() {}
 
-UnkStruct_02125700::~UnkStruct_02125700() {}
+ModelRenderDefaultScaleRoot::~ModelRenderDefaultScaleRoot() {}
 
 NNSG3dResMdl *FindModelAndTextureUnguarded(NNSG3dResFileHeader *modelFile, s32 modelIndex, NNSG3dResTex **outTexture) {
     NNSG3dResMdlSet *modelSet = NNS_G3dGetMdlSet(modelFile);

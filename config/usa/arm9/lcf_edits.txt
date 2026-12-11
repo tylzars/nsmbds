@@ -4641,9 +4641,9 @@ alias data_ov129_0211b764 _ZTV17MultiMissileScene 8
 alias data_ov129_0211b7ec _ZTV13MissileTarget 8
 alias data_ov129_02119bbc _ZTV17MultiDropBinScene 8
 
-alias _ZN13AnimationFileC1Ej _Z19func_ov130_021249ecPvj 0
+alias _ZN13AnimationFileC1Ej _Z26InitAnimationFileAndReturnPvj 0
 alias _ZN13AnimationFileD1Ev _Z29SetFileIdGlobalAndReturnFile2P20ReferenceCountedFile 0
-alias _ZN9ModelFileC1Ej _Z19func_ov130_02124a5cPvj 0
+alias _ZN9ModelFileC1Ej _Z22InitModelFileAndReturnPvj 0
 alias _ZN9ModelFileD1Ev _Z28SetFileIdGlobalAndReturnFileP20ReferenceCountedFile 0
 alias _ZN10ZeroVectorD1Ev _ZN6VectorD1Ev 0
 alias _ZTV10ZeroVector _ZTV6Vector 0

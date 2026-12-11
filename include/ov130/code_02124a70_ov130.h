@@ -10,10 +10,10 @@
 struct NNSG3dResFileHeader;
 struct NNSG3dResMatData;
 
-class UnkStruct_02125700 {
+class ModelRenderDefaultScaleRoot {
 public:
-    UnkStruct_02125700();
-    virtual ~UnkStruct_02125700();
+    ModelRenderDefaultScaleRoot();
+    virtual ~ModelRenderDefaultScaleRoot();
 };
 
 typedef struct FrameSequenceRow {
@@ -55,7 +55,7 @@ public:
     /* 34 */ s32 mListIndex;
 };
 
-class ModelRenderDefaultScale : public UnkStruct_02125700 {
+class ModelRenderDefaultScale : public ModelRenderDefaultScaleRoot {
 public:
     ModelRenderDefaultScale();
     virtual ~ModelRenderDefaultScale();
@@ -100,7 +100,7 @@ public:
     MaterialShapeModel();
     virtual ~MaterialShapeModel();
     void DrawTwiceWithPolyAttr(MtxFx43 *matrix, s32 firstWord, s32 secondWord, s32 thirdWord, u8 polyAttrValue);
-    void DrawMaterialShape(void *matrix, s32 b, void *threeWords, s32 materialIndex, s32 shapeIndex);
+    void DrawMaterialShape(void *matrix, s32 sendMat, void *threeWords, s32 materialIndex, s32 shapeIndex);
     void LocateModelAndTex(NNSG3dResFileHeader *modelFile, s32 modelIndex, NNSG3dResFileHeader *textureFile);
 
     /* 04 */ NNSG3dResMdl *mModelResource;

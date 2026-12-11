@@ -946,11 +946,11 @@ void MultiTokenScene::AdvanceBridgeDrawing() {
             }
             continue;
         }
-        s32 isReleased;
+        BOOL isReleased;
         if (gTouchRecords[i].mDown == 0 && gTouchRecords[i].mDownChanged != 0) {
-            isReleased = 1;
+            isReleased = TRUE;
         } else {
-            isReleased = 0;
+            isReleased = FALSE;
         }
         if (isReleased != 0) {
             if (mStrokeStarts[i].mX != -1 && mStrokeStarts[i].mY != -1 && previousColumn != -1 && previousRow != -1) {

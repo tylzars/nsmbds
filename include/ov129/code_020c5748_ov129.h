@@ -34,7 +34,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void StampLinePoint(s32 column, s32 row, s32 color, s32 size);
-    virtual void ResetForStartCode(s32 a);
+    virtual void ResetForStartCode(s32 startCode);
     virtual void func_v32();
     virtual s32 func_v33();
     void SetupLayout();

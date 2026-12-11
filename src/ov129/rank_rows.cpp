@@ -43,7 +43,7 @@ void RankRows::ClearRowsAndHandler() {
         mRows[i].mHasSecondValue = 0;
         mRows[i].mSecondValue = 0;
     }
-    mHandlerFunc = 0;
+    mHandlerFunc = NULL;
     mIsRevealDone = 0;
     mIsAllTied = 0;
     mIsRankSet = 0;
@@ -51,7 +51,7 @@ void RankRows::ClearRowsAndHandler() {
 }
 
 void RankRows::AdvanceHandlerFunc() {
-    if (mHandlerFunc != 0) {
+    if (mHandlerFunc != NULL) {
         (this->*mHandlerFunc)();
     }
 }
@@ -149,7 +149,7 @@ void RankRows::AdvanceRankAndPlaceRows() {
     s32 values[4];
     s32 ranks[4];
     s32 timeValues[4];
-    s32 hasDifferentRank;
+    BOOL hasDifferentRank;
     s32 v7;
     s32 i;
     s32 j;
@@ -267,10 +267,10 @@ void RankRows::AdvanceRankAndPlaceRows() {
             }
         }
     }
-    hasDifferentRank = 0;
+    hasDifferentRank = FALSE;
     for (rankCheckIndex = 1; rankCheckIndex < 4; rankCheckIndex++) {
         if ((gParticipantFlags[rankCheckIndex] & 2) != 0 && mRows[0].mRank != mRows[rankCheckIndex].mRank) {
-            hasDifferentRank = 1;
+            hasDifferentRank = TRUE;
             break;
         }
     }

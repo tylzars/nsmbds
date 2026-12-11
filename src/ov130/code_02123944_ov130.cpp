@@ -59,7 +59,7 @@ u8 gSlideRowByPlayerCountAndPlayer[4][4] = {
     {0x18, 0x48, 0x78, 0xa8},
 };
 
-void *func_ov130_02124a5c(void *file, u32 fileId) {
+void *InitModelFileAndReturn(void *file, u32 fileId) {
     InitReferenceCountedFileAndReturn(file, fileId);
     return file;
 }
@@ -82,7 +82,7 @@ NNSG3dResFileHeader *AcquireFileHeaderWithResSetup(ReferenceCountedFile *referen
     return fileHeader;
 }
 
-void *func_ov130_021249ec(void *file, u32 fileId) {
+void *InitAnimationFileAndReturn(void *file, u32 fileId) {
     InitReferenceCountedFileAndReturn(file, fileId);
     return file;
 }
@@ -139,20 +139,20 @@ BOOL Widget::TryTakePress(s32 slotIndex) {
     if (slotIndex < 0) {
         slotIndex = gOwnParticipantIndex;
     }
-    s32 isTaken = 0;
-    s32 isInside = 0;
+    BOOL isTaken = FALSE;
+    BOOL isInside = FALSE;
     if (gTouchRecords[slotIndex].mDown != 0) {
         s32 horizontalDistance = gTouchRecords[slotIndex].mX - mPosX;
         s32 verticalDistance = gTouchRecords[slotIndex].mY - mPosY;
         if (horizontalDistance >= -mTouchHalfWidth && horizontalDistance <= mTouchHalfWidth &&
             verticalDistance >= -mTouchHalfHeight && verticalDistance <= mTouchHalfHeight) {
-            isInside = 1;
+            isInside = TRUE;
         }
     }
     if (isInside != 0) {
         s32 touchKind = mTouchKind;
         if ((touchKind == 1 && gTouchRecords[slotIndex].mDownChanged != 0) || (touchKind == 2 && mWasInside == 0)) {
-            isTaken = 1;
+            isTaken = TRUE;
         }
     }
     mWasInside = isInside;

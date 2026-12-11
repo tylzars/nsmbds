@@ -17,7 +17,7 @@ OamRecord *AddOamEntryWithScaleAndAngle(s32 listIndex, void *entries, s32 anchor
 void AddOamEntryWithMatrix(s32 listIndex, void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
                            s32 lowerField, void *matrix);
 
-static inline void func_ov130_02126780_inline(OamRecord *record, s32 column, s32 row, s32 d, u32 entryM, u32 f,
+static inline void func_ov130_02126780_inline(OamRecord *record, s32 column, s32 row, s32 lowerField, u32 entryM, u32 f,
                                               s32 recordWordBits, u32 flagBits, u32 i, u32 j, s32 k, s32 matrixIndex) {
     if (recordWordBits == 0x100 || recordWordBits == 0x300) {
         if (entryM == 3) {
@@ -39,5 +39,5 @@ static inline void func_ov130_02126780_inline(OamRecord *record, s32 column, s32
                                                 ((column & 0x1ff) << 16));
         }
     }
-    record->mUnk_04 = j | (d << 10) | (k << 12);
+    record->mUnk_04 = j | (lowerField << 10) | (k << 12);
 }
