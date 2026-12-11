@@ -46,7 +46,7 @@ extern "C" const s8 gStompChainTransientIds[12] = {3, 4, 5, 6, 7, 8, 8, 8, 8, 9,
 extern "C" const s32 gThrowSpeedByKind[3] = {0, 0x100, 0x2000};
 extern "C" const s8 gScoreTransientIdsUnlessTwoSlots[12] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0};
 extern "C" const s8 gScoreTransientIds[12] = {4, 4, 5, 6, 7, 8, 8, 8, 8, 8, 0, 0};
-extern "C" const TileBoundsRecord data_ov000_020c1fa8 = {0x300001, -12288, 0x2000, {0}};
+extern "C" const TileBoundsRecord gTileContactTopBounds = {0x300001, -12288, 0x2000, {0}};
 extern "C" const u16 gBreakVariantsKind2[8] = {6, 1, 2, 5, 5, 0, 0, 0};
 extern "C" const u8 gStateDrawFlags[16] = {0,    0x10, 0x20, 0x20, 0x10, 0x20, 0x30, 0x30,
                                            0x20, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30};
@@ -410,7 +410,7 @@ extern "C" s16 gSideVelocityX[2] = {0x1000, -4096};
 extern "C" s32 gDepthPosZByIndex[2] = {0x80000, -1048576};
 extern "C" u16 gEntryKindsSkippingRectTest[14] = {0x64,  0x62,  0xc6,  0xc7,  0xc3,  0xc4,  0xda,
                                                   0x114, 0x118, 0x125, 0x126, 0x131, 0x132, 0xffff};
-extern "C" u16 data_ov000_020c5010[326] = {
+extern "C" u16 gObjectKindWords[326] = {
     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
     0,     0,     0,     0,     0,     0x30f, 0,     0x101, 0x101, 0x101, 0x101, 0x104, 0x104, 0x901, 0x80f, 0x400,
     0x10f, 0,     0,     0x204, 0x300, 0x104, 0x603, 0x901, 0x103, 0x20f, 0x202, 0x202, 0,     0,     0x609, 0x60f,
@@ -4394,5 +4394,5 @@ u8 ReactiveObject::ComputeStateDrawFlags(u32 rowOverride) {
 }
 
 u16 *func_ov000_02098788(u32 index) {
-    return &data_ov000_020c5010[index];
+    return &gObjectKindWords[index];
 }

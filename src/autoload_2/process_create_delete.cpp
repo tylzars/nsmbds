@@ -31,7 +31,7 @@ u16 gCreatingObjectId;
 ObjectLinks *gPendingParentLinks;
 s32 (*gLoadKindOverlaysHook)(u16 a);
 u16 gPendingKindNumber;
-s32 data_02085224 = 1;
+s32 gNextProcessId = 1;
 
 inline ProcessVoidS32ArgFn Process::ProcessCreateResultFunc() {
     return &Process::ProcessCreateResult;
@@ -81,8 +81,8 @@ Process::Process() : mLinks(this) {
     Process *parent;
     KindTableRecord *kindRecord;
 
-    mId = data_02085224;
-    data_02085224++;
+    mId = gNextProcessId;
+    gNextProcessId++;
     mCreationParam = gPendingCreationParam;
     mKindNumber = gPendingKindNumber;
     mCategory = gPendingCategory;

@@ -7,4 +7,4 @@ Unk0208fc08 data_0208fc18;
 Unk0208fc08 data_0208fc08[1];
 NNSSndArc gFileSndArc;
 NNSSndArc gOnMemorySndArc;
-SeqArcSlot data_0208fd48[16];
+SeqArcSlot gSeqArcSlots[16];

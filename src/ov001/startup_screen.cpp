@@ -128,7 +128,7 @@ s32 StartupScreen::AdvanceOnExecute() {
     u32 pressedBits;
     s32 timerStep;
     timerStep = gIrqsPerFrame;
-    pressedBits = data_02087650[data_02087634].mPressedBits;
+    pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
     DecrementHalfwordUnlessZero(&mTimer);
     if (gStartupThreadDone == 0) {
         gStartupThreadDone = TryFreeThreadStackIfTerminated();
@@ -166,7 +166,7 @@ s32 StartupScreen::AdvanceOnExecute() {
                     } else {
                         gButtonLayouts[0] = gSaveCache.mSlotIndexBlock.mButtonLayout;
                         func_02006444(gSaveCache.mSlotIndexBlock.mCaptureOutputLevel);
-                        if (data_02087650[data_02087634].mDownBits == 0xf03) {
+                        if (data_02087650[gOwnParticipantInputIndex].mDownBits == 0xf03) {
                             func_020131d8(11);
                         } else {
                             RequestObjectAndFadeOut(4, 0);

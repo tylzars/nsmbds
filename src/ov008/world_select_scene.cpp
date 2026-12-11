@@ -62,7 +62,7 @@ s32 WorldSelectScene::TryInitOnCreate() {
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(0x100);
     GX_SetBankForSubBGExtPltt(0x80);
-    data_02085b18 = NULL;
+    gFrameHook = NULL;
     GX_SetGraphicsMode(1, 5, 1);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & 0xffcfffef) | 0x200010;
@@ -143,7 +143,7 @@ s32 WorldSelectScene::DrawObject() {
 }
 
 s32 WorldSelectScene::AdvanceOnExecute() {
-    if ((u16) (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_SELECT_AND_START) !=
+    if ((u16) (data_02087650[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_SELECT_AND_START) !=
         DOWN_AND_PRESSED_BITS_SELECT_AND_START) {
         return 1;
     }

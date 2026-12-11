@@ -11,7 +11,7 @@
 #include "main/frame_counter.h"
 #include "main/code_02006b64.h"
 
-extern "C" const u8 data_02026bb4[188] = {
+extern "C" const u8 gFlatItemFlagTable[188] = {
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
     1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1,
@@ -217,7 +217,7 @@ u32 GetStuckWatchModeOfFlatItem(u32 index) {
 
 BOOL func_0201ed0c(u32 index) {
     if (index < 0xb9) {
-        return data_02026bb4[index] != 0;
+        return gFlatItemFlagTable[index] != 0;
     }
     return FALSE;
 }

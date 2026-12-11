@@ -51,7 +51,7 @@ void func_ov054_0215e3a4(void) {
     LoadOrReleaseOverlaysByRowValues((u8 *) gCourseTables[13], 0);
     ReleaseAllSlotFiles(gAlternateFileSlots, 0x80);
     if ((u8) (data_02085a20 & 2) != 0) {
-        ReleaseAllSlotFiles(data_02086a30, 0x80);
+        ReleaseAllSlotFiles(gFileSlots, 0x80);
     }
     func_02005a88();
     if ((data_02085acc & 4) == 0) {

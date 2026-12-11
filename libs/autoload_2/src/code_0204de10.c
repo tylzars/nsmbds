@@ -69,7 +69,7 @@ s32 func_0204e5ac(s32 a) {
     data_0208fbf8 = i;
     data_0208fbd8 = a;
     if (a == 107) {
-        if (data_0208fbc0 != 0) {
+        if (gTrackMuteFlag != 0) {
             NNS_SndPlayerSetTrackMuteEx(&data_0208fc08[i].mUnk_00, 0xffff, 0);
         } else {
             NNS_SndPlayerSetTrackMuteEx(&data_0208fc08[i].mUnk_00, 0x102, 1);
@@ -144,13 +144,13 @@ SeqArcSlot *func_0204e358(s32 a) {
     data_0208fbfc = WrapValueOnceIntoRange(data_0208fbfc + 1, 0, 16);
     for (i = 0; i < 16; i++) {
         r = WrapValueOnceIntoRange(data_0208fbfc + i, 0, 16);
-        if (data_0208fd48[r].mUnk_00.mPlayer == 0) {
+        if (gSeqArcSlots[r].mUnk_00.mPlayer == 0) {
             data_0208fbfc = r;
-            return &data_0208fd48[r];
+            return &gSeqArcSlots[r];
         }
     }
     if (a != 0) {
-        return &data_0208fd48[data_0208fbfc];
+        return &gSeqArcSlots[data_0208fbfc];
     }
     return 0;
 }
@@ -159,8 +159,8 @@ SeqArcSlot *func_0204e304(s32 a, s32 b) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
-        if (data_0208fd48[i].mUnk_08 == a && data_0208fd48[i].mUnk_04 == b && data_0208fd48[i].mUnk_00.mPlayer != 0) {
-            return &data_0208fd48[i];
+        if (gSeqArcSlots[i].mUnk_08 == a && gSeqArcSlots[i].mUnk_04 == b && gSeqArcSlots[i].mUnk_00.mPlayer != 0) {
+            return &gSeqArcSlots[i];
         }
     }
     return 0;

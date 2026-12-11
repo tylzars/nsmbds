@@ -284,7 +284,7 @@ s32 CourseScene::Release() {
     InitOverlapFuncs(0);
     SetHandler(0);
     SetFindContactFuncsByWrapLevel(0);
-    data_02085b18 = NULL;
+    gFrameHook = NULL;
     reg_GX_POWCNT |= 0x8000;
     StopAllSeqArcSlots(0);
     if ((u8) (data_02085a20 & 2)) {
@@ -702,7 +702,7 @@ void CourseScene::AdvancePauseMenuState() {
                             }
                         }
                     }
-                    u16 pressedBits = data_02087650[data_02087634].mPressedBits;
+                    u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
                     if (pressedBits & 1) {
                         if (gMenuCursorRow == 0) {
                             mCloseRequested = 1;
@@ -734,7 +734,7 @@ void CourseScene::AdvancePauseMenuState() {
                         StartSoundId(SE_SYS_CURSOR, NULL);
                         gMenuChoiceIndex ^= 1;
                     }
-                    u16 pressedBits = data_02087650[data_02087634].mPressedBits;
+                    u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
                     if (pressedBits & 1) {
                         StartSoundId(SE_SYS_DECIDE, NULL);
                         if (gMenuChoiceIndex == 0) {
@@ -773,7 +773,7 @@ void CourseScene::AdvancePauseMenuState() {
                         StartSoundId(SE_SYS_CURSOR, NULL);
                         gMenuChoiceIndex ^= 1;
                     }
-                    u16 pressedBits = data_02087650[data_02087634].mPressedBits;
+                    u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
                     if (pressedBits & 1) {
                         StartSoundId(SE_SYS_DECIDE, NULL);
                         if (gMenuChoiceIndex == 0) {
@@ -791,7 +791,7 @@ void CourseScene::AdvancePauseMenuState() {
                 }
                 case 8:
                 case 9:
-                    if (data_02087650[data_02087634].mPressedBits & 1) {
+                    if (data_02087650[gOwnParticipantInputIndex].mPressedBits & 1) {
                         StartSoundId(SE_SYS_DECIDE, NULL);
                         gMenuChoiceAccepted = 0;
                         mCloseRequested = 1;
@@ -969,12 +969,12 @@ void RunCallbacksAndSavePaletteState(void) {
     func_ov010_020e3e84();
     LoadShapeModelFile();
     GetHeapAllocatableSizeWordAligned(gMainHeap);
-    SaveFrmTexVramRanges(data_ov000_020ca988);
+    SaveFrmTexVramRanges(gSavedFrmTexVramRanges);
     NNS_GfdGetFrmPlttVramState(gSavedFramePlttVramState);
 }
 
 void RestoreFramePaletteVramState(void) {
-    RestoreFrmTexVramRanges(data_ov000_020ca988);
+    RestoreFrmTexVramRanges(gSavedFrmTexVramRanges);
     NNS_GfdSetFrmPlttVramState(gSavedFramePlttVramState);
 }
 
@@ -1125,7 +1125,7 @@ s32 gMenuLayoutIds[4][2] = {{0xa, 0xb}, {7, 7}, {7, 7}, {6, 6}};
 u16 gCommonLoadEntryIds[4] = {0x15, 0x1f, 0x53, 0x181};
 u16 gFingerBlockedBits;
 u32 gShakeKnockUpRectMasks[2];
-u32 data_ov000_020ca988[10];
+u32 gSavedFrmTexVramRanges[10];
 Vector gFingerTargetPos;
 s32 gMenuPageAndNumberTable[4][2] = {{4, 0x14}, {5, 0x14}, {6, 0x14}, {7, 0x14}};
 OamSourceEntry *gCourseValueDigitEntryLists[10] = {

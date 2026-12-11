@@ -128,7 +128,7 @@ void KeyHistoryMainLoop(void) {
         UpdateTouchRecords();
         gMainLoopStage = 23;
         UpdateInputAndRepeatBits();
-        downBits = data_02087650[data_02087634].mDownBits;
+        downBits = data_02087650[gOwnParticipantInputIndex].mDownBits;
         gLatestDownBits = downBits;
         writeIndex = gKeyHistoryWriteIndex;
         gKeyHistory[writeIndex] = downBits;

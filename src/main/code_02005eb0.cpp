@@ -49,7 +49,7 @@ void SetupCourseAndRequestObject(u32 objectId, s32 linkSessionKind, u8 groupInde
     u16 flatItemIndex;
     u8 slotCount;
     u32 objectArgument;
-    data_02087670 = 0;
+    gInputBufferMode = 0;
     gCurrentGroup = groupIndex;
     gCurrentSubgroup = subgroupIndex;
     data_02085a4c = itemIndex;
@@ -115,10 +115,10 @@ void func_02006918(void) {
 }
 
 void func_020068f0(u32 flagWord) {
-    data_02085ac8[0] = (flagWord >> 28) & 1;
-    data_02085ac8[1] = 0;
-    data_02085ac8[2] = 0;
-    data_02085ac8[3] = 0;
+    gRevealSetIndices[0] = (flagWord >> 28) & 1;
+    gRevealSetIndices[1] = 0;
+    gRevealSetIndices[2] = 0;
+    gRevealSetIndices[3] = 0;
 }
 
 s32 AddBitPendingOrRememberedAndCount(u32 coinIndex) {
@@ -402,8 +402,9 @@ void PrintHaltScreenInfo(void) {
         PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x214, "SP  %08X", gHaltScreenStackPointer);
         PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x254, "PC4 %08X", gHaltScreenPcValue);
     }
-    if (data_020859f4 != 0) {
-        PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x240, "%s:%u", data_020859f4, gHaltScreenNumber);
+    if (gHaltScreenString != 0) {
+        PrintFormattedToMapWithBits(&mapTextBits, haltScreenMainMap + 0x240, "%s:%u", gHaltScreenString,
+                                    gHaltScreenNumber);
         PrintStringToMapWithBits(&mapTextBits, haltScreenMainMap + 0x260, gHaltScreenMessage);
     }
     g = OS_GetProcMode();

@@ -1,9 +1,9 @@
 data_02085880 kind:bss addr:0x02085880
 gRectTables kind:bss addr:0x02085884
 gLayoutFiles kind:bss addr:0x0208588c
-data_02085894 kind:bss(size=0x8) addr:0x02085894
+gLayoutBncdFiles kind:bss(size=0x8) addr:0x02085894
 gThreadCreated kind:bss(size=0x1) addr:0x0208589c
-data_020858a0 kind:bss(size=0x1) addr:0x020858a0
+gHaltLatch kind:bss(size=0x1) addr:0x020858a0
 gThreadStackHeap kind:bss addr:0x020858a4
 gThreadStackBlock kind:bss addr:0x020858a8
 gThread kind:bss(size=0xc0) addr:0x020858ac
@@ -31,7 +31,7 @@ gHaltScreenPcValue kind:bss addr:0x020859e4
 gHaltScreenSubMap kind:bss addr:0x020859e8
 gHaltScreenMainMap kind:bss addr:0x020859ec
 gHaltScreenStackPointer kind:bss addr:0x020859f0
-data_020859f4 kind:bss addr:0x020859f4
+gHaltScreenString kind:bss addr:0x020859f4
 gRegisterSnapshot kind:bss addr:0x020859f8
 gHaltScreenMessage kind:bss addr:0x020859fc
 gHaltScreenNumber kind:bss(size=0x4) addr:0x02085a00
@@ -84,7 +84,7 @@ gRememberedProgress kind:bss addr:0x02085ab8
 gCourseSetupFlags kind:bss addr:0x02085abc
 gRandomSeed kind:bss addr:0x02085ac0
 gWorldMapCreationValue kind:bss addr:0x02085ac4
-data_02085ac8 kind:bss addr:0x02085ac8
+gRevealSetIndices kind:bss addr:0x02085ac8
 data_02085acc kind:bss addr:0x02085acc
 data_02085ad0 kind:bss addr:0x02085ad0
 gButtonLayouts kind:bss addr:0x02085ad4
@@ -93,7 +93,7 @@ data_02085adc kind:bss addr:0x02085adc
 gSavedGameState kind:bss(size=0x20) addr:0x02085af0
 gActiveWindowSwitch kind:bss addr:0x02085b10
 gScreenTransition kind:bss addr:0x02085b14
-data_02085b18 kind:bss addr:0x02085b18
+gFrameHook kind:bss addr:0x02085b18
 gToonTableRotationCounter kind:bss addr:0x02085b1c
 gViewMatrix kind:bss addr:0x02085b20
 gViewMatrixInverse kind:bss addr:0x02085b50
@@ -124,9 +124,9 @@ gSlotBufferRemaining kind:bss addr:0x02085e14
 @825 kind:bss addr:0x02085e18 local
 @827 kind:bss addr:0x02085e24 local
 gAlternateFileSlots kind:bss addr:0x02085e30
-data_02086a30 kind:bss(size=0xc00) addr:0x02086a30
+gFileSlots kind:bss(size=0xc00) addr:0x02086a30
 gIsEndFadeBitsHeld kind:bss(size=0x1) addr:0x02087630
-data_02087634 kind:bss(size=0x1) addr:0x02087634
+gOwnParticipantInputIndex kind:bss(size=0x1) addr:0x02087634
 gRepeatTimers kind:bss addr:0x02087638
 gReleasedBits kind:bss addr:0x02087640
 gRepeatBits kind:bss addr:0x02087648
@@ -135,7 +135,7 @@ gSlotDownBits kind:bss addr:0x02087660
 gSlotPressedBits kind:bss addr:0x02087664
 gInputBytesRead kind:bss addr:0x02087668
 gInputBytePtr kind:bss addr:0x0208766c
-data_02087670 kind:bss addr:0x02087670
+gInputBufferMode kind:bss addr:0x02087670
 gSlotHistoryIndex kind:bss addr:0x02087674
 gInputBytesRemaining kind:bss addr:0x02087678
 data_0208767c kind:bss addr:0x0208767c
@@ -191,7 +191,7 @@ gRequestedStage kind:bss(size=0x1) addr:0x02088830
 data_02088834 kind:bss(size=0x1) addr:0x02088834
 data_02088838 kind:bss(size=0x1) addr:0x02088838
 gStatusBits kind:bss(size=0x2) addr:0x0208883c
-data_02088840 kind:bss(size=0x2) addr:0x02088840
+gByteExchangeSeed kind:bss(size=0x2) addr:0x02088840
 data_02088844 kind:bss(size=0x2) addr:0x02088844
 data_02088848 kind:bss(size=0x2) addr:0x02088848
 data_0208884c kind:bss(size=0x4) addr:0x0208884c
@@ -293,7 +293,7 @@ attachFuncs$882 kind:bss(size=0x10) addr:0x0208ae7c local
 gLineAttachmentPointLine kind:bss addr:0x0208ae8c
 gListHead kind:bss addr:0x0208ae90
 gListTail kind:bss addr:0x0208ae94
-data_0208ae98 kind:bss addr:0x0208ae98
+gMaxLineAttachY kind:bss addr:0x0208ae98
 gHandler kind:bss addr:0x0208ae9c
 gHandlers kind:bss addr:0x0208aea4
 gLineSnapHandlers kind:bss(size=0x80) addr:0x0208aebc
@@ -537,7 +537,7 @@ gCurrentSoundArchive kind:bss addr:0x0208fbb0
 data_0208fbb4 kind:bss addr:0x0208fbb4
 gSndHeap kind:bss addr:0x0208fbb8
 data_0208fbbc kind:bss addr:0x0208fbbc
-data_0208fbc0 kind:bss addr:0x0208fbc0
+gTrackMuteFlag kind:bss addr:0x0208fbc0
 data_0208fbc4 kind:bss addr:0x0208fbc4
 gCaptureOutputEffect kind:bss addr:0x0208fbc8
 gSeqStartDelayCount kind:bss addr:0x0208fbcc
@@ -558,7 +558,7 @@ data_0208fc08 kind:bss addr:0x0208fc08
 data_0208fc18 kind:bss addr:0x0208fc18
 gFileSndArc kind:bss addr:0x0208fc28
 gOnMemorySndArc kind:bss addr:0x0208fcb8
-data_0208fd48 kind:bss(size=0x140) addr:0x0208fd48
+gSeqArcSlots kind:bss(size=0x140) addr:0x0208fd48
 gParticleRandomState kind:bss addr:0x0208fe88
 sRootListInitialized kind:bss addr:0x0208fe8c
 sRootList kind:bss(size=0xc) addr:0x0208fe90

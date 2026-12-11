@@ -22,7 +22,7 @@ extern TilePair gRowPairHeadTilePairs[4];
 extern TilePair gTileRunWriterPairHeadTilePairs[4];
 extern TilePair gRowHeadTilePairs[4];
 extern TilePair gTileRunWriterHeadTilePairs[4];
-extern s32 data_ov000_020c7050[6];
+extern s32 gDoorEntranceResultByTileValue[6];
 extern u16 gTilePairValues[12];
 extern TilePair gRowPairTailTilePairs[8];
 extern Unk020c70a0 gCursorStepByDirection[4];

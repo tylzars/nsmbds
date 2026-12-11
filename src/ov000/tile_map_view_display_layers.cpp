@@ -118,10 +118,10 @@ void UploadMenuOptionSubObjGraphics(void) {
 }
 
 void UploadSubObjGraphicsAndPalette(void) {
-    data_02085894[1] = (Unk02055978 *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_D_NCE_BNCD);
+    gLayoutBncdFiles[1] = (Unk02055978 *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_D_NCE_BNCD);
     gLayoutFiles[1] = (LayoutFile *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_D_BNCL);
     gRectTables[1] = (RectTable *) FindSlotFileData(FILE_UISTUDIO_UI_O_1P_COURSE_SELECT_D_BNBL);
-    GXS_LoadOBJ(func_020559c0(data_02085894[1]), 0, func_020559b8(data_02085894[1]));
+    GXS_LoadOBJ(func_020559c0(gLayoutBncdFiles[1]), 0, func_020559b8(gLayoutBncdFiles[1]));
     MIi_CpuCopyFast(gSubObjPaletteData, SUB_OBJ_PLTT_PTR, gSubObjPaletteSize);
 }
 
@@ -486,7 +486,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
     gRegionPartNumber[slot] = 0;
     mLeftFillSourceColumn = 0;
     mRightFillSourceColumn = 0;
-    data_ov000_020cacb0 = 0;
+    gQuadGridCreateCount = 0;
     mKeyScrollOffset[slot] = 0;
     mKeyScrollRamp[slot] = 0;
     gLeftScrollBounds[slot] = 0;

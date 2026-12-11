@@ -74,7 +74,7 @@ s32 SecondStartupScreen::AdvanceOnExecute() {
 
 void SecondStartupScreen::ProcessDeleteResult(s32 deleteResult) {
     if (deleteResult == 2) {
-        data_0203ab6c = 0;
+        gEndFadeRequestBlocked = 0;
     }
     reg_GX_POWCNT = (reg_GX_POWCNT & ~0x20e) | 0x20e;
     GX_DispOn();

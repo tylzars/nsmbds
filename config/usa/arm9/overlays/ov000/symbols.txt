@@ -720,7 +720,7 @@ gStompChainTransientIds kind:data(any) addr:0x020c1f78
 gScoreTransientIdsUnlessTwoSlots kind:data(any) addr:0x020c1f84
 gScoreTransientIds kind:data(any) addr:0x020c1f90
 gThrowSpeedByKind kind:data(any) addr:0x020c1f9c
-data_ov000_020c1fa8 kind:data(any) addr:0x020c1fa8
+gTileContactTopBounds kind:data(any) addr:0x020c1fa8
 gStateDrawFlags kind:data(any) addr:0x020c1fb8
 gBreakVariantsKind2 kind:data(any) addr:0x020c1fc8
 gScoreOffsetYByRequestedPower kind:data(any) addr:0x020c1fd8
@@ -794,7 +794,7 @@ gSideVelocityX kind:data(any) addr:0x020c4ed4
 gDepthPosZByIndex kind:data(any) addr:0x020c4ed8
 gEntryKindsSkippingRectTest kind:data(any) addr:0x020c4ee0
 _ZTV14ReactiveObject kind:data(any) addr:0x020c4efc
-data_ov000_020c5010 kind:data(any) addr:0x020c5010
+gObjectKindWords kind:data(any) addr:0x020c5010
 gKindIndexRows kind:data(word[1630]) addr:0x020c529c
 gNearestFinderTable kind:data(any) addr:0x020c6c14
 gLessFuncTable kind:data(any) addr:0x020c6c20
@@ -856,7 +856,7 @@ gRowPairHeadTilePairs kind:data(any) addr:0x020c7010
 gTileRunWriterPairHeadTilePairs kind:data(any) addr:0x020c7020
 gRowHeadTilePairs kind:data(any) addr:0x020c7030
 gTileRunWriterHeadTilePairs kind:data(any) addr:0x020c7040
-data_ov000_020c7050 kind:data(any) addr:0x020c7050
+gDoorEntranceResultByTileValue kind:data(any) addr:0x020c7050
 gTilePairValues kind:data(any) addr:0x020c7068
 gRowPairTailTilePairs kind:data(any) addr:0x020c7080
 gCursorStepByDirection kind:data(any) addr:0x020c70a0
@@ -1306,7 +1306,7 @@ gFingerTargetPos kind:bss addr:0x020ca918
 gSlotEntryPositions kind:bss addr:0x020ca928
 gCourseSceneAdvanceHandlers kind:bss addr:0x020ca948
 gCourseSceneDrawHandlers kind:bss addr:0x020ca968
-data_ov000_020ca988 kind:bss addr:0x020ca988
+gSavedFrmTexVramRanges kind:bss addr:0x020ca988
 gChoicePanel kind:bss(size=0x78) addr:0x020ca9b0
 gArchiveHeap kind:bss(size=0x2) addr:0x020caa28
 gMaterialAmbient kind:bss(size=0x2) addr:0x020caa2c
@@ -1327,7 +1327,7 @@ gContactStamp kind:bss addr:0x020cab14
 gIsTileProbeBitsMasked kind:bss addr:0x020cab18
 gCrawlAdvanceBySide kind:bss addr:0x020cab1c
 gCornerAdvanceBySide kind:bss addr:0x020cab3c
-data_ov000_020cab5c kind:bss(size=0x88) addr:0x020cab5c
+gTileRankFunctions kind:bss(size=0x88) addr:0x020cab5c
 gBoundsListTail kind:bss addr:0x020cabe4
 gBoundsListHead kind:bss addr:0x020cabe8
 gFindTopContactsFunc kind:bss addr:0x020cabec
@@ -1355,7 +1355,7 @@ gDeathStartedForScroll kind:bss(size=0x2) addr:0x020caca0
 data_ov000_020caca4 kind:bss(size=0x2) addr:0x020caca4
 gQuadGridFlags kind:bss(size=0x2) addr:0x020caca8
 gScrollEdgeKind kind:bss(size=0x2) addr:0x020cacac
-data_ov000_020cacb0 kind:bss(size=0x2) addr:0x020cacb0
+gQuadGridCreateCount kind:bss(size=0x2) addr:0x020cacb0
 data_ov000_020cacb4 kind:bss(size=0x2) addr:0x020cacb4
 gRegionTransitionRecordNumber kind:bss(size=0x2) addr:0x020cacb8
 gFileAndHandlerTableIndex kind:bss(size=0x2) addr:0x020cacbc

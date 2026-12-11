@@ -60,7 +60,7 @@ void AssignFileSlotIndices(void) {
     s16 i;
     FileSlot *slot;
 
-    slot = data_02086a30;
+    slot = gFileSlots;
     for (i = 0; i < 128; i++, slot++) {
         slot->mUnk_04 = i;
     }
@@ -219,7 +219,7 @@ void ReleaseAllSlotFiles(FileSlot *slots, s32 slotCount) {
 FileSlot *FindFileSlotInBothSets(u32 fileId) {
     FileSlot *slot;
 
-    slot = FindOrLoadHeapFileSlot(fileId, data_02086a30, 128, 0, 0);
+    slot = FindOrLoadHeapFileSlot(fileId, gFileSlots, 128, 0, 0);
     if (slot != NULL) {
         return slot;
     }
@@ -242,34 +242,34 @@ NNSG3dResFileHeader *FindSlotFileData(u32 fileId) {
 
 LoadedFile *AcquireHeapFileInActiveSlots(u32 fileId, u8 compression) {
     if (data_02085e0c == 0) {
-        return (LoadedFile *) AcquireHeapFileSlot(fileId, data_02086a30, 128, compression);
+        return (LoadedFile *) AcquireHeapFileSlot(fileId, gFileSlots, 128, compression);
     }
     return (LoadedFile *) AcquireHeapFileSlot(fileId, gAlternateFileSlots, 128, compression);
 }
 
 void *AcquireBufferFileInActiveSlots(u32 fileId, u8 compression) {
     if (data_02085e0c == 0) {
-        return AcquireBufferFileSlot(fileId, data_02086a30, 128, compression);
+        return AcquireBufferFileSlot(fileId, gFileSlots, 128, compression);
     }
     return AcquireBufferFileSlot(fileId, gAlternateFileSlots, 128, compression);
 }
 
 void *AcquireHeapBlockInActiveSlots(u32 size) {
     if (data_02085e0c == 0) {
-        return AcquireHeapBlockInFreeSlot(size, data_02086a30, 128);
+        return AcquireHeapBlockInFreeSlot(size, gFileSlots, 128);
     }
     return AcquireHeapBlockInFreeSlot(size, gAlternateFileSlots, 128);
 }
 
 BOOL ReleaseSlotFileInBothSets(u32 fileId) {
     ReleaseSlotFile(fileId, gAlternateFileSlots, 128);
-    ReleaseSlotFile(fileId, data_02086a30, 128);
+    ReleaseSlotFile(fileId, gFileSlots, 128);
     return TRUE;
 }
 
 void ReleaseAllSlotFilesInBothSets(void) {
     ReleaseAllSlotFiles(gAlternateFileSlots, 128);
-    ReleaseAllSlotFiles(data_02086a30, 128);
+    ReleaseAllSlotFiles(gFileSlots, 128);
 }
 
 u32 GetFileSizeById(u32 fileId) {

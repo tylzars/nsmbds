@@ -146,7 +146,7 @@ s32 UpdateMessageScreen(void) {
     ResetOamBuffersWrapper();
     gMessageScreenPanel->Draw();
     if (!func_02017274_inline()) {
-        if (data_02087650[data_02087634].mDownBits & 1) {
+        if (data_02087650[gOwnParticipantInputIndex].mDownBits & 1) {
             UpdateSleepWhileStateThenForward(0x10100);
         }
     }

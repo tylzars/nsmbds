@@ -34,7 +34,7 @@ void ReleaseAlternateFilesAndResetTempo(void) {
 }
 
 void ReleaseMainScreenOverlaysAndFiles(void) {
-    ReleaseAllSlotFiles(data_02086a30, 0x80);
+    ReleaseAllSlotFiles(gFileSlots, 0x80);
     UnloadArchiveSlot(0);
     UnloadArchiveSlot(7);
     LoadedFile *block = GetEmitterResourceFile();

@@ -104,7 +104,7 @@ void func_0204f20c(u8 *a) {
     NNS_SndInit();
     NNS_SndArcInitOnMemory(&gOnMemorySndArc, a);
     NNS_SndArcPlayerSetup(0);
-    p = data_0208fd48;
+    p = gSeqArcSlots;
     for (i = 0; i < 16; i++, p++) {
         MIi_CpuClear32(0, p, 20);
         NNS_SndHandleInit(&p->mUnk_00);
@@ -156,7 +156,7 @@ void func_0204ef5c(void) {
     data_0208fbdc = 0x7f;
     gSeqStartDelayCount = -1;
     data_0208fbc4 = 0;
-    data_0208fbc0 = 0;
+    gTrackMuteFlag = 0;
     func_0205f0c0(&gFileSndArc, data_02085304, gSndHeap, 1);
     NNS_SndArcPlayerSetup(gSndHeap);
     if (data_0208fba8 != 0) {
@@ -172,7 +172,7 @@ void func_0204ef5c(void) {
     MIi_CpuClear32(0, &data_0208fc18, 16);
     NNS_SndHandleInit(&data_0208fc18.mUnk_00);
     if (data_0208fba8 == 0) {
-        p = data_0208fd48;
+        p = gSeqArcSlots;
         for (i = 0; i < 16; i++, p++) {
             MIi_CpuClear32(0, p, 20);
             NNS_SndHandleInit(&p->mUnk_00);
@@ -278,7 +278,7 @@ void func_0204e924(void) {
     } else if (gTempoRaised != 0 && data_0208530c != 0x166) {
         func_0204e52c(0x166);
     }
-    p = data_0208fd48;
+    p = gSeqArcSlots;
     for (i = 0; i < 16; i++, p++) {
         if (p->mUnk_00.mPlayer != 0) {
             if (p->mUnk_10 == 0) {
@@ -317,7 +317,7 @@ void func_0204e924(void) {
     if (func_0204e3f8() != 0 && data_0208fbd8 == 0x66 && data_0208fbe8 == 0) {
         func_0204e2f8(23, 1, 0, 1);
     }
-    if (func_0204e3f8() != 0 && data_0208fbd8 == 0x6b && data_0208fbc0 != 0 && data_0208fbe8 == 0) {
+    if (func_0204e3f8() != 0 && data_0208fbd8 == 0x6b && gTrackMuteFlag != 0 && data_0208fbe8 == 0) {
         func_0204e2f8(25, 1, 0, 1);
     }
     if (func_0204e3f8() != 0) {

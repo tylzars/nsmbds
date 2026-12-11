@@ -48,7 +48,7 @@ OamSourceEntry *gSubScreenEntryLists[7] = {gSecondPartEntries,       &gTargetEnt
                                            &gSecondMarkerSecondEntry};
 
 void SetSecondLayoutSet(Unk02055978 *a, LayoutFile *layoutFile, void *rectTable) {
-    data_02085894[1] = a;
+    gLayoutBncdFiles[1] = a;
     gLayoutFiles[1] = layoutFile;
     gRectTables[1] = (RectTable *) rectTable;
 }
@@ -74,7 +74,7 @@ void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternat
     s32 halfCenteredX;
     rotationCenter.mCenterX = 0;
     rotationCenter.mCenterY = 0;
-    v3 = data_02085894[1];
+    v3 = gLayoutBncdFiles[1];
     x = layoutEntry->mX;
     y = layoutEntry->mY;
     entryBytes = (u8 *) func_020559a4(v3, layoutEntry->mUnk_04);
@@ -430,6 +430,6 @@ void SubScreenAnimation::DrawTarget() {
 UnkStruct_02026014::~UnkStruct_02026014() {}
 
 u8 data_02085880[4];
-Unk02055978 *data_02085894[2];
+Unk02055978 *gLayoutBncdFiles[2];
 RectTable *gRectTables[2];
 LayoutFile *gLayoutFiles[2];

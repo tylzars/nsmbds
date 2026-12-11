@@ -15,7 +15,7 @@ typedef struct SeqArcSlot {
     /* 10 */ s32 mUnk_10;
 } SeqArcSlot;
 
-extern SeqArcSlot data_0208fd48[16];
+extern SeqArcSlot gSeqArcSlots[16];
 extern char *data_02085304;
 extern s32 data_02085308;
 extern s32 data_0208530c;

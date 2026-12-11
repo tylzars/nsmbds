@@ -69,7 +69,7 @@ extern u8 gMaxParticipantCount;
 extern u8 gRequestedStage;
 extern u8 data_02088834;
 extern u16 gStatusBits;
-extern u16 data_02088840;
+extern u16 gByteExchangeSeed;
 extern u16 data_02088844;
 extern u8 data_0208884c[];
 extern u8 *gParticipantFlags;

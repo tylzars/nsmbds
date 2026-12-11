@@ -286,7 +286,7 @@ void TitleMenu::AdvanceMenuSelectionInput() {
         mStep = 3;
         gIsMenuSelectionConfirmed = 1;
     } else {
-        u16 pressedBits = data_02087650[data_02087634].mPressedBits;
+        u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
         if ((pressedBits & 0x80) != 0) {
             if (selectedBefore != 3) {
                 gMenuSelected++;
@@ -508,7 +508,7 @@ void TitleMenu::AdvanceSlotListSelectionInput() {
                     StopSeqAndClearRequest(30);
                     StartSoundId(SE_SYS_FILE_SELECTED, NULL);
                     mStepTimer = 3;
-                    if ((data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_R_AND_L) !=
+                    if ((data_02087650[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_R_AND_L) !=
                         DOWN_AND_PRESSED_BITS_R_AND_L) {
                         gCharacterIndex = 0;
                     } else {
@@ -539,7 +539,7 @@ void TitleMenu::AdvanceSlotListSelectionInput() {
             case 2:
                 StartSoundId(SE_SYS_FILE_SELECTED, NULL);
                 StopSeqAndClearRequest(30);
-                if ((data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_R_AND_L) !=
+                if ((data_02087650[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_R_AND_L) !=
                     DOWN_AND_PRESSED_BITS_R_AND_L) {
                     gCharacterIndex = 0;
                 } else {
@@ -559,7 +559,7 @@ void TitleMenu::AdvanceSlotListSelectionInput() {
         mIsBackEntry = 1;
         mBackButtonImageIndex = 1;
     } else {
-        pressedBits = data_02087650[data_02087634].mPressedBits;
+        pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
         if ((pressedBits & 0x80) != 0 && selectedBefore <= 2) {
             if (selectedBefore + 1 == 3) {
                 if (IsAnySlotInUse() == 0) {
@@ -935,7 +935,7 @@ void TitleMenu::AdvanceSlotPairFirstSelectionInput() {
     } else if ((data_02087650[0].mPressedBits & DOWN_AND_PRESSED_BITS_B) != 0) {
         CancelSlotPairFirst();
     } else {
-        pressedBits = data_02087650[data_02087634].mPressedBits;
+        pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
         if ((pressedBits & 0x80) != 0 && selectedBefore < 2) {
             neighbour = selectedBefore + 1;
             if ((mSlotInfos[neighbour].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) != 0) {
@@ -1034,7 +1034,7 @@ void TitleMenu::AdvanceSlotPairSecondSelectionInput() {
     } else if ((data_02087650[0].mPressedBits & DOWN_AND_PRESSED_BITS_B) != 0) {
         CancelSlotPairSecond();
     } else {
-        pressedBits = data_02087650[data_02087634].mPressedBits;
+        pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
         if ((pressedBits & 0x80) != 0 && selectedBefore == gOtherSlotsByFirstSlot[mSlotPairFirst][0]) {
             mSlotPairSecond = gOtherSlotsByFirstSlot[mSlotPairFirst][1];
         } else if ((pressedBits & 0x40) != 0 && selectedBefore == gOtherSlotsByFirstSlot[mSlotPairFirst][1]) {
@@ -1132,7 +1132,7 @@ void TitleMenu::AdvanceSlotPairChoiceInput() {
     } else if ((data_02087650[0].mPressedBits & DOWN_AND_PRESSED_BITS_B) != 0) {
         DeclineSlotPairChoice();
     } else {
-        pressedBits = data_02087650[data_02087634].mPressedBits;
+        pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
         if ((pressedBits & 0x10) != 0 && choiceBefore == 0) {
             mChoiceIndex++;
         } else if ((pressedBits & 0x20) != 0 && choiceBefore == 1) {
@@ -1226,7 +1226,8 @@ void TitleMenu::AdvanceSlotPairSlideThenSlotList() {
         mTextPanel.mFirstPositionY = firstPositionY;
         return;
     }
-    if ((data_02087650[data_02087634].mPressedBits & 1) != 0 || (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0)) {
+    if ((data_02087650[gOwnParticipantInputIndex].mPressedBits & 1) != 0 ||
+        (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0)) {
         mStep = 12;
         mIndicatorVisible = 0;
         mSlideCounter = 0;
@@ -1562,7 +1563,7 @@ void TitleMenu::AdvanceSingleSlotSelectionInput() {
     } else if ((data_02087650[0].mPressedBits & DOWN_AND_PRESSED_BITS_B) != 0) {
         CancelSingleSlot();
     } else {
-        pressedBits = data_02087650[data_02087634].mPressedBits;
+        pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
         if ((pressedBits & 0x80) != 0 && selectedBefore < 2) {
             neighbour = selectedBefore + 1;
             if ((mSlotInfos[neighbour].mStatusBits & SLOT_SUMMARY_FLAG_WRITTEN) != 0) {
@@ -1639,7 +1640,7 @@ void TitleMenu::AdvanceSingleSlotChoiceInput() {
         DeclineSingleSlotChoice();
         return;
     } else {
-        pressedBits = data_02087650[data_02087634].mPressedBits;
+        pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
         if ((pressedBits & 0x10) != 0 && choiceBefore == 0) {
             mChoiceIndex++;
         } else if ((pressedBits & 0x20) != 0 && choiceBefore == 1) {
@@ -1754,7 +1755,8 @@ void TitleMenu::AdvanceSingleSlotSlideThenSlotList() {
         mTextPanel.mFirstPositionY = firstPositionY;
         return;
     }
-    if ((data_02087650[data_02087634].mPressedBits & 1) != 0 || (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0)) {
+    if ((data_02087650[gOwnParticipantInputIndex].mPressedBits & 1) != 0 ||
+        (gTouchDown[0] != 0 && gTouchChanged[0] != 0 ? 1 : 0)) {
         mStep = 6;
         mSlideCounter = 0;
         mSlotListSelected = 0;
@@ -2041,7 +2043,7 @@ void TitleMenu::AdvanceButtonRowsSelectionInput() {
             StartSoundId(SE_SYS_DECIDE, NULL);
         }
     } else {
-        pressedBits = data_02087650[data_02087634].mPressedBits;
+        pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
         if ((pressedBits & 0x80) != 0 || (pressedBits & 1) != 0) {
             if (mButtonRowsSelected < 2) {
                 mButtonRowsSelected++;
@@ -2523,8 +2525,8 @@ void TitleMenu::DrawButtonRows() {
     for (i = 0; i < 2; i++) {
         if ((i == 0 && touchedRectIndex == 2) || (i == 1 && touchedRectIndex == 3) ||
             (mButtonRowsSelected == 0 &&
-             ((i == 0 && (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_LEFT) != 0) ||
-              (i == 1 && (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_RIGHT) != 0)))) {
+             ((i == 0 && (data_02087650[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_LEFT) != 0) ||
+              (i == 1 && (data_02087650[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_RIGHT) != 0)))) {
             entryImage = 1;
         } else if (mButtonRowsSelected == 0) {
             entryImage = 0;
@@ -2562,8 +2564,8 @@ void TitleMenu::DrawButtonRows() {
     for (i = 0; i < 2; i++) {
         if ((i == 0 && touchedRectIndex == 4) || (i == 1 && touchedRectIndex == 5) ||
             (mButtonRowsSelected == 1 &&
-             ((i == 0 && (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_LEFT) != 0) ||
-              (i == 1 && (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_RIGHT) != 0)))) {
+             ((i == 0 && (data_02087650[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_LEFT) != 0) ||
+              (i == 1 && (data_02087650[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_RIGHT) != 0)))) {
             entryImage = 1;
         } else if (mButtonRowsSelected == 1) {
             entryImage = 0;

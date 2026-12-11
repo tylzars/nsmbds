@@ -41,7 +41,7 @@ const s32 gOverlayIdTable[16][10] = {
     {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1},           {12, 13, 14, 15, 16, 17, 18, 19, 20, 21},
 };
 
-extern "C" u8 data_0203ab6c = 1;
+extern "C" u8 gEndFadeRequestBlocked = 1;
 extern "C" u8 gEndFadeLatch = 1;
 
 static inline BOOL func_0200e0f8_inline(void) {
@@ -97,7 +97,7 @@ void UpdateEndFadeRequest(void) {
         }
         return;
     }
-    if (data_0203ab6c != 0) {
+    if (gEndFadeRequestBlocked != 0) {
         return;
     }
     if (gIsEndFadeBitsHeld == 0) {

@@ -367,7 +367,7 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
             SetTextureOffsetCoarse(initWord);
             break;
     }
-    u32 createCounter = data_ov000_020cacb0;
+    u32 createCounter = gQuadGridCreateCount;
     mScrollPerCall.mY = (initWord & 0xf) << 9;
     if (initWord & 0x10000000) {
         s32 m1 = -1;
@@ -422,7 +422,7 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
     if (mKind >= 10) {
         mAlpha = (initWord & 0x1f00000) >> 20;
     }
-    data_ov000_020cacb0 = createCounter;
+    gQuadGridCreateCount = createCounter;
     s32 quadSizeX = mQuadWidth << 8;
     s32 m4 = -1;
     s32 distanceX = gViewLeft[slot] - mPos.x;

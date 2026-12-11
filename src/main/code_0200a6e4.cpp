@@ -11,8 +11,8 @@
 #include "code_01ffc968.h"
 #include "main/code_020a0edc.h"
 
-const s16 data_020262ec[16] = {0, 16384, -16384, 16384, -32768, 24576, -24576, 24576,
-                               0, 8192,  -8192,  8192,  -32768, 24576, -24576, 24576};
+const s16 gSlotDownHighNibbleValues[16] = {0, 16384, -16384, 16384, -32768, 24576, -24576, 24576,
+                                           0, 8192,  -8192,  8192,  -32768, 24576, -24576, 24576};
 
 BOOL IsBoundsOutsideView(const Vector *position, const BoundsRect *boundsRect, s8 slotIndex) {
     u8 wrapBit;
@@ -170,7 +170,7 @@ BOOL UpdateSlotInputBits(void) {
     s32 writeIndex;
 
     for (i = 0; i < 2; i++) {
-        if (data_02087670 != 1) {
+        if (gInputBufferMode != 1) {
             v = data_02087650[i].mDownBits;
         } else {
             v = ReadInputBufferBits(i);
@@ -178,7 +178,7 @@ BOOL UpdateSlotInputBits(void) {
         highNibble = (v & 0xf0) >> 4;
         gSlotPressedBits[i] = v & (v ^ gSlotDownBits[i]);
         gSlotDownBits[i] = v;
-        data_0208767c[i] = data_020262ec[highNibble];
+        data_0208767c[i] = gSlotDownHighNibbleValues[highNibble];
         v = gSlotPressedBits[i];
         gSlotRepeatBits[i] = 0;
         for (j = 0; j < 16; j++) {
@@ -203,7 +203,7 @@ BOOL UpdateSlotInputBits(void) {
     if (gSlotHistoryIndex >= 4) {
         gSlotHistoryIndex = 0;
     }
-    if (data_02087670 != 0 && gInputBytesRead >= 0xfc0) {
+    if (gInputBufferMode != 0 && gInputBytesRead >= 0xfc0) {
         return TRUE;
     }
     return FALSE;
@@ -256,7 +256,7 @@ u16 gSlotRepeatInterval[2];
 u16 data_0208767c[2];
 s32 gInputBytesRead;
 s32 gSlotHistoryIndex;
-s32 data_02087670;
+s32 gInputBufferMode;
 u8 *gInputBytePtr;
 s32 gInputBytesRemaining;
 u16 gSlotPressedBitsHistory[2][4];

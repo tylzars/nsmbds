@@ -127,7 +127,7 @@ void AdvanceFadeAndSelectionState(void) {
         }
         case CHOICE_PANEL_STATE_FIRST_SELECTED:
         case CHOICE_PANEL_STATE_SECOND_SELECTED: {
-            u16 pressedBits = data_02087650[data_02087634].mPressedBits;
+            u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
             if ((pressedBits & 0x20) != 0) {
                 if (gSelectedOptionIndex == 0) {
                     return;
@@ -189,7 +189,7 @@ void AdvanceFadeAndSelectionState(void) {
                 gChoicePanelTimer = gChoicePanelTimer - 1;
                 return;
             }
-            if ((data_02087650[data_02087634].mPressedBits & 1) == 0) {
+            if ((data_02087650[gOwnParticipantInputIndex].mPressedBits & 1) == 0) {
                 return;
             }
             StartSoundId(SE_SYS_DECIDE, NULL);

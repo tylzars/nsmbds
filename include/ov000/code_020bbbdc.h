@@ -76,7 +76,7 @@ typedef void (TileMapView::*TileMapViewVoidU32ArgFn)(u32);
 extern s32 gBottomBoundOverrides[];
 extern s32 gScrollEdgeX[];
 extern s32 gScrollEdgeY[];
-extern u16 data_ov000_020cacb0;
+extern u16 gQuadGridCreateCount;
 extern u8 gIsAlternateFollowActive[];
 extern s32 data_ov000_020cacf4;
 extern s32 gHorizontalScrollOffset;

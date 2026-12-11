@@ -81,7 +81,7 @@ void SetHandler(s32 handlerIndex);
 
 extern const s16 data_02080304[];
 extern PointLine *gLineAttachmentPointLine;
-extern s32 data_0208ae98;
+extern s32 gMaxLineAttachY;
 extern LineAttachmentSnapFn gHandler;
 extern LineAttachmentSnapFn gHandlers[];
 

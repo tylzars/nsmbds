@@ -183,7 +183,7 @@ s32 AdvanceSoundAndHideScreensOnPressed(void) {
     if (x && ConnectionMB_IsMultiBootChild() == 0) {
         AdvanceConnection();
         UpdateInputAndRepeatBits();
-        if (data_02087650[data_02087634].mPressedBits & 1) {
+        if (data_02087650[gOwnParticipantInputIndex].mPressedBits & 1) {
             reg_GX_DISPCNT &= ~0x1f00;
             reg_GXS_DB_DISPCNT &= ~0x1f00;
             UpdateSleepWhileStateThenForward(0x00020100);

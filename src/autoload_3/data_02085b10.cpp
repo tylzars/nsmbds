@@ -4,7 +4,7 @@
 WindowSwitch *gActiveWindowSwitch;
 ScreenTransition *gScreenTransition;
 s32 gToonTableRotationCounter;
-void (*data_02085b18)(void);
+void (*gFrameHook)(void);
 MtxFx43 gViewMatrix;
 MtxFx43 gViewMatrixInverse;
 u16 gToonTable[32];

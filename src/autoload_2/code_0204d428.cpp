@@ -31,7 +31,7 @@ void StopMatchingSeqArcSlots(s32 a, s32 b) {
     if (data_0208fbbc == 0 && data_0208fba8 == 0) {
         return;
     }
-    slot = data_0208fd48;
+    slot = gSeqArcSlots;
     for (i = 0; i < 16; i++) {
         if (a == slot->mUnk_04 && b == slot->mUnk_08 && slot->mUnk_00.mPlayer != NULL) {
             func_0205ddc8(slot->mUnk_08, slot->mUnk_04, 0);
@@ -49,7 +49,7 @@ void StopAllSeqArcSlots(s32 fadeSteps) {
     if (data_0208fbbc == 0 && data_0208fba8 == 0) {
         return;
     }
-    slot = data_0208fd48;
+    slot = gSeqArcSlots;
     for (i = 0; i < 16; i++) {
         NNS_SndPlayerStopSeq(&slot->mUnk_00, fadeSteps);
         slot->mUnk_04 = -1;
@@ -175,7 +175,7 @@ s32 CreatePlayerHeapAndSaveState(void) {
 }
 
 void SetTrackMuteByFlag(s32 flag) {
-    data_0208fbc0 = flag;
+    gTrackMuteFlag = flag;
     if (data_0208fbd8 != 0x6b) {
         return;
     }

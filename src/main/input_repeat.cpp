@@ -20,7 +20,7 @@ void UpdateInputAndRepeatBits(void) {
         }
         return;
     }
-    data_02087634 = gOwnParticipantIndex;
+    gOwnParticipantInputIndex = gOwnParticipantIndex;
     for (i = 0; i < 4; i++) {
         UpdateDownPressedReleasedBits(i, GetParticipantDownBits(i));
     }
@@ -55,7 +55,7 @@ void UpdateDownPressedReleasedBits(u32 participantIndex, u32 b) {
     if ((b & 0xc0) == 0xc0) {
         b &= ~0xc0;
     }
-    if ((b & 0x30c) == 0x30c && participantIndex == data_02087634) {
+    if ((b & 0x30c) == 0x30c && participantIndex == gOwnParticipantInputIndex) {
         gIsEndFadeBitsHeld = 1;
     }
     participantInput = &data_02087650[participantIndex];
@@ -129,7 +129,7 @@ void MoveIndexByRightLeftRepeat(s32 *indexPtr, s32 count) {
     }
 }
 
-u8 data_02087634;
+u8 gOwnParticipantInputIndex;
 u8 gIsEndFadeBitsHeld;
 u16 gReleasedBits[4];
 u16 gRepeatTimers[4];

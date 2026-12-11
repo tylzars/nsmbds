@@ -131,7 +131,7 @@ s32 TitleScreen::TryInitOnCreate() {
     } else {
         SetMusicVolumeTargetAndIsReached(127, 0x3ccc);
     }
-    data_0203ab6c = 0;
+    gEndFadeRequestBlocked = 0;
     func_02044f74(gMainHeap);
     return 1;
 }
@@ -181,7 +181,8 @@ s32 TitleScreen::AdvanceOnExecute() {
                 SetMenuLevel(1);
                 StopMusic(30);
                 data_ov130_0213ac60 = 0;
-            } else if (mBackButton.TryTakeBackPress(-1) != 0 || (data_02087650[data_02087634].mPressedBits & DOWN_AND_PRESSED_BITS_B) != 0) {
+            } else if (mBackButton.TryTakeBackPress(-1) != 0 ||
+                       (data_02087650[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_B) != 0) {
                 RequestObjectIfChangedWithValue(0, 0, 0);
             }
         }

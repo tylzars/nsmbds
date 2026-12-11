@@ -190,7 +190,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                     func_020010a8();
                     mState = LOBBY_SCREEN_STATE_START_PRESS_RENEW_SOUND;
                     mStateCounter = 0;
-                    data_0203ab6c = 1;
+                    gEndFadeRequestBlocked = 1;
                 } else {
                     func_02001000();
                     mIsStartCounting = 1;
@@ -276,7 +276,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                         gSubDispcntFlags |= 5;
                         mState = LOBBY_SCREEN_STATE_TAKE_START_PRESS;
                     }
-                    data_0203ab6c = 1;
+                    gEndFadeRequestBlocked = 1;
                     break;
                 }
             }
@@ -501,7 +501,7 @@ void LobbyScreen::ResetToSlotPressState() {
     }
     mState = LOBBY_SCREEN_STATE_SLOT_PRESS;
     StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
-    data_0203ab6c = 0;
+    gEndFadeRequestBlocked = 0;
 }
 
 void LobbyScreen::StartShutDownConnection() {

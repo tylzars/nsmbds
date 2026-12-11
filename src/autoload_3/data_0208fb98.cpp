@@ -17,7 +17,7 @@ s32 data_0208fbd0;
 s32 gSeqStartDelayCount;
 s32 gCaptureOutputEffect;
 s32 data_0208fbc4;
-s32 data_0208fbc0;
+s32 gTrackMuteFlag;
 s32 data_0208fbbc;
 NNSSndHeap *gSndHeap;
 s32 data_0208fbb4;

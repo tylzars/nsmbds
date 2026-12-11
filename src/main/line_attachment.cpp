@@ -56,7 +56,7 @@ BOOL LineAttachment::TryFindLine(s32 topResult, s32 lineFlags, s32 extendEnds) {
     u8 groupBits;
     PointLine *line;
     groupBits = gExecuteBlockedMask & 0x24;
-    data_0208ae98 = 0x80000000;
+    gMaxLineAttachY = 0x80000000;
     gLineAttachmentPointLine = mLine;
     mLine = NULL;
     line = gListTail;
@@ -417,7 +417,7 @@ BOOL LineAttachment::TrySnapToRotatedLine(PointLine *line, BOOL topResult, u32 l
     return FALSE;
 }
 
-s32 data_0208ae98;
+s32 gMaxLineAttachY;
 PointLine *gLineAttachmentPointLine;
 PointLine *gListTail;
 PointLine *gListHead;
@@ -532,11 +532,11 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(CircleLine *line, s32 topResult, s
                     squaredHeight -= (s64) offsetFromCenter.mX * offsetFromCenter.mX;
                     heightOffset = ComputeSquareRoot(squaredHeight);
                     if (position->y <= heightOffset + line->mCenter.mY &&
-                        data_0208ae98 < heightOffset + line->mCenter.mY) {
+                        gMaxLineAttachY < heightOffset + line->mCenter.mY) {
                         mCenterOffset.mX = offsetFromCenter.mX;
                         mCenterOffset.mY = heightOffset;
                         position->y = heightOffset + line->mCenter.mY;
-                        data_0208ae98 = position->y;
+                        gMaxLineAttachY = position->y;
                         RefreshAngle((s16) (ComputeAngleFromComponents(heightOffset, offsetFromCenter.mX) - 0x4000),
                                      lineBits);
                         return TRUE;
@@ -550,27 +550,27 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(CircleLine *line, s32 topResult, s
                         s64 squaredHeight = (s64) radius * radius;
                         squaredHeight -= (s64) offsetFromCenter.mX * offsetFromCenter.mX;
                         heightOffset = ComputeSquareRoot(squaredHeight);
-                        if (data_0208ae98 >= heightOffset + line->mCenter.mY) {
+                        if (gMaxLineAttachY >= heightOffset + line->mCenter.mY) {
                             return FALSE;
                         }
                         mCenterOffset.mX = offsetFromCenter.mX;
                         mCenterOffset.mY = heightOffset;
                         position->y = heightOffset + line->mCenter.mY;
-                        data_0208ae98 = position->y;
+                        gMaxLineAttachY = position->y;
                         RefreshAngle((s16) (ComputeAngleFromComponents(heightOffset, offsetFromCenter.mX) - 0x4000),
                                      lineBits);
                     } else {
                         sineIndex = ((u16) angleFromCenter >> 4) << 1;
                         circleOffsetHorizontal = (s32) (((s64) radius * data_02080304[sineIndex + 1] + 0x800) >> 12);
                         circleOffsetVertical = (s32) (((s64) radius * data_02080304[sineIndex] + 0x800) >> 12);
-                        if (data_0208ae98 >= circleOffsetVertical + line->mCenter.mY) {
+                        if (gMaxLineAttachY >= circleOffsetVertical + line->mCenter.mY) {
                             return FALSE;
                         }
                         mCenterOffset.mX = circleOffsetHorizontal;
                         mCenterOffset.mY = circleOffsetVertical;
                         position->x = circleOffsetHorizontal + line->mCenter.mX;
                         position->y = circleOffsetVertical + line->mCenter.mY;
-                        data_0208ae98 = position->y;
+                        gMaxLineAttachY = position->y;
                         RefreshAngle((s16) (angleFromCenter - 0x4000), lineBits);
                     }
                     return TRUE;
@@ -615,11 +615,11 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(CircleLine *line, s32 topResult, s
                     squaredHeight -= (s64) offsetFromCenter.mX * offsetFromCenter.mX;
                     heightOffset = -ComputeSquareRoot(squaredHeight);
                     if (position->y <= heightOffset + line->mCenter.mY &&
-                        data_0208ae98 < heightOffset + line->mCenter.mY) {
+                        gMaxLineAttachY < heightOffset + line->mCenter.mY) {
                         mCenterOffset.mX = offsetFromCenter.mX;
                         mCenterOffset.mY = heightOffset;
                         position->y = heightOffset + line->mCenter.mY;
-                        data_0208ae98 = position->y;
+                        gMaxLineAttachY = position->y;
                         RefreshAngle((s16) (ComputeAngleFromComponents(heightOffset, offsetFromCenter.mX) + 0x4000),
                                      lineBits);
                     }
@@ -632,26 +632,26 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(CircleLine *line, s32 topResult, s
                         sineIndex = ((u16) angleFromCenter >> 4) << 1;
                         circleOffsetHorizontal = (s32) (((s64) radius * data_02080304[sineIndex + 1] + 0x800) >> 12);
                         circleOffsetVertical = (s32) (((s64) radius * data_02080304[sineIndex] + 0x800) >> 12);
-                        if (data_0208ae98 >= circleOffsetVertical + line->mCenter.mY) {
+                        if (gMaxLineAttachY >= circleOffsetVertical + line->mCenter.mY) {
                             return FALSE;
                         }
                         mCenterOffset.mX = circleOffsetHorizontal;
                         mCenterOffset.mY = circleOffsetVertical;
                         position->x = circleOffsetHorizontal + line->mCenter.mX;
                         position->y = circleOffsetVertical + line->mCenter.mY;
-                        data_0208ae98 = position->y;
+                        gMaxLineAttachY = position->y;
                         RefreshAngle((s16) (angleFromCenter + 0x4000), lineBits);
                     } else {
                         s64 squaredHeight = (s64) radius * radius;
                         squaredHeight -= (s64) offsetFromCenter.mX * offsetFromCenter.mX;
                         heightOffset = -ComputeSquareRoot(squaredHeight);
-                        if (data_0208ae98 >= heightOffset + line->mCenter.mY) {
+                        if (gMaxLineAttachY >= heightOffset + line->mCenter.mY) {
                             return FALSE;
                         }
                         mCenterOffset.mX = offsetFromCenter.mX;
                         mCenterOffset.mY = heightOffset;
                         position->y = heightOffset + line->mCenter.mY;
-                        data_0208ae98 = position->y;
+                        gMaxLineAttachY = position->y;
                         RefreshAngle((s16) (ComputeAngleFromComponents(heightOffset, offsetFromCenter.mX) + 0x4000),
                                      lineBits);
                     }

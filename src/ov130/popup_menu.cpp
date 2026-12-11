@@ -232,7 +232,7 @@ void PopupMenu::AdvanceConfirmPrintMessageOrMenu() {
         StartStateTimer(10, 120);
         StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
         gSleepFlags |= 16;
-        data_0203ab6c = 1;
+        gEndFadeRequestBlocked = 1;
     } else if (mConfirmButtons[1].TryTakeConfirmPress(-1) != 0) {
         StartStateTimer(1, 20);
         StartSound(NCS_SE_SYS_TITLE_BUTTON);
@@ -323,7 +323,7 @@ void PopupMenu::EnterMenuState(s32 menuState) {
                 PackRecordDefaultValues();
                 StartStateTimer(0, 60);
                 gSleepFlags &= ~16;
-                data_0203ab6c = 0;
+                gEndFadeRequestBlocked = 0;
             } else if (previousState == 8) {
                 PrintSubScreenMessage(157);
                 StartStateTimer(POPUP_MENU_STATE_FORCE_POWER_OFF, 120);

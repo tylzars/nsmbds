@@ -5951,7 +5951,8 @@ BOOL SlotPlayer::AdvanceEntranceSetupAndStart(s32 funcArgument) {
                     mActionFuncStep++;
                     break;
                 case SLOT_PLAYER_ENTRANCE_SETUP_STEP_FADE_IN_REQUEST:
-                    if (data_ov000_020cbfc0[slot] == 0 || (data_02087650[data_02087634].mPressedBits & 0x2000) != 0) {
+                    if (data_ov000_020cbfc0[slot] == 0 ||
+                        (data_02087650[gOwnParticipantInputIndex].mPressedBits & 0x2000) != 0) {
                         mActionFuncStep++;
                         gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot] |=
                             SCREEN_TRANSITION_LEVEL_FLAG_FADE_IN_BUSY | SCREEN_TRANSITION_LEVEL_FLAG_FADE_IN_REQUESTED;

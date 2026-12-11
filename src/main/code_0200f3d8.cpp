@@ -272,7 +272,7 @@ void CheckParticipantsAndSeeds(void) {
             }
         } else {
             gSeedMatchCount = 0;
-            data_02088840 = firstSeed;
+            gByteExchangeSeed = firstSeed;
         }
     }
 }
@@ -350,7 +350,7 @@ BOOL TryDisableWirelessOutsideConnection(void) {
 
 void ResetConnectionAndParticipants(BOOL writeOwnInfo) {
     gStatusBits = 0;
-    data_02088840 = 0;
+    gByteExchangeSeed = 0;
     gPresentParticipantCount = 1;
     gOwnParticipantIndex = 0;
     data_020887f4 = 0;

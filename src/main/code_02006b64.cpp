@@ -841,7 +841,7 @@ void InitDisplay(void) {
     reg_GX_DISPCNT = displayControl;
     G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 0x3f, brightness);
     reg_GXS_DB_DISPCNT |= 0x10000;
-    data_02085b18 = NULL;
+    gFrameHook = NULL;
     gScreenTransition = NULL;
     gActiveWindowSwitch = NULL;
     InitOrthoView();
@@ -874,8 +874,8 @@ void WriteBgScrollThenBuildAndUploadOam(void) {
 }
 
 void RunFrameHookIfSet(void) {
-    if (data_02085b18 != NULL) {
-        data_02085b18();
+    if (gFrameHook != NULL) {
+        gFrameHook();
     }
 }
 
@@ -983,7 +983,7 @@ void ResetFlagsSlotsAndRandom(void) {
 u32 gSwapBuffersBit0;
 u32 data_02085ad0;
 u32 data_02085acc;
-u8 data_02085ac8[4];
+u8 gRevealSetIndices[4];
 s32 gWorldMapCreationValue;
 u32 gRandomSeed;
 u32 gCourseSetupFlags;

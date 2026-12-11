@@ -6709,7 +6709,7 @@ LineScrollRow gBg3LineScrollRowsKind3[2] = {
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
 u8 gPathScrollNextPointIndex[2];
-u16 data_ov000_020cacb0;
+u16 gQuadGridCreateCount;
 u16 gBg3CycleImageOffsets[8] = {
     0x30, 0x34, 0x38, 0x3c, 0x70, 0x74, 0x78, 0x7c,
 };

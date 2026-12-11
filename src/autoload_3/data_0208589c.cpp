@@ -2,7 +2,7 @@
 #include "code_02044cc8.h"
 
 u8 gThreadCreated;
-u8 data_020858a0;
+u8 gHaltLatch;
 Heap *gThreadStackHeap;
 void *gThreadStackBlock;
 OSThread gThread;

@@ -10,7 +10,7 @@ extern u16 gSlotRepeatInterval[2];
 extern u16 data_0208767c[2];
 extern s32 gInputBytesRemaining;
 extern s32 gSlotHistoryIndex;
-extern s32 data_02087670;
+extern s32 gInputBufferMode;
 extern u8 *gInputBytePtr;
 extern s32 gInputBytesRead;
 extern u16 gSlotPressedBitsHistory[2][4];

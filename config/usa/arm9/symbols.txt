@@ -1425,7 +1425,7 @@ gRegisterNames kind:data(byte[55]) addr:0x02026258
 gDefaultToonTable kind:data(word[16]) addr:0x02026290
 gStartupArchiveSlotList kind:data(any) addr:0x020262d0
 gUnloadableArchiveSlotList kind:data(word[4]) addr:0x020262dc
-data_020262ec kind:data(word[8]) addr:0x020262ec
+gSlotDownHighNibbleValues kind:data(word[8]) addr:0x020262ec
 gOamFillWords kind:data(any) addr:0x0202630c
 gEntrySizes kind:data(word[6]) addr:0x02026314
 gOverlayIdRowOrder kind:data(any) addr:0x0202632c
@@ -1446,7 +1446,7 @@ gObjVramOffsetBySlot kind:data(any) addr:0x020267d4
 gGlyphCodes kind:data(word[194]) addr:0x020267dc
 gArchiveSlotByEntryArchiveIndex kind:data(word[5]) addr:0x02026ae4
 gStuckWatchModeByFlatItem kind:data(word[47]) addr:0x02026af8
-data_02026bb4 kind:data(word[47]) addr:0x02026bb4
+gFlatItemFlagTable kind:data(word[47]) addr:0x02026bb4
 gSlotPlayerObjectIds kind:data(word) addr:0x02026c70
 gFirstResourceFileIds kind:data(any) addr:0x02026c74
 gSecondResourceRows kind:data(word[18]) addr:0x02026c80
@@ -1509,14 +1509,14 @@ gSecondPartEntries kind:data(any) addr:0x0203975c
 gSecondMarkerFrames kind:data(any) addr:0x02039774
 gSubScreenEntryLists kind:data(any) addr:0x0203978c
 gTargetFrames kind:data(word[24]) addr:0x020397a8
-data_02039808 kind:data(word[2]) addr:0x02039808
+gMario2dBackupString kind:data(word[2]) addr:0x02039808
 gSleepIrqsPerFrame kind:data(byte[1]) addr:0x02039810
 gSleepStartHook kind:data(any) addr:0x02039814
 gSleepEndHook kind:data(any) addr:0x02039818
 gSleepInHook kind:data(any) addr:0x0203981c
 gSleepOutHook kind:data(any) addr:0x02039820
 gAfterIrqWaitHook kind:data(any) addr:0x02039824
-data_02039828 kind:data(any) addr:0x02039828
+gMainInitFunctions kind:data(any) addr:0x02039828
 gMainFunctions kind:data(any) addr:0x02039830
 gHaltScreenBgPalette kind:data(word[24]) addr:0x02039838
 @1532 kind:data(any) addr:0x02039898 local
@@ -1647,7 +1647,7 @@ gArchiveSlots kind:data(any) addr:0x0203a6c0
 @1230 kind:data(word) addr:0x0203ab54 local
 _ZTV8FileSlot kind:data(word[4]) addr:0x0203ab58
 gMatrixFlipBits kind:data(word) addr:0x0203ab68
-data_0203ab6c kind:data(byte[1]) addr:0x0203ab6c
+gEndFadeRequestBlocked kind:data(byte[1]) addr:0x0203ab6c
 gEndFadeLatch kind:data(byte[1]) addr:0x0203ab70
 _ZTV7EndHook kind:data(word[5]) addr:0x0203ab74
 gParentId kind:data(byte[6]) addr:0x0203ab88
@@ -1808,7 +1808,7 @@ gMinigamesParentInfoOtherRegion kind:data(any) addr:0x0203d16c
 gMinigamesTitleEnglish kind:data(any) addr:0x0203d1a8
 gMinigamesDescriptionJapanese kind:data(any) addr:0x0203d1e8
 gMinigamesDescriptionEnglish kind:data(byte[122]) addr:0x0203d230
-data_0203d2ac kind:data(byte[1]) addr:0x0203d2ac
+gRequestedObjectLatch kind:data(byte[1]) addr:0x0203d2ac
 gRequestedObjectId kind:data(byte[2]) addr:0x0203d2b0
 _ZTV12EndResetHook kind:data(any) addr:0x0203d2b4
 _ZTV14EndFadeProcess kind:data(word[20]) addr:0x0203d2c8

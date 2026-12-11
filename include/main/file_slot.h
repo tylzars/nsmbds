@@ -33,7 +33,7 @@ struct CourseTableRecord {
     /* 1e */ u16 mUnk_1e;
 };
 
-extern const s16 data_020262ec[16];
+extern const s16 gSlotDownHighNibbleValues[16];
 extern s32 gViewTop[];
 extern s32 gViewWidth[];
 extern s32 gViewLeft[];
@@ -58,7 +58,7 @@ public:
 };
 
 extern FileSlot gAlternateFileSlots[128];
-extern FileSlot data_02086a30[128];
+extern FileSlot gFileSlots[128];
 
 class CopyableVec3 : public Vec3 {
 public:

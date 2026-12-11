@@ -33,7 +33,7 @@ s32 (*gAfterIrqWaitHook)(void) = NopHook;
 void (*gSleepStartHook)(void) = (void (*)(void)) NopHook;
 s32 (*gSleepInHook)(void) = NopHook;
 s32 (*gSleepOutHook)(void) = NopHook;
-void (*data_02039828[2])(void) = {InitOsCardCallbackAndMainHeap, InitOsCardCallbackAndMainHeap};
+void (*gMainInitFunctions[2])(void) = {InitOsCardCallbackAndMainHeap, InitOsCardCallbackAndMainHeap};
 void (*gMainFunctions[2])(void) = {func_02004e5c, InitAndRunMainLoop};
 u16 gHaltScreenBgPalette[48] = {0x0, 0x0, 0x7fff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
                                 0x0, 0x0, 0x3c0,  0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
@@ -302,7 +302,7 @@ void RequestSubBgScroll(s32 bgIndex, u32 horizontal, u32 vertical) {
 }
 
 void func_020056a8(void) {
-    data_02039828[gMainFunctionIndex]();
+    gMainInitFunctions[gMainFunctionIndex]();
 }
 
 void RunMainFunction(void) {

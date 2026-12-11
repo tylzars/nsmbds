@@ -19,7 +19,7 @@
 #include "main/unk_types.h"
 #include "ov130/code_021226e0_ov130.h"
 
-u8 data_0203d2ac = 1;
+u8 gRequestedObjectLatch = 1;
 u16 gRequestedObjectId = 0x181;
 
 inline EndFadeProcess::~EndFadeProcess() {}
@@ -90,7 +90,7 @@ BOOL EndFadeProcess::TryPassDeleteGate() {
 void EndFadeProcess::ProcessDeleteResult(s32 deleteResult) {
     Process *c = this;
     if (deleteResult == 2) {
-        data_0203d2ac = 0;
+        gRequestedObjectLatch = 0;
     }
     if (c->mKindNumber == 0x146) {
         SetActiveObjectFade(&gObjectFade);
@@ -198,12 +198,12 @@ void StartDisplayAndRequestObject(void) {
         reg_GXS_DB_DISPCNT |= 0x10000;
         gRequestedObjectId = 0x148;
     }
-    data_0203d2ac = 0;
+    gRequestedObjectLatch = 0;
 }
 
 BOOL CreateRequestedObjectIfPending(void) {
     u16 requestedObjectId;
-    if (data_0203d2ac != 0 || (requestedObjectId = gRequestedObjectId) == 0x181) {
+    if (gRequestedObjectLatch != 0 || (requestedObjectId = gRequestedObjectId) == 0x181) {
         return FALSE;
     }
     if (requestedObjectId == 0) {
@@ -212,7 +212,7 @@ BOOL CreateRequestedObjectIfPending(void) {
     Process *createdObject = CreateObjectOrNullIfEndRequested(gRequestedObjectId, gRequestedObjectArgument, 1);
     if (createdObject != NULL) {
         gRequestedObjectId = 0x181;
-        data_0203d2ac = 1;
+        gRequestedObjectLatch = 1;
         return (BOOL) createdObject;
     }
     return FALSE;

@@ -307,7 +307,7 @@ s32 PlainEntryPickScreen::AdvanceOnExecute() {
         mWriteMessageTimer--;
         if (mWriteMessageTimer == 0) {
             RenderTextToScreenMap(136, 0, 0, 1, 0);
-            data_0203ab6c = 0;
+            gEndFadeRequestBlocked = 0;
             gSleepFlags &= ~0x10;
         }
     }
@@ -368,7 +368,7 @@ s32 PlainEntryPickScreen::AdvanceOnExecute() {
                     ClearTimerAndPrintEntryMessage(gCurrentEntryIndex);
                 }
             }
-            if (data_02087650[data_02087634].mPressedBits != 0) {
+            if (data_02087650[gOwnParticipantInputIndex].mPressedBits != 0) {
                 StartSound(NCS_SE_SYS_BUZZER);
             }
             AdvanceRandomState(&gTickSeededRandomState.mStateWord);

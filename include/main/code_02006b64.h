@@ -22,7 +22,7 @@ extern u32 gSwapBuffersBit1;
 extern u32 gWrapMask;
 extern s32 gWrapMaskAtLevel2;
 extern s32 data_02085a90;
-extern void (*data_02085b18)(void);
+extern void (*gFrameHook)(void);
 extern u16 gCurrentKind;
 class TileMapView;
 extern TileMapView *gTileMapView;

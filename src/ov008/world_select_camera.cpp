@@ -99,11 +99,11 @@ s32 WorldSelectCamera::AdvanceOnExecute() {
     Vector rotatedDistance;
     NNS_G3dGeFlushBuffer();
     AdvanceState();
-    if ((data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_R) != 0 ||
-        (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_L) != 0) {
-        u16 inputBits = data_02087650[data_02087634].mDownBits;
-        if ((data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_L) != 0) {
-            inputBits = data_02087650[data_02087634].mPressedBits;
+    if ((data_02087650[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_R) != 0 ||
+        (data_02087650[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_L) != 0) {
+        u16 inputBits = data_02087650[gOwnParticipantInputIndex].mDownBits;
+        if ((data_02087650[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_L) != 0) {
+            inputBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
         }
         if ((inputBits & 0x80) != 0) {
             mPitchAngle = mPitchAngle - 0x100;

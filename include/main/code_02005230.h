@@ -11,7 +11,7 @@ extern s32 (*gSleepInHook)(void);
 extern s32 (*gSleepOutHook)(void);
 extern void (*gSleepEndHook)(void);
 extern void (*gMainFunctions[2])(void);
-extern void (*data_02039828[2])(void);
+extern void (*gMainInitFunctions[2])(void);
 extern u8 data_027e0000[];
 extern u16 gHaltScreenBgPalette[48];
 

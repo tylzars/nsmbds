@@ -12,7 +12,7 @@ extern s8 *gStartOwnerSlot;
 extern s32 *gStartScale;
 extern u8 gDrawBlockedMask;
 extern ChoicePanel gChoicePanel;
-extern u32 data_ov000_020ca988[];
+extern u32 gSavedFrmTexVramRanges[];
 extern u32 gSavedFramePlttVramState[];
 extern u16 gCommonLoadEntryIds[];
 extern u16 gLinkLoadEntryIds[];

@@ -52,7 +52,7 @@ s32 AdvanceRandomAndSetCallerShifted(void);
 u32 AdvanceRandomAndSetCaller(void);
 
 extern u8 gEndFadeLatch;
-extern u8 data_0203ab6c;
+extern u8 gEndFadeRequestBlocked;
 
 extern OamSourceEntry gMainEntryLists[8];
 extern OamSourceEntry gMainEntryPool[128];

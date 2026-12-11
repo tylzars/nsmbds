@@ -116,11 +116,11 @@ s32 WorldSelectRing::DrawObject() {
 
 s32 WorldSelectRing::AdvanceOnExecute() {
     AdvanceState();
-    if ((data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_R) != 0 ||
-        (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_L) != 0) {
-        u16 inputBits = data_02087650[data_02087634].mDownBits;
-        if ((data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_L) != 0) {
-            inputBits = data_02087650[data_02087634].mPressedBits;
+    if ((data_02087650[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_R) != 0 ||
+        (data_02087650[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_L) != 0) {
+        u16 inputBits = data_02087650[gOwnParticipantInputIndex].mDownBits;
+        if ((data_02087650[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_L) != 0) {
+            inputBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
         }
         if ((inputBits & 0x10) != 0) {
             mRadius = mRadius + 0x800;
@@ -134,7 +134,7 @@ s32 WorldSelectRing::AdvanceOnExecute() {
 void WorldSelectRing::NopEnterSelection() {}
 
 void WorldSelectRing::AdvanceSelection() {
-    u16 pressedBits = data_02087650[data_02087634].mPressedBits;
+    u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
     if ((pressedBits & 1) != 0) {
         StartSoundId(SE_SYS_COURSE_IN, NULL);
         RequestObjectAndFadeOut(9, mSelectedIndex);

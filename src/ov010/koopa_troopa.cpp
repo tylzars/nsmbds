@@ -583,7 +583,7 @@ void KoopaTroopa::StartSlide() {
     mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2700000;
     mTopBounds.mFlags = mTopBounds.mFlags | 0x300000;
     mSideBounds.mFlags = mSideBounds.mFlags | 0x2700000;
-    mMainTileContact.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUndersideBounds,
+    mMainTileContact.SetBoundsFromObject(this, &gTileContactTopBounds, &mUndersideBounds,
                                          (TileBoundsRecord *) &mSideBounds, NULL);
     mMainTileContact.mOwnerSlot = mOwnerSlot;
     mEntryTable.SetupEntryTable(gKoopaEntryTables, 1, 1, 0x2000, 3);

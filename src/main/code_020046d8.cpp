@@ -37,7 +37,7 @@
 
 const s32 gIdentityAffineMatrix[4] = {0x1000, 0x0, 0x0, 0x1000};
 
-u8 data_02039808[8] = {'M', 'a', 'r', 'i', 'o', '2', 'd', '\0'};
+u8 gMario2dBackupString[8] = {'M', 'a', 'r', 'i', 'o', '2', 'd', '\0'};
 
 void EnableLcdPowerAndRestoreBacklight(void) {
     s32 a;
@@ -134,7 +134,7 @@ void func_02004f3c(void) {
     NopBeforeResetDisplayRegisters();
     ResetDisplayRegisters();
     PM_Init();
-    InitBackupAndStoreString((void *) 0xd01, data_02039808);
+    InitBackupAndStoreString((void *) 0xd01, gMario2dBackupString);
     ClearSaveCache();
     InitFileSystem();
     LoadStartupArchiveSlotList();

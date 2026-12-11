@@ -111,7 +111,7 @@ void GameOverScreen::AdvanceSlotsAndTimers() {
 }
 
 void GameOverScreen::AdvanceSelection() {
-    u16 pressedBits = data_02087650[data_02087634].mPressedBits;
+    u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
     if ((pressedBits & 1) != 0) {
         StartSoundId(SE_SYS_DECIDE, NULL);
         if (mSelectedIndex == 0) {

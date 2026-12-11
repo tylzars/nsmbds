@@ -79,7 +79,7 @@ s32 SlotActionMaskScene::AdvanceOnExecute() {
     if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() == 0) {
         return 1;
     }
-    if ((u16) (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_SELECT_AND_START) ==
+    if ((u16) (data_02087650[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_SELECT_AND_START) ==
         DOWN_AND_PRESSED_BITS_SELECT_AND_START) {
         for (s32 i = 0; i < 6; i++) {
             ((u16 *) gSlotActionMasks)[gChoiceTargetIndices[i]] = gChoiceValues[mChoiceIndices[i]];
@@ -89,7 +89,7 @@ s32 SlotActionMaskScene::AdvanceOnExecute() {
     MoveIndexByDownUpRepeat(&mSelectedIndex, 6);
     MoveIndexByRightLeftRepeat(&mChoiceIndices[mSelectedIndex], 6);
     s32 k;
-    u16 pressedBits = data_02087650[data_02087634].mPressedBits;
+    u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
     if ((pressedBits & 0xf03) != 0) {
         for (k = 0; k < 6; k++) {
             if (pressedBits == gChoiceValues[k]) {

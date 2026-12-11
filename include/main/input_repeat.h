@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-extern u8 data_02087634;
+extern u8 gOwnParticipantInputIndex;

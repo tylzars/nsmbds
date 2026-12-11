@@ -220,6 +220,6 @@ u32 TileContact::RefreshTopContactFlags(u32 canRetryNeighbors) {
     mSurfaceVelocity.x = 0;
     mSurfaceVelocity.y = 0;
     mSurfaceVelocity.z = 0;
-    func_01fff93c_inlineB((u8 *) this, (const Unk020cac04 *) &data_ov000_020cab5c[mBestTileRank]);
+    func_01fff93c_inlineB((u8 *) this, (const Unk020cac04 *) &gTileRankFunctions[mBestTileRank]);
     return contactFlags;
 }

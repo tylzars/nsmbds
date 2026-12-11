@@ -180,7 +180,7 @@ inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank11Func() {
 }
 s32 gContactStamp;
 u32 gCornerRightNeighborMasks[2] = {0x48d90000, 0x88b90000};
-TileContactVoidNoArgFn data_ov000_020cab5c[17] = {
+TileContactVoidNoArgFn gTileRankFunctions[17] = {
     TileContact::ApplyRightDriftFunc(),         TileContact::ApplyLeftDriftFunc(),
     TileContact::NopHandlerForTileRank2Func(),  TileContact::NopHandlerForTileRank3Func(),
     TileContact::ApplySinkDriftFunc(),          TileContact::NopHandlerForTileRank5Func(),
@@ -2323,7 +2323,7 @@ u32 TileContact::ProbeDoorEntrance(Vector *position) {
         position->x += gOffsetXByTileValue[tileValue & 0xff];
         if (ResolveEntryAtPositionForSlot(position->x, position->y + 0x1000, mOwnerSlot) != 0) {
             SetSlotEntryById(gEntryId, mOwnerSlot);
-            return data_ov000_020c7050[tileValue & 0xff];
+            return gDoorEntranceResultByTileValue[tileValue & 0xff];
         }
     }
     return 0;

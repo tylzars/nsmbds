@@ -690,7 +690,7 @@ void Togezo::StartSlide() {
     mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2700000;
     mTopBounds.mFlags = mTopBounds.mFlags | 0x300000;
     mSideBounds.mFlags = mSideBounds.mFlags | 0x2700000;
-    mMainTileContact.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUndersideBounds, &mSideBounds, NULL);
+    mMainTileContact.SetBoundsFromObject(this, &gTileContactTopBounds, &mUndersideBounds, &mSideBounds, NULL);
     mMainTileContact.mOwnerSlot = mOwnerSlot;
     mFlags = mFlags | 1;
     if (mIsUpsideDown != 0) {

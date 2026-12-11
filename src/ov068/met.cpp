@@ -270,7 +270,7 @@ void Met::StartSlide() {
     } else {
         mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2700000;
         mSideBounds.mFlags = mSideBounds.mFlags | 0x2700000;
-        mMainTileContact.SetBoundsFromObject(this, &data_ov000_020c1fa8, &mUndersideBounds, &mSideBounds, NULL);
+        mMainTileContact.SetBoundsFromObject(this, &gTileContactTopBounds, &mUndersideBounds, &mSideBounds, NULL);
         mMainTileContact.mOwnerSlot = mOwnerSlot;
     }
     mFlags = mFlags | 1;

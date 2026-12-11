@@ -1001,9 +1001,10 @@ void SettingsScreen::DrawRowsAndButtons() {
         for (i = 0; i < 8; i++) {
             u8 buttonValue;
             if (i == touchedRectIndex - 2 ||
-                ((i >> 1) == mSelectedRow &&
-                 (((i & 1) == 0 && (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_LEFT) != 0) ||
-                  ((i & 1) == 1 && (data_02087650[data_02087634].mDownBits & DOWN_AND_PRESSED_BITS_RIGHT) != 0)))) {
+                ((i >> 1) == mSelectedRow && (((i & 1) == 0 && (data_02087650[gOwnParticipantInputIndex].mDownBits &
+                                                                DOWN_AND_PRESSED_BITS_LEFT) != 0) ||
+                                              ((i & 1) == 1 && (data_02087650[gOwnParticipantInputIndex].mDownBits &
+                                                                DOWN_AND_PRESSED_BITS_RIGHT) != 0)))) {
                 buttonValue = 1;
             } else {
                 buttonValue = 2;

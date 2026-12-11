@@ -278,7 +278,7 @@ void OpponentSearchScreen::AdvanceInitialPage() {
     }
     previousSelection = mSelectedOpponentKind;
     pressedIndex = -1;
-    pressedBits = data_02087650[data_02087634].mPressedBits;
+    pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
     if (pressedBits & 1) {
         pressedIndex = previousSelection;
     } else if (pressedBits & 2) {
@@ -309,11 +309,11 @@ void OpponentSearchScreen::AdvanceInitialPage() {
             break;
         default:
             if (mSelectedOpponentKind == 0) {
-                if (data_02087650[data_02087634].mPressedBits & DOWN_AND_PRESSED_BITS_DOWN) {
+                if (data_02087650[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_DOWN) {
                     mSelectedOpponentKind = 1;
                 }
             } else {
-                if (data_02087650[data_02087634].mPressedBits & DOWN_AND_PRESSED_BITS_UP) {
+                if (data_02087650[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_UP) {
                     mSelectedOpponentKind = 0;
                 }
             }
@@ -371,7 +371,7 @@ void OpponentSearchScreen::AdvanceSecondPage() {
     }
     previousSelection = mSelectedCharacter;
     pressedIndex = -1;
-    pressedBits = data_02087650[data_02087634].mPressedBits;
+    pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
     if (pressedBits & 1) {
         pressedIndex = previousSelection;
     } else if (pressedBits & 2) {
@@ -401,11 +401,11 @@ void OpponentSearchScreen::AdvanceSecondPage() {
             break;
         default:
             if (mSelectedCharacter == 0) {
-                if (data_02087650[data_02087634].mPressedBits & DOWN_AND_PRESSED_BITS_DOWN) {
+                if (data_02087650[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_DOWN) {
                     mSelectedCharacter = 1;
                 }
             } else {
-                if (data_02087650[data_02087634].mPressedBits & DOWN_AND_PRESSED_BITS_UP) {
+                if (data_02087650[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_UP) {
                     mSelectedCharacter = 0;
                 }
             }
@@ -451,7 +451,7 @@ void OpponentSearchScreen::AdvanceThirdPage() {
     } else {
         mHasLastFoundId = 0;
     }
-    if ((data_02087650[data_02087634].mPressedBits & DOWN_AND_PRESSED_BITS_B) != 0 ||
+    if ((data_02087650[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_B) != 0 ||
         ((gTouchDown[0] != 0 && gTouchChanged[0] != 0) ? (1) : (0)) &&
             RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]) == 2) {
         mIsGoingBack = 1;
@@ -548,7 +548,7 @@ void OpponentSearchScreen::AdvanceFourthPage() {
             }
             previousSelection = mSelectedAnswer;
             pressedIndex = -1;
-            pressedBits = data_02087650[data_02087634].mPressedBits;
+            pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
             if (pressedBits & 1) {
                 pressedIndex = previousSelection;
             } else if (pressedBits & 2) {
@@ -591,11 +591,11 @@ void OpponentSearchScreen::AdvanceFourthPage() {
                     return;
                 default:
                     if (mSelectedAnswer == 0) {
-                        if (data_02087650[data_02087634].mPressedBits & DOWN_AND_PRESSED_BITS_DOWN) {
+                        if (data_02087650[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_DOWN) {
                             mSelectedAnswer = 1;
                         }
                     } else {
-                        if (data_02087650[data_02087634].mPressedBits & DOWN_AND_PRESSED_BITS_UP) {
+                        if (data_02087650[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_UP) {
                             mSelectedAnswer = 0;
                         }
                     }
@@ -646,7 +646,7 @@ void OpponentSearchScreen::EnterEntryRequestPage() {
 void OpponentSearchScreen::AdvanceEntryRequestPage() {
     BOOL isLinkConnected;
     mTextPanel.AdvanceCycle();
-    if ((data_02087650[data_02087634].mPressedBits & DOWN_AND_PRESSED_BITS_B) != 0 ||
+    if ((data_02087650[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_B) != 0 ||
         ((gTouchRecords[gTouchRecordIndex].mDown != 0 && gTouchRecords[gTouchRecordIndex].mDownChanged != 0 ? 1 : 0) &&
          RectTableFindContaining(gRectTables[1], gTouchRecords[gTouchRecordIndex].mX,
                                  gTouchRecords[gTouchRecordIndex].mY) == 2)) {
@@ -870,7 +870,7 @@ void OpponentSearchScreen::EnterStartFailedPage() {
 
 void OpponentSearchScreen::AdvanceStartFailedPage() {
     if (mStep == 0) {
-        if ((data_02087650[data_02087634].mPressedBits & 1) == 0) {
+        if ((data_02087650[gOwnParticipantInputIndex].mPressedBits & 1) == 0) {
             return;
         }
         gScreenTransitionHolder.mScreenTransition.RequestFadeOutBothSlots();

@@ -48,6 +48,6 @@ void *FileSlot::func_0200a234(u32 fileId, u32 loadMode) {
 
 s32 data_02085e0c;
 u32 gSlotBufferRemaining;
-FileSlot data_02086a30[128];
+FileSlot gFileSlots[128];
 FileSlot gAlternateFileSlots[128];
 u8 *gSlotBufferNext;

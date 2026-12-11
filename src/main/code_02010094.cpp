@@ -77,7 +77,7 @@ u8 data_020887f4;
 u8 gMessageThreadBusy;
 u8 gConnectionStep;
 u16 gStatusBits;
-u16 data_02088840;
+u16 gByteExchangeSeed;
 u16 data_02088844;
 u16 data_02088848;
 void (*gShutDownCallback)(void);
@@ -325,7 +325,7 @@ void InitConnectionState(u32 a) {
     func_0204776c(0x1ff621);
     InitByteExchange();
     gStatusBits = 0;
-    data_02088840 = 0;
+    gByteExchangeSeed = 0;
     gMaxParticipantCount = 4;
     data_02088844 = 0;
     data_02088848 = 0;
@@ -389,9 +389,9 @@ void WriteOwnRecordAndExchangeBytes(void) {
     if ((gConnectionInitBits & 2) == 0) {
         return;
     }
-    data_02088840++;
+    gByteExchangeSeed++;
     WriteExchangeBytes();
-    gOwnParticipantRecord.mUnk_00 = data_02088840;
+    gOwnParticipantRecord.mUnk_00 = gByteExchangeSeed;
     switch (gConnectionState) {
         case CONNECTION_STATE_PARTICIPANT_CONNECTION:
         case CONNECTION_STATE_PARENT_ENTRY:

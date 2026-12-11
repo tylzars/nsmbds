@@ -7,7 +7,7 @@ struct OSThread;
 
 extern u16 gHeapOptionFlags;
 extern const s32 gIdentityAffineMatrix[4];
-extern u8 data_02039808[8];
+extern u8 gMario2dBackupString[8];
 extern void *gKindRecordTable[385];
 extern s32 (*gSleepInHook)(void);
 extern s32 (*gSleepOutHook)(void);

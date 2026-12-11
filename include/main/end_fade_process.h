@@ -13,7 +13,7 @@ extern BlendBrightnessFade gObjectFade;
 extern BrightnessFade gEndFade;
 extern EndResetHook gEndResetHook;
 extern SoundEntryPool gSoundEntryPool;
-extern u8 data_0203d2ac;
+extern u8 gRequestedObjectLatch;
 
 void ResetMenuArchivesAndSound(void);
 void RemoveAllSoundEntries(SoundEntryPool *soundEntryPool);

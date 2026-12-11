@@ -639,7 +639,7 @@ s32 WorldMap::TryInitOnCreate() {
                     mBuildings[buildingIndex].StartAnimation(1, 0, 0x1000, 0);
                     mBuildingFlags[buildingIndex] |= 0x44;
                 } else if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & 0x66) != 0 &&
-                           (gWorldMapFlags & 0x100) != 0 && data_02085ac8[0] == 0) {
+                           (gWorldMapFlags & 0x100) != 0 && gRevealSetIndices[0] == 0) {
                     mBuildings[buildingIndex].StartAnimation(0, 0x40000000, 0x1000, 0);
                     mBuildingFlags[buildingIndex] |= 0x62;
                     mUnk_22eb = 1;
@@ -650,7 +650,7 @@ s32 WorldMap::TryInitOnCreate() {
             }
         }
     }
-    if ((gWorldMapFlags & 0x100) != 0 && data_02085ac8[0] == 0) {
+    if ((gWorldMapFlags & 0x100) != 0 && gRevealSetIndices[0] == 0) {
         gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][courseIndex] |= 0x10;
     }
     if (mBridgeFlags != 0) {
@@ -682,7 +682,8 @@ s32 WorldMap::TryInitOnCreate() {
     if ((gWorldMapFlags & 0x100) != 0 &&
         (u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][courseIndex] & 0x80) != 0) {
         for (v3 = 0; v3 < 4; v3++) {
-            u8 revealPathIndex = gCurrentNodePositionsAndReveals[courseIndex].mRevealPathIndices[data_02085ac8[0]][v3];
+            u8 revealPathIndex =
+                gCurrentNodePositionsAndReveals[courseIndex].mRevealPathIndices[gRevealSetIndices[0]][v3];
             if (revealPathIndex == 0) {
                 break;
             }
@@ -695,7 +696,8 @@ s32 WorldMap::TryInitOnCreate() {
             }
         }
         if (mIsPathRevealPending != 0) {
-            mFocusNodeIndex = gCurrentNodePositionsAndReveals[courseIndex].mRevealFocusNodeIndices[data_02085ac8[0]];
+            mFocusNodeIndex =
+                gCurrentNodePositionsAndReveals[courseIndex].mRevealFocusNodeIndices[gRevealSetIndices[0]];
         }
     }
     for (v3 = 0; v3 < 30; v3++) {
@@ -781,7 +783,7 @@ s32 WorldMap::TryInitOnCreate() {
         mIsTreeAnimationPaused = 1;
     }
     data_02085acc = 0;
-    data_02085ac8[0] = 0;
+    gRevealSetIndices[0] = 0;
     return 1;
 }
 
@@ -1304,14 +1306,14 @@ void WorldMap::AdvanceInput() {
     if (gTouchedWorldIndex != -1) {
         return;
     }
-    if ((data_02087650[data_02087634].mPressedBits & DOWN_AND_PRESSED_BITS_START) != 0) {
+    if ((data_02087650[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_START) != 0) {
         EnterMapMenuState();
         return;
     }
     if (TryEnterNodeState() != 0) {
         return;
     }
-    u8 a = data_02087634;
+    u8 a = gOwnParticipantInputIndex;
     u16 pressedBits = data_02087650[a].mPressedBits;
     u32 cameraHorizontal;
     if ((pressedBits & 0x200) != 0 || (pressedBits & 0x100) != 0) {
@@ -1355,7 +1357,7 @@ void WorldMap::AdvanceInput() {
             s32 isExitMatch = 0;
             u32 exitDirectionBit = gExitDirectionBits[directionIndex];
             if ((exitBits & 0x10) != 0) {
-                if ((data_02087650[data_02087634].mPressedBits & 1) != 0) {
+                if ((data_02087650[gOwnParticipantInputIndex].mPressedBits & 1) != 0) {
                     isExitMatch = 1;
                 }
             } else if (directionBits == exitDirectionBit) {
@@ -2307,13 +2309,13 @@ void WorldMap::AdvanceScrollView() {
     data_ov008_020ee414 = 1;
     gIsScrolling = 0;
     mScrollIndicatorFlags = 3;
-    u16 pressedBits = data_02087650[data_02087634].mPressedBits;
+    u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
     s32 worldIndex = gSaveCache.mWorldIndex;
     s32 leaveScrollView = 0;
     if ((pressedBits & 0xcfb) != 0) {
         leaveScrollView = 1;
     } else {
-        u16 downBits = data_02087650[data_02087634].mDownBits;
+        u16 downBits = data_02087650[gOwnParticipantInputIndex].mDownBits;
         if ((downBits & 0x200) != 0) {
             mScrollIndicatorFlags = 1;
             s32 decreasedHorizontal = gCameraHorizontal - mScrollApproachSpeed.x;
@@ -2585,7 +2587,7 @@ void WorldMap::AdvanceRequirementMessage() {
                     selectedChoice = selectedChoice ^ 1;
                     gSelectedChoiceIndex = selectedChoice;
                 }
-                u16 pressedBits = data_02087650[data_02087634].mPressedBits;
+                u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
                 if ((pressedBits & 1) != 0) {
                     StartSoundId(SE_SYS_DECIDE, NULL);
                     if (selectedChoice != 0) {
@@ -2607,7 +2609,7 @@ void WorldMap::AdvanceRequirementMessage() {
                     mCurveIndexOrChoice = 0;
                 }
             } else {
-                u16 pressedBits = data_02087650[data_02087634].mPressedBits;
+                u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
                 if ((pressedBits & 1) != 0 || (pressedBits & 2) != 0) {
                     StartSoundId(SE_SYS_DECIDE, NULL);
                     mStep = WORLD_MAP_REQUIREMENT_MESSAGE_STEP_SHRINK_WINDOW;
@@ -2892,7 +2894,7 @@ BOOL WorldMap::TryEnterScriptedCursorOrTravelTimer() {
         gSaveCache.mWorldFlags.mWords[worldIndex] |= 2;
         mScriptIndex = 0;
         isScriptStarted = 1;
-    } else if ((gWorldMapFlags & 0x100) != 0 && data_02085ac8[0] == 0) {
+    } else if ((gWorldMapFlags & 0x100) != 0 && gRevealSetIndices[0] == 0) {
         u16 nodeBits = gCurrentNodes[gSaveCache.mCourseIndex].mBits;
         if ((u16) (nodeBits & 2) != 0 && (u16) (worldFlags & 4) == 0) {
             gSaveCache.mWorldFlags.mWords[worldIndex] |= 0x104;
@@ -2923,7 +2925,7 @@ BOOL WorldMap::TryEnterScriptedCursorOrTravelTimer() {
             return TRUE;
         }
     } else {
-        if ((gWorldMapFlags & 0x100) != 0 && data_02085ac8[0] == 0) {
+        if ((gWorldMapFlags & 0x100) != 0 && gRevealSetIndices[0] == 0) {
             u16 currentNodeBits = gCurrentNodes[gSaveCache.mCourseIndex].mBits;
             if ((u16) (currentNodeBits & 2) != 0 && (u16) (gSaveCache.mWorldFlags.mWords[worldIndex] & 0x100) == 0) {
                 gSaveCache.mWorldFlags.mWords[worldIndex] |= 0x100;
@@ -3038,7 +3040,7 @@ void WorldMap::RefreshRoamingKindAndEnableHandlers() {
 }
 
 BOOL WorldMap::TryEnterNodeState() {
-    if ((data_02087650[data_02087634].mPressedBits & 1) == 0) {
+    if ((data_02087650[gOwnParticipantInputIndex].mPressedBits & 1) == 0) {
         return FALSE;
     }
     u8 nodeKind = gCurrentNodes[mDestinationNode].mKind;
