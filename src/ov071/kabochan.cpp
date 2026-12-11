@@ -308,8 +308,8 @@ void Kabochan::UpdateScaleFromPulse() {
 void Kabochan::UpdatePulse() {
     s32 pulseScale = mPulseScale;
     mPulseTimer = mPulseTimer - 1;
-    BOOL timerBit2Set = (mPulseTimer & 4) != 0;
-    if (timerBit2Set != 0) {
+    BOOL isPulseScaleGrowing = (mPulseTimer & 4) != 0;
+    if (isPulseScaleGrowing != 0) {
         DecayPulseStep();
         pulseScale = pulseScale + mPulseStep;
     } else {

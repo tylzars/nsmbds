@@ -53,20 +53,20 @@ gGabonUndersideBounds kind:data(any) addr:0x0217b8cc
 gGabonTopBounds kind:data(any) addr:0x0217b8d8
 gGabonSideBounds kind:data(any) addr:0x0217b8e4
 gGabonColliderParams kind:data(any) addr:0x0217b8f0
-@3476 kind:data(any) addr:0x0217b920 local
+@3480 kind:data(any) addr:0x0217b920 local
 gIYukidamaRecord kind:data(any) addr:0x0217b928 ambiguous
-@2622 kind:data(any) addr:0x0217ba48 local
-@2517 kind:data(any) addr:0x0217ba50 local
-@2483 kind:data(any) addr:0x0217ba58 local
-@2646 kind:data(any) addr:0x0217ba60 local
-@2649 kind:data(any) addr:0x0217ba68 local
-@2634 kind:data(any) addr:0x0217ba70 local
-@2500 kind:data(any) addr:0x0217ba78 local
-@2629 kind:data(any) addr:0x0217ba80 local
-@2543 kind:data(any) addr:0x0217ba88 local
-@2456 kind:data(any) addr:0x0217ba90 local
-@2439 kind:data(any) addr:0x0217ba98 local
-@2435 kind:data(any) addr:0x0217baa0 local
+@2626 kind:data(any) addr:0x0217ba48 local
+@2521 kind:data(any) addr:0x0217ba50 local
+@2487 kind:data(any) addr:0x0217ba58 local
+@2650 kind:data(any) addr:0x0217ba60 local
+@2653 kind:data(any) addr:0x0217ba68 local
+@2638 kind:data(any) addr:0x0217ba70 local
+@2504 kind:data(any) addr:0x0217ba78 local
+@2633 kind:data(any) addr:0x0217ba80 local
+@2547 kind:data(any) addr:0x0217ba88 local
+@2460 kind:data(any) addr:0x0217ba90 local
+@2443 kind:data(any) addr:0x0217ba98 local
+@2439 kind:data(any) addr:0x0217baa0 local
 gGabonRecord kind:data(any) addr:0x0217baa8 ambiguous
 _ZTV9IYukidama kind:data(word[69]) addr:0x0217b934
 _ZTV5Gabon kind:data(word[69]) addr:0x0217bab4
