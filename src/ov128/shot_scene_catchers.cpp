@@ -92,8 +92,8 @@ const s32 gCatcherExitVelocityX[3] = {0x400, -0x400, 0x0};
 const u16 gRunnerStandImages0[8] = {0x10, 0x13, 0x14, 0x13, 0x14, 0x13, 0x10, 0x0};
 const u16 gRunnerStandImages1[8] = {0x10, 0x11, 0x12, 0x11, 0x12, 0x11, 0x10, 0x0};
 
-inline ShotSceneFn ShotScene::AdvanceTimerThenEnterFromSideFunc() {
-    return &ShotScene::AdvanceTimerThenEnterFromSide;
+inline CatcherSceneFn CatcherScene::AdvanceTimerThenEnterFromSideFunc() {
+    return &CatcherScene::AdvanceTimerThenEnterFromSide;
 }
 
 const u16 gRunnerStandImageShownFrames[8] = {0x5, 0x5, 0x50, 0x8, 0x50, 0x5, 0x4b, 0x0};
@@ -109,7 +109,6 @@ const s32 *gCatcherDescentRowsY[6] = {gCatcherDescentRowsY0, gCatcherDescentRows
                                       gCatcherDescentRowsY3, gCatcherDescentRowsY4, gCatcherDescentRowsY5};
 
 s32 CatcherScene::TryInitOnCreate() {
-    ShotScene *storage = (ShotScene *) this;
     void *fileData;
     void *objGraphics;
     void *objPalette;
@@ -175,26 +174,25 @@ s32 CatcherScene::TryInitOnCreate() {
     GXS_LoadOBJPltt(objPalette, 0, 256);
     FreeBlockIfNotNull(objGraphics);
     FreeBlockIfNotNull(objPalette);
-    storage->ClearShotsBurstsAndLatestValue();
-    storage->RefreshLayoutIndex();
-    storage->ResetCatchersByLayout();
-    storage->ResetRunners();
+    ClearShotsBurstsAndLatestValue();
+    RefreshLayoutIndex();
+    ResetCatchersByLayout();
+    ResetRunners();
     SetScreenGap(32);
     mIsFadeClearSkipped = 1;
-    storage->mNextShotTimer = 16;
-    storage->mStep = 1;
+    mNextShotTimer = 16;
+    mStep = 1;
     return 1;
 }
 
 s32 CatcherScene::AdvanceOnExecute() {
-    ShotScene *storage = (ShotScene *) this;
-    switch (storage->mStep) {
+    switch (mStep) {
         case 0:
-            storage->RefreshLayoutIndex();
-            storage->ResetCatchersByLayout();
-            storage->ResetRunners();
-            storage->mNextShotTimer = 16;
-            storage->mStep = 1;
+            RefreshLayoutIndex();
+            ResetCatchersByLayout();
+            ResetRunners();
+            mNextShotTimer = 16;
+            mStep = 1;
             break;
         case 1:
             if (mBlinkCycles == 0) {
@@ -202,31 +200,31 @@ s32 CatcherScene::AdvanceOnExecute() {
                 mBlinkCycles = 1;
                 mEntryBlinkFrames = 0;
             }
-            storage->AdvanceSecondsRemaining();
-            storage->StartCountdownOnce();
-            storage->AddShotWhenTimerEnds();
-            storage->AdvanceThrownShots();
-            storage->AdvanceCatchers();
-            storage->AdvanceRunners();
-            storage->AdvanceCatchBursts();
-            storage->EnterDropStepWhenSecondsRunOut();
+            AdvanceSecondsRemaining();
+            StartCountdownOnce();
+            AddShotWhenTimerEnds();
+            AdvanceThrownShots();
+            AdvanceCatchers();
+            AdvanceRunners();
+            AdvanceCatchBursts();
+            EnterDropStepWhenSecondsRunOut();
             break;
         case SHOT_STEP_DROP:
-            storage->AdvanceThrownShots();
-            storage->AdvanceCatchers();
-            storage->AdvanceRunners();
-            storage->AdvanceCatchBursts();
-            storage->FinishWhenAllCaughtShotsDropped();
-            storage->AdvanceValuePopups();
+            AdvanceThrownShots();
+            AdvanceCatchers();
+            AdvanceRunners();
+            AdvanceCatchBursts();
+            FinishWhenAllCaughtShotsDropped();
+            AdvanceValuePopups();
             break;
         case SHOT_STEP_RESULT:
-            storage->AdvanceThrownShots();
-            storage->AdvanceCatchers();
-            storage->AdvanceRunners();
-            storage->AdvanceValuePopups();
-            if (storage->mEndTimer != 0) {
-                storage->mEndTimer--;
-                if ((s16) storage->mEndTimer <= 0) {
+            AdvanceThrownShots();
+            AdvanceCatchers();
+            AdvanceRunners();
+            AdvanceValuePopups();
+            if (mEndTimer != 0) {
+                mEndTimer--;
+                if ((s16) mEndTimer <= 0) {
                     StartStateAndClearRevealIfLive(16);
                     mIsEntryEnabled = 0;
                 }
@@ -237,21 +235,19 @@ s32 CatcherScene::AdvanceOnExecute() {
 }
 
 s32 CatcherScene::DrawObject() {
-    ShotScene *storage = (ShotScene *) this;
-    storage->DrawTopValueAtEnd();
-    storage->DrawLatestValueAtEnd();
-    storage->DrawSecondsRemaining();
-    storage->DrawCatchBursts();
-    storage->DrawValuePopups();
-    storage->DrawThrownShots();
-    storage->DrawCatchers();
-    storage->DrawRunners();
+    DrawTopValueAtEnd();
+    DrawLatestValueAtEnd();
+    DrawSecondsRemaining();
+    DrawCatchBursts();
+    DrawValuePopups();
+    DrawThrownShots();
+    DrawCatchers();
+    DrawRunners();
     return 1;
 }
 
 void CatcherScene::ResetForStartCode(s32 startCode) {
-    ShotScene *storage = (ShotScene *) this;
-    storage->mStep = 0;
+    mStep = 0;
     if (startCode == 16) {
         mRoundIndex++;
         if ((u32) mRoundIndex > 0x270e) {
@@ -264,10 +260,10 @@ void CatcherScene::ResetForStartCode(s32 startCode) {
         }
     }
     RemoveButtonsOfKind(47);
-    storage->ClearShotsBurstsAndLatestValue();
+    ClearShotsBurstsAndLatestValue();
 }
 
-void ShotScene::ClearShotsBurstsAndLatestValue() {
+void CatcherScene::ClearShotsBurstsAndLatestValue() {
     s32 shotIndex;
     s32 burstIndex;
     mStep = 0;
@@ -300,7 +296,7 @@ void ShotScene::ClearShotsBurstsAndLatestValue() {
     ClearRunners();
 }
 
-void ShotScene::AddShotWhenTimerEnds() {
+void CatcherScene::AddShotWhenTimerEnds() {
     s32 shotIndex;
     if (mNextShotTimer == 0) {
         return;
@@ -342,7 +338,7 @@ void ShotScene::AddShotWhenTimerEnds() {
     }
 }
 
-void ShotScene::AdvanceFallAndAddValue(s32 shotIndex) {
+void CatcherScene::AdvanceFallAndAddValue(s32 shotIndex) {
     mThrownShots[shotIndex].mPosX += mThrownShots[shotIndex].mVelocityX;
     mThrownShots[shotIndex].mPosY += mThrownShots[shotIndex].mVelocityY;
     mThrownShots[shotIndex].mAcceleration += 16;
@@ -363,12 +359,12 @@ void ShotScene::AdvanceFallAndAddValue(s32 shotIndex) {
     StartLanding(shotIndex);
 }
 
-void ShotScene::RemoveShot(s32 shotIndex) {
+void CatcherScene::RemoveShot(s32 shotIndex) {
     mThrownShots[shotIndex].mIsActive = 0;
     mThrownShots[shotIndex].mIsShown = 0;
 }
 
-void ShotScene::AdvanceGroundMoveThenEnterRemove(s32 shotIndex) {
+void CatcherScene::AdvanceGroundMoveThenEnterRemove(s32 shotIndex) {
     s32 column;
     mThrownShots[shotIndex].mCounter++;
     if (mThrownShots[shotIndex].mCounter >= 4) {
@@ -390,7 +386,7 @@ void ShotScene::AdvanceGroundMoveThenEnterRemove(s32 shotIndex) {
     mThrownShots[shotIndex].mState = THROWN_SHOT_STATE_REMOVE_SHOT;
 }
 
-void ShotScene::AdvanceLandedThenEnterGroundMove(s32 shotIndex) {
+void CatcherScene::AdvanceLandedThenEnterGroundMove(s32 shotIndex) {
     s32 velocityBefore;
     mThrownShots[shotIndex].mPosY += mThrownShots[shotIndex].mVelocityY;
     velocityBefore = mThrownShots[shotIndex].mVelocityY;
@@ -421,7 +417,7 @@ void ShotScene::AdvanceLandedThenEnterGroundMove(s32 shotIndex) {
     }
 }
 
-void ShotScene::AdvanceFallUntilGround(s32 shotIndex) {
+void CatcherScene::AdvanceFallUntilGround(s32 shotIndex) {
     s32 column;
     s32 row;
     mThrownShots[shotIndex].mPosX += mThrownShots[shotIndex].mVelocityX;
@@ -446,7 +442,7 @@ void ShotScene::AdvanceFallUntilGround(s32 shotIndex) {
     StartLanding(shotIndex);
 }
 
-void ShotScene::AdvanceFlightThenEnterFall(s32 shotIndex) {
+void CatcherScene::AdvanceFlightThenEnterFall(s32 shotIndex) {
     s32 column;
     s32 row;
     s32 nextVelocityX;
@@ -510,7 +506,7 @@ void ShotScene::AdvanceFlightThenEnterFall(s32 shotIndex) {
     RefreshBandLines();
 }
 
-void ShotScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
+void CatcherScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
     s32 pixelX;
     s32 pixelY;
     if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
@@ -595,7 +591,7 @@ void ShotScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
     RefreshBandLines();
 }
 
-void ShotScene::AdvanceUntilGrabbedThenEnterDrag(s32 shotIndex) {
+void CatcherScene::AdvanceUntilGrabbedThenEnterDrag(s32 shotIndex) {
     BOOL isPointerDown = FALSE;
     u8 pointerIndex = gTouchRecordIndex;
     s32 grabColumnOffset;
@@ -614,7 +610,7 @@ void ShotScene::AdvanceUntilGrabbedThenEnterDrag(s32 shotIndex) {
     RefreshBandLines();
 }
 
-void ShotScene::StartCountdownOnce() {
+void CatcherScene::StartCountdownOnce() {
     if (mIsCountdownStarted != 0) {
         return;
     }
@@ -624,7 +620,7 @@ void ShotScene::StartCountdownOnce() {
     mIsCountdownStarted++;
 }
 
-void ShotScene::AdvanceThrownShots() {
+void CatcherScene::AdvanceThrownShots() {
     s32 shotIndex;
     for (shotIndex = 0; shotIndex < 48; shotIndex++) {
         if (mThrownShots[shotIndex].mIsActive != 0) {
@@ -633,7 +629,7 @@ void ShotScene::AdvanceThrownShots() {
     }
 }
 
-void ShotScene::DrawThrownShots() {
+void CatcherScene::DrawThrownShots() {
     s32 shotIndex;
     s32 column;
     s32 row;
@@ -652,7 +648,7 @@ void ShotScene::DrawThrownShots() {
     }
 }
 
-void ShotScene::ClearShotFlags() {
+void CatcherScene::ClearShotFlags() {
     s32 shotIndex;
     for (shotIndex = 0; shotIndex < 48; shotIndex++) {
         mThrownShots[shotIndex].mIsShown = 0;
@@ -660,7 +656,7 @@ void ShotScene::ClearShotFlags() {
     }
 }
 
-void ShotScene::StartLanding(s32 shotIndex) {
+void CatcherScene::StartLanding(s32 shotIndex) {
     mThrownShots[shotIndex].mState = THROWN_SHOT_STATE_LANDED_THEN_ENTER_GROUND_MOVE;
     mThrownShots[shotIndex].mVelocityY = -mThrownShots[shotIndex].mVelocityY >> 2;
     mThrownShots[shotIndex].mVelocityX = 0;
@@ -670,7 +666,7 @@ void ShotScene::StartLanding(s32 shotIndex) {
     StartSoundWithPanFromFixedX(NCS_SE_MGM_BALL_GRND, mThrownShots[shotIndex].mPosX);
 }
 
-void ShotScene::AddDroppedShot(s32 startColumn, s32 startRow, s32 isOddCount) {
+void CatcherScene::AddDroppedShot(s32 startColumn, s32 startRow, s32 isOddCount) {
     s32 shotIndex;
     for (shotIndex = 0; shotIndex < 48; shotIndex++) {
         if (mThrownShots[shotIndex].mIsActive == 0) {
@@ -697,7 +693,7 @@ void ShotScene::AddDroppedShot(s32 startColumn, s32 startRow, s32 isOddCount) {
     }
 }
 
-void ShotScene::RefreshBandLines() {
+void CatcherScene::RefreshBandLines() {
     s32 bandIndex;
     s32 cursorColumn;
     s32 endColumn;
@@ -839,7 +835,7 @@ void ShotScene::RefreshBandLines() {
     mThrownShots[shotIndex].mPrevPosY = mThrownShots[shotIndex].mPosY;
 }
 
-void ShotScene::PlotBg2Block2(s32 column, s32 centerRow, s32 color) {
+void CatcherScene::PlotBg2Block2(s32 column, s32 centerRow, s32 color) {
     s32 i;
     s32 j;
     s32 rowByteOffset;
@@ -858,7 +854,7 @@ void ShotScene::PlotBg2Block2(s32 column, s32 centerRow, s32 color) {
     }
 }
 
-void ShotScene::ClearBandWhenShotNearFixedPoint() {
+void CatcherScene::ClearBandWhenShotNearFixedPoint() {
     s32 shotIndex;
     s32 deltaColumn;
     s32 deltaRow;
@@ -888,7 +884,7 @@ void ShotScene::ClearBandWhenShotNearFixedPoint() {
     MIi_CpuClear16(0, G2S_GetBG2CharPtr(), 0x6000);
 }
 
-void ShotScene::AdvanceSecondsRemaining() {
+void CatcherScene::AdvanceSecondsRemaining() {
     if (mSecondsRemaining == 0) {
         return;
     }
@@ -910,14 +906,14 @@ void ShotScene::AdvanceSecondsRemaining() {
     }
 }
 
-void ShotScene::DrawSecondsRemaining() {
+void CatcherScene::DrawSecondsRemaining() {
     if (mIsCountdownShown == 0) {
         return;
     }
     DrawCenteredNumberAndEntry(mSecondsRemaining);
 }
 
-void ShotScene::EnterDropStepWhenSecondsRunOut() {
+void CatcherScene::EnterDropStepWhenSecondsRunOut() {
     if (mSecondsRemaining != 0) {
         return;
     }
@@ -931,7 +927,7 @@ void ShotScene::EnterDropStepWhenSecondsRunOut() {
     ClearShotFlags();
 }
 
-void ShotScene::ClearCatchers() {
+void CatcherScene::ClearCatchers() {
     s32 catcherIndex;
     for (catcherIndex = 0; catcherIndex < 3; catcherIndex++) {
         mCatchers[catcherIndex].mIsActive = 0;
@@ -939,7 +935,7 @@ void ShotScene::ClearCatchers() {
     }
 }
 
-void ShotScene::ResetCatchersByLayout() {
+void CatcherScene::ResetCatchersByLayout() {
     s32 catcherCount = gCatcherCountByLayout[mLayoutIndex];
     s32 catcherIndex;
     for (catcherIndex = 0; catcherIndex < catcherCount; catcherIndex++) {
@@ -955,7 +951,7 @@ void ShotScene::ResetCatchersByLayout() {
     }
 }
 
-void ShotScene::AdvanceCatchers() {
+void CatcherScene::AdvanceCatchers() {
     s32 catcherIndex;
     for (catcherIndex = 0; catcherIndex < 3; catcherIndex++) {
         if (mCatchers[catcherIndex].mIsActive != 0) {
@@ -965,7 +961,7 @@ void ShotScene::AdvanceCatchers() {
     }
 }
 
-void ShotScene::AdvanceTimerThenEnterFromSide(s32 catcherIndex) {
+void CatcherScene::AdvanceTimerThenEnterFromSide(s32 catcherIndex) {
     s32 startsMovingRight;
     if (mCatchers[catcherIndex].mTimer != 0) {
         mCatchers[catcherIndex].mTimer--;
@@ -1015,7 +1011,7 @@ void ShotScene::AdvanceTimerThenEnterFromSide(s32 catcherIndex) {
                                           ComputeSoundPanFromFixedX(mCatchers[catcherIndex].mPosX), 0);
 }
 
-void ShotScene::AdvanceDescentThenEnterLayoutMove(s32 catcherIndex) {
+void CatcherScene::AdvanceDescentThenEnterLayoutMove(s32 catcherIndex) {
     s32 descentRow;
     mCatchers[catcherIndex].mPosY += mCatchers[catcherIndex].mVelocityY;
     descentRow = gCatcherDescentRowsY[mLayoutIndex][catcherIndex];
@@ -1072,7 +1068,7 @@ void ShotScene::AdvanceDescentThenEnterLayoutMove(s32 catcherIndex) {
     AdvanceSweepBetweenLimits(catcherIndex);
 }
 
-void ShotScene::AdvanceSweepBetweenLimits(s32 catcherIndex) {
+void CatcherScene::AdvanceSweepBetweenLimits(s32 catcherIndex) {
     s32 column;
     mCatchers[catcherIndex].mPosX += mCatchers[catcherIndex].mVelocityX;
     column = mCatchers[catcherIndex].mPosX >> 12;
@@ -1116,7 +1112,7 @@ void ShotScene::AdvanceSweepBetweenLimits(s32 catcherIndex) {
     mCatchers[catcherIndex].mPlayingSoundId = StartOrRenewEntryId(mCatchers[catcherIndex].mPlayingSoundId, 1, 0x136, 0);
 }
 
-void ShotScene::AdvanceRectangleCycle(s32 catcherIndex) {
+void CatcherScene::AdvanceRectangleCycle(s32 catcherIndex) {
     if (mCatchers[catcherIndex].mTimer != 0) {
         mCatchers[catcherIndex].mTimer--;
         return;
@@ -1207,7 +1203,7 @@ void ShotScene::AdvanceRectangleCycle(s32 catcherIndex) {
     mCatchers[catcherIndex].mPlayingSoundId = StartOrRenewEntryId(mCatchers[catcherIndex].mPlayingSoundId, 1, 0x136, 0);
 }
 
-void ShotScene::AdvanceOrbit(s32 catcherIndex) {
+void CatcherScene::AdvanceOrbit(s32 catcherIndex) {
     mCatchers[catcherIndex].mPosX =
         (s32) (((s64) data_02080304[(mCatchers[catcherIndex].mAngle >> 4) * 2 + 1] * 0x50000 + 0x800) >> 12) + 0x80000;
     mCatchers[catcherIndex].mPosY =
@@ -1220,7 +1216,7 @@ void ShotScene::AdvanceOrbit(s32 catcherIndex) {
     mCatchers[catcherIndex].mPlayingSoundId = StartOrRenewEntryId(mCatchers[catcherIndex].mPlayingSoundId, 1, 0x136, 0);
 }
 
-void ShotScene::AdvanceZigzagSweep(s32 catcherIndex) {
+void CatcherScene::AdvanceZigzagSweep(s32 catcherIndex) {
     s32 column;
     if (mCatchers[catcherIndex].mTimer != 0) {
         mCatchers[catcherIndex].mTimer--;
@@ -1287,7 +1283,7 @@ void ShotScene::AdvanceZigzagSweep(s32 catcherIndex) {
     mCatchers[catcherIndex].mPlayingSoundId = StartOrRenewEntryId(mCatchers[catcherIndex].mPlayingSoundId, 1, 0x136, 0);
 }
 
-void ShotScene::AdvanceSweepAndMoveToRow(s32 catcherIndex) {
+void CatcherScene::AdvanceSweepAndMoveToRow(s32 catcherIndex) {
     s32 stepNumber;
     s32 column;
     s32 row;
@@ -1388,7 +1384,7 @@ void ShotScene::AdvanceSweepAndMoveToRow(s32 catcherIndex) {
     mCatchers[catcherIndex].mPlayingSoundId = StartOrRenewEntryId(mCatchers[catcherIndex].mPlayingSoundId, 1, 0x136, 0);
 }
 
-void ShotScene::AdvanceTimerThenResumeMove(s32 catcherIndex) {
+void CatcherScene::AdvanceTimerThenResumeMove(s32 catcherIndex) {
     mCatchers[catcherIndex].mPlayingSoundId = StartOrRenewEntryId(mCatchers[catcherIndex].mPlayingSoundId, 1, 0x136, 0);
     if (mCatchers[catcherIndex].mTimer != 0) {
         mCatchers[catcherIndex].mTimer--;
@@ -1404,7 +1400,7 @@ void ShotScene::AdvanceTimerThenResumeMove(s32 catcherIndex) {
     }
 }
 
-void ShotScene::CountCatchAndStartReaction(s32 catcherIndex) {
+void CatcherScene::CountCatchAndStartReaction(s32 catcherIndex) {
     s32 currentState = mCatchers[catcherIndex].mState;
     if (currentState >= CATCHER_STATE_LOWER_THEN_ENTER_RISE) {
         return;
@@ -1430,7 +1426,7 @@ void ShotScene::CountCatchAndStartReaction(s32 catcherIndex) {
     mCatchers[catcherIndex].mIsFallNext ^= 1;
 }
 
-void ShotScene::AdvanceLowerThenEnterRise(s32 catcherIndex) {
+void CatcherScene::AdvanceLowerThenEnterRise(s32 catcherIndex) {
     s32 distanceBelowSaved;
     mCatchers[catcherIndex].mPosY += mCatchers[catcherIndex].mVelocityY;
     distanceBelowSaved = (mCatchers[catcherIndex].mPosY - mCatchers[catcherIndex].mSavedPosY) >> 12;
@@ -1451,7 +1447,7 @@ void ShotScene::AdvanceLowerThenEnterRise(s32 catcherIndex) {
     mCatchers[catcherIndex].mState = CATCHER_STATE_TIMER_THEN_RISE_TO_SAVED_Y;
 }
 
-void ShotScene::AdvanceFallThenEnterSideToSide(s32 catcherIndex) {
+void CatcherScene::AdvanceFallThenEnterSideToSide(s32 catcherIndex) {
     s32 row;
     mCatchers[catcherIndex].mPosY += mCatchers[catcherIndex].mVelocityY;
     row = mCatchers[catcherIndex].mPosY >> 12;
@@ -1474,7 +1470,7 @@ void ShotScene::AdvanceFallThenEnterSideToSide(s32 catcherIndex) {
     }
 }
 
-void ShotScene::AdvanceSideToSideUntilAtSavedX(s32 catcherIndex) {
+void CatcherScene::AdvanceSideToSideUntilAtSavedX(s32 catcherIndex) {
     s32 distanceFromSaved;
     mCatchers[catcherIndex].mPosX += mCatchers[catcherIndex].mVelocityX;
     if (mCatchers[catcherIndex].mIsAcceleratingLeft == 0) {
@@ -1503,7 +1499,7 @@ void ShotScene::AdvanceSideToSideUntilAtSavedX(s32 catcherIndex) {
     mCatchers[catcherIndex].mVelocityX = 0;
 }
 
-void ShotScene::AdvanceTimerThenRiseToSavedY(s32 catcherIndex) {
+void CatcherScene::AdvanceTimerThenRiseToSavedY(s32 catcherIndex) {
     if (mCatchers[catcherIndex].mTimer != 0) {
         mCatchers[catcherIndex].mTimer--;
         return;
@@ -1519,7 +1515,7 @@ void ShotScene::AdvanceTimerThenRiseToSavedY(s32 catcherIndex) {
     mCatchers[catcherIndex].mVelocityY = mCatchers[catcherIndex].mSavedVelocityY;
 }
 
-void ShotScene::AdvanceTimerThenFlyToCenter(s32 catcherIndex) {
+void CatcherScene::AdvanceTimerThenFlyToCenter(s32 catcherIndex) {
     s32 endRow;
     s32 columnDelta;
     s32 rowDelta;
@@ -1557,7 +1553,7 @@ void ShotScene::AdvanceTimerThenFlyToCenter(s32 catcherIndex) {
     }
 }
 
-void ShotScene::AdvanceDropCaughtShots(s32 catcherIndex) {
+void CatcherScene::AdvanceDropCaughtShots(s32 catcherIndex) {
     if (mCatchers[catcherIndex].mTimer != 0) {
         mCatchers[catcherIndex].mTimer--;
         if ((s16) mCatchers[catcherIndex].mTimer < 0) {
@@ -1574,7 +1570,7 @@ void ShotScene::AdvanceDropCaughtShots(s32 catcherIndex) {
                    mCatchers[catcherIndex].mCaughtCount & 1);
 }
 
-void ShotScene::AdvanceTimerThenFlyUpAndOut(s32 catcherIndex) {
+void CatcherScene::AdvanceTimerThenFlyUpAndOut(s32 catcherIndex) {
     if (mCatchers[catcherIndex].mTimer != 0) {
         mCatchers[catcherIndex].mTimer--;
         if ((s16) mCatchers[catcherIndex].mTimer > 0) {
@@ -1603,7 +1599,7 @@ void ShotScene::AdvanceTimerThenFlyUpAndOut(s32 catcherIndex) {
     }
 }
 
-void ShotScene::CatchOrDeflectShots(s32 catcherIndex) {
+void CatcherScene::CatchOrDeflectShots(s32 catcherIndex) {
     s32 shotIndex;
     s32 deltaColumn;
     s32 deltaRow;
@@ -1647,7 +1643,7 @@ void ShotScene::CatchOrDeflectShots(s32 catcherIndex) {
     }
 }
 
-void ShotScene::EnterFlyToCenter(s32 catcherIndex) {
+void CatcherScene::EnterFlyToCenter(s32 catcherIndex) {
     if (mCatchers[catcherIndex].mIsActive == 0) {
         return;
     }
@@ -1657,7 +1653,7 @@ void ShotScene::EnterFlyToCenter(s32 catcherIndex) {
     mCatchers[catcherIndex].mState = CATCHER_STATE_TIMER_THEN_FLY_TO_CENTER;
 }
 
-void ShotScene::EnterFlyUpAndOutAll() {
+void CatcherScene::EnterFlyUpAndOutAll() {
     s32 catcherIndex;
     for (catcherIndex = 0; catcherIndex < 3; catcherIndex++) {
         if (mCatchers[catcherIndex].mIsActive != 0) {
@@ -1667,7 +1663,7 @@ void ShotScene::EnterFlyUpAndOutAll() {
     }
 }
 
-void ShotScene::DrawCatchers() {
+void CatcherScene::DrawCatchers() {
     s32 catcherIndex;
     for (catcherIndex = 0; catcherIndex < 3; catcherIndex++) {
         if (mCatchers[catcherIndex].mIsShown != 0) {
@@ -1677,7 +1673,7 @@ void ShotScene::DrawCatchers() {
     }
 }
 
-void ShotScene::FinishWhenAllCaughtShotsDropped() {
+void CatcherScene::FinishWhenAllCaughtShotsDropped() {
     s32 hasActiveShot;
     s32 shotIndex;
     if (mCatchers[0].mCaughtCount != 0 && mCatchers[0].mIsActive != 0) {
@@ -1716,7 +1712,7 @@ void ShotScene::FinishWhenAllCaughtShotsDropped() {
     EnterFlyUpAndOutAll();
 }
 
-void ShotScene::EnterResultStep(s32 isTopValueBeaten) {
+void CatcherScene::EnterResultStep(s32 isTopValueBeaten) {
     mStep = SHOT_STEP_RESULT;
     mEndTimer = 64;
     MIi_CpuClear16(0, G2S_GetBG2CharPtr(), 0x6000);
@@ -1724,21 +1720,21 @@ void ShotScene::EnterResultStep(s32 isTopValueBeaten) {
     ClearShotFlags();
 }
 
-void ShotScene::DrawTopValueAtEnd() {
+void CatcherScene::DrawTopValueAtEnd() {
     if (mStep < SHOT_STEP_DROP) {
         return;
     }
     DrawEntryAndNumber(GetTopValueIfLive());
 }
 
-void ShotScene::DrawLatestValueAtEnd() {
+void CatcherScene::DrawLatestValueAtEnd() {
     if (mStep < SHOT_STEP_DROP) {
         return;
     }
     DrawNumberAndEntry(GetLatestValueIfLive(), 6);
 }
 
-void ShotScene::AddCatchBurst(s32 fixedColumn, s32 fixedRow) {
+void CatcherScene::AddCatchBurst(s32 fixedColumn, s32 fixedRow) {
     s32 burstIndex;
     for (burstIndex = 0; burstIndex < 16; burstIndex++) {
         if (mCatchBursts[burstIndex].mIsActive == 0) {
@@ -1755,7 +1751,7 @@ void ShotScene::AddCatchBurst(s32 fixedColumn, s32 fixedRow) {
     }
 }
 
-void ShotScene::AdvanceCatchBursts() {
+void CatcherScene::AdvanceCatchBursts() {
     s32 burstIndex;
     for (burstIndex = 0; burstIndex < 16; burstIndex++) {
         if (mCatchBursts[burstIndex].mIsActive != 0) {
@@ -1772,7 +1768,7 @@ void ShotScene::AdvanceCatchBursts() {
     }
 }
 
-void ShotScene::DrawCatchBursts() {
+void CatcherScene::DrawCatchBursts() {
     s32 burstIndex;
     for (burstIndex = 0; burstIndex < 16; burstIndex++) {
         if (mCatchBursts[burstIndex].mIsShown != 0) {
@@ -1782,7 +1778,7 @@ void ShotScene::DrawCatchBursts() {
     }
 }
 
-void ShotScene::AddValuePopup(s32 fixedColumn, s32 fixedRow, s32 shownValue) {
+void CatcherScene::AddValuePopup(s32 fixedColumn, s32 fixedRow, s32 shownValue) {
     s32 popupIndex;
     for (popupIndex = 0; popupIndex < 16; popupIndex++) {
         if (mValuePopups[popupIndex].mIsActive == 0) {
@@ -1804,7 +1800,7 @@ void ShotScene::AddValuePopup(s32 fixedColumn, s32 fixedRow, s32 shownValue) {
     }
 }
 
-void ShotScene::AdvanceValuePopups() {
+void CatcherScene::AdvanceValuePopups() {
     s32 popupIndex;
     for (popupIndex = 0; popupIndex < 16; popupIndex++) {
         if (mValuePopups[popupIndex].mIsActive != 0) {
@@ -1826,7 +1822,7 @@ void ShotScene::AdvanceValuePopups() {
     }
 }
 
-void ShotScene::DrawValuePopups() {
+void CatcherScene::DrawValuePopups() {
     s32 popupIndex;
     for (popupIndex = 0; popupIndex < 16; popupIndex++) {
         if (mValuePopups[popupIndex].mIsShown != 0) {
@@ -1836,7 +1832,7 @@ void ShotScene::DrawValuePopups() {
     }
 }
 
-void ShotScene::RefreshLayoutIndex() {
+void CatcherScene::RefreshLayoutIndex() {
     s32 randomLayout;
     if (mRoundIndex != 0) {
         randomLayout = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 6 >> 15;
@@ -1852,7 +1848,7 @@ void ShotScene::RefreshLayoutIndex() {
     }
 }
 
-void ShotScene::ClearRunners() {
+void CatcherScene::ClearRunners() {
     s32 runnerIndex;
     for (runnerIndex = 0; runnerIndex < 2; runnerIndex++) {
         mRunners[runnerIndex].mIsActive = 0;
@@ -1861,7 +1857,7 @@ void ShotScene::ClearRunners() {
     }
 }
 
-void ShotScene::ResetRunners() {
+void CatcherScene::ResetRunners() {
     s32 runnerIndex;
     for (runnerIndex = 0; runnerIndex < 2; runnerIndex++) {
         mRunners[runnerIndex].mIsActive = 1;
@@ -1876,7 +1872,7 @@ void ShotScene::ResetRunners() {
     }
 }
 
-void ShotScene::AdvanceRunners() {
+void CatcherScene::AdvanceRunners() {
     s32 runnerIndex;
     for (runnerIndex = 0; runnerIndex < 2; runnerIndex++) {
         if (mRunners[runnerIndex].mIsActive != 0) {
@@ -1885,7 +1881,7 @@ void ShotScene::AdvanceRunners() {
     }
 }
 
-void ShotScene::ShowAndEnterStand(s32 runnerIndex) {
+void CatcherScene::ShowAndEnterStand(s32 runnerIndex) {
     mRunners[runnerIndex].mImageIndex = 16;
     mRunners[runnerIndex].mSequenceIndex = 0;
     mRunners[runnerIndex].mImageShownFrames = 0;
@@ -1893,7 +1889,7 @@ void ShotScene::ShowAndEnterStand(s32 runnerIndex) {
     mRunners[runnerIndex].mState = RUNNER_STATE_STAND_OR_END_POSE_IMAGES;
 }
 
-void ShotScene::AdvanceStandOrEndPoseImages(s32 runnerIndex) {
+void CatcherScene::AdvanceStandOrEndPoseImages(s32 runnerIndex) {
     if (mRunners[runnerIndex].mIsEndPose != 0) {
         mRunners[runnerIndex].mImageShownFrames++;
         if (mRunners[runnerIndex].mImageShownFrames >=
@@ -1926,7 +1922,7 @@ void ShotScene::AdvanceStandOrEndPoseImages(s32 runnerIndex) {
     }
 }
 
-void ShotScene::AdvanceRunLeft(s32 runnerIndex) {
+void CatcherScene::AdvanceRunLeft(s32 runnerIndex) {
     s32 column;
     if (mRunners[runnerIndex].mStep == 1) {
         mRunners[runnerIndex].mImageShownFrames++;
@@ -1986,7 +1982,7 @@ void ShotScene::AdvanceRunLeft(s32 runnerIndex) {
     }
 }
 
-void ShotScene::AdvanceRunRight(s32 runnerIndex) {
+void CatcherScene::AdvanceRunRight(s32 runnerIndex) {
     s32 column;
     if (mRunners[runnerIndex].mStep == 1) {
         mRunners[runnerIndex].mImageShownFrames++;
@@ -2046,7 +2042,7 @@ void ShotScene::AdvanceRunRight(s32 runnerIndex) {
     }
 }
 
-void ShotScene::EnterRandomEndMove(s32 runnerIndex) {
+void CatcherScene::EnterRandomEndMove(s32 runnerIndex) {
     s32 isRunning;
     isRunning = 0;
     if (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15) != 0) {
@@ -2099,7 +2095,7 @@ void ShotScene::EnterRandomEndMove(s32 runnerIndex) {
     mRunners[runnerIndex].mUnk_1a = 1;
 }
 
-void ShotScene::StartRunIfShotBelow(s32 runnerIndex) {
+void CatcherScene::StartRunIfShotBelow(s32 runnerIndex) {
     s32 isShotBelow;
     s32 shotIndex;
     s32 deltaColumn;
@@ -2138,7 +2134,7 @@ void ShotScene::StartRunIfShotBelow(s32 runnerIndex) {
     }
 }
 
-void ShotScene::SetRunnersEndPose() {
+void CatcherScene::SetRunnersEndPose() {
     s32 runnerIndex;
     for (runnerIndex = 0; runnerIndex < 2; runnerIndex++) {
         mRunners[runnerIndex].mIsEndPose = 1;
@@ -2148,7 +2144,7 @@ void ShotScene::SetRunnersEndPose() {
     }
 }
 
-void ShotScene::DrawRunners() {
+void CatcherScene::DrawRunners() {
     s32 runnerIndex;
     for (runnerIndex = 0; runnerIndex < 2; runnerIndex++) {
         if (mRunners[runnerIndex].mIsShown != 0) {
@@ -2158,140 +2154,140 @@ void ShotScene::DrawRunners() {
     }
 }
 
-inline ShotSceneFn ShotScene::AdvanceUntilGrabbedThenEnterDragFunc() {
-    return &ShotScene::AdvanceUntilGrabbedThenEnterDrag;
+inline CatcherSceneFn CatcherScene::AdvanceUntilGrabbedThenEnterDragFunc() {
+    return &CatcherScene::AdvanceUntilGrabbedThenEnterDrag;
 }
 
-inline ShotSceneFn ShotScene::AdvanceTimerThenFlyToCenterFunc() {
-    return &ShotScene::AdvanceTimerThenFlyToCenter;
+inline CatcherSceneFn CatcherScene::AdvanceTimerThenFlyToCenterFunc() {
+    return &CatcherScene::AdvanceTimerThenFlyToCenter;
 }
 
-inline ShotSceneFn ShotScene::AdvanceDropCaughtShotsFunc() {
-    return &ShotScene::AdvanceDropCaughtShots;
+inline CatcherSceneFn CatcherScene::AdvanceDropCaughtShotsFunc() {
+    return &CatcherScene::AdvanceDropCaughtShots;
 }
 
-inline ShotSceneFn ShotScene::AdvanceRunRightFunc() {
-    return &ShotScene::AdvanceRunRight;
+inline CatcherSceneFn CatcherScene::AdvanceRunRightFunc() {
+    return &CatcherScene::AdvanceRunRight;
 }
 
-inline ShotSceneFn ShotScene::AdvanceStandOrEndPoseImagesFunc() {
-    return &ShotScene::AdvanceStandOrEndPoseImages;
+inline CatcherSceneFn CatcherScene::AdvanceStandOrEndPoseImagesFunc() {
+    return &CatcherScene::AdvanceStandOrEndPoseImages;
 }
 
-inline ShotSceneFn ShotScene::AdvanceRunLeftFunc() {
-    return &ShotScene::AdvanceRunLeft;
+inline CatcherSceneFn CatcherScene::AdvanceRunLeftFunc() {
+    return &CatcherScene::AdvanceRunLeft;
 }
 
-inline ShotSceneFn ShotScene::AdvanceFlightThenEnterFallFunc() {
-    return &ShotScene::AdvanceFlightThenEnterFall;
+inline CatcherSceneFn CatcherScene::AdvanceFlightThenEnterFallFunc() {
+    return &CatcherScene::AdvanceFlightThenEnterFall;
 }
 
-inline ShotSceneFn ShotScene::EnterRandomEndMoveFunc() {
-    return &ShotScene::EnterRandomEndMove;
+inline CatcherSceneFn CatcherScene::EnterRandomEndMoveFunc() {
+    return &CatcherScene::EnterRandomEndMove;
 }
 
-ShotSceneFn gThrownShotStateAdvanceFuncs[8] = {ShotScene::AdvanceUntilGrabbedThenEnterDragFunc(),
-                                               ShotScene::AdvanceDragThenLaunchOnReleaseFunc(),
-                                               ShotScene::AdvanceFlightThenEnterFallFunc(),
-                                               ShotScene::AdvanceFallUntilGroundFunc(),
-                                               ShotScene::AdvanceLandedThenEnterGroundMoveFunc(),
-                                               ShotScene::AdvanceGroundMoveThenEnterRemoveFunc(),
-                                               ShotScene::RemoveShotFunc(),
-                                               ShotScene::AdvanceFallAndAddValueFunc()};
+CatcherSceneFn gThrownShotStateAdvanceFuncs[8] = {CatcherScene::AdvanceUntilGrabbedThenEnterDragFunc(),
+                                               CatcherScene::AdvanceDragThenLaunchOnReleaseFunc(),
+                                               CatcherScene::AdvanceFlightThenEnterFallFunc(),
+                                               CatcherScene::AdvanceFallUntilGroundFunc(),
+                                               CatcherScene::AdvanceLandedThenEnterGroundMoveFunc(),
+                                               CatcherScene::AdvanceGroundMoveThenEnterRemoveFunc(),
+                                               CatcherScene::RemoveShotFunc(),
+                                               CatcherScene::AdvanceFallAndAddValueFunc()};
 
-inline ShotSceneFn ShotScene::AdvanceRectangleCycleFunc() {
-    return &ShotScene::AdvanceRectangleCycle;
+inline CatcherSceneFn CatcherScene::AdvanceRectangleCycleFunc() {
+    return &CatcherScene::AdvanceRectangleCycle;
 }
 
-inline ShotSceneFn ShotScene::AdvanceSideToSideUntilAtSavedXFunc() {
-    return &ShotScene::AdvanceSideToSideUntilAtSavedX;
+inline CatcherSceneFn CatcherScene::AdvanceSideToSideUntilAtSavedXFunc() {
+    return &CatcherScene::AdvanceSideToSideUntilAtSavedX;
 }
 
-inline ShotSceneFn ShotScene::AdvanceSweepBetweenLimitsFunc() {
-    return &ShotScene::AdvanceSweepBetweenLimits;
+inline CatcherSceneFn CatcherScene::AdvanceSweepBetweenLimitsFunc() {
+    return &CatcherScene::AdvanceSweepBetweenLimits;
 }
 
-inline ShotSceneFn ShotScene::AdvanceZigzagSweepFunc() {
-    return &ShotScene::AdvanceZigzagSweep;
+inline CatcherSceneFn CatcherScene::AdvanceZigzagSweepFunc() {
+    return &CatcherScene::AdvanceZigzagSweep;
 }
 
-inline ShotSceneFn ShotScene::AdvanceSweepAndMoveToRowFunc() {
-    return &ShotScene::AdvanceSweepAndMoveToRow;
+inline CatcherSceneFn CatcherScene::AdvanceSweepAndMoveToRowFunc() {
+    return &CatcherScene::AdvanceSweepAndMoveToRow;
 }
 
-inline ShotSceneFn ShotScene::AdvanceFallThenEnterSideToSideFunc() {
-    return &ShotScene::AdvanceFallThenEnterSideToSide;
+inline CatcherSceneFn CatcherScene::AdvanceFallThenEnterSideToSideFunc() {
+    return &CatcherScene::AdvanceFallThenEnterSideToSide;
 }
 
-inline ShotSceneFn ShotScene::AdvanceDragThenLaunchOnReleaseFunc() {
-    return &ShotScene::AdvanceDragThenLaunchOnRelease;
+inline CatcherSceneFn CatcherScene::AdvanceDragThenLaunchOnReleaseFunc() {
+    return &CatcherScene::AdvanceDragThenLaunchOnRelease;
 }
 
-inline ShotSceneFn ShotScene::AdvanceTimerThenResumeMoveFunc() {
-    return &ShotScene::AdvanceTimerThenResumeMove;
+inline CatcherSceneFn CatcherScene::AdvanceTimerThenResumeMoveFunc() {
+    return &CatcherScene::AdvanceTimerThenResumeMove;
 }
 
-inline ShotSceneFn ShotScene::ShowAndEnterStandFunc() {
-    return &ShotScene::ShowAndEnterStand;
+inline CatcherSceneFn CatcherScene::ShowAndEnterStandFunc() {
+    return &CatcherScene::ShowAndEnterStand;
 }
 
-inline ShotSceneFn ShotScene::AdvanceGroundMoveThenEnterRemoveFunc() {
-    return &ShotScene::AdvanceGroundMoveThenEnterRemove;
+inline CatcherSceneFn CatcherScene::AdvanceGroundMoveThenEnterRemoveFunc() {
+    return &CatcherScene::AdvanceGroundMoveThenEnterRemove;
 }
 
-inline ShotSceneFn ShotScene::AdvanceLandedThenEnterGroundMoveFunc() {
-    return &ShotScene::AdvanceLandedThenEnterGroundMove;
+inline CatcherSceneFn CatcherScene::AdvanceLandedThenEnterGroundMoveFunc() {
+    return &CatcherScene::AdvanceLandedThenEnterGroundMove;
 }
 
-inline ShotSceneFn ShotScene::AdvanceTimerThenRiseToSavedYFunc() {
-    return &ShotScene::AdvanceTimerThenRiseToSavedY;
+inline CatcherSceneFn CatcherScene::AdvanceTimerThenRiseToSavedYFunc() {
+    return &CatcherScene::AdvanceTimerThenRiseToSavedY;
 }
 
-inline ShotSceneFn ShotScene::AdvanceDescentThenEnterLayoutMoveFunc() {
-    return &ShotScene::AdvanceDescentThenEnterLayoutMove;
+inline CatcherSceneFn CatcherScene::AdvanceDescentThenEnterLayoutMoveFunc() {
+    return &CatcherScene::AdvanceDescentThenEnterLayoutMove;
 }
 
-inline ShotSceneFn ShotScene::AdvanceOrbitFunc() {
-    return &ShotScene::AdvanceOrbit;
+inline CatcherSceneFn CatcherScene::AdvanceOrbitFunc() {
+    return &CatcherScene::AdvanceOrbit;
 }
 
-inline ShotSceneFn ShotScene::AdvanceLowerThenEnterRiseFunc() {
-    return &ShotScene::AdvanceLowerThenEnterRise;
+inline CatcherSceneFn CatcherScene::AdvanceLowerThenEnterRiseFunc() {
+    return &CatcherScene::AdvanceLowerThenEnterRise;
 }
 
-ShotSceneFn gCatcherStateAdvanceFuncs[15] = {ShotScene::AdvanceTimerThenEnterFromSideFunc(),
-                                             ShotScene::AdvanceDescentThenEnterLayoutMoveFunc(),
-                                             ShotScene::AdvanceSweepBetweenLimitsFunc(),
-                                             ShotScene::AdvanceRectangleCycleFunc(),
-                                             ShotScene::AdvanceOrbitFunc(),
-                                             ShotScene::AdvanceZigzagSweepFunc(),
-                                             ShotScene::AdvanceSweepAndMoveToRowFunc(),
-                                             ShotScene::AdvanceTimerThenResumeMoveFunc(),
-                                             ShotScene::AdvanceLowerThenEnterRiseFunc(),
-                                             ShotScene::AdvanceFallThenEnterSideToSideFunc(),
-                                             ShotScene::AdvanceSideToSideUntilAtSavedXFunc(),
-                                             ShotScene::AdvanceTimerThenRiseToSavedYFunc(),
-                                             ShotScene::AdvanceTimerThenFlyToCenterFunc(),
-                                             ShotScene::AdvanceDropCaughtShotsFunc(),
-                                             ShotScene::AdvanceTimerThenFlyUpAndOutFunc()};
+CatcherSceneFn gCatcherStateAdvanceFuncs[15] = {CatcherScene::AdvanceTimerThenEnterFromSideFunc(),
+                                             CatcherScene::AdvanceDescentThenEnterLayoutMoveFunc(),
+                                             CatcherScene::AdvanceSweepBetweenLimitsFunc(),
+                                             CatcherScene::AdvanceRectangleCycleFunc(),
+                                             CatcherScene::AdvanceOrbitFunc(),
+                                             CatcherScene::AdvanceZigzagSweepFunc(),
+                                             CatcherScene::AdvanceSweepAndMoveToRowFunc(),
+                                             CatcherScene::AdvanceTimerThenResumeMoveFunc(),
+                                             CatcherScene::AdvanceLowerThenEnterRiseFunc(),
+                                             CatcherScene::AdvanceFallThenEnterSideToSideFunc(),
+                                             CatcherScene::AdvanceSideToSideUntilAtSavedXFunc(),
+                                             CatcherScene::AdvanceTimerThenRiseToSavedYFunc(),
+                                             CatcherScene::AdvanceTimerThenFlyToCenterFunc(),
+                                             CatcherScene::AdvanceDropCaughtShotsFunc(),
+                                             CatcherScene::AdvanceTimerThenFlyUpAndOutFunc()};
 
 const u16 *gRunnerStandImages[2] = {gRunnerStandImages0, gRunnerStandImages1};
-inline ShotSceneFn ShotScene::AdvanceFallAndAddValueFunc() {
-    return &ShotScene::AdvanceFallAndAddValue;
+inline CatcherSceneFn CatcherScene::AdvanceFallAndAddValueFunc() {
+    return &CatcherScene::AdvanceFallAndAddValue;
 }
 
-inline ShotSceneFn ShotScene::AdvanceTimerThenFlyUpAndOutFunc() {
-    return &ShotScene::AdvanceTimerThenFlyUpAndOut;
+inline CatcherSceneFn CatcherScene::AdvanceTimerThenFlyUpAndOutFunc() {
+    return &CatcherScene::AdvanceTimerThenFlyUpAndOut;
 }
 
-inline ShotSceneFn ShotScene::RemoveShotFunc() {
-    return &ShotScene::RemoveShot;
+inline CatcherSceneFn CatcherScene::RemoveShotFunc() {
+    return &CatcherScene::RemoveShot;
 }
 
-inline ShotSceneFn ShotScene::AdvanceFallUntilGroundFunc() {
-    return &ShotScene::AdvanceFallUntilGround;
+inline CatcherSceneFn CatcherScene::AdvanceFallUntilGroundFunc() {
+    return &CatcherScene::AdvanceFallUntilGround;
 }
 
-ShotSceneFn gRunnerStateAdvanceFuncs[5] = {
-    ShotScene::ShowAndEnterStandFunc(), ShotScene::AdvanceStandOrEndPoseImagesFunc(), ShotScene::AdvanceRunLeftFunc(),
-    ShotScene::AdvanceRunRightFunc(), ShotScene::EnterRandomEndMoveFunc()};
+CatcherSceneFn gRunnerStateAdvanceFuncs[5] = {
+    CatcherScene::ShowAndEnterStandFunc(), CatcherScene::AdvanceStandOrEndPoseImagesFunc(), CatcherScene::AdvanceRunLeftFunc(),
+    CatcherScene::AdvanceRunRightFunc(), CatcherScene::EnterRandomEndMoveFunc()};

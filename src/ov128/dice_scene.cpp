@@ -194,7 +194,7 @@ BOOL DiceScene::TryAllowSceneFinish(s32 callerState) {
             }
             s32 dieIndex;
             for (dieIndex = 0; dieIndex < 5; dieIndex++) {
-                ((NoTouchDie *) &mTouchDice[dieIndex])->StartMoveOffLeft();
+                mTouchDice[dieIndex].StartMoveOffLeft();
                 mNoTouchDice[dieIndex].StartMoveOffLeft();
             }
             mTimer = 60;
@@ -420,7 +420,7 @@ void DiceScene::AdvanceStateAndDice() {
         }
 
         case DICE_SCENE_STATE_SORT_BY_REPEATS: {
-            BOOL touchOrderChanged = SortByRepeatsAndSetTargets((NoTouchDie *) mTouchDice);
+            BOOL touchOrderChanged = SortByRepeatsAndSetTargets(mTouchDice);
             BOOL noTouchOrderChanged = SortByRepeatsAndSetTargets(mNoTouchDice);
             if (touchOrderChanged != 0 || noTouchOrderChanged != 0) {
                 StartSound2(NCS_SE_MGM_C_SORT);
@@ -828,14 +828,14 @@ void Die::StartRerollSingleValues() {
     }
 }
 
-BOOL SortByRepeatsAndSetTargets(NoTouchDie *dice) {
+BOOL SortByRepeatsAndSetTargets(Die *dice) {
     s16 valueCounts[6] = {0, 0, 0, 0, 0, 0};
     s32 topCount = 0;
     s32 secondCount = 0;
     s32 topValue = 6;
     s32 secondValue = 6;
     s16 dieIndex;
-    NoTouchDie *leftDie;
+    Die *leftDie;
     for (dieIndex = 0; dieIndex < 5; dieIndex++) {
         valueCounts[dice[dieIndex].mValue]++;
     }
@@ -1118,13 +1118,13 @@ void DiceScene::DrawValueColumnAndConfirmButton() {
     }
 }
 
-void NoTouchDie::StartMoveToColumn(s32 columnIndex) {
+void Die::StartMoveToColumn(s32 columnIndex) {
     mTargetPos.mX = (columnIndex * 40 + 44) << 12;
     mTargetPos.mY = 0x80000;
     mState = DIE_STATE_MOVE_TO_TARGET_COLUMN;
 }
 
-void NoTouchDie::StartMoveOffLeft() {
+void Die::StartMoveOffLeft() {
     mTargetPos.mX = -0x28000;
     mTargetPos.mY = mPos.mY;
     mTimer = (0x80000 - mPos.mX) / 0x10000;

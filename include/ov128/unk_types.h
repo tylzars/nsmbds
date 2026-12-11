@@ -528,6 +528,8 @@ public:
     void ResetKeepingHomePos();
     void InitWithHomePos(PlaneVector *homePos);
     void StartMoveAllToRowY();
+    void StartMoveOffLeft();
+    void StartMoveToColumn(s32 columnIndex);
     void StartRerollSingleValues();
     s32 ComputeRepeatKindAndTopValues(s16 *topValues);
     s32 CompareByRepeats(Die *otherDice);
@@ -556,8 +558,6 @@ public:
     virtual void DrawDieImage();
     virtual void AdvanceState();
     virtual s32 GetOffscreenPosY();
-    void StartMoveOffLeft();
-    void StartMoveToColumn(s32 columnIndex);
 };
 
 #define DICE_SCENE_STATE_ENABLE_ENTRY_THEN_WAIT_FOR_DEAL 1
