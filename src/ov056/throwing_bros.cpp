@@ -415,7 +415,7 @@ void ThrowingBros::SetRenderObjectUser(void *user) {
 }
 
 void AllKindsWriteNodeRotationY(NNSG3dRS *renderState) {
-    if (renderState->mC[1] != 2) {
+    if (renderState->mC[1] != THROWING_BROS_ANGLE_OVERRIDE_NODE) {
         return;
     }
     ThrowingBros *owner = (ThrowingBros *) renderState->mRenderObj->mPtrUser;

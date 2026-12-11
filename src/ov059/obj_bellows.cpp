@@ -227,7 +227,7 @@ void ObjBellows::SetRenderObjectUser(void *user) {
 }
 
 void WriteObjBellowsJointScales(NNSG3dRS *renderState) {
-    if (renderState->mC[1] == 2) {
+    if (renderState->mC[1] == OBJ_BELLOWS_SCALED_NODE) {
         ObjBellows *bellows = (ObjBellows *) renderState->mRenderObj->mPtrUser;
         if (bellows != NULL) {
             renderState->mJntAnmResult->mFlag = renderState->mJntAnmResult->mFlag & ~1;
@@ -236,7 +236,7 @@ void WriteObjBellowsJointScales(NNSG3dRS *renderState) {
             renderState->mJntAnmResult->mScale.z = 0x1000;
         }
     }
-    if (renderState->mC[1] == 3) {
+    if (renderState->mC[1] == OBJ_BELLOWS_INVERSE_SCALED_NODE) {
         ObjBellows *bellows = (ObjBellows *) renderState->mRenderObj->mPtrUser;
         if (bellows != NULL) {
             renderState->mJntAnmResult->mFlag = renderState->mJntAnmResult->mFlag & ~1;

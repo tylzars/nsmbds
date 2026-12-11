@@ -181,8 +181,8 @@ BOOL BigPukupuku::AdvanceUntilNearestInBoxThenChase() {
         mTimer = 0;
     } else if (step != -1) {
         SlotPlayer *nearestSlotObject = FindNearestSlotObject(NULL, NULL);
-        u8 v3 = mUnk_4ce;
-        if (v3 == 0 || v3 == 2) {
+        u8 stateAtEntry = mUnk_4ce;
+        if (stateAtEntry == 0 || stateAtEntry == 2) {
             if (mTimer != 0) {
                 mTimer--;
             }

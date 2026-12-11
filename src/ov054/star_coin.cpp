@@ -14,6 +14,8 @@
 #include "ov054/code_02153db4_ov054.h"
 #include "code_02044cc8.h"
 
+// StarCoin.mCollider.mContactCategoryBits: the bits that collect the coin.
+#define STAR_COIN_COLLECT_CATEGORY_MASK 3
 extern "C" const u8 gStarCoinBitByIndex[4] = {1, 2, 4, 0};
 extern "C" const ColliderParams gStarCoinRaisedColliderParams = {0, -4096, 0xc000, 0xd000, 6,
                                                                  0, 0x93,  0x400,  0x8000, NULL};
@@ -68,11 +70,11 @@ void StarCoin::Collect() {
     SetPointValue(mPointValuePos.x, mPointValuePos.y, 1);
     StartSoundId(SE_OBJ_GET_DRAGON_COIN, &mPos);
     if (mFlagHandle != 0) {
-        BOOL v2 = FALSE;
+        BOOL hasTickSound = FALSE;
         if (mUnk_504 == 0) {
-            v2 = TRUE;
+            hasTickSound = TRUE;
         }
-        WriteFlagAndFlagTimer(mFlagHandle - 1, mDurationTens, TRUE, 0, v2);
+        WriteFlagAndFlagTimer(mFlagHandle - 1, mDurationTens, TRUE, 0, hasTickSound);
     }
     Vector position = mPos;
     CreateEmitterAt(0xf8, &position);
@@ -88,7 +90,7 @@ void StarCoin::Collect() {
 }
 
 BOOL StarCoin::TryCollectOnContact() {
-    u16 maskedContactBits = mCollider.mContactCategoryBits & 3;
+    u16 maskedContactBits = mCollider.mContactCategoryBits & STAR_COIN_COLLECT_CATEGORY_MASK;
     if (maskedContactBits == 0) {
         return FALSE;
     }

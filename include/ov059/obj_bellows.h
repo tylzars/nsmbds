@@ -1,6 +1,9 @@
 #pragma once
 
 #include "types.h"
+// NNSG3dRS.mC[1] values for which WriteObjBellowsJointScales writes mJointScale and mInverseJointScale.
+#define OBJ_BELLOWS_SCALED_NODE 2
+#define OBJ_BELLOWS_INVERSE_SCALED_NODE 3
 
 struct ProcessKindRecord;
 
