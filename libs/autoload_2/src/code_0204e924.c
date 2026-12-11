@@ -126,7 +126,7 @@ s32 LoadSeqAndSaveHeapState(s32 a) {
     }
     r = NNS_SndArcLoadSeq(a, gSndHeap);
     if (r != 0) {
-        data_0208fbd0 = NNS_SndHeapSaveState(gSndHeap);
+        gCurrentSoundHeapState = NNS_SndHeapSaveState(gSndHeap);
     }
     return r;
 }
@@ -155,7 +155,7 @@ void func_0204ef5c(void) {
     data_0208fbac = -0x100;
     data_0208fbdc = 0x7f;
     gSeqStartDelayCount = -1;
-    data_0208fbc4 = 0;
+    gSoundCharacterIndex = 0;
     gTrackMuteFlag = 0;
     func_0205f0c0(&gFileSndArc, data_02085304, gSndHeap, 1);
     NNS_SndArcPlayerSetup(gSndHeap);
@@ -185,7 +185,7 @@ void RestoreSoundHeapBaseState(void) {
     if (gSndHeap != 0) {
         NNS_SndHeapLoadState(gSndHeap, data_0208fbd4);
     }
-    data_0208fbd0 = data_0208fbd4;
+    gCurrentSoundHeapState = data_0208fbd4;
     data_0208fb9c = -1;
 }
 
@@ -193,12 +193,12 @@ void RestoreSoundHeapStateBy(s32 a) {
     void *h = gSndHeap;
 
     if (h != 0) {
-        data_0208fbd0 -= a;
-        if (data_0208fbd0 < 1) {
+        gCurrentSoundHeapState -= a;
+        if (gCurrentSoundHeapState < 1) {
             NNS_SndHeapLoadState(h, data_0208fbd4);
-            data_0208fbd0 = data_0208fbd4;
+            gCurrentSoundHeapState = data_0208fbd4;
         } else {
-            NNS_SndHeapLoadState(h, data_0208fbd0);
+            NNS_SndHeapLoadState(h, gCurrentSoundHeapState);
         }
     }
     data_0208fb9c = -1;
@@ -206,11 +206,11 @@ void RestoreSoundHeapStateBy(s32 a) {
 
 void RestoreSoundHeapState(void) {
     if (gSndHeap != 0) {
-        if (data_0208fbd0 < 1) {
+        if (gCurrentSoundHeapState < 1) {
             NNS_SndHeapLoadState(gSndHeap, data_0208fbd4);
-            data_0208fbd0 = data_0208fbd4;
+            gCurrentSoundHeapState = data_0208fbd4;
         } else {
-            NNS_SndHeapLoadState(gSndHeap, data_0208fbd0);
+            NNS_SndHeapLoadState(gSndHeap, gCurrentSoundHeapState);
         }
     }
     data_0208fb9c = -1;
@@ -237,7 +237,7 @@ s32 LoadSoundGroupUnlessCurrent(s32 a) {
 
 s32 func_0204ecbc(s32 a) {
     if (a != 0 && a != 6 && a != 36 && a != 46 && a != 5 && a != 47 && a != 48 && a != 51 && a != 52) {
-        if (data_0208fbc4 != 0) {
+        if (gSoundCharacterIndex != 0) {
             NNS_SndArcLoadGroup(52, gSndHeap);
             if (a != 53 && a != 33 && a != 18) {
                 NNS_SndArcLoadGroup(48, gSndHeap);
@@ -322,15 +322,15 @@ void UpdateSoundPlayers(void) {
     }
     if (IsCurrentSeqHandleSet() != 0) {
         s16 *q;
-        h = data_0208fc00;
+        h = gSeqVariableValues;
         q = h;
         for (b = 0; b < 4; b++, q++) {
-            a = data_0208fc00[b];
+            a = gSeqVariableValues[b];
             a = (s32) a;
             if ((u16) ((s16) (a + 1)) <= 1) {
                 NNS_SndPlayerReadVariable(&data_0208fc08[data_0208fbf8].mUnk_00, b, q);
             } else {
-                h = data_0208fc00;
+                h = gSeqVariableValues;
                 h[b] = 0;
                 NNS_SndPlayerWriteVariable(&data_0208fc08[data_0208fbf8].mUnk_00, b, h[b]);
             }

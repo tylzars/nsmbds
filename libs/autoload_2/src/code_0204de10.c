@@ -76,7 +76,7 @@ s32 StartSeqInPlayerSlot(s32 a) {
         }
     }
     for (i = 0; i < 4; i++) {
-        data_0208fc00[i] = -1;
+        gSeqVariableValues[i] = -1;
     }
     return 1;
 }
@@ -181,7 +181,7 @@ s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c) {
     if (data_0208fbbc == 0 && data_0208fba8 == 0) {
         return 0;
     }
-    if (data_0208fbc4 != 0) {
+    if (gSoundCharacterIndex != 0) {
         if ((b == 1 && a == 26) || (b == 28 && a == 1) || (b == 28 && a == 3) || (b == 28 && a == 5)
             || (b == 28 && a == 7)
             || (b == 14 && a == 0) || (b == 14 && a == 15) || (b == 19 && a == 5) || (b == 34 && a == 7)

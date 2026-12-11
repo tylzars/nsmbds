@@ -124,11 +124,11 @@ void CopySeqVariables(s32 *out) {
     if (s == 13 || s == 100 || s == 101 || s == 102 || s == 103 || s == 104 || s == 106 || s == 107 || s == 6 ||
         s == 11 || s == 9 || s == 12 || s == 14 || s == 24 || s == 26) {
         for (i = 0; i < 4; i++) {
-            out[i] = data_0208fc00[i];
+            out[i] = gSeqVariableValues[i];
         }
     } else {
         for (i = 0; i < 4; i++) {
-            out[i] = data_0208fc00[i];
+            out[i] = gSeqVariableValues[i];
         }
     }
 }
@@ -146,7 +146,7 @@ void SetThreePlayersPlayableSeqCount(s32 count) {
 }
 
 void SetSoundCharacterIndex(s32 value) {
-    data_0208fbc4 = value;
+    gSoundCharacterIndex = value;
 }
 
 void SetCurrentSoundArchive(s32 archiveChoice) {
@@ -169,7 +169,7 @@ s32 CreatePlayerHeapAndSaveState(void) {
     }
     result = NNS_SndPlayerCreateHeap(0, gSndHeap, 0x1d8a8);
     if (result != 0) {
-        data_0208fbd0 = NNS_SndHeapSaveState(gSndHeap);
+        gCurrentSoundHeapState = NNS_SndHeapSaveState(gSndHeap);
     }
     return result;
 }

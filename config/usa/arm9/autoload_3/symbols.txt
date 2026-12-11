@@ -538,10 +538,10 @@ data_0208fbb4 kind:bss addr:0x0208fbb4
 gSndHeap kind:bss addr:0x0208fbb8
 data_0208fbbc kind:bss addr:0x0208fbbc
 gTrackMuteFlag kind:bss addr:0x0208fbc0
-data_0208fbc4 kind:bss addr:0x0208fbc4
+gSoundCharacterIndex kind:bss addr:0x0208fbc4
 gCaptureOutputEffect kind:bss addr:0x0208fbc8
 gSeqStartDelayCount kind:bss addr:0x0208fbcc
-data_0208fbd0 kind:bss addr:0x0208fbd0
+gCurrentSoundHeapState kind:bss addr:0x0208fbd0
 data_0208fbd4 kind:bss addr:0x0208fbd4
 data_0208fbd8 kind:bss addr:0x0208fbd8
 data_0208fbdc kind:bss addr:0x0208fbdc
@@ -553,7 +553,7 @@ gTempoRaised kind:bss addr:0x0208fbf0
 gPlayerVolume kind:bss addr:0x0208fbf4
 data_0208fbf8 kind:bss addr:0x0208fbf8
 data_0208fbfc kind:bss addr:0x0208fbfc
-data_0208fc00 kind:bss(size=0x8) addr:0x0208fc00
+gSeqVariableValues kind:bss(size=0x8) addr:0x0208fc00
 data_0208fc08 kind:bss addr:0x0208fc08
 data_0208fc18 kind:bss addr:0x0208fc18
 gFileSndArc kind:bss addr:0x0208fc28
