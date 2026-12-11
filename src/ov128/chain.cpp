@@ -1,7 +1,7 @@
 #include "ov128/chain.h"
 #include "ov128/code_020d0940_ov128.h"
 #include "ov128/unk_types.h"
-#include "autoload_2/data_02080304.h"
+#include "autoload_2/sine_table.h"
 #include "ov128/code_020d1e18_ov128.h"
 #include "ov128/code_020d330c_ov128.h"
 #include "ov128/code_020d3a94_ov128.h"
@@ -18,7 +18,7 @@
 #include "ov130/code_021251b0_ov130.h"
 #include "ov128/code_020d4838_ov128.h"
 #include "main/unk_types.h"
-#include "ov128/code_02100cf4_ov128.h"
+#include "ov128/oam_source_entries.h"
 
 s32 gInitialTargetAmount = 10;
 s32 gChainCount = 3;

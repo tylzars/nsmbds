@@ -3,7 +3,7 @@
 #include "ov127/code_0209dcac_ov127.h"
 #include "ov127/dealer.h"
 #include "autoload_3/data_0208b6e8.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "autoload_2/code_02045760.h"
 #include "main/code_0200da60.h"
 #include "main/code_02019c88.h"

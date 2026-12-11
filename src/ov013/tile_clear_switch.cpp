@@ -3,7 +3,7 @@
 #include "ov000/reactive_object.h"
 #include "ov011/slot_player_state.h"
 #include "ov010/code_02108bec.h"
-#include "ov054/code_0216f70c_ov054.h"
+#include "ov054/file_table_slot_image_oam_entries.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/screen_transition.h"
 #include "main/main_oam.h"

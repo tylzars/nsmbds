@@ -9,7 +9,7 @@
 #include "ov128/code_020d8fd4_ov128.h"
 #include "autoload_3/data_0208b4c4.h"
 #include "main/code_02010094.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "autoload_2/code_02045760.h"
 #include "main/code_02005230.h"
 #include "main/code_02007f70.h"
@@ -32,7 +32,7 @@
 #include "code_02066e98.h"
 #include "code_02067258.h"
 #include "code_01ffa438.h"
-#include "ov128/code_02100cf4_ov128.h"
+#include "ov128/oam_source_entries.h"
 // FindRound.mState: start the curtains and refresh the target kind.
 #define FIND_STATE_START_CURTAINS 0
 // FindRound.mState: place the pieces while the curtains move.

@@ -48,7 +48,7 @@ src/ov088/rider_started_quad.cpp:
     .data       start:0x02182400 end:0x02182560
 
 // provisional: file name and boundaries
-src/ov088/code_02180c78_ov088.cpp:
+src/ov088/quad_drawer.cpp:
     complete
     .text       start:0x02180c78 end:0x02180ee0
 

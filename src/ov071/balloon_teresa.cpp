@@ -18,7 +18,7 @@
 #include "autoload_3/data_02088b4c.h"
 #include "autoload_3/data_0208af3c.h"
 #include "main/code_02025a44.h"
-#include "ov054/code_0216f70c_ov054.h"
+#include "ov054/file_table_slot_image_oam_entries.h"
 #include "main/code_0201e64c.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"

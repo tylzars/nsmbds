@@ -1,0 +1,336 @@
+#include "ov081/pakkun_with_bubble.h"
+#include "main/code_020119e8.h"
+#include "ov000/reactive_object.h"
+#include "ov000/code_020a3e04.h"
+#include "ov000/code_020abcfc.h"
+#include "main/code_02005230.h"
+#include "main/code_02009560.h"
+#include "main/file_slot.h"
+#include "main/code_02013c00.h"
+#include "main/nameplate_screen.h"
+#include "main/code_02018fb8.h"
+#include "code_0204430c.h"
+#include "autoload_2/code_02043380.h"
+#include "code_01ffbcac.h"
+#include "code_01ffef50.h"
+#include "ov081/unk_types.h"
+#include "ov011/slot_player_state.h"
+#include "ov010/code_02108bec.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "main/code_02025a44.h"
+#include "autoload_2/process_create_delete.h"
+#include "main/code_020204d0.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
+#include "code_02059220.h"
+
+inline Vector::Vector() {}
+
+ProcessKindRecord gKindRecord100 = {{CreatePakkunWithBubble, 0x64, 0xe4}, LoadPakkunFilesAndBubbleNsbmd};
+const TileBoundsRecord gPakkunWithBubbleTopBounds = {0, 0, 0};
+const Vec3 gPakkunNodeOffset = {0, 0x7000, 0};
+const ColliderParams gPakkunWithBubbleColliderParams = {0, 0x8000, 0x4000, 0x8000, 5,
+                                                        0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
+
+Process *func_ov081_0217a764(void) {
+    return new PakkunWithBubble;
+}
+
+Process *CreatePakkunWithBubble(void) {
+    return new PakkunWithBubble;
+}
+
+BOOL LoadPakkunFilesAndBubbleNsbmd(void) {
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PAKKUN_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_PAKKUN_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_BUBBLE_NSBMD, 0);
+    return TRUE;
+}
+
+BOOL PakkunWithBubble::TryCreateModelsOrLocateTexture() {
+    NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_PAKKUN_NSBMD);
+    NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_PAKKUN_NSBCA);
+    if (mPakkunNsbmdAndNsbca.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
+        return FALSE;
+    }
+    NNSG3dResFileHeader *bubbleModelFileData = FindSlotFileData(FILE_ENEMY_BUBBLE_NSBMD);
+    return mBubbleNsbmd.InitModelRenderObject(bubbleModelFileData, 0, 0) != 0;
+}
+
+BOOL PakkunWithBubble::SetCurrentFunc(PakkunWithBubbleFn newFunc, s32 funcArgument) {
+    if (mCurrentFunc != newFunc) {
+        if (mCurrentFunc != 0) {
+            mCurrentFuncStep = -1;
+            (this->*mCurrentFunc)(funcArgument);
+        }
+        mCurrentFunc = newFunc;
+        mCurrentFuncStep = 0;
+        (this->*mCurrentFunc)(funcArgument);
+    }
+    return TRUE;
+}
+
+void PakkunWithBubble::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
+    if (mCurrentFunc == 0) {
+        SetCurrentFunc(&PakkunWithBubble::AdvanceRotateToSlotObjectAndSound, 0);
+    }
+    (this->*mCurrentFunc)(funcArgument);
+}
+
+ProcessKindRecord gKindRecord99 = {{func_ov081_0217a764, 0x63, 0xe3}, LoadPakkunFilesAndBubbleNsbmd};
+
+void PakkunWithBubble::RefreshNodeOffsetPosition() {
+    MtxFx43 nodeMatrix;
+    mPakkunNsbmdAndNsbca.TryGetNodeMatrix(6, &nodeMatrix);
+    Vec3 nodeOffset = gPakkunNodeOffset;
+    MTX_MultVec43(&nodeOffset, &nodeMatrix, &mNodeOffsetPosition);
+}
+
+BOOL PakkunWithBubble::AdvanceRotateToSlotObjectAndSound(s32 funcArgument) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mPakkunNsbmdAndNsbca.StartAnimation(0, 0x40000000, 0x800, 0);
+        mCurrentFuncStep = mCurrentFuncStep + 1;
+    } else if (step != -1) {
+        PlaneVector nearestSlotVector;
+        FindNearestSlotObject(&nearestSlotVector.mX, &nearestSlotVector.mY);
+        AdvanceVelocityY();
+        AdvancePositionByAngle();
+        if (RefreshSurfaceVelocity() != 0) {
+            Vector v4(0, 0, 0);
+            mVelocity.y = v4.y;
+        }
+        if (nearestSlotVector.mY < 0) {
+            nearestSlotVector.mY = -nearestSlotVector.mY;
+        }
+        ApproachTargetAngleByDivisorNoMin(
+            &mRotation.mAngleY, ComputeAngleFromComponents(nearestSlotVector.mX, nearestSlotVector.mY), 0x10, 0x200);
+        if (mPakkunNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
+            mPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition = 0;
+        }
+        mPakkunNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
+        s32 framePosition = mPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition;
+        if (framePosition == 0xf000 || framePosition == 0x1d000 || framePosition == 0x33000 ||
+            framePosition == 0x4a000) {
+            if (mKindNumber == 99) {
+                StartSoundId(SE_EMY_PAKKUN_MOUTH, &mPos);
+            } else {
+                StartSoundId(SE_EMY_PAKKUN_MOUTH_2, &mPos);
+            }
+        }
+    }
+    return TRUE;
+}
+
+BOOL PakkunWithBubble::AdvanceShrinkCreateThenEnd(s32 funcArgument) {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCollider.RemoveFromColliderList();
+        mSecondCollider.RemoveFromColliderList();
+        mPakkunNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x800, 0);
+        if (mHasProjectileContact != 0) {
+            if (mKindNumber == 99) {
+                mCreateRemaining = 1;
+            } else {
+                mCreateRemaining = 8;
+            }
+        } else {
+            mCreateRemaining = 0;
+        }
+        mDefeated = 1;
+        mCurrentFuncStep = mCurrentFuncStep + 1;
+    } else if (step != -1) {
+        AdvanceVelocityY();
+        AdvancePositionByAngle();
+        if (RefreshSurfaceVelocity() != 0) {
+            mVelocity.y = 0;
+        }
+        if (((u32) (mPakkunNsbmdAndNsbca.mFrameIndexCounter.mFramePosition << 4) >> 16) >= 0x3b) {
+            s32 scale = mScale.x - 0x80;
+            if (scale < 1) {
+                scale = 1;
+                if (mCreateRemaining != 0) {
+                    mCreateRemaining = mCreateRemaining - 1;
+                    CreateCoinAtOffsetX(mCreateRemaining);
+                } else {
+                    RequestEndAndAdjustEntry(mDefeated);
+                }
+            }
+            mScale.x = scale;
+            mScale.y = scale;
+            mScale.z = scale;
+            return TRUE;
+        }
+        mPakkunNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
+    }
+    return TRUE;
+}
+
+s32 PakkunWithBubble::TryInitOnCreate() {
+    if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
+        return FALSE;
+    }
+    mCollider.SetupCollider(this, &gPakkunWithBubbleColliderParams, 0);
+    mSecondCollider.SetupCollider(this, &gPakkunWithBubbleColliderParams, 0);
+    if (mKindNumber == 99) {
+        mScale.x = 0x1200;
+        mScale.y = 0x1200;
+        mScale.z = 0x1200;
+        mCollider.mParams.mHalfWidth = 0x8000;
+        mCollider.mParams.mHalfHeight = 0x8000;
+    } else {
+        mScale.x = 0x2400;
+        mScale.y = 0x2400;
+        mScale.z = 0x2400;
+        mCollider.mParams.mHalfWidth = 0xd000;
+        mCollider.mParams.mHalfHeight = 0xd000;
+        mSecondCollider.mParams.mOffsetX = 0;
+        mSecondCollider.mParams.mOffsetY = 0x10000;
+        mSecondCollider.mParams.mHalfWidth = 0x6000;
+        mSecondCollider.mParams.mHalfHeight = 0x10000;
+    }
+    mCollider.AddToColliderList();
+    mSecondCollider.AddToColliderList();
+    mMainTileContact.SetBoundsFromObject(this, &gPakkunWithBubbleTopBounds, NULL, NULL, NULL);
+    mNodeOffsetPosition.x = mPos.x;
+    mNodeOffsetPosition.y = mPos.y;
+    mNodeOffsetPosition.z = mPos.z;
+    mProjectileContactCount = 0;
+    mHasProjectileContact = 0;
+    SetCurrentFunc(&PakkunWithBubble::AdvanceRotateToSlotObjectAndSound, 0);
+    mPendingReactions = mPendingReactions & ~6;
+    return TRUE;
+}
+
+BOOL PakkunWithBubble::AdvanceNormalState() {
+    AdvanceCurrentFuncOrDefault(0);
+    s32 colliderOffsetX = mNodeOffsetPosition.x - mPos.x;
+    s32 colliderOffsetY = mNodeOffsetPosition.y - mPos.y;
+    mCollider.mParams.mOffsetX = colliderOffsetX;
+    mCollider.mParams.mOffsetY = colliderOffsetY;
+    RequestEndIfOutOfBounds(0);
+    mSecondCollider.ResetContactsKeepPrevBits();
+    return TRUE;
+}
+
+s32 PakkunWithBubble::DrawObject() {
+    Vector drawPos = mPos;
+    Rotation drawRotation = mRotation;
+    CallWrapPositionFunc(&drawPos, &drawRotation, 1);
+    RefreshDrawScale();
+    WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+    ConcatRotationsYXZ(&gScratchMatrix, drawRotation.mAngleX, drawRotation.mAngleY, drawRotation.mAngleZ);
+    mPakkunNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
+    if (mIsOutsideView != 0) {
+        mPakkunNsbmdAndNsbca.mRenderObject.mFlag = mPakkunNsbmdAndNsbca.mRenderObject.mFlag | 4;
+    } else {
+        mPakkunNsbmdAndNsbca.mRenderObject.mFlag = mPakkunNsbmdAndNsbca.mRenderObject.mFlag & ~4;
+    }
+    if (mFirstTimer != 0) {
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mPakkunNsbmdAndNsbca.mModelResource, 1);
+        mPakkunNsbmdAndNsbca.DrawWithScale(&mDrawScale);
+        NNS_G3dMdlSetMdlFogEnableFlagAll(mPakkunNsbmdAndNsbca.mModelResource, 0);
+    } else {
+        mPakkunNsbmdAndNsbca.DrawWithScale(&mDrawScale);
+    }
+    RefreshNodeOffsetPosition();
+    return TRUE;
+}
+
+void PakkunWithBubble::NotifyEndRequested() {}
+
+s32 PakkunWithBubble::Release() {
+    mSecondCollider.RemoveFromColliderList();
+    return TRUE;
+}
+
+void PakkunWithBubble::ReactToProjectile() {
+    mHasProjectileContact = 1;
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
+    if (mKindNumber == 99) {
+        StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
+        SetCurrentFunc(&PakkunWithBubble::AdvanceShrinkCreateThenEnd, 0);
+        return;
+    }
+    mProjectileContactCount = mProjectileContactCount + 1;
+    mFirstTimer = 0x10;
+    if (mProjectileContactCount < 3) {
+        StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
+        StartSoundId(SE_EMY_PAKKUN_DAMAGE, &mPos);
+        return;
+    }
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
+    SetCurrentFunc(&PakkunWithBubble::AdvanceShrinkCreateThenEnd, 0);
+}
+
+void PakkunWithBubble::ReactToSpinJumpContact() {
+    GetObjectBySlot(mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
+    SetCurrentFunc(&PakkunWithBubble::AdvanceShrinkCreateThenEnd, 0);
+}
+
+void PakkunWithBubble::ReactToEnemyContact() {
+    SetCurrentFunc(&PakkunWithBubble::AdvanceShrinkCreateThenEnd, 0);
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
+}
+
+void PakkunWithBubble::ReactToPlayerAttack() {
+    SlotPlayer *ownerSlotObject = GetObjectBySlot(mOwnerSlot);
+    if (ownerSlotObject->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
+        ownerSlotObject->mAttackChainCount = ownerSlotObject->mAttackChainCount + 1;
+    }
+    if (ownerSlotObject->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
+        ownerSlotObject->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
+    }
+    AddScoreAtOffsetUnlessTwoSlots(ownerSlotObject->mAttackChainCount, 0, 0x18000, mOwnerSlot);
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
+    SetCurrentFunc(&PakkunWithBubble::AdvanceShrinkCreateThenEnd, 0);
+}
+
+void PakkunWithBubble::func_v47() {
+    ReactToPowerThreeContact();
+}
+
+void PakkunWithBubble::ReactToPowerThreeContact() {
+    GetObjectBySlot(mOwnerSlot);
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
+    AddGaugeValueClamped(mOwnerSlot, 10);
+    StartSoundId(SE_PLY_STAR_ATTACK, &mPos);
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
+    SetCurrentFunc(&PakkunWithBubble::AdvanceShrinkCreateThenEnd, 0);
+}
+
+void PakkunWithBubble::ReactToBlueShellSlide() {
+    AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
+    StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);
+    SetCurrentFunc(&PakkunWithBubble::AdvanceShrinkCreateThenEnd, 0);
+}
+
+void ReactiveObject::CreateCoinAtOffsetX(u8 createRemaining) {
+    Vector *pos = &mPos;
+    Vector coinPosition = *pos;
+    coinPosition.x = coinPosition.x - 0x8000;
+    u32 coinParam;
+    if (mKindNumber == 99 || mKindNumber == PROCESS_KIND_SMALL_PAKKUN) {
+        coinParam = 5;
+    } else {
+        coinParam = 3;
+    }
+    CreateWithStartValues(PROCESS_KIND_COIN, coinParam, &coinPosition, NULL, NULL, NULL);
+}
+
+BOOL PakkunWithBubble::IsOutsideView() {
+    BoundsRect bounds;
+    bounds.mOffsetX = mBoundsOffset.mX << 12;
+    bounds.mOffsetY = mBoundsOffset.mY << 12;
+    bounds.mHalfWidth = mViewBoundsSize.mX << 11;
+    bounds.mHalfHeight = mViewBoundsSize.mY << 11;
+    mIsOutsideView = 0;
+    if (IsBoundsOutsideView(&mPos, &bounds, gCurrentSlot) != 0) {
+        mIsOutsideView = 1;
+    }
+    return FALSE;
+}
+
+s32 PakkunWithBubble::ReactToHazard() {}

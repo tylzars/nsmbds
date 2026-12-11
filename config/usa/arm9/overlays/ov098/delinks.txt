@@ -6,7 +6,7 @@
     .bss        start:0x021899a0 end:0x021899e0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov098/code_02185600_ov098.cpp:
+src/ov098/bulge_curve_block.cpp:
     complete
     .text       start:0x02185600 end:0x02186748
     .init       start:0x02189374 end:0x021893dc
@@ -16,7 +16,7 @@ src/ov098/code_02185600_ov098.cpp:
     .bss        start:0x021899a0 end:0x021899b8
 
 // provisional: file name and boundaries
-src/ov098/code_02186748_ov098.cpp:
+src/ov098/hanging_strip_block.cpp:
     complete
     .text       start:0x02186748 end:0x02187aa0
     .init       start:0x021893dc end:0x02189444

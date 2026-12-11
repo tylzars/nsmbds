@@ -1,0 +1,446 @@
+#include "ov098/bulge_curve_block.h"
+#include "ov000/reactive_object.h"
+#include "ov000/code_020af0cc.h"
+#include "ov000/code_020b16a0.h"
+#include "main/code_02005230.h"
+#include "main/code_02009560.h"
+#include "main/code_02013c00.h"
+#include "autoload_2/process_create_delete.h"
+#include "autoload_2/code_0204d23c.h"
+#include "code_0204430c.h"
+#include "code_0205a094.h"
+#include "ov098/unk_types.h"
+#include "ov011/slot_player_state.h"
+#include "ov010/code_02108bec.h"
+#include "autoload_3/data_0208af3c.h"
+#include "autoload_3/data_0208b6e8.h"
+#include "main/code_020204d0.h"
+#include "ov000/code_020b2408.h"
+#include "code_02044cc8.h"
+
+static inline s8 *func_ov098_02186124_inline(u8 i) {
+    return &gSignByDirection[i];
+}
+
+inline Vector::Vector() {}
+
+inline ModelObject::~ModelObject() {}
+
+Process *CreateBulgeCurveBlock(void) {
+    return new BulgeCurveBlock();
+}
+
+void BulgeCurveBlock::RecordContactAndScoreChain(BulgeCurveBlock *self, ReactiveObject *contactObject) {
+    BOOL isPlayer = contactObject->mGroup == 1;
+    if (isPlayer) {
+        s8 contactSlot = contactObject->mOwnerSlot;
+        self->mContactSlots[contactSlot] = contactSlot;
+        if (((SlotPlayerState *) contactObject)->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
+            self->mBreakSlots[contactSlot] = contactSlot;
+            self->mBreakCodes[contactSlot] = 3;
+            self->mIsBreakPending = 1;
+        }
+        if ((((SlotPlayerState *) contactObject)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+            self->mStrikeKind = 2;
+        }
+    }
+    BOOL isKindTwo = contactObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
+    if (!isKindTwo) {
+        return;
+    }
+    if (contactObject->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
+        return;
+    }
+    if (contactObject->mKindNumber == 250) {
+        return;
+    }
+    if (self->mIsVerticalContact == 0) {
+        return;
+    }
+    if ((contactObject->mFlags & 1) != 0) {
+        contactObject->mFlags = contactObject->mFlags & ~1;
+        u8 scoreKind = contactObject->mScoreKind;
+        u8 chainCount = self->mChainCount;
+        if (scoreKind != 2) {
+            if (scoreKind == 0) {
+                self->AddScoreAtOffsetUnlessTwoSlots(chainCount, 0, 0x18000, 0);
+            } else {
+                self->AddScoreAtOffset(chainCount, 0, 0x18000, 0);
+            }
+        }
+        if (chainCount < 8) {
+            chainCount = chainCount + 1;
+        }
+        self->mChainCount = chainCount;
+    }
+    contactObject->mPendingReactions |= REACTIVE_OBJECT_REACTION_HAZARD;
+    contactObject->mHazardSide = ((contactObject->mPos.x - self->mPos.x) & 0x80000000) >> 31;
+}
+
+void BulgeCurveBlock::RecordVerticalStrikeAndBreak(BulgeCurveBlock *self, ReactiveObject *contactObject) {
+    BOOL isPlayer = contactObject->mGroup == 1;
+    if (!isPlayer) {
+        return;
+    }
+    s8 contactSlot = contactObject->mOwnerSlot;
+    if (((SlotPlayerState *) contactObject)->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
+        self->mBreakSlots[contactSlot] = contactSlot;
+        self->mBreakCodes[contactSlot] = 2;
+        self->mIsBreakPending = 1;
+    }
+    self->mVerticalContactSlots[contactSlot] = contactSlot;
+    self->mIsVerticalContact = 1;
+    self->mStrikeKind = 1;
+}
+
+void BulgeCurveBlock::RecordSideAndBreakOnGiant(BulgeCurveBlock *self, ReactiveObject *contactObject) {
+    BOOL isPlayer = contactObject->mGroup == 1;
+    if (!isPlayer) {
+        return;
+    }
+    s8 contactSlot = contactObject->mOwnerSlot;
+    u32 sideBit = ((contactObject->mPos.x - self->mPos.x) & 0x80000000) >> 31;
+    self->mSideContactCode = sideBit + 1;
+    if (((SlotPlayerState *) contactObject)->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
+        self->mBreakSlots[contactSlot] = contactSlot;
+        self->mBreakCodes[contactSlot] = sideBit ^ 1;
+        self->mIsBreakPending = 1;
+    }
+}
+
+BOOL LoadBulgeCurveBlockFiles(void) {
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_I_HATENA_NORMAL_NSBMD, 0);
+    AcquireHeapFileInActiveSlots(0xc50b0528, 0);
+    return TRUE;
+}
+
+BOOL BulgeCurveBlock::SetCurrentFunc(BulgeCurveBlockFn *newFuncEntry) {
+    if (mCurrentFuncEntry != newFuncEntry) {
+        if (mCurrentFuncEntry != NULL) {
+            mCurrentFuncStep = -1;
+            (this->*(*mCurrentFuncEntry))();
+        }
+        mCurrentFuncEntry = newFuncEntry;
+        mCurrentFuncStep = 0;
+        (this->*(*mCurrentFuncEntry))();
+    }
+    return TRUE;
+}
+
+void BulgeCurveBlock::AdvanceCurrentFuncOrDefault() {
+    if (mCurrentFuncEntry == NULL) {
+        SetCurrentFunc(&gCurveDefaultFuncEntry);
+    }
+    (this->*(*mCurrentFuncEntry))();
+}
+
+void BulgeCurveBlock::CreateContent() {
+    Vector createPos(mPos.x, mPos.y, 0);
+    s32 strikeCode = mStrikeKind == 1 ? 2 : 3;
+    u32 contentFlags = 0x20000000;
+    if (mContentKind == 0) {
+        contentFlags = 0;
+    }
+    mContentObjectId =
+        CreateContentObjectBySlotSide(&createPos, mContentKind, mStrikerSlot, contentFlags | (strikeCode << 18), 0, 0)
+            ->mId;
+    if (mContentKind == 3) {
+        gTileMapView->MarkTileChanged(mTilePos.mX, mTilePos.mY);
+    }
+}
+
+void BulgeCurveBlock::UpdateContentOffsetAndPos() {
+    if (mContentDirection == 0) {
+        return;
+    }
+    mContentObject = (ContentObject *) FindObjectById(mContentObjectId);
+    ContentObject *contentObject = mContentObject;
+    if (contentObject == NULL) {
+        mContentDirection = 0;
+        return;
+    }
+    if (mContentDirection == 1) {
+        mContentOffsetY = mContentOffsetY + 0x500;
+        if (mContentOffsetY >= 0x10000) {
+            mContentOffsetY = 0x10000;
+            mContentDirection = 0;
+            contentObject->mIsOffsetDone = 1;
+        }
+    } else {
+        mContentOffsetY = mContentOffsetY - 0x500;
+        if (mContentOffsetY <= -0x10000) {
+            mContentOffsetY = -0x10000;
+            mContentDirection = 0;
+            contentObject->mIsOffsetDone = 1;
+        }
+    }
+    s32 contentVertical = mPos.y - 0x8000 + mContentOffsetY;
+    ContentObject *targetObject = mContentObject;
+    targetObject->mPos.x = mPos.x;
+    targetObject->mPos.y = contentVertical;
+    targetObject->mPos.z = 0;
+}
+
+void BulgeCurveBlock::KnockBackSlot(s32 slot) {
+    SlotPlayer *slotObject = GetObjectBySlot(slot);
+    PlaneVector knockVector(
+        *func_ov098_02186124_inline((slotObject->mPos.x - mPos.x & (vu32) 0x80000000) >> 31) * 0xc00, 0x3000);
+    slotObject->TryKnockBackHeavy(&knockVector, 0);
+}
+
+void BulgeCurveBlock::KnockBackContactSlots() {
+    if (mContactSlots[0] != -1) {
+        KnockBackSlot(mContactSlots[0]);
+    }
+    if (mContactSlots[1] != -1) {
+        KnockBackSlot(mContactSlots[1]);
+    }
+}
+
+BOOL BulgeCurveBlock::ResolveStrikeAndBreak() {
+    s8 breakCode;
+    if (mIsBreakPending != 0) {
+        s8 firstBreakSlot = mBreakSlots[0];
+        if (firstBreakSlot != -1) {
+            mStrikerSlot = firstBreakSlot;
+            breakCode = mBreakCodes[0];
+        }
+        s8 secondBreakSlot = mBreakSlots[1];
+        if (secondBreakSlot != -1) {
+            mStrikerSlot = secondBreakSlot;
+            breakCode = mBreakCodes[1];
+        }
+        mCurve.StartRetract();
+        mIsHidden = 1;
+        mBounds.RemoveFromList();
+        SetCurrentFunc(&gCurveBrokenFuncEntry);
+        CreateTimedBumpAndAddScore(mPos.x, mPos.y, breakCode, 0, 1, mStrikerSlot, gCurveBreakValues[mIsUsed]);
+        AddGaugeValueClamped(mStrikerSlot, 10);
+        return FALSE;
+    }
+    if (mStrikeKind != 0) {
+        if (mIsUsed == 0) {
+            mStrikerSlot = 0;
+            s8 firstStrikeSlot = mVerticalContactSlots[0];
+            if (firstStrikeSlot != -1) {
+                mStrikerSlot = firstStrikeSlot;
+            }
+            s8 secondStrikeSlot = mVerticalContactSlots[1];
+            if (secondStrikeSlot != -1) {
+                mStrikerSlot = secondStrikeSlot;
+            }
+            mContentDirection = mStrikeKind;
+            mContentOffsetY = 0;
+            CreateContent();
+            mIsUsed = 1;
+            *mEntryFlagsPointer |= 2;
+            if (mContentKind == 0) {
+                mContentDirection = 0;
+            }
+        }
+        mCurve.StartDecayedCycle();
+        if (mStrikeKind == 1) {
+            KnockBackContactSlots();
+            mUnk_6e2 = 0;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+BOOL BulgeCurveBlock::AdvanceResolveStrikeAndBreak() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        ResolveStrikeAndBreak();
+    }
+    return TRUE;
+}
+
+BOOL BulgeCurveBlock::AdvanceStartCurveWhenFlagged() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        if ((mFlagMask & gFlags) != 0) {
+            SetCurrentFunc(&gCurveDefaultFuncEntry);
+            mCurve.StartCycle(0, 0);
+        }
+    }
+    return TRUE;
+}
+
+BOOL BulgeCurveBlock::AdvanceEndWhenCurveFinished() {
+    s8 step = mCurrentFuncStep;
+    if (step == 0) {
+        mCurrentFuncStep = step + 1;
+    } else if (step != -1) {
+        if (mCurve.mFinished != 0) {
+            RequestEnd();
+        }
+    }
+    return TRUE;
+}
+
+BOOL BulgeCurveBlock::TryCreateModelsOrLocateTexture() {
+    if (mModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_HATENA_NORMAL_NSBMD), 0, 0) == 0) {
+        return FALSE;
+    }
+    return mIHatenaBlockNsbmd.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0) != 0;
+}
+
+s32 BulgeCurveBlock::TryInitOnCreate() {
+    mTilePos.mX = mPos.x >> 12;
+    mTilePos.mY = -(mPos.y >> 12);
+    if (gTileMapView->IsTileChanged(mTilePos.mX, mTilePos.mY) != 0) {
+        return FALSE;
+    }
+    if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
+        return FALSE;
+    }
+    CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(mModel.mModelResource, 1, 0x400);
+    CombineOrClearAllMaterialFlags(mIHatenaBlockNsbmd.mModelResource, 1, 0x80);
+    CombineOrClearAllMaterialFlags(mIHatenaBlockNsbmd.mModelResource, 1, 0x400);
+    u32 param = mCreationParam;
+    mContentKind = param & 0xf;
+    mUnk_6cc = (param >> 4) & 1;
+    mUnk_6d0 = (param >> 8) & 1;
+    mFirstCurveExtent = ((param >> 12) & 0xff) << 16;
+    mSecondCurveExtent = ((param >> 20) & 0xff) << 16;
+    mPos.y += 0x50000;
+    mCurveStartPos.x = mPos.x;
+    mCurveStartPos.y = mPos.y + 0x8000;
+    mCurveStartPos.z = mPos.z - 0x20000;
+    mCurve.InitAtPosition(&mCurveStartPos, mFirstCurveExtent, mSecondCurveExtent);
+    u16 startedCount = 0;
+    if (gCreationFlagHandles.mUnk_00 == 0 || (gCreationFlagMask.mUnk_00 & gFlags) != 0) {
+        mCurve.StartCycle(0, 0);
+        startedCount++;
+    }
+    PlaneVector endOffset;
+    mCurve.GetEndOffset(&endOffset);
+    mPos.x = endOffset.mX + mCurveStartPos.x;
+    mPos.y = endOffset.mY + mCurveStartPos.y - 0x7000;
+    mContentObject = NULL;
+    mContentObjectId = 0;
+    mUnk_6e4 = 0;
+    mUnk_6d8 = 0;
+    mUnk_6e6 = 0;
+    mIsUsed = 0;
+    mUnk_6e2 = 0;
+    mContentOffsetY = 0;
+    mIsHidden = 0;
+    mContentDirection = 0;
+    mIsVerticalContact = 0;
+    mStrikeKind = 0;
+    mContactSlots[0] = -1;
+    mContactSlots[1] = -1;
+    mVerticalContactSlots[0] = -1;
+    mVerticalContactSlots[1] = -1;
+    mBreakSlots[0] = -1;
+    mBreakSlots[1] = -1;
+    mIsBreakPending = 0;
+    if ((*gLastEntryFlagsPointer & 2) != 0) {
+        mCurve.StartDecayedCycle();
+        mIsUsed = 1;
+    }
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
+    mEndBoundsSize.mX = 0xc0;
+    mEndBoundsSize.mY = 0x200;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0;
+    mViewBoundsSize.mX = 0;
+    mViewBoundsSize.mY = 0;
+    mBoundsScale.x = mScale.x;
+    mBoundsScale.y = mScale.y;
+    mBoundsScale.z = mScale.z;
+    mBounds.InitFromRecord(this, &gCurveBoundsRecord, 0, 0, &mBoundsScale);
+    mBounds.mUnk_60 = 0x80000;
+    mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
+    mBounds.AddToList();
+    if (startedCount == 0) {
+        SetCurrentFunc(&gCurveInitialFuncEntry);
+    } else {
+        SetCurrentFunc(&gCurveDefaultFuncEntry);
+    }
+    return TRUE;
+}
+
+BOOL BulgeCurveBlock::AdvanceNormalState() {
+    if (mUnk_6e0 != 0) {
+        mUnk_6e0 = mUnk_6e0 - 1;
+    }
+    mCurve.Update();
+    PlaneVector endOffset;
+    mCurve.GetEndOffset(&endOffset);
+    mPos.x = endOffset.mX + mCurveStartPos.x;
+    mPos.y = endOffset.mY + mCurveStartPos.y - 0x7000;
+    AdvanceCurrentFuncOrDefault();
+    UpdateContentOffsetAndPos();
+    mBounds.RefreshBounds();
+    mIsVerticalContact = 0;
+    mSideContactCode = 0;
+    mStrikeKind = 0;
+    mContactSlots[0] = -1;
+    mContactSlots[1] = -1;
+    mVerticalContactSlots[0] = -1;
+    mVerticalContactSlots[1] = -1;
+    mBreakSlots[0] = -1;
+    mBreakSlots[1] = -1;
+    mIsBreakPending = 0;
+    RequestEndIfOutOfBounds(0);
+    return TRUE;
+}
+
+s32 BulgeCurveBlock::DrawObject() {
+    mCurve.FlushAndDraw();
+    if (mIsHidden == 0) {
+        Vector drawPos = mPos;
+        Rotation drawAngles = mRotation;
+        if (mIsUsed == 0) {
+            drawPos.y += 0x8000 - (data_02080304[(((u16) mRotation.mAngleX >> 4) << 1) + 1] << 3);
+            WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+            ConcatRotationsYXZ(&gScratchMatrix, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);
+            mModel.mDrawMatrix = gScratchMatrix;
+            mModel.DrawWithScale(&mScale);
+        } else {
+            WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
+            ConcatRotationsYXZ(&gScratchMatrix, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);
+            mIHatenaBlockNsbmd.mDrawMatrix = gScratchMatrix;
+            mIHatenaBlockNsbmd.DrawWithScale(&mScale);
+        }
+    }
+    return TRUE;
+}
+
+s32 BulgeCurveBlock::Release() {
+    mBounds.RemoveFromList();
+    return TRUE;
+}
+
+BoundsRecord gCurveBoundsRecord = {-0x8000,
+                                   0x8000,
+                                   0x8000,
+                                   -0x8000,
+                                   BulgeCurveBlock::RecordContactAndScoreChain,
+                                   (BoundsContactFn) BulgeCurveBlock::RecordVerticalStrikeAndBreak,
+                                   (BoundsContactFn) BulgeCurveBlock::RecordSideAndBreakOnGiant};
+
+struct Init {
+    Init() {
+        gCurveDefaultFuncEntry = &BulgeCurveBlock::AdvanceResolveStrikeAndBreak;
+        gCurveInitialFuncEntry = &BulgeCurveBlock::AdvanceStartCurveWhenFlagged;
+        gCurveBrokenFuncEntry = &BulgeCurveBlock::AdvanceEndWhenCurveFinished;
+    }
+};
+
+const u16 gCurveBreakValues[2] = {3, 6};
+BulgeCurveBlockFn gCurveDefaultFuncEntry;
+BulgeCurveBlockFn gCurveInitialFuncEntry;
+ProcessKindRecord gCurveRecord = {{CreateBulgeCurveBlock, 0xfa, 0x6a}, LoadBulgeCurveBlockFiles};
+BulgeCurveBlockFn gCurveBrokenFuncEntry;
+static Init sInit;

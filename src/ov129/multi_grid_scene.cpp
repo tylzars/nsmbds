@@ -11,7 +11,7 @@
 #include "main/code_0200da60.h"
 #include "main/minigames_text_screen.h"
 #include "main/unk_types.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/code_02007f70.h"
 #include "ov127/matrix_entry.h"
 #include "registers.h"

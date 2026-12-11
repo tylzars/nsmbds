@@ -1405,7 +1405,7 @@ __sinit_shot_scene_catchers.cpp kind:function(arm,size=0x2d0) addr:0x020fd1a0 lo
 __sinit_grid_scene.cpp kind:function(arm,size=0x314) addr:0x020fd470 local
 __sinit_roamer_trap_scene.cpp kind:function(arm,size=0x2c0) addr:0x020fd784 local
 __sinit_ball_scene.cpp kind:function(arm,size=0x188) addr:0x020fda44 local
-__sinit_code_020f7968_ov128.cpp kind:function(arm,size=0x1cc) addr:0x020fdbcc local
+__sinit_climb_scene.cpp kind:function(arm,size=0x1cc) addr:0x020fdbcc local
 .p__sinit_two_camera_scene.cpp kind:data(word) addr:0x020fdd98 local
 .p__sinit_amount_slot.cpp kind:data(word) addr:0x020fdd9c local
 .p__sinit_ribbon_character.cpp kind:data(word) addr:0x020fdda0 local
@@ -1422,7 +1422,7 @@ __sinit_code_020f7968_ov128.cpp kind:function(arm,size=0x1cc) addr:0x020fdbcc lo
 .p__sinit_grid_scene.cpp kind:data(word) addr:0x020fddcc local
 .p__sinit_roamer_trap_scene.cpp kind:data(word) addr:0x020fddd0 local
 .p__sinit_ball_scene.cpp kind:data(word) addr:0x020fddd4 local
-.p__sinit_code_020f7968_ov128.cpp kind:data(word) addr:0x020fddd8 local
+.p__sinit_climb_scene.cpp kind:data(word) addr:0x020fddd8 local
 _ZTV15ValueTableScene kind:data(word[40]) addr:0x020fdde0
 _ZTV14TwoCameraScene kind:data(word[40]) addr:0x020fde80
 gSubObjPalette kind:data(any) addr:0x020fdfc0

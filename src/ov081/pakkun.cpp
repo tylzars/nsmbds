@@ -1,6 +1,6 @@
 #include "ov081/pakkun.h"
 #include "main/code_020119e8.h"
-#include "ov081/code_021799c0_ov081.h"
+#include "ov081/pakkun_with_bubble.h"
 #include "ov000/reactive_object.h"
 #include "ov000/code_020a3e04.h"
 #include "ov000/code_020abcfc.h"

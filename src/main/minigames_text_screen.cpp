@@ -3,7 +3,7 @@
 #include "autoload_3/data_02087630.h"
 #include "autoload_3/data_0208b578.h"
 #include "main/code_02010094.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "autoload_3/data_02087650.h"
 #include "main/code_02001000.h"
 #include "main/halt_snapshot.h"

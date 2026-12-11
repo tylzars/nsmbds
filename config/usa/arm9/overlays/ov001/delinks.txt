@@ -11,37 +11,37 @@ src/ov001/startup_screen.cpp:
     .bss        start:0x020cebc0 end:0x020cebc4
 
 // provisional: file name and boundaries
-src/ov001/code_020cd144_ov001.cpp:
+src/ov001/main_bg0_char_data.cpp:
     complete
     .data       start:0x020cd144 end:0x020cd734
 
 // provisional: file name and boundaries
-src/ov001/code_020cd734_ov001.cpp:
+src/ov001/main_bg_palette.cpp:
     complete
     .data       start:0x020cd734 end:0x020cd934
 
 // provisional: file name and boundaries
-src/ov001/code_020cd934_ov001.cpp:
+src/ov001/main_bg0_scr_data.cpp:
     complete
     .data       start:0x020cd934 end:0x020cdb24
 
 // provisional: file name and boundaries
-src/ov001/code_020cdb24_ov001.cpp:
+src/ov001/sub_bg2_char_data.cpp:
     complete
     .data       start:0x020cdb24 end:0x020ce84c
 
 // provisional: file name and boundaries
-src/ov001/code_020ce84c_ov001.cpp:
+src/ov001/sub_bg_palette.cpp:
     complete
     .data       start:0x020ce84c end:0x020ce86c
 
 // provisional: file name and boundaries
-src/ov001/code_020ce86c_ov001.cpp:
+src/ov001/sub_bg2_scr_data.cpp:
     complete
     .data       start:0x020ce86c end:0x020ceb24
 
 // provisional: file name and boundaries
-src/ov001/code_020ccf0c_ov001.cpp:
+src/ov001/no_level_fade_second_startup_screen_destructors.cpp:
     complete
     .text       start:0x020ccf0c end:0x020ccffc
 

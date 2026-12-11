@@ -4,7 +4,7 @@
     .bss        start:0x02085880 end:0x02085880 kind:bss align:32
 
 // provisional: file name and boundaries
-src/autoload_2/data_02080304.cpp:
+src/autoload_2/sine_table.cpp:
     complete
     .data       start:0x02080304 end:0x02084304
 

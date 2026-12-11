@@ -8,7 +8,7 @@
 #include "autoload_3/data_0208af3c.h"
 #include "autoload_3/data_0208af6c.h"
 #include "autoload_3/data_0208b6e8.h"
-#include "autoload_3/data_0208b0f4.h"
+#include "autoload_3/course_tables_rect_entries.h"
 #include "autoload_3/data_0208b320.h"
 #include "main/code_02025a44.h"
 #include "main/code_02010094.h"

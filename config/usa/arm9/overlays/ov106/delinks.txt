@@ -4,7 +4,7 @@
     .bss        start:0x0218ae80 end:0x0218ae80 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov106/code_021899e0_ov106.cpp:
+src/ov106/n_lift_line_quad.cpp:
     complete
     .text       start:0x021899e0 end:0x02189b28
 

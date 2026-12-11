@@ -2,7 +2,7 @@
 #include "ov129/card_hand_scene.h"
 #include "ov129/data_ov129.h"
 #include "main/code_02010094.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/code_02007f70.h"
 #include "ov129/live_scene.h"
 #include "registers.h"

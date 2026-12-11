@@ -2,7 +2,7 @@
 #include "main/file_slot.h"
 #include "autoload_3/data_02087660.h"
 #include "autoload_3/data_02087630.h"
-#include "autoload_3/data_0208b0f4.h"
+#include "autoload_3/course_tables_rect_entries.h"
 #include "autoload_3/data_020887e0.h"
 #include "autoload_3/data_02087650.h"
 #include "autoload_3/data_020876b0.h"

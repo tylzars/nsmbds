@@ -118,26 +118,26 @@ src/ov009/code_020d8fe8.cpp:
     .bss        start:0x020dc1a0 end:0x020dc1c4
 
 // provisional: file name and boundaries
-src/ov009/code_020db198.cpp:
+src/ov009/file_table_slot4_slot5_entries.cpp:
     complete
     .data       start:0x020db198 end:0x020db304
 
 // provisional: file name and boundaries
-src/ov009/code_020db304.cpp:
+src/ov009/menu_entry_oam_source_entries.cpp:
     complete
     .data       start:0x020db304 end:0x020db644
 
 // provisional: file name and boundaries
-src/ov009/code_020db644.cpp:
+src/ov009/slot_world_status_oam_entries.cpp:
     complete
     .data       start:0x020db644 end:0x020db704
 
 // provisional: file name and boundaries
-src/ov009/code_020db704.cpp:
+src/ov009/slot_panel_oam_entries.cpp:
     complete
     .data       start:0x020db704 end:0x020db9e4
 
 // provisional: file name and boundaries
-src/ov009/code_020db9e4.cpp:
+src/ov009/file_table_slot4_tables0_entries.cpp:
     complete
     .data       start:0x020db9e4 end:0x020dbb70

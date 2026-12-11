@@ -1,8 +1,8 @@
 #include "main/frame_counter.h"
-#include "autoload_3/data_0208b0f4.h"
+#include "autoload_3/course_tables_rect_entries.h"
 #include "main/code_02005eb0.h"
 #include "main/code_02009560.h"
-#include "main/code_0201f2e0.h"
+#include "main/course_table.h"
 #include "ov011/slot_player_state.h"
 #include "main/code_02006b64.h"
 

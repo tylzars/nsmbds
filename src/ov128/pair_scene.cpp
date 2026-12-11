@@ -2,7 +2,7 @@
 #include "ov128/unk_types.h"
 #include "ov128/pair_scene.h"
 #include "autoload_3/data_0208b4c4.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/unk_types.h"
 #include "main/code_02007f70.h"
 #include "main/code_0201b518.h"

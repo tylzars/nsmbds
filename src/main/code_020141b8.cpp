@@ -8,7 +8,7 @@
 #include "main/code_02013c00.h"
 #include "main/code_02025a44.h"
 #include "main/code_02012638.h"
-#include "ov011/code_0212e6c0.h"
+#include "ov011/file_table_slot_oam_entries.h"
 #include "main/code_02005230.h"
 #include "main/code_02007f70.h"
 #include "main/main_oam.h"

@@ -1,4 +1,4 @@
-#include "autoload_3/data_0208b0f4.h"
+#include "autoload_3/course_tables_rect_entries.h"
 #include "autoload_3/data_0208b320.h"
 #include "main/code_0200c7d4.h"
 #include "main/code_020119e8.h"

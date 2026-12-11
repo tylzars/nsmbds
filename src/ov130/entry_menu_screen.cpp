@@ -5,7 +5,7 @@
 #include "main/code_02010094.h"
 #include "main/code_02012638.h"
 #include "main/screen_transition_process.h"
-#include "main/code_0201f2e0.h"
+#include "main/course_table.h"
 #include "main/g3x_init.h"
 #include "main/minigames_text_screen.h"
 #include "main/code_02024f1c.h"
@@ -55,7 +55,7 @@
 #include "code_02060f04.h"
 #include "code_02061ac4.h"
 #include "code_02067258.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 
 inline EndFadeProcess::~EndFadeProcess() {}
 

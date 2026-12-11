@@ -10,7 +10,7 @@
 #include "autoload_2/code_02045760.h"
 #include "main/code_02021d78.h"
 #include "main/code_0201b518.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/code_02005eb0.h"
 #include "main/code_02007f70.h"
 #include "main/code_02008a6c.h"
@@ -25,7 +25,7 @@
 #include "ov127/matrix_entry.h"
 #include "code_020580c4.h"
 #include "main/code_0200da60.h"
-#include "autoload_2/data_02080304.h"
+#include "autoload_2/sine_table.h"
 #include "code_02066e64.h"
 #include "code_01ffc968.h"
 

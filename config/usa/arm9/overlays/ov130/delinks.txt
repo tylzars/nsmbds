@@ -51,7 +51,7 @@ src/ov130/code_02126290_ov130.cpp:
     .text       start:0x02126290 end:0x02126a38
 
 // provisional: file name and boundaries
-src/ov130/code_021387c8_ov130.cpp:
+src/ov130/value_table_obj_palette.cpp:
     complete
     .data       start:0x021387c8 end:0x02138868
 
@@ -138,7 +138,7 @@ src/ov130/hub_screen.cpp:
     .bss        start:0x0213acbc end:0x0213ace0
 
 // provisional: file name and boundaries
-src/ov130/code_02134e90_ov130.cpp:
+src/ov130/entry_code_menu.cpp:
     complete
     .text       start:0x02134e90 end:0x02135230
     .rodata     start:0x02137cc0 end:0x02137d2c

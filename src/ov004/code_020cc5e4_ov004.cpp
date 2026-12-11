@@ -3,7 +3,7 @@
 #include "autoload_3/data_02085880.h"
 #include "autoload_3/data_02087630.h"
 #include "main/code_02016e98.h"
-#include "ov054/code_0216f614_ov054.h"
+#include "ov054/file_table_slot6_oam_entries.h"
 #include "autoload_3/data_02087650.h"
 #include "main/code_02003bf8.h"
 #include "main/code_02007f70.h"

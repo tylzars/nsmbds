@@ -17,7 +17,7 @@
 #include "ov010/code_020d84ec.h"
 #include "ov010/code_020d775c.h"
 #include "autoload_3/data_02085b10.h"
-#include "autoload_3/data_0208b0f4.h"
+#include "autoload_3/course_tables_rect_entries.h"
 #include "main/code_02025a44.h"
 #include "main/code_02006b64.h"
 #include "main/code_02009560.h"

@@ -77,10 +77,10 @@ gStripBreakValues kind:data(any) addr:0x02189348
 gStripTimerValues kind:data(any) addr:0x0218934c
 gStripSideOffsets kind:data(word[2]) addr:0x02189350
 gMHoleColliderParams kind:data(any) addr:0x02189358
-__sinit_code_02185600_ov098.cpp kind:function(arm,size=0x68) addr:0x02189374 local
-__sinit_code_02186748_ov098.cpp kind:function(arm,size=0x68) addr:0x021893dc local
-.p__sinit_code_02185600_ov098.cpp kind:data(word) addr:0x02189444 local
-.p__sinit_code_02186748_ov098.cpp kind:data(word) addr:0x02189448 local
+__sinit_bulge_curve_block.cpp kind:function(arm,size=0x68) addr:0x02189374 local
+__sinit_hanging_strip_block.cpp kind:function(arm,size=0x68) addr:0x021893dc local
+.p__sinit_bulge_curve_block.cpp kind:data(word) addr:0x02189444 local
+.p__sinit_hanging_strip_block.cpp kind:data(word) addr:0x02189448 local
 @4452 kind:data(any) addr:0x02189460 local
 @4456 kind:data(any) addr:0x02189468 local
 @4454 kind:data(any) addr:0x02189470 local

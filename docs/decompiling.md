@@ -21,7 +21,7 @@ Output -> source rules: docs/matching.md. Compiler versions and flags: docs/comp
   settled carries `// provisional: file name and boundaries`.
 - A .text range starts at a function and is 4-byte aligned at both ends; tools/check_units.py checks every range
   against the functions and the compiled object (run `ninja report` first).
-- A data-only unit has data ranges and no .text (src/ov011/code_0212e6c0.cpp). Edits the unit ranges cannot express
+- A data-only unit has data ranges and no .text (src/ov011/file_table_slot_oam_entries.cpp). Edits the unit ranges cannot express
   go in config/usa/arm9/lcf_edits.txt; tools/lcf_force_active.py lists the kinds.
 - tools/link_check.py says per unit READY, ORDER (functions out of order) or DATA (sections without a range).
   tools/try_link.py links matching units in batches and keeps those that leave the ROM matching;

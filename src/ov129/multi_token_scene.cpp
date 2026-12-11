@@ -9,7 +9,7 @@
 #include "ov129/code_020c7794_ov129.h"
 #include "ov129/code_020c8388_ov129.h"
 #include "ov129/code_020c8630_ov129.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/code_02005eb0.h"
 #include "main/code_02007f70.h"
 #include "main/code_02008a6c.h"

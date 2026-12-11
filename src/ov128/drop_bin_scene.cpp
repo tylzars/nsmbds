@@ -1,10 +1,10 @@
 #include "ov128/code_020cf3d4_ov128.h"
 #include "ov128/drop_bin_scene.h"
-#include "autoload_2/data_02080304.h"
+#include "autoload_2/sine_table.h"
 #include "ov128/code_020d0940_ov128.h"
 #include "ov128/unk_types.h"
 #include "autoload_3/data_0208b4c4.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/code_02005eb0.h"
 #include "main/code_02007f70.h"
 #include "main/code_02023f04.h"
@@ -19,7 +19,7 @@
 #include "code_02063894.h"
 #include "code_02066e64.h"
 #include "code_02067258.h"
-#include "ov128/code_02100cf4_ov128.h"
+#include "ov128/oam_source_entries.h"
 
 const s32 gSeekRowExtent[6] = {0x10, 0x10, 0x10, 0x18, 0x18, 0x18};
 const s32 gIntoBinRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};

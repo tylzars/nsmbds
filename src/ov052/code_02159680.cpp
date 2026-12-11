@@ -10,7 +10,7 @@
 #include "ov000/code_020adc74.h"
 #include "ov000/sub_screen.h"
 #include "ov052/settings_screen.h"
-#include "ov052/code_0215c0b8.h"
+#include "ov052/file_table_slot8_oam_entries.h"
 #include "ov052/unk_types.h"
 #include "code_02066e98.h"
 #include "autoload_2/process_create_delete.h"

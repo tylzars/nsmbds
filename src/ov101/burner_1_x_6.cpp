@@ -12,7 +12,7 @@
 #include "autoload_2/code_02043380.h"
 #include "ov101/unk_types.h"
 #include "autoload_3/data_0208b6e8.h"
-#include "autoload_3/data_0208b0f4.h"
+#include "autoload_3/course_tables_rect_entries.h"
 #include "autoload_2/process_create_delete.h"
 #include "code_02044cc8.h"
 #include "ov000/course_scene.h"

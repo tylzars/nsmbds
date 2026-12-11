@@ -16,7 +16,7 @@
 #include "ov128/code_020c7870_ov128.h"
 #include "ov128/code_020c762c_ov128.h"
 #include "autoload_3/data_0208b4c4.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/code_02005eb0.h"
 #include "main/code_02007f70.h"
 #include "main/code_02008a6c.h"

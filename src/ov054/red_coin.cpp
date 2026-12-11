@@ -2,7 +2,7 @@
 #include "main/code_020119e8.h"
 #include "ov000/reactive_object.h"
 #include "ov010/code_02108bec.h"
-#include "ov054/code_0216ee54_ov054.h"
+#include "ov054/course_intro_digit_oam_entries.h"
 #include "autoload_3/data_02085880.h"
 #include "autoload_3/data_02088b4c.h"
 #include "autoload_3/data_0208af3c.h"

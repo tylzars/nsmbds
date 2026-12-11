@@ -251,47 +251,47 @@ src/ov054/flag_gate.cpp:
     .bss        start:0x0217262c end:0x02172664
 
 // provisional: file name and boundaries
-src/ov054/code_0216e3ac_ov054.cpp:
+src/ov054/row_entries_at_entry_pos.cpp:
     complete
     .data       start:0x0216e3ac end:0x0216e72c
 
 // provisional: file name and boundaries
-src/ov054/code_0216e72c_ov054.cpp:
+src/ov054/world_map_oam_entries.cpp:
     complete
     .data       start:0x0216e72c end:0x0216eb30
 
 // provisional: file name and boundaries
-src/ov054/code_0216eb30_ov054.cpp:
+src/ov054/counter_digit_gauge_cell_oam_entries.cpp:
     complete
     .data       start:0x0216eb30 end:0x0216ee54
 
 // provisional: file name and boundaries
-src/ov054/code_0216ee54_ov054.cpp:
+src/ov054/course_intro_digit_oam_entries.cpp:
     complete
     .data       start:0x0216ee54 end:0x0216f12c
 
 // provisional: file name and boundaries
-src/ov054/code_0216f12c_ov054.cpp:
+src/ov054/world_and_node_kind_decimal_digit_oam_entries.cpp:
     complete
     .data       start:0x0216f12c end:0x0216f614
 
 // provisional: file name and boundaries
-src/ov054/code_0216f614_ov054.cpp:
+src/ov054/file_table_slot6_oam_entries.cpp:
     complete
     .data       start:0x0216f614 end:0x0216f6c4
 
 // provisional: file name and boundaries
-src/ov054/code_0216f6c4_ov054.cpp:
+src/ov054/slide_in_oam_source_entries.cpp:
     complete
     .data       start:0x0216f6c4 end:0x0216f6e8
 
 // provisional: file name and boundaries
-src/ov054/code_0216f6e8_ov054.cpp:
+src/ov054/time_up_text_entries.cpp:
     complete
     .data       start:0x0216f6e8 end:0x0216f70c
 
 // provisional: file name and boundaries
-src/ov054/code_0216f70c_ov054.cpp:
+src/ov054/file_table_slot_image_oam_entries.cpp:
     complete
     .data       start:0x0216f70c end:0x0216ff58
 

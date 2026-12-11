@@ -6,7 +6,7 @@
 #include "ov127/matrix_entry.h"
 #include "ov128/value_table_scene.h"
 #include "ov128/code_020ba9ac_ov128.h"
-#include "ov128/code_02100cf4_ov128.h"
+#include "ov128/oam_source_entries.h"
 
 s16 gStatus;
 s32 gSlotCountLimit = 5;

@@ -5,7 +5,7 @@
     .bss        start:0x02148c40 end:0x02148c40 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov043/code_02146c60_ov043.cpp:
+src/ov043/pot_koopa_jr.cpp:
     complete
     .text       start:0x02146c60 end:0x021489b0
     .rodata     start:0x021489b0 end:0x02148aac

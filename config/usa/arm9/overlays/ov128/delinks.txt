@@ -72,7 +72,7 @@ src/ov128/code_020c4298_ov128.cpp:
     .bss        start:0x02104dd4 end:0x02105b0c
 
 // provisional: file name and boundaries
-src/ov128/code_020fdfc0_ov128.cpp:
+src/ov128/value_table_sub_obj_palette_compressed_halfwords.cpp:
     complete
     .data       start:0x020fdfc0 end:0x020fe3b8
 
@@ -236,7 +236,7 @@ src/ov128/dragged_actor_scene.cpp:
     .data       start:0x021009ec end:0x02100ae8
 
 // provisional: file name and boundaries
-src/ov128/code_020f7968_ov128.cpp:
+src/ov128/climb_scene.cpp:
     complete
     .text       start:0x020f7968 end:0x020fb2a8
     .init       start:0x020fdbcc end:0x020fdd98
@@ -246,121 +246,121 @@ src/ov128/code_020f7968_ov128.cpp:
     .bss        start:0x02106594 end:0x0210661c
 
 // provisional: file name and boundaries
-src/ov128/code_02100cf4_ov128.cpp:
+src/ov128/oam_source_entries.cpp:
     complete
     .data       start:0x02100cf4 end:0x02100e44
 
 // provisional: file name and boundaries
-src/ov128/code_02100e44_ov128.cpp:
+src/ov128/value_table_scene_oam_entries.cpp:
     complete
     .data       start:0x02100e44 end:0x02101214
 
 // provisional: file name and boundaries
-src/ov128/code_02101214_ov128.cpp:
+src/ov128/value_table_scene_scaled_oam_entries.cpp:
     complete
     .data       start:0x02101214 end:0x0210123c
 
 // provisional: file name and boundaries
-src/ov128/code_0210123c_ov128.cpp:
+src/ov128/shot_scene_catcher_oam_entries.cpp:
     complete
     .data       start:0x0210123c end:0x02101260
 
 // provisional: file name and boundaries
-src/ov128/code_02101260_ov128.cpp:
+src/ov128/shot_scene_burst_image_entries.cpp:
     complete
     .data       start:0x02101260 end:0x021012c4
 
 // provisional: file name and boundaries
-src/ov128/code_021012c4_ov128.cpp:
+src/ov128/piece_zone_scene_oam_entries.cpp:
     complete
     .data       start:0x021012c4 end:0x02101508
 
 // provisional: file name and boundaries
-src/ov128/code_02101508_ov128.cpp:
+src/ov128/jump_scene_oam_entries.cpp:
     complete
     .data       start:0x02101508 end:0x0210152c
 
 // provisional: file name and boundaries
-src/ov128/code_0210152c_ov128.cpp:
+src/ov128/ribbon_scene_image_entries.cpp:
     complete
     .data       start:0x0210152c end:0x02101544
 
 // provisional: file name and boundaries
-src/ov128/code_02101544_ov128.cpp:
+src/ov128/ribbon_scene_oam_entries.cpp:
     complete
     .data       start:0x02101544 end:0x02101558
 
 // provisional: file name and boundaries
-src/ov128/code_02101558_ov128.cpp:
+src/ov128/ribbon_scene_side_blink_oam_entries.cpp:
     complete
     .data       start:0x02101558 end:0x02101564
 
 // provisional: file name and boundaries
-src/ov128/code_02101564_ov128.cpp:
+src/ov128/dasher_image_entries.cpp:
     complete
     .data       start:0x02101564 end:0x0210245c
 
 // provisional: file name and boundaries
-src/ov128/code_0210245c_ov128.cpp:
+src/ov128/roamer_trap_scene_dasher_end_pose_images.cpp:
     complete
     .data       start:0x0210245c end:0x02102e08
 
 // provisional: file name and boundaries
-src/ov128/code_02102e08_ov128.cpp:
+src/ov128/attempts_remaining_entries.cpp:
     complete
     .data       start:0x02102e08 end:0x02102e74
 
 // provisional: file name and boundaries
-src/ov128/code_02102e74_ov128.cpp:
+src/ov128/shot_scene_target_oam_entries.cpp:
     complete
     .data       start:0x02102e74 end:0x02102e9c
 
 // provisional: file name and boundaries
-src/ov128/code_02102e9c_ov128.cpp:
+src/ov128/digit_glyph_entries.cpp:
     complete
     .data       start:0x02102e9c end:0x02103178
 
 // provisional: file name and boundaries
-src/ov128/code_02103178_ov128.cpp:
+src/ov128/shot_scene_shot_oam_entries.cpp:
     complete
     .data       start:0x02103178 end:0x02103184
 
 // provisional: file name and boundaries
-src/ov128/code_02103184_ov128.cpp:
+src/ov128/thrown_shot_piece_frame_entries.cpp:
     complete
     .data       start:0x02103184 end:0x02104130
 
 // provisional: file name and boundaries
-src/ov128/code_02104130_ov128.cpp:
+src/ov128/ball_scene_not_upper_piece_entries.cpp:
     complete
     .data       start:0x02104130 end:0x02104144
 
 // provisional: file name and boundaries
-src/ov128/code_02104144_ov128.cpp:
+src/ov128/ball_scene_drifter_particle_images.cpp:
     complete
     .data       start:0x02104144 end:0x0210418c
 
 // provisional: file name and boundaries
-src/ov128/code_0210418c_ov128.cpp:
+src/ov128/ball_scene_decor_entries.cpp:
     complete
     .data       start:0x0210418c end:0x02104224
 
 // provisional: file name and boundaries
-src/ov128/code_02104224_ov128.cpp:
+src/ov128/ball_scene_ball_progress_and_fixed_decor_entries.cpp:
     complete
     .data       start:0x02104224 end:0x021042c0
 
 // provisional: file name and boundaries
-src/ov128/code_021042c0_ov128.cpp:
+src/ov128/lane_bridge_scene_wrong_figure_images.cpp:
     complete
     .data       start:0x021042c0 end:0x02104328
 
 // provisional: file name and boundaries
-src/ov128/code_02104328_ov128.cpp:
+src/ov128/lane_bridge_scene_particle_entries.cpp:
     complete
     .data       start:0x02104328 end:0x02104358
 
 // provisional: file name and boundaries
-src/ov128/code_02104358_ov128.cpp:
+src/ov128/shot_scene_rocker_oam_entries.cpp:
     complete
     .data       start:0x02104358 end:0x02104364

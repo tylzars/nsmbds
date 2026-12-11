@@ -17,7 +17,7 @@
 #include "ov010/code_021031b4.h"
 #include "ov010/code_020ff85c.h"
 #include "autoload_3/data_02088b4c.h"
-#include "autoload_3/data_0208b0f4.h"
+#include "autoload_3/course_tables_rect_entries.h"
 #include "autoload_3/data_0208b320.h"
 #include "autoload_3/data_02087650.h"
 #include "main/screen_transition.h"

@@ -1,4 +1,4 @@
-#include "autoload_2/data_02080304.h"
+#include "autoload_2/sine_table.h"
 #include "ov127/code_0209c96c_ov127.h"
 #include "ov127/code_0209b898_ov127.h"
 #include "ov127/code_0209af60_ov127.h"
@@ -8,7 +8,7 @@
 #include "main/code_02010094.h"
 #include "registers.h"
 #include "ov127/unk_types.h"
-#include "ov127/code_020a9140_ov127.h"
+#include "ov127/touch_button_kind_chars.h"
 #include "main/code_02025f50.h"
 #include "autoload_2/vector.h"
 #include "main/code_02022a50.h"
@@ -22,7 +22,7 @@
 #include "main/code_020a0edc.h"
 #include "fixed12.h"
 #include "ov130/window_fade.h"
-#include "ov128/code_02100cf4_ov128.h"
+#include "ov128/oam_source_entries.h"
 
 inline TouchButtonFn TouchButton::GetAdvanceFramesThenSlideAndRockFunc() {
     return &TouchButton::AdvanceFramesThenSlideAndRock;

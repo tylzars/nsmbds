@@ -13,7 +13,7 @@
 #include "main/code_0200c7d4.h"
 #include "autoload_2/code_02043380.h"
 #include "code_02066e64.h"
-#include "autoload_2/data_02080304.h"
+#include "autoload_2/sine_table.h"
 #include "ov129/code_020e7774_ov129.h"
 #include "main/code_0200e73c.h"
 #include "main/code_0201b518.h"
@@ -22,7 +22,7 @@
 #include "main/code_02010094.h"
 #include "ov129/code_020b9e04_ov129.h"
 #include "code_0206320c.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/minigames_text_screen.h"
 #include "ov127/matrix_entry.h"
 

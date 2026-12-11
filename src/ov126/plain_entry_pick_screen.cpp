@@ -2,7 +2,7 @@
 #include "main/code_02009560.h"
 #include "main/code_02022a50.h"
 #include "main/code_02008a6c.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/unk_types.h"
 #include "ov126/unk_types.h"
 #include "ov130/code_021226e0_ov130.h"

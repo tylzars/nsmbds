@@ -1,6 +1,6 @@
 #include "main/code_020119e8.h"
 #include "autoload_3/data_02088b4c.h"
-#include "autoload_3/data_0208b0f4.h"
+#include "autoload_3/course_tables_rect_entries.h"
 #include "main/code_02025a44.h"
 #include "ov000/tile_contact_find.h"
 #include "main/frame_counter.h"

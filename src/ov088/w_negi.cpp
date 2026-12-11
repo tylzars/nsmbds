@@ -1,4 +1,4 @@
-#include "ov088/code_02180c78_ov088.h"
+#include "ov088/quad_drawer.h"
 #include "registers.h"
 #include "ov000/reactive_object.h"
 #include "ov000/code_020a3e04.h"

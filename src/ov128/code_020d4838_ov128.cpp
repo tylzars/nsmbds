@@ -4,7 +4,7 @@
 #include "ov128/code_020d7e28_ov128.h"
 #include "ov128/code_020d7220_ov128.h"
 #include "ov128/code_020d5da8_ov128.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/code_02007f70.h"
 #include "registers.h"
 #include "code_02061d7c.h"

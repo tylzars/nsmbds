@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0201f2e0.h"
+#include "main/course_table.h"
 #include "ov130/code_02124a70_ov130.h"
 
 // code_0211bcc0_ov129

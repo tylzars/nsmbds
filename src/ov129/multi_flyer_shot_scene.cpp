@@ -13,7 +13,7 @@
 #include "ov129/code_020e7774_ov129.h"
 #include "main/textured_strip.h"
 #include "autoload_2/code_02043380.h"
-#include "autoload_2/data_02080304.h"
+#include "autoload_2/sine_table.h"
 #include "ov129/code_020f4dec_ov129.h"
 #include "registers.h"
 #include "main/code_02007f70.h"
@@ -24,7 +24,7 @@
 #include "main/code_02013c00.h"
 #include "ov129/code_020ee0fc_ov129.h"
 #include "main/code_02010094.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "ov127/matrix_entry.h"
 
 static inline s32 func_ov129_020f4128_inline1(s32 touchRecordIndex) {

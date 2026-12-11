@@ -5,7 +5,7 @@
     .bss        start:0x0212f8e0 end:0x0212f900 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov011/code_0212e6c0.cpp:
+src/ov011/file_table_slot_oam_entries.cpp:
     complete
     .data       start:0x0212e6c0 end:0x0212f714
 
@@ -16,7 +16,7 @@ src/ov011/slot_player_state.cpp:
     .data       start:0x0212f714 end:0x0212f850
 
 // provisional: file name and boundaries
-src/ov011/code_0212e214.cpp:
+src/ov011/slot_player_facing_power_acceleration.cpp:
     complete
     .rodata     start:0x0212e214 end:0x0212e524
 

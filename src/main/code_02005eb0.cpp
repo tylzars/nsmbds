@@ -7,7 +7,7 @@
 #include "main/code_02025a44.h"
 #include "main/code_02025f18.h"
 #include "main/code_02006b64.h"
-#include "main/code_0201f2e0.h"
+#include "main/course_table.h"
 #include "autoload_2/vector.h"
 #include "main/code_02005230.h"
 #include "main/screen_transition.h"

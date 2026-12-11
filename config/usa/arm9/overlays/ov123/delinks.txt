@@ -6,7 +6,7 @@
     .bss        start:0x0218f7a0 end:0x0218f840 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov123/code_0218c7c0_ov123.cpp:
+src/ov123/child_block_parent.cpp:
     complete
     .text       start:0x0218c7c0 end:0x0218d7ec
     .init       start:0x0218f144 end:0x0218f274

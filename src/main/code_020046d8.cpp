@@ -14,7 +14,7 @@
 #include "main/code_02008a6c.h"
 #include "main/code_02009560.h"
 #include "main/code_020148b4.h"
-#include "main/code_0201f2e0.h"
+#include "main/course_table.h"
 #include "code_02060d30.h"
 #include "code_02060e38.h"
 #include "code_02061d7c.h"

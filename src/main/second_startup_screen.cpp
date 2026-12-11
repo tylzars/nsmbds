@@ -13,7 +13,7 @@
 #include "ov001/unk_types.h"
 #include "main/code_02025f50.h"
 #include "registers.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/code_02005230.h"
 #include "main/code_02005eb0.h"
 #include "main/screen_transition.h"

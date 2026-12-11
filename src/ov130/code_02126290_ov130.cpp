@@ -5,7 +5,7 @@
 #include "main/code_02010094.h"
 #include "main/code_02012638.h"
 #include "main/screen_transition_process.h"
-#include "main/code_0201f2e0.h"
+#include "main/course_table.h"
 #include "main/g3x_init.h"
 #include "main/minigames_text_screen.h"
 #include "main/code_02024f1c.h"

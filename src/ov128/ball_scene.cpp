@@ -1,4 +1,4 @@
-#include "autoload_2/data_02080304.h"
+#include "autoload_2/sine_table.h"
 #include "ov128/unk_types.h"
 #include "ov128/ball_scene.h"
 #include "ov128/code_020eeeec_ov128.h"
@@ -12,7 +12,7 @@
 #include "ov128/code_020ef914_ov128.h"
 #include "autoload_3/data_0208b4c4.h"
 #include "autoload_3/data_0208b6e8.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "autoload_2/code_02045760.h"
 #include "main/code_02005eb0.h"
 #include "main/code_02007f70.h"
@@ -32,7 +32,7 @@
 #include "code_020580c4.h"
 #include "code_02067258.h"
 #include "code_01ffc968.h"
-#include "ov128/code_02100cf4_ov128.h"
+#include "ov128/oam_source_entries.h"
 
 static inline void func_ov128_020efb20_inline(void *dest, u16 value, u32 size) {
     MIi_CpuClear16(value, dest, size);

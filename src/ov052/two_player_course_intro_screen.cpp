@@ -1,7 +1,7 @@
 #include "ov052/two_player_course_intro_screen.h"
 #include "autoload_3/data_02085880.h"
 #include "autoload_3/data_02085c24.h"
-#include "autoload_3/data_0208b0f4.h"
+#include "autoload_3/course_tables_rect_entries.h"
 #include "main/code_02025a44.h"
 #include "main/code_02009560.h"
 #include "main/code_02010094.h"
@@ -21,7 +21,7 @@
 #include "code_02063894.h"
 #include "code_02060d78.h"
 #include "code_02060f04.h"
-#include "ov052/code_0215c3d4.h"
+#include "ov052/file_table_slot3_oam_entries.h"
 
 ProcessKind gTwoPlayerCourseIntroScreenKind = {CreateTwoPlayerCourseIntroScreen, 0xf, 0x16};
 u16 gBackgroundPalette[2];

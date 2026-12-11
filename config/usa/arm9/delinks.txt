@@ -28,7 +28,7 @@ src/main/asm_02000934.s:
     .text       start:0x02000934 end:0x02000a58
 
 // provisional: file name and boundaries
-src/main/code_02000a58.cpp:
+src/main/autoload_callback.cpp:
     complete
     .text       start:0x02000a58 end:0x02000a5c
 
@@ -74,7 +74,7 @@ src/main/code_02003000.cpp:
     .data       start:0x020391e0 end:0x02039210
 
 // provisional: file name and boundaries
-src/main/code_02003190.cpp:
+src/main/vector_rotation_plane_vector_destructors.cpp:
     complete
     .text       start:0x02003190 end:0x020031f0
 
@@ -168,7 +168,7 @@ src/main/code_02009560.cpp:
     .rodata     start:0x020262d0 end:0x020262ec
 
 // provisional: file name and boundaries
-src/main/code_02025a7c.cpp:
+src/main/file_system_loaded_overlays.cpp:
     complete
     .init       start:0x02025a7c end:0x02025a80
     .ctor       start:0x02039174 end:0x02039178
@@ -393,7 +393,7 @@ src/main/code_0201ec88.cpp:
     .rodata     start:0x02026bb4 end:0x02026c70
 
 // provisional: file name and boundaries
-src/main/code_0201f2e0.cpp:
+src/main/course_table.cpp:
     complete
     .text       start:0x0201f2e0 end:0x0201fb30
     .data       start:0x0203c83c end:0x0203cf28

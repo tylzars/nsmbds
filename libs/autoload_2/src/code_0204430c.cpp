@@ -12,7 +12,7 @@
 #include "code_0205339c.h"
 #include "code_0206c170.h"
 #include "code_01ffbc3c.h"
-#include "autoload_2/data_02080304.h"
+#include "autoload_2/sine_table.h"
 
 extern "C" {
 

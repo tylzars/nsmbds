@@ -9,7 +9,7 @@
 #include "code_0204f4e0.h"
 #include "code_01ffbbe0.h"
 #include "code_01ffbc3c.h"
-#include "autoload_2/data_02080304.h"
+#include "autoload_2/sine_table.h"
 
 void (*data_02085324[2])(s32 a, s32 b, s32 c, s32 d) = {SPLUtil_DrawXYPlane, SPLUtil_DrawXZPlane};
 void (*data_0208532c[3])(s32 a, s32 b, MtxFx43 *c) = {SPLUtil_RotateY, SPLUtil_RotateXYZ,

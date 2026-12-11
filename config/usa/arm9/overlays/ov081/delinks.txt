@@ -5,7 +5,7 @@
     .bss        start:0x0217b9c0 end:0x0217b9c0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov081/code_021799c0_ov081.cpp:
+src/ov081/pakkun_with_bubble.cpp:
     complete
     .text       start:0x021799c0 end:0x0217a7c4
     .rodata     start:0x0217b638 end:0x0217b66c

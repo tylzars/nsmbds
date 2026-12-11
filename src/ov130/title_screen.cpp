@@ -15,7 +15,7 @@
 #include "code_02044cc8.h"
 #include "autoload_3/data_02087630.h"
 #include "main/code_02010094.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/code_02025f50.h"
 #include "autoload_2/process_create_delete.h"
 #include "autoload_3/data_02087650.h"

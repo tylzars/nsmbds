@@ -13,7 +13,7 @@
 #include "main/code_020204d0.h"
 #include "ov010/code_020cd7e0.h"
 #include "ov010/transient.h"
-#include "ov052/code_0215c438.h"
+#include "ov052/slot_value_digit_oam_entries.h"
 
 static inline s32 func_ov010_020e51c8_inline(s32 slot) {
     return gViewLeft[slot];

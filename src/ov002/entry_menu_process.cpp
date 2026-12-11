@@ -3,7 +3,7 @@
 #include "main/code_02006b64.h"
 #include "main/file_slot.h"
 #include "main/code_02012638.h"
-#include "main/code_0201f2e0.h"
+#include "main/course_table.h"
 #include "main/textured_strip.h"
 #include "main/minigames_text_screen.h"
 #include "main/code_02009560.h"

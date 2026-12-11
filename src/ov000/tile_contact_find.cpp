@@ -1,4 +1,4 @@
-#include "autoload_3/data_0208b0f4.h"
+#include "autoload_3/course_tables_rect_entries.h"
 #include "ov011/slot_player_state.h"
 #include "ov000/tile_contact_find.h"
 #include "ov000/code_020a9c8c.h"

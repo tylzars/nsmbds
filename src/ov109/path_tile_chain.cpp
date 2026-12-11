@@ -13,7 +13,7 @@
 #include "ov000/reactive_object.h"
 #include "ov000/code_020af0cc.h"
 #include "ov109/unk_types.h"
-#include "autoload_3/data_0208b0f4.h"
+#include "autoload_3/course_tables_rect_entries.h"
 #include "main/code_0201cd7c.h"
 #include "ov000/code_020b2408.h"
 #include "code_02044cc8.h"

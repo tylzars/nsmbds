@@ -4,7 +4,7 @@
 #include "main/code_02025f50.h"
 #include "ov129/code_020b9e04_ov129.h"
 #include "ov129/unk_types.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/code_02008a6c.h"
 #include "main/minigames_text_screen.h"
 #include "main/unk_types.h"

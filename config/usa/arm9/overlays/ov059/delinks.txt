@@ -4,7 +4,7 @@
     .bss        start:0x02174ac0 end:0x02174ac0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov059/code_021726c0_ov059.cpp:
+src/ov059/wave_quad_drawer.cpp:
     complete
     .text       start:0x021726c0 end:0x02172dd4
 

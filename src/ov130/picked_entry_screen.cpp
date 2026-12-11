@@ -33,7 +33,7 @@
 #include "main/code_0200da60.h"
 #include "autoload_3/data_0208b4c4.h"
 #include "main/code_02010094.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/code_02018220.h"
 #include "code_02060d78.h"

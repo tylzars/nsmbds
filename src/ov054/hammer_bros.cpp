@@ -5,7 +5,7 @@
 #include "ov010/code_02108bec.h"
 #include "ov054/code_0215e238_ov054.h"
 #include "autoload_3/data_0208b6e8.h"
-#include "autoload_3/data_0208b0f4.h"
+#include "autoload_3/course_tables_rect_entries.h"
 #include "autoload_3/data_02085a04.h"
 #include "main/code_02025a44.h"
 #include "autoload_2/process_create_delete.h"

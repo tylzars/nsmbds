@@ -16,7 +16,7 @@
 #include "autoload_3/data_02087650.h"
 #include "main/code_02025a44.h"
 #include "main/code_02009560.h"
-#include "ov054/code_0216e3ac_ov054.h"
+#include "ov054/row_entries_at_entry_pos.h"
 #include "main/code_02003bf8.h"
 #include "main/code_02005230.h"
 #include "main/code_02005eb0.h"

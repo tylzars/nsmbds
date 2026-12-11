@@ -19,7 +19,7 @@
 #include "main/screen_transition_process.h"
 #include "main/code_02016e98.h"
 #include "main/code_0201e64c.h"
-#include "main/code_0201f2e0.h"
+#include "main/course_table.h"
 #include "main/code_020204d0.h"
 #include "main/unk_types.h"
 #include "ov000/tile_map_view_display_layers.h"

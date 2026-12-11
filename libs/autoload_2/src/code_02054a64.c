@@ -4,7 +4,7 @@
 #include "code_01ffb79c.h"
 #include "code_0205339c.h"
 #include "code_02055710.h"
-#include "autoload_2/data_02080304.h"
+#include "autoload_2/sine_table.h"
 
 const Vec3s16 data_02080294 = {0, 0x1000, 0};
 

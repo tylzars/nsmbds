@@ -28,7 +28,7 @@
 #include "main/unk_types.h"
 #include "ov000/code_020a0500.h"
 #include "ov000/sub_screen.h"
-#include "ov052/code_0215b85c.h"
+#include "ov052/settings_screen_oam_entries.h"
 #include "autoload_2/process_create_delete.h"
 #include "overlay_ids.h"
 #include "registers.h"

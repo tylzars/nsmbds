@@ -16,7 +16,7 @@
 #include "code_02097ed8.h"
 
 extern Unk02097edc *mbrsp;
-#include "main/code_02000a58.h"
+#include "main/autoload_callback.h"
 #include "autoload_3/data_02097ec8.h"
 #include "autoload_3/data_02097ecc.h"
 #include "code_02077340.h"

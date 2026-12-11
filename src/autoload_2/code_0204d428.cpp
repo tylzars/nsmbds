@@ -1,5 +1,5 @@
 #include "autoload_2/process_create_delete.h"
-#include "main/code_0201f2e0.h"
+#include "main/course_table.h"
 #include "main/second_startup_screen.h"
 #include "code_02066e98.h"
 #include "code_02044cc8.h"

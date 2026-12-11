@@ -11,7 +11,7 @@
 #include "ov128/code_020f48e4_ov128.h"
 #include "ov128/code_020f4f64_ov128.h"
 #include "main/code_02010094.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/code_02007f70.h"
 #include "main/code_02008a6c.h"
 #include "main/code_0200da60.h"
@@ -25,7 +25,7 @@
 #include "code_02063894.h"
 #include "code_02066e64.h"
 #include "code_02067258.h"
-#include "ov128/code_02100cf4_ov128.h"
+#include "ov128/oam_source_entries.h"
 
 static inline void func_ov128_020efb20_inline(void *dest, u16 value, u32 size) {
     MIi_CpuClear16(value, dest, size);

@@ -96,7 +96,7 @@ src/autoload_3/data_02085b10.cpp:
     .bss        start:0x02085b10 end:0x02085bc0
 
 // provisional: file name and boundaries
-src/autoload_3/data_0208b0f4.cpp:
+src/autoload_3/course_tables_rect_entries.cpp:
     complete
     .bss        start:0x0208b0f4 end:0x0208b320
 
@@ -221,7 +221,7 @@ src/autoload_3/data_02085a6c.cpp:
     .bss        start:0x02085a6c end:0x02085a70
 
 // provisional: file name and boundaries
-src/autoload_3/data_0208b584.cpp:
+src/autoload_3/bg_scroll_dispcnt_fades_scene_hooks.cpp:
     complete
     .bss        start:0x0208b584 end:0x0208b5e8
 

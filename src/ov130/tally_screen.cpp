@@ -32,7 +32,7 @@
 #include "code_02063894.h"
 #include "ov130/code_0212d688_ov130.h"
 #include "autoload_3/data_0208b4c4.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/code_02025f50.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/code_02005eb0.h"

@@ -8,7 +8,7 @@
 #include "ov127/code_020a4f6c_ov127.h"
 #include "main/code_020030d8.h"
 #include "main/sub_oam.h"
-#include "main/code_0201f2e0.h"
+#include "main/course_table.h"
 #include "main/code_02022a50.h"
 #include "main/file_slot.h"
 #include "main/code_020a0edc.h"

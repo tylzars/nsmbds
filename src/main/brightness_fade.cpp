@@ -13,7 +13,7 @@
 #include "code_020624c8.h"
 #include "registers.h"
 #include "autoload_3/data_0208b580.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/code_02008a6c.h"
 
 #pragma thumb on

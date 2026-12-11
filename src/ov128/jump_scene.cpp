@@ -1,5 +1,5 @@
 #include "ov128/jump_scene.h"
-#include "autoload_2/data_02080304.h"
+#include "autoload_2/sine_table.h"
 #include "ov128/unk_types.h"
 #include "ov128/code_020d8894_ov128.h"
 #include "ov128/code_020d4838_ov128.h"
@@ -7,7 +7,7 @@
 #include "ov128/code_020d7e28_ov128.h"
 #include "ov128/code_020d7220_ov128.h"
 #include "ov128/code_020d5da8_ov128.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/code_02007f70.h"
 #include "main/code_02010094.h"
 #include "main/code_02021d78.h"
@@ -25,7 +25,7 @@
 #include "code_020580c4.h"
 #include "code_02067258.h"
 #include "code_01ffc968.h"
-#include "ov128/code_02100cf4_ov128.h"
+#include "ov128/oam_source_entries.h"
 
 static inline BOOL func_ov128_020d5e14_inline() {
     return gConnectionState != 8 || gConnectionStep == 0;

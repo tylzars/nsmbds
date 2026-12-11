@@ -9,13 +9,13 @@
 #include "ov010/code_020fad9c.h"
 #include "ov010/code_020fc2b4.h"
 #include "ov010/code_02108bec.h"
-#include "ov054/code_0216f6c4_ov054.h"
+#include "ov054/slide_in_oam_source_entries.h"
 #include "ov010/round_banner.h"
 #include "main/code_02006b64.h"
 #include "autoload_3/data_02088b4c.h"
 #include "ov000/world_object.h"
 #include "ov000/course_scene.h"
-#include "ov052/code_0215c438.h"
+#include "ov052/slot_value_digit_oam_entries.h"
 
 static inline BOOL func_ov010_020fc2b4_inline(void) {
     return gLinkSessionKind != 0;

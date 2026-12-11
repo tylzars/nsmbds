@@ -1,5 +1,5 @@
 #include "main/code_02023acc.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/code_020046d8.h"
 #include "main/code_02007f70.h"
 #include "main/g3x_init.h"

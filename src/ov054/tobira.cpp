@@ -1,6 +1,6 @@
 #include "ov054/tobira.h"
 #include "autoload_3/data_0208b6e8.h"
-#include "autoload_3/data_0208b0f4.h"
+#include "autoload_3/course_tables_rect_entries.h"
 #include "main/code_02009560.h"
 #include "main/code_020119e8.h"
 #include "code_0205a340.h"

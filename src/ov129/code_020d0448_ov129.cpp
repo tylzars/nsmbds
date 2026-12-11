@@ -1,4 +1,4 @@
-#include "ov129/code_020ccd94_ov129.h"
+#include "ov129/multi_climb_scene.h"
 #include "main/code_02003bf8.h"
 #include "main/nameplate_screen.h"
 #include "code_02060f04.h"
@@ -11,7 +11,7 @@
 #include "code_02067258.h"
 #include "registers.h"
 #include "ov129/unk_types.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/code_02007f70.h"
 
 s32 MultiClimbScene::TryInitOnCreate() {

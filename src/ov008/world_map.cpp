@@ -1,4 +1,4 @@
-#include "ov054/code_0216e72c_ov054.h"
+#include "ov054/world_map_oam_entries.h"
 #include "ov008/code_020d9dc8.h"
 #include "ov008/code_020d8a0c.h"
 #include "ov008/code_020d81d8.h"

@@ -4,7 +4,7 @@
 #include "ov129/code_02101a74_ov129.h"
 #include "ov129/data_ov129.h"
 #include "main/code_02010094.h"
-#include "autoload_3/data_0208b584.h"
+#include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/code_02007f70.h"
 #include "main/code_0200da60.h"
 #include "main/unk_types.h"

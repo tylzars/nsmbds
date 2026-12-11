@@ -1397,7 +1397,7 @@ _Z21CreateNameplateScreenv kind:function(arm,size=0x2c) addr:0x0202584c
 @EX@02080104 kind:data(word[3]) addr:0x02025a2c
 @EX@020801c4 kind:data(word[3]) addr:0x02025a38
 __sinit_code_02006b64.cpp kind:function(arm,size=0x38) addr:0x02025a44 local
-__sinit_code_02025a7c.cpp kind:function(arm,size=0x4) addr:0x02025a7c local
+__sinit_file_system_loaded_overlays.cpp kind:function(arm,size=0x4) addr:0x02025a7c local
 __sinit_file_slot.cpp kind:function(arm,size=0x88) addr:0x02025a80 local
 __sinit_input_repeat.cpp kind:function(arm,size=0x4) addr:0x02025b08 local
 __sinit_main_oam.cpp kind:function(arm,size=0x50) addr:0x02025b0c local
@@ -1456,7 +1456,7 @@ gMenuCommonArchiveMemory kind:data(any) addr:0x02026ce0
 gMessageCommonArchiveMemory kind:data(any) addr:0x0203267c
 data_02037450 kind:data(any) addr:0x02037450
 __sinit__ kind:data(word) addr:0x02039170
-.p__sinit_code_02025a7c.cpp kind:data(word) addr:0x02039174 local
+.p__sinit_file_system_loaded_overlays.cpp kind:data(word) addr:0x02039174 local
 .p__sinit_file_slot.cpp kind:data(word) addr:0x02039178 local
 .p__sinit_input_repeat.cpp kind:data(word) addr:0x0203917c local
 .p__sinit_main_oam.cpp kind:data(word) addr:0x02039180 local

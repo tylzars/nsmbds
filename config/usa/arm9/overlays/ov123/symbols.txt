@@ -53,9 +53,9 @@ gChildBlockQuarterImageIndices kind:data(any) addr:0x0218f12c
 gChildBlockCycleImageIndices kind:data(any) addr:0x0218f130
 gChildBlockPlainImageIndices kind:data(any) addr:0x0218f134
 gChildBlockAlternateImageIndices kind:data(any) addr:0x0218f13c
-__sinit_code_0218c7c0_ov123.cpp kind:function(arm,size=0x130) addr:0x0218f144 local
+__sinit_child_block_parent.cpp kind:function(arm,size=0x130) addr:0x0218f144 local
 __sinit_child_block.cpp kind:function(arm,size=0x110) addr:0x0218f274 local
-.p__sinit_code_0218c7c0_ov123.cpp kind:data(word) addr:0x0218f384 local
+.p__sinit_child_block_parent.cpp kind:data(word) addr:0x0218f384 local
 .p__sinit_child_block.cpp kind:data(word) addr:0x0218f388 local
 @3947 kind:data(any) addr:0x0218f3a0 local
 @3963 kind:data(any) addr:0x0218f3a8 local

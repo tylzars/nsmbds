@@ -5,7 +5,7 @@
 #include "ov010/code_02108bec.h"
 #include "main/code_020119e8.h"
 #include "autoload_3/data_02085b10.h"
-#include "autoload_3/data_0208b0f4.h"
+#include "autoload_3/course_tables_rect_entries.h"
 #include "main/code_02025a44.h"
 #include "ov000/code_020adc74.h"
 #include "ov010/code_020db4c0.h"
