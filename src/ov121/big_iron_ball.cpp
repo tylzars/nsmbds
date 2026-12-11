@@ -160,7 +160,7 @@ BOOL ResolveBigIronBallContact(Collider *selfCollider, Collider *otherCollider) 
     }
     if (otherObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         u8 rightOfOther = ball->IsRightOfOther(otherObject);
-        if ((otherCollider->mParams.mSecondCategoryMask & 0x400) != 0 ||
+        if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING) != 0 ||
             otherObject->mKindNumber == PROCESS_KIND_BIG_IRON_BALL ||
             otherObject->mKindNumber == PROCESS_KIND_IRON_BALL) {
             if (otherObject->mKindNumber == PROCESS_KIND_BIG_IRON_BALL) {
@@ -232,7 +232,7 @@ s32 BigIronBall::TryInitOnCreate() {
     mCollider.mParams.mOffsetY = mColliderY;
     mCollider.mParams.mHalfWidth = mColliderExtentX;
     mCollider.mParams.mHalfHeight = mColliderExtentY;
-    mCollider.mShapeKind = 1;
+    mCollider.mShapeKind = COLLIDER_SHAPE_KIND_CENTER_DISTANCE;
     mCollider.AddToColliderList();
     mMainTileContact.SetBoundsFromObject(this, &gBigIronBallTopBounds, &gBigIronBallUndersideBounds,
                                          &gBigIronBallSideBounds, NULL);

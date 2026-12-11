@@ -1771,21 +1771,21 @@ void BossPackun::UpdateBlink() {
 void BossPackun::PlaceAndAddFirstBounds(s32 horizontalOffset, s32 verticalOffset, s16 rotation) {
     mFirstBounds.SetupFromArgs(this, horizontalOffset, verticalOffset + (mBoundsAnchorPos.y - mPos.y), -0x1000, 0x10000,
                                -0x10000, rotation, 0, NULL);
-    mFirstBounds.mLineFlags = 0x200;
+    mFirstBounds.mLineFlags = POINT_LINE_FLAG_GROUP_ONE_ONLY;
     mFirstBounds.AddToList();
 }
 
 void BossPackun::PlaceAndAddSecondBounds(s32 horizontalOffset, s32 verticalOffset, s16 rotation) {
     mSecondBounds.SetupFromArgs(this, horizontalOffset, verticalOffset + (mBoundsAnchorPos.y - mPos.y), -0x1000,
                                 0x10000, -0x10000, rotation, 0, NULL);
-    mSecondBounds.mLineFlags = 0x200;
+    mSecondBounds.mLineFlags = POINT_LINE_FLAG_GROUP_ONE_ONLY;
     mSecondBounds.AddToList();
 }
 
 void BossPackun::PlaceAndAddMiddleBounds(s32 horizontalOffset, s32 verticalOffset) {
     mMiddleBounds.SetupFromArgs(this, horizontalOffset, verticalOffset + (mBoundsAnchorPos.y - mPos.y), -0x1000, 0xe000,
                                 -0xe000, 0, 0, NULL);
-    mMiddleBounds.mLineFlags = 0x200;
+    mMiddleBounds.mLineFlags = POINT_LINE_FLAG_GROUP_ONE_ONLY;
     mMiddleBounds.AddToList();
 }
 
@@ -1989,11 +1989,11 @@ s32 BossPackun::TryInitOnCreate() {
     mCollider.SetupCollider(this, &gBossPackunColliderParams, 0);
     mCollider.RemoveFromColliderList();
     mFirstBounds.SetupFromArgs(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, 0x2000, 0, NULL);
-    mFirstBounds.mLineFlags = 0x200;
+    mFirstBounds.mLineFlags = POINT_LINE_FLAG_GROUP_ONE_ONLY;
     mSecondBounds.SetupFromArgs(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, -0x2000, 0, NULL);
-    mSecondBounds.mLineFlags = 0x200;
+    mSecondBounds.mLineFlags = POINT_LINE_FLAG_GROUP_ONE_ONLY;
     mMiddleBounds.SetupFromArgs(this, 0, 0x10000, -0x1000, 0x18000, -0x18000, 0, 0, NULL);
-    mMiddleBounds.mLineFlags = 0x200;
+    mMiddleBounds.mLineFlags = POINT_LINE_FLAG_GROUP_ONE_ONLY;
     mColliderHalfWidth = 0x10000;
     mFirstBounds.RemoveFromList();
     mSecondBounds.RemoveFromList();

@@ -63,7 +63,7 @@ s32 ITekkyu::TryInitOnCreate() {
         mUnk_4ac[i].z = mPos.z;
     }
     mCollider.SetupCollider(this, &gITekkyuColliderParams, 0);
-    mCollider.mShapeKind = 1;
+    mCollider.mShapeKind = COLLIDER_SHAPE_KIND_CENTER_DISTANCE;
     mCollider.AddToColliderList();
     UpdateColliderAndPointsFromAngle();
     return TRUE;

@@ -70,12 +70,14 @@ ProcessKindRecord gFlyingRandomBlockRecord = {{CreateFlyingRandomBlock, 0x105, 0
 
 extern "C" const s8 gFlyingRandomContentIndices[2][10] = {{0, 0, 0, 3, 3, 3, 2, 1, 1, 1},
                                                           {0, 0, 3, 3, 4, 4, 4, 4, 1, 1}};
-extern "C" const TileBoundsRecord gFlyingRandomSideBounds = {0xc0000000, 0x18000, 0x8000};
+extern "C" const TileBoundsRecord gFlyingRandomSideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0x18000,
+                                                             0x8000};
 extern "C" const Vec3 gFlyingRandomWallSideBounds = {-1073741824, 0x18000, 0x8000};
 extern "C" const s32 gFlyingRandomHoldTimerStartValues[3] = {0, 0x180, 0x199};
 extern "C" const u8 gFlyingRandomContentKinds[8] = {4, 5, 3, 6, 7, 0, 0, 0};
-extern "C" const TileBoundsRecord gFlyingRandomTopBounds = {0xc0000000, 0, -65536};
-extern "C" const TileBoundsRecord gFlyingRandomUndersideBounds = {0xc0000000, 0, 0x20000};
+extern "C" const TileBoundsRecord gFlyingRandomTopBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0, -65536};
+extern "C" const TileBoundsRecord gFlyingRandomUndersideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0,
+                                                                  0x20000};
 
 inline Vector::Vector() {}
 
@@ -543,7 +545,7 @@ void ResolveFlyingRandomSideContact(FlyingRandomBlock *flyingRandomBlock, SlotPl
 BOOL FlyingRandomBlock::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     if (mCallbackTimer <= 0) {
-        if ((mBounds.mContactFlags & 0x20000000) != 0) {
+        if ((mBounds.mContactFlags & BOUNDS_CONTACT_FLAG_BUMP_HIT) != 0) {
             s32 currentSlot = gCurrentSlot;
             if ((u8) (gExecuteBlockedMask & 0x24) != 0) {
                 return TRUE;
@@ -594,7 +596,7 @@ BOOL FlyingRandomBlock::IsReadyToEnd() {
     if (GetTileContactMaskedFlags(&mTileContact) != 0) {
         return FALSE;
     }
-    if ((u8) (gCourseTables[0]->mBits & 0x20) != 0) {
+    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP) != 0) {
         return FALSE;
     }
     return (this->*mEndTestFunc)();

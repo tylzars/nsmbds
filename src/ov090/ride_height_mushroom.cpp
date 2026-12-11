@@ -426,19 +426,19 @@ s32 RideHeightMushroom::TryInitOnCreate() {
     lines = mLines;
     lines[0].SetupFromArgs(this, 0, halfStartHeight, halfStartHeight + 0x21000, halfWidth, -halfWidth, 0, 0, NULL);
     lines[0].mTileType = 11;
-    lines[0].mLineFlags = 0x180;
+    lines[0].mLineFlags = POINT_LINE_FLAG_END_BLOCKED | POINT_LINE_FLAG_START_BLOCKED;
     lines[0].mCarryByMovement = 1;
-    lines[0].mLineFlags = lines[0].mLineFlags | 0xc00;
+    lines[0].mLineFlags = lines[0].mLineFlags | (POINT_LINE_FLAG_NO_END_EXTENSION | POINT_LINE_FLAG_NO_START_EXTENSION);
     lines[1].SetupFromArgs(this, 0, 0, 0, 0x1138c, 0, -0x12e4, 0, NULL);
     lines[1].mTileType = 11;
-    lines[1].mLineFlags = 0x100;
+    lines[1].mLineFlags = POINT_LINE_FLAG_START_BLOCKED;
     lines[1].mCarryByMovement = 1;
-    lines[1].mLineFlags = lines[1].mLineFlags | 0x800;
+    lines[1].mLineFlags = lines[1].mLineFlags | POINT_LINE_FLAG_NO_START_EXTENSION;
     lines[2].SetupFromArgs(this, 0, 0, 0, 0, -0x1138c, 0x12e4, 0, NULL);
     lines[2].mTileType = 11;
-    lines[2].mLineFlags = 0x80;
+    lines[2].mLineFlags = POINT_LINE_FLAG_END_BLOCKED;
     lines[2].mCarryByMovement = 1;
-    lines[2].mLineFlags = lines[2].mLineFlags | 0x400;
+    lines[2].mLineFlags = lines[2].mLineFlags | POINT_LINE_FLAG_NO_END_EXTENSION;
     {
         PlaneVector centerPos(0, halfStartHeight);
         RefreshLines(&centerPos, halfStartHeight + 0x21000);

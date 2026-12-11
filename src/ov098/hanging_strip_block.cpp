@@ -39,11 +39,11 @@ void HangingStripBlock::RecordContactAndScoreChain(HangingStripBlock *self, Reac
         self->mUnk_a9e = 1;
         if (((SlotPlayerState *) contactObject)->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
             self->mBreakSlots[contactSlot] = contactSlot;
-            self->mBreakCodes[contactSlot] = 3;
+            self->mBreakCodes[contactSlot] = HANGING_STRIP_BREAK_CODE_CONTACT_BY_GIANT;
             self->mIsBreakPending = 1;
         }
         if ((((SlotPlayerState *) contactObject)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
-            self->mStrikeKind = 2;
+            self->mStrikeKind = BLOCK_STRIKE_KIND_GROUND_POUND_DIVE;
         }
     }
     BOOL isKindTwo = contactObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
@@ -87,12 +87,12 @@ void HangingStripBlock::RecordVerticalStrikeAndBreak(HangingStripBlock *self, Re
     s8 contactSlot = contactObject->mOwnerSlot;
     if (((SlotPlayerState *) contactObject)->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
         self->mBreakSlots[contactSlot] = contactSlot;
-        self->mBreakCodes[contactSlot] = 2;
+        self->mBreakCodes[contactSlot] = HANGING_STRIP_BREAK_CODE_VERTICAL_STRIKE;
         self->mIsBreakPending = 1;
     }
     self->mVerticalContactSlots[contactSlot] = contactSlot;
     self->mIsVerticalContact = 1;
-    self->mStrikeKind = 1;
+    self->mStrikeKind = BLOCK_STRIKE_KIND_VERTICAL_CONTACT;
 }
 
 void HangingStripBlock::RecordSideAndBreakOnGiant(HangingStripBlock *self, ReactiveObject *contactObject) {
@@ -139,7 +139,7 @@ BOOL HangingStripBlock::AdvanceCurrentFuncOrDefault() {
 
 void HangingStripBlock::CreateContentAndSetPointValue() {
     Vector createPos(mPos.x, mPos.y, 0);
-    s32 strikeCode = mStrikeKind == 1 ? 2 : 3;
+    s32 strikeCode = mStrikeKind == BLOCK_STRIKE_KIND_VERTICAL_CONTACT ? 2 : 3;
     u32 contentFlags = 0x20000000;
     if (mContentKind == 0) {
         contentFlags = 0;
@@ -243,7 +243,7 @@ BOOL HangingStripBlock::ResolveStrikeBreakAndSide() {
                 mContentDirection = 0;
             }
         }
-        if (mStrikeKind == 1) {
+        if (mStrikeKind == BLOCK_STRIKE_KIND_VERTICAL_CONTACT) {
             mSideKind = 0;
             mStrip.StartLengthShrink();
             KnockBackContactSlots();

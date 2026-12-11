@@ -134,8 +134,8 @@ void ScrollLimitTracker::Reset(ReactiveObject *owner, s32 targetOffsetX, s32 spe
     mMaxSpeed = maxSpeed;
     mSpeedPerCall = speedPerCall;
     mReachedTarget = 0;
-    gTileMapView->StoreScrollLimit((s16) (mLimitX >> 12), 1);
-    gTileMapView->StoreScrollLimit((s16) ((mLimitX + gViewWidth[limitIndex]) >> 12), 0);
+    gTileMapView->StoreScrollLimit((s16) (mLimitX >> 12), SCROLL_LIMIT_KIND_LEFT);
+    gTileMapView->StoreScrollLimit((s16) ((mLimitX + gViewWidth[limitIndex]) >> 12), SCROLL_LIMIT_KIND_RIGHT);
 }
 
 void ScrollLimitTracker::SetTargetOffsetX(s32 targetOffsetX) {
@@ -209,8 +209,8 @@ BOOL ScrollLimitTracker::Update() {
         }
     }
     mLimitX += mSpeedX + mOwner->mVelocity.x;
-    gTileMapView->StoreScrollLimit((s16) (mLimitX >> 12), 1);
-    gTileMapView->StoreScrollLimit((s16) ((mLimitX + gViewWidth[mLimitIndex]) >> 12), 0);
+    gTileMapView->StoreScrollLimit((s16) (mLimitX >> 12), SCROLL_LIMIT_KIND_LEFT);
+    gTileMapView->StoreScrollLimit((s16) ((mLimitX + gViewWidth[mLimitIndex]) >> 12), SCROLL_LIMIT_KIND_RIGHT);
     return mReachedTarget;
 }
 

@@ -234,7 +234,7 @@ void Kuribo::UpdateScalePulse() {
 void Kuribo::PlaceAndAddMiddleBounds() {
     mMiddleBounds.SetupFromArgs(this, mBoundsAnchorPos.x - 0x10000 - mPos.x, mBoundsAnchorPos.y + 0x28000 - mPos.y,
                                 mBoundsAnchorPos.x + 0x10000 - mPos.x, mBoundsAnchorPos.y + 0x28000 - mPos.y);
-    mMiddleBounds.mLineFlags = 0x200;
+    mMiddleBounds.mLineFlags = POINT_LINE_FLAG_GROUP_ONE_ONLY;
     mMiddleBounds.AddToList();
     mBoundsActive = 1;
 }
@@ -242,7 +242,7 @@ void Kuribo::PlaceAndAddMiddleBounds() {
 void Kuribo::PlaceAndAddLeftBounds() {
     mLeftBounds.SetupFromArgs(this, mBoundsAnchorPos.x - 0x30000 - mPos.x, mBoundsAnchorPos.y - 0x14000 - mPos.y,
                               mBoundsAnchorPos.x - 0x10000 - mPos.x, mBoundsAnchorPos.y + 0x28000 - mPos.y);
-    mLeftBounds.mLineFlags = 0x200;
+    mLeftBounds.mLineFlags = POINT_LINE_FLAG_GROUP_ONE_ONLY;
     mLeftBounds.AddToList();
     mBoundsActive = 1;
 }
@@ -250,7 +250,7 @@ void Kuribo::PlaceAndAddLeftBounds() {
 void Kuribo::PlaceAndAddRightBounds() {
     mRightBounds.SetupFromArgs(this, mBoundsAnchorPos.x + 0x30000 - mPos.x, mBoundsAnchorPos.y - 0x14000 - mPos.y,
                                mBoundsAnchorPos.x + 0x10000 - mPos.x, mBoundsAnchorPos.y + 0x28000 - mPos.y);
-    mRightBounds.mLineFlags = 0x200;
+    mRightBounds.mLineFlags = POINT_LINE_FLAG_GROUP_ONE_ONLY;
     mRightBounds.AddToList();
     mBoundsActive = 1;
 }
@@ -1409,7 +1409,7 @@ s32 Kuribo::TryInitOnCreate() {
     mHomePosX = mPos.x;
     mPos.x += 0x48000;
     mCollider.SetupCollider(this, &gKuriboColliderParams, 0);
-    mCollider.mShapeKind = 3;
+    mCollider.mShapeKind = COLLIDER_SHAPE_KIND_Y_SLOPE;
     mCollider.mFirstEdgeStartOffset = -0xc000;
     mCollider.mSecondEdgeStartOffset = 0xc000;
     mCollider.mFirstEdgeEndOffset = -0x30000;

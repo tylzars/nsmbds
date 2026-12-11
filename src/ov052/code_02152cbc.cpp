@@ -141,7 +141,7 @@ void CourseScene::InitUpperFileIdSetup() {
     InitKindModelsInPool();
     mEmitterManagers.InitEmitterManagers(0);
     ForwardToProjectilePoolNop();
-    if ((u8) (gCourseTables[0]->mBits & 1) != 0) {
+    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_SETS_SLOT_POWER) != 0) {
         SetSlotPower(0, 4);
         SetSlotPower(1, 4);
     }
@@ -171,7 +171,7 @@ void CourseScene::InitUpperFileIdSetup() {
     gTileMapView = (TileMapView *) CreateChildOrNullIfEndRequested(PROCESS_KIND_TILE_MAP_VIEW_PROCESS, this, 0, 0);
     gCourseSceneFlags &= ~COURSE_SCENE_FLAG_WRAP_LEVEL_1;
     s32 wrapLevel = 0;
-    if ((u8) (gCourseTables[0]->mBits & 0x20) != 0) {
+    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP) != 0) {
         s32 slotWrapMask = gSlotRectLeftRightFixed[currentSlot][1] - 1;
         gWrapMask = slotWrapMask;
         wrapLevel = 2;
@@ -190,7 +190,7 @@ void CourseScene::InitUpperFileIdSetup() {
     ApplyRectLighting(gSlotEntries[gCurrentSlot]->mContainingRectId);
     u32 slotMask = GetSlotMask();
     BOOL courseBitSet = FALSE;
-    if ((u8) (gCourseTables[0]->mBits & 2) != 0) {
+    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_PASSED_TO_SLOT_OBJECT) != 0) {
         courseBitSet = TRUE;
     }
     Rotation *v20 = NULL;

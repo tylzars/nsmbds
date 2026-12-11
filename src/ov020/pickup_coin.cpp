@@ -310,13 +310,13 @@ BOOL PickupCoin::AdvanceDroppedCoinState() {
         mTimer = 600;
         mNoTileContactSeen = 0;
         mSolidProbeTimer = 0;
-        mTopBounds.mFlags = 0xc0000000;
+        mTopBounds.mFlags = TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS;
         mTopBounds.mFirst = 0;
         mTopBounds.mSecond = 0;
-        mUndersideBounds.mFlags = 0xc0000000;
+        mUndersideBounds.mFlags = TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS;
         mUndersideBounds.mFirst = 0;
         mUndersideBounds.mSecond = 0x20000;
-        mSideBounds.mFlags = 0xc0000000;
+        mSideBounds.mFlags = TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS;
         mSideBounds.mFirst = 0x10000;
         mSideBounds.mSecond = 0x10000;
         mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, NULL);

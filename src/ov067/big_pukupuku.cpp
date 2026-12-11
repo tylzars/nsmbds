@@ -306,7 +306,7 @@ s32 BigPukupuku::TryInitOnCreate() {
     mScale.x = 0x4330;
     mScale.y = 0x4330;
     mScale.z = 0x4330;
-    mCollider.mShapeKind = 1;
+    mCollider.mShapeKind = COLLIDER_SHAPE_KIND_CENTER_DISTANCE;
     mCollider.SetupCollider(this, &gBigPukupukuColliderParams, 0);
     mCollider.AddToColliderList();
     mRotationOffset.mX = 0;

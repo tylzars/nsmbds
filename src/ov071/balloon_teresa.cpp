@@ -718,7 +718,7 @@ s32 BalloonTeresa::TryInitOnCreate() {
         mColliderOffsetVertical = 0;
         mColliderSizeHorizontal = MUL_FIXED12_ROUNDED(mScale.x, 0x12000);
         mColliderSizeVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x12000);
-        mCollider.mShapeKind = 1;
+        mCollider.mShapeKind = COLLIDER_SHAPE_KIND_CENTER_DISTANCE;
         mRotation.mAngleY = gFacingAngleY[mFacing];
         if (mKind == 1) {
             mAlwaysInView = 1;
@@ -734,7 +734,7 @@ s32 BalloonTeresa::TryInitOnCreate() {
         mColliderOffsetVertical = 0;
         mColliderSizeHorizontal = MUL_FIXED12_ROUNDED(mScale.x, 0x9000);
         mColliderSizeVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x9000);
-        mCollider.mShapeKind = 1;
+        mCollider.mShapeKind = COLLIDER_SHAPE_KIND_CENTER_DISTANCE;
         mTargetOffsetIndex = gNextTargetOffsetIndex;
         gNextTargetOffsetIndex = (mTargetOffsetIndex + 1) & 7;
     }

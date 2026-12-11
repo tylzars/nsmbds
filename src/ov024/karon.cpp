@@ -351,8 +351,8 @@ BOOL Karon::AdvanceDetachAnimation() {
         mModel.StartAnimation(0, 0x40000000, 0x800, 0);
         mAlwaysInView = 1;
         mHasStartedDetach = 1;
-        mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask & ~0x400;
-        mCollider.mParams.mFlags = mCollider.mParams.mFlags | 0x8000;
+        mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask & ~COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING;
+        mCollider.mParams.mFlags = mCollider.mParams.mFlags | COLLIDER_FLAG_IGNORED_BY_REACTIVE_OBJECTS;
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -402,8 +402,8 @@ BOOL Karon::AdvanceHeadReattach() {
         mHasStartedReattachAnimation = 0;
     } else if (step == -1) {
         mHoldTimerSelector = 0;
-        mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask | 0x400;
-        mCollider.mParams.mFlags = mCollider.mParams.mFlags & ~0x8000;
+        mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask | COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING;
+        mCollider.mParams.mFlags = mCollider.mParams.mFlags & ~COLLIDER_FLAG_IGNORED_BY_REACTIVE_OBJECTS;
     } else {
         AdvanceVelocityY();
         AdvancePositionByAngle();

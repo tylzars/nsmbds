@@ -610,7 +610,7 @@ BOOL SandWorm::AdvanceUntilFlag() {
             StartShakeOnMatchingSlots(7, mContainingRectId);
             mUnk_94c = 1;
             s16 scrollLimit = (u16) ((mHomePos.x - 0x20000) >> 12);
-            gTileMapView->StoreScrollLimit(scrollLimit, 1);
+            gTileMapView->StoreScrollLimit(scrollLimit, SCROLL_LIMIT_KIND_LEFT);
         }
     }
     return TRUE;
@@ -1582,7 +1582,7 @@ s32 SandWorm::TryInitOnCreate() {
     mFirstPartCollider.mParams.mOffsetY = mColliderBounds[1].mOffsetY;
     mFirstPartCollider.mParams.mHalfWidth = mColliderBounds[1].mHalfWidth;
     mFirstPartCollider.mParams.mHalfHeight = mColliderBounds[1].mHalfHeight;
-    mFirstPartCollider.mShapeKind = 1;
+    mFirstPartCollider.mShapeKind = COLLIDER_SHAPE_KIND_CENTER_DISTANCE;
     mFirstPartCollider.AddToColliderList();
     mColliderBounds[2].mOffsetX = 0;
     mColliderBounds[2].mOffsetY = 0;
@@ -1593,7 +1593,7 @@ s32 SandWorm::TryInitOnCreate() {
     mSecondPartCollider.mParams.mOffsetY = mColliderBounds[2].mOffsetY;
     mSecondPartCollider.mParams.mHalfWidth = mColliderBounds[2].mHalfWidth;
     mSecondPartCollider.mParams.mHalfHeight = mColliderBounds[2].mHalfHeight;
-    mSecondPartCollider.mShapeKind = 1;
+    mSecondPartCollider.mShapeKind = COLLIDER_SHAPE_KIND_CENTER_DISTANCE;
     mSecondPartCollider.AddToColliderList();
     mColliderBounds[3].mOffsetX = 0;
     mColliderBounds[3].mOffsetY = 0;
@@ -1604,7 +1604,7 @@ s32 SandWorm::TryInitOnCreate() {
     mThirdPartCollider.mParams.mOffsetY = mColliderBounds[3].mOffsetY;
     mThirdPartCollider.mParams.mHalfWidth = mColliderBounds[3].mHalfWidth;
     mThirdPartCollider.mParams.mHalfHeight = mColliderBounds[3].mHalfHeight;
-    mThirdPartCollider.mShapeKind = 1;
+    mThirdPartCollider.mShapeKind = COLLIDER_SHAPE_KIND_CENTER_DISTANCE;
     mThirdPartCollider.AddToColliderList();
     mColliderBounds[4].mOffsetX = 0;
     mColliderBounds[4].mOffsetY = 0;
@@ -1615,7 +1615,7 @@ s32 SandWorm::TryInitOnCreate() {
     mFourthPartCollider.mParams.mOffsetY = mColliderBounds[4].mOffsetY;
     mFourthPartCollider.mParams.mHalfWidth = mColliderBounds[4].mHalfWidth;
     mFourthPartCollider.mParams.mHalfHeight = mColliderBounds[4].mHalfHeight;
-    mFourthPartCollider.mShapeKind = 1;
+    mFourthPartCollider.mShapeKind = COLLIDER_SHAPE_KIND_CENTER_DISTANCE;
     mFourthPartCollider.AddToColliderList();
     mEndBoundsSize.mX = 0x200;
     mEndBoundsSize.mY = 0x100;

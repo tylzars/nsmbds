@@ -279,43 +279,43 @@ BOOL PotKoopaJr::AdvancePotSequence(s32 funcArgument) {
         mKoopaJrModel.StartAnimation(6, 0, 0x800, 0);
         StartSoundId(SE_PLY_JUMPDAI, &mPos);
         mStateCounter = 0;
-        mStep = 0;
+        mStep = POT_KOOPA_JR_POT_SEQUENCE_STEP_SOUND_THEN_START_NEXT_ANIMATION;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         switch (mStep) {
-            case 0: {
+            case POT_KOOPA_JR_POT_SEQUENCE_STEP_SOUND_THEN_START_NEXT_ANIMATION: {
                 u16 frameIndex = mPotModel.mFrameIndexCounter.mFramePosition >> 12;
                 if (frameIndex == 10) {
                     StartSoundId(SE_OBJ_TSUBO_GOTOGOTO, &mPos);
                 } else if (frameIndex == 27) {
                     mPotModel.StartAnimation(1, 0, 0x800, 0);
                     mStateCounter = 0;
-                    mStep = 1;
+                    mStep = POT_KOOPA_JR_POT_SEQUENCE_STEP_COUNT_ANIMATION_RESTARTS;
                 }
                 break;
             }
-            case 1:
+            case POT_KOOPA_JR_POT_SEQUENCE_STEP_COUNT_ANIMATION_RESTARTS:
                 if ((u16) (mPotModel.mFrameIndexCounter.mFramePosition >> 12) == 0) {
                     mStateCounter = mStateCounter + 1;
                     if (mStateCounter == 10) {
                         mPotModel.StartAnimation(0, 0x40000000, 0x800, 0);
                         mPotModel.mFrameIndexCounter.mFramePosition = 0x1b000;
-                        mStep = 2;
+                        mStep = POT_KOOPA_JR_POT_SEQUENCE_STEP_UNTIL_ANIMATION_END_THEN_START_ANIMATION;
                         StartShakeOnMatchingSlots(7, (GetCurrentSlotObject())->mContainingRectId);
                     }
                 }
                 break;
-            case 2:
+            case POT_KOOPA_JR_POT_SEQUENCE_STEP_UNTIL_ANIMATION_END_THEN_START_ANIMATION:
                 if (mPotModel.mFrameIndexCounter.IsAtEnd() != 0) {
                     mPotModel.StartAnimation(2, 0x40000000, 0x800, 0);
                     mStateCounter = 0;
                     mNodeEmitterEntry = 0;
-                    mStep = 3;
+                    mStep = POT_KOOPA_JR_POT_SEQUENCE_STEP_UNTIL_ANIMATION_END_THEN_BREAK_POT;
                 } else if ((u16) (mPotModel.mFrameIndexCounter.mFramePosition >> 12) == 0x23) {
                     StartSoundId(SE_OBJ_TSUBO_EXPAND, &mPos);
                 }
                 break;
-            case 3:
+            case POT_KOOPA_JR_POT_SEQUENCE_STEP_UNTIL_ANIMATION_END_THEN_BREAK_POT:
                 if (mPotModel.mFrameIndexCounter.IsAtEnd() != 0) {
                     mPotHidden = 1;
                     u16 carriedValue =

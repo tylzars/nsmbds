@@ -214,7 +214,8 @@ BOOL FlyingBlock::TryStartStrike(s32 strikeValue) {
     return TRUE;
 }
 
-extern "C" const TileBoundsRecord gFlyingBlockUndersideBounds = {0xc0000000, 0, 0x20000};
+extern "C" const TileBoundsRecord gFlyingBlockUndersideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0,
+                                                                 0x20000};
 
 BOOL FlyingBlock::TryCreateContent(s32 strikeValue) {
     FlyingBlockFn flyingFunc = &FlyingBlock::AdvanceFlying;
@@ -609,10 +610,11 @@ s32 FlyingBlock::DrawObject() {
     return 1;
 }
 
-extern "C" const TileBoundsRecord gFlyingBlockSideBounds = {0xc0000000, 0x18000, 0x8000};
+extern "C" const TileBoundsRecord gFlyingBlockSideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0x18000,
+                                                            0x8000};
 extern "C" const s32 gWaveHoldTimerStartValues[3] = {0, 0x180, 0x199};
 extern "C" const u16 gChildKindIds[4] = {0x6b, 0x42, 0x6c, 0};
-extern "C" const TileBoundsRecord gFlyingBlockTopBounds = {0xc0000000, 0, -65536};
+extern "C" const TileBoundsRecord gFlyingBlockTopBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0, -65536};
 
 void FlyingBlock::NotifyEndRequested() {}
 

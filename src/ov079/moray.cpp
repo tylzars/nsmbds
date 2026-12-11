@@ -742,7 +742,7 @@ s32 Moray::TryInitOnCreate() {
             mFirstPartCollider.mParams.mOffsetY = mFirstPartOffsetY;
             mFirstPartCollider.mParams.mHalfWidth = mFirstPartHalfWidth;
             mFirstPartCollider.mParams.mHalfHeight = mFirstPartHalfHeight;
-            mFirstPartCollider.mShapeKind = 1;
+            mFirstPartCollider.mShapeKind = COLLIDER_SHAPE_KIND_CENTER_DISTANCE;
             mFirstPartCollider.mUnk_9c = 0;
             mFirstPartCollider.AddToColliderList();
             mSecondPartOffsetX = 0;
@@ -754,7 +754,7 @@ s32 Moray::TryInitOnCreate() {
             mSecondPartCollider.mParams.mOffsetY = mSecondPartOffsetY;
             mSecondPartCollider.mParams.mHalfWidth = mSecondPartHalfWidth;
             mSecondPartCollider.mParams.mHalfHeight = mSecondPartHalfHeight;
-            mSecondPartCollider.mShapeKind = 1;
+            mSecondPartCollider.mShapeKind = COLLIDER_SHAPE_KIND_CENTER_DISTANCE;
             mSecondPartCollider.mUnk_9c = 0;
             mSecondPartCollider.AddToColliderList();
             mThirdPartOffsetX = 0;
@@ -766,7 +766,7 @@ s32 Moray::TryInitOnCreate() {
             mThirdPartCollider.mParams.mOffsetY = mThirdPartOffsetY;
             mThirdPartCollider.mParams.mHalfWidth = mThirdPartHalfWidth;
             mThirdPartCollider.mParams.mHalfHeight = mThirdPartHalfHeight;
-            mThirdPartCollider.mShapeKind = 1;
+            mThirdPartCollider.mShapeKind = COLLIDER_SHAPE_KIND_CENTER_DISTANCE;
             mThirdPartCollider.mUnk_9c = 0;
             mThirdPartCollider.AddToColliderList();
             mFourthPartOffsetX = 0;
@@ -778,7 +778,7 @@ s32 Moray::TryInitOnCreate() {
             mFourthPartCollider.mParams.mOffsetY = mFourthPartOffsetY;
             mFourthPartCollider.mParams.mHalfWidth = mFourthPartHalfWidth;
             mFourthPartCollider.mParams.mHalfHeight = mFourthPartHalfHeight;
-            mFourthPartCollider.mShapeKind = 1;
+            mFourthPartCollider.mShapeKind = COLLIDER_SHAPE_KIND_CENTER_DISTANCE;
             mFourthPartCollider.mUnk_9c = 0;
             mFourthPartCollider.AddToColliderList();
             mFifthPartOffsetX = 0;
@@ -790,7 +790,7 @@ s32 Moray::TryInitOnCreate() {
             mFifthPartCollider.mParams.mOffsetY = mFifthPartOffsetY;
             mFifthPartCollider.mParams.mHalfWidth = mFifthPartHalfWidth;
             mFifthPartCollider.mParams.mHalfHeight = mFifthPartHalfHeight;
-            mFifthPartCollider.mShapeKind = 1;
+            mFifthPartCollider.mShapeKind = COLLIDER_SHAPE_KIND_CENTER_DISTANCE;
             mFifthPartCollider.mUnk_9c = 0;
             mFifthPartCollider.AddToColliderList();
             mSixthPartOffsetX = 0;
@@ -802,7 +802,7 @@ s32 Moray::TryInitOnCreate() {
             mSixthPartCollider.mParams.mOffsetY = mSixthPartOffsetY;
             mSixthPartCollider.mParams.mHalfWidth = mSixthPartHalfWidth;
             mSixthPartCollider.mParams.mHalfHeight = mSixthPartHalfHeight;
-            mSixthPartCollider.mShapeKind = 1;
+            mSixthPartCollider.mShapeKind = COLLIDER_SHAPE_KIND_CENTER_DISTANCE;
             mSixthPartCollider.mUnk_9c = 0;
             mSixthPartCollider.AddToColliderList();
             mSegmentFirstEdgeStartOffset = 0;

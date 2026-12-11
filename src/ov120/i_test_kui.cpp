@@ -448,7 +448,7 @@ void ITestKui::InitColliders() {
         case 0:
             mFirstCollider.SetupCollider(this, &gITestKuiCase0FirstColliderParams, 0);
             mSecondCollider.SetupCollider(this, &gITestKuiCase0SecondColliderParams, 0);
-            mSecondCollider.mShapeKind = 3;
+            mSecondCollider.mShapeKind = COLLIDER_SHAPE_KIND_Y_SLOPE;
             mSecondCollider.mFirstEdgeStartOffset = -0x10000;
             mSecondCollider.mSecondEdgeStartOffset = 0x10000;
             mSecondCollider.mFirstEdgeEndOffset = -0x1000;
@@ -457,7 +457,7 @@ void ITestKui::InitColliders() {
         case 1:
             mFirstCollider.SetupCollider(this, &gITestKuiCase1FirstColliderParams, 0);
             mSecondCollider.SetupCollider(this, &gITestKuiCase1SecondColliderParams, 0);
-            mSecondCollider.mShapeKind = 3;
+            mSecondCollider.mShapeKind = COLLIDER_SHAPE_KIND_Y_SLOPE;
             mSecondCollider.mFirstEdgeStartOffset = -0x1000;
             mSecondCollider.mSecondEdgeStartOffset = 0x1000;
             mSecondCollider.mFirstEdgeEndOffset = -0x10000;
@@ -466,7 +466,7 @@ void ITestKui::InitColliders() {
         case 2:
             mFirstCollider.SetupCollider(this, &gITestKuiCase2FirstColliderParams, 0);
             mSecondCollider.SetupCollider(this, &gITestKuiCase2SecondColliderParams, 0);
-            mSecondCollider.mShapeKind = 2;
+            mSecondCollider.mShapeKind = COLLIDER_SHAPE_KIND_X_SLOPE;
             mSecondCollider.mFirstEdgeStartOffset = 0x1000;
             mSecondCollider.mSecondEdgeStartOffset = -0x1000;
             mSecondCollider.mFirstEdgeEndOffset = 0x10000;
@@ -475,7 +475,7 @@ void ITestKui::InitColliders() {
         case 3:
             mFirstCollider.SetupCollider(this, &gITestKuiCase3FirstColliderParams, 0);
             mSecondCollider.SetupCollider(this, &gITestKuiCase3SecondColliderParams, 0);
-            mSecondCollider.mShapeKind = 2;
+            mSecondCollider.mShapeKind = COLLIDER_SHAPE_KIND_X_SLOPE;
             mSecondCollider.mFirstEdgeStartOffset = 0x10000;
             mSecondCollider.mSecondEdgeStartOffset = -0x10000;
             mSecondCollider.mFirstEdgeEndOffset = 0x1000;

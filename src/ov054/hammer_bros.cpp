@@ -290,7 +290,7 @@ void HammerBros::AdvanceNodeAngle() {
 
 void HammerBros::RefreshFacing() {
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-    if ((u8) (gCourseTables[0]->mBits & 0x20) == 0) {
+    if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP) == 0) {
         return;
     }
     if (gWrapMask != 0xfffff) {

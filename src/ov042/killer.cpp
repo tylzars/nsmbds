@@ -307,7 +307,7 @@ void Killer::InitSlopeLine() {
     u32 tableIndex = mFacing * 4;
     mSlopeLine.SetupFromArgs(this, gSlopeLineByFacing[tableIndex], gSlopeLineByFacing[tableIndex + 1],
                              gSlopeLineByFacing[tableIndex + 2], gSlopeLineByFacing[tableIndex + 3]);
-    mSlopeLine.mLineFlags = 0x200;
+    mSlopeLine.mLineFlags = POINT_LINE_FLAG_GROUP_ONE_ONLY;
     mSlopeLine.AddToList();
     mHasSlopeLineAndCollider = 1;
 }

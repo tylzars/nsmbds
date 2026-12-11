@@ -630,7 +630,7 @@ s32 Wanwan::TryInitOnCreate() {
     mColliderDistance = gWanwanColliderDistance;
     mPos.y = mPos.y + gWanwanStartOffsetY;
     mCollider.SetupCollider(this, &gWanwanColliderParams, 0);
-    mCollider.mShapeKind = 1;
+    mCollider.mShapeKind = COLLIDER_SHAPE_KIND_CENTER_DISTANCE;
     mCollider.AddToColliderList();
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mChain.Init(&mAnchorPos);

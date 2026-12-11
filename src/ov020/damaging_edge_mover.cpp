@@ -705,7 +705,7 @@ s32 DamagingEdgeMover::TryInitOnCreate() {
 }
 
 BOOL DamagingEdgeMover::AdvanceNormalState() {
-    if (!(u8) (gCourseTables[0]->mBits & 0x20)) {
+    if (!(u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP)) {
         if (RequestEndIfOutOfBounds(0)) {
             return TRUE;
         }

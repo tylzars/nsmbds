@@ -224,10 +224,10 @@ void RequestRemoveAllHeadsOnContact(Gorem *gorem, SlotPlayer *slotPlayer) {
     }
     s8 power = slotPlayer->mPower;
     if (power == 3) {
-        gorem->mRemoveAllHeadsRequested = 1;
+        gorem->mRemoveAllHeadsRequested = GOREM_REMOVE_ALL_HEADS_BY_GIANT;
     } else if (power == 5) {
         if (GetBlueShellSlideKind(slotPlayer) != 0) {
-            gorem->mRemoveAllHeadsRequested = 2;
+            gorem->mRemoveAllHeadsRequested = GOREM_REMOVE_ALL_HEADS_BY_BLUE_SHELL_SLIDE;
         }
     }
 }
@@ -401,7 +401,7 @@ BOOL Gorem::TryBoostOnContact(s32 applyBoost) {
                     mVelocity.y = 0x6000;
                 }
                 if (mHeadsRemaining == 0) {
-                    mAngleLine.mLineFlags |= 0x2000;
+                    mAngleLine.mLineFlags |= POINT_LINE_FLAG_DEEP_SNAP;
                 }
                 CreateEmitterAt(0xa0, &mPos);
                 mAirborne = 1;
@@ -419,7 +419,7 @@ void Gorem::CreateLandingEmitterIfAirborne() {
     CreateEmitterAt(0xa0, &mPos);
     mAirborne = 0;
     if (mHeadsRemaining == 0) {
-        mAngleLine.mLineFlags &= ~0x2000;
+        mAngleLine.mLineFlags &= ~POINT_LINE_FLAG_DEEP_SNAP;
     }
 }
 
@@ -615,7 +615,7 @@ BOOL Gorem::AdvanceLeap() {
         CreateEmitterAt(0xa0, &mPos);
         StartSoundId(SE_EMY_GOREM_JUMP, &mPos);
         if (mHeadsRemaining == 0) {
-            mAngleLine.mLineFlags |= 0x2000;
+            mAngleLine.mLineFlags |= POINT_LINE_FLAG_DEEP_SNAP;
         }
     } else if (step != -1) {
         AdvanceVelocityY();
@@ -626,7 +626,7 @@ BOOL Gorem::AdvanceLeap() {
             SetCurrentFunc(&gLandAnimationFuncEntry);
             CreateEmitterAt(0xa0, &mPos);
             if (mHeadsRemaining == 0) {
-                mAngleLine.mLineFlags &= ~0x2000;
+                mAngleLine.mLineFlags &= ~POINT_LINE_FLAG_DEEP_SNAP;
             }
         }
         if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {

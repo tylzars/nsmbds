@@ -297,7 +297,7 @@ void Block::StartBumpOrFlip() {
         }
         return;
     }
-    if ((mBounds.mContactFlags & 0x10000000) == 0 && (mBounds.mContactFlags & 0x20000000) == 0) {
+    if ((mBounds.mContactFlags & 0x10000000) == 0 && (mBounds.mContactFlags & BOUNDS_CONTACT_FLAG_BUMP_HIT) == 0) {
         return;
     }
     if (mIsFlippable != 0) {
@@ -309,7 +309,7 @@ void Block::StartBumpOrFlip() {
             SetCurrentFunc(&gBlockFallUntilContactFuncEntry);
             Vector emitterPos = mPos;
             emitterPos.y += 0x4000;
-            if ((mBounds.mContactFlags & 0x20000000) != 0) {
+            if ((mBounds.mContactFlags & BOUNDS_CONTACT_FLAG_BUMP_HIT) != 0) {
                 mBounds.RemoveFromList();
             } else {
                 AddTransientToPool(22, &emitterPos, 0, 0, contactSlot, 2);
@@ -320,7 +320,7 @@ void Block::StartBumpOrFlip() {
             mCallbackTimer = 4;
             StartObjectForm(0);
             SetCurrentFunc(&gBlockFallUntilContactFuncEntry);
-            if ((mBounds.mContactFlags & 0x20000000) != 0) {
+            if ((mBounds.mContactFlags & BOUNDS_CONTACT_FLAG_BUMP_HIT) != 0) {
                 mBounds.RemoveFromList();
             } else {
                 AddTransientToPool(22, &mPos, 0, 0, contactSlot, 3);
@@ -328,12 +328,12 @@ void Block::StartBumpOrFlip() {
         }
     } else if (bumpKind == 1) {
         SetCurrentFunc(&gBlockBumpUpFuncEntry);
-        if ((mBounds.mContactFlags & 0x20000000) != 0) {
+        if ((mBounds.mContactFlags & BOUNDS_CONTACT_FLAG_BUMP_HIT) != 0) {
             mBounds.RemoveFromList();
         }
     } else if (bumpKind == 2) {
         SetCurrentFunc(&gBlockBumpDownFuncEntry);
-        if ((mBounds.mContactFlags & 0x20000000) != 0) {
+        if ((mBounds.mContactFlags & BOUNDS_CONTACT_FLAG_BUMP_HIT) != 0) {
             mBounds.RemoveFromList();
         }
     }

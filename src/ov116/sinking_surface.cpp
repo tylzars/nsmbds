@@ -72,7 +72,7 @@ void SinkingSurface::ClearSlopedFlags() {
     TwoPointLine *segmentPtr = mSegments;
     TwoPointLine *segmentsEndPtr = mSegmentsEnd;
     do {
-        segmentPtr->mLineFlags &= ~0x1000;
+        segmentPtr->mLineFlags &= ~POINT_LINE_FLAG_SLOPED;
         segmentPtr++;
     } while (segmentPtr < segmentsEndPtr);
 }
@@ -256,15 +256,15 @@ void SinkingSurface::UpdateSegments() {
     do {
         segmentPtr->SortCoordinatesLeftToRight(pointPtr->mX, pointPtr->mY, pointPtr[1].mX, pointPtr[1].mY);
         if (pointPtr->mY != pointPtr[1].mY) {
-            segmentPtr->mLineFlags |= 0x1000;
-            segmentPtr[1].mLineFlags |= 0x1000;
+            segmentPtr->mLineFlags |= POINT_LINE_FLAG_SLOPED;
+            segmentPtr[1].mLineFlags |= POINT_LINE_FLAG_SLOPED;
         }
         segmentPtr++;
         pointPtr++;
     } while (segmentPtr < lastSegmentPtr);
     segmentPtr->SortCoordinatesLeftToRight(pointPtr->mX, pointPtr->mY, pointPtr[1].mX, pointPtr[1].mY);
     if (pointPtr->mY != pointPtr[1].mY) {
-        segmentPtr->mLineFlags |= 0x1000;
+        segmentPtr->mLineFlags |= POINT_LINE_FLAG_SLOPED;
     }
 }
 

@@ -146,7 +146,7 @@ BOOL ResolveIYukidamaContact(Collider *ownerCollider, Collider *otherCollider) {
             otherObject->func_v25(ownerObject, 0, 0x4000, 0);
         }
     } else if (otherObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
-        if ((otherCollider->mParams.mSecondCategoryMask & 0x400) != 0 ||
+        if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING) != 0 ||
             otherObject->mKindNumber == PROCESS_KIND_I_YUKIDAMA) {
             otherObject->mContactSide = isRightOfOther;
             otherObject->mPendingReactions = otherObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
@@ -190,7 +190,7 @@ s32 IYukidama::TryInitOnCreate() {
     mCollider.mParams.mOffsetY = mColliderOffsetY;
     mCollider.mParams.mHalfWidth = mColliderHalfWidth;
     mCollider.mParams.mHalfHeight = mColliderHalfHeight;
-    mCollider.mShapeKind = 1;
+    mCollider.mShapeKind = COLLIDER_SHAPE_KIND_CENTER_DISTANCE;
     mCollider.AddToColliderList();
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;

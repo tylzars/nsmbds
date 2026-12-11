@@ -586,7 +586,7 @@ BOOL Bakubaku::TryInitOnCreate() {
     mCollider.mParams.mOffsetY = mColliderOffsetY;
     mCollider.mParams.mHalfWidth = mColliderHalfWidth;
     mCollider.mParams.mHalfHeight = mColliderHalfHeight;
-    mCollider.mShapeKind = 1;
+    mCollider.mShapeKind = COLLIDER_SHAPE_KIND_CENTER_DISTANCE;
     mCollider.AddToColliderList();
     mSecondCollider.SetupCollider(this, &gBakubakuSecondColliderParams, 0);
     mSecondCollider.AddToColliderList();

@@ -285,9 +285,9 @@ BOOL Togezo::AdvanceUntilNotCarried() {
         mCollider.mParams.mHalfWidth = 0x6000;
         mRotation.mAngleY = gFacingAngleY[mFacing];
     } else if (mIsCarried == 0) {
-        mUndersideBounds.mFlags |= 0xc0000000;
-        mTopBounds.mFlags |= 0xc0000000;
-        mSideBounds.mFlags |= 0xc0000000;
+        mUndersideBounds.mFlags |= TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS;
+        mTopBounds.mFlags |= TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS;
+        mSideBounds.mFlags |= TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS;
         mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, NULL);
         mPos.z = 0x80000;
         SetCurrentFunc(RollAndReflectFromUntilNotCarried());
@@ -318,13 +318,13 @@ BOOL Togezo::AdvanceRollAndReflect() {
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         RefreshSideContactsByMove();
-        if ((mUndersideBounds.mFlags & 0xc0000000) != 0) {
+        if ((mUndersideBounds.mFlags & TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS) != 0) {
             if (mMainTileContact.mContactFlags != 0) {
                 mMainTileContact.mContactFlags = 0;
             } else {
-                mUndersideBounds.mFlags &= ~0xc0000000;
-                mTopBounds.mFlags &= ~0xc0000000;
-                mSideBounds.mFlags = mSideBounds.mFlags & ~0xc0000000;
+                mUndersideBounds.mFlags &= ~TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS;
+                mTopBounds.mFlags &= ~TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS;
+                mSideBounds.mFlags = mSideBounds.mFlags & ~TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS;
                 mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, NULL);
             }
         }
@@ -641,8 +641,8 @@ void Togezo::StartSlideFromStriker(ReactiveObject *striker) {
     mTargetVelocity.x = 0;
     mTargetVelocity.y = -0x4800;
     mTargetVelocity.z = 0;
-    mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | 0x140;
-    mCollider.mParams.mSecondCategory = 10;
+    mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | COLLIDER_CATEGORY_MASK_THROWN_OR_SLIDING;
+    mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_OR_SLIDING;
     mCollider.mParams.mContactCallback = ResolveSlideOrThrownContact;
     mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2400000;
     mSideBounds.mFlags = mSideBounds.mFlags | 0x2400000;

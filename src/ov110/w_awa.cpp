@@ -313,7 +313,7 @@ s32 WAwa::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mCollider.SetupCollider(this, &gWAwaColliderParams, 0);
-    mCollider.mShapeKind = 1;
+    mCollider.mShapeKind = COLLIDER_SHAPE_KIND_CENTER_DISTANCE;
     mCollider.AddToColliderList();
     mRotationOffset.mX = 0;
     mRotationOffset.mY = 0;

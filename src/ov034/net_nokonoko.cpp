@@ -428,7 +428,7 @@ void ResolveNetNokonokoContact(Collider *ownCollider, Collider *otherCollider) {
         return;
     }
     ownObject->mSlotContactBlockRemaining[otherObject->mOwnerSlot] = 5;
-    if (otherCollider->mParams.mSecondCategory != 9) {
+    if (otherCollider->mParams.mSecondCategory != COLLIDER_SECOND_CATEGORY_NET_ATTACK) {
         u8 depthFilter = ownCollider->mDepthFilter;
         BOOL isHalfTurnAtZeroDepthFilter = FALSE;
         if (depthFilter == 0) {
