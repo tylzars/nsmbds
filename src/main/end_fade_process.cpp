@@ -201,10 +201,10 @@ void StartDisplayAndRequestObject(void) {
     gRequestedObjectLatch = 0;
 }
 
-BOOL CreateRequestedObjectIfPending(void) {
+Process *CreateRequestedObjectIfPending(void) {
     u16 requestedObjectId;
     if (gRequestedObjectLatch != 0 || (requestedObjectId = gRequestedObjectId) == 0x181) {
-        return FALSE;
+        return NULL;
     }
     if (requestedObjectId == 0) {
         UpdateSleepWhileStateThenForward(0x20100);
@@ -213,9 +213,9 @@ BOOL CreateRequestedObjectIfPending(void) {
     if (createdObject != NULL) {
         gRequestedObjectId = 0x181;
         gRequestedObjectLatch = 1;
-        return (BOOL) createdObject;
+        return createdObject;
     }
-    return FALSE;
+    return NULL;
 }
 
 void SetActiveObjectFade(void *fade) {

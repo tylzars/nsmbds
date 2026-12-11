@@ -113,7 +113,7 @@ s32 CourseIntroScreen::TryInitOnCreate() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     GX_LoadBGPltt(gCourseIntroMainBgPalette, 0, 2);
     void *layoutFile = LoadFileToHeapAndStoreCache(FILE_UISTUDIO_UI_O_1P_COURSE_DEMO_U_BNCL);
-    u32 heapBlockSize = GetHeapBlockSize(gMainHeap, (s32) layoutFile);
+    u32 heapBlockSize = GetHeapBlockSize(gMainHeap, layoutFile);
     mLayoutFileCopy = AllocFromHeapEx(gMainHeap, heapBlockSize, -4);
     MI_CpuCopy8(layoutFile, mLayoutFileCopy, heapBlockSize);
     FreeBlockIfNotNull(layoutFile);

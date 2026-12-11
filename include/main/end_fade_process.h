@@ -26,7 +26,7 @@ void ResetDisplayAndSetupG3xLight(void);
 BOOL RequestObjectIfChanged(u32 objectId, u32 objectArgument);
 void RequestObjectIfChangedWithValue(u32 objectId, u32 objectArgument, u32 value);
 void StartDisplayAndRequestObject(void);
-BOOL CreateRequestedObjectIfPending(void);
+Process *CreateRequestedObjectIfPending(void);
 
 class EndFadeProcess : public EndOnFailedCreateProcess {
 public:

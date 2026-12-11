@@ -432,7 +432,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
     }
     gStuckWatchEnabled = mStuckWatchSetting;
     SetupCourseAndRequestObject(13, 0, mGroupIndex, mSubgroupIndex, mItemIndex, 0, slotMask, firstSlotCharacter,
-                                secondSlotCharacter, (u8) gSlotPowerSetting, mSubitemIndex, gChoiceBits[mChoiceIndex],
+                                secondSlotCharacter, gSlotPowerSetting, mSubitemIndex, gChoiceBits[mChoiceIndex],
                                 (u8) mUnk_1f0, (u8) mButtonLayout, (u8) mUnk_210, (u8) mStuckWatchSetting, -1);
     switch (mRoamingEntriesSetting) {
         case 0:

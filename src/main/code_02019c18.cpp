@@ -90,9 +90,9 @@ BOOL LineRider::TryAttachToStraightLine(SegmentedLine *line) {
         objectHorizontal = mObject->mPos.x;
         sampleLimit = line->mLength - 0x4000;
         for (sampleDistance = 0x4000; sampleDistance <= sampleLimit; sampleDistance += 0x8000) {
-            s32 uTimesC = (s32) (((s64) sampleDistance * cosine + 0x800) >> 12);
+            s32 uTimesC = ((s64) sampleDistance * cosine + 0x800) >> 12;
             sampleVertical = uTimesC + line->mPoints[1].mY;
-            s32 uTimesS = (s32) (((s64) sampleDistance * sine + 0x800) >> 12);
+            s32 uTimesS = ((s64) sampleDistance * sine + 0x800) >> 12;
             horizontalGap = objectHorizontal - (line->mPoints[1].mX - uTimesS);
             if (horizontalGap > 0x4000 || horizontalGap < -0x4000) {
                 continue;
@@ -185,8 +185,8 @@ BOOL LineRider::TryAttachToSegmentedLine(SegmentedLine *line) {
                 sine = data_02080304[(angle >> 4) * 2];
                 cosine = data_02080304[(angle >> 4) * 2 + 1];
             }
-            s32 tTimesC = (s32) (((s64) segmentSample * cosine + 0x800) >> 12);
-            s32 tTimesS = (s32) (((s64) segmentSample * sine + 0x800) >> 12);
+            s32 tTimesC = ((s64) segmentSample * cosine + 0x800) >> 12;
+            s32 tTimesS = ((s64) segmentSample * sine + 0x800) >> 12;
             sampleVertical = line->mPoints[segmentIndex].mY - tTimesC;
             sampleHorizontal = tTimesS + line->mPoints[segmentIndex].mX;
             horizontalGap = objectHorizontal - sampleHorizontal;
@@ -448,10 +448,10 @@ void StraightLine::SetupLine(WorldObject *owner, s32 offsetHorizontal, s32 offse
         mEndDistance = endDistance;
         mStartDistance = startDistance;
     } else {
-        mOffset.mX = (s32) (((s64) offsetHorizontal * scale->x + 0x800) >> 12);
-        mOffset.mY = (s32) (((s64) offsetVertical * scale->y + 0x800) >> 12);
-        mEndDistance = (s32) (((s64) endDistance * scale->y + 0x800) >> 12);
-        mStartDistance = (s32) (((s64) startDistance * scale->y + 0x800) >> 12);
+        mOffset.mX = ((s64) offsetHorizontal * scale->x + 0x800) >> 12;
+        mOffset.mY = ((s64) offsetVertical * scale->y + 0x800) >> 12;
+        mEndDistance = ((s64) endDistance * scale->y + 0x800) >> 12;
+        mStartDistance = ((s64) startDistance * scale->y + 0x800) >> 12;
     }
     mOwner = owner;
     mLength = mEndDistance - mStartDistance;
@@ -493,7 +493,7 @@ void StraightLine::CarryRiders() {
         s32 lineDistance = rider->mLineDistance;
         position = &rider->mObject->mPos;
         mask = gWrapMask;
-        x = (s32) ((s64) lineDistance * sine + 0x800 >> 12);
+        x = (s64) lineDistance * sine + 0x800 >> 12;
         newX = mStartPos.mX - x;
         position->x = (position->x & ~mask) + (newX & mask);
         position->y = mStartPos.mY + (s32) ((s64) lineDistance * cosine + 0x800 >> 12);
@@ -543,9 +543,9 @@ void SegmentedLine::WriteLengths(s32 firstLength, s32 secondLength, s32 thirdLen
         mLengths[1] = secondLength;
         mLengths[2] = thirdLength;
     } else {
-        mLengths[0] = (s32) (((s64) firstLength * lengthScale->mY + 0x800) >> 12);
-        mLengths[1] = (s32) (((s64) secondLength * lengthScale->mY + 0x800) >> 12);
-        mLengths[2] = (s32) (((s64) thirdLength * lengthScale->mY + 0x800) >> 12);
+        mLengths[0] = ((s64) firstLength * lengthScale->mY + 0x800) >> 12;
+        mLengths[1] = ((s64) secondLength * lengthScale->mY + 0x800) >> 12;
+        mLengths[2] = ((s64) thirdLength * lengthScale->mY + 0x800) >> 12;
     }
     mLength = 0;
     for (i = 0; i < 3; i++) {
@@ -606,7 +606,7 @@ void SegmentedLine::CarryRiders() {
         }
         tableIndex = (u16) GetAngleAtIndex(segmentIndex) >> 4;
         position = &rider->mObject->mPos;
-        offsetX = (s32) ((s64) riderDistance * data_02080304[tableIndex * 2] + 0x800 >> 12);
+        offsetX = (s64) riderDistance * data_02080304[tableIndex * 2] + 0x800 >> 12;
         position->x = mPoints[segmentIndex].mX + offsetX;
         position->y =
             mPoints[segmentIndex].mY - (s32) ((s64) riderDistance * data_02080304[tableIndex * 2 + 1] + 0x800 >> 12);

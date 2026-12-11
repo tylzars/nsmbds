@@ -161,7 +161,7 @@ void UpdateHaltScreen(void) {
     gHaltScreenState = state;
 }
 
-void RunHaltScreenLoop(u32 p) {
+void RunHaltScreenLoop(u32 *p) {
     u16 imeBefore;
 
     imeBefore = reg_OS_IME;

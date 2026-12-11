@@ -226,11 +226,11 @@ void WorldObject::RefreshVelocityFromSpeed() {
     s32 verticalSum;
     s32 depthValue;
     s32 angleIndex = ((u16) mMoveRotation.mAngleY >> 4) * 2;
-    depthValue = (s32) ((s64) speed * data_02080304[angleIndex + 1] + 0x800 >> 12);
+    depthValue = ((s64) speed * data_02080304[angleIndex + 1] + 0x800 >> 12);
     if ((verticalSum = mVelocity.y + mVerticalAcceleration) >= verticalFloor) {
         verticalFloor = verticalSum;
     }
-    mVelocity.x = (s32) ((s64) speed * data_02080304[angleIndex] + 0x800 >> 12);
+    mVelocity.x = ((s64) speed * data_02080304[angleIndex] + 0x800 >> 12);
     mVelocity.y = verticalFloor;
     mVelocity.z = depthValue;
 }

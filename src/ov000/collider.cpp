@@ -224,7 +224,7 @@ s32 ClassifyLineYAtX(s32 startX, s32 startY, s32 endX, s32 endY, s32 pointX, s32
     lineDelta.mY = endY - startY;
     PlaneVector pointOffset;
     pointOffset.mX = pointX - startX;
-    pointOffset.mY = FX_Div((s32) (((s64) pointOffset.mX * lineDelta.mY + 0x800) >> 12), lineDelta.mX);
+    pointOffset.mY = FX_Div((((s64) pointOffset.mX * lineDelta.mY + 0x800) >> 12), lineDelta.mX);
     if (pointOffset.mY + startY < pointY) {
         return 1;
     }
@@ -309,7 +309,7 @@ s32 ClassifyLineXAtY(s32 startX, s32 startY, s32 endX, s32 endY, s32 pointX, s32
     PlaneVector pointOffsetFromEnd;
     pointOffsetFromEnd.mY = pointY - endY;
     pointOffsetFromEnd.mX =
-        FX_Div((s32) (((s64) pointOffsetFromEnd.mY * endToStartDelta.mX + 0x800) >> 12), endToStartDelta.mY);
+        FX_Div((((s64) pointOffsetFromEnd.mY * endToStartDelta.mX + 0x800) >> 12), endToStartDelta.mY);
     if (pointOffsetFromEnd.mX + endX < pointX) {
         return 1;
     }

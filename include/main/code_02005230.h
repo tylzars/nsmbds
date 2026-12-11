@@ -61,7 +61,7 @@ void SetIrqWriteScrollHandler(void);
 void SetIrqStopOrResetDmaHandler(void);
 void SetIrqWakeThreadsHandler(void);
 void ResetIrqQueuesAndSetWakeHandler(void);
-void RunHaltScreenLoop(u32 p);
+void RunHaltScreenLoop(u32 *p);
 void UpdateHaltScreen(void);
 void BusyLoopUntilVBlankStart(void);
 void InitHaltScreen(void);

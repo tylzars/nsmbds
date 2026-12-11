@@ -151,7 +151,8 @@ u32 ResolveEntryAtPositionForSlot(s32 positionX, s32 positionY, s32 slot) {
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[slot] =
                 (shapeIndex = GetShapeIndexForCharacter(GetSlotCharacter(slot)));
             if (flags & 0x10) {
-                if ((u8) (*slotFlagsPtr & 1) == 0) {
+                u8 flagBit = *slotFlagsPtr & 1;
+                if (flagBit == 0) {
                     gScreenTransitionHolder.mScreenTransition.mShapeIndex[slot] = 8;
                     *slotFlagsPtr |= 3;
                 } else {
@@ -159,11 +160,13 @@ u32 ResolveEntryAtPositionForSlot(s32 positionX, s32 positionY, s32 slot) {
                     *slotFlagsPtr |= 5;
                 }
             } else if (GetEntryById(gEntryId)->mFlags & 1) {
-                if ((u8) (*slotFlagsPtr & 1) == 0) {
+                u8 flagBit = *slotFlagsPtr & 1;
+                if (flagBit == 0) {
                     *slotFlagsPtr |= 2;
                 }
             } else {
-                if ((u8) (*slotFlagsPtr & 1)) {
+                u8 flagBit = *slotFlagsPtr & 1;
+                if (flagBit) {
                     *slotFlagsPtr |= 4;
                 }
             }
@@ -318,7 +321,7 @@ CourseEntry *GetEntries(void) {
 }
 
 CourseEntry *GetEntryById(s32 entryId) {
-    s32 signedEntryId = (s8) entryId;
+    s8 signedEntryId = entryId;
     if (signedEntryId < 0) {
         return gSlotEntries[-1 - signedEntryId];
     }
@@ -455,7 +458,8 @@ void ToggleSeqIdOverride(void) {
 
 void SetSlotPositionAndCopyFlag(s32 slot, s32 positionX, s32 positionY) {
     func_ov000_020a8de8_inline(gSlotPositions[slot], positionX, positionY);
-    if ((u8) (data_0208b098[slot] & 1) == 0) {
+    u8 flagBit = data_0208b098[slot] & 1;
+    if (flagBit == 0) {
         gSlotCopiedFlags[slot] = 0;
     } else {
         gSlotCopiedFlags[slot] = 1;

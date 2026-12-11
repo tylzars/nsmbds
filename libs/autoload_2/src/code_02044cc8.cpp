@@ -531,7 +531,7 @@ void func_02044d08(Heap *self) {
     NNS_FndFreeToFrmHeap(self->mHandle, 3);
 }
 
-u32 GetHeapBlockSize(Heap *self, s32 block) {
+u32 GetHeapBlockSize(Heap *self, void *block) {
     u32 size;
 
     LockHeap(self);

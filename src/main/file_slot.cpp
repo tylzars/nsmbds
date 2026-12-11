@@ -40,7 +40,7 @@ void *FileSlot::LoadFile(u32 fileId, u32 loadMode) {
         mId = fileId;
         mUnk_0a = loadMode;
         mHeap = gCurrentHeap;
-        mSize = GetHeapBlockSize(gCurrentHeap, (s32) mData);
+        mSize = GetHeapBlockSize(gCurrentHeap, mData);
         DC_StoreRange(mData, mSize);
     }
     return mData;

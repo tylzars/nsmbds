@@ -11,9 +11,9 @@ void OS_Halt(void);
 void HaltWithStackSnapshot(void);
 }
 
-void RunHaltScreenLoop(u32 imeBefore);
+void RunHaltScreenLoop(u32 *registerSnapshot);
 
-void StoreSnapshotAndRunHaltScreen(u32 registerSnapshot, void *b);
+void StoreSnapshotAndRunHaltScreen(u32 *registerSnapshot, void *b);
 void SendPxiWordWithRetry(s32 data, s32 waitArgument);
-void HaltWithSnapshot(void *registerSnapshot);
+void HaltWithSnapshot(u32 *registerSnapshot);
 void HaltSkippingHaltScreen(void);

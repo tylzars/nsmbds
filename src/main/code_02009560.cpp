@@ -44,7 +44,7 @@ void *AllocHeapBlockIntoSlot(FileSlot *slot, u32 size) {
         slot->mId = 0x7a5;
         slot->mUnk_0a = 0;
         slot->mHeap = gCurrentHeap;
-        slot->mSize = GetHeapBlockSize(gCurrentHeap, (s32) slot->mData);
+        slot->mSize = GetHeapBlockSize(gCurrentHeap, slot->mData);
     }
     return slot->mData;
 }
@@ -314,7 +314,7 @@ void LoadMainObjPalette(u32 fileId, u32 offset, s32 isCompressed) {
     if (paletteData == NULL) {
         return;
     }
-    GX_LoadOBJPltt(paletteData, offset, GetHeapBlockSize(gCurrentHeap, (s32) paletteData));
+    GX_LoadOBJPltt(paletteData, offset, GetHeapBlockSize(gCurrentHeap, paletteData));
     FreeBlockIfNotNull(paletteData);
 }
 
@@ -330,7 +330,7 @@ void LoadMainObjExtendedPalette(u32 fileId, u32 offset, s32 isCompressed) {
     if (paletteData == NULL) {
         return;
     }
-    heapBlockSize = GetHeapBlockSize(gCurrentHeap, (s32) paletteData);
+    heapBlockSize = GetHeapBlockSize(gCurrentHeap, paletteData);
     GX_BeginLoadOBJExtPltt();
     GX_LoadOBJExtPltt(paletteData, offset, heapBlockSize);
     GX_EndLoadOBJExtPltt();
@@ -345,7 +345,7 @@ void UploadMainObjExtendedPalette(u32 fileId, u32 offset) {
     if (paletteFileData == NULL) {
         return;
     }
-    heapBlockSize = GetHeapBlockSize(gCurrentHeap, (s32) paletteFileData);
+    heapBlockSize = GetHeapBlockSize(gCurrentHeap, paletteFileData);
     GX_BeginLoadOBJExtPltt();
     GX_LoadOBJExtPltt(paletteFileData, offset, heapBlockSize);
     GX_EndLoadOBJExtPltt();
@@ -362,7 +362,7 @@ void LoadMainBgPalette(u32 fileId, u32 offset, s32 isCompressed) {
     if (paletteData == NULL) {
         return;
     }
-    GX_LoadBGPltt(paletteData, offset, GetHeapBlockSize(gCurrentHeap, (s32) paletteData));
+    GX_LoadBGPltt(paletteData, offset, GetHeapBlockSize(gCurrentHeap, paletteData));
     FreeBlockIfNotNull(paletteData);
 }
 
@@ -371,7 +371,7 @@ void UploadMainBgExtendedPalette(u32 fileId, u32 offset) {
     u32 heapBlockSize;
 
     paletteFileData = FindSlotFileData(fileId);
-    heapBlockSize = GetHeapBlockSize(gCurrentHeap, (s32) paletteFileData);
+    heapBlockSize = GetHeapBlockSize(gCurrentHeap, paletteFileData);
     if (paletteFileData == NULL) {
         return;
     }
@@ -385,7 +385,7 @@ void LoadSubBgPalette(u32 fileId, u32 offset) {
     u32 heapBlockSize;
 
     paletteData = LoadFileToHeapAndStoreCache(fileId);
-    heapBlockSize = GetHeapBlockSize(gCurrentHeap, (s32) paletteData);
+    heapBlockSize = GetHeapBlockSize(gCurrentHeap, paletteData);
     if (paletteData == NULL) {
         return;
     }

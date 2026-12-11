@@ -1,5 +1,5 @@
     .text
-    .extern _Z16HaltWithSnapshotPv
+    .extern _Z16HaltWithSnapshotPj
     .arm
 
 // Builds a register snapshot on the stack (cpsr, r0-r14 with sp as it was before the call, -1 in the pc slot) and calls
@@ -21,7 +21,7 @@ HaltWithStackSnapshot:
     // pc slot = -1
     mvn r2, #0
     str r2, [sp, #64]
-    bl _Z16HaltWithSnapshotPv
+    bl _Z16HaltWithSnapshotPj
     // r3 = the saved lr; drop the snapshot and return through it
     ldr r3, [sp, #60]
     add sp, sp, #68

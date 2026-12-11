@@ -48,7 +48,7 @@ public:
     virtual void func_v9();
     virtual void func_v10();
     virtual u32 ResizeBlock(s32 a, s32 b);
-    virtual u32 GetBlockSize(s32 a);
+    virtual u32 GetBlockSize(void *a);
     virtual u32 GetAllocatableSizeWordAligned();
     virtual void func_v14();
     virtual u32 GetAllocatableSize(s32 a);
@@ -72,7 +72,7 @@ extern void (*gFreeHook)(Heap *a, void *b);
 extern void (*gAllocHook)(Heap *a, void *b, u32 c, s32 d);
 extern void (*gPreviousSwitchCallback)(void *a, void *b);
 
-u32 GetHeapBlockSize(Heap *self, s32 block);
+u32 GetHeapBlockSize(Heap *self, void *block);
 void func_02044d08(Heap *self);
 void func_02044d1c(Heap *self);
 void FreeVisitedBlock(void *block, NNSFndHeapHandle handle);
