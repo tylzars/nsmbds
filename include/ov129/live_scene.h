@@ -1,6 +1,12 @@
 #pragma once
 
 #include "types.h"
+// DrawNumberByDivision alignment: the digit cells are centered on drawX.
+#define NUMBER_ALIGNMENT_CENTERED_ON_X 0
+// DrawNumberByDivision alignment: the last digit is drawn at drawX and the others to its left.
+#define NUMBER_ALIGNMENT_LAST_DIGIT_AT_X 1
+// DrawNumberByDivision alignment: the first digit is drawn at drawX and the others to its right.
+#define NUMBER_ALIGNMENT_FIRST_DIGIT_AT_X 2
 
 void DrawSixDigitNumber(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawArg, s32 alignment, s32 glyphBase);
 void DrawFourDigitNumberWithMatrix(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawArg, s32 scale, u16 angle,

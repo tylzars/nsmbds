@@ -945,7 +945,7 @@ void MultiDropBinScene::DrawBinsAndCounts() {
                 DrawEntriesOnBoth(gDropBinClearEntryTable[0], drawLeft, drawTop, -1, drawArg);
             }
         } else if (mBins[i].mIsTouched == 0 && mBins[i].mDropCount != 0) {
-            DrawNumberByDivision(drawLeft, drawTop, mBins[i].mDropCount, 0, -1, 0, 60);
+            DrawNumberByDivision(drawLeft, drawTop, mBins[i].mDropCount, 0, -1, NUMBER_ALIGNMENT_CENTERED_ON_X, 60);
         }
     }
 }
@@ -1016,7 +1016,7 @@ void MultiDropBinScene::DrawCountNumbers() {
     for (s32 i = 0; i < 24; i++) {
         if (mCountNumbers[i].mIsShown != 0) {
             DrawNumberByDivision(mCountNumbers[i].mPosX >> 12, mCountNumbers[i].mPosY >> 12, mCountNumbers[i].mNumber,
-                                 0, -1, 0, 60);
+                                 0, -1, NUMBER_ALIGNMENT_CENTERED_ON_X, 60);
         }
     }
 }

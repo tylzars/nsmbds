@@ -515,7 +515,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
     mScrollCatchUps[slot].mVerticalGap = 0;
     mScrollCatchUps[slot].mHorizontalState = 0;
     mScrollCatchUps[slot].mVerticalState = 0;
-    if (isInitOnCreate != 0 && gIsChildCreatePending != 0) {
+    if (isInitOnCreate != SCROLL_CATCH_UP_STATE_IDLE && gIsChildCreatePending != 0) {
         mHorizontalLead[slot] = 0x20000;
         mHorizontalLeadPixels[slot] = 0x20;
     } else {

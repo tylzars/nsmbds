@@ -373,7 +373,8 @@ s32 MultiMissileScene::DrawObject() {
         mTeamScores[1].DrawIconsAndScore();
         Thrower *localThrowerPtr = &mPlayers[gOwnParticipantIndex];
         if (localThrowerPtr->mAmmoCount != 0 || localThrowerPtr->IsAmmoCountShown() != 0) {
-            DrawNumberByDivision(0xe4, 8, mPlayers[gOwnParticipantIndex].mAmmoCount, 0, 0, 2, 0);
+            DrawNumberByDivision(0xe4, 8, mPlayers[gOwnParticipantIndex].mAmmoCount, 0, 0,
+                                 NUMBER_ALIGNMENT_FIRST_DIGIT_AT_X, 0);
             DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[1], 0xd5, 8, NULL);
             HalfScaleMatrix halfScaleMatrix = gHalfScaleMatrix;
             DrawMatrixEntryOnLowerAsIs(gEntryListPair.mFirstEntries, 0xc5, 8, &halfScaleMatrix);
@@ -1784,7 +1785,7 @@ void ScoreToken::DrawLiveItem() {
             glyphBase = 60;
             break;
     }
-    DrawNumberByDivision(screenColumn + 16, screenRow, mAmount, -1, -1, 2, glyphBase);
+    DrawNumberByDivision(screenColumn + 16, screenRow, mAmount, -1, -1, NUMBER_ALIGNMENT_FIRST_DIGIT_AT_X, glyphBase);
 }
 
 TeamScore::TeamScore() {
@@ -1846,7 +1847,7 @@ void TeamScore::DrawIconsAndScore() {
         scoreColumn = mPos.mX + 42 + columnOffset;
     }
     if (mScore < 100) {
-        DrawNumberByDivision(scoreColumn, iconRow, mScore, -1, -1, 1, 60);
+        DrawNumberByDivision(scoreColumn, iconRow, mScore, -1, -1, NUMBER_ALIGNMENT_LAST_DIGIT_AT_X, 60);
     } else {
         DrawSixDigitNumber(scoreColumn, iconRow, mScore, -1, -1, 1, 0);
     }

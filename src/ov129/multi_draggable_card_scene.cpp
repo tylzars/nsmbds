@@ -352,8 +352,8 @@ void MultiDraggableCardScene::DrawEntriesCardsAndDeckCounts() {
                 PlaneVector countHorizontalPos = ComputeDeckPos(i);
                 PlaneVector countVerticalPos = ComputeDeckPos(i);
                 s32 deckCount = CountDeckCards(i);
-                DrawNumberByDivision((countHorizontalPos.mX >> 12) + 8, countVerticalPos.mY >> 12, deckCount, -1, 0, 1,
-                                     60);
+                DrawNumberByDivision((countHorizontalPos.mX >> 12) + 8, countVerticalPos.mY >> 12, deckCount, -1, 0,
+                                     NUMBER_ALIGNMENT_LAST_DIGIT_AT_X, 60);
             }
             mDecks[i][0]->DrawIfVisible();
         }

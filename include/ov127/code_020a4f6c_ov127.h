@@ -5,6 +5,10 @@
 
 struct MicState;
 
+// Amplifier gain level the microphone starts with.
+#define MICROPHONE_AMP_GAIN_INITIAL 2
+// Highest amplifier gain level WriteMicAmpGain accepts.
+#define MICROPHONE_AMP_GAIN_LIMIT 3
 #define RIBBON_TARGET_CONTACT_KIND_CROSSED 1
 #define RIBBON_TARGET_CONTACT_KIND_CROSSED_SMALL_OFFSET 2
 #define RIBBON_TARGET_CONTACT_KIND_ENDPOINT 3

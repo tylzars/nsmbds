@@ -237,7 +237,7 @@ void DrawMultiEntryList2(s32 drawX, s32 drawY, s32 drawMode, s32 drawArg) {
 }
 
 void DrawCenteredTimerAndEntry(s32 value) {
-    DrawNumberByDivision(128, 12, value, 1, 0, 0, 0);
+    DrawNumberByDivision(128, 12, value, 1, 0, NUMBER_ALIGNMENT_CENTERED_ON_X, 0);
     DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[3], 96, 12, NULL);
 }
 
@@ -286,12 +286,12 @@ void DrawNumberByDivision(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 dra
     }
     offset = 0;
     switch (alignment) {
-        case 0:
+        case NUMBER_ALIGNMENT_CENTERED_ON_X:
             offset = digitCount * 8 - 8;
             break;
-        case 1:
+        case NUMBER_ALIGNMENT_LAST_DIGIT_AT_X:
             break;
-        case 2:
+        case NUMBER_ALIGNMENT_FIRST_DIGIT_AT_X:
             offset = digitCount * 16 - 16;
             break;
     }

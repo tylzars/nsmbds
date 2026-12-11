@@ -931,6 +931,22 @@ class PlayerDice;
 
 #define MULTI_DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED 2
 #define MULTI_DIE_STATE_RAISED_UNTIL_CONFIRMED 3
+// Result of MultiDie.ComputeRepeatKindAndTopValues when no value is shown on two dice.
+#define MULTI_DIE_REPEAT_KIND_NONE 0
+// Result of MultiDie.ComputeRepeatKindAndTopValues when the most common value is shown on two dice and no second value
+// is.
+#define MULTI_DIE_REPEAT_KIND_ONE_PAIR 1
+// Result of MultiDie.ComputeRepeatKindAndTopValues when two different values are each shown on two dice.
+#define MULTI_DIE_REPEAT_KIND_TWO_PAIRS 2
+// Result of MultiDie.ComputeRepeatKindAndTopValues when one value is shown on three dice and no second value is shown
+// on two.
+#define MULTI_DIE_REPEAT_KIND_THREE_EQUAL 3
+// Result of MultiDie.ComputeRepeatKindAndTopValues when one value is shown on three dice and another on two.
+#define MULTI_DIE_REPEAT_KIND_THREE_AND_PAIR 4
+// Result of MultiDie.ComputeRepeatKindAndTopValues when one value is shown on four dice.
+#define MULTI_DIE_REPEAT_KIND_FOUR_EQUAL 5
+// Result of MultiDie.ComputeRepeatKindAndTopValues when one value is shown on all five dice.
+#define MULTI_DIE_REPEAT_KIND_FIVE_EQUAL 6
 #define MULTI_DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE 4
 #define MULTI_DIE_STATE_RETURN_TO_HOME_THEN_SETTLE 5
 #define MULTI_DIE_STATE_REPLACED_OFFSCREEN 6

@@ -683,7 +683,7 @@ s32 MultiPlayerCardScene::DrawObject() {
     }
     mUnk_c0.ResetView();
     if ((gMainDispcntFlags & 4) != 0) {
-        DrawNumberByDivision(192, 184, gHighestTally, 1, -1, 2, 0);
+        DrawNumberByDivision(192, 184, gHighestTally, 1, -1, NUMBER_ALIGNMENT_FIRST_DIGIT_AT_X, 0);
         DrawMultiEntryList2(176, 184, 1, -1);
     }
     if (mIsPayoutShown != 0) {
@@ -693,7 +693,7 @@ s32 MultiPlayerCardScene::DrawObject() {
             payoutImage = gMultiEntryLists[16];
             shownAmount = -shownAmount;
         }
-        DrawNumberByDivision(144, 96, shownAmount, 0, -1, 2, 0);
+        DrawNumberByDivision(144, 96, shownAmount, 0, -1, NUMBER_ALIGNMENT_FIRST_DIGIT_AT_X, 0);
         DrawMatrixEntryOnLowerAsIs(payoutImage, 128, 96, NULL);
         DrawMultiEntryList2(112, 96, 0, -1);
     }

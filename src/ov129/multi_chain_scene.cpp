@@ -1312,7 +1312,7 @@ void CounterAddToken::DrawLiveItem() {
             glyphBase = 60;
             break;
     }
-    DrawNumberByDivision(screenHorizontal + 8, iconVertical, 1, 0, -1, 0, glyphBase);
+    DrawNumberByDivision(screenHorizontal + 8, iconVertical, 1, 0, -1, NUMBER_ALIGNMENT_CENTERED_ON_X, glyphBase);
     if (mPlayerIndex == gOwnParticipantIndex) {
         return;
     }
@@ -1368,7 +1368,7 @@ void CounterRemoveToken::DrawLiveItem() {
             break;
     }
 
-    DrawNumberByDivision(screenHorizontal + 8, screenVertical, 1, 0, -1, 0, glyphBase);
+    DrawNumberByDivision(screenHorizontal + 8, screenVertical, 1, 0, -1, NUMBER_ALIGNMENT_CENTERED_ON_X, glyphBase);
     if (mPlayerIndex == gOwnParticipantIndex) {
         return;
     }

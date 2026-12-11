@@ -3,6 +3,13 @@
 #include "types.h"
 
 #define TILE_VALUE_STRIKE_BLOCK 0x40000
+// Tile value bits that make the top-tile test, unless the tile value field 0xf000 is 3, compare the tested cell against
+// the previous position; with any of them set a passing test sets result bit 0x40000000, without them the request bit
+// 0x40000000 is cleared.
+#define TILE_VALUE_PREV_POSITION_CHECK_BITS 0x80000400
+// Tile value bit that makes a strike use the break tables (gBreakTileValuesKind2 and gBreakVariantsKind2 in
+// WriteTileAndBreakBlock; ResolveTileStrike clears the tile and starts a timed bump) instead of the strike tables.
+#define TILE_VALUE_STRIKE_USES_BREAK_TABLE 0x80000
 #define TILE_STRIKE_RESOLVE_MASK 0xc3f
 
 typedef struct TileStrikeRecord {

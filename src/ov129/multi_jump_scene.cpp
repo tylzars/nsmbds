@@ -368,7 +368,8 @@ s32 MultiJumpScene::DrawObject() {
     s32 screenOffset = GetScreenGap();
     s32 secondsVertical = (entriesOffset->mY >> 12) - 186 - screenOffset;
     DrawMatrixEntryOnBothAsIs(gMultiEntryLists[3], secondsHorizontal, secondsVertical, NULL);
-    DrawNumberByDivision(secondsHorizontal, secondsVertical + 16, mSecondsRemaining, -1, -1, 0, 0);
+    DrawNumberByDivision(secondsHorizontal, secondsVertical + 16, mSecondsRemaining, -1, -1,
+                         NUMBER_ALIGNMENT_CENTERED_ON_X, 0);
     PTR_AT(LivePool, this, 0x2424)->DrawLiveItems();
     PTR_AT(LivePool, this, 0x2530)->DrawLiveItems();
     PTR_AT(LivePool, this, 0x263c)->DrawLiveItems();
@@ -604,7 +605,7 @@ void MultiJumpFallOutRemoveToken::DrawLiveItem() {
             break;
     }
 
-    DrawNumberByDivision(swayedHorizontal + 16, positionVertical, 5, -1, -1, 0, glyphBase);
+    DrawNumberByDivision(swayedHorizontal + 16, positionVertical, 5, -1, -1, NUMBER_ALIGNMENT_CENTERED_ON_X, glyphBase);
 }
 
 BOOL MultiJumpScene::TryContinueVBlankWrite() {

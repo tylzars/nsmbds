@@ -130,7 +130,7 @@ u32 TileContact::FindUndersideContacts(u32 requestFlags, s32 wrapOffset) {
                 contactBits = BOUNDS_CONTACT_FLAG_BUMP_HIT;
                 if (!(u8) (bounds->mOptionFlags & BOUNDS_OPTION_FLAG_NO_BUMP)) {
                     g = 1;
-                    if (boundsValue & 0x40000) {
+                    if (boundsValue & TILE_VALUE_STRIKE_BLOCK) {
                         g = 0;
                     }
                     if (boundsValue & 0x80000) {
@@ -302,7 +302,7 @@ u32 TileContact::FindSideContacts(u32 requestFlags, u32 side, s32 wrapOffset) {
                     contactBits = BOUNDS_CONTACT_FLAG_BUMP_HIT;
                     if (!(u8) (bounds->mOptionFlags & BOUNDS_OPTION_FLAG_NO_BUMP)) {
                         g = 1;
-                        if (boundsValue & 0x40000) {
+                        if (boundsValue & TILE_VALUE_STRIKE_BLOCK) {
                             g = 0;
                         }
                         if (boundsValue & 0x80000) {

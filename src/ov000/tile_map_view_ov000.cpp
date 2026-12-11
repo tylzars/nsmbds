@@ -602,7 +602,7 @@ s32 TileMapView::AdvanceVerticalCatchUp(s32 scroll, s32 slotIndex) {
 
     player = GetObjectBySlot(slotIndex);
     switch (mScrollCatchUps[slotIndex].mVerticalState) {
-        case 1:
+        case SCROLL_CATCH_UP_STATE_WAIT_ACTIONS:
             if (player->mActionsBlocked != 0) {
                 return mScrollCatchUps[slotIndex].mSavedVerticalScroll;
             }
@@ -618,13 +618,13 @@ s32 TileMapView::AdvanceVerticalCatchUp(s32 scroll, s32 slotIndex) {
                 gap += 0x1000;
                 if (gap >= 0) {
                     gap = 0;
-                    mScrollCatchUps[slotIndex].mVerticalState = 0;
+                    mScrollCatchUps[slotIndex].mVerticalState = SCROLL_CATCH_UP_STATE_IDLE;
                 }
             } else {
                 gap -= 0x1000;
                 if (gap <= 0) {
                     gap = 0;
-                    mScrollCatchUps[slotIndex].mVerticalState = 0;
+                    mScrollCatchUps[slotIndex].mVerticalState = SCROLL_CATCH_UP_STATE_IDLE;
                 }
             }
             mScrollCatchUps[slotIndex].mVerticalGap = gap;
@@ -789,7 +789,7 @@ void TileMapView::UpdateVerticalScroll(ViewTransform *viewTransform, Vector *pos
         return;
     }
     followScroll = t->AdvanceVerticalFollowScroll(p, -position->y, slotIndex);
-    if (t->mScrollCatchUps[slotIndex].mVerticalState != 0) {
+    if (t->mScrollCatchUps[slotIndex].mVerticalState != SCROLL_CATCH_UP_STATE_IDLE) {
         followScroll = t->AdvanceVerticalCatchUp(followScroll, slotIndex);
     }
     newScroll = ClampVerticalScrollToBounds(p, followScroll, slotIndex);
@@ -5817,7 +5817,7 @@ void TileMapView::StartScrollCatchUp(s32 slotIndex) {
     mScrollCatchUps[slotIndex].mSavedHorizontalScroll = (gHorizontalScrolls[slotIndex].mMainScroll + 0xfff) & -0x1000;
     mScrollCatchUps[slotIndex].mSavedVerticalScroll = (gVerticalScrolls[slotIndex].mMainScroll + 0xfff) & -0x1000;
     mScrollCatchUps[slotIndex].mHorizontalState = 1;
-    mScrollCatchUps[slotIndex].mVerticalState = 1;
+    mScrollCatchUps[slotIndex].mVerticalState = SCROLL_CATCH_UP_STATE_WAIT_ACTIONS;
 }
 
 void TileMapView::SetGraphicsModeAndBgControl() {

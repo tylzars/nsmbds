@@ -59,7 +59,7 @@ void PlayerCounter::DrawMarkerAmountAndTally() {
     if (mIsTallyShown != 0) {
         DrawMultiEntryList2(tallyDrawX, tallyDrawY, mLayer, -1);
         if (mTally < 100) {
-            DrawNumberByDivision(tallyDrawX + 18, tallyDrawY, mTally, mLayer, -1, 2, 0);
+            DrawNumberByDivision(tallyDrawX + 18, tallyDrawY, mTally, mLayer, -1, NUMBER_ALIGNMENT_FIRST_DIGIT_AT_X, 0);
         } else {
             DrawSixDigitNumber(tallyDrawX + 12, tallyDrawY, mTally, mLayer, -1, 2, 50);
         }
@@ -69,10 +69,12 @@ void PlayerCounter::DrawMarkerAmountAndTally() {
         if (mAmount >= 100) {
             DrawSixDigitNumber(amountDrawX + 12, amountDrawY, mAmount, mLayer, -1, 2, 50);
         } else if (mAmount >= 0) {
-            DrawNumberByDivision(amountDrawX + 18, amountDrawY, mAmount, mLayer, -1, 2, 0);
+            DrawNumberByDivision(amountDrawX + 18, amountDrawY, mAmount, mLayer, -1, NUMBER_ALIGNMENT_FIRST_DIGIT_AT_X,
+                                 0);
         } else {
             DrawEntryOnScreenWithNullMatrix(gMultiEntryLists[16], amountDrawX + 14, amountDrawY, mLayer, -1);
-            DrawNumberByDivision(amountDrawX + 26, amountDrawY, -mAmount, mLayer, -1, 2, 0);
+            DrawNumberByDivision(amountDrawX + 26, amountDrawY, -mAmount, mLayer, -1, NUMBER_ALIGNMENT_FIRST_DIGIT_AT_X,
+                                 0);
         }
     }
 }

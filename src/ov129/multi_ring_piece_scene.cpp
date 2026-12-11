@@ -205,7 +205,7 @@ s32 MultiRingPieceScene::DrawObject() {
                     glyphBase = 60;
                     break;
             }
-            DrawNumberByDivision(136, 160, 1, 0, 0, 1, glyphBase);
+            DrawNumberByDivision(136, 160, 1, 0, 0, NUMBER_ALIGNMENT_LAST_DIGIT_AT_X, glyphBase);
         } else {
             DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[mCurrentPlayer + 14], 120, 160, NULL);
             switch (mCurrentPlayer) {
@@ -225,7 +225,7 @@ s32 MultiRingPieceScene::DrawObject() {
                     glyphBase = 60;
                     break;
             }
-            DrawNumberByDivision(136, 160, 1, 0, 0, 1, glyphBase);
+            DrawNumberByDivision(136, 160, 1, 0, 0, NUMBER_ALIGNMENT_LAST_DIGIT_AT_X, glyphBase);
         }
     }
     mWaveAngle += 192;

@@ -419,6 +419,12 @@ extern u8 **gCurrentScriptPairs;
 #define WORLD_MAP_NODE_KIND_TOWER_SECOND_BUILDING 21
 #define WORLD_MAP_NODE_KIND_CASTLE_SECOND_BUILDING 22
 
+// Value of WorldMapNode.mKind whose entries have the 0x80 flag bit counted by CountFirstHighBitsAndCombineFlags to
+// decide SLOT_SAVE_PROGRESS_FLAG_FIRST_KIND_HIGH_SET.
+#define WORLD_MAP_NODE_KIND_FIRST_KIND_HIGH_SET_GROUP 0x10
+// Value of WorldMapNode.mKind of a kinoko position node whose kinoko flags are set only once
+// SLOT_SAVE_PROGRESS_FLAG_CHOICE_PANEL_STARTED is set.
+#define WORLD_MAP_NODE_KIND_CHOICE_PANEL_GATED_KINOKO 23
 typedef struct WorldMapNode {
     /* 00 */ WorldMapNodeExit *mRecords;
     /* 04 */ u16 mFlatItemIndex;

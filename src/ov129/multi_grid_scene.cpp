@@ -1320,7 +1320,7 @@ void MultiGridScene::DrawSecondsRemaining() {
     if (mIsCountdownShown == 0) {
         return;
     }
-    DrawNumberByDivision(128, 24, mSecondsRemaining, 1, 0, 0, 0);
+    DrawNumberByDivision(128, 24, mSecondsRemaining, 1, 0, NUMBER_ALIGNMENT_CENTERED_ON_X, 0);
     DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[3], 128, 8, NULL);
 }
 

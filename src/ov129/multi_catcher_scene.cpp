@@ -1786,7 +1786,8 @@ void MultiCatcherScene::DrawValuePopups() {
     for (s32 i = 0; i < 32; i++) {
         if (mValuePopups[i].mIsShown) {
             DrawNumberByDivision(mValuePopups[i].mPosX >> 12, mValuePopups[i].mPosY >> 12, mValuePopups[i].mValue, -1,
-                                 -1, 0, gValuePopupGlyphBases[mValuePopups[i].mPlayerIndex]);
+                                 -1, NUMBER_ALIGNMENT_CENTERED_ON_X,
+                                 gValuePopupGlyphBases[mValuePopups[i].mPlayerIndex]);
         }
     }
 }

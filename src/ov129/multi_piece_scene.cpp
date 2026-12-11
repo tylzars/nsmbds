@@ -405,7 +405,7 @@ s32 MultiPieceScene::DrawObject() {
         DrawFourDigitNumberWithMatrix(128, 96, mCountdownSecondsRemaining, 1, -1, 2048, 0, 60);
     }
     DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[3], 24, 16, NULL);
-    DrawNumberByDivision(24, 32, mSecondsRemaining, 0, -1, 0, 0);
+    DrawNumberByDivision(24, 32, mSecondsRemaining, 0, -1, NUMBER_ALIGNMENT_CENTERED_ON_X, 0);
     DrawEntriesAndPiecesToStart();
     for (s32 flyingPlayerIndex = 0; flyingPlayerIndex < 2; flyingPlayerIndex++) {
         mPlayerPieces[flyingPlayerIndex].DrawFlyingPieces();
@@ -452,11 +452,13 @@ void MultiPieceScene::DrawEntriesAndPiecesToStart() {
         entryVertical = panelVerticalFixed >> 12;
         if (playerIndex == gOwnParticipantIndex) {
             DrawEntryByIndex(playerIndex, entryHorizontal, entryVertical - 24, 0, -1);
-            DrawNumberByDivision(entryHorizontal, entryVertical, piecesToStart, 0, -1, 0, 60);
+            DrawNumberByDivision(entryHorizontal, entryVertical, piecesToStart, 0, -1, NUMBER_ALIGNMENT_CENTERED_ON_X,
+                                 60);
         } else {
             entryVertical = 192 - entryVertical;
             DrawEntryByIndex(playerIndex, entryHorizontal, entryVertical - 24, 1, -1);
-            DrawNumberByDivision(entryHorizontal, entryVertical, piecesToStart, 1, -1, 0, 60);
+            DrawNumberByDivision(entryHorizontal, entryVertical, piecesToStart, 1, -1, NUMBER_ALIGNMENT_CENTERED_ON_X,
+                                 60);
         }
     }
 }

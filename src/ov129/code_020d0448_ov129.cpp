@@ -133,7 +133,7 @@ s32 MultiClimbScene::TryInitOnCreate() {
     mMicSetup.mPeakFlags = PEAK_FLAG_TRACK_AMPLITUDE;
     InitMicHardware();
     mMicSetup.InitMicStateFromSetup();
-    WriteMicAmpGain(3);
+    WriteMicAmpGain(MICROPHONE_AMP_GAIN_LIMIT);
     InitMicSampleAnalysisFromState();
     StartMicSampling();
     StartMicSampleAnalysis();

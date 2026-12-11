@@ -370,7 +370,8 @@ void CardHandScene::DrawHandsAndTotals() {
                                       -1, -1);
                 } else {
                     s32 entryFixedY = ComputePlayerEntryPosY(i);
-                    DrawNumberByDivision(totalColumn, entryFixedY >> 12, ComputeHandTotal(i), -1, 1, 2, 60);
+                    DrawNumberByDivision(totalColumn, entryFixedY >> 12, ComputeHandTotal(i), -1, 1,
+                                         NUMBER_ALIGNMENT_FIRST_DIGIT_AT_X, 60);
                 }
             }
             if (mIsHandVisibleByPlayer[i] != 0) {
@@ -402,7 +403,7 @@ void CardHandScene::DrawPlayerEntriesAndScores() {
             if (score < 0) {
                 score = -score;
             }
-            DrawNumberByDivision(entryColumn, entryRow + 24, score, -1, -1, 2, v2);
+            DrawNumberByDivision(entryColumn, entryRow + 24, score, -1, -1, NUMBER_ALIGNMENT_FIRST_DIGIT_AT_X, v2);
         }
     }
 }
@@ -466,10 +467,11 @@ void CardHandScene::DrawResultLinesAndNet() {
             s32 digitShift = 0;
             if (mIsWinnerByPlayer[gOwnParticipantIndex] == 1 && ComputeHandTotal(i) <= 21 ||
                 mIsWinnerByPlayer[gOwnParticipantIndex] == 0 && ComputeHandTotal(gOwnParticipantIndex) <= 21) {
-                DrawNumberByDivision(48, lineRow, ComputeHandTotal(gOwnParticipantIndex), 0, 0, 1, 60);
+                DrawNumberByDivision(48, lineRow, ComputeHandTotal(gOwnParticipantIndex), 0, 0,
+                                     NUMBER_ALIGNMENT_LAST_DIGIT_AT_X, 60);
                 DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[19], 64, lineRow, NULL);
                 DrawEntriesOnLower(gHandResultEntries[i], 80, lineRow, -1, -1);
-                DrawNumberByDivision(112, lineRow, ComputeHandTotal(i), 0, 0, 1, 60);
+                DrawNumberByDivision(112, lineRow, ComputeHandTotal(i), 0, 0, NUMBER_ALIGNMENT_LAST_DIGIT_AT_X, 60);
                 DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[29], 128, lineRow, NULL);
                 totalColumn += 96;
                 localPlayer = gOwnParticipantIndex;
@@ -496,20 +498,20 @@ void CardHandScene::DrawResultLinesAndNet() {
             } else {
                 DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[16], totalColumn + 16 + digitShift, lineRow, NULL);
             }
-            DrawNumberByDivision(totalColumn + 48, lineRow, difference, 0, 0, 1, 0);
+            DrawNumberByDivision(totalColumn + 48, lineRow, difference, 0, 0, NUMBER_ALIGNMENT_LAST_DIGIT_AT_X, 0);
             if (mIsWinnerByPlayer[gOwnParticipantIndex] == 1 && ComputeHandTotal(gOwnParticipantIndex) == 21) {
                 DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[23], totalColumn + 64, lineRow, NULL);
                 if (IsTwoCardHandAtLimit(gOwnParticipantIndex)) {
-                    DrawNumberByDivision(totalColumn + 80, lineRow, 3, 0, 0, 1, 0);
+                    DrawNumberByDivision(totalColumn + 80, lineRow, 3, 0, 0, NUMBER_ALIGNMENT_LAST_DIGIT_AT_X, 0);
                 } else {
-                    DrawNumberByDivision(totalColumn + 80, lineRow, 2, 0, 0, 1, 0);
+                    DrawNumberByDivision(totalColumn + 80, lineRow, 2, 0, 0, NUMBER_ALIGNMENT_LAST_DIGIT_AT_X, 0);
                 }
             } else if (mIsWinnerByPlayer[i] == 1 && ComputeHandTotal(i) == 21) {
                 DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[23], totalColumn + 64, lineRow, NULL);
                 if (IsTwoCardHandAtLimit(i)) {
-                    DrawNumberByDivision(totalColumn + 80, lineRow, 3, 0, 0, 1, 0);
+                    DrawNumberByDivision(totalColumn + 80, lineRow, 3, 0, 0, NUMBER_ALIGNMENT_LAST_DIGIT_AT_X, 0);
                 } else {
-                    DrawNumberByDivision(totalColumn + 80, lineRow, 2, 0, 0, 1, 0);
+                    DrawNumberByDivision(totalColumn + 80, lineRow, 2, 0, 0, NUMBER_ALIGNMENT_LAST_DIGIT_AT_X, 0);
                 }
             }
             lineCount++;
@@ -536,13 +538,13 @@ void CardHandScene::DrawResultLinesAndNet() {
     } else {
         DrawMatrixEntryOnLowerAsIs(signEntry, 160, lineRow + 4, NULL);
     }
-    DrawNumberByDivision(192, lineRow + 4, netAmount, 0, -1, 1, 0);
+    DrawNumberByDivision(192, lineRow + 4, netAmount, 0, -1, NUMBER_ALIGNMENT_LAST_DIGIT_AT_X, 0);
 }
 
 void CardHandScene::DrawTieResult() {
     DrawMultiEntryList2(112, 60, -1, -1);
     DrawMatrixEntryOnBothAsIs(gMultiEntryLists[10], 128, 60, NULL);
-    DrawNumberByDivision(144, 60, 0, -1, -1, 1, 0);
+    DrawNumberByDivision(144, 60, 0, -1, -1, NUMBER_ALIGNMENT_LAST_DIGIT_AT_X, 0);
 }
 
 void CardHandScene::DrawNetAmountsByPlayer() {
@@ -570,7 +572,7 @@ void CardHandScene::DrawNetAmountsByPlayer() {
             } else {
                 DrawMatrixEntryOnBothAsIs(signEntry, 216, entryRow, v3);
             }
-            DrawNumberByDivision(248, entryRow, netAmount, -1, -1, 1, v4);
+            DrawNumberByDivision(248, entryRow, netAmount, -1, -1, NUMBER_ALIGNMENT_LAST_DIGIT_AT_X, v4);
         }
     }
 }

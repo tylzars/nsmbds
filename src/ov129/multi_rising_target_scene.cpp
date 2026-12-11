@@ -229,8 +229,8 @@ void MultiRisingTarget::Draw() {
                     break;
             }
 
-            DrawNumberByDivision((mScorePopupPos.mX >> 12) + 8, (mScorePopupPos.mY >> 12) + 8, mScoreChange, 0, 1, 0,
-                                 glyphBase);
+            DrawNumberByDivision((mScorePopupPos.mX >> 12) + 8, (mScorePopupPos.mY >> 12) + 8, mScoreChange, 0, 1,
+                                 NUMBER_ALIGNMENT_CENTERED_ON_X, glyphBase);
         } else if (mScoreChange < 0) {
             DrawMatrixEntryOnLower(gMultiEntryLists[mPlayerIndex + 14], (mScorePopupPos.mX >> 12) - 8,
                                    (mScorePopupPos.mY >> 12) + 8, -1, 1, NULL);
@@ -257,8 +257,8 @@ void MultiRisingTarget::Draw() {
                     break;
             }
 
-            DrawNumberByDivision((mScorePopupPos.mX >> 12) + 8, (mScorePopupPos.mY >> 12) + 8, -mScoreChange, 0, 1, 0,
-                                 glyphBase);
+            DrawNumberByDivision((mScorePopupPos.mX >> 12) + 8, (mScorePopupPos.mY >> 12) + 8, -mScoreChange, 0, 1,
+                                 NUMBER_ALIGNMENT_CENTERED_ON_X, glyphBase);
         }
     }
     switch (mState) {

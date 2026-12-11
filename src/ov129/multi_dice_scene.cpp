@@ -619,7 +619,7 @@ void MultiDiceScene::AdvanceTimerThenStartPayout() {
                     if ((gParticipantFlags[j] & 2) != 0 && i != j) {
                         if (mPlayerDice[j].mUnk_24 == 0 && mPlayerDice[j].mIsBeaten == 0) {
                             s32 compareResult = mPlayerDice[i].CompareByRepeats(&mPlayerDice[j]);
-                            if (compareResult == -1 || mPlayerDice[i].mRepeatKind == 0) {
+                            if (compareResult == -1 || mPlayerDice[i].mRepeatKind == MULTI_DIE_REPEAT_KIND_NONE) {
                                 winnerFlags.mIsTopByPlayer[i] = zeroWhenBeatenByCompare;
                                 isTie = zeroWhenBeatenByCompare;
                                 winnerCount--;
@@ -846,7 +846,7 @@ s32 MultiDiceScene::DrawObject() {
     s32 localDrawMode = 0;
     s32 otherDrawX = 232;
     s32 otherDrawMode = 1;
-    s32 alignment = 2;
+    s32 alignment = NUMBER_ALIGNMENT_FIRST_DIGIT_AT_X;
     s32 glyphBase = 0;
     u8 currentPlayer;
     for (s32 i = 0; i < 4; i++) {
@@ -1116,7 +1116,7 @@ s32 MultiDie::CompareByRepeats(MultiDie *otherDice) {
 }
 
 s32 MultiDie::ComputeRepeatKindAndTopValues(s16 *topValues) {
-    s32 kind = 0;
+    s32 kind = MULTI_DIE_REPEAT_KIND_NONE;
     s16 valueCounts[6] = {0, 0, 0, 0, 0, 0};
     s32 topCount = 0;
     s32 secondCount = 0;
@@ -1147,23 +1147,23 @@ s32 MultiDie::ComputeRepeatKindAndTopValues(s16 *topValues) {
     switch (topCount) {
         case 2:
             if (secondCount == 2) {
-                kind = 2;
+                kind = MULTI_DIE_REPEAT_KIND_TWO_PAIRS;
             } else {
-                kind = 1;
+                kind = MULTI_DIE_REPEAT_KIND_ONE_PAIR;
             }
             break;
         case 3:
             if (secondCount == 2) {
-                kind = 4;
+                kind = MULTI_DIE_REPEAT_KIND_THREE_AND_PAIR;
             } else {
-                kind = 3;
+                kind = MULTI_DIE_REPEAT_KIND_THREE_EQUAL;
             }
             break;
         case 4:
-            kind = 5;
+            kind = MULTI_DIE_REPEAT_KIND_FOUR_EQUAL;
             break;
         case 5:
-            kind = 6;
+            kind = MULTI_DIE_REPEAT_KIND_FIVE_EQUAL;
             break;
     }
     if (topValues != NULL) {
