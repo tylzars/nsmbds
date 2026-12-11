@@ -8,12 +8,12 @@ class NoLevelFade : public VirtualRoot {
 public:
     NoLevelFade();
     virtual ~NoLevelFade() {}
-    virtual void func_ov001_020cd094();
+    virtual void NopUpdateFade();
     virtual s32 StartFadeIn(s32 stepDivisor, s32 b);
     virtual s32 StartFadeOut();
     virtual BOOL IsFadeClear();
     virtual BOOL IsFaded();
-    virtual s32 func_ov001_020cd038();
+    virtual s32 IsNotFadeClear();
     virtual void NopSetFaded();
     virtual void NopSetFadeClear();
 

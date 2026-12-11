@@ -62,7 +62,7 @@ void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternat
     Unk02003bf8C *sourceRecord;
     Unk02003bf8C *alternateRecord;
     s32 recordCount;
-    Unk02055978 *v3;
+    Unk02055978 *layoutBncdFile;
     s32 z1;
     s32 z2;
     s32 centerShift;
@@ -74,10 +74,10 @@ void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternat
     s32 halfCenteredX;
     rotationCenter.mCenterX = 0;
     rotationCenter.mCenterY = 0;
-    v3 = gLayoutBncdFiles[1];
+    layoutBncdFile = gLayoutBncdFiles[1];
     x = layoutEntry->mX;
     y = layoutEntry->mY;
-    entryBytes = (u8 *) GetLayoutEntry(v3, layoutEntry->mUnk_04);
+    entryBytes = (u8 *) GetLayoutEntry(layoutBncdFile, layoutEntry->mUnk_04);
     switch (layoutEntry->mXMode) {
         case LAYOUT_ENTRY_X_MODE_NO_SHIFT:
             x += offsetX;
@@ -118,10 +118,10 @@ void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternat
             break;
     }
 
-    recordCount = GetLayoutEntryRecordCount(v3, layoutEntry->mUnk_04);
-    sourceRecord = (Unk02003bf8C *) GetLayoutEntryFirstRecord(v3, layoutEntry->mUnk_04);
+    recordCount = GetLayoutEntryRecordCount(layoutBncdFile, layoutEntry->mUnk_04);
+    sourceRecord = (Unk02003bf8C *) GetLayoutEntryFirstRecord(layoutBncdFile, layoutEntry->mUnk_04);
     if (alternateEntry != NULL) {
-        alternateRecord = (Unk02003bf8C *) GetLayoutEntryFirstRecord(v3, alternateEntry->mUnk_04);
+        alternateRecord = (Unk02003bf8C *) GetLayoutEntryFirstRecord(layoutBncdFile, alternateEntry->mUnk_04);
     }
     i = 0;
     if (recordCount <= 0) {

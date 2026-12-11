@@ -83,8 +83,8 @@ void Dip::Start(PlaneVector *position, u32 slot, s32 minLowestY) {
     mAdvanceFunc = &Dip::AdvanceEaseToLowestY;
 }
 
-static inline s32 func_ov118_0218f188_inline(s32 v3) {
-    return v3 + 0x8000;
+static inline s32 func_ov118_0218f188_inline(s32 bottom) {
+    return bottom + 0x8000;
 }
 
 BOOL Dip::TryGetPos(PlaneVector *outPos) {

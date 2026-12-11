@@ -7,7 +7,7 @@ NoLevelFade::NoLevelFade() {
     StartFadeIn(0, 0);
 }
 
-void NoLevelFade::func_ov001_020cd094() {}
+void NoLevelFade::NopUpdateFade() {}
 
 s32 NoLevelFade::StartFadeIn(s32 stepDivisor, s32 b) {
     mState = 1;
@@ -33,7 +33,7 @@ BOOL NoLevelFade::IsFaded() {
     return FALSE;
 }
 
-s32 NoLevelFade::func_ov001_020cd038() {
+s32 NoLevelFade::IsNotFadeClear() {
     if (mState != 1) {
         return 1;
     }

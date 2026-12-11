@@ -4170,8 +4170,8 @@ void ReactiveObject::StartKnockedUpward() {
     StartDefeatedFlight(0, 0x2000, -0x300, 0);
 }
 
-static inline void func_02098e7c_inline(Vector *a, Vector &b) {
-    func_ov000_020a0aac_inline(*a, b);
+static inline void func_02098e7c_inline(Vector *position, Vector &offset) {
+    func_ov000_020a0aac_inline(*position, offset);
 }
 
 void ReactiveObject::RequestEndOnEvent(ReactiveObject *other) {
