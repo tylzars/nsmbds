@@ -15,8 +15,6 @@ inline AngleLine::~AngleLine() {}
 inline ThreePartQuadObject::~ThreePartQuadObject() {}
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gStraightQuadPlatformRecord = {{CreateStraightQuadPlatform, 0xb2, 0xd9}, LoadFileAndResetNextZIndex};
 
 Process *CreateStraightQuadPlatform() {

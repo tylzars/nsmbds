@@ -27,8 +27,6 @@ static inline void PlaceAtFirstRowAndWalkRight(RibbonCharacter *character);
 static inline BOOL IsAtStartHandler(RibbonCharacter *character);
 static inline void StartStruggleUnlessStartOrOffscreen(RibbonCharacter *character);
 
-inline Vector::Vector() {}
-
 ModelFile gRibbonModelFile(FILE_MARIO_MODEL_MG_MARIO_MODEL_MG_NSBMD);
 AnimationFile gRibbonJumpAnimationFile(0xd305);
 AnimationFile gRibbonAlternateJumpAnimationFile(0xd300);

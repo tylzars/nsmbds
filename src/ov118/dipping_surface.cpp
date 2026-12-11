@@ -21,7 +21,6 @@
 #include "main/code_020204d0.h"
 #include "ov118/dipping_surface.h"
 
-inline Vector::Vector() {}
 inline AngleLine::~AngleLine() {}
 void Dip::NopAdvance() {}
 

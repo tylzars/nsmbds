@@ -19,8 +19,6 @@
 #include "code_02044cc8.h"
 #include "ov000/tile_map_view_ov000.h"
 
-inline Vector::Vector() {}
-
 BigPukupukuFn gVelocityYFromTablesFuncEntry = &BigPukupuku::AdvanceVelocityYFromTablesAndMove;
 
 BigPukupukuFn gBigPukupukuHandler = &BigPukupuku::AdvanceUntilNearestInBoxThenChase;

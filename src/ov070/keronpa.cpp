@@ -12,8 +12,6 @@
 #include "code_01ffcedc.h"
 #include "autoload_3/data_0208b6e8.h"
 
-inline Vector::Vector() {}
-
 static const s32 data_ov070_unused[2] = {0, 0};
 
 static inline const KeronpaFn &GetAdvanceShootSegmentFromAdvanceChase();

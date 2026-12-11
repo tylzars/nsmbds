@@ -28,8 +28,6 @@ ProcessKindRecord gWaterSurfaceRecord = {{CreateSurface, 0x116, 0x135}, LoadWate
 
 extern "C" const WaveSegmentSigns gWaveSegmentSigns[6] = {{1, 1}, {-1, -1}, {1, -1}, {-1, 1}, {1, 1}, {-1, -1}};
 
-inline Vector::Vector() {}
-
 inline SurfaceFn Surface::DrawIfSetAndNotBelowBoundFromTryInitPoisonFunc() {
     return &Surface::DrawIfSetAndNotBelowBound;
 }

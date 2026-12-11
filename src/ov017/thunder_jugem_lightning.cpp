@@ -7,8 +7,6 @@
 #include "main/code_02021d78.h"
 #include "ov015/code_021316b4.h"
 
-inline Vector::Vector() {}
-
 Process *CreateThunderJugemLightning(void) {
     return new ThunderJugemLightning();
 }

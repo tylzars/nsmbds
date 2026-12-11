@@ -20,8 +20,6 @@
 #include "code_01ffc968.h"
 #include "ov000/course_scene.h"
 
-inline Vector::Vector() {}
-
 Process *CreatePotKoopaJr(void) {
     return new PotKoopaJr();
 }

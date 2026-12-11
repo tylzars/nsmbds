@@ -24,8 +24,6 @@
 ProcessKindRecord gCheckpointFlagOffsetXRecord = {{CreateCheckpointFlag, 0x9e, 0xba}, LoadSFlagNsbmdAndNsbca};
 ProcessKindRecord gCheckpointFlagOffsetYRecord = {{CreateCheckpointFlagOffsetY, 0x9f, 0xbb}, LoadSFlagNsbmdAndNsbca};
 
-inline Vector::Vector() {}
-
 Process *CreateCheckpointFlag(void) {
     return new CheckpointFlag;
 }

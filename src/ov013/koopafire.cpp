@@ -22,8 +22,6 @@ const u32 gNsbtaFileIdByKind[4] = {0x579, 0x57b, 0x57b, 0x579};
 const ColliderParams gKoopafireColliderParams = {0, 0, 0x5000, 0x5000, 4, 0, 0x83, 4, 0, 0};
 ProcessKindRecord gKoopafireRecord = {{CreateKoopafire, 0x4e, 0x5a}, 0};
 
-inline Vector::Vector() {}
-
 static inline void func_ov013_02139e40_inline(Vector *vector, s32 xValue, s32 yValue, s32 zValue) {
     vector->x = xValue;
     vector->y = yValue;

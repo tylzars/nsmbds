@@ -20,8 +20,6 @@ static inline BOOL func_ov034_02144a6c_inline(BattanFn *firstEntry, BattanFn *se
     return FALSE;
 }
 
-inline Vector::Vector() {}
-
 Process *CreateBattan(void) {
     return new Battan;
 }

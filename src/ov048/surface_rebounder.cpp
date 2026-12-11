@@ -12,8 +12,6 @@
 #include "ov000/tile_contact_find.h"
 #include "ov000/tile_map_view_ov000.h"
 
-inline Vector::Vector() {}
-
 static inline BOOL func_ov048_02148524_inline(SlotPlayer *slotPlayer) {
     return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
 }

@@ -44,8 +44,6 @@ static inline BOOL func_ov118_0218cdb4_inline(SlotPlayer *slotPlayer) {
     return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
-inline Vector::Vector() {}
-
 Process *CreateFlagEntrance(void) {
     return new FlagEntrance;
 }

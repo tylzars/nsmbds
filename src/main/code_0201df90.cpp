@@ -47,8 +47,6 @@ extern "C" s32 gEntranceTypeOffsets[22][4] = {{0, -65536, 0x8000, 0},
                                               {0, 0, 0x8000, 0},
                                               {0, 0, 0x8000, 0}};
 
-inline Vector::Vector() {}
-
 u32 SetFlatItemIndexAndEntryIdFromId(u32 entryId) {
     CourseEntry *entries = GetEntries();
 

@@ -7,8 +7,6 @@
 #include "main/code_02021d78.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 Process *CreateObjCork(void) {
     return new ObjCork;
 }

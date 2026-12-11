@@ -9,8 +9,6 @@
 #include "ov000/tile_contact_find.h"
 #include "main/code_02006b64.h"
 
-inline Vector::Vector() {}
-
 static inline BOOL HasSlotPlayerGroupForOwnerPlayer(SlotPlayer *slotPlayer) {
     return slotPlayer->mGroup == 1;
 }

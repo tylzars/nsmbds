@@ -21,8 +21,6 @@ static inline Vec3 *func_ov010_020ce46c_inline(Vector *vector) {
     return vector;
 }
 
-inline Vector::Vector() {}
-
 ProcessKind gCourseCameraRecord = {CreateCourseCamera, 0x13c, 0x0};
 s32 data_ov010_02129320;
 s32 data_ov010_02129324;

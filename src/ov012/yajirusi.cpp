@@ -6,8 +6,6 @@
 #include "code_02044cc8.h"
 #include "ov012/yajirusi.h"
 
-inline Vector::Vector() {}
-
 inline ModelObject::~ModelObject() {}
 
 inline AngleLine::~AngleLine() {}

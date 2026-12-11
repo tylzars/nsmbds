@@ -7,8 +7,6 @@
 #include "ov000/code_020bbbdc.h"
 #include "ov040/unk_types.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gPositionMarkerRecord = {{CreatePositionMarker, 0x10a, 0x9c}, 0};
 
 Process *CreatePositionMarker(void) {

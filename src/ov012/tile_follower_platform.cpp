@@ -13,8 +13,6 @@
 #include "code_01ff9010.h"
 #include "ov012/tile_follower_platform.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gTileFollowerPlatformRecord = {{CreateTileFollowerPlatform, 0xb6, 0xdd}, LoadFileAndResetNextZIndex};
 // Row picked by bit 16 of the creation word, column by bits 24 and 25: the speed of the tile follower.
 const s16 gTileFollowerPlatformSpeeds[2][4] = {{0x1000, 0x1800, 0x2000, 0x3000}, {-0x1000, -0x1800, -0x2000, -0x3000}};

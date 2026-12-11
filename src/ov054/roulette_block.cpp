@@ -26,8 +26,6 @@ BoundsRecord gRouletteBlockBoundsRecord = {-0xb000,
                                            (BoundsContactFn) RecordStrikerSlotAndStartBump,
                                            (BoundsContactFn) RecordSideContact};
 
-inline Vector::Vector() {}
-
 inline RouletteBlock::~RouletteBlock() {}
 
 Process *CreateRouletteBlock(void) {

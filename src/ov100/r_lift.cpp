@@ -17,8 +17,6 @@
 
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
-inline Vector::Vector() {}
-
 Process *CreateRLift(void) {
     return new RLift();
 }

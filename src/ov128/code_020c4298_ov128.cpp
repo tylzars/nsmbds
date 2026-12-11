@@ -73,8 +73,6 @@ RibbonCharacter *gRibbonTargets[5];
 Ribbon gRibbons[4];
 u32 gRibbonTexPlttOffset;
 
-inline Vector::Vector() {}
-
 static inline s32 ComputeAbsoluteTouchPosX(TouchPoint *touchPoint) {
     s16 absPosX = touchPoint->mPosX;
     if (absPosX < 0) {

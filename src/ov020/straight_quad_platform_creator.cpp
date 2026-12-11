@@ -6,8 +6,6 @@
 #include "ov010/code_02108bec.h"
 #include "main/code_020119e8.h"
 
-inline Vector::Vector() {}
-
 const PlatformCreationRecord gPlatformCreationRecords[] = {{0, 0}, {1, 1}, {3, 3}, {2, 2}};
 const PlatformVelocityRecord gPlatformVelocityRecords[] = {
     {0, -0x10000, 0, 0x1000}, {0, 0x10000, 0, -0x1000}, {0x40000, 0, -0x1000, 0}, {-0x40000, 0, 0x1000, 0}};

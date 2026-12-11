@@ -8,8 +8,6 @@
 #include "code_02044cc8.h"
 #include "code_01ffc968.h"
 
-inline Vector::Vector() {}
-
 Process *CreatePendulumChain() {
     return new PendulumChain();
 }

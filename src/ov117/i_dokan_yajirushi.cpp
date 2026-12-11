@@ -12,8 +12,6 @@
 #include "ov054/file_table_slot_image_oam_entries.h"
 #include "main/main_oam.h"
 
-inline Vector::Vector() {}
-
 Process *CreateIDokanYajirushi(void) {
     return new IDokanYajirushi;
 }

@@ -15,8 +15,6 @@
 
 extern "C" const TileBoundsRecord gTimedBumpBounds = {0x10080000, 0, 0x11000};
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gTimedBumpRecord = {{CreateTimedBump, 0xf1, 0x115}, 0};
 
 Process *CreateTimedBump(void) {

@@ -11,8 +11,6 @@
 #include "ov010/code_02108bec.h"
 #include "ov010/code_020d9fe4.h"
 
-inline Vector::Vector() {}
-
 inline StraightLine::StraightLine() {}
 
 inline StraightLine::~StraightLine() {}

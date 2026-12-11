@@ -42,8 +42,6 @@ static inline void func_ov090_0217db60_inline3(s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
 
-inline Vector::Vector() {}
-
 void LoadRideHeightMushroomDrawerFiles(void) {
     LoadRideHeightMushroomCapFiles();
     LoadIKinokoKukiUNsbtx();

@@ -23,8 +23,6 @@ static inline BOOL func_ov100_02188ab0_inline(s32 value, s32 comparisonValue) {
     return value == comparisonValue;
 }
 
-inline Vector::Vector() {}
-
 Process *CreateKaitenWaku(void) {
     return new KaitenWaku();
 }

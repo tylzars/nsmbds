@@ -9,8 +9,6 @@
 #include "code_0205a094.h"
 #include "code_01ffcedc.h"
 
-inline Vector::Vector() {}
-
 inline ModelObject::~ModelObject() {}
 
 Process *CreateWakaba(void) {

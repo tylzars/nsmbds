@@ -79,7 +79,11 @@ public:
 
 class Vector : public CopyableVec3 {
 public:
+#if __option(dont_inline)
     Vector();
+#else
+    Vector() {}
+#endif
     s32 ApproachTarget(Vector *target, s32 fraction, s32 maxLength, s32 minLength);
     BOOL TryNormalize();
     Vector Normalize();

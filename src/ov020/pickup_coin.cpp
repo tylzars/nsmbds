@@ -14,8 +14,6 @@
 #include "ov000/code_020bec0c.h"
 #include "ov052/slot_value_digit_oam_entries.h"
 
-inline Vector::Vector() {}
-
 static inline BOOL func_ov020_021316a8_inline(s32 value, s32 comparedValue) {
     if (value != comparedValue) {
         return TRUE;

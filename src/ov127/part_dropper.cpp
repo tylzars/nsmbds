@@ -12,8 +12,6 @@
 #include "code_02059220.h"
 #include "code_0205a70c.h"
 
-inline Vector::Vector() {}
-
 FallingPart::FallingPart() {}
 
 PartDropper::PartDropper()

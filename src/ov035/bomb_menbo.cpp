@@ -14,8 +14,6 @@
 #include "code_02044cc8.h"
 #include "ov000/tile_map_view_ov000.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gBombMenboRecord = {{CreateBombMenbo, 0x51, 0x66}, LoadBombMenboFiles};
 const ColliderParams gBombMenboColliderParams = {0, 0x6000, 0xa000, 0x6000, 5,
                                                  0, 0x93,   -2,     0,      ResolveEnemyOrPlayerContact};

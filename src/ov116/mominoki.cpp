@@ -37,8 +37,6 @@ BOOL LoadMominokiFiles(void) {
     return TRUE;
 }
 
-inline Vector::Vector() {}
-
 static inline BOOL func_ov116_0218ec28_inline(SlotPlayer *slotPlayer) {
     return gInvincibleTimers[slotPlayer->mOwnerSlot] != 0;
 }

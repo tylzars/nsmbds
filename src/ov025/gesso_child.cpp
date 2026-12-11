@@ -9,8 +9,6 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 const s8 gGessoChildStartVelocityYNegated[] = {-8, 8, 8, -8};
 const u8 gGessoChildReversalCountXByFacing[] = {0, 1, 1, 0};
 const s8 gGessoChildStartVelocityXByFacing[] = {8, 8, -8, -8};

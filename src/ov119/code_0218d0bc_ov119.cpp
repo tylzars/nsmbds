@@ -10,8 +10,6 @@
 #include "ov119/unk_types.h"
 #include "main/file_ids.h"
 
-inline Vector::Vector() {}
-
 BOOL PathWiggler::AdvanceNormalState() {
     s32 scrollLimitPosX = mSegmentPos[0].x + 0x50000;
     s32 i;

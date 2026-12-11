@@ -27,8 +27,6 @@
 
 inline AngleLine::~AngleLine() {}
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gSwingRecord = {{CreateSwing, 0xe4, 0xbf}, LoadSwingNsbmd};
 
 Process *CreateSwing(void) {

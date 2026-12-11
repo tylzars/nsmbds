@@ -17,8 +17,6 @@ static inline s32 GetMoverPositionX(HorizontalMover *mover) {
     return mover->mPos.x;
 }
 
-inline Vector::Vector() {}
-
 inline NinePartQuadObject::~NinePartQuadObject() {}
 
 ProcessKindRecord gHorizontalMoverRecord = {{CreateHorizontalMover, 0xa7, 0xce}, LoadNinePartQuadFilesWrapper};

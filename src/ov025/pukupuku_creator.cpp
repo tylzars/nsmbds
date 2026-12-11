@@ -9,8 +9,6 @@
 #include "main/code_0201e64c.h"
 #include "main/code_020204d0.h"
 
-inline Vector::Vector() {}
-
 const u8 gPukupukuCreatorChildKinds[] = {6, 7, 0, 0};
 const u16 gPukupukuCreatorLastCreateTimers[] = {0x38, 0x18, 0x28, 8};
 const u32 gPukupukuCreatorCreateYOffsets[] = {0x10000, 0, 0, 0xffff0000};

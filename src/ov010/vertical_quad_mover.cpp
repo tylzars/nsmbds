@@ -11,8 +11,6 @@ static inline BOOL IsScaleStateValueEqual(s32 value, s32 expected) {
     return value == expected;
 }
 
-inline Vector::Vector() {}
-
 ProcessKindRecord data_ov010_02125904 = {{CreateVerticalQuadMover, 0xa1, 0xc8}, LoadFileAndResetNextZIndex};
 
 inline AngleLine::~AngleLine() {}

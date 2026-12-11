@@ -31,8 +31,6 @@ inline AngleLine::~AngleLine() {}
 inline ThreePartQuadObject::~ThreePartQuadObject() {}
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
-inline Vector::Vector() {}
-
 const RiderStartedQuadVelocity gRiderStartedQuadVelocities[3][4] = {
     {{0, 0x1000}, {0, -0x1000}, {0x1000, 0}, {-0x1000, 0}},
     {{0, 0x800}, {0, -0x800}, {0x800, 0}, {-0x800, 0}},

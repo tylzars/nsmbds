@@ -39,8 +39,6 @@ static inline BOOL func_ov018_0212fbd4_inline(BosspukuFn *leftFunc, BosspukuFn *
     return *leftFunc == *rightFunc;
 }
 
-inline Vector::Vector() {}
-
 const s32 gBosspukuKnockBackSpeed[2] = {0x2000, -0x2000};
 const s32 gBosspukuMoveVelocityByLevel[3][2] = {{0x2800, -0x2800}, {0x3800, -0x3800}, {0x4800, -0x4800}};
 const ColliderParams gBosspukuColliderParams = {-0x4000, 0,    0x10000, 0xa000, 5,

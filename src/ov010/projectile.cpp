@@ -35,8 +35,6 @@ static inline BOOL func_ov010_020e3198_inline2(SlotPlayer *slotObject) {
     return gInvincibleTimers[slotObject->mOwnerSlot] != 0;
 }
 
-inline Vector::Vector() {}
-
 s8 gProjectileCounts[3];
 ProjectilePool *gProjectilePool;
 TileContact gProjectileContacts[16];

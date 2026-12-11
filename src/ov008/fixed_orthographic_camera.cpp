@@ -18,8 +18,6 @@
 static inline Vec3 *GetVectorAsVec3(Vector *vector) {
     return vector;
 }
-inline Vector::Vector() {}
-
 inline CameraProcess::~CameraProcess() {}
 
 inline CameraPose::~CameraPose() {}

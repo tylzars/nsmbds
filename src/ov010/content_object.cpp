@@ -22,8 +22,6 @@ static inline BOOL IsInReactiveObjectGroup(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
 }
 
-inline Vector::Vector() {}
-
 const TileBoundsRecord gContentLargeUndersideBounds = {0, 0, 0x18000};
 const TileBoundsRecord gContentTopBounds = {0, 0, 0};
 const TileBoundsRecord gContentAlternateUndersideBounds = {0, 0, 0x10000};

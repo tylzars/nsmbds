@@ -29,8 +29,6 @@
 #include "ov088/w_negi.h"
 #include "ov000/course_scene.h"
 
-inline Vector::Vector() {}
-
 const s16 gWNegiFollowerSpeeds[2][4] = {{0x1000, 0x1800, 0x2000, 0x3000}, {-0x1000, -0x1800, -0x2000, -0x3000}};
 const s16 gWNegiAnglesPerCall[2][4] = {{-0x800, -0xc00, -0x1000, -0x1800}, {0x800, 0xc00, 0x1000, 0x1800}};
 

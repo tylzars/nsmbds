@@ -433,10 +433,10 @@ _ZTV15TileClearSwitch kind:data(word[69]) addr:0x0213bd38
 gIsAttackRaised kind:bss(size=0x1) addr:0x0213be60
 gDefeatProgress kind:bss(size=0x1) addr:0x0213be64
 _ZGVattackFuncs$5117 kind:bss addr:0x0213be68 local
-_ZGVkindFuncs$5150 kind:bss addr:0x0213be6c local
-_ZGVkindFuncs$5136 kind:bss addr:0x0213be70 local
-kindFuncs$5136 kind:bss addr:0x0213be74 local
-kindFuncs$5150 kind:bss addr:0x0213be8c local
+_ZGVkindFuncs$5136 kind:bss addr:0x0213be6c local
+_ZGVkindFuncs$5150 kind:bss addr:0x0213be70 local
+kindFuncs$5150 kind:bss addr:0x0213be74 local
+kindFuncs$5136 kind:bss addr:0x0213be8c local
 attackFuncs$5117 kind:bss addr:0x0213bea4 local
 _ZGVkindHandlers$3761 kind:bss addr:0x0213bec4 local
 kindHandlers$3761 kind:bss(size=0x20) addr:0x0213bec8 local

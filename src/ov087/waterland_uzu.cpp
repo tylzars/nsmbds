@@ -27,8 +27,6 @@ static inline SlotPlayer *func_ov087_0217f388_inline2(Collider *collider) {
     return (SlotPlayer *) collider->mOwner;
 }
 
-inline Vector::Vector() {}
-
 inline AngleLine::~AngleLine() {}
 
 static inline BOOL func_ov087_0217f388_inline(s32 value, s32 comparisonValue) {

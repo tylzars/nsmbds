@@ -26,8 +26,6 @@
 #include "autoload_3/data_02085b10.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gMirroredLinePairRecord = {{CreateMirroredLinePair, 0xe6, 0xc1}, LoadMirroredLinePairFiles};
 AngleLineRecord gMirroredLinePairLineRecords[2] = {{-0x10000, 0, 0, 0x10000, 0, 0, 0},
                                                    {0x10000, 0, 0, 0, -0x10000, 0, 0}};

@@ -55,8 +55,6 @@ s32 gMultiUnmirroredRibbonCount;
 MultiRibbonCharacter *gMultiRibbonTargets[5];
 MultiRibbon *gMultiRibbonSlots[6];
 
-inline Vector::Vector() {}
-
 MultiRibbon *TryAllocMultiRibbonFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint, s32 isMirrored) {
     if ((isMirrored != 0 && gMultiMirroredRibbonCount > 2) || (isMirrored == 0 && gMultiUnmirroredRibbonCount > 2)) {
         return NULL;

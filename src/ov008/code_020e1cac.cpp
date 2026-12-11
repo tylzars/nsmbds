@@ -36,8 +36,6 @@ s32 gFadeTimer;
 u8 gChoicePanelState __attribute__((aligned(4)));
 s32 gChoicePanelTimer;
 
-inline Vector::Vector() {}
-
 void UploadTexture(const void *src, u32 offset, u32 size) {
     FlushCacheRangeOrAll(src, size);
     GX_BeginLoadTex();

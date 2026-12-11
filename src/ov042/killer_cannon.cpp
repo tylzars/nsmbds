@@ -22,7 +22,6 @@
 #include "ov000/world_object.h"
 #include "ov000/course_scene.h"
 
-inline Vector::Vector() {}
 inline TwoPointLine::~TwoPointLine() {}
 
 const s32 gHeapSizeByKind[2] = {0x60, 0x40};

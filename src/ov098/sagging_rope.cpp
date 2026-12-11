@@ -85,8 +85,6 @@ BOOL SaggingRope::TryCreateModelsOrLocateTexture() {
     return mRopeNsbtx.TryLocateRopeTexture();
 }
 
-inline Vector::Vector() {}
-
 s32 SaggingRope::Release() {
     mCurve.RemoveFromList();
     mEndBounds[0].RemoveFromList();

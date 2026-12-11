@@ -5,8 +5,6 @@
 #include "main/second_startup_screen.h"
 #include "ov109/unk_types.h"
 
-inline Vector::Vector() {}
-
 Process *CreatePathTileChain(void) {
     return new PathTileChain;
 }

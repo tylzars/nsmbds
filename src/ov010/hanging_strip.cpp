@@ -8,8 +8,6 @@
 #include "code_01ff9010.h"
 #include "code_01ffcedc.h"
 
-inline Vector::Vector() {}
-
 inline CameraProcess::~CameraProcess() {}
 inline CameraPose::~CameraPose() {}
 

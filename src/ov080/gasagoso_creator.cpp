@@ -18,8 +18,6 @@
 #include "main/code_0201e64c.h"
 #include "main/code_020204d0.h"
 
-inline Vector::Vector() {}
-
 Process *CreateGasagosoCreator() {
     return new GasagosoCreator();
 }

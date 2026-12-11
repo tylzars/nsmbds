@@ -13,8 +13,6 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 const TileBoundsRecord gHanabiTopBounds = {0, 0, 0};
 const TileBoundsRecord gHanabiSideBounds = {0, 0x6000, 0x6000};
 ProcessKindRecord gHanabiRecord = {{CreateHanabi, 0x95, 0xad}, LoadHanabiFiles};

@@ -77,8 +77,6 @@ extern "C" const u8 gFlyingRandomContentKinds[8] = {4, 5, 3, 6, 7, 0, 0, 0};
 extern "C" const TileBoundsRecord gFlyingRandomTopBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0, -65536};
 extern "C" const TileBoundsRecord gFlyingRandomUndersideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0, 0x20000};
 
-inline Vector::Vector() {}
-
 static inline u32 func_ov054_0215c490_inline(u32 v5) {
     return v5 & 0x7fff;
 }

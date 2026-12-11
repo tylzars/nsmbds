@@ -12,8 +12,6 @@ static inline BOOL IsScaleStateValueEqual(s32 value, s32 expected) {
     return value == expected;
 }
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gHorizontalQuadMoverKind162Record = {{CreateHorizontalQuadMoverKind162, 0xa2, 0xc9},
                                                        LoadFileAndResetNextZIndex};
 ProcessKindRecord gHorizontalQuadMoverRecord = {{CreateHorizontalQuadMover, 0xa3, 0xca}, LoadFileAndResetNextZIndex};

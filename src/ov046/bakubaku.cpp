@@ -24,8 +24,6 @@ static inline BOOL func_ov046_02148178_inline(SlotPlayer *slotPlayer) {
     return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
 }
 
-inline Vector::Vector() {}
-
 BakubakuFn gBakubakuDefaultFuncEntry = &Bakubaku::AdvancePatrolUntilPlayerNear;
 ProcessKindRecord gBakubakuRecord = {{CreateBakubaku, 0x70, 0x82}, LoadBakubakuFiles};
 BakubakuFn gBakubakuTowardNearestFuncEntry = &Bakubaku::AdvanceTowardNearestUntilNear;

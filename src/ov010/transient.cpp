@@ -27,8 +27,6 @@ static inline BOOL func_ov010_020e481c_inline(SlotPlayer *slotObject) {
     return slotObject->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
-inline Vector::Vector() {}
-
 s16 gThrottledPartsLive;
 TransientPool *gTransientPool;
 extern "C" const s32 gFallInWorldVelocityXs[2] = {0x1800, -0x1800};

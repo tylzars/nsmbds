@@ -12,8 +12,6 @@
 #include "main/code_020119e8.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 const s16 gBurner1x3FireCannonAngleZ[4] = {0, 0, 0x4000, 0x4000};
 const s16 gBurner1x3AngleZByDirection[4] = {0, -0x8000, 0x4000, -0x4000};
 const BoundsRecord gBurner1x3BoundsRecord = {-0x8000, 0x8000, 0x8000, -0x8000, 0, 0, 0};

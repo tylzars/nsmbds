@@ -9,8 +9,6 @@ static inline Vec3 *func_ov010_020e6f0c_inline(Vector *vector) {
     return vector;
 }
 
-inline Vector::Vector() {}
-
 BoomerangKindModel::BoomerangKindModel() {}
 
 BoomerangKindModel::~BoomerangKindModel() {}

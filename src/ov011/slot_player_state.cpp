@@ -21,8 +21,6 @@
 const TexturePatternRow *gTexturePatternRowsByCharacter[2] = {gTexturePatternRowsByCharacter0,
                                                               gTexturePatternRowsByCharacter1};
 
-inline Vector::Vector() {}
-
 static inline BOOL func_ov011_0212b26c_inline(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }

@@ -7,8 +7,6 @@
 #include "code_02061d7c.h"
 #include "code_01ff9010.h"
 
-inline Vector::Vector() {}
-
 class PointValueStaticInitStub {
 public:
     PointValueStaticInitStub();

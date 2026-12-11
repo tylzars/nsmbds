@@ -9,8 +9,6 @@
 #include "main/code_020204d0.h"
 #include "ov042/code_02147af0_ov042.h"
 
-inline Vector::Vector() {}
-
 Process *CreateKillerCreator(void) {
     return new KillerCreator();
 }

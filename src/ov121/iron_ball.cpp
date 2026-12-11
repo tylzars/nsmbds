@@ -14,8 +14,6 @@
 #include "main/smoothed_value.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 Process *CreateIronBall(void) {
     return new IronBall;
 }

@@ -6,8 +6,6 @@
 #include "main/code_0201cd7c.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 inline AngleLine::~AngleLine() {}
 
 Process *CreateWRift(void) {

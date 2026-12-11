@@ -604,7 +604,6 @@ BOOL EndKpjr::TryEnterState(s32 state) {
     return FALSE;
 }
 
-inline Vector::Vector() {}
 Vector gEndKpjrPos;
 u8 gEndStateGateFlag __attribute__((aligned(4)));
 inline StaffrollBoolFn Staffroll::InitModelTextureFunc() {

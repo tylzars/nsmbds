@@ -32,8 +32,6 @@
 #include "ov130/unk_types.h"
 #include "main/data_0203d378.h"
 
-inline Vector::Vector() {}
-
 u8 gPopupMenuButtonCenterRows[2] = {0x78, 0xa4};
 u16 gConfirmButtonOwnImageIndexTable[2] = {0xcb, 0xcd};
 u8 gLevelButtonInitPosY[4] = {0x60, 0x60, 0x60, 0xac};

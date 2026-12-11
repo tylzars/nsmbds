@@ -11,8 +11,6 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 inline NetNokonokoFn NetNokonoko::RotateToOtherDepthFromMoveAlongX() {
     return &NetNokonoko::AdvanceRotateToOtherDepth;
 }

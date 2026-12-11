@@ -22,8 +22,6 @@ static inline s8 *func_ov098_02186124_inline(u8 i) {
     return &gSignByDirection[i];
 }
 
-inline Vector::Vector() {}
-
 inline ModelObject::~ModelObject() {}
 
 Process *CreateBulgeCurveBlock(void) {

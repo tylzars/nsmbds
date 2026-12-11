@@ -23,8 +23,6 @@ static inline s8 *func_ov098_0218748c_inline(s16 i) {
     return &gSignByDirection[i];
 }
 
-inline Vector::Vector() {}
-
 inline ModelObject::~ModelObject() {}
 
 Process *CreateHangingStripBlock(void) {

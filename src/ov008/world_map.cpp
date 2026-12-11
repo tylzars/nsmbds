@@ -41,8 +41,6 @@
 #include "main/input_repeat.h"
 #include "ov000/camera_process.h"
 
-inline Vector::Vector() {}
-
 inline WorldMapFn WorldMap::GetEnterRevealPaths() {
     return &WorldMap::EnterRevealPaths;
 }

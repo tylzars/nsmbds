@@ -3,8 +3,6 @@
 #include "ov010/code_02108bec.h"
 #include "ov010/countdown_timer.h"
 
-inline Vector::Vector() {}
-
 inline AngleLine::~AngleLine() {}
 
 ProcessKindRecord gCountdownTimerRecord = {{CreateCountdownTimer, 0x13, 0x1a}, 0};

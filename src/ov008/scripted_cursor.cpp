@@ -57,8 +57,6 @@ void (ScriptedCursor::*gScriptedCursorStateFuncs[])() = {
 const u16 gTexturePaletteOffsetByKind[2] = {0, 0xffff};
 CursorFilePair gCursorFilePairs[2] = {{0x61c, 0x61b}, {0x61e, 0x61d}};
 
-inline Vector::Vector() {}
-
 void RoamingModel::DrawModelsWithTexPlttBase(MtxFx43 *drawMatrix, Vector *scale, Vector *roamingOffset) {
     u16 tableValue = gTexturePaletteOffsetByKind[mKind];
     if (tableValue != 0xffff) {

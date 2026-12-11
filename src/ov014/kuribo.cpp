@@ -22,8 +22,6 @@ static inline BOOL func_ov014_02132264_inline(KuriboFn *funcPtr, KuriboFn *other
     return *funcPtr == *otherFuncPtr;
 }
 
-inline Vector::Vector() {}
-
 const s16 gKuriboFlipRotationStepsByWall[2] = {0x400, -0x400};
 const s16 gKuriboFlipRotationStepsByChance[2] = {0x200, -0x200};
 const s32 gKuriboRecoilVelocityX[2] = {0x4000, -0x4000};

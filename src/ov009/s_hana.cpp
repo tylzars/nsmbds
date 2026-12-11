@@ -9,8 +9,6 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gSHanaRecord = {{CreateSHana, PROCESS_KIND_S_HANA, 0x12f}, LoadSHanaFiles};
 
 Process *CreateSHana(void) {

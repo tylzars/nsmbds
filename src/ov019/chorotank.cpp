@@ -86,8 +86,6 @@ static inline BOOL func_ov019_0212f99c_inline(s32 firstValue, s32 secondValue) {
     return FALSE;
 }
 
-inline Vector::Vector() {}
-
 static inline BOOL func_ov019_02131c54_inline(ChorotankVoidNoArgFn *firstFunc, ChorotankVoidNoArgFn *secondFunc) {
     return *firstFunc == *secondFunc;
 }

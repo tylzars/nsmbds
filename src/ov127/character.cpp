@@ -43,8 +43,6 @@ static inline u8 GetTouchRowByIndex(u8 touchIndex) {
     return gTouchRecords[touchIndex].mY;
 }
 
-inline Vector::Vector() {}
-
 AnimationFile gJumpAnimationFile(0xd305);
 
 Character::Character() {}

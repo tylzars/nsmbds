@@ -8,8 +8,6 @@
 
 MicState gMicState;
 
-inline Vector::Vector() {}
-
 void InitMicSampleAnalysisFromState() {
     (GetMicStateIfSetup())->InitMicSampleAnalysis();
 }

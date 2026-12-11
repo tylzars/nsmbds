@@ -17,8 +17,6 @@
 #include "code_02044cc8.h"
 #include "ov000/course_scene.h"
 
-inline Vector::Vector() {}
-
 const s16 gBurner1x6AngleZByDirection[4] = {0, -0x8000, 0x4000, -0x4000};
 const ColliderParams gBurner1x6ColliderParams[4] = {
     {0x38000, 0, 0x30000, 0x5000, 4, 0, 1, 0, 0, Burner1x6ContactCallback},

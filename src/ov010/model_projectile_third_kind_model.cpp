@@ -15,8 +15,6 @@ static inline BOOL IsPlayerGiant(SlotPlayer *slotPlayer) {
     return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
-inline Vector::Vector() {}
-
 extern "C" const ColliderParams gThirdKindAbsAngle2000To6000Params = {0, 0x10000, 0x4000, 0x8000, 4, 0, 1, 0, 0, NULL};
 extern "C" const ColliderParams gThirdKindAbsAngleOutsideParams = {0, 0x10000, 0x8000, 0x4000, 4, 0, 1, 0, 0, NULL};
 extern "C" const BoundsRect gThirdKindBoundsRect = {0, 0x10000, 0x10000, 0x10000};

@@ -19,8 +19,6 @@ extern "C" const u8 gFlatItemFlagTable[188] = {
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
-inline Vector::Vector() {}
-
 BackgroundEntry *GetBg2EntryOrFirst(u32 backgroundId) {
     BackgroundEntry *entry;
     u32 i;

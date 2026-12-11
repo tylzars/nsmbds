@@ -20,8 +20,6 @@
 
 ProcessKindRecord gFlyingBlockRecord = {{CreateFlyingBlock, 0x104, 0x104}, LoadFlyingBlockFiles};
 
-inline Vector::Vector() {}
-
 static inline BOOL func_ov054_0215a6f4_inline(s8 power) {
     return power == 3;
 }

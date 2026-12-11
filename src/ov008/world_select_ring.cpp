@@ -45,7 +45,6 @@ u32 gWorldNsbmdFileIds[8] = {FILE_MAP_WORLD1_NSBMD, FILE_MAP_WORLD2_NSBMD, FILE_
                              FILE_MAP_WORLD4_NSBMD, FILE_MAP_WORLD5_NSBMD, FILE_MAP_WORLD6_NSBMD,
                              FILE_MAP_WORLD7_NSBMD, FILE_MAP_WORLD8_NSBMD};
 
-inline Vector::Vector() {}
 inline CameraProcess::~CameraProcess() {}
 
 Process *CreateWorldSelectRing(void) {

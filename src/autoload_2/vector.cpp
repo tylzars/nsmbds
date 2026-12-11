@@ -4,8 +4,6 @@
 #include "main/code_020a0edc.h"
 #include "fixed12.h"
 
-inline Vector::Vector() {}
-
 u32 AdvanceRandomState(u32 *state) {
     u32 seed;
     u32 increment;

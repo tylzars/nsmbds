@@ -196,8 +196,6 @@ BOOL WCannon::AdvanceNodeAngleToLimitState() {
     return TRUE;
 }
 
-inline Vector::Vector() {}
-
 BOOL WCannon::AdvanceLaunchPlayerState() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;

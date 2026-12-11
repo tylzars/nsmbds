@@ -10,8 +10,6 @@ BoundsRecord gFallingBlockBoundsRecord = {-0x8000, 0x10000, 0x8000, 0x8000, Fall
 
 ProcessKindRecord gFallingBlockRecord = {{CreateFallingBlock, 0x47, 0x53}, NULL};
 
-inline Vector::Vector() {}
-
 FallingBlockFn gFallingBlockDefaultFuncEntry = &FallingBlock::AdvanceJitterThenFall;
 
 inline FallingBlock::~FallingBlock() {}

@@ -12,8 +12,6 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 const s32 gVPakkunMoveVelocities[2] = {0x1000, -0x1000};
 const s16 gVPakkunTimerFrameCounts[2] = {0x30, 0x60};
 ProcessKindRecord data_ov032_021439e0 = {{CreateVPakkun, 0x19, 0x21}, LoadVPakkunFiles};

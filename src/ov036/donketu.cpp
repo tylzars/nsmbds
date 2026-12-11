@@ -17,8 +17,6 @@ static inline BOOL func_ov036_02142724_inline(DonketuFn *funcEntry, DonketuFn *o
     return funcEntry == otherFuncEntry;
 }
 
-inline Vector::Vector() {}
-
 Process *CreateDonketu() {
     return new Donketu();
 }

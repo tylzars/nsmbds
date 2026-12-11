@@ -24,8 +24,6 @@
 #include "code_01ff9010.h"
 #include "ov000/camera_process.h"
 
-inline Vector::Vector() {}
-
 inline CameraProcess::~CameraProcess() {}
 inline LookAtCameraProcess::~LookAtCameraProcess() {}
 

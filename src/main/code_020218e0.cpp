@@ -13,8 +13,6 @@
 #include "code_02044cc8.h"
 #include "main/file_ids.h"
 
-inline Vector::Vector() {}
-
 const u32 gFirstResourceFileIds[3] = {FILE_PARTICLE_SPL_SPA, FILE_PARTICLE_SPL_COURSESEL_SPA,
                                       FILE_PARTICLE_SPL_DEMO_SPA};
 const SecondResourceRow gSecondResourceRows[9] = {{0x6c2, 0x13}, {0x6c3, 0x2a}, {0x6c4, 0x40},

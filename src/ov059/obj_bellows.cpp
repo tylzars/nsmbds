@@ -9,8 +9,6 @@
 #include "code_01ffc968.h"
 #include "ov011/slot_player_state.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gObjBellowsRecord = {{CreateObjBellows, 0xcb, 0xfa}, LoadObjBellowsNsbmd};
 
 Process *CreateObjBellows(void) {

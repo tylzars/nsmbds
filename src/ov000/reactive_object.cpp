@@ -788,8 +788,6 @@ u8 gEntryFlagTable[0x100];
 CoinPosition gCoinPositions[32] = {};
 u16 gEntryTimerTable[0x100];
 
-inline Vector::Vector() {}
-
 BOOL ReactiveObject::AdvanceNormalState() {
     return TRUE;
 }
@@ -1927,7 +1925,7 @@ void ReactiveObject::ReactToProjectile() {
     StartDefeatedFlight(gSideVelocityX[mFacing], 0x3000, -0x300, 0);
 }
 
-BOOL ReactiveObject::TryRequestPlayerAttack(ReactiveObject *other) {
+BOOL ReactiveObject::TryRequestPlayerAttack(WorldObject *other) {
     if (mFlags & REACTIVE_OBJECT_FLAG_BLOCK_PLAYER_ATTACK) {
         return FALSE;
     }
@@ -2019,7 +2017,7 @@ void ReactiveObject::ReactToMovingPlayer() {
     StartDefeatedFlight(gSideVelocityX[mFacing], 0x3000, -0x300, 0);
 }
 
-BOOL ReactiveObject::TryRequestPowerThreeContact(ReactiveObject *other) {
+BOOL ReactiveObject::TryRequestPowerThreeContact(WorldObject *other) {
     if (mFlags & REACTIVE_OBJECT_FLAG_BLOCK_POWER_THREE_CONTACT) {
         return FALSE;
     }
@@ -2089,7 +2087,7 @@ void ReactiveObject::func_v47() {
     StartDefeatedFlightWithSound(gDefeatedFlightVelocityXByFacing[mFacing], 0x4000, 0);
 }
 
-BOOL ReactiveObject::TryRequestSpinJumpContact(ReactiveObject *other) {
+BOOL ReactiveObject::TryRequestSpinJumpContact(WorldObject *other) {
     if (!(mFlags & 0x1000)) {
         return FALSE;
     }
@@ -2186,7 +2184,7 @@ void ReactiveObject::BurstAndRequestEnd() {
     RequestEndAndAdjustEntry(1);
 }
 
-BOOL ReactiveObject::TryRequestBlueShellSlide(ReactiveObject *other) {
+BOOL ReactiveObject::TryRequestBlueShellSlide(WorldObject *other) {
     if (mFlags & REACTIVE_OBJECT_FLAG_BLOCK_BLUE_SHELL_SLIDE) {
         return FALSE;
     }

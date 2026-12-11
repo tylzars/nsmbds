@@ -56,8 +56,6 @@ static inline BOOL func_ov016_02131b38_inline(s32 firstValue, s32 secondValue) {
     return firstValue == secondValue;
 }
 
-inline Vector::Vector() {}
-
 Process *CreateSandWorm() {
     return new SandWorm();
 }

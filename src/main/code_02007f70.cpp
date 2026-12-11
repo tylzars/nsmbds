@@ -28,8 +28,6 @@ char gReadFileFunctionName[] = "dFS_ReadFile";
 char gOpenFileFastFunctionName[] = "dFS_OpenFileFast";
 char gConvertPathToFileIdFunctionName[] = "dFS_ConvertPathToFileID";
 
-inline Vector::Vector() {}
-
 void *LoadOpenFileViaTemporaryBuffer(FSFile *file, s32 storeCache) {
     void *resultBuffer;
     s32 c;

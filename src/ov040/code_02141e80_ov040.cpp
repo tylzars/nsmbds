@@ -16,8 +16,6 @@
 #include "code_02044cc8.h"
 #include "ov000/course_scene.h"
 
-inline Vector::Vector() {}
-
 Process *CreateKind114(void) {
     return new KoopaJrDemo();
 }

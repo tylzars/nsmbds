@@ -7,8 +7,6 @@
 #include "main/code_0201cd7c.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 inline AngleLine::~AngleLine() {}
 
 ProcessKindRecord gBalanceARecord = {{CreateBalanceA, 0xaa, 0xd1}, LoadBalanceANsbmd};

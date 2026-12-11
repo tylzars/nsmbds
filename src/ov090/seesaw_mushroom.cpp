@@ -29,7 +29,6 @@
 #include "ov090/unk_types.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
 inline AngleLine::~AngleLine() {}
 
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}

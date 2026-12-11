@@ -37,8 +37,6 @@ extern "C" const u16 gSlotOffsetX[60] = {0x80, 0xa0, 0x40, 0x70, 0xc0, 0x60, 0xb
                                          0x20, 0x40, 0xb0, 0xa0, 0x60, 0xf0, 0x30, 0xd0, 0xe0, 0x60, 0x30, 0x10};
 extern "C" const TileBoundsRecord gWYouganKindMaskClearTopBounds = {0x86002000, 0, -32768};
 
-inline Vector::Vector() {}
-
 static inline BOOL func_ov054_02162c44_inline(WYouganFn *handlerPtr, WYouganFn handler) {
     return *handlerPtr == handler;
 }

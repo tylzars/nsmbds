@@ -13,8 +13,6 @@
 #include "autoload_3/data_02085a04.h"
 #include "ov000/code_020b2408.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gPathScrollMarkerRecord = {{CreatePathScrollMarker, 0x114, 0x11c}, 0};
 
 Process *CreatePathScrollMarker(void) {

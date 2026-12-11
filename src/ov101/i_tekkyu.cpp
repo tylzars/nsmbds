@@ -12,8 +12,6 @@
 #include "autoload_2/process_create_delete.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 const s16 data_ov101_0218742c[2] = {0x80, -0x80};
 const s32 gITekkyuPointDistances[2] = {0x48000, 0x20000};
 const s16 gITekkyuAngleZTable[4] = {0, 0x4000, -0x8000, -0x4000};

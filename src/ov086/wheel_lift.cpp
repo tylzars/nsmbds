@@ -19,8 +19,6 @@
 
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
-inline Vector::Vector() {}
-
 Process *CreateWheelLift(void) {
     return new WheelLift;
 }

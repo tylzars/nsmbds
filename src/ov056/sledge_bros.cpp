@@ -14,8 +14,6 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 Process *CreateSledgeBros(void) {
     return new SledgeBros;
 }

@@ -18,8 +18,6 @@ const ChainParams gChainParams[4] = {{0x8500, 0x2600, 0x4000, 6, 0},
                                      {0x7200, 0x3800, 0x4000, 8, 0},
                                      {0x7200, 0x4800, -16384, 8, 0}};
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gCarryingSegmentChainRecord = {{CreateCarryingSegmentChain, 0xca, 0xf9}, LoadIDokanNsbtxWrapper};
 
 PlaneVector gZeroTextureOffset(0, 0);

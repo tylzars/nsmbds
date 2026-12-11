@@ -20,8 +20,6 @@
 #include "autoload_2/process_create_delete.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 static inline BOOL func_ov082_02179f7c_inline(s32 first, s32 second) {
     return first == second;
 }

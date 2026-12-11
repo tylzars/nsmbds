@@ -78,8 +78,6 @@ inline PathTileChainVoidNoArgFn PathTileChain::GetEnterReverseXFromParamHandler4
     return &PathTileChain::EnterReverseXFromParam;
 }
 
-inline Vector::Vector() {}
-
 inline AngleLine::~AngleLine() {}
 
 void PathTileChainEnd::AdvancePathIndex() {

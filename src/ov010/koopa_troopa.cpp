@@ -24,8 +24,6 @@ static inline BOOL IsValueEqual(s32 value, s32 expected) {
     return value == expected;
 }
 
-inline Vector::Vector() {}
-
 extern "C" const TileBoundsRecord gKoopaTroopaUndersideBounds = {0, 0, 0xc000};
 extern "C" const FixedTileBoundsRecord gKoopaTroopaSideBounds = {1, 0x6000, 0x9000, 0x6000};
 extern "C" const s16 gVelocityYByKind[4] = {0x1000, 0x1000, 0x1000, 0};

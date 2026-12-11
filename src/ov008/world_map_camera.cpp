@@ -51,7 +51,6 @@ s32 gSineByDegree[450] = {
     4094,  4095};
 s32 gWorldMapCameraShakeDirections[8][2] = {{0, 1}, {1, 1}, {1, 0}, {1, -1}, {0, -1}, {-1, -1}, {-1, 0}, {-1, 1}};
 
-inline Vector::Vector() {}
 inline CameraProcess::~CameraProcess() {}
 inline CameraPose::~CameraPose() {}
 

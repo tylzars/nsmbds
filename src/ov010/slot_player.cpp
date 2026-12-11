@@ -3126,8 +3126,6 @@ BOOL SlotPlayer::AdvanceExitPipeUp(s32 kind) {
     return TRUE;
 }
 
-inline Vector::Vector() {}
-
 static inline BOOL IsPlayerBlueShell(SlotPlayer *slotPlayer) {
     return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_BLUE_SHELL;
 }

@@ -17,8 +17,6 @@ static inline BOOL IsPlayerPowerGiant(SlotPlayer *slotPlayer) {
     return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
-inline Vector::Vector() {}
-
 extern "C" const ColliderParams gFourthKindColliderParams = {0, 0, 0x6000, 0x6000, 4, 0, 1, 0, 0, NULL};
 extern "C" const BoundsRect gFourthKindBoundsRect = {0, 0x8000, 0x10000, 0x10000};
 extern "C" const TileBoundsRecord gModelProjectileSideBounds = {0, 0x4000, 0};

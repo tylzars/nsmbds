@@ -8,8 +8,6 @@
 #include "main/code_020204d0.h"
 #include "ov010/cross_watcher.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord data_ov010_02125088 = {{CreateCrossWatcher, 0x31, 0x3f}, 0};
 
 Process *CreateCrossWatcher(void) {

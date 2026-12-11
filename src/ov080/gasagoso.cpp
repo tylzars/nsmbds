@@ -36,8 +36,6 @@ static inline BOOL func_ov080_0217a3c8_inline(GasagosoFn *funcEntry, GasagosoFn 
     return FALSE;
 }
 
-inline Vector::Vector() {}
-
 Process *CreateGasagoso() {
     return new Gasagoso();
 }

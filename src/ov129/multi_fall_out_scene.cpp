@@ -44,8 +44,6 @@ static inline const s16 *GetSineTableEntryPtr(s32 i) {
     return &data_02080304[i];
 }
 
-inline Vector::Vector() {}
-
 MultiRibbon::MultiRibbon() {
     mStatus = 0;
 }

@@ -16,8 +16,6 @@ inline ColliderObjectStaticInitStub::ColliderObjectStaticInitStub() {}
 
 static ColliderObjectStaticInitStub sUnk_020c2fd8;
 
-inline Vector::Vector() {}
-
 ColliderObject::ColliderObject() {
     mMainTileContact.mLineAttachment = &mMainLineAttachment;
     mMainLineAttachment.InitOwner(this, 0);

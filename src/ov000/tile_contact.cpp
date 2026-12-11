@@ -216,8 +216,6 @@ TileContactU32NoArgFn gCornerAdvanceBySide[4] = {
     TileContact::AdvanceCornerLeftFunc(),
 };
 
-inline Vector::Vector() {}
-
 static inline BOOL IsTileStrikeAllowedByFlags(u32 tileValue, u32 flags) {
     if (!(tileValue & 0x100000)) {
         return FALSE;

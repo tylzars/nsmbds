@@ -21,8 +21,6 @@ static inline BOOL IsInReactiveObjectGroup(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
 }
 
-inline Vector::Vector() {}
-
 AnimatedModelObject::AnimatedModelObject() {}
 
 AnimatedModelObject::~AnimatedModelObject() {}

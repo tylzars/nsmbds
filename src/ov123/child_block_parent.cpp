@@ -15,8 +15,6 @@
 #include "main/code_020204d0.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 Process *CreateChildBlockParent(void) {
     return new ChildBlockParent();
 }

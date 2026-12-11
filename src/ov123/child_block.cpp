@@ -20,8 +20,6 @@
 #include "main/code_02006b64.h"
 #include "main/code_020204d0.h"
 
-inline Vector::Vector() {}
-
 Process *CreateChildBlock(void) {
     return new ChildBlock();
 }

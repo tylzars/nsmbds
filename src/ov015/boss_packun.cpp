@@ -30,8 +30,6 @@
 #include "code_02059220.h"
 #include "ov000/course_scene.h"
 
-inline Vector::Vector() {}
-
 inline AngleLine::~AngleLine() {}
 
 template <class T> static inline BOOL func_ov015_02132f80_inline(T value, s32 comparand) {

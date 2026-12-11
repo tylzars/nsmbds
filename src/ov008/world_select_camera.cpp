@@ -18,7 +18,6 @@
 #include "main/input_repeat.h"
 #include "ov000/camera_process.h"
 
-inline Vector::Vector() {}
 inline CameraProcess::~CameraProcess() {}
 inline CameraPose::~CameraPose() {}
 

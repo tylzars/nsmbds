@@ -25,8 +25,6 @@ extern "C" u8 (*gLessFuncTable[3])(s32 leftValue, s32 rightValue) = {
     (u8(*)(s32, s32)) IsLessWrapped,
 };
 
-inline Vector::Vector() {}
-
 static inline void CopyVector(Vector *destination, Vector *source) {
     destination->x = source->x;
     destination->y = source->y;

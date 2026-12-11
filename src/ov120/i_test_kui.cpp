@@ -54,8 +54,6 @@ ProcessKindRecord data_ov120_0218deb0 = {{CreateITestKuiKind218, 0xda, 0x10a}, L
 ProcessKindRecord data_ov120_0218debc = {{CreateITestKuiKind219, 0xdb, 0x10b}, LoadITestKuiNsbmd};
 ProcessKindRecord data_ov120_0218de80 = {{CreateITestKui, 0xdf, 0x10f}, LoadITestKuiNsbmd};
 
-inline Vector::Vector() {}
-
 Process *CreateITestKuiKind216(void) {
     return new ITestKui;
 }

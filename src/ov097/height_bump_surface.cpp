@@ -17,8 +17,6 @@
 #include "main/code_02025a44.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 static inline BOOL func_ov097_02186c40_inline(HeightBump *heightBump) {
     return heightBump->mUnk_00 == &HeightBump::NopHandler;
 }

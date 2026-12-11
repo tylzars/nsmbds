@@ -22,8 +22,6 @@
 // TtlBirdEntry.mState: turns mAngleX toward the row's mTargetAngleX and approaches 0 with mScale until mPos.x is above
 // 0x120000 or below -0x20000, then enters state 0.
 #define TTL_BIRD_ENTRY_STATE_SHRINK_OFF_SCREEN 3
-inline Vector::Vector() {}
-
 TtlBird *gTtlBird;
 
 const TtlBirdEntryTableRow gTtlBirdEntryTable[2] = {{0x28, -30, 0x6500}, {0x32, -40, -0x6000}};

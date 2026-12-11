@@ -10,8 +10,6 @@
 #include "code_02044cc8.h"
 #include "ov012/code_02131944_ov012.h"
 
-inline Vector::Vector() {}
-
 inline AngleLine::~AngleLine() {}
 
 Process *CreateSFlag(void) {

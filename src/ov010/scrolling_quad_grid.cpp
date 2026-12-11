@@ -33,8 +33,6 @@
 #include "ov000/tile_map_view_ov000.h"
 #include "ov000/course_scene.h"
 
-inline Vector::Vector() {}
-
 u16 gAlphaByKind[14] = {0x16, 0x16, 0x19, 0x19, 0x19, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e};
 ProcessKindRecord gTcloudSecondQuadGridRecord = {{CreateQuadGrid, 0x12c, 0x145}, LoadEvfTcloud1BNsbtx};
 ProcessKindRecord gSeaFirstQuadGridRecord = {{CreateSeaFirstQuadGrid, 0x121, 0x13a}, LoadEvfSea1ANsbtx};

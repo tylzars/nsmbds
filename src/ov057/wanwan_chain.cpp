@@ -25,8 +25,6 @@ inline WanwanChainFn WanwanChain::GetChainNopHandlerFunc() {
     return &WanwanChain::NopHandler;
 }
 
-inline Vector::Vector() {}
-
 static inline void SubtractVector(Vector *minuend, Vec3 &subtrahend) {
     VEC_Subtract(minuend, &subtrahend, minuend);
 }

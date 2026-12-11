@@ -167,8 +167,6 @@ void BallScene::AdvanceFastPauseThenRandomStep(s32 drifterIndex) {
     }
 }
 
-inline Vector::Vector() {}
-
 void BallScene::AdvanceFastRightThenBrake(s32 drifterIndex) {
     mDrifters[drifterIndex].mPosX += mDrifters[drifterIndex].mVelocityX;
     mDrifters[drifterIndex].mPosY += mDrifters[drifterIndex].mVelocityY;

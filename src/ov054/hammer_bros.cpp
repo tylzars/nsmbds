@@ -34,8 +34,6 @@ const ColliderParams gHammerBrosColliderParams = {0, 0xe000, 0x8000, 0xe000, 4,
                                                   0, 0xd3,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 extern "C" const u16 gHammerBrosPaletteOffsetByIndex[2] = {0, 0};
 
-inline Vector::Vector() {}
-
 u16 gHammerBrosTexPlttBase;
 HammerBrosFn gHammerBrosFuncEntry = &HammerBros::AdvanceJumpAndThrowHammers;
 

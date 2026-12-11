@@ -10,8 +10,6 @@
 #include "ov119/unk_types.h"
 #include "code_0204430c.h"
 
-inline Vector::Vector() {}
-
 s32 PathWiggler::DrawObject() {
     Vector drawPos;
     Rotation drawRotation;

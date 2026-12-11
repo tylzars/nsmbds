@@ -8,8 +8,6 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gObjWakameRecord = {{CreateObjWakame, 0x12d, 0x111}, LoadObjWakameFiles};
 
 Process *CreateObjWakame(void) {

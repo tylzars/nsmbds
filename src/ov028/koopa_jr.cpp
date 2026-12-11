@@ -32,8 +32,6 @@ static inline BOOL func_ov028_0213c0f0_inline(KoopaJrFn *firstEntry, KoopaJrFn *
     return FALSE;
 }
 
-inline Vector::Vector() {}
-
 const u16 gKoopaJrAttackKind2Level1[2] = {1, 0};
 const u16 gKoopaJrAttackKind0Level1[2] = {1, 2};
 const u16 gKoopaJrAttackKindOtherLevel2[2] = {3, 1};

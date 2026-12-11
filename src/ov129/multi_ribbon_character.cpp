@@ -19,8 +19,6 @@
 #include "code_01ffc968.h"
 #include "autoload_3/data_0208b6e8.h"
 
-inline Vector::Vector() {}
-
 BOOL MultiRibbonCharacter::TryInitArray(s32 objectCount) {
     gObjectCount = objectCount;
     gObjectCountLimit = objectCount;

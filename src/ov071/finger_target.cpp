@@ -17,8 +17,6 @@
 #include "ov000/code_020a2c24.h"
 #include "ov054/file_table_slot_image_oam_entries.h"
 
-inline Vector::Vector() {}
-
 const ColliderParams gFingerTargetColliderParams = {0, 0,    0x8000, 0x8000, 4,
                                                     0, 0x83, 0,      0,      ResolveEnemyOrPlayerContact};
 

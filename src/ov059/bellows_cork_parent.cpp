@@ -16,8 +16,6 @@
 #include "ov010/code_02108bec.h"
 #include "ov059/bellows_cork_parent.h"
 
-inline Vector::Vector() {}
-
 static inline void func_ov059_021732fc_inline(ObjCork *cork) {
     cork->SetCurrentFunc(&ObjCork::AdvanceMoveSpinAndEmit, 0);
 }

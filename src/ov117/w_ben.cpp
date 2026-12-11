@@ -20,8 +20,6 @@ static inline BOOL func_ov117_0218dc30_inline(WBenFn *first, WBenFn *second) {
     return *first != *second;
 }
 
-inline Vector::Vector() {}
-
 inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackFacing6() {
     return &WBen::AdvanceUntilContactThenRotate;
 }

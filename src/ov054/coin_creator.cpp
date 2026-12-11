@@ -10,8 +10,6 @@
 
 ProcessKindRecord gCoinCreatorRecord = {{CreateCoinCreator, 0x5c, 0x77}, 0};
 
-inline Vector::Vector() {}
-
 CoinCreatorFn gCoinCreatorFuncEntry = &CoinCreator::AdvanceCreateCoins;
 
 inline CoinCreator::~CoinCreator() {}

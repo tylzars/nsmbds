@@ -19,8 +19,6 @@
 
 ProcessKindRecord gTileClearSwitchRecord = {{CreateTileClearSwitch, 0x109, 0x9b}, 0};
 
-inline Vector::Vector() {}
-
 static inline BOOL func_ov013_0213b2dc_inline(u8 group) {
     return group == 1;
 }

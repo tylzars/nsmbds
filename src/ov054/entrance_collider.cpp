@@ -5,8 +5,6 @@ ProcessKindRecord gEntranceColliderRecord = {{CreateEntranceCollider, 0x57, 0x6e
 
 extern "C" const ColliderParams gEntranceColliderParams = {0, 0, 0x10000, 0x10000, 4, 0, 3, 0xfffe, 0, NULL};
 
-inline Vector::Vector() {}
-
 EntranceColliderFn gEntranceColliderFuncEntry = &EntranceCollider::AdvanceContactThenStartEntrance;
 
 inline EntranceCollider::~EntranceCollider() {}

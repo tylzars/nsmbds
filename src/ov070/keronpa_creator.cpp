@@ -18,8 +18,6 @@
 #include "ov010/code_02108bec.h"
 #include "main/code_020204d0.h"
 
-inline Vector::Vector() {}
-
 Process *CreateKeronpaCreator(void) {
     return new KeronpaCreator;
 }

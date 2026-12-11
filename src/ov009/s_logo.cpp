@@ -11,8 +11,6 @@
 #include "code_02044cc8.h"
 #include "code_02059220.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gSLogoRecord = {{CreateSLogo, 0x137, 0x12e}, LoadSLogoNsbmd};
 
 SLogoFn gSLogoStateHandlerTable[3] = {

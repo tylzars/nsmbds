@@ -14,8 +14,6 @@ static inline BOOL IsPlayerGiant(SlotPlayer *slotPlayer) {
     return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
-inline Vector::Vector() {}
-
 IHanmmerKindModel::IHanmmerKindModel() {}
 
 IHanmmerKindModel::~IHanmmerKindModel() {}

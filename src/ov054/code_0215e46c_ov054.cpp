@@ -38,8 +38,6 @@
 #include "ov000/course_scene.h"
 #include "ov000/camera_process.h"
 
-inline Vector::Vector() {}
-
 void CourseScene::InitCourseSetup() {
     gIsAlternateFileSlotsActive = 1;
     u32 params = mCreationParam;

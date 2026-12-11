@@ -90,8 +90,6 @@ inline SurfaceJumperFn SurfaceJumper::DiveThenRiseFromNoBoss() {
     return &SurfaceJumper::AdvanceDiveThenRise;
 }
 
-inline Vector::Vector() {}
-
 const s16 gSurfaceJumperJumpAngleYByFacing[2] = {0x3000, -0x3000};
 const s32 gSurfaceJumperMoveVelocityByFacing[2] = {0x1000, -0x1000};
 const s32 gSurfaceJumperAngleYStepByLevel[3] = {0x400, 0x800, 0xc00};

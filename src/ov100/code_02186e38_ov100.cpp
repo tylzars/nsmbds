@@ -14,8 +14,6 @@
 #include "ov100/code_02186b1c_ov100.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 Process *CreateTriLift(void) {
     return new TriLift();
 }

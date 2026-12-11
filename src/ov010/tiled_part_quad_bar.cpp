@@ -8,8 +8,6 @@
 #include "ov010/hanging_strip.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 BOOL TiledPartQuadBar::AdvanceNormalState() {
     (this->*mCurrentFunc)(0);
     return TRUE;

@@ -21,8 +21,6 @@ static inline BOOL func_ov086_0217e8fc_inline(s32 first, s32 second) {
     return first == second;
 }
 
-inline Vector::Vector() {}
-
 Process *CreateSandTornado(void) {
     return new SandTornado;
 }

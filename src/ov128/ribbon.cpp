@@ -19,8 +19,6 @@ s32 gSetupCrossedPitchEnd = -310;
 s32 gApplySmallOffsetPitchEnd = -310;
 s32 gApplySmallOffsetPitchCenter = 280;
 
-inline Vector::Vector() {}
-
 static inline void SubtractVec3FromVector(Vector *firstVec, const Vec3 &secondVec) {
     VEC_Subtract(firstVec, &secondVec, firstVec);
 }

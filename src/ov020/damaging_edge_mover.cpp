@@ -15,8 +15,6 @@
 #include "code_01ff9010.h"
 #include "ov000/course_scene.h"
 
-inline Vector::Vector() {}
-
 const ColliderParams gDamagingEdgeCornerColliderParams = {0, 0,    0x4000, 0x8000, 4,
                                                           0, 0x81, 0,      0,      ResolveEdgeColliderContact};
 const TravelSpeedRow gDamagingEdgeSpeedRows[] = {

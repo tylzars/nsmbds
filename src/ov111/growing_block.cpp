@@ -7,8 +7,6 @@
 #include "ov000/code_020b2408.h"
 #include "ov010/code_020ced44.h"
 
-inline Vector::Vector() {}
-
 inline BOOL GrowingBlock::func_ov111_0218a1b4_inline(GrowingBlockFn *funcEntry) {
     return mCurrentFuncEntry == funcEntry;
 }

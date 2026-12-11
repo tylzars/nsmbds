@@ -131,8 +131,6 @@ inline const MultiCharacterFn &MultiCharacter::GetAdvanceRiseOffscreenFromIsCont
 
 s32 gBottomScreenY = 0xbc;
 
-inline Vector::Vector() {}
-
 MultiCharacter::MultiCharacter() : mModelFile(NULL) {}
 
 MultiCharacter::~MultiCharacter() {

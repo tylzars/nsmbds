@@ -12,8 +12,6 @@
 #include "ov010/code_020d5358.h"
 #include "ov000/code_020b2408.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord data_ov010_021246d4 = {{CreateAttributeRectMarkerKind271, 0x10f, 0x117}, 0};
 ProcessKindRecord gAttributeRectMarkerRecord = {{CreateAttributeRectMarker, 0x10e, 0x116}, 0};
 

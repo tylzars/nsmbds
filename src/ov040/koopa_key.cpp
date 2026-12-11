@@ -30,8 +30,6 @@ inline KoopaKeyFn KoopaKey::AdvancePathToMarkerThenDropFunc() {
     return &KoopaKey::AdvancePathToMarkerThenDrop;
 }
 
-inline Vector::Vector() {}
-
 inline ModelObject::~ModelObject() {}
 
 static inline BOOL func_ov040_021450e0_inline(s32 a, s32 b) {

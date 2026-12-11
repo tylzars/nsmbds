@@ -8,8 +8,6 @@ BoundsRecord gFallingPlatformBoundsRecord = {-0x10000, 0x10000, 0x10000, 0x8000,
 
 ProcessKindRecord gFallingPlatformRecord = {{CreateFallingPlatform, 0x48, 0x54}, NULL};
 
-inline Vector::Vector() {}
-
 FallingPlatformFn gFallingPlatformDefaultFuncEntry = &FallingPlatform::AdvanceJitterThenFall;
 
 inline FallingPlatform::~FallingPlatform() {}

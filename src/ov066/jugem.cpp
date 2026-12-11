@@ -29,8 +29,6 @@ static inline BOOL func_ov066_02177260_inline(s32 value, s32 comparand) {
     return FALSE;
 }
 
-inline Vector::Vector() {}
-
 inline JugemFn Jugem::GetCarryRiderForContactCheck() {
     return &Jugem::AdvanceCarryRider;
 }
@@ -360,7 +358,7 @@ BOOL Jugem::AdvanceCreateAndThrow(s32 funcArgument) {
     }
     s8 step = mCurrentFuncStep;
     if (step == 0) {
-        Togezo *createdTogezo = (Togezo *) CreateWithMaskedParam(&mPos, ((mCreationParam & 1) << 4) | 1);
+        Togezo *createdTogezo = CreateWithMaskedParam(&mPos, ((mCreationParam & 1) << 4) | 1);
         if (createdTogezo != NULL) {
             createdTogezo->mFirstCarrierObjectId = mId;
             createdTogezo->mIsCarried = 1;

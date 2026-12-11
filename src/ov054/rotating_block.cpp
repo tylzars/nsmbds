@@ -29,8 +29,6 @@ ProcessKindRecord gRotatingBlockRecord = {{CreateRotatingBlock, 0xfb, 0x69}, NUL
 ProcessKindRecord gRotatingBlockSequence0Record = {{CreateRotatingBlockKind252, 0xfc, 0x6b}, NULL};
 ProcessKindRecord gRotatingBlockKind253Record = {{CreateRotatingBlockKind253, 0xfd, 0x6c}, NULL};
 
-inline Vector::Vector() {}
-
 RotatingBlockFn gRotatingBlockRotateFuncEntry = &RotatingBlock::AdvanceRotating;
 RotatingBlockFn gRotatingBlockBumpUpFuncEntry = &RotatingBlock::AdvanceBumpUp;
 RotatingBlockFn gRotatingBlockBumpDownFuncEntry = &RotatingBlock::AdvanceBumpDown;

@@ -55,8 +55,6 @@ BOOL HojiroCreator::IsInsideRect(SlotPlayer *slotPlayer) {
 
 HojiroCreatorFn gHojiroCreatorInRectFuncEntry = &HojiroCreator::AdvanceCreateWhileInRect;
 
-inline Vector::Vector() {}
-
 void HojiroCreator::CreateNextRemainingChild() {
     if (mCreateRemaining == 0) {
         return;

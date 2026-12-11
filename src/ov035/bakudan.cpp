@@ -18,8 +18,6 @@ static inline BOOL func_ov000_02098a10_inline(SlotPlayer *slotPlayer) {
     return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
 }
 
-inline Vector::Vector() {}
-
 Process *CreateBakudan(void) {
     return new Bakudan;
 }

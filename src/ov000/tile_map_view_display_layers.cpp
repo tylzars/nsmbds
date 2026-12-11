@@ -42,8 +42,6 @@
 #include "ov000/course_scene.h"
 #include "ov000/tile_map_view_ov000.h"
 
-inline Vector::Vector() {}
-
 void SubScreen::DrawByButtonStateWrapper(s32 slot) {
     mPanel.DrawByButtonState(slot);
 }

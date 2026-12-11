@@ -12,8 +12,6 @@
 #include "main/code_02010094.h"
 #include "main/code_0201e64c.h"
 #include "main/code_020204d0.h"
-inline Vector::Vector() {}
-
 Process *CreateJugemCreator(void) {
     return new JugemCreator;
 }

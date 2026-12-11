@@ -410,8 +410,6 @@ BOOL Moray::IsObjectInRectBounds(ReactiveObject *reactiveObject, u8 rectId) {
     return FALSE;
 }
 
-inline Vector::Vector() {}
-
 void Moray::StartSoundAtFrame() {
     s32 alignedFramePos = (mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000;
     if (alignedFramePos == 0x6000 || alignedFramePos == 0x19000 || alignedFramePos == 0x2e000 ||

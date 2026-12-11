@@ -25,8 +25,6 @@ static inline BOOL func_ov127_020a3128_inline(u16 kindNumber, s32 comparedKind) 
     return kindNumber == comparedKind;
 }
 
-inline Vector::Vector() {}
-
 static inline s32 func_ov127_020a2064_inline(Vector *velocity) {
     return VEC_Mag(velocity);
 }

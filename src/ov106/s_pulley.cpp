@@ -26,8 +26,6 @@
 
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
-inline Vector::Vector() {}
-
 static const s32 data_ov106_unused[2] = {0, 0};
 
 ProcessKindRecord gSPulleyRecord = {{CreateSPulley, 0xac, 0xd3}, LoadSPulleyFilesAndResetNextZIndex};

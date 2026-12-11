@@ -23,8 +23,6 @@
 #include "ov000/code_020a6d3c.h"
 #include "ov010/goomba.h"
 
-inline Vector::Vector() {}
-
 extern "C" const s32 gDirectionVelocityX[4] = {0, 0, -0x800, 0x800};
 extern "C" const u16 gSequenceImagesKindOne[2] = {9, 9};
 extern "C" const TileBoundsRecord gParagoombaUndersideBounds = {0, 0, 0x10000};

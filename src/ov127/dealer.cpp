@@ -43,8 +43,6 @@ static inline void func_ov127_0209d81c_inline(s32 maxStep, s32 divisor, s32 targ
     ApproachTargetAngleByDivisorNoMin(angle, target, divisor, maxStep);
 }
 
-inline Vector::Vector() {}
-
 static inline BOOL func_ov127_0209dfc4_inline2(Dealer *dealer);
 
 inline PathModelFn PathModel::GetAdvanceAlongPathFromStartNextPath() {

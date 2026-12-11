@@ -15,8 +15,6 @@
 #include "code_02044cc8.h"
 #include "ov121/big_iron_ball.h"
 
-inline Vector::Vector() {}
-
 Process *CreateBigIronBall(void) {
     return new BigIronBall;
 }

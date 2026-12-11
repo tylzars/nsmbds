@@ -5,8 +5,6 @@
 #include "ov010/code_020d9fe4.h"
 #include "ov010/rider_platform.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gWavePlatformRecord = {{CreateWavePlatform, 0xb0, 0xd7}, LoadThreePartQuadTextureFile};
 
 inline AngleLine::~AngleLine() {}

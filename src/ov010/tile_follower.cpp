@@ -3961,8 +3961,6 @@ void TileFollower::AdvanceShallowLowerBottom() {
     }
 }
 
-inline Vector::Vector() {}
-
 inline AngleLine::~AngleLine() {}
 
 void TileFollower::AdvanceSteepRiseRight() {

@@ -13,8 +13,6 @@
 #include "code_02080050.h"
 #include "ov000/course_scene.h"
 
-inline Vector::Vector() {}
-
 OamSourceEntry *gGaugeIconEntriesPtr = &gFileTableSlot9Tables7Entry14;
 OamSourceEntry *gGaugeCellEntriesPtr = gGaugeCellEntries;
 OamSourceEntry *gGaugeAnchorEntriesPtr = gGaugeAnchorEntries;

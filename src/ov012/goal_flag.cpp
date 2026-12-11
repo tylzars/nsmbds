@@ -18,8 +18,6 @@ static inline BOOL func_ov012_0212fcac_inline(s32 first, s32 second) {
     return first == second;
 }
 
-inline Vector::Vector() {}
-
 inline AngleLine::~AngleLine() {}
 
 Process *CreateGoalFlag(void) {

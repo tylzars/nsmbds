@@ -13,8 +13,6 @@
 #include "code_01ffcedc.h"
 #include "ov023/f_snake.h"
 
-inline Vector::Vector() {}
-
 Process *CreateSecondFSnake() {
     return new FSnake;
 }

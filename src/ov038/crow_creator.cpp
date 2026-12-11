@@ -7,8 +7,6 @@
 #include "main/code_020204d0.h"
 #include "ov038/crow_creator.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gCrowCreatorRecord = {{CreateCrowCreator, 0x9a, 0xb3}, LoadCrowFilesWrapper};
 
 Process *CreateCrowCreator(void) {

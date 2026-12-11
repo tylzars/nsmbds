@@ -27,8 +27,6 @@ ProcessKindRecord gRedCoinRecord = {{CreateRedCoin, 0x50, 0x5f}, 0};
 extern "C" const u16 gRedCoinImageSequence[4] = {0, 1, 0xe, 1};
 extern "C" const u32 gRedCoinContentKinds[3] = {0x1088, 0x1089, 0x1087};
 
-inline Vector::Vector() {}
-
 inline ModelObject::~ModelObject() {}
 
 inline RedCoin::~RedCoin() {}

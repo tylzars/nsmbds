@@ -4,8 +4,6 @@
 #include "ov010/code_020d9fe4.h"
 #include "registers.h"
 
-inline Vector::Vector() {}
-
 static inline void func_ov049_02146c60_inline1(s16 coordS, s16 coordT) {
     reg_G3_TEXCOORD = coordS | (coordT << 16);
 }

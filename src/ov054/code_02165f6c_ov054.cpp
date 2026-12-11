@@ -12,8 +12,6 @@
 
 extern "C" const u16 gRippleAnglesPerCall[4] = {0x1000, 0x800, 0xaaa, 0};
 
-inline Vector::Vector() {}
-
 static inline u16 func_ov054_021665f0_inline(SurfaceWaves *surfaceWaves) {
     return surfaceWaves->mFirstAngle;
 }

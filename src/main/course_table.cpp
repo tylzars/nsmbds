@@ -241,8 +241,6 @@ static inline s32 func_0201f624_inline(void) {
     return gLinkSessionKind != 0 ? 1 : 0;
 }
 
-inline Vector::Vector() {}
-
 void LoadAndSetupCourseTables(s32 flatIndex, s32 doEntryAndPathWork) {
     u16 roamingValues[2];
     s32 i;

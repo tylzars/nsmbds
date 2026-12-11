@@ -27,8 +27,6 @@ static inline BOOL IsPlayerGiant(SlotPlayer *slotPlayer) {
     return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
-inline Vector::Vector() {}
-
 extern "C" const s32 gFirstKindVelocityXs[2] = {0x2000, -0x2000};
 extern "C" const s32 gFirstKindVelocityYLimits[2] = {-0x1200, 0x1200};
 extern "C" const s32 gFirstKindVelocityXPerCall[2] = {0x100, -0x100};

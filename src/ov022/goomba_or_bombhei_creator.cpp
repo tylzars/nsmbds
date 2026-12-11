@@ -7,8 +7,6 @@
 #include "ov000/tile_contact_find.h"
 #include "ov000/tile_map_view_ov000.h"
 
-inline Vector::Vector() {}
-
 GoombaOrBombheiCreatorFn gGoombaOrBombheiCreatorHandler = &GoombaOrBombheiCreator::AdvanceCreateOnTimerOrEnd;
 
 ProcessKindRecord gGoombaOrBombheiCreatorRecord = {{CreateGoombaOrBombheiCreator, 0x40, 0x4e},

@@ -19,7 +19,6 @@
 
 u32 gSaveSlotSceneBgPaletteSource;
 
-inline Vector::Vector() {}
 inline CameraProcess::~CameraProcess() {}
 
 Process *CreateSaveSlotScene(void) {

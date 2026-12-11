@@ -15,8 +15,6 @@ static inline BOOL IsPlayerPowerGiant(SlotPlayer *slotPlayer) {
     return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
-inline Vector::Vector() {}
-
 inline AngleLine::~AngleLine() {}
 
 Bone0KindModel::Bone0KindModel() {}

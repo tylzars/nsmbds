@@ -14,8 +14,6 @@
 #include "ov000/tile_contact_find.h"
 #include "ov000/code_020b2408.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gScrollEdgeMarkerRecord = {{CreateScrollEdgeMarker, 0x115, 0x11d}, 0};
 
 Process *CreateScrollEdgeMarker(void) {

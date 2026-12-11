@@ -17,8 +17,6 @@
 #include "code_02044cc8.h"
 #include "main/code_02006b64.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gObjE3RingRecord = {{CreateObjE3Ring, 0x97, 0xaf}, LoadObjE3RingFiles};
 
 Process *CreateObjE3Ring(void) {

@@ -16,8 +16,6 @@
 #include "ov096/unk_types.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gKuruma4Record = {{CreateKuruma4, 0xb7, 0xde}, LoadKuruma4FilesAndResetNextZIndex};
 
 Kuruma4Line::Kuruma4Line() {}

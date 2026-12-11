@@ -4,8 +4,6 @@
 #include "ov010/code_020e9620.h"
 #include "main/code_02005230.h"
 
-inline Vector::Vector() {}
-
 inline AngleLine::~AngleLine() {}
 
 void PlatformRef::SetPlatform(WavePlatform *platform) {

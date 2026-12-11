@@ -27,8 +27,6 @@ static inline BOOL func_ov017_0212f9b8_inline(s32 first, s32 second) {
     return first == second;
 }
 
-inline Vector::Vector() {}
-
 static inline BOOL func_ov017_021325a4_inline(s32 first, s32 second) {
     return first == second;
 }

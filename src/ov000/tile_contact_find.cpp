@@ -6,8 +6,6 @@
 #include "ov000/code_020abcfc.h"
 #include "main/code_02006b64.h"
 
-inline Vector::Vector() {}
-
 static inline BOOL func_ov000_020ac7bc_inline1(ReactiveObject *object) {
     return object->mGroup == 1;
 }

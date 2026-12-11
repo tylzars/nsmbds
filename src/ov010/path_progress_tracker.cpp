@@ -9,8 +9,6 @@
 #include "code_01ffc968.h"
 #include "main/code_02006b64.h"
 
-inline Vector::Vector() {}
-
 void ResetPathProgress(void) {
     s32 i;
     gPathTotalLength = 0;

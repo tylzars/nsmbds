@@ -4,8 +4,6 @@
 #include "ov121/unk_types.h"
 #include "autoload_2/process_create_delete.h"
 
-inline Vector::Vector() {}
-
 Process *CreateIronBallStarter(void) {
     return new IronBallStarter;
 }

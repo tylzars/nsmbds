@@ -23,8 +23,6 @@ static inline BOOL func_ov024_0213c1c4_inline(KaronFn *funcEntry, KaronFn *other
     return FALSE;
 }
 
-inline Vector::Vector() {}
-
 Process *CreateKaron(void) {
     return new Karon;
 }

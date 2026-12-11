@@ -59,8 +59,6 @@
 #define KEY_SCROLL_OFFSET_LIMIT 0x30000
 // Step ApproachZero uses to ease the key scroll offset toward zero.
 #define KEY_SCROLL_OFFSET_TO_ZERO_PER_CALL 0x2000
-inline Vector::Vector() {}
-
 static inline s32 ComputeFixed12ProductForZoom(s64 multiplicand, s64 multiplier) {
     return (multiplicand * multiplier + 0x800) >> 12;
 }

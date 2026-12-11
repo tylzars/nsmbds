@@ -23,8 +23,6 @@ extern "C" const TileBoundsRecord gJumpStepTopBounds = {0, 0, 0};
 
 ProcessKindRecord gJumpStepRecord = {{CreateJumpStep, 0xed, 0x32}, JumpStep::LoadJumpStepNsbmd};
 
-inline Vector::Vector() {}
-
 JumpStepFn gJumpStepDefaultFuncEntry = &JumpStep::AdvanceCompressAndLaunch;
 JumpStepFn gJumpStepNopFuncEntry = &JumpStep::NopHandler;
 

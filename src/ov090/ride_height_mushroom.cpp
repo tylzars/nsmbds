@@ -102,8 +102,6 @@ inline RideHeightMushroomFn RideHeightMushroom::GetInitialOneWayFunc() {
     return &RideHeightMushroom::AdvanceUntilRidden;
 }
 
-inline Vector::Vector() {}
-
 inline AngleLine::~AngleLine() {}
 
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}

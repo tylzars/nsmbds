@@ -42,8 +42,6 @@ static inline void func_ov010_020daf10_inline3(s16 horizontal, s16 vertical) {
     reg_G3_VTX_XY = horizontal | (vertical << 16);
 }
 
-inline Vector::Vector() {}
-
 inline ModelObject::~ModelObject() {}
 
 inline RotatingPlatform::~RotatingPlatform() {}

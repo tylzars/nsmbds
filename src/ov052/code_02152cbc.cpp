@@ -33,8 +33,6 @@
 #include "ov000/course_scene.h"
 #include "ov000/camera_process.h"
 
-inline Vector::Vector() {}
-
 static inline BOOL func_ov052_02152cbc_inline(s32 value) {
     return value != 0;
 }

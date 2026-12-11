@@ -13,8 +13,6 @@
 #include "code_0204430c.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 inline TitleCharacterFn TitleCharacter::GetNotifyCreatorAtRightLimit() {
     return &TitleCharacter::NotifyCreatorAtRightLimit;
 }

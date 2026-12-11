@@ -37,7 +37,6 @@ const s32 gVelocityXByFixedHeading[8] = {0x1000, -0x1000, 0, 0, -0xaaa, 0xaaa, 0
 ProcessKindRecord gKillerRecord = {{CreateKiller, 0x1b, 0x26}, LoadKillerNsbmd};
 ProcessKindRecord gMagKillerRecord = {{CreateMagKiller, 0xee, 0x27}, LoadMagKillerNsbmd};
 
-inline Vector::Vector() {}
 inline TwoPointLine::~TwoPointLine() {}
 
 Process *CreateKiller() {

@@ -13,8 +13,6 @@ static inline BOOL IsScaleStateValueEqual(s32 value, s32 expected) {
     return value == expected;
 }
 
-inline Vector::Vector() {}
-
 void BoundedNinePartQuadObject::NopDraw() {}
 
 void BoundedNinePartQuadObject::FlushAndDraw() {

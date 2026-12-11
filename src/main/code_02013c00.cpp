@@ -12,8 +12,6 @@
 #include "code_02059220.h"
 #include "ov000/camera_process.h"
 
-inline Vector::Vector() {}
-
 const u32 gModelIndices[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 8};
 u8 gCharacterShapeIndices[4] = {3, 4, 0, 0};
 

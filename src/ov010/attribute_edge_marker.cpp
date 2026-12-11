@@ -12,8 +12,6 @@
 #include "ov010/code_020d5358.h"
 #include "ov000/code_020b2408.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gAttributeEdgeMarkerLeftRecord = {{CreateAttributeEdgeMarkerLeft, 0x110, 0x118}, 0};
 ProcessKindRecord gAttributeEdgeMarkerRightRecord = {{CreateAttributeEdgeMarker, 0x111, 0x119}, 0};
 

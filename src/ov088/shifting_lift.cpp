@@ -31,8 +31,6 @@
 
 inline AngleLine::~AngleLine() {}
 
-inline Vector::Vector() {}
-
 const s16 gShiftFactorByRiderCount[] = {0, 0x55, 0x88, 0};
 const s32 gLiftVerticalSpeeds[] = {0x400, -0x400};
 const s32 gMiddleSegmentTextureIndices[] = {7, 1};

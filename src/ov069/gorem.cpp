@@ -28,8 +28,6 @@ static inline s32 func_ov069_0217743c_inline(s32 value) {
     return value < 0 ? -value : value;
 }
 
-inline Vector::Vector() {}
-
 inline AngleLine::~AngleLine() {}
 
 Process *CreateGorem() {

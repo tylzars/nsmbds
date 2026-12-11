@@ -22,8 +22,6 @@ extern "C" const u16 gViewTopOnceObjectKinds[2] = {0x42, 0x53};
 extern "C" const s32 gViewTopOffsetXByIndex[3] = {-65536, 0, 0x10000};
 extern "C" const s32 gViewTopOffsetXByCount[5] = {-262144, -131072, 0, 0x20000, 0x40000};
 
-inline Vector::Vector() {}
-
 inline ViewTopObjectCreator::~ViewTopObjectCreator() {}
 
 Process *CreateViewTopObjectCreator(void) {

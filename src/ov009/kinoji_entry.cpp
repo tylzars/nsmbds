@@ -20,8 +20,6 @@
 #define KINOJI_ENTRY_STATE_RANDOM_MOTION 2
 // KinojiEntry.mState: motion kinds 4 and 5; kind 5 moves toward the point (0xc0000, -0x8a000).
 #define KINOJI_ENTRY_STATE_TOWARD_POINT 3
-inline Vector::Vector() {}
-
 ProcessKindRecord gKinojiRecord = {{CreateKinoji, PROCESS_KIND_KINOJI, 0x12d}, LoadKinojiFiles};
 
 const KinojiEntryTableRow gKinojiEntryTable[5] = {

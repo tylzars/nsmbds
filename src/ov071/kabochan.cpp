@@ -18,8 +18,6 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gKabochanRecord = {{CreateKabochan, 0x7f, 0xb8}, LoadKabochanFilesAndTexPlttBase};
 const TileBoundsRecord gKabochanTopBounds = {0, 0, 0};
 const TileBoundsRecord gKabochanUndersideBounds = {0, 0, 0x10000};

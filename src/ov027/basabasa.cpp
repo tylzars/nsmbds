@@ -16,8 +16,6 @@ static inline BOOL func_ov027_0213bff8_inline(BasabasaFn *funcPtr, BasabasaFn ot
     return *funcPtr == otherFunc;
 }
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gBasabasaRecord = {{CreateBasabasa, 0x5a, 0x7e}, LoadBasabasaFiles};
 const ColliderParams gBasabasaBit0ClearColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
                                                          0, 0x83,   -2,     0,      ResolveEnemyOrPlayerContact};

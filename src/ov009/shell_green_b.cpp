@@ -9,8 +9,6 @@
 #include "ov009/code_020d48d8.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gShellGreenBRecord = {{CreateShellGreenB, 0x133, 0x12a}, LoadShellGreenBNsbmd};
 
 ShellGreenBFn gShellGreenBStateHandlerTable[4] = {

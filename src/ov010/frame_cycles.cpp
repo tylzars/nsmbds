@@ -8,8 +8,6 @@
 #include "ov010/code_020e39dc.h"
 #include "ov010/code_020e24a8.h"
 
-inline Vector::Vector() {}
-
 u8 gCycleFrames;
 u8 gHoldTimer;
 u8 gQuarterFrameIndex;

@@ -5,8 +5,6 @@
 #include "main/code_020204d0.h"
 #include "ov058/togepuku.h"
 
-inline Vector::Vector() {}
-
 Process *CreateTogepukuCreator(void) {
     return new TogepukuCreator;
 }

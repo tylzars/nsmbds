@@ -9,8 +9,6 @@ const ColliderParams gTiledPartQuadBarColliderParams = {0, 0, 0x10000, 0x10000, 
 const ColliderParams gHiddenBlockColliderParams = {0, 0, 0x8000, 0x8000, 4,
                                                    0, 3, 0,      0,      Collider::ShiftPlayerAndFlagUpwardContact};
 
-inline Vector::Vector() {}
-
 Process *CreateTiledPartQuadBar(void) {
     return new TiledPartQuadBar;
 }

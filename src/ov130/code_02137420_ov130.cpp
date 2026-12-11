@@ -77,8 +77,6 @@ void WriteRotationMatrix(Quaternion *quat, MtxFx43 *matrix) {
     matrix->mAxes.mElements[8] = 0x1000 - ((xSquared + ySquared) << 1);
 }
 
-inline Vector::Vector() {}
-
 void WriteRotationMatrixAtOrigin(Quaternion *quat, MtxFx43 *matrix) {
     WriteRotationMatrix(quat, matrix);
     matrix->mRows[3].x = 0;

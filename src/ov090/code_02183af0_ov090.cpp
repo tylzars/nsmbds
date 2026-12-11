@@ -30,8 +30,6 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 const AngleAccelerations gAngleAccelerations = {{3, 6, 0xc, 0x180}};
 
 ProcessKindRecord gTiltingMushroomRecord = {{CreateTiltingMushroom, 0x69, 0xa5}, LoadTiltingMushroomFiles};

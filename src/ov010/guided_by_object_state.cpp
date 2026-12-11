@@ -2,8 +2,6 @@
 #include "main/code_020119e8.h"
 #include "ov010/code_02108bec.h"
 
-inline Vector::Vector() {}
-
 inline AngleLine::~AngleLine() {}
 
 GuidedByObjectState::GuidedByObjectState() {

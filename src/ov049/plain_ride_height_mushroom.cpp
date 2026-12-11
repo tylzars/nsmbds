@@ -72,8 +72,6 @@ inline PlainRideHeightMushroomVoidNoArgFn PlainRideHeightMushroom::DrawFromInit(
     return &PlainRideHeightMushroom::FlushBufferAndDrawAtPosition;
 }
 
-inline Vector::Vector() {}
-
 const ColliderParams gPlainRideHeightColliderParams = {0, 0, 0, 0x8000, 4,
                                                        0, 1, 0, 0,      ResolvePlainRideHeightPlayerContact};
 

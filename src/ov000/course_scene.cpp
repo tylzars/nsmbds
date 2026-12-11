@@ -68,8 +68,6 @@ static inline BOOL IsConnectionActiveNotState8ForPause() {
     return IsConnectionActiveForPause() && gConnectionState != CONNECTION_STATE_NOP_HANDLER;
 }
 
-inline Vector::Vector() {}
-
 static inline BOOL func_ov000_020a1758_inline(s32 linkSessionKind) {
     return linkSessionKind != 0;
 }

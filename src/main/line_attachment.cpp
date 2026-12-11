@@ -439,8 +439,6 @@ LineSnapHandlers gLineSnapHandlers = {
 
 LineAttachmentSnapFn gHandler;
 
-inline Vector::Vector() {}
-
 BOOL LineAttachment::TrySnapToThreePartLine(ThreePartLine *line, s32 topResult, s32 lineFlags, s32 wrapOffset) {
     if (lineFlags & 2) {
         return FALSE;

@@ -25,8 +25,6 @@ inline WanwanAnchorFn WanwanAnchor::SinkFromNormalPound() {
     return &WanwanAnchor::AdvanceSinkToTarget;
 }
 
-inline Vector::Vector() {}
-
 Process *CreateWanwanAnchor(void) {
     return new WanwanAnchor;
 }

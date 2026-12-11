@@ -292,8 +292,6 @@ void DrawQuadFromPoints(void *unusedArgument, QuadPoint *firstPoint, QuadPoint *
     reg_G3_END_VTXS = 0;
 }
 
-inline Vector::Vector() {}
-
 void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, ChainSegment *segmentsEnd,
                       s32 squashAmount) {
     ChainPoint centerPoint;

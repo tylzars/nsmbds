@@ -14,8 +14,6 @@
 #include "ov010/coin.h"
 #include "ov000/tile_map_view_ov000.h"
 
-inline Vector::Vector() {}
-
 inline const CoinFn &Coin::GetAdvanceStraightMoveFunc() {
     return &Coin::AdvanceStraightMove;
 }

@@ -9,8 +9,6 @@ extern "C" const u32 gTobiraSecondSoundIds[4] = {0xd, 0xd, 0xf, 0x1a4};
 extern "C" const u32 gTobiraFirstSoundIds[4] = {0xc, 0xc, 0xe, 0x1a2};
 extern "C" const TobiraAnimations gTobiraAnimationsByStyle[4] = {{0, 1}, {0, 1}, {0, 1}, {0, 1}};
 
-inline Vector::Vector() {}
-
 BOOL LoadTobiraFiles(void) {
     u32 modelFileId;
     u32 animationFileId;

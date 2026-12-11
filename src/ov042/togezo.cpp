@@ -655,8 +655,6 @@ void Togezo::StartSlideFromStriker(ReactiveObject *striker) {
     mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_SLIDE;
 }
 
-inline Vector::Vector() {}
-
 BOOL Togezo::AdvanceThrownReverseKeepSpeedState() {
     ReactiveObject::AdvanceThrownReverseKeepSpeedState();
     if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, NULL, -1) != 0) {

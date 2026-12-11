@@ -32,8 +32,6 @@ extern "C" const TileBoundsRecord gBlockZeroBoundsRecord = {0, 0, 0};
 extern "C" const u16 gBlockTileImageIndices[4] = {0xa, 0xb, 0xc, 0xd};
 extern "C" const u16 gBlockSequenceImageIndices[12] = {0, 1, 2, 0, 3, 4, 5, 0, 6, 7, 8, 0};
 
-inline Vector::Vector() {}
-
 BlockFn gBlockBumpUpFuncEntry;
 BlockFn gBlockBumpDownFuncEntry;
 

@@ -33,8 +33,6 @@ ProcessKindRecord gFlagSequenceGateRecord = {{CreateFlagSequenceGate, 0x8e, 0x76
 
 extern "C" const u16 gRequiredPowers[6] = {0, 1, 2, 3, 4, 5};
 
-inline Vector::Vector() {}
-
 static inline BOOL func_ov054_02168418_inline(s16 *timers, s32 slot) {
     return timers[slot] != 0;
 }

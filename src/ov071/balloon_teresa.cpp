@@ -23,8 +23,6 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline Vector::Vector() {}
-
 static inline BOOL func_ov071_021772e4_inline(ReactiveObject *reactiveObject) {
     SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
     return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;

@@ -14,8 +14,6 @@
 #include "ov000/code_020b2408.h"
 #include "ov010/content_block.h"
 
-inline Vector::Vector() {}
-
 extern "C" const s32 gContentBlockTripleObjectY[2] = {0x10000, -0x10000};
 extern "C" const s32 gContentBlockObjectSideXByFacing[2] = {0, -0xc000};
 extern "C" const s32 gContentBlockContentSideXByFacing[2] = {0x6000, -0x6000};

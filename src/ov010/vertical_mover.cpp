@@ -3,8 +3,6 @@
 #include "ov000/code_020adc74.h"
 #include "ov010/vertical_mover.h"
 
-inline Vector::Vector() {}
-
 inline NinePartQuadObject::~NinePartQuadObject() {}
 
 inline BoundedNinePartQuadObject::~BoundedNinePartQuadObject() {}

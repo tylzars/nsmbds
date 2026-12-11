@@ -558,8 +558,6 @@ inline void KoopaNew::GetCreateObjectAtPosWithFlagsFunc(KoopaNewVectorFn *out) {
     *out = &KoopaNew::CreateObjectAtPosWithFlags;
 }
 
-inline Vector::Vector() {}
-
 inline KoopaNew::KoopaNew() {}
 
 static inline BOOL func_ov013_02137bec_inline_u16(u16 value) {

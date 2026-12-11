@@ -466,8 +466,6 @@ void ParticlePool::AddBurst(PlaneVector *burstPos) {
     }
 }
 
-inline Vector::Vector() {}
-
 void ParticlePool::Advance() {
     for (s32 i = 0; i < 40; i++) {
         if (mActiveFlags[i] != 0) {

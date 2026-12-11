@@ -23,8 +23,6 @@
 
 typedef Vector (*ComputeVectorFn)(const Vector &, const Vec3 &);
 
-inline Vector::Vector() {}
-
 inline ModelObject::~ModelObject() {}
 
 WAwaFn gWAwaDefaultFuncEntry = &WAwa::AdvanceScaleCycleThenShrink;

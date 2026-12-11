@@ -13,8 +13,6 @@
 #include "ov000/code_020b2408.h"
 #include "code_01ffc968.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gScrollZoneMarkerRecord = {{CreateScrollZoneMarker, 0x11a, 0x11e}, 0};
 
 Process *CreateScrollZoneMarker(void) {

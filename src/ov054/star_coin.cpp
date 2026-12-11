@@ -24,8 +24,6 @@ ProcessKindRecord gStarCoinRecord = {{CreateStarCoin, 0x43, 0x9f}, LoadStarCoinF
 StarCoinFn gStarCoinDefaultFuncEntry = &StarCoin::AdvanceSpinUntilCollected;
 StarCoinFn gRiseHoldAndFallFuncEntry = &StarCoin::AdvanceRiseHoldAndFall;
 
-inline Vector::Vector() {}
-
 inline ModelObject::~ModelObject() {}
 
 inline StarCoin::~StarCoin() {}

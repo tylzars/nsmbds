@@ -39,8 +39,6 @@ static inline BOOL func_ov023_0213c1bc_inlineC(SlotPlayer *slotPlayer) {
     return FALSE;
 }
 
-inline Vector::Vector() {}
-
 Process *CreateSanbo() {
     return new Sanbo;
 }

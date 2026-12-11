@@ -14,8 +14,6 @@
 #include "code_0204430c.h"
 #include "code_01ff9010.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gTitleFlasherRecord = {{CreateTitleFlasher, 0x131, 0xb}, NopLoadTitleFlasherFiles};
 
 const s32 gFlashPositionsX[3] = {0xc0000, 0xb1000, 0xcf000};

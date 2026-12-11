@@ -15,8 +15,6 @@
 #include "code_01ff9010.h"
 #include "ov060/cloud_platform.h"
 
-inline Vector::Vector() {}
-
 Process *CreateCloudPlatform(void) {
     return new CloudPlatform;
 }

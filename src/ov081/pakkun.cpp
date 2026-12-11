@@ -25,8 +25,6 @@
 #include "code_02044cc8.h"
 #include "code_02059220.h"
 
-inline Vector::Vector() {}
-
 inline PakkunFn Pakkun::ShrinkFromBlueShellSlide() {
     return &Pakkun::AdvanceShrinkCreateThenEnd;
 }

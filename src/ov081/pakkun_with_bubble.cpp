@@ -24,8 +24,6 @@
 #include "code_02044cc8.h"
 #include "code_02059220.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gKindRecord100 = {{CreatePakkunWithBubble, 0x64, 0xe4}, LoadPakkunFilesAndBubbleNsbmd};
 const TileBoundsRecord gPakkunWithBubbleTopBounds = {0, 0, 0};
 const Vec3 gPakkunNodeOffset = {0, 0x7000, 0};

@@ -7,8 +7,6 @@
 #include "code_02059220.h"
 #include "code_01ff9010.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gSceneDriverRecord = {{CreateSceneDriver, 0x145, 0x133}, 0};
 
 inline CameraProcess::~CameraProcess() {}

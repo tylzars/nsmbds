@@ -106,8 +106,6 @@ static inline BOOL func_ov033_02142714_inline(WigglerFn *currentFuncEntry, Wiggl
     return *currentFuncEntry == expectedFunc;
 }
 
-inline Vector::Vector() {}
-
 const s16 gFacingAnglesY[2] = {0x1000, -0x1000};
 const s16 gReverseAngleSteps[2] = {0x400, -0x400};
 const s32 gDrawCenterOffsets[2] = {0xa000, 0x14000};

@@ -27,8 +27,6 @@ inline PeachAndSignFn PeachAndSign::OhCryFromOtherWorldOdd() { return &PeachAndS
 inline PeachAndSignFn PeachAndSign::OhCryFromSignWorldOdd() { return &PeachAndSign::AdvanceOhCryThenFlipSign; }
 inline PeachAndSignFn PeachAndSign::KissFromSignWorldEven() { return &PeachAndSign::AdvanceOhCryFallThankYouAndKiss; }
 
-inline Vector::Vector() {}
-
 const TileBoundsRecord gPeachAndSignBoundsRecord = {0, 0, 0};
 
 ProcessKindRecord gPeachAndSignRecord = {{CreatePeachAndSign, 0x73, 0x85}, LoadPeachFilesAndW3SignAndW6Sign};

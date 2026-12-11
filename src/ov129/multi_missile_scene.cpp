@@ -217,8 +217,6 @@ s32 MultiMissileScene::TryInitOnCreate() {
     return 1;
 }
 
-inline Vector::Vector() {}
-
 void MultiMissileScene::EnterRouletteOrCountdownState() {
     if (gPresentParticipantCount == 2) {
         mRoulette.mHandlerFunc = 0;

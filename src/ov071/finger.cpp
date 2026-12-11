@@ -20,8 +20,6 @@
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
 
-inline Vector::Vector() {}
-
 ProcessKindRecord gFingerRecord = {{CreateFinger, 0x98, 0xb0}, LoadFingerFiles};
 
 Process *CreateFinger(void) {

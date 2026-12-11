@@ -114,8 +114,6 @@ inline MetFn Met::FlipFacingAndRotateYawFromMoveAlongCeilingSideContact() {
     return &Met::AdvanceFlipFacingAndRotateYaw;
 }
 
-inline Vector::Vector() {}
-
 Process *CreateMet(void) {
     return new Met;
 }

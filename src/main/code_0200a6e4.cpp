@@ -77,8 +77,6 @@ s32 ComputeViewCenterY(s32 slotIndex) {
     return -(gViewTop[slotIndex] + (gViewHeight[slotIndex] >> 1));
 }
 
-inline Vector::Vector() {}
-
 TargetPath::TargetPath() {}
 
 TargetPath::~TargetPath() {}
