@@ -133,7 +133,7 @@ s32 SunaSurface::DrawObject() {
     gStripPointCount = 0x1c;
     gStripTextureImageParam = mTextureImageParams[1];
     gStripTexturePaletteBase = mTexturePaletteBase;
-    DrawTexturedStrip((Unk02021338 *) &drawPos);
+    DrawTexturedStrip(&drawPos);
     u32 *lowerTextureCoords = gSunaStripTextureCoords;
     s16 *lowerStripPoints = gSunaStripPoints;
     PlaneVector *lowerPoints = mPoints;

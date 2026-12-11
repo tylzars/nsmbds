@@ -9,13 +9,7 @@
 struct SPLManager;
 struct Unk0204f4e0P;
 
-struct Unk02021338 {
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ s32 mX;
-    /* 08 */ s32 mY;
-    /* 0c */ s32 mZ;
-};
-
+class Vector;
 struct TouchRecord {
     /* 00 */ u8 mDown;
     /* 01 */ u8 mDownChanged;
@@ -116,7 +110,7 @@ extern "C" {}
 
 void SetNodeTranslationAndRotateZ(NNSG3dRS *renderState);
 void DrawTexturedStripVertices(void);
-void DrawTexturedStrip(Unk02021338 *translationSource);
+void DrawTexturedStrip(Vector *translationSource);
 BOOL TryGetChangedDownTouchIndex(u32 *outIndex);
 BOOL TryGetDownTouchIndex(u32 *outIndex);
 void SetTouchRecordFromBytes(s32 slotIndex, u8 down, u8 touchX, u8 touchY);

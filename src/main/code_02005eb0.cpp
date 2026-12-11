@@ -146,15 +146,15 @@ s32 AddBitPendingOrRememberedAndCount(u32 coinIndex) {
 
 void NopWrapPositionFunc(void) {}
 
-void WrapPositionX(UnkStruct_02085aa4 *position) {
-    position->mUnk_04 &= gWrapMask;
+void WrapPositionX(Vector *position) {
+    position->x &= gWrapMask;
 }
 
-void WrapPositionXAddPeriodBelowLimit(UnkStruct_02085aa4 *position, BOOL applyLimit) {
-    position->mUnk_04 &= gWrapMask;
+void WrapPositionXAddPeriodBelowLimit(Vector *position, BOOL applyLimit) {
+    position->x &= gWrapMask;
     if (applyLimit) {
-        if (position->mUnk_04 < gWrapLimit) {
-            position->mUnk_04 += gWrapMask + 1;
+        if (position->x < gWrapLimit) {
+            position->x += gWrapMask + 1;
         }
     }
 }

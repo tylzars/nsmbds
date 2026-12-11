@@ -13,10 +13,7 @@ typedef struct MapTextBits {
     /* 0x02 */ u16 mEntryBits;
 } MapTextBits;
 
-typedef struct UnkStruct_02085aa4 {
-    /* 0x00 */ u32 mUnk_00;
-    /* 0x04 */ s32 mUnk_04;
-} UnkStruct_02085aa4;
+class Vector;
 
 // SavedGameState: filled by CopyGameStateToSaved, written back by RestoreSavedGameState.
 typedef struct SavedGameState {
@@ -91,8 +88,8 @@ void ResetRememberedGameState(void);
 void SetRememberedCourseAndLowBits(void);
 BOOL IsRememberedCourseCurrent(void);
 void SetWrapPositionFunc(u32 wrapLevel);
-void WrapPositionXAddPeriodBelowLimit(UnkStruct_02085aa4 *position, BOOL applyLimit);
-void WrapPositionX(UnkStruct_02085aa4 *position);
+void WrapPositionXAddPeriodBelowLimit(Vector *position, BOOL applyLimit);
+void WrapPositionX(Vector *position);
 void NopWrapPositionFunc(void);
 s32 AddBitPendingOrRememberedAndCount(u32 coinIndex);
 void func_020068f0(u32 flagWord);

@@ -1,4 +1,5 @@
 #include "main/textured_strip.h"
+#include "main/file_slot.h"
 #include "registers.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "autoload_3/data_02085b10.h"
@@ -9,7 +10,7 @@
 #include "code_01ff9010.h"
 #include "code_01ffb720.h"
 
-void DrawTexturedStrip(Unk02021338 *translationSource) {
+void DrawTexturedStrip(Vector *translationSource) {
     u16 *pointCursor = gStripPoints;
     u32 *coordCursor = gStripTextureCoords;
     s32 stripPointCount = gStripPointCount;
@@ -21,9 +22,9 @@ void DrawTexturedStrip(Unk02021338 *translationSource) {
     }
     NNS_G3dGeFlushBuffer();
     G3_LoadMtx43(viewMatrix);
-    s32 z = translationSource->mZ;
-    s32 y = translationSource->mY;
-    s32 x = translationSource->mX;
+    s32 z = translationSource->z;
+    s32 y = translationSource->y;
+    s32 x = translationSource->x;
     reg_G3_MTX_TRANS = x;
     reg_G3_MTX_TRANS = y;
     reg_G3_MTX_TRANS = z;
