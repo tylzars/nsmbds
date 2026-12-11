@@ -15,7 +15,7 @@
 #include "main/code_0200da60.h"
 #include "main/code_020204d0.h"
 #include "ov010/code_020e6320.h"
-#include "ov054/code_02152840_ov054.h"
+#include "ov054/course_intro_screen.h"
 #include "code_0205a050.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"

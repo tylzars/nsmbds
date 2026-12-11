@@ -29,7 +29,7 @@
 #include "main/code_02005eb0.h"
 #include "main/code_02018220.h"
 #include "code_02060d78.h"
-#include "ov130/code_0212d70c_ov130.h"
+#include "ov130/entry_screen.h"
 #include "main/data_0203d378.h"
 
 static inline BOOL func_ov130_0212dff4_inline(MovingWidget *movingWidget) {

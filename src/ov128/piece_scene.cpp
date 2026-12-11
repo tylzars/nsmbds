@@ -1,4 +1,4 @@
-#include "ov128/code_020db3bc_ov128.h"
+#include "ov128/piece_scene.h"
 #include "ov128/code_020e7824_ov128.h"
 #include "ov128/code_020e6310_ov128.h"
 #include "ov128/code_020e4e88_ov128.h"

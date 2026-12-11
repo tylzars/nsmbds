@@ -575,11 +575,11 @@ gEntryCounts kind:data(word[4]) addr:0x02137cb0
 @2566 kind:data(word[27]) addr:0x02137cc0 local
 gIdentityQuaternion kind:data(any) addr:0x02137d2c
 __sinit_sound_engine.cpp kind:function(arm,size=0x14) addr:0x02137d3c local
-__sinit_code_02129f24_ov130.cpp kind:function(arm,size=0x24) addr:0x02137d50 local
+__sinit_tally_screen.cpp kind:function(arm,size=0x24) addr:0x02137d50 local
 __sinit_entry_pick_screen.cpp kind:function(arm,size=0x18) addr:0x02137d74 local
 __sinit_window_fade.cpp kind:function(arm,size=0x34) addr:0x02137d8c local
 .p__sinit_sound_engine.cpp kind:data(word) addr:0x02137dc0 local
-.p__sinit_code_02129f24_ov130.cpp kind:data(word) addr:0x02137dc4 local
+.p__sinit_tally_screen.cpp kind:data(word) addr:0x02137dc4 local
 .p__sinit_entry_pick_screen.cpp kind:data(word) addr:0x02137dc8 local
 .p__sinit_window_fade.cpp kind:data(word) addr:0x02137dcc local
 gSecondTextIndex kind:data(byte[2]) addr:0x02137de0

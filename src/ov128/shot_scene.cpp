@@ -13,7 +13,7 @@
 #include "ov128/code_020df508_ov128.h"
 #include "ov128/code_020de458_ov128.h"
 #include "ov128/code_020dcee0_ov128.h"
-#include "ov128/code_020db3bc_ov128.h"
+#include "ov128/piece_scene.h"
 #include "autoload_3/data_0208b4c4.h"
 #include "autoload_3/data_0208b584.h"
 #include "autoload_2/code_02045760.h"

@@ -1,4 +1,4 @@
-#include "ov004/code_020cc2e0_ov004.h"
+#include "ov004/game_over_scene.h"
 #include "autoload_2/process_create_delete.h"
 #include "autoload_3/data_02085880.h"
 #include "autoload_3/data_02087630.h"

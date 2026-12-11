@@ -19,7 +19,7 @@
 #include "main/code_020119e8.h"
 #include "main/code_02019c88.h"
 #include "main/textured_strip.h"
-#include "ov052/code_02152840_ov052.h"
+#include "ov052/two_player_course_intro_screen.h"
 #include "ov052/unk_types.h"
 #include "registers.h"
 #include "autoload_2/process_create_delete.h"

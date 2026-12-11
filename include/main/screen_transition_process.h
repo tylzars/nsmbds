@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov052/code_02152840_ov052.h"
+#include "ov052/two_player_course_intro_screen.h"
 
 class ScreenTransition;
 

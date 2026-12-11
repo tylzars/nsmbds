@@ -26,7 +26,7 @@
 #include "registers.h"
 #include "code_02060d78.h"
 #include "code_02061ac4.h"
-#include "ov130/code_02134448_ov130.h"
+#include "ov130/hub_screen.h"
 #include "main/data_0203d378.h"
 
 inline EndFadeProcess::~EndFadeProcess() {}

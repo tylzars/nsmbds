@@ -1,4 +1,4 @@
-#include "ov052/code_02152840_ov052.h"
+#include "ov052/two_player_course_intro_screen.h"
 #include "autoload_3/data_02085880.h"
 #include "autoload_3/data_02085c24.h"
 #include "autoload_3/data_0208b0f4.h"

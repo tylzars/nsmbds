@@ -2,7 +2,7 @@
 #include "ov128/unk_types.h"
 #include "ov128/ball_scene.h"
 #include "ov128/code_020eeeec_ov128.h"
-#include "ov128/code_020f31d8_ov128.h"
+#include "ov128/rising_target_scene.h"
 #include "ov128/code_020f2db4_ov128.h"
 #include "ov128/code_020f1c60_ov128.h"
 #include "ov128/code_020f10ec_ov128.h"

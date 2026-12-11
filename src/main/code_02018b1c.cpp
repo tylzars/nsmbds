@@ -4,7 +4,7 @@
 #include "ov052/settings_screen.h"
 #include "main/code_02008a6c.h"
 #include "main/code_02019c88.h"
-#include "ov052/code_02152840_ov052.h"
+#include "ov052/two_player_course_intro_screen.h"
 #include "code_01ffbcac.h"
 #include "code_0205803c.h"
 #include "code_0205a050.h"

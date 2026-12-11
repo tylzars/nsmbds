@@ -63,7 +63,7 @@ src/ov130/entry_menu_screen.cpp:
     .data       start:0x02138868 end:0x021388c4
 
 // provisional: file name and boundaries
-src/ov130/code_02127324_ov130.cpp:
+src/ov130/title_screen.cpp:
     complete
     .text       start:0x02127324 end:0x02127ea0
     .rodata     start:0x02137c18 end:0x02137c28
@@ -77,7 +77,7 @@ src/ov130/code_02127ea0_ov130.cpp:
     .data       start:0x0213894c end:0x02138a24
 
 // provisional: file name and boundaries
-src/ov130/code_02128084_ov130.cpp:
+src/ov130/lobby_kind_screen.cpp:
     complete
     .text       start:0x02128084 end:0x0212883c
     .rodata     start:0x02137c28 end:0x02137c2c
@@ -90,7 +90,7 @@ src/ov130/lobby_screen.cpp:
     .data       start:0x02138aa0 end:0x02138b40
 
 // provisional: file name and boundaries
-src/ov130/code_02129f24_ov130.cpp:
+src/ov130/tally_screen.cpp:
     complete
     .text       start:0x02129f24 end:0x0212d70c
     .init       start:0x02137d50 end:0x02137d74
@@ -100,7 +100,7 @@ src/ov130/code_02129f24_ov130.cpp:
     .bss        start:0x0213ac68 end:0x0213acac
 
 // provisional: file name and boundaries
-src/ov130/code_0212d70c_ov130.cpp:
+src/ov130/entry_screen.cpp:
     complete
     .text       start:0x0212d70c end:0x0212eaec
     .data       start:0x02138c10 end:0x02138ce0
@@ -131,7 +131,7 @@ src/ov130/picked_entry_screen.cpp:
     .data       start:0x02138e2c end:0x02138f84
 
 // provisional: file name and boundaries
-src/ov130/code_02134448_ov130.cpp:
+src/ov130/hub_screen.cpp:
     complete
     .text       start:0x02134448 end:0x02134e90
     .data       start:0x02138f84 end:0x02139000

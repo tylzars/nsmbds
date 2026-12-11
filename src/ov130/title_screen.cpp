@@ -1,4 +1,4 @@
-#include "ov130/code_02127324_ov130.h"
+#include "ov130/title_screen.h"
 #include "ov130/code_021226e0_ov130.h"
 #include "ov130/code_021251b0_ov130.h"
 #include "main/minigames_text_screen.h"

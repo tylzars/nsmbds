@@ -201,7 +201,7 @@ src/ov129/multi_ring_piece_scene.cpp:
     .data       start:0x02119c3c end:0x02119d38
 
 // provisional: file name and boundaries
-src/ov129/code_020e0a30_ov129.cpp:
+src/ov129/multi_chain_scene.cpp:
     complete
     .text       start:0x020e0a30 end:0x020e41d4
     .init       start:0x02116e44 end:0x02116ee4
@@ -243,7 +243,7 @@ src/ov129/multi_pair_scene.cpp:
     .bss        start:0x02121ffc end:0x021220f8
 
 // provisional: file name and boundaries
-src/ov129/code_020ec240_ov129.cpp:
+src/ov129/multi_rising_target_scene.cpp:
     complete
     .text       start:0x020ec240 end:0x020ee7e8
     .data       start:0x0211a644 end:0x0211a73c
@@ -312,12 +312,12 @@ src/ov129/multi_ball_scene.cpp:
     .bss        start:0x02122468 end:0x021224f0
 
 // provisional: file name and boundaries
-src/ov129/code_021087ac_ov129_data.s:
+src/ov129/multi_missile_scene_data.s:
     complete
     .data       start:0x0211b5ac end:0x0211b698
 
 // provisional: file name and boundaries
-src/ov129/code_021087ac_ov129.cpp:
+src/ov129/multi_missile_scene.cpp:
     complete
     .text       start:0x021087ac end:0x0210d5cc
     .init       start:0x02117f20 end:0x02118114
@@ -327,7 +327,7 @@ src/ov129/code_021087ac_ov129.cpp:
     .bss        start:0x021224f0 end:0x02122628
 
 // provisional: file name and boundaries
-src/ov129/code_0210d5cc_ov129.cpp:
+src/ov129/multi_dragged_actor_scene.cpp:
     complete
     .text       start:0x0210d5cc end:0x02110428
     .data       start:0x0211b7f0 end:0x0211b8d4

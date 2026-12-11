@@ -1,4 +1,4 @@
-#include "ov128/code_020cbb68_ov128.h"
+#include "ov128/dice_scene.h"
 #include "ov128/code_020cbfbc_ov128.h"
 #include "main/unk_types.h"
 #include "ov128/code_020cd144_ov128.h"

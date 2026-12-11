@@ -14,7 +14,7 @@
 #include "ov000/code_020a0500.h"
 #include "ov000/code_020a25ac.h"
 #include "ov000/code_020bd0cc.h"
-#include "ov054/code_02152840_ov054.h"
+#include "ov054/course_intro_screen.h"
 #include "ov000/course_scene.h"
 
 void CourseIntroScreen::LoadCourseFiles() {
