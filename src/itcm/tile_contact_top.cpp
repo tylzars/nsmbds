@@ -166,7 +166,7 @@ u32 TileContact::ProbeTopTile(s32 offsetX, s32 offsetY, u32 requestFlags) {
             if (tileValue & 0x140000) {
                 result |= 0x80000000;
             }
-            isBlockFlagAllowed = func_01ffe0e4_inline(tileValue, requestFlags);
+            isBlockFlagAllowed = DoesRequestAllowTile(tileValue, requestFlags);
             if (isBlockFlagAllowed != 0 && (requestFlags & 0x10000000)) {
                 return 0;
             }
@@ -256,7 +256,7 @@ u32 TileContact::ProbeTopBumpTile(s32 offsetX, s32 offsetY, u32 requestFlags, Ti
                 result |= 0x80000000;
             }
         } else if (tileValue & 0x100000) {
-            isBlockFlagAllowed = func_01ffe0e4_inline(tileValue, requestFlags);
+            isBlockFlagAllowed = DoesRequestAllowTile(tileValue, requestFlags);
             if (isBlockFlagAllowed != 0) {
                 if (ResolveTileStrike(cellX, cellY, tileValue & 0xff, 1, 3, 0, mOwnerSlot, GetOwnerGroup()) != 0) {
                     result |= 0x80000000;

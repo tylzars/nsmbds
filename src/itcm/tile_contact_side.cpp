@@ -403,7 +403,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
             }
         }
         if (tileValue & solidMask) {
-            isRequestAllowed = func_01ffe0e4_inline(tileValue, requestFlags);
+            isRequestAllowed = DoesRequestAllowTile(tileValue, requestFlags);
             if (isRequestAllowed != 0) {
                 if (ResolveTileStrike(tileLeft, tileTop, tileValue & 0xff, 1, side & 0xff, 0, mOwnerSlot,
                                       GetOwnerGroup()) != 0) {

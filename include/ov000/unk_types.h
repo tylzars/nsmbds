@@ -24,8 +24,8 @@ typedef struct StartEntrySetup {
 extern StartEntrySetup gStartEntrySetup;
 
 typedef struct MemberFunctionPointer {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ s32 mFunctionOrVirtualOffset;
+    /* 04 */ s32 mThisOffsetAndVirtualFlag;
 } MemberFunctionPointer;
 class WorldObject;
 

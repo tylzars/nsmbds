@@ -11,15 +11,15 @@
 #include "code_01ff83fc.h"
 #include "ov000/tile_map_view_ov000.h"
 
-static inline void func_01fff93c_inlineB(u8 *objectBytes, const MemberFunctionPointer *entry) {
+static inline void RunTileRankFunction(u8 *objectBytes, const MemberFunctionPointer *entry) {
     u8 *adjustedObject;
     void (*handler)(void *);
 
-    adjustedObject = objectBytes + (entry->mUnk_04 >> 1);
-    if (entry->mUnk_04 & 1) {
-        handler = *(void (**)(void *))(*(u8 **) adjustedObject + entry->mUnk_00);
+    adjustedObject = objectBytes + (entry->mThisOffsetAndVirtualFlag >> 1);
+    if (entry->mThisOffsetAndVirtualFlag & 1) {
+        handler = *(void (**)(void *))(*(u8 **) adjustedObject + entry->mFunctionOrVirtualOffset);
     } else {
-        handler = (void (*)(void *)) entry->mUnk_00;
+        handler = (void (*)(void *)) entry->mFunctionOrVirtualOffset;
     }
     handler(adjustedObject);
 }
@@ -222,6 +222,6 @@ u32 TileContact::RefreshTopContactFlags(u32 canRetryNeighbors) {
     mSurfaceVelocity.x = 0;
     mSurfaceVelocity.y = 0;
     mSurfaceVelocity.z = 0;
-    func_01fff93c_inlineB((u8 *) this, (const MemberFunctionPointer *) &gTileRankFunctions[mBestTileRank]);
+    RunTileRankFunction((u8 *) this, (const MemberFunctionPointer *) &gTileRankFunctions[mBestTileRank]);
     return contactFlags;
 }
