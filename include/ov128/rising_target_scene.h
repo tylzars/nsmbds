@@ -78,7 +78,7 @@ class RisingTargetScene;
 struct KindTableRecord;
 typedef void (RisingTargetScene::*RisingTargetSceneFn)();
 
-extern KindTableRecord data_ov128_02100938;
+extern KindTableRecord gRisingTargetSceneRecord;
 
 class RisingTargetScene : public ValueTableScene {
 public:

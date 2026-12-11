@@ -385,21 +385,21 @@ void RoamerTrapScene::AdvanceStrokeDrawing() {
     if (mIsTimeUp != 0) {
         return;
     }
-    s32 isShortSegment = 0;
+    BOOL isShortSegment = FALSE;
     RefreshTouch();
     if (mIsTouching != 0) {
         s32 deltaColumn = mTouchPosX - mPrevTouchPosX;
         s32 deltaRow = mTouchPosY - mPrevTouchPosY;
         if (ComputeSquareRoot(deltaColumn * deltaColumn + deltaRow * deltaRow) <= 3) {
-            isShortSegment = 1;
+            isShortSegment = TRUE;
         }
-        if (isShortSegment == 0) {
+        if (isShortSegment == FALSE) {
             DrawLine(mPrevTouchPosX, mPrevTouchPosY, mTouchPosX, mTouchPosY, 0, 8);
             mPlayingStrokeSoundId = StartOrRenewEntryIdAndSetupTracks(mPlayingStrokeSoundId, 1, 0x17b, 4, 0, 0,
                                                                       ComputeSoundPanFromFixedX(mTouchPosX << 12), 0);
         }
     }
-    if (isShortSegment == 0) {
+    if (isShortSegment == FALSE) {
         mPrevTouchPosX = mTouchPosX;
         mPrevTouchPosY = mTouchPosY;
     }

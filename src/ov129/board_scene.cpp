@@ -24,7 +24,7 @@ inline BoardSceneFn BoardScene::GetStartQueueAdvanceFromAdvanceElimination() {
     return &BoardScene::StartQueueAdvance;
 }
 
-KindTableRecord data_ov129_0211b294 = {{CreateBoardScene, 0x17c, 0x17c}, 2, 0x1d, gBoardSceneArchiveSlots};
+KindTableRecord gBoardSceneRecord = {{CreateBoardScene, 0x17c, 0x17c}, 2, 0x1d, gBoardSceneArchiveSlots};
 
 BoardCell::BoardCell() {}
 
@@ -193,7 +193,7 @@ s32 BoardScene::AdvanceOnExecute() {
     mPlayerCycle.AdvanceCycleToTargetPlayer();
     gIsSwitchSoundStarted = 0;
     mFirstTileSequence.AdvanceImage();
-    mUnk_4b4.AdvanceImage();
+    mFixedPosSequence.AdvanceImage();
     mThirdTileSequence.AdvanceImage();
     mSecondTileSequence.AdvanceImage();
     if (mSecondTileSequence.mIsRunning == 0) {
@@ -284,7 +284,7 @@ s32 BoardScene::DrawObject() {
     }
     mPlayerCycle.DrawCurrentPlayer();
     mEntriesAndCounters.DrawEntriesAndCounters();
-    mUnk_4b4.DrawImage(192, 43);
+    mFixedPosSequence.DrawImage(192, 43);
     if (mDropTimer > 0) {
         mDroppingPiece.DrawImage(mDropPos.mX, mDropPos.mY - mDropTimer * 4);
     }
@@ -590,9 +590,9 @@ void BoardScene::ResetForStartCode(s32 startCode) {
     mFirstTileSequence.SetupFromTable(&gFirstTileSequenceTable, 0, 0, 1, 1);
     mFirstTileSequence.mIsRunning = 1;
     mFirstTileSequence.mScreenGap = GetScreenGap();
-    mUnk_4b4.SetupFromTable(&gBoardFixedPosSequenceTable, 0, 0, 1, 1);
-    mUnk_4b4.mIsRunning = 1;
-    mUnk_4b4.mScreenGap = GetScreenGap();
+    mFixedPosSequence.SetupFromTable(&gBoardFixedPosSequenceTable, 0, 0, 1, 1);
+    mFixedPosSequence.mIsRunning = 1;
+    mFixedPosSequence.mScreenGap = GetScreenGap();
     mSecondTileSequence.SetupFromTable(&gSecondTileSequenceTable, 0, 1, 1, 1);
     mSecondTileSequence.mIsRunning = 0;
     mSecondTileSequence.mScreenGap = GetScreenGap();
@@ -1134,7 +1134,7 @@ void BoardScene::AdvancePlacement() {
             mSecondTileSequence.TryStartImage(1);
             mSecondTileSequence.mIsRunning = 1;
             StartFrontPieceFlight();
-            s32 isAnyEliminated = 0;
+            BOOL isAnyEliminated = FALSE;
             for (s32 i = 0; i < gPresentParticipantCount; i++) {
                 if (CountCellsOfKind(i) > 0) {
                     continue;
@@ -1142,7 +1142,7 @@ void BoardScene::AdvancePlacement() {
                 if (mPieceKindByPlayer[i] == 4) {
                     continue;
                 }
-                isAnyEliminated = 1;
+                isAnyEliminated = TRUE;
                 mPieceKindByPlayer[i] = 4;
                 mIsEliminatedByPlayer[i] = 1;
                 if (i == gOwnParticipantIndex) {
@@ -1164,7 +1164,7 @@ void BoardScene::AdvancePlacement() {
                 }
             }
 
-            if (isAnyEliminated != 0) {
+            if (isAnyEliminated != FALSE) {
                 mHandlerFunc = GetStartEliminationFunc();
             } else {
                 mHandlerFunc = GetStartQueueAdvanceWhenNoneEliminated();
@@ -1189,7 +1189,7 @@ void BoardScene::AdvanceElimination() {
             }
         }
     }
-    s32 hasLanded = 0;
+    BOOL hasLanded = FALSE;
     s32 timerBefore = mEliminationTimer;
     if (timerBefore == 224) {
         RemoveButtonsOfKind(47);
@@ -1236,7 +1236,7 @@ void BoardScene::AdvanceElimination() {
                     mIsShadowShownBySlot[i] = 1;
                 }
                 if (mQueuePositions[i].mY >= 0xa0000) {
-                    hasLanded = 1;
+                    hasLanded = TRUE;
                     mEliminationVelocityY = -mEliminationVelocityY;
                 }
             }
@@ -1255,7 +1255,7 @@ void BoardScene::AdvanceElimination() {
                 if (mQueuePositions[i].mY >= 0xa0000) {
                     mQueuePositions[i].mY = 0xa0000;
                     mIsEliminatedBySlot[i] = 0;
-                    hasLanded = 1;
+                    hasLanded = TRUE;
                 }
             }
         }
@@ -1268,7 +1268,7 @@ void BoardScene::AdvanceElimination() {
         }
         mHandlerFunc = GetStartQueueAdvanceFromAdvanceElimination();
     }
-    if (hasLanded != 0) {
+    if (hasLanded != FALSE) {
         StartSound2(NCS_SE_VS_REV_PIECE_LAND);
     }
 }
@@ -1356,12 +1356,12 @@ void BoardScene::AdvanceSortThenBlinkHighest() {
 }
 
 void BoardScene::StartNonHighestPieceImages() {
-    s32 isAnyNonHighestPiece = 0;
+    BOOL isAnyNonHighestPiece = FALSE;
     for (s32 i = 0; i < gPresentParticipantCount; i++) {
         if (mEntriesAndCounters.IsCounterHighest(i) == 0) {
             mPiecesByKind[i].SetupFromTable(&gNonHighestPieceImage, 1, 1, 1, 1);
             if (GetCounterValueIfLive(i) > 0) {
-                isAnyNonHighestPiece = 1;
+                isAnyNonHighestPiece = TRUE;
             }
         }
     }
@@ -1369,11 +1369,11 @@ void BoardScene::StartNonHighestPieceImages() {
     for (s32 j = 0; j < 11; j++) {
         for (s32 k = 0; k < 11; k++) {
             if (mCells[j][k].mKind == BOARD_CELL_KIND_NON_HIGHEST_PIECE_IMAGE) {
-                isAnyNonHighestPiece = 1;
+                isAnyNonHighestPiece = TRUE;
             }
         }
     }
-    if (isAnyNonHighestPiece == 1) {
+    if (isAnyNonHighestPiece == TRUE) {
         StartSound2(NCS_SE_VS_REV_EXPLOSION);
     }
     mEndTimer = 90;

@@ -39,7 +39,7 @@ Process *CreateRisingTargetScene() {
 
 s32 gRisingTargetSceneArchiveSlots[3] = {38, 46, 47};
 
-KindTableRecord data_ov128_02100938 = {{CreateRisingTargetScene, 356, 356}, 1, 11, gRisingTargetSceneArchiveSlots};
+KindTableRecord gRisingTargetSceneRecord = {{CreateRisingTargetScene, 356, 356}, 1, 11, gRisingTargetSceneArchiveSlots};
 
 s32 gGainStartsAvailable;
 s32 gPenaltyTouchCount;

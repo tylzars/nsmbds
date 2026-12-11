@@ -356,7 +356,7 @@ extern s32 data_ov129_0211f7a0[];
 extern s32 data_ov129_0211f7a8[];
 extern s32 data_ov129_0211f7b0[];
 extern s32 data_ov129_0211f7c0[];
-extern FrameSequenceRow data_ov129_0211f7d0[];
+extern FrameSequenceRow gBoardFixedPosSequenceRows[];
 
 // code_0211f8cc_ov129
 extern s32 gThirdTileSequenceFrame1Image[];
@@ -686,7 +686,7 @@ extern s32 gMultiTokenSceneArchiveSlotList[];
 extern KindTableRecord gKindRecord363;
 extern KindTableRecord gKindRecord362;
 extern s32 gCardHandSceneArchiveSlots[];
-extern KindTableRecord data_ov129_02118fd0;
+extern KindTableRecord gCardHandSceneRecord;
 extern const s32 gMultiFollowerTargetYSingle;
 extern const s32 gMultiFollowerTargetXSingle;
 extern const s32 gMultiFollowerTargetXPair[];
@@ -849,7 +849,7 @@ extern u16 gMultiCellPosYGridFive[];
 extern u16 gMultiCellPosXGridSix[];
 extern u16 gMultiCellPosYGridSix[];
 extern s32 gBoardSceneArchiveSlots[];
-extern KindTableRecord data_ov129_0211b294;
+extern KindTableRecord gBoardSceneRecord;
 extern s32 gMultiDraggableCardSceneArchiveSlots[];
 extern KindTableRecord gMultiDraggableCardSceneRecord;
 extern s32 gMultiBallSceneArchiveSlots[];

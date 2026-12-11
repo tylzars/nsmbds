@@ -49,6 +49,7 @@ extern RoamerTrapSceneIndexFn gDasherStateAdvanceFuncs[];
 #define DASHER_STATE_TIMER_THEN_ENTER_OPPOSITE_RUN 4
 #define DASHER_STATE_RUN_OUT_THEN_ENTER_STOP 5
 #define DASHER_STATE_STOP_AND_LOAD_IMAGES 6
+#define DASHER_STATE_NOP 7
 #define DASHER_STATE_END_POSE_RISE_THEN_IMAGES 8
 
 struct IntroActor {

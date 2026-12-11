@@ -26,7 +26,7 @@ extern OamSourceEntry *gDigitGlyphEntryLists[];
 class ValueTableScene;
 extern ValueTableScene *gLiveObject;
 
-extern s16 data_ov128_02104380;
+extern s16 gNeverWrittenValue;
 
 extern const s32 gMaxByDigitCount[];
 
@@ -374,7 +374,7 @@ extern ModelFile gRibbonModelFile;
 extern AnimationFile gRibbonJumpAnimationFile;
 extern AnimationFile gRibbonAlternateJumpAnimationFile;
 extern AnimationFile gRibbonWjmpAnimationFile;
-extern AnimationFile data_ov128_02104cd4;
+extern AnimationFile gRibbonUnreadAnimationFile;
 extern AnimationFile gRibbonStruggleAnimationFile;
 extern AnimationFile gRibbonWalkAnimationFile;
 extern AnimationFile gRibbonTurnAnimationFile;

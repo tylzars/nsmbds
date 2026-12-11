@@ -1938,7 +1938,7 @@ gObjectFadeLatch kind:data(any) addr:0x021006c4
 @2625 kind:data(any) addr:0x021006e0 local
 @2642 kind:data(any) addr:0x021006e8 local
 gRibbonSceneArchiveSlots kind:data(any) addr:0x021006f0
-data_ov128_021006fc kind:data(any) addr:0x021006fc
+gRibbonSceneRecord kind:data(any) addr:0x021006fc
 @2509 kind:data(any) addr:0x021007b0 local
 @2521 kind:data(any) addr:0x021007b8 local
 @2529 kind:data(any) addr:0x021007c0 local
@@ -1967,7 +1967,7 @@ _ZTV9BallScene kind:data(word[40]) addr:0x0210083c
 @2950 kind:data(any) addr:0x0210091c local
 @2971 kind:data(any) addr:0x02100924 local
 gRisingTargetSceneArchiveSlots kind:data(any) addr:0x0210092c
-data_ov128_02100938 kind:data(any) addr:0x02100938
+gRisingTargetSceneRecord kind:data(any) addr:0x02100938
 gDraggedActorSceneArchiveSlots kind:data(any) addr:0x021009ec
 @2829 kind:data(any) addr:0x021009f4 local
 @2821 kind:data(any) addr:0x021009fc local
@@ -2236,7 +2236,7 @@ gLaneBridgeParticleEntry0 kind:data(any) addr:0x02104340
 gParticleOamEntriesByAge kind:data(word[4]) addr:0x02104348
 gRockerOamEntry kind:data(any) addr:0x02104358
 gRockerEntries kind:data(word[2]) addr:0x0210435c
-data_ov128_02104380 kind:bss(size=0x2) addr:0x02104380
+gNeverWrittenValue kind:bss(size=0x2) addr:0x02104380
 gLiveObject kind:bss addr:0x02104384
 gScaleCycleRemaining kind:bss(size=0x4) addr:0x02104388
 gSceneFirstCamera kind:bss addr:0x0210438c
@@ -2294,7 +2294,7 @@ gHeightByRow kind:bss addr:0x02104cb4
 gRibbonWalkAnimationFile kind:bss addr:0x02104cbc
 gRibbonWjmpAnimationFile kind:bss addr:0x02104cc4
 gRibbonRollJumpEndAnimationFile kind:bss addr:0x02104ccc
-data_ov128_02104cd4 kind:bss addr:0x02104cd4
+gRibbonUnreadAnimationFile kind:bss addr:0x02104cd4
 gRibbonHangUpAnimationFile kind:bss addr:0x02104cdc
 gRibbonJumpAnimationFile kind:bss addr:0x02104ce4
 gRibbonTurnAnimationFile kind:bss addr:0x02104cec

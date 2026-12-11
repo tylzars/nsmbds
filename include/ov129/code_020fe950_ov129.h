@@ -173,7 +173,7 @@ public:
     /* 19c */ s32 mBoardKinds[11][11];
     /* 380 */ EntriesAndCounters mEntriesAndCounters;
     /* 47c */ FrameSequence mFirstTileSequence;
-    /* 4b4 */ FrameSequence mUnk_4b4;
+    /* 4b4 */ FrameSequence mFixedPosSequence;
     /* 4ec */ FrameSequence mSecondTileSequence;
     /* 524 */ FrameSequence mThirdTileSequence;
     /* 55c */ FrameSequence mPlacedCellMarker;

@@ -19,7 +19,7 @@
 #include "ov127/matrix_entry.h"
 
 s32 gCardHandSceneArchiveSlots[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
-KindTableRecord data_ov129_02118fd0 = {{CreateCardHandScene, 0x176, 0x176}, 2, 6, gCardHandSceneArchiveSlots};
+KindTableRecord gCardHandSceneRecord = {{CreateCardHandScene, 0x176, 0x176}, 2, 6, gCardHandSceneArchiveSlots};
 
 DrawPosCard::DrawPosCard() {}
 
@@ -659,16 +659,16 @@ void CardHandScene::AdvanceCardRequestOrDone() {
             return;
         }
         s32 previousPlayer = mCurrentPlayer;
-        s32 isAllDone = 1;
+        BOOL isAllDone = TRUE;
         for (s32 i = 0; i < gPresentParticipantCount; i++) {
             if (ComputeHandTotal(i) < 21) {
                 if (mIsDoneByPlayer[i] == 0) {
-                    isAllDone = 0;
+                    isAllDone = FALSE;
                     break;
                 }
             }
         }
-        if (isAllDone == 0) {
+        if (isAllDone == FALSE) {
             do {
                 mCurrentPlayer++;
                 if (mCurrentPlayer >= gPresentParticipantCount) {
@@ -676,7 +676,7 @@ void CardHandScene::AdvanceCardRequestOrDone() {
                 }
             } while (mIsDoneByPlayer[mCurrentPlayer] == 1 && previousPlayer != mCurrentPlayer);
         }
-        if (isAllDone == 1 || (previousPlayer == mCurrentPlayer && mIsDoneByPlayer[mCurrentPlayer] == 1)) {
+        if (isAllDone == TRUE || (previousPlayer == mCurrentPlayer && mIsDoneByPlayer[mCurrentPlayer] == 1)) {
             mHandlerFunc = &CardHandScene::StartRevealHands;
         } else {
             ShowPlayerBanner(mCurrentPlayer);
@@ -760,7 +760,7 @@ void CardHandScene::RefreshWinnersAndAmounts() {
     s32 winnerIndex;
     mScoredRoundCount++;
     s32 bestTotal = 0;
-    s32 hasTwoCardBest = 0;
+    BOOL hasTwoCardBest = FALSE;
     mIsTie = 1;
     for (s32 i = 0; i < 4; i++) {
         mIsWinnerByPlayer[i] = 0;
@@ -770,7 +770,7 @@ void CardHandScene::RefreshWinnersAndAmounts() {
                 bestTotal = total;
                 if (total == 21) {
                     if (IsTwoCardHandAtLimit(i)) {
-                        hasTwoCardBest = 1;
+                        hasTwoCardBest = TRUE;
                     }
                 }
             }
@@ -799,7 +799,7 @@ void CardHandScene::RefreshWinnersAndAmounts() {
         for (s32 i = 0; i < 4; i++) {
             if (gParticipantFlags[i] & 2) {
                 if (ComputeHandTotal(i) == 21) {
-                    if (hasTwoCardBest == 0 || IsTwoCardHandAtLimit(i) == 1) {
+                    if (hasTwoCardBest == FALSE || IsTwoCardHandAtLimit(i) == TRUE) {
                         mIsWinnerByPlayer[i] = 1;
                     }
                 } else if (ComputeHandTotal(i) < 21) {
@@ -1083,11 +1083,11 @@ static s32 data_ov129_unused;
 
 void CardHandScene::StartFinalRankMessage() {
     RemoveButtonsOfKind(47);
-    s32 isAllEqual = 1;
+    BOOL isAllEqual = TRUE;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) && i != gOwnParticipantIndex) {
             if (mScores[i] != mScores[gOwnParticipantIndex]) {
-                isAllEqual = 0;
+                isAllEqual = FALSE;
             }
         }
     }

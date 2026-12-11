@@ -37,7 +37,7 @@
 
 ValueTableScene *gLiveObject;
 s32 gScaleCycleRemaining;
-s16 data_ov128_02104380;
+s16 gNeverWrittenValue;
 
 static inline void *GetObjVram() {
     return OBJ_VRAM_PTR;
@@ -63,7 +63,7 @@ ValueTableScene::ValueTableScene() {
     mSecondButtonLatch = 0;
     gLiveObject = this;
     mRoundIndex = gPickedPlainEntryCell.mInitialRoundIndex;
-    mUnk_251e = data_ov128_02104380;
+    mUnk_251e = gNeverWrittenValue;
     mCreationParam &= 0xffff;
     mPrevTallyCount = 0;
     mTallyRiseFrames = 0;

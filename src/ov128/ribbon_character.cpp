@@ -34,7 +34,7 @@ AnimationFile gRibbonWjmpAnimationFile(0xd30f);
 AnimationFile gRibbonHangUpAnimationFile(0xd303);
 AnimationFile gRibbonRollJumpEndAnimationFile(0xd309);
 AnimationFile gRibbonWalkAnimationFile(0xd30e);
-AnimationFile data_ov128_02104cd4(0xd301);
+AnimationFile gRibbonUnreadAnimationFile(0xd301);
 AnimationFile gRibbonJmpedAnimationFile(0xd304);
 AnimationFile gRibbonTurnAnimationFile(0xd30d);
 NNSG3dResFileHeader *gRibbonJumpAnimation;
@@ -302,7 +302,7 @@ RibbonCharacter::~RibbonCharacter() {
     ReleaseFileReference(&gRibbonHangUpAnimationFile);
     ReleaseFileReference(&gRibbonRollJumpEndAnimationFile);
     ReleaseFileReference(&gRibbonWalkAnimationFile);
-    ReleaseFileReference(&data_ov128_02104cd4);
+    ReleaseFileReference(&gRibbonUnreadAnimationFile);
     ReleaseFileReference(&gRibbonJmpedAnimationFile);
     ReleaseFileReference(&gRibbonTurnAnimationFile);
     ReleaseFileReference(&gRibbonTrnedAnimationFile);
@@ -330,7 +330,7 @@ BOOL RibbonCharacter::TryInitModelAndAnimation() {
     gRibbonHangUpAnimation = AcquireFileHeader(&gRibbonHangUpAnimationFile);
     gRibbonRollJumpEndAnimation = AcquireFileHeader(&gRibbonRollJumpEndAnimationFile);
     gRibbonWalkAnimation = AcquireFileHeader(&gRibbonWalkAnimationFile);
-    gRibbonUnreadAnimation = AcquireFileHeader(&data_ov128_02104cd4);
+    gRibbonUnreadAnimation = AcquireFileHeader(&gRibbonUnreadAnimationFile);
     gRibbonJmpedAnimation = AcquireFileHeader(&gRibbonJmpedAnimationFile);
     gRibbonTurnAnimation = AcquireFileHeader(&gRibbonTurnAnimationFile);
     gRibbonTrnedAnimation = AcquireFileHeader(&gRibbonTrnedAnimationFile);

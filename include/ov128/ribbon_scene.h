@@ -4,4 +4,4 @@
 
 struct KindTableRecord;
 
-extern KindTableRecord data_ov128_021006fc;
+extern KindTableRecord gRibbonSceneRecord;

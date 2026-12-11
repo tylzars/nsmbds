@@ -2305,7 +2305,7 @@ _ZTV15MultiTokenScene kind:data(word[36]) addr:0x02118e34
 @2848 kind:data(any) addr:0x02118fac local
 @2463 kind:data(any) addr:0x02118fb4 local
 gCardHandSceneArchiveSlots kind:data(any) addr:0x02118fbc
-data_ov129_02118fd0 kind:data(any) addr:0x02118fd0
+gCardHandSceneRecord kind:data(any) addr:0x02118fd0
 _ZTV11DrawPosCard kind:data(word[7]) addr:0x02118fe4
 data_ov129_02118fec kind:data(word[5]) addr:0x02118fec
 _ZTV13CardHandScene kind:data(word[34]) addr:0x02119000
@@ -2838,7 +2838,7 @@ gBoardSceneArchiveSlots kind:data(any) addr:0x0211b1dc
 @2676 kind:data(any) addr:0x0211b27c local
 @2669 kind:data(any) addr:0x0211b284 local
 @2767 kind:data(any) addr:0x0211b28c local
-data_ov129_0211b294 kind:data(any) addr:0x0211b294
+gBoardSceneRecord kind:data(any) addr:0x0211b294
 _ZTV10BoardScene kind:data(word[34]) addr:0x0211b2a8
 data_ov129_0211b2b0 kind:data(word[32]) addr:0x0211b2b0
 @2400 kind:data(any) addr:0x0211b330 local
@@ -3330,7 +3330,7 @@ data_ov129_0211f7a0 kind:data(any) addr:0x0211f7a0
 data_ov129_0211f7a8 kind:data(any) addr:0x0211f7a8
 data_ov129_0211f7b0 kind:data(any) addr:0x0211f7b0
 data_ov129_0211f7c0 kind:data(any) addr:0x0211f7c0
-data_ov129_0211f7d0 kind:data(any) addr:0x0211f7d0
+gBoardFixedPosSequenceRows kind:data(any) addr:0x0211f7d0
 gThirdTileSequenceFrame1Image kind:data(any) addr:0x0211f8cc
 gThirdTileSequenceFrame0Image kind:data(any) addr:0x0211f8d4
 gThirdTileSequenceRows kind:data(any) addr:0x0211f8e4

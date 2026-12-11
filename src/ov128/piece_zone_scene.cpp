@@ -1080,14 +1080,14 @@ void PieceZoneScene::ReflectAtWalls(s32 pieceIndex) {
 
 void PieceZoneScene::PickPieceAtTouch(s32 pieceIndex) {
     u8 touchIndex = gTouchRecordIndex;
-    s32 isTouchStarted = 0;
+    BOOL isTouchStarted = FALSE;
     if (gTouchRecords[touchIndex].mDown == 0) {
     } else {
         if (gTouchRecords[touchIndex].mDownChanged != 0) {
-            isTouchStarted = 1;
+            isTouchStarted = TRUE;
         }
     }
-    if (isTouchStarted == 0) {
+    if (isTouchStarted == FALSE) {
         return;
     }
     if (mPickedSide != 255) {
