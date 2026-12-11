@@ -143,7 +143,7 @@ s32 FindScene::TryInitOnCreate() {
     GXS_LoadOBJPltt(objPaletteFile, 0, 256);
     FreeBlockIfNotNull(objCharFile);
     FreeBlockIfNotNull(objPaletteFile);
-    mRound.mUnk_c64 = 0;
+    mRound.mCorrectRoundCount = 0;
     ResetRoundState();
     mRound.mPatternIndex = 255;
     RefreshPatternIndex();
@@ -176,7 +176,7 @@ s32 FindScene::DrawObject() {
 
 void FindScene::ResetForStartCode(s32 startCode) {
     if (mRound.mIsCorrect != 0) {
-        mRound.mUnk_c64++;
+        mRound.mCorrectRoundCount++;
         mRoundIndex++;
         if ((u32) mRoundIndex > 0x270e) {
             mRoundIndex = 0x270e;

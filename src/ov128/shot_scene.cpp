@@ -1211,7 +1211,7 @@ void ShotScene::ResetMovers() {
         mMovers[i].mPosY = 0x68000;
         mMovers[i].mVelocityX = 0;
         mMovers[i].mUnk_0c = 0;
-        mMovers[i].mUnk_19 = 0;
+        mMovers[i].mStartedMovingRight = 0;
         mMovers[i].mCycleCount = 0;
     }
 }
@@ -1231,10 +1231,10 @@ void ShotScene::StartMoverInRandomDirection(s32 moverIndex) {
                                   (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15];
     mMovers[moverIndex].mUnk_14 = 0;
     if (mMovers[moverIndex].mState == MOVER_STATE_RIGHT_THEN_LEFT) {
-        mMovers[moverIndex].mUnk_19 = 1;
+        mMovers[moverIndex].mStartedMovingRight = 1;
         mMovers[moverIndex].mVelocityX = 0x1000;
     } else {
-        mMovers[moverIndex].mUnk_19 = 0;
+        mMovers[moverIndex].mStartedMovingRight = 0;
         mMovers[moverIndex].mVelocityX = -0x1000;
     }
     mMovers[moverIndex].mImageShownFrames = 0;

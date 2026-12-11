@@ -203,8 +203,8 @@ void PairScene::ResetCardsAndCounters() {
         mMistakeIcons[otherIndex].mSpeedPerCall = 0;
         mMistakeIcons[otherIndex].mTimer = 0;
         mMistakeIcons[otherIndex].mAngle = 0;
-        mMistakeIcons[otherIndex].mUnk_10 = 0;
-        mMistakeIcons[otherIndex].mUnk_11 = 0;
+        mMistakeIcons[otherIndex].mIsWithinMistakeLimit = 0;
+        mMistakeIcons[otherIndex].mHasStartedFlying = 0;
         mMistakeIcons[otherIndex].mState = PAIR_MISTAKE_ICON_STATE_WAIT;
     }
 
@@ -920,7 +920,7 @@ void PairScene::StartMistakeIcons() {
         return;
     }
     do {
-        mMistakeIcons[iconIndex].mUnk_10 = 1;
+        mMistakeIcons[iconIndex].mIsWithinMistakeLimit = 1;
         mMistakeIcons[iconIndex].mState = PAIR_MISTAKE_ICON_STATE_WAIT;
         mMistakeIcons[iconIndex].mTimer = iconIndex * 16;
         iconIndex++;
@@ -938,7 +938,7 @@ void PairScene::AdvanceMistakeIconWait(s32 iconIndex) {
     }
     mMistakeIcons[iconIndex].mPosX = 49152;
     mMistakeIcons[iconIndex].mPosY = 49152;
-    mMistakeIcons[iconIndex].mUnk_11 = 1;
+    mMistakeIcons[iconIndex].mHasStartedFlying = 1;
     mMistakeIcons[iconIndex].mState = PAIR_MISTAKE_ICON_STATE_FLY;
     mMistakeIcons[iconIndex].mSpeedPerCall = 3072;
 }

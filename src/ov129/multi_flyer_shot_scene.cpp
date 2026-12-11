@@ -1604,8 +1604,8 @@ void MultiFlyerShotScene::StartBonusFloatAway(s32 flyerIndex, s32 bonusIndex) {
     mBonuses[bonusIndex].mState = BONUS_STATE_FLOAT_AWAY_THEN_ADD_BONUS;
     mBonuses[bonusIndex].mFlyerIndex = BONUS_FLYER_INDEX_NONE;
     mBonuses[bonusIndex].mPuffFrames = 0;
-    mBonuses[bonusIndex].mUnk_0c = mBonuses[bonusIndex].mPosX;
-    mBonuses[bonusIndex].mUnk_10 = mBonuses[bonusIndex].mPosY;
+    mBonuses[bonusIndex].mFloatStartPosX = mBonuses[bonusIndex].mPosX;
+    mBonuses[bonusIndex].mFloatStartPosY = mBonuses[bonusIndex].mPosY;
     if ((mBonuses[bonusIndex].mPosY >> 12) < -16) {
         mBonuses[bonusIndex].mVelocityY = -256;
         if (gOwnParticipantIndex & 1) {

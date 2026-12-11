@@ -52,7 +52,7 @@ struct MultiGridParticle {
     /* 14 */ u8 mAgeFrames;
     /* 15 */ u8 mIsVisible;
     // MultiGridParticle.mUnk_16: 0 for a fixed particle, otherwise a random 0 or 1 set by AddParticle; never read.
-    /* 16 */ u8 mUnk_16;
+    /* 16 */ u8 mRandomPick;
     /* 17 */ u8 pad_17[0x1];
 };
 

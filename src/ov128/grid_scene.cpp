@@ -1570,9 +1570,9 @@ void GridScene::AddParticle(s32 startHorizontal, s32 startVertical, s32 isFixed)
             mParticles[particleIndex].mPosX = startHorizontal;
             mParticles[particleIndex].mPosY = startVertical;
             if (isFixed != 0) {
-                mParticles[particleIndex].mUnk_16 = 0;
+                mParticles[particleIndex].mRandomPick = 0;
             } else {
-                mParticles[particleIndex].mUnk_16 =
+                mParticles[particleIndex].mRandomPick =
                     (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15;
             }
             if (startHorizontal >= 0x80000) {

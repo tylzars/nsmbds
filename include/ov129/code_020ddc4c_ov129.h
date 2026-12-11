@@ -18,10 +18,10 @@ struct RingPiece {
     /* 01 */ u8 mIsReleased;
     /* 02 */ u8 mIsDragged;
     /* 03 */ u8 mIsTaken;
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mPlayerIndex;
     /* 08 */ PlaneVector mPos;
     /* 14 */ PlaneVector mVelocity;
-    /* 20 */ PlaneVector mUnk_20;
+    /* 20 */ PlaneVector mDragTouchPos;
     /* 2c */ u16 mAngle;
     /* 2e */ u8 pad_2e[0x2];
 };

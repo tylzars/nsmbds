@@ -96,7 +96,7 @@ struct Mover {
     /* 16 */ u8 mSequenceIndex;
     /* 17 */ u8 mIsActive;
     /* 18 */ u8 mIsShown;
-    /* 19 */ u8 mUnk_19;
+    /* 19 */ u8 mStartedMovingRight;
     /* 1a */ u8 mCycleCount;
     /* 1b */ u8 pad_1b[0x1];
 };

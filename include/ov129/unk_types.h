@@ -725,7 +725,7 @@ typedef struct PaddleBall {
     /* 24 */ u16 mImageShownFrames;
     /* 26 */ u16 mTimer;
     /* 28 */ u8 pad_28[0x2];
-    /* 2a */ u16 mUnk_2a;
+    /* 2a */ u16 mSignedHeightVelocityTotal;
     /* 2c */ u8 mImageGroup;
     /* 2d */ u8 mImageIndex;
     /* 2e */ u8 mUsesSecondImageSet;
@@ -741,7 +741,7 @@ typedef struct PaddleBall {
     /* 38 */ u8 mIsBeforeFirstReflect;
     /* 39 */ u8 mUnk_39;
     /* 3a */ u8 mUnk_3a;
-    /* 3b */ u8 mUnk_3b;
+    /* 3b */ u8 mAlternateImageToggleValue;
     /* 3c */ u8 mUnk_3c;
     /* 3d */ u8 mUnk_3d;
     /* 3e */ u8 pad_3e[0x2];

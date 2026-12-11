@@ -290,11 +290,11 @@ void MultiRingPieceScene::ResetForStartCode(s32 restartArg) {
         mPieces[i].mIsDragged = 0;
         mPieces[i].mIsReleased = 0;
         mPieces[i].mIsTaken = 0;
-        mPieces[i].mUnk_04 = -1;
+        mPieces[i].mPlayerIndex = -1;
         mPieces[i].mPos.mX = 0;
         mPieces[i].mPos.mY = 0;
-        mPieces[i].mUnk_20.mX = 0;
-        mPieces[i].mUnk_20.mY = 0;
+        mPieces[i].mDragTouchPos.mX = 0;
+        mPieces[i].mDragTouchPos.mY = 0;
         mPieces[i].mVelocity.mX = 0;
         mPieces[i].mVelocity.mY = 0;
     }
@@ -503,8 +503,8 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
                             mPieces[i].mVelocity.mX = 0;
                             mPieces[i].mVelocity.mY = 0;
                             mDraggedPieceIndex = i;
-                            mPieces[i].mUnk_20.mX = mTouchPos.mX;
-                            mPieces[i].mUnk_20.mY = mTouchPos.mY;
+                            mPieces[i].mDragTouchPos.mX = mTouchPos.mX;
+                            mPieces[i].mDragTouchPos.mY = mTouchPos.mY;
                             ReplaceShownKind(-1);
                             mCenterImageIndex = 2;
                             mFirstPieceSequence.TryStartFirstImage();
@@ -517,7 +517,7 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
                 if (mDraggedPieceIndex < 0) {
                     for (s32 i = 0; i < 21; i++) {
                         if (mPieces[i].mIsActive != 0 && mPieces[i].mIsDragged != 1 &&
-                            mCurrentPlayer == mPieces[i].mUnk_04) {
+                            mCurrentPlayer == mPieces[i].mPlayerIndex) {
                             BOOL isNearOwnPiece;
                             {
                                 PlaneVector offsetToOwnPiece = ComputePairDifference((&mPieces[i].mPos), &mTouchPos.mX);
@@ -528,8 +528,8 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
                                 mPieces[i].mVelocity.mX = 0;
                                 mPieces[i].mVelocity.mY = 0;
                                 mDraggedPieceIndex = i;
-                                mPieces[i].mUnk_20.mX = mTouchPos.mX;
-                                mPieces[i].mUnk_20.mY = mTouchPos.mY;
+                                mPieces[i].mDragTouchPos.mX = mTouchPos.mX;
+                                mPieces[i].mDragTouchPos.mY = mTouchPos.mY;
                                 break;
                             }
                         }

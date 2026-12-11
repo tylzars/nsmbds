@@ -213,13 +213,13 @@ void PaddleBallScene::AddBall() {
         mBalls[i].mStep = side;
         mBalls[i].mHeightVelocity = -4096;
         mBalls[i].mSpeed = 5120;
-        mBalls[i].mUnk_3b = 5;
+        mBalls[i].mAlternateImageToggleValue = 5;
         mBalls[i].mHeightVelocityPerCall = 56;
         mBalls[i].mUnk_3c = side;
         mBalls[i].mUnk_3d = side;
         mBalls[i].mIsAlternateImage = side;
         mBalls[i].mHasMissed = side;
-        mBalls[i].mUnk_2a = side;
+        mBalls[i].mSignedHeightVelocityTotal = side;
         if (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15 & 1) != 0) {
             side = 1;
         }
@@ -489,9 +489,9 @@ void PaddleBallScene::AdvancePosAndHeight(s32 ballIndex) {
         absHeightVelocity = -absHeightVelocity;
     }
     if (data_02080304[(mBalls[ballIndex].mAngle >> 4) * 2 + 1] >= 0) {
-        mBalls[ballIndex].mUnk_2a += absHeightVelocity >> 3;
+        mBalls[ballIndex].mSignedHeightVelocityTotal += absHeightVelocity >> 3;
     } else {
-        mBalls[ballIndex].mUnk_2a -= absHeightVelocity >> 3;
+        mBalls[ballIndex].mSignedHeightVelocityTotal -= absHeightVelocity >> 3;
     }
 }
 
@@ -539,7 +539,7 @@ void PaddleBallScene::AdvanceBallImage(s32 ballIndex) {
             RemoveLife(mBalls[ballIndex].mSide);
         }
         if (imageGroup == 0) {
-            if (mBalls[ballIndex].mUnk_3b == 0) {
+            if (mBalls[ballIndex].mAlternateImageToggleValue == 0) {
                 mBalls[ballIndex].mIsAlternateImage ^= 1;
             }
         }

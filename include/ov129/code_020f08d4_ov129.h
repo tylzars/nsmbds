@@ -23,8 +23,8 @@ struct Bonus {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityY;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 0c */ s32 mFloatStartPosX;
+    /* 10 */ s32 mFloatStartPosY;
     /* 14 */ u16 mPuffFrames;
     /* 16 */ u8 pad_16[0x2];
     /* 18 */ u8 mIsActive;

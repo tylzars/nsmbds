@@ -163,7 +163,7 @@ struct FindRound {
     /* bea */ u8 mIsVisible[120];
     /* c62 */ u8 mIsLayoutReady;
     /* c63 */ u8 mTargetNumberOrPlacedCount;
-    /* c64 */ u8 mUnk_c64;
+    /* c64 */ u8 mCorrectRoundCount;
     /* c65 */ u8 mUnk_c65;
     /* c66 */ u8 mIsCorrect;
     /* c67 */ u8 mTargetKind;

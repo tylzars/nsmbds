@@ -319,7 +319,7 @@ void MultiRoamerTrapScene::ResetRoundState() {
         mRoamers[i].mReverseTimer = 0;
         mRoamers[i].mIsActive = 0;
         mRoamers[i].mState = 0;
-        mRoamers[i].mUnk_19 = 0;
+        mRoamers[i].mIsLeaving = 0;
         mRoamers[i].mIsVisible = 0;
         mRoamers[i].mPriority = 0;
         mRoamers[i].mIsTrapped = 0;
@@ -460,7 +460,7 @@ void MultiRoamerTrapScene::SetupRoamersForRound() {
         mRoamers[roamerIndex].mSoundTimer = 0;
         mRoamers[roamerIndex].mIsActive = 1;
         mRoamers[roamerIndex].mState = 0;
-        mRoamers[roamerIndex].mUnk_19 = 0;
+        mRoamers[roamerIndex].mIsLeaving = 0;
         mRoamers[roamerIndex].mPriority = 0;
         mRoamers[roamerIndex].mIsTrapped = 0;
         mRoamers[roamerIndex].mImageIndex = 0;
@@ -500,7 +500,7 @@ void MultiRoamerTrapScene::AdvanceRoamerImage(s32 roamerIndex) {
 void MultiRoamerTrapScene::AdvanceSetupThenEnterMove(s32 roamerIndex) {
     mRoamers[roamerIndex].mIsVisible = 1;
     mRoamers[roamerIndex].mCounter = 0x60;
-    mRoamers[roamerIndex].mUnk_19 = 0;
+    mRoamers[roamerIndex].mIsLeaving = 0;
     mRoamers[roamerIndex].mState = MULTI_ROAMER_STATE_MOVE_UNTIL_INTRO_ENDS;
     mRoamers[roamerIndex].mSpeed = 0xc00;
     if (mRoamers[roamerIndex].mSpeedKind == 0) {
@@ -819,7 +819,7 @@ void MultiRoamerTrapScene::StartFreeRoamersLeaving() {
             mRoamers[roamerIndex].mState = MULTI_ROAMER_STATE_FADE_THEN_ENTER_REVERSE_TIMER;
             mRoamers[roamerIndex].mCounter = 0;
             mRoamers[roamerIndex].mFadeLevel = 0;
-            mRoamers[roamerIndex].mUnk_19 = 1;
+            mRoamers[roamerIndex].mIsLeaving = 1;
             mRoamers[roamerIndex].mImageIndex = 3;
             mRoamers[roamerIndex].mIsSoundRoamer = 0;
             mBlendRoamerIndex = roamerIndex;

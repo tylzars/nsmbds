@@ -56,7 +56,7 @@ struct GridParticle {
     /* 13 */ u8 mEndFrames;
     /* 14 */ u8 mAgeFrames;
     /* 15 */ u8 mIsVisible;
-    /* 16 */ u8 mUnk_16;
+    /* 16 */ u8 mRandomPick;
     /* 17 */ u8 pad_17[0x1];
 };
 

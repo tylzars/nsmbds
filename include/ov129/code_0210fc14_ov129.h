@@ -61,7 +61,7 @@ struct MultiRoamer {
     /* 16 */ u8 mFadeLevel;
     /* 17 */ u8 mIsActive;
     /* 18 */ u8 mState;
-    /* 19 */ u8 mUnk_19;
+    /* 19 */ u8 mIsLeaving;
     /* 1a */ u8 mIsVisible;
     /* 1b */ u8 mPriority;
     /* 1c */ u8 mIsTrapped;

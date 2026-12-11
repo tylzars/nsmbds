@@ -2187,13 +2187,13 @@ inline CatcherSceneFn CatcherScene::EnterRandomEndMoveFunc() {
 }
 
 CatcherSceneFn gThrownShotStateAdvanceFuncs[8] = {CatcherScene::AdvanceUntilGrabbedThenEnterDragFunc(),
-                                               CatcherScene::AdvanceDragThenLaunchOnReleaseFunc(),
-                                               CatcherScene::AdvanceFlightThenEnterFallFunc(),
-                                               CatcherScene::AdvanceFallUntilGroundFunc(),
-                                               CatcherScene::AdvanceLandedThenEnterGroundMoveFunc(),
-                                               CatcherScene::AdvanceGroundMoveThenEnterRemoveFunc(),
-                                               CatcherScene::RemoveShotFunc(),
-                                               CatcherScene::AdvanceFallAndAddValueFunc()};
+                                                  CatcherScene::AdvanceDragThenLaunchOnReleaseFunc(),
+                                                  CatcherScene::AdvanceFlightThenEnterFallFunc(),
+                                                  CatcherScene::AdvanceFallUntilGroundFunc(),
+                                                  CatcherScene::AdvanceLandedThenEnterGroundMoveFunc(),
+                                                  CatcherScene::AdvanceGroundMoveThenEnterRemoveFunc(),
+                                                  CatcherScene::RemoveShotFunc(),
+                                                  CatcherScene::AdvanceFallAndAddValueFunc()};
 
 inline CatcherSceneFn CatcherScene::AdvanceRectangleCycleFunc() {
     return &CatcherScene::AdvanceRectangleCycle;
@@ -2256,20 +2256,20 @@ inline CatcherSceneFn CatcherScene::AdvanceLowerThenEnterRiseFunc() {
 }
 
 CatcherSceneFn gCatcherStateAdvanceFuncs[15] = {CatcherScene::AdvanceTimerThenEnterFromSideFunc(),
-                                             CatcherScene::AdvanceDescentThenEnterLayoutMoveFunc(),
-                                             CatcherScene::AdvanceSweepBetweenLimitsFunc(),
-                                             CatcherScene::AdvanceRectangleCycleFunc(),
-                                             CatcherScene::AdvanceOrbitFunc(),
-                                             CatcherScene::AdvanceZigzagSweepFunc(),
-                                             CatcherScene::AdvanceSweepAndMoveToRowFunc(),
-                                             CatcherScene::AdvanceTimerThenResumeMoveFunc(),
-                                             CatcherScene::AdvanceLowerThenEnterRiseFunc(),
-                                             CatcherScene::AdvanceFallThenEnterSideToSideFunc(),
-                                             CatcherScene::AdvanceSideToSideUntilAtSavedXFunc(),
-                                             CatcherScene::AdvanceTimerThenRiseToSavedYFunc(),
-                                             CatcherScene::AdvanceTimerThenFlyToCenterFunc(),
-                                             CatcherScene::AdvanceDropCaughtShotsFunc(),
-                                             CatcherScene::AdvanceTimerThenFlyUpAndOutFunc()};
+                                                CatcherScene::AdvanceDescentThenEnterLayoutMoveFunc(),
+                                                CatcherScene::AdvanceSweepBetweenLimitsFunc(),
+                                                CatcherScene::AdvanceRectangleCycleFunc(),
+                                                CatcherScene::AdvanceOrbitFunc(),
+                                                CatcherScene::AdvanceZigzagSweepFunc(),
+                                                CatcherScene::AdvanceSweepAndMoveToRowFunc(),
+                                                CatcherScene::AdvanceTimerThenResumeMoveFunc(),
+                                                CatcherScene::AdvanceLowerThenEnterRiseFunc(),
+                                                CatcherScene::AdvanceFallThenEnterSideToSideFunc(),
+                                                CatcherScene::AdvanceSideToSideUntilAtSavedXFunc(),
+                                                CatcherScene::AdvanceTimerThenRiseToSavedYFunc(),
+                                                CatcherScene::AdvanceTimerThenFlyToCenterFunc(),
+                                                CatcherScene::AdvanceDropCaughtShotsFunc(),
+                                                CatcherScene::AdvanceTimerThenFlyUpAndOutFunc()};
 
 const u16 *gRunnerStandImages[2] = {gRunnerStandImages0, gRunnerStandImages1};
 inline CatcherSceneFn CatcherScene::AdvanceFallAndAddValueFunc() {
@@ -2289,5 +2289,5 @@ inline CatcherSceneFn CatcherScene::AdvanceFallUntilGroundFunc() {
 }
 
 CatcherSceneFn gRunnerStateAdvanceFuncs[5] = {
-    CatcherScene::ShowAndEnterStandFunc(), CatcherScene::AdvanceStandOrEndPoseImagesFunc(), CatcherScene::AdvanceRunLeftFunc(),
-    CatcherScene::AdvanceRunRightFunc(), CatcherScene::EnterRandomEndMoveFunc()};
+    CatcherScene::ShowAndEnterStandFunc(), CatcherScene::AdvanceStandOrEndPoseImagesFunc(),
+    CatcherScene::AdvanceRunLeftFunc(), CatcherScene::AdvanceRunRightFunc(), CatcherScene::EnterRandomEndMoveFunc()};

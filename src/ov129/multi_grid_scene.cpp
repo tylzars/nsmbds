@@ -1220,9 +1220,9 @@ void MultiGridScene::AddParticle(s32 startHorizontal, s32 startVertical, s32 isF
         mParticles[particleIndex].mPosX = startHorizontal;
         mParticles[particleIndex].mPosY = startVertical;
         if (isFixed != 0) {
-            mParticles[particleIndex].mUnk_16 = 0;
+            mParticles[particleIndex].mRandomPick = 0;
         } else {
-            mParticles[particleIndex].mUnk_16 = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15;
+            mParticles[particleIndex].mRandomPick = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15;
         }
         if (startHorizontal >= 0x80000) {
             mParticles[particleIndex].mVelocityX = -256;

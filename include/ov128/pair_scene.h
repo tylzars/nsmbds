@@ -58,8 +58,8 @@ struct MistakeIcon {
     /* 08 */ s32 mSpeedPerCall;
     /* 0c */ u16 mAngle;
     /* 0e */ s16 mTimer;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
+    /* 10 */ u8 mIsWithinMistakeLimit;
+    /* 11 */ u8 mHasStartedFlying;
     /* 12 */ u8 mState;
     /* 13 */ u8 pad_13[0x1];
 };
