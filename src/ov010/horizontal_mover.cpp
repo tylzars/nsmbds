@@ -1,6 +1,6 @@
 #include "ov010/code_020dc99c.h"
 #include "ov010/code_02108bec.h"
-#include "autoload_3/data_0208af3c.h"
+#include "types.h"
 #include "autoload_3/data_02085b10.h"
 #include "main/code_02025a44.h"
 #include "ov000/code_020adc74.h"

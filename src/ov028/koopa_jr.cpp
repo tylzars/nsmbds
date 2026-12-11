@@ -3,7 +3,7 @@
 #include "ov000/reactive_object.h"
 #include "ov010/code_02108bec.h"
 #include "autoload_2/process_create_delete.h"
-#include "autoload_3/data_0208af3c.h"
+#include "types.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_02025a44.h"
 #include "autoload_2/code_02045760.h"

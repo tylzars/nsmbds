@@ -1,7 +1,7 @@
 #include "ov129/code_020d0ae8_ov129.h"
 #include "ov129/data_ov129.h"
 #include "ov129/code_020d22e8_ov129.h"
-#include "ov129/code_020d0d8c_ov129.h"
+#include "types.h"
 #include "ov129/unk_types.h"
 #include "main/code_02010094.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"

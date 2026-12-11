@@ -10,7 +10,7 @@
 #include "main/unk_types.h"
 #include "code_02061d7c.h"
 #include "code_02046644.h"
-#include "ov130/code_0212e49c_ov130.h"
+#include "types.h"
 #include "ov130/code_0212ea24_ov130.h"
 #include "ov130/code_02134374_ov130.h"
 #include "main/code_02023f04.h"

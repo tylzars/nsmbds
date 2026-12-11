@@ -1,7 +1,8 @@
 #include "ov127/code_020a4bf4_ov127.h"
 #include "main/code_02019c88.h"
 #include "ov127/matrix_entry.h"
-#include "ov127/code_0209b898_ov127.h"
+#include "types.h"
+#include "fixed12.h"
 #include "ov127/unk_types.h"
 #include "main/code_020a0edc.h"
 

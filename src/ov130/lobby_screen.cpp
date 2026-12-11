@@ -3,7 +3,7 @@
 #include "main/nameplate_screen.h"
 #include "main/minigames_text_screen.h"
 #include "code_02046644.h"
-#include "ov130/code_02128d14_ov130.h"
+#include "types.h"
 #include "ov130/code_021226e0_ov130.h"
 #include "main/code_02009560.h"
 #include "main/code_02024f1c.h"

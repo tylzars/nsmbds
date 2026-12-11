@@ -1,7 +1,7 @@
 #include "ov052/round_result_screen.h"
 #include "main/sub_oam.h"
 #include "ov052/code_02155fac.h"
-#include "ov052/code_0215693c.h"
+#include "types.h"
 #include "ov052/code_02156fa4.h"
 #include "autoload_3/data_02085880.h"
 #include "autoload_3/data_02085bc0.h"

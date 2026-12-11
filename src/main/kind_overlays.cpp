@@ -4,7 +4,7 @@
 #include "autoload_3/data_020887e0.h"
 #include "main/code_02025a44.h"
 #include "main/code_02010094.h"
-#include "autoload_3/data_02088a48.h"
+#include "types.h"
 #include "overlay_ids.h"
 #include "ov055/code_021726c0_ov055.h"
 #include "autoload_2/vector.h"

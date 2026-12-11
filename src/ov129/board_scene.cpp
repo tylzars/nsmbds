@@ -12,7 +12,7 @@
 #include "code_02067258.h"
 #include "ov129/code_020ff104_ov129.h"
 #include "code_02066e64.h"
-#include "ov129/code_020fe03c_ov129.h"
+#include "types.h"
 #include "ov129/code_020e7774_ov129.h"
 #include "main/textured_strip.h"
 #include "ov129/code_020fb814_ov129.h"

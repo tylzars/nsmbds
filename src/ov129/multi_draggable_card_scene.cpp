@@ -1,6 +1,6 @@
 #include "ov129/multi_draggable_card_scene.h"
 #include "ov129/code_02100d04_ov129.h"
-#include "ov129/code_0210158c_ov129.h"
+#include "types.h"
 #include "ov129/code_02101a74_ov129.h"
 #include "ov129/data_ov129.h"
 #include "main/code_02010094.h"

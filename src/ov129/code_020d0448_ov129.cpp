@@ -1,4 +1,4 @@
-#include "ov129/multi_climb_scene.h"
+#include "types.h"
 #include "main/code_02003bf8.h"
 #include "main/nameplate_screen.h"
 #include "code_02060f04.h"

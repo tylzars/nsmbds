@@ -1,6 +1,6 @@
 #include "ov010/code_020db4c0.h"
 #include "ov000/reactive_object.h"
-#include "autoload_3/data_0208af3c.h"
+#include "types.h"
 #include "autoload_3/data_02085b10.h"
 #include "main/code_02025a44.h"
 #include "ov012/unk_types.h"

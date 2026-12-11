@@ -24,7 +24,7 @@
 #include "main/frame_counter.h"
 #include "code_02066e98.h"
 #include "main/textured_strip.h"
-#include "autoload_3/data_0208af3c.h"
+#include "types.h"
 #include "autoload_3/data_02085b10.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov090/unk_types.h"

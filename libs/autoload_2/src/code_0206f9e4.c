@@ -11,7 +11,7 @@
 
 #include "autoload_3/data_02096b40.h"
 #include "autoload_3/data_02096b48.h"
-#include "autoload_3/data_02096bac.h"
+#include "types.h"
 #include "autoload_3/data_02096bdc.h"
 #include "code_0206f53c.h"
 #include "code_020689fc.h"

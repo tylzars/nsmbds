@@ -3,7 +3,6 @@
 #include "ov011/slot_player_state.h"
 #include "ov010/code_02108bec.h"
 #include "ov000/code_020b7f28.h"
-#include "ov000/code_020b793c.h"
 #include "ov000/code_020b73d4.h"
 #include "ov000/code_020b5e8c.h"
 #include "ov010/code_020f9900.h"
@@ -15,7 +14,6 @@
 #include "code_0204baf0.h"
 #include "code_02066e64.h"
 #include "itcm/tile_map_view.h"
-#include "ov000/code_020b1d6c.h"
 #include "ov000/code_020b063c.h"
 #include "main/code_020119e8.h"
 #include "ov000/code_020af0cc.h"
@@ -6409,7 +6407,7 @@ BOOL TileMapView::UpdateStuckWatch() {
 }
 
 #include "autoload_3/data_02085bc0.h"
-#include "autoload_3/data_0208af3c.h"
+#include "types.h"
 #include "autoload_3/data_02085a04.h"
 #include "main/code_02025a44.h"
 u16 *gSecondBg1LineScrollBuffer;

@@ -1,7 +1,6 @@
 #include "ov052/settings_screen.h"
 #include "ov052/unk_types.h"
-#include "ov052/code_02154698.h"
-#include "ov052/code_02155540.h"
+#include "types.h"
 #include "ov052/code_02155a40.h"
 #include "autoload_3/data_02085880.h"
 #include "autoload_3/data_02087630.h"

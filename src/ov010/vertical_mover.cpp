@@ -1,5 +1,5 @@
 #include "ov010/code_020dc99c.h"
-#include "autoload_3/data_0208af3c.h"
+#include "types.h"
 #include "ov000/code_020adc74.h"
 #include "ov010/vertical_mover.h"
 

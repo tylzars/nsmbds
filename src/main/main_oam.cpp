@@ -9,7 +9,7 @@
 #include "autoload_3/data_02087630.h"
 #include "autoload_3/data_020887e0.h"
 #include "main/code_02010094.h"
-#include "autoload_3/data_02088a48.h"
+#include "types.h"
 #include "main/code_02008a6c.h"
 #include "code_02063894.h"
 #include "code_02066e98.h"

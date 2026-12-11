@@ -1,4 +1,4 @@
-#include "ov034/battan.h"
+#include "types.h"
 #include "ov034/code_02143268_ov034.h"
 #include "ov034/unk_types.h"
 #include "ov000/reactive_object.h"

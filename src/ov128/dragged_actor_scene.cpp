@@ -20,7 +20,7 @@
 #include "ov128/code_020f8fb8_ov128.h"
 #include "main/bounds_outside_view.h"
 #include "main/code_02023f04.h"
-#include "ov128/code_020f8a5c_ov128.h"
+#include "types.h"
 #include "ov128/code_020f850c_ov128.h"
 #include "ov128/code_020f717c_ov128.h"
 #include "main/code_02010094.h"

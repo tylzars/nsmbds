@@ -1,10 +1,9 @@
-#include "ov100/lift.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov000/reactive_object.h"
 #include "main/code_02003bf8.h"
 #include "main/code_0201cd7c.h"
 #include "ov100/unk_types.h"
-#include "autoload_3/data_0208af3c.h"
+#include "types.h"
 
 BOOL Lift::SetCurrentFunc(LiftFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {

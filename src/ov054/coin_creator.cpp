@@ -4,7 +4,7 @@
 #include "ov000/reactive_object.h"
 #include "ov010/code_02108bec.h"
 #include "autoload_3/data_02088b4c.h"
-#include "autoload_3/data_0208af3c.h"
+#include "types.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov054/code_021565ac_ov054.h"
 

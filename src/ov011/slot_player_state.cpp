@@ -1,6 +1,6 @@
 #include "ov011/slot_player_state.h"
 #include "ov010/code_02108bec.h"
-#include "ov011/code_0212c6b0.h"
+#include "types.h"
 #include "autoload_3/data_02087660.h"
 #include "autoload_3/data_0208b320.h"
 #include "autoload_3/data_02085a04.h"

@@ -1,6 +1,6 @@
 #include "main/bounds_outside_view.h"
 #include "ov001/startup_screen.h"
-#include "ov001/code_020cc580_ov001.h"
+#include "types.h"
 #include "ov001/code_020ccb1c.h"
 #include "autoload_3/data_0208b4c4.h"
 #include "autoload_3/data_02087630.h"

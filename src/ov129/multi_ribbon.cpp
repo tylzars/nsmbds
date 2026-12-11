@@ -2,7 +2,7 @@
 #include "ov129/data_ov129.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "autoload_3/data_02085b10.h"
-#include "ov129/code_020c453c_ov129.h"
+#include "types.h"
 #include "ov129/code_020c4780_ov129.h"
 #include "ov129/code_020c4ea8_ov129.h"
 #include "ov129/code_020c5748_ov129.h"

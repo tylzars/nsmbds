@@ -1,4 +1,4 @@
-#include "ov097/height_bump.h"
+#include "types.h"
 #include "ov097/unk_types.h"
 
 static inline BOOL TryStartRiseIfNopHandler(HeightBump *heightBump, s32 bumpColumn, s32 ownerSlot) {

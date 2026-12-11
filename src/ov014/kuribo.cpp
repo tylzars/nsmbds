@@ -5,7 +5,7 @@
 #include "registers.h"
 #include "ov014/code_02132264.h"
 #include "autoload_2/process_create_delete.h"
-#include "autoload_3/data_0208af3c.h"
+#include "types.h"
 #include "main/code_02025a44.h"
 #include "main/code_02009560.h"
 #include "main/code_020204d0.h"

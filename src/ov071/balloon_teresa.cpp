@@ -16,7 +16,7 @@
 #include "ov071/unk_types.h"
 #include "ov010/code_02108bec.h"
 #include "autoload_3/data_02088b4c.h"
-#include "autoload_3/data_0208af3c.h"
+#include "types.h"
 #include "main/code_02025a44.h"
 #include "ov054/file_table_slot_image_oam_entries.h"
 #include "main/code_0201e64c.h"

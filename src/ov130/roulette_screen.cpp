@@ -4,7 +4,7 @@
 #include "main/code_02003bf8.h"
 #include "main/code_0200da60.h"
 #include "code_02063894.h"
-#include "ov130/code_0212f168_ov130.h"
+#include "types.h"
 #include "ov130/code_021226e0_ov130.h"
 #include "main/code_0200e73c.h"
 #include "main/nameplate_screen.h"

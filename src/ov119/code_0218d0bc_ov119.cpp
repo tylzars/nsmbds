@@ -1,4 +1,4 @@
-#include "ov119/code_0218d0bc_ov119.h"
+#include "types.h"
 #include "fixed12.h"
 #include "ov000/code_020a3e04.h"
 #include "ov011/slot_player_state.h"

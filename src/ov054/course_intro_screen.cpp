@@ -5,7 +5,7 @@
 #include "ov054/course_intro_digit_oam_entries.h"
 #include "autoload_3/data_02085880.h"
 #include "autoload_3/data_02088b4c.h"
-#include "autoload_3/data_0208af3c.h"
+#include "types.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "autoload_3/data_02085c24.h"
 #include "autoload_3/data_0208596c.h"

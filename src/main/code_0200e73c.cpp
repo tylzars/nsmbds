@@ -2,7 +2,7 @@
 #include "main/data_0203bd9c.h"
 #include "registers.h"
 #include "main/code_02010094.h"
-#include "autoload_3/data_02088a48.h"
+#include "types.h"
 #include "autoload_2/vector.h"
 #include "main/code_02010c18.h"
 #include "main/code_02025f18.h"

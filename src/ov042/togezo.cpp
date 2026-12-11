@@ -10,7 +10,7 @@
 #include "main/code_02013c00.h"
 #include "ov011/slot_player_state.h"
 #include "ov010/code_02108bec.h"
-#include "ov042/code_0214f074.h"
+#include "types.h"
 #include "ov000/code_020abcfc.h"
 #include "ov000/code_020a6d3c.h"
 #include "main/code_02005230.h"

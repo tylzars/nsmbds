@@ -6,7 +6,7 @@
 #include "autoload_3/data_02088b4c.h"
 #include "main/code_02025a44.h"
 #include "main/code_02010094.h"
-#include "autoload_3/data_02088a48.h"
+#include "types.h"
 #include "autoload_2/vector.h"
 #include "main/code_0200e73c.h"
 #include "main/code_02012638.h"

@@ -3,7 +3,6 @@
 #include "main/code_020119e8.h"
 #include "ov010/code_020d8628.h"
 #include "ov000/reactive_object.h"
-#include "ov010/code_020d84ec.h"
 #include "ov010/code_020d775c.h"
 #include "main/code_02025a44.h"
 #include "main/main_oam.h"

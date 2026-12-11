@@ -5,7 +5,7 @@
 #include "ov017/code_02130de0.h"
 #include "ov017/code_02132188.h"
 #include "autoload_2/process_create_delete.h"
-#include "autoload_3/data_0208af3c.h"
+#include "types.h"
 #include "main/code_02025a44.h"
 #include "main/code_02009560.h"
 #include "main/code_020204d0.h"

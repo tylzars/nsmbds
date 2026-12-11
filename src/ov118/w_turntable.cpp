@@ -18,7 +18,7 @@
 #include "code_01ff9010.h"
 #include "code_02061d7c.h"
 #include "ov011/slot_player_state.h"
-#include "autoload_3/data_0208af3c.h"
+#include "types.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_0201cd7c.h"
 #include "code_01ffbcac.h"

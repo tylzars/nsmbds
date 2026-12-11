@@ -1,6 +1,6 @@
 #include "ov079/moray.h"
 #include "fixed12.h"
-#include "ov079/code_0217a78c_ov079.h"
+#include "types.h"
 #include "ov079/code_0217b8ac_ov079.h"
 #include "ov000/reactive_object.h"
 #include "ov000/code_020a3e04.h"

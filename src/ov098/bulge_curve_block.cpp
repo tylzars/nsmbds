@@ -12,7 +12,7 @@
 #include "ov098/unk_types.h"
 #include "ov011/slot_player_state.h"
 #include "ov010/code_02108bec.h"
-#include "autoload_3/data_0208af3c.h"
+#include "types.h"
 #include "autoload_3/data_0208b6e8.h"
 #include "main/code_020204d0.h"
 #include "ov000/code_020b2408.h"

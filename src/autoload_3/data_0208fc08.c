@@ -1,4 +1,4 @@
-#include "autoload_3/data_0208fc08.h"
+#include "types.h"
 #include "code_0204de10.h"
 #include "code_0205ea1c.h"
 #include "code_0205e9f8.h"

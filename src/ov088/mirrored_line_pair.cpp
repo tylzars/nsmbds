@@ -22,7 +22,7 @@
 #include "ov012/code_02130e10.h"
 #include "ov000/code_020adc74.h"
 #include "main/bounds_outside_view.h"
-#include "autoload_3/data_0208af3c.h"
+#include "types.h"
 #include "autoload_3/data_02085b10.h"
 #include "code_02044cc8.h"
 

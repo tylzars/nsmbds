@@ -11,7 +11,7 @@
 #include "code_0205a340.h"
 #include "code_02059220.h"
 #include "code_0205a70c.h"
-#include "ov129/code_020c1ab4_ov129.h"
+#include "types.h"
 #include "ov129/data_ov129.h"
 #include "main/code_0200da60.h"
 #include "main/code_02021d78.h"
