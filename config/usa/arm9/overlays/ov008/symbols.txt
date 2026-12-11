@@ -1374,28 +1374,28 @@ gRippleGlyphDisplacements kind:bss(size=0x800) addr:0x020f0c64
 gTransitionFramesStarted kind:bss(size=0x1) addr:0x020f1464
 gUnreadFirstAnimationStarted kind:bss(size=0x1) addr:0x020f1468
 gEndStateGateFlag kind:bss(size=0x1) addr:0x020f146c
-_ZGVv1$2306 kind:bss addr:0x020f1470 local
-_ZGVv1$1941 kind:bss addr:0x020f1474 local
-_ZGVv1$2116 kind:bss addr:0x020f1478 local
-_ZGVv1$1906 kind:bss addr:0x020f147c local
+_ZGVstateHandlers$2306 kind:bss addr:0x020f1470 local
+_ZGVstateHandlers$1941 kind:bss addr:0x020f1474 local
+_ZGVstateHandlers$2116 kind:bss addr:0x020f1478 local
+_ZGVenterHandlers$1906 kind:bss addr:0x020f147c local
 _ZGVbackModelPos$1817 kind:bss addr:0x020f1480 local
-_ZGVv1$1813 kind:bss addr:0x020f1484 local
-_ZGVv1$2258 kind:bss addr:0x020f1488 local
-_ZGVv1$2067 kind:bss addr:0x020f148c local
+_ZGVmodelPos$1813 kind:bss addr:0x020f1484 local
+_ZGVenterHandlers$2258 kind:bss addr:0x020f1488 local
+_ZGVenterHandlers$2067 kind:bss addr:0x020f148c local
 @1791 kind:bss addr:0x020f1490 local
 @2283 kind:bss addr:0x020f149c local
 @1816 kind:bss addr:0x020f14a8 local
 @1820 kind:bss addr:0x020f14b4 local
 gInitialPos kind:bss addr:0x020f14c0
-v1$1813 kind:bss addr:0x020f14d0 local
+modelPos$1813 kind:bss addr:0x020f14d0 local
 backModelPos$1817 kind:bss addr:0x020f14e0 local
 gEndKpjrPos kind:bss addr:0x020f14f0
-v1$1941 kind:bss addr:0x020f1500 local
-v1$1906 kind:bss addr:0x020f1518 local
-v1$2067 kind:bss addr:0x020f1530 local
-v1$2258 kind:bss addr:0x020f1550 local
-v1$2306 kind:bss addr:0x020f1570 local
-v1$2116 kind:bss addr:0x020f1590 local
+stateHandlers$1941 kind:bss addr:0x020f1500 local
+enterHandlers$1906 kind:bss addr:0x020f1518 local
+enterHandlers$2067 kind:bss addr:0x020f1530 local
+enterHandlers$2258 kind:bss addr:0x020f1550 local
+stateHandlers$2306 kind:bss addr:0x020f1570 local
+stateHandlers$2116 kind:bss addr:0x020f1590 local
 gSelectedOptionIndex kind:bss(size=0x1) addr:0x020f15b0
 gChoicePanelState kind:bss(size=0x1) addr:0x020f15b4
 gChoicePanelTimer kind:bss addr:0x020f15b8

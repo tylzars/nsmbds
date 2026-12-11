@@ -179,13 +179,13 @@ void TitleMenu::LoadMenuTitleSubScreenFiles() {
 }
 
 s32 TitleMenu::AdvanceOnExecute() {
-    static TitleMenuFn v1[5] = {
+    static TitleMenuFn stateHandlers[5] = {
         GetAdvanceMenu(), GetAdvanceSlotList(), GetAdvanceSlotPair(), GetAdvanceSingleSlot(), GetAdvanceButtonRows(),
     };
     if (mCreationParam == 0) {
         RefreshTouchState();
         if (mStateUpdateStopped == 0) {
-            (this->*v1[mState])();
+            (this->*stateHandlers[mState])();
         }
     }
     mTitleSequence.Update();
@@ -218,7 +218,7 @@ inline TitleMenuFn TitleMenu::GetResetMenu() {
 }
 
 void TitleMenu::AdvanceMenu() {
-    static TitleMenuFn v1[7] = {
+    static TitleMenuFn stepHandlers[7] = {
         GetResetMenu(),
         GetAdvanceMenuSlideInAfterKeysUp(),
         GetAdvanceMenuSelectionInput(),
@@ -227,7 +227,7 @@ void TitleMenu::AdvanceMenu() {
         GetAdvanceMenuHold(),
         GetAdvanceMenuSlideOutAndOpenEntry(),
     };
-    (this->*v1[mStep])();
+    (this->*stepHandlers[mStep])();
 }
 
 void TitleMenu::ResetMenu() {
@@ -417,7 +417,7 @@ inline TitleSequenceFn TitleSequence::GetMoveLuigiRightAfterFrames() {
 }
 
 void TitleMenu::AdvanceSlotList() {
-    static TitleMenuFn v1[8] = {
+    static TitleMenuFn stepHandlers[8] = {
         GetResetSlotList(),
         GetAdvanceSlotListSlideIn(),
         GetAdvanceSlotListSelectionInput(),
@@ -427,7 +427,7 @@ void TitleMenu::AdvanceSlotList() {
         GetAdvanceSlotListSlideOutToMenu(),
         GetAdvanceSlotListSlideOutToExtra(),
     };
-    (this->*v1[mStep])();
+    (this->*stepHandlers[mStep])();
 }
 
 void TitleMenu::LoadMenuSelectSubScreenFiles() {
@@ -835,7 +835,7 @@ inline TitleSequenceFn TitleSequence::GetNopStateHandlerForState18() {
 }
 
 void TitleMenu::AdvanceSlotPair() {
-    static TitleMenuFn v1[21] = {
+    static TitleMenuFn stepHandlers[21] = {
         GetResetSlotPair(),
         GetAdvanceSlotPairSlideIn(),
         GetAdvanceSlotPairFirstSelectionInput(),
@@ -858,7 +858,7 @@ void TitleMenu::AdvanceSlotPair() {
         GetAdvanceSlotPairAcceptSlideOut(),
         GetAdvanceSlotPairDeclineSlideOut(),
     };
-    (this->*v1[mStep])();
+    (this->*stepHandlers[mStep])();
 }
 
 void TitleMenu::ResetSlotPair() {
@@ -1476,7 +1476,7 @@ void TitleMenu::AdvanceSlotPairDeclineSlideOut() {
 }
 
 void TitleMenu::AdvanceSingleSlot() {
-    static TitleMenuFn v1[14] = {
+    static TitleMenuFn stepHandlers[14] = {
         GetResetSingleSlot(),
         GetAdvanceSingleSlotSlideIn(),
         GetAdvanceSingleSlotSelectionInput(),
@@ -1492,7 +1492,7 @@ void TitleMenu::AdvanceSingleSlot() {
         GetAdvanceSingleSlotEraseAfterTimer(),
         GetAdvanceSingleSlotSlideThenSlotList(),
     };
-    (this->*v1[mStep])();
+    (this->*stepHandlers[mStep])();
 }
 
 void TitleMenu::ResetSingleSlot() {
@@ -1946,7 +1946,7 @@ inline TitleSequenceFn TitleSequence::GetMoveFirstCharacterRightAfterFrames() {
 }
 
 void TitleMenu::AdvanceButtonRows() {
-    static TitleMenuFn v1[7] = {
+    static TitleMenuFn stepHandlers[7] = {
         GetResetButtonRows(),
         GetAdvanceButtonRowsSlideIn(),
         GetAdvanceButtonRowsSelectionInput(),
@@ -1955,7 +1955,7 @@ void TitleMenu::AdvanceButtonRows() {
         GetAdvanceButtonRowsHold(),
         GetAdvanceButtonRowsSlideOutToMenu(),
     };
-    (this->*v1[mStep])();
+    (this->*stepHandlers[mStep])();
 }
 
 void TitleMenu::ResetButtonRows() {
@@ -2371,10 +2371,10 @@ inline TitleSequenceFn TitleSequence::GetPutBackgroundTwoInFrontAfterFrames() {
 }
 
 s32 TitleMenu::DrawObject() {
-    static TitleMenuFn v1[5] = {
+    static TitleMenuFn stateHandlers[5] = {
         GetDrawMenu(), GetDrawSlotList(), GetDrawSlotPair(), GetDrawSingleSlot(), GetDrawButtonRows(),
     };
-    (this->*v1[mState])();
+    (this->*stateHandlers[mState])();
     mTitleSequence.DrawEmitterManagersAndLogo();
     return 1;
 }

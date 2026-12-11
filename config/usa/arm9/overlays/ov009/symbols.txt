@@ -734,24 +734,24 @@ gFileTableSlot4Tables0Entry6 kind:data(word[34]) addr:0x020dbae8
 gIsMenuSelectionConfirmed kind:bss(size=0x1) addr:0x020dbb80
 gMenuSelected kind:bss(size=0x1) addr:0x020dbb84
 gTitleMenuBgPaletteSource kind:bss addr:0x020dbb88
-_ZGVv1$3810 kind:bss addr:0x020dbb8c local
-_ZGVv1$4249 kind:bss addr:0x020dbb90 local
-_ZGVv1$5065 kind:bss addr:0x020dbb94 local
-_ZGVv1$3433 kind:bss addr:0x020dbb98 local
-_ZGVv1$4621 kind:bss addr:0x020dbb9c local
-_ZGVv1$3154 kind:bss addr:0x020dbba0 local
-_ZGVv1$3222 kind:bss addr:0x020dbba4 local
+_ZGVstepHandlers$3810 kind:bss addr:0x020dbb8c local
+_ZGVstepHandlers$4249 kind:bss addr:0x020dbb90 local
+_ZGVstateHandlers$5065 kind:bss addr:0x020dbb94 local
+_ZGVstepHandlers$3433 kind:bss addr:0x020dbb98 local
+_ZGVstepHandlers$4621 kind:bss addr:0x020dbb9c local
+_ZGVstateHandlers$3154 kind:bss addr:0x020dbba0 local
+_ZGVstepHandlers$3222 kind:bss addr:0x020dbba4 local
 gTitleMenu kind:bss addr:0x020dbba8
 gIrqTitleSequence kind:bss addr:0x020dbbac
 gTitleSequence kind:bss addr:0x020dbbb0
-v1$5065 kind:bss addr:0x020dbbb4 local
-v1$3154 kind:bss addr:0x020dbbdc local
-v1$4621 kind:bss addr:0x020dbc04 local
-v1$3222 kind:bss addr:0x020dbc3c local
-v1$3433 kind:bss addr:0x020dbc74 local
-v1$4249 kind:bss addr:0x020dbcb4 local
+stateHandlers$5065 kind:bss addr:0x020dbbb4 local
+stateHandlers$3154 kind:bss addr:0x020dbbdc local
+stepHandlers$4621 kind:bss addr:0x020dbc04 local
+stepHandlers$3222 kind:bss addr:0x020dbc3c local
+stepHandlers$3433 kind:bss addr:0x020dbc74 local
+stepHandlers$4249 kind:bss addr:0x020dbcb4 local
 gOffsetStateHandlers kind:bss addr:0x020dbd24
-v1$3810 kind:bss addr:0x020dbda4 local
+stepHandlers$3810 kind:bss addr:0x020dbda4 local
 gStateHandlers kind:bss(size=0xf0) addr:0x020dbe4c
 gTitleFlasherStateHandlers kind:bss(size=0x20) addr:0x020dbf3c
 gTitleKoopajrStateHandlers kind:bss(size=0x40) addr:0x020dbf5c

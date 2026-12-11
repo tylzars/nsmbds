@@ -143,10 +143,10 @@ BOOL Staffroll::DrawQuadsOrModels() {
             DrawQuadWithModelTexture(0, mStaffrollNsbmdAndNsbca.mModelResource, gTextureOffsets[mTextureSlotIndex],
                                      gPaletteOffsets[mTextureSlotIndex]);
         } else {
-            static Vector v1(0x80000, -0x60000, 0);
+            static Vector modelPos(0x80000, -0x60000, 0);
             static Vector backModelPos(0x80000, -0x60000, 0x4000);
             Vector scale(0x1000, 0x1000, 0x1000);
-            WriteTranslationMatrix(&gScratchMatrix, v1.x, v1.y, v1.z);
+            WriteTranslationMatrix(&gScratchMatrix, modelPos.x, modelPos.y, modelPos.z);
             mStaffrollNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
             mStaffrollNsbmdAndNsbca.DrawWithScale(&scale);
             WriteTranslationMatrix(&gScratchMatrix, backModelPos.x, backModelPos.y, backModelPos.z);
@@ -231,10 +231,10 @@ inline EndKpBoolFn EndKp::StartFirstAnimationOnceFunc() {
 }
 
 BOOL Staffroll::TryEnterState(s32 state) {
-    static StaffrollBoolFn v1[3] = {Staffroll::InitModelTextureFunc(), Staffroll::EnterTextureStateFunc(),
+    static StaffrollBoolFn enterHandlers[3] = {Staffroll::InitModelTextureFunc(), Staffroll::EnterTextureStateFunc(),
                                     Staffroll::NopTryEnterStateFunc()};
     if (state < 3) {
-        if ((this->*v1[state])() != 0) {
+        if ((this->*enterHandlers[state])() != 0) {
             mState = state;
             return TRUE;
         }
@@ -252,10 +252,10 @@ inline StaffrollVoidFn Staffroll::NopStateHandlerFunc() {
 }
 
 void Staffroll::AdvanceState() {
-    static StaffrollVoidFn v1[3] = {Staffroll::AdvanceInitialStateFunc(), Staffroll::AdvanceTextureStateFunc(),
+    static StaffrollVoidFn stateHandlers[3] = {Staffroll::AdvanceInitialStateFunc(), Staffroll::AdvanceTextureStateFunc(),
                                     Staffroll::NopStateHandlerFunc()};
     if (mState < 3) {
-        (this->*v1[mState])();
+        (this->*stateHandlers[mState])();
     }
 }
 
@@ -408,10 +408,10 @@ inline EndKpVoidFn EndKp::AdvanceAnimationUntilFlagSetFunc() {
 }
 
 BOOL EndKp::TryEnterState(s32 state) {
-    static EndKpBoolFn v1[4] = {EndKp::NopTryEnterStateFunc(), EndKp::StartSecondAnimationFunc(),
+    static EndKpBoolFn enterHandlers[4] = {EndKp::NopTryEnterStateFunc(), EndKp::StartSecondAnimationFunc(),
                                 EndKp::StartFirstAnimationOnceFunc(), EndKp::StartSecondAnimationBlendFunc()};
     if (state < 4) {
-        if ((this->*v1[state])() != 0) {
+        if ((this->*enterHandlers[state])() != 0) {
             mState = state;
             return TRUE;
         }
@@ -434,10 +434,10 @@ inline EndKpBoolFn EndKp::NopTryEnterStateFunc() {
 }
 
 void EndKp::AdvanceState() {
-    static EndKpVoidFn v1[4] = {EndKp::AdvanceInitialStateFunc(), EndKp::AdvanceFollowPosUntilFlagClearFunc(),
+    static EndKpVoidFn stateHandlers[4] = {EndKp::AdvanceInitialStateFunc(), EndKp::AdvanceFollowPosUntilFlagClearFunc(),
                                 EndKp::AdvanceAnimationUntilFlagSetFunc(), EndKp::AdvanceFollowPosAndTransitionFunc()};
     if (mState < 4) {
-        (this->*v1[mState])();
+        (this->*stateHandlers[mState])();
     }
 }
 
@@ -592,11 +592,11 @@ inline EndKpjrBoolFn EndKpjr::StartSecondAnimationFunc() {
 }
 
 BOOL EndKpjr::TryEnterState(s32 state) {
-    static EndKpjrBoolFn v1[4] = {EndKpjr::NopTryEnterStateFunc(), EndKpjr::StartSecondAnimationFunc(),
+    static EndKpjrBoolFn enterHandlers[4] = {EndKpjr::NopTryEnterStateFunc(), EndKpjr::StartSecondAnimationFunc(),
                                   EndKpjr::StartFirstAnimationOnceAndSetFlagFunc(),
                                   EndKpjr::TryStartSecondAnimationAndSetFlagFunc()};
     if (state < 4) {
-        if ((this->*v1[state])() != 0) {
+        if ((this->*enterHandlers[state])() != 0) {
             mState = state;
             return TRUE;
         }
@@ -618,11 +618,11 @@ inline EndKpVoidFn EndKp::AdvanceFollowPosUntilFlagClearFunc() {
 }
 
 void EndKpjr::AdvanceState() {
-    static EndKpjrVoidFn v1[4] = {EndKpjr::AdvanceInitialStateFunc(), EndKpjr::AdvanceMoveSoundAndNextStateFunc(),
+    static EndKpjrVoidFn stateHandlers[4] = {EndKpjr::AdvanceInitialStateFunc(), EndKpjr::AdvanceMoveSoundAndNextStateFunc(),
                                   EndKpjr::AdvanceAnimationAndSoundUntilEndFunc(),
                                   EndKpjr::AdvanceMoveSoundAndNextStateWrapperFunc()};
     if (mState < 4) {
-        (this->*v1[mState])();
+        (this->*stateHandlers[mState])();
     }
 }
 

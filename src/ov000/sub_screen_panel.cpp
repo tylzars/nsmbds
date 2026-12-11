@@ -378,7 +378,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 slot) {
 }
 
 void SubScreenPanel::AdvanceButtonState(s32 slot) {
-    static SubScreenPanelIndexFn v1[8] = {SubScreenPanel::RefreshSlotPanelFunc(),
+    static SubScreenPanelIndexFn buttonStateHandlers[8] = {SubScreenPanel::RefreshSlotPanelFunc(),
                                           SubScreenPanel::MoveButtonAfterTimerFunc(),
                                           SubScreenPanel::MoveButtonInFunc(),
                                           SubScreenPanel::StartIfTouchedOrPressedFunc(),
@@ -387,7 +387,7 @@ void SubScreenPanel::AdvanceButtonState(s32 slot) {
                                           SubScreenPanel::AdvanceFadeOutAfterTimerFunc(),
                                           SubScreenPanel::AdvanceCurrentSlotFadeOutAfterTimerFunc()};
 
-    (this->*v1[mButtonState[slot]])(slot);
+    (this->*buttonStateHandlers[mButtonState[slot]])(slot);
 }
 
 void SubScreenPanel::RefreshSlotPanel(s32 slot) {
@@ -600,7 +600,7 @@ inline SubScreenPanelIndexFn SubScreenPanel::DrawPanelOrBoxAndProgressBarFunc() 
 }
 
 void SubScreenPanel::DrawByButtonState(s32 slot) {
-    static SubScreenPanelIndexFn v1[8] = {SubScreenPanel::DrawPanelOrBoxAndProgressBarFunc(),
+    static SubScreenPanelIndexFn drawHandlers[8] = {SubScreenPanel::DrawPanelOrBoxAndProgressBarFunc(),
                                           SubScreenPanel::DrawBoxProgressAndScrollSubBgsFunc(),
                                           SubScreenPanel::DrawBoxProgressAndButtonFunc(),
                                           SubScreenPanel::DrawBoxProgressAndButtonForStartFunc(),
@@ -612,7 +612,7 @@ void SubScreenPanel::DrawByButtonState(s32 slot) {
     if (slot != gCurrentSlot) {
         return;
     }
-    (this->*v1[mButtonState[slot]])(slot);
+    (this->*drawHandlers[mButtonState[slot]])(slot);
 }
 
 void SubScreenPanel::DrawPanelOrBoxAndProgressBar(s32 slot) {
@@ -703,7 +703,7 @@ inline SubScreenPanelIndexFn SubScreenPanel::ShrinkBoxScaleFromNormalFunc() {
 }
 
 void SubScreenPanel::AdvanceBoxState(s32 slot) {
-    static SubScreenPanelIndexFn v1[10] = {SubScreenPanel::RefreshBoxScaleFromTableForBoxState0Func(),
+    static SubScreenPanelIndexFn boxStateHandlers[10] = {SubScreenPanel::RefreshBoxScaleFromTableForBoxState0Func(),
                                            SubScreenPanel::RefreshBoxScaleFromTableForBoxState1Func(),
                                            SubScreenPanel::RefreshBoxScaleFromTableForBoxState2Func(),
                                            SubScreenPanel::RefreshBoxScaleFromTableForBoxState3Func(),
@@ -724,7 +724,7 @@ void SubScreenPanel::AdvanceBoxState(s32 slot) {
                                                        SubScreenPanel::EnterBoxShrinkToNormalStateFunc(),
                                                        SubScreenPanel::ResetBoxStateForBoxState9Func()};
 
-    (this->*v1[gBoxStates[slot]])(slot);
+    (this->*boxStateHandlers[gBoxStates[slot]])(slot);
     if (GetSlotStoredPower(slot) == 0) {
         return;
     }
@@ -1249,7 +1249,7 @@ s32 ComputeSavedProgressX(void) {
 }
 
 void SubScreenPanel::AdvanceMosaicTransition() {
-    static SubScreenPanelVoidNoArgFn v1[3] = {&SubScreenPanel::GrowMosaic, &SubScreenPanel::ReloadBg3ScreenAtFullMosaic,
+    static SubScreenPanelVoidNoArgFn mosaicHandlers[3] = {&SubScreenPanel::GrowMosaic, &SubScreenPanel::ReloadBg3ScreenAtFullMosaic,
                                               &SubScreenPanel::ShrinkMosaic};
 
     if (gSubBg3ScreenIndex & 0x80) {
@@ -1264,7 +1264,7 @@ void SubScreenPanel::AdvanceMosaicTransition() {
     if (mMosaicState == 0) {
         return;
     }
-    (this->*v1[mMosaicState - 1])();
+    (this->*mosaicHandlers[mMosaicState - 1])();
 }
 
 void SubScreenPanel::GrowMosaic() {

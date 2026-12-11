@@ -1468,11 +1468,11 @@ menuOpenHandlers$3870 kind:bss addr:0x020cc00c local
 v1$3928 kind:bss(size=0x58) addr:0x020cc05c local
 gSubBg3ScreenIndex kind:bss(size=0x1) addr:0x020cc0b4
 gStarCoinPulseFlags kind:bss(size=0x1) addr:0x020cc0b8
-_ZGVv1$4860 kind:bss addr:0x020cc0bc local
+_ZGVmosaicHandlers$4860 kind:bss addr:0x020cc0bc local
 _ZGVtimerZeroFuncs$4420 kind:bss addr:0x020cc0c0 local
-_ZGVv1$4417 kind:bss addr:0x020cc0c4 local
-_ZGVv1$4301 kind:bss addr:0x020cc0c8 local
-_ZGVv1$4126 kind:bss addr:0x020cc0cc local
+_ZGVboxStateHandlers$4417 kind:bss addr:0x020cc0c4 local
+_ZGVdrawHandlers$4301 kind:bss addr:0x020cc0c8 local
+_ZGVbuttonStateHandlers$4126 kind:bss addr:0x020cc0cc local
 gBoxAngles kind:bss addr:0x020cc0d0
 gIsCheckpointFlagDefeated kind:bss addr:0x020cc0d4
 gBoxYOffsets kind:bss addr:0x020cc0d8
@@ -1484,12 +1484,12 @@ gLastNonNegativeSlotProgress kind:bss addr:0x020cc0f0
 @4012 kind:bss addr:0x020cc110 local
 @4001 kind:bss addr:0x020cc11c local
 @4003 kind:bss addr:0x020cc128 local
-v1$4860 kind:bss addr:0x020cc134 local
+mosaicHandlers$4860 kind:bss addr:0x020cc134 local
 gBoxScales kind:bss addr:0x020cc14c
 gBoxScaleByState kind:bss addr:0x020cc164
-v1$4301 kind:bss addr:0x020cc194 local
-v1$4126 kind:bss addr:0x020cc1d4 local
-v1$4417 kind:bss addr:0x020cc214 local
+drawHandlers$4301 kind:bss addr:0x020cc194 local
+buttonStateHandlers$4126 kind:bss addr:0x020cc1d4 local
+boxStateHandlers$4417 kind:bss addr:0x020cc214 local
 timerZeroFuncs$4420 kind:bss addr:0x020cc264 local
 gScrollProgress kind:bss(size=0x1) addr:0x020cc2b4
 gSelectedRow kind:bss(size=0x1) addr:0x020cc2b8
