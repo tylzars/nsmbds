@@ -3,9 +3,9 @@
 #include "main/code_02025f50.h"
 
 u8 data_0208b584;
-u8 data_0208b58c;
+u8 gSubDispcntBits13to15;
 u8 gSubDispcntFlags;
-u8 data_0208b588;
+u8 gMainDispcntBits13to15;
 u8 gMainDispcntFlags;
 s16 gMainBg1ScrollX;
 s16 gSubBg3ScrollY;

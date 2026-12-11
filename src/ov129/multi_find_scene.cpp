@@ -1154,7 +1154,7 @@ void MultiFindScene::StartCurtainSlide(s32 curtainIndex) {
     reg_G2_WINOUT = windowBits | 0x2000;
     reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x14;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x8000;
-    data_0208b588 = 4;
+    gMainDispcntBits13to15 = 4;
     mCurtains[curtainIndex].mPosX = gMultiCurtainStartXs[curtainIndex] << 12;
     mCurtains[curtainIndex].mPosY = 0x60000;
     mCurtains[curtainIndex].mIsVisible = 1;
@@ -1362,7 +1362,7 @@ void MultiFindScene::StartAndEnableCircleWindow() {
     reg_OS_IME = 0;
     OS_SetIrqFunction(2, (void (*)(u32)) WriteMultiCircleWindowNextLine);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x2000;
-    data_0208b588 = 1;
+    gMainDispcntBits13to15 = 1;
     u32 windowInBits = (reg_G2_WININ & ~0x3f) | 0x18;
     reg_G2_WININ = windowInBits | 0x20;
     reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x14;

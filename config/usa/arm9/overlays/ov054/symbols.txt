@@ -792,11 +792,11 @@ gFirstRowEntriesAtEntryPos0 kind:data(any) addr:0x0216e5c4 ambiguous
 gSecondRowEntriesAtEntryPos1 kind:data(word[46]) addr:0x0216e674 ambiguous
 gStoredPowerSourceEntries2 kind:data(any) addr:0x0216e72c
 gCourseBitSetOamEntry kind:data(any) addr:0x0216e734
-data_ov054_0216e73c kind:data(any) addr:0x0216e73c
+gScrollIndicatorBit0OamEntry kind:data(any) addr:0x0216e73c
 gWorldMapPulseOamEntry kind:data(any) addr:0x0216e744
 gCourseBitClearOamEntry kind:data(any) addr:0x0216e74c
 gStuckWatchOamEntry kind:data(any) addr:0x0216e754
-data_ov054_0216e75c kind:data(any) addr:0x0216e75c
+gScrollIndicatorBit1OamEntry kind:data(any) addr:0x0216e75c
 gStoredPowerSourceEntries1 kind:data(any) addr:0x0216e764
 gStoredPowerSourceEntries3 kind:data(any) addr:0x0216e76c
 gWorldMapOamEntries20 kind:data(any) addr:0x0216e774

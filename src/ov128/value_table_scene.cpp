@@ -455,8 +455,8 @@ BOOL ValueTableScene::TryPassCreateGate() {
     SetupBanksAndLoadObjFiles();
     SetActiveObjectFade(&gWindowFade);
     gWindowFade.RequestFadeKind(0);
-    data_0208b588 = 0;
-    data_0208b58c = 0;
+    gMainDispcntBits13to15 = 0;
+    gSubDispcntBits13to15 = 0;
     SetupAfterCreateGate();
     mUnk_5c = 512;
     mObjPaletteIndex = 14;
@@ -623,8 +623,8 @@ void ValueTableScene::RestoreDisplayAndObjCopies() {
     reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x1f00;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1f00;
     reg_GX_POWCNT = (mSavedPowcntFlag << 15) | (reg_GX_POWCNT & ~0x8000);
-    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | (data_0208b588 << 13);
-    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | (data_0208b58c << 13);
+    reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | (gMainDispcntBits13to15 << 13);
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | (gSubDispcntBits13to15 << 13);
     GX_SetBankForSubOBJ(mSavedSubObjBank);
     GX_LoadOBJPltt(mObjPlttCopy, 32, 480);
     GXS_LoadOBJPltt((u8 *) GetObjPlttCopy(this) + 0x300, 0, 64);

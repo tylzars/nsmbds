@@ -94,8 +94,8 @@ BOOL LiveScene::TryPassCreateGate() {
     }
     SetActiveObjectFade(&gWindowFade);
     gWindowFade.RequestFadeKind(0);
-    data_0208b588 = 0;
-    data_0208b58c = 0;
+    gMainDispcntBits13to15 = 0;
+    gSubDispcntBits13to15 = 0;
     if (!AdvanceRandomSeedSyncWrapper()) {
         return FALSE;
     }

@@ -6,9 +6,9 @@ class BrightnessFade;
 class SceneHooks;
 
 extern u8 data_0208b584;
-extern u8 data_0208b58c;
+extern u8 gSubDispcntBits13to15;
 extern u8 gSubDispcntFlags;
-extern u8 data_0208b588;
+extern u8 gMainDispcntBits13to15;
 extern u8 gMainDispcntFlags;
 extern s16 gMainBg1ScrollX;
 extern s16 gSubBg3ScrollY;

@@ -1047,7 +1047,7 @@ void FindScene::StartCurtainSlide(s32 curtainIndex) {
     reg_G2_WINOUT = windowOutBits | 0x2000;
     reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x14;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x8000;
-    data_0208b588 = 4;
+    gMainDispcntBits13to15 = 4;
     mCurtains[curtainIndex].mPosX = gCurtainStartXs[curtainIndex] << 12;
     mCurtains[curtainIndex].mPosY = 0x60000;
     mCurtains[curtainIndex].mIsVisible = 1;
@@ -1359,7 +1359,7 @@ void FindScene::EnableCircleWindow(s32 windowIndex) {
     reg_OS_IME = 0;
     OS_SetIrqFunction(2, (void (*)(u32)) WriteCircleWindowNextLine);
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x2000;
-    data_0208b588 = 1;
+    gMainDispcntBits13to15 = 1;
     u32 windowInBits = (reg_G2_WININ & ~0x3f) | 0x18;
     reg_G2_WININ = windowInBits | 0x20;
     reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x14;

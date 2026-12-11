@@ -972,10 +972,12 @@ s32 WorldMap::DrawObject() {
         func_ov010_02105640_inline(gCameraTargetPos, mCursorPos.x, 0, 0);
     }
     if ((mScrollIndicatorFlags & 1) != 0) {
-        AddMainOamEntriesAtEntryPos(8, &data_ov054_0216e73c, 0, 0, 0, 0, 0, NULL, 0, mScrollIndicatorOffset.mX, 0);
+        AddMainOamEntriesAtEntryPos(8, &gScrollIndicatorBit0OamEntry, 0, 0, 0, 0, 0, NULL, 0, mScrollIndicatorOffset.mX,
+                                    0);
     }
     if ((mScrollIndicatorFlags & 2) != 0) {
-        AddMainOamEntriesAtEntryPos(9, &data_ov054_0216e75c, 0, 0, 0, 0, 0, NULL, 0, -mScrollIndicatorOffset.mX, 0);
+        AddMainOamEntriesAtEntryPos(9, &gScrollIndicatorBit1OamEntry, 0, 0, 0, 0, 0, NULL, 0,
+                                    -mScrollIndicatorOffset.mX, 0);
     }
     WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
     mMapNsbmd.mDrawMatrix = gScratchMatrix;

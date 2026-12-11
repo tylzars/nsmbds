@@ -7,10 +7,10 @@ extern "C" OamSourceEntry gStoredPowerSourceEntries5 = {0x81f000f0, 0xffffd050};
 extern "C" OamSourceEntry gStoredPowerSourceEntries2 = {0x81f000f0, 0xffffb048};
 extern "C" OamSourceEntry gWorldMapPulseOamEntry = {0x81f000f0, 0xffff202a};
 extern "C" OamSourceEntry gStuckWatchOamEntry = {0x81f040f8, 0xffff2059};
-extern "C" OamSourceEntry data_ov054_0216e73c = {0x41f800f8, 0xffff0056};
+extern "C" OamSourceEntry gScrollIndicatorBit0OamEntry = {0x41f800f8, 0xffff0056};
 extern "C" OamSourceEntry gStoredPowerSourceEntries1 = {0x81f000f0, 0xffffd044};
 extern "C" OamSourceEntry gCourseBitSetOamEntry = {0x41f800f8, 0xffff2029};
-extern "C" OamSourceEntry data_ov054_0216e75c = {0x41f800f8, 0xffff0057};
+extern "C" OamSourceEntry gScrollIndicatorBit1OamEntry = {0x41f800f8, 0xffff0057};
 extern "C" OamSourceEntry gWorldMapOamEntries0 = {0x41f800f8, 0xffff3055};
 extern "C" OamSourceEntry gCourseBitClearOamEntry = {0x41f800f8, 0xffff2058};
 extern "C" OamSourceEntry gWorldMapOamEntries3[2] = {{0x41f700f7, 0x100c}, {0x41f800f8, 0xffff100c}};
@@ -98,8 +98,8 @@ extern "C" OamSourceEntry *gWorldMapDigitEntryLists[47] = {gWorldMapDigit0Entrie
                                                            &gStoredPowerSourceEntries5,
                                                            &gStoredPowerSourceEntries4,
                                                            &gWorldMapOamEntries0,
-                                                           &data_ov054_0216e73c,
-                                                           &data_ov054_0216e75c,
+                                                           &gScrollIndicatorBit0OamEntry,
+                                                           &gScrollIndicatorBit1OamEntry,
                                                            &gWorldMapPulseOamEntry,
                                                            &gCourseBitClearOamEntry,
                                                            &gStuckWatchOamEntry};

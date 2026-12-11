@@ -1417,7 +1417,7 @@ void MultiRoamerTrapScene::StartReflectingImage() {
     reg_G2_WINOUT = windowControl | 0x2000;
     reg_G2_WINOUT = (reg_G2_WINOUT & ~0x3f) | 0x14;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x8000;
-    data_0208b588 = 4;
+    gMainDispcntBits13to15 = 4;
 }
 
 void MultiRoamerTrapScene::AdvanceReflectingImage() {
