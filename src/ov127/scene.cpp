@@ -748,8 +748,8 @@ void ResetVramAllocators(void) {
     }
     NNS_GfdInitFrmTexVramManager(slotCount, 1);
     NNS_GfdInitFrmPlttVramManager(gPaletteFreeEnd, 1);
-    data_02085338 = (s32) AllocTextureVramKey;
-    data_02085340 = (s32) AllocPaletteVramKey;
+    gAllocTextureVramKeyFunc = (s32) AllocTextureVramKey;
+    gAllocPaletteVramKeyFunc = (s32) AllocPaletteVramKey;
     NopVramHook();
 }
 

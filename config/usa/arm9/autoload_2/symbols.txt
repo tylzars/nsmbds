@@ -1805,9 +1805,9 @@ data_0208530c kind:data(any) addr:0x0208530c
 data_02085310 kind:data(byte[17]) addr:0x02085310
 data_02085324 kind:data(any) addr:0x02085324
 data_0208532c kind:data(word[3]) addr:0x0208532c
-data_02085338 kind:data(any) addr:0x02085338
+gAllocTextureVramKeyFunc kind:data(any) addr:0x02085338
 data_0208533c kind:data(any) addr:0x0208533c
-data_02085340 kind:data(any) addr:0x02085340
+gAllocPaletteVramKeyFunc kind:data(any) addr:0x02085340
 data_02085344 kind:data(any) addr:0x02085344
 data_02085348 kind:data(any) addr:0x02085348
 data_02085350 kind:data(any) addr:0x02085350

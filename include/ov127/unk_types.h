@@ -323,7 +323,7 @@ class ContactTarget;
 extern ContactTarget *gContactTargets[];
 
 extern s32 gStartLayoutIndex;
-extern void *data_ov127_020b8654;
+extern void *gUnreadFloaterStartArgument;
 extern s32 gUsedStartRowIndices[];
 
 typedef struct FloaterParams {

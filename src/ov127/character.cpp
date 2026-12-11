@@ -93,7 +93,7 @@ AnimationFile gRollJumpAnimationFile(0xd308);
 AnimationFile gWjmpAnimationFile(0xd30f);
 AnimationFile gSdownAnimationFile(0xd30a);
 s32 gMaxFallVelocityY = -0x2400;
-s32 data_ov127_020b8784;
+s32 gUnreadResetValue;
 NNSG3dResFileHeader *gSdownAnimation;
 AnimationFile gStruggleAnimationFile(0xd30b);
 s32 gFallGravity = 0xe0;
@@ -587,5 +587,5 @@ void ResetCharactersAndSpeeds(s32 startCount, s32 startTableIndex) {
         gCharacterArray[i].StartHidden();
     }
     ResetFallMarkers(gCharacterTotal - gCharacterFallsRemaining, NULL);
-    data_ov127_020b8784 = 0;
+    gUnreadResetValue = 0;
 }

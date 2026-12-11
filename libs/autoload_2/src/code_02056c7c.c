@@ -6,13 +6,13 @@
 
 #include "autoload_3/data_0208fe9c.h"
 #include "code_02055adc.h"
-extern u32 (*data_02085338)(u32, u32);
-extern u32 (*data_02085340)(u32, u32, u32);
+extern u32 (*gAllocTextureVramKeyFunc)(u32, u32);
+extern u32 (*gAllocPaletteVramKeyFunc)(u32, u32, u32);
 
-u32 (*data_02085338)(u32, u32) = (u32(*)(u32, u32)) func_02056c84;
+u32 (*gAllocTextureVramKeyFunc)(u32, u32) = (u32(*)(u32, u32)) func_02056c84;
 s32 (*data_0208533c)(void) = func_02056c7c;
 s32 (*data_02085344)(void) = func_02056c8c;
-u32 (*data_02085340)(u32, u32, u32) = (u32(*)(u32, u32, u32)) func_02056c94;
+u32 (*gAllocPaletteVramKeyFunc)(u32, u32, u32) = (u32(*)(u32, u32, u32)) func_02056c94;
 Unk02056c7cA *data_02085348[2] = {&gFrmTexVramRanges[0], &gFrmTexVramRanges[3]};
 Unk02056c7cA *data_02085350[5] = {&gFrmTexVramRanges[4], &gFrmTexVramRanges[3], &gFrmTexVramRanges[0],
                                   &gFrmTexVramRanges[2], &gFrmTexVramRanges[1]};
@@ -206,7 +206,7 @@ void NNS_GfdInitFrmPlttVramManager(u32 szByte, u32 useAsDefault) {
     data_0208fea0.mUnk_08 = szByte;
     NNS_GfdResetFrmPlttVramState();
     if (useAsDefault != 0) {
-        data_02085340 = NNS_GfdAllocFrmPlttVram;
+        gAllocPaletteVramKeyFunc = NNS_GfdAllocFrmPlttVram;
         data_02085344 = NNS_GfdFreeFrmPlttVram;
     }
 }
@@ -319,7 +319,7 @@ void NNS_GfdInitFrmTexVramManager(u32 numBanks, u32 useAsDefault) {
     data_0208fe9c = numBanks;
     NNS_GfdResetFrmTexVramState();
     if (useAsDefault != 0) {
-        data_02085338 = NNS_GfdAllocFrmTexVram;
+        gAllocTextureVramKeyFunc = NNS_GfdAllocFrmTexVram;
         data_0208533c = func_02056d34;
     }
 }

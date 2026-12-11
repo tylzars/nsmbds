@@ -905,10 +905,10 @@ u8 *gBallImageFrameCountsByGroup[5] = {gBallMovingImageFrameCounts, gBallImageFr
                                        gBallImageFrameCountsOfGroup2, gBallRemovalImageFrameCounts,
                                        gBallMissedImageFrameCounts};
 void *gBallImageTable[48] = {
-    data_ov129_02120e80,  data_ov129_02120e78,  data_ov129_02120e70,  data_ov129_02120e68,  data_ov127_020b3148,
-    data_ov127_020b3140,  data_ov127_020b3138,  data_ov127_020b3130,  data_ov127_020b3128,  data_ov127_020b3120,
-    data_ov127_020b2fe0,  data_ov127_020b2fd8,  data_ov127_020b2fd0,  data_ov127_020b2fc8,  data_ov127_020b2fc0,
-    data_ov127_020b2fb8,  data_ov127_020b2ff0,  data_ov127_020b2ff8,  data_ov127_020b2fe8,  data_ov127_020b3008,
+    data_ov129_02120e80,  data_ov129_02120e78,  data_ov129_02120e70,  data_ov129_02120e68,  gPieceEntry4,
+    gPieceEntry5,         gPieceEntry6,         gPieceEntry7,         gPieceEntry8,         gPieceEntry9,
+    gPieceEntry10,        gPieceEntry11,        gPieceEntry12,        gPieceEntry13,        gPieceEntry14,
+    gPieceEntry15,        gPieceEntry16,        gPieceEntry17,        gPieceEntry18,        gPieceEntry19,
     gPieceImage20Entries, gPieceImage21Entries, gPieceImage22Entries, gPieceImage23Entries, data_ov129_02120fc4,
     data_ov129_021210b4,  data_ov129_02121054,  data_ov129_02120f64,  data_ov129_02120f94,  data_ov129_02120ecc,
     data_ov129_02120ed4,  data_ov129_02120eac,  data_ov129_02120ec4,  data_ov129_02120e9c,  data_ov129_02120ea4,

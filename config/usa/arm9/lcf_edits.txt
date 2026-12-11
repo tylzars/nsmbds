@@ -4654,6 +4654,6 @@ inner gWaitAnimationFileEntries 16
 inner gWalkAnimationFileEntries 16
 inner gRunAnimationFileEntries 16
 inner gJumpedAnimationFileEntries 16
-inner data_ov127_020aae68 0x2e4
+inner gKind20Chars 0x2e4
 
 alias SDK_OVERLAY_DIGEST_END OverlaySignatures 0xa3c

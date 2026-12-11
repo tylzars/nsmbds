@@ -1,16 +1,16 @@
 #include "ov127/data_ov127.h"
 
-s32 data_ov127_020b2fb8[2] = {-0x7e0fff14, -0xdff4};
-s32 data_ov127_020b2fc0[2] = {-0x7e0fff14, -0xdff0};
-s32 data_ov127_020b3008[2] = {0x41f800f8, -0xaf22};
+s32 gPieceEntry15[2] = {-0x7e0fff14, -0xdff4};
+s32 gPieceEntry14[2] = {-0x7e0fff14, -0xdff0};
+s32 gPieceEntry19[2] = {0x41f800f8, -0xaf22};
 s32 gPieceImage21Entries[2] = {-0x7e0fff10, -0xafa5};
-s32 data_ov127_020b2ff8[2] = {-0x7e0fff10, -0xff70};
-s32 data_ov127_020b2ff0[2] = {-0x7e0fff10, -0xef70};
-s32 data_ov127_020b2fe8[2] = {-0x7e0fff10, -0xdf70};
-s32 data_ov127_020b2fe0[2] = {-0x7e0fff14, -0xeff0};
-s32 data_ov127_020b2fd8[2] = {-0x7e0fff14, -0xeff4};
-s32 data_ov127_020b2fd0[2] = {-0x7e0fff14, -0xfff0};
-s32 data_ov127_020b2fc8[2] = {-0x7e0fff14, -0xfff4};
+s32 gPieceEntry17[2] = {-0x7e0fff10, -0xff70};
+s32 gPieceEntry16[2] = {-0x7e0fff10, -0xef70};
+s32 gPieceEntry18[2] = {-0x7e0fff10, -0xdf70};
+s32 gPieceEntry10[2] = {-0x7e0fff14, -0xeff0};
+s32 gPieceEntry11[2] = {-0x7e0fff14, -0xeff4};
+s32 gPieceEntry12[2] = {-0x7e0fff14, -0xfff0};
+s32 gPieceEntry13[2] = {-0x7e0fff14, -0xfff4};
 s32 gPieceImage20Entries[8] = {0x41f000f0, 0x50dc, 0x500000f0, 0x50dc, 0x61f00000, 0x50dc, 0x70000000, -0xaf24};
 s32 gPieceImage22Entries[26] = {0x1ec80ef,  0x50cf,     0x1fc00ed, 0x509a,     0x340ee,   0x501d,     0xe00fb,
                                 0x50ba,     0x31ee40ed, 0x50fa,    0xd00f5,    0x50db,    0x11e900fa, 0x50db,

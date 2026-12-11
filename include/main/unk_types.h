@@ -88,9 +88,9 @@ extern s16 gRenderedTextIndex;
 
 extern u16 gRequestedObjectId;
 
-extern s32 data_02085338;
+extern s32 gAllocTextureVramKeyFunc;
 
-extern s32 data_02085340;
+extern s32 gAllocPaletteVramKeyFunc;
 
 extern u8 data_ov000_020ca878;
 

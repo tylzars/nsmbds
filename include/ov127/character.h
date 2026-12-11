@@ -66,7 +66,7 @@ extern const StartEntry gStartTable[][3];
 extern const Vec3 gModelDrawScale;
 extern u32 gStartCount;
 extern s32 gCharacterFallsRemaining;
-extern s32 data_ov127_020b8784;
+extern s32 gUnreadResetValue;
 extern u16 gCurrentCameraIndex;
 extern NNSG3dResFileHeader **gAnimationTable[];
 

@@ -10,8 +10,8 @@
 #include "code_02051bf8.h"
 #include "code_02052340.h"
 
-extern u32 (*data_02085340)(s32 a, s32 b, s32 c);
-extern u32 (*data_02085338)(s32 a, s32 b, s32 c);
+extern u32 (*gAllocPaletteVramKeyFunc)(s32 a, s32 b, s32 c);
+extern u32 (*gAllocTextureVramKeyFunc)(s32 a, s32 b, s32 c);
 
 void SPLManager_DrawParticles(SPLManager *mgr) {
     ParticleEmitter *n;
@@ -119,11 +119,11 @@ void func_0204fd18(SPLManager *a, ParticleEmitter *b, Unk0204f4e0L *c) {
 }
 
 s32 SPLUtil_AllocTextureVRAM(s32 size, s32 is4x4) {
-    return (data_02085338(size, is4x4, 0) & 0xffff) << 3;
+    return (gAllocTextureVramKeyFunc(size, is4x4, 0) & 0xffff) << 3;
 }
 
 s32 SPLUtil_AllocPaletteVRAM(s32 size, s32 is4Pltt) {
-    return (data_02085340(size, is4Pltt, 0) & 0xffff) << 3;
+    return (gAllocPaletteVramKeyFunc(size, is4Pltt, 0) & 0xffff) << 3;
 }
 
 SPLManager *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParticles, s32 fixPolyId, u16 minPolyId,

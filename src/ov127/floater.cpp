@@ -716,7 +716,7 @@ void Floater::AdvanceDiagonalShuttleFalling() {
     }
     StartSquashOrPushOnContact();
 }
-void *data_ov127_020b8654;
+void *gUnreadFloaterStartArgument;
 s32 gIsScorePopupEnabled;
 inline const FloaterFn &Floater::GetAdvanceVShapeShuttleFunc() {
     return &Floater::AdvanceVShapeShuttle;
@@ -1329,7 +1329,7 @@ void ClearScoreAndStartFloaters(void *a, s32 layoutIndex) {
     s32 startColumn;
     s32 floaterCount = gFloaterCount;
     gStartLayoutIndex = layoutIndex;
-    data_ov127_020b8654 = a;
+    gUnreadFloaterStartArgument = a;
     gActiveFloaterCount = floaterCount;
     gScore = 0;
     for (i = 0; i < gFloaterCount; i++) {

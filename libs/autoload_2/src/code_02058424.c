@@ -75,8 +75,8 @@ void NNS_G3dMdlSetMdlPolygonModeAll(NNSG3dResMdl *mdl, u32 polyMode) {
 }
 
 extern void (*NNS_G3dSendTexSRT_FuncArray[])(Unk02059950T *a);
-extern void *(*data_02085338)(u32 a, u32 b, u32 c);
-extern void *(*data_02085340)(u32 a, u32 b, u32 c);
+extern void *(*gAllocTextureVramKeyFunc)(u32 a, u32 b, u32 c);
+extern void *(*gAllocPaletteVramKeyFunc)(u32 a, u32 b, u32 c);
 extern void (*data_02085344)(void *a);
 extern void (*data_0208533c)(void *a);
 
@@ -152,7 +152,7 @@ BOOL NNS_G3dResDefaultSetup(u32 *file) {
                 vl = NNS_G3dPlttGetRequiredSize(tex);
 
                 if (v7 != 0) {
-                    v7 = (u32) data_02085338(v7, 0, 0);
+                    v7 = (u32) gAllocTextureVramKeyFunc(v7, 0, 0);
                     if (v7 == 0) {
                         fb = 0;
                     }
@@ -160,7 +160,7 @@ BOOL NNS_G3dResDefaultSetup(u32 *file) {
                     v7 = 0;
                 }
                 if (v6 != 0) {
-                    v6 = (u32) data_02085338(v6, 1, 0);
+                    v6 = (u32) gAllocTextureVramKeyFunc(v6, 1, 0);
                     if (v6 == 0) {
                         f9 = 0;
                     }
@@ -168,7 +168,7 @@ BOOL NNS_G3dResDefaultSetup(u32 *file) {
                     v6 = 0;
                 }
                 if (vl != 0) {
-                    vl = (u32) data_02085340(vl, ((u16 *) tex)[16] & 0x8000, 0);
+                    vl = (u32) gAllocPaletteVramKeyFunc(vl, ((u16 *) tex)[16] & 0x8000, 0);
                     if (vl == 0) {
                         f8 = 0;
                     }

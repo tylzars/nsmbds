@@ -67,10 +67,10 @@ s32 gPieceZoneSceneArchiveSlots[2] = {12, 47};
 
 KindTableRecord gPieceZoneSceneRecord = {{CreatePieceZoneScene, 344, 344}, 1, 8, gPieceZoneSceneArchiveSlots};
 void *gPieceEntries[24] = {gPieceEntry0,         gPieceEntry1,         gPieceEntry2,         gPieceEntry3,
-                           data_ov127_020b3148,  data_ov127_020b3140,  data_ov127_020b3138,  data_ov127_020b3130,
-                           data_ov127_020b3128,  data_ov127_020b3120,  data_ov127_020b2fe0,  data_ov127_020b2fd8,
-                           data_ov127_020b2fd0,  data_ov127_020b2fc8,  data_ov127_020b2fc0,  data_ov127_020b2fb8,
-                           data_ov127_020b2ff0,  data_ov127_020b2ff8,  data_ov127_020b2fe8,  data_ov127_020b3008,
+                           gPieceEntry4,         gPieceEntry5,         gPieceEntry6,         gPieceEntry7,
+                           gPieceEntry8,         gPieceEntry9,         gPieceEntry10,        gPieceEntry11,
+                           gPieceEntry12,        gPieceEntry13,        gPieceEntry14,        gPieceEntry15,
+                           gPieceEntry16,        gPieceEntry17,        gPieceEntry18,        gPieceEntry19,
                            gPieceImage20Entries, gPieceImage21Entries, gPieceImage22Entries, gPieceImage23Entries};
 
 Process *CreatePieceZoneScene(void) {
