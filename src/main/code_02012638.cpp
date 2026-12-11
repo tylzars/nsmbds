@@ -303,7 +303,7 @@ void ResetSoundStateSeqCountAndGroupId(void) {
 }
 
 void ResetSoundState(void) {
-    data_02088b84 = 0;
+    gUnreadClearedBySoundReset = 0;
     gRememberedSeqId = -1;
     gIsSlotSeqLoaded = 0;
     gIsSlotSeqLoadPending = 1;

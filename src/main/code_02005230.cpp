@@ -178,7 +178,7 @@ void ResetIrqQueuesAndSetWakeHandler(void) {
     gIrqCountThreadQueue.mTail = NULL;
     gIrqCountThreadQueue.mHead = NULL;
     OS_SetIrqFunction(1, (void (*)(u32)) IrqWakeThreads);
-    data_02085998 = 1;
+    gUnreadSetWithIrqFunction = 1;
 }
 
 void SetIrqWakeThreadsHandler(void) {
@@ -221,7 +221,7 @@ void ResetIrqQueuesAndSetCountHandler(void) {
     gIrqCountThreadQueue.mTail = NULL;
     gIrqCountThreadQueue.mHead = NULL;
     OS_SetIrqFunction(1, (void (*)(u32)) CountIrqWakeThreadsUpdateSceneHooks);
-    data_02085998 = 1;
+    gUnreadSetWithIrqFunction = 1;
 }
 
 void SetIrqCount(s32 irqCount) {

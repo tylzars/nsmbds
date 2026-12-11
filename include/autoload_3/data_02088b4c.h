@@ -4,7 +4,7 @@
 
 extern u16 gTempoRatio;
 extern u16 gForcedSeqStartCount;
-extern u32 data_02088b84;
+extern u32 gUnreadClearedBySoundReset;
 extern s32 gEndRequestedSoundId;
 extern s32 gSoundRequest;
 extern s32 gLastSoundRequest;

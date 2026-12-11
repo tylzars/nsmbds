@@ -22,7 +22,7 @@ extern "C" {
 extern u8 data_020391e8[];
 extern u16 gAngleByRatioTable[];
 extern s32 gElapsedFrames;
-extern s32 data_0208b66c;
+extern s32 gUnreadClearedWithElapsedFrames;
 
 s32 _fflt(s32 a);
 s32 _fls(s32 a, s32 b);

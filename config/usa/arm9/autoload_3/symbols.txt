@@ -18,7 +18,7 @@ gSavedBottomBacklight kind:bss addr:0x02085988
 gStartupUnreadValue kind:bss addr:0x0208598c
 gMainFunctionIndex kind:bss addr:0x02085990
 gStartupScreenValue kind:bss(size=0x4) addr:0x02085994
-data_02085998 kind:bss(size=0x1) addr:0x02085998
+gUnreadSetWithIrqFunction kind:bss(size=0x1) addr:0x02085998
 gSuspendedUntilIrqCount kind:bss(size=0x1) addr:0x0208599c
 gIrqCount kind:bss addr:0x020859a0
 gIrqCountCallback kind:bss addr:0x020859a4
@@ -241,7 +241,7 @@ gIsSlotSeqLoadPending kind:bss addr:0x02088b74
 gIsSeqResumeAllowed kind:bss addr:0x02088b78
 gSeqResumeTimer kind:bss addr:0x02088b7c
 gLastSoundRequest kind:bss addr:0x02088b80
-data_02088b84 kind:bss addr:0x02088b84
+gUnreadClearedBySoundReset kind:bss addr:0x02088b84
 gEndRequestedSoundId kind:bss addr:0x02088b88
 gIsSoundRequestSkippedForSlot kind:bss addr:0x02088b8c
 gSeqVariables kind:bss addr:0x02088b94
@@ -425,8 +425,8 @@ gEndFade kind:bss addr:0x0208b640
 @1490 kind:bss addr:0x0208b64c local
 gObjectFade kind:bss(size=0x10) addr:0x0208b658
 gElapsedFrames kind:bss addr:0x0208b668
-data_0208b66c kind:bss addr:0x0208b66c
-data_0208b670 kind:bss addr:0x0208b670
+gUnreadClearedWithElapsedFrames kind:bss addr:0x0208b66c
+gUnusedPointOneOne kind:bss addr:0x0208b670
 gZeroPoint kind:bss addr:0x0208b674
 @1109 kind:bss addr:0x0208b678 local
 @1110 kind:bss(size=0xc) addr:0x0208b684 local
@@ -447,7 +447,7 @@ gAllocHook kind:bss addr:0x0208b738
 @816 kind:bss addr:0x0208b73c local
 gZeroVector kind:bss(size=0x10) addr:0x0208b748
 @888 kind:bss addr:0x0208b758 local
-data_0208b764 kind:bss(size=0xc) addr:0x0208b764
+gUnusedZeroPlaneVector kind:bss(size=0xc) addr:0x0208b764
 @444 kind:bss addr:0x0208b770 local
 gZeroRotation kind:bss addr:0x0208b77c
 data_0208b788 kind:bss(size=0x2) addr:0x0208b788

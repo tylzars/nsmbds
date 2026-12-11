@@ -211,7 +211,7 @@ s16 Unk0204d82c::AdvanceEntries(s32 advanceAll) {
                 break;
             }
             mUnk_06++;
-            mUnk_12 = 0;
+            mUnreadClearedAfterEntry = 0;
         } while (advanceAll != 0 && mUnk_08[(s64) mUnk_06] != 0);
     }
     return mUnk_04;

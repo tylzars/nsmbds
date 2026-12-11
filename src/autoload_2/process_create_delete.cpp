@@ -22,6 +22,8 @@
 
 #include "autoload_3/data_0208fae0.h"
 #include "autoload_3/data_0208fb98.h"
+// Heap.mStart bit 0x10: when set, 16 bytes are allocated before the create call, otherwise after it.
+#define START_ALLOC_BEFORE_CREATE_BIT 0x10
 
 void (*gReleaseKindOverlaysHook)(u16 a);
 u8 gCreatingObjectStep;
@@ -53,9 +55,9 @@ inline ProcessVoidS32ArgFn Process::ProcessDeleteResultFunc() {
 }
 
 static inline s32 TryCreateModelsOrLocateTextureInHeap(Process *process, Heap *heap) {
-    s32 createResult;
+    BOOL createResult;
     Heap *previousHeap;
-    u32 heapStartBit = heap->mStart & 0x10;
+    u32 heapStartBit = heap->mStart & START_ALLOC_BEFORE_CREATE_BIT;
 
     if (heapStartBit != 0) {
         AllocFromHeapEx(heap, 16, 16);
@@ -65,7 +67,7 @@ static inline s32 TryCreateModelsOrLocateTextureInHeap(Process *process, Heap *h
     SetCurrentHeap(previousHeap);
     if (heapStartBit == 0) {
         if (AllocFromHeapEx(heap, 16, 16) == NULL) {
-            createResult = 0;
+            createResult = FALSE;
         }
     }
     return createResult;
@@ -134,11 +136,11 @@ s32 Process::Release() {
     return 1;
 }
 
-s32 Process::TryPassDeleteGate() {
+BOOL Process::TryPassDeleteGate() {
     if (mUnk_54 != NULL && mUnk_54->AdvanceIfState1ThenIsNotState1() == 0 || mLinks.mFirstChild != NULL) {
-        return 0;
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
 void Process::ProcessDeleteResult(s32 state) {
@@ -196,7 +198,7 @@ BOOL Process::TryCreateFittedHeap(u32 size, Heap *parentHeap) {
     if (size != 0) {
         trialHeap = CreateFrameHeapEx(size, parentHeap, 32);
         if (trialHeap != NULL) {
-            t = trialHeap->mStart & 0x10;
+            t = trialHeap->mStart & START_ALLOC_BEFORE_CREATE_BIT;
             if (t != 0) {
                 AllocFromHeapEx(trialHeap, 16, 16);
             }
@@ -225,7 +227,7 @@ BOOL Process::TryCreateFittedHeap(u32 size, Heap *parentHeap) {
     if (trialHeap == NULL) {
         trialHeap = CreateFrameHeapEx(-1, parentHeap, 32);
         size = trialHeap->mStart;
-        size &= 0x10;
+        size &= START_ALLOC_BEFORE_CREATE_BIT;
         if (size != 0) {
             AllocFromHeapEx(trialHeap, 16, 16);
         }
@@ -285,7 +287,7 @@ BOOL Process::TryCreateFittedHeap(u32 size, Heap *parentHeap) {
 
 BOOL Process::TryCreateExactHeap(u32 size, Heap *parentHeap) {
     Heap *newHeap;
-    s32 hookResult;
+    BOOL hookResult;
 
     if (mHeap != NULL) {
         return TRUE;

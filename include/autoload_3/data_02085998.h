@@ -12,7 +12,7 @@ typedef struct SubBgScrollRequests {
 
 extern u8 gSuspendedUntilIrqCount;
 extern s32 gIrqCount;
-extern u8 data_02085998;
+extern u8 gUnreadSetWithIrqFunction;
 extern void (*gIrqCountCallback)(void);
 extern OSThreadQueue gIrqCountThreadQueue;
 extern OSThreadQueue gNextIrqThreadQueue;

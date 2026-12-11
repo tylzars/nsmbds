@@ -65,7 +65,7 @@ s16 ComputeAngleToPointXZ(Vector *startPoint, Vector *endPoint) {
 
 void ClearElapsedFramesAndWord(void) {
     gElapsedFrames = 0;
-    data_0208b66c = 0;
+    gUnreadClearedWithElapsedFrames = 0;
 }
 
 s16 ComputeAngleFromComponents(s32 firstComponent, s32 secondComponent) {
@@ -351,15 +351,15 @@ s32 ComputeAbsoluteAngleDifference(s32 angle, s32 otherAngle) {
 
 BOOL IsValueBetweenInclusive(s32 value, s32 firstEnd, s32 secondEnd) {
     if (firstEnd < secondEnd) {
-        BOOL isBetween = 0;
+        BOOL isBetween = FALSE;
         if ((value >= firstEnd && value <= secondEnd) != 0) {
-            isBetween = 1;
+            isBetween = TRUE;
         }
         return isBetween;
     } else {
-        BOOL isBetween = 0;
+        BOOL isBetween = FALSE;
         if ((value >= secondEnd && value <= firstEnd) != 0) {
-            isBetween = 1;
+            isBetween = TRUE;
         }
         return isBetween;
     }
@@ -605,5 +605,5 @@ u16 gAngleByRatioTable[1026] = {
     0x1f65, 0x1f6a, 0x1f6f, 0x1f75, 0x1f7a, 0x1f7f, 0x1f84, 0x1f8a, 0x1f8f, 0x1f94, 0x1f99, 0x1f9e, 0x1fa4, 0x1fa9,
     0x1fae, 0x1fb3, 0x1fb8, 0x1fbd, 0x1fc3, 0x1fc8, 0x1fcd, 0x1fd2, 0x1fd7, 0x1fdc, 0x1fe1, 0x1fe6, 0x1fec, 0x1ff1,
     0x1ff6, 0x1ffb, 0x2000, 0x0};
-s32 data_0208b66c;
-S16PointXY data_0208b670(1, 1);
+s32 gUnreadClearedWithElapsedFrames;
+S16PointXY gUnusedPointOneOne(1, 1);

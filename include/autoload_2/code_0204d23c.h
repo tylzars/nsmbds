@@ -163,7 +163,7 @@ public:
     /* 06 */ s16 mUnk_06;
     /* 08 */ s32 *mUnk_08;
     /* 0c */ u8 mUnk_0c[6];
-    /* 12 */ s16 mUnk_12;
+    /* 12 */ s16 mUnreadClearedAfterEntry;
 };
 
 void UpdateObjectLists(void);

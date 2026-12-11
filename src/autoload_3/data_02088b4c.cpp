@@ -2,7 +2,7 @@
 
 u16 gTempoRatio;
 u16 gForcedSeqStartCount;
-u32 data_02088b84;
+u32 gUnreadClearedBySoundReset;
 s32 gEndRequestedSoundId;
 s32 gSoundRequest;
 s32 gLastSoundRequest;

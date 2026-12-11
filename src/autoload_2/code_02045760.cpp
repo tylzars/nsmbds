@@ -220,4 +220,4 @@ void Vector::RotateXZ(s32 angle) {
     this->z = MUL_FIXED12_ROUNDED(cs, z) - MUL_FIXED12_ROUNDED(sn, x);
 }
 
-PlaneVector data_0208b764(0, 0);
+PlaneVector gUnusedZeroPlaneVector(0, 0);

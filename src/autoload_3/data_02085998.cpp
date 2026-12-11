@@ -3,7 +3,7 @@
 
 u8 gSuspendedUntilIrqCount;
 s32 gIrqCount;
-u8 data_02085998;
+u8 gUnreadSetWithIrqFunction;
 void (*gIrqCountCallback)(void);
 OSThreadQueue gIrqCountThreadQueue;
 OSThreadQueue gNextIrqThreadQueue;
