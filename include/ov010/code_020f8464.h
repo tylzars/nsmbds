@@ -56,7 +56,7 @@ struct Shake {
 extern const ChainParams gChainParams[4];
 extern const ChainParams gDefaultChainParams[2];
 extern const u32 gNinePartQuadFileIds[5];
-extern const u32 data_ov010_0212267c[];
+extern const u32 gAngleYByFacing[];
 extern u32 gShakePresets[10][6];
 extern Shake gShakes[2];
 

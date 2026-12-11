@@ -474,7 +474,7 @@ extern s32 gSegmentImage7Entries1[];
 extern s32 gSegmentImage7Entries[];
 extern s32 *gSegmentImageEntryTable[];
 
-extern void *data_ov127_020b3ee4[];
+extern void *gCloudOamEntriesByImageIndex[];
 extern s32 data_ov127_020b3eec[];
 extern s32 data_ov127_020b3ef4[];
 extern s32 gOamEntryOfImageIndex2[];
@@ -864,5 +864,5 @@ extern s32 gMarkerTable3Entries[];
 extern s32 gMarkerTable2Entries[];
 extern s32 gMarkerTable0Entries[];
 extern s32 gMarkerTable1Entries[];
-extern void *data_ov127_020b6ef0[];
-extern u8 data_ov127_020b6f04[];
+extern void *gMarkerEntryTables[];
+extern u8 gMicLimitLevel[];

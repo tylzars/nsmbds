@@ -13,7 +13,7 @@ extern s32 gPosXClampLimit;
 // gCourseEndFlags: bits 0 and 1; while either is set CourseScene runs its course-end state.
 #define COURSE_END_SLOT_BITS 3
 // gCourseEndFlags bit 0: the Defeat steps, TileClearSwitch::AdvanceContactThenEnterClear and KoopaNew::SetupDefeat set
-// it right after data_ov000_020ca298 = 0.
+// it right after gSharedSlotIndex = 0.
 #define COURSE_END_SLOT0_BIT 1
 extern u32 gCourseEndFlags;
 // gCourseSceneFlags bit: StartMirrorTransitionIfChanged sets it, CourseScene clears it and sets bits 0x2e of

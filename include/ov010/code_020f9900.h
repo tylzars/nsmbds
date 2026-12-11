@@ -38,7 +38,7 @@ struct DirectionFactors {
 extern DirectionFactors gShakeDirections[];
 extern PathEntry gPathEntries[];
 extern u8 gUseZoomClamp[];
-extern u8 data_ov010_0212ae40[];
+extern u8 gUnreadSlotZoom[];
 extern u8 gFollowLatch[];
 extern s32 gZoomFrameCount[];
 extern s32 gFollowX[];

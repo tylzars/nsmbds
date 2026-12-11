@@ -120,7 +120,7 @@ BOOL PotKoopaJr::AdvanceTiltBonesUntilPlayerNear(s32 funcArgument) {
                 if ((nearestPlayerPtr->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                     nearestPlayerPtr->mUnk_784 = nearestPlayerPtr->mUnk_784 | 1;
                     nearestPlayerPtr->StartGoalJumpSurpriseOrFacingZero(1);
-                    data_ov000_020ca880 = data_ov000_020ca880 | 1;
+                    gCourseGateFlags = gCourseGateFlags | 1;
                     StopSeqAndClearRequest(30);
                     gTimeRemainingGateFlags = gTimeRemainingGateFlags | 0x10;
                     gCourseSceneFlags = gCourseSceneFlags | COURSE_SCENE_FLAG_COUNTER_OFFSET;

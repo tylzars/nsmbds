@@ -169,8 +169,8 @@ void Gorem::RemoveAllHeads() {
     s32 baseHeight = mNodePos.y - 0x8000 + mHeadOffsetY;
     while (headCount != 0) {
         s32 stackOffset = headCount << 12;
-        AddBreakTransientAndScore(mPos.x - 0x8000, baseHeight + MUL_FIXED12_ROUNDED(stackOffset, 0x10000), 2,
-                                  1, 0, mOwnerSlot, 0);
+        AddBreakTransientAndScore(mPos.x - 0x8000, baseHeight + MUL_FIXED12_ROUNDED(stackOffset, 0x10000), 2, 1, 0,
+                                  mOwnerSlot, 0);
         headCount--;
     }
     mHeadsRemaining = 0;
@@ -391,7 +391,7 @@ BOOL Gorem::IsPlayerContactRecent() {
 
 BOOL Gorem::TryBoostOnContact(s32 applyBoost) {
     if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
-        if (data_02088b94[2] > 0) {
+        if (gSeqVariables[2] > 0) {
             if (applyBoost != 0) {
                 GoremFn *entry = mCurrentFuncEntry;
                 BOOL isFirstEntry = entry == &gUntilPlayerNearFuncEntry;

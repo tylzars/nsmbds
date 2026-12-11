@@ -378,7 +378,7 @@ s32 MultiMissileScene::DrawObject() {
             DrawNumberByDivision(0xe4, 8, mPlayers[gOwnParticipantIndex].mAmmoCount, 0, 0, 2, 0);
             DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[1], 0xd5, 8, NULL);
             HalfScaleMatrix halfScaleMatrix = gHalfScaleMatrix;
-            DrawMatrixEntryOnLowerAsIs(data_ov129_0211e988.mFirstEntries, 0xc5, 8, &halfScaleMatrix);
+            DrawMatrixEntryOnLowerAsIs(gEntryListPair.mFirstEntries, 0xc5, 8, &halfScaleMatrix);
         }
     }
     DrawNumberByDivision(20, 18, mSecondsRemaining, 1, 0, 0, 0);
@@ -1828,7 +1828,7 @@ void TeamScore::DrawIconsAndScore() {
     for (s32 i = 0; i < 4; i++) {
         if (mPlayerMask & 1 << i && gParticipantFlags[i] & 2) {
             if (shownCount > 0) {
-                DrawEntriesOnBoth(data_ov127_020b6ef0[4], iconColumn, iconRow, -1, -1);
+                DrawEntriesOnBoth(gMarkerEntryTables[4], iconColumn, iconRow, -1, -1);
                 iconColumn += 22;
             }
             DrawEntryByIndex(i, iconColumn, iconRow, -1, -1);
@@ -1946,7 +1946,7 @@ BOOL TeamRoulette::TryDrawTeamLineup() {
             if (localTeamBit != teamBit) {
                 s32 secondTeamRow = (mPos.mY >> 12) - 32;
                 if (secondTeamCount > 0) {
-                    DrawEntriesOnLower(data_ov127_020b6ef0[4], secondTeamColumn, secondTeamRow, -1, -1);
+                    DrawEntriesOnLower(gMarkerEntryTables[4], secondTeamColumn, secondTeamRow, -1, -1);
                     secondTeamColumn += 22;
                 }
                 DrawEntryByIndex(i, secondTeamColumn, secondTeamRow, k, -1);
@@ -1958,7 +1958,7 @@ BOOL TeamRoulette::TryDrawTeamLineup() {
                 }
                 s32 firstTeamRow = (mPos.mY >> 12) + 32;
                 if (firstTeamCount > 0) {
-                    DrawEntriesOnLower(data_ov127_020b6ef0[4], firstTeamColumn, firstTeamRow, -1, -1);
+                    DrawEntriesOnLower(gMarkerEntryTables[4], firstTeamColumn, firstTeamRow, -1, -1);
                     firstTeamColumn += 22;
                 }
                 DrawEntryByIndex(i, firstTeamColumn, firstTeamRow, m, -1);

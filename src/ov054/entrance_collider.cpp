@@ -39,7 +39,7 @@ void EntranceCollider::StartEntrance(SlotPlayer *slotPlayer) {
     SetFlatItemIndexAndEntryId(mEntryId, mItemHandle);
     if (mOverridesTransitionShape != 0) {
         gScreenTransitionHolder.mScreenTransition.mShapeIndex[slotPlayer->mOwnerSlot] = 8;
-        data_0208b098[slotPlayer->mOwnerSlot] = data_0208b098[slotPlayer->mOwnerSlot] | 2;
+        gSlotFlags[slotPlayer->mOwnerSlot] = gSlotFlags[slotPlayer->mOwnerSlot] | 2;
     }
     if (mItemHandle != 0) {
         StopSeqAndRequestEntryFadeOut();

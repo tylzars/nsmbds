@@ -56,7 +56,7 @@ s32 PlainEntryPickScreen::Release() {
         UnloadArchiveSlot(20);
         UnloadUnloadableArchiveSlotList();
     }
-    data_ov130_021395e8 = 0;
+    gUnreadIsPopupScreenSaved = 0;
     return 1;
 }
 
@@ -767,13 +767,13 @@ void BgScrollPopupMenu::HideSubScreenMessage() {
 void PlainEntryPickPopupMenu::SaveScreenState() {
     BgScrollPopupMenu::SaveScreenState();
     gBgVBlankWriter.RequestVBlankWrite(BG_VBLANK_WRITE_SAVE_PALETTES_AND_CONTROL);
-    data_ov130_021395e8 = 1;
+    gUnreadIsPopupScreenSaved = 1;
 }
 
 BOOL PlainEntryPickPopupMenu::TryRestoreScreenState(s32 menuState) {
     BgScrollPopupMenu::TryRestoreScreenState(menuState);
     gBgVBlankWriter.RequestVBlankWrite(BG_VBLANK_WRITE_UPLOAD_PALETTES_AND_RESTORE_CONTROL);
-    data_ov130_021395e8 = 0;
+    gUnreadIsPopupScreenSaved = 0;
     return TRUE;
 }
 

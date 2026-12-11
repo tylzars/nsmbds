@@ -1506,7 +1506,7 @@ void MultiDropBinScene::EnableTouchMarkers() {
 void MultiDropBinScene::DrawTouchMarkers() {
     for (s32 i = 0; i < 4; i++) {
         if (mTouchMarkers[i].mIsShown != 0 && i != gOwnParticipantIndex) {
-            DrawEntriesOnLower(data_ov127_020b6ef0[i], mTouchMarkers[i].mPosX, mTouchMarkers[i].mPosY, -1, -1);
+            DrawEntriesOnLower(gMarkerEntryTables[i], mTouchMarkers[i].mPosX, mTouchMarkers[i].mPosY, -1, -1);
         }
     }
 }

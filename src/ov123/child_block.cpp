@@ -406,7 +406,7 @@ void ChildBlock::ProcessPendingChoiceAndCode() {
         mParent->mChildMask |= 1 << mChildIndex;
         mIsAlternateImage = TRUE;
         gSubBg3ScreenIndex = mChildIndex | 0x80;
-        data_02085acc |= 0x10;
+        gSceneStateFlags |= 0x10;
     }
     if (mPendingCode == 0) {
         return;

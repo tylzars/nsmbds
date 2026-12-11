@@ -87,7 +87,7 @@ void CourseScene::DrawCounters() {
         AddMainOamEntriesAtEntryPos(10, gLinkSessionCounterEntries, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
         return;
     }
-    if (!(data_02085acc & 0x20)) {
+    if (!(gSceneStateFlags & 0x20)) {
         if (gCourseSceneFlags & COURSE_SCENE_FLAG_COUNTER_OFFSET) {
             if (mCounterOffset > -20) {
                 mCounterOffset -= 2;
@@ -142,7 +142,7 @@ void CourseScene::RefreshCounterDigits() {
         WriteDecimalDigitTiles(gLinkSessionCounterEntries, gFileTableSlot8Tables0, coinCount, 1, 0);
         return;
     }
-    if (!(data_02085acc & 0x20)) {
+    if (!(gSceneStateFlags & 0x20)) {
         s32 seconds = (gTimeRemaining + 0xfff) >> 12;
         WriteDecimalDigitTiles(gCoinDigitEntries, gCounterDigitEntryLists, coinCount, 2, 0);
         WriteDecimalDigitTiles(gSecondsDigitEntries, gCounterDigitEntryLists, seconds, 3, 0);
@@ -181,7 +181,7 @@ CourseScene::CourseScene() {
 }
 
 s32 CourseScene::TryInitOnCreate() {
-    data_ov000_020ca86c = 0;
+    gIsChorotankIntroActive = 0;
     if (mWorkAreaReady == 0) {
         gCourseSceneFlags = 0;
         BOOL isLinkSession = gLinkSessionKind != 0;
@@ -251,8 +251,8 @@ void InitMainScreenVram(void) {
     NNS_GfdInitFrmPlttVramManager(0x10000, 1);
     gFadeOutRequestedSlotBits = 0;
     ResetPointValues();
-    data_ov000_020ca894 = 0;
-    data_02085e0c = 0;
+    gUnreadEntranceSlotMask = 0;
+    gIsAlternateFileSlotsActive = 0;
 }
 
 void LoadCourseTablesAndPathsIfLinked(void) {
@@ -271,7 +271,7 @@ BOOL CourseScene::TryCreateModelsOrLocateTexture() {
 
 s32 CourseScene::Release() {
     if (gIsObjectRequestLocked != 0) {
-        data_02085a20 = 2;
+        gObjectRequestBits = 2;
     }
     gExecuteBlockedMask = 0;
     gDrawBlockedMask = 0;
@@ -287,7 +287,7 @@ s32 CourseScene::Release() {
     gFrameHook = NULL;
     reg_GX_POWCNT |= 0x8000;
     StopAllSeqArcSlots(0);
-    if ((u8) (data_02085a20 & 2)) {
+    if ((u8) (gObjectRequestBits & 2)) {
         StopSeqAndClearRequest(0);
     }
     NopReleaseG3d();
@@ -311,7 +311,7 @@ s32 CourseScene::Release() {
     } else {
         ReleaseFilesAndCombineCourseBits();
         if (mUnk_6410 != gSaveCache.mUnk_38) {
-            data_02085acc |= 0x10;
+            gSceneStateFlags |= 0x10;
         }
     }
     StopSubBgScrollWrites();
@@ -331,7 +331,7 @@ s32 CourseScene::DrawObject() {
     RefreshZoomAndFourMatrices();
     DrawEmitterManagers();
     ((SubScreen *) &mSubScreen)->DrawSubScreen();
-    data_02085a38 = 0;
+    gUnreadCoinBits = 0;
     (this->*gCourseSceneDrawHandlers[mState])();
     GetCurrentSlotObject();
     DrawProjectilePool();
@@ -462,7 +462,7 @@ void CourseScene::AdvanceActiveState() {
                             gTimeRemaining -= 0x5c;
                             if (gTimeRemaining <= 0) {
                                 gTimeRemaining = 0;
-                                data_ov000_020ca880 |= 4;
+                                gCourseGateFlags |= 4;
                             } else if (((gTimeRemaining + 0xfff) >> 12) <= 100) {
                                 if (gTempoRatio != 0x166) {
                                     TrySetTempoRatio(0x166);
@@ -475,7 +475,7 @@ void CourseScene::AdvanceActiveState() {
             }
             AdvanceEntryObjects();
             {
-                BOOL g = data_ov000_020ca880 == 0;
+                BOOL g = gCourseGateFlags == 0;
                 if (g) {
                     if (gTileMapView->UpdateStuckWatch()) {
                         gMenuChoiceIndex = 1;
@@ -578,7 +578,7 @@ void CourseScene::AdvanceActiveState() {
     }
 end:
     if ((gSlotPressedBits[0] & 4) || (gSlotPressedBits[1] & 4)) {
-        data_02085a80 ^= 1;
+        gUnreadPressToggle ^= 1;
     }
 }
 
@@ -836,13 +836,13 @@ void CourseScene::AdvanceCourseEndState() {
         gCourseEndFlags &= ~0x20;
         gCourseEndFlags |= 0x8000;
         mStep = 0x25;
-        StartZoomChange(zoomTarget, 0x25, data_ov000_020ca298, 0);
+        StartZoomChange(zoomTarget, 0x25, gSharedSlotIndex, 0);
     }
     if (gCourseEndFlags & 0x8000) {
         scrollStep = MUL_FIXED12_ROUNDED(scrollStep, 0x800);
-        s32 scrollOffset = gVerticalScrollOffsets[data_ov000_020ca298];
+        s32 scrollOffset = gVerticalScrollOffsets[gSharedSlotIndex];
         scrollOffset -= scrollStep;
-        gVerticalScrollOffsets[data_ov000_020ca298] = scrollOffset;
+        gVerticalScrollOffsets[gSharedSlotIndex] = scrollOffset;
         mStep -= 1;
         if (mStep == 0) {
             gCourseEndFlags &= ~0x8000;
@@ -902,22 +902,22 @@ void RequestFadeOutByFlags(u32 flags) {
         fadeArgument = gWorldMapCreationValue | 0x100;
         flagWordIndex = fadeArgument & 0xf;
         if (flags & 2) {
-            data_02085acc |= 2;
+            gSceneStateFlags |= 2;
         } else if (flags & 1) {
             SetCurrentCourseFirstEntryFlags();
-            if (!(data_02085acc & 0x20)) {
+            if (!(gSceneStateFlags & 0x20)) {
                 ResetRememberedGameState();
                 gIsRememberedGameStateSet = 0;
             }
             if (flags & 8) {
                 fadeArgument |= 0x2000;
-                data_02085acc &= ~4;
+                gSceneStateFlags &= ~4;
                 if (!(u16) (gSaveCache.mWorldFlags.mWords[flagWordIndex] & WORLD_FLAG_MAP_ENTERED)) {
                     fadeArgument |= 0x1000;
                 }
             }
         } else if (flags & 4) {
-            data_02085acc |= 8;
+            gSceneStateFlags |= 8;
         }
         if (gSaveCache.mWorldIndex == 7 && (u16) (gCourseNodeBits & 0x10) && (flags & 1)) {
             gSaveCache.mWorldFlags.mWords[7] = gSaveCache.mWorldFlags.mWords[7] | WORLD_FLAG_SET_WITH_SCENE_REQUEST;
@@ -935,11 +935,11 @@ void RequestFadeOutAndEnableSubScreen(s32 objectId, u32 objectArgument) {
     gSleepFlags |= 0x80;
     RequestObjectAndFadeOut(objectId, objectArgument);
     if (objectId == 3 || objectId == 5) {
-        data_02085a20 = 0;
+        gObjectRequestBits = 0;
         return;
     }
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
-    data_02085a20 = 2;
+    gObjectRequestBits = 2;
 }
 
 void RunCallbacksAndSavePaletteState(void) {
@@ -947,7 +947,7 @@ void RunCallbacksAndSavePaletteState(void) {
     s32 i;
 
     GetHeapAllocatableSizeWordAligned(gMainHeap);
-    data_02085e0c = 0;
+    gIsAlternateFileSlotsActive = 0;
     entryIdPtr = gCommonLoadEntryIds;
     for (i = 0; i < 2; i++) {
         for (;; entryIdPtr++) {
@@ -979,7 +979,7 @@ void RestoreFramePaletteVramState(void) {
 }
 
 void RunObjectKindLoadFuncsAndSetFlag(void) {
-    data_02085e0c = 1;
+    gIsAlternateFileSlotsActive = 1;
     GetHeapAllocatableSizeWordAligned(gMainHeap);
     RunObjectKindLoadFuncs();
     GetHeapAllocatableSizeWordAligned(gMainHeap);
@@ -1113,7 +1113,7 @@ ChoicePanel gChoicePanel;
 u8 gMenuChoiceIndex;
 u8 gMenuOpen;
 u8 gMenuCursorRow;
-u8 data_ov000_020ca86c;
+u8 gIsChorotankIntroActive;
 u32 gShakeNudgeRectMask;
 StartEntrySetup gStartEntrySetup;
 Vector gSlotEntryPositions[2];
@@ -1146,7 +1146,7 @@ CourseSceneFn gCourseSceneDrawHandlers[4] = {
     &CourseScene::DrawPauseMenu,
     &CourseScene::NopStateHandler,
 };
-u8 data_ov000_020ca880;
+u8 gCourseGateFlags;
 u8 gMenuIsPagePreselected;
 u32 gCourseSceneFlags;
 s32 gTimeRemaining;
@@ -1158,7 +1158,7 @@ CourseSceneFn gCourseSceneAdvanceHandlers[4] = {
 };
 Unk020a3a0c data_ov000_020c6d28 = {CreateCourseScene, 3, 0xa};
 u8 gFadeOutRequestedSlotBits;
-u8 data_ov000_020ca894;
+u8 gUnreadEntranceSlotMask;
 u8 data_ov000_020ca878;
 u8 gMenuPage;
 u8 gFingerTargetActive;

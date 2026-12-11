@@ -70,7 +70,7 @@ s32 SaveResetScene::TryInitOnCreate() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
-    data_02085e0c = 0;
+    gIsAlternateFileSlotsActive = 0;
     ClearFileTableLoadedFlags();
     gObjVramLoadOffset = 0;
     LoadFileTableToObjVramOnce(0);
@@ -120,7 +120,7 @@ s32 SaveResetScene::TryInitOnCreate() {
     }
     StartSoundId(SE_SYS_WARNING, NULL);
     gScreenTransitionHolder.mScreenTransition.DisableSubScreenBothSlots();
-    data_02088f30 = 0;
+    gIsEndFadeBitsActionEnabled = 0;
     return 1;
 }
 
@@ -128,7 +128,7 @@ s32 SaveResetScene::Release() {
     FreeBlockIfNotNull(mMessages);
     ReleaseAllSlotFilesInBothSets();
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
-    data_02088f30 = 1;
+    gIsEndFadeBitsActionEnabled = 1;
     return 1;
 }
 

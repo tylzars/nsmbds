@@ -50,11 +50,11 @@ void ReleaseFilesAndCombineCourseBits(void) {
     NopCourseScene();
     LoadOrReleaseOverlaysByRowValues((u8 *) gCourseTables[13], 0);
     ReleaseAllSlotFiles(gAlternateFileSlots, 0x80);
-    if ((u8) (data_02085a20 & 2) != 0) {
+    if ((u8) (gObjectRequestBits & 2) != 0) {
         ReleaseAllSlotFiles(gFileSlots, 0x80);
     }
     SetIrqWakeThreadsHandler();
-    if ((data_02085acc & 4) == 0) {
+    if ((gSceneStateFlags & 4) == 0) {
         return;
     }
     CombineCourseLowBits(gSaveCache.mWorldIndex, (u8) gSaveCache.mCourseIndex, gPendingCourseLowBits);

@@ -873,7 +873,7 @@ void SettingsScreen::StartGameWithLives() {
                                 0, 0, -1);
     gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
-    data_02085a58 = 0;
+    gUnreadClearedBySlotReset = 0;
     StopSeqAndClearRequest(0x1e);
 }
 
@@ -1234,7 +1234,7 @@ void SettingsScreen::CopySubBgPaletteColors() {
 }
 
 void InitMainScreenLoadOverlaysAndFiles(void) {
-    data_02085acc = 0;
+    gSceneStateFlags = 0;
     InitMainScreenVram();
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV022_ID);
     LoadOverlayOrHalt((u32) SDK_OVERLAY_OV032_ID);

@@ -40,12 +40,12 @@ static inline BOOL func_ov052_02152cbc_inline(s32 value) {
 }
 
 void CourseScene::InitUpperFileIdSetup() {
-    data_02085e0c = 1;
+    gIsAlternateFileSlotsActive = 1;
     u32 params = mCreationParam;
     s32 flatIndex = ((u16 *) &params)[1];
     ClearCoinPositionsWrapper();
     gTileMapView->SetGraphicsModeAndBgControl();
-    if (data_02085a5c != 0) {
+    if (gIsChildCreatePending != 0) {
         flatIndex = FillSubgroupTableAndFindRemembered(flatIndex);
     }
     if (flatIndex != gCurrentFlatItemIndex) {
@@ -60,7 +60,7 @@ void CourseScene::InitUpperFileIdSetup() {
     slotEntryIds[1] = ((u8 *) &params)[1];
     slotEntryIds[0] = slotEntryIds[1];
     Vector viewCenterPos;
-    data_02085a80 = 0;
+    gUnreadPressToggle = 0;
     s32 targetZoom;
     s32 objectSlot;
     s32 initialZoom;
@@ -85,14 +85,14 @@ void CourseScene::InitUpperFileIdSetup() {
     gVerticalScrollOffsets[0] = 0;
     gVerticalScrollOffsets[1] = 0;
     ResetSoundState();
-    ClearFlagRangesAndStoreCourseValue(data_02085a5c);
+    ClearFlagRangesAndStoreCourseValue(gIsChildCreatePending);
     gLayoutFiles[0] = gAcquiredLayoutFile;
     gExecuteBlockedMask = 0x26;
     gDrawBlockedMask = 0;
     gTileMapViewEnabled = 1;
     gTileMapViewVisible = 1;
     gGlobalReactionFlags = 0;
-    if (data_02085a5c != 0) {
+    if (gIsChildCreatePending != 0) {
         u16 startTime = gCourseTables[0]->mStartTime;
         if (startTime != 0) {
             gTimeRemaining = startTime << 12;
@@ -103,7 +103,7 @@ void CourseScene::InitUpperFileIdSetup() {
         gTimeRemainingGateFlags |= 4;
     }
     gMenuOpen = 0;
-    data_ov000_020ca880 = COURSE_START_BANNER_ACTIVE;
+    gCourseGateFlags = COURSE_START_BANNER_ACTIVE;
     data_ov000_020ca888 = 0;
     gCourseEndFlags = 0;
     data_ov000_020ca87c = 0;
@@ -117,10 +117,10 @@ void CourseScene::InitUpperFileIdSetup() {
     }
     if ((gSlotEntries[currentSlot]->mFlags & 1) != 0) {
         reg_GX_POWCNT &= ~0x8000;
-        data_0208b098[currentSlot] |= 1;
+        gSlotFlags[currentSlot] |= 1;
     } else {
         reg_GX_POWCNT |= 0x8000;
-        data_0208b098[currentSlot] &= ~1;
+        gSlotFlags[currentSlot] &= ~1;
     }
     ((SubScreen *) &mSubScreen)->InitSubScreen();
     s16 v10 = 0;
@@ -228,7 +228,7 @@ void CourseScene::InitUpperFileIdSetup() {
             slotPlayer->RefreshSurfaceFlagsAndClearBit();
         }
     }
-    u32 createArgument = ComputeCreateArgument(0, GetSlotCharacter(currentSlot), data_02085a5c);
+    u32 createArgument = ComputeCreateArgument(0, GetSlotCharacter(currentSlot), gIsChildCreatePending);
     CreateWithStartValues(PROCESS_KIND_ROUND_BANNER, createArgument, NULL, NULL, NULL, NULL);
     if (((gTimeRemaining + 0xfff) >> 12) <= 100) {
         TrySetTempoRatio(0x166);
@@ -241,5 +241,5 @@ void CourseScene::InitUpperFileIdSetup() {
     gCurrentLayoutId = -1;
     mExitRequested = 0;
     CreateChildOrNullIfEndRequested(PROCESS_KIND_ROUND_SCOREBOARD, this, 0, 0);
-    data_02085a5c = 0;
+    gIsChildCreatePending = 0;
 }

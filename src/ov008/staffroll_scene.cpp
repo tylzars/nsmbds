@@ -67,7 +67,7 @@ s32 StaffrollScene::TryInitOnCreate() {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1100;
     gDispcntLayerBits = 0x11;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    data_02085e0c = 0;
+    gIsAlternateFileSlotsActive = 0;
     gCameraObject = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_FIXED_ORTHOGRAPHIC_CAMERA, this, 0, 0);
     gViewWidth[0] = 0x100000;
     gViewHeight[0] = 0xc0000;

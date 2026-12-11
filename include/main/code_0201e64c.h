@@ -25,10 +25,10 @@ extern u8 gEntryId;
 extern u8 gIsSlotPathReversed[];
 extern u8 gSlotPathIds[];
 extern s32 gFlatItemIndex;
-extern u8 data_0208b098[4];
-extern u8 data_ov000_020ca894;
-extern u8 data_ov000_020cbfc0[];
-extern u8 data_ov000_020cbfc4[];
+extern u8 gSlotFlags[4];
+extern u8 gUnreadEntranceSlotMask;
+extern u8 gSlotEntrySetupPending[];
+extern u8 gUnreadSlotEntry[];
 
 extern "C" {}
 

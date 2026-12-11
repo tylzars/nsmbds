@@ -58,8 +58,8 @@ void ResetEachObjectAndCounters(s32 roundIndex) {
     for (s32 i = 0; i < 2; i++) {
         gFallOutsRemainingBySide[i] = 3;
     }
-    data_ov129_02121b08 = 0;
-    data_ov129_02121b0c = 0;
+    gUnreadFallOutCounter = 0;
+    gUnreadIsLaunchStarted = 0;
     gNextLaunchSide = 0;
     for (s32 i = 0; i < gObjectCountLimit; i++) {
         gObjectArray[i].ResetToStart();
@@ -124,7 +124,7 @@ void AddObjectAndStartTimer() {
 }
 
 void StartEachObjectLaunchUp() {
-    data_ov129_02121b0c = 1;
+    gUnreadIsLaunchStarted = 1;
     for (s32 i = 0; i < gObjectCount; i++) {
         gObjectArray[i].StartLaunchUpThenReset();
         gObjectArray[i].RefreshModelMatrix();
@@ -156,11 +156,11 @@ MultiRibbonCharacter::~MultiRibbonCharacter() {
     data_ov129_02121af8 = NULL;
     data_ov129_02121ae8 = NULL;
     data_ov129_02121ae0 = NULL;
-    data_ov129_02121afc = NULL;
-    data_ov129_02121aec = NULL;
+    gMultiRibbonUnreadAnimation = NULL;
+    gMultiRibbonUnreadJmpedAnimation = NULL;
     gObjectRisingAnmHeader = NULL;
     gObjectFallOutAnmHeader = NULL;
-    data_ov129_02121adc = NULL;
+    gMultiRibbonUnreadLastAnimation = NULL;
 }
 
 BOOL MultiRibbonCharacter::TryInitModelAndAnimation() {
@@ -168,11 +168,11 @@ BOOL MultiRibbonCharacter::TryInitModelAndAnimation() {
     data_ov129_02121af8 = AcquireFileHeader(&data_ov129_02121b3c);
     data_ov129_02121ae8 = AcquireFileHeader(&data_ov129_02121b34);
     data_ov129_02121ae0 = AcquireFileHeader(&data_ov129_02121b14);
-    data_ov129_02121afc = AcquireFileHeader(&data_ov129_02121b24);
-    data_ov129_02121aec = AcquireFileHeader(&data_ov129_02121b1c);
+    gMultiRibbonUnreadAnimation = AcquireFileHeader(&data_ov129_02121b24);
+    gMultiRibbonUnreadJmpedAnimation = AcquireFileHeader(&data_ov129_02121b1c);
     gObjectRisingAnmHeader = AcquireFileHeader(&gObjectRisingAnmFile);
     gObjectFallOutAnmHeader = AcquireFileHeader(&gObjectFallOutAnmFile);
-    data_ov129_02121adc = AcquireFileHeader(&data_ov129_02121b2c);
+    gMultiRibbonUnreadLastAnimation = AcquireFileHeader(&data_ov129_02121b2c);
     BOOL result = mModelAndAnimation.TryInitModelAndAnm(modelFile, data_ov129_02121af8, 0, 0, 0);
     mAnimationIndex = 0;
     if (gFirstCamera != NULL) {
@@ -333,7 +333,7 @@ void MultiRibbonCharacter::StartFallOut() {
 void MultiRibbonCharacter::AdvanceFallOut() {
     mTimer--;
     if (mTimer == 0) {
-        data_ov129_02121b08--;
+        gUnreadFallOutCounter--;
         s16 markerIndex;
         if (mPos.y > 0) {
             ApproachTargetValue(&gFallOutsRemainingBySide[1], 0, 1);
@@ -664,10 +664,10 @@ void MultiRibbonCharacter::AdvanceRisingMoveWithFrameSounds() {
     }
 }
 
-NNSG3dResFileHeader *data_ov129_02121aec;
+NNSG3dResFileHeader *gMultiRibbonUnreadJmpedAnimation;
 ModelFile gObjectModelFile(FILE_MARIO_MODEL_MG_MARIO_MODEL_MG_NSBMD);
 AnimationFile data_ov129_02121b3c(0xd305);
-s32 data_ov129_02121b0c;
+s32 gUnreadIsLaunchStarted;
 static s32 data_ov129_unused_05[2] = {1, 1}; // no code reads it; the link drops it
 static s32 data_ov129_unused_01[2] = {1, 1}; // no code reads it; the link drops it
 NNSG3dResFileHeader *data_ov129_02121ae8;
@@ -675,8 +675,8 @@ s32 gObjectCount;
 inline const MultiRibbonCharacterFn &MultiRibbonCharacter::GetAdvanceFallingMoveFromStartFallingMove() {
     return &MultiRibbonCharacter::AdvanceFallingMove;
 }
-NNSG3dResFileHeader *data_ov129_02121afc;
-s32 data_ov129_02121b08;
+NNSG3dResFileHeader *gMultiRibbonUnreadAnimation;
+s32 gUnreadFallOutCounter;
 static s32 data_ov129_unused_02[2] = {1, 1}; // no code reads it; the link drops it
 static s32 data_ov129_unused_06[2] = {1, 1}; // no code reads it; the link drops it
 NNSG3dResFileHeader *data_ov129_02121ae0;
@@ -730,7 +730,7 @@ AnimationFile gObjectFallOutAnmFile(0xd30b);
 static s32 data_ov129_unused_12[2] = {1, 1}; // no code reads it; the link drops it
 AnimationFile data_ov129_02121b2c(0xd30a);
 s32 gFallOutsRemainingBySide[2] = {3, 3};
-NNSG3dResFileHeader *data_ov129_02121adc;
+NNSG3dResFileHeader *gMultiRibbonUnreadLastAnimation;
 inline const MultiRibbonCharacterFn &MultiRibbonCharacter::GetAdvanceFallOutFunc() {
     return &MultiRibbonCharacter::AdvanceFallOut;
 }

@@ -258,7 +258,7 @@ void RoundBanner::AdvanceStart() {
     if (mTimer != 0) {
         return;
     }
-    data_ov000_020ca880 &= ~COURSE_START_BANNER_ACTIVE;
+    gCourseGateFlags &= ~COURSE_START_BANNER_ACTIVE;
     this->RequestEnd();
 }
 

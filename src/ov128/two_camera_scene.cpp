@@ -223,7 +223,7 @@ BOOL TwoCameraScene::TryContinueVBlankWrite() {
         return FALSE;
     }
     if (GetOpenCount() == 0) {
-        if (data_0208b584 == 0) {
+        if (gIsBufferSwappedThisVBlank == 0) {
             return FALSE;
         }
         if (gCurrentCameraIndex == 0) {

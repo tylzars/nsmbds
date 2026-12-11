@@ -430,14 +430,14 @@ void Surface::AdvanceMoveClampedToView() {
                 }
             }
         } else {
-            if ((u8) (data_ov000_020ca880 & COURSE_START_BANNER_ACTIVE) == 0) {
+            if ((u8) (gCourseGateFlags & COURSE_START_BANNER_ACTIVE) == 0) {
                 if (viewBottom - 0x50000 > mOffsetPosition.y) {
                     mOffsetY = viewBottom - 0x50000 - mPos.y;
                 }
             }
         }
     }
-    if ((u8) (data_ov000_020ca880 & COURSE_START_BANNER_ACTIVE) == 0 && mHasSurfaceLevel != 0) {
+    if ((u8) (gCourseGateFlags & COURSE_START_BANNER_ACTIVE) == 0 && mHasSurfaceLevel != 0) {
         gPrevSurfaceHeights[slot] = gSurfaceHeights[slot];
         gSurfaceHeights[slot] = mOffsetPosition.y - mSurfaceDrop;
     }

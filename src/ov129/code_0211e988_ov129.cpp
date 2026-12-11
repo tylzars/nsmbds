@@ -2,7 +2,7 @@
 #include "ov129/unk_types.h"
 
 s32 data_ov129_0211e990[2] = {0x1fc00fc, -0xff5e};
-EntryListPair data_ov129_0211e988 = {data_ov129_0211e990, data_ov129_0211e998};
+EntryListPair gEntryListPair = {data_ov129_0211e990, data_ov129_0211e998};
 s32 data_ov129_0211e998[32] = {0x1f840c0,  0xa0, 0x1f840c8,  0xc0, 0x1f840d0,  0xc0, 0x1f840d8,  0xc0,
                                0x1f840e0,  0xc0, 0x1f840e8,  0xc0, 0x1f840f0,  0xc0, 0x1f840f8,  0xc0,
                                0x21f84038, 0xa0, 0x21f84030, 0xc0, 0x21f84028, 0xc0, 0x21f84020, 0xc0,

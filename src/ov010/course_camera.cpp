@@ -206,7 +206,7 @@ Vector CourseCamera::ComputeWrappedPosition(s32 horizontal, s32 vertical, s32 de
 
 void CourseCamera::SetOrthoProjection(s32 top, s32 bottom, s32 left, s32 right, s32 zoom) {
     G3i_OrthoW_(top, bottom, left, right, 0x1000, 0x800000, 0x80000, 1, NULL);
-    G3i_OrthoW_(top, bottom, left, right, 0x1000, 0x800000, 0x80000, 0, &data_027e00d0);
+    G3i_OrthoW_(top, bottom, left, right, 0x1000, 0x800000, 0x80000, 0, &gProjectionMatrix);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
     gCameraZoom = zoom;
 }

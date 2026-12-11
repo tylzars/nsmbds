@@ -70,7 +70,7 @@ s32 TwoPlayerCourseIntroScreen::TryInitOnCreate() {
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
     GX_LoadBGPltt(gBackgroundPalette, 0, 2);
     GXS_LoadBGPltt(gBackgroundPalette, 0, 2);
-    data_02085e0c = 1;
+    gIsAlternateFileSlotsActive = 1;
     gLayoutFiles[0] = (LayoutFile *) AcquireHeapFileInActiveSlots(0xc00a078e, 0);
     LoadCompressedFileInto(0xc009078d, OBJ_VRAM_PTR);
     LoadMainObjPalette(0xc015075e, 0, 1);

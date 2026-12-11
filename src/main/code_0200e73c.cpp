@@ -34,7 +34,7 @@ void ResetConnectionStateAndParentId(void) {
     gOwnParticipantIndex = 0;
     MI_CpuFill8(gParentId, 0xff, sizeof(gParentId));
     MI_CpuFill8(gParticipantFlags, 0, gMaxParticipantCount);
-    data_02088834 = 0;
+    gUnreadConnection = 0;
     OS_GetOwnerInfo(&ownerInfo);
     gLanguage = ownerInfo.mLanguage;
 }
@@ -90,14 +90,14 @@ u32 TryEntryToParent(u32 parentIndex) {
         return 0;
     }
     gConnectionStep = 1;
-    data_02088844 = 0x1a4;
+    gConnectionTimeoutCounter = 0x1a4;
     return 1;
 }
 
 void SetOwnIndexLevelAndStartState5(void) {
     gOwnParticipantIndex = GetOwnParticipantIndex();
     gConnectionLevel = 1;
-    data_020887f4 = 1;
+    gIsRecordExchangeStarted = 1;
     StartConnectionState(CONNECTION_STATE_EXCHANGE_RECORDS_UNTIL_LEVEL);
 }
 
@@ -244,7 +244,7 @@ void SetStageAndStartConnectionState(u32 stage) {
     }
     gCurrentStage = stage;
     if (stage == 2) {
-        data_020887f4 = 0;
+        gIsRecordExchangeStarted = 0;
         gConnectionLevel = 1;
     }
     StartConnectionState(CONNECTION_STATE_STAGE_EXCHANGE);

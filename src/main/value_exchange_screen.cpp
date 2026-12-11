@@ -82,7 +82,7 @@ void ValueExchangeScreen::SetupMainAndSubScreens() {
     GX_DispOn();
     reg_GXS_DB_DISPCNT |= 0x10000;
     mLinkLevelTileIndex = 0x3de;
-    if (data_0208884c[1] == 1) {
+    if (gMultiBootDataBytes[1] == 1) {
         gParticipantCharacterIndices[0] = 1;
         gParticipantCharacterIndices[1] = 0;
     } else {
@@ -98,7 +98,7 @@ s32 ValueExchangeScreen::TryInitOnCreate() {
     paletteEntry = 0;
     gScreenTransitionHolder.mScreenTransition.SetupTransition(SCREEN_TRANSITION_MODE_BRIGHTNESS_BLEND, 1, 0);
     GX_LoadBGPltt(&paletteEntry, 0, 2);
-    data_02088f30 = 0;
+    gIsEndFadeBitsActionEnabled = 0;
     SetupMainAndSubScreens();
     RegisterMessageScreenCallbacks();
     SetGgidAndTryStartParentEntry();

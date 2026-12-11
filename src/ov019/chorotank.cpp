@@ -309,7 +309,7 @@ void Chorotank::AdvanceIntroDrive() {
         mScrollLimitTracker.Reset(this, scrollTargetOffsetX, -0x2000, 0x2000, 0x10, 0);
         mRotation.mAngleX = 0;
         mIntroTimer = 0x70;
-        data_ov000_020ca86c = 1;
+        gIsChorotankIntroActive = 1;
         mBodyRotations[0].mAngleX = 0;
         mIntroStep = 0;
         StartSoundId(SE_AMB_CHORO_MOVE, &mPos);
@@ -334,7 +334,7 @@ void Chorotank::AdvanceIntroDrive() {
                 Vector effectPosition;
                 PlaneVector knockBack;
                 StartDefaultActionWithGroundMove(slotPlayer);
-                data_ov000_020ca880 &= ~1;
+                gCourseGateFlags &= ~1;
                 gTimeRemainingGateFlags &= ~0x10;
                 mScrollLimitTracker.Reset(this, gChorotankScrollOffsetsX[0], 0, 0x400, 0x10, 0);
                 knockBack.mX = 0x4800;
@@ -675,7 +675,7 @@ void Chorotank::AdvanceDefeatFinish() {
         offsetPosition.y += gChorotankBodyOffsetsY[mLastBodyIndex];
         CreateWithStartValues(PROCESS_KIND_KOOPA_KEY, 1, &offsetPosition, NULL, NULL, NULL);
         slotPlayer->mStompChainCount = 0;
-        data_ov000_020ca298 = 0;
+        gSharedSlotIndex = 0;
         gCourseEndFlags |= COURSE_END_SLOT0_BIT;
         StopSeqAndClearRequest(0x3c);
         mIsExecuteHoldSkipped = 1;
@@ -1713,7 +1713,7 @@ BOOL Chorotank::AdvanceNormalState() {
         slotPlayer->mUnk_77c |= 0x80;
         mIntroTimer--;
         if (mIntroTimer == 0) {
-            data_ov000_020ca86c = 0;
+            gIsChorotankIntroActive = 0;
         }
     }
     UpdateTires();

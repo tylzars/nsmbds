@@ -403,7 +403,8 @@ s32 WorldMap::TryInitOnCreate() {
     mScrollIndicatorOffset.mY = 0x1000;
     mScrollIndicatorAngle = 0;
     mIsScriptedTravelPending = 0;
-    if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & WORLD_MAP_NODE_BITS_ANY_SCRIPT) != 0 && (gWorldMapFlags & 0x80) != 0) {
+    if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & WORLD_MAP_NODE_BITS_ANY_SCRIPT) != 0 &&
+        (gWorldMapFlags & 0x80) != 0) {
         mIsScriptedTravelPending = 1;
         gIsCharacterModelDrawn = 0;
         u16 nodeBits = gCurrentNodes[gSaveCache.mCourseIndex].mBits;
@@ -420,7 +421,7 @@ s32 WorldMap::TryInitOnCreate() {
     if (gMapEmitterKindByWorld[worldIndex] != -1) {
         CreateEmitterAt(gMapEmitterKindByWorld[worldIndex], &mPos);
     }
-    if ((data_02085acc & 0x10) != 0) {
+    if ((gSceneStateFlags & 0x10) != 0) {
         mHasPendingMessage = 4;
     }
     NNS_G3dMdlSetMdlPolygonIDAll(mWindowNsbmd.mModelResource, 14);
@@ -782,7 +783,7 @@ s32 WorldMap::TryInitOnCreate() {
     } else {
         mIsTreeAnimationPaused = 1;
     }
-    data_02085acc = 0;
+    gSceneStateFlags = 0;
     gRevealSetIndices[0] = 0;
     return 1;
 }
@@ -1145,7 +1146,7 @@ s32 WorldMap::AdvanceOnExecute() {
     }
     if (mTreeNsbmdFileId != 0) {
         if (mUnk_22f5 != 0) {
-            if (data_02088b94[2] == 1) {
+            if (gSeqVariables[2] == 1) {
                 if (mTreeNsbcaFileId != 0) {
                     mTreeNsbca.StartAnimation(0, 0x40000000, 0x1000, 0);
                     mTreeNsbca.SetFrameIndex(0);
@@ -1156,7 +1157,7 @@ s32 WorldMap::AdvanceOnExecute() {
                 }
             }
         } else {
-            if (data_02088b94[2] == 1) {
+            if (gSeqVariables[2] == 1) {
                 mUnk_22f5 = 1;
             } else {
                 if (mTreeNsbcaFileId != 0 && mTreeNsbca.mFrameCounter.IsAtEnd() != 0) {
@@ -1213,7 +1214,8 @@ s32 WorldMap::AdvanceOnExecute() {
                         mBuildingFlags[index] = mBuildingFlags[index] & ~2;
                         mBuildingFlags[index] = mBuildingFlags[index] | 4;
                         mBuildings[index].StartAnimation(1, 0, 0x1000, 0);
-                        if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & WORLD_MAP_NODE_BIT_SETS_BRIDGE_STATE) != 0) {
+                        if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits &
+                                   WORLD_MAP_NODE_BIT_SETS_BRIDGE_STATE) != 0) {
                             gCameraHorizontal = mCursorPos.x;
                             SetState(WORLD_MAP_STATE_BRIDGE);
                         }
@@ -1428,9 +1430,9 @@ void WorldMap::EnterTravel() {
             mCursorReversed = 0;
         }
     } else {
-        mDestinationNode = ((u8 *) &data_02085acc)[4];
-        mCursorReversed = ((u8 *) &data_02085acc)[5];
-        pathIndex = ((u8 *) &data_02085acc)[6];
+        mDestinationNode = ((u8 *) &gSceneStateFlags)[4];
+        mCursorReversed = ((u8 *) &gSceneStateFlags)[5];
+        pathIndex = ((u8 *) &gSceneStateFlags)[6];
     }
     mPlayerCursorNsbmdAndMoveNsbca.StartAnimation(gCurrentPaths[pathIndex].mAnimationIndex, 0x40000000, 0x1000, 0);
     if (mCursorReversed != 0) {
@@ -1440,9 +1442,9 @@ void WorldMap::EnterTravel() {
         mCursorFrame = 0;
         mCursorEndFrame = mPlayerCursorNsbmdAndMoveNsbca.mFrameIndexCounter.GetFrameCount() << 12;
     }
-    ((u8 *) &data_02085acc)[4] = gSaveCache.mCourseIndex;
-    ((u8 *) &data_02085acc)[5] = mCursorReversed ^ 1;
-    ((u8 *) &data_02085acc)[6] = pathIndex;
+    ((u8 *) &gSceneStateFlags)[4] = gSaveCache.mCourseIndex;
+    ((u8 *) &gSceneStateFlags)[5] = mCursorReversed ^ 1;
+    ((u8 *) &gSceneStateFlags)[6] = pathIndex;
     mUnk_22ef = 0;
     s32 animationSpeed = mCharacterAnimationSpeed;
     if ((u8) (gCurrentPaths[pathIndex].mBits & WORLD_MAP_PATH_BIT_FREEZES_ANIMATION) != 0) {
@@ -1486,7 +1488,8 @@ void WorldMap::AdvanceTravel() {
         return;
     }
     s32 exitCount = 0;
-    if (mState == WORLD_MAP_STATE_TRAVEL && (u16) (gCurrentNodes[mDestinationNode].mBits & WORLD_MAP_NODE_BIT_COUNTS_OPEN_EXITS) != 0) {
+    if (mState == WORLD_MAP_STATE_TRAVEL &&
+        (u16) (gCurrentNodes[mDestinationNode].mBits & WORLD_MAP_NODE_BIT_COUNTS_OPEN_EXITS) != 0) {
         WorldMapNodeExit *nodeExit = gCurrentNodes[mDestinationNode].mRecords;
         for (;; nodeExit++) {
             if (nodeExit->mDestinationNodeIndex == WORLD_MAP_NODE_EXIT_LIST_END) {
@@ -1686,8 +1689,10 @@ void WorldMap::AdvanceScriptedTravel() {
                 CreateEmitterAt(gInAirEmitterKinds[mIsTiny], &mCursorPos);
             }
             FinishCursorFrame();
-            if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & WORLD_MAP_NODE_BIT_NEXT_WORLD_TRAVEL) != 0 && (gWorldMapFlags & 0x100) != 0 &&
-                ((gWorldMapFlags & 0x200) != 0 || (u16) (gSaveCache.mWorldFlags.mWords[nextWorldIndex] & WORLD_FLAG_MAP_ENTERED) == 0)) {
+            if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & WORLD_MAP_NODE_BIT_NEXT_WORLD_TRAVEL) != 0 &&
+                (gWorldMapFlags & 0x100) != 0 &&
+                ((gWorldMapFlags & 0x200) != 0 ||
+                 (u16) (gSaveCache.mWorldFlags.mWords[nextWorldIndex] & WORLD_FLAG_MAP_ENTERED) == 0)) {
                 CombineWorldFlagBitAndRequestScene();
             } else {
                 StartPendingMessage();
@@ -2898,20 +2903,28 @@ BOOL WorldMap::TryEnterScriptedCursorOrTravelTimer() {
         isScriptStarted = 1;
     } else if ((gWorldMapFlags & 0x100) != 0 && gRevealSetIndices[0] == 0) {
         u16 nodeBits = gCurrentNodes[gSaveCache.mCourseIndex].mBits;
-        if ((u16) (nodeBits & WORLD_MAP_NODE_BIT_FIRST_SCRIPT) != 0 && (u16) (worldFlags & WORLD_FLAG_FIRST_NODE_SCRIPT_STARTED) == 0) {
-            gSaveCache.mWorldFlags.mWords[worldIndex] |= (WORLD_FLAG_FIRST_NODE_SCRIPT_STARTED | WORLD_FLAG_FIRST_NODE_PENDING_MESSAGE_SET);
+        if ((u16) (nodeBits & WORLD_MAP_NODE_BIT_FIRST_SCRIPT) != 0 &&
+            (u16) (worldFlags & WORLD_FLAG_FIRST_NODE_SCRIPT_STARTED) == 0) {
+            gSaveCache.mWorldFlags.mWords[worldIndex] |=
+                (WORLD_FLAG_FIRST_NODE_SCRIPT_STARTED | WORLD_FLAG_FIRST_NODE_PENDING_MESSAGE_SET);
             mScriptIndex = 1;
             isScriptStarted = 1;
-        } else if ((u16) (nodeBits & WORLD_MAP_NODE_BIT_SECOND_SCRIPT) != 0 && (u16) (worldFlags & WORLD_FLAG_SECOND_NODE_SCRIPT_STARTED) == 0) {
-            gSaveCache.mWorldFlags.mWords[worldIndex] |= (WORLD_FLAG_SECOND_NODE_SCRIPT_STARTED | WORLD_FLAG_SECOND_NODE_PENDING_MESSAGE_SET);
+        } else if ((u16) (nodeBits & WORLD_MAP_NODE_BIT_SECOND_SCRIPT) != 0 &&
+                   (u16) (worldFlags & WORLD_FLAG_SECOND_NODE_SCRIPT_STARTED) == 0) {
+            gSaveCache.mWorldFlags.mWords[worldIndex] |=
+                (WORLD_FLAG_SECOND_NODE_SCRIPT_STARTED | WORLD_FLAG_SECOND_NODE_PENDING_MESSAGE_SET);
             mScriptIndex = 2;
             isScriptStarted = 1;
-        } else if ((u16) (nodeBits & WORLD_MAP_NODE_BIT_THIRD_SCRIPT) != 0 && (u16) (worldFlags & WORLD_FLAG_THIRD_NODE_SCRIPT_STARTED) == 0) {
-            gSaveCache.mWorldFlags.mWords[worldIndex] |= (WORLD_FLAG_THIRD_NODE_SCRIPT_STARTED | WORLD_FLAG_THIRD_NODE_PENDING_MESSAGE_SET);
+        } else if ((u16) (nodeBits & WORLD_MAP_NODE_BIT_THIRD_SCRIPT) != 0 &&
+                   (u16) (worldFlags & WORLD_FLAG_THIRD_NODE_SCRIPT_STARTED) == 0) {
+            gSaveCache.mWorldFlags.mWords[worldIndex] |=
+                (WORLD_FLAG_THIRD_NODE_SCRIPT_STARTED | WORLD_FLAG_THIRD_NODE_PENDING_MESSAGE_SET);
             mScriptIndex = 3;
             isScriptStarted = 1;
-        } else if ((u16) (nodeBits & WORLD_MAP_NODE_BIT_FOURTH_SCRIPT) != 0 && (u16) (worldFlags & WORLD_FLAG_FOURTH_NODE_SCRIPT_STARTED) == 0) {
-            gSaveCache.mWorldFlags.mWords[worldIndex] |= (WORLD_FLAG_FOURTH_NODE_SCRIPT_STARTED | WORLD_FLAG_FOURTH_NODE_PENDING_MESSAGE_SET);
+        } else if ((u16) (nodeBits & WORLD_MAP_NODE_BIT_FOURTH_SCRIPT) != 0 &&
+                   (u16) (worldFlags & WORLD_FLAG_FOURTH_NODE_SCRIPT_STARTED) == 0) {
+            gSaveCache.mWorldFlags.mWords[worldIndex] |=
+                (WORLD_FLAG_FOURTH_NODE_SCRIPT_STARTED | WORLD_FLAG_FOURTH_NODE_PENDING_MESSAGE_SET);
             mScriptIndex = 4;
             isScriptStarted = 1;
         }
@@ -2929,26 +2942,32 @@ BOOL WorldMap::TryEnterScriptedCursorOrTravelTimer() {
     } else {
         if ((gWorldMapFlags & 0x100) != 0 && gRevealSetIndices[0] == 0) {
             u16 currentNodeBits = gCurrentNodes[gSaveCache.mCourseIndex].mBits;
-            if ((u16) (currentNodeBits & WORLD_MAP_NODE_BIT_FIRST_SCRIPT) != 0 && (u16) (gSaveCache.mWorldFlags.mWords[worldIndex] & WORLD_FLAG_FIRST_NODE_PENDING_MESSAGE_SET) == 0) {
+            if ((u16) (currentNodeBits & WORLD_MAP_NODE_BIT_FIRST_SCRIPT) != 0 &&
+                (u16) (gSaveCache.mWorldFlags.mWords[worldIndex] & WORLD_FLAG_FIRST_NODE_PENDING_MESSAGE_SET) == 0) {
                 gSaveCache.mWorldFlags.mWords[worldIndex] |= WORLD_FLAG_FIRST_NODE_PENDING_MESSAGE_SET;
                 mHasPendingMessage = 2;
             } else if ((u16) (currentNodeBits & WORLD_MAP_NODE_BIT_SECOND_SCRIPT) != 0 &&
-                       (u16) (gSaveCache.mWorldFlags.mWords[worldIndex] & WORLD_FLAG_SECOND_NODE_PENDING_MESSAGE_SET) == 0) {
+                       (u16) (gSaveCache.mWorldFlags.mWords[worldIndex] & WORLD_FLAG_SECOND_NODE_PENDING_MESSAGE_SET) ==
+                           0) {
                 gSaveCache.mWorldFlags.mWords[worldIndex] |= WORLD_FLAG_SECOND_NODE_PENDING_MESSAGE_SET;
                 mHasPendingMessage = 2;
             } else if ((u16) (currentNodeBits & WORLD_MAP_NODE_BIT_THIRD_SCRIPT) != 0 &&
-                       (u16) (gSaveCache.mWorldFlags.mWords[worldIndex] & WORLD_FLAG_THIRD_NODE_PENDING_MESSAGE_SET) == 0) {
+                       (u16) (gSaveCache.mWorldFlags.mWords[worldIndex] & WORLD_FLAG_THIRD_NODE_PENDING_MESSAGE_SET) ==
+                           0) {
                 gSaveCache.mWorldFlags.mWords[worldIndex] |= WORLD_FLAG_THIRD_NODE_PENDING_MESSAGE_SET;
                 mHasPendingMessage = 2;
             } else if ((u16) (currentNodeBits & WORLD_MAP_NODE_BIT_FOURTH_SCRIPT) != 0 &&
-                       (u16) (gSaveCache.mWorldFlags.mWords[worldIndex] & WORLD_FLAG_FOURTH_NODE_PENDING_MESSAGE_SET) == 0) {
+                       (u16) (gSaveCache.mWorldFlags.mWords[worldIndex] & WORLD_FLAG_FOURTH_NODE_PENDING_MESSAGE_SET) ==
+                           0) {
                 gSaveCache.mWorldFlags.mWords[worldIndex] |= WORLD_FLAG_FOURTH_NODE_PENDING_MESSAGE_SET;
                 mHasPendingMessage = 2;
             }
         }
-        if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & WORLD_MAP_NODE_BIT_NEXT_WORLD_TRAVEL) != 0 && (gWorldMapFlags & 0x100) != 0) {
+        if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & WORLD_MAP_NODE_BIT_NEXT_WORLD_TRAVEL) != 0 &&
+            (gWorldMapFlags & 0x100) != 0) {
             s32 nextWorldIndex = ComputeNextWorldIndex(worldIndex);
-            if ((gWorldMapFlags & 0x200) != 0 || (u16) (gSaveCache.mWorldFlags.mWords[nextWorldIndex] & WORLD_FLAG_MAP_ENTERED) == 0) {
+            if ((gWorldMapFlags & 0x200) != 0 ||
+                (u16) (gSaveCache.mWorldFlags.mWords[nextWorldIndex] & WORLD_FLAG_MAP_ENTERED) == 0) {
                 gWorldMapCreationValue = nextWorldIndex | 0x3000;
                 gWorldMapFlags = gWorldMapFlags | 0x400;
                 SetState(WORLD_MAP_STATE_SCRIPTED_TRAVEL_TIMER);
@@ -3061,7 +3080,7 @@ BOOL WorldMap::TryEnterNodeState() {
         }
     }
     if ((nodeKind >= 17 && nodeKind <= 19) || nodeKind == 0 || nodeKind == 23) {
-        data_02085acc = data_02085acc | 0x20;
+        gSceneStateFlags = gSceneStateFlags | 0x20;
     }
     mFacingIndex = 2;
     SetState(WORLD_MAP_STATE_BUILDING_ENTRY);
@@ -3177,7 +3196,8 @@ void WorldMap::UpdateRevealObjects() {
             nodeExit++;
         }
 
-        if (mNodePointIndices[i] == 3 || pointIndex != 3 || (u16) (node->mBits & WORLD_MAP_NODE_BIT_DRAWS_MAP_POINT) == 0) {
+        if (mNodePointIndices[i] == 3 || pointIndex != 3 ||
+            (u16) (node->mBits & WORLD_MAP_NODE_BIT_DRAWS_MAP_POINT) == 0) {
             continue;
         }
         Vector position;

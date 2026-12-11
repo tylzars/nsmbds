@@ -1251,7 +1251,7 @@ void Chain::DrawSegments() {
                     Rotate(headReactionImagePos, drawAngle);
                     headReactionImagePos.mX += drawPos.mX;
                     headReactionImagePos.mY += drawPos.mY;
-                    AddOamEntryWithScaleAndAngle(1, data_ov127_020b3ee4[reactionImageIndex],
+                    AddOamEntryWithScaleAndAngle(1, gCloudOamEntriesByImageIndex[reactionImageIndex],
                                                  headReactionImagePos.mX >> 12, headReactionImagePos.mY >> 12, -1, -1,
                                                  4096, (drawAngle & 0xf800));
                 }

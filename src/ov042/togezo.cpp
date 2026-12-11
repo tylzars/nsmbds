@@ -439,7 +439,7 @@ BOOL Togezo::AdvanceMoveUntilWallOrTile() {
                     mVelocity.x = gVelocityXByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
                 }
             }
-            if ((s32) data_02088b94[2] > 0) {
+            if ((s32) gSeqVariables[2] > 0) {
                 mVelocity.y = 0x2000;
                 mTimer = 10;
                 SetCurrentFunc(FlipFacingAndRotateYawFromMoveUntilWallOrTileTopContact());
@@ -818,7 +818,7 @@ BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
             RefreshSideContactsByMove();
             if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                 mVelocity.y = 0;
-                if ((s32) data_02088b94[2] > 0) {
+                if ((s32) gSeqVariables[2] > 0) {
                     mTimer = 0x28;
                     mVelocity.y = 0x2000;
                 }

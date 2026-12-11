@@ -109,7 +109,7 @@ s32 FillSubgroupTableAndFindRemembered(s32 a) {
 
     resultIndex = a;
     for (i = 0; i < 4; i++) {
-        data_0208b0f4[i] = 0x70;
+        gItemSeqIds[i] = 0x70;
     }
     ResetPathProgress();
     if (func_0201fbfc_inline()) {
@@ -124,7 +124,7 @@ s32 FillSubgroupTableAndFindRemembered(s32 a) {
         GetGroupTagFirstChar(group);
         for (i = 0; i < itemCount; i++) {
             if (TryLoadCourseTables(a)) {
-                data_0208b0f4[i] = ((u8 *) gCourseTables[7])[10];
+                gItemSeqIds[i] = ((u8 *) gCourseTables[7])[10];
                 RefreshPathLengths();
                 if (IsRememberedCourseCurrent()) {
                     if (gCourseTables[0]->mSecondEntryId != 0) {

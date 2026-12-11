@@ -42,11 +42,11 @@ s32 FlagRamp::TryInitOnCreate() {
     if ((gFlags & mFlagMask) != 0) {
         mRampLevel = 3;
         SetState(FLAG_RAMP_STATE_UNTIL_FLAG_CLEAR);
-        data_ov000_020cac9c = data_ov000_020cac9c | mBitMask;
+        gUnreadFlagRampMask = gUnreadFlagRampMask | mBitMask;
     } else {
         mRampLevel = 0;
         SetState(FLAG_RAMP_STATE_UNTIL_FLAG_SET);
-        data_ov000_020cac9c = data_ov000_020cac9c & ~mBitMask;
+        gUnreadFlagRampMask = gUnreadFlagRampMask & ~mBitMask;
     }
     mPendingReactions = 1;
     return TRUE;
@@ -78,7 +78,7 @@ void FlagRamp::AdvanceUntilFlagSet() {
 }
 
 void FlagRamp::EnterRampUpState() {
-    data_ov000_020cac9c = data_ov000_020cac9c | mBitMask;
+    gUnreadFlagRampMask = gUnreadFlagRampMask | mBitMask;
     mRampTimer = 1;
 }
 
@@ -105,7 +105,7 @@ void FlagRamp::AdvanceUntilFlagClear() {
 }
 
 void FlagRamp::EnterRampDownState() {
-    data_ov000_020cac9c = data_ov000_020cac9c & ~mBitMask;
+    gUnreadFlagRampMask = gUnreadFlagRampMask & ~mBitMask;
     mRampTimer = 1;
 }
 

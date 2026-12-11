@@ -1762,11 +1762,11 @@ gDoubleLastKind0ParamIndices kind:data(any) addr:0x021225d4
 gDoubleFirstKind0ParamIndices kind:data(any) addr:0x021225e0
 gDoubleMiddleParamIndices kind:data(any) addr:0x021225ec
 gPartQuadBarTextureSourceIndices kind:data(any) addr:0x021225f8
-data_ov010_02122630 kind:data(any) addr:0x02122630
+gSoundIdsByCharacter kind:data(any) addr:0x02122630
 gChainParams kind:data(any) addr:0x02122638
 gDefaultChainParams kind:data(any) addr:0x02122658
 gNinePartQuadFileIds kind:data(any) addr:0x02122668
-data_ov010_0212267c kind:data(any) addr:0x0212267c
+gAngleYByFacing kind:data(any) addr:0x0212267c
 gKnockBackAnimationIds kind:data(any) addr:0x02122680
 gKnockBackAnimationFrameLimits kind:data(any) addr:0x02122684
 gGiantPowerSoundIdByCharacter kind:data(any) addr:0x02122688
@@ -2806,7 +2806,7 @@ gSlotProgress kind:bss(size=0x8) addr:0x0212ad68
 gProgressMarkerValues kind:bss(size=0x4c) addr:0x0212ad70
 gPathEntries kind:bss(size=0x80) addr:0x0212adbc
 gUseZoomClamp kind:bss(size=0x2) addr:0x0212ae3c
-data_ov010_0212ae40 kind:bss(size=0x2) addr:0x0212ae40
+gUnreadSlotZoom kind:bss(size=0x2) addr:0x0212ae40
 gFollowLatch kind:bss(size=0x2) addr:0x0212ae44
 gZoomHoldTimer kind:bss(size=0x2) addr:0x0212ae48
 gZoomDecreasePerCall kind:bss(size=0x4) addr:0x0212ae4c

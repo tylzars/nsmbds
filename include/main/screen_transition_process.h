@@ -9,7 +9,7 @@ class Process;
 extern u8 gIsRequestedObjectCreated;
 extern u16 gPreviousKind;
 extern u32 gRequestedKindParam;
-extern u8 data_02088f2c;
+extern u8 gIsEndFadeBitsReleased;
 extern u8 gIsObjectRequestLocked;
 extern u8 gCharacterShapeIndices[];
 
@@ -24,4 +24,4 @@ s32 DrawShapeModelWrapper(ScreenTransition *transition, u8 shapeIndex, s32 *scal
                           s32 placementKind);
 BOOL TryInitModelSlotsWrapper(ScreenTransition *transition);
 s32 LoadShapeModelFile(void);
-extern u8 data_02088f30;
+extern u8 gIsEndFadeBitsActionEnabled;

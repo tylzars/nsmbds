@@ -139,7 +139,7 @@ BOOL StarCoin::AdvanceRiseHoldAndFall() {
         mStep = 0;
         mHoldTimer = 0;
         mFallsUpward = 0;
-        if ((u8) (data_0208b098[0] & 1) != 0) {
+        if ((u8) (gSlotFlags[0] & 1) != 0) {
             mFallsUpward = 1;
         }
     } else if (mCurrentFuncStep != -1) {

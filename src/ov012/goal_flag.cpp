@@ -119,7 +119,7 @@ BOOL GoalFlag::TryStartGrabAndAward() {
             if (GetSlotCount() == 2) {
                 GetObjectBySlot(mGrabSlot ^ 1)->TryEnterInertAction(1);
             }
-            data_ov000_020ca298 = mGrabSlot;
+            gSharedSlotIndex = mGrabSlot;
             mIsExecuteHoldSkipped = 1;
             player->mStompChainCount = 0;
             if (isPowerThree == 0) {

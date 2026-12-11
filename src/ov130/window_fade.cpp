@@ -157,14 +157,14 @@ s32 WindowFade::StartFadeIn(s32 stepDivisor, s32 b) {
             reg_OS_IME = 1;
         }
         mIsHBlankActive = 1;
-        data_02088828 = 1;
+        gUnreadIsWindowActive = 1;
         return 0;
     }
     if (mState == WINDOW_FADE_STATE_CLEAR) {
         return 1;
     }
     mState = WINDOW_FADE_STATE_FADING_IN;
-    data_02088828 = 1;
+    gUnreadIsWindowActive = 1;
     return 0;
 }
 
@@ -218,14 +218,14 @@ s32 WindowFade::StartFadeOut(s32 stepDivisor, s32 b) {
             reg_OS_IME = 1;
         }
         mIsHBlankActive = 1;
-        data_02088828 = 1;
+        gUnreadIsWindowActive = 1;
         return 0;
     }
     if (mState == WINDOW_FADE_STATE_FADED) {
         return 1;
     }
     mState = WINDOW_FADE_STATE_FADING_OUT;
-    data_02088828 = 1;
+    gUnreadIsWindowActive = 1;
     return 0;
 }
 
@@ -285,7 +285,7 @@ void WindowFade::UpdateFade() {
                     mIsHBlankActive = 0;
                     StopHBlankWindows();
                     mState = WINDOW_FADE_STATE_CLEAR;
-                    data_02088828 = 0;
+                    gUnreadIsWindowActive = 0;
                 }
             }
             break;
@@ -310,7 +310,7 @@ void WindowFade::UpdateFade() {
                     G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, brightnessFactor);
                     StopHBlankWindows();
                     mState = WINDOW_FADE_STATE_FADED;
-                    data_02088828 = 0;
+                    gUnreadIsWindowActive = 0;
                 }
             }
             break;

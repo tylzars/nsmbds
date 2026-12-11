@@ -37,11 +37,11 @@ void PlayerCounter::DrawMarkerAmountAndTally() {
             touchDrawX = touchPos.mX >> 12;
             touchDrawY = touchPos.mY >> 12;
             if (gElapsedFrames & 16) {
-                DrawEntriesOnLower(data_ov129_02121410.mFirstEntries, touchDrawX, touchDrawY, -1, -1);
+                DrawEntriesOnLower(gEntryListTriple.mFirstEntries, touchDrawX, touchDrawY, -1, -1);
             } else {
-                DrawEntriesOnLower(data_ov129_02121410.mSecondEntries, touchDrawX, touchDrawY, -1, -1);
+                DrawEntriesOnLower(gEntryListTriple.mSecondEntries, touchDrawX, touchDrawY, -1, -1);
             }
-            DrawEntriesOnLower(data_ov129_02121410.mThirdEntries, touchDrawX, touchDrawY, -1, -1);
+            DrawEntriesOnLower(gEntryListTriple.mThirdEntries, touchDrawX, touchDrawY, -1, -1);
         }
         void *entry;
         if (gRegionCode == REGION_CODE_J) {

@@ -914,9 +914,9 @@ void MultiPlayerCardScene::DrawOtherPlayerEntry() {
     }
     DrawEntryByIndex(playerInOrder, 120, 80, 0, -1);
     if ((gElapsedFrames & 16) != 0) {
-        DrawEntriesOnLower(data_ov129_02121410.mFirstEntries, 156, 80, -1, -1);
+        DrawEntriesOnLower(gEntryListTriple.mFirstEntries, 156, 80, -1, -1);
     } else {
-        DrawEntriesOnLower(data_ov129_02121410.mSecondEntries, 156, 80, -1, -1);
+        DrawEntriesOnLower(gEntryListTriple.mSecondEntries, 156, 80, -1, -1);
     }
 }
 

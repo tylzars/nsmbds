@@ -242,21 +242,21 @@ NNSG3dResFileHeader *FindSlotFileData(u32 fileId) {
 }
 
 LoadedFile *AcquireHeapFileInActiveSlots(u32 fileId, u8 compression) {
-    if (data_02085e0c == 0) {
+    if (gIsAlternateFileSlotsActive == 0) {
         return (LoadedFile *) AcquireHeapFileSlot(fileId, gFileSlots, 128, compression);
     }
     return (LoadedFile *) AcquireHeapFileSlot(fileId, gAlternateFileSlots, 128, compression);
 }
 
 void *AcquireBufferFileInActiveSlots(u32 fileId, u8 compression) {
-    if (data_02085e0c == 0) {
+    if (gIsAlternateFileSlotsActive == 0) {
         return AcquireBufferFileSlot(fileId, gFileSlots, 128, compression);
     }
     return AcquireBufferFileSlot(fileId, gAlternateFileSlots, 128, compression);
 }
 
 void *AcquireHeapBlockInActiveSlots(u32 size) {
-    if (data_02085e0c == 0) {
+    if (gIsAlternateFileSlotsActive == 0) {
         return AcquireHeapBlockInFreeSlot(size, gFileSlots, 128);
     }
     return AcquireHeapBlockInFreeSlot(size, gAlternateFileSlots, 128);

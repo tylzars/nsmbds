@@ -1475,7 +1475,7 @@ s32 MultiBallScene::DrawObject() {
                 -1, 0);
         }
         DrawEntriesOnBoth(
-            data_ov129_0211e988.mFirstEntries, 240,
+            gEntryListPair.mFirstEntries, 240,
             ((mPlayers[gOwnParticipantIndex]->mPos.mY >> 12) - mFinishY) * 124 / (mStartY - mFinishY) + 34, -1, 0);
         s32 localPlayerIndexCopy = gOwnParticipantIndex;
         DrawEntriesOnBoth(
@@ -1492,13 +1492,13 @@ s32 MultiBallScene::DrawObject() {
                         280,
                     -1, -1);
             }
-            DrawEntriesOnBoth(data_ov129_0211e988.mFirstEntries, 240,
+            DrawEntriesOnBoth(gEntryListPair.mFirstEntries, 240,
                               ((mPlayers[i]->mPos.mY >> 12) - mFinishY) * 124 / (mStartY - mFinishY) + 34, -1, 0);
             DrawEntriesOnBoth(gProgressEntriesByParticipant[i], 228,
                               ((mPlayers[i]->mPos.mY >> 12) - mFinishY) * 124 / (mStartY - mFinishY) + 34, -1, 0);
         }
     }
-    DrawEntriesOnBoth(data_ov129_0211e988.mSecondEntries, 240, 96, -1, 0);
+    DrawEntriesOnBoth(gEntryListPair.mSecondEntries, 240, 96, -1, 0);
     Vector lightVector(0, 0, -4088);
     RotateYZ(lightVector, -8192);
     NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);

@@ -318,7 +318,7 @@ void TileMapView::AdvanceKeyScrollOffset(s32 slotIndex) {
     offset = mKeyScrollOffset[slotIndex];
     slotBit = 4 << slotIndex;
     if ((gCourseEndFlags & slotBit) != 0 || (gCourseEndFlags & (u32) 0x80000000 << slotIndex) != 0 ||
-        data_ov000_020cacb4[slotIndex] != 0 || (data_ov000_020cad08 & 1) != 0) {
+        gIsKeyScrollDisabled[slotIndex] != 0 || (gScrollLockBits & 1) != 0) {
         if (offset != 0) {
             mKeyScrollOffset[slotIndex] = ApproachZero(offset, KEY_SCROLL_OFFSET_TO_ZERO_PER_CALL);
             if (slotIndex != currentSlot) {
@@ -392,7 +392,7 @@ void TileMapView::AdvanceHorizontalLead(s32 position, Vector *velocity, s32 slot
             return;
         }
         if (position != mPrevLeadPosition[slotIndex]) {
-            if (mHorizontalLimited[slotIndex] != 0 || (data_ov000_020cad08 & 1) != 0) {
+            if (mHorizontalLimited[slotIndex] != 0 || (gScrollLockBits & 1) != 0) {
                 if (lead != 0) {
                     lead = ApproachZero(lead, 0x800);
                 }
@@ -488,13 +488,13 @@ void TileMapView::UpdateHorizontalScroll(ViewTransform *viewTransform, Vector *v
     }
     if (gViewScrollMode == 2) {
         newScroll = gHorizontalScrolls[slotIndex].mMainScroll;
-        newScroll = newScroll + data_ov000_020cacf4;
-        data_ov000_020cacf4 = 0;
+        newScroll = newScroll + gScrollTargetX;
+        gScrollTargetX = 0;
         gHorizontalScrolls[slotIndex].mMainScroll = newScroll;
         return;
     }
     if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP) == 0 || t->mWrapMask >= TILE_MAP_VIEW_WRAP_MASK_LIMIT) {
-        if (gMirrorTransitionState == 0 && (u8) (data_ov000_020ca880 & COURSE_START_BANNER_ACTIVE) == 0 &&
+        if (gMirrorTransitionState == 0 && (u8) (gCourseGateFlags & COURSE_START_BANNER_ACTIVE) == 0 &&
             t->mScrollCatchUps[slotIndex].mHorizontalState == 0 && t->mScrollCatchUps[slotIndex].mHorizontalGap == 0) {
             t->AdvanceKeyScrollOffset(slotIndex);
             t->AdvanceHorizontalLead(position->x, velocity, slotIndex);
@@ -536,7 +536,7 @@ void TileMapView::AdvanceHorizontalToTarget(Vector *position, s32 slotIndex) {
 
     t = this;
     scroll = gHorizontalScrolls[slotIndex].mMainScroll;
-    target = data_ov000_020cacf4;
+    target = gScrollTargetX;
     if (scroll >= target) {
         newScroll = target;
     } else {
@@ -717,7 +717,7 @@ s32 TileMapView::AdvanceVerticalFollowScroll(ViewTransform *viewTransform, s32 t
                    (centerY << 12);
     zoomShift = MUL_FIXED12_ROUNDED(0x60000, gZoom[slotIndex]) - 0x60000;
     ApproachFollowOffsets(slotIndex);
-    flagBit = data_ov000_020ca880 & COURSE_START_BANNER_ACTIVE;
+    flagBit = gCourseGateFlags & COURSE_START_BANNER_ACTIVE;
     if ((u8) flagBit != 0) {
         topFollow = 0x60000 - (0x20000 - mFollowOffsetOverride[slotIndex]);
     } else {
@@ -793,7 +793,7 @@ void TileMapView::UpdateVerticalScroll(ViewTransform *viewTransform, Vector *pos
         followScroll = t->AdvanceVerticalCatchUp(followScroll, slotIndex);
     }
     newScroll = ClampVerticalScrollToBounds(p, followScroll, slotIndex);
-    if ((u8) (data_ov000_020ca880 & COURSE_START_BANNER_ACTIVE) == 0) {
+    if ((u8) (gCourseGateFlags & COURSE_START_BANNER_ACTIVE) == 0) {
         if (gViewScrollMode == 0) {
             p->mCenterY = newScroll >> 12;
             p->mCenterY += 0x60;
@@ -998,7 +998,7 @@ s32 ComputeZoomScrollOffset(void *tileMapView, s32 slotIndex) {
     s32 zoomedDelta;
     s32 offset;
     offset = 0;
-    if ((u8) (data_ov000_020ca880 & COURSE_START_BANNER_ACTIVE) != 0) {
+    if ((u8) (gCourseGateFlags & COURSE_START_BANNER_ACTIVE) != 0) {
         scroll = gVerticalScrolls[slotIndex].mMainScroll;
         shiftedScroll = scroll + 0x60000;
         zoomedDelta = (s64) (scroll - shiftedScroll) * gZoom[slotIndex] + 0x800 >> 12;
@@ -4544,7 +4544,7 @@ void TileMapView::AddRegionPart(RegionPartBounds *bounds, s32 destinationPosX, u
     partBase->mUnk_7824.mBounds.mHorizontalMax = bounds->mHorizontalMax;
     partBase->mUnk_7824.mExtendsLeft = extendsLeft;
     ++mRegionRecords[(s32) recordIndex].mPartCount;
-    data_ov000_020cacb4[gCurrentSlot] = 1;
+    gIsKeyScrollDisabled[gCurrentSlot] = 1;
 }
 
 void TileMapView::MoveReactiveObjectsToMirroredScroll(s32 slot) {
@@ -5627,7 +5627,7 @@ void TileMapView::ResetBg3Layer(s32 slotIndex) {
     mBg3Layers[slotIndex].mVerticalOffset = verticalOffset;
     mBg3Layers[slotIndex].mScreenIndex = screenIndex;
     if (screenIndex == 0x3e) {
-        data_ov000_020cacb4[slotIndex] = 1;
+        gIsKeyScrollDisabled[slotIndex] = 1;
     }
     switch (d & 3) {
         default:
@@ -5905,7 +5905,7 @@ void TileMapView::LoadFilesAndUploadBgPalettes() {
     }
     gTileFlagTable = NULL;
     gQuadGridCellValues = (u8 *) AcquireHeapBlockInActiveSlots(0x400);
-    data_ov000_020cad48 = NULL;
+    gNeverAssignedBuffer = NULL;
     gFirstPaletteTable = NULL;
     gPaletteCycleTable = NULL;
     gSecondPaletteTable = NULL;
@@ -5964,7 +5964,7 @@ void TileMapView::RefreshViewCenter(Vector *centerPos, u16 slotIndex) {
                     view->mCenterX = rightLimit;
                 }
             }
-            if ((u8) (data_ov000_020ca880 & COURSE_START_BANNER_ACTIVE) != 0) {
+            if ((u8) (gCourseGateFlags & COURSE_START_BANNER_ACTIVE) != 0) {
                 d = gSlotLeftBounds[slotIndex];
                 horizontalLead = mHorizontalLead[slotIndex];
                 s16 minCenterX = (d + 0x80000) >> 12;
@@ -6114,7 +6114,7 @@ void TileMapView::RefreshScaledScroll(s32 slotIndex) {
     e = FX_Div(0x1000, zoom);
     gInverseZoom[slotIndex] = e;
     gInverseZoomSquared[slotIndex] = FX_Div(e, gZoom[slotIndex]);
-    if ((u8) (data_ov000_020ca880 & COURSE_START_BANNER_ACTIVE)) {
+    if ((u8) (gCourseGateFlags & COURSE_START_BANNER_ACTIVE)) {
         return;
     }
     scrollEdgeKind = gScrollEdgeKind[slotIndex];
@@ -6657,7 +6657,7 @@ u8 gFlagFadeMasks[4] = {0x1, 0x2, 0x4, 0x0};
 inline RandomTileValueFn TileMapView::ReplaceThreeTileValuesAtRandomForTableIndex19Func() {
     return &TileMapView::ReplaceThreeTileValuesAtRandom;
 }
-u8 data_ov000_020cac9c;
+u8 gUnreadFlagRampMask;
 u8 gIsAutoScrollActive[2];
 u16 gFileAndHandlerTableIndex;
 u8 gPendingScreenWriteCount;
@@ -6719,7 +6719,7 @@ u8 data_ov000_020caca4[2];
 LineScrollRow gBg1LineScrollRowsKind7[1] = {
     {0x7fff, {}, 0x200, 0x2, {}},
 };
-s32 data_ov000_020cacf4;
+s32 gScrollTargetX;
 s32 gParallaxFactors[16] = {
     0x1000, 0x800,  0x400,  0x200,  0x1333, 0xc00,  0x100,  0x180,
     0x340,  0x1000, 0x1000, 0x1000, 0x1000, 0x2000, 0x4000, 0x8000,
@@ -6943,7 +6943,7 @@ LineScrollRow gBg3LineScrollRowsKind9[2] = {
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
 u8 gRegionEntryPassCount[2];
-s32 data_ov000_020cad08;
+s32 gScrollLockBits;
 u32 gAttributePageFileIds[6] = {
     0xc5170057, 0xc5140054, 0xc5160056, 0xc5150055, 0xc5190059, 0xc5180058,
 };
@@ -6992,7 +6992,7 @@ u16 *gBg3SequenceFrameTables[4] = {
     data_ov000_020c7250,
 };
 s32 gSFlagPosY;
-Unk020cad48 *data_ov000_020cad48;
+Unk020cad48 *gNeverAssignedBuffer;
 u16 *gBg3SequenceImageTables[4] = {
     data_ov000_020c7248,
     data_ov000_020c724c,
@@ -7081,7 +7081,7 @@ TileMapViewVoidNoArgFn gBg1ScreenHandlers[76] = {
     0,
     0,
 };
-u8 data_ov000_020cacd0[2];
+u8 gUnreadSlotExecuteBlocked[2];
 TileMapViewVoidNoArgFn gFileAndHandlerTableHandlers[76] = {
     0,
     TileMapView::CycleBg2SixTileImagesFunc(),
@@ -7287,7 +7287,7 @@ LineScrollRow gBg1LineScrollRowsKind9[2] = {
     {0x168, {}, 0x200, 0x2, {}},
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
-u8 data_ov000_020cacb4[2];
+u8 gIsKeyScrollDisabled[2];
 u8 *gSecondPaletteTable;
 LineScrollRow gBg1LineScrollRowsKind19[4] = {
     {0x127, {}, 0x600, 0x2, {}},

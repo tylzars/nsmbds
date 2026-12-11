@@ -23,7 +23,7 @@ extern void (WorldSelectRing::*gWorldSelectRingStateEnterFuncs[])();
 extern void (WorldSelectRing::*gWorldSelectRingStateAdvanceFuncs[])();
 extern u32 gWorldNsbmdFileIds[8];
 extern u32 gSaveSlotSceneBgPaletteSource;
-extern MtxFx44 data_027e00d0;
+extern MtxFx44 gProjectionMatrix;
 extern ProcessKind data_ov008_020e5820;
 
 void NormalizeAndStoreLightVector(s32 index, Vector *vector);

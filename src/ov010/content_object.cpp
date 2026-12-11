@@ -281,7 +281,7 @@ void ContentObject::BoostVelocityOnContact() {
     if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
         return;
     }
-    if ((s32) data_02088b94[2] > 0) {
+    if ((s32) gSeqVariables[2] > 0) {
         mVelocity.y = 0x2000;
     }
 }
@@ -1788,7 +1788,7 @@ BOOL ContentObject::TryInitOnCreate() {
         }
         CombineOrClearAllMaterialFlags(mModelRender.mModelResource, 1, 0x80);
         CombineOrClearAllMaterialFlags(mModelRender.mModelResource, 1, 0x400);
-        data_02085a08 = 1;
+        gContentObjectMode5Exists = 1;
         mCenterOffset.x = 0;
         mCenterOffset.y = 0xc000;
         mCenterOffset.z = 0;
@@ -2092,7 +2092,7 @@ void ContentObject::NotifyEndRequested() {}
 
 s32 ContentObject::Release() {
     if (mMode == 5) {
-        data_02085a08 = 0;
+        gContentObjectMode5Exists = 0;
     }
     return 1;
 }

@@ -1108,7 +1108,7 @@ void TouchButton::DrawEntriesAndPlayerMarker() {
         markerColumn = entryOffset - 12;
     }
     DrawEntriesOnScreen(mEntries, mPos.mColumn, mPos.mRow, mScreen, mPriority);
-    DrawEntriesOnScreen(data_ov127_020b6ef0[player], markerColumn, mPos.mRow, mScreen, mPriority);
+    DrawEntriesOnScreen(gMarkerEntryTables[player], markerColumn, mPos.mRow, mScreen, mPriority);
 }
 
 void TouchButton::DrawEntriesAndPlayerEntries() {

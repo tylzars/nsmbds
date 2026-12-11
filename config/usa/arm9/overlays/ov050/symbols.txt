@@ -26,7 +26,7 @@ gSurfaceJumperAngleYStepByLevel kind:data(any) addr:0x021482b0
 gSurfaceJumperTileBounds kind:data(any) addr:0x021482bc
 gSurfaceJumperDiveAccelerations kind:data(any) addr:0x021482c8
 gSurfaceJumperJumpVelocities kind:data(any) addr:0x021482d4
-data_ov050_021482e4 kind:data(any) addr:0x021482e4
+gSurfaceJumperNonChildVelocities kind:data(any) addr:0x021482e4
 gSurfaceJumperMoveVelocitiesByLevel kind:data(any) addr:0x021482f4
 gSurfaceJumperColliderParams kind:data(any) addr:0x0214830c
 @3633 kind:data(any) addr:0x02148340 local

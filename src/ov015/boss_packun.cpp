@@ -789,7 +789,7 @@ BOOL BossPackun::AdvanceIntro(s32 funcArgument) {
         FindZoneRectById(0, zoneRect);
         mZoneLeft = zoneRect[0];
         mZoneRight = zoneRect[0] + zoneRect[2];
-        data_ov000_020ca880 |= 1;
+        gCourseGateFlags |= 1;
         GetObjectBySlot(0)->mUnk_77c |= 0x80;
         mCounter = 0;
         mCurrentFuncStep++;
@@ -799,7 +799,7 @@ BOOL BossPackun::AdvanceIntro(s32 funcArgument) {
             mCounter = 0;
             SetCurrentFunc(ChaseThenLeapFromIntro(), 0);
             StartDefaultActionWithGroundMove(GetObjectBySlot(0));
-            data_ov000_020ca880 &= ~1;
+            gCourseGateFlags &= ~1;
             gTimeRemainingGateFlags &= ~0x10;
         } else if (mCounter == 0 && ((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition << 4) >> 16 == 35) {
             mCounter = 1;
@@ -820,7 +820,7 @@ BOOL BossPackun::AdvanceIntroWithPrelude(s32 funcArgument) {
         FindZoneRectById(0, zoneRect);
         mZoneLeft = zoneRect[0];
         mZoneRight = zoneRect[0] + zoneRect[2];
-        data_ov000_020ca880 |= 1;
+        gCourseGateFlags |= 1;
         GetObjectBySlot(0)->mUnk_77c |= 0x80;
         mJointOverrideKind = 0;
         mYawKind = 0;
@@ -840,7 +840,7 @@ BOOL BossPackun::AdvanceIntroWithPrelude(s32 funcArgument) {
                 if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
                     SetCurrentFunc(ChaseThenLeapFromIntroWithPrelude(), 0);
                     StartDefaultActionWithGroundMove(GetObjectBySlot(0));
-                    data_ov000_020ca880 &= ~1;
+                    gCourseGateFlags &= ~1;
                     gTimeRemainingGateFlags &= ~0x10;
                 } else if (mCounter == 0 &&
                            ((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition << 4) >> 16 == 90) {
@@ -1574,7 +1574,7 @@ BOOL BossPackun::AdvanceFallThenSlam(s32 funcArgument) {
 BOOL BossPackun::AdvanceDefeatScaleUpThenDown(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         GetObjectBySlot(0)->mStompChainCount = 0;
-        data_ov000_020ca298 = 0;
+        gSharedSlotIndex = 0;
         gTimeRemainingGateFlags |= 0x10;
         StopSeqAndClearRequest(0x3c);
         mIsExecuteHoldSkipped = 1;
@@ -1614,7 +1614,7 @@ BOOL BossPackun::AdvanceDefeatScaleUpThenDown(s32 funcArgument) {
 BOOL BossPackun::AdvanceDefeatFog(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         GetObjectBySlot(0)->mStompChainCount = 0;
-        data_ov000_020ca298 = 0;
+        gSharedSlotIndex = 0;
         gCourseEndFlags |= COURSE_END_SLOT0_BIT;
         StopSeqAndClearRequest(0x3c);
         mIsExecuteHoldSkipped = 1;

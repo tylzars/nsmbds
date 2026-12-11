@@ -6,7 +6,7 @@ struct ProcessKind;
 
 class Process;
 
-class UnkStruct_021389d0;
+class ModeMenuScreen;
 
 Process *CreateKind329(void);
 

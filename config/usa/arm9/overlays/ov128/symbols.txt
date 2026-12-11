@@ -2279,7 +2279,7 @@ gMaxSpeedY kind:bss addr:0x02104c78
 gRibbonTurnAnimation kind:bss addr:0x02104c7c
 gRibbonHangUpAnimation kind:bss addr:0x02104c80
 gRibbonAlternateJumpAnimation kind:bss addr:0x02104c84
-data_ov128_02104c88 kind:bss addr:0x02104c88
+gRibbonUnreadAnimation kind:bss addr:0x02104c88
 gRibbonTrnedAnimation kind:bss addr:0x02104c8c
 gSideSwapBlockCount kind:bss addr:0x02104c90
 gArrayCount kind:bss addr:0x02104c94

@@ -40,8 +40,8 @@
 
 // Per slot: the state that selects the draw and advance handler.
 s32 gSubScreenStateBySlot[2];
-u8 data_ov000_020cbfc0[2];
-u8 data_ov000_020cbfc4[2];
+u8 gSlotEntrySetupPending[2];
+u8 gUnreadSlotEntry[2];
 u32 *gSubObjPaletteData;
 u32 *gSubObjGraphicsData;
 u32 *gMenuOptionGraphicsData;
@@ -58,7 +58,7 @@ static inline BOOL func_020bd6b4_inline1(void) {
 }
 
 static inline BOOL func_020bd6b4_inline3(void) {
-    return data_ov000_020ca880 == 0;
+    return gCourseGateFlags == 0;
 }
 
 static inline s32 func_020bd6b4_inline2(void) {

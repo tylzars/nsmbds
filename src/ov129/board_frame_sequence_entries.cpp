@@ -2,7 +2,7 @@
 #include "ov129/code_020fe950_ov129.h"
 
 s32 data_ov129_0211f790[2] = {-0x7e0aff20, -0xaf7c};
-FrameSequenceTable data_ov129_0211f798 = {data_ov129_0211f7d0, 0x15};
+FrameSequenceTable gBoardFixedPosSequenceTable = {data_ov129_0211f7d0, 0x15};
 s32 data_ov129_0211f7a8[2] = {-0x7e0aff20, -0xaf78};
 s32 data_ov129_0211f7a0[2] = {-0x7e12ff20, -0xaf74};
 s32 data_ov129_0211f7b0[4] = {-0x7e1aff20, 0x5090, 0x400580e0, -0xaf6c};

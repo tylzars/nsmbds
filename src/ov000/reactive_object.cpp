@@ -758,21 +758,21 @@ extern "C" ObjectKindRow gKindIndexRows[326] = {{0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
                                                 {0x110, 0x10, 0x22, 2, 0, 0, 0, 0, 0x2000, 0},
                                                 {8, 0, 4, 4, 0, 0, 0x40, 0x40, 0x67f2, 4},
                                                 {8, 0, 4, 4, 0, 0, 0x40, 0x40, 0x67f2, 4}};
-u8 data_ov000_020ca29c;
-s8 data_ov000_020ca298;
+u8 gIsKaitenWakuTriggered;
+s8 gSharedSlotIndex;
 u8 gPostStompTimer;
 u8 gNextTargetOffsetIndex;
-u8 data_ov000_020ca294;
+u8 gBombMenboAndWYouganActiveCount;
 u8 gSmallShotCount;
 u8 gIsEntryObjectsSkipped;
 u8 gIsExecuteHoldActive;
 u8 gNudgeKindBits;
 u16 data_ov000_020ca2a8;
 CreationFlagHandles gCreationFlagHandles;
-u32 data_ov000_020ca2b8;
+u32 gUnreadIndexFlags;
 u32 gNudgeRectMask;
 s32 gHorizontalLimit;
-s32 data_ov000_020ca2b0;
+s32 gIsGroundPoundSoundSuppressed;
 u32 gGlobalReactionFlags;
 u8 *gLastEntryFlagsPointer;
 CreationFlagMask gCreationFlagMask;
@@ -1785,7 +1785,7 @@ BOOL ReactiveObject::TryPassExecuteGate() {
     } else if ((globalReactionFlags & 0x100) && mDefeated == 0) {
         if (globalReactionFlags & endOnEventBit) {
             mPendingReactions &= ~REACTIVE_OBJECT_REACTION_END_ON_EVENT;
-            RequestEndOnEvent((ReactiveObject *) GetObjectBySlot(data_ov000_020ca298));
+            RequestEndOnEvent((ReactiveObject *) GetObjectBySlot(gSharedSlotIndex));
         } else {
             if (mHazardTimer != 0) {
                 mHazardTimer--;
@@ -2425,15 +2425,15 @@ void InitFogAndClearTables(void) {
     gPrevEntryEdgeY[1] = k;
     gHorizontalLimit = k;
     data_ov000_020ca2a8 = k;
-    data_ov000_020ca294 = k;
+    gBombMenboAndWYouganActiveCount = k;
     gNextTargetOffsetIndex = k;
     gSmallShotCount = k;
     gPostStompTimer = k;
-    data_ov000_020ca2b8 = k;
-    data_ov000_020ca2b0 = k;
+    gUnreadIndexFlags = k;
+    gIsGroundPoundSoundSuppressed = k;
     gIsEntryObjectsSkipped = k;
-    data_ov000_020ca29c = k;
-    data_ov000_020ca298 = -1;
+    gIsKaitenWakuTriggered = k;
+    gSharedSlotIndex = -1;
     if (gCourseSetupFlags & 1) {
         return;
     }
@@ -4359,11 +4359,11 @@ void ReactiveObject::RefreshRectIdAt(Vector *position) {
 }
 
 void ReactiveObject::SetIndexBit(u32 bitIndex) {
-    data_ov000_020ca2b8 |= 1 << (bitIndex & 0x1f);
+    gUnreadIndexFlags |= 1 << (bitIndex & 0x1f);
 }
 
 void ReactiveObject::ClearIndexBit(u32 bitIndex) {
-    data_ov000_020ca2b8 &= ~(1 << (bitIndex & 0x1f));
+    gUnreadIndexFlags &= ~(1 << (bitIndex & 0x1f));
 }
 
 Vector ReactiveObject::NormalizeUnlessZero(Vector &vector) {

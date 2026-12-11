@@ -12,7 +12,7 @@ extern s32 gWrapLevel;
 extern s32 gWrapLimit;
 extern s32 gCurrentViewLeft;
 extern s32 gCurrentSlot;
-extern s32 data_02085a80;
+extern s32 gUnreadPressToggle;
 extern s32 gLinkSessionKind;
 extern u8 gCurrentGroup;
 extern u8 gCurrentSubgroup;
@@ -21,7 +21,7 @@ extern u32 gSwapBuffersBit0;
 extern u32 gSwapBuffersBit1;
 extern u32 gWrapMask;
 extern s32 gWrapMaskAtLevel2;
-extern s32 data_02085a90;
+extern s32 gEntryMenuCycleValue;
 extern void (*gFrameHook)(void);
 extern u16 gCurrentKind;
 class TileMapView;
@@ -30,7 +30,7 @@ extern const u16 gDefaultToonTable[32];
 extern u32 gDispcntLayerBits;
 extern u32 gCourseSetupFlags;
 extern s32 gWorldMapCreationValue;
-extern u32 data_02085acc;
+extern u32 gSceneStateFlags;
 
 extern "C" {
 void NopBeforeSetWrapPositionFunc(void);

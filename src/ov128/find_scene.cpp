@@ -711,8 +711,7 @@ void FindScene::AdvanceMoveAtFixedAngle(s32 pieceIndex) {
         (((s64) data_02080304[angleIndexX * 2 + 1] * gFixedAngleSpeeds[mRound.mKind[pieceIndex]] + 0x800) >> 12);
     mRound.mPosX[pieceIndex] += deltaX;
     s32 angleIndexY = mRound.mAngleOrStep[pieceIndex] >> 4;
-    s32 deltaY =
-        (((s64) data_02080304[angleIndexY * 2] * gFixedAngleSpeeds[mRound.mKind[pieceIndex]] + 0x800) >> 12);
+    s32 deltaY = (((s64) data_02080304[angleIndexY * 2] * gFixedAngleSpeeds[mRound.mKind[pieceIndex]] + 0x800) >> 12);
     mRound.mPosY[pieceIndex] += deltaY;
     WrapPiecePosition(pieceIndex);
 }
@@ -728,8 +727,7 @@ void FindScene::AdvanceMoveAtKindAngle(s32 pieceIndex) {
         (((s64) data_02080304[angleIndexX * 2 + 1] * gKindAngleSpeeds[mRound.mKind[pieceIndex]] + 0x800) >> 12);
     mRound.mPosX[pieceIndex] += deltaX;
     s32 angleIndexY = mRound.mAngleOrStep[pieceIndex] >> 4;
-    s32 deltaY =
-        (((s64) data_02080304[angleIndexY * 2] * gKindAngleSpeeds[mRound.mKind[pieceIndex]] + 0x800) >> 12);
+    s32 deltaY = (((s64) data_02080304[angleIndexY * 2] * gKindAngleSpeeds[mRound.mKind[pieceIndex]] + 0x800) >> 12);
     mRound.mPosY[pieceIndex] += deltaY;
     WrapPiecePosition(pieceIndex);
 }
@@ -745,12 +743,10 @@ void FindScene::AdvanceMoveVertical(s32 pieceIndex) {
         return;
     }
     s32 angleIndexX = mRound.mAngleOrStep[pieceIndex] >> 4;
-    s32 deltaX =
-        (((s64) data_02080304[angleIndexX * 2 + 1] * gVerticalSpeeds[mRound.mKind[pieceIndex]] + 0x800) >> 12);
+    s32 deltaX = (((s64) data_02080304[angleIndexX * 2 + 1] * gVerticalSpeeds[mRound.mKind[pieceIndex]] + 0x800) >> 12);
     mRound.mPosX[pieceIndex] += deltaX;
     s32 angleIndexY = mRound.mAngleOrStep[pieceIndex] >> 4;
-    s32 deltaY =
-        (((s64) data_02080304[angleIndexY * 2] * gVerticalSpeeds[mRound.mKind[pieceIndex]] + 0x800) >> 12);
+    s32 deltaY = (((s64) data_02080304[angleIndexY * 2] * gVerticalSpeeds[mRound.mKind[pieceIndex]] + 0x800) >> 12);
     mRound.mPosY[pieceIndex] += deltaY;
     WrapPiecePosition(pieceIndex);
 }
@@ -776,8 +772,7 @@ void FindScene::AdvanceMoveHorizontal(s32 pieceIndex) {
         (((s64) data_02080304[angleIndexX * 2 + 1] * gHorizontalSpeeds[mRound.mKind[pieceIndex]] + 0x800) >> 12);
     mRound.mPosX[pieceIndex] += deltaX;
     s32 angleIndexY = mRound.mAngleOrStep[pieceIndex] >> 4;
-    s32 deltaY =
-        (((s64) data_02080304[angleIndexY * 2] * gHorizontalSpeeds[mRound.mKind[pieceIndex]] + 0x800) >> 12);
+    s32 deltaY = (((s64) data_02080304[angleIndexY * 2] * gHorizontalSpeeds[mRound.mKind[pieceIndex]] + 0x800) >> 12);
     mRound.mPosY[pieceIndex] += deltaY;
     WrapPiecePosition(pieceIndex);
 }
@@ -794,8 +789,7 @@ void FindScene::AdvanceMoveAtRandomAngle(s32 pieceIndex) {
         (((s64) data_02080304[angleIndexX * 2 + 1] * gRandomAngleSpeeds[mRound.mKind[pieceIndex]] + 0x800) >> 12);
     mRound.mPosX[pieceIndex] += deltaX;
     s32 angleIndexY = mRound.mAngleOrStep[pieceIndex] >> 4;
-    s32 deltaY =
-        (((s64) data_02080304[angleIndexY * 2] * gRandomAngleSpeeds[mRound.mKind[pieceIndex]] + 0x800) >> 12);
+    s32 deltaY = (((s64) data_02080304[angleIndexY * 2] * gRandomAngleSpeeds[mRound.mKind[pieceIndex]] + 0x800) >> 12);
     mRound.mPosY[pieceIndex] += deltaY;
     WrapPiecePosition(pieceIndex);
 }
@@ -1338,7 +1332,7 @@ void FindScene::StartCircleWindow() {
     mCircleWindow[0].mState = 0;
     mCircleWindow[0].mRadius = 0x40000;
     mCircleWindow[0].mUnk_04 = 0x1000;
-    data_02088828 = 1;
+    gUnreadIsWindowActive = 1;
 }
 
 void FindScene::AdvanceCircleWindow() {
@@ -1401,7 +1395,7 @@ void FindScene::DisableCircleWindow(s32 windowIndex) {
     reg_GX_DISPCNT &= ~0xe000;
     reg_GXS_DB_DISPCNT &= ~0xe000;
     gSubDispcntFlags |= 4;
-    data_02088828 = 0;
+    gUnreadIsWindowActive = 0;
 }
 
 void FindScene::RefreshCircleWindowEdges(s32 windowIndex) {
@@ -1491,7 +1485,7 @@ void FindScene::ProcessDeleteResult(s32 deleteResult) {
         reg_OS_IME = 1;
     }
     ValueTableScene::ProcessDeleteResult(deleteResult);
-    data_02088828 = 0;
+    gUnreadIsWindowActive = 0;
 }
 
 inline FindScene::~FindScene() {}

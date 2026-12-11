@@ -42,8 +42,9 @@ void AdvanceParentSessionByStep(void) {
             }
             break;
     }
-    if (gConnectionState == CONNECTION_STATE_PARENT_SESSION_STEP && (gConnectionStep == 1 || gConnectionStep == CONNECTION_PARENT_SESSION_STEP_RESET_WHEN_DONE)) {
-        if (--data_02088844 == 0) {
+    if (gConnectionState == CONNECTION_STATE_PARENT_SESSION_STEP &&
+        (gConnectionStep == 1 || gConnectionStep == CONNECTION_PARENT_SESSION_STEP_RESET_WHEN_DONE)) {
+        if (--gConnectionTimeoutCounter == 0) {
             gStatusBits = 0x1000;
         }
     }
@@ -89,8 +90,8 @@ void AdvanceParticipantConnection(void) {
         return;
     }
     if (participantBitCount < gParticipantCountThreshold) {
-        data_02088844++;
-        if (data_02088844 > 600) {
+        gConnectionTimeoutCounter++;
+        if (gConnectionTimeoutCounter > 600) {
             gStatusBits = 8;
         }
     } else {
@@ -137,7 +138,7 @@ BOOL TryCreateMessageThread(void) {
     TryDisableWirelessOutsideConnection();
     WriteParticipantInfo(gParticipantInfos);
     gParticipantInfos->mIsFilled = 1;
-    if (TryStartParentWithUserGameInfo(gSessionGgid, data_0208881c,
+    if (TryStartParentWithUserGameInfo(gSessionGgid, gParentStartArgument,
                                        (u32) (gParticipantInfos->mIsFilled ? gParticipantInfos : NULL), 30) != 0) {
         ResetConnectionAndParticipants(1);
         gParticipantFlags[0] |= 2;
@@ -197,7 +198,7 @@ void StartParentSessionStepTimer(void) {
     }
     if (gConnectionStep == 0) {
         gConnectionStep = 1;
-        data_02088844 = 3600;
+        gConnectionTimeoutCounter = 3600;
     }
 }
 

@@ -252,7 +252,7 @@ void LiveScene::DrawAlternatingEntry(s32 drawX, s32 drawY) {
 }
 
 void DrawEntryByIndex(s32 entryIndex, s32 drawX, s32 drawY, s32 drawMode, s32 drawArg) {
-    DrawEntriesOnScreen(data_ov127_020b6ef0[entryIndex], drawX, drawY, drawMode, drawArg);
+    DrawEntriesOnScreen(gMarkerEntryTables[entryIndex], drawX, drawY, drawMode, drawArg);
 }
 
 void DrawNumberPlusOneAndEntry(s32 valueMinusOne, s32 drawX, s32 drawY, s32 drawMode, s32 drawArg) {

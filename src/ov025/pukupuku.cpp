@@ -257,7 +257,7 @@ BOOL Pukupuku::AdvanceRotateToFacing() {
 }
 
 void Pukupuku::SetupSpin() {
-    if (data_02088b94[2] > 0) {
+    if (gSeqVariables[2] > 0) {
         mIsSpinning = 1;
         mSpinAngle = 0;
     }

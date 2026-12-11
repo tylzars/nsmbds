@@ -318,15 +318,15 @@ BOOL GetMainFunctionIndex(void) {
 }
 
 void SetStartupScreenValue(u32 a) {
-    data_02085994 = a;
+    gStartupScreenValue = a;
 }
 
 BOOL GetStartupScreenValue(void) {
-    return data_02085994;
+    return gStartupScreenValue;
 }
 
 void SetStartupUnreadValue(u32 a) {
-    data_0208598c = a;
+    gStartupUnreadValue = a;
 }
 
 s32 NopHook(void) {

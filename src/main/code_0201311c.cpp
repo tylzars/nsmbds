@@ -43,7 +43,7 @@ void RequestObjectAndFadeOut(u32 objectId, u32 objectArgument) {
 }
 
 void RequestSaveResetSceneAndClearFlag(u32 objectArgument) {
-    data_02088f30 = 0;
+    gIsEndFadeBitsActionEnabled = 0;
     RequestObjectAndFadeOut(PROCESS_KIND_SAVE_RESET_SCENE, objectArgument);
 }
 

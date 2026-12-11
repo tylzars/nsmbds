@@ -40,7 +40,7 @@ extern u32 gBoxContentEntryIndices[12];
 extern void *gBoxFrameEntries[];
 extern u32 gBoxFrameEntryIndices[];
 extern s32 gProgressMarkerValues[];
-extern u8 data_ov000_020ca86c;
+extern u8 gIsChorotankIntroActive;
 extern PlaneVector gBoxScales[2];
 extern u8 gWinsBySlot[2];
 

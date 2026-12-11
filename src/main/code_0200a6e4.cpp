@@ -138,7 +138,7 @@ void InitSlotInput(void) {
         gSlotRepeatTimer[i] = 0;
         gSlotRepeatDelay[i] = 16;
         gSlotRepeatInterval[i] = 8;
-        data_0208767c[i] = 0;
+        gUnreadSlotDownHighNibble[i] = 0;
         for (j = 0; j < 4; j++) {
             gSlotDownBitsHistory[i][j] = 0;
             gSlotPressedBitsHistory[i][j] = 0;
@@ -179,7 +179,7 @@ BOOL UpdateSlotInputBits(void) {
         highNibble = (v & 0xf0) >> 4;
         gSlotPressedBits[i] = v & (v ^ gSlotDownBits[i]);
         gSlotDownBits[i] = v;
-        data_0208767c[i] = gSlotDownHighNibbleValues[highNibble];
+        gUnreadSlotDownHighNibble[i] = gSlotDownHighNibbleValues[highNibble];
         v = gSlotPressedBits[i];
         gSlotRepeatBits[i] = 0;
         for (j = 0; j < 16; j++) {
@@ -254,7 +254,7 @@ u16 gSlotRepeatBits[2];
 u16 gSlotRepeatTimer[2];
 u16 gSlotRepeatDelay[2];
 u16 gSlotRepeatInterval[2];
-u16 data_0208767c[2];
+u16 gUnreadSlotDownHighNibble[2];
 s32 gInputBytesRead;
 s32 gSlotHistoryIndex;
 s32 gInputBufferMode;

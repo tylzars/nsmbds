@@ -150,7 +150,7 @@ extern BgVBlankWriter gBgVBlankWriter;
 extern const s32 gPlainEntryCounts[4];
 extern const s32 gPlainCellPaletteRows[4][9];
 
-extern u8 data_ov130_021395e8;
+extern u8 gUnreadIsPopupScreenSaved;
 extern s32 gCurrentEntryIndex;
 extern s32 gPickedPlainRecordIndex;
 

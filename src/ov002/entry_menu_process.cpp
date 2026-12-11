@@ -282,23 +282,23 @@ void EntryMenuProcess::AdvanceRowMenu() {
                 if (mUnk_214 >= 0x70) {
                     mUnk_214 = -2;
                 }
-                data_02085a90 = mUnk_214;
+                gEntryMenuCycleValue = mUnk_214;
             } else if ((rowRepeatBits & 0x20) != 0) {
                 mUnk_214--;
                 if (mUnk_214 < -2) {
                     mUnk_214 = 0x6f;
                 }
-                data_02085a90 = mUnk_214;
+                gEntryMenuCycleValue = mUnk_214;
             }
             rowRepeatBits = func_ov002_020cc514_inline();
             if ((rowRepeatBits & 0x100) != 0) {
                 mUnk_214 += 0x80;
-                data_02085a90 = mUnk_214;
+                gEntryMenuCycleValue = mUnk_214;
             } else if ((rowRepeatBits & 0x200) != 0) {
                 mUnk_214 -= 0x80;
-                data_02085a90 = mUnk_214;
+                gEntryMenuCycleValue = mUnk_214;
             }
-            data_02085a90 = mUnk_214;
+            gEntryMenuCycleValue = mUnk_214;
             break;
         }
         case 8: {
@@ -512,7 +512,7 @@ void EntryMenuProcess::AdvanceEntryGrid() {
     }
     gCurrentGroup = mGroupIndex;
     gCurrentSubgroup = mSubgroupIndex;
-    data_02085a4c = mItemIndex;
+    gUnreadItemIndex = mItemIndex;
     u32 objectId;
     if ((pressedBits & 1) != 0) {
         objectId = gEntryTable[mSelectedIndex].mObjectIdOnLowBit;

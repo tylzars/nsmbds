@@ -16,7 +16,7 @@ extern const TileBoundsRecord gSurfaceJumperTileBounds;
 extern const s32 gSurfaceJumperDiveAccelerations[3];
 extern const u16 gSurfaceJumperJumpVelocities[4][2];
 extern const s32 gSurfaceJumperMoveVelocitiesByLevel[3][2];
-extern const u16 data_ov050_021482e4[8];
+extern const u16 gSurfaceJumperNonChildVelocities[8];
 extern const ColliderParams gSurfaceJumperColliderParams;
 
 class Collider;

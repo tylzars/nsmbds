@@ -69,14 +69,14 @@ PlayableSeqCountRow gPlayableSeqCounts[22] = {
 SoundEntryPool gSoundEntryPool;
 u8 gLoadedGroupId;
 s8 gJingleVolumeTarget;
-u8 data_ov130_02139630;
+u8 gUnreadSoundEngine;
 u8 gIsVolumeMuted;
 NNSSndHeap *gSoundHeap;
 s32 gVolumeStep;
 s32 data_ov130_02139644;
 NNSSndHandle gMusicHandle;
 NNSSndHandle gSoundHandle;
-s32 data_ov130_02139664;
+s32 gUnreadLowMusicStepFlag;
 s32 data_ov130_0213966c;
 s32 gMusicId;
 s32 gMusicVolume;
@@ -140,7 +140,7 @@ void AdvanceSound(void) {
 }
 
 void StartMusicOrStopIfNegative(s32 musicId) {
-    data_ov130_02139664 = 0;
+    gUnreadLowMusicStepFlag = 0;
     data_ov130_02139644 = 0;
     if (musicId < 0) {
         NNS_SndPlayerStopSeq(&gMusicHandle, 0);
@@ -356,7 +356,7 @@ void SetupSoundGroup(s32 groupId, u8 b) {
     }
     data_ov130_02138598 = b;
     gLoadedGroupId = groupId;
-    data_ov130_02139630 = 0;
+    gUnreadSoundEngine = 0;
 }
 
 void SetupSoundGroupWithOne(s32 groupId) {
@@ -364,7 +364,7 @@ void SetupSoundGroupWithOne(s32 groupId) {
 }
 
 void ClearUnreadSoundEngineByte(void) {
-    data_ov130_02139630 = 0;
+    gUnreadSoundEngine = 0;
 }
 
 s32 StartSeqArcGated(void *handle, u32 archiveIndex, s32 index) {
@@ -431,12 +431,12 @@ s32 CountPlayingSeqsOfPlayerOne(void) {
 }
 
 BOOL SetLowMusicTargetBigStepFlagOn(void) {
-    data_ov130_02139664 = 1;
+    gUnreadLowMusicStepFlag = 1;
     return SetMusicVolumeTargetAndIsReached(30, 0x6777);
 }
 
 BOOL SetLowMusicTargetSmallStepFlagOff(void) {
-    data_ov130_02139664 = 0;
+    gUnreadLowMusicStepFlag = 0;
     return SetMusicVolumeTargetAndIsReached(30, 0x555);
 }
 

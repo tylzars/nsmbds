@@ -9,18 +9,18 @@ inline EndFadeProcess::~EndFadeProcess() {}
 inline EntryMenuScreen::~EntryMenuScreen() {}
 
 Process *CreateKind329(void) {
-    return new UnkStruct_021389d0();
+    return new ModeMenuScreen();
 }
 
-void UnkStruct_021389d0::SetEntryCount() {
+void ModeMenuScreen::SetEntryCount() {
     mEntryCount = 5;
 }
 
-char *UnkStruct_021389d0::GetEntryText(s32 entryIndex) {
+char *ModeMenuScreen::GetEntryText(s32 entryIndex) {
     return gMenuEntryLabels[entryIndex];
 }
 
-void UnkStruct_021389d0::RequestEntryScene(s32 entryIndex) {
+void ModeMenuScreen::RequestEntryScene(s32 entryIndex) {
     switch (entryIndex) {
         case 0:
             SetMenuLevel(1);

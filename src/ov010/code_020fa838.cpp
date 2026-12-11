@@ -12,7 +12,7 @@ s16 gZoomFactorLimits[4] = {0x1400, 0x1400, 0x1400, 0x1400};
 u8 gUseZoomClamp[2];
 u16 gZoomHoldTimer;
 u8 gFollowLatch[2];
-u8 data_ov010_0212ae40[2];
+u8 gUnreadSlotZoom[2];
 s32 gZoomState;
 s32 gZoomDecreasePerCall;
 s32 gZoomIncreasePerCall;
@@ -36,7 +36,7 @@ void ResetZoom(s32 zoom) {
         gZoom[i] = zoom;
         gPrevZoom[i] = zoom;
         gZoomPerCall[i] = 0;
-        data_ov010_0212ae40[i] = 0;
+        gUnreadSlotZoom[i] = 0;
         gZoomFactor[i] = 0x1000;
         gUseZoomClamp[i] = 1;
         gFollowLatch[i] = 0;
@@ -313,7 +313,7 @@ void ResetSlotZoom(s32 zoom, s32 slot) {
     gPrevZoom[slot] = clamped;
     gZoomFrameCount[slot] = 1;
     gZoomPerCall[slot] = 0;
-    data_ov010_0212ae40[slot] = 0;
+    gUnreadSlotZoom[slot] = 0;
     gZoomFactor[slot] = 0x1000;
     gUseZoomClamp[slot] = 1;
     gFollowLatch[slot] = 0;

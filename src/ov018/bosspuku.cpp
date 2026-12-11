@@ -322,7 +322,7 @@ BOOL Bosspuku::AdvanceUntilBitSet(s32 funcArgument) {
             StartDefaultActionWithGroundMove(GetObjectBySlot(0));
             mViewLeftX = gViewLeft[0];
             mViewRightX = mViewLeftX + 0x100000;
-            data_ov000_020ca880 &= ~1;
+            gCourseGateFlags &= ~1;
             gTimeRemainingGateFlags &= ~0x10;
             SetCurrentFunc(&Bosspuku::AdvanceMoveBetweenLimits, 0);
             for (s32 i = 0; i < 4; i++) {
@@ -530,7 +530,7 @@ BOOL Bosspuku::AdvanceJumpArc(s32 funcArgument) {
 BOOL Bosspuku::AdvanceDefeatSquash(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         GetObjectBySlot(0)->mStompChainCount = 0;
-        data_ov000_020ca298 = 0;
+        gSharedSlotIndex = 0;
         gCourseEndFlags |= COURSE_END_SLOT0_BIT;
         StopSeqAndClearRequest(60);
         mIsExecuteHoldSkipped = 1;
@@ -579,7 +579,7 @@ const s32 gBosspukuFogStartAdjustments[11] = {-0x14, -0x14, -0x14, -0x14, -0xa, 
 BOOL Bosspuku::AdvanceDefeatFog(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         GetObjectBySlot(0)->mStompChainCount = 0;
-        data_ov000_020ca298 = 0;
+        gSharedSlotIndex = 0;
         gCourseEndFlags |= COURSE_END_SLOT0_BIT;
         StopSeqAndClearRequest(60);
         mIsExecuteHoldSkipped = 1;

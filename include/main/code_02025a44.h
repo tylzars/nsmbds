@@ -14,5 +14,5 @@ extern u32 data_02085aac;
 extern s32 gTimeRemainingRoundedUp;
 extern s32 data_02085a8c;
 extern s32 gCurrentSlot;
-extern u8 data_02085adc[8];
+extern u8 gUnreadBytes[8];
 extern SavedGameState gSavedGameState;

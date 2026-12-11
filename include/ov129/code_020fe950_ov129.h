@@ -202,7 +202,7 @@ extern FrameSequenceTable gEliminationDropImage;
 void AddToPieceCounter(s32 kind, s32 amount);
 void StartSwitchSoundOncePerFrame(void);
 extern FrameSequenceTable gFirstTileSequenceTable;
-extern FrameSequenceTable data_ov129_0211f798;
+extern FrameSequenceTable gBoardFixedPosSequenceTable;
 extern FrameSequenceTable gSecondTileSequenceTable;
 extern FrameSequenceTable gThirdTileSequenceTable;
 extern FrameSequenceTable gPlacedCellMarkerImage;

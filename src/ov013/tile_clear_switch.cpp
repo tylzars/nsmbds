@@ -90,7 +90,7 @@ BOOL TileClearSwitch::AdvanceContactThenEnterClear(s32 handlerArg) {
     if (step == 0) {
         SlotPlayer *player = GetObjectBySlot(0);
         player->mStompChainCount = 0;
-        data_ov000_020ca298 = 0;
+        gSharedSlotIndex = 0;
         gCourseEndFlags |= COURSE_END_SLOT0_BIT;
         StopSeqAndClearRequest(0x3c);
         mIsExecuteHoldSkipped = 1;
@@ -190,8 +190,8 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                 mTimer = mTimer - 1;
                 if (mTimer == 0) {
                     CreateEmitters121And122At(mLeftwardClearPos);
-                    gTileMapView->WriteTileValueFromTable((mLeftwardClearPos.x >> 12),
-                                                          (-mLeftwardClearPos.y >> 12), 0, 0);
+                    gTileMapView->WriteTileValueFromTable((mLeftwardClearPos.x >> 12), (-mLeftwardClearPos.y >> 12), 0,
+                                                          0);
                     AddBreakTransientAndScore(mLeftwardClearPos.x, mLeftwardClearPos.y, 2, 1, 0, 3, 4);
                     mTimer = 5;
                     mLeftwardClearPos.x = mLeftwardClearPos.x - 0x10000;
@@ -258,7 +258,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                         mTilesCleared = 0;
                         mStep = TILE_CLEAR_SWITCH_STEP_CLEAR_TILE_COLUMN;
                     } else {
-                        data_ov000_020cacf4 = 0x70000;
+                        gScrollTargetX = 0x70000;
                         Vector *secondFocusPlayerPosPtr = &GetObjectBySlot(0)->mPos;
                         Vector secondFocusPos;
                         secondFocusPos.x = secondFocusPlayerPosPtr->x;
@@ -317,7 +317,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
                     StartZoomChange(0x1000, 20, 0, 0);
-                    data_ov000_020cacf4 = mCameraGoalX;
+                    gScrollTargetX = mCameraGoalX;
                     gHorizontalToTargetActive = 1;
                     mStepTimer = 30;
                     mStep = TILE_CLEAR_SWITCH_STEP_COUNT_DOWN_THEN_SET_END_FLAG;

@@ -1100,7 +1100,7 @@ u8 gGlyphLevels[0x80];
 u8 gGlyphLineBytes[0x80];
 u16 gGlyphAngles[0x80];
 s32 gGlyphTileIndices[0x80];
-s32 data_ov008_020eee64[0x80];
+s32 gGlyphWavePhaseOrSpeed[0x80];
 s32 gGlyphHomeX[0x80];
 s32 gGlyphHomeY[0x80];
 s32 gGlyphOffsetY[0x80];
@@ -1239,7 +1239,7 @@ void AddLineGlyphs(s32 homeY, u8 *text, s32 c) {
                 gGlyphOffsetX[gGlyphCount] = ((rowDistance + (124 - gGlyphHomeX[glyphIndex])) * 2 + 80) << 4;
             }
             gGlyphDistances[gGlyphCount] = gGlyphOffsetX[gGlyphCount];
-            data_ov008_020eee64[gGlyphCount] = (AdvanceRandomAndCount() & 0x7c) >> 2;
+            gGlyphWavePhaseOrSpeed[gGlyphCount] = (AdvanceRandomAndCount() & 0x7c) >> 2;
             gGlyphWavePeriods[gGlyphCount] = ((AdvanceRandomAndCount() & 0x7c) >> 2) + 10;
             gGlyphOffsetY[gGlyphCount] = 0;
             gGlyphRippleOffsetX[gGlyphCount] = 0;
@@ -1381,7 +1381,7 @@ BOOL AdvanceLineGlyphsToHome(s32 lineIndex) {
             } else {
                 isFinished = FALSE;
                 s32 tableIndex =
-                    (((data_ov008_020eee64[glyphIndex] + gGlyphLines[lineIndex].mWaveFrames) & 31) << 11) >> 4;
+                    (((gGlyphWavePhaseOrSpeed[glyphIndex] + gGlyphLines[lineIndex].mWaveFrames) & 31) << 11) >> 4;
                 s32 stepDistance = 80;
                 stepDistance -= ((data_02080304[(tableIndex << 1) + 1] + 0x1000) >> 9);
                 if (stepDistance < 16) {
@@ -1437,7 +1437,7 @@ s32 ResetLineGlyphsAndGetMaxDistance(s32 lineIndex) {
             } else {
                 gGlyphDistances[glyphIndex] = rowDistance + (124 - homeX);
             }
-            data_ov008_020eee64[glyphIndex] = 0;
+            gGlyphWavePhaseOrSpeed[glyphIndex] = 0;
             if (gGlyphDistances[glyphIndex] > maxDistance) {
                 maxDistance = gGlyphDistances[glyphIndex];
             }
@@ -1498,13 +1498,13 @@ BOOL AdvanceLineGlyphsFlyOff(s32 lineIndex) {
                     distance += 5;
                     if (distance > 0) {
                         gGlyphDistances[glyphIndex] = 1;
-                        data_ov008_020eee64[glyphIndex] = distance << 3;
+                        gGlyphWavePhaseOrSpeed[glyphIndex] = distance << 3;
                     } else {
                         gGlyphDistances[glyphIndex] = distance;
                     }
                 } else {
-                    gGlyphDistances[glyphIndex] = gGlyphDistances[glyphIndex] + data_ov008_020eee64[glyphIndex];
-                    data_ov008_020eee64[glyphIndex] = data_ov008_020eee64[glyphIndex] + 12;
+                    gGlyphDistances[glyphIndex] = gGlyphDistances[glyphIndex] + gGlyphWavePhaseOrSpeed[glyphIndex];
+                    gGlyphWavePhaseOrSpeed[glyphIndex] = gGlyphWavePhaseOrSpeed[glyphIndex] + 12;
                     UpdateGlyphOffsetsAndLevel(glyphIndex);
                 }
                 isFinished = FALSE;

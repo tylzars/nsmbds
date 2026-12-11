@@ -265,7 +265,7 @@ s32 WorldMapCamera::AdvanceOnExecute() {
     LoadOrWriteMatrix44(gSineByDegree[degrees], gSineByDegree[shiftedDegrees], 0x1555, 0x1000, 0x800000, 0x1000, 1,
                         NULL);
     LoadOrWriteMatrix44(gSineByDegree[degrees], gSineByDegree[shiftedDegrees], 0x1555, 0x1000, 0x800000, 0x1000, 0,
-                        &data_027e00d0);
+                        &gProjectionMatrix);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
     return 1;
 }

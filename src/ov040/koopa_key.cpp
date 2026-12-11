@@ -73,14 +73,14 @@ s32 KoopaKey::ReactToHazard() {
 
 BOOL KoopaKey::EnterCarriedStateOnContact() {
     if ((u16) (mCollider.mContactCategoryBits & 1) != 0) {
-        data_ov000_020ca298 = mCollider.mContactSlot;
+        gSharedSlotIndex = mCollider.mContactSlot;
         mCollider.RemoveFromColliderList();
         SetCurrentFunc(&gKoopaKeyCarriedFuncEntry);
         SlotPlayer *slotPlayer;
         if (GetSlotCount() == 1) {
             slotPlayer = GetCurrentSlotObject();
         } else {
-            slotPlayer = GetObjectBySlot(data_ov000_020ca298);
+            slotPlayer = GetObjectBySlot(gSharedSlotIndex);
         }
         StartSoundId(SE_OBJ_KEY_APP, &mPos);
         slotPlayer->mUnk_780 = slotPlayer->mUnk_780 | 0x800000;
@@ -200,7 +200,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
         mUnk_51c = 0;
         StartZoomChange(0xc00, 30, 0, 0);
     } else if (step != -1) {
-        if (GetObjectBySlot(data_ov000_020ca298)->mActionsBlocked != 0) {
+        if (GetObjectBySlot(gSharedSlotIndex)->mActionsBlocked != 0) {
             mVisible = 0;
         }
         switch (mCarriedState) {
@@ -285,7 +285,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
                     StartZoomChange(0x1000, 20, 0, 0);
-                    data_ov000_020cacf4 = mScrollTargetX;
+                    gScrollTargetX = mScrollTargetX;
                     gHorizontalToTargetActive = 1;
                     if (mParamIndex != 5) {
                         mStepTimer = 30;
@@ -503,11 +503,11 @@ void KoopaKey::UpdateCarriedPlacement() {
     if (mCurrentFuncEntry != &gKoopaKeyCarriedFuncEntry) {
         return;
     }
-    if (data_ov000_020ca298 == -1) {
+    if (gSharedSlotIndex == -1) {
         return;
     }
-    mOwnerSlot = data_ov000_020ca298;
-    SlotPlayer *slotPlayer = GetObjectBySlot(data_ov000_020ca298);
+    mOwnerSlot = gSharedSlotIndex;
+    SlotPlayer *slotPlayer = GetObjectBySlot(gSharedSlotIndex);
     s32 power = slotPlayer->mPower;
     if (func_ov040_021450e0_inline(power, 0)) {
         depthOffset += 0x1000;

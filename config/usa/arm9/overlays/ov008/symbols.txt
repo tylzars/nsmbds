@@ -1359,7 +1359,7 @@ gGlyphLineBytes kind:bss addr:0x020eea24
 gTouchRipples kind:bss(size=0xc0) addr:0x020eeaa4
 gGlyphAngles kind:bss addr:0x020eeb64
 gGlyphTileIndices kind:bss addr:0x020eec64
-data_ov008_020eee64 kind:bss addr:0x020eee64
+gGlyphWavePhaseOrSpeed kind:bss addr:0x020eee64
 gGlyphWavePeriods kind:bss addr:0x020ef064
 gGlyphHomeX kind:bss addr:0x020ef264
 gGlyphHomeY kind:bss addr:0x020ef464

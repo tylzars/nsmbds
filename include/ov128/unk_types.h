@@ -743,7 +743,7 @@ extern NNSG3dResFileHeader *gRibbonHangUpAnimation;
 
 extern NNSG3dResFileHeader *gRibbonAlternateJumpAnimation;
 
-extern NNSG3dResFileHeader *data_ov128_02104c88;
+extern NNSG3dResFileHeader *gRibbonUnreadAnimation;
 
 extern NNSG3dResFileHeader *gRibbonTrnedAnimation;
 

@@ -843,7 +843,7 @@ gSegmentImage7Entries2 kind:data(any) addr:0x020b3e9c
 gSegmentImage7Entries1 kind:data(any) addr:0x020b3ea4
 gSegmentImage7Entries kind:data(any) addr:0x020b3eac
 gSegmentImageEntryTable kind:data(any) addr:0x020b3eb4
-data_ov127_020b3ee4 kind:data(any) addr:0x020b3ee4
+gCloudOamEntriesByImageIndex kind:data(any) addr:0x020b3ee4
 data_ov127_020b3eec kind:data(any) addr:0x020b3eec
 data_ov127_020b3ef4 kind:data(any) addr:0x020b3ef4
 gOamEntryOfImageIndex2 kind:data(any) addr:0x020b3efc
@@ -1205,8 +1205,8 @@ gMarkerTable3Entries kind:data(any) addr:0x020b6eb0
 gMarkerTable2Entries kind:data(any) addr:0x020b6ec0
 gMarkerTable0Entries kind:data(any) addr:0x020b6ed0
 gMarkerTable1Entries kind:data(any) addr:0x020b6ee0
-data_ov127_020b6ef0 kind:data(any) addr:0x020b6ef0
-data_ov127_020b6f04 kind:data(any) addr:0x020b6f04
+gMarkerEntryTables kind:data(any) addr:0x020b6ef0
+gMicLimitLevel kind:data(any) addr:0x020b6f04
 gPaletteFreeStart kind:bss addr:0x020b6f20
 gFourthRegionFreeEnd kind:bss addr:0x020b6f24
 gThirdRegionFreeEnd kind:bss addr:0x020b6f28

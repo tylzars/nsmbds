@@ -1073,7 +1073,7 @@ void KoopaNew::SetupDefeat() {
         }
     }
     GetObjectBySlot(0)->mStompChainCount = 0;
-    data_ov000_020ca298 = 0;
+    gSharedSlotIndex = 0;
     gCourseEndFlags |= COURSE_END_SLOT0_BIT;
     StopSeqAndClearRequest(60);
     ClearShakesWrapper();
@@ -1425,7 +1425,7 @@ BOOL KoopaNew::AdvanceFallToGround(s32 a) {
 
 void KoopaNew::StartDefaultActionAndClearFlags() {
     StartDefaultActionWithGroundMove(GetObjectBySlot(0));
-    data_ov000_020ca880 &= ~1;
+    gCourseGateFlags &= ~1;
     gTimeRemainingGateFlags &= ~0x10;
 }
 

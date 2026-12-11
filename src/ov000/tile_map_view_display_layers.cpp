@@ -458,7 +458,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
     gGlobalTimerId = 0;
     RequestSoundEndIfLastRequest(18);
     gViewScrollMode = 0;
-    data_ov000_020cad08 = 0;
+    gScrollLockBits = 0;
     mUnk_5a4[slot] = 0xfff;
     mVerticalFollows[slot].mSuspendedMinVerticalTarget = 0;
     mVerticalFollows[slot].mMinVerticalTarget = 0;
@@ -494,7 +494,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
     mUnk_574[slot] = 0;
     gIsAlternateFollowActive[slot] = 0;
     mZoneOffset[slot] = 0;
-    data_ov000_020cacb4[slot] = 0;
+    gIsKeyScrollDisabled[slot] = 0;
     mKeyScrollSoundOn[slot] = 0;
     for (g = 0; g < 16; g++) {
         mScrollZones[g].mCurrentOffset = 0;
@@ -516,7 +516,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
     mScrollCatchUps[slot].mVerticalGap = 0;
     mScrollCatchUps[slot].mHorizontalState = 0;
     mScrollCatchUps[slot].mVerticalState = 0;
-    if (isInitOnCreate != 0 && data_02085a5c != 0) {
+    if (isInitOnCreate != 0 && gIsChildCreatePending != 0) {
         mHorizontalLead[slot] = 0x20000;
         mHorizontalLeadPixels[slot] = 0x20;
     } else {
@@ -529,7 +529,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
     mFrozenScrollX = 0;
     mFrozenScrollY = 0;
     gHorizontalToTargetActive = 0;
-    data_ov000_020cacf4 = 0;
+    gScrollTargetX = 0;
     mScrollLimits[slot].mScrollPerCall = 0;
     gHorizontalScrollOffset = 0;
     gIsAutoScrollActive[slot] = 0;
@@ -690,7 +690,7 @@ s32 TileMapViewProcess::TryInitOnCreate() {
         mUnk_574[i] = 0;
         gDeathStartedForScroll[i] = 0;
         gPathScrollNextPointIndex[i] = 0;
-        data_ov000_020cacd0[i] = 0;
+        gUnreadSlotExecuteBlocked[i] = 0;
         mUnk_534[i] = 0;
         mUnk_53c[i] = 0;
         mUnk_544[i][0] = 0;
@@ -712,7 +712,7 @@ s32 TileMapViewProcess::TryInitOnCreate() {
     RequestSoundEndIfLastRequest(18);
     gGlobalTimerRemaining = 0;
     gGlobalTimerCycle = 0;
-    data_ov000_020cac9c = 0;
+    gUnreadFlagRampMask = 0;
     mShownCycleFrame = 0;
     mUnk_4cc = 0;
     mShownHoldFrame = 0;
@@ -857,9 +857,9 @@ s32 TileMapViewProcess::Release() {
         func_0204c0ac(gTileImageFileBuffer);
         gTileImageFileBuffer = NULL;
     }
-    if (data_ov000_020cad48 != NULL) {
-        func_0204c0ac(data_ov000_020cad48);
-        data_ov000_020cad48 = NULL;
+    if (gNeverAssignedBuffer != NULL) {
+        func_0204c0ac(gNeverAssignedBuffer);
+        gNeverAssignedBuffer = NULL;
     }
     if (gFirstPaletteTable != NULL) {
         func_0204c0ac(gFirstPaletteTable);

@@ -77,4 +77,4 @@ extern void (CourseCamera::*gCamStateUpdateFuncs[])();
 extern ProcessKind gCourseCameraRecord;
 extern CameraLevelParams gCameraLevelParams[4];
 extern ProcessKindRecord gSceneDriverRecord;
-extern MtxFx44 data_027e00d0;
+extern MtxFx44 gProjectionMatrix;

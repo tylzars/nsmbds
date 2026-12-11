@@ -160,15 +160,15 @@ BOOL WYougan::AdvanceLaunchFromOwner() {
 
 BOOL WYougan::AdvanceStartTimerThenStartDrop() {
     if (mCurrentFuncStep == 0) {
-        if (data_ov000_020ca294 != 0) {
+        if (gBombMenboAndWYouganActiveCount != 0) {
             RequestEndAndAdjustEntry(1);
             return TRUE;
         }
-        data_ov000_020ca294++;
+        gBombMenboAndWYouganActiveCount++;
         mFirstTimer = 0x20;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
-        data_ov000_020ca294--;
+        gBombMenboAndWYouganActiveCount--;
     } else if (mFirstTimer == 0) {
         SetCurrentFunc(&WYougan::AdvanceDropFromViewTop);
         return TRUE;

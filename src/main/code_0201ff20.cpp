@@ -185,7 +185,7 @@ s32 GetInvincibleTimer(s8 slotIndex) {
 }
 
 void SetSlotUnreadValue(s8 index, u32 value) {
-    data_0208b344[index] = value;
+    gUnreadSlotValues[index] = value;
 }
 
 void SetColorTimer(s32 slotIndex, s32 value) {

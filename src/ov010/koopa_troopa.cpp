@@ -442,7 +442,7 @@ BOOL KoopaTroopa::AdvanceGroundMove() {
         mTargetVelocity.z = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        if (data_02088b94[2] > 0) {
+        if (gSeqVariables[2] > 0) {
             SetCurrentFunc(GetAdvanceResetDirectionYEntryFromAdvanceGroundMove());
             return TRUE;
         }

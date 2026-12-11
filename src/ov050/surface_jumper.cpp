@@ -34,33 +34,61 @@ BOOL SurfaceJumper::TryCreateModelsOrLocateTexture() {
     return mPukupukuNsbmdAndNsbca.TryInitModelAndAnm(pukupukuNsbmd, pukupukuNsbca, 0, 0, 0) != 0;
 }
 
-inline SurfaceJumperFn SurfaceJumper::JumpArcFromContact() { return &SurfaceJumper::AdvanceJumpArc; }
+inline SurfaceJumperFn SurfaceJumper::JumpArcFromContact() {
+    return &SurfaceJumper::AdvanceJumpArc;
+}
 
-inline SurfaceJumperFn SurfaceJumper::MoveBelowFromInit() { return &SurfaceJumper::AdvanceMoveBelowSurface; }
+inline SurfaceJumperFn SurfaceJumper::MoveBelowFromInit() {
+    return &SurfaceJumper::AdvanceMoveBelowSurface;
+}
 
-inline SurfaceJumperFn SurfaceJumper::ClearChildFromDefeatedFall() { return &SurfaceJumper::AdvanceClearChildAndEnd; }
+inline SurfaceJumperFn SurfaceJumper::ClearChildFromDefeatedFall() {
+    return &SurfaceJumper::AdvanceClearChildAndEnd;
+}
 
-inline SurfaceJumperFn SurfaceJumper::JumpArcFromDiveThenRise() { return &SurfaceJumper::AdvanceJumpArc; }
+inline SurfaceJumperFn SurfaceJumper::JumpArcFromDiveThenRise() {
+    return &SurfaceJumper::AdvanceJumpArc;
+}
 
-inline SurfaceJumperFn SurfaceJumper::DiveThenRiseFromTimer() { return &SurfaceJumper::AdvanceDiveThenRise; }
+inline SurfaceJumperFn SurfaceJumper::DiveThenRiseFromTimer() {
+    return &SurfaceJumper::AdvanceDiveThenRise;
+}
 
-inline SurfaceJumperFn SurfaceJumper::MoveBelowFromJumpArc() { return &SurfaceJumper::AdvanceMoveBelowSurface; }
+inline SurfaceJumperFn SurfaceJumper::MoveBelowFromJumpArc() {
+    return &SurfaceJumper::AdvanceMoveBelowSurface;
+}
 
-inline SurfaceJumperFn SurfaceJumper::DiveThenRiseFromEnterView() { return &SurfaceJumper::AdvanceDiveThenRise; }
+inline SurfaceJumperFn SurfaceJumper::DiveThenRiseFromEnterView() {
+    return &SurfaceJumper::AdvanceDiveThenRise;
+}
 
-inline SurfaceJumperFn SurfaceJumper::DefeatedFallFromBlueShell() { return &SurfaceJumper::AdvanceDefeatedFall; }
+inline SurfaceJumperFn SurfaceJumper::DefeatedFallFromBlueShell() {
+    return &SurfaceJumper::AdvanceDefeatedFall;
+}
 
-inline SurfaceJumperFn SurfaceJumper::DefeatedFallFromContact() { return &SurfaceJumper::AdvanceDefeatedFall; }
+inline SurfaceJumperFn SurfaceJumper::DefeatedFallFromContact() {
+    return &SurfaceJumper::AdvanceDefeatedFall;
+}
 
-inline SurfaceJumperFn SurfaceJumper::DefeatedFallFromProjectile() { return &SurfaceJumper::AdvanceDefeatedFall; }
+inline SurfaceJumperFn SurfaceJumper::DefeatedFallFromProjectile() {
+    return &SurfaceJumper::AdvanceDefeatedFall;
+}
 
-inline SurfaceJumperFn SurfaceJumper::DefeatedFallFromPowerThree() { return &SurfaceJumper::AdvanceDefeatedFall; }
+inline SurfaceJumperFn SurfaceJumper::DefeatedFallFromPowerThree() {
+    return &SurfaceJumper::AdvanceDefeatedFall;
+}
 
-inline SurfaceJumperFn SurfaceJumper::DefeatedFallFromGroundPound() { return &SurfaceJumper::AdvanceDefeatedFall; }
+inline SurfaceJumperFn SurfaceJumper::DefeatedFallFromGroundPound() {
+    return &SurfaceJumper::AdvanceDefeatedFall;
+}
 
-inline SurfaceJumperFn SurfaceJumper::DiveThenRiseFromBossOrder() { return &SurfaceJumper::AdvanceDiveThenRise; }
+inline SurfaceJumperFn SurfaceJumper::DiveThenRiseFromBossOrder() {
+    return &SurfaceJumper::AdvanceDiveThenRise;
+}
 
-inline SurfaceJumperFn SurfaceJumper::DiveThenRiseFromNoBoss() { return &SurfaceJumper::AdvanceDiveThenRise; }
+inline SurfaceJumperFn SurfaceJumper::DiveThenRiseFromNoBoss() {
+    return &SurfaceJumper::AdvanceDiveThenRise;
+}
 
 inline Vector::Vector() {}
 
@@ -72,7 +100,7 @@ const s32 gSurfaceJumperDiveAccelerations[3] = {-0x400, -0x600, -0x800};
 const s32 gSurfaceJumperSpeedPerCallByLevel[3] = {0x100, 0x200, 0x400};
 // Row picked by a random value from 0 to 3: the upward speed first, the sideways speed second.
 const u16 gSurfaceJumperJumpVelocities[4][2] = {{0x6000, 0x2000}, {0x6400, 0x1c00}, {0x6200, 0x1e00}, {0x5e00, 0x1c00}};
-const u16 data_ov050_021482e4[8] = {0x7000, 0x2000, 0x5400, 0x1c00, 0x5200, 0x1e00, 0x4e00, 0x1c00};
+const u16 gSurfaceJumperNonChildVelocities[8] = {0x7000, 0x2000, 0x5400, 0x1c00, 0x5200, 0x1e00, 0x4e00, 0x1c00};
 const s32 gSurfaceJumperMoveVelocitiesByLevel[3][2] = {{0x2000, -0x2000}, {0x3000, -0x3000}, {0x4000, -0x4000}};
 const ColliderParams gSurfaceJumperColliderParams = {0, 0,    0x4000, 0x4000, 4,
                                                      0, 0x93, -2,     0,      ResolveEnemyOrPlayerContact};
@@ -398,7 +426,7 @@ BOOL SurfaceJumper::AdvanceJumpArc(s32 funcArgument) {
                 mVelocity.x = gSignByDirection[mFacing] * gSurfaceJumperJumpVelocities[randomIndex][1];
             }
         } else {
-            s32 nonChildJumpVelocityY = data_ov050_021482e4[0];
+            s32 nonChildJumpVelocityY = gSurfaceJumperNonChildVelocities[0];
             mVelocity.y = nonChildJumpVelocityY;
             mVerticalTarget = -nonChildJumpVelocityY;
         }

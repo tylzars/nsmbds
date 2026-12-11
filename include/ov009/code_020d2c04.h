@@ -9,7 +9,7 @@ class Vector;
 extern const u32 gTitleSceneGroupList[];
 extern const u32 gTitleSceneSeqList[];
 
-extern MtxFx44 data_027e00d0;
+extern MtxFx44 gProjectionMatrix;
 
 Process *CreateTitleMenu(void);
 Process *CreateOrthographicCamera(void);

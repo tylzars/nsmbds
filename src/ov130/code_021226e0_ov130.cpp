@@ -105,7 +105,7 @@ PlainEntryCell gPlainEntryCells[36] = {
     {0x159, 0, 255, 1, 9999, 0, {0, 0, 0, 0, 0}, 0, 0x38, 0x54},
 };
 u8 gIsValueTableWriteRequested;
-u8 data_ov130_021395e8;
+u8 gUnreadIsPopupScreenSaved;
 u8 gPickedLevelImageGroupPlusOne;
 s32 gSelectedEntryGroup;
 s32 gPickedPlainEntryKind;

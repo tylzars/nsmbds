@@ -19,7 +19,7 @@
 inline Vector::Vector() {}
 
 Process *CreateKind114(void) {
-    return new UnkStruct_02146734();
+    return new KoopaJrDemo();
 }
 
 BOOL LoadKoopaJrDemoAndPeachFiles(void) {
@@ -30,7 +30,7 @@ BOOL LoadKoopaJrDemoAndPeachFiles(void) {
     return TRUE;
 }
 
-BOOL UnkStruct_02146734::TryCreateModelsOrLocateTexture() {
+BOOL KoopaJrDemo::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_KOOPAJR_DEMO_NSBMD);
     NNSG3dResFileHeader *animationFile = FindSlotFileData(FILE_ENEMY_KOOPAJR_DEMO_NSBCA);
     if (mModel.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
@@ -41,7 +41,7 @@ BOOL UnkStruct_02146734::TryCreateModelsOrLocateTexture() {
                ->InitAnimationObject(&mModel.mRenderObject, visibilityFile, 0, NULL) != 0;
 }
 
-BOOL UnkStruct_02146734::SetCurrentFunc(Unk02146734Fn *newFuncEntry) {
+BOOL KoopaJrDemo::SetCurrentFunc(Unk02146734Fn *newFuncEntry) {
     if (mCurrentFuncEntry != NULL) {
         mCurrentFuncStep = -1;
         (this->*(*mCurrentFuncEntry))();
@@ -52,16 +52,16 @@ BOOL UnkStruct_02146734::SetCurrentFunc(Unk02146734Fn *newFuncEntry) {
     return TRUE;
 }
 
-void UnkStruct_02146734::AdvanceCurrentFuncOrDefault() {
+void KoopaJrDemo::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gDemoUntilPlayerNearFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
 
-void UnkStruct_02146734::ReactToProjectile() {}
+void KoopaJrDemo::ReactToProjectile() {}
 
-BOOL UnkStruct_02146734::AdvanceUntilPlayerNear() {
+BOOL KoopaJrDemo::AdvanceUntilPlayerNear() {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -145,7 +145,7 @@ BOOL UnkStruct_02146734::AdvanceUntilPlayerNear() {
             nearestPlayer->mMoveSpeed = 0;
             if ((nearestPlayer->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                 nearestPlayer->StartGoalJumpSurpriseOrFacingZero(1);
-                data_ov000_020ca880 |= 1;
+                gCourseGateFlags |= 1;
                 StopSeqAndClearRequest(30);
                 gTimeRemainingGateFlags |= 0x10;
                 if (mKind == 5) {
@@ -172,7 +172,7 @@ BOOL UnkStruct_02146734::AdvanceUntilPlayerNear() {
     return TRUE;
 }
 
-BOOL UnkStruct_02146734::AdvanceFall() {
+BOOL KoopaJrDemo::AdvanceFall() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
@@ -197,7 +197,7 @@ BOOL UnkStruct_02146734::AdvanceFall() {
     return TRUE;
 }
 
-BOOL UnkStruct_02146734::AdvanceAnimationOnce() {
+BOOL KoopaJrDemo::AdvanceAnimationOnce() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mModel.StartAnimation(1, 0x40000000, 0x800, 0);
@@ -215,7 +215,7 @@ BOOL UnkStruct_02146734::AdvanceAnimationOnce() {
     return TRUE;
 }
 
-BOOL UnkStruct_02146734::AdvanceRotateToFacing() {
+BOOL KoopaJrDemo::AdvanceRotateToFacing() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mFacing = mFacing ^ 1;
@@ -233,7 +233,7 @@ BOOL UnkStruct_02146734::AdvanceRotateToFacing() {
     return TRUE;
 }
 
-BOOL UnkStruct_02146734::AdvanceJumpSequence() {
+BOOL KoopaJrDemo::AdvanceJumpSequence() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mSequenceStep = 0;
@@ -298,7 +298,7 @@ BOOL UnkStruct_02146734::AdvanceJumpSequence() {
     return TRUE;
 }
 
-BOOL UnkStruct_02146734::AdvanceJumpForward() {
+BOOL KoopaJrDemo::AdvanceJumpForward() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mSequenceStep = 0;
@@ -354,7 +354,7 @@ BOOL UnkStruct_02146734::AdvanceJumpForward() {
     return TRUE;
 }
 
-void UnkStruct_02146734::StoreZoneScrollLimits() {
+void KoopaJrDemo::StoreZoneScrollLimits() {
     s32 zoneRect[4];
     FindZoneRectById(mZoneId & 0xff, zoneRect);
     s32 zoneRight = zoneRect[0] + zoneRect[2];
@@ -362,7 +362,7 @@ void UnkStruct_02146734::StoreZoneScrollLimits() {
     gTileMapView->StoreScrollLimit((zoneRight << 4) >> 16, 0);
 }
 
-void UnkStruct_02146734::ReplaceTileAtMarker(u32 replaceLimit, BOOL createsEffects) {
+void KoopaJrDemo::ReplaceTileAtMarker(u32 replaceLimit, BOOL createsEffects) {
     gTileMapView->WriteTileValueFromTable(mTileMarkPos.x >> 12, -mTileMarkPos.y >> 12, 0x88, 0);
     if (createsEffects != 0) {
         Vector particlePos(mTileMarkPos);
@@ -380,7 +380,7 @@ void UnkStruct_02146734::ReplaceTileAtMarker(u32 replaceLimit, BOOL createsEffec
     }
 }
 
-void UnkStruct_02146734::ReplaceTileAtPosition(u32 replaceLimit, Vector *position, BOOL createsEffects) {
+void KoopaJrDemo::ReplaceTileAtPosition(u32 replaceLimit, Vector *position, BOOL createsEffects) {
     gTileMapView->WriteTileValueFromTable((position->x + 0x10000) >> 12, -position->y >> 12, 0x88, 0);
     Vector particlePos;
     particlePos.x = position->x;
@@ -407,7 +407,7 @@ void UnkStruct_02146734::ReplaceTileAtPosition(u32 replaceLimit, Vector *positio
     }
 }
 
-void UnkStruct_02146734::ReplaceTileAtMarkerWithSound(u32 replaceLimit) {
+void KoopaJrDemo::ReplaceTileAtMarkerWithSound(u32 replaceLimit) {
     gTileMapView->WriteTileValueFromTable(mTileMarkPos.x >> 12, -mTileMarkPos.y >> 12, 0x88, 0);
     Vector particlePos(mTileMarkPos);
     particlePos.x += 0x8000;
@@ -423,7 +423,7 @@ void UnkStruct_02146734::ReplaceTileAtMarkerWithSound(u32 replaceLimit) {
     }
 }
 
-void UnkStruct_02146734::ReplaceTileColumn() {
+void KoopaJrDemo::ReplaceTileColumn() {
     Vector tilePos(mTileMarkPos);
     tilePos.y += 0xe0000;
     tilePos.x -= 0x190000;
@@ -433,7 +433,7 @@ void UnkStruct_02146734::ReplaceTileColumn() {
     }
 }
 
-BOOL UnkStruct_02146734::AdvanceReplaceTiles() {
+BOOL KoopaJrDemo::AdvanceReplaceTiles() {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mStateCounter = 1;
@@ -561,7 +561,7 @@ BOOL UnkStruct_02146734::AdvanceReplaceTiles() {
     return TRUE;
 }
 
-BOOL UnkStruct_02146734::AdvanceFlagSequence() {
+BOOL KoopaJrDemo::AdvanceFlagSequence() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mModel.StartAnimation(0, 0, 0x1000, 0);
@@ -683,14 +683,14 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
     return TRUE;
 }
 
-BOOL UnkStruct_02146734::AdvanceNormalState() {
+BOOL KoopaJrDemo::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     return TRUE;
 }
 
-void UnkStruct_02146734::RefreshNodePositionsAfterDraw() {}
+void KoopaJrDemo::RefreshNodePositionsAfterDraw() {}
 
-s32 UnkStruct_02146734::TryInitOnCreate() {
+s32 KoopaJrDemo::TryInitOnCreate() {
     mIsInvisible = 0;
     u32 creationParam = mCreationParam;
     mKind = creationParam & 0xf;
@@ -717,7 +717,7 @@ s32 UnkStruct_02146734::TryInitOnCreate() {
     }
     mUnk_518 = 0;
     *mVisibilityAnimation.mAnimationObject = mUnk_518;
-    mMainTileContact.SetBoundsFromObject(this, &data_ov040_02146474, NULL, NULL, NULL);
+    mMainTileContact.SetBoundsFromObject(this, &gZeroTileBoundsRecord, NULL, NULL, NULL);
     mEndBoundsSize.mX = 0x20;
     mEndBoundsSize.mY = 0x20;
     mBoundsOffset.mX = 0;
@@ -762,45 +762,45 @@ s32 UnkStruct_02146734::TryInitOnCreate() {
     return TRUE;
 }
 
-void UnkStruct_02146734::NotifyEndRequested() {}
+void KoopaJrDemo::NotifyEndRequested() {}
 
-s32 UnkStruct_02146734::Release() {
+s32 KoopaJrDemo::Release() {
     return TRUE;
 }
 
-Unk02146734Fn gDemoUntilPlayerNearFuncEntry = UnkStruct_02146734::AdvanceUntilPlayerNearFunc();
-Unk02146734Fn gDemoFallFuncEntry = UnkStruct_02146734::AdvanceFallFunc();
+Unk02146734Fn gDemoUntilPlayerNearFuncEntry = KoopaJrDemo::AdvanceUntilPlayerNearFunc();
+Unk02146734Fn gDemoFallFuncEntry = KoopaJrDemo::AdvanceFallFunc();
 const s32 gFormHeapSizes[2] = {0xc0, 0xc0};
-inline Unk02146734Fn UnkStruct_02146734::AdvanceAnimationOnceFunc() {
-    return &UnkStruct_02146734::AdvanceAnimationOnce;
+inline Unk02146734Fn KoopaJrDemo::AdvanceAnimationOnceFunc() {
+    return &KoopaJrDemo::AdvanceAnimationOnce;
 }
-inline Unk02146734Fn UnkStruct_02146734::AdvanceRotateToFacingFunc() {
-    return &UnkStruct_02146734::AdvanceRotateToFacing;
+inline Unk02146734Fn KoopaJrDemo::AdvanceRotateToFacingFunc() {
+    return &KoopaJrDemo::AdvanceRotateToFacing;
 }
-inline Unk02146734Fn UnkStruct_02146734::AdvanceJumpSequenceFunc() {
-    return &UnkStruct_02146734::AdvanceJumpSequence;
+inline Unk02146734Fn KoopaJrDemo::AdvanceJumpSequenceFunc() {
+    return &KoopaJrDemo::AdvanceJumpSequence;
 }
-inline Unk02146734Fn UnkStruct_02146734::AdvanceJumpForwardFunc() {
-    return &UnkStruct_02146734::AdvanceJumpForward;
+inline Unk02146734Fn KoopaJrDemo::AdvanceJumpForwardFunc() {
+    return &KoopaJrDemo::AdvanceJumpForward;
 }
-inline Unk02146734Fn UnkStruct_02146734::AdvanceReplaceTilesFunc() {
-    return &UnkStruct_02146734::AdvanceReplaceTiles;
+inline Unk02146734Fn KoopaJrDemo::AdvanceReplaceTilesFunc() {
+    return &KoopaJrDemo::AdvanceReplaceTiles;
 }
-inline Unk02146734Fn UnkStruct_02146734::AdvanceFlagSequenceFunc() {
-    return &UnkStruct_02146734::AdvanceFlagSequence;
+inline Unk02146734Fn KoopaJrDemo::AdvanceFlagSequenceFunc() {
+    return &KoopaJrDemo::AdvanceFlagSequence;
 }
-inline Unk02146734Fn UnkStruct_02146734::AdvanceFallFunc() {
-    return &UnkStruct_02146734::AdvanceFall;
+inline Unk02146734Fn KoopaJrDemo::AdvanceFallFunc() {
+    return &KoopaJrDemo::AdvanceFall;
 }
-inline Unk02146734Fn UnkStruct_02146734::AdvanceUntilPlayerNearFunc() {
-    return &UnkStruct_02146734::AdvanceUntilPlayerNear;
+inline Unk02146734Fn KoopaJrDemo::AdvanceUntilPlayerNearFunc() {
+    return &KoopaJrDemo::AdvanceUntilPlayerNear;
 }
-Unk02146734Fn gAnimationOnceFuncEntry = UnkStruct_02146734::AdvanceAnimationOnceFunc();
-Unk02146734Fn gRotateToFacingFuncEntry = UnkStruct_02146734::AdvanceRotateToFacingFunc();
-Unk02146734Fn gJumpSequenceFuncEntry = UnkStruct_02146734::AdvanceJumpSequenceFunc();
-Unk02146734Fn gJumpForwardFuncEntry = UnkStruct_02146734::AdvanceJumpForwardFunc();
-Unk02146734Fn gReplaceTilesFuncEntry = UnkStruct_02146734::AdvanceReplaceTilesFunc();
-Unk02146734Fn gFlagSequenceFuncEntry = UnkStruct_02146734::AdvanceFlagSequenceFunc();
-const TileBoundsRecord data_ov040_02146474 = {0, 0, 0};
+Unk02146734Fn gAnimationOnceFuncEntry = KoopaJrDemo::AdvanceAnimationOnceFunc();
+Unk02146734Fn gRotateToFacingFuncEntry = KoopaJrDemo::AdvanceRotateToFacingFunc();
+Unk02146734Fn gJumpSequenceFuncEntry = KoopaJrDemo::AdvanceJumpSequenceFunc();
+Unk02146734Fn gJumpForwardFuncEntry = KoopaJrDemo::AdvanceJumpForwardFunc();
+Unk02146734Fn gReplaceTilesFuncEntry = KoopaJrDemo::AdvanceReplaceTilesFunc();
+Unk02146734Fn gFlagSequenceFuncEntry = KoopaJrDemo::AdvanceFlagSequenceFunc();
+const TileBoundsRecord gZeroTileBoundsRecord = {0, 0, 0};
 const s32 gTriggerDistances[] = {0x80, 0x80, 0x60, 0x90, 0x70, 0x80, 0x80, 0x80, 0x60};
 ProcessKindRecord gKindRecord114 = {{CreateKind114, 0x72, 0x84}, LoadKoopaJrDemoAndPeachFiles};

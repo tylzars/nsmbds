@@ -435,4 +435,4 @@ extern AnimationFile gWjmpAnimationFile;
 extern AnimationFile gSdownAnimationFile;
 extern AnimationFile gStruggleAnimationFile;
 
-extern MtxFx44 data_027e00d0;
+extern MtxFx44 gProjectionMatrix;

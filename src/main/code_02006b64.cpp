@@ -904,25 +904,25 @@ void InitGlobalDefaults(void) {
     gWrapLimit = 0;
     gCurrentViewLeft = 0;
     gCurrentSlot = 0;
-    data_02085a80 = 0;
+    gUnreadPressToggle = 0;
     gLinkSessionKind = 0;
     gCurrentFlatItemIndex = 0;
     gCurrentGroup = 0;
     gCurrentSubgroup = 0;
     gFlagTableIndex = 0;
-    data_02085a4c = 0;
+    gUnreadItemIndex = 0;
     data_02085a40 = 0;
     data_02085a44 = 0;
     data_02085a48 = 0;
-    data_02085a20 = 0;
-    data_02085a58 = 0;
+    gObjectRequestBits = 0;
+    gUnreadClearedBySlotReset = 0;
     gWrapMask = -1;
     gWrapMaskAtLevel2 = -1;
     gCourseSetupFlags = 16;
     data_02085a24 = 0;
     gTransitionModelSlotBits = 0;
     gKeySetting = 0;
-    data_02085a90 = -1;
+    gEntryMenuCycleValue = -1;
     data_02085aac = 0;
     gCountedRandomAdvanceCount = 0;
     gSwapBuffersBit0 = 0;
@@ -947,7 +947,7 @@ void ResetSlotsAndRememberedState(void) {
 
 void ResetRevealPathAndFlagWord(void) {
     SetRevealPathRowIndexFromBit28(0);
-    data_02085acc = 0;
+    gSceneStateFlags = 0;
 }
 
 void ResetFlagsSlotsAndRandom(void) {
@@ -960,7 +960,7 @@ void ResetFlagsSlotsAndRandom(void) {
     s32 f = 0;
     s32 g = 0;
 
-    data_02085a5c = 1;
+    gIsChildCreatePending = 1;
     data_02085a64 = 0;
     ClearFlagsAndTimers();
     ClearUnreadByteArray();
@@ -970,19 +970,19 @@ void ResetFlagsSlotsAndRandom(void) {
         SetStarCoinCount(i, starCoinCount);
         SetInvincibleTimer(i, invincibleTimer);
         SetSlotUnreadValue(i, e);
-        data_0208b098[i] = f;
+        gSlotFlags[i] = f;
         SetSlotPositionAndCopyFlag(i, f, f);
         gSlotCopiedFlags[i] = g;
     }
     gCurrentFlatItemIndex = -1;
     SetRandomSeed(&gCountedRandomState, 1);
     gCountedRandomAdvanceCount = 0;
-    data_02085a08 = 0;
+    gContentObjectMode5Exists = 0;
 }
 
 u32 gSwapBuffersBit0;
 u32 data_02085ad0;
-u32 data_02085acc;
+u32 gSceneStateFlags;
 u8 gRevealSetIndices[4];
 s32 gWorldMapCreationValue;
 u32 gRandomSeed;
@@ -998,15 +998,15 @@ u32 gSwapBuffersBit1;
 s32 gNodeKind;
 s32 gWrapLevel;
 s32 gCurrentFlatItemIndex;
-s32 data_02085a90;
+s32 gEntryMenuCycleValue;
 s32 data_02085a8c;
 u32 gDispcntLayerBits;
 RandomState gCountedRandomState;
-s32 data_02085a80;
+s32 gUnreadPressToggle;
 s32 gCurrentSlot;
 s32 gTimeRemainingRoundedUp;
 u32 gButtonLayouts[2];
-u8 data_02085adc[8];
+u8 gUnreadBytes[8];
 SavedGameState gSavedGameState;
 
 inline RandomState::RandomState() {

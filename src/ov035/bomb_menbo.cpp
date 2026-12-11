@@ -94,7 +94,7 @@ s32 BombMenbo::Release() {
 
 void BombMenbo::NotifyEndRequested() {
     if (mBombMenboNsbmdAndNsbca.mAnimationIndex == 4) {
-        data_ov000_020ca294 = 0;
+        gBombMenboAndWYouganActiveCount = 0;
     }
 }
 
@@ -187,7 +187,7 @@ BOOL BombMenbo::AdvanceMoveThenPickNextFunc() {
                 } else {
                     SetCurrentFunc(&BombMenbo::AdvanceMoveThenPickNextFunc);
                 }
-            } else if (data_ov000_020ca294 != 0) {
+            } else if (gBombMenboAndWYouganActiveCount != 0) {
                 SetCurrentFunc(&BombMenbo::AdvanceMoveThenPickNextFunc);
             } else {
                 SetCurrentFunc(&BombMenbo::AdvanceCreateBakudanThenPickNextFunc);
@@ -211,7 +211,7 @@ BOOL BombMenbo::AdvanceFlipFacingYawThenEnterState() {
         mRotation.mAngleY = mRotation.mAngleY + gRotateYawPerCallByFacing[mFacing];
         if (mRotation.mAngleY == gFacingAngleY[mFacing]) {
             if (mHitSideContact != 0) {
-                if (data_ov000_020ca294 != 0) {
+                if (gBombMenboAndWYouganActiveCount != 0) {
                     SetCurrentFunc(&BombMenbo::AdvanceMoveThenPickNextFunc);
                 } else {
                     SetCurrentFunc(&BombMenbo::AdvanceCreateBakudanThenPickNextFunc);
@@ -235,13 +235,13 @@ BOOL BombMenbo::AdvanceCreateBakudanThenPickNextFunc() {
     s32 nearestOffsetY;
     s8 currentStep = mCurrentFuncStep;
     if (currentStep == 0) {
-        data_ov000_020ca294 = 1;
+        gBombMenboAndWYouganActiveCount = 1;
         mBombMenboNsbmdAndNsbca.StartAnimation(4, 0x40000000, 0x1000, 0);
         mBombMenboNsbmdAndNsbca.mFrameIndexCounter.mFramePosition = 0;
         mTimer = 0x30;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (currentStep == -1) {
-        data_ov000_020ca294 = 0;
+        gBombMenboAndWYouganActiveCount = 0;
     } else {
         mBombMenboNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         if (mBombMenboNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {

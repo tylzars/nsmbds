@@ -12,7 +12,7 @@
 #include "registers.h"
 #include "ov010/code_020f8354.h"
 
-const u8 data_ov010_02122630[8] = {0x45, 0, 0, 0, 0x41, 1, 0, 0};
+const u8 gSoundIdsByCharacter[8] = {0x45, 0, 0, 0, 0x41, 1, 0, 0};
 const ChainParams gChainParams[4] = {{0x8500, 0x2600, 0x4000, 6, 0},
                                      {0x8500, 0x5a00, -16384, 6, 0},
                                      {0x7200, 0x3800, 0x4000, 8, 0},
@@ -380,7 +380,7 @@ BOOL SegmentChain::AdvanceSquashGrowth(s32 funcArgument) {
         if (mTimer == 0) {
             carried->TryLaunchFromCarriedState(this, mParams->mLaunchSpeed, mTiltAngle, mParams->mFacingAngle, 0, 1,
                                                mParams->mUnk_06);
-            StartSoundIdStacked(((u32 *) data_ov010_02122630)[GetSlotCharacter(mCarriedSlot)], &mPos);
+            StartSoundIdStacked(((u32 *) gSoundIdsByCharacter)[GetSlotCharacter(mCarriedSlot)], &mPos);
             {
                 Vector tipPos(mPos.x + mTipOffset.mX, mPos.y + mTipOffset.mY, mPos.z + 0x1000);
                 s16 angleSineCosine[3];

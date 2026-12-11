@@ -52,7 +52,7 @@ void SetupCourseAndRequestObject(u32 objectId, s32 linkSessionKind, u8 groupInde
     gInputBufferMode = 0;
     gCurrentGroup = groupIndex;
     gCurrentSubgroup = subgroupIndex;
-    data_02085a4c = itemIndex;
+    gUnreadItemIndex = itemIndex;
     flatItemIndex = ComputeFlatItemIndex(groupIndex, subgroupIndex, itemIndex);
     slotCount = 0;
     if (slotMask & 1) {
@@ -89,7 +89,7 @@ void SetupCourseAndRequestObject(u32 objectId, s32 linkSessionKind, u8 groupInde
         gCourseSetupFlags |= 0x10;
     }
     gCurrentSlot = slotIndex;
-    data_02085a20 = 1;
+    gObjectRequestBits = 1;
     gLinkSessionKind = linkSessionKind;
     RequestObjectAndFadeOut(objectId, objectArgument);
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
@@ -110,7 +110,7 @@ void ClearUnreadByteArray(void) {
     s32 i;
 
     for (i = 0; i < 8; i++) {
-        data_02085adc[i] = 0;
+        gUnreadBytes[i] = 0;
     }
 }
 
@@ -133,7 +133,7 @@ s32 AddBitPendingOrRememberedAndCount(u32 coinIndex) {
     } else {
         gPendingCourseLowBits |= bitMask;
     }
-    data_02085a38 |= bitMask;
+    gUnreadCoinBits |= bitMask;
     currentMask = gPendingCourseLowBits;
     setBitCount = 0;
     for (i = 0; i < 3; i++) {
@@ -198,7 +198,7 @@ void SetCurrentCourseFirstEntryFlags(void) {
         }
     }
     gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][(u8) gSaveCache.mCourseIndex] |= entryFlags;
-    data_02085acc |= 4;
+    gSceneStateFlags |= 4;
 }
 
 void SetIrqsPerFrame(s32 irqsPerFrame) {

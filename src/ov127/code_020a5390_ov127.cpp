@@ -241,7 +241,7 @@ u8 ComputeMicLevelFromSamples() {
         if (crossingRate > 1883) {
             clampedRate = 1883;
         }
-        switch (data_ov127_020b6f04[0]) {
+        switch (gMicLimitLevel[0]) {
             case 2:
                 if (crossingRate >= 100 && crossingRate < 200) {
                     if (peakAmplitude >= 70 && gMicPeriodBuckets[0] <= 9 && gMicPeriodBuckets[0] >= 5 &&

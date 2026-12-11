@@ -580,7 +580,7 @@ void OpponentSearchScreen::AdvanceFourthPage() {
                     } else {
                         RequestPageAndStartTimer(&gEntryRequestPage, 30, 1);
                     }
-                    data_02088f30 = 0;
+                    gIsEndFadeBitsActionEnabled = 0;
                     return;
                 case 1:
                     mSelectedAnswer = pressedIndex;
@@ -654,7 +654,7 @@ void OpponentSearchScreen::AdvanceEntryRequestPage() {
         mButtons[2].StartNudge();
         RequestPageAndStartTimer(&gThirdPage, 30, 1);
         ShutDownConnection();
-        data_02088f30 = 1;
+        gIsEndFadeBitsActionEnabled = 1;
         mTextPanel.StopCycle();
         return;
     }
@@ -676,7 +676,7 @@ void OpponentSearchScreen::AdvanceEntryRequestPage() {
     }
     ShutDownConnection();
     RequestPageAndStartTimer(&gOpponentLeftPage, 1, 1);
-    data_02088f30 = 1;
+    gIsEndFadeBitsActionEnabled = 1;
     mTextPanel.StopCycle();
 }
 

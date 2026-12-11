@@ -65,5 +65,5 @@ void *AllocHeapBlockIntoSlot(FileSlot *slot, u32 size);
 void *LoadFileIntoSlot(FileSlot *slot, u32 fileId, u8 compression);
 
 extern u8 *gSlotBufferNext;
-extern s32 data_02085e0c;
+extern s32 gIsAlternateFileSlotsActive;
 extern u32 gSlotBufferRemaining;

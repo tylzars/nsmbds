@@ -766,7 +766,7 @@ BOOL KoopaJr::AdvanceIntro() {
             nearestObject->mMoveSpeed = 0;
             if ((nearestObject->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                 nearestObject->StartGoalJumpSurpriseOrFacingZero(0);
-                data_ov000_020ca880 = data_ov000_020ca880 | 1;
+                gCourseGateFlags = gCourseGateFlags | 1;
                 gTimeRemainingGateFlags = gTimeRemainingGateFlags | 0x10;
                 mIntroStep = 1;
                 gIsExecuteHoldActive = 1;
@@ -779,7 +779,7 @@ BOOL KoopaJr::AdvanceIntro() {
                 SetCurrentFunc(&gKoopaJrReadyEntry);
                 StartDefaultActionWithGroundMove(nearestObject);
                 StartSeqRememberingId(BGM_KUPPAJR);
-                data_ov000_020ca880 = data_ov000_020ca880 & ~1;
+                gCourseGateFlags = gCourseGateFlags & ~1;
                 gTimeRemainingGateFlags = gTimeRemainingGateFlags & ~0x10;
                 mAttackTimer = 0;
                 gIsExecuteHoldActive = 0;
@@ -1419,7 +1419,8 @@ BOOL KoopaJr::AdvanceGuardEnd() {
 BOOL KoopaJr::AdvanceKnockedUp() {
     if (mCurrentFuncStep == 0) {
         mModel.StartAnimation(0xa, 0x40000000, 0x800, 0);
-        mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask & ~COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING;
+        mCollider.mParams.mSecondCategoryMask =
+            mCollider.mParams.mSecondCategoryMask & ~COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING;
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mThrowEntryActive = 0;
         mVelocity.x = 0;
@@ -1465,7 +1466,8 @@ BOOL KoopaJr::AdvanceStunned() {
         }
         StartSoundIdUnlessRunning(SE_EMY_KPJR_JITABATA, &mPos);
         if (mStunTimer == 0) {
-            mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask | COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING;
+            mCollider.mParams.mSecondCategoryMask =
+                mCollider.mParams.mSecondCategoryMask | COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING;
             s32 scaledAngleY = MUL_FIXED12_ROUNDED(mRotation.mAngleY, 0x800);
             mColliderOffsetX = MUL_FIXED12_ROUNDED(scaledAngleY, mScale.y);
             mColliderOffsetY = MUL_FIXED12_ROUNDED(mScale.y, 0xd000);
@@ -1544,7 +1546,8 @@ BOOL KoopaJr::AdvanceHurtAfterStomp() {
                 SetCurrentFunc(&gKoopaJrDefeatGroundContactsEntry);
             } else {
                 mRotation.mAngleX = 0;
-                mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask | COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING;
+                mCollider.mParams.mSecondCategoryMask =
+                    mCollider.mParams.mSecondCategoryMask | COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING;
                 mCollider.AddToColliderList();
                 SetCurrentFunc(&gKoopaJrGuardEntry);
             }
@@ -1565,7 +1568,8 @@ BOOL KoopaJr::AdvanceAnimationThenReady() {
         mModel.StartAnimation(0xb, 0x40000000, 0x800, 0);
         mVelocity.x = 0;
         mVelocity.y = 0;
-        mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask | COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING;
+        mCollider.mParams.mSecondCategoryMask =
+            mCollider.mParams.mSecondCategoryMask | COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING;
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -1595,8 +1599,8 @@ BOOL KoopaJr::AdvanceDefeatGroundContacts() {
             *mKoopaJrNsbva.mAnimationObject = mDefaultVisibilityFrame;
         }
         if (mScripted == 0) {
-            data_ov000_020ca298 = GetObjectBySlot(gCurrentSlot)->mOwnerSlot;
-            gCourseEndFlags = gCourseEndFlags | (1 << data_ov000_020ca298);
+            gSharedSlotIndex = GetObjectBySlot(gCurrentSlot)->mOwnerSlot;
+            gCourseEndFlags = gCourseEndFlags | (1 << gSharedSlotIndex);
         }
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
@@ -1818,7 +1822,7 @@ BOOL KoopaJr::AdvanceEndAfterTimer() {
         mFirstTimer = 0x10;
     } else if (mCurrentFuncStep != -1) {
         if (mFirstTimer == 0) {
-            data_ov000_020ca298 = GetObjectBySlot(gCurrentSlot)->mOwnerSlot;
+            gSharedSlotIndex = GetObjectBySlot(gCurrentSlot)->mOwnerSlot;
             RequestEnd();
             gScreenTransitionHolder.mScreenTransition.mPlacementKind =
                 SCREEN_TRANSITION_PLACEMENT_KIND_SLOT_TILE_ALIGNED;

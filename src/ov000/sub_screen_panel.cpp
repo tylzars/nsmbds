@@ -241,7 +241,7 @@ static inline BOOL func_020bd6b4_inline1(void) {
 }
 
 static inline BOOL func_020bd6b4_inline3(void) {
-    return data_ov000_020ca880 == 0;
+    return gCourseGateFlags == 0;
 }
 
 static inline s32 func_020bd6b4_inline2(void) {
@@ -323,7 +323,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 slot) {
         MI_CpuFill8(SUB_BG1_SCR_U8() + 0x800, 0, 0x800);
         MI_CpuFill8(SUB_BG2_SCR_U8() + 0x800, 0, 0x800);
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & 0xffcfffef) | 0x10;
-        if ((data_02085acc & 0x20) != 0 || gNodeKind == 16) {
+        if ((gSceneStateFlags & 0x20) != 0 || gNodeKind == 16) {
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1c00;
         } else {
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1e00;
@@ -986,7 +986,7 @@ void CreatePickedProcessByCoinsAndSound(s32 slotIndex) {
     }
 
     if (i == 5) {
-        if (data_02085a08 != 0 || GetEntryArchiveIndex() == 4) {
+        if (gContentObjectMode5Exists != 0 || GetEntryArchiveIndex() == 4) {
             i = 4;
         }
     }
@@ -1001,7 +1001,7 @@ void SubScreenPanel::DrawPanel(s32 slot) {
     }
     DrawBoxAndContent(slot);
     DrawWorldAndNodeKindEntries();
-    if (gNodeKind != 12 && gNodeKind != 16 && (data_02085acc & 0x20) == 0) {
+    if (gNodeKind != 12 && gNodeKind != 16 && (gSceneStateFlags & 0x20) == 0) {
         DrawAndAdvanceProgressMarkers();
     }
     DrawLivesDigits();
@@ -1092,7 +1092,7 @@ void SubScreenPanel::DrawCollectiblesAndStartPulses() {
     Unk020c090cB *collectibleScale;
     u8 entryAddend;
 
-    if ((data_02085acc & 0x20) != 0) {
+    if ((gSceneStateFlags & 0x20) != 0) {
         return;
     }
     collectibleScale = mCollectibleScales;
@@ -1314,9 +1314,9 @@ void SubScreenPanel::LoadSubBg3Screen() {
 }
 
 u32 SubScreenPanel::IsBoxActive(s32 slot) {
-    if (gCurrentKind == 3 && (u8) (data_0208b098[slot] & 1) != 0 || (reg_GX_POWCNT & 0x8000) >> 15 == 0 ||
+    if (gCurrentKind == 3 && (u8) (gSlotFlags[slot] & 1) != 0 || (reg_GX_POWCNT & 0x8000) >> 15 == 0 ||
         !func_020bd6b4_inline1() && !func_020bd6b4_inline3() || (gCourseEndFlags & COURSE_END_SLOT0_BIT) != 0 ||
-        (data_02085acc & 0x20) != 0 || data_ov000_020ca86c != 0 || GetSlotStoredPower(slot) == 0) {
+        (gSceneStateFlags & 0x20) != 0 || gIsChorotankIntroActive != 0 || GetSlotStoredPower(slot) == 0) {
         return 0;
     }
     return 1;

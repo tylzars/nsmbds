@@ -915,7 +915,7 @@ BOOL Kuribo::AdvanceGrow(s32 a) {
         mScale.z = mScale.x;
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
             StartDefaultActionWithGroundMove(GetObjectBySlot(0));
-            data_ov000_020ca880 &= ~1;
+            gCourseGateFlags &= ~1;
             gTimeRemainingGateFlags &= ~0x10;
             PlaceAndAddMiddleBounds();
             PlaceAndAddLeftBounds();
@@ -1230,7 +1230,7 @@ BOOL Kuribo::AdvanceDefeatWithoutPlayer(s32 a) {
         mVelocity.z = 0;
         mModel.StartAnimation(6, 0x40000000, 0x800, 0);
         mKuriboNsbtp.StartAnimation(5, 0x40000000, 0x800, 0);
-        data_ov000_020cad08 |= 1;
+        gScrollLockBits |= 1;
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -1259,7 +1259,7 @@ BOOL Kuribo::AdvanceDefeatCarryPlayer(s32 a) {
         CreateSecondEmitterAt(14, emitterPos);
         CreateSecondEmitterAt(15, emitterPos);
         mEdgeZoomActive = 0;
-        data_ov000_020cad08 |= 1;
+        gScrollLockBits |= 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
@@ -1331,7 +1331,7 @@ BOOL Kuribo::AdvanceDefeatFog(s32 a) {
     if (step == 0) {
         mSecondTimer = 2;
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        data_ov000_020ca298 = 0;
+        gSharedSlotIndex = 0;
         mEdgeZoomActive = 0;
         gCourseEndFlags |= COURSE_END_SLOT0_BIT;
         StopSeqAndClearRequest(0x3c);
@@ -1339,7 +1339,7 @@ BOOL Kuribo::AdvanceDefeatFog(s32 a) {
         mFogState = KURIBO_FOG_STATE_START_FOG;
         AdvanceFogTable();
         if (mDefeatWithoutPlayer == 0) {
-            GetObjectBySlot(data_ov000_020ca298)->mStompChainCount = 0;
+            GetObjectBySlot(gSharedSlotIndex)->mStompChainCount = 0;
         }
     } else if (step != -1) {
         Vector pos = mPos;

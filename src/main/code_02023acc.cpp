@@ -92,14 +92,14 @@ void UpdateSceneHooksOnVBlank(void) {
     if (gSceneHooks != NULL) {
         gSceneHooks->UpdateOnVBlank();
     }
-    data_0208b584 = 0;
+    gIsBufferSwappedThisVBlank = 0;
 }
 
 void FlushAndSwapBuffersIfEnabled(void) {
     if (gIsG3xEnabled != 0) {
         NNS_G3dGeFlushBuffer();
         reg_G3_SWAP_BUFFERS = 3;
-        data_0208b584 = 1;
+        gIsBufferSwappedThisVBlank = 1;
     }
 }
 

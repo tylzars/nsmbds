@@ -295,10 +295,10 @@ public:
     /* 40 */ s32 mImageIndex;
 };
 
-class UnkStruct_021389d0 : public EntryMenuScreen {
+class ModeMenuScreen : public EntryMenuScreen {
 public:
-    UnkStruct_021389d0() {}
-    virtual ~UnkStruct_021389d0() {}
+    ModeMenuScreen() {}
+    virtual ~ModeMenuScreen() {}
     virtual void SetEntryCount();
     virtual char *GetEntryText(s32 entryIndex);
     virtual void RequestEntryScene(s32 entryIndex);
@@ -1075,13 +1075,13 @@ extern s32 gRoundCount;
 
 extern u16 gPickedObjectId;
 
-extern u8 data_ov130_02139630;
+extern u8 gUnreadSoundEngine;
 
 extern s32 gMusicVolume;
 
 extern s32 gJingleVolume;
 
-extern s32 data_ov130_02139664;
+extern s32 gUnreadLowMusicStepFlag;
 
 extern u8 gIsSoundGroupSetUp;
 

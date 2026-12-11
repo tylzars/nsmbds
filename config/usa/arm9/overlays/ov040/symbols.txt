@@ -1,27 +1,27 @@
-_ZN18UnkStruct_02146734D1Ev kind:function(arm,size=0x40) addr:0x02141e80 weak
-_ZN18UnkStruct_02146734D0Ev kind:function(arm,size=0x48) addr:0x02141ec0 weak
-_ZN18UnkStruct_021467347ReleaseEv kind:function(arm,size=0x8) addr:0x02141f08
-_ZN18UnkStruct_0214673418NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02141f10
-_ZN18UnkStruct_0214673415TryInitOnCreateEv kind:function(arm,size=0x29c) addr:0x02141f14
-_ZN18UnkStruct_0214673429RefreshNodePositionsAfterDrawEv kind:function(arm,size=0x4) addr:0x021421b0
-_ZN18UnkStruct_0214673418AdvanceNormalStateEv kind:function(arm,size=0x18) addr:0x021421b4
-_ZN18UnkStruct_0214673419AdvanceFlagSequenceEv kind:function(arm,size=0x454) addr:0x021421cc
-_ZN18UnkStruct_0214673419AdvanceReplaceTilesEv kind:function(arm,size=0x50c) addr:0x02142620
-_ZN18UnkStruct_0214673417ReplaceTileColumnEv kind:function(arm,size=0xa4) addr:0x02142b2c
-_ZN18UnkStruct_0214673428ReplaceTileAtMarkerWithSoundEj kind:function(arm,size=0xe0) addr:0x02142bd0
-_ZN18UnkStruct_0214673421ReplaceTileAtPositionEjP6Vectori kind:function(arm,size=0x178) addr:0x02142cb0
-_ZN18UnkStruct_0214673419ReplaceTileAtMarkerEji kind:function(arm,size=0xec) addr:0x02142e28
-_ZN18UnkStruct_0214673421StoreZoneScrollLimitsEv kind:function(arm,size=0x60) addr:0x02142f14
-_ZN18UnkStruct_0214673418AdvanceJumpForwardEv kind:function(arm,size=0x21c) addr:0x02142f74
-_ZN18UnkStruct_0214673419AdvanceJumpSequenceEv kind:function(arm,size=0x238) addr:0x02143190
-_ZN18UnkStruct_0214673421AdvanceRotateToFacingEv kind:function(arm,size=0xc0) addr:0x021433c8
-_ZN18UnkStruct_0214673420AdvanceAnimationOnceEv kind:function(arm,size=0xc8) addr:0x02143488
-_ZN18UnkStruct_0214673411AdvanceFallEv kind:function(arm,size=0xe4) addr:0x02143550
-_ZN18UnkStruct_0214673422AdvanceUntilPlayerNearEv kind:function(arm,size=0x36c) addr:0x02143634
-_ZN18UnkStruct_0214673417ReactToProjectileEv kind:function(arm,size=0x4) addr:0x021439a0
-_ZN18UnkStruct_0214673427AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x021439a4
-_ZN18UnkStruct_0214673414SetCurrentFuncEPMS_FivE kind:function(arm,size=0x84) addr:0x021439ec
-_ZN18UnkStruct_0214673430TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x94) addr:0x02143a70
+_ZN11KoopaJrDemoD1Ev kind:function(arm,size=0x40) addr:0x02141e80 weak
+_ZN11KoopaJrDemoD0Ev kind:function(arm,size=0x48) addr:0x02141ec0 weak
+_ZN11KoopaJrDemo7ReleaseEv kind:function(arm,size=0x8) addr:0x02141f08
+_ZN11KoopaJrDemo18NotifyEndRequestedEv kind:function(arm,size=0x4) addr:0x02141f10
+_ZN11KoopaJrDemo15TryInitOnCreateEv kind:function(arm,size=0x29c) addr:0x02141f14
+_ZN11KoopaJrDemo29RefreshNodePositionsAfterDrawEv kind:function(arm,size=0x4) addr:0x021421b0
+_ZN11KoopaJrDemo18AdvanceNormalStateEv kind:function(arm,size=0x18) addr:0x021421b4
+_ZN11KoopaJrDemo19AdvanceFlagSequenceEv kind:function(arm,size=0x454) addr:0x021421cc
+_ZN11KoopaJrDemo19AdvanceReplaceTilesEv kind:function(arm,size=0x50c) addr:0x02142620
+_ZN11KoopaJrDemo17ReplaceTileColumnEv kind:function(arm,size=0xa4) addr:0x02142b2c
+_ZN11KoopaJrDemo28ReplaceTileAtMarkerWithSoundEj kind:function(arm,size=0xe0) addr:0x02142bd0
+_ZN11KoopaJrDemo21ReplaceTileAtPositionEjP6Vectori kind:function(arm,size=0x178) addr:0x02142cb0
+_ZN11KoopaJrDemo19ReplaceTileAtMarkerEji kind:function(arm,size=0xec) addr:0x02142e28
+_ZN11KoopaJrDemo21StoreZoneScrollLimitsEv kind:function(arm,size=0x60) addr:0x02142f14
+_ZN11KoopaJrDemo18AdvanceJumpForwardEv kind:function(arm,size=0x21c) addr:0x02142f74
+_ZN11KoopaJrDemo19AdvanceJumpSequenceEv kind:function(arm,size=0x238) addr:0x02143190
+_ZN11KoopaJrDemo21AdvanceRotateToFacingEv kind:function(arm,size=0xc0) addr:0x021433c8
+_ZN11KoopaJrDemo20AdvanceAnimationOnceEv kind:function(arm,size=0xc8) addr:0x02143488
+_ZN11KoopaJrDemo11AdvanceFallEv kind:function(arm,size=0xe4) addr:0x02143550
+_ZN11KoopaJrDemo22AdvanceUntilPlayerNearEv kind:function(arm,size=0x36c) addr:0x02143634
+_ZN11KoopaJrDemo17ReactToProjectileEv kind:function(arm,size=0x4) addr:0x021439a0
+_ZN11KoopaJrDemo27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x021439a4
+_ZN11KoopaJrDemo14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x84) addr:0x021439ec
+_ZN11KoopaJrDemo30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x94) addr:0x02143a70
 _Z28LoadKoopaJrDemoAndPeachFilesv kind:function(arm,size=0x48) addr:0x02143b04
 _Z13CreateKind114v kind:function(arm,size=0x48) addr:0x02143b4c
 _ZN12PeachAndSignD1Ev kind:function(arm,size=0x8c) addr:0x02143b94 weak
@@ -64,7 +64,7 @@ _ZN14PositionMarker15TryInitOnCreateEv kind:function(arm,size=0x14) addr:0x02146
 _ZN14PositionMarker18AdvanceNormalStateEv kind:function(arm,size=0x8) addr:0x02146438
 _Z20CreatePositionMarkerv kind:function(arm,size=0x2c) addr:0x02146440
 gFormHeapSizes kind:data(any) addr:0x0214646c
-data_ov040_02146474 kind:data(any) addr:0x02146474
+gZeroTileBoundsRecord kind:data(any) addr:0x02146474
 gTriggerDistances kind:data(word[9]) addr:0x02146480
 gPeachAndSignBoundsRecord kind:data(word[3]) addr:0x021464a4
 gKoopaKeySideBounds kind:data(any) addr:0x021464b0
@@ -84,7 +84,7 @@ __sinit_koopa_key.cpp kind:function(arm,size=0x68) addr:0x02146654 local
 @4209 kind:data(any) addr:0x02146710 local
 @4203 kind:data(any) addr:0x02146718 local
 gKindRecord114 kind:data(any) addr:0x02146720
-_ZTV18UnkStruct_02146734 kind:data(word[71]) addr:0x0214672c
+_ZTV11KoopaJrDemo kind:data(word[71]) addr:0x0214672c
 @3593 kind:data(any) addr:0x02146848 local
 @3600 kind:data(any) addr:0x02146850 local
 @3621 kind:data(any) addr:0x02146858 local

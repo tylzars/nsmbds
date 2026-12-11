@@ -95,7 +95,7 @@ BOOL WCannon::AdvanceUntilPlayerCarried() {
                     approachTarget.y = mPos.y + 0x18000;
                     player->StartApproachTargetPosAndFlag(&approachTarget);
                     gTimeRemainingGateFlags = gTimeRemainingGateFlags | 0x10;
-                    data_ov000_020ca880 = data_ov000_020ca880 | 0x10;
+                    gCourseGateFlags = gCourseGateFlags | 0x10;
                 }
             }
         } else if (mClaimStep == 1) {

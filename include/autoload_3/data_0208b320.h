@@ -11,7 +11,7 @@ extern u8 gHasDeathStarted[4];
 extern s32 gIsAimRequested;
 extern s16 gGaugeValues[2];
 extern s32 gIsSurpriseRequested;
-extern s16 data_0208b344[2];
+extern s16 gUnreadSlotValues[2];
 extern u8 gSlotStoredPowers[4];
 extern s16 gInvincibleTimers[2];
 extern u8 gSlotCharacters[4];

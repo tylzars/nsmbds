@@ -72,7 +72,7 @@ void FlagKaitenWakuContact(Collider *wakuCollider, Collider *otherCollider) {
             }
         }
         waku->mIsTriggered = 1;
-        data_ov000_020ca29c = 1;
+        gIsKaitenWakuTriggered = 1;
     } else if (otherOwner->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if (wakuCollider->DoesContainCollider(otherCollider) == 0) {
             return;
@@ -246,7 +246,7 @@ void KaitenWaku::EndCarry(s32 angle) {
             }
         }
     }
-    data_ov000_020ca29c = 0;
+    gIsKaitenWakuTriggered = 0;
 }
 
 void KaitenWaku::UpdatePlayerPositions() {

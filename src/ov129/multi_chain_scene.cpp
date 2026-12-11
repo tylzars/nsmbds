@@ -1206,7 +1206,7 @@ void MultiChain::DrawSegments() {
                     Rotate(puffPos, segmentAngle);
                     puffPos.mX += segmentPos.mX;
                     puffPos.mY += segmentPos.mY;
-                    AddOamEntryWithScaleAndAngle(1, data_ov127_020b3ee4[cloudImageIndex], puffPos.mX >> 12,
+                    AddOamEntryWithScaleAndAngle(1, gCloudOamEntriesByImageIndex[cloudImageIndex], puffPos.mX >> 12,
                                                  puffPos.mY >> 12, -1, -1, 4096, (segmentAngle & 0xf800));
                 }
             }

@@ -86,7 +86,7 @@ extern s32 gSubScreenStateCounter;
 extern u8 gGlyphLevels[];
 extern u16 gGlyphAngles[];
 extern s32 gGlyphTileIndices[];
-extern s32 data_ov008_020eee64[];
+extern s32 gGlyphWavePhaseOrSpeed[];
 extern s32 gGlyphWavePeriods[];
 extern s32 gGlyphDistances[];
 extern u8 data_ov008_020f1468;

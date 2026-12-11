@@ -1459,10 +1459,10 @@ s32 WorldMapScene::TryInitOnCreate() {
         }
     }
     if ((creationValue & 0x1000) != 0) {
-        data_02085acc |= 0x10;
+        gSceneStateFlags |= 0x10;
     }
     if ((creationValue & 0x4000) != 0) {
-        if ((data_02085acc & 1) == 0) {
+        if ((gSceneStateFlags & 1) == 0) {
             gCurrentFlags |= 0x80000000;
         }
     }
@@ -1505,7 +1505,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     if ((creationValue & 0x100) != 0) {
         gWorldMapFlags |= 0x80;
     }
-    u32 stateBits = data_02085acc;
+    u32 stateBits = gSceneStateFlags;
     if ((stateBits & 4) != 0) {
         gWorldMapFlags |= 0x100;
     }
@@ -1604,7 +1604,7 @@ s32 WorldMapScene::TryInitOnCreate() {
         G3X_SetFogTable(gFogTable);
         G3X_SetFog(1, 0, 3, 0x1800);
     }
-    data_02085e0c = 0;
+    gIsAlternateFileSlotsActive = 0;
     LoadFilesAndSetMatTexParams();
     LoadFilesAndTexPlttBase();
     LoadWorldMapFiles();
@@ -1866,11 +1866,11 @@ void WorldMapScene::AdvanceMapState() {
             gPendingCourseLowBits = gRememberedLowBits;
         } else {
             gPendingCourseLowBits = 0;
-            if ((data_02085acc & 0x20) == 0) {
+            if ((gSceneStateFlags & 0x20) == 0) {
                 gRememberedLowBits = 0;
             }
         }
-        data_02085a38 = 0;
+        gUnreadCoinBits = 0;
         groupIndex = 0;
         subgroupIndex = 0;
         itemIndex = 0;
@@ -1882,7 +1882,7 @@ void WorldMapScene::AdvanceMapState() {
         }
         if (IsRememberedCourseCurrent() != 0) {
             gIsRememberedGameStateSet = 1;
-        } else if ((data_02085acc & 0x20) == 0) {
+        } else if ((gSceneStateFlags & 0x20) == 0) {
             ResetRememberedGameState();
         }
         CopyGameStateToSaved();
@@ -2014,7 +2014,7 @@ void WorldMapScene::AdvanceMenuState() {
                         } else {
                             gWindowDrawMode = WINDOW_DRAW_MODE_LINES_AND_OPTIONS_ONLY;
                             CreateWorldMapCanvasIfLayoutChanged(0xb, 0, gWorldMapMessageFile);
-                            data_02088f30 = 0;
+                            gIsEndFadeBitsActionEnabled = 0;
                             mSaveStep = WORLD_MAP_SCENE_MENU_SAVE_STEP_UNTIL_WRITE_TIMER;
                             mSaveWriteTimer = 0x78;
                             gSleepFlags |= 0x10;
@@ -2032,7 +2032,7 @@ void WorldMapScene::AdvanceMenuState() {
                             0) {
                             gWindowDrawMode = WINDOW_DRAW_MODE_SHIFTED_ENTRY_LINES_AND_OPTIONS;
                             CreateWorldMapCanvasIfLayoutChanged(0xc, 0, gWorldMapMessageFile);
-                            data_02088f30 = 1;
+                            gIsEndFadeBitsActionEnabled = 1;
                             mSaveStep = WORLD_MAP_SCENE_MENU_SAVE_STEP_UNTIL_CONFIRMED;
                         } else {
                             RequestSaveResetSceneAndClearFlag(0xf);
@@ -2131,7 +2131,7 @@ void WorldMapScene::AdvanceSaveChoiceState() {
                 if (gSelectedChoiceIndex == 0) {
                     gWindowDrawMode = WINDOW_DRAW_MODE_LINES_AND_OPTIONS_ONLY;
                     CreateWorldMapCanvasIfLayoutChanged(0xb, 0, gWorldMapMessageFile);
-                    data_02088f30 = 0;
+                    gIsEndFadeBitsActionEnabled = 0;
                     mSaveStep = WORLD_MAP_SCENE_SAVE_CHOICE_STEP_UNTIL_WRITE_TIMER;
                     mSaveWriteTimer = 0x78;
                     gSleepFlags |= 0x10;
@@ -2150,7 +2150,7 @@ void WorldMapScene::AdvanceSaveChoiceState() {
             if (TryWriteMarkedSlotSaveBlockWrapper(gSaveCache.mSlotIndexBlock.mSlotIndex, &gSaveCache) != 0) {
                 gWindowDrawMode = WINDOW_DRAW_MODE_SHIFTED_ENTRY_LINES_AND_OPTIONS;
                 CreateWorldMapCanvasIfLayoutChanged(0xc, 0, gWorldMapMessageFile);
-                data_02088f30 = 1;
+                gIsEndFadeBitsActionEnabled = 1;
                 mSaveStep = WORLD_MAP_SCENE_SAVE_CHOICE_STEP_UNTIL_CONFIRMED;
             } else {
                 RequestSaveResetSceneAndClearFlag(0xf);

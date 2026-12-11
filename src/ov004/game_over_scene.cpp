@@ -59,7 +59,7 @@ s32 GameOverScene::TryInitOnCreate() {
     reg_G2_BG1CNT = (reg_G2_BG1CNT & ~3) | 3;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
     reg_G2_BG3CNT = (reg_G2_BG3CNT & ~3) | 2;
-    data_02085e0c = 0;
+    gIsAlternateFileSlotsActive = 0;
     ClearFileTableLoadedFlags();
     LoadFileTableToObjVramOnce(0);
     LoadFileTableToObjVramOnce(6);

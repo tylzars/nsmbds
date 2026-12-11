@@ -94,7 +94,7 @@ public:
 // FlagRamp: counts calls down from 1 or 2; the level changes when it reaches 0.
     /* 408 */ s32 mRampTimer;
     /* 40c */ u8 mUnk_40c;
-// FlagRamp: one bit (1, 2 or 4) of data_ov000_020cac9c; set on entering ramp up, cleared on entering ramp down.
+// FlagRamp: one bit (1, 2 or 4) of gUnreadFlagRampMask; set on entering ramp up, cleared on entering ramp down.
     /* 40d */ u8 mBitMask;
     /* 40e */ u8 pad_40e[2];
 };

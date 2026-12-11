@@ -16,8 +16,8 @@ void AdvanceConnectionParentEntry(void) {
         case 0:
             if (gIsMultiBootOrFakeScan != 0) {
                 if (TryEntryToParent(4) == 0) {
-                    data_02088844++;
-                    if (data_02088844 > 180) {
+                    gConnectionTimeoutCounter++;
+                    if (gConnectionTimeoutCounter > 180) {
                         gStatusBits = 1;
                     }
                 }
@@ -29,8 +29,8 @@ void AdvanceConnectionParentEntry(void) {
                 gOwnParticipantIndex = GetOwnParticipantIndex();
                 ResetStages();
             } else {
-                data_02088844--;
-                if (data_02088844 == 0) {
+                gConnectionTimeoutCounter--;
+                if (gConnectionTimeoutCounter == 0) {
                     gStatusBits = 0x2000;
                 }
             }
@@ -100,7 +100,7 @@ void AdvanceConnectionStageExchange(void) {
         OS_LockMutex((struct OSMutex *) &gMutexHolder);
         if (gCurrentStage == 1) {
             gCurrentStage = 2;
-            data_020887f4 = 0;
+            gIsRecordExchangeStarted = 0;
             gConnectionLevel = 1;
         }
         OS_UnlockMutex((struct OSMutex *) &gMutexHolder);
@@ -232,7 +232,7 @@ void CheckParticipantsAndSeeds(void) {
 
     t = gConnectionLevel == 2;
     if (t) {
-        if (data_020887f4 != 0) {
+        if (gIsRecordExchangeStarted != 0) {
             firstSeed = GetParticipantRandomSeed(0);
             for (i = 1; i < gMaxParticipantCount; i++) {
                 if (gParticipantFlags[i] & 2) {
@@ -246,7 +246,7 @@ void CheckParticipantsAndSeeds(void) {
             gConnectionLevel = 1;
         }
     } else {
-        if (data_020887f4 == 0) {
+        if (gIsRecordExchangeStarted == 0) {
             return;
         }
         if (GetParticipantPayloadCode(0) != 2) {
@@ -280,7 +280,7 @@ void CheckParticipantsAndSeeds(void) {
 void StartConnectionState(u8 connectionState) {
     gConnectionState = connectionState;
     gConnectionStep = 0;
-    data_02088844 = 0;
+    gConnectionTimeoutCounter = 0;
 }
 
 BOOL TryStartParentEntry(void) {
@@ -353,7 +353,7 @@ void ResetConnectionAndParticipants(BOOL writeOwnInfo) {
     gByteExchangeSeed = 0;
     gPresentParticipantCount = 1;
     gOwnParticipantIndex = 0;
-    data_020887f4 = 0;
+    gIsRecordExchangeStarted = 0;
     gCurrentStage = 0;
     gRequestedStage = 0;
     if (writeOwnInfo) {
@@ -391,14 +391,14 @@ void ShutDownConnection(void) {
     }
     if (connectionState == CONNECTION_STATE_PARENT_SESSION_STEP) {
         gConnectionStep = CONNECTION_PARENT_SESSION_STEP_RESET_WHEN_DONE;
-        data_02088844 = 300;
+        gConnectionTimeoutCounter = 300;
         return;
     }
     if (connectionState == CONNECTION_STATE_FAKE_SCAN) {
         TryEndFakeScanAndFreeBuffer();
     } else if (connectionState == CONNECTION_STATE_NOP_HANDLER) {
         gConnectionStep = 3;
-        data_02088844 = 300;
+        gConnectionTimeoutCounter = 300;
         return;
     } else {
         TryShutDownWireless();

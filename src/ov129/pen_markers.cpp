@@ -65,9 +65,9 @@ void PenMarkers::DrawMarkers() {
             if (isDrawAllowed != 0) {
                 if (mMarkers[i].mKind == PEN_MARKER_KIND_WITH_EXTRA_OAM_ENTRIES) {
                     if (screenIndex == 0) {
-                        AddOamEntriesToSecondList(data_ov127_020b6ef0[i], drawX, drawY - 16);
+                        AddOamEntriesToSecondList(gMarkerEntryTables[i], drawX, drawY - 16);
                     } else {
-                        AddOamEntriesWithScaleAndAngle(0, data_ov127_020b6ef0[i], drawX, drawY - 16, -1, -1, 4096, 4096,
+                        AddOamEntriesWithScaleAndAngle(0, gMarkerEntryTables[i], drawX, drawY - 16, -1, -1, 4096, 4096,
                                                        0, -1);
                     }
                 }

@@ -51,5 +51,5 @@ void StopMicSampleAnalysis() {
 }
 
 void SetMicLimitLevel(u8 limitLevel) {
-    data_ov127_020b6f04[0] = limitLevel;
+    gMicLimitLevel[0] = limitLevel;
 }

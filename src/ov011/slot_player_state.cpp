@@ -272,7 +272,7 @@ void SlotPlayerState::RecordPowerForSlot() {
             SetSlotPower(slot, power);
             return;
         case SLOT_PLAYER_STATE_POWER_GIANT:
-            if ((u8) (data_02085a20 & 2) == 0) {
+            if ((u8) (gObjectRequestBits & 2) == 0) {
                 SetSlotPower(slot, power);
                 return;
             }
@@ -639,17 +639,17 @@ void SlotPlayerState::StartPowerTimerByPower() {
     switch (mPower) {
         case SLOT_PLAYER_STATE_POWER_GIANT:
             SetColorTimer(mOwnerSlot, 0x348);
-            data_0208b344[mOwnerSlot] = 0;
+            gUnreadSlotValues[mOwnerSlot] = 0;
             SetGaugeValue(mOwnerSlot, 0);
             break;
         case SLOT_PLAYER_STATE_POWER_TINY:
             SetColorTimer(mOwnerSlot, 0);
-            data_0208b344[mOwnerSlot] = 0x168;
+            gUnreadSlotValues[mOwnerSlot] = 0x168;
             StartSoundStacked(0x167, &mPos);
             break;
         default:
             SetColorTimer(mOwnerSlot, 0);
-            data_0208b344[mOwnerSlot] = 0;
+            gUnreadSlotValues[mOwnerSlot] = 0;
             break;
     }
 }
@@ -719,14 +719,14 @@ void SlotPlayerState::ApplyMaterialTextureIdsIfFlagSet() {
 }
 
 void SlotPlayerState::BlockActions() {
-    data_ov000_020ca880 |= 0x10;
+    gCourseGateFlags |= 0x10;
     gTimeRemainingGateFlags |= 0x40;
     mActionsBlocked = 1;
     mCollider.mDisabledBits |= COLLIDER_DISABLED_ACTIONS_BLOCKED;
 }
 
 void SlotPlayerState::UnblockActions() {
-    data_ov000_020ca880 &= ~0x10;
+    gCourseGateFlags &= ~0x10;
     gTimeRemainingGateFlags &= ~0x40;
     mActionsBlocked = 0;
     mCollider.mDisabledBits &= ~COLLIDER_DISABLED_ACTIONS_BLOCKED;
@@ -888,7 +888,7 @@ void RefreshSlotViewCenterAndVelocity(SlotPlayer *slotPlayer, s32 slotIndex) {
     gSlotViewVelocity[slotIndex].x = slotPlayer->mVelocity.x;
     gSlotViewVelocity[slotIndex].y = slotPlayer->mVelocity.y;
     gSlotViewVelocity[slotIndex].z = slotPlayer->mVelocity.z;
-    data_ov000_020cacd0[slotIndex] = gExecuteBlockedMask & 4;
+    gUnreadSlotExecuteBlocked[slotIndex] = gExecuteBlockedMask & 4;
 }
 
 BOOL SlotPlayerState::RemoveLifeOnce() {

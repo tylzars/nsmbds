@@ -2,7 +2,7 @@
 #include "main/code_02023acc.h"
 #include "main/code_02025f50.h"
 
-u8 data_0208b584;
+u8 gIsBufferSwappedThisVBlank;
 u8 gSubDispcntBits13to15;
 u8 gSubDispcntFlags;
 u8 gMainDispcntBits13to15;

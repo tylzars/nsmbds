@@ -302,7 +302,7 @@ s32 NetNokonoko::TryInitOnCreate() {
 }
 
 BOOL NetNokonoko::AdvanceNormalState() {
-    if (data_ov000_020ca29c != 0) {
+    if (gIsKaitenWakuTriggered != 0) {
         mNetNokonokoNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         RequestEndIfOutOfBounds(0);
         return TRUE;

@@ -34,14 +34,14 @@ typedef struct EntryListPair {
     /* 00 */ void *mFirstEntries;
     /* 04 */ void *mSecondEntries;
 } EntryListPair;
-extern EntryListPair data_ov129_0211e988;
+extern EntryListPair gEntryListPair;
 
 typedef struct EntryListTriple {
     /* 00 */ void *mFirstEntries;
     /* 04 */ void *mSecondEntries;
     /* 08 */ void *mThirdEntries;
 } EntryListTriple;
-extern EntryListTriple data_ov129_02121410;
+extern EntryListTriple gEntryListTriple;
 
 class LiveScene;
 extern LiveScene *gLiveScene;
@@ -1289,7 +1289,7 @@ extern NNSG3dResFileHeader *gCharacterFirejmpAnm;
 
 extern void (*gContactCallback)(MultiCharacter *a, MultiCharacter *b);
 
-extern NNSG3dResFileHeader *data_ov129_02121adc;
+extern NNSG3dResFileHeader *gMultiRibbonUnreadLastAnimation;
 
 extern NNSG3dResFileHeader *data_ov129_02121ae0;
 
@@ -1297,7 +1297,7 @@ extern NNSG3dResFileHeader *gObjectFallOutAnmHeader;
 
 extern NNSG3dResFileHeader *data_ov129_02121ae8;
 
-extern NNSG3dResFileHeader *data_ov129_02121aec;
+extern NNSG3dResFileHeader *gMultiRibbonUnreadJmpedAnimation;
 
 extern NNSG3dResFileHeader *gObjectRisingAnmHeader;
 
@@ -1306,9 +1306,9 @@ extern MultiRibbonCharacter *gObjectArray;
 
 extern NNSG3dResFileHeader *data_ov129_02121af8;
 
-extern NNSG3dResFileHeader *data_ov129_02121afc;
+extern NNSG3dResFileHeader *gMultiRibbonUnreadAnimation;
 
-extern s32 data_ov129_02121b0c;
+extern s32 gUnreadIsLaunchStarted;
 
 extern s32 gNextLaunchSide;
 
@@ -1396,7 +1396,7 @@ extern s32 gObjectCountLimit;
 
 extern s32 gObjectCount;
 
-extern s32 data_ov129_02121b08;
+extern s32 gUnreadFallOutCounter;
 
 extern AnimationFile data_ov129_02121b14;
 extern AnimationFile data_ov129_02121b24;

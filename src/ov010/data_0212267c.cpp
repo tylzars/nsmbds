@@ -75,7 +75,7 @@
 
 const u8 gKnockBackAnimationIds[4] = {0x13, 0x2d, 0x3b, 0x3c};
 const u8 gKnockBackAnimationFrameLimits[4] = {9, 0xa, 0, 0};
-const u32 data_ov010_0212267c[1] = {0xb0005000};
+const u32 gAngleYByFacing[1] = {0xb0005000};
 const u32 gDeathRiseSoundIds[2] = {0x80, 0x81};
 const u32 gSpinJumpSoundIds[2] = {0xc7, 0x180};
 const u32 gJumpHangSoundIds[2] = {0x47, 0x143};

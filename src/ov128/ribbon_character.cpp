@@ -58,7 +58,7 @@ inline RibbonCharacterFn RibbonCharacter::GetAdvanceMoveRightThenRiseFunc() {
 NNSG3dResFileHeader **gRibbonAnimationTable[] = {&gRibbonJumpAnimation, &gRibbonAlternateJumpAnimation,
                                                  &gRibbonWjmpAnimation};
 // located from the 2jmp2 file object, never read.
-NNSG3dResFileHeader *data_ov128_02104c88;
+NNSG3dResFileHeader *gRibbonUnreadAnimation;
 NNSG3dResFileHeader *gRibbonTurnAnimation;
 static s32 data_ov128_unused_06[2] = {1, 1}; // no code reads it; the link drops it
 RibbonCharacter *gArray;
@@ -316,7 +316,7 @@ RibbonCharacter::~RibbonCharacter() {
     gRibbonHangUpAnimation = NULL;
     gRibbonRollJumpEndAnimation = NULL;
     gRibbonWalkAnimation = NULL;
-    data_ov128_02104c88 = NULL;
+    gRibbonUnreadAnimation = NULL;
     gRibbonJmpedAnimation = NULL;
     gRibbonTurnAnimation = NULL;
     gRibbonTrnedAnimation = NULL;
@@ -332,7 +332,7 @@ BOOL RibbonCharacter::TryInitModelAndAnimation() {
     gRibbonHangUpAnimation = AcquireFileHeader(&gRibbonHangUpAnimationFile);
     gRibbonRollJumpEndAnimation = AcquireFileHeader(&gRibbonRollJumpEndAnimationFile);
     gRibbonWalkAnimation = AcquireFileHeader(&gRibbonWalkAnimationFile);
-    data_ov128_02104c88 = AcquireFileHeader(&data_ov128_02104cd4);
+    gRibbonUnreadAnimation = AcquireFileHeader(&data_ov128_02104cd4);
     gRibbonJmpedAnimation = AcquireFileHeader(&gRibbonJmpedAnimationFile);
     gRibbonTurnAnimation = AcquireFileHeader(&gRibbonTurnAnimationFile);
     gRibbonTrnedAnimation = AcquireFileHeader(&gRibbonTrnedAnimationFile);

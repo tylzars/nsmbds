@@ -5228,7 +5228,7 @@ void SlotPlayer::StartDeath() {
     mKind = SLOT_PLAYER_KIND_DEATH;
     SetColorTimer(mOwnerSlot, 0);
     gInvincibleTimers[mOwnerSlot] = 0;
-    data_0208b344[mOwnerSlot] = 0;
+    gUnreadSlotValues[mOwnerSlot] = 0;
     ApplyMaterialTextureIdsIfFlagSet();
     ClearInvincibleDrawFlag();
     mIsVisible = 1;
@@ -5734,7 +5734,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
             if (flag != 0) {
                 mUnk_b68 = 1;
             } else {
-                slotFlags = data_0208b098[slot];
+                slotFlags = gSlotFlags[slot];
                 if ((u8) (slotFlags & 8) != 0) {
                     gScreenTransitionHolder.mScreenTransition.mShapeIndex[slot] = 1;
                 } else if ((u8) (slotFlags & 2) != 0) {
@@ -5746,7 +5746,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                         GetShapeIndexForCharacter(GetSlotCharacter(slot));
                 }
             }
-            data_0208b098[slot] &= ~6;
+            gSlotFlags[slot] &= ~6;
             gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot] |=
                 SCREEN_TRANSITION_LEVEL_FLAG_FADE_OUT_BUSY | SCREEN_TRANSITION_LEVEL_FLAG_FADE_OUT_REQUESTED;
             gFadeOutRequestedSlotBits |= (u8) (1 << slot);
@@ -5827,7 +5827,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                     if (!func_ov010_0211870c_inline2(gLinkSessionKind)) {
                         LoadGroupWhenIdDiffers();
                     }
-                    if ((u8) (data_0208b098[slot] & 8) == 0) {
+                    if ((u8) (gSlotFlags[slot] & 8) == 0) {
                         ResumeOtherSlotObjects();
                     }
                     break;
@@ -5835,7 +5835,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                     ResetPrevViewAndCreateEntryObjects((u8) slot);
                     gTileMapView->ApplyRectsAndRefreshSlots();
                     mActionFuncStep++;
-                    flagsPtr = &data_0208b098[slot];
+                    flagsPtr = &gSlotFlags[slot];
                     if ((u8) (*flagsPtr & 8) != 0) {
                         gScreenTransitionHolder.mScreenTransition.mShapeIndex[slot] = 1;
                     } else {
@@ -5946,12 +5946,12 @@ BOOL SlotPlayer::AdvanceEntranceSetupAndStart(s32 funcArgument) {
                     }
                     break;
                 case SLOT_PLAYER_ENTRANCE_SETUP_STEP_SETUP_BY_ENTRANCE_TYPE:
-                    data_ov000_020cbfc0[slot] = 1;
+                    gSlotEntrySetupPending[slot] = 1;
                     SetupByEntranceType(gSlotEntries[slot]->mEntranceType);
                     mActionFuncStep++;
                     break;
                 case SLOT_PLAYER_ENTRANCE_SETUP_STEP_FADE_IN_REQUEST:
-                    if (data_ov000_020cbfc0[slot] == 0 ||
+                    if (gSlotEntrySetupPending[slot] == 0 ||
                         (data_02087650[gOwnParticipantInputIndex].mPressedBits & 0x2000) != 0) {
                         mActionFuncStep++;
                         gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot] |=
@@ -7599,9 +7599,9 @@ BOOL SlotPlayer::ApproachFacingAngle(s32 useFixedTable) {
 
 void SlotPlayer::SetFacingAngleFromTable() {
     if ((mUnk_b52 ^ 1) == mFacing) {
-        mRotation.mAngleY = ((s16 *) data_ov010_0212267c)[mUnk_b52];
+        mRotation.mAngleY = ((s16 *) gAngleYByFacing)[mUnk_b52];
     } else {
-        mRotation.mAngleY = ((s16 *) data_ov010_0212267c)[mFacing];
+        mRotation.mAngleY = ((s16 *) gAngleYByFacing)[mFacing];
     }
 }
 
@@ -8749,17 +8749,17 @@ BOOL SlotPlayer::AdvanceGroundPound(s32 startsAtHalt) {
                                 case SLOT_PLAYER_STATE_POWER_GIANT:
                                     StartShakeOnSlotAndMatchingOther(2, mContainingRectId, mOwnerSlot);
                                     CreateRandomViewTopObjectCreator();
-                                    if (data_ov000_020ca2b0 == 0) {
+                                    if (gIsGroundPoundSoundSuppressed == 0) {
                                         StartSoundStacked(0x14e, &mPos);
                                     }
                                     break;
                                 case SLOT_PLAYER_STATE_POWER_TINY:
-                                    if (data_ov000_020ca2b0 == 0) {
+                                    if (gIsGroundPoundSoundSuppressed == 0) {
                                         StartSoundStacked(0x14f, &mPos);
                                     }
                                     break;
                                 default:
-                                    if (data_ov000_020ca2b0 == 0) {
+                                    if (gIsGroundPoundSoundSuppressed == 0) {
                                         StartSoundStacked(0x14d, &mPos);
                                     }
                                     break;
@@ -9889,7 +9889,7 @@ BOOL SlotPlayer::AdvanceEShockThenTiny(s32 unusedArgument) {
                 SetCurrentFunc(GetAdvanceGroundMoveFromAdvanceEShockThenTiny(), (s32) &funcArgument);
                 mInvulnerableTimer = 0x7f;
                 TryRequestPower(4);
-                data_0208b344[mOwnerSlot] = 0x168;
+                gUnreadSlotValues[mOwnerSlot] = 0x168;
                 return TRUE;
             }
             AdvanceAnimation();
@@ -17134,14 +17134,14 @@ s32 SlotPlayer::TryInitOnCreate() {
     slotPlayer->ResetState();
     switch (slotPlayer->mPower) {
         case SLOT_PLAYER_STATE_POWER_GIANT:
-            data_0208b344[slotPlayer->mOwnerSlot] = 0;
+            gUnreadSlotValues[slotPlayer->mOwnerSlot] = 0;
             break;
         case SLOT_PLAYER_STATE_POWER_TINY:
             SetColorTimer(slotPlayer->mOwnerSlot, 0);
             break;
         default:
             SetColorTimer(slotPlayer->mOwnerSlot, 0);
-            data_0208b344[slotPlayer->mOwnerSlot] = 0;
+            gUnreadSlotValues[slotPlayer->mOwnerSlot] = 0;
             break;
     }
     slotPlayer->mUnk_7bd = 4;
@@ -18144,7 +18144,7 @@ BOOL SlotPlayer::AdvanceOnExecute() {
         } else {
             RefreshSpeedTables((mCreationParam >> 16) & 0xf);
             if (!func_ov010_020fd1d4_inline1(this)) {
-                data_0208b344[mOwnerSlot] = 0;
+                gUnreadSlotValues[mOwnerSlot] = 0;
                 DecrementSignedHalfwordUnlessZero(&mUnk_b78);
                 DecrementByteUnlessZero(&mSecondInvulnerableTimer);
                 if (DecrementSignedHalfwordUnlessZero(&mInvulnerableTimer) == 0) {

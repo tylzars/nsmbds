@@ -138,15 +138,15 @@ u32 ResolveEntryAtPositionForSlot(s32 positionX, s32 positionY, s32 slot) {
             u8 t;
             gFlatItemIndex = -1;
             gEntryId = i;
-            data_ov000_020cbfc0[slot] = 2;
+            gSlotEntrySetupPending[slot] = 2;
             t = entry->mUnk_11 - 1;
             if (t >= 8) {
                 t = 0;
             }
-            data_ov000_020cbfc4[slot] = t;
+            gUnreadSlotEntry[slot] = t;
         } else {
             SetFlatItemIndexAndEntryIdFromEntry(entry);
-            u8 *slotFlagsPtr = &data_0208b098[slot];
+            u8 *slotFlagsPtr = &gSlotFlags[slot];
             *slotFlagsPtr &= ~6;
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[slot] =
                 (shapeIndex = GetShapeIndexForCharacter(GetSlotCharacter(slot)));
@@ -213,8 +213,8 @@ void SetFlatItemIndexAndEntryId(u8 entryId, s32 itemHandle) {
 }
 
 void SetCurrentSlotValuesAndFlatItem(u8 a) {
-    data_ov000_020cbfc0[gCurrentSlot] = 2;
-    data_ov000_020cbfc4[gCurrentSlot] = a;
+    gSlotEntrySetupPending[gCurrentSlot] = 2;
+    gUnreadSlotEntry[gCurrentSlot] = a;
     gFlatItemIndex = gCurrentFlatItemIndex;
     gCourseSceneFlags |= 0x400;
 }
@@ -225,7 +225,7 @@ u32 StopSeqAndRequestEntryFadeOut(void) {
     u32 argumentWord;
     if (gTimeRemaining + 0xfff >> 12 != 0) {
         if (SplitFlatItemIndex(gFlatItemIndex, NULL, NULL, &itemInSubgroup)) {
-            s32 tableValue = data_0208b0f4[itemInSubgroup];
+            s32 tableValue = gItemSeqIds[itemInSubgroup];
             if (tableValue == 0xff || tableValue < 0x70 && tableValue != gRememberedSeqId) {
                 StopSeqIfNoRequestAndSetLoadPending(30);
             }
@@ -256,9 +256,9 @@ Vector ComputeEntryPositionAndSetSlotBit(u32 entryId, s32 slot) {
         position.x += gEntranceTypeOffsets[entranceType][2];
     }
     if (gEntranceTypeOffsets[entranceType][3] != 0) {
-        data_ov000_020ca894 |= 1 << slot;
+        gUnreadEntranceSlotMask |= 1 << slot;
     } else {
-        data_ov000_020ca894 &= ~(1 << slot);
+        gUnreadEntranceSlotMask &= ~(1 << slot);
     }
     return position;
 }
@@ -458,7 +458,7 @@ void ToggleSeqIdOverride(void) {
 
 void SetSlotPositionAndCopyFlag(s32 slot, s32 positionX, s32 positionY) {
     func_ov000_020a8de8_inline(gSlotPositions[slot], positionX, positionY);
-    u8 flagBit = data_0208b098[slot] & 1;
+    u8 flagBit = gSlotFlags[slot] & 1;
     if (flagBit == 0) {
         gSlotCopiedFlags[slot] = 0;
     } else {
@@ -468,7 +468,7 @@ void SetSlotPositionAndCopyFlag(s32 slot, s32 positionX, s32 positionY) {
 
 u8 gIsSlotPathReversed[4];
 u8 gEntryId;
-u8 data_0208b098[4];
+u8 gSlotFlags[4];
 u8 gSlotCopiedFlags[4];
 s32 gFlatItemIndex;
 CourseEntry *gSlotEntries[2];

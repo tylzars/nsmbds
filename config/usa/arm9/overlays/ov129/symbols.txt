@@ -3215,7 +3215,7 @@ gRunMarkerSequenceFrame2Image kind:data(any) addr:0x0211e8e0
 gRunMarkerSequenceRepeatedImage kind:data(any) addr:0x0211e908
 gRunMarkerSequenceFrame0Image kind:data(any) addr:0x0211e930
 gRunMarkerSequenceRows kind:data(any) addr:0x0211e958
-data_ov129_0211e988 kind:data(any) addr:0x0211e988
+gEntryListPair kind:data(any) addr:0x0211e988
 data_ov129_0211e990 kind:data(any) addr:0x0211e990
 data_ov129_0211e998 kind:data(any) addr:0x0211e998
 gProgressEntriesForParticipant3 kind:data(any) addr:0x0211ea18
@@ -3325,7 +3325,7 @@ gBannerEntries kind:data(any) addr:0x0211f75c
 gEliminatedRowImage kind:data(any) addr:0x0211f774
 gEliminatedRowEntries kind:data(any) addr:0x0211f778
 data_ov129_0211f790 kind:data(any) addr:0x0211f790
-data_ov129_0211f798 kind:data(any) addr:0x0211f798
+gBoardFixedPosSequenceTable kind:data(any) addr:0x0211f798
 data_ov129_0211f7a0 kind:data(any) addr:0x0211f7a0
 data_ov129_0211f7a8 kind:data(any) addr:0x0211f7a8
 data_ov129_0211f7b0 kind:data(any) addr:0x0211f7b0
@@ -3627,7 +3627,7 @@ gRegionJAndGiveUpEntry0 kind:data(any) addr:0x021212f4
 gRegionJEntries kind:data(any) addr:0x0212137c
 gPlayableCardHintEntry kind:data(any) addr:0x02121404
 gPlayableCardHintEntryArray kind:data(any) addr:0x02121408
-data_ov129_02121410 kind:data(any) addr:0x02121410
+gEntryListTriple kind:data(any) addr:0x02121410
 gAlternatingSecondEntries kind:data(any) addr:0x0212141c
 gAlternatingFirstEntries kind:data(any) addr:0x0212143c
 gTouchThirdEntries kind:data(word[8]) addr:0x0212145c
@@ -3690,19 +3690,19 @@ gCharacterFirejmpAnmFile kind:bss addr:0x02121a64
 @2602 kind:bss addr:0x02121ac0 local
 @2603 kind:bss(size=0xc) addr:0x02121acc local
 gLiveCounters kind:bss(size=0x4) addr:0x02121ad8
-data_ov129_02121adc kind:bss addr:0x02121adc
+gMultiRibbonUnreadLastAnimation kind:bss addr:0x02121adc
 data_ov129_02121ae0 kind:bss addr:0x02121ae0
 gObjectFallOutAnmHeader kind:bss addr:0x02121ae4
 data_ov129_02121ae8 kind:bss addr:0x02121ae8
-data_ov129_02121aec kind:bss addr:0x02121aec
+gMultiRibbonUnreadJmpedAnimation kind:bss addr:0x02121aec
 gObjectRisingAnmHeader kind:bss addr:0x02121af0
 gObjectArray kind:bss addr:0x02121af4
 data_ov129_02121af8 kind:bss addr:0x02121af8
-data_ov129_02121afc kind:bss addr:0x02121afc
+gMultiRibbonUnreadAnimation kind:bss addr:0x02121afc
 gObjectCountLimit kind:bss addr:0x02121b00
 gObjectCount kind:bss addr:0x02121b04
-data_ov129_02121b08 kind:bss addr:0x02121b08
-data_ov129_02121b0c kind:bss addr:0x02121b0c
+gUnreadFallOutCounter kind:bss addr:0x02121b08
+gUnreadIsLaunchStarted kind:bss addr:0x02121b0c
 gNextLaunchSide kind:bss addr:0x02121b10
 data_ov129_02121b14 kind:bss addr:0x02121b14
 data_ov129_02121b1c kind:bss addr:0x02121b1c

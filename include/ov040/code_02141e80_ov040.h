@@ -8,14 +8,14 @@
 
 struct ProcessKindRecord;
 
-class UnkStruct_02146734;
+class KoopaJrDemo;
 
-typedef BOOL (UnkStruct_02146734::*Unk02146734Fn)();
+typedef BOOL (KoopaJrDemo::*Unk02146734Fn)();
 
-class UnkStruct_02146734 : public AnimatedModelObject {
+class KoopaJrDemo : public AnimatedModelObject {
 public:
-    UnkStruct_02146734() {}
-    virtual ~UnkStruct_02146734() {}
+    KoopaJrDemo() {}
+    virtual ~KoopaJrDemo() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual void NotifyEndRequested();
@@ -76,7 +76,7 @@ public:
 };
 
 extern const s32 gFormHeapSizes[2];
-extern const TileBoundsRecord data_ov040_02146474;
+extern const TileBoundsRecord gZeroTileBoundsRecord;
 extern Unk02146734Fn gDemoUntilPlayerNearFuncEntry;
 extern Unk02146734Fn gDemoFallFuncEntry;
 extern Unk02146734Fn gFlagSequenceFuncEntry;

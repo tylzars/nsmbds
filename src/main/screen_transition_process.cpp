@@ -150,11 +150,11 @@ BOOL ScreenTransitionProcess::TryPassExecuteGate() {
         }
     }
     if (gIsEndFadeBitsHeld != 0) {
-        if (data_02088f2c != 0 && data_02088f30 != 0) {
+        if (gIsEndFadeBitsReleased != 0 && gIsEndFadeBitsActionEnabled != 0) {
             if (ConnectionMB_IsMultiBootChild() != 0) {
                 gStatusBits |= 0x8000;
             } else {
-                data_02088f2c = 0;
+                gIsEndFadeBitsReleased = 0;
                 StopSeqAndClearRequest(30);
                 gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
                 gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
@@ -164,7 +164,7 @@ BOOL ScreenTransitionProcess::TryPassExecuteGate() {
             return FALSE;
         }
     } else {
-        data_02088f2c = 1;
+        gIsEndFadeBitsReleased = 1;
     }
     return TRUE;
 }
@@ -210,10 +210,10 @@ void SetupScreenTransitionAndFirstKind(void) {
                 gRequestedKindParam = 6;
             }
             gRequestedKind = 11;
-            data_02088f30 = 0;
+            gIsEndFadeBitsActionEnabled = 0;
         }
     }
-    data_02088f2c = 0;
+    gIsEndFadeBitsReleased = 0;
     gIsRequestedObjectCreated = 0;
 }
 
@@ -230,7 +230,7 @@ Process *CreateMainLoopRequestedObject(void) {
     gSleepFlags &= ~0x40;
     if (requestedKind == 4) {
         gLinkSessionKind = 0;
-        data_02088f30 = 1;
+        gIsEndFadeBitsActionEnabled = 1;
     }
     if (requestedKind == 0x146) {
         UpdateSleepWhileStateThenForward(0x10101);
@@ -249,7 +249,7 @@ u16 gPreviousKind = 0x181;
 u16 gCurrentKind = 0x181;
 u16 gRequestedKind = 0x181;
 u8 gIsObjectRequestLocked;
-u8 data_02088f2c;
-u8 data_02088f30;
+u8 gIsEndFadeBitsReleased;
+u8 gIsEndFadeBitsActionEnabled;
 u32 gRequestedKindParam;
 ScreenTransitionHolder gScreenTransitionHolder;

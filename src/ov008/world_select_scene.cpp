@@ -103,7 +103,7 @@ s32 WorldSelectScene::TryInitOnCreate() {
     reg_G2S_DB_BG0OFS = 0;
     reg_G2S_DB_BG3OFS = 0;
     MIi_CpuClearFast(0, G2S_GetBG0ScrPtr(), 0x800);
-    data_02085e0c = 0;
+    gIsAlternateFileSlotsActive = 0;
     AcquireWorldSelectRingFiles();
     LoadMainObjPalette(0xc0080787, 0, 0);
     u8 *objVramPtr = (u8 *) HW_OBJ_VRAM;

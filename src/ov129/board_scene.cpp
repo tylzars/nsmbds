@@ -590,7 +590,7 @@ void BoardScene::ResetForStartCode(s32 startCode) {
     mFirstTileSequence.SetupFromTable(&gFirstTileSequenceTable, 0, 0, 1, 1);
     mFirstTileSequence.mIsRunning = 1;
     mFirstTileSequence.mScreenGap = GetScreenGap();
-    mUnk_4b4.SetupFromTable(&data_ov129_0211f798, 0, 0, 1, 1);
+    mUnk_4b4.SetupFromTable(&gBoardFixedPosSequenceTable, 0, 0, 1, 1);
     mUnk_4b4.mIsRunning = 1;
     mUnk_4b4.mScreenGap = GetScreenGap();
     mSecondTileSequence.SetupFromTable(&gSecondTileSequenceTable, 0, 1, 1, 1);

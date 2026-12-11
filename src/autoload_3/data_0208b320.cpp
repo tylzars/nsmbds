@@ -8,7 +8,7 @@ u8 gHasDeathStarted[4];
 s32 gIsAimRequested;
 s16 gGaugeValues[2];
 s32 gIsSurpriseRequested;
-s16 data_0208b344[2];
+s16 gUnreadSlotValues[2];
 u8 gSlotStoredPowers[4];
 s16 gInvincibleTimers[2];
 u8 gSlotCharacters[4];

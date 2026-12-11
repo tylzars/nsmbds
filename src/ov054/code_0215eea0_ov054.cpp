@@ -37,7 +37,7 @@ void CourseIntroScreen::LoadCourseFiles() {
     LoadFileTableToObjVramOnce(7);
     LoadFileTableToObjVramOnce(9);
     LoadFileTableToObjVramOnce(10);
-    if ((data_02085acc & 0x20) == 0) {
+    if ((gSceneStateFlags & 0x20) == 0) {
         LoadFileTableToObjVramOnce(16);
     }
     RunCallbacksAndSavePaletteState();
@@ -51,7 +51,7 @@ void CourseIntroScreen::LoadCourseFiles() {
 }
 
 void SetupCourseEntries(u32 packedValue) {
-    data_02085e0c = 1;
+    gIsAlternateFileSlotsActive = 1;
     s32 flatItemIndex = FillSubgroupTableAndFindRemembered(((u16 *) &packedValue)[1]);
     if (flatItemIndex != gCurrentFlatItemIndex) {
         s32 flagTableIndex;
@@ -62,13 +62,13 @@ void SetupCourseEntries(u32 packedValue) {
     }
     SetStuckWatchMode(flatItemIndex);
     SetSoundCharacterIndex(GetSlotCharacter(gCurrentSlot));
-    if ((data_02085acc & 0x20) == 0) {
+    if ((gSceneStateFlags & 0x20) == 0) {
         CreatePlayerHeapOrLoadSequences();
     } else {
         ResetHeapAndLoadFixedSeqs();
     }
     LoadOrReleaseOverlaysByRowValues((u8 *) gCourseTables[13], 1);
-    data_02085a80 = 0;
+    gUnreadPressToggle = 0;
     gStartEntrySetup.mEntryIds[1] = ((u8 *) &packedValue)[1];
     gStartEntrySetup.mEntryIds[0] = gStartEntrySetup.mEntryIds[1];
     if (gStartEntrySetup.mEntryIds[0] == 0xff) {
@@ -77,13 +77,13 @@ void SetupCourseEntries(u32 packedValue) {
             gIsRememberedGameStateSet = 1;
         } else {
             gStartEntrySetup.mEntryIds[0] = gCourseTables[0]->mFirstEntryId;
-            if ((data_02085acc & 0x20) == 0) {
+            if ((gSceneStateFlags & 0x20) == 0) {
                 ResetRememberedGameState();
                 gIsRememberedGameStateSet = 0;
             }
         }
         gStartEntrySetup.mEntryIds[1] = gCourseTables[0]->mSecondEntryId;
-        if ((data_02085acc & 0x20) != 0) {
+        if ((gSceneStateFlags & 0x20) != 0) {
             gStartEntrySetup.mStartZoom = 0x1000;
             gStartEntrySetup.mTargetZoom = 0x1000;
         } else {

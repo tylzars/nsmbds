@@ -220,7 +220,7 @@ void Goomba::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
 }
 
 BOOL Goomba::TrySetVelocityY(s32 velocityVertical) {
-    if (mIsSetup != 0 && data_02088b94[2] > 0) {
+    if (mIsSetup != 0 && gSeqVariables[2] > 0) {
         if (velocityVertical == 0x3000) {
             mVelocity.y = velocityVertical;
             return TRUE;

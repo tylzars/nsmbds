@@ -119,8 +119,8 @@ void RoundScoreboard::UpdateRoundWinner() {
                 gWinsBySlot[winnerIndex]++;
                 gLastWinnerSlot = winnerIndex;
                 gDecidedRoundCount++;
-                data_ov000_020cacb4[0] = 1;
-                data_ov000_020cacb4[1] = 1;
+                gIsKeyScrollDisabled[0] = 1;
+                gIsKeyScrollDisabled[1] = 1;
                 mWinnerSlot = winnerIndex;
             }
         }

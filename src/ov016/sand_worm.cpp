@@ -668,7 +668,7 @@ BOOL SandWorm::AdvanceIntroEnd() {
         if (mHandlerTimer == 0x60) {
             StartDefaultActionWithGroundMove(GetObjectBySlot(mGrabbedSlot));
             mUnk_97e = 0;
-            data_ov000_020ca880 &= ~1;
+            gCourseGateFlags &= ~1;
             gTimeRemainingGateFlags &= ~0x10;
         }
         if (mHandlerTimer != 0) {
@@ -1324,11 +1324,11 @@ BOOL SandWorm::AdvanceDefeat() {
             ClearShakesWrapper();
             mUnk_94c = z;
         }
-        data_ov000_020ca298 = 0;
+        gSharedSlotIndex = 0;
         gCourseEndFlags |= COURSE_END_SLOT0_BIT;
         StopSeqAndClearRequest(60);
         mIsExecuteHoldSkipped = 1;
-        GetObjectBySlot(data_ov000_020ca298)->mStompChainCount = 0;
+        GetObjectBySlot(gSharedSlotIndex)->mStompChainCount = 0;
         mHandlerTimer = 0x51;
         mDefeatStepTimer = 0;
         mDefeatPartCount = 0;

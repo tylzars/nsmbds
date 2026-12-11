@@ -783,7 +783,7 @@ BOOL ThunderJugem::AdvanceIntroEnd() {
         AdvanceSidewaysFlight(1);
         if (mFirstTimer == 0) {
             StartDefaultActionWithGroundMove(GetObjectBySlot(mSlotIndex));
-            data_ov000_020ca880 &= ~1;
+            gCourseGateFlags &= ~1;
             gTimeRemainingGateFlags &= ~0x10;
             SetCurrentFunc(&gCircleAndSwoopFuncEntry);
             mEdgeZoomActive = 1;
@@ -1346,11 +1346,11 @@ BOOL ThunderJugem::AdvanceDefeat() {
         mUnk_564 = 0x10;
         mUnk_566 = 0;
         mModel.StartAnimation(6, 0x40000000, 0x800, 0);
-        data_ov000_020ca298 = 0;
+        gSharedSlotIndex = 0;
         gCourseEndFlags |= COURSE_END_SLOT0_BIT;
         StopSeqAndClearRequest(0x3c);
         mIsExecuteHoldSkipped = 1;
-        GetObjectBySlot(data_ov000_020ca298)->mStompChainCount = 0;
+        GetObjectBySlot(gSharedSlotIndex)->mStompChainCount = 0;
         mMainTileContact.SetBoundsFromObject(this, &gThunderJugemTopBounds, NULL, &gThunderJugemSideBounds, NULL);
         mDefeatStep = 0;
         mDefeatStartHeight = mPos.y;
@@ -1362,7 +1362,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
         mEdgeZoomActive = 0;
         mUnk_534 |= 8;
         StartSoundId(SE_EMY_ELCJ_DOWN, &mPos);
-        data_ov000_020cad08 |= 1;
+        gScrollLockBits |= 1;
     } else if (step != -1) {
         this->AdvanceVelocityY();
         this->AdvancePositionByAngle();

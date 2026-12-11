@@ -145,7 +145,7 @@ void BalloonTeresa::AdvanceImageSequence() {
 }
 
 void BalloonTeresa::SkipApproachIfSeqVariablePositive() {
-    if (data_02088b94[2] > 0) {
+    if (gSeqVariables[2] > 0) {
         mIsApproachSkipped = 1;
         mUnk_58c = 0;
         mUnk_590 = 0;

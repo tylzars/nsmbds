@@ -73,7 +73,7 @@ u32 gSoundSeqArcTable[451][2] = {
     {0x28, 0x1},  {0x28, 0x2},  {0, 0}};
 
 void ClearUnreadSoundWord(void) {
-    data_02088b58 = 0;
+    gUnreadSound = 0;
 }
 
 void InitSoundHeapAndCapture(void) {
@@ -138,7 +138,7 @@ void UpdateSoundRequest(void) {
         }
     }
     UpdateSoundPlayers();
-    CopySeqVariables(data_02088b94);
+    CopySeqVariables(gSeqVariables);
     RefreshSoundBounds();
 }
 
@@ -409,7 +409,7 @@ void ResetHeapAndLoadGroupOne(void) {
 }
 
 void LoadSlotSeqIfPending(void) {
-    if (data_02085a90 == -2) {
+    if (gEntryMenuCycleValue == -2) {
         return;
     }
     if (gIsSlotSeqLoadPending == 0) {
@@ -431,7 +431,7 @@ static inline BOOL func_020119e8_inline(void) {
 void CreatePlayerHeapOrLoadSequences(void) {
     RestoreSoundHeapBaseState();
     gIsPlayerHeapCreated = 0;
-    if (data_02085a90 != -2) {
+    if (gEntryMenuCycleValue != -2) {
         if (IsScreenIndexListed(gTileMapView, gCourseTables[2]->mBits) != 0) {
             if (CreatePlayerHeapAndSaveState() != 0) {
                 gIsPlayerHeapCreated = 1;

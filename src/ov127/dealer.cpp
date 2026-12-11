@@ -115,8 +115,9 @@ static inline BOOL func_ov127_0209e75c_inline(Dealer *dealer) {
 }
 
 Dealer::Dealer()
-    : mMode(DEALER_MODE_DEAL_END), mShuffleStartCount(0), mUnk_2ea(0), mLuigiDModelFile(FILE_LUIGI_MODEL_MG_LUIGI_D_NSBMD),
-      mCasinoBackModelFile(FILE_CASINO_CASINO_BACK_NSBMD), mLuigiDWaitFile(FILE_LUIGI_MODEL_MG_LUIGI_D_WAIT_NSBCA),
+    : mMode(DEALER_MODE_DEAL_END), mShuffleStartCount(0), mUnk_2ea(0),
+      mLuigiDModelFile(FILE_LUIGI_MODEL_MG_LUIGI_D_NSBMD), mCasinoBackModelFile(FILE_CASINO_CASINO_BACK_NSBMD),
+      mLuigiDWaitFile(FILE_LUIGI_MODEL_MG_LUIGI_D_WAIT_NSBCA),
       mLuigiDShuffleStartFile(FILE_LUIGI_MODEL_MG_LUIGI_D_SHUFFLE_START_NSBCA),
       mLuigiDShuffleFile(FILE_LUIGI_MODEL_MG_LUIGI_D_SHUFFLE_NSBCA),
       mLuigiDDealStartFile(FILE_LUIGI_MODEL_MG_LUIGI_D_DEAL_START_NSBCA),
@@ -777,7 +778,7 @@ void Camera::RefreshMatrices() {
                         0x1388000, 0x1000, 1, &mProjectionMatrix);
     G3i_LookAt_(&mCamPos, &upDirection, &mCamTarget, 1, &mViewMatrix);
     LoadOrWriteMatrix44(data_02080304[(mFovAngle >> 4) * 2], data_02080304[(mFovAngle >> 4) * 2 + 1], 0x1555, 0x1000,
-                        0x1388000, 0x1000, 0, &data_027e00d0);
+                        0x1388000, 0x1000, 0, &gProjectionMatrix);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
     NNS_G3dGlb.mCamPos = mCamPos;
     NNS_G3dGlb.mCamUp = *&upDirection;

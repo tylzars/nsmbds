@@ -28,7 +28,7 @@ static inline BOOL func_02011058_inline() {
 void ResetHeapAndLoadFixedSeqs(void) {
     RestoreSoundHeapBaseState();
     gIsPlayerHeapCreated = 0;
-    if (data_02085a90 != -2) {
+    if (gEntryMenuCycleValue != -2) {
         LoadSeqAndSaveHeapState(5);
         LoadSeqAndSaveHeapState(2);
         LoadSeqAndSaveHeapState(3);

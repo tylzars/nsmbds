@@ -46,7 +46,7 @@ void *FileSlot::LoadFile(u32 fileId, u32 loadMode) {
     return mData;
 }
 
-s32 data_02085e0c;
+s32 gIsAlternateFileSlotsActive;
 u32 gSlotBufferRemaining;
 FileSlot gFileSlots[128];
 FileSlot gAlternateFileSlots[128];
