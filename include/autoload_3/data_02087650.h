@@ -2,6 +2,7 @@
 
 #include "types.h"
 
+#define DOWN_AND_PRESSED_BITS_A 1
 #define DOWN_AND_PRESSED_BITS_B 2
 #define DOWN_AND_PRESSED_BITS_SELECT 4
 #define DOWN_AND_PRESSED_BITS_START 8

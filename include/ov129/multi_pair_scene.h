@@ -35,6 +35,14 @@ struct Unk020ead90B {
     /* 13 */ u8 pad_13[0x1];
 };
 
+#define MULTI_PAIR_CARD_STATE_TO_SLOT 0
+#define MULTI_PAIR_CARD_STATE_WAIT 1
+#define MULTI_PAIR_CARD_STATE_UNTIL_PRESSED 2
+#define MULTI_PAIR_CARD_STATE_OPEN_THEN_HIDE_MARKERS 3
+#define MULTI_PAIR_CARD_STATE_OPEN_FINISHED 4
+#define MULTI_PAIR_CARD_STATE_SLIDE_OFF 6
+#define MULTI_PAIR_CARD_IMAGE_FULLY_OPEN 4
+
 class MultiPairScene;
 typedef void (MultiPairScene::*MultiPairSceneIndexFn)(s32);
 typedef void (MultiPairScene::*MultiPairSceneVoidNoArgFn)();

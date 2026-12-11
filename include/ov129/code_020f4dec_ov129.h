@@ -158,6 +158,10 @@ struct Unk020f53e4E {
 #define MULTI_RUNNER_STATE_RUN_RIGHT 3
 #define MULTI_RUNNER_STATE_ENTER_RANDOM_END_MOVE 4
 
+#define MULTI_CATCHER_STEP_START_FALL 0
+#define MULTI_CATCHER_STEP_ADVANCE_FALL 1
+#define MULTI_CATCHER_STEP_ORBIT_OR_CYCLE 2
+
 class MultiCatcherScene;
 typedef void (MultiCatcherScene::*MultiCatcherSceneFn)(s32);
 

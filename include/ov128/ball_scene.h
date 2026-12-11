@@ -104,6 +104,10 @@ public:
 #define BALL_SCENE_STATE_FAIL_END_FRAMES 4
 #define BALL_SCENE_STATE_AFTER_FAIL 5
 #define BALL_SCENE_DECOR_KIND_BY_SIDE 3
+// Values of the wall slope of a row in the corridor: the corridor gets narrower or wider on the next row.
+#define BALL_SCENE_WALL_SLOPE_NONE 0
+#define BALL_SCENE_WALL_SLOPE_NARROWS 1
+#define BALL_SCENE_WALL_SLOPE_WIDENS 2
 
 class BallScene : public CameraScene {
 public:

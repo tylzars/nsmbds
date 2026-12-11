@@ -28,5 +28,18 @@ extern u32 gCourseEndFlags;
 // gCourseSceneFlags bit: while set, DrawCounters lowers mCounterOffset by 2 per call down to -20, else raises it by 2
 // back to 0.
 #define COURSE_SCENE_FLAG_COUNTER_OFFSET 0x8000
+// gMenuPage values handled by the course menu input switch.
+#define COURSE_MENU_PAGE_WAIT_SUB_SCREEN 2
+#define COURSE_MENU_PAGE_FADE_OUT_AND_SUB_SCREEN_CHOICE 3
+#define COURSE_MENU_PAGE_TWO_CHOICE_FIRST 4
+#define COURSE_MENU_PAGE_TWO_CHOICE_SECOND 5
+#define COURSE_MENU_PAGE_TWO_CHOICE_THIRD 6
+#define COURSE_MENU_PAGE_TWO_CHOICE_FOURTH 7
+#define COURSE_MENU_PAGE_CONFIRM_ONLY_FIRST 8
+#define COURSE_MENU_PAGE_CONFIRM_ONLY_SECOND 9
+// DrawChoicePanelByKind panel kinds.
+#define COURSE_CHOICE_PANEL_KIND_SELECTED_EDGES 1
+#define COURSE_CHOICE_PANEL_KIND_SELECTED_EDGES_SECOND 2
+#define COURSE_CHOICE_PANEL_KIND_SHIFTED_OAM 3
 extern u32 gCourseSceneFlags;
 extern LayoutFile *gAcquiredLayoutFile;

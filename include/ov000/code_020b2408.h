@@ -33,6 +33,11 @@ struct ScrollZone {
 struct TileRectWriter;
 class TileMapView;
 
+// Values of the limitKind argument of TileMapView::StoreScrollLimit: the limit that is stored.
+#define SCROLL_LIMIT_KIND_RIGHT 0
+#define SCROLL_LIMIT_KIND_LEFT 1
+#define SCROLL_LIMIT_KIND_BOTTOM 2
+#define SCROLL_LIMIT_KIND_TOP 3
 #define PATH_SCROLL_END_ACTION_CLEAR_OFFSETS 0
 #define PATH_SCROLL_END_ACTION_LOOP 1
 #define PATH_SCROLL_END_ACTION_ZERO_SPEEDS 2
@@ -152,6 +157,7 @@ struct AttributeRect {
 struct TileEntryBlock;
 
 #define BG_LAYER_MODE_NONE 0xffff
+#define BG2_SCREEN_INDEX_MIRRORED 0xff00
 #define BG_LAYER_MODE_PARALLAX_INDEX_MASK 0xf
 struct BgLayer {
     /* 0x00 */ u16 mScreenIndex;

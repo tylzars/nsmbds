@@ -10,6 +10,16 @@ struct ConvertedText {
     /* 15 */ u8 mPixelWidth;
 };
 
+// Code units of the text read by GetTextWidth and AppendLineGlyphs: a command (length in the low byte of the next unit),
+// a line end that AppendLineGlyphs steps past, and the text end.
+#define TEXT_UNIT_COMMAND 0xfe
+#define TEXT_UNIT_LINE_END 0xfd
+#define TEXT_UNIT_END 0xff
+// Command kinds (high byte of the first command unit): the glyphs of a ParticipantInfo text, or the glyph pair
+// gCommandGlyphIndices[value].
+#define TEXT_COMMAND_PARTICIPANT_INFO_TEXT 1
+#define TEXT_COMMAND_GLYPH_PAIR 2
+
 extern u8 gGlyphWidthTable[];
 extern const u8 gCommandGlyphIndices[8];
 extern const u32 gGlyphMasks[2];

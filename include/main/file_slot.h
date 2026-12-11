@@ -15,6 +15,11 @@ struct BoundsRect {
     /* 0c */ s32 mHalfHeight;
 };
 
+#define COURSE_TABLE_FLAG_SETS_SLOT_POWER 1
+#define COURSE_TABLE_FLAG_PASSED_TO_SLOT_OBJECT 2
+#define COURSE_TABLE_FLAG_SHORT_VIEW_PADDING 8
+#define COURSE_TABLE_FLAG_WRAP 0x20
+
 struct CourseTableRecord {
     /* 00 */ u8 mFirstEntryId;
     /* 01 */ u8 mSecondEntryId;

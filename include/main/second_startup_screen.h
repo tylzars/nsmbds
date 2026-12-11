@@ -39,14 +39,20 @@ public:
     virtual ~Rotation();
 };
 
+#define POINT_LINE_FLAG_SLOPED 0x1000
+#define POINT_LINE_FLAG_DEEP_SNAP 0x2000
+#define POINT_LINE_FLAG_ZERO_SLOPE_ANGLE 0x4000
+
 struct WorldObject;
 class LineAttachment;
 
+#define POINT_LINE_FLAG_COMPARE_Y_MOVEMENT 4
 #define POINT_LINE_FLAG_Y_NOT_CARRIED 0x40
 #define POINT_LINE_FLAG_END_BLOCKED 0x80
 #define POINT_LINE_FLAG_START_BLOCKED 0x100
 #define POINT_LINE_FLAG_NO_END_EXTENSION 0x400
 #define POINT_LINE_FLAG_NO_START_EXTENSION 0x800
+#define POINT_LINE_FLAG_GROUP_ONE_ONLY 0x200
 #define POINT_LINE_LAYER_ANY 0xff
 
 // PointLine: owner, list links, attached objects, two end points and angle of the line classes derived from it.

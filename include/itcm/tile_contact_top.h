@@ -2,6 +2,9 @@
 
 #include "types.h"
 
+#define TILE_VALUE_STRIKE_BLOCK 0x40000
+#define TILE_STRIKE_RESOLVE_MASK 0xc3f
+
 typedef struct TileStrikeRecord {
     /* 00 */ s32 mStrikePosX;
     /* 04 */ s32 mStrikePosY;

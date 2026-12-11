@@ -11,6 +11,21 @@ struct StaffrollEntryFlags {
     /* 00 */ u32 mWords[4];
 };
 
+#define WORLD_FLAG_ROAMING_ENTRIES_STORED 1
+#define WORLD_FLAG_INTRO_SCRIPT_STARTED 2
+#define WORLD_FLAG_FIRST_NODE_SCRIPT_STARTED 4
+#define WORLD_FLAG_SECOND_NODE_SCRIPT_STARTED 8
+#define WORLD_FLAG_THIRD_NODE_SCRIPT_STARTED 0x10
+#define WORLD_FLAG_FOURTH_NODE_SCRIPT_STARTED 0x20
+#define WORLD_FLAGS_ALL_SCRIPTS_STARTED 0x3e
+#define WORLD_FLAG_MAP_ENTERED 0x40
+#define WORLD_FLAG_FIRST_NODE_PENDING_MESSAGE_SET 0x100
+#define WORLD_FLAG_SECOND_NODE_PENDING_MESSAGE_SET 0x200
+#define WORLD_FLAG_THIRD_NODE_PENDING_MESSAGE_SET 0x400
+#define WORLD_FLAG_FOURTH_NODE_PENDING_MESSAGE_SET 0x800
+#define WORLD_FLAG_SET_WITH_SCENE_REQUEST 0x80
+#define WORLD_FLAG_KINOKO_SET 0x1000
+
 struct WorldFlagWords {
     /* 00 */ u16 mWords[8];
 };
@@ -145,6 +160,9 @@ void LoadBuildtimeText(void);
 void NopAfterMainHeapCreate(void);
 void ResetCourseFrameCounters(void);
 void PackTableValue(u32 tableIndex, s32 valueIndex, u32 value);
+// Result of the save block reads for which the callers reset the block and write it again.
+#define BACKUP_READ_RESULT_RESET_AND_WRITE 3
+
 u32 UnpackTableValue(u32 tableIndex, s32 valueIndex);
 u32 TryWriteValueTableBlock(ValueTableBlock *block);
 s32 ReadValueTableBlock(void *buffer);

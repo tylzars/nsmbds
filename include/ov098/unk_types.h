@@ -23,6 +23,9 @@ BOOL LoadRopeNsbtx(void);
 void SetPointValue(u32 positionX, u32 positionY, u16 value);
 u16 GetPointValue(u32 positionX, u32 positionY);
 
+#define BLOCK_STRIKE_KIND_VERTICAL_CONTACT 1
+#define BLOCK_STRIKE_KIND_GROUND_POUND_DIVE 2
+
 class BulgeCurveBlock : public ModelObject {
 public:
     BulgeCurveBlock() {}
@@ -178,6 +181,8 @@ class MHole;
 typedef BOOL (MHole::*MHoleFn)(s32);
 
 #define MHOLE_CONTACT_KIND_GROUND_POUND_DIVE 2
+#define HANGING_STRIP_BREAK_CODE_VERTICAL_STRIKE 2
+#define HANGING_STRIP_BREAK_CODE_CONTACT_BY_GIANT 3
 
 class MHole : public ReactiveObject {
 public:

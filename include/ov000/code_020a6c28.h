@@ -15,8 +15,11 @@ class SlotPlayer;
 
 struct TileStrikeRecord;
 
+// Result of GetSlopeClassForAngle for an angle at or above the highest angle limit; the lowest band is 0.
+#define SLOPE_CLASS_STEEPEST 4
 #define TILE_BOUNDS_RECORD_FLAG_NO_SINK_DRIFT 0x20000
 #define TILE_BOUNDS_RECORD_FLAG_NO_SIDE_DRIFT 0x10000
+#define TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS 0xc0000000
 
 struct TileBoundsRecord {
     /* 00 */ u32 mFlags;

@@ -17,6 +17,12 @@ struct MessageQueueEntry {
     /* 06 */ u8 pad_06[2];
 };
 
+// Values of MessageQueue.mPopState and of gReceiveStates: the byte read or written next is the handler index, then the
+// length, then the data bytes.
+#define MESSAGE_BYTE_STATE_HANDLER_INDEX 0
+#define MESSAGE_BYTE_STATE_LENGTH 1
+#define MESSAGE_BYTE_STATE_DATA 2
+
 class MessageQueue {
 public:
     MessageQueue();

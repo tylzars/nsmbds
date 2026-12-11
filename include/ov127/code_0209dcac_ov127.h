@@ -12,6 +12,10 @@ struct NNSG3dResFileHeader;
 class Dealer;
 typedef void (Dealer::*DealerFn)();
 
+#define DEALER_MODE_DEAL_END 0
+#define DEALER_MODE_READY_WAIT 1
+#define DEALER_MODE_DEAL_END_SECOND 2
+
 class Dealer {
 public:
     Dealer();

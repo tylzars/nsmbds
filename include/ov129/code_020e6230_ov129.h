@@ -54,6 +54,10 @@ struct MultiFindPenaltyPopup {
     /* 13 */ u8 pad_13[0x1];
 };
 
+#define MULTI_FIND_CURTAIN_STATE_START_SLIDE 0
+#define MULTI_FIND_CURTAIN_STATE_MOVE_STEP 1
+#define MULTI_FIND_CURTAIN_STATE_TO_CENTER_TIMED 2
+
 struct MultiFindCurtain {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;

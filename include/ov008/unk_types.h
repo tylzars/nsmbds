@@ -351,6 +351,10 @@ extern u8 gChoicePanelState;
 
 extern s32 gTextureFrameCount;
 
+#define WORLD_MAP_PATH_BIT_ZERO_ALPHA 1
+#define WORLD_MAP_PATH_BIT_COUNT_GATED 2
+#define WORLD_MAP_PATH_BIT_FREEZES_ANIMATION 4
+
 typedef struct WorldMapPath {
     /* 00 */ u8 mAnimationIndex;
     /* 01 */ u8 mRequiredCount;
@@ -386,6 +390,9 @@ extern WorldMapPathPosition *gCurrentDragonPositions;
 
 #define WORLD_MAP_NODE_EXIT_LIST_END 0xff
 
+#define WORLD_MAP_EXIT_BIT_NOT_RANDOM_CHOICE 0x10
+#define WORLD_MAP_EXIT_BIT_CURSOR_REVERSED 0x40
+
 typedef struct WorldMapNodeExit {
     BOOL IsExitAndPathBitsMatching();
     BOOL IsDestinationNodeBitsMatching();
@@ -395,6 +402,22 @@ typedef struct WorldMapNodeExit {
 } WorldMapNodeExit;
 
 extern u8 **gCurrentScriptPairs;
+
+#define WORLD_MAP_NODE_BIT_KINOKO_SET 1
+#define WORLD_MAP_NODE_BIT_FIRST_SCRIPT 2
+#define WORLD_MAP_NODE_BIT_SECOND_SCRIPT 4
+#define WORLD_MAP_NODE_BIT_DRAWS_MAP_POINT 8
+#define WORLD_MAP_NODE_BIT_NEXT_WORLD_TRAVEL 0x10
+#define WORLD_MAP_NODE_BIT_THIRD_SCRIPT 0x20
+#define WORLD_MAP_NODE_BIT_FOURTH_SCRIPT 0x40
+#define WORLD_MAP_NODE_BITS_ANY_SCRIPT 0x66
+#define WORLD_MAP_NODE_BIT_SETS_BRIDGE_STATE 0x80
+#define WORLD_MAP_NODE_BIT_COUNTS_OPEN_EXITS 0x100
+// Values of WorldMapNode.mKind for which the world map files select a tower or a castle building by building index.
+#define WORLD_MAP_NODE_KIND_TOWER_FIRST_BUILDING 13
+#define WORLD_MAP_NODE_KIND_CASTLE_FIRST_BUILDING 14
+#define WORLD_MAP_NODE_KIND_TOWER_SECOND_BUILDING 21
+#define WORLD_MAP_NODE_KIND_CASTLE_SECOND_BUILDING 22
 
 typedef struct WorldMapNode {
     /* 00 */ WorldMapNodeExit *mRecords;
@@ -416,6 +439,7 @@ extern s32 gStateTimer;
 #define SUB_SCREEN_STATE_UNTIL_TIMER_NEXT_GROUP 5
 #define SUB_SCREEN_STATE_UNTIL_BLEND_FADE_REQUEST 6
 #define SUB_SCREEN_STATE_BLEND_FADE_UNTIL_FRAMES 7
+#define SUB_SCREEN_STATE_AFTER_BLEND_FADE 8
 
 extern s32 gSubScreenState;
 

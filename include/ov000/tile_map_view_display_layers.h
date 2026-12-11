@@ -25,6 +25,13 @@ struct TileMapViewProcessRecord {
 
 extern u8 gBg1ScreenPaletteIndices[];
 extern u8 gSelectionScreenState;
+// Values of gSelectionScreenState named by the function that runs in them.
+#define SELECTION_SCREEN_STATE_SCROLL_GROW 1
+#define SELECTION_SCREEN_STATE_ROW_OFFSETS_TO_ZERO 3
+#define SELECTION_SCREEN_STATE_THIRD_ROW_OFFSET_GROW 5
+#define SELECTION_SCREEN_STATE_THIRD_ROW_OFFSET_SHRINK 6
+#define SELECTION_SCREEN_STATE_TIMER_THEN_ZERO_PROGRESS_OFFSETS 7
+#define SELECTION_SCREEN_STATE_ROW_OFFSETS_GROW_THEN_WRITE 8
 s32 GetRectPaletteIndex(u32 rectId);
 void Upload1PGameInSubObjGraphics(void);
 

@@ -16,6 +16,9 @@ public:
     /* 0c */ u32 mCount;
 };
 
+#define TEXT_CODE_LINE_BREAK 10
+#define TEXT_CODE_COMMAND 26
+
 struct DecodedCharacter {
     /* 00 */ u16 *mText;
     /* 04 */ u32 mCode;

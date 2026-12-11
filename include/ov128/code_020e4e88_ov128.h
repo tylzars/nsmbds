@@ -6,6 +6,11 @@
 class Process;
 
 class CatcherScene;
+
+#define GRID_OFFSET_STEP_NOP 0
+#define GRID_OFFSET_STEP_LARGE 1
+#define GRID_OFFSET_STEP_SMALL_THEN_FINISH 2
+
 class GridScene;
 
 typedef void (GridScene::*GridSceneIndexFn)(s32);

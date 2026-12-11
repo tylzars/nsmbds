@@ -74,6 +74,10 @@ class Tobira;
 // Value of SlotPlayerState.mKind set by AdvanceTreeClimb.
 #define SLOT_PLAYER_KIND_TREE_CLIMB 2
 #define SLOT_PLAYER_KIND_GUIDED 6
+// Value of SlotPlayerState.mKind set by AdvanceKnockBack, AdvanceEShockThenDamage and AdvanceEShockThenTiny.
+#define SLOT_PLAYER_KIND_KNOCK_BACK_OR_E_SHOCK 4
+// Value of SlotPlayerState.mKind set by AdvanceShootPose and AdvanceApproachTargetPosAndFlag.
+#define SLOT_PLAYER_KIND_SHOOT_POSE_OR_APPROACH_TARGET 7
 #define SLOT_PLAYER_STATE_VIEW_CENTER_KIND_FOLLOW_PLAYER 0
 #define SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_ANCHOR_X 1
 #define SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_ANCHOR_XY 2

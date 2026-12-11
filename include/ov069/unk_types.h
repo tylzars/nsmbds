@@ -14,6 +14,9 @@
 class Gorem;
 class Collider;
 
+#define GOREM_REMOVE_ALL_HEADS_BY_GIANT 1
+#define GOREM_REMOVE_ALL_HEADS_BY_BLUE_SHELL_SLIDE 2
+
 typedef BOOL (Gorem::*GoremFn)();
 
 // Gorem: gorem is the Japanese spelling of golem (gooremu), the stem of the gorem_* enemy files.

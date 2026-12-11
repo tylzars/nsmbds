@@ -12,6 +12,10 @@ struct EntryMenuRow {
     /* 08 */ u32 mObjectArgument;
 };
 
+// Values of mRoamingEntriesSetting: the roaming entries are cleared, or the first or the second entry is set.
+#define ENTRY_MENU_PROCESS_ROAMING_ENTRIES_CLEARED 0
+#define ENTRY_MENU_PROCESS_ROAMING_ENTRIES_FIRST_SET 1
+#define ENTRY_MENU_PROCESS_ROAMING_ENTRIES_SECOND_SET 2
 #define ENTRY_MENU_PROCESS_ROW_GROUP 0
 #define ENTRY_MENU_PROCESS_ROW_SUBGROUP 1
 #define ENTRY_MENU_PROCESS_ROW_ITEM 2
