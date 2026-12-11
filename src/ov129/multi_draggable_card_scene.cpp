@@ -22,7 +22,7 @@ static inline u8 GetTouchRecordDown(const TouchRecord *touchRecord) {
 }
 
 s32 gMultiDraggableCardSceneArchiveSlots[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
-KindTableRecord data_ov129_0211b3cc = {
+KindTableRecord gMultiDraggableCardSceneRecord = {
     {CreateMultiDraggableCardScene, 0x175, 0x175}, 2, 6, gMultiDraggableCardSceneArchiveSlots};
 
 DraggableCard::DraggableCard() {}

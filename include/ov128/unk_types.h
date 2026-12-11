@@ -197,8 +197,8 @@ void StopMusic(s32 frameCount);
 void StartSoundSeqArcAndSetupTracks(s32 archiveIndex, s32 index, s32 flags, s32 volume, s32 pitch, s32 pan);
 s32 ComputeSoundPanFromFixedX(s32 positionX);
 void StartSound2(s32 soundId);
-s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 archiveIndex, s32 c, s32 flags, s32 volume, s32 pitch, s32 pan,
-                                      s16 frameCount);
+s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 archiveIndex, s32 index, s32 flags, s32 volume, s32 pitch,
+                                      s32 pan, s16 frameCount);
 
 extern OamSourceEntry *gValueTableSceneOamEntryTable[];
 
@@ -328,8 +328,8 @@ class CameraScene : public ValueTableScene {
 public:
     CameraScene() {}
     virtual ~CameraScene() {}
-    virtual void ProcessCreateResult(s32 a);
-    virtual void ProcessDeleteResult(s32 a);
+    virtual void ProcessCreateResult(s32 createResult);
+    virtual void ProcessDeleteResult(s32 deleteResult);
     virtual BOOL TryPassExecuteGate();
     virtual s32 TryPassDrawGate();
     virtual s32 GetScreenMode();
@@ -383,7 +383,7 @@ extern AnimationFile gRibbonRollJumpEndAnimationFile;
 extern AnimationFile gRibbonHangUpAnimationFile;
 extern AnimationFile gRibbonTrnedAnimationFile;
 extern AnimationFile gRibbonJmpedAnimationFile;
-extern AnimationFile data_ov128_02104d0c;
+extern AnimationFile gRibbonSdownAnimationFile;
 
 extern s32 gHeightByRow[];
 
@@ -586,8 +586,8 @@ public:
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void ResetForStartCode(s32 a);
-    virtual BOOL TryAllowSceneFinish(s32 a);
+    virtual void ResetForStartCode(s32 startCode);
+    virtual BOOL TryAllowSceneFinish(s32 callerState);
     virtual void NotifyDealCycleReached();
     void DrawValueColumnAndConfirmButton();
     void AdvanceStateAndDice();
@@ -1002,7 +1002,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void ResetForStartCode(s32 a);
+    virtual void ResetForStartCode(s32 startCode);
     void AdvanceDropsBinsUntilAllTouched();
     void AdvanceDropsAndBinsBeforeTouch();
     void NopHandler();
@@ -1014,7 +1014,7 @@ public:
     void AdvanceSpinnerTimerThenFall(s32 spinnerIndex);
     void AdvanceSpinnerRise(s32 spinnerIndex);
     void StartSpinnerRise();
-    void NopSpinnerStateHandler(s32 a);
+    void NopSpinnerStateHandler(s32 spinnerIndex);
     void AdvanceSpinner();
     void InitSpinner();
     void ClearSpinnerActiveAndShown();
@@ -1048,7 +1048,7 @@ public:
     void StartDropRiseFromBin(s32 binIndex);
     void DrawDrops();
     void AdvanceDropRiseThenAddToAmount(s32 dropIndex);
-    void NopDropStateHandler(s32 a);
+    void NopDropStateHandler(s32 dropIndex);
     void AdvanceDropIntoBin(s32 dropIndex);
     void AdvanceDropSeekBin(s32 dropIndex);
     void AdvanceDropFallThroughRows(s32 dropIndex);
@@ -1133,7 +1133,7 @@ public:
     void DrawSegments();
     void AdvanceMoveThenShrink();
     void AdvanceReactionStartTimerThenShrink();
-    s32 ComputeSegmentDrawArg(s32 a);
+    s32 ComputeSegmentDrawArg(s32 segmentIndex);
     s32 GetSegmentImageIndex(s32 segmentIndex);
     BOOL IsTouchable();
     void RefreshSegmentsFromTail();
@@ -1153,7 +1153,7 @@ public:
     void WrapRowAtEdges();
     void InitInThreeColumnGrid(s32 chainIndex);
     void AdvanceTargetAngleToRandomPoint();
-    void InitRandomPositions(s32 a);
+    void InitRandomPositions(s32 chainIndex);
     void WrapRowAtEdges2();
     void InitRowWithRandomTargetAngle(s32 chainIndex);
     void AdvanceHeadAngleToTargetAngle();

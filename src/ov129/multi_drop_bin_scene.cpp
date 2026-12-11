@@ -19,6 +19,10 @@
 #include "code_02061d7c.h"
 #include "code_02063894.h"
 #include "code_02066e64.h"
+// MultiDropBinScene.mDrops[].mPosX: the drop reverses its mVelocityX at these side limits.
+#define MULTI_DROP_BIN_DROP_MIN_POS_X 0x8000
+// MultiDropBinScene.mDrops[].mPosX: the drop reverses its mVelocityX at these side limits.
+#define MULTI_DROP_BIN_DROP_MAX_POS_X 0xf8000
 #include "code_02067258.h"
 
 static inline BOOL func_ov129_020dd614_inline1(s32 playerIndex) {
@@ -42,7 +46,8 @@ const s32 gMultiFallRowExtent[6] = {0x10, 0x10, 0x10, 0x18, 0x18, 0x18};
 const s32 gMultiSeekRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
 const s32 gMultiSeekRowExtent[6] = {0x10, 0x10, 0x10, 0x18, 0x18, 0x18};
 const s32 gPlayerColumnStartSpacingXByCount[10] = {0, 0, 0x80, 0x80, 0x50, 0x60, 0x30, 0x50, 0x20, 0x40};
-KindTableRecord data_ov129_02119ba0 = {{CreateMultiDropBinScene, 0x16d, 0x16d}, 1, 0xb, gMultiDropBinSceneArchiveSlots};
+KindTableRecord gMultiDropBinSceneRecord = {
+    {CreateMultiDropBinScene, 0x16d, 0x16d}, 1, 0xb, gMultiDropBinSceneArchiveSlots};
 
 Process *CreateMultiDropBinScene(void) {
     return new MultiDropBinScene();
@@ -405,10 +410,10 @@ void MultiDropBinScene::AdvanceDropsThenAllowTouch() {
 void MultiDropBinScene::ReverseXVelocityAtSideLimits(s32 dropIndex) {
     s32 pixelLeft = mDrops[dropIndex].mPosX >> 12;
     if (pixelLeft < 8) {
-        mDrops[dropIndex].mPosX = 0x8000;
+        mDrops[dropIndex].mPosX = MULTI_DROP_BIN_DROP_MIN_POS_X;
         mDrops[dropIndex].mVelocityX = -mDrops[dropIndex].mVelocityX;
     } else if (pixelLeft > 248) {
-        mDrops[dropIndex].mPosX = 0xf8000;
+        mDrops[dropIndex].mPosX = MULTI_DROP_BIN_DROP_MAX_POS_X;
         mDrops[dropIndex].mVelocityX = -mDrops[dropIndex].mVelocityX;
     }
 }

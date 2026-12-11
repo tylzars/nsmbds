@@ -58,7 +58,7 @@ u16 gMultiDieImageIndices[36] = {0, 0, 0, 0, 0, 0,   1, 2, 4, 3, 0,   1,   2, 6,
                                  8, 7, 0, 1, 2, 0xa, 9, 0, 1, 2, 0xc, 0xb, 0, 1, 2, 0xe, 0xd, 0};
 s32 data_ov129_02121d98;
 const s16 gMultiAmountByRepeatKind[8] = {0, 2, 3, 4, 8, 0xa, 0x10, 0};
-KindTableRecord data_ov129_0211981c = {{CreateMultiDiceScene, 0x174, 0x174}, 2, 6, gMultiDiceSceneArchiveSlots};
+KindTableRecord gMultiDiceSceneRecord = {{CreateMultiDiceScene, 0x174, 0x174}, 2, 6, gMultiDiceSceneArchiveSlots};
 const YByPlayerCount gPayoutStartPosYByPlayerCount = {0, -0x40, -0x80};
 
 LiveToken::LiveToken() {}
@@ -603,31 +603,31 @@ void MultiDiceScene::AdvanceTimerThenStartPayout() {
         }
     }
 
-    s32 v6 = 0;
-    s32 v7 = 0;
-    s32 v8 = 0;
-    s32 v9 = 1;
+    s32 zeroWhenBeatenByCompare = 0;
+    s32 startIndex = 0;
+    s32 zeroWhenDiceFlagged = 0;
+    s32 oneWhenBeaten = 1;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
             if (mPlayerDice[i].mUnk_24 != 0) {
-                isTie = v8;
-                winnerFlags.mIsTopByPlayer[i] = v8;
+                isTie = zeroWhenDiceFlagged;
+                winnerFlags.mIsTopByPlayer[i] = zeroWhenDiceFlagged;
                 winnerCount--;
                 beatenCount++;
             } else {
-                for (s32 j = v7; j < 4; j++) {
+                for (s32 j = startIndex; j < 4; j++) {
                     if ((gParticipantFlags[j] & 2) != 0 && i != j) {
                         if (mPlayerDice[j].mUnk_24 == 0 && mPlayerDice[j].mIsBeaten == 0) {
                             s32 compareResult = mPlayerDice[i].CompareByRepeats(&mPlayerDice[j]);
                             if (compareResult == -1 || mPlayerDice[i].mRepeatKind == 0) {
-                                winnerFlags.mIsTopByPlayer[i] = v6;
-                                isTie = v6;
+                                winnerFlags.mIsTopByPlayer[i] = zeroWhenBeatenByCompare;
+                                isTie = zeroWhenBeatenByCompare;
                                 winnerCount--;
                                 if (mPlayerDice[j].mRepeatKind > bestRepeatKind) {
                                     bestRepeatKind = mPlayerDice[j].mRepeatKind;
                                 }
                                 beatenCount++;
-                                mPlayerDice[i].mIsBeaten = v9;
+                                mPlayerDice[i].mIsBeaten = oneWhenBeaten;
                                 break;
                             }
                         }
@@ -781,7 +781,7 @@ void MultiDiceScene::AdvanceTimerThenStartRankMessage() {
         return;
     }
     IsTopByPlayer topFlags = gInitialRankMessageFlags;
-    s32 v2 = 0;
+    s32 zeroWhenAmountDiffers = 0;
     s32 startIndex = 0;
     s32 isAllEqual = 1;
     for (s32 i = 0; i < 4; i++) {
@@ -789,7 +789,7 @@ void MultiDiceScene::AdvanceTimerThenStartRankMessage() {
             u8 localPlayer = gOwnParticipantIndex;
             if (i != localPlayer) {
                 if (mPlayerCounters[localPlayer].GetAmount() != mPlayerCounters[i].GetAmount()) {
-                    isAllEqual = v2;
+                    isAllEqual = zeroWhenAmountDiffers;
                 }
             }
         }

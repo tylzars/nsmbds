@@ -818,11 +818,11 @@ gTouchesRemaining2Entries kind:data(any) addr:0x020b3dbc
 gTouchesRemaining0Entries kind:data(any) addr:0x020b3dcc
 gTouchesRemaining1Entries kind:data(any) addr:0x020b3ddc
 gTouchesRemainingEntries kind:data(any) addr:0x020b3dec
-data_ov127_020b3e00 kind:data(any) addr:0x020b3e00
+gSegmentImageEntry2Pointer kind:data(any) addr:0x020b3e00
 gSegmentImageEntry2 kind:data(any) addr:0x020b3e04
 gSegmentImage0EntriesPointer kind:data(any) addr:0x020b3e0c
 gSegmentImage0Entries kind:data(any) addr:0x020b3e10
-data_ov127_020b3e18 kind:data(any) addr:0x020b3e18
+gSegmentImage1EntriesPointer kind:data(any) addr:0x020b3e18
 gSegmentImage1Entries kind:data(any) addr:0x020b3e1c
 gSegmentImage3Entries2 kind:data(any) addr:0x020b3e24
 gSegmentImage3Entries1 kind:data(any) addr:0x020b3e2c

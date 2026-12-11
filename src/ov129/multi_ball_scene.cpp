@@ -27,6 +27,23 @@
 #include "main/code_0200da60.h"
 #include "autoload_2/sine_table.h"
 #include "code_02066e64.h"
+// MultiBallScene.mDrifters[].mVelocityX: speed limit of the fast drifters; the right-moving one stops accelerating at
+// it and the left-moving one tests against its negative.
+#define MULTI_DRIFTER_FAST_MAX_VELOCITY_X 0x400
+// MultiBallScene.mDrifters[].mVelocityX: speed limit of the slow drifters; the right-moving one stops accelerating at
+// it and the left-moving one tests against its negative.
+#define MULTI_DRIFTER_SLOW_MAX_VELOCITY_X 0x300
+// MultiBallScene.mDrifters[].mVelocityY: the lowering drifter slows to this value and stops slowing at it.
+#define MULTI_DRIFTER_LOWER_MIN_VELOCITY_Y 256
+// MultiBall.mPos.mY below this value: the finished ball loses speed each call.
+#define MULTI_BALL_FINISH_BRAKE_BELOW_Y 0xc0000
+// MultiBallScene.mMainOnBottom: FALSE when the own ball mPos.mY is less than this value, TRUE otherwise.
+#define MULTI_BALL_SCENE_MAIN_ON_BOTTOM_MIN_Y 0xe8000
+// Camera.mFovAngle of both cameras.
+#define MULTI_BALL_SCENE_CAMERA_FOV_ANGLE 0x200
+// MultiBallScene.mPieceKind: a piece drawn as an animation sequence that is removed when touched; set by a random roll
+// in the scene setup.
+#define MULTI_BALL_SCENE_PIECE_KIND_REMOVABLE 2
 #include "code_01ffc968.h"
 
 u8 gIsSwitchSoundStarted;
@@ -172,10 +189,10 @@ void MultiBallScene::AdvanceFastRightThenBrake(s32 drifterIndex) {
         }
         return;
     }
-    if (mDrifters[drifterIndex].mVelocityX < 0x400) {
+    if (mDrifters[drifterIndex].mVelocityX < MULTI_DRIFTER_FAST_MAX_VELOCITY_X) {
         mDrifters[drifterIndex].mVelocityX += 32;
-        if (mDrifters[drifterIndex].mVelocityX >= 0x400) {
-            mDrifters[drifterIndex].mVelocityX = 0x400;
+        if (mDrifters[drifterIndex].mVelocityX >= MULTI_DRIFTER_FAST_MAX_VELOCITY_X) {
+            mDrifters[drifterIndex].mVelocityX = MULTI_DRIFTER_FAST_MAX_VELOCITY_X;
         }
     }
     if (mDrifters[drifterIndex].mRunRemaining != 0) {
@@ -198,7 +215,7 @@ void MultiBallScene::AdvanceFastLeftThenBrake(s32 drifterIndex) {
         }
         return;
     }
-    s32 speedLimit = 0x400;
+    s32 speedLimit = MULTI_DRIFTER_FAST_MAX_VELOCITY_X;
     if (mDrifters[drifterIndex].mVelocityX > -speedLimit) {
         mDrifters[drifterIndex].mVelocityX -= 32;
         if (mDrifters[drifterIndex].mVelocityX <= -speedLimit) {
@@ -305,10 +322,10 @@ void MultiBallScene::AdvanceSlowRightThenBrake(s32 drifterIndex) {
         }
         return;
     }
-    if (mDrifters[drifterIndex].mVelocityX < 0x300) {
+    if (mDrifters[drifterIndex].mVelocityX < MULTI_DRIFTER_SLOW_MAX_VELOCITY_X) {
         mDrifters[drifterIndex].mVelocityX += 8;
-        if (mDrifters[drifterIndex].mVelocityX >= 0x300) {
-            mDrifters[drifterIndex].mVelocityX = 0x300;
+        if (mDrifters[drifterIndex].mVelocityX >= MULTI_DRIFTER_SLOW_MAX_VELOCITY_X) {
+            mDrifters[drifterIndex].mVelocityX = MULTI_DRIFTER_SLOW_MAX_VELOCITY_X;
         }
     }
     if (mDrifters[drifterIndex].mRunRemaining != 0) {
@@ -333,7 +350,7 @@ void MultiBallScene::AdvanceSlowLeftThenBrake(s32 drifterIndex) {
         }
         return;
     }
-    s32 speedLimit = 0x300;
+    s32 speedLimit = MULTI_DRIFTER_SLOW_MAX_VELOCITY_X;
     if (mDrifters[drifterIndex].mVelocityX > -speedLimit) {
         mDrifters[drifterIndex].mVelocityX -= 8;
         if (mDrifters[drifterIndex].mVelocityX <= -speedLimit) {
@@ -415,10 +432,10 @@ void MultiBallScene::AdvanceVerticalRemainingThenLower(s32 drifterIndex) {
         }
         return;
     }
-    if (mDrifters[drifterIndex].mVelocityY > 256) {
+    if (mDrifters[drifterIndex].mVelocityY > MULTI_DRIFTER_LOWER_MIN_VELOCITY_Y) {
         mDrifters[drifterIndex].mVelocityY -= 16;
-        if ((s16) mDrifters[drifterIndex].mVelocityY < 256) {
-            mDrifters[drifterIndex].mVelocityY = 256;
+        if ((s16) mDrifters[drifterIndex].mVelocityY < MULTI_DRIFTER_LOWER_MIN_VELOCITY_Y) {
+            mDrifters[drifterIndex].mVelocityY = MULTI_DRIFTER_LOWER_MIN_VELOCITY_Y;
         }
         return;
     }
@@ -832,7 +849,7 @@ void MultiBall::BrakeVelocityAfterFinish() {
         return;
     }
     s32 speed = mVelocity.ComputeLength();
-    if (mPos.mY < 0xc0000) {
+    if (mPos.mY < MULTI_BALL_FINISH_BRAKE_BELOW_Y) {
         speed -= 0x80;
     }
     if (speed < 0) {
@@ -1208,7 +1225,7 @@ s32 MultiBallScene::AdvanceOnExecute() {
                     }
                 }
             }
-            if (mPlayers[gOwnParticipantIndex]->mPos.mY < 0xe8000) {
+            if (mPlayers[gOwnParticipantIndex]->mPos.mY < MULTI_BALL_SCENE_MAIN_ON_BOTTOM_MIN_Y) {
                 mMainOnBottom = FALSE;
             } else {
                 mMainOnBottom = TRUE;
@@ -1253,7 +1270,7 @@ s32 MultiBallScene::AdvanceOnExecute() {
                         s32 *velocityPtr = &mPlayers[i]->mVelocity.mX;
                         positionPtr->mX += velocityPtr[0];
                         positionPtr->mY += velocityPtr[1];
-                        if (mPlayers[gOwnParticipantIndex]->mPos.mY < 0xe8000) {
+                        if (mPlayers[gOwnParticipantIndex]->mPos.mY < MULTI_BALL_SCENE_MAIN_ON_BOTTOM_MIN_Y) {
                             mMainOnBottom = FALSE;
                         } else {
                             mMainOnBottom = TRUE;
@@ -1878,10 +1895,10 @@ void MultiBallScene::ResetMapPiecesAndDecor() {
             if (mPiecePos[i].mY < (mRowCount << 16) / 2) {
                 s32 removableRoll = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 3 >> 15;
                 if (removableRoll <= 1) {
-                    mPieceKind[i] = 2;
+                    mPieceKind[i] = MULTI_BALL_SCENE_PIECE_KIND_REMOVABLE;
                 }
             } else if (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15) == 0) {
-                mPieceKind[i] = 2;
+                mPieceKind[i] = MULTI_BALL_SCENE_PIECE_KIND_REMOVABLE;
             }
         }
     }

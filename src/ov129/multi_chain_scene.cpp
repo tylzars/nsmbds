@@ -23,6 +23,14 @@
 #include "code_02061d7c.h"
 #include "code_02055adc.h"
 #include "code_0206320c.h"
+// MultiChain.mSegmentPos[1]: the anchor position is clamped to these values.
+#define MULTI_CHAIN_ANCHOR_MAX_POS_X 950272
+// MultiChain.mSegmentPos[1]: the anchor position is clamped to these values.
+#define MULTI_CHAIN_ANCHOR_MIN_POS_X 98304
+// MultiChain.mSegmentPos[1]: the anchor position is clamped to these values.
+#define MULTI_CHAIN_ANCHOR_MAX_POS_Y 688128
+// MultiChain.mSegmentPos[1]: the anchor position is clamped to these values.
+#define MULTI_CHAIN_ANCHOR_MIN_POS_Y 98304
 #include "code_01ffc968.h"
 
 const s16 gMultiMoveKindByLatestValue[8] = {0, 0, 1, 1, 2, 2, 3, 3};
@@ -829,8 +837,8 @@ u16 gMultiSharedAppearanceBits;
 u16 gMultiSharedAppearanceIndices[4];
 u16 gMultiAppearanceByIndex[16];
 void *gMultiSegmentImages[11] = {gSegmentImage0EntriesPointer,
-                                 data_ov127_020b3e18,
-                                 data_ov127_020b3e00,
+                                 gSegmentImage1EntriesPointer,
+                                 gSegmentImageEntry2Pointer,
                                  gSegmentImage3EntryTable[0],
                                  gSegmentImage4EntriesPointer,
                                  gChainHeadShrinkEntries.mHeadMoveShrinkEntries,
@@ -842,19 +850,19 @@ void *gMultiSegmentImages[11] = {gSegmentImage0EntriesPointer,
 
 u8 MultiChain::ClampAnchorPosAndGetEdges() {
     u8 edgeBits = 0;
-    if (mSegmentPos[1].mX >= 950272) {
+    if (mSegmentPos[1].mX >= MULTI_CHAIN_ANCHOR_MAX_POS_X) {
         edgeBits |= 1;
-        mSegmentPos[1].mX = 950272;
-    } else if (mSegmentPos[1].mX <= 98304) {
+        mSegmentPos[1].mX = MULTI_CHAIN_ANCHOR_MAX_POS_X;
+    } else if (mSegmentPos[1].mX <= MULTI_CHAIN_ANCHOR_MIN_POS_X) {
         edgeBits |= 2;
-        mSegmentPos[1].mX = 98304;
+        mSegmentPos[1].mX = MULTI_CHAIN_ANCHOR_MIN_POS_X;
     }
-    if (mSegmentPos[1].mY >= 688128) {
+    if (mSegmentPos[1].mY >= MULTI_CHAIN_ANCHOR_MAX_POS_Y) {
         edgeBits |= 8;
-        mSegmentPos[1].mY = 688128;
-    } else if (mSegmentPos[1].mY <= 98304) {
+        mSegmentPos[1].mY = MULTI_CHAIN_ANCHOR_MAX_POS_Y;
+    } else if (mSegmentPos[1].mY <= MULTI_CHAIN_ANCHOR_MIN_POS_Y) {
         edgeBits |= 4;
-        mSegmentPos[1].mY = 98304;
+        mSegmentPos[1].mY = MULTI_CHAIN_ANCHOR_MIN_POS_Y;
     }
     return edgeBits;
 }

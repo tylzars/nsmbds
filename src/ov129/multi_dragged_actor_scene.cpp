@@ -36,6 +36,14 @@
 #include "ov127/matrix_entry.h"
 #include "ov129/live_scene.h"
 #include "ov129/code_020e7774_ov129.h"
+// MultiDraggedActor.mPos: clamped to these limits in AdvanceMoveToTouch.
+#define MULTI_DRAGGED_ACTOR_MIN_POS_X 0x10000
+// MultiDraggedActor.mPos: clamped to these limits in AdvanceMoveToTouch.
+#define MULTI_DRAGGED_ACTOR_MAX_POS_X 0xf0000
+// MultiDraggedActor.mPos: clamped to these limits in AdvanceMoveToTouch.
+#define MULTI_DRAGGED_ACTOR_MIN_POS_Y 0x8000
+// MultiDraggedActor.mPos: clamped to these limits in AdvanceMoveToTouch.
+#define MULTI_DRAGGED_ACTOR_MAX_POS_Y 0xa8000
 #include "code_01ffc968.h"
 
 static inline const s16 *GetSineTableEntryPtr(s32 i) {
@@ -51,11 +59,11 @@ static inline void func_ov129_0210a924_inline(Vector *vector, const Vec3 &subtra
 }
 
 static inline void WriteGeBufferOp1bTriple(s32 x, s32 y, s32 z) {
-    s32 q[3];
-    q[0] = x;
-    q[1] = y;
-    q[2] = z;
-    NNS_G3dGeBufferOP_N(0x1b, q, 3);
+    s32 geVector[3];
+    geVector[0] = x;
+    geVector[1] = y;
+    geVector[2] = z;
+    NNS_G3dGeBufferOP_N(0x1b, geVector, 3);
 }
 
 inline MultiRoamerTrapScene::MultiRoamerTrapScene() {}
@@ -229,15 +237,15 @@ void MultiDraggedActor::AdvanceMoveToTouch() {
             mIsMoveSoundPending = 1;
         }
     }
-    if (mPos.mX < 0x10000) {
-        mPos.mX = 0x10000;
-    } else if (mPos.mX > 0xf0000) {
-        mPos.mX = 0xf0000;
+    if (mPos.mX < MULTI_DRAGGED_ACTOR_MIN_POS_X) {
+        mPos.mX = MULTI_DRAGGED_ACTOR_MIN_POS_X;
+    } else if (mPos.mX > MULTI_DRAGGED_ACTOR_MAX_POS_X) {
+        mPos.mX = MULTI_DRAGGED_ACTOR_MAX_POS_X;
     }
-    if (mPos.mY < 0x8000) {
-        mPos.mY = 0x8000;
-    } else if (mPos.mY > 0xa8000) {
-        mPos.mY = 0xa8000;
+    if (mPos.mY < MULTI_DRAGGED_ACTOR_MIN_POS_Y) {
+        mPos.mY = MULTI_DRAGGED_ACTOR_MIN_POS_Y;
+    } else if (mPos.mY > MULTI_DRAGGED_ACTOR_MAX_POS_Y) {
+        mPos.mY = MULTI_DRAGGED_ACTOR_MAX_POS_Y;
     }
     AdvanceState();
 }
@@ -893,14 +901,14 @@ void MultiDraggedActorScene::StartRankMessage() {
     mHandlerFunc = &MultiDraggedActorScene::AdvanceActorState;
     s16 highestValue = GetCounterValueIfLive(0);
     s32 isAllEqual = 1;
-    s32 v3 = 0;
-    s32 v4 = 0;
+    s32 zeroWhenCounterBelow = 0;
+    s32 zeroWhenCounterAbove = 0;
     for (s32 i = 0; i < gPresentParticipantCount; i++) {
         if (highestValue < GetCounterValueIfLive(i)) {
             highestValue = GetCounterValueIfLive(i);
-            isAllEqual = v4;
+            isAllEqual = zeroWhenCounterAbove;
         } else if (highestValue > GetCounterValueIfLive(i)) {
-            isAllEqual = v3;
+            isAllEqual = zeroWhenCounterBelow;
         }
     }
     if (isAllEqual == 1) {

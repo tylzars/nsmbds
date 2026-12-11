@@ -15,6 +15,10 @@
 #include "ov129/unk_types.h"
 #include "code_02061d7c.h"
 #include "code_02066e64.h"
+// MultiPlayer.mFollowerAmplitudeX: upper limit.
+#define MULTI_CLIMB_FOLLOWER_MAX_AMPLITUDE_X 49152
+// MultiPlayer.mFollowerAmplitudeY: upper limit.
+#define MULTI_CLIMB_FOLLOWER_MAX_AMPLITUDE_Y 65536
 #include "registers.h"
 
 const u16 gMultiObstacleOrbitStartAngles[4] = {0, 0x4000, 0x8000, 0xc000};
@@ -1073,8 +1077,8 @@ void MultiClimbScene::AdvanceMicStateSteps(s32 playerIndex, s32 followerIndex) {
             s32 tableTargetOffsetXPixels = ComputeFollowerTargetOffsetX(playerIndex, followerIndex);
             if (tableTargetOffsetXPixels != 0) {
                 mPlayers[playerIndex].mFollowerAmplitudeX[followerIndex] = micLevelFourth * 3 << 10;
-                if (mPlayers[playerIndex].mFollowerAmplitudeX[followerIndex] >= 49152) {
-                    mPlayers[playerIndex].mFollowerAmplitudeX[followerIndex] = 49152;
+                if (mPlayers[playerIndex].mFollowerAmplitudeX[followerIndex] >= MULTI_CLIMB_FOLLOWER_MAX_AMPLITUDE_X) {
+                    mPlayers[playerIndex].mFollowerAmplitudeX[followerIndex] = MULTI_CLIMB_FOLLOWER_MAX_AMPLITUDE_X;
                 }
                 if (tableTargetOffsetXPixels > 0) {
                     mPlayers[playerIndex].mFollowerTargetOffsetX[followerIndex] =
@@ -1087,8 +1091,8 @@ void MultiClimbScene::AdvanceMicStateSteps(s32 playerIndex, s32 followerIndex) {
                 }
             } else {
                 mPlayers[playerIndex].mFollowerAmplitudeY[followerIndex] = micLevelFourth * 3 << 10;
-                if (mPlayers[playerIndex].mFollowerAmplitudeY[followerIndex] >= 65536) {
-                    mPlayers[playerIndex].mFollowerAmplitudeY[followerIndex] = 65536;
+                if (mPlayers[playerIndex].mFollowerAmplitudeY[followerIndex] >= MULTI_CLIMB_FOLLOWER_MAX_AMPLITUDE_Y) {
+                    mPlayers[playerIndex].mFollowerAmplitudeY[followerIndex] = MULTI_CLIMB_FOLLOWER_MAX_AMPLITUDE_Y;
                 }
                 mPlayers[playerIndex].mFollowerTargetOffsetY[followerIndex] =
                     mPlayers[playerIndex].mFollowerAmplitudeY[followerIndex] +

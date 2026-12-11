@@ -1279,7 +1279,7 @@ extern NNSG3dResFileHeader *gCharacterStruggleAnm;
 
 extern s32 *gIndicator;
 
-extern void (*gFallOutCallback)(MultiCharacter *a);
+extern void (*gFallOutCallback)(MultiCharacter *character);
 
 extern NNSG3dResFileHeader *gCharacterJumpAnm;
 
@@ -1488,8 +1488,8 @@ typedef struct Unk02115078 {
 extern const Unk02115078 gMultiWrongFigureFrameOrder;
 void StopSeqsOfFivePlayers(s32 frameCount);
 void StartSound2(s32 soundId);
-s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 archiveIndex, s32 c, s32 flags, s32 volume, s32 pitch, s32 pan,
-                                      s16 frameCount);
+s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 archiveIndex, s32 index, s32 flags, s32 volume, s32 pitch,
+                                      s32 pan, s16 frameCount);
 void StorePlayerRankOrLast(u8 playerIndex, u8 rank);
 void AdvanceFloatersAndPushApart(void);
 void DrawFloaters(void);

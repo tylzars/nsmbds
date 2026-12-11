@@ -1,6 +1,6 @@
 #include "ov127/data_ov127.h"
 
-void *data_ov127_020b3e18 = gSegmentImage1Entries;
+void *gSegmentImage1EntriesPointer = gSegmentImage1Entries;
 s32 gSegmentImage3Entries1[2] = {-0x3e0f7f20, -0xbfec};
 s32 gSegmentImage3Entries2[2] = {-0x3e0f7f20, -0xafec};
 s32 gSegmentImage1Entries[2] = {-0x3e0f7f20, -0xff00};

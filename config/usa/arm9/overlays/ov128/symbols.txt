@@ -2301,7 +2301,7 @@ gRibbonTurnAnimationFile kind:bss addr:0x02104cec
 gRibbonRollJumpAnimationFile kind:bss addr:0x02104cf4
 gRibbonAlternateJumpAnimationFile kind:bss addr:0x02104cfc
 gRibbonStruggleAnimationFile kind:bss addr:0x02104d04
-data_ov128_02104d0c kind:bss addr:0x02104d0c
+gRibbonSdownAnimationFile kind:bss addr:0x02104d0c
 gRibbonTrnedAnimationFile kind:bss addr:0x02104d14
 gRibbonModelFile kind:bss addr:0x02104d1c
 gRibbonJmpedAnimationFile kind:bss addr:0x02104d24

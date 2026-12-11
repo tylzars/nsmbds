@@ -24,9 +24,29 @@
 #include "code_0206320c.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/minigames_text_screen.h"
+// MultiThrownShot.mPosX, mPosY: where a shot waits for the player to grab it.
+#define MULTI_THROWN_SHOT_WAIT_POS_X 0x80000
+// MultiThrownShot.mPosX, mPosY: where a shot waits for the player to grab it.
+#define MULTI_THROWN_SHOT_WAIT_POS_Y 0x28000
+// MultiThrownShot.mVelocityY: the falling speed stops growing here.
+#define MULTI_THROWN_SHOT_MAX_VELOCITY_Y 0x8000
+// MultiThrownShot.mAcceleration: the launched shot's acceleration stops growing here.
+#define MULTI_THROWN_SHOT_MAX_ACCELERATION 0x600
+// MultiThrownShot.mSpeed: the launch speed computed from the drag distance stops here.
+#define MULTI_THROWN_SHOT_MAX_LAUNCH_SPEED 0x9400
+// MultiThrownShot.mPosX, mPosY while dragged: the position is clamped to these values.
+#define MULTI_THROWN_SHOT_DRAG_MAX_POS_X 0xf8000
+// MultiThrownShot.mPosX, mPosY while dragged: the position is clamped to these values.
+#define MULTI_THROWN_SHOT_DRAG_MIN_POS_X 0x8000
+// MultiThrownShot.mPosX, mPosY while dragged: the position is clamped to these values.
+#define MULTI_THROWN_SHOT_DRAG_MAX_POS_Y 0xb8000
+// MultiThrownShot.mPosX, mPosY while dragged: the position is clamped to these values.
+#define MULTI_THROWN_SHOT_DRAG_MIN_POS_Y 0x8000
+// MultiThrownShot.mPosY: where a landed shot is placed.
+#define MULTI_THROWN_SHOT_GROUND_POS_Y 0xa8000
 #include "ov127/matrix_entry.h"
 
-static inline void func_020f53e4_v0_inline(void *destination, u16 data, u32 size) {
+static inline void FillHalfwordRun(void *destination, u16 data, u32 size) {
     MIi_CpuClear16(data, destination, size);
 }
 
@@ -70,7 +90,7 @@ s32 MultiCatcherScene::TryInitOnCreate() {
     s32 tileIndex = 0;
     for (s32 i = 0; i < 24; i++) {
         for (s32 j = 0; j < 32; tileIndex++, j++) {
-            func_020f53e4_v0_inline(SUB_BG2_SCR_U16() + j + i * 32, tileIndex, 2);
+            FillHalfwordRun(SUB_BG2_SCR_U16() + j + i * 32, tileIndex, 2);
         }
     }
     ResetDrawingBg(0, 2, 0);
@@ -261,8 +281,8 @@ void MultiCatcherScene::AddShotsWhenTimersEnd() {
             mShots[j].mIsActive = 1;
             mShots[j].mState = MULTI_THROWN_SHOT_STATE_UNTIL_GRABBED_THEN_ENTER_DRAG;
             mShots[j].mAcceleration = 0;
-            mShots[j].mPosX = 0x80000;
-            mShots[j].mPosY = 0x28000;
+            mShots[j].mPosX = MULTI_THROWN_SHOT_WAIT_POS_X;
+            mShots[j].mPosY = MULTI_THROWN_SHOT_WAIT_POS_Y;
             mShots[j].mGrabOffsetX = 0;
             mShots[j].mGrabOffsetY = 0;
             mShots[j].mUnk_3b = 0;
@@ -301,8 +321,8 @@ void MultiCatcherScene::AdvanceFallAndAddValue(s32 shotIndex) {
     mShots[shotIndex].mPosY += mShots[shotIndex].mVelocityY;
     mShots[shotIndex].mAcceleration += 16;
     mShots[shotIndex].mVelocityY += mShots[shotIndex].mAcceleration;
-    if (mShots[shotIndex].mVelocityY >= 0x8000) {
-        mShots[shotIndex].mVelocityY = 0x8000;
+    if (mShots[shotIndex].mVelocityY >= MULTI_THROWN_SHOT_MAX_VELOCITY_Y) {
+        mShots[shotIndex].mVelocityY = MULTI_THROWN_SHOT_MAX_VELOCITY_Y;
     }
     if (mShots[shotIndex].mCounter != 0) {
         mShots[shotIndex].mCounter--;

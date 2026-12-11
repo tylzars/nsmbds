@@ -231,8 +231,8 @@ extern s32 gRunMarkerSequenceFrame0Image[];
 extern FrameSequenceRow gRunMarkerSequenceRows[];
 
 // code_0211e988_ov129
-extern s32 data_ov129_0211e990[];
-extern s32 data_ov129_0211e998[];
+extern s32 gPairFirstEntries[];
+extern s32 gPairSecondEntries[];
 
 // code_0211ea18_ov129
 extern s32 gProgressEntriesForParticipant3[];
@@ -759,11 +759,11 @@ extern u8 gFirstSetMissedImageIndices[];
 extern u8 gSecondSetMissedImageIndices[];
 extern u8 gBallMissedImageFrameCounts[];
 extern s32 gMultiDiceSceneArchiveSlots[];
-extern KindTableRecord data_ov129_0211981c;
+extern KindTableRecord gMultiDiceSceneRecord;
 extern s32 gMultiPlayerCardSceneArchiveSlots[];
 extern KindTableRecord gMultiPlayerCardSceneRecord;
 extern s32 gMultiDropBinSceneArchiveSlots[];
-extern KindTableRecord data_ov129_02119ba0;
+extern KindTableRecord gMultiDropBinSceneRecord;
 extern s32 gMultiRingPieceSceneArchiveSlots[];
 extern KindTableRecord gMultiRingPieceSceneRecord;
 extern s32 gMultiChainSceneArchiveSlotList[];
@@ -851,7 +851,7 @@ extern u16 gMultiCellPosYGridSix[];
 extern s32 gBoardSceneArchiveSlots[];
 extern KindTableRecord data_ov129_0211b294;
 extern s32 gMultiDraggableCardSceneArchiveSlots[];
-extern KindTableRecord data_ov129_0211b3cc;
+extern KindTableRecord gMultiDraggableCardSceneRecord;
 extern s32 gMultiBallSceneArchiveSlots[];
 extern KindTableRecord gMultiBallSceneRecord;
 extern s32 gMultiMissileSceneArchiveSlots[];

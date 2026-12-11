@@ -2451,7 +2451,7 @@ gBallImageTable kind:data(word[48]) addr:0x021196b0
 gFinalCounterPosXByPlayer kind:data(word[4]) addr:0x021197e8
 gMultiDiceSceneArchiveSlots kind:data(any) addr:0x021197f8
 _ZTV8MultiDie kind:data(word[5]) addr:0x02119808
-data_ov129_0211981c kind:data(any) addr:0x0211981c
+gMultiDiceSceneRecord kind:data(any) addr:0x0211981c
 gMultiValueWeights kind:data(any) addr:0x02119830
 gMultiValueImageLists kind:data(any) addr:0x02119848
 _ZTV18TokenPayoutCounter kind:data(any) addr:0x02119860
@@ -2506,7 +2506,7 @@ gMultiDropBinSceneArchiveSlots kind:data(any) addr:0x02119b38
 @2876 kind:data(any) addr:0x02119b88 local
 @2896 kind:data(any) addr:0x02119b90 local
 @2891 kind:data(any) addr:0x02119b98 local
-data_ov129_02119ba0 kind:data(any) addr:0x02119ba0
+gMultiDropBinSceneRecord kind:data(any) addr:0x02119ba0
 _ZTV17MultiDropBinScene kind:data(word[34]) addr:0x02119bb4
 data_ov129_02119bbc kind:data(any) addr:0x02119bbc
 @2644 kind:data(any) addr:0x02119c3c local
@@ -2859,7 +2859,7 @@ data_ov129_0211b2b0 kind:data(word[32]) addr:0x0211b2b0
 @2644 kind:data(any) addr:0x0211b3a8 local
 @2588 kind:data(any) addr:0x0211b3b0 local
 gMultiDraggableCardSceneArchiveSlots kind:data(any) addr:0x0211b3b8
-data_ov129_0211b3cc kind:data(any) addr:0x0211b3cc
+gMultiDraggableCardSceneRecord kind:data(any) addr:0x0211b3cc
 @2579 kind:data(any) addr:0x0211b484 local
 @2540 kind:data(any) addr:0x0211b48c local
 @2672 kind:data(any) addr:0x0211b494 local
@@ -3216,8 +3216,8 @@ gRunMarkerSequenceRepeatedImage kind:data(any) addr:0x0211e908
 gRunMarkerSequenceFrame0Image kind:data(any) addr:0x0211e930
 gRunMarkerSequenceRows kind:data(any) addr:0x0211e958
 gEntryListPair kind:data(any) addr:0x0211e988
-data_ov129_0211e990 kind:data(any) addr:0x0211e990
-data_ov129_0211e998 kind:data(any) addr:0x0211e998
+gPairFirstEntries kind:data(any) addr:0x0211e990
+gPairSecondEntries kind:data(any) addr:0x0211e998
 gProgressEntriesForParticipant3 kind:data(any) addr:0x0211ea18
 gProgressEntriesForParticipant2 kind:data(any) addr:0x0211ea20
 gProgressEntriesForParticipant1 kind:data(any) addr:0x0211ea28

@@ -132,7 +132,7 @@ inline RibbonCharacterFn RibbonCharacter::GetAdvanceMoveOffscreenThenResetFunc()
 AnimationFile gRibbonRollJumpAnimationFile(0xd308);
 AnimationFile gRibbonStruggleAnimationFile(0xd30b);
 // created with id 0xd30a, not read anywhere in this file.
-AnimationFile data_ov128_02104d0c(0xd30a);
+AnimationFile gRibbonSdownAnimationFile(0xd30a);
 s32 gHeightByRow[2] = {gInitialHeightByRow.mFirstRowHeight, gInitialHeightByRow.mSecondRowHeight};
 inline RibbonCharacterFn RibbonCharacter::GetAdvanceFallOutFunc() {
     return &RibbonCharacter::AdvanceFallOut;
@@ -606,8 +606,8 @@ void RibbonCharacter::StartImpulseMove() {
     Vector *crossDirection = &mCrossDirection;
     Vector contactVector(*crossDirection);
     {
-        Vector removedPart = contactVector.ComputeMultiplied(
-            (((s64) mVelocity.ComputeDotProduct(contactVector) * 4608 + 0x800) >> 12));
+        Vector removedPart =
+            contactVector.ComputeMultiplied((((s64) mVelocity.ComputeDotProduct(contactVector) * 4608 + 0x800) >> 12));
         mVelocity -= removedPart;
     }
     s32 crossShare = FX_Div(halfLength, halfLength + offsetMagnitude);
@@ -716,8 +716,8 @@ void RibbonCharacter::StartImpulseMoveWithEmitters() {
     Vector *crossDirection = &mCrossDirection;
     Vector contactVector(*crossDirection);
     {
-        Vector removedPart = contactVector.ComputeMultiplied(
-            (((s64) mVelocity.ComputeDotProduct(contactVector) * 5120 + 0x800) >> 12));
+        Vector removedPart =
+            contactVector.ComputeMultiplied((((s64) mVelocity.ComputeDotProduct(contactVector) * 5120 + 0x800) >> 12));
         mVelocity -= removedPart;
     }
     b = FX_Div(b, b + offsetMagnitude);

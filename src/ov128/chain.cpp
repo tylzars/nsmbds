@@ -755,8 +755,7 @@ void Chain::RefreshSegmentsFromAnchor() {
     PlaneVector firstSegmentOffset(0, -65536);
     mSegmentAngle[0] = mSegmentAngle[1] + (((mSegmentAngle[1] - mSegmentAngle[2]) << 14) >> 16);
     firstSegmentOffset.Rotate(mSegmentAngle[0]);
-    CopyPlaneVector(&mSegmentPos[0],
-                               (*((PlaneVector *) &mSegmentPos[0] + 1)).ComputeSum(&firstSegmentOffset.mX));
+    CopyPlaneVector(&mSegmentPos[0], (*((PlaneVector *) &mSegmentPos[0] + 1)).ComputeSum(&firstSegmentOffset.mX));
 }
 
 void Chain::RefreshSegmentsFromTail() {
@@ -782,8 +781,7 @@ void Chain::RefreshSegmentsFromTail() {
     }
     PlaneVector firstSegmentOffset(0, -65536);
     firstSegmentOffset.Rotate(mSegmentAngle[0]);
-    CopyPlaneVector(&mSegmentPos[0],
-                               (*((PlaneVector *) &mSegmentPos[0] + 1)).ComputeSum(&firstSegmentOffset.mX));
+    CopyPlaneVector(&mSegmentPos[0], (*((PlaneVector *) &mSegmentPos[0] + 1)).ComputeSum(&firstSegmentOffset.mX));
 }
 
 void Chain::UpdateSegmentAngles() {
@@ -820,8 +818,7 @@ void Chain::UpdateSegmentAngles() {
     PlaneVector firstSegmentOffset(0, -65536);
     ApproachTargetAngleByDivisorNoMin(&mSegmentAngle[0], (s16) (mSegmentAngle[1] + targetAngleDelta), 8, 256);
     firstSegmentOffset.Rotate(mSegmentAngle[0]);
-    CopyPlaneVector(&mSegmentPos[0],
-                               (*((PlaneVector *) &mSegmentPos[0] + 1)).ComputeSum(&firstSegmentOffset.mX));
+    CopyPlaneVector(&mSegmentPos[0], (*((PlaneVector *) &mSegmentPos[0] + 1)).ComputeSum(&firstSegmentOffset.mX));
 }
 
 u8 Chain::ClampAnchorPosAndGetEdges() {
@@ -1314,8 +1311,8 @@ u16 gAppearanceByIndex[16];
 DropMarker gDropMarkers[16];
 
 void *gSegmentImages[11] = {gSegmentImage0EntriesPointer,
-                            data_ov127_020b3e18,
-                            data_ov127_020b3e00,
+                            gSegmentImage1EntriesPointer,
+                            gSegmentImageEntry2Pointer,
                             gSegmentImage3EntryTable[0],
                             gSegmentImage4EntriesPointer,
                             gChainHeadShrinkEntries.mHeadMoveShrinkEntries,

@@ -445,13 +445,13 @@ extern s32 gTouchesRemaining0Entries[];
 extern s32 gTouchesRemaining1Entries[];
 extern void *gTouchesRemainingEntries[];
 
-extern void *data_ov127_020b3e00;
+extern void *gSegmentImageEntry2Pointer;
 extern s32 gSegmentImageEntry2[];
 
 extern void *gSegmentImage0EntriesPointer;
 extern s32 gSegmentImage0Entries[];
 
-extern void *data_ov127_020b3e18;
+extern void *gSegmentImage1EntriesPointer;
 extern s32 gSegmentImage1Entries[];
 extern s32 gSegmentImage3Entries2[];
 extern s32 gSegmentImage3Entries1[];

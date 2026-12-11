@@ -89,13 +89,13 @@ s32 MultiFallOutScene::TryInitOnCreate() {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     s32 cameraDepth = FX_Div(0xc0000, data_02080304[0x100]);
-    s32 v5 = 0;
-    s32 v6 = 0;
-    s32 v7 = 0;
+    s32 firstCameraUpZero = 0;
+    s32 secondCameraUpZero = 0;
+    s32 firstCameraZero = 0;
     s32 upMagnitude = 0x1000;
     s32 flippedUpValue = -upMagnitude;
     s32 fovAngle = 0x400;
-    s32 v11 = 0;
+    s32 secondCameraZero = 0;
     s32 targetHeight = 0x86000;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
@@ -112,44 +112,44 @@ s32 MultiFallOutScene::TryInitOnCreate() {
                 secondCamera = &((MultiCameraScene *) gLiveScene)->mCameras[(u8) i * 2 + 1];
             }
             if (GetPlayerSide(i) == 0) {
-                firstCamera->mCamTarget.x = v7;
+                firstCamera->mCamTarget.x = firstCameraZero;
                 firstCamera->mCamTarget.y = -targetHeight;
-                firstCamera->mCamTarget.z = v7;
-                firstCamera->mCamPos.x = v7;
-                firstCamera->mCamPos.y = v7;
+                firstCamera->mCamTarget.z = firstCameraZero;
+                firstCamera->mCamPos.x = firstCameraZero;
+                firstCamera->mCamPos.y = firstCameraZero;
                 firstCamera->mCamPos.z = cameraDepth;
                 firstCamera->mFovAngle = fovAngle;
                 firstCamera->RefreshMatrices();
-                secondCamera->mCamTarget.x = v11;
+                secondCamera->mCamTarget.x = secondCameraZero;
                 secondCamera->mCamTarget.y = targetHeight;
-                secondCamera->mCamTarget.z = v11;
-                secondCamera->mCamPos.x = v11;
-                secondCamera->mCamPos.y = v11;
+                secondCamera->mCamTarget.z = secondCameraZero;
+                secondCamera->mCamPos.x = secondCameraZero;
+                secondCamera->mCamPos.y = secondCameraZero;
                 secondCamera->mCamPos.z = cameraDepth;
                 secondCamera->mFovAngle = fovAngle;
                 secondCamera->RefreshMatrices();
             } else {
-                firstCamera->mCamTarget.x = v5;
+                firstCamera->mCamTarget.x = firstCameraUpZero;
                 firstCamera->mCamTarget.y = targetHeight;
-                firstCamera->mCamTarget.z = v5;
-                firstCamera->mCamPos.x = v5;
-                firstCamera->mCamPos.y = v5;
+                firstCamera->mCamTarget.z = firstCameraUpZero;
+                firstCamera->mCamPos.x = firstCameraUpZero;
+                firstCamera->mCamPos.y = firstCameraUpZero;
                 firstCamera->mCamPos.z = cameraDepth;
                 firstCamera->mFovAngle = fovAngle;
-                firstCamera->mCamUp.x = v5;
+                firstCamera->mCamUp.x = firstCameraUpZero;
                 firstCamera->mCamUp.y = flippedUpValue;
-                firstCamera->mCamUp.z = v5;
+                firstCamera->mCamUp.z = firstCameraUpZero;
                 firstCamera->RefreshMatrices();
-                secondCamera->mCamTarget.x = v6;
+                secondCamera->mCamTarget.x = secondCameraUpZero;
                 secondCamera->mCamTarget.y = -targetHeight;
-                secondCamera->mCamTarget.z = v6;
-                secondCamera->mCamPos.x = v6;
-                secondCamera->mCamPos.y = v6;
+                secondCamera->mCamTarget.z = secondCameraUpZero;
+                secondCamera->mCamPos.x = secondCameraUpZero;
+                secondCamera->mCamPos.y = secondCameraUpZero;
                 secondCamera->mCamPos.z = cameraDepth;
                 secondCamera->mFovAngle = fovAngle;
-                secondCamera->mCamUp.x = v6;
+                secondCamera->mCamUp.x = secondCameraUpZero;
                 secondCamera->mCamUp.y = flippedUpValue;
-                secondCamera->mCamUp.z = v6;
+                secondCamera->mCamUp.z = secondCameraUpZero;
                 secondCamera->RefreshMatrices();
             }
         }
@@ -188,7 +188,7 @@ void MultiFallOutScene::ResetForStartCode(s32 startCode) {
     EnterIntroTimer();
 }
 
-BOOL MultiFallOutScene::TryAllowSceneFinish(s32 a) {
+BOOL MultiFallOutScene::TryAllowSceneFinish(s32 callerState) {
     return TRUE;
 }
 
@@ -439,9 +439,9 @@ BOOL MultiFallOutScene::TryContinueFrameStart() {
     if (gIsFrameStartBlockedByFade != 0) {
         return FALSE;
     }
-    s32 v1 = 0;
-    s32 v2 = 0;
-    s32 v3 = 0;
+    s32 bg1ClearValue = 0;
+    s32 bg3ClearValue = 0;
+    s32 swipeClearedFlag = 0;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0 && mSwipeFinished[i] != 0) {
             if (mSwipeStartPos[i].x < 24 && mTouchPos[i].x < 24 || mSwipeStartPos[i].x > 232 && mTouchPos[i].x > 232) {
@@ -463,12 +463,12 @@ BOOL MultiFallOutScene::TryContinueFrameStart() {
                 }
             }
             if (IsPlayerOnOtherSide(i) != 0) {
-                MIi_CpuClear16(v1, G2_GetBG1CharPtr(), 0x6000);
+                MIi_CpuClear16(bg1ClearValue, G2_GetBG1CharPtr(), 0x6000);
             } else {
-                MIi_CpuClear16(v2, G2_GetBG3CharPtr(), 0x6000);
+                MIi_CpuClear16(bg3ClearValue, G2_GetBG3CharPtr(), 0x6000);
             }
-            mIsSwiping[i] = v3;
-            mSwipeFinished[i] = v3;
+            mIsSwiping[i] = swipeClearedFlag;
+            mSwipeFinished[i] = swipeClearedFlag;
         }
     }
     return TRUE;

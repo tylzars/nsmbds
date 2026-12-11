@@ -365,7 +365,7 @@ void MultiCharacter::AdvanceRiseOffscreen() {
     }
 }
 
-void (*gContactCallback)(MultiCharacter *a, MultiCharacter *b);
+void (*gContactCallback)(MultiCharacter *upperCharacter, MultiCharacter *lowerCharacter);
 s32 gUnreadCharacterScaleRootProduct = 0x180;
 s32 *gIndicator = gIndicatorEntry;
 
@@ -590,7 +590,7 @@ s32 gStartPosXByCount[3][4] = {-0x10000, 0x10000, 0, 0, -0x20000, 0, 0x20000, 0,
 ModelFile gModelFileForOtherPlayers(FILE_MARIO_MODEL_MG_LUIGI_MODEL_MG_NSBMD);
 NNSG3dResFileHeader **gCharacterAnmTable[3] = {&gCharacterJumpAnm, &gCharacter2jmp1Anm, &gCharacterWjmpAnm};
 NNSG3dResFileHeader *gCharacterWjmpAnm;
-void (*gFallOutCallback)(MultiCharacter *a);
+void (*gFallOutCallback)(MultiCharacter *character);
 s32 gCharacterLaunchVelocityY = 0x4c00;
 u8 gIsCharacterIndicatorShown;
 u8 gIsEnding;
@@ -682,11 +682,11 @@ void MultiCharacter::DrawModelAndIndicator() {
         if (gCurrentCameraIndex == 1) {
             indicatorScreenPos[1] = indicatorScreenPos[1] - (GetScreenGap() + 192);
         }
-        s32 matrixValue0 = FX_Inv((data_02080304[(gCharacterIndicatorAngle >> 4) * 2] >> 2) + 4096);
-        s32 matrixValue3 = FX_Inv((data_02080304[(gCharacterIndicatorAngle >> 4) * 2 + 1] >> 2) + 4096);
+        s32 inverseFromEvenEntry = FX_Inv((data_02080304[(gCharacterIndicatorAngle >> 4) * 2] >> 2) + 4096);
+        s32 inverseFromOddEntry = FX_Inv((data_02080304[(gCharacterIndicatorAngle >> 4) * 2 + 1] >> 2) + 4096);
         s32 indicatorMatrix[4] = {0, 0, 0, 0};
-        indicatorMatrix[3] = -matrixValue3;
-        indicatorMatrix[0] = matrixValue0;
+        indicatorMatrix[3] = -inverseFromOddEntry;
+        indicatorMatrix[0] = inverseFromEvenEntry;
         DrawMatrixEntryOnBoth(gIndicator, indicatorScreenPos[0], indicatorScreenPos[1], -1, -1, indicatorMatrix);
     }
     mModelAndAnimation.DrawWithScale(&gCharacterDrawScale);
