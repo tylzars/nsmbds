@@ -1,6 +1,6 @@
 #include "autoload_3/data_02085a04.h"
 
-u8 data_02085a64;
+u8 gUnreadClearedWithChildPending;
 u8 gStuckWatchMode;
 u8 gIsChildCreatePending;
 u8 gUnreadClearedBySlotReset;
@@ -16,7 +16,7 @@ u8 gRememberedLowBits;
 u8 gRememberedWorldIndex;
 u8 gPendingCourseLowBits;
 u8 gTransitionModelSlotBits;
-u8 data_02085a24;
+u8 gUnreadClearedWithCourseSetupFlags;
 u8 gObjectRequestBits;
 u8 gIsRememberedGameStateSet;
 u8 gCurrentGroup;

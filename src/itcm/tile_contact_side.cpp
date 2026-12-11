@@ -257,7 +257,7 @@ u32 TileContact::RefreshSideContactFlags(u32 *velocityPtr, u32 extraFlags) {
             }
         }
     }
-    if (mDamageFlags & 0x80) {
+    if (mDamageFlags & TILE_CONTACT_DAMAGE_FLAG_CLEARS_DAMAGE) {
         mDamageFlags &= ~0x8c;
     }
     mContactFlags &= ~(TILE_CONTACT_SIDE_RIGHT_MASK << side);

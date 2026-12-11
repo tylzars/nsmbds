@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-extern u8 data_02085a64;
+extern u8 gUnreadClearedWithChildPending;
 extern u8 gStuckWatchMode;
 extern u8 gIsChildCreatePending;
 extern u8 gUnreadClearedBySlotReset;
@@ -18,7 +18,7 @@ extern u8 gRememberedLowBits;
 extern u8 gRememberedWorldIndex;
 extern u8 gPendingCourseLowBits;
 extern u8 gTransitionModelSlotBits;
-extern u8 data_02085a24;
+extern u8 gUnreadClearedWithCourseSetupFlags;
 extern u8 gObjectRequestBits;
 extern u8 gIsRememberedGameStateSet;
 extern u8 gCurrentGroup;

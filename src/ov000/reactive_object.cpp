@@ -765,7 +765,7 @@ u8 gSmallShotCount;
 u8 gIsEntryObjectsSkipped;
 u8 gIsExecuteHoldActive;
 u8 gNudgeKindBits;
-u16 data_ov000_020ca2a8;
+u16 gUnreadClearedAtCourseInit;
 CreationFlagHandles gCreationFlagHandles;
 u32 gUnreadIndexFlags;
 u32 gNudgeRectMask;
@@ -780,7 +780,7 @@ s32 gPrevEntryViewTop[2];
 s32 gPrevEntryViewLeft[2];
 s32 gPrevEntryEdgeX[2];
 u32 gKnockUpRectMasks[2];
-u16 data_ov000_020ca2fc[24];
+u16 gUnreadClearedTableAtCourseInit[24];
 TileStrikeEntry gTileStrikeEntries[10] = {};
 u8 gEntryFlagTable[0x100];
 CoinPosition gCoinPositions[32] = {};
@@ -2269,7 +2269,7 @@ void ReactiveObject::StartDefeatedFlightWithSound(s32 velocityX, s32 velocityY, 
 
 BOOL ReactiveObject::func_v34() {
     mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_OR_SLIDING;
-    mCollider.mParams.mCategoryMask = 0x113;
+    mCollider.mParams.mCategoryMask = COLLIDER_CATEGORY_MASK_CARRIED | 0x13;
     return FALSE;
 }
 
@@ -2401,7 +2401,7 @@ void InitFogAndClearTables(void) {
         gTileStrikeEntries[i].mObjectId = 0;
     }
     for (i = 0; i < 24; i++) {
-        data_ov000_020ca2fc[i] = 0;
+        gUnreadClearedTableAtCourseInit[i] = 0;
     }
     for (i = 0; i < 8; i++) {
         gRedCoinCounts[i] = 0;
@@ -2416,7 +2416,7 @@ void InitFogAndClearTables(void) {
     gPrevEntryEdgeX[1] = k;
     gPrevEntryEdgeY[1] = k;
     gHorizontalLimit = k;
-    data_ov000_020ca2a8 = k;
+    gUnreadClearedAtCourseInit = k;
     gBombMenboAndWYouganActiveCount = k;
     gNextTargetOffsetIndex = k;
     gSmallShotCount = k;
@@ -3429,7 +3429,7 @@ BOOL ReactiveObject::IsWithinStompReach(Collider *collider, SlotPlayer *player, 
     return FALSE;
 }
 
-u32 ReactiveObject::ResolvePlayerContactRecordOverlap(s32 a, u32 skipBits, s32 slot) {
+u32 ReactiveObject::ResolvePlayerContactRecordOverlap(s32 usesDirectionFlag, u32 skipBits, s32 slot) {
     ReactiveObject *other;
     u8 yHit = 0;
     u8 xHit = 0;
@@ -3511,7 +3511,7 @@ u32 ReactiveObject::ResolvePlayerContactRecordOverlap(s32 a, u32 skipBits, s32 s
     }
     if (yHit != 0) {
         if (!(skipBits & 1)) {
-            if (a == 0) {
+            if (usesDirectionFlag == 0) {
                 TryAddClampedPosX((SlotPlayer *) other, -offsetX << 1);
             } else {
                 TryAddPosXAndFlagDirection((SlotPlayer *) other, -offsetX << 1);
@@ -4298,13 +4298,13 @@ BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *ownCollider, Collider *
     return FALSE;
 }
 
-void ReactiveObject::ResolveEnemyContact(Collider *a, ReactiveObject *b) {}
+void ReactiveObject::ResolveEnemyContact(Collider *unusedOwnCollider, ReactiveObject *unusedOtherObject) {}
 
 static inline BOOL IsEitherInvulnerableTimerSet(ReactiveObject *object) {
     return ((SlotPlayer *) object)->mInvulnerableTimer != 0 || ((SlotPlayer *) object)->mSecondInvulnerableTimer != 0;
 }
 
-void ReactiveObject::ResolveContactWithPlayer(Collider *a, ReactiveObject *otherObject) {
+void ReactiveObject::ResolveContactWithPlayer(Collider *unusedOwnCollider, ReactiveObject *otherObject) {
     if (IsEitherInvulnerableTimerSet(otherObject)) {
         return;
     }

@@ -47,6 +47,9 @@ class Tobira;
 // gInvincibleTimers entry is non-zero, cleared otherwise.
 #define PLAYER_FLAG_INVINCIBLE_JUMP 2
 // Bit of SlotPlayerState.mUnk_77c, set by LinkObjectAndStartCarry and cleared when the carry ends.
+// Bit of SlotPlayerState.mUnk_77c, set and cleared by SlotPlayer::AdvanceSlip; other SlotPlayer functions and
+// TryClaimContactFromPlayer test it.
+#define PLAYER_FLAG_SLIPPING 0x10
 #define PLAYER_FLAG_CARRYING 1
 // Bit of SlotPlayerState.mUnk_77c, set while an action hides the model; the per-frame updates set mIsVisible to 0 while
 // it is set.

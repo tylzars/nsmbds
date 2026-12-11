@@ -16,6 +16,9 @@ struct VerticalFollow {
     /* 1c */ s32 mBottomFollowOffset;
     /* 20 */ s32 mTopFollowY;
     /* 24 */ s32 mBottomFollowY;
+// Value of ScrollCatchUp.mVerticalState while AdvanceVerticalCatchUp shrinks mVerticalGap by 0x1000 per call until it
+// reaches 0.
+#define SCROLL_CATCH_UP_STATE_CLOSING_GAP 2
 };
 
 struct ViewTransform {

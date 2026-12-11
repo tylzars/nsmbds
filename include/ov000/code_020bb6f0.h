@@ -5,7 +5,7 @@
 #include "ov000/code_020b2408.h"
 
 extern Vector gSlotEntryPositions[];
-extern s32 data_ov000_020cad58;
+extern s32 gUnreadFixedOne;
 extern u32 gBg2ScreenFileIds[];
 extern u8 gCycleFrameIndex;
 extern u8 gHoldFrameIndex;

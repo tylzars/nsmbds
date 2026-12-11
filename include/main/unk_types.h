@@ -92,11 +92,11 @@ extern s32 gAllocTextureVramKeyFunc;
 
 extern s32 gAllocPaletteVramKeyFunc;
 
-extern u8 data_ov000_020ca878;
+extern u8 gUnreadSetupFlagCopy;
 
-extern u8 data_ov000_020ca87c;
+extern u8 gUnreadClearedWithCourseEndFlags;
 
-extern u8 data_ov000_020ca888;
+extern u8 gUnreadClearedWithGateFlags;
 
 struct LoadedFile;
 

@@ -87,7 +87,7 @@ extern u8 *gSavedBg3ScreenBySlot[2];
 extern s32 gViewHeight[2];
 extern s32 gPrevSurfaceHeights[2];
 extern s32 gLeftBoundOverrides[2];
-extern s32 data_ov000_020cade4[2];
+extern s32 gUnreadRightScrollBoundCopy[2];
 extern s32 gSlotRectLeftRightFixed[2][2];
 extern s32 gSlotRectTopBottomNegatedFixed[2][2];
 extern TileMapViewVoidNoArgFn gTileMapViewHandlers[3];

@@ -196,7 +196,7 @@ _ZN14ColliderObjectD1Ev kind:function(arm,size=0x44) addr:0x020a1238
 _ZN14ColliderObjectC2Ev kind:function(arm,size=0x60) addr:0x020a127c
 _ZN11CourseSceneD1Ev kind:function(arm,size=0x94) addr:0x020a12dc weak
 _ZN11CourseSceneD0Ev kind:function(arm,size=0x9c) addr:0x020a1370 weak
-_Z33UnblockExecuteAndSetSceneFlag4000v kind:function(arm,size=0x64) addr:0x020a140c
+_Z33UnblockExecuteAndSetUnblockedFlagv kind:function(arm,size=0x64) addr:0x020a140c
 _Z26OpenMenuPageAndWriteNumberjj kind:function(arm,size=0xac) addr:0x020a1470
 _Z21DrawChoicePanelByKindPvii kind:function(arm,size=0x64) addr:0x020a151c
 _Z28CreateLinesCanvasForMenuPagev kind:function(arm,size=0xbc) addr:0x020a1580
@@ -1242,7 +1242,7 @@ gSharedSlotIndex kind:bss(size=0x1) addr:0x020ca298
 gIsKaitenWakuTriggered kind:bss(size=0x1) addr:0x020ca29c
 gNextTargetOffsetIndex kind:bss(size=0x1) addr:0x020ca2a0
 gCreationFlagHandles kind:bss(size=0x2) addr:0x020ca2a4
-data_ov000_020ca2a8 kind:bss(size=0x2) addr:0x020ca2a8
+gUnreadClearedAtCourseInit kind:bss(size=0x2) addr:0x020ca2a8
 gLastEntryFlagsPointer kind:bss addr:0x020ca2ac
 gIsGroundPoundSoundSuppressed kind:bss addr:0x020ca2b0
 gHorizontalLimit kind:bss addr:0x020ca2b4
@@ -1256,7 +1256,7 @@ gPrevEntryEdgeY kind:bss addr:0x020ca2dc
 gPrevEntryViewTop kind:bss addr:0x020ca2e4
 gPrevEntryViewLeft kind:bss addr:0x020ca2ec
 gPrevEntryEdgeX kind:bss addr:0x020ca2f4
-data_ov000_020ca2fc kind:bss addr:0x020ca2fc
+gUnreadClearedTableAtCourseInit kind:bss addr:0x020ca2fc
 gTileStrikeEntries kind:bss addr:0x020ca32c
 gEntryFlagTable kind:bss addr:0x020ca3cc
 gCoinPositions kind:bss(size=0x180) addr:0x020ca4cc
@@ -1272,11 +1272,11 @@ gStartScale kind:bss(size=0x4) addr:0x020ca868
 gIsChorotankIntroActive kind:bss(size=0x1) addr:0x020ca86c
 gMenuOpen kind:bss(size=0x1) addr:0x020ca870
 gFingerTargetActive kind:bss(size=0x1) addr:0x020ca874
-data_ov000_020ca878 kind:bss(size=0x1) addr:0x020ca878
-data_ov000_020ca87c kind:bss(size=0x1) addr:0x020ca87c
+gUnreadSetupFlagCopy kind:bss(size=0x1) addr:0x020ca878
+gUnreadClearedWithCourseEndFlags kind:bss(size=0x1) addr:0x020ca87c
 gCourseGateFlags kind:bss(size=0x1) addr:0x020ca880
 gMenuIsPagePreselected kind:bss(size=0x1) addr:0x020ca884
-data_ov000_020ca888 kind:bss(size=0x1) addr:0x020ca888
+gUnreadClearedWithGateFlags kind:bss(size=0x1) addr:0x020ca888
 gFadeOutRequestedSlotBits kind:bss(size=0x1) addr:0x020ca88c
 gMenuNumberPageIsOptionsLayout kind:bss(size=0x1) addr:0x020ca890
 gUnreadEntranceSlotMask kind:bss(size=0x1) addr:0x020ca894
@@ -1397,7 +1397,7 @@ gNeverAssignedBuffer kind:bss addr:0x020cad48
 gFirstPaletteTable kind:bss addr:0x020cad4c
 gBg3LineScrollKinds kind:bss addr:0x020cad50
 gSFlagPosX kind:bss addr:0x020cad54
-data_ov000_020cad58 kind:bss addr:0x020cad58
+gUnreadFixedOne kind:bss addr:0x020cad58
 gSavedBg3ScreenBySlot kind:bss addr:0x020cad5c
 gBottomBoundOverrides kind:bss addr:0x020cad64
 gLeftScrollBounds kind:bss addr:0x020cad6c
@@ -1414,8 +1414,8 @@ gLeftBoundOverrides kind:bss addr:0x020cadbc
 gSlotLeftBounds kind:bss addr:0x020cadc4
 gViewLeftBeforeShake kind:bss addr:0x020cadcc
 gViewTopBeforeShake kind:bss addr:0x020cadd4
-data_ov000_020caddc kind:bss addr:0x020caddc
-data_ov000_020cade4 kind:bss addr:0x020cade4
+gUnreadNegatedVerticalScroll kind:bss addr:0x020caddc
+gUnreadRightScrollBoundCopy kind:bss addr:0x020cade4
 gRightScrollBounds kind:bss addr:0x020cadec
 gSlotRightBounds kind:bss addr:0x020cadf4
 gVerticalScrollOffsets kind:bss addr:0x020cadfc

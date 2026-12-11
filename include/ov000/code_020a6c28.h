@@ -46,6 +46,22 @@ struct FixedTileBoundsRecord {
 #define TILE_CONTACT_CRAWL_SIDE_TOP 0
 #define TILE_CONTACT_CRAWL_SIDE_RIGHT 1
 #define TILE_CONTACT_CRAWL_SIDE_UNDERSIDE 2
+// Bit of TileContact.mDamageFlags set by the tile tests when a tile is not a damage hit but has bits in the tested tile
+// mask; the tests that find it clear the damage bits of their direction with it.
+#define TILE_CONTACT_DAMAGE_FLAG_CLEARS_DAMAGE 0x80
+// Bits of TileContact.mContactFlags that RefreshContactFlags keeps before it ORs in the freshly read underside bits.
+#define TILE_CONTACT_REFRESH_KEEP_MASK 0x7fef1fff
+// Bits of TileContact.mContactFlags that make GetTileContactMaskedFlags nonzero; every caller then skips its
+// out-of-view end check.
+#define TILE_CONTACT_SKIP_VIEW_END_MASK 0x1c40
+// Bit of TileContact.mContactFlags that ProbeTopTile sets after a struck block or a snapped tile top; FindTopContacts
+// skips bounds with BOUNDS_SCAN_FLAG_SKIP_AFTER_TILE_TOP_HIT while it is set.
+#define TILE_CONTACT_FLAG_TILE_TOP_HIT 0x100
+// Value of TileContact.mUndersideTileRank, mBestTileRank and the mSideTileRanks entries reset before any tile is
+// ranked; gTileRankFunctions entry 16 is a no-op handler and lower ranks replace it.
+#define TILE_CONTACT_RANK_UNRANKED 16
+// Rank whose gTileRankFunctions entry is ApplySinkDriftFunc.
+#define TILE_CONTACT_RANK_SINK_DRIFT 4
 #define TILE_CONTACT_CRAWL_SIDE_LEFT 3
 
 class TileContact {

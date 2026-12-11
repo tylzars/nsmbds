@@ -390,7 +390,7 @@ void TileMapView::LoadBg1AndBg3ScreenData() {
     FreeToHeapWrapper(gMainHeap, decompressBuffer);
 }
 
-void TileMapView::SetAllDisplayLayers(u32 b) {
+void TileMapView::SetAllDisplayLayers(u32 unusedBackgroundId) {
     gDisplayLayerMask = 31;
 }
 
@@ -465,7 +465,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
     mUnk_76d4[slot] = 0;
     mUnk_76d6[slot] = 0;
     gLeftBoundOverrides[slot] = 0;
-    data_ov000_020cade4[slot] = 0;
+    gUnreadRightScrollBoundCopy[slot] = 0;
     gBottomBoundOverrides[slot] = 0;
     gScrollEdgeKind[slot] = 0;
     gScrollEdgeX[slot] = 0;
@@ -717,7 +717,7 @@ s32 TileMapViewProcess::TryInitOnCreate() {
     mShownHoldFrame = 0;
     mShownQuarterFrame = 0;
     gPendingScreenWriteCount = 0;
-    data_ov000_020cad58 = 0x1000;
+    gUnreadFixedOne = 0x1000;
     gPhaseRampState = 0;
     gIsAlternateTileMode = 0;
     mPhasePerCall = 0x1000;

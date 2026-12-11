@@ -25,14 +25,13 @@ class SlotPlayer;
 extern SlotPlayer *(*gNearestFinder)(s32 goalColumn, s32 goalRow, void *outColumn, void *outRow);
 extern const s16 data_02080304[];
 
-
 BOOL NopAlwaysTrueBeforeLoadShape(void);
 
 SlotPlayer *FindNearestWrapped(s32 goalColumn, s32 goalRow, s32 *outColumn, s32 *outRow);
 SlotPlayer *FindNearest(s32 goalColumn, s32 goalRow, s32 *outColumn, s32 *outRow);
 void SetInitialValueInputs(Vector *position, Rotation *rotation, s32 *scale, s8 *ownerSlot);
 s32 CountByRegisteredId(void *unused, s32 registeredId);
-void UnblockExecuteAndSetSceneFlag4000(void);
+void UnblockExecuteAndSetUnblockedFlag(void);
 void OpenMenuPageAndWriteNumber(u32 tableIndex, u32 useOptionsLayout);
 void DrawChoicePanelByKind(void *courseScene, s32 panelKind, s32 cursorRow);
 void CreateLinesCanvasForMenuPage(void);

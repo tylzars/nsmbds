@@ -1066,7 +1066,7 @@ void OpenMenuPageAndWriteNumber(u32 tableIndex, u32 useOptionsLayout) {
     gMenuIsPagePreselected = 1;
 }
 
-void UnblockExecuteAndSetSceneFlag4000(void) {
+void UnblockExecuteAndSetUnblockedFlag(void) {
     if (func_ov000_020a1758_inline(gLinkSessionKind)) {
         return;
     }
@@ -1101,7 +1101,7 @@ u16 gLinkLoadEntryIds[2] = {0x21, 0x181};
 ScaleLevelParams gScaleLevelParams[4] = {
     {0x600, 0x6a0, 0x38, 0x60}, {0x600, 0x6a0, 0x38, 0x60}, {0x600, 0x500, 0x2e, 0x60}, {0x600, 0x6a0, 0x2e, 0x60}};
 PausePanelPage gPausePanelByPage[10] = {{1, 0}, {2, 1}, {4, 0}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {2, 1}, {3, 0}, {3, 0}};
-u8 data_ov000_020ca87c;
+u8 gUnreadClearedWithCourseEndFlags;
 u8 gTimeRemainingGateFlags;
 u8 gMenuNumberPageIsOptionsLayout;
 ReactiveObject *gSceneDriver;
@@ -1132,7 +1132,7 @@ OamSourceEntry *gCourseValueDigitEntryLists[10] = {
 };
 s32 gLinkMenuLayoutIds[2] = {0xf, 0x10};
 u8 gMenuSecondRowEnabled;
-u8 data_ov000_020ca888;
+u8 gUnreadClearedWithGateFlags;
 u8 gMenuChoiceAccepted;
 s32 gCurrentLayoutId;
 s32 gPosXClampLimit;
@@ -1156,7 +1156,7 @@ CourseSceneFn gCourseSceneAdvanceHandlers[4] = {
 Unk020a3a0c gCourseSceneRecord = {CreateCourseScene, 3, 0xa};
 u8 gFadeOutRequestedSlotBits;
 u8 gUnreadEntranceSlotMask;
-u8 data_ov000_020ca878;
+u8 gUnreadSetupFlagCopy;
 u8 gMenuPage;
 u8 gFingerTargetActive;
 LoadedFile *gMessageFile;

@@ -2769,7 +2769,7 @@ BOOL SlotPlayer::AdvanceDefaultAction(s32 funcArgument) {
             UnblockActions();
             RequestResumeOtherSlotObjects();
             mUnk_77c &= ~PLAYER_FLAG_HIDDEN;
-            UnblockExecuteAndSetSceneFlag4000();
+            UnblockExecuteAndSetUnblockedFlag();
             break;
         case -1:
             mRideId = 0;
@@ -2989,7 +2989,7 @@ BOOL SlotPlayer::AdvanceEnterPipeDownAlongPath(s32 kind) {
         StartSoundStacked(0x16a, &mPos);
         BlockActions();
         RequestPauseOtherSlotObjects();
-        gCourseSceneFlags |= 0x2000;
+        gCourseSceneFlags |= COURSE_SCENE_FLAG_EXECUTE_UNBLOCK_PENDING;
         switch (kind) {
             case 1:
                 mTargetHeightOffset = -0x12000;
@@ -10206,7 +10206,7 @@ BOOL SlotPlayer::AdvanceSlip(s32 funcArgument) {
                             if (mMoveSpeed != 0) {
                                 mUnk_77c |= 0x10;
                             } else {
-                                mUnk_77c &= ~0x10;
+                                mUnk_77c &= ~PLAYER_FLAG_SLIPPING;
                                 if (IsSameValueForSlip(mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                                     StartSlipedAnimation();
                                 } else if (IsDownKeyDownWrapper() == 0) {

@@ -12,6 +12,8 @@ struct FollowRecord {
     /* 10 */ u16 mFollowRecordId;
     /* 12 */ u16 mMinVerticalTargetOffset;
     /* 14 */ u8 pad_14[4];
+// Value of FollowRecord.mMinVerticalTargetOffset that leaves mMinVerticalTarget unwritten.
+#define FOLLOW_RECORD_MIN_VERTICAL_OFFSET_NONE 15
 };
 
 struct CourseByteRequirement {

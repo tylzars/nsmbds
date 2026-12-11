@@ -43,7 +43,7 @@ gCurrentSubgroup kind:bss(size=0x1) addr:0x02085a14
 gCurrentGroup kind:bss(size=0x1) addr:0x02085a18
 gIsRememberedGameStateSet kind:bss(size=0x1) addr:0x02085a1c
 gObjectRequestBits kind:bss(size=0x1) addr:0x02085a20
-data_02085a24 kind:bss(size=0x1) addr:0x02085a24
+gUnreadClearedWithCourseSetupFlags kind:bss(size=0x1) addr:0x02085a24
 gTransitionModelSlotBits kind:bss(size=0x1) addr:0x02085a28
 gPendingCourseLowBits kind:bss(size=0x1) addr:0x02085a2c
 gRememberedWorldIndex kind:bss(size=0x1) addr:0x02085a30
@@ -59,7 +59,7 @@ gCountedRandomAdvanceCount kind:bss(size=0x1) addr:0x02085a54
 gUnreadClearedBySlotReset kind:bss(size=0x1) addr:0x02085a58
 gIsChildCreatePending kind:bss(size=0x1) addr:0x02085a5c
 gStuckWatchMode kind:bss(size=0x1) addr:0x02085a60
-data_02085a64 kind:bss(size=0x1) addr:0x02085a64
+gUnreadClearedWithChildPending kind:bss(size=0x1) addr:0x02085a64
 gBgPlttLoadSource kind:bss addr:0x02085a68
 gCourseNodeBits kind:bss(size=0x2) addr:0x02085a6c
 gCountedRandomState kind:bss addr:0x02085a70

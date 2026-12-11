@@ -8,7 +8,7 @@ class TileMapView;
 
 extern u16 gBg2TenImageIndices[];
 extern u32 gTileImageFileIds[];
-extern s32 data_ov000_020caddc[];
+extern s32 gUnreadNegatedVerticalScroll[];
 
 void WriteZoomedPoint(void *tileMapView, s32 scrollX, s32 scrollY, Vector *zoomedPoint, ViewTransform *viewTransform);
 s32 ComputeNegatedViewBottomPlusOffset(void *tileMapView, s32 slotIndex);

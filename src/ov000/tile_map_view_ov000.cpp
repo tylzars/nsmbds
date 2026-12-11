@@ -606,10 +606,10 @@ s32 TileMapView::AdvanceVerticalCatchUp(s32 scroll, s32 slotIndex) {
             if (player->mActionsBlocked != 0) {
                 return mScrollCatchUps[slotIndex].mSavedVerticalScroll;
             }
-            mScrollCatchUps[slotIndex].mVerticalState = 2;
+            mScrollCatchUps[slotIndex].mVerticalState = SCROLL_CATCH_UP_STATE_CLOSING_GAP;
             mScrollCatchUps[slotIndex].mVerticalGap =
                 (scroll - mScrollCatchUps[slotIndex].mSavedVerticalScroll + 0xfff) & -0x1000;
-        case 2: {
+        case SCROLL_CATCH_UP_STATE_CLOSING_GAP: {
             s32 gap;
 
             gap = mScrollCatchUps[slotIndex].mVerticalGap;
@@ -1066,7 +1066,7 @@ void TileMapView::UpdateSlotScroll(Vector *position, Vector *velocity, u8 slotIn
             (this->*gBg3VerticalModeHandlers[((u32) layerMode << 12) >> 16])(slotIndex);
         }
     }
-    data_ov000_020caddc[slotIndex] = -0x100000 - gVerticalScrolls[slotIndex].mMainScroll;
+    gUnreadNegatedVerticalScroll[slotIndex] = -0x100000 - gVerticalScrolls[slotIndex].mMainScroll;
 }
 
 u16 TileMapView::FindScrollZoneIndex(s32 horizontal, s32 vertical) {
@@ -2286,7 +2286,7 @@ void TileMapView::AdvancePathScroll(ViewTransform *viewTransform, Vector *positi
         gLeftScrollBounds[slot] = 0;
         gLeftBoundOverrides[slot] = 0;
         gRightScrollBounds[slot] = 0;
-        data_ov000_020cade4[slot] = 0;
+        gUnreadRightScrollBoundCopy[slot] = 0;
         StartScrollCatchUpAndClearOffsets(slot);
         return;
     }
@@ -2324,7 +2324,7 @@ void TileMapView::AdvancePathScroll(ViewTransform *viewTransform, Vector *positi
     gLeftScrollBounds[slot] = 0;
     gLeftBoundOverrides[slot] = 0;
     gRightScrollBounds[slot] = 0;
-    data_ov000_020cade4[slot] = 0;
+    gUnreadRightScrollBoundCopy[slot] = 0;
     StartScrollCatchUpAndClearOffsets(slot);
 }
 
@@ -5266,8 +5266,8 @@ void TileMapView::WriteTileValueFromTable(u16 pixelX, u16 pixelY, u16 valueIndex
         }
         tileCell = gTilePages[p->GetTilePageIndex(pixelX, pixelY)] + ((pixelX & 0xf0) >> 4) + (pixelY & 0xf0);
         {
-            BOOL e2 = gLinkSessionKind != 0;
-            if (!e2) {
+            BOOL isLinkSession = gLinkSessionKind != 0;
+            if (!isLinkSession) {
                 listIndex = 0;
                 matched = 0;
                 if (gFlaggedTileValues[0] != 0xffff) {
@@ -5359,11 +5359,11 @@ void TileMapView::WriteTileValueFromTable(u16 pixelX, u16 pixelY, u16 valueIndex
     r = gPendingScreenWriteCount;
     if (r < 0x40) {
         PendingScreenWrite *pendingWrites = p->mPendingScreenWrites;
-        PendingScreenWrite *e2 = &pendingWrites[r];
+        PendingScreenWrite *isLinkSession = &pendingWrites[r];
 
         pendingWrites[r].mFirstScreenEntryPtr = p->GetBg2ScreenEntryPtr(pixelX, (pixelY & 0xfff0));
-        e2->mSecondScreenEntryPtr = p->GetBg2ScreenEntryPtr(pixelX, (u16) (pixelY & 0xfff0) + 8);
-        e2->mSourceOffset = newTile << 2;
+        isLinkSession->mSecondScreenEntryPtr = p->GetBg2ScreenEntryPtr(pixelX, (u16) (pixelY & 0xfff0) + 8);
+        isLinkSession->mSourceOffset = newTile << 2;
         r++;
     }
     gPendingScreenWriteCount = r;
@@ -6124,7 +6124,7 @@ void TileMapView::RefreshScaledScroll(s32 slotIndex) {
             if (gScrollEdgeX[slotIndex] > e) {
                 scaledLeft = (e - 1) & -0x1000;
                 gRightScrollBounds[slotIndex] = scaledLeft;
-                data_ov000_020cade4[slotIndex] = scaledLeft;
+                gUnreadRightScrollBoundCopy[slotIndex] = scaledLeft;
             }
         } else if (scrollEdgeKind == 2) {
             if (mHorizontalLimited[slotIndex] == 0) {
@@ -6419,7 +6419,7 @@ u8 gQuadGridTileListValues[4] = {0x78, 0x79, 0x79, 0x0};
 u16 *gBg2ScreenEntryTable;
 s32 gViewTopBeforeShake[2];
 s32 gInverseZoomSquared[2];
-s32 data_ov000_020caddc[2];
+s32 gUnreadNegatedVerticalScroll[2];
 u16 gQuadGridTileList[4] = {0x93, 0x94, 0x29, 0xffff};
 s32 gViewWidth[2];
 inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForTableIndex13Func() {
@@ -6747,7 +6747,7 @@ TileMapViewIndexFn gBg1VerticalModeHandlers[6] = {
 };
 s32 gSlotLeftBounds[2];
 u8 *gBg2CharSourceBlock;
-s32 data_ov000_020cade4[2];
+s32 gUnreadRightScrollBoundCopy[2];
 s32 gRightScrollBounds[2];
 TileMapViewIndexFn gBg3VerticalModeHandlers[6] = {
     TileMapView::TileMapViewRefreshBg3FromBottomFunc(),
@@ -7311,7 +7311,7 @@ u8 gQuadGridValuesTile300[13] = {
 };
 u16 gBg3SequenceImageTable1[2] = {0x2, 0x3};
 u8 gIsAlternateFollowActive[2];
-s32 data_ov000_020cad58;
+s32 gUnreadFixedOne;
 u16 *gFirstBg1LineScrollBuffer;
 u8 gQuadGridValuesByTileValueIndex[108] = {
     0xc,  0xe,  0x1,  0x2,  0x11, 0x10, 0x13, 0x12, 0x15, 0x16, 0xb,  0xd,  0x14, 0xf,  0x17, 0x18, 0xb,  0xd,

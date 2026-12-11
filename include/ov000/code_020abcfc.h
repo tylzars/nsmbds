@@ -28,6 +28,11 @@ struct BoundsRecord {
 #define BOUNDS_SCAN_FLAG_NO_UNDERSIDE_CONTACT 0x40
 #define BOUNDS_SCAN_FLAG_NO_SIDE_CONTACT 0x80
 #define BOUNDS_SCAN_FLAGS_EXCLUDED 6
+// Bit of Bounds.mOptionFlags; FindTopContacts adds a bit to the bounds contact flags when it is set. HorizontalMover
+// sets it from a bit of its creation word.
+#define BOUNDS_OPTION_FLAG_ADD_TOP_CONTACT_BIT 0x80
+// Bit of Bounds.mScanFlags; FindTopContacts skips the bounds while the TileContact has TILE_CONTACT_FLAG_TILE_TOP_HIT.
+#define BOUNDS_SCAN_FLAG_SKIP_AFTER_TILE_TOP_HIT 0x10
 #define BOUNDS_OPTION_FLAG_NO_TOP_CONTACT_FLAGS 8
 #define BOUNDS_OPTION_FLAG_NO_BUMP 0x10
 #define BOUNDS_CONTACT_FLAG_COIN_COLLECTED 0x400000

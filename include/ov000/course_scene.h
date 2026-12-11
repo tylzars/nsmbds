@@ -27,6 +27,12 @@ extern u32 gCourseEndFlags;
 #define COURSE_SCENE_FLAG_WRAP_LEVEL_1 0x1000
 // gCourseSceneFlags bit: while set, DrawCounters lowers mCounterOffset by 2 per call down to -20, else raises it by 2
 // back to 0.
+// gCourseSceneFlags bit set by UnblockExecuteAndSetUnblockedFlag; RoundBanner then zeroes gExecuteBlockedMask instead
+// of clearing one bit.
+#define COURSE_SCENE_FLAG_EXECUTE_UNBLOCKED 0x4000
+// gCourseSceneFlags bit set by SlotPlayer and RoundBanner; UnblockExecuteAndSetUnblockedFlag clears it and then zeroes
+// gExecuteBlockedMask.
+#define COURSE_SCENE_FLAG_EXECUTE_UNBLOCK_PENDING 0x2000
 #define COURSE_SCENE_FLAG_COUNTER_OFFSET 0x8000
 // gMenuPage values handled by the course menu input switch.
 #define COURSE_MENU_PAGE_WAIT_SUB_SCREEN 2

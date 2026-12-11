@@ -919,7 +919,7 @@ void InitGlobalDefaults(void) {
     gWrapMask = -1;
     gWrapMaskAtLevel2 = -1;
     gCourseSetupFlags = 16;
-    data_02085a24 = 0;
+    gUnreadClearedWithCourseSetupFlags = 0;
     gTransitionModelSlotBits = 0;
     gKeySetting = 0;
     gEntryMenuCycleValue = -1;
@@ -961,7 +961,7 @@ void ResetFlagsSlotsAndRandom(void) {
     s32 initialCopiedFlag = 0;
 
     gIsChildCreatePending = 1;
-    data_02085a64 = 0;
+    gUnreadClearedWithChildPending = 0;
     ClearFlagsAndTimers();
     ClearUnreadByteArray();
     for (i = 0; i < 2; i++) {

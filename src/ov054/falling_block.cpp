@@ -112,7 +112,8 @@ s32 FallingBlock::TryInitOnCreate() {
     mBoundsScale.y = mScale.y;
     mBoundsScale.z = mScale.z;
     mBounds.InitFromRecord(this, &gFallingBlockBoundsRecord, 0, 0, &mBoundsScale);
-    mBounds.mScanFlags = 0xd0;
+    mBounds.mScanFlags = BOUNDS_SCAN_FLAG_SKIP_AFTER_TILE_TOP_HIT | BOUNDS_SCAN_FLAG_NO_UNDERSIDE_CONTACT |
+                         BOUNDS_SCAN_FLAG_NO_SIDE_CONTACT;
     mBounds.AddToList();
     mContactSlots[0] = -1;
     mContactSlots[1] = -1;

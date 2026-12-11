@@ -128,7 +128,7 @@ u32 TileContact::RefreshTopContactFlags(u32 canRetryNeighbors) {
     u32 foundTopContacts;
 
     mPrevBestTileRank = mBestTileRank;
-    mBestTileRank = 0x10;
+    mBestTileRank = TILE_CONTACT_RANK_UNRANKED;
     contactFlags = 0;
     mBestTileValue = 0;
     mDamageFlags &= ~1;
@@ -142,7 +142,7 @@ u32 TileContact::RefreshTopContactFlags(u32 canRetryNeighbors) {
         if (gIsTileProbeBitsMasked != 0) {
             probeFlags &= ~0x1800;
         }
-        if (mPrevBestTileRank != 4) {
+        if (mPrevBestTileRank != TILE_CONTACT_RANK_SINK_DRIFT) {
             deferredFlags = mDeferredContactFlags;
             if (deferredFlags & 0x200) {
                 probeFlags |= 0x20000000;
@@ -189,7 +189,7 @@ u32 TileContact::RefreshTopContactFlags(u32 canRetryNeighbors) {
             }
         }
     }
-    if (mDamageFlags & 0x80) {
+    if (mDamageFlags & TILE_CONTACT_DAMAGE_FLAG_CLEARS_DAMAGE) {
         mDamageFlags &= ~0x81;
     }
     if (!(contactFlags & 0x40000000)) {

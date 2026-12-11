@@ -101,10 +101,10 @@ void CourseScene::InitCourseSetup() {
     }
     gMenuOpen = 0;
     gCourseGateFlags = COURSE_START_BANNER_ACTIVE;
-    data_ov000_020ca888 = 0;
+    gUnreadClearedWithGateFlags = 0;
     gCourseEndFlags = 0;
-    data_ov000_020ca87c = 0;
-    data_ov000_020ca878 = 0;
+    gUnreadClearedWithCourseEndFlags = 0;
+    gUnreadSetupFlagCopy = 0;
     gMenuCursorRow = 0;
     mInputClearPending[0] = 0;
     mInputClearPending[1] = 0;
@@ -115,7 +115,7 @@ void CourseScene::InitCourseSetup() {
     mPulseAngle = 0xe434;
     gMenuNumberPageIsOptionsLayout = 0;
     if ((gCourseSetupFlags & 2) != 0) {
-        data_ov000_020ca878 = 1;
+        gUnreadSetupFlagCopy = 1;
     }
     if ((gSlotEntries[gCurrentSlot]->mFlags & 1) != 0) {
         reg_GX_POWCNT &= ~0x8000;

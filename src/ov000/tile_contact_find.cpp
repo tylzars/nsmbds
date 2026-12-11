@@ -75,7 +75,7 @@ u32 TileContact::FindTopContacts(u32 requestFlags, s32 xShift) {
         if (mOwner == bounds->mOwner) {
             continue;
         }
-        if ((u8) (bounds->mScanFlags & 0x10) && (mContactFlags & 0x100)) {
+        if ((u8) (bounds->mScanFlags & 0x10) && (mContactFlags & TILE_CONTACT_FLAG_TILE_TOP_HIT)) {
             continue;
         }
         topSpan.x = topOffsets.x;

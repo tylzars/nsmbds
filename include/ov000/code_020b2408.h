@@ -225,7 +225,7 @@ public:
     void AdvanceGlobalTimer();
     void ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate);
     void SetupRectRecordScroll(s32 slot);
-    void SetAllDisplayLayers(u32 b);
+    void SetAllDisplayLayers(u32 unusedBackgroundId);
     void LoadBg1AndBg3ScreenData();
     s32 GetPathOffsetHorizontal(s32 slot);
     void AdvancePathScroll(ViewTransform *viewTransform, Vector *position, Vector *velocity, s32 slot);
