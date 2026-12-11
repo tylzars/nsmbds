@@ -16,7 +16,7 @@ extern s32 gIsSlotSeqLoaded;
 extern s32 gCurrentSeqId;
 extern s32 gIsSlotSeqLoadPending;
 extern s32 gCurrentGroupId;
-extern s32 data_02088b54;
+extern s32 gSoundRequestBlockFlags;
 extern s32 data_02088b58;
 extern u32 gIsSoundRequestSkippedForSlot[2];
 extern s32 data_02088b94[4];

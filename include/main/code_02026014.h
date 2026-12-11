@@ -10,4 +10,4 @@ public:
     ~UnkStruct_02026014();
 };
 
-extern UnkStruct_02026014 data_0208b674;
+extern UnkStruct_02026014 gZeroPoint;

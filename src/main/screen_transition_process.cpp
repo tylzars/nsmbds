@@ -47,11 +47,11 @@ ScreenTransitionProcess::ScreenTransitionProcess() {
     p->mGateBlockFlags |= PROCESS_FLAG_BLOCK_CHILD_DRAW;
     gExecuteBlockedMask = 0;
     gDrawBlockedMask = 0;
-    data_02088f34 = 0;
+    gIsObjectRequestLocked = 0;
 }
 
 ScreenTransitionProcess::~ScreenTransitionProcess() {
-    if (data_02088f34 != 0) {
+    if (gIsObjectRequestLocked != 0) {
         if (func_020137b8_inline5()) {
             if (func_02046c5c() != 0) {
                 if (ConnectionMB_IsMultiBootChild() == 0) {
@@ -61,9 +61,9 @@ ScreenTransitionProcess::~ScreenTransitionProcess() {
             ShutDownConnection();
         }
         ReleaseAllSlotFilesInBothSets();
-        if (func_020137b8_inline3(gLinkSessionKind) && data_0208ae58 != 0) {
+        if (func_020137b8_inline3(gLinkSessionKind) && gAreMainScreenOverlaysLoaded != 0) {
             ReleaseMainScreenOverlaysAndFiles();
-            data_0208ae58 = 0;
+            gAreMainScreenOverlaysLoaded = 0;
         }
         gScreenTransitionHolder.mScreenTransition.mScreenFlags[0] |= SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN;
         gScreenTransitionHolder.mScreenTransition.mScreenFlags[1] |= SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN;
@@ -159,7 +159,7 @@ BOOL ScreenTransitionProcess::TryPassExecuteGate() {
                 gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
                 gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
                 RequestObjectAndFadeOut(4, 0);
-                data_02088f34 = 1;
+                gIsObjectRequestLocked = 1;
             }
             return FALSE;
         }
@@ -248,7 +248,7 @@ u8 gIsRequestedObjectCreated = 1;
 u16 gPreviousKind = 0x181;
 u16 gCurrentKind = 0x181;
 u16 gRequestedKind = 0x181;
-u8 data_02088f34;
+u8 gIsObjectRequestLocked;
 u8 data_02088f2c;
 u8 data_02088f30;
 u32 gRequestedKindParam;

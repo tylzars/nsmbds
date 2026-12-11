@@ -9,7 +9,7 @@ extern u8 gIsRequestedObjectCreated;
 extern u16 gPreviousKind;
 extern u32 gRequestedKindParam;
 extern u8 data_02088f2c;
-extern u8 data_02088f34;
+extern u8 gIsObjectRequestLocked;
 extern u8 gCharacterShapeIndices[];
 
 void InitTextRendering(void);

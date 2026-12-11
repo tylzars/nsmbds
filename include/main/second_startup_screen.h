@@ -19,7 +19,7 @@ extern u8 gSecondStartupThreadDone;
 extern s32 gIsSubScreenUpdateEnabled;
 extern ProcessKind gValueExchangeScreenRecord;
 extern ScreenTransitionHolder gScreenTransitionHolder;
-extern s32 data_0208ae58;
+extern s32 gAreMainScreenOverlaysLoaded;
 extern u8 data_020391e8[];
 
 extern "C" {

@@ -33,7 +33,7 @@ void DisableEachBank(void) {
 }
 
 void RequestObjectAndFadeOut(u32 objectId, u32 objectArgument) {
-    if (data_02088f34 != 0) {
+    if (gIsObjectRequestLocked != 0) {
         return;
     }
     gRequestedKind = objectId;

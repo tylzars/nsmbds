@@ -60,12 +60,12 @@ void CourseScene::InitCourseSetup() {
         if (gStartEntrySetup.mEntryIds[0] == 0xff) {
             if (IsRememberedCourseCurrent() != 0) {
                 gStartEntrySetup.mEntryIds[0] = gCourseTables[0]->mUnk_01;
-                data_02085a1c = 1;
+                gIsRememberedGameStateSet = 1;
             } else {
                 gStartEntrySetup.mEntryIds[0] = gCourseTables[0]->mUnk_00;
                 if ((data_02085acc & 0x20) == 0) {
                     ResetRememberedGameState();
-                    data_02085a1c = 0;
+                    gIsRememberedGameStateSet = 0;
                 }
             }
             gStartEntrySetup.mEntryIds[1] = gCourseTables[0]->mUnk_01;

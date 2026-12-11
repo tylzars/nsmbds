@@ -41,7 +41,7 @@ gKeySetting kind:bss(size=0x1) addr:0x02085a0c
 gStuckWatchEnabled kind:bss(size=0x1) addr:0x02085a10
 gCurrentSubgroup kind:bss(size=0x1) addr:0x02085a14
 gCurrentGroup kind:bss(size=0x1) addr:0x02085a18
-data_02085a1c kind:bss(size=0x1) addr:0x02085a1c
+gIsRememberedGameStateSet kind:bss(size=0x1) addr:0x02085a1c
 data_02085a20 kind:bss(size=0x1) addr:0x02085a20
 data_02085a24 kind:bss(size=0x1) addr:0x02085a24
 gTransitionModelSlotBits kind:bss(size=0x1) addr:0x02085a28
@@ -229,7 +229,7 @@ gSendQueue kind:bss addr:0x02088ab4
 gExchangeHandlers kind:bss(size=0x70) addr:0x02088adc
 gTempoRatio kind:bss(size=0x2) addr:0x02088b4c
 gForcedSeqStartCount kind:bss(size=0x2) addr:0x02088b50
-data_02088b54 kind:bss addr:0x02088b54
+gSoundRequestBlockFlags kind:bss addr:0x02088b54
 data_02088b58 kind:bss addr:0x02088b58
 gIsPlayerHeapCreated kind:bss addr:0x02088b5c
 gCurrentGroupId kind:bss addr:0x02088b60
@@ -252,7 +252,7 @@ gCourseFrames kind:bss addr:0x02088bd8
 gSaveCache kind:bss(size=0x350) addr:0x02088bdc
 data_02088f2c kind:bss(size=0x1) addr:0x02088f2c
 data_02088f30 kind:bss(size=0x1) addr:0x02088f30
-data_02088f34 kind:bss(size=0x1) addr:0x02088f34
+gIsObjectRequestLocked kind:bss(size=0x1) addr:0x02088f34
 gRequestedKindParam kind:bss(size=0x4) addr:0x02088f38
 @1383 kind:bss(size=0xc) addr:0x02088f3c local
 gScreenTransitionHolder kind:bss(size=0x5c8) addr:0x02088f48
@@ -283,7 +283,7 @@ gTextData kind:bss addr:0x0208ae48
 gFontData kind:bss addr:0x0208ae4c
 gTopLineBuffer kind:bss(size=0x4) addr:0x0208ae50
 gParticipantCharacterIndices kind:bss(size=0x2) addr:0x0208ae54
-data_0208ae58 kind:bss addr:0x0208ae58
+gAreMainScreenOverlaysLoaded kind:bss addr:0x0208ae58
 _ZGVattachFuncs$882 kind:bss addr:0x0208ae5c local
 gLineHead kind:bss addr:0x0208ae60
 gLineTail kind:bss addr:0x0208ae64
@@ -427,7 +427,7 @@ gObjectFade kind:bss(size=0x10) addr:0x0208b658
 gElapsedFrames kind:bss addr:0x0208b668
 data_0208b66c kind:bss addr:0x0208b66c
 data_0208b670 kind:bss addr:0x0208b670
-data_0208b674 kind:bss addr:0x0208b674
+gZeroPoint kind:bss addr:0x0208b674
 @1101 kind:bss addr:0x0208b678 local
 @1102 kind:bss(size=0xc) addr:0x0208b684 local
 gFileLoadCallback kind:bss addr:0x0208b690

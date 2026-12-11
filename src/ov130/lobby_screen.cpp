@@ -379,11 +379,11 @@ s32 LobbyScreen::AdvanceOnExecute() {
             ClearOwnSyncBitWrapper(0);
             InitByteExchangeRandomState();
             func_0200edd4(1);
-            data_ov130_02137de4 = 0x14a;
+            gObjectIdToRequest = 0x14a;
             mState = LOBBY_SCREEN_STATE_REQUEST_OBJECT;
             break;
         case LOBBY_SCREEN_STATE_REQUEST_OBJECT:
-            RequestObjectIfChangedWithValue(data_ov130_02137de4, 0, 0x7fff);
+            RequestObjectIfChangedWithValue(gObjectIdToRequest, 0, 0x7fff);
             mState = LOBBY_SCREEN_STATE_OBJECT_REQUESTED;
             break;
         case LOBBY_SCREEN_STATE_AFTER_SHUT_DOWN_CONNECTION: {

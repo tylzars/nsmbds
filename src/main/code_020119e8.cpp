@@ -89,10 +89,10 @@ void SetCurrentSoundArchiveToZero(void) {
 }
 
 void UpdateSoundRequest(void) {
-    if (data_02088b54 & 1) {
+    if (gSoundRequestBlockFlags & 1) {
         return;
     }
-    if (gIsSoundRequestSkippedForSlot[gCurrentSlot] == 0 && (data_02088b54 & 2) == 0) {
+    if (gIsSoundRequestSkippedForSlot[gCurrentSlot] == 0 && (gSoundRequestBlockFlags & 2) == 0) {
         if (gSoundRequest == -2 && gSeqResumeTimer != 0 && gIsSeqResumeAllowed != 0) {
             if (--gSeqResumeTimer == 0) {
                 gSoundRequest = -3;
@@ -246,7 +246,7 @@ s32 StartSeqUnlessCurrent(s32 sequenceId, s32 force) {
     s32 startResult;
 
     gLastSoundRequest = -1;
-    if (data_02088f34 != 0) {
+    if (gIsObjectRequestLocked != 0) {
         return 0;
     }
     startResult = 0;

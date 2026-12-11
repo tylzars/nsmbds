@@ -183,7 +183,7 @@ void ResetRememberedGameState(void) {
     gRememberedCourseIndex = 0xff;
     gRememberedWorldIndex = 0xff;
     gRememberedProgress = 0;
-    data_02085a1c = 0;
+    gIsRememberedGameStateSet = 0;
 }
 
 void func_02006690(void) {
@@ -222,7 +222,7 @@ void CopyGameStateToSaved(void) {
     }
     gSavedGameState.mCourseIndex = gRememberedCourseIndex;
     gSavedGameState.mWorldIndex = gRememberedWorldIndex;
-    gSavedGameState.mUnk_18 = data_02085a1c;
+    gSavedGameState.mUnk_18 = gIsRememberedGameStateSet;
     gSavedGameState.mProgress = gRememberedProgress;
 }
 
@@ -243,7 +243,7 @@ void RestoreSavedGameState(void) {
     }
     gRememberedCourseIndex = gSavedGameState.mCourseIndex;
     gRememberedWorldIndex = gSavedGameState.mWorldIndex;
-    data_02085a1c = gSavedGameState.mUnk_18;
+    gIsRememberedGameStateSet = gSavedGameState.mUnk_18;
     gRememberedProgress = gSavedGameState.mProgress;
 }
 

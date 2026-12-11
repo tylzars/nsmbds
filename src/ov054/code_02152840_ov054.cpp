@@ -76,7 +76,7 @@ CourseIntroScreen::~CourseIntroScreen() {}
 
 s32 CourseIntroScreen::TryInitOnCreate() {
     gSleepFlags |= 0x20;
-    data_02088b54 |= 1;
+    gSoundRequestBlockFlags |= 1;
     reg_GX_POWCNT = (reg_GX_POWCNT & ~0x20e) | 0x20e;
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
@@ -138,7 +138,7 @@ s32 CourseIntroScreen::Release() {
     if (TryFreeThreadStackIfTerminated() == 0) {
         return 0;
     }
-    data_02088b54 &= ~1;
+    gSoundRequestBlockFlags &= ~1;
     gSleepFlags &= ~0x20;
     FreeToHeapWrapper(gMainHeap, mLayoutFileCopy);
     if (gRequestedKind != 3) {

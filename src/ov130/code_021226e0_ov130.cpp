@@ -51,7 +51,7 @@ inline EndFadeProcess::~EndFadeProcess() {}
 
 s16 gFirstTextIndex = -1;
 s16 gPickedTableIndex = -1;
-u16 data_ov130_02137de4 = 0x152;
+u16 gObjectIdToRequest = 0x152;
 s16 gSecondTextIndex = -1;
 s32 gPickedPlainRecordIndex = -1;
 s32 gPickedRecordIndex = -1;

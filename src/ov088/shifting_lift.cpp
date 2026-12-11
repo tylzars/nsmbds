@@ -286,7 +286,7 @@ s32 ShiftingLift::TryInitOnCreate() {
     mLine.SetupFromArgs(this, 0, 0, 0x8000, 0x3c000, -0x3c000, 0, 0, NULL);
     u32 startKind;
     u32 creationValue = mCreationParam;
-    if ((creationValue & 0x100000) != 0 && data_02085a1c == 0) {
+    if ((creationValue & 0x100000) != 0 && gIsRememberedGameStateSet == 0) {
         return FALSE;
     }
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {

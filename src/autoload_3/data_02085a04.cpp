@@ -18,7 +18,7 @@ u8 gPendingCourseLowBits;
 u8 gTransitionModelSlotBits;
 u8 data_02085a24;
 u8 data_02085a20;
-u8 data_02085a1c;
+u8 gIsRememberedGameStateSet;
 u8 gCurrentGroup;
 u8 gCurrentSubgroup;
 u8 gStuckWatchEnabled;

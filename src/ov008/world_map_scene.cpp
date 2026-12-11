@@ -1881,7 +1881,7 @@ void WorldMapScene::AdvanceMapState() {
                                &groupIndex, &subgroupIndex, &itemIndex);
         }
         if (IsRememberedCourseCurrent() != 0) {
-            data_02085a1c = 1;
+            gIsRememberedGameStateSet = 1;
         } else if ((data_02085acc & 0x20) == 0) {
             ResetRememberedGameState();
         }

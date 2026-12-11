@@ -359,7 +359,7 @@ BOOL Surface::TryInitLava() {
     AdvanceNormalState();
     UpdateHorizontalPos();
     RequestEndIfOutOfBounds(2);
-    if (data_02085a1c != 0 && mSpeedPerCall != 0 && gCreationFlagMask.mUnk_00 == 0) {
+    if (gIsRememberedGameStateSet != 0 && mSpeedPerCall != 0 && gCreationFlagMask.mUnk_00 == 0) {
         s32 viewSlot = gCurrentSlot;
         mOffsetY = -(gViewTop[viewSlot] + gViewHeight[viewSlot]);
         mOffsetY = mOffsetY - mPos.y;

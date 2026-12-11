@@ -897,7 +897,7 @@ BOOL SlotPlayerState::RemoveLifeOnce() {
         u32 livesRemaining = RemoveLifeFromSlot(slot);
         mLifeRemoved = 1;
         AddLifeRemovalIfTimeRemaining(slot);
-        if (data_02088f34 == 0) {
+        if (gIsObjectRequestLocked == 0) {
             gScreenTransitionHolder.mScreenTransition.mShapeIndex[mOwnerSlot] = 2;
         }
         if (func_ov011_0212b740_inline()) {

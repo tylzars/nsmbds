@@ -110,10 +110,10 @@ inline RibbonScene::RibbonScene() {
 
 void RibbonScene::ResetForStartCode(s32 startCode) {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 62, 16, 16);
-    mSwipeStartPos.mPosX = data_0208b674.x;
-    mSwipeStartPos.mPosY = data_0208b674.y;
-    mTouchPos.mPosX = data_0208b674.x;
-    mTouchPos.mPosY = data_0208b674.y;
+    mSwipeStartPos.mPosX = gZeroPoint.x;
+    mSwipeStartPos.mPosY = gZeroPoint.y;
+    mTouchPos.mPosX = gZeroPoint.x;
+    mTouchPos.mPosY = gZeroPoint.y;
     UnblockSideSwap();
     mRoundIndex = 0;
     if ((u32) mRoundIndex > 9998) {

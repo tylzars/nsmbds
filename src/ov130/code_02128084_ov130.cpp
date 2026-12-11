@@ -118,10 +118,10 @@ s32 LobbyKindScreen::AdvanceOnExecute() {
         mBackButton.mIsShown = 1;
     }
     if (mFirstLobbyKindButton.TryTakeLobbyKindPress() != 0) {
-        data_ov130_02137de4 = 0x14a;
+        gObjectIdToRequest = 0x14a;
         RequestObjectIfChangedWithValue(0x14e, 0, 0x7fff);
     } else if (mSecondLobbyKindButton.TryTakeLobbyKindPress() != 0) {
-        data_ov130_02137de4 = 0x14a;
+        gObjectIdToRequest = 0x14a;
         RequestObjectIfChangedWithValue(0x14e, 3, 0x7fff);
     } else if (mBackButton.TryTakeBackPress(-1) != 0) {
         RequestObjectIfChangedWithValue(0x148, 0, 0);

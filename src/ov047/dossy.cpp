@@ -51,7 +51,7 @@ s32 Dossy::TryInitOnCreate() {
         mAllLines[i] = NULL;
     }
     if (spawnParams.mFields.mStartIndex != 0xff) {
-        if (data_02085a1c != 0) {
+        if (gIsRememberedGameStateSet != 0) {
             if (spawnParams.mFields.mStartIndex == 0) {
                 return FALSE;
             }

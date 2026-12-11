@@ -29,7 +29,7 @@ s32 PathScrollMarker::TryInitOnCreate() {
         }
         return 1;
     }
-    if (data_02085a1c != 0) {
+    if (gIsRememberedGameStateSet != 0) {
         if (initWord & 0xff000000) {
             gTileMapView->StartPathScroll(initWord, mContainingRectId);
         }

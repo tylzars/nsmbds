@@ -43,7 +43,7 @@ void LoadOverlaysArchivesAndSoundGroup(s32 param_0) {
 void RunStartupThenLoadOverlays(s32 p) {
     InitSoundLoadOverlayFilesAndHooks(0);
     LoadOverlaysArchivesAndSoundGroup(0);
-    data_0208ae58 = 1;
+    gAreMainScreenOverlaysLoaded = 1;
 }
 
 static inline BOOL func_020032c8_inline(u8 v) {

@@ -425,10 +425,10 @@ void EntryMenuProcess::AdvanceRowMenu() {
     if (mSubitemIndex == -2) {
         mSubitemIndex = -1;
         SetRememberedCourseAndLowBits();
-        data_02085a1c = 1;
+        gIsRememberedGameStateSet = 1;
     } else {
         ResetRememberedGameState();
-        data_02085a1c = 0;
+        gIsRememberedGameStateSet = 0;
     }
     gStuckWatchEnabled = mStuckWatchSetting;
     SetupCourseAndRequestObject(13, 0, mGroupIndex, mSubgroupIndex, mItemIndex, 0, slotMask, firstSlotCharacter,

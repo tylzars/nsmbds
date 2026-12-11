@@ -349,7 +349,7 @@ void LoadAndSetupCourseTables(s32 flatIndex, s32 doEntryAndPathWork) {
             isKept = 1;
             if (mappedId == 0x45 || mappedId == 0x105) {
                 isKept = 0;
-                for (j = 0, requireBitSet = data_02085a1c; j < 2; j++) {
+                for (j = 0, requireBitSet = gIsRememberedGameStateSet; j < 2; j++) {
                     if (mappedId == roamingValues[j]) {
                         u32 fl = objectCursor->mCreationParam;
                         if (requireBitSet != 0) {

@@ -187,7 +187,7 @@ s32 NameplateScreen::AdvanceOnExecute() {
                 ClearOwnSyncBitWrapper(0);
                 InitByteExchangeRandomState();
                 RunOrQueueCallbackWithStage(SetupSoundGroup5Callback, 0, 90, 1);
-                data_ov130_02137de4 = 0x14a;
+                gObjectIdToRequest = 0x14a;
                 mState = NAMEPLATE_SCREEN_STATE_REQUEST_OBJECT;
             } else {
                 mStateCounter--;
@@ -197,7 +197,7 @@ s32 NameplateScreen::AdvanceOnExecute() {
             }
             break;
         case NAMEPLATE_SCREEN_STATE_REQUEST_OBJECT:
-            RequestObjectIfChangedWithValue(data_ov130_02137de4, 0, 0x7fff);
+            RequestObjectIfChangedWithValue(gObjectIdToRequest, 0, 0x7fff);
             mState = 5;
             break;
     }

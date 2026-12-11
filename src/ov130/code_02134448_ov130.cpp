@@ -146,7 +146,7 @@ s32 HubScreen::AdvanceOnExecute() {
             if (GetPressedEntry() != 0) {
                 if (GetPressedEntry() == 2) {
                     SetRoundIndex(0);
-                    data_ov130_02137de4 = 336;
+                    gObjectIdToRequest = 336;
                     RequestObjectIfChangedWithValue(336, 0, 0x7fff);
                 } else {
                     RequestObjectIfChangedWithValue(331, 0, 0x7fff);

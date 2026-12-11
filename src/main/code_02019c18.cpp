@@ -12,7 +12,7 @@ inline LineRiderU32S32ArgFn LineRider::AdvanceAlongSegmentedLineFunc() {
     return &LineRider::AdvanceAlongSegmentedLine;
 }
 
-s32 data_0208ae58;
+s32 gAreMainScreenOverlaysLoaded;
 u8 gParticipantCharacterIndices[2];
 Line *gLineHead;
 

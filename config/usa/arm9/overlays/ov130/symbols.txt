@@ -583,7 +583,7 @@ __sinit_window_fade.cpp kind:function(arm,size=0x34) addr:0x02137d8c local
 .p__sinit_entry_pick_screen.cpp kind:data(word) addr:0x02137dc8 local
 .p__sinit_window_fade.cpp kind:data(word) addr:0x02137dcc local
 gSecondTextIndex kind:data(byte[2]) addr:0x02137de0
-data_ov130_02137de4 kind:data(byte[2]) addr:0x02137de4
+gObjectIdToRequest kind:data(byte[2]) addr:0x02137de4
 gPickedTableIndex kind:data(byte[2]) addr:0x02137de8
 gFirstTextIndex kind:data(byte[2]) addr:0x02137dec
 gPickedRecordIndex kind:data(any) addr:0x02137df0

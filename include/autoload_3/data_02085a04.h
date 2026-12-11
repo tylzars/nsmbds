@@ -20,7 +20,7 @@ extern u8 gPendingCourseLowBits;
 extern u8 gTransitionModelSlotBits;
 extern u8 data_02085a24;
 extern u8 data_02085a20;
-extern u8 data_02085a1c;
+extern u8 gIsRememberedGameStateSet;
 extern u8 gCurrentGroup;
 extern u8 gCurrentSubgroup;
 extern u8 gStuckWatchEnabled;

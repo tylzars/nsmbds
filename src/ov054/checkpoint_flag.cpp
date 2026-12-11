@@ -136,7 +136,7 @@ s32 CheckpointFlag::TryInitOnCreate() {
         return 0;
     }
     mPathProgressTracker.InitForOwner(this);
-    if (data_02085a1c != 0 || IsRememberedCourseCurrent() != 0) {
+    if (gIsRememberedGameStateSet != 0 || IsRememberedCourseCurrent() != 0) {
         if (gLastEntryFlagsPointer != NULL) {
             *gLastEntryFlagsPointer |= 1;
         }

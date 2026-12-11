@@ -77,7 +77,7 @@ s32 LiveScene::UpdateOnVBlank() {
 }
 
 void LiveScene::StartNextSceneRequest() {
-    RequestObjectIfChangedWithValue(data_ov130_02137de4, 0, 0);
+    RequestObjectIfChangedWithValue(gObjectIdToRequest, 0, 0);
 }
 
 void LiveScene::func_v29() {

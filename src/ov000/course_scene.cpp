@@ -79,7 +79,7 @@ CourseScene *CreateCourseScene(void) {
 }
 
 void CourseScene::DrawCounters() {
-    if (data_02088f34 != 0) {
+    if (gIsObjectRequestLocked != 0) {
         return;
     }
     BOOL isLinkSession = gLinkSessionKind != 0;
@@ -197,7 +197,7 @@ s32 CourseScene::TryInitOnCreate() {
         if (func_ov000_020a3b08_inline2()) {
             SetOwnSyncBitWrapper(0);
         }
-        data_02088b54 = 0;
+        gSoundRequestBlockFlags = 0;
         mWorkAreaReady = 1;
     }
     if (func_ov000_020a3b08_inline2()) {
@@ -270,7 +270,7 @@ BOOL CourseScene::TryCreateModelsOrLocateTexture() {
 }
 
 s32 CourseScene::Release() {
-    if (data_02088f34 != 0) {
+    if (gIsObjectRequestLocked != 0) {
         data_02085a20 = 2;
     }
     gExecuteBlockedMask = 0;
@@ -306,7 +306,7 @@ s32 CourseScene::Release() {
         if (mExitRequested != 0) {
             ReleaseAllSlotFilesInBothSets();
             ReleaseMainScreenOverlaysAndFiles();
-            data_0208ae58 = 0;
+            gAreMainScreenOverlaysLoaded = 0;
         }
     } else {
         func_ov054_0215e3a4();
@@ -346,7 +346,7 @@ s32 CourseScene::DrawObject() {
 void CourseScene::NopStateHandler() {}
 
 void CourseScene::DrawPauseMenu() {
-    if (data_02088f34 != 0) {
+    if (gIsObjectRequestLocked != 0) {
         return;
     }
     BOOL isLinkSession = gLinkSessionKind != 0;
@@ -514,7 +514,7 @@ void CourseScene::AdvanceActiveState() {
         }
         openRequested = 1;
         gMenuOpen = 1;
-        data_02088b54 |= 2;
+        gSoundRequestBlockFlags |= 2;
         gExecuteBlockedMask |= 0x80;
         mMenuScale = 0x1000;
         mStep = COURSE_SCENE_STEP_MENU_FULL_SIZE;
@@ -596,7 +596,7 @@ void CourseScene::AdvancePauseMenuState() {
             if (mMenuScale <= 0) {
                 mMenuScale = 0;
                 gMenuOpen = 0;
-                data_02088b54 &= ~2;
+                gSoundRequestBlockFlags &= ~2;
                 gExecuteBlockedMask &= ~0x80;
                 mState = 1;
                 gCurrentLayoutId = -1;
@@ -907,7 +907,7 @@ void RequestFadeOutByFlags(u32 flags) {
             func_02006690();
             if (!(data_02085acc & 0x20)) {
                 ResetRememberedGameState();
-                data_02085a1c = 0;
+                gIsRememberedGameStateSet = 0;
             }
             if (flags & 8) {
                 fadeArgument |= 0x2000;

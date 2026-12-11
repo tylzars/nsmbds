@@ -27,22 +27,22 @@ void UnkStruct_021389d0::RequestEntryScene(s32 entryIndex) {
             RequestObjectIfChangedWithValue(0x153, 0, 0);
             break;
         case 1:
-            data_ov130_02137de4 = 0x14a;
+            gObjectIdToRequest = 0x14a;
             RequestObjectIfChangedWithValue(0x14e, 0, 0);
             SetMenuLevel(2);
             break;
         case 2:
-            data_ov130_02137de4 = 0x14a;
+            gObjectIdToRequest = 0x14a;
             RequestObjectIfChangedWithValue(0x14e, 1, 0);
             SetMenuLevel(2);
             break;
         case 3:
-            data_ov130_02137de4 = 0x14a;
+            gObjectIdToRequest = 0x14a;
             RequestObjectIfChangedWithValue(0x14e, 2, 0);
             SetMenuLevel(2);
             break;
         case 4:
-            data_ov130_02137de4 = 0x152;
+            gObjectIdToRequest = 0x152;
             RequestObjectIfChangedWithValue(0x14e, 3, 0);
             SetMenuLevel(2);
             break;
