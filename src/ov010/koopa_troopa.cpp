@@ -1030,8 +1030,9 @@ void KoopaTroopa::AdvanceVisualsAfterMove() {
     }
 }
 
-void KoopaTroopa::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
-    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
+void KoopaTroopa::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
+                                      u8 unreadStoredByte) {
+    ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, unreadStoredByte);
     mEntryTable.SetupEntryTable(gKoopaEntryTables, 1, 1, 0x1000, 3);
     mStateNumber = 1;
 }

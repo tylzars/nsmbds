@@ -5,5 +5,5 @@
 struct ProcessKindRecord;
 
 extern ProcessKindRecord gRotatingPlatformRecord;
-extern ProcessKindRecord data_ov010_0212533c;
-extern ProcessKindRecord data_ov010_02125354;
+extern ProcessKindRecord gRotatingPlatformKind255Record;
+extern ProcessKindRecord gRotatingPlatformKind256Record;

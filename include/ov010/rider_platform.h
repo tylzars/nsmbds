@@ -4,4 +4,4 @@
 
 struct ProcessKindRecord;
 
-extern ProcessKindRecord data_ov010_02126e2c;
+extern ProcessKindRecord gWavePlatformRecord;

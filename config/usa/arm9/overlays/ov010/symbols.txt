@@ -2003,9 +2003,9 @@ _ZTV12CrossWatcher kind:data(word[69]) addr:0x02125094
 gCoinRecord kind:data(any) addr:0x021251f8
 gCoinBoundsRecord kind:data(any) addr:0x02125204
 @3509 kind:data(any) addr:0x02125334 local
-data_ov010_0212533c kind:data(any) addr:0x0212533c
+gRotatingPlatformKind255Record kind:data(any) addr:0x0212533c
 gRotatingPlatformRecord kind:data(any) addr:0x02125348
-data_ov010_02125354 kind:data(any) addr:0x02125354
+gRotatingPlatformKind256Record kind:data(any) addr:0x02125354
 _ZTV16RotatingPlatform kind:data(any) addr:0x02125360
 _ZTV23RotatingPlatformKind256 kind:data(any) addr:0x0212547c weak
 _ZTV23RotatingPlatformKind255 kind:data(word[71]) addr:0x02125598 weak
@@ -2022,8 +2022,8 @@ data_ov010_02125904 kind:data(any) addr:0x02125904
 @2583 kind:data(any) addr:0x02125a34 local
 @2559 kind:data(any) addr:0x02125a3c local
 @2523 kind:data(any) addr:0x02125a44 local
-data_ov010_02125a4c kind:data(any) addr:0x02125a4c
-data_ov010_02125a58 kind:data(any) addr:0x02125a58
+gHorizontalQuadMoverKind162Record kind:data(any) addr:0x02125a4c
+gHorizontalQuadMoverRecord kind:data(any) addr:0x02125a58
 _ZTV18NinePartQuadObject kind:data(any) addr:0x02125b78
 @2505 kind:data(any) addr:0x02125c8c local
 @2472 kind:data(any) addr:0x02125da8 local
@@ -2039,8 +2039,8 @@ data_ov010_02125dd8 kind:data(any) addr:0x02125dd8
 @3022 kind:data(any) addr:0x02125f10 local
 @3036 kind:data(any) addr:0x02125f18 local
 @3015 kind:data(any) addr:0x02125f20 local
-data_ov010_02125f28 kind:data(any) addr:0x02125f28
-data_ov010_02125f34 kind:data(any) addr:0x02125f34
+gHorizontalMoverRecord kind:data(any) addr:0x02125f28
+gHorizontalMoverKind166Record kind:data(any) addr:0x02125f34
 @3452 kind:data(any) addr:0x02126054 local
 @3550 kind:data(any) addr:0x0212605c local
 @3459 kind:data(any) addr:0x02126064 local
@@ -2248,7 +2248,7 @@ _ZTV18BareReactiveObject kind:data(word[69]) addr:0x02126bec weak
 @3126 kind:data(any) addr:0x02126d08 local
 _ZTV13RiderPlatform kind:data(word[69]) addr:0x02126d10
 @3083 kind:data(any) addr:0x02126e24 local
-data_ov010_02126e2c kind:data(any) addr:0x02126e2c
+gWavePlatformRecord kind:data(any) addr:0x02126e2c
 _ZTV12WavePlatform kind:data(word[69]) addr:0x02126e38
 @2932 kind:data(word[2]) addr:0x02126f4c local
 @4122 kind:data(any) addr:0x02126f54 local
@@ -2837,7 +2837,7 @@ gContactHalfOverlapRowLimit kind:bss addr:0x0212af68
 @6144 kind:bss addr:0x0212af78 local
 @6823 kind:bss addr:0x0212af84 local
 @7060 kind:bss addr:0x0212af90 local
-data_ov010_0212af9c kind:bss addr:0x0212af9c
+gUnreadPlaneVector kind:bss addr:0x0212af9c
 gSlopeFollowHalfExtents kind:bss addr:0x0212afa8
 @7061 kind:bss addr:0x0212afb4 local
 gDrawPosition kind:bss addr:0x0212afc0

@@ -4,5 +4,5 @@
 
 struct ProcessKindRecord;
 
-extern ProcessKindRecord data_ov010_02125a4c;
-extern ProcessKindRecord data_ov010_02125a58;
+extern ProcessKindRecord gHorizontalQuadMoverKind162Record;
+extern ProcessKindRecord gHorizontalQuadMoverRecord;

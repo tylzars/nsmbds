@@ -32,7 +32,7 @@ extern TransientPool *gTransientPool;
 extern Collider gModelProjectileCollider;
 
 extern Vector gDrawScale;
-extern PlaneVector data_ov010_0212af9c;
+extern PlaneVector gUnreadPlaneVector;
 extern PlaneVector gSlopeFollowHalfExtents;
 extern Vector gDrawPosition;
 extern Vector gDrawModelScale;

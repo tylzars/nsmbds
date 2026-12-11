@@ -1719,7 +1719,7 @@ inline SlotPlayerFn SlotPlayer::GetAdvanceGuidedThenPrevFunc() {
     return &SlotPlayer::AdvanceGuidedThenPrevFunc;
 }
 
-PlaneVector data_ov010_0212af9c(0x6000, 0x4000);
+PlaneVector gUnreadPlaneVector(0x6000, 0x4000);
 
 Vector gContactPosition(0, 0, 0);
 
@@ -11190,7 +11190,7 @@ BOOL SlotPlayer::AdvanceNetAttack(s32 funcArgument) {
                 s32 powerScale = mPowerScale;
                 mSecondCollider.mParams.mHalfWidth = MUL_FIXED12_ROUNDED(gNetAttackBounds[2], powerScale);
                 mSecondCollider.mParams.mHalfHeight = MUL_FIXED12_ROUNDED(gNetAttackBounds[3], powerScale);
-                mSecondCollider.mParams.mSecondCategory = 9;
+                mSecondCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_NET_ATTACK;
                 mNetAttackChainCount = 0;
                 ScanSecondColliderOnOtherDepth();
             }
@@ -17333,7 +17333,7 @@ static inline BOOL func_ov010_020ff0a0_inline(SlotPlayer *slotPlayer) {
 }
 
 static inline BOOL func_ov010_020ff2d4_inline1(SlotPlayer *slotPlayer) {
-    return slotPlayer->mKind == 7;
+    return slotPlayer->mKind == SLOT_PLAYER_KIND_SHOOT_POSE_OR_APPROACH_TARGET;
 }
 
 BOOL SlotPlayer::AdvanceSlotTimersAndBlink() {
@@ -18082,7 +18082,7 @@ static inline BOOL func_ov010_020fc2b4_inline(void) {
 }
 
 static inline BOOL func_ov010_020fd1d4_inline1(SlotPlayer *slotPlayer) {
-    return slotPlayer->mKind == 7;
+    return slotPlayer->mKind == SLOT_PLAYER_KIND_SHOOT_POSE_OR_APPROACH_TARGET;
 }
 
 static inline BOOL func_ov010_020fd1d4_inline2(SlotPlayer *slotPlayer) {

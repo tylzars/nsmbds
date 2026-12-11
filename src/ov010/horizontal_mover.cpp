@@ -21,8 +21,9 @@ inline Vector::Vector() {}
 
 inline NinePartQuadObject::~NinePartQuadObject() {}
 
-ProcessKindRecord data_ov010_02125f28 = {{CreateHorizontalMover, 0xa7, 0xce}, LoadNinePartQuadFilesWrapper};
-ProcessKindRecord data_ov010_02125f34 = {{CreateHorizontalMoverKind166, 0xa6, 0xcd}, LoadNinePartQuadFilesWrapper};
+ProcessKindRecord gHorizontalMoverRecord = {{CreateHorizontalMover, 0xa7, 0xce}, LoadNinePartQuadFilesWrapper};
+ProcessKindRecord gHorizontalMoverKind166Record = {{CreateHorizontalMoverKind166, 0xa6, 0xcd},
+                                                   LoadNinePartQuadFilesWrapper};
 
 inline HorizontalMoverVoidNoArgFn HorizontalMover::GetNopDrawFromAdvanceHiddenState() {
     return &HorizontalMover::NopDraw;
