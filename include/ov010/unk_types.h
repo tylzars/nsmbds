@@ -49,8 +49,8 @@ class FrameCycles {
 public:
     FrameCycles();
     virtual ~FrameCycles();
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *memory) {
+        ::operator delete(memory);
     }
 };
 
@@ -62,25 +62,25 @@ public:
     Projectile();
     virtual ~Projectile();
     void UpdateSlotKindOrRemove();
-    BOOL AdvanceKindThree(s32 a);
+    BOOL AdvanceKindThree(s32 funcArgument);
     void SetupKindThree();
     BOOL IsOverlappingObject();
-    BOOL AdvanceDiagonal(s32 a);
+    BOOL AdvanceDiagonal(s32 funcArgument);
     void SetupDiagonal();
     BOOL TryContactForSlot();
     void SetKindThreeVelocityFromSlope(s32 slopeClass, u8 slopeSide);
     void SetVelocityFromSlope(s32 slopeClass, u8 slopeSide);
     void CreateEmittersAndRemove();
     void SetupSlotKind();
-    BOOL AdvanceSlotKind(s32 a);
+    BOOL AdvanceSlotKind(s32 funcArgument);
     BOOL SetCurrentFunc(ProjectileFn func, s32 argument);
     void Update();
     void RemoveFromPool();
     BOOL SetupAtPosition(s8 kind, Vector *pos, u8 direction, Vector *unusedPos, u8 poolIndex);
     void UpdateTileDrawBits(Vector *pos);
     void UpdateVelocityY();
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *memory) {
+        ::operator delete(memory);
     }
 
     /* 04 */ ProjectileFn mCurrentFunc;
@@ -114,8 +114,8 @@ public:
     void UpdateProjectiles();
     void DrawProjectiles();
     BOOL NopAlwaysTrue();
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *memory) {
+        ::operator delete(memory);
     }
 
     /* 004 */ Projectile mProjectiles[16];
@@ -143,8 +143,8 @@ class Transient {
 public:
     Transient();
     virtual ~Transient();
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *memory) {
+        ::operator delete(memory);
     }
     void DrawEntryTable();
     void SetupEntryTable();
@@ -243,7 +243,7 @@ public:
     static TransientFn DrawByKindForKind2();
     static TransientFn AdvanceUntilTimerOrChangeForKind2();
     static TransientFn CopySlotValueForKind3();
-    BOOL SetupAtPosition(s32 kind, Vector *pos, u32 c, s16 direction, s8 slotIndex, u32 initValue);
+    BOOL SetupAtPosition(s32 kind, Vector *pos, u32 unreadValue, s16 direction, s8 slotIndex, u32 initValue);
     void AdvanceScatteredParts();
     void DrawScatteredParts();
     void SetupScatteredParts();
@@ -302,10 +302,10 @@ public:
     void RemoveTransient(s32 poolIndex);
     void UpdateTransients();
     void DrawTransients();
-    BOOL AddTransient(s32 kind, Vector *pos, u32 c, s16 direction, s8 slotIndex, u32 initValue);
+    BOOL AddTransient(s32 kind, Vector *pos, u32 unreadValue, s16 direction, s8 slotIndex, u32 initValue);
     BOOL NopAlwaysTrue();
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *memory) {
+        ::operator delete(memory);
     }
 
     /* 0004 */ Transient mTransients[32];
@@ -393,7 +393,7 @@ public:
     virtual ~KindModel();
     virtual BOOL TryCreateModel();
     virtual void DrawProjectileModel(ModelProjectile *projectile);
-    static void *operator new(unsigned long a);
+    static void *operator new(unsigned long size);
 };
 
 class ModelProjectilePool {
@@ -450,8 +450,8 @@ class QuadGrid {
 public:
     QuadGrid();
     virtual ~QuadGrid();
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *memory) {
+        ::operator delete(memory);
     }
 
     /* 004 */ TextureParams *mCells[22][28];
@@ -877,14 +877,14 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
     u32 IsAnyRiderOn();
-    s32 AdvanceLineAndRiders(s32 a);
+    s32 AdvanceLineAndRiders(s32 funcArgument);
     void UpdateRiders();
     void AdvanceCurrentFunc(s32 argument);
     s32 SetCurrentFunc(RiderPlatformFn newFunc, s32 argument);
     void FlushAndDraw();
     void StartWave();
-    s32 AdvanceFallAndEndIfOutOfBounds(s32 a);
-    s32 AdvanceFirstStepOnly(s32 a);
+    s32 AdvanceFallAndEndIfOutOfBounds(s32 funcArgument);
+    s32 AdvanceFirstStepOnly(s32 funcArgument);
     void UpdateAngleFromWave();
     void AdvanceSecondCurrentFunc(s32 argument);
     s32 SetSecondCurrentFunc(RiderPlatformFn newFunc, s32 argument);

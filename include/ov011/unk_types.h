@@ -40,7 +40,7 @@ public:
     CapModel();
     virtual ~CapModel();
     BOOL TryInitModelAndAnm(u8 tableIndex);
-    void StartKindAnimation(s32 kind, BOOL modelIndex, s32 c);
+    void StartKindAnimation(s32 kind, BOOL modelIndex, s32 unusedArgument);
     BOOL Draw(BOOL drawFlag, u32 frameIndexFixed, u32 paletteRow, u32 diffuseColor, u32 ambientColor,
               BOOL drawUntexturedPass);
 
@@ -58,7 +58,7 @@ public:
     ShellModel();
     virtual ~ShellModel();
     BOOL TryInitModelRenderObject();
-    BOOL Draw(BOOL drawFlag, u32 b, u32 diffuseColor, u32 ambientColor, BOOL drawUntexturedPass);
+    BOOL Draw(BOOL drawFlag, u32 unusedArgument, u32 diffuseColor, u32 ambientColor, BOOL drawUntexturedPass);
 
     /* 04 */ ModelRender mModel;
 };

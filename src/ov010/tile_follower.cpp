@@ -3781,7 +3781,7 @@ void TileFollower::AdvanceShallowRiseBottom() {
     columnBase = (u32) columnBase;
     mPos.mY = mPos.mY + (mPos.mX - columnBase >> 1);
     if (TryReverseOnBlock()) {
-        PlaneVector v6;
+        PlaneVector unusedPlaneVector;
         mPos.mX = prevPos.mX;
         prevPosPtr = &prevPos;
         mPos.mY = prevPosPtr->mY;
@@ -3833,7 +3833,7 @@ void TileFollower::AdvanceShallowRiseTop() {
     columnBase = (u32) columnBase;
     mPos.mY = mPos.mY + (mPos.mX - columnBase >> 1);
     if (TryReverseOnBlock()) {
-        PlaneVector v6;
+        PlaneVector unusedPlaneVector;
         mPos.mX = prevPos.mX;
         mPos.mY = prevPos.mY;
         mVelocity.mX = mSpeed;
@@ -3879,7 +3879,7 @@ void TileFollower::AdvanceShallowLowerTop() {
     s32 columnOffset = mPos.mX - columnBase;
     mPos.mY -= columnOffset >> 1;
     if (TryReverseOnBlock()) {
-        PlaneVector v6;
+        PlaneVector unusedPlaneVector;
         mPos.mX = prevPos.mX;
         mPos.mY = prevPos.mY;
         mVelocity.mX = mSpeed;
@@ -3930,7 +3930,7 @@ void TileFollower::AdvanceShallowLowerBottom() {
     columnBase = (s32) columnBase;
     mPos.mY = mPos.mY - (mPos.mX - columnBase >> 1);
     if (TryReverseOnBlock()) {
-        PlaneVector v6;
+        PlaneVector unusedPlaneVector;
         mPos.mX = prevPos.mX;
         prevVertical = prevPos.mY;
         mPos.mY = prevVertical;
@@ -3980,7 +3980,7 @@ void TileFollower::AdvanceSteepRiseRight() {
     rowBase = (s32) rowBase;
     mPos.mX = mPos.mX + (mPos.mY - rowBase >> 1);
     if (TryReverseOnBlock()) {
-        PlaneVector v5;
+        PlaneVector unusedPlaneVector;
         mPos.mX = prevPos.mX;
         mPos.mY = prevPos.mY;
         mVelocity.mY = mSpeed;
@@ -4027,7 +4027,7 @@ void TileFollower::AdvanceSteepRiseLeft() {
     rowBase = (u32) rowBase;
     mPos.mX = mPos.mX + (mPos.mY - rowBase >> 1);
     if (TryReverseOnBlock()) {
-        PlaneVector v5;
+        PlaneVector unusedPlaneVector;
         mPos.mX = prevPos.mX;
         mPos.mY = prevPos.mY;
         mVelocity.mY = mSpeed;
@@ -4077,7 +4077,7 @@ void TileFollower::AdvanceSteepLowerRight() {
     rowBase = (s32) rowBase;
     mPos.mX = mPos.mX - (mPos.mY - rowBase >> 1);
     if (TryReverseOnBlock()) {
-        PlaneVector v5;
+        PlaneVector unusedPlaneVector;
         mPos.mX = prevPos.mX;
         mPos.mY = prevPos.mY;
         mVelocity.mY = mSpeed;
@@ -4127,7 +4127,7 @@ void TileFollower::AdvanceSteepLowerLeft() {
     rowBase = (u32) rowBase;
     mPos.mX = mPos.mX - (mPos.mY - rowBase >> 1);
     if (TryReverseOnBlock()) {
-        PlaneVector v5;
+        PlaneVector unusedPlaneVector;
         mPos.mX = prevPos.mX;
         mPos.mY = prevPos.mY;
         mVelocity.mY = mSpeed;

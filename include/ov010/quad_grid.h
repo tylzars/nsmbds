@@ -60,7 +60,7 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    virtual void RequestEndOnEvent(ReactiveObject *a);
+    virtual void RequestEndOnEvent(ReactiveObject *other);
     BOOL AdvanceMoveAndShorten(s32 handlerArg);
     BOOL AdvanceEndTimerAlternateOffset(s32 handlerArg);
     BOOL AdvanceRotateAndAccelerate(s32 handlerArg);

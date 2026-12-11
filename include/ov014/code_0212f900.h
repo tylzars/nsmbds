@@ -37,7 +37,7 @@ public:
     BOOL AdvanceDefeatCarryPlayer(s32 funcArgument);
     BOOL AdvanceDefeatWithoutPlayer(s32 funcArgument);
     BOOL AdvanceSpinThenDefeat(s32 funcArgument);
-    BOOL AdvanceHurtThrowPlayerAway(s32 a);
+    BOOL AdvanceHurtThrowPlayerAway(s32 funcArgument);
     BOOL AdvanceHurtCarryPlayer(s32 funcArgument);
     BOOL AdvanceRecoil(s32 funcArgument);
     void RefreshNodePositionsAfterDraw();
@@ -107,7 +107,7 @@ public:
     void PlaceAndAddRightBounds();
     void PlaceAndAddLeftBounds();
     void PlaceAndAddMiddleBounds();
-    void StartSquashAndRepelPlayerUp(SlotPlayer *player, s32 isSmallJump);
+    void StartSquashAndRepelPlayerUp(SlotPlayer *player, BOOL isSmallJump);
     void UpdateScalePulse();
     static BOOL LoadKuriboFiles();
 

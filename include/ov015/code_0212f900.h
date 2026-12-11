@@ -19,6 +19,14 @@ typedef BOOL (BossPackun::*BossPackunFn)(s32);
 
 class Collider;
 
+// BossPackun.mJointOverrideKind: which joint rotations ApplyJointRotations writes into the model; the third-joint value
+// is only tested, nothing in the tree stores it.
+#define BOSS_PACKUN_OVERRIDE_FIRST_SECOND 1
+#define BOSS_PACKUN_OVERRIDE_THIRD 2
+// NNSG3dRS.mC[1] values for which ApplyJointRotations writes the first, second and third joint rotation.
+#define BOSS_PACKUN_ROTATED_JOINT_FIRST 1
+#define BOSS_PACKUN_ROTATED_JOINT_SECOND 2
+#define BOSS_PACKUN_ROTATED_JOINT_THIRD 4
 #define BOSS_PACKUN_INTRO_STEP_UNTIL_BLEND_FRAME 5
 #define BOSS_PACKUN_INTRO_STEP_UNTIL_ANIMATION_END 10
 

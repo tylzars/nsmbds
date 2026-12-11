@@ -1907,7 +1907,7 @@ void BossPackun::SetCallbackUser(void *user) {
 void ApplyJointRotations(NNSG3dRS *renderState) {
     BossPackun *boss = (BossPackun *) renderState->mRenderObj->mPtrUser;
     if (boss->mJointOverrideKind == 1) {
-        if (renderState->mC[1] == 1) {
+        if (renderState->mC[1] == BOSS_PACKUN_ROTATED_JOINT_FIRST) {
             renderState->mJntAnmResult->mFlag &= ~2;
             WriteRotationMatrixZ(&gScratchMatrix, boss->mFirstJointRotation.mAngleZ);
             ConcatRotationMatrixY(&gScratchMatrix, boss->mFirstJointRotation.mAngleY);

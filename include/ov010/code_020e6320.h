@@ -6,7 +6,7 @@ class Vector;
 class Rotation;
 
 void UpdateTransientPool(void);
-void AddTransientToPool(u32 kind, Vector *pos, u32 c, s16 direction, s8 slotIndex, u32 initValue);
+void AddTransientToPool(u32 kind, Vector *pos, u32 unreadValue, s16 direction, s8 slotIndex, u32 initValue);
 BOOL AddTransientForSlotToPool(s8 kind, Vector *pos, s8 slotIndex);
 BOOL ForwardToTransientPoolNop(void);
 void ReleaseKindModelsInPool(void);

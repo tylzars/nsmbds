@@ -311,15 +311,16 @@ void SlotPlayerState::RequestResumeOtherSlotObjects() {
     ResumeOtherSlotObjects();
 }
 
-BOOL SlotPlayerState::TryJumpWithSpeed(s32 a, s16 b, u8 c, u8 d, s8 e) {
+BOOL SlotPlayerState::TryJumpWithSpeed(s32 jumpSpeed, s16 noGravityFrames, u8 soundFlag, u8 refreshChain, s8 jumpKind) {
     return FALSE;
 }
 
-BOOL SlotPlayerState::TryJumpWithSpeedAndTimer(s32 a, s16 b, u8 c, u8 d, u8 e, s8 f) {
+BOOL SlotPlayerState::TryJumpWithSpeedAndTimer(s32 jumpSpeed, s16 noGravityFrames, u8 inputLockFrames, u8 soundFlag,
+                                               u8 refreshChain, s8 jumpKind) {
     return FALSE;
 }
 
-BOOL SlotPlayerState::TryForceJumpWithSpeed(s32 a) {
+BOOL SlotPlayerState::TryForceJumpWithSpeed(s32 jumpSpeed) {
     return FALSE;
 }
 
@@ -331,7 +332,7 @@ BOOL SlotPlayerState::TryEnterGuidedByObjectState() {
     return FALSE;
 }
 
-BOOL SlotPlayerState::TryTakeDamage(ColliderObject *a, s32 b, u32 c, s32 d) {
+BOOL SlotPlayerState::TryTakeDamage(ColliderObject *other, s32 knockBackSpeedX, u32 knockBackSpeedY, s32 reactionKind) {
     return FALSE;
 }
 
@@ -339,27 +340,27 @@ BOOL SlotPlayerState::StartSquatOrClearUpwardSpeed() {
     return FALSE;
 }
 
-BOOL SlotPlayerState::KnockBackOrNudgeLight(PlaneVector *a) {
+BOOL SlotPlayerState::KnockBackOrNudgeLight(PlaneVector *knockBackVector) {
     return FALSE;
 }
 
-BOOL SlotPlayerState::KnockBackOrNudgeHeavy(PlaneVector *a) {
+BOOL SlotPlayerState::KnockBackOrNudgeHeavy(PlaneVector *knockBackVector) {
     return FALSE;
 }
 
-BOOL SlotPlayerState::TryKnockBackHeavy(PlaneVector *a, s32 b) {
+BOOL SlotPlayerState::TryKnockBackHeavy(PlaneVector *knockBackVector, s32 losesUpToThreeCoins) {
     return FALSE;
 }
 
-BOOL SlotPlayerState::TryKnockBackLight(PlaneVector *a) {
+BOOL SlotPlayerState::TryKnockBackLight(PlaneVector *knockBackVector) {
     return FALSE;
 }
 
-BOOL SlotPlayerState::TryCarryObject(ReactiveObject *a) {
+BOOL SlotPlayerState::TryCarryObject(ReactiveObject *objectToCarry) {
     return FALSE;
 }
 
-BOOL SlotPlayerState::TryLinkObjectToZeroAnimation(ReactiveObject *a) {
+BOOL SlotPlayerState::TryLinkObjectToZeroAnimation(ReactiveObject *objectToLink) {
     return FALSE;
 }
 
@@ -367,7 +368,7 @@ BOOL SlotPlayerState::TryUnlinkFromZeroAnimation() {
     return FALSE;
 }
 
-BOOL SlotPlayerState::TryLinkObjectToMonkeyWait(ReactiveObject *a) {
+BOOL SlotPlayerState::TryLinkObjectToMonkeyWait(ReactiveObject *objectToLink) {
     return FALSE;
 }
 
@@ -375,11 +376,13 @@ BOOL SlotPlayerState::TryUnlinkFromMonkeyWait() {
     return FALSE;
 }
 
-BOOL SlotPlayerState::TryEnterCarriedStateAtPoint(ReactiveObject *a, Vector *b, s32 c, s16 d) {
+BOOL SlotPlayerState::TryEnterCarriedStateAtPoint(ReactiveObject *objectToLink, Vector *anchorPoint,
+                                                  s32 angleXComplement, s16 facingAngle) {
     return FALSE;
 }
 
-BOOL SlotPlayerState::TryLaunchFromCarriedState(ReactiveObject *a, s32 b, s32 c, s16 d, s32 e, s32 f, s16 g) {
+BOOL SlotPlayerState::TryLaunchFromCarriedState(ReactiveObject *reactiveObject, s32 speed, s32 angleXComplement,
+                                                s16 facingAngle, s32 useShootFlight, s32 f, s16 g) {
     return FALSE;
 }
 
@@ -399,15 +402,15 @@ BOOL SlotPlayerState::TryEnterGroundedState() {
     return FALSE;
 }
 
-void SlotPlayerState::RefreshContactFlags(BOOL a) {}
+void SlotPlayerState::RefreshContactFlags(BOOL checkCrushAndDepth) {}
 
-void SlotPlayerState::EaseTowardPointAndFace(Vector *a, s16 b, u8 c) {}
+void SlotPlayerState::EaseTowardPointAndFace(Vector *targetPos, s16 angleY, u8 facing) {}
 
 BOOL SlotPlayerState::TryShrinkScaleY() {
     return FALSE;
 }
 
-BOOL SlotPlayerState::TryEnterInertAction(s32 a) {
+BOOL SlotPlayerState::TryEnterInertAction(s32 actionArgument) {
     return FALSE;
 }
 
@@ -415,9 +418,9 @@ BOOL SlotPlayerState::EnterDefaultAction() {
     return TRUE;
 }
 
-void SlotPlayerState::SetFactorAnglesAndPosition(s32 a, Rotation *b, Vector *c) {}
+void SlotPlayerState::SetFactorAnglesAndPosition(s32 drawScaleFactor, Rotation *rotation, Vector *pos) {}
 
-s32 SlotPlayerState::RequestStopAndFaceToward(s32 a) {
+s32 SlotPlayerState::RequestStopAndFaceToward(s32 facePosX) {
     return -1;
 }
 
@@ -425,9 +428,9 @@ s32 SlotPlayerState::RequestStop() {
     return -1;
 }
 
-void SlotPlayerState::StartApproachPoint(s32 a) {}
+void SlotPlayerState::StartApproachPoint(s32 startWhenZero) {}
 
-void SlotPlayerState::SetApproachPoint(s32 a, s32 b, s32 c) {}
+void SlotPlayerState::SetApproachPoint(s32 posX, s32 posY, s32 posZ) {}
 
 Vector SlotPlayerState::GetAttachPosition() {
     Vector position;
@@ -440,9 +443,9 @@ Vector SlotPlayerState::GetAttachPosition() {
 
 void SlotPlayerState::StartStopInPlaceAction() {}
 
-void SlotPlayerState::StartApproachTargetPosAndColor(Vector *a) {}
+void SlotPlayerState::StartApproachTargetPosAndColor(Vector *targetPos) {}
 
-void SlotPlayerState::SetDrivenPosXAndAnglePerCall(s32 a, s16 b) {}
+void SlotPlayerState::SetDrivenPosXAndAnglePerCall(s32 drivenPosX, s16 drivenAnglePerCall) {}
 
 BOOL SlotPlayerState::IsUpKeyDownInGroundMove() {
     return FALSE;
@@ -460,11 +463,11 @@ BOOL SlotPlayerState::TryClaimForApproach() {
     return FALSE;
 }
 
-void SlotPlayerState::StartApproachTargetPosAndFlag(Vector *a) {}
+void SlotPlayerState::StartApproachTargetPosAndFlag(Vector *targetPos) {}
 
-void SlotPlayerState::StartApproachTargetPosVerticalOnly(Vector *a) {}
+void SlotPlayerState::StartApproachTargetPosVerticalOnly(Vector *targetPos) {}
 
-void SlotPlayerState::StartApproachTargetPosBelow(Vector *a) {}
+void SlotPlayerState::StartApproachTargetPosBelow(Vector *targetPos) {}
 
 BOOL SlotPlayerState::func_v63() {
     return FALSE;
@@ -492,13 +495,13 @@ BOOL SlotPlayerState::TryEnterCapturedState() {
     return FALSE;
 }
 
-void SlotPlayerState::RefreshSpeedTables(u8 a) {}
+void SlotPlayerState::RefreshSpeedTables(u8 speedTableIndex) {}
 
 BOOL SlotPlayerState::TryEnterStruggleState() {
     return FALSE;
 }
 
-BOOL SlotPlayerState::TrySwitchPowerAtOnce(s32 a) {
+BOOL SlotPlayerState::TrySwitchPowerAtOnce(s32 power) {
     return FALSE;
 }
 
@@ -514,8 +517,9 @@ void SlotPlayerState::CreateEmitterPair() {
     CreateEmitterAt(0xab, &mPos);
 }
 
-BOOL SlotPlayerState::TryJumpWithSpeedIgnoreJumpKey(s32 jumpSpeed, s16 c, u8 d, u8 e, s8 jumpKind) {
-    if (TryJumpWithSpeed(jumpSpeed, c, d, e, jumpKind)) {
+BOOL SlotPlayerState::TryJumpWithSpeedIgnoreJumpKey(s32 jumpSpeed, s16 noGravityFrames, u8 soundFlag, u8 refreshChain,
+                                                    s8 jumpKind) {
+    if (TryJumpWithSpeed(jumpSpeed, noGravityFrames, soundFlag, refreshChain, jumpKind)) {
         mUnk_780 |= 0x2000;
         return TRUE;
     }
@@ -531,8 +535,9 @@ BOOL SlotPlayer::TryJumpWithSpeedAlwaysRiseBands(s32 jumpSpeed, s16 noGravityFra
     return FALSE;
 }
 
-BOOL SlotPlayerState::TryJumpWithSpeedAndFlagFastRise(s32 jumpSpeed, s16 c, u8 d, u8 e, s8 jumpKind) {
-    if (TryJumpWithSpeed(jumpSpeed, c, d, e, jumpKind)) {
+BOOL SlotPlayerState::TryJumpWithSpeedAndFlagFastRise(s32 jumpSpeed, s16 noGravityFrames, u8 soundFlag, u8 refreshChain,
+                                                      s8 jumpKind) {
+    if (TryJumpWithSpeed(jumpSpeed, noGravityFrames, soundFlag, refreshChain, jumpKind)) {
         mUnk_778 |= PLAYER_FLAG_FAST_RISE;
         return TRUE;
     }

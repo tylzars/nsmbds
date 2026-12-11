@@ -54,11 +54,11 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
     mInitialPos.x = mPos.x;
     mInitialPos.y = mPos.y;
     mInitialPos.z = mPos.z;
-    s32 v2;
+    s32 halfLengthOrBoundsSize;
     if ((mLengthInTiles & 1) == 0) {
-        v2 = (mLengthInTiles >> 1) << 16;
+        halfLengthOrBoundsSize = (mLengthInTiles >> 1) << 16;
     } else {
-        v2 = ((mLengthInTiles >> 1) << 16) + 0x8000;
+        halfLengthOrBoundsSize = ((mLengthInTiles >> 1) << 16) + 0x8000;
     }
     switch (mKind) {
         case 0:
@@ -79,11 +79,11 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
         case 15:
         case 16:
             mPos.x += 0x10000;
-            mPos.y -= v2;
-            mBounds.InitWithBounds(this, -0x10000, v2, 0x10000, -v2, NopPartQuadBarBoundsCallback,
-                                   (BoundsContactFn) NopPartQuadBarUndersideContact,
+            mPos.y -= halfLengthOrBoundsSize;
+            mBounds.InitWithBounds(this, -0x10000, halfLengthOrBoundsSize, 0x10000, -halfLengthOrBoundsSize,
+                                   NopPartQuadBarBoundsCallback, (BoundsContactFn) NopPartQuadBarUndersideContact,
                                    (BoundsContactFn) NopPartQuadBarSideContact, 0, 0, NULL);
-            SetBoundsSizesFromLength(this, v2);
+            SetBoundsSizesFromLength(this, halfLengthOrBoundsSize);
             break;
         case 25:
         case 26:
@@ -103,12 +103,12 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
         case 40:
         case 41:
             mPos.x += 0x8000;
-            mPos.y -= v2;
-            mBounds.InitWithBounds(this, -0x8000, v2, 0x8000, -v2, NopPartQuadBarBoundsCallback,
-                                   (BoundsContactFn) NopPartQuadBarUndersideContact,
+            mPos.y -= halfLengthOrBoundsSize;
+            mBounds.InitWithBounds(this, -0x8000, halfLengthOrBoundsSize, 0x8000, -halfLengthOrBoundsSize,
+                                   NopPartQuadBarBoundsCallback, (BoundsContactFn) NopPartQuadBarUndersideContact,
                                    (BoundsContactFn) NopPartQuadBarSideContact, 0, 0, NULL);
             mHalfTileBit = 0x100;
-            SetBoundsSizesFromLength(this, v2);
+            SetBoundsSizesFromLength(this, halfLengthOrBoundsSize);
             break;
         case 17:
         case 18:
@@ -118,12 +118,12 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
         case 22:
         case 23:
         case 24:
-            mPos.x += v2;
+            mPos.x += halfLengthOrBoundsSize;
             mPos.y -= 0x10000;
-            mBounds.InitWithBounds(this, -v2, 0x10000, v2, -0x10000, NopPartQuadBarBoundsCallback,
-                                   (BoundsContactFn) NopPartQuadBarUndersideContact,
+            mBounds.InitWithBounds(this, -halfLengthOrBoundsSize, 0x10000, halfLengthOrBoundsSize, -0x10000,
+                                   NopPartQuadBarBoundsCallback, (BoundsContactFn) NopPartQuadBarUndersideContact,
                                    (BoundsContactFn) NopPartQuadBarSideContact, 0, 0, NULL);
-            SetBoundsSizesFromLength(this, v2);
+            SetBoundsSizesFromLength(this, halfLengthOrBoundsSize);
             break;
         case 42:
         case 43:
@@ -133,13 +133,13 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
         case 47:
         case 48:
         case 49:
-            mPos.x += v2;
+            mPos.x += halfLengthOrBoundsSize;
             mPos.y -= 0x8000;
-            mBounds.InitWithBounds(this, -v2, 0x8000, v2, -0x8000, NopPartQuadBarBoundsCallback,
-                                   (BoundsContactFn) NopPartQuadBarUndersideContact,
+            mBounds.InitWithBounds(this, -halfLengthOrBoundsSize, 0x8000, halfLengthOrBoundsSize, -0x8000,
+                                   NopPartQuadBarBoundsCallback, (BoundsContactFn) NopPartQuadBarUndersideContact,
                                    (BoundsContactFn) NopPartQuadBarSideContact, 0, 0, NULL);
             mHalfTileBit = 0x100;
-            SetBoundsSizesFromLength(this, v2);
+            SetBoundsSizesFromLength(this, halfLengthOrBoundsSize);
             break;
     }
     mHomePos.x = mPos.x;
@@ -243,7 +243,7 @@ s32 TiledPartQuadBar::Release() {
     return 1;
 }
 
-void TiledPartQuadBar::RequestEndOnEvent(ReactiveObject *a) {
+void TiledPartQuadBar::RequestEndOnEvent(ReactiveObject *other) {
     mBounds.RemoveFromList();
     mCollider.RemoveFromColliderList();
     this->RequestEnd();

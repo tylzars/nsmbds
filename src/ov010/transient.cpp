@@ -79,7 +79,7 @@ BOOL TransientPool::NopAlwaysTrue() {
     return TRUE;
 }
 
-BOOL TransientPool::AddTransient(s32 kind, Vector *pos, u32 c, s16 direction, s8 slotIndex, u32 initValue) {
+BOOL TransientPool::AddTransient(s32 kind, Vector *pos, u32 unreadValue, s16 direction, s8 slotIndex, u32 initValue) {
     s8 i;
     Transient *transient = mTransients;
     if (mActiveCount >= 32) {
@@ -88,7 +88,7 @@ BOOL TransientPool::AddTransient(s32 kind, Vector *pos, u32 c, s16 direction, s8
     i = 0;
     for (; i < 32; i++) {
         if (transient->mPresent == 0) {
-            transient->SetupAtPosition(kind, pos, c, direction, slotIndex, initValue);
+            transient->SetupAtPosition(kind, pos, unreadValue, direction, slotIndex, initValue);
             if (kind == TRANSIENT_KIND_LIVE_THROTTLED_PARTS) {
                 AddLiveThrottledParts();
             }
@@ -144,8 +144,8 @@ BOOL AddTransientForSlotToPool(s8 kind, Vector *pos, s8 slotIndex) {
     return gTransientPool->AddTransient(kind, pos, 0, 0, slotIndex, 0);
 }
 
-void AddTransientToPool(u32 kind, Vector *pos, u32 c, s16 direction, s8 slotIndex, u32 initValue) {
-    gTransientPool->AddTransient(kind, pos, c, direction, slotIndex, initValue);
+void AddTransientToPool(u32 kind, Vector *pos, u32 unreadValue, s16 direction, s8 slotIndex, u32 initValue) {
+    gTransientPool->AddTransient(kind, pos, unreadValue, direction, slotIndex, initValue);
 }
 
 void DrawTransientPool(void) {
@@ -485,7 +485,7 @@ Transient::~Transient() {}
 
 TransientPart::~TransientPart() {}
 
-BOOL Transient::SetupAtPosition(s32 kind, Vector *pos, u32 c, s16 direction, s8 slotIndex, u32 initValue) {
+BOOL Transient::SetupAtPosition(s32 kind, Vector *pos, u32 unreadValue, s16 direction, s8 slotIndex, u32 initValue) {
     static TransientKindFuncs kindFuncs[25] = {
         {CopySlotValueForKind0(), DrawByKindForKind0(), AdvanceUntilTimerOrChangeForKind0()},
         {CopySlotValueForKind1(), DrawByKindForKind1(), AdvanceUntilTimerOrChangeForKind1()},
@@ -517,7 +517,7 @@ BOOL Transient::SetupAtPosition(s32 kind, Vector *pos, u32 c, s16 direction, s8 
     mPos.x = pos->x;
     mPos.y = pos->y;
     mPos.z = pos->z;
-    mUnk_7c = c;
+    mUnk_7c = unreadValue;
     mDirection = direction;
     mSlotIndex = slotIndex;
     mInitValue = initValue;
@@ -550,7 +550,7 @@ void Transient::ClearPresent() {
 }
 
 void Transient::Draw() {
-    if (mDrawFunc != 0) {
+    if (mDrawFunc != NULL) {
         (this->*mDrawFunc)();
     }
 }

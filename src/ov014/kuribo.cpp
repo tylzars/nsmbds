@@ -194,7 +194,7 @@ BOOL Kuribo::LoadKuriboFiles() {
 
 BOOL Kuribo::SetCurrentFunc(KuriboFn newFunc, s32 funcArgument) {
     if (!(mCurrentFunc == newFunc)) {
-        if (mCurrentFunc != 0) {
+        if (mCurrentFunc != NULL) {
             mCurrentFuncStep = -1;
             (this->*mCurrentFunc)(funcArgument);
         }
@@ -206,7 +206,7 @@ BOOL Kuribo::SetCurrentFunc(KuriboFn newFunc, s32 funcArgument) {
 }
 
 void Kuribo::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
-    if (mCurrentFunc == 0) {
+    if (mCurrentFunc == NULL) {
         SetCurrentFunc(MoveInFacingFromCurrentFuncOrDefault(), 0);
     }
     (this->*mCurrentFunc)(funcArgument);
@@ -253,7 +253,7 @@ void Kuribo::PlaceAndAddRightBounds() {
     mBoundsActive = 1;
 }
 
-void Kuribo::StartSquashAndRepelPlayerUp(SlotPlayer *player, s32 isSmallJump) {
+void Kuribo::StartSquashAndRepelPlayerUp(SlotPlayer *player, BOOL isSmallJump) {
     if (mSquashTimer < 0x12) {
         KuriboFn recoilFunc = RecoilFromStartSquashAndRepelPlayerUp();
         if (!IsCurrentFuncEqualForSquash(&mCurrentFunc, &recoilFunc)) {
@@ -311,8 +311,8 @@ void Kuribo::ResolveBoundsContacts() {
         return;
     }
     Vector riderPosition;
-    s32 hasGroupOneRider = 0;
-    s32 hasGroupZeroRider = 0;
+    BOOL hasGroupOneRider = FALSE;
+    BOOL hasGroupZeroRider = FALSE;
     SlotPlayer *groupOneRider;
     RiderNode *riderNode = (RiderNode *) mMiddleBounds.mFirstRider;
     while (riderNode != NULL) {
@@ -1130,7 +1130,7 @@ BOOL Kuribo::AdvanceHurtCarryPlayer(s32 funcArgument) {
     return TRUE;
 }
 
-BOOL Kuribo::AdvanceHurtThrowPlayerAway(s32 a) {
+BOOL Kuribo::AdvanceHurtThrowPlayerAway(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         SlotPlayer *slotPlayer = GetObjectBySlot(mStomperSlot);

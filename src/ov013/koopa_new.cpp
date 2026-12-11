@@ -1067,7 +1067,7 @@ void KoopaNew::SetupDefeat() {
 
 BOOL SetKoopaNewCurrentFunc(KoopaNew *boss, KoopaNewCurrentFn newFunc, s32 argument) {
     if (boss->mCurrentFunc != newFunc) {
-        if (boss->mCurrentFunc != 0) {
+        if (boss->mCurrentFunc != NULL) {
             boss->mCurrentFuncStep = -1;
             (boss->*(boss->mCurrentFunc))(argument);
         }
@@ -1121,9 +1121,9 @@ BOOL KoopaNew::LatchFlagAndAdvanceCurrentFunc(s32 argument) {
     BOOL isNewlyLatched;
     if ((gFlags & (1ULL << (mSecondFlagHandle - 1))) != 0 && mIsFlagLatched == 0) {
         mIsFlagLatched = 1;
-        isNewlyLatched = 1;
+        isNewlyLatched = TRUE;
     } else {
-        isNewlyLatched = 0;
+        isNewlyLatched = FALSE;
     }
     if (isNewlyLatched != 0) {
         if (mEndProgress == 0) {
@@ -1136,7 +1136,7 @@ BOOL KoopaNew::LatchFlagAndAdvanceCurrentFunc(s32 argument) {
             }
         }
     }
-    if (mCurrentFunc == 0) {
+    if (mCurrentFunc == NULL) {
         return TRUE;
     }
     return (this->*mCurrentFunc)(argument);
@@ -2787,7 +2787,7 @@ BOOL KoopaNew::AdvanceJumpCyclesAfterDefeat(s32 funcArgument) {
 }
 
 BOOL KoopaNew::AdvanceJumpCycle() {
-    s32 hasCompleted = 0;
+    BOOL hasCompleted = FALSE;
     s32 groundHeight = gSurfaceHeights[gCurrentSlot];
     switch (mJumpCycleStep) {
         case 0:
@@ -2836,7 +2836,7 @@ BOOL KoopaNew::AdvanceJumpCycle() {
             if (mPos.y + 0x50000 < groundHeight - 0x4000) {
                 mTimer = 14;
                 mRotation.mAngleY = gFacingAngleByDirection[GetNearestHorizontalSignBit(this, &mPos)];
-                hasCompleted = 1;
+                hasCompleted = TRUE;
                 mJumpCycleStep = 1;
             }
             break;
@@ -3723,7 +3723,7 @@ BOOL KoopaNew::AdvanceNormalState() {
 }
 
 s32 KoopaNew::DrawObject() {
-    if (mDrawFunc == 0) {
+    if (mDrawFunc == NULL) {
         return 1;
     }
     (this->*mDrawFunc)();

@@ -46,7 +46,7 @@ BOOL ShellModel::TryInitModelRenderObject() {
     return mModel.InitModelRenderObject(FindSlotFileData(0xc52d06dd), 0, 1) != 0;
 }
 
-BOOL ShellModel::Draw(BOOL drawFlag, u32 b, u32 diffuseColor, u32 ambientColor, BOOL drawUntexturedPass) {
+BOOL ShellModel::Draw(BOOL drawFlag, u32 unusedArgument, u32 diffuseColor, u32 ambientColor, BOOL drawUntexturedPass) {
     NNSG3dResMatData *material;
 
     if (drawFlag != 0) {
@@ -152,7 +152,7 @@ BOOL CapModel::Draw(BOOL drawFlag, u32 frameIndexFixed, u32 paletteRow, u32 diff
     return TRUE;
 }
 
-void CapModel::StartKindAnimation(s32 kind, BOOL modelIndex, s32 c) {
+void CapModel::StartKindAnimation(s32 kind, BOOL modelIndex, s32 unusedArgument) {
     const CapKindRow *row;
 
     mKind = kind;

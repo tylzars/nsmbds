@@ -80,7 +80,7 @@ s32 Koopafire::TryCreateModelsOrLocateTexture() {
 
 BOOL Koopafire::SetCurrentFunc(KoopafireFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
-        if (mCurrentFunc != 0) {
+        if (mCurrentFunc != NULL) {
             mCurrentFuncStep = -1;
             (this->*(mCurrentFunc))(funcArgument);
         }
@@ -100,7 +100,7 @@ void Koopafire::RequestEndOnEvent(ReactiveObject *other) {
 }
 
 BOOL Koopafire::AdvanceCurrentFunc(s32 funcArgument) {
-    if (mCurrentFunc == 0) {
+    if (mCurrentFunc == NULL) {
         return TRUE;
     }
     return (this->*mCurrentFunc)(funcArgument);

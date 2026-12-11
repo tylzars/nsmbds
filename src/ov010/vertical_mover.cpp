@@ -23,7 +23,7 @@ Process *CreateVerticalMover(void) {
 
 BOOL VerticalMover::SetCurrentFunc(VerticalMoverFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
-        if (mCurrentFunc != 0) {
+        if (mCurrentFunc != NULL) {
             mCurrentFuncStep = -1;
             (this->*mCurrentFunc)(funcArgument);
         }
@@ -62,32 +62,32 @@ BOOL VerticalMover::AdvanceMovingState(s32 funcArgument) {
     s32 otherDirection;
     s32 velocity;
     s32 maxSpeed;
-    s32 v1 = mCurrentFuncStep;
-    if (v1 == 0) {
-        mCurrentFuncStep = v1 + 1;
+    s32 funcStepOrPosY = mCurrentFuncStep;
+    if (funcStepOrPosY == 0) {
+        mCurrentFuncStep = funcStepOrPosY + 1;
         SetFlushAndDrawFunc(this);
         mBounds.AddToList();
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
-    } else if (v1 == -1) {
+    } else if (funcStepOrPosY == -1) {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mVelocity.z = 0;
     } else {
         direction = mLimitIndex & 1;
-        v1 = mPos.y;
+        funcStepOrPosY = mPos.y;
         maxSpeed = mMaxSpeed;
         otherDirection = (direction + 1) & 1;
         fromLimit = mLimitYs[direction];
         toLimit = mLimitYs[otherDirection];
         if (direction != 0) {
-            v1 = -v1;
+            funcStepOrPosY = -funcStepOrPosY;
             fromLimit = -fromLimit;
             toLimit = -toLimit;
         }
-        velocity = v1 - fromLimit;
-        remainingVelocityLimit = ((toLimit - v1) >> 4) + 0x200;
+        velocity = funcStepOrPosY - fromLimit;
+        remainingVelocityLimit = ((toLimit - funcStepOrPosY) >> 4) + 0x200;
         velocity = (velocity >> 4) + 0x200;
         if (velocity >= remainingVelocityLimit) {
             velocity = remainingVelocityLimit;
@@ -95,18 +95,18 @@ BOOL VerticalMover::AdvanceMovingState(s32 funcArgument) {
         if (velocity > maxSpeed) {
             velocity = maxSpeed;
         }
-        v1 = v1 + velocity;
-        if (v1 >= toLimit) {
+        funcStepOrPosY = funcStepOrPosY + velocity;
+        if (funcStepOrPosY >= toLimit) {
             velocity = 0;
-            v1 = toLimit;
+            funcStepOrPosY = toLimit;
             mLimitIndex = otherDirection;
         }
         if (direction != 0) {
             velocity = -velocity;
-            v1 = -v1;
+            funcStepOrPosY = -funcStepOrPosY;
         }
         mVelocity.y = velocity;
-        mPos.y = v1;
+        mPos.y = funcStepOrPosY;
         if (mFlagGated != 0) {
             if ((gFlags & mFlagMask) == 0) {
                 SetCurrentFunc(&VerticalMover::AdvanceHiddenState, 0);
