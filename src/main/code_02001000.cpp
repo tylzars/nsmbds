@@ -3,7 +3,7 @@
 #include "main/code_0200f3d8.h"
 #include "code_02066e98.h"
 
-static inline BOOL func_02001000_inline(void) {
+static inline BOOL IsConnectionInitBitsSet(void) {
     return gConnectionInitBits == 6;
 }
 
@@ -129,7 +129,7 @@ void CopyChildInfoAndCountParticipants(void) {
 }
 
 BOOL TryCreateMessageThread(void) {
-    if (!func_02001000_inline()) {
+    if (!IsConnectionInitBitsSet()) {
         return FALSE;
     }
     if (func_02001000_inline_b() && gConnectionState != CONNECTION_STATE_PARENT_SESSION_STEP) {
@@ -156,7 +156,7 @@ BOOL TryCreateMessageThread(void) {
 }
 
 BOOL TryStartParentSessionWithInfo(ParentSessionInfo *parentInfo) {
-    if (!func_02001000_inline()) {
+    if (!IsConnectionInitBitsSet()) {
         return FALSE;
     }
     if (func_02001000_inline_b()) {
@@ -176,7 +176,7 @@ BOOL TryStartParentSessionWithInfo(ParentSessionInfo *parentInfo) {
 }
 
 BOOL TryStartFakeScanConnection(void) {
-    if (!func_02001000_inline()) {
+    if (!IsConnectionInitBitsSet()) {
         return FALSE;
     }
     if (func_02001000_inline_b()) {

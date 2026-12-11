@@ -167,7 +167,7 @@ void MultiDraggedActor::AdvanceMoveToTouch() {
             PlaneVector dragDelta;
             mPos.mX = (gTouchRecords[mTouchIndex].mX - mTouchOffset.mX) << 12;
             mPos.mY = (gTouchRecords[mTouchIndex].mY - mTouchOffset.mY) << 12;
-            func_ov000_020a8de8_inline(dragDelta, mPos.mX - mPrevPos.mX, mPos.mY - mPrevPos.mY);
+            SetPlaneVectorXY(dragDelta, mPos.mX - mPrevPos.mX, mPos.mY - mPrevPos.mY);
             s32 dragDistance = ComputeLength(dragDelta);
             if (mIsDragging == 1 && dragDistance >= 0x10000) {
                 if (dragDelta.TryNormalize() != 0) {

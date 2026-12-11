@@ -18,7 +18,7 @@
 
 inline Vector::Vector() {}
 
-static inline BOOL func_02098a10_inline(ReactiveObject *reactiveObject) {
+static inline BOOL IsEitherInvulnerableTimerSet(ReactiveObject *reactiveObject) {
     SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
     return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
 }
@@ -146,7 +146,7 @@ void Pukupuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
         mReflectTimer = 2;
         mDrawAngleY = gPukupukuAngleYByFacing[rightOfOther];
     } else {
-        if (func_02098a10_inline(reactiveObject)) {
+        if (IsEitherInvulnerableTimerSet(reactiveObject)) {
             return;
         }
         if (GetBlueShellSlideKind(reactiveObject) == 1) {
@@ -389,7 +389,7 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
             vectorToSlotObject.z = 0;
             vectorToSlotObject = NormalizeUnlessZero(vectorToSlotObject);
             vectorToSlotObject.MultiplyInPlace(0xc00);
-            func_ov010_02105640_inline(mVelocity, vectorToSlotObject.x, vectorToSlotObject.y, 0);
+            SetVectorComponents(mVelocity, vectorToSlotObject.x, vectorToSlotObject.y, 0);
             AdvancePosByVelocity();
             PlaneVector absDistance;
             s32 horizontalDistance = slotObjectPos.x - mPos.x;

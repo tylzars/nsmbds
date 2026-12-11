@@ -142,7 +142,7 @@ void Karon::ReactToGroundPoundDive() {
         slotPlayer->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
     }
     AddScoreAtOffsetUnlessTwoSlots(slotPlayer->mStompChainCount, 0, 0x18000, slotPlayer->mOwnerSlot);
-    func_ov000_020a0aac_inline(centerPos, centerOffset);
+    AddVectorInPlace(centerPos, centerOffset);
     StartSoundId(SE_EMY_KAME_KERU, &centerPos);
     mSavedFuncEntry = mCurrentFuncEntry;
     if (mIsLarge == 0) {
@@ -351,7 +351,8 @@ BOOL Karon::AdvanceDetachAnimation() {
         mModel.StartAnimation(0, 0x40000000, 0x800, 0);
         mAlwaysInView = 1;
         mHasStartedDetach = 1;
-        mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask & ~COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING;
+        mCollider.mParams.mSecondCategoryMask =
+            mCollider.mParams.mSecondCategoryMask & ~COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING;
         mCollider.mParams.mFlags = mCollider.mParams.mFlags | COLLIDER_FLAG_IGNORED_BY_REACTIVE_OBJECTS;
     } else if (step != -1) {
         AdvanceVelocityY();
@@ -402,7 +403,8 @@ BOOL Karon::AdvanceHeadReattach() {
         mHasStartedReattachAnimation = 0;
     } else if (step == -1) {
         mHoldTimerSelector = 0;
-        mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask | COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING;
+        mCollider.mParams.mSecondCategoryMask =
+            mCollider.mParams.mSecondCategoryMask | COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING;
         mCollider.mParams.mFlags = mCollider.mParams.mFlags & ~COLLIDER_FLAG_IGNORED_BY_REACTIVE_OBJECTS;
     } else {
         AdvanceVelocityY();

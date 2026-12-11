@@ -123,7 +123,7 @@ BOOL Sanbo::AdvanceMoveSwayAndFall(s32 funcArgument) {
                 Vector savedPos(mPos);
                 Vector savedVelocity(mVelocity);
                 mPos = ComputeVectorSum(mPos, mSegmentOffsets[i]);
-                func_ov010_02105640_inline(mVelocity, mSegmentVelocities[i].mX, mSegmentVelocities[i].mY, 0);
+                SetVectorComponents(mVelocity, mSegmentVelocities[i].mX, mSegmentVelocities[i].mY, 0);
                 AdvancePosByVelocity();
                 AdvanceVelocityY();
                 if (!(mRemovedSegmentBits & (1 << i))) {
@@ -280,7 +280,7 @@ BOOL Sanbo::AdvanceDefeatedFlightState() {
         savedVelocity.y = mVelocity.y;
         savedVelocity.z = mVelocity.z;
         mPos = ComputeVectorSum(mPos, mSegmentOffsets[i]);
-        func_ov010_02105640_inline(mVelocity, mSegmentVelocities[i].mX, mSegmentVelocities[i].mY, 0);
+        SetVectorComponents(mVelocity, mSegmentVelocities[i].mX, mSegmentVelocities[i].mY, 0);
         AdvancePosByVelocity();
         AdvanceVelocityY();
         mSegmentVelocities[i].mX = mVelocity.x;
@@ -315,7 +315,7 @@ BOOL Sanbo::AdvanceSoundStartedFlightState() {
         savedVelocity.y = mVelocity.y;
         savedVelocity.z = mVelocity.z;
         mPos = ComputeVectorSum(mPos, mSegmentOffsets[i]);
-        func_ov010_02105640_inline(mVelocity, mSegmentVelocities[i].mX, mSegmentVelocities[i].mY, 0);
+        SetVectorComponents(mVelocity, mSegmentVelocities[i].mX, mSegmentVelocities[i].mY, 0);
         AdvancePosByVelocity();
         AdvanceVelocityY();
         mSegmentVelocities[i].mX = mVelocity.x;

@@ -27,13 +27,13 @@ extern "C" u8 (*gLessFuncTable[3])(s32 leftValue, s32 rightValue) = {
 
 inline Vector::Vector() {}
 
-static inline void func_ov000_020a0edc_inline(Vector *destination, Vector *source) {
+static inline void CopyVector(Vector *destination, Vector *source) {
     destination->x = source->x;
     destination->y = source->y;
     destination->z = source->z;
 }
 
-static inline void func_ov000_020a0edc_inline2(Rotation *destination, Rotation *source) {
+static inline void CopyRotation(Rotation *destination, Rotation *source) {
     destination->mAngleX = source->mAngleX;
     destination->mAngleY = source->mAngleY;
     destination->mAngleZ = source->mAngleZ;
@@ -51,15 +51,15 @@ BOOL ReactiveObject::IsAnySlotObjectInSameRect() {
 
 WorldObject::WorldObject() {
     if (gStartPosition != NULL) {
-        func_ov000_020a0edc_inline(&mPos, gStartPosition);
-        func_ov000_020a0edc_inline(&mPrevPos, gStartPosition);
+        CopyVector(&mPos, gStartPosition);
+        CopyVector(&mPrevPos, gStartPosition);
         mMoveDelta.x = 0;
         mMoveDelta.y = 0;
         mMoveDelta.z = 0;
     }
     if (gStartRotation != NULL) {
-        func_ov000_020a0edc_inline2(&mRotation, gStartRotation);
-        func_ov000_020a0edc_inline2(&mMoveRotation, gStartRotation);
+        CopyRotation(&mRotation, gStartRotation);
+        CopyRotation(&mMoveRotation, gStartRotation);
     }
     if (gStartScale != NULL) {
         s32 scaleValue = *gStartScale;
@@ -197,7 +197,7 @@ Vector WorldObject::ComputeClampedMovement(Vector *velocityPtr) {
 }
 
 void WorldObject::AddPosVector(Vector *step) {
-    func_ov000_020a0aac_inline(mPos, *step);
+    AddVectorInPlace(mPos, *step);
 }
 
 void WorldObject::AdvancePosByVelocity() {

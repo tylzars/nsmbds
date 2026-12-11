@@ -1215,7 +1215,7 @@ void Chain::DrawSegments() {
             if (i == 0) {
                 drawAngle += (data_02080304[((u16) segmentWaveAngle >> 4) * 2] >> 1);
             } else {
-                drawAngle += (s16) data_02080304_inline1(data_02080304_inline2(segmentWaveAngle), 6144 - i * 512);
+                drawAngle += (s16) ComputeFixed12ProductForSineTable(LookupSine(segmentWaveAngle), 6144 - i * 512);
             }
         }
         if (gChainCount >= 6) {
@@ -1282,7 +1282,7 @@ void Chain::DrawSegmentsInRow() {
             if (i == 0) {
                 drawAngle += (data_02080304[((u16) segmentWaveAngle >> 4) * 2] >> 1);
             } else {
-                drawAngle += (s16) data_02080304_inline1(data_02080304_inline2(segmentWaveAngle), 6144 - i * 512);
+                drawAngle += (s16) ComputeFixed12ProductForSineTable(LookupSine(segmentWaveAngle), 6144 - i * 512);
             }
         }
         func_ov128_020d1844_inline(

@@ -378,10 +378,10 @@ void MultiFlyerShotScene::RemoveShot(s32 shotIndex) {
 }
 
 void MultiFlyerShotScene::AdvanceFlightThenEnterRemove(s32 shotIndex) {
-    mShots[shotIndex].mPosX +=
-        data_02080304_inline1(data_02080304[(mShots[shotIndex].mAimAngle >> 4) * 2 + 1], mShots[shotIndex].mSpeed);
-    mShots[shotIndex].mPosY +=
-        data_02080304_inline1(data_02080304[(mShots[shotIndex].mAimAngle >> 4) * 2], mShots[shotIndex].mSpeed);
+    mShots[shotIndex].mPosX += ComputeFixed12ProductForSineTable(
+        data_02080304[(mShots[shotIndex].mAimAngle >> 4) * 2 + 1], mShots[shotIndex].mSpeed);
+    mShots[shotIndex].mPosY += ComputeFixed12ProductForSineTable(data_02080304[(mShots[shotIndex].mAimAngle >> 4) * 2],
+                                                                 mShots[shotIndex].mSpeed);
     if (mShots[shotIndex].mSpeed >= 0x3000) {
         mShots[shotIndex].mAcceleration += 16;
         s32 accelerationLimit = mShots[shotIndex].mSpeed >> 4;
@@ -504,9 +504,9 @@ void MultiFlyerShotScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
                 mNextShotTimers[mShots[shotIndex].mPlayerIndex] = 1;
             }
             mShots[shotIndex].mVelocityX =
-                data_02080304_inline1(data_02080304_inline3(mShots[shotIndex].mAimAngle), mShots[shotIndex].mSpeed);
+                ComputeFixed12ProductForSineTable(LookupCosine(mShots[shotIndex].mAimAngle), mShots[shotIndex].mSpeed);
             mShots[shotIndex].mVelocityY =
-                data_02080304_inline1(data_02080304_inline2(mShots[shotIndex].mAimAngle), mShots[shotIndex].mSpeed);
+                ComputeFixed12ProductForSineTable(LookupSine(mShots[shotIndex].mAimAngle), mShots[shotIndex].mSpeed);
             mShots[shotIndex].mUnk_36 = 0;
             if (launchDistance >= 64) {
                 StartSound2(NCS_SE_MGM_PCH_BALL2);
@@ -1745,7 +1745,7 @@ void MultiFlyerShotScene::DrawFlyerMarkers() {
             s32 tiltMatrix[4];
             s32 drawHorizontal = mFlyerMarkers[i].mPosX >> 12;
             s32 drawVertical = mFlyerMarkers[i].mPosY >> 12;
-            data_02080304_inline4(tiltMatrix, 0, mFlyerMarkers[i].mAngle);
+            WriteScaledRotationMatrix(tiltMatrix, 0, mFlyerMarkers[i].mAngle);
             if (gOwnParticipantIndex != 0) {
                 drawVertical = -(drawVertical + 32);
                 drawHorizontal = 256 - drawHorizontal;

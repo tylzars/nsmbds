@@ -1276,7 +1276,7 @@ void MultiDropBinScene::DrawSpinner() {
     s32 drawTop = mSpinnerBlock.mSpinners[0].mPosY >> 12;
     s32 imageIndex = mSpinnerBlock.mSpinners[0].mImageIndex;
     s32 rotationMatrix[4];
-    data_02080304_inline4(rotationMatrix, mSpinnerBlock.mSpinners[0].mAngle, 0x1000);
+    WriteScaledRotationMatrix(rotationMatrix, mSpinnerBlock.mSpinners[0].mAngle, 0x1000);
     DrawMatrixEntryOnBothPaletteOnly(gSpinnerImageEntries[imageIndex], drawLeft, drawTop, -1, rotationMatrix);
 }
 

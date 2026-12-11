@@ -83,12 +83,12 @@ u8 IsRecentlySlept(void) {
     return gIsRecentlySlept;
 }
 
-static inline BOOL func_02005100_inline(u8 connectionState) {
+static inline BOOL IsConnectionStateShutDown(u8 connectionState) {
     return connectionState == 9;
 }
 
 s32 StartSoundGetFrameCountUnlessState9(u32 soundId, u32 returnValue) {
-    if (func_02005100_inline(gConnectionState)) {
+    if (IsConnectionStateShutDown(gConnectionState)) {
         return 0;
     }
     StartSoundId(soundId, NULL);

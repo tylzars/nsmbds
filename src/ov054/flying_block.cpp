@@ -166,7 +166,7 @@ BOOL FlyingBlock::AdvanceWavePosition() {
     } else {
         waveHeight = MUL_FIXED12_ROUNDED(data_02080304[(mWaveAngle >> 4) * 2], 0x10000);
     }
-    func_ov000_020a0aac_inline(mPosBeforeWave, *&mVelocity);
+    AddVectorInPlace(mPosBeforeWave, *&mVelocity);
     mPos.x = mPosBeforeWave.x;
     mPos.y = mPosBeforeWave.y + waveHeight;
     mPos.z = mPosBeforeWave.z;
@@ -214,8 +214,7 @@ BOOL FlyingBlock::TryStartStrike(s32 strikeValue) {
     return TRUE;
 }
 
-extern "C" const TileBoundsRecord gFlyingBlockUndersideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0,
-                                                                 0x20000};
+extern "C" const TileBoundsRecord gFlyingBlockUndersideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0, 0x20000};
 
 BOOL FlyingBlock::TryCreateContent(s32 strikeValue) {
     FlyingBlockFn flyingFunc = &FlyingBlock::AdvanceFlying;
@@ -610,8 +609,7 @@ s32 FlyingBlock::DrawObject() {
     return 1;
 }
 
-extern "C" const TileBoundsRecord gFlyingBlockSideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0x18000,
-                                                            0x8000};
+extern "C" const TileBoundsRecord gFlyingBlockSideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0x18000, 0x8000};
 extern "C" const s32 gWaveHoldTimerStartValues[3] = {0, 0x180, 0x199};
 extern "C" const u16 gChildKindIds[4] = {0x6b, 0x42, 0x6c, 0};
 extern "C" const TileBoundsRecord gFlyingBlockTopBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0, -65536};

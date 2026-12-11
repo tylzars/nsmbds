@@ -2,7 +2,7 @@
 #include "ov000/reactive_object.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov010_020db664_inline(s32 value, s32 expected) {
+static inline BOOL IsScaleStateValueEqual(s32 value, s32 expected) {
     return value == expected;
 }
 

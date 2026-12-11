@@ -609,14 +609,14 @@ void RibbonCharacter::StartImpulseMove() {
     Vector contactVector(*crossDirection);
     {
         Vector removedPart = contactVector.ComputeMultiplied(
-            (((s64) func_ov128_020c0abc_inline2(mVelocity, contactVector) * 4608 + 0x800) >> 12));
+            (((s64) ComputeVectorDotProduct(mVelocity, contactVector) * 4608 + 0x800) >> 12));
         func_ov128_020c0abc_inline(mVelocity, removedPart);
     }
     s32 crossShare = FX_Div(halfLength, halfLength + offsetMagnitude);
     mGravity = gGravity;
     {
         Vector impulse = contactVector.ComputeMultiplied((((s64) gLaunchSpeedY * crossShare + 0x800) >> 12));
-        func_ov000_020a0aac_inline(mVelocity, impulse);
+        AddVectorInPlace(mVelocity, impulse);
     }
     s32 clampedVelocityX = mVelocity.x;
     if (clampedVelocityX < -4096) {
@@ -719,7 +719,7 @@ void RibbonCharacter::StartImpulseMoveWithEmitters() {
     Vector contactVector(*crossDirection);
     {
         Vector removedPart = contactVector.ComputeMultiplied(
-            (((s64) func_ov128_020c0abc_inline2(mVelocity, contactVector) * 5120 + 0x800) >> 12));
+            (((s64) ComputeVectorDotProduct(mVelocity, contactVector) * 5120 + 0x800) >> 12));
         func_ov128_020c0abc_inline(mVelocity, removedPart);
     }
     b = FX_Div(b, b + offsetMagnitude);
@@ -732,7 +732,7 @@ void RibbonCharacter::StartImpulseMoveWithEmitters() {
     mObjectId = func_ov128_020c0abc_inline3(mObjectId, mPos.x, mPos.y, mPos.z);
     {
         Vector impulse = contactVector.ComputeMultiplied((((s64) gMaxSpeedY * b + 0x800) >> 12));
-        func_ov000_020a0aac_inline(mVelocity, impulse);
+        AddVectorInPlace(mVelocity, impulse);
     }
     s32 clampedVelocityX = mVelocity.x;
     if (clampedVelocityX < -4096) {
@@ -976,7 +976,7 @@ void RibbonCharacter::ResetIfBelowBottom() {
 
 void RibbonCharacter::AdvanceVelocityAndPosition() {
     ApproachTargetValue(&mVelocity.y, gVelocityYLimit, mGravity);
-    func_ov000_020a0aac_inline(mPos, mVelocity);
+    AddVectorInPlace(mPos, mVelocity);
 }
 
 void RibbonCharacter::AdvanceHandlerAndMove() {

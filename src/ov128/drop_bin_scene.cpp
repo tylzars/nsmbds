@@ -1125,7 +1125,7 @@ void DropBinScene::DrawSpinner() {
     s32 posXPixels = mSpinners[0].mPosX >> 12;
     s32 posYPixels = mSpinners[0].mPosY >> 12;
     s32 rotationMatrix[4];
-    data_02080304_inline4(rotationMatrix, mSpinners[0].mAngle, 0x1000);
+    WriteScaledRotationMatrix(rotationMatrix, mSpinners[0].mAngle, 0x1000);
     DrawMatrixEntryOnBothPaletteOnly(gSpinnerImageEntries[imageIndex], posXPixels, posYPixels, -1, rotationMatrix);
 }
 

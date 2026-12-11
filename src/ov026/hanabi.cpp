@@ -74,7 +74,7 @@ BOOL Hanabi::AdvanceMoveUntilTopLostOrSide() {
 
 BOOL Hanabi::AdvanceFlipFacingAndRotateYaw() {
     if (mCurrentFuncStep == 0) {
-        if (func_ov026_0213c1d4_inline(&mPrevFunc, &Hanabi::AdvanceMoveUntilTopLostOrSide)) {
+        if (IsFuncEqual(&mPrevFunc, &Hanabi::AdvanceMoveUntilTopLostOrSide)) {
             mHanabiNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
         } else {
             mHanabiNsbmdAndNsbca.StartAnimation(1, 0, 0x800, 0);
@@ -118,8 +118,8 @@ BOOL Hanabi::IgniteAndTryJump() {
         return FALSE;
     }
     mIsIgnited = 1;
-    if (func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::AdvanceMoveUntilTopLostOrSide) ||
-        func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::AdvanceFlipFacingAndRotateYaw)) {
+    if (IsFuncEqual(&mCurrentFunc, &Hanabi::AdvanceMoveUntilTopLostOrSide) ||
+        IsFuncEqual(&mCurrentFunc, &Hanabi::AdvanceFlipFacingAndRotateYaw)) {
         SetCurrentFunc(&Hanabi::AdvanceIgnitedJumpUntilLanded);
         return TRUE;
     }
@@ -382,7 +382,7 @@ void Hanabi::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reacti
             if (mFacing == overlapSignBit) {
                 return;
             }
-            if (!func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::AdvanceMoveUntilTopLostOrSide)) {
+            if (!IsFuncEqual(&mCurrentFunc, &Hanabi::AdvanceMoveUntilTopLostOrSide)) {
                 return;
             }
             SetCurrentFunc(&Hanabi::AdvanceFlipFacingAndRotateYaw);
@@ -411,7 +411,7 @@ void Hanabi::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObj
         return;
     }
     s32 halfOverlapColumn = collider->mHalfOverlapColumns[4];
-    if (!func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::AdvanceMoveUntilTopLostOrSide)) {
+    if (!IsFuncEqual(&mCurrentFunc, &Hanabi::AdvanceMoveUntilTopLostOrSide)) {
         return;
     }
     if (reactiveObject->mKindNumber == PROCESS_KIND_HANABI) {
@@ -457,7 +457,7 @@ void Hanabi::ReactToProjectile() {
 s32 Hanabi::DrawObject() {
     Vector drawPosition = mPos;
     Rotation drawRotation = mRotation;
-    if (func_ov026_0213c1d4_inline(&mCurrentFunc, &Hanabi::AdvanceBurstEnlargeColliderThenEnd)) {
+    if (IsFuncEqual(&mCurrentFunc, &Hanabi::AdvanceBurstEnlargeColliderThenEnd)) {
         return TRUE;
     }
     if (mReflectTimer != 0) {

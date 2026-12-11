@@ -130,13 +130,13 @@ void RotateYZ(Vector &vector, s32 angle);
 Vector SetToCrossProduct(Vector &out, Vec3 *firstVec, Vec3 *secondVec);
 Process *CreateKoopaJrObject(Vector &pos);
 
-inline void func_ov010_02105640_inline(Vector &a, s32 b, s32 c, s32 d) {
+inline void SetVectorComponents(Vector &a, s32 b, s32 c, s32 d) {
     a.x = b;
     a.y = c;
     a.z = d;
 }
 
-inline void func_ov000_020a0aac_inline(Vector &a, const Vec3 &b) {
+inline void AddVectorInPlace(Vector &a, const Vec3 &b) {
     VEC_Add(&a, &b, &a);
 }
 
@@ -144,11 +144,11 @@ inline void func_ov128_020c0abc_inline(Vector &a, const Vec3 &b) {
     VEC_Subtract(&a, &b, &a);
 }
 
-inline s32 func_ov128_020c0abc_inline2(const Vector &a, const Vec3 &b) {
+inline s32 ComputeVectorDotProduct(const Vector &a, const Vec3 &b) {
     return VEC_DotProduct(&a, &b);
 }
 
-inline s32 func_02043e30_inline(Vector &a) {
+inline s32 ComputeVectorLength(Vector &a) {
     return VEC_Mag(&a);
 }
 

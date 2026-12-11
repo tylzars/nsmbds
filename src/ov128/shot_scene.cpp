@@ -603,9 +603,9 @@ void ShotScene::AdvanceShotDragThenLaunch(s32 shotIndex) {
             }
             mUnk_3af1 = 0;
             mShots[shotIndex].mVelocityX =
-                data_02080304_inline1(data_02080304_inline3(mShots[shotIndex].mAngle), mShots[shotIndex].mSpeed);
+                ComputeFixed12ProductForSineTable(LookupCosine(mShots[shotIndex].mAngle), mShots[shotIndex].mSpeed);
             mShots[shotIndex].mVelocityY =
-                data_02080304_inline1(data_02080304_inline2(mShots[shotIndex].mAngle), mShots[shotIndex].mSpeed);
+                ComputeFixed12ProductForSineTable(LookupSine(mShots[shotIndex].mAngle), mShots[shotIndex].mSpeed);
             mShots[shotIndex].mTimer = 0;
             if (launchDistance >= 64) {
                 StartSound2(NCS_SE_MGM_PCH_BALL2);
@@ -1191,7 +1191,7 @@ void ShotScene::DrawFallers() {
             s32 imageIndex = mFallers[fallerIndex].mImageIndex;
             s32 drawColumn = (mFallers[fallerIndex].mPosX + mFallers[fallerIndex].mDrawOffsetX) >> 12;
             s32 drawRow = (mFallers[fallerIndex].mPosY + mFallers[fallerIndex].mDrawOffsetY) >> 12;
-            data_02080304_inline4(matrix, mFallers[fallerIndex].mAngle, mFallers[fallerIndex].mScale);
+            WriteScaledRotationMatrix(matrix, mFallers[fallerIndex].mAngle, mFallers[fallerIndex].mScale);
             DrawMatrixEntryOnBothPaletteOnly(gFallerOamEntry[imageIndex], drawColumn, drawRow, -1, matrix);
         }
     }

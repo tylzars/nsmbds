@@ -788,7 +788,7 @@ s32 WorldMap::TryInitOnCreate() {
     return 1;
 }
 
-static inline NNSG3dRenderObj *func_02019948_inline(ModelRender *modelRender) {
+static inline NNSG3dRenderObj *GetRenderObject(ModelRender *modelRender) {
     return &modelRender->mRenderObject;
 }
 
@@ -892,7 +892,7 @@ BOOL WorldMap::TryCreateModelsOrLocateTexture() {
         if (mMapPointNsbmd[index].InitModelRenderObject(FindSlotFileData(FILE_MAP_MAP_POINT_NSBMD), 0, 0) == 0) {
             return FALSE;
         }
-        if (mMapPointNsbtp[index].InitAnimationObjectAndCounter(func_02019948_inline(&mMapPointNsbmd[index]),
+        if (mMapPointNsbtp[index].InitAnimationObjectAndCounter(GetRenderObject(&mMapPointNsbmd[index]),
                                                                 FindSlotFileData(FILE_MAP_MAP_POINT_NSBTP), index,
                                                                 mMapPointNsbmd[index].mTextureResource) == 0) {
             return FALSE;
@@ -902,12 +902,11 @@ BOOL WorldMap::TryCreateModelsOrLocateTexture() {
         if (mMapDragonNsbmd[index].InitModelRenderObject(FindSlotFileData(FILE_MAP_MAP_DRAGON_NSBMD), 0, 0) == 0) {
             return FALSE;
         }
-        if (mMapDragonNsbca[index].InitAnimationObjectAndCounter(func_02019948_inline(&mMapDragonNsbmd[index]),
-                                                                 FindSlotFileData(FILE_MAP_MAP_DRAGON_NSBCA), 0,
-                                                                 NULL) == 0) {
+        if (mMapDragonNsbca[index].InitAnimationObjectAndCounter(
+                GetRenderObject(&mMapDragonNsbmd[index]), FindSlotFileData(FILE_MAP_MAP_DRAGON_NSBCA), 0, NULL) == 0) {
             return FALSE;
         }
-        if (mMapDragonNsbtp[index].InitAnimationObjectAndCounter(func_02019948_inline(&mMapDragonNsbmd[index]),
+        if (mMapDragonNsbtp[index].InitAnimationObjectAndCounter(GetRenderObject(&mMapDragonNsbmd[index]),
                                                                  FindSlotFileData(FILE_MAP_MAP_DRAGON_NSBTP), 0,
                                                                  mMapDragonNsbmd[index].mTextureResource) == 0) {
             return FALSE;
@@ -968,9 +967,9 @@ s32 WorldMap::DrawObject() {
         mState == WORLD_MAP_STATE_APPROACH_CURSOR || mState == WORLD_MAP_STATE_REVEAL_PATHS ||
         mState == WORLD_MAP_STATE_REMOVE_DRAGON || mState == WORLD_MAP_STATE_BRIDGE ||
         mState == WORLD_MAP_STATE_BLINK_FANFARE_AND_PULSE_SCALE || mState == WORLD_MAP_STATE_APPEAR_KINOKO) {
-        func_ov010_02105640_inline(gCameraTargetPos, gCameraHorizontal, 0, mCameraDepth);
+        SetVectorComponents(gCameraTargetPos, gCameraHorizontal, 0, mCameraDepth);
     } else {
-        func_ov010_02105640_inline(gCameraTargetPos, mCursorPos.x, 0, 0);
+        SetVectorComponents(gCameraTargetPos, mCursorPos.x, 0, 0);
     }
     if ((mScrollIndicatorFlags & 1) != 0) {
         AddMainOamEntriesAtEntryPos(8, &gScrollIndicatorBit0OamEntry, 0, 0, 0, 0, 0, NULL, 0, mScrollIndicatorOffset.mX,
@@ -1520,7 +1519,7 @@ void WorldMap::AdvanceTravel() {
     SetStuckWatchMode(gCurrentNodes[gSaveCache.mCourseIndex].mFlatItemIndex);
 }
 
-static inline WorldMapNode *func_ov008_020d582c_inline(volatile u8 i) {
+static inline WorldMapNode *GetCurrentNode(volatile u8 i) {
     return &gCurrentNodes[i];
 }
 
@@ -1832,7 +1831,7 @@ void WorldMap::EnterRoamingMove() {
             u8 exitIndex = mRoamingExitIndices[roamingIndex][0];
             if (exitIndex != 0xff) {
                 u8 nodeIndex = gSaveCache.mRoamingEntries.mEntries[gSaveCache.mWorldIndex][roamingIndex][0];
-                WorldMapNodeExit *worldMapNodeExit = func_ov008_020d582c_inline(nodeIndex)->mRecords + exitIndex;
+                WorldMapNodeExit *worldMapNodeExit = GetCurrentNode(nodeIndex)->mRecords + exitIndex;
                 StartRoamingPath(roamingIndex, worldMapNodeExit);
             } else {
                 FinishRoamingPath(roamingIndex);
@@ -3249,7 +3248,7 @@ void WorldMap::ApplyPathAlphaAndPolygonId(NNSG3dRS *renderState) {
     NNS_G3dMdlSetMdlPolygonIDAll(mMapNsbmdPtr->mModelResource, mPathPolygonIds[3]);
 }
 
-static inline void func_ov008_020d2264_inline(Vector *vector, WorldObject *worldObject) {
+static inline void AddTargetVelocityStartingAtY(Vector *vector, WorldObject *worldObject) {
     Vec3 *vecStartingAtY = PTR_AT(Vec3, vector, 4);
     VEC_Add(vecStartingAtY, &worldObject->mTargetVelocity, vecStartingAtY);
 }
@@ -3271,7 +3270,7 @@ void WorldMap::DrawWindow(s32 windowScale) {
     *matrix = gCameraRotationMatrix;
     u32 d;
     MTX_MultVec43(&position, matrix, &position);
-    func_ov008_020d2264_inline(&position, cameraObject);
+    AddTargetVelocityStartingAtY(&position, cameraObject);
     d = position.y;
     WriteTranslationMatrix(matrix, position.x, d, position.z);
     Rotation *cameraRotation = PTR_AT(Rotation, cameraObject, 0xfc);

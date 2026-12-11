@@ -17,7 +17,7 @@ inline Vector::Vector() {}
 const u32 gModelIndices[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 8};
 u8 gCharacterShapeIndices[4] = {3, 4, 0, 0};
 
-static inline void func_02013c00_inline(Vector *position, WorldObject *worldObject) {
+static inline void AddWorldObjectVelocityToPosition(Vector *position, WorldObject *worldObject) {
     VEC_Add(position, &worldObject->mVelocity, position);
 }
 
@@ -61,7 +61,7 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
         }
         gScratchMatrix = gCameraRotationMatrix;
         MTX_MultVec43(&position, &gScratchMatrix, &position);
-        func_02013c00_inline(&position, cameraObject);
+        AddWorldObjectVelocityToPosition(&position, cameraObject);
     } else if (placementKind == SCREEN_TRANSITION_PLACEMENT_KIND_SLOT_OBJECT_Y_OFFSET) {
         SlotPlayer *slotPlayer = GetObjectBySlot(h);
         Vector *slotPositionPointer = &slotPlayer->mPos;
@@ -76,7 +76,7 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
         gScratchMatrix = gCameraRotationMatrix;
         position.z = 0x3f0000;
         MTX_MultVec43(&position, &gScratchMatrix, &position);
-        func_02013c00_inline(&position, cameraObject);
+        AddWorldObjectVelocityToPosition(&position, cameraObject);
     } else if (placementKind == SCREEN_TRANSITION_PLACEMENT_KIND_SLOT_TILE_ALIGNED_BY_POWER ||
                placementKind == SCREEN_TRANSITION_PLACEMENT_KIND_SLOT_TILE_ALIGNED) {
         SlotPlayer *slotPlayer = GetObjectBySlot(h);
@@ -106,7 +106,7 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
         gScratchMatrix = gCameraRotationMatrix;
         position.z = 0x3f0000;
         MTX_MultVec43(&position, &gScratchMatrix, &position);
-        func_02013c00_inline(&position, cameraObject);
+        AddWorldObjectVelocityToPosition(&position, cameraObject);
     } else {
         Vector endKpjrPosition = *GetEndKpjrPos();
 
@@ -115,7 +115,7 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
         position.z = 0x3f0000;
         gScratchMatrix = gCameraRotationMatrix;
         MTX_MultVec43(&position, &gScratchMatrix, &position);
-        func_02013c00_inline(&position, cameraObject);
+        AddWorldObjectVelocityToPosition(&position, cameraObject);
     }
     if (placementKind != SCREEN_TRANSITION_PLACEMENT_KIND_SLOT_TILE_ALIGNED_BY_POWER &&
         placementKind != SCREEN_TRANSITION_PLACEMENT_KIND_SLOT_TILE_ALIGNED) {

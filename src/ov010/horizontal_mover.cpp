@@ -9,11 +9,11 @@
 #include "ov010/horizontal_mover.h"
 #include "ov000/course_scene.h"
 
-static inline BOOL func_ov010_020dcb2c_inline(s32 value, s32 expected) {
+static inline BOOL IsValueEqual(s32 value, s32 expected) {
     return value == expected;
 }
 
-static inline s32 func_ov010_020dda58_inline(HorizontalMover *mover) {
+static inline s32 GetMoverPositionX(HorizontalMover *mover) {
     return mover->mPos.x;
 }
 
@@ -80,7 +80,7 @@ void ResolveHorizontalTopContact(HorizontalMover *mover, ReactiveObject *other) 
     if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
-    if (func_ov010_020dcb2c_inline(other->mGroup, WORLD_OBJECT_GROUP_REACTIVE_OBJECT) != 0) {
+    if (IsValueEqual(other->mGroup, WORLD_OBJECT_GROUP_REACTIVE_OBJECT) != 0) {
         other->mPushedSideBits = other->mPushedSideBits | 4;
     }
 }
@@ -89,7 +89,7 @@ void ResolveHorizontalUndersideContact(HorizontalMover *mover, ReactiveObject *o
     if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
-    if (func_ov010_020dcb2c_inline(other->mGroup, WORLD_OBJECT_GROUP_REACTIVE_OBJECT) != 0) {
+    if (IsValueEqual(other->mGroup, WORLD_OBJECT_GROUP_REACTIVE_OBJECT) != 0) {
         other->mPushedSideBits = other->mPushedSideBits | 8;
     }
 }
@@ -98,7 +98,7 @@ void ResolveHorizontalSideContact(HorizontalMover *mover, SlotPlayer *other) {
     s32 otherHorizontal;
     if ((gCourseEndFlags & COURSE_END_SLOT_BITS) == 0) {
         s32 otherKind = other->mGroup;
-        if (func_ov010_020dcb2c_inline(otherKind, 2) != 0) {
+        if (IsValueEqual(otherKind, 2) != 0) {
             s32 spanLength = mover->mBoundsLength + 0x1000;
             s32 boundsMidX = (spanLength >> 1) + mover->mPos.x;
             s32 shiftedMidX = (vu32) (boundsMidX + mover->mOffsetX);
@@ -109,11 +109,11 @@ void ResolveHorizontalSideContact(HorizontalMover *mover, SlotPlayer *other) {
             }
             return;
         }
-        if (func_ov010_020dcb2c_inline(otherKind, 1) == 0) {
+        if (IsValueEqual(otherKind, 1) == 0) {
             return;
         }
         s32 spanLength = mover->mBoundsLength + 0x1000;
-        s32 boundsMidX = func_ov010_020dda58_inline(mover) + (spanLength >> 1);
+        s32 boundsMidX = GetMoverPositionX(mover) + (spanLength >> 1);
         s32 shiftedMidX = (vu32) boundsMidX + mover->mOffsetX;
         otherHorizontal = other->mPos.x;
         if (otherHorizontal < shiftedMidX) {

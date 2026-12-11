@@ -86,7 +86,7 @@ void SPulley::DrawModelThenFlushAndDrawQuads() {
     reg_G3_MTX_PUSH = 0;
     {
         Vector firstQuadPos;
-        func_ov010_02105640_inline(firstQuadPos, posX, posY + 0x4000, posZ - 0x800);
+        SetVectorComponents(firstQuadPos, posX, posY + 0x4000, posZ - 0x800);
         firstQuadPos.x &= -0x1000;
         firstQuadPos.y &= -0x1000;
         mLiftLineQuad.DrawQuadAtPosition(&firstQuadPos, firstQuadSize & -0x1000, 0);

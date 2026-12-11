@@ -20,27 +20,27 @@
 #include "code_01ffc968.h"
 #include "ov010/code_020f5898.h"
 
-static inline void func_ov010_020f60f0_inline2(s16 x, s16 y, s16 z) {
+static inline void WriteVtx16(s16 x, s16 y, s16 z) {
     reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
     reg_G3_VTX_16 = (u16) z;
 }
 
-static inline void func_ov010_020f60f0_inline1(s16 textureS, s16 textureT) {
+static inline void WriteTexCoord(s16 textureS, s16 textureT) {
     reg_G3_TEXCOORD = (u16) textureS | (textureT << 16);
 }
 
-static inline void func_ov010_020f5d4c_inline(TextureParams *textureParams) {
+static inline void SetTextureParamRegisters(TextureParams *textureParams) {
     reg_G3_TEXIMAGE_PARAM = textureParams->mTexImageParam;
     reg_G3_TEXPLTT_BASE = textureParams->mTexPlttBase;
 }
 
-static inline void func_ov010_020f5eb4_inline() {
+static inline void WriteIdentityInMatrixMode() {
     reg_G3_MTX_MODE = 3;
     reg_G3_MTX_IDENTITY = 0;
     reg_G3_MTX_MODE = 2;
 }
 
-static inline void func_ov010_020f5ee0_inline() {
+static inline void WriteDiffuseAmbientAndSpecular() {
     reg_G3_DIF_AMB = 0xffff;
     reg_G3_SPE_EMI = 0;
 }
@@ -162,19 +162,19 @@ void RotatedStrip::FlushAndDrawStrip(Vector *pos) {
     reg_G3_MTX_SCALE = 0x20000;
     reg_G3_MTX_SCALE = 0x20000;
     reg_G3_MTX_SCALE = 0x20000;
-    func_ov010_020f5ee0_inline();
+    WriteDiffuseAmbientAndSpecular();
     reg_G3_POLYGON_ATTR = 0x1f00c0;
-    func_ov010_020f5eb4_inline();
-    func_ov010_020f5d4c_inline(&mTextureParams);
+    WriteIdentityInMatrixMode();
+    SetTextureParamRegisters(&mTextureParams);
     reg_G3_BEGIN_VTXS = 3;
     s16 *vertices = mStripVertices;
     s16 *verticesEnd = vertices + 18;
     s32 textureS = 0;
     do {
-        func_ov010_020f60f0_inline1(textureS, 0);
-        func_ov010_020f60f0_inline2(vertices[0], vertices[1], vertices[2]);
-        func_ov010_020f60f0_inline1(textureS, 0x400);
-        func_ov010_020f60f0_inline2(vertices[3], vertices[4], vertices[5]);
+        WriteTexCoord(textureS, 0);
+        WriteVtx16(vertices[0], vertices[1], vertices[2]);
+        WriteTexCoord(textureS, 0x400);
+        WriteVtx16(vertices[3], vertices[4], vertices[5]);
         vertices += 6;
         textureS += 0x600;
     } while (vertices < verticesEnd);

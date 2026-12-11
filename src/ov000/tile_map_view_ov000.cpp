@@ -61,31 +61,31 @@
 #define KEY_SCROLL_OFFSET_TO_ZERO_PER_CALL 0x2000
 inline Vector::Vector() {}
 
-static inline s32 func_ov000_020b8ca8_inline1(s64 multiplicand, s64 multiplier) {
+static inline s32 ComputeFixed12ProductForZoom(s64 multiplicand, s64 multiplier) {
     return (multiplicand * multiplier + 0x800) >> 12;
 }
 
-static inline void func_ov000_020b807c_inline(const void *source, void *destination, s32 size) {
+static inline void CopyBlockCpu16(const void *source, void *destination, s32 size) {
     MIi_CpuCopy16(source, destination, size);
 }
 
-static inline s32 func_ov000_020b807c_inline2(s32 k) {
+static inline s32 GetBg2CharBlockIndexFirst(s32 k) {
     return (u16) ((u16) k + 8) + 16;
 }
 
-static inline s32 func_ov000_020b807c_inline3(s32 k) {
+static inline s32 GetBg2CharBlockIndexSecond(s32 k) {
     return (u16) ((u16) k + 8) + 16;
 }
 
-static inline u16 *func_ov000_020b37e0_inline(TileMapView *tileMapView, u16 x, u16 y) {
+static inline u16 *GetTilePageCell(TileMapView *tileMapView, u16 x, u16 y) {
     return gTilePages[tileMapView->GetTilePageIndex(x, y)] + ((x & 0xf0) >> 4) + (y & 0xf0);
 }
 
-static inline Vector *func_020b2408_inline(u32 slot) {
+static inline Vector *GetSlotViewVelocity(u32 slot) {
     return &gSlotViewVelocity[slot];
 }
 
-static inline TileMapViewSlotView *func_020b1d6c_inline(TileMapView *tileMapView, s32 slot) {
+static inline TileMapViewSlotView *GetSlotViewForLineScroll(TileMapView *tileMapView, s32 slot) {
     return (TileMapViewSlotView *) ((u8 *) tileMapView + slot * 16 + 0x600);
 }
 
@@ -93,7 +93,7 @@ static inline s32 MulFixed12Rounded(s32 multiplicand, s32 multiplier) {
     return MUL_FIXED12_ROUNDED(multiplicand, multiplier);
 }
 
-static inline TileMapViewSlotView *func_020b063c_inline(TileMapView *tileMapView, s32 slot) {
+static inline TileMapViewSlotView *GetSlotViewForWaves(TileMapView *tileMapView, s32 slot) {
     return (TileMapViewSlotView *) ((u8 *) tileMapView + slot * 16 + 0x600);
 }
 
@@ -101,12 +101,12 @@ static inline BOOL func_020b0c48_inline(void) {
     return gLinkSessionKind != 0;
 }
 
-static inline void func_020ad270_inline(s32 i, s16 centerX, s16 centerY) {
+static inline void SetBgAffineCenter(s32 i, s16 centerX, s16 centerY) {
     gBgAffineCenterX[i] = centerX;
     gBgAffineCenterY[i] = centerY;
 }
 
-static inline Bg1ControlWord func_ov000_020ba33c_inline() {
+static inline Bg1ControlWord ReadBg1Control() {
     return *(volatile Bg1ControlWord *) &reg_G2_BG1CNT;
 }
 
@@ -215,7 +215,7 @@ void TileMapView::RefreshBg1FromBottomAndBg1Control(s32 slotIndex) {
     parallaxFactor = gParallaxFactors[mBg1Layers[slotIndex].mVerticalMode & BG_LAYER_MODE_PARALLAX_INDEX_MASK];
     bottomScroll = 0x140000 - MUL_FIXED12_ROUNDED(negatedBottom, parallaxFactor);
     scrollWithOffset = bottomScroll + mBg1Layers[slotIndex].mVerticalOffset;
-    bg1ControlWord = func_ov000_020ba33c_inline();
+    bg1ControlWord = ReadBg1Control();
     if (scrollWithOffset < 0x10000) {
         if (bg1ControlWord.mUnk_0e == 3) {
             reg_G2_BG1CNT = (bg1ControlWord.mUnk_07 << 7) | ((reg_G2_BG1CNT & 0x43) | 0x4000) |
@@ -250,7 +250,7 @@ void TileMapView::RefreshBg1FromTopAndBg1Control(s32 slotIndex) {
     scrollWithOffset = parallaxScroll + mBg1Layers[slotIndex].mVerticalOffset;
     scroll = scrollWithOffset - ComputeZoomScrollOffset(this, slotIndex);
     gVerticalScrolls[slotIndex].mBg1Scroll = scroll;
-    bg1ControlWord = func_ov000_020ba33c_inline();
+    bg1ControlWord = ReadBg1Control();
     if (scroll + 0xc0000 > 0x1f0000) {
         if (bg1ControlWord.mUnk_0e != 3) {
             return;
@@ -973,10 +973,10 @@ void WriteZoomedPoint(void *tileMapView, s32 scrollX, s32 scrollY, Vector *zoome
     s32 currentSlot = gCurrentSlot;
     scrollX = scrollX - (viewTransform->mCenterX << 12);
     scrollY = scrollY - (viewTransform->mCenterY << 12);
-    scrollX = func_ov000_020b8ca8_inline1(gZoom[currentSlot], scrollX);
+    scrollX = ComputeFixed12ProductForZoom(gZoom[currentSlot], scrollX);
     s32 zoomedX = scrollX + (viewTransform->mCenterX << 12);
     zoomedPoint->x = zoomedX;
-    scrollY = func_ov000_020b8ca8_inline1(gZoom[currentSlot], scrollY);
+    scrollY = ComputeFixed12ProductForZoom(gZoom[currentSlot], scrollY);
     scrollY += viewTransform->mCenterY << 12;
     zoomedPoint->y = scrollY;
 }
@@ -1277,9 +1277,8 @@ void TileMapView::CycleBg2HoldTileImages() {
     mShownHoldFrame = holdFrame;
     MIi_CpuCopy16(gBg2CharSourceBlock + ((u16) imageOffset + 16 << 6), charData + 0x180, 0x80);
     MIi_CpuCopy16(gBg2CharSourceBlock + ((u16) imageOffset + 16 << 6), charData + 0x880, 0x80);
-    func_ov000_020b807c_inline(gBg2CharSourceBlock + (func_ov000_020b807c_inline2(imageOffset) << 6), charData + 0x200,
-                               0x80);
-    MIi_CpuCopy16(gBg2CharSourceBlock + (func_ov000_020b807c_inline3(imageOffset) << 6), charData + 0x900, 0x80);
+    CopyBlockCpu16(gBg2CharSourceBlock + (GetBg2CharBlockIndexFirst(imageOffset) << 6), charData + 0x200, 0x80);
+    MIi_CpuCopy16(gBg2CharSourceBlock + (GetBg2CharBlockIndexSecond(imageOffset) << 6), charData + 0x900, 0x80);
 }
 
 void TileMapView::CycleBg2QuarterTileImages() {
@@ -3360,8 +3359,8 @@ void TileMapView::CopyTileRegion(u16 destX, u16 destY, u16 sourceX, u16 sourceY)
     }
     for (i = 0; i < 0x200; i += 16) {
         for (j = 0; j < 0xc0; j += 16) {
-            destCell = func_ov000_020b37e0_inline(this, destX + i, destY + j);
-            sourceCell = func_ov000_020b37e0_inline(this, sourceX + i, sourceY + j);
+            destCell = GetTilePageCell(this, destX + i, destY + j);
+            sourceCell = GetTilePageCell(this, sourceX + i, sourceY + j);
             *destCell = *sourceCell;
         }
     }
@@ -3802,7 +3801,7 @@ void TileMapView::UpdateScrollBounds(s32 xPosition, s32 yPosition, u32 slot, s32
     pointRecord.mRight = gSlotRectLeftRightFixed[slot][1] >> 12;
     pointRecord.mUnk_00.mY = yPosition << 12;
     e = 0x4000;
-    s32 verticalVelocity = func_020b2408_inline(slot)->y;
+    s32 verticalVelocity = GetSlotViewVelocity(slot)->y;
     if (verticalVelocity < 0) {
         e -= verticalVelocity;
     } else {
@@ -3822,7 +3821,7 @@ void TileMapView::UpdateScrollBounds(s32 xPosition, s32 yPosition, u32 slot, s32
     RefreshPointAttribute(&pointRecord);
     ApproachBottomScrollBound(&pointRecord, e, slot, loopUntilReached);
     f = 0x4000;
-    s32 horizontalVelocity = func_020b2408_inline(slot)->x;
+    s32 horizontalVelocity = GetSlotViewVelocity(slot)->x;
     if (horizontalVelocity < 0) {
         f -= horizontalVelocity;
     } else {
@@ -4115,13 +4114,13 @@ void TileMapView::ResetBg1LineScroll(s32 slot, u16 screenIndex) {
     if (gSecondBg1LineScrollBuffer == NULL) {
         gSecondBg1LineScrollBuffer = (u16 *) AllocBufferFromCurrentHeap(0x180);
     }
-    func_020b1d6c_inline(this, (s64) slot)->mUnk_42 = 0;
+    GetSlotViewForLineScroll(this, (s64) slot)->mUnk_42 = 0;
     if (gBg1LineScrollKinds[slot] == 1) {
-        func_020b1d6c_inline(this, slot)->mUnk_38 = 0x100;
-        func_020b1d6c_inline(this, slot)->mUnk_3a = 0;
-        func_020b1d6c_inline(this, slot)->mUnk_3c = 0x2500;
-        func_020b1d6c_inline(this, slot)->mUnk_40 = 0x600;
-        func_020b1d6c_inline(this, slot)->mUnk_44 = 0x200;
+        GetSlotViewForLineScroll(this, slot)->mUnk_38 = 0x100;
+        GetSlotViewForLineScroll(this, slot)->mUnk_3a = 0;
+        GetSlotViewForLineScroll(this, slot)->mUnk_3c = 0x2500;
+        GetSlotViewForLineScroll(this, slot)->mUnk_40 = 0x600;
+        GetSlotViewForLineScroll(this, slot)->mUnk_44 = 0x200;
     }
     for (i = 0; i < 4; i++) {
         mBg1LineOffsets[slot][i] = 0;
@@ -4145,7 +4144,7 @@ void TileMapView::ResetBg3LineScroll(s32 slot, u16 screenIndex) {
     if (gSecondBg3LineScrollBuffer == NULL) {
         gSecondBg3LineScrollBuffer = (s32 *) AllocBufferFromCurrentHeap(0x300);
     }
-    func_020b1d6c_inline(this, slot)->mUnk_62 = 0;
+    GetSlotViewForLineScroll(this, slot)->mUnk_62 = 0;
     for (i = 0; i < 4; i++) {
         mBg3LineOffsets[slot][i] = 0;
     }
@@ -4331,18 +4330,18 @@ void TileMapView::RefreshLineScrollBuffers(s32 slot) {
 }
 
 void TileMapView::ResetBgWaves(s32 slot) {
-    func_020b063c_inline(this, (s32) slot)->mUnk_38 = 0xe0;
-    func_020b063c_inline(this, slot)->mUnk_3a = 0;
-    func_020b063c_inline(this, slot)->mUnk_3c = 0x2000;
-    func_020b063c_inline(this, slot)->mUnk_40 = 0x700;
-    func_020b063c_inline(this, slot)->mUnk_42 = 0;
-    func_020b063c_inline(this, slot)->mUnk_44 = 0x200;
-    func_020b063c_inline(this, slot)->mUnk_58 = 0xe0;
-    func_020b063c_inline(this, slot)->mUnk_5a = 0;
-    func_020b063c_inline(this, slot)->mUnk_5c = 0x2000;
-    func_020b063c_inline(this, slot)->mUnk_60 = 0x700;
-    func_020b063c_inline(this, slot)->mUnk_62 = 0;
-    func_020b063c_inline(this, slot)->mUnk_64 = 0x200;
+    GetSlotViewForWaves(this, (s32) slot)->mUnk_38 = 0xe0;
+    GetSlotViewForWaves(this, slot)->mUnk_3a = 0;
+    GetSlotViewForWaves(this, slot)->mUnk_3c = 0x2000;
+    GetSlotViewForWaves(this, slot)->mUnk_40 = 0x700;
+    GetSlotViewForWaves(this, slot)->mUnk_42 = 0;
+    GetSlotViewForWaves(this, slot)->mUnk_44 = 0x200;
+    GetSlotViewForWaves(this, slot)->mUnk_58 = 0xe0;
+    GetSlotViewForWaves(this, slot)->mUnk_5a = 0;
+    GetSlotViewForWaves(this, slot)->mUnk_5c = 0x2000;
+    GetSlotViewForWaves(this, slot)->mUnk_60 = 0x700;
+    GetSlotViewForWaves(this, slot)->mUnk_62 = 0;
+    GetSlotViewForWaves(this, slot)->mUnk_64 = 0x200;
     gLineScrollBufferIndex = 1;
 }
 
@@ -6234,7 +6233,7 @@ void TileMapView::RefreshBgScrollPositions(s32 slotIndex) {
         }
     }
     gBgAffineMatrices[2] = &view[0].mMatrixTopLeft;
-    func_020ad270_inline(2, view->mCenterX, view->mCenterY);
+    SetBgAffineCenter(2, view->mCenterX, view->mCenterY);
     gBgScrollBaseX[2] = scrollPosition.mX;
     gBgScrollBaseY[2] = scrollPosition.mY;
     shakeOffset.mX >>= 1;
@@ -6255,7 +6254,7 @@ void TileMapView::RefreshBgScrollPositions(s32 slotIndex) {
     }
     ViewTransform *bg3View = &view[1];
     gBgAffineMatrices[3] = &bg3View->mMatrixTopLeft;
-    func_020ad270_inline(3, bg3View->mCenterX, bg3View->mCenterY);
+    SetBgAffineCenter(3, bg3View->mCenterX, bg3View->mCenterY);
     scrollPosition.mX = shakeOffset.mX + t;
     scrollPosition.mY = shakeOffset.mY + gVerticalScrolls[slotIndex].mBg3Scroll;
     gBgScrollBaseX[3] = scrollPosition.mX;

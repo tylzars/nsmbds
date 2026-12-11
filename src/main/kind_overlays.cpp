@@ -44,7 +44,7 @@ const s32 gOverlayIdTable[16][10] = {
 extern "C" u8 gEndFadeRequestBlocked = TRUE;
 extern "C" u8 gEndFadeLatch = TRUE;
 
-static inline BOOL func_0200e0f8_inline(void) {
+static inline BOOL IsWirelessStageOrStatusBitSet(void) {
     return (gCurrentStage != 0 && IsWirelessState8To10() != 0) || (gStatusBits & 0x2000) != 0;
 }
 
@@ -235,7 +235,7 @@ s32 LoadOverlaysForLowKind(s32 kindNumber) {
             }
         }
         TryLoadOverlayUnlessNone(overlayId);
-        if (func_0200e0f8_inline()) {
+        if (IsWirelessStageOrStatusBitSet()) {
             return 3;
         }
     }
@@ -266,7 +266,7 @@ s32 LoadOverlaysForHighKind(s32 kindNumber) {
             TryLoadOverlayUnlessNone((s32) SDK_OVERLAY_OV127_ID);
         }
         TryLoadOverlayUnlessNone(overlayId);
-        if (func_0200e0f8_inline()) {
+        if (IsWirelessStageOrStatusBitSet()) {
             return 3;
         }
     }

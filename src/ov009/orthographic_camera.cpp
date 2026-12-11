@@ -33,11 +33,11 @@ static inline Vec3 *func_ov009_020d3a94_inline(Vector *vector) {
     return vector;
 }
 
-static inline void func_ov009_020daaec_inline1(Vector &v) {
+static inline void NormalizeVector(Vector &v) {
     v.Normalize();
 }
 
-static inline void func_ov009_020daaec_inline2(s32 index, const Vector &v) {
+static inline void NormalizeAndStoreLightVectorCopy(s32 index, const Vector &v) {
     Vector x(v.x, v.y, v.z);
     NormalizeAndStoreLightVector(index, &x);
 }
@@ -58,9 +58,9 @@ s32 OrthographicCamera::TryInitOnCreate() {
     mRotation.mAngleY = 0;
     mRotation.mAngleZ = 0;
     Vector lightVector(0, -0x1000, -0x1000);
-    func_ov009_020daaec_inline1(lightVector);
+    NormalizeVector(lightVector);
     for (s32 i = 0; i < 4; i++) {
-        func_ov009_020daaec_inline2(i, lightVector);
+        NormalizeAndStoreLightVectorCopy(i, lightVector);
         gLightColors[i] = 0x7fff;
     }
     NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);
@@ -102,7 +102,7 @@ s32 OrthographicCamera::AdvanceOnExecute() {
     newCamPos.x = newCamPos.x + camTarget.x;
     newCamPos.y = newCamPos.y + camTarget.y;
     newCamPos.z = newCamPos.z + camTarget.z;
-    func_ov010_02105640_inline(mCamPos, newCamPos.x, newCamPos.y, newCamPos.z);
+    SetVectorComponents(mCamPos, newCamPos.x, newCamPos.y, newCamPos.z);
     return TRUE;
 }
 

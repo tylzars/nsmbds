@@ -406,7 +406,7 @@ void ReactiveObject::DefeatAndAddScore() {
             TryUnlinkObject(player, this);
         }
     }
-    func_ov000_020a0aac_inline(pos, centerOffset);
+    AddVectorInPlace(pos, centerOffset);
     CreateEmitters121And122At(pos);
     StartSoundId(SE_EMY_KAME_KERU, &pos);
     RequestEndAndAdjustEntry(1);

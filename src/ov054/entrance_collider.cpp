@@ -73,7 +73,7 @@ BOOL EntranceCollider::TryStartOnPlayerContact() {
             StartEntrance(mContactPlayer);
             return TRUE;
         }
-        BOOL v5 = func_ov054_02156274_inline2(contactSlotPlayer);
+        BOOL v5 = IsShootFlightCurrent(contactSlotPlayer);
         if (v5) {
             if (mTimerKind == 0) {
                 mTimer = 0x58;

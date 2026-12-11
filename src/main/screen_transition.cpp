@@ -9,7 +9,7 @@
 #include "code_01ffa438.h"
 #include "code_01ffc968.h"
 
-static inline BOOL func_02007e34_inline(u8 levelFlags) {
+static inline BOOL IsFadeInNotBusy(u8 levelFlags) {
     return (levelFlags & 1) == 0;
 }
 
@@ -62,7 +62,7 @@ BOOL ScreenTransition::StartFadeIn(s32 frames, s32 slot) {
             }
         }
     }
-    return func_02007e34_inline(*levelFlagsPtr) != 0;
+    return IsFadeInNotBusy(*levelFlagsPtr) != 0;
 }
 
 BOOL ScreenTransition::StartFadeOutBothSlots(s32 frames) {
@@ -74,7 +74,7 @@ BOOL ScreenTransition::StartFadeOutBothSlots(s32 frames) {
     return IsAnySlotNotFadingOut() != 0;
 }
 
-static inline BOOL func_02007cf8_inline(u8 levelFlags) {
+static inline BOOL IsFadeOutNotBusy(u8 levelFlags) {
     return (levelFlags & 8) == 0;
 }
 
@@ -107,7 +107,7 @@ BOOL ScreenTransition::StartFadeOut(s32 frames, s32 slot) {
             }
         }
     }
-    return func_02007cf8_inline(*levelFlagsPtr) != 0;
+    return IsFadeOutNotBusy(*levelFlagsPtr) != 0;
 }
 
 u32 ScreenTransition::IsAnySlotNotFadingIn() {

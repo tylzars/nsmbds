@@ -48,24 +48,24 @@
 #include "ov000/course_scene.h"
 #include "ov000/unk_types.h"
 
-static inline BOOL func_ov000_020a3310_inline(u8 connectionState) {
+static inline BOOL IsConnectionStateActiveNotState8(u8 connectionState) {
     return connectionState != 0 && connectionState != 9 && connectionState != 8;
 }
 
-static inline BOOL func_ov000_020a3b08_inline() {
+static inline BOOL IsConnectionActiveForInit() {
     return gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN;
 }
 
-static inline BOOL func_ov000_020a3b08_inline2() {
-    return func_ov000_020a3b08_inline() && gConnectionState != CONNECTION_STATE_NOP_HANDLER;
+static inline BOOL IsConnectionActiveNotState8ForInit() {
+    return IsConnectionActiveForInit() && gConnectionState != CONNECTION_STATE_NOP_HANDLER;
 }
 
-static inline BOOL func_ov000_020a1d3c_inline() {
+static inline BOOL IsConnectionActiveForPause() {
     return gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN;
 }
 
-static inline BOOL func_ov000_020a1d3c_inline2() {
-    return func_ov000_020a1d3c_inline() && gConnectionState != CONNECTION_STATE_NOP_HANDLER;
+static inline BOOL IsConnectionActiveNotState8ForPause() {
+    return IsConnectionActiveForPause() && gConnectionState != CONNECTION_STATE_NOP_HANDLER;
 }
 
 inline Vector::Vector() {}
@@ -194,13 +194,13 @@ s32 CourseScene::TryInitOnCreate() {
         if (!TryCreateFittedHeap(0x60, gProcessHeap)) {
             return 0;
         }
-        if (func_ov000_020a3b08_inline2()) {
+        if (IsConnectionActiveNotState8ForInit()) {
             SetOwnSyncBitWrapper(0);
         }
         gSoundRequestBlockFlags = 0;
         mWorkAreaReady = 1;
     }
-    if (func_ov000_020a3b08_inline2()) {
+    if (IsConnectionActiveNotState8ForInit()) {
         if (DoesAllHaveSyncBitWrapper(0) == 0) {
             return -1;
         }
@@ -649,7 +649,7 @@ void CourseScene::AdvancePauseMenuState() {
                     if (pressedBits & 1) {
                         StartSoundId(SE_SYS_DECIDE, NULL);
                         if (gMenuChoiceIndex == 0) {
-                            if (func_ov000_020a1d3c_inline2()) {
+                            if (IsConnectionActiveNotState8ForPause()) {
                                 if (IsMultiBootParentInactive()) {
                                     if (ConnectionMB_IsMultiBootChild() == 0) {
                                         gButtonLayouts[0] = gSaveCache.mSlotIndexBlock.mButtonLayout;

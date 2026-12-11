@@ -627,7 +627,7 @@ void DraggedActorScene::AdvanceRound() {
                     if (shotSpeed >= 0x8000) {
                         shotSpeed = 0x8000;
                     }
-                    func_ov000_020a8de8_inline(shotVelocity, mActor.mPos.mX - startColumn, mActor.mPos.mY - startRow);
+                    SetPlaneVectorXY(shotVelocity, mActor.mPos.mX - startColumn, mActor.mPos.mY - startRow);
                     if (shotVelocity.TryNormalize() != 0) {
                         shotVelocity.MultiplyInPlace(shotSpeed);
                     }

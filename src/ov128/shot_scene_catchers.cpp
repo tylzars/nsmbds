@@ -575,10 +575,10 @@ void ShotScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
             if (mNextShotTimer == 0) {
                 mNextShotTimer = 1;
             }
-            mThrownShots[shotIndex].mVelocityX = data_02080304_inline1(
-                data_02080304_inline3(mThrownShots[shotIndex].mAimAngle), mThrownShots[shotIndex].mSpeed);
-            mThrownShots[shotIndex].mVelocityY = data_02080304_inline1(
-                data_02080304_inline2(mThrownShots[shotIndex].mAimAngle), mThrownShots[shotIndex].mSpeed);
+            mThrownShots[shotIndex].mVelocityX = ComputeFixed12ProductForSineTable(
+                LookupCosine(mThrownShots[shotIndex].mAimAngle), mThrownShots[shotIndex].mSpeed);
+            mThrownShots[shotIndex].mVelocityY = ComputeFixed12ProductForSineTable(
+                LookupSine(mThrownShots[shotIndex].mAimAngle), mThrownShots[shotIndex].mSpeed);
             mThrownShots[shotIndex].mCounter = 0;
             mThrownShots[shotIndex].mAngleStep = mThrownShots[shotIndex].mVelocityX >> 2;
             if (rootZ >= 64) {

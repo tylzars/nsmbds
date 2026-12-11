@@ -282,22 +282,19 @@ void Goomba::ResolveEnemyContact(Collider *collider, ReactiveObject *other) {
     u8 facing = mFacing;
     if ((facing == 1 && halfOverlap > 0) || (facing == 0 && halfOverlap < 0)) {
         if (mHasWings == 1) {
-            if (func_ov010_020e0764_inline(&mCurrentFunc,
-                                           GetAdvanceReverseFlipSequenceFromResolveEnemyContactCheck()) == 0) {
+            if (IsGoombaFuncEqual(&mCurrentFunc, GetAdvanceReverseFlipSequenceFromResolveEnemyContactCheck()) == 0) {
                 SetCurrentFunc(GetAdvanceReverseFlipSequenceFromResolveEnemyContact(), 0);
             }
-        } else if (func_ov010_020e0764_inline(&mCurrentFunc,
-                                              GetAdvanceStopFlipSequenceFromResolveEnemyContactCheck()) == 0 &&
-                   func_ov010_020e0764_inline(&mCurrentFunc, GetAdvanceSpinFallFromResolveEnemyContactCheck()) == 0 &&
-                   func_ov010_020e0764_inline(&mCurrentFunc,
-                                              GetAdvanceRemoveAfterTimerFromResolveEnemyContactCheck()) == 0) {
+        } else if (IsGoombaFuncEqual(&mCurrentFunc, GetAdvanceStopFlipSequenceFromResolveEnemyContactCheck()) == 0 &&
+                   IsGoombaFuncEqual(&mCurrentFunc, GetAdvanceSpinFallFromResolveEnemyContactCheck()) == 0 &&
+                   IsGoombaFuncEqual(&mCurrentFunc, GetAdvanceRemoveAfterTimerFromResolveEnemyContactCheck()) == 0) {
             SetCurrentFunc(GetAdvanceStopFlipSequenceFromResolveEnemyContact(), 0);
         }
     }
 }
 
 void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other) {
-    if (func_ov010_020e0764_inline(&mCurrentFunc, GetAdvanceRemoveAfterTimerFromResolveContactWithPlayerCheck()) != 0) {
+    if (IsGoombaFuncEqual(&mCurrentFunc, GetAdvanceRemoveAfterTimerFromResolveContactWithPlayerCheck()) != 0) {
         return;
     }
     s32 stompJumpSpeed = 0x480;
@@ -344,8 +341,8 @@ void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
         if (mFacing == contactSide) {
             return;
         }
-        if (func_ov010_020e0764_inline(
-                &mCurrentFunc, GetAdvanceStopFlipSequenceFromResolveContactWithPlayerBlueShellSlideCheck()) != 0) {
+        if (IsGoombaFuncEqual(&mCurrentFunc,
+                              GetAdvanceStopFlipSequenceFromResolveContactWithPlayerBlueShellSlideCheck()) != 0) {
             return;
         }
         SetCurrentFunc(GetAdvanceStopFlipSequenceFromResolveContactWithPlayerBlueShellSlide(), 0);
@@ -359,14 +356,14 @@ void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
         mReflectTimer = 2;
     }
     if (mHasWings == 1) {
-        if (func_ov010_020e0764_inline(
-                &mCurrentFunc, GetAdvanceReverseFlipSequenceFromResolveContactWithPlayerReflectWingsCheck()) != 0) {
+        if (IsGoombaFuncEqual(&mCurrentFunc,
+                              GetAdvanceReverseFlipSequenceFromResolveContactWithPlayerReflectWingsCheck()) != 0) {
             SetCurrentFunc(GetAdvanceFacingMoveFromResolveContactWithPlayerReflectWings(), 0);
         }
         mVelocity.x = gVelocityXByDirection[mFacing];
     } else {
-        if (func_ov010_020e0764_inline(&mCurrentFunc,
-                                       GetAdvanceStopFlipSequenceFromResolveContactWithPlayerReflectCheck()) != 0) {
+        if (IsGoombaFuncEqual(&mCurrentFunc, GetAdvanceStopFlipSequenceFromResolveContactWithPlayerReflectCheck()) !=
+            0) {
             SetCurrentFunc(GetAdvanceDefaultMoveFromResolveContactWithPlayerReflect(), 0);
             mDrawIndex = mSequenceIndex;
         }
@@ -386,7 +383,7 @@ void Goomba::ReactToStomp() {
 }
 
 void Goomba::NudgeUpLight() {
-    if (func_ov010_020e0764_inline(&mCurrentFunc, GetAdvanceSpinFallFromNudgeUpLight()) == 0) {
+    if (IsGoombaFuncEqual(&mCurrentFunc, GetAdvanceSpinFallFromNudgeUpLight()) == 0) {
         mVelocity.y = 0x2000;
     }
 }
@@ -707,8 +704,7 @@ BOOL Goomba::AdvanceFacingMove(s32 funcArgument) {
             mVelocity.y = -0x1000;
         }
         if ((contactBits & 4) != 0) {
-            if (func_ov010_020e0764_inline(&mCurrentFunc,
-                                           GetAdvanceFacingMoveFromAdvanceFacingMoveTileContactCheck()) != 0) {
+            if (IsGoombaFuncEqual(&mCurrentFunc, GetAdvanceFacingMoveFromAdvanceFacingMoveTileContactCheck()) != 0) {
                 SetCurrentFunc(GetAdvanceReverseFlipSequenceFromAdvanceFacingMoveTileContact(), 0);
             }
         }
@@ -904,7 +900,7 @@ s32 Goomba::DrawObject() {
         drawFlags = 1;
     }
     u8 extraDrawFlags;
-    if (func_ov010_020e0764_inline(&mCurrentFunc, GetAdvanceToTargetFromDrawObject()) != 0 && mDefeated == 0) {
+    if (IsGoombaFuncEqual(&mCurrentFunc, GetAdvanceToTargetFromDrawObject()) != 0 && mDefeated == 0) {
         extraDrawFlags = 0x20;
     } else {
         extraDrawFlags = ComputeStateDrawFlags(0);

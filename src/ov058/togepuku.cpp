@@ -203,7 +203,7 @@ void Togepuku::AddRippleEmittersSoundOnCrossing() {
         (mPos.y < surfaceHeight && prevSurfaceHeight <= mPrevPos.y)) {
         AddSurfaceRipple(mPos.x, 2);
         Vector emitterPos;
-        func_ov010_02105640_inline(emitterPos, mPos.x, surfaceHeight, mPos.z);
+        SetVectorComponents(emitterPos, mPos.x, surfaceHeight, mPos.z);
         CreateEmitterAt(0x10e, &emitterPos);
         CreateEmitterAt(0x10f, &emitterPos);
         CreateEmitterAt(0x113, &emitterPos);

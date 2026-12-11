@@ -42,7 +42,7 @@ s32 ComputeLength(const PlaneVector &vector);
 PlaneVector ComputeDivided(PlaneVector &vector, s32 denom);
 PlaneVector ComputeSum(PlaneVector &vector, s32 *addend);
 
-inline void func_ov000_020a8de8_inline(PlaneVector &vector, s32 x, s32 y) {
+inline void SetPlaneVectorXY(PlaneVector &vector, s32 x, s32 y) {
     vector.mX = x;
     vector.mY = y;
 }

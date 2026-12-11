@@ -739,7 +739,7 @@
   each call with `add r3, sp, #n` -> the parameter is a pointer, not an s32 that gets a cast
   (WorldMap::func_v0, WorldMapScene::DrawEntries).
 - Two tables four bytes apart, both indexed with the stride of one class -> two members of one array of that class; use
-  its setter, `gBoxScales[a].func_ov000_020a8de8_inline(x, y)`, the whole expression written as both arguments
+  its setter, `gBoxScales[a].SetPlaneVectorXY(x, y)`, the whole expression written as both arguments
   (SetSlotPowerAndStartBoxState, LoadSubScreenGraphics, SetSlotPositionAndCopyFlag).
 - Two byte tables one byte apart, indexed with `x * 2` -> an array of a two-byte struct indexed with `x`; the plain
   element type differs in registers from the `x * 2` form (AdvanceWave).
@@ -908,7 +908,7 @@
   table values loaded before both -> the two values are a pair object (`T w(x, y); *p = w;`), its members added
   afterwards; a scaled sine and cosine kept through a loop too; loop ends and the table values in locals of their own
   (TipCurveStrip::AdvanceZigzag, StalkStrip::RefreshStripPoints).
-- A 2x2 matrix from an angle and a scale: both products, then four stores -> `data_02080304_inline4` of
+- A 2x2 matrix from an angle and a scale: both products, then four stores -> `WriteScaledRotationMatrix` of
   `autoload_2/data_02080304.h`: the sine and cosine read in `s32` inlines of a `u16` angle and **all four** members
   written as products (`o[2]` a negated product, not `-o[1]`); the repeated products are merged. Set the values that the
   next call takes (index, x, y) in locals before it (MultiDropBinScene::DrawSpinner,

@@ -32,7 +32,7 @@ s32 Vector::ApproachTarget(Vector *target, s32 fraction, s32 maxLength, s32 minL
 
     if (IsNotEqualTo((Vec3 *) &target->x)) {
         offset = ComputeVectorDifference(*this, *target);
-        s32 distance = func_02043e30_inline(offset);
+        s32 distance = ComputeVectorLength(offset);
         if (distance < minLength) {
             x = target->x;
             y = target->y;

@@ -2033,8 +2033,8 @@ void MultiBallScene::ResolvePlayerContacts() {
                             PlaneVector offset;
                             MultiBall *pairSecondPtr = mPlayers[otherIndex];
                             MultiBall *firstBallPtr = mPlayers[i];
-                            func_ov000_020a8de8_inline(offset, firstBallPtr->mPos.mX - pairSecondPtr->mPos.mX,
-                                                       firstBallPtr->mPos.mY - pairSecondPtr->mPos.mY);
+                            SetPlaneVectorXY(offset, firstBallPtr->mPos.mX - pairSecondPtr->mPos.mX,
+                                             firstBallPtr->mPos.mY - pairSecondPtr->mPos.mY);
                             if (ComputeLengthSquared(offset) < firstReachSquared + secondReachSquared) {
                                 PlaneVector firstVelocity;
                                 PlaneVector secondVelocity;

@@ -51,7 +51,7 @@ char gEntryTableTextKino2[] = "KINO2";
 char gEntryTableTextKino3[] = "KINO3";
 char gEntryTableTextEntry[] = "ENTRY";
 
-static inline u32 func_ov002_020cc514_inline(void) {
+static inline u32 GetFirstRepeatBits(void) {
     return (gRepeatBits)[0];
 }
 
@@ -90,7 +90,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
         mUnk_1d8 = 1;
         return;
     }
-    u32 repeatBits = func_ov002_020cc514_inline();
+    u32 repeatBits = GetFirstRepeatBits();
     if ((repeatBits & 0x80) != 0) {
         mSelectedRow++;
         if (mSelectedRow >= 16) {
@@ -111,7 +111,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
     }
     switch (mSelectedRow) {
         case ENTRY_MENU_PROCESS_ROW_GROUP: {
-            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            u32 rowRepeatBits = GetFirstRepeatBits();
             if ((rowRepeatBits & 0x10) != 0) {
                 mGroupIndex++;
                 if (mGroupIndex >= 10) {
@@ -144,7 +144,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case ENTRY_MENU_PROCESS_ROW_SUBGROUP: {
-            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            u32 rowRepeatBits = GetFirstRepeatBits();
             if ((rowRepeatBits & 0x10) != 0) {
                 mSubgroupIndex++;
                 if (mSubgroupIndex >= GetSubgroupCount(mGroupIndex)) {
@@ -175,7 +175,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case ENTRY_MENU_PROCESS_ROW_ITEM: {
-            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            u32 rowRepeatBits = GetFirstRepeatBits();
             if ((rowRepeatBits & 0x10) != 0) {
                 u32 downBits = data_02087650[inputIndex].mDownBits;
                 if ((downBits & 0x200) != 0 || (downBits & 0x100) != 0) {
@@ -204,7 +204,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
         }
         case ENTRY_MENU_PROCESS_ROW_SUBITEM: {
             u32 flatItemIndex = ComputeFlatItemIndex(mGroupIndex, mSubgroupIndex, mItemIndex);
-            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            u32 rowRepeatBits = GetFirstRepeatBits();
             if ((rowRepeatBits & 0x10) != 0) {
                 mSubitemIndex++;
                 if (mSubitemIndex >= mSubitemLimits[flatItemIndex]) {
@@ -219,7 +219,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case ENTRY_MENU_PROCESS_ROW_CHOICE: {
-            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            u32 rowRepeatBits = GetFirstRepeatBits();
             if ((rowRepeatBits & 0x10) != 0) {
                 mChoiceIndex++;
                 if (mChoiceIndex > 2) {
@@ -234,7 +234,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case ENTRY_MENU_PROCESS_ROW_SLOT_SETUP: {
-            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            u32 rowRepeatBits = GetFirstRepeatBits();
             if ((rowRepeatBits & 0x10) != 0) {
                 if (++gSlotSetupIndex > 3) {
                     gSlotSetupIndex = 0;
@@ -247,7 +247,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case ENTRY_MENU_PROCESS_ROW_SLOT_POWER: {
-            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            u32 rowRepeatBits = GetFirstRepeatBits();
             if ((rowRepeatBits & 0x10) != 0) {
                 if (++gSlotPowerSetting > 5) {
                     gSlotPowerSetting = 0;
@@ -260,7 +260,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case ENTRY_MENU_PROCESS_ROW_KEY_SETTING: {
-            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            u32 rowRepeatBits = GetFirstRepeatBits();
             if ((rowRepeatBits & 0x10) != 0) {
                 mKeySetting++;
                 if (mKeySetting >= 5) {
@@ -276,7 +276,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case ENTRY_MENU_PROCESS_ROW_CYCLE_VALUE: {
-            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            u32 rowRepeatBits = GetFirstRepeatBits();
             if ((rowRepeatBits & 0x10) != 0) {
                 mUnk_214++;
                 if (mUnk_214 >= 0x70) {
@@ -290,7 +290,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
                 }
                 gEntryMenuCycleValue = mUnk_214;
             }
-            rowRepeatBits = func_ov002_020cc514_inline();
+            rowRepeatBits = GetFirstRepeatBits();
             if ((rowRepeatBits & 0x100) != 0) {
                 mUnk_214 += 0x80;
                 gEntryMenuCycleValue = mUnk_214;
@@ -302,14 +302,14 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case 8: {
-            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            u32 rowRepeatBits = GetFirstRepeatBits();
             if ((rowRepeatBits & 0x10) != 0 || (rowRepeatBits & 0x20) != 0) {
                 mUnk_210 ^= 1;
             }
             break;
         }
         case ENTRY_MENU_PROCESS_ROW_BUTTON_LAYOUT: {
-            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            u32 rowRepeatBits = GetFirstRepeatBits();
             if ((rowRepeatBits & 0x10) != 0 || (rowRepeatBits & 0x20) != 0) {
                 mButtonLayout ^= 1;
             }
@@ -317,7 +317,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case ENTRY_MENU_PROCESS_ROW_LIVES: {
-            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            u32 rowRepeatBits = GetFirstRepeatBits();
             if ((rowRepeatBits & 0x10) != 0) {
                 u32 downBits = data_02087650[inputIndex].mDownBits;
                 if ((downBits & 0x200) != 0 || (downBits & 0x100) != 0) {
@@ -349,7 +349,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case ENTRY_MENU_PROCESS_ROW_STUCK_WATCH: {
-            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            u32 rowRepeatBits = GetFirstRepeatBits();
             if ((rowRepeatBits & 0x10) != 0) {
                 mStuckWatchSetting++;
                 if (mStuckWatchSetting >= 3) {
@@ -364,14 +364,14 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case 13: {
-            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            u32 rowRepeatBits = GetFirstRepeatBits();
             if ((rowRepeatBits & 0x10) != 0 || (rowRepeatBits & 0x20) != 0) {
                 mUnk_224 ^= 1;
             }
             break;
         }
         case 14: {
-            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            u32 rowRepeatBits = GetFirstRepeatBits();
             if ((rowRepeatBits & 0x10) != 0) {
                 mUnk_228++;
                 if (mUnk_228 >= 3) {
@@ -386,7 +386,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             break;
         }
         case ENTRY_MENU_PROCESS_ROW_ROAMING_ENTRIES: {
-            u32 rowRepeatBits = func_ov002_020cc514_inline();
+            u32 rowRepeatBits = GetFirstRepeatBits();
             if ((rowRepeatBits & 0x10) != 0) {
                 mRoamingEntriesSetting++;
                 if (mRoamingEntriesSetting >= 3) {

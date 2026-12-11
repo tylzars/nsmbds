@@ -11,7 +11,7 @@
 
 inline Vector::Vector() {}
 
-static inline BOOL func_ov000_020ac288_inline(SlotPlayer *slotPlayer) {
+static inline BOOL HasSlotPlayerGroupForOwnerPlayer(SlotPlayer *slotPlayer) {
     return slotPlayer->mGroup == 1;
 }
 
@@ -21,7 +21,7 @@ static inline BOOL func_ov000_020ac288_inline2(SlotPlayer *slotPlayer, SlotPlaye
 
 static inline BOOL func_ov000_020ac288_inline3(SlotPlayer *slotPlayer);
 
-static inline BOOL func_ov000_020ab18c_inline(ReactiveObject *reactiveObject) {
+static inline BOOL HasSlotPlayerGroup(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
@@ -58,7 +58,7 @@ u32 TileContact::FindUndersideContacts(u32 requestFlags, s32 wrapOffset) {
         return 0;
     }
     SlotPlayer *ownerPlayer = (SlotPlayer *) mOwner;
-    if (ownerPlayer != NULL && func_ov000_020ac288_inline(ownerPlayer)) {
+    if (ownerPlayer != NULL && HasSlotPlayerGroupForOwnerPlayer(ownerPlayer)) {
         if (func_ov000_020ac288_inline3(ownerPlayer)) {
             Vector sideOffset;
             if (TryGetSideBounds(&sideOffset, 0)) {
@@ -716,8 +716,7 @@ void Bounds::OffsetMembersByOwnerDelta() {
             shiftsX = FALSE;
         } else {
             owner = attachedContact->mOwner;
-            if (owner != NULL && func_ov000_020ab18c_inline(owner) && deltaX != 0 &&
-                (deltaX < 0 ? -deltaX : deltaX) <= 0x800) {
+            if (owner != NULL && HasSlotPlayerGroup(owner) && deltaX != 0 && (deltaX < 0 ? -deltaX : deltaX) <= 0x800) {
                 if (((SlotPlayerState *) owner)->IsRightKeyDown() != 0 &&
                     (owner->mMainTileContact.mContactFlags & TILE_CONTACT_SIDE_RIGHT_MASK) && deltaX < 0) {
                     shiftsX = FALSE;

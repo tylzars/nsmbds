@@ -427,7 +427,7 @@ s32 JumpStep::TryInitOnCreate() {
     mCollider.mParams.mHalfWidth = mColliderHalfWidth;
     mCollider.mParams.mHalfHeight = mColliderHalfHeight;
     mCollider.AddToColliderList();
-    func_ov010_02105640_inline(mCenterOffset, mColliderOffsetX, mColliderOffsetY, 0);
+    SetVectorComponents(mCenterOffset, mColliderOffsetX, mColliderOffsetY, 0);
     mCompressTimer = 0;
     mCatchTimer = 0;
     mWasJumpHeld[0] = 0;

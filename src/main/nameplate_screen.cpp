@@ -23,7 +23,7 @@
 #include "code_02066e98.h"
 #include "code_02067258.h"
 
-static inline BOOL func_0202509c_inline(void) {
+static inline BOOL IsConnectionLevelTwo(void) {
     return gConnectionLevel == 2;
 }
 
@@ -160,7 +160,7 @@ s32 NameplateScreen::AdvanceOnExecute() {
     }
     switch (mState) {
         case NAMEPLATE_SCREEN_STATE_LOAD_OVERLAYS:
-            if (func_0202509c_inline()) {
+            if (IsConnectionLevelTwo()) {
                 RunOrQueueCallbackWithStage(LoadOverlaysAndSetMenuLevel, 0, 90, 2);
                 mState = NAMEPLATE_SCREEN_STATE_UNTIL_QUEUED_CALLBACK_DONE;
             } else {

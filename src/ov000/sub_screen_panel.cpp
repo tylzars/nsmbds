@@ -240,27 +240,27 @@ static inline BOOL func_020bd6b4_inline1(void) {
     return gLinkSessionKind ? TRUE : FALSE;
 }
 
-static inline BOOL func_020bd6b4_inline3(void) {
+static inline BOOL IsCourseBannerFlagsClear(void) {
     return gCourseGateFlags == 0;
 }
 
-static inline s32 func_020bd6b4_inline2(void) {
+static inline s32 GetLoopSlotCount(void) {
     return func_020bd6b4_inline1() ? 2 : 1;
 }
 
-static inline BOOL func_020bec0c_inline1(void) {
+static inline BOOL IsLinkSessionForPanelDraw(void) {
     return gLinkSessionKind ? TRUE : FALSE;
 }
 
-static inline u32 func_ov000_020bf530_inline(void) {
+static inline u32 GetWrapMask(void) {
     return gWrapMask;
 }
 
-static inline BOOL func_020c01f4_inline1(s32 slot) {
+static inline BOOL IsTouchDownChangedAtSlot(s32 slot) {
     return gTouchDown[slot] != 0 && gTouchChanged[slot] != 0;
 }
 
-static inline BOOL func_020c03c8_inline1(void) {
+static inline BOOL IsLinkSessionForSlotPanel(void) {
     return gLinkSessionKind ? TRUE : FALSE;
 }
 
@@ -333,7 +333,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 slot) {
     randomValue = AdvanceRandomAndSetCaller();
     randomValue = ((randomValue & 0x7fff) * 90) >> 15;
     gBoxStateTimers[slot] = randomValue;
-    func_ov000_020a8de8_inline(gBoxScales[slot], 0x1000, 0x1000);
+    SetPlaneVectorXY(gBoxScales[slot], 0x1000, 0x1000);
     gBoxAngles[slot] = 0;
     mHintTimer[slot] = 0;
     gBoxYOffsets[slot] = 0;
@@ -398,7 +398,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 slot) {
     s32 v5;
     BOOL isLinkSession;
 
-    if (!func_020c03c8_inline1()) {
+    if (!IsLinkSessionForSlotPanel()) {
         WriteDecimalDigitTiles(gScoreDigitEntries, gDecimalDigitEntryLists, GetScore(slot), 8, 1);
         WriteDecimalDigitTiles(gLivesDigitEntriesByCharacter[gCharacterIndex], gDecimalDigitEntryLists,
                                GetSlotLivesRemaining(slot), 2, 3);
@@ -431,11 +431,11 @@ void SubScreenPanel::RefreshSlotPanel(s32 slot) {
     }
     UploadSubObjPalettes(this);
     CycleSubBg1ScreenAndPalette();
-    if (func_020c01f4_inline1(slot) == 0) {
+    if (IsTouchDownChangedAtSlot(slot) == 0) {
         return;
     }
     v5 = RectTableFindContaining(gRectTables[1], gTouchX[slot], gTouchY[slot]);
-    isLinkSession = func_020c03c8_inline1();
+    isLinkSession = IsLinkSessionForSlotPanel();
     if (isLinkSession == 0 && v5 != 0) {
         return;
     }
@@ -444,7 +444,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 slot) {
     }
     slotPlayer = GetObjectBySlot(slot);
     if (IsBoxActive(slot) == 0 || slotPlayer->func_v64() == 0) {
-        if (func_020c01f4_inline1(slot) == 0) {
+        if (IsTouchDownChangedAtSlot(slot) == 0) {
             return;
         }
         if (((reg_GX_POWCNT & 0x8000) >> 15) != 1) {
@@ -453,7 +453,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 slot) {
         if ((gCourseEndFlags & COURSE_END_SLOT0_BIT) != 0) {
             return;
         }
-        if (func_020c03c8_inline1()) {
+        if (IsLinkSessionForSlotPanel()) {
             if (slot != gOwnParticipantIndex) {
                 return;
             }
@@ -518,7 +518,7 @@ void SubScreenPanel::StartIfTouchedOrPressed(s32 slot) {
     if (slot != gCurrentSlot) {
         return;
     }
-    if (func_020c01f4_inline1(0)) {
+    if (IsTouchDownChangedAtSlot(0)) {
         if (RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]) == 1) {
             touchedOrPressed = 1;
         }
@@ -587,8 +587,7 @@ void SetSlotPowerAndStartBoxState(s32 slot, u32 storedPower) {
     SetSlotStoredPower(slot, storedPower);
     gBoxStateTimers[slot] = 15;
     gBoxStates[slot] = 8;
-    func_ov000_020a8de8_inline(gBoxScales[slot], 0x1333 - gBoxStateTimers[slot] * 0x133,
-                               0x1333 - gBoxStateTimers[slot] * 0x133);
+    SetPlaneVectorXY(gBoxScales[slot], 0x1333 - gBoxStateTimers[slot] * 0x133, 0x1333 - gBoxStateTimers[slot] * 0x133);
     gBoxAngles[slot] = 0;
     gBoxYOffsets[slot] = 0;
     if (slot == gCurrentSlot) {
@@ -617,7 +616,7 @@ void SubScreenPanel::DrawByButtonState(s32 slot) {
 }
 
 void SubScreenPanel::DrawPanelOrBoxAndProgressBar(s32 slot) {
-    if (!func_020bec0c_inline1()) {
+    if (!IsLinkSessionForPanelDraw()) {
         DrawPanel(slot);
         return;
     }
@@ -842,7 +841,7 @@ void SubScreenPanel::CreateObjectAndResetBox(s32 slot) {
     Vector createPos(0, 0, 0);
     s32 scaleY;
     u32 boxScaleY;
-    createPos.x = mCreateX[slot] & func_ov000_020bf530_inline();
+    createPos.x = mCreateX[slot] & GetWrapMask();
     createPos.y = mCreateY[slot];
     CreateWithStartValues(mCreateKind[slot], mCreateParam[slot], &createPos, NULL, NULL, NULL);
     SetSlotStoredPower(slot, 0);
@@ -1315,7 +1314,7 @@ void SubScreenPanel::LoadSubBg3Screen() {
 
 u32 SubScreenPanel::IsBoxActive(s32 slot) {
     if (gCurrentKind == 3 && (u8) (gSlotFlags[slot] & 1) != 0 || (reg_GX_POWCNT & 0x8000) >> 15 == 0 ||
-        !func_020bd6b4_inline1() && !func_020bd6b4_inline3() || (gCourseEndFlags & COURSE_END_SLOT0_BIT) != 0 ||
+        !func_020bd6b4_inline1() && !IsCourseBannerFlagsClear() || (gCourseEndFlags & COURSE_END_SLOT0_BIT) != 0 ||
         (gSceneStateFlags & 0x20) != 0 || gIsChorotankIntroActive != 0 || GetSlotStoredPower(slot) == 0) {
         return 0;
     }

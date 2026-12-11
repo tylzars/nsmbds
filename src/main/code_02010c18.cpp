@@ -17,12 +17,12 @@
 
 extern "C" u16 gExchangeHandlerMask = 1;
 
-static inline BOOL func_02011058_inline2() {
+static inline BOOL IsConnectionActive() {
     return gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN;
 }
 
-static inline BOOL func_02011058_inline() {
-    return func_02011058_inline2() && gConnectionState != CONNECTION_STATE_NOP_HANDLER;
+static inline BOOL IsConnectionActiveNotState8() {
+    return IsConnectionActive() && gConnectionState != CONNECTION_STATE_NOP_HANDLER;
 }
 
 void ResetHeapAndLoadFixedSeqs(void) {
@@ -270,7 +270,7 @@ BOOL DoesEveryParticipantHavePayloadBits(u32 byteIndex, u32 mask) {
     u32 isConnected;
     u32 isModeTwo;
 
-    isConnected = func_02011058_inline();
+    isConnected = IsConnectionActiveNotState8();
     if (isConnected) {
         isModeTwo = gConnectionLevel == 2 ? 1 : 0;
         if (!isModeTwo) {
@@ -304,7 +304,7 @@ BOOL AdvanceRandomSeedSync(void) {
     u32 thirdByte;
     u32 fourthByte;
 
-    isConnected = func_02011058_inline();
+    isConnected = IsConnectionActiveNotState8();
     if (!isConnected) {
         gRandomSeedSyncState = 0;
         return TRUE;

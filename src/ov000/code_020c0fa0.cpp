@@ -30,15 +30,15 @@ s32 gThirdRowOffset;
 s32 gThirdRowExtraOffsetY;
 s32 gSecondRowExtraOffsetX;
 
-static inline u32 func_020c14e0_inline1(void) {
+static inline u32 GetSubDisplayControlBits(void) {
     return (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
 }
 
-static inline void func_020c14e0_inline2(u32 displayControlBits) {
+static inline void SetSubDisplayControlBits(u32 displayControlBits) {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (displayControlBits << 8);
 }
 
-static inline BOOL func_020c18f0_inline1(void) {
+static inline BOOL IsTouchDownChanged(void) {
     return gTouchDown[0] != 0 && gTouchChanged[0] != 0;
 }
 
@@ -61,9 +61,9 @@ void AdvanceScrollGrowHideBgsSetOffsets(void) {
         return;
     }
     if (gCurrentKind == 9) {
-        func_020c14e0_inline2(func_020c14e0_inline1() & ~7);
+        SetSubDisplayControlBits(GetSubDisplayControlBits() & ~7);
     } else {
-        func_020c14e0_inline2(func_020c14e0_inline1() & ~6);
+        SetSubDisplayControlBits(GetSubDisplayControlBits() & ~6);
     }
     gScrollProgress = 15;
     gSecondRowExtraOffsetX = 80;
@@ -98,7 +98,7 @@ void AdvanceSelectionInput(void) {
     u32 selectedRow;
 
     RefreshTouchState();
-    if (func_020c18f0_inline1() && ((reg_GX_POWCNT & 0x8000) >> 15) == 1) {
+    if (IsTouchDownChanged() && ((reg_GX_POWCNT & 0x8000) >> 15) == 1) {
         switch (RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0])) {
             case 0:
             case 3:
@@ -281,9 +281,9 @@ void InitSelectionRows(void) {
 void UploadGameShowBgsStartShrink(void) {
     Upload1PGameInSubObjGraphics();
     if ((gSceneStateFlags & 0x20) != 0 || gNodeKind == 16) {
-        func_020c14e0_inline2(func_020c14e0_inline1() | 4);
+        SetSubDisplayControlBits(GetSubDisplayControlBits() | 4);
     } else {
-        func_020c14e0_inline2(func_020c14e0_inline1() | 6);
+        SetSubDisplayControlBits(GetSubDisplayControlBits() | 6);
     }
     gScrollProgress = 12;
     gSelectionScreenState = 10;
@@ -291,7 +291,7 @@ void UploadGameShowBgsStartShrink(void) {
 
 void UploadShowBgsStartShrink(void) {
     UploadSubObjGraphicsAndPalette();
-    func_020c14e0_inline2(func_020c14e0_inline1() | 7);
+    SetSubDisplayControlBits(GetSubDisplayControlBits() | 7);
     gScrollProgress = 12;
     gSelectionScreenState = 10;
 }

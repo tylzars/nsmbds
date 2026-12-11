@@ -52,7 +52,7 @@ inline ProcessVoidS32ArgFn Process::ProcessDeleteResultFunc() {
     return &Process::ProcessDeleteResult;
 }
 
-static inline s32 func_0204ccec_inline(Process *process, Heap *heap) {
+static inline s32 TryCreateModelsOrLocateTextureInHeap(Process *process, Heap *heap) {
     s32 createResult;
     Heap *previousHeap;
     u32 heapStartBit = heap->mStart & 0x10;
@@ -71,7 +71,7 @@ static inline s32 func_0204ccec_inline(Process *process, Heap *heap) {
     return createResult;
 }
 
-static inline void func_0204d2ac_inline(ObjectPriorityLink *priorityLink, u16 priority) {
+static inline void SetListAndNextPriority(ObjectPriorityLink *priorityLink, u16 priority) {
     ObjectPriorityLink *b = priorityLink;
     b->mListPriority = priority;
     b->mNextPriority = priority;
@@ -89,8 +89,8 @@ Process::Process() : mLinks(this) {
     AddTreeLinkAsLastChildOrRoot(&gConnectTree, &mLinks, gPendingParentLinks);
     AddObjectLinkToFront(&gObjectIdLists[mLinks.ComputeIdListIndex()], &mLinks.mIdLink);
     kindRecord = gKindRecordsByNumber[mKindNumber];
-    func_0204d2ac_inline(&mLinks.mFirstPriorityLink, kindRecord->mKind.mFirstPriority);
-    func_0204d2ac_inline(&mLinks.mSecondPriorityLink, kindRecord->mKind.mSecondPriority);
+    SetListAndNextPriority(&mLinks.mFirstPriorityLink, kindRecord->mKind.mFirstPriority);
+    SetListAndNextPriority(&mLinks.mSecondPriorityLink, kindRecord->mKind.mSecondPriority);
     parent = GetParent();
     if (parent != NULL) {
         if ((parent->mGateBlockFlags & PROCESS_FLAG_BLOCK_CHILD_EXECUTE) ||
@@ -293,7 +293,7 @@ BOOL Process::TryCreateExactHeap(u32 size, Heap *parentHeap) {
     if (size != 0) {
         newHeap = CreateFrameHeapEx(size, parentHeap, 32);
         if (newHeap != NULL) {
-            hookResult = func_0204ccec_inline(this, newHeap);
+            hookResult = TryCreateModelsOrLocateTextureInHeap(this, newHeap);
             GetHeapAllocatableSizeWordAligned(newHeap);
             if (hookResult == 0) {
                 DeleteHeap(newHeap);

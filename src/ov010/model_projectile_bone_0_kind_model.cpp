@@ -11,7 +11,7 @@ static inline Vec3 *func_ov010_020e8168_inline(Vector *vector) {
     return vector;
 }
 
-static inline BOOL func_ov010_020e8410_inline(SlotPlayer *slotPlayer) {
+static inline BOOL IsPlayerPowerGiant(SlotPlayer *slotPlayer) {
     return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
@@ -107,7 +107,7 @@ BOOL ModelProjectile::ApplyFifthKindContact() {
     if ((collider->RecordContactsAtPosition(&mPos, &gFifthKindColliderParams, 0, 0) & 1) != 0) {
         SlotPlayer *object = GetContactSlotPlayer(collider);
         if (object != NULL) {
-            if (!func_ov010_020e8410_inline(object)) {
+            if (!IsPlayerPowerGiant(object)) {
                 if (GetBlueShellSlideKind(object) == 1) {
                     StartSoundId(SE_OBJ_HONE_HIT_KOURA, &mPos);
                     return 2;

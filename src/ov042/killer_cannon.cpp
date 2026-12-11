@@ -350,8 +350,8 @@ BOOL KillerCannon::AdvanceDefeatedFlightState() {
         if (mMiddlePartVelocity.y <= -0x4000) {
             mMiddlePartVelocity.y = -0x4000;
         }
-        func_ov000_020a0aac_inline(mTopPartPos, mTopPartVelocity);
-        func_ov000_020a0aac_inline(mMiddlePartPos, mMiddlePartVelocity);
+        AddVectorInPlace(mTopPartPos, mTopPartVelocity);
+        AddVectorInPlace(mMiddlePartPos, mMiddlePartVelocity);
         mPos.x = mTopPartPos.x;
         mPos.y = mTopPartPos.y;
         if (mSegmentCount != 0) {
@@ -371,7 +371,7 @@ BOOL KillerCannon::AdvanceDefeatedFlightState() {
                 if (mSegmentVelocity[i].y <= -0x4000) {
                     mSegmentVelocity[i].y = -0x4000;
                 }
-                func_ov000_020a0aac_inline(mSegmentPos[i], mSegmentVelocity[i]);
+                AddVectorInPlace(mSegmentPos[i], mSegmentVelocity[i]);
             }
         }
         if (mEndTimer != 0) {

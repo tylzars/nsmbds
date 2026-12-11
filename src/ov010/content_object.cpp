@@ -18,7 +18,7 @@ static inline BOOL func_ov010_020cf0f0_inline(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
-static inline BOOL func_ov010_020cf290_inline(ReactiveObject *reactiveObject) {
+static inline BOOL IsInReactiveObjectGroup(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
 }
 
@@ -378,7 +378,7 @@ BOOL ContentObject::TryGiveToPlayer() {
             s32 giveResult = 0;
             s8 currentPower = collisionObject->mPower;
             s32 playerBusy = 0;
-            if (func_ov010_020d475c_inline2(collisionObject)) {
+            if (IsNetOrPeaPlantWaitAnimationCurrent(collisionObject)) {
                 playerBusy = 1;
             }
             if (collisionObject->mNoGiveTimer != 0) {
@@ -472,7 +472,7 @@ void ContentObject::EndIfCenterInTile() {
             }
             slotIndex++;
         }
-        func_ov000_020a0aac_inline(centerPos, centerOffset);
+        AddVectorInPlace(centerPos, centerOffset);
         CreateEmitters121And122At(centerPos);
         StartSoundId(SE_OBJ_ITEM_DISAPP, &mPos);
         RequestEndAndAdjustEntry(1);

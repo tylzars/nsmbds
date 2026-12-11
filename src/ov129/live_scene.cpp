@@ -331,7 +331,7 @@ void DrawFourDigitNumberWithMatrix(s32 drawX, s32 drawY, s32 value, s32 drawMode
         value -= 10;
         tens++;
     }
-    data_02080304_inline4(matrix, angle, scale);
+    WriteScaledRotationMatrix(matrix, angle, scale);
     if (thousands != 0) {
         DrawMatrixEntryOnScreen(gMultiDigitGlyphEntryLists[thousands + glyphBase], drawX - 48, drawY, drawMode, drawArg,
                                 matrix);

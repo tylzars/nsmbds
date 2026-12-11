@@ -11,18 +11,18 @@
 
 u8 gNextZIndex;
 
-static inline void func_ov010_020da410_inline(SlotPlayer *object, s32 newHeight) {
+static inline void SetPositionY(SlotPlayer *object, s32 newHeight) {
     Vector *positionPtr = &object->mPos;
     Vector positionCopy = *positionPtr;
     positionCopy.y = newHeight;
     object->mPos = positionCopy;
 }
 
-static inline BOOL func_ov010_020da6ec_inline(SlotPlayer *object) {
+static inline BOOL IsObjectLinked(SlotPlayer *object) {
     return object->mLinkedObject != NULL;
 }
 
-static inline BOOL func_ov010_020da9d0_inline(s32 value, s32 expected) {
+static inline BOOL IsGroupValueEqual(s32 value, s32 expected) {
     return value == expected;
 }
 

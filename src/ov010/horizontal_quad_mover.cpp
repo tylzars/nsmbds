@@ -8,7 +8,7 @@
 #include "code_01ff9010.h"
 #include "ov010/horizontal_quad_mover.h"
 
-static inline BOOL func_ov010_020db664_inline(s32 value, s32 expected) {
+static inline BOOL IsScaleStateValueEqual(s32 value, s32 expected) {
     return value == expected;
 }
 
@@ -195,7 +195,7 @@ BOOL HorizontalQuadMover::AdvanceNormalState() {
 }
 
 s32 HorizontalQuadMover::DrawObject() {
-    if (func_ov010_020db664_inline(mScaleState, 0)) {
+    if (IsScaleStateValueEqual(mScaleState, 0)) {
         return 1;
     }
     Vector drawPos(mPos);

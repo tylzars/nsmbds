@@ -38,62 +38,62 @@ static inline BOOL func_ov010_020f6640_inline() {
     return gLinkSessionKind != 0;
 }
 
-static inline s32 func_ov010_020f73d8_inline1(s64 firstFactor, s64 secondFactor) {
+static inline s32 ComputeFixed12ProductWide(s64 firstFactor, s64 secondFactor) {
     return (firstFactor * secondFactor + 0x800) >> 12;
 }
 
-static inline s32 func_ov010_020f73d8_inline2(s32 firstFactor, s32 secondFactor) {
+static inline s32 ComputeFixed12ProductForChain(s32 firstFactor, s32 secondFactor) {
     return ((s64) firstFactor * secondFactor + 0x800) >> 12;
 }
 
-static inline void func_ov010_020f73d8_inline3(ChainPoint *chainPoint, const S32PointXY &source) {
+static inline void WriteChainPointFromXYPair(ChainPoint *chainPoint, const S32PointXY &source) {
     chainPoint->mX = source.mX >> 5;
     chainPoint->mY = source.mY >> 5;
 }
 
-static inline S32PointXY &func_ov010_020f73d8_inline4(S32PointXY &xyPair, s32 factor) {
-    xyPair.mX = func_ov010_020f73d8_inline2(factor, xyPair.mX);
-    xyPair.mY = func_ov010_020f73d8_inline2(factor, xyPair.mY);
+static inline S32PointXY &ScaleXYPair(S32PointXY &xyPair, s32 factor) {
+    xyPair.mX = ComputeFixed12ProductForChain(factor, xyPair.mX);
+    xyPair.mY = ComputeFixed12ProductForChain(factor, xyPair.mY);
     return xyPair;
 }
 
-static inline S32PointXY &func_ov010_020f73d8_inline5(S32PointXY &a, s32 b, s32 c) {
+static inline S32PointXY &AddToXYPair(S32PointXY &a, s32 b, s32 c) {
     a.mX += b;
     a.mY += c;
     return a;
 }
 
-static inline S32PointXY &func_ov010_020f73d8_inline5(S32PointXY &a, const Unk020f73d8B &b) {
+static inline S32PointXY &AddToXYPair(S32PointXY &a, const Unk020f73d8B &b) {
     a.mX += b.mX;
     a.mY += b.mY;
     return a;
 }
 
-static inline S32PointXY &func_ov010_020f73d8_inline6(S32PointXY &xyPair, s32 shift) {
+static inline S32PointXY &ShiftXYPairLeft(S32PointXY &xyPair, s32 shift) {
     xyPair.mX <<= shift;
     xyPair.mY <<= shift;
     return xyPair;
 }
 
-static inline S32PointXY &func_ov010_020f73d8_inline7(S32PointXY &xyPair, s32 shift) {
+static inline S32PointXY &ShiftXYPairRight(S32PointXY &xyPair, s32 shift) {
     xyPair.mX >>= shift;
     xyPair.mY >>= shift;
     return xyPair;
 }
 
-static inline S32PointXY &func_ov010_020f73d8_inline8(S32PointXY &xyPair, const S32PointXY &addend) {
+static inline S32PointXY &AddXYPairInPlace(S32PointXY &xyPair, const S32PointXY &addend) {
     xyPair.mX += addend.mX;
     xyPair.mY += addend.mY;
     return xyPair;
 }
 
-static inline S32PointXY &func_ov010_020f73d8_inline11(S32PointXY &result, const S32PointXY &source, s32 factor) {
-    result.mX = func_ov010_020f73d8_inline2(factor, source.mX);
-    result.mY = func_ov010_020f73d8_inline2(factor, source.mY);
+static inline S32PointXY &ScaleXYPairInto(S32PointXY &result, const S32PointXY &source, s32 factor) {
+    result.mX = ComputeFixed12ProductForChain(factor, source.mX);
+    result.mY = ComputeFixed12ProductForChain(factor, source.mY);
     return result;
 }
 
-static inline void func_ov010_020f5d4c_inline(TextureParams *textureParams) {
+static inline void SetTextureParamRegisters(TextureParams *textureParams) {
     reg_G3_TEXIMAGE_PARAM = textureParams->mTexImageParam;
     reg_G3_TEXPLTT_BASE = textureParams->mTexPlttBase;
 }
@@ -211,7 +211,7 @@ void SegmentChain::UpdateSegmentsAndOffsets() {
     u16 lastAngle = runningAngle >> 12;
     segment->mLength = 0x10000;
     segment->mAngle = lastAngle;
-    func_ov000_020a8de8_inline(mTipOffset, mCarryOffset.x, mCarryOffset.y);
+    SetPlaneVectorXY(mTipOffset, mCarryOffset.x, mCarryOffset.y);
     s32 lastTableIndex = (lastAngle >> 4) * 2;
     s16 cosine = data_02080304[lastTableIndex + 1];
     s16 sine = data_02080304[lastTableIndex];
@@ -276,7 +276,7 @@ s32 ComputeSegmentLengthSum(void *unusedArgument, ChainSegment *segment, ChainSe
 
 void DrawQuadFromPoints(void *unusedArgument, QuadPoint *firstPoint, QuadPoint *secondPoint, QuadPoint *fourthPoint,
                         QuadPoint *thirdPoint, s32 remainingBefore, s32 remainingAfter, TextureParams *textureParams) {
-    func_ov010_020f5d4c_inline(textureParams);
+    SetTextureParamRegisters(textureParams);
     u16 firstV = (remainingBefore << 8) >> 16;
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = firstV << 16;
@@ -319,47 +319,43 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
         S32PointXY v38(data_02080304[(((u16) (segmentAngle + 0x4000) >> 4) << 1) + 1],
                        data_02080304[((u16) (segmentAngle + 0x4000) >> 4) << 1]);
         S32PointXY v39(v38.mX << 4, v38.mY << 4);
-        func_ov010_020f73d8_inline3(&plusEdgePoint, v39);
+        WriteChainPointFromXYPair(&plusEdgePoint, v39);
     }
     {
         S32PointXY v38(data_02080304[(((u16) (segmentAngle - 0x4000) >> 4) << 1) + 1],
                        data_02080304[((u16) (segmentAngle - 0x4000) >> 4) << 1]);
         S32PointXY v39(v38.mX << 4, v38.mY << 4);
-        func_ov010_020f73d8_inline3(&minusEdgePoint, v39);
+        WriteChainPointFromXYPair(&minusEdgePoint, v39);
     }
     {
         S32PointXY v38(positionX, positionY);
-        func_ov010_020f73d8_inline3(&centerPoint, v38);
+        WriteChainPointFromXYPair(&centerPoint, v38);
     }
     u16 nextSegmentAngle;
     do {
         nextRemainingLength = remainingLength - segmentLength;
         {
-            S32PointXY v38(func_ov010_020f73d8_inline2(data_02080304[((segmentAngle >> 4) << 1) + 1], segmentLength),
-                           func_ov010_020f73d8_inline2(data_02080304[(segmentAngle >> 4) << 1], segmentLength));
-            func_ov010_020f73d8_inline5(v38, positionX, positionY);
+            S32PointXY v38(ComputeFixed12ProductForChain(data_02080304[((segmentAngle >> 4) << 1) + 1], segmentLength),
+                           ComputeFixed12ProductForChain(data_02080304[(segmentAngle >> 4) << 1], segmentLength));
+            AddToXYPair(v38, positionX, positionY);
             positionX = v38.mX;
             positionY = v38.mY;
         }
         {
             S32PointXY v38(positionX, positionY);
-            func_ov010_020f73d8_inline3(&nextCenterPoint, v38);
+            WriteChainPointFromXYPair(&nextCenterPoint, v38);
         }
         nextSegmentAngle = segment->mAngle;
         u16 midAngle = segmentAngle + ((u32) (((u16) (nextSegmentAngle - segmentAngle) << 16) >> 1) >> 16);
         {
             S32PointXY v38(data_02080304[(((u16) (midAngle + 0x4000) >> 4) << 1) + 1],
                            data_02080304[((u16) (midAngle + 0x4000) >> 4) << 1]);
-            func_ov010_020f73d8_inline3(
-                &nextPlusEdgePoint,
-                func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline6(v38, 4), positionX, positionY));
+            WriteChainPointFromXYPair(&nextPlusEdgePoint, AddToXYPair(ShiftXYPairLeft(v38, 4), positionX, positionY));
         }
         {
             S32PointXY v38(data_02080304[(((u16) (midAngle - 0x4000) >> 4) << 1) + 1],
                            data_02080304[((u16) (midAngle - 0x4000) >> 4) << 1]);
-            func_ov010_020f73d8_inline3(
-                &nextMinusEdgePoint,
-                func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline6(v38, 4), positionX, positionY));
+            WriteChainPointFromXYPair(&nextMinusEdgePoint, AddToXYPair(ShiftXYPairLeft(v38, 4), positionX, positionY));
         }
         DrawQuadFromPoints(textureParams, (QuadPoint *) &plusEdgePoint, (QuadPoint *) &centerPoint,
                            (QuadPoint *) &nextPlusEdgePoint, (QuadPoint *) &nextCenterPoint, remainingLength,
@@ -393,37 +389,33 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
         s32 arcCosine = data_02080304[((arcAngle >> 4) << 1) + 1];
         s32 arcDistance;
         {
-            S32PointXY v40(func_ov010_020f73d8_inline1(arcCosine, arcLength >> 1), 0);
+            S32PointXY v40(ComputeFixed12ProductWide(arcCosine, arcLength >> 1), 0);
             S32PointXY v41(arcLength, 0);
-            func_ov010_020f73d8_inline8(v40, func_ov010_020f73d8_inline7(v41, 1));
+            AddXYPairInPlace(v40, ShiftXYPairRight(v41, 1));
             arcDistance = v40.mX;
         }
         s32 arcRemainingLength = nextRemainingLength - arcDistance;
         {
-            S32PointXY v38(func_ov010_020f73d8_inline1(lastCosine, arcDistance),
-                           func_ov010_020f73d8_inline1(lastSine, arcDistance));
-            arcPosition = func_ov010_020f73d8_inline5(v38, positionX, positionY);
+            S32PointXY v38(ComputeFixed12ProductWide(lastCosine, arcDistance),
+                           ComputeFixed12ProductWide(lastSine, arcDistance));
+            arcPosition = AddToXYPair(v38, positionX, positionY);
         }
         {
             S32PointXY v38(arcPosition.mX, arcPosition.mY);
-            func_ov010_020f73d8_inline3(&arcCenterPoint, v38);
+            WriteChainPointFromXYPair(&arcCenterPoint, v38);
         }
-        s32 edgeScale = func_ov010_020f73d8_inline1(squashAmount, arcSine) + 0x10000;
+        s32 edgeScale = ComputeFixed12ProductWide(squashAmount, arcSine) + 0x10000;
         {
             S32PointXY v38;
             v38.mY = plusSine;
             v38.mX = plusCosine;
-            func_ov010_020f73d8_inline3(
-                &arcPlusEdgePoint,
-                func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline4(v38, edgeScale), arcPosition));
+            WriteChainPointFromXYPair(&arcPlusEdgePoint, AddToXYPair(ScaleXYPair(v38, edgeScale), arcPosition));
         }
         {
             S32PointXY v38;
             v38.mY = minusSine;
             v38.mX = minusCosine;
-            func_ov010_020f73d8_inline3(
-                &arcMinusEdgePoint,
-                func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline4(v38, edgeScale), arcPosition));
+            WriteChainPointFromXYPair(&arcMinusEdgePoint, AddToXYPair(ScaleXYPair(v38, edgeScale), arcPosition));
         }
         DrawQuadFromPoints(textureParams, (QuadPoint *) &plusEdgePoint, (QuadPoint *) &centerPoint,
                            (QuadPoint *) &arcPlusEdgePoint, (QuadPoint *) &arcCenterPoint, remainingLength,
@@ -445,24 +437,22 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
     {
         S32PointXY v39((s64) lastCosine, (s64) lastSine);
         S32PointXY v38;
-        func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline11(v38, v39, 0x10000), arcPosition);
+        AddToXYPair(ScaleXYPairInto(v38, v39, 0x10000), arcPosition);
         endPosition = v38;
     }
     {
         S32PointXY v38(endPosition.mX, endPosition.mY);
-        func_ov010_020f73d8_inline3(&endCenterPoint, v38);
+        WriteChainPointFromXYPair(&endCenterPoint, v38);
     }
     {
         S32PointXY v38(data_02080304[(((u16) (nextSegmentAngle + 0x4000) >> 4) << 1) + 1],
                        data_02080304[((u16) (nextSegmentAngle + 0x4000) >> 4) << 1]);
-        func_ov010_020f73d8_inline3(&endPlusEdgePoint,
-                                    func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline6(v38, 4), endPosition));
+        WriteChainPointFromXYPair(&endPlusEdgePoint, AddToXYPair(ShiftXYPairLeft(v38, 4), endPosition));
     }
     {
         S32PointXY v38(data_02080304[(((u16) (nextSegmentAngle - 0x4000) >> 4) << 1) + 1],
                        data_02080304[((u16) (nextSegmentAngle - 0x4000) >> 4) << 1]);
-        func_ov010_020f73d8_inline3(&endMinusEdgePoint,
-                                    func_ov010_020f73d8_inline5(func_ov010_020f73d8_inline6(v38, 4), endPosition));
+        WriteChainPointFromXYPair(&endMinusEdgePoint, AddToXYPair(ShiftXYPairLeft(v38, 4), endPosition));
     }
     DrawQuadFromPoints(textureParams, (QuadPoint *) &plusEdgePoint, (QuadPoint *) &centerPoint,
                        (QuadPoint *) &endPlusEdgePoint, (QuadPoint *) &endCenterPoint, 0x10000, 0, (textureParams + 1));

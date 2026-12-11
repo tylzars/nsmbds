@@ -1413,7 +1413,7 @@ BOOL SlotPlayerState::ComputeStrikeSideFlag(s32 a, s32 slotObjectX, s32 c, u8 d,
     return result;
 }
 
-static inline s32 func_ov000_0209e7d0_inline(SlotPlayerState *object) {
+static inline s32 IsOwnerSlotInvincible(SlotPlayerState *object) {
     if (gInvincibleTimers[object->mOwnerSlot] != 0) {
         return 1;
     }
@@ -1491,7 +1491,7 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 c, s32 tableKind, u8 e, u8 f, s8 
                 tileValue = gStrikeTileValuesKind0[c & 0x3f];
                 c = gStrikeObjectCodesKind0[c & 0x3f];
                 if (c == 27) {
-                    c = func_ov000_0209e7d0_inline(slotObject) ? 1 : 2;
+                    c = IsOwnerSlotInvincible(slotObject) ? 1 : 2;
                 }
                 break;
         }
@@ -2180,7 +2180,7 @@ void ReactiveObject::BurstAndRequestEnd() {
             TryUnlinkObject(slotPlayer, this);
         }
     }
-    func_ov000_020a0aac_inline(burstPos, centerOffset);
+    AddVectorInPlace(burstPos, centerOffset);
     CreateEmitters121And122At(burstPos);
     StartSoundId(SE_EMY_KAME_KERU, &burstPos);
     RequestEndAndAdjustEntry(1);
@@ -2281,7 +2281,7 @@ BOOL ReactiveObject::func_v34() {
     return FALSE;
 }
 
-static inline void func_0209c85c_inline(Vector *vector, Vec3 *addend) {
+static inline void AddVectorPointersInPlace(Vector *vector, Vec3 *addend) {
     VEC_Add(vector, addend, vector);
 }
 
@@ -2305,8 +2305,8 @@ void ReactiveObject::AdvancePositionByAngle() {
             step.x = step.x >> 1;
         }
     }
-    func_0209c85c_inline(&step, &mSurfaceVelocity);
-    func_0209c85c_inline(&mPos, &step);
+    AddVectorPointersInPlace(&step, &mSurfaceVelocity);
+    AddVectorPointersInPlace(&mPos, &step);
 }
 
 void ReactiveObject::RefreshFallSlowdownAndAddRipple(s32 normalAcceleration) {
@@ -3044,7 +3044,7 @@ void CreateEntryObjectsByRectId(s32 slot) {
     } while (entryCursor->mKindIndex != OBJECT_ENTRY_KIND_INDEX_LIST_END);
 }
 
-static inline s32 func_ov000_0209b040_inline1(s32 x) {
+static inline s32 ComputeAbsS32(s32 x) {
     return x < 0 ? -x : x;
 }
 void CreateEntryObjectsFromRectTable(s32 slot) {
@@ -3110,11 +3110,11 @@ void CreateEntryObjectsFromRectTable(s32 slot) {
                                ((entrySizeX = kindRow->mEndBoundsSizeX << 4) >> 1);
                 entryCenterY = (entryCursor->mTileY + kindRow->mRectOffsetY << 4) +
                                ((entrySizeY = kindRow->mEndBoundsSizeY << 4) >> 1);
-                centerDelta = func_ov000_0209b040_inline1(viewCenterX - entryCenterX);
-                combinedHalfSize = func_ov000_0209b040_inline1(viewHalfWidth + (entrySizeX >> 1));
+                centerDelta = ComputeAbsS32(viewCenterX - entryCenterX);
+                combinedHalfSize = ComputeAbsS32(viewHalfWidth + (entrySizeX >> 1));
                 if (centerDelta <= combinedHalfSize) {
-                    centerDelta = func_ov000_0209b040_inline1(viewCenterY - entryCenterY);
-                    combinedHalfSize = func_ov000_0209b040_inline1(viewHalfHeight + (entrySizeY >> 1));
+                    centerDelta = ComputeAbsS32(viewCenterY - entryCenterY);
+                    combinedHalfSize = ComputeAbsS32(viewHalfHeight + (entrySizeY >> 1));
                     if (centerDelta <= combinedHalfSize) {
                         hitCount++;
                     }
@@ -3548,8 +3548,8 @@ u32 ReactiveObject::ResolvePlayerContactRecordOverlap(s32 a, u32 skipBits, s32 s
             result |= 2;
         }
     }
-    func_ov010_02105640_inline(other->mVelocity, otherVelocity->x, otherVelocity->y, otherVelocity->z);
-    func_ov010_02105640_inline(other->mPos, otherPos->x, otherPos->y, otherPos->z);
+    SetVectorComponents(other->mVelocity, otherVelocity->x, otherVelocity->y, otherVelocity->z);
+    SetVectorComponents(other->mPos, otherPos->x, otherPos->y, otherPos->z);
     return result;
 }
 
@@ -3835,7 +3835,7 @@ void ResolveCarriedContact(Collider *ownCollider, Collider *otherCollider) {
     }
 }
 
-static inline s32 func_020998e4_inline(s32 firstFactor, s32 secondFactor) {
+static inline s32 ComputeFixed12ProductForVelocity(s32 firstFactor, s32 secondFactor) {
     return MUL_FIXED12_ROUNDED(firstFactor, secondFactor);
 }
 
@@ -3844,7 +3844,7 @@ void ReactiveObject::DecayVelocityOnGround(s32 minimumVelocity, s32 horizontalFa
         return;
     }
     if (horizontalFactor < 0x1000) {
-        mVelocity.x = func_020998e4_inline(mVelocity.x, horizontalFactor);
+        mVelocity.x = ComputeFixed12ProductForVelocity(mVelocity.x, horizontalFactor);
         s32 horizontalMagnitude = mVelocity.x;
         if (horizontalMagnitude < 0) {
             horizontalMagnitude = -horizontalMagnitude;
@@ -3855,7 +3855,7 @@ void ReactiveObject::DecayVelocityOnGround(s32 minimumVelocity, s32 horizontalFa
     }
     if (mVelocity.y < 0) {
         mVelocity.y = -mVelocity.y;
-        mVelocity.y = func_020998e4_inline(mVelocity.y, verticalFactor);
+        mVelocity.y = ComputeFixed12ProductForVelocity(mVelocity.y, verticalFactor);
         if (mVelocity.y < minimumVelocity) {
             mVelocity.y = 0;
         }
@@ -4171,8 +4171,8 @@ void ReactiveObject::StartKnockedUpward() {
     StartDefeatedFlight(0, 0x2000, -0x300, 0);
 }
 
-static inline void func_02098e7c_inline(Vector *position, Vector &offset) {
-    func_ov000_020a0aac_inline(*position, offset);
+static inline void AddVectorToPointerInPlace(Vector *position, Vector &offset) {
+    AddVectorInPlace(*position, offset);
 }
 
 void ReactiveObject::RequestEndOnEvent(ReactiveObject *other) {
@@ -4189,7 +4189,7 @@ void ReactiveObject::RequestEndOnEvent(ReactiveObject *other) {
             aView->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
         }
         AddStompChainScoreAtOffset(aView->mStompChainCount, 0, 0x18000, other->mOwnerSlot);
-        func_02098e7c_inline(&posCopy, centerOffset);
+        AddVectorToPointerInPlace(&posCopy, centerOffset);
         posCopy.y += 0x4000;
         CreateEmitters121And122At(posCopy);
         StartSoundId(SE_EMY_KAME_KERU, &posCopy);
@@ -4257,7 +4257,7 @@ static inline BOOL IsGiantPower(s8 power) {
     return power == 3;
 }
 
-static inline BOOL func_02098a94_inline2(SlotPlayer *player) {
+static inline BOOL IsSpinJumpAndBit2000Set(SlotPlayer *player) {
     return (player->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) && (player->mUnk_77c & 0x2000);
 }
 
@@ -4293,7 +4293,7 @@ BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *ownCollider, Collider *
             return TRUE;
         }
     }
-    if (func_02098a94_inline2(pView)) {
+    if (IsSpinJumpAndBit2000Set(pView)) {
         if (TryRequestSpinJumpContact(otherObject)) {
             return TRUE;
         }
@@ -4314,12 +4314,12 @@ BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *ownCollider, Collider *
 
 void ReactiveObject::ResolveEnemyContact(Collider *a, ReactiveObject *b) {}
 
-static inline BOOL func_02098a10_inline(ReactiveObject *object) {
+static inline BOOL IsEitherInvulnerableTimerSet(ReactiveObject *object) {
     return ((SlotPlayer *) object)->mInvulnerableTimer != 0 || ((SlotPlayer *) object)->mSecondInvulnerableTimer != 0;
 }
 
 void ReactiveObject::ResolveContactWithPlayer(Collider *a, ReactiveObject *otherObject) {
-    if (func_02098a10_inline(otherObject)) {
+    if (IsEitherInvulnerableTimerSet(otherObject)) {
         return;
     }
     if (GetBlueShellSlideKind(otherObject) == 1) {

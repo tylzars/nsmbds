@@ -16,6 +16,6 @@ static inline BOOL func_ov054_02156274_inline1(SlotPlayer *v1, SlotPlayerFn a) {
     return v1->mCurrentFunc == a;
 }
 
-static inline BOOL func_ov054_02156274_inline2(SlotPlayer *v1) {
+static inline BOOL IsShootFlightCurrent(SlotPlayer *v1) {
     return func_ov054_02156274_inline1(v1, &SlotPlayer::AdvanceShootFlight);
 }

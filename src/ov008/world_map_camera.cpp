@@ -192,7 +192,7 @@ s32 WorldMapCamera::DrawObject() {
     return CameraProcess::DrawObject();
 }
 
-static inline void func_ov008_020d1884_inline(Vector *vector, s32 valueX, s32 valueY, s32 valueZ) {
+static inline void SetVectorComponentsByPointer(Vector *vector, s32 valueX, s32 valueY, s32 valueZ) {
     vector->x = valueX;
     vector->y = valueY;
     vector->z = valueZ;
@@ -245,7 +245,7 @@ s32 WorldMapCamera::AdvanceOnExecute() {
     ConcatRotationMatrixX(&gScratchMatrix, mRotation.mAngleX);
     MTX_MultVec43(&b, &gScratchMatrix, &b);
     gCameraRotationMatrix = gScratchMatrix;
-    func_ov000_020a0aac_inline(b, targetPoint);
+    AddVectorInPlace(b, targetPoint);
     Vector shakeOffset;
     s32 cameraShakeAmount = gCameraShakeAmount;
     if (cameraShakeAmount != 0) {
@@ -255,11 +255,11 @@ s32 WorldMapCamera::AdvanceOnExecute() {
         shakeOffset.y = cameraShakeAmount * gWorldMapCameraShakeDirections[i][1];
         shakeOffset.z = 0;
         MTX_MultVec43(&shakeOffset, &gScratchMatrix, &shakeOffset);
-        func_ov000_020a0aac_inline(targetPoint, shakeOffset);
-        func_ov000_020a0aac_inline(b, shakeOffset);
+        AddVectorInPlace(targetPoint, shakeOffset);
+        AddVectorInPlace(b, shakeOffset);
     }
-    func_ov008_020d1884_inline(&mCamTarget, targetPoint.x, targetPoint.y, targetPoint.z);
-    func_ov008_020d1884_inline(&mCamPos, b.x, b.y, b.z);
+    SetVectorComponentsByPointer(&mCamTarget, targetPoint.x, targetPoint.y, targetPoint.z);
+    SetVectorComponentsByPointer(&mCamPos, b.x, b.y, b.z);
     s32 degrees = mAngleDegrees >> 12;
     s32 shiftedDegrees = (degrees + 90) % 360;
     LoadOrWriteMatrix44(gSineByDegree[degrees], gSineByDegree[shiftedDegrees], 0x1555, 0x1000, 0x800000, 0x1000, 1,

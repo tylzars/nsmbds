@@ -55,7 +55,7 @@ s32 Process::TryPassDrawGate() {
 
 void Process::ProcessDrawResult(s32 result) {}
 
-static inline BOOL func_01ffd290_inline(u8 lifecycleState) {
+static inline BOOL IsInExecuteList(u8 lifecycleState) {
     BOOL result;
 
     result = 0;
@@ -65,7 +65,7 @@ static inline BOOL func_01ffd290_inline(u8 lifecycleState) {
     return result;
 }
 
-static inline BOOL func_01ffd290_inline2(u8 lifecycleState) {
+static inline BOOL IsInDeleteList(u8 lifecycleState) {
     BOOL result;
 
     if (lifecycleState == 2) {
@@ -76,7 +76,7 @@ static inline BOOL func_01ffd290_inline2(u8 lifecycleState) {
     return result;
 }
 
-static inline BOOL func_01ffd290_inline5(const ObjectPriorityLink *objectPriorityLink) {
+static inline BOOL HasPriorityChanged(const ObjectPriorityLink *objectPriorityLink) {
     const ObjectPriorityLink *copy = objectPriorityLink;
     return copy->mNextPriority != copy->mListPriority;
 }
@@ -93,7 +93,7 @@ s32 Process::AdvanceListMembership() {
     switch (mEndRequested) {
         default:
             mEndRequested = 0;
-            if (func_01ffd290_inline(mLifecycleState)) {
+            if (IsInExecuteList(mLifecycleState)) {
                 RemoveObjectLink(&gExecuteList, &mLinks.mFirstPriorityLink);
                 RemoveObjectLink(&gDrawList, &mLinks.mSecondPriorityLink);
             } else {
@@ -128,21 +128,21 @@ s32 Process::AdvanceListMembership() {
                 }
             }
             if (mLifecycleState == 1 ? TRUE : FALSE) {
-                changedA = func_01ffd290_inline5(&mLinks.mFirstPriorityLink);
+                changedA = HasPriorityChanged(&mLinks.mFirstPriorityLink);
                 if (changedA) {
                     RemoveObjectLink(&gExecuteList, &mLinks.mFirstPriorityLink);
                     listA = &mLinks.mFirstPriorityLink;
                     listA->mListPriority = listA->mNextPriority;
                     gExecuteList.InsertByPriority(&mLinks.mFirstPriorityLink);
                 }
-                changedB = func_01ffd290_inline5(&mLinks.mSecondPriorityLink);
+                changedB = HasPriorityChanged(&mLinks.mSecondPriorityLink);
                 if (changedB) {
                     RemoveObjectLink(&gDrawList, &mLinks.mSecondPriorityLink);
                     listB = &mLinks.mSecondPriorityLink;
                     listB->mListPriority = listB->mNextPriority;
                     gDrawList.InsertByPriority(&mLinks.mSecondPriorityLink);
                 }
-            } else if (!(func_01ffd290_inline2(mLifecycleState))) {
+            } else if (!(IsInDeleteList(mLifecycleState))) {
                 if (mQueuePending != 0) {
                     mQueuePending = 0;
                     AddObjectLinkToBack(&gCreateList, &mLinks.mFirstPriorityLink);

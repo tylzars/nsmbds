@@ -921,7 +921,7 @@ BOOL Thrower::TryContactMissile(Missile *missilePtr) {
     }
     Vector offset = ComputeVectorDifference(missilePtr->mPos, mPos);
     offset.z = 0;
-    if (func_02043e30_inline(offset) >= 0x14000) {
+    if (ComputeVectorLength(offset) >= 0x14000) {
         return FALSE;
     }
     ScreenPoint screenPoint;
@@ -1109,12 +1109,12 @@ void UpdatePlayers() {
         for (s32 j = i + 1; j < 4; j++) {
             if (GetTeamOfPlayer(i) == GetTeamOfPlayer(j)) {
                 Vector offset = ComputeVectorDifference(firstThrowerPtr->mPos, otherThrowerPtr->mPos);
-                s32 distance = func_02043e30_inline(offset);
+                s32 distance = ComputeVectorLength(offset);
                 if (distance < 0x10000) {
                     s32 pushAmount = (0x10000 - distance) >> 1;
                     if (offset.TryNormalize() != 0) {
                         offset.MultiplyInPlace(pushAmount);
-                        func_ov000_020a0aac_inline(firstThrowerPtr->mPos, offset);
+                        AddVectorInPlace(firstThrowerPtr->mPos, offset);
                         func_ov129_0210a924_inline(&otherThrowerPtr->mPos, offset);
                     }
                 }
@@ -1187,7 +1187,7 @@ void Missile::Start(Vector *startPosPtr, Vector *targetPosPtr, s32 playerIndex) 
     mFramesRemaining = 120;
     mPlayerIndex = playerIndex;
     mPos.z += 0x8000;
-    func_ov000_020a0aac_inline(mPos, mVelocity.ComputeMultiplied(0x4000));
+    AddVectorInPlace(mPos, mVelocity.ComputeMultiplied(0x4000));
 }
 
 const LoserPoseOrders gLoserPoseOrders = {0, 1, 2, 2, 1, 0};
@@ -1237,7 +1237,7 @@ void Missile::UpdateFlightAndContacts() {
     if (ApproachTargetValue(&mFramesRemaining, 0, 1) != 0 || TryContactTargets() != 0) {
         mIsActive = 0;
     }
-    func_ov000_020a0aac_inline(mPos, mVelocity);
+    AddVectorInPlace(mPos, mVelocity);
     ApproachTargetValue(&mTrailLength, 0xc000, 0xc00);
 }
 
@@ -1387,7 +1387,7 @@ BOOL Supply::TryContactMissile(Missile *missilePtr) {
     }
     Vector offset = ComputeVectorDifference(missilePtr->mPos, mPos);
     offset.z = 0;
-    if (func_02043e30_inline(offset) >= 0x16000) {
+    if (ComputeVectorLength(offset) >= 0x16000) {
         return FALSE;
     }
     ScreenPoint screenPoint;
@@ -1430,7 +1430,7 @@ void Supply::AdvanceTouchNearThenEnterBurst() {
         touchPoint.mPosY = gTouchRecords[i].mY;
         ConvertTeamPointToWorld(i, &touchPoint, &touchWorldPos);
         Vector offset = ComputeVectorDifference(touchWorldPos, mPos);
-        if (func_02043e30_inline(offset) < 0xa000) {
+        if (ComputeVectorLength(offset) < 0xa000) {
             EnterBurstState();
         } else {
             if (GetTeamOfPlayer(i) != 0) {
@@ -1438,7 +1438,7 @@ void Supply::AdvanceTouchNearThenEnterBurst() {
             } else {
                 offset.y -= 0x10000;
             }
-            if (func_02043e30_inline(offset) < 0x8000) {
+            if (ComputeVectorLength(offset) < 0x8000) {
                 EnterBurstState();
             }
         }
@@ -1697,7 +1697,7 @@ void Thrower::ResolveSupplyContacts() {
                 if (distance < 0x18000) {
                     if (v2Ref.TryNormalize() != 0) {
                         v2Ref.MultiplyInPlace(0x18000 - distance);
-                        func_ov000_020a0aac_inline(m260Ref, offset);
+                        AddVectorInPlace(m260Ref, offset);
                     }
                 }
             } else if (supplyPtr->mHandlerFunc == gSupplyNopAfterBurstCheckFunc) {

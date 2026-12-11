@@ -125,7 +125,7 @@ void WriteQuaternionBetweenVectors(Quaternion *quat, Vector *firstVector, Vector
     normalizedFirstVector.y = firstVector->y;
     normalizedFirstVector.z = firstVector->z;
     if (v1.TryNormalize() != 0 && normalizedFirstVector.TryNormalize() != 0) {
-        s32 squareRoot = FX_Sqrt((func_ov128_020c0abc_inline2(normalizedFirstVector, v1) + 0x1000) << 1);
+        s32 squareRoot = FX_Sqrt((ComputeVectorDotProduct(normalizedFirstVector, v1) + 0x1000) << 1);
         Vector crossInputCopy(v1.x, v1.y, v1.z);
         v1 = SetToCrossProduct(v1, &normalizedFirstVector, &crossInputCopy);
         s32 absSqrtValue = squareRoot < 0 ? -squareRoot : squareRoot;

@@ -450,11 +450,11 @@ s32 WYougan::DrawObject() {
                 AddMainOamEntriesScrolled(&gWYouganSlotEntry, scrolledPos.mX, scrolledPos.mY, mSlotDrawFlags[i], 0, 0,
                                           &mSlotScales[i], mSlotAngles[i].mAngleX, NULL, 0);
             } else {
-                func_ov010_02105640_inline(drawPos, mSlotPositions[i].mX, mSlotPositions[i].mY, 0x80000);
+                SetVectorComponents(drawPos, mSlotPositions[i].mX, mSlotPositions[i].mY, 0x80000);
                 rotation.mAngleX = mSlotAngles[i].mAngleX;
                 rotation.mAngleY = mSlotAngles[i].mAngleY;
                 rotation.mAngleZ = mSlotAngles[i].mAngleZ;
-                func_ov010_02105640_inline(mScale, mSlotScales[i].mX, mSlotScales[i].mX, mSlotScales[i].mX);
+                SetVectorComponents(mScale, mSlotScales[i].mX, mSlotScales[i].mX, mSlotScales[i].mX);
                 CallWrapPositionFunc(&drawPos, &rotation, 1);
                 WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
                 ConcatRotationsYXZ(&gScratchMatrix, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);

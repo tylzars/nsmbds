@@ -593,7 +593,7 @@ void PaddleBallScene::DrawBall(s32 ballIndex) {
             drawScale = 2048;
         }
         s32 scaleMatrix[4];
-        data_02080304_inline4(scaleMatrix, 0, drawScale);
+        WriteScaledRotationMatrix(scaleMatrix, 0, drawScale);
         DrawMatrixEntryOnBoth(gBallImageTable[imageNumber], column, line, -1, drawPriority, scaleMatrix);
     } else {
         DrawEntriesOnBoth(gBallImageTable[imageNumber], column, line, -1, drawPriority);
@@ -776,7 +776,7 @@ void PaddleBallScene::DrawPaddles() {
                 column = 256 - column;
             }
             s32 scaleMatrix[4];
-            data_02080304_inline4(scaleMatrix, 0, mPaddles[i].mScale);
+            WriteScaledRotationMatrix(scaleMatrix, 0, mPaddles[i].mScale);
             DrawMatrixEntryOnBoth(gPaddleEntries[i], column, line, -1, 1, scaleMatrix);
             DrawMatrixEntryOnBoth(gPaddleEntries[2], column + 3, line + 3, -1, 1, scaleMatrix);
         }
@@ -1022,7 +1022,7 @@ void PaddleBallScene::DrawShadows() {
                 column = 256 - column;
             }
             s32 scaleMatrix[4];
-            data_02080304_inline4(scaleMatrix, 0, mShadows[i].mScale);
+            WriteScaledRotationMatrix(scaleMatrix, 0, mShadows[i].mScale);
             DrawMatrixEntryOnBoth(gShadowEntry, column, line, -1, 1, scaleMatrix);
         }
     }

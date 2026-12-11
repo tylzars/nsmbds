@@ -228,7 +228,7 @@ BOOL PathFollower::AdvanceAlongPath(s32 *argument) {
                 mDelayTimer--;
                 mFlags |= PATH_FOLLOWER_FLAG_DELAYING;
             } else {
-                func_ov000_020a0aac_inline(*mPos, *mVelocity);
+                AddVectorInPlace(*mPos, *mVelocity);
                 s32 differenceX = mTargetPos.mX - mPos->x;
                 s32 differenceY = mTargetPos.mY - mPos->y;
                 s64 distanceSquared = (s64) differenceX * differenceX;

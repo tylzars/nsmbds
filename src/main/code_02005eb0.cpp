@@ -18,7 +18,7 @@
 #include "code_02063b4c.h"
 #include "code_0206f3bc.h"
 
-static inline BOOL func_02006968_inline(void) {
+static inline BOOL IsLinkSession(void) {
     return gLinkSessionKind != 0;
 }
 
@@ -83,7 +83,7 @@ void SetupCourseAndRequestObject(u32 objectId, s32 linkSessionKind, u8 groupInde
     }
     SetActionMasksByButtonLayout(gButtonLayouts[0], 0);
     SetActionMasksByButtonLayout(gButtonLayouts[1], 1);
-    if (func_02006968_inline()) {
+    if (IsLinkSession()) {
         gCourseSetupFlags &= ~0x10;
     } else {
         gCourseSetupFlags |= 0x10;

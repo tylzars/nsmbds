@@ -18,7 +18,7 @@
 
 static inline BOOL func_020137b8_inline5();
 
-static inline BOOL func_020137b8_inline3(s32 linkSessionKind);
+static inline BOOL IsLinkSessionKindNonZero(s32 linkSessionKind);
 
 s32 LoadShapeModelFile(void) {
     AcquireHeapFileInActiveSlots(0xc5300614, 1);
@@ -61,7 +61,7 @@ ScreenTransitionProcess::~ScreenTransitionProcess() {
             ShutDownConnection();
         }
         ReleaseAllSlotFilesInBothSets();
-        if (func_020137b8_inline3(gLinkSessionKind) && gAreMainScreenOverlaysLoaded != 0) {
+        if (IsLinkSessionKindNonZero(gLinkSessionKind) && gAreMainScreenOverlaysLoaded != 0) {
             ReleaseMainScreenOverlaysAndFiles();
             gAreMainScreenOverlaysLoaded = FALSE;
         }
@@ -107,7 +107,7 @@ void ScreenTransitionProcess::ProcessDeleteResult(s32 deleteResult) {
     Process::ProcessDeleteResult(deleteResult);
 }
 
-static inline BOOL func_020137b8_inline3(s32 linkSessionKind) {
+static inline BOOL IsLinkSessionKindNonZero(s32 linkSessionKind) {
     return linkSessionKind != 0;
 }
 

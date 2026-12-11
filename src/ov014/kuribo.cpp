@@ -1100,7 +1100,7 @@ BOOL Kuribo::AdvanceHurtCarryPlayer(s32 funcArgument) {
         mVelocity.z = 0;
         mFirstTimer = 0x20;
         Vector emitterPos = mPos;
-        func_ov010_02105640_inline(emitterPos, mPos.x, mPos.y + 0x4c000, mPos.z);
+        SetVectorComponents(emitterPos, mPos.x, mPos.y + 0x4c000, mPos.z);
         CreateSecondEmitterAt(11, emitterPos);
         CreateSecondEmitterAt(12, emitterPos);
         CreateSecondEmitterAt(13, emitterPos);

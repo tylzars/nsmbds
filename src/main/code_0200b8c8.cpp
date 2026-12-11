@@ -83,10 +83,10 @@ BOOL AddSubOamEntriesWithScaleAndAngle(OamSourceEntry *entries, s32 anchorColumn
                 s32 centerRow = center->mCenterY;
                 x -= centerColumn;
                 y -= centerRow;
-                s32 yTimesV5 = func_0200b8c8_inline(y, cosine);
-                s32 xTimesV5 = func_0200b8c8_inline(x, cosine);
-                s32 yTimesV1 = func_0200b8c8_inline(y, sine);
-                s32 xTimesV1 = func_0200b8c8_inline(x, sine);
+                s32 yTimesV5 = ComputeFixed12Product(y, cosine);
+                s32 xTimesV5 = ComputeFixed12Product(x, cosine);
+                s32 yTimesV1 = ComputeFixed12Product(y, sine);
+                s32 xTimesV1 = ComputeFixed12Product(x, sine);
                 x = xTimesV5 - yTimesV1;
                 y = xTimesV1 + yTimesV5;
                 x += centerColumn;

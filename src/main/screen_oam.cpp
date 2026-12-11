@@ -57,7 +57,7 @@ void ResetScreenOamBuffers(void) {
     gFirstScreenMatrixRecordCount = 0;
 }
 
-static inline u32 func_020247c8_inline(s32 sizeIndex, s32 shapeIndex, u32 centerX) {
+static inline u32 ComputeOamXFieldFromCenter(s32 sizeIndex, s32 shapeIndex, u32 centerX) {
     return (centerX - (GetOamWidth(shapeIndex, sizeIndex) >> 1) & 0x1ff) << 16;
 }
 
@@ -85,7 +85,7 @@ void AddCenteredScreenOamEntry(u32 screenIndex, u32 centerX, u32 centerY, u32 ti
     j = (attributes & 0xc000) >> 14;
     centerY = (u32) (centerY - (GetOamHeight(j, ((u32) attributes & 0xc0000000) >> 30) >> 1));
     centerY = (u32) centerY;
-    k = func_020247c8_inline(((u32) attributes & 0xc0000000) >> 30, (s64) j, centerX);
+    k = ComputeOamXFieldFromCenter(((u32) attributes & 0xc0000000) >> 30, (s64) j, centerX);
     entry->mUnk_00 = k | (attributes | centerY & 0xff);
     entry->mUnk_04 = palette << 12 | (tile | priority << 10);
     *countPtr = *countPtr + 1;

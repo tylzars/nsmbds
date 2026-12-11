@@ -206,8 +206,8 @@ void AddOamEntriesWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColu
             matrixIndex = v18;
             v10 = entry->mUnk_00 & 0x30000000;
         }
-        func_ov130_02126780_inline(record, entryColumn, entryRow, lowerValue, v8, o->mUnk_0c, v10,
-                                   o->mUnk_00 & 0xc000c000, o->mUnk_0d, o->mT, upperValue, matrixIndex);
+        WriteOamRecordWords(record, entryColumn, entryRow, lowerValue, v8, o->mUnk_0c, v10, o->mUnk_00 & 0xc000c000,
+                            o->mUnk_0d, o->mT, upperValue, matrixIndex);
         record++;
         *recordCountPtr += 1;
         if (entry->mUnk_06 == 0xffff) {

@@ -5,11 +5,11 @@
 #include "code_02061d7c.h"
 #include "code_01ff9010.h"
 
-static inline BOOL func_ov010_020dcb2c_inline(s32 value, s32 expected) {
+static inline BOOL IsValueEqual(s32 value, s32 expected) {
     return value == expected;
 }
 
-static inline BOOL func_ov010_020db664_inline(s32 value, s32 expected) {
+static inline BOOL IsScaleStateValueEqual(s32 value, s32 expected) {
     return value == expected;
 }
 

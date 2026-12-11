@@ -22,7 +22,7 @@ void ApproachTargetPairByFractionNoMin(PlaneVector *position, PlaneVector *targe
 BOOL ApproachTargetVectorByDistance(Vector *position, Vector *target, s32 distance) {
     if (distance != 0) {
         Vector difference = ComputeVectorDifference(*position, *target);
-        s32 remaining = func_02043e30_inline(difference);
+        s32 remaining = ComputeVectorLength(difference);
         if (remaining == 0 || remaining <= distance) {
             position->x = target->x;
             position->y = target->y;

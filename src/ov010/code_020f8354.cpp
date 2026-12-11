@@ -98,7 +98,7 @@ static inline void func_ov010_020f9434_inline1(s16 horizontalTextureCoord, s16 v
     reg_G3_TEXCOORD = (u16) horizontalTextureCoord | ((u16) verticalTextureCoord << 16);
 }
 
-static inline void func_ov010_020f9434_inline2(s16 x, s16 y) {
+static inline void WriteVtxXY(s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
 
@@ -110,24 +110,23 @@ void NinePartQuad::DrawTexturedQuad(TextureParams *textureParams, s32 startV, s3
     s16 uTexture = uExtent >> 8;
     reg_G3_BEGIN_VTXS = 1;
     func_ov010_020f9434_inline1(0, startTextureV);
-    func_ov010_020f9434_inline2(leftX, upperY);
+    WriteVtxXY(leftX, upperY);
     func_ov010_020f9434_inline1(0, endTextureV);
-    func_ov010_020f9434_inline2(leftX, lowerY);
+    WriteVtxXY(leftX, lowerY);
     func_ov010_020f9434_inline1(uTexture, endTextureV);
-    func_ov010_020f9434_inline2(rightX, lowerY);
+    WriteVtxXY(rightX, lowerY);
     func_ov010_020f9434_inline1(uTexture, startTextureV);
-    func_ov010_020f9434_inline2(rightX, upperY);
+    WriteVtxXY(rightX, upperY);
     reg_G3_END_VTXS = 0;
 }
 
-static inline void func_ov010_020f92ac_inline1(s16 horizontalTextureCoord, s16 verticalTextureCoord, s16 x, s16 y,
-                                               s16 z) {
+static inline void WriteTexCoordAndVtx16(s16 horizontalTextureCoord, s16 verticalTextureCoord, s16 x, s16 y, s16 z) {
     reg_G3_TEXCOORD = horizontalTextureCoord | (verticalTextureCoord << 16);
     reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
     reg_G3_VTX_16 = z;
 }
 
-static inline void func_ov010_020f92ac_inline2(s16 horizontalTextureCoord, s16 verticalTextureCoord, s16 x, s16 y) {
+static inline void WriteTexCoordAndVtxXY(s16 horizontalTextureCoord, s16 verticalTextureCoord, s16 x, s16 y) {
     reg_G3_TEXCOORD = horizontalTextureCoord | (verticalTextureCoord << 16);
     reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
@@ -137,10 +136,10 @@ void NinePartQuad::DrawCorners() {
     s16 centerTop = mCenterTopY >> 6;
     SetTexImageParamAndPlttBase(&mTextureParams[0]);
     reg_G3_BEGIN_VTXS = 1;
-    func_ov010_020f92ac_inline1(0, 0x80, mOuterLeftX, outerTop, 0);
-    func_ov010_020f92ac_inline2(0, 0x100, mOuterLeftX, centerTop);
-    func_ov010_020f92ac_inline2(0x100, 0x100, mCenterLeftX, centerTop);
-    func_ov010_020f92ac_inline2(0x100, 0x80, mCenterLeftX, outerTop);
+    WriteTexCoordAndVtx16(0, 0x80, mOuterLeftX, outerTop, 0);
+    WriteTexCoordAndVtxXY(0, 0x100, mOuterLeftX, centerTop);
+    WriteTexCoordAndVtxXY(0x100, 0x100, mCenterLeftX, centerTop);
+    WriteTexCoordAndVtxXY(0x100, 0x80, mCenterLeftX, outerTop);
     reg_G3_END_VTXS = 0;
     DrawTexturedQuad(outerTop ? &mTextureParams[2] : &mTextureParams[2], 0x8000, 0x10000, 0x10000, outerTop, centerTop,
                      mCenterRightX, mOuterRightX);
@@ -169,7 +168,7 @@ void NinePartQuad::DrawVerticalEdges() {
                      mOuterRightX);
 }
 
-static inline void func_ov010_020f8e78_inline(s32 x, s32 y, s32 z) {
+static inline void WriteMtxTrans(s32 x, s32 y, s32 z) {
     Vector translation = Vector(x, y, z);
     reg_G3_MTX_TRANS = translation.x;
     reg_G3_MTX_TRANS = translation.y;
@@ -219,7 +218,7 @@ void TextureHolder::SetupNinePartQuadSize(s32 centerWidth, s32 centerHeight, s32
 
 void DrawNinePartQuad(TextureHolder *holders, Vector *pos) {
     NinePartQuad *ninePartQuad = (NinePartQuad *) holders;
-    func_ov010_020f8e78_inline(pos->x, pos->y, pos->z);
+    WriteMtxTrans(pos->x, pos->y, pos->z);
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;
     reg_G3_MTX_SCALE = 0x40000;

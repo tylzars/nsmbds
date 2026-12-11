@@ -81,10 +81,10 @@ BOOL AddMainOamEntriesRotatedScaled(OamSourceEntry *sourceEntry, s32 offsetX, s3
                 s16 y0 = rotationCenter->mCenterY;
                 x -= x0;
                 y -= y0;
-                s32 yTimesCosine = func_0200b8c8_inline(y, cosine);
-                s32 xTimesSine = func_0200b8c8_inline(x, sine);
-                s32 xTimesCosine = func_0200b8c8_inline(x, cosine);
-                s32 yTimesSine = func_0200b8c8_inline(y, sine);
+                s32 yTimesCosine = ComputeFixed12Product(y, cosine);
+                s32 xTimesSine = ComputeFixed12Product(x, sine);
+                s32 xTimesCosine = ComputeFixed12Product(x, cosine);
+                s32 yTimesSine = ComputeFixed12Product(y, sine);
                 x = xTimesCosine - yTimesSine;
                 x += x0;
                 y = xTimesSine + yTimesCosine;

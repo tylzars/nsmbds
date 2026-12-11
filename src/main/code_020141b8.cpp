@@ -90,7 +90,7 @@ void RunMessageScreen(void) {
     ClearSleepStateDelayedUpdateLoop();
 }
 
-static inline BOOL func_02017274_inline(void) {
+static inline BOOL IsBootTypeMultiBootChild(void) {
     return SYSTEM_WORK_PTR->mWmBootBuf.mBootType == BOOT_INFO_BOOT_TYPE_MULTIBOOT_CHILD;
 }
 
@@ -114,7 +114,7 @@ void SetupMessageScreen(void) {
     MIi_CpuClear16(0, BG_PLTT_PTR, 2);
     MIi_CpuClear16(0, SUB_BG_PLTT_PTR, 2);
     gMessageScreenPanel->LoadMessages(2);
-    entryIndex = func_02017274_inline() ? 0x13 : 0x12;
+    entryIndex = IsBootTypeMultiBootChild() ? 0x13 : 0x12;
     gMessageScreenPanel->SetupMainCanvasAtTileZero(&entryIndex);
     RenderTextCanvases();
     StopSeqAndClearRequest(0);
@@ -145,7 +145,7 @@ s32 UpdateMessageScreen(void) {
     UpdateInputAndRepeatBits();
     ResetOamBuffersWrapper();
     gMessageScreenPanel->Draw();
-    if (!func_02017274_inline()) {
+    if (!IsBootTypeMultiBootChild()) {
         if (data_02087650[gOwnParticipantInputIndex].mDownBits & 1) {
             UpdateSleepWhileStateThenForward(0x10100);
         }
@@ -1048,13 +1048,13 @@ Unk02015258 *TextRenderer::FindFreeCanvas() {
     return freeCanvas;
 }
 
-static inline NNSG2dFont *func_0201518c_inline(Unk02015258 *canvas) {
+static inline NNSG2dFont *GetCanvasFont(Unk02015258 *canvas) {
     return canvas->mFont;
 }
 
 void TextRenderer::DrawCharacter(DecodedCharacter *decodedCharacter) {
     Unk02015258 *canvas = mCurrentCanvas;
-    NNSG2dFont *font = func_0201518c_inline(canvas);
+    NNSG2dFont *font = GetCanvasFont(canvas);
     u32 character = decodedCharacter->mCode;
     if (character == TEXT_CODE_LINE_BREAK) {
         mCursorRow += canvas->mLineSpacing + 16;

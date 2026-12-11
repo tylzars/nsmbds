@@ -171,7 +171,7 @@ void DamagingEdgeMover::UpdateEdgeColliderOffsets() {
         axisVector.mX = mAxisOffset;
         axisVector.mY = 0;
     } else {
-        func_ov000_020a8de8_inline(axisVector, 0, mAxisOffset);
+        SetPlaneVectorXY(axisVector, 0, mAxisOffset);
     }
     for (s32 colliderIndex = 0; colliderIndex < 3; colliderIndex++) {
         PlaneVector sum;
@@ -644,7 +644,7 @@ s32 DamagingEdgeMover::TryInitOnCreate() {
         mTravelLegs[1].mPauseFrameCount = (pauseCodeHigh + 1) << 4;
     }
     const TravelSpeedRow *speedRow = &gDamagingEdgeSpeedRows[(parameter & 0x300) >> 8];
-    func_ov010_02105640_inline(mTargetVelocity, 0, -speedRow->mCruiseSpeed, 0);
+    SetVectorComponents(mTargetVelocity, 0, -speedRow->mCruiseSpeed, 0);
     if (travel < 0) {
         mTravelLegs[0].mCruiseSpeed = -speedRow->mCruiseSpeed;
         mTravelLegs[0].mSpeedPerFrame = -speedRow->mSpeedPerFrame;

@@ -1701,7 +1701,7 @@ void BallScene::AdvanceParticles() {
                 }
             }
             mParticles[i].mVelocity.z -= 512;
-            func_ov000_020a0aac_inline(mParticles[i].mPos, mParticles[i].mVelocity);
+            AddVectorInPlace(mParticles[i].mPos, mParticles[i].mVelocity);
             if (mParticles[i].mVelocity.z < 0 && mParticles[i].mPos.z < 0) {
                 mParticles[i].mIsActive = 0;
                 return;

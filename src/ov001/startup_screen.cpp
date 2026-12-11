@@ -121,7 +121,7 @@ s32 StartupScreen::DrawObject() {
     return 1;
 }
 
-static inline BOOL func_ov001_020cc580_inline(u8 i) {
+static inline BOOL IsTouchRecordDownChanged(u8 i) {
     return gTouchRecords[i].mDown != 0 && gTouchRecords[i].mDownChanged != 0;
 }
 
@@ -179,11 +179,11 @@ s32 StartupScreen::AdvanceOnExecute() {
                 break;
             case 1:
             case STARTUP_SCREEN_STATE_UNTIL_SELECTION_AFTER_SECOND_INDEX: {
-                s32 isTouchActive = func_ov001_020cc580_inline(gTouchRecordIndex);
+                s32 isTouchActive = IsTouchRecordDownChanged(gTouchRecordIndex);
                 if (isTouchActive == 0 && (pressedBits & 0x39) == 0) {
                     break;
                 }
-                if ((func_ov001_020cc580_inline(gTouchRecordIndex) &&
+                if ((IsTouchRecordDownChanged(gTouchRecordIndex) &&
                      (u8) (gTouchRecords[gTouchRecordIndex].mX - 0x28) < 0x50 &&
                      (u8) (gTouchRecords[gTouchRecordIndex].mY - 0x98) < 0x20) ||
                     (pressedBits & 0x20) != 0) {
@@ -202,7 +202,7 @@ s32 StartupScreen::AdvanceOnExecute() {
                             mState = STARTUP_SCREEN_STATE_START_BACKGROUND_CONTROL_WRITE;
                         }
                     }
-                } else if ((func_ov001_020cc580_inline(gTouchRecordIndex) &&
+                } else if ((IsTouchRecordDownChanged(gTouchRecordIndex) &&
                             (u8) (gTouchRecords[gTouchRecordIndex].mX - 0x88) < 0x50 &&
                             (u8) (gTouchRecords[gTouchRecordIndex].mY - 0x98) < 0x20) ||
                            (pressedBits & 0x10) != 0) {

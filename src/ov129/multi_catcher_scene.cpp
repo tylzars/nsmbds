@@ -798,9 +798,9 @@ void MultiCatcherScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
                 mNextShotTimerByPlayer[playerIndex] = 1;
             }
             mShots[shotIndex].mVelocityX =
-                data_02080304_inline1(data_02080304_inline3(mShots[shotIndex].mAimAngle), mShots[shotIndex].mSpeed);
+                ComputeFixed12ProductForSineTable(LookupCosine(mShots[shotIndex].mAimAngle), mShots[shotIndex].mSpeed);
             mShots[shotIndex].mVelocityY =
-                data_02080304_inline1(data_02080304_inline2(mShots[shotIndex].mAimAngle), mShots[shotIndex].mSpeed);
+                ComputeFixed12ProductForSineTable(LookupSine(mShots[shotIndex].mAimAngle), mShots[shotIndex].mSpeed);
             mShots[shotIndex].mCounter = 0;
             mShots[shotIndex].mAngleStep = mShots[shotIndex].mVelocityX >> 2;
             if (distance >= 64) {
@@ -1482,10 +1482,10 @@ void MultiCatcherScene::AdvanceTimerThenFlyToTarget(s32 catcherIndex) {
     deltaColumn = targetColumn - deltaColumn;
     deltaRow = -128 - deltaRow;
     mCatchers[catcherIndex].mAngle = ComputeAngleFromComponents(deltaRow, deltaColumn);
-    mCatchers[catcherIndex].mPosX += data_02080304_inline1(
+    mCatchers[catcherIndex].mPosX += ComputeFixed12ProductForSineTable(
         data_02080304[((mCatchers[catcherIndex].mAngle >> 4) << 1) + 1], mCatchers[catcherIndex].mApproachSpeed);
-    mCatchers[catcherIndex].mPosY += data_02080304_inline1(data_02080304[(mCatchers[catcherIndex].mAngle >> 4) << 1],
-                                                           mCatchers[catcherIndex].mApproachSpeed);
+    mCatchers[catcherIndex].mPosY += ComputeFixed12ProductForSineTable(
+        data_02080304[(mCatchers[catcherIndex].mAngle >> 4) << 1], mCatchers[catcherIndex].mApproachSpeed);
     mCatchers[catcherIndex].mApproachSpeed += 0x100;
     s32 columnFromTarget = (mCatchers[catcherIndex].mPosX >> 12) - targetColumn;
     s32 rowFromTarget = (mCatchers[catcherIndex].mPosY >> 12) + 128;

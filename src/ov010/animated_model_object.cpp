@@ -17,7 +17,7 @@ static inline BOOL func_ov010_020cf0f0_inline(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
-static inline BOOL func_ov010_020cf290_inline(ReactiveObject *reactiveObject) {
+static inline BOOL IsInReactiveObjectGroup(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
 }
 

@@ -457,7 +457,7 @@ void ToggleSeqIdOverride(void) {
 }
 
 void SetSlotPositionAndCopyFlag(s32 slot, s32 positionX, s32 positionY) {
-    func_ov000_020a8de8_inline(gSlotPositions[slot], positionX, positionY);
+    SetPlaneVectorXY(gSlotPositions[slot], positionX, positionY);
     u8 flagBit = gSlotFlags[slot] & 1;
     if (flagBit == 0) {
         gSlotCopiedFlags[slot] = 0;

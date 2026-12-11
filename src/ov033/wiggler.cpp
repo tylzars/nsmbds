@@ -347,7 +347,7 @@ BOOL Wiggler::AdvanceAfterStomp() {
             emitterOffset.y = 0;
             emitterOffset.z = 0xd000;
             RotateXZ(emitterOffset, mRotation.mAngleY);
-            func_ov000_020a0aac_inline(emitterPos, emitterOffset);
+            AddVectorInPlace(emitterPos, emitterOffset);
             mEmitterHandle = KeepOrAddEmitterEntry(mEmitterHandle, 0xb5, emitterPos, NULL, NULL, NULL, NULL);
         }
         mSegmentModels[0].mFrameIndexCounter.AdvanceFrame();

@@ -860,7 +860,7 @@ void Chorotank::UpdateTires() {
             return;
         }
         mTireVelocity.y -= 0x300;
-        func_ov000_020a0aac_inline(mTirePos, mTireVelocity);
+        AddVectorInPlace(mTirePos, mTireVelocity);
         mRotation.mAngleX -= 0x200;
         mRotation.mAngleZ += 0x400;
         s32 fallLimitY = -0x40000 - (gViewTop[0] + gViewHeight[0]);
@@ -1247,7 +1247,7 @@ void Chorotank::AdvanceBodyFallAway(s32 bodyIndex) {
     } else if (mBodyStateSteps[bodyIndex] != -1) {
         if ((mDefeated & (1 << bodyIndex)) == 0) {
             mBodyVelocities[bodyIndex].y -= 0x300;
-            func_ov000_020a0aac_inline(mBodyPos[bodyIndex], mBodyVelocities[bodyIndex]);
+            AddVectorInPlace(mBodyPos[bodyIndex], mBodyVelocities[bodyIndex]);
             mBodyRotations[bodyIndex].mAngleX += gChorotankFallSpinStepsX[bodyIndex];
             mBodyRotations[bodyIndex].mAngleZ += gChorotankFallSpinStepsZ[bodyIndex];
             s32 fallLimitY = -0x40000 - (gViewTop[0] + gViewHeight[0]);
@@ -1582,7 +1582,7 @@ void Chorotank::AdvanceChoropuBlownOff() {
         mChoropuCurrentFuncStep++;
     } else if (mChoropuCurrentFuncStep != -1 && (mDefeated & 8) == 0) {
         UpdateChoropuFallSpeed();
-        func_ov000_020a0aac_inline(mChoropuPos, mChoropuVelocity);
+        AddVectorInPlace(mChoropuPos, mChoropuVelocity);
         s32 fallLimitY = -0x40000 - (gViewTop[0] + gViewHeight[0]);
         if (mChoropuPos.y < fallLimitY) {
             mChoropuPos.y = fallLimitY;
@@ -1661,7 +1661,7 @@ void Chorotank::AdvanceChoropuDefeatFall() {
             if (mChoropuVelocity.y < 0) {
                 mChoropuPos.z = 0x1c0000;
             }
-            func_ov000_020a0aac_inline(mChoropuPos, mChoropuVelocity);
+            AddVectorInPlace(mChoropuPos, mChoropuVelocity);
             s32 fallLimitY = -0x40000 - (gViewTop[0] + gViewHeight[0]);
             if (mChoropuPos.y < fallLimitY) {
                 mChoropuPos.y = fallLimitY;

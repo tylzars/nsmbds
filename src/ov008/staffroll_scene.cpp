@@ -17,7 +17,7 @@
 #include "code_02061ac4.h"
 #include "ov000/camera_process.h"
 
-static inline Vec3 *func_ov008_020de424_inline(Vector *vector) {
+static inline Vec3 *GetVectorAsVec3(Vector *vector) {
     return vector;
 }
 

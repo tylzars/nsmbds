@@ -96,7 +96,7 @@ struct CopyableRotationCenter : RotationCenter {
     ~CopyableRotationCenter() {}
 };
 
-inline s32 func_0200b8c8_inline(s32 a, s32 b) {
+inline s32 ComputeFixed12Product(s32 a, s32 b) {
     return ((s64) a * b + 0x800) >> 12;
 }
 

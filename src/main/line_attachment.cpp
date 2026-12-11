@@ -258,8 +258,7 @@ BOOL LineAttachment::TrySnapToSlopedLine(PointLine *line, BOOL topResult, u32 li
         mOwner != line->mOwner && wrappedPosition.x >= leftEnd && wrappedPosition.x < rightEnd) {
         distanceFromLeft = wrappedPosition.x - leftEnd;
         offsetFromLeft.mX = distanceFromLeft;
-        rise =
-            FX_Div(((s64) distanceFromLeft * line->mPointDifference.mY + 0x800 >> 12), line->mPointDifference.mX);
+        rise = FX_Div(((s64) distanceFromLeft * line->mPointDifference.mY + 0x800 >> 12), line->mPointDifference.mX);
         offsetFromLeft.mY = rise;
         snappedHeight = rise + lineHeight;
         lineHeight = snappedHeight;
@@ -494,7 +493,7 @@ BOOL LineAttachment::TrySnapToThreePartLine(ThreePartLine *line, s32 topResult, 
     return FALSE;
 }
 
-static inline BOOL func_0201c39c_inline(u8 group) {
+static inline BOOL IsSlotPlayerGroup(u8 group) {
     return group == 1;
 }
 
@@ -510,7 +509,7 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(CircleLine *line, s32 topResult, s
     s32 circleOffsetVertical;
 
     if (lineBits & POINT_LINE_FLAG_GROUP_ONE_ONLY) {
-        if (!func_0201c39c_inline(mOwner->mGroup)) {
+        if (!IsSlotPlayerGroup(mOwner->mGroup)) {
             return FALSE;
         }
     }
@@ -593,7 +592,7 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(CircleLine *line, s32 topResult, s
     s32 circleOffsetVertical;
 
     if (lineBits & POINT_LINE_FLAG_GROUP_ONE_ONLY) {
-        if (!func_0201c39c_inline(mOwner->mGroup)) {
+        if (!IsSlotPlayerGroup(mOwner->mGroup)) {
             return FALSE;
         }
     }

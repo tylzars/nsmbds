@@ -106,7 +106,7 @@ inline InitializedCallbackQueue::InitializedCallbackQueue() {
     InitCallbackQueue(this);
 }
 
-static inline BOOL func_02010784_inline(CallbackQueueEntry *callbackQueueEntry) {
+static inline BOOL IsCallbackQueueEntryFree(CallbackQueueEntry *callbackQueueEntry) {
     BOOL isEntryFree = FALSE;
     if (callbackQueueEntry->mCallback == NULL && callbackQueueEntry->mStatus == CALLBACK_QUEUE_ENTRY_STATUS_FREE) {
         isEntryFree = TRUE;
@@ -114,13 +114,13 @@ static inline BOOL func_02010784_inline(CallbackQueueEntry *callbackQueueEntry) 
     return isEntryFree;
 }
 
-static inline Unk02044444 func_02010094_inline(void) {
+static inline Unk02044444 ComputeTouchByValue(void) {
     Unk02044444 touch;
     ComputeTouch(&touch);
     return touch;
 }
 
-static inline BOOL func_02010a14_inline(s32 value) {
+static inline BOOL IsValueTwo(s32 value) {
     return value == 2;
 }
 
@@ -235,7 +235,7 @@ void InitCallbackQueue(CallbackQueue *callbackQueue) {
 s32 QueueCallback(CallbackQueue *callbackQueue, void (*callback)(s32), s32 callbackArgument, s32 timeLimit) {
     CallbackQueueEntry *entry = &callbackQueue->mEntries[callbackQueue->mQueueIndex];
     s32 entryIndex = -1;
-    u32 isFree = func_02010784_inline(entry);
+    u32 isFree = IsCallbackQueueEntryFree(entry);
     if (isFree) {
         entry->mCallback = callback;
         entry->mCallbackArgument = callbackArgument;
@@ -281,10 +281,10 @@ void ClearEntryCallbackAndStatus(CallbackQueue *callbackQueue, s32 entryIndex) {
 // when the entry's time limit is exceeded.
 BOOL IsCallbackEntryDone(CallbackQueue *queue, s32 entryIndex) {
     CallbackQueueEntry *e = &queue->mEntries[entryIndex];
-    if (func_02010784_inline(&queue->mEntries[entryIndex])) {
+    if (IsCallbackQueueEntryFree(&queue->mEntries[entryIndex])) {
         return TRUE;
     }
-    if (func_02010a14_inline(queue->mEntries[entryIndex].mStatus)) {
+    if (IsValueTwo(queue->mEntries[entryIndex].mStatus)) {
         ClearEntryCallbackAndStatus(queue, entryIndex);
         return TRUE;
     }
@@ -361,7 +361,7 @@ void InitConnectionState(u32 a) {
     MI_CpuFill8(&gOwnParticipantRecord, 0, sizeof(SharedRecord));
     gOwnParticipantRecord.mPayloadCode = 0;
     gOwnParticipantRecord.mDownBits = GetInputDown();
-    touch = func_02010094_inline();
+    touch = ComputeTouchByValue();
     gOwnParticipantRecord.mTouchDown = touch.mUnk_04;
     gConnectionInitBits |= 2;
     gOwnParticipantRecord.mTouchX = touch.mUnk_00;
@@ -409,7 +409,7 @@ void AdvanceConnection(void) {
     Unk02044444 touch;
 
     gOwnParticipantRecord.mDownBits = GetInputDown();
-    touch = func_02010094_inline();
+    touch = ComputeTouchByValue();
     gOwnParticipantRecord.mTouchDown = touch.mUnk_04;
     gOwnParticipantRecord.mTouchX = touch.mUnk_00;
     gOwnParticipantRecord.mTouchY = touch.mUnk_02;
@@ -431,7 +431,7 @@ void AdvanceConnection(void) {
         case CONNECTION_STATE_EXCHANGE_RECORDS_UNTIL_LEVEL:
             ExchangeAndReadParticipantRecords(SHARED_RECORD_PAYLOAD_CODE_EXCHANGE_UNTIL_LEVEL);
             CheckParticipantsAndSeeds();
-            if (func_02010a14_inline(gConnectionLevel)) {
+            if (IsValueTwo(gConnectionLevel)) {
                 ClearOwnPayloadAndStartState6();
             }
             break;

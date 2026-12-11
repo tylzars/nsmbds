@@ -272,12 +272,12 @@ void StopSeqAndClearRequest(s32 a) {
     StopCurrentSeqAndClearState(a);
 }
 
-static inline BOOL func_02011df4_inline(void) {
+static inline BOOL IsLastSoundRequestNone(void) {
     return gLastSoundRequest == -1;
 }
 
 void StopSeqIfNoRequestAndSetLoadPending(s32 fadeFrames) {
-    if (func_02011df4_inline()) {
+    if (IsLastSoundRequestNone()) {
         StopSeqAndClearRequest(fadeFrames);
     }
     gIsSlotSeqLoadPending = 1;

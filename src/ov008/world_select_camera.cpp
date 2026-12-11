@@ -130,7 +130,7 @@ s32 WorldSelectCamera::AdvanceOnExecute() {
     mRotation.mAngleZ = 0;
     WriteRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     MTX_MultVec43(&rotatedDistance, &gScratchMatrix, &rotatedDistance);
-    func_ov000_020a0aac_inline(rotatedDistance, a);
+    AddVectorInPlace(rotatedDistance, a);
     func_ov008_020ccd7c_inline(&mCamPos, rotatedDistance.x, rotatedDistance.y, rotatedDistance.z);
     LoadOrWriteMatrix44(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 1, NULL);
     LoadOrWriteMatrix44(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 0, &gProjectionMatrix);
@@ -158,13 +158,13 @@ void WorldSelectCamera::AdvanceState() {
 
 inline WorldSelectCamera::~WorldSelectCamera() {}
 
-static inline void (WorldSelectCamera::*data_ov008_020e58e0_inline())() {
+static inline void (WorldSelectCamera::*GetSelectCameraNopStateHandler())() {
     return &WorldSelectCamera::NopStateHandler;
 }
-static inline void (WorldSelectCamera::*data_ov008_020e58d8_inline())() {
+static inline void (WorldSelectCamera::*GetNopEnterHandler())() {
     return &WorldSelectCamera::NopEnterHandler;
 }
 ProcessKind gWorldSelectCameraRecord = {CreateWorldSelectCamera, 0x13e, 1};
 
-void (WorldSelectCamera::*gWorldSelectCameraEnterFuncs[])() = {data_ov008_020e58d8_inline()};
-void (WorldSelectCamera::*gWorldSelectCameraStateFuncs[])() = {data_ov008_020e58e0_inline()};
+void (WorldSelectCamera::*gWorldSelectCameraEnterFuncs[])() = {GetNopEnterHandler()};
+void (WorldSelectCamera::*gWorldSelectCameraStateFuncs[])() = {GetSelectCameraNopStateHandler()};

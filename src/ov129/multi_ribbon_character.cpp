@@ -440,7 +440,7 @@ void MultiRibbonCharacter::StartImpulseMove() {
         Vector impulse = contactVector.ComputeMultiplied(
             (s32) (((s64) mLaunchSpeedY * FX_Div(crossHalfLength, crossHalfLength + crossOffsetMagnitude) + 0x800) >>
                    12));
-        func_ov000_020a0aac_inline(mVelocity, impulse);
+        AddVectorInPlace(mVelocity, impulse);
     }
     s32 clampedVelocityX = mVelocity.x;
     if (clampedVelocityX < -10240) {
@@ -551,7 +551,7 @@ void MultiRibbonCharacter::StartImpulseMoveWithEmitters() {
     {
         Vector impulse = contactVector.ComputeMultiplied(
             (s32) (((s64) mMaxSpeedY * FX_Div(crossHalfLength, crossHalfLength + crossOffsetMagnitude) + 0x800) >> 12));
-        func_ov000_020a0aac_inline(mVelocity, impulse);
+        AddVectorInPlace(mVelocity, impulse);
     }
     s32 clampedVelocityX = mVelocity.x;
     if (clampedVelocityX < -10240) {
@@ -773,7 +773,7 @@ void MultiRibbonCharacter::AdvanceVelocityAndPosition() {
     } else {
         mRotation.mAngleZ = -32768;
     }
-    func_ov000_020a0aac_inline(mPos, mVelocity);
+    AddVectorInPlace(mPos, mVelocity);
 }
 
 void MultiRibbonCharacter::AdvanceHandlerAndMove() {

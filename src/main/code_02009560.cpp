@@ -433,7 +433,7 @@ void InvalidateOverlayCaches(FSOverlayInfo *overlayInfo) {
     DC_InvalidateRange(address, size);
 }
 
-static inline BOOL func_02009560_inline(u32 d) {
+static inline BOOL IsWirelessStageOrStatusBitOrValue(u32 d) {
     if ((gCurrentStage != 0 && IsWirelessState8To10() != 0) || (gStatusBits & 0x2000) != 0) {
         return TRUE;
     }
@@ -465,7 +465,7 @@ BOOL TryLoadOverlayAndCountReference(u32 overlayId) {
         }
     }
     LoadOverlayInfoWrapper(&info, 0, overlayId);
-    if (func_02009560_inline(0) != 0) {
+    if (IsWirelessStageOrStatusBitOrValue(0) != 0) {
         return FALSE;
     }
     FS_GetOverlayFileID(&id, &info);
@@ -483,7 +483,7 @@ BOOL TryLoadOverlayAndCountReference(u32 overlayId) {
         if (otherEntry->mReferenceCount == 0) {
             UnloadOverlayWrapper(0, otherEntry->mOverlayId);
             LoadOverlayInfoWrapper(&info, 0, otherEntry->mOverlayId);
-            if (func_02009560_inline(0) != 0) {
+            if (IsWirelessStageOrStatusBitOrValue(0) != 0) {
                 return FALSE;
             }
             InvalidateOverlayCaches(&info);

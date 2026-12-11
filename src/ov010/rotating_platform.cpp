@@ -14,18 +14,18 @@
 #include "code_0205a094.h"
 #include "ov010/rotating_platform.h"
 
-static inline void func_ov010_020da410_inline(SlotPlayer *object, s32 newHeight) {
+static inline void SetPositionY(SlotPlayer *object, s32 newHeight) {
     Vector *positionPtr = &object->mPos;
     Vector positionCopy = *positionPtr;
     positionCopy.y = newHeight;
     object->mPos = positionCopy;
 }
 
-static inline BOOL func_ov010_020da6ec_inline(SlotPlayer *object) {
+static inline BOOL IsObjectLinked(SlotPlayer *object) {
     return object->mLinkedObject != NULL;
 }
 
-static inline BOOL func_ov010_020da9d0_inline(s32 value, s32 expected) {
+static inline BOOL IsGroupValueEqual(s32 value, s32 expected) {
     return value == expected;
 }
 
@@ -67,7 +67,7 @@ Process *CreateRotatingPlatformKind256(void) {
 }
 
 void RecordSlotAndStartTimer(RotatingPlatform *platform, ReactiveObject *otherObject) {
-    if (func_ov010_020da9d0_inline(otherObject->mGroup, 1)) {
+    if (IsGroupValueEqual(otherObject->mGroup, 1)) {
         s8 slotIndex = otherObject->mOwnerSlot;
         platform->mSlotTimers[slotIndex] = 8;
         platform->mRecordedSlots[slotIndex] = slotIndex;
@@ -126,7 +126,7 @@ BOOL RotatingPlatform::PlaceEachSlotObject() {
                 firstSineAngle = -0x8000;
             }
         }
-        if (func_ov010_020da6ec_inline(firstSlotObject) == 0) {
+        if (IsObjectLinked(firstSlotObject) == 0) {
             if (firstHorizontalOffset < 0) {
                 firstHorizontalOffset = -firstHorizontalOffset;
             }
@@ -159,7 +159,7 @@ BOOL RotatingPlatform::PlaceEachSlotObject() {
                 secondSineAngle = -0x8000;
             }
         }
-        if (func_ov010_020da6ec_inline(secondSlotObject) == 0) {
+        if (IsObjectLinked(secondSlotObject) == 0) {
             if (secondHorizontalOffset < 0) {
                 secondHorizontalOffset = -secondHorizontalOffset;
             }
@@ -241,10 +241,10 @@ void RotatingPlatform::AdvanceNodeOffsetAndBounds() {
         }
         s32 riderTopY = mPos.y + (0x1d000 - loweredAmount);
         if (mRecordedSlots[0] != -1) {
-            func_ov010_020da410_inline(GetObjectBySlot(mRecordedSlots[0]), riderTopY);
+            SetPositionY(GetObjectBySlot(mRecordedSlots[0]), riderTopY);
         }
         if (mRecordedSlots[1] != -1) {
-            func_ov010_020da410_inline(GetObjectBySlot(mRecordedSlots[1]), riderTopY);
+            SetPositionY(GetObjectBySlot(mRecordedSlots[1]), riderTopY);
         }
     } else {
         mNodeOffsetY += 0x3000;

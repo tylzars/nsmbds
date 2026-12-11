@@ -57,11 +57,11 @@ static inline BOOL func_020bd6b4_inline1(void) {
     return gLinkSessionKind ? 1 : 0;
 }
 
-static inline BOOL func_020bd6b4_inline3(void) {
+static inline BOOL IsCourseBannerFlagsClear(void) {
     return gCourseGateFlags == 0;
 }
 
-static inline s32 func_020bd6b4_inline2(void) {
+static inline s32 GetLoopSlotCount(void) {
     return func_020bd6b4_inline1() ? 2 : 1;
 }
 
@@ -88,7 +88,7 @@ void SubScreen::InitSubScreen() {
     reg_G2S_DB_BG1OFS = 0;
     reg_G2S_DB_BG2OFS = 0;
     reg_G2S_DB_BG3OFS = 0;
-    for (slot = 0; slot < func_020bd6b4_inline2(); slot++) {
+    for (slot = 0; slot < GetLoopSlotCount(); slot++) {
         gSubScreenStateBySlot[slot] = 0;
         LoadSubScreenGraphics(slot);
     }
@@ -110,7 +110,7 @@ void SubScreen::AdvanceSubScreen() {
         &SubScreen::UploadGameShowBgsAndCopyState,       &SubScreen::AdvanceRowsOrScrollAndCopyState};
     s32 slot;
 
-    for (slot = 0; slot < func_020bd6b4_inline2(); slot++) {
+    for (slot = 0; slot < GetLoopSlotCount(); slot++) {
         if (gMenuOpen == 0) {
             (this->*v1[gSubScreenStateBySlot[slot]])(slot);
         } else if (gSubScreenStateBySlot[slot] != 0) {
@@ -137,7 +137,7 @@ void SubScreen::DrawSubScreen() {
                                  &SubScreen::DrawByButtonStateWrapper};
     s32 slot;
 
-    for (slot = 0; slot < func_020bd6b4_inline2(); slot++) {
+    for (slot = 0; slot < GetLoopSlotCount(); slot++) {
         (this->*v1[gSubScreenStateBySlot[slot]])(slot);
     }
 }

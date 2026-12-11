@@ -16,11 +16,11 @@
 #include "ov000/code_020bec0c.h"
 #include "ov010/koopa_troopa.h"
 
-static inline BOOL func_ov010_020ddeec_inline(s32 value, s32 expected) {
+static inline BOOL IsPowerValueEqual(s32 value, s32 expected) {
     return value == expected;
 }
 
-static inline BOOL func_ov010_020dcb2c_inline(s32 value, s32 expected) {
+static inline BOOL IsValueEqual(s32 value, s32 expected) {
     return value == expected;
 }
 
@@ -815,13 +815,13 @@ BOOL KoopaTroopa::AdvanceNormalState() {
 
 void KoopaTroopa::ResolveEnemyContact(Collider *collider, ReactiveObject *other) {
     s32 halfOverlapColumn = mCollider.mHalfOverlapColumns[4];
-    if (func_ov010_020de3a8_inline(&mCurrentFunc, GetAdvanceGroundMoveFromResolveEnemyContact()) != 0) {
+    if (IsKoopaTroopaFuncEqual(&mCurrentFunc, GetAdvanceGroundMoveFromResolveEnemyContact()) != 0) {
         if ((mFacing == FACING_LEFT && halfOverlapColumn > 0) || (mFacing == FACING_RIGHT && halfOverlapColumn < 0)) {
             SetCurrentFunc(GetAdvanceFlipDirectionEntryFromResolveEnemyContact());
         }
         return;
     }
-    if (func_ov010_020de3a8_inline(&mCurrentFunc, GetAdvanceJumpOnLandingFromResolveEnemyContact()) == 0) {
+    if (IsKoopaTroopaFuncEqual(&mCurrentFunc, GetAdvanceJumpOnLandingFromResolveEnemyContact()) == 0) {
         return;
     }
     if ((mFacing == FACING_LEFT && halfOverlapColumn > 0) || (mFacing == FACING_RIGHT && halfOverlapColumn < 0)) {
@@ -832,8 +832,7 @@ void KoopaTroopa::ResolveEnemyContact(Collider *collider, ReactiveObject *other)
 void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other) {
     u8 contactSide = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
     if (GetBlueShellSlideKind(other) == 1) {
-        if (func_ov010_020de3a8_inline(&mCurrentFunc, GetAdvanceUntilCounterEndsFromResolveContactWithPlayerFirst()) !=
-            0) {
+        if (IsKoopaTroopaFuncEqual(&mCurrentFunc, GetAdvanceUntilCounterEndsFromResolveContactWithPlayerFirst()) != 0) {
             mContactSide = contactSide;
             mOwnerSlot = other->mOwnerSlot;
             mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_BLUE_SHELL_SLIDE;
@@ -841,11 +840,11 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *o
         }
         if (this->ResolveStompContact(collider, 0x480, 1, 0) == 1) {
             mVelocity.y = 0;
-            if (func_ov010_020de3a8_inline(&mCurrentFunc,
-                                           GetAdvanceHorizontalSpeedCycleFromResolveContactWithPlayerKind1()) != 0 ||
-                func_ov010_020de3a8_inline(&mCurrentFunc,
-                                           GetAdvanceVerticalSpeedCycleFromResolveContactWithPlayerKind1()) != 0 ||
-                func_ov010_020de3a8_inline(&mCurrentFunc, GetAdvanceJumpOnLandingFromResolveContactWithPlayerFirst()) !=
+            if (IsKoopaTroopaFuncEqual(&mCurrentFunc,
+                                       GetAdvanceHorizontalSpeedCycleFromResolveContactWithPlayerKind1()) != 0 ||
+                IsKoopaTroopaFuncEqual(&mCurrentFunc,
+                                       GetAdvanceVerticalSpeedCycleFromResolveContactWithPlayerKind1()) != 0 ||
+                IsKoopaTroopaFuncEqual(&mCurrentFunc, GetAdvanceJumpOnLandingFromResolveContactWithPlayerFirst()) !=
                     0) {
                 SetCurrentFunc(GetAdvanceGroundMoveFromResolveContactWithPlayerFirst());
                 return;
@@ -864,18 +863,17 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *o
         if (mFacing == contactSide) {
             return;
         }
-        if (func_ov010_020de3a8_inline(&mCurrentFunc, GetAdvanceGroundMoveFromResolveContactWithPlayerSecond()) != 0) {
+        if (IsKoopaTroopaFuncEqual(&mCurrentFunc, GetAdvanceGroundMoveFromResolveContactWithPlayerSecond()) != 0) {
             SetCurrentFunc(GetAdvanceFlipDirectionEntryFromResolveContactWithPlayer());
             return;
         }
-        if (func_ov010_020de3a8_inline(&mCurrentFunc, GetAdvanceJumpOnLandingFromResolveContactWithPlayerSecond()) ==
-            0) {
+        if (IsKoopaTroopaFuncEqual(&mCurrentFunc, GetAdvanceJumpOnLandingFromResolveContactWithPlayerSecond()) == 0) {
             return;
         }
         SetCurrentFunc(GetAdvanceReverseThenPrevFuncFromResolveContactWithPlayer());
         return;
     }
-    if (func_ov010_020de3a8_inline(&mCurrentFunc, GetAdvanceUntilCounterEndsFromResolveContactWithPlayerThird()) != 0) {
+    if (IsKoopaTroopaFuncEqual(&mCurrentFunc, GetAdvanceUntilCounterEndsFromResolveContactWithPlayerThird()) != 0) {
         if (TryStartBeingCarriedBy((SlotPlayer *) other) != 0) {
             return;
         }
@@ -888,12 +886,11 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *o
             return;
         }
         mVelocity.y = 0;
-        if (func_ov010_020de3a8_inline(&mCurrentFunc,
-                                       GetAdvanceHorizontalSpeedCycleFromResolveContactWithPlayerNotKind1()) != 0 ||
-            func_ov010_020de3a8_inline(&mCurrentFunc,
-                                       GetAdvanceVerticalSpeedCycleFromResolveContactWithPlayerNotKind1()) != 0 ||
-            func_ov010_020de3a8_inline(&mCurrentFunc, GetAdvanceJumpOnLandingFromResolveContactWithPlayerThird()) !=
-                0) {
+        if (IsKoopaTroopaFuncEqual(&mCurrentFunc,
+                                   GetAdvanceHorizontalSpeedCycleFromResolveContactWithPlayerNotKind1()) != 0 ||
+            IsKoopaTroopaFuncEqual(&mCurrentFunc, GetAdvanceVerticalSpeedCycleFromResolveContactWithPlayerNotKind1()) !=
+                0 ||
+            IsKoopaTroopaFuncEqual(&mCurrentFunc, GetAdvanceJumpOnLandingFromResolveContactWithPlayerThird()) != 0) {
             SetCurrentFunc(GetAdvanceGroundMoveFromResolveContactWithPlayerThird());
             return;
         }
@@ -929,11 +926,11 @@ BOOL KoopaTroopa::TryReflectOffObject(ReactiveObject *other) {
     if (mStateNumber == 3 || mStateNumber == 4) {
         return FALSE;
     }
-    if (func_ov010_020de3a8_inline(&mCurrentFunc, GetAdvanceFlipDirectionEntryFromTryReflectOffObject()) != 0) {
+    if (IsKoopaTroopaFuncEqual(&mCurrentFunc, GetAdvanceFlipDirectionEntryFromTryReflectOffObject()) != 0) {
         SetCurrentFunc(GetAdvanceGroundMoveFromTryReflectOffObject());
         return TRUE;
     }
-    if (func_ov010_020de3a8_inline(&mCurrentFunc, GetAdvanceReverseThenPrevFuncFromTryReflectOffObject()) != 0) {
+    if (IsKoopaTroopaFuncEqual(&mCurrentFunc, GetAdvanceReverseThenPrevFuncFromTryReflectOffObject()) != 0) {
         SetCurrentFunc(GetAdvanceJumpOnLandingFromTryReflectOffObject());
         return TRUE;
     }
@@ -957,7 +954,7 @@ s32 KoopaTroopa::DrawObject() {
     s32 direction;
     if (mReflectTimer != 0) {
         direction = mOtherSide;
-    } else if (func_ov010_020de3a8_inline(&mCurrentFunc, GetAdvanceHorizontalSpeedCycleFromDrawObject()) != 0) {
+    } else if (IsKoopaTroopaFuncEqual(&mCurrentFunc, GetAdvanceHorizontalSpeedCycleFromDrawObject()) != 0) {
         direction = mDrawDirection;
     } else {
         direction = mFacing;
@@ -1108,7 +1105,7 @@ void KoopaTroopa::ReactToGroundPoundDive() {
         mCollider.RemoveFromColliderList();
         s8 slotIndex = mOwnerSlot;
         AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, slotIndex);
-        if (func_ov010_020ddeec_inline(object->mPower, SLOT_PLAYER_STATE_POWER_BLUE_SHELL) != 0) {
+        if (IsPowerValueEqual(object->mPower, SLOT_PLAYER_STATE_POWER_BLUE_SHELL) != 0) {
             SetSlotPowerAndStartBoxState(mOwnerSlot, 3);
         } else {
             object->TryRequestAllowedPower(5);

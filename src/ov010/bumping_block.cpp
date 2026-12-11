@@ -13,7 +13,7 @@ static inline BOOL func_ov010_020cf0f0_inline(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
-static inline BOOL func_ov010_020cf290_inline(ReactiveObject *reactiveObject) {
+static inline BOOL IsInReactiveObjectGroup(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
 }
 
@@ -37,7 +37,7 @@ void RecordContactSlotAndStrikeObject(BumpingBlock *block, ReactiveObject *touch
             block->mContactKind = BUMPING_BLOCK_CONTACT_KIND_GROUND_POUND_DIVE;
         }
     }
-    if (!func_ov010_020cf290_inline(touchingObject)) {
+    if (!IsInReactiveObjectGroup(touchingObject)) {
         return;
     }
     if (touchingObject->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
@@ -97,7 +97,7 @@ void RecordContactSlotAndMarkContent(BumpingBlock *block, ReactiveObject *touchi
             block->mContactKind = BUMPING_BLOCK_CONTACT_KIND_GROUND_POUND_DIVE;
         }
     }
-    if (!func_ov010_020cf290_inline(touchingObject)) {
+    if (!IsInReactiveObjectGroup(touchingObject)) {
         return;
     }
     if (touchingObject->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {

@@ -218,7 +218,7 @@ TileContactU32NoArgFn gCornerAdvanceBySide[4] = {
 
 inline Vector::Vector() {}
 
-static inline BOOL func_ov000_020aa11c_inline(u32 tileValue, u32 flags) {
+static inline BOOL IsTileStrikeAllowedByFlags(u32 tileValue, u32 flags) {
     if (!(tileValue & 0x100000)) {
         return FALSE;
     }
@@ -231,7 +231,7 @@ static inline BOOL func_ov000_020aa11c_inline(u32 tileValue, u32 flags) {
     return TRUE;
 }
 
-static inline BOOL func_ov000_020a94c8_inline1(s8 power) {
+static inline BOOL IsPowerGiant(s8 power) {
     return power == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
@@ -239,7 +239,7 @@ static inline BOOL IsTinyPower(s8 power) {
     return power == SLOT_PLAYER_STATE_POWER_TINY;
 }
 
-static inline BOOL func_ov000_020a70a0_inline2(u32 tileValue, u32 strikeRequestBits, u32 flaggedTileRequestBits) {
+static inline BOOL IsTileStrikeAllowedByMasks(u32 tileValue, u32 strikeRequestBits, u32 flaggedTileRequestBits) {
     if (!(tileValue & 0x100000)) {
         return FALSE;
     }
@@ -252,7 +252,7 @@ static inline BOOL func_ov000_020a70a0_inline2(u32 tileValue, u32 strikeRequestB
     return TRUE;
 }
 
-static inline s32 func_ov000_020a6d3c_inline(u32 tileValue, s32 v1) {
+static inline s32 ComputeTopSlopeDepth(u32 tileValue, s32 v1) {
     return gTopSlopeProfiles[tileValue & 0xff].mLeftDepth +
            (s32) ((s64) (v1 & 0xffff) * gTopSlopeProfiles[tileValue & 0xff].mDepthSlope + 0x800 >> 12);
 }
@@ -787,7 +787,7 @@ u32 TileContact::ProbeUndersideBumpTile(s32 offsetX, s32 offsetY, u32 flags, Und
                     contactBits |= 0x80002000;
                 }
             } else if (tileValue & 0x100000) {
-                BOOL isBlockFlagAllowed = func_ov000_020aa11c_inline(tileValue, flags);
+                BOOL isBlockFlagAllowed = IsTileStrikeAllowedByFlags(tileValue, flags);
                 if (isBlockFlagAllowed) {
                     if (ResolveTileStrike(blockX, blockY, tileValue & 0xff, 1, 2, 0, mOwnerSlot, GetOwnerGroup())) {
                         contactBits |= 0x80000000;
@@ -1173,7 +1173,7 @@ u32 TileContact::RefreshPlayerSideContacts(SlotPlayer *player) {
     }
     solidSides = solidBits & 3;
     if (solidSides == 3 || (mContactFlags & TILE_CONTACT_FLAG_BOTH_SIDES_SOLID)) {
-        if (!func_ov000_020a94c8_inline1(player->mPower)) {
+        if (!IsPowerGiant(player->mPower)) {
             if (!(player->mUnk_784 & 0x40)) {
                 probeFlags |= 0x80000000;
                 player->mPos.x += 0x1000;
@@ -1260,7 +1260,7 @@ u32 TileContact::RefreshPlayerSideContacts(SlotPlayer *player) {
     if (mDamageFlags & ((i ^ 12) & 0xff)) {
         mirroredSideContacts = 0;
     }
-    if (solidSides == 3 && !func_ov000_020a94c8_inline1(player->mPower) && !(player->mUnk_784 & 0x40)) {
+    if (solidSides == 3 && !IsPowerGiant(player->mPower) && !(player->mUnk_784 & 0x40)) {
         mContactFlags |= TILE_CONTACT_FLAG_BOTH_SIDES_SOLID;
     } else if (solidBits == 0) {
         mContactFlags &= ~TILE_CONTACT_FLAG_BOTH_SIDES_SOLID;
@@ -2472,7 +2472,7 @@ void Collider::ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot, u8
                     ResolveTileStrike(blockColumn << 12, blockY, tileValue & 0xff, 0, direction, 0, ownerSlot,
                                       ownerGroup);
                 }
-            } else if (func_ov000_020a70a0_inline2(tileValue, strikeRequestBits, flaggedTileRequestBits)) {
+            } else if (IsTileStrikeAllowedByMasks(tileValue, strikeRequestBits, flaggedTileRequestBits)) {
                 WriteTileAndBreakBlock(blockColumn << 12, blockY, tileValue & 0xff, 1, direction, ownerSlot,
                                        ownerGroup);
                 if (attackSoundBits != 0) {
@@ -2582,7 +2582,7 @@ BOOL TryFindTileTopBelow(Vector &pos, Vector *out) {
         if (tileValue & 0x200000) {
             u32 posX = pos.x;
             i = y << 12 & 0xffff0000;
-            i += func_ov000_020a6d3c_inline(tileValue, posX);
+            i += ComputeTopSlopeDepth(tileValue, posX);
             out->x = posX;
             out->y = -i;
             out->z = pos.z;

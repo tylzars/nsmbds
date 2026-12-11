@@ -13,7 +13,7 @@ static inline Vec3 *func_ov010_020e8168_inline(Vector *vector) {
     return vector;
 }
 
-static inline BOOL func_ov010_020e8410_inline(SlotPlayer *slotPlayer) {
+static inline BOOL IsPlayerPowerGiant(SlotPlayer *slotPlayer) {
     return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
@@ -91,7 +91,7 @@ BOOL ModelProjectile::AdvanceFourthKind() {
         UpdatePos();
         mRotation.mAngleZ = mRotation.mAngleZ + 0x400;
         Vector emitterPos;
-        func_ov010_02105640_inline(emitterPos, mPos.x, mPos.y, 0x101000);
+        SetVectorComponents(emitterPos, mPos.x, mPos.y, 0x101000);
         if (ClassifyContact() != 0) {
             mUnk_7c = 0;
             CreateSecondEmitterAt(0x1b, emitterPos);
@@ -122,10 +122,10 @@ BOOL ModelProjectile::AdvanceFourthKind() {
             reverseDirection[0] = -unitVelocity.x;
             reverseDirection[1] = -unitVelocity.y;
             reverseDirection[2] = -unitVelocity.z;
-            func_ov010_02105640_inline(emitterPos, mPos.x, mPos.y, mPos.z);
+            SetVectorComponents(emitterPos, mPos.x, mPos.y, mPos.z);
             mUnk_8c = KeepOrCreateSecondEmitterEntry(mUnk_8c, 0x14, emitterPos, reverseDirection, NULL, NULL,
                                                      GetEmitterKeeper());
-            func_ov010_02105640_inline(emitterPos, mPos.x, mPos.y, mPos.z);
+            SetVectorComponents(emitterPos, mPos.x, mPos.y, mPos.z);
             mUnk_90 = KeepOrCreateSecondEmitterEntry(mUnk_90, 0x15, emitterPos, reverseDirection, NULL, NULL, NULL);
         }
     }
@@ -154,7 +154,7 @@ BOOL ModelProjectile::ApplyFourthKindContact() {
                 CreateEmitters121And122At(emitterPos);
                 return TRUE;
             }
-            if (func_ov010_020e8410_inline(object)) {
+            if (IsPlayerPowerGiant(object)) {
                 StartSoundId(SE_EMY_KAME_KERU, &mPos);
                 CreateEmitters121And122At(emitterPos);
             } else {

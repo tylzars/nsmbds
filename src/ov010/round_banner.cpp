@@ -267,7 +267,7 @@ static inline BOOL IsEndBitClear(void) {
             SCREEN_TRANSITION_LEVEL_FLAG_FADE_OUT_BUSY) == 0;
 }
 
-static inline BOOL func_ov010_020fc214_inline(void) {
+static inline BOOL IsLinkSessionForSlideIn(void) {
     return gLinkSessionKind != 0;
 }
 
@@ -275,7 +275,7 @@ void RoundBanner::InitSlideIn() {
     mPos.x = 0x180000;
     mStep = 0;
     mScaleTableIndex = 0;
-    if (func_ov010_020fc214_inline() != 0) {
+    if (IsLinkSessionForSlideIn() != 0) {
         mOamSourceEntry = gLinkSlideInOamSourceEntryByVariant[mVariant];
         UploadSlotFileToMainObjVram(gLinkSlideInFileIdByVariant[mVariant], 0);
     } else {

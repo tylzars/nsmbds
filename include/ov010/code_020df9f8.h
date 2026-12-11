@@ -112,7 +112,7 @@ public:
     /* 45b */ u8 pad_45b;
 };
 
-static inline BOOL func_ov010_020e0764_inline(GoombaFn *functionPointer, GoombaFn function) {
+static inline BOOL IsGoombaFuncEqual(GoombaFn *functionPointer, GoombaFn function) {
     return *functionPointer == function;
 }
 
