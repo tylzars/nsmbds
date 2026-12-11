@@ -351,7 +351,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             if (mStartFrames >= 300) {
                 if (func_ov130_02128fb8_inline_c() != 0) {
                     StopMusic(30);
-                    data_ov130_0213ac60 = 0;
+                    gIsSoundGroupSetUp = 0;
                     mState = LOBBY_SCREEN_STATE_COUNT_DOWN_THEN_STOP_AND_START_OUTPUT_EFFECT;
                     mStateCounter = 32;
                 }

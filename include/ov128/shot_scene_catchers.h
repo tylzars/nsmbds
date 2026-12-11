@@ -24,5 +24,5 @@ extern const s32 gCatcherDescentRowsY2[2];
 extern const s32 gCatcherDescentRowsY1[2];
 extern const s32 gCatcherDescentRowsY0[2];
 extern const s32 gCatcherSpeedLimitsX4[2];
-extern const u16 data_ov128_020fba64[8];
-extern const u16 data_ov128_020fba74[8];
+extern const u16 gRunnerStandImages0[8];
+extern const u16 gRunnerStandImages1[8];

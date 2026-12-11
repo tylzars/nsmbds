@@ -205,7 +205,7 @@ s32 FlagEntrance::DrawObject() {
         PlaneVector scale;
         scale.mX = 0x1000;
         scale.mY = 0x1000;
-        AddMainOamEntriesScrolled(data_ov054_0216f710, mPos.x, mPos.y, 0x10, 0, 5, &scale, 0, NULL, 0);
+        AddMainOamEntriesScrolled(gFlagEntranceEntryList, mPos.x, mPos.y, 0x10, 0, 5, &scale, 0, NULL, 0);
     }
     return TRUE;
 }

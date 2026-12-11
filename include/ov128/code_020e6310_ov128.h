@@ -9,7 +9,7 @@ struct OamSourceEntry;
 extern const s32 gSmallStepOffsets[];
 extern const s32 gLargeStepOffsets[];
 extern OamSourceEntry *gMarkerEntry;
-extern OamSourceEntry *data_ov128_02102e2c[];
+extern OamSourceEntry *gAttemptsRemainingEntryTable[];
 extern u8 *gPatternCells[];
 extern u8 gCellFlipEntryIndices[];
 extern void *gCellEntries[];

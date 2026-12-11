@@ -104,7 +104,7 @@ void MultiEdgeShot::Draw() {
     if (mIsActive == 0) {
         return;
     }
-    DrawEntriesOnLower(data_ov127_020b53c8, mPos.mX / 4096, mPos.mY / 4096, -1, -1);
+    DrawEntriesOnLower(gDraggedActorSingleEntryPointer, mPos.mX / 4096, mPos.mY / 4096, -1, -1);
 }
 
 BOOL MultiEdgeShot::IsWithinRadius(PlaneVector *targetPos) {

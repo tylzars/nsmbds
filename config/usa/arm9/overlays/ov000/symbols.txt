@@ -1402,7 +1402,7 @@ gSavedBg3ScreenBySlot kind:bss addr:0x020cad5c
 gBottomBoundOverrides kind:bss addr:0x020cad64
 gLeftScrollBounds kind:bss addr:0x020cad6c
 gSlotTopBounds kind:bss addr:0x020cad74
-data_ov000_020cad7c kind:bss addr:0x020cad7c
+gInverseZoom kind:bss addr:0x020cad7c
 gTileMapViewReservedByte kind:bss addr:0x020cad84
 gViewHeight kind:bss addr:0x020cad8c
 gViewTop kind:bss addr:0x020cad94
@@ -1412,14 +1412,14 @@ gPrevSurfaceHeights kind:bss addr:0x020cadac
 gZoom kind:bss addr:0x020cadb4
 gLeftBoundOverrides kind:bss addr:0x020cadbc
 gSlotLeftBounds kind:bss addr:0x020cadc4
-data_ov000_020cadcc kind:bss addr:0x020cadcc
-data_ov000_020cadd4 kind:bss addr:0x020cadd4
+gViewLeftBeforeShake kind:bss addr:0x020cadcc
+gViewTopBeforeShake kind:bss addr:0x020cadd4
 data_ov000_020caddc kind:bss addr:0x020caddc
 data_ov000_020cade4 kind:bss addr:0x020cade4
 gRightScrollBounds kind:bss addr:0x020cadec
 gSlotRightBounds kind:bss addr:0x020cadf4
 gVerticalScrollOffsets kind:bss addr:0x020cadfc
-data_ov000_020cae04 kind:bss addr:0x020cae04
+gInverseZoomSquared kind:bss addr:0x020cae04
 gSurfaceHeights kind:bss addr:0x020cae0c
 gScrollEdgeY kind:bss addr:0x020cae14
 gViewLeft kind:bss addr:0x020cae1c
@@ -1434,7 +1434,7 @@ gTileMapViewHandlers kind:bss addr:0x020cae80
 gBg3EntryScreenIndices kind:bss addr:0x020cae98
 gSlotViewCenterPos kind:bss addr:0x020caeb8
 gSlotViewVelocity kind:bss addr:0x020caed8
-data_ov000_020caef8 kind:bss addr:0x020caef8
+gSlotZoomBoundsRect kind:bss addr:0x020caef8
 gHorizontalScrolls kind:bss addr:0x020caf18
 gVerticalScrolls kind:bss addr:0x020caf38
 gMirrorTransitionStateHandlers kind:bss addr:0x020caf58

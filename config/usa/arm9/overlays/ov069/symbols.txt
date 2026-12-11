@@ -47,7 +47,7 @@ _Z11CreateGoremv kind:function(arm,size=0x8c) addr:0x02178148
 gLeapSpeedX kind:data(any) addr:0x021781d4
 gStrideSpeedX kind:data(any) addr:0x021781dc
 gMoveAwayRangeX kind:data(any) addr:0x021781e4
-data_ov069_021781ec kind:data(any) addr:0x021781ec
+gGoremTopBounds kind:data(any) addr:0x021781ec
 gDropKindByIndex kind:data(any) addr:0x021781f4
 gGoremNodeHeadBoundsOffsetsY kind:data(any) addr:0x02178208
 gGoremFixedHeadBoundsOffsetsY kind:data(any) addr:0x0217821c

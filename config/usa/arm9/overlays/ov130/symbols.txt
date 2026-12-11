@@ -685,7 +685,7 @@ data_ov130_02139098 kind:data(any) addr:0x02139098
 gMenuEntryCodes kind:data(byte[54]) addr:0x02139100
 gFadeOutColorDefault kind:data(byte[2]) addr:0x02139194
 gFadeInColorDefault kind:data(byte[2]) addr:0x02139198
-data_ov130_021391cc kind:data(word[212]) addr:0x021391cc
+gKindChars0 kind:data(word[212]) addr:0x021391cc
 gPopupMenuButtonCenterRows kind:data(byte[2]) addr:0x0213951c
 gLevelButtonInitPosX kind:data(any) addr:0x02139520
 gConfirmButtonOtherImageIndexTable kind:data(any) addr:0x02139524
@@ -726,7 +726,7 @@ data_ov130_0213966c kind:bss addr:0x0213966c
 gSoundArc kind:bss addr:0x02139670
 gSoundEntryPool kind:bss(size=0x560) addr:0x02139700
 gCaptureBuffer kind:bss(size=0x1000) addr:0x02139c60
-data_ov130_0213ac60 kind:bss(size=0x1) addr:0x0213ac60
+gIsSoundGroupSetUp kind:bss(size=0x1) addr:0x0213ac60
 gHasReadBlocks kind:bss(size=0x1) addr:0x0213ac64
 data_ov130_0213ac68 kind:bss addr:0x0213ac68
 gBackgroundAffineWriter kind:bss(size=0x34) addr:0x0213ac78
@@ -742,7 +742,7 @@ gPlayerRanks kind:bss addr:0x0213acd0
 gPlayerRemainingCounts kind:bss addr:0x0213acd4
 gPlayerCounts kind:bss(size=0x8) addr:0x0213acd8
 gIsSubBgCaptureSetUp kind:bss(size=0x1) addr:0x0213ace0
-data_ov130_0213ace4 kind:bss(size=0x1) addr:0x0213ace4
+gIsWindowFadePending kind:bss(size=0x1) addr:0x0213ace4
 gWindowFirstRowWritten kind:bss(size=0x1) addr:0x0213ace8
 gFadeInColorKind2 kind:bss(size=0x2) addr:0x0213acec
 gFadeOutColorKind2 kind:bss(size=0x2) addr:0x0213acf0

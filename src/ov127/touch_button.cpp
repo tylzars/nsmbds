@@ -92,7 +92,7 @@ OamSourceEntry *gKindEntryLists[47] = {
     gPlayerEntryLists[0],
 };
 
-const u8 *gKindChars[47] = {data_ov130_021391cc,
+const u8 *gKindChars[47] = {gKindChars0,
                             NULL,
                             NULL,
                             data_ov127_020acd94,

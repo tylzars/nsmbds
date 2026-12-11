@@ -12,7 +12,7 @@ extern "C" OamSourceEntry gCounterDigit8Entry = {0x80f8, 0xffff0008};
 extern "C" OamSourceEntry gCounterDigit9Entry = {0x80f8, 0xffff0009};
 extern "C" OamSourceEntry gCourseValueDigit3Entry = {0x80f8, 0xffff004f};
 extern "C" OamSourceEntry gCellTilePartial15Entry = {0x81f040f8, 0xffff1038};
-extern "C" OamSourceEntry data_ov054_0216ec70 = {0x81f000f0, 0xffff500d};
+extern "C" OamSourceEntry gCounterDigitEntryList12 = {0x81f000f0, 0xffff500d};
 extern "C" OamSourceEntry gCounterDigitEntryList13 = {0x1f800f8, 0xffff0011};
 extern "C" OamSourceEntry gCounterDigitEntryList14 = {0x1f800f8, 0xffff0011};
 extern "C" OamSourceEntry gCellTilePartial17Entry = {0x81f040f8, 0xffff103c};
@@ -48,7 +48,7 @@ extern "C" OamSourceEntry gCourseValueDigit2Entry = {0x80f8, 0xffff004e};
 extern "C" OamSourceEntry gCounterDigit2Entry = {0x80f8, 0xffff0002};
 extern "C" OamSourceEntry gCourseValueTwoDigitEntries[3] = {
     {0x1a8000, 0x44}, {0x128000, 0x44}, {0x40000000, 0xffff0045}};
-extern "C" OamSourceEntry data_ov054_0216ecb8[4] = {
+extern "C" OamSourceEntry gCourseValueSkipCountEntries[4] = {
     {0x801c0000, 0x500d}, {0x80004008, 0x6046}, {0x803b4008, 0x6048}, {0x805b4008, 0xffff604a}};
 extern "C" OamSourceEntry gCoinDigitEntries[4] = {
     {0xe80f8, 9}, {0x680f8, 9}, {0x41f600f8, 0xa}, {0x41e900f8, 0xffff300b}};
@@ -60,18 +60,56 @@ extern "C" OamSourceEntry gSecondsDigitEntries[4] = {
     {0xc80f8, 3}, {0x480f8, 3}, {0x1fc80f8, 3}, {0x41ec00f8, 0xffff600c}};
 extern "C" OamSourceEntry gGaugeCellEntries[5] = {
     {0x81c340f8, 0x101a}, {0x81da40f8, 0x101a}, {0x81f140f8, 0x101a}, {0x800840f8, 0x101a}, {0x801f40f8, 0xffff101a}};
-extern "C" OamSourceEntry *gCounterDigitEntryLists[53] = {
-    &gCounterDigit0Entry,          &gCounterDigit1Entry,        &gCounterDigit2Entry,      &gCounterDigit3Entry,
-    &gCounterDigit4Entry,          &gCounterDigit5Entry,        &gCounterDigit6Entry,      &gCounterDigit7Entry,
-    &gCounterDigit8Entry,          &gCounterDigit9Entry,        gCoinDigitEntries,         gSecondsDigitEntries,
-    &data_ov054_0216ec70,          &gCounterDigitEntryList13,   &gCounterDigitEntryList14, gGaugeAnchorEntries,
-    &gCounterDigitEntryList16,     &gCounterDigitEntryList17,   gGaugeCellEntries,         &gCellTileEmptyEntry,
-    &gCellTilePartial1Entry,       &gCellTilePartial2Entry,     &gCellTilePartial3Entry,   &gCellTilePartial4Entry,
-    &gCellTilePartial5Entry,       &gCellTilePartial6Entry,     &gCellTilePartial7Entry,   &gCellTilePartial8Entry,
-    &gCellTilePartial9Entry,       &gCellTilePartial10Entry,    &gCellTilePartial11Entry,  &gCellTilePartial12Entry,
-    &gCellTilePartial13Entry,      &gCellTilePartial14Entry,    &gCellTilePartial15Entry,  &gCellTilePartial16Entry,
-    &gCellTilePartial17Entry,      &gCellTilePartial18Entry,    &gCellTilePartial19Entry,  &gCellTileFullEntry,
-    gCourseValueThreeDigitEntries, gCourseValueTwoDigitEntries, data_ov054_0216ecb8,       &gCourseValueDigit0Entry,
-    &gCourseValueDigit1Entry,      &gCourseValueDigit2Entry,    &gCourseValueDigit3Entry,  &gCourseValueDigit4Entry,
-    &gCourseValueDigit5Entry,      &gCourseValueDigit6Entry,    &gCourseValueDigit7Entry,  &gCourseValueDigit8Entry,
-    &gCourseValueDigit9Entry};
+extern "C" OamSourceEntry *gCounterDigitEntryLists[53] = {&gCounterDigit0Entry,
+                                                          &gCounterDigit1Entry,
+                                                          &gCounterDigit2Entry,
+                                                          &gCounterDigit3Entry,
+                                                          &gCounterDigit4Entry,
+                                                          &gCounterDigit5Entry,
+                                                          &gCounterDigit6Entry,
+                                                          &gCounterDigit7Entry,
+                                                          &gCounterDigit8Entry,
+                                                          &gCounterDigit9Entry,
+                                                          gCoinDigitEntries,
+                                                          gSecondsDigitEntries,
+                                                          &gCounterDigitEntryList12,
+                                                          &gCounterDigitEntryList13,
+                                                          &gCounterDigitEntryList14,
+                                                          gGaugeAnchorEntries,
+                                                          &gCounterDigitEntryList16,
+                                                          &gCounterDigitEntryList17,
+                                                          gGaugeCellEntries,
+                                                          &gCellTileEmptyEntry,
+                                                          &gCellTilePartial1Entry,
+                                                          &gCellTilePartial2Entry,
+                                                          &gCellTilePartial3Entry,
+                                                          &gCellTilePartial4Entry,
+                                                          &gCellTilePartial5Entry,
+                                                          &gCellTilePartial6Entry,
+                                                          &gCellTilePartial7Entry,
+                                                          &gCellTilePartial8Entry,
+                                                          &gCellTilePartial9Entry,
+                                                          &gCellTilePartial10Entry,
+                                                          &gCellTilePartial11Entry,
+                                                          &gCellTilePartial12Entry,
+                                                          &gCellTilePartial13Entry,
+                                                          &gCellTilePartial14Entry,
+                                                          &gCellTilePartial15Entry,
+                                                          &gCellTilePartial16Entry,
+                                                          &gCellTilePartial17Entry,
+                                                          &gCellTilePartial18Entry,
+                                                          &gCellTilePartial19Entry,
+                                                          &gCellTileFullEntry,
+                                                          gCourseValueThreeDigitEntries,
+                                                          gCourseValueTwoDigitEntries,
+                                                          gCourseValueSkipCountEntries,
+                                                          &gCourseValueDigit0Entry,
+                                                          &gCourseValueDigit1Entry,
+                                                          &gCourseValueDigit2Entry,
+                                                          &gCourseValueDigit3Entry,
+                                                          &gCourseValueDigit4Entry,
+                                                          &gCourseValueDigit5Entry,
+                                                          &gCourseValueDigit6Entry,
+                                                          &gCourseValueDigit7Entry,
+                                                          &gCourseValueDigit8Entry,
+                                                          &gCourseValueDigit9Entry};

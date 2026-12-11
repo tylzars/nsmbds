@@ -422,13 +422,13 @@ gTileImageByteOffsets kind:data(any) addr:0x020d964c
 gBgIdentityMatrix kind:data(any) addr:0x020d965c
 gLogoPartResetTable kind:data(any) addr:0x020d966c
 gLogoPartDrawEntries kind:data(word[18]) addr:0x020d9684
-data_ov009_020d96cc kind:data(any) addr:0x020d96cc
+gTitleCharacterBodyRows kind:data(any) addr:0x020d96cc
 gFileAnimationIndexByAnimation kind:data(any) addr:0x020d96d0
 gTitleAnimationRecords kind:data(word[108]) addr:0x020d9718
 gFlashPositionsX kind:data(word[3]) addr:0x020d98c8
 gTitleKoopajrSecondSoundFrames kind:data(any) addr:0x020d98d4
 gTitleKoopajrFirstSoundFrames kind:data(word[4]) addr:0x020d98e0
-data_ov009_020d98f0 kind:data(word) addr:0x020d98f0
+gTitleCharacterEmitterHalfwords kind:data(word) addr:0x020d98f0
 gKinojiEntryTable kind:data(byte[50]) addr:0x020d98f4
 gSHanaStartPosXs kind:data(word[2]) addr:0x020d9928
 gTtlBirdEntryTable kind:data(any) addr:0x020d9930
@@ -721,7 +721,7 @@ gSecondExtraButtonSourceEntries kind:data(any) addr:0x020db854
 gSecondChoiceButtonEntries kind:data(any) addr:0x020db8b4
 gFirstExtraButtonSourceEntries kind:data(any) addr:0x020db914
 gSlotPanelAlwaysSourceEntries kind:data(word[28]) addr:0x020db974
-data_ov009_020db9e4 kind:data(any) addr:0x020db9e4
+gFileTableSlot4Tables0Entry8 kind:data(any) addr:0x020db9e4
 gFileTableSlot4Tables0Entry7 kind:data(any) addr:0x020db9ec
 gFileTableSlot4Tables0Entry4 kind:data(any) addr:0x020db9f4
 gFileTableSlot4Tables0Entry0 kind:data(any) addr:0x020db9fc

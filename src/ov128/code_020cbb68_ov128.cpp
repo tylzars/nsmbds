@@ -84,7 +84,7 @@ s32 DiceScene::TryInitOnCreate() {
     FreeBlockIfNotNull(subObjPalette);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 1, 16, 8);
     reg_G2S_DB_BLDCNT = 0;
-    Unk020b32dc *entryRecord = (Unk020b32dc *) data_ov127_020b32dc;
+    Unk020b32dc *entryRecord = (Unk020b32dc *) gUpperEntryRecordsPointer;
     s32 endMarker;
     do {
         entryRecord->mUnk_00 = (entryRecord->mUnk_00 & ~0xc00) | 0x400;
@@ -565,10 +565,10 @@ s32 DiceScene::DrawObject() {
         s32 entryIndex;
         for (entryIndex = 0; entryIndex < 6; entryIndex++) {
             if (entryIndex != skippedEntryIndex) {
-                DrawEntriesOnUpper(data_ov127_020b32c4[entryIndex], 40, entryIndex * 16 + 12, -1, -1);
+                DrawEntriesOnUpper(gDiceSceneUpperRowEntries[entryIndex], 40, entryIndex * 16 + 12, -1, -1);
             }
         }
-        DrawEntriesOnUpper(data_ov127_020b32dc, 40, 56, -1, -1);
+        DrawEntriesOnUpper(gUpperEntryRecordsPointer, 40, 56, -1, -1);
     }
     DrawShownAmount(12, 12, 0);
     DrawTally(224, 20, 1);

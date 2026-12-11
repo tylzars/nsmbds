@@ -81,7 +81,7 @@ s32 FingerTarget::TryInitOnCreate() {
 
 s32 FingerTarget::DrawObject() {
     Vector drawPos(mPos.x, mPos.y, 0);
-    AddMainOamEntriesScrolled(data_ov054_0216fd78[0], drawPos.x, drawPos.y, 0, 0, 3, NULL, 0, NULL, 0);
+    AddMainOamEntriesScrolled(gFileTableSlot21Tables0[0], drawPos.x, drawPos.y, 0, 0, 3, NULL, 0, NULL, 0);
     return 1;
 }
 

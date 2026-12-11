@@ -47,8 +47,8 @@ inline MultiJumpSceneFn MultiJumpScene::GetAdvanceFinishTimerThenStartResultFrom
     return &MultiJumpScene::AdvanceFinishTimerThenStartResult;
 }
 
-s32 data_ov129_0211a00c[4] = {0x13, 0x1c, 0x11, 0x2f};
-KindTableRecord data_ov129_0211a01c = {{CreateMultiJumpScene, 0x168, 0x168}, 1, 0xc, data_ov129_0211a00c};
+s32 gMultiJumpSceneArchiveSlots[4] = {0x13, 0x1c, 0x11, 0x2f};
+KindTableRecord data_ov129_0211a01c = {{CreateMultiJumpScene, 0x168, 0x168}, 1, 0xc, gMultiJumpSceneArchiveSlots};
 
 MultiJumpCounterAddToken::MultiJumpCounterAddToken() {}
 

@@ -18,8 +18,8 @@
 #include "main/unk_types.h"
 #include "ov127/matrix_entry.h"
 
-s32 data_ov129_02118fbc[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
-KindTableRecord data_ov129_02118fd0 = {{CreateCardHandScene, 0x176, 0x176}, 2, 6, data_ov129_02118fbc};
+s32 gCardHandSceneArchiveSlots[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
+KindTableRecord data_ov129_02118fd0 = {{CreateCardHandScene, 0x176, 0x176}, 2, 6, gCardHandSceneArchiveSlots};
 
 DrawPosCard::DrawPosCard() {}
 
@@ -366,7 +366,8 @@ void CardHandScene::DrawHandsAndTotals() {
                     totalColumn = 232;
                 }
                 if (IsTwoCardHandAtLimit(i)) {
-                    DrawEntriesOnBoth(data_ov129_0211d540, totalColumn + 64, ComputePlayerEntryPosY(i) >> 12, -1, -1);
+                    DrawEntriesOnBoth(gCardHandPlayerEntryPointer, totalColumn + 64, ComputePlayerEntryPosY(i) >> 12,
+                                      -1, -1);
                 } else {
                     s32 entryFixedY = ComputePlayerEntryPosY(i);
                     DrawNumberByDivision(totalColumn, entryFixedY >> 12, ComputeHandTotal(i), -1, 1, 2, 60);
@@ -425,8 +426,8 @@ void CardHandScene::DrawCardAndDoneButtons() {
     if (mIsDoneByPlayer[mCurrentPlayer] == 1) {
         return;
     }
-    DrawEntriesOnLower(data_ov129_0211d564[1], 128, 32, -1, -1);
-    DrawEntriesOnLower(data_ov129_0211d564[0], 128, 72, -1, -1);
+    DrawEntriesOnLower(gCardHandSceneEntryTable[1], 128, 32, -1, -1);
+    DrawEntriesOnLower(gCardHandSceneEntryTable[0], 128, 72, -1, -1);
 }
 
 void CardHandScene::DrawTransferImage() {

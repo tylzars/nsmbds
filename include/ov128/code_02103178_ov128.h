@@ -3,4 +3,4 @@
 #include "types.h"
 #include "main/sub_oam.h"
 
-extern OamSourceEntry data_ov128_0210317c[1];
+extern OamSourceEntry gShotOamEntries[1];

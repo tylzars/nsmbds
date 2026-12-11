@@ -1285,7 +1285,7 @@ void MultiFindScene::DrawCurtains() {
         if (mCurtains[curtainIndex].mIsVisible != 0) {
             s32 curtainHorizontal = mCurtains[curtainIndex].mPosX >> 12;
             s32 curtainVertical = mCurtains[curtainIndex].mPosY >> 12;
-            OamSourceEntryView *imageList = *(OamSourceEntryView **) &data_ov127_020b39f0;
+            OamSourceEntryView *imageList = *(OamSourceEntryView **) &gCurtainEntriesPointer;
             for (;;) {
                 OamRecordView *drawnImage = (OamRecordView *) DrawScaledEntryOnUpper(imageList, curtainHorizontal,
                                                                                      curtainVertical, -1, 1, 0x1000, 0);

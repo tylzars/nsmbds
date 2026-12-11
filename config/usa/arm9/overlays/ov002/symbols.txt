@@ -36,4 +36,4 @@ _ZTV16EntryMenuProcess kind:data(word[20]) addr:0x020cd2b0
 data_ov002_020cd2b8 kind:data(word[18]) addr:0x020cd2b8
 gSlotPowerSetting kind:bss addr:0x020cd300
 gSlotSetupIndex kind:bss addr:0x020cd304
-data_ov002_020cd308 kind:bss(size=0x10) addr:0x020cd308
+gEntryMenuAdvanceMethods kind:bss(size=0x10) addr:0x020cd308

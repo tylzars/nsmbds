@@ -89,8 +89,8 @@ const s32 gCatcherSpeedLimitsX0[2] = {0xc00, 0xc00};
 const s32 gCatcherEndRowsY1[2] = {-0x50, -0x90};
 const s32 gCatcherEndRowsY2[2] = {-0x50, -0x90};
 const s32 gCatcherExitVelocityX[3] = {0x400, -0x400, 0x0};
-const u16 data_ov128_020fba64[8] = {0x10, 0x13, 0x14, 0x13, 0x14, 0x13, 0x10, 0x0};
-const u16 data_ov128_020fba74[8] = {0x10, 0x11, 0x12, 0x11, 0x12, 0x11, 0x10, 0x0};
+const u16 gRunnerStandImages0[8] = {0x10, 0x13, 0x14, 0x13, 0x14, 0x13, 0x10, 0x0};
+const u16 gRunnerStandImages1[8] = {0x10, 0x11, 0x12, 0x11, 0x12, 0x11, 0x10, 0x0};
 
 inline ShotSceneFn ShotScene::AdvanceTimerThenEnterFromSideFunc() {
     return &ShotScene::AdvanceTimerThenEnterFromSide;
@@ -124,7 +124,7 @@ s32 CatcherScene::TryInitOnCreate() {
     reg_G2_BG3CNT = reg_G2_BG3CNT & 0x43 | 0x1210;
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_TAMAIRE_D_2D_MG_BG_PACHINKO_UP_NCG_BIN);
     UncompressToHalfwords(fileData, G2_GetBG3CharPtr());
-    const u16 *gRunnerStandImages[2] = {data_ov128_020fba64, data_ov128_020fba74};
+    const u16 *gRunnerStandImages[2] = {gRunnerStandImages0, gRunnerStandImages1};
     FreeBlockIfNotNull(fileData);
     fileData = LoadFileToHeapAndStoreCache(FILE_VS_TAMAIRE_D_2D_MG_BG_PACHINKO_UP_NCL_BIN);
     GX_LoadBGPltt(fileData, 96, 416);
@@ -2275,7 +2275,7 @@ ShotSceneFn gCatcherStateAdvanceFuncs[15] = {ShotScene::AdvanceTimerThenEnterFro
                                              ShotScene::AdvanceDropCaughtShotsFunc(),
                                              ShotScene::AdvanceTimerThenFlyUpAndOutFunc()};
 
-const u16 *gRunnerStandImages[2] = {data_ov128_020fba64, data_ov128_020fba74};
+const u16 *gRunnerStandImages[2] = {gRunnerStandImages0, gRunnerStandImages1};
 inline ShotSceneFn ShotScene::AdvanceFallAndAddValueFunc() {
     return &ShotScene::AdvanceFallAndAddValue;
 }

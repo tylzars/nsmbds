@@ -1,8 +1,8 @@
 #include "ov127/data_ov127.h"
 #include "ov130/code_02124a70_ov130.h"
 
-void *data_ov127_020b53c8 = data_ov127_020b53cc;
-s32 data_ov127_020b53cc[2] = {0x1fc00fc, -0xaf64};
+void *gDraggedActorSingleEntryPointer = gDraggedActorSingleEntry;
+s32 gDraggedActorSingleEntry[2] = {0x1fc00fc, -0xaf64};
 s32 gTrailSequenceTable1Row4OamEntries[2] = {0x1f84000, -0xaf78};
 s32 gTrailSequenceTable4Row2OamEntries[2] = {0x11f84000, -0xaf7c};
 s32 gTrailSequenceTable1Row2OamEntries[2] = {0x1f84000, -0xaf7c};

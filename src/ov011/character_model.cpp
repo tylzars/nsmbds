@@ -22,17 +22,17 @@ inline void *ModelRender::operator new(unsigned long size) {
 
 const u32 gBodyModelFileIdByCharacter[2] = {0xc52c06dc, 0xc52606d6};
 const u16 gPartTexPlttBaseOffsets[4] = {0x0, 0x20, 0x0, 0x20};
-const u32 data_ov011_0212e524[2] = {0x0, 0x1};
+const u32 gBodyModelIndexBySet[2] = {0x0, 0x1};
 const u16 gBodyTexPlttBaseOffsets[4] = {0x0, 0x20, 0x40, 0x60};
-u32 data_ov011_0212f850[2][2] = {{0x0, 0x1}, {0x10, 0x11}};
+u32 gBodyMatTexImageParamIndices[2][2] = {{0x0, 0x1}, {0x10, 0x11}};
 const u32 gPartHighTexPlttBaseIndices[2][2] = {{0x4, 0x5}, {0xa, 0xb}};
-const u32 data_ov011_0212e574[2][2] = {{0x0, 0x1}, {0x0, 0x1}};
+const u32 gPartModelIndexByCharacterSet[2][2] = {{0x0, 0x1}, {0x0, 0x1}};
 const u32 gPartNoFlagsTexPlttBaseIndices[2][2] = {{0x2, 0x3}, {0x8, 0x9}};
 const u32 gBodyTexPlttBaseIndices[2][2] = {{0x0, 0x1}, {0x6, 0x7}};
 const u32 gPartModelFileIdByCharacter[2][4] = {{0xc52a06d9, 0xc52b06da, 0xc52806d7, 0xc52906d8},
                                                {0xc52406d3, 0xc52506d4, 0xc52206d1, 0xc52306d2}};
-u32 data_ov011_0212f870[2][2][4] = {{{0x2, 0x6, 0xa, 0xe}, {0x4, 0x8, 0xa, 0xe}},
-                                    {{0x12, 0x16, 0x1a, 0x1e}, {0x14, 0x18, 0x1a, 0x1e}}};
+u32 gPartMatTexImageParamIndexBases[2][2][4] = {{{0x2, 0x6, 0xa, 0xe}, {0x4, 0x8, 0xa, 0xe}},
+                                                {{0x12, 0x16, 0x1a, 0x1e}, {0x14, 0x18, 0x1a, 0x1e}}};
 u16 gMatTexPlttBases[2];
 u32 gMatTexImageParams[2];
 
@@ -91,7 +91,7 @@ BOOL CharacterModel::TryInitBodyModelsAndAnimation(u32 animationFileId) {
             return FALSE;
         }
         if (mModelSets[i].mBodyModel->InitModelRenderObject(
-                FindSlotFileData(gBodyModelFileIdByCharacter[mCharacterIndex]), data_ov011_0212e524[i], 1) == 0) {
+                FindSlotFileData(gBodyModelFileIdByCharacter[mCharacterIndex]), gBodyModelIndexBySet[i], 1) == 0) {
             return FALSE;
         }
         if (mModelSets[i].mBodyModel->mModelResource->mInfo.mFirstUnusedMtxStackID > 30) {
@@ -156,7 +156,7 @@ BOOL CharacterModel::TryInitPartModels() {
                 return FALSE;
             }
             if (j < 3) {
-                modelIndex = data_ov011_0212e574[mCharacterIndex][i];
+                modelIndex = gPartModelIndexByCharacterSet[mCharacterIndex][i];
             } else {
                 modelIndex = 0;
             }
@@ -364,14 +364,14 @@ void CharacterModel::ApplyMaterialTextureIds() {
     u32 *partIndexBases;
     u32 *bodyIndices;
     CharacterModelSet *modelSets;
-    bodyIndices = data_ov011_0212f850[mCharacterIndex];
+    bodyIndices = gBodyMatTexImageParamIndices[mCharacterIndex];
     modelSets = mModelSets;
     for (i = 0; i < 2; i++) {
         materialBlock = modelSets[i].mBodyModel->GetMatBlock();
         entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &materialBlock->mDict, materialBlock->mDict.mOfsEntry);
         matData = PTR_AT(NNSG3dResMatData, materialBlock, entryHeader->mUnk_04);
         matData->mTexImageParam = GetMatTexImageParam(bodyIndices[i]);
-        partIndexBases = data_ov011_0212f870[mCharacterIndex][i];
+        partIndexBases = gPartMatTexImageParamIndexBases[mCharacterIndex][i];
         for (j = 0; j < 4; j++) {
             materialBlock = modelSets[i].mPartModels[j]->GetMatBlock();
             indexBase = partIndexBases[j];

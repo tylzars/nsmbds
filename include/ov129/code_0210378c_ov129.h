@@ -241,7 +241,7 @@ extern const u16 gMultiTileEntries[][4];
 extern void *gOwnRankEntries[];
 extern void *gProgressEntriesByParticipant[];
 extern void *gKind1PieceCycleEntries[];
-extern void *data_ov129_0211e5b4[];
+extern void *gMultiBallDecorEntryTable[];
 extern void *gMultiPieceEntriesPointer;
 extern void *gDecorKind0To2Image;
 extern void *gStartPosEntryPointer;

@@ -26,7 +26,7 @@
 #include "code_02067258.h"
 
 Camera *gSceneFirstCamera;
-const u8 data_ov128_020fb2c4[5] = {0, 0x40, 0x80, 0xc0, 0xc0};
+const u8 gSoundSeqOffsetTable[5] = {0, 0x40, 0x80, 0xc0, 0xc0};
 Camera *gSceneSecondCamera;
 void *gSceneObjCharsFile;
 Unk02087fe0 gSceneSubOamCopy[128];
@@ -255,7 +255,7 @@ s32 TwoCameraScene::GetScreenMode() {
 }
 
 void StartSoundSeqWithPanFromX(s32 offsetTableIndex, s32 b, s32 fixedX) {
-    b += data_ov128_020fb2c4[offsetTableIndex];
+    b += gSoundSeqOffsetTable[offsetTableIndex];
     StartSoundSeqArcAndSetupTracks(0, b, 4, 0, 0, func_ov128_020bb5f8(fixedX));
 }
 

@@ -37,9 +37,9 @@ Process *CreateRisingTargetScene() {
     return new RisingTargetScene;
 }
 
-s32 data_ov128_0210092c[3] = {38, 46, 47};
+s32 gRisingTargetSceneArchiveSlots[3] = {38, 46, 47};
 
-KindTableRecord data_ov128_02100938 = {{CreateRisingTargetScene, 356, 356}, 1, 11, data_ov128_0210092c};
+KindTableRecord data_ov128_02100938 = {{CreateRisingTargetScene, 356, 356}, 1, 11, gRisingTargetSceneArchiveSlots};
 
 s32 gGainStartsAvailable;
 s32 gPenaltyTouchCount;

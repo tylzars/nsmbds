@@ -1078,7 +1078,7 @@ extern s32 gJingleVolume;
 
 extern s32 data_ov130_02139664;
 
-extern u8 data_ov130_0213ac60;
+extern u8 gIsSoundGroupSetUp;
 
 extern u8 data_ov130_0213acb4;
 

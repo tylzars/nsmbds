@@ -97,7 +97,7 @@ gChorotankScrollOffsetsX kind:data(any) addr:0x02137064
 gChorotankVelocityXBySide kind:data(any) addr:0x0213706c
 gChorotankFuseTimers kind:data(any) addr:0x02137074
 gChorotankSmallShotVelocityX kind:data(any) addr:0x0213707c
-data_ov019_02137084 kind:data(any) addr:0x02137084
+gChorotankBodyAnimationIndices kind:data(any) addr:0x02137084
 gChorotankActivateAnimationIndices kind:data(any) addr:0x02137090
 gChorotankBodyEmitterOffsetsX kind:data(any) addr:0x0213709c
 gChorotankFireAnimationIndices kind:data(any) addr:0x021370a8

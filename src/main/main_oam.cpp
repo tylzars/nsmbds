@@ -49,7 +49,7 @@ void RefreshZoomAndFourMatrices(void) {
 
     gInverseZoomX = FX_Div(0x1000, gZoom[gCurrentSlot]);
     gInverseZoomY = FX_Div(0x1000, gZoom[gCurrentSlot]);
-    slotBounds = &data_ov000_020caef8[gCurrentSlot];
+    slotBounds = &gSlotZoomBoundsRect[gCurrentSlot];
     u8 *flipBitsPtr = gMatrixFlipBits;
     for (i = recordIndex = 0; i < 4; i++) {
         CopyBoundsRect(slotBounds, &boundsRect);
@@ -229,7 +229,7 @@ void AddMainOamEntriesScrolled(OamSourceEntry *entries, s32 anchorColumn, s32 an
     }
     anchorColumn = (s32) ((((s64) anchorColumn * gInverseZoomX) + 0x800) >> 12) >> 12;
     anchorRow = (s32) ((((s64) anchorRow * gInverseZoomY) + 0x800) >> 12) >> 12;
-    CopyBoundsRect(&data_ov000_020caef8[currentSlot], (BoundsRect *) matrix);
+    CopyBoundsRect(&gSlotZoomBoundsRect[currentSlot], (BoundsRect *) matrix);
     if (scale != NULL) {
         matrix[0] = FX_Div(matrix[0], scale->mX);
         matrix[3] = FX_Div(matrix[3], scale->mY);

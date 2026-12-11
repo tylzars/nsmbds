@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-extern u8 data_ov130_021391cc[848];
+extern u8 gKindChars0[848];

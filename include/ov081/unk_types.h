@@ -103,12 +103,12 @@ public:
     /* 596 */ u8 pad_596[2];
 };
 
-extern const ColliderParams data_ov081_0217b650;
+extern const ColliderParams gPakkunWithBubbleColliderParams;
 extern const ColliderParams gPakkunColliderParams;
-extern const TileBoundsRecord data_ov081_0217b638;
+extern const TileBoundsRecord gPakkunWithBubbleTopBounds;
 extern const TileBoundsRecord gPakkunBoundsRecord;
 extern const Vec3 gPakkunNodeOffset;
-extern const Vec3 data_ov081_0217b674;
-extern const Vec3 data_ov081_0217b680;
+extern const Vec3 gPakkunNodePositionOffset;
+extern const Vec3 gPakkunColliderNodeOffset;
 extern const s16 gPakkunAngleYPerCallByFacing[2];
 extern const s16 gAngleYStopByFacing[2];

@@ -509,8 +509,8 @@ _ZTV15RoundScoreboard kind:data(any) addr:0x0215c764
 gWinMarksLayoutByCharacter kind:data(word[28]) addr:0x0215c7b4
 gLinkRoundBannerEntryList kind:data(any) addr:0x0215c824
 gLinkRoundBannerEntries kind:data(word[8]) addr:0x0215c828
-data_ov052_0215c848 kind:data(any) addr:0x0215c848
-data_ov052_0215c84c kind:data(word[8]) addr:0x0215c84c
+gDropInOamSourceEntryList kind:data(any) addr:0x0215c848
+gDropInOamSourceEntries kind:data(word[8]) addr:0x0215c84c
 gBackgroundPalette kind:bss(size=0x4) addr:0x0215c880
 gDecidedRoundCount kind:bss(size=0x1) addr:0x0215c884
 gManualSelection kind:bss(size=0x1) addr:0x0215c888

@@ -28,8 +28,8 @@ Process *CreateRoundBanner(void) {
 u8 gRoundBannerDrawArgumentsByVariant0[12] = {14, 14, 14, 14, 15, 15, 15, 15, 1, 1, 0, 0};
 
 u8 *gRoundBannerDrawArgumentsByVariant[2] = {gRoundBannerDrawArgumentsByVariant0, gRoundBannerDrawArgumentsByVariant1};
-OamSourceEntry *gDropInOamSourceEntryByVariant[2] = {data_ov052_0215c84c, data_ov052_0215c84c};
-OamSourceEntry *gSlideInOamSourceEntryByVariant[2] = {data_ov054_0216f6c8, data_ov054_0216f6c8};
+OamSourceEntry *gDropInOamSourceEntryByVariant[2] = {gDropInOamSourceEntries, gDropInOamSourceEntries};
+OamSourceEntry *gSlideInOamSourceEntryByVariant[2] = {gSlideInOamSourceEntries, gSlideInOamSourceEntries};
 inline RoundBannerFn RoundBanner::InitStartOnCreate() {
     return &RoundBanner::InitStart;
 }
@@ -83,15 +83,15 @@ inline RoundBannerFn RoundBanner::DrawWithStretchForState6() {
     return &RoundBanner::DrawWithStretch;
 }
 
-u32 data_ov010_0212770c[2] = {0x692, 0x68e};
+u32 gSlideInFileIdByVariant[2] = {0x692, 0x68e};
 
 inline RoundBannerFn RoundBanner::InitSlideInOnCreate() {
     return &RoundBanner::InitSlideIn;
 }
 
-u32 data_ov010_02127704[2] = {0xc5060693, 0xc504068f};
+u32 gDropInFileIdByVariant[2] = {0xc5060693, 0xc504068f};
 
-u32 data_ov010_0212774c[2] = {0xc5080696, 0xc5050691};
+u32 gLinkSlideInFileIdByVariant[2] = {0xc5080696, 0xc5050691};
 
 inline RoundBannerFn RoundBanner::AdvanceDropInAndOutOnExecute() {
     return &RoundBanner::AdvanceDropInAndOut;
@@ -277,10 +277,10 @@ void RoundBanner::InitSlideIn() {
     mScaleTableIndex = 0;
     if (func_ov010_020fc214_inline() != 0) {
         mOamSourceEntry = gLinkSlideInOamSourceEntryByVariant[mVariant];
-        UploadSlotFileToMainObjVram(data_ov010_0212774c[mVariant], 0);
+        UploadSlotFileToMainObjVram(gLinkSlideInFileIdByVariant[mVariant], 0);
     } else {
         mOamSourceEntry = gSlideInOamSourceEntryByVariant[mVariant];
-        UploadSlotFileToMainObjVram(data_ov010_0212770c[mVariant], 0);
+        UploadSlotFileToMainObjVram(gSlideInFileIdByVariant[mVariant], 0);
     }
 }
 
@@ -356,7 +356,7 @@ void RoundBanner::InitDropIn() {
     mScaleTableIndex = 0;
     mTimer = 20;
     mOamSourceEntry = gDropInOamSourceEntryByVariant[mVariant];
-    UploadSlotFileToMainObjVram(data_ov010_02127704[mVariant], 0);
+    UploadSlotFileToMainObjVram(gDropInFileIdByVariant[mVariant], 0);
 }
 
 void RoundBanner::DrawWithStretch() {

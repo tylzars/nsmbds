@@ -1,5 +1,5 @@
 #include "main/sub_oam.h"
 #include "ov128/code_02103178_ov128.h"
 
-OamSourceEntry data_ov128_0210317c[1] = {{0x41f800f8, 0xffff1018}};
-OamSourceEntry *gShotOamEntry = data_ov128_0210317c;
+OamSourceEntry gShotOamEntries[1] = {{0x41f800f8, 0xffff1018}};
+OamSourceEntry *gShotOamEntry = gShotOamEntries;

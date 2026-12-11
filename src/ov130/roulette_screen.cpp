@@ -361,7 +361,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
                 SetActiveObjectFade(&gWindowFade);
                 gWindowFade.RequestFadeKind(0);
                 RequestObjectIfChangedWithValue(0x151, 0, 0);
-                data_ov130_0213ace4 = 1;
+                gIsWindowFadePending = 1;
             }
             break;
     }

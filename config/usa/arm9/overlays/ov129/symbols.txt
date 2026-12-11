@@ -2268,7 +2268,7 @@ gMultiRibbonSetupCrossedPitchEnd kind:data(word) addr:0x021189c0
 @2425 kind:data(word[2]) addr:0x021189d4 local
 gMultiRibbonTexPlttColors kind:data(any) addr:0x021189dc
 gMultiRibbonTextureImage kind:data(word[256]) addr:0x021189fc
-data_ov129_02118dfc kind:data(any) addr:0x02118dfc
+gMultiTokenSceneArchiveSlots kind:data(any) addr:0x02118dfc
 gMultiTokenSceneArchiveSlotList kind:data(any) addr:0x02118e04
 data_ov129_02118e0c kind:data(any) addr:0x02118e0c
 data_ov129_02118e20 kind:data(word[5]) addr:0x02118e20
@@ -2304,7 +2304,7 @@ _ZTV15MultiTokenScene kind:data(word[36]) addr:0x02118e34
 @2868 kind:data(any) addr:0x02118fa4 local
 @2859 kind:data(any) addr:0x02118fac local
 @2474 kind:data(any) addr:0x02118fb4 local
-data_ov129_02118fbc kind:data(any) addr:0x02118fbc
+gCardHandSceneArchiveSlots kind:data(any) addr:0x02118fbc
 data_ov129_02118fd0 kind:data(any) addr:0x02118fd0
 _ZTV11DrawPosCard kind:data(word[7]) addr:0x02118fe4
 data_ov129_02118fec kind:data(word[5]) addr:0x02118fec
@@ -2458,7 +2458,7 @@ _ZTV18TokenPayoutCounter kind:data(any) addr:0x02119860
 gMultiDieImageIndices kind:data(any) addr:0x02119880
 _ZTV14MultiDiceScene kind:data(any) addr:0x021198c8
 _ZTV8LiveItem kind:data(word[5]) addr:0x02119950 weak
-data_ov129_02119964 kind:data(any) addr:0x02119964
+gCardImageEntryListsPointer kind:data(any) addr:0x02119964
 gCurrentBannerId kind:data(any) addr:0x02119968
 @2423 kind:data(any) addr:0x0211996c local
 @2567 kind:data(word[2]) addr:0x02119974 local
@@ -2474,7 +2474,7 @@ gCurrentBannerId kind:data(any) addr:0x02119968
 @2395 kind:data(any) addr:0x021199c4 local
 @2458 kind:data(any) addr:0x021199cc local
 gCounterPosXByPlayer kind:data(any) addr:0x021199d4
-data_ov129_021199e4 kind:data(any) addr:0x021199e4
+gMultiPlayerCardSceneArchiveSlots kind:data(any) addr:0x021199e4
 data_ov129_021199f8 kind:data(any) addr:0x021199f8
 _ZTV10PlayerCard kind:data(any) addr:0x02119a0c
 _ZTV18TallyPayoutCounter kind:data(any) addr:0x02119a20
@@ -2571,7 +2571,7 @@ _ZTV15MultiLivesScene kind:data(word[34]) addr:0x02119f5c
 @2698 kind:data(any) addr:0x02119ff4 local
 @2691 kind:data(any) addr:0x02119ffc local
 @2705 kind:data(any) addr:0x0211a004 local
-data_ov129_0211a00c kind:data(any) addr:0x0211a00c
+gMultiJumpSceneArchiveSlots kind:data(any) addr:0x0211a00c
 data_ov129_0211a01c kind:data(any) addr:0x0211a01c
 _ZTV24MultiJumpContactAddToken kind:data(word[6]) addr:0x0211a030
 data_ov129_0211a038 kind:data(word[4]) addr:0x0211a038
@@ -2651,7 +2651,7 @@ _ZTV14MultiFindScene kind:data(word[34]) addr:0x0211a310
 @2427 kind:data(any) addr:0x0211a430 local
 gMultiCardImageShownFrames kind:data(any) addr:0x0211a438
 gMultiCardSlotTables kind:data(any) addr:0x0211a444
-data_ov129_0211a450 kind:data(any) addr:0x0211a450
+gMultiPairSceneArchiveSlots kind:data(any) addr:0x0211a450
 data_ov129_0211a460 kind:data(any) addr:0x0211a460
 gMultiCardSlotsSixteen kind:data(any) addr:0x0211a474
 gMultiCardSlotsEighteen kind:data(any) addr:0x0211a4b4
@@ -2815,7 +2815,7 @@ _ZTV14MultiGridScene kind:data(word[34]) addr:0x0211b12c
 @2820 kind:data(any) addr:0x0211b1c4 local
 @2834 kind:data(any) addr:0x0211b1cc local
 @2827 kind:data(any) addr:0x0211b1d4 local
-data_ov129_0211b1dc kind:data(any) addr:0x0211b1dc
+gBoardSceneArchiveSlots kind:data(any) addr:0x0211b1dc
 @2841 kind:data(any) addr:0x0211b1e4 local
 @2813 kind:data(any) addr:0x0211b1ec local
 @2806 kind:data(any) addr:0x0211b1f4 local
@@ -2879,13 +2879,13 @@ _ZTV9MultiBall kind:data(word[4]) addr:0x0211b500
 data_ov129_0211b508 kind:data(word[2]) addr:0x0211b508
 gMultiBallSceneRecord kind:data(any) addr:0x0211b510
 _ZTV14MultiBallScene kind:data(word[34]) addr:0x0211b524
-data_ov129_0211b5ac kind:data(any) addr:0x0211b5ac
+gScreenOffset kind:data(any) addr:0x0211b5ac
 gAdvanceRouletteFunc kind:data(any) addr:0x0211b5b0
 gAdvanceTouchNearInMissileFunc kind:data(any) addr:0x0211b5b8
 gSupplyNopHandlerFunc kind:data(any) addr:0x0211b5c0
 gAdvanceSlideAndTickFunc kind:data(any) addr:0x0211b5c8
-data_ov129_0211b5d0 kind:data(any) addr:0x0211b5d0
-data_ov129_0211b5d8 kind:data(any) addr:0x0211b5d8
+gSupplyNopAfterBurstFunc kind:data(any) addr:0x0211b5d0
+gSupplyNopAfterBurstCheckFunc kind:data(any) addr:0x0211b5d8
 gAdvanceTouchNearInPushFunc kind:data(any) addr:0x0211b5e0
 gNopHandlerAfterResultFunc kind:data(any) addr:0x0211b5e8
 gAdvanceRotationToFrontFunc kind:data(any) addr:0x0211b5f0
@@ -2895,7 +2895,7 @@ gAdvanceHoldThenStartPlayersFunc kind:data(any) addr:0x0211b608
 gAdvanceRunToTargetInClampFunc kind:data(any) addr:0x0211b610
 gNopHandlerInClampFunc kind:data(any) addr:0x0211b618
 gAdvanceScaleUpInDrawFunc kind:data(any) addr:0x0211b620
-data_ov129_0211b628 kind:data(any) addr:0x0211b628
+gAdvanceRotationToFrontInLoserFunc kind:data(any) addr:0x0211b628
 gAdvanceScaleUpFunc kind:data(any) addr:0x0211b630
 gNopHandlerInContactFunc kind:data(any) addr:0x0211b638
 gAdvanceTickThenEnterHoldStateFunc kind:data(any) addr:0x0211b640
@@ -3146,11 +3146,11 @@ gHandResultEntry1 kind:data(any) addr:0x0211d4e8
 gHandResultEntries kind:data(any) addr:0x0211d4f8
 gAfterLinesEntries kind:data(any) addr:0x0211d50c
 gAfterLinesEntriesArray kind:data(word[12]) addr:0x0211d510
-data_ov129_0211d540 kind:data(any) addr:0x0211d540
-data_ov129_0211d544 kind:data(any) addr:0x0211d544
-data_ov129_0211d564 kind:data(any) addr:0x0211d564
-data_ov129_0211d56c kind:data(any) addr:0x0211d56c
-data_ov129_0211d5f4 kind:data(word[34]) addr:0x0211d5f4
+gCardHandPlayerEntryPointer kind:data(any) addr:0x0211d540
+gCardHandPlayerEntry kind:data(any) addr:0x0211d544
+gCardHandSceneEntryTable kind:data(any) addr:0x0211d564
+gCardHandSceneEntryTable0 kind:data(any) addr:0x0211d56c
+gCardHandSceneEntryTable1 kind:data(word[34]) addr:0x0211d5f4
 gParticipant3Entries kind:data(any) addr:0x0211d67c
 gParticipant2Entries kind:data(any) addr:0x0211d684
 gParticipant1Entries kind:data(any) addr:0x0211d68c
@@ -3181,9 +3181,9 @@ gDrifterImage2 kind:data(any) addr:0x0211e588
 gDrifterImage1 kind:data(any) addr:0x0211e590
 gDrifterImage0 kind:data(any) addr:0x0211e598
 gDrifterImages kind:data(word[5]) addr:0x0211e5a0
-data_ov129_0211e5b4 kind:data(any) addr:0x0211e5b4
-data_ov129_0211e5bc kind:data(any) addr:0x0211e5bc
-data_ov129_0211e5fc kind:data(any) addr:0x0211e5fc
+gMultiBallDecorEntryTable kind:data(any) addr:0x0211e5b4
+gMultiBallDecorEntryTable0 kind:data(any) addr:0x0211e5bc
+gMultiBallDecorEntryTable1 kind:data(any) addr:0x0211e5fc
 gDecorKind0To2Image kind:data(any) addr:0x0211e64c
 gDecorKind0To2Entries kind:data(any) addr:0x0211e650
 gSecondSequenceTableFrame5Image kind:data(any) addr:0x0211e658
@@ -3712,7 +3712,7 @@ data_ov129_02121b34 kind:bss addr:0x02121b34
 data_ov129_02121b3c kind:bss addr:0x02121b3c
 gObjectFallOutAnmFile kind:bss addr:0x02121b44
 gObjectRisingAnmFile kind:bss addr:0x02121b4c
-data_ov129_02121b54 kind:bss addr:0x02121b54
+gObjectModelFile kind:bss addr:0x02121b54
 @2818 kind:bss addr:0x02121b5c local
 @2819 kind:bss addr:0x02121b68 local
 @2820 kind:bss addr:0x02121b74 local

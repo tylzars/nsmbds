@@ -76,7 +76,7 @@ struct ITestKuiCurve {
 };
 
 extern ITestKuiGroup gGroups[3];
-extern u8 data_ov120_0218e040;
+extern u8 gIsSoundStarted;
 extern s32 gLastUpdateStamp;
 extern const ColliderParams gITestKuiCase0SecondColliderParams;
 extern const ColliderParams gITestKuiCase1FirstColliderParams;

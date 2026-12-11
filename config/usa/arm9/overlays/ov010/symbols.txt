@@ -2312,8 +2312,8 @@ gDropInOamSourceEntryByVariant kind:data(any) addr:0x021276e4
 @3539 kind:data(any) addr:0x021276ec local
 @3545 kind:data(any) addr:0x021276f4 local
 @3731 kind:data(any) addr:0x021276fc local
-data_ov010_02127704 kind:data(any) addr:0x02127704
-data_ov010_0212770c kind:data(any) addr:0x0212770c
+gDropInFileIdByVariant kind:data(any) addr:0x02127704
+gSlideInFileIdByVariant kind:data(any) addr:0x0212770c
 @3611 kind:data(any) addr:0x02127714 local
 gRoundBannerDrawArgumentsByVariant kind:data(any) addr:0x0212771c
 @3653 kind:data(any) addr:0x02127724 local
@@ -2321,7 +2321,7 @@ gRoundBannerDrawArgumentsByVariant kind:data(any) addr:0x0212771c
 @3635 kind:data(any) addr:0x02127734 local
 @3641 kind:data(any) addr:0x0212773c local
 @3629 kind:data(any) addr:0x02127744 local
-data_ov010_0212774c kind:data(any) addr:0x0212774c
+gLinkSlideInFileIdByVariant kind:data(any) addr:0x0212774c
 gLinkSlideInOamSourceEntryByVariant kind:data(any) addr:0x02127754
 @3623 kind:data(any) addr:0x0212775c local
 gSlideInOamSourceEntryByVariant kind:data(any) addr:0x02127764

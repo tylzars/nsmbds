@@ -207,10 +207,10 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     gMainDispcntFlags = 15;
     gSubDispcntFlags = 29;
     SetIrqsPerFrame(1);
-    if (data_ov130_0213ace4 != 0) {
+    if (gIsWindowFadePending != 0) {
         SetActiveObjectFade(&gWindowFade);
     }
-    data_ov130_0213ace4 = 0;
+    gIsWindowFadePending = 0;
     StopAndStartOutputEffect();
     StartMusicOrStopIfNegative(18);
     mBackButton.InitBackButton(0xe8, 0xaa, 1, 0);
@@ -669,7 +669,7 @@ void PlainEntryPickScreen::UpdateCellPick() {
     gWindowFade.RequestFadeKind(0);
     StopMusic(30);
     mChoiceLatch = TRUE;
-    data_ov130_0213ace4 = 1;
+    gIsWindowFadePending = 1;
 }
 
 void PlainEntryPickScreen::RequestObjectIfBackPressed() {

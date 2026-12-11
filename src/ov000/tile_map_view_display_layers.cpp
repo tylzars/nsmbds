@@ -579,7 +579,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
         slotView->mViews[g].mMatrixBottomLeft = 0;
         slotView->mViews[g].mMatrixBottomRight = 0x1000;
     }
-    t = data_ov000_020caef8;
+    t = gSlotZoomBoundsRect;
     t[slot].mOffsetX = 0x1000;
     t += slot;
     t->mOffsetY = 0;

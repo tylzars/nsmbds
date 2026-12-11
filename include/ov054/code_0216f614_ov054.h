@@ -2,14 +2,14 @@
 
 #include "main/sub_oam.h"
 
-extern OamSourceEntry data_ov054_0216f614;
-extern OamSourceEntry data_ov054_0216f654;
-extern OamSourceEntry data_ov054_0216f64c;
-extern OamSourceEntry data_ov054_0216f644;
-extern OamSourceEntry data_ov054_0216f63c;
-extern OamSourceEntry data_ov054_0216f634;
-extern OamSourceEntry data_ov054_0216f62c;
-extern OamSourceEntry data_ov054_0216f624;
-extern OamSourceEntry data_ov054_0216f61c;
-extern OamSourceEntry *data_ov054_0216f65c[10];
-extern OamSourceEntry data_ov054_0216f684[8];
+extern OamSourceEntry gFileTableSlot6Tables0Entry0;
+extern OamSourceEntry gFileTableSlot6Tables0Entry1;
+extern OamSourceEntry gFileTableSlot6Tables0Entry2;
+extern OamSourceEntry gFileTableSlot6Tables0Entry3;
+extern OamSourceEntry gFileTableSlot6Tables0Entry4;
+extern OamSourceEntry gFileTableSlot6Tables0Entry5;
+extern OamSourceEntry gFileTableSlot6Tables0Entry6;
+extern OamSourceEntry gFileTableSlot6Tables0Entry7;
+extern OamSourceEntry gFileTableSlot6Tables0Entry8;
+extern OamSourceEntry *gFileTableSlot6Tables0[10];
+extern OamSourceEntry gFileTableSlot6Tables0Entry9[8];

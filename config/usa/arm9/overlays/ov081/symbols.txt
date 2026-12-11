@@ -51,13 +51,13 @@ _ZN6Pakkun30TryCreateModelsOrLocateTextureEv kind:function(arm,size=0x58) addr:0
 _Z15LoadPakkunFilesv kind:function(arm,size=0x34) addr:0x0217b554
 _Z17CreateLargePakkunv kind:function(arm,size=0x58) addr:0x0217b588
 _Z17CreateSmallPakkunv kind:function(arm,size=0x58) addr:0x0217b5e0
-data_ov081_0217b638 kind:data(any) addr:0x0217b638
+gPakkunWithBubbleTopBounds kind:data(any) addr:0x0217b638
 gPakkunNodeOffset kind:data(any) addr:0x0217b644
-data_ov081_0217b650 kind:data(word[7]) addr:0x0217b650
+gPakkunWithBubbleColliderParams kind:data(word[7]) addr:0x0217b650
 gPakkunAngleYPerCallByFacing kind:data(any) addr:0x0217b66c
 gAngleYStopByFacing kind:data(any) addr:0x0217b670
-data_ov081_0217b674 kind:data(any) addr:0x0217b674
-data_ov081_0217b680 kind:data(any) addr:0x0217b680
+gPakkunNodePositionOffset kind:data(any) addr:0x0217b674
+gPakkunColliderNodeOffset kind:data(any) addr:0x0217b680
 gPakkunBoundsRecord kind:data(any) addr:0x0217b68c
 gPakkunColliderParams kind:data(any) addr:0x0217b698
 @3668 kind:data(any) addr:0x0217b6c0 local

@@ -27,10 +27,10 @@
 inline Vector::Vector() {}
 
 ProcessKindRecord gKindRecord100 = {{CreatePakkunWithBubble, 0x64, 0xe4}, LoadPakkunFilesAndBubbleNsbmd};
-const TileBoundsRecord data_ov081_0217b638 = {0, 0, 0};
+const TileBoundsRecord gPakkunWithBubbleTopBounds = {0, 0, 0};
 const Vec3 gPakkunNodeOffset = {0, 0x7000, 0};
-const ColliderParams data_ov081_0217b650 = {0, 0x8000, 0x4000, 0x8000, 5,
-                                            0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
+const ColliderParams gPakkunWithBubbleColliderParams = {0, 0x8000, 0x4000, 0x8000, 5,
+                                                        0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 
 Process *func_ov081_0217a764(void) {
     return new PakkunWithBubble;
@@ -170,8 +170,8 @@ s32 PakkunWithBubble::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
     }
-    mCollider.SetupCollider(this, &data_ov081_0217b650, 0);
-    mSecondCollider.SetupCollider(this, &data_ov081_0217b650, 0);
+    mCollider.SetupCollider(this, &gPakkunWithBubbleColliderParams, 0);
+    mSecondCollider.SetupCollider(this, &gPakkunWithBubbleColliderParams, 0);
     if (mKindNumber == 99) {
         mScale.x = 0x1200;
         mScale.y = 0x1200;
@@ -191,7 +191,7 @@ s32 PakkunWithBubble::TryInitOnCreate() {
     }
     mCollider.AddToColliderList();
     mSecondCollider.AddToColliderList();
-    mMainTileContact.SetBoundsFromObject(this, &data_ov081_0217b638, NULL, NULL, NULL);
+    mMainTileContact.SetBoundsFromObject(this, &gPakkunWithBubbleTopBounds, NULL, NULL, NULL);
     mNodeOffsetPosition.x = mPos.x;
     mNodeOffsetPosition.y = mPos.y;
     mNodeOffsetPosition.z = mPos.z;

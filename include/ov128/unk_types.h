@@ -30,7 +30,7 @@ extern s16 data_ov128_02104380;
 
 extern const s32 gMaxByDigitCount[];
 
-extern const u8 data_ov128_020fb2c4[];
+extern const u8 gSoundSeqOffsetTable[];
 
 class ValueTableSceneStateMachine;
 typedef void (ValueTableSceneStateMachine::*ValueTableSceneStateMachineFn)();
@@ -208,7 +208,7 @@ extern s32 gScaleCycleRemaining;
 
 extern u16 gSubObjPalette[];
 
-extern u8 data_ov128_020fe000[];
+extern u8 gValueTableCompressedObjHalfwords[];
 
 void DrawEntryOnScreenWithNullMatrix(void *entry, s32 column, s32 row, s32 screen, s32 priority);
 void DrawMatrixEntryOnScreen(void *entry, s32 column, s32 row, s32 screen, s32 priority, void *matrix);

@@ -46,6 +46,6 @@ gCrasherDefaultFuncEntry kind:bss addr:0x0218b020
 gCrasherStompedFuncEntry kind:bss addr:0x0218b028
 gCrasherApproachVelocityFuncEntry kind:bss addr:0x0218b030
 gCrasherJumpFuncEntry kind:bss addr:0x0218b038
-data_ov108_0218b040 kind:bss addr:0x0218b040
+gCrasherOscillateJumpFlipFuncEntry kind:bss addr:0x0218b040
 gCrasherFlipFacingFuncEntry kind:bss(size=0x8) addr:0x0218b048
 _ZTV7Crasher kind:data(word[71]) addr:0x0218aefc

@@ -124,10 +124,10 @@ s32 TitleScreen::TryInitOnCreate() {
         }
     }
     SetCaptureOutputFromLevel(gSaveCache.mSlotIndexBlock.mCaptureOutputLevel & 0xff);
-    if (data_ov130_0213ac60 == 0) {
+    if (gIsSoundGroupSetUp == 0) {
         SetupSoundGroupWithOne(1);
         StartMusicOrStopIfNegative(16);
-        data_ov130_0213ac60 = 1;
+        gIsSoundGroupSetUp = 1;
     } else {
         SetMusicVolumeTargetAndIsReached(127, 0x3ccc);
     }
@@ -180,7 +180,7 @@ s32 TitleScreen::AdvanceOnExecute() {
                 RequestObjectIfChangedWithValue(0x153, 0, 0x7fff);
                 SetMenuLevel(1);
                 StopMusic(30);
-                data_ov130_0213ac60 = 0;
+                gIsSoundGroupSetUp = 0;
             } else if (mBackButton.TryTakeBackPress(-1) != 0 ||
                        (data_02087650[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_B) != 0) {
                 RequestObjectIfChangedWithValue(0, 0, 0);
@@ -272,6 +272,6 @@ const u16 gTitleButtonImageIndices[2] = {0x7a, 0x7c};
 
 const s16 gTitleButtonStartPositions[2][2] = {{-136, 52}, {344, 140}};
 
-u8 data_ov130_0213ac60;
+u8 gIsSoundGroupSetUp;
 
 u8 gHasReadBlocks;

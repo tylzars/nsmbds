@@ -34,12 +34,30 @@ ProcessKind gCourseIntroScreenKind = {CreateCourseIntroScreen, 0xd, 0x14};
 OamSourceEntry *gDigitEntries[10] = {&gDigit0Entry, &gDigit1Entry, &gDigit2Entry, &gDigit3Entry, &gDigit4Entry,
                                      &gDigit5Entry, &gDigit6Entry, &gDigit7Entry, &gDigit8Entry, &gDigit9Entry};
 
-void *gCourseIntroEntriesByNodeKind[24] = {
-    data_ov054_0216eea4, data_ov054_0216eee4, data_ov054_0216eef4, data_ov054_0216ef14, data_ov054_0216ef24,
-    data_ov054_0216ef44, data_ov054_0216ef64, data_ov054_0216ef84, data_ov054_0216ef94, data_ov054_0216eec4,
-    data_ov054_0216eed4, data_ov054_0216ef74, data_ov054_0216eeb4, data_ov054_0216ef04, data_ov054_0216ef34,
-    data_ov054_0216eea4, data_ov054_0216ef54, data_ov054_0216eea4, data_ov054_0216eea4, data_ov054_0216eea4,
-    data_ov054_0216eea4, data_ov054_0216efc4, data_ov054_0216efa4, data_ov054_0216eea4};
+void *gCourseIntroEntriesByNodeKind[24] = {data_ov054_0216eea4,
+                                           gCourseIntroEntriesByNodeKind1,
+                                           gCourseIntroEntriesByNodeKind2,
+                                           gCourseIntroEntriesByNodeKind3,
+                                           gCourseIntroEntriesByNodeKind4,
+                                           gCourseIntroEntriesByNodeKind5,
+                                           gCourseIntroEntriesByNodeKind6,
+                                           gCourseIntroEntriesByNodeKind7,
+                                           gCourseIntroEntriesByNodeKind8,
+                                           gCourseIntroEntriesByNodeKind9,
+                                           gCourseIntroEntriesByNodeKind10,
+                                           gCourseIntroEntriesByNodeKind11,
+                                           gCourseIntroEntriesByNodeKind12,
+                                           gCourseIntroEntriesByNodeKind13,
+                                           gCourseIntroEntriesByNodeKind14,
+                                           data_ov054_0216eea4,
+                                           gCourseIntroEntriesByNodeKind16,
+                                           data_ov054_0216eea4,
+                                           data_ov054_0216eea4,
+                                           data_ov054_0216eea4,
+                                           data_ov054_0216eea4,
+                                           gCourseIntroEntriesByNodeKind21,
+                                           gCourseIntroEntriesByNodeKind22,
+                                           data_ov054_0216eea4};
 u16 gCourseIntroSubBgPalette[2];
 u16 gCourseIntroMainBgPalette[2];
 
@@ -134,9 +152,9 @@ void CourseIntroScreen::NotifyEndRequested() {}
 
 s32 CourseIntroScreen::DrawObject() {
     Unk0216efe4 entryCopy;
-    AddMainOamEntriesAtEntryPos(30, data_ov054_0216cd24[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, NULL, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(30, gCourseIntroEntriesByWorld[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     AddMainOamEntriesAtEntryPos(31, gCourseIntroEntriesByNodeKind[gNodeKind], 0, 0, 0, 0, 0, NULL, 0, 0, 0);
-    AddMainOamEntriesAtEntryPos(29, &data_ov054_0216f054, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(29, &gFileTableSlot2Tables0Entry26, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     OamSourceEntry *baseEntry = gCourseIntroEntriesDefault;
     if (GetSlotCharacter(0) == 1) {
         baseEntry = gCourseIntroEntriesCharacterOne;

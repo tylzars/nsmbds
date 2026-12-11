@@ -144,7 +144,7 @@ BOOL DoesEveryObjectHaveClearPosYHandler() {
 MultiRibbonCharacter::MultiRibbonCharacter() {}
 
 MultiRibbonCharacter::~MultiRibbonCharacter() {
-    ReleaseFileReference(&data_ov129_02121b54);
+    ReleaseFileReference(&gObjectModelFile);
     ReleaseFileReference(&data_ov129_02121b3c);
     ReleaseFileReference(&data_ov129_02121b34);
     ReleaseFileReference(&data_ov129_02121b14);
@@ -164,7 +164,7 @@ MultiRibbonCharacter::~MultiRibbonCharacter() {
 }
 
 BOOL MultiRibbonCharacter::TryInitModelAndAnimation() {
-    NNSG3dResFileHeader *modelFile = AcquireFileHeaderWithResSetup(&data_ov129_02121b54);
+    NNSG3dResFileHeader *modelFile = AcquireFileHeaderWithResSetup(&gObjectModelFile);
     data_ov129_02121af8 = AcquireFileHeader(&data_ov129_02121b3c);
     data_ov129_02121ae8 = AcquireFileHeader(&data_ov129_02121b34);
     data_ov129_02121ae0 = AcquireFileHeader(&data_ov129_02121b14);
@@ -665,7 +665,7 @@ void MultiRibbonCharacter::AdvanceRisingMoveWithFrameSounds() {
 }
 
 NNSG3dResFileHeader *data_ov129_02121aec;
-ModelFile data_ov129_02121b54(FILE_MARIO_MODEL_MG_MARIO_MODEL_MG_NSBMD);
+ModelFile gObjectModelFile(FILE_MARIO_MODEL_MG_MARIO_MODEL_MG_NSBMD);
 AnimationFile data_ov129_02121b3c(0xd305);
 s32 data_ov129_02121b0c;
 static s32 data_ov129_unused_05[2] = {1, 1}; // no code reads it; the link drops it

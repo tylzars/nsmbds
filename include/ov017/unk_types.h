@@ -215,7 +215,7 @@ extern ThunderJugemFn gSpinToHomeHeightFuncEntry;
 extern const TileBoundsRecord gThunderJugemTopBounds;
 extern const TileBoundsRecord gThunderJugemSideBounds;
 extern const ColliderParams gThunderJugemColliderParams;
-extern const ColliderParams data_ov017_02133964;
+extern const ColliderParams gThunderJugemLightningColliderParams;
 extern const u8 gDefeatBounceVolumeByCount[4];
 extern const s16 gAngleYBySide[2];
 extern const s32 gDefeatVelocityXByIndex[2];

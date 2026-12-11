@@ -16,7 +16,7 @@ gWaveTimerStart kind:data(any) addr:0x0218e0e0
 data_ov119_0218e0e4 kind:data(any) addr:0x0218e0e4
 gWaveAnglePerFrame kind:data(any) addr:0x0218e0e8
 gVelocityYByWaveKind kind:data(any) addr:0x0218e0f0
-data_ov119_0218e0f8 kind:data(any) addr:0x0218e0f8
+gPathWigglerJumpSpeedByWaveKind kind:data(any) addr:0x0218e0f8
 gWaveAmplitude kind:data(any) addr:0x0218e100
 gSegmentModelFileIds kind:data(any) addr:0x0218e110
 gSegmentSpacing kind:data(any) addr:0x0218e124

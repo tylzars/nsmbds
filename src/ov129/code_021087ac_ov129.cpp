@@ -145,7 +145,7 @@ s32 MultiMissileScene::TryInitOnCreate() {
                 secondCameraPtr = &((MultiCameraScene *) gLiveScene)->mCameras[(u8) i * 2 + 1];
             }
             if (GetTeamOfPlayer(i) == 0) {
-                s32 firstCameraOffset = (data_ov129_0211b5ac >> 1) + 97 << 12;
+                s32 firstCameraOffset = (gScreenOffset >> 1) + 97 << 12;
                 firstCameraPtr->mCamTarget.x = v7;
                 firstCameraPtr->mCamTarget.y = -firstCameraOffset;
                 firstCameraPtr->mCamTarget.z = v7;
@@ -154,7 +154,7 @@ s32 MultiMissileScene::TryInitOnCreate() {
                 firstCameraPtr->mCamPos.z = cameraDepth;
                 firstCameraPtr->mFovAngle = fovAngle;
                 firstCameraPtr->RefreshMatrices();
-                s32 secondCameraOffset = (data_ov129_0211b5ac >> 1) + 97 << 12;
+                s32 secondCameraOffset = (gScreenOffset >> 1) + 97 << 12;
                 secondCameraPtr->mCamTarget.x = v11;
                 secondCameraPtr->mCamTarget.y = secondCameraOffset;
                 secondCameraPtr->mCamTarget.z = v11;
@@ -164,7 +164,7 @@ s32 MultiMissileScene::TryInitOnCreate() {
                 secondCameraPtr->mFovAngle = fovAngle;
                 secondCameraPtr->RefreshMatrices();
             } else {
-                s32 firstCameraOffsetMirrored = (data_ov129_0211b5ac >> 1) + 97 << 12;
+                s32 firstCameraOffsetMirrored = (gScreenOffset >> 1) + 97 << 12;
                 firstCameraPtr->mCamTarget.x = v5;
                 firstCameraPtr->mCamTarget.y = firstCameraOffsetMirrored;
                 firstCameraPtr->mCamTarget.z = v5;
@@ -176,7 +176,7 @@ s32 MultiMissileScene::TryInitOnCreate() {
                 firstCameraPtr->mCamUp.y = cameraUpY;
                 firstCameraPtr->mCamUp.z = v5;
                 firstCameraPtr->RefreshMatrices();
-                s32 secondCameraOffsetMirrored = (data_ov129_0211b5ac >> 1) + 97 << 12;
+                s32 secondCameraOffsetMirrored = (gScreenOffset >> 1) + 97 << 12;
                 secondCameraPtr->mCamTarget.x = v6;
                 secondCameraPtr->mCamTarget.y = -secondCameraOffsetMirrored;
                 secondCameraPtr->mCamTarget.z = v6;
@@ -472,7 +472,7 @@ void func_ov129_0210c490(s32 playerIndex, ScreenPoint *screenPointPtr) {
 }
 
 void ScreenPoint::ConvertToWorldPos(Vector *worldPosPtr) {
-    s32 screenOffset = data_ov129_0211b5ac;
+    s32 screenOffset = gScreenOffset;
     TouchPoint touchPoint(mPosX, mPosY);
     worldPosPtr->x = (touchPoint.mPosX - 128) << 12;
     worldPosPtr->y = -(s16) (touchPoint.mPosY + ((screenOffset << 15) >> 16)) << 12;
@@ -483,7 +483,7 @@ void ConvertToScreenPoint(Vector *worldPosPtr, ScreenPoint *screenPointPtr) {
     Vector worldPosCopy = *worldPosPtr;
     s32 fixedRow = worldPosCopy.y;
     s32 fixedColumn = worldPosCopy.x;
-    s32 screenOffset = data_ov129_0211b5ac;
+    s32 screenOffset = gScreenOffset;
     s32 screenRow;
     screenRow = (-fixedRow >> 12) - (screenOffset >> 1);
     screenPointPtr->mPosX = fixedColumn + 0x80000 >> 12;
@@ -894,7 +894,7 @@ void Thrower::EnterLoserState(s32 poseIndex) {
             break;
     }
     mBodyModel.StartAnimationBlend((NNSG3dResFileHeader *) poseFile, 0, 4, 0, 0x800, 0);
-    mHandlerFunc = data_ov129_0211b628;
+    mHandlerFunc = gAdvanceRotationToFrontInLoserFunc;
 }
 
 void Thrower::AdvanceRotationToFrontInLoser() {
@@ -1460,7 +1460,7 @@ void Supply::EnterBurstState() {
     StartBurstAtPos(mPos);
     StartSoundSeqArcAndSetupTracks(1, NCS_SE_VS_SWAR_BREAK_SNOWMAN, 4, 0, 0, soundPan);
     mIsHintShown = 0;
-    mHandlerFunc = data_ov129_0211b5d0;
+    mHandlerFunc = gSupplyNopAfterBurstFunc;
 }
 
 void Supply::NopHandlerAfterBurst() {}
@@ -1700,7 +1700,7 @@ void Thrower::ResolveSupplyContacts() {
                         func_ov000_020a0aac_inline(m260Ref, offset);
                     }
                 }
-            } else if (supplyPtr->mHandlerFunc == data_ov129_0211b5d8) {
+            } else if (supplyPtr->mHandlerFunc == gSupplyNopAfterBurstCheckFunc) {
                 Vector secondOffset = ComputeVectorDifference(mPos, supplyPtr->mPos);
                 Vector &v3Ref = secondOffset;
                 if (VEC_Mag(&v3Ref) < 0x18000) {

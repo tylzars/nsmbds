@@ -47,7 +47,7 @@ gAngleYLimitByFacing kind:data(any) addr:0x0217b1fc
 gAngleZPerCallByMoveKind kind:data(any) addr:0x0217b200
 gAngleZLimitByMoveKind kind:data(any) addr:0x0217b208
 gHojiroSpeedPerCallByMoveKind kind:data(any) addr:0x0217b210
-data_ov078_0217b218 kind:data(any) addr:0x0217b218
+gHojiroAngleCapVelocityXKind1ByFacing kind:data(any) addr:0x0217b218
 gAccelerateStartVelocityXKind1 kind:data(any) addr:0x0217b220
 gAccelerateStartVelocityXKind0 kind:data(any) addr:0x0217b228
 gAccelerateStartVelocityXOtherKind kind:data(any) addr:0x0217b230

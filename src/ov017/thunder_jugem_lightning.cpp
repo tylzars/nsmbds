@@ -33,7 +33,7 @@ void ThunderJugemLightning::AdvanceCurrentFunc(s32 funcArgument) {
 BOOL ThunderJugemLightning::AdvanceStrike(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mAlwaysInView = 1;
-        mCollider.SetupCollider(this, &data_ov017_02133964, 0);
+        mCollider.SetupCollider(this, &gThunderJugemLightningColliderParams, 0);
         mColliderOffsetX = 0;
         mColliderOffsetY = -0x8000;
         mColliderHalfWidth = 0x4000;
@@ -219,5 +219,5 @@ void Collider::RecordContactByIndex(Collider *ownCollider, Collider *otherCollid
 }
 
 ProcessKindRecord gThunderJugemLightningRecord = {{CreateThunderJugemLightning, 0x61, 0xfd}, 0};
-const ColliderParams data_ov017_02133964 = {0, -0x60000, 0x4000, 0x60000, 6,
-                                            0, 3,        0,      0,       Collider::RecordContactByIndex};
+const ColliderParams gThunderJugemLightningColliderParams = {
+    0, -0x60000, 0x4000, 0x60000, 6, 0, 3, 0, 0, Collider::RecordContactByIndex};

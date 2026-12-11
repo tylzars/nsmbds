@@ -1,5 +1,5 @@
 #include "main/sub_oam.h"
 
-OamSourceEntry data_ov052_0215c84c[4] = {
+OamSourceEntry gDropInOamSourceEntries[4] = {
     {0xc19040f0, 0}, {0xc1cf40f0, 8}, {0xc00e40f0, 0x10}, {0x804d00f0, 0xffff0018}};
-OamSourceEntry *data_ov052_0215c848[1] = {data_ov052_0215c84c};
+OamSourceEntry *gDropInOamSourceEntryList[1] = {gDropInOamSourceEntries};

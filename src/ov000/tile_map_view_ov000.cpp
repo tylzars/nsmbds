@@ -6029,8 +6029,8 @@ void TileMapView::RefreshViewMatrix(s32 slotIndex) {
         view[0].mMatrixBottomRight = gZoom[slotIndex];
     }
     s32 zoom = gZoom[slotIndex];
-    slotBounds = data_ov000_020caef8 + slotIndex;
-    data_ov000_020caef8[slotIndex].mOffsetX = zoom;
+    slotBounds = gSlotZoomBoundsRect + slotIndex;
+    gSlotZoomBoundsRect[slotIndex].mOffsetX = zoom;
     slotBounds->mHalfHeight = zoom;
     if (gFileAndHandlerTableIndex == 30) {
         bg3View = &view[1];
@@ -6083,12 +6083,12 @@ void TileMapView::RefreshScaledScroll(s32 slotIndex) {
     s32 shakenLeft;
     s32 k = (x - y) << 12;
     scaledLeft = MUL_FIXED12_ROUNDED(k, zoom) + (y << 12);
-    data_ov000_020cadcc[slotIndex] = scaledLeft;
+    gViewLeftBeforeShake[slotIndex] = scaledLeft;
     shakenLeft = scaledLeft + gSlotShakeOffsetsX[slotIndex];
     gViewLeft[slotIndex] = shakenLeft;
     d = view[0].mCenterY;
     scaledTop = MUL_FIXED12_ROUNDED(zoom, ((gVerticalScrolls[slotIndex].mMainScroll >> 12) - d) << 12) + (d << 12);
-    data_ov000_020cadd4[slotIndex] = scaledTop;
+    gViewTopBeforeShake[slotIndex] = scaledTop;
     d = scaledTop + gSlotShakeOffsetsY[slotIndex];
     gViewTop[slotIndex] = d;
     if (zoom == 0x1000) {
@@ -6110,8 +6110,8 @@ void TileMapView::RefreshScaledScroll(s32 slotIndex) {
         }
     }
     e = FX_Div(0x1000, zoom);
-    data_ov000_020cad7c[slotIndex] = e;
-    data_ov000_020cae04[slotIndex] = FX_Div(e, gZoom[slotIndex]);
+    gInverseZoom[slotIndex] = e;
+    gInverseZoomSquared[slotIndex] = FX_Div(e, gZoom[slotIndex]);
     if ((u8) (data_ov000_020ca880 & COURSE_START_BANNER_ACTIVE)) {
         return;
     }
@@ -6415,8 +6415,8 @@ u16 gBg1ScreenIndexBySlot[2];
 s32 gSurfaceAlpha;
 u8 gQuadGridTileListValues[4] = {0x78, 0x79, 0x79, 0x0};
 u16 *gBg2ScreenEntryTable;
-s32 data_ov000_020cadd4[2];
-s32 data_ov000_020cae04[2];
+s32 gViewTopBeforeShake[2];
+s32 gInverseZoomSquared[2];
 s32 data_ov000_020caddc[2];
 u16 gQuadGridTileList[4] = {0x93, 0x94, 0x29, 0xffff};
 s32 gViewWidth[2];
@@ -6424,7 +6424,7 @@ inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForTableIndex1
     return &TileMapView::ReplaceSixTileValuesAtRandom;
 }
 s32 gSlotRightBounds[2];
-s32 data_ov000_020cadcc[2];
+s32 gViewLeftBeforeShake[2];
 s32 gSurfaceHeights[2];
 s32 gScrollEdgeY[2];
 s32 gViewLeft[2];
@@ -6476,7 +6476,7 @@ inline RandomTileValueFn TileMapView::ReplaceSixTileValuesAtRandomForTableIndex3
 inline TileMapViewIndexFn TileMapView::RefreshBg1FromBottomAndBg1ControlFunc() {
     return &TileMapView::RefreshBg1FromBottomAndBg1Control;
 }
-s32 data_ov000_020cad7c[2];
+s32 gInverseZoom[2];
 u16 gBg3SequenceLengths[4] = {0x16, 0x10, 0x2, 0x0};
 inline TileMapViewVoidNoArgFn TileMapView::CycleBg1FiveTileImageSetFunc() {
     return &TileMapView::CycleBg1FiveTileImageSet;
@@ -6674,7 +6674,7 @@ u16 gBg1LineScrollRowListIndices[76] = {
 LineScrollRow gBg3LineScrollRowsKind2[1] = {
     {0x7fff, {}, 0x1000, 0x1, {}},
 };
-BoundsRect data_ov000_020caef8[2];
+BoundsRect gSlotZoomBoundsRect[2];
 u16 gBg3LineScrollKinds[2];
 u16 gListedScreenIndices[14] = {
     0x1, 0x2d, 0x27, 0x29, 0x2d, 0x2f, 0x31, 0x37, 0x3a, 0x3d, 0x3e, 0x3f, 0x41, 0x4c,

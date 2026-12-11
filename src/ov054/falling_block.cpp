@@ -150,7 +150,7 @@ BOOL FallingBlock::AdvanceNormalState() {
 }
 
 s32 FallingBlock::DrawObject() {
-    AddMainOamEntriesScrolled(data_ov054_0216f71c, mPos.x + mOffsetX, mPos.y + 0x8000, 0x10, 0, 0, NULL, 0, NULL, 0);
+    AddMainOamEntriesScrolled(gFallingBlockEntryList, mPos.x + mOffsetX, mPos.y + 0x8000, 0x10, 0, 0, NULL, 0, NULL, 0);
     return 1;
 }
 

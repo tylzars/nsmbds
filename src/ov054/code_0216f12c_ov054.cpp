@@ -31,7 +31,7 @@ extern "C" OamSourceEntry gWorldAndNodeKind2Entries[2] = {{0x41f700f7, 0x601e}, 
 extern "C" OamSourceEntry gDecimalDigit7Entries[2] = {{0x80f8, 0xe}, {0x180f9, 0xffff000e}};
 extern "C" OamSourceEntry gWorldAndNodeKind9Entries[2] = {{0x41f700f7, 0x61dc}, {0x41f800f8, 0xffff61dc}};
 extern "C" OamSourceEntry gWorldAndNodeKind14Entries[2] = {{0x41f700f7, 0x805a}, {0x41f800f8, 0xffff805a}};
-extern "C" OamSourceEntry data_ov054_0216f284[2] = {{0x41f700f7, 0x8046}, {0x41f800f8, 0xffff804a}};
+extern "C" OamSourceEntry gWorldAndNodeKindSharedEntries[2] = {{0x41f700f7, 0x8046}, {0x41f800f8, 0xffff804a}};
 extern "C" OamSourceEntry gWorldAndNodeKind5Entries[2] = {{0x41f700f7, 0x602a}, {0x41f800f8, 0xffff602a}};
 extern "C" OamSourceEntry gDecimalDigit9Entries[2] = {{0x80f8, 0x12}, {0x180f9, 0xffff0012}};
 extern "C" OamSourceEntry gDecimalDigit2Entries[2] = {{0x80f8, 4}, {0x180f9, 0xffff0004}};
@@ -45,7 +45,7 @@ extern "C" OamSourceEntry gWorldAndNodeKind21Entries[4] = {
     {0xe8000, 0x14}, {0xf8001, 0x14}, {0x40000000, 0x8016}, {0x40010001, 0xffff8016}};
 extern "C" OamSourceEntry gBoxHintEntries[4] = {
     {0x204010, 0x19e}, {0x80004000, 0x1a0}, {0x80204000, 0x1a8}, {0x40400000, 0xffff01b0}};
-extern "C" OamSourceEntry data_ov054_0216f354[4] = {
+extern "C" OamSourceEntry gDecimalDigitEntryList26[4] = {
     {0x400700f7, 0x105e}, {0x41e700f7, 0x1062}, {0x400800f8, 0x105e}, {0x41e800f8, 0xffff1062}};
 extern "C" OamSourceEntry gProgressMarkerEntriesCharacterZero[5] = {
     {0x41f80000, 0x31d8}, {0x41f400e8, 0x7076}, {0x480e8, 0x707a}, {0x1f440f8, 0x707c}, {0x400f8, 0xffff707e}};
@@ -83,12 +83,12 @@ extern "C" OamSourceEntry *gDecimalDigitEntryLists[48] = {gDecimalDigit0Entries,
                                                           gWorldAndNodeKind8Entries,
                                                           gWorldAndNodeKind22Entries,
                                                           gWorldAndNodeKind15Entries,
-                                                          data_ov054_0216f284,
+                                                          gWorldAndNodeKindSharedEntries,
                                                           gWorldAndNodeKind12Entries,
                                                           gWorldAndNodeKind16Entries,
                                                           gWorldAndNodeKind13Entries,
                                                           gWorldAndNodeKind14Entries,
-                                                          data_ov054_0216f354,
+                                                          gDecimalDigitEntryList26,
                                                           gScoreDigitEntries,
                                                           gLivesDigitEntriesCharacterZero,
                                                           gLivesDigitEntriesCharacterOne,

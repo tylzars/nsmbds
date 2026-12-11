@@ -75,7 +75,7 @@ void EntryCodeMenu::RequestEntryScene(s32 entryIndex) {
     } else {
         SetActiveObjectFade(&gWindowFade);
         gWindowFade.RequestFadeKind(0);
-        data_ov130_0213ace4 = 1;
+        gIsWindowFadePending = 1;
         gNextObjectId = gMenuEntryCodes[entryIndex];
         gSecondTextIndex = 28;
         gFirstTextIndex = 0;
@@ -100,12 +100,12 @@ inline EntryMenuScreen::~EntryMenuScreen() {}
 
 s32 EntryCodeMenu::TryInitOnCreate() {
     gMainDispcntFlags |= 16;
-    u8 savedValue = data_ov130_0213ace4;
+    u8 savedValue = gIsWindowFadePending;
     gIsSubBgCaptureSetUp = 0;
     if (savedValue != 0) {
         SetActiveObjectFade(&gWindowFade);
     }
-    data_ov130_0213ace4 = 0;
+    gIsWindowFadePending = 0;
     SetIrqsPerFrame(1);
     return 1;
 }

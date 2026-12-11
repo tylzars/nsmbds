@@ -52,15 +52,15 @@ s32 TogeMetBody::TryInitOnCreate() {
     func_ov010_02105640_inline(mCrawlPos, mPos.x + gTogeMetBodyCrawlPosOffsetsX[positionTableIndex],
                                mPos.y + gTogeMetBodyCrawlPosOffsetsY[positionTableIndex], mPos.z);
     mMainTileContact.mPosition = &mCrawlPos;
-    mMainTileContact.SetCrawlSideAndDirection(data_ov068_02178fdc[mCrawlSideIndex], mCrawlDirection);
+    mMainTileContact.SetCrawlSideAndDirection(gTogeMetBodyCrawlSideBySideIndex[mCrawlSideIndex], mCrawlDirection);
     mRotation.mAngleX = mMainTileContact.mSlopeAngle;
     if (mCrawlDirection == 0) {
         mRotation.mAngleX = -mRotation.mAngleX;
     }
     mDirectionSign = gSignByDirection[mCrawlDirection];
-    mCrawlPathIndex = data_ov068_02178fd4[mCrawlDirection];
+    mCrawlPathIndex = gTogeMetBodyCrawlPathIndexByDirection[mCrawlDirection];
     mPosPathIndex = 0x20;
-    mAnglePathIndex = data_ov068_02178fd0[mCrawlDirection];
+    mAnglePathIndex = gTogeMetBodyAnglePathIndexByDirection[mCrawlDirection];
     s32 i;
     s32 originX = mPos.x;
     s32 originY = mPos.y;
@@ -193,7 +193,7 @@ BOOL TogeMetBody::ReverseCrawlAndTurn(s32 funcArgument) {
 ProcessKindRecord gTogeMetBodyRecord = {{CreateTogeMetBody, 0x93, 0xaa}, LoadTogeMetBodyNsbmdAndMetNsbca};
 s32 gTogeMetBodyPathOffsetsX[4] = {0x1000, 0x0, -0x1000, 0x0};
 const s16 gTogeMetBodySoundStartedAngleXByFacing[2] = {0xc00, -0xc00};
-const u8 data_ov068_02178fdc[4] = {0x0, 0x1, 0x2, 0x3};
+const u8 gTogeMetBodyCrawlSideBySideIndex[4] = {0x0, 0x1, 0x2, 0x3};
 const s32 gTogeMetBodyBoundsOffsetsX[4] = {0x0, -0x8, 0x0, 0x8};
 const s32 gTogeMetBodyBoundsOffsetsY[4] = {0x8, 0x0, -0x8, 0x0};
 const s32 gTogeMetBodyCrawlSideOffsetsY[4] = {0x0, 0x8000, 0x11000, 0x8000};
@@ -257,11 +257,11 @@ void TogeMetBody::ResolveEnemyContact(Collider *collider, ReactiveObject *otherO
     }
 }
 
-const u8 data_ov068_02178fd0[4] = {0x4, 0x3c, 0x0, 0x0};
+const u8 gTogeMetBodyAnglePathIndexByDirection[4] = {0x4, 0x3c, 0x0, 0x0};
 const s16 gTogeMetBodyDrawAngleYByCrawlDirection[2] = {0x4000, -0x4000};
 const s32 gTogeMetBodyPathOffsetsY[4] = {0x0, 0x1000, 0x0, -0x1000};
 const s32 gTogeMetBodyCrawlPosOffsetsY[4] = {0x0, -0x7000, 0x0, 0x7000};
-const u8 data_ov068_02178fd4[4] = {0x3c, 0x4, 0x0, 0x0};
+const u8 gTogeMetBodyCrawlPathIndexByDirection[4] = {0x3c, 0x4, 0x0, 0x0};
 const s32 gTogeMetBodyCrawlSideOffsetsX[4] = {0x0, 0x8000, 0x0, -0x9000};
 const TileBoundsRecord gTogeMetBodyZeroBoundsRecord = {0, 0, 0};
 

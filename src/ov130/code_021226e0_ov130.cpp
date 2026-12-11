@@ -124,7 +124,7 @@ void ResetMenuArchivesAndSound(void) {
     StopAndStartOutputEffect();
     func_ov130_02122f60();
     SetMenuLevel(0);
-    data_ov130_0213ac60 = 0;
+    gIsSoundGroupSetUp = 0;
 }
 
 BOOL TryEndWirelessResetAndRequestTitle(void) {

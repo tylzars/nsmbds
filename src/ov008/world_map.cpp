@@ -405,7 +405,7 @@ s32 WorldMap::TryInitOnCreate() {
     mIsScriptedTravelPending = 0;
     if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & 0x66) != 0 && (gWorldMapFlags & 0x80) != 0) {
         mIsScriptedTravelPending = 1;
-        data_ov008_020ee388 = 0;
+        gIsCharacterModelDrawn = 0;
         u16 nodeBits = gCurrentNodes[gSaveCache.mCourseIndex].mBits;
         if ((u16) (nodeBits & 2) != 0) {
             mScriptIndex = 1;
@@ -981,7 +981,7 @@ s32 WorldMap::DrawObject() {
     mMapNsbmd.mDrawMatrix = gScratchMatrix;
     mMapNsbmd.DrawWithScale(&mScale);
     mapMatrix = gScratchMatrix;
-    if (data_ov008_020ee388 != 0) {
+    if (gIsCharacterModelDrawn != 0) {
         MTX_Concat43(&v4, &gScratchMatrix, &gScratchMatrix);
         if ((mAnimationFreezeFlags & 1) == 0 && mCursorReversed != 0) {
             ConcatRotationMatrixY(&gScratchMatrix, -0x8000);
@@ -1112,7 +1112,7 @@ s32 WorldMap::DrawObject() {
 
 s32 WorldMap::AdvanceOnExecute() {
     Vector emitterPos;
-    data_ov008_020ee414 = 0;
+    gIsWorldTouchEnabled = 0;
     if (gIsMapPaused != 0) {
         return 1;
     }
@@ -1289,7 +1289,7 @@ s32 WorldMap::AdvanceOnExecute() {
 }
 
 void WorldMap::EnterInput() {
-    data_ov008_020ee388 = 1;
+    gIsCharacterModelDrawn = 1;
 }
 
 void WorldMap::AdvanceInput() {
@@ -1297,7 +1297,7 @@ void WorldMap::AdvanceInput() {
     if (gIsMapHandlersEnabled == 0) {
         return;
     }
-    data_ov008_020ee414 = 1;
+    gIsWorldTouchEnabled = 1;
     if (mIsMusicPending != 0) {
         mIsMusicPending = 0;
         mIsTreeAnimationPaused = 0;
@@ -1409,7 +1409,7 @@ void WorldMap::EnterLeaveTimer() {
 void WorldMap::AdvanceLeaveTimer() {
     mTimer = mTimer - 1;
     if (mTimer == 0) {
-        data_ov008_020ee38c = 1;
+        gIsWorldMapTimerExpired = 1;
     }
 }
 
@@ -1641,7 +1641,7 @@ void WorldMap::AdvanceScriptedTravel() {
                 mBuildings[buildingIndex].StartAnimation(animationIndex, 0x40000000, 0x1000, 0);
                 mBuildingFlags[buildingIndex] = mBuildingFlags[buildingIndex] | 8;
             }
-            data_ov008_020ee388 = 1;
+            gIsCharacterModelDrawn = 1;
             mStep = WORLD_MAP_SCRIPTED_TRAVEL_STEP_FOLLOW_SCRIPT_PATH;
             break;
         }
@@ -1756,7 +1756,7 @@ void WorldMap::AdvanceBuildingEntry() {
                 CreateBuildingEmitter(this, buildingIndex);
                 StartSoundId(SE_OBJ_SHIRO_BOYON, NULL);
                 mTimer = 20;
-                data_ov008_020ee388 = 0;
+                gIsCharacterModelDrawn = 0;
                 mStep = WORLD_MAP_BUILDING_ENTRY_STEP_UNTIL_END_TIMER;
             }
             break;
@@ -1764,7 +1764,7 @@ void WorldMap::AdvanceBuildingEntry() {
         case WORLD_MAP_BUILDING_ENTRY_STEP_UNTIL_END_TIMER:
             mTimer = mTimer - 1;
             if (mTimer == 0) {
-                data_ov008_020ee38c = 1;
+                gIsWorldMapTimerExpired = 1;
             }
             break;
     }
@@ -2306,7 +2306,7 @@ void WorldMap::AdvanceAppearKinoko() {
 void WorldMap::func_ov008_020d4784() {}
 
 void WorldMap::AdvanceScrollView() {
-    data_ov008_020ee414 = 1;
+    gIsWorldTouchEnabled = 1;
     gIsScrolling = 0;
     mScrollIndicatorFlags = 3;
     u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
@@ -2348,7 +2348,7 @@ void WorldMap::AdvanceScrollView() {
 void WorldMap::func_ov008_020d45c0() {}
 
 void WorldMap::AdvanceApproachCursor() {
-    data_ov008_020ee414 = 1;
+    gIsWorldTouchEnabled = 1;
     if (ApproachTargetValueByFraction(&gCameraHorizontal, mCursorPos.x, mScrollApproachSpeed.y, mScrollApproachSpeed.z,
                                       mScrollApproachSpeed.x) != 0) {
         return;
@@ -2359,7 +2359,7 @@ void WorldMap::AdvanceApproachCursor() {
 }
 
 void WorldMap::EnterScriptedCursor() {
-    data_ov008_020ee388 = 0;
+    gIsCharacterModelDrawn = 0;
     if (mIsPathRevealPending != 0) {
         gWorldMapFlags = gWorldMapFlags | 8;
     }
@@ -2875,7 +2875,7 @@ void WorldMap::SetState(s32 newState) {
     mState = newState;
     mStateFunc = gWorldMapStateAdvanceFuncs[newState];
     mEnterPending = 1;
-    data_ov008_020ee414 = 0;
+    gIsWorldTouchEnabled = 0;
 }
 
 void WorldMap::AdvanceState() {

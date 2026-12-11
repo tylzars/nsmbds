@@ -252,9 +252,9 @@ extern u8 gIsChoicePanelStarted;
 
 extern u8 gIsMapPaused;
 
-extern u8 data_ov008_020ee388;
+extern u8 gIsCharacterModelDrawn;
 
-extern u8 data_ov008_020ee38c;
+extern u8 gIsWorldMapTimerExpired;
 
 extern u8 gWorldFirstNodesLowSetMask;
 
@@ -320,7 +320,7 @@ extern u8 (*gCurrentRoamingEntries)[2];
 
 extern s32 gDisplayedValueScale;
 
-extern s32 data_ov008_020ee414;
+extern s32 gIsWorldTouchEnabled;
 
 extern s32 gCurrentNodeCount;
 

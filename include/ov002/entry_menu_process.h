@@ -67,7 +67,7 @@ extern s32 gSlotPowerSetting;
 extern s32 gSlotSetupIndex;
 extern const u8 gChoiceBits[];
 extern u8 gEntryMenuProcessSlotMaskTable[];
-extern void (EntryMenuProcess::*data_ov002_020cd308[2])();
+extern void (EntryMenuProcess::*gEntryMenuAdvanceMethods[2])();
 extern char gEntryTableTextKey[];
 extern char gEntryTableTextSave[];
 extern char gEntryTableTextMgvs[];

@@ -1553,7 +1553,7 @@ s32 MultiBallScene::DrawObject() {
                             break;
                         case 3: {
                             s32 decorColumn = mDecorPos[i].mX;
-                            DrawEntriesOnBoth(data_ov129_0211e5b4[decorColumn < 0x80000 ? 1 : 0],
+                            DrawEntriesOnBoth(gMultiBallDecorEntryTable[decorColumn < 0x80000 ? 1 : 0],
                                               (decorColumn - mScrollPosByPlayer[gOwnParticipantIndex].mX) >> 12,
                                               ((f - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12) - 272, -1, 1);
                             break;

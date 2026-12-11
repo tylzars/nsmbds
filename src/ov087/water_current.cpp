@@ -297,7 +297,7 @@ void CurrentParticle::Draw() {
         drawPos.mX = drawPos.mX + (gParticleSwayOffsets[((u32) gCourseFrames & 0xc) >> 2] << 12);
     }
     PlaneVector scale(0x1000, 0x1000);
-    AddMainOamEntriesScrolled(data_ov054_0216f714, drawPos.mX, drawPos.mY, 0x20, 0, 3, &scale, 0, NULL, 0);
+    AddMainOamEntriesScrolled(gCurrentParticleEntryList, drawPos.mX, drawPos.mY, 0x20, 0, 3, &scale, 0, NULL, 0);
 }
 
 CurrentParticle::~CurrentParticle() {}

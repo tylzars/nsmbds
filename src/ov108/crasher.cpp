@@ -233,7 +233,7 @@ BOOL Crasher::AdvanceMoveByFacingState() {
             mNextStateTimer--;
         } else if (func_ov108_0218a5ec_inline(&gCrasherDefaultFuncEntry)) {
             mNextStateTimer = (AdvanceRandomAndSetCallerWrapper() & 0x3f) + 0x20;
-            SetCurrentFunc(&data_ov108_0218b040);
+            SetCurrentFunc(&gCrasherOscillateJumpFlipFuncEntry);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -571,7 +571,7 @@ BOOL Crasher::AdvanceNormalState() {
 
 PendulumChainFn gCrasherDefaultFuncEntry = &Crasher::AdvanceMoveByFacingState;
 PendulumChainFn gCrasherFlipFacingFuncEntry = &Crasher::AdvanceFlipFacingState;
-PendulumChainFn data_ov108_0218b040 = &Crasher::AdvanceOscillateThenJumpOrFlip;
+PendulumChainFn gCrasherOscillateJumpFlipFuncEntry = &Crasher::AdvanceOscillateThenJumpOrFlip;
 PendulumChainFn gCrasherJumpFuncEntry = &Crasher::AdvanceJumpState;
 PendulumChainFn gCrasherApproachVelocityFuncEntry = &Crasher::AdvanceApproachVelocityState;
 PendulumChainFn gCrasherStompedFuncEntry = &Crasher::AdvanceStompedState;

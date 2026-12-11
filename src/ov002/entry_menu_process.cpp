@@ -41,8 +41,8 @@ char gEntryTableTextKey[] = "KEY";
 ProcessKind gEntryMenuProcessRecord = {CreateEntryMenuProcess, 2, 9};
 s32 gSlotSetupIndex;
 u8 gSlotCharacterPairs[3][2] = {{0, 0}, {1, 0}, {0, 1}};
-void (EntryMenuProcess::*data_ov002_020cd308[2])() = {&EntryMenuProcess::AdvanceRowMenu,
-                                                      &EntryMenuProcess::AdvanceEntryGrid};
+void (EntryMenuProcess::*gEntryMenuAdvanceMethods[2])() = {&EntryMenuProcess::AdvanceRowMenu,
+                                                           &EntryMenuProcess::AdvanceEntryGrid};
 char gEntryTableTextSave[] = "SAVE";
 u8 gEntryMenuProcessSlotMaskTable[3] = {1, 1, 3};
 char gEntryTableTextTitle[] = "TITLE";

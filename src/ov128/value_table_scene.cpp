@@ -600,7 +600,7 @@ void ValueTableScene::SaveDisplayAndUploadPanelGraphics() {
     MIi_CpuClear16(0, SUB_BG_PLTT_PTR, 2);
     void *const objVram = GetObjVram();
     MIi_CpuCopy32(objVram, mObjVramCopy, 4096);
-    UncompressToHalfwords(data_ov128_020fe000, objVram);
+    UncompressToHalfwords(gValueTableCompressedObjHalfwords, objVram);
     FlushCacheRangeOrAll(mObjVramCopy, 4096);
     FlushCacheRangeOrAll(mObjPlttCopy, 1024);
     gMainDispcntFlags = 18;

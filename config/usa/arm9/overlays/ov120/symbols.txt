@@ -73,7 +73,7 @@ data_ov120_0218dec8 kind:data(any) addr:0x0218dec8 ambiguous
 fallingCurves$3716 kind:data(any) addr:0x0218ded4 local
 risingCurves$3707 kind:data(any) addr:0x0218def8 local
 _ZTV8ITestKui kind:data(word[69]) addr:0x0218df1c
-data_ov120_0218e040 kind:bss(size=0x1) addr:0x0218e040
+gIsSoundStarted kind:bss(size=0x1) addr:0x0218e040
 _ZGVfallingCurves$3716 kind:bss addr:0x0218e044 local
 _ZGVrisingCurves$3707 kind:bss addr:0x0218e048 local
 @3796 kind:bss addr:0x0218e04c local

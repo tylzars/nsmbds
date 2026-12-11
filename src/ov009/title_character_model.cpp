@@ -9,7 +9,7 @@
 
 inline Vector::Vector() {}
 
-const s8 data_ov009_020d96cc[2][2] = {{1, 0}, {0, 0}};
+const s8 gTitleCharacterBodyRows[2][2] = {{1, 0}, {0, 0}};
 const u32 gFileAnimationIndexByAnimation[18] = {0x0, 0x2, 0x1, 0x3, 0x4, 0x5, 0x6, 0x7,  0x8,
                                                 0x9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11};
 const TitleAnimationRecord gTitleAnimationRecords[18] = {
@@ -34,7 +34,7 @@ BOOL TitleCharacterModel::TryInitModel(u8 characterIndex, s32 animationIndex) {
     }
     mCharacterIndex = characterIndex;
     mBodyRowIndex = 1;
-    mBodyRow = data_ov009_020d96cc[mBodyRowIndex];
+    mBodyRow = gTitleCharacterBodyRows[mBodyRowIndex];
     mBodyIndex = mBodyRow[0];
     mCharacterModel.mBodyIndex = mBodyIndex;
     mCharacterModel.mDrawFlags = mCharacterModel.mDrawFlags & ~4;
@@ -101,7 +101,7 @@ void TitleCharacterModel::func_ov009_020d46d0(s32 bodyRowIndex) {
         return;
     }
     mBodyRowIndex = bodyRowIndex;
-    mBodyRow = data_ov009_020d96cc[mBodyRowIndex];
+    mBodyRow = gTitleCharacterBodyRows[mBodyRowIndex];
     SetBodyIndex(mBodyRow[0]);
 }
 

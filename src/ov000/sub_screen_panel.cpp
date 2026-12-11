@@ -1015,13 +1015,13 @@ void SubScreenPanel::DrawWorldAndNodeKindEntries() {
                                    -gSubBgScrollHorizontal, 0);
         AddSubOamEntriesAtEntryPos(5, gWorldAndNodeKindEntries[gNodeKind], 0, 0, 0, 0, 0, NULL, 0,
                                    -gSubBgScrollHorizontal, 0);
-        AddSubOamEntriesAtEntryPos(3, data_ov054_0216f354, 0, 0, 0, 0, 0, NULL, 0, -gSubBgScrollHorizontal, 0);
+        AddSubOamEntriesAtEntryPos(3, gDecimalDigitEntryList26, 0, 0, 0, 0, 0, NULL, 0, -gSubBgScrollHorizontal, 0);
     } else {
         AddSubOamEntriesAtEntryPos(1, (gWorldAndNodeKindEntries + 1)[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, NULL, 0,
                                    -gSubBgScrollHorizontal, 0);
         AddSubOamEntriesAtEntryPos(2, gWorldAndNodeKindEntries[gNodeKind], 0, 0, 0, 0, 0, NULL, 0,
                                    -gSubBgScrollHorizontal, 0);
-        AddSubOamEntriesAtEntryPos(0, data_ov054_0216f354, 0, 0, 0, 0, 0, NULL, 0, -gSubBgScrollHorizontal, 0);
+        AddSubOamEntriesAtEntryPos(0, gDecimalDigitEntryList26, 0, 0, 0, 0, 0, NULL, 0, -gSubBgScrollHorizontal, 0);
     }
 }
 

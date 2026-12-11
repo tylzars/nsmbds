@@ -134,9 +134,9 @@ BOOL PathWiggler::AdvanceNormalState() {
                             if (currentHeight > earlierHeight) {
                                 if (currentHeight << 12 > gWaveAmplitude[waveKindAtSegment] >> 1) {
                                     ((SlotPlayer *) riderOwner)
-                                        ->TryJumpWithSpeedIgnoreJumpKey(data_ov119_0218e0f8[waveKindAtSegment],
-                                                                        data_ov119_0218e0e4[waveKindAtSegment], 0, 1,
-                                                                        0);
+                                        ->TryJumpWithSpeedIgnoreJumpKey(
+                                            gPathWigglerJumpSpeedByWaveKind[waveKindAtSegment],
+                                            data_ov119_0218e0e4[waveKindAtSegment], 0, 1, 0);
                                 }
                             }
                             mRiderCarryLines[i].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
@@ -180,9 +180,9 @@ BOOL PathWiggler::AdvanceNormalState() {
                                 if (currentHeight > earlierHeight) {
                                     if (currentHeight << 12 > gWaveAmplitude[waveKindAtSegment] >> 1) {
                                         ((SlotPlayer *) riderOwner)
-                                            ->TryJumpWithSpeedIgnoreJumpKey(data_ov119_0218e0f8[waveKindAtSegment],
-                                                                            data_ov119_0218e0e4[waveKindAtSegment], 0,
-                                                                            1, 0);
+                                            ->TryJumpWithSpeedIgnoreJumpKey(
+                                                gPathWigglerJumpSpeedByWaveKind[waveKindAtSegment],
+                                                data_ov119_0218e0e4[waveKindAtSegment], 0, 1, 0);
                                     }
                                 }
                                 mRiderCarryLines[29].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
@@ -237,7 +237,7 @@ BOOL PathWiggler::AdvanceNormalState() {
 const s8 data_ov119_0218e0e4[4] = {0, 0, 0x10, 0};
 const u8 gWaveTimerStart[4] = {0x30, 0x30, 0x30, 0x30};
 const s16 gVelocityYByWaveKind[4] = {0, 0, 0x5000, 0};
-const s16 data_ov119_0218e0f8[4] = {0, 0, 0x2000, 0};
+const s16 gPathWigglerJumpSpeedByWaveKind[4] = {0, 0, 0x2000, 0};
 const s16 gWaveAnglePerFrame[4] = {0x400, 0x480, 0x300, 0};
 const s32 gWaveAmplitude[4] = {0xe000, 0x26000, 0x3e000, 0};
 const s32 gSegmentSpacing[5] = {0x32000, 0x30000, 0x2e000, 0x2e000, 0x2e000};

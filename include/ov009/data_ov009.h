@@ -48,7 +48,7 @@ extern OamSourceEntry gFirstExtraButtonSourceEntries[];
 extern OamSourceEntry gSlotPanelAlwaysSourceEntries[];
 
 // code_020db9e4
-extern OamSourceEntry data_ov009_020db9e4[];
+extern OamSourceEntry gFileTableSlot4Tables0Entry8[];
 extern OamSourceEntry gFileTableSlot4Tables0Entry7[];
 extern OamSourceEntry gFileTableSlot4Tables0Entry4[];
 extern OamSourceEntry gFileTableSlot4Tables0Entry0[];

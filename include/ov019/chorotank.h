@@ -290,7 +290,7 @@ extern const s16 gChorotankAngleSpeedLimits[];
 extern const s16 gChorotankAngleSpeedSteps[][2];
 extern const s16 gChorotankAngleSpeedsBySide[][2];
 extern const s32 gChorotankSmallShotVelocityX[];
-extern const s32 data_ov019_02137084[];
+extern const s32 gChorotankBodyAnimationIndices[];
 extern const s32 gChorotankActivateAnimationIndices[];
 extern const s32 gChorotankBodyEmitterOffsetsX[];
 extern const s32 gChorotankFireAnimationIndices[];

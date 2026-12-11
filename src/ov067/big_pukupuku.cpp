@@ -26,7 +26,7 @@ BigPukupukuFn gVelocityYFromTablesFuncEntry = &BigPukupuku::AdvanceVelocityYFrom
 BigPukupukuFn gBigPukupukuHandler = &BigPukupuku::AdvanceUntilNearestInBoxThenChase;
 
 u16 gBigPukupukuTexPlttBase;
-const u16 data_ov067_02176698[2] = {0, 0x20};
+const u16 gBigPukupukuTexPlttOffsets[2] = {0, 0x20};
 const s16 gBigPukupukuAngleYByFacing[2] = {0x4000, -0x4000};
 const s32 gBigPukupukuVelocityXByFacing[2] = {0x400, -0x400};
 const s32 gBigPukupukuVelocityYIncrements[2] = {-0x20, 0x20};
@@ -359,7 +359,7 @@ BOOL BigPukupuku::AdvanceNormalState() {
 
 void BigPukupuku::NotifyBeforeDraw() {
     NNSG3dResMatData *matData = mModel.GetMatData(0);
-    u16 paletteOffset = data_ov067_02176698[mPaletteIndex];
+    u16 paletteOffset = gBigPukupukuTexPlttOffsets[mPaletteIndex];
     matData->mTexPlttBase = paletteOffset + gBigPukupukuTexPlttBase;
 }
 

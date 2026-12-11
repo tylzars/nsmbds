@@ -6,16 +6,16 @@
 #include "ov054/code_0216f6c4_ov054.h"
 #include "ov054/code_0216f6e8_ov054.h"
 
-extern "C" OamSourceEntry *data_ov054_0216f714 = &gCurrentParticleEntry;
+extern "C" OamSourceEntry *gCurrentParticleEntryList = &gCurrentParticleEntry;
 extern "C" OamSourceEntry *gWYouganSlotEntryPtr = &gWYouganSlotEntry;
-extern "C" OamSourceEntry *data_ov054_0216f71c = &gFallingBlockEntry;
-extern "C" OamSourceEntry *data_ov054_0216f70c = &gFallingPlatformEntry;
-extern "C" OamSourceEntry *data_ov054_0216f710 = gFlagEntranceEntries;
+extern "C" OamSourceEntry *gFallingBlockEntryList = &gFallingBlockEntry;
+extern "C" OamSourceEntry *gFallingPlatformEntryList = &gFallingPlatformEntry;
+extern "C" OamSourceEntry *gFlagEntranceEntryList = gFlagEntranceEntries;
 extern "C" OamSourceEntry gScatteredPartVariant0Entry0 = {0x41f820f8, 0xffff2002};
 extern "C" OamSourceEntry gHandleOrKindEntry7 = {0x41f800f8, 0xffff2007};
 extern "C" OamSourceEntry gBalloonTeresaImageEntry3 = {0x91f020f0, 0xffff3018};
 extern "C" OamSourceEntry gCurrentParticleEntry = {0x41f820f8, 0xffff2000};
-extern "C" OamSourceEntry data_ov054_0216f810 = {0x41f820f8, 0xffff2004};
+extern "C" OamSourceEntry gFileTableSlot21Tables0Entry8 = {0x41f820f8, 0xffff2004};
 extern "C" OamSourceEntry gBalloonTeresaImageEntry2 = {0x91f020f0, 0xffff3010};
 extern "C" OamSourceEntry gHandleOrKindEntry4 = {0x41f800f8, 0xffff2004};
 extern "C" OamSourceEntry gImageEntry13 = {0xc1e020e0, 0xffff50a8};
@@ -41,7 +41,7 @@ extern "C" OamSourceEntry gHandleOrKindEntry9 = {0x41f800f8, 0xffff000a};
 extern "C" OamSourceEntry gImageEntry15 = {0xc1e020e0, 0xffff50e8};
 extern "C" OamSourceEntry gHandleOrKindEntry6 = {0x41f800f8, 0xffff2006};
 extern "C" OamSourceEntry gImageEntry9 = {0x81f020f0, 0xffff5040};
-extern "C" OamSourceEntry data_ov054_0216f948 = {0x41fa20f9, 0xffff2000};
+extern "C" OamSourceEntry gFileTableSlot21Tables0Entry4 = {0x41fa20f9, 0xffff2000};
 extern "C" OamSourceEntry gImageEntry12 = {0xc1e020e0, 0xffff5088};
 extern "C" OamSourceEntry gImageIndexOamEntry6 = {0x81f8a0e0, 0xffff400e};
 extern "C" OamSourceEntry gDokanYajirushiEntry5 = {0x91f020f0, 0xffff3010};
@@ -50,7 +50,7 @@ extern "C" OamSourceEntry gImageEntry10 = {0xc1e020e0, 0xffff5048};
 extern "C" OamSourceEntry gImageEntry11 = {0xc1e020e0, 0xffff5068};
 extern "C" OamSourceEntry gScatteredPartVariant1Entry0 = {0x41f820f8, 0xffff2000};
 extern "C" OamSourceEntry gScatteredPartVariant1Entry1 = {0x51f820f8, 0xffff2000};
-extern "C" OamSourceEntry data_ov054_0216f968 = {0x41f820f8, 0xffff2000};
+extern "C" OamSourceEntry gFileTableSlot21Tables0Entry0 = {0x41f820f8, 0xffff2000};
 extern "C" OamSourceEntry gImageIndexOamEntry5 = {0x1f860f8, 0xffff400d};
 extern "C" OamSourceEntry gScatteredPartVariant1Entry3 = {0x61f820f8, 0xffff2000};
 extern "C" OamSourceEntry gImageIndexOamEntry3 = {0x81f8a0e0, 0xffff4007};
@@ -60,15 +60,15 @@ extern "C" OamSourceEntry gScatteredPartVariant1Entry2 = {0x71f820f8, 0xffff2000
 extern "C" OamSourceEntry gDokanYajirushiEntry4 = {0x81f020f0, 0xffff3010};
 extern "C" OamSourceEntry gImageEntry14 = {0xc1e020e0, 0xffff50c8};
 extern "C" OamSourceEntry gHandleOrKindEntry0 = {0x41f800f8, 0xffff0000};
-extern "C" OamSourceEntry data_ov054_0216f960 = {0x41f720f8, 0xffff2000};
-extern "C" OamSourceEntry data_ov054_0216f958 = {0x41f620f9, 0xffff2000};
-extern "C" OamSourceEntry data_ov054_0216f950 = {0x41f920f8, 0xffff2000};
+extern "C" OamSourceEntry gFileTableSlot21Tables0Entry1 = {0x41f720f8, 0xffff2000};
+extern "C" OamSourceEntry gFileTableSlot21Tables0Entry2 = {0x41f620f9, 0xffff2000};
+extern "C" OamSourceEntry gFileTableSlot21Tables0Entry3 = {0x41f920f8, 0xffff2000};
 extern "C" OamSourceEntry gDokanYajirushiEntry2 = {0x81f020f0, 0xffff3008};
-extern "C" OamSourceEntry data_ov054_0216f940 = {0x41f720f7, 0xffff2000};
-extern "C" OamSourceEntry data_ov054_0216f938 = {0x41f920f7, 0xffff2000};
-extern "C" OamSourceEntry data_ov054_0216f930 = {0x41f820f8, 0xffff2002};
-extern "C" OamSourceEntry data_ov054_0216f808 = {0x41f820f8, 0xffff2008};
-extern "C" OamSourceEntry data_ov054_0216f920 = {0x41f820f8, 0xffff2006};
+extern "C" OamSourceEntry gFileTableSlot21Tables0Entry5 = {0x41f720f7, 0xffff2000};
+extern "C" OamSourceEntry gFileTableSlot21Tables0Entry6 = {0x41f920f7, 0xffff2000};
+extern "C" OamSourceEntry gFileTableSlot21Tables0Entry7 = {0x41f820f8, 0xffff2002};
+extern "C" OamSourceEntry gFileTableSlot21Tables0Entry10 = {0x41f820f8, 0xffff2008};
+extern "C" OamSourceEntry gFileTableSlot21Tables0Entry9 = {0x41f820f8, 0xffff2006};
 extern "C" OamSourceEntry gFallingPlatformEntry = {0x81f06000, 0xffff3000};
 extern "C" OamSourceEntry gHandleOrKindEntry1 = {0x41f800f8, 0xffff0001};
 extern "C" OamSourceEntry gHandleOrKindEntry5 = {0x41f800f8, 0xffff2005};
@@ -121,7 +121,7 @@ extern "C" OamSourceEntry gContentObjectFrameEntry1[3] = {
 extern "C" OamSourceEntry *gBalloonTeresaImageEntries[7] = {
     &gBalloonTeresaImageEntry0, &gBalloonTeresaImageEntry1, &gBalloonTeresaImageEntry2, &gBalloonTeresaImageEntry3,
     &gBalloonTeresaImageEntry4, &gBalloonTeresaImageEntry5, &gBalloonTeresaImageEntry6};
-extern "C" FileTableEntry gFileTableSlot2Table[2] = {{0x77c, data_ov054_0216f0ac, 0x20, 0},
+extern "C" FileTableEntry gFileTableSlot2Table[2] = {{0x77c, gFileTableSlot2Tables0, 0x20, 0},
                                                      {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
 extern "C" FileTableEntry gFileTableSlot7Table[2] = {{0x789, gCounterDigitEntryLists, 0x35, 0},
                                                      {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
@@ -138,9 +138,9 @@ extern "C" FileTableEntry gFileTableSlot20Table[2] = {{0x6a6, gScatteredPartEntr
                                                       {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
 extern "C" FileTableEntry gFileTableSlot26Table[2] = {{0x6ac, gContentObjectFrameEntries, 4, 0},
                                                       {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
-extern "C" FileTableEntry gFileTableSlot21Table[2] = {{0x69a, data_ov054_0216fd78, 0xb, 0},
+extern "C" FileTableEntry gFileTableSlot21Table[2] = {{0x69a, gFileTableSlot21Tables0, 0xb, 0},
                                                       {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
-extern "C" FileTableEntry gFileTableSlot6Table[2] = {{0x78a, data_ov054_0216f65c, 0xa, 0},
+extern "C" FileTableEntry gFileTableSlot6Table[2] = {{0x78a, gFileTableSlot6Tables0, 0xa, 0},
                                                      {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
 extern "C" FileTableEntry gFileTableSlot27Table[2] = {{0x6bf, gImageEntries, 0x1d, 0},
                                                       {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
@@ -150,24 +150,25 @@ extern "C" FileTableEntry gFileTableSlot23Table[2] = {{0x6ab, gChildBlockKindZer
                                                       {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
 extern "C" FileTableEntry gFileTableSlot1Table[2] = {{0x783, gWorldMapDigitEntryLists, 0x2f, 0},
                                                      {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
-extern "C" FileTableEntry gFileTableSlot18Table[2] = {{0x699, &data_ov054_0216f714, 1, 0},
+extern "C" FileTableEntry gFileTableSlot18Table[2] = {{0x699, &gCurrentParticleEntryList, 1, 0},
                                                       {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
 extern "C" FileTableEntry gFileTableSlot24Table[2] = {{0x69c, gDokanYajirushiEntries, 8, 0},
                                                       {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
-extern "C" FileTableEntry gFileTableSlot25Table[2] = {{0x6a5, &data_ov054_0216f710, 1, 0},
+extern "C" FileTableEntry gFileTableSlot25Table[2] = {{0x6a5, &gFlagEntranceEntryList, 1, 0},
                                                       {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
 extern "C" OamSourceEntry *gHandleOrKindEntries[10] = {
     &gHandleOrKindEntry0, &gHandleOrKindEntry1, &gHandleOrKindEntry2, &gHandleOrKindEntry3, &gHandleOrKindEntry4,
     &gHandleOrKindEntry5, &gHandleOrKindEntry6, &gHandleOrKindEntry7, &gHandleOrKindEntry8, &gHandleOrKindEntry9};
-extern "C" OamSourceEntry *data_ov054_0216fd78[11] = {&data_ov054_0216f968, &data_ov054_0216f960, &data_ov054_0216f958,
-                                                      &data_ov054_0216f950, &data_ov054_0216f948, &data_ov054_0216f940,
-                                                      &data_ov054_0216f938, &data_ov054_0216f930, &data_ov054_0216f810,
-                                                      &data_ov054_0216f920, &data_ov054_0216f808};
+extern "C" OamSourceEntry *gFileTableSlot21Tables0[11] = {
+    &gFileTableSlot21Tables0Entry0, &gFileTableSlot21Tables0Entry1, &gFileTableSlot21Tables0Entry2,
+    &gFileTableSlot21Tables0Entry3, &gFileTableSlot21Tables0Entry4, &gFileTableSlot21Tables0Entry5,
+    &gFileTableSlot21Tables0Entry6, &gFileTableSlot21Tables0Entry7, &gFileTableSlot21Tables0Entry8,
+    &gFileTableSlot21Tables0Entry9, &gFileTableSlot21Tables0Entry10};
 extern "C" OamSourceEntry *gImageIndexOamEntries[12] = {
     &gImageIndexOamEntry0, &gImageIndexOamEntry1, &gImageIndexOamEntry2,  &gImageIndexOamEntry3,
     &gImageIndexOamEntry4, &gImageIndexOamEntry5, &gImageIndexOamEntry6,  &gImageIndexOamEntry7,
     &gImageIndexOamEntry8, &gImageIndexOamEntry9, &gImageIndexOamEntry10, &gImageIndexOamEntry11};
-extern "C" FileTableEntry gFileTableSlot12Table[3] = {{0x692, &data_ov054_0216f6c4, 1, 0},
+extern "C" FileTableEntry gFileTableSlot12Table[3] = {{0x692, &gSlideInOamSourceEntryList, 1, 0},
                                                       {0x697, &gTimeUpTextEntriesPtr, 1, 0},
                                                       {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
 extern "C" ScatteredPartRow gScatteredPartVariant1Rows[4] = {{&gScatteredPartVariant1Entry0, 3, 0},
@@ -178,13 +179,13 @@ extern "C" ScatteredPartRow gScatteredPartVariant0Rows[4] = {{&gScatteredPartVar
                                                              {&gScatteredPartVariant0Entry1, 3, 0},
                                                              {&gScatteredPartVariant0Entry2, 3, 0},
                                                              {&gScatteredPartVariant0Entry3, 3, 0}};
-extern "C" FileTableEntry gFileTableSlot13Table[3] = {{0x68e, &data_ov054_0216f6c4, 1, 0},
+extern "C" FileTableEntry gFileTableSlot13Table[3] = {{0x68e, &gSlideInOamSourceEntryList, 1, 0},
                                                       {0x697, &gTimeUpTextEntriesPtr, 1, 0},
                                                       {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
 extern "C" FileTableEntry gFileTableSlot10Table[5] = {{0x6b7, gHandleOrKindEntries, 0xa, 0},
                                                       {0x6b9, gImageIndexOamEntries, 0xc, 0},
-                                                      {0x6b6, &data_ov054_0216f70c, 1, 0},
-                                                      {0x698, &data_ov054_0216f71c, 1, 0},
+                                                      {0x6b6, &gFallingPlatformEntryList, 1, 0},
+                                                      {0x698, &gFallingBlockEntryList, 1, 0},
                                                       {FILE_TABLE_ENTRY_END_FILE_ID, NULL, 1, 0}};
 extern "C" OamSourceEntry *gImageEntries[29] = {
     gImageEntry0,   gImageEntry1,   gImageEntry2,   gImageEntry3,   gImageEntry4,   &gImageEntry5,

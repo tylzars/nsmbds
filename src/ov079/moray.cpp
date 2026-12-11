@@ -681,7 +681,7 @@ s32 Moray::TryInitOnCreate() {
         mTileBoundsRecord.mFlags = 0x96002001;
         mTileBoundsRecord.mFirst = -0x24000;
         mTileBoundsRecord.mSecond = 0x3c000;
-        mTileBoundsRecord.mThird = data_ov079_0217c0dc[mFacing];
+        mTileBoundsRecord.mThird = gMorayTileBoundsThirdByFacing[mFacing];
         mMainTileContact.SetBoundsFromObject(this, NULL, NULL, (TileBoundsRecord *) &mTileBoundsRecord, NULL);
     } else {
         if (mKind == 0) {
@@ -911,7 +911,7 @@ const s32 gMorayStartOffsetX[2] = {-0x100000, 0x100000};
 const s32 gMorayFarVelocitySpeedKindZero[2] = {0x2200, -0x2200};
 const s32 gMorayDefeatVelocityX[2] = {0x800, -0x800};
 const s32 gMorayColliderOffsetXByFacing[2] = {0x2000, -0x2000};
-const s32 data_ov079_0217c0dc[2] = {0x90000, 0x90000};
+const s32 gMorayTileBoundsThirdByFacing[2] = {0x90000, 0x90000};
 const s32 gMorayKnockBackSpeed[2] = {0x2000, -0x2000};
 const ColliderParams gMorayColliderParams = {0x2000, 0x2000, 0x5c000, 0x8000, 4,
                                              0,      0xd3,   0xfffc,  0,      ResolveEnemyOrPlayerContact};

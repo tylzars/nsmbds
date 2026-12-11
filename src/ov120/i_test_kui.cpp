@@ -18,7 +18,7 @@
 
 const s16 gShortEaseTable[28] = {0x8,  0xf,  0x17, 0x20, 0x28, 0x31, 0x3a, 0x43, 0x4d, 0x56, 0x60,  0x6b,  0x75,  0x80,
                                  0x8b, 0x96, 0xa2, 0xad, 0xb9, 0xc6, 0xd2, 0xdf, 0xec, 0xf9, 0x100, 0x100, 0x100, 0x0};
-u8 data_ov120_0218e040;
+u8 gIsSoundStarted;
 const ColliderParams gITestKuiCase3FirstColliderParams = {
     -0xe0000, 0x0, 0xd0000, 0x1d000, 4, 0, 0xd1, 0x0, 0x0, ResolveEnemyOrPlayerContact};
 s32 gLastUpdateStamp = -1;
@@ -100,15 +100,15 @@ ITestKuiGroup::ITestKuiGroup() {
 ITestKuiGroup::~ITestKuiGroup() {}
 
 void ClearSoundStartedFlag(void) {
-    data_ov120_0218e040 = 0;
+    gIsSoundStarted = 0;
 }
 
 void SetSoundStartedFlag(void) {
-    data_ov120_0218e040 = 1;
+    gIsSoundStarted = 1;
 }
 
 BOOL IsSoundStartedFlagClear(void) {
-    return data_ov120_0218e040 == 0;
+    return gIsSoundStarted == 0;
 }
 
 void ITestKuiGroup::AdvanceMembers() {

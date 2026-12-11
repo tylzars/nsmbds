@@ -937,7 +937,7 @@ void MultiDropBinScene::DrawBinsAndCounts() {
         }
         if (mState != MULTI_DROP_BIN_SCENE_STATE_TIMER_SHOWING_RANK_MESSAGE) {
             if (mBins[i].mIsShown != 0) {
-                DrawEntriesOnBoth(data_ov127_020b425c[0], drawLeft, drawTop, -1, drawArg);
+                DrawEntriesOnBoth(gDropBinClearEntryTable[0], drawLeft, drawTop, -1, drawArg);
             }
         } else if (mBins[i].mIsTouched == 0 && mBins[i].mDropCount != 0) {
             DrawNumberByDivision(drawLeft, drawTop, mBins[i].mDropCount, 0, -1, 0, 60);

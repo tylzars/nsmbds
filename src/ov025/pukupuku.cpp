@@ -24,7 +24,7 @@ static inline BOOL func_02098a10_inline(ReactiveObject *reactiveObject) {
 }
 
 const u8 gPukupukuCrawlSides[] = {0, 1, 2, 3};
-const u16 data_ov025_021413f8[] = {0, 2};
+const u16 gPukupukuTexPlttOffsets[] = {0, 2};
 const s16 gPukupukuRotateYawPerCallByFacing[] = {0x400, -0x400};
 const s16 gPukupukuAngleYByFacing[] = {0x4000, -0x4000};
 PukupukuFn gPukupukuBobFuncEntry = Pukupuku::AdvanceBobAndRotateToVelocityFunc();
@@ -848,7 +848,7 @@ s32 Pukupuku::DrawObject() {
 
 void Pukupuku::NotifyBeforeDraw() {
     NNSG3dResMatData *matData = mModel.GetMatData(0);
-    u16 texPlttOffset = data_ov025_021413f8[mTexPlttIndex];
+    u16 texPlttOffset = gPukupukuTexPlttOffsets[mTexPlttIndex];
     matData->mTexPlttBase = texPlttOffset + gPukupukuTexPlttBase;
 }
 

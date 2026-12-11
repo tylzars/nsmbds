@@ -21,7 +21,7 @@ BoundsRecord gRotatingBlockBoundsRecord = {-0x8000,
                                            (BoundsContactFn) RecordStrikerSlotAndStartBump,
                                            (BoundsContactFn) RecordSideContact};
 
-extern "C" const u16 data_ov054_0216c108[2] = {5, 6};
+extern "C" const u16 gRotatingBlockBumpBreakVariants[2] = {5, 6};
 extern "C" const s32 gRotatingBlockContentKinds[4] = {0, 1, 3, 3};
 extern "C" const s32 gRotatingBlockImageIndices[3] = {9, 9, 4};
 
@@ -93,7 +93,8 @@ BOOL RotatingBlock::ResolveContacts() {
             mStrikerSlot = giantSlot;
             giantVariant = mGiantVariants[1];
         }
-        CreateTimedBumpAndAddScore(mPos.x, mPos.y, giantVariant, 0, 1, mStrikerSlot, data_ov054_0216c108[mIsStopped]);
+        CreateTimedBumpAndAddScore(mPos.x, mPos.y, giantVariant, 0, 1, mStrikerSlot,
+                                   gRotatingBlockBumpBreakVariants[mIsStopped]);
         AddGaugeValueClamped(mStrikerSlot, 10);
         this->RequestEnd();
         return FALSE;

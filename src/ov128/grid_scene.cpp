@@ -1330,7 +1330,7 @@ void GridScene::DrawTouchCounter() {
         if (mScrambleCellCount >= 2) {
             entryIndex = 0;
         }
-        DrawEntriesOnBoth(data_ov127_020b396c[entryIndex], drawHorizontal + 44, drawVertical, -1, -1);
+        DrawEntriesOnBoth(gTouchCounterBesideNumberEntries[entryIndex], drawHorizontal + 44, drawVertical, -1, -1);
     } else {
         DrawEntriesOnLower(gTouchesRemainingEntries[mTouchesRemaining], mTouchCounterPosX >> 12,
                            mTouchCounterPosY >> 12, -1, -1);
@@ -1341,7 +1341,7 @@ void GridScene::DrawAttemptsRemaining() {
     if (mIsAttemptsShown == 0) {
         return;
     }
-    DrawEntriesOnLower(data_ov128_02102e2c[mAttemptsRemaining], 240, 36, -1, -1);
+    DrawEntriesOnLower(gAttemptsRemainingEntryTable[mAttemptsRemaining], 240, 36, -1, -1);
 }
 
 void GridScene::StartMarkerAtCell(s32 cell) {

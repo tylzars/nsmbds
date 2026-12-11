@@ -5,7 +5,7 @@
 struct ProcessKindRecord;
 struct BoundsRecord;
 
-extern const u16 data_ov054_0216c108[2];
+extern const u16 gRotatingBlockBumpBreakVariants[2];
 extern const u32 gRotatingBlockAngleLimits[2];
 extern const s32 gRotatingBlockImageIndices[3];
 extern const s32 gRotatingBlockContentKinds[4];

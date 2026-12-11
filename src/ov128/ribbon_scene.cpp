@@ -724,5 +724,5 @@ StackedNumberPopup *gStackedPopups;
 u32 gPixelRowScratch;
 s32 gSideSwapBlocked;
 
-s32 data_ov128_021006f0[3] = {19, 26, 47};
-KindTableRecord data_ov128_021006fc = {{CreateRibbonScene, 352, 352}, 1, 13, data_ov128_021006f0};
+s32 gRibbonSceneArchiveSlots[3] = {19, 26, 47};
+KindTableRecord data_ov128_021006fc = {{CreateRibbonScene, 352, 352}, 1, 13, gRibbonSceneArchiveSlots};

@@ -209,7 +209,7 @@ s32 EntryPickScreen::TryInitOnCreate() {
     mSelectedIndex = gSelectedEntryGroup;
     mChoiceLatch = FALSE;
     SetIrqsPerFrame(1);
-    data_ov130_0213ace4 = 0;
+    gIsWindowFadePending = 0;
     gMainDispcntFlags = 29;
     gSubDispcntFlags = 29;
     if (gMusicId != 17) {
@@ -648,7 +648,7 @@ void EntryPickScreen::UpdateCellPick() {
     RequestObjectIfChangedWithValue(0x151, 0, 0);
     StopMusic(30);
     mChoiceLatch = TRUE;
-    data_ov130_0213ace4 = 1;
+    gIsWindowFadePending = 1;
 }
 
 void EntryPickScreen::OpenBackMenuIfBackPressed() {

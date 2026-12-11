@@ -134,7 +134,7 @@ extern s16 gFirstTextIndex;
 
 extern u8 gIsSubBgCaptureSetUp;
 
-extern u8 data_ov130_0213ace4;
+extern u8 gIsWindowFadePending;
 
 extern volatile s32 gShownWindowEdgeTableIndex;
 

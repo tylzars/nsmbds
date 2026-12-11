@@ -58,7 +58,7 @@ const s32 gChorotankShotNodeOffsetsX[3] = {0x18000, 0x14000, 0x12000};
 const s32 gChorotankBodyOffsetsY[3] = {0xd000, 0x25000, 0x3d000};
 const Vec3 gChorotankNodeOffset = {0, 0, -0x3000};
 const s32 gChorotankFireAnimationIndices[3] = {0x5, 0x6, 0x7};
-const s32 data_ov019_02137084[3] = {0x2, 0x3, 0x4};
+const s32 gChorotankBodyAnimationIndices[3] = {0x2, 0x3, 0x4};
 const s32 gChorotankActivateAnimationIndices[3] = {0x2, 0x0, 0x1};
 const s32 gChorotankBodyEmitterOffsetsX[3] = {0x28, 0x22, 0x1f};
 ChorotankSideContactFn gChorotankBodySideContactFuncs[3] = {ResolveFirstBodyContact, ResolveSecondBodyContact,
@@ -919,7 +919,7 @@ void Chorotank::UpdateTires() {
 
 void Chorotank::AdvanceBodyReady(s32 bodyIndex) {
     if (mBodyStateSteps[bodyIndex] == 0) {
-        mBodyModels[bodyIndex].StartAnimation(data_ov019_02137084[bodyIndex], 0x40000000, 0x800, 0);
+        mBodyModels[bodyIndex].StartAnimation(gChorotankBodyAnimationIndices[bodyIndex], 0x40000000, 0x800, 0);
         mBodyModels[bodyIndex].mFrameIndexCounter.mFramePosition = 0;
         mReadyBodyBits |= (u8) (1 << bodyIndex);
         mBodyStateSteps[bodyIndex]++;
@@ -951,7 +951,7 @@ void Chorotank::AdvanceBodyUntilActivated(s32 bodyIndex) {
 
 void Chorotank::AdvanceBodyFlipSide(s32 bodyIndex) {
     if (mBodyStateSteps[bodyIndex] == 0) {
-        mBodyModels[bodyIndex].StartAnimation(data_ov019_02137084[bodyIndex], 0x40000000, 0x800, 0);
+        mBodyModels[bodyIndex].StartAnimation(gChorotankBodyAnimationIndices[bodyIndex], 0x40000000, 0x800, 0);
         mBodyModels[bodyIndex].mFrameIndexCounter.mFramePosition = 0;
         mBodySides[bodyIndex] ^= 1;
         StartSoundId(SE_OBJ_CHORO_HOUDAI_TURN, &mPos);
@@ -1052,7 +1052,8 @@ void Chorotank::AdvanceBodyFire(s32 bodyIndex) {
             mBodyModels[bodyIndex].mFrameIndexCounter.AdvanceFrame();
             if (gChorotankFireAnimationIndices[bodyIndex] == mBodyModels[bodyIndex].mAnimationIndex) {
                 if (mBodyModels[bodyIndex].mFrameIndexCounter.IsAtEnd() != 0) {
-                    mBodyModels[bodyIndex].StartAnimation(data_ov019_02137084[bodyIndex], 0x40000000, 0x800, 0);
+                    mBodyModels[bodyIndex].StartAnimation(gChorotankBodyAnimationIndices[bodyIndex], 0x40000000, 0x800,
+                                                          0);
                     mBodyModels[bodyIndex].mFrameIndexCounter.mFramePosition = 0;
                     shotPosition.x =
                         mPos.x + mShotNodeOffsets[bodyIndex].x + gSignByDirection[mBodySides[bodyIndex]] * 0xd000;
@@ -1088,7 +1089,7 @@ void Chorotank::AdvanceBodyFire(s32 bodyIndex) {
 void Chorotank::AdvanceBodySweepFire(s32 bodyIndex) {
     Vector position;
     if (mBodyStateSteps[bodyIndex] == 0) {
-        mBodyModels[bodyIndex].StartAnimation(data_ov019_02137084[bodyIndex], 0x40000000, 0x800, 0);
+        mBodyModels[bodyIndex].StartAnimation(gChorotankBodyAnimationIndices[bodyIndex], 0x40000000, 0x800, 0);
         mBodyModels[bodyIndex].mFrameIndexCounter.mFramePosition = 0;
         mShotEmitterTimers[bodyIndex] = 0;
         mBodyAngleSpeeds[bodyIndex] = gChorotankAngleSpeedsBySide[bodyIndex][mBodySides[bodyIndex]];
@@ -1161,7 +1162,7 @@ void Chorotank::AdvanceBodySweepFire(s32 bodyIndex) {
 void Chorotank::AdvanceBodyRequestNext(s32 bodyIndex) {
     s8 *bodyStateStep = &mBodyStateSteps[bodyIndex];
     if (*bodyStateStep == 0) {
-        mBodyModels[bodyIndex].StartAnimation(data_ov019_02137084[bodyIndex], 0x40000000, 0x800, 0);
+        mBodyModels[bodyIndex].StartAnimation(gChorotankBodyAnimationIndices[bodyIndex], 0x40000000, 0x800, 0);
         mBodyModels[bodyIndex].mFrameIndexCounter.mFramePosition = 0;
         if (mLastBodyIndex < 2) {
             mActivateNextBody = 1;

@@ -12,7 +12,7 @@ extern OamSourceEntry gTimeUpTextEntries[4];
 typedef void (RoundBanner::*RoundBannerFn)(void);
 
 extern OamSourceEntry gLinkRoundBannerEntries[];
-extern OamSourceEntry data_ov052_0215c84c[];
+extern OamSourceEntry gDropInOamSourceEntries[];
 extern s16 gZoomFactorLimits[];
 extern s32 gOvershootScales[];
 extern s32 gPulseScales[];

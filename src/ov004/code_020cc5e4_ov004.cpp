@@ -29,8 +29,9 @@ Process *CreateGameOverScreen(void) {
 ProcessKindRecord gGameOverScreenRecord = {{CreateGameOverScreen, 0x13b, 0x132}, NULL};
 
 OamSourceEntry *gDropSlotOamSources[8] = {
-    &data_ov054_0216f614, &data_ov054_0216f654, &data_ov054_0216f64c, &data_ov054_0216f644,
-    &data_ov054_0216f63c, &data_ov054_0216f634, &data_ov054_0216f644, &data_ov054_0216f62c,
+    &gFileTableSlot6Tables0Entry0, &gFileTableSlot6Tables0Entry1, &gFileTableSlot6Tables0Entry2,
+    &gFileTableSlot6Tables0Entry3, &gFileTableSlot6Tables0Entry4, &gFileTableSlot6Tables0Entry5,
+    &gFileTableSlot6Tables0Entry3, &gFileTableSlot6Tables0Entry6,
 };
 
 GameOverScreen::GameOverScreen() {}

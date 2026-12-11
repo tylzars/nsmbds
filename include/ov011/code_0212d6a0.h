@@ -11,9 +11,9 @@ struct CapKindRow {
 };
 
 extern const u32 gTexturePatternFileIdByCharacter[];
-extern const u32 data_ov011_0212e524[];
+extern const u32 gBodyModelIndexBySet[];
 extern const u32 gBodyModelFileIdByCharacter[];
-extern const u32 data_ov011_0212e574[][2];
+extern const u32 gPartModelIndexByCharacterSet[][2];
 extern const u32 gPartModelFileIdByCharacter[][4];
 extern const u32 gCapModelFileIdByCharacter[];
 extern const u16 gCapPaletteOffsetByRow[];

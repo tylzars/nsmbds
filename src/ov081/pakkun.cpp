@@ -272,14 +272,14 @@ BOOL Pakkun::AdvanceNormalState() {
 void Pakkun::RefreshNodeOffsetPosition() {
     MtxFx43 nodeMatrix;
     mPakkunNsbmdAndNsbca.TryGetNodeMatrix(6, &nodeMatrix);
-    Vec3 nodeOffset = data_ov081_0217b674;
+    Vec3 nodeOffset = gPakkunNodePositionOffset;
     MTX_MultVec43(&nodeOffset, &nodeMatrix, &mNodeOffsetPosition);
 }
 
 void Pakkun::RefreshColliderNodePosition() {
     MtxFx43 nodeMatrix;
     mPakkunNsbmdAndNsbca.TryGetNodeMatrix(6, &nodeMatrix);
-    Vec3 nodeOffset = data_ov081_0217b680;
+    Vec3 nodeOffset = gPakkunColliderNodeOffset;
     MTX_MultVec43(&nodeOffset, &nodeMatrix, &mColliderNodePosition);
 }
 
@@ -393,8 +393,8 @@ ProcessKindRecord gSmallPakkunRecord = {{CreateSmallPakkun, 0x65, 0xe5}, LoadPak
 ProcessKindRecord gLargePakkunRecord = {{CreateLargePakkun, 0x66, 0xe6}, LoadPakkunFiles};
 const s16 gPakkunAngleYPerCallByFacing[2] = {0x200, -0x200};
 const s16 gAngleYStopByFacing[2] = {0x2000, -0x2000};
-const Vec3 data_ov081_0217b680 = {0, 0x7000, 0};
+const Vec3 gPakkunColliderNodeOffset = {0, 0x7000, 0};
 const TileBoundsRecord gPakkunBoundsRecord = {0, 0, 0};
-const Vec3 data_ov081_0217b674 = {0, 0xc000, -0x4000};
+const Vec3 gPakkunNodePositionOffset = {0, 0xc000, -0x4000};
 const ColliderParams gPakkunColliderParams = {0, 0x8000, 0x4000, 0x8000, 5,
                                               0, 0x83,   0xfffe, 0,      ResolveEnemyOrPlayerContact};

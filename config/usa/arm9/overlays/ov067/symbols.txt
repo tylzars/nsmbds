@@ -18,7 +18,7 @@ _ZN11BigPukupuku27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) add
 _ZN11BigPukupuku14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x02176564
 _Z34LoadBigPukupukuFilesAndTexPlttBasev kind:function(arm,size=0x78) addr:0x021765f0
 _Z17CreateBigPukupukuv kind:function(arm,size=0x30) addr:0x02176668
-data_ov067_02176698 kind:data(any) addr:0x02176698
+gBigPukupukuTexPlttOffsets kind:data(any) addr:0x02176698
 gBigPukupukuAngleYByFacing kind:data(any) addr:0x0217669c
 gBigPukupukuCornerOffsetXByFacing kind:data(any) addr:0x021766a0
 gBobVelocityLimitsKindZero kind:data(any) addr:0x021766a8

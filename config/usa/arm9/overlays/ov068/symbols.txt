@@ -75,10 +75,10 @@ gMetTopBounds kind:data(any) addr:0x02178f8c
 gMetSideBounds kind:data(any) addr:0x02178f98
 gMetCeilingSlideTopBounds kind:data(any) addr:0x02178fa4
 gMetColliderParams kind:data(word[7]) addr:0x02178fb4
-data_ov068_02178fd0 kind:data(any) addr:0x02178fd0
-data_ov068_02178fd4 kind:data(any) addr:0x02178fd4
+gTogeMetBodyAnglePathIndexByDirection kind:data(any) addr:0x02178fd0
+gTogeMetBodyCrawlPathIndexByDirection kind:data(any) addr:0x02178fd4
 gTogeMetBodyDefeatedAngleXByFacing kind:data(any) addr:0x02178fd8
-data_ov068_02178fdc kind:data(any) addr:0x02178fdc
+gTogeMetBodyCrawlSideBySideIndex kind:data(any) addr:0x02178fdc
 gTogeMetBodySoundStartedAngleXByFacing kind:data(any) addr:0x02178fe0
 gTogeMetBodyDrawAngleYByCrawlDirection kind:data(any) addr:0x02178fe4
 gMoveSpeedByCrawlDirection kind:data(any) addr:0x02178fe8

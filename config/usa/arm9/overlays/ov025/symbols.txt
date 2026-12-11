@@ -111,7 +111,7 @@ gPukupukuCreatorLastCreateTimers kind:data(any) addr:0x021413d8
 gPukupukuCreatorCreateYOffsets kind:data(word[4]) addr:0x021413e0
 gPukupukuCrawlSides kind:data(any) addr:0x021413f0
 gPukupukuAngleYByFacing kind:data(any) addr:0x021413f4
-data_ov025_021413f8 kind:data(any) addr:0x021413f8
+gPukupukuTexPlttOffsets kind:data(any) addr:0x021413f8
 gPukupukuRotateYawPerCallByFacing kind:data(any) addr:0x021413fc
 gPukupukuBobStepY kind:data(any) addr:0x02141400
 gPukupukuBobNonzeroVelocityXByFacing kind:data(any) addr:0x02141408

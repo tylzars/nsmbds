@@ -140,7 +140,7 @@ extern const u16 gPukupukuCreatorLastCreateTimers[];
 extern const u32 gPukupukuCreatorCreateYOffsets[];
 extern const u8 gPukupukuCrawlSides[];
 extern const s16 gPukupukuAngleYByFacing[];
-extern const u16 data_ov025_021413f8[];
+extern const u16 gPukupukuTexPlttOffsets[];
 extern const s16 gPukupukuRotateYawPerCallByFacing[];
 extern const s32 gPukupukuBobStepY[];
 extern const s32 gPukupukuBobNonzeroVelocityXByFacing[];

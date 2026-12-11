@@ -24,7 +24,7 @@ inline BoardSceneFn BoardScene::GetStartQueueAdvanceFromAdvanceElimination() {
     return &BoardScene::StartQueueAdvance;
 }
 
-KindTableRecord data_ov129_0211b294 = {{CreateBoardScene, 0x17c, 0x17c}, 2, 0x1d, data_ov129_0211b1dc};
+KindTableRecord data_ov129_0211b294 = {{CreateBoardScene, 0x17c, 0x17c}, 2, 0x1d, gBoardSceneArchiveSlots};
 
 BoardCell::BoardCell() {}
 
@@ -489,7 +489,7 @@ inline BoardSceneFn BoardScene::GetStartNonHighestPieceImagesFunc() {
     return &BoardScene::StartNonHighestPieceImages;
 }
 
-s32 data_ov129_0211b1dc[2] = {0x28, 0x2f};
+s32 gBoardSceneArchiveSlots[2] = {0x28, 0x2f};
 
 inline BoardSceneFn BoardScene::GetStartEndWhenAllPlayersPassed() {
     return &BoardScene::StartEnd;

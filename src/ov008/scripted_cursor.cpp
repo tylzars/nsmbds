@@ -371,7 +371,7 @@ void ScriptedCursor::AdvanceHideTimer() {
 
 void ScriptedCursor::EnterEndTimer() {
     if (mScriptIndex == 0) {
-        data_ov008_020ee388 = 1;
+        gIsCharacterModelDrawn = 1;
     }
     mRemainingDistance = 1;
     mTimer = 10;

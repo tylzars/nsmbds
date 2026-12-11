@@ -257,12 +257,12 @@ s32 SurfaceRebounder::DrawObject() {
     rotationCenter.mCenterY = 0;
     Vector drawPos(mPos.x, mPos.y + 0x8000, 0);
     if (mIsHidden == 0) {
-        AddMainOamEntriesScrolled(data_ov054_0216fd78[mImageIndex], drawPos.x, drawPos.y, oamFlags & 0xff, 0, 3, &scale,
-                                  mRotation.mAngleX, &rotationCenter, 0);
+        AddMainOamEntriesScrolled(gFileTableSlot21Tables0[mImageIndex], drawPos.x, drawPos.y, oamFlags & 0xff, 0, 3,
+                                  &scale, mRotation.mAngleX, &rotationCenter, 0);
     }
     for (u8 i = 0; i < 8; i++) {
         if (mTrailIsActive[i] != 0) {
-            AddMainOamEntriesScrolled(data_ov054_0216fd78[mTrailImageIndices[i] + 7], mTrailPositions[i].x,
+            AddMainOamEntriesScrolled(gFileTableSlot21Tables0[mTrailImageIndices[i] + 7], mTrailPositions[i].x,
                                       mTrailPositions[i].y, oamFlags, 0, 3, &scale, mRotation.mAngleX, &rotationCenter,
                                       0);
         }

@@ -318,8 +318,8 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
                     }
                 } else if (mMoveKind == 1) {
                     if (isAtAngleCap != 0) {
-                        if (mTargetVelocity.x >= data_ov078_0217b218[mFacing]) {
-                            mTargetVelocity.x = data_ov078_0217b218[mFacing];
+                        if (mTargetVelocity.x >= gHojiroAngleCapVelocityXKind1ByFacing[mFacing]) {
+                            mTargetVelocity.x = gHojiroAngleCapVelocityXKind1ByFacing[mFacing];
                         }
                     } else if (mTargetVelocity.x >= gHojiroStartVelocityXKind1ByFacing[mFacing]) {
                         mTargetVelocity.x = gHojiroStartVelocityXKind1ByFacing[mFacing];
@@ -501,7 +501,7 @@ Unk021799c0Fn gStopThenAccelerateFuncEntry = &Hojiro::AdvanceStopThenAccelerate;
 ProcessKindRecord gHojiroRecord = {{CreateHojiro, 0x4a, 0x56}, LoadHojiroFiles};
 const s16 gAngleYLimitByFacing[2] = {0x4000, -0x4000};
 const s16 gAngleYPerCallByFacing[2] = {0x200, -0x200};
-const s32 data_ov078_0217b218[2] = {0x3000, -0x3000};
+const s32 gHojiroAngleCapVelocityXKind1ByFacing[2] = {0x3000, -0x3000};
 const s32 gHojiroStartVelocityXKind0ByFacing[2] = {0x2800, -0x1000};
 const s32 gHojiroStartVelocityXKind2ByFacing[2] = {0xc00, -0xc00};
 const s32 gHojiroStartVelocityXKind1ByFacing[2] = {0x2000, -0x2000};

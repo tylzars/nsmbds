@@ -743,7 +743,7 @@ void DropBinScene::DrawBinsAndCounts() {
         }
         if (mState != DROP_BIN_SCENE_STATE_FINISH_AFTER_TIMER_OR_TOUCH) {
             if (mBins[i].mIsShown != 0) {
-                DrawEntriesOnBoth(data_ov127_020b425c[isClearActive], posXPixels, posYPixels, -1, e);
+                DrawEntriesOnBoth(gDropBinClearEntryTable[isClearActive], posXPixels, posYPixels, -1, e);
             }
         } else if (mBins[i].mIsTouched == 0 && mBins[i].mDropCount != 0) {
             DrawNumberUncapped(posXPixels, posYPixels, mBins[i].mDropCount, 0, -1, 0, 0);

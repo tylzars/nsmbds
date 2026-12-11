@@ -86,5 +86,5 @@ extern PendulumChainFn gCrasherDefaultFuncEntry;
 extern PendulumChainFn gCrasherStompedFuncEntry;
 extern PendulumChainFn gCrasherApproachVelocityFuncEntry;
 extern PendulumChainFn gCrasherJumpFuncEntry;
-extern PendulumChainFn data_ov108_0218b040;
+extern PendulumChainFn gCrasherOscillateJumpFlipFuncEntry;
 extern PendulumChainFn gCrasherFlipFacingFuncEntry;

@@ -212,18 +212,18 @@ s32 MultiChainScene::TryInitOnCreate() {
     gThirdKindX = 128;
     gThirdKindY = 160;
     ResetForStartCode(-1);
-    *data_ov127_020b3eb4[0] = (*data_ov127_020b3eb4[0] & 0xc1fffcff) | 0x100;
-    *data_ov127_020b3eb4[1] = (*data_ov127_020b3eb4[1] & 0xc1fffcff) | 0x100;
-    *data_ov127_020b3eb4[2] = (*data_ov127_020b3eb4[2] & 0xc1fffcff) | 0x100;
-    *data_ov127_020b3eb4[3] = (*data_ov127_020b3eb4[3] & 0xc1fffcff) | 0x100;
-    *data_ov127_020b3eb4[4] = (*data_ov127_020b3eb4[4] & 0xc1fffcff) | 0x100;
-    *data_ov127_020b3eb4[5] = (*data_ov127_020b3eb4[5] & 0xc1fffcff) | 0x100;
-    *data_ov127_020b3eb4[6] = (*data_ov127_020b3eb4[6] & 0xc1fffcff) | 0x100;
-    *data_ov127_020b3eb4[7] = (*data_ov127_020b3eb4[7] & 0xc1fffcff) | 0x100;
-    *data_ov127_020b3eb4[8] = (*data_ov127_020b3eb4[8] & 0xc1fffcff) | 0x100;
-    *data_ov127_020b3eb4[9] = (*data_ov127_020b3eb4[9] & 0xc1fffcff) | 0x100;
-    *data_ov127_020b3eb4[10] = (*data_ov127_020b3eb4[10] & 0xc1fffcff) | 0x100;
-    *data_ov127_020b3eb4[11] = (*data_ov127_020b3eb4[11] & 0xc1fffcff) | 0x100;
+    *gSegmentImageEntryTable[0] = (*gSegmentImageEntryTable[0] & 0xc1fffcff) | 0x100;
+    *gSegmentImageEntryTable[1] = (*gSegmentImageEntryTable[1] & 0xc1fffcff) | 0x100;
+    *gSegmentImageEntryTable[2] = (*gSegmentImageEntryTable[2] & 0xc1fffcff) | 0x100;
+    *gSegmentImageEntryTable[3] = (*gSegmentImageEntryTable[3] & 0xc1fffcff) | 0x100;
+    *gSegmentImageEntryTable[4] = (*gSegmentImageEntryTable[4] & 0xc1fffcff) | 0x100;
+    *gSegmentImageEntryTable[5] = (*gSegmentImageEntryTable[5] & 0xc1fffcff) | 0x100;
+    *gSegmentImageEntryTable[6] = (*gSegmentImageEntryTable[6] & 0xc1fffcff) | 0x100;
+    *gSegmentImageEntryTable[7] = (*gSegmentImageEntryTable[7] & 0xc1fffcff) | 0x100;
+    *gSegmentImageEntryTable[8] = (*gSegmentImageEntryTable[8] & 0xc1fffcff) | 0x100;
+    *gSegmentImageEntryTable[9] = (*gSegmentImageEntryTable[9] & 0xc1fffcff) | 0x100;
+    *gSegmentImageEntryTable[10] = (*gSegmentImageEntryTable[10] & 0xc1fffcff) | 0x100;
+    *gSegmentImageEntryTable[11] = (*gSegmentImageEntryTable[11] & 0xc1fffcff) | 0x100;
     return 1;
 }
 
@@ -831,14 +831,14 @@ u16 gMultiAppearanceByIndex[16];
 void *gMultiSegmentImages[11] = {gSegmentImage0EntriesPointer,
                                  data_ov127_020b3e18,
                                  data_ov127_020b3e00,
-                                 data_ov127_020b3e3c[0],
-                                 data_ov127_020b3e48,
+                                 gSegmentImage3EntryTable[0],
+                                 gSegmentImage4EntriesPointer,
                                  gChainHeadShrinkEntries.mHeadMoveShrinkEntries,
                                  gChainHeadShrinkEntries.mHeadReactionShrinkEntries,
-                                 data_ov127_020b3eb4[0],
-                                 data_ov127_020b3eb4[3],
-                                 data_ov127_020b3eb4[6],
-                                 data_ov127_020b3eb4[9]};
+                                 gSegmentImageEntryTable[0],
+                                 gSegmentImageEntryTable[3],
+                                 gSegmentImageEntryTable[6],
+                                 gSegmentImageEntryTable[9]};
 
 u8 MultiChain::ClampAnchorPosAndGetEdges() {
     u8 edgeBits = 0;

@@ -30,9 +30,10 @@ const Unk02115608 gRankTimerTopFlagsInitial = {1, 1, 1, 1};
 const Unk0211554c gOtherStartPosYByPlayerCount = {-0x1000, -0x48000, -0x70000};
 
 s32 gCurrentBannerId = 0x2f;
-void **data_ov129_02119964 = gCardImageEntryLists;
-s32 data_ov129_021199e4[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
-KindTableRecord data_ov129_021199f8 = {{CreateMultiPlayerCardScene, 0x17b, 0x17b}, 2, 6, data_ov129_021199e4};
+void **gCardImageEntryListsPointer = gCardImageEntryLists;
+s32 gMultiPlayerCardSceneArchiveSlots[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
+KindTableRecord data_ov129_021199f8 = {
+    {CreateMultiPlayerCardScene, 0x17b, 0x17b}, 2, 6, gMultiPlayerCardSceneArchiveSlots};
 
 s32 gPlayerOrderOffset;
 u64 gDeckAvailableMask;
@@ -889,9 +890,9 @@ void PlayerCard::DrawAtOffset(PlaneVector *offsetPos) {
         imageSlot += deckIndex << 1;
     }
     if (mPlayerIndex == gOwnParticipantIndex) {
-        DrawEntriesOnLower(data_ov129_02119964[imageSlot], drawLeft, drawTop, -1, -1);
+        DrawEntriesOnLower(gCardImageEntryListsPointer[imageSlot], drawLeft, drawTop, -1, -1);
     } else {
-        DrawEntriesOnUpper(data_ov129_02119964[imageSlot], drawLeft, drawTop, -1, -1);
+        DrawEntriesOnUpper(gCardImageEntryListsPointer[imageSlot], drawLeft, drawTop, -1, -1);
     }
 }
 

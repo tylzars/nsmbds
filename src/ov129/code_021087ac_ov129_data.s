@@ -29,8 +29,8 @@
     .extern _ZN7Thrower32AdvanceStruckThenEnterReadyOrRunEv
     .extern _ZN7Thrower35AdvanceRunTowardTouchThenEnterReadyEv
 
-    .global data_ov129_0211b5ac
-data_ov129_0211b5ac:
+    .global gScreenOffset
+gScreenOffset:
     // 4-byte number, value 0x28
     .word 0x28
     .global gAdvanceRouletteFunc
@@ -53,13 +53,13 @@ gAdvanceSlideAndTickFunc:
     // pointer to member function AdvanceSlideAndTick of TeamRoulette
     .word _ZN12TeamRoulette19AdvanceSlideAndTickEv
     .word 0x0
-    .global data_ov129_0211b5d0
-data_ov129_0211b5d0:
+    .global gSupplyNopAfterBurstFunc
+gSupplyNopAfterBurstFunc:
     // pointer to member function NopHandlerAfterBurst of Supply
     .word _ZN6Supply20NopHandlerAfterBurstEv
     .word 0x0
-    .global data_ov129_0211b5d8
-data_ov129_0211b5d8:
+    .global gSupplyNopAfterBurstCheckFunc
+gSupplyNopAfterBurstCheckFunc:
     // pointer to member function NopHandlerAfterBurst of Supply
     .word _ZN6Supply20NopHandlerAfterBurstEv
     .word 0x0
@@ -108,8 +108,8 @@ gAdvanceScaleUpInDrawFunc:
     // pointer to member function AdvanceScaleUpThenEnterScaleDown of Supply
     .word _ZN6Supply32AdvanceScaleUpThenEnterScaleDownEv
     .word 0x0
-    .global data_ov129_0211b628
-data_ov129_0211b628:
+    .global gAdvanceRotationToFrontInLoserFunc
+gAdvanceRotationToFrontInLoserFunc:
     // pointer to member function AdvanceRotationToFrontInLoser of Thrower
     .word _ZN7Thrower29AdvanceRotationToFrontInLoserEv
     .word 0x0

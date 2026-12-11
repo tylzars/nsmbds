@@ -203,14 +203,14 @@ gPowerRecordRow3 kind:data(any) addr:0x0212e378
 gAccelerationTable kind:data(any) addr:0x0212e3b8
 gTexturePatternRowsByCharacter1 kind:data(any) addr:0x0212e404
 gTexturePatternRowsByCharacter0 kind:data(word[36]) addr:0x0212e494
-data_ov011_0212e524 kind:data(any) addr:0x0212e524
+gBodyModelIndexBySet kind:data(any) addr:0x0212e524
 gBodyTexPlttBaseOffsets kind:data(any) addr:0x0212e52c
 gPartTexPlttBaseOffsets kind:data(any) addr:0x0212e534
 gBodyModelFileIdByCharacter kind:data(any) addr:0x0212e53c
 gPartNoFlagsTexPlttBaseIndices kind:data(any) addr:0x0212e544
 gBodyTexPlttBaseIndices kind:data(any) addr:0x0212e554
 gPartHighTexPlttBaseIndices kind:data(any) addr:0x0212e564
-data_ov011_0212e574 kind:data(any) addr:0x0212e574
+gPartModelIndexByCharacterSet kind:data(any) addr:0x0212e574
 gPartModelFileIdByCharacter kind:data(word[8]) addr:0x0212e584
 gCapModelFileIdByCharacter kind:data(any) addr:0x0212e5a4
 gCapPaletteOffsetByRow kind:data(any) addr:0x0212e5ac
@@ -448,8 +448,8 @@ gKoopaEntryTables0Rows kind:data(any) addr:0x0212f48c
 gFileTableSlot0Tables0Entry2 kind:data(any) addr:0x0212f54c
 gFileTableSlots kind:data(word[58]) addr:0x0212f62c
 gTexturePatternRowsByCharacter kind:data(any) addr:0x0212f714
-data_ov011_0212f850 kind:data(any) addr:0x0212f850
-data_ov011_0212f870 kind:data(word[16]) addr:0x0212f870
+gBodyMatTexImageParamIndices kind:data(any) addr:0x0212f850
+gPartMatTexImageParamIndexBases kind:data(word[16]) addr:0x0212f870
 _ZTV8CapModel kind:data(any) addr:0x0212f8b0
 gMatTexPlttBases kind:bss addr:0x0212f8e0
 gMatTexImageParams kind:bss(size=0x8) addr:0x0212f8e4

@@ -149,9 +149,9 @@ extern const s32 gTogeMetBodyBoundsOffsetsX[4];
 extern const s32 gTogeMetBodyBoundsOffsetsY[4];
 extern s32 gTogeMetBodyPathOffsetsX[4];
 extern const s32 gTogeMetBodyPathOffsetsY[4];
-extern const u8 data_ov068_02178fdc[4];
-extern const u8 data_ov068_02178fd4[4];
-extern const u8 data_ov068_02178fd0[4];
+extern const u8 gTogeMetBodyCrawlSideBySideIndex[4];
+extern const u8 gTogeMetBodyCrawlPathIndexByDirection[4];
+extern const u8 gTogeMetBodyAnglePathIndexByDirection[4];
 extern const ColliderParams gTogeMetBodyColliderParams;
 extern const TileBoundsRecord gTogeMetBodyZeroBoundsRecord;
 

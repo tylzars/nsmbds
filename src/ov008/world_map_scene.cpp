@@ -83,7 +83,7 @@ void ScaleWave::StartWave(s32 mode) {
             gTouchedWorldIndex = gSaveCache.mWorldIndex;
             break;
         case 0:
-            data_ov008_020ee414 = 0;
+            gIsWorldTouchEnabled = 0;
             break;
         default:
             mAmplitude = 0x333;
@@ -108,7 +108,7 @@ void ScaleWave::AdvanceWave() {
                 mAmplitude = MUL_FIXED12_ROUNDED(mAmplitude, 0xf5c);
                 mDecayFrames = mDecayFrames + 1;
             }
-            if (data_ov008_020ee414 == 0) {
+            if (gIsWorldTouchEnabled == 0) {
                 return;
             }
             if (mDecayFrames <= 20) {
@@ -133,7 +133,7 @@ void ScaleWave::AdvanceWave() {
             }
             gTargetWorldIndex = gTouchedWorldIndex;
             StartSoundId(SE_SYS_WORLD_CHG, NULL);
-            data_ov008_020ee414 = 0;
+            gIsWorldTouchEnabled = 0;
             break;
         default:
             if ((u32) mWaveAngle >= 0x10000) {
@@ -215,7 +215,7 @@ WorldMapNode gWorld7Nodes[18] = {
 WorldMapNodeExit gWorld6Node11Exits[4] = {{0xa, 0xa, 0x42}, {0xc, 0xb, 0x1}, {0x13, 0x15, 0x40}, {0xff}};
 WorldMapNodeExit gWorld1Node2Exits[4] = {{0x1, 0x1, 0x43}, {0x3, 0x2, 0x1}, {0x12, 0xa}, {0xff}};
 WorldMapNodeExit gWorld1Node3Exits[4] = {{0x2, 0x2, 0x43}, {0xe, 0x3, 0x1}, {0x8, 0xb, 0x2}, {0xff}};
-u8 data_ov008_020ee388 __attribute__((aligned(4)));
+u8 gIsCharacterModelDrawn __attribute__((aligned(4)));
 u8 gMaxSelectedIndexByPanel[4] = {0x2, 0x3, 0x0, 0x0};
 WorldMapNodeRevealPosition gWorld4NodePositionsAndReveals[19] = {
     {{{0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}}, {0, 0}, -0x120},
@@ -494,10 +494,14 @@ WorldMapNodeExit gWorld4Node15Exits[2] = {{0xe, 0xf, 0x41}, {0xff, 0x0, 0x0}};
 u8 gWorld7ScriptPair0[16] = {0, 0, 1, 0x20, 2, 0, 3, 0, 4, 0, 0x16, 4, 0xff};
 WorldMapPathPosition gWorld3DragonPositions[4] = {
     {10, -0xde000, -0x10000, 0x30000}, {15, 0xbc000, 0, -0x40000}, {0x11, 0x120000, -0x10000, 0x29000}, {0}};
-u8 data_ov008_020ee38c __attribute__((aligned(4)));
+u8 gIsWorldMapTimerExpired __attribute__((aligned(4)));
 u8 gWorld8ScriptPair4[8] = {0x15, 0x1b, 0xb, 0x20, 0xff, 0x0, 0x0, 0x0};
-void *gStoredPowerSourceEntries[6] = {
-    0, &data_ov054_0216e764, &data_ov054_0216e72c, &data_ov054_0216e76c, &data_ov054_0216e784, &data_ov054_0216e77c};
+void *gStoredPowerSourceEntries[6] = {0,
+                                      &gStoredPowerSourceEntries1,
+                                      &gStoredPowerSourceEntries2,
+                                      &gStoredPowerSourceEntries3,
+                                      &gStoredPowerSourceEntries4,
+                                      &gStoredPowerSourceEntries5};
 u8 gSelectedChoiceIndex __attribute__((aligned(4)));
 s8 gTouchedWorldIndex = -1;
 WorldMapNodeExit gWorld7Node17Exits[3] = {{0x10, 0x13, 0x43}, {0x9, 0x14, 0x1}, {0xff}};
@@ -957,12 +961,12 @@ inline const WorldMapSceneFn &WorldMapScene::GetAdvanceMapStateFunc() {
 }
 WorldMapNodeExit gWorld2Node18Exits[2] = {{0x8, 0x12, 0x40}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit gWorld2Node19Exits[3] = {{0xa, 0x13, 0x2}, {0xe, 0x14, 0x50}, {0xff}};
-void *gWorldMapOamEntries[24] = {&data_ov054_0216e78c, data_ov054_0216e884, data_ov054_0216e894, data_ov054_0216e8e4,
-                                 data_ov054_0216e8a4,  data_ov054_0216e8b4, data_ov054_0216e8c4, data_ov054_0216e8d4,
-                                 data_ov054_0216e8f4,  data_ov054_0216e904, data_ov054_0216e914, data_ov054_0216e864,
-                                 data_ov054_0216e7b4,  data_ov054_0216e7c4, data_ov054_0216e7f4, data_ov054_0216e794,
-                                 data_ov054_0216e824,  data_ov054_0216e7a4, data_ov054_0216e7a4, data_ov054_0216e7a4,
-                                 &data_ov054_0216e774, data_ov054_0216e954, data_ov054_0216e834, data_ov054_0216e7a4};
+void *gWorldMapOamEntries[24] = {
+    &gWorldMapOamEntries0,  gWorldMapOamEntries1,  gWorldMapOamEntries2,  gWorldMapOamEntries3,  gWorldMapOamEntries4,
+    gWorldMapOamEntries5,   gWorldMapOamEntries6,  gWorldMapOamEntries7,  gWorldMapOamEntries8,  gWorldMapOamEntries9,
+    gWorldMapOamEntries10,  gWorldMapOamEntries11, gWorldMapOamEntries12, gWorldMapOamEntries13, gWorldMapOamEntries14,
+    gWorldMapOamEntries15,  gWorldMapOamEntries16, data_ov054_0216e7a4,   data_ov054_0216e7a4,   data_ov054_0216e7a4,
+    &gWorldMapOamEntries20, gWorldMapOamEntries21, gWorldMapOamEntries22, data_ov054_0216e7a4};
 WorldMapNodeExit gWorld3Node5Exits[3] = {{0x4, 0x4, 0x43}, {0x7, 0x5, 0x1}, {0xff}};
 WorldMapNodeExit gWorld7Node14Exits[3] = {{0x2, 0xd, 0x43}, {0x5, 0xe, 0x1}, {0xff}};
 WorldMapNodeRevealPosition *gCurrentNodePositionsAndReveals;
@@ -1124,7 +1128,7 @@ void WorldMapScene::DrawSelectionState() {
 u8 gWorld5ScriptPair2[8] = {0x1d, 0x1a, 0x1b, 0x20, 0xff, 0x0, 0x0, 0x0};
 u8 gIsChoicePanelStarted __attribute__((aligned(4)));
 WorldMapNodeExit gWorld4Node8Exits[4] = {{0x7, 0x7, 0x43}, {0x9, 0x8, 0x1}, {0x10, 0x11}, {0xff}};
-s32 data_ov008_020ee414;
+s32 gIsWorldTouchEnabled;
 
 void WorldMapScene::DrawEntries() {
     s32 i;
@@ -1253,7 +1257,7 @@ void WorldMapScene::RecordTouchedEntry() {
     if (gTouchedWorldIndex != -1) {
         return;
     }
-    if (data_ov008_020ee414 == 0) {
+    if (gIsWorldTouchEnabled == 0) {
         return;
     }
     if (!func_ov008_020d0788_inline1()) {
@@ -1412,15 +1416,15 @@ s32 WorldMapScene::TryInitOnCreate() {
     gCurrentFlags = gWorldMapTables[worldIndex].mFlags;
     gWorldMapFlags = 0;
     gIsMapHandlersEnabled = 0;
-    data_ov008_020ee414 = 0;
+    gIsWorldTouchEnabled = 0;
     data_ov008_020ee3a8 = 0xff;
-    data_ov008_020ee38c = 0;
+    gIsWorldMapTimerExpired = 0;
     gViewOffsetZScale = 0x1000;
     gCameraShakeAmount = 0;
     gIsEnterPending = 0;
     gIsSaveChoiceEntered = 0;
     mIsWindowVisible = 0;
-    data_ov008_020ee388 = 1;
+    gIsCharacterModelDrawn = 1;
     gIsTargetFromCameraHorizontal = 0;
     gWorldFirstNodesLowSetMask = 0;
     mDrawScale.mX = 0x1000;
@@ -1712,7 +1716,7 @@ s32 WorldMapScene::DrawObject() {
     }
     AddMainOamEntriesAtEntryPos(1, (gWorldMapOamEntries + 1)[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     AddMainOamEntriesAtEntryPos(2, gWorldMapOamEntries[gNodeKind], 0, 0, 0, 0, 0, NULL, 0, 0, 0);
-    AddMainOamEntriesAtEntryPos(0, data_ov054_0216e9c4, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(0, gWorldMapDigitEntryList30, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & 1) != 0) {
         u8 courseBit = 1;
         u32 courseBits = GetCourseLowBits(worldIndex, courseIndex);
@@ -1729,12 +1733,12 @@ s32 WorldMapScene::DrawObject() {
                     isDrawn = 0;
                 }
                 if (isDrawn != 0) {
-                    AddMainOamEntriesAtEntryPos(gOamEntryPosByCourseBit[j], &data_ov054_0216e734, 0, 0, 0, 0, 0, NULL,
+                    AddMainOamEntriesAtEntryPos(gOamEntryPosByCourseBit[j], &gCourseBitSetOamEntry, 0, 0, 0, 0, 0, NULL,
                                                 0, 0, 0);
                 }
             } else {
-                AddMainOamEntriesAtEntryPos(gOamEntryPosByCourseBit[j], &data_ov054_0216e74c, 0, 0, 0, 0, 0, NULL, 0, 0,
-                                            0);
+                AddMainOamEntriesAtEntryPos(gOamEntryPosByCourseBit[j], &gCourseBitClearOamEntry, 0, 0, 0, 0, 0, NULL,
+                                            0, 0, 0);
             }
             courseBit = courseBit << 1;
             j++;
@@ -1745,7 +1749,7 @@ s32 WorldMapScene::DrawObject() {
         void *valueEntries;
         if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) != 0) {
             valueEntryIdx = 12;
-            valueEntries = data_ov054_0216e9fc;
+            valueEntries = gWorldMapValueSkipCountEntries;
         } else if (mDisplayedValue < 100) {
             valueEntries = &gWorldMapValueTwoDigitEntries;
             valueEntryIdx = 6;
@@ -1778,14 +1782,14 @@ s32 WorldMapScene::DrawObject() {
             s32 pulseScale = MUL_FIXED12_ROUNDED(data_02080304[(mScaleAngle >> 4) * 2], 0x260) + 0x1180;
             mDrawScale.mX = pulseScale;
             mDrawScale.mY = pulseScale;
-            AddMainOamEntriesAtEntryPos(10, &data_ov054_0216e744, 0, 0, 0, (s32) &mDrawScale, 0, NULL, 0, 0, 0);
+            AddMainOamEntriesAtEntryPos(10, &gWorldMapPulseOamEntry, 0, 0, 0, (s32) &mDrawScale, 0, NULL, 0, 0, 0);
         }
     }
     void *storedPowerEntry = gStoredPowerSourceEntries[GetSlotStoredPower(currentSlot)];
     if (storedPowerEntry != NULL) {
         AddMainOamEntriesAtEntryPos(7, storedPowerEntry, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     }
-    AddMainOamEntriesAtEntryPos(7, data_ov054_0216e974, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(7, gWorldMapDigitEntryList35, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     if (gStuckWatchEnabled != 0) {
         u8 stuckWatchAddend;
         if (func_0201ed0c(gCurrentNodes[gSaveCache.mCourseIndex].mFlatItemIndex) != 0 &&
@@ -1794,7 +1798,7 @@ s32 WorldMapScene::DrawObject() {
         } else {
             stuckWatchAddend = 8;
         }
-        AddMainOamEntriesAtEntryPos(11, &data_ov054_0216e754, 0, stuckWatchAddend, 0, 0, 0, NULL, 0, 0, 0);
+        AddMainOamEntriesAtEntryPos(11, &gStuckWatchOamEntry, 0, stuckWatchAddend, 0, 0, 0, NULL, 0, 0, 0);
     }
     DrawSelectionState();
     return 1;
@@ -1850,10 +1854,10 @@ void WorldMapScene::AdvanceMapState() {
     s32 itemIndex;
     RefreshTouchState();
     worldIndex = gSaveCache.mWorldIndex;
-    if (data_ov008_020ee414 != 0 && gTargetWorldIndex != worldIndex) {
+    if (gIsWorldTouchEnabled != 0 && gTargetWorldIndex != worldIndex) {
         StopSeqAndRequestScene(9, gTargetWorldIndex | 0x800);
         gIsMapHandlersEnabled = 0;
-    } else if (data_ov008_020ee38c != 0) {
+    } else if (gIsWorldMapTimerExpired != 0) {
         courseIndex = gSaveCache.mCourseIndex;
         gSaveCache.mLastWorldIndex = worldIndex;
         gSaveCache.mLastCourseIndex = courseIndex;

@@ -153,11 +153,11 @@ extern s32 gHandResultEntry1[];
 extern s32 gAfterLinesEntriesArray[];
 
 // code_0211d540_ov129
-extern s32 data_ov129_0211d544[];
+extern s32 gCardHandPlayerEntry[];
 
 // code_0211d564_ov129
-extern s32 data_ov129_0211d56c[];
-extern s32 data_ov129_0211d5f4[];
+extern s32 gCardHandSceneEntryTable0[];
+extern s32 gCardHandSceneEntryTable1[];
 
 // code_0211d67c_ov129
 extern s32 gParticipant3Entries[];
@@ -190,8 +190,8 @@ extern s32 gDrifterImage1[];
 extern s32 gDrifterImage0[];
 
 // code_0211e5b4_ov129
-extern s32 data_ov129_0211e5bc[];
-extern s32 data_ov129_0211e5fc[];
+extern s32 gMultiBallDecorEntryTable0[];
+extern s32 gMultiBallDecorEntryTable1[];
 
 // code_0211e64c_ov129
 extern s32 gDecorKind0To2Entries[];
@@ -681,11 +681,11 @@ extern s32 gLifeIcon1Entries[];
 extern s32 gLifeIcon0Entries[];
 
 extern const s32 gPaletteByPlayer[];
-extern s32 data_ov129_02118dfc[];
+extern s32 gMultiTokenSceneArchiveSlots[];
 extern s32 gMultiTokenSceneArchiveSlotList[];
 extern KindTableRecord data_ov129_02118e0c;
 extern KindTableRecord data_ov129_02118e20;
-extern s32 data_ov129_02118fbc[];
+extern s32 gCardHandSceneArchiveSlots[];
 extern KindTableRecord data_ov129_02118fd0;
 extern const s32 gMultiFollowerTargetYSingle;
 extern const s32 gMultiFollowerTargetXSingle;
@@ -760,7 +760,7 @@ extern u8 gSecondSetMissedImageIndices[];
 extern u8 gBallMissedImageFrameCounts[];
 extern s32 gMultiDiceSceneArchiveSlots[];
 extern KindTableRecord data_ov129_0211981c;
-extern s32 data_ov129_021199e4[];
+extern s32 gMultiPlayerCardSceneArchiveSlots[];
 extern KindTableRecord data_ov129_021199f8;
 extern s32 gMultiDropBinSceneArchiveSlots[];
 extern KindTableRecord data_ov129_02119ba0;
@@ -770,7 +770,7 @@ extern s32 gMultiChainSceneArchiveSlotList[];
 extern KindTableRecord gMultiChainSceneRecord;
 extern s32 gMultiLivesSceneArchiveSlots[];
 extern KindTableRecord data_ov129_02119f30;
-extern s32 data_ov129_0211a00c[];
+extern s32 gMultiJumpSceneArchiveSlots[];
 extern KindTableRecord data_ov129_0211a01c;
 extern u8 gMultiLayoutStylesLevelZero[];
 extern u8 gMultiPatternPieceStatesLevelZero[];
@@ -785,7 +785,7 @@ extern u8 gMultiTargetFirstFlagsLevelTwo[];
 extern u16 gMultiPatternPieceCountsLevelZero[];
 extern u16 gMultiPatternPieceCountsLevelOne[];
 extern u16 gMultiPatternPieceCountsLevelTwo[];
-extern s32 data_ov129_0211a450[];
+extern s32 gMultiPairSceneArchiveSlots[];
 extern KindTableRecord data_ov129_0211a460;
 extern u16 gMultiCardSlotsSixteen[];
 extern u16 gMultiCardSlotsEighteen[];
@@ -848,7 +848,7 @@ extern u16 gMultiCellPosXGridFive[];
 extern u16 gMultiCellPosYGridFive[];
 extern u16 gMultiCellPosXGridSix[];
 extern u16 gMultiCellPosYGridSix[];
-extern s32 data_ov129_0211b1dc[];
+extern s32 gBoardSceneArchiveSlots[];
 extern KindTableRecord data_ov129_0211b294;
 extern s32 gMultiDraggableCardSceneArchiveSlots[];
 extern KindTableRecord data_ov129_0211b3cc;

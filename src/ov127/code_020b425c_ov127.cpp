@@ -1,7 +1,7 @@
 #include "ov127/data_ov127.h"
 
-void *data_ov127_020b425c[1] = {data_ov127_020b4260};
-s32 data_ov127_020b4260[2] = {-0x7e0fff10, -0xbe80};
+void *gDropBinClearEntryTable[1] = {gDropBinClearEntryTable0};
+s32 gDropBinClearEntryTable0[2] = {-0x7e0fff10, -0xbe80};
 s32 gDropBinActorImage13Entries[2] = {-0x3e1fbf04, -0xeef7};
 s32 gDropBinActorImage14Entries[2] = {-0x3e20bf04, -0xeef7};
 s32 gDropBinActorImage12Entries[4] = {0x1e040f0, 0x1111, -0x3e1fbf08, -0xef00};

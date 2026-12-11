@@ -1242,7 +1242,7 @@ extern s32 gCharacterLaunchVelocityXPerPixel;
 
 extern s32 gCurrentBannerId;
 
-extern s32 data_ov129_0211b5ac;
+extern s32 gScreenOffset;
 
 extern Camera *gCurrentCamera;
 extern Camera *gFirstCamera;
@@ -1401,7 +1401,7 @@ extern AnimationFile data_ov129_02121b34;
 extern AnimationFile data_ov129_02121b3c;
 extern AnimationFile gObjectFallOutAnmFile;
 extern AnimationFile gObjectRisingAnmFile;
-extern ModelFile data_ov129_02121b54;
+extern ModelFile gObjectModelFile;
 
 extern u32 gMultiRibbonTextureOffset;
 
@@ -1452,8 +1452,8 @@ extern const s32 gPaletteByPlayer[];
 void DrawMatrixEntryOnScreen(void *entry, s32 column, s32 row, s32 screen, s32 priority, void *matrix);
 void DrawEntriesOnScreen(void *entries, s32 column, s32 row, s32 screen, s32 priority);
 void DrawMatrixEntryOnLowerAsIs(void *entry, s32 column, s32 row, void *matrix);
-extern void *data_ov129_0211d564[];
-extern void *data_ov129_0211d540;
+extern void *gCardHandSceneEntryTable[];
+extern void *gCardHandPlayerEntryPointer;
 void DrawMatrixEntryOnUpperAsIs(void *entry, s32 column, s32 row, void *matrix);
 s32 SetLowMusicTargetSmallStepFlagOff(void);
 s32 CountPlayingSeqsOfPlayerOne(void);

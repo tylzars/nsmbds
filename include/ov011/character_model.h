@@ -2,5 +2,5 @@
 
 #include "types.h"
 
-extern u32 data_ov011_0212f850[][2];
-extern u32 data_ov011_0212f870[][2][4];
+extern u32 gBodyMatTexImageParamIndices[][2];
+extern u32 gPartMatTexImageParamIndexBases[][2][4];

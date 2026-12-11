@@ -13,6 +13,6 @@ typedef struct TitleAnimationRecord {
 
 extern u16 gMaterialAmbient;
 extern u16 gMaterialDiffuse;
-extern const s8 data_ov009_020d96cc[][2];
+extern const s8 gTitleCharacterBodyRows[][2];
 extern const u32 gFileAnimationIndexByAnimation[];
 extern const TitleAnimationRecord gTitleAnimationRecords[];

@@ -150,7 +150,7 @@ public:
 
 extern const s16 gMorayRotationByFacing[2];
 extern const s32 gMorayOffsetXByFacing[2];
-extern const s32 data_ov079_0217c0dc[2];
+extern const s32 gMorayTileBoundsThirdByFacing[2];
 extern const s32 gMorayStartOffsetX[2];
 extern const ColliderParams gMorayColliderParams;
 extern const ColliderParams gMorayPartColliderParams;

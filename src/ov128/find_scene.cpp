@@ -1225,7 +1225,7 @@ void FindScene::DrawCurtains() {
         if (mCurtains[curtainIndex].mIsVisible != 0) {
             s32 drawX = mCurtains[curtainIndex].mPosX >> 12;
             s32 drawY = mCurtains[curtainIndex].mPosY >> 12;
-            OamSourceEntryView *entry = *(OamSourceEntryView **) &data_ov127_020b39f0;
+            OamSourceEntryView *entry = *(OamSourceEntryView **) &gCurtainEntriesPointer;
             for (;;) {
                 OamRecordView *drawnEntry =
                     (OamRecordView *) DrawScaledEntryOnUpper(entry, drawX, drawY, -1, 1, 0x1000, 0);

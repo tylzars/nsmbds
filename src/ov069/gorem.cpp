@@ -952,7 +952,7 @@ s32 Gorem::TryInitOnCreate() {
     s32 countShiftedSecond = mHeadsRemaining << 12;
     mUnk_6b4.mSecond = (s32) (((s64) countShiftedSecond * 0x10000 + 0x800) >> 12) + 0xc000;
     mUnk_6b4.mThird = 0xc000;
-    mMainTileContact.SetBoundsFromObject(this, (const TileBoundsRecord *) data_ov069_021781ec, NULL,
+    mMainTileContact.SetBoundsFromObject(this, (const TileBoundsRecord *) gGoremTopBounds, NULL,
                                          (TileBoundsRecord *) &mUnk_6b4, NULL);
     mCollider.SetupCollider(this, &gGoremColliderParams, 0);
     mCollider.AddToColliderList();
@@ -1106,7 +1106,7 @@ inline GoremFn Gorem::AdvanceLandAnimationFunc() {
     return &Gorem::AdvanceLandAnimation;
 }
 
-const s32 data_ov069_021781ec[2] = {0, 0};
+const s32 gGoremTopBounds[2] = {0, 0};
 AngleLineRecord gGoremAngleLineRecord = {0, 0, 0x18000, 0xc000, -0xc000, 0, 0};
 const s32 gMoveAwayRangeX[2] = {0x9000, 0xb000};
 const ColliderParams gGoremColliderParams = {0, 0, 0, 0, 4, 0, 0x93, 0xfffe, 0, ResolveEnemyOrPlayerContact};

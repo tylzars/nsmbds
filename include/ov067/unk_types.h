@@ -43,7 +43,7 @@ public:
     /* 4d2 */ u8 pad_4d2[2];
 };
 
-extern const u16 data_ov067_02176698[2];
+extern const u16 gBigPukupukuTexPlttOffsets[2];
 extern const s16 gBigPukupukuAngleYByFacing[2];
 extern const s32 gBigPukupukuCornerOffsetXByFacing[2];
 extern const s32 gBobVelocityLimitsKindZero[2];

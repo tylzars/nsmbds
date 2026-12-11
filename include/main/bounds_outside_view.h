@@ -6,7 +6,7 @@
 
 struct OamSourceEntry;
 
-extern BoundsRect data_ov000_020caef8[];
+extern BoundsRect gSlotZoomBoundsRect[];
 
 #define FILE_TABLE_ENTRY_END_FILE_ID 0x7a5
 

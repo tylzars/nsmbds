@@ -1,7 +1,7 @@
 #include "ov009/data_ov009.h"
 
 OamSourceEntry gFileTableSlot4Tables0Entry4[1] = {{0x1f800f8, 0xffff0061}};
-OamSourceEntry data_ov009_020db9e4[1] = {{0x1f800f8, 0xffff00b3}};
+OamSourceEntry gFileTableSlot4Tables0Entry8[1] = {{0x1f800f8, 0xffff00b3}};
 OamSourceEntry gFileTableSlot4Tables0Entry7[1] = {{0x1f800f8, 0xffff00b3}};
 OamSourceEntry gFileTableSlot4Tables0Entry1[3] = {{0xc1d040f0, 0x12}, {0x801000f0, 0x1a}, {0x403080f0, 0xffff001e}};
 OamSourceEntry gFileTableSlot4Tables0Entry0[3] = {{0xc1dc00e0, 0x1000}, {0x401c80e0, 0x1010}, {0x401c8000, 0xffff1011}};
@@ -10,7 +10,7 @@ OamSourceEntry gFileTableSlot4Tables0Entry2[4] = {
 OamSourceEntry *gFileTableSlot4Tables0[9] = {
     gFileTableSlot4Tables0Entry0, gFileTableSlot4Tables0Entry1, gFileTableSlot4Tables0Entry2,
     gFileTableSlot4Tables0Entry3, gFileTableSlot4Tables0Entry4, gFileTableSlot4Tables0Entry5,
-    gFileTableSlot4Tables0Entry6, gFileTableSlot4Tables0Entry7, data_ov009_020db9e4};
+    gFileTableSlot4Tables0Entry6, gFileTableSlot4Tables0Entry7, gFileTableSlot4Tables0Entry8};
 OamSourceEntry gFileTableSlot4Tables0Entry3[5] = {
     {0x81b040f8, 0x57}, {0x81d040f8, 0x59}, {0x81f040f8, 0x5b}, {0x801040f8, 0x5d}, {0x803040f8, 0xffff005f}};
 OamSourceEntry gFileTableSlot4Tables0Entry5[10] = {

@@ -1265,8 +1265,8 @@ gIsSaveChoiceEntered kind:bss(size=0x1) addr:0x020ee378
 gIsEnterPending kind:bss(size=0x1) addr:0x020ee37c
 gIsChoicePanelStarted kind:bss(size=0x1) addr:0x020ee380
 gIsMapPaused kind:bss(size=0x1) addr:0x020ee384
-data_ov008_020ee388 kind:bss(size=0x1) addr:0x020ee388
-data_ov008_020ee38c kind:bss(size=0x1) addr:0x020ee38c
+gIsCharacterModelDrawn kind:bss(size=0x1) addr:0x020ee388
+gIsWorldMapTimerExpired kind:bss(size=0x1) addr:0x020ee38c
 gWorldFirstNodesLowSetMask kind:bss(size=0x1) addr:0x020ee390
 gIsScrolling kind:bss(size=0x1) addr:0x020ee394
 gWindowDrawMode kind:bss(size=0x1) addr:0x020ee398
@@ -1300,7 +1300,7 @@ gCurrentDragonPositions kind:bss addr:0x020ee404
 gCurrentNodePositionsAndReveals kind:bss addr:0x020ee408
 gCurrentRoamingEntries kind:bss addr:0x020ee40c
 gDisplayedValueScale kind:bss addr:0x020ee410
-data_ov008_020ee414 kind:bss addr:0x020ee414
+gIsWorldTouchEnabled kind:bss addr:0x020ee414
 gCurrentNodeCount kind:bss addr:0x020ee418
 gCurrentBuildingPositions kind:bss addr:0x020ee41c
 _ZGVwaveScale$4121 kind:bss addr:0x020ee420 local

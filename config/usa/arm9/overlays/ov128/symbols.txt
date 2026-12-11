@@ -1242,7 +1242,7 @@ _ZN10ClimbScene16AdvanceOnExecuteEv kind:function(arm,size=0x54) addr:0x020fab9c
 _ZN10ClimbScene15TryInitOnCreateEv kind:function(arm,size=0x68c) addr:0x020fabf0
 _Z16CreateClimbScenev kind:function(arm,size=0x2c) addr:0x020fb27c
 gMaxByDigitCount kind:data(word[7]) addr:0x020fb2a8
-data_ov128_020fb2c4 kind:data(byte[5]) addr:0x020fb2c4
+gSoundSeqOffsetTable kind:data(byte[5]) addr:0x020fb2c4
 gRemovalTimerLength kind:data(any) addr:0x020fb2cc
 gInitialLaunchSpeedY kind:data(any) addr:0x020fb2d0
 gInitialGravity kind:data(any) addr:0x020fb2d4
@@ -1355,8 +1355,8 @@ gCatcherDescentRowsY1 kind:data(any) addr:0x020fba40
 gCatcherDescentRowsY0 kind:data(any) addr:0x020fba48
 gCatcherSpeedLimitsX4 kind:data(any) addr:0x020fba50
 gCatcherExitVelocityX kind:data(any) addr:0x020fba58
-data_ov128_020fba64 kind:data(any) addr:0x020fba64
-data_ov128_020fba74 kind:data(any) addr:0x020fba74
+gRunnerStandImages0 kind:data(any) addr:0x020fba64
+gRunnerStandImages1 kind:data(any) addr:0x020fba74
 gRunnerStandImageShownFrames kind:data(any) addr:0x020fba84
 gRunnerLeftLimitsX kind:data(any) addr:0x020fba94
 gRunnerRightLimitsX kind:data(word[6]) addr:0x020fbaac
@@ -1426,7 +1426,7 @@ __sinit_code_020f7968_ov128.cpp kind:function(arm,size=0x1cc) addr:0x020fdbcc lo
 _ZTV15ValueTableScene kind:data(word[40]) addr:0x020fdde0
 _ZTV14TwoCameraScene kind:data(word[40]) addr:0x020fde80
 gSubObjPalette kind:data(any) addr:0x020fdfc0
-data_ov128_020fe000 kind:data(word[238]) addr:0x020fe000
+gValueTableCompressedObjHalfwords kind:data(word[238]) addr:0x020fe000
 gLatestValueCenteredX kind:data(any) addr:0x020fe3b8
 gKind5ButtonColumn kind:data(any) addr:0x020fe3bc
 gFinishKindY kind:data(any) addr:0x020fe3c0
@@ -1937,7 +1937,7 @@ gObjectFadeLatch kind:data(any) addr:0x021006c4
 @2626 kind:data(any) addr:0x021006d8 local
 @2636 kind:data(any) addr:0x021006e0 local
 @2653 kind:data(any) addr:0x021006e8 local
-data_ov128_021006f0 kind:data(any) addr:0x021006f0
+gRibbonSceneArchiveSlots kind:data(any) addr:0x021006f0
 data_ov128_021006fc kind:data(any) addr:0x021006fc
 @2520 kind:data(any) addr:0x021007b0 local
 @2532 kind:data(any) addr:0x021007b8 local
@@ -1966,7 +1966,7 @@ _ZTV9BallScene kind:data(word[40]) addr:0x0210083c
 @2823 kind:data(any) addr:0x02100914 local
 @2965 kind:data(any) addr:0x0210091c local
 @2986 kind:data(any) addr:0x02100924 local
-data_ov128_0210092c kind:data(any) addr:0x0210092c
+gRisingTargetSceneArchiveSlots kind:data(any) addr:0x0210092c
 data_ov128_02100938 kind:data(any) addr:0x02100938
 gDraggedActorSceneArchiveSlots kind:data(any) addr:0x021009ec
 @2840 kind:data(any) addr:0x021009f4 local
@@ -2054,7 +2054,7 @@ gValueTableScene0Entries kind:data(any) addr:0x021010f4
 gValueTableScene1Entries kind:data(word[36]) addr:0x02101184
 gValueTableSceneScaledOamEntries kind:data(word[10]) addr:0x02101214
 gCatcherOamEntry kind:data(any) addr:0x0210123c
-data_ov128_02101240 kind:data(word[8]) addr:0x02101240
+gCatcherOamEntries kind:data(word[8]) addr:0x02101240
 gBurstImage0Entries kind:data(any) addr:0x02101260
 gBurstDefaultOamEntriesByImage kind:data(any) addr:0x02101268
 gBurstImage2Entries kind:data(any) addr:0x02101274
@@ -2104,10 +2104,10 @@ gDasherEndPoseImage0 kind:data(any) addr:0x021027f0
 gDasherEndPoseImage1 kind:data(any) addr:0x021029b8
 gDasherEndPoseImage2 kind:data(word[146]) addr:0x02102bc0
 gFallerOamEntry kind:data(any) addr:0x02102e08
-data_ov128_02102e0c kind:data(any) addr:0x02102e0c
+gFallerOamEntries kind:data(any) addr:0x02102e0c
 gAttemptsRemaining0Entries kind:data(any) addr:0x02102e14
 gAttemptsRemaining1Entries kind:data(any) addr:0x02102e1c
-data_ov128_02102e2c kind:data(any) addr:0x02102e2c
+gAttemptsRemainingEntryTable kind:data(any) addr:0x02102e2c
 gAttemptsRemaining2Entries kind:data(any) addr:0x02102e3c
 gAttemptsRemaining3Entries kind:data(word[8]) addr:0x02102e54
 gTargetOamEntriesByImage kind:data(any) addr:0x02102e74
@@ -2177,7 +2177,7 @@ gDigitGlyphEntry1 kind:data(any) addr:0x02103078
 gDigitGlyphEntry0 kind:data(any) addr:0x02103080
 gDigitGlyphEntryLists kind:data(any) addr:0x02103088
 gShotOamEntry kind:data(any) addr:0x02103178
-data_ov128_0210317c kind:data(word[2]) addr:0x0210317c
+gShotOamEntries kind:data(word[2]) addr:0x0210317c
 gThrownShotOamEntry kind:data(any) addr:0x02103184
 gThrownShotImage0Entry kind:data(any) addr:0x02103188
 gThrownShotImage7Entries kind:data(any) addr:0x02103190

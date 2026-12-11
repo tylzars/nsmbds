@@ -38,10 +38,10 @@ OamSourceEntry gSlotValueFixedPos0Entries[4] = {
 OamSourceEntry gSlotValueFixedPos1Entries[4] = {
     {0x80004000, 0x3008}, {0x80204000, 0x300a}, {0x80004018, 0x4004}, {0x80204018, 0xffff4006}};
 FileTableEntry gFileTableSlot14Table[3] = {{0xc5080696, gLinkRoundBannerEntryList, 1, 0},
-                                           {0xc5060693, data_ov052_0215c848, 1, 0},
+                                           {0xc5060693, gDropInOamSourceEntryList, 1, 0},
                                            {FILE_TABLE_ENTRY_END_FILE_ID, 0, 1, 0}};
 FileTableEntry gFileTableSlot15Table[3] = {{0xc5050691, gLinkRoundBannerEntryList, 1, 0},
-                                           {0xc504068f, data_ov052_0215c848, 1, 0},
+                                           {0xc504068f, gDropInOamSourceEntryList, 1, 0},
                                            {FILE_TABLE_ENTRY_END_FILE_ID, 0, 1, 0}};
 FileTableEntry gFileTableSlot11Table[6] = {{0xc500068d, gDigitOamEntries, 0xa, 0},
                                            {0xc5070694, gSlotValueFixedPosEntryLists, 2, 0},
