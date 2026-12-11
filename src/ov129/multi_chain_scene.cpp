@@ -553,7 +553,7 @@ void MultiChain::InitAtAlternatingSide(s32 chainIndex) {
     for (s32 i = 1; i < 5; i++) {
         s32 j = i - 1;
         PlaneVector linkVector(0, (16 + i * 2) << 12);
-        Rotate(linkVector, (s16) (mSegmentAngle[j] + 8192));
+        Rotate(linkVector, (mSegmentAngle[j] + 8192));
         mSegmentAngle[i] = mSegmentAngle[j] + 8192;
         func_ov129_020e2288_inline(&mSegmentPos[i], ComputeSum(mSegmentPos[j], &linkVector.mX));
     }
@@ -1174,7 +1174,7 @@ void MultiChain::DrawSegments() {
             }
         }
         if (gMultiChainCount >= 6) {
-            segmentAngle = (s16) (segmentAngle & 0xfc00);
+            segmentAngle = (segmentAngle & 0xfc00);
         }
         func_ov129_020e0f44_inline(&segmentPos,
                                    waveOffset.ComputeMultiplied(data_02080304[((u16) (waveAngle << 1) >> 4) * 2]));
@@ -1207,7 +1207,7 @@ void MultiChain::DrawSegments() {
                     puffPos.mX += segmentPos.mX;
                     puffPos.mY += segmentPos.mY;
                     AddOamEntryWithScaleAndAngle(1, data_ov127_020b3ee4[cloudImageIndex], puffPos.mX >> 12,
-                                                 puffPos.mY >> 12, -1, -1, 4096, (u16) (segmentAngle & 0xf800));
+                                                 puffPos.mY >> 12, -1, -1, 4096, (segmentAngle & 0xf800));
                 }
             }
         }

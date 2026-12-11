@@ -434,7 +434,7 @@ void MultiRoamerTrapScene::SetupRoamersForRound() {
     }
     s32 roamerCount = gMultiRoamerCountByPattern[patternIndex + playerCountOffset];
     mRoamerCount = roamerCount;
-    u32 startAngle = (u32) ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15 << 28) >> 16;
+    u32 startAngle = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15 << 28) >> 16;
     s32 fanCenterColumn = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15 << 3) + 0x60 << 12;
     u32 fanCenterRow = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15 << 3) + 0x60 << 12;
     s32 roamerIndex = 0;

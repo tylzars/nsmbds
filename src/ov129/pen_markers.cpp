@@ -83,7 +83,7 @@ void PenMarkers::DrawMarkers() {
 
 void PenMarkers::SetKindForAllPlayers(s32 kind) {
     for (s32 i = 0; i < 4; i++) {
-        mMarkers[i].mKind = (u8) kind;
+        mMarkers[i].mKind = kind;
     }
 }
 

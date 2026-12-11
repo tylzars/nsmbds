@@ -510,7 +510,7 @@ void MultiDropBinScene::AdvanceDropSeekBin(s32 dropIndex) {
             binOffsetSecond = binPixelLeft - dropPixelLeft;
         }
         if (binOffsetFirst > -6 && binOffsetSecond < 6 && mBins[firstBinIndex + i].mIsBlocked == 0 &&
-            (s32) mBins[firstBinIndex + i].mDropCount <= dropCountLimit) {
+            mBins[firstBinIndex + i].mDropCount <= dropCountLimit) {
             mBins[firstBinIndex + i].mDropCount++;
             mDrops[dropIndex].mState = MULTI_DROP_STATE_INTO_BIN;
             mDrops[dropIndex].mVelocityY = 512;
@@ -1557,7 +1557,7 @@ void MultiDropBinScene::WriteBinMarkerTiles(s32 binIndex) {
     markerTile = gBinMarkerTileByPlayer[mBins[binIndex].mPlayerIndex];
     tileColumn = mBins[binIndex].mPosX >> 15;
     tileRow = mBins[binIndex].mPosY >> 15;
-    tileOffset = (u16) (tileColumn - 2 + ((tileRow - 2) << 5));
+    tileOffset = (tileColumn - 2 + ((tileRow - 2) << 5));
     for (i = 0; i < 4; i++) {
         screenRow = SUB_BG2_SCR_U16() + i * 32 + tileOffset;
         tileValue = i * 32 + markerTile;

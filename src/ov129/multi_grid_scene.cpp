@@ -646,7 +646,7 @@ void MultiGridScene::RefreshCellsAndScramble() {
             mCellPosX[i] = gMultiCellPosXTables[gridTableIndex][i] << 12;
             mCellPosY[i] = gMultiCellPosYTables[gridTableIndex][i] << 12;
             mCellValues[i] = gMultiPatternCells[patternIndex][i];
-            mTargetValues[i] = gMultiPatternCells[(u32) patternIndex][i];
+            mTargetValues[i] = gMultiPatternCells[patternIndex][i];
             mCellOwnerNumbers[i] = 0;
             cellCount = mCellCount;
         }
@@ -1170,7 +1170,7 @@ void MultiGridScene::AdvanceAlternatingOffsetThenScroll() {
         }
     }
     u32 scrollHorizontal = mScrollX >> 12;
-    s32 scrollVertical = (s32) mScrollY >> 12;
+    s32 scrollVertical = mScrollY >> 12;
     SetMainBg2Scroll(scrollHorizontal, scrollVertical);
     if (scrollVertical >= 256) {
         scrollVertical = 256;

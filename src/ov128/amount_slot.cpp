@@ -1,4 +1,5 @@
 #include "ov128/code_020bf87c_ov128.h"
+#include "fixed12.h"
 #include "ov128/amount_slot.h"
 #include "ov128/unk_types.h"
 #include "autoload_3/data_0208b4c4.h"
@@ -396,7 +397,6 @@ void AdvanceMoveGridToCorner(void) {
     b = index;
     if (index < shownCount) {
         b = index;
-        b = (s32) b;
         do {
             s32 columnOffset = index % 5 << 16;
             s32 rowOffset = -(index / 5 << 16);
@@ -550,7 +550,7 @@ void AmountSlot::AdvanceToTargetThenVerticalMove() {
 void AmountSlot::AdvanceVerticalMoveThenRemove() {
     s32 removalTimerLength = gRemovalTimerLength;
     s32 verticalSpeedFactor = (-((mTimer - (removalTimerLength >> 1)) << 12)) / removalTimerLength - 1536;
-    mPos.mY += (s32) (((s64) verticalSpeedFactor * 0x4000 + 0x800) >> 12);
+    mPos.mY += MUL_FIXED12_ROUNDED(verticalSpeedFactor, 0x4000);
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
         ApproachTargetValue(&gUsedSlotCount, 0, 1);
         ResetSlot();
@@ -587,7 +587,7 @@ void AmountSlot::AdvanceApproachTargetPos() {
 void AmountSlot::func_ov128_020be520() {
     s32 removalTimerLength = gRemovalTimerLength;
     s32 verticalSpeedFactor = (-((mTimer - (removalTimerLength >> 1)) << 12)) / removalTimerLength - 1536;
-    mPos.mY += (s32) (((s64) verticalSpeedFactor * 0x4000 + 0x800) >> 12);
+    mPos.mY += MUL_FIXED12_ROUNDED(verticalSpeedFactor, 0x4000);
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
         ApproachTargetValue(&gUsedSlotCount, 0, 1);
         ResetSlot();

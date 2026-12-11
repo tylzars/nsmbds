@@ -1,4 +1,5 @@
 #include "main/file_ids.h"
+#include "fixed12.h"
 #include "ov127/character.h"
 #include "ov127/code_020a2064_ov127.h"
 #include "ov127/code_020a4948_ov127.h"
@@ -148,7 +149,7 @@ void Character::AdvanceHiddenTimerThenAppear() {
     mVelocity.y = 0;
     velocityPerPixel = gLaunchVelocityXPerPixel;
     randomOffset = (AdvanceRandomAndSetCallerShifted() - 0x800);
-    mVelocity.x = (s32) ((s64) (velocityPerPixel = (s32) velocityPerPixel) * (randomOffset << 1) + 0x800 >> 12);
+    mVelocity.x = ((s64) (velocityPerPixel = (s32) velocityPerPixel) * (randomOffset << 1) + 0x800 >> 12);
     mModelAndAnimation.StartAnm(gWjmpAnimation, 0, 0x40000000, 0x800, 0);
     StartFallingMove();
 }
@@ -346,7 +347,7 @@ void Character::AdvanceFallingMove() {
         return;
     }
     if (mPos.x < -0x6c000 && mVelocity.x < 0) {
-        mVelocity.x = -((s32) ((s64) mVelocity.x * 0xd00 + 0x800 >> 12));
+        mVelocity.x = -MUL_FIXED12_ROUNDED(mVelocity.x, 0xd00);
         if (mVelocity.y > 0) {
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gAnimationTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);
@@ -354,7 +355,7 @@ void Character::AdvanceFallingMove() {
             StartSoundSeqWithPanFromX(0, mAnimationIndex, mPos.x);
         }
     } else if (mPos.x > 0x6c000 && mVelocity.x > 0) {
-        mVelocity.x = -((s32) ((s64) mVelocity.x * 0xd00 + 0x800 >> 12));
+        mVelocity.x = -MUL_FIXED12_ROUNDED(mVelocity.x, 0xd00);
         if (mVelocity.y > 0) {
             mAnimationIndex = 2;
             mModelAndAnimation.StartAnm(*gAnimationTable[mAnimationIndex], 0, 0x40000000, 0x800, 0);

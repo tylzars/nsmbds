@@ -759,7 +759,7 @@ void MultiBall::ResolveContacts() {
         if (mPointContactAny[i] == 1) {
             pointDirection.mX = 0;
             pointDirection.mY = 0x1000;
-            Rotate(pointDirection, (s16) ((i << 16) / 32));
+            Rotate(pointDirection, ((i << 16) / 32));
             normal.mX -= pointDirection.mX;
             normal.mY -= pointDirection.mY;
         }

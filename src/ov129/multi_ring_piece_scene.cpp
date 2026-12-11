@@ -306,7 +306,7 @@ void MultiRingPieceScene::ResetForStartCode(s32 restartArg) {
         mPieces[i].mAngle = ringStartAngle + (i * 65536) / mPiecesRemaining;
         mPieces[i].mPos.mX = 0;
         mPieces[i].mPos.mY = 196608;
-        Rotate(mPieces[i].mPos, (s16) mPieces[i].mAngle);
+        Rotate(mPieces[i].mPos, mPieces[i].mAngle);
         mPieces[i].mPos.mX += 524288;
         mPieces[i].mPos.mY += 393216;
         mPieces[i].mIsActive = 1;

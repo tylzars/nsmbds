@@ -987,7 +987,7 @@ void TouchButton::DrawEntriesPulse() {
             distance = -distance;
         }
         if (distance < 0x1000) {
-            inverseScale += (s32) (((s64) (0x1000 - distance) * 0x400 + 0x800) >> 12);
+            inverseScale += MUL_FIXED12_ROUNDED(0x1000 - distance, 0x400);
         }
         inverseScale = FX_Inv(inverseScale);
         s32 matrix[4] = {0};
