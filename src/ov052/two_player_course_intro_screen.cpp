@@ -83,7 +83,7 @@ s32 TwoPlayerCourseIntroScreen::TryInitOnCreate() {
     mShownFrames = 0;
     gTransitionFrameCountOverride = 0x10;
     RunOrQueueCallbackWithStage((void (*)(s32)) LoadEntryArchiveSlot, 0, 10, 2);
-    return 1;
+    return TRUE;
 }
 
 s32 TwoPlayerCourseIntroScreen::Release() {
@@ -91,7 +91,7 @@ s32 TwoPlayerCourseIntroScreen::Release() {
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     ClearOwnSyncBitWrapper(0);
     ToggleSeqIdOverride();
-    return 1;
+    return TRUE;
 }
 
 void TwoPlayerCourseIntroScreen::NotifyEndRequested() {}
@@ -103,7 +103,7 @@ s32 TwoPlayerCourseIntroScreen::DrawObject() {
         AddMainOamEntriesAtEntryPos(1, gFileTableSlot3Tables0Entry1, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     }
     AddMainOamEntriesAtEntryPos(2, gFileTableSlot3Tables0Entry2, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
-    return 1;
+    return TRUE;
 }
 
 s32 TwoPlayerCourseIntroScreen::AdvanceOnExecute() {
@@ -116,5 +116,5 @@ s32 TwoPlayerCourseIntroScreen::AdvanceOnExecute() {
     if (DoesAllHaveSyncBitWrapper(0) != 0) {
         RequestObjectAndFadeOut(3, mCreationParam);
     }
-    return 1;
+    return TRUE;
 }

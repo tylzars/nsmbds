@@ -152,7 +152,7 @@ s32 OpponentSearchScreen::TryInitOnCreate() {
     LoadGroupSixAndSetPlayableCountTwo();
     StartSeqUnlessCurrent(BGM_VS_SELECT, 0);
     SetFileLoadLevelToTemporaryBuffer();
-    return 1;
+    return TRUE;
 }
 
 s32 OpponentSearchScreen::AdvanceOnExecute() {
@@ -171,7 +171,7 @@ s32 OpponentSearchScreen::AdvanceOnExecute() {
     } else if (mPage.mHandlerFunc) {
         (this->*mPage.mHandlerFunc)();
     }
-    return 1;
+    return TRUE;
 }
 
 s32 OpponentSearchScreen::DrawObject() {
@@ -186,7 +186,7 @@ s32 OpponentSearchScreen::DrawObject() {
             mActiveButtons[i]->DrawAtPosition();
         }
     }
-    return 1;
+    return TRUE;
 }
 
 s32 OpponentSearchScreen::Release() {
@@ -204,7 +204,7 @@ s32 OpponentSearchScreen::Release() {
     }
     TryDisableWirelessOutsideConnection();
     StopSeqAndClearRequest(0);
-    return 1;
+    return TRUE;
 }
 
 void OpponentSearchScreen::RequestPageAndStartTimer(Page *page, s32 timerFrameCount, s32 withSound) {
@@ -986,7 +986,7 @@ void SlidingButton::AdvancePosition() {
                 case 3:
                     SetPos((mPos.mX >> 12) + 1, (mPos.mY >> 12) + 1);
                     break;
-                case 7:
+                case SLIDING_BUTTON_NUDGE_LAST_FRAME:
                     mState = 0;
                 case 5:
                     SetPos((mPos.mX >> 12) - 1, (mPos.mY >> 12) - 1);

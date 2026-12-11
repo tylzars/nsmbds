@@ -936,7 +936,7 @@ s32 Block::TryInitOnCreate() {
             }
             if (alreadyUsed != 0) {
                 gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12), 1, 0);
-                return 0;
+                return FALSE;
             }
         } else if (mKind == 1) {
             if (GetPointValue(mPointValuePos.mX, mPointValuePos.mY) != 0) {
@@ -981,7 +981,7 @@ s32 Block::TryInitOnCreate() {
     mHomeY = mPos.y;
     SetupTileForm();
     StartContactResponse();
-    return 1;
+    return TRUE;
 }
 
 BOOL Block::AdvanceNormalState() {
@@ -1038,10 +1038,10 @@ s32 Block::DrawObject() {
             gImageIndexOamEntries[gBlockSequenceImageIndices[(mSequenceRow << 2) + mSequenceIndex]], mPos.x, mPos.y,
             0x10, 0, 0, (&imageScale), rotation.mAngleZ, &rotationCenter, 0);
     }
-    return 1;
+    return TRUE;
 }
 
 s32 Block::Release() {
     mBounds.RemoveFromList();
-    return 1;
+    return TRUE;
 }

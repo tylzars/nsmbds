@@ -262,7 +262,7 @@ s32 RoundResultScreen::TryInitOnCreate() {
     }
     mStartupFunc = GetUntilSeqSlotEmptyFunc();
     mIsReady = 0;
-    return 1;
+    return TRUE;
 }
 
 s32 RoundResultScreen::Release() {
@@ -276,7 +276,7 @@ s32 RoundResultScreen::Release() {
         }
     }
     reg_G2_BG0OFS = 0;
-    return 1;
+    return TRUE;
 }
 
 void RoundResultScreen::NotifyEndRequested() {}
@@ -296,7 +296,7 @@ s32 RoundResultScreen::AdvanceOnExecute() {
     if (mStartupFunc) {
         (this->*mStartupFunc)();
     }
-    return 1;
+    return TRUE;
 }
 
 void RoundResultScreen::EnterSlideInState() {
@@ -421,7 +421,7 @@ s32 RoundResultScreen::DrawObject() {
     };
     RefreshTouchState();
     (this->*drawHandlersByState[mState])();
-    return 1;
+    return TRUE;
 }
 
 void RoundResultScreen::NopDraw() {}

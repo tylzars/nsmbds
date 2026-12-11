@@ -133,7 +133,7 @@ BOOL CheckpointFlag::IsPlayerOnOtherSide() {
 
 s32 CheckpointFlag::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
-        return 0;
+        return FALSE;
     }
     mPathProgressTracker.InitForOwner(this);
     if (gIsRememberedGameStateSet != 0 || IsRememberedCourseCurrent() != 0) {
@@ -141,7 +141,7 @@ s32 CheckpointFlag::TryInitOnCreate() {
             *gLastEntryFlagsPointer |= 1;
         }
         mPathProgressTracker.RefreshProgressFromPosition();
-        return 0;
+        return FALSE;
     }
     if (mKindNumber == PROCESS_KIND_CHECKPOINT_FLAG_OFFSET_X) {
         mInitialSide = GetNearestVerticalSignBit(this, &mPos);
@@ -156,7 +156,7 @@ s32 CheckpointFlag::TryInitOnCreate() {
     }
     mIsReached = 0;
     mFlight.mModel = &mSFlagNsbmdAndNsbca;
-    return 1;
+    return TRUE;
 }
 
 BOOL CheckpointFlag::AdvanceNormalState() {
@@ -182,7 +182,7 @@ BOOL CheckpointFlag::AdvanceNormalState() {
 
 s32 CheckpointFlag::DrawObject() {
     mFlight.DrawModel();
-    return 1;
+    return TRUE;
 }
 
 void CheckpointFlag::NotifyEndRequested() {}
@@ -191,7 +191,7 @@ s32 CheckpointFlag::Release() {
     if (mDefeated != 0) {
         gIsCheckpointFlagDefeated = 1;
     }
-    return 1;
+    return TRUE;
 }
 
 inline CheckpointFlag::~CheckpointFlag() {}

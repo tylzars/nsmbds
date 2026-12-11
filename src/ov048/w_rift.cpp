@@ -185,7 +185,7 @@ BOOL WRift::AdvanceTiltState(s32 funcArgument) {
 
 s32 WRift::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
-        return 0;
+        return FALSE;
     }
     mPendingReactions = 1;
     mScale.x = 0x1000;
@@ -203,7 +203,7 @@ s32 WRift::TryInitOnCreate() {
     SetCurrentFunc(&WRift::AdvanceTiltState, 0);
     mLine.SetupFromArgs(this, 0, 0, 0, 0x64000, -0x64000, 0, 0, NULL);
     mLine.AddToList();
-    return 1;
+    return TRUE;
 }
 
 BOOL WRift::AdvanceNormalState() {
@@ -228,12 +228,12 @@ s32 WRift::DrawObject() {
     WriteTranslationMatrix(&gScratchMatrix, modelZeroPosition.x, modelZeroPosition.y, modelZeroPosition.z);
     mModels[0].mDrawMatrix = gScratchMatrix;
     mModels[0].DrawWithScale(&mScale);
-    return 1;
+    return TRUE;
 }
 
 s32 WRift::Release() {
     mLine.RemoveFromList();
-    return 1;
+    return TRUE;
 }
 
 void WRift::WriteLeftAndRightX(s32 *leftX, s32 *rightX) {

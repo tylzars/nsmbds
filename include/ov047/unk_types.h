@@ -8,6 +8,10 @@
 #include "main/file_slot.h"
 
 class Dossy;
+// DossyCreationWord.mStartIndex value that skips the start restriction test.
+#define DOSSY_START_INDEX_UNRESTRICTED 0xff
+// Mask that keeps DossyCreationWord.mSizeIndexBits inside the four entries of gDossyScaleBySize.
+#define DOSSY_SIZE_INDEX_MASK 3
 typedef void (Dossy::*DossyFn)();
 
 struct DossyCreationWord {

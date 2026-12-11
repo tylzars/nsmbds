@@ -961,7 +961,7 @@ s32 Togezo::TryInitOnCreate() {
         mModelKind = mCreationParam & 3;
     }
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
-        return 0;
+        return FALSE;
     }
     mFirstCarrierObjectId = 0;
     mSecondCarrierObjectId = 0;
@@ -1064,7 +1064,7 @@ s32 Togezo::TryInitOnCreate() {
         mVelocity.x = gVelocityXByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
         SetCurrentFunc(GetMoveUntilWallOrTileFunc());
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL Togezo::AdvanceNormalState() {
@@ -1135,8 +1135,8 @@ void Togezo::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *oth
     if (mIsCarried != 0) {
         return;
     }
-    BOOL isStateSix = ((SlotPlayer *) otherObject)->mKind == 6;
-    if (isStateSix) {
+    BOOL isGuidedKind = ((SlotPlayer *) otherObject)->mKind == SLOT_PLAYER_KIND_GUIDED;
+    if (isGuidedKind) {
         mSlotContactBlockRemaining[otherObject->mOwnerSlot] = 0x20;
         return;
     }
@@ -1193,7 +1193,7 @@ s32 Togezo::DrawObject() {
         }
     }
     if (mIsHidden != 0) {
-        return 1;
+        return TRUE;
     }
     Vector drawPos = mPos;
     Rotation drawAngles = mRotation;
@@ -1249,7 +1249,7 @@ s32 Togezo::DrawObject() {
             }
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void Togezo::NotifyEndRequested() {}
@@ -1262,7 +1262,7 @@ s32 Togezo::Release() {
             TryUnlinkObject(slotObject, this);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 void Togezo::AdvanceVisualsAfterMove() {

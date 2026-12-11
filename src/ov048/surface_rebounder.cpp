@@ -229,7 +229,7 @@ s32 SurfaceRebounder::TryInitOnCreate() {
         mTrailIsActive[i] = 0;
     }
     SetCurrentFunc(&gSurfaceRebounderDefaultFuncEntry);
-    return 1;
+    return TRUE;
 }
 
 BOOL SurfaceRebounder::AdvanceNormalState() {
@@ -267,7 +267,7 @@ s32 SurfaceRebounder::DrawObject() {
                                       0);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 ProcessKindRecord gSurfaceRebounderRecord = {{CreateSurfaceRebounder, 0x39, 0x47}, LoadFileTableToObjVramOnceWrapper};

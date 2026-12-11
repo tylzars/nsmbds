@@ -651,7 +651,7 @@ void Bakubaku::RefreshNodePositionsAfterDraw() {
 
 s32 Bakubaku::Release() {
     mSecondCollider.RemoveFromColliderList();
-    return 1;
+    return TRUE;
 }
 
 BOOL Bakubaku::IsOutsideView() {

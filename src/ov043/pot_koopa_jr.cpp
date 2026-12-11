@@ -448,7 +448,7 @@ BOOL PotKoopaJr::AdvanceNormalState() {
 
 s32 PotKoopaJr::TryInitOnCreate() {
     if (TryCreateFittedHeap(0xe0, gProcessHeap) == 0) {
-        return 0;
+        return FALSE;
     }
     mScale.x = 0x1000;
     mScale.y = 0x1000;
@@ -485,7 +485,7 @@ s32 PotKoopaJr::TryInitOnCreate() {
     mIsExecuteHoldSkipped = 1;
     mPendingReactions = 1;
     SetCurrentFunc(&PotKoopaJr::AdvanceTiltBonesUntilPlayerNear, 0);
-    return 1;
+    return TRUE;
 }
 
 void PotKoopaJr::RefreshNodePosition() {
@@ -536,7 +536,7 @@ s32 PotKoopaJr::DrawObject() {
             mBoneModels[gBoneModelIndex[i]].DrawWithScale(&boneScale);
         }
     }
-    return 1;
+    return TRUE;
 }
 
 ParabolaSet::ParabolaSet() {}

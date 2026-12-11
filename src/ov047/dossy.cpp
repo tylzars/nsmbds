@@ -50,7 +50,7 @@ s32 Dossy::TryInitOnCreate() {
     for (i = 0; i < 4; i++) {
         mAllLines[i] = NULL;
     }
-    if (spawnParams.mFields.mStartIndex != 0xff) {
+    if (spawnParams.mFields.mStartIndex != DOSSY_START_INDEX_UNRESTRICTED) {
         if (gIsRememberedGameStateSet != 0) {
             if (spawnParams.mFields.mStartIndex == 0) {
                 return FALSE;
@@ -66,7 +66,7 @@ s32 Dossy::TryInitOnCreate() {
     }
     mDossyNsbmdAndNsbca.StartAnimationBlend(0, 10, 0, 0x800, 0);
     mFacing = spawnParams.mFields.mFacingBits;
-    mSizeIndex = spawnParams.mFields.mSizeIndexBits & 3;
+    mSizeIndex = spawnParams.mFields.mSizeIndexBits & DOSSY_SIZE_INDEX_MASK;
     s32 scale = gDossyScaleBySize[mSizeIndex];
     mScale.x = scale;
     mScale.y = scale;

@@ -384,7 +384,7 @@ s32 SettingsScreen::TryInitOnCreate() {
             }
             gSelectedEntry = entryIndex;
             ConfirmSelectedEntry();
-            return 1;
+            return TRUE;
         }
         mState = SETTINGS_SCREEN_STATE_RESET_BG_SCREENS_AND_STATE;
         LoadSettingFilesByState();
@@ -392,13 +392,13 @@ s32 SettingsScreen::TryInitOnCreate() {
     StartSubBgScrollWrites();
     StartSeqUnlessCurrent(BGM_VS_SELECT, 0);
     mLinkLevelTileIndex = 0x20;
-    return 1;
+    return TRUE;
 }
 
 s32 SettingsScreen::Release() {
     mTextPanel.ReleaseMessages();
     StopSubBgScrollWrites();
-    return 1;
+    return TRUE;
 }
 
 void SettingsScreen::NotifyEndRequested() {}
@@ -425,7 +425,7 @@ s32 SettingsScreen::AdvanceOnExecute() {
         mTimer--;
     }
     (this->*advanceHandlersByState[mState])();
-    return 1;
+    return TRUE;
 }
 
 void SettingsScreen::AdvanceSlideInUntilReady() {
@@ -933,7 +933,7 @@ s32 SettingsScreen::DrawObject() {
         GetDrawEntriesForEnterEntryInputStateFunc(),
     };
     (this->*drawHandlersByState[mState])();
-    return 1;
+    return TRUE;
 }
 
 void SettingsScreen::DrawRowsForSlideInUntilReady() {

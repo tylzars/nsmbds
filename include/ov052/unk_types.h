@@ -14,6 +14,9 @@ typedef void (SettingsScreen::*SettingsScreenFn)();
 
 #define SLIDING_BUTTON_STATE_SLIDE 1
 #define SLIDING_BUTTON_STATE_NUDGE 2
+// SlidingButton.mNudgeFrames value of the last nudge step: the button is moved back by one pixel step and mState
+// returns to 0.
+#define SLIDING_BUTTON_NUDGE_LAST_FRAME 7
 
 class SlidingButton {
 public:

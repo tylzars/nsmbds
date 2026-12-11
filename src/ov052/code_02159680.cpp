@@ -52,7 +52,7 @@ s32 RoundScoreboard::TryInitOnCreate() {
         mWasDying[i] = 0;
     }
     mWinnerSlot = -1;
-    return 1;
+    return TRUE;
 }
 
 BOOL RoundScoreboard::IsSecondAheadWithRandomTie(s32 firstCount, s32 secondCount) {
@@ -138,13 +138,13 @@ void RoundScoreboard::UpdateRoundWinner() {
 s32 RoundScoreboard::AdvanceOnExecute() {
     s32 i;
     if (gMenuOpen != 0) {
-        return 1;
+        return TRUE;
     }
     for (i = 0; i < 2; i++) {
         mPanels[i].Update(mWinnerSlot);
     }
     UpdateRoundWinner();
-    return 1;
+    return TRUE;
 }
 
 s32 RoundScoreboard::DrawObject() {
@@ -152,13 +152,13 @@ s32 RoundScoreboard::DrawObject() {
     for (i = 0; i < 2; i++) {
         mPanels[i].Draw();
     }
-    return 1;
+    return TRUE;
 }
 
 s32 RoundScoreboard::Release() {
     HideAllWinMarks();
     gRoundScoreboard = NULL;
-    return 1;
+    return TRUE;
 }
 
 PanelSlotInfo::PanelSlotInfo() {}

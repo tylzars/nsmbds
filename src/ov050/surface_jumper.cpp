@@ -570,7 +570,7 @@ BOOL SurfaceJumper::AdvanceNormalState() {
 
 s32 SurfaceJumper::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
-        return 0;
+        return FALSE;
     }
     mActorIndex = mCreationParam & 3;
     mIsBosspukuChild = (mCreationParam >> 4) & 1;
@@ -600,7 +600,7 @@ s32 SurfaceJumper::TryInitOnCreate() {
     mViewRightX = mViewLeftX + 0x100000;
     mPukupukuNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
     SetCurrentFunc(MoveBelowFromInit(), 0);
-    return 1;
+    return TRUE;
 }
 
 s32 SurfaceJumper::DrawObject() {
@@ -612,5 +612,5 @@ s32 SurfaceJumper::DrawObject() {
     RefreshDrawScale();
     mPukupukuNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mPukupukuNsbmdAndNsbca.DrawWithScale(&mDrawScale);
-    return 1;
+    return TRUE;
 }
