@@ -46,7 +46,7 @@ void NoLevelFade::NopSetFadeClear() {}
 
 u8 gSecondStartupThreadDone;
 
-ProcessKind data_ov001_020ceb24 = {CreateSecondStartupScreen, 0x146, 0x146};
+ProcessKind gSecondStartupScreenRecord = {CreateSecondStartupScreen, 0x146, 0x146};
 
 Process *CreateSecondStartupScreen(void) {
     return new SecondStartupScreen();

@@ -22,7 +22,7 @@ extern s32 gLinkMenuLayoutIds[];
 extern s32 gMenuPageAndNumberTable[][2];
 extern u32 gExtendedPaletteFileIds[2][4];
 class SlotPlayer;
-extern SlotPlayer *(*gNearestFinder)(s32 a, s32 b, void *c, void *d);
+extern SlotPlayer *(*gNearestFinder)(s32 goalColumn, s32 goalRow, void *outColumn, void *outRow);
 extern const s16 data_02080304[];
 
 extern "C" {}
@@ -35,7 +35,7 @@ void SetInitialValueInputs(Vector *position, Rotation *rotation, s32 *scale, s8 
 s32 CountByRegisteredId(void *unused, s32 registeredId);
 void UnblockExecuteAndSetSceneFlag4000(void);
 void OpenMenuPageAndWriteNumber(u32 tableIndex, u32 useOptionsLayout);
-void DrawChoicePanelByKind(void *a, s32 panelKind, s32 cursorRow);
+void DrawChoicePanelByKind(void *courseScene, s32 panelKind, s32 cursorRow);
 void CreateLinesCanvasForMenuPage(void);
 void UploadExtendedPalettes(u8 rectId);
 void RunObjectKindLoadFuncsAndSetFlag(void);

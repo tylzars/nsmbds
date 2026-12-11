@@ -5,7 +5,7 @@
 struct Unk020a3a0c;
 struct LayoutFile;
 
-extern Unk020a3a0c data_ov000_020c6d28;
+extern Unk020a3a0c gCourseSceneRecord;
 extern u8 gMenuOpen;
 extern u8 gFadeOutRequestedSlotBits;
 extern s32 gTimeRemaining;

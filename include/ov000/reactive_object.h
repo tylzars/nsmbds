@@ -34,7 +34,7 @@ struct SecondContactRecord {
 };
 
 class SlotPlayer;
-extern SlotPlayer *(*gNearestFinder)(s32 a, s32 b, void *c, void *d);
+extern SlotPlayer *(*gNearestFinder)(s32 goalColumn, s32 goalRow, void *outColumn, void *outRow);
 
 extern "C" {}
 struct ParticleEmitter;
@@ -493,10 +493,10 @@ public:
 };
 
 class SlotPlayer;
-extern SlotPlayer *(*gNearestFinderTable[])(s32 a, s32 b, void *c, void *d);
-extern u8 (*gLessFuncTable[])(s32 a, s32 b);
-extern u8 (*gLessFunc)(s32 a, s32 b);
-extern SlotPlayer *(*gNearestFinder)(s32 a, s32 b, void *c, void *d);
+extern SlotPlayer *(*gNearestFinderTable[])(s32 goalColumn, s32 goalRow, void *outColumn, void *outRow);
+extern u8 (*gLessFuncTable[])(s32 leftValue, s32 rightValue);
+extern u8 (*gLessFunc)(s32 leftValue, s32 rightValue);
+extern SlotPlayer *(*gNearestFinder)(s32 goalColumn, s32 goalRow, void *outColumn, void *outRow);
 
 void ResolveEnemyOrPlayerContact(Collider *ownCollider, Collider *otherCollider);
 void ResolveCarriedContact(Collider *ownCollider, Collider *otherCollider);

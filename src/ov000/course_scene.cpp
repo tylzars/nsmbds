@@ -1038,7 +1038,7 @@ void CreateLinesCanvasForMenuPage(void) {
     }
 }
 
-void DrawChoicePanelByKind(void *a, s32 panelKind, s32 cursorRow) {
+void DrawChoicePanelByKind(void *courseScene, s32 panelKind, s32 cursorRow) {
     switch (panelKind) {
         case COURSE_CHOICE_PANEL_KIND_SELECTED_EDGES:
         case COURSE_CHOICE_PANEL_KIND_SELECTED_EDGES_SECOND:
@@ -1156,7 +1156,7 @@ CourseSceneFn gCourseSceneAdvanceHandlers[4] = {
     &CourseScene::AdvancePauseMenuState,
     &CourseScene::AdvanceCourseEndState,
 };
-Unk020a3a0c data_ov000_020c6d28 = {CreateCourseScene, 3, 0xa};
+Unk020a3a0c gCourseSceneRecord = {CreateCourseScene, 3, 0xa};
 u8 gFadeOutRequestedSlotBits;
 u8 gUnreadEntranceSlotMask;
 u8 data_ov000_020ca878;

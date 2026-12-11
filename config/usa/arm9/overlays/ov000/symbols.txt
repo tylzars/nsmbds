@@ -809,7 +809,7 @@ gLinkMenuLayoutIds kind:data(any) addr:0x020c6ce0
 @4763 kind:data(any) addr:0x020c6d10 local
 @4765 kind:data(any) addr:0x020c6d18 local
 @4767 kind:data(any) addr:0x020c6d20 local
-data_ov000_020c6d28 kind:data(any) addr:0x020c6d28
+gCourseSceneRecord kind:data(any) addr:0x020c6d28
 gCommonLoadEntryIds kind:data(any) addr:0x020c6d30
 gNonLinkLoadEntryIds kind:data(any) addr:0x020c6d38
 gLinkPausePanelByPage kind:data(any) addr:0x020c6d44
@@ -1352,7 +1352,7 @@ gLineScrollBufferIndex kind:bss(size=0x1) addr:0x020cac94
 gIsTilePageRestoreRequested kind:bss(size=0x1) addr:0x020cac98
 gUnreadFlagRampMask kind:bss(size=0x1) addr:0x020cac9c
 gDeathStartedForScroll kind:bss(size=0x2) addr:0x020caca0
-data_ov000_020caca4 kind:bss(size=0x2) addr:0x020caca4
+gPathScrollResetFlags kind:bss(size=0x2) addr:0x020caca4
 gQuadGridFlags kind:bss(size=0x2) addr:0x020caca8
 gScrollEdgeKind kind:bss(size=0x2) addr:0x020cacac
 gQuadGridCreateCount kind:bss(size=0x2) addr:0x020cacb0

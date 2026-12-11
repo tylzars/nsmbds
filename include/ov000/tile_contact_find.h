@@ -66,7 +66,7 @@ extern u8 gIsAlternateTileMode;
 extern u8 gGlobalTimerId;
 extern u8 gLineScrollBufferIndex;
 extern u8 gUnreadFlagRampMask;
-extern u8 data_ov000_020caca4[2];
+extern u8 gPathScrollResetFlags[2];
 extern u8 gQuadGridFlags[2];
 extern u8 gIsKeyScrollDisabled[2];
 extern u8 gRegionTransitionRecordNumber[2];

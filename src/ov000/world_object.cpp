@@ -14,12 +14,12 @@
 #include "main/code_020204d0.h"
 #include "ov000/tile_contact_find.h"
 
-extern "C" SlotPlayer *(*gNearestFinderTable[3])(s32 a, s32 b, void *c, void *d) = {
+extern "C" SlotPlayer *(*gNearestFinderTable[3])(s32 goalColumn, s32 goalRow, void *outColumn, void *outRow) = {
     (SlotPlayer * (*) (s32, s32, void *, void *) ) FindNearest,
     (SlotPlayer * (*) (s32, s32, void *, void *) ) FindNearestWrapped,
     (SlotPlayer * (*) (s32, s32, void *, void *) ) FindNearestWrapped,
 };
-extern "C" u8 (*gLessFuncTable[3])(s32 a, s32 b) = {
+extern "C" u8 (*gLessFuncTable[3])(s32 leftValue, s32 rightValue) = {
     (u8(*)(s32, s32)) IsLess,
     (u8(*)(s32, s32)) IsLessWrapped,
     (u8(*)(s32, s32)) IsLessWrapped,
@@ -473,5 +473,5 @@ Rotation *gStartRotation;
 Vector *gStartPosition;
 s32 *gStartScale;
 s8 *gStartOwnerSlot;
-u8 (*gLessFunc)(s32 a, s32 b);
-SlotPlayer *(*gNearestFinder)(s32 a, s32 b, void *c, void *d);
+u8 (*gLessFunc)(s32 leftValue, s32 rightValue);
+SlotPlayer *(*gNearestFinder)(s32 goalColumn, s32 goalRow, void *outColumn, void *outRow);

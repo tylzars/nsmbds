@@ -239,14 +239,14 @@ static inline BOOL IsTinyPower(s8 power) {
     return power == SLOT_PLAYER_STATE_POWER_TINY;
 }
 
-static inline BOOL func_ov000_020a70a0_inline2(u32 a, u32 b, u32 c) {
-    if (!(a & 0x100000)) {
+static inline BOOL func_ov000_020a70a0_inline2(u32 tileValue, u32 strikeRequestBits, u32 flaggedTileRequestBits) {
+    if (!(tileValue & 0x100000)) {
         return FALSE;
     }
-    if (b == 0) {
+    if (strikeRequestBits == 0) {
         return FALSE;
     }
-    if ((a & 0x100) && c == 0) {
+    if ((tileValue & 0x100) && flaggedTileRequestBits == 0) {
         return FALSE;
     }
     return TRUE;
@@ -2221,9 +2221,9 @@ u32 TileContact::ProbePipeEntranceSide(Vector *position, s32 facing) {
     s32 posZ;
     s32 offsetX;
     s32 lowY;
-    u32 k7;
-    u32 k8;
-    u32 k6;
+    u32 bothProbesTileValue;
+    u32 highProbeTileValue;
+    u32 tinyOnlyTileValue;
     u32 tileValue;
     s32 highY;
     u32 result;
@@ -2242,20 +2242,20 @@ u32 TileContact::ProbePipeEntranceSide(Vector *position, s32 facing) {
     posX = mPosition->x;
     posY = mPosition->y;
     posZ = mPosition->z;
-    k7 = 0x01010009;
-    k8 = 0x01010008;
-    k6 = 0x01010018;
+    bothProbesTileValue = 0x01010009;
+    highProbeTileValue = 0x01010008;
+    tinyOnlyTileValue = 0x01010018;
     if (facing != 0) {
-        k8 = 0x0101000a;
-        k7 = 0x0101000b;
-        k6 = 0x0101001a;
+        highProbeTileValue = 0x0101000a;
+        bothProbesTileValue = 0x0101000b;
+        tinyOnlyTileValue = 0x0101001a;
         offsetX = -0x1000 - offsetX;
     }
     probeX = posX + offsetX;
     tileColumn = probeX >> 12;
     tileY = (posY + lowY) >> 12;
     tileValue = ((u32(*)(u16, u16)) GetTileValueAt)(tileColumn, -tileY) & ~0xe0;
-    if (tileValue == k6) {
+    if (tileValue == tinyOnlyTileValue) {
         if (mOwnerSlot < 0) {
             return 0;
         }
@@ -2263,12 +2263,12 @@ u32 TileContact::ProbePipeEntranceSide(Vector *position, s32 facing) {
         if (!isTinyAtLowY) {
             return 0;
         }
-    } else if (tileValue != k7) {
+    } else if (tileValue != bothProbesTileValue) {
         return 0;
     }
     tileY = (posY + highY) >> 12;
     tileValue = ((u32(*)(u16, u16)) GetTileValueAt)(tileColumn, -tileY) & ~0xe0;
-    if (tileValue == k6) {
+    if (tileValue == tinyOnlyTileValue) {
         if (mOwnerSlot < 0) {
             return 0;
         }
@@ -2276,7 +2276,7 @@ u32 TileContact::ProbePipeEntranceSide(Vector *position, s32 facing) {
         if (!isTinyAtHighY) {
             return 0;
         }
-    } else if (tileValue != k8 && tileValue != k7) {
+    } else if (tileValue != highProbeTileValue && tileValue != bothProbesTileValue) {
         return 0;
     }
     position->x = probeX & 0xffff0000;
@@ -2287,7 +2287,7 @@ u32 TileContact::ProbePipeEntranceSide(Vector *position, s32 facing) {
         if (result == 1) {
             SetSlotEntryById(gEntryId, mOwnerSlot);
         }
-        if (tileValue == k6) {
+        if (tileValue == tinyOnlyTileValue) {
             position->x += 0x8000;
             result |= 0x10;
         } else if (facing == 0) {
@@ -2382,21 +2382,21 @@ u32 GetTileBitsAlongSpan(u32 startX, s32 posY, s32 spanLength, u32 mask) {
 }
 
 void Collider::ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot, u8 ownerGroup) {
-    u16 x0;
-    u16 n1;
-    u16 n2;
+    u16 leftColumn;
+    u16 widthSpan;
+    u16 heightSpan;
     s32 tileRunCreated;
     u16 j;
     u16 i;
     WorldObject *object;
-    u32 m1;
-    u32 m2;
-    u32 m3;
-    u32 m4;
-    u32 m5;
-    u32 m6;
-    u32 m7;
-    u32 m8;
+    u32 tileRunBits;
+    u32 breakBlockBits;
+    u32 attackSoundBits;
+    u32 timedTileWriteBits;
+    u32 coinCollectBits;
+    u32 strikeBlockBits;
+    u32 strikeRequestBits;
+    u32 flaggedTileRequestBits;
     s32 centerY;
     s32 blockY;
     u32 tileValue;
@@ -2408,34 +2408,34 @@ void Collider::ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot, u8
     object = mOwner;
     tileRunCreated = 0;
     y = -(object->mPos.y + mParams.mOffsetY + mParams.mHalfHeight) >> 12;
-    x0 = (object->mPos.x + mParams.mOffsetX - mParams.mHalfWidth) >> 12;
-    n1 = mParams.mHalfWidth >> 11;
-    n2 = mParams.mHalfHeight >> 11;
-    m1 = requestFlags & 0x1800;
-    m2 = requestFlags & 0x2000;
-    m3 = requestFlags & 0x4000000;
-    m4 = requestFlags & 0x200000;
-    m5 = requestFlags & 0x100000;
-    m6 = requestFlags & 0x400000;
-    m7 = requestFlags & 0x2000000;
-    m8 = requestFlags & 0x8000000;
+    leftColumn = (object->mPos.x + mParams.mOffsetX - mParams.mHalfWidth) >> 12;
+    widthSpan = mParams.mHalfWidth >> 11;
+    heightSpan = mParams.mHalfHeight >> 11;
+    tileRunBits = requestFlags & 0x1800;
+    breakBlockBits = requestFlags & 0x2000;
+    attackSoundBits = requestFlags & 0x4000000;
+    timedTileWriteBits = requestFlags & 0x200000;
+    coinCollectBits = requestFlags & 0x100000;
+    strikeBlockBits = requestFlags & 0x400000;
+    strikeRequestBits = requestFlags & 0x2000000;
+    flaggedTileRequestBits = requestFlags & 0x8000000;
     Vector tilePos;
-    for (j = 0; j <= n2; j += 16) {
+    for (j = 0; j <= heightSpan; j += 16) {
         i = 0;
-        x = x0;
+        x = leftColumn;
         centerY = -(((y & 0xfff0) + 8) << 12);
         blockY = -((y & 0xfff0) << 12);
-        for (; i <= n1; x += 16, i += 16) {
+        for (; i <= widthSpan; x += 16, i += 16) {
             tileValue = GetTileValueAt(x, y);
             tilePos.y = centerY;
             tilePos.z = 0;
             blockColumn = x & 0xfff0;
             tilePos.x = (blockColumn + 8) << 12;
-            if ((tileValue & 0x01010000) == 0x01010000 && m1 != 0 && tileRunCreated == 0) {
+            if ((tileValue & 0x01010000) == 0x01010000 && tileRunBits != 0 && tileRunCreated == 0) {
                 tileRunCreated = 1;
                 CreateTileRun(tileValue, x, y, direction, ownerSlot);
             }
-            if (m2 != 0 && (tileValue & 0x1c0000) != 0) {
+            if (breakBlockBits != 0 && (tileValue & 0x1c0000) != 0) {
                 tableKind = 1;
                 if (tileValue & TILE_VALUE_STRIKE_BLOCK) {
                     tableKind = 0;
@@ -2448,15 +2448,15 @@ void Collider::ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot, u8
                 if (ownerGroup == 1) {
                     AddGaugeValueClamped(ownerSlot, 10);
                 }
-                if (m3 != 0) {
+                if (attackSoundBits != 0) {
                     StartSoundId(SE_PLY_STAR_ATTACK, &tilePos);
                 }
             } else if (tileValue >= 40 && tileValue < 43) {
-                if (m4 != 0) {
+                if (timedTileWriteBits != 0) {
                     gTileMapView->QueueTileWriteWithTimer(tileValue, x, y);
                 }
             } else if (tileValue & 0x20000) {
-                if (m5 != 0) {
+                if (coinCollectBits != 0) {
                     objectSlot = object->mOwnerSlot;
                     if (gLinkSessionKind != 0 ? 1 : 0) {
                         AddCoinTransient(&tilePos, GetCoinCount(objectSlot), objectSlot);
@@ -2468,21 +2468,21 @@ void Collider::ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot, u8
                     StartSoundId(SE_OBJ_GET_COIN, &tilePos);
                 }
             } else if (tileValue & TILE_VALUE_STRIKE_BLOCK) {
-                if (m6 != 0) {
+                if (strikeBlockBits != 0) {
                     ResolveTileStrike(blockColumn << 12, blockY, tileValue & 0xff, 0, direction, 0, ownerSlot,
                                       ownerGroup);
                 }
-            } else if (func_ov000_020a70a0_inline2(tileValue, m7, m8)) {
+            } else if (func_ov000_020a70a0_inline2(tileValue, strikeRequestBits, flaggedTileRequestBits)) {
                 WriteTileAndBreakBlock(blockColumn << 12, blockY, tileValue & 0xff, 1, direction, ownerSlot,
                                        ownerGroup);
-                if (m3 != 0) {
+                if (attackSoundBits != 0) {
                     StartSoundId(SE_PLY_STAR_ATTACK, &tilePos);
                 }
             } else if (tileValue & 0x80000) {
-                if (m7 != 0) {
+                if (strikeRequestBits != 0) {
                     ResolveTileStrike(blockColumn << 12, blockY, tileValue & 0xff, 2, direction, 0, ownerSlot,
                                       ownerGroup);
-                    if (m3 != 0) {
+                    if (attackSoundBits != 0) {
                         StartSoundId(SE_PLY_STAR_ATTACK, &tilePos);
                     }
                 }
@@ -3672,7 +3672,7 @@ void WriteTileRun(s32 columnPosition, s32 rowPosition, s32 tileCount, s32 kind, 
     writer.WriteRowTail();
 }
 
-BOOL IsTileRunKind(u32 tileValue, s32 b, s32 c) {
+BOOL IsTileRunKind(u32 tileValue, s32 tileX, s32 tileY) {
     if ((tileValue & 0x1000000) && (tileValue & 0x10000)) {
         switch (tileValue & 31) {
             case 6:

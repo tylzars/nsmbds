@@ -36,7 +36,7 @@ data_ov001_020ceac0 kind:data(any) addr:0x020ceac0 ambiguous
 data_ov001_020ceac4 kind:data(any) addr:0x020ceac4 ambiguous
 data_ov001_020ceac8 kind:data(any) addr:0x020ceac8 ambiguous
 data_ov001_020ceae0 kind:data(word[17]) addr:0x020ceae0 ambiguous
-data_ov001_020ceb24 kind:data(any) addr:0x020ceb24
+gSecondStartupScreenRecord kind:data(any) addr:0x020ceb24
 gStartupThreadDone kind:bss(size=0x1) addr:0x020cebc0
 gSecondStartupThreadDone kind:bss(size=0x1) addr:0x020cebc4
 _ZTV13StartupScreen kind:data(any) addr:0x020cd0e8

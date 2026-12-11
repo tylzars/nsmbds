@@ -246,7 +246,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             }
             break;
         }
-        case 6: {
+        case ENTRY_MENU_PROCESS_ROW_SLOT_POWER: {
             u32 rowRepeatBits = func_ov002_020cc514_inline();
             if ((rowRepeatBits & 0x10) != 0) {
                 if (++gSlotPowerSetting > 5) {
@@ -275,7 +275,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             gKeySetting = mKeySetting;
             break;
         }
-        case 9: {
+        case ENTRY_MENU_PROCESS_ROW_CYCLE_VALUE: {
             u32 rowRepeatBits = func_ov002_020cc514_inline();
             if ((rowRepeatBits & 0x10) != 0) {
                 mUnk_214++;

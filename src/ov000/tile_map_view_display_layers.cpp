@@ -508,7 +508,7 @@ void TileMapView::ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate) {
     mPathScroll[slot].mVerticalTargetSpeed = 0;
     mPathScroll[slot].mUnk_28 = 0;
     gSlotViewVelocity[slot].x = 0;
-    data_ov000_020caca4[slot] = 0;
+    gPathScrollResetFlags[slot] = 0;
     gPathScrollNextPointIndex[slot] = 0;
     gSlotViewVelocity[slot].y = 0;
     gSlotViewVelocity[slot].z = 0;

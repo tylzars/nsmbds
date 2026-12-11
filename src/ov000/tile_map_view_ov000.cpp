@@ -89,7 +89,7 @@ static inline TileMapViewSlotView *func_020b1d6c_inline(TileMapView *tileMapView
     return (TileMapViewSlotView *) ((u8 *) tileMapView + slot * 16 + 0x600);
 }
 
-static inline s32 func_020b16a0_mul(s32 multiplicand, s32 multiplier) {
+static inline s32 MulFixed12Rounded(s32 multiplicand, s32 multiplier) {
     return MUL_FIXED12_ROUNDED(multiplicand, multiplier);
 }
 
@@ -2318,7 +2318,7 @@ void TileMapView::AdvancePathScroll(ViewTransform *viewTransform, Vector *positi
             }
             break;
     }
-    if (data_ov000_020caca4[slot] == 0) {
+    if (gPathScrollResetFlags[slot] == 0) {
         return;
     }
     gPathScrollNextPointIndex[slot] = 0;
@@ -4245,7 +4245,7 @@ void TileMapView::RefreshLineScrollBuffers(s32 slot) {
         if (gBg1LineScrollKinds[slot] != 0) {
             switch (bg1Row->mMode) {
                 case LINE_SCROLL_ROW_MODE_SCALED_SCROLL:
-                    *bg1LineCursor = func_020b16a0_mul(gHorizontalScrolls[slot].mBg1Scroll, bg1Row->mUnk_04) >> 12;
+                    *bg1LineCursor = MulFixed12Rounded(gHorizontalScrolls[slot].mBg1Scroll, bg1Row->mUnk_04) >> 12;
                     break;
                 case LINE_SCROLL_ROW_MODE_WAVE: {
                     u16 y = bg1Line - (u16) (gVerticalScrolls[slot].mBg1Scroll >> 12);
@@ -4286,7 +4286,7 @@ void TileMapView::RefreshLineScrollBuffers(s32 slot) {
         if (gBg3LineScrollKinds[slot] != 0) {
             switch (bg3Row->mMode) {
                 case LINE_SCROLL_ROW_MODE_SCALED_SCROLL:
-                    *bg3LineCursor = func_020b16a0_mul(gHorizontalScrolls[slot].mBg3Scroll, bg3Row->mUnk_04) >> 4;
+                    *bg3LineCursor = MulFixed12Rounded(gHorizontalScrolls[slot].mBg3Scroll, bg3Row->mUnk_04) >> 4;
                     break;
                 case LINE_SCROLL_ROW_MODE_WAVE: {
                     u16 y = bg3Line - (u16) (gVerticalScrolls[slot].mBg3Scroll >> 12);
@@ -6715,7 +6715,7 @@ u16 gQuadGridCreateCount;
 u16 gBg3CycleImageOffsets[8] = {
     0x30, 0x34, 0x38, 0x3c, 0x70, 0x74, 0x78, 0x7c,
 };
-u8 data_ov000_020caca4[2];
+u8 gPathScrollResetFlags[2];
 LineScrollRow gBg1LineScrollRowsKind7[1] = {
     {0x7fff, {}, 0x200, 0x2, {}},
 };
