@@ -1123,7 +1123,7 @@ void MultiFindScene::DrawSecondsRemaining() {
 void MultiFindScene::StartCurtains() {
     for (s32 curtainIndex = 0; curtainIndex < 2; curtainIndex++) {
         mCurtains[curtainIndex].mIsActive = 1;
-        mCurtains[curtainIndex].mState = 0;
+        mCurtains[curtainIndex].mState = MULTI_FIND_CURTAIN_STATE_START_SLIDE;
         mCurtains[curtainIndex].mTimer = 0;
         mCurtains[curtainIndex].mMoveFrames = 0;
         mCurtains[curtainIndex].mIsVisible = 0;
@@ -1158,7 +1158,7 @@ void MultiFindScene::StartCurtainSlide(s32 curtainIndex) {
     mCurtains[curtainIndex].mPosX = gMultiCurtainStartXs[curtainIndex] << 12;
     mCurtains[curtainIndex].mPosY = 0x60000;
     mCurtains[curtainIndex].mIsVisible = 1;
-    mCurtains[curtainIndex].mState = 1;
+    mCurtains[curtainIndex].mState = MULTI_FIND_CURTAIN_STATE_MOVE_STEP;
     if (curtainIndex != 0) {
         mCurtains[curtainIndex].mVelocityX = -0x8000;
     } else {
@@ -1169,7 +1169,7 @@ void MultiFindScene::StartCurtainSlide(s32 curtainIndex) {
         roundRemainder -= 5;
     }
     if (roundRemainder != 0) {
-        mCurtains[curtainIndex].mState = 2;
+        mCurtains[curtainIndex].mState = MULTI_FIND_CURTAIN_STATE_TO_CENTER_TIMED;
         if (curtainIndex != 0) {
             mCurtains[curtainIndex].mVelocityX = -0x7000;
         } else {

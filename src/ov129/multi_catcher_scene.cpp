@@ -1148,7 +1148,7 @@ void MultiCatcherScene::ResetParticipantCatchers() {
         if (gParticipantFlags[i] & 2) {
             mCatchers[i].mIsActive = 1;
             mCatchers[i].mState = MULTI_CATCHER_STATE_TIMER_THEN_ENTER_LAYOUT_MOVE;
-            mCatchers[i].mStep = 0;
+            mCatchers[i].mStep = MULTI_CATCHER_STEP_START_FALL;
             mCatchers[i].mTimer = 16;
             mCatchers[i].mPlayingSoundId = 0;
             mCatchers[i].mHorizontalOrbitRadius = 0;
@@ -1183,7 +1183,7 @@ void MultiCatcherScene::AdvanceTimerThenEnterLayoutMove(s32 catcherIndex) {
         return;
     }
     mCatchers[catcherIndex].mState = mLayoutIndex + 1;
-    mCatchers[catcherIndex].mStep = 0;
+    mCatchers[catcherIndex].mStep = MULTI_CATCHER_STEP_START_FALL;
 }
 
 void MultiCatcherScene::AdvanceEllipseMoveAndSound(s32 catcherIndex) {
@@ -1195,7 +1195,7 @@ void MultiCatcherScene::AdvanceEllipseMoveAndSound(s32 catcherIndex) {
 
 void MultiCatcherScene::StartFallIntoEllipse(s32 catcherIndex) {
     u8 playerCount = gPresentParticipantCount;
-    mCatchers[catcherIndex].mStep = 1;
+    mCatchers[catcherIndex].mStep = MULTI_CATCHER_STEP_ADVANCE_FALL;
     mCatchers[catcherIndex].mIsShown = 1;
     const s32 *startTable = gEllipseStartByPlayerCount[playerCount];
     mCatchers[catcherIndex].mPosX = startTable[catcherIndex] << 12;
@@ -1219,7 +1219,7 @@ void MultiCatcherScene::AdvanceFallIntoEllipse(s32 catcherIndex) {
         mCatchers[catcherIndex].mPosY = targetRow << 12;
         mCatchers[catcherIndex].mVelocityX = 0x40;
         mCatchers[catcherIndex].mVelocityY = 0x40;
-        mCatchers[catcherIndex].mStep = 2;
+        mCatchers[catcherIndex].mStep = MULTI_CATCHER_STEP_ORBIT_OR_CYCLE;
         return;
     }
     mCatchers[catcherIndex].mPosX += mCatchers[catcherIndex].mVelocityX;
@@ -1265,7 +1265,7 @@ void MultiCatcherScene::AdvanceRectangleMoveAndSound(s32 catcherIndex) {
 
 void MultiCatcherScene::StartFallIntoRectangle(s32 catcherIndex) {
     u8 playerCount = gPresentParticipantCount;
-    mCatchers[catcherIndex].mStep = 1;
+    mCatchers[catcherIndex].mStep = MULTI_CATCHER_STEP_ADVANCE_FALL;
     mCatchers[catcherIndex].mIsShown = 1;
     const s32 *startTable = gRectangleStartByPlayerCount[playerCount];
     mCatchers[catcherIndex].mPosX = startTable[catcherIndex] << 12;
@@ -1285,7 +1285,7 @@ void MultiCatcherScene::AdvanceFallIntoRectangle(s32 catcherIndex) {
         mCatchers[catcherIndex].mPosY = targetRow << 12;
         mCatchers[catcherIndex].mVelocityX = 0;
         mCatchers[catcherIndex].mVelocityY = 0;
-        mCatchers[catcherIndex].mStep = 2;
+        mCatchers[catcherIndex].mStep = MULTI_CATCHER_STEP_ORBIT_OR_CYCLE;
     }
     mCatchers[catcherIndex].mPosX += mCatchers[catcherIndex].mVelocityX;
     s32 column = mCatchers[catcherIndex].mPosX >> 12;
@@ -1379,7 +1379,7 @@ void MultiCatcherScene::AdvanceTwoAngleMoveAndSound(s32 catcherIndex) {
 
 void MultiCatcherScene::StartFallIntoTwoAngleOrbit(s32 catcherIndex) {
     u8 playerCount = gPresentParticipantCount;
-    mCatchers[catcherIndex].mStep = 1;
+    mCatchers[catcherIndex].mStep = MULTI_CATCHER_STEP_ADVANCE_FALL;
     mCatchers[catcherIndex].mIsShown = 1;
     const s32 *startTable = gTwoAngleStartByPlayerCount[playerCount];
     mCatchers[catcherIndex].mPosX = startTable[catcherIndex] << 12;
@@ -1404,7 +1404,7 @@ void MultiCatcherScene::AdvanceFallIntoTwoAngleOrbit(s32 catcherIndex) {
         mCatchers[catcherIndex].mPosY = targetRow << 12;
         mCatchers[catcherIndex].mVelocityX = 0x40;
         mCatchers[catcherIndex].mVelocityY = 0x80;
-        mCatchers[catcherIndex].mStep = 2;
+        mCatchers[catcherIndex].mStep = MULTI_CATCHER_STEP_ORBIT_OR_CYCLE;
         return;
     }
     mCatchers[catcherIndex].mPosX += mCatchers[catcherIndex].mVelocityX;
@@ -1532,7 +1532,7 @@ void MultiCatcherScene::CatchOrDeflectShots(s32 catcherIndex) {
     if (mCatchers[catcherIndex].mState == MULTI_CATCHER_STATE_TIMER_THEN_ENTER_LAYOUT_MOVE) {
         return;
     }
-    if (mCatchers[catcherIndex].mStep == 0) {
+    if (mCatchers[catcherIndex].mStep == MULTI_CATCHER_STEP_START_FALL) {
         return;
     }
     if (mCatchers[catcherIndex].mState >= MULTI_CATCHER_STATE_TIMER_THEN_FLY_TO_TARGET) {

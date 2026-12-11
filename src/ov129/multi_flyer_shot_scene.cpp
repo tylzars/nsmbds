@@ -1098,7 +1098,7 @@ void MultiFlyerShotScene::StartFlyerWhenBelowLimit() {
             mFlyers[i].mStep = 0;
             mFlyers[i].mPlayingSoundId = 0;
             mFlyerTimer = 32;
-            u8 bonusIndex = 255;
+            u8 bonusIndex = MULTI_FLYER_BONUS_INDEX_NONE;
             s32 randomValue = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 10 >> 15;
             if (randomValue == 1 || randomValue == 8) {
                 bonusIndex = AddBonus(i);
@@ -1169,14 +1169,14 @@ void MultiFlyerShotScene::RemoveFlyerAndAddBurstIfShotNear(s32 flyerIndex) {
         mFlyerMarkers[mFlyers[flyerIndex].mMarkerIndex].mIsShown = 0;
         u8 shotPlayerIndex = mShots[i].mPlayerIndex;
         if (shotPlayerIndex && gOwnParticipantIndex || !shotPlayerIndex && !gOwnParticipantIndex) {
-            if (mFlyers[flyerIndex].mBonusIndex == 255) {
+            if (mFlyers[flyerIndex].mBonusIndex == MULTI_FLYER_BONUS_INDEX_NONE) {
                 s32 soundOffset = mShots[i].mSentAwayCount;
                 if (soundOffset >= 4) {
                     soundOffset = 4;
                 }
                 StartSound2(soundOffset + 223);
             }
-        } else if (mFlyers[flyerIndex].mBonusIndex == 255) {
+        } else if (mFlyers[flyerIndex].mBonusIndex == MULTI_FLYER_BONUS_INDEX_NONE) {
             StartSound2(NCS_SE_VS_JUGEM_HIT_RV);
         }
         mShots[i].mSentAwayCount++;
@@ -1189,7 +1189,7 @@ void MultiFlyerShotScene::EnterRandomPatternState(s32 flyerIndex) {
     u32 randomValue = AdvanceRandomAndSetCaller();
     u8 bonusIndex = mFlyers[flyerIndex].mBonusIndex;
     s32 pattern = ((randomValue >> 16 & 0x7fff) * 3 >> 15) + 1;
-    if (bonusIndex != 255 && pattern == 1) {
+    if (bonusIndex != MULTI_FLYER_BONUS_INDEX_NONE && pattern == 1) {
         pattern = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 2 >> 15) + 2;
     }
     mFlyers[flyerIndex].mState = pattern;
@@ -1213,7 +1213,7 @@ void MultiFlyerShotScene::StartSweep(s32 flyerIndex) {
     }
     mFlyers[flyerIndex].mPosY = gSweepRowPosYs[(AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15] << 12;
     mFlyers[flyerIndex].mRepeatsRemaining = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 3 >> 15) + 2;
-    mFlyers[flyerIndex].mStep = 1;
+    mFlyers[flyerIndex].mStep = MULTI_FLYER_SWEEP_STEP_MOVE;
     u8 markerIndex = AddFlyerMarker(flyerIndex);
     if (markerIndex != 255) {
         mFlyers[flyerIndex].mMarkerIndex = markerIndex;
@@ -1221,7 +1221,7 @@ void MultiFlyerShotScene::StartSweep(s32 flyerIndex) {
 }
 
 void MultiFlyerShotScene::AdvanceSweepMove(s32 flyerIndex) {
-    if (mFlyers[flyerIndex].mBonusIndex != 255) {
+    if (mFlyers[flyerIndex].mBonusIndex != MULTI_FLYER_BONUS_INDEX_NONE) {
         mFlyers[flyerIndex].mPlayingSoundId =
             StartOrRenewEntryIdAndSetupTracks(mFlyers[flyerIndex].mPlayingSoundId, 1, 222, 4, 0, 0,
                                               ComputeSoundPanFromFixedX(mFlyers[flyerIndex].mPosX), 0);
@@ -1251,10 +1251,10 @@ void MultiFlyerShotScene::AdvanceSweepMove(s32 flyerIndex) {
             *velocityPtr = 0;
             *directionPtr ^= 1;
             mFlyers[flyerIndex].mTimer = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15) * 2 + 16;
-            mFlyers[flyerIndex].mStep = 2;
+            mFlyers[flyerIndex].mStep = MULTI_FLYER_SWEEP_STEP_PAUSE;
             return;
         }
-        mFlyers[flyerIndex].mStep = 3;
+        mFlyers[flyerIndex].mStep = MULTI_FLYER_SWEEP_STEP_UNTIL_OFF_SCREEN;
         return;
     }
     if (horizontalPos <= 64) {
@@ -1272,10 +1272,10 @@ void MultiFlyerShotScene::AdvanceSweepMove(s32 flyerIndex) {
         *velocityPtr = 0;
         *directionPtr ^= 1;
         mFlyers[flyerIndex].mTimer = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15) * 2 + 16;
-        mFlyers[flyerIndex].mStep = 2;
+        mFlyers[flyerIndex].mStep = MULTI_FLYER_SWEEP_STEP_PAUSE;
         return;
     }
-    mFlyers[flyerIndex].mStep = 3;
+    mFlyers[flyerIndex].mStep = MULTI_FLYER_SWEEP_STEP_UNTIL_OFF_SCREEN;
 }
 
 void MultiFlyerShotScene::AdvanceSweepPause(s32 flyerIndex) {
@@ -1286,14 +1286,14 @@ void MultiFlyerShotScene::AdvanceSweepPause(s32 flyerIndex) {
             *timerPtr = 0;
         }
     } else {
-        mFlyers[flyerIndex].mStep = 1;
+        mFlyers[flyerIndex].mStep = MULTI_FLYER_SWEEP_STEP_MOVE;
         mFlyers[flyerIndex].mRepeatsRemaining--;
     }
 }
 
 void MultiFlyerShotScene::AdvanceSweepUntilOffScreen(s32 flyerIndex) {
     u8 *bonusIndexPtr = &mFlyers[flyerIndex].mBonusIndex;
-    if (*bonusIndexPtr != 255) {
+    if (*bonusIndexPtr != MULTI_FLYER_BONUS_INDEX_NONE) {
         mFlyers[flyerIndex].mPlayingSoundId =
             StartOrRenewEntryIdAndSetupTracks(mFlyers[flyerIndex].mPlayingSoundId, 1, 222, 4, 0, 0,
                                               ComputeSoundPanFromFixedX(mFlyers[flyerIndex].mPosX), 0);
@@ -1311,7 +1311,7 @@ void MultiFlyerShotScene::AdvanceSweepUntilOffScreen(s32 flyerIndex) {
 }
 
 void MultiFlyerShotScene::AdvanceOrbit(s32 flyerIndex) {
-    if (mFlyers[flyerIndex].mBonusIndex != 255) {
+    if (mFlyers[flyerIndex].mBonusIndex != MULTI_FLYER_BONUS_INDEX_NONE) {
         mFlyers[flyerIndex].mPlayingSoundId =
             StartOrRenewEntryIdAndSetupTracks(mFlyers[flyerIndex].mPlayingSoundId, 1, 222, 4, 0, 0,
                                               ComputeSoundPanFromFixedX(mFlyers[flyerIndex].mPosX), 0);
@@ -1331,14 +1331,14 @@ void MultiFlyerShotScene::StartOrbit(s32 flyerIndex) {
         angleStepMagnitude = 128;
     }
     if (sideFlag) {
-        if (mFlyers[flyerIndex].mBonusIndex != 255) {
+        if (mFlyers[flyerIndex].mBonusIndex != MULTI_FLYER_BONUS_INDEX_NONE) {
             StartSound2(NCS_SE_VS_JUGEM_STAR_APPEAR_L);
         }
         mFlyers[flyerIndex].mPosX = -0x10000;
         mFlyers[flyerIndex].mAngle = 0x8000;
         mFlyers[flyerIndex].mAngleStep = -angleStepMagnitude;
     } else {
-        if (mFlyers[flyerIndex].mBonusIndex != 255) {
+        if (mFlyers[flyerIndex].mBonusIndex != MULTI_FLYER_BONUS_INDEX_NONE) {
             StartSound2(NCS_SE_VS_JUGEM_STAR_APPEAR_R);
         }
         mFlyers[flyerIndex].mPosX = 0x110000;
@@ -1352,7 +1352,7 @@ void MultiFlyerShotScene::StartOrbit(s32 flyerIndex) {
     }
     mFlyers[flyerIndex].mAmplitude = 0x90000;
     mFlyers[flyerIndex].mRepeatsRemaining = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15) + 1;
-    mFlyers[flyerIndex].mStep = 1;
+    mFlyers[flyerIndex].mStep = MULTI_FLYER_ORBIT_STEP_UNTIL_REPEATS_END;
     mFlyers[flyerIndex].mIsShown = 1;
     u8 markerIndex = AddFlyerMarker(flyerIndex);
     if (markerIndex != 255) {
@@ -1386,7 +1386,7 @@ void MultiFlyerShotScene::AdvanceOrbitUntilRepeatsEnd(s32 flyerIndex) {
     u8 *repeatsRemainingPtr = &mFlyers[flyerIndex].mRepeatsRemaining;
     *repeatsRemainingPtr = *repeatsRemainingPtr - 1;
     if (*repeatsRemainingPtr == 0) {
-        mFlyers[flyerIndex].mStep = 2;
+        mFlyers[flyerIndex].mStep = MULTI_FLYER_ORBIT_STEP_UNTIL_OFF_SCREEN;
     }
 }
 
@@ -1417,7 +1417,7 @@ void MultiFlyerShotScene::AdvanceOrbitUntilOffScreen(s32 flyerIndex) {
 }
 
 void MultiFlyerShotScene::AdvanceWave(s32 flyerIndex) {
-    if (mFlyers[flyerIndex].mBonusIndex != 255) {
+    if (mFlyers[flyerIndex].mBonusIndex != MULTI_FLYER_BONUS_INDEX_NONE) {
         mFlyers[flyerIndex].mPlayingSoundId =
             StartOrRenewEntryIdAndSetupTracks(mFlyers[flyerIndex].mPlayingSoundId, 1, 222, 4, 0, 0,
                                               ComputeSoundPanFromFixedX(mFlyers[flyerIndex].mPosX), 0);
@@ -1431,18 +1431,18 @@ void MultiFlyerShotScene::StartWave(s32 flyerIndex) {
     if (sideFlag) {
         mFlyers[flyerIndex].mPosX = -0x10000;
         mFlyers[flyerIndex].mVelocityX = 0x1000;
-        if (mFlyers[flyerIndex].mBonusIndex != 255) {
+        if (mFlyers[flyerIndex].mBonusIndex != MULTI_FLYER_BONUS_INDEX_NONE) {
             StartSound2(NCS_SE_VS_JUGEM_STAR_APPEAR_L);
         }
     } else {
         mFlyers[flyerIndex].mPosX = 0x110000;
         mFlyers[flyerIndex].mVelocityX = -0x1000;
-        if (mFlyers[flyerIndex].mBonusIndex != 255) {
+        if (mFlyers[flyerIndex].mBonusIndex != MULTI_FLYER_BONUS_INDEX_NONE) {
             StartSound2(NCS_SE_VS_JUGEM_STAR_APPEAR_R);
         }
     }
     mFlyers[flyerIndex].mIsShown = 1;
-    mFlyers[flyerIndex].mStep = 1;
+    mFlyers[flyerIndex].mStep = MULTI_FLYER_WAVE_STEP_UNTIL_OFF_SCREEN;
     mFlyers[flyerIndex].mAngle = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 16 >> 15) << 12;
     if (mSecondsRemaining >= 30) {
         mFlyers[flyerIndex].mAngleStep = 128;
@@ -1466,10 +1466,10 @@ void MultiFlyerShotScene::AdvanceWaveUntilOffScreen(s32 flyerIndex) {
     s32 horizontalPos = mFlyers[flyerIndex].mPosX >> 12;
     if (mFlyers[flyerIndex].mDirection) {
         if (horizontalPos >= 272) {
-            mFlyers[flyerIndex].mStep = 2;
+            mFlyers[flyerIndex].mStep = MULTI_FLYER_WAVE_STEP_REMOVE;
         }
     } else if (horizontalPos <= -16) {
-        mFlyers[flyerIndex].mStep = 2;
+        mFlyers[flyerIndex].mStep = MULTI_FLYER_WAVE_STEP_REMOVE;
     }
 }
 

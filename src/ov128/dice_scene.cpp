@@ -127,7 +127,7 @@ void DiceScene::ResetForStartCode(s32 startCode) {
     mNoTouchDiceTopValues[1] = 6;
     mDealer.StartShuffleThenDeal(4, 5, &mDiceStartCount);
     mDealer.mUnk_2ea = 1;
-    mDealer.mMode = 2;
+    mDealer.mMode = DEALER_MODE_DEAL_END_SECOND;
     SetAllValueWeights(5);
     s32 dieIndex;
     for (dieIndex = 0; dieIndex < 5; dieIndex++) {
@@ -753,7 +753,7 @@ s32 Die::CompareByRepeats(Die *otherDice) {
 
 s32 Die::ComputeRepeatKindAndTopValues(s16 *topValues) {
     s16 valueCounts[6] = {0, 0, 0, 0, 0, 0};
-    s32 repeatKind = 0;
+    s32 repeatKind = DICE_REPEAT_KIND_NONE;
     s32 topCount = 0;
     s32 secondCount = 0;
     s16 topValue = 6;
@@ -783,23 +783,23 @@ s32 Die::ComputeRepeatKindAndTopValues(s16 *topValues) {
     switch (topCount) {
         case 2:
             if (secondCount == 2) {
-                repeatKind = 2;
+                repeatKind = DICE_REPEAT_KIND_TWO_PAIRS;
             } else {
-                repeatKind = 1;
+                repeatKind = DICE_REPEAT_KIND_ONE_PAIR;
             }
             break;
         case 3:
             if (secondCount == 2) {
-                repeatKind = 4;
+                repeatKind = DICE_REPEAT_KIND_THREE_AND_PAIR;
             } else {
-                repeatKind = 3;
+                repeatKind = DICE_REPEAT_KIND_THREE_EQUAL;
             }
             break;
         case 4:
-            repeatKind = 5;
+            repeatKind = DICE_REPEAT_KIND_FOUR_EQUAL;
             break;
         case 5:
-            repeatKind = 6;
+            repeatKind = DICE_REPEAT_KIND_FIVE_EQUAL;
             break;
     }
     if (topValues != NULL) {

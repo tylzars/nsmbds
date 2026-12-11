@@ -190,7 +190,7 @@ s32 PickedEntryScreen::TryInitOnCreate() {
         if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
             isConnectionStateNotZeroOrNine = TRUE;
         }
-        if (isConnectionStateNotZeroOrNine && gConnectionState != 8) {
+        if (isConnectionStateNotZeroOrNine && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
             isConnectionStateNotZeroEightOrNine = TRUE;
         }
         if (isConnectionStateNotZeroEightOrNine) {
@@ -224,7 +224,7 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
             if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
                 isConnectionStateNotZeroOrNine = TRUE;
             }
-            if (isConnectionStateNotZeroOrNine && gConnectionState != 8) {
+            if (isConnectionStateNotZeroOrNine && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
                 isConnectionStateNotZeroEightOrNine = TRUE;
             }
             if (isConnectionStateNotZeroEightOrNine) {
@@ -243,7 +243,7 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
         if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
             isConnectionStateNotZeroOrNine = TRUE;
         }
-        if (isConnectionStateNotZeroOrNine && gConnectionState != 8) {
+        if (isConnectionStateNotZeroOrNine && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
             isConnectionStateNotZeroEightOrNine = TRUE;
         }
         if (isConnectionStateNotZeroEightOrNine) {

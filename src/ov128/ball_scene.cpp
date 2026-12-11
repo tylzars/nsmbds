@@ -963,8 +963,8 @@ void BallScene::ResetMapPiecesAndDecor() {
     mFinishCenterX = 0;
     s32 leftWall = 2;
     s32 rightWall = 13;
-    s32 leftSlope = 0;
-    s32 rightSlope = 0;
+    s32 leftSlope = BALL_SCENE_WALL_SLOPE_NONE;
+    s32 rightSlope = BALL_SCENE_WALL_SLOPE_NONE;
     s32 prevLeftSlope;
     s32 prevRightSlope;
     s32 pieceCooldown = 18;
@@ -975,112 +975,114 @@ void BallScene::ResetMapPiecesAndDecor() {
         leftSlope = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 3 >> 15;
         rightSlope = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 3 >> 15;
         if (i >= mRowCount - 8) {
-            leftSlope = 0;
-            rightSlope = 0;
+            leftSlope = BALL_SCENE_WALL_SLOPE_NONE;
+            rightSlope = BALL_SCENE_WALL_SLOPE_NONE;
         } else if (i <= mFinishY / 16) {
-            leftSlope = 0;
-            rightSlope = 0;
+            leftSlope = BALL_SCENE_WALL_SLOPE_NONE;
+            rightSlope = BALL_SCENE_WALL_SLOPE_NONE;
         } else {
             s32 wallGap = rightWall - leftWall;
             if (wallGap <= 10) {
-                if (leftSlope == 1) {
-                    leftSlope = 0;
+                if (leftSlope == BALL_SCENE_WALL_SLOPE_NARROWS) {
+                    leftSlope = BALL_SCENE_WALL_SLOPE_NONE;
                 }
-                if (rightSlope == 1) {
-                    rightSlope = 0;
+                if (rightSlope == BALL_SCENE_WALL_SLOPE_NARROWS) {
+                    rightSlope = BALL_SCENE_WALL_SLOPE_NONE;
                 }
-            } else if (wallGap == 11 && leftSlope == 1 && rightSlope == 1) {
-                leftSlope = 0;
-                rightSlope = 0;
+            } else if (wallGap == 11 && leftSlope == BALL_SCENE_WALL_SLOPE_NARROWS &&
+                       rightSlope == BALL_SCENE_WALL_SLOPE_NARROWS) {
+                leftSlope = BALL_SCENE_WALL_SLOPE_NONE;
+                rightSlope = BALL_SCENE_WALL_SLOPE_NONE;
             } else if (wallGap >= 13) {
-                if (leftSlope == 2) {
-                    leftSlope = 0;
+                if (leftSlope == BALL_SCENE_WALL_SLOPE_WIDENS) {
+                    leftSlope = BALL_SCENE_WALL_SLOPE_NONE;
                 }
-                if (rightSlope == 2) {
-                    rightSlope = 0;
+                if (rightSlope == BALL_SCENE_WALL_SLOPE_WIDENS) {
+                    rightSlope = BALL_SCENE_WALL_SLOPE_NONE;
                 }
-            } else if (wallGap == 12 && leftSlope == 2 && rightSlope == 2) {
-                leftSlope = 0;
-                rightSlope = 0;
+            } else if (wallGap == 12 && leftSlope == BALL_SCENE_WALL_SLOPE_WIDENS &&
+                       rightSlope == BALL_SCENE_WALL_SLOPE_WIDENS) {
+                leftSlope = BALL_SCENE_WALL_SLOPE_NONE;
+                rightSlope = BALL_SCENE_WALL_SLOPE_NONE;
             }
         }
         switch (leftSlope) {
-            case 0:
+            case BALL_SCENE_WALL_SLOPE_NONE:
                 break;
-            case 1:
-                if (prevLeftSlope == 2) {
-                    leftSlope = 0;
+            case BALL_SCENE_WALL_SLOPE_NARROWS:
+                if (prevLeftSlope == BALL_SCENE_WALL_SLOPE_WIDENS) {
+                    leftSlope = BALL_SCENE_WALL_SLOPE_NONE;
                 } else if (leftWall >= 7) {
-                    if (prevLeftSlope == 0) {
-                        leftSlope = 2;
+                    if (prevLeftSlope == BALL_SCENE_WALL_SLOPE_NONE) {
+                        leftSlope = BALL_SCENE_WALL_SLOPE_WIDENS;
                         leftWall--;
                     } else {
-                        leftSlope = 0;
+                        leftSlope = BALL_SCENE_WALL_SLOPE_NONE;
                     }
                 }
                 break;
-            case 2:
-                if (prevLeftSlope == 1) {
-                    leftSlope = 0;
+            case BALL_SCENE_WALL_SLOPE_WIDENS:
+                if (prevLeftSlope == BALL_SCENE_WALL_SLOPE_NARROWS) {
+                    leftSlope = BALL_SCENE_WALL_SLOPE_NONE;
                 } else if (leftWall < 1) {
-                    if (prevLeftSlope == 0) {
-                        leftSlope = 1;
+                    if (prevLeftSlope == BALL_SCENE_WALL_SLOPE_NONE) {
+                        leftSlope = BALL_SCENE_WALL_SLOPE_NARROWS;
                     } else {
-                        leftSlope = 0;
+                        leftSlope = BALL_SCENE_WALL_SLOPE_NONE;
                     }
                 } else {
                     leftWall--;
                 }
                 break;
             default:
-                leftSlope = 0;
+                leftSlope = BALL_SCENE_WALL_SLOPE_NONE;
                 break;
         }
         switch (rightSlope) {
-            case 0:
+            case BALL_SCENE_WALL_SLOPE_NONE:
                 break;
-            case 1:
-                if (prevRightSlope == 2) {
-                    rightSlope = 0;
+            case BALL_SCENE_WALL_SLOPE_NARROWS:
+                if (prevRightSlope == BALL_SCENE_WALL_SLOPE_WIDENS) {
+                    rightSlope = BALL_SCENE_WALL_SLOPE_NONE;
                 } else if (rightWall <= 9) {
-                    if (prevRightSlope == 0) {
-                        rightSlope = 2;
+                    if (prevRightSlope == BALL_SCENE_WALL_SLOPE_NONE) {
+                        rightSlope = BALL_SCENE_WALL_SLOPE_WIDENS;
                         rightWall++;
                     } else {
-                        rightSlope = 0;
+                        rightSlope = BALL_SCENE_WALL_SLOPE_NONE;
                     }
                 }
                 break;
-            case 2:
-                if (prevRightSlope == 1) {
-                    rightSlope = 0;
+            case BALL_SCENE_WALL_SLOPE_WIDENS:
+                if (prevRightSlope == BALL_SCENE_WALL_SLOPE_NARROWS) {
+                    rightSlope = BALL_SCENE_WALL_SLOPE_NONE;
                 } else if (rightWall >= 15) {
-                    if (prevRightSlope == 0) {
-                        rightSlope = 1;
+                    if (prevRightSlope == BALL_SCENE_WALL_SLOPE_NONE) {
+                        rightSlope = BALL_SCENE_WALL_SLOPE_NARROWS;
                     } else {
-                        rightSlope = 0;
+                        rightSlope = BALL_SCENE_WALL_SLOPE_NONE;
                     }
                 } else {
                     rightWall++;
                 }
                 break;
             default:
-                rightSlope = 0;
+                rightSlope = BALL_SCENE_WALL_SLOPE_NONE;
                 break;
         }
         for (s32 j = 0; j < leftWall; j++) {
             mTileKinds[j][i] = TILE_KIND_SOLID_FULL;
         }
         switch (leftSlope) {
-            case 0:
+            case BALL_SCENE_WALL_SLOPE_NONE:
                 mTileKinds[leftWall][i] = TILE_KIND_SOLID_LEFT_HALF;
                 mTileKinds[leftWall + 1][i] = TILE_KIND_EMPTY;
                 break;
-            case 1:
+            case BALL_SCENE_WALL_SLOPE_NARROWS:
                 mTileKinds[leftWall][i] = TILE_KIND_SOLID_ALL_BUT_BOTTOM_RIGHT_TRIANGLE;
                 mTileKinds[leftWall + 1][i] = TILE_KIND_SOLID_TOP_LEFT_TRIANGLE;
                 break;
-            case 2:
+            case BALL_SCENE_WALL_SLOPE_WIDENS:
                 mTileKinds[leftWall][i] = TILE_KIND_SOLID_ALL_BUT_TOP_RIGHT_TRIANGLE;
                 mTileKinds[leftWall + 1][i] = TILE_KIND_SOLID_BOTTOM_LEFT_TRIANGLE;
                 break;
@@ -1089,15 +1091,15 @@ void BallScene::ResetMapPiecesAndDecor() {
             mTileKinds[j][i] = TILE_KIND_EMPTY;
         }
         switch (rightSlope) {
-            case 0:
+            case BALL_SCENE_WALL_SLOPE_NONE:
                 mTileKinds[rightWall - 1][i] = TILE_KIND_EMPTY;
                 mTileKinds[rightWall][i] = TILE_KIND_SOLID_RIGHT_HALF;
                 break;
-            case 1:
+            case BALL_SCENE_WALL_SLOPE_NARROWS:
                 mTileKinds[rightWall - 1][i] = TILE_KIND_SOLID_TOP_RIGHT_TRIANGLE;
                 mTileKinds[rightWall][i] = TILE_KIND_SOLID_ALL_BUT_BOTTOM_LEFT_TRIANGLE;
                 break;
-            case 2:
+            case BALL_SCENE_WALL_SLOPE_WIDENS:
                 mTileKinds[rightWall - 1][i] = TILE_KIND_SOLID_BOTTOM_RIGHT_TRIANGLE;
                 mTileKinds[rightWall][i] = TILE_KIND_SOLID_ALL_BUT_TOP_LEFT_TRIANGLE;
                 break;
@@ -1105,10 +1107,10 @@ void BallScene::ResetMapPiecesAndDecor() {
         for (s32 j = rightWall + 1; j < 16; j++) {
             mTileKinds[j][i] = TILE_KIND_SOLID_FULL;
         }
-        if (leftSlope == 1) {
+        if (leftSlope == BALL_SCENE_WALL_SLOPE_NARROWS) {
             leftWall++;
         }
-        if (rightSlope == 1) {
+        if (rightSlope == BALL_SCENE_WALL_SLOPE_NARROWS) {
             rightWall--;
         }
         if (i == mFinishY / 16 - 1) {

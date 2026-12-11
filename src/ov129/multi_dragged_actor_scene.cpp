@@ -642,7 +642,7 @@ s32 MultiDraggedActorScene::DrawObject() {
     mTrailEntry.mPriorityOverride = 1;
     mDropperEntry.mPriorityOverride = 1;
     if (mTrailState >= 0) {
-        if (mTrailState < 3) {
+        if (mTrailState < MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_NEGATIVE_X_START) {
             mTrailEntry.DrawImage(mDropperPosX / 4096 - 32, 116);
         } else {
             mTrailEntry.DrawImage(mDropperPosX / 4096 + 32, 116);
@@ -779,22 +779,22 @@ void MultiDraggedActorScene::AdvanceRound() {
                     s32 shotStartColumn;
                     s32 shotStartRow;
                     switch ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15) {
-                        case 0:
+                        case MULTI_DRAGGED_ACTOR_SCENE_SHOT_EDGE_TOP:
                             shotStartColumn = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 0x120 >> 15;
                             shotStartColumn -= 16;
                             shotStartRow = -16;
                             break;
-                        case 1:
+                        case MULTI_DRAGGED_ACTOR_SCENE_SHOT_EDGE_BOTTOM:
                             shotStartColumn = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 0x120 >> 15;
                             shotStartColumn -= 16;
                             shotStartRow = 0xd0;
                             break;
-                        case 2:
+                        case MULTI_DRAGGED_ACTOR_SCENE_SHOT_EDGE_LEFT:
                             shotStartColumn = -16;
                             shotStartRow = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 0xe0 >> 15;
                             shotStartRow -= 16;
                             break;
-                        case 3:
+                        case MULTI_DRAGGED_ACTOR_SCENE_SHOT_EDGE_RIGHT:
                             shotStartColumn = 0x110;
                             shotStartRow = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 0xe0 >> 15;
                             shotStartRow -= 16;
@@ -1035,14 +1035,14 @@ void MultiDraggedActorScene::AdvanceTrailState() {
                 return;
             }
             if (mDropperVelocityX > 0) {
-                mTrailState = 0;
+                mTrailState = MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_POSITIVE_X_START;
             } else {
                 mTrailState = MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_NEGATIVE_X_START;
             }
             mTrailEntry.SetupFromTable(&gTrailSequenceTables[mTrailState], 0, 1, 1, 1);
             mTrailEntry.mIsRunning = 1;
             break;
-        case 0:
+        case MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_POSITIVE_X_START:
         case MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_NEGATIVE_X_START:
             if (mTrailEntry.mIsRunning != 0) {
                 return;
@@ -1051,7 +1051,7 @@ void MultiDraggedActorScene::AdvanceTrailState() {
             mTrailEntry.SetupFromTable(&gTrailSequenceTables[mTrailState], 0, 0, 1, 1);
             mTrailEntry.mIsRunning = 1;
             break;
-        case 1:
+        case MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_POSITIVE_X_UNTIL_STOPPED:
         case MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_NEGATIVE_X_UNTIL_STOPPED:
             if (mDropperVelocityX != 0) {
                 return;

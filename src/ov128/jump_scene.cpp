@@ -28,7 +28,7 @@
 #include "ov128/oam_source_entries.h"
 
 static inline BOOL func_ov128_020d5e14_inline() {
-    return gConnectionState != 8 || gConnectionStep == 0;
+    return gConnectionState != CONNECTION_STATE_NOP_HANDLER || gConnectionStep == 0;
 }
 
 NumberPopup::NumberPopup() {}

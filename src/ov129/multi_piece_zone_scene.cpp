@@ -451,7 +451,7 @@ void MultiPieceZoneScene::AdvanceLifeTimerAndMove(s32 pieceIndex) {
         }
     } else {
         mPieces[pieceIndex].mLifeTimer = 0;
-        mPieces[pieceIndex].mState = 4;
+        mPieces[pieceIndex].mState = MULTI_ZONE_PIECE_STATE_HOLD_ON_REMOVAL;
         mPieces[pieceIndex].mImageGroup = MULTI_ZONE_PIECE_IMAGE_GROUP_REMOVAL;
         mPieces[pieceIndex].mImageIndex = 0;
         mPieces[pieceIndex].mImageShownFrames = 0;
@@ -500,7 +500,7 @@ void MultiPieceZoneScene::AdvanceTimerThenStartRemoval(s32 pieceIndex) {
         }
         return;
     }
-    mPieces[pieceIndex].mState = 4;
+    mPieces[pieceIndex].mState = MULTI_ZONE_PIECE_STATE_HOLD_ON_REMOVAL;
     mPieces[pieceIndex].mImageGroup = MULTI_ZONE_PIECE_IMAGE_GROUP_REMOVAL;
     mPieces[pieceIndex].mImageIndex = 0;
     mPieces[pieceIndex].mImageShownFrames = 0;
@@ -843,7 +843,7 @@ void MultiPieceZoneScene::StartEndingIfInOtherZone(s32 pieceIndex) {
         }
         mIsEnding = 1;
         mPieces[pieceIndex].mLifeTimer = 0;
-        mPieces[pieceIndex].mState = 4;
+        mPieces[pieceIndex].mState = MULTI_ZONE_PIECE_STATE_HOLD_ON_REMOVAL;
         mPieces[pieceIndex].mImageGroup = MULTI_ZONE_PIECE_IMAGE_GROUP_REMOVAL;
         mPieces[pieceIndex].mImageIndex = 0;
         mPieces[pieceIndex].mImageShownFrames = 0;
@@ -860,7 +860,7 @@ void MultiPieceZoneScene::StartEndingIfInOtherZone(s32 pieceIndex) {
         }
         mIsEnding = 1;
         mPieces[pieceIndex].mLifeTimer = 0;
-        mPieces[pieceIndex].mState = 4;
+        mPieces[pieceIndex].mState = MULTI_ZONE_PIECE_STATE_HOLD_ON_REMOVAL;
         mPieces[pieceIndex].mImageGroup = MULTI_ZONE_PIECE_IMAGE_GROUP_REMOVAL;
         mPieces[pieceIndex].mImageIndex = 0;
         mPieces[pieceIndex].mImageShownFrames = 0;
@@ -943,7 +943,7 @@ void MultiPieceZoneScene::AdvanceEntranceFrameUp(s32 recordIndex) {
         StartCycleActor(recordIndex, mEntranceActors[recordIndex].mPlayerSide);
     }
     if (mEntranceActors[recordIndex].mImageIndex >= 4) {
-        mEntranceActors[recordIndex].mState = 2;
+        mEntranceActors[recordIndex].mState = MULTI_ZONE_ENTRANCE_ACTOR_STATE_FRAME_UP_HELD;
     }
 }
 

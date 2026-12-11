@@ -153,7 +153,7 @@ void PieceScene::ResetForStartCode(s32 a) {
     mDealSequenceCount = 0;
     mDealer.mUnk_2ea = 1;
     mDealer.StartShuffleThenDeal(4, 4, &mDealSequenceCount);
-    mDealer.mMode = 1;
+    mDealer.mMode = DEALER_MODE_READY_WAIT;
     mTimer = 0;
     mState = 1;
     ResetSlots();
@@ -165,11 +165,11 @@ BOOL PieceScene::TryAllowSceneFinish(s32 a) {
     s32 v2;
     s32 stepsBack;
     switch (mState) {
-        case 4:
+        case PIECE_SCENE_STATE_REMOVE_BUTTONS:
             RemoveButtonsOfKind(47);
             mState++;
             break;
-        case 5:
+        case PIECE_SCENE_STATE_UNTIL_DEALER_READY_THEN_START_PAYOUT:
             if (mDealer.IsReady() != 0) {
                 if (gPiecesRemaining != 0) {
                     StartRemoveFromFront(gPiecesRemaining);
@@ -181,7 +181,7 @@ BOOL PieceScene::TryAllowSceneFinish(s32 a) {
                 mState++;
             }
             break;
-        case 6:
+        case PIECE_SCENE_STATE_HIDE_PIECES_UNTIL_STATUS:
             if (gFirstPiece != NULL && gFirstPiece->mIsShown != 0) {
                 if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
                     mTimer = 16;
@@ -206,7 +206,7 @@ BOOL PieceScene::TryAllowSceneFinish(s32 a) {
                 mState++;
             }
             break;
-        case 7:
+        case PIECE_SCENE_STATE_MOVE_PIECES_OFF_UNLESS_TARGET_AMOUNT:
             v2 = gLiveObject != NULL ? gLiveObject->mTargetAmount : 0;
             if (v2 != 0) {
                 return TRUE;
@@ -215,7 +215,7 @@ BOOL PieceScene::TryAllowSceneFinish(s32 a) {
             mTimer = 30;
             mState++;
             break;
-        case 8:
+        case PIECE_SCENE_STATE_TIMER_THEN_FINISH:
             if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
                 return TRUE;
             }
@@ -240,7 +240,7 @@ s32 PieceScene::AdvanceOnExecute() {
                 mEntryBlinkFrames = 0;
             }
 
-        case 2:
+        case PIECE_SCENE_STATE_UNTIL_DEAL_NOT_BUSY:
             gActivePieceCountFixed = mDealSequenceCount * 5 << 12;
             if (mDealSequenceCount == 4) {
                 if (IsAnyPieceBusy() == 0) {
@@ -250,7 +250,7 @@ s32 PieceScene::AdvanceOnExecute() {
             }
             break;
 
-        case 3:
+        case PIECE_SCENE_STATE_MATCH_PAIRS:
             if (IsEveryPieceReady() == 0) {
                 if (gPairMatchFound == 1) {
                     gPairMatchFound = 0;
@@ -262,7 +262,7 @@ s32 PieceScene::AdvanceOnExecute() {
                     mDealer.mUnk_2ea = 0;
                     mDealer.StartDealCycles(2, &mDealSequenceCount);
                     if (gPiecesToStartRemaining == 2) {
-                        mDealer.mMode = 0;
+                        mDealer.mMode = DEALER_MODE_DEAL_END;
                     }
                 } else {
                     targetActiveCount = mDealSequenceCount + 18;
@@ -283,8 +283,8 @@ s32 PieceScene::AdvanceOnExecute() {
                     gPairMatchFound = 1;
                 } else {
                     if (gPiecesRemaining != 0) {
-                        if (mDealer.mMode == 1) {
-                            mDealer.mMode = 0;
+                        if (mDealer.mMode == DEALER_MODE_READY_WAIT) {
+                            mDealer.mMode = DEALER_MODE_DEAL_END;
                         } else if (mDealer.IsReadyInWaitFilePose() != 0) {
                             liveObject = gLiveObject;
                             if (liveObject != NULL) {

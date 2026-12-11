@@ -61,7 +61,7 @@ void EntryCodeMenu::RequestEntryScene(s32 entryIndex) {
     if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
         v1 = TRUE;
     }
-    if (v1 != 0 && gConnectionState != 8) {
+    if (v1 != 0 && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
         v2 = TRUE;
     }
     if (v2 != 0) {

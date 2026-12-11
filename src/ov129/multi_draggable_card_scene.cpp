@@ -207,7 +207,7 @@ void MultiDraggableCardScene::ResetForStartCode(s32 startCode) {
     mDealSequenceCount = 0;
     mDealer.StartShuffleThenDeal(4, gPresentParticipantCount, &mDealSequenceCount);
     mDealer.mUnk_2ea = 1;
-    mDealer.mMode = 2;
+    mDealer.mMode = DEALER_MODE_DEAL_END_SECOND;
     mHandlerFunc = &MultiDraggableCardScene::StartIntroDecks;
     for (s32 i = 0; i < 4; i++) {
         for (s32 j = 0; j < 4; j++) {

@@ -115,7 +115,7 @@ static inline BOOL func_ov127_0209e75c_inline(Dealer *dealer) {
 }
 
 Dealer::Dealer()
-    : mMode(0), mShuffleStartCount(0), mUnk_2ea(0), mLuigiDModelFile(FILE_LUIGI_MODEL_MG_LUIGI_D_NSBMD),
+    : mMode(DEALER_MODE_DEAL_END), mShuffleStartCount(0), mUnk_2ea(0), mLuigiDModelFile(FILE_LUIGI_MODEL_MG_LUIGI_D_NSBMD),
       mCasinoBackModelFile(FILE_CASINO_CASINO_BACK_NSBMD), mLuigiDWaitFile(FILE_LUIGI_MODEL_MG_LUIGI_D_WAIT_NSBCA),
       mLuigiDShuffleStartFile(FILE_LUIGI_MODEL_MG_LUIGI_D_SHUFFLE_START_NSBCA),
       mLuigiDShuffleFile(FILE_LUIGI_MODEL_MG_LUIGI_D_SHUFFLE_NSBCA),
@@ -292,7 +292,7 @@ void Dealer::DrawModelsWithLights() {
 }
 
 void Dealer::EnterReadyState() {
-    if (mMode == 1) {
+    if (mMode == DEALER_MODE_READY_WAIT) {
         mCharacterModel.StartAnimationBlend(mLuigiDDealWaitFile.mData, 0, 0, 0, 0x800, 0);
         if (mIsDealEndSoundStarted == 0) {
             StartSound2(NCS_SE_MGM_L_PROMPT);
@@ -388,7 +388,7 @@ void Dealer::AdvanceDealSequence() {
     }
     if (mCharacterModel.mAnimationResource == GetFileEntryByIndex(mLuigiDDealFile.mData, 0)) {
         if (mCharacterModel.mFrameIndexCounter.DoesStepPassFrame(0) && !(mDealCyclesRemaining-- > 0)) {
-            if (mMode == 0) {
+            if (mMode == DEALER_MODE_DEAL_END) {
                 mCharacterModel.StartAnimationBlend(mLuigiDDealEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
                 if (mIsDealEndSoundStarted != 0) {
                     return;
@@ -397,7 +397,7 @@ void Dealer::AdvanceDealSequence() {
                 mIsDealEndSoundStarted = 1;
                 return;
             }
-            if (mMode == 2) {
+            if (mMode == DEALER_MODE_DEAL_END_SECOND) {
                 mCharacterModel.StartAnimationBlend(mLuigiDDealEnd2File.mData, 0, 0, 0x40000000, 0x800, 0);
                 if (mIsDealEndSoundStarted != 0) {
                     return;
@@ -439,7 +439,7 @@ void Dealer::AdvanceDealCycles() {
     if (mCharacterModel.mAnimationResource == GetFileEntryByIndex(mLuigiDDealFile.mData, 0)) {
         if (mCharacterModel.mFrameIndexCounter.DoesStepPassFrame(0) && !(mDealCyclesRemaining-- > 0)) {
             mDealtCountPtr = NULL;
-            if (mMode == 0) {
+            if (mMode == DEALER_MODE_DEAL_END) {
                 mCharacterModel.StartAnimationBlend(mLuigiDDealEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
                 if (mIsDealEndSoundStarted != 0) {
                     return;
@@ -448,7 +448,7 @@ void Dealer::AdvanceDealCycles() {
                 mIsDealEndSoundStarted = 1;
                 return;
             }
-            if (mMode == 2) {
+            if (mMode == DEALER_MODE_DEAL_END_SECOND) {
                 mCharacterModel.StartAnimationBlend(mLuigiDDealEnd2File.mData, 0, 0, 0x40000000, 0x800, 0);
                 if (mIsDealEndSoundStarted != 0) {
                     return;
@@ -484,7 +484,7 @@ BOOL Dealer::IsDealing() {
 }
 
 void Dealer::StartFail() {
-    if (mMode == 1) {
+    if (mMode == DEALER_MODE_READY_WAIT) {
         mCharacterModel.StartAnimationBlend(mLuigiDDealEndFile.mData, 0, 0, 0x40000000, 0x800, 0);
     } else {
         StartSound2(NCS_SE_MGM_L_LOSE);
@@ -502,7 +502,7 @@ void Dealer::AdvanceFail() {
         return;
     }
     StartSound2(NCS_SE_MGM_L_LOSE);
-    mMode = 0;
+    mMode = DEALER_MODE_DEAL_END;
     mCharacterModel.StartAnimationBlend(mLuigiDLoseFile.mData, 0, 0, 0x40000000, 0x800, 0);
 }
 

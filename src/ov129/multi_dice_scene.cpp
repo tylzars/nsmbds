@@ -351,7 +351,7 @@ void MultiDiceScene::StartDiceArrival() {
     mDiceStartCount = 0;
     mDealer.StartShuffleThenDeal(4, 5, &mDiceStartCount);
     mDealer.mUnk_2ea = 1;
-    mDealer.mMode = 2;
+    mDealer.mMode = DEALER_MODE_DEAL_END_SECOND;
     mTimer = 120;
     mUnk_1f10 = 0;
     mBlinkingValueMask = 0;

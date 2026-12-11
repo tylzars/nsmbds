@@ -286,7 +286,7 @@ void MultiPlayerCardScene::StartArrival() {
     mCardStartsRemaining = 0;
     mDealer.StartShuffleThenDeal(4, 1, &mCardStartsRemaining);
     mDealer.mUnk_2ea = 1;
-    mDealer.mMode = 2;
+    mDealer.mMode = DEALER_MODE_DEAL_END_SECOND;
     mTimer = 120;
     if ((gMainDispcntFlags & 8) != 0) {
         gMainDispcntFlags &= ~12;

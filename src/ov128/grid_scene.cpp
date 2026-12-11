@@ -1406,7 +1406,7 @@ void GridScene::EnableOffsetSteps() {
     mUnk_2548 = 0;
     mOffsetSteps[0].mOffsetY = 0;
     mOffsetSteps[0].mStepFrames = 0;
-    mOffsetSteps[0].mStep = 0;
+    mOffsetSteps[0].mStep = GRID_OFFSET_STEP_NOP;
 }
 
 void GridScene::AdvanceOffsetStep() {
@@ -1422,7 +1422,7 @@ void GridScene::AdvanceLargeOffsetStep(s32 offsetIndex) {
     mOffsetSteps[offsetIndex].mStepFrames++;
     if (mOffsetSteps[offsetIndex].mStepFrames >= 32) {
         mOffsetSteps[offsetIndex].mStepFrames = 0;
-        mOffsetSteps[offsetIndex].mStep = 2;
+        mOffsetSteps[offsetIndex].mStep = GRID_OFFSET_STEP_SMALL_THEN_FINISH;
         return;
     }
     mOffsetSteps[offsetIndex].mOffsetY = gLargeStepOffsets[mOffsetSteps[offsetIndex].mStepFrames >> 3];
@@ -1436,7 +1436,7 @@ void GridScene::AdvanceSmallOffsetStepThenFinish(s32 offsetIndex) {
     mOffsetSteps[offsetIndex].mStepFrames++;
     if (mOffsetSteps[offsetIndex].mStepFrames >= 32) {
         mOffsetSteps[offsetIndex].mStepFrames = 0;
-        mOffsetSteps[offsetIndex].mStep = 0;
+        mOffsetSteps[offsetIndex].mStep = GRID_OFFSET_STEP_NOP;
         SetSubBg0Scroll(0, 0);
         gSubDispcntFlags &= ~1;
         StartSound(NCS_SE_MGM_HERU_HEART);
@@ -1454,7 +1454,7 @@ void GridScene::StartOffsetStepIfStopped() {
     if (mOffsetSteps[0].mStep != 0) {
         return;
     }
-    mOffsetSteps[0].mStep = 1;
+    mOffsetSteps[0].mStep = GRID_OFFSET_STEP_LARGE;
     mOffsetSteps[0].mStepFrames = 0;
     gSubDispcntFlags |= 1;
 }

@@ -93,19 +93,19 @@ u16 CopyMicSamples() {
         copiedCount = (peakIndex = (peakAmplitude = 0));
         DC_InvalidateRange((void *) ((u32) gMicState.mReadPtr & ~31), 32);
         switch (gMicState.mAutoParam.mType) {
-            case 0:
+            case MIC_SAMPLE_TYPE_COPY_BYTES_FIRST:
 
-            case 2:
+            case MIC_SAMPLE_TYPE_COPY_BYTES_SECOND:
                 byteDestination = (s8 *) gMicState.mCopyBuffer;
                 break;
 
-            case 1:
+            case MIC_SAMPLE_TYPE_COPY_HALFWORDS_FIRST:
 
-            case 3:
+            case MIC_SAMPLE_TYPE_COPY_HALFWORDS_SECOND:
 
-            case 4:
+            case MIC_SAMPLE_TYPE_COPY_HALFWORDS_THIRD:
 
-            case 5:
+            case MIC_SAMPLE_TYPE_COPY_HALFWORDS_FOURTH:
                 halfwordDestination = (s16 *) gMicState.mCopyBuffer;
                 sourcePtrAddress = (s16 **) (&data_ov127_020b88d8);
                 break;
@@ -113,20 +113,20 @@ u16 CopyMicSamples() {
 
         while ((u32) gMicState.mReadPtr != lastAddress && copiedCount < gMicState.mCopyCapacity) {
             switch (gMicState.mAutoParam.mType) {
-                case 0:
+                case MIC_SAMPLE_TYPE_COPY_BYTES_FIRST:
 
-                case 2:
+                case MIC_SAMPLE_TYPE_COPY_BYTES_SECOND:
                     *byteDestination = *(data_ov127_020b88d8++);
                     sampleValue = *(byteDestination++);
                     break;
 
-                case 1:
+                case MIC_SAMPLE_TYPE_COPY_HALFWORDS_FIRST:
 
-                case 3:
+                case MIC_SAMPLE_TYPE_COPY_HALFWORDS_SECOND:
 
-                case 4:
+                case MIC_SAMPLE_TYPE_COPY_HALFWORDS_THIRD:
 
-                case 5:
+                case MIC_SAMPLE_TYPE_COPY_HALFWORDS_FOURTH:
                     *halfwordDestination = *((*sourcePtrAddress)++);
                     sampleValue = *(halfwordDestination++);
                     break;

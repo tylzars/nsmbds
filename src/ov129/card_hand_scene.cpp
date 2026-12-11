@@ -593,7 +593,7 @@ void CardHandScene::AdvanceUntilPlayerCycleEnds() {
 void CardHandScene::StartInitialHandOut() {
     mDealer.StartShuffleThenDeal(4, gPresentParticipantCount * 2, &mHandedOutCardCount);
     mDealer.mUnk_2ea = 1;
-    mDealer.mMode = 2;
+    mDealer.mMode = DEALER_MODE_DEAL_END_SECOND;
     mHandlerFunc = &CardHandScene::AdvanceInitialHandOut;
     mHandOutIntroTimer = 120;
     mPlacedCardCount = 0;

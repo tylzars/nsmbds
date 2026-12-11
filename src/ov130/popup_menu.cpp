@@ -85,7 +85,7 @@ u8 PopupMenu::UpdateMenu() {
     if (mState != 0) {
         if (mTransitionState == 0) {
             switch (mState) {
-                case 1:
+                case POPUP_MENU_STATE_MENU_BUTTONS:
                     AdvanceMenuButtons();
                     break;
 
@@ -101,7 +101,7 @@ u8 PopupMenu::UpdateMenu() {
                     }
                     break;
 
-                case 3:
+                case POPUP_MENU_STATE_CONFIRM_END_WIRELESS:
                     AdvanceConfirmEndWirelessOrMenu();
                     break;
 
@@ -109,11 +109,11 @@ u8 PopupMenu::UpdateMenu() {
                     AdvanceOkButtonThenPowerOff();
                     break;
 
-                case 7:
+                case POPUP_MENU_STATE_CONFIRM_RESET_VALUE_TABLE:
                     AdvanceConfirmPrintMessageOrMenu();
                     break;
 
-                case 8:
+                case POPUP_MENU_STATE_CONFIRM_POWER_OFF:
                     AdvanceConfirmToState10OrState0();
                     break;
 
@@ -213,7 +213,7 @@ void PopupMenu::AdvanceConfirmEndWirelessOrMenu() {
         StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
         StopMusic(16);
     } else if (mConfirmButtons[1].TryTakeConfirmPress(mSlotIndex) != 0) {
-        StartStateTimer(1, 20);
+        StartStateTimer(POPUP_MENU_STATE_MENU_BUTTONS, 20);
         StartSound(NCS_SE_SYS_TITLE_BUTTON);
     }
 }
@@ -229,19 +229,19 @@ void PopupMenu::AdvanceOkButtonThenPowerOff() {
 void PopupMenu::AdvanceConfirmPrintMessageOrMenu() {
     if (mConfirmButtons[0].TryTakeConfirmPress(-1) != 0) {
         PrintSubScreenMessage(160);
-        StartStateTimer(10, 120);
+        StartStateTimer(POPUP_MENU_STATE_AFTER_CONFIRM, 120);
         StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
         gSleepFlags |= 16;
         gEndFadeRequestBlocked = 1;
     } else if (mConfirmButtons[1].TryTakeConfirmPress(-1) != 0) {
-        StartStateTimer(1, 20);
+        StartStateTimer(POPUP_MENU_STATE_MENU_BUTTONS, 20);
         StartSound(NCS_SE_SYS_TITLE_BUTTON);
     }
 }
 
 void PopupMenu::AdvanceConfirmToState10OrState0() {
     if (mConfirmButtons[0].TryTakeConfirmPress(-1) != 0) {
-        StartStateTimer(10, 20);
+        StartStateTimer(POPUP_MENU_STATE_AFTER_CONFIRM, 20);
         StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
     } else if (mConfirmButtons[1].TryTakeConfirmPress(-1) != 0) {
         StartStateTimer(0, 20);
@@ -313,9 +313,9 @@ void PopupMenu::EnterMenuState(s32 menuState) {
         case POPUP_MENU_STATE_FORCE_POWER_OFF:
             PM_ForceToPowerOff();
             break;
-        case 10: {
+        case POPUP_MENU_STATE_AFTER_CONFIRM: {
             u8 previousState = mState;
-            if (previousState == 7) {
+            if (previousState == POPUP_MENU_STATE_CONFIRM_RESET_VALUE_TABLE) {
                 PrintSubScreenMessage(159);
                 if (TryResetAndWriteMarkedValueTable() == 0) {
                     ShowTextScreenAndRestoreLcd(167, 0, 1);
@@ -324,12 +324,12 @@ void PopupMenu::EnterMenuState(s32 menuState) {
                 StartStateTimer(0, 60);
                 gSleepFlags &= ~16;
                 gEndFadeRequestBlocked = 0;
-            } else if (previousState == 8) {
+            } else if (previousState == POPUP_MENU_STATE_CONFIRM_POWER_OFF) {
                 PrintSubScreenMessage(157);
                 StartStateTimer(POPUP_MENU_STATE_FORCE_POWER_OFF, 120);
                 StopMusic(30);
             }
-            mState = 10;
+            mState = POPUP_MENU_STATE_AFTER_CONFIRM;
             return;
         }
         case POPUP_MENU_STATE_END_WIRELESS_RESET_AND_REQUEST_TITLE:
@@ -352,7 +352,7 @@ void PopupMenu::SetupStateWidgets(s32 menuState) {
     s32 j;
     s32 k;
     switch (menuState) {
-        case 1:
+        case POPUP_MENU_STATE_MENU_BUTTONS:
             for (i = 0; i < 3; i++) {
                 mMenuButtons[i].mIsAlternateImage = 0;
                 mMenuButtons[i].StartSlideIn(i);
@@ -369,7 +369,7 @@ void PopupMenu::SetupStateWidgets(s32 menuState) {
             mActiveCount = 4;
             PrintMainScreenMessage(154);
             return;
-        case 3:
+        case POPUP_MENU_STATE_CONFIRM_END_WIRELESS:
             PrintSubScreenMessage(156);
             goto L1;
         case POPUP_MENU_STATE_OK_THEN_POWER_OFF:
@@ -377,10 +377,10 @@ void PopupMenu::SetupStateWidgets(s32 menuState) {
             mActiveCount = 1;
             PrintSubScreenMessage(157);
             return;
-        case 7:
+        case POPUP_MENU_STATE_CONFIRM_RESET_VALUE_TABLE:
             PrintSubScreenMessage(158);
             goto L1;
-        case 8:
+        case POPUP_MENU_STATE_CONFIRM_POWER_OFF:
             PrintSubScreenMessage(161);
         case POPUP_MENU_STATE_CHOICE_BUTTONS:
         L1:

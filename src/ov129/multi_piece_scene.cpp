@@ -100,7 +100,7 @@ void MultiPieceScene::ResetForStartCode(s32 startCode) {
     mDealProgress = 0;
     mDealer.mUnk_2ea = 1;
     mDealer.StartShuffleThenDeal(4, 5, &mDealProgress);
-    mDealer.mMode = 1;
+    mDealer.mMode = DEALER_MODE_READY_WAIT;
     mTimer = 0;
     ResetTimersAndEnterDealState();
 }

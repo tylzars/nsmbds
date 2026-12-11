@@ -205,7 +205,7 @@ void PaddleBallScene::AddBall() {
         mBalls[i].mStep = side;
         mBalls[i].mHeightOffsetY = side;
         mBalls[i].mUnk_36 = 255;
-        mBalls[i].mState = 1;
+        mBalls[i].mState = PADDLE_BALL_STATE_MOVE_AND_LAND;
         mBalls[i].mImageGroup = side;
         mBalls[i].mIsBeforeFirstReflect = 1;
         mBalls[i].mUnk_39 = side;
@@ -340,7 +340,7 @@ void PaddleBallScene::StartEndingIfOutOfLives() {
 void PaddleBallScene::AdvanceShowThenMove(s32 ballIndex) {
     mBalls[ballIndex].mIsVisible = 1;
     mBalls[ballIndex].mImageIndex = 0;
-    mBalls[ballIndex].mState = 1;
+    mBalls[ballIndex].mState = PADDLE_BALL_STATE_MOVE_AND_LAND;
 }
 
 void PaddleBallScene::AdvanceMoveAndLand(s32 ballIndex) {
@@ -395,7 +395,7 @@ void PaddleBallScene::AdvanceTimerThenStartRemoval(s32 ballIndex) {
         }
         return;
     }
-    mBalls[ballIndex].mState = 3;
+    mBalls[ballIndex].mState = PADDLE_BALL_STATE_HOLD;
     mBalls[ballIndex].mImageGroup = 3;
     mBalls[ballIndex].mImageIndex = 0;
     mBalls[ballIndex].mImageShownFrames = 0;
@@ -457,7 +457,7 @@ void PaddleBallScene::AdvanceReflectedMoveAndLand(s32 ballIndex) {
         return;
     }
     mBalls[ballIndex].mHeightOffsetY = 0;
-    mBalls[ballIndex].mState = 1;
+    mBalls[ballIndex].mState = PADDLE_BALL_STATE_MOVE_AND_LAND;
     mBalls[ballIndex].mStep = 0;
     mBalls[ballIndex].mUnk_39 = 1;
     mBalls[ballIndex].mUnk_3a = 0;
@@ -481,7 +481,7 @@ void PaddleBallScene::AdvancePosAndHeight(s32 ballIndex) {
     if (mBalls[ballIndex].mIsBeforeFirstReflect != 0) {
         return;
     }
-    if (mBalls[ballIndex].mState != 1) {
+    if (mBalls[ballIndex].mState != PADDLE_BALL_STATE_MOVE_AND_LAND) {
         return;
     }
     s32 absHeightVelocity = mBalls[ballIndex].mHeightVelocity;
@@ -658,7 +658,7 @@ BOOL PaddleBallScene::ReflectOrMissAtPaddles(s32 ballIndex) {
             newHeightVelocity = 7168;
         }
         mBalls[ballIndex].mHeightVelocity = -newHeightVelocity;
-        mBalls[ballIndex].mState = 4;
+        mBalls[ballIndex].mState = PADDLE_BALL_STATE_BY_STEP;
         mBalls[ballIndex].mImageGroup = 0;
         mBalls[ballIndex].mStep = 0;
         if (mPlayerSides[gOwnParticipantIndex] != 0) {
@@ -669,7 +669,7 @@ BOOL PaddleBallScene::ReflectOrMissAtPaddles(s32 ballIndex) {
         return FALSE;
     }
     ReverseHeightVelocity(ballIndex);
-    mBalls[ballIndex].mState = 3;
+    mBalls[ballIndex].mState = PADDLE_BALL_STATE_HOLD;
     mBalls[ballIndex].mImageGroup = 4;
     mBalls[ballIndex].mImageIndex = 0;
     mBalls[ballIndex].mImageShownFrames = 0;

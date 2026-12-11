@@ -774,8 +774,8 @@ void PairScene::AdvanceCardOpen(s32 cardIndex) {
     }
     mCards[cardIndex].mImageShownFrames = 0;
     mCards[cardIndex].mImageIndex++;
-    if (mCards[cardIndex].mImageIndex > 4) {
-        mCards[cardIndex].mImageIndex = 4;
+    if (mCards[cardIndex].mImageIndex > PAIR_CARD_IMAGE_FULLY_OPEN) {
+        mCards[cardIndex].mImageIndex = PAIR_CARD_IMAGE_FULLY_OPEN;
         mCards[cardIndex].mState = PAIR_CARD_STATE_OPENED_IDLE;
     }
 }

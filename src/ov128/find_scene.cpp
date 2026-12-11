@@ -41,6 +41,8 @@
 #define FIND_STATE_ADVANCE_PIECES 2
 // FindRound.mState: advance the result.
 #define FIND_STATE_RESULT 3
+// FindCurtain.mState: move to the center and hold for the timer.
+#define FIND_CURTAIN_STATE_TO_CENTER_TIMED 2
 // FindRound.mPieceState: the piece enters the movement given by the pattern.
 #define FIND_PIECE_STATE_ENTER_MOVEMENT 0
 // FindRound.mPieceState: the piece blinks after a wrong touch.
@@ -80,7 +82,7 @@ const s32 gCurtainStartXs[2] = {-0x40, 0x140};
 u16 gPatternPieceCounts[20] = {4, 16, 48, 80, 100, 48, 80, 100, 100, 8, 80, 80, 100, 80, 100, 90, 100, 110, 90, 110};
 
 static inline BOOL func_ov128_020d5e14_inline() {
-    return gConnectionState != 8 || gConnectionStep == 0;
+    return gConnectionState != CONNECTION_STATE_NOP_HANDLER || gConnectionStep == 0;
 }
 
 Process *CreateFindScene(void) {
@@ -1006,7 +1008,7 @@ void FindScene::AdvanceSecondsRemaining() {
 }
 
 void FindScene::DrawSecondsRemaining() {
-    if (mRound.mState < 2) {
+    if (mRound.mState < FIND_STATE_ADVANCE_PIECES) {
         return;
     }
     DrawMatrixEntryOnUpperAsIs(gOamSourceEntries[3], 128, 16, NULL);
@@ -1062,7 +1064,7 @@ void FindScene::StartCurtainSlide(s32 curtainIndex) {
         roundRemainder -= 5;
     }
     if (roundRemainder != 0) {
-        mCurtains[curtainIndex].mState = 2;
+        mCurtains[curtainIndex].mState = FIND_CURTAIN_STATE_TO_CENTER_TIMED;
         if (curtainIndex != 0) {
             mCurtains[curtainIndex].mVelocityX = -0x7000;
         } else {
