@@ -1,7 +1,7 @@
 #include "autoload_3/data_0208b320.h"
 #include "ov010/code_02108bec.h"
 
-u8 data_0208b320;
+u8 gUnwrittenExecuteGateFlag;
 s32 gSlotCount;
 s32 gSlotMask;
 u8 gHasDeathStarted[4];

@@ -318,7 +318,7 @@ gCourseTables kind:bss addr:0x0208b168
 gRectFirstEntry kind:bss addr:0x0208b1a0
 gRectEntryCount kind:bss addr:0x0208b220
 gRectFirstEntryIndex kind:bss(size=0x80) addr:0x0208b2a0
-data_0208b320 kind:bss(size=0x1) addr:0x0208b320
+gUnwrittenExecuteGateFlag kind:bss(size=0x1) addr:0x0208b320
 gSlotPowers kind:bss addr:0x0208b324
 gHasDeathStarted kind:bss addr:0x0208b328
 gSlotStoredPowers kind:bss addr:0x0208b32c

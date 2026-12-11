@@ -4,7 +4,7 @@
 
 class SlotPlayer;
 
-extern u8 data_0208b320;
+extern u8 gUnwrittenExecuteGateFlag;
 extern s32 gSlotCount;
 extern s32 gSlotMask;
 extern u8 gHasDeathStarted[4];
