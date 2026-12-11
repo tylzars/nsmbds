@@ -60,7 +60,7 @@ BOOL RockingMushroomDrawer::TryLocateTextures(u32 tableIndex) {
     return mStalkBand.TryLocateTextureByIdWrapper(0x53b);
 }
 
-void RockingMushroomDrawer::InitSizes(s32 height, s32 widthIndex, s32 c) {
+void RockingMushroomDrawer::InitSizes(s32 height, s32 widthIndex, s32 unusedValue) {
     mCapDrawer.SetupWithOffsetAndWidthIndex(height >> 1, widthIndex);
     mStalkBand.InitBand(height, 16, 0x20000, 0);
 }

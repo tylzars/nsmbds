@@ -52,7 +52,7 @@ public:
 class StalkBand {
 public:
     void DrawAtAngle(Vector *drawPos, s32 angle);
-    void InitBand(s32 length, u8 b, s32 c, u16 angle);
+    void InitBand(s32 length, u8 halfWidth, s32 textureHeight, u16 angle);
     void RefreshControlPoints(s32 angle);
     BOOL TryLocateTextureByIdWrapper(u32 textureId);
     BOOL TryLocateIKinokoKukiTLTexture();
@@ -73,12 +73,12 @@ public:
 class RockingMushroomDrawer {
 public:
     virtual ~RockingMushroomDrawer();
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *memory) {
+        ::operator delete(memory);
     }
     void SetHeight(s32 height);
     void DrawAtAngle(Vector *drawPos, s32 angle);
-    void InitSizes(s32 height, s32 widthIndex, s32 c);
+    void InitSizes(s32 height, s32 widthIndex, s32 unusedValue);
     BOOL TryLocateTextures(u32 tableIndex);
 
     /* 04 */ AngledCapDrawer mCapDrawer;
@@ -428,7 +428,7 @@ extern u32 gStalkStripTextureCoords[];
 
 class StalkStrip {
 public:
-    void SetStripAndDrawTexturedStrip(Vector *drawPos, u16 b);
+    void SetStripAndDrawTexturedStrip(Vector *drawPos, u16 unusedTiltAngle);
     void RefreshStripPoints(Vector *tipPosition, s32 tiltAngle);
     void ReadTextureParams(s32 a);
 

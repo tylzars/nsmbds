@@ -94,7 +94,7 @@ void StalkStrip::RefreshStripPoints(Vector *tipPosition, s32 tiltAngle) {
     } while (segmentNumber < 9);
 }
 
-void StalkStrip::SetStripAndDrawTexturedStrip(Vector *drawPos, u16 b) {
+void StalkStrip::SetStripAndDrawTexturedStrip(Vector *drawPos, u16 unusedTiltAngle) {
     Vector v1(0x100000, 0x100000, 0x100000);
     gStripPoints = (u16 *) mStripPoints;
     gStripPointCount = 0x12;
