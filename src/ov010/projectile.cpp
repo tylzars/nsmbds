@@ -81,7 +81,7 @@ void ProjectilePool::DrawProjectiles() {
             scale.mY = projectile->mScale.y;
             projectile->mEntryTable.AddCurrentRowMainOamEntries(
                 projectile->mPos.x, projectile->mPos.y + 0x4000,
-                (u8) (projectile->mTileDrawBits | (projectile->mDirection ^ 1)), 0, 3, &scale, 0, &zeroRecord, 0);
+                (projectile->mTileDrawBits | (projectile->mDirection ^ 1)), 0, 3, &scale, 0, &zeroRecord, 0);
         }
         projectile++;
     }
@@ -394,7 +394,7 @@ void SlotColliderCallback(Collider *self, Collider *other) {
         if ((otherOwner->mPendingReactions & REACTIVE_OBJECT_REACTION_PROJECTILE) != 0) {
             return;
         }
-        otherOwner->mContactSide = (u32) (selfOwner->mVelocity.x & 0x80000000) >> 31;
+        otherOwner->mContactSide = (selfOwner->mVelocity.x & 0x80000000) >> 31;
         if (otherOwner->mBehaviorState != REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
             otherOwner->SetOwnerSlot(selfOwner->mOwnerSlot);
         }

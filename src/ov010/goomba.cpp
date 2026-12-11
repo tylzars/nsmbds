@@ -220,7 +220,7 @@ void Goomba::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
 }
 
 BOOL Goomba::TrySetVelocityY(s32 velocityVertical) {
-    if (mIsSetup != 0 && (s32) data_02088b94[2] > 0) {
+    if (mIsSetup != 0 && data_02088b94[2] > 0) {
         if (velocityVertical == 0x3000) {
             mVelocity.y = velocityVertical;
             return TRUE;
@@ -339,7 +339,7 @@ void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
         RequestStomp(other);
         return;
     }
-    u8 contactSide = ((u32) collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
+    u8 contactSide = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
     if (ResolveBlueShellSlideContact(collider, other) != 0) {
         if (mFacing == contactSide) {
             return;
@@ -926,7 +926,7 @@ s32 Goomba::DrawObject() {
         return 1;
     }
     AddMainOamEntriesScrolled(gGoombaDrawEntries[mDrawIndex + imageSetOffset], position.x, position.y, drawFlags, 0, 3,
-                              &drawScale, (u16) rotation.mAngleX, &rotationCenter, 0);
+                              &drawScale, rotation.mAngleX, &rotationCenter, 0);
     if (gWrapLevel == 1) {
         BOOL shifted = FALSE;
         if (position.x < 0x10000) {
@@ -938,7 +938,7 @@ s32 Goomba::DrawObject() {
         }
         if (shifted != 0) {
             AddMainOamEntriesScrolled(gGoombaDrawEntries[mDrawIndex + imageSetOffset], position.x, position.y,
-                                      drawFlags, 0, 3, &drawScale, (u16) rotation.mAngleX, &rotationCenter, 2);
+                                      drawFlags, 0, 3, &drawScale, rotation.mAngleX, &rotationCenter, 2);
         }
     }
     return 1;

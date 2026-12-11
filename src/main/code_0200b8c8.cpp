@@ -1,4 +1,5 @@
 #include "main/code_0200b8c8.h"
+#include "fixed12.h"
 #include "main/code_0200da60.h"
 #include "main/main_oam.h"
 #include "code_01ffc968.h"
@@ -65,14 +66,14 @@ BOOL AddSubOamEntriesWithScaleAndAngle(OamSourceEntry *entries, s32 anchorColumn
             }
             if (flags & 1) {
                 s32 halfW = width / 2;
-                x = -(s32) ((((s64) inverseScaleColumn * (signExtendedColumn + halfW)) + 0x800) >> 12);
+                x = -MUL_FIXED12_ROUNDED(inverseScaleColumn, signExtendedColumn + halfW);
             } else {
                 s32 halfW = width / 2;
                 x = (((s64) inverseScaleColumn * (signExtendedColumn + halfW)) + 0x800) >> 12;
             }
             if (flags & 2) {
                 s32 halfV4 = height / 2;
-                y = -(s32) ((((s64) inverseScaleRow * (entries->mUnk_00s + halfV4)) + 0x800) >> 12);
+                y = -MUL_FIXED12_ROUNDED(inverseScaleRow, entries->mUnk_00s + halfV4);
             } else {
                 s32 halfV4 = height / 2;
                 y = (((s64) inverseScaleRow * (entries->mUnk_00s + halfV4)) + 0x800) >> 12;

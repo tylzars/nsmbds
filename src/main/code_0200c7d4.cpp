@@ -1,4 +1,5 @@
 #include "main/code_0200c7d4.h"
+#include "fixed12.h"
 #include "main/code_0200da60.h"
 #include "main/main_oam.h"
 #include "code_01ffc968.h"
@@ -63,14 +64,14 @@ BOOL AddMainOamEntriesRotatedScaled(OamSourceEntry *sourceEntry, s32 offsetX, s3
             }
             if (flags & 1) {
                 s32 halfW = width / 2;
-                x = -(s32) ((((s64) inverseScale.mX * (entryX + halfW)) + 0x800) >> 12);
+                x = -MUL_FIXED12_ROUNDED(inverseScale.mX, entryX + halfW);
             } else {
                 s32 halfW = width / 2;
                 x = (((s64) inverseScale.mX * (entryX + halfW)) + 0x800) >> 12;
             }
             if (flags & 2) {
                 s32 halfV4 = height / 2;
-                y = -(s32) ((((s64) inverseScale.mY * (sourceEntry->mUnk_00s + halfV4)) + 0x800) >> 12);
+                y = -MUL_FIXED12_ROUNDED(inverseScale.mY, sourceEntry->mUnk_00s + halfV4);
             } else {
                 s32 halfV4 = height / 2;
                 y = (((s64) inverseScale.mY * (sourceEntry->mUnk_00s + halfV4)) + 0x800) >> 12;

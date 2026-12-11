@@ -1,4 +1,5 @@
 #include "main/code_0200a6e4.h"
+#include "fixed12.h"
 #include "main/file_slot.h"
 #include "autoload_3/data_02087660.h"
 #include "autoload_3/course_tables_rect_entries.h"
@@ -29,10 +30,10 @@ BOOL IsBoundsOutsideViewPlain(const Vector *position, const BoundsRect *boundsRe
     s32 py = position->y + boundsRect->mOffsetY;
     Vector halfSize(boundsRect->mHalfWidth, boundsRect->mHalfHeight, 0);
     Vector viewOffset(px - halfSize.x - gViewLeft[slotIndex], -(py + halfSize.y + gViewTop[slotIndex]), 0);
-    if ((u32) (viewOffset.x + halfSize.x * 2) > (u32) (gViewWidth[slotIndex] + halfSize.x * 2)) {
+    if ((viewOffset.x + halfSize.x * 2) > (u32) (gViewWidth[slotIndex] + halfSize.x * 2)) {
         return TRUE;
     }
-    return (u32) (viewOffset.y + halfSize.y * 2) > (u32) (gViewHeight[slotIndex] + halfSize.y * 2);
+    return (viewOffset.y + halfSize.y * 2) > (u32) (gViewHeight[slotIndex] + halfSize.y * 2);
 }
 
 BOOL IsBoundsOutsideViewWrapped(const Vector *position, const BoundsRect *boundsRect, s32 slotIndex) {
@@ -46,24 +47,24 @@ BOOL IsBoundsOutsideViewWrapped(const Vector *position, const BoundsRect *bounds
     x &= gWrapMask;
     x -= gWrapMask + 1;
     insideCount = 0;
-    if ((x - viewLeft + halfSize.x * 2) <= (u32) paddedViewWidth) {
+    if ((x - viewLeft + halfSize.x * 2) <= paddedViewWidth) {
         insideCount++;
     }
     x = x & gWrapMask;
-    if ((x - viewLeft + halfSize.x * 2) <= (u32) paddedViewWidth) {
+    if ((x - viewLeft + halfSize.x * 2) <= paddedViewWidth) {
         insideCount++;
     }
-    if ((x - (viewLeft + (gWrapMask + 1)) + halfSize.x * 2) <= (u32) paddedViewWidth) {
+    if ((x - (viewLeft + (gWrapMask + 1)) + halfSize.x * 2) <= paddedViewWidth) {
         insideCount++;
     }
-    if ((x - (viewLeft - (gWrapMask + 1)) + halfSize.x * 2) <= (u32) paddedViewWidth) {
+    if ((x - (viewLeft - (gWrapMask + 1)) + halfSize.x * 2) <= paddedViewWidth) {
         insideCount++;
     }
     if (insideCount == 0) {
         return TRUE;
     }
     s32 boundsY = position->y + boundsRect->mOffsetY;
-    return (u32) ((boundsRect->mHalfHeight << 1) - (boundsY + boundsRect->mHalfHeight + gViewTop[slotIndex])) >
+    return ((boundsRect->mHalfHeight << 1) - (boundsY + boundsRect->mHalfHeight + gViewTop[slotIndex])) >
            (u32) (gViewHeight[slotIndex] + (boundsRect->mHalfHeight << 1));
 }
 
@@ -112,7 +113,7 @@ BOOL TargetPath::AdvancePath(Vector *pos) {
     s32 offset;
     if (mCallCount < mCallLimit) {
         mCallCount++;
-        offset = (s32) (((s64) (mCallCount * (mCallLimit - mCallCount) << 1 << 11) * mOffsetScale + 0x800) >> 12);
+        offset = MUL_FIXED12_ROUNDED(mCallCount * (mCallLimit - mCallCount) << 1 << 11, mOffsetScale);
         func_020434d8(&pos->x, mTargetPos.x, mSpeedPerCallX);
         pos->y -= mLastOffset;
         func_020434d8(&pos->y, mTargetPos.y, mSpeedPerCallY);
@@ -224,7 +225,7 @@ void SetActionMasksByButtonLayout(u32 buttonLayout, u32 slotIndex) {
 }
 
 u32 ReadInputBufferBits(s32 slotIndex) {
-    u32 inputBits;
+    u16 inputBits;
     u8 inputByte;
     if (slotIndex != 0) {
         return 0;
@@ -237,7 +238,7 @@ u32 ReadInputBufferBits(s32 slotIndex) {
     gInputBytePtr = inputCursor + 1;
     gInputBytesRemaining--;
     gInputBytesRead++;
-    inputBits = (u16) (inputByte & 0xf0);
+    inputBits = inputByte & 0xf0;
     if (inputByte & 1) {
         inputBits |= gSlotActionMasks[0].mRunMask;
     }

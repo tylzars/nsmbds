@@ -50,8 +50,8 @@ u32 TileMapView::ProbeTilePointShape(TilePointRecord *pointRecord) {
     if (attributePageIndex == 0) {
         return 0;
     }
-    attributeValue = gAttributePages[attributePageIndex]
-                                    [(u16) ((((pointRecord->mPointX >> 4) & 15) + (pointRecord->mPointY & 0xf0)))];
+    u16 attributeIndex = ((pointRecord->mPointX >> 4) & 15) + (pointRecord->mPointY & 0xf0);
+    attributeValue = gAttributePages[attributePageIndex][attributeIndex];
     pointRecord->mAttributeValue = attributeValue;
     testMask = pointRecord->mTestMask;
     if ((testMask & TILE_POINT_RECORD_TEST_BOUND_MASK & attributeValue) == 0) {

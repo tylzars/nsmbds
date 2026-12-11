@@ -31,7 +31,7 @@ void RecordAllPairContacts(void) {
     u16 otherCategoryBit;
     u8 category;
     u8 otherCategory;
-    u32 k;
+    u16 k;
     s32 otherCategoryMask;
     collider = gColliderHead;
     if (collider == NULL) {
@@ -64,7 +64,7 @@ void RecordAllPairContacts(void) {
                                 if (secondCategory != 0) {
                                     if ((otherCollider->mParams.mSecondCategoryMask & secondCategoryBit) != 0) {
                                         otherCollider->mContactSecondCategoryBits =
-                                            (u16) (otherCollider->mContactSecondCategoryBits | secondCategoryBit);
+                                            otherCollider->mContactSecondCategoryBits | secondCategoryBit;
                                     } else {
                                         collider->mSecondMismatchBits |= 1;
                                         otherCollider->mSecondMismatchBits |= 2;
@@ -72,8 +72,8 @@ void RecordAllPairContacts(void) {
                                 }
                                 if (otherCollider->mParams.mSecondCategory != 0) {
                                     k = 1 << otherCollider->mParams.mSecondCategory;
-                                    if ((secondCategoryMask & (u16) k) != 0) {
-                                        collider->mContactSecondCategoryBits |= (u16) k;
+                                    if ((secondCategoryMask & k) != 0) {
+                                        collider->mContactSecondCategoryBits |= k;
                                     } else {
                                         otherCollider->mSecondMismatchBits |= 1;
                                         collider->mSecondMismatchBits |= 2;

@@ -18,10 +18,10 @@ void BulgeCurveStrip::RefreshControlPoints() {
     s32 i = mEndAngle >> 4;
     s32 endDistance = mEndDistance;
     s32 cosine;
-    s64 sine = data_02080304[(s32) (i * 2)];
+    s64 sine = data_02080304[(i * 2)];
     cosine = (s64) data_02080304[i * 2 + 1];
     mEndOffset.mX = (s32) ((s64) ((s64) endDistance) * cosine + 0x800 >> 12);
-    mEndOffset.mY = (s32) ((s64) endDistance * sine + 0x800 >> 12);
+    mEndOffset.mY = (endDistance * sine + 0x800 >> 12);
     s32 halfCurveLength = mCurveLength >> 1;
     s32 squaredDifference = (s32) ((s64) halfCurveLength * (s64) halfCurveLength + 0x800 >> 12) -
                             (s32) ((endDistance >> 1) * (s64) (endDistance >> 1) + 0x800 >> 12);

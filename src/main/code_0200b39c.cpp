@@ -124,7 +124,8 @@ void WriteDecimalDigitTiles(OamSourceEntry *entries, OamSourceEntry **digitEntri
                 entries[i + digitCount].mUnk_06 |= 1;
             }
         } else {
-            entryWord = (u16) (entries[i].mUnk_04h & ~0x3ff) | (digitEntries[digit]->mUnk_04h & 0x3ff);
+            entryWord = entries[i].mUnk_04h & ~0x3ff;
+            entryWord |= digitEntries[digit]->mUnk_04h & 0x3ff;
             entries[i].mUnk_06 &= 0xff00;
             entries[i].mUnk_04h = entryWord;
             if (flags & 1) {

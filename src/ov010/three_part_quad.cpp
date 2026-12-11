@@ -32,7 +32,7 @@ static inline void func_ov010_020daf10_inline1(s16 horizontalTextureCoord, s16 v
 
 static inline void func_ov010_020daf10_inline2(s16 horizontal, s16 vertical, s16 depth) {
     reg_G3_VTX_16 = (u16) horizontal | ((u16) vertical << 16);
-    reg_G3_VTX_16 = (u16) depth;
+    reg_G3_VTX_16 = depth;
 }
 
 static inline void func_ov010_020daf10_inline3(s16 horizontal, s16 vertical) {

@@ -139,8 +139,8 @@ BOOL PathFollower::TryStartOnPath(u8 pathId, Vector *position, Vector *velocity,
     mVelocity = velocity;
     mSpeed = speed;
     mPoints = points;
-    mReachedIndex = (s16) startIndex;
-    mTargetIndex = (s16) startIndex;
+    mReachedIndex = startIndex;
+    mTargetIndex = startIndex;
     mDelayTimer = points->mDelay;
     mReversed = reversed;
     mFlags = path->mBits;

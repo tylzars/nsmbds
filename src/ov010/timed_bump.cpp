@@ -125,7 +125,7 @@ s32 TimedBump::TryInitOnCreate() {
         }
     }
     ResetBumpState();
-    SetCurrentFunc(&TimedBump::AdvanceBumpUntilTimerEnds, (u8) mCurrentFuncSlot);
+    SetCurrentFunc(&TimedBump::AdvanceBumpUntilTimerEnds, mCurrentFuncSlot);
     AddTransientToPool(0x16, &mPos, 0, 0, ownerSlot, variant | ((u8) ((initWord >> 20) & 0xf) << 8));
     return 1;
 }

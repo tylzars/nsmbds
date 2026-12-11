@@ -86,12 +86,12 @@ void NinePartQuad::RefreshVertexCoords(s32 centerWidth, s32 centerHeight) {
     mOuterLeftX = -(halfWidth + 0x10000) >> 6;
     mMarginRightX = halfWidth + 0x20000 >> 6;
     mMarginLeftX = -(halfWidth + 0x20000) >> 6;
-    mCenterTopY = (s32) (centerHeight << 15);
-    mCenterBottomY = -((s32) (centerHeight << 15));
-    mOuterTopY = (s32) (centerHeight << 15) + 0x8000;
-    mOuterBottomY = -((s32) (centerHeight << 15) + 0x8000);
-    mMarginTopY = (s32) (centerHeight << 15) + 0x18000;
-    mMarginBottomY = -((s32) (centerHeight << 15) + 0x18000);
+    mCenterTopY = (centerHeight << 15);
+    mCenterBottomY = -((centerHeight << 15));
+    mOuterTopY = (centerHeight << 15) + 0x8000;
+    mOuterBottomY = -((centerHeight << 15) + 0x8000);
+    mMarginTopY = (centerHeight << 15) + 0x18000;
+    mMarginBottomY = -((centerHeight << 15) + 0x18000);
 }
 
 static inline void func_ov010_020f9434_inline1(s16 horizontalTextureCoord, s16 verticalTextureCoord) {
@@ -124,7 +124,7 @@ static inline void func_ov010_020f92ac_inline1(s16 horizontalTextureCoord, s16 v
                                                s16 z) {
     reg_G3_TEXCOORD = horizontalTextureCoord | (verticalTextureCoord << 16);
     reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
-    reg_G3_VTX_16 = (u16) z;
+    reg_G3_VTX_16 = z;
 }
 
 static inline void func_ov010_020f92ac_inline2(s16 horizontalTextureCoord, s16 verticalTextureCoord, s16 x, s16 y) {

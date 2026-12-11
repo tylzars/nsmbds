@@ -196,9 +196,9 @@ BOOL GoalFlag::AdvanceKnockedAway() {
     } else if (step != -1) {
         this->AdvancePositionByAngle();
         if (mFacing != FACING_RIGHT) {
-            mRotation.mAngleZ = (s16) mRotation.mAngleZ - 0x800;
+            mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
         } else {
-            mRotation.mAngleZ = (s16) mRotation.mAngleZ + 0x800;
+            mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
         }
     }
     return TRUE;

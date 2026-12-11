@@ -442,7 +442,7 @@ BOOL KoopaTroopa::AdvanceGroundMove() {
         mTargetVelocity.z = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        if ((s32) data_02088b94[2] > 0) {
+        if (data_02088b94[2] > 0) {
             SetCurrentFunc(GetAdvanceResetDirectionYEntryFromAdvanceGroundMove());
             return TRUE;
         }
@@ -830,7 +830,7 @@ void KoopaTroopa::ResolveEnemyContact(Collider *collider, ReactiveObject *other)
 }
 
 void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other) {
-    u8 contactSide = (u32) (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
+    u8 contactSide = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
     if (GetBlueShellSlideKind(other) == 1) {
         if (func_ov010_020de3a8_inline(&mCurrentFunc, GetAdvanceUntilCounterEndsFromResolveContactWithPlayerFirst()) !=
             0) {

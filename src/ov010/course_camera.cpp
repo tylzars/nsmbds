@@ -154,7 +154,7 @@ void CourseCamera::AdvanceFollowState() {
     offset.x = 0;
     offset.y = 0;
     offset.z = 0x400000;
-    mRotation.mAngleX = (s16) mTiltAngle;
+    mRotation.mAngleX = mTiltAngle;
     mRotation.mAngleY = 0;
     mRotation.mAngleZ = 0;
     WriteRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);

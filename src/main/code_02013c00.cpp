@@ -1,4 +1,5 @@
 #include "main/code_02013c00.h"
+#include "fixed12.h"
 #include "ov011/slot_player_state.h"
 #include "ov010/code_02108bec.h"
 #include "autoload_3/data_0208b6e8.h"
@@ -43,8 +44,8 @@ void ScreenTransition::DrawShapeModel(s32 shapeIndex, s32 *scaleAndLevel, s32 di
     WorldObject *cameraObject = gCameraObject;
     s32 currentSlot;
 
-    scale.x = (s32) (((s64) scaleAndLevel[0] * scaleFactor + 0x800) >> 12);
-    scale.y = (s32) (((s64) scaleAndLevel[1] * scaleFactor + 0x800) >> 12);
+    scale.x = MUL_FIXED12_ROUNDED(scaleAndLevel[0], scaleFactor);
+    scale.y = MUL_FIXED12_ROUNDED(scaleAndLevel[1], scaleFactor);
     scale.z = 0x1000;
     currentSlot = gCurrentSlot;
     h = 0;

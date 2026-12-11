@@ -1,4 +1,5 @@
 #include "main/bounds_outside_view.h"
+#include "fixed12.h"
 #include "autoload_3/course_tables_rect_entries.h"
 #include "main/code_02025a44.h"
 #include "ov000/tile_contact_find.h"
@@ -12,10 +13,8 @@ PlaneVector ComputeRotatedPair(s32 vectorX, s32 vectorY, s16 angle) {
     s32 firstFactor = data_02080304[angleIndex * 2];
     s32 secondFactor = data_02080304[angleIndex * 2 + 1];
 
-    rotated.mX =
-        (s32) (((s64) vectorX * secondFactor + 0x800) >> 12) - (s32) (((s64) vectorY * firstFactor + 0x800) >> 12);
-    rotated.mY =
-        (s32) (((s64) vectorX * firstFactor + 0x800) >> 12) + (s32) (((s64) vectorY * secondFactor + 0x800) >> 12);
+    rotated.mX = MUL_FIXED12_ROUNDED(vectorX, secondFactor) - MUL_FIXED12_ROUNDED(vectorY, firstFactor);
+    rotated.mY = MUL_FIXED12_ROUNDED(vectorX, firstFactor) + MUL_FIXED12_ROUNDED(vectorY, secondFactor);
     return rotated;
 }
 
@@ -79,7 +78,7 @@ BOOL IsBoundsOutsideViewPaddedWrapped(Vector *position, const BoundsRect *bounds
     s32 w = boundsY + o2.y + gViewTop[slotIndex];
     w = -w;
     Vector v(0, w, 0);
-    return (u32) (v.y + o2.y * 2) > (u32) (gViewHeight[slotIndex] + o2.y * 2);
+    return (v.y + o2.y * 2) > (u32) (gViewHeight[slotIndex] + o2.y * 2);
 }
 
 u16 GetBg3EntryScreenIndex(s32 tableIndex) {
@@ -97,11 +96,11 @@ BOOL IsBoundsOutsideViewPadded(Vector *position, const BoundsRect *boundsRect, s
     s32 relY = -(py + o.y + gViewTop[slotIndex]);
     Vector u(relX, relY, 0);
     if (!(gCourseSceneFlags & COURSE_SCENE_FLAG_WRAP_LEVEL_1) && GetBg3EntryScreenIndex(rectId) != 0x27) {
-        if ((u32) (u.x + o.x * 2) > (u32) (gViewWidth[slotIndex] + o.x * 2)) {
+        if ((u.x + o.x * 2) > (u32) (gViewWidth[slotIndex] + o.x * 2)) {
             return TRUE;
         }
     }
-    return (u32) (u.y + o.y * 2) > (u32) (gViewHeight[slotIndex] + o.y * 2);
+    return (u.y + o.y * 2) > (u32) (gViewHeight[slotIndex] + o.y * 2);
 }
 
 BOOL IsBoundsOutsideEverySlotView(Vector *position, const BoundsRect *boundsRect, s32 rectId) {

@@ -628,7 +628,7 @@ void Transient::DrawByInitValue() {
     PlaneVector scale;
     scale.mX = mScale.x;
     scale.mY = mScale.y;
-    AddMainOamEntriesScrolled(gFileTableSlot9Tables8[mInitValue], mPos.x, mPos.y + 0x8000, 0, (u8) mDrawParam, 3,
+    AddMainOamEntriesScrolled(gFileTableSlot9Tables8[mInitValue], mPos.x, mPos.y + 0x8000, 0, mDrawParam, 3,
                               &scale, 0, NULL, 0);
 }
 
@@ -932,7 +932,7 @@ void Transient::SetupFirstParts() {
         partPos.x = partPos.x + 0x6c00;
         if (mDirection == 1) {
             rowIndex = random * 3 >> 15;
-            yRow = gFirstPartVelocityYRows[(s32) rowIndex];
+            yRow = gFirstPartVelocityYRows[rowIndex];
             velocityX = -gFirstPartVelocityXs[3 - i];
             velocityY = yRow[3 - i];
         } else {

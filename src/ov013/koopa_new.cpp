@@ -1784,11 +1784,11 @@ BOOL KoopaNew::AdvanceJump(s32 a) {
         StartJump();
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (funcStep != -1) {
-        if ((u32) mBodyModel.mFrameIndexCounter.mFramePosition < gJumpEndFramePosByKind[mKind]) {
+        if (mBodyModel.mFrameIndexCounter.mFramePosition < gJumpEndFramePosByKind[mKind]) {
             AdvanceVisualsAfterMove();
         }
         UpdateHeadAngleTowardSlotObject();
-        if ((u32) mBodyModel.mFrameIndexCounter.mFramePosition >= gJumpAirFramePosByKind[mKind]) {
+        if (mBodyModel.mFrameIndexCounter.mFramePosition >= gJumpAirFramePosByKind[mKind]) {
             AdvanceVelocityY();
             AdvancePositionByAngle();
             Vector ownPos;
@@ -3524,7 +3524,7 @@ void KoopaNew::SetBodyBoxSmall() {
     }
     mMainCollider.mParams.mOffsetX = 0x8000 - gBodyBoxSmall.mOffsetX;
     mMainCollider.mParams.mOffsetY = gBodyBoxSmall.mOffsetY;
-    mMainCollider.mParams.mHalfWidth = (s32) gBodyBoxSmall.mHalfWidth;
+    mMainCollider.mParams.mHalfWidth = gBodyBoxSmall.mHalfWidth;
     mMainCollider.mParams.mHalfHeight = gBodyBoxSmall.mHalfHeight;
 }
 
@@ -3535,7 +3535,7 @@ void KoopaNew::SetBodyBoxLarge() {
     }
     mMainCollider.mParams.mOffsetX = 0x8000 - gBodyBoxLarge.mOffsetX;
     mMainCollider.mParams.mOffsetY = gBodyBoxLarge.mOffsetY;
-    mMainCollider.mParams.mHalfWidth = (s32) gBodyBoxLarge.mHalfWidth;
+    mMainCollider.mParams.mHalfWidth = gBodyBoxLarge.mHalfWidth;
     mMainCollider.mParams.mHalfHeight = gBodyBoxLarge.mHalfHeight;
 }
 
@@ -3591,7 +3591,7 @@ void KoopaNew::SetThirdBodyBoxSmall() {
     mMainCollider.SetupCollider(this, &gBodyBoxSmall, 0);
     mMainCollider.mParams.mOffsetX = 0xd000 - gBodyBoxSmall.mOffsetX;
     mMainCollider.mParams.mOffsetY = gBodyBoxSmall.mOffsetY;
-    mMainCollider.mParams.mHalfWidth = (s32) gBodyBoxSmall.mHalfWidth + 0x5000;
+    mMainCollider.mParams.mHalfWidth = gBodyBoxSmall.mHalfWidth + 0x5000;
     mMainCollider.mParams.mHalfHeight = gBodyBoxSmall.mHalfHeight;
 }
 
@@ -3599,7 +3599,7 @@ void KoopaNew::SetThirdBodyBoxLarge() {
     mMainCollider.SetupCollider(this, &gBodyBoxSmall, 0);
     mMainCollider.mParams.mOffsetX = 0x12000 - gBodyBoxLarge.mOffsetX;
     mMainCollider.mParams.mOffsetY = gBodyBoxLarge.mOffsetY;
-    mMainCollider.mParams.mHalfWidth = (s32) gBodyBoxLarge.mHalfWidth + 0x9000;
+    mMainCollider.mParams.mHalfWidth = gBodyBoxLarge.mHalfWidth + 0x9000;
     mMainCollider.mParams.mHalfHeight = gBodyBoxLarge.mHalfHeight;
 }
 
@@ -3911,7 +3911,7 @@ void KoopaNew::StartMoveAnimationReversed() {
                            gMoveAnimationReversedSpeedByKind[2]};
     s32 kind = mKind;
     u32 frameCount = mBodyModel.mFrameIndexCounter.GetFrameCount();
-    mBodyModel.StartAnimationBlend(indicesByKind[kind], 10, 0, -paramsByKind[kind], (u16) (frameCount - 1));
+    mBodyModel.StartAnimationBlend(indicesByKind[kind], 10, 0, -paramsByKind[kind], (frameCount - 1));
 }
 
 void KoopaNew::StartCreateObjectNearHeadAnimation() {

@@ -2,6 +2,7 @@
 #include "autoload_2/code_02045760.h"
 #include "code_01ffc968.h"
 #include "main/code_020a0edc.h"
+#include "fixed12.h"
 
 inline Vector::Vector() {}
 
@@ -37,7 +38,7 @@ s32 Vector::ApproachTarget(Vector *target, s32 fraction, s32 maxLength, s32 minL
             y = target->y;
             z = target->z;
         } else {
-            s32 length = (s32) (((s64) distance * fraction + 0x800) >> 12);
+            s32 length = MUL_FIXED12_ROUNDED(distance, fraction);
             offset.MultiplyInPlace(fraction);
             if (length != 0) {
                 if (length > maxLength) {
@@ -66,7 +67,7 @@ s32 PlaneVector::ApproachTarget(PlaneVector *target, s32 fraction, s32 maxLength
             mX = target->mX;
             mY = target->mY;
         } else {
-            s32 length = (s32) (((s64) distance * fraction + 0x800) >> 12);
+            s32 length = MUL_FIXED12_ROUNDED(distance, fraction);
             offset.MultiplyInPlace(fraction);
             if (length != 0) {
                 if (length > maxLength) {

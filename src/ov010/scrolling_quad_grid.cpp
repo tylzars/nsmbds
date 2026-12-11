@@ -461,7 +461,7 @@ void ScrollingQuadGrid::ComputePosX() {
     s32 quadWidth = mQuadWidth;
     s64 tableValue;
     tableValue = (s64) gViewLeft[slotIndex];
-    mPos.x = (s32) (tableValue * mSlotPosScale.mX + 0x800 >> 12);
+    mPos.x = (tableValue * mSlotPosScale.mX + 0x800 >> 12);
     s32 quadSize = quadWidth << 8;
     s32 distance = gViewLeft[slotIndex] - (mPos.x + mQuadOffset.mX);
     if (distance >= quadSize) {
