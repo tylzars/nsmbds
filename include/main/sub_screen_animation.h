@@ -3,11 +3,13 @@
 #include "types.h"
 #include "main/sub_oam.h"
 #include "main/code_02003bf8.h"
+#include "main/second_startup_screen.h"
 
 extern OamSourceEntry gFirstMarkerEntry;
 extern OamSourceEntry gSecondMarkerFirstEntry;
 extern OamSourceEntry gTargetEntry;
 extern OamSourceEntry gSecondMarkerSecondEntry;
 extern OamSourceEntry gTargetAlternateEntries[2];
-extern Unk02039774 gSecondMarkerFrames[2];
-extern Unk02039774 gTargetFrames[8];
+extern EntryTable gAnimationTables[2];
+extern EntryTableRow gSecondMarkerFrames[2];
+extern EntryTableRow gTargetFrames[8];

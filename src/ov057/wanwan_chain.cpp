@@ -159,7 +159,7 @@ void WanwanChain::AdvanceStretchToAnchor(Vector *headPos) {
         previousPos.y = linkPos->y;
         previousPos.z = linkPos->z;
         link->mVelocity.mY = 0;
-        AddVectorInPlace(nextPos, stepVector);
+        nextPos += stepVector;
     }
 }
 
@@ -288,7 +288,7 @@ void WanwanChain::StartFollowTrail(Vector *headPos) {
             SubtractVector(&midPos, *previousPos);
             midPos.x = midPos.x >> 1;
             midPos.y = midPos.y >> 1;
-            AddVectorInPlace(midPos, *previousPos);
+            midPos += *previousPos;
             midPos.y = midPos.y + mTrailOffsetY;
             StoreTrailWrappedAndStepBack(this, i, midPos);
         }

@@ -130,7 +130,7 @@ s32 WorldSelectCamera::AdvanceOnExecute() {
     mRotation.mAngleZ = 0;
     WriteRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     MTX_MultVec43(&rotatedDistance, &gScratchMatrix, &rotatedDistance);
-    AddVectorInPlace(rotatedDistance, a);
+    rotatedDistance += a;
     func_ov008_020ccd7c_inline(&mCamPos, rotatedDistance.x, rotatedDistance.y, rotatedDistance.z);
     LoadOrWriteMatrix44(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 1, NULL);
     LoadOrWriteMatrix44(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 0, &gProjectionMatrix);

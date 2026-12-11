@@ -102,7 +102,7 @@ s32 OrthographicCamera::AdvanceOnExecute() {
     newCamPos.x = newCamPos.x + camTarget.x;
     newCamPos.y = newCamPos.y + camTarget.y;
     newCamPos.z = newCamPos.z + camTarget.z;
-    SetVectorComponents(mCamPos, newCamPos.x, newCamPos.y, newCamPos.z);
+    mCamPos.SetComponents(newCamPos.x, newCamPos.y, newCamPos.z);
     return TRUE;
 }
 

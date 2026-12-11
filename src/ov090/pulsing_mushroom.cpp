@@ -185,7 +185,7 @@ void PulsingMushroom::RefreshLines() {
     lines->SetDistancesAndLength(negatedHalfWidth, halfWidth);
     s32 height = mHeight;
     lines[1].mOffset = PlaneVector(func_ov090_021830a4_inline(extraWidth), height);
-    SetPlaneVectorXY(lines[2].mOffset, negatedHalfWidth, height);
+    lines[2].mOffset.SetXY(negatedHalfWidth, height);
 }
 
 BOOL PulsingMushroom::IsOwnerReactiveObjectInSlideState(LineAttachment *lineAttachment) {

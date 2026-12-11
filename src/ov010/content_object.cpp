@@ -472,7 +472,7 @@ void ContentObject::EndIfCenterInTile() {
             }
             slotIndex++;
         }
-        AddVectorInPlace(centerPos, centerOffset);
+        centerPos += centerOffset;
         CreateEmitters121And122At(centerPos);
         StartSoundId(SE_OBJ_ITEM_DISAPP, &mPos);
         RequestEndAndAdjustEntry(1);

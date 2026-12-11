@@ -153,7 +153,7 @@ void MultiDraggedActor::AdvanceMoveToTouch() {
         if (*(volatile s32 *) &mVelocity.mX != 0 || mVelocity.mY != 0) {
             mPos.mX += mVelocity.mX;
             mPos.mY += mVelocity.mY;
-            s32 velocityLength = ComputeLength(mVelocity);
+            s32 velocityLength = mVelocity.ComputeLength();
             if (velocityLength - 0x200 < 0) {
                 mVelocity.mX = 0;
                 mVelocity.mY = 0;
@@ -167,8 +167,8 @@ void MultiDraggedActor::AdvanceMoveToTouch() {
             PlaneVector dragDelta;
             mPos.mX = (gTouchRecords[mTouchIndex].mX - mTouchOffset.mX) << 12;
             mPos.mY = (gTouchRecords[mTouchIndex].mY - mTouchOffset.mY) << 12;
-            SetPlaneVectorXY(dragDelta, mPos.mX - mPrevPos.mX, mPos.mY - mPrevPos.mY);
-            s32 dragDistance = ComputeLength(dragDelta);
+            dragDelta.SetXY(mPos.mX - mPrevPos.mX, mPos.mY - mPrevPos.mY);
+            s32 dragDistance = dragDelta.ComputeLength();
             if (mIsDragging == 1 && dragDistance >= 0x10000) {
                 if (dragDelta.TryNormalize() != 0) {
                     mPos.mX = mPrevPos.mX;
@@ -290,7 +290,7 @@ void MultiDraggedActor::StartPushedAwayFrom(PlaneVector *otherPosBeforeSeparatio
     }
     mIsPushedThisCall = 1;
     PlaneVector awayDirection = ComputePairDifference(&mPos, &otherPosAfterSeparation->mX);
-    ComputeLength(awayDirection);
+    awayDirection.ComputeLength();
     PlaneVector toOtherDelta(otherPosBeforeSeparation->mX - mPrevPos.mX, otherPosBeforeSeparation->mY - mPrevPos.mY);
     if (awayDirection.TryNormalize() != 0) {
         if (toOtherDelta.TryNormalize() != 0) {
@@ -394,7 +394,7 @@ BOOL MultiDraggedActor::TrySeparateFrom(MultiDraggedActor *otherActor) {
     separation.mX = horizontalDelta;
     separation.mY = verticalDelta;
     if (distanceSquared <= 0x100000) {
-        s32 overlap = 0x10000 - ComputeLength(separation);
+        s32 overlap = 0x10000 - separation.ComputeLength();
         if (separation.TryNormalize() != 0) {
             if (overlap - 16 <= 0) {
                 return FALSE;

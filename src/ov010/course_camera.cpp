@@ -105,7 +105,7 @@ void CourseCamera::AdvanceViewState() {
     s32 alignedLeft = (viewLeft + 0xfff) & -0x1000;
     focusVertical = -(viewHeight + focusVertical);
     Vector focus = ComputeWrappedPosition(alignedLeft, focusVertical, 0);
-    SetVectorComponents(mCamTarget, focus.x, focus.y, focus.z);
+    mCamTarget.SetComponents(focus.x, focus.y, focus.z);
     Vector offset;
     offset.x = 0;
     offset.y = 0;
@@ -113,7 +113,7 @@ void CourseCamera::AdvanceViewState() {
     offset.x = offset.x + focus.x;
     offset.y = offset.y + focus.y;
     offset.z = offset.z + focus.z;
-    SetVectorComponents(mCamPos, offset.x, offset.y, offset.z);
+    mCamPos.SetComponents(offset.x, offset.y, offset.z);
     SetOrthoProjection(viewHeight, 0, 0, viewWidth, gZoom[slot]);
 }
 
@@ -149,7 +149,7 @@ void CourseCamera::AdvanceFollowState() {
         }
     }
     Vector focus = ComputeWrappedPosition(mFocusPos.x, mFocusPos.y, mFocusPos.z);
-    SetVectorComponents(mCamTarget, focus.x, focus.y, focus.z);
+    mCamTarget.SetComponents(focus.x, focus.y, focus.z);
     Vector offset;
     offset.x = 0;
     offset.y = 0;
@@ -163,7 +163,7 @@ void CourseCamera::AdvanceFollowState() {
     offset.x = offset.x + focus.x;
     offset.y = offset.y + focus.y;
     offset.z = offset.z + focus.z;
-    SetVectorComponents(mCamPos, offset.x, offset.y, offset.z);
+    mCamPos.SetComponents(offset.x, offset.y, offset.z);
     s32 halfHeight = (mHalfWidth * 3) / 4;
     s32 halfWidth = mHalfWidth;
     SetOrthoProjection(halfHeight, -halfHeight, -halfWidth, halfWidth, FX_Div(halfWidth, 0x80000));

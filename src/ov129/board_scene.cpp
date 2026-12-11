@@ -52,7 +52,7 @@ void BoardCell::AdvanceMoveAndKindSwitch() {
         mSwitchImage.TryStartFirstImage();
     }
     if (mTargetPos.IsNotEqualTo(&mPos.mX) != 0) {
-        BOOL isCloseEnough = ComputeLength((ComputePairDifference(&mTargetPos, &mPos.mX))) <= 0x2000;
+        BOOL isCloseEnough = (ComputePairDifference(&mTargetPos, &mPos.mX)).ComputeLength() <= 0x2000;
         if (isCloseEnough) {
             mPos.mX = mTargetPos.mX;
             mPos.mY = mTargetPos.mY;

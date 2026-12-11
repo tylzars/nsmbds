@@ -79,11 +79,11 @@ MultiRibbon *TryAllocMultiRibbonFromPoints(TouchPoint *firstPoint, TouchPoint *s
     if (absDirectionX < 1401) {
         return NULL;
     }
-    if (ComputeLength(fullDelta) < 196608) {
+    if (fullDelta.ComputeLength() < 196608) {
         PlaneVector scaledDirection(f.mX, f.mY);
         scaledDirection.mY = ((s64) scaledDirection.mY * 3072 + 0x800) >> 12;
-        f.MultiplyInPlace(FX_Div(98304, ComputeLength(scaledDirection)));
-        PlaneVector firstEnd = ComputeSum(midPoint, &f.mX);
+        f.MultiplyInPlace(FX_Div(98304, scaledDirection.ComputeLength()));
+        PlaneVector firstEnd = midPoint.ComputeSum(&f.mX);
         PlaneVector secondEnd = ComputePairDifference(&midPoint, &f.mX);
         firstPoint->mPosX = firstEnd.mX >> 12;
         firstPoint->mPosY = firstEnd.mY >> 12;
@@ -178,7 +178,7 @@ void DrawMultiRibbons(void) {
     reg_G3_MTX_MODE = 2;
     G3_LoadMtx43(&gViewMatrix);
     Vector lightDirection(0, 0, -4088);
-    RotateYZ(lightDirection, -8192);
+    lightDirection.RotateYZ(-8192);
     reg_G3_LIGHT_VECTOR = (((s16) lightDirection.x >> 3) & 0x3ff) | ((((s16) lightDirection.y >> 3) & 0x3ff) << 10) |
                           ((((s16) lightDirection.z >> 3) & 0x3ff) << 20) | 0x40000000;
     reg_G3_LIGHT_COLOR = 0x40007fff;

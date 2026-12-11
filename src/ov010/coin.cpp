@@ -274,7 +274,7 @@ BOOL Coin::AdvanceStationary() {
                 if (gSurfaceHeights[slot] >= mPos.y) {
                     Vector centerPos(mPos);
                     Vector &centerOffset = mCenterOffset;
-                    AddVectorInPlace(centerPos, centerOffset);
+                    centerPos += centerOffset;
                     centerPos.y += 0x8000;
                     mDefeated = 1;
                     CreateEmitters121And122At(centerPos);
@@ -826,7 +826,7 @@ void Coin::RequestEndOnEvent(ReactiveObject *taker) {
     Vector centerPos(mPos);
     AddScoreAtOffsetUnlessTwoSlots(0, 0, 0x18000, taker->mOwnerSlot);
     TryAddCoin(taker->mOwnerSlot);
-    AddVectorInPlace(centerPos, centerOffset);
+    centerPos += centerOffset;
     StartSoundId(SE_EMY_KAME_KERU, &centerPos);
     RequestEndAndAdjustEntry(1);
 }

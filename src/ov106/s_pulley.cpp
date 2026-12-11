@@ -86,7 +86,7 @@ void SPulley::DrawModelThenFlushAndDrawQuads() {
     reg_G3_MTX_PUSH = 0;
     {
         Vector firstQuadPos;
-        SetVectorComponents(firstQuadPos, posX, posY + 0x4000, posZ - 0x800);
+        firstQuadPos.SetComponents(posX, posY + 0x4000, posZ - 0x800);
         firstQuadPos.x &= -0x1000;
         firstQuadPos.y &= -0x1000;
         mLiftLineQuad.DrawQuadAtPosition(&firstQuadPos, firstQuadSize & -0x1000, 0);
@@ -339,7 +339,7 @@ BOOL SPulley::AdvanceMoveByRiders(s32 funcArgument) {
                                 mScorePos.x = platformPosPtr->x;
                                 mScorePos.y = platformPosPtr->y;
                                 mScorePos.z = platformPosPtr->z;
-                                func_ov128_020c0abc_inline(mScorePos, mPos);
+                                mScorePos -= mPos;
                             }
                             mRiderSlot = slot;
                             break;

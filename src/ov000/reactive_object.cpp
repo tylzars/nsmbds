@@ -2180,7 +2180,7 @@ void ReactiveObject::BurstAndRequestEnd() {
             TryUnlinkObject(slotPlayer, this);
         }
     }
-    AddVectorInPlace(burstPos, centerOffset);
+    burstPos += centerOffset;
     CreateEmitters121And122At(burstPos);
     StartSoundId(SE_EMY_KAME_KERU, &burstPos);
     RequestEndAndAdjustEntry(1);
@@ -3548,8 +3548,8 @@ u32 ReactiveObject::ResolvePlayerContactRecordOverlap(s32 a, u32 skipBits, s32 s
             result |= 2;
         }
     }
-    SetVectorComponents(other->mVelocity, otherVelocity->x, otherVelocity->y, otherVelocity->z);
-    SetVectorComponents(other->mPos, otherPos->x, otherPos->y, otherPos->z);
+    other->mVelocity.SetComponents(otherVelocity->x, otherVelocity->y, otherVelocity->z);
+    other->mPos.SetComponents(otherPos->x, otherPos->y, otherPos->z);
     return result;
 }
 
@@ -4172,7 +4172,7 @@ void ReactiveObject::StartKnockedUpward() {
 }
 
 static inline void AddVectorToPointerInPlace(Vector *position, Vector &offset) {
-    AddVectorInPlace(*position, offset);
+    *position += offset;
 }
 
 void ReactiveObject::RequestEndOnEvent(ReactiveObject *other) {

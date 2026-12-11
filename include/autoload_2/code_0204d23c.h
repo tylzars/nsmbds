@@ -22,6 +22,10 @@ struct ObjectLink {
 // LinkList: first and last link of a doubly linked list; the front insert and the back insert set them.
 struct LinkList {
     ObjectLink *FindLinkByObjectId(s32 objectId);
+    BOOL AddToFront(ObjectLink *link);
+    BOOL AddToBack(ObjectLink *link);
+    BOOL Remove(ObjectLink *link);
+    BOOL AddAfterOrToFront(ObjectLink *link, ObjectLink *anchorLink);
     /* 00 */ ObjectLink *mUnk_00;
     /* 04 */ ObjectLink *mLastLink;
 };
@@ -105,6 +109,7 @@ public:
     void RequestEndUnlessFlying();
     void StartMovingAwayFromAnchor();
     s32 AdvanceListMembership();
+    s32 RunGatedPass(ProcessS32NoArgFn action, ProcessS32NoArgFn gate, ProcessVoidS32ArgFn processResult);
 
     /* 04 */ s32 mId;
     /* 08 */ u32 mCreationParam;
@@ -120,6 +125,13 @@ public:
     /* 58 */ Heap *mHeap;
 };
 
+class EndOnFailedCreateProcess : public Process {
+public:
+    EndOnFailedCreateProcess() {}
+    virtual ~EndOnFailedCreateProcess() {}
+    virtual void ProcessCreateResult(s32 createResult);
+};
+
 typedef s32 (Process::*Unk0204d46cM)();
 
 typedef struct ObjectPassList : public LinkList {
@@ -131,6 +143,8 @@ typedef struct ObjectPassList : public LinkList {
 
 typedef struct ObjectTree {
     ObjectTree(const Unk0204d46cM &handlerFunc);
+    BOOL TryRemoveLeafTreeLink(TreeLink *link);
+    BOOL AddTreeLinkAsLastChildOrRoot(ObjectTreeLink *link, TreeLink *parent);
     ObjectTreeLink *FindNextLinkOfCategory(s32 category, ObjectTreeLink *previous);
     ObjectTreeLink *FindNextLinkOfKind(s32 kind, ObjectTreeLink *previous);
     BOOL RunHandlerOnAllObjects();

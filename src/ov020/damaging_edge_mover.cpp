@@ -171,11 +171,11 @@ void DamagingEdgeMover::UpdateEdgeColliderOffsets() {
         axisVector.mX = mAxisOffset;
         axisVector.mY = 0;
     } else {
-        SetPlaneVectorXY(axisVector, 0, mAxisOffset);
+        axisVector.SetXY(0, mAxisOffset);
     }
     for (s32 colliderIndex = 0; colliderIndex < 3; colliderIndex++) {
         PlaneVector sum;
-        sum = ComputeSum(axisVector, &mEdgeColliderOffsets[colliderIndex].mX);
+        sum = axisVector.ComputeSum(&mEdgeColliderOffsets[colliderIndex].mX);
         s32 horizontal = sum.mX;
         s32 vertical = sum.mY;
         mEdgeColliders[colliderIndex].mParams.mOffsetX = horizontal;
@@ -644,7 +644,7 @@ s32 DamagingEdgeMover::TryInitOnCreate() {
         mTravelLegs[1].mPauseFrameCount = (pauseCodeHigh + 1) << 4;
     }
     const TravelSpeedRow *speedRow = &gDamagingEdgeSpeedRows[(parameter & 0x300) >> 8];
-    SetVectorComponents(mTargetVelocity, 0, -speedRow->mCruiseSpeed, 0);
+    mTargetVelocity.SetComponents(0, -speedRow->mCruiseSpeed, 0);
     if (travel < 0) {
         mTravelLegs[0].mCruiseSpeed = -speedRow->mCruiseSpeed;
         mTravelLegs[0].mSpeedPerFrame = -speedRow->mSpeedPerFrame;

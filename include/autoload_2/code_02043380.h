@@ -10,6 +10,8 @@ struct LinkList;
 struct ObjectTree;
 
 struct TreeLink {
+    TreeLink *ComputeNextLinkAfterSubtree();
+    ObjectTreeLink *ComputeNextLinkDepthFirst();
     /* 00 */ TreeLink *mParent;
     /* 04 */ TreeLink *mFirstChild;
     /* 08 */ TreeLink *mPrevSibling;
@@ -42,14 +44,6 @@ BOOL IsValueBetweenInclusive(s32 value, s32 firstEnd, s32 secondEnd);
 s32 ComputeAbsoluteAngleDifference(s32 angle, s32 otherAngle);
 void ApproachTargetValueByFractionNoMin(s32 *value, s32 target, s32 fraction, s32 maxStep);
 s32 ApproachTargetValueByFraction(s32 *value, s32 target, s32 fraction, s32 maxStep, s32 minStep);
-BOOL AddObjectLinkToFront(LinkList *list, ObjectLink *link);
-BOOL AddObjectLinkToBack(LinkList *list, ObjectLink *link);
-BOOL RemoveObjectLink(LinkList *list, ObjectLink *link);
-BOOL AddObjectLinkAfterOrToFront(LinkList *list, ObjectLink *link, ObjectLink *anchorLink);
-TreeLink *ComputeNextLinkAfterSubtree(TreeLink *link);
-ObjectTreeLink *ComputeNextLinkDepthFirst(TreeLink *link);
-BOOL TryRemoveLeafTreeLink(ObjectTree *tree, TreeLink *link);
-BOOL AddTreeLinkAsLastChildOrRoot(ObjectTree *tree, ObjectTreeLink *link, TreeLink *parent);
 void ClearTreeLinks(TreeLink *link);
 TreeLink *ClearTreeLinksAndReturnLink(TreeLink *link);
 s16 ComputeAngleFromComponents(s32 firstComponent, s32 secondComponent);

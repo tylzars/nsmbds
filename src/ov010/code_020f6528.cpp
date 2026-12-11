@@ -211,7 +211,7 @@ void SegmentChain::UpdateSegmentsAndOffsets() {
     u16 lastAngle = runningAngle >> 12;
     segment->mLength = 0x10000;
     segment->mAngle = lastAngle;
-    SetPlaneVectorXY(mTipOffset, mCarryOffset.x, mCarryOffset.y);
+    mTipOffset.SetXY(mCarryOffset.x, mCarryOffset.y);
     s32 lastTableIndex = (lastAngle >> 4) * 2;
     s16 cosine = data_02080304[lastTableIndex + 1];
     s16 sine = data_02080304[lastTableIndex];

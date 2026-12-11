@@ -212,7 +212,7 @@ BOOL FlyingRandomBlock::AdvanceUsedBlock(s32 funcArg) {
 
 BOOL FlyingRandomBlock::AdvanceWavePosition() {
     s32 waveOffsetY = MUL_FIXED12_ROUNDED(data_02080304[(mWaveAngle >> 4) * 2], 0x10000);
-    AddVectorInPlace(mPosBeforeWave, *&mVelocity);
+    mPosBeforeWave += *&mVelocity;
     mPos.x = mPosBeforeWave.x;
     mPos.y = mPosBeforeWave.y + waveOffsetY;
     mPos.z = mPosBeforeWave.z;
@@ -257,9 +257,9 @@ BOOL FlyingRandomBlock::TryCreateContent(s32 strikeCode) {
     }
     Vector contentPosition;
     if (strikeCode == 0x80000) {
-        SetVectorComponents(contentPosition, mPos.x, mPos.y + 0x3000, mPos.z);
+        contentPosition.SetComponents(mPos.x, mPos.y + 0x3000, mPos.z);
     } else {
-        SetVectorComponents(contentPosition, mPos.x, mPos.y, mPos.z);
+        contentPosition.SetComponents(mPos.x, mPos.y, mPos.z);
     }
     s32 wallSide = FindWallSide();
     mSavedVelocityX = mVelocity.x;
@@ -471,8 +471,7 @@ void ResolveFlyingRandomTopContact(FlyingRandomBlock *flyingRandomBlock, SlotPla
             return;
         case PROCESS_KIND_CONTENT_OBJECT: {
             Vector *slotPlayerPosPtr = &slotPlayer->mPos;
-            SetVectorComponents(slotPlayer->mPos, slotPlayerPosPtr->x, flyingRandomBlock->mPos.y + 0x8000,
-                                slotPlayerPosPtr->z);
+            slotPlayer->mPos.SetComponents(slotPlayerPosPtr->x, flyingRandomBlock->mPos.y + 0x8000, slotPlayerPosPtr->z);
             return;
         }
         default:

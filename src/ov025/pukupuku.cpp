@@ -389,7 +389,7 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
             vectorToSlotObject.z = 0;
             vectorToSlotObject = NormalizeUnlessZero(vectorToSlotObject);
             vectorToSlotObject.MultiplyInPlace(0xc00);
-            SetVectorComponents(mVelocity, vectorToSlotObject.x, vectorToSlotObject.y, 0);
+            mVelocity.SetComponents(vectorToSlotObject.x, vectorToSlotObject.y, 0);
             AdvancePosByVelocity();
             PlaneVector absDistance;
             s32 horizontalDistance = slotObjectPos.x - mPos.x;

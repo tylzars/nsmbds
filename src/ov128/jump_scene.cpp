@@ -247,12 +247,12 @@ void SetupGlobalLights(void) {
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbLightColor(1, 0x7fff);
     Vector light0Vector(0, 0, -4088);
-    RotateYZ(light0Vector, 8192);
-    RotateXZ(light0Vector, 0);
+    light0Vector.RotateYZ(8192);
+    light0Vector.RotateXZ(0);
     NNS_G3dGlbLightVector(0, light0Vector.x, light0Vector.y, light0Vector.z);
     Vector light1Vector(0, 0, -4088);
-    RotateYZ(light1Vector, 8192);
-    RotateXZ(light1Vector, 0);
+    light1Vector.RotateYZ(8192);
+    light1Vector.RotateXZ(0);
     NNS_G3dGlbLightVector(1, light1Vector.x, light1Vector.y, light1Vector.z);
 }
 

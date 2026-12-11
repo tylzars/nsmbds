@@ -345,13 +345,13 @@ s32 MultiJumpScene::AdvanceOnExecute() {
 
 void SetBothGlobalLights(void) {
     Vector firstLightVector(0, 0, -4088);
-    RotateYZ(firstLightVector, 0);
-    RotateXZ(firstLightVector, 12288);
+    firstLightVector.RotateYZ(0);
+    firstLightVector.RotateXZ(12288);
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbLightVector(0, firstLightVector.x, firstLightVector.y, firstLightVector.z);
     Vector secondLightVector(0, 0, -4088);
-    RotateYZ(secondLightVector, 0);
-    RotateXZ(secondLightVector, 12288);
+    secondLightVector.RotateYZ(0);
+    secondLightVector.RotateXZ(12288);
     NNS_G3dGlbLightColor(1, 0x7fff);
     NNS_G3dGlbLightVector(1, secondLightVector.x, secondLightVector.y, secondLightVector.z);
 }

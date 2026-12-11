@@ -235,7 +235,7 @@ void SandWorm::ReactToStomp() {
         AddGaugeValueClamped(mOwnerSlot, 10);
         StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
         Vector emitterPosition(mPos);
-        SetVectorComponents(emitterPosition, mPos.x, mPos.y + 0x4c000, mPos.z);
+        emitterPosition.SetComponents(mPos.x, mPos.y + 0x4c000, mPos.z);
         CreateSecondEmitterAt(0x16, emitterPosition);
         CreateSecondEmitterAt(0x17, emitterPosition);
         CreateSecondEmitterAt(0x18, emitterPosition);
@@ -1260,7 +1260,7 @@ BOOL SandWorm::AdvanceSquash() {
         Vector *pos = &slotPlayer->mPos;
         Vector grabbedPosition(*pos);
         grabbedPosition.y = mAimNodePos.y + 0x6000;
-        SetVectorComponents(slotPlayer->mPos, grabbedPosition.x, grabbedPosition.y, grabbedPosition.z);
+        slotPlayer->mPos.SetComponents(grabbedPosition.x, grabbedPosition.y, grabbedPosition.z);
         if (mPos.y <= mCarryStartPosY - 0x8000) {
             mPos.y = mCarryStartPosY - 0x8000;
         }

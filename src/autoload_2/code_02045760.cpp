@@ -14,8 +14,8 @@ s32 ComputeSquareRoot(u64 value) {
     return ((s32) reg_CP_SQRT_RESULT + 1) >> 1;
 }
 
-PlaneVector ComputeSum(PlaneVector &vector, s32 *addend) {
-    return PlaneVector(vector.mX + addend[0], vector.mY + addend[1]);
+PlaneVector PlaneVector::ComputeSum(s32 *addend) {
+    return PlaneVector(mX + addend[0], mY + addend[1]);
 }
 
 PlaneVector ComputePairDifference(PlaneVector *vector, s32 *subtrahend) {
@@ -31,28 +31,28 @@ void PlaneVector::MultiplyInPlace(s32 factor) {
     mY = MUL_FIXED12_ROUNDED(mY, factor);
 }
 
-PlaneVector ComputeDivided(PlaneVector &vector, s32 denom) {
+PlaneVector PlaneVector::ComputeDivided(s32 denom) {
     s32 resultX;
     s32 resultY;
 
     if (denom == 0) {
-        if (vector.mX > 0) {
+        if (mX > 0) {
             resultX = 0x7fffffff;
-        } else if (vector.mX < 0) {
+        } else if (mX < 0) {
             resultX = 0x80000000;
         } else {
             resultX = 0;
         }
-        if (vector.mY > 0) {
+        if (mY > 0) {
             resultY = 0x7fffffff;
-        } else if (vector.mY < 0) {
+        } else if (mY < 0) {
             resultY = 0x80000000;
         } else {
             resultY = 0;
         }
     } else {
-        resultX = FX_Div(vector.mX, denom);
-        resultY = FX_Div(vector.mY, denom);
+        resultX = FX_Div(mX, denom);
+        resultY = FX_Div(mY, denom);
     }
     return PlaneVector(resultX, resultY);
 }
@@ -71,10 +71,10 @@ BOOL PlaneVector::IsNotEqualTo(s32 *other) {
     return FALSE;
 }
 
-s32 ComputeLength(const PlaneVector &vector) {
+s32 PlaneVector::ComputeLength() const {
     s32 componentY;
-    s32 componentX = vector.mX;
-    componentY = vector.mY;
+    s32 componentX = mX;
+    componentY = mY;
     return ComputeSquareRoot((s64) componentX * componentX + (s64) componentY * componentY);
 }
 
@@ -85,10 +85,10 @@ s32 PlaneVector::ComputeDistanceTo(s32 *other) {
     return ComputeSquareRoot(sumOfSquares);
 }
 
-s64 ComputeLengthSquared(const PlaneVector &vector) {
-    s64 sumOfSquares = (s64) vector.mX * vector.mX;
+s64 PlaneVector::ComputeLengthSquared() const {
+    s64 sumOfSquares = (s64) mX * mX;
 
-    sumOfSquares += (s64) vector.mY * vector.mY;
+    sumOfSquares += (s64) mY * mY;
     return sumOfSquares >> 12;
 }
 
@@ -97,7 +97,7 @@ s32 PlaneVector::ComputeCrossProduct(s32 *other) {
 }
 
 PlaneVector PlaneVector::Normalize() {
-    s32 length = ComputeLength(*this);
+    s32 length = ComputeLength();
 
     mX = FX_Div(mX, length);
     mY = FX_Div(mY, length);
@@ -112,15 +112,15 @@ BOOL PlaneVector::TryNormalize() {
     return TRUE;
 }
 
-void Rotate(PlaneVector &vector, s16 angle) {
+void PlaneVector::Rotate(s16 angle) {
     s32 tableIndex = ((u16) angle >> 4) * 2;
     s32 sine = data_02080304[tableIndex];
     s32 cosine = data_02080304[tableIndex + 1];
-    s32 originalY = vector.mY;
-    s32 originalX = vector.mX;
+    s32 originalY = mY;
+    s32 originalX = mX;
 
-    vector.mX = MUL_FIXED12_ROUNDED(cosine, originalX) - MUL_FIXED12_ROUNDED(sine, originalY);
-    vector.mY = MUL_FIXED12_ROUNDED(sine, originalX) + MUL_FIXED12_ROUNDED(cosine, originalY);
+    mX = MUL_FIXED12_ROUNDED(cosine, originalX) - MUL_FIXED12_ROUNDED(sine, originalY);
+    mY = MUL_FIXED12_ROUNDED(sine, originalX) + MUL_FIXED12_ROUNDED(cosine, originalY);
 }
 
 Vector ComputeVectorSum(const Vector &vector, const Vec3 &addend) {
@@ -170,9 +170,9 @@ Vector Vector::ComputeCrossProduct(const Vec3 &other) {
     return Vector(crossProduct);
 }
 
-Vector SetToCrossProduct(Vector &out, Vec3 *firstVec, Vec3 *secondVec) {
-    VEC_CrossProduct(firstVec, secondVec, &out);
-    return out;
+Vector Vector::SetToCrossProduct(Vec3 *firstVec, Vec3 *secondVec) {
+    VEC_CrossProduct(firstVec, secondVec, this);
+    return *this;
 }
 
 Vector Vector::Normalize() {
@@ -188,7 +188,7 @@ BOOL Vector::TryNormalize() {
     return TRUE;
 }
 
-void RotateYZ(Vector &vector, s32 angle) {
+void Vector::RotateYZ(s32 angle) {
     s32 i;
     s32 sn;
     s32 cs;
@@ -198,13 +198,13 @@ void RotateYZ(Vector &vector, s32 angle) {
     i = (u16) angle >> 4;
     sn = data_02080304[i * 2];
     cs = data_02080304[i * 2 + 1];
-    y = vector.y;
-    z = vector.z;
-    vector.y = MUL_FIXED12_ROUNDED(cs, y) - MUL_FIXED12_ROUNDED(sn, z);
-    vector.z = MUL_FIXED12_ROUNDED(sn, y) + MUL_FIXED12_ROUNDED(cs, z);
+    y = this->y;
+    z = this->z;
+    this->y = MUL_FIXED12_ROUNDED(cs, y) - MUL_FIXED12_ROUNDED(sn, z);
+    this->z = MUL_FIXED12_ROUNDED(sn, y) + MUL_FIXED12_ROUNDED(cs, z);
 }
 
-void RotateXZ(Vector &vector, s32 angle) {
+void Vector::RotateXZ(s32 angle) {
     s32 i;
     s32 sn;
     s32 cs;
@@ -214,10 +214,10 @@ void RotateXZ(Vector &vector, s32 angle) {
     i = (u16) angle >> 4;
     sn = data_02080304[i * 2];
     cs = data_02080304[i * 2 + 1];
-    x = vector.x;
-    z = vector.z;
-    vector.x = MUL_FIXED12_ROUNDED(cs, x) + MUL_FIXED12_ROUNDED(sn, z);
-    vector.z = MUL_FIXED12_ROUNDED(cs, z) - MUL_FIXED12_ROUNDED(sn, x);
+    x = this->x;
+    z = this->z;
+    this->x = MUL_FIXED12_ROUNDED(cs, x) + MUL_FIXED12_ROUNDED(sn, z);
+    this->z = MUL_FIXED12_ROUNDED(cs, z) - MUL_FIXED12_ROUNDED(sn, x);
 }
 
 PlaneVector data_0208b764(0, 0);

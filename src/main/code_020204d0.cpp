@@ -33,9 +33,8 @@ s32 LoadMarioMatTextureParams(void) {
     NNSG3dResMatData *b;
     NNSG3dResMat *a;
     u32 i;
-    u8 *c;
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52c06dc, 1));
-    model = PTR_AT(NNSG3dResMdl, modelSet, *((u32 *) ((u8 *) modelSet + modelSet->mDict.mOfsEntry + 12)));
+    model = GetModelByIndex(modelSet, 0);
     materialTable = GetMaterialTable(model);
     material = GetMaterialByIndex(materialTable, 0);
     SetMatTexPlttBase(0, material->mTexPlttBase);
@@ -46,7 +45,7 @@ s32 LoadMarioMatTextureParams(void) {
     SetMatTexPlttBase(1, material->mTexPlttBase);
     SetMatTexImageParam(1, material->mTexImageParam);
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52a06d9, 1));
-    model = PTR_AT(NNSG3dResMdl, modelSet, *((u32 *) ((u8 *) modelSet + modelSet->mDict.mOfsEntry + 12)));
+    model = GetModelByIndex(modelSet, 0);
     a = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
     materialTable = a;
     material = GetMaterialByIndex(materialTable, 1);
@@ -65,9 +64,8 @@ s32 LoadMarioMatTextureParams(void) {
         SetMatTexImageParam(i + 4, material->mTexImageParam);
     }
 
-    model = PTR_AT(NNSG3dResMdl,
-                   (modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52b06da, 1))),
-                   *((u32 *) ((u8 *) modelSet + modelSet->mDict.mOfsEntry + 12)));
+    model = GetModelByIndex(
+        (modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52b06da, 1))), 0);
     materialTable = GetMaterialTable(model);
     for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
         b = GetMaterialByIndex(materialTable, i);
@@ -82,7 +80,7 @@ s32 LoadMarioMatTextureParams(void) {
     }
 
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52806d7, 1));
-    model = PTR_AT(NNSG3dResMdl, modelSet, *((u32 *) ((u8 *) modelSet + modelSet->mDict.mOfsEntry + 12)));
+    model = GetModelByIndex(modelSet, 0);
     materialTable = GetMaterialTable(model);
     material = GetMaterialByIndex(materialTable, 1);
     SetMatTexPlttBase(4, material->mTexPlttBase);
@@ -101,8 +99,7 @@ s32 LoadMarioMatTextureParams(void) {
     }
 
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52906d8, 1));
-    c = (u8 *) modelSet;
-    model = PTR_AT(NNSG3dResMdl, modelSet, *((u32 *) (c + modelSet->mDict.mOfsEntry + 12)));
+    model = GetModelByIndex(modelSet, 0);
     materialTable = GetMaterialTable(model);
     for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
         material = GetMaterialByIndex(materialTable, i);

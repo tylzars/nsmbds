@@ -48,7 +48,7 @@ s32 Path::ComputeLength() {
             point++;
             segmentVector.mX = (point->mX - startPoint.mX) << 12;
             segmentVector.mY = (point->mY - startPoint.mY) << 12;
-            totalLength += ::ComputeLength(segmentVector);
+            totalLength += segmentVector.ComputeLength();
         }
     }
     return totalLength;
@@ -67,7 +67,7 @@ s32 Path::ComputeLengthToPoint(s32 pointIndex) {
             point++;
             segmentVector.mX = (point->mX - startPoint.mX) << 12;
             segmentVector.mY = (point->mY - startPoint.mY) << 12;
-            totalLength += ::ComputeLength(segmentVector);
+            totalLength += segmentVector.ComputeLength();
         }
     }
     return totalLength;
@@ -84,7 +84,7 @@ s32 Path::ComputeSegmentLength(s32 pointIndex) {
         startPoint.mY = point->mY;
         segmentVector.mX = (point[1].mX - startPoint.mX) << 12;
         segmentVector.mY = (point[1].mY - startPoint.mY) << 12;
-        length += ::ComputeLength(segmentVector);
+        length += segmentVector.ComputeLength();
     }
     return length;
 }
@@ -108,7 +108,7 @@ s32 Path::GetNearestPointIndex(Vector *position) {
             for (i = 0; i < pointCount; i++, point++) {
                 offset.mX = (point->mX << 12) - localPosition.mX;
                 offset.mY = (point->mY << 12) - localPosition.mY;
-                s32 length = ::ComputeLength(offset);
+                s32 length = offset.ComputeLength();
                 if (length < nearestLength) {
                     nearestIndex = i;
                     nearestLength = length;
@@ -228,7 +228,7 @@ BOOL PathFollower::AdvanceAlongPath(s32 *argument) {
                 mDelayTimer--;
                 mFlags |= PATH_FOLLOWER_FLAG_DELAYING;
             } else {
-                AddVectorInPlace(*mPos, *mVelocity);
+                *mPos += *mVelocity;
                 s32 differenceX = mTargetPos.mX - mPos->x;
                 s32 differenceY = mTargetPos.mY - mPos->y;
                 s64 distanceSquared = (s64) differenceX * differenceX;

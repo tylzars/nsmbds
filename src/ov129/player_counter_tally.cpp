@@ -216,10 +216,10 @@ void LiveToken::StartFromFields(PlaneVector *startPos, s16 playerIndex, s16 rema
         toTarget = amountToTarget;
     }
     {
-        PlaneVector direction = ComputeDivided(toTarget, 0x20000);
+        PlaneVector direction = toTarget.ComputeDivided(0x20000);
         mUnk_2c = direction;
     }
-    mSpeedPerCall = FX_Div(ComputeLength(toTarget), 0x20000);
+    mSpeedPerCall = FX_Div(toTarget.ComputeLength(), 0x20000);
 }
 
 void LiveToken::UpdateLiveItem() {

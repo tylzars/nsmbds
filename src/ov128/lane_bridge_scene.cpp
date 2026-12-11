@@ -271,7 +271,7 @@ s32 LaneBridgeScene::AdvanceOnExecute() {
                     if (mParticles[particleIndex].mIsActive != 0) {
                         mParticles[particleIndex].mPos.mX += mParticles[particleIndex].mVelocity.mX;
                         mParticles[particleIndex].mPos.mY += mParticles[particleIndex].mVelocity.mY;
-                        s32 dampedLength = (s64) (ComputeLength(mParticles[particleIndex].mVelocity) * 7 / 8);
+                        s32 dampedLength = (s64) (mParticles[particleIndex].mVelocity.ComputeLength() * 7 / 8);
                         if (mParticles[particleIndex].mVelocity.TryNormalize()) {
                             mParticles[particleIndex].mVelocity.MultiplyInPlace(dampedLength);
                         }
@@ -945,7 +945,7 @@ BOOL LaneBridgeScene::TryStepToken(s32 tokenIndex, s32 direction) {
 BOOL LaneBridgeScene::DoesLineTouchInk(PlaneVector *firstPoint, PlaneVector *secondPoint) {
     mProbeTouchedInk = 0;
     mIsProbingLine = 1;
-    SetPlaneVectorXY(mLastProbePoint, firstPoint->mX, firstPoint->mY);
+    mLastProbePoint.SetXY(firstPoint->mX, firstPoint->mY);
     DrawLine(firstPoint->mX, firstPoint->mY, secondPoint->mX, secondPoint->mY, mLineColor, 1);
     mIsProbingLine = 0;
     return mProbeTouchedInk;

@@ -4005,7 +4005,7 @@ BOOL SlotPlayer::AdvanceEntranceBehindLayer(s32 funcArgument) {
     switch (mActionFuncStep) {
         case 0:
             mActionFuncStep++;
-            SetVectorComponents(mTargetPos, mPos.x, mPos.y + 0x30000, mPos.z);
+            mTargetPos.SetComponents(mPos.x, mPos.y + 0x30000, mPos.z);
             StopAndPlaceBehindLayer();
             BlockActions();
             s32 currentVertical = mPos.y;
@@ -6502,7 +6502,7 @@ void SlotPlayer::StartMoveToFirstPathPoint() {
     PathPoint *point = (PathPoint *) gCourseTables[11] + (path->mFirstPointIndex + mUnk_b60);
     offsetToPoint.mX = (point->mX << 12) - mPos.x;
     offsetToPoint.mY = (-point->mY << 12) - mPos.y;
-    s32 distance = ComputeLength(offsetToPoint) & -0x1000;
+    s32 distance = offsetToPoint.ComputeLength() & -0x1000;
     mUnk_b62 = distance >> 13;
     s32 stepVertical = FX_Div(offsetToPoint.mY, distance) << 1;
     mPathVelocity.mX = FX_Div(offsetToPoint.mX, distance) << 1;
@@ -6535,7 +6535,7 @@ BOOL SlotPlayer::FollowPath(u16 *pointBitsOut) {
         *pointBitsOut = nextPoint->mBits;
         offsetToNext.mX = (nextPoint->mX << 12) - mPos.x;
         offsetToNext.mY = (-nextPoint->mY << 12) - mPos.y;
-        s32 distance = ComputeLength(offsetToNext) & -0x1000;
+        s32 distance = offsetToNext.ComputeLength() & -0x1000;
         mUnk_b62 = distance >> 13;
         s32 stepVertical = FX_Div(offsetToNext.mY, distance) << 1;
         mPathVelocity.mX = FX_Div(offsetToNext.mX, distance) << 1;
@@ -12769,7 +12769,7 @@ void Collider::ResolveSlotObjectContact(Collider *self, Collider *otherCollider)
                           IsSameValueForSlotContact(firstKind, SLOT_PLAYER_KIND_PUSH) ||
                           IsSameValueForSlotContact(secondObject->mKind, SLOT_PLAYER_KIND_PUSH) ||
                           firstMinusSecondSpeed < 0x4c00)) {
-                        SetPlaneVectorXY(knockBackVector, -0x2000, 0x3000);
+                        knockBackVector.SetXY(-0x2000, 0x3000);
                         firstObject->KnockBackOrNudgeHeavy(&knockBackVector);
                         knockBackVector.mX = 0x2000;
                         secondObject->KnockBackOrNudgeHeavy(&knockBackVector);
@@ -12780,7 +12780,7 @@ void Collider::ResolveSlotObjectContact(Collider *self, Collider *otherCollider)
                                  firstMinusSecondSpeed <= 0x1800)) {
                         s32 knockBackSpeed = firstMinusSecondSpeed < 0x3e00 ? 0x1800 : 0x2000;
                         horizontalSpeed = knockBackSpeed;
-                        SetPlaneVectorXY(knockBackVector, -knockBackSpeed, 0x3000);
+                        knockBackVector.SetXY(-knockBackSpeed, 0x3000);
                         firstObject->KnockBackOrNudgeLight(&knockBackVector);
                         knockBackVector.mX = horizontalSpeed;
                         secondObject->KnockBackOrNudgeLight(&knockBackVector);
@@ -12813,7 +12813,7 @@ void Collider::ResolveSlotObjectContact(Collider *self, Collider *otherCollider)
                           IsSameValueForSlotContact(firstKind, SLOT_PLAYER_KIND_PUSH) ||
                           IsSameValueForSlotContact(secondObject->mKind, SLOT_PLAYER_KIND_PUSH) ||
                           secondMinusFirstSpeed < 0x4c00)) {
-                        SetPlaneVectorXY(knockBackVector, 0x2000, 0x3000);
+                        knockBackVector.SetXY(0x2000, 0x3000);
                         firstObject->KnockBackOrNudgeHeavy(&knockBackVector);
                         knockBackVector.mX = -0x2000;
                         secondObject->KnockBackOrNudgeHeavy(&knockBackVector);
@@ -12824,7 +12824,7 @@ void Collider::ResolveSlotObjectContact(Collider *self, Collider *otherCollider)
                                  secondMinusFirstSpeed <= 0x1800)) {
                         s32 knockBackSpeed = secondMinusFirstSpeed < 0x3e00 ? 0x1800 : 0x2000;
                         horizontalSpeed = knockBackSpeed;
-                        SetPlaneVectorXY(knockBackVector, knockBackSpeed, 0x3000);
+                        knockBackVector.SetXY(knockBackSpeed, 0x3000);
                         firstObject->KnockBackOrNudgeLight(&knockBackVector);
                         knockBackVector.mX = -horizontalSpeed;
                         secondObject->KnockBackOrNudgeLight(&knockBackVector);
@@ -14805,7 +14805,7 @@ void SlotPlayer::PlaceAtOffsetFromPointWithAngles(Vector *anchorPoint, s32 first
     s32 cosineY = data_02080304[(angleYBits >> 4) * 2 + 1];
     s32 offsetZ = MUL_FIXED12_ROUNDED(reach, cosineY);
     s32 offsetX = MUL_FIXED12_ROUNDED(reach, sineY);
-    SetVectorComponents(mPos, anchorPoint->x + offsetX, anchorPoint->y + offsetY, anchorPoint->z + offsetZ);
+    mPos.SetComponents(anchorPoint->x + offsetX, anchorPoint->y + offsetY, anchorPoint->z + offsetZ);
 }
 
 BOOL SlotPlayer::TryLaunchFromCarriedState(ReactiveObject *reactiveObject, s32 speed, s32 firstAngle, s16 facingAngle,
@@ -15397,7 +15397,7 @@ void SlotPlayer::RefreshContactFlags(BOOL checkCrushAndDepth) {
                 nodeMatrix.mRows[3].x = 0;
                 MTX_MultVec43(&nodeOffset, &nodeMatrix, &nodeOffset);
                 nodeOffset.MultiplyInPlace(0x249);
-                AddVectorInPlace(emitterPos, nodeOffset);
+                emitterPos += nodeOffset;
                 slotPlayer->mGiantContactEmitterHandle = KeepEmitterWithStopEmitExpireKeeper(
                     slotPlayer->mGiantContactEmitterHandle, 0x85, emitterPos.x, emitterPos.y, emitterPos.z, NULL);
             } else {
@@ -15516,8 +15516,7 @@ void SlotPlayer::RefreshContactFlags(BOOL checkCrushAndDepth) {
                 } else {
                     slotPlayer->mSurfaceFlags |= SLOT_PLAYER_STATE_SURFACE_FLAG_SPEED_NEGATIVE_MOVE;
                 }
-                SetVectorComponents(slotPlayer->mSurfaceVelocity, tileSurfaceVelocity->x, tileSurfaceVelocity->y,
-                                    tileSurfaceVelocity->z);
+                slotPlayer->mSurfaceVelocity.SetComponents(tileSurfaceVelocity->x, tileSurfaceVelocity->y, tileSurfaceVelocity->z);
                 slotPlayer->mSurfaceSpeed = tileSurfaceVelocity->x;
             }
             if (slotPlayer->mMainLineAttachment.GetLineOrFoundLine() != NULL) {
@@ -15564,8 +15563,7 @@ void SlotPlayer::RefreshContactFlags(BOOL checkCrushAndDepth) {
                         slotPlayer->CreateSingleEmitterAtBody();
                     }
                     slotPlayer->AcceptVelocityYUnlessGuided(0);
-                    SetVectorComponents(slotPlayer->mSurfaceVelocity, tileSurfaceVelocity->x, tileSurfaceVelocity->y,
-                                        tileSurfaceVelocity->z);
+                    slotPlayer->mSurfaceVelocity.SetComponents(tileSurfaceVelocity->x, tileSurfaceVelocity->y, tileSurfaceVelocity->z);
                 }
             } else if (slotPlayer->mMainTileContact.GetSlopeContactBit() != 0 || (slotPlayer->mUnk_77c & 0x10) != 0 ||
                        (slotPlayer->mUnk_780 & 0x200000) != 0) {
@@ -15836,7 +15834,7 @@ void SlotPlayer::AdvanceMovement() {
         ApproachSlopeTilt();
         AdvanceVelocity();
         if (!IsSameValueForMovement(mKind, SLOT_PLAYER_KIND_GUIDED)) {
-            AddVectorInPlace(mPos, mSurfaceVelocity);
+            mPos += mSurfaceVelocity;
         }
         if (!IsSameValueForMovement(mPower, SLOT_PLAYER_STATE_POWER_GIANT) && !HasLinkedObjectForMovement(this) &&
             (mUnk_77c & 0x40) != 0) {
@@ -17737,8 +17735,7 @@ void SlotPlayer::CreateEmittersByContactAndSurface() {
             } else if (surfaceDistance < 0x10000) {
                 if (DoesAnimationReachFrame(0) != 0 || DoesAnimationReachFrame(0x13) != 0) {
                     sizeArgument = 0x1800;
-                    SetVectorComponents(emitterPos, mPos.x + (mFacing == FACING_LEFT ? -0x10000 : 0x10000),
-                                        mSurfacePosY, mPos.z + 0x20000);
+                    emitterPos.SetComponents(mPos.x + (mFacing == FACING_LEFT ? -0x10000 : 0x10000), mSurfacePosY, mPos.z + 0x20000);
                     CreateEmitterAt(0x10e, &emitterPos);
                     CreateEmitterAt(0x10f, &emitterPos);
                     CreateEmitterAt(0x113, &emitterPos);
@@ -18309,13 +18306,9 @@ BOOL SlotPlayer::DrawObject() {
     gDrawPosition.x = mPos.x;
     gDrawPosition.y = mPos.y;
     gDrawPosition.z = mPos.z;
-    SetVectorComponents(
-        gDrawModelScale,
-        ComputeFixed12ProductForDraw(ComputeFixed12ProductForDraw(mScale.x, mDrawScaleFactor), mDrawScaleXZFactor),
-        ComputeFixed12ProductForDraw(
+    gDrawModelScale.SetComponents(ComputeFixed12ProductForDraw(ComputeFixed12ProductForDraw(mScale.x, mDrawScaleFactor), mDrawScaleXZFactor), ComputeFixed12ProductForDraw(
             ComputeFixed12ProductForDraw(ComputeFixed12ProductForDraw(mScale.y, mDrawScaleFactor), mDrawScaleYFactor),
-            mScaleYFactor),
-        ComputeFixed12ProductForDraw(ComputeFixed12ProductForDraw(mScale.z, mDrawScaleFactor), mDrawScaleXZFactor));
+            mScaleYFactor), ComputeFixed12ProductForDraw(ComputeFixed12ProductForDraw(mScale.z, mDrawScaleFactor), mDrawScaleXZFactor));
     Rotation drawRotation(mRotation);
     CallWrapPositionFunc(&gDrawPosition, &drawRotation, 1);
     switch (mAnimationIndex) {

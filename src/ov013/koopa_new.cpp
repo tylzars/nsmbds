@@ -3723,7 +3723,7 @@ BOOL KoopaNew::AdvanceNormalState() {
     listedFuncs.mFunc = GetAdvanceUntilFlagFunc();
     if (!func_021388a8_v20_inline((const KoopaNewFnWordsView *) &mCurrentFunc, &listedFuncs) && mEndProgress != 2) {
         Vector focusPos;
-        SetVectorComponents(focusPos, mHeadPos.x, mHeadPos.y - 0x8000, mHeadPos.z);
+        focusPos.SetComponents(mHeadPos.x, mHeadPos.y - 0x8000, mHeadPos.z);
         {
             Vector focusPosCopy = focusPos;
             SetAimPosFromVector(&focusPosCopy);

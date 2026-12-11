@@ -252,9 +252,9 @@ void Dealer::DrawModelsWithLights() {
     s32 boardMaterial;
     s32 slotMaterial;
     s32 e;
-    RotateYZ(mainLight, -0x1000);
-    RotateXZ(mainLight, 0x1000);
-    RotateXZ(secondLight, mLightAngle);
+    mainLight.RotateYZ(-0x1000);
+    mainLight.RotateXZ(0x1000);
+    secondLight.RotateXZ(mLightAngle);
     reg_G3_LIGHT_VECTOR = (((s16) mainLight.x >> 3) & 0x3ff) | ((((s16) mainLight.y >> 3) & 0x3ff) << 10) |
                           ((((s16) mainLight.z >> 3) & 0x3ff) << 20);
     reg_G3_LIGHT_VECTOR = (((s16) secondLight.x >> 3) & 0x3ff) | ((((s16) secondLight.y >> 3) & 0x3ff) << 10) |
@@ -764,9 +764,9 @@ void Camera::RefreshMatrices() {
     Vector sideVector;
     VEC_Subtract(&mCamTarget, &mCamPos, &forwardVector);
     if (forwardVector.TryNormalize()) {
-        SetToCrossProduct(sideVector, &forwardVector, &upDirection);
+        sideVector.SetToCrossProduct(&forwardVector, &upDirection);
         if (sideVector.TryNormalize() != 0) {
-            SetToCrossProduct(upDirection, &sideVector, &forwardVector);
+            upDirection.SetToCrossProduct(&sideVector, &forwardVector);
         } else {
             upDirection.x = 0;
             upDirection.y = 0;

@@ -1526,7 +1526,7 @@ BOOL KoopaJr::AdvanceHurtAfterStomp() {
                 }
                 stomperObject->mMoveSpeed = newMoveSpeed;
                 stomperObject->mVelocity.x = newMoveSpeed;
-                SetVectorComponents(stomperObject->mPos, stomperX, mPos.y + heightOffset, stomperZ);
+                stomperObject->mPos.SetComponents(stomperX, mPos.y + heightOffset, stomperZ);
             }
         }
         if (mHurtTimer != 0) {

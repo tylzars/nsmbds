@@ -142,7 +142,7 @@ void Karon::ReactToGroundPoundDive() {
         slotPlayer->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
     }
     AddScoreAtOffsetUnlessTwoSlots(slotPlayer->mStompChainCount, 0, 0x18000, slotPlayer->mOwnerSlot);
-    AddVectorInPlace(centerPos, centerOffset);
+    centerPos += centerOffset;
     StartSoundId(SE_EMY_KAME_KERU, &centerPos);
     mSavedFuncEntry = mCurrentFuncEntry;
     if (mIsLarge == 0) {

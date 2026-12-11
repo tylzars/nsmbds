@@ -76,13 +76,13 @@ void AdvanceEachObject() {
 
 void WriteLightsAndDrawEachObject() {
     Vector firstLightDirection(0, 0, -4088);
-    RotateYZ(firstLightDirection, -8192);
-    RotateXZ(firstLightDirection, -12288);
+    firstLightDirection.RotateYZ(-8192);
+    firstLightDirection.RotateXZ(-12288);
     reg_G3_LIGHT_VECTOR = ((s16) firstLightDirection.x >> 3 & 0x3ff) |
                           ((s16) firstLightDirection.y >> 3 & 0x3ff) << 10 |
                           ((s16) firstLightDirection.z >> 3 & 0x3ff) << 20;
     Vector secondLightDirection(0, 0, -4088);
-    RotateYZ(secondLightDirection, -8192);
+    secondLightDirection.RotateYZ(-8192);
     reg_G3_LIGHT_VECTOR = ((s16) secondLightDirection.x >> 3 & 0x3ff) |
                           ((s16) secondLightDirection.y >> 3 & 0x3ff) << 10 |
                           ((s16) secondLightDirection.z >> 3 & 0x3ff) << 20 | 0x40000000;
@@ -440,7 +440,7 @@ void MultiRibbonCharacter::StartImpulseMove() {
         Vector impulse = contactVector.ComputeMultiplied(
             (s32) (((s64) mLaunchSpeedY * FX_Div(crossHalfLength, crossHalfLength + crossOffsetMagnitude) + 0x800) >>
                    12));
-        AddVectorInPlace(mVelocity, impulse);
+        mVelocity += impulse;
     }
     s32 clampedVelocityX = mVelocity.x;
     if (clampedVelocityX < -10240) {
@@ -551,7 +551,7 @@ void MultiRibbonCharacter::StartImpulseMoveWithEmitters() {
     {
         Vector impulse = contactVector.ComputeMultiplied(
             (s32) (((s64) mMaxSpeedY * FX_Div(crossHalfLength, crossHalfLength + crossOffsetMagnitude) + 0x800) >> 12));
-        AddVectorInPlace(mVelocity, impulse);
+        mVelocity += impulse;
     }
     s32 clampedVelocityX = mVelocity.x;
     if (clampedVelocityX < -10240) {
@@ -773,7 +773,7 @@ void MultiRibbonCharacter::AdvanceVelocityAndPosition() {
     } else {
         mRotation.mAngleZ = -32768;
     }
-    AddVectorInPlace(mPos, mVelocity);
+    mPos += mVelocity;
 }
 
 void MultiRibbonCharacter::AdvanceHandlerAndMove() {

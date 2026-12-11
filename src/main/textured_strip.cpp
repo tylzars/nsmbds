@@ -8,6 +8,8 @@
 #include "code_02061d7c.h"
 #include "code_0204430c.h"
 #include "code_01ff9010.h"
+#include "code_02055adc.h"
+#include "code_0205a050.h"
 #include "code_01ffb720.h"
 
 void DrawTexturedStrip(Vector *translationSource) {
@@ -94,16 +96,16 @@ void SetNodeTranslationAndRotateZ(NNSG3dRS *renderState) {
     NNSG3dJntAnmResult *nodeAnimResult;
     u8 *userData;
     MtxFx43 rotationMatrix;
-    u8 *dict = (u8 *) renderState->mResNodeInfo;
+    NNSG3dResDict *dict = renderState->mResNodeInfo;
 
     if ((renderState->mFlag & 0x10) != 0) {
         nodeIndex = renderState->mCurrentNodeDesc;
     } else {
         nodeIndex = -1;
     }
-    u16 tableOffset = *(u16 *) (dict + 6);
-    u16 entrySize = *(u16 *) (dict + tableOffset);
-    nodeRecord = (u16 *) (dict + *(s32 *) (dict + tableOffset + entrySize * nodeIndex + 4));
+    NNSG3dResDictEntryHeader *entryHeader = PTR_AT(NNSG3dResDictEntryHeader, dict, dict->mOfsEntry);
+    nodeRecord =
+        PTR_AT(u16, dict, PTR_AT(NNSG3dResDictEntryHeader, entryHeader, entryHeader->mSizeUnit * nodeIndex)->mUnk_04);
     nodeAnimResult = renderState->mJntAnmResult;
     if (nodeIndex != 1) {
         if ((*nodeRecord & 1) == 0) {

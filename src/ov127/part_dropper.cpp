@@ -63,8 +63,8 @@ void PartDropper::AdvanceHandlerAndFallingParts() {
 void PartDropper::DrawModelAndFallingParts() {
     s32 i;
     Vector lightDirection(0, 0, -0xff8);
-    RotateYZ(lightDirection, 0);
-    RotateXZ(lightDirection, 0x600);
+    lightDirection.RotateYZ(0);
+    lightDirection.RotateXZ(0x600);
     NNS_G3dGlbLightVector(0, lightDirection.x, lightDirection.y, lightDirection.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dMdlSetMdlDiffAll(mModel.mModelResource, 0x2bff);
@@ -167,7 +167,7 @@ void FallingPart::StartFall(Vector startPos, Vector startVelocity) {
     mUpAxis.x = upDirection.x;
     mUpAxis.y = upDirection.y;
     mUpAxis.z = upDirection.z;
-    RotateYZ(mUpAxis, (s16) AdvanceRandomAndSetCaller());
+    mUpAxis.RotateYZ((s16) AdvanceRandomAndSetCaller());
     mRotation = gInitialQuaternion;
     WriteQuaternionBetweenVectors(&mRotation, &upDirection, &mUpAxis);
     mIsActive = 1;

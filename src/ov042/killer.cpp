@@ -116,7 +116,7 @@ void Killer::RequestEndOnEvent(ReactiveObject *touchingObject) {
             playerPtr->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
         }
         AddStompChainScoreAtOffset(playerPtr->mStompChainCount, 0, 0x18000, playerPtr->mOwnerSlot);
-        AddVectorInPlace(burstPosition, centerOffset);
+        burstPosition += centerOffset;
         burstPosition.y = burstPosition.y + 0x4000;
         if (mIsSmall != 0) {
             CreateEmitters121And122At(burstPosition);

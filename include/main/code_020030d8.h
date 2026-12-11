@@ -14,7 +14,16 @@ public:
     BOOL IsEqualTo(s32 *other);
     void MultiplyInPlace(s32 factor);
     PlaneVector ComputeMultiplied(s32 factor);
+    PlaneVector ComputeDivided(s32 denom);
+    PlaneVector ComputeSum(s32 *addend);
+    s32 ComputeLength() const;
+    s64 ComputeLengthSquared() const;
+    void Rotate(s16 angle);
     PlaneVector() {}
+    void SetXY(s32 x, s32 y) {
+        mX = x;
+        mY = y;
+    }
     PlaneVector(s32 x, s32 y) {
         mX = x;
         mY = y;
@@ -36,13 +45,3 @@ void StartContactCounterRemoveToken(PlaneVector &pos, s16 playerIndex);
 void StartContactCounterAddToken(PlaneVector &pos, s16 playerIndex);
 void StartCounterAddToken(PlaneVector &pos, s16 playerIndex, s16 amount);
 void StartFallOutMarker(PlaneVector &startPos, s16 markerIndex);
-void Rotate(PlaneVector &vector, s16 angle);
-s64 ComputeLengthSquared(const PlaneVector &vector);
-s32 ComputeLength(const PlaneVector &vector);
-PlaneVector ComputeDivided(PlaneVector &vector, s32 denom);
-PlaneVector ComputeSum(PlaneVector &vector, s32 *addend);
-
-inline void SetPlaneVectorXY(PlaneVector &vector, s32 x, s32 y) {
-    vector.mX = x;
-    vector.mY = y;
-}

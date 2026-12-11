@@ -8,13 +8,13 @@
 #pragma define_section ITCM ".text" ".bss" abs32 RWX
 #pragma section ITCM begin
 
-s32 RunGatedPass(Process *process, ProcessS32NoArgFn second, ProcessS32NoArgFn first, ProcessVoidS32ArgFn apply) {
+s32 Process::RunGatedPass(ProcessS32NoArgFn action, ProcessS32NoArgFn gate, ProcessVoidS32ArgFn processResult) {
     s32 value;
     s32 state;
 
-    value = (process->*first)();
+    value = (this->*gate)();
     if (value != 0) {
-        value = (process->*second)();
+        value = (this->*action)();
         if (value == -1) {
             state = 3;
         } else if (value == 1) {
@@ -25,7 +25,7 @@ s32 RunGatedPass(Process *process, ProcessS32NoArgFn second, ProcessS32NoArgFn f
     } else {
         state = 0;
     }
-    (process->*apply)(state);
+    (this->*processResult)(state);
     return value;
 }
 
@@ -94,12 +94,12 @@ s32 Process::AdvanceListMembership() {
         default:
             mEndRequested = 0;
             if (IsInExecuteList(mLifecycleState)) {
-                RemoveObjectLink(&gExecuteList, &mLinks.mFirstPriorityLink);
-                RemoveObjectLink(&gDrawList, &mLinks.mSecondPriorityLink);
+                gExecuteList.Remove(&mLinks.mFirstPriorityLink);
+                gDrawList.Remove(&mLinks.mSecondPriorityLink);
             } else {
-                RemoveObjectLink(&gCreateList, &mLinks.mFirstPriorityLink);
+                gCreateList.Remove(&mLinks.mFirstPriorityLink);
             }
-            AddObjectLinkToFront(&gDeleteList, &mLinks.mFirstPriorityLink);
+            gDeleteList.AddToFront(&mLinks.mFirstPriorityLink);
             mLifecycleState = 2;
             childLinks = (ObjectLinks *) mLinks.mFirstChild;
             if (childLinks != NULL) {
@@ -130,14 +130,14 @@ s32 Process::AdvanceListMembership() {
             if (mLifecycleState == 1 ? TRUE : FALSE) {
                 changedA = HasPriorityChanged(&mLinks.mFirstPriorityLink);
                 if (changedA) {
-                    RemoveObjectLink(&gExecuteList, &mLinks.mFirstPriorityLink);
+                    gExecuteList.Remove(&mLinks.mFirstPriorityLink);
                     listA = &mLinks.mFirstPriorityLink;
                     listA->mListPriority = listA->mNextPriority;
                     gExecuteList.InsertByPriority(&mLinks.mFirstPriorityLink);
                 }
                 changedB = HasPriorityChanged(&mLinks.mSecondPriorityLink);
                 if (changedB) {
-                    RemoveObjectLink(&gDrawList, &mLinks.mSecondPriorityLink);
+                    gDrawList.Remove(&mLinks.mSecondPriorityLink);
                     listB = &mLinks.mSecondPriorityLink;
                     listB->mListPriority = listB->mNextPriority;
                     gDrawList.InsertByPriority(&mLinks.mSecondPriorityLink);
@@ -145,7 +145,7 @@ s32 Process::AdvanceListMembership() {
             } else if (!(IsInDeleteList(mLifecycleState))) {
                 if (mQueuePending != 0) {
                     mQueuePending = 0;
-                    AddObjectLinkToBack(&gCreateList, &mLinks.mFirstPriorityLink);
+                    gCreateList.AddToBack(&mLinks.mFirstPriorityLink);
                 } else if (mJoinPending != 0) {
                     mJoinPending = 0;
                     gExecuteList.InsertByPriority(&mLinks.mFirstPriorityLink);
@@ -160,13 +160,13 @@ s32 Process::AdvanceListMembership() {
 }
 
 s32 Process::RunExecutePass() {
-    return RunGatedPass(this, *(ProcessS32NoArgFn *) gAdvanceOnExecuteMethod,
+    return RunGatedPass(*(ProcessS32NoArgFn *) gAdvanceOnExecuteMethod,
                         *(ProcessS32NoArgFn *) gTryPassExecuteGateMethod,
                         *(ProcessVoidS32ArgFn *) gProcessExecuteResultMethod);
 }
 
 s32 Process::RunDrawPass() {
-    return RunGatedPass(this, *(ProcessS32NoArgFn *) gDrawObjectMethod, *(ProcessS32NoArgFn *) gTryPassDrawGateMethod,
+    return RunGatedPass(*(ProcessS32NoArgFn *) gDrawObjectMethod, *(ProcessS32NoArgFn *) gTryPassDrawGateMethod,
                         *(ProcessVoidS32ArgFn *) gProcessDrawResultMethod);
 }
 

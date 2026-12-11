@@ -106,7 +106,7 @@ u16 Keronpa::RefreshAimAngle() {
 }
 
 void Keronpa::UpdateChaseVelocity() {
-    AddVectorInPlace(mPos, *&mVelocity);
+    mPos += *&mVelocity;
     u16 angle = RefreshAimAngle();
     Vector *prevPos = &mPrevPos;
     mPos.x = prevPos->x;

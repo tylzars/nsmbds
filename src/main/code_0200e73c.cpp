@@ -16,6 +16,19 @@
 #include "code_02065a28.h"
 #include "code_02066e98.h"
 
+static inline BOOL IsConnectionStateActiveNotState8(void) {
+    BOOL isConnectionStateActiveNotState8 = FALSE;
+    BOOL isStateNotZeroOrNine = FALSE;
+
+    if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
+        isStateNotZeroOrNine = TRUE;
+    }
+    if (isStateNotZeroOrNine && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
+        isConnectionStateActiveNotState8 = TRUE;
+    }
+    return isConnectionStateActiveNotState8;
+}
+
 u8 gParentId[6] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
 void *gLinkLevelTiles[4][2] = {{gLinkLevel0Tiles0, gLinkLevel0Tiles1},
                                {gLinkLevel1Tiles0, gLinkLevel1Tiles1},
@@ -156,17 +169,8 @@ void DeleteMessageThread(void) {
 
 s32 RunOrQueueCallbackWithStage(void (*callbackFunction)(s32), s32 callbackArgument, s32 timeLimit, u32 stage) {
     s32 entryIndex;
-    BOOL isStateNotZeroEightOrNine = FALSE;
-    BOOL isStateNotZeroOrNine = FALSE;
-
-    if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
-        isStateNotZeroOrNine = TRUE;
-    }
-    if (isStateNotZeroOrNine && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
-        isStateNotZeroEightOrNine = TRUE;
-    }
-
-    if (!isStateNotZeroEightOrNine) {
+    BOOL isConnectionStateActiveNotState8 = IsConnectionStateActiveNotState8();
+    if (!isConnectionStateActiveNotState8) {
         callbackFunction(callbackArgument);
         return 1;
     }
@@ -189,17 +193,8 @@ BOOL IsQueuedCallbackDone(s32 entryIndex) {
 }
 
 void RequestStageUnlessInStage2(u32 stage) {
-    BOOL isStateNotZeroEightOrNine = FALSE;
-    BOOL isStateNotZeroOrNine = FALSE;
-
-    if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
-        isStateNotZeroOrNine = TRUE;
-    }
-    if (isStateNotZeroOrNine && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
-        isStateNotZeroEightOrNine = TRUE;
-    }
-
-    if (!isStateNotZeroEightOrNine) {
+    BOOL isConnectionStateActiveNotState8 = IsConnectionStateActiveNotState8();
+    if (!isConnectionStateActiveNotState8) {
         return;
     }
     if (gCurrentStage == 2) {
@@ -286,17 +281,8 @@ u32 ComputeParentGgid(void) {
 }
 
 SharedRecord *FindParticipantRecordOrOwn(u32 participantIndex) {
-    BOOL isStateNotZeroEightOrNine = FALSE;
-    BOOL isStateNotZeroOrNine = FALSE;
-
-    if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
-        isStateNotZeroOrNine = TRUE;
-    }
-    if (isStateNotZeroOrNine && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
-        isStateNotZeroEightOrNine = TRUE;
-    }
-
-    if (isStateNotZeroEightOrNine) {
+    BOOL isConnectionStateActiveNotState8 = IsConnectionStateActiveNotState8();
+    if (isConnectionStateActiveNotState8) {
         SharedRecord *participantRecord = (SharedRecord *) FindParticipantRecord((u16) participantIndex);
         if (participantRecord) {
             return participantRecord;
@@ -379,17 +365,8 @@ void UploadObjTilePair(void *vramBase, const void *firstTile, const void *second
 }
 
 void UploadObjPltt(u32 a, u32 paletteIndex, u32 isSubDisplay) {
-    BOOL isStateNotZeroEightOrNine = FALSE;
-    BOOL isStateNotZeroOrNine = FALSE;
-
-    if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
-        isStateNotZeroOrNine = TRUE;
-    }
-    if (isStateNotZeroOrNine && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
-        isStateNotZeroEightOrNine = TRUE;
-    }
-
-    if (!isStateNotZeroEightOrNine && !IsWirelessEnabled()) {
+    BOOL isConnectionStateActiveNotState8 = IsConnectionStateActiveNotState8();
+    if (!isConnectionStateActiveNotState8 && !IsWirelessEnabled()) {
         return;
     }
     if (isSubDisplay != 0) {
@@ -405,15 +382,8 @@ void DrawLinkLevelTiles(u32 tileIndex, u32 paletteIndex, u8 isSubDisplay) {
     if (!(gConnectionInitBits & 2)) {
         return;
     }
-    BOOL isStateNotZeroEightOrNine = FALSE;
-    BOOL isStateNotZeroOrNine = FALSE;
-    if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
-        isStateNotZeroOrNine = TRUE;
-    }
-    if (isStateNotZeroOrNine && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
-        isStateNotZeroEightOrNine = TRUE;
-    }
-    if (!isStateNotZeroEightOrNine && !IsWirelessEnabled()) {
+    BOOL isConnectionStateActiveNotState8 = IsConnectionStateActiveNotState8();
+    if (!isConnectionStateActiveNotState8 && !IsWirelessEnabled()) {
         return;
     }
     linkLevel = GetLinkLevel();

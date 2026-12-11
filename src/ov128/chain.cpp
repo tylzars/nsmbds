@@ -547,15 +547,15 @@ void Chain::InitAtAlternatingSide(s32 chainIndex) {
     for (s32 i = 1; i < 5; i++) {
         s32 j = i - 1;
         PlaneVector segmentOffset(0, (16 + i * 2) << 12);
-        Rotate(segmentOffset, (mSegmentAngle[j] + 8192));
+        segmentOffset.Rotate((mSegmentAngle[j] + 8192));
         mSegmentAngle[i] = mSegmentAngle[j] + 8192;
-        CopyPlaneVector(&mSegmentPos[i], ComputeSum(mSegmentPos[j], &segmentOffset.mX));
+        CopyPlaneVector(&mSegmentPos[i], mSegmentPos[j].ComputeSum(&segmentOffset.mX));
     }
     RefreshSegmentsFromAnchor();
     PlaneVector firstSegmentOffset(0, -65536);
     mSegmentAngle[0] = mTargetAngle - 8192;
-    Rotate(firstSegmentOffset, mSegmentAngle[0]);
-    CopyPlaneVector(&mSegmentPos[0], ComputeSum(mSegmentPos[1], &firstSegmentOffset.mX));
+    firstSegmentOffset.Rotate(mSegmentAngle[0]);
+    CopyPlaneVector(&mSegmentPos[0], mSegmentPos[1].ComputeSum(&firstSegmentOffset.mX));
     mHandlerFunc = GetAdvanceHeadAngleToTargetAngleFromInitAtAlternatingSide();
     mMoveHandlerFunc = mHandlerFunc;
 }
@@ -748,14 +748,15 @@ void Chain::RefreshSegmentsFromAnchor() {
                 y = previousAngle + 8192;
             }
             mSegmentAngle[i] = y;
-            Rotate(segmentOffset, x - (y - mSegmentAngle[i]));
+            segmentOffset.Rotate(x - (y - mSegmentAngle[i]));
         }
-        CopyPlaneVector(&mSegmentPos[i], ComputeSum(*(&mSegmentPos[0] + j), &segmentOffset.mX));
+        CopyPlaneVector(&mSegmentPos[i], (*(&mSegmentPos[0] + j)).ComputeSum(&segmentOffset.mX));
     }
     PlaneVector firstSegmentOffset(0, -65536);
     mSegmentAngle[0] = mSegmentAngle[1] + (((mSegmentAngle[1] - mSegmentAngle[2]) << 14) >> 16);
-    Rotate(firstSegmentOffset, mSegmentAngle[0]);
-    CopyPlaneVector(&mSegmentPos[0], ComputeSum(*((PlaneVector *) &mSegmentPos[0] + 1), &firstSegmentOffset.mX));
+    firstSegmentOffset.Rotate(mSegmentAngle[0]);
+    CopyPlaneVector(&mSegmentPos[0],
+                               (*((PlaneVector *) &mSegmentPos[0] + 1)).ComputeSum(&firstSegmentOffset.mX));
 }
 
 void Chain::RefreshSegmentsFromTail() {
@@ -775,13 +776,14 @@ void Chain::RefreshSegmentsFromTail() {
                 x = angleDifference + 8192;
                 y = previousAngle + 8192;
             }
-            Rotate(segmentOffset, x - (y - mSegmentAngle[i]));
+            segmentOffset.Rotate(x - (y - mSegmentAngle[i]));
         }
         CopyPlaneVector(&mSegmentPos[j], ComputePairDifference(&mSegmentPos[i], &segmentOffset.mX));
     }
     PlaneVector firstSegmentOffset(0, -65536);
-    Rotate(firstSegmentOffset, mSegmentAngle[0]);
-    CopyPlaneVector(&mSegmentPos[0], ComputeSum(*((PlaneVector *) &mSegmentPos[0] + 1), &firstSegmentOffset.mX));
+    firstSegmentOffset.Rotate(mSegmentAngle[0]);
+    CopyPlaneVector(&mSegmentPos[0],
+                               (*((PlaneVector *) &mSegmentPos[0] + 1)).ComputeSum(&firstSegmentOffset.mX));
 }
 
 void Chain::UpdateSegmentAngles() {
@@ -809,16 +811,17 @@ void Chain::UpdateSegmentAngles() {
             ApproachTargetAngleByDivisorNoMin(&mSegmentAngle[i], y, 2, 256);
             approachedAngle = mSegmentAngle[i];
             approachedAngle = (s16) approachedAngle;
-            Rotate(segmentOffset, x - (y - approachedAngle));
+            segmentOffset.Rotate(x - (y - approachedAngle));
         }
-        CopyPlaneVector(&mSegmentPos[i], ComputeSum(mSegmentPos[j], &segmentOffset.mX));
+        CopyPlaneVector(&mSegmentPos[i], mSegmentPos[j].ComputeSum(&segmentOffset.mX));
     }
 
     s16 targetAngleDelta = mTargetAngle - mSegmentAngle[1];
     PlaneVector firstSegmentOffset(0, -65536);
     ApproachTargetAngleByDivisorNoMin(&mSegmentAngle[0], (s16) (mSegmentAngle[1] + targetAngleDelta), 8, 256);
-    Rotate(firstSegmentOffset, mSegmentAngle[0]);
-    CopyPlaneVector(&mSegmentPos[0], ComputeSum(*((PlaneVector *) &mSegmentPos[0] + 1), &firstSegmentOffset.mX));
+    firstSegmentOffset.Rotate(mSegmentAngle[0]);
+    CopyPlaneVector(&mSegmentPos[0],
+                               (*((PlaneVector *) &mSegmentPos[0] + 1)).ComputeSum(&firstSegmentOffset.mX));
 }
 
 u8 Chain::ClampAnchorPosAndGetEdges() {
@@ -1035,7 +1038,7 @@ void Chain::UpdateSpeedAndHandlerFunc() {
         }
         ApproachTargetValue(&mSpeed, mTargetSpeed, speedAmount);
         PlaneVector moveOffset(0, -mSpeed);
-        Rotate(moveOffset, mSegmentAngle[1]);
+        moveOffset.Rotate(mSegmentAngle[1]);
         mSegmentPos[1].mX += moveOffset.mX;
         mSegmentPos[1].mY += moveOffset.mY;
         if (mIsReacting != 0) {
@@ -1097,9 +1100,9 @@ void Chain::AdvanceHeadAngleAndBlinkThenResume() {
     }
     PlaneVector firstSegmentOffset(0, -65536);
     ApproachTargetAngle(mSegmentAngle, mTargetAngle - 4096, 1024);
-    Rotate(firstSegmentOffset, mSegmentAngle[0]);
+    firstSegmentOffset.Rotate(mSegmentAngle[0]);
     {
-        PlaneVector firstSegmentPos = ComputeSum(mSegmentPos[1], &firstSegmentOffset.mX);
+        PlaneVector firstSegmentPos = mSegmentPos[1].ComputeSum(&firstSegmentOffset.mX);
         mSegmentPos[0].mX = firstSegmentPos.mX;
         mSegmentPos[0].mY = firstSegmentPos.mY;
     }
@@ -1144,9 +1147,9 @@ void Chain::AdvanceHeadAngleAndBlink() {
     } else {
         PlaneVector firstSegmentOffset(0, -65536);
         ApproachTargetAngle(mSegmentAngle, mTargetAngle - 4096, 1024);
-        Rotate(firstSegmentOffset, mSegmentAngle[0]);
+        firstSegmentOffset.Rotate(mSegmentAngle[0]);
         {
-            PlaneVector firstSegmentPos = ComputeSum(mSegmentPos[1], &firstSegmentOffset.mX);
+            PlaneVector firstSegmentPos = mSegmentPos[1].ComputeSum(&firstSegmentOffset.mX);
             mSegmentPos[0].mX = firstSegmentPos.mX;
             mSegmentPos[0].mY = firstSegmentPos.mY;
         }
@@ -1207,7 +1210,7 @@ void Chain::DrawSegments() {
         PlaneVector drawPos(mSegmentPos[i]);
         PlaneVector offsetDirection(0, 4096);
         s16 segmentWaveAngle = mWaveAngle - i * 6144;
-        Rotate(offsetDirection, drawAngle);
+        offsetDirection.Rotate(drawAngle);
         if (mIsStiff == 0) {
             if (i == 0) {
                 drawAngle += (data_02080304[((u16) segmentWaveAngle >> 4) * 2] >> 1);
@@ -1229,7 +1232,7 @@ void Chain::DrawSegments() {
             if (mIsStiff != 0 && mHeadExtraImageRemaining > 0) {
                 extraImageIndex = (12288 - mHeadExtraImageRemaining) >> 12;
                 PlaneVector headExtraImagePos(8192, -98304);
-                Rotate(headExtraImagePos, drawAngle);
+                headExtraImagePos.Rotate(drawAngle);
                 headExtraImagePos.mX += drawPos.mX;
                 headExtraImagePos.mY += drawPos.mY;
                 s32 extraImageScale = extraImageIndex != 0
@@ -1245,7 +1248,7 @@ void Chain::DrawSegments() {
                         headReactionImagePos.mY -= (48 - mReactionStartTimer) * 1536;
                         reactionImageIndex = 1;
                     }
-                    Rotate(headReactionImagePos, drawAngle);
+                    headReactionImagePos.Rotate(drawAngle);
                     headReactionImagePos.mX += drawPos.mX;
                     headReactionImagePos.mY += drawPos.mY;
                     AddOamEntryWithScaleAndAngle(1, gCloudOamEntriesByImageIndex[reactionImageIndex],
@@ -1274,7 +1277,7 @@ void Chain::DrawSegmentsInRow() {
         PlaneVector drawPos(rowPositions[i].mX, rowPositions[i].mY);
         PlaneVector offsetDirection(0, 4096);
         s16 segmentWaveAngle = mWaveAngle - i * 6144;
-        Rotate(offsetDirection, drawAngle);
+        offsetDirection.Rotate(drawAngle);
         if (mIsStiff == 0) {
             if (i == 0) {
                 drawAngle += (data_02080304[((u16) segmentWaveAngle >> 4) * 2] >> 1);
@@ -1291,7 +1294,7 @@ void Chain::DrawSegmentsInRow() {
         AddOamEntryWithScaleAndAngle(0, gSegmentImages[segmentImageIndex], y, x, drawArg, -1, 4096, (u16) drawAngle);
         if (i == 0 && mIsStiff != 0 && IsTouchable()) {
             PlaneVector headExtraImagePos(8192, -98304);
-            Rotate(headExtraImagePos, drawAngle);
+            headExtraImagePos.Rotate(drawAngle);
             headExtraImagePos.mX += drawPos.mX;
             headExtraImagePos.mY += drawPos.mY;
             s32 extraImageScale = FX_Inv((data_02080304[((u16) segmentWaveAngle >> 4) * 2] >> 2) + 3072);

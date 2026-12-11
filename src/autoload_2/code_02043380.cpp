@@ -10,7 +10,7 @@ void ApproachTargetPairByFractionNoMin(PlaneVector *position, PlaneVector *targe
 
     if (position->IsNotEqualTo(&target->mX)) {
         offset = (ComputePairDifference(position, &target->mX)).ComputeMultiplied(fraction);
-        if (ComputeLength(offset) > maxLength) {
+        if (offset.ComputeLength() > maxLength) {
             offset.Normalize();
             offset.MultiplyInPlace(maxLength);
         }
@@ -22,7 +22,7 @@ void ApproachTargetPairByFractionNoMin(PlaneVector *position, PlaneVector *targe
 BOOL ApproachTargetVectorByDistance(Vector *position, Vector *target, s32 distance) {
     if (distance != 0) {
         Vector difference = ComputeVectorDifference(*position, *target);
-        s32 remaining = ComputeVectorLength(difference);
+        s32 remaining = difference.ComputeLength();
         if (remaining == 0 || remaining <= distance) {
             position->x = target->x;
             position->y = target->y;
@@ -42,7 +42,7 @@ BOOL ApproachTargetVectorByDistance(Vector *position, Vector *target, s32 distan
 BOOL ApproachTargetPairByDistance(PlaneVector *position, PlaneVector *target, s32 distance) {
     if (distance != 0) {
         PlaneVector difference = ComputePairDifference(position, &target->mX);
-        s32 remaining = ComputeLength(difference);
+        s32 remaining = difference.ComputeLength();
         if (remaining == 0 || remaining <= distance) {
             position->mX = target->mX;
             position->mY = target->mY;
@@ -113,7 +113,7 @@ void ClearTreeLinks(TreeLink *link) {
     link->mNextSibling = NULL;
 }
 
-BOOL AddTreeLinkAsLastChildOrRoot(ObjectTree *tree, ObjectTreeLink *link, TreeLink *parent) {
+BOOL ObjectTree::AddTreeLinkAsLastChildOrRoot(ObjectTreeLink *link, TreeLink *parent) {
     TreeLink *sibling;
 
     if (link != NULL) {
@@ -130,10 +130,10 @@ BOOL AddTreeLinkAsLastChildOrRoot(ObjectTree *tree, ObjectTreeLink *link, TreeLi
                 link->mPrevSibling = sibling;
             }
         } else {
-            if (tree->mRootLink != NULL) {
+            if (mRootLink != NULL) {
                 return FALSE;
             }
-            tree->mRootLink = link;
+            mRootLink = link;
         }
     } else {
         return FALSE;
@@ -141,7 +141,7 @@ BOOL AddTreeLinkAsLastChildOrRoot(ObjectTree *tree, ObjectTreeLink *link, TreeLi
     return TRUE;
 }
 
-BOOL TryRemoveLeafTreeLink(ObjectTree *tree, TreeLink *link) {
+BOOL ObjectTree::TryRemoveLeafTreeLink(TreeLink *link) {
     TreeLink *neighborLink;
 
     if (link != NULL) {
@@ -156,7 +156,7 @@ BOOL TryRemoveLeafTreeLink(ObjectTree *tree, TreeLink *link) {
             if (neighborLink != NULL) {
                 neighborLink->mFirstChild = link->mNextSibling;
             } else {
-                tree->mRootLink = NULL;
+                mRootLink = NULL;
             }
         }
         neighborLink = link->mNextSibling;
@@ -172,24 +172,24 @@ BOOL TryRemoveLeafTreeLink(ObjectTree *tree, TreeLink *link) {
     return TRUE;
 }
 
-ObjectTreeLink *ComputeNextLinkDepthFirst(TreeLink *link) {
+ObjectTreeLink *TreeLink::ComputeNextLinkDepthFirst() {
     TreeLink *nextLink;
 
-    nextLink = link->mFirstChild;
+    nextLink = mFirstChild;
     if (nextLink == NULL) {
-        nextLink = ComputeNextLinkAfterSubtree(link);
+        nextLink = ComputeNextLinkAfterSubtree();
     }
     return (ObjectTreeLink *) nextLink;
 }
 
-TreeLink *ComputeNextLinkAfterSubtree(TreeLink *link) {
+TreeLink *TreeLink::ComputeNextLinkAfterSubtree() {
     TreeLink *nextLink;
 
-    nextLink = link->mNextSibling;
+    nextLink = mNextSibling;
     if (nextLink != NULL) {
         return nextLink;
     }
-    nextLink = link->mParent;
+    nextLink = mParent;
     while (nextLink != NULL) {
         if (nextLink->mNextSibling != NULL) {
             return nextLink->mNextSibling;
@@ -199,11 +199,11 @@ TreeLink *ComputeNextLinkAfterSubtree(TreeLink *link) {
     return NULL;
 }
 
-BOOL AddObjectLinkAfterOrToFront(LinkList *list, ObjectLink *link, ObjectLink *anchorLink) {
+BOOL LinkList::AddAfterOrToFront(ObjectLink *link, ObjectLink *anchorLink) {
     ObjectLink *followingLink;
 
     if (anchorLink == NULL) {
-        return AddObjectLinkToFront(list, link);
+        return AddToFront(link);
     }
     if (link != NULL) {
         link->mNextLink = anchorLink->mNextLink;
@@ -213,7 +213,7 @@ BOOL AddObjectLinkAfterOrToFront(LinkList *list, ObjectLink *link, ObjectLink *a
         if (followingLink != NULL) {
             followingLink->mPrevLink = link;
         } else {
-            list->mLastLink = link;
+            mLastLink = link;
         }
     } else {
         return FALSE;
@@ -221,21 +221,21 @@ BOOL AddObjectLinkAfterOrToFront(LinkList *list, ObjectLink *link, ObjectLink *a
     return TRUE;
 }
 
-BOOL RemoveObjectLink(LinkList *list, ObjectLink *link) {
+BOOL LinkList::Remove(ObjectLink *link) {
     ObjectLink *neighborLink;
 
     if (link != NULL) {
         neighborLink = link->mPrevLink;
         if (neighborLink != NULL) {
             neighborLink->mNextLink = link->mNextLink;
-        } else if (link == list->mUnk_00) {
-            list->mUnk_00 = link->mNextLink;
+        } else if (link == mUnk_00) {
+            mUnk_00 = link->mNextLink;
         }
         neighborLink = link->mNextLink;
         if (neighborLink != NULL) {
             neighborLink->mPrevLink = link->mPrevLink;
-        } else if (link == list->mLastLink) {
-            list->mLastLink = link->mPrevLink;
+        } else if (link == mLastLink) {
+            mLastLink = link->mPrevLink;
         }
         link->mPrevLink = NULL;
         link->mNextLink = NULL;
@@ -245,36 +245,36 @@ BOOL RemoveObjectLink(LinkList *list, ObjectLink *link) {
     return TRUE;
 }
 
-BOOL AddObjectLinkToBack(LinkList *list, ObjectLink *link) {
+BOOL LinkList::AddToBack(ObjectLink *link) {
     ObjectLink *lastLink;
 
     if (link != NULL) {
-        lastLink = list->mLastLink;
+        lastLink = mLastLink;
         if (lastLink != NULL) {
             lastLink->mNextLink = link;
-            link->mPrevLink = list->mLastLink;
+            link->mPrevLink = mLastLink;
         } else {
-            list->mUnk_00 = link;
+            mUnk_00 = link;
         }
-        list->mLastLink = link;
+        mLastLink = link;
     } else {
         return FALSE;
     }
     return TRUE;
 }
 
-BOOL AddObjectLinkToFront(LinkList *list, ObjectLink *link) {
+BOOL LinkList::AddToFront(ObjectLink *link) {
     ObjectLink *firstLink;
 
     if (link != NULL) {
-        firstLink = list->mUnk_00;
+        firstLink = mUnk_00;
         if (firstLink != NULL) {
             firstLink->mPrevLink = link;
-            link->mNextLink = list->mUnk_00;
+            link->mNextLink = mUnk_00;
         } else {
-            list->mLastLink = link;
+            mLastLink = link;
         }
-        list->mUnk_00 = link;
+        mUnk_00 = link;
     } else {
         return FALSE;
     }

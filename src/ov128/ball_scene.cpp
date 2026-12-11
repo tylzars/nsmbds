@@ -556,14 +556,14 @@ s32 BallScene::AdvanceOnExecute() {
                 velocityDelta.mY = ((touchY - mTouchPos.mY) << 12) / 296;
                 mTouchPos.mX = touchX;
                 mTouchPos.mY = touchY;
-                if (ComputeLength(velocityDelta) >= 1024) {
+                if (velocityDelta.ComputeLength() >= 1024) {
                     velocityDelta.mX = 0;
                     velocityDelta.mY = 0;
                 }
                 s16 velocityAngle = ComputeAngleFromComponents(mVelocity.mY, mVelocity.mX);
-                Rotate(velocityDelta, (s16) -velocityAngle);
+                velocityDelta.Rotate((s16) -velocityAngle);
                 velocityDelta.mY *= 4;
-                Rotate(velocityDelta, velocityAngle);
+                velocityDelta.Rotate(velocityAngle);
                 if (mVelocity.mY >= 0) {
                     if (velocityDelta.mY > 0) {
                         velocityDelta.mY = 0;
@@ -579,7 +579,7 @@ s32 BallScene::AdvanceOnExecute() {
                 mVelocity.mY += velocityDelta.mY;
             }
             if (mVelocity.mX != 0 || mVelocity.mY != 0) {
-                if (ComputeLength(mVelocity) >= 0x8000) {
+                if (mVelocity.ComputeLength() >= 0x8000) {
                     if (mVelocity.TryNormalize() != 0) {
                         mVelocity.MultiplyInPlace(0x8000);
                     }
@@ -602,7 +602,7 @@ s32 BallScene::AdvanceOnExecute() {
             if (mRadius >= 0x37000) {
                 mRadius = 0x37000;
             }
-            if (ComputeLength((ComputePairDifference(&mPos, &mLastSoundPos.mX))) >= 0x30000) {
+            if ((ComputePairDifference(&mPos, &mLastSoundPos.mX)).ComputeLength() >= 0x30000) {
                 mLastSoundPos.mX = mPos.mX;
                 mLastSoundPos.mY = mPos.mY;
                 if (mRadius < 0x10000) {
@@ -623,10 +623,10 @@ s32 BallScene::AdvanceOnExecute() {
             if (mScrollPos.mY >= maxScrollY) {
                 mScrollPos.mY = maxScrollY;
             }
-            if (ComputeLength(mVelocity) >= 16) {
-                mRotation.mAngleX += (u16) (ComputeLength(mVelocity) * 10000 / mRadius);
+            if (mVelocity.ComputeLength() >= 16) {
+                mRotation.mAngleX += (u16) (mVelocity.ComputeLength() * 10000 / mRadius);
                 u16 targetAngleZ = ComputeAngleFromComponents(mVelocity.mX, mVelocity.mY);
-                ApproachTargetAngle(&mRotation.mAngleZ, targetAngleZ, ComputeLength(mVelocity) / 16);
+                ApproachTargetAngle(&mRotation.mAngleZ, targetAngleZ, mVelocity.ComputeLength() / 16);
             }
             if (mAllPointsBlocked == 1 || mFramesRemaining <= 0) {
                 mIsFailed = 1;
@@ -675,7 +675,7 @@ s32 BallScene::AdvanceOnExecute() {
             }
             ResolveContacts();
             if (mVelocity.mX != 0 || mVelocity.mY != 0) {
-                s32 speed = ComputeLength(mVelocity);
+                s32 speed = mVelocity.ComputeLength();
                 if (mPos.mY < 0xc0000) {
                     speed -= 128;
                 }
@@ -693,8 +693,8 @@ s32 BallScene::AdvanceOnExecute() {
             } else {
                 mMainOnBottom = 1;
             }
-            if (ComputeLength(mVelocity) >= 16) {
-                mRotation.mAngleX += (s16) (ComputeLength(mVelocity) * 10000 / mRadius);
+            if (mVelocity.ComputeLength() >= 16) {
+                mRotation.mAngleX += (s16) (mVelocity.ComputeLength() * 10000 / mRadius);
                 mRotation.mAngleZ = ComputeAngleFromComponents(mVelocity.mX, mVelocity.mY);
             }
             mScrollPos.mY = mPos.mY - 0x190000;
@@ -712,7 +712,7 @@ s32 BallScene::AdvanceOnExecute() {
         case BALL_SCENE_STATE_FAIL_END_FRAMES:
             if (mEndFrames < 60) {
                 if (mVelocity.mX != 0 || mVelocity.mY != 0) {
-                    s32 speed = ComputeLength(mVelocity) + 256;
+                    s32 speed = mVelocity.ComputeLength() + 256;
                     if (speed >= 0x8000) {
                         speed = 0x8000;
                     }
@@ -754,8 +754,8 @@ s32 BallScene::AdvanceOnExecute() {
                     mState = BALL_SCENE_STATE_AFTER_FAIL;
                 }
             }
-            if (ComputeLength(mVelocity) >= 16) {
-                mRotation.mAngleX += (s16) (ComputeLength(mVelocity) * 10000 / mRadius);
+            if (mVelocity.ComputeLength() >= 16) {
+                mRotation.mAngleX += (s16) (mVelocity.ComputeLength() * 10000 / mRadius);
                 mRotation.mAngleZ = ComputeAngleFromComponents(mVelocity.mX, mVelocity.mY);
             }
             break;
@@ -778,7 +778,7 @@ s32 BallScene::DrawObject() {
     DrawEntriesOnBoth(gBallProgressAndFixedOamEntries[0], 240, progressY + 34, -1, 0);
     DrawEntriesOnBoth(gBallProgressAndFixedOamEntries[1], 240, 96, -1, 0);
     Vector lightVector(0, 0, -4088);
-    RotateYZ(lightVector, -8192);
+    lightVector.RotateYZ(-8192);
     NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
     s32 v5 = mRadius;
@@ -1313,14 +1313,14 @@ void BallScene::ResolveContacts() {
             point.mX = 0;
             point.mY = 0;
             point.mY += mRadius;
-            Rotate(point, x);
+            point.Rotate(x);
             point.mX += mPos.mX;
             point.mY += mPos.mY;
             if (IsPointSolid(&PlaneVector(point.mX, point.mY))) {
                 mPointContactNow[i] = 1;
                 mPointContactAny[i] = 1;
                 hadContact = 1;
-                if (ComputeLength(mVelocity) >= 0x800) {
+                if (mVelocity.ComputeLength() >= 0x800) {
                     fastContact = 1;
                 }
                 contactPoint.mX = point.mX;
@@ -1348,15 +1348,15 @@ void BallScene::ResolveContacts() {
             for (s32 i = 0; i < 32; i++) {
                 if (mPointContactNow[i] == 1) {
                     PlaneVector contactDirection(0, 0x800);
-                    Rotate(contactDirection, y);
+                    contactDirection.Rotate(y);
                     pushVector.mX += contactDirection.mX;
                     pushVector.mY += contactDirection.mY;
                 }
                 y += 0x800;
             }
             pushVector.TryNormalize();
-            if (ComputeLength(mVelocity) < 0x800) {
-                pushVector.MultiplyInPlace(ComputeLength(mVelocity));
+            if (mVelocity.ComputeLength() < 0x800) {
+                pushVector.MultiplyInPlace(mVelocity.ComputeLength());
             } else {
                 pushVector.MultiplyInPlace(0x800);
             }
@@ -1367,7 +1367,7 @@ void BallScene::ResolveContacts() {
             for (s32 i = 0; i < 32; i++) {
                 if (mPointBlocked[i] == 1) {
                     PlaneVector blockedDirection(0, 0x1000);
-                    Rotate(blockedDirection, y);
+                    blockedDirection.Rotate(y);
                     pushVector.mX += blockedDirection.mX;
                     pushVector.mY += blockedDirection.mY;
                 } else {
@@ -1385,7 +1385,7 @@ void BallScene::ResolveContacts() {
         k++;
     } while (hadContact == 1 && k < 33);
     if (mPieceContact == 1) {
-        s32 speed = ComputeLength(mVelocity);
+        s32 speed = mVelocity.ComputeLength();
         mRadius -= speed;
         if (mRadius < 0x4000) {
             mRadius = 0x4000;
@@ -1428,7 +1428,7 @@ void BallScene::ResolveContacts() {
         if (mPointContactAny[i] == 1) {
             anyContactDirection.mX = 0;
             anyContactDirection.mY = 0x1000;
-            Rotate(anyContactDirection, (s16) ((i << 16) / 32));
+            anyContactDirection.Rotate((s16) ((i << 16) / 32));
             negatedContactDirection.mX -= anyContactDirection.mX;
             negatedContactDirection.mY -= anyContactDirection.mY;
         }
@@ -1701,7 +1701,7 @@ void BallScene::AdvanceParticles() {
                 }
             }
             mParticles[i].mVelocity.z -= 512;
-            AddVectorInPlace(mParticles[i].mPos, mParticles[i].mVelocity);
+            mParticles[i].mPos += mParticles[i].mVelocity;
             if (mParticles[i].mVelocity.z < 0 && mParticles[i].mPos.z < 0) {
                 mParticles[i].mIsActive = 0;
                 return;

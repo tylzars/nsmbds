@@ -296,7 +296,7 @@ BOOL LineAttachment::TrySnapToSlopedLine(PointLine *line, BOOL topResult, u32 li
         }
         if (accepted != 0) {
             mAngle = line->mAngle;
-            mLineDistance = ComputeLength(offsetFromLeft);
+            mLineDistance = offsetFromLeft.ComputeLength();
             if (extendEnds != 0) {
                 mLineDistance -= 0x8000;
             }
@@ -523,7 +523,7 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(CircleLine *line, s32 topResult, s
             s32 *center = &line->mCenter.mX;
             offsetFromCenter.mX -= center[0];
             offsetFromCenter.mY -= center[1];
-            distanceFromCenter = ComputeLength(offsetFromCenter);
+            distanceFromCenter = offsetFromCenter.ComputeLength();
             radius = line->mRadius;
             if (lineBits & 1) {
                 if (distanceFromCenter <= radius && offsetFromCenter.mY >= 0) {
@@ -606,7 +606,7 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(CircleLine *line, s32 topResult, s
             s32 *center = &line->mCenter.mX;
             offsetFromCenter.mX -= center[0];
             offsetFromCenter.mY -= center[1];
-            distanceFromCenter = ComputeLength(offsetFromCenter);
+            distanceFromCenter = offsetFromCenter.ComputeLength();
             radius = line->mRadius;
             if (lineBits & 1) {
                 if (distanceFromCenter >= radius) {
@@ -925,7 +925,7 @@ void TwoPointLine::SetupFromPoints(WorldObject *owner, PlaneVector *firstPoint, 
     mOwner = owner;
     SortPointsLeftToRight(*firstPoint, *secondPoint);
     RefreshPointsFromOwner();
-    mLength = ComputeLength(mPointDifference);
+    mLength = mPointDifference.ComputeLength();
 }
 
 void TwoPointLine::SetupFromArgs(WorldObject *owner, s32 firstHorizontal, s32 firstVertical, s32 secondHorizontal,
@@ -933,7 +933,7 @@ void TwoPointLine::SetupFromArgs(WorldObject *owner, s32 firstHorizontal, s32 fi
     mOwner = owner;
     SortCoordinatesLeftToRight(firstHorizontal, firstVertical, secondHorizontal, secondVertical);
     RefreshPointsFromOwner();
-    mLength = ComputeLength(mPointDifference);
+    mLength = mPointDifference.ComputeLength();
 }
 
 void TwoPointLine::SortPointsLeftToRight(PlaneVector firstPoint, PlaneVector secondPoint) {
@@ -995,7 +995,7 @@ void ThreePartLine::SetupFromPoints(WorldObject *owner, PlaneVector *firstPoint,
     mSecondInnerOffset.mX = secondInnerOffset->mX;
     mSecondInnerOffset.mY = secondInnerOffset->mY;
     RefreshPointsFromOwner();
-    mLength = ComputeLength(mPointDifference);
+    mLength = mPointDifference.ComputeLength();
 }
 
 void ThreePartLine::SortPointsLeftToRight(PlaneVector firstPoint, PlaneVector secondPoint) {

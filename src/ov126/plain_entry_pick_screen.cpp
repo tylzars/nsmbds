@@ -320,7 +320,7 @@ s32 PlainEntryPickScreen::AdvanceOnExecute() {
                     mEntryTabs[entryIndex].AdvanceSlideIn();
                 }
                 s32 isLastTabAtTarget =
-                    ComputeLengthSquared((ComputePairDifference(&mEntryTabs[3].mPos, &mEntryTabs[3].mTargetPos.mX))) ==
+                    (ComputePairDifference(&mEntryTabs[3].mPos, &mEntryTabs[3].mTargetPos.mX)).ComputeLengthSquared() ==
                     0;
                 if (isLastTabAtTarget != 0) {
                     mState = PLAIN_ENTRY_PICK_STATE_SCROLL_SUB;

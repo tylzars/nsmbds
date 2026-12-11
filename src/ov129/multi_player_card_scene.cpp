@@ -873,7 +873,7 @@ void PlayerCard::DrawAtOffset(PlaneVector *offsetPos) {
     if (mIsBlinking != 0 && (gElapsedFrames & 8) != 0) {
         return;
     }
-    PlaneVector drawPos = ComputeSum(mPos, &offsetPos->mX);
+    PlaneVector drawPos = mPos.ComputeSum(&offsetPos->mX);
     s32 drawLeft = drawPos.mX >> 12;
     s32 drawTop = (drawPos.mY >> 12) + 24;
     s32 imageSlot = 0;
@@ -957,7 +957,7 @@ void TallyPayoutCounter::InitForPlayerWithAmount(s32 amount, s32 playerIndex) {
 }
 
 PlaneVector TallyPayoutCounter::GetAmountPos() {
-    return ComputeSum(mAmountPos, &mOffsetPos.mX);
+    return mAmountPos.ComputeSum(&mOffsetPos.mX);
 }
 
 PlaneVector TallyPayoutCounter::GetTouchPos() {
@@ -969,11 +969,11 @@ PlaneVector TallyPayoutCounter::GetTouchPos() {
 }
 
 PlaneVector TallyPayoutCounter::GetTallyPos() {
-    return ComputeSum(mTallyPos, &mOffsetPos.mX);
+    return mTallyPos.ComputeSum(&mOffsetPos.mX);
 }
 
 PlaneVector TallyPayoutCounter::GetMarkerPos() {
-    return ComputeSum(mMarkerPos, &mOffsetPos.mX);
+    return mMarkerPos.ComputeSum(&mOffsetPos.mX);
 }
 
 void TallyPayoutCounter::GiveUpWithTally(s32 targetTally) {
@@ -1034,7 +1034,7 @@ void TallyPayoutCounter::StartOffsetMoveToPos(PlaneVector *targetPos) {
         mLayer = -1;
     }
     mTargetOffsetPos = ComputePairDifference(targetPos, &mMarkerPos.mX);
-    mSpeedPerCall = ComputeLength((ComputePairDifference(&mOffsetPos, &mTargetOffsetPos.mX)));
+    mSpeedPerCall = (ComputePairDifference(&mOffsetPos, &mTargetOffsetPos.mX)).ComputeLength();
     mSpeedPerCall = mSpeedPerCall / 32;
 }
 

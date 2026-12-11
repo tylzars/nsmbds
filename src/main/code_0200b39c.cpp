@@ -139,11 +139,11 @@ void WriteDecimalDigitTiles(OamSourceEntry *entries, OamSourceEntry **digitEntri
     } while (i >= 0);
 }
 
-void EntryTableAnimation::SetupEntryTable(void *tables, s32 choice, u8 flags, s32 rate, u16 startIndex) {
+void EntryTableAnimation::SetupEntryTable(EntryTable *tables, s32 choice, u8 flags, s32 rate, u16 startIndex) {
     EntryTable *selectedEntryTable;
 
-    selectedEntryTable = (EntryTable *) tables + choice;
-    mTable = ((EntryTable *) tables)[choice].mTable;
+    selectedEntryTable = tables + choice;
+    mTable = tables[choice].mTable;
     if (rate < 0) {
         flags |= 4;
         rate = -rate;

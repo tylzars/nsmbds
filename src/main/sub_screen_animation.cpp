@@ -36,10 +36,10 @@ inline SubScreenAnimationFn SubScreenAnimation::AdvanceFirstApproachFunc() {
 }
 
 OamSourceEntry gFirstPartEntries[2] = {{{0x1f840f8}, {0x24}}, {{0x41f800e8}, {0xffff0026}}};
-EntryTablePair gAnimationTables = {gTargetFrames, 8, gSecondMarkerFrames, 2};
-Unk02039774 gSecondMarkerFrames[2] = {{&gSecondMarkerFirstEntry, 0xc, 0}, {&gSecondMarkerSecondEntry, 0xc, 0}};
+EntryTable gAnimationTables[2] = {{gTargetFrames, 8}, {gSecondMarkerFrames, 2}};
+EntryTableRow gSecondMarkerFrames[2] = {{&gSecondMarkerFirstEntry, 0xc, 0}, {&gSecondMarkerSecondEntry, 0xc, 0}};
 OamSourceEntry gSecondPartEntries[3] = {{{0x81d040f8}, {0x0}}, {{0x81f040f8}, {0x8}}, {{0x801040f8}, {0xffff0010}}};
-Unk02039774 gTargetFrames[8] = {
+EntryTableRow gTargetFrames[8] = {
     {&gTargetEntry, 6, 0}, {gTargetAlternateEntries, 6, 0}, {&gTargetEntry, 6, 0}, {gTargetAlternateEntries, 6, 0},
     {&gTargetEntry, 6, 0}, {gTargetAlternateEntries, 6, 0}, {&gTargetEntry, 6, 0}, {gTargetAlternateEntries, 6, 0}};
 OamSourceEntry gTargetAlternateEntries[2] = {{{0x41f800f0}, {0x1c}}, {{0x41f800e0}, {0xffff0020}}};
@@ -267,9 +267,9 @@ void SubScreenAnimation::ResetAnimation() {
     mIsFirstMarkerShown = TRUE;
     mFirstMarkerPosX = mMarkerStartPosX;
     mFirstMarkerPosY = mMarkerStartPosY;
-    mSecondMarkerAnimation.SetupEntryTable(&gAnimationTables, 1, 1, 0x1000, 0);
+    mSecondMarkerAnimation.SetupEntryTable(gAnimationTables, 1, 1, 0x1000, 0);
     if (mLevel == 0) {
-        mTargetAnimation.SetupEntryTable(&gAnimationTables, 0, 2, 0x1000, 0);
+        mTargetAnimation.SetupEntryTable(gAnimationTables, 0, 2, 0x1000, 0);
     }
     mHandlerFunc = SubScreenAnimation::AdvanceFirstApproachFunc();
     mDrawFunc = SubScreenAnimation::DrawFirstMarkerFunc();
@@ -354,7 +354,7 @@ inline SubScreenAnimationFn SubScreenAnimation::AdvanceFirstPulseFunc() {
 void SubScreenAnimation::EnterSecondPulseState() {
     mIsFirstMarkerShown = 1;
     if (ApproachTargetValue2(&mLevel, 0, 1) != 0) {
-        mTargetAnimation.SetupEntryTable(&gAnimationTables, 0, 4, 0x1000, 0);
+        mTargetAnimation.SetupEntryTable(gAnimationTables, 0, 4, 0x1000, 0);
     } else {
         mUnk_68 = 0x1000;
     }

@@ -217,7 +217,7 @@ public:
     void AddCurrentRowMainOamEntries(s32 anchorColumn, s32 anchorRow, u8 flags, u8 addend, u8 listRecordIndex,
                                      PlaneVector *scale, u16 angle, RotationCenter *rotationCenter, u8 optionBits);
     s32 AdvanceEntryTable();
-    void SetupEntryTable(void *tables, s32 choice, u8 flags, s32 rate, u16 startIndex);
+    void SetupEntryTable(EntryTable *tables, s32 choice, u8 flags, s32 rate, u16 startIndex);
 
     /* 0x00 */ EntryTableRow *mTable;
     /* 0x04 */ s32 mTableChoice;
@@ -299,13 +299,6 @@ public:
     /* 0x78 */ s32 mBlinkTimer;
     /* 0x7c */ u8 mPaletteOffset;
     /* 0x7d */ u8 pad_7d[3];
-};
-
-class EndOnFailedCreateProcess : public Process {
-public:
-    EndOnFailedCreateProcess() {}
-    virtual ~EndOnFailedCreateProcess() {}
-    virtual void ProcessCreateResult(s32 createResult);
 };
 
 class ScreenTransitionProcess : public EndOnFailedCreateProcess {

@@ -574,10 +574,10 @@ void TouchButton::StartGrowThenPulseWithBurst() {
     PlaneVector center(mPos.mColumn << 12, mPos.mRow << 12);
     static PlaneVector gravity(0, 0xc0);
     for (i = 0; i < 32; i++) {
-        PlaneVector position = ComputeSum(center, &rotatingOffset.mX);
-        Rotate(rotatingVelocity, 0x800);
-        Rotate(rotatingOffset, 0x800);
-        PlaneVector velocity = ComputeSum(baseVelocity, &rotatingVelocity.mX);
+        PlaneVector position = center.ComputeSum(&rotatingOffset.mX);
+        rotatingVelocity.Rotate(0x800);
+        rotatingOffset.Rotate(0x800);
+        PlaneVector velocity = baseVelocity.ComputeSum(&rotatingVelocity.mX);
         u32 randomBits = AdvanceRandomState(&gTickSeededRandomState.mStateWord) & 0x7fffffff;
         AddToParticlePool(0, ((s32) ((randomBits >> 19) * 60) >> 12) + 90, &position, &velocity, &gravity, NULL);
     }
@@ -943,10 +943,10 @@ void TouchButton::StartPulseWithBurst() {
     PlaneVector center(mPos.mColumn << 12, mPos.mRow << 12);
     static PlaneVector gravity(0, 0xc0);
     for (i = 0; i < 32; i++) {
-        PlaneVector position = ComputeSum(center, &rotatingOffset.mX);
-        Rotate(rotatingVelocity, 0x800);
-        Rotate(rotatingOffset, 0x800);
-        PlaneVector velocity = ComputeSum(baseVelocity, &rotatingVelocity.mX);
+        PlaneVector position = center.ComputeSum(&rotatingOffset.mX);
+        rotatingVelocity.Rotate(0x800);
+        rotatingOffset.Rotate(0x800);
+        PlaneVector velocity = baseVelocity.ComputeSum(&rotatingVelocity.mX);
         u32 randomBits = AdvanceRandomState(&gTickSeededRandomState.mStateWord) & 0x7fffffff;
         AddToParticlePool(0, ((s32) ((randomBits >> 19) * 60) >> 12) + 90, &position, &velocity, &gravity, NULL);
     }

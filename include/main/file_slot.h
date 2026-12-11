@@ -89,6 +89,26 @@ public:
     BOOL IsEqualTo(Vec3 *other);
     void MultiplyInPlace(s32 factor);
     Vector ComputeMultiplied(s32 factor);
+    void SetComponents(s32 x, s32 y, s32 z) {
+        this->x = x;
+        this->y = y;
+        this->z = z;
+    }
+    void operator+=(const Vec3 &b) {
+        VEC_Add(this, &b, this);
+    }
+    void operator-=(const Vec3 &b) {
+        VEC_Subtract(this, &b, this);
+    }
+    s32 ComputeDotProduct(const Vec3 &b) const {
+        return VEC_DotProduct(this, &b);
+    }
+    s32 ComputeLength() {
+        return VEC_Mag(this);
+    }
+    void RotateXZ(s32 angle);
+    void RotateYZ(s32 angle);
+    Vector SetToCrossProduct(Vec3 *firstVec, Vec3 *secondVec);
     Vector(s32 a, s32 b, s32 c) {
         x = a;
         y = b;
@@ -125,32 +145,7 @@ void CreateEmittersAtThis(Vector &pos);
 Process *TryCreateWYouganWithSound(Vector &pos, u8 rectId);
 void AddMissile(Vector &pos, Vector *targetPosPtr, s32 playerIndex);
 void StartBurstAtPos(Vector &pos);
-void RotateXZ(Vector &vector, s32 angle);
-void RotateYZ(Vector &vector, s32 angle);
-Vector SetToCrossProduct(Vector &out, Vec3 *firstVec, Vec3 *secondVec);
 Process *CreateKoopaJrObject(Vector &pos);
-
-inline void SetVectorComponents(Vector &a, s32 b, s32 c, s32 d) {
-    a.x = b;
-    a.y = c;
-    a.z = d;
-}
-
-inline void AddVectorInPlace(Vector &a, const Vec3 &b) {
-    VEC_Add(&a, &b, &a);
-}
-
-inline void func_ov128_020c0abc_inline(Vector &a, const Vec3 &b) {
-    VEC_Subtract(&a, &b, &a);
-}
-
-inline s32 ComputeVectorDotProduct(const Vector &a, const Vec3 &b) {
-    return VEC_DotProduct(&a, &b);
-}
-
-inline s32 ComputeVectorLength(Vector &a) {
-    return VEC_Mag(&a);
-}
 
 // TargetPath: steps a position to a target in mCallLimit calls and adds a y offset that peaks at the middle call.
 class TargetPath {

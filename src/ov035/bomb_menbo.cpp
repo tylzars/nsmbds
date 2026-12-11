@@ -112,7 +112,7 @@ s32 BombMenbo::DrawObject() {
     }
     mBombMenboNsbmdAndNsbca.DrawWithScale(&mScale);
     mBombMenboNsbmdAndNsbca.TryGetNodePosition(1, &mNode1Position);
-    func_ov128_020c0abc_inline(mNode1Position, mPos);
+    mNode1Position -= mPos;
     return TRUE;
 }
 

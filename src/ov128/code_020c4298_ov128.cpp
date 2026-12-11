@@ -108,11 +108,11 @@ Ribbon *TryAllocRibbonFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint
     if (absEndOffsetX < 1401) {
         return NULL;
     }
-    if (ComputeLength(fixedDelta) < 196608) {
+    if (fixedDelta.ComputeLength() < 196608) {
         PlaneVector yScaledEndOffset(endOffset.mX, endOffset.mY);
         yScaledEndOffset.mY = (s64) yScaledEndOffset.mY * 3072 + 0x800 >> 12;
-        endOffset.MultiplyInPlace(FX_Div(98304, ComputeLength(yScaledEndOffset)));
-        PlaneVector midpointPlusOffset = ComputeSum(midpoint, &endOffset.mX);
+        endOffset.MultiplyInPlace(FX_Div(98304, yScaledEndOffset.ComputeLength()));
+        PlaneVector midpointPlusOffset = midpoint.ComputeSum(&endOffset.mX);
         PlaneVector midpointMinusOffset = ComputePairDifference(&midpoint, &endOffset.mX);
         firstPoint->mPosX = midpointPlusOffset.mX >> 12;
         firstPoint->mPosY = midpointPlusOffset.mY >> 12;
@@ -201,7 +201,7 @@ void DrawRibbons(void) {
     reg_G3_MTX_MODE = 2;
     G3_LoadMtx43(&gViewMatrix);
     Vector lightVector(0, 0, -4088);
-    RotateYZ(lightVector, -8192);
+    lightVector.RotateYZ(-8192);
     reg_G3_LIGHT_VECTOR = (((s16) lightVector.x >> 3) & 0x3ff) | ((((s16) lightVector.y >> 3) & 0x3ff) << 10) |
                           ((((s16) lightVector.z >> 3) & 0x3ff) << 20) | 0x40000000;
     reg_G3_LIGHT_COLOR = 0x40007fff;

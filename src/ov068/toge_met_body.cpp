@@ -49,8 +49,7 @@ s32 TogeMetBody::TryInitOnCreate() {
     mMainTileContact.SetBoundsFromObject(this, &gTogeMetBodyZeroBoundsRecord, &gTogeMetBodyZeroBoundsRecord,
                                          &gTogeMetBodyZeroBoundsRecord, NULL);
     u8 positionTableIndex = mCrawlSideIndex;
-    SetVectorComponents(mCrawlPos, mPos.x + gTogeMetBodyCrawlPosOffsetsX[positionTableIndex],
-                        mPos.y + gTogeMetBodyCrawlPosOffsetsY[positionTableIndex], mPos.z);
+    mCrawlPos.SetComponents(mPos.x + gTogeMetBodyCrawlPosOffsetsX[positionTableIndex], mPos.y + gTogeMetBodyCrawlPosOffsetsY[positionTableIndex], mPos.z);
     mMainTileContact.mPosition = &mCrawlPos;
     mMainTileContact.SetCrawlSideAndDirection(gTogeMetBodyCrawlSideBySideIndex[mCrawlSideIndex], mCrawlDirection);
     mRotation.mAngleX = mMainTileContact.mSlopeAngle;
@@ -123,7 +122,7 @@ BOOL TogeMetBody::AdvanceCrawl(s32 funcArgument) {
         mVelocity.x = (((s64) mMoveSpeed * data_02080304[slopeTableIndex * 2 + 1] + 0x800) >> 12);
         mVelocity.y = (((s64) mMoveSpeed * data_02080304[slopeTableIndex * 2] + 0x800) >> 12);
         mVelocity.z = 0;
-        AddVectorInPlace(mCrawlPos, *&mVelocity);
+        mCrawlPos += *&mVelocity;
         if (mMainTileContact.AdvanceCrawl() == 0) {
             mMoveSpeed = 0;
             mCollider.RemoveFromColliderList();

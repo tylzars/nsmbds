@@ -1243,7 +1243,7 @@ void TallyRow::StartSlideInFromRight(u8 *orderTable) {
     mPosX = 384;
     mPosY = y;
     y = mPosY;
-    SetPlaneVectorXY(mSlideTarget, 0x80000, y << 12);
+    mSlideTarget.SetXY(0x80000, y << 12);
     PlaneVector targetPos(mSlideTarget);
     StartEasedMove(&targetPos, 0x10000);
 }

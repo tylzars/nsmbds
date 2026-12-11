@@ -235,7 +235,7 @@ BOOL ObjectTree::RunHandlerOnAllObjects() {
     }
     link = mRootLink;
     while (link != NULL) {
-        ObjectTreeLink *nextLink = ComputeNextLinkDepthFirst(link);
+        ObjectTreeLink *nextLink = link->ComputeNextLinkDepthFirst();
         (link->mOwner->*mHandlerFunc)();
         link = nextLink;
     }
@@ -248,7 +248,7 @@ ObjectTreeLink *ObjectTree::FindNextLinkOfKind(s32 kind, ObjectTreeLink *previou
     if (previous == NULL) {
         link = mRootLink;
     } else {
-        link = ComputeNextLinkDepthFirst(previous);
+        link = previous->ComputeNextLinkDepthFirst();
     }
     if (link != NULL) {
         do {
@@ -256,7 +256,7 @@ ObjectTreeLink *ObjectTree::FindNextLinkOfKind(s32 kind, ObjectTreeLink *previou
             if (isMatch) {
                 return link;
             }
-            link = ComputeNextLinkDepthFirst(link);
+            link = link->ComputeNextLinkDepthFirst();
         } while (link != NULL);
     }
     return NULL;
@@ -268,7 +268,7 @@ ObjectTreeLink *ObjectTree::FindNextLinkOfCategory(s32 category, ObjectTreeLink 
     if (previous == NULL) {
         link = mRootLink;
     } else {
-        link = ComputeNextLinkDepthFirst(previous);
+        link = previous->ComputeNextLinkDepthFirst();
     }
     if (link != NULL) {
         do {
@@ -276,7 +276,7 @@ ObjectTreeLink *ObjectTree::FindNextLinkOfCategory(s32 category, ObjectTreeLink 
             if (isMatch) {
                 return link;
             }
-            link = ComputeNextLinkDepthFirst(link);
+            link = link->ComputeNextLinkDepthFirst();
         } while (link != NULL);
     }
     return NULL;
@@ -342,16 +342,16 @@ BOOL ObjectPassList::InsertByPriority(ObjectPriorityLink *newLink) {
         return FALSE;
     }
     if (listLink == NULL) {
-        return AddObjectLinkToBack(this, newLink);
+        return AddToBack(newLink);
     }
     if (listLink->mListPriority > newLink->mListPriority) {
-        return AddObjectLinkAfterOrToFront(this, newLink, NULL);
+        return AddAfterOrToFront(newLink, NULL);
     }
     while ((nextLink = (ObjectPriorityLink *) listLink->mNextLink) != NULL &&
            nextLink->mListPriority <= *(volatile u16 *) &newLink->mListPriority) {
         listLink = nextLink;
     }
-    return AddObjectLinkAfterOrToFront(this, newLink, listLink);
+    return AddAfterOrToFront(newLink, listLink);
 }
 
 BOOL ObjectPassList::RunHandlerOnAllObjects() {

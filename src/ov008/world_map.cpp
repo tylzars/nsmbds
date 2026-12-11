@@ -969,9 +969,9 @@ s32 WorldMap::DrawObject() {
         mState == WORLD_MAP_STATE_APPROACH_CURSOR || mState == WORLD_MAP_STATE_REVEAL_PATHS ||
         mState == WORLD_MAP_STATE_REMOVE_DRAGON || mState == WORLD_MAP_STATE_BRIDGE ||
         mState == WORLD_MAP_STATE_BLINK_FANFARE_AND_PULSE_SCALE || mState == WORLD_MAP_STATE_APPEAR_KINOKO) {
-        SetVectorComponents(gCameraTargetPos, gCameraHorizontal, 0, mCameraDepth);
+        gCameraTargetPos.SetComponents(gCameraHorizontal, 0, mCameraDepth);
     } else {
-        SetVectorComponents(gCameraTargetPos, mCursorPos.x, 0, 0);
+        gCameraTargetPos.SetComponents(mCursorPos.x, 0, 0);
     }
     if ((mScrollIndicatorFlags & 1) != 0) {
         AddMainOamEntriesAtEntryPos(8, &gScrollIndicatorBit0OamEntry, 0, 0, 0, 0, 0, NULL, 0, mScrollIndicatorOffset.mX,

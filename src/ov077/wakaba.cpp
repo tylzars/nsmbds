@@ -159,7 +159,7 @@ BOOL Wakaba::AdvanceEntryMove() {
         StartSoundId(SE_EMY_WAKABA_APP, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        AddVectorInPlace(mVelocity, *&mEntryAcceleration);
+        mVelocity += *&mEntryAcceleration;
         AdvancePositionByAngle();
         u8 reachedTarget = 0;
         if (mEntryKind < 2) {
@@ -348,7 +348,7 @@ BOOL Wakaba::AdvanceFall() {
         ApproachTargetVelocityY();
         AdvancePositionByAngle();
         if (mTimer == 0) {
-            AddVectorInPlace(mTailPos, *&mVelocityHistory[mHistoryReadIndex]);
+            mTailPos += *&mVelocityHistory[mHistoryReadIndex];
             mHistoryReadIndex = mHistoryReadIndex + 1;
             if (mHistoryReadIndex >= 64) {
                 mHistoryReadIndex = 0;
@@ -391,7 +391,7 @@ BOOL Wakaba::AdvanceLanding() {
                     }
                 }
             }
-            AddVectorInPlace(mTailPos, *&mVelocityHistory[mHistoryReadIndex]);
+            mTailPos += *&mVelocityHistory[mHistoryReadIndex];
             mHistoryReadIndex = mHistoryReadIndex + 1;
             if (mHistoryReadIndex >= 64) {
                 mHistoryReadIndex = 0;
@@ -678,7 +678,7 @@ BOOL Wakaba::AdvanceCrawl() {
                 movement.x = MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[(slopeAngle >> 4) * 2 + 1]);
                 movement.y = MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[(slopeAngle >> 4) * 2]);
                 movement.z = 0;
-                AddVectorInPlace(mCrawlPos, movement);
+                mCrawlPos += movement;
                 if (mCrawlContact.AdvanceCrawl() == 0) {
                     mMoveSpeed = 0;
                 }
@@ -802,7 +802,7 @@ BOOL Wakaba::AdvanceCrawl() {
                 cornerMovement.x = MUL_FIXED12_ROUNDED(mSlowMoveSpeed, data_02080304[(cornerSlopeAngle >> 4) * 2 + 1]);
                 cornerMovement.y = MUL_FIXED12_ROUNDED(mSlowMoveSpeed, data_02080304[(cornerSlopeAngle >> 4) * 2]);
                 cornerMovement.z = 0;
-                AddVectorInPlace(mCrawlPos, cornerMovement);
+                mCrawlPos += cornerMovement;
                 if (mCrawlContact.AdvanceCrawl() == 0) {
                     mMoveSpeed = 0;
                 }
@@ -873,7 +873,7 @@ BOOL Wakaba::AdvanceDefeatedFall() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mTimer == 0) {
-            AddVectorInPlace(mTailPos, *&mVelocityHistory[mHistoryReadIndex]);
+            mTailPos += *&mVelocityHistory[mHistoryReadIndex];
             mHistoryReadIndex = mHistoryReadIndex + 1;
             if (mHistoryReadIndex >= 64) {
                 mHistoryReadIndex = 0;

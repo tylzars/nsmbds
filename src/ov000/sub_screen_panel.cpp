@@ -334,7 +334,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 slot) {
     randomValue = AdvanceRandomAndSetCaller();
     randomValue = ((randomValue & 0x7fff) * 90) >> 15;
     gBoxStateTimers[slot] = randomValue;
-    SetPlaneVectorXY(gBoxScales[slot], 0x1000, 0x1000);
+    gBoxScales[slot].SetXY(0x1000, 0x1000);
     gBoxAngles[slot] = 0;
     mHintTimer[slot] = 0;
     gBoxYOffsets[slot] = 0;
@@ -590,7 +590,7 @@ void SetSlotPowerAndStartBoxState(s32 slot, u32 storedPower) {
     SetSlotStoredPower(slot, storedPower);
     gBoxStateTimers[slot] = 15;
     gBoxStates[slot] = 8;
-    SetPlaneVectorXY(gBoxScales[slot], 0x1333 - gBoxStateTimers[slot] * 0x133, 0x1333 - gBoxStateTimers[slot] * 0x133);
+    gBoxScales[slot].SetXY(0x1333 - gBoxStateTimers[slot] * 0x133, 0x1333 - gBoxStateTimers[slot] * 0x133);
     gBoxAngles[slot] = 0;
     gBoxYOffsets[slot] = 0;
     if (slot == gCurrentSlot) {

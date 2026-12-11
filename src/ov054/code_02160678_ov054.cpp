@@ -79,7 +79,7 @@ void ThreePartCurveBand::Draw(Vector *pos, ThreePartBandPoint *point, ThreePartB
         firstSideOffset.mY <<= 4;
         u16 firstDistanceTexCoord;
         {
-            PlaneVector firstPointPlusOffset = ComputeSum(point->mPos, &firstSideOffset.mX);
+            PlaneVector firstPointPlusOffset = point->mPos.ComputeSum(&firstSideOffset.mX);
             firstDistanceTexCoord = (s16) (distanceInPart >> 8);
             vertexX = firstPointPlusOffset.mX >> 6;
             vertexY = firstPointPlusOffset.mY >> 6;
@@ -117,7 +117,7 @@ void ThreePartCurveBand::Draw(Vector *pos, ThreePartBandPoint *point, ThreePartB
         u32 interiorMinusPacked;
         u16 interiorDistanceTexCoord;
         {
-            PlaneVector interiorPointPlusOffset = ComputeSum(point->mPos, &interiorSideOffset.mX);
+            PlaneVector interiorPointPlusOffset = point->mPos.ComputeSum(&interiorSideOffset.mX);
             interiorDistanceTexCoord = (s16) (interiorDistanceInPart >> 8);
             interiorPlusVertexX = interiorPointPlusOffset.mX >> 6;
             interiorPlusVertexY = interiorPointPlusOffset.mY >> 6;
@@ -160,7 +160,7 @@ void ThreePartCurveBand::Draw(Vector *pos, ThreePartBandPoint *point, ThreePartB
         lastSideOffset.mY <<= 4;
         u16 lastDistanceTexCoord;
         {
-            PlaneVector lastPointPlusOffset = ComputeSum(point->mPos, &lastSideOffset.mX);
+            PlaneVector lastPointPlusOffset = point->mPos.ComputeSum(&lastSideOffset.mX);
             lastDistanceTexCoord = (s16) (lastDistanceInPart >> 8);
             vertexX = lastPointPlusOffset.mX >> 6;
             vertexY = lastPointPlusOffset.mY >> 6;
@@ -205,7 +205,7 @@ PlaneVector *ThreePartCurveBand::RefreshExtendedPoints(s32 count) {
     PlaneVector lastDifference = ComputePairDifference(control, &control[-1].mX);
     lastDifference.mX = lastDifference.mX << 1;
     lastDifference.mY = lastDifference.mY << 1;
-    PlaneVector mirrored = ComputeSum(lastDifference, &control[-1].mX);
+    PlaneVector mirrored = lastDifference.ComputeSum(&control[-1].mX);
     write->mX = mirrored.mX;
     write->mY = mirrored.mY;
     return write + 1;
@@ -250,7 +250,7 @@ PlaneVector *CurveBand::RefreshExtendedPoints(s32 count) {
     PlaneVector lastDifference = ComputePairDifference(control, &control[-1].mX);
     lastDifference.mX = lastDifference.mX << 1;
     lastDifference.mY = lastDifference.mY << 1;
-    PlaneVector mirrored = ComputeSum(lastDifference, &control[-1].mX);
+    PlaneVector mirrored = lastDifference.ComputeSum(&control[-1].mX);
     write->mX = mirrored.mX;
     write->mY = mirrored.mY;
     return write + 1;
@@ -590,7 +590,7 @@ void CurveBand::Draw(Vector *pos, BandPoint *point, BandPoint *bandPointsEnd) {
         firstSideOffset.mX *= halfWidth;
         firstSideOffset.mY *= halfWidth;
         {
-            PlaneVector firstPointPlusOffset = ComputeSum(point->mPos, &firstSideOffset.mX);
+            PlaneVector firstPointPlusOffset = point->mPos.ComputeSum(&firstSideOffset.mX);
             vertexY = firstPointPlusOffset.mY >> 6;
             vertexX = firstPointPlusOffset.mX >> 6;
             u32 firstPlusPacked = (u16) vertexX | ((u16) vertexY << 16);
@@ -621,7 +621,7 @@ void CurveBand::Draw(Vector *pos, BandPoint *point, BandPoint *bandPointsEnd) {
             interiorSideOffset.mX *= halfWidth;
             interiorSideOffset.mY *= halfWidth;
             {
-                PlaneVector interiorPointPlusOffset = ComputeSum(point->mPos, &interiorSideOffset.mX);
+                PlaneVector interiorPointPlusOffset = point->mPos.ComputeSum(&interiorSideOffset.mX);
                 vertexY = interiorPointPlusOffset.mY >> 6;
                 vertexX = interiorPointPlusOffset.mX >> 6;
                 u32 interiorPlusPacked = (u16) vertexX | ((u16) vertexY << 16);
@@ -646,7 +646,7 @@ void CurveBand::Draw(Vector *pos, BandPoint *point, BandPoint *bandPointsEnd) {
         lastSideOffset.mX *= halfWidth;
         lastSideOffset.mY *= halfWidth;
         {
-            PlaneVector lastPointPlusOffset = ComputeSum(point->mPos, &lastSideOffset.mX);
+            PlaneVector lastPointPlusOffset = point->mPos.ComputeSum(&lastSideOffset.mX);
             vertexY = lastPointPlusOffset.mY >> 6;
             vertexX = lastPointPlusOffset.mX >> 6;
             u32 lastPlusPacked = (u16) vertexX | ((u16) vertexY << 16);

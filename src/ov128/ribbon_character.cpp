@@ -266,12 +266,12 @@ void AdvanceArray(void) {
 
 void WriteLightsAndDrawArrayAndMarkers(void) {
     Vector firstLightDirection(0, 0, -4088);
-    RotateYZ(firstLightDirection, 8192);
-    RotateXZ(firstLightDirection, 0);
+    firstLightDirection.RotateYZ(8192);
+    firstLightDirection.RotateXZ(0);
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbLightVector(0, firstLightDirection.x, firstLightDirection.y, firstLightDirection.z);
     Vector secondLightDirection(0, 0, -4088);
-    RotateYZ(secondLightDirection, -8192);
+    secondLightDirection.RotateYZ(-8192);
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbLightVector(0, secondLightDirection.x, secondLightDirection.y, secondLightDirection.z);
     for (s32 index = 0; index < gArrayCount; index++) {
@@ -609,14 +609,14 @@ void RibbonCharacter::StartImpulseMove() {
     Vector contactVector(*crossDirection);
     {
         Vector removedPart = contactVector.ComputeMultiplied(
-            (((s64) ComputeVectorDotProduct(mVelocity, contactVector) * 4608 + 0x800) >> 12));
-        func_ov128_020c0abc_inline(mVelocity, removedPart);
+            (((s64) mVelocity.ComputeDotProduct(contactVector) * 4608 + 0x800) >> 12));
+        mVelocity -= removedPart;
     }
     s32 crossShare = FX_Div(halfLength, halfLength + offsetMagnitude);
     mGravity = gGravity;
     {
         Vector impulse = contactVector.ComputeMultiplied((((s64) gLaunchSpeedY * crossShare + 0x800) >> 12));
-        AddVectorInPlace(mVelocity, impulse);
+        mVelocity += impulse;
     }
     s32 clampedVelocityX = mVelocity.x;
     if (clampedVelocityX < -4096) {
@@ -719,8 +719,8 @@ void RibbonCharacter::StartImpulseMoveWithEmitters() {
     Vector contactVector(*crossDirection);
     {
         Vector removedPart = contactVector.ComputeMultiplied(
-            (((s64) ComputeVectorDotProduct(mVelocity, contactVector) * 5120 + 0x800) >> 12));
-        func_ov128_020c0abc_inline(mVelocity, removedPart);
+            (((s64) mVelocity.ComputeDotProduct(contactVector) * 5120 + 0x800) >> 12));
+        mVelocity -= removedPart;
     }
     b = FX_Div(b, b + offsetMagnitude);
     mGravity = gGravity;
@@ -732,7 +732,7 @@ void RibbonCharacter::StartImpulseMoveWithEmitters() {
     mObjectId = KeepOrAddFixedIndexEmitterEntry(mObjectId, mPos.x, mPos.y, mPos.z);
     {
         Vector impulse = contactVector.ComputeMultiplied((((s64) gMaxSpeedY * b + 0x800) >> 12));
-        AddVectorInPlace(mVelocity, impulse);
+        mVelocity += impulse;
     }
     s32 clampedVelocityX = mVelocity.x;
     if (clampedVelocityX < -4096) {
@@ -976,7 +976,7 @@ void RibbonCharacter::ResetIfBelowBottom() {
 
 void RibbonCharacter::AdvanceVelocityAndPosition() {
     ApproachTargetValue(&mVelocity.y, gVelocityYLimit, mGravity);
-    AddVectorInPlace(mPos, mVelocity);
+    mPos += mVelocity;
 }
 
 void RibbonCharacter::AdvanceHandlerAndMove() {

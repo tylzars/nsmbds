@@ -86,8 +86,8 @@ Process::Process() : mLinks(this) {
     mCreationParam = gPendingCreationParam;
     mKindNumber = gPendingKindNumber;
     mCategory = gPendingCategory;
-    AddTreeLinkAsLastChildOrRoot(&gConnectTree, &mLinks, gPendingParentLinks);
-    AddObjectLinkToFront(&gObjectIdLists[mLinks.ComputeIdListIndex()], &mLinks.mIdLink);
+    gConnectTree.AddTreeLinkAsLastChildOrRoot(&mLinks, gPendingParentLinks);
+    gObjectIdLists[mLinks.ComputeIdListIndex()].AddToFront(&mLinks.mIdLink);
     kindRecord = gKindRecordsByNumber[mKindNumber];
     SetListAndNextPriority(&mLinks.mFirstPriorityLink, kindRecord->mKind.mFirstPriority);
     SetListAndNextPriority(&mLinks.mSecondPriorityLink, kindRecord->mKind.mSecondPriority);
@@ -119,7 +119,7 @@ void Process::ProcessCreateResult(s32 state) {
     if (state != 2) {
         return;
     }
-    RemoveObjectLink(&gCreateList, &mLinks.mFirstPriorityLink);
+    gCreateList.Remove(&mLinks.mFirstPriorityLink);
     b = gLoopProcNumber == 3;
     if (b) {
         mJoinPending = 1;
@@ -145,9 +145,9 @@ void Process::ProcessDeleteResult(s32 state) {
     if (state != 2) {
         return;
     }
-    TryRemoveLeafTreeLink(&gConnectTree, &mLinks);
-    RemoveObjectLink(&gObjectIdLists[mLinks.ComputeIdListIndex()], &mLinks.mIdLink);
-    RemoveObjectLink(&gDeleteList, &mLinks.mFirstPriorityLink);
+    gConnectTree.TryRemoveLeafTreeLink(&mLinks);
+    gObjectIdLists[mLinks.ComputeIdListIndex()].Remove(&mLinks.mIdLink);
+    gDeleteList.Remove(&mLinks.mFirstPriorityLink);
     if (mHeap != NULL) {
         DeleteHeapWrapper(mHeap);
     }
@@ -336,18 +336,18 @@ void Process::RunCreateOrQueue() {
             mQueuePending = 1;
             return;
         }
-        AddObjectLinkToBack(&gCreateList, &mLinks.mFirstPriorityLink);
+        gCreateList.AddToBack(&mLinks.mFirstPriorityLink);
     }
 }
 
 s32 Process::RunCreatePass() {
-    return RunGatedPass(this, Process::TryInitOnCreateFunc(), Process::TryPassCreateGateFunc(),
+    return RunGatedPass(Process::TryInitOnCreateFunc(), Process::TryPassCreateGateFunc(),
                         Process::ProcessCreateResultFunc());
 }
 
 s32 Process::RunDeletePass() {
     u16 kindNumber = mKindNumber;
-    s32 result = RunGatedPass(this, Process::ReleaseFunc(), Process::TryPassDeleteGateFunc(),
+    s32 result = RunGatedPass(Process::ReleaseFunc(), Process::TryPassDeleteGateFunc(),
                               Process::ProcessDeleteResultFunc());
     if (result == 1) {
         RunReleaseKindOverlaysHook(kindNumber);
@@ -357,7 +357,7 @@ s32 Process::RunDeletePass() {
 
 BOOL Process::IsAnyChildCreating() {
     TreeLink *headLinks = &mLinks;
-    TreeLink *endLinks = ComputeNextLinkAfterSubtree(headLinks);
+    TreeLink *endLinks = headLinks->ComputeNextLinkAfterSubtree();
     ObjectTreeLink *childLinks = (ObjectTreeLink *) headLinks->mFirstChild;
     u32 isCreating;
     while (childLinks != NULL && childLinks != endLinks) {
@@ -365,7 +365,7 @@ BOOL Process::IsAnyChildCreating() {
         if (isCreating) {
             return TRUE;
         }
-        childLinks = ComputeNextLinkDepthFirst(childLinks);
+        childLinks = childLinks->ComputeNextLinkDepthFirst();
     }
 
     return FALSE;

@@ -197,7 +197,7 @@ Vector WorldObject::ComputeClampedMovement(Vector *velocityPtr) {
 }
 
 void WorldObject::AddPosVector(Vector *step) {
-    AddVectorInPlace(mPos, *step);
+    mPos += *step;
 }
 
 void WorldObject::AdvancePosByVelocity() {

@@ -38,27 +38,12 @@ struct CourseEntry {
     /* 06 */ u16 mUnk_06;
     /* 08 */ u8 mEntryId;
     /* 09 */ u8 mUnk_09;
-    union {
-        /* 0a */ u16 mUnk_0a_u16;
-        struct {
-            /* 0a */ u8 mUnk_0a;
-            /* 0b */ u8 mGroupNumber;
-        };
-    };
-    union {
-        /* 0c */ u16 mUnk_0c_u16;
-        struct {
-            /* 0c */ u8 mDestinationEntryId;
-            /* 0d */ u8 mZoom;
-        };
-    };
-    union {
-        /* 0e */ u16 mUnk_0e_u16;
-        struct {
-            /* 0e */ u8 mEntranceType;
-            /* 0f */ u8 mFlags;
-        };
-    };
+    /* 0a */ u8 mUnk_0a;
+    /* 0b */ u8 mGroupNumber;
+    /* 0c */ u8 mDestinationEntryId;
+    /* 0d */ u8 mZoom;
+    /* 0e */ u8 mEntranceType;
+    /* 0f */ u8 mFlags;
     /* 10 */ u8 mUnk_10;
     /* 11 */ u8 mUnk_11;
     /* 12 */ u8 mContainingRectId;

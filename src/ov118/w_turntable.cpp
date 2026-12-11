@@ -348,7 +348,7 @@ SlotPlayer *WTurntable::FindMatchingObject(s32 *outValue) {
                 Vector riderPosition = *riderPositionPtr;
                 offsetToRider.mX = riderPosition.x - mPos.x;
                 offsetToRider.mY = riderPosition.y - mPos.y;
-                *outValue = ComputeLength(offsetToRider);
+                *outValue = offsetToRider.ComputeLength();
             }
             return object;
         }

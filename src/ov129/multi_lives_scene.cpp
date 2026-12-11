@@ -300,8 +300,8 @@ s32 MultiLivesScene::AdvanceOnExecute() {
 
 void SetGlobalLight(void) {
     Vector lightVector(0, 0, -4088);
-    RotateYZ(lightVector, 0);
-    RotateXZ(lightVector, 12288);
+    lightVector.RotateYZ(0);
+    lightVector.RotateXZ(12288);
     NNS_G3dGlbLightColor(0, 0x7fff);
     NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);
 }

@@ -49,20 +49,6 @@ struct LayoutOamRecord {
     /* 8 */ u16 mUnk_08;
 };
 
-struct Unk02039774 {
-    /* 00 */ const OamSourceEntry *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-};
-
-struct EntryTablePair {
-    /* 00 */ const Unk02039774 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ const Unk02039774 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-};
-
-extern EntryTablePair gAnimationTables;
 extern OamSourceEntry *gSubScreenEntryLists[7];
 
 void SetSecondLayoutSet(Unk02055978 *layoutBncdFile, LayoutFile *layoutFile, void *rectTable);

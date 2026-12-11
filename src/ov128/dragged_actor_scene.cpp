@@ -120,7 +120,7 @@ void DraggedActor::AdvanceMoveToTouch() {
         if (*(volatile s32 *) &mVelocity.mX != 0 || mVelocity.mY != 0) {
             mPos.mX += mVelocity.mX;
             mPos.mY += mVelocity.mY;
-            s32 velocityLength = ComputeLength(mVelocity);
+            s32 velocityLength = mVelocity.ComputeLength();
             if (velocityLength - 512 < 0) {
                 mVelocity.mX = 0;
                 mVelocity.mY = 0;
@@ -137,7 +137,7 @@ void DraggedActor::AdvanceMoveToTouch() {
             s32 rowDelta = mPos.mY - mPrevPos.mY;
             dragDelta.mX = mPos.mX - mPrevPos.mX;
             dragDelta.mY = rowDelta;
-            s32 dragDistance = ComputeLength(dragDelta);
+            s32 dragDistance = dragDelta.ComputeLength();
             if (mIsDragging == 1 && dragDistance >= 65536) {
                 if (dragDelta.TryNormalize() != 0) {
                     mPos.mX = mPrevPos.mX;
@@ -627,7 +627,7 @@ void DraggedActorScene::AdvanceRound() {
                     if (shotSpeed >= 0x8000) {
                         shotSpeed = 0x8000;
                     }
-                    SetPlaneVectorXY(shotVelocity, mActor.mPos.mX - startColumn, mActor.mPos.mY - startRow);
+                    shotVelocity.SetXY(mActor.mPos.mX - startColumn, mActor.mPos.mY - startRow);
                     if (shotVelocity.TryNormalize() != 0) {
                         shotVelocity.MultiplyInPlace(shotSpeed);
                     }

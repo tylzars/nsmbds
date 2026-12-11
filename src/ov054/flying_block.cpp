@@ -166,7 +166,7 @@ BOOL FlyingBlock::AdvanceWavePosition() {
     } else {
         waveHeight = MUL_FIXED12_ROUNDED(data_02080304[(mWaveAngle >> 4) * 2], 0x10000);
     }
-    AddVectorInPlace(mPosBeforeWave, *&mVelocity);
+    mPosBeforeWave += *&mVelocity;
     mPos.x = mPosBeforeWave.x;
     mPos.y = mPosBeforeWave.y + waveHeight;
     mPos.z = mPosBeforeWave.z;

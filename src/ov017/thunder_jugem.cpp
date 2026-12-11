@@ -1229,7 +1229,7 @@ BOOL ThunderJugem::AdvanceSquash() {
         mVelocity.x = 0;
         mVelocity.y = -0x4000;
         Vector emitterPos(mPos);
-        SetVectorComponents(emitterPos, mPos.x, mPos.y + 0x18000, mPos.z);
+        emitterPos.SetComponents(mPos.x, mPos.y + 0x18000, mPos.z);
         CreateSecondEmitterAt(23, emitterPos);
         CreateSecondEmitterAt(24, emitterPos);
         CreateSecondEmitterAt(25, emitterPos);
@@ -1243,7 +1243,7 @@ BOOL ThunderJugem::AdvanceSquash() {
         Vector *slotObjectPosPtr = &objectBySlot->mPos;
         Vector carryPos(*slotObjectPosPtr);
         carryPos.y = mCarryNodePos.y;
-        SetVectorComponents(objectBySlot->mPos, carryPos.x, carryPos.y, carryPos.z);
+        objectBySlot->mPos.SetComponents(carryPos.x, carryPos.y, carryPos.z);
         u32 topContactResult = mMainTileContact.RefreshTopContactWithLine();
         if (topContactResult != 0) {
             mVelocity.y = 0;

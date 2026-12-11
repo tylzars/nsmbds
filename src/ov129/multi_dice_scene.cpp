@@ -1420,7 +1420,7 @@ void MultiDie::DrawDieImage(PlaneVector groupPos) {
     }
     PlaneVector screenPos;
     if (mOwner->mPlayerIndex == gOwnParticipantIndex) {
-        screenPos = ComputeSum(mPos, &groupPos.mX);
+        screenPos = mPos.ComputeSum(&groupPos.mX);
     } else {
         screenPos.mX = (s32) (((s64) (mPos.mX - 180224) * 3277 + 2048) >> 12) + 180224;
         screenPos.mY = mPos.mY;
@@ -1722,8 +1722,8 @@ void TokenPayoutCounter::InitForPlayerWithAmount(s32 amount, s32 playerIndex) {
 }
 
 PlaneVector TokenPayoutCounter::GetAmountPos() {
-    PlaneVector anchoredAmountPos = ComputeSum(mAmountPos, &mAnchorPos->mX);
-    PlaneVector amountPos = ComputeSum(anchoredAmountPos, &mOffsetPos.mX);
+    PlaneVector anchoredAmountPos = mAmountPos.ComputeSum(&mAnchorPos->mX);
+    PlaneVector amountPos = anchoredAmountPos.ComputeSum(&mOffsetPos.mX);
     return amountPos;
 }
 
@@ -1732,12 +1732,12 @@ PlaneVector TokenPayoutCounter::GetTouchPos() {
 }
 
 PlaneVector TokenPayoutCounter::GetTallyPos() {
-    return ComputeSum(mTallyPos, &mAnchorPos->mX);
+    return mTallyPos.ComputeSum(&mAnchorPos->mX);
 }
 
 PlaneVector TokenPayoutCounter::GetMarkerPos() {
-    PlaneVector anchoredMarkerPos = ComputeSum(mMarkerPos, &mAnchorPos->mX);
-    PlaneVector markerPos = ComputeSum(anchoredMarkerPos, &mOffsetPos.mX);
+    PlaneVector anchoredMarkerPos = mMarkerPos.ComputeSum(&mAnchorPos->mX);
+    PlaneVector markerPos = anchoredMarkerPos.ComputeSum(&mOffsetPos.mX);
     return markerPos;
 }
 
@@ -1815,7 +1815,7 @@ void TokenPayoutCounter::StartOffsetMoveToPos(PlaneVector *point) {
         mOffsetPos.mY -= (GetScreenGap() + 192) << 12;
         mLayer = -1;
     }
-    mSpeedPerCall = ComputeLength((ComputePairDifference(&mOffsetPos, &mTargetOffsetPos.mX)));
+    mSpeedPerCall = (ComputePairDifference(&mOffsetPos, &mTargetOffsetPos.mX)).ComputeLength();
     mSpeedPerCall = mSpeedPerCall / 32;
 }
 

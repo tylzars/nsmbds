@@ -471,7 +471,7 @@ s32 Gesso::DrawObject() {
                 drawScale.y = mDrawScale.y;
                 drawScale.z = mDrawScale.z;
             } else {
-                SetVectorComponents(drawScale, mScale.x >> 1, mScale.y >> 1, mScale.z >> 1);
+                drawScale.SetComponents(mScale.x >> 1, mScale.y >> 1, mScale.z >> 1);
             }
             if (mDetachTimer != 0) {
                 NNS_G3dMdlSetMdlPolygonModeAll(mGessoNsbmdAndNsbca[i].mModelResource, 2);

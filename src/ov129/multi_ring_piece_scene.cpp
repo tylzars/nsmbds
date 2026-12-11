@@ -306,7 +306,7 @@ void MultiRingPieceScene::ResetForStartCode(s32 restartArg) {
         mPieces[i].mAngle = ringStartAngle + (i * 65536) / mPiecesRemaining;
         mPieces[i].mPos.mX = 0;
         mPieces[i].mPos.mY = 196608;
-        Rotate(mPieces[i].mPos, mPieces[i].mAngle);
+        mPieces[i].mPos.Rotate(mPieces[i].mAngle);
         mPieces[i].mPos.mX += 524288;
         mPieces[i].mPos.mY += 393216;
         mPieces[i].mIsActive = 1;
@@ -495,7 +495,7 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
                         BOOL isNearPiece;
                         {
                             PlaneVector offsetToPiece = ComputePairDifference((&mPieces[i].mPos), &mTouchPos.mX);
-                            isNearPiece = ComputeLength(offsetToPiece) < 0x18000;
+                            isNearPiece = offsetToPiece.ComputeLength() < 0x18000;
                         }
                         if (isNearPiece) {
                             StartSound2(NCS_SE_MGH_HANA_CHIGIRU);
@@ -521,7 +521,7 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
                             BOOL isNearOwnPiece;
                             {
                                 PlaneVector offsetToOwnPiece = ComputePairDifference((&mPieces[i].mPos), &mTouchPos.mX);
-                                isNearOwnPiece = ComputeLength(offsetToOwnPiece) < 0x18000;
+                                isNearOwnPiece = offsetToOwnPiece.ComputeLength() < 0x18000;
                             }
                             if (isNearOwnPiece) {
                                 mPieces[i].mIsDragged = 1;

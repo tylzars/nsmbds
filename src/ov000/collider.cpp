@@ -197,7 +197,7 @@ BOOL IsCenterDistanceWithinSizes(Collider *first, Collider *second) {
     secondCenter.mY = secondParams->mOffsetY + secondOwner->mPos.y;
     centerDelta.mX = secondCenter.mX - firstCenter.mX;
     centerDelta.mY = secondCenter.mY - firstCenter.mY;
-    if (ComputeLength(centerDelta) <=
+    if (centerDelta.ComputeLength() <=
         (firstParams->mHalfWidth + firstParams->mHalfHeight + secondParams->mHalfWidth + secondParams->mHalfHeight) /
             2) {
         return TRUE;

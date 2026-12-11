@@ -91,7 +91,7 @@ BOOL ModelProjectile::AdvanceFourthKind() {
         UpdatePos();
         mRotation.mAngleZ = mRotation.mAngleZ + 0x400;
         Vector emitterPos;
-        SetVectorComponents(emitterPos, mPos.x, mPos.y, 0x101000);
+        emitterPos.SetComponents(mPos.x, mPos.y, 0x101000);
         if (ClassifyContact() != 0) {
             mUnk_7c = 0;
             CreateSecondEmitterAt(0x1b, emitterPos);
@@ -122,10 +122,10 @@ BOOL ModelProjectile::AdvanceFourthKind() {
             reverseDirection[0] = -unitVelocity.x;
             reverseDirection[1] = -unitVelocity.y;
             reverseDirection[2] = -unitVelocity.z;
-            SetVectorComponents(emitterPos, mPos.x, mPos.y, mPos.z);
+            emitterPos.SetComponents(mPos.x, mPos.y, mPos.z);
             mUnk_8c = KeepOrCreateSecondEmitterEntry(mUnk_8c, 0x14, emitterPos, reverseDirection, NULL, NULL,
                                                      GetEmitterKeeper());
-            SetVectorComponents(emitterPos, mPos.x, mPos.y, mPos.z);
+            emitterPos.SetComponents(mPos.x, mPos.y, mPos.z);
             mUnk_90 = KeepOrCreateSecondEmitterEntry(mUnk_90, 0x15, emitterPos, reverseDirection, NULL, NULL, NULL);
         }
     }
