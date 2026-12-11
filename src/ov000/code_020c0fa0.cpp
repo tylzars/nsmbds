@@ -137,7 +137,7 @@ void AdvanceSelectionInput(void) {
                 break;
         }
     } else {
-        firstPressedBits = data_02087650[0].mPressedBits;
+        firstPressedBits = gParticipantInputBits[0].mPressedBits;
         if (((firstPressedBits & 1) != 0 && gSelectedRow == 2) || (firstPressedBits & 2) != 0) {
             gSelectedRow = 2;
             gSelectionScreenState = SELECTION_SCREEN_STATE_THIRD_ROW_OFFSET_GROW;
@@ -151,7 +151,7 @@ void AdvanceSelectionInput(void) {
                 }
             }
         } else {
-            pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
+            pressedBits = gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits;
             if ((pressedBits & 0x80) != 0 || (pressedBits & 1) != 0) {
                 if (gSelectedRow < 2) {
                     gSelectedRow++;
@@ -321,9 +321,10 @@ void DrawSelectionRows(void) {
     AddSubOamEntriesAtEntryPos(0, gFirstRowEntriesAtEntryPos0, 0, rowNotSelected, 0, 0, 0, NULL, 0, firstRowOffsetX, 0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && touchedRect == 2) || (i == 1 && touchedRect == 3) ||
-            (gSelectedRow == 0 &&
-             ((i == 0 && (data_02087650[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_LEFT) != 0) ||
-              (i == 1 && (data_02087650[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_RIGHT) != 0)))) {
+            (gSelectedRow == 0 && ((i == 0 && (gParticipantInputBits[gOwnParticipantInputIndex].mDownBits &
+                                               DOWN_AND_PRESSED_BITS_LEFT) != 0) ||
+                                   (i == 1 && (gParticipantInputBits[gOwnParticipantInputIndex].mDownBits &
+                                               DOWN_AND_PRESSED_BITS_RIGHT) != 0)))) {
             addend = 1;
         } else if (gSelectedRow == 0) {
             addend = 0;
@@ -361,9 +362,10 @@ void DrawSelectionRows(void) {
                                0);
     for (i = 0; i < 2; i++) {
         if ((i == 0 && touchedRect == 4) || (i == 1 && touchedRect == 5) ||
-            (gSelectedRow == 1 &&
-             ((i == 0 && (data_02087650[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_LEFT) != 0) ||
-              (i == 1 && (data_02087650[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_RIGHT) != 0)))) {
+            (gSelectedRow == 1 && ((i == 0 && (gParticipantInputBits[gOwnParticipantInputIndex].mDownBits &
+                                               DOWN_AND_PRESSED_BITS_LEFT) != 0) ||
+                                   (i == 1 && (gParticipantInputBits[gOwnParticipantInputIndex].mDownBits &
+                                               DOWN_AND_PRESSED_BITS_RIGHT) != 0)))) {
             addend = 1;
         } else if (gSelectedRow == 1) {
             addend = 0;

@@ -79,8 +79,8 @@ public:
     virtual ~TextReader();
     virtual void ResetForNewText();
     virtual void FinishText();
-    virtual void ProcessCharacter(DecodedCharacter *a);
-    virtual void ProcessCommand(TextCommand *a);
+    virtual void ProcessCharacter(DecodedCharacter *decodedCharacter);
+    virtual void ProcessCommand(TextCommand *command);
     void PopReadPtr();
     void PushAndReplaceReadPtr(u8 *newReadPtr);
     void ResetToReaderState(TextReader *reader);
@@ -139,10 +139,10 @@ public:
     /* 24 */ u8 mTextBuffer[0x40];
 };
 
-class UnkStruct_02016258 : public TextBuffer {
+class HalfwordTextBuffer : public TextBuffer {
 public:
-    UnkStruct_02016258();
-    virtual ~UnkStruct_02016258();
+    HalfwordTextBuffer();
+    virtual ~HalfwordTextBuffer();
     virtual u32 GetTextBufferSize();
     virtual u8 *GetTextBuffer();
     void WriteDecimal(u32 number);

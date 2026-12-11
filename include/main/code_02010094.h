@@ -110,7 +110,7 @@ void RegisterConnectionCallbacks(void (*waitLoopCallback)(void), void (*shutDown
 void UpdateSoundRequest(void);
 void AdvanceConnection(void);
 void WriteOwnRecordAndExchangeBytes(void);
-void InitConnectionState(u32 a);
+void InitConnectionState(u32 startArgumentPlusOne);
 
 extern char gIplNewMarioNclPath[28];
 extern char gIplNewMarioNcgPath[28];
@@ -130,14 +130,14 @@ extern u8 gMessageThreadCreated;
 extern u8 data_02088838;
 extern u8 gUnreadIsWindowActive;
 extern u8 data_02088824;
-extern u8 data_02088820;
+extern u8 gUnreadConnectionInitOne;
 extern u8 gParentStartArgument;
-extern u16 data_02088848;
+extern u16 gUnreadConnectionInitZero;
 extern u32 gSessionGgid;
 extern void (*gWaitLoopCallback)(void);
 extern void (*gShutDownCallback)(void);
 extern ParticipantInfo *gParticipantInfos;
 extern u32 gRandomCallerAddress;
-extern void (*gLinkLevelOamCallback)(u32 a, u32 b);
+extern void (*gLinkLevelOamCallback)(u32 tileIndex, u32 paletteIndex);
 extern Heap *gMessageThreadHeap;
 extern u8 *gMessageThreadStack;

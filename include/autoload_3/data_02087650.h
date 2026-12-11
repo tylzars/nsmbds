@@ -22,4 +22,4 @@ struct DownAndPressedBits {
     /* 02 */ u16 mPressedBits;
 };
 
-extern DownAndPressedBits data_02087650[4];
+extern DownAndPressedBits gParticipantInputBits[4];

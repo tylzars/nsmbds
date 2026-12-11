@@ -266,11 +266,11 @@ s32 StartSeqUnlessCurrent(s32 sequenceId, s32 force) {
     return startResult;
 }
 
-void StopSeqAndClearRequest(s32 a) {
+void StopSeqAndClearRequest(s32 fadeFrames) {
     gCurrentSeqId = -1;
     gSoundRequest = -2;
     gLastSoundRequest = -1;
-    StopCurrentSeqAndClearState(a);
+    StopCurrentSeqAndClearState(fadeFrames);
 }
 
 static inline BOOL IsLastSoundRequestNone(void) {

@@ -324,10 +324,11 @@ void AppendGlyph(u32 glyph, u32 maskSelect) {
 }
 
 void RenderTextToScreenMap(u32 textIndex, u16 tileOffset, u16 mapOffset, u32 alignment, u8 maskSelect) {
-    u8 *f = (u8 *) gTextData + 0x20;
+    u8 *dataCursor = (u8 *) gTextData + 0x20;
     s32 isTextEnd;
     u16 lineWidthTiles;
-    gTextPos = (u16 *) (*((u32 *) (f + textIndex * 8 + 16)) + (u32) (f + *((u32 *) (f + 4)) + 8));
+    gTextPos =
+        (u16 *) (*((u32 *) (dataCursor + textIndex * 8 + 16)) + (u32) (dataCursor + *((u32 *) (dataCursor + 4)) + 8));
     gRenderedTextIndex = textIndex;
     gGlyphMaskSelect = maskSelect;
     ClearScreenMapRows(gScreenMapAtOffset, gLineWidthTiles, gLineCount);
@@ -357,11 +358,11 @@ void RenderTextToScreenMap(u32 textIndex, u16 tileOffset, u16 mapOffset, u32 ali
             startPixelOffset = 0;
         }
         isTextEnd = AppendLineGlyphs(startPixelOffset & 7);
-        f = gTileData + ((startPixelOffset >> 3) + (gFirstTextTileIndex + tileOffset) << 5);
+        dataCursor = gTileData + ((startPixelOffset >> 3) + (gFirstTextTileIndex + tileOffset) << 5);
         j = textWidth + (startPixelOffset & 7) + 7 >> 3 << 5;
-        MIi_CpuCopy32(gTopLineBuffer, f, j);
-        f += gLineWidthTiles * 32;
-        MIi_CpuCopy32(gBottomLineBuffer, f, j);
+        MIi_CpuCopy32(gTopLineBuffer, dataCursor, j);
+        dataCursor += gLineWidthTiles * 32;
+        MIi_CpuCopy32(gBottomLineBuffer, dataCursor, j);
         tileOffset = tileOffset + gLineWidthTiles * 2;
         mapOffset = mapOffset + 0x40;
     } while (isTextEnd == 0);

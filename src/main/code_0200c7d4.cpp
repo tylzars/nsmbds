@@ -12,7 +12,7 @@ BOOL AddMainOamEntriesRotatedScaled(OamSourceEntry *sourceEntry, s32 offsetX, s3
     u8 k;
     u32 sizeTableIndex;
     s32 sine;
-    u8 n;
+    u8 entryMBits;
     s32 y;
     s32 cosine;
     OamSourceEntry outputEntry;
@@ -21,7 +21,7 @@ BOOL AddMainOamEntriesRotatedScaled(OamSourceEntry *sourceEntry, s32 offsetX, s3
     u16 entryMatrixIndex;
     s32 height;
     k = (flags & 0x30) >> 4;
-    n = (flags & 0xc0) >> 6;
+    entryMBits = (flags & 0xc0) >> 6;
     PlaneVector inverseScale;
     sine = data_02080304[(angle >> 4) * 2];
     cosine = data_02080304[(angle >> 4) * 2 + 1];
@@ -77,18 +77,18 @@ BOOL AddMainOamEntriesRotatedScaled(OamSourceEntry *sourceEntry, s32 offsetX, s3
                 y = (((s64) inverseScale.mY * (sourceEntry->mYSigned + halfV4)) + 0x800) >> 12;
             }
             if (angle != 0) {
-                s16 x0 = rotationCenter->mCenterX;
-                s16 y0 = rotationCenter->mCenterY;
-                x -= x0;
-                y -= y0;
+                s16 centerX = rotationCenter->mCenterX;
+                s16 centerY = rotationCenter->mCenterY;
+                x -= centerX;
+                y -= centerY;
                 s32 yTimesCosine = ComputeFixed12Product(y, cosine);
                 s32 xTimesSine = ComputeFixed12Product(x, sine);
                 s32 xTimesCosine = ComputeFixed12Product(x, cosine);
                 s32 yTimesSine = ComputeFixed12Product(y, sine);
                 x = xTimesCosine - yTimesSine;
-                x += x0;
+                x += centerX;
                 y = xTimesSine + yTimesCosine;
-                y += y0;
+                y += centerY;
             }
             x -= width;
             x += offsetX;
@@ -102,7 +102,7 @@ BOOL AddMainOamEntriesRotatedScaled(OamSourceEntry *sourceEntry, s32 offsetX, s3
                 outputEntry.mA = entryMatrixIndex;
                 outputEntry.mL = addend + sourceEntry->mL;
                 outputEntry.mP = k;
-                outputEntry.mM = n;
+                outputEntry.mM = entryMBits;
                 if (flags & 8) {
                     outputEntry.mUnk_06 = gMainEntryLists[listRecordIndex].mUnk_02;
                     gMainEntryPool[gMainSecondNextIndex] = outputEntry;

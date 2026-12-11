@@ -105,12 +105,12 @@ BOOL LineRider::TryAttachToStraightLine(SegmentedLine *line) {
                 }
             }
             {
-                PlaneVector l;
+                PlaneVector pointOffset;
 
-                l.mX = centerOffsetHorizontal + mObject->mPos.x - line->mPoints[1].mX;
-                l.mY = centerOffsetVertical + mObject->mPos.y - line->mPoints[1].mY;
-                l = ComputeRotatedPair(l.mX, l.mY, -angle);
-                mLineDistance = l.mY - centerOffsetVertical;
+                pointOffset.mX = centerOffsetHorizontal + mObject->mPos.x - line->mPoints[1].mX;
+                pointOffset.mY = centerOffsetVertical + mObject->mPos.y - line->mPoints[1].mY;
+                pointOffset = ComputeRotatedPair(pointOffset.mX, pointOffset.mY, -angle);
+                mLineDistance = pointOffset.mY - centerOffsetVertical;
                 maxDistance = line->mLength - centerOffsetVertical * 2;
                 minDistance = (line->mEndBits & LINE_END_BIT_NO_CENTER_OFFSET) ? 0 : -centerOffsetVertical;
                 if (mLineDistance <= maxDistance && mLineDistance >= minDistance) {
@@ -201,13 +201,13 @@ BOOL LineRider::TryAttachToSegmentedLine(SegmentedLine *line) {
                 }
             }
             {
-                PlaneVector l;
+                PlaneVector pointOffset;
 
-                l.mX = centerOffsetHorizontal + (line->mPoints[segmentIndex].mX - mObject->mPos.x);
-                l.mY = centerOffsetVertical + (line->mPoints[segmentIndex].mY - mObject->mPos.y);
-                l = ComputeRotatedPair(l.mX, l.mY, -angle);
-                mLineDistance = passedLength + (l.mY - centerOffsetVertical);
-                mSegmentDistance = l.mY - centerOffsetVertical;
+                pointOffset.mX = centerOffsetHorizontal + (line->mPoints[segmentIndex].mX - mObject->mPos.x);
+                pointOffset.mY = centerOffsetVertical + (line->mPoints[segmentIndex].mY - mObject->mPos.y);
+                pointOffset = ComputeRotatedPair(pointOffset.mX, pointOffset.mY, -angle);
+                mLineDistance = passedLength + (pointOffset.mY - centerOffsetVertical);
+                mSegmentDistance = pointOffset.mY - centerOffsetVertical;
                 verticalGap = line->mLength;
                 if (!(line->mEndBits & LINE_END_BIT_NO_CENTER_OFFSET)) {
                     verticalGap += centerOffsetVertical;

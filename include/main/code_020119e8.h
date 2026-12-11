@@ -36,7 +36,7 @@ void RequestSoundEndIfLastRequest(s32 requestId);
 void SetSoundRequest(s32 request);
 BOOL IsCurrentSeqSlotEmpty(void);
 void StopSeqIfNoRequestAndSetLoadPending(s32 fadeFrames);
-void StopSeqAndClearRequest(s32 a);
+void StopSeqAndClearRequest(s32 fadeFrames);
 s32 StartSeqUnlessCurrent(s32 sequenceId, s32 force);
 s32 StartSeqRememberingId(s32 sequenceIdAndFlag);
 void RefreshSoundBounds(void);

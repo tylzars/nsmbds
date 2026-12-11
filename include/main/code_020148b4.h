@@ -33,7 +33,7 @@ struct GlyphBitmapInfo {
     /* 02 */ u16 mGlyphByteSize;
 };
 
-typedef void (TextRenderer::*TextRendererFn)(TextCommand *a);
+typedef void (TextRenderer::*TextRendererFn)(TextCommand *command);
 
 struct RendererCommandEntry {
     /* 00 */ u32 mCommandType;
@@ -41,7 +41,7 @@ struct RendererCommandEntry {
     /* 08 */ TextRendererFn mHandlerFunc;
 };
 
-typedef void (TextMeasurer::*TextMeasurerFn)(TextCommand *a);
+typedef void (TextMeasurer::*TextMeasurerFn)(TextCommand *command);
 
 struct MeasurerCommandEntry {
     /* 00 */ u32 mCommandType;
@@ -82,10 +82,10 @@ public:
     static TextMeasurerFn InsertFirstArgumentTextFunc();
 };
 
-class Unk02015258 {
+class TextRenderCanvas {
 public:
-    Unk02015258();
-    virtual ~Unk02015258();
+    TextRenderCanvas();
+    virtual ~TextRenderCanvas();
     void FillBackground();
     void CloseCanvas();
     /* 004 */ TextMeasurer *mMeasurer;
@@ -115,8 +115,8 @@ public:
     virtual void FinishText();
     virtual void ProcessCharacter(DecodedCharacter *decodedCharacter);
     virtual void ProcessCommand(TextCommand *command);
-    /* 0018 */ Unk02015258 mCanvases[16];
-    /* 15d8 */ Unk02015258 *mCurrentCanvas;
+    /* 0018 */ TextRenderCanvas mCanvases[16];
+    /* 15d8 */ TextRenderCanvas *mCurrentCanvas;
     /* 15dc */ u32 mCursorColumn;
     /* 15e0 */ u32 mCursorRow;
     /* 15e4 */ u8 mPassColumnOffset;
@@ -125,7 +125,7 @@ public:
     /* 15e7 */ u8 mUnk_15e7;
     /* 15e8 */ u32 mColorIndex;
     /* 15ec */ NicknameText mNicknameText;
-    /* 1628 */ UnkStruct_02016258 mNumberText;
+    /* 1628 */ HalfwordTextBuffer mNumberText;
     /* 1664 */ ArgumentText mArgumentTexts[4];
     /* 17f4 */ TextMeasurer mMeasurer;
 
@@ -136,12 +136,12 @@ public:
     void InsertFirstArgumentText(TextCommand *);
     void InsertNumberText(TextCommand *);
     void InsertNicknameText(TextCommand *);
-    void RenderCanvas(Unk02015258 *canvas);
+    void RenderCanvas(TextRenderCanvas *canvas);
     void RefreshCursorColumn();
     void ConvertRecordToTiles(const TileRecord *record);
     void BlitGlyph(GlyphSource *glyph);
     void DrawCharacter(DecodedCharacter *decodedCharacter);
-    Unk02015258 *FindFreeCanvas();
+    TextRenderCanvas *FindFreeCanvas();
     void FlushCanvasesToDestination();
     void RenderBusyCanvases();
     void ResetTextSources();

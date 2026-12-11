@@ -80,14 +80,14 @@ u8 gOwnParticipantIndex;
 u8 gParentStartArgument;
 u8 gConnectionState;
 u8 gCurrentStage;
-u8 data_02088820;
+u8 gUnreadConnectionInitOne;
 u8 gIsRecordExchangeStarted;
 u8 gMessageThreadBusy;
 u8 gConnectionStep;
 u16 gStatusBits;
 u16 gByteExchangeSeed;
 u16 gConnectionTimeoutCounter;
-u16 data_02088848;
+u16 gUnreadConnectionInitZero;
 void (*gShutDownCallback)(void);
 Heap *gMessageThreadHeap;
 u8 *gMessageThreadStack;
@@ -97,7 +97,7 @@ u32 gSessionGgid;
 u8 *gParticipantFlags;
 u32 gRandomCallerAddress;
 void (*gWaitLoopCallback)(void);
-void (*gLinkLevelOamCallback)(u32 a, u32 b);
+void (*gLinkLevelOamCallback)(u32 tileIndex, u32 paletteIndex);
 
 class MutexHolder {
 public:
@@ -288,7 +288,7 @@ void ClearEntryCallbackAndStatus(CallbackQueue *callbackQueue, s32 entryIndex) {
 // TRUE for an empty entry or a status 2 entry (cleared here); otherwise FALSE, after setting bit 0x8000 of gStatusBits
 // when the entry's time limit is exceeded.
 BOOL IsCallbackEntryDone(CallbackQueue *queue, s32 entryIndex) {
-    CallbackQueueEntry *e = &queue->mEntries[entryIndex];
+    CallbackQueueEntry *queueEntry = &queue->mEntries[entryIndex];
     if (IsCallbackQueueEntryFree(&queue->mEntries[entryIndex])) {
         return TRUE;
     }
@@ -327,7 +327,7 @@ BOOL IsTimeLimitExceeded(CallbackQueueEntry *entry) {
     return FALSE;
 }
 
-void InitConnectionState(u32 a) {
+void InitConnectionState(u32 startArgumentPlusOne) {
     Unk02044444 touch;
     OwnerInfo ownerInfo;
     InitParentSessionState(0x1ff621);
@@ -336,11 +336,11 @@ void InitConnectionState(u32 a) {
     gByteExchangeSeed = 0;
     gMaxParticipantCount = 4;
     gConnectionTimeoutCounter = 0;
-    data_02088848 = 0;
+    gUnreadConnectionInitZero = 0;
     gConnectionState = 0;
     gConnectionStep = 0;
     gConnectionLevel = 0;
-    gParentStartArgument = a - 1;
+    gParentStartArgument = startArgumentPlusOne - 1;
     gPresentParticipantCount = 1;
     gParticipantCountThreshold = 0;
     gOwnParticipantIndex = 0;
@@ -359,7 +359,7 @@ void InitConnectionState(u32 a) {
     gRequestedStage = 0;
     data_02088838 = 0;
     gUnreadIsWindowActive = 0;
-    data_02088820 = 1;
+    gUnreadConnectionInitOne = 1;
     gUnreadConnection = 0;
     data_02088824 = 0;
     gParticipantInfos = (ParticipantInfo *) AllocFromCurrentHeapEx(gMaxParticipantCount * 30, 32);

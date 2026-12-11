@@ -367,7 +367,7 @@ s32 PlainEntryPickScreen::AdvanceOnExecute() {
                     ClearTimerAndPrintEntryMessage(gCurrentEntryIndex);
                 }
             }
-            if (data_02087650[gOwnParticipantInputIndex].mPressedBits != 0) {
+            if (gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits != 0) {
                 StartSound(NCS_SE_SYS_BUZZER);
             }
             AdvanceRandomState(&gTickSeededRandomState.mStateWord);

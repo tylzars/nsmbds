@@ -485,7 +485,7 @@ void CourseScene::AdvanceActiveState() {
                     } else if (mMenuRequested == 0) {
                         u32 slotIndex = 0;
                         while (slotIndex < GetSlotCount()) {
-                            if (data_02087650[slotIndex].mPressedBits & DOWN_AND_PRESSED_BITS_START) {
+                            if (gParticipantInputBits[slotIndex].mPressedBits & DOWN_AND_PRESSED_BITS_START) {
                                 mMenuSlot = slotIndex;
                                 mMenuRequested = 1;
                                 break;
@@ -621,7 +621,7 @@ void CourseScene::AdvancePauseMenuState() {
                             gMenuCursorRow--;
                         }
                     }
-                    u16 pressedBits = data_02087650[mMenuSlot].mPressedBits;
+                    u16 pressedBits = gParticipantInputBits[mMenuSlot].mPressedBits;
                     if (pressedBits & 1) {
                         StartSoundId(SE_SYS_DECIDE, NULL);
                         if (gMenuCursorRow == 0) {
@@ -642,7 +642,7 @@ void CourseScene::AdvancePauseMenuState() {
                         StartSoundId(SE_SYS_CURSOR, NULL);
                         gMenuChoiceIndex ^= 1;
                     }
-                    u16 pressedBits = data_02087650[mMenuSlot].mPressedBits;
+                    u16 pressedBits = gParticipantInputBits[mMenuSlot].mPressedBits;
                     if (pressedBits & 1) {
                         StartSoundId(SE_SYS_DECIDE, NULL);
                         if (gMenuChoiceIndex == 0) {
@@ -699,7 +699,7 @@ void CourseScene::AdvancePauseMenuState() {
                             }
                         }
                     }
-                    u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
+                    u16 pressedBits = gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits;
                     if (pressedBits & 1) {
                         if (gMenuCursorRow == 0) {
                             mCloseRequested = 1;
@@ -731,7 +731,7 @@ void CourseScene::AdvancePauseMenuState() {
                         StartSoundId(SE_SYS_CURSOR, NULL);
                         gMenuChoiceIndex ^= 1;
                     }
-                    u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
+                    u16 pressedBits = gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits;
                     if (pressedBits & 1) {
                         StartSoundId(SE_SYS_DECIDE, NULL);
                         if (gMenuChoiceIndex == 0) {
@@ -770,7 +770,7 @@ void CourseScene::AdvancePauseMenuState() {
                         StartSoundId(SE_SYS_CURSOR, NULL);
                         gMenuChoiceIndex ^= 1;
                     }
-                    u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
+                    u16 pressedBits = gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits;
                     if (pressedBits & 1) {
                         StartSoundId(SE_SYS_DECIDE, NULL);
                         if (gMenuChoiceIndex == 0) {
@@ -788,7 +788,7 @@ void CourseScene::AdvancePauseMenuState() {
                 }
                 case COURSE_MENU_PAGE_CONFIRM_ONLY_FIRST:
                 case COURSE_MENU_PAGE_CONFIRM_ONLY_SECOND:
-                    if (data_02087650[gOwnParticipantInputIndex].mPressedBits & 1) {
+                    if (gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & 1) {
                         StartSoundId(SE_SYS_DECIDE, NULL);
                         gMenuChoiceAccepted = 0;
                         mCloseRequested = 1;
@@ -990,7 +990,7 @@ void UploadExtendedPalettes(u8 rectId) {
 }
 
 // Returns NULL when the layout id a is already stored; otherwise sets the layout from b and creates the canvas.
-Unk02015258 *CreateLinesCanvasIfLayoutChanged(s32 layoutId, s32 useOptionsLayout, void *messages) {
+TextRenderCanvas *CreateLinesCanvasIfLayoutChanged(s32 layoutId, s32 useOptionsLayout, void *messages) {
     s32 layoutIdValue;
     u32 currentLayoutId;
     currentLayoutId = gCurrentLayoutId;
@@ -1020,7 +1020,7 @@ void CreateLinesCanvasForMenuPage(void) {
             useOptionsLayout = 1;
         }
         {
-            Unk02015258 *canvas = CreateLinesCanvasIfLayoutChanged(layoutId, useOptionsLayout, gMessageFile);
+            TextRenderCanvas *canvas = CreateLinesCanvasIfLayoutChanged(layoutId, useOptionsLayout, gMessageFile);
             if (canvas != NULL) {
                 canvas->mColorPaletteIndices[2] = 11;
             }

@@ -38,14 +38,14 @@ BackgroundEntry *GetBg2EntryOrFirst(u32 backgroundId) {
 }
 
 BackgroundEntry *GetBg3EntryOrFirst(u32 backgroundId) {
-    u32 b;
+    u32 loopLimit;
     BackgroundEntry *entry;
     u32 i;
     u32 entryCount;
     BackgroundEntry *firstEntry = gCourseTables[4].mBackgroundEntries;
     entry = firstEntry;
     entryCount = gTableRecordCounts[4];
-    for (i = 0; i < (b = entryCount); i++, entry++) {
+    for (i = 0; i < (loopLimit = entryCount); i++, entry++) {
         if (entry->mBackgroundId == backgroundId) {
             return entry;
         }

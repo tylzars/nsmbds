@@ -1329,19 +1329,19 @@ void WorldMapScene::UploadShowBgsStartShrinkWrapper() {
 }
 
 s32 GetButtonComboPressedBit11(void) {
-    return data_02087650[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_Y;
+    return gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_Y;
 }
 
 s32 GetButtonComboPressedBit10(void) {
-    return data_02087650[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_X;
+    return gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_X;
 }
 
 s32 GetButtonComboPressedBit8(void) {
-    return data_02087650[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_R;
+    return gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_R;
 }
 
 s32 GetButtonComboPressedBit9(void) {
-    return data_02087650[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_L;
+    return gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_L;
 }
 
 void ButtonCombo::ClearMatchedCount() {
@@ -1352,7 +1352,7 @@ BOOL ButtonCombo::AdvanceMatch() {
     if (mMatchedCount < 8) {
         if (gButtonComboSteps[mMatchedCount].mMatchFunc() != 0) {
             mMatchedCount = mMatchedCount + 1;
-        } else if (data_02087650[gOwnParticipantInputIndex].mPressedBits != 0) {
+        } else if (gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits != 0) {
             ClearMatchedCount();
             return FALSE;
         }
@@ -1970,7 +1970,7 @@ void WorldMapScene::AdvanceMenuState() {
                 StartSoundId(SE_SYS_CURSOR, NULL);
                 mSelectedIndex = mSelectedIndex - 1;
             }
-            u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
+            u16 pressedBits = gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits;
             if ((pressedBits & 8) != 0) {
                 mClosePending = 1;
             } else if ((pressedBits & 1) != 0) {
@@ -2006,7 +2006,7 @@ void WorldMapScene::AdvanceMenuState() {
                         StartSoundId(SE_SYS_CURSOR, NULL);
                         gSelectedChoiceIndex = gSelectedChoiceIndex ^ 1;
                     }
-                    u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
+                    u16 pressedBits = gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits;
                     if ((pressedBits & 1) != 0) {
                         StartSoundId(SE_SYS_DECIDE, NULL);
                         if (gSelectedChoiceIndex != 0) {
@@ -2041,7 +2041,7 @@ void WorldMapScene::AdvanceMenuState() {
                     }
                     break;
                 case WORLD_MAP_SCENE_MENU_SAVE_STEP_UNTIL_CONFIRMED:
-                    if ((data_02087650[gOwnParticipantInputIndex].mPressedBits & 1) != 0) {
+                    if ((gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & 1) != 0) {
                         StartSoundId(SE_SYS_DECIDE, 0);
                         mMenuStep = WORLD_MAP_SCENE_MENU_STEP_SHRINK_WINDOW;
                     }
@@ -2055,7 +2055,7 @@ void WorldMapScene::AdvanceMenuState() {
                 StartSoundId(SE_SYS_CURSOR, NULL);
                 gSelectedChoiceIndex = gSelectedChoiceIndex ^ 1;
             }
-            u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
+            u16 pressedBits = gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits;
             if ((pressedBits & 1) != 0) {
                 StartSoundId(SE_SYS_DECIDE, NULL);
                 if (gSelectedChoiceIndex == 0) {
@@ -2076,7 +2076,7 @@ void WorldMapScene::AdvanceMenuState() {
             }
             break;
         case MENU_SUB_STATE_UNTIL_CONFIRMED:
-            if ((data_02087650[gOwnParticipantInputIndex].mPressedBits & 1) != 0) {
+            if ((gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & 1) != 0) {
                 StartSoundId(SE_SYS_DECIDE, NULL);
                 gMenuSubState = 0;
                 gWindowDrawMode = 1;
@@ -2126,7 +2126,7 @@ void WorldMapScene::AdvanceSaveChoiceState() {
                 StartSoundId(SE_SYS_CURSOR, NULL);
                 gSelectedChoiceIndex = gSelectedChoiceIndex ^ 1;
             }
-            if ((data_02087650[gOwnParticipantInputIndex].mPressedBits & 1) != 0) {
+            if ((gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & 1) != 0) {
                 StartSoundId(SE_SYS_DECIDE, NULL);
                 if (gSelectedChoiceIndex == 0) {
                     gWindowDrawMode = WINDOW_DRAW_MODE_LINES_AND_OPTIONS_ONLY;
@@ -2159,7 +2159,7 @@ void WorldMapScene::AdvanceSaveChoiceState() {
             break;
 
         case WORLD_MAP_SCENE_SAVE_CHOICE_STEP_UNTIL_CONFIRMED:
-            if ((data_02087650[gOwnParticipantInputIndex].mPressedBits & 1) != 0) {
+            if ((gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & 1) != 0) {
                 StartSoundId(SE_SYS_DECIDE, 0);
                 mSaveStep = WORLD_MAP_SCENE_SAVE_CHOICE_STEP_SHRINK_WINDOW;
             }
@@ -2457,7 +2457,7 @@ u8 GetMenuEntryIndex(s32 entryIndex) {
     return gMenuEntryIndices[entryIndex][gIsChoicePanelStarted];
 }
 
-Unk02015258 *CreateWorldMapCanvasIfLayoutChanged(s32 messageIndex, s32 useOptionsLayout, void *messageFile) {
+TextRenderCanvas *CreateWorldMapCanvasIfLayoutChanged(s32 messageIndex, s32 useOptionsLayout, void *messageFile) {
     gSelectedChoiceIndex = 1;
     s32 canvasMessageIndex = (s64) ((u32) gCanvasMessageIndex);
     if (canvasMessageIndex == messageIndex) {
@@ -2477,7 +2477,7 @@ void CreateCanvasForSubState(void) {
     u8 subState = gMenuSubState;
     u8 isChoicePanelStarted = gIsChoicePanelStarted;
     s32 messageIndex = gMessageIndexBySubStateAndPanel[subState][(s64) isChoicePanelStarted];
-    Unk02015258 *canvas =
+    TextRenderCanvas *canvas =
         CreateWorldMapCanvasIfLayoutChanged(messageIndex, (subState != 0) ? (1) : (0), gWorldMapMessageFile);
     if (canvas != NULL) {
         canvas->mColorPaletteIndices[2] = 0xb;

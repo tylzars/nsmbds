@@ -638,7 +638,7 @@ void ValueTableScene::RestoreDisplayAndObjCopies() {
 void ValueTableScene::AdvanceButtons() {
     u32 touchIndex;
     TouchPoint touchPos;
-    u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
+    u16 pressedBits = gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits;
     if ((pressedBits & 0x40) || (pressedBits & 0x80) || (pressedBits & 0x20) || (pressedBits & 0x10)) {
         StartSound(NCS_SE_SYS_BUZZER);
     }

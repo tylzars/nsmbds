@@ -5950,7 +5950,7 @@ BOOL SlotPlayer::AdvanceEntranceSetupAndStart(s32 funcArgument) {
                     break;
                 case SLOT_PLAYER_ENTRANCE_SETUP_STEP_FADE_IN_REQUEST:
                     if (gSlotEntrySetupPending[slot] == 0 ||
-                        (data_02087650[gOwnParticipantInputIndex].mPressedBits & 0x2000) != 0) {
+                        (gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & 0x2000) != 0) {
                         mActionFuncStep++;
                         gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot] |=
                             SCREEN_TRANSITION_LEVEL_FLAG_FADE_IN_BUSY | SCREEN_TRANSITION_LEVEL_FLAG_FADE_IN_REQUESTED;
@@ -15510,7 +15510,8 @@ void SlotPlayer::RefreshContactFlags(BOOL checkCrushAndDepth) {
                 } else {
                     slotPlayer->mSurfaceFlags |= SLOT_PLAYER_STATE_SURFACE_FLAG_SPEED_NEGATIVE_MOVE;
                 }
-                slotPlayer->mSurfaceVelocity.SetComponents(tileSurfaceVelocity->x, tileSurfaceVelocity->y, tileSurfaceVelocity->z);
+                slotPlayer->mSurfaceVelocity.SetComponents(tileSurfaceVelocity->x, tileSurfaceVelocity->y,
+                                                           tileSurfaceVelocity->z);
                 slotPlayer->mSurfaceSpeed = tileSurfaceVelocity->x;
             }
             if (slotPlayer->mMainLineAttachment.GetLineOrFoundLine() != NULL) {
@@ -15557,7 +15558,8 @@ void SlotPlayer::RefreshContactFlags(BOOL checkCrushAndDepth) {
                         slotPlayer->CreateSingleEmitterAtBody();
                     }
                     slotPlayer->AcceptVelocityYUnlessGuided(0);
-                    slotPlayer->mSurfaceVelocity.SetComponents(tileSurfaceVelocity->x, tileSurfaceVelocity->y, tileSurfaceVelocity->z);
+                    slotPlayer->mSurfaceVelocity.SetComponents(tileSurfaceVelocity->x, tileSurfaceVelocity->y,
+                                                               tileSurfaceVelocity->z);
                 }
             } else if (slotPlayer->mMainTileContact.GetSlopeContactBit() != 0 || (slotPlayer->mUnk_77c & 0x10) != 0 ||
                        (slotPlayer->mUnk_780 & 0x200000) != 0) {
@@ -17729,7 +17731,8 @@ void SlotPlayer::CreateEmittersByContactAndSurface() {
             } else if (surfaceDistance < 0x10000) {
                 if (DoesAnimationReachFrame(0) != 0 || DoesAnimationReachFrame(0x13) != 0) {
                     sizeArgument = 0x1800;
-                    emitterPos.SetComponents(mPos.x + (mFacing == FACING_LEFT ? -0x10000 : 0x10000), mSurfacePosY, mPos.z + 0x20000);
+                    emitterPos.SetComponents(mPos.x + (mFacing == FACING_LEFT ? -0x10000 : 0x10000), mSurfacePosY,
+                                             mPos.z + 0x20000);
                     CreateEmitterAt(0x10e, &emitterPos);
                     CreateEmitterAt(0x10f, &emitterPos);
                     CreateEmitterAt(0x113, &emitterPos);
@@ -18300,9 +18303,12 @@ BOOL SlotPlayer::DrawObject() {
     gDrawPosition.x = mPos.x;
     gDrawPosition.y = mPos.y;
     gDrawPosition.z = mPos.z;
-    gDrawModelScale.SetComponents(ComputeFixed12ProductForDraw(ComputeFixed12ProductForDraw(mScale.x, mDrawScaleFactor), mDrawScaleXZFactor), ComputeFixed12ProductForDraw(
+    gDrawModelScale.SetComponents(
+        ComputeFixed12ProductForDraw(ComputeFixed12ProductForDraw(mScale.x, mDrawScaleFactor), mDrawScaleXZFactor),
+        ComputeFixed12ProductForDraw(
             ComputeFixed12ProductForDraw(ComputeFixed12ProductForDraw(mScale.y, mDrawScaleFactor), mDrawScaleYFactor),
-            mScaleYFactor), ComputeFixed12ProductForDraw(ComputeFixed12ProductForDraw(mScale.z, mDrawScaleFactor), mDrawScaleXZFactor));
+            mScaleYFactor),
+        ComputeFixed12ProductForDraw(ComputeFixed12ProductForDraw(mScale.z, mDrawScaleFactor), mDrawScaleXZFactor));
     Rotation drawRotation(mRotation);
     CallWrapPositionFunc(&gDrawPosition, &drawRotation, 1);
     switch (mAnimationIndex) {

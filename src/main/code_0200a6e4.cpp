@@ -170,7 +170,7 @@ BOOL UpdateSlotInputBits(void) {
 
     for (i = 0; i < 2; i++) {
         if (gInputBufferMode != 1) {
-            v = data_02087650[i].mDownBits;
+            v = gParticipantInputBits[i].mDownBits;
         } else {
             v = ReadInputBufferBits(i);
         }

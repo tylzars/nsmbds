@@ -129,7 +129,7 @@ s32 StartupScreen::AdvanceOnExecute() {
     u32 pressedBits;
     s32 timerStep;
     timerStep = gIrqsPerFrame;
-    pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
+    pressedBits = gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits;
     DecrementHalfwordUnlessZero(&mTimer);
     if (gStartupThreadDone == 0) {
         gStartupThreadDone = TryFreeThreadStackIfTerminated();
@@ -167,7 +167,7 @@ s32 StartupScreen::AdvanceOnExecute() {
                     } else {
                         gButtonLayouts[0] = gSaveCache.mSlotIndexBlock.mButtonLayout;
                         SetCaptureOutputLevel(gSaveCache.mSlotIndexBlock.mCaptureOutputLevel);
-                        if (data_02087650[gOwnParticipantInputIndex].mDownBits == 0xf03) {
+                        if (gParticipantInputBits[gOwnParticipantInputIndex].mDownBits == 0xf03) {
                             RequestSaveResetSceneAndClearFlag(11);
                         } else {
                             RequestObjectAndFadeOut(4, 0);

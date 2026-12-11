@@ -25,20 +25,20 @@ OamSourceEntry gGoombaDrawEntry13 = {0x81f020e0, 0xffff2060};
 OamSourceEntry gFileTableSlot9Tables6Entry2 = {0x71f820f8, 0xffff0000};
 OamSourceEntry gFileTableSlot9Tables6Entry8 = {0x41f820f8, 0xffff0004};
 OamSourceEntry gGoombaDrawEntry1 = {0x91f020e0, 0xffff2008};
-OamSourceEntry data_ov011_0212e858 = {0x41f820f8, 0xffff0000};
+OamSourceEntry gFileTableSlot9Tables5Entry0 = {0x41f820f8, 0xffff0000};
 OamSourceEntry gFileTableSlot9Tables6Entry25 = {0x51f820f8, 0xffff000c};
-OamSourceEntry data_ov011_0212e6f0 = {0x41f820f8, 0xffff000e};
+OamSourceEntry gFileTableSlot9Tables6Entry28 = {0x41f820f8, 0xffff000e};
 OamSourceEntry gFileTableSlot9Tables6Entry12 = {0x41f820f8, 0xffff0006};
 OamSourceEntry gFileTableSlot9Tables6Entry13 = {0x51f820f8, 0xffff0006};
 OamSourceEntry gFileTableSlot9Tables5Entry4 = {0x41f820f8, 0xffff0008};
 OamSourceEntry gFileTableSlot9Tables6Entry16 = {0x41f820f8, 0xffff1008};
 OamSourceEntry gFileTableSlot9Tables5Entry21 = {0x81f020f0, 0xffff1036};
 OamSourceEntry gFileTableSlot9Tables6Entry19 = {0x61f820f8, 0xffff1008};
-OamSourceEntry data_ov011_0212e6e8 = {0x71f820f8, 0xffff000c};
+OamSourceEntry gFileTableSlot9Tables6Entry26 = {0x71f820f8, 0xffff000c};
 OamSourceEntry gGoombaDrawEntry6 = {0x91f020e0, 0xffff2030};
 OamSourceEntry gFileTableSlot9Tables6Entry15 = {0x61f820f8, 0xffff0006};
-OamSourceEntry data_ov011_0212e6f8 = {0x51f820f8, 0xffff000e};
-OamSourceEntry data_ov011_0212e6d0 = {0x71f820f8, 0xffff1002};
+OamSourceEntry gFileTableSlot9Tables6Entry29 = {0x51f820f8, 0xffff000e};
+OamSourceEntry gFileTableSlot9Tables6Entry6 = {0x71f820f8, 0xffff1002};
 OamSourceEntry gGoombaDrawEntry15 = {0x91ef20e3, 0xffff2070};
 OamSourceEntry gFileTableSlot9Tables5Entry19 = {0x41f820f8, 0xffff0032};
 OamSourceEntry gSelectedRightEdgeEntry = {0x100080f8, 0xffff0000};
@@ -46,47 +46,47 @@ OamSourceEntry gFileTableSlot9Tables5Entry3 = {0x41f820f8, 0xffff0006};
 OamSourceEntry gGoombaDrawEntry10 = {0x91f020e0, 0xffff2050};
 OamSourceEntry gFileTableSlot9Tables5Entry5 = {0x41f820f8, 0xffff000a};
 OamSourceEntry gFileTableSlot9Tables5Entry15 = {0x41f820f8, 0xffff002a};
-OamSourceEntry data_ov011_0212e6d8 = {0x41f820f8, 0xffff100a};
-OamSourceEntry data_ov011_0212e6c0 = {0x41f820f8, 0xffff100c};
+OamSourceEntry gFileTableSlot9Tables7Entry2 = {0x41f820f8, 0xffff100a};
+OamSourceEntry gFileTableSlot9Tables7Entry3 = {0x41f820f8, 0xffff100c};
 OamSourceEntry gFileTableSlot9Tables6Entry5 = {0x51f820f8, 0xffff1002};
 OamSourceEntry gFileTableSlot17Tables0Entry13 = {0x91fba0e0, 0xffff2034};
 OamSourceEntry gFileTableSlot9Tables6Entry17 = {0x51f820f8, 0xffff1008};
 OamSourceEntry gFileTableSlot9Tables5Entry10 = {0x41f820f8, 0xffff0020};
 OamSourceEntry gFileTableSlot9Tables7Entry1 = {0x41f820f8, 0xffff1008};
-OamSourceEntry data_ov011_0212e6e0 = {0x41f820f8, 0xffff0000};
+OamSourceEntry gFileTableSlot9Tables6Entry0 = {0x41f820f8, 0xffff0000};
 OamSourceEntry gFileTableSlot9Tables6Entry30 = {0x71f820f8, 0xffff000e};
-OamSourceEntry data_ov011_0212ec48 = {0x41f820f8, 0xfffff010};
-OamSourceEntry data_ov011_0212ec40 = {0x41f820f8, 0xfffff010};
-OamSourceEntry data_ov011_0212ec38 = {0x41f820f8, 0xffff0012};
-OamSourceEntry data_ov011_0212ec30 = {0x41f820f8, 0xffff1014};
-OamSourceEntry data_ov011_0212ec28 = {0x41f820f8, 0xffff1016};
-OamSourceEntry data_ov011_0212ec20 = {0x41f820f8, 0xffff1018};
-OamSourceEntry data_ov011_0212ec18 = {0x41f820f8, 0xfffff010};
-OamSourceEntry data_ov011_0212ec10 = {0x41f820f8, 0xfffff010};
-OamSourceEntry data_ov011_0212ec08 = {0x41f820f8, 0xfffff010};
+OamSourceEntry gFileTableSlot9Tables7Entry5 = {0x41f820f8, 0xfffff010};
+OamSourceEntry gFileTableSlot9Tables7Entry6 = {0x41f820f8, 0xfffff010};
+OamSourceEntry gFileTableSlot9Tables7Entry7 = {0x41f820f8, 0xffff0012};
+OamSourceEntry gFileTableSlot9Tables7Entry8 = {0x41f820f8, 0xffff1014};
+OamSourceEntry gFileTableSlot9Tables7Entry9 = {0x41f820f8, 0xffff1016};
+OamSourceEntry gFileTableSlot9Tables7Entry10 = {0x41f820f8, 0xffff1018};
+OamSourceEntry gFileTableSlot9Tables7Entry11 = {0x41f820f8, 0xfffff010};
+OamSourceEntry gFileTableSlot9Tables7Entry12 = {0x41f820f8, 0xfffff010};
+OamSourceEntry gFileTableSlot9Tables7Entry13 = {0x41f820f8, 0xfffff010};
 OamSourceEntry gFileTableSlot9Tables7Entry14 = {0x81f020f0, 0xffff1000};
-OamSourceEntry data_ov011_0212ebf8 = {0x41f820f8, 0xffff001a};
-OamSourceEntry data_ov011_0212ebf0 = {0x41f820f8, 0xffff001a};
-OamSourceEntry data_ov011_0212ebe8 = {0x41f820f8, 0xffff001a};
-OamSourceEntry data_ov011_0212ebe0 = {0x41f820f8, 0xffff001a};
-OamSourceEntry data_ov011_0212ebd8 = {0x41f820f8, 0xfffff010};
+OamSourceEntry gFileTableSlot9Tables7Entry15 = {0x41f820f8, 0xffff001a};
+OamSourceEntry gFileTableSlot9Tables7Entry16 = {0x41f820f8, 0xffff001a};
+OamSourceEntry gFileTableSlot9Tables7Entry17 = {0x41f820f8, 0xffff001a};
+OamSourceEntry gFileTableSlot9Tables7Entry18 = {0x41f820f8, 0xffff001a};
+OamSourceEntry gFileTableSlot9Tables7Entry19 = {0x41f820f8, 0xfffff010};
 OamSourceEntry gFileTableSlot9Tables7Entry20 = {0x41f820f8, 0xffff101c};
 OamSourceEntry gFileTableSlot17Tables0Entry24 = {0x91f060f0, 0xffff2051};
-OamSourceEntry data_ov011_0212ebc0 = {0x1fc00fc, 0xffff1000};
-OamSourceEntry data_ov011_0212ebb8 = {0x1fc00fc, 0xffff1001};
-OamSourceEntry data_ov011_0212ebb0 = {0x1fc00fc, 0xffff1002};
-OamSourceEntry data_ov011_0212eba8 = {0x1fc00fc, 0xffff1003};
-OamSourceEntry data_ov011_0212eba0 = {0x41f800f8, 0xffff1004};
-OamSourceEntry data_ov011_0212eb98 = {0x1fc00fc, 0xffff1005};
-OamSourceEntry data_ov011_0212eb90 = {0x1fc00fc, 0xffff1006};
-OamSourceEntry data_ov011_0212eb88 = {0x1fc00fc, 0xffff1007};
-OamSourceEntry data_ov011_0212eb80 = {0x1fc00fc, 0xffff1008};
-OamSourceEntry data_ov011_0212eb78 = {0x41f800f8, 0xffff1009};
-OamSourceEntry data_ov011_0212eb70 = {0x1fc00fc, 0xffff100a};
-OamSourceEntry data_ov011_0212eb68 = {0x1fc00fc, 0xffff100b};
-OamSourceEntry data_ov011_0212eb60 = {0x41f800f8, 0xffff100c};
-OamSourceEntry data_ov011_0212eb58 = {0x41f800f8, 0xffff100d};
-OamSourceEntry data_ov011_0212eb50 = {0x1fc00fc, 0xffff100e};
+OamSourceEntry gFileTableSlot9Tables0Entry0 = {0x1fc00fc, 0xffff1000};
+OamSourceEntry gFileTableSlot9Tables0Entry1 = {0x1fc00fc, 0xffff1001};
+OamSourceEntry gFileTableSlot9Tables0Entry2 = {0x1fc00fc, 0xffff1002};
+OamSourceEntry gFileTableSlot9Tables0Entry3 = {0x1fc00fc, 0xffff1003};
+OamSourceEntry gFileTableSlot9Tables0Entry4 = {0x41f800f8, 0xffff1004};
+OamSourceEntry gFileTableSlot9Tables0Entry5 = {0x1fc00fc, 0xffff1005};
+OamSourceEntry gFileTableSlot9Tables0Entry6 = {0x1fc00fc, 0xffff1006};
+OamSourceEntry gFileTableSlot9Tables0Entry7 = {0x1fc00fc, 0xffff1007};
+OamSourceEntry gFileTableSlot9Tables0Entry8 = {0x1fc00fc, 0xffff1008};
+OamSourceEntry gFileTableSlot9Tables0Entry9 = {0x41f800f8, 0xffff1009};
+OamSourceEntry gFileTableSlot9Tables0Entry10 = {0x1fc00fc, 0xffff100a};
+OamSourceEntry gFileTableSlot9Tables0Entry11 = {0x1fc00fc, 0xffff100b};
+OamSourceEntry gFileTableSlot9Tables0Entry12 = {0x41f800f8, 0xffff100c};
+OamSourceEntry gFileTableSlot9Tables0Entry13 = {0x41f800f8, 0xffff100d};
+OamSourceEntry gFileTableSlot9Tables0Entry14 = {0x1fc00fc, 0xffff100e};
 OamSourceEntry gFileTableSlot9Tables0Entry15 = {0x1fc00fc, 0xffff100f};
 OamSourceEntry gFileTableSlot9Tables0Entry16 = {0x41f800f8, 0xffff0010};
 OamSourceEntry gFileTableSlot9Tables0Entry17 = {0x41f800f8, 0xffff0011};
@@ -94,7 +94,7 @@ OamSourceEntry gFileTableSlot9Tables0Entry18 = {0x41f800f8, 0xffff0012};
 OamSourceEntry gGoombaDrawEntry22 = {0x91ef20e2, 0xffff20a9};
 OamSourceEntry gFileTableSlot9Tables1Entry0 = {0x41f820f7, 0xffff2000};
 OamSourceEntry gFileTableSlot9Tables1Entry1 = {0x41f920f8, 0xffff2002};
-OamSourceEntry data_ov011_0212eb10 = {0x41f820f8, 0xffff000e};
+OamSourceEntry gFileTableSlot9Tables7Entry4 = {0x41f820f8, 0xffff000e};
 OamSourceEntry gFileTableSlot9Tables1Entry3 = {0x41f620f8, 0xffff2006};
 OamSourceEntry gFileTableSlot9Tables1Entry4 = {0x1fc20fc, 0xffff2008};
 OamSourceEntry gFileTableSlot9Tables1Entry5 = {0x1fc20fc, 0xffff2009};
@@ -102,7 +102,7 @@ OamSourceEntry gFileTableSlot9Tables1Entry6 = {0x1fc20fd, 0xffff200a};
 OamSourceEntry gFileTableSlot9Tables1Entry7 = {0x1fc20fe, 0xffff200b};
 OamSourceEntry gGoombaDrawEntry24 = {0x91f120e2, 0xffff20ba};
 OamSourceEntry gGoombaDrawEntry25 = {0x81f220e2, 0xffff20a9};
-OamSourceEntry data_ov011_0212ead0 = {0x81f020f0, 0xffff1010};
+OamSourceEntry gFileTableSlot9Tables5Entry8 = {0x81f020f0, 0xffff1010};
 OamSourceEntry gFileTableSlot9Tables2Entry0 = {0x41f820f8, 0xffff0000};
 OamSourceEntry gFileTableSlot9Tables2Entry1 = {0x41f820f8, 0xffff0002};
 OamSourceEntry gFileTableSlot9Tables2Entry2 = {0x41f820f8, 0xffff0004};
@@ -114,7 +114,7 @@ OamSourceEntry gFileTableSlot9Tables3Entry1 = {0x41f820f8, 0xffff0002};
 OamSourceEntry gFileTableSlot9Tables3Entry2 = {0x41f820f8, 0xffff0004};
 OamSourceEntry gFileTableSlot9Tables3Entry3 = {0x41f820f8, 0xffff0006};
 OamSourceEntry gFileTableSlot9Tables3Entry4 = {0x41f820f8, 0xffff0008};
-OamSourceEntry data_ov011_0212ea70 = {0x41f820f8, 0xffff0004};
+OamSourceEntry gFileTableSlot9Tables5Entry2 = {0x41f820f8, 0xffff0004};
 OamSourceEntry gFirstPartsFrameEntry0 = {0x41f820f8, 0xffff3000};
 OamSourceEntry gFirstPartsFrameEntry1 = {0x41f820f8, 0xffff3002};
 OamSourceEntry *gFirstPartsFrameEntries[2] = {&gFirstPartsFrameEntry0, &gFirstPartsFrameEntry1};
@@ -122,9 +122,9 @@ OamSourceEntry gFileTableSlot9Tables6Entry31 = {0x61f820f8, 0xffff000e};
 OamSourceEntry gFileTableSlot9Tables8Entry0 = {0x41f800f8, 0xffff1000};
 OamSourceEntry gFileTableSlot9Tables8Entry1 = {0x41f800f8, 0xffff1001};
 OamSourceEntry gFileTableSlot9Tables8Entry2 = {0x41f800f8, 0xffff1002};
-OamSourceEntry data_ov011_0212ea30 = {0x41f800f8, 0xffff1003};
-OamSourceEntry data_ov011_0212ea28 = {0x41f800f8, 0xffff1004};
-OamSourceEntry data_ov011_0212ea20 = {0x41f800f8, 0xffff1005};
+OamSourceEntry gFileTableSlot9Tables8Entry3 = {0x41f800f8, 0xffff1003};
+OamSourceEntry gFileTableSlot9Tables8Entry4 = {0x41f800f8, 0xffff1004};
+OamSourceEntry gFileTableSlot9Tables8Entry5 = {0x41f800f8, 0xffff1005};
 OamSourceEntry gFileTableSlot9Tables8Entry6 = {0x41f800f8, 0xffff1006};
 OamSourceEntry gFileTableSlot9Tables8Entry7 = {0x41f800f8, 0xffff1007};
 OamSourceEntry gGoombaDrawEntry2 = {0x91f020e0, 0xffff2010};
@@ -156,14 +156,14 @@ OamSourceEntry gFileTableSlot17Tables0Entry19 = {0x51f820f0, 0xffff2042};
 OamSourceEntry gFileTableSlot17Tables0Entry20 = {0x81f8a0e0, 0xffff2046};
 OamSourceEntry gFileTableSlot17Tables0Entry21 = {0x81f9a0e0, 0xffff204a};
 OamSourceEntry gFileTableSlot17Tables0Entry22 = {0x91f8a0e0, 0xffff2046};
-OamSourceEntry data_ov011_0212e920 = {0x41f820f8, 0xffff000c};
+OamSourceEntry gFileTableSlot9Tables5Entry6 = {0x41f820f8, 0xffff000c};
 OamSourceEntry gGoombaDrawEntry17 = {0x91ef20e3, 0xffff2080};
 OamSourceEntry gFileTableSlot17Tables0Entry25 = {0x91f060f0, 0xffff2055};
 OamSourceEntry gFileTableSlot9Tables5Entry20 = {0x41f820f8, 0xffff0034};
 OamSourceEntry gGoombaDrawEntry19 = {0x91ef20e3, 0xffff2091};
 OamSourceEntry gFileTableSlot9Tables6Entry3 = {0x61f820f8, 0xffff0000};
 OamSourceEntry gGoombaDrawEntry20 = {0x91ef20e3, 0xffff2099};
-OamSourceEntry data_ov011_0212e8e8 = {0x41f820f8, 0xffff0022};
+OamSourceEntry gFileTableSlot9Tables5Entry11 = {0x41f820f8, 0xffff0022};
 OamSourceEntry gGoombaDrawEntry21 = {0x91ef20e3, 0xffff20a1};
 OamSourceEntry gFileTableSlot9Tables6Entry4 = {0x41f820f8, 0xffff1002};
 OamSourceEntry gFileTableSlot9Tables1Entry2 = {0x41f820f9, 0xffff2004};
@@ -176,7 +176,7 @@ OamSourceEntry gFileTableSlot17Tables0Entry41 = {0x81f9a0e0, 0xffff20a6};
 OamSourceEntry gFileTableSlot9Tables5Entry12 = {0x41f820f8, 0xffff0024};
 OamSourceEntry gFileTableSlot9Tables5Entry18 = {0x41f820f8, 0xffff0030};
 OamSourceEntry gFileTableSlot9Tables5Entry13 = {0x41f820f8, 0xffff0026};
-OamSourceEntry data_ov011_0212e880 = {0x41f820f8, 0xffff0002};
+OamSourceEntry gFileTableSlot9Tables5Entry1 = {0x41f820f8, 0xffff0002};
 OamSourceEntry gFileTableSlot9Tables6Entry27 = {0x61f820f8, 0xffff000c};
 OamSourceEntry gFileTableSlot9Tables5Entry9 = {0x81f020f0, 0xffff1018};
 OamSourceEntry gGoombaDrawEntry0 = {0x91f120e0, 0xffff2000};
@@ -225,8 +225,8 @@ OamSourceEntry gFileTableSlot17Tables0Entry32[3] = {
 OamSourceEntry gFileTableSlot17Tables0Entry33[3] = {
     {0x51fb20e1, 0x2069}, {0x91f7a0ed, 0x2081}, {0x11f060e8, 0xffff2085}};
 OamSourceEntry *gFileTableSlot9Tables8[8] = {&gFileTableSlot9Tables8Entry0, &gFileTableSlot9Tables8Entry1,
-                                             &gFileTableSlot9Tables8Entry2, &data_ov011_0212ea30,
-                                             &data_ov011_0212ea28,          &data_ov011_0212ea20,
+                                             &gFileTableSlot9Tables8Entry2, &gFileTableSlot9Tables8Entry3,
+                                             &gFileTableSlot9Tables8Entry4, &gFileTableSlot9Tables8Entry5,
                                              &gFileTableSlot9Tables8Entry6, &gFileTableSlot9Tables8Entry7};
 FileTableEntry gFileTableSlot16Table[2] = {{0xc50e06a9, gGoombaDrawEntries, 0x22, 0},
                                            {FILE_TABLE_ENTRY_END_FILE_ID, 0, 1, 0}};
@@ -268,30 +268,31 @@ EntryTableRow gKoopaEntryTables6Rows[5] = {{&gFileTableSlot17Tables0Entry22, 2, 
                                            {&gFileTableSlot17Tables0Entry21, 2, 0},
                                            {&gFileTableSlot17Tables0Entry22, 2, 0}};
 OamSourceEntry *gFileTableSlot9Tables0[19] = {
-    &data_ov011_0212ebc0,           &data_ov011_0212ebb8,           &data_ov011_0212ebb0,
-    &data_ov011_0212eba8,           &data_ov011_0212eba0,           &data_ov011_0212eb98,
-    &data_ov011_0212eb90,           &data_ov011_0212eb88,           &data_ov011_0212eb80,
-    &data_ov011_0212eb78,           &data_ov011_0212eb70,           &data_ov011_0212eb68,
-    &data_ov011_0212eb60,           &data_ov011_0212eb58,           &data_ov011_0212eb50,
+    &gFileTableSlot9Tables0Entry0,  &gFileTableSlot9Tables0Entry1,  &gFileTableSlot9Tables0Entry2,
+    &gFileTableSlot9Tables0Entry3,  &gFileTableSlot9Tables0Entry4,  &gFileTableSlot9Tables0Entry5,
+    &gFileTableSlot9Tables0Entry6,  &gFileTableSlot9Tables0Entry7,  &gFileTableSlot9Tables0Entry8,
+    &gFileTableSlot9Tables0Entry9,  &gFileTableSlot9Tables0Entry10, &gFileTableSlot9Tables0Entry11,
+    &gFileTableSlot9Tables0Entry12, &gFileTableSlot9Tables0Entry13, &gFileTableSlot9Tables0Entry14,
     &gFileTableSlot9Tables0Entry15, &gFileTableSlot9Tables0Entry16, &gFileTableSlot9Tables0Entry17,
     &gFileTableSlot9Tables0Entry18};
 OamSourceEntry *gFileTableSlot9Tables7[21] = {
-    &gFileTableSlot9Tables7Entry0, &gFileTableSlot9Tables7Entry1, &data_ov011_0212e6d8,           &data_ov011_0212e6c0,
-    &data_ov011_0212eb10,          &data_ov011_0212ec48,          &data_ov011_0212ec40,           &data_ov011_0212ec38,
-    &data_ov011_0212ec30,          &data_ov011_0212ec28,          &data_ov011_0212ec20,           &data_ov011_0212ec18,
-    &data_ov011_0212ec10,          &data_ov011_0212ec08,          &gFileTableSlot9Tables7Entry14, &data_ov011_0212ebf8,
-    &data_ov011_0212ebf0,          &data_ov011_0212ebe8,          &data_ov011_0212ebe0,           &data_ov011_0212ebd8,
-    &gFileTableSlot9Tables7Entry20};
+    &gFileTableSlot9Tables7Entry0,  &gFileTableSlot9Tables7Entry1,  &gFileTableSlot9Tables7Entry2,
+    &gFileTableSlot9Tables7Entry3,  &gFileTableSlot9Tables7Entry4,  &gFileTableSlot9Tables7Entry5,
+    &gFileTableSlot9Tables7Entry6,  &gFileTableSlot9Tables7Entry7,  &gFileTableSlot9Tables7Entry8,
+    &gFileTableSlot9Tables7Entry9,  &gFileTableSlot9Tables7Entry10, &gFileTableSlot9Tables7Entry11,
+    &gFileTableSlot9Tables7Entry12, &gFileTableSlot9Tables7Entry13, &gFileTableSlot9Tables7Entry14,
+    &gFileTableSlot9Tables7Entry15, &gFileTableSlot9Tables7Entry16, &gFileTableSlot9Tables7Entry17,
+    &gFileTableSlot9Tables7Entry18, &gFileTableSlot9Tables7Entry19, &gFileTableSlot9Tables7Entry20};
 EntryTableRow gKoopaEntryTables3Rows[7] = {
     {gFileTableSlot17Tables0Entry23, 3, 0},  {&gFileTableSlot17Tables0Entry24, 3, 0},
     {&gFileTableSlot17Tables0Entry25, 3, 0}, {gFileTableSlot17Tables0Entry26, 2, 0},
     {gFileTableSlot17Tables0Entry27, 3, 0},  {gFileTableSlot17Tables0Entry28, 6, 0},
     {&gFileTableSlot17Tables0Entry2, 3, 0}};
 OamSourceEntry *gFileTableSlot9Tables5[23] = {
-    &data_ov011_0212e858,           &data_ov011_0212e880,           &data_ov011_0212ea70,
+    &gFileTableSlot9Tables5Entry0,  &gFileTableSlot9Tables5Entry1,  &gFileTableSlot9Tables5Entry2,
     &gFileTableSlot9Tables5Entry3,  &gFileTableSlot9Tables5Entry4,  &gFileTableSlot9Tables5Entry5,
-    &data_ov011_0212e920,           &gFileTableSlot9Tables5Entry7,  &data_ov011_0212ead0,
-    &gFileTableSlot9Tables5Entry9,  &gFileTableSlot9Tables5Entry10, &data_ov011_0212e8e8,
+    &gFileTableSlot9Tables5Entry6,  &gFileTableSlot9Tables5Entry7,  &gFileTableSlot9Tables5Entry8,
+    &gFileTableSlot9Tables5Entry9,  &gFileTableSlot9Tables5Entry10, &gFileTableSlot9Tables5Entry11,
     &gFileTableSlot9Tables5Entry12, &gFileTableSlot9Tables5Entry13, &gFileTableSlot9Tables5Entry14,
     &gFileTableSlot9Tables5Entry15, &gFileTableSlot9Tables5Entry16, &gFileTableSlot9Tables5Entry17,
     &gFileTableSlot9Tables5Entry18, &gFileTableSlot9Tables5Entry19, &gFileTableSlot9Tables5Entry20,
@@ -302,16 +303,16 @@ EntryTableRow gKoopaEntryTables4Rows[8] = {
     {gFileTableSlot17Tables0Entry33, 3, 0}, {gFileTableSlot17Tables0Entry34, 3, 0},
     {gFileTableSlot17Tables0Entry35, 3, 0}, {gFileTableSlot17Tables0Entry36, 3, 0}};
 OamSourceEntry *gFileTableSlot9Tables6[32] = {
-    &data_ov011_0212e6e0,           &gFileTableSlot9Tables6Entry1,  &gFileTableSlot9Tables6Entry2,
+    &gFileTableSlot9Tables6Entry0,  &gFileTableSlot9Tables6Entry1,  &gFileTableSlot9Tables6Entry2,
     &gFileTableSlot9Tables6Entry3,  &gFileTableSlot9Tables6Entry4,  &gFileTableSlot9Tables6Entry5,
-    &data_ov011_0212e6d0,           &gFileTableSlot9Tables6Entry7,  &gFileTableSlot9Tables6Entry8,
+    &gFileTableSlot9Tables6Entry6,  &gFileTableSlot9Tables6Entry7,  &gFileTableSlot9Tables6Entry8,
     &gFileTableSlot9Tables6Entry9,  &gFileTableSlot9Tables6Entry10, &gFileTableSlot9Tables6Entry11,
     &gFileTableSlot9Tables6Entry12, &gFileTableSlot9Tables6Entry13, &gFileTableSlot9Tables6Entry14,
     &gFileTableSlot9Tables6Entry15, &gFileTableSlot9Tables6Entry16, &gFileTableSlot9Tables6Entry17,
     &gFileTableSlot9Tables6Entry18, &gFileTableSlot9Tables6Entry19, &gFileTableSlot9Tables6Entry20,
     &gFileTableSlot9Tables6Entry21, &gFileTableSlot9Tables6Entry22, &gFileTableSlot9Tables6Entry23,
-    &gFileTableSlot9Tables6Entry24, &gFileTableSlot9Tables6Entry25, &data_ov011_0212e6e8,
-    &gFileTableSlot9Tables6Entry27, &data_ov011_0212e6f0,           &data_ov011_0212e6f8,
+    &gFileTableSlot9Tables6Entry24, &gFileTableSlot9Tables6Entry25, &gFileTableSlot9Tables6Entry26,
+    &gFileTableSlot9Tables6Entry27, &gFileTableSlot9Tables6Entry28, &gFileTableSlot9Tables6Entry29,
     &gFileTableSlot9Tables6Entry30, &gFileTableSlot9Tables6Entry31};
 OamSourceEntry *gGoombaDrawEntries[34] = {
     &gGoombaDrawEntry0,  &gGoombaDrawEntry1,  &gGoombaDrawEntry2,  &gGoombaDrawEntry3,  &gGoombaDrawEntry4,

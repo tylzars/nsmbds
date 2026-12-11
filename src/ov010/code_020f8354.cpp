@@ -441,7 +441,8 @@ s32 CarryingSegmentChain::TryInitOnCreate() {
     if (SegmentChain::TryInitOnCreate() == 0) {
         return 0;
     }
-    s32 endBoundsHeight = ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_SHORT_VIEW_PADDING) != 0) ? 0x1e0 : 0x260;
+    s32 endBoundsHeight =
+        ((u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_SHORT_VIEW_PADDING) != 0) ? 0x1e0 : 0x260;
     mEndBoundsSize.mX = 0x260;
     mEndBoundsSize.mY = endBoundsHeight;
     mBoundsOffset.mX = 0;

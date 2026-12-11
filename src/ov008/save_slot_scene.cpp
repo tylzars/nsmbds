@@ -80,10 +80,10 @@ s32 SaveSlotScene::AdvanceOnExecute() {
     if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() == 0) {
         return 1;
     }
-    if ((u16) (data_02087650[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_SELECT_AND_START) ==
+    if ((u16) (gParticipantInputBits[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_SELECT_AND_START) ==
         DOWN_AND_PRESSED_BITS_SELECT_AND_START) {
         RequestObjectAndFadeOut(2, 0);
-    } else if ((data_02087650[gOwnParticipantInputIndex].mPressedBits & 1) != 0) {
+    } else if ((gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & 1) != 0) {
         if (mSelectedIndex < 3) {
             TryReadSlotSaveBlockIntoCounters(mSelectedIndex, 0, &gSaveCache);
             RequestObjectAndFadeOut(GetObjectId9(mSelectedIndex), gSaveCache.mWorldIndex);

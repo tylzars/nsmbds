@@ -218,7 +218,7 @@ void UpdateParticipantFlagsAndCount(void) {
 void CheckParticipantsAndSeeds(void) {
     u8 i;
     u8 participantFlagByte;
-    BOOL t;
+    BOOL isConnectionLevelTwo;
     s32 firstSeed;
     BOOL allRecordsMatch;
     u8 participantIndex;
@@ -230,8 +230,8 @@ void CheckParticipantsAndSeeds(void) {
         }
     }
 
-    t = gConnectionLevel == 2;
-    if (t) {
+    isConnectionLevelTwo = gConnectionLevel == 2;
+    if (isConnectionLevelTwo) {
         if (gIsRecordExchangeStarted != 0) {
             firstSeed = GetParticipantRandomSeed(0);
             for (i = 1; i < gMaxParticipantCount; i++) {
@@ -286,18 +286,18 @@ void StartConnectionState(u8 connectionState) {
 BOOL TryStartParentEntry(void) {
     BOOL t;
     u8 connectionState;
-    BOOL b;
+    BOOL isStateNotZeroOrShutDown;
 
     t = gConnectionInitBits == 6;
     if (!t) {
         return FALSE;
     }
-    b = FALSE;
+    isStateNotZeroOrShutDown = FALSE;
     connectionState = gConnectionState;
     if (connectionState != 0 && connectionState != CONNECTION_STATE_SHUT_DOWN) {
-        b = TRUE;
+        isStateNotZeroOrShutDown = TRUE;
     }
-    if (b) {
+    if (isStateNotZeroOrShutDown) {
         if (connectionState != CONNECTION_STATE_FAKE_SCAN) {
             return FALSE;
         }
@@ -321,12 +321,12 @@ BOOL TryStartParentEntry(void) {
 }
 
 BOOL TryEnableWirelessOutsideConnection(void) {
-    BOOL t = FALSE;
+    BOOL isStateNotZeroOrShutDown = FALSE;
     u8 connectionState = gConnectionState;
     if (connectionState != 0 && connectionState != CONNECTION_STATE_SHUT_DOWN) {
-        t = TRUE;
+        isStateNotZeroOrShutDown = TRUE;
     }
-    if (!t) {
+    if (!isStateNotZeroOrShutDown) {
         if (IsWirelessEnabled() == 0) {
             return TryInitAndEnableWireless();
         }
@@ -335,12 +335,12 @@ BOOL TryEnableWirelessOutsideConnection(void) {
 }
 
 BOOL TryDisableWirelessOutsideConnection(void) {
-    BOOL t = FALSE;
+    BOOL isStateNotZeroOrShutDown = FALSE;
     u8 connectionState = gConnectionState;
     if (connectionState != 0 && connectionState != CONNECTION_STATE_SHUT_DOWN) {
-        t = TRUE;
+        isStateNotZeroOrShutDown = TRUE;
     }
-    if (!t) {
+    if (!isStateNotZeroOrShutDown) {
         if (IsWirelessEnabled() != 0) {
             return TryDisableAndFinishWireless();
         }

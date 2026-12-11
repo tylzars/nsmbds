@@ -142,7 +142,7 @@ s32 WorldSelectScene::DrawObject() {
 }
 
 s32 WorldSelectScene::AdvanceOnExecute() {
-    if ((u16) (data_02087650[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_SELECT_AND_START) !=
+    if ((u16) (gParticipantInputBits[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_SELECT_AND_START) !=
         DOWN_AND_PRESSED_BITS_SELECT_AND_START) {
         return 1;
     }

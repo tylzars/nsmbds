@@ -92,7 +92,7 @@ const TileRecord gTwoSubCanvasTileRecords[4] = {{0x0, 0x0, 0x0, 0x0, 0xc0004000}
 void TextPanel::SetupTwoSubCanvases(u32 isSelectedOpponentKindZero, u32 useAlternatePalette) {
     s32 firstEntryIndex;
     s32 secondEntryIndex;
-    Unk02015258 *canvas;
+    TextRenderCanvas *canvas;
 
     mDrawFunc = &TextPanel::AddTwoCanvasSubOamEntrySets;
     ResetOamEntries();
@@ -151,7 +151,7 @@ void TextPanel::SetupTwoMainCanvases(s32 firstPositionX, s32 firstPositionY, s32
     TextRenderer *renderer;
     s32 firstEntryIndex;
     s32 secondEntryIndex;
-    Unk02015258 *canvas;
+    TextRenderCanvas *canvas;
 
     mDrawFunc = &TextPanel::AddTwoCanvasMainOamEntrySets;
     ResetOamEntries();
@@ -186,7 +186,7 @@ const TileRecord gMainCanvasTileRecords[12] = {
     {0x1a, 0x0, 0x138, 0x0, 0x40008000}, {0x1a, 0x4, 0x13c, 0x0, 0x40008000}, {0x1a, 0x8, 0x140, 0x0, 0x40008000}};
 
 void TextPanel::SetupSubCanvas(s32 *entryIndexPtr, s32 firstPositionX, s32 firstPositionY) {
-    Unk02015258 *canvas;
+    TextRenderCanvas *canvas;
 
     mDrawFunc = &TextPanel::AddCanvasSubOamEntrySet;
     ResetOamEntries();
@@ -230,7 +230,7 @@ void TextPanel::AdvanceCycle() {
     CharacterText cycleText;
     cycleText.WriteCharacter(characterCode);
     TextRenderer *renderer = GetTextRenderer();
-    Unk02015258 *canvas =
+    TextRenderCanvas *canvas =
         CreateCanvasFromText(renderer, GetMainObjVramAtOffset(0x1c600), 2, 2, &cycleText, GetSecondFont());
     if (canvas != NULL) {
         SetCanvasTileRecords(canvas, gCycleTileRecords, 1);
@@ -246,7 +246,7 @@ void TextPanel::StopCycle() {
 }
 
 void TextPanel::SetupMainCanvas(s32 *entryIndexPtr, u32 baseTile, u32 lhValue) {
-    Unk02015258 *canvas;
+    TextRenderCanvas *canvas;
     u32 lineCount;
 
     mDrawFunc = &TextPanel::AddCycleAndCanvasMainOamEntries;

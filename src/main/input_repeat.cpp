@@ -25,7 +25,7 @@ void UpdateInputAndRepeatBits(void) {
         UpdateDownPressedReleasedBits(i, GetParticipantDownBits(i));
     }
     for (k = 0; k < 4; k++) {
-        pressedBits = data_02087650[k].mPressedBits;
+        pressedBits = gParticipantInputBits[k].mPressedBits;
         j = 0;
         gRepeatBits[k] = j;
         for (; j < 16; j++) {
@@ -33,7 +33,7 @@ void UpdateInputAndRepeatBits(void) {
             if (bitMask & pressedBits) {
                 gRepeatBits[k] |= bitMask;
                 gRepeatTimers[k] = 16;
-            } else if (bitMask & data_02087650[k].mDownBits) {
+            } else if (bitMask & gParticipantInputBits[k].mDownBits) {
                 if (gRepeatTimers[k] != 0) {
                     gRepeatTimers[k]--;
                 } else {
@@ -58,7 +58,7 @@ void UpdateDownPressedReleasedBits(u32 participantIndex, u32 b) {
     if ((b & 0x30c) == 0x30c && participantIndex == gOwnParticipantInputIndex) {
         gIsEndFadeBitsHeld = TRUE;
     }
-    participantInput = &data_02087650[participantIndex];
+    participantInput = &gParticipantInputBits[participantIndex];
     previousDownBits = participantInput->mDownBits;
     changedBits = b ^ previousDownBits;
     participantInput->mDownBits = b;
@@ -71,7 +71,7 @@ BOOL TryFindPressedParticipant(u32 *outParticipantIndex, u32 bitMask) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        if (bitMask & data_02087650[i].mPressedBits) {
+        if (bitMask & gParticipantInputBits[i].mPressedBits) {
             if (outParticipantIndex != NULL) {
                 *outParticipantIndex = i;
             }
@@ -85,7 +85,7 @@ BOOL TryFindDownParticipant(u32 *outParticipantIndex, u32 bitMask) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        if (bitMask & data_02087650[i].mDownBits) {
+        if (bitMask & gParticipantInputBits[i].mDownBits) {
             if (outParticipantIndex != NULL) {
                 *outParticipantIndex = i;
             }
@@ -134,4 +134,4 @@ u8 gIsEndFadeBitsHeld;
 u16 gReleasedBits[4];
 u16 gRepeatTimers[4];
 u16 gRepeatBits[4];
-DownAndPressedBits data_02087650[4];
+DownAndPressedBits gParticipantInputBits[4];

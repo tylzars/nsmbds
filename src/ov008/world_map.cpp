@@ -1311,7 +1311,7 @@ void WorldMap::AdvanceInput() {
     if (gTouchedWorldIndex != -1) {
         return;
     }
-    if ((data_02087650[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_START) != 0) {
+    if ((gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_START) != 0) {
         EnterMapMenuState();
         return;
     }
@@ -1319,7 +1319,7 @@ void WorldMap::AdvanceInput() {
         return;
     }
     u8 inputIndex = gOwnParticipantInputIndex;
-    u16 pressedBits = data_02087650[inputIndex].mPressedBits;
+    u16 pressedBits = gParticipantInputBits[inputIndex].mPressedBits;
     u32 cameraHorizontal;
     if ((pressedBits & 0x200) != 0 || (pressedBits & 0x100) != 0) {
         gIsMapHandlersEnabled = 0;
@@ -1336,11 +1336,11 @@ void WorldMap::AdvanceInput() {
         }
         return;
     }
-    u32 directionBits = data_02087650[inputIndex].mDownBits & 0xf0;
+    u32 directionBits = gParticipantInputBits[inputIndex].mDownBits & 0xf0;
     if (directionBits != 0 || (pressedBits & 1) != 0) {
         if (mDirectionHoldTimer != 0) {
             mDirectionHoldTimer = mDirectionHoldTimer - 1;
-            directionBits = data_02087650[inputIndex].mPressedBits & 0xf0;
+            directionBits = gParticipantInputBits[inputIndex].mPressedBits & 0xf0;
         }
         if ((directionBits & 0x10) != 0) {
             mFacingIndex = 1;
@@ -1362,7 +1362,7 @@ void WorldMap::AdvanceInput() {
             s32 isExitMatch = 0;
             u32 exitDirectionBit = gExitDirectionBits[directionIndex];
             if ((exitBits & 0x10) != 0) {
-                if ((data_02087650[gOwnParticipantInputIndex].mPressedBits & 1) != 0) {
+                if ((gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & 1) != 0) {
                     isExitMatch = 1;
                 }
             } else if (directionBits == exitDirectionBit) {
@@ -2317,13 +2317,13 @@ void WorldMap::AdvanceScrollView() {
     gIsWorldTouchEnabled = 1;
     gIsScrolling = 0;
     mScrollIndicatorFlags = 3;
-    u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
+    u16 pressedBits = gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits;
     s32 worldIndex = gSaveCache.mWorldIndex;
     s32 leaveScrollView = 0;
     if ((pressedBits & 0xcfb) != 0) {
         leaveScrollView = 1;
     } else {
-        u16 downBits = data_02087650[gOwnParticipantInputIndex].mDownBits;
+        u16 downBits = gParticipantInputBits[gOwnParticipantInputIndex].mDownBits;
         if ((downBits & 0x200) != 0) {
             mScrollIndicatorFlags = 1;
             s32 decreasedHorizontal = gCameraHorizontal - mScrollApproachSpeed.x;
@@ -2595,7 +2595,7 @@ void WorldMap::AdvanceRequirementMessage() {
                     selectedChoice = selectedChoice ^ 1;
                     gSelectedChoiceIndex = selectedChoice;
                 }
-                u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
+                u16 pressedBits = gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits;
                 if ((pressedBits & 1) != 0) {
                     StartSoundId(SE_SYS_DECIDE, NULL);
                     if (selectedChoice != 0) {
@@ -2617,7 +2617,7 @@ void WorldMap::AdvanceRequirementMessage() {
                     mCurveIndexOrChoice = 0;
                 }
             } else {
-                u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
+                u16 pressedBits = gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits;
                 if ((pressedBits & 1) != 0 || (pressedBits & 2) != 0) {
                     StartSoundId(SE_SYS_DECIDE, NULL);
                     mStep = WORLD_MAP_REQUIREMENT_MESSAGE_STEP_SHRINK_WINDOW;
@@ -3062,7 +3062,7 @@ void WorldMap::RefreshRoamingKindAndEnableHandlers() {
 }
 
 BOOL WorldMap::TryEnterNodeState() {
-    if ((data_02087650[gOwnParticipantInputIndex].mPressedBits & 1) == 0) {
+    if ((gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & 1) == 0) {
         return FALSE;
     }
     u8 nodeKind = gCurrentNodes[mDestinationNode].mKind;

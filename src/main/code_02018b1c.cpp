@@ -134,8 +134,9 @@ void ModelRender::DrawWithoutTransformSetup() {
     DrawRenderObject();
 }
 
-void ModelRender::SetRenderObjectCallback(NNSG3dSbcCallBackFunc callbackFn, u8 *b, u8 c, u32 d) {
-    NNS_G3dRenderObjSetCallBack(&mRenderObject, callbackFn, b, c, d);
+void ModelRender::SetRenderObjectCallback(NNSG3dSbcCallBackFunc callbackFn, u8 *callbackData, u8 commandId,
+                                          u32 callTiming) {
+    NNS_G3dRenderObjSetCallBack(&mRenderObject, callbackFn, callbackData, commandId, callTiming);
 }
 
 NNSG3dResMatData *ModelRender::GetMatData(u32 matIndex) {
@@ -169,12 +170,12 @@ BOOL TryGetNodeMatrixFromDict(NNSG3dResDict *nodeDict, s32 nodeIndex, MtxFx43 *m
                          PTR_AT(NNSG3dResDictEntryHeader, entryHeader, entryHeader->mSizeUnit * nodeIndex)->mUnk_04) &
          0xf800) >>
         11;
-    s32 w;
+    s32 commandParam;
     if (entryField == 31) {
         return FALSE;
     }
-    w = entryField;
-    NNS_G3dGeBufferOP_N(0x14, &w, 1);
+    commandParam = entryField;
+    NNS_G3dGeBufferOP_N(0x14, &commandParam, 1);
     NNS_G3dGetCurrentMtx(matrixOut, NULL);
     MTX_Concat43(matrixOut, NNS_G3dGlbGetInvV(), matrixOut);
     return TRUE;
@@ -206,12 +207,12 @@ BOOL ModelRender::TryRestoreNodeMatrix(s32 nodeIndex) {
                          PTR_AT(NNSG3dResDictEntryHeader, entryHeader, entryHeader->mSizeUnit * nodeIndex)->mUnk_04) &
          0xf800) >>
         11;
-    s32 w;
+    s32 commandParam;
     if (entryField == 31) {
         return FALSE;
     }
-    w = entryField;
-    NNS_G3dGeBufferOP_N(0x14, &w, 1);
+    commandParam = entryField;
+    NNS_G3dGeBufferOP_N(0x14, &commandParam, 1);
     return TRUE;
 }
 

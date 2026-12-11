@@ -119,7 +119,7 @@ void ClearOwnPayloadAndStartState6(void) {
     StartConnectionState(CONNECTION_STATE_EXCHANGE_RECORDS_BY_STAGE);
 }
 
-void RunMessageThread(u32 a) {
+void RunMessageThread(u32 entryArgument) {
     OSMessage message;
 
     while (1) {
@@ -408,12 +408,12 @@ TouchData GetParticipantTouch(u32 participantIndex) {
         touchData.mDown = record->mTouchDown;
         touchData.mX = record->mTouchX;
         touchData.mY = record->mTouchY;
-        touchData.mUnk_06 = 0;
+        touchData.mUnreadMissingRecordCode = 0;
     } else {
         touchData.mDown = 0;
         touchData.mX = 0xff;
         touchData.mY = 0xff;
-        touchData.mUnk_06 = 3;
+        touchData.mUnreadMissingRecordCode = 3;
     }
     return touchData;
 }

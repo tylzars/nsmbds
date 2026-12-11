@@ -4,7 +4,7 @@
 #include "types.h"
 
 struct MtxFx43;
-class Unk02015258;
+class TextRenderCanvas;
 class PlaneVector;
 class Vector;
 
@@ -66,8 +66,8 @@ public:
     void HidePanel();
     void DrawSelectedEdges(s32 itemIndex, s32 columnShift, s32 rowShift);
     void DrawLinesAndOptions(s32 columnShift, s32 rowShift);
-    Unk02015258 *CreateLinesCanvas(void *fileData, s32 *entryIndexPtr);
-    Unk02015258 *CreateLinesCanvasAt(void *fileData, s32 *entryIndexPtr, u32 destinationOffset);
+    TextRenderCanvas *CreateLinesCanvas(void *fileData, s32 *entryIndexPtr);
+    TextRenderCanvas *CreateLinesCanvasAt(void *fileData, s32 *entryIndexPtr, u32 destinationOffset);
 
 // Source entries of the lines canvas: eight.
     /* 00 */ OamSourceEntry mLineEntries[8];
@@ -95,8 +95,8 @@ extern "C" {
 Vector *GetEndKpjrPos(void);
 }
 
-Unk02015258 *CreateOptionCanvas(void *a, void *fileData, s32 *entryIndexPtr, u32 destinationOffset,
-                                OamSourceEntry *entries);
+TextRenderCanvas *CreateOptionCanvas(void *choicePanel, void *fileData, s32 *entryIndexPtr, u32 destinationOffset,
+                                     OamSourceEntry *entries);
 s32 GetOptionEdgeY(void);
 void AddShiftedOamEntry(s32 columnShift, s32 rowShift);
 void AddShiftedOamTableWithScale(s32 columnShift, s32 rowShift, PlaneVector *scale);

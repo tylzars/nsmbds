@@ -130,7 +130,7 @@ gOwnParticipantInputIndex kind:bss(size=0x1) addr:0x02087634
 gRepeatTimers kind:bss addr:0x02087638
 gReleasedBits kind:bss addr:0x02087640
 gRepeatBits kind:bss addr:0x02087648
-data_02087650 kind:bss(size=0x10) addr:0x02087650
+gParticipantInputBits kind:bss(size=0x10) addr:0x02087650
 gSlotDownBits kind:bss addr:0x02087660
 gSlotPressedBits kind:bss addr:0x02087664
 gInputBytesRead kind:bss addr:0x02087668
@@ -183,7 +183,7 @@ gIsMultiBootOrFakeScan kind:bss(size=0x1) addr:0x02088810
 gConnectionStep kind:bss(size=0x1) addr:0x02088814
 gConnectionInitBits kind:bss(size=0x1) addr:0x02088818
 gParentStartArgument kind:bss(size=0x1) addr:0x0208881c
-data_02088820 kind:bss(size=0x1) addr:0x02088820
+gUnreadConnectionInitOne kind:bss(size=0x1) addr:0x02088820
 data_02088824 kind:bss(size=0x1) addr:0x02088824
 gUnreadIsWindowActive kind:bss(size=0x1) addr:0x02088828
 gMaxParticipantCount kind:bss(size=0x1) addr:0x0208882c
@@ -193,7 +193,7 @@ data_02088838 kind:bss(size=0x1) addr:0x02088838
 gStatusBits kind:bss(size=0x2) addr:0x0208883c
 gByteExchangeSeed kind:bss(size=0x2) addr:0x02088840
 gConnectionTimeoutCounter kind:bss(size=0x2) addr:0x02088844
-data_02088848 kind:bss(size=0x2) addr:0x02088848
+gUnreadConnectionInitZero kind:bss(size=0x2) addr:0x02088848
 gMultiBootDataBytes kind:bss(size=0x4) addr:0x0208884c
 gParticipantInfos kind:bss(size=0x4) addr:0x02088850
 gParticipantFlags kind:bss(size=0x4) addr:0x02088854

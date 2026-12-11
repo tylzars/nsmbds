@@ -133,15 +133,15 @@ u32 ResolveEntryAtPositionForSlot(s32 positionX, s32 positionY, s32 slot) {
             return 2;
         }
         if (entry->mUnk_11 != 0) {
-            u8 t;
+            u8 slotEntryValue;
             gFlatItemIndex = -1;
             gEntryId = i;
             gSlotEntrySetupPending[slot] = 2;
-            t = entry->mUnk_11 - 1;
-            if (t >= 8) {
-                t = 0;
+            slotEntryValue = entry->mUnk_11 - 1;
+            if (slotEntryValue >= 8) {
+                slotEntryValue = 0;
             }
-            gUnreadSlotEntry[slot] = t;
+            gUnreadSlotEntry[slot] = slotEntryValue;
         } else {
             SetFlatItemIndexAndEntryIdFromEntry(entry);
             u8 *slotFlagsPtr = &gSlotFlags[slot];

@@ -182,7 +182,7 @@ s32 TitleScreen::AdvanceOnExecute() {
                 StopMusic(30);
                 gIsSoundGroupSetUp = 0;
             } else if (mBackButton.TryTakeBackPress(-1) != 0 ||
-                       (data_02087650[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_B) != 0) {
+                       (gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_B) != 0) {
                 RequestObjectIfChangedWithValue(0, 0, 0);
             }
         }

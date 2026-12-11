@@ -62,7 +62,7 @@ struct TouchData {
     /* 00 */ u16 mX;
     /* 02 */ u16 mY;
     /* 04 */ u16 mDown;
-    /* 06 */ u16 mUnk_06;
+    /* 06 */ u16 mUnreadMissingRecordCode;
 };
 
 extern RandomState gByteExchangeRandomState;
@@ -90,7 +90,7 @@ void *FindParentEntry(u8 parentIndex);
 u32 TryEntryToParent(u32 parentIndex);
 void SetOwnIndexLevelAndStartState5(void);
 void ClearOwnPayloadAndStartState6(void);
-void RunMessageThread(u32 a);
+void RunMessageThread(u32 entryArgument);
 void CreateMessageThread(void);
 void DeleteMessageThread(void);
 s32 RunOrQueueCallbackWithStage(void (*callbackFunction)(s32), s32 callbackArgument, s32 timeLimit, u32 stage);

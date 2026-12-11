@@ -31,13 +31,13 @@ public:
     ModelRender();
     virtual ~ModelRender();
     virtual void func_v2();
-    virtual void DrawWithScale(Vec3 *a);
+    virtual void DrawWithScale(Vec3 *scale);
     virtual void DrawWithMatrixAndScale(MtxFx43 *matrix, Vec3 *scale);
     virtual void DrawWithoutTransformSetup();
     BOOL InitModelRenderObject(NNSG3dResFileHeader *modelFileData, u32 modelIndex, s32 polygonId);
     void DrawRenderObject();
     void FlushGlobalState();
-    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc callbackFn, u8 *b, u8 c, u32 d);
+    void SetRenderObjectCallback(NNSG3dSbcCallBackFunc callbackFn, u8 *callbackData, u8 commandId, u32 callTiming);
     NNSG3dResMatData *GetMatData(u32 matIndex);
     NNSG3dResMat *GetMatBlock();
     s32 GetMatIndexByName(u8 *name);
@@ -46,7 +46,7 @@ public:
     BOOL TryGetNodeMatrix(s32 nodeIndex, MtxFx43 *matrixOut);
     BOOL TryGetNodePosition(s32 nodeIndex, Vector *nodePosition);
     BOOL TryRestoreNodeMatrix(s32 nodeIndex);
-    static void *operator new(unsigned long a);
+    static void *operator new(unsigned long size);
 
     /* 04 */ NNSG3dRenderObj mRenderObject;
     /* 58 */ NNSG3dResMdl *mModelResource;
@@ -70,11 +70,11 @@ class ModelRenderAnimation : public ModelRender {
 public:
     ModelRenderAnimation();
     virtual ~ModelRenderAnimation();
-    virtual void DrawWithScale(Vec3 *a);
+    virtual void DrawWithScale(Vec3 *scale);
     virtual void DrawWithMatrixAndScale(MtxFx43 *matrix, Vec3 *scale);
     virtual void DrawWithoutTransformSetup();
     BOOL TryInitModelAndAnm(NNSG3dResFileHeader *modelFile, NNSG3dResFileHeader *animationFile, u32 modelIndex,
-                            s32 animationIndex, s32 e);
+                            s32 animationIndex, s32 polygonId);
     void StartAnimation(s32 animationIndex, s32 counterFlags, s32 animationSpeed, u16 startFrame);
 
     /* 90 */ FrameCounter mFrameIndexCounter;
@@ -126,11 +126,11 @@ class ModelRenderAnimationBlend : public ModelRender {
 public:
     ModelRenderAnimationBlend();
     virtual ~ModelRenderAnimationBlend();
-    virtual void DrawWithScale(Vec3 *a);
+    virtual void DrawWithScale(Vec3 *scale);
     virtual void DrawWithMatrixAndScale(MtxFx43 *matrix, Vec3 *scale);
     virtual void DrawWithoutTransformSetup();
     BOOL TryInitModelAndAnmEntries(NNSG3dResFileHeader *modelFile, NNSG3dResFileHeader *animationFile, u32 modelIndex,
-                                   s32 animationIndex, s32 e);
+                                   s32 animationIndex, s32 polygonId);
     void AddAnimationObjectEntry(AnimationObjectEntry *entry);
     void RemoveAnimationObjectEntry(AnimationObjectEntry *entry);
     void AdvanceAnimationBlend();

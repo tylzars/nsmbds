@@ -338,7 +338,7 @@ void RoundResultScreen::AdvanceButtonInput() {
                 break;
         }
     } else {
-        u16 pressedBits = data_02087650[0].mPressedBits;
+        u16 pressedBits = gParticipantInputBits[0].mPressedBits;
         if (pressedBits & 1) {
             mState = ROUND_RESULT_SCREEN_STATE_BUTTON_OFFSET_GROW;
             mSelectedPaletteOffset = 2;

@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct ExchangeHandler {
-    /* 00 */ void (*mReceiveFunc)(u32 a, u32 b);
+    /* 00 */ void (*mReceiveFunc)(u32 participantIndex, u32 userData);
     /* 04 */ u32 mUserData;
     /* 08 */ u8 *mBuffers[4];
     /* 18 */ u8 mUnk_18;

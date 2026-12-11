@@ -198,7 +198,7 @@ void SaveResetScene::AdvanceStateTimer() {
 }
 
 void SaveResetScene::AdvanceUntilPressed() {
-    if ((data_02087650[gOwnParticipantInputIndex].mPressedBits & 1) == 0) {
+    if ((gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & 1) == 0) {
         return;
     }
     StartSoundId(SE_SYS_DECIDE, NULL);
@@ -251,7 +251,7 @@ void SaveResetScene::AdvanceResetState() {
 }
 
 void SaveResetScene::AdvanceChoiceState() {
-    u16 pressedBits = data_02087650[gOwnParticipantInputIndex].mPressedBits;
+    u16 pressedBits = gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits;
     if ((pressedBits & 0x20) != 0) {
         if (mSelectedIndex > 0) {
             mSelectedIndex = mSelectedIndex - 1;

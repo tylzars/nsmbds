@@ -555,7 +555,7 @@ void SettingsScreen::AdvanceRowLevelsAndSelectedRow() {
         }
 
     } else {
-        inputRecord = (&data_02087650[0]);
+        inputRecord = (&gParticipantInputBits[0]);
         pressedBits = inputRecord->mPressedBits;
         if ((pressedBits & 1) != 0) {
             if (startSelectedRow == 4) {
@@ -771,7 +771,7 @@ void SettingsScreen::AdvanceSelectedEntryByInput() {
                 break;
         }
     } else {
-        pressedBits = data_02087650[0].mPressedBits;
+        pressedBits = gParticipantInputBits[0].mPressedBits;
         if ((pressedBits & 2) != 0) {
             if (gDecidedRoundCount == 0) {
                 mBackSelected = 1;
@@ -1001,10 +1001,11 @@ void SettingsScreen::DrawRowsAndButtons() {
         for (i = 0; i < 8; i++) {
             u8 buttonValue;
             if (i == touchedRectIndex - 2 ||
-                ((i >> 1) == mSelectedRow && (((i & 1) == 0 && (data_02087650[gOwnParticipantInputIndex].mDownBits &
-                                                                DOWN_AND_PRESSED_BITS_LEFT) != 0) ||
-                                              ((i & 1) == 1 && (data_02087650[gOwnParticipantInputIndex].mDownBits &
-                                                                DOWN_AND_PRESSED_BITS_RIGHT) != 0)))) {
+                ((i >> 1) == mSelectedRow &&
+                 (((i & 1) == 0 &&
+                   (gParticipantInputBits[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_LEFT) != 0) ||
+                  ((i & 1) == 1 &&
+                   (gParticipantInputBits[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_RIGHT) != 0)))) {
                 buttonValue = 1;
             } else {
                 buttonValue = 2;

@@ -336,7 +336,7 @@ void TileMapView::AdvanceKeyScrollOffset(s32 slotIndex) {
         return;
     }
     ramp = mKeyScrollRamp[slotIndex];
-    downBits = data_02087650[slotIndex].mDownBits;
+    downBits = gParticipantInputBits[slotIndex].mDownBits;
     if ((downBits & 0x200) != 0 && gScrollEdgeKind[slotIndex] != 2) {
         ramp -= KEY_SCROLL_RAMP_PER_CALL;
         if (ramp <= -KEY_SCROLL_RAMP_LIMIT) {

@@ -232,7 +232,7 @@ void SetupSoundGroup5Callback(s32 a) {
 }
 
 s32 GetStartPressedBit(s32 entryIndex) {
-    return data_02087650[entryIndex].mPressedBits & DOWN_AND_PRESSED_BITS_START;
+    return gParticipantInputBits[entryIndex].mPressedBits & DOWN_AND_PRESSED_BITS_START;
 }
 
 u8 GetRecordTableIndex(s32 recordIndex) {

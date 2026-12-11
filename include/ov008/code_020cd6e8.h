@@ -13,7 +13,7 @@ class Process;
 struct ButtonComboStep;
 struct WorldPair;
 
-class Unk02015258;
+class TextRenderCanvas;
 struct WorldMapPath;
 struct WorldMapNodePosition;
 struct WorldMapPathPosition;
@@ -193,7 +193,7 @@ BOOL IsAnyFlaggedEntryHighBitSet(s32 worldIndex);
 void StopSeqAndRequestScene(u32 sceneNumber, u32 sceneValue);
 void DrawLinesAndOptionsByMode(s32 drawMode, s32 selectedIndex);
 void CreateCanvasForSubState(void);
-Unk02015258 *CreateWorldMapCanvasIfLayoutChanged(s32 messageIndex, s32 useOptionsLayout, void *messageFile);
+TextRenderCanvas *CreateWorldMapCanvasIfLayoutChanged(s32 messageIndex, s32 useOptionsLayout, void *messageFile);
 u8 GetMenuEntryIndex(s32 entryIndex);
 void CombineWorldFlagBitsThrough(u32 lastWorldIndex);
 u32 CountSecondHighBitsAndCombineFlags(void);
