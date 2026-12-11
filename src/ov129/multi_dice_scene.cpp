@@ -742,7 +742,7 @@ void MultiDiceScene::FlagTopAmountAndStartRankTimer() {
         gMainDispcntFlags = displayBits & ~8;
         gMainDispcntFlags |= 1;
     }
-    s32 v3 = 0;
+    s32 startIndex = 0;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
             u8 localPlayer = gOwnParticipantIndex;
@@ -752,7 +752,7 @@ void MultiDiceScene::FlagTopAmountAndStartRankTimer() {
             }
         }
         if ((gParticipantFlags[i] & 2) != 0) {
-            for (s32 j = v3; j < 4; j++) {
+            for (s32 j = startIndex; j < 4; j++) {
                 if ((gParticipantFlags[j] & 2) != 0 && i != j) {
                     if (mPlayerCounters[i].GetAmount() < mPlayerCounters[j].GetAmount()) {
                         topFlags.mIsTopByPlayer[i] = 0;
@@ -782,7 +782,7 @@ void MultiDiceScene::AdvanceTimerThenStartRankMessage() {
     }
     IsTopByPlayer topFlags = gInitialRankMessageFlags;
     s32 v2 = 0;
-    s32 v3 = 0;
+    s32 startIndex = 0;
     s32 isAllEqual = 1;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
@@ -794,7 +794,7 @@ void MultiDiceScene::AdvanceTimerThenStartRankMessage() {
             }
         }
         if ((gParticipantFlags[i] & 2) != 0) {
-            for (s32 j = v3; j < 4; j++) {
+            for (s32 j = startIndex; j < 4; j++) {
                 if ((gParticipantFlags[j] & 2) != 0 && i != j) {
                     if (mPlayerCounters[i].GetAmount() < mPlayerCounters[j].GetAmount()) {
                         topFlags.mIsTopByPlayer[i] = 0;

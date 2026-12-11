@@ -234,7 +234,7 @@ public:
     void UpdateTiles();
     void InitTiles();
     BOOL WriteSubBg0ScrTileIndicesForNewBits(u32 wantedMask);
-    void WriteSubBg0ScrTileIndices(const u16 (*a)[2], s32 b);
+    void WriteSubBg0ScrTileIndices(const u16 (*a)[2], s32 pairCount);
 
     /* 0 */ u32 mAppliedPathMask;
 };

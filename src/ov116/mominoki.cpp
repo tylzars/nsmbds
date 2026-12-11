@@ -107,7 +107,7 @@ BOOL Mominoki::SetCurrentFunc(MominokiFn newFunc, s32 funcArgument) {
     return TRUE;
 }
 
-BOOL Mominoki::AdvanceUntilPlayerNear(s32 a) {
+BOOL Mominoki::AdvanceUntilPlayerNear(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mVelocity.x = 0;
         mVelocity.y = 0;
@@ -126,7 +126,7 @@ BOOL Mominoki::AdvanceUntilPlayerNear(s32 a) {
     return TRUE;
 }
 
-BOOL Mominoki::AdvanceSwayState(s32 a) {
+BOOL Mominoki::AdvanceSwayState(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mTimer = 46;
         mSwayOffset = 0;
@@ -177,7 +177,7 @@ BOOL Mominoki::AdvanceSwayState(s32 a) {
     return TRUE;
 }
 
-BOOL Mominoki::AdvanceStartFallState(s32 a) {
+BOOL Mominoki::AdvanceStartFallState(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mTimer = 16;
         mGravity = 0x80;
@@ -205,7 +205,7 @@ BOOL Mominoki::AdvanceStartFallState(s32 a) {
     return TRUE;
 }
 
-BOOL Mominoki::AdvanceFallState(s32 a) {
+BOOL Mominoki::AdvanceFallState(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mSwayOffset = 0;
         mIsSwayMovingDown = 0;
@@ -331,7 +331,7 @@ BOOL Mominoki::AdvanceFallState(s32 a) {
     return TRUE;
 }
 
-BOOL Mominoki::AdvanceShrinkYukiState(s32 a) {
+BOOL Mominoki::AdvanceShrinkYukiState(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCollider.RemoveFromColliderList();
         mYukiPos.z = 0x200000;
@@ -401,7 +401,7 @@ BOOL Mominoki::AdvanceShrinkYukiState(s32 a) {
     return TRUE;
 }
 
-BOOL Mominoki::AdvanceHoldThenNoYuki(s32 a) {
+BOOL Mominoki::AdvanceHoldThenNoYuki(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         if (mContactPlayer != NULL) {
             mUnk_6b0 = 0;

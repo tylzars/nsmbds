@@ -317,8 +317,8 @@ BOOL GetMainFunctionIndex(void) {
     return gMainFunctionIndex;
 }
 
-void SetStartupScreenValue(u32 a) {
-    gStartupScreenValue = a;
+void SetStartupScreenValue(u32 startupScreenValue) {
+    gStartupScreenValue = startupScreenValue;
 }
 
 BOOL GetStartupScreenValue(void) {

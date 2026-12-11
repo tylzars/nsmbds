@@ -142,26 +142,26 @@ BOOL AddTreeLinkAsLastChildOrRoot(ObjectTree *tree, ObjectTreeLink *link, TreeLi
 }
 
 BOOL TryRemoveLeafTreeLink(ObjectTree *tree, TreeLink *link) {
-    TreeLink *c;
+    TreeLink *neighborLink;
 
     if (link != NULL) {
         if (link->mFirstChild != NULL) {
             return FALSE;
         }
-        c = link->mPrevSibling;
-        if (c != NULL) {
-            c->mNextSibling = link->mNextSibling;
+        neighborLink = link->mPrevSibling;
+        if (neighborLink != NULL) {
+            neighborLink->mNextSibling = link->mNextSibling;
         } else {
-            c = link->mParent;
-            if (c != NULL) {
-                c->mFirstChild = link->mNextSibling;
+            neighborLink = link->mParent;
+            if (neighborLink != NULL) {
+                neighborLink->mFirstChild = link->mNextSibling;
             } else {
                 tree->mRootLink = NULL;
             }
         }
-        c = link->mNextSibling;
-        if (c != NULL) {
-            c->mPrevSibling = link->mPrevSibling;
+        neighborLink = link->mNextSibling;
+        if (neighborLink != NULL) {
+            neighborLink->mPrevSibling = link->mPrevSibling;
         }
         link->mPrevSibling = NULL;
         link->mNextSibling = NULL;
@@ -183,18 +183,18 @@ ObjectTreeLink *ComputeNextLinkDepthFirst(TreeLink *link) {
 }
 
 TreeLink *ComputeNextLinkAfterSubtree(TreeLink *link) {
-    TreeLink *b;
+    TreeLink *nextLink;
 
-    b = link->mNextSibling;
-    if (b != NULL) {
-        return b;
+    nextLink = link->mNextSibling;
+    if (nextLink != NULL) {
+        return nextLink;
     }
-    b = link->mParent;
-    while (b != NULL) {
-        if (b->mNextSibling != NULL) {
-            return b->mNextSibling;
+    nextLink = link->mParent;
+    while (nextLink != NULL) {
+        if (nextLink->mNextSibling != NULL) {
+            return nextLink->mNextSibling;
         }
-        b = b->mParent;
+        nextLink = nextLink->mParent;
     }
     return NULL;
 }
@@ -286,12 +286,12 @@ static inline s32 func_020437f4_inline(s32 value, s32 factor) {
 }
 
 s32 ApproachTargetValueByFraction(s32 *value, s32 target, s32 fraction, s32 maxStep, s32 minStep) {
-    s32 f;
+    s32 currentValue;
     s32 step;
 
-    f = *value;
-    if (f != target) {
-        step = func_020437f4_inline(target - f, fraction);
+    currentValue = *value;
+    if (currentValue != target) {
+        step = func_020437f4_inline(target - currentValue, fraction);
         if (step >= minStep || step <= -minStep) {
             if (step > maxStep) {
                 step = maxStep;
@@ -302,7 +302,7 @@ s32 ApproachTargetValueByFraction(s32 *value, s32 target, s32 fraction, s32 maxS
             *value = *value + step;
         } else if (step > 0) {
             if (step < minStep) {
-                *value = f + minStep;
+                *value = currentValue + minStep;
                 if (*value > target) {
                     *value = target;
                 }
@@ -310,18 +310,18 @@ s32 ApproachTargetValueByFraction(s32 *value, s32 target, s32 fraction, s32 maxS
         } else {
             s32 negatedMinStep = -minStep;
             if (step > negatedMinStep) {
-                *value = f + negatedMinStep;
+                *value = currentValue + negatedMinStep;
                 if (*value < target) {
                     *value = target;
                 }
             }
         }
     }
-    f = target - *value;
-    if (f < 0) {
-        f = -f;
+    currentValue = target - *value;
+    if (currentValue < 0) {
+        currentValue = -currentValue;
     }
-    return f;
+    return currentValue;
 }
 
 void ApproachTargetValueByFractionNoMin(s32 *value, s32 target, s32 fraction, s32 maxStep) {

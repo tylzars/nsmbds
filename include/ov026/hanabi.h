@@ -63,8 +63,8 @@ public:
     /* 4f5 */ u8 pad_4f5[3];
 };
 
-static inline BOOL func_ov026_0213c1d4_inline(HanabiFn *a, HanabiFn b) {
-    return *a == b;
+static inline BOOL func_ov026_0213c1d4_inline(HanabiFn *functionPointer, HanabiFn function) {
+    return *functionPointer == function;
 }
 
 void ResolveHanabiContact(Collider *ownCollider, Collider *otherCollider);

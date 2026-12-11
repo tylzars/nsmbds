@@ -795,9 +795,9 @@ BOOL Gasagoso::AdvanceSquashThenEnd() {
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
         mVelocity.x = 0;
-        s32 v2 = mScale.z;
+        s32 scaleZ = mScale.z;
         mScale.y = 0xe66;
-        mScale.z = v2;
+        mScale.z = scaleZ;
         mSquashTimer = 30;
         TryStartCurveLengthDown();
     } else if (funcStep != -1) {

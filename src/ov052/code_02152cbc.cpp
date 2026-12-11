@@ -123,8 +123,8 @@ void CourseScene::InitUpperFileIdSetup() {
         gSlotFlags[currentSlot] &= ~1;
     }
     ((SubScreen *) &mSubScreen)->InitSubScreen();
-    s16 v10 = 0;
-    GXS_LoadBGPltt(&v10, 0, 2);
+    s16 paletteColor = 0;
+    GXS_LoadBGPltt(&paletteColor, 0, 2);
     gSceneDriver = (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_SCENE_DRIVER, 0, NULL, NULL, NULL, NULL);
     InitColliderList();
     gListTail = NULL;
@@ -154,19 +154,19 @@ void CourseScene::InitUpperFileIdSetup() {
     }
     s32 viewSlot;
     for (viewSlot = 0; viewSlot < 2; viewSlot++) {
-        s32 v14 = 0;
+        s32 zeroVelocity = 0;
         s32 entryPosX = gSlotEntryPositions[viewSlot].x;
         s32 entryPosY = gSlotEntryPositions[viewSlot].y;
         s32 entryPosZ = gSlotEntryPositions[viewSlot].z;
         viewCenterPos.x = entryPosX;
         gSlotViewCenterPos[viewSlot].x = entryPosX;
-        gSlotViewVelocity[viewSlot].x = v14;
+        gSlotViewVelocity[viewSlot].x = zeroVelocity;
         viewCenterPos.y = entryPosY;
         gSlotViewCenterPos[viewSlot].y = entryPosY;
-        gSlotViewVelocity[viewSlot].y = v14;
+        gSlotViewVelocity[viewSlot].y = zeroVelocity;
         viewCenterPos.z = entryPosZ;
         gSlotViewCenterPos[viewSlot].z = entryPosZ;
-        gSlotViewVelocity[viewSlot].z = v14;
+        gSlotViewVelocity[viewSlot].z = zeroVelocity;
     }
     gTileMapView = (TileMapView *) CreateChildOrNullIfEndRequested(PROCESS_KIND_TILE_MAP_VIEW_PROCESS, this, 0, 0);
     gCourseSceneFlags &= ~COURSE_SCENE_FLAG_WRAP_LEVEL_1;
@@ -193,15 +193,15 @@ void CourseScene::InitUpperFileIdSetup() {
     if ((u8) (gCourseTables[0]->mBits & COURSE_TABLE_FLAG_PASSED_TO_SLOT_OBJECT) != 0) {
         courseBitSet = TRUE;
     }
-    Rotation *v20 = NULL;
-    SlotPlayer *v21 = NULL;
+    Rotation *nullRotation = NULL;
+    SlotPlayer *nullSlotPlayer = NULL;
     for (objectSlot = 0; objectSlot < 2; objectSlot++) {
-        v21->SetSlotObject(objectSlot);
+        nullSlotPlayer->SetSlotObject(objectSlot);
         if ((slotMask & (1 << objectSlot)) != 0) {
             s32 entranceTypeValue = LookupEntryEntranceTypeValue(slotEntryIds[objectSlot]);
             CreateSlotObject(objectSlot, GetSlotCharacter(objectSlot),
                              ((courseBitSet & 0xf) << 16) | ((u8) entranceTypeValue << 24),
-                             &gSlotEntryPositions[objectSlot], v20);
+                             &gSlotEntryPositions[objectSlot], nullRotation);
         }
     }
     gCameraObject = (WorldObject *) CreateChildOrNullIfEndRequested(PROCESS_KIND_COURSE_CAMERA, this, 0, 0);

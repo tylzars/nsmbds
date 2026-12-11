@@ -237,7 +237,7 @@ void DippingSurface::AdvanceDips() {
 
 void DippingSurface::LowerSegmentsToDips() {
     u32 segmentCount = mSegmentCount;
-    s32 v7;
+    s32 segmentIndex;
     s32 lastSegmentIndex;
     Segment *segment;
     Dip *dip = mDips;
@@ -247,25 +247,25 @@ void DippingSurface::LowerSegmentsToDips() {
         if (dip->TryGetPos(&dipPos)) {
             s32 dipHorizontalPos = dipPos.mX;
             if (dip->mIsGiant) {
-                v7 = dipHorizontalPos - 0x18000;
+                segmentIndex = dipHorizontalPos - 0x18000;
             } else {
-                v7 = dipHorizontalPos - 0x8000;
+                segmentIndex = dipHorizontalPos - 0x8000;
             }
-            v7 = v7 - 0x800;
-            v7 >>= 16;
+            segmentIndex = segmentIndex - 0x800;
+            segmentIndex >>= 16;
             switch (dip->mIsGiant) {
                 default:
-                    lastSegmentIndex = v7 + 3;
+                    lastSegmentIndex = segmentIndex + 3;
                     break;
 
                 case 0:
-                    lastSegmentIndex = v7 + 1;
+                    lastSegmentIndex = segmentIndex + 1;
                     break;
             }
 
-            segment = &mSegments[v7];
+            segment = &mSegments[segmentIndex];
             do {
-                if (v7 < segmentCount) {
+                if (segmentIndex < segmentCount) {
                     PlaneVector *localTopLeft = &segment->mBounds.mLocalTopLeft;
                     PlaneVector top = *localTopLeft;
                     if (top.mY > dipPos.mY) {
@@ -282,8 +282,8 @@ void DippingSurface::LowerSegmentsToDips() {
                     }
                 }
                 segment++;
-                v7++;
-            } while (v7 < lastSegmentIndex + 1);
+                segmentIndex++;
+            } while (segmentIndex < lastSegmentIndex + 1);
         }
         dip++;
     } while (dip < dipsEnd);

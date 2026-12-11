@@ -215,18 +215,18 @@ void Kuribo::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
 }
 
 void Kuribo::UpdateScalePulse() {
-    ReactiveObject *p = this;
+    ReactiveObject *thisObject = this;
     if ((u16) (mCollider.mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SCALE_PULSE) != 0 ||
         (u16) (mSecondCollider.mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SCALE_PULSE) != 0) {
-        p->mScalePulseRemaining = 0x18;
-        p->mScalePulse = 0x1000;
+        thisObject->mScalePulseRemaining = 0x18;
+        thisObject->mScalePulse = 0x1000;
     }
-    if (p->mScalePulseRemaining != 0) {
-        p->mScalePulseRemaining--;
-        if ((p->mScalePulseRemaining & 4) != 0) {
-            p->mScalePulse += 0x80;
+    if (thisObject->mScalePulseRemaining != 0) {
+        thisObject->mScalePulseRemaining--;
+        if ((thisObject->mScalePulseRemaining & 4) != 0) {
+            thisObject->mScalePulse += 0x80;
         } else {
-            p->mScalePulse -= 0x80;
+            thisObject->mScalePulse -= 0x80;
         }
     }
 }
@@ -265,11 +265,11 @@ void Kuribo::StartSquashAndRepelPlayerUp(SlotPlayer *player, s32 isSmallJump) {
     }
     player->mMoveSpeed = 0;
     s32 *velocity = (s32 *) &player->mVelocity;
-    s32 v = velocity[3];
-    s32 w = velocity[2];
+    s32 velocityZ = velocity[3];
+    s32 velocityY = velocity[2];
     player->mVelocity.x = 0;
-    player->mVelocity.y = w;
-    player->mVelocity.z = v;
+    player->mVelocity.y = velocityY;
+    player->mVelocity.z = velocityZ;
     if (isSmallJump != 0) {
         player->TryJumpWithSpeed(0x4000, 0, 1, 1, 0);
     } else {
@@ -375,12 +375,12 @@ void Kuribo::ResolveBoundsContacts() {
                 s32 *velocity = (s32 *) &groupOneRider->mVelocity;
                 velocity[1] = moveSpeed;
                 groupOneRider->mMoveSpeed = moveSpeed;
-                s32 x2 = velocity[3];
-                s32 x1 = velocity[2];
-                s32 x0 = velocity[1];
-                groupOneRider->mVelocity.x = x0;
-                groupOneRider->mVelocity.y = x1;
-                groupOneRider->mVelocity.z = x2;
+                s32 velocityZ = velocity[3];
+                s32 velocityY = velocity[2];
+                s32 velocityX = velocity[1];
+                groupOneRider->mVelocity.x = velocityX;
+                groupOneRider->mVelocity.y = velocityY;
+                groupOneRider->mVelocity.z = velocityZ;
                 groupOneRider->TryJumpWithSpeed(0x6000, 0, 1, 1, 0);
             }
             return;
@@ -408,10 +408,10 @@ void Kuribo::ResolveBoundsContacts() {
                 }
             }
         } else if ((groupOneRider->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
-            KuriboFn t3 = HurtThrowPlayerAwayFromResolveBoundsContactsGroundPoundDive();
-            if (!func_ov014_02132264_inline(&mCurrentFunc, &t3)) {
-                KuriboFn t4 = HurtCarryPlayerFromResolveBoundsContactsGroundPoundDive();
-                if (!func_ov014_02132264_inline(&mCurrentFunc, &t4)) {
+            KuriboFn groundPoundThrowFunc = HurtThrowPlayerAwayFromResolveBoundsContactsGroundPoundDive();
+            if (!func_ov014_02132264_inline(&mCurrentFunc, &groundPoundThrowFunc)) {
+                KuriboFn groundPoundCarryFunc = HurtCarryPlayerFromResolveBoundsContactsGroundPoundDive();
+                if (!func_ov014_02132264_inline(&mCurrentFunc, &groundPoundCarryFunc)) {
                     Vector *pos = &groupOneRider->mPos;
                     riderPosition.x = pos->x;
                     riderPosition.y = pos->y;
@@ -431,8 +431,8 @@ void Kuribo::ResolveBoundsContacts() {
                 }
             }
         } else {
-            KuriboFn t5 = HurtThrowPlayerAwayFromResolveBoundsContacts();
-            if (func_ov014_02132264_inline(&mCurrentFunc, &t5)) {
+            KuriboFn hurtThrowFunc = HurtThrowPlayerAwayFromResolveBoundsContacts();
+            if (func_ov014_02132264_inline(&mCurrentFunc, &hurtThrowFunc)) {
                 if (groupOneRider->mVelocity.y < 0) {
                     groupOneRider->TryJumpWithSpeed(0x4000, 0, 1, 1, 0);
                 }
@@ -445,9 +445,9 @@ void Kuribo::ResolveBoundsContacts() {
             }
         }
     } else if (hasGroupZeroRider != 0) {
-        ReactiveObject *p = this;
-        p->mScalePulseRemaining = 0x18;
-        p->mScalePulse = 0x1000;
+        ReactiveObject *thisObject = this;
+        thisObject->mScalePulseRemaining = 0x18;
+        thisObject->mScalePulse = 0x1000;
         Kuribo::ReactToProjectile();
     }
 }
@@ -531,7 +531,7 @@ void Kuribo::StartFlash() {
     mFlashRemaining = 0x40;
 }
 
-void Kuribo::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObject) {
+void Kuribo::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     if (GetBlueShellSlideKind(reactiveObject) == 1) {
         u8 nearestHorizontalSignBit = GetNearestHorizontalSignBit(this, &mPos);
         PlaneVector knockBackVector;
@@ -830,7 +830,7 @@ BOOL Kuribo::TryFlagPlayerInRect() {
     return FALSE;
 }
 
-BOOL Kuribo::AdvanceUntilFlag(s32 a) {
+BOOL Kuribo::AdvanceUntilFlag(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -853,7 +853,7 @@ BOOL Kuribo::AdvanceUntilFlag(s32 a) {
     return TRUE;
 }
 
-BOOL Kuribo::AdvanceMoveToHome(s32 a) {
+BOOL Kuribo::AdvanceMoveToHome(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -889,7 +889,7 @@ BOOL Kuribo::AdvanceMoveToHome(s32 a) {
     return TRUE;
 }
 
-BOOL Kuribo::AdvanceGrow(s32 a) {
+BOOL Kuribo::AdvanceGrow(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -950,7 +950,7 @@ void Kuribo::UpdateRandomTexturePattern() {
     }
 }
 
-BOOL Kuribo::AdvanceMoveInFacing(s32 a) {
+BOOL Kuribo::AdvanceMoveInFacing(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     u8 facing = mFacing;
     if (step == 0) {
@@ -1014,7 +1014,7 @@ BOOL Kuribo::AdvanceMoveInFacing(s32 a) {
     return TRUE;
 }
 
-BOOL Kuribo::AdvanceFlipFacingAndRotate(s32 a) {
+BOOL Kuribo::AdvanceFlipFacingAndRotate(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -1065,7 +1065,7 @@ BOOL Kuribo::AdvanceFlipFacingAndRotate(s32 a) {
     return TRUE;
 }
 
-BOOL Kuribo::AdvanceRecoil(s32 a) {
+BOOL Kuribo::AdvanceRecoil(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -1089,7 +1089,7 @@ BOOL Kuribo::AdvanceRecoil(s32 a) {
     return TRUE;
 }
 
-BOOL Kuribo::AdvanceHurtCarryPlayer(s32 a) {
+BOOL Kuribo::AdvanceHurtCarryPlayer(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -1111,15 +1111,15 @@ BOOL Kuribo::AdvanceHurtCarryPlayer(s32 a) {
         AdvancePositionByAngle();
         RefreshTileContactsClearVelocityY();
         SlotPlayer *slotPlayer = GetObjectBySlot(mStomperSlot);
-        Vector w;
+        Vector anchorPosition;
         Vector *pos = &slotPlayer->mPos;
         s32 x = pos->x;
-        w.x = x;
-        w.y = pos->y;
+        anchorPosition.x = x;
+        anchorPosition.y = pos->y;
         s32 z = pos->z;
-        w.z = z;
+        anchorPosition.z = z;
         s32 anchorY = mBoundsAnchorPos.y;
-        w.y = anchorY;
+        anchorPosition.y = anchorY;
         slotPlayer->mPos.x = x;
         slotPlayer->mPos.y = anchorY;
         slotPlayer->mPos.z = z;
@@ -1182,7 +1182,7 @@ BOOL Kuribo::AdvanceHurtThrowPlayerAway(s32 a) {
     return TRUE;
 }
 
-BOOL Kuribo::AdvanceSpinThenDefeat(s32 a) {
+BOOL Kuribo::AdvanceSpinThenDefeat(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -1221,7 +1221,7 @@ BOOL Kuribo::AdvanceSpinThenDefeat(s32 a) {
     return TRUE;
 }
 
-BOOL Kuribo::AdvanceDefeatWithoutPlayer(s32 a) {
+BOOL Kuribo::AdvanceDefeatWithoutPlayer(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -1245,7 +1245,7 @@ BOOL Kuribo::AdvanceDefeatWithoutPlayer(s32 a) {
     return TRUE;
 }
 
-BOOL Kuribo::AdvanceDefeatCarryPlayer(s32 a) {
+BOOL Kuribo::AdvanceDefeatCarryPlayer(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -1292,7 +1292,7 @@ BOOL Kuribo::AdvanceDefeatCarryPlayer(s32 a) {
     return TRUE;
 }
 
-BOOL Kuribo::AdvanceDefeatReleasePlayer(s32 a) {
+BOOL Kuribo::AdvanceDefeatReleasePlayer(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mSecondTimer = 0x80;
@@ -1326,7 +1326,7 @@ BOOL Kuribo::AdvanceDefeatReleasePlayer(s32 a) {
     return TRUE;
 }
 
-BOOL Kuribo::AdvanceDefeatFog(s32 a) {
+BOOL Kuribo::AdvanceDefeatFog(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mSecondTimer = 2;
@@ -1369,7 +1369,7 @@ BOOL Kuribo::AdvanceDefeatFog(s32 a) {
     return TRUE;
 }
 
-BOOL Kuribo::AdvanceDefeatFinish(s32 a) {
+BOOL Kuribo::AdvanceDefeatFinish(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -1428,11 +1428,11 @@ s32 Kuribo::TryInitOnCreate() {
     mRotation.mAngleY = gFacingAngleY[mFacing];
     mDrawOffsetY = 0;
     mDamageLevel = 0;
-    s32 t = mDrawOffsetY;
+    s32 drawOffsetY = mDrawOffsetY;
     mRotationOffset.mX = 0;
     mRotationOffset.mY = 0x40000;
     mDrawOffset.mX = 0;
-    mDrawOffset.mY = t;
+    mDrawOffset.mY = drawOffsetY;
     u8 flipTimerBonus = AdvanceRandomAndSetCallerWrapper() > 16 ? 1 : 0;
     mFlipTimer = flipTimerBonus + 0x100;
     mAlpha = 0xff;

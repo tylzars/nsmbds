@@ -88,8 +88,8 @@ public:
     virtual BOOL TryPassCreateGate();
     virtual BOOL TryPassExecuteGate();
     virtual void SetEntryCount() = 0;
-    virtual char *GetEntryText(s32 a) = 0;
-    virtual void RequestEntryScene(s32 a) = 0;
+    virtual char *GetEntryText(s32 entryIndex) = 0;
+    virtual void RequestEntryScene(s32 entryIndex) = 0;
     void RefreshBg1Scr();
     void MoveSelectedEntry();
     BOOL TryAdvanceDownRepeat();
@@ -562,12 +562,12 @@ public:
     PopupMenu();
     virtual ~PopupMenu();
     virtual void SaveScreenState();
-    virtual BOOL TryRestoreScreenState(s32 a);
-    virtual void PrintMainScreenMessage(s32 a);
-    virtual void PrintSubScreenMessage(s32 a);
+    virtual BOOL TryRestoreScreenState(s32 menuState);
+    virtual void PrintMainScreenMessage(s32 messageIndex);
+    virtual void PrintSubScreenMessage(s32 messageIndex);
     virtual void HideMainScreenMessage();
     virtual void HideSubScreenMessage();
-    virtual void StartSoundForPressedButton(s32 a);
+    virtual void StartSoundForPressedButton(s32 buttonIndex);
     u8 DrawMenu();
     u8 UpdateMenu();
     void Open(s32 menuState);
@@ -602,7 +602,7 @@ public:
     EntryScreenPopupMenu();
     virtual ~EntryScreenPopupMenu();
     virtual void SaveScreenState();
-    virtual BOOL TryRestoreScreenState(s32 a);
+    virtual BOOL TryRestoreScreenState(s32 menuState);
     virtual void PrintMainScreenMessage(s32 messageIndex);
     virtual void PrintSubScreenMessage(s32 messageIndex);
     virtual void HideMainScreenMessage();

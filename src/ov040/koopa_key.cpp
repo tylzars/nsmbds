@@ -441,12 +441,12 @@ s32 KoopaKey::TryInitOnCreate() {
         gTileMapView->StoreScrollLimit((s16) (viewLeftLimit + 0x100), 0);
         PositionMarker *marker = (PositionMarker *) FindNextObjectOfKind(PROCESS_KIND_POSITION_MARKER, NULL);
         Vector *markerPos = &marker->mPos;
-        Vector a = *markerPos;
-        a.x = (gViewLeft[0] & 0x0ffff000) + 0xf0000;
-        marker->mPos = a;
-        a.y = a.y - 0x10000;
-        a.x = (gViewLeft[0] & 0x0ffff000) + 0x230000;
-        CreateWithStartValues(0x72, 0x15, &a, NULL, NULL, NULL);
+        Vector markerPosCopy = *markerPos;
+        markerPosCopy.x = (gViewLeft[0] & 0x0ffff000) + 0xf0000;
+        marker->mPos = markerPosCopy;
+        markerPosCopy.y = markerPosCopy.y - 0x10000;
+        markerPosCopy.x = (gViewLeft[0] & 0x0ffff000) + 0x230000;
+        CreateWithStartValues(0x72, 0x15, &markerPosCopy, NULL, NULL, NULL);
         u16 roundedViewLeft = ((vu32) (gViewLeft[0] << 4) >> 16) + 15 & 0xfff0;
         u16 roundedViewTop = ((u32) (gViewTop[0] << 4) >> 16) + 15 & 0xfff0;
         gTileMapView->CopyTileRegion(roundedViewLeft + 0x180, roundedViewTop, 0, roundedViewTop + 0x100);

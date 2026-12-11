@@ -9,7 +9,7 @@ struct AnimationResource : NNSG3dResAnmHeader {
 
 class FrameCounter {
 public:
-    BOOL DoesStepPassFrame(s32 a);
+    BOOL DoesStepPassFrame(s32 frameValue);
     BOOL IsAtEnd();
     void ReplaceClampBits(u32 counterFlags);
     u16 GetFrameCount();

@@ -335,9 +335,9 @@ void SaveResetScene::ReadArgumentTextsForCheckMask() {
 
 void SaveResetScene::RefreshLineOffsetForBitCount() {
     if (mEntryCount != 3) {
-        u32 a = mChoicePanel.GetLineCount();
-        a = (u32) (mEntryCount + a);
-        a = (u32) (a - 3);
-        mChoicePanel.RefreshLineOffsetY(a);
+        u32 lineOffset = mChoicePanel.GetLineCount();
+        lineOffset = (u32) (mEntryCount + lineOffset);
+        lineOffset = (u32) (lineOffset - 3);
+        mChoicePanel.RefreshLineOffsetY(lineOffset);
     }
 }

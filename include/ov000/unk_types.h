@@ -71,8 +71,8 @@ class Collider {
 public:
     Collider();
     virtual ~Collider();
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *memory) {
+        ::operator delete(memory);
     }
     u16 RecordContactsAtPosition(Vector *position, const ColliderParams *params, u8 depthFilter, s32 ignoredByCallee);
     u16 RecordListContacts(s32 unused);
@@ -84,15 +84,15 @@ public:
     void ClearListLinks();
     static void ResolveSlotObjectContact(Collider *self, Collider *otherCollider);
     BOOL DoesContainCollider(Collider *other);
-    void SlotColliderCallback(Collider *b);
-    void SetColliderFlagOnBoomerangBros(Collider *b);
+    void SlotColliderCallback(Collider *other);
+    void SetColliderFlagOnBoomerangBros(Collider *other);
     static void ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *otherCollider);
-    static void StopPlayerAtGoalFlag(Collider *a, Collider *otherCollider);
+    static void StopPlayerAtGoalFlag(Collider *ownerCollider, Collider *otherCollider);
     static void FlagTopContactOnGoalFlag(Collider *ownerCollider, Collider *otherCollider);
     static void RecordContactByIndex(Collider *ownCollider, Collider *otherCollider);
-    void ResolveEdgeColliderContact(Collider *b);
-    void ResolveGessoContact(Collider *b);
-    void ResolveRideHeightPlayerContact(Collider *b);
+    void ResolveEdgeColliderContact(Collider *otherCollider);
+    void ResolveGessoContact(Collider *otherCollider);
+    void ResolveRideHeightPlayerContact(Collider *otherCollider);
     BOOL TrySetPairOverlapAtX(Collider *otherCollider, s32 thisColumn, s32 otherColumn);
     void ProbeTilesInRect(u32 requestFlags, u8 direction, s8 ownerSlot, u8 ownerGroup);
 

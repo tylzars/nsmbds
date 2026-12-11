@@ -39,7 +39,7 @@ void NopAfterSystemInit(void);
 s32 NopHook(void);
 void SetStartupUnreadValue(u32 a);
 BOOL GetStartupScreenValue(void);
-void SetStartupScreenValue(u32 a);
+void SetStartupScreenValue(u32 startupScreenValue);
 BOOL GetMainFunctionIndex(void);
 void SetMainFunctionIndex(u32 functionIndex);
 void RunMainFunction(void);

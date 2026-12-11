@@ -27,15 +27,15 @@ static inline BOOL func_02022c3c_inline(void) {
     return gLinkSessionKind != 0;
 }
 
-BOOL IsKindNumberInOv128Range(u32 a) {
-    if (a >= 0x154 && a <= 0x165) {
+BOOL IsKindNumberInOv128Range(u32 kindNumber) {
+    if (kindNumber >= 0x154 && kindNumber <= 0x165) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL IsKindNumberWithoutOverlay(u32 a) {
-    if (a >= 0x166 && a <= 0x180) {
+BOOL IsKindNumberWithoutOverlay(u32 kindNumber) {
+    if (kindNumber >= 0x166 && kindNumber <= 0x180) {
         return TRUE;
     }
     return FALSE;
@@ -699,7 +699,7 @@ void SkipNextEmitterAdvance(void) {
 
 void EmitterKeeper::InitStartedRecord(ParticleEmitter *a) {}
 
-BOOL EmitterKeeper::TryKeepRecord(ParticleEmitter *a, s32 b) {
+BOOL EmitterKeeper::TryKeepRecord(ParticleEmitter *particleEmitter, s32 isKept) {
     return TRUE;
 }
 
@@ -713,7 +713,7 @@ void EmitOnStartKeeper::InitStartedRecord(ParticleEmitter *particleEmitter) {
     EmitParticlesFromManagerList(gActiveEmitterManager, particleEmitter);
 }
 
-BOOL EmitOnStartKeeper::TryKeepRecord(ParticleEmitter *particleEmitter, s32 c) {
+BOOL EmitOnStartKeeper::TryKeepRecord(ParticleEmitter *particleEmitter, s32 isKept) {
     mKeptEmitFraction = particleEmitter->mUnk_4e;
     return TRUE;
 }

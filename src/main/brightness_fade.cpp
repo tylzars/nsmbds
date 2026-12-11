@@ -20,13 +20,13 @@
 BrightnessFade::~BrightnessFade() {}
 
 void BrightnessFade::UpdateFade() {
-    s32 a = mFadeLevel;
+    s32 previousFadeLevel = mFadeLevel;
     AdvanceFadeLevel();
-    if (mFadeLevel != a) {
-        a = -(mFadeLevel << 4) >> 12;
-        GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, a);
-        GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, a);
-        if (a <= -16) {
+    if (mFadeLevel != previousFadeLevel) {
+        previousFadeLevel = -(mFadeLevel << 4) >> 12;
+        GXx_SetMasterBrightness_(&reg_GX_MASTER_BRIGHT, previousFadeLevel);
+        GXx_SetMasterBrightness_(&reg_GXS_DB_MASTER_BRIGHT, previousFadeLevel);
+        if (previousFadeLevel <= -16) {
             FlushCacheRangeOrAll(&gBrightnessFadeBgPlttEntry, 2);
             GX_LoadBGPltt(&gBrightnessFadeBgPlttEntry, 0, 2);
             GXS_LoadBGPltt(&gBrightnessFadeBgPlttEntry, 0, 2);
@@ -82,25 +82,25 @@ void BrightnessFade::SetFadeClear() {
 }
 
 void BrightnessFade::AdvanceFadeLevel() {
-    s32 a = mFadeLevelPerFrame;
-    s32 targetValue = a >= 0 ? 0x1000 : 0;
-    if (a < 0) {
-        a = -a;
+    s32 fadeStep = mFadeLevelPerFrame;
+    s32 targetValue = fadeStep >= 0 ? 0x1000 : 0;
+    if (fadeStep < 0) {
+        fadeStep = -fadeStep;
     }
-    ApproachTargetValue(&mFadeLevel, targetValue, a);
+    ApproachTargetValue(&mFadeLevel, targetValue, fadeStep);
 }
 
 BlendBrightnessFade::~BlendBrightnessFade() {}
 
 void BlendBrightnessFade::UpdateFade() {
-    s32 a = mFadeLevel;
+    s32 previousFadeLevel = mFadeLevel;
     AdvanceFadeLevel();
-    if (mFadeLevel != a) {
+    if (mFadeLevel != previousFadeLevel) {
         s32 scale = mIsPositiveBrightness != 0 ? 16 : -16;
-        a = (mFadeLevel * scale) >> 12;
-        if (a != 0) {
-            G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, a);
-            G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, a);
+        previousFadeLevel = (mFadeLevel * scale) >> 12;
+        if (previousFadeLevel != 0) {
+            G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, previousFadeLevel);
+            G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, previousFadeLevel);
         } else {
             reg_G2_BLDCNT = 0;
             reg_G2S_DB_BLDCNT = 0;

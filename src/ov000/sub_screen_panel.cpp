@@ -840,18 +840,18 @@ void SubScreenPanel::EnterBoxFallState(s32 slot) {
 
 void SubScreenPanel::CreateObjectAndResetBox(s32 slot) {
     Vector createPos(0, 0, 0);
-    s32 a;
-    u32 c;
+    s32 scaleY;
+    u32 boxScaleY;
     createPos.x = mCreateX[slot] & func_ov000_020bf530_inline();
     createPos.y = mCreateY[slot];
     CreateWithStartValues(mCreateKind[slot], mCreateParam[slot], &createPos, NULL, NULL, NULL);
     SetSlotStoredPower(slot, 0);
     gBoxScales[slot].mX = gBoxScaleByState[0].mX;
-    c = gBoxScaleByState[0].mY;
-    c = (s32) c;
-    a = c;
-    a = (gBoxScales[slot].mY = a);
-    gBoxScales[slot].mY = a;
+    boxScaleY = gBoxScaleByState[0].mY;
+    boxScaleY = (s32) boxScaleY;
+    scaleY = boxScaleY;
+    scaleY = (gBoxScales[slot].mY = scaleY);
+    gBoxScales[slot].mY = scaleY;
     ResetBoxState(slot);
 }
 
@@ -1428,7 +1428,7 @@ void SubScreenPanel::AdvanceMarkerPulse() {
     MarkerPulse *pulse;
     u8 progressMarkerPresent;
     u16 angle;
-    s32 m;
+    s32 scale;
     s32 amplitude;
     if (!func_020bd6b4_inline1()) {
         return;
@@ -1451,11 +1451,11 @@ void SubScreenPanel::AdvanceMarkerPulse() {
             }
             if (pulse->mPulsesRemaining != 0) {
                 angle = pulse->mAngle;
-                m = data_02080304[(u16) ((s16) angle) >> 4 << 1];
+                scale = data_02080304[(u16) ((s16) angle) >> 4 << 1];
                 amplitude = (angle < 0x8000) ? (0x1000) : (0x19a);
-                m = (s32) ((s64) amplitude * m + 0x800 >> 12) + 0x1000;
-                pulse->mFirstScale = m;
-                pulse->mSecondScale = m;
+                scale = (s32) ((s64) amplitude * scale + 0x800 >> 12) + 0x1000;
+                pulse->mFirstScale = scale;
+                pulse->mSecondScale = scale;
             }
         }
     } else if (pulse->mPrevMarkerPresent != 0) {

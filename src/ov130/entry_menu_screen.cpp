@@ -74,18 +74,18 @@ void EntryMenuScreen::PickSelectedOrTouchedEntry() {
     s32 touchHorizontal = gTouchRecords[0].mX;
     s32 touchVertical = gTouchRecords[0].mY;
     s32 rowIndex;
-    s32 v6;
+    s32 textRight;
     s32 rowTop;
     if (visibleRowCount >= 10) {
         visibleRowCount = 10;
     }
     for (rowIndex = 0; rowIndex < visibleRowCount; rowIndex++) {
-        v6 = strlen((const u8 *) GetEntryText(rowIndex));
-        v6 = v6 * 8 + 32;
+        textRight = strlen((const u8 *) GetEntryText(rowIndex));
+        textRight = textRight * 8 + 32;
         rowTop = (rowIndex * 2 + 4) * 8 - 4;
         s32 rowBottom = rowTop + 16;
-        if (touchHorizontal >= 32 && touchHorizontal <= v6 && touchVertical >= rowTop && touchVertical < rowBottom &&
-            mIsTouchPickEnabled != 0) {
+        if (touchHorizontal >= 32 && touchHorizontal <= textRight && touchVertical >= rowTop &&
+            touchVertical < rowBottom && mIsTouchPickEnabled != 0) {
             StartSound(NCS_SE_SYS_DECIDE);
             if (mEntryCount < 10) {
                 RequestEntryScene(rowIndex);

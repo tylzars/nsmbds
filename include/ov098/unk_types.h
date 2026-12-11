@@ -193,9 +193,9 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceDecayFromPositiveOffset(s32 a);
-    BOOL AdvanceDecayFromNegativeOffset(s32 a);
-    BOOL AdvanceWaveOnContact(s32 a);
+    BOOL AdvanceDecayFromPositiveOffset(s32 funcArgument);
+    BOOL AdvanceDecayFromNegativeOffset(s32 funcArgument);
+    BOOL AdvanceWaveOnContact(s32 funcArgument);
     void StartSoundOnZeroCrossing();
     s32 ComputeContactKind();
     void AdvanceCurrentFunc(s32 funcArgument);

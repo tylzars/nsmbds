@@ -95,7 +95,7 @@ public:
     void ReactToStomp();
     void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     void DamageOrKnockBackPlayer(SlotPlayer *slotPlayer);
-    void ResolveEnemyContact(Collider *a, ReactiveObject *b);
+    void ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject);
     BOOL StartHurtOrDefeat(s32 isProjectileHit);
 
 // mGroundModel: jimen is Japanese for ground, from the name of its model file.

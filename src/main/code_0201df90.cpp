@@ -212,9 +212,9 @@ void SetFlatItemIndexAndEntryId(u8 entryId, s32 itemHandle) {
     gEntryId = entryId;
 }
 
-void SetCurrentSlotValuesAndFlatItem(u8 a) {
+void SetCurrentSlotValuesAndFlatItem(u8 storedValue) {
     gSlotEntrySetupPending[gCurrentSlot] = 2;
-    gUnreadSlotEntry[gCurrentSlot] = a;
+    gUnreadSlotEntry[gCurrentSlot] = storedValue;
     gFlatItemIndex = gCurrentFlatItemIndex;
     gCourseSceneFlags |= 0x400;
 }

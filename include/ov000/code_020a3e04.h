@@ -21,5 +21,5 @@ BOOL IsSpanWithinSpan(s32 firstStart, s32 firstEnd, s32 secondStart, s32 secondE
 BOOL IsCenterDistanceWithinSizes(Collider *first, Collider *second);
 void InitColliderList(void);
 void SetContactStamp(void);
-BOOL IsTileRunKind(u32 tileValue, s32 b, s32 c);
+BOOL IsTileRunKind(u32 tileValue, s32 tileX, s32 tileY);
 void WriteTileRun(s32 columnPosition, s32 rowPosition, s32 tileCount, s32 kind, s32 setIndex);

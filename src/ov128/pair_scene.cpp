@@ -264,7 +264,7 @@ void PairScene::RefreshRevealCards() {
 }
 
 void PairScene::AssignCardKinds() {
-    s32 v2;
+    s32 kind;
     s32 index;
     s32 startCardIndexTwenty;
     s32 kindCardIndexTwenty;
@@ -284,39 +284,39 @@ void PairScene::AssignCardKinds() {
 
     if (mTier == 0) {
         for (kindCardIndexEight = 0; kindCardIndexEight < 8; kindCardIndexEight++) {
-            v2 = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15;
-            v2++;
+            kind = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15;
+            kind++;
             while (1) {
-                if (mKindUseCounts[v2] < 2) {
-                    mCards[kindCardIndexEight].mKind = v2;
-                    mKindUseCounts[v2]++;
+                if (mKindUseCounts[kind] < 2) {
+                    mCards[kindCardIndexEight].mKind = kind;
+                    mKindUseCounts[kind]++;
                     break;
                 }
-                v2 = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15;
-                v2++;
+                kind = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15;
+                kind++;
             }
         }
 
-        for (v2 = 0; v2 < 8; v2++) {
-            mCards[v2].mPosX = 0x80000;
-            mCards[v2].mPosY = -0x80000;
-            mCards[v2].mSpeedPerCall = 0x8000;
-            mCards[v2].mIsVisible = 1;
-            mCards[v2].mState = PAIR_CARD_STATE_TO_SLOT;
+        for (kind = 0; kind < 8; kind++) {
+            mCards[kind].mPosX = 0x80000;
+            mCards[kind].mPosY = -0x80000;
+            mCards[kind].mSpeedPerCall = 0x8000;
+            mCards[kind].mIsVisible = 1;
+            mCards[kind].mState = PAIR_CARD_STATE_TO_SLOT;
         }
 
     } else if (mTier == 1) {
         for (kindCardIndexTwelve = 0; kindCardIndexTwelve < 12; kindCardIndexTwelve++) {
-            v2 = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 6 >> 15;
-            v2++;
+            kind = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 6 >> 15;
+            kind++;
             while (1) {
-                if (mKindUseCounts[v2] < 2) {
-                    mCards[kindCardIndexTwelve].mKind = v2;
-                    mKindUseCounts[v2]++;
+                if (mKindUseCounts[kind] < 2) {
+                    mCards[kindCardIndexTwelve].mKind = kind;
+                    mKindUseCounts[kind]++;
                     break;
                 }
-                v2 = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 6 >> 15;
-                v2++;
+                kind = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 6 >> 15;
+                kind++;
             }
         }
 
@@ -331,16 +331,16 @@ void PairScene::AssignCardKinds() {
         RefreshRevealCards();
     } else if (mTier == 2) {
         for (kindCardIndexSixteen = 0; kindCardIndexSixteen < 16; kindCardIndexSixteen++) {
-            v2 = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15;
-            v2++;
+            kind = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15;
+            kind++;
             while (1) {
-                if (mKindUseCounts[v2] < 2) {
-                    mCards[kindCardIndexSixteen].mKind = v2;
-                    mKindUseCounts[v2]++;
+                if (mKindUseCounts[kind] < 2) {
+                    mCards[kindCardIndexSixteen].mKind = kind;
+                    mKindUseCounts[kind]++;
                     break;
                 }
-                v2 = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15;
-                v2++;
+                kind = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15;
+                kind++;
             }
         }
 
@@ -355,17 +355,17 @@ void PairScene::AssignCardKinds() {
         RefreshRevealCards();
     } else {
         for (kindCardIndexTwenty = 0; kindCardIndexTwenty < 20; kindCardIndexTwenty++) {
-            v2 = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 10 >> 15;
-            v2++;
+            kind = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 10 >> 15;
+            kind++;
             while (1) {
-                if (mKindUseCounts[v2] < 2) {
-                    mCards[kindCardIndexTwenty].mKind = v2;
-                    mKindUseCounts[v2]++;
+                if (mKindUseCounts[kind] < 2) {
+                    mCards[kindCardIndexTwenty].mKind = kind;
+                    mKindUseCounts[kind]++;
                     break;
                 }
                 scaledRandom = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 10;
-                v2 = scaledRandom >> 15;
-                v2++;
+                kind = scaledRandom >> 15;
+                kind++;
             }
         }
 

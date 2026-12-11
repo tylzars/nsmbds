@@ -9520,18 +9520,18 @@ BOOL SlotPlayer::AdvanceKnockBackLight(s32 recordArgument) {
                 mVelocity.y = 0x2000;
             }
             mTargetSpeed = mMoveSpeed;
-            s32 v4 = gSideSigns[mFacing];
-            directedMoveSpeed = v4 * mMoveSpeed;
-            v4 = directedMoveSpeed;
+            s32 sideSign = gSideSigns[mFacing];
+            directedMoveSpeed = sideSign * mMoveSpeed;
+            sideSign = directedMoveSpeed;
             if (isGroundedNotRising != 0) {
-                if (v4 >= 0) {
+                if (sideSign >= 0) {
                     mUnk_b50 = 3;
                 } else {
                     mUnk_b50 = 2;
                 }
                 mCurrentFuncStep = SLOT_PLAYER_KNOCK_BACK_LIGHT_STEP_ANIMATION_END;
             } else {
-                if (v4 >= 0) {
+                if (sideSign >= 0) {
                     mUnk_b50 = 1;
                 } else {
                     mUnk_b50 = 0;
@@ -10167,8 +10167,8 @@ BOOL SlotPlayer::AdvanceSlip(s32 funcArgument) {
                     (mSurfaceFlags & SLOT_PLAYER_STATE_SURFACE_FLAG_LEFT_BOUND) != 0) {
                     StartSlipedAnimation();
                 } else {
-                    s32 v3 = mMoveSpeed;
-                    BOOL isSlowAndSlopeSideChanged = func_ov010_0210efdc_inline2(v3);
+                    s32 moveSpeed = mMoveSpeed;
+                    BOOL isSlowAndSlopeSideChanged = func_ov010_0210efdc_inline2(moveSpeed);
                     if (isSlowAndSlopeSideChanged) {
                         isSlowAndSlopeSideChanged = func_ov010_0210efdc_inline3(this);
                     }
@@ -10176,14 +10176,14 @@ BOOL SlotPlayer::AdvanceSlip(s32 funcArgument) {
                         StartSlipedAnimation();
                     } else if ((mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED) != 0) {
                         s32 noRunSpeed = mPowerRecord->mNoRunSpeed;
-                        if (v3 < 0) {
-                            v3 = -v3;
+                        if (moveSpeed < 0) {
+                            moveSpeed = -moveSpeed;
                         }
                         u8 volume;
-                        if (v3 <= noRunSpeed) {
+                        if (moveSpeed <= noRunSpeed) {
                             volume = 0;
                         } else {
-                            volume = MUL_FIXED12_ROUNDED(v3 - noRunSpeed, 0x3000) >> 8;
+                            volume = MUL_FIXED12_ROUNDED(moveSpeed - noRunSpeed, 0x3000) >> 8;
                             if (volume > 0x7f) {
                                 volume = 0x7f;
                             }

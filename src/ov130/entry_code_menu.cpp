@@ -55,16 +55,16 @@ char *EntryCodeMenu::GetEntryText(s32 entryIndex) {
 }
 
 void EntryCodeMenu::RequestEntryScene(s32 entryIndex) {
-    BOOL v2 = FALSE;
-    BOOL v1 = FALSE;
+    BOOL isStateNotZeroEightOrNine = FALSE;
+    BOOL isStateNotZeroOrNine = FALSE;
     u16 entryCode = gMenuEntryCodes[entryIndex];
     if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
-        v1 = TRUE;
+        isStateNotZeroOrNine = TRUE;
     }
-    if (v1 != 0 && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
-        v2 = TRUE;
+    if (isStateNotZeroOrNine != 0 && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
+        isStateNotZeroEightOrNine = TRUE;
     }
-    if (v2 != 0) {
+    if (isStateNotZeroEightOrNine != 0) {
         if (entryCode == 328 || entryCode == 0x14e) {
             return;
         }

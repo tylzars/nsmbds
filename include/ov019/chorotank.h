@@ -322,10 +322,10 @@ BOOL LoadBombheiFiles();
 
 extern const s32 gChorotankScrollOffsetsX[];
 
-void ResolveFirstShotColliderContact(Chorotank *chorotank, SlotPlayer *b);
+void ResolveFirstShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlayer);
 void ResolveFirstBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer);
-void ResolveTireContact(Chorotank *chorotank, SlotPlayer *b);
-void ExplodeBombheiOnContact(Chorotank *a, SlotPlayer *b);
+void ResolveTireContact(Chorotank *chorotank, SlotPlayer *slotPlayer);
+void ExplodeBombheiOnContact(Chorotank *chorotank, SlotPlayer *slotPlayer);
 void ResolveBodyTopContact(Chorotank *chorotank, SlotPlayer *slotPlayer);
 void WriteTireNodeOffsetsAndRotations(NNSG3dRS *nodeCallbackState);
 void ConcatJointRotation(NNSG3dJntAnmResult *jointResult, Rotation *rotation);

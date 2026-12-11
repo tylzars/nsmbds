@@ -33,11 +33,11 @@ public:
     void DrawModel();
     void ResetToStartPos();
     void InitModel();
-    static void *operator new(unsigned long a) {
-        return func_0204c0d0(a);
+    static void *operator new(unsigned long size) {
+        return func_0204c0d0(size);
     }
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *memory) {
+        ::operator delete(memory);
     }
 
     /* 04 */ MultiBallScene *mScene;

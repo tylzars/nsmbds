@@ -91,9 +91,9 @@ void ResolveWaterlandUzuContact(Collider *collider, Collider *otherCollider) {
 }
 
 WaterlandUzu::WaterlandUzu() {
-    WaterlandUzuFn v1 = 0;
-    mCurrentFunc = v1;
-    mPrevFunc = v1;
+    WaterlandUzuFn nullFunc = 0;
+    mCurrentFunc = nullFunc;
+    mPrevFunc = nullFunc;
 }
 
 WaterlandUzu::~WaterlandUzu() {}

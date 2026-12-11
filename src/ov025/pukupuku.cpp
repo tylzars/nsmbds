@@ -61,11 +61,13 @@ BOOL LoadPukupukuFilesAndTexPlttBase(void) {
     void *modelFile = AcquireHeapFileInActiveSlots(FILE_ENEMY_PUKUPUKU_NSBMD, 0);
     if (modelFile != NULL) {
         NNSG3dResMdlSet *mdlSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) modelFile);
-        NNSG3dResDictEntryHeader *e1 = PTR_AT(NNSG3dResDictEntryHeader, &mdlSet->mDict, mdlSet->mDict.mOfsEntry);
-        NNSG3dResMdl *mdl = PTR_AT(NNSG3dResMdl, mdlSet, e1->mUnk_04);
+        NNSG3dResDictEntryHeader *modelEntryHeader =
+            PTR_AT(NNSG3dResDictEntryHeader, &mdlSet->mDict, mdlSet->mDict.mOfsEntry);
+        NNSG3dResMdl *mdl = PTR_AT(NNSG3dResMdl, mdlSet, modelEntryHeader->mUnk_04);
         NNSG3dResMat *matBlock = PTR_AT(NNSG3dResMat, mdl, mdl->mOfsMat);
-        NNSG3dResDictEntryHeader *e2 = PTR_AT(NNSG3dResDictEntryHeader, &matBlock->mDict, matBlock->mDict.mOfsEntry);
-        NNSG3dResMatData *matData = PTR_AT(NNSG3dResMatData, matBlock, e2->mUnk_04);
+        NNSG3dResDictEntryHeader *materialEntryHeader =
+            PTR_AT(NNSG3dResDictEntryHeader, &matBlock->mDict, matBlock->mDict.mOfsEntry);
+        NNSG3dResMatData *matData = PTR_AT(NNSG3dResMatData, matBlock, materialEntryHeader->mUnk_04);
         gPukupukuTexPlttBase = matData->mTexPlttBase;
     }
     AcquireHeapFileInActiveSlots(FILE_ENEMY_PUKUPUKU_NSBCA, 0);

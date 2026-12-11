@@ -42,12 +42,12 @@ static inline void func_ov129_0210a924_inline(Vector *vector, const Vec3 &subtra
     VEC_Subtract(vector, &subtrahend, vector);
 }
 
-static inline void func_ov129_0210a1ac_inline1(s32 a, s32 b, s32 c) {
-    s32 q[3];
-    q[0] = a;
-    q[1] = b;
-    q[2] = c;
-    NNS_G3dGeBufferOP_N(0x1b, q, 3);
+static inline void func_ov129_0210a1ac_inline1(s32 x, s32 y, s32 z) {
+    s32 geVector[3];
+    geVector[0] = x;
+    geVector[1] = y;
+    geVector[2] = z;
+    NNS_G3dGeBufferOP_N(0x1b, geVector, 3);
 }
 
 ScoreToken::ScoreToken() {}
@@ -123,13 +123,13 @@ s32 MultiMissileScene::TryInitOnCreate() {
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     s32 cameraDepth = FX_Div(0xc0000, data_02080304[0x100]);
-    s32 v5 = 0;
-    s32 v6 = 0;
-    s32 v7 = 0;
-    s32 v8 = 0x1000;
-    s32 cameraUpY = -v8;
+    s32 firstCameraUpZero = 0;
+    s32 secondCameraUpZero = 0;
+    s32 firstCameraZero = 0;
+    s32 fixedOne = 0x1000;
+    s32 cameraUpY = -fixedOne;
     s32 fovAngle = 0x400;
-    s32 v11 = 0;
+    s32 secondCameraZero = 0;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
             Camera *firstCameraPtr;
@@ -146,47 +146,47 @@ s32 MultiMissileScene::TryInitOnCreate() {
             }
             if (GetTeamOfPlayer(i) == 0) {
                 s32 firstCameraOffset = (gScreenOffset >> 1) + 97 << 12;
-                firstCameraPtr->mCamTarget.x = v7;
+                firstCameraPtr->mCamTarget.x = firstCameraZero;
                 firstCameraPtr->mCamTarget.y = -firstCameraOffset;
-                firstCameraPtr->mCamTarget.z = v7;
-                firstCameraPtr->mCamPos.x = v7;
-                firstCameraPtr->mCamPos.y = v7;
+                firstCameraPtr->mCamTarget.z = firstCameraZero;
+                firstCameraPtr->mCamPos.x = firstCameraZero;
+                firstCameraPtr->mCamPos.y = firstCameraZero;
                 firstCameraPtr->mCamPos.z = cameraDepth;
                 firstCameraPtr->mFovAngle = fovAngle;
                 firstCameraPtr->RefreshMatrices();
                 s32 secondCameraOffset = (gScreenOffset >> 1) + 97 << 12;
-                secondCameraPtr->mCamTarget.x = v11;
+                secondCameraPtr->mCamTarget.x = secondCameraZero;
                 secondCameraPtr->mCamTarget.y = secondCameraOffset;
-                secondCameraPtr->mCamTarget.z = v11;
-                secondCameraPtr->mCamPos.x = v11;
-                secondCameraPtr->mCamPos.y = v11;
+                secondCameraPtr->mCamTarget.z = secondCameraZero;
+                secondCameraPtr->mCamPos.x = secondCameraZero;
+                secondCameraPtr->mCamPos.y = secondCameraZero;
                 secondCameraPtr->mCamPos.z = cameraDepth;
                 secondCameraPtr->mFovAngle = fovAngle;
                 secondCameraPtr->RefreshMatrices();
             } else {
                 s32 firstCameraOffsetMirrored = (gScreenOffset >> 1) + 97 << 12;
-                firstCameraPtr->mCamTarget.x = v5;
+                firstCameraPtr->mCamTarget.x = firstCameraUpZero;
                 firstCameraPtr->mCamTarget.y = firstCameraOffsetMirrored;
-                firstCameraPtr->mCamTarget.z = v5;
-                firstCameraPtr->mCamPos.x = v5;
-                firstCameraPtr->mCamPos.y = v5;
+                firstCameraPtr->mCamTarget.z = firstCameraUpZero;
+                firstCameraPtr->mCamPos.x = firstCameraUpZero;
+                firstCameraPtr->mCamPos.y = firstCameraUpZero;
                 firstCameraPtr->mCamPos.z = cameraDepth;
                 firstCameraPtr->mFovAngle = fovAngle;
-                firstCameraPtr->mCamUp.x = v5;
+                firstCameraPtr->mCamUp.x = firstCameraUpZero;
                 firstCameraPtr->mCamUp.y = cameraUpY;
-                firstCameraPtr->mCamUp.z = v5;
+                firstCameraPtr->mCamUp.z = firstCameraUpZero;
                 firstCameraPtr->RefreshMatrices();
                 s32 secondCameraOffsetMirrored = (gScreenOffset >> 1) + 97 << 12;
-                secondCameraPtr->mCamTarget.x = v6;
+                secondCameraPtr->mCamTarget.x = secondCameraUpZero;
                 secondCameraPtr->mCamTarget.y = -secondCameraOffsetMirrored;
-                secondCameraPtr->mCamTarget.z = v6;
-                secondCameraPtr->mCamPos.x = v6;
-                secondCameraPtr->mCamPos.y = v6;
+                secondCameraPtr->mCamTarget.z = secondCameraUpZero;
+                secondCameraPtr->mCamPos.x = secondCameraUpZero;
+                secondCameraPtr->mCamPos.y = secondCameraUpZero;
                 secondCameraPtr->mCamPos.z = cameraDepth;
                 secondCameraPtr->mFovAngle = fovAngle;
-                secondCameraPtr->mCamUp.x = v6;
+                secondCameraPtr->mCamUp.x = secondCameraUpZero;
                 secondCameraPtr->mCamUp.y = cameraUpY;
-                secondCameraPtr->mCamUp.z = v6;
+                secondCameraPtr->mCamUp.z = secondCameraUpZero;
                 secondCameraPtr->RefreshMatrices();
             }
         }
@@ -506,7 +506,7 @@ void ConvertWorldToTeamPoint(s32 playerIndex, Vector *worldPosPtr, ScreenPoint *
 void ScreenPoint::StartScoreToken(s16 playerIndex, s16 amount) {
     s32 fixedRow = mPosY << 12;
     s32 fixedColumn = mPosX << 12;
-    PlaneVector v3(fixedColumn, fixedRow);
+    PlaneVector fixedPoint(fixedColumn, fixedRow);
     PlaneVector tokenPos(fixedColumn, fixedRow);
     PTR_AT(LivePool, gLiveScene, 0x29b8)->StartFirstFreeSlotAtPosWithAmount2(&tokenPos, playerIndex, amount);
 }
@@ -550,8 +550,8 @@ void ApplyNodeScale(NNSG3dRS *renderState) {
     scaleVector[1] = positionScale;
     scaleVector[2] = positionScale;
     NNS_G3dGeBufferOP_N(27, scaleVector, 3);
-    s32 v5 = 30;
-    NNS_G3dGeBufferOP_N(19, &v5, 1);
+    s32 geWord = 30;
+    NNS_G3dGeBufferOP_N(19, &geWord, 1);
     s32 inverseScaleVector[3];
     inverseScaleVector[0] = inversePositionScale;
     inverseScaleVector[1] = inversePositionScale;

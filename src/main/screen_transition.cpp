@@ -184,7 +184,7 @@ void ApplyWindowInsetsOnHBlank(void) {
     u32 win0Inset;
     u32 win1Inset;
     u32 scanline;
-    u32 a;
+    u32 workBase;
     scanline = reg_GX_VCOUNT;
     if ((s32) scanline < 192) {
         win0Inset = gWindowLineInsets[scanline];
@@ -194,9 +194,9 @@ void ApplyWindowInsetsOnHBlank(void) {
         reg_G2_WIN1H = 256 - win1Inset & 0xff | 0x8000;
         reg_G2_WIN1V = 192;
     }
-    a = (u32) data_027e0000;
-    a = (s32) a;
-    ((u32 *) (a + 0x3000))[0x3fe] = ((u32 *) ((u32) data_027e0000 + 0x3000))[0x3fe] | 2;
+    workBase = (u32) data_027e0000;
+    workBase = (s32) workBase;
+    ((u32 *) (workBase + 0x3000))[0x3fe] = ((u32 *) ((u32) data_027e0000 + 0x3000))[0x3fe] | 2;
 }
 
 void ScreenTransition::SetupHBlankWindows(u32 flags, s32 slot) {
@@ -248,8 +248,8 @@ void ScreenTransition::SetupHBlankWindows(u32 flags, s32 slot) {
 
 void ScreenTransition::UpdateWindowShape(s32 slot) {
     s32 level;
-    s32 a;
-    s32 b;
+    s32 verticalBound;
+    s32 horizontalBound;
     u16 windowVBounds;
     s32 reciprocal;
     s32 linePair;
@@ -258,24 +258,24 @@ void ScreenTransition::UpdateWindowShape(s32 slot) {
     switch (mShapeIndex[slot]) {
         case SCREEN_TRANSITION_WINDOW_SHAPE_RECTANGLE_BOUNDS:
             level = mLevel[slot];
-            b = level << 7 >> 12;
-            a = level * 96 >> 12;
-            reg_G2_WIN0H = b << 8 & 0xff00 | 0x80;
-            windowVBounds = a << 8 & 0xff00 | 192 - a & 0xff;
+            horizontalBound = level << 7 >> 12;
+            verticalBound = level * 96 >> 12;
+            reg_G2_WIN0H = horizontalBound << 8 & 0xff00 | 0x80;
+            windowVBounds = verticalBound << 8 & 0xff00 | 192 - verticalBound & 0xff;
             reg_G2_WIN0V = windowVBounds;
-            reg_G2_WIN1H = 256 - b & 0xff | 0x8000;
+            reg_G2_WIN1H = 256 - horizontalBound & 0xff | 0x8000;
             reg_G2_WIN1V = windowVBounds;
             break;
 
         case SCREEN_TRANSITION_WINDOW_SHAPE_LINEAR_LINE_INSETS:
             for (linePair = 0; linePair < 96; linePair++) {
-                a = (s32) (((s64) mLevel[slot] << 8) + 0x800 >> 12) - (linePair << 7) / 96;
-                if (a < 0) {
-                    a = 0;
-                } else if (a > 128) {
-                    a = 128;
+                verticalBound = (s32) (((s64) mLevel[slot] << 8) + 0x800 >> 12) - (linePair << 7) / 96;
+                if (verticalBound < 0) {
+                    verticalBound = 0;
+                } else if (verticalBound > 128) {
+                    verticalBound = 128;
                 }
-                gWindowLineInsets[191 - linePair] = a;
+                gWindowLineInsets[191 - linePair] = verticalBound;
                 gWindowLineInsets[linePair] = gWindowLineInsets[191 - linePair];
             }
             reg_G2_WIN0H = gWindowLineInsets[0] << 8 & 0xff00 | 0x80;
@@ -285,15 +285,15 @@ void ScreenTransition::UpdateWindowShape(s32 slot) {
             break;
 
         case SCREEN_TRANSITION_WINDOW_SHAPE_CIRCLE_LINE_INSETS:
-            a = 4096 - mLevel[slot];
-            reciprocal = FX_Div(0x1000, a);
+            verticalBound = 4096 - mLevel[slot];
+            reciprocal = FX_Div(0x1000, verticalBound);
             for (linePair = 0; linePair < 96; linePair++) {
-                b = ((s64) (96 - linePair) * reciprocal + 0x800 >> 12);
-                if (b >= 192 || a == 0) {
+                horizontalBound = ((s64) (96 - linePair) * reciprocal + 0x800 >> 12);
+                if (horizontalBound >= 192 || verticalBound == 0) {
                     inset = 128;
                 } else {
-                    circleEdge = gCircleEdgeTable[b];
-                    inset = 128 - ((s32) ((s64) a * circleEdge + 0x800 >> 12) >> 12);
+                    circleEdge = gCircleEdgeTable[horizontalBound];
+                    inset = 128 - ((s32) ((s64) verticalBound * circleEdge + 0x800 >> 12) >> 12);
                     if (inset < 0) {
                         inset = 0;
                     } else if (inset > 128) {

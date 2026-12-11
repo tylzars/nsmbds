@@ -91,24 +91,24 @@ public:
 
 class TitleLogoPart {
 public:
-    void ShowFinalState(s32 a);
+    void ShowFinalState(s32 funcArgument);
     void SetState(s32 newState);
-    void NopStateHandler(s32 a);
-    void ThirdStopAtZero(s32 a);
-    void ThirdStartRise(s32 a);
-    void ThirdStopAtZeroAndSwitchTable(s32 a);
-    void ThirdRequestViewOscillation(s32 a);
-    void ThirdStopAtLimit(s32 a);
-    void ThirdReverseAtLimit(s32 a);
-    void ThirdStartSlide(s32 a);
-    void SecondStopAtZero(s32 a);
-    void SecondStartRise(s32 a);
-    void SecondStopAtZeroAndSwitchTable(s32 a);
-    void SecondReverseAtLimit(s32 a);
-    void SecondStartSlide(s32 a);
-    void FirstNotifyAfterFrames(s32 a);
-    void FirstFinishSlide(s32 a);
-    void FirstStartSlide(s32 a);
+    void NopStateHandler(s32 funcArgument);
+    void ThirdStopAtZero(s32 funcArgument);
+    void ThirdStartRise(s32 funcArgument);
+    void ThirdStopAtZeroAndSwitchTable(s32 funcArgument);
+    void ThirdRequestViewOscillation(s32 funcArgument);
+    void ThirdStopAtLimit(s32 funcArgument);
+    void ThirdReverseAtLimit(s32 funcArgument);
+    void ThirdStartSlide(s32 funcArgument);
+    void SecondStopAtZero(s32 funcArgument);
+    void SecondStartRise(s32 funcArgument);
+    void SecondStopAtZeroAndSwitchTable(s32 funcArgument);
+    void SecondReverseAtLimit(s32 funcArgument);
+    void SecondStartSlide(s32 funcArgument);
+    void FirstNotifyAfterFrames(s32 funcArgument);
+    void FirstFinishSlide(s32 funcArgument);
+    void FirstStartSlide(s32 funcArgument);
     void UpdateMotionAndState(s32 partIndex);
     void Draw(s32 partIndex);
     void ResetFromTable(s32 partIndex);
@@ -322,8 +322,8 @@ class TitleCharacterModel {
 public:
     TitleCharacterModel();
     virtual ~TitleCharacterModel();
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *memory) {
+        ::operator delete(memory);
     }
     BOOL TryInitModel(u8 characterIndex, s32 animationIndex);
     void SetBodyIndex(s32 bodyIndex);

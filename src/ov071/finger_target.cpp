@@ -37,9 +37,9 @@ BOOL LoadFingerTargetObjVramFiles(void) {
 FingerTarget::FingerTarget() {
     Vector slotObjectCenter = FindNearestSlotObject(NULL, NULL)->ComputeCenterPos();
     mFacing = mPos.x < slotObjectCenter.x ? FACING_RIGHT : FACING_LEFT;
-    FingerTargetFn v2 = 0;
-    mCurrentFunc = v2;
-    mPrevFunc = v2;
+    FingerTargetFn nullFunc = 0;
+    mCurrentFunc = nullFunc;
+    mPrevFunc = nullFunc;
     mUnk_3f4.x = mPos.x;
     mUnk_3f4.y = mPos.y;
     mUnk_3f4.z = mPos.z;

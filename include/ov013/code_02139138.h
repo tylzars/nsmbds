@@ -52,7 +52,7 @@ public:
     /* 490 */ s32 mStepTimer;
     /* 494 */ s32 mUnk_494;
     /* 498 */ BOOL (TileClearSwitch::*mCurrentFunc)(s32);
-    BOOL SetCurrentFunc(BOOL (TileClearSwitch::*b)(s32), s32 c);
+    BOOL SetCurrentFunc(BOOL (TileClearSwitch::*newFunc)(s32), s32 funcArgument);
     /* 4a0 */ s16 mCurrentFuncStep;
     /* 4a2 */ s16 mStep;
     /* 4a4 */ u16 mFlagIndex;

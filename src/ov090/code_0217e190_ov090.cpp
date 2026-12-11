@@ -303,20 +303,20 @@ void PulsingCapDrawer::SetupWithTopAndBottom(s32 top, s32 bottom) {
     WriteTextureParams(&mTextureHolder, &mTextureParams, 0x50000, 0, 0);
 }
 
-void PulsingCapDrawer::DrawWithExtraWidth(Vector *drawPos, s32 b) {
+void PulsingCapDrawer::DrawWithExtraWidth(Vector *drawPos, s32 extraWidth) {
     SetTranslateScaleAndAttr(*drawPos, &gDrawScale);
     SetTexImageParamAndPlttBase(&mTextureParams);
-    s32 negatedWidth = -b;
+    s32 negatedWidth = -extraWidth;
     reg_G3_BEGIN_VTXS = 1;
     s32 halfNegatedWidth = negatedWidth >> 1;
     u16 vertexXFirst = (halfNegatedWidth - 0x10000) << 10 >> 16;
     u16 vertexXSecond = halfNegatedWidth << 10 >> 16;
-    b = b + (negatedWidth >> 1);
-    u16 vertexXThird = b << 10 >> 16;
+    extraWidth = extraWidth + (negatedWidth >> 1);
+    u16 vertexXThird = extraWidth << 10 >> 16;
     u16 top = mTopVertexY;
     u16 bottom = mBottomVertexY;
     reg_G3_TEXCOORD = 0;
-    u16 vertexXFourth = (b + 0x10000) << 10 >> 16;
+    u16 vertexXFourth = (extraWidth + 0x10000) << 10 >> 16;
     reg_G3_VTX_16 = vertexXFirst | top << 16;
     reg_G3_VTX_16 = 0;
     reg_G3_TEXCOORD = 0x1000000;

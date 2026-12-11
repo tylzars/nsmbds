@@ -40,21 +40,21 @@ void ResetConnectionStateAndParentId(void) {
 }
 
 void *FindParentEntry(u8 parentIndex) {
-    ParentEntry *p;
+    ParentEntry *parentEntry;
 
     if (parentIndex >= 4) {
         return NULL;
     }
     if (IsFakeScanActive()) {
-        p = RefreshFakeParentTables();
+        parentEntry = RefreshFakeParentTables();
     } else {
-        p = GetParentEntries();
+        parentEntry = GetParentEntries();
     }
-    p += parentIndex;
-    if (p->mUnk_00 == 0) {
+    parentEntry += parentIndex;
+    if (parentEntry->mUnk_00 == 0) {
         return NULL;
     }
-    return p;
+    return parentEntry;
 }
 
 u32 TryEntryToParent(u32 parentIndex) {
@@ -156,17 +156,17 @@ void DeleteMessageThread(void) {
 
 s32 RunOrQueueCallbackWithStage(void (*callbackFunction)(s32), s32 callbackArgument, s32 timeLimit, u32 stage) {
     s32 entryIndex;
-    BOOL f = FALSE;
-    BOOL t = FALSE;
+    BOOL isStateNotZeroEightOrNine = FALSE;
+    BOOL isStateNotZeroOrNine = FALSE;
 
     if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
-        t = TRUE;
+        isStateNotZeroOrNine = TRUE;
     }
-    if (t && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
-        f = TRUE;
+    if (isStateNotZeroOrNine && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
+        isStateNotZeroEightOrNine = TRUE;
     }
 
-    if (!f) {
+    if (!isStateNotZeroEightOrNine) {
         callbackFunction(callbackArgument);
         return 1;
     }
@@ -189,17 +189,17 @@ BOOL IsQueuedCallbackDone(s32 entryIndex) {
 }
 
 void RequestStageUnlessInStage2(u32 stage) {
-    BOOL f = FALSE;
-    BOOL t = FALSE;
+    BOOL isStateNotZeroEightOrNine = FALSE;
+    BOOL isStateNotZeroOrNine = FALSE;
 
     if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
-        t = TRUE;
+        isStateNotZeroOrNine = TRUE;
     }
-    if (t && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
-        f = TRUE;
+    if (isStateNotZeroOrNine && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
+        isStateNotZeroEightOrNine = TRUE;
     }
 
-    if (!f) {
+    if (!isStateNotZeroEightOrNine) {
         return;
     }
     if (gCurrentStage == 2) {
@@ -286,17 +286,17 @@ u32 ComputeParentGgid(void) {
 }
 
 SharedRecord *FindParticipantRecordOrOwn(u32 participantIndex) {
-    BOOL f = FALSE;
-    BOOL t = FALSE;
+    BOOL isStateNotZeroEightOrNine = FALSE;
+    BOOL isStateNotZeroOrNine = FALSE;
 
     if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
-        t = TRUE;
+        isStateNotZeroOrNine = TRUE;
     }
-    if (t && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
-        f = TRUE;
+    if (isStateNotZeroOrNine && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
+        isStateNotZeroEightOrNine = TRUE;
     }
 
-    if (f) {
+    if (isStateNotZeroEightOrNine) {
         SharedRecord *participantRecord = (SharedRecord *) FindParticipantRecord((u16) participantIndex);
         if (participantRecord) {
             return participantRecord;
@@ -379,17 +379,17 @@ void UploadObjTilePair(void *vramBase, const void *firstTile, const void *second
 }
 
 void UploadObjPltt(u32 a, u32 paletteIndex, u32 isSubDisplay) {
-    BOOL f = FALSE;
-    BOOL t = FALSE;
+    BOOL isStateNotZeroEightOrNine = FALSE;
+    BOOL isStateNotZeroOrNine = FALSE;
 
     if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
-        t = TRUE;
+        isStateNotZeroOrNine = TRUE;
     }
-    if (t && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
-        f = TRUE;
+    if (isStateNotZeroOrNine && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
+        isStateNotZeroEightOrNine = TRUE;
     }
 
-    if (!f && !IsWirelessEnabled()) {
+    if (!isStateNotZeroEightOrNine && !IsWirelessEnabled()) {
         return;
     }
     if (isSubDisplay != 0) {
@@ -405,15 +405,15 @@ void DrawLinkLevelTiles(u32 tileIndex, u32 paletteIndex, u8 isSubDisplay) {
     if (!(gConnectionInitBits & 2)) {
         return;
     }
-    BOOL f = FALSE;
-    BOOL t = FALSE;
+    BOOL isStateNotZeroEightOrNine = FALSE;
+    BOOL isStateNotZeroOrNine = FALSE;
     if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
-        t = TRUE;
+        isStateNotZeroOrNine = TRUE;
     }
-    if (t && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
-        f = TRUE;
+    if (isStateNotZeroOrNine && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
+        isStateNotZeroEightOrNine = TRUE;
     }
-    if (!f && !IsWirelessEnabled()) {
+    if (!isStateNotZeroEightOrNine && !IsWirelessEnabled()) {
         return;
     }
     linkLevel = GetLinkLevel();

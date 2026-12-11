@@ -31,11 +31,11 @@ void QuadDrawer::RefreshVertexPositions(s32 sizeX, s32 sizeY) {
     s32 leftInnerEdge = leftEdge + 0x400;
     mLeftEdge = leftEdge;
     u32 scaledSizeY = sizeY << 10;
-    s32 v5 = -scaledSizeY;
+    s32 bottomEdge = -scaledSizeY;
     mLeftInnerEdge = leftInnerEdge;
     mRightInnerEdge = -leftInnerEdge;
-    v5 = v5 - 0x600;
-    mBottomEdge = v5;
+    bottomEdge = bottomEdge - 0x600;
+    mBottomEdge = bottomEdge;
 }
 
 void QuadDrawer::DrawQuads() {

@@ -128,20 +128,20 @@ void ResetMenuArchivesAndSound(void) {
 }
 
 BOOL TryEndWirelessResetAndRequestTitle(void) {
-    BOOL v3 = FALSE;
-    BOOL v2 = FALSE;
+    BOOL isStateNotZeroEightOrNine = FALSE;
+    BOOL isStateNotZeroOrNine = FALSE;
     u8 connectionState = gConnectionState;
     if (connectionState != 0) {
         if (connectionState != CONNECTION_STATE_SHUT_DOWN) {
-            v2 = TRUE;
+            isStateNotZeroOrNine = TRUE;
         }
     }
-    if (v2 != 0) {
+    if (isStateNotZeroOrNine != 0) {
         if (connectionState != 8) {
-            v3 = TRUE;
+            isStateNotZeroEightOrNine = TRUE;
         }
     }
-    if (v3 != 0) {
+    if (isStateNotZeroEightOrNine != 0) {
         ShutDownConnection();
     }
     if (ConnectionMB_IsMultiBootChild() != 0) {

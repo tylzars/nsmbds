@@ -50,9 +50,9 @@ s8 GetDirectionFromCreationParam(u32 directionBits) {
 }
 
 Burner1x3::Burner1x3() {
-    Burner1x3Fn v1 = 0;
-    mCurrentFunc = v1;
-    mPrevFunc = v1;
+    Burner1x3Fn nullFunc = 0;
+    mCurrentFunc = nullFunc;
+    mPrevFunc = nullFunc;
     mDirection = GetDirectionFromCreationParam(mCreationParam);
 }
 

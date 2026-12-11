@@ -66,7 +66,7 @@ PlainEntryPickScreen::PlainEntryPickScreen() {}
 
 s32 PlainEntryPickScreen::TryInitOnCreate() {
     void *paletteData;
-    u8 *v3;
+    u8 *targetBuffer;
     u8 *subBg2Screen;
     u8 *copyDestination;
     s32 i;
@@ -168,21 +168,21 @@ s32 PlainEntryPickScreen::TryInitOnCreate() {
     FlushCacheRangeOrAll(paletteData, 0x200);
     GXS_LoadOBJPltt(paletteData, 0, 0x200);
     FreeBlockIfNotNull(paletteData);
-    v3 = SUB_BG1_CHAR_U8();
-    SetupTextTargetsAndClearMap(v3, 0, 0, SUB_BG1_SCR_U16(), 0, 0x20, 0x20);
-    v3 = BG0_CHAR_U8();
-    SetupTextTargetsAndClearMap(v3, 0, 0, BG0_SCR_U16(), 0x264, 0x18, 4);
+    targetBuffer = SUB_BG1_CHAR_U8();
+    SetupTextTargetsAndClearMap(targetBuffer, 0, 0, SUB_BG1_SCR_U16(), 0, 0x20, 0x20);
+    targetBuffer = BG0_CHAR_U8();
+    SetupTextTargetsAndClearMap(targetBuffer, 0, 0, BG0_SCR_U16(), 0x264, 0x18, 4);
     RenderTextToScreenMap(0x88, 0, 0, 1, 0);
     mTimer = 0x1e0;
     for (i = 0; i < 4; i++) {
         mEntryTabs[i].InitEntryTab(i, 1);
     }
-    v3 = SUB_BG0_SCR_U8();
+    targetBuffer = SUB_BG0_SCR_U8();
     subBg2Screen = SUB_BG2_SCR_U8();
     reg_G2S_DB_BG0CNT = (reg_G2S_DB_BG0CNT & 0x43) | 0x4018;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x4c08;
     copyDestination = SUB_BG0_SCR_U8() + 0x800;
-    MIi_CpuCopy16(v3 + gCurrentEntryIndex * 0x800, copyDestination, 0x800);
+    MIi_CpuCopy16(targetBuffer + gCurrentEntryIndex * 0x800, copyDestination, 0x800);
     if (gPlainEntryCounts[gCurrentEntryIndex] == 5) {
         copyDestination = SUB_BG2_SCR_U8() + 0x800;
         MIi_CpuCopy16(subBg2Screen, copyDestination, 0x800);

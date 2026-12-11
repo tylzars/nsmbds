@@ -106,8 +106,8 @@ void ResolveWNegiTopContact(WNegi *owner, ReactiveObject *reactiveObject) {
     }
     if (owner->mMoveDelta.y > 0) {
         if (func_ov088_02181864_inline2(reactiveObject)) {
-            SlotPlayer *p = (SlotPlayer *) reactiveObject;
-            p->mMoverPushedSideBits = p->mMoverPushedSideBits | SLOT_PLAYER_MOVER_PUSHED_SIDE_CEILING;
+            SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
+            slotPlayer->mMoverPushedSideBits = slotPlayer->mMoverPushedSideBits | SLOT_PLAYER_MOVER_PUSHED_SIDE_CEILING;
         }
     }
 }
@@ -122,8 +122,8 @@ void ResolveWNegiUndersideContact(WNegi *owner, ReactiveObject *reactiveObject) 
     }
     if (owner->mMoveDelta.y < 0) {
         if (func_ov088_02181864_inline2(reactiveObject)) {
-            SlotPlayer *p = (SlotPlayer *) reactiveObject;
-            p->mMoverPushedSideBits = p->mMoverPushedSideBits | SLOT_PLAYER_MOVER_PUSHED_SIDE_GROUND;
+            SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
+            slotPlayer->mMoverPushedSideBits = slotPlayer->mMoverPushedSideBits | SLOT_PLAYER_MOVER_PUSHED_SIDE_GROUND;
         }
     }
 }
@@ -151,13 +151,15 @@ void WNegi::ResolveSideContact(ReactiveObject *reactiveObject, Bounds *bounds) {
         centerX += localXSum >> 1;
         if (reactiveObject->mPos.x < centerX) {
             if (mMoveDelta.x < 0) {
-                SlotPlayer *p = (SlotPlayer *) reactiveObject;
-                p->mMoverPushedSideBits = p->mMoverPushedSideBits | SLOT_PLAYER_MOVER_PUSHED_SIDE_LEFT_WALL;
+                SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
+                slotPlayer->mMoverPushedSideBits =
+                    slotPlayer->mMoverPushedSideBits | SLOT_PLAYER_MOVER_PUSHED_SIDE_LEFT_WALL;
             }
         } else {
             if (mMoveDelta.x > 0) {
-                SlotPlayer *p = (SlotPlayer *) reactiveObject;
-                p->mMoverPushedSideBits = p->mMoverPushedSideBits | SLOT_PLAYER_MOVER_PUSHED_SIDE_RIGHT_WALL;
+                SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
+                slotPlayer->mMoverPushedSideBits =
+                    slotPlayer->mMoverPushedSideBits | SLOT_PLAYER_MOVER_PUSHED_SIDE_RIGHT_WALL;
             }
         }
     }

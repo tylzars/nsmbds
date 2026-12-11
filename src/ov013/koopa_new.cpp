@@ -662,15 +662,15 @@ static inline BOOL func_ov013_02132570_inline(u16 value) {
 
 static inline BOOL func_021388a8_v20_inline(const KoopaNewFnWordsView *firstRecord,
                                             const KoopaNewFnWordsView *secondRecord) {
-    const KoopaNewFnWordsView *p = firstRecord;
-    const KoopaNewFnWordsView *q = secondRecord;
-    BOOL r = TRUE;
-    if (p->mUnk_00 == q->mUnk_00) {
-        if (p->mUnk_04 == q->mUnk_04 || p->mUnk_00 == 0) {
-            r = 0;
+    const KoopaNewFnWordsView *firstRecordCopy = firstRecord;
+    const KoopaNewFnWordsView *secondRecordCopy = secondRecord;
+    BOOL isDifferent = TRUE;
+    if (firstRecordCopy->mUnk_00 == secondRecordCopy->mUnk_00) {
+        if (firstRecordCopy->mUnk_04 == secondRecordCopy->mUnk_04 || firstRecordCopy->mUnk_00 == 0) {
+            isDifferent = 0;
         }
     }
-    return r == 0;
+    return isDifferent == 0;
 }
 
 BOOL KoopaNew::NopTryInterrupt() {
@@ -1325,7 +1325,7 @@ BOOL KoopaNew::TrySetJumpDirection() {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvancePauseAtEdge(s32 a) {
+BOOL KoopaNew::AdvancePauseAtEdge(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mVelocity.x = 0;
@@ -1394,7 +1394,7 @@ BOOL KoopaNew::AdvanceUntilFlag(s32) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceFallToGround(s32 a) {
+BOOL KoopaNew::AdvanceFallToGround(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mVelocity.x = 0;
@@ -1429,7 +1429,7 @@ void KoopaNew::StartDefaultActionAndClearFlags() {
     gTimeRemainingGateFlags &= ~0x10;
 }
 
-BOOL KoopaNew::AdvanceIntroLandingFirstKind(s32 a) {
+BOOL KoopaNew::AdvanceIntroLandingFirstKind(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mIsHeadAngleEnabled = 0;
@@ -1472,7 +1472,7 @@ BOOL KoopaNew::AdvanceIntroLandingFirstKind(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceIntroLandingSecondKind(s32 a) {
+BOOL KoopaNew::AdvanceIntroLandingSecondKind(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mIsHeadAngleEnabled = 0;
@@ -1512,7 +1512,7 @@ BOOL KoopaNew::AdvanceIntroLandingSecondKind(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceIntroMoveInSecondKind(s32 a) {
+BOOL KoopaNew::AdvanceIntroMoveInSecondKind(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mIsHeadAngleEnabled = 1;
@@ -1545,7 +1545,7 @@ BOOL KoopaNew::AdvanceIntroMoveInSecondKind(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceIntroThirdKind(s32 a) {
+BOOL KoopaNew::AdvanceIntroThirdKind(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mIsHeadAngleEnabled = 0;
@@ -1594,7 +1594,7 @@ void KoopaNew::AdvanceAttackAndJumpTimers() {
     }
 }
 
-BOOL KoopaNew::AdvanceBarrage(s32 a) {
+BOOL KoopaNew::AdvanceBarrage(s32 funcArgument) {
     s16 emitterAngles[3];
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
@@ -1654,7 +1654,7 @@ BOOL KoopaNew::AdvanceBarrage(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceMoveToEdge(s32 a) {
+BOOL KoopaNew::AdvanceMoveToEdge(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         StartMoveInDirection();
@@ -1778,7 +1778,7 @@ BOOL KoopaNew::GetEdgeReachedThirdKind() {
     return FALSE;
 }
 
-BOOL KoopaNew::AdvanceJump(s32 a) {
+BOOL KoopaNew::AdvanceJump(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         StartJump();
@@ -1821,7 +1821,7 @@ BOOL KoopaNew::AdvanceJump(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceLanding(s32 a) {
+BOOL KoopaNew::AdvanceLanding(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mFaceTimer = 0;
@@ -1876,7 +1876,7 @@ void KoopaNew::StartJump() {
     StartJumpAnimation();
 }
 
-BOOL KoopaNew::AdvanceCreateObjectNearHead(s32 a) {
+BOOL KoopaNew::AdvanceCreateObjectNearHead(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mVelocity.x = 0;
@@ -1925,7 +1925,7 @@ BOOL KoopaNew::AdvanceCreateObjectNearHead(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceObjectThenImpact(s32 a) {
+BOOL KoopaNew::AdvanceObjectThenImpact(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mVelocity.x = 0;
@@ -1983,7 +1983,7 @@ BOOL KoopaNew::AdvanceObjectThenImpact(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceThrows(s32 a) {
+BOOL KoopaNew::AdvanceThrows(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mVelocity.x = 0;
@@ -2115,7 +2115,7 @@ s32 KoopaNew::RefreshMoveDirection() {
     return side;
 }
 
-BOOL KoopaNew::AdvanceRotateThenMoveToEdge(s32 a) {
+BOOL KoopaNew::AdvanceRotateThenMoveToEdge(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mVelocity.x = 0;
@@ -2156,7 +2156,7 @@ BOOL KoopaNew::AdvanceRotateThenMoveToEdge(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceRotateAndAccelerate(s32 a) {
+BOOL KoopaNew::AdvanceRotateAndAccelerate(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mVelocity.x = 0;
@@ -2200,7 +2200,7 @@ BOOL KoopaNew::AdvanceRotateAndAccelerate(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceAccelerateToBound(s32 a) {
+BOOL KoopaNew::AdvanceAccelerateToBound(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mIsHeadAngleEnabled = 1;
@@ -2241,7 +2241,7 @@ BOOL KoopaNew::AdvanceAccelerateToBound(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceReduceSpeedToStop(s32 a) {
+BOOL KoopaNew::AdvanceReduceSpeedToStop(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mIsHeadAngleEnabled = 1;
@@ -2273,7 +2273,7 @@ BOOL KoopaNew::AdvanceReduceSpeedToStop(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceCarryAndJumpSlotObject(s32 a) {
+BOOL KoopaNew::AdvanceCarryAndJumpSlotObject(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         StartCarryAnimation();
@@ -2324,7 +2324,7 @@ BOOL KoopaNew::AdvanceCarryAndJumpSlotObject(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceShrinkToBodyScale(s32 a) {
+BOOL KoopaNew::AdvanceShrinkToBodyScale(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -2351,7 +2351,7 @@ BOOL KoopaNew::AdvanceShrinkToBodyScale(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceCarrySlotObjectThenBreak(s32 a) {
+BOOL KoopaNew::AdvanceCarrySlotObjectThenBreak(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         StartCarryAnimation();
@@ -2387,7 +2387,7 @@ BOOL KoopaNew::AdvanceCarrySlotObjectThenBreak(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceBreakIntoPieces(s32 a) {
+BOOL KoopaNew::AdvanceBreakIntoPieces(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mFirstEmitterHandle = 0;
@@ -2455,7 +2455,7 @@ BOOL KoopaNew::AdvanceBreakIntoPieces(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceFinishAnimationThenDefeat(s32 a) {
+BOOL KoopaNew::AdvanceFinishAnimationThenDefeat(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         StartFinishAnimation();
@@ -2474,7 +2474,7 @@ BOOL KoopaNew::AdvanceFinishAnimationThenDefeat(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceFinishAnimationThenBreak(s32 a) {
+BOOL KoopaNew::AdvanceFinishAnimationThenBreak(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mBodyModel.StartAnimationBlend(13, 2, 0x40000000, 0x800, 0);
@@ -2493,7 +2493,7 @@ BOOL KoopaNew::AdvanceFinishAnimationThenBreak(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceRecoilAfterDamage(s32 a) {
+BOOL KoopaNew::AdvanceRecoilAfterDamage(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mIsHeadAngleEnabled = 0;
@@ -2564,7 +2564,7 @@ BOOL KoopaNew::AdvanceRecoilAfterDamage(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceRecoilAfterContact(s32 a) {
+BOOL KoopaNew::AdvanceRecoilAfterContact(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mIsHeadAngleEnabled = 0;
@@ -2637,7 +2637,7 @@ BOOL KoopaNew::AdvanceRecoilAfterContact(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceDefeatOnFlag(s32 a) {
+BOOL KoopaNew::AdvanceDefeatOnFlag(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         StartDefeatOnFlagAnimation();
@@ -2694,7 +2694,7 @@ BOOL KoopaNew::AdvanceDefeatOnFlag(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceDefeatFirstKind(s32 a) {
+BOOL KoopaNew::AdvanceDefeatFirstKind(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mPos.z = -0x180000;
@@ -2766,7 +2766,7 @@ BOOL KoopaNew::AdvanceDefeatFirstKind(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceJumpCyclesAfterDefeat(s32 a) {
+BOOL KoopaNew::AdvanceJumpCyclesAfterDefeat(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mIsHeadAngleEnabled = 0;
@@ -2859,7 +2859,7 @@ BOOL KoopaNew::AdvanceJumpCycle() {
     return hasCompleted;
 }
 
-BOOL KoopaNew::AdvanceSecondModelRiseAndFall(s32 a) {
+BOOL KoopaNew::AdvanceSecondModelRiseAndFall(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mIsHeadAngleEnabled = 0;
@@ -3083,7 +3083,7 @@ void KoopaNew::StartThreeParticlesAt(Vector *pos) {
     CreateSecondEmitterAt(gTripleParticleThirdIdByKind[mKind], *pos);
 }
 
-BOOL KoopaNew::AdvanceDefeatSecondKind(s32 a) {
+BOOL KoopaNew::AdvanceDefeatSecondKind(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mVelocity.x = 0;
@@ -3151,7 +3151,7 @@ BOOL KoopaNew::AdvanceDefeatSecondKind(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceDefeatedIntoPieces(s32 a) {
+BOOL KoopaNew::AdvanceDefeatedIntoPieces(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mIsHeadAngleEnabled = 0;
@@ -3194,7 +3194,7 @@ BOOL KoopaNew::AdvanceDefeatedIntoPieces(s32 a) {
     return TRUE;
 }
 
-BOOL KoopaNew::AdvanceDefeatThirdKind(s32 a) {
+BOOL KoopaNew::AdvanceDefeatThirdKind(s32 funcArgument) {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mVelocity.x = 0;

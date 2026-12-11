@@ -176,14 +176,14 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    void UpdateAmplitude(s32 a, s32 otherInputCount);
+    void UpdateAmplitude(s32 inputValue, s32 otherInputCount);
     void UpdateAngleFromPhase();
     s32 ComputeRiderInputs(s32 *direction, s32 *directionInputCount, s32 *otherInputCount);
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(PendulumPlatformFn newFunc, s32 funcArgument);
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc sbcCallback);
     void SetRenderObjectUser(void *userPtr);
-    BOOL AdvanceRiderDriven(s32 a);
+    BOOL AdvanceRiderDriven(s32 funcArgument);
 
     /* 3f4 */ ModelRender mWNegiNsbmd;
 // mWBouDrawer: locates the texture file W_bou.nsbtx, which LoadWBouNsbtx requests.

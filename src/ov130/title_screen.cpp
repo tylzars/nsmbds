@@ -146,14 +146,14 @@ s32 TitleScreen::AdvanceOnExecute() {
     if (mState == 0) {
         PlaneVector buttonPos(0x6c000, 0x34000);
         {
-            PlaneVector v2(buttonPos);
-            mFirstTitleButton.StartEasedMove(&v2, 0x20000);
+            PlaneVector firstButtonPosCopy(buttonPos);
+            mFirstTitleButton.StartEasedMove(&firstButtonPosCopy, 0x20000);
         }
         buttonPos.mX = 0x7c000;
         buttonPos.mY = 0x8c000;
         {
-            PlaneVector v3(buttonPos);
-            mSecondTitleButton.StartEasedMove(&v3, 0x20000);
+            PlaneVector secondButtonPosCopy(buttonPos);
+            mSecondTitleButton.StartEasedMove(&secondButtonPosCopy, 0x20000);
         }
         mState = 1;
     } else if (mState == 1) {
@@ -166,8 +166,8 @@ s32 TitleScreen::AdvanceOnExecute() {
         }
     }
     if (mState == 2) {
-        BOOL v6 = !func_ov130_02127794_inline(mBackButton.mMoveState);
-        if (v6 != 0) {
+        BOOL isMoveStateNegated = !func_ov130_02127794_inline(mBackButton.mMoveState);
+        if (isMoveStateNegated != 0) {
             mBottomMarkers.mIsShown = 1;
             if (mFirstTitleButton.TryTakeTitlePress() != 0) {
                 RequestObjectIfChangedWithValue(0x14d, 0, 0x7fff);

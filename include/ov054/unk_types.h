@@ -114,7 +114,7 @@ public:
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
     virtual void StartKnockedUpward();
-    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *b);
+    virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject);
     virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     virtual void NotifyBeforeDraw();
     virtual void RefreshNodePositionsAfterDraw();
@@ -654,8 +654,8 @@ public:
     virtual void NotifyEndRequested();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    virtual BOOL TryClaimContactFromPlayer(Collider *a, Collider *b);
-    virtual void ResolveContactWithPlayer(Collider *a, ReactiveObject *b);
+    virtual BOOL TryClaimContactFromPlayer(Collider *ownCollider, Collider *otherCollider);
+    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     void StoreFingerTargetPos();
     u32 RefreshContactBits();
     void SetupBounds();
@@ -663,9 +663,9 @@ public:
     BOOL TryStartStrike(s32 strikeValue);
     BOOL AdvanceWavePosition();
     BOOL AdvanceRevealUsedBlock(s32 funcArg);
-    BOOL AdvanceUsedBlock(s32 a);
-    BOOL AdvanceBumpUp(s32 a);
-    BOOL AdvanceFlying(s32 a);
+    BOOL AdvanceUsedBlock(s32 funcArgument);
+    BOOL AdvanceBumpUp(s32 funcArgument);
+    BOOL AdvanceFlying(s32 funcArgument);
     void AdvanceCurrentFunc(s32 funcArg);
     void SetCurrentFunc(FlyingBlockFn newFunc, s32 funcArg);
 
@@ -988,11 +988,11 @@ public:
     BOOL AdvanceFirstAnimation();
     BOOL DrawModel();
     BOOL TryInitModelAndAnimationByKind(s32 kind);
-    static void *operator new(unsigned long a) {
-        return func_0204c0d0(a);
+    static void *operator new(unsigned long size) {
+        return func_0204c0d0(size);
     }
-    static void operator delete(void *a) {
-        ::operator delete(a);
+    static void operator delete(void *memory) {
+        ::operator delete(memory);
     }
 
     /* 04 */ ModelRenderAnimation mModelAndAnimation;
@@ -1092,8 +1092,8 @@ public:
     static void *operator new(unsigned long size) {
         return Process::operator new(size);
     }
-    static void operator delete(void *p) {
-        Process::operator delete(p);
+    static void operator delete(void *memory) {
+        Process::operator delete(memory);
     }
     ValueGauge();
     virtual s32 TryInitOnCreate();

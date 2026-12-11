@@ -115,7 +115,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
-    virtual void ProcessExecuteResult(s32 a);
+    virtual void ProcessExecuteResult(s32 executeResult);
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     void NopStateHandler();

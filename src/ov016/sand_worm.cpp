@@ -134,7 +134,7 @@ BOOL SandWorm::StartHurtOrDefeat(s32 isProjectileHit) {
     return FALSE;
 }
 
-void SandWorm::ResolveEnemyContact(Collider *a, ReactiveObject *b) {}
+void SandWorm::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject) {}
 
 void SandWorm::DamageOrKnockBackPlayer(SlotPlayer *slotPlayer) {
     if (GetBlueShellSlideKind(slotPlayer) == 1) {

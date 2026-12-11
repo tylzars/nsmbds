@@ -48,24 +48,24 @@ static inline BOOL func_ov128_020c51b4_inlineB(TouchRecord *touchRecord) {
 
 static inline BOOL func_ov128_020c51b4_inline2(LaneBridgeScene *scene, PlaneVector *firstPoint,
                                                PlaneVector *secondPoint) {
-    PlaneVector v1;
-    v1.mX = firstPoint->mX;
-    v1.mY = firstPoint->mY;
-    PlaneVector v2;
-    v2.mX = secondPoint->mX;
-    v2.mY = secondPoint->mY;
-    return scene->DoesLineTouchInk(&v1, &v2) == 0;
+    PlaneVector firstPointCopy;
+    firstPointCopy.mX = firstPoint->mX;
+    firstPointCopy.mY = firstPoint->mY;
+    PlaneVector secondPointCopy;
+    secondPointCopy.mX = secondPoint->mX;
+    secondPointCopy.mY = secondPoint->mY;
+    return scene->DoesLineTouchInk(&firstPointCopy, &secondPointCopy) == 0;
 }
 
 static inline BOOL func_ov128_020c51b4_inline3(LaneBridgeScene *scene, PlaneVector *firstPoint,
                                                PlaneVector *secondPoint) {
-    PlaneVector v1;
-    v1.mX = firstPoint->mX;
-    v1.mY = firstPoint->mY;
-    PlaneVector v2;
-    v2.mX = secondPoint->mX;
-    v2.mY = secondPoint->mY;
-    return scene->DoesLineTouchInk(&v1, &v2) == 1;
+    PlaneVector firstPointCopy;
+    firstPointCopy.mX = firstPoint->mX;
+    firstPointCopy.mY = firstPoint->mY;
+    PlaneVector secondPointCopy;
+    secondPointCopy.mX = secondPoint->mX;
+    secondPointCopy.mY = secondPoint->mY;
+    return scene->DoesLineTouchInk(&firstPointCopy, &secondPointCopy) == 1;
 }
 
 s32 gLaneBridgeSceneArchiveSlots[2] = {34, 47};
@@ -332,7 +332,7 @@ s32 LaneBridgeScene::AdvanceOnExecute() {
 }
 
 s32 LaneBridgeScene::DrawObject() {
-    FigureShownFrameLimits c;
+    FigureShownFrameLimits shownFrameLimits;
     DrawTally(224, 20, 1);
     if (mState == LANE_BRIDGE_STATE_RESULT_TIMER && mResultTimer == 0) {
         gMainDispcntFlags &= ~1;
@@ -342,8 +342,8 @@ s32 LaneBridgeScene::DrawObject() {
             for (s32 laneIndex = 0; laneIndex < 4; laneIndex++) {
                 if (mCorrectLanes[laneIndex] != 0) {
                     mCorrectFigureShownFrames[laneIndex]++;
-                    c = figureShownFrameLimits;
-                    if (mCorrectFigureShownFrames[laneIndex] >= c.mShownFrameLimits[laneIndex]) {
+                    shownFrameLimits = figureShownFrameLimits;
+                    if (mCorrectFigureShownFrames[laneIndex] >= shownFrameLimits.mShownFrameLimits[laneIndex]) {
                         mCorrectFigureShownFrames[laneIndex] = 0;
                         mCorrectFigureFrameIndex[laneIndex]++;
                         if (mCorrectFigureFrameIndex[laneIndex] >= 14) {
@@ -372,7 +372,7 @@ s32 LaneBridgeScene::DrawObject() {
 }
 
 void LaneBridgeScene::DrawLanesAndTokens() {
-    WrongFigureFrameOrder c;
+    WrongFigureFrameOrder wrongFrameOrder;
     WrongFigureFrameOrder wrongFigureFrameOrder = gWrongFigureFrameOrder;
     for (s32 laneIndex = 0; laneIndex < 4; laneIndex++) {
         if (mCorrectLanes[laneIndex] != 0) {
@@ -410,9 +410,10 @@ void LaneBridgeScene::DrawLanesAndTokens() {
                     mWrongFigureFrameIndex[laneIndex]++;
                 }
             }
-            c = wrongFigureFrameOrder;
-            DrawEntriesOnBoth(gWrongFigureOamEntriesByImage[c.mImageIndices[mWrongFigureFrameIndex[laneIndex]]],
-                              laneIndex * 64 + 32, 184, -1, 0);
+            wrongFrameOrder = wrongFigureFrameOrder;
+            DrawEntriesOnBoth(
+                gWrongFigureOamEntriesByImage[wrongFrameOrder.mImageIndices[mWrongFigureFrameIndex[laneIndex]]],
+                laneIndex * 64 + 32, 184, -1, 0);
         }
     }
     for (s32 tokenIndex = 0; tokenIndex < mTokenCount; tokenIndex++) {
@@ -608,12 +609,12 @@ void LaneBridgeScene::ShuffleLanesAndResetTokens() {
         u8 newLaneUsed[4];
         u8 previousLaneUsed[4];
         s32 repeatShuffle = 1;
-        s32 f;
-        for (f = 0; f < 4; f++) {
-            previousLaneUsed[f] = 0;
+        s32 loopIndex;
+        for (loopIndex = 0; loopIndex < 4; loopIndex++) {
+            previousLaneUsed[loopIndex] = 0;
         }
-        for (f = 0; f < mTokenCount; f++) {
-            previousLaneUsed[mTokenLanes[f]] = 1;
+        for (loopIndex = 0; loopIndex < mTokenCount; loopIndex++) {
+            previousLaneUsed[mTokenLanes[loopIndex]] = 1;
         }
         do {
             for (s32 laneIndex = 0; laneIndex < 4; laneIndex++) {

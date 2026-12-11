@@ -17,7 +17,7 @@ class LivePool;
 class LiveItem {
 public:
     LiveItem() {}
-    virtual void StartFromRecord(LiveItemStartRecord *a) = 0;
+    virtual void StartFromRecord(LiveItemStartRecord *record) = 0;
     virtual void UpdateLiveItem() = 0;
     virtual void DrawLiveItem() = 0;
     void RemoveFromOwnerList();

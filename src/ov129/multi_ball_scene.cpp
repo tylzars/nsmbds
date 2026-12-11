@@ -1446,7 +1446,7 @@ void MultiBallScene::RefreshRanks() {
 
 s32 MultiBallScene::DrawObject() {
     s32 localPlayerIndex;
-    s32 f;
+    s32 ownParticipantIndex;
     mRankRows.DrawRows();
     mPieceCycleFrames++;
     if (mPieceCycleFrames >= 32) {
@@ -1461,18 +1461,23 @@ s32 MultiBallScene::DrawObject() {
             DrawEntriesOnLower(gOwnRankEntries[mRankByPlayer[gOwnParticipantIndex]], 32, 32, -1, 0);
         }
     }
-    f = gOwnParticipantIndex;
-    if (mPlayers[f] != NULL) {
+    ownParticipantIndex = gOwnParticipantIndex;
+    if (mPlayers[ownParticipantIndex] != NULL) {
         if ((mMarkerCycleFrames >= 30 && mState == MULTI_BALL_SCENE_STATE_COUNTDOWN) ||
             mState == MULTI_BALL_SCENE_STATE_FRAMES_REMAINING) {
             MultiBall *ballPtr = mPlayers[gOwnParticipantIndex];
-            DrawEntryByIndex(f, (ballPtr->mPos.mX - mScrollPosByPlayer[f].mX) >> 12,
-                             ((ballPtr->mPos.mY + ballPtr->mRadius - mScrollPosByPlayer[f].mY) >> 12) - 248, -1, -1);
-            DrawEntriesOnBoth(
-                gMultiBallEntryLists[f], (mPlayers[f]->mPos.mX - mScrollPosByPlayer[gOwnParticipantIndex].mX) >> 12,
-                ((mPlayers[f]->mPos.mY + mPlayers[f]->mRadius - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12) -
-                    256,
-                -1, 0);
+            DrawEntryByIndex(
+                ownParticipantIndex, (ballPtr->mPos.mX - mScrollPosByPlayer[ownParticipantIndex].mX) >> 12,
+                ((ballPtr->mPos.mY + ballPtr->mRadius - mScrollPosByPlayer[ownParticipantIndex].mY) >> 12) - 248, -1,
+                -1);
+            DrawEntriesOnBoth(gMultiBallEntryLists[ownParticipantIndex],
+                              (mPlayers[ownParticipantIndex]->mPos.mX - mScrollPosByPlayer[gOwnParticipantIndex].mX) >>
+                                  12,
+                              ((mPlayers[ownParticipantIndex]->mPos.mY + mPlayers[ownParticipantIndex]->mRadius -
+                                mScrollPosByPlayer[gOwnParticipantIndex].mY) >>
+                               12) -
+                                  256,
+                              -1, 0);
         }
         DrawEntriesOnBoth(
             gEntryListPair.mFirstEntries, 240,
@@ -1512,25 +1517,27 @@ s32 MultiBallScene::DrawObject() {
     for (s32 i = 0; i < 128; i++) {
         if (mPieceActive[i] == TRUE) {
             localPlayerIndex = gOwnParticipantIndex;
-            f = mPiecePos[i].mY;
-            if (f >= mScrollPosByPlayer[gOwnParticipantIndex].mY - 0x20000) {
-                if (f < mScrollPosByPlayer[localPlayerIndex].mY + 0x1a0000 + (GetScreenGap() << 12)) {
+            ownParticipantIndex = mPiecePos[i].mY;
+            if (ownParticipantIndex >= mScrollPosByPlayer[gOwnParticipantIndex].mY - 0x20000) {
+                if (ownParticipantIndex < mScrollPosByPlayer[localPlayerIndex].mY + 0x1a0000 + (GetScreenGap() << 12)) {
                     if (mPieceKind[i] == 1) {
                         s32 imageIndex = (mPieceCycleFrames / 4) & 7;
                         if (mPieceTouched[i] == TRUE) {
                             imageIndex += 8;
                         }
-                        DrawEntriesOnBoth(gKind1PieceCycleEntries[imageIndex],
-                                          (mPiecePos[i].mX - mScrollPosByPlayer[gOwnParticipantIndex].mX) >> 12,
-                                          ((f - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12) - 272, -1, -1);
+                        DrawEntriesOnBoth(
+                            gKind1PieceCycleEntries[imageIndex],
+                            (mPiecePos[i].mX - mScrollPosByPlayer[gOwnParticipantIndex].mX) >> 12,
+                            ((ownParticipantIndex - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12) - 272, -1, -1);
                     } else if (mPieceKind[i] == 2) {
-                        mPieceSequences[i].DrawImage((mPiecePos[i].mX - mScrollPosByPlayer[gOwnParticipantIndex].mX) >>
-                                                         12,
-                                                     ((f - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12) - 272);
+                        mPieceSequences[i].DrawImage(
+                            (mPiecePos[i].mX - mScrollPosByPlayer[gOwnParticipantIndex].mX) >> 12,
+                            ((ownParticipantIndex - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12) - 272);
                     } else {
-                        DrawEntriesOnBoth(gMultiPieceEntriesPointer,
-                                          (mPiecePos[i].mX - mScrollPosByPlayer[gOwnParticipantIndex].mX) >> 12,
-                                          ((f - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12) - 272, -1, 2);
+                        DrawEntriesOnBoth(
+                            gMultiPieceEntriesPointer,
+                            (mPiecePos[i].mX - mScrollPosByPlayer[gOwnParticipantIndex].mX) >> 12,
+                            ((ownParticipantIndex - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12) - 272, -1, 2);
                     }
                 }
             }
@@ -1539,22 +1546,26 @@ s32 MultiBallScene::DrawObject() {
     for (s32 i = 0; i < 128; i++) {
         if (mDecorActive[i] == TRUE) {
             localPlayerIndex = gOwnParticipantIndex;
-            f = mDecorPos[i].mY;
-            if (f >= mScrollPosByPlayer[gOwnParticipantIndex].mY - 0x40000) {
-                if (f < mScrollPosByPlayer[localPlayerIndex].mY + 0x1c0000 + (GetScreenGap() << 12)) {
+            ownParticipantIndex = mDecorPos[i].mY;
+            if (ownParticipantIndex >= mScrollPosByPlayer[gOwnParticipantIndex].mY - 0x40000) {
+                if (ownParticipantIndex < mScrollPosByPlayer[localPlayerIndex].mY + 0x1c0000 + (GetScreenGap() << 12)) {
                     switch (mDecorKind[i]) {
                         case 0:
                         case 1:
                         case 2:
-                            DrawEntriesOnBoth(gDecorKind0To2Image,
-                                              (mDecorPos[i].mX - mScrollPosByPlayer[gOwnParticipantIndex].mX) >> 12,
-                                              ((f - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12) - 272, -1, 1);
+                            DrawEntriesOnBoth(
+                                gDecorKind0To2Image,
+                                (mDecorPos[i].mX - mScrollPosByPlayer[gOwnParticipantIndex].mX) >> 12,
+                                ((ownParticipantIndex - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12) - 272, -1,
+                                1);
                             break;
                         case MULTI_BALL_SCENE_DECOR_KIND_BY_SIDE: {
                             s32 decorColumn = mDecorPos[i].mX;
-                            DrawEntriesOnBoth(gMultiBallDecorEntryTable[decorColumn < 0x80000 ? 1 : 0],
-                                              (decorColumn - mScrollPosByPlayer[gOwnParticipantIndex].mX) >> 12,
-                                              ((f - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12) - 272, -1, 1);
+                            DrawEntriesOnBoth(
+                                gMultiBallDecorEntryTable[decorColumn < 0x80000 ? 1 : 0],
+                                (decorColumn - mScrollPosByPlayer[gOwnParticipantIndex].mX) >> 12,
+                                ((ownParticipantIndex - mScrollPosByPlayer[gOwnParticipantIndex].mY) >> 12) - 272, -1,
+                                1);
                             break;
                         }
                     }
@@ -2004,8 +2015,8 @@ void MultiBallScene::ResolvePlayerContacts() {
             }
         }
     }
-    s32 b = 0;
-    s32 c = 0;
+    s32 firstVelocityZero = 0;
+    s32 secondVelocityZero = 0;
     s32 offsetScale = 0x800;
     s32 collisionCooldown = 10;
     for (s32 i = 0; i < 4; i++) {
@@ -2032,15 +2043,15 @@ void MultiBallScene::ResolvePlayerContacts() {
                                 s32 firstSpeed = ComputeLength(firstVelocity);
                                 s32 secondSpeed = ComputeLength(secondVelocity);
                                 if (firstVelocity.TryNormalize() == 0) {
-                                    firstVelocity.mX = b;
-                                    firstVelocity.mY = b;
+                                    firstVelocity.mX = firstVelocityZero;
+                                    firstVelocity.mY = firstVelocityZero;
                                 } else {
                                     firstVelocity.MultiplyInPlace(FX_Div(firstReachSquared, secondReachSquared));
                                     firstVelocity.MultiplyInPlace(firstSpeed);
                                 }
                                 if (secondVelocity.TryNormalize() == 0) {
-                                    secondVelocity.mX = c;
-                                    secondVelocity.mY = c;
+                                    secondVelocity.mX = secondVelocityZero;
+                                    secondVelocity.mY = secondVelocityZero;
                                 } else {
                                     secondVelocity.MultiplyInPlace(FX_Div(secondReachSquared, firstReachSquared));
                                     secondVelocity.MultiplyInPlace(secondSpeed);

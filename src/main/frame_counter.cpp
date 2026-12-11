@@ -44,7 +44,7 @@ BOOL FrameCounter::IsAtEnd() {
     return mFramePosition >= (s32) (mFrameCountAndClampBits & 0x3fffffff) - 1;
 }
 
-BOOL FrameCounter::DoesStepPassFrame(s32 a) {
+BOOL FrameCounter::DoesStepPassFrame(s32 frameValue) {
     u32 countAndClampBits;
     s32 frameFixed;
     u32 clampBits;
@@ -54,41 +54,41 @@ BOOL FrameCounter::DoesStepPassFrame(s32 a) {
 
     countAndClampBits = mFrameCountAndClampBits;
     position = mFramePosition;
-    frameFixed = a << 12;
-    a = position + mSpeedPerCall;
+    frameFixed = frameValue << 12;
+    frameValue = position + mSpeedPerCall;
     frameCountFixed = countAndClampBits & 0x3fffffff;
     clampBits = countAndClampBits & 0xc0000000;
     if (clampBits == 0) {
-        if (a < 0) {
-            wrappedPosition = (a + frameCountFixed) % frameCountFixed;
+        if (frameValue < 0) {
+            wrappedPosition = (frameValue + frameCountFixed) % frameCountFixed;
             if ((frameFixed >= 0 && frameFixed < position) ||
                 (wrappedPosition <= frameFixed && frameFixed < frameCountFixed)) {
                 return TRUE;
             }
-        } else if (a >= frameCountFixed) {
-            wrappedPosition = a % frameCountFixed;
+        } else if (frameValue >= frameCountFixed) {
+            wrappedPosition = frameValue % frameCountFixed;
             if ((position <= frameFixed && frameFixed < frameCountFixed) || frameFixed < wrappedPosition) {
                 return TRUE;
             }
-        } else if (position <= a) {
-            if (position <= frameFixed && frameFixed < a) {
+        } else if (position <= frameValue) {
+            if (position <= frameFixed && frameFixed < frameValue) {
                 return TRUE;
             }
-        } else if (a <= frameFixed && frameFixed < position) {
+        } else if (frameValue <= frameFixed && frameFixed < position) {
             return TRUE;
         }
     } else {
-        if (a < 0) {
-            a = 0;
+        if (frameValue < 0) {
+            frameValue = 0;
         }
-        if (a >= frameCountFixed) {
-            a = frameCountFixed - 1;
+        if (frameValue >= frameCountFixed) {
+            frameValue = frameCountFixed - 1;
         }
-        if (position <= a) {
-            if (frameFixed >= position && frameFixed < a) {
+        if (position <= frameValue) {
+            if (frameFixed >= position && frameFixed < frameValue) {
                 return TRUE;
             }
-        } else if (frameFixed >= a && frameFixed < position) {
+        } else if (frameFixed >= frameValue && frameFixed < position) {
             return TRUE;
         }
     }

@@ -137,7 +137,7 @@ OamRecord *AddOamEntryWithScaleAndAngle(s32 listIndex, void *entries, s32 anchor
                                         s32 lowerField, s32 scale, u16 angle) {
     OamSourceEntry *v1 = (OamSourceEntry *) entries;
     OamSourceEntry *o = (OamSourceEntry *) entries;
-    s32 v7;
+    s32 oamWidth;
     OamRecord *record;
     s32 column;
     s32 row;
@@ -170,40 +170,40 @@ OamRecord *AddOamEntryWithScaleAndAngle(s32 listIndex, void *entries, s32 anchor
         column -= 512;
     }
     row = v1->mYSigned;
-    v7 = GetOamWidth((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
+    oamWidth = GetOamWidth((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
     oamHeight = GetOamHeight((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
     if (angle != 0) {
         s32 evenEntry = data_02080304[((u16) (s16) angle >> 4) * 2];
         s32 oddEntry = data_02080304[((u16) (s16) angle >> 4) * 2 + 1];
         s32 centerRow = row + (oamHeight >> 1);
-        s32 centerColumn = column + (v7 >> 1);
+        s32 centerColumn = column + (oamWidth >> 1);
         s32 rotatedColumn = centerColumn * oddEntry - centerRow * evenEntry;
         s32 rotatedRow = centerRow * oddEntry + centerColumn * evenEntry;
-        column = (rotatedColumn >> 12) - (v7 >> 1);
+        column = (rotatedColumn >> 12) - (oamWidth >> 1);
         row = (rotatedRow >> 12) - (oamHeight >> 1);
     }
     if (scale != 0x1000 || angle != 0) {
         if (((v1->mUnk_00 << 22) >> 30) != 1) {
-            column -= v7 >> 1;
+            column -= oamWidth >> 1;
             row -= oamHeight >> 1;
-            v7 <<= 1;
+            oamWidth <<= 1;
             oamHeight <<= 1;
         }
     }
     column += anchorColumn;
     row += anchorRow;
     if (angle != 0) {
-        if (v7 < oamHeight) {
-            v7 = oamHeight;
+        if (oamWidth < oamHeight) {
+            oamWidth = oamHeight;
         }
-        if (column + v7 < 0 || column > 256) {
+        if (column + oamWidth < 0 || column > 256) {
             return NULL;
         }
-        if (row + v7 < 0 || row > 192) {
+        if (row + oamWidth < 0 || row > 192) {
             return NULL;
         }
     } else {
-        if (column + v7 < 0 || column > 256) {
+        if (column + oamWidth < 0 || column > 256) {
             return NULL;
         }
         if (row + oamHeight < 0 || row > 192) {

@@ -13,7 +13,7 @@ s32 LoadFilesAndSetMatTexParams(void) {
     NNSG3dResMdlSet *modelSet;
     NNSG3dResMdl *model;
     NNSG3dResMatData *material;
-    NNSG3dResMat *a;
+    NNSG3dResMat *materialTableCopy;
     u32 i;
     NNSG3dResDictEntryHeader *entryHeader;
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52c06dc, 1));
@@ -34,8 +34,8 @@ s32 LoadFilesAndSetMatTexParams(void) {
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52a06d9, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry)->mUnk_04);
-    a = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
-    materialTable = a;
+    materialTableCopy = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+    materialTable = materialTableCopy;
     entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &materialTable->mDict, materialTable->mDict.mOfsEntry);
     material = PTR_AT(NNSG3dResMatData, materialTable, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * 1));
     SetMatTexPlttBase(2, material->mTexPlttBase);
@@ -62,13 +62,14 @@ s32 LoadFilesAndSetMatTexParams(void) {
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52b06da, 1));
     model = PTR_AT(NNSG3dResMdl, modelSet,
                    PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry)->mUnk_04);
-    a = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
-    for (i = 0; i < a->mDict.mNumEntry; i++) {
-        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &a->mDict, a->mDict.mOfsEntry);
-        material = PTR_AT(NNSG3dResMatData, a, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
+    materialTableCopy = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+    for (i = 0; i < materialTableCopy->mDict.mNumEntry; i++) {
+        entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &materialTableCopy->mDict, materialTableCopy->mDict.mOfsEntry);
+        material =
+            PTR_AT(NNSG3dResMatData, materialTableCopy, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * i));
         SetMatTexImageParam(i + 6, material->mTexImageParam);
     }
-    materialTable = a;
+    materialTable = materialTableCopy;
 
     entryHeader = PTR_AT(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
     model = PTR_AT(NNSG3dResMdl, modelSet, *PTR_AT(u32, entryHeader->mData, entryHeader->mSizeUnit * 1));

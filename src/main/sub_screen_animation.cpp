@@ -47,8 +47,8 @@ OamSourceEntry *gSubScreenEntryLists[7] = {gSecondPartEntries,       &gTargetEnt
                                            gFirstPartEntries,        &gFirstMarkerEntry, &gSecondMarkerFirstEntry,
                                            &gSecondMarkerSecondEntry};
 
-void SetSecondLayoutSet(Unk02055978 *a, LayoutFile *layoutFile, void *rectTable) {
-    gLayoutBncdFiles[1] = a;
+void SetSecondLayoutSet(Unk02055978 *layoutBncdFile, LayoutFile *layoutFile, void *rectTable) {
+    gLayoutBncdFiles[1] = layoutBncdFile;
     gLayoutFiles[1] = layoutFile;
     gRectTables[1] = (RectTable *) rectTable;
 }
@@ -63,8 +63,8 @@ void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternat
     LayoutOamRecord *alternateRecord;
     s32 recordCount;
     Unk02055978 *layoutBncdFile;
-    s32 z1;
-    s32 z2;
+    s32 mainListRecordIndex;
+    s32 subListRecordIndex;
     s32 centerShift;
     s32 x;
     s32 y;
@@ -127,8 +127,8 @@ void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternat
     if (recordCount <= 0) {
         return;
     }
-    z1 = 0;
-    z2 = 0;
+    mainListRecordIndex = 0;
+    subListRecordIndex = 0;
     do {
         oamSourceEntry.mUnk_00 = sourceRecord->mUnk_00;
         oamSourceEntry.mUnk_04 = sourceRecord->mUnk_04;
@@ -138,10 +138,11 @@ void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternat
             oamSourceEntry.mUnk_04 = oamSourceEntry.mUnk_04 & ~0x3ff | alternateRecord->mUnk_08 & 0x3ff;
         }
         if (useSubScreen == 0) {
-            AddMainOamEntriesWithScale(&oamSourceEntry, x, y, flags, addend, z1, scale, angle, &rotationCenter, 1);
+            AddMainOamEntriesWithScale(&oamSourceEntry, x, y, flags, addend, mainListRecordIndex, scale, angle,
+                                       &rotationCenter, 1);
         } else {
-            AddSubOamEntriesWithScale(&oamSourceEntry, x, y, flags, addend, z2, (s32 *) scale, angle, &rotationCenter,
-                                      1);
+            AddSubOamEntriesWithScale(&oamSourceEntry, x, y, flags, addend, subListRecordIndex, (s32 *) scale, angle,
+                                      &rotationCenter, 1);
         }
         sourceRecord++;
         alternateRecord++;

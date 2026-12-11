@@ -320,25 +320,25 @@ void TileContact::SetBoundsFromPointers(Vector *position, Vector *velocity, s8 *
     mOwnerSlot = *mOwnerSlotPtr;
 }
 
-BOOL TryGetTopBounds(void *a, Vector *out) {
-    TileContact *t = (TileContact *) a;
-    const TileBoundsRecord *topBounds = t->mTopBounds;
+BOOL TryGetTopBounds(void *tileContactPtr, Vector *out) {
+    TileContact *tileContact = (TileContact *) tileContactPtr;
+    const TileBoundsRecord *topBounds = tileContact->mTopBounds;
     if (topBounds != NULL) {
         switch (topBounds->mFlags & 1) {
             case 0:
                 out->x = topBounds->mFirst;
-                out->y = t->mTopBounds->mFirst;
-                out->z = t->mTopBounds->mSecond;
+                out->y = tileContact->mTopBounds->mFirst;
+                out->z = tileContact->mTopBounds->mSecond;
                 break;
             case 1:
                 if (topBounds->mFirst < topBounds->mSecond) {
                     out->x = topBounds->mFirst;
-                    out->y = t->mTopBounds->mSecond;
+                    out->y = tileContact->mTopBounds->mSecond;
                 } else {
                     out->x = topBounds->mSecond;
-                    out->y = t->mTopBounds->mFirst;
+                    out->y = tileContact->mTopBounds->mFirst;
                 }
-                out->z = t->mTopBounds->mThirdValues[0];
+                out->z = tileContact->mTopBounds->mThirdValues[0];
                 break;
         }
         return TRUE;
@@ -481,12 +481,12 @@ BOOL TileContact::TryStoreBestTile(u32 tileValue) {
     return TRUE;
 }
 
-BOOL TrySetBestTileType(void *a, s32 tileType) {
-    TileContact *t = (TileContact *) a;
+BOOL TrySetBestTileType(void *tileContactPtr, s32 tileType) {
+    TileContact *tileContact = (TileContact *) tileContactPtr;
     u32 tileValue = (tileType << 12) & 0xf0ff;
-    t->mBestTileRank = gTileRankByKind[tileValue >> 12];
-    t->mBestTileValue = tileValue;
-    return t->mBestTileRank != 4;
+    tileContact->mBestTileRank = gTileRankByKind[tileValue >> 12];
+    tileContact->mBestTileValue = tileValue;
+    return tileContact->mBestTileRank != 4;
 }
 
 void TileContact::NopHandler() {}
@@ -522,50 +522,50 @@ void TileContact::ApplyLeftDrift() {
     }
 }
 
-u32 TileContact::RefreshContactFlags(u32 a) {
-    TileContact *t = this;
+u32 TileContact::RefreshContactFlags(u32 requestFlags) {
+    TileContact *thisContact = this;
     u32 contactBits;
     u32 probeFlags;
     gLastTileBlockRow = 0xffff;
     gLastTileBlockColumn = 0xffff;
-    t->mPrevUndersideTileRank = t->mUndersideTileRank;
-    t->mUndersideTileRank = 16;
+    thisContact->mPrevUndersideTileRank = thisContact->mUndersideTileRank;
+    thisContact->mUndersideTileRank = 16;
     contactBits = 0;
-    t->mUndersideTileValue = 0;
-    t->mDamageFlags &= ~2;
-    t->mAttachedTo[1] = NULL;
-    if (t->mUndersideBounds != NULL) {
-        probeFlags = t->mUndersideBounds->mFlags;
+    thisContact->mUndersideTileValue = 0;
+    thisContact->mDamageFlags &= ~2;
+    thisContact->mAttachedTo[1] = NULL;
+    if (thisContact->mUndersideBounds != NULL) {
+        probeFlags = thisContact->mUndersideBounds->mFlags;
         if (gIsTileProbeBitsMasked != 0) {
             probeFlags &= ~0x1800;
         }
-        if (a & 0x1f40) {
+        if (requestFlags & 0x1f40) {
             probeFlags |= 0x80000000;
         }
-        contactBits = t->SnapToUndersideSlope(probeFlags);
+        contactBits = thisContact->SnapToUndersideSlope(probeFlags);
         if (contactBits == 0) {
-            t->mUndersideSlopeIndex = 10;
+            thisContact->mUndersideSlopeIndex = 10;
             switch (probeFlags & 1) {
                 case 0:
-                    contactBits = t->ProbeTilePoint(t->mUndersideBounds, probeFlags);
+                    contactBits = thisContact->ProbeTilePoint(thisContact->mUndersideBounds, probeFlags);
                     break;
                 case 1:
-                    contactBits = t->ProbeTileSpan(t->mUndersideBounds, probeFlags);
+                    contactBits = thisContact->ProbeTileSpan(thisContact->mUndersideBounds, probeFlags);
                     break;
             }
             if (!(probeFlags & 0x200)) {
-                u32 undersideContacts = (t->*gFindUndersideContactsFunc)(probeFlags, 0);
+                u32 undersideContacts = (thisContact->*gFindUndersideContactsFunc)(probeFlags, 0);
                 if (undersideContacts != 0) {
                     contactBits = (contactBits & ~TILE_CONTACT_UNDERSIDE_MASK) | undersideContacts;
                 }
             }
         }
     }
-    if (t->mDamageFlags & 0x80) {
-        t->mDamageFlags &= ~0x82;
+    if (thisContact->mDamageFlags & 0x80) {
+        thisContact->mDamageFlags &= ~0x82;
     }
-    t->mContactFlags &= 0x7fef1fff;
-    t->mContactFlags |= contactBits;
+    thisContact->mContactFlags &= 0x7fef1fff;
+    thisContact->mContactFlags |= contactBits;
     return contactBits;
 }
 
@@ -590,7 +590,7 @@ u32 TileContact::ProbeTileSpan(const TileBoundsRecord *bounds, u32 flags) {
     u32 contactBits;
     s32 spanCursorX;
     s32 spanEndX;
-    s32 n2;
+    s32 probeCount;
     s32 first;
     s32 offsetY;
     s32 i;
@@ -606,11 +606,11 @@ u32 TileContact::ProbeTileSpan(const TileBoundsRecord *bounds, u32 flags) {
     }
     offsetY = bounds->mThirdValues[0];
     undersideHitCount = 0;
-    n2 = 0;
+    probeCount = 0;
     for (i = spanCursorX; i < spanEndX; i += 0x10000) {
         contactBits |= ProbeUndersideTile(i, offsetY, flags);
         if (contactBits & 0x100000) {
-            n2++;
+            probeCount++;
         }
         if (contactBits & TILE_CONTACT_UNDERSIDE_MASK) {
             undersideHitCount++;
@@ -618,7 +618,7 @@ u32 TileContact::ProbeTileSpan(const TileBoundsRecord *bounds, u32 flags) {
     }
     contactBits |= ProbeUndersideTile(spanEndX, offsetY, flags);
     if (contactBits & 0x100000) {
-        n2++;
+        probeCount++;
     }
     if (contactBits & TILE_CONTACT_UNDERSIDE_MASK) {
         undersideHitCount++;
@@ -635,12 +635,12 @@ u32 TileContact::ProbeTileSpan(const TileBoundsRecord *bounds, u32 flags) {
     for (; spanCursorX < spanEndX; spanCursorX += 0x10000) {
         contactBits |= ProbeUndersideBumpTile(spanCursorX, offsetY, flags, &strikeRecord);
         if (contactBits & 0x100000) {
-            n2++;
+            probeCount++;
         }
     }
     contactBits |= ProbeUndersideBumpTile(spanEndX, offsetY, flags, &strikeRecord);
     if (contactBits & 0x100000) {
-        n2++;
+        probeCount++;
     }
     if (strikeRecord.mStrikeTileBits != 0 && (strikeRecord.mStrikeTileBits & TILE_VALUE_STRIKE_BLOCK)) {
         ResolveTileStrike(strikeRecord.mStrikePosX, strikeRecord.mStrikePosY,
@@ -648,7 +648,7 @@ u32 TileContact::ProbeTileSpan(const TileBoundsRecord *bounds, u32 flags) {
                           GetOwnerGroup());
     }
     SnapBelowUndersideTile(contactBits, offsetY, flags);
-    if (undersideHitCount != n2) {
+    if (undersideHitCount != probeCount) {
         contactBits &= ~0x100000;
     }
     return contactBits;
@@ -700,14 +700,14 @@ u32 TileContact::ProbeUndersideTile(s32 offsetX, s32 offsetY, u32 flags) {
                 mDamageFlags |= 0x80;
             }
             if ((flags & 0x2000) && (tileValue & 0x1c0000) && (!(tileValue & 0x20000000) || mVelocity->y > 0)) {
-                s32 m = 1;
+                s32 tableKind = 1;
                 if (tileValue & TILE_VALUE_STRIKE_BLOCK) {
-                    m = 0;
+                    tableKind = 0;
                 }
                 if (tileValue & 0x80000) {
-                    m = 2;
+                    tableKind = 2;
                 }
-                WriteTileAndBreakBlock(blockX, blockY, tileValue & 0xff, m, 2, mOwnerSlot, GetOwnerGroup());
+                WriteTileAndBreakBlock(blockX, blockY, tileValue & 0xff, tableKind, 2, mOwnerSlot, GetOwnerGroup());
                 if (GetOwnerGroup() == 1) {
                     AddGaugeValueClamped(mOwnerSlot, 10);
                 }
@@ -787,8 +787,8 @@ u32 TileContact::ProbeUndersideBumpTile(s32 offsetX, s32 offsetY, u32 flags, Und
                     contactBits |= 0x80002000;
                 }
             } else if (tileValue & 0x100000) {
-                BOOL w = func_ov000_020aa11c_inline(tileValue, flags);
-                if (w) {
+                BOOL isBlockFlagAllowed = func_ov000_020aa11c_inline(tileValue, flags);
+                if (isBlockFlagAllowed) {
                     if (ResolveTileStrike(blockX, blockY, tileValue & 0xff, 1, 2, 0, mOwnerSlot, GetOwnerGroup())) {
                         contactBits |= 0x80000000;
                     } else {
@@ -849,7 +849,7 @@ u32 TileContact::SnapToUndersideSlope(u32 flags) {
     s32 y;
     s32 probeY;
     u32 tileValue;
-    u16 c;
+    u16 tileColumn16;
     y = mPosition->y;
     probeY = -y;
     x = mPosition->x;
@@ -865,8 +865,8 @@ u32 TileContact::SnapToUndersideSlope(u32 flags) {
     }
 
     tileColumn = x >> 12;
-    c = (u16) tileColumn;
-    tileValue = GetTileValueAt(c, probeY >> 12);
+    tileColumn16 = (u16) tileColumn;
+    tileValue = GetTileValueAt(tileColumn16, probeY >> 12);
     if (tileValue & 0x400000) {
         s32 t;
         s32 slopeDepth;
@@ -907,7 +907,7 @@ u32 TileContact::ForceSnapToUndersideSlope(u32) {
     u32 tileValue;
     s32 tileColumn;
     s32 originalProbeY;
-    s32 a;
+    s32 tileColumn16;
     y = mPosition->y;
     probeY = -y;
     x = mPosition->x;
@@ -926,22 +926,22 @@ u32 TileContact::ForceSnapToUndersideSlope(u32) {
     originalProbeY = probeY;
     tileValue = GetTileValueAt((u16) tileColumn, probeY >> 12);
     if (tileValue & 0x400000) {
-        s32 t;
+        s32 depth;
         s32 slopeDepth;
         u32 i;
         if ((tileValue & 0x4000ff) == 0x40000a) {
             u32 nextTileValue;
             r = probeY + 0x1000 & -0x10000;
-            a = (u16) tileColumn;
-            nextTileValue = GetTileValueAt(a, r >> 12);
+            tileColumn16 = (u16) tileColumn;
+            nextTileValue = GetTileValueAt(tileColumn16, r >> 12);
             if (nextTileValue & 0x400000) {
                 tileValue = nextTileValue;
                 probeY = r;
             }
         }
         i = tileValue & 0xff;
-        t = (s64) gForcedUndersideProfiles[i].mDepthSlope * (x & 0xffff) + 0x800 >> 12;
-        slopeDepth = gForcedUndersideProfiles[i].mLeftDepth + (t = t);
+        depth = (s64) gForcedUndersideProfiles[i].mDepthSlope * (x & 0xffff) + 0x800 >> 12;
+        slopeDepth = gForcedUndersideProfiles[i].mLeftDepth + (depth = depth);
         mPosition->y = y + (originalProbeY - ((probeY & -0x10000) + slopeDepth + 1));
         mUndersideSlopeIndex = i;
         r = 0x4000;
@@ -1099,13 +1099,13 @@ u32 TileContact::RefreshPlayerSideContacts(SlotPlayer *player) {
     u32 flippedSide;
     s32 wallSide;
     s32 probeY;
-    s32 r;
-    s32 t;
+    s32 spanStart;
+    s32 spanEnd;
     s32 maxProbeY;
-    s32 s;
+    s32 probeOffset;
     u32 probeFlags;
     u32 solidBits;
-    u32 w;
+    u32 hitCount;
     u32 probeResult;
 
     z = 0;
@@ -1123,49 +1123,49 @@ u32 TileContact::RefreshPlayerSideContacts(SlotPlayer *player) {
     if (gIsTileProbeBitsMasked != 0) {
         probeFlags &= ~0x1800;
     }
-    t = sideBounds->mSecond;
-    if (sideBounds->mFirst < t) {
-        r = sideBounds->mFirst;
+    spanEnd = sideBounds->mSecond;
+    if (sideBounds->mFirst < spanEnd) {
+        spanStart = sideBounds->mFirst;
     } else {
-        r = t;
-        t = sideBounds->mFirst;
+        spanStart = spanEnd;
+        spanEnd = sideBounds->mFirst;
     }
     firstProbeX = mPosition->x + sideBounds->mThirdValues[0] - 0x1000;
     s32 yy = mPosition->y;
-    probeY = yy + r;
-    maxProbeY = yy + t;
-    w = 0;
+    probeY = yy + spanStart;
+    maxProbeY = yy + spanEnd;
+    hitCount = 0;
     firstProbeCount = 0;
     for (; probeY < maxProbeY; probeY += 0x10000) {
         if (GetSolidBitsAtPosition(firstProbeX, probeY)) {
             solidBits |= 1;
-            w++;
+            hitCount++;
         }
         firstProbeCount++;
     }
     if (GetSolidBitsAtPosition(firstProbeX, maxProbeY)) {
-        w++;
+        hitCount++;
         solidBits |= 1;
     }
-    if (firstProbeCount + 1 == w) {
+    if (firstProbeCount + 1 == hitCount) {
         solidBits |= 0x10;
     }
-    w = 0;
-    probeY = mPosition->y + r;
+    hitCount = 0;
+    probeY = mPosition->y + spanStart;
     secondProbeX = mPosition->x - sideBounds->mThirdValues[0];
     secondProbeCount = 0;
     for (; probeY < maxProbeY; probeY += 0x10000) {
         if (GetSolidBitsAtPosition(secondProbeX, probeY)) {
             solidBits |= 2;
-            w++;
+            hitCount++;
         }
         secondProbeCount++;
     }
     if (GetSolidBitsAtPosition(secondProbeX, maxProbeY)) {
-        w++;
+        hitCount++;
         solidBits |= 2;
     }
-    if (secondProbeCount + 1 == w) {
+    if (secondProbeCount + 1 == hitCount) {
         solidBits |= 0x20;
     }
     if (IsTinyPower(player->mPower)) {
@@ -1181,11 +1181,11 @@ u32 TileContact::RefreshPlayerSideContacts(SlotPlayer *player) {
         }
     }
     columnOffset = sideBounds->mThirdValues[0];
-    s = r;
+    probeOffset = spanStart;
     wallSide = 0;
     side = 0;
     i = 8;
-    w = 0;
+    hitCount = 0;
     sideProbeCount = 0;
     if (mPosDelta.mX < 0) {
         columnOffset = -0x1000 - columnOffset;
@@ -1195,23 +1195,23 @@ u32 TileContact::RefreshPlayerSideContacts(SlotPlayer *player) {
     } else if (mPosDelta.mX == 0) {
         wallSide = 2;
     }
-    if (r < t) {
+    if (spanStart < spanEnd) {
         do {
-            probeResult = ProbeSideTile(columnOffset, s, probeFlags, side, wallSide);
+            probeResult = ProbeSideTile(columnOffset, probeOffset, probeFlags, side, wallSide);
             sideContacts |= probeResult;
-            s += 0x10000;
+            probeOffset += 0x10000;
             sideProbeCount++;
             if (probeResult & 12) {
-                w++;
+                hitCount++;
             }
-        } while (s < t);
+        } while (probeOffset < spanEnd);
     }
-    probeResult = ProbeSideTile(columnOffset, t, probeFlags, side, wallSide);
+    probeResult = ProbeSideTile(columnOffset, spanEnd, probeFlags, side, wallSide);
     if (probeResult & 12) {
-        w++;
+        hitCount++;
     }
     sideContacts |= probeResult;
-    if (sideProbeCount + 1 == w) {
+    if (sideProbeCount + 1 == hitCount) {
         sideContacts |= 16 << side;
     }
     if (sideContacts & 0x10000000) {
@@ -1232,22 +1232,22 @@ u32 TileContact::RefreshPlayerSideContacts(SlotPlayer *player) {
     if (sideContacts != 0) {
         probeFlags |= 0x80000000;
     }
-    s = 0;
-    w = 0;
-    for (; r < t; r += 0x10000) {
-        probeResult = ProbeSideTile(mirroredColumnOffset, r, probeFlags, flippedSide, wallSide);
+    probeOffset = 0;
+    hitCount = 0;
+    for (; spanStart < spanEnd; spanStart += 0x10000) {
+        probeResult = ProbeSideTile(mirroredColumnOffset, spanStart, probeFlags, flippedSide, wallSide);
         mirroredSideContacts |= probeResult;
         if (probeResult & 12) {
-            s++;
+            probeOffset++;
         }
-        w++;
+        hitCount++;
     }
-    probeResult = ProbeSideTile(mirroredColumnOffset, t, probeFlags, flippedSide, wallSide);
+    probeResult = ProbeSideTile(mirroredColumnOffset, spanEnd, probeFlags, flippedSide, wallSide);
     mirroredSideContacts |= probeResult;
     if (probeResult & 12) {
-        s++;
+        probeOffset++;
     }
-    if (w + 1 == s) {
+    if (hitCount + 1 == probeOffset) {
         mirroredSideContacts |= 16 << flippedSide;
     }
     probeResult = (this->*gFindSideContactsFunc)(probeFlags, flippedSide, 0);
@@ -1393,26 +1393,26 @@ u32 TileContact::ProbeBodyCornerTiles(s32 rowTop, s32 rowBottom, s32 columnRight
 
 u32 TileContact::RefreshTopContactWithLine() {
     u32 contactBits;
-    TileContact *p = this;
+    TileContact *thisContact = this;
 
     contactBits = 0;
-    p->mDamageKind = -1;
+    thisContact->mDamageKind = -1;
     contactBits |= RefreshTopContactFlags(0);
-    if (p->mLineAttachment != NULL) {
-        if (p->mLineAttachment->TryFindLine(contactBits, 0, 0)) {
+    if (thisContact->mLineAttachment != NULL) {
+        if (thisContact->mLineAttachment->TryFindLine(contactBits, 0, 0)) {
             contactBits |= TILE_CONTACT_FLAG_LINE_FOUND;
-            p->mContactFlags |= TILE_CONTACT_FLAG_LINE_FOUND;
+            thisContact->mContactFlags |= TILE_CONTACT_FLAG_LINE_FOUND;
         }
     }
     return contactBits;
 }
 
 u32 TileContact::RefreshSideContactFlagsAndStorePrev(s32 *velocityPtr, u32 extraFlags) {
-    TileContact *p = this;
+    TileContact *thisContact = this;
 
     u32 result = 0;
     result |= RefreshSideContactFlags((u32 *) velocityPtr, extraFlags);
-    p->mPrevPos.mX = p->mPosition->x;
+    thisContact->mPrevPos.mX = thisContact->mPosition->x;
     return result;
 }
 
@@ -2114,12 +2114,12 @@ u32 TileContact::ProbePipeEntranceBelow(Vector *position) {
         return 1;
     }
     {
-        u16 g = k + (tileColumn & 0xfff0);
-        if ((u16) (posX + highX >> 12) < g) {
+        u16 blockColumn = k + (tileColumn & 0xfff0);
+        if ((u16) (posX + highX >> 12) < blockColumn) {
             if (tileValue == 0x01010010) {
-                position->x = (s16) g - 8 << 12;
+                position->x = (s16) blockColumn - 8 << 12;
             } else {
-                position->x = (s16) g - 16 << 12;
+                position->x = (s16) blockColumn - 16 << 12;
             }
             position->y = posY;
             position->z = posZ;
@@ -2188,12 +2188,12 @@ u32 TileContact::ProbePipeEntranceAbove(Vector *position) {
         return 0;
     }
     {
-        u16 g = k + (tileColumn & 0xfff0);
-        if ((u16) (posX + highX >> 12) < g) {
+        u16 blockColumn = k + (tileColumn & 0xfff0);
+        if ((u16) (posX + highX >> 12) < blockColumn) {
             if (tileValue == 0x01010012) {
-                position->x = (s16) g - 8 << 12;
+                position->x = (s16) blockColumn - 8 << 12;
             } else {
-                position->x = (s16) g - 16 << 12;
+                position->x = (s16) blockColumn - 16 << 12;
             }
             position->y = -(tileRow & 0xfff0) << 12;
             position->z = posZ;
@@ -2698,10 +2698,10 @@ void TileRunScan::CreateColumnPairRun() {
     u32 tileValue = mTileValue;
     u32 column = mCoordColumn;
     u16 row = mCoordRow;
-    u16 y3;
+    u16 firstRow;
     u32 pairSetOffset = (u8) ((tileValue & 0xc0) >> 5);
     u32 tileKind = tileValue & 0x1f;
-    u16 y2;
+    u16 scanRow;
     u32 firstTileValue;
     switch (tileKind) {
         case 1:
@@ -2722,24 +2722,24 @@ void TileRunScan::CreateColumnPairRun() {
     row += 16;
     tileValue = GetTileValueAt(column, row);
     firstTileValue = tileValue;
-    y2 = row;
+    scanRow = row;
     tileCount = 0;
     do {
         if (!(tileValue & 0x20)) {
             if (tileCount == 0) {
-                y3 = y2;
+                firstRow = scanRow;
             }
             tileCount++;
         }
-        y2 += 16;
-        tileValue = GetTileValueAt(column, y2);
+        scanRow += 16;
+        tileValue = GetTileValueAt(column, scanRow);
         tileKind = tileValue & 0x1f;
     } while ((tileValue & 0x1000000) && (tileKind == 4 || tileKind == 21 || tileKind == 2));
     if (tileCount == 0) {
         mKindAndSetIndex = 50;
         return;
     }
-    tileValue = GetTileValueAt(column, y2 - 16);
+    tileValue = GetTileValueAt(column, scanRow - 16);
     u32 direction = mDirection;
     u8 z = 0;
     if (direction == 2) {
@@ -2753,56 +2753,58 @@ void TileRunScan::CreateColumnPairRun() {
         }
     }
     if (z != 0) {
-        u32 a = firstTileValue & 0x1f;
-        if (a == 0 && (tileValue & 0x1f) == 2) {
+        u32 firstKind = firstTileValue & 0x1f;
+        if (firstKind == 0 && (tileValue & 0x1f) == 2) {
             if (direction == 2) {
                 mKindAndSetIndex = 15;
             } else {
                 mKindAndSetIndex = 16;
             }
         } else {
-            if (a == 0) {
+            if (firstKind == 0) {
                 mKindAndSetIndex = 13;
             }
             if ((tileValue & 0x1f) == 2) {
                 mKindAndSetIndex = 14;
-                row = y3;
+                row = firstRow;
             }
         }
     } else {
-        u32 a = GetTileValueAt(column, y3) & 0x1f;
-        u32 b = GetTileValueAt(column, (u16) (y3 + tileCount * 16 - 16)) & 0x1f;
-        if (a == 0 && b == 2) {
+        u32 firstKind = GetTileValueAt(column, firstRow) & 0x1f;
+        u32 lastKind = GetTileValueAt(column, (u16) (firstRow + tileCount * 16 - 16)) & 0x1f;
+        if (firstKind == 0 && lastKind == 2) {
             mKindAndSetIndex = 3;
-        } else if (a == 19 && b == 23) {
+        } else if (firstKind == 19 && lastKind == 23) {
             mKindAndSetIndex = 2;
-            tileValue = GetTileValueAt(column, (u16) (y3 - 16));
+            tileValue = GetTileValueAt(column, (u16) (firstRow - 16));
             if ((tileValue & 0x1000000) && tileValue == 4) {
-                gTileMapView->WriteTileValueFromTable(column, y3 - 16, gTilePairValues[pairSetOffset + 6], 0);
-                gTileMapView->WriteTileValueFromTable(column + 16, y3 - 16, gTilePairValues[pairSetOffset + 7], 0);
+                gTileMapView->WriteTileValueFromTable(column, firstRow - 16, gTilePairValues[pairSetOffset + 6], 0);
+                gTileMapView->WriteTileValueFromTable(column + 16, firstRow - 16, gTilePairValues[pairSetOffset + 7],
+                                                      0);
             }
-            y3 += tileCount * 16;
-            tileValue = GetTileValueAt(column, y3);
+            firstRow += tileCount * 16;
+            tileValue = GetTileValueAt(column, firstRow);
             if ((tileValue & 0x1000000) && (tileValue & 0x1f) == 4) {
-                gTileMapView->WriteTileValueFromTable(column, y3, gTilePairValues[pairSetOffset], 0);
-                gTileMapView->WriteTileValueFromTable(column + 16, y3, gTilePairValues[pairSetOffset + 1], 0);
+                gTileMapView->WriteTileValueFromTable(column, firstRow, gTilePairValues[pairSetOffset], 0);
+                gTileMapView->WriteTileValueFromTable(column + 16, firstRow, gTilePairValues[pairSetOffset + 1], 0);
             }
-        } else if (b == 2) {
+        } else if (lastKind == 2) {
             mKindAndSetIndex = 1;
-            row = y3;
-            tileValue = GetTileValueAt(column, (u16) (y3 - 16));
+            row = firstRow;
+            tileValue = GetTileValueAt(column, (u16) (firstRow - 16));
             if ((tileValue & 0x1000000) && (tileValue & 0x1f) == 4) {
-                gTileMapView->WriteTileValueFromTable(column, y3 - 16, gTilePairValues[pairSetOffset + 6], 0);
-                gTileMapView->WriteTileValueFromTable(column + 16, y3 - 16, gTilePairValues[pairSetOffset + 7], 0);
+                gTileMapView->WriteTileValueFromTable(column, firstRow - 16, gTilePairValues[pairSetOffset + 6], 0);
+                gTileMapView->WriteTileValueFromTable(column + 16, firstRow - 16, gTilePairValues[pairSetOffset + 7],
+                                                      0);
             }
-        } else if (a == 0) {
-            row = y3;
-            y3 += tileCount * 16;
+        } else if (firstKind == 0) {
+            row = firstRow;
+            firstRow += tileCount * 16;
             mKindAndSetIndex = 0;
-            tileValue = GetTileValueAt(column, y3);
+            tileValue = GetTileValueAt(column, firstRow);
             if ((tileValue & 0x1000000) && (tileValue & 0x1f) == 4) {
-                gTileMapView->WriteTileValueFromTable(column, y3, gTilePairValues[pairSetOffset], 0);
-                gTileMapView->WriteTileValueFromTable(column + 16, y3, gTilePairValues[pairSetOffset + 1], 0);
+                gTileMapView->WriteTileValueFromTable(column, firstRow, gTilePairValues[pairSetOffset], 0);
+                gTileMapView->WriteTileValueFromTable(column + 16, firstRow, gTilePairValues[pairSetOffset + 1], 0);
             }
         }
         StartSoundAtCoord();
@@ -2854,26 +2856,26 @@ void TileRunScan::CreateRowPairRun() {
     }
     column += 16;
     tileValue = GetTileValueAt(column, row);
-    u16 x2 = column;
+    u16 scanColumn = column;
     u16 firstColumn;
     u32 firstTileKind = tileValue & 0x1f;
     tileCount = 0;
     do {
         if (!(tileValue & 0x20)) {
             if (tileCount == 0) {
-                firstColumn = x2;
+                firstColumn = scanColumn;
             }
             tileCount++;
         }
-        x2 += 16;
-        tileValue = GetTileValueAt(x2, row);
+        scanColumn += 16;
+        tileValue = GetTileValueAt(scanColumn, row);
         tileKind = tileValue & 0x1f;
     } while ((tileValue & 0x1000000) && (tileKind == 8 || tileKind == 10 || tileKind == 12));
     if (tileCount == 0) {
         mKindAndSetIndex = 50;
         return;
     }
-    u32 lastTileKind = GetTileValueAt((u16) (x2 - 16), row) & 0x1f;
+    u32 lastTileKind = GetTileValueAt((u16) (scanColumn - 16), row) & 0x1f;
     if (firstTileKind == 8 && lastTileKind == 10) {
         if (mDirection == 1) {
             mKindAndSetIndex = 23;
@@ -2926,24 +2928,24 @@ void TileRunScan::CreateColumnRun() {
     row += 16;
     tileValue = GetTileValueAt(column, row);
     firstTileValue = tileValue;
-    u16 y2 = row;
+    u16 scanRow = row;
     tileCount = 0;
     do {
         if (!(tileValue & 0x20)) {
             if (tileCount == 0) {
-                firstRow = y2;
+                firstRow = scanRow;
             }
             tileCount++;
         }
-        y2 += 16;
-        tileValue = GetTileValueAt(column, y2);
+        scanRow += 16;
+        tileValue = GetTileValueAt(column, scanRow);
         tileKind = tileValue & 0x1f;
     } while ((tileValue & 0x1000000) && (tileKind == 18 || tileKind == 25 || tileKind == 28));
     if (tileCount == 0) {
         mKindAndSetIndex = 50;
         return;
     }
-    tileValue = GetTileValueAt(column, (u16) (y2 - 16));
+    tileValue = GetTileValueAt(column, (u16) (scanRow - 16));
     u32 direction = mDirection;
     u8 z = 0;
     if (direction == 2) {
@@ -2957,15 +2959,15 @@ void TileRunScan::CreateColumnRun() {
         }
     }
     if (z != 0) {
-        u32 a = firstTileValue & 0x1f;
-        if (a == 16 && (tileValue & 0x1f) == 18) {
+        u32 firstKind = firstTileValue & 0x1f;
+        if (firstKind == 16 && (tileValue & 0x1f) == 18) {
             if (direction == 2) {
                 mKindAndSetIndex = 40;
             } else {
                 mKindAndSetIndex = 41;
             }
         } else {
-            if (a == 16) {
+            if (firstKind == 16) {
                 mKindAndSetIndex = 38;
             }
             if ((tileValue & 0x1f) == 18) {
@@ -3054,19 +3056,19 @@ void TileRunScan::CreateRowRun() {
     }
     column += 16;
     tileValue = GetTileValueAt(column, row);
-    u16 x2 = column;
+    u16 scanColumn = column;
     u16 firstColumn;
     u32 firstTileKind = tileValue & 0x1f;
     tileCount = 0;
     do {
         if (!(tileValue & 0x20)) {
             if (tileCount == 0) {
-                firstColumn = x2;
+                firstColumn = scanColumn;
             }
             tileCount++;
         }
-        x2 += 16;
-        tileValue = GetTileValueAt(x2, row);
+        scanColumn += 16;
+        tileValue = GetTileValueAt(scanColumn, row);
         tileKind = tileValue & 0x1f;
     } while ((tileValue & 0x1000000) && (tileKind == 24 || tileKind == 26 || tileKind == 29));
     if (tileCount == 0) {

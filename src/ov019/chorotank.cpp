@@ -2167,59 +2167,60 @@ void ResolveBodyTopContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     }
 }
 
-void ExplodeBombheiOnContact(Chorotank *a, SlotPlayer *b) {
+void ExplodeBombheiOnContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (!func_ov019_0212f99c_inline(b->mGroup, 2)) {
+    if (!func_ov019_0212f99c_inline(slotPlayer->mGroup, 2)) {
         return;
     }
-    if (b->mKindNumber != PROCESS_KIND_BOMBHEI) {
+    if (slotPlayer->mKindNumber != PROCESS_KIND_BOMBHEI) {
         return;
     }
-    if (((ReactiveObject *) b)->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
+    if (((ReactiveObject *) slotPlayer)->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
         return;
     }
-    ((Bombhei *) b)->ResetStateValueAndStartExplode();
+    ((Bombhei *) slotPlayer)->ResetStateValueAndStartExplode();
 }
 
-void ResolveTireContact(Chorotank *chorotank, SlotPlayer *b) {
+void ResolveTireContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (func_ov019_0212f99c_inline(b->mGroup, 1)) {
+    if (func_ov019_0212f99c_inline(slotPlayer->mGroup, 1)) {
         PlaneVector speedVector;
-        u8 deltaXSignBit = ((b->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
-        if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT) || GetBlueShellSlideKind(b) == 1) {
+        u8 deltaXSignBit = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
+        if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
+            GetBlueShellSlideKind(slotPlayer) == 1) {
             speedVector.mX = gChorotankMoveSpeedBySide[deltaXSignBit];
-            if (deltaXSignBit != b->mFacing) {
+            if (deltaXSignBit != slotPlayer->mFacing) {
                 speedVector.mX = speedVector.mX << 1;
             }
             speedVector.mY = 0x2000;
-            StartKnockBackLightGrounded(b, (s32) (&speedVector));
+            StartKnockBackLightGrounded(slotPlayer, (s32) (&speedVector));
         } else {
             if (chorotank->mIntroTimer == 0) {
                 speedVector.mX = gSignByDirection[deltaXSignBit] * 0x1800;
-                b->mMoveSpeed = speedVector.mX;
+                slotPlayer->mMoveSpeed = speedVector.mX;
             }
         }
-    } else if (func_ov019_0212f99c_inline(b->mGroup, 2)) {
-        if (b->mKindNumber != PROCESS_KIND_BOMBHEI) {
+    } else if (func_ov019_0212f99c_inline(slotPlayer->mGroup, 2)) {
+        if (slotPlayer->mKindNumber != PROCESS_KIND_BOMBHEI) {
             return;
         }
-        if (((ReactiveObject *) b)->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
+        if (((ReactiveObject *) slotPlayer)->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
             return;
         }
-        if ((b->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
+        if ((slotPlayer->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
             return;
         }
-        ((Bombhei *) b)->ResetStateValueAndStartExplode();
+        ((Bombhei *) slotPlayer)->ResetStateValueAndStartExplode();
     }
 }
 
@@ -2349,24 +2350,25 @@ void ResolveThirdBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     }
 }
 
-void ResolveFirstShotColliderContact(Chorotank *chorotank, SlotPlayer *b) {
+void ResolveFirstShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (func_ov019_0212f99c_inline(b->mGroup, 1)) {
+    if (func_ov019_0212f99c_inline(slotPlayer->mGroup, 1)) {
         PlaneVector speedVector;
-        u8 deltaXSignBit = ((b->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
-        if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT) || GetBlueShellSlideKind(b) == 1) {
+        u8 deltaXSignBit = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
+        if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
+            GetBlueShellSlideKind(slotPlayer) == 1) {
             Vector effectPosition;
             speedVector.mX = gChorotankMoveSpeedBySide[deltaXSignBit];
-            if (deltaXSignBit != b->mFacing) {
+            if (deltaXSignBit != slotPlayer->mFacing) {
                 speedVector.mX = speedVector.mX << 1;
             }
             speedVector.mY = 0x2000;
-            StartKnockBackLightGrounded(b, (s32) (&speedVector));
+            StartKnockBackLightGrounded(slotPlayer, (s32) (&speedVector));
             if (deltaXSignBit != 0) {
                 effectPosition.x =
                     chorotank->mPos.x + chorotank->mShotNodeOffsets[0].x - chorotank->mShotColliderHalfSizes[0].mX;
@@ -2376,7 +2378,7 @@ void ResolveFirstShotColliderContact(Chorotank *chorotank, SlotPlayer *b) {
             }
             effectPosition.y = chorotank->mPos.y + chorotank->mShotNodeOffsets[0].y;
             effectPosition.z = 0x200000;
-            if (func_ov019_0212f99c_inline(b->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+            if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                 CreateSecondEmitterAt(0x13, effectPosition);
             }
             CreateSecondEmitterAt(0x14, effectPosition);
@@ -2385,20 +2387,20 @@ void ResolveFirstShotColliderContact(Chorotank *chorotank, SlotPlayer *b) {
         } else {
             if (chorotank->mIntroTimer == 0) {
                 speedVector.mX = gSignByDirection[deltaXSignBit] * 0x1800;
-                b->mMoveSpeed = speedVector.mX;
+                slotPlayer->mMoveSpeed = speedVector.mX;
             }
         }
-    } else if (func_ov019_0212f99c_inline(b->mGroup, 2)) {
-        if (b->mKindNumber != PROCESS_KIND_BOMBHEI) {
+    } else if (func_ov019_0212f99c_inline(slotPlayer->mGroup, 2)) {
+        if (slotPlayer->mKindNumber != PROCESS_KIND_BOMBHEI) {
             return;
         }
-        if (((ReactiveObject *) b)->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
+        if (((ReactiveObject *) slotPlayer)->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
             return;
         }
-        if ((b->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
+        if ((slotPlayer->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
             return;
         }
-        ((Bombhei *) b)->ResetStateValueAndStartExplode();
+        ((Bombhei *) slotPlayer)->ResetStateValueAndStartExplode();
     }
 }
 

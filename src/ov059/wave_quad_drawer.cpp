@@ -18,9 +18,9 @@ u16 WaveQuadDrawer::ComputeWhiteToRedColor(s32 scaleFactor) {
 }
 
 static inline void func_ov059_021727e0_inline(TextureParams *textureParams) {
-    TextureParams *a = textureParams;
-    reg_G3_TEXIMAGE_PARAM = a->mTexImageParam;
-    reg_G3_TEXPLTT_BASE = a->mTexPlttBase;
+    TextureParams *textureParamsCopy = textureParams;
+    reg_G3_TEXIMAGE_PARAM = textureParamsCopy->mTexImageParam;
+    reg_G3_TEXPLTT_BASE = textureParamsCopy->mTexPlttBase;
 }
 
 void WaveQuadDrawer::DrawWaveQuads(s32 amplitude) {

@@ -22,24 +22,24 @@ class EmitOnStartKeeper : public EmitterKeeper {
 public:
     EmitOnStartKeeper();
     virtual void InitStartedRecord(ParticleEmitter *particleEmitter);
-    virtual BOOL TryKeepRecord(ParticleEmitter *particleEmitter, s32 c);
+    virtual BOOL TryKeepRecord(ParticleEmitter *particleEmitter, s32 isKept);
 
     /* 04 */ s16 mKeptEmitFraction;
 };
 
 class ExpireAllKeeper : public EmitterKeeper {
 public:
-    virtual BOOL TryKeepRecord(ParticleEmitter *particleEmitter, s32 c);
+    virtual BOOL TryKeepRecord(ParticleEmitter *particleEmitter, s32 isKept);
 };
 
 class EmitOnStartExpireKeeper : public EmitOnStartKeeper {
 public:
-    virtual BOOL TryKeepRecord(ParticleEmitter *particleEmitter, s32 c);
+    virtual BOOL TryKeepRecord(ParticleEmitter *particleEmitter, s32 isKept);
 };
 
 class StopEmitExpireKeeper : public EmitterKeeper {
 public:
-    virtual BOOL TryKeepRecord(ParticleEmitter *particleEmitter, s32 c);
+    virtual BOOL TryKeepRecord(ParticleEmitter *particleEmitter, s32 isKept);
 };
 
 struct KeptEmitterSlot {
@@ -55,7 +55,7 @@ public:
     virtual ~EmitterManagerHolder();
     void AdvanceEmitterManagers();
     void InitSecondEmitterManager();
-    void InitEmitterManagers(s32 a);
+    void InitEmitterManagers(s32 resourceFileIndex);
 
     /* 04 */ LoadedFile *mFirstResourceFile;
     /* 08 */ LoadedFile *mSecondResourceFile;
@@ -104,5 +104,5 @@ LoadedFile *GetEmitterResourceFile(void);
 void SetEmitterResourceFile(LoadedFile *loadedFile);
 LoadedFile *GetMgvsEmitterResourceFile(void);
 void SetMgvsEmitterResourceFile(LoadedFile *loadedFile);
-BOOL IsKindNumberWithoutOverlay(u32 a);
-BOOL IsKindNumberInOv128Range(u32 a);
+BOOL IsKindNumberWithoutOverlay(u32 kindNumber);
+BOOL IsKindNumberInOv128Range(u32 kindNumber);

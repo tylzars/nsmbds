@@ -8,5 +8,5 @@ public:
     virtual void StartFromRecord(LiveItemStartRecord *startRecord);
     virtual void UpdateLiveItem() = 0;
     virtual void DrawLiveItem() = 0;
-    virtual void StartAtPosWithIndex(PlaneVector *a, s16 b) = 0;
+    virtual void StartAtPosWithIndex(PlaneVector *startPos, s16 playerIndex) = 0;
 };

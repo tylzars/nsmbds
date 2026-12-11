@@ -116,9 +116,9 @@ BOOL RiderStartedQuad::AdvanceShownState(s32 funcArgument) {
 BOOL RiderStartedQuad::AdvanceMovingState(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     s32 velocityY;
-    const RiderStartedQuadVelocity *c;
-    const RiderStartedQuadVelocity *d;
-    const RiderStartedQuadVelocity *e;
+    const RiderStartedQuadVelocity *rowForTargetX;
+    const RiderStartedQuadVelocity *rowForX;
+    const RiderStartedQuadVelocity *rowForY;
     s32 targetVelocityY;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
@@ -128,15 +128,15 @@ BOOL RiderStartedQuad::AdvanceMovingState(s32 funcArgument) {
         }
         u32 directionIndex = (mCreationParam & 0x30000) >> 16;
         const RiderStartedQuadVelocity *speedRow = gRiderStartedQuadVelocities[speedIndex];
-        e = speedRow + directionIndex;
-        velocityY = e->mVelocityY;
-        d = &speedRow[directionIndex];
-        mVelocity.x = d->mVelocityX;
-        c = d;
+        rowForY = speedRow + directionIndex;
+        velocityY = rowForY->mVelocityY;
+        rowForX = &speedRow[directionIndex];
+        mVelocity.x = rowForX->mVelocityX;
+        rowForTargetX = rowForX;
         mVelocity.y = velocityY;
         mVelocity.z = 0;
-        targetVelocityY = e->mVelocityY;
-        mTargetVelocity.x = c->mVelocityX;
+        targetVelocityY = rowForY->mVelocityY;
+        mTargetVelocity.x = rowForTargetX->mVelocityX;
         mTargetVelocity.y = targetVelocityY;
         mTargetVelocity.z = 0;
     } else if (step != -1) {

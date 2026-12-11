@@ -511,8 +511,8 @@ void ShotScene::AdvanceFlightThenEnterFall(s32 shotIndex) {
 }
 
 void ShotScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
-    s32 v1;
-    s32 v2;
+    s32 pixelX;
+    s32 pixelY;
     if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
         s32 x = gTouchRecords[gTouchRecordIndex].mX;
         s32 y = gTouchRecords[gTouchRecordIndex].mY;
@@ -520,31 +520,31 @@ void ShotScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
         mThrownShots[shotIndex].mPosX = x;
         y = mThrownShots[shotIndex].mGrabOffsetY + (y << 12);
         mThrownShots[shotIndex].mPosY = y;
-        v1 = mThrownShots[shotIndex].mPosX >> 12;
-        v2 = mThrownShots[shotIndex].mPosY >> 12;
-        if (v1 >= 248) {
+        pixelX = mThrownShots[shotIndex].mPosX >> 12;
+        pixelY = mThrownShots[shotIndex].mPosY >> 12;
+        if (pixelX >= 248) {
             mThrownShots[shotIndex].mPosX = 0xF8000;
         }
-        if (v1 <= 8) {
+        if (pixelX <= 8) {
             mThrownShots[shotIndex].mPosX = 0x8000;
         }
-        if (v2 >= 184) {
+        if (pixelY >= 184) {
             mThrownShots[shotIndex].mPosY = 0xB8000;
         }
-        if (v2 <= 8) {
+        if (pixelY <= 8) {
             mThrownShots[shotIndex].mPosY = 0x8000;
         }
-        v1 = (mThrownShots[shotIndex].mPosX >> 12) - func_ov128_020e4e88_inline1(gTouchRecordIndex);
-        v2 = (mThrownShots[shotIndex].mPosY >> 12) - func_ov128_020e4e88_inline2(gTouchRecordIndex);
-        mThrownShots[shotIndex].mGrabOffsetX = v1 << 12;
-        mThrownShots[shotIndex].mGrabOffsetY = v2 << 12;
-        v2 = 128 - (mThrownShots[shotIndex].mPosX >> 12);
-        v1 = 32 - (mThrownShots[shotIndex].mPosY >> 12);
-        v1 = ComputeSquareRoot(v2 * v2 + v1 * v1);
-        v2 = mThrownShots[shotIndex].mDragDistance;
-        mThrownShots[shotIndex].mDragDistance = v1;
-        if (v1 > v2) {
-            if (v1 > v2 + 10) {
+        pixelX = (mThrownShots[shotIndex].mPosX >> 12) - func_ov128_020e4e88_inline1(gTouchRecordIndex);
+        pixelY = (mThrownShots[shotIndex].mPosY >> 12) - func_ov128_020e4e88_inline2(gTouchRecordIndex);
+        mThrownShots[shotIndex].mGrabOffsetX = pixelX << 12;
+        mThrownShots[shotIndex].mGrabOffsetY = pixelY << 12;
+        pixelY = 128 - (mThrownShots[shotIndex].mPosX >> 12);
+        pixelX = 32 - (mThrownShots[shotIndex].mPosY >> 12);
+        pixelX = ComputeSquareRoot(pixelY * pixelY + pixelX * pixelX);
+        pixelY = mThrownShots[shotIndex].mDragDistance;
+        mThrownShots[shotIndex].mDragDistance = pixelX;
+        if (pixelX > pixelY) {
+            if (pixelX > pixelY + 10) {
                 mThrownShots[shotIndex].mPlayingSoundId =
                     StartOrRenewEntryId(mThrownShots[shotIndex].mPlayingSoundId, 1, 0x122, 0);
             } else {
@@ -701,7 +701,7 @@ void ShotScene::RefreshBandLines() {
     s32 bandIndex;
     s32 cursorColumn;
     s32 endColumn;
-    s32 v4;
+    s32 pixelY;
     s32 endRow;
     s32 cursorRow;
     s32 deltaColumn;
@@ -722,22 +722,22 @@ void ShotScene::RefreshBandLines() {
                     cursorColumn = 108;
                     cursorRow = 34;
                     endColumn = mThrownShots[shotIndex].mPosX >> 12;
-                    v4 = mThrownShots[shotIndex].mPosY >> 12;
-                    if (v4 >= 34) {
-                        endRow = v4 + 4;
+                    pixelY = mThrownShots[shotIndex].mPosY >> 12;
+                    if (pixelY >= 34) {
+                        endRow = pixelY + 4;
                     } else {
-                        endRow = v4 - 4;
+                        endRow = pixelY - 4;
                     }
                     endColumn = endColumn - 4;
                 } else {
                     cursorColumn = 148;
                     cursorRow = 34;
                     endColumn = mThrownShots[shotIndex].mPosX >> 12;
-                    v4 = mThrownShots[shotIndex].mPosY >> 12;
-                    if (v4 >= 34) {
-                        endRow = v4 + 4;
+                    pixelY = mThrownShots[shotIndex].mPosY >> 12;
+                    if (pixelY >= 34) {
+                        endRow = pixelY + 4;
                     } else {
-                        endRow = v4 - 4;
+                        endRow = pixelY - 4;
                     }
                     endColumn = endColumn + 4;
                 }
@@ -747,11 +747,11 @@ void ShotScene::RefreshBandLines() {
                     absDeltaColumn = -deltaColumn;
                 }
                 deltaRow = endRow - cursorRow;
-                v4 = deltaRow;
+                pixelY = deltaRow;
                 if (deltaRow < 0) {
-                    v4 = -deltaRow;
+                    pixelY = -deltaRow;
                 }
-                if (absDeltaColumn >= v4) {
+                if (absDeltaColumn >= pixelY) {
                     mBandLineError = absDeltaColumn / 2;
                     while (1) {
                         if (deltaColumn == 0) {
@@ -760,7 +760,7 @@ void ShotScene::RefreshBandLines() {
                         }
                         if (deltaColumn > 0) {
                             cursorColumn++;
-                            mBandLineError += v4;
+                            mBandLineError += pixelY;
                             if (mBandLineError > absDeltaColumn) {
                                 if (deltaRow >= 0) {
                                     cursorRow++;
@@ -775,7 +775,7 @@ void ShotScene::RefreshBandLines() {
                             }
                         } else {
                             cursorColumn--;
-                            mBandLineError += v4;
+                            mBandLineError += pixelY;
                             if (mBandLineError > absDeltaColumn) {
                                 if (deltaRow >= 0) {
                                     cursorRow++;
@@ -792,7 +792,7 @@ void ShotScene::RefreshBandLines() {
                     }
 
                 } else {
-                    mBandLineError = v4 / 2;
+                    mBandLineError = pixelY / 2;
                     while (1) {
                         if (deltaRow == 0) {
                             PlotBg2Block2(cursorColumn, cursorRow, 2);
@@ -801,13 +801,13 @@ void ShotScene::RefreshBandLines() {
                         if (deltaRow > 0) {
                             cursorRow++;
                             mBandLineError += absDeltaColumn;
-                            if (mBandLineError > v4) {
+                            if (mBandLineError > pixelY) {
                                 if (deltaColumn >= 0) {
                                     cursorColumn++;
                                 } else {
                                     cursorColumn--;
                                 }
-                                mBandLineError -= v4;
+                                mBandLineError -= pixelY;
                             }
                             PlotBg2Block2(cursorColumn, cursorRow, 2);
                             if (cursorRow == endRow) {
@@ -816,13 +816,13 @@ void ShotScene::RefreshBandLines() {
                         } else {
                             cursorRow--;
                             mBandLineError += absDeltaColumn;
-                            if (mBandLineError > v4) {
+                            if (mBandLineError > pixelY) {
                                 if (deltaColumn >= 0) {
                                     cursorColumn++;
                                 } else {
                                     cursorColumn--;
                                 }
-                                mBandLineError -= v4;
+                                mBandLineError -= pixelY;
                             }
                             PlotBg2Block2(cursorColumn, cursorRow, 2);
                             if (cursorRow == endRow) {
@@ -839,21 +839,21 @@ void ShotScene::RefreshBandLines() {
     mThrownShots[shotIndex].mPrevPosY = mThrownShots[shotIndex].mPosY;
 }
 
-void ShotScene::PlotBg2Block2(s32 a, s32 centerRow, s32 color) {
+void ShotScene::PlotBg2Block2(s32 column, s32 centerRow, s32 color) {
     s32 i;
     s32 j;
     s32 rowByteOffset;
     s32 tileRowOffset;
-    s32 centerColumn = a;
+    s32 centerColumn = column;
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 2; j++) {
             s32 pixelRow = centerRow - 1 + i;
-            a = centerColumn - 1 + j;
+            column = centerColumn - 1 + j;
             rowByteOffset = (pixelRow & 7) << 2;
             tileRowOffset = pixelRow >> 3;
             tileRowOffset <<= 5;
-            u8 *tilePtr = SUB_BG2_CHAR_U8() + ((tileRowOffset + (a >> 3)) << 5);
-            *(u32 *) (tilePtr + rowByteOffset) |= color << ((a & 7) << 2);
+            u8 *tilePtr = SUB_BG2_CHAR_U8() + ((tileRowOffset + (column >> 3)) << 5);
+            *(u32 *) (tilePtr + rowByteOffset) |= color << ((column & 7) << 2);
         }
     }
 }

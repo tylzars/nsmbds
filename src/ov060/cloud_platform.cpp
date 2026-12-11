@@ -230,11 +230,11 @@ s32 CloudPlatform::TryInitOnCreate() {
     u8 *slotOnSurface = mSlotOnSurface.mFlagBySlot;
     slotOnSurface[0] = 0;
     slotOnSurface[1] = 0;
-    u32 v1 = mCreationParam & 0xf;
+    u32 creationLowBits = mCreationParam & 0xf;
     mDrawer.InitTextureParams();
-    s32 lastSegmentIndex = (v1 + 1) * 2 + 2;
+    s32 lastSegmentIndex = (creationLowBits + 1) * 2 + 2;
     mLastSegmentIndex = lastSegmentIndex;
-    mTargetByteCount = ((v1 + 1) * 2 + 4) << 2;
+    mTargetByteCount = ((creationLowBits + 1) * 2 + 4) << 2;
     mCollisionPointsEnd = &mCollisionPoints[2] + lastSegmentIndex;
     mControlPointsEnd = &mControlPoints[2] + lastSegmentIndex;
     mSegmentsEnd = &mSegments[1] + lastSegmentIndex;

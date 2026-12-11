@@ -223,20 +223,20 @@ public:
     void AdvanceHorizontalLead(s32 position, Vector *velocity, s32 slotIndex);
     void AdvanceKeyScrollOffset(s32 slotIndex);
     void AdvanceGlobalTimer();
-    void ResetSlot(Vector *position, s32 slot, BOOL d);
+    void ResetSlot(Vector *position, s32 slot, BOOL isInitOnCreate);
     void SetupRectRecordScroll(s32 slot);
     void SetAllDisplayLayers(u32 b);
     void LoadBg1AndBg3ScreenData();
     s32 GetPathOffsetHorizontal(s32 slot);
     void AdvancePathScroll(ViewTransform *viewTransform, Vector *position, Vector *velocity, s32 slot);
-    void AdvanceToNextPathPointIfReached(Vector *a, s32 slot);
+    void AdvanceToNextPathPointIfReached(Vector *position, s32 slot);
     void StartPathScroll(u32 pathCode, u16 rectId);
     void StartScrollCatchUpAndClearOffsets(s32 slotIndex);
     BOOL IsPathPointReachedVertically(s32 slot);
     BOOL IsPathPointReachedHorizontally(s32 slot);
     void AdvancePathOffsetVertical(s32 slot);
     void AdvancePathOffsetHorizontal(s32 slot);
-    void AdvanceToNextPathPoint(Vector *a, s32 slot);
+    void AdvanceToNextPathPoint(Vector *position, s32 slot);
     void CycleFourBgPalettes(void);
     void CycleTwoBgPalettes(void);
     void CycleThemeTileImages(void);
@@ -444,8 +444,9 @@ public:
     static Bg3ScreenFn SetAllDisplayLayersForScreen39Func();
     static Bg3ScreenFn SetAllDisplayLayersForScreen64Func();
     static Bg3ScreenFn SetAllDisplayLayersForScreen32Func();
-    void StepPointWhileProbeZeroThenOne(TilePointRecord *b, s32 c, s32 d, s32 e, s32 f);
-    u32 ProbeTilePointShape(TilePointRecord *b);
+    void StepPointWhileProbeZeroThenOne(TilePointRecord *pointRecord, s32 stepXWhileZero, s32 stepXWhileOne,
+                                        s32 stepYWhileZero, s32 stepYWhileOne);
+    u32 ProbeTilePointShape(TilePointRecord *pointRecord);
     void ApplyAttributeRect(AttributeRect *rect);
     void ApplyAttributeRectBottomEdge(AttributeRect *rect);
     void ApplyAttributeRectTopEdge(AttributeRect *rect);
@@ -514,10 +515,10 @@ public:
     void AdvanceBg2ScreenFillAndLineScroll(s32 slot);
     void AdvanceFilledBottom(s32 scrollY);
     void AdvanceFilledTop(s32 scrollY);
-    void AdvanceFilledLeftByRegion(s32 slot, u16 c);
-    void AdvanceFilledRightByRegion(s32 slot, u16 c);
-    void AdvanceFilledLeftWithWrapMask(s32 slot, u16 c);
-    void AdvanceFilledRightWithWrapMask(s32 slot, u16 c);
+    void AdvanceFilledLeftByRegion(s32 slot, u16 column);
+    void AdvanceFilledRightByRegion(s32 slot, u16 column);
+    void AdvanceFilledLeftWithWrapMask(s32 slot, u16 column);
+    void AdvanceFilledRightWithWrapMask(s32 slot, u16 column);
     void RefreshLineScrollBuffers(s32 slot);
     void WriteTileValueFromTable(u16 pixelX, u16 pixelY, u16 valueIndex, s32 e);
 

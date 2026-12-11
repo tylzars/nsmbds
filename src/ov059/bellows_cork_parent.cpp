@@ -228,9 +228,9 @@ BOOL BellowsCorkParent::AdvanceNormalState() {
         PlaneVector *bottomRightPtr = &mBounds.mLocalBottomRight;
         PlaneVector bottomRight = *bottomRightPtr;
         topLeft.mY = scaledHeight + 0x10000;
-        PlaneVector v4 = topLeft;
-        PlaneVector v5 = bottomRight;
-        mBounds.SetLocalBoundsFromVectors(&v4, &v5, NULL);
+        PlaneVector topLeftCopy = topLeft;
+        PlaneVector bottomRightCopy = bottomRight;
+        mBounds.SetLocalBoundsFromVectors(&topLeftCopy, &bottomRightCopy, NULL);
     }
     mBounds.RefreshBounds();
     return TRUE;

@@ -33,7 +33,7 @@ public:
     virtual void ProcessDeleteResult(s32 deleteResult);
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void StampLinePoint(s32 column, s32 row, s32 color, s32 d);
+    virtual void StampLinePoint(s32 column, s32 row, s32 color, s32 size);
     virtual void ResetForStartCode(s32 a);
     virtual void func_v32();
     virtual s32 func_v33();
@@ -116,6 +116,6 @@ public:
 
 void DrawMultiRibbons(void);
 void AdvanceMultiRibbons(void);
-void ClearMultiRibbonStatusesAndCounts(s32 a);
+void ClearMultiRibbonStatusesAndCounts(s32 i);
 void InitMultiRibbons(MultiRibbon *slots, s32 count);
 MultiRibbon *TryAllocMultiRibbonFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint, s32 isMirrored);

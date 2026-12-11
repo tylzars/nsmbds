@@ -15,9 +15,9 @@ public:
     void MultiplyInPlace(s32 factor);
     PlaneVector ComputeMultiplied(s32 factor);
     PlaneVector() {}
-    PlaneVector(s32 a, s32 b) {
-        mX = a;
-        mY = b;
+    PlaneVector(s32 x, s32 y) {
+        mX = x;
+        mY = y;
     }
     virtual ~PlaneVector();
 
@@ -42,7 +42,7 @@ s32 ComputeLength(const PlaneVector &vector);
 PlaneVector ComputeDivided(PlaneVector &vector, s32 denom);
 PlaneVector ComputeSum(PlaneVector &vector, s32 *addend);
 
-inline void func_ov000_020a8de8_inline(PlaneVector &a, s32 b, s32 c) {
-    a.mX = b;
-    a.mY = c;
+inline void func_ov000_020a8de8_inline(PlaneVector &vector, s32 x, s32 y) {
+    vector.mX = x;
+    vector.mY = y;
 }

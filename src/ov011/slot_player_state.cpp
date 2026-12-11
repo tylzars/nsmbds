@@ -524,8 +524,9 @@ BOOL SlotPlayerState::TryJumpWithSpeedIgnoreJumpKey(s32 jumpSpeed, s16 c, u8 d, 
     return FALSE;
 }
 
-BOOL SlotPlayer::TryJumpWithSpeedAlwaysRiseBands(s32 jumpSpeed, s16 c, u8 d, u8 e, s8 jumpKind) {
-    if (TryJumpWithSpeed(jumpSpeed, c, d, e, jumpKind)) {
+BOOL SlotPlayer::TryJumpWithSpeedAlwaysRiseBands(s32 jumpSpeed, s16 noGravityFrames, u8 soundFlag, u8 refreshChain,
+                                                 s8 jumpKind) {
+    if (TryJumpWithSpeed(jumpSpeed, noGravityFrames, soundFlag, refreshChain, jumpKind)) {
         mUnk_780 |= 0x40000;
         return TRUE;
     }

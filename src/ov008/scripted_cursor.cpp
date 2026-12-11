@@ -281,20 +281,20 @@ void ScriptedCursor::AdvanceFollowPath() {
         }
     } else {
         s32 nodeHeight = mNodePos.y;
-        s32 v3 = mPrevHeight;
+        s32 heightDelta = mPrevHeight;
         mPrevHeight = nodeHeight;
         u8 wasInAir = mIsInAir;
-        v3 = nodeHeight - v3;
+        heightDelta = nodeHeight - heightDelta;
         if (wasInAir != 0) {
-            if (v3 < 0) {
-                v3 = -v3;
+            if (heightDelta < 0) {
+                heightDelta = -heightDelta;
             }
-            if (v3 < 16) {
+            if (heightDelta < 16) {
                 CreateEmitterAt(13, &mNodePos);
                 mIsInAir = 0;
             }
         } else {
-            if (v3 > 16) {
+            if (heightDelta > 16) {
                 CreateEmitterAt(13, &mNodePos);
                 mIsInAir = 1;
             } else {

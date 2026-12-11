@@ -20,7 +20,7 @@ public:
     virtual s32 DrawObject();
     virtual void NotifyEndRequested();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceStrike(s32 a);
+    BOOL AdvanceStrike(s32 funcArgument);
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(ThunderJugemLightningFn newFunc, s32 funcArgument);
     void SetOwner(ThunderJugem *owner);
@@ -128,7 +128,7 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     virtual void ReactToBlueShellSlide();
-    virtual void ResolveEnemyContact(Collider *a, ReactiveObject *reactiveObject);
+    virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObject);
     virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     BOOL StartHurtOrDefeat();
 

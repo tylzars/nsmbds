@@ -906,46 +906,46 @@ void TileMapView::AdvanceGlobalTimer() {
     gGlobalTimerRemaining = remaining;
 }
 
-void TileMapView::AdvanceFilledRightWithWrapMask(s32 slot, u16 c) {
+void TileMapView::AdvanceFilledRightWithWrapMask(s32 slot, u16 column) {
     u16 filledRightBefore;
     u16 wrapMask;
     s32 alignedWrapMask;
     u16 filledRightNext;
 
-    c = (u16) (c + (u16) (mFillOffset[slot] + 0x170)) & 0xfff0;
+    column = (u16) (column + (u16) (mFillOffset[slot] + 0x170)) & 0xfff0;
     wrapMask = mWrapMask;
     filledRightBefore = mFilledRight;
-    c &= wrapMask;
+    column &= wrapMask;
     filledRightNext = filledRightBefore;
     filledRightNext &= wrapMask;
-    if (c == 0) {
+    if (column == 0) {
         if ((filledRightBefore & 0xff00) != 0) {
-            c = (u16) (wrapMask + 1);
+            column = (u16) (wrapMask + 1);
             if (filledRightNext == 0) {
                 filledRightNext = (u16) (wrapMask - 15);
                 mFilledRight = filledRightNext;
             }
         }
-    } else if ((c & 0xff00) != 0) {
+    } else if ((column & 0xff00) != 0) {
         if (filledRightNext == 0) {
             filledRightNext = (u16) (wrapMask + 1);
             mFilledRight = filledRightNext;
         } else {
             alignedWrapMask = wrapMask & 0xfff0;
-            if (c == alignedWrapMask) {
+            if (column == alignedWrapMask) {
                 if ((filledRightNext & 0xff00) == 0) {
                     filledRightNext = (u16) (alignedWrapMask - 16);
                 }
             }
         }
     } else if (filledRightNext >= (wrapMask & 0xff00)) {
-        c = (u16) (c + (u16) (wrapMask + 1));
+        column = (u16) (column + (u16) (wrapMask + 1));
     }
-    if (filledRightNext == c) {
+    if (filledRightNext == column) {
         return;
     }
-    if ((s16) filledRightNext >= (s16) c) {
-        filledRightNext = (u16) (c & 0xfff0);
+    if ((s16) filledRightNext >= (s16) column) {
+        filledRightNext = (u16) (column & 0xfff0);
     } else {
         CopyColumnToBg2Screen(filledRightNext, mFilledTop, 0);
         filledRightNext += 16;
@@ -953,41 +953,41 @@ void TileMapView::AdvanceFilledRightWithWrapMask(s32 slot, u16 c) {
     mFilledRight = filledRightNext;
 }
 
-void TileMapView::AdvanceFilledLeftWithWrapMask(s32 slot, u16 c) {
+void TileMapView::AdvanceFilledLeftWithWrapMask(s32 slot, u16 column) {
     u16 filledLeftBefore;
     u16 wrapMask;
     u16 filledLeftNext;
 
-    c = (u16) (c - (u16) (0x80 - mFillOffset[slot])) & 0xfff0;
+    column = (u16) (column - (u16) (0x80 - mFillOffset[slot])) & 0xfff0;
     wrapMask = mWrapMask;
     filledLeftBefore = mFilledLeft;
-    c &= wrapMask;
+    column &= wrapMask;
     filledLeftNext = filledLeftBefore;
     filledLeftNext &= wrapMask;
-    if (c == 0) {
+    if (column == 0) {
         if ((filledLeftBefore & 0xff00) != 0) {
-            c = (u16) (wrapMask + 1);
+            column = (u16) (wrapMask + 1);
             if (filledLeftNext == 0) {
                 filledLeftNext = (u16) (wrapMask + 17);
                 mFilledLeft = filledLeftNext;
             }
         }
-    } else if ((c & 0xff00) != 0) {
+    } else if ((column & 0xff00) != 0) {
         if (filledLeftNext == 0) {
             filledLeftNext = (u16) (wrapMask + 1);
             mFilledLeft = filledLeftNext;
-        } else if (c >= wrapMask - 15) {
+        } else if (column >= wrapMask - 15) {
             filledLeftNext = (u16) (wrapMask + 17);
             mFilledLeft = filledLeftNext;
         }
     } else if (filledLeftNext >= (wrapMask & 0xff00)) {
         filledLeftNext = 0;
     }
-    if (filledLeftNext == c) {
+    if (filledLeftNext == column) {
         return;
     }
-    if ((s16) filledLeftNext <= (s16) c) {
-        filledLeftNext = (u16) (c & 0xfff0);
+    if ((s16) filledLeftNext <= (s16) column) {
+        filledLeftNext = (u16) (column & 0xfff0);
     } else {
         CopyColumnToBg2Screen(filledLeftNext, mFilledTop, 0);
         filledLeftNext -= 16;
@@ -995,33 +995,33 @@ void TileMapView::AdvanceFilledLeftWithWrapMask(s32 slot, u16 c) {
     mFilledLeft = filledLeftNext;
 }
 
-void TileMapView::AdvanceFilledRightByRegion(s32 slot, u16 c) {
+void TileMapView::AdvanceFilledRightByRegion(s32 slot, u16 column) {
     u16 targetColumn;
     u16 filledColumn;
     u16 partMaxColumn;
 
     targetColumn = mFillOffset[slot] + 0x170;
-    targetColumn = c + targetColumn;
+    targetColumn = column + targetColumn;
     targetColumn &= 0xfff0;
     filledColumn = mFilledRight;
     if (filledColumn == targetColumn) {
         return;
     }
     if ((s16) filledColumn < (s16) targetColumn) {
-        c = mRightFillSourceColumn;
-        if (c != 0) {
+        column = mRightFillSourceColumn;
+        if (column != 0) {
             partMaxColumn = (u16) (mRegionRecords[mRegionIndex[slot]]
                                        .mParts[(u8) (gRegionPartNumber[slot] - 1)]
                                        .mBounds.mHorizontalMax >>
                                    12) &
                             0xfff0;
             if (!((s16) filledColumn <= (s16) partMaxColumn)) {
-                c = c + (u16) (filledColumn - partMaxColumn);
+                column = column + (u16) (filledColumn - partMaxColumn);
             } else {
-                c = 0;
+                column = 0;
             }
         }
-        CopyColumnToBg2Screen(filledColumn, mFilledTop, c);
+        CopyColumnToBg2Screen(filledColumn, mFilledTop, column);
         filledColumn += 16;
     } else {
         filledColumn = targetColumn;
@@ -1029,33 +1029,33 @@ void TileMapView::AdvanceFilledRightByRegion(s32 slot, u16 c) {
     mFilledRight = filledColumn;
 }
 
-void TileMapView::AdvanceFilledLeftByRegion(s32 slot, u16 c) {
+void TileMapView::AdvanceFilledLeftByRegion(s32 slot, u16 column) {
     u16 targetColumn;
     u16 filledColumn;
     u16 partMaxColumn;
 
     targetColumn = 0x80 - mFillOffset[slot];
-    targetColumn = c - targetColumn;
+    targetColumn = column - targetColumn;
     targetColumn &= 0xfff0;
     filledColumn = mFilledLeft;
     if (filledColumn == targetColumn) {
         return;
     }
     if ((s16) filledColumn > (s16) targetColumn) {
-        c = mLeftFillSourceColumn;
-        if (c != 0) {
+        column = mLeftFillSourceColumn;
+        if (column != 0) {
             partMaxColumn = (u16) (mRegionRecords[mRegionIndex[slot]]
                                        .mParts[(u8) (gRegionPartNumber[slot] - 1)]
                                        .mBounds.mHorizontalMax >>
                                    12) &
                             0xfff0;
             if (!((s16) filledColumn >= (s16) partMaxColumn)) {
-                c = c - (u16) (partMaxColumn - filledColumn);
+                column = column - (u16) (partMaxColumn - filledColumn);
             } else {
-                c = 0;
+                column = 0;
             }
         }
-        CopyColumnToBg2Screen(filledColumn, mFilledTop, c);
+        CopyColumnToBg2Screen(filledColumn, mFilledTop, column);
         filledColumn -= 16;
     } else {
         filledColumn = targetColumn;

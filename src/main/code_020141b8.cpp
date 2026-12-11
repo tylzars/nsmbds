@@ -40,12 +40,12 @@ void TextPanel::WriteSubOamSourceEntries(const TileRecord *tileRecords, s32 reco
                                          u16 tileBase, u16 lhValue, u16 phValue) {
     s32 i;
     OamSourceEntry *entry = entries;
-    u32 g;
+    u32 entryIndexByte;
     i = 0;
     i = (u8) i;
     i = (u32) i;
-    g = (u8) i;
-    i = g;
+    entryIndexByte = (u8) i;
+    i = entryIndexByte;
     while (i < recordCount) {
         i++;
         entry->mYh = tileRecords->mRow << 3;
@@ -60,7 +60,7 @@ void TextPanel::WriteSubOamSourceEntries(const TileRecord *tileRecords, s32 reco
         entry->mTh = (u16) (tileBase + tileRecords->mTileIndex);
         entry->mPh = phValue;
         entry->mLh = lhValue;
-        entry->mUnk_06 = g;
+        entry->mUnk_06 = entryIndexByte;
         tileRecords++;
         entry++;
     }
@@ -276,7 +276,7 @@ void EntryParser::SetupFileData(void *fileData, s32 *entryIndexPtr) {
 }
 
 bool EntryParser::TryReadHeader() {
-    BOOL a, b, c;
+    BOOL isSecondTagMatch, b, c;
 
     MI_CpuCopy8(mFileData, &mHeaderTag, 0x20);
     mHeaderTag = ReadWordReversed(&mHeaderTag);
@@ -285,10 +285,10 @@ bool EntryParser::TryReadHeader() {
     mUnk_20 = ReadWord(&mUnk_20);
     mUnk_24 = ReadByte(&mUnk_24);
     mUnk_30 = ReadWord(&mUnk_30);
-    a = mHeaderSecondTag == 0x626d6731;
+    isSecondTagMatch = mHeaderSecondTag == 0x626d6731;
     b = mUnk_1c != 0;
     c = mUnk_20 == 2;
-    if (mHeaderTag == 0x4d455347 && a && b && c) {
+    if (mHeaderTag == 0x4d455347 && isSecondTagMatch && b && c) {
         return true;
     }
     return false;
@@ -442,9 +442,9 @@ void TextReader::ResetForNewText() {}
 
 void TextReader::FinishText() {}
 
-void TextReader::ProcessCharacter(DecodedCharacter *a) {}
+void TextReader::ProcessCharacter(DecodedCharacter *decodedCharacter) {}
 
-void TextReader::ProcessCommand(TextCommand *a) {}
+void TextReader::ProcessCommand(TextCommand *command) {}
 
 // One code at the read address: 0 ends or pops a saved address, 10 ends when a is nonzero, 26 reads a command.
 BOOL TextReader::ProcessNextCode(BOOL stopAtLineBreak) {
@@ -563,31 +563,31 @@ NicknameText::NicknameText() {}
 NicknameText::~NicknameText() {}
 
 void WriteOwnerNickname(void *destination) {
-    UnkStruct_02016258 *o = (UnkStruct_02016258 *) destination;
+    UnkStruct_02016258 *textTarget = (UnkStruct_02016258 *) destination;
     OwnerInfo info;
     u16 *nickname;
     u32 nicknameLength, bufferSize, i;
     OS_GetOwnerInfo(&info);
     nicknameLength = info.mNickNameLength;
     nickname = (u16 *) info.mNickName;
-    bufferSize = o->GetTextBufferSize();
-    MI_CpuFill8(o->GetTextBuffer(), 0, bufferSize);
+    bufferSize = textTarget->GetTextBufferSize();
+    MI_CpuFill8(textTarget->GetTextBuffer(), 0, bufferSize);
     for (i = 0; i < nicknameLength; i++) {
-        o->mTextBuffer[i] = nickname[i];
+        textTarget->mTextBuffer[i] = nickname[i];
     }
 }
 
 void WriteText(void *destination, void *source, u32 length) {
-    UnkStruct_02016258 *o = (UnkStruct_02016258 *) destination;
+    UnkStruct_02016258 *textTarget = (UnkStruct_02016258 *) destination;
     u32 count, bufferSize, i;
-    bufferSize = o->GetTextBufferSize();
-    MI_CpuFill8(o->GetTextBuffer(), 0, bufferSize);
+    bufferSize = textTarget->GetTextBufferSize();
+    MI_CpuFill8(textTarget->GetTextBuffer(), 0, bufferSize);
     count = length;
     if (count > 10) {
         count = 10;
     }
     for (i = 0; i < count; i++) {
-        o->mTextBuffer[i] = ((u16 *) source)[i];
+        textTarget->mTextBuffer[i] = ((u16 *) source)[i];
     }
 }
 
@@ -651,13 +651,13 @@ u8 *UnkStruct_02016258::GetTextBuffer() {
 }
 
 u32 ReadEntryIntoBuffer(EntryParser *entryParser, TextBuffer *textBuffer, void *fileData, s32 *entryIndexPtr) {
-    u32 r = 0;
+    u32 result = 0;
     u32 bufferSize = textBuffer->GetTextBufferSize();
-    MI_CpuFill8(textBuffer->GetTextBuffer(), r, bufferSize);
+    MI_CpuFill8(textBuffer->GetTextBuffer(), result, bufferSize);
     if (entryParser->ParseEntry(textBuffer, fileData, entryIndexPtr) != 0) {
-        r = 1;
+        result = 1;
     }
-    return r;
+    return result;
 }
 
 void SetCanvasTileRecords(Unk02015258 *canvas, const TileRecord *tileRecords, s32 recordCount) {

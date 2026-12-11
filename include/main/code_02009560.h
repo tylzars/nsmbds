@@ -19,9 +19,9 @@ extern const s32 gStartupArchiveSlotList[3];
 extern const s32 gUnloadableArchiveSlotList[4];
 
 extern "C" {
-void IC_InvalidateRange(void *a, u32 b);
-void DC_InvalidateRange(void *a, u32 b);
-void DC_StoreRange(const void *a, u32 b);
+void IC_InvalidateRange(void *address, u32 size);
+void DC_InvalidateRange(void *address, u32 size);
+void DC_StoreRange(const void *address, u32 size);
 }
 
 void HaltWithRegisters(void);

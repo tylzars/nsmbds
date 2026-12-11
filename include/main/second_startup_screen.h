@@ -162,8 +162,8 @@ public:
     virtual void CarryRidersAlongLine();
     virtual void func_v4();
 
-    void SetupFromArgs(WorldObject *owner, s32 radius, s32 offsetHorizontal, s32 offsetVertical, s32 e, s32 f,
-                       s16 angle, s32 startAngleOffset, s32 angleExtent, u8 j);
+    void SetupFromArgs(WorldObject *owner, s32 radius, s32 offsetHorizontal, s32 offsetVertical, s32 rotatingOffsetX,
+                       s32 rotatingOffsetY, s16 angle, s32 startAngleOffset, s32 angleExtent, u8 j);
 
     /* 0x58 */ PlaneVector mOffset;
     /* 0x64 */ PlaneVector mCenter;
@@ -214,7 +214,7 @@ class EntryTableAnimation {
 public:
     void AddCurrentRowSubOamEntries(s32 anchorColumn, s32 anchorRow, s32 flags, u8 addend, u8 listRecordIndex,
                                     PlaneVector *scale, u16 angle, RotationCenter *rotationCenter, u8 stopBits);
-    void AddCurrentRowMainOamEntries(s32 anchorColumn, s32 anchorRow, u8 flags, u8 d, u8 listRecordIndex,
+    void AddCurrentRowMainOamEntries(s32 anchorColumn, s32 anchorRow, u8 flags, u8 addend, u8 listRecordIndex,
                                      PlaneVector *scale, u16 angle, RotationCenter *rotationCenter, u8 optionBits);
     s32 AdvanceEntryTable();
     void SetupEntryTable(void *tables, s32 choice, u8 flags, s32 rate, u16 startIndex);
@@ -234,7 +234,7 @@ public:
     ValueExchange();
     virtual ~ValueExchange();
     BOOL TrySendValue(s32 *valuePtr);
-    void SetupBuffersAndHandler(u8 a, void (*b)(s32, ValueExchangeScreen *), void *c);
+    void SetupBuffersAndHandler(u8 bufferSize, void (*b)(s32, ValueExchangeScreen *), void *userData);
 
     /* 0x04 */ u8 *mParticipantBuffers[4];
     /* 0x14 */ u8 mHandlerIndex;
@@ -353,11 +353,11 @@ public:
     /* 0x105 */ u8 pad_105[3];
 };
 
-void *operator new(unsigned long a);
-inline void *operator new(unsigned long a, void *p) {
-    return p;
+void *operator new(unsigned long size);
+inline void *operator new(unsigned long size, void *address) {
+    return address;
 }
-void operator delete(void *a);
+void operator delete(void *memory);
 
 int main(void);
 void ReceiveSlotValueWrapper(s32 slotIndex, ValueExchangeScreen *screen);

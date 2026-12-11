@@ -14,17 +14,17 @@ typedef struct TileStrikeRecord {
 extern "C" u32 ApplyNeighborSlopeRule(u32 tileValue, s32 positionInTile, u32 ruleIndex, u32 sideIndex);
 
 // Shared by the ITCM block checks: the 0x100000 block flag, allowed by d unless the block needs 0x8000000 too.
-static inline BOOL func_01ffe0e4_inline(u32 j, u32 d) {
-    BOOL s;
+static inline BOOL func_01ffe0e4_inline(u32 tileValue, u32 requestFlags) {
+    BOOL isBlockFlagAllowed;
 
-    if (!(j & 0x100000)) {
-        s = FALSE;
-    } else if (!(d & 0x2000000)) {
-        s = FALSE;
-    } else if ((j & 0x100) && !(d & 0x8000000)) {
-        s = FALSE;
+    if (!(tileValue & 0x100000)) {
+        isBlockFlagAllowed = FALSE;
+    } else if (!(requestFlags & 0x2000000)) {
+        isBlockFlagAllowed = FALSE;
+    } else if ((tileValue & 0x100) && !(requestFlags & 0x8000000)) {
+        isBlockFlagAllowed = FALSE;
     } else {
-        s = TRUE;
+        isBlockFlagAllowed = TRUE;
     }
-    return s;
+    return isBlockFlagAllowed;
 }

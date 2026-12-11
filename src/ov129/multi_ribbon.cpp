@@ -157,9 +157,9 @@ void InitMultiRibbons(MultiRibbon *slots, s32 count) {
     GX_EndLoadTexPltt();
 }
 
-void ClearMultiRibbonStatusesAndCounts(s32 a) {
-    for (s32 a = 0; a < gMultiRibbonSlotCount; a++) {
-        gMultiRibbonSlots[a]->mStatus = MULTI_RIBBON_STATUS_FREE;
+void ClearMultiRibbonStatusesAndCounts(s32 i) {
+    for (s32 i = 0; i < gMultiRibbonSlotCount; i++) {
+        gMultiRibbonSlots[i]->mStatus = MULTI_RIBBON_STATUS_FREE;
     }
     gMultiUnmirroredRibbonCount = 0;
     gMultiMirroredRibbonCount = 0;

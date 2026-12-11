@@ -177,8 +177,8 @@ BOOL MultiCharacter::TryInitModelAndAnimation(s32 playerIndex) {
     if (gFirstCamera != NULL) {
         gFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
     }
-    BOOL v1 = gEndFadeProcess->mKindNumber == 360;
-    if (v1) {
+    BOOL isKindNumber360 = gEndFadeProcess->mKindNumber == 360;
+    if (isKindNumber360) {
         NNS_G3dMdlSetMdlDiffAll(mModelAndAnimation.mModelResource, 0x7fff);
         NNS_G3dMdlSetMdlAmbAll(mModelAndAnimation.mModelResource, 528);
     }

@@ -308,17 +308,17 @@ s32 StartOrRenewEntryId(s32 entryId, s32 archiveIndex, s32 index, s16 frameCount
 
 s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 archiveIndex, s32 c, s32 flags, s32 volume, s32 pitch, s32 pan,
                                       s16 frameCount) {
-    s32 v1;
-    SoundEntry *v2;
+    s32 renewedEntryId;
+    SoundEntry *soundEntryCopy;
     SoundEntry *soundEntry;
     c = StartOrRenewEntryId(entryId, archiveIndex, c, frameCount);
-    v1 = c;
-    soundEntry = gSoundEntryPool.FindEntryById(v1);
-    v2 = soundEntry;
-    if (v2 != NULL) {
-        SetupTrackVolumePitchAndPan(&v2->mHandle, flags, volume, pitch, pan);
+    renewedEntryId = c;
+    soundEntry = gSoundEntryPool.FindEntryById(renewedEntryId);
+    soundEntryCopy = soundEntry;
+    if (soundEntryCopy != NULL) {
+        SetupTrackVolumePitchAndPan(&soundEntryCopy->mHandle, flags, volume, pitch, pan);
     }
-    return v1;
+    return renewedEntryId;
 }
 
 s32 StartOrRenewSoundEntryId(s32 entryId, s32 index, s16 frameCount) {

@@ -46,8 +46,8 @@ BOOL LoadBurner1x6Files(void) {
 void Burner1x6ContactCallback(Collider *ownCollider, Collider *otherCollider) {
     ReactiveObject *ownOwner = (ReactiveObject *) ownCollider->mOwner;
     ReactiveObject *otherOwner = (ReactiveObject *) otherCollider->mOwner;
-    BOOL v3 = otherOwner->mGroup == 1;
-    if (v3 != 0) {
+    BOOL isGroupOne = otherOwner->mGroup == 1;
+    if (isGroupOne != 0) {
         otherOwner->func_v25(ownOwner, 0, 0x4000, 0);
     }
 }
@@ -57,9 +57,9 @@ s8 GetDirectionFromCreationParam2(u32 initWord) {
 }
 
 Burner1x6::Burner1x6() {
-    Burner1x6Fn v1 = 0;
-    mCurrentFunc = v1;
-    mPrevFunc = v1;
+    Burner1x6Fn nullFunc = 0;
+    mCurrentFunc = nullFunc;
+    mPrevFunc = nullFunc;
     mDirection = GetDirectionFromCreationParam2(mCreationParam);
 }
 

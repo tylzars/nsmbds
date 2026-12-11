@@ -1187,7 +1187,7 @@ void MultiTokenScene::RefreshSpeedUpFromTouch() {
     }
 }
 
-void MultiTokenScene::StampLinePoint(s32 column, s32 row, s32 color, s32 d) {
+void MultiTokenScene::StampLinePoint(s32 column, s32 row, s32 color, s32 size) {
     if (mIsProbingLine == 1) {
         s32 columnStart = column * 336;
         if ((mInkMap + columnStart)[row + 184] >= 3) {

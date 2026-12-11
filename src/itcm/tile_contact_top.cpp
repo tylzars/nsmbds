@@ -28,45 +28,45 @@ u32 TileContact::ProbeTopTilePoint(const TileBoundsRecord *bounds, u32 requestFl
 
 u32 TileContact::ProbeTopTileSpan(const TileBoundsRecord *bounds, u32 requestFlags) {
     u32 result;
-    s32 d;
+    s32 spanCursor;
     s32 spanEnd;
-    s32 f;
+    s32 boundsValue;
     s32 probeOffset;
     TileStrikeRecord pending;
     spanEnd = bounds->mSecond;
-    f = bounds->mFirst;
+    boundsValue = bounds->mFirst;
     result = 0;
-    if (f < spanEnd) {
-        d = f;
+    if (boundsValue < spanEnd) {
+        spanCursor = boundsValue;
     } else {
-        d = spanEnd;
-        spanEnd = f;
+        spanCursor = spanEnd;
+        spanEnd = boundsValue;
     }
-    probeOffset = d;
-    f = bounds->mThirdValues[0];
-    if (d < spanEnd) {
+    probeOffset = spanCursor;
+    boundsValue = bounds->mThirdValues[0];
+    if (spanCursor < spanEnd) {
         do {
-            result |= ProbeTopTile(probeOffset, f, requestFlags);
+            result |= ProbeTopTile(probeOffset, boundsValue, requestFlags);
             probeOffset += 0x10000;
         } while (probeOffset < spanEnd);
     }
-    result |= ProbeTopTile(spanEnd, f, requestFlags);
+    result |= ProbeTopTile(spanEnd, boundsValue, requestFlags);
     gLastTileBlockRow = 0xffff;
     gLastTileBlockColumn = 0xffff;
-    f = bounds->mThirdValues[0];
+    boundsValue = bounds->mThirdValues[0];
     if (result & 0x80000000) {
-        d -= 0x1000;
+        spanCursor -= 0x1000;
         spanEnd += 0x1000;
         result &= ~0x80000000;
     }
     pending.mStrikeTileBits = 0;
-    if (d < spanEnd) {
+    if (spanCursor < spanEnd) {
         do {
-            result |= ProbeTopBumpTile(d, f, requestFlags, &pending);
-            d += 0x10000;
-        } while (d < spanEnd);
+            result |= ProbeTopBumpTile(spanCursor, boundsValue, requestFlags, &pending);
+            spanCursor += 0x10000;
+        } while (spanCursor < spanEnd);
     }
-    result |= ProbeTopBumpTile(spanEnd, f, requestFlags, &pending);
+    result |= ProbeTopBumpTile(spanEnd, boundsValue, requestFlags, &pending);
     if (pending.mStrikeTileBits != 0 && pending.mStrikeTileBits & TILE_VALUE_STRIKE_BLOCK) {
         ResolveTileStrike(pending.mStrikePosX, pending.mStrikePosY, pending.mStrikeTileBits & TILE_STRIKE_RESOLVE_MASK,
                           0, 3, 0, mOwnerSlot, GetOwnerGroup());
@@ -74,7 +74,7 @@ u32 TileContact::ProbeTopTileSpan(const TileBoundsRecord *bounds, u32 requestFla
     return result;
 }
 
-u32 TileContact::ProbeTopTile(s32 b, s32 c, u32 requestFlags) {
+u32 TileContact::ProbeTopTile(s32 offsetX, s32 offsetY, u32 requestFlags) {
     s32 positionY;
     s32 probeY;
     s32 passesTileTest;
@@ -89,14 +89,14 @@ u32 TileContact::ProbeTopTile(s32 b, s32 c, u32 requestFlags) {
     s32 cellY;
     u32 tileTestMask;
     s32 tableKind;
-    s32 q;
+    s32 maskedTileBits;
     s32 r;
-    s32 a;
+    s32 isBlockFlagAllowed;
 
     position = mPosition;
     positionY = position->y;
-    probeY = -(positionY + c);
-    tileX = (position->x + b) >> 12;
+    probeY = -(positionY + offsetY);
+    tileX = (position->x + offsetX) >> 12;
     tileY = probeY >> 12;
     tileValue = GetTileValueAt(tileX, tileY);
     if (tileValue == 0x100007) {
@@ -162,8 +162,8 @@ u32 TileContact::ProbeTopTile(s32 b, s32 c, u32 requestFlags) {
             if (tileValue & 0x140000) {
                 result |= 0x80000000;
             }
-            a = func_01ffe0e4_inline(tileValue, requestFlags);
-            if (a != 0 && (requestFlags & 0x10000000)) {
+            isBlockFlagAllowed = func_01ffe0e4_inline(tileValue, requestFlags);
+            if (isBlockFlagAllowed != 0 && (requestFlags & 0x10000000)) {
                 return 0;
             }
             if (tileValue & 0x8000000) {
@@ -175,8 +175,8 @@ u32 TileContact::ProbeTopTile(s32 b, s32 c, u32 requestFlags) {
                 yMask = 0xf000;
                 passesTileTest = 1;
             }
-            q = tileValue & 0x80000400;
-            if (q != 0 && (tileValue & 0xf000) != 0x3000) {
+            maskedTileBits = tileValue & 0x80000400;
+            if (maskedTileBits != 0 && (tileValue & 0xf000) != 0x3000) {
                 r = mPrevPos.mY;
                 if (r != 0) {
                     if (-r > cellNegY) {
@@ -189,28 +189,28 @@ u32 TileContact::ProbeTopTile(s32 b, s32 c, u32 requestFlags) {
                 }
             }
             if (passesTileTest != 0) {
-                if (q != 0) {
+                if (maskedTileBits != 0) {
                     result |= 0x40000000;
                 } else {
                     requestFlags &= ~0x40000000;
                 }
                 if (TryStoreBestTileSevenAsZero(tileValue) != 0 &&
                     (requestFlags & TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS) == 0) {
-                    c = -positionY & -0x1000;
-                    b = -(probeY & yMask);
+                    offsetY = -positionY & -0x1000;
+                    offsetX = -(probeY & yMask);
                     if (mPosDelta.mY != 0) {
                         r = mPosDelta.mY - 0x1000;
                         if (r > -0x2000) {
                             r = -0x2000;
                         }
-                        if (b < r) {
-                            b = r;
+                        if (offsetX < r) {
+                            offsetX = r;
                         }
-                        if (b > 0) {
-                            b = 0;
+                        if (offsetX > 0) {
+                            offsetX = 0;
                         }
                     }
-                    mPosition->y = -(c + b);
+                    mPosition->y = -(offsetY + offsetX);
                 }
                 result |= 0x100;
             }
@@ -229,7 +229,7 @@ u32 TileContact::ProbeTopBumpTile(s32 offsetX, s32 offsetY, u32 requestFlags, Ti
     s32 cellNegY;
     s32 cellX;
     s32 cellY;
-    s32 s;
+    s32 isBlockFlagAllowed;
 
     position = mPosition;
     probeY = -(position->y + offsetY);
@@ -252,8 +252,8 @@ u32 TileContact::ProbeTopBumpTile(s32 offsetX, s32 offsetY, u32 requestFlags, Ti
                 result |= 0x80000000;
             }
         } else if (tileValue & 0x100000) {
-            s = func_01ffe0e4_inline(tileValue, requestFlags);
-            if (s != 0) {
+            isBlockFlagAllowed = func_01ffe0e4_inline(tileValue, requestFlags);
+            if (isBlockFlagAllowed != 0) {
                 if (ResolveTileStrike(cellX, cellY, tileValue & 0xff, 1, 3, 0, mOwnerSlot, GetOwnerGroup()) != 0) {
                     result |= 0x80000000;
                 } else if (requestFlags & 0x4000000) {

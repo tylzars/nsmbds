@@ -254,9 +254,9 @@ s32 TwoCameraScene::GetScreenMode() {
     return 2;
 }
 
-void StartSoundSeqWithPanFromX(s32 offsetTableIndex, s32 b, s32 fixedX) {
-    b += gSoundSeqOffsetTable[offsetTableIndex];
-    StartSoundSeqArcAndSetupTracks(0, b, 4, 0, 0, ComputeSoundPanFromCenterX2(fixedX));
+void StartSoundSeqWithPanFromX(s32 offsetTableIndex, s32 seqIndex, s32 fixedX) {
+    seqIndex += gSoundSeqOffsetTable[offsetTableIndex];
+    StartSoundSeqArcAndSetupTracks(0, seqIndex, 4, 0, 0, ComputeSoundPanFromCenterX2(fixedX));
 }
 
 s32 ComputeSoundPanFromCenterX2(s32 fixedX) {

@@ -30,7 +30,7 @@ public:
     virtual void func_v47();
     virtual void ReactToSpinJumpContact();
     virtual void ReactToBlueShellSlide();
-    BOOL AdvanceShrinkCreateThenEnd(s32 a);
+    BOOL AdvanceShrinkCreateThenEnd(s32 funcArgument);
     BOOL AdvanceRotateToSlotObjectAndSound(s32 funcArgument);
     void RefreshNodeOffsetPosition();
     void AdvanceCurrentFuncOrDefault(s32 funcArgument);
@@ -70,7 +70,7 @@ public:
     virtual void func_v47();
     virtual void ReactToSpinJumpContact();
     virtual void ReactToBlueShellSlide();
-    BOOL AdvanceShrinkCreateThenEnd(s32 a);
+    BOOL AdvanceShrinkCreateThenEnd(s32 funcArgument);
     BOOL AdvanceFaceUntilAnimationEnds(s32 argument);
     BOOL AdvanceRotateAndAddProjectile(s32 funcArgument);
     void RefreshColliderNodePosition();

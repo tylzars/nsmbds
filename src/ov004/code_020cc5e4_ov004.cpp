@@ -170,14 +170,14 @@ void DropSlot::AdvanceFallAndCountCrossings() {
     s32 frames;
     s32 halfValue;
     s32 quadraticValue;
-    s32 d;
+    s32 linearTerm;
     s32 linearCoefficient;
     u32 frameSquare;
     linearCoefficient = gLinearCoefficientsByCrossing[mCrossingCount];
     frames = mFramesSinceCrossing;
-    d = linearCoefficient;
+    linearTerm = linearCoefficient;
     frameSquare = frames * frames;
-    quadraticValue = frames * d - frameSquare * gQuadraticCoefficientsByCrossing[mCrossingCount];
+    quadraticValue = frames * linearTerm - frameSquare * gQuadraticCoefficientsByCrossing[mCrossingCount];
     halfValue = quadraticValue >> 1;
     mYFixed = mYFixed - halfValue * 5;
     mY = mYFixed >> 12;

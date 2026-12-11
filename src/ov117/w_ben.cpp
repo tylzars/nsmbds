@@ -149,7 +149,7 @@ void ResolveWBenTopContact(WBen *wben, ReactiveObject *reactiveObject) {
     }
 }
 
-void NopWBenUndersideContact(WBen *a, ReactiveObject *reactiveObject) {
+void NopWBenUndersideContact(WBen *wben, ReactiveObject *reactiveObject) {
     BOOL isReactiveObjectGroup = reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
     if (isReactiveObjectGroup) {
         return;
@@ -164,7 +164,7 @@ void ResolveWBenSideContact(WBen *wben, ReactiveObject *reactiveObject) {
     func_ov117_0218dccc_inline(wben);
 }
 
-BOOL ResolveWBenContact(Collider *collider, Collider *b) {
+BOOL ResolveWBenContact(Collider *collider, Collider *unusedCollider) {
     return func_ov117_0218dc30_inline2(collider);
 }
 
@@ -183,7 +183,7 @@ BOOL WBen::SetCurrentFunc(WBenFn newFunc, s32 funcArgument) {
     return TRUE;
 }
 
-BOOL WBen::AdvanceUntilContactThenRotate(s32 a) {
+BOOL WBen::AdvanceUntilContactThenRotate(s32 funcArgument) {
     s16 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -191,7 +191,7 @@ BOOL WBen::AdvanceUntilContactThenRotate(s32 a) {
         if (mHasContact != 0) {
             PlaneVector nearestOffset;
             FindNearestSlotObject(&nearestOffset.mX, &nearestOffset.mY);
-            Vector *v3 = NULL;
+            Vector *nullVector = NULL;
             s32 shouldRotateAway = 0;
             switch (mFacing) {
                 case 0:
@@ -217,18 +217,18 @@ BOOL WBen::AdvanceUntilContactThenRotate(s32 a) {
                 case 4:
                 case 6:
                     shouldRotateAway = 1;
-                    mBounds.SetLocalBoundsFromInts(-0x8000, 0x2a000, 0x8000, 0, v3);
+                    mBounds.SetLocalBoundsFromInts(-0x8000, 0x2a000, 0x8000, 0, nullVector);
                     break;
                 case 5:
                     if (nearestOffset.mX > 10 && nearestOffset.mX <= 45 && nearestOffset.mY > 0) {
                         shouldRotateAway = 1;
-                        mBounds.SetLocalBoundsFromInts(-0x8000, 0, 0x8000, -0x28000, v3);
+                        mBounds.SetLocalBoundsFromInts(-0x8000, 0, 0x8000, -0x28000, nullVector);
                     }
                     break;
                 case 7:
                     if (nearestOffset.mX < -8 && nearestOffset.mX > -56 && nearestOffset.mY > 0) {
                         shouldRotateAway = 1;
-                        mBounds.SetLocalBoundsFromInts(-0x8000, 0, 0x8000, -0x28000, v3);
+                        mBounds.SetLocalBoundsFromInts(-0x8000, 0, 0x8000, -0x28000, nullVector);
                     }
                     break;
             }
@@ -243,7 +243,7 @@ BOOL WBen::AdvanceUntilContactThenRotate(s32 a) {
     return TRUE;
 }
 
-BOOL WBen::AdvanceRotateAway(s32 a) {
+BOOL WBen::AdvanceRotateAway(s32 funcArgument) {
     s16 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
@@ -321,7 +321,7 @@ BOOL WBen::AdvanceRotateAway(s32 a) {
     return TRUE;
 }
 
-BOOL WBen::AdvanceUntilNearestOutOfRange(s32 a) {
+BOOL WBen::AdvanceUntilNearestOutOfRange(s32 funcArgument) {
     s16 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         StartSoundId(SE_OBJ_FLIPPER, &mPos);
@@ -447,7 +447,7 @@ const ColliderParams gWBenFacing6ColliderParams = {
 const ColliderParams gWBenFacing4ColliderParams = {
     0x18000, -0x4000, 0x10000, 0xc000, 4, 0, 3, 0, 0, (ColliderContactFn) ResolveWBenContact};
 
-BOOL WBen::AdvanceQuiver(s32 a) {
+BOOL WBen::AdvanceQuiver(s32 funcArgument) {
     s16 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mTimer = 4;
@@ -468,7 +468,7 @@ BOOL WBen::AdvanceQuiver(s32 a) {
     return TRUE;
 }
 
-BOOL WBen::AdvanceRotateBack(s32 a) {
+BOOL WBen::AdvanceRotateBack(s32 funcArgument) {
     s16 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         switch (mFacing) {

@@ -117,23 +117,23 @@ void PendulumPlatform::UpdateAngleFromPhase() {
     mRotation.mAngleZ = (s32) ((u32) sineValue * amplitude) >> 12;
 }
 
-void PendulumPlatform::UpdateAmplitude(s32 a, s32 otherInputCount) {
+void PendulumPlatform::UpdateAmplitude(s32 inputValue, s32 otherInputCount) {
     s32 phase = mPhase;
     s32 sineValue = data_02080304[((phase & 0x7fff) >> 4) * 2];
     s32 v3 = 0x1000 - sineValue;
     if (otherInputCount != 0) {
-        a = 2;
-    } else if (a != 0) {
+        inputValue = 2;
+    } else if (inputValue != 0) {
         s32 shiftedPhase = (s16) (phase + 0x4000);
-        if ((shiftedPhase ^ a) < 0) {
-            a = 2;
+        if ((shiftedPhase ^ inputValue) < 0) {
+            inputValue = 2;
         } else {
-            a = 1;
+            inputValue = 1;
         }
     } else {
-        a = 0;
+        inputValue = 0;
     }
-    switch (a) {
+    switch (inputValue) {
         case 0:
             v3 = v3 * mDecayGain >> 12;
             break;
@@ -157,7 +157,7 @@ void PendulumPlatform::UpdateAmplitude(s32 a, s32 otherInputCount) {
     mAmplitude = v3;
 }
 
-BOOL PendulumPlatform::AdvanceRiderDriven(s32 a) {
+BOOL PendulumPlatform::AdvanceRiderDriven(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;

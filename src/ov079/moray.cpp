@@ -115,8 +115,8 @@ void Moray::KnockBackCurrentPlayer() {
 
 void Moray::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     BOOL isInvulnerable;
-    SlotPlayer *p = (SlotPlayer *) reactiveObject;
-    if (p->mInvulnerableTimer != 0 || p->mSecondInvulnerableTimer != 0) {
+    SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
+    if (slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0) {
         isInvulnerable = TRUE;
     } else {
         isInvulnerable = FALSE;
@@ -557,9 +557,9 @@ BOOL Moray::AdvanceUntilPlayerNear() {
             mNearestPlayerTimer = mNearestPlayerTimer - 1;
         }
         if (mNearestPlayerTimer == 0) {
-            s32 v2;
-            s32 v3;
-            SlotPlayer *nearestSlotObject = FindNearestSlotObject(&v2, &v3);
+            s32 horizontalOut;
+            s32 verticalOut;
+            SlotPlayer *nearestSlotObject = FindNearestSlotObject(&horizontalOut, &verticalOut);
             mNearestPlayer = nearestSlotObject;
             Vector &nearestPosRef = nearestSlotObject->mPos;
             Vector nearestPos = nearestPosRef;

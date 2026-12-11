@@ -128,8 +128,8 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceShownState(s32 a);
-    BOOL AdvanceHiddenState(s32 a);
+    BOOL AdvanceShownState(s32 funcArgument);
+    BOOL AdvanceHiddenState(s32 funcArgument);
     void AddLinesToList();
     void RemoveLinesFromList2();
     void UpdateLineOffsets();
@@ -232,9 +232,9 @@ public:
     virtual BOOL AdvanceNormalState();
     void FlushBufferAndDrawAtRoundedPosition();
     void NopDraw();
-    BOOL AdvanceMovingState(s32 a);
-    BOOL AdvanceShownState(s32 a);
-    BOOL AdvanceHiddenState(s32 a);
+    BOOL AdvanceMovingState(s32 funcArgument);
+    BOOL AdvanceShownState(s32 funcArgument);
+    BOOL AdvanceHiddenState(s32 funcArgument);
     BOOL TryCombineRiderPushedSideBit();
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(RiderStartedQuadFn newFunc, s32 funcArgument);
@@ -290,7 +290,7 @@ public:
     virtual BOOL AdvanceNormalState();
     void SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback);
     void SetRenderObjectUser(void *user);
-    BOOL AdvanceMovingState(s32 a);
+    BOOL AdvanceMovingState(s32 funcArgument);
     BOOL AdvanceUntilPlayerContact(s32 funcArgument);
     void CarryFlaggedPlayers();
     void RecordSlotCarried(u32 slot);

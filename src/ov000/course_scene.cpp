@@ -48,8 +48,8 @@
 #include "ov000/course_scene.h"
 #include "ov000/unk_types.h"
 
-static inline BOOL func_ov000_020a3310_inline(u8 a) {
-    return a != 0 && a != 9 && a != 8;
+static inline BOOL func_ov000_020a3310_inline(u8 connectionState) {
+    return connectionState != 0 && connectionState != 9 && connectionState != 8;
 }
 
 static inline BOOL func_ov000_020a3b08_inline() {
@@ -292,12 +292,12 @@ s32 CourseScene::Release() {
     }
     NopReleaseG3d();
     ReleaseKindModelsInPool();
-    u16 a = gRequestedKind;
+    u16 requestedKind = gRequestedKind;
     gFadeInBlendPlane1 = 1;
     gFadeInBlendPlane2 = 62;
     gFadeInBlendEv1 = 16;
     gFadeInBlendEv2 = 16;
-    if (a == 9) {
+    if (requestedKind == 9) {
         CopyGameCountersToCache();
     }
     BOOL isLinkSession = gLinkSessionKind != 0;
@@ -475,8 +475,8 @@ void CourseScene::AdvanceActiveState() {
             }
             AdvanceEntryObjects();
             {
-                BOOL g = gCourseGateFlags == 0;
-                if (g) {
+                BOOL isFlagWordZero = gCourseGateFlags == 0;
+                if (isFlagWordZero) {
                     if (gTileMapView->UpdateStuckWatch()) {
                         gMenuChoiceIndex = 1;
                         gMenuPage = COURSE_MENU_PAGE_CONFIRM_ONLY_SECOND;

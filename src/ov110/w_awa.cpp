@@ -71,17 +71,17 @@ void WAwa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactive
     Vector reactiveCenterOffset = *reactiveCenterOffsetPtr;
     Vector *ownerCenterOffsetPtr = &owner->mCenterOffset;
     Vector ownerCenterOffset = *ownerCenterOffsetPtr;
-    Vector v6 = ((ComputeVectorFn) ComputeVectorDifference)(
+    Vector pushVector = ((ComputeVectorFn) ComputeVectorDifference)(
         ((ComputeVectorFn) ComputeVectorSum)(ownerPos, ownerCenterOffset),
         ((ComputeVectorFn) ComputeVectorSum)(reactivePos, reactiveCenterOffset));
-    v6.z = 0;
-    v6 = NormalizeUnlessZero(v6);
-    v6.MultiplyInPlace(0x1700);
+    pushVector.z = 0;
+    pushVector = NormalizeUnlessZero(pushVector);
+    pushVector.MultiplyInPlace(0x1700);
     s32 slot = reactiveObject->mOwnerSlot;
     mPushedSlot[slot] = slot;
     mPushTimer[slot] = 4;
-    mPushVelocity[slot].mX = -v6.x;
-    mPushVelocity[slot].mY = -v6.y;
+    mPushVelocity[slot].mX = -pushVector.x;
+    mPushVelocity[slot].mY = -pushVector.y;
     mIsTimerRunning = 1;
     mUnk_4d0 = 0;
     mTimer = 0x40;
@@ -90,8 +90,8 @@ void WAwa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactive
 }
 
 void WAwa::ReactToPowerThreeContact() {
-    Vector v1(mPos);
-    CreateEmitters118To120At(v1);
+    Vector emitterPosition(mPos);
+    CreateEmitters118To120At(emitterPosition);
     ReactiveObject::ReactToPowerThreeContact();
 }
 

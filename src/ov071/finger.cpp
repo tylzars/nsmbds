@@ -35,9 +35,9 @@ BOOL LoadFingerFiles(void) {
 }
 
 Finger::Finger() {
-    FingerFn v1 = 0;
-    mCurrentFunc = v1;
-    mPrevFunc = v1;
+    FingerFn nullFunc = 0;
+    mCurrentFunc = nullFunc;
+    mPrevFunc = nullFunc;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;

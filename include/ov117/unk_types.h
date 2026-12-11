@@ -51,11 +51,11 @@ public:
     virtual s32 DrawObject();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
-    BOOL AdvanceRotateBack(s32 a);
-    BOOL AdvanceQuiver(s32 a);
-    BOOL AdvanceUntilNearestOutOfRange(s32 a);
-    BOOL AdvanceRotateAway(s32 a);
-    BOOL AdvanceUntilContactThenRotate(s32 a);
+    BOOL AdvanceRotateBack(s32 funcArgument);
+    BOOL AdvanceQuiver(s32 funcArgument);
+    BOOL AdvanceUntilNearestOutOfRange(s32 funcArgument);
+    BOOL AdvanceRotateAway(s32 funcArgument);
+    BOOL AdvanceUntilContactThenRotate(s32 funcArgument);
     BOOL SetCurrentFunc(WBenFn newFunc, s32 funcArgument);
     WBenFn GetAdvanceUntilContactThenRotateAfterRotateBackFacing6();
     WBenFn GetAdvanceQuiverFunc();
@@ -95,7 +95,7 @@ extern const u8 gListIndexByKind[8];
 extern const ColliderParams gWBenFacing4ColliderParams;
 extern const ColliderParams gWBenFacing6ColliderParams;
 
-void NopWBenUndersideContact(WBen *a, ReactiveObject *reactiveObject);
+void NopWBenUndersideContact(WBen *wben, ReactiveObject *reactiveObject);
 void ResolveWBenTopContact(WBen *wben, ReactiveObject *reactiveObject);
 
-BOOL ResolveWBenContact(Collider *collider, Collider *b);
+BOOL ResolveWBenContact(Collider *collider, Collider *unusedCollider);

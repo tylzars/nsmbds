@@ -29,7 +29,7 @@ public:
     virtual s32 ReactToHazard();
     virtual void ReactToEnemyContact();
     virtual void StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAcceleration, u8 d);
-    BOOL AdvanceRollAndGrow(s32 a);
+    BOOL AdvanceRollAndGrow(s32 funcArgument);
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(IYukidamaFn newFunc, s32 funcArgument);
 

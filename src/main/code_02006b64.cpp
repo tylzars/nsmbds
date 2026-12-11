@@ -956,9 +956,9 @@ void ResetFlagsSlotsAndRandom(void) {
     s32 collectedCoinCount = 0;
     s32 starCoinCount = 0;
     s32 invincibleTimer = 0;
-    s32 e = 0;
-    s32 f = 0;
-    s32 g = 0;
+    s32 initialValue = 0;
+    s32 initialPosition = 0;
+    s32 initialCopiedFlag = 0;
 
     gIsChildCreatePending = 1;
     data_02085a64 = 0;
@@ -969,10 +969,10 @@ void ResetFlagsSlotsAndRandom(void) {
         SetCollectedCoinCount(i, collectedCoinCount);
         SetStarCoinCount(i, starCoinCount);
         SetInvincibleTimer(i, invincibleTimer);
-        SetSlotUnreadValue(i, e);
-        gSlotFlags[i] = f;
-        SetSlotPositionAndCopyFlag(i, f, f);
-        gSlotCopiedFlags[i] = g;
+        SetSlotUnreadValue(i, initialValue);
+        gSlotFlags[i] = initialPosition;
+        SetSlotPositionAndCopyFlag(i, initialPosition, initialPosition);
+        gSlotCopiedFlags[i] = initialCopiedFlag;
     }
     gCurrentFlatItemIndex = -1;
     SetRandomSeed(&gCountedRandomState, 1);

@@ -693,15 +693,15 @@ BOOL IsEveryPieceReady(void) {
 
 u8 ComputeWeightedKindAndLowerCount(void) {
     u8 kind = 0;
-    s32 v2 = 0;
+    s32 weightedTotal = 0;
     s32 kindIndex;
     for (kindIndex = 0; kindIndex < 8; kindIndex++) {
-        v2 += gKindCountsRemaining[kindIndex];
+        weightedTotal += gKindCountsRemaining[kindIndex];
     }
-    v2 = v2 * (s32) ((AdvanceRandomAndSetCaller() & 0x7fffffff) >> 19) >> 12;
+    weightedTotal = weightedTotal * (s32) ((AdvanceRandomAndSetCaller() & 0x7fffffff) >> 19) >> 12;
     for (kindIndex = 0; kindIndex < 8; kindIndex++) {
-        v2 -= gKindCountsRemaining[kindIndex];
-        if (v2 < 0) {
+        weightedTotal -= gKindCountsRemaining[kindIndex];
+        if (weightedTotal < 0) {
             kind = kindIndex;
             gKindCountsRemaining[kindIndex]--;
             break;
@@ -728,14 +728,14 @@ void StartAllPiecesMoveOffLeft(void) {
 
 void AdvancePiecesAndRemovePair(void) {
     Piece *piece = gFirstPiece;
-    s16 v2;
+    s16 slotIndex;
     s16 v3;
     if (gFirstTouchedPiece != NULL && gSecondTouchedPiece != NULL) {
         if (ApproachTargetValueHalfword(&gPairRemoveTimer, 0, 1) != 0) {
-            v2 = gSecondTouchedPiece->mSlotIndex;
+            slotIndex = gSecondTouchedPiece->mSlotIndex;
             v3 = gFirstTouchedPiece->mSlotIndex;
-            if (v3 > v2) {
-                gActivePieceCountFixed = v2 << 12;
+            if (v3 > slotIndex) {
+                gActivePieceCountFixed = slotIndex << 12;
             } else {
                 gActivePieceCountFixed = v3 << 12;
             }
@@ -745,7 +745,7 @@ void AdvancePiecesAndRemovePair(void) {
             gFirstTouchedPiece = NULL;
             ApproachTargetValue(&gPiecesRemaining, 0, 2);
         }
-        v2 = 0;
+        slotIndex = 0;
         if (gActivePieceCountFixed >> 12 <= 0) {
             return;
         }
@@ -754,18 +754,18 @@ void AdvancePiecesAndRemovePair(void) {
                 return;
             }
             if (piece->mState == 1) {
-                piece->AdvanceStateAtSlot(v2);
+                piece->AdvanceStateAtSlot(slotIndex);
             }
-            v2++;
+            slotIndex++;
             piece = piece->mNextPiece;
-        } while (v2 < gActivePieceCountFixed >> 12);
+        } while (slotIndex < gActivePieceCountFixed >> 12);
     } else {
         v3 = gPiecesRemaining;
         if (v3 > 20) {
             v3 = 20;
         }
         ApproachTargetValue(&gActivePieceCountFixed, v3 << 12, 2048);
-        v2 = 0;
+        slotIndex = 0;
         if (gActivePieceCountFixed >> 12 <= 0) {
             return;
         }
@@ -773,10 +773,10 @@ void AdvancePiecesAndRemovePair(void) {
             if (piece == NULL) {
                 return;
             }
-            piece->AdvanceStateAtSlot(v2);
-            v2++;
+            piece->AdvanceStateAtSlot(slotIndex);
+            slotIndex++;
             piece = piece->mNextPiece;
-        } while (v2 < gActivePieceCountFixed >> 12);
+        } while (slotIndex < gActivePieceCountFixed >> 12);
     }
 }
 

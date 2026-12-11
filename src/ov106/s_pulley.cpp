@@ -275,7 +275,7 @@ BOOL SPulley::AdvanceMoveByRiders(s32 funcArgument) {
         } else {
             u32 platformRiderBits = GetPlatformRiderBits();
             s32 prevOffsetYPerCall = mOffsetYPerCall;
-            s32 v3 = 0;
+            s32 matchingRiderBits = 0;
             s32 newOffsetYPerCall;
             switch (platformRiderBits) {
                 case SPULLEY_RIDER_BITS_SECOND_PLATFORM:
@@ -288,12 +288,12 @@ BOOL SPulley::AdvanceMoveByRiders(s32 funcArgument) {
                     if (prevOffsetYPerCall < 0) {
                         newOffsetYPerCall = prevOffsetYPerCall + 320;
                         if (newOffsetYPerCall > 0) {
-                            newOffsetYPerCall = v3;
+                            newOffsetYPerCall = matchingRiderBits;
                         }
                     } else {
                         newOffsetYPerCall = prevOffsetYPerCall - 320;
                         if (newOffsetYPerCall < 0) {
-                            newOffsetYPerCall = v3;
+                            newOffsetYPerCall = matchingRiderBits;
                         }
                     }
                     break;
@@ -310,12 +310,12 @@ BOOL SPulley::AdvanceMoveByRiders(s32 funcArgument) {
             mOffsetY = mOffsetY + newOffsetYPerCall;
             if (mOffsetY > mOffsetYLimit) {
                 mOffsetY = mOffsetYLimit;
-                v3 = platformRiderBits & SPULLEY_RIDER_BITS_FIRST_PLATFORM;
+                matchingRiderBits = platformRiderBits & SPULLEY_RIDER_BITS_FIRST_PLATFORM;
                 newOffsetYPerCall = 0;
             } else if (mOffsetY < 0) {
                 newOffsetYPerCall = 0;
                 mOffsetY = newOffsetYPerCall;
-                v3 = platformRiderBits & SPULLEY_RIDER_BITS_SECOND_PLATFORM;
+                matchingRiderBits = platformRiderBits & SPULLEY_RIDER_BITS_SECOND_PLATFORM;
             }
             if (newOffsetYPerCall != 0) {
                 Vector soundPos(mPos);
@@ -324,7 +324,7 @@ BOOL SPulley::AdvanceMoveByRiders(s32 funcArgument) {
             }
             mOffsetYPerCall = newOffsetYPerCall;
             UpdatePlatformY();
-            if (v3 != 0) {
+            if (matchingRiderBits != 0) {
                 mScorePos.x = 0;
                 mScorePos.y = 0;
                 mScorePos.z = 0;

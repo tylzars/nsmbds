@@ -309,28 +309,28 @@ void Bakubaku::AdvanceTowardNearestSlotObject(s32 speed) {
     centerOffset.x = centerOffsetPtr->x;
     centerOffset.y = centerOffsetPtr->y;
     centerOffset.z = centerOffsetPtr->z;
-    Vector e = ComputeVectorSum(ComputeVectorDifference(nearestPos, mPos), centerOffset);
-    mOffsetToNearest.x = e.x;
-    mOffsetToNearest.y = e.y;
-    mOffsetToNearest.z = e.z;
-    e.z = 0;
+    Vector offsetVector = ComputeVectorSum(ComputeVectorDifference(nearestPos, mPos), centerOffset);
+    mOffsetToNearest.x = offsetVector.x;
+    mOffsetToNearest.y = offsetVector.y;
+    mOffsetToNearest.z = offsetVector.z;
+    offsetVector.z = 0;
     u8 nearestHorizontalSignBit = GetNearestHorizontalSignBit(this, &mPos);
     if (mFacing == nearestHorizontalSignBit) {
         s16 targetAngle;
         if (mFacing != FACING_RIGHT) {
-            targetAngle = ComputeAngleFromComponents(e.x, -e.y) + 0x4000;
+            targetAngle = ComputeAngleFromComponents(offsetVector.x, -offsetVector.y) + 0x4000;
         } else {
-            targetAngle = ComputeAngleFromComponents(e.x, e.y) - 0x4000;
+            targetAngle = ComputeAngleFromComponents(offsetVector.x, offsetVector.y) - 0x4000;
         }
         ApproachTargetAngle(&mRotation.mAngleX, targetAngle, 0x200);
     } else {
         mFacing = nearestHorizontalSignBit;
         mIsRotatingYaw = 1;
     }
-    e = NormalizeUnlessZero(e);
-    e.MultiplyInPlace(speed);
-    s32 velocityY = e.y;
-    mVelocity.x = e.x;
+    offsetVector = NormalizeUnlessZero(offsetVector);
+    offsetVector.MultiplyInPlace(speed);
+    s32 velocityY = offsetVector.y;
+    mVelocity.x = offsetVector.x;
     mVelocity.y = velocityY;
     mVelocity.z = 0;
     AdvancePosByVelocity();
@@ -389,14 +389,14 @@ BOOL Bakubaku::AdvanceSuckThenBite() {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        s32 v4 = 0;
-        mModel.StartAnimation(1, 0x40000000, 0x800, v4);
+        s32 zero = 0;
+        mModel.StartAnimation(1, 0x40000000, 0x800, zero);
         mPos.z = 0x100000;
         mApproachSpeed = 0xc00;
-        mHasSecondColliderContact = v4;
-        mIsPlayerAtNode = v4;
-        mAnimationHoldTimer = v4;
-        mHasStartedAnimationHold = v4;
+        mHasSecondColliderContact = zero;
+        mIsPlayerAtNode = zero;
+        mAnimationHoldTimer = zero;
+        mHasStartedAnimationHold = zero;
     } else if (step == -1) {
         mPos.z = 0x80000;
     } else {
