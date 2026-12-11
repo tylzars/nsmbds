@@ -385,7 +385,7 @@ BOOL Jugem::AdvanceCreateAndThrow(s32 funcArgument) {
         }
         if ((((u32) mJugemCloudAndBodyNsbmdAndNsbca[1].mFrameIndexCounter.mFramePosition << 4) >> 16) == 0x3b &&
             mCarriedObjectId != 0) {
-            Togezo *thrownTogezo = (Togezo *) FindObjectById(mCarriedObjectId);
+            Togezo *thrownTogezo = FindObjectById<Togezo>(mCarriedObjectId);
             if (thrownTogezo != NULL) {
                 thrownTogezo->mIsCarried = 0;
                 SetThrownVelocity(thrownTogezo);
@@ -487,6 +487,73 @@ BOOL Jugem::AdvanceEmptyCloud(s32 funcArgument) {
     return TRUE;
 }
 
+inline void Jugem::SteerFromRiderKeys(SlotPlayer *rider) {
+    if (rider->mDownBits != 0) {
+        if (func_ov066_02177260_inline(rider->mPower, SLOT_PLAYER_STATE_POWER_GIANT) != 0) {
+            mVerticalAcceleration = -0x100;
+            mVerticalTarget = -0x1300;
+        } else if (rider->IsUpKeyDown() != 0) {
+            mVerticalAcceleration = -0x100;
+            mVerticalTarget = 0xd00;
+        } else if (rider->IsDownKeyDown() != 0) {
+            mVerticalAcceleration = -0x100;
+            mVerticalTarget = -0x1300;
+        } else {
+            mVerticalAcceleration = -0x80;
+            mVerticalTarget = -0x300;
+        }
+        if (rider->IsLeftKeyDown() != 0) {
+            mFacing = FACING_LEFT;
+            mSpeedPerCall = 0x100;
+            mTargetVelocity.x = -0x1000;
+        } else if (rider->IsRightKeyDown() == 0) {
+            mSpeedPerCall = 0x80;
+            mTargetVelocity.x = 0;
+        } else {
+            mFacing = FACING_RIGHT;
+            mSpeedPerCall = 0x100;
+            mTargetVelocity.x = 0x1000;
+        }
+    } else {
+        mSpeedPerCall = 0x80;
+        mVerticalAcceleration = -0x80;
+        mTargetVelocity.x = 0;
+        mVerticalTarget = -0x300;
+    }
+}
+
+inline void Jugem::ClampToViewAndLimits() {
+    s32 viewLeft = gViewLeft[mRiderSlot];
+    if (viewLeft > mPos.x) {
+        mPos.x = viewLeft;
+        if (mVelocity.x < 0) {
+            mVelocity.x = 0;
+        }
+    } else {
+        s32 viewRight = viewLeft + gViewWidth[mRiderSlot];
+        if (viewRight < mPos.x) {
+            mPos.x = viewRight;
+            if (mVelocity.x > 0) {
+                mVelocity.x = 0;
+            }
+        }
+    }
+    s32 horizontalLimit = gHorizontalLimit;
+    if (horizontalLimit != 0 && mPos.x > horizontalLimit) {
+        mPos.x = horizontalLimit;
+        if (mVelocity.x > 0) {
+            mVelocity.x = 0;
+        }
+    }
+    s32 slot = mRiderSlot;
+    if (-gViewTop[slot] < mPos.y + 0x10000) {
+        mPos.y = -0x10000 - gSlotTopBounds[slot];
+        if (mVelocity.y > 0) {
+            mVelocity.y = 0;
+        }
+    }
+}
+
 BOOL Jugem::AdvanceCarryRider(s32 funcArgument) {
     s32 horizontalScale;
     s32 verticalScale;
@@ -567,38 +634,7 @@ BOOL Jugem::AdvanceCarryRider(s32 funcArgument) {
             mVelocity.y = 0;
             mPos.y = rider->mPos.y;
         }
-        if (rider->mDownBits != 0) {
-            if (func_ov066_02177260_inline(rider->mPower, SLOT_PLAYER_STATE_POWER_GIANT) != 0) {
-                mVerticalAcceleration = -0x100;
-                mVerticalTarget = -0x1300;
-            } else if (rider->IsUpKeyDown() != 0) {
-                mVerticalAcceleration = -0x100;
-                mVerticalTarget = 0xd00;
-            } else if (rider->IsDownKeyDown() != 0) {
-                mVerticalAcceleration = -0x100;
-                mVerticalTarget = -0x1300;
-            } else {
-                mVerticalAcceleration = -0x80;
-                mVerticalTarget = -0x300;
-            }
-            if (rider->IsLeftKeyDown() != 0) {
-                mFacing = FACING_LEFT;
-                mSpeedPerCall = 0x100;
-                mTargetVelocity.x = -0x1000;
-            } else if (rider->IsRightKeyDown() == 0) {
-                mSpeedPerCall = 0x80;
-                mTargetVelocity.x = 0;
-            } else {
-                mFacing = FACING_RIGHT;
-                mSpeedPerCall = 0x100;
-                mTargetVelocity.x = 0x1000;
-            }
-        } else {
-            mSpeedPerCall = 0x80;
-            mVerticalAcceleration = -0x80;
-            mTargetVelocity.x = 0;
-            mVerticalTarget = -0x300;
-        }
+        SteerFromRiderKeys(rider);
         if (mFacing == FACING_LEFT) {
             mRotation.mAngleY = mRotation.mAngleY - 0x200;
             if (mRotation.mAngleY < -0x2000) {
@@ -613,35 +649,7 @@ BOOL Jugem::AdvanceCarryRider(s32 funcArgument) {
         ApproachTargetVelocityX();
         ApproachTargetVelocityY();
         AdvancePosByVelocity();
-        s32 viewLeft = gViewLeft[mRiderSlot];
-        if (viewLeft > mPos.x) {
-            mPos.x = viewLeft;
-            if (mVelocity.x < 0) {
-                mVelocity.x = 0;
-            }
-        } else {
-            s32 viewRight = viewLeft + gViewWidth[mRiderSlot];
-            if (viewRight < mPos.x) {
-                mPos.x = viewRight;
-                if (mVelocity.x > 0) {
-                    mVelocity.x = 0;
-                }
-            }
-        }
-        s32 horizontalLimit = gHorizontalLimit;
-        if (horizontalLimit != 0 && mPos.x > horizontalLimit) {
-            mPos.x = horizontalLimit;
-            if (mVelocity.x > 0) {
-                mVelocity.x = 0;
-            }
-        }
-        s32 slot = mRiderSlot;
-        if (-gViewTop[slot] < mPos.y + 0x10000) {
-            mPos.y = -0x10000 - gSlotTopBounds[slot];
-            if (mVelocity.y > 0) {
-                mVelocity.y = 0;
-            }
-        }
+        ClampToViewAndLimits();
         Vector *riderPosEnd = &rider->mPos;
         riderPosEnd->x = mPos.x;
         riderPosEnd->y = mPos.y;
@@ -880,13 +888,13 @@ void Jugem::NotifyEndRequested() {}
 
 s32 Jugem::Release() {
     if (mCreationParam & 0x10) {
-        ReactiveObject *creator = (ReactiveObject *) FindObjectById(mCreatorObjectId);
+        ReactiveObject *creator = FindObjectById<ReactiveObject>(mCreatorObjectId);
         if (creator != NULL) {
             creator->mFirstTimer = 0xff;
         }
     }
     if (mCarriedObjectId != 0) {
-        ReactiveObject *carriedTogezo = (ReactiveObject *) FindObjectById(mCarriedObjectId);
+        ReactiveObject *carriedTogezo = FindObjectById<ReactiveObject>(mCarriedObjectId);
         if (carriedTogezo != NULL) {
             carriedTogezo->RequestEndAndAdjustEntry(0);
         }

@@ -106,8 +106,6 @@ public:
     static ProcessVoidS32ArgFn ProcessDeleteResultFunc();
     Process *GetParent();
     void RequestEnd();
-    void RequestEndUnlessFlying();
-    void StartMovingAwayFromAnchor();
     s32 AdvanceListMembership();
     s32 RunGatedPass(ProcessS32NoArgFn action, ProcessS32NoArgFn gate, ProcessVoidS32ArgFn processResult);
 

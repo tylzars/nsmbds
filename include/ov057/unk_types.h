@@ -150,6 +150,8 @@ public:
     void RefreshColliderOffset();
     u16 ComputeAngleToNearestSlotObject();
     void MarkHomePoint();
+    void StartMovingAwayFromAnchor();
+    void RequestEndUnlessFlying();
     BOOL AdvanceRotationToFacing();
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(WanwanFn newFunc, s32 funcArgument);

@@ -47,7 +47,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     BOOL AdvanceCreateWhileInRect();
-    s32 CreateChildAtViewEdge(ReactiveObject *slotObject);
+    s32 CreateChildAtViewEdge(SlotPlayer *slotObject);
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(TogepukuCreatorFn newFunc);
 

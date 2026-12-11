@@ -399,7 +399,7 @@ BOOL ThrowingBros::AdvanceMoveAndThrowBoomerangs() {
         if (TakeDueThrow() != -1) {
             Vector startPos = mProjectilePos;
             Vector scale(0x1000, 0x1000, 0x1000);
-            AddModelProjectileWithDirection(0, &startPos, 0, mFacing, (s32) &scale);
+            AddModelProjectileWithDirection(0, &startPos, 0, mFacing, &scale);
         }
         mProjectileRotation.mAngleZ = gProjectileAngleZByFacing[mFacing];
         AdvanceRotationToFacing();

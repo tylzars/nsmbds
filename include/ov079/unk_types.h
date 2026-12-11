@@ -18,6 +18,8 @@ public:
     Moray();
     virtual ~Moray();
     virtual s32 TryInitOnCreate();
+    void InitColliderOffsetsAndStartValues();
+    void InitBigMorayLayout(u32 params, u32 boundToRect);
     virtual s32 Release();
     virtual void NotifyEndRequested();
     virtual BOOL TryCreateModelsOrLocateTexture();
@@ -38,7 +40,7 @@ public:
     BOOL AdvanceUntilPlayerInRect();
     BOOL AdvanceMoveAcross();
     void StartSoundAtFrame();
-    BOOL IsObjectInRectBounds(ReactiveObject *reactiveObject, u8 rectId);
+    BOOL IsObjectInRectBounds(WorldObject *object, u8 rectId);
     BOOL TryWrapToHomePos();
     void FlipAtViewEdge(s32 slot);
     BOOL IsBeyondViewEdge(s32 slot);

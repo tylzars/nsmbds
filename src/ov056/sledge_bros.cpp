@@ -109,7 +109,7 @@ void SledgeBros::CreateProjectile() {
     projectileScale.x = 0x1000;
     projectileScale.y = 0x1000;
     projectileScale.z = 0x1000;
-    AddModelProjectileWithDirection(2, &projectilePos, 0, mFacing, (s32) &projectileScale);
+    AddModelProjectileWithDirection(2, &projectilePos, 0, mFacing, &projectileScale);
     StartSoundId(SE_EMY_HAMMER, &mPos);
 }
 

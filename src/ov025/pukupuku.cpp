@@ -16,7 +16,6 @@
 #include "code_02044cc8.h"
 #include "ov000/tile_map_view_ov000.h"
 
-
 const u8 gPukupukuCrawlSides[] = {0, 1, 2, 3};
 const u16 gPukupukuTexPlttOffsets[] = {0, 2};
 const s16 gPukupukuRotateYawPerCallByFacing[] = {0x400, -0x400};

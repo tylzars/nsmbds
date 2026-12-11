@@ -3,6 +3,8 @@
 #include "ov000/reactive_object.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/code_020204d0.h"
+#include "ov011/slot_player_state.h"
+#include "ov010/code_02108bec.h"
 #include "ov058/togepuku.h"
 
 Process *CreateTogepukuCreator(void) {
@@ -31,7 +33,7 @@ void TogepukuCreator::AdvanceCurrentFunc() {
     (this->*mCurrentFunc)();
 }
 
-s32 TogepukuCreator::CreateChildAtViewEdge(ReactiveObject *slotObject) {
+s32 TogepukuCreator::CreateChildAtViewEdge(SlotPlayer *slotObject) {
     Vector createPos;
     s8 slotIndex = slotObject->mOwnerSlot;
     Vector *slotViewVelocity = &gSlotViewVelocity[slotIndex];
@@ -57,7 +59,7 @@ BOOL TogepukuCreator::AdvanceCreateWhileInRect() {
         mChildId = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
-        ReactiveObject *slotObject = (ReactiveObject *) GetCurrentSlotObject();
+        SlotPlayer *slotObject = GetCurrentSlotObject();
         if (slotObject == NULL) {
             RequestEndAndAdjustEntry(0);
             return TRUE;
@@ -78,7 +80,7 @@ BOOL TogepukuCreator::AdvanceCreateWhileInRect() {
                 mCreateTimer = 0x80;
             }
         } else if (mChildId != 0) {
-            ReactiveObject *childObject = (ReactiveObject *) FindObjectById(mChildId);
+            ReactiveObject *childObject = FindObjectById<ReactiveObject>(mChildId);
             if (childObject != NULL) {
                 childObject->mUnk_2ca = 1;
             } else {

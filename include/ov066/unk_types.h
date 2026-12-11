@@ -83,6 +83,8 @@ public:
     BOOL HideBodyAndIsEveryPartOutside();
     SlotPlayer *FindFollowedPlayer(s32 followMode, s32 *horizontalOffset, s32 *verticalOffset);
     BOOL AdvanceCarryRider(s32 funcArgument);
+    void SteerFromRiderKeys(SlotPlayer *rider);
+    void ClampToViewAndLimits();
     BOOL AdvanceEmptyCloud(s32 funcArgument);
     BOOL UpdateCloudLifetime();
     void StartBodyFall();

@@ -161,8 +161,7 @@ ModelProjectile::ModelProjectile() {
 
 ModelProjectile::~ModelProjectile() {}
 
-BOOL ModelProjectile::SetupWithDirection(s32 kind, Vector *startPos, s32 startValue, u8 direction, s32 scaleAddress) {
-    Vector *scale = (Vector *) scaleAddress;
+BOOL ModelProjectile::SetupWithDirection(s32 kind, Vector *startPos, s32 startValue, u8 direction, Vector *scale) {
     mKind = kind;
     mPos.x = startPos->x;
     mPos.y = startPos->y;
@@ -366,12 +365,12 @@ BOOL ModelProjectilePool::InitKindModels() {
     return TRUE;
 }
 
-BOOL ModelProjectilePool::AddWithDirection(s32 kind, Vector *startPos, s32 startValue, u8 direction, s32 scaleAddress) {
+BOOL ModelProjectilePool::AddWithDirection(s32 kind, Vector *startPos, s32 startValue, u8 direction, Vector *scale) {
     ModelProjectile *projectile = mModelProjectiles;
     s32 i = 0;
     for (; i < 32; i++) {
         if (projectile->mPresent == 0) {
-            return projectile->SetupWithDirection(kind, startPos, startValue, direction, scaleAddress);
+            return projectile->SetupWithDirection(kind, startPos, startValue, direction, scale);
         }
         projectile++;
     }
@@ -447,8 +446,8 @@ void UpdateModelProjectilePool(void) {
     gModelProjectilePool->UpdateModelProjectiles();
 }
 
-BOOL AddModelProjectileWithDirection(s32 kind, Vector *startPos, s32 startValue, u8 direction, s32 scaleAddress) {
-    return gModelProjectilePool->AddWithDirection(kind, startPos, startValue, direction, scaleAddress);
+BOOL AddModelProjectileWithDirection(s32 kind, Vector *startPos, s32 startValue, u8 direction, Vector *scale) {
+    return gModelProjectilePool->AddWithDirection(kind, startPos, startValue, direction, scale);
 }
 
 void AddModelProjectileWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale,

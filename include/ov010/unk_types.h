@@ -330,7 +330,7 @@ public:
     void DrawWithKindModelInPool();
     BOOL SetupWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale,
                            s32 rotationAddress);
-    BOOL SetupWithDirection(s32 kind, Vector *startPos, s32 startValue, u8 direction, s32 scaleAddress);
+    BOOL SetupWithDirection(s32 kind, Vector *startPos, s32 startValue, u8 direction, Vector *scale);
     BOOL ApplyFirstKindContact();
     BOOL AdvanceFirstKind();
     BOOL DrawKindModel();
@@ -405,7 +405,7 @@ public:
     void DrawWithKindModel(ModelProjectile *projectile);
     void DrawModelProjectiles();
     BOOL AddWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale, s32 rotationAddress);
-    BOOL AddWithDirection(s32 kind, Vector *startPos, s32 startValue, u8 direction, s32 scaleAddress);
+    BOOL AddWithDirection(s32 kind, Vector *startPos, s32 startValue, u8 direction, Vector *scale);
     BOOL InitKindModels();
 
     /* 0004 */ ModelProjectile mModelProjectiles[32];

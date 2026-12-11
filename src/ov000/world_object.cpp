@@ -433,11 +433,11 @@ void SetWrapPositionFuncWrapper(u32 wrapLevel) {
     SetWrapPositionFunc(wrapLevel);
 }
 
-u8 ReactiveObject::IsLeftOfOther(ReactiveObject *other) {
+u8 ReactiveObject::IsLeftOfOther(WorldObject *other) {
     return gLessFunc(mPos.x + mCenterOffset.x, other->mPos.x + other->mCenterOffset.x);
 }
 
-u8 ReactiveObject::IsRightOfOther(ReactiveObject *other) {
+u8 ReactiveObject::IsRightOfOther(WorldObject *other) {
     return gLessFunc(other->mPos.x + other->mCenterOffset.x, mPos.x + mCenterOffset.x);
 }
 

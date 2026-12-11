@@ -11,7 +11,7 @@ BOOL ForwardToTransientPoolNop(void);
 void ReleaseKindModelsInPool(void);
 void AddModelProjectileWithRotation(s32 kind, Vector *startPos, s32 startValue, s32 initValue, Vector *scale,
                                     s32 rotationAddress);
-BOOL AddModelProjectileWithDirection(s32 kind, Vector *startPos, s32 startValue, u8 direction, s32 scaleAddress);
+BOOL AddModelProjectileWithDirection(s32 kind, Vector *startPos, s32 startValue, u8 direction, Vector *scale);
 void UpdateModelProjectilePool(void);
 void DrawModelProjectilePool(void);
 void InitKindModelsInPool(void);

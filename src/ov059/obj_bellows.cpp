@@ -80,9 +80,9 @@ void ObjBellows::UpdateBoundsTopAndJointScales(s32 topY) {
         PlaneVector *localBottomRight = &mBounds.mLocalBottomRight;
         PlaneVector bottomRight = *localBottomRight;
         topLeft.mY = topY;
-        PlaneVector v5 = topLeft;
-        PlaneVector v6 = bottomRight;
-        mBounds.SetLocalBoundsFromVectors(&v5, &v6, NULL);
+        PlaneVector boundsTopLeft = topLeft;
+        PlaneVector boundsBottomRight = bottomRight;
+        mBounds.SetLocalBoundsFromVectors(&boundsTopLeft, &boundsBottomRight, NULL);
     }
     UpdateJointScales(topY);
 }
@@ -126,13 +126,13 @@ BOOL ObjBellows::AdvanceLowerTopUntilNoContact(s32 a) {
         StartSoundId(SE_OBJ_CORK_PUSH, &mPos);
     } else if (step != -1) {
         s32 topY = mBounds.mLocalTopLeft.mY;
-        s32 v3 = 0x10000;
-        v3 -= topY;
-        v3 = (v3 >> mLowerShift) - 0x200;
-        if (v3 < -0x2000) {
-            v3 = -0x2000;
+        s32 topYPerCall = 0x10000;
+        topYPerCall -= topY;
+        topYPerCall = (topYPerCall >> mLowerShift) - 0x200;
+        if (topYPerCall < -0x2000) {
+            topYPerCall = -0x2000;
         }
-        topY += v3;
+        topY += topYPerCall;
         if (topY < 0x10000) {
             topY = 0x10000;
         }
@@ -151,13 +151,13 @@ BOOL ObjBellows::AdvanceRiseTop(s32 a) {
         StartSoundId(SE_OBJ_CORK_PULL, &mPos);
     } else if (step != -1) {
         s32 topY = mBounds.mLocalTopLeft.mY;
-        s32 v3 = 0x20000;
-        v3 -= topY;
-        v3 = (v3 >> 2) + 0x200;
-        if (v3 > 0x2000) {
-            v3 = 0x2000;
+        s32 topYPerCall = 0x20000;
+        topYPerCall -= topY;
+        topYPerCall = (topYPerCall >> 2) + 0x200;
+        if (topYPerCall > 0x2000) {
+            topYPerCall = 0x2000;
         }
-        topY += v3;
+        topY += topYPerCall;
         if (topY > 0x20000) {
             topY = 0x20000;
         }

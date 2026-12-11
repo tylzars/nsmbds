@@ -113,7 +113,7 @@ BOOL JugemCreator::AdvanceCreateWhileInRect() {
         mFirstChildId = 0;
         mSecondChildId = 0;
     } else if (mCurrentFuncStep != -1) {
-        mFirstChild = (ReactiveObject *) FindObjectById(mFirstChildId);
+        mFirstChild = FindObjectById<ReactiveObject>(mFirstChildId);
         if (GetSlotCount() == 1) {
             SlotPlayer *currentPlayer = GetCurrentSlotObject();
             if (IsInsideRect(currentPlayer) != 0) {
@@ -122,7 +122,7 @@ BOOL JugemCreator::AdvanceCreateWhileInRect() {
                 SetChildFlagIfNotNull(mFirstChild);
             }
         } else {
-            mSecondChild = (ReactiveObject *) FindObjectById(mSecondChildId);
+            mSecondChild = FindObjectById<ReactiveObject>(mSecondChildId);
             SlotPlayer *secondPlayer;
             SlotPlayer *firstPlayer = GetObjectBySlot(0);
             secondPlayer = GetObjectBySlot(1);

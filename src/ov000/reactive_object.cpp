@@ -4338,7 +4338,7 @@ s32 ReactiveObject::ResolveBlueShellSlideContact(Collider *collider, ReactiveObj
     return 0;
 }
 
-BOOL ReactiveObject::IsObjectInRect(ReactiveObject *other, u32 rectId) {
+BOOL ReactiveObject::IsObjectInRect(WorldObject *other, u32 rectId) {
     s32 rectangle[4];
     FindZoneRectById(rectId, rectangle);
     s32 rectRight = rectangle[0] + rectangle[2];

@@ -23,11 +23,6 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov071_021772e4_inline(ReactiveObject *reactiveObject) {
-    SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
-    return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
-}
-
 const s16 gRotationPerCallSlow[] = {0x100, -0x100};
 const s16 gRotationLimitSlow[] = {0x2000, -0x2000};
 const s16 gRotationPerCallFast[] = {0x400, -0x400};
@@ -91,7 +86,7 @@ void BalloonTeresa::AdvanceCurrentFuncOrDefault() {
 
 void BalloonTeresa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     BalloonTeresa *colliderOwner = (BalloonTeresa *) collider->mOwner;
-    if (func_ov071_021772e4_inline(reactiveObject)) {
+    if (((SlotPlayer *) reactiveObject)->IsAnyInvulnerableTimerRunning()) {
         return;
     }
     if (GetBlueShellSlideKind(reactiveObject) == 1) {
@@ -176,8 +171,8 @@ BOOL BalloonTeresa::TryFinishRotation() {
     return FALSE;
 }
 
-BOOL BalloonTeresa::IsObjectInConfineRect(ReactiveObject *reactiveObject) {
-    return IsObjectInRect(reactiveObject, mConfineRectId) != 0;
+BOOL BalloonTeresa::IsObjectInConfineRect(WorldObject *object) {
+    return IsObjectInRect(object, mConfineRectId) != 0;
 }
 
 BOOL BalloonTeresa::TryClampPosIntoConfineRect() {
@@ -534,7 +529,7 @@ void BalloonTeresa::UpdateApproachInsideRect() {
     slotObjectPos.y = slotObjectPosPtr->y;
     slotObjectPos.z = slotObjectPosPtr->z;
     s32 slotObjectDeltaX = (slotObjectPos.x - mPos.x) >> 12;
-    if (IsObjectInConfineRect((ReactiveObject *) nearestSlotObject) == 0) {
+    if (IsObjectInConfineRect(nearestSlotObject) == 0) {
         stopKind = 2;
     } else if (slotObjectDeltaX == 0) {
         stopKind = 1;

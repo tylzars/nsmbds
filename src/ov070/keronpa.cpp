@@ -18,11 +18,6 @@ static inline const KeronpaFn &GetAdvanceShootSegmentFromAdvanceChase();
 static inline const KeronpaFn &GetAdvanceChaseFromAdvanceShootSegment();
 static inline const KeronpaFn &GetAdvanceShootSegmentFromDrawObject();
 
-static inline BOOL func_ov070_0217606c_inline(ReactiveObject *reactiveObject) {
-    SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
-    return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
-}
-
 Process *CreateKeronpa(void) {
     return new Keronpa;
 }
@@ -393,7 +388,7 @@ inline const KeronpaFn &Keronpa::GetAdvanceShootSegmentFromAdvanceChase() {
 
 void Keronpa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
     if (mCurrentFunc == GetAdvanceBurstFromResolveContactWithPlayer()) {
-        if (func_ov070_0217606c_inline(otherObject)) {
+        if (((SlotPlayer *) otherObject)->IsAnyInvulnerableTimerRunning()) {
             return;
         }
         otherObject->TryTakeDamage(this, 0, 0x4000, 0);
@@ -402,7 +397,7 @@ void Keronpa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
     s32 contactKind = ResolveStompContact(collider, 0x480, 1, 0);
     switch (contactKind) {
         case 0:
-            if (func_ov070_0217606c_inline(otherObject)) {
+            if (((SlotPlayer *) otherObject)->IsAnyInvulnerableTimerRunning()) {
                 return;
             }
             if (GetBlueShellSlideKind(otherObject) == 1) {

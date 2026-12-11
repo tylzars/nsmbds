@@ -76,7 +76,7 @@ void WanwanAnchor::RequestEndWanwans() {
     s32 *endPtr = idPtr + idPtr[1];
     for (; idPtr < endPtr; idPtr++) {
         if (*idPtr != 0) {
-            Process *wanwanProcess = FindObjectById(*idPtr);
+            Wanwan *wanwanProcess = FindObjectById<Wanwan>(*idPtr);
             if (wanwanProcess == NULL) {
                 *idPtr = 0;
             } else {
@@ -92,7 +92,7 @@ void WanwanAnchor::StartWanwansMovingAway() {
     s32 *endPtr = idPtr + idPtr[1];
     for (; idPtr < endPtr; idPtr++) {
         if (*idPtr != 0) {
-            Process *wanwanProcess = FindObjectById(*idPtr);
+            Wanwan *wanwanProcess = FindObjectById<Wanwan>(*idPtr);
             if (wanwanProcess == NULL) {
                 *idPtr = 0;
             } else {

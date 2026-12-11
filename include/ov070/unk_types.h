@@ -16,7 +16,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     BOOL AdvanceCreateWhileInRect(s32 funcArgument);
-    s32 CreateChildAtRightEdge(ReactiveObject *slotObject);
+    s32 CreateChildAtRightEdge(SlotPlayer *slotObject);
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(KeronpaCreatorFn newFunc, s32 funcArgument);
 

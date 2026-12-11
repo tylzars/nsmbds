@@ -24,13 +24,13 @@ static inline void func_ov059_021727e0_inline(TextureParams *textureParams) {
 }
 
 void WaveQuadDrawer::DrawWaveQuads(s32 amplitude) {
-    s32 v13;
+    s32 scaledCoord;
     s16 coordFactor = mCoordFactor;
     s32 coordMultiple = 0x4000;
     s32 nextTexCoord = 0x20000;
     u16 waveAngle = 0x1000;
-    v13 = MUL_FIXED12_ROUNDED(coordFactor, coordMultiple) << 12 >> 16;
-    s32 coord = v13;
+    scaledCoord = MUL_FIXED12_ROUNDED(coordFactor, coordMultiple) << 12 >> 16;
+    s32 coord = scaledCoord;
     s16 waveValue = -0x1000;
     waveValue -= MUL_FIXED12_ROUNDED(amplitude, data_02080304[waveAngle >> 4 << 1]) >> 4;
     nextTexCoord -= 0x8000;
@@ -62,7 +62,7 @@ void WaveQuadDrawer::DrawWaveQuads(s32 amplitude) {
     s16 nextWaveValue;
     u32 packedNextCoord;
     s32 texCoord = 0x1c000;
-    v13 = MUL_FIXED12_ROUNDED(coordMultiple, coordFactor) << 12 >> 16;
+    scaledCoord = MUL_FIXED12_ROUNDED(coordMultiple, coordFactor) << 12 >> 16;
     waveAngle += 0x1000;
     nextWaveValue = -0x1000;
     nextWaveValue -= MUL_FIXED12_ROUNDED(amplitude, data_02080304[waveAngle >> 4 << 1]) >> 4;
@@ -76,7 +76,7 @@ void WaveQuadDrawer::DrawWaveQuads(s32 amplitude) {
         reg_G3_VTX_XY = (u16) coord << 16;
         u32 nextPackedTexCoord = (u16) (s16) (nextTexCoord >> 8) << 16;
         reg_G3_TEXCOORD = nextPackedTexCoord | 0x100;
-        packedNextCoord = (u16) v13 << 16;
+        packedNextCoord = (u16) scaledCoord << 16;
         reg_G3_VTX_XY = packedNextCoord;
         reg_G3_TEXCOORD = nextPackedTexCoord;
         reg_G3_VTX_XY = (u16) nextWaveValue | packedNextCoord;
@@ -93,11 +93,11 @@ void WaveQuadDrawer::DrawWaveQuads(s32 amplitude) {
         reg_G3_VTX_XY = packedNextCoord;
         reg_G3_END_VTXS = 0;
         waveValue = nextWaveValue;
-        coord = v13;
+        coord = scaledCoord;
         texCoord = nextTexCoord;
         nextTexCoord -= 0x4000;
         coordMultiple += 0x4000;
-        v13 = MUL_FIXED12_ROUNDED(coordMultiple, coordFactor) << 12 >> 16;
+        scaledCoord = MUL_FIXED12_ROUNDED(coordMultiple, coordFactor) << 12 >> 16;
         waveAngle += 0x1000;
         nextWaveValue = -0x1000;
         nextWaveValue -= MUL_FIXED12_ROUNDED(amplitude, data_02080304[waveAngle >> 4 << 1]) >> 4;

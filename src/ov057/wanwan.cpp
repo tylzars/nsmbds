@@ -19,10 +19,6 @@ static inline u8 func_ov000_02098a10_inline2(Vector *position, void *object) {
     return GetNearestHorizontalSignBit(object, position);
 }
 
-static inline BOOL func_ov000_02098a10_inline(SlotPlayer *slotPlayer) {
-    return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
-}
-
 static inline void func_ov057_0217501c_inline1(Wanwan *wanwanObject);
 
 static inline void func_ov057_0217501c_inline2(Wanwan *wanwanObject) {
@@ -121,27 +117,25 @@ void Wanwan::MarkHomePoint() {
     SetPointValue(mHomePos.x, mHomePos.y, pointValue);
 }
 
-void Process::StartMovingAwayFromAnchor() {
-    Wanwan *v1 = (Wanwan *) this;
-    s32 offsetFromAnchorX = v1->mPos.x - v1->mAnchorPos.x;
+void Wanwan::StartMovingAwayFromAnchor() {
+    s32 offsetFromAnchorX = mPos.x - mAnchorPos.x;
     if (offsetFromAnchorX < 0) {
-        v1->mFacing = FACING_LEFT;
+        mFacing = FACING_LEFT;
     } else {
-        v1->mFacing = FACING_RIGHT;
+        mFacing = FACING_RIGHT;
     }
-    s32 awayVelocityX = gWanwanAwayVelocityXByFacing[v1->mFacing];
-    v1->mVelocity.x = awayVelocityX;
-    v1->mVelocity.y = 0x4000;
-    v1->mVelocity.z = 0;
-    v1->mTargetVelocity.x = awayVelocityX;
-    v1->mTargetVelocity.y = -0x8000;
-    v1->mTargetVelocity.z = 0;
-    v1->SetCurrentFunc(v1->MoveAwayFromAnchorStart(), 0);
+    s32 awayVelocityX = gWanwanAwayVelocityXByFacing[mFacing];
+    mVelocity.x = awayVelocityX;
+    mVelocity.y = 0x4000;
+    mVelocity.z = 0;
+    mTargetVelocity.x = awayVelocityX;
+    mTargetVelocity.y = -0x8000;
+    mTargetVelocity.z = 0;
+    SetCurrentFunc(MoveAwayFromAnchorStart(), 0);
 }
 
-void Process::RequestEndUnlessFlying() {
-    Wanwan *wanwan = (Wanwan *) this;
-    func_ov057_0217501c_inline1(wanwan);
+void Wanwan::RequestEndUnlessFlying() {
+    func_ov057_0217501c_inline1(this);
 }
 
 u16 Wanwan::ComputeAngleToNearestSlotObject() {
@@ -692,16 +686,16 @@ void Wanwan::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObjec
     if (mContactTimer != 0) {
         return;
     }
-    SlotPlayer *v2 = (SlotPlayer *) reactiveObject;
-    if (func_ov000_02098a10_inline(v2) != 0) {
+    SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
+    if (slotPlayer->IsAnyInvulnerableTimerRunning() != 0) {
         return;
     }
     if (GetBlueShellSlideKind(reactiveObject) == 1) {
         PlaneVector knockBackVector(gWanwanKnockBackXBySide[func_ov000_02098a10_inline2(&mPos, this)], 0x4000);
-        v2->KnockBackOrNudgeLight(&knockBackVector);
+        slotPlayer->KnockBackOrNudgeLight(&knockBackVector);
         mContactTimer = 0x40;
     } else {
-        v2->TryTakeDamage(this, 0, 0x4000, 0);
+        slotPlayer->TryTakeDamage(this, 0, 0x4000, 0);
     }
 }
 

@@ -240,7 +240,7 @@ void Togepuku::NotifyEndRequested() {}
 
 s32 Togepuku::Release() {
     if ((mCreationParam & 0x10) != 0) {
-        ReactiveObject *reactiveObject = (ReactiveObject *) FindObjectById(mCreatorId);
+        ReactiveObject *reactiveObject = FindObjectById<ReactiveObject>(mCreatorId);
         if (reactiveObject != NULL) {
             reactiveObject->mFirstTimer = 0xff;
         }

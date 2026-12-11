@@ -43,7 +43,7 @@ void KeronpaCreator::AdvanceCurrentFunc(s32 funcArgument) {
     (this->*mCurrentFunc)(funcArgument);
 }
 
-s32 KeronpaCreator::CreateChildAtRightEdge(ReactiveObject *slotObject) {
+s32 KeronpaCreator::CreateChildAtRightEdge(SlotPlayer *slotObject) {
     Vector createPos;
     s8 slotIndex = slotObject->mOwnerSlot;
     createPos.x = gViewLeft[slotIndex];
@@ -64,7 +64,7 @@ BOOL KeronpaCreator::AdvanceCreateWhileInRect(s32 funcArgument) {
         mChildId = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
-        ReactiveObject *slotObject = (ReactiveObject *) GetCurrentSlotObject();
+        SlotPlayer *slotObject = GetCurrentSlotObject();
         if (slotObject == NULL) {
             RequestEndAndAdjustEntry(0);
             return TRUE;
@@ -85,7 +85,7 @@ BOOL KeronpaCreator::AdvanceCreateWhileInRect(s32 funcArgument) {
                 mChildId = 0;
             }
         } else if (mChildId != 0) {
-            ReactiveObject *childObject = (ReactiveObject *) FindObjectById(mChildId);
+            ReactiveObject *childObject = FindObjectById<ReactiveObject>(mChildId);
             if (childObject != NULL) {
                 childObject->mUnk_2ca = 1;
             } else {

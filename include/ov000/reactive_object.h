@@ -193,7 +193,7 @@ public:
     virtual void FlipFacingAndRestoreContactHandler();
     virtual void StartPlayerStompJump(SlotPlayer *player, s32 extraJumpSpeed);
 
-    BOOL IsObjectInRect(ReactiveObject *other, u32 rectId);
+    BOOL IsObjectInRect(WorldObject *other, u32 rectId);
     s32 ResolveBlueShellSlideContact(Collider *collider, ReactiveObject *other);
     u8 ComputeStateDrawFlags(u32 rowOverride);
     void ClearIndexBit(u32 bitIndex);
@@ -217,7 +217,7 @@ public:
     void AddStompChainScoreAtOffset(s32 scoreIndex, s32 offsetX, s32 offsetY, s32 slot);
     void AddScoreAtOffsetUnlessTwoSlots(s32 scoreIndex, s32 offsetX, s32 offsetY, s32 slot);
     void AddScoreAtOffset(s32 scoreIndex, s32 offsetX, s32 offsetY, s32 slot);
-    u8 IsLeftOfOther(ReactiveObject *other);
+    u8 IsLeftOfOther(WorldObject *other);
     BOOL TryRequestPowerThreeContact(WorldObject *other);
     BOOL TryRequestPlayerAttack(WorldObject *other);
     BOOL TryRequestBlueShellSlide(WorldObject *other);
@@ -237,7 +237,7 @@ public:
     BOOL TryStartBeingCarriedBy(SlotPlayer *player);
     void EnterNormalStateAndFlipDepthFacing();
     void EnterState4AndClearContactHandler();
-    u8 IsRightOfOther(ReactiveObject *other);
+    u8 IsRightOfOther(WorldObject *other);
     void AddTransientAtOffsetToPool(s32 offsetX, s32 offsetY, u32 c);
     CreatedObjectView *CreateContentObjectWithSound(Vector *position, u32 b, u32 slot, u32 startValues, u8 e);
     CreatedObjectView *CreateContentObjectBySlotSide(Vector *position, u32 b, u32 slot, u32 startValues, u8 e, u8 f);

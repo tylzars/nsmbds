@@ -19,11 +19,6 @@
 #include "autoload_3/data_0208b6e8.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov070_0217707c_inline(ReactiveObject *reactiveObject) {
-    SlotPlayer *slotPlayer = (SlotPlayer *) reactiveObject;
-    return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
-}
-
 Process *CreateKeronpaBody(void) {
     return new KeronpaBody;
 }
@@ -118,7 +113,7 @@ void KeronpaBody::SetVelocityFactorsFromAngle(s32 angle) {
 }
 
 void KeronpaBody::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
-    if (func_ov070_0217707c_inline(reactiveObject)) {
+    if (((SlotPlayer *) reactiveObject)->IsAnyInvulnerableTimerRunning()) {
         return;
     }
     if (GetBlueShellSlideKind(reactiveObject) == 1) {

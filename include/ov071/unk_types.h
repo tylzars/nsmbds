@@ -137,7 +137,7 @@ public:
     void UpdateShrinkEmitters();
     void UpdateGrowEmitters();
     BOOL TryClampPosIntoConfineRect();
-    BOOL IsObjectInConfineRect(ReactiveObject *reactiveObject);
+    BOOL IsObjectInConfineRect(WorldObject *object);
     BOOL TryFinishRotation();
     BOOL IsInsideViewBounds();
     void SkipApproachIfSeqVariablePositive();

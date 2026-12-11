@@ -679,7 +679,7 @@ void Met::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 
 void Met::ReactToGroundPoundDive() {
     SlotPlayer *player = GetObjectBySlot(mOwnerSlot);
     Vector contactPos;
-    u8 isLeftOfPlayer = IsLeftOfOther((ReactiveObject *) player);
+    u8 isLeftOfPlayer = IsLeftOfOther(player);
     s32 contactVertical = (mOwnContactPoint.mY + mOtherContactPoint.mY) >> 1;
     s32 contactHorizontalSum = mOwnContactPoint.mX + mOtherContactPoint.mX;
     contactPos.z = 0x200000;

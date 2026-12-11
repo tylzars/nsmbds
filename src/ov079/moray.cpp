@@ -393,15 +393,15 @@ BOOL Moray::TryWrapToHomePos() {
     return FALSE;
 }
 
-BOOL Moray::IsObjectInRectBounds(ReactiveObject *reactiveObject, u8 rectId) {
+BOOL Moray::IsObjectInRectBounds(WorldObject *object, u8 rectId) {
     s32 zoneRect[9];
-    if (IsObjectInRect(reactiveObject, rectId) != 0) {
+    if (IsObjectInRect(object, rectId) != 0) {
         return TRUE;
     }
     FindZoneRectById(rectId, zoneRect);
     s32 rectEndX = zoneRect[0] + zoneRect[2];
     s32 rectEndY = zoneRect[1] - zoneRect[3];
-    Vector *position = &reactiveObject->mPos;
+    Vector *position = &object->mPos;
     s32 x = position->x;
     s32 y = position->y;
     if (zoneRect[0] <= x && x <= rectEndX && zoneRect[1] >= y && y >= rectEndY) {
@@ -455,14 +455,14 @@ BOOL Moray::AdvanceUntilPlayerInRect() {
     } else if (funcStep != -1) {
         u8 playersInRectCount = 0;
         if (GetSlotCount() == 1) {
-            if (IsObjectInRectBounds((ReactiveObject *) GetCurrentSlotObject(), mRectId) != 0) {
+            if (IsObjectInRectBounds(GetCurrentSlotObject(), mRectId) != 0) {
                 playersInRectCount++;
             }
         } else {
-            if (IsObjectInRectBounds((ReactiveObject *) GetObjectBySlot(0), mRectId) != 0) {
+            if (IsObjectInRectBounds(GetObjectBySlot(0), mRectId) != 0) {
                 playersInRectCount++;
             }
-            if (IsObjectInRectBounds((ReactiveObject *) GetObjectBySlot(1), mRectId) != 0) {
+            if (IsObjectInRectBounds(GetObjectBySlot(1), mRectId) != 0) {
                 playersInRectCount++;
             }
         }
@@ -639,6 +639,55 @@ BOOL Moray::TryCreateModelsOrLocateTexture() {
     return TRUE;
 }
 
+inline void Moray::InitBigMorayLayout(u32 params, u32 boundToRect) {
+    mPos.z = 0xc0000;
+    mScale.x = 0x400;
+    mScale.y = 0x3f00;
+    mScale.z = 0x29a0;
+    mEndBoundsSize.mX = 0x2d0;
+    mEndBoundsSize.mY = 0x80;
+    mBoundsOffset.mX = 0;
+    mBoundsOffset.mY = 0;
+    mViewBoundsSize.mX = 0;
+    mViewBoundsSize.mY = 0;
+    mPos.x = mPos.x + gMorayStartOffsetX[mFacing];
+    mRectId = params >> 8;
+    mBoundToRect = boundToRect;
+    mTileBoundsRecord.mFlags = 0x96002001;
+    mTileBoundsRecord.mFirst = -0x24000;
+    mTileBoundsRecord.mSecond = 0x3c000;
+    mTileBoundsRecord.mThird = gMorayTileBoundsThirdByFacing[mFacing];
+    mMainTileContact.SetBoundsFromObject(this, NULL, NULL, (TileBoundsRecord *) &mTileBoundsRecord, NULL);
+}
+
+inline void Moray::InitColliderOffsetsAndStartValues() {
+mCollider.SetupCollider(this, &gMorayColliderParams, 0);
+mColliderOffsetX = (((s64) mScale.x << 13) + 0x800 >> 12);
+mColliderOffsetY = (((s64) mScale.y << 13) + 0x800 >> 12);
+mColliderHalfWidth = ((s64) mScale.x * 0x5c000 + 0x800 >> 12);
+mColliderHalfHeight = ((s64) mScale.y * 0x8000 + 0x800 >> 12);
+mOffsetXPerRotation = -MUL_FIXED12_ROUNDED(mScale.z, 6);
+mHalfWidthPerRotation = ((s64) mScale.z * 22 + 0x800 >> 12);
+mUnk_e08 = 0;
+mHalfWidthExtra = 0;
+mRotationOffset.mX = 0;
+mRotationOffset.mY = 0x6000;
+mDrawOffset.mX = 0;
+mDrawOffset.mY = 0;
+mCenterOffset.x = 0;
+mCenterOffset.y = 0;
+mCenterOffset.z = 0;
+mAlpha = 0xff;
+mIsFogEnabled = 0;
+mUnk_49c = -1;
+mUnk_e20 = 0;
+mHomePosX = mPos.x;
+mVelocity.x = 0;
+mVelocity.y = 0;
+mVelocity.z = 0;
+mHasPartColliders = 0;
+}
+
 s32 Moray::TryInitOnCreate() {
     u32 params = mCreationParam;
     mSpeedKind = (params >> 20) & 0xf;
@@ -664,24 +713,7 @@ s32 Moray::TryInitOnCreate() {
         mPos.z = 0x40000;
     }
     if (mKind == 2) {
-        mPos.z = 0xc0000;
-        mScale.x = 0x400;
-        mScale.y = 0x3f00;
-        mScale.z = 0x29a0;
-        mEndBoundsSize.mX = 0x2d0;
-        mEndBoundsSize.mY = 0x80;
-        mBoundsOffset.mX = 0;
-        mBoundsOffset.mY = 0;
-        mViewBoundsSize.mX = 0;
-        mViewBoundsSize.mY = 0;
-        mPos.x = mPos.x + gMorayStartOffsetX[mFacing];
-        mRectId = params >> 8;
-        mBoundToRect = boundToRect;
-        mTileBoundsRecord.mFlags = 0x96002001;
-        mTileBoundsRecord.mFirst = -0x24000;
-        mTileBoundsRecord.mSecond = 0x3c000;
-        mTileBoundsRecord.mThird = gMorayTileBoundsThirdByFacing[mFacing];
-        mMainTileContact.SetBoundsFromObject(this, NULL, NULL, (TileBoundsRecord *) &mTileBoundsRecord, NULL);
+        InitBigMorayLayout(params, boundToRect);
     } else {
         if (mKind == 0) {
             mPos.x = mPos.x + gMorayOffsetXByFacing[mFacing];
@@ -697,31 +729,7 @@ s32 Moray::TryInitOnCreate() {
         mViewBoundsSize.mX = 0;
         mViewBoundsSize.mY = 0;
     }
-    mCollider.SetupCollider(this, &gMorayColliderParams, 0);
-    mColliderOffsetX = (((s64) mScale.x << 13) + 0x800 >> 12);
-    mColliderOffsetY = (((s64) mScale.y << 13) + 0x800 >> 12);
-    mColliderHalfWidth = ((s64) mScale.x * 0x5c000 + 0x800 >> 12);
-    mColliderHalfHeight = ((s64) mScale.y * 0x8000 + 0x800 >> 12);
-    mOffsetXPerRotation = -MUL_FIXED12_ROUNDED(mScale.z, 6);
-    mHalfWidthPerRotation = ((s64) mScale.z * 22 + 0x800 >> 12);
-    mUnk_e08 = 0;
-    mHalfWidthExtra = 0;
-    mRotationOffset.mX = 0;
-    mRotationOffset.mY = 0x6000;
-    mDrawOffset.mX = 0;
-    mDrawOffset.mY = 0;
-    mCenterOffset.x = 0;
-    mCenterOffset.y = 0;
-    mCenterOffset.z = 0;
-    mAlpha = 0xff;
-    mIsFogEnabled = 0;
-    mUnk_49c = -1;
-    mUnk_e20 = 0;
-    mHomePosX = mPos.x;
-    mVelocity.x = 0;
-    mVelocity.y = 0;
-    mVelocity.z = 0;
-    mHasPartColliders = 0;
+    InitColliderOffsetsAndStartValues();
     if (mKind == 0 || mKind == 2) {
         mRotation.mAngleY = gMorayRotationByFacing[mFacing];
         if (mKind == 2) {

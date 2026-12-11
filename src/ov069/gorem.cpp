@@ -24,10 +24,6 @@
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
 
-static inline s32 func_ov069_0217743c_inline(s32 value) {
-    return value < 0 ? -value : value;
-}
-
 inline AngleLine::~AngleLine() {}
 
 Process *CreateGorem() {
@@ -372,11 +368,12 @@ BOOL Gorem::IsPlayerNear(s32 rangeHorizontal, s32 rangeVertical) {
     Vector *playerPos = &GetCurrentSlotObject()->mPos;
     s32 playerHorizontal = playerPos->x;
     s32 playerVertical = playerPos->y;
-    s32 distanceHorizontal = func_ov069_0217743c_inline(playerHorizontal - mPos.x);
+    s32 distanceHorizontal = playerHorizontal - mPos.x;
+    distanceHorizontal = distanceHorizontal < 0 ? -distanceHorizontal : distanceHorizontal;
     s32 distanceVertical = playerVertical - mPos.y;
     Vector positionCopy = mPos;
     if (distanceHorizontal < rangeHorizontal) {
-        if (func_ov069_0217743c_inline(distanceVertical) < rangeVertical) {
+        if ((distanceVertical < 0 ? -distanceVertical : distanceVertical) < rangeVertical) {
             return TRUE;
         }
     }

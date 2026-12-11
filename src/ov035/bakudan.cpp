@@ -14,7 +14,6 @@
 #include "ov035/bakudan.h"
 #include "ov000/tile_map_view_ov000.h"
 
-
 Process *CreateBakudan(void) {
     return new Bakudan;
 }
