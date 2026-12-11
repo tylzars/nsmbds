@@ -116,7 +116,7 @@ static inline BOOL func_020137b8_inline4() {
 }
 
 static inline BOOL func_020137b8_inline5() {
-    return func_020137b8_inline4() && gConnectionState != 8;
+    return func_020137b8_inline4() && gConnectionState != CONNECTION_STATE_NOP_HANDLER;
 }
 
 BOOL ScreenTransitionProcess::TryPassExecuteGate() {

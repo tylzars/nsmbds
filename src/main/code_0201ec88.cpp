@@ -1,3 +1,4 @@
+#include "main/bounds_outside_view.h"
 #include "main/code_0201e64c.h"
 #include "autoload_3/data_02088b4c.h"
 #include "main/smoothed_value.h"
@@ -203,7 +204,7 @@ u32 TryLoadIndexedFile(u32 index, void *destination) {
     if (index < 0xb9) {
         s32 fileId = gIndexedFileIds[index];
 
-        if (fileId != 0x7a5) {
+        if (fileId != FILE_TABLE_ENTRY_END_FILE_ID) {
             ReadFileToBuffer(fileId, destination);
             return 1;
         }

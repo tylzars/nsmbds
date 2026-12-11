@@ -1,3 +1,4 @@
+#include "main/bounds_outside_view.h"
 #include "main/code_02009560.h"
 #include "main/file_slot.h"
 #include "autoload_3/data_0208b690.h"
@@ -41,7 +42,7 @@ void *LoadFileIntoSlot(FileSlot *slot, u32 fileId, u8 compression) {
 void *AllocHeapBlockIntoSlot(FileSlot *slot, u32 size) {
     slot->mData = AllocFromCurrentHeap(size);
     if (slot->mData != NULL) {
-        slot->mId = 0x7a5;
+        slot->mId = FILE_TABLE_ENTRY_END_FILE_ID;
         slot->mUnk_0a = 0;
         slot->mHeap = gCurrentHeap;
         slot->mSize = GetHeapBlockSize(gCurrentHeap, slot->mData);

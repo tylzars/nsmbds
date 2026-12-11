@@ -1,3 +1,4 @@
+#include "main/bounds_outside_view.h"
 #include "ov001/startup_screen.h"
 #include "ov001/code_020cc580_ov001.h"
 #include "ov001/code_020ccb1c.h"
@@ -30,11 +31,11 @@ u8 gStartupThreadDone;
 ProcessKind gStartupScreenRecord = {CreateStartupScreen, 0, 7};
 
 void InitFileIdRangeFromBuildtime(void) {
-    SetFileIdCount(0x7a5);
+    SetFileIdCount(FILE_TABLE_ENTRY_END_FILE_ID);
     u16 buildtimeFileId = GetFileIdByPath((u32) "/BUILDTIME");
     u32 fileIdOffset = buildtimeFileId - 1;
     RefreshFileIdOffset(1, buildtimeFileId);
-    for (u32 i = 0; i < 0x7a5; i++) {
+    for (u32 i = 0; i < FILE_TABLE_ENTRY_END_FILE_ID; i++) {
         RefreshFileIdOffset(i, (u16) (i + fileIdOffset));
     }
 }
@@ -267,7 +268,7 @@ s32 StartupScreen::AdvanceOnExecute() {
                 mState = 0;
                 break;
             }
-            case 8:
+            case STARTUP_SCREEN_STATE_TIMER_THEN_RESET_AND_WRITE_BLOCKS:
                 mTimer -= timerStep;
                 if (mTimer == 0) {
                     if (TryResetAndWriteSlotAndValueBlocks() == 0) {
@@ -311,7 +312,7 @@ void StartupScreen::RefreshResultMasks() {
         s32 slotResult = StoreIndexAndReadSlotSaveBlock(i, &gSaveCache);
         if (slotResult == 0) {
             mResultMasks[0] |= 0x100 << i;
-        } else if (slotResult == 3) {
+        } else if (slotResult == BACKUP_READ_RESULT_RESET_AND_WRITE) {
             if (TryResetAndWriteSlotSaveBlock(gSaveCache.mSlotIndexBlock.mSlotIndex, &gSaveCache) == 0) {
                 mResultMasks[3] |= 0x100 << i;
             } else {
@@ -326,7 +327,7 @@ void StartupScreen::RefreshResultMasks() {
     s32 firstExtraResult = ReadValueTableBlock(&gSaveCache.mValueTableBlock);
     if (firstExtraResult == 0) {
         mResultMasks[0] |= 0x800;
-    } else if (firstExtraResult == 3) {
+    } else if (firstExtraResult == BACKUP_READ_RESULT_RESET_AND_WRITE) {
         if (TryResetAndWriteMarkedValueTable() == 0) {
             mResultMasks[3] |= 0x800;
         } else {
@@ -340,7 +341,7 @@ void StartupScreen::RefreshResultMasks() {
     s32 secondExtraResult = ReadSlotIndexBlock(&gSaveCache.mSlotIndexBlock);
     if (secondExtraResult == 0) {
         mResultMasks[0] |= 0x1000;
-    } else if (secondExtraResult == 3) {
+    } else if (secondExtraResult == BACKUP_READ_RESULT_RESET_AND_WRITE) {
         if (TryResetAndWriteMarkedSlotIndex() == 0) {
             mResultMasks[3] |= 0x1000;
         } else {

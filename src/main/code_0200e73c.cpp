@@ -162,7 +162,7 @@ s32 RunOrQueueCallbackWithStage(void (*callbackFunction)(s32), s32 callbackArgum
     if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
         t = TRUE;
     }
-    if (t && gConnectionState != 8) {
+    if (t && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
         f = TRUE;
     }
 
@@ -195,7 +195,7 @@ void RequestStageUnlessInStage2(u32 stage) {
     if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
         t = TRUE;
     }
-    if (t && gConnectionState != 8) {
+    if (t && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
         f = TRUE;
     }
 
@@ -292,7 +292,7 @@ SharedRecord *FindParticipantRecordOrOwn(u32 participantIndex) {
     if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
         t = TRUE;
     }
-    if (t && gConnectionState != 8) {
+    if (t && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
         f = TRUE;
     }
 
@@ -385,7 +385,7 @@ void UploadObjPltt(u32 a, u32 paletteIndex, u32 isSubDisplay) {
     if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
         t = TRUE;
     }
-    if (t && gConnectionState != 8) {
+    if (t && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
         f = TRUE;
     }
 
@@ -410,7 +410,7 @@ void DrawLinkLevelTiles(u32 tileIndex, u32 paletteIndex, u8 isSubDisplay) {
     if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
         t = TRUE;
     }
-    if (t && gConnectionState != 8) {
+    if (t && gConnectionState != CONNECTION_STATE_NOP_HANDLER) {
         f = TRUE;
     }
     if (!f && !IsWirelessEnabled()) {

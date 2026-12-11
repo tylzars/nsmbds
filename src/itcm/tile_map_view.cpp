@@ -57,12 +57,12 @@ u32 TileMapView::ProbeTilePointShape(TilePointRecord *pointRecord) {
     if ((testMask & TILE_POINT_RECORD_TEST_BOUND_MASK & attributeValue) == 0) {
         return 0;
     }
-    if (testMask & 0x80) {
-        if ((testMask & 0x80 & attributeValue) == 0) {
+    if (testMask & TILE_ATTRIBUTE_FLAG_BOUND_GATED) {
+        if ((testMask & TILE_ATTRIBUTE_FLAG_BOUND_GATED & attributeValue) == 0) {
             return 0;
         }
     }
-    if (attributeValue & 0x80) {
+    if (attributeValue & TILE_ATTRIBUTE_FLAG_BOUND_GATED) {
         if ((testMask & TILE_POINT_RECORD_VERTICAL_BOUND_MASK & mBoundFlags[currentSlot]) == 0) {
             return 0;
         }

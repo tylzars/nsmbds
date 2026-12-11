@@ -460,11 +460,11 @@ BOOL TextReader::ProcessNextCode(BOOL stopAtLineBreak) {
             } else {
                 PopReadPtr();
             }
-        } else if (stopAtLineBreak != 0 && character.mCode == 10) {
+        } else if (stopAtLineBreak != 0 && character.mCode == TEXT_CODE_LINE_BREAK) {
             mReadPtrStack.PopAll();
             FinishText();
             shouldContinue = FALSE;
-        } else if (character.mCode == 26) {
+        } else if (character.mCode == TEXT_CODE_COMMAND) {
             InitCommand(&command, mReadPtr);
             mReadPtr += command.mPayloadSize + 6;
             ProcessCommand(&command);
@@ -808,13 +808,13 @@ void TextMeasurer::ProcessCharacter(DecodedCharacter *decodedCharacter) {
     if (measureKind == 0) {
         mResult += GetCharacterAdvance(character);
     } else if (measureKind == 1) {
-        if (character == 10) {
+        if (character == TEXT_CODE_LINE_BREAK) {
             mLinesSeen++;
         } else if (mLineIndex == mLinesSeen) {
             mResult += GetCharacterAdvance(character);
         }
     } else if (measureKind == 2) {
-        if (character == 10) {
+        if (character == TEXT_CODE_LINE_BREAK) {
             mResult++;
         }
     }
@@ -1056,7 +1056,7 @@ void TextRenderer::DrawCharacter(DecodedCharacter *decodedCharacter) {
     Unk02015258 *canvas = mCurrentCanvas;
     NNSG2dFont *font = func_0201518c_inline(canvas);
     u32 character = decodedCharacter->mCode;
-    if (character == 10) {
+    if (character == TEXT_CODE_LINE_BREAK) {
         mCursorRow += canvas->mLineSpacing + 16;
         RefreshCursorColumn();
         return;

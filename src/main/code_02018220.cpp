@@ -190,12 +190,12 @@ u32 GetTextWidth(u16 *text) {
     while (1) {
         u16 code = *text;
         switch (code) {
-            case 0xfe:
+            case TEXT_UNIT_COMMAND:
                 width += GetCommandWidth(text + 1);
                 text += text[1] & 0xff;
                 break;
-            case 0xfd:
-            case 0xff:
+            case TEXT_UNIT_LINE_END:
+            case TEXT_UNIT_END:
                 return width;
             default:
                 width += gGlyphWidths[code];
@@ -208,7 +208,7 @@ u32 GetTextWidth(u16 *text) {
 u32 GetCommandWidth(u16 *command) {
     u16 commandValue = command[1];
     switch (command[0] >> 8) {
-        case 1:
+        case TEXT_COMMAND_PARTICIPANT_INFO_TEXT:
             if (commandValue == 1) {
                 ConvertedText convertedText;
                 ParticipantInfo *participantInfo;
@@ -222,7 +222,7 @@ u32 GetCommandWidth(u16 *command) {
             }
             return 0;
 
-        case 2: {
+        case TEXT_COMMAND_GLYPH_PAIR: {
             u8 firstGlyphIndex = gCommandGlyphIndices[commandValue];
             u8 *glyphWidths = gGlyphWidths;
             return glyphWidths[firstGlyphIndex] + (glyphWidths + firstGlyphIndex)[1];
@@ -238,13 +238,13 @@ u32 AppendLineGlyphs(u8 pixelOffset) {
         u16 *position = gTextPos;
         u16 code = *position;
         switch (code) {
-            case 0xff:
+            case TEXT_UNIT_END:
                 return 1;
-            case 0xfe:
+            case TEXT_UNIT_COMMAND:
                 AppendCommandGlyphs(position + 1);
                 gTextPos += gTextPos[1] & 0xff;
                 break;
-            case 0xfd:
+            case TEXT_UNIT_LINE_END:
                 gTextPos = position + 1;
                 return 0;
             default:
@@ -258,7 +258,7 @@ u32 AppendLineGlyphs(u8 pixelOffset) {
 void AppendCommandGlyphs(u16 *command) {
     u16 commandValue = command[1];
     switch (command[0] >> 8) {
-        case 1:
+        case TEXT_COMMAND_PARTICIPANT_INFO_TEXT:
             if (commandValue == 1) {
                 ConvertedText convertedText;
                 s32 i;
@@ -275,7 +275,7 @@ void AppendCommandGlyphs(u16 *command) {
             }
             break;
 
-        case 2: {
+        case TEXT_COMMAND_GLYPH_PAIR: {
             u8 firstGlyphIndex = gCommandGlyphIndices[commandValue];
             AppendGlyph(firstGlyphIndex, gGlyphMaskSelect);
             AppendGlyph((u8) (firstGlyphIndex + 1), gGlyphMaskSelect);

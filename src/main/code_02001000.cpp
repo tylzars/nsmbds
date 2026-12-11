@@ -36,13 +36,13 @@ void AdvanceParentSessionByStep(void) {
                 gStatusBits = 0x1000;
             }
             break;
-        case 2:
+        case CONNECTION_PARENT_SESSION_STEP_RESET_WHEN_DONE:
             if (AdvanceMultiBootParentSession(6) == 0) {
                 ResetConnectionStateAndParentId();
             }
             break;
     }
-    if (gConnectionState == CONNECTION_STATE_PARENT_SESSION_STEP && (gConnectionStep == 1 || gConnectionStep == 2)) {
+    if (gConnectionState == CONNECTION_STATE_PARENT_SESSION_STEP && (gConnectionStep == 1 || gConnectionStep == CONNECTION_PARENT_SESSION_STEP_RESET_WHEN_DONE)) {
         if (--data_02088844 == 0) {
             gStatusBits = 0x1000;
         }

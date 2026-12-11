@@ -357,7 +357,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
         solidMask &= ~0x800000;
     }
     if (gIsTileProbeBitsMasked != 0) {
-        if (tileValue & 0x40000) {
+        if (tileValue & TILE_VALUE_STRIKE_BLOCK) {
             tileValue &= ~0x10000;
         }
         tileValue &= ~0x1c0000;
@@ -373,7 +373,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
         }
     } else if ((requestFlags & 0x2000) && (tileValue & 0x1c0000) && !(tileValue & 0x20000000)) {
         s = 1;
-        if (tileValue & 0x40000) {
+        if (tileValue & TILE_VALUE_STRIKE_BLOCK) {
             s = 0;
         }
         if (tileValue & 0x80000) {
@@ -388,7 +388,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
         }
         resultBits |= 0x10000000;
     } else {
-        if (tileValue & 0x40000) {
+        if (tileValue & TILE_VALUE_STRIKE_BLOCK) {
             if (tileValue >= 0x20040030) {
                 return 0;
             }
@@ -464,7 +464,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
                     column += 0xfffLL;
                 }
                 column += t;
-                if (t != 0 && !(requestFlags & 0xc0000000)) {
+                if (t != 0 && !(requestFlags & TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS)) {
                     mPosition->x = column;
                 }
                 if (t != 0) {

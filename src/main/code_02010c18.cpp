@@ -22,7 +22,7 @@ static inline BOOL func_02011058_inline2() {
 }
 
 static inline BOOL func_02011058_inline() {
-    return func_02011058_inline2() && gConnectionState != 8;
+    return func_02011058_inline2() && gConnectionState != CONNECTION_STATE_NOP_HANDLER;
 }
 
 void ResetHeapAndLoadFixedSeqs(void) {
@@ -87,7 +87,7 @@ u8 MessageQueue::PopMessageByte() {
     resultByte = 0;
     state = mPopState;
     switch (state) {
-        case 0:
+        case MESSAGE_BYTE_STATE_HANDLER_INDEX:
             readIndex = mReadIndex;
             readIndex = (u8) readIndex;
             isSlotEmpty = mEntries[readIndex].mHandlerIndex == 0;
@@ -98,12 +98,12 @@ u8 MessageQueue::PopMessageByte() {
             }
             break;
 
-        case 1:
+        case MESSAGE_BYTE_STATE_LENGTH:
             resultByte = mEntries[mReadIndex].mBytesRemaining;
             mPopState = state + 1;
             break;
 
-        case 2:
+        case MESSAGE_BYTE_STATE_DATA:
             entry = &mEntries[mReadIndex];
             resultByte = *entry->mDataPtr;
             entry->mBytesRemaining--;
@@ -213,7 +213,7 @@ void ReceiveMessageByte(u32 participant, u32 value) {
     void (*callback)(u32 participant, u32 value);
     stateByte = &gReceiveStates[participant];
     switch (*stateByte) {
-        case 0:
+        case MESSAGE_BYTE_STATE_HANDLER_INDEX:
             if (value == 0) {
                 return;
             }
@@ -227,13 +227,13 @@ void ReceiveMessageByte(u32 participant, u32 value) {
             (*stateByte)++;
             break;
 
-        case 1:
+        case MESSAGE_BYTE_STATE_LENGTH:
             gReceiveLengths[participant] = value;
             gReceivedByteCounts[participant] = 0;
             (*stateByte)++;
             break;
 
-        case 2:
+        case MESSAGE_BYTE_STATE_DATA:
             buffer = gExchangeHandlers[gReceiveHandlerIndices[participant]].mBuffers[participant];
             if (buffer != NULL) {
                 buffer[gReceivedByteCounts[participant]] = value;
@@ -327,10 +327,10 @@ BOOL AdvanceRandomSeedSync(void) {
                     SetOwnPayloadByte(39, (seedWord >> 24) & 0xff);
                 }
                 SetOwnPayloadByte(40, 1);
-                gRandomSeedSyncState = 2;
+                gRandomSeedSyncState = RANDOM_SEED_SYNC_STATE_RECEIVE_SEED;
             }
             break;
-        case 2:
+        case RANDOM_SEED_SYNC_STATE_RECEIVE_SEED:
             if (DoesEveryParticipantHavePayloadBits(40, 255)) {
                 firstByte = GetParticipantPayloadByte(0, 36);
                 secondByte = GetParticipantPayloadByte(0, 37);

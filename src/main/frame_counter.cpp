@@ -1,3 +1,4 @@
+#include "main/bounds_outside_view.h"
 #include "main/frame_counter.h"
 #include "autoload_3/course_tables_rect_entries.h"
 #include "main/code_02005eb0.h"
@@ -144,7 +145,7 @@ BOOL TryLoadCourseTables(s32 flatIndex) {
     CourseFileTableEntry *courseFileData;
 
     courseFileData = NULL;
-    if (flatIndex < 185 && gCourseTableFileIds[flatIndex] != 0x7a5) {
+    if (flatIndex < 185 && gCourseTableFileIds[flatIndex] != FILE_TABLE_ENTRY_END_FILE_ID) {
         courseFileData = (CourseFileTableEntry *) AcquireHeapFileInActiveSlots(gCourseTableFileIds[flatIndex], 0);
     }
     if (courseFileData != NULL) {

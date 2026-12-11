@@ -56,7 +56,7 @@ s32 SecondStartupScreen::AdvanceOnExecute() {
                 switch (ReadValueTableBlock(&gSaveCache.mValueTableBlock)) {
                     case 0:
                         break;
-                    case 3:
+                    case BACKUP_READ_RESULT_RESET_AND_WRITE:
                         TryResetAndWriteMarkedValueTable();
                         break;
                 }

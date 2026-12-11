@@ -18,7 +18,7 @@ const s16 gSlotDownHighNibbleValues[16] = {0, 16384, -16384, 16384, -32768, 2457
 BOOL IsBoundsOutsideView(const Vector *position, const BoundsRect *boundsRect, s8 slotIndex) {
     u8 wrapBit;
 
-    wrapBit = gCourseTables[0]->mBits & 0x20;
+    wrapBit = gCourseTables[0]->mBits & COURSE_TABLE_FLAG_WRAP;
     if (wrapBit) {
         return IsBoundsOutsideViewWrapped(position, boundsRect, slotIndex);
     }
@@ -213,14 +213,14 @@ BOOL UpdateSlotInputBits(void) {
 void SetActionMasksByButtonLayout(u32 buttonLayout, u32 slotIndex) {
     if (buttonLayout != 0) {
         gSlotActionMasks[slotIndex].mUnk_00 = 0;
-        gSlotActionMasks[slotIndex].mJumpMask = 3;
+        gSlotActionMasks[slotIndex].mJumpMask = DOWN_AND_PRESSED_BITS_A | DOWN_AND_PRESSED_BITS_B;
         gSlotActionMasks[slotIndex].mUnk_14 = 0;
-        gSlotActionMasks[slotIndex].mRunMask = 0xc00;
+        gSlotActionMasks[slotIndex].mRunMask = DOWN_AND_PRESSED_BITS_X | DOWN_AND_PRESSED_BITS_Y;
     } else {
         gSlotActionMasks[slotIndex].mUnk_00 = 0;
-        gSlotActionMasks[slotIndex].mJumpMask = 0x401;
+        gSlotActionMasks[slotIndex].mJumpMask = DOWN_AND_PRESSED_BITS_X | DOWN_AND_PRESSED_BITS_A;
         gSlotActionMasks[slotIndex].mUnk_14 = 0;
-        gSlotActionMasks[slotIndex].mRunMask = 0x802;
+        gSlotActionMasks[slotIndex].mRunMask = DOWN_AND_PRESSED_BITS_Y | DOWN_AND_PRESSED_BITS_B;
     }
 }
 

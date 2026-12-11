@@ -429,7 +429,7 @@ void AdvanceConnection(void) {
             AdvanceConnectionParentEntry();
             break;
         case CONNECTION_STATE_EXCHANGE_RECORDS_UNTIL_LEVEL:
-            ExchangeAndReadParticipantRecords(2);
+            ExchangeAndReadParticipantRecords(SHARED_RECORD_PAYLOAD_CODE_EXCHANGE_UNTIL_LEVEL);
             CheckParticipantsAndSeeds();
             if (func_02010a14_inline(gConnectionLevel)) {
                 ClearOwnPayloadAndStartState6();
@@ -441,7 +441,7 @@ void AdvanceConnection(void) {
             } else if (gRequestedStage == 2) {
                 payloadCode = SHARED_RECORD_PAYLOAD_CODE_REQUEST_SECOND_STAGE;
             } else {
-                payloadCode = 3;
+                payloadCode = SHARED_RECORD_PAYLOAD_CODE_EXCHANGE_BY_STAGE_NO_REQUEST;
             }
             exchangeResult = ExchangeAndReadParticipantRecords(payloadCode);
             CheckParticipantsAndSeeds();
@@ -454,14 +454,14 @@ void AdvanceConnection(void) {
         case CONNECTION_STATE_STAGE_EXCHANGE:
             AdvanceConnectionStageExchange();
             break;
-        case 8:
+        case CONNECTION_STATE_NOP_HANDLER:
             NopConnectionStateHandler();
             break;
     }
     ReadExchangeBytes();
     switch (gConnectionState) {
         case 0:
-        case 8:
+        case CONNECTION_STATE_NOP_HANDLER:
         case CONNECTION_STATE_SHUT_DOWN:
             return;
     }

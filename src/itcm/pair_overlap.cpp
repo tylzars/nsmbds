@@ -66,8 +66,8 @@ void RecordAllPairContacts(void) {
                                         otherCollider->mContactSecondCategoryBits =
                                             otherCollider->mContactSecondCategoryBits | secondCategoryBit;
                                     } else {
-                                        collider->mSecondMismatchBits |= 1;
-                                        otherCollider->mSecondMismatchBits |= 2;
+                                        collider->mSecondMismatchBits |= COLLIDER_SECOND_MISMATCH_FIRST_BIT;
+                                        otherCollider->mSecondMismatchBits |= COLLIDER_SECOND_MISMATCH_SECOND_BIT;
                                     }
                                 }
                                 if (otherCollider->mParams.mSecondCategory != 0) {
@@ -75,8 +75,8 @@ void RecordAllPairContacts(void) {
                                     if ((secondCategoryMask & k) != 0) {
                                         collider->mContactSecondCategoryBits |= k;
                                     } else {
-                                        otherCollider->mSecondMismatchBits |= 1;
-                                        collider->mSecondMismatchBits |= 2;
+                                        otherCollider->mSecondMismatchBits |= COLLIDER_SECOND_MISMATCH_FIRST_BIT;
+                                        collider->mSecondMismatchBits |= COLLIDER_SECOND_MISMATCH_SECOND_BIT;
                                     }
                                 }
                                 if (collider->mParams.mContactCallback != NULL) {

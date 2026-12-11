@@ -223,7 +223,7 @@ BOOL LineAttachment::TrySnapToSlopedLine(PointLine *line, BOOL topResult, u32 li
     position = mPosition;
     PlaneVector offsetFromLeft;
     lineBits = line->mLineFlags;
-    if (lineBits & 0x200) {
+    if (lineBits & POINT_LINE_FLAG_GROUP_ONE_ONLY) {
         isPlayerGroup = mOwner->mGroup == 1;
         if (isPlayerGroup == 0) {
             return FALSE;
@@ -234,7 +234,7 @@ BOOL LineAttachment::TrySnapToSlopedLine(PointLine *line, BOOL topResult, u32 li
     leftEnd = wrapOffset + line->mUnk_20.mX;
     rightEnd = wrapOffset + line->mUnk_14.mX;
     depthLimit = 0x8000;
-    if (lineBits & 0x2000) {
+    if (lineBits & POINT_LINE_FLAG_DEEP_SNAP) {
         depthLimit = 0x10000;
     }
     lineHeight = line->mUnk_20.mY;
@@ -282,7 +282,7 @@ BOOL LineAttachment::TrySnapToSlopedLine(PointLine *line, BOOL topResult, u32 li
         } else {
             if (lineBits & 8) {
                 lineFlags &= ~1;
-            } else if (lineBits & 4) {
+            } else if (lineBits & POINT_LINE_FLAG_COMPARE_Y_MOVEMENT) {
                 if (line->mPointYMovement > mOwner->mVelocity.y) {
                     lineFlags &= ~1;
                 }
@@ -325,7 +325,7 @@ BOOL LineAttachment::TrySnapToRotatedLine(PointLine *line, BOOL topResult, u32 l
     s32 isPlayerGroup;
     position = mPosition;
     lineBits = line->mLineFlags;
-    if (lineBits & 0x200) {
+    if (lineBits & POINT_LINE_FLAG_GROUP_ONE_ONLY) {
         isPlayerGroup = mOwner->mGroup == 1;
         if (isPlayerGroup == 0) {
             return FALSE;
@@ -337,7 +337,7 @@ BOOL LineAttachment::TrySnapToRotatedLine(PointLine *line, BOOL topResult, u32 l
     rightEnd = wrapOffset + line->mUnk_14.mX;
     depthLimit = 0x8000;
     leftHeight = line->mUnk_20.mY;
-    if (lineBits & 0x2000) {
+    if (lineBits & POINT_LINE_FLAG_DEEP_SNAP) {
         depthLimit = 0x10000;
     }
     lineAngle = line->mAngle;
@@ -382,7 +382,7 @@ BOOL LineAttachment::TrySnapToRotatedLine(PointLine *line, BOOL topResult, u32 l
         } else {
             if (lineBits & 8) {
                 lineFlags &= ~1;
-            } else if (lineBits & 4) {
+            } else if (lineBits & POINT_LINE_FLAG_COMPARE_Y_MOVEMENT) {
                 if (line->mPointYMovement > mOwner->mVelocity.y) {
                     lineFlags &= ~1;
                 }
@@ -509,7 +509,7 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(CircleLine *line, s32 topResult, s
     s32 circleOffsetHorizontal;
     s32 circleOffsetVertical;
 
-    if (lineBits & 0x200) {
+    if (lineBits & POINT_LINE_FLAG_GROUP_ONE_ONLY) {
         if (!func_0201c39c_inline(mOwner->mGroup)) {
             return FALSE;
         }
@@ -592,7 +592,7 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(CircleLine *line, s32 topResult, s
     s32 circleOffsetHorizontal;
     s32 circleOffsetVertical;
 
-    if (lineBits & 0x200) {
+    if (lineBits & POINT_LINE_FLAG_GROUP_ONE_ONLY) {
         if (!func_0201c39c_inline(mOwner->mGroup)) {
             return FALSE;
         }
