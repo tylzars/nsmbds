@@ -92,7 +92,7 @@ void Gasagoso::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
             SetCurrentFunc(&gReverseFacingToMoveFuncEntry);
             return;
         }
-        if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
+        if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) == 0) {
             return;
         }
         if (func_ov080_0217b068_inline(mCurrentFuncEntry, &gReverseFacingToJumpFuncEntry)) {
@@ -110,7 +110,7 @@ void Gasagoso::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
     if (GetBlueShellSlideKind(reactiveObject) == 1) {
         return;
     }
-    reactiveObject->func_v25(this, 0, 0x4000, 0);
+    reactiveObject->TryTakeDamage(this, 0, 0x4000, 0);
 }
 
 void Gasagoso::ReactToStomp() {

@@ -580,7 +580,7 @@ void ResolveSegmentContact(Collider *ownCollider, Collider *otherCollider) {
             sanbo->TrySetContactSegment(ownCollider);
             return;
         }
-        ((ReactiveObject *) otherObject)->func_v25(sanbo, 0, 0x4000, 0);
+        ((ReactiveObject *) otherObject)->TryTakeDamage(sanbo, 0, 0x4000, 0);
     } else if (otherObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if (otherCollider->mParams.mSecondCategory == COLLIDER_SECOND_CATEGORY_CARRIED_OR_SLIDING) {
             sanbo->TrySetContactSegment(ownCollider);

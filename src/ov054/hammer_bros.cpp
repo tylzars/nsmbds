@@ -124,7 +124,7 @@ void HammerBros::ResolveContactWithPlayer(Collider *collider, ReactiveObject *re
     if (GetBlueShellSlideKind(reactiveObject) == 1) {
         return;
     }
-    if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
+    if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) == 0) {
         return;
     }
     mFacing = IsRightOfOther(reactiveObject);

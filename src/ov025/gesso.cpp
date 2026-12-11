@@ -526,7 +526,7 @@ void ResolveGessoContact(Collider *gessoCollider, Collider *otherCollider) {
             gesso->mContactSegmentIndex = segmentIndex;
             return;
         }
-        other->func_v25(gesso, 0, 0x4000, 0);
+        other->TryTakeDamage(gesso, 0, 0x4000, 0);
     } else if (other->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if (otherCollider->mParams.mSecondCategory == COLLIDER_SECOND_CATEGORY_CARRIED_OR_SLIDING) {
             gesso->mContactSegmentIndex = segmentIndex;
@@ -614,7 +614,7 @@ void Gesso::ReactToPowerThreeContact() {
     }
 }
 
-void Gesso::func_v47() {
+void Gesso::ReactToRecordedContact() {
     u8 segmentIndex = mContactSegmentIndex;
     if (segmentIndex != 0) {
         mSegmentColliders[segmentIndex].RemoveFromColliderList();
@@ -622,7 +622,7 @@ void Gesso::func_v47() {
         CreateEmitters121And122At(mSegmentPositions[mContactSegmentIndex]);
         StartSoundId(SE_EMY_KAME_KERU, &mSegmentPositions[mContactSegmentIndex]);
     } else {
-        ReactiveObject::func_v47();
+        ReactiveObject::ReactToRecordedContact();
     }
 }
 

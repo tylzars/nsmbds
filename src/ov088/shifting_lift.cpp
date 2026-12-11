@@ -45,7 +45,7 @@ BOOL LoadShiftingLiftFiles(void) {
 }
 
 BOOL ShiftingLift::TryCreateModelsOrLocateTexture() {
-    return mDrawer.mTextureHolder.TryLocateBLiftTexture();
+    return TryLocateBLiftTexture(&mDrawer.mTextureHolder);
 }
 
 BOOL ShiftingLift::SetCurrentFunc(ShiftingLiftFn newFunc, s32 funcArgument) {

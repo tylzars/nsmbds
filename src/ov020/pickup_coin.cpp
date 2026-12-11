@@ -94,7 +94,7 @@ void PickupCoin::ReactToPowerThreeContact() {
     PickupCoin::ReactToPlayerAttack();
 }
 
-void PickupCoin::func_v47() {
+void PickupCoin::ReactToRecordedContact() {
     PickupCoin::ReactToPlayerAttack();
 }
 

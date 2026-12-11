@@ -168,7 +168,7 @@ void KoopaJr::DamageOrKnockBackPlayer(ReactiveObject *reactiveObject) {
     if (isInvulnerable != 0) {
         return;
     }
-    (reactiveObject)->func_v25(this, 0, 0x4000, 0);
+    (reactiveObject)->TryTakeDamage(this, 0, 0x4000, 0);
 }
 
 BOOL KoopaJr::StartHurtOrDefeat(s32 skipStompSetup) {
@@ -397,7 +397,7 @@ void KoopaJr::ReactToPlayerAttack() {}
 
 void KoopaJr::ReactToPowerThreeContact() {}
 
-void KoopaJr::func_v47() {}
+void KoopaJr::ReactToRecordedContact() {}
 
 void KoopaJr::ReactToEnemyContact() {
     KoopaJrFn *currentFuncEntry = mCurrentFuncEntry;

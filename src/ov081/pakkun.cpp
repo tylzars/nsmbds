@@ -352,7 +352,7 @@ void Pakkun::ReactToPlayerAttack() {
     SetCurrentFunc(ShrinkFromPlayerAttack(), 0);
 }
 
-void Pakkun::func_v47() {
+void Pakkun::ReactToRecordedContact() {
     ReactToPowerThreeContact();
 }
 

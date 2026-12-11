@@ -60,7 +60,7 @@ BOOL WNegi::TryCreateModelsOrLocateTexture() {
     if (mWNegiNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_W_NEGI_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
-    return mQuadDrawer.mTextureHolder.TryLocateObjLiftBlockTexture();
+    return TryLocateObjLiftBlockTexture(&mQuadDrawer.mTextureHolder);
 }
 
 BOOL WNegi::SetCurrentFunc(WNegiFn newFunc, s32 funcArgument) {

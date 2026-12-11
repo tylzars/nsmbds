@@ -150,7 +150,7 @@ void Kabochan::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
         }
         SetCurrentFunc(&Kabochan::AdvanceFlipFacingAndRotateYaw, 0);
     } else {
-        if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
+        if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) == 0) {
             return;
         }
         u8 previousFacing = mFacing;
@@ -271,8 +271,8 @@ s32 Kabochan::TryInitOnCreate() {
 
 u16 gKabochanTexPlttBase;
 
-void ModelRenderAnimation::SetKabochanTexPlttBase(u32 materialIndex, s32 paletteIndex) {
-    NNSG3dResMatData *matData = GetMatData(materialIndex);
+void SetKabochanTexPlttBase(ModelRenderAnimation *model, u32 materialIndex, s32 paletteIndex) {
+    NNSG3dResMatData *matData = model->GetMatData(materialIndex);
     u16 paletteOffset = gKabochanPaletteOffsetByIndex[paletteIndex];
     matData->mTexPlttBase = paletteOffset + gKabochanTexPlttBase;
 }
@@ -331,7 +331,7 @@ BOOL Kabochan::AdvanceNormalState() {
 }
 
 s32 Kabochan::DrawObject() {
-    mKabochanNsbmdAndNsbca.SetKabochanTexPlttBase(0, 2 - mStompsRemaining);
+    SetKabochanTexPlttBase(&mKabochanNsbmdAndNsbca, 0, 2 - mStompsRemaining);
     WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
     ConcatRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     mKabochanNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;

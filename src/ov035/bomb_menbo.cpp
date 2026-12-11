@@ -321,7 +321,7 @@ void BombMenbo::ResolveContactWithPlayer(Collider *collider, ReactiveObject *rea
             mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
         }
     } else {
-        reactiveObject->func_v25(this, 0, 0x4000, 0);
+        reactiveObject->TryTakeDamage(this, 0, 0x4000, 0);
     }
 }
 
@@ -378,7 +378,7 @@ void BombMenbo::ReactToPlayerAttack() {
     RequestEnd();
 }
 
-void BombMenbo::func_v47() {
+void BombMenbo::ReactToRecordedContact() {
     ReactToPowerThreeContact();
 }
 

@@ -46,7 +46,7 @@ void Burner1x6ContactCallback(Collider *ownCollider, Collider *otherCollider) {
     ReactiveObject *otherOwner = (ReactiveObject *) otherCollider->mOwner;
     BOOL isGroupOne = otherOwner->mGroup == 1;
     if (isGroupOne != 0) {
-        otherOwner->func_v25(ownOwner, 0, 0x4000, 0);
+        otherOwner->TryTakeDamage(ownOwner, 0, 0x4000, 0);
     }
 }
 

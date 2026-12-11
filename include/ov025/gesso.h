@@ -32,7 +32,7 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
-    virtual void func_v47();
+    virtual void ReactToRecordedContact();
     virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
                                      u8 unreadStoredByte);
     virtual void StartDefeatedFlightWithSound(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration);

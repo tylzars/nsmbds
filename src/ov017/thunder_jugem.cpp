@@ -150,7 +150,7 @@ void ThunderJugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *
         mKnockBackTimer = 10;
         return;
     }
-    if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
+    if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) == 0) {
         return;
     }
     s32 isRightOfOther = IsRightOfOther(reactiveObject);
@@ -247,7 +247,7 @@ void ThunderJugem::ReactToStomp() {
     mStompCount++;
 }
 
-void ThunderJugem::func_v47() {}
+void ThunderJugem::ReactToRecordedContact() {}
 
 void ThunderJugem::ReactToPowerThreeContact() {}
 

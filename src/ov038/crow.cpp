@@ -249,7 +249,7 @@ void Crow::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObj
     if (GetBlueShellSlideKind(otherObject) == 1) {
         return;
     }
-    otherObject->func_v25(this, 0, 0x4000, 0);
+    otherObject->TryTakeDamage(this, 0, 0x4000, 0);
 }
 
 const s32 gMoveSpeedOrTargetByFacing[2] = {0x3000, -0x3000};

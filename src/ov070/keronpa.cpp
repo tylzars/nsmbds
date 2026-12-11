@@ -396,7 +396,7 @@ void Keronpa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
         if (func_ov070_0217606c_inline(otherObject)) {
             return;
         }
-        otherObject->func_v25(this, 0, 0x4000, 0);
+        otherObject->TryTakeDamage(this, 0, 0x4000, 0);
         return;
     }
     s32 contactKind = ResolveStompContact(collider, 0x480, 1, 0);
@@ -408,7 +408,7 @@ void Keronpa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
             if (GetBlueShellSlideKind(otherObject) == 1) {
                 return;
             }
-            otherObject->func_v25(this, 0, 0x4000, 0);
+            otherObject->TryTakeDamage(this, 0, 0x4000, 0);
             return;
         case 1:
             RequestStomp(otherObject);

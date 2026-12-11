@@ -201,7 +201,7 @@ void ThunderJugemLightning::RecordContactByIndex(Collider *ownCollider, Collider
         return;
     }
     s8 ownerSlot = reactiveObject->mOwnerSlot;
-    if (reactiveObject->func_v25(lightning, 0, 0x4000, 0) == 0) {
+    if (reactiveObject->TryTakeDamage(lightning, 0, 0x4000, 0) == 0) {
         return;
     }
     if (lightning->mContactedSlots[ownerSlot] != 0) {

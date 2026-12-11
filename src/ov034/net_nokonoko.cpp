@@ -337,13 +337,13 @@ void NetNokonoko::ResolveContactWithPlayer(Collider *collider, ReactiveObject *r
             mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
         }
     } else {
-        reactiveObject->func_v25(this, 0, 0x4000, 0);
+        reactiveObject->TryTakeDamage(this, 0, 0x4000, 0);
     }
 }
 
 s32 NetNokonoko::DrawObject() {
-    mNetNokonokoNsbmdAndNsbca.SetNetNokonokoTexPlttBase(0, mCreationParam & 1);
-    mNetNokonokoNsbmdAndNsbca.SetNetNokonokoTexPlttBase(1, mCreationParam & 1);
+    SetNetNokonokoTexPlttBase(&mNetNokonokoNsbmdAndNsbca, 0, mCreationParam & 1);
+    SetNetNokonokoTexPlttBase(&mNetNokonokoNsbmdAndNsbca, 1, mCreationParam & 1);
     Vector drawPos = mPos;
     Rotation drawRotation = mRotation;
     CallWrapPositionFunc(&drawPos, &drawRotation, 1);
@@ -392,8 +392,8 @@ s32 NetNokonoko::GetFlaggedTileValueAtBounds(const TileBoundsRecord *tileBounds)
     return 0;
 }
 
-void ModelRenderAnimation::SetNetNokonokoTexPlttBase(u32 materialIndex, u32 paletteIndex) {
-    NNSG3dResMatData *matData = GetMatData(materialIndex);
+void SetNetNokonokoTexPlttBase(ModelRenderAnimation *model, u32 materialIndex, u32 paletteIndex) {
+    NNSG3dResMatData *matData = model->GetMatData(materialIndex);
     u16 paletteOffset = gNetNokonokoPaletteOffsetByIndex[paletteIndex];
     u16 texPlttBase = gNetNokonokoTexPlttBase;
     matData->mTexPlttBase = paletteOffset + texPlttBase;

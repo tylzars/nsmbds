@@ -45,7 +45,7 @@ void Firebar1::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
     if (GetBlueShellSlideKind(reactiveObject) == 1) {
         return;
     }
-    reactiveObject->func_v25(this, 0, 0x4000, 0);
+    reactiveObject->TryTakeDamage(this, 0, 0x4000, 0);
 }
 
 void Firebar1::ReactToBlueShellSlide() {}

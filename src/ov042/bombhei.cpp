@@ -317,7 +317,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         mRotation.mAngleY = gFacingAngleY[mFacing];
         mSlotContactBlockRemaining[mOwnerSlot] = 10;
         mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_OR_SLIDING;
-        mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveSlidingContact;
+        mCollider.mParams.mContactCallback = ResolveSlidingContact;
         StartSoundId(SE_EMY_KAME_KERU, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == -1) {
@@ -325,7 +325,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         mSpeedPerCall = 0;
         mTargetVelocity.x = 0;
         mCollider.mParams.mSecondCategory = 0;
-        mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveEnemyOrPlayerContact;
+        mCollider.mParams.mContactCallback = ResolveEnemyOrPlayerContact;
     } else {
         ApproachTargetVelocityX();
         AdvanceVelocityY();
@@ -712,7 +712,7 @@ miss:
         }
         SetCurrentFunc(FlipFacingAndRotateFromResolveContactWithPlayer(), 0);
     } else {
-        other->func_v25(this, 0, 0x4000, 0);
+        other->TryTakeDamage(this, 0, 0x4000, 0);
     }
 }
 
@@ -897,7 +897,7 @@ void ResolveExplosionContact(Collider *ownCollider, Collider *otherCollider) {
         if (IsColliderOffViewTop(bomb->mPos.y, ownCollider, other->mOwnerSlot) != 0) {
             return;
         }
-        other->func_v25(bomb, 0, 0x4000, 0);
+        other->TryTakeDamage(bomb, 0, 0x4000, 0);
     }
 }
 

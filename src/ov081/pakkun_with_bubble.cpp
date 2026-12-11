@@ -286,7 +286,7 @@ void PakkunWithBubble::ReactToPlayerAttack() {
     SetCurrentFunc(&PakkunWithBubble::AdvanceShrinkCreateThenEnd, 0);
 }
 
-void PakkunWithBubble::func_v47() {
+void PakkunWithBubble::ReactToRecordedContact() {
     ReactToPowerThreeContact();
 }
 

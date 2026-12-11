@@ -575,7 +575,7 @@ miss: {
 }
 
 BOOL Met::TryResolveContactAndSetFacing(ReactiveObject *otherObject) {
-    if (otherObject->func_v25(this, 0, 0x4000, 0) != 0) {
+    if (otherObject->TryTakeDamage(this, 0, 0x4000, 0) != 0) {
         u8 isRightOfOther = IsRightOfOther(otherObject);
         u32 ceilingBit = mModelKind & 1;
         if ((ceilingBit == 0 && mFacing != isRightOfOther) || (ceilingBit != 0 && mFacing == isRightOfOther)) {

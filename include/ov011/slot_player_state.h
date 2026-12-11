@@ -131,6 +131,9 @@ public:
     SlotPlayerState();
     virtual ~SlotPlayerState();
     BOOL TryAddPosX(s32 delta, ...);
+    BOOL IsInvulnerable() {
+        return mInvulnerableTimer != 0 || mSecondInvulnerableTimer != 0;
+    }
     BOOL TryJumpWithSpeedAndFlagFastRise(s32 b, s16 c, u8 d, u8 e, s8 f);
     BOOL TryJumpWithSpeedIgnoreJumpKey(s32 b, s16 c, u8 d, u8 e, s8 f);
     virtual BOOL TryJumpWithSpeed(s32 a, s16 b, u8 c, u8 d, s8 e);

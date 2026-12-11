@@ -854,7 +854,7 @@ void ReactiveObject::EnterNormalStateAndFlipDepthFacing() {
     FlipFacingAndRestoreContactHandler();
 }
 
-BOOL ReactiveObject::func_v25(ReactiveObject *a, s32 b, s32 c, s32 d) {
+BOOL ReactiveObject::TryTakeDamage(ReactiveObject *a, s32 b, s32 c, s32 d) {
     return TRUE;
 }
 
@@ -2066,7 +2066,7 @@ BOOL ReactiveObject::TryRecordContactFromPlayer(ReactiveObject *other) {
     return TRUE;
 }
 
-void ReactiveObject::func_v47() {
+void ReactiveObject::ReactToRecordedContact() {
     GetObjectBySlot(mOwnerSlot);
     if (mScoreKind == 0) {
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
@@ -4323,7 +4323,7 @@ void ReactiveObject::ResolveContactWithPlayer(Collider *a, ReactiveObject *other
     if (GetBlueShellSlideKind(otherObject) == 1) {
         return;
     }
-    otherObject->func_v25(this, 0, 0x4000, 0);
+    otherObject->TryTakeDamage(this, 0, 0x4000, 0);
 }
 
 s32 ReactiveObject::ResolveBlueShellSlideContact(Collider *collider, ReactiveObject *other) {

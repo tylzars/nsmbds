@@ -95,7 +95,7 @@ void Bakubaku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *othe
     if (GetBlueShellSlideKind(otherObject) == 1) {
         return;
     }
-    otherObject->func_v25(this, 0, 0x4000, 0);
+    otherObject->TryTakeDamage(this, 0, 0x4000, 0);
 }
 
 void Bakubaku::ReactToStomp() {}

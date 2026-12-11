@@ -159,7 +159,7 @@ void Bilikyu::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
     BilikyuFn elecShownFunc = &Bilikyu::AdvanceElecShown;
     BOOL isElecShown = mCurrentFunc == elecShownFunc;
     if (isElecShown != 0) {
-        if (otherObject->func_v25(this, 0, 0x4000, 3) != 0) {
+        if (otherObject->TryTakeDamage(this, 0, 0x4000, 3) != 0) {
             SetCurrentFunc(&Bilikyu::AdvanceElecHidden, 0);
         }
     }

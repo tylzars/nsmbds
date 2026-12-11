@@ -164,7 +164,7 @@ BOOL ResolveIronBallContact(Collider *selfCollider, Collider *otherCollider) {
             selfCollider->mDisabledBits = selfCollider->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
             return TRUE;
         }
-        otherObject->func_v25(ball, 0, 0x4000, 0);
+        otherObject->TryTakeDamage(ball, 0, 0x4000, 0);
         return TRUE;
     }
     if (otherObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {

@@ -50,8 +50,8 @@ void Dossun::ReactToPowerThreeContact() {
     mRotation.mAngleY = 0;
 }
 
-void Dossun::func_v47() {
-    ReactiveObject::func_v47();
+void Dossun::ReactToRecordedContact() {
+    ReactiveObject::ReactToRecordedContact();
     mRotation.mAngleY = 0;
 }
 

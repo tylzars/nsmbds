@@ -87,7 +87,7 @@ void ThrowingBros::ResolveContactWithPlayer(Collider *collider, ReactiveObject *
     if (GetBlueShellSlideKind(otherObject) == 1) {
         return;
     }
-    if (otherObject->func_v25(this, 0, 0x4000, 0) == 0) {
+    if (otherObject->TryTakeDamage(this, 0, 0x4000, 0) == 0) {
         return;
     }
     mFacing = IsRightOfOther(otherObject);

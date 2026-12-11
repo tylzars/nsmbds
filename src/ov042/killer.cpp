@@ -151,7 +151,7 @@ void Killer::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
     if (GetBlueShellSlideKind(other) == 1) {
         return;
     }
-    if (other->func_v25(this, 0, 0x4000, 0) == 0) {
+    if (other->TryTakeDamage(this, 0, 0x4000, 0) == 0) {
         return;
     }
     if (mIsSmall != 0) {

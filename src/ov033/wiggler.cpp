@@ -726,7 +726,7 @@ void Wiggler::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
             }
             SetCurrentFunc(ReverseFromResolveContactWithPlayerShellSlide());
         } else {
-            other->func_v25(this, 0, 0x4000, 0);
+            other->TryTakeDamage(this, 0, 0x4000, 0);
         }
     } else if (func_ov033_02142714_inline(&mCurrentFunc, FlipOverFromResolveContactWithPlayer())) {
         player->TryJumpWithSpeed(jumpSpeed, 0, 1, 1, 0);
@@ -740,7 +740,7 @@ void Wiggler::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
         if (GetBlueShellSlideKind(other) == 1) {
             return;
         }
-        other->func_v25(this, 0, 0x4000, 0);
+        other->TryTakeDamage(this, 0, 0x4000, 0);
     }
 }
 

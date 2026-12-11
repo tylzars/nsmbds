@@ -904,7 +904,7 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *o
 }
 
 BOOL KoopaTroopa::TryReflectOffObjectAfterV25(ReactiveObject *other) {
-    if (other->func_v25(this, 0, 0x4000, 0) == 0) {
+    if (other->TryTakeDamage(this, 0, 0x4000, 0) == 0) {
         return FALSE;
     }
     TryReflectOffObject(other);

@@ -51,7 +51,7 @@ void Bakudan::ResolveContactWithPlayer(Collider *a, ReactiveObject *reactiveObje
     if (func_ov000_02098a10_inline((SlotPlayer *) reactiveObject)) {
         return;
     }
-    reactiveObject->func_v25(this, 0, 0x4000, 0);
+    reactiveObject->TryTakeDamage(this, 0, 0x4000, 0);
     mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
 }
 

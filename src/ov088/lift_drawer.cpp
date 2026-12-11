@@ -21,8 +21,8 @@ void LoadBLiftNsbtx(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_B_LIFT_NSBTX, 0);
 }
 
-BOOL TextureHolder::TryLocateBLiftTexture() {
-    return LocateTexture(FindSlotFileData(FILE_ENEMY_B_LIFT_NSBTX)) != 0;
+BOOL TryLocateBLiftTexture(TextureHolder *holder) {
+    return holder->LocateTexture(FindSlotFileData(FILE_ENEMY_B_LIFT_NSBTX)) != 0;
 }
 
 void LiftDrawer::InitSegments() {

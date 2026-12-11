@@ -125,7 +125,7 @@ void KeronpaBody::ResolveContactWithPlayer(Collider *collider, ReactiveObject *r
         CreateEmittersThenRequestEnd();
         return;
     }
-    reactiveObject->func_v25(this, 0, 0x4000, 0);
+    reactiveObject->TryTakeDamage(this, 0, 0x4000, 0);
 }
 
 void KeronpaBody::ReactToPlayerAttack() {

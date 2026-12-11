@@ -268,7 +268,7 @@ s32 Basabasa::DrawObject() {
 }
 
 BOOL Basabasa::TryResolveContactAndReflect(ReactiveObject *reactiveObject) {
-    if (reactiveObject->func_v25(this, 0, 0x4000, 0) != 0) {
+    if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) != 0) {
         u8 isRightOfOther = IsRightOfOther(reactiveObject);
         mReflectTimer = 2;
         mReflectAngleY = mRotation.mAngleY;

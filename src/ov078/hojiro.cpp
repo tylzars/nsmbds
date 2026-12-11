@@ -68,7 +68,7 @@ void Hojiro::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherO
     if (GetBlueShellSlideKind(otherObject) == 1) {
         return;
     }
-    otherObject->func_v25(this, 0, 0x4000, 0);
+    otherObject->TryTakeDamage(this, 0, 0x4000, 0);
 }
 
 void Hojiro::ReactToProjectile() {
@@ -89,7 +89,7 @@ void Hojiro::ReactToPowerThreeContact() {
     StartDefeatedFlight();
 }
 
-void Hojiro::func_v47() {
+void Hojiro::ReactToRecordedContact() {
     StartDefeatedFlight();
 }
 

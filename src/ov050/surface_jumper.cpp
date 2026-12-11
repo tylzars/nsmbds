@@ -125,7 +125,7 @@ void SurfaceJumper::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObje
             mVelocity.y = 0;
         }
     } else {
-        otherObject->func_v25(this, 0, 0x4000, 0);
+        otherObject->TryTakeDamage(this, 0, 0x4000, 0);
     }
 }
 

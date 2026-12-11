@@ -76,8 +76,6 @@ public:
     BOOL TryInitModelAndAnm(NNSG3dResFileHeader *modelFile, NNSG3dResFileHeader *animationFile, u32 modelIndex,
                             s32 animationIndex, s32 e);
     void StartAnimation(s32 animationIndex, s32 counterFlags, s32 animationSpeed, u16 startFrame);
-    void SetNetNokonokoTexPlttBase(u32 materialIndex, u32 paletteIndex);
-    void SetKabochanTexPlttBase(u32 materialIndex, s32 paletteIndex);
 
     /* 90 */ FrameCounter mFrameIndexCounter;
     /* 9c */ NNSG3dResFileHeader *mAnimationFile;
@@ -122,8 +120,6 @@ public:
     BOOL TryLocateIKaitenAmiTexture();
     void SetupNinePartQuadSize(s32 centerWidth, s32 centerHeight, s32 marginBits);
     BOOL TryLocateAllNinePartQuadTexture();
-    BOOL TryLocateBLiftTexture();
-    BOOL TryLocateObjLiftBlockTexture();
 
     /* 04 */ NNSG3dResTex *mTextureResource;
 };

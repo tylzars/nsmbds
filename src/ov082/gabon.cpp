@@ -280,7 +280,7 @@ void Gabon::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherOb
 }
 
 BOOL Gabon::TryResolveContactAndReflect(ReactiveObject *other) {
-    if (other->func_v25(this, 0, 0x4000, 0) != 0) {
+    if (other->TryTakeDamage(this, 0, 0x4000, 0) != 0) {
         u8 side = IsRightOfOther(other);
         mReflectTimer = 2;
         mReflectAngleY = mRotation.mAngleY;

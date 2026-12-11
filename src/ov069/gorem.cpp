@@ -90,7 +90,7 @@ void Gorem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiv
     if (absDoubledOverlapRow < 0x8000) {
         if (gorem->mVelocity.y < 0) {
             if (GetBlueShellSlideKind(reactiveObject) != 1) {
-                reactiveObject->func_v25(this, 0, 0x4000, 0);
+                reactiveObject->TryTakeDamage(this, 0, 0x4000, 0);
             }
         } else {
             shouldAddClampedPosX++;

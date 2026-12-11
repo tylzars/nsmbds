@@ -61,7 +61,7 @@ void Crasher::ResolveContactWithPlayer(Collider *collider, ReactiveObject *react
         mPatrolCenterX = mPos.x;
         return;
     }
-    if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
+    if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) == 0) {
         return;
     }
     if (func_ov108_0218a5ec_inline(&gCrasherFlipFacingFuncEntry)) {
@@ -117,8 +117,8 @@ void Crasher::ReactToPowerThreeContact() {
     StartAnimationAndClearAngleY();
 }
 
-void Crasher::func_v47() {
-    ReactiveObject::func_v47();
+void Crasher::ReactToRecordedContact() {
+    ReactiveObject::ReactToRecordedContact();
     StartAnimationAndClearAngleY();
 }
 

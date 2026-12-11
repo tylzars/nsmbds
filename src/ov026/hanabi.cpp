@@ -391,7 +391,7 @@ void Hanabi::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reacti
 }
 
 BOOL Hanabi::TryResolveContactAndReflect(ReactiveObject *reactiveObject) {
-    if (reactiveObject->func_v25(this, 0, 0x4000, 0) != 0) {
+    if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) != 0) {
         u8 isRightOfOther = IsRightOfOther(reactiveObject);
         mReflectTimer = 2;
         mReflectAngleY = mRotation.mAngleY;
@@ -528,7 +528,7 @@ void ResolveHanabiContact(Collider *ownCollider, Collider *otherCollider) {
         if (IsColliderOffViewTop(hanabi->mPos.y, ownCollider, otherObject->mOwnerSlot) != 0) {
             return;
         }
-        otherObject->func_v25(hanabi, 0, 0x4000, 0);
+        otherObject->TryTakeDamage(hanabi, 0, 0x4000, 0);
     }
 }
 

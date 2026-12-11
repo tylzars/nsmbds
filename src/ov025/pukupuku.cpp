@@ -137,7 +137,7 @@ void Pukupuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
             RequestStomp(reactiveObject);
             return;
         }
-        if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
+        if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) == 0) {
             return;
         }
         u8 rightOfOther = IsRightOfOther(reactiveObject);
@@ -150,7 +150,7 @@ void Pukupuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
         if (GetBlueShellSlideKind(reactiveObject) == 1) {
             return;
         }
-        if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
+        if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) == 0) {
             return;
         }
         u8 rightOfOther = IsRightOfOther(reactiveObject);

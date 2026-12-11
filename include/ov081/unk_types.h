@@ -27,7 +27,7 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
-    virtual void func_v47();
+    virtual void ReactToRecordedContact();
     virtual void ReactToSpinJumpContact();
     virtual void ReactToBlueShellSlide();
     BOOL AdvanceShrinkCreateThenEnd(s32 funcArgument);
@@ -67,7 +67,7 @@ public:
     virtual void ReactToProjectile();
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
-    virtual void func_v47();
+    virtual void ReactToRecordedContact();
     virtual void ReactToSpinJumpContact();
     virtual void ReactToBlueShellSlide();
     BOOL AdvanceShrinkCreateThenEnd(s32 funcArgument);

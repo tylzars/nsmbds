@@ -84,7 +84,7 @@ void Gamaguchi::ResolveContactWithPlayer(Collider *collider, ReactiveObject *rea
     if (ResolveBlueShellSlideContact(collider, reactiveObject) != 0) {
         return;
     }
-    if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
+    if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) == 0) {
         return;
     }
     u8 isRightOfOther = IsRightOfOther(reactiveObject);

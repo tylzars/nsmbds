@@ -84,7 +84,7 @@ s32 FingerTarget::DrawObject() {
 }
 
 void FingerTarget::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
-    if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
+    if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) == 0) {
         return;
     }
     SetCurrentFunc(&FingerTarget::AdvanceHoldShownThenPatrol, 0);

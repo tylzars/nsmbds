@@ -302,7 +302,7 @@ void SandWorm::ReactToStomp() {
     }
 }
 
-void SandWorm::func_v47() {}
+void SandWorm::ReactToRecordedContact() {}
 
 void SandWorm::ReactToPowerThreeContact() {}
 

@@ -39,7 +39,7 @@ void Burner1x3ContactCallback(Collider *firstCollider, Collider *secondCollider)
     ReactiveObject *secondOwner = (ReactiveObject *) secondCollider->mOwner;
     BOOL isGroupOne = secondOwner->mGroup == 1;
     if (isGroupOne != 0) {
-        secondOwner->func_v25(firstOwner, 0, 0x4000, 0);
+        secondOwner->TryTakeDamage(firstOwner, 0, 0x4000, 0);
     }
 }
 

@@ -103,7 +103,7 @@ void BigPukupuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *r
     if (GetBlueShellSlideKind(reactiveObject) == 1) {
         return;
     }
-    reactiveObject->func_v25(this, 0, 0x4000, 0);
+    reactiveObject->TryTakeDamage(this, 0, 0x4000, 0);
 }
 
 s32 BigPukupuku::ReactToHazard() {

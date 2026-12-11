@@ -74,7 +74,7 @@ public:
     void ReactToProjectile();
     void ReactToGroundPoundDive();
     void ReactToPowerThreeContact();
-    void func_v47();
+    void ReactToRecordedContact();
     void ReactToStomp();
     void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
     void DamageOrKnockBackPlayer(SlotPlayer *slotPlayer);

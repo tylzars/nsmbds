@@ -1328,9 +1328,9 @@ void Togezo::ReactToPowerThreeContact() {
     ReactiveObject::ReactToPowerThreeContact();
 }
 
-void Togezo::func_v47() {
+void Togezo::ReactToRecordedContact() {
     mRotation.mAngleY = gFacingAngleY[mFacing];
-    ReactiveObject::func_v47();
+    ReactiveObject::ReactToRecordedContact();
 }
 
 void Togezo::ReactToGroundPoundDive() {
@@ -1367,7 +1367,7 @@ void Togezo::ReactToGroundPoundDive() {
 }
 
 BOOL Togezo::TryResolveContactAndSetFacing(ReactiveObject *otherObject) {
-    if (otherObject->func_v25(this, 0, 0x4000, 0) != 0) {
+    if (otherObject->TryTakeDamage(this, 0, 0x4000, 0) != 0) {
         u8 facing = IsRightOfOther(otherObject);
         if (mFacing != facing) {
             mFacing = facing;

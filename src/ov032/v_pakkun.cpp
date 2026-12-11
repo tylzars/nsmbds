@@ -548,7 +548,7 @@ void VPakkun::ReactToPlayerAttack() {
     SetCurrentFunc(&VPakkun::AdvanceBurstAndRequestEnd, 0);
 }
 
-void VPakkun::func_v47() {
+void VPakkun::ReactToRecordedContact() {
     ReactToPowerThreeContact();
 }
 

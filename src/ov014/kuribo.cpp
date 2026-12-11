@@ -382,7 +382,7 @@ void Kuribo::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reacti
             CreateEmitterAt(0x57, &emitterPos);
         }
     } else {
-        reactiveObject->func_v25(this, 0, 0x4000, 0);
+        reactiveObject->TryTakeDamage(this, 0, 0x4000, 0);
     }
 }
 
@@ -440,7 +440,7 @@ void Kuribo::ReactToPowerThreeContact() {
     }
 }
 
-void Kuribo::func_v47() {}
+void Kuribo::ReactToRecordedContact() {}
 
 void Kuribo::ReactToEnemyContact() {}
 

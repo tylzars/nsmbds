@@ -84,7 +84,7 @@ void Wakaba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reacti
     if (stompResult != 0) {
         return;
     }
-    if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
+    if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) == 0) {
         return;
     }
     mRightOfPlayer = IsRightOfOther(reactiveObject);

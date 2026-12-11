@@ -164,7 +164,7 @@ void Donketu::ResolveContactWithPlayer(Collider *collider, ReactiveObject *react
             SetCurrentFunc(&gDonketuFlipFacingAndBoxFuncEntry);
             return;
         }
-        if (reactiveObject->func_v25(this, 0, 0x4000, 0) == 0) {
+        if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) == 0) {
             return;
         }
         mFacing = IsRightOfOther(reactiveObject);
@@ -181,7 +181,7 @@ void Donketu::ResolveContactWithPlayer(Collider *collider, ReactiveObject *react
     }
 }
 
-void Donketu::func_v47() {}
+void Donketu::ReactToRecordedContact() {}
 
 void Donketu::ReactToGroundPoundDive() {}
 

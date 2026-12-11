@@ -88,7 +88,7 @@ _ZN14ReactiveObject12ReactToStompEv kind:function(arm,size=0x4) addr:0x0209cfc0
 _ZN14ReactiveObject12RequestStompEPS_ kind:function(arm,size=0x50) addr:0x0209cfc4
 _ZN14ReactiveObject22ReactToSpinJumpContactEv kind:function(arm,size=0xd8) addr:0x0209d014
 _ZN14ReactiveObject25TryRequestSpinJumpContactEP11WorldObject kind:function(arm,size=0x6c) addr:0x0209d0ec
-_ZN14ReactiveObject8func_v47Ev kind:function(arm,size=0xe8) addr:0x0209d158
+_ZN14ReactiveObject22ReactToRecordedContactEv kind:function(arm,size=0xe8) addr:0x0209d158
 _ZN14ReactiveObject26TryRecordContactFromPlayerEPS_ kind:function(arm,size=0x60) addr:0x0209d240
 _ZN14ReactiveObject24ReactToPowerThreeContactEv kind:function(arm,size=0x130) addr:0x0209d2a0
 _ZN14ReactiveObject27TryRequestPowerThreeContactEP11WorldObject kind:function(arm,size=0x6c) addr:0x0209d3d0
@@ -136,7 +136,7 @@ _ZN14ReactiveObject34RefreshSideContactAndIsCenterSolidEv kind:function(arm,size
 _ZN14ReactiveObject22TryStartBeingCarriedByEP10SlotPlayer kind:function(arm,size=0x64) addr:0x020a0048
 _ZN14ReactiveObject16StopBeingCarriedEv kind:function(arm,size=0x80) addr:0x020a00ac
 _ZN14ReactiveObject17StartBeingCarriedEv kind:function(arm,size=0x80) addr:0x020a012c
-_ZN14ReactiveObject8func_v25EPS_iii kind:function(arm,size=0x8) addr:0x020a01ac
+_ZN14ReactiveObject13TryTakeDamageEPS_iii kind:function(arm,size=0x8) addr:0x020a01ac
 _ZN14ReactiveObject34EnterNormalStateAndFlipDepthFacingEv kind:function(arm,size=0x58) addr:0x020a01b4
 _ZN14ReactiveObject33EnterState4AndClearContactHandlerEv kind:function(arm,size=0x34) addr:0x020a020c
 _ZN14ReactiveObject34FlipFacingAndRestoreContactHandlerEv kind:function(arm,size=0x28) addr:0x020a0240

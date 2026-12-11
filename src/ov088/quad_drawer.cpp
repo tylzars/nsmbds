@@ -60,8 +60,8 @@ void LoadObjLiftBlockNsbtx(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_OBJ_LIFT_BLOCK_NSBTX, 0);
 }
 
-BOOL TextureHolder::TryLocateObjLiftBlockTexture() {
-    return LocateTexture(FindSlotFileData(FILE_ENEMY_OBJ_LIFT_BLOCK_NSBTX)) != 0;
+BOOL TryLocateObjLiftBlockTexture(TextureHolder *holder) {
+    return holder->LocateTexture(FindSlotFileData(FILE_ENEMY_OBJ_LIFT_BLOCK_NSBTX)) != 0;
 }
 
 void QuadDrawer::InitQuadsFromSize(s32 sizeX, s32 sizeY) {

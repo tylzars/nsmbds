@@ -1991,7 +1991,7 @@ void Chorotank::ResolveContactWithPlayer(Collider *collider, ReactiveObject *rea
             }
         }
     } else {
-        reactiveObject->func_v25(this, 0, 0x4000, 0);
+        reactiveObject->TryTakeDamage(this, 0, 0x4000, 0);
     }
 }
 

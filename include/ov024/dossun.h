@@ -25,7 +25,7 @@ public:
     virtual s32 ReactToHazard();
     virtual void ReactToPlayerAttack();
     virtual void ReactToPowerThreeContact();
-    virtual void func_v47();
+    virtual void ReactToRecordedContact();
     virtual void ReactToBlueShellSlide();
     BOOL AdvanceRiseState();
     BOOL AdvanceLandedState();

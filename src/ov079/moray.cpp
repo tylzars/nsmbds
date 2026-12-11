@@ -128,11 +128,11 @@ void Moray::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiv
         if (GetBlueShellSlideKind(reactiveObject) == 1) {
             return;
         }
-        if (reactiveObject->func_v25(this, 0, 0x4000, 0) != 0) {
+        if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) != 0) {
             mFirstTimer = 120;
         }
     } else {
-        if (reactiveObject->func_v25(this, 0, 0x4000, 0) != 0) {
+        if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) != 0) {
             mFirstTimer = 120;
         }
     }

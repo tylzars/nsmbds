@@ -55,7 +55,7 @@ public:
     virtual void ReactToPlayerAttack();
     virtual void ReactToMovingPlayer();
     virtual void ReactToPowerThreeContact();
-    virtual void func_v47();
+    virtual void ReactToRecordedContact();
     virtual void ReactToStomp();
     virtual void ReactToGroundPoundDive();
     BOOL AdvanceFlipFacingAndRotate(s32 funcArgument);
