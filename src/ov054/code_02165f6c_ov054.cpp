@@ -10,7 +10,7 @@
 #include "registers.h"
 #include "code_02066e98.h"
 
-extern "C" const u16 gRippleAnglesPerCall[4] = {0x1000, 0x800, 0xaaa, 0};
+const u16 gRippleAnglesPerCall[4] = {0x1000, 0x800, 0xaaa, 0};
 
 static inline u16 func_ov054_021665f0_inline(SurfaceWaves *surfaceWaves) {
     return surfaceWaves->mFirstAngle;
@@ -46,7 +46,7 @@ void Ripple::AdvanceActive() {
     PushSampleAndDecayHeights();
 }
 
-extern "C" const u32 gRippleAmplitudes[4] = {0x8000, 0x10000, 0x20000, 0x40000};
+const u32 gRippleAmplitudes[4] = {0x8000, 0x10000, 0x20000, 0x40000};
 
 void Ripple::ResetAnglePerCallAndStop(u8 anglePerCallIndex) {
     mAnglePerCall = gRippleAnglesPerCall[anglePerCallIndex];

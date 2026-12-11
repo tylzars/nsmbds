@@ -17,10 +17,10 @@ ViewTopObjectCreatorFn gViewTopOnceFuncEntry = &ViewTopObjectCreator::AdvanceCre
 ProcessKindRecord gViewTopObjectCreatorRecord = {{CreateViewTopObjectCreator, 0x3e, 0x4c},
                                                  ViewTopObjectCreator::NopLoadFiles};
 
-extern "C" const u16 gViewTopObjectKinds[2] = {0x53, 0x42};
-extern "C" const u16 gViewTopOnceObjectKinds[2] = {0x42, 0x53};
-extern "C" const s32 gViewTopOffsetXByIndex[3] = {-65536, 0, 0x10000};
-extern "C" const s32 gViewTopOffsetXByCount[5] = {-262144, -131072, 0, 0x20000, 0x40000};
+const u16 gViewTopObjectKinds[2] = {0x53, 0x42};
+const u16 gViewTopOnceObjectKinds[2] = {0x42, 0x53};
+const s32 gViewTopOffsetXByIndex[3] = {-65536, 0, 0x10000};
+const s32 gViewTopOffsetXByCount[5] = {-262144, -131072, 0, 0x20000, 0x40000};
 
 inline ViewTopObjectCreator::~ViewTopObjectCreator() {}
 

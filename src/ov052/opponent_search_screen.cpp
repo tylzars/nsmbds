@@ -749,7 +749,7 @@ Page gConnectPage(&OpponentSearchScreen::EnterConnectPage, &OpponentSearchScreen
 Page gStartFailedPage(&OpponentSearchScreen::EnterStartFailedPage, &OpponentSearchScreen::AdvanceStartFailedPage,
                       &OpponentSearchScreen::DrawStartFailedPageCenterImage);
 
-extern "C" const s32 gSearchMessageByKind[3] = {0xe, 0x3, 0x4};
+const s32 gSearchMessageByKind[3] = {0xe, 0x3, 0x4};
 
 void OpponentSearchScreen::AdvanceConnectPage() {
     if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() != 0) {

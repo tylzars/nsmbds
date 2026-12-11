@@ -24,8 +24,8 @@ RedCoinFn gRedCoinJumpAndPulseFuncEntry = &RedCoin::AdvanceJumpAndPulse;
 BoundsRecord gRedCoinBoundsRecord = {-0x8000, 0x10000, 0x8000, 0, NULL, NULL, NULL};
 ProcessKindRecord gRedCoinRecord = {{CreateRedCoin, 0x50, 0x5f}, 0};
 
-extern "C" const u16 gRedCoinImageSequence[4] = {0, 1, 0xe, 1};
-extern "C" const u32 gRedCoinContentKinds[3] = {0x1088, 0x1089, 0x1087};
+const u16 gRedCoinImageSequence[4] = {0, 1, 0xe, 1};
+const u32 gRedCoinContentKinds[3] = {0x1088, 0x1089, 0x1087};
 
 inline ModelObject::~ModelObject() {}
 

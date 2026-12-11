@@ -17,7 +17,7 @@
 #include "code_01ffc968.h"
 #include "code_01ffcedc.h"
 
-extern "C" const s32 gPartTextureOffsets[3] = {0, -65536, -65536};
+const s32 gPartTextureOffsets[3] = {0, -65536, -65536};
 
 void LoadWTutaNsbtx(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_W_TUTA_NSBTX, 0);

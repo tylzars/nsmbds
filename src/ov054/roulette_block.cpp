@@ -15,8 +15,8 @@ RouletteBlockFn gRouletteBlockBumpDownFuncEntry = &RouletteBlock::AdvanceBumpDow
 
 ProcessKindRecord gRouletteBlockRecord = {{CreateRouletteBlock, 0x101, 0x89}, 0};
 
-extern "C" const u16 gRouletteBlockImageIndices[8] = {0, 2, 1, 4, 0, 2, 1, 0x14};
-extern "C" const s32 gRouletteBlockContentKinds[8] = {8, 9, 1, 0xb, 8, 9, 1, 0x19};
+const u16 gRouletteBlockImageIndices[8] = {0, 2, 1, 4, 0, 2, 1, 0x14};
+const s32 gRouletteBlockContentKinds[8] = {8, 9, 1, 0xb, 8, 9, 1, 0x19};
 
 BoundsRecord gRouletteBlockBoundsRecord = {-0xb000,
                                            0x13000,

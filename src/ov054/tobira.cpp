@@ -5,9 +5,9 @@
 #include "main/code_020119e8.h"
 #include "code_0205a340.h"
 
-extern "C" const u32 gTobiraSecondSoundIds[4] = {0xd, 0xd, 0xf, 0x1a4};
-extern "C" const u32 gTobiraFirstSoundIds[4] = {0xc, 0xc, 0xe, 0x1a2};
-extern "C" const TobiraAnimations gTobiraAnimationsByStyle[4] = {{0, 1}, {0, 1}, {0, 1}, {0, 1}};
+const u32 gTobiraSecondSoundIds[4] = {0xd, 0xd, 0xf, 0x1a4};
+const u32 gTobiraFirstSoundIds[4] = {0xc, 0xc, 0xe, 0x1a2};
+const TobiraAnimations gTobiraAnimationsByStyle[4] = {{0, 1}, {0, 1}, {0, 1}, {0, 1}};
 
 BOOL LoadTobiraFiles(void) {
     u32 modelFileId;

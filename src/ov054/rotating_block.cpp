@@ -11,7 +11,7 @@
 #include "ov010/code_020ced44.h"
 #include "ov054/roulette_block.h"
 
-extern "C" const u32 gRotatingBlockAngleLimits[2] = {0x8000, 0x10000};
+const u32 gRotatingBlockAngleLimits[2] = {0x8000, 0x10000};
 
 BoundsRecord gRotatingBlockBoundsRecord = {-0x8000,
                                            0x8000,
@@ -21,9 +21,9 @@ BoundsRecord gRotatingBlockBoundsRecord = {-0x8000,
                                            (BoundsContactFn) RecordStrikerSlotAndStartBump,
                                            (BoundsContactFn) RecordSideContact};
 
-extern "C" const u16 gRotatingBlockBumpBreakVariants[2] = {5, 6};
-extern "C" const s32 gRotatingBlockContentKinds[4] = {0, 1, 3, 3};
-extern "C" const s32 gRotatingBlockImageIndices[3] = {9, 9, 4};
+const u16 gRotatingBlockBumpBreakVariants[2] = {5, 6};
+const s32 gRotatingBlockContentKinds[4] = {0, 1, 3, 3};
+const s32 gRotatingBlockImageIndices[3] = {9, 9, 4};
 
 ProcessKindRecord gRotatingBlockRecord = {{CreateRotatingBlock, 0xfb, 0x69}, NULL};
 ProcessKindRecord gRotatingBlockSequence0Record = {{CreateRotatingBlockKind252, 0xfc, 0x6b}, NULL};

@@ -12,7 +12,7 @@
 
 ProcessKindRecord gFlagTileRectRecord = {{CreateFlagTileRect, 0xce, 0x78}, 0};
 
-extern "C" const u16 gFlagTileRectTileValues[6] = {0x84, 2, 0x10, 0x81, 0x14, 0};
+const u16 gFlagTileRectTileValues[6] = {0x84, 2, 0x10, 0x81, 0x14, 0};
 
 FlagTileRectFn gFlagTileRectTrackFlagFuncEntry = &FlagTileRect::AdvanceTrackFlag;
 

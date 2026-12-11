@@ -8,9 +8,6 @@ struct ProcessKind;
 struct LoadedFile;
 class Heap;
 
-extern "C" {
-void InitMainScreenLoadOverlaysAndFiles(void);
-}
 u8 GetGoalWinCount(void);
 u8 GetEntryArchiveIndex(void);
 u8 GetGoalCount(void);

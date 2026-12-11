@@ -15,7 +15,7 @@ ProcessKindRecord gFlagToggleBlockRecord = {{CreateFlagToggleBlock, 0x56, 0x6d},
 BoundsRecord gFlagToggleBlockBoundsRecord = {
     -0x9000, 0x10000, 0x8000, 0, RecordContactSlotAndStrikeObject, (BoundsContactFn) RecordStrikerSlotAndStartBump, 0};
 
-extern "C" const u8 gFlagToggleBlockImageIndices[4] = {7, 6, 0, 0};
+const u8 gFlagToggleBlockImageIndices[4] = {7, 6, 0, 0};
 
 inline FlagToggleBlock::~FlagToggleBlock() {}
 
