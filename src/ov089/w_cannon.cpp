@@ -359,7 +359,7 @@ BOOL WCannon::AdvanceNormalState() {
     mRightLine.RefreshPointsFromOwner();
     if (mIsPlayerCarried != 0) {
         SlotPlayer *carriedPlayer = GetObjectBySlot(mCarriedSlot);
-        carriedPlayer->TryEnterCarriedStateAtPoint(this, &mCarryPos, (s16) -mNodeAngleZ, (s16) (mNodeAngleX + 0x4400));
+        carriedPlayer->TryEnterCarriedStateAtPoint(this, &mCarryPos, (s16) -mNodeAngleZ, (mNodeAngleX + 0x4400));
         WCannonCreationView creationBits;
         creationBits.mWord = mCreationParam;
         u32 worldPlusOne = creationBits.mFields.mUnk_28;

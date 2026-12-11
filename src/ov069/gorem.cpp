@@ -1,4 +1,5 @@
 #include "ov069/gorem.h"
+#include "fixed12.h"
 #include "main/code_020119e8.h"
 #include "ov000/code_020a3e04.h"
 #include "ov000/reactive_object.h"
@@ -168,7 +169,7 @@ void Gorem::RemoveAllHeads() {
     s32 baseHeight = mNodePos.y - 0x8000 + mHeadOffsetY;
     while (headCount != 0) {
         s32 stackOffset = headCount << 12;
-        AddBreakTransientAndScore(mPos.x - 0x8000, baseHeight + (s32) (((s64) stackOffset * 0x10000 + 0x800) >> 12), 2,
+        AddBreakTransientAndScore(mPos.x - 0x8000, baseHeight + MUL_FIXED12_ROUNDED(stackOffset, 0x10000), 2,
                                   1, 0, mOwnerSlot, 0);
         headCount--;
     }
@@ -257,7 +258,7 @@ void Gorem::RemoveHeadOnRequest() {
     mRemoveHeadTimer = mRemoveHeadRequest;
     s32 countShifted = mHeadsRemaining << 12;
     s32 headOffset = mHeadOffsetY + (mNodePos.y - mPos.y);
-    headOffset += (s32) ((s64) countShifted * 0x10000 + 0x800 >> 12);
+    headOffset += MUL_FIXED12_ROUNDED(countShifted, 0x10000);
     headOffset -= 0x8000;
     headHeight = mPos.y;
     headHeight += headOffset;
@@ -331,12 +332,12 @@ void Gorem::RefreshHeadBoundsFixed() {
     if (headCount != 0) {
         mHeadBoundsRecord.mLeft = -0x8000;
         s32 countShifted = mHeadsRemaining << 12;
-        mHeadBoundsRecord.mTop = (s32) (((s64) countShifted * 0x10000 + 0x800) >> 12) + 0x10000;
+        mHeadBoundsRecord.mTop = MUL_FIXED12_ROUNDED(countShifted, 0x10000) + 0x10000;
         mHeadBoundsRecord.mRight = 0x8000;
         mHeadBoundsRecord.mBottom = 0x10000;
         mHeadBounds.InitFromRecord(this, &mHeadBoundsRecord, 0, 0, &mScale);
         s32 countShiftedSecond = mHeadsRemaining << 12;
-        mUnk_6b4.mSecond = (s32) (((s64) countShiftedSecond * 0x10000 + 0x800) >> 12) + 0xc000;
+        mUnk_6b4.mSecond = MUL_FIXED12_ROUNDED(countShiftedSecond, 0x10000) + 0xc000;
     } else {
         mAngleLine.SetScaledSideOffset(mNodePos.y - mPos.y + gGoremFixedHeadBoundsOffsetsY[headCount], mScale.y);
         mUnk_6b4.mSecond = 0x10000;
@@ -348,11 +349,11 @@ void Gorem::RefreshHeadBoundsFromNode() {
     if (headCount != 0) {
         s32 countShifted = headCount << 12;
         s32 boundsBase = mHeadOffsetY + (mNodePos.y - mPos.y);
-        mHeadBoundsRecord.mTop = boundsBase + (s32) (((s64) countShifted * 0x10000 + 0x800) >> 12);
+        mHeadBoundsRecord.mTop = boundsBase + MUL_FIXED12_ROUNDED(countShifted, 0x10000);
         mHeadBoundsRecord.mBottom = boundsBase;
         mHeadBounds.InitFromRecord(this, &mHeadBoundsRecord, 0, 0, &mScale);
         s32 countShiftedSecond = mHeadsRemaining << 12;
-        mUnk_6b4.mSecond = (s32) (((s64) countShiftedSecond * 0x10000 + 0x800) >> 12) + 0xc000;
+        mUnk_6b4.mSecond = MUL_FIXED12_ROUNDED(countShiftedSecond, 0x10000) + 0xc000;
     } else {
         mAngleLine.SetScaledSideOffset(mNodePos.y - mPos.y + gGoremNodeHeadBoundsOffsetsY[headCount], mScale.y);
         mUnk_6b4.mSecond = 0x10000;
@@ -390,7 +391,7 @@ BOOL Gorem::IsPlayerContactRecent() {
 
 BOOL Gorem::TryBoostOnContact(s32 applyBoost) {
     if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
-        if ((s32) data_02088b94[2] > 0) {
+        if (data_02088b94[2] > 0) {
             if (applyBoost != 0) {
                 GoremFn *entry = mCurrentFuncEntry;
                 BOOL isFirstEntry = entry == &gUntilPlayerNearFuncEntry;
@@ -939,7 +940,7 @@ s32 Gorem::TryInitOnCreate() {
     mHeadOffsetY = 0x4000;
     mHeadBoundsRecord.mLeft = -0x8000;
     s32 countShifted = mHeadsRemaining << 12;
-    mHeadBoundsRecord.mTop = (s32) (((s64) countShifted * 0x10000 + 0x800) >> 12) + 0x10000;
+    mHeadBoundsRecord.mTop = MUL_FIXED12_ROUNDED(countShifted, 0x10000) + 0x10000;
     mHeadBoundsRecord.mRight = 0x8000;
     mHeadBoundsRecord.mBottom = 0x10000;
     mHeadBoundsRecord.mTopContactFunc = RequestRemoveHeadOnContact;
@@ -950,7 +951,7 @@ s32 Gorem::TryInitOnCreate() {
     mUnk_6b4.mFlags = 1;
     mUnk_6b4.mFirst = 0x8000;
     s32 countShiftedSecond = mHeadsRemaining << 12;
-    mUnk_6b4.mSecond = (s32) (((s64) countShiftedSecond * 0x10000 + 0x800) >> 12) + 0xc000;
+    mUnk_6b4.mSecond = MUL_FIXED12_ROUNDED(countShiftedSecond, 0x10000) + 0xc000;
     mUnk_6b4.mThird = 0xc000;
     mMainTileContact.SetBoundsFromObject(this, (const TileBoundsRecord *) gGoremTopBounds, NULL,
                                          (TileBoundsRecord *) &mUnk_6b4, NULL);

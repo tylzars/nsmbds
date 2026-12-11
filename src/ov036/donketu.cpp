@@ -476,7 +476,7 @@ BOOL Donketu::AdvanceFlipFacingAndSetColliderBox() {
             }
             SetCurrentFunc(&gDonketuDefaultFuncEntry);
         }
-        mColliderOffsetHorizontal = ((0x800 - (s64) (mRotation.mAngleY << 12)) >> 12);
+        mColliderOffsetHorizontal = (0x800 - (s64) (mRotation.mAngleY << 12)) >> 12;
         mCollider.mParams.mOffsetX = mColliderOffsetHorizontal;
         mCollider.mParams.mOffsetY = mColliderOffsetVertical;
         mCollider.mParams.mHalfWidth = mColliderSizeHorizontal;
@@ -611,7 +611,7 @@ s32 Donketu::TryInitOnCreate() {
     mColliderOffsetVertical = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
     mColliderSizeHorizontal = MUL_FIXED12_ROUNDED(mScale.x, 0xd000);
     mColliderSizeVertical = MUL_FIXED12_ROUNDED(mScale.y, 0xc000);
-    mColliderOffsetHorizontal = (s32) ((0x800 - (s64) (mRotation.mAngleY << 12)) >> 12);
+    mColliderOffsetHorizontal = (0x800 - (s64) (mRotation.mAngleY << 12)) >> 12;
     mCollider.mParams.mOffsetX = mColliderOffsetHorizontal;
     mCollider.mParams.mOffsetY = mColliderOffsetVertical;
     mCollider.mParams.mHalfWidth = mColliderSizeHorizontal;

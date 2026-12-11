@@ -1648,7 +1648,7 @@ BOOL BossPackun::AdvanceDefeatFog(s32 funcArgument) {
                 }
                 break;
             case BOSS_PACKUN_DEFEAT_FOG_STEP_UNTIL_FLASH_FRAME:
-                if ((u16) (((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition) >> 12) == 0x22) {
+                if ((u16) (mModelAndAnimation.mFrameIndexCounter.mFramePosition >> 12) == 0x22) {
                     mIsFogFlashing = 1;
                     mFogRampRemaining = 6;
                     mStep = BOSS_PACKUN_DEFEAT_FOG_STEP_RAMP_FOG_PULSES;

@@ -192,7 +192,7 @@ BOOL WBen::AdvanceUntilContactThenRotate(s32 a) {
             PlaneVector nearestOffset;
             FindNearestSlotObject(&nearestOffset.mX, &nearestOffset.mY);
             Vector *v3 = NULL;
-            s32 shouldRotateAway = (s32) v3;
+            s32 shouldRotateAway = 0;
             switch (mFacing) {
                 case 0:
                     if (nearestOffset.mX < 0) {
@@ -217,18 +217,18 @@ BOOL WBen::AdvanceUntilContactThenRotate(s32 a) {
                 case 4:
                 case 6:
                     shouldRotateAway = 1;
-                    mBounds.SetLocalBoundsFromInts(-0x8000, 0x2a000, 0x8000, (s32) v3, v3);
+                    mBounds.SetLocalBoundsFromInts(-0x8000, 0x2a000, 0x8000, 0, v3);
                     break;
                 case 5:
                     if (nearestOffset.mX > 10 && nearestOffset.mX <= 45 && nearestOffset.mY > 0) {
                         shouldRotateAway = 1;
-                        mBounds.SetLocalBoundsFromInts(-0x8000, (s32) v3, 0x8000, -0x28000, v3);
+                        mBounds.SetLocalBoundsFromInts(-0x8000, 0, 0x8000, -0x28000, v3);
                     }
                     break;
                 case 7:
                     if (nearestOffset.mX < -8 && nearestOffset.mX > -56 && nearestOffset.mY > 0) {
                         shouldRotateAway = 1;
-                        mBounds.SetLocalBoundsFromInts(-0x8000, (s32) v3, 0x8000, -0x28000, v3);
+                        mBounds.SetLocalBoundsFromInts(-0x8000, 0, 0x8000, -0x28000, v3);
                     }
                     break;
             }

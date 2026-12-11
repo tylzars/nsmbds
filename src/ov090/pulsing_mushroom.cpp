@@ -77,7 +77,7 @@ static inline void func_ov090_02182cac_inline(PulsingMushroom *pulsingMushroom) 
                 rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
             } else {
                 s32 shiftedDistance = rider->mLineDistance + pulsingMushroom->mPrevExtraWidth / 2 + 0xe000;
-                s32 newDistance = (s32) (((s64) widthScale * shiftedDistance + 0x80000000LL) >> 32) -
+                s32 newDistance = (s32) ((widthScale * shiftedDistance + 0x80000000LL) >> 32) -
                                   pulsingMushroom->mExtraWidth / 2 - 0xe000;
                 if (newDistance > 0xb509) {
                     newDistance = 0xb509;
@@ -103,7 +103,7 @@ static inline void func_ov090_02182cac_inline(PulsingMushroom *pulsingMushroom) 
                 rider->mAttachFlags = rider->mAttachFlags | LINE_ATTACHMENT_FLAG_X_NOT_CARRIED;
             } else {
                 s32 shiftedDistance = rider->mLineDistance + 0xb509;
-                rider->mLineDistance = (s32) (((s64) widthScale * shiftedDistance + 0x80000000LL) >> 32) - 0xb509;
+                rider->mLineDistance = (s32) ((widthScale * shiftedDistance + 0x80000000LL) >> 32) - 0xb509;
             }
         }
         s32 distanceOffset = 0xb509;

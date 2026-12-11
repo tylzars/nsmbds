@@ -1,4 +1,5 @@
 #include "ov087/waterland_uzu.h"
+#include "fixed12.h"
 #include "ov000/reactive_object.h"
 #include "ov000/code_020a3e04.h"
 #include "ov010/code_02101cbc.h"
@@ -66,7 +67,7 @@ void ResolveWaterlandUzuContact(Collider *collider, Collider *otherCollider) {
     if (deltaY <= 0) {
         limitX = 0x18000;
     } else {
-        limitX = (s32) ((s64) deltaY * 0x500 + 0x800 >> 12) + 0x18000;
+        limitX = MUL_FIXED12_ROUNDED(deltaY, 0x500) + 0x18000;
     }
     if (absDeltaX > limitX) {
         collider->mContactCategoryBits = collider->mContactCategoryBits & ~1;

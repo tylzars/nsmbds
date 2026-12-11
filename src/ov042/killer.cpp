@@ -81,9 +81,9 @@ void Killer::AdvanceCurrentFuncOrDefault() {
 void Killer::StartPlayerStompJump(SlotPlayer *player, s32 inputAmount) {
     s32 scaledAmount = inputAmount + player->mPowerRecord->mJumpSpeed;
     if (player->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
-        scaledAmount = (s32) (((s64) scaledAmount * 0xd00 + 0x800) >> 12);
+        scaledAmount = ((s64) scaledAmount * 0xd00 + 0x800) >> 12;
     } else if (IsSpeedTableIndexOne(player)) {
-        scaledAmount = (s32) (((s64) scaledAmount * 0xd80 + 0x800) >> 12);
+        scaledAmount = ((s64) scaledAmount * 0xd80 + 0x800) >> 12;
     }
     if (player->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) {
         Vector burstPosition(player->mPos.x, player->mPos.y, 0x200000);
@@ -273,9 +273,9 @@ BOOL Killer::TryResolveSlopeLineContacts() {
             if (kindOneObject->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                 s32 scaledAmount = kindOneObject->mPowerRecord->mJumpSpeed + 0x480;
                 if (kindOneObject->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
-                    scaledAmount = (s32) (((s64) scaledAmount * 0xd00 + 0x800) >> 12);
+                    scaledAmount = ((s64) scaledAmount * 0xd00 + 0x800) >> 12;
                 } else if (IsSpeedTableIndexOne(kindOneObject)) {
-                    scaledAmount = (s32) (((s64) scaledAmount * 0xd80 + 0x800) >> 12);
+                    scaledAmount = ((s64) scaledAmount * 0xd80 + 0x800) >> 12;
                 }
                 if (kindOneObject->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) {
                     Vector burstPosition(kindOneObject->mPos.x, kindOneObject->mPos.y, 0x200000);
@@ -327,7 +327,7 @@ void Killer::AdvanceTiltBetweenLimits() {
     u8 speedKind = gTiltSpeedKindPattern[mSpeedPatternIndex];
     if (mIsTiltDecreasing == 0) {
         mRotation.mAngleZ = mRotation.mAngleZ + (s16) gTiltSpeedPerCallByKind[speedKind];
-        s16 limit = (s16) gTiltLimitByKind[speedKind];
+        s16 limit = gTiltLimitByKind[speedKind];
         if (mRotation.mAngleZ < limit) {
             return;
         }

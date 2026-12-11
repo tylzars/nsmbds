@@ -26,9 +26,9 @@ void WPileQuad::DrawWithHeight(Vector *position, s32 height) {
     reg_G3_TEXCOORD = 0;
     reg_G3_VTX_16 = packedVertexHeight | 0xfe00u;
     reg_G3_VTX_16 = 0;
-    reg_G3_TEXCOORD = (u32) ((u16) textureCoordHeight << 16);
+    reg_G3_TEXCOORD = ((u16) textureCoordHeight << 16);
     reg_G3_VTX_XY = 0xfe00;
-    reg_G3_TEXCOORD = (u32) ((u16) textureCoordHeight << 16) | 0x100;
+    reg_G3_TEXCOORD = ((u16) textureCoordHeight << 16) | 0x100;
     reg_G3_VTX_XY = 0x200;
     reg_G3_TEXCOORD = 0x100;
     reg_G3_VTX_XY = packedVertexHeight | (u32) 0x200;

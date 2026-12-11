@@ -182,7 +182,7 @@ BOOL BombMenbo::AdvanceMoveThenPickNextFunc() {
             if (mHitSideContact != 0) {
                 SetCurrentFunc(&BombMenbo::AdvanceFlipFacingYawThenEnterState);
             } else if (isOutsideViewX != 0) {
-                if (mFacing != (u8) (((u32) nearestOffsetX & 0x80000000) >> 31)) {
+                if (mFacing != (u8) ((nearestOffsetX & 0x80000000) >> 31)) {
                     SetCurrentFunc(&BombMenbo::AdvanceFlipFacingYawThenEnterState);
                 } else {
                     SetCurrentFunc(&BombMenbo::AdvanceMoveThenPickNextFunc);
@@ -218,7 +218,7 @@ BOOL BombMenbo::AdvanceFlipFacingYawThenEnterState() {
                 }
                 return TRUE;
             }
-            if (nearestOffsetY <= 0 && mFacing != (u8) (((u32) nearestOffsetX & 0x80000000) >> 31)) {
+            if (nearestOffsetY <= 0 && mFacing != (u8) ((nearestOffsetX & 0x80000000) >> 31)) {
                 SetCurrentFunc(&BombMenbo::AdvanceFlipFacingYawThenEnterState);
                 return TRUE;
             }

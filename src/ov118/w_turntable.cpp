@@ -1,4 +1,5 @@
 #include "ov118/w_turntable.h"
+#include "fixed12.h"
 #include "main/code_020119e8.h"
 #include "registers.h"
 #include "ov000/reactive_object.h"
@@ -246,7 +247,7 @@ void WTurntable::AdvanceRotateNodesAndFlip() {
     mTargetPos.y = mJointPos.y;
     mTargetPos.x = mJointPos.x;
     mTargetPos.z =
-        (s32) ((s64) mRiderDistance * data_02080304[((u16) mRotation.mAngleY >> 4) * 2 + 1] + 0x800 >> 12) + 0x100000;
+        MUL_FIXED12_ROUNDED(mRiderDistance, data_02080304[((u16) mRotation.mAngleY >> 4) * 2 + 1]) + 0x100000;
     mRider->SetFactorAnglesAndPosition(ComputeSineFactor(0x20000, mRotation.mAngleY), &mTargetAngle, &mTargetPos);
 }
 

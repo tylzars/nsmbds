@@ -1,4 +1,5 @@
 #include "ov079/moray.h"
+#include "fixed12.h"
 #include "ov079/code_0217a78c_ov079.h"
 #include "ov079/code_0217b8ac_ov079.h"
 #include "ov000/reactive_object.h"
@@ -703,7 +704,7 @@ s32 Moray::TryInitOnCreate() {
     mColliderOffsetY = (((s64) mScale.y << 13) + 0x800 >> 12);
     mColliderHalfWidth = ((s64) mScale.x * 0x5c000 + 0x800 >> 12);
     mColliderHalfHeight = ((s64) mScale.y * 0x8000 + 0x800 >> 12);
-    mOffsetXPerRotation = -(s32) ((s64) mScale.z * 6 + 0x800 >> 12);
+    mOffsetXPerRotation = -MUL_FIXED12_ROUNDED(mScale.z, 6);
     mHalfWidthPerRotation = ((s64) mScale.z * 22 + 0x800 >> 12);
     mUnk_e08 = 0;
     mHalfWidthExtra = 0;
@@ -876,7 +877,7 @@ s32 Moray::TryInitOnCreate() {
     } else {
         mHalfWidthExtra = 0xc000;
         mRotation.mAngleY = 0;
-        mOffsetXPerRotation = -(s32) ((s64) mScale.z * 5 + 0x800 >> 12);
+        mOffsetXPerRotation = -MUL_FIXED12_ROUNDED(mScale.z, 5);
         mColliderOffsetY = ((s64) mScale.y * -0x2000 + 0x800 >> 12);
         mColliderHalfHeight = ((s64) mScale.y * 0xc000 + 0x800 >> 12);
         SetCurrentFunc(NearFromInit());
@@ -888,7 +889,7 @@ s32 Moray::TryInitOnCreate() {
         rotationMagnitude = -rotationMagnitude;
     }
     mColliderHalfWidth =
-        mHalfWidthExtra + (s32) ((s64) mHalfWidthPerRotation * (rotationMagnitude << 12) + 0x800 >> 12);
+        mHalfWidthExtra + MUL_FIXED12_ROUNDED(mHalfWidthPerRotation, rotationMagnitude << 12);
     mCollider.mParams.mOffsetX = mColliderOffsetX;
     mCollider.mParams.mOffsetY = mColliderOffsetY;
     mCollider.mParams.mHalfWidth = mColliderHalfWidth;

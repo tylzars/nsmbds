@@ -46,7 +46,7 @@ BOOL CoinCreator::AdvanceCreateCoins() {
         mCurrentFuncStep = step + 1;
     } else if (step != -1) {
         if (mUsesGlobalCount != 0) {
-            if ((s32) data_02088b94[0] > 0) {
+            if (data_02088b94[0] > 0) {
                 mIsActive = 1;
             }
             if (mIsActive != 0) {

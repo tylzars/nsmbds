@@ -145,7 +145,7 @@ void BalloonTeresa::AdvanceImageSequence() {
 }
 
 void BalloonTeresa::func_ov071_02177194() {
-    if ((s32) data_02088b94[2] > 0) {
+    if (data_02088b94[2] > 0) {
         mIsApproachSkipped = 1;
         mUnk_58c = 0;
         mUnk_590 = 0;
@@ -158,7 +158,7 @@ BOOL BalloonTeresa::IsInsideViewBounds() {
     boundsRect.mOffsetY = mBoundsOffset.mY << 12;
     boundsRect.mHalfWidth = mViewBoundsSize.mX << 11;
     boundsRect.mHalfHeight = mViewBoundsSize.mY << 11;
-    return IsBoundsOutsideView(&mPos, &boundsRect, (s8) gCurrentSlot) != 0;
+    return IsBoundsOutsideView(&mPos, &boundsRect, gCurrentSlot) != 0;
 }
 
 BOOL BalloonTeresa::TryFinishRotation() {

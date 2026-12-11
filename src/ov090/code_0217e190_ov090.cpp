@@ -30,7 +30,7 @@
 const u32 gRideHeightCapFileIds[] = {FILE_ENEMY_I_KINOKO_ASHIB_U_NSBTX, FILE_ENEMY_I_KINOKO_ASHIB2U_NSBTX};
 
 static inline void func_ov090_0217db60_inline1(s16 horizontalTextureCoord, s16 verticalTextureCoord) {
-    reg_G3_TEXCOORD = (u16) horizontalTextureCoord | ((u16) verticalTextureCoord << 16);
+    reg_G3_TEXCOORD = (u16) horizontalTextureCoord | (verticalTextureCoord << 16);
 }
 
 static inline void func_ov090_0217db60_inline2(s16 x, s16 y, s16 z) {

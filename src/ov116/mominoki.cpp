@@ -318,7 +318,7 @@ BOOL Mominoki::AdvanceFallState(s32 a) {
         v10 = -(v10 + paddedHalfEndBoundsSizeY);
         v7.mY = v10;
         v6.mY = v10 + containingRect[1];
-        if ((u32) (v6.mY + paddedHalfEndBoundsSizeY) >= (u32) containingRect[3]) {
+        if ((v6.mY + paddedHalfEndBoundsSizeY) >= (u32) containingRect[3]) {
             mPos.x = mHomePos.x;
             mPos.y = mHomePos.y;
             mPos.z = mHomePos.z;

@@ -215,7 +215,7 @@ BOOL ValueGauge::EnterHiddenState() {
 }
 
 void ValueGauge::AdvanceSlideInOnColorTimer() {
-    if (GetColorTimer((s8) gCurrentSlot) <= 0) {
+    if (GetColorTimer(gCurrentSlot) <= 0) {
         return;
     }
     if (func_ov054_0215f7e4_inline(GetCurrentSlotObject())) {
@@ -250,7 +250,7 @@ void ValueGauge::AdvanceRiseToSlotValue() {
               GetCurrentSlotObject()->mPower == SLOT_PLAYER_STATE_POWER_GIANT)) {
             fastRise = 1;
         }
-        BOOL timerEnded = GetColorTimer((s8) gCurrentSlot) == 0;
+        BOOL timerEnded = GetColorTimer(gCurrentSlot) == 0;
         BOOL fastResult = TRUE;
         if (fastRise == 0 && timerEnded == 0) {
             fastResult = FALSE;

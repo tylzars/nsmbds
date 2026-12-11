@@ -437,7 +437,7 @@ void Chorotank::AdvanceAttack() {
                 }
             }
         } else {
-            if (mBodySides[0] == (u8) (((u32) mPlayerOffsetX & 0x80000000) >> 31)) {
+            if (mBodySides[0] == (u8) ((mPlayerOffsetX & 0x80000000) >> 31)) {
                 mAttackCounter = 0x60;
             } else if (mAttackCounter != 0) {
                 mAttackCounter--;

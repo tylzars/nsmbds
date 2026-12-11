@@ -9,12 +9,12 @@ static inline void func_ov088_0217f418_inline1(s16 horizontalTextureCoord, s16 v
 }
 
 static inline void func_ov088_0217f418_inline2(s16 x, s16 y, s16 z) {
-    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
+    reg_G3_VTX_16 = (u16) x | (y << 16);
     reg_G3_VTX_16 = z;
 }
 
 static inline void func_ov088_0217f418_inline3(s16 x, s16 y) {
-    reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
+    reg_G3_VTX_XY = (u16) x | (y << 16);
 }
 
 void LoadBLiftNsbtx(void) {

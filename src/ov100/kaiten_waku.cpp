@@ -1,4 +1,5 @@
 #include "ov100/kaiten_waku.h"
+#include "fixed12.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov000/reactive_object.h"
 #include "ov000/code_020a3e04.h"
@@ -169,7 +170,7 @@ void KaitenWaku::StartFlip() {
 }
 
 s32 KaitenWaku::GetPerspectiveScale(s32 offset, s16 angle) {
-    s32 sineProduct = (s32) (((s64) offset * data_02080304[((u16) (s16) -angle >> 4) * 2] + 0x800) >> 12);
+    s32 sineProduct = MUL_FIXED12_ROUNDED(offset, data_02080304[((u16) (s16) -angle >> 4) * 2]);
     s32 scale = (sineProduct >> 8) + 0x1000;
     if (scale > 0x1000) {
         scale = (sineProduct >> 7) + 0x1000;

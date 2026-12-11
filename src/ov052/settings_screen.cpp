@@ -1165,7 +1165,7 @@ void SettingsScreen::ConfirmSelectedEntry() {
 }
 
 void SettingsScreen::RefreshDrawOffsetFromEntry() {
-    mDrawOffset.mX = mSlideOffset.mX + (s32) ((u32) - (gEntryOffsetX[gSelectedEntry] << 12));
+    mDrawOffset.mX = mSlideOffset.mX + ((u32) - (gEntryOffsetX[gSelectedEntry] << 12));
     mDrawOffset.mY = mSlideOffset.mY + (s32) - (gEntryOffsetY[gSelectedEntry] << 12);
 }
 

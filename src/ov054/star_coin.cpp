@@ -72,7 +72,7 @@ void StarCoin::Collect() {
         if (mUnk_504 == 0) {
             v2 = TRUE;
         }
-        WriteFlagAndFlagTimer((u8) (mFlagHandle - 1), mDurationTens, TRUE, 0, v2);
+        WriteFlagAndFlagTimer(mFlagHandle - 1, mDurationTens, TRUE, 0, v2);
     }
     Vector position = mPos;
     CreateEmitterAt(0xf8, &position);
@@ -112,7 +112,7 @@ BOOL StarCoin::IsVerticallyOutsideView(Vector *objectPos, OutsideViewBounds *bou
     extentOffset.mY = bounds->mUnk_04;
     extentSize.mY = bounds->mUnk_0c;
     position.y = objectPos->y + extentOffset.mY;
-    return (u32) (extentSize.mY * 2 - (position.y + extentSize.mY + gViewTop[slotIndex])) >
+    return (extentSize.mY * 2 - (position.y + extentSize.mY + gViewTop[slotIndex])) >
            (u32) (gViewHeight[slotIndex] + extentSize.mY * 2);
 }
 

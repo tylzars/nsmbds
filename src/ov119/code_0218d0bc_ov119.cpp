@@ -1,4 +1,5 @@
 #include "ov119/code_0218d0bc_ov119.h"
+#include "fixed12.h"
 #include "ov000/code_020a3e04.h"
 #include "ov011/slot_player_state.h"
 #include "ov010/code_02108bec.h"
@@ -53,7 +54,7 @@ BOOL PathWiggler::AdvanceNormalState() {
     }
     if (mWaveAngle != 0) {
         mHeightHistory[mHistoryIndex] =
-            (s32) (((s64) gWaveAmplitude[mWaveKind] * data_02080304[(mWaveAngle >> 4) * 2] + 0x800) >> 12) >> 12;
+            MUL_FIXED12_ROUNDED(gWaveAmplitude[mWaveKind], data_02080304[(mWaveAngle >> 4) * 2]) >> 12;
         mKindHistory[mHistoryIndex] = mWaveKind;
     } else {
         mHeightHistory[mHistoryIndex] = 0;

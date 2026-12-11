@@ -21,7 +21,7 @@ static inline void func_ov099_vtx_inline(s32 xCoord, s16 yCoord, s16 zCoord) {
 }
 
 static inline void func_ov099_tex_inline(s32 sCoord, s32 tCoord) {
-    reg_G3_TEXCOORD = (u16) sCoord | (u16) tCoord << 16;
+    reg_G3_TEXCOORD = sCoord | (u16) tCoord << 16;
 }
 
 Process *CreatePuyoLift() {

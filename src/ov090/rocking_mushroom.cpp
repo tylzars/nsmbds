@@ -234,7 +234,7 @@ BOOL RockingMushroom::AdvanceNormalState() {
         mDrawPos.y = mPos.y + (height >> 1);
         mTopLineOffset = mTopLineRise + (height >> 1);
     }
-    u32 angle = (u16) (((u16) mAngleAmplitude * data_02080304[(waveAngle >> 4) * 2]) >> 12);
+    u32 angle = (u16) ((mAngleAmplitude * data_02080304[(waveAngle >> 4) * 2]) >> 12);
     mAngle = angle;
     {
         PlaneVector centerOffset;

@@ -201,7 +201,7 @@ s32 BigIronBall::TryInitOnCreate() {
     if ((mCreationParam & 0x100) != 0) {
         s32 horizontalOffset;
         FindNearestSlotObject(&horizontalOffset, NULL);
-        if ((((u32) horizontalOffset & 0x80000000) >> 31) ^ mFacing) {
+        if (((horizontalOffset & 0x80000000) >> 31) ^ mFacing) {
             return 0;
         }
     }
