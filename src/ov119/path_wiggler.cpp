@@ -53,8 +53,8 @@ s32 PathWiggler::DrawObject() {
             mTHeadNsbmdAndTHanachanHeadNsbca.mDrawMatrix = gScratchMatrix;
             mTHeadNsbmdAndTHanachanHeadNsbca.DrawWithScale(&drawScale);
         } else {
-            mUnk_4e8[mSegmentKind[i] - 1].mDrawMatrix = gScratchMatrix;
-            mUnk_4e8[mSegmentKind[i] - 1].DrawWithScale(&drawScale);
+            mSegmentModels[mSegmentKind[i] - 1].mDrawMatrix = gScratchMatrix;
+            mSegmentModels[mSegmentKind[i] - 1].DrawWithScale(&drawScale);
         }
     }
     return TRUE;

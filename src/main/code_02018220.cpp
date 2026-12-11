@@ -150,7 +150,7 @@ void ConvertTextToGlyphs(ParticipantInfo *text, ConvertedText *out) {
     width = 0;
     for (i = 0; i < count; i++) {
         s32 j = 0;
-        u16 code = text->mNickName.mUnk_00[i];
+        u16 code = text->mNickName.mGlyphCodes[i];
         const u16 *codeCursor;
         if (code == 0xff01 || code == 0xff1f) {
             code = (code & 0xff) + 0x20;

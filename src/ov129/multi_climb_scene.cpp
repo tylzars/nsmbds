@@ -89,9 +89,9 @@ void MultiClimbScene::ResetAll() {
     ClearTimeLimit();
     ClearDecors();
     ClearMicPrompt();
-    SetByte(mMicLevelByte.mUnk_04, 0);
-    SetByte(mTopReachedByte.mUnk_04, 0);
-    SetByte(mRankTimerDoneByte.mUnk_04, 0);
+    SetByte(mMicLevelByte.mReservedByteIndex, 0);
+    SetByte(mTopReachedByte.mReservedByteIndex, 0);
+    SetByte(mRankTimerDoneByte.mReservedByteIndex, 0);
     for (s32 i = 0; i < 4; i++) {
         mRankByPlayer[i] = 255;
         mFramesToTopByPlayer[i] = 0xffff;
@@ -247,7 +247,7 @@ BOOL MultiClimbScene::TryAssignRanksAndStartRankTimer() {
         return TRUE;
     }
     for (s32 i = 0; i < 4; i++) {
-        if (GetParticipantByte(i, mRankTimerDoneByte.mUnk_04) == 0 && (gParticipantFlags[i] & 2) != 0) {
+        if (GetParticipantByte(i, mRankTimerDoneByte.mReservedByteIndex) == 0 && (gParticipantFlags[i] & 2) != 0) {
             pendingCount++;
         }
         if (mPlayers[i].mState == MULTI_PLAYER_STATE_TIMER_THEN_SET_CRASH_END_IMAGES) {
@@ -257,8 +257,8 @@ BOOL MultiClimbScene::TryAssignRanksAndStartRankTimer() {
     s32 rankedCount = 0;
     for (s32 i = 0; i < 4; i++) {
         s32 playerIndex = GetPlayerInOrder(i);
-        if (GetParticipantByte(playerIndex, mTopReachedByte.mUnk_04) != 0 && mRankByPlayer[playerIndex] == 255 &&
-            (gParticipantFlags[playerIndex] & 2) != 0) {
+        if (GetParticipantByte(playerIndex, mTopReachedByte.mReservedByteIndex) != 0 &&
+            mRankByPlayer[playerIndex] == 255 && (gParticipantFlags[playerIndex] & 2) != 0) {
             mRankByPlayer[playerIndex] = mNextRank;
             mFramesToTopByPlayer[playerIndex] = (19 - mTimeLimitSecondsRemaining) * 60 + mTimeLimitSecondFrames;
             StartSound2(NCS_SE_VS_BAL_GOAL);
@@ -466,7 +466,7 @@ void MultiClimbScene::EnterFlyStateAfterCountdown(s32 playerIndex) {
 void MultiClimbScene::AdvanceMicFlyUntilTop(s32 playerIndex) {
     if (playerIndex == gOwnParticipantIndex && IsRecentlySlept() == 0) {
         CopyMicSamples();
-        SetByte(mMicLevelByte.mUnk_04, ComputeMicLevel());
+        SetByte(mMicLevelByte.mReservedByteIndex, ComputeMicLevel());
     }
     AdvanceMoveWithMicLift(playerIndex);
     if ((mPlayers[playerIndex].mPosY >> 12) > 64) {
@@ -482,7 +482,7 @@ void MultiClimbScene::AdvanceMicFlyUntilTop(s32 playerIndex) {
     }
     RemoveButtonsOfKind(27);
     OpenButton(4, 128, 96, 0, -1, 16);
-    SetByte(mTopReachedByte.mUnk_04, 1);
+    SetByte(mTopReachedByte.mReservedByteIndex, 1);
 }
 
 void MultiClimbScene::AdvanceRiseThenStandAtTop(s32 playerIndex) {
@@ -589,7 +589,7 @@ void MultiClimbScene::AdvanceMoveWithMicLift(s32 playerIndex) {
         mPlayers[playerIndex].mPosY = 0x3e0000;
         pixelHeight = 992;
     }
-    s32 micLevel = GetParticipantByte(playerIndex, mMicLevelByte.mUnk_04);
+    s32 micLevel = GetParticipantByte(playerIndex, mMicLevelByte.mReservedByteIndex);
     if (micLevel > 0) {
         if (mPlayers[playerIndex].mMicLiftLevel > micLevel) {
             mPlayers[playerIndex].mMicLiftLevel--;
@@ -675,7 +675,7 @@ void MultiClimbScene::AdvanceInvulnerableOrStartHurt(s32 playerIndex) {
             mPlayers[playerIndex].mInvulnerableTimer = 192;
             mPlayers[playerIndex].mHurtY = mPlayers[playerIndex].mPosY;
             if (playerIndex == gOwnParticipantIndex) {
-                SetByte(mMicLevelByte.mUnk_04, 0);
+                SetByte(mMicLevelByte.mReservedByteIndex, 0);
             }
             mPlayers[playerIndex].mVelocityY = 0;
             mPlayers[playerIndex].mMicLiftLevel = 0;
@@ -837,7 +837,7 @@ void MultiClimbScene::AdvanceFollowers(s32 playerIndex) {
         }
     }
 
-    s32 micLevel = GetParticipantByte(playerIndex, mMicLevelByte.mUnk_04);
+    s32 micLevel = GetParticipantByte(playerIndex, mMicLevelByte.mReservedByteIndex);
     if (micLevel != 0) {
         if (mPlayers[playerIndex].mMicStartStep == 1) {
             mPlayers[playerIndex].mMicStartStep++;
@@ -918,7 +918,7 @@ void MultiClimbScene::EnterFollowStateAtPlayer(s32 playerIndex, s32 followerInde
 
 void MultiClimbScene::EnterMicStateOrAdvanceOffsets(s32 playerIndex, s32 followerIndex) {
     if (mPlayers[playerIndex].mMicStartStep == 1) {
-        s32 micLevel = GetParticipantByte(playerIndex, mMicLevelByte.mUnk_04);
+        s32 micLevel = GetParticipantByte(playerIndex, mMicLevelByte.mReservedByteIndex);
         mPlayers[playerIndex].mFollowerState[followerIndex] = MULTI_FOLLOWER_STATE_MIC_STATE_STEPS;
         mPlayers[playerIndex].mFollowerMicHoldTimer[followerIndex] = 0;
         mPlayers[playerIndex].mFollowerStep[followerIndex] = 0;
@@ -1193,7 +1193,7 @@ void MultiClimbScene::AdvanceMarkersThenClearOnMicInput() {
             }
         }
     }
-    if (GetParticipantByte(gOwnParticipantIndex, mMicLevelByte.mUnk_04) != 0) {
+    if (GetParticipantByte(gOwnParticipantIndex, mMicLevelByte.mReservedByteIndex) != 0) {
         ClearMarkers();
     }
 }
@@ -1452,7 +1452,7 @@ void MultiClimbScene::AdvanceRankTimerThenSetDoneByte() {
     if (mRankTimer != 0) {
         return;
     }
-    SetByte(mRankTimerDoneByte.mUnk_04, 1);
+    SetByte(mRankTimerDoneByte.mReservedByteIndex, 1);
 }
 
 void MultiClimbScene::ClearTimeLimit() {
@@ -1602,7 +1602,7 @@ void MultiClimbScene::AdvanceMicPrompt() {
         return;
     }
     if (mIsPromptBlinking == 0) {
-        if (GetParticipantByte(ownIndex, mMicLevelByte.mUnk_04) != 0) {
+        if (GetParticipantByte(ownIndex, mMicLevelByte.mReservedByteIndex) != 0) {
             mNoInputFrames = 0;
         } else {
             mNoInputFrames++;
@@ -1623,7 +1623,7 @@ void MultiClimbScene::AdvanceMicPrompt() {
             mPromptImageIndex ^= 1;
             SetButtonShownByKind(27, mPromptImageIndex);
         }
-        if (GetParticipantByte(ownIndex, mMicLevelByte.mUnk_04) != 0) {
+        if (GetParticipantByte(ownIndex, mMicLevelByte.mReservedByteIndex) != 0) {
             mIsMicInputSeen = 1;
         }
         if (mIsMicInputSeen != 0 && mBlinkToggle == 0) {
@@ -1633,7 +1633,7 @@ void MultiClimbScene::AdvanceMicPrompt() {
             SetButtonShownByKind(27, mPromptImageIndex);
         }
     }
-    if (GetParticipantByte(ownIndex, mTopReachedByte.mUnk_04) != 0) {
+    if (GetParticipantByte(ownIndex, mTopReachedByte.mReservedByteIndex) != 0) {
         ClearMicPrompt();
     }
 }

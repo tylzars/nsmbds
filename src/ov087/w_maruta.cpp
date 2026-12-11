@@ -33,10 +33,10 @@ s32 WMaruta::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_484.SetupFromRecord(this, &gWMarutaLineRecord, &mScale);
-    mUnk_484.AddToList();
+    mRiderLine.SetupFromRecord(this, &gWMarutaLineRecord, &mScale);
+    mRiderLine.AddToList();
     mPendingReactions = 1;
-    mUnk_4f8 = 0;
+    mWasRidden = 0;
     return TRUE;
 }
 
@@ -45,7 +45,7 @@ BOOL WMaruta::TryCreateModelsOrLocateTexture() {
 }
 
 s32 WMaruta::Release() {
-    mUnk_484.RemoveFromList();
+    mRiderLine.RemoveFromList();
     return TRUE;
 }
 
@@ -65,21 +65,21 @@ s32 WMaruta::DrawObject() {
 }
 
 BOOL WMaruta::AdvanceNormalState() {
-    if (mUnk_484.mFirstRider != NULL) {
+    if (mRiderLine.mFirstRider != NULL) {
         if (mMoveSpeed < 0x400) {
             mMoveSpeed += 2;
             if (mMoveSpeed >= 0x80) {
                 mMoveSpeed += 2;
             }
         }
-        mUnk_4f4 = mUnk_4f4 + (s16) mMoveSpeed;
-        if (mUnk_4f4 >= 0x4000) {
-            mUnk_484.RemoveFromList();
+        mSpeedSum = mSpeedSum + (s16) mMoveSpeed;
+        if (mSpeedSum >= 0x4000) {
+            mRiderLine.RemoveFromList();
         }
-        mUnk_4f8 = 1;
+        mWasRidden = 1;
     } else {
-        if (mUnk_4f8 != 0) {
-            mUnk_4f8 = 0;
+        if (mWasRidden != 0) {
+            mWasRidden = 0;
             if (mMoveSpeed < 0x80) {
                 mMoveSpeed = 0x80;
             }
@@ -87,14 +87,14 @@ BOOL WMaruta::AdvanceNormalState() {
         if (mMoveSpeed > 0) {
             mMoveSpeed -= 2;
         }
-        mUnk_4f4 = 0;
-        if (mUnk_484.mLinked == 0) {
-            mUnk_484.AddToList();
+        mSpeedSum = 0;
+        if (mRiderLine.mLinked == 0) {
+            mRiderLine.AddToList();
         }
     }
     mRotation.mAngleX = mRotation.mAngleX + (s16) mMoveSpeed;
-    mUnk_484.SetScaledSideOffset(MUL_FIXED12_ROUNDED(data_02080304[(mUnk_4f4 >> 4) * 2 + 1], 0x20000), mScale.y);
-    mUnk_484.RefreshPointsFromOwner();
+    mRiderLine.SetScaledSideOffset(MUL_FIXED12_ROUNDED(data_02080304[(mSpeedSum >> 4) * 2 + 1], 0x20000), mScale.y);
+    mRiderLine.RefreshPointsFromOwner();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }

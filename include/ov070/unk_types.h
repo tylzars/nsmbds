@@ -108,10 +108,10 @@ public:
     /* 3f4 */ ModelRender mKeronpaBodyNsbmd;
     /* 484 */ AnimationHolderBase mKeronpaBodyNsbtp;
     /* 49c */ u8 pad_49c[8];
-    /* 4a4 */ s32 mUnk_4a4;
-    /* 4a8 */ s16 mUnk_4a8;
-    /* 4aa */ s16 mUnk_4aa;
-    /* 4ac */ u8 mUnk_4ac;
+    /* 4a4 */ s32 mSpeedScale;
+    /* 4a8 */ s16 mVelocityFactorX;
+    /* 4aa */ s16 mVelocityFactorY;
+    /* 4ac */ u8 mNsbtpFrames;
     /* 4ad */ u8 pad_4ad[3];
 };
 

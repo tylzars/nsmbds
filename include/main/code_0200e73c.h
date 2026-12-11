@@ -20,14 +20,14 @@ class InitializedCallbackQueue;
 struct SharedRecordView;
 
 struct NickName {
-    /* 00 */ u16 mUnk_00[10];
+    /* 00 */ u16 mGlyphCodes[10];
 };
 
 // ParticipantInfo: nickname, address and flags of one participant; the table holds one 30-byte entry each.
 struct ParticipantInfo {
     void RenderTextToObjVram(s32 destination, s32 slot, s32 alignment, u8 maskSelect);
     void RenderTextToTiles(u8 *tiles, s32 widthTiles, u32 alignment, u32 maskSelect);
-    /* 00 */ u8 mUnk_00;
+    /* 00 */ u8 mFavoriteColorAndParticipantIndex;
     /* 01 */ u8 mNickNameLength;
     /* 02 */ NickName mNickName;
     /* 16 */ u8 mMacAddress[6];
@@ -42,7 +42,7 @@ struct ParticipantInfo {
 
 // SharedRecord: 62 bytes sent and received per participant; from offset 8 a ParticipantInfo or exchange bytes.
 struct SharedRecord {
-    /* 00 */ u16 mUnk_00;
+    /* 00 */ u16 mRandomSeed;
     /* 02 */ u16 mDownBits;
     /* 04 */ u8 mPayloadCode;
     /* 05 */ u8 mTouchDown;

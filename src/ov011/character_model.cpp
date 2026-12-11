@@ -119,7 +119,7 @@ BOOL CharacterModel::TryInitBodyModelsAndAnimation(u32 animationFileId) {
     }
     animationObject = mBodyAnimationObjects[mCurrentAnimationIndex];
     NNS_G3dRenderObjAddAnmObj(&bodyModel->mRenderObject, animationObject);
-    mBodyFrameCounter.ResetFrameCounter(animation->mUnk_04, 0, 0x1000, 0);
+    mBodyFrameCounter.ResetFrameCounter(animation->mFrameCount, 0, 0x1000, 0);
     mSavedMapData = (u16 *) AllocBufferFromCurrentHeap(animationObject->mNumMapData * 2);
     if (mSavedMapData == NULL) {
         return FALSE;
@@ -134,7 +134,7 @@ BOOL CharacterModel::TryInitBodyModelsAndAnimation(u32 animationFileId) {
         return FALSE;
     }
     NNS_G3dAnmObjInit(mOverlayAnimationObject, animation, modelRes, NULL);
-    mOverlayFrameCounter.ResetFrameCounter(animation->mUnk_04, 0, 0x1000, 0);
+    mOverlayFrameCounter.ResetFrameCounter(animation->mFrameCount, 0, 0x1000, 0);
     mOverlayAnimation = animation;
     return TRUE;
 }
@@ -409,7 +409,7 @@ void CharacterModel::StartBodyAnimation(AnimationResource *animation, s32 blendF
         NNS_G3dRenderObjRemoveAnmObj(&bodyModel->mRenderObject, mBodyAnimationObjects[mCurrentAnimationIndex]);
         NNS_G3dAnmObjInit(mBodyAnimationObjects[mCurrentAnimationIndex], mBodyAnimation, modelRes, NULL);
         NNS_G3dRenderObjAddAnmObj(&bodyModel->mRenderObject, mBodyAnimationObjects[mCurrentAnimationIndex]);
-        mBodyFrameCounter.ResetFrameCounter(mBodyAnimation->mUnk_04, counterFlags, speed, startFrame);
+        mBodyFrameCounter.ResetFrameCounter(mBodyAnimation->mFrameCount, counterFlags, speed, startFrame);
         if (blendFrames <= 0) {
             mBlendRatio = 0x1000;
             NNS_G3dRenderObjRemoveAnmObj(&bodyModel->mRenderObject, mBodyAnimationObjects[previousIndex]);
@@ -456,7 +456,7 @@ void CharacterModel::StartPartAnimation(AnimationResource *animation, u32 counte
         textureRes = partModel->mTextureResource;
         mPartAnimation = animation;
         NNS_G3dAnmObjInit(mPartAnimationObject, mPartAnimation, modelRes, textureRes);
-        mPartFrameCounter.ResetFrameCounter(mPartAnimation->mUnk_04, counterFlags, speed, startFrame);
+        mPartFrameCounter.ResetFrameCounter(mPartAnimation->mFrameCount, counterFlags, speed, startFrame);
     } else {
         mPartFrameCounter.mFramePosition = startFrame << 12;
     }
@@ -522,7 +522,7 @@ void CharacterModel::StartOverlayAnimation(AnimationResource *animation, u32 cou
     mIsOverlayOn = 0;
     mOverlayAnimation = animation;
     NNS_G3dAnmObjInit(mOverlayAnimationObject, mOverlayAnimation, modelRes, NULL);
-    mOverlayFrameCounter.ResetFrameCounter(mBodyAnimation->mUnk_04, counterFlags, speed, startFrame);
+    mOverlayFrameCounter.ResetFrameCounter(mBodyAnimation->mFrameCount, counterFlags, speed, startFrame);
 }
 
 void CharacterModel::EnableOverlayFromIndex(s32 firstMapIndex) {

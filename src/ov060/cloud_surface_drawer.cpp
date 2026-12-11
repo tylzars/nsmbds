@@ -23,14 +23,14 @@ void LoadIKumoNsbtx(void) {
 }
 
 BOOL CloudSurfaceDrawer::TryLocateIKumoTexture() {
-    return mUnk_00.LocateTexture(FindSlotFileData(FILE_ENEMY_I_KUMO_NSBTX)) != 0;
+    return mTexture.LocateTexture(FindSlotFileData(FILE_ENEMY_I_KUMO_NSBTX)) != 0;
 }
 
 void CloudSurfaceDrawer::InitTextureParams() {
-    mStripParams = mUnk_00.GetTexImageParam(0) | 0x10000;
-    mLeftCapParams = mUnk_00.GetTexImageParam(1);
-    mRightCapParams = mUnk_00.GetTexImageParam(2);
-    mTexPlttBase = mUnk_00.GetPlttBase(0);
+    mStripParams = mTexture.GetTexImageParam(0) | 0x10000;
+    mLeftCapParams = mTexture.GetTexImageParam(1);
+    mRightCapParams = mTexture.GetTexImageParam(2);
+    mTexPlttBase = mTexture.GetPlttBase(0);
 }
 
 void CloudSurfaceDrawer::DrawSurface(Vector *drawPosition, PlaneVector *controlPoints, PlaneVector *controlPointsEnd,

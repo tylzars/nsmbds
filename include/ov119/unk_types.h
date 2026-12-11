@@ -35,8 +35,8 @@ public:
     s32 GetNegatedY(s32 x);
     BOOL IsSegmentOutOfBounds(s32 segmentIndex);
 
-    /* 3f4 */ PathFollower mUnk_3f4;
-    /* 424 */ Vector mUnk_424;
+    /* 3f4 */ PathFollower mPathFollower;
+    /* 424 */ Vector mPathPos;
     /* 434 */ s16 mWaveAngle;
     /* 436 */ s16 mWaveAnglePerFrame;
     /* 438 */ u16 mHistoryIndex;
@@ -46,7 +46,7 @@ public:
     /* 43e */ u8 mUnk_43e;
     /* 43f */ u8 mWaitTimer;
     /* 440 */ ModelRenderAnimation mTHeadNsbmdAndTHanachanHeadNsbca;
-    /* 4e8 */ ModelRender mUnk_4e8[4];
+    /* 4e8 */ ModelRender mSegmentModels[4];
     /* 728 */ AnimationHolder mTHanachanNsbtp;
     /* 754 */ u8 pad_754[0x83c - 0x754];
     /* 83c */ Vector mSegmentPos[29];

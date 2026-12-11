@@ -72,24 +72,24 @@ BOOL Firebar1::AdvanceBarRotation() {
         u8 i = 0;
         s32 multiplier = 12;
         for (; i < mBarSegmentCount; i++) {
-            mUnk_4b4[i].mContactCategoryBits = 0;
+            mSegmentColliders[i].mContactCategoryBits = 0;
             s32 tableIndex = (mBarAngle >> 4) * 2;
-            mUnk_1ab4[i].x = multiplier * data_02080304[tableIndex + 1];
-            mUnk_1ab4[i].y = multiplier * data_02080304[tableIndex];
-            s32 x = mUnk_1ab4[i].x;
-            s32 y = mUnk_1ab4[i].y + 0x8000;
-            mUnk_4b4[i].mParams.mOffsetX = x;
-            mUnk_4b4[i].mParams.mOffsetY = y;
+            mSegmentOffsets[i].x = multiplier * data_02080304[tableIndex + 1];
+            mSegmentOffsets[i].y = multiplier * data_02080304[tableIndex];
+            s32 x = mSegmentOffsets[i].x;
+            s32 y = mSegmentOffsets[i].y + 0x8000;
+            mSegmentColliders[i].mParams.mOffsetX = x;
+            mSegmentColliders[i].mParams.mOffsetY = y;
             if (mHasOppositeBar == 1) {
-                mUnk_4b4[i + mBarSegmentCount].mContactCategoryBits = 0;
+                mSegmentColliders[i + mBarSegmentCount].mContactCategoryBits = 0;
                 s32 halfTurnTableIndex = (u16) (s16) ((s16) mBarAngle + 0x8000) >> 4;
                 halfTurnTableIndex = halfTurnTableIndex * 2;
-                mUnk_1ab4[i + mBarSegmentCount].x = multiplier * data_02080304[halfTurnTableIndex + 1];
-                mUnk_1ab4[i + mBarSegmentCount].y = multiplier * data_02080304[halfTurnTableIndex];
+                mSegmentOffsets[i + mBarSegmentCount].x = multiplier * data_02080304[halfTurnTableIndex + 1];
+                mSegmentOffsets[i + mBarSegmentCount].y = multiplier * data_02080304[halfTurnTableIndex];
                 s32 k = i + mBarSegmentCount;
-                s32 x = mUnk_1ab4[k].x;
-                s32 y = mUnk_1ab4[k].y + 0x8000;
-                Collider *oppositeCollider = &mUnk_4b4[k];
+                s32 x = mSegmentOffsets[k].x;
+                s32 y = mSegmentOffsets[k].y + 0x8000;
+                Collider *oppositeCollider = &mSegmentColliders[k];
                 oppositeCollider->mParams.mOffsetX = x;
                 oppositeCollider->mParams.mOffsetY = y;
             }
@@ -140,20 +140,20 @@ s32 Firebar1::TryInitOnCreate() {
     mCollider.mParams.mHalfHeight = 0x8000;
     mCollider.AddToColliderList();
     for (u8 i = 0; i < colliderCount; i++) {
-        ((&mUnk_4b4[i]))->SetupCollider(this, &gFirebar1ColliderParams, 0);
-        ((&mUnk_4b4[i]))->AddToColliderList();
+        ((&mSegmentColliders[i]))->SetupCollider(this, &gFirebar1ColliderParams, 0);
+        ((&mSegmentColliders[i]))->AddToColliderList();
     }
 
     s32 multiplier = 12;
     for (u8 i = 0; i < mBarSegmentCount; i++) {
         s32 tableIndex = (mBarAngle >> 4) * 2;
-        mUnk_1ab4[i].x = multiplier * data_02080304[tableIndex + 1];
-        mUnk_1ab4[i].y = multiplier * data_02080304[tableIndex];
+        mSegmentOffsets[i].x = multiplier * data_02080304[tableIndex + 1];
+        mSegmentOffsets[i].y = multiplier * data_02080304[tableIndex];
         if (mHasOppositeBar == 1) {
             s32 halfTurnTableIndex = (u16) ((s16) ((s16) mBarAngle + 0x8000)) >> 4;
             halfTurnTableIndex = halfTurnTableIndex * 2;
-            mUnk_1ab4[i + mBarSegmentCount].x = multiplier * data_02080304[halfTurnTableIndex + 1];
-            mUnk_1ab4[i + mBarSegmentCount].y = multiplier * data_02080304[halfTurnTableIndex];
+            mSegmentOffsets[i + mBarSegmentCount].x = multiplier * data_02080304[halfTurnTableIndex + 1];
+            mSegmentOffsets[i + mBarSegmentCount].y = multiplier * data_02080304[halfTurnTableIndex];
         }
         multiplier += 12;
     }
@@ -196,8 +196,8 @@ s32 Firebar1::DrawObject() {
         drawPosition.x = mPos.x;
         drawPosition.y = mPos.y;
         drawPosition.z = mPos.z;
-        drawPosition.x = drawPosition.x + mUnk_1ab4[i].x;
-        drawPosition.y = drawPosition.y + 0x8000 + mUnk_1ab4[i].y;
+        drawPosition.x = drawPosition.x + mSegmentOffsets[i].x;
+        drawPosition.y = drawPosition.y + 0x8000 + mSegmentOffsets[i].y;
         WriteTranslationMatrix(&gScratchMatrix, drawPosition.x, drawPosition.y, drawPosition.z);
         ConcatRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
         mFirebar1Nsbmd.mDrawMatrix = gScratchMatrix;
@@ -206,8 +206,8 @@ s32 Firebar1::DrawObject() {
             drawPosition.x = mPos.x;
             drawPosition.y = mPos.y;
             drawPosition.z = mPos.z;
-            drawPosition.x = drawPosition.x + mUnk_1ab4[i + mBarSegmentCount].x;
-            drawPosition.y = drawPosition.y + 0x8000 + mUnk_1ab4[i + mBarSegmentCount].y;
+            drawPosition.x = drawPosition.x + mSegmentOffsets[i + mBarSegmentCount].x;
+            drawPosition.y = drawPosition.y + 0x8000 + mSegmentOffsets[i + mBarSegmentCount].y;
             WriteTranslationMatrix(&gScratchMatrix, drawPosition.x, drawPosition.y, drawPosition.z);
             ConcatRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
             mFirebar1Nsbmd.mDrawMatrix = gScratchMatrix;
@@ -221,7 +221,7 @@ void Firebar1::NotifyEndRequested() {}
 
 s32 Firebar1::Release() {
     for (u8 i = 0; i < 32; i++) {
-        mUnk_4b4[i].RemoveFromColliderList();
+        mSegmentColliders[i].RemoveFromColliderList();
     }
     return TRUE;
 }

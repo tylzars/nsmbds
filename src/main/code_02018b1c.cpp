@@ -245,7 +245,7 @@ BOOL ModelRenderAnimation::TryInitModelAndAnm(NNSG3dResFileHeader *modelFile, NN
     }
     mAnimationIndex = animationIndex;
     NNS_G3dAnmObjInit(mAnimationObject, animationResource, mModelResource, NULL);
-    mFrameIndexCounter.ResetFrameCounter(animationResource->mUnk_04, 0, 0x1000, 0);
+    mFrameIndexCounter.ResetFrameCounter(animationResource->mFrameCount, 0, 0x1000, 0);
     NNS_G3dRenderObjAddAnmObj(&mRenderObject, mAnimationObject);
     return TRUE;
 }
@@ -276,7 +276,7 @@ void ModelRenderAnimation::StartAnimation(s32 animationIndex, s32 counterFlags, 
     mAnimationIndex = animationIndex;
     animationResource = (AnimationResource *) GetFileEntryByIndex(mAnimationFile, animationIndex);
     NNS_G3dAnmObjInit(mAnimationObject, animationResource, mModelResource, NULL);
-    mFrameIndexCounter.ResetFrameCounter(animationResource->mUnk_04, counterFlags, animationSpeed, startFrame);
+    mFrameIndexCounter.ResetFrameCounter(animationResource->mFrameCount, counterFlags, animationSpeed, startFrame);
     NNS_G3dRenderObjAddAnmObj(&mRenderObject, mAnimationObject);
 }
 
@@ -323,7 +323,7 @@ BOOL ModelRenderAnimationBlend::TryInitModelAndAnmEntries(NNSG3dResFileHeader *m
         NNS_G3dAnmObjInit(mAnimationEntries[i].mAnimationObject, animationResource, mModelResource, NULL);
     }
     mAnimationIndex = animationIndex;
-    mFrameIndexCounter.ResetFrameCounter(animationResource->mUnk_04, 0, 0x1000, 0);
+    mFrameIndexCounter.ResetFrameCounter(animationResource->mFrameCount, 0, 0x1000, 0);
     AddAnimationObjectEntry(&mAnimationEntries[mCurrentEntryIndex]);
     return TRUE;
 }
@@ -401,7 +401,7 @@ void ModelRenderAnimationBlend::StartAnimationBlend(s32 animationIndex, s32 blen
     RemoveAnimationObjectEntry(&mAnimationEntries[mCurrentEntryIndex]);
     animationResource = (AnimationResource *) GetFileEntryByIndex(mAnimationFile, animationIndex);
     NNS_G3dAnmObjInit(mAnimationEntries[mCurrentEntryIndex].mAnimationObject, animationResource, mModelResource, NULL);
-    mFrameIndexCounter.ResetFrameCounter(animationResource->mUnk_04, counterFlags, animationSpeed, startFrame);
+    mFrameIndexCounter.ResetFrameCounter(animationResource->mFrameCount, counterFlags, animationSpeed, startFrame);
     AddAnimationObjectEntry(&mAnimationEntries[mCurrentEntryIndex]);
     if (blendCallsMinusOne <= 0) {
         mBlendRatio = 0x1000;
@@ -445,7 +445,7 @@ BOOL AnimationHolder::InitAnimationObject(NNSG3dRenderObj *renderObject, void *a
     }
     mAnimationIndex = animationIndex;
     NNS_G3dAnmObjInit((NNSG3dAnmObj *) mAnimationObject, animationResource, mModelResource, mTextureResource);
-    mFrameCount = animationResource->mUnk_04;
+    mFrameCount = animationResource->mFrameCount;
     NNS_G3dRenderObjAddAnmObj(mRenderObject, (NNSG3dAnmObj *) mAnimationObject);
     return TRUE;
 }
@@ -469,7 +469,7 @@ BOOL AnimationHolder::TryInitAnimationByIndex(s32 animationIndex) {
         return FALSE;
     }
     NNS_G3dAnmObjInit((NNSG3dAnmObj *) mAnimationObject, animationResource, mModelResource, mTextureResource);
-    mFrameCount = animationResource->mUnk_04;
+    mFrameCount = animationResource->mFrameCount;
     return TRUE;
 }
 
@@ -525,16 +525,16 @@ BOOL TextureHolder::LocateTexture(NNSG3dResFileHeader *textureFileData) {
     if (textureFileData == NULL) {
         return FALSE;
     }
-    mUnk_04 = NNS_G3dGetTex(textureFileData);
-    return mUnk_04 != NULL;
+    mTextureResource = NNS_G3dGetTex(textureFileData);
+    return mTextureResource != NULL;
 }
 
 BOOL TextureHolder::TryReadImageParam(u32 *imageParamOut, u32 textureIndex) {
-    return TryReadTextureImageParam(mUnk_04, textureIndex, imageParamOut) != 0;
+    return TryReadTextureImageParam(mTextureResource, textureIndex, imageParamOut) != 0;
 }
 
 BOOL TextureHolder::TryReadPaletteBase(u32 *paletteBaseOut, u32 paletteIndex) {
-    return TryReadTexturePaletteBase(mUnk_04, paletteIndex, paletteBaseOut) != 0;
+    return TryReadTexturePaletteBase(mTextureResource, paletteIndex, paletteBaseOut) != 0;
 }
 
 const u32 gArchiveSlotByEntryArchiveIndex[5] = {2, 1, 4, 6, 3};

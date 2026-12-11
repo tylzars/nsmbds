@@ -5753,13 +5753,13 @@ void TileMapView::QueueTileWriteWithTimer(u32 tile, u16 pixelX, u16 pixelY) {
 }
 
 BOOL TileMapView::TryCompleteHandshake() {
-    if (GetParticipantByte(0, gTileMapViewReservedByte.mUnk_04) == 0xaa) {
-        if (GetParticipantByte(1, gTileMapViewReservedByte.mUnk_04) == 0xaa) {
-            SetByte(gTileMapViewReservedByte.mUnk_04, 0);
+    if (GetParticipantByte(0, gTileMapViewReservedByte.mReservedByteIndex) == 0xaa) {
+        if (GetParticipantByte(1, gTileMapViewReservedByte.mReservedByteIndex) == 0xaa) {
+            SetByte(gTileMapViewReservedByte.mReservedByteIndex, 0);
             return TRUE;
         }
     }
-    SetByte(gTileMapViewReservedByte.mUnk_04, 0xaa);
+    SetByte(gTileMapViewReservedByte.mReservedByteIndex, 0xaa);
     return FALSE;
 }
 

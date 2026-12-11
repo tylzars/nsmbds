@@ -831,7 +831,7 @@ void CourseScene::AdvanceCourseEndState() {
     AdvanceEntryObjects();
     s32 scaleLevel = (GetCurrentSlotObject())->ComputeScaleLevel();
     s32 zoomTarget = gScaleLevelParams[scaleLevel].mZoomTarget;
-    s32 scrollStep = gScaleLevelParams[scaleLevel].mUnk_04;
+    s32 scrollStep = gScaleLevelParams[scaleLevel].mScrollPerFrame;
     if (gCourseEndFlags & 0x20) {
         gCourseEndFlags &= ~0x20;
         gCourseEndFlags |= 0x8000;

@@ -93,8 +93,8 @@ extern Scene *gActiveScene;
 typedef void (TouchButton::*TouchButtonFn)();
 
 typedef struct Unk020b7260A {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
+    /* 00 */ s16 mColumn;
+    /* 02 */ s16 mRow;
 } Unk020b7260A;
 
 #define TOUCH_BUTTON_KIND_TITLE_BUTTON 0
@@ -229,7 +229,7 @@ public:
 };
 
 typedef struct FirstTileTable {
-    /* 00 */ s32 mUnk_00[3];
+    /* 00 */ s32 mFirstTileBySlot[3];
 } FirstTileTable;
 extern const FirstTileTable gSlotFirstTiles;
 extern TouchButtonFn gStyleAdvanceFuncs[16];

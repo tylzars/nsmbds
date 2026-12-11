@@ -47,7 +47,7 @@ BOOL SPulley::TryCreateModelsOrLocateTexture() {
     if (mSPulleyNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_S_PULLEY_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
-    return mUnk_484.TryLocateNLiftLineTexture();
+    return mLiftLineQuad.TryLocateNLiftLineTexture();
 }
 
 void SPulley::DrawModelAtTwoPositions() {
@@ -89,7 +89,7 @@ void SPulley::DrawModelThenFlushAndDrawQuads() {
         func_ov010_02105640_inline(firstQuadPos, posX, posY + 0x4000, posZ - 0x800);
         firstQuadPos.x &= -0x1000;
         firstQuadPos.y &= -0x1000;
-        mUnk_484.DrawQuadAtPosition(&firstQuadPos, firstQuadSize & -0x1000, 0);
+        mLiftLineQuad.DrawQuadAtPosition(&firstQuadPos, firstQuadSize & -0x1000, 0);
     }
     reg_G3_MTX_POP = 1;
     reg_G3_MTX_PUSH = 0;
@@ -102,7 +102,7 @@ void SPulley::DrawModelThenFlushAndDrawQuads() {
         secondQuadPos.y = secondQuadPos.y & -0x1000;
         secondQuadPos.x = secondX;
         secondQuadPos.x = secondQuadPos.x & -0x1000;
-        mUnk_484.DrawQuadAtPosition(&secondQuadPos, secondQuadSize & -0x1000, 0);
+        mLiftLineQuad.DrawQuadAtPosition(&secondQuadPos, secondQuadSize & -0x1000, 0);
     }
     reg_G3_MTX_POP = 1;
     reg_G3_MTX_PUSH = 0;
@@ -113,7 +113,7 @@ void SPulley::DrawModelThenFlushAndDrawQuads() {
         thirdQuadPos.x = thirdQuadPos.x & -0x1000;
         thirdQuadPos.y = posY + 0x8000;
         thirdQuadPos.y = thirdQuadPos.y & -0x1000;
-        mUnk_484.DrawQuadAtPosition(&thirdQuadPos, ((secondX - 0x4000) - thirdQuadX) & -0x1000, 0xc000);
+        mLiftLineQuad.DrawQuadAtPosition(&thirdQuadPos, ((secondX - 0x4000) - thirdQuadX) & -0x1000, 0xc000);
     }
     reg_G3_MTX_POP = 1;
 }
@@ -405,7 +405,7 @@ s32 SPulley::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    WriteTextureParams(&mUnk_484.mUnk_00, &mUnk_484.mUnk_08, 0, 0, 0);
+    WriteTextureParams(&mLiftLineQuad.mTexture, &mLiftLineQuad.mTextureParams, 0, 0, 0);
     u32 createParam = mCreationParam;
     s32 startOffsetNibble = (createParam & 0xf00) >> 8;
     mPlatformSpacing = (createParam & 0xf) << 16;

@@ -3,9 +3,9 @@
 #include "types.h"
 
 typedef struct TileStrikeRecord {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
+    /* 00 */ s32 mStrikePosX;
+    /* 04 */ s32 mStrikePosY;
+    /* 08 */ u32 mStrikeTileBits;
 } TileStrikeRecord;
 
 extern "C" u32 ApplyNeighborSlopeRule(u32 tileValue, s32 positionInTile, u32 ruleIndex, u32 sideIndex);

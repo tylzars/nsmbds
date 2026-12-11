@@ -112,7 +112,8 @@ void CopyChildInfoAndCountParticipants(void) {
         if (childInfo != NULL) {
             gParticipantFlags[childIndex] |= 2;
             participant = &gParticipantInfos[childIndex];
-            gParticipantInfos[childIndex].mUnk_00 = childInfo->mUnk_00;
+            gParticipantInfos[childIndex].mFavoriteColorAndParticipantIndex =
+                childInfo->mFavoriteColorAndParticipantIndex;
             participant->mNickNameLength = childInfo->mNickNameLength;
             participant->mNickName = childInfo->mNickName;
             MI_CpuCopy8(FindChildMacAddressUnlessStage0Or1(childIndex), &gParticipantInfos[childIndex].mMacAddress, 6);

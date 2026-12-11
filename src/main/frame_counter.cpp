@@ -149,8 +149,8 @@ BOOL TryLoadCourseTables(s32 flatIndex) {
     }
     if (courseFileData != NULL) {
         for (i = 0; i < 14; i++) {
-            gCourseTables[i] = (CourseTableRecord *) ((u8 *) courseFileData + courseFileData[i].mUnk_00);
-            gTableSizes[i] = courseFileData[i].mUnk_04;
+            gCourseTables[i] = (CourseTableRecord *) ((u8 *) courseFileData + courseFileData[i].mTableOffset);
+            gTableSizes[i] = courseFileData[i].mTableSize;
             gTableRecordCounts[i] = _u32_div_f(gTableSizes[i], gTableRecordSizes[i]);
         }
         return TRUE;

@@ -574,11 +574,11 @@ u32 TileContact::ProbeTilePoint(const TileBoundsRecord *bounds, u32 flags) {
     Unk020abcfcF strikeRecord;
     gLastTileBlockRow = 0xffff;
     gLastTileBlockColumn = 0xffff;
-    strikeRecord.mUnk_08 = 0;
+    strikeRecord.mStrikeTileBits = 0;
     contactBits |= ProbeUndersideBumpTile(bounds->mFirst, bounds->mSecond, flags, &strikeRecord);
-    if (strikeRecord.mUnk_08 != 0 && (strikeRecord.mUnk_08 & 0x40000)) {
-        ResolveTileStrike(strikeRecord.mUnk_00, strikeRecord.mUnk_04, strikeRecord.mUnk_08 & 0xc3f, 0, 2, 0, mOwnerSlot,
-                          GetOwnerGroup());
+    if (strikeRecord.mStrikeTileBits != 0 && (strikeRecord.mStrikeTileBits & 0x40000)) {
+        ResolveTileStrike(strikeRecord.mStrikePosX, strikeRecord.mStrikePosY, strikeRecord.mStrikeTileBits & 0xc3f, 0,
+                          2, 0, mOwnerSlot, GetOwnerGroup());
     }
     SnapBelowUndersideTile(contactBits, bounds->mSecond, flags);
     return contactBits;
@@ -630,7 +630,7 @@ u32 TileContact::ProbeTileSpan(const TileBoundsRecord *bounds, u32 flags) {
         spanEndX += 0x1000;
         contactBits &= ~0x80000000;
     }
-    strikeRecord.mUnk_08 = 0;
+    strikeRecord.mStrikeTileBits = 0;
     for (; spanCursorX < spanEndX; spanCursorX += 0x10000) {
         contactBits |= ProbeUndersideBumpTile(spanCursorX, offsetY, flags, &strikeRecord);
         if (contactBits & 0x100000) {
@@ -641,9 +641,9 @@ u32 TileContact::ProbeTileSpan(const TileBoundsRecord *bounds, u32 flags) {
     if (contactBits & 0x100000) {
         n2++;
     }
-    if (strikeRecord.mUnk_08 != 0 && (strikeRecord.mUnk_08 & 0x40000)) {
-        ResolveTileStrike(strikeRecord.mUnk_00, strikeRecord.mUnk_04, strikeRecord.mUnk_08 & 0xc3f, 0, 2, 0, mOwnerSlot,
-                          GetOwnerGroup());
+    if (strikeRecord.mStrikeTileBits != 0 && (strikeRecord.mStrikeTileBits & 0x40000)) {
+        ResolveTileStrike(strikeRecord.mStrikePosX, strikeRecord.mStrikePosY, strikeRecord.mStrikeTileBits & 0xc3f, 0,
+                          2, 0, mOwnerSlot, GetOwnerGroup());
     }
     SnapBelowUndersideTile(contactBits, offsetY, flags);
     if (undersideHitCount != n2) {
@@ -802,12 +802,12 @@ u32 TileContact::ProbeUndersideBumpTile(s32 offsetX, s32 offsetY, u32 flags, Unk
             }
         }
     }
-    if (strikeRecord != NULL && strikeRecord->mUnk_08 != 0) {
-        if (strikeRecord->mUnk_08 & 0x40000) {
-            ResolveTileStrike(strikeRecord->mUnk_00, strikeRecord->mUnk_04, strikeRecord->mUnk_08 & 0xc3f, 0, 2, 0,
-                              mOwnerSlot, GetOwnerGroup());
+    if (strikeRecord != NULL && strikeRecord->mStrikeTileBits != 0) {
+        if (strikeRecord->mStrikeTileBits & 0x40000) {
+            ResolveTileStrike(strikeRecord->mStrikePosX, strikeRecord->mStrikePosY,
+                              strikeRecord->mStrikeTileBits & 0xc3f, 0, 2, 0, mOwnerSlot, GetOwnerGroup());
         }
-        strikeRecord->mUnk_08 = 0;
+        strikeRecord->mStrikeTileBits = 0;
     }
     return contactBits;
 }

@@ -107,7 +107,7 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
 
     /* 4a4 */ ModelRender mRectLiftNsbmd;
-    /* 534 */ AngleLine mUnk_534[4];
+    /* 534 */ AngleLine mStopLines[4];
 };
 
 class TriLift : public Lift {
@@ -118,7 +118,7 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
 
     /* 4a4 */ ModelRender mTriLiftNsbmd;
-    /* 534 */ AngleLine mUnk_534[3];
+    /* 534 */ AngleLine mStopLines[3];
 };
 
 class SquareLift : public Lift {
@@ -129,7 +129,7 @@ public:
     virtual BOOL TryCreateModelsOrLocateTexture();
 
     /* 4a4 */ ModelRender mSquareLiftNsbmd;
-    /* 534 */ AngleLine mUnk_534[4];
+    /* 534 */ AngleLine mStopLines[4];
 };
 
 class RLift;

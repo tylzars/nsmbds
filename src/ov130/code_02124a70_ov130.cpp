@@ -269,7 +269,7 @@ BOOL ModelRenderDefaultScaleAnimation::TryInitModelAndAnm(NNSG3dResFileHeader *m
     }
     mAnimationIndex = animationIndex;
     NNS_G3dAnmObjInit(mAnimationObject, mAnimationResource, mModelResource, NULL);
-    mFrameIndexCounter.ResetFrameCounter(mAnimationResource->mUnk_04, 0, 0x1000, 0);
+    mFrameIndexCounter.ResetFrameCounter(mAnimationResource->mFrameCount, 0, 0x1000, 0);
     NNS_G3dRenderObjAddAnmObj(&mRenderObject, mAnimationObject);
     return TRUE;
 }
@@ -302,7 +302,7 @@ void ModelRenderDefaultScaleAnimation::StartAnm(NNSG3dResFileHeader *animationFi
     mAnimationIndex = animationIndex;
     NNS_G3dRenderObjRemoveAnmObj(&mRenderObject, mAnimationObject);
     NNS_G3dAnmObjInit(mAnimationObject, animationResource, mModelResource, 0);
-    mFrameIndexCounter.ResetFrameCounter(animationResource->mUnk_04, counterFlags, animationSpeed, startFrame);
+    mFrameIndexCounter.ResetFrameCounter(animationResource->mFrameCount, counterFlags, animationSpeed, startFrame);
     NNS_G3dRenderObjAddAnmObj(&mRenderObject, mAnimationObject);
 }
 
@@ -356,7 +356,7 @@ BOOL ModelRenderDefaultScaleBlend::TryInitModelAndAnmEntries(NNSG3dResFileHeader
     }
     mAnimationResource = animationResource;
     mAnimationIndex = animationIndex;
-    mFrameIndexCounter.ResetFrameCounter(animationResource->mUnk_04, 0, 0x1000, 0);
+    mFrameIndexCounter.ResetFrameCounter(animationResource->mFrameCount, 0, 0x1000, 0);
     AddAnimationObjectEntry(&mAnimationEntries[mCurrentEntryIndex]);
     return TRUE;
 }
@@ -431,7 +431,7 @@ void ModelRenderDefaultScaleBlend::StartAnimationBlend(NNSG3dResFileHeader *anim
     RemoveAnimationObjectEntry(&mAnimationEntries[mCurrentEntryIndex]);
     NNS_G3dAnmObjInit(mAnimationEntries[mCurrentEntryIndex].mAnimationObject, animationResource, mModelResource, NULL);
     AddAnimationObjectEntry(&mAnimationEntries[mCurrentEntryIndex]);
-    mFrameIndexCounter.ResetFrameCounter(mAnimationResource->mUnk_04, counterFlags, animationSpeed, startFrame);
+    mFrameIndexCounter.ResetFrameCounter(mAnimationResource->mFrameCount, counterFlags, animationSpeed, startFrame);
     if (blendLength <= 0) {
         mBlendRatio = 0x1000;
         RemoveAnimationObjectEntry(&mAnimationEntries[mPreviousEntryIndex]);

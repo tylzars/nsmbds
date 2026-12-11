@@ -64,7 +64,7 @@ public:
     /* 52c */ u16 mStateCounter;
     /* 52e */ u16 mReplacedCount;
     /* 530 */ u8 pad_530[2];
-    /* 532 */ u16 mUnk_532;
+    /* 532 */ u16 mSequenceStep;
     /* 534 */ u16 mUnk_534;
     /* 536 */ u16 mSoundTimer;
     /* 538 */ u16 mIsInvisible;

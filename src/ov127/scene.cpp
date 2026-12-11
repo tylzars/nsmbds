@@ -133,10 +133,10 @@ BOOL TryActivateButtonOfKind(s32 kind) {
         for (pressIndex = 0; pressIndex < 6; pressIndex++) {
             if (kind == gButtons[pressIndex].mKind && gButtons[pressIndex].mIsEnabled != 0 &&
                 gButtons[pressIndex].mScreen != 1) {
-                buttonPos.mUnk_00 = gButtons[pressIndex].mPos.mUnk_00;
-                buttonPos.mUnk_02 = gButtons[pressIndex].mPos.mUnk_02;
-                deltaColumn = buttonPos.mUnk_00 - touchColumn;
-                buttonRow = *((volatile s16 *) (&buttonPos.mUnk_02));
+                buttonPos.mColumn = gButtons[pressIndex].mPos.mColumn;
+                buttonPos.mRow = gButtons[pressIndex].mPos.mRow;
+                deltaColumn = buttonPos.mColumn - touchColumn;
+                buttonRow = *((volatile s16 *) (&buttonPos.mRow));
                 deltaRow = buttonRow - touchRow;
                 if (deltaColumn <= 0x40 && deltaColumn >= -0x40 && deltaRow <= 0x13 && deltaRow >= -0x13 &&
                     gIsPressEnabled != 0) {

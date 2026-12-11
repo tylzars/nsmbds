@@ -397,7 +397,7 @@ void BallScene::DrawDrifters() {
 
 BallParticle::BallParticle() {}
 
-BallScene::BallScene() : mUnk_5c74(FILE_SNOWBALL_SNOWMAN_HEAD_NSBMD), mModelHeader(NULL) {}
+BallScene::BallScene() : mSnowmanHeadModelFile(FILE_SNOWBALL_SNOWMAN_HEAD_NSBMD), mModelHeader(NULL) {}
 
 s32 BallScene::TryInitOnCreate() {
     SetIrqsPerFrame(1);
@@ -442,7 +442,7 @@ s32 BallScene::TryInitOnCreate() {
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     G3X_SetFog(0, 0, 2, 4096);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
-    mModelHeader = AcquireFileHeaderWithResSetup(&mUnk_5c74);
+    mModelHeader = AcquireFileHeaderWithResSetup(&mSnowmanHeadModelFile);
     mModel.InitRenderObject(mModelHeader, 0, 0);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     gMainDispcntFlags |= 1;
@@ -464,7 +464,7 @@ void BallScene::ResetForStartCode(s32 startCode) {
 
 s32 BallScene::Release() {
     if (mModelHeader != NULL) {
-        ReleaseFileReference(&mUnk_5c74);
+        ReleaseFileReference(&mSnowmanHeadModelFile);
     }
     return 1;
 }

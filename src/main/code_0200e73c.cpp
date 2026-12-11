@@ -325,7 +325,7 @@ u32 GetParticipantRandomSeed(u32 participantIndex) {
     SharedRecord *record = FindParticipantRecordOrOwn(participantIndex);
 
     if (record != NULL) {
-        return record->mUnk_00;
+        return record->mRandomSeed;
     }
     return 0;
 }

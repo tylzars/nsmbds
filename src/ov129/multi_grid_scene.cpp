@@ -219,15 +219,15 @@ void MultiGridScene::AdvanceMismatchThenEnterUndoState() {
     mState = MULTI_GRID_STATE_UNDO;
     mUnk_f43 = 1;
     mSequenceTimer = 64;
-    SetByte(mPenaltyByte.mUnk_04, 1);
+    SetByte(mPenaltyByte.mReservedByteIndex, 1);
 }
 
 void MultiGridScene::AdvanceUndoState() {
     mBusyCellCount = 1;
-    SetByte(mPenaltyByte.mUnk_04, 0);
+    SetByte(mPenaltyByte.mReservedByteIndex, 0);
     UndoNextTouchOrEnterTouchState();
     if (mState == MULTI_GRID_STATE_TOUCH) {
-        SetByte(mReleaseByte.mUnk_04, 1);
+        SetByte(mReleaseByte.mReservedByteIndex, 1);
         return;
     }
     for (s32 cell = 0; cell < mCellCount; cell++) {
@@ -564,9 +564,9 @@ void MultiGridScene::ResetRoundState() {
     DisableOffsetSteps();
     ClearScrollState();
     ClearParticles();
-    SetByte(mSolvedByte.mUnk_04, 0);
-    SetByte(mReleaseByte.mUnk_04, 0);
-    SetByte(mPenaltyByte.mUnk_04, 0);
+    SetByte(mSolvedByte.mReservedByteIndex, 0);
+    SetByte(mReleaseByte.mReservedByteIndex, 0);
+    SetByte(mPenaltyByte.mReservedByteIndex, 0);
     ClearOwnSyncBitWrapper(0);
     mIsScrollStarted = FALSE;
     mPenMarkers.HideMarkers(-1);
@@ -835,7 +835,7 @@ void MultiGridScene::FlagSolvedWhenBoardMatches() {
     if (hasMismatch != 0) {
         return;
     }
-    SetByte(mSolvedByte.mUnk_04, 1);
+    SetByte(mSolvedByte.mReservedByteIndex, 1);
     mIsSolved = TRUE;
 }
 
@@ -1334,7 +1334,7 @@ BOOL MultiGridScene::TryEnterRoundEndAndStartToken() {
     s32 solverIndex = 0;
     for (s32 orderIndex = 0; orderIndex < 4; orderIndex++) {
         s32 playerIndex = GetPlayerInOrder(orderIndex);
-        if (GetParticipantByte(playerIndex, mSolvedByte.mUnk_04)) {
+        if (GetParticipantByte(playerIndex, mSolvedByte.mReservedByteIndex)) {
             solverIndex = playerIndex;
             hasSolver++;
             AddToCounterIfLive(playerIndex, 1);
@@ -1345,7 +1345,7 @@ BOOL MultiGridScene::TryEnterRoundEndAndStartToken() {
     if (hasSolver == 0) {
         return FALSE;
     }
-    if (GetParticipantByte(gOwnParticipantIndex, mSolvedByte.mUnk_04)) {
+    if (GetParticipantByte(gOwnParticipantIndex, mSolvedByte.mReservedByteIndex)) {
         mIsSolvedByLocalPlayer = TRUE;
         mStateCounter = 16;
     } else {
@@ -1367,7 +1367,7 @@ void MultiGridScene::StopCountdownWhenAnySolved() {
     }
     s32 solvedCount = 0;
     for (s32 playerIndex = 0; playerIndex < 4; playerIndex++) {
-        if (GetParticipantByte(playerIndex, mSolvedByte.mUnk_04)) {
+        if (GetParticipantByte(playerIndex, mSolvedByte.mReservedByteIndex)) {
             solvedCount++;
         }
     }
@@ -1381,11 +1381,11 @@ void MultiGridScene::ClearCellOwnersByReleaseByte() {
         s32 releasedCount = 0;
         if (mCellOwnerNumbers[cell] != 0) {
             for (s32 playerIndex = 0; playerIndex < 4; playerIndex++) {
-                if (GetParticipantByte(playerIndex, mReleaseByte.mUnk_04) &&
+                if (GetParticipantByte(playerIndex, mReleaseByte.mReservedByteIndex) &&
                     playerIndex + 1 == mCellOwnerNumbers[cell]) {
                     mPenMarkers.HideMarkers(playerIndex);
                     if (playerIndex == gOwnParticipantIndex) {
-                        SetByte(mReleaseByte.mUnk_04, 0);
+                        SetByte(mReleaseByte.mReservedByteIndex, 0);
                     }
                     releasedCount++;
                 }
@@ -1399,7 +1399,7 @@ void MultiGridScene::ClearCellOwnersByReleaseByte() {
 
 void MultiGridScene::StartSinkingTokensByPenaltyByte() {
     for (s32 playerIndex = 0; playerIndex < 4; playerIndex++) {
-        if (GetParticipantByte(playerIndex, mPenaltyByte.mUnk_04)) {
+        if (GetParticipantByte(playerIndex, mPenaltyByte.mReservedByteIndex)) {
             PlaneVector tokenStart(mPenMarkers.mMarkers[playerIndex].mPosX << 12,
                                    mPenMarkers.mMarkers[playerIndex].mPosY << 12);
             func_ov129_020f9c68_inline(PTR_AT(LivePool, this, 0x4a0), &tokenStart, playerIndex);

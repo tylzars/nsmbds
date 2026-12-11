@@ -36,7 +36,7 @@ s32 RectLift::TryInitOnCreate() {
     if (Lift::TryInitOnCreate() == 0) {
         return FALSE;
     }
-    SetupFromTable(&gRectLiftStopTable, mUnk_534);
+    SetupFromTable(&gRectLiftStopTable, mStopLines);
     return TRUE;
 }
 

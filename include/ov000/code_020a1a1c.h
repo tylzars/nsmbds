@@ -6,7 +6,7 @@ class SlotPlayer;
 
 struct ScaleLevelParams {
     /* 00 */ s32 mZoomTarget;
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mScrollPerFrame;
     /* 08 */ u8 mFirstBannerY;
     /* 09 */ u8 mSecondBannerY;
     /* 0a */ u8 pad_0a[2];

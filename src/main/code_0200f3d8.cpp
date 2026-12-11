@@ -162,7 +162,7 @@ u32 ExchangeAndReadParticipantRecords(u8 payloadCode) {
                     break;
                 case SHARED_RECORD_PAYLOAD_CODE_PARTICIPANT_INFO: {
                     ParticipantInfo *info = &gParticipantInfos[j];
-                    info->mUnk_00 = record->mUnk_08;
+                    info->mFavoriteColorAndParticipantIndex = record->mUnk_08;
                     info->mNickNameLength = record->mNickNameLength;
                     info->mNickName = record->mNickName;
                     MI_CpuCopy8(record->mMacAddress, gParticipantInfos[j].mMacAddress,
@@ -374,8 +374,10 @@ void WriteParticipantInfo(ParticipantInfo *participantInfo) {
     OwnerInfo ownerInfo;
 
     OS_GetOwnerInfo(&ownerInfo);
-    participantInfo->mUnk_00 = (participantInfo->mUnk_00 & ~0xf) | (ownerInfo.mFavoriteColor & 0xf);
-    participantInfo->mUnk_00 = (participantInfo->mUnk_00 & ~0xf0) | ((gOwnParticipantIndex & 0xf) << 4);
+    participantInfo->mFavoriteColorAndParticipantIndex =
+        (participantInfo->mFavoriteColorAndParticipantIndex & ~0xf) | (ownerInfo.mFavoriteColor & 0xf);
+    participantInfo->mFavoriteColorAndParticipantIndex =
+        (participantInfo->mFavoriteColorAndParticipantIndex & ~0xf0) | ((gOwnParticipantIndex & 0xf) << 4);
     participantInfo->mNickNameLength = ownerInfo.mNickNameLength;
     MI_CpuCopy8(ownerInfo.mNickName, &participantInfo->mNickName, 20);
 }

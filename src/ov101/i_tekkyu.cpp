@@ -57,7 +57,7 @@ s32 ITekkyu::TryInitOnCreate() {
     mViewBoundsSize.mX = 0xb0;
     mViewBoundsSize.mY = 0xb0;
     u32 optionBits = mCreationParam;
-    mUnk_4d4 = data_ov101_0218742c[(optionBits >> 4) & 1];
+    mAngleZPerFrame = data_ov101_0218742c[(optionBits >> 4) & 1];
     mRotation.mAngleZ = gITekkyuAngleZTable[optionBits & 3];
     for (s32 i = 0; i < 2; i++) {
         mUnk_4ac[i].z = mPos.z;
@@ -124,7 +124,7 @@ BOOL ITekkyu::AdvanceRotationState(s32 funcArgument) {
                 break;
 
             default:
-                mRotation.mAngleZ = mRotation.mAngleZ + mUnk_4d4;
+                mRotation.mAngleZ = mRotation.mAngleZ + mAngleZPerFrame;
                 UpdateColliderAndPointsFromAngle();
                 break;
         }

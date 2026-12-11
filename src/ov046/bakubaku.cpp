@@ -116,24 +116,24 @@ void Bakubaku::ReactToProjectile() {
 }
 
 void Bakubaku::AdvanceSlotMoveEntry(s32 entryIndex) {
-    if (mUnk_5ca[entryIndex] != 0) {
-        mUnk_5ca[entryIndex]--;
+    if (mMoveEntryTimer[entryIndex] != 0) {
+        mMoveEntryTimer[entryIndex]--;
     }
-    if (mUnk_5ca[entryIndex] != 0) {
-        SlotPlayer *slotObject = GetObjectBySlot(mUnk_5d6[entryIndex]);
-        slotObject->mMoveSpeed = mUnk_59c[entryIndex].mX;
-        slotObject->mVelocity.y = slotObject->mVelocity.y + mUnk_59c[entryIndex].mY;
+    if (mMoveEntryTimer[entryIndex] != 0) {
+        SlotPlayer *slotObject = GetObjectBySlot(mMoveEntrySlot[entryIndex]);
+        slotObject->mMoveSpeed = mMoveEntrySpeedAndVelocityY[entryIndex].mX;
+        slotObject->mVelocity.y = slotObject->mVelocity.y + mMoveEntrySpeedAndVelocityY[entryIndex].mY;
         return;
     }
-    mUnk_5d6[entryIndex] = -1;
-    mUnk_5ca[entryIndex] = 0;
+    mMoveEntrySlot[entryIndex] = -1;
+    mMoveEntryTimer[entryIndex] = 0;
 }
 
 void Bakubaku::AdvanceSlotMoveEntries() {
-    if (mUnk_5d6[0] >= 0) {
+    if (mMoveEntrySlot[0] >= 0) {
         AdvanceSlotMoveEntry(0);
     }
-    if (mUnk_5d6[1] >= 0) {
+    if (mMoveEntrySlot[1] >= 0) {
         AdvanceSlotMoveEntry(1);
     }
 }
@@ -598,10 +598,10 @@ BOOL Bakubaku::TryInitOnCreate() {
     mAlpha = 0xff;
     mIsFogEnabled = 0;
     mUnk_49c = -1;
-    mUnk_5d6[0] = -1;
-    mUnk_5d6[1] = -1;
-    mUnk_5ca[0] = 0;
-    mUnk_5ca[1] = 0;
+    mMoveEntrySlot[0] = -1;
+    mMoveEntrySlot[1] = -1;
+    mMoveEntryTimer[0] = 0;
+    mMoveEntryTimer[1] = 0;
     mIsPlayerAtNode = 0;
     mFirstTimer = 0;
     mVelocity.x = gBakubakuVelocityXByFacing[mFacing];

@@ -37,7 +37,7 @@ s32 TriLift::TryInitOnCreate() {
     if (Lift::TryInitOnCreate() == 0) {
         return FALSE;
     }
-    SetupFromTable(&gTriLiftStopTable, mUnk_534);
+    SetupFromTable(&gTriLiftStopTable, mStopLines);
     return TRUE;
 }
 

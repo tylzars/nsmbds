@@ -356,7 +356,7 @@ void MultiRoamerTrapScene::ResetRoundState() {
     mFirstTrappedIndex = 0xff;
     mIsDrawingStopped = 0;
     mIsRankMessageShown = 0;
-    SetByte(mUnk_290.mUnk_04, 0);
+    SetByte(mUnk_290.mReservedByteIndex, 0);
     SetFourBytes(mTrappedMasks.mReservedByteIndex, 0);
     ClearCountdown();
     mPenMarkers.ClearPositionsAndFlagsWrapper();

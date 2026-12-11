@@ -17,11 +17,11 @@ u32 TileContact::ProbeTopTilePoint(const TileBoundsRecord *bounds, u32 requestFl
     result = ProbeTopTile(bounds->mFirst, bounds->mSecond, requestFlags) & ~0x80000000;
     gLastTileBlockRow = 0xffff;
     gLastTileBlockColumn = 0xffff;
-    pending.mUnk_08 = 0;
+    pending.mStrikeTileBits = 0;
     result |= ProbeTopBumpTile(bounds->mFirst, bounds->mSecond, requestFlags, &pending);
-    if (pending.mUnk_08 != 0 && (pending.mUnk_08 & 0x40000)) {
-        ResolveTileStrike(pending.mUnk_00, pending.mUnk_04, pending.mUnk_08 & 0xc3f, 0, 3, 0, mOwnerSlot,
-                          GetOwnerGroup());
+    if (pending.mStrikeTileBits != 0 && (pending.mStrikeTileBits & 0x40000)) {
+        ResolveTileStrike(pending.mStrikePosX, pending.mStrikePosY, pending.mStrikeTileBits & 0xc3f, 0, 3, 0,
+                          mOwnerSlot, GetOwnerGroup());
     }
     return result;
 }
@@ -59,7 +59,7 @@ u32 TileContact::ProbeTopTileSpan(const TileBoundsRecord *bounds, u32 requestFla
         spanEnd += 0x1000;
         result &= ~0x80000000;
     }
-    pending.mUnk_08 = 0;
+    pending.mStrikeTileBits = 0;
     if (d < spanEnd) {
         do {
             result |= ProbeTopBumpTile(d, f, requestFlags, &pending);
@@ -67,9 +67,9 @@ u32 TileContact::ProbeTopTileSpan(const TileBoundsRecord *bounds, u32 requestFla
         } while (d < spanEnd);
     }
     result |= ProbeTopBumpTile(spanEnd, f, requestFlags, &pending);
-    if (pending.mUnk_08 != 0 && pending.mUnk_08 & 0x40000) {
-        ResolveTileStrike(pending.mUnk_00, pending.mUnk_04, pending.mUnk_08 & 0xc3f, 0, 3, 0, mOwnerSlot,
-                          GetOwnerGroup());
+    if (pending.mStrikeTileBits != 0 && pending.mStrikeTileBits & 0x40000) {
+        ResolveTileStrike(pending.mStrikePosX, pending.mStrikePosY, pending.mStrikeTileBits & 0xc3f, 0, 3, 0,
+                          mOwnerSlot, GetOwnerGroup());
     }
     return result;
 }
@@ -268,12 +268,12 @@ u32 TileContact::ProbeTopBumpTile(s32 offsetX, s32 offsetY, u32 requestFlags, Ti
             }
         }
     }
-    if (pending != NULL && pending->mUnk_08 != 0) {
-        if (pending->mUnk_08 & 0x40000) {
-            ResolveTileStrike(pending->mUnk_00, pending->mUnk_04, pending->mUnk_08 & 0xc3f, 0, 3, 0, mOwnerSlot,
-                              GetOwnerGroup());
+    if (pending != NULL && pending->mStrikeTileBits != 0) {
+        if (pending->mStrikeTileBits & 0x40000) {
+            ResolveTileStrike(pending->mStrikePosX, pending->mStrikePosY, pending->mStrikeTileBits & 0xc3f, 0, 3, 0,
+                              mOwnerSlot, GetOwnerGroup());
         }
-        pending->mUnk_08 = 0;
+        pending->mStrikeTileBits = 0;
     }
     return result;
 }

@@ -8,7 +8,7 @@ public:
     ReservedByte();
     virtual ~ReservedByte();
 
-    /* 0x04 */ s32 mUnk_04;
+    /* 0x04 */ s32 mReservedByteIndex;
 };
 
 extern u16 gExchangeHandlerMask;

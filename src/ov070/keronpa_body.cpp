@@ -70,7 +70,7 @@ s32 KeronpaBody::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mUnk_4a4 = 0x3000;
+    mSpeedScale = 0x3000;
     SetVelocityFactorsFromAngle(0);
     mVelocity.x = 0;
     mVelocity.y = 0;
@@ -81,7 +81,7 @@ s32 KeronpaBody::TryInitOnCreate() {
     mVerticalAcceleration = 0;
     mCollider.SetupCollider(this, &gKeronpaBodyColliderParams, 0);
     mCollider.AddToColliderList();
-    mUnk_4ac = 0;
+    mNsbtpFrames = 0;
     return TRUE;
 }
 
@@ -89,20 +89,20 @@ BOOL KeronpaBody::AdvanceNormalState() {
     if (RequestEndIfOutOfBounds(0) != 0) {
         return TRUE;
     }
-    s32 velocityScale = mUnk_4a4 - 0x200;
+    s32 velocityScale = mSpeedScale - 0x200;
     if (velocityScale < 0x1000) {
         velocityScale = 0x1000;
     }
-    mUnk_4a4 = velocityScale;
-    s32 newVelocityX = MUL_FIXED12_ROUNDED(velocityScale, mUnk_4a8);
-    s32 newVelocityY = MUL_FIXED12_ROUNDED(velocityScale, mUnk_4aa);
+    mSpeedScale = velocityScale;
+    s32 newVelocityX = MUL_FIXED12_ROUNDED(velocityScale, mVelocityFactorX);
+    s32 newVelocityY = MUL_FIXED12_ROUNDED(velocityScale, mVelocityFactorY);
     mVelocity.x = newVelocityX;
     mVelocity.y = newVelocityY;
     mTargetVelocity.x = newVelocityX;
     mTargetVelocity.y = newVelocityY;
     AdvancePosByVelocity();
-    mUnk_4ac = mUnk_4ac + 1;
-    *mKeronpaBodyNsbtp.mAnimationObject = (mUnk_4ac & 7) << 12;
+    mNsbtpFrames = mNsbtpFrames + 1;
+    *mKeronpaBodyNsbtp.mAnimationObject = (mNsbtpFrames & 7) << 12;
     return TRUE;
 }
 
@@ -115,8 +115,8 @@ s32 KeronpaBody::DrawObject() {
 
 void KeronpaBody::SetVelocityFactorsFromAngle(s32 angle) {
     s32 pairIndex = angle >> 4;
-    mUnk_4a8 = data_02080304[pairIndex * 2 + 1];
-    mUnk_4aa = data_02080304[pairIndex * 2];
+    mVelocityFactorX = data_02080304[pairIndex * 2 + 1];
+    mVelocityFactorY = data_02080304[pairIndex * 2];
 }
 
 void KeronpaBody::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {

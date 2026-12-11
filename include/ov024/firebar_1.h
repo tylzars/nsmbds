@@ -34,8 +34,8 @@ public:
     /* 3f4 */ ModelRender mFirebar1Nsbmd;
     /* 484 */ AnimationHolder mFirebar1Nsbtp;
     /* 4b0 */ Firebar1Fn *mCurrentFuncEntry;
-    /* 4b4 */ Collider mUnk_4b4[32];
-    /* 1ab4 */ Vector mUnk_1ab4[32];
+    /* 4b4 */ Collider mSegmentColliders[32];
+    /* 1ab4 */ Vector mSegmentOffsets[32];
     /* 1cb4 */ u8 pad_1cb4[4];
     /* 1cb8 */ u16 mBarAngle;
     /* 1cba */ u16 mBarSegmentCount;

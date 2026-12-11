@@ -134,7 +134,7 @@ public:
     /* 4a4 */ ITekkyuFn mPrevFunc;
     /* 4ac */ Vector mUnk_4ac[2];
     /* 4cc */ u8 pad_4cc[8];
-    /* 4d4 */ s16 mUnk_4d4;
+    /* 4d4 */ s16 mAngleZPerFrame;
     /* 4d6 */ s8 mCurrentFuncStep;
     /* 4d7 */ u8 pad_4d7;
 };

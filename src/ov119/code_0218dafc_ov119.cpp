@@ -40,7 +40,7 @@ BOOL PathWiggler::TryCreateModelsOrLocateTexture() {
     mTHanachanNsbtp.StartAnimation(0, 0x40000000, 0x800, 0);
     mWaitTimer = 0;
     for (i = 0; i < 4; i++) {
-        if (mUnk_4e8[i].InitModelRenderObject(FindSlotFileData(gSegmentModelFileIds[i + 1]), 0, 0) == 0) {
+        if (mSegmentModels[i].InitModelRenderObject(FindSlotFileData(gSegmentModelFileIds[i + 1]), 0, 0) == 0) {
             return FALSE;
         }
     }
@@ -48,7 +48,7 @@ BOOL PathWiggler::TryCreateModelsOrLocateTexture() {
 }
 
 s32 PathWiggler::GetNegatedY(s32 x) {
-    return -mUnk_3f4.mPoints->mY << 12;
+    return -mPathFollower.mPoints->mY << 12;
 }
 
 s32 PathWiggler::TryInitOnCreate() {
@@ -57,10 +57,10 @@ s32 PathWiggler::TryInitOnCreate() {
     if (TryCreateFittedHeap(0xa0, gProcessHeap) == 0) {
         return FALSE;
     }
-    mUnk_3f4.TryStartOnPath(mCreationParam & 0xf, &mUnk_424, &mVelocity, &mMoveSpeed, 0, 0);
-    mPos.x = mUnk_424.x;
-    mPos.y = mUnk_424.y;
-    mPos.z = mUnk_424.z;
+    mPathFollower.TryStartOnPath(mCreationParam & 0xf, &mPathPos, &mVelocity, &mMoveSpeed, 0, 0);
+    mPos.x = mPathPos.x;
+    mPos.y = mPathPos.y;
+    mPos.z = mPathPos.z;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -71,9 +71,9 @@ s32 PathWiggler::TryInitOnCreate() {
     mSecondTimer = 0;
     mHistoryIndex = 0;
     gTileMapView->StoreScrollLimit(((gViewLeft[0] + gViewWidth[0]) << 4) >> 16, 0);
-    if ((u16) (mUnk_3f4.mPointBits & 0x100)) {
+    if ((u16) (mPathFollower.mPointBits & 0x100)) {
         mUnk_43e = 1;
-    } else if ((u16) (mUnk_3f4.mPointBits & 0x200)) {
+    } else if ((u16) (mPathFollower.mPointBits & 0x200)) {
         mUnk_43e = 2;
     } else {
         mUnk_43e = 0;

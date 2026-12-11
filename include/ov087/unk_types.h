@@ -42,10 +42,10 @@ public:
     virtual BOOL AdvanceNormalState();
 
     /* 3f4 */ ModelRender mWMarutaNsbmd;
-    /* 484 */ AngleLine mUnk_484;
-    /* 4f4 */ s16 mUnk_4f4;
+    /* 484 */ AngleLine mRiderLine;
+    /* 4f4 */ s16 mSpeedSum;
     /* 4f6 */ u8 pad_4f6[2];
-    /* 4f8 */ u8 mUnk_4f8;
+    /* 4f8 */ u8 mWasRidden;
     /* 4f9 */ u8 pad_4f9[3];
 };
 

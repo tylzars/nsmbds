@@ -45,7 +45,7 @@ void BalanceA::AdvanceCurrentFunc(s32 funcArgument) {
 
 void BalanceA::UpdateTiltSpeed() {
     s32 tiltSpeedDelta = 0;
-    LineAttachment *riderAttachment = mUnk_48c.mFirstRider;
+    LineAttachment *riderAttachment = mRiderLine.mFirstRider;
     while (riderAttachment != NULL) {
         ReactiveObject *riderObject = riderAttachment->mOwner;
         LineAttachment *nextRiderAttachment = riderAttachment->mNextObject;
@@ -83,12 +83,12 @@ BOOL BalanceA::AdvanceTiltState(s32 funcArgument) {
         }
         mRotation.mAngleZ = mTiltAngle;
         UpdateTiltSpeed();
-        s32 previousTiltAngle = mUnk_502;
+        s32 previousTiltAngle = mPrevTiltAngle;
         s32 currentTiltAngle = mTiltAngle;
         if ((previousTiltAngle >= 0 && currentTiltAngle < 0) || (previousTiltAngle <= 0 && currentTiltAngle > 0)) {
             StartSoundId(SE_OBJ_UKISHIMA_S, &mPos);
         }
-        mUnk_502 = mTiltAngle;
+        mPrevTiltAngle = mTiltAngle;
     }
     return TRUE;
 }
@@ -119,18 +119,18 @@ s32 BalanceA::TryInitOnCreate() {
     mPos.z = 0;
     mTiltSpeed = 0;
     mTiltAngle = 0;
-    mUnk_502 = mTiltAngle;
+    mPrevTiltAngle = mTiltAngle;
     mCurrentFunc = 0;
     SetCurrentFunc(&BalanceA::AdvanceTiltState, 0);
-    mUnk_48c.SetupFromArgs(this, 0, 0, 0x26000, 0x24000, -0x24000, 0, 0, NULL);
-    mUnk_48c.AddToList();
+    mRiderLine.SetupFromArgs(this, 0, 0, 0x26000, 0x24000, -0x24000, 0, 0, NULL);
+    mRiderLine.AddToList();
     return 1;
 }
 
 BOOL BalanceA::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    mUnk_48c.mAngle = mTiltAngle;
-    mUnk_48c.RefreshPointsFromOwner();
+    mRiderLine.mAngle = mTiltAngle;
+    mRiderLine.RefreshPointsFromOwner();
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
@@ -144,6 +144,6 @@ s32 BalanceA::DrawObject() {
 }
 
 s32 BalanceA::Release() {
-    mUnk_48c.RemoveFromList();
+    mRiderLine.RemoveFromList();
     return 1;
 }

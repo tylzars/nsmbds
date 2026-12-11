@@ -430,12 +430,12 @@ BOOL TrySendExchangeMessage(u32 handlerIndex, u32 bufferSize, u8 *dataPtr) {
 }
 
 ReservedByte::ReservedByte() {
-    mUnk_04 = ReserveBytes(1);
-    SetByte(mUnk_04, 0);
+    mReservedByteIndex = ReserveBytes(1);
+    SetByte(mReservedByteIndex, 0);
 }
 
 ReservedByte::~ReservedByte() {
-    ClearReservedBytes(mUnk_04, 1);
+    ClearReservedBytes(mReservedByteIndex, 1);
 }
 
 ReservedFourBytes::ReservedFourBytes() {

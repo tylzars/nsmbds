@@ -1190,7 +1190,7 @@ void DrawGlyphs(void) {
         do {
             gGlyphOamSource.mUnk_04h = gGlyphOamSource.mUnk_04h & ~0x3ff | (u16) gGlyphTileIndices[glyphIndex] & 0x3ff;
             level = (*reachTimer >> 2) + *glyphLevel;
-            levelOffset = glyphLine->mUnk_03;
+            levelOffset = glyphLine->mLevelOffset;
             if (level >= 7) {
                 level = 7;
             }
@@ -1280,7 +1280,7 @@ void StartGroupLines(s32 groupIndex) {
         lineCount++;
         if (line->mLineState == 0) {
             line->mHomeY = gLineEntries[entryIndex].mHomeY;
-            line->mUnk_03 = gLineEntries[entryIndex].mUnk_06;
+            line->mLevelOffset = gLineEntries[entryIndex].mLevelOffset;
             line->mFirstGlyphIndex = gGlyphCount;
             AddLineGlyphs(line->mHomeY, gLineEntries[entryIndex].mTextBytes, 0);
             line->mLastGlyphIndex = gGlyphCount - 1;

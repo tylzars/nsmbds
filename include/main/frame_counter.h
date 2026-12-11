@@ -5,8 +5,8 @@
 #include "main/code_020a0edc.h"
 
 struct CourseFileTableEntry {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
+    /* 00 */ u32 mTableOffset;
+    /* 04 */ u32 mTableSize;
 };
 
 class UnkStruct_0201ff20 : public WorldObject {

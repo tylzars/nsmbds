@@ -4,7 +4,7 @@
 #include "code_02057ec0.h"
 
 struct AnimationResource : NNSG3dResAnmHeader {
-    /* 04 */ u16 mUnk_04;
+    /* 04 */ u16 mFrameCount;
 };
 
 class FrameCounter {

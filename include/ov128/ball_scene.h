@@ -162,7 +162,7 @@ public:
     /* 5c50 */ Vector mUnk_5c50;
     /* 5c60 */ Quaternion mOrientation;
     /* 5c70 */ s32 mRadius;
-    /* 5c74 */ ModelFile mUnk_5c74;
+    /* 5c74 */ ModelFile mSnowmanHeadModelFile;
     /* 5c7c */ ModelRenderDefaultScale mModel;
     /* 5d0c */ NNSG3dResFileHeader *mModelHeader;
     /* 5d10 */ u8 mPointContactNow[32];

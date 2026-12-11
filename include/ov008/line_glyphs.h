@@ -14,7 +14,7 @@ typedef struct LineEntry {
     /* 00 */ u8 *mTextBytes;
     /* 04 */ u8 mGroupIndex;
     /* 05 */ u8 mHomeY;
-    /* 06 */ u8 mUnk_06;
+    /* 06 */ u8 mLevelOffset;
     /* 07 */ u8 mIsKept;
 } LineEntry;
 

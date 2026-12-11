@@ -123,7 +123,7 @@ BOOL MultiSceneStateMachine::DoAllPlayersHaveFlag() {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (gParticipantFlags[i] & 2) {
-            if ((GetParticipantByte(i, mReservedByte.mUnk_04) & 64) == 0) {
+            if ((GetParticipantByte(i, mReservedByte.mReservedByteIndex) & 64) == 0) {
                 return FALSE;
             }
         }
@@ -132,11 +132,11 @@ BOOL MultiSceneStateMachine::DoAllPlayersHaveFlag() {
 }
 
 void MultiSceneStateMachine::SetReservedByte(s8 value) {
-    SetByte(mReservedByte.mUnk_04, (u8) value);
+    SetByte(mReservedByte.mReservedByteIndex, (u8) value);
 }
 
 void MultiSceneStateMachine::ClearReservedByte() {
-    SetByte(mReservedByte.mUnk_04, 0);
+    SetByte(mReservedByte.mReservedByteIndex, 0);
 }
 
 void MultiSceneStateMachine::EnterFadeInThenFinish() {
@@ -299,7 +299,7 @@ void MultiSceneStateMachine::EnterKindWithSoundThenStoreBytes() {
     OpenButton(12, gTimerKindX, gTimerKindY, gKindLayer, -1, 0);
     gSeqStartedLatch = 1;
     StartJingle(24);
-    SetByte(mReservedByte.mUnk_04, 67);
+    SetByte(mReservedByte.mReservedByteIndex, 67);
     mHandlerFunc = &MultiSceneStateMachine::AdvanceStoreBytesThenFinish;
 }
 
@@ -332,14 +332,14 @@ void MultiSceneStateMachine::func_ov129_020babf4() {
     playerMask = 0;
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
         if (gParticipantFlags[playerIndex] & 2) {
-            if (GetParticipantByte(playerIndex, mReservedByte.mUnk_04) == 64) {
+            if (GetParticipantByte(playerIndex, mReservedByte.mReservedByteIndex) == 64) {
                 playerMask |= 1 << playerIndex;
             }
         }
     }
     mTimer = 6;
     gShownPlayerMask = playerMask;
-    if (GetParticipantByte(gOwnParticipantIndex, mReservedByte.mUnk_04) == 64) {
+    if (GetParticipantByte(gOwnParticipantIndex, mReservedByte.mReservedByteIndex) == 64) {
         gSeqStartedLatch = 1;
         StartJingle(23);
         OpenButton(9, gFirstKindX, gFirstKindY, 0, -1, 15);
@@ -361,14 +361,14 @@ void MultiSceneStateMachine::AdvanceMaskSoundAndKindsByOwnByte() {
     playerMask = 0;
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
         if (gParticipantFlags[playerIndex] & 2) {
-            if (GetParticipantByte(playerIndex, mReservedByte.mUnk_04) == 64) {
+            if (GetParticipantByte(playerIndex, mReservedByte.mReservedByteIndex) == 64) {
                 playerMask |= 1 << playerIndex;
             }
         }
     }
     mTimer = 6;
     gShownPlayerMask = playerMask;
-    if (GetParticipantByte(gOwnParticipantIndex, mReservedByte.mUnk_04) == 64) {
+    if (GetParticipantByte(gOwnParticipantIndex, mReservedByte.mReservedByteIndex) == 64) {
         gSeqStartedLatch = 1;
         StartJingle(23);
         OpenButton(9, gFirstKindX, gFirstKindY, 0, -1, 15);
@@ -390,14 +390,14 @@ void MultiSceneStateMachine::AdvanceMaskSoundByOwnByteThenKind() {
     playerMask = 0;
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
         if (gParticipantFlags[playerIndex] & 2) {
-            if (GetParticipantByte(playerIndex, mReservedByte.mUnk_04) == 64) {
+            if (GetParticipantByte(playerIndex, mReservedByte.mReservedByteIndex) == 64) {
                 playerMask |= 1 << playerIndex;
             }
         }
     }
     mTimer = 6;
     gShownPlayerMask = playerMask;
-    if (GetParticipantByte(gOwnParticipantIndex, mReservedByte.mUnk_04) == 64) {
+    if (GetParticipantByte(gOwnParticipantIndex, mReservedByte.mReservedByteIndex) == 64) {
         gSeqStartedLatch = 1;
         StartJingle(23);
     } else {
@@ -425,7 +425,7 @@ void MultiSceneStateMachine::AdvanceMaskKindThenSoundByOwnByte() {
     playerMask = 0;
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
         if (gParticipantFlags[playerIndex] & 2) {
-            if (GetParticipantByte(playerIndex, mReservedByte.mUnk_04) == 64) {
+            if (GetParticipantByte(playerIndex, mReservedByte.mReservedByteIndex) == 64) {
                 playerMask |= 1 << playerIndex;
             }
         }
@@ -433,7 +433,7 @@ void MultiSceneStateMachine::AdvanceMaskKindThenSoundByOwnByte() {
     mTimer = 6;
     gShownPlayerMask = playerMask;
     OpenButton(TOUCH_BUTTON_KIND_PLAYER_ENTRIES, gThirdKindX, gThirdKindY, gKindLayer, -1, 0);
-    if (GetParticipantByte(gOwnParticipantIndex, mReservedByte.mUnk_04) == 64) {
+    if (GetParticipantByte(gOwnParticipantIndex, mReservedByte.mReservedByteIndex) == 64) {
         StartSound2(NCS_SE_MGM_CASINO_WIN);
     } else {
         StartSound2(NCS_SE_MGM_CASINO_BAD);
@@ -455,7 +455,7 @@ void MultiSceneStateMachine::AdvanceStoreBytesThenFinish() {
     if (DoAllPlayersHaveSyncBit() != 0) {
         for (i = 0; i < 4; i++) {
             if (gParticipantFlags[i] & 2) {
-                StorePlayerRankOrLast(i, GetParticipantByte(i, mReservedByte.mUnk_04) & ~64);
+                StorePlayerRankOrLast(i, GetParticipantByte(i, mReservedByte.mReservedByteIndex) & ~64);
             }
         }
         liveScene->func_v29();
@@ -493,7 +493,7 @@ void MultiSceneStateMachine::AdvanceStoreBytesThenFinish() {
     }
     for (i = 0; i < 4; i++) {
         if (gParticipantFlags[i] & 2) {
-            StorePlayerRankOrLast(i, GetParticipantByte(i, mReservedByte.mUnk_04) & ~64);
+            StorePlayerRankOrLast(i, GetParticipantByte(i, mReservedByte.mReservedByteIndex) & ~64);
         }
     }
     liveScene->func_v29();

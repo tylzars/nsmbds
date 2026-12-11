@@ -11,9 +11,9 @@ class JumpStartParams;
 extern const u32 gSpinJumpSoundIds[];
 
 struct KnockBackStartParams {
-    KnockBackStartParams(s32 a, s32 b) : mUnk_00(a, b) {}
+    KnockBackStartParams(s32 a, s32 b) : mStartSpeed(a, b) {}
 
-    /* 00 */ PlaneVector mUnk_00;
+    /* 00 */ PlaneVector mStartSpeed;
     /* 0c */ s16 mVariant;
 };
 

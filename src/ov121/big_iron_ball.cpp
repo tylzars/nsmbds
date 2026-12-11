@@ -93,7 +93,7 @@ BOOL BigIronBall::AdvanceMoveAlongSlope() {
             if (mVelocity.x != 0) {
                 Vector emitterPos(mPos);
                 emitterPos.z = 0x200000;
-                mUnk_49c = KeepOrAddEmitterEntry(mUnk_49c, 0x83, emitterPos, NULL, NULL, NULL, NULL);
+                mEmitter131Handle = KeepOrAddEmitterEntry(mEmitter131Handle, 0x83, emitterPos, NULL, NULL, NULL, NULL);
             }
             if (mVelocity.y < -0x2000) {
                 mVelocity.y = -0x2000;

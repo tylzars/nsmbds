@@ -125,7 +125,7 @@ public:
     BOOL TryLocateBLiftTexture();
     BOOL TryLocateObjLiftBlockTexture();
 
-    /* 04 */ NNSG3dResTex *mUnk_04;
+    /* 04 */ NNSG3dResTex *mTextureResource;
 };
 
 class ModelRenderAnimationBlend : public ModelRender {

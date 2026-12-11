@@ -73,10 +73,10 @@ public:
 
     /* 3f4 */ BalanceAFn mCurrentFunc;
     /* 3fc */ ModelRender mBalanceANsbmd;
-    /* 48c */ AngleLine mUnk_48c;
+    /* 48c */ AngleLine mRiderLine;
     /* 4fc */ u8 pad_4fc[4];
     /* 500 */ s16 mTiltAngle;
-    /* 502 */ s16 mUnk_502;
+    /* 502 */ s16 mPrevTiltAngle;
     /* 504 */ s8 mCurrentFuncStep;
     /* 505 */ s8 mTiltSpeed;
     /* 506 */ u8 pad_506[2];
@@ -118,7 +118,7 @@ public:
     /* 4d0 */ u16 mImageSequenceIndex;
     /* 4d2 */ u16 mImageIndex;
     /* 4d4 */ u8 pad_4d4[2];
-    /* 4d6 */ u16 mUnk_4d6;
+    /* 4d6 */ u16 mOamFlags;
     /* 4d8 */ s8 mCurrentFuncStep;
     /* 4d9 */ u8 pad_4d9[3];
 };

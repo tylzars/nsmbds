@@ -9403,9 +9403,9 @@ BOOL SlotPlayer::AdvanceKnockBack(s32 recordArgument) {
             slotPlayer->mUnk_77c |= 2;
             if (record != NULL) {
                 slotPlayer->mUnk_b50 = record->mVariant;
-                slotPlayer->mMoveSpeed =
-                    gSideSigns[slotPlayer->mFacing] * (record->mUnk_00.mX * gKnockBackSpeedSigns[slotPlayer->mUnk_b50]);
-                slotPlayer->mVelocity.y = record->mUnk_00.mY;
+                slotPlayer->mMoveSpeed = gSideSigns[slotPlayer->mFacing] *
+                                         (record->mStartSpeed.mX * gKnockBackSpeedSigns[slotPlayer->mUnk_b50]);
+                slotPlayer->mVelocity.y = record->mStartSpeed.mY;
             } else {
                 slotPlayer->mUnk_b50 = 0;
                 slotPlayer->mMoveSpeed =

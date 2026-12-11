@@ -29,7 +29,7 @@ public:
     /* 494 */ s32 mColliderExtentX;
     /* 498 */ s32 mColliderExtentY;
     /* 49c */ s32 mPrevBits;
-    /* 4a0 */ u32 mUnk_4a0;
+    /* 4a0 */ u32 mEmitter201Handle;
     /* 4a4 */ s8 mIsDecayingVelocity;
     /* 4a5 */ s8 mCurrentFuncStep;
     /* 4a6 */ u16 mDrawOffsetY;
@@ -62,7 +62,7 @@ public:
     /* 490 */ s32 mColliderY;
     /* 494 */ s32 mColliderExtentX;
     /* 498 */ s32 mColliderExtentY;
-    /* 49c */ u32 mUnk_49c;
+    /* 49c */ u32 mEmitter131Handle;
     /* 4a0 */ s32 mPrevBits;
     /* 4a4 */ s8 mIsDecayingVelocity;
     /* 4a5 */ s8 mCurrentFuncStep;

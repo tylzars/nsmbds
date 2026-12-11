@@ -14,8 +14,8 @@ public:
     BOOL TryLocateNLiftLineTexture();
     void DrawQuadAtPosition(Vector *position, s32 scaleY, s32 angle);
 
-    /* 00 */ TextureHolder mUnk_00;
-    /* 08 */ TextureParams mUnk_08;
+    /* 00 */ TextureHolder mTexture;
+    /* 08 */ TextureParams mTextureParams;
 };
 
 class SPulley;
@@ -54,7 +54,7 @@ public:
     BOOL AdvanceHiddenState(s32 funcArgument);
 
     /* 3f4 */ ModelRender mSPulleyNsbmd;
-    /* 484 */ NLiftLineQuad mUnk_484;
+    /* 484 */ NLiftLineQuad mLiftLineQuad;
     /* 494 */ SPulleyVoidNoArgFn mDrawFunc;
     /* 49c */ SPulleyFn mCurrentFunc;
     /* 4a4 */ PlatformRef mPlatforms[2];

@@ -95,7 +95,7 @@ BOOL IronBall::AdvanceMoveAlongSlope() {
             if (mVelocity.x != 0) {
                 Vector emitterPos(mPos);
                 emitterPos.z = 0x200000;
-                mUnk_4a0 = KeepOrAddEmitterEntry(mUnk_4a0, 0xc9, emitterPos, NULL, NULL, NULL, NULL);
+                mEmitter201Handle = KeepOrAddEmitterEntry(mEmitter201Handle, 0xc9, emitterPos, NULL, NULL, NULL, NULL);
             }
             if (mVelocity.y < -0x2000) {
                 mVelocity.y = -0x2000;

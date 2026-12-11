@@ -391,7 +391,7 @@ void WriteOwnRecordAndExchangeBytes(void) {
     }
     gByteExchangeSeed++;
     WriteExchangeBytes();
-    gOwnParticipantRecord.mUnk_00 = gByteExchangeSeed;
+    gOwnParticipantRecord.mRandomSeed = gByteExchangeSeed;
     switch (gConnectionState) {
         case CONNECTION_STATE_PARTICIPANT_CONNECTION:
         case CONNECTION_STATE_PARENT_ENTRY:

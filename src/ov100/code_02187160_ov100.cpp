@@ -37,7 +37,7 @@ s32 SquareLift::TryInitOnCreate() {
     if (Lift::TryInitOnCreate() == 0) {
         return FALSE;
     }
-    SetupFromTable(&gSquareLiftStopTable, mUnk_534);
+    SetupFromTable(&gSquareLiftStopTable, mStopLines);
     return TRUE;
 }
 

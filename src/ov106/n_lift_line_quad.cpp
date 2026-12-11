@@ -11,7 +11,7 @@ void LoadNLiftLineNsbtx(void) {
 }
 
 BOOL NLiftLineQuad::TryLocateNLiftLineTexture() {
-    return mUnk_00.LocateTexture(FindSlotFileData(FILE_ENEMY_N_LIFT_LINE_NSBTX)) != 0;
+    return mTexture.LocateTexture(FindSlotFileData(FILE_ENEMY_N_LIFT_LINE_NSBTX)) != 0;
 }
 
 void NLiftLineQuad::DrawQuadAtPosition(Vector *position, s32 scaleY, s32 angle) {
@@ -28,7 +28,7 @@ void NLiftLineQuad::DrawQuadAtPosition(Vector *position, s32 scaleY, s32 angle) 
     SetDifAmbAndSpeEmi();
     reg_G3_POLYGON_ATTR = 0x1f00c0;
     ResetTextureMatrix();
-    SetTexImageParamAndPlttBase(&mUnk_08);
+    SetTexImageParamAndPlttBase(&mTextureParams);
     reg_G3_BEGIN_VTXS = 1;
     reg_G3_TEXCOORD = 0;
     reg_G3_VTX_16 = 0xffc0;

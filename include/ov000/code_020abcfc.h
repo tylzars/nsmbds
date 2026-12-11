@@ -67,9 +67,9 @@ struct Bounds {
 };
 
 struct Unk020abcfcF {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
+    /* 00 */ s32 mStrikePosX;
+    /* 04 */ s32 mStrikePosY;
+    /* 08 */ u32 mStrikeTileBits;
 };
 
 extern Bounds *gBoundsListHead;

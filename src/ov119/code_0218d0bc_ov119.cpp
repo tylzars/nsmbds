@@ -21,7 +21,7 @@ BOOL PathWiggler::AdvanceNormalState() {
     } else {
         gTileMapView->StoreScrollLimit(0, 0);
     }
-    if ((u16) (mUnk_3f4.mFlags & PATH_FOLLOWER_FLAG_STOPPED) == 0 && mSecondTimer == 0) {
+    if ((u16) (mPathFollower.mFlags & PATH_FOLLOWER_FLAG_STOPPED) == 0 && mSecondTimer == 0) {
         mWaveCount++;
         if (mWaveCount > 2) {
             mWaveCount = 0;
@@ -36,16 +36,16 @@ BOOL PathWiggler::AdvanceNormalState() {
         mSecondTimer = gWaveTimerStart[mWaveKind];
         mWaveAnglePerFrame = gWaveAnglePerFrame[mWaveKind];
     }
-    if (mUnk_3f4.AdvanceAlongPath(NULL)) {
-        if ((u16) (mUnk_3f4.mPointBits & 0x400)) {
+    if (mPathFollower.AdvanceAlongPath(NULL)) {
+        if ((u16) (mPathFollower.mPointBits & 0x400)) {
             mUnk_43e = 3;
         } else {
             mUnk_43e = 0;
         }
     }
-    mPos.x = mUnk_424.x;
-    mPos.y = mUnk_424.y;
-    mPos.z = mUnk_424.z;
+    mPos.x = mPathPos.x;
+    mPos.y = mPathPos.y;
+    mPos.z = mPathPos.z;
     mWaveAngle += mWaveAnglePerFrame;
     if (mWaveAngle < 0) {
         mWaveAngle = 0;
@@ -72,7 +72,7 @@ BOOL PathWiggler::AdvanceNormalState() {
             mSegmentPos[i].y = GetNegatedY(mSegmentPos[i].x) + (mHeightHistory[historyIndexForSegment] << 12);
         } else {
             mSegmentPos[i].x = mPos.x;
-            mSegmentPos[i].y = mUnk_424.y + (mHeightHistory[historyIndexForSegment] << 12);
+            mSegmentPos[i].y = mPathPos.y + (mHeightHistory[historyIndexForSegment] << 12);
         }
         if (mSegmentWaveCount[i] & 0x10) {
             mSegmentPos[i].y += 0x800;

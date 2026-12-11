@@ -28,7 +28,7 @@ typedef struct GlyphLine {
     /* 00 */ u8 mFirstGlyphIndex;
     /* 01 */ u8 mLastGlyphIndex;
     /* 02 */ u8 mHomeY;
-    /* 03 */ u8 mUnk_03;
+    /* 03 */ u8 mLevelOffset;
     /* 04 */ u8 mLineState;
     /* 05 */ u8 pad_05[3];
     /* 08 */ s32 mWaveFrames;

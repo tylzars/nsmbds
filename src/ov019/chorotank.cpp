@@ -878,9 +878,9 @@ void Chorotank::UpdateTires() {
         }
         return;
     }
-    mTireOffsets[0].mUnk_04 += MUL_FIXED12_ROUNDED(data_02080304[(mTireOffsetAngle >> 4) * 2], 0x800);
-    mTireOffsets[1].mUnk_04 += MUL_FIXED12_ROUNDED(data_02080304[((u16) (mTireOffsetAngle + 0x2000) >> 4) * 2], 0x800);
-    mTireOffsets[2].mUnk_04 += MUL_FIXED12_ROUNDED(data_02080304[((u16) (mTireOffsetAngle + 0x4000) >> 4) * 2], 0x800);
+    mTireOffsets[0].mY += MUL_FIXED12_ROUNDED(data_02080304[(mTireOffsetAngle >> 4) * 2], 0x800);
+    mTireOffsets[1].mY += MUL_FIXED12_ROUNDED(data_02080304[((u16) (mTireOffsetAngle + 0x2000) >> 4) * 2], 0x800);
+    mTireOffsets[2].mY += MUL_FIXED12_ROUNDED(data_02080304[((u16) (mTireOffsetAngle + 0x4000) >> 4) * 2], 0x800);
     mTireOffsetAngle -= 0x2000;
     mTireRotations[0].mAngleX += mVelocity.x >> 1;
     mTireRotations[1].mAngleX += mVelocity.x >> 1;
@@ -1889,9 +1889,9 @@ s32 Chorotank::DrawObject() {
 }
 
 void SetJointTranslation(NNSG3dJntAnmResult *jointResult, ChorotankTireOffset *tireOffset) {
-    jointResult->mTrans.x = tireOffset->mUnk_00;
-    jointResult->mTrans.y = tireOffset->mUnk_04;
-    jointResult->mTrans.z = tireOffset->mUnk_08;
+    jointResult->mTrans.x = tireOffset->mX;
+    jointResult->mTrans.y = tireOffset->mY;
+    jointResult->mTrans.z = tireOffset->mZ;
 }
 
 void ConcatJointRotation(NNSG3dJntAnmResult *jointResult, Rotation *rotation) {

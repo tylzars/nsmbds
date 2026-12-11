@@ -202,7 +202,7 @@ BOOL SurfaceRebounder::AdvanceReboundState() {
         if (IsEndPosAtOffset(0) != 0) {
             isAtEndPos = 1;
         }
-        mUnk_4d6 = data_ov048_02148700[isAtEndPos];
+        mOamFlags = data_ov048_02148700[isAtEndPos];
         AddRippleAndEmitterOnCrossing();
     }
     return TRUE;
@@ -224,7 +224,7 @@ s32 SurfaceRebounder::TryInitOnCreate() {
     mCenterOffset.x = 0;
     mCenterOffset.y = 0x8000;
     mCenterOffset.z = 0;
-    mUnk_4d6 = 0;
+    mOamFlags = 0;
     for (u8 i = 0; i < 8; i++) {
         mTrailIsActive[i] = 0;
     }
@@ -245,7 +245,7 @@ BOOL SurfaceRebounder::AdvanceNormalState() {
 }
 
 s32 SurfaceRebounder::DrawObject() {
-    u16 oamFlags = mUnk_4d6;
+    u16 oamFlags = mOamFlags;
     if (mReflectTimer != 0 && oamFlags == 0) {
         oamFlags = oamFlags + 16;
     }

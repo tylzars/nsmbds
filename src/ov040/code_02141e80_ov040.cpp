@@ -236,7 +236,7 @@ BOOL UnkStruct_02146734::AdvanceRotateToFacing() {
 BOOL UnkStruct_02146734::AdvanceJumpSequence() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_532 = 0;
+        mSequenceStep = 0;
         mModel.StartAnimation(3, 0x40000000, 0x800, 0);
         mJumpStep = 0;
         mVelocity.x = 0;
@@ -247,7 +247,7 @@ BOOL UnkStruct_02146734::AdvanceJumpSequence() {
                 if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
                     mVelocity.x = 0x1c00;
                     mVelocity.y = 0x6000;
-                    mUnk_532 = mUnk_532 + 1;
+                    mSequenceStep = mSequenceStep + 1;
                     StartSoundId(SE_EMY_KPJR_JUMP, &mPos);
                     mModel.StartAnimation(4, 0x40000000, 0x800, 0);
                     mJumpStep = 1;
@@ -269,7 +269,7 @@ BOOL UnkStruct_02146734::AdvanceJumpSequence() {
                     mVelocity.y = 0;
                     StartSoundId(SE_EMY_KPJR_LAND, &mPos);
                 }
-                switch (mUnk_532) {
+                switch (mSequenceStep) {
                     case 0:
                         break;
                     case 1:
@@ -301,7 +301,7 @@ BOOL UnkStruct_02146734::AdvanceJumpSequence() {
 BOOL UnkStruct_02146734::AdvanceJumpForward() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mUnk_532 = 0;
+        mSequenceStep = 0;
         mVelocity.x = 0;
         mVelocity.y = 0;
         mJumpStep = 0;
@@ -375,7 +375,7 @@ void UnkStruct_02146734::ReplaceTileAtMarker(u32 replaceLimit, BOOL createsEffec
     mReplacedCount = mReplacedCount + 1;
     mStateCounter = 8;
     if (mReplacedCount >= replaceLimit) {
-        mUnk_532 = 2;
+        mSequenceStep = 2;
         mStateCounter = 60;
     }
 }
@@ -418,7 +418,7 @@ void UnkStruct_02146734::ReplaceTileAtMarkerWithSound(u32 replaceLimit) {
     mReplacedCount = mReplacedCount + 1;
     mStateCounter = 8;
     if (mReplacedCount >= replaceLimit) {
-        mUnk_532 = 2;
+        mSequenceStep = 2;
         mStateCounter = 60;
     }
 }
@@ -437,18 +437,18 @@ BOOL UnkStruct_02146734::AdvanceReplaceTiles() {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mStateCounter = 1;
-        mUnk_532 = 1;
+        mSequenceStep = 1;
         if (mKind == 5) {
-            mUnk_532 = 2;
+            mSequenceStep = 2;
             mStateCounter = 60;
         }
         mTileMarkPos.x += 0x10000;
         mReplacedCount = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
-        u32 sequenceStep = mUnk_532;
+        u32 sequenceStep = mSequenceStep;
         if (sequenceStep == 0) {
-            mUnk_532 = 1;
+            mSequenceStep = 1;
             mStateCounter = 1;
         } else if (sequenceStep == 1) {
             mStateCounter = mStateCounter - 1;
@@ -475,7 +475,7 @@ BOOL UnkStruct_02146734::AdvanceReplaceTiles() {
                         replacePos.x -= 0x120000;
                         replacePos.y -= 0x10000;
                         ReplaceTileAtPosition(4, &Vector(replacePos), TRUE);
-                        if (mUnk_532 == 2) {
+                        if (mSequenceStep == 2) {
                             if (mIsInvisible != 0) {
                                 mStateCounter = 10;
                             }
@@ -490,7 +490,7 @@ BOOL UnkStruct_02146734::AdvanceReplaceTiles() {
                         replacePos.x -= 0x180000;
                         replacePos.y -= 0x10000;
                         ReplaceTileAtPosition(4, &Vector(replacePos), FALSE);
-                        if (mUnk_532 == 2) {
+                        if (mSequenceStep == 2) {
                             break;
                         }
                     }
@@ -501,14 +501,14 @@ BOOL UnkStruct_02146734::AdvanceReplaceTiles() {
                     replacePos.y -= 0x10000;
                     ReplaceTileAtPosition(4, &Vector(replacePos), FALSE);
                 } else if (kind == 5) {
-                    mUnk_532 = 2;
+                    mSequenceStep = 2;
                     mStateCounter = 60;
                 } else if (kind == 6) {
                     ReplaceTileAtMarkerWithSound(4);
                 } else if (kind == 7) {
                     ReplaceTileAtMarkerWithSound(4);
                 } else {
-                    mUnk_532 = 2;
+                    mSequenceStep = 2;
                     mStateCounter = 60;
                 }
             }
@@ -528,7 +528,7 @@ BOOL UnkStruct_02146734::AdvanceReplaceTiles() {
                     mStateCounter = mStateCounter - 1;
                 }
                 if (mStateCounter == 0) {
-                    mUnk_532 = 3;
+                    mSequenceStep = 3;
                 }
             }
         } else if (sequenceStep == 3) {
@@ -570,16 +570,16 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
         mVelocity.z = 0;
         mPos.z = 0x40000;
         mUnk_53c = 0;
-        mUnk_532 = 0;
+        mSequenceStep = 0;
         if (IsNodeKindWorldFlagSet() != 0) {
             mStateCounter = 0x50;
-            mUnk_532 = 0x28;
+            mSequenceStep = 0x28;
         }
     } else if (mCurrentFuncStep != -1) {
-        switch (mUnk_532) {
+        switch (mSequenceStep) {
             case 0:
                 if (gCourseEndFlags & 0x40000) {
-                    mUnk_532 = 1;
+                    mSequenceStep = 1;
                 }
                 break;
             case 1:
@@ -589,18 +589,18 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
                     mVelocity.z = 0;
                     mModel.StartAnimation(7, 0x40000000, 0x1000, 0);
                     StartSoundId(SE_EMY_KPJR_CHARGE_V, &mPos);
-                    mUnk_532 = 20;
+                    mSequenceStep = 20;
                 }
                 break;
             case 20:
                 if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
-                    mUnk_532 = 21;
+                    mSequenceStep = 21;
                 }
                 break;
             case 21:
                 if (gZoom[0] == 0xc00) {
                     mStateCounter = 10;
-                    mUnk_532 = 22;
+                    mSequenceStep = 22;
                 }
                 break;
             case 22:
@@ -609,7 +609,7 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
                     mModel.StartAnimation(8, 0, 0x1000, 0);
                     StartSoundId(SE_EMY_KPJR_GAU, &mPos);
                     mStateCounter = 0;
-                    mUnk_532 = 2;
+                    mSequenceStep = 2;
                 }
                 break;
             case 2:
@@ -618,7 +618,7 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
                     if (mStateCounter >= 2) {
                         mModel.StartAnimation(10, 0, 0x1000, 0);
                         gCourseEndFlags &= ~0x200000;
-                        mUnk_532 = 4;
+                        mSequenceStep = 4;
                     } else {
                         StartSoundId(SE_EMY_KPJR_GAU, &mPos);
                     }
@@ -629,7 +629,7 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
                 if (mRotation.mAngleY == gFacingAngleY[0]) {
                     mVelocity.x = 0x2000;
                     mStateCounter = 18;
-                    mUnk_532 = 5;
+                    mSequenceStep = 5;
                 }
                 break;
             case 5:
@@ -642,7 +642,7 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
                             mStateCounter = 90;
                         }
                     }
-                    mUnk_532 = 6;
+                    mSequenceStep = 6;
                 }
                 ApproachTargetVelocityX();
                 AdvancePositionByAngle();
@@ -659,7 +659,7 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
                 mStateCounter = mStateCounter - 1;
                 if (mStateCounter == 0) {
                     gCourseEndFlags |= 0x100000;
-                    mUnk_532 = 7;
+                    mSequenceStep = 7;
                 }
                 ApproachTargetVelocityX();
                 AdvancePositionByAngle();
@@ -672,7 +672,7 @@ BOOL UnkStruct_02146734::AdvanceFlagSequence() {
                 mStateCounter = mStateCounter - 1;
                 if (mStateCounter == 0) {
                     gCourseEndFlags |= 0x100000;
-                    mUnk_532 = 41;
+                    mSequenceStep = 41;
                 }
                 break;
             case 41:

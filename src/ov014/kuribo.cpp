@@ -318,36 +318,36 @@ void Kuribo::ResolveBoundsContacts() {
     SlotPlayer *groupOneRider;
     RiderNode *riderNode = (RiderNode *) mMiddleBounds.mFirstRider;
     while (riderNode != NULL) {
-        SlotPlayer *rider = riderNode->mUnk_04;
+        SlotPlayer *rider = riderNode->mOwner;
         if (rider->mGroup == 1) {
             hasGroupOneRider = 1;
             groupOneRider = rider;
         } else if (rider->mGroup == 0) {
             hasGroupZeroRider = 1;
         }
-        riderNode = riderNode->mUnk_0c;
+        riderNode = riderNode->mNextObject;
     }
     riderNode = (RiderNode *) mRightBounds.mFirstRider;
     while (riderNode != NULL) {
-        SlotPlayer *rider = riderNode->mUnk_04;
+        SlotPlayer *rider = riderNode->mOwner;
         if (rider->mGroup == 1) {
             hasGroupOneRider = 1;
             groupOneRider = rider;
         } else if (rider->mGroup == 0) {
             hasGroupZeroRider = 1;
         }
-        riderNode = riderNode->mUnk_0c;
+        riderNode = riderNode->mNextObject;
     }
     riderNode = (RiderNode *) mLeftBounds.mFirstRider;
     while (riderNode != NULL) {
-        SlotPlayer *rider = riderNode->mUnk_04;
+        SlotPlayer *rider = riderNode->mOwner;
         if (rider->mGroup == 1) {
             hasGroupOneRider = 1;
             groupOneRider = rider;
         } else if (rider->mGroup == 0) {
             hasGroupZeroRider = 1;
         }
-        riderNode = riderNode->mUnk_0c;
+        riderNode = riderNode->mNextObject;
     }
     if (hasGroupOneRider != 0) {
         mOwnerSlot = groupOneRider->mOwnerSlot;
