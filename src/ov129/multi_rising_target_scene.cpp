@@ -21,7 +21,7 @@
 #include "code_02067258.h"
 
 s32 gMultiRisingTargetSceneArchiveSlots[3] = {0x26, 0x2e, 0x2f};
-KindTableRecord data_ov129_0211a6a0 = {
+KindTableRecord gMultiRisingTargetSceneRecord = {
     {CreateMultiRisingTargetScene, 0x179, 0x179}, 1, 0xb, gMultiRisingTargetSceneArchiveSlots};
 s32 gMultiPenaltyTouchCount;
 

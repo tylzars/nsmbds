@@ -1196,7 +1196,8 @@ Supply *gSupplies;
 const s32 *gTeamRow;
 s32 gPlayerCount;
 const s32 gTeamRowsFourPlayers[3][4] = {0, 1, 2, 3, 0, 2, 1, 3, 0, 1, 3, 2};
-KindTableRecord data_ov129_0211b6e8 = {{CreateMultiMissileScene, 0x17e, 0x17e}, 1, 9, gMultiMissileSceneArchiveSlots};
+KindTableRecord gMultiMissileSceneRecord = {
+    {CreateMultiMissileScene, 0x17e, 0x17e}, 1, 9, gMultiMissileSceneArchiveSlots};
 static s32 data_ov129_unused_06[2] = {1, 1}; // no code reads it; the link drops it
 static s32 data_ov129_unused_01[2] = {1, 1}; // no code reads it; the link drops it
 static s32 data_ov129_unused_11[2] = {1, 1}; // no code reads it; the link drops it
@@ -1723,7 +1724,7 @@ void Thrower::ResolveSupplyContacts() {
     }
 }
 
-void UnkStruct_0210921c::StartFromRecord(LiveItemStartRecord *tokenRequestPtr) {
+void ScoreTokenBase::StartFromRecord(LiveItemStartRecord *tokenRequestPtr) {
     PlaneVector tokenPos = tokenRequestPtr->mStartPos;
     StartAtPosWithAmount(&tokenPos, tokenRequestPtr->mPlayerIndex, tokenRequestPtr->mAmount);
 }
@@ -1964,7 +1965,7 @@ BOOL TeamRoulette::TryDrawTeamLineup() {
                 firstTeamCount++;
             }
         }
-        DrawEntriesOnLower(data_ov129_0211d344[0], mPos.mX >> 12, mPos.mY >> 12, -1, -1);
+        DrawEntriesOnLower(gTeamLineupEntryLists[0], mPos.mX >> 12, mPos.mY >> 12, -1, -1);
         return TRUE;
     }
     return FALSE;

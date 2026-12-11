@@ -1293,15 +1293,15 @@ extern NNSG3dResFileHeader *gCharacterSdownAnm;
 
 extern NNSG3dResFileHeader *gCharacterFirejmpAnm;
 
-extern void (*gContactCallback)(MultiCharacter *a, MultiCharacter *b);
+extern void (*gContactCallback)(MultiCharacter *upperCharacter, MultiCharacter *lowerCharacter);
 
 extern NNSG3dResFileHeader *gMultiRibbonUnreadLastAnimation;
 
-extern NNSG3dResFileHeader *data_ov129_02121ae0;
+extern NNSG3dResFileHeader *gObjectWjmpAnmHeader;
 
 extern NNSG3dResFileHeader *gObjectFallOutAnmHeader;
 
-extern NNSG3dResFileHeader *data_ov129_02121ae8;
+extern NNSG3dResFileHeader *gObject2jmp1AnmHeader;
 
 extern NNSG3dResFileHeader *gMultiRibbonUnreadJmpedAnimation;
 
@@ -1310,7 +1310,7 @@ extern NNSG3dResFileHeader *gObjectRisingAnmHeader;
 class MultiRibbonCharacter;
 extern MultiRibbonCharacter *gObjectArray;
 
-extern NNSG3dResFileHeader *data_ov129_02121af8;
+extern NNSG3dResFileHeader *gObjectJumpAnmHeader;
 
 extern NNSG3dResFileHeader *gMultiRibbonUnreadAnimation;
 
@@ -1404,12 +1404,12 @@ extern s32 gObjectCount;
 
 extern s32 gUnreadFallOutCounter;
 
-extern AnimationFile data_ov129_02121b14;
-extern AnimationFile data_ov129_02121b24;
-extern AnimationFile data_ov129_02121b1c;
-extern AnimationFile data_ov129_02121b2c;
-extern AnimationFile data_ov129_02121b34;
-extern AnimationFile data_ov129_02121b3c;
+extern AnimationFile gObjectWjmpAnmFile;
+extern AnimationFile gObject2jmp2AnmFile;
+extern AnimationFile gObjectJmpedAnmFile;
+extern AnimationFile gObjectSdownAnmFile;
+extern AnimationFile gObject2jmp1AnmFile;
+extern AnimationFile gObjectJumpAnmFile;
 extern AnimationFile gObjectFallOutAnmFile;
 extern AnimationFile gObjectRisingAnmFile;
 extern ModelFile gObjectModelFile;

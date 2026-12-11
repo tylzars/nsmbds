@@ -32,7 +32,7 @@ const YByPlayerCountTable gOtherStartPosYByPlayerCount = {-0x1000, -0x48000, -0x
 s32 gCurrentBannerId = 0x2f;
 void **gCardImageEntryListsPointer = gCardImageEntryLists;
 s32 gMultiPlayerCardSceneArchiveSlots[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
-KindTableRecord data_ov129_021199f8 = {
+KindTableRecord gMultiPlayerCardSceneRecord = {
     {CreateMultiPlayerCardScene, 0x17b, 0x17b}, 2, 6, gMultiPlayerCardSceneArchiveSlots};
 
 s32 gPlayerOrderOffset;
@@ -323,7 +323,7 @@ void MultiPlayerCardScene::AdvanceArrivalAndStartTokens() {
     }
     for (s32 j = 0; j < 4; j++) {
         if ((gParticipantFlags[j] & 2) != 0) {
-            mPlayerCards[j].mState = 1;
+            mPlayerCards[j].mState = PLAYER_CARD_STATE_MOVE_TO_TARGET;
         }
     }
     mCardStartsRemaining--;
@@ -439,7 +439,7 @@ void MultiPlayerCardScene::StartOwnReveal() {
     ownCard->mImageIndexFixed = 0;
     ownCard->mIsRevealed = 1;
     StartSound2(NCS_SE_MGM_C_TURN_POKER);
-    mPlayerCards[gOwnParticipantIndex].mState = 6;
+    mPlayerCards[gOwnParticipantIndex].mState = PLAYER_CARD_STATE_MOVE_TO_FIXED_Y;
     mHandlerFunc = GetAdvanceTimerThenStartWinnerTimerFromStartOwnReveal();
 }
 
@@ -798,7 +798,7 @@ void PlayerCard::ResetWithNewDeckIndex() {
         mSpeedPerCall.mX = -mSpeedPerCall.mX;
     }
     mIsBlinking = 0;
-    mState = 0;
+    mState = PLAYER_CARD_STATE_HIDDEN;
     mImageIndexFixed = 0;
     mIsFaceUp = 0;
     mIsRevealed = 0;
@@ -810,10 +810,10 @@ void PlayerCard::ResetWithNewDeckIndex() {
 }
 
 void PlayerCard::AdvanceByState() {
-    if (mState == 0) {
+    if (mState == PLAYER_CARD_STATE_HIDDEN) {
         return;
     }
-    if (mState == 1) {
+    if (mState == PLAYER_CARD_STATE_MOVE_TO_TARGET) {
         if (mTimer != 0) {
             ApproachTargetValueHalfword(&mTimer, 0, 1);
             return;
@@ -823,7 +823,7 @@ void PlayerCard::AdvanceByState() {
             if (mPlayerIndex != gOwnParticipantIndex) {
                 StartSound2(NCS_SE_MGM_C_TURN_ONLY);
             }
-            mState = 2;
+            mState = PLAYER_CARD_STATE_HOLD_AT_TARGET;
             mIsFaceUp = 1;
         }
     }
@@ -832,11 +832,11 @@ void PlayerCard::AdvanceByState() {
     } else {
         ApproachTargetValue(&mImageIndexFixed, 0, 512);
     }
-    if (mState == 3) {
+    if (mState == PLAYER_CARD_STATE_RAISED) {
         ApproachTargetValue(&mPos.mY, mTargetPos.mY - 65536, 8192);
         return;
     }
-    if (mState == 4) {
+    if (mState == PLAYER_CARD_STATE_RETURN_TO_TARGET) {
         BOOL isTopReachedAgain = ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
         if (ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX) == 0) {
             return;
@@ -845,19 +845,19 @@ void PlayerCard::AdvanceByState() {
             return;
         }
         StartSound2(NCS_SE_MGM_C_TURN_ONLY);
-        mState = 2;
+        mState = PLAYER_CARD_STATE_HOLD_AT_TARGET;
         mIsFaceUp = 1;
         return;
     }
-    if (mState == 2) {
+    if (mState == PLAYER_CARD_STATE_HOLD_AT_TARGET) {
         ApproachTargetValue(&mPos.mY, mTargetPos.mY, 16384);
         return;
     }
-    if (mState == 6) {
+    if (mState == PLAYER_CARD_STATE_MOVE_TO_FIXED_Y) {
         ApproachTargetValue(&mPos.mY, 524288, 24576);
         return;
     }
-    if (mState != 7) {
+    if (mState != PLAYER_CARD_STATE_MOVE_OFF_LEFT) {
         return;
     }
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
@@ -867,7 +867,7 @@ void PlayerCard::AdvanceByState() {
 }
 
 void PlayerCard::DrawAtOffset(PlaneVector *offsetPos) {
-    if (mState == 0) {
+    if (mState == PLAYER_CARD_STATE_HIDDEN) {
         return;
     }
     if (mIsBlinking != 0 && (gElapsedFrames & 8) != 0) {
@@ -926,7 +926,7 @@ void PlayerCard::StartMoveOffLeft() {
     mTimer = (524288 - mPos.mX) / 65536;
     mSpeedPerCall.mX = 65536;
     mSpeedPerCall.mY = 0;
-    mState = 7;
+    mState = PLAYER_CARD_STATE_MOVE_OFF_LEFT;
 }
 
 TallyPayoutCounter::TallyPayoutCounter() {}

@@ -163,7 +163,7 @@ void MultiLivesScene::AddGravityToCharactersAndScroll() {
 }
 
 s32 gMultiLivesSceneArchiveSlots[4] = {0x13, 0x1c, 0x2a, 0x2f};
-KindTableRecord data_ov129_02119f30 = {{CreateMultiLivesScene, 0x167, 0x167}, 1, 0xc, gMultiLivesSceneArchiveSlots};
+KindTableRecord gMultiLivesSceneRecord = {{CreateMultiLivesScene, 0x167, 0x167}, 1, 0xc, gMultiLivesSceneArchiveSlots};
 
 void MultiLivesScene::ResetScrollAndTimers() {
     mTimer = 120;

@@ -73,7 +73,7 @@ MultiPairSceneVoidNoArgFn gMultiPairDealStepAdvanceFuncs[6] = {
     &MultiPairScene::StartDealSequenceAfterCycle, &MultiPairScene::AdvanceDealFirstRow,
     &MultiPairScene::AdvanceDealSecondRow,        &MultiPairScene::AdvanceDealThirdRow,
     &MultiPairScene::AdvanceDealFourthRow,        &MultiPairScene::EnterMatchStateAndBlinkEntry};
-KindTableRecord data_ov129_0211a460 = {{CreateMultiPairScene, 0x16e, 0x16e}, 2, 6, gMultiPairSceneArchiveSlots};
+KindTableRecord gMultiPairSceneRecord = {{CreateMultiPairScene, 0x16e, 0x16e}, 2, 6, gMultiPairSceneArchiveSlots};
 u16 gMultiCardImageIndices[56] = {0,    0,   0, 0, 0,   0,    1,    2, 4, 3,   0,    1,    2, 6, 5,   0,    1,    2, 8,
                                   7,    0,   1, 2, 0xa, 9,    0,    1, 2, 0xc, 0xb,  0,    1, 2, 0xe, 0xd,  0,    1, 2,
                                   0x10, 0xf, 0, 1, 2,   0x12, 0x11, 0, 1, 2,   0x14, 0x13, 0, 1, 2,   0x16, 0x15, 0};

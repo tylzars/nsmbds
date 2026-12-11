@@ -26,6 +26,12 @@
 #include "ov129/live_scene.h"
 #include "ov129/multi_character.h"
 #include "code_01ffc968.h"
+// gScore at which gFloaterCount becomes 4
+#define MULTI_JUMP_SCORE_FOR_4_FLOATERS 3
+// gScore at which gFloaterCount becomes 5
+#define MULTI_JUMP_SCORE_FOR_5_FLOATERS 6
+// gScore at which gFloaterCount becomes 6
+#define MULTI_JUMP_SCORE_FOR_6_FLOATERS 15
 
 inline MultiJumpSceneFn MultiJumpScene::GetAdvanceRunFromStartRun() {
     return &MultiJumpScene::AdvanceRun;
@@ -48,7 +54,7 @@ inline MultiJumpSceneFn MultiJumpScene::GetAdvanceFinishTimerThenStartResultFrom
 }
 
 s32 gMultiJumpSceneArchiveSlots[4] = {0x13, 0x1c, 0x11, 0x2f};
-KindTableRecord data_ov129_0211a01c = {{CreateMultiJumpScene, 0x168, 0x168}, 1, 0xc, gMultiJumpSceneArchiveSlots};
+KindTableRecord gMultiJumpSceneRecord = {{CreateMultiJumpScene, 0x168, 0x168}, 1, 0xc, gMultiJumpSceneArchiveSlots};
 
 MultiJumpCounterAddToken::MultiJumpCounterAddToken() {}
 
@@ -249,13 +255,13 @@ void MultiJumpScene::AdvanceRun() {
     AdvanceCharactersAndContacts();
     if (countBefore != gScore) {
         switch (gScore) {
-            case 3:
+            case MULTI_JUMP_SCORE_FOR_4_FLOATERS:
                 gFloaterCount = 4;
                 break;
-            case 6:
+            case MULTI_JUMP_SCORE_FOR_5_FLOATERS:
                 gFloaterCount = 5;
                 break;
-            case 15:
+            case MULTI_JUMP_SCORE_FOR_6_FLOATERS:
                 gFloaterCount = 6;
                 break;
         }

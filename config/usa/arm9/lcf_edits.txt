@@ -4636,7 +4636,7 @@ alias data_ov129_0211b6a0 _ZTV6Supply 8
 alias data_ov129_0211b6cc _ZTV7Missile 8
 alias data_ov129_0211b6ac _ZTV9TeamScore 8
 alias data_ov129_0211b704 _ZTV10ScoreToken 8
-alias data_ov129_0211b71c _ZTV18UnkStruct_0210921c 8
+alias data_ov129_0211b71c _ZTV14ScoreTokenBase 8
 alias data_ov129_0211b764 _ZTV17MultiMissileScene 8
 alias data_ov129_0211b7ec _ZTV13MissileTarget 8
 alias data_ov129_02119bbc _ZTV17MultiDropBinScene 8

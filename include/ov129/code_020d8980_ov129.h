@@ -22,6 +22,20 @@ extern s32 data_ov129_02121d98;
 
 u8 TakeDeckIndex(void);
 
+// PlayerCard.mState: nothing is drawn or advanced
+#define PLAYER_CARD_STATE_HIDDEN 0
+// PlayerCard.mState: waits for mTimer, then moves to mTargetPos
+#define PLAYER_CARD_STATE_MOVE_TO_TARGET 1
+// PlayerCard.mState: y follows mTargetPos at a fixed step
+#define PLAYER_CARD_STATE_HOLD_AT_TARGET 2
+// PlayerCard.mState: y approaches mTargetPos.mY minus 65536 at 8192 per call; no writer
+#define PLAYER_CARD_STATE_RAISED 3
+// PlayerCard.mState: moves back to mTargetPos, then state 2; no writer
+#define PLAYER_CARD_STATE_RETURN_TO_TARGET 4
+// PlayerCard.mState: y moves to a fixed value
+#define PLAYER_CARD_STATE_MOVE_TO_FIXED_Y 6
+// PlayerCard.mState: set by StartMoveOffLeft, x moves toward mOffLeftPos
+#define PLAYER_CARD_STATE_MOVE_OFF_LEFT 7
 class PlayerCard {
 public:
     PlayerCard();

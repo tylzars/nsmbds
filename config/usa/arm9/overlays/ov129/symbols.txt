@@ -1620,7 +1620,7 @@ _ZN10ScoreToken12DrawLiveItemEv kind:function(arm,size=0xc0) addr:0x02109074
 _ZN10ScoreToken14UpdateLiveItemEv kind:function(arm,size=0x48) addr:0x02109134
 _ZN10ScoreToken20StartAtPosWithAmountEP11PlaneVectorss kind:function(arm,size=0x5c) addr:0x0210917c
 _ZN8LivePool34StartFirstFreeSlotAtPosWithAmount2EP11PlaneVectorss kind:function(arm,size=0x44) addr:0x021091d8
-_ZN18UnkStruct_0210921c15StartFromRecordEP19LiveItemStartRecord kind:function(arm,size=0x50) addr:0x0210921c
+_ZN14ScoreTokenBase15StartFromRecordEP19LiveItemStartRecord kind:function(arm,size=0x50) addr:0x0210921c
 _ZN7Thrower21ResolveSupplyContactsEv kind:function(arm,size=0x214) addr:0x0210926c
 _Z24EnterNopStateForSuppliesv kind:function(arm,size=0x48) addr:0x02109480
 _Z26EnterReadyStateForSuppliesv kind:function(arm,size=0x48) addr:0x021094c8
@@ -2475,7 +2475,7 @@ gCurrentBannerId kind:data(any) addr:0x02119968
 @2447 kind:data(any) addr:0x021199cc local
 gCounterPosXByPlayer kind:data(any) addr:0x021199d4
 gMultiPlayerCardSceneArchiveSlots kind:data(any) addr:0x021199e4
-data_ov129_021199f8 kind:data(any) addr:0x021199f8
+gMultiPlayerCardSceneRecord kind:data(any) addr:0x021199f8
 _ZTV10PlayerCard kind:data(any) addr:0x02119a0c
 _ZTV18TallyPayoutCounter kind:data(any) addr:0x02119a20
 _ZTV20MultiPlayerCardScene kind:data(word[34]) addr:0x02119a40
@@ -2520,7 +2520,7 @@ data_ov129_02119bbc kind:data(any) addr:0x02119bbc
 @2596 kind:data(any) addr:0x02119c7c local
 @2590 kind:data(any) addr:0x02119c84 local
 gMultiRingPieceSceneArchiveSlots kind:data(any) addr:0x02119c8c
-data_ov129_02119c9c kind:data(any) addr:0x02119c9c
+gMultiRingPieceSceneRecord kind:data(any) addr:0x02119c9c
 _ZTV19MultiRingPieceScene kind:data(word[34]) addr:0x02119cb0
 gMultiChainCount kind:data(any) addr:0x02119d38
 @2627 kind:data(any) addr:0x02119d3c local
@@ -2563,7 +2563,7 @@ _ZTV15MultiChainScene kind:data(word[34]) addr:0x02119e60
 @2648 kind:data(any) addr:0x02119f10 local
 @2723 kind:data(any) addr:0x02119f18 local
 gMultiLivesSceneArchiveSlots kind:data(any) addr:0x02119f20
-data_ov129_02119f30 kind:data(any) addr:0x02119f30
+gMultiLivesSceneRecord kind:data(any) addr:0x02119f30
 _ZTV14RiseSwayMarker kind:data(any) addr:0x02119f44
 _ZTV15MultiLivesScene kind:data(word[34]) addr:0x02119f5c
 @2701 kind:data(any) addr:0x02119fe4 local
@@ -2572,7 +2572,7 @@ _ZTV15MultiLivesScene kind:data(word[34]) addr:0x02119f5c
 @2680 kind:data(any) addr:0x02119ffc local
 @2694 kind:data(any) addr:0x0211a004 local
 gMultiJumpSceneArchiveSlots kind:data(any) addr:0x0211a00c
-data_ov129_0211a01c kind:data(any) addr:0x0211a01c
+gMultiJumpSceneRecord kind:data(any) addr:0x0211a01c
 _ZTV24MultiJumpContactAddToken kind:data(word[6]) addr:0x0211a030
 data_ov129_0211a038 kind:data(word[4]) addr:0x0211a038
 _ZTV17PosAmountLiveItem kind:data(word[6]) addr:0x0211a048
@@ -2652,7 +2652,7 @@ _ZTV14MultiFindScene kind:data(word[34]) addr:0x0211a310
 gMultiCardImageShownFrames kind:data(any) addr:0x0211a438
 gMultiCardSlotTables kind:data(any) addr:0x0211a444
 gMultiPairSceneArchiveSlots kind:data(any) addr:0x0211a450
-data_ov129_0211a460 kind:data(any) addr:0x0211a460
+gMultiPairSceneRecord kind:data(any) addr:0x0211a460
 gMultiCardSlotsSixteen kind:data(any) addr:0x0211a474
 gMultiCardSlotsEighteen kind:data(any) addr:0x0211a4b4
 gMultiCardSlotsTwenty kind:data(any) addr:0x0211a4fc
@@ -2669,7 +2669,7 @@ _ZTV14MultiPairScene kind:data(word[34]) addr:0x0211a5bc
 @2982 kind:data(any) addr:0x0211a684 local
 @3129 kind:data(any) addr:0x0211a68c local
 gMultiRisingTargetSceneArchiveSlots kind:data(any) addr:0x0211a694
-data_ov129_0211a6a0 kind:data(any) addr:0x0211a6a0
+gMultiRisingTargetSceneRecord kind:data(any) addr:0x0211a6a0
 _ZTV22MultiRisingTargetScene kind:data(word[34]) addr:0x0211a6b4
 @2819 kind:data(any) addr:0x0211a73c local
 @2659 kind:data(any) addr:0x0211a744 local
@@ -2776,10 +2776,10 @@ gMultiCellPosXTables kind:data(any) addr:0x0211acc0
 gMultiCellPosYTables kind:data(any) addr:0x0211accc
 gMultiPatternCellsOfIndex2 kind:data(any) addr:0x0211acd8
 gMultiPatternCellsOfIndex3 kind:data(any) addr:0x0211ace8
-data_ov129_0211acf8 kind:data(any) addr:0x0211acf8
-data_ov129_0211ad08 kind:data(any) addr:0x0211ad08
-data_ov129_0211ad18 kind:data(any) addr:0x0211ad18
-data_ov129_0211ad28 kind:data(any) addr:0x0211ad28
+gMultiPatternCellsOfIndex4 kind:data(any) addr:0x0211acf8
+gMultiPatternCellsOfIndex5 kind:data(any) addr:0x0211ad08
+gMultiPatternCellsOfIndex6 kind:data(any) addr:0x0211ad18
+gMultiPatternCellsOfIndex7 kind:data(any) addr:0x0211ad28
 gMultiPatternCellsOfIndex0 kind:data(any) addr:0x0211ad38
 gMultiParticleEntry3 kind:data(any) addr:0x0211ad48
 gMultiParticleEntry6 kind:data(any) addr:0x0211ad58
@@ -2787,9 +2787,9 @@ gMultiGridSceneRecord kind:data(any) addr:0x0211ad68
 _ZTV11RisingToken kind:data(any) addr:0x0211ad7c
 _ZTV12SinkingToken kind:data(any) addr:0x0211ad94
 gMultiParticleEntry5 kind:data(any) addr:0x0211adac
-data_ov129_0211adc4 kind:data(any) addr:0x0211adc4
-data_ov129_0211ade0 kind:data(any) addr:0x0211ade0
-data_ov129_0211adfc kind:data(any) addr:0x0211adfc
+gMultiPatternCellsOfIndex8 kind:data(any) addr:0x0211adc4
+gMultiPatternCellsOfIndex9 kind:data(any) addr:0x0211ade0
+gMultiPatternCellsOfIndex11 kind:data(any) addr:0x0211adfc
 gMultiPatternCellsOfIndex12 kind:data(any) addr:0x0211ae18
 gMultiPatternCellsOfIndex13 kind:data(any) addr:0x0211ae34
 gMultiPatternCellsOfIndex14 kind:data(any) addr:0x0211ae50
@@ -2917,10 +2917,10 @@ gMultiMissileSceneArchiveSlots kind:data(any) addr:0x0211b6b4
 _ZTV7Missile kind:data(word[4]) addr:0x0211b6c4
 data_ov129_0211b6cc kind:data(any) addr:0x0211b6cc
 _ZTV7Thrower kind:data(word[5]) addr:0x0211b6d4
-data_ov129_0211b6e8 kind:data(any) addr:0x0211b6e8
+gMultiMissileSceneRecord kind:data(any) addr:0x0211b6e8
 _ZTV10ScoreToken kind:data(word[6]) addr:0x0211b6fc
 data_ov129_0211b704 kind:data(any) addr:0x0211b704
-_ZTV18UnkStruct_0210921c kind:data(word[6]) addr:0x0211b714
+_ZTV14ScoreTokenBase kind:data(word[6]) addr:0x0211b714
 data_ov129_0211b71c kind:data(any) addr:0x0211b71c
 gTeamStartPositions kind:data(any) addr:0x0211b72c
 _ZTV17MultiMissileScene kind:data(word[34]) addr:0x0211b75c
@@ -3126,8 +3126,8 @@ gSelectedLevelEntries kind:data(any) addr:0x0211d2d8
 gSelectedLevelEntry1 kind:data(any) addr:0x0211d2e4
 gSelectedLevelEntry0 kind:data(any) addr:0x0211d304
 gSelectedLevelEntry2 kind:data(any) addr:0x0211d324
-data_ov129_0211d344 kind:data(any) addr:0x0211d344
-data_ov129_0211d348 kind:data(any) addr:0x0211d348
+gTeamLineupEntryLists kind:data(any) addr:0x0211d344
+gTeamLineupEntries kind:data(any) addr:0x0211d348
 gRankEntries kind:data(any) addr:0x0211d408
 gRank2Entries kind:data(any) addr:0x0211d418
 gRank1Entries kind:data(any) addr:0x0211d430
@@ -3691,25 +3691,25 @@ gCharacterFirejmpAnmFile kind:bss addr:0x02121a64
 @2589 kind:bss(size=0xc) addr:0x02121acc local
 gLiveCounters kind:bss(size=0x4) addr:0x02121ad8
 gMultiRibbonUnreadLastAnimation kind:bss addr:0x02121adc
-data_ov129_02121ae0 kind:bss addr:0x02121ae0
+gObjectWjmpAnmHeader kind:bss addr:0x02121ae0
 gObjectFallOutAnmHeader kind:bss addr:0x02121ae4
-data_ov129_02121ae8 kind:bss addr:0x02121ae8
+gObject2jmp1AnmHeader kind:bss addr:0x02121ae8
 gMultiRibbonUnreadJmpedAnimation kind:bss addr:0x02121aec
 gObjectRisingAnmHeader kind:bss addr:0x02121af0
 gObjectArray kind:bss addr:0x02121af4
-data_ov129_02121af8 kind:bss addr:0x02121af8
+gObjectJumpAnmHeader kind:bss addr:0x02121af8
 gMultiRibbonUnreadAnimation kind:bss addr:0x02121afc
 gObjectCountLimit kind:bss addr:0x02121b00
 gObjectCount kind:bss addr:0x02121b04
 gUnreadFallOutCounter kind:bss addr:0x02121b08
 gUnreadIsLaunchStarted kind:bss addr:0x02121b0c
 gNextLaunchSide kind:bss addr:0x02121b10
-data_ov129_02121b14 kind:bss addr:0x02121b14
-data_ov129_02121b1c kind:bss addr:0x02121b1c
-data_ov129_02121b24 kind:bss addr:0x02121b24
-data_ov129_02121b2c kind:bss addr:0x02121b2c
-data_ov129_02121b34 kind:bss addr:0x02121b34
-data_ov129_02121b3c kind:bss addr:0x02121b3c
+gObjectWjmpAnmFile kind:bss addr:0x02121b14
+gObjectJmpedAnmFile kind:bss addr:0x02121b1c
+gObject2jmp2AnmFile kind:bss addr:0x02121b24
+gObjectSdownAnmFile kind:bss addr:0x02121b2c
+gObject2jmp1AnmFile kind:bss addr:0x02121b34
+gObjectJumpAnmFile kind:bss addr:0x02121b3c
 gObjectFallOutAnmFile kind:bss addr:0x02121b44
 gObjectRisingAnmFile kind:bss addr:0x02121b4c
 gObjectModelFile kind:bss addr:0x02121b54
@@ -3799,7 +3799,7 @@ gMultiThrownShotStateAdvanceFuncs kind:bss(size=0x40) addr:0x02122334
 gMultiPatternCellsOfIndex1 kind:bss addr:0x02122374
 gMultiCellEntries kind:bss addr:0x02122384
 gMultiGridOffsetStepAdvanceFuncs kind:bss addr:0x0212239c
-data_ov129_021223b4 kind:bss addr:0x021223b4
+gMultiPatternCellsOfIndex10 kind:bss addr:0x021223b4
 gMultiGridCellStateAdvanceFuncs kind:bss addr:0x021223d0
 gMultiTouchCounterStepAdvanceFuncs kind:bss addr:0x021223f0
 gMultiGridStateAdvanceFuncs kind:bss(size=0x50) addr:0x02122418

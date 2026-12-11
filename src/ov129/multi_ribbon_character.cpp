@@ -143,17 +143,17 @@ MultiRibbonCharacter::MultiRibbonCharacter() {}
 
 MultiRibbonCharacter::~MultiRibbonCharacter() {
     ReleaseFileReference(&gObjectModelFile);
-    ReleaseFileReference(&data_ov129_02121b3c);
-    ReleaseFileReference(&data_ov129_02121b34);
-    ReleaseFileReference(&data_ov129_02121b14);
-    ReleaseFileReference(&data_ov129_02121b24);
-    ReleaseFileReference(&data_ov129_02121b1c);
+    ReleaseFileReference(&gObjectJumpAnmFile);
+    ReleaseFileReference(&gObject2jmp1AnmFile);
+    ReleaseFileReference(&gObjectWjmpAnmFile);
+    ReleaseFileReference(&gObject2jmp2AnmFile);
+    ReleaseFileReference(&gObjectJmpedAnmFile);
     ReleaseFileReference(&gObjectRisingAnmFile);
     ReleaseFileReference(&gObjectFallOutAnmFile);
-    ReleaseFileReference(&data_ov129_02121b2c);
-    data_ov129_02121af8 = NULL;
-    data_ov129_02121ae8 = NULL;
-    data_ov129_02121ae0 = NULL;
+    ReleaseFileReference(&gObjectSdownAnmFile);
+    gObjectJumpAnmHeader = NULL;
+    gObject2jmp1AnmHeader = NULL;
+    gObjectWjmpAnmHeader = NULL;
     gMultiRibbonUnreadAnimation = NULL;
     gMultiRibbonUnreadJmpedAnimation = NULL;
     gObjectRisingAnmHeader = NULL;
@@ -163,15 +163,15 @@ MultiRibbonCharacter::~MultiRibbonCharacter() {
 
 BOOL MultiRibbonCharacter::TryInitModelAndAnimation() {
     NNSG3dResFileHeader *modelFile = AcquireFileHeaderWithResSetup(&gObjectModelFile);
-    data_ov129_02121af8 = AcquireFileHeader(&data_ov129_02121b3c);
-    data_ov129_02121ae8 = AcquireFileHeader(&data_ov129_02121b34);
-    data_ov129_02121ae0 = AcquireFileHeader(&data_ov129_02121b14);
-    gMultiRibbonUnreadAnimation = AcquireFileHeader(&data_ov129_02121b24);
-    gMultiRibbonUnreadJmpedAnimation = AcquireFileHeader(&data_ov129_02121b1c);
+    gObjectJumpAnmHeader = AcquireFileHeader(&gObjectJumpAnmFile);
+    gObject2jmp1AnmHeader = AcquireFileHeader(&gObject2jmp1AnmFile);
+    gObjectWjmpAnmHeader = AcquireFileHeader(&gObjectWjmpAnmFile);
+    gMultiRibbonUnreadAnimation = AcquireFileHeader(&gObject2jmp2AnmFile);
+    gMultiRibbonUnreadJmpedAnimation = AcquireFileHeader(&gObjectJmpedAnmFile);
     gObjectRisingAnmHeader = AcquireFileHeader(&gObjectRisingAnmFile);
     gObjectFallOutAnmHeader = AcquireFileHeader(&gObjectFallOutAnmFile);
-    gMultiRibbonUnreadLastAnimation = AcquireFileHeader(&data_ov129_02121b2c);
-    BOOL result = mModelAndAnimation.TryInitModelAndAnm(modelFile, data_ov129_02121af8, 0, 0, 0);
+    gMultiRibbonUnreadLastAnimation = AcquireFileHeader(&gObjectSdownAnmFile);
+    BOOL result = mModelAndAnimation.TryInitModelAndAnm(modelFile, gObjectJumpAnmHeader, 0, 0, 0);
     mAnimationIndex = 0;
     if (gFirstCamera != NULL) {
         gFirstCamera->ProjectToScreen(&mPos, &mScreenPosX);
@@ -193,7 +193,7 @@ void MultiRibbonCharacter::ResetToStart() {
     mVelocity.z = gZeroVector.mZ;
     mGravity = 0;
     mEdgeContactCount = 0;
-    mModelAndAnimation.StartAnm(data_ov129_02121af8, 0, 0, 2048, 0);
+    mModelAndAnimation.StartAnm(gObjectJumpAnmHeader, 0, 0, 2048, 0);
     mHandlerFunc = GetClearPosYFromResetToStart();
 }
 
@@ -372,7 +372,7 @@ void MultiRibbonCharacter::StartTimerBeforeLaunchAtRandomX() {
     mPrevPos.y = mPos.y;
     mPrevPos.z = mPos.z;
     mVelocity.y = 0;
-    mModelAndAnimation.StartAnm(data_ov129_02121ae0, 0, 1073741824, 2048, 0);
+    mModelAndAnimation.StartAnm(gObjectWjmpAnmHeader, 0, 1073741824, 2048, 0);
     mHandlerFunc = GetAdvanceTimerThenLaunchAtRandomXFunc();
 }
 
@@ -391,7 +391,7 @@ void MultiRibbonCharacter::AdvanceTimerThenLaunchAtRandomX() {
         s32 launchSpeedX = mLaunchSpeedX;
         s32 centeredRandom = AdvanceRandomAndSetCallerShifted() - 2048;
         mVelocity.x = (s32) (((s64) (centeredRandom << 1) * launchSpeedX + 0x800) >> 12);
-        mModelAndAnimation.StartAnm(data_ov129_02121ae0, 0, 1073741824, 2048, 0);
+        mModelAndAnimation.StartAnm(gObjectWjmpAnmHeader, 0, 1073741824, 2048, 0);
         mPrevPos.x = mPos.x;
         mPrevPos.y = mPos.y;
         mPrevPos.z = mPos.z;
@@ -414,7 +414,7 @@ void MultiRibbonCharacter::StartLaunchAlternatingSide() {
     ClearRibbonContactKind();
     mEdgeContactCount = 0;
     mAnimationIndex = 0;
-    mModelAndAnimation.StartAnm(data_ov129_02121ae0, 0, 1073741824, 2048, 0);
+    mModelAndAnimation.StartAnm(gObjectWjmpAnmHeader, 0, 1073741824, 2048, 0);
     StartSoundForLocalPlayer(NCS_SE_MGH_YAHHA, mPos.x);
     mUnk_8c = 0;
     mHandlerFunc = GetAdvanceFallingMoveFromStartLaunchAlternatingSide();
@@ -664,11 +664,11 @@ void MultiRibbonCharacter::AdvanceRisingMoveWithFrameSounds() {
 
 NNSG3dResFileHeader *gMultiRibbonUnreadJmpedAnimation;
 ModelFile gObjectModelFile(FILE_MARIO_MODEL_MG_MARIO_MODEL_MG_NSBMD);
-AnimationFile data_ov129_02121b3c(0xd305);
+AnimationFile gObjectJumpAnmFile(0xd305);
 s32 gUnreadIsLaunchStarted;
 static s32 data_ov129_unused_05[2] = {1, 1}; // no code reads it; the link drops it
 static s32 data_ov129_unused_01[2] = {1, 1}; // no code reads it; the link drops it
-NNSG3dResFileHeader *data_ov129_02121ae8;
+NNSG3dResFileHeader *gObject2jmp1AnmHeader;
 s32 gObjectCount;
 inline const MultiRibbonCharacterFn &MultiRibbonCharacter::GetAdvanceFallingMoveFromStartFallingMove() {
     return &MultiRibbonCharacter::AdvanceFallingMove;
@@ -677,11 +677,11 @@ NNSG3dResFileHeader *gMultiRibbonUnreadAnimation;
 s32 gUnreadFallOutCounter;
 static s32 data_ov129_unused_02[2] = {1, 1}; // no code reads it; the link drops it
 static s32 data_ov129_unused_06[2] = {1, 1}; // no code reads it; the link drops it
-NNSG3dResFileHeader *data_ov129_02121ae0;
+NNSG3dResFileHeader *gObjectWjmpAnmHeader;
 NNSG3dResFileHeader *gObjectFallOutAnmHeader;
 static s32 data_ov129_unused_13[2] = {1, 1}; // no code reads it; the link drops it
 MultiRibbonCharacter *gObjectArray;
-NNSG3dResFileHeader *data_ov129_02121af8;
+NNSG3dResFileHeader *gObjectJumpAnmHeader;
 inline const MultiRibbonCharacterFn &MultiRibbonCharacter::GetAdvanceRisingMoveWithFrameSoundsFunc() {
     return &MultiRibbonCharacter::AdvanceRisingMoveWithFrameSounds;
 }
@@ -690,7 +690,7 @@ inline const MultiRibbonCharacterFn &MultiRibbonCharacter::GetAdvanceRisingMoveF
     return &MultiRibbonCharacter::AdvanceRisingMove;
 }
 s32 gNextLaunchSide;
-NNSG3dResFileHeader **gObjectAnimationRefs[3] = {&data_ov129_02121af8, &data_ov129_02121ae8, &data_ov129_02121ae0};
+NNSG3dResFileHeader **gObjectAnimationRefs[3] = {&gObjectJumpAnmHeader, &gObject2jmp1AnmHeader, &gObjectWjmpAnmHeader};
 inline const MultiRibbonCharacterFn &MultiRibbonCharacter::GetClearPosYFromDoesEveryObjectHaveClearPosYHandler() {
     return &MultiRibbonCharacter::ClearPosY;
 }
@@ -717,16 +717,16 @@ MultiRibbonCharacter::GetAdvanceTimerThenShowAndLaunchFromStartTimerBeforeShowAn
     return &MultiRibbonCharacter::AdvanceTimerThenShowAndLaunch;
 }
 static s32 data_ov129_unused_07[2] = {1, 1}; // no code reads it; the link drops it
-AnimationFile data_ov129_02121b34(0xd300);
-AnimationFile data_ov129_02121b14(0xd30f);
+AnimationFile gObject2jmp1AnmFile(0xd300);
+AnimationFile gObjectWjmpAnmFile(0xd30f);
 s32 gObjectCountLimit;
-AnimationFile data_ov129_02121b24(0xd301);
+AnimationFile gObject2jmp2AnmFile(0xd301);
 NNSG3dResFileHeader *gObjectRisingAnmHeader;
-AnimationFile data_ov129_02121b1c(0xd304);
+AnimationFile gObjectJmpedAnmFile(0xd304);
 AnimationFile gObjectRisingAnmFile(0xd308);
 AnimationFile gObjectFallOutAnmFile(0xd30b);
 static s32 data_ov129_unused_12[2] = {1, 1}; // no code reads it; the link drops it
-AnimationFile data_ov129_02121b2c(0xd30a);
+AnimationFile gObjectSdownAnmFile(0xd30a);
 s32 gFallOutsRemainingBySide[2] = {3, 3};
 NNSG3dResFileHeader *gMultiRibbonUnreadLastAnimation;
 inline const MultiRibbonCharacterFn &MultiRibbonCharacter::GetAdvanceFallOutFunc() {

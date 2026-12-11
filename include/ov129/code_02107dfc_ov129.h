@@ -5,7 +5,7 @@
 #include "ov129/player_counter_tally.h"
 #include "main/code_020030d8.h"
 
-class UnkStruct_0210921c : public LiveItem {
+class ScoreTokenBase : public LiveItem {
 public:
     virtual void StartFromRecord(LiveItemStartRecord *tokenRequestPtr);
     virtual void UpdateLiveItem() = 0;
@@ -13,7 +13,7 @@ public:
     virtual void StartAtPosWithAmount(PlaneVector *a, s16 b, s16 c) = 0;
 };
 
-class ScoreToken : public UnkStruct_0210921c {
+class ScoreToken : public ScoreTokenBase {
 public:
     ScoreToken();
     ~ScoreToken();
@@ -94,7 +94,7 @@ public:
 
 extern const s32 gTeamRowsThreePlayers[][4];
 extern const s32 gTeamRowsFourPlayers[][4];
-extern void *data_ov129_0211d344[];
+extern void *gTeamLineupEntryLists[];
 
 void EnterRunToTargetStateForPlayers();
 void AddTeamScore(s32 playerIndex, s32 amount);

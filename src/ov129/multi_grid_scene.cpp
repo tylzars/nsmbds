@@ -445,23 +445,26 @@ void MultiGridScene::StartHintFlipThenSlideIfTimeUp() {
 }
 
 u8 gMultiPatternCellsOfIndex1[16];
-u8 data_ov129_021223b4[28];
+u8 gMultiPatternCellsOfIndex10[28];
 
 const s32 gMultiSmallStepOffsets[5] = {1, -1, 1, -1, 1};
 const s32 gMultiLargeStepOffsets[5] = {2, -2, 2, -2, 2};
 u8 gMultiCellFlipEntryIndices[12] = {3, 4, 5, 1, 0, 0, 1, 2, 4, 3, 0, 0};
 u16 *gMultiCellPosXTables[3] = {gMultiCellPosXGridFour, gMultiCellPosXGridFive, gMultiCellPosXGridSix};
 u16 *gMultiCellPosYTables[3] = {gMultiCellPosYGridFour, gMultiCellPosYGridFive, gMultiCellPosYGridSix};
-u8 data_ov129_0211ad28[16] = {1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1};
+u8 gMultiPatternCellsOfIndex7[16] = {1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1};
 s32 gMultiParticleEntry6[4] = {0x41f800f8, 0x20ba, 0x600f3, -0xdf67};
 u8 gMultiPatternCellsOfIndex0[16] = {0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0};
 u8 gMultiPatternCellsOfIndex2[16] = {0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1};
 u8 gMultiPatternCellsOfIndex3[16] = {0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0};
-u8 data_ov129_0211acf8[16] = {1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1};
+u8 gMultiPatternCellsOfIndex4[16] = {1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1};
 s32 gMultiParticleEntry3[4] = {0x1f000ee, 0x20b9, 0x1fc00fc, -0xdf87};
-u8 data_ov129_0211adc4[28] = {0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-u8 data_ov129_0211ade0[28] = {1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0};
-u8 data_ov129_0211adfc[28] = {1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0};
+u8 gMultiPatternCellsOfIndex8[28] = {0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1,
+                                     0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+u8 gMultiPatternCellsOfIndex9[28] = {1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0,
+                                     1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0};
+u8 gMultiPatternCellsOfIndex11[28] = {1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0,
+                                      1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0};
 u8 gMultiScrambleTouchCountByLevel[28] = {1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 3,
                                           3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 0, 0, 0};
 u8 gMultiPatternCellsOfIndex12[28] = {0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1,
@@ -485,8 +488,8 @@ u16 gMultiCellPosYGridFive[26] = {0x20, 0x20, 0x20, 0x20, 0x20, 0x40, 0x40, 0x40
                                   0x60, 0x60, 0x80, 0x80, 0x80, 0x80, 0x80, 0xa0, 0xa0, 0xa0, 0xa0, 0xa0, 0};
 u8 *gMultiPatternCells[16] = {
     gMultiPatternCellsOfIndex0,  gMultiPatternCellsOfIndex1,  gMultiPatternCellsOfIndex2,  gMultiPatternCellsOfIndex3,
-    data_ov129_0211acf8,         data_ov129_0211ad08,         data_ov129_0211ad18,         data_ov129_0211ad28,
-    data_ov129_0211adc4,         data_ov129_0211ade0,         data_ov129_021223b4,         data_ov129_0211adfc,
+    gMultiPatternCellsOfIndex4,  gMultiPatternCellsOfIndex5,  gMultiPatternCellsOfIndex6,  gMultiPatternCellsOfIndex7,
+    gMultiPatternCellsOfIndex8,  gMultiPatternCellsOfIndex9,  gMultiPatternCellsOfIndex10, gMultiPatternCellsOfIndex11,
     gMultiPatternCellsOfIndex12, gMultiPatternCellsOfIndex13, gMultiPatternCellsOfIndex14, gMultiPatternCellsOfIndex15};
 u16 gMultiCellPosXGridSix[36] = {0x30, 0x50, 0x70, 0x90, 0xb0, 0xd0, 0x30, 0x50, 0x70, 0x90, 0xb0, 0xd0,
                                  0x30, 0x50, 0x70, 0x90, 0xb0, 0xd0, 0x30, 0x50, 0x70, 0x90, 0xb0, 0xd0,
@@ -1178,8 +1181,8 @@ void MultiGridScene::AdvanceAlternatingOffsetThenScroll() {
     SetSubBg2Scroll(scrollHorizontal, scrollVertical);
 }
 
-u8 data_ov129_0211ad18[16] = {0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1};
-u8 data_ov129_0211ad08[16] = {1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1};
+u8 gMultiPatternCellsOfIndex6[16] = {0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1};
+u8 gMultiPatternCellsOfIndex5[16] = {1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1};
 KindTableRecord gMultiGridSceneRecord = {{CreateMultiGridScene, 0x177, 0x177}, 2, 5, gMultiGridSceneArchiveSlots};
 s32 gMultiParticleEntry5[6] = {0x500f5, 0x2079, 0x41f800f8, 0x207a, 0x1f500f5, -0xdf67};
 void *gMultiParticleEntries[8] = {gMultiParticleEntry0, gMultiParticleEntry1, gMultiParticleEntry2,
