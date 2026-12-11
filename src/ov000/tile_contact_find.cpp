@@ -59,25 +59,25 @@ u32 TileContact::FindTopContacts(u32 requestFlags, s32 xShift) {
     mNextAttached[0] = NULL;
     bounds = gBoundsListHead;
     mAttachCandidates[0] = NULL;
-    while (bounds != NULL) {
+    for (; bounds != NULL; bounds = bounds->mNext) {
         if ((u8) (bounds->mOptionFlags & 1) && (requestFlags & 0x2000)) {
-            goto next;
+            continue;
         }
         if ((u8) (bounds->mScanFlags & BOUNDS_SCAN_FLAG_NO_TOP_CONTACT)) {
-            goto next;
+            continue;
         }
         if (mDepthFilter != bounds->mDepthFilter && mDepthFilter != TILE_CONTACT_DEPTH_FILTER_ANY &&
             bounds->mDepthFilter != BOUNDS_DEPTH_FILTER_ANY) {
-            goto next;
+            continue;
         }
         if ((u8) (bounds->mScanFlags & BOUNDS_SCAN_FLAGS_EXCLUDED)) {
-            goto next;
+            continue;
         }
         if (mOwner == bounds->mOwner) {
-            goto next;
+            continue;
         }
         if ((u8) (bounds->mScanFlags & 0x10) && (mContactFlags & 0x100)) {
-            goto next;
+            continue;
         }
         topSpan.x = topOffsets.x;
         topSpan.y = topOffsets.y;
@@ -88,18 +88,18 @@ u32 TileContact::FindTopContacts(u32 requestFlags, s32 xShift) {
         boundsLeft = xShift + bounds->mTopLeft.mX;
         boundsRight = xShift + bounds->mBottomRight.mX;
         if (topSpan.x > boundsRight) {
-            goto next;
+            continue;
         }
         if (topSpan.y < boundsLeft) {
-            goto next;
+            continue;
         }
         boundsTop = bounds->mTopLeft.mY;
         if (topSpan.z > boundsTop) {
-            goto next;
+            continue;
         }
         boundsBottom = bounds->mBottomRight.mY;
         if (topSpan.z < (s32) boundsBottom) {
-            goto next;
+            continue;
         }
         boundsValue = bounds->mUnk_60;
         if (boundsValue & 0x20000) {
@@ -170,8 +170,6 @@ u32 TileContact::FindTopContacts(u32 requestFlags, s32 xShift) {
         if (bounds->mTopContactFunc != NULL && mOwner != NULL) {
             ((void (*)(void *, void *)) bounds->mTopContactFunc)(bounds->mOwner, mOwner);
         }
-    next:
-        bounds = bounds->mNext;
     }
     if (hasContact != 0) {
         s32 positionYLimit = mPosition->y + 0x8000;

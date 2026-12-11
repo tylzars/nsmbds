@@ -74,26 +74,26 @@ u32 TileContact::FindUndersideContacts(u32 requestFlags, s32 wrapOffset) {
     mNextAttached[1] = NULL;
     bounds = gBoundsListHead;
     mAttachCandidates[1] = NULL;
-    while (bounds != NULL) {
+    for (; bounds != NULL; bounds = bounds->mNext) {
         boundsValue = bounds->mUnk_60;
         if ((u8) (bounds->mOptionFlags & 1) && (requestFlags & 0x2000)) {
-            goto next;
+            continue;
         }
         if ((u8) (bounds->mScanFlags & BOUNDS_SCAN_FLAG_NO_UNDERSIDE_CONTACT)) {
-            goto next;
+            continue;
         }
         if (mDepthFilter != bounds->mDepthFilter && mDepthFilter != TILE_CONTACT_DEPTH_FILTER_ANY &&
             bounds->mDepthFilter != BOUNDS_DEPTH_FILTER_ANY) {
-            goto next;
+            continue;
         }
         if (gIsTileProbeBitsMasked != 0 && (boundsValue & 0x1c0000)) {
-            goto next;
+            continue;
         }
         if ((u8) (bounds->mScanFlags & BOUNDS_SCAN_FLAGS_EXCLUDED)) {
-            goto next;
+            continue;
         }
         if (mOwner == bounds->mOwner) {
-            goto next;
+            continue;
         }
         undersideSegment.x = undersideOffset.x;
         undersideSegment.y = undersideOffset.y;
@@ -104,15 +104,15 @@ u32 TileContact::FindUndersideContacts(u32 requestFlags, s32 wrapOffset) {
         left = wrapOffset + bounds->mTopLeft.mX;
         rightEdge = wrapOffset + bounds->mBottomRight.mX;
         if (undersideSegment.x > rightEdge || undersideSegment.y < left) {
-            goto next;
+            continue;
         }
         j = bounds->mTopLeft.mY;
         if (undersideSegment.z > j) {
-            goto next;
+            continue;
         }
         bottom = bounds->mBottomRight.mY;
         if (undersideSegment.z < bottom) {
-            goto next;
+            continue;
         }
         if (boundsValue & 0x20000) {
             if (requestFlags & 0x100000) {
@@ -168,8 +168,6 @@ u32 TileContact::FindUndersideContacts(u32 requestFlags, s32 wrapOffset) {
         if (bounds->mUndersideContactFunc != NULL && mOwner != NULL) {
             bounds->mUndersideContactFunc(bounds->mOwner, mOwner);
         }
-    next:
-        bounds = bounds->mNext;
     }
     if (result != 0) {
         s32 lowestAllowedY = mPosition->y - 0x8000;
@@ -221,26 +219,26 @@ u32 TileContact::FindSideContacts(u32 requestFlags, u32 side, s32 wrapOffset) {
     mNextAttached[2] = NULL;
     bounds = gBoundsListHead;
     mAttachCandidates[2] = NULL;
-    while (bounds != NULL) {
+    for (; bounds != NULL; bounds = bounds->mNext) {
         boundsValue = bounds->mUnk_60;
         if ((u8) (bounds->mOptionFlags & 1) && (requestFlags & 0x2000)) {
-            goto next;
+            continue;
         }
         if ((u8) (bounds->mScanFlags & BOUNDS_SCAN_FLAG_NO_SIDE_CONTACT)) {
-            goto next;
+            continue;
         }
         if (mDepthFilter != bounds->mDepthFilter && mDepthFilter != TILE_CONTACT_DEPTH_FILTER_ANY &&
             bounds->mDepthFilter != BOUNDS_DEPTH_FILTER_ANY) {
-            goto next;
+            continue;
         }
         if (gIsTileProbeBitsMasked != 0 && (boundsValue & 0x1c0000)) {
-            goto next;
+            continue;
         }
         if ((u8) (bounds->mScanFlags & BOUNDS_SCAN_FLAGS_EXCLUDED)) {
-            goto next;
+            continue;
         }
         if (mOwner == bounds->mOwner) {
-            goto next;
+            continue;
         }
         sideSegment.x = sideOffset.x;
         sideSegment.y = sideOffset.y;
@@ -281,7 +279,7 @@ u32 TileContact::FindSideContacts(u32 requestFlags, u32 side, s32 wrapOffset) {
             }
         }
         if (verticalHits == 0) {
-            goto next;
+            continue;
         }
         if (boundsValue & 0x20000) {
             if (requestFlags & 0x100000) {
@@ -345,8 +343,6 @@ u32 TileContact::FindSideContacts(u32 requestFlags, u32 side, s32 wrapOffset) {
         if (bounds->mSideContactFunc != NULL && mOwner != NULL) {
             bounds->mSideContactFunc(bounds->mOwner, mOwner);
         }
-    next:
-        bounds = bounds->mNext;
     }
     if (result != 0) {
         s32 wrappedPosX = mPosition->x & gWrapMask;
@@ -396,62 +392,55 @@ u32 TileContact::FindSideContactsInBounds(Bounds *bounds, u32 side, s32 wrapOffs
     position.y = positionPtr->y;
     position.z = positionPtr->z;
     position.x &= gWrapMask;
-    if (mDepthFilter != bounds->mDepthFilter && mDepthFilter != TILE_CONTACT_DEPTH_FILTER_ANY &&
-        bounds->mDepthFilter != BOUNDS_DEPTH_FILTER_ANY) {
-        goto end;
-    }
-    if ((u8) (bounds->mScanFlags & BOUNDS_SCAN_FLAGS_EXCLUDED)) {
-        goto end;
-    }
-    if (mOwner == bounds->mOwner) {
-        goto end;
-    }
-    sideSegment.x = sideOffset.x;
-    sideSegment.y = sideOffset.y;
-    sideSegment.z = sideOffset.z;
-    sideSegment.x += position.x;
-    sideSegment.y += position.y;
-    sideSegment.z += position.y;
-    left = wrapOffset + bounds->mTopLeft.mX;
-    rightEdge = wrapOffset + bounds->mBottomRight.mX;
-    rightLimit = rightEdge;
-    top = bounds->mTopLeft.mY;
-    verticalHits = 0;
-    if (sideSegment.y <= top) {
-        if (sideSegment.y >= bounds->mBottomRight.mY) {
-            verticalHits |= 1;
+    if ((mDepthFilter == bounds->mDepthFilter || mDepthFilter == TILE_CONTACT_DEPTH_FILTER_ANY ||
+         bounds->mDepthFilter == BOUNDS_DEPTH_FILTER_ANY) &&
+        !(u8) (bounds->mScanFlags & BOUNDS_SCAN_FLAGS_EXCLUDED) && mOwner != bounds->mOwner) {
+        sideSegment.x = sideOffset.x;
+        sideSegment.y = sideOffset.y;
+        sideSegment.z = sideOffset.z;
+        sideSegment.x += position.x;
+        sideSegment.y += position.y;
+        sideSegment.z += position.y;
+        left = wrapOffset + bounds->mTopLeft.mX;
+        rightEdge = wrapOffset + bounds->mBottomRight.mX;
+        rightLimit = rightEdge;
+        top = bounds->mTopLeft.mY;
+        verticalHits = 0;
+        if (sideSegment.y <= top) {
+            if (sideSegment.y >= bounds->mBottomRight.mY) {
+                verticalHits |= 1;
+            }
         }
-    }
-    if (sideSegment.z <= top) {
-        if (sideSegment.z >= bounds->mBottomRight.mY) {
-            verticalHits |= 2;
+        if (sideSegment.z <= top) {
+            if (sideSegment.z >= bounds->mBottomRight.mY) {
+                verticalHits |= 2;
+            }
         }
-    }
-    if (verticalHits == 0) {
-        if (sideSegment.y <= bounds->mBottomRight.mY) {
-            top = bounds->mTopLeft.mY;
-            if (sideSegment.z >= top) {
-                verticalHits = 4;
+        if (verticalHits == 0) {
+            if (sideSegment.y <= bounds->mBottomRight.mY) {
+                top = bounds->mTopLeft.mY;
+                if (sideSegment.z >= top) {
+                    verticalHits = 4;
+                }
+            }
+        }
+        if (verticalHits != 0) {
+            if (sideSegment.x >= left) {
+                if (sideSegment.x <= rightLimit) {
+                    contactBits = 4 << side;
+                    pushAmount = (side != 0) ? (sideSegment.x - rightLimit) : (sideSegment.x - left);
+                    if (verticalHits == 3) {
+                        contactBits |= 16 << side;
+                    }
+                    if (pushAmount != 0) {
+                        position.x -= pushAmount;
+                        contactBits |= 1 << side;
+                    }
+                    result |= contactBits;
+                }
             }
         }
     }
-    if (verticalHits != 0) {
-        if (sideSegment.x >= left) {
-            if (sideSegment.x <= rightLimit) {
-                contactBits = 4 << side;
-                pushAmount = (side != 0) ? (sideSegment.x - rightLimit) : (sideSegment.x - left);
-                if (verticalHits == 3) {
-                    contactBits |= 16 << side;
-                }
-                if (pushAmount != 0) {
-                    position.x -= pushAmount;
-                    contactBits |= 1 << side;
-                }
-                result |= contactBits;
-            }
-        }
-    }
-end:
     if (result != 0) {
         s32 wrappedPosX = mPosition->x & gWrapMask;
         if (position.x >= wrappedPosX + 0x8000) {

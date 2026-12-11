@@ -373,7 +373,7 @@ ThreePartBandPoint *ThreePartCurveBand::AssignParts(ThreePartBandPoint *point, T
             s32 nextDistanceFirst = point[1].mDistance;
             if (nextDistanceFirst == 0x20000) {
                 point++;
-                goto L_second;
+                break;
             }
             if (nextDistanceFirst > 0x20000) {
                 PlaneVector firstSplitPos;
@@ -397,14 +397,15 @@ ThreePartBandPoint *ThreePartCurveBand::AssignParts(ThreePartBandPoint *point, T
                     point->mPos.mY = firstSplitPos.mY;
                 }
                 point->mDistance = 0x20000;
-                goto L_second;
+                break;
             }
             point++;
-        } while (point != firstLoopLastPoint);
-        point->mPart = 0;
-        return bandEnd;
+            if (point == firstLoopLastPoint) {
+                point->mPart = 0;
+                return bandEnd;
+            }
+        } while (1);
     }
-L_second:
     s32 doubledTotalLength = totalLength * 2;
     if (point->mDistance < doubledTotalLength - 0x20000) {
         ThreePartBandPoint *secondLoopLastPoint = bandEnd - 1;
@@ -413,7 +414,7 @@ L_second:
             s32 nextDistanceSecond = point[1].mDistance;
             if (nextDistanceSecond == doubledTotalLength - 0x20000) {
                 point++;
-                goto L_end;
+                break;
             }
             if (nextDistanceSecond > doubledTotalLength - 0x20000) {
                 PlaneVector secondSplitPos;
@@ -439,14 +440,15 @@ L_second:
                     point->mPos.mY = secondSplitPos.mY;
                 }
                 point->mDistance = doubledTotalLength - 0x20000;
-                goto L_end;
+                break;
             }
             point++;
-        } while (point != secondLoopLastPoint);
-        point->mPart = 1;
-        return bandEnd;
+            if (point == secondLoopLastPoint) {
+                point->mPart = 1;
+                return bandEnd;
+            }
+        } while (1);
     }
-L_end:
     do {
         point->mPart = 2;
         point++;

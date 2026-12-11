@@ -952,89 +952,90 @@ void MultiTokenScene::AdvanceBridgeDrawing() {
             isReleased = 0;
         }
         if (isReleased != 0) {
-            if (mStrokeStarts[i].mX == -1 || mStrokeStarts[i].mY == -1 || previousColumn == -1 || previousRow == -1) {
-                goto l_719c;
-            }
-            if (mHasBridgeFirstByPlayer[i] == 0) {
-                if (func_ov129_020c6b74_inline(previousColumn - mStrokeStarts[i].mX) < 16 &&
-                    func_ov129_020c6b74_inline(previousRow - mStrokeStarts[i].mY) < 16) {
-                    goto l_719c;
-                }
-                if (previousColumn >= 33 && previousColumn <= 63) {
-                    if (mStrokeStarts[i].mX >= 65 && mStrokeStarts[i].mX <= 95) {
-                        mBridgeFirstPoints[i].mX = 96;
-                        mBridgeFirstPoints[i].mY = mStrokeStarts[i].mY;
-                        mBridgeSecondPoints[i].mX = 32;
-                        mBridgeSecondPoints[i].mY = mLastTouchPoints[i].mY;
-                    }
-                } else if (previousColumn >= 65 && previousColumn <= 95) {
-                    if (mStrokeStarts[i].mX >= 33 && mStrokeStarts[i].mX <= 63) {
-                        mBridgeFirstPoints[i].mX = 32;
-                        mBridgeFirstPoints[i].mY = mStrokeStarts[i].mY;
-                        mBridgeSecondPoints[i].mX = 96;
-                        mBridgeSecondPoints[i].mY = mLastTouchPoints[i].mY;
-                    }
-                } else if (previousColumn >= 97 && previousColumn <= 127) {
-                    if (mStrokeStarts[i].mX >= 129 && mStrokeStarts[i].mX <= 159) {
-                        mBridgeFirstPoints[i].mX = 160;
-                        mBridgeFirstPoints[i].mY = mStrokeStarts[i].mY;
-                        mBridgeSecondPoints[i].mX = 96;
-                        mBridgeSecondPoints[i].mY = mLastTouchPoints[i].mY;
-                    }
-                } else if (previousColumn >= 129 && previousColumn <= 159) {
-                    if (mStrokeStarts[i].mX >= 97 && mStrokeStarts[i].mX <= 127) {
-                        mBridgeFirstPoints[i].mX = 96;
-                        mBridgeFirstPoints[i].mY = mStrokeStarts[i].mY;
-                        mBridgeSecondPoints[i].mX = 160;
-                        mBridgeSecondPoints[i].mY = mLastTouchPoints[i].mY;
-                    }
-                } else if (previousColumn >= 161 && previousColumn <= 191) {
-                    if (mStrokeStarts[i].mX >= 193 && mStrokeStarts[i].mX <= 223) {
-                        mBridgeFirstPoints[i].mX = 224;
-                        mBridgeFirstPoints[i].mY = mStrokeStarts[i].mY;
-                        mBridgeSecondPoints[i].mX = 160;
-                        mBridgeSecondPoints[i].mY = mLastTouchPoints[i].mY;
-                    }
-                } else if (previousColumn >= 193 && previousColumn <= 223) {
-                    if (mStrokeStarts[i].mX >= 161 && mStrokeStarts[i].mX <= 191) {
-                        mBridgeFirstPoints[i].mX = 160;
-                        mBridgeFirstPoints[i].mY = mStrokeStarts[i].mY;
-                        mBridgeSecondPoints[i].mX = 224;
-                        mBridgeSecondPoints[i].mY = mLastTouchPoints[i].mY;
-                    }
-                }
-                if (mBridgeFirstPoints[i].mX >= 0 && mBridgeSecondPoints[i].mX >= 0) {
-                    if (func_ov129_020c6b74_inline2(this, &mBridgeFirstPoints[i], &mBridgeSecondPoints[i]) != 0) {
-                        mHasBridgeFirstByPlayer[i] = 1;
-                        mHasBridgeSecondByPlayer[i] = 1;
-                    }
-                }
-            } else if (mHasBridgeSecondByPlayer[i] == 0) {
-                s32 lastColumnDistance = func_ov129_020c6b74_inline(previousColumn - mBridgeFirstPoints[i].mX);
-                s32 startColumnDistance = func_ov129_020c6b74_inline(mStrokeStarts[i].mX - mBridgeFirstPoints[i].mX);
-                if (lastColumnDistance >= startColumnDistance) {
-                    if (func_ov129_020c6b74_inline(previousColumn - mBridgeFirstPoints[i].mX) >= 32) {
-                        if (previousColumn < mBridgeFirstPoints[i].mX) {
-                            mBridgeSecondPoints[i].mX = mBridgeFirstPoints[i].mX - 64;
-                        } else {
-                            mBridgeSecondPoints[i].mX = mBridgeFirstPoints[i].mX + 64;
+            if (mStrokeStarts[i].mX != -1 && mStrokeStarts[i].mY != -1 && previousColumn != -1 &&
+                previousRow != -1) {
+                if (mHasBridgeFirstByPlayer[i] == 0) {
+                    if (func_ov129_020c6b74_inline(previousColumn - mStrokeStarts[i].mX) >= 16 ||
+                        func_ov129_020c6b74_inline(previousRow - mStrokeStarts[i].mY) >= 16) {
+                        if (previousColumn >= 33 && previousColumn <= 63) {
+                            if (mStrokeStarts[i].mX >= 65 && mStrokeStarts[i].mX <= 95) {
+                                mBridgeFirstPoints[i].mX = 96;
+                                mBridgeFirstPoints[i].mY = mStrokeStarts[i].mY;
+                                mBridgeSecondPoints[i].mX = 32;
+                                mBridgeSecondPoints[i].mY = mLastTouchPoints[i].mY;
+                            }
+                        } else if (previousColumn >= 65 && previousColumn <= 95) {
+                            if (mStrokeStarts[i].mX >= 33 && mStrokeStarts[i].mX <= 63) {
+                                mBridgeFirstPoints[i].mX = 32;
+                                mBridgeFirstPoints[i].mY = mStrokeStarts[i].mY;
+                                mBridgeSecondPoints[i].mX = 96;
+                                mBridgeSecondPoints[i].mY = mLastTouchPoints[i].mY;
+                            }
+                        } else if (previousColumn >= 97 && previousColumn <= 127) {
+                            if (mStrokeStarts[i].mX >= 129 && mStrokeStarts[i].mX <= 159) {
+                                mBridgeFirstPoints[i].mX = 160;
+                                mBridgeFirstPoints[i].mY = mStrokeStarts[i].mY;
+                                mBridgeSecondPoints[i].mX = 96;
+                                mBridgeSecondPoints[i].mY = mLastTouchPoints[i].mY;
+                            }
+                        } else if (previousColumn >= 129 && previousColumn <= 159) {
+                            if (mStrokeStarts[i].mX >= 97 && mStrokeStarts[i].mX <= 127) {
+                                mBridgeFirstPoints[i].mX = 96;
+                                mBridgeFirstPoints[i].mY = mStrokeStarts[i].mY;
+                                mBridgeSecondPoints[i].mX = 160;
+                                mBridgeSecondPoints[i].mY = mLastTouchPoints[i].mY;
+                            }
+                        } else if (previousColumn >= 161 && previousColumn <= 191) {
+                            if (mStrokeStarts[i].mX >= 193 && mStrokeStarts[i].mX <= 223) {
+                                mBridgeFirstPoints[i].mX = 224;
+                                mBridgeFirstPoints[i].mY = mStrokeStarts[i].mY;
+                                mBridgeSecondPoints[i].mX = 160;
+                                mBridgeSecondPoints[i].mY = mLastTouchPoints[i].mY;
+                            }
+                        } else if (previousColumn >= 193 && previousColumn <= 223) {
+                            if (mStrokeStarts[i].mX >= 161 && mStrokeStarts[i].mX <= 191) {
+                                mBridgeFirstPoints[i].mX = 160;
+                                mBridgeFirstPoints[i].mY = mStrokeStarts[i].mY;
+                                mBridgeSecondPoints[i].mX = 224;
+                                mBridgeSecondPoints[i].mY = mLastTouchPoints[i].mY;
+                            }
                         }
-                        mBridgeFirstPoints[i].mY = mBridgeSecondPoints[i].mY;
-                        mBridgeSecondPoints[i].mY = mLastTouchPoints[i].mY;
-                    }
-                } else {
-                    if (func_ov129_020c6b74_inline(mStrokeStarts[i].mX - mBridgeFirstPoints[i].mX) >= 32) {
-                        if (mStrokeStarts[i].mX < mBridgeFirstPoints[i].mX) {
-                            mBridgeSecondPoints[i].mX = mBridgeFirstPoints[i].mX - 64;
-                        } else {
-                            mBridgeSecondPoints[i].mX = mBridgeFirstPoints[i].mX + 64;
+                        if (mBridgeFirstPoints[i].mX >= 0 && mBridgeSecondPoints[i].mX >= 0) {
+                            if (func_ov129_020c6b74_inline2(this, &mBridgeFirstPoints[i],
+                                                            &mBridgeSecondPoints[i]) != 0) {
+                                mHasBridgeFirstByPlayer[i] = 1;
+                                mHasBridgeSecondByPlayer[i] = 1;
+                            }
                         }
-                        mBridgeSecondPoints[i].mY = mStrokeStarts[i].mY;
                     }
-                }
-                if (mBridgeFirstPoints[i].mX >= 0 && mBridgeSecondPoints[i].mX >= 0) {
-                    if (func_ov129_020c6b74_inline2(this, &mBridgeFirstPoints[i], &mBridgeSecondPoints[i]) != 0) {
-                        mHasBridgeSecondByPlayer[i] = 1;
+                } else if (mHasBridgeSecondByPlayer[i] == 0) {
+                    s32 lastColumnDistance = func_ov129_020c6b74_inline(previousColumn - mBridgeFirstPoints[i].mX);
+                    s32 startColumnDistance =
+                        func_ov129_020c6b74_inline(mStrokeStarts[i].mX - mBridgeFirstPoints[i].mX);
+                    if (lastColumnDistance >= startColumnDistance) {
+                        if (func_ov129_020c6b74_inline(previousColumn - mBridgeFirstPoints[i].mX) >= 32) {
+                            if (previousColumn < mBridgeFirstPoints[i].mX) {
+                                mBridgeSecondPoints[i].mX = mBridgeFirstPoints[i].mX - 64;
+                            } else {
+                                mBridgeSecondPoints[i].mX = mBridgeFirstPoints[i].mX + 64;
+                            }
+                            mBridgeFirstPoints[i].mY = mBridgeSecondPoints[i].mY;
+                            mBridgeSecondPoints[i].mY = mLastTouchPoints[i].mY;
+                        }
+                    } else {
+                        if (func_ov129_020c6b74_inline(mStrokeStarts[i].mX - mBridgeFirstPoints[i].mX) >= 32) {
+                            if (mStrokeStarts[i].mX < mBridgeFirstPoints[i].mX) {
+                                mBridgeSecondPoints[i].mX = mBridgeFirstPoints[i].mX - 64;
+                            } else {
+                                mBridgeSecondPoints[i].mX = mBridgeFirstPoints[i].mX + 64;
+                            }
+                            mBridgeSecondPoints[i].mY = mStrokeStarts[i].mY;
+                        }
+                    }
+                    if (mBridgeFirstPoints[i].mX >= 0 && mBridgeSecondPoints[i].mX >= 0) {
+                        if (func_ov129_020c6b74_inline2(this, &mBridgeFirstPoints[i], &mBridgeSecondPoints[i]) != 0) {
+                            mHasBridgeSecondByPlayer[i] = 1;
+                        }
                     }
                 }
             }

@@ -429,152 +429,152 @@ void CourseScene::AdvanceActiveState() {
     mEmitterManagers.AdvanceEmitterManagers();
     UpdateZoom();
     UpdateShakes();
-    if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() == 0) {
-        goto end;
-    }
-    if (gCourseEndFlags & COURSE_END_SLOT_BITS) {
-        gTimeRemainingRoundedUp = (gTimeRemaining + 0xfff) >> 12;
-        gGlobalReactionFlags |= 0x100;
-        mStep = COURSE_SCENE_STEP_GROW_MENU;
-        mState = 3;
-        goto end;
-    }
-    {
-        BOOL usesUpperFileIds = gLinkSessionKind != 0;
-        if (usesUpperFileIds) {
-            BOOL speedUpMusic = FALSE;
-            s32 slotIndex = 0;
-            do {
-                s32 goalCount = GetGoalCount();
-                if (goalCount - (s32) GetCollectedCoinCount(slotIndex) < 2 || GetSlotLivesRemaining(slotIndex) == 1) {
-                    speedUpMusic = TRUE;
-                    break;
-                }
-                slotIndex++;
-            } while (slotIndex < 2);
-            if (speedUpMusic) {
-                TrySetTempoRatio(0x166);
-            } else {
-                TrySetTempoRatio(0x100);
-            }
+    if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() != 0) {
+        if (gCourseEndFlags & COURSE_END_SLOT_BITS) {
+            gTimeRemainingRoundedUp = (gTimeRemaining + 0xfff) >> 12;
+            gGlobalReactionFlags |= 0x100;
+            mStep = COURSE_SCENE_STEP_GROW_MENU;
+            mState = 3;
         } else {
-            s32 timeLeft = gTimeRemaining;
-            if (timeLeft != 0) {
-                if (gTimeRemainingGateFlags == 0) {
-                    gTimeRemaining -= 0x5c;
-                    if (gTimeRemaining <= 0) {
-                        gTimeRemaining = 0;
-                        data_ov000_020ca880 |= 4;
-                    } else if (((gTimeRemaining + 0xfff) >> 12) <= 100) {
-                        if (gTempoRatio != 0x166) {
-                            TrySetTempoRatio(0x166);
-                            StartSoundId(SE_SYS_HURRY_UP, NULL);
+            {
+                BOOL usesUpperFileIds = gLinkSessionKind != 0;
+                if (usesUpperFileIds) {
+                    BOOL speedUpMusic = FALSE;
+                    s32 slotIndex = 0;
+                    do {
+                        s32 goalCount = GetGoalCount();
+                        if (goalCount - (s32) GetCollectedCoinCount(slotIndex) < 2 ||
+                            GetSlotLivesRemaining(slotIndex) == 1) {
+                            speedUpMusic = TRUE;
+                            break;
+                        }
+                        slotIndex++;
+                    } while (slotIndex < 2);
+                    if (speedUpMusic) {
+                        TrySetTempoRatio(0x166);
+                    } else {
+                        TrySetTempoRatio(0x100);
+                    }
+                } else {
+                    s32 timeLeft = gTimeRemaining;
+                    if (timeLeft != 0) {
+                        if (gTimeRemainingGateFlags == 0) {
+                            gTimeRemaining -= 0x5c;
+                            if (gTimeRemaining <= 0) {
+                                gTimeRemaining = 0;
+                                data_ov000_020ca880 |= 4;
+                            } else if (((gTimeRemaining + 0xfff) >> 12) <= 100) {
+                                if (gTempoRatio != 0x166) {
+                                    TrySetTempoRatio(0x166);
+                                    StartSoundId(SE_SYS_HURRY_UP, NULL);
+                                }
+                            }
                         }
                     }
                 }
             }
-        }
-    }
-    AdvanceEntryObjects();
-    {
-        BOOL g = data_ov000_020ca880 == 0;
-        if (g) {
-            if (gTileMapView->UpdateStuckWatch()) {
-                gMenuChoiceIndex = 1;
-                gMenuPage = 9;
-                CreateLinesCanvasIfLayoutChanged(15, 0, gMessageFile);
-                gMenuIsPagePreselected = 1;
-            }
-            if (gMenuIsPagePreselected != 0) {
-                openRequested = 1;
-            } else if (mMenuRequested == 0) {
-                u32 slotIndex = 0;
-                while (slotIndex < GetSlotCount()) {
-                    if (data_02087650[slotIndex].mPressedBits & DOWN_AND_PRESSED_BITS_START) {
-                        mMenuSlot = slotIndex;
-                        mMenuRequested = 1;
-                        break;
+            AdvanceEntryObjects();
+            {
+                BOOL g = data_ov000_020ca880 == 0;
+                if (g) {
+                    if (gTileMapView->UpdateStuckWatch()) {
+                        gMenuChoiceIndex = 1;
+                        gMenuPage = 9;
+                        CreateLinesCanvasIfLayoutChanged(15, 0, gMessageFile);
+                        gMenuIsPagePreselected = 1;
                     }
-                    slotIndex++;
+                    if (gMenuIsPagePreselected != 0) {
+                        openRequested = 1;
+                    } else if (mMenuRequested == 0) {
+                        u32 slotIndex = 0;
+                        while (slotIndex < GetSlotCount()) {
+                            if (data_02087650[slotIndex].mPressedBits & DOWN_AND_PRESSED_BITS_START) {
+                                mMenuSlot = slotIndex;
+                                mMenuRequested = 1;
+                                break;
+                            }
+                            slotIndex++;
+                        }
+                    }
+                    if (mMenuRequested != 0) {
+                        BOOL noFadeOutPending = gFadeOutRequestedSlotBits == 0;
+                        if (noFadeOutPending) {
+                            mMenuRequested = 0;
+                            openRequested = 1;
+                        }
+                    }
                 }
             }
-            if (mMenuRequested != 0) {
-                BOOL noFadeOutPending = gFadeOutRequestedSlotBits == 0;
-                if (noFadeOutPending) {
-                    mMenuRequested = 0;
-                    openRequested = 1;
+            if (openRequested != 0) {
+                if (gMenuIsPagePreselected == 0) {
+                    SetCurrentSeqPaused(1);
+                    StartSoundId(SE_SYS_PAUSE, NULL);
                 }
+                openRequested = 1;
+                gMenuOpen = 1;
+                gSoundRequestBlockFlags |= 2;
+                gExecuteBlockedMask |= 0x80;
+                mMenuScale = 0x1000;
+                mStep = COURSE_SCENE_STEP_MENU_FULL_SIZE;
+                mMenuInputEnabled = 0x3c;
+                if (gMenuIsPagePreselected == 0) {
+                    gMenuPage = 0;
+                    CreateLinesCanvasForMenuPage();
+                }
+                gMenuCursorRow = 0;
+                mCloseRequested = 0;
+                mState = 2;
+            }
+            if (gCourseSceneFlags & COURSE_SCENE_FLAG_MIRROR_START) {
+                gCourseSceneFlags &= ~COURSE_SCENE_FLAG_MIRROR_START;
+                gExecuteBlockedMask |= 0x2e;
+            }
+            if (gCourseSceneFlags & COURSE_SCENE_FLAG_MIRROR_END) {
+                gCourseSceneFlags &= ~COURSE_SCENE_FLAG_MIRROR_END;
+                gExecuteBlockedMask &= ~0x2e;
+            }
+            if (gCourseSceneFlags & 1) {
+                gCourseSceneFlags &= ~1;
+                gExecuteBlockedMask |= 0xc;
+            }
+            if (gCourseSceneFlags & 2) {
+                gCourseSceneFlags &= ~2;
+                gExecuteBlockedMask |= 0x60;
+            }
+            if (gCourseSceneFlags & 4) {
+                gCourseSceneFlags &= ~4;
+                gExecuteBlockedMask &= ~0xc;
+            }
+            if (gCourseSceneFlags & 8) {
+                gCourseSceneFlags &= ~8;
+                gExecuteBlockedMask &= ~0x60;
+            }
+            gGlobalReactionFlags &= ~0x1e;
+            gKnockUpRectMasks[0] = 0;
+            gKnockUpRectMasks[1] = 0;
+            if (gCourseSceneFlags & 0x10) {
+                gCourseSceneFlags &= ~0x10;
+                gGlobalReactionFlags |= 0xa;
+                gKnockUpRectMasks[0] = gShakeKnockUpRectMasks[0];
+            }
+            if (gCourseSceneFlags & 0x20) {
+                gCourseSceneFlags &= ~0x20;
+                gGlobalReactionFlags |= 0x14;
+                gKnockUpRectMasks[1] = gShakeKnockUpRectMasks[1];
+            }
+            gNudgeKindBits = 0;
+            gNudgeRectMask = 0;
+            if (gCourseSceneFlags & 0x40) {
+                gCourseSceneFlags &= ~0x40;
+                gNudgeKindBits |= 1;
+                gNudgeRectMask = gShakeNudgeRectMask;
+            }
+            if (gCourseSceneFlags & 0x80) {
+                gCourseSceneFlags &= ~0x80;
+                gNudgeKindBits |= 2;
+                gNudgeRectMask = gShakeNudgeRectMask;
             }
         }
-    }
-    if (openRequested != 0) {
-        if (gMenuIsPagePreselected == 0) {
-            SetCurrentSeqPaused(1);
-            StartSoundId(SE_SYS_PAUSE, NULL);
-        }
-        openRequested = 1;
-        gMenuOpen = 1;
-        gSoundRequestBlockFlags |= 2;
-        gExecuteBlockedMask |= 0x80;
-        mMenuScale = 0x1000;
-        mStep = COURSE_SCENE_STEP_MENU_FULL_SIZE;
-        mMenuInputEnabled = 0x3c;
-        if (gMenuIsPagePreselected == 0) {
-            gMenuPage = 0;
-            CreateLinesCanvasForMenuPage();
-        }
-        gMenuCursorRow = 0;
-        mCloseRequested = 0;
-        mState = 2;
-    }
-    if (gCourseSceneFlags & COURSE_SCENE_FLAG_MIRROR_START) {
-        gCourseSceneFlags &= ~COURSE_SCENE_FLAG_MIRROR_START;
-        gExecuteBlockedMask |= 0x2e;
-    }
-    if (gCourseSceneFlags & COURSE_SCENE_FLAG_MIRROR_END) {
-        gCourseSceneFlags &= ~COURSE_SCENE_FLAG_MIRROR_END;
-        gExecuteBlockedMask &= ~0x2e;
-    }
-    if (gCourseSceneFlags & 1) {
-        gCourseSceneFlags &= ~1;
-        gExecuteBlockedMask |= 0xc;
-    }
-    if (gCourseSceneFlags & 2) {
-        gCourseSceneFlags &= ~2;
-        gExecuteBlockedMask |= 0x60;
-    }
-    if (gCourseSceneFlags & 4) {
-        gCourseSceneFlags &= ~4;
-        gExecuteBlockedMask &= ~0xc;
-    }
-    if (gCourseSceneFlags & 8) {
-        gCourseSceneFlags &= ~8;
-        gExecuteBlockedMask &= ~0x60;
-    }
-    gGlobalReactionFlags &= ~0x1e;
-    gKnockUpRectMasks[0] = 0;
-    gKnockUpRectMasks[1] = 0;
-    if (gCourseSceneFlags & 0x10) {
-        gCourseSceneFlags &= ~0x10;
-        gGlobalReactionFlags |= 0xa;
-        gKnockUpRectMasks[0] = gShakeKnockUpRectMasks[0];
-    }
-    if (gCourseSceneFlags & 0x20) {
-        gCourseSceneFlags &= ~0x20;
-        gGlobalReactionFlags |= 0x14;
-        gKnockUpRectMasks[1] = gShakeKnockUpRectMasks[1];
-    }
-    gNudgeKindBits = 0;
-    gNudgeRectMask = 0;
-    if (gCourseSceneFlags & 0x40) {
-        gCourseSceneFlags &= ~0x40;
-        gNudgeKindBits |= 1;
-        gNudgeRectMask = gShakeNudgeRectMask;
-    }
-    if (gCourseSceneFlags & 0x80) {
-        gCourseSceneFlags &= ~0x80;
-        gNudgeKindBits |= 2;
-        gNudgeRectMask = gShakeNudgeRectMask;
     }
 end:
     if ((gSlotPressedBits[0] & 4) || (gSlotPressedBits[1] & 4)) {

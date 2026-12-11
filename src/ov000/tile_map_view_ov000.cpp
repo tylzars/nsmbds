@@ -998,14 +998,12 @@ s32 ComputeZoomScrollOffset(void *tileMapView, s32 slotIndex) {
     s32 zoomedDelta;
     s32 offset;
     offset = 0;
-    if ((u8) (data_ov000_020ca880 & COURSE_START_BANNER_ACTIVE) == 0) {
-        goto done;
+    if ((u8) (data_ov000_020ca880 & COURSE_START_BANNER_ACTIVE) != 0) {
+        scroll = gVerticalScrolls[slotIndex].mMainScroll;
+        shiftedScroll = scroll + 0x60000;
+        zoomedDelta = (s64) (scroll - shiftedScroll) * gZoom[slotIndex] + 0x800 >> 12;
+        offset = (s64) (zoomedDelta + shiftedScroll - scroll) * gZoom[slotIndex] + 0x800 >> 12;
     }
-    scroll = gVerticalScrolls[slotIndex].mMainScroll;
-    shiftedScroll = scroll + 0x60000;
-    zoomedDelta = (s64) (scroll - shiftedScroll) * gZoom[slotIndex] + 0x800 >> 12;
-    offset = (s64) (zoomedDelta + shiftedScroll - scroll) * gZoom[slotIndex] + 0x800 >> 12;
-done:
     return offset;
 }
 

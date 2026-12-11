@@ -60,145 +60,145 @@ u32 TileContact::SnapToTopSlope(u32 requestFlags, s32 canRetryNeighbors) {
     tileRow = (workY & ~0xffff) >> 12;
     workRow = tileRow;
     tileValue = GetTileValueAt(tileColumn, workRow);
-    if (tileValue == 0x80000000 || tileValue == 0x10000) {
-        goto fin;
-    }
-    if (tileColumn != mSlopeTileColumn || tileRow != mSlopeTileRow) {
-        mUnk_b5 = mUnk_b4;
-        mUnk_b4 = 0;
-        if (tileRow > mSlopeTileRow) {
-            if (gSlopeSideByShape[slopeIndexBefore] != gSlopeSideByShape[tileValue & 0xff]) {
-                isSlopeSideSame = 0;
+    if (tileValue != 0x80000000 && tileValue != 0x10000) {
+        if (tileColumn != mSlopeTileColumn || tileRow != mSlopeTileRow) {
+            mUnk_b5 = mUnk_b4;
+            mUnk_b4 = 0;
+            if (tileRow > mSlopeTileRow) {
+                if (gSlopeSideByShape[slopeIndexBefore] != gSlopeSideByShape[tileValue & 0xff]) {
+                    isSlopeSideSame = 0;
+                }
             }
         }
-    }
-    if ((tileValue & 0xf000) == 0xd000) {
-        mUnk_b4 = 1;
-    }
-    if (isSlopeSideSame != 0 && mVelocity->y <= 0 && mHadSlopeContact != 0) {
-        passCount = 2;
-        hasPendingProbe = 1;
-        workY = (workY & 0xffff0000) + 0xffff;
-    }
-    savedY = workY;
-    columnToStore = tileColumn;
-    rowToStore = tileRow;
-    subTileX = posX & 0xf000;
-again:
-    for (passIndex = 0; passIndex < passCount; passIndex++) {
-        if (mUnk_b5 != 0) {
-            if (GetTileValueAt(tileColumn, workRow - 16) & 0x200000) {
-                tileValue = 0x20000a;
-            }
+        if ((tileValue & 0xf000) == 0xd000) {
+            mUnk_b4 = 1;
         }
-        if (tileValue & 0x200000) {
-            if ((tileValue & 0x002000ff) == 0x0020000a) {
-                aboveY = (workY & 0xffff0000) - 1;
-                x = (aboveY & ~0xffff) >> 12;
-                z = GetTileValueAt(tileColumn, x);
-                if (z & 0x200000) {
-                    tileValue = z;
-                    workY = aboveY;
-                    workRow = x;
-                    rowToStore = x;
+        if (isSlopeSideSame != 0 && mVelocity->y <= 0 && mHadSlopeContact != 0) {
+            passCount = 2;
+            hasPendingProbe = 1;
+            workY = (workY & 0xffff0000) + 0xffff;
+        }
+        savedY = workY;
+        columnToStore = tileColumn;
+        rowToStore = tileRow;
+        subTileX = posX & 0xf000;
+    again:
+        for (passIndex = 0; passIndex < passCount; passIndex++) {
+            if (mUnk_b5 != 0) {
+                if (GetTileValueAt(tileColumn, workRow - 16) & 0x200000) {
+                    tileValue = 0x20000a;
                 }
             }
-            slopeShape = tileValue & 0xff;
-            surfaceDepth = gTopSlopeProfiles[slopeShape].mLeftDepth +
-                           (s32) (((s64) (posX & 0xffff) * gTopSlopeProfiles[slopeShape].mDepthSlope + 0x800) >> 12);
-            if ((workY & 0xffff) >= surfaceDepth - 1) {
-                slopeSnapSkipBits = GetSlopeSnapSkipBits(tileValue, requestFlags);
-                if (slopeSnapSkipBits != 0) {
-                    resultBits = slopeSnapSkipBits & 0x8000000;
-                    goto done;
-                }
-                resultBits = 0x200;
-                if (tileValue & 0x80000000) {
-                    resultBits |= 0x40000000;
-                } else {
-                    requestFlags &= ~0x60000000;
-                }
-                if (requestFlags & 0x20000000) {
-                    if (mOwner != NULL && mVelocity->y > 0) {
-                        PlaneVector ownerOffset = ComputeRotatedPair(
-                            mOwner->mPrevPos.x - (gSlopeOrigins[slopeShape].mOffsetX + (tileColumn << 12)),
-                            mOwner->mPrevPos.y - (gSlopeOrigins[slopeShape].mOffsetY + (-workRow << 12)),
-                            -gSlopeAnglesByShape[slopeShape].mAngle);
-                        if (ownerOffset.mY > -0x1000) {
-                            mVelocity->y = -128;
-                            requestFlags &= ~0x20000000;
-                            resultBits |= 0x80;
-                        }
+            if (tileValue & 0x200000) {
+                if ((tileValue & 0x002000ff) == 0x0020000a) {
+                    aboveY = (workY & 0xffff0000) - 1;
+                    x = (aboveY & ~0xffff) >> 12;
+                    z = GetTileValueAt(tileColumn, x);
+                    if (z & 0x200000) {
+                        tileValue = z;
+                        workY = aboveY;
+                        workRow = x;
+                        rowToStore = x;
                     }
                 }
-                if (!(requestFlags & 0xe0000000)) {
-                    surfaceY = (workY & 0xffff0000) + surfaceDepth;
-                    if (surfaceY + mPosition->y > 0xc000) {
+                slopeShape = tileValue & 0xff;
+                surfaceDepth = gTopSlopeProfiles[slopeShape].mLeftDepth +
+                               (s32) (((s64) (posX & 0xffff) * gTopSlopeProfiles[slopeShape].mDepthSlope + 0x800) >>
+                                      12);
+                if ((workY & 0xffff) >= surfaceDepth - 1) {
+                    slopeSnapSkipBits = GetSlopeSnapSkipBits(tileValue, requestFlags);
+                    if (slopeSnapSkipBits != 0) {
+                        resultBits = slopeSnapSkipBits & 0x8000000;
                         goto done;
                     }
-                    mPosition->y = -surfaceY;
-                    mSlopeIndex = slopeShape;
-                    if (slopeShape == 10) {
-                        mUphillKind = 2;
+                    resultBits = 0x200;
+                    if (tileValue & 0x80000000) {
+                        resultBits |= 0x40000000;
                     } else {
-                        mUphillKind = IsUphillToward(isVelocityXNegative);
+                        requestFlags &= ~0x60000000;
                     }
-                } else {
-                    mSlopeIndex = 10;
-                    mUphillKind = 2;
-                }
-                TryStoreBestTile(tileValue);
-                if (slopeIndexBefore != 10) {
-                    if (GetSlopeSide() != slopeSideBefore) {
-                        mSlopeSideChangeFlags |= 1;
+                    if (requestFlags & 0x20000000) {
+                        if (mOwner != NULL && mVelocity->y > 0) {
+                            PlaneVector ownerOffset = ComputeRotatedPair(
+                                mOwner->mPrevPos.x - (gSlopeOrigins[slopeShape].mOffsetX + (tileColumn << 12)),
+                                mOwner->mPrevPos.y - (gSlopeOrigins[slopeShape].mOffsetY + (-workRow << 12)),
+                                -gSlopeAnglesByShape[slopeShape].mAngle);
+                            if (ownerOffset.mY > -0x1000) {
+                                mVelocity->y = -128;
+                                requestFlags &= ~0x20000000;
+                                resultBits |= 0x80;
+                            }
+                        }
                     }
+                    if (!(requestFlags & 0xe0000000)) {
+                        surfaceY = (workY & 0xffff0000) + surfaceDepth;
+                        if (surfaceY + mPosition->y > 0xc000) {
+                            goto done;
+                        }
+                        mPosition->y = -surfaceY;
+                        mSlopeIndex = slopeShape;
+                        if (slopeShape == 10) {
+                            mUphillKind = 2;
+                        } else {
+                            mUphillKind = IsUphillToward(isVelocityXNegative);
+                        }
+                    } else {
+                        mSlopeIndex = 10;
+                        mUphillKind = 2;
+                    }
+                    TryStoreBestTile(tileValue);
+                    if (slopeIndexBefore != 10) {
+                        if (GetSlopeSide() != slopeSideBefore) {
+                            mSlopeSideChangeFlags |= 1;
+                        }
+                    }
+                    if (mBestTileRank == 6) {
+                        mVelocity->y = 0;
+                    }
+                    mHadSlopeContact = 1;
+                    goto fin;
                 }
-                if (mBestTileRank == 6) {
-                    mVelocity->y = 0;
+            }
+            if (tileValue & 0x88990000) {
+                break;
+            }
+            if (hasPendingProbe != 0) {
+                hasPendingProbe = 0;
+                workY += 0x4000;
+                workRow = (workY & ~0xffff) >> 12;
+                rowToStore = workRow;
+                tileValue = GetTileValueAt(tileColumn, workRow);
+            }
+        }
+        if (canRetryNeighbors != 0) {
+            canRetryNeighbors = 0;
+            isLeftNeighbor = 0;
+            workRow = tileRow;
+            workY = savedY;
+            neighborColumn = tileColumn + 16;
+            if (subTileX < 0x8000) {
+                neighborColumn = tileColumn - 16;
+                isLeftNeighbor = 1;
+            }
+            neighborTile = GetTileValueAt(neighborColumn, tileRow);
+            for (ruleIndex = 0; ruleIndex < 4; ruleIndex++) {
+                tileValue = ApplyNeighborSlopeRule(neighborTile, subTileX, ruleIndex, isLeftNeighbor);
+                if (tileValue != 0) {
+                    goto again;
                 }
-                mHadSlopeContact = 1;
-                goto fin;
+            }
+            tileValue = GetTileValueAt(neighborColumn, tileRow - 16);
+            for (; ruleIndex < 8; ruleIndex++) {
+                z = ApplyNeighborSlopeRule(tileValue, subTileX, ruleIndex, isLeftNeighbor);
+                if (z != 0) {
+                    tileValue = z;
+                    goto again;
+                }
             }
         }
-        if (tileValue & 0x88990000) {
-            break;
-        }
-        if (hasPendingProbe != 0) {
-            hasPendingProbe = 0;
-            workY += 0x4000;
-            workRow = (workY & ~0xffff) >> 12;
-            rowToStore = workRow;
-            tileValue = GetTileValueAt(tileColumn, workRow);
-        }
+    done:
+        mHadSlopeContact = 0;
     }
-    if (canRetryNeighbors != 0) {
-        canRetryNeighbors = 0;
-        isLeftNeighbor = 0;
-        workRow = tileRow;
-        workY = savedY;
-        neighborColumn = tileColumn + 16;
-        if (subTileX < 0x8000) {
-            neighborColumn = tileColumn - 16;
-            isLeftNeighbor = 1;
-        }
-        neighborTile = GetTileValueAt(neighborColumn, tileRow);
-        for (ruleIndex = 0; ruleIndex < 4; ruleIndex++) {
-            tileValue = ApplyNeighborSlopeRule(neighborTile, subTileX, ruleIndex, isLeftNeighbor);
-            if (tileValue != 0) {
-                goto again;
-            }
-        }
-        tileValue = GetTileValueAt(neighborColumn, tileRow - 16);
-        for (; ruleIndex < 8; ruleIndex++) {
-            z = ApplyNeighborSlopeRule(tileValue, subTileX, ruleIndex, isLeftNeighbor);
-            if (z != 0) {
-                tileValue = z;
-                goto again;
-            }
-        }
-    }
-done:
-    mHadSlopeContact = 0;
 fin:
     mSlopeTileColumn = columnToStore;
     mSlopeTileRow = rowToStore;
@@ -367,15 +367,11 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
         if (requestFlags & 0x200000) {
             gTileMapView->QueueTileWriteWithTimer(tileValue, tileColumn, tileRow);
         }
-        goto end;
-    }
-    if (tileValue & 0x20000) {
+    } else if (tileValue & 0x20000) {
         if (requestFlags & 0x100000) {
             CollectCoinTile(tileColumn, tileRow, tileValue, &tileCenterPos);
         }
-        goto end;
-    }
-    if ((requestFlags & 0x2000) && (tileValue & 0x1c0000) && !(tileValue & 0x20000000)) {
+    } else if ((requestFlags & 0x2000) && (tileValue & 0x1c0000) && !(tileValue & 0x20000000)) {
         s = 1;
         if (tileValue & 0x40000) {
             s = 0;
@@ -391,124 +387,123 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
             StartSoundId(SE_PLY_STAR_ATTACK, &tileCenterPos);
         }
         resultBits |= 0x10000000;
-        goto end;
-    }
-    if (tileValue & 0x40000) {
-        if (tileValue >= 0x20040030) {
-            return 0;
-        }
-        if (requestFlags & 0x400000) {
-            ResolveTileStrike(tileLeft, tileTop, tileValue & 0xff, 0, side & 0xff, 0, mOwnerSlot, GetOwnerGroup());
-            resultBits |= 0x80000000;
-        }
-    }
-    if (tileValue & solidMask) {
-        s = func_01ffe0e4_inline(tileValue, requestFlags);
-        if (s != 0) {
-            if (ResolveTileStrike(tileLeft, tileTop, tileValue & 0xff, 1, side & 0xff, 0, mOwnerSlot,
-                                  GetOwnerGroup()) != 0) {
+    } else {
+        if (tileValue & 0x40000) {
+            if (tileValue >= 0x20040030) {
+                return 0;
+            }
+            if (requestFlags & 0x400000) {
+                ResolveTileStrike(tileLeft, tileTop, tileValue & 0xff, 0, side & 0xff, 0, mOwnerSlot, GetOwnerGroup());
                 resultBits |= 0x80000000;
             }
-            if (requestFlags & 0x4000000) {
-                StartSoundId(SE_PLY_STAR_ATTACK, &tileCenterPos);
-            }
-            if (requestFlags & 0x10000000) {
-                return 0;
-            }
-            if ((tileValue & 0x100) && (requestFlags & 0x8000000)) {
-                return 0;
-            }
-        } else if ((tileValue & 0x1000000) && (requestFlags & 0x1800) && !(u8) (mUnk_a8 & 2)) {
-            u8 direction = 0;
-            if (mVelocity->x < 0) {
-                direction = 1;
-            }
-            t = CreateTileRun(tileValue, tileColumn, tileRow, direction, mOwnerSlot);
-            if (t >= 0) {
-                mUnk_a8 |= 2;
-                if (t == 0) {
-                    return 0x200000;
+        }
+        if (tileValue & solidMask) {
+            s = func_01ffe0e4_inline(tileValue, requestFlags);
+            if (s != 0) {
+                if (ResolveTileStrike(tileLeft, tileTop, tileValue & 0xff, 1, side & 0xff, 0, mOwnerSlot,
+                                      GetOwnerGroup()) != 0) {
+                    resultBits |= 0x80000000;
+                }
+                if (requestFlags & 0x4000000) {
+                    StartSoundId(SE_PLY_STAR_ATTACK, &tileCenterPos);
+                }
+                if (requestFlags & 0x10000000) {
+                    return 0;
+                }
+                if ((tileValue & 0x100) && (requestFlags & 0x8000000)) {
+                    return 0;
+                }
+            } else if ((tileValue & 0x1000000) && (requestFlags & 0x1800) && !(u8) (mUnk_a8 & 2)) {
+                u8 direction = 0;
+                if (mVelocity->x < 0) {
+                    direction = 1;
+                }
+                t = CreateTileRun(tileValue, tileColumn, tileRow, direction, mOwnerSlot);
+                if (t >= 0) {
+                    mUnk_a8 |= 2;
+                    if (t == 0) {
+                        return 0x200000;
+                    }
                 }
             }
-        }
-        if (tileValue & 0x8000000) {
-            if ((tileValue & 0xf) & (1 << (((tileColumn & 8) >> 3) + ((tileRow & 8) >> 2)))) {
+            if (tileValue & 0x8000000) {
+                if ((tileValue & 0xf) & (1 << (((tileColumn & 8) >> 3) + ((tileRow & 8) >> 2)))) {
+                    pushed = 1;
+                    sampleColumnMask = 0x7000;
+                }
+            } else {
+                sampleColumnMask = 0xf000;
                 pushed = 1;
-                sampleColumnMask = 0x7000;
             }
-        } else {
-            sampleColumnMask = 0xf000;
-            pushed = 1;
-        }
-        if (pushed != 0) {
-            column &= ~0xfff;
-            if (side != 0) {
-                s = mPosDelta.mX;
-                t = sampleColumnMask - (sampleColumnMask & sampleColumn);
-                if (s != 0) {
-                    s = -s;
-                    if (s < 0x2000) {
-                        s = 0x2000;
-                    }
-                    if (t > s) {
-                        t = s;
-                    }
-                }
-            } else {
-                s = mPosDelta.mX;
-                t = -(sampleColumn & sampleColumnMask);
-                if (s != 0) {
-                    s = -s;
-                    if (s > -0x2000) {
-                        s = -0x2000;
-                    }
-                    if (t < s) {
-                        t = s;
-                    }
-                }
-                column += 0xfffLL;
-            }
-            column += t;
-            if (t != 0 && !(requestFlags & 0xc0000000)) {
-                mPosition->x = column;
-            }
-            if (t != 0) {
+            if (pushed != 0) {
+                column &= ~0xfff;
                 if (side != 0) {
-                    resultBits |= 2;
+                    s = mPosDelta.mX;
+                    t = sampleColumnMask - (sampleColumnMask & sampleColumn);
+                    if (s != 0) {
+                        s = -s;
+                        if (s < 0x2000) {
+                            s = 0x2000;
+                        }
+                        if (t > s) {
+                            t = s;
+                        }
+                    }
                 } else {
-                    resultBits |= 1;
+                    s = mPosDelta.mX;
+                    t = -(sampleColumn & sampleColumnMask);
+                    if (s != 0) {
+                        s = -s;
+                        if (s > -0x2000) {
+                            s = -0x2000;
+                        }
+                        if (t < s) {
+                            t = s;
+                        }
+                    }
+                    column += 0xfffLL;
+                }
+                column += t;
+                if (t != 0 && !(requestFlags & 0xc0000000)) {
+                    mPosition->x = column;
+                }
+                if (t != 0) {
+                    if (side != 0) {
+                        resultBits |= 2;
+                    } else {
+                        resultBits |= 1;
+                    }
+                }
+                if (side != 0) {
+                    resultBits |= 8;
+                } else {
+                    resultBits |= 4;
+                }
+                KeepBestSideTile(tileValue, side);
+            }
+        }
+        s = 0;
+        if (tileValue & 0x10000000) {
+            if (tileValue & 4) {
+                s = 1;
+            } else if (side == wallSide && (tileValue & 3) == wallSide) {
+                if ((side == 0 && mPosDelta.mX > 0) || (side == 1 && mPosDelta.mX < 0)) {
+                    s = 1;
                 }
             }
-            if (side != 0) {
-                resultBits |= 8;
+        }
+        if (s != 0) {
+            if (wallSide != 0) {
+                mDamageFlags |= 4;
             } else {
-                resultBits |= 4;
+                mDamageFlags |= 8;
             }
-            KeepBestSideTile(tileValue, side);
-        }
-    }
-    s = 0;
-    if (tileValue & 0x10000000) {
-        if (tileValue & 4) {
-            s = 1;
-        } else if (side == wallSide && (tileValue & 3) == wallSide) {
-            if ((side == 0 && mPosDelta.mX > 0) || (side == 1 && mPosDelta.mX < 0)) {
-                s = 1;
+            if (mDamageKind < (s8) (u8) tileValue) {
+                mDamageKind = (u8) tileValue;
             }
+        } else if (tileValue & 0x08990000) {
+            mDamageFlags |= 0x80;
         }
     }
-    if (s != 0) {
-        if (wallSide != 0) {
-            mDamageFlags |= 4;
-        } else {
-            mDamageFlags |= 8;
-        }
-        if (mDamageKind < (s8) (u8) tileValue) {
-            mDamageKind = (u8) tileValue;
-        }
-    } else if (tileValue & 0x08990000) {
-        mDamageFlags |= 0x80;
-    }
-end:
     return resultBits;
 }

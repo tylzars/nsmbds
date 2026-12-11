@@ -881,20 +881,18 @@ u32 TileContact::SnapToUndersideSlope(u32 flags) {
         x &= 0xffff;
         slopeDepth =
             gUndersideProfiles[i].mLeftDepth + (t = (s32) ((s64) x * gUndersideProfiles[i].mDepthSlope + 0x800 >> 12));
-        if ((probeY & 0xffff) > slopeDepth - 1) {
-            goto done;
+        if ((probeY & 0xffff) <= slopeDepth - 1) {
+            if (!(flags & 0xc0000000)) {
+                mPosition->y = y + (probeY - ((probeY & -0x10000) + slopeDepth + 1));
+                mUndersideSlopeIndex = i;
+            }
+            contactBits = 0x4000;
+            if (tileValue == 0x40000a) {
+                contactBits = 0x2000;
+            }
+            KeepBestUndersideTile(tileValue);
         }
-        if (!(flags & 0xc0000000)) {
-            mPosition->y = y + (probeY - ((probeY & -0x10000) + slopeDepth + 1));
-            mUndersideSlopeIndex = i;
-        }
-        contactBits = 0x4000;
-        if (tileValue == 0x40000a) {
-            contactBits = 0x2000;
-        }
-        KeepBestUndersideTile(tileValue);
     }
-done:
     return contactBits;
 }
 
