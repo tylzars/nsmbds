@@ -12,4 +12,3 @@ typedef struct Unk027e01f8 {
     /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
 } Unk027e01f8;
-extern Unk027e01f8 data_027e01f8;

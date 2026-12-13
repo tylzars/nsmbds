@@ -17,7 +17,6 @@
 
 extern s32 data_02085c2c;
 extern s32 data_02085c34;
-extern u8 data_02039208[];
 extern char data_0203a280[];
 extern char data_0203a290[];
 extern char data_0203a2a0[];

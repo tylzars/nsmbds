@@ -20,7 +20,6 @@ struct Unk02043750 {
 
 extern "C" {
 extern u8 data_020391e8[];
-extern u8 data_02039208[];
 extern u16 data_020848e4[];
 extern s32 data_0208b668;
 extern s32 data_0208b66c;

@@ -14,7 +14,6 @@ typedef struct Unk020c26ac {
 } Unk020c26ac;
 
 extern const Unk020c26ac data_ov000_020c26ac[8][2];
-extern u8 data_02039208[];
 class UnkStruct_020b2408;
 extern UnkStruct_020b2408 *data_ov000_020cad40;
 extern u16 data_ov000_020cab10;

@@ -488,7 +488,6 @@ s32 func_0204c568(u8 *a, u32 b, u32 c) {
     return 0;
 }
 
-extern void *data_02085260[];
 extern s32 data_02085224;
 extern s32 data_020852a8;
 extern s32 data_0208027c[];

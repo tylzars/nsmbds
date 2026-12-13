@@ -142,12 +142,5 @@ public:
     /* 0ea */ u8 mUnk_ea;
 };
 
-extern Unk020cc2e0Fn data_ov010_02123c00;
-extern Unk020cd5c8Fn data_ov010_02123c30;
-extern Unk020cd5c8Fn data_ov010_02123c38;
-extern Unk020cd5c8Fn data_ov010_02123c40;
-extern Unk020cd5c8Fn data_ov010_02123c48;
-extern Unk020cd5c8Fn data_ov010_02123c50;
-extern Unk020cd5c8Fn data_ov010_02123c58;
 
 UnkStruct_020391e8 *func_ov010_020f4800(UnkStruct_020391e8 *a, UnkStruct_020391e8 *b, UnkStruct_020391e8 *c, s32 d, s32 e);
