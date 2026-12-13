@@ -406,12 +406,12 @@ s32 UnkStruct_0211baac::func_v24() {
         data_0208b594 |= 2;
         data_0208b594 &= ~8;
         func_02023b94(0, 0);
-        *(vu32 *) 0x04000018 = 0;
+        reg_G2_BG2OFS = 0;
     } else {
         data_0208b594 &= ~2;
         data_0208b594 |= 8;
         func_02023b94(0, 192);
-        *(vu32 *) 0x04000018 = 0xc00000;
+        reg_G2_BG2OFS = 0xc00000;
     }
     return 1;
 }

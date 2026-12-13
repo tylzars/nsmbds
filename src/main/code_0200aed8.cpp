@@ -41,7 +41,8 @@ BOOL func_0200b104(Unk0200ace4 *a, const Unk0200ace4 *b, s8 c, s32 d) {
         x &= data_02085aa4;
         maskPlusOne = data_02085aa4 + 1;
         x -= maskPlusOne;
-        diff = (a ? x - tab1c : x - tab1c);
+        diff = x;
+        diff -= tab1c;
         bound = data_ov000_020cada4[c] + p * 2;
         if ((diff + p * 2) <= bound) {
             k++;
