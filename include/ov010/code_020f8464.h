@@ -46,7 +46,7 @@ struct NinePartQuad {
     /* c7 */ u8 pad_c7;
 };
 
-// Shake.mBits: StartShake sets rect-mask bits for the knock-up and for the light and heavy nudge.
+// Shake.mBits: StartShake with applyBits set records rect-mask bits for the knock-up and the light and heavy nudge.
 #define SHAKE_BIT_KNOCK_UP 1
 #define SHAKE_BIT_NUDGE_LIGHT 2
 #define SHAKE_BIT_NUDGE_HEAVY 4

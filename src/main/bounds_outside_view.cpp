@@ -85,7 +85,7 @@ u16 GetBg3EntryScreenIndex(s32 tableIndex) {
     return gBg3EntryScreenIndices[tableIndex];
 }
 
-// The x test runs only while bit 0x1000 of gCourseSceneFlags is clear and the table value for d is not 0x27.
+// The x test runs only while bit 0x1000 of gCourseSceneFlags is clear and the table value for rectId is not 0x27.
 BOOL IsBoundsOutsideViewPadded(Vector *position, const BoundsRect *boundsRect, s8 slotIndex, s32 rectId) {
     s32 paddedHalfWidth = boundsRect->mHalfWidth + 0x50000;
     s32 paddedHalfHeight = (u8) (gCourseTables[0].mRecord->mBits & COURSE_TABLE_FLAG_SHORT_VIEW_PADDING)

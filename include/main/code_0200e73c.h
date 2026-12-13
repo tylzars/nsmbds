@@ -56,7 +56,6 @@ struct SharedRecord {
     } mPayload;
 };
 
-// ParticipantTouch: the touch down, x and y of one participant, handed to the touch record by value.
 // TouchData: the touch x, y and down value of one record, handed to the touch records by value.
 struct TouchData {
     /* 00 */ u16 mX;

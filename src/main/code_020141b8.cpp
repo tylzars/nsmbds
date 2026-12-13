@@ -446,7 +446,8 @@ void TextReader::ProcessCharacter(DecodedCharacter *decodedCharacter) {}
 
 void TextReader::ProcessCommand(TextCommand *command) {}
 
-// One code at the read address: 0 ends or pops a saved address, 10 ends when a is nonzero, 26 reads a command.
+// One code at the read address: 0 ends or pops a saved address, 10 ends when stopAtLineBreak is nonzero, 26 reads a
+// command.
 BOOL TextReader::ProcessNextCode(BOOL stopAtLineBreak) {
     BOOL shouldContinue = TRUE;
     DecodedCharacter character;

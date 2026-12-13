@@ -2058,7 +2058,7 @@ s32 TileContact::LookupSlopeRunScale(u32 columnIndex) {
     return gSlopeRunScales[GetSlopeShapeIndex()][columnIndex];
 }
 
-// Down pipe tile at the owner position: with a Vector it writes the snapped position and looks up the course entry.
+// Down pipe tile at the owner position: with a Vector it writes the block x and a y from the owner; looks up the entry.
 u32 TileContact::ProbePipeEntranceBelow(Vector *position) {
     u32 result;
     s32 highX;
@@ -2204,7 +2204,7 @@ u32 TileContact::ProbePipeEntranceAbove(Vector *position) {
     return result;
 }
 
-// Side pipe tile beside the owner, on the side the argument gives: writes the snapped position, looks up the entry.
+// Side pipe tile beside the owner, on the side the argument gives: writes the tile x and owner y, looks up the entry.
 u32 TileContact::ProbePipeEntranceSide(Vector *position, s32 facing) {
     const TileBoundsRecord *sideBounds = mSideBounds;
     s32 x;
@@ -2289,7 +2289,7 @@ u32 TileContact::ProbePipeEntranceSide(Vector *position, s32 facing) {
     return result;
 }
 
-// Door tile at the owner x on the top row: writes the snapped position, returns a table value by the tile low byte.
+// Door tile at the owner x on the top row: writes the tile x plus a table offset, returns a table value by low byte.
 u32 TileContact::ProbeDoorEntrance(Vector *position) {
     s32 x;
     s32 y;

@@ -130,7 +130,7 @@ struct SubScreenPanel {
     static SubScreenPanelIndexFn ShrinkBoxScaleFromNormalFunc();
     /* 00 */ u8 pad_00[4];
     /* 04 */ s32 mRememberedMarkerPrevOffsetYFixed;
-// One per call of the function that steps the remembered marker offset, not per frame; zero when the marker motion
+// One per call of the function that steps the remembered marker offset; zero when the marker motion
 // starts and at each step of the coefficient index.
     /* 08 */ s32 mRememberedMarkerFrames;
     /* 0c */ s32 mRememberedMarkerOffsetY;

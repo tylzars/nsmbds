@@ -8,7 +8,7 @@ typedef struct MtxFx43 MtxFx43;
 extern "C" {
 #endif
 
-// CROSS2_Q12_ROUNDED with the cast on the last operand of the second product instead of the first.
+// CROSS2_Q12_ROUNDED with the cast on the last operand of the second product instead of the first, and a cast to s32.
 #define CROSS2_Q12_ROUNDED_S64LAST(leftFirst, rightFirst, leftSecond, rightSecond)                                \
     ((s32) (((s64) (leftFirst) * (rightFirst) - (leftSecond) * (s64) (rightSecond) + 0x800) >> 12))
 

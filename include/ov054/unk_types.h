@@ -893,7 +893,8 @@ typedef struct SurfaceStateEntry {
 } SurfaceStateEntry;
 extern SurfaceStateEntry gStateEntries[];
 
-// Surface: its kinds load mizu (water), yougan (lava), dokunuma (poison swamp) and junglekusa (jungle grass) files.
+// Surface: its kinds load mizu (water), yougan (lava) and dokunuma (poison) texture files, and the quad kind loads the
+// junglekusa texture file.
 #define SURFACE_STATE_MOVE_BY_FLAGS 0
 #define SURFACE_STATE_MOVE_CLAMPED_TO_VIEW 1
 #define SURFACE_STATE_WAVE 2

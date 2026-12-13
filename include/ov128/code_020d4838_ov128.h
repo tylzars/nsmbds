@@ -29,7 +29,8 @@ public:
     /* 2e */ u8 pad_2e[0x2];
 };
 
-// a second copy of NumberPopup's code, with its own constructor and destructor
+// same fields as NumberPopup, with its own constructor and destructor; Start takes a row and AddToActiveList moves each
+// older popup's target up
 class StackedNumberPopup {
 public:
     StackedNumberPopup() {}

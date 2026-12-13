@@ -1323,7 +1323,7 @@ BOOL AdvanceToNextGroup(void) {
     return TRUE;
 }
 
-// Adds a sine of the line's wave frames to the y offset of glyphs with a distance above 0 (at most 0x400 if b is set).
+// Adds a sine of the line's wave frames to the y offset of glyphs with distance above 0 (at most 0x400 if limited).
 void AddSineToLineGlyphOffsetY(s32 lineIndex, s32 isDistanceLimited) {
     s32 glyphIndex = gGlyphLines[lineIndex].mFirstGlyphIndex;
     s32 lastGlyphIndex = gGlyphLines[lineIndex].mLastGlyphIndex;

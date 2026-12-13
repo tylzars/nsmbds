@@ -38,7 +38,7 @@
 #define FIND_STATE_ADVANCE_PIECES 2
 // FindRound.mState: advance the result.
 #define FIND_STATE_RESULT 3
-// FindCurtain.mState: move to the center and hold for the timer.
+// FindCurtain.mState: move to the center, counting mMoveFrames (sound at frame 26).
 #define FIND_CURTAIN_STATE_TO_CENTER_TIMED 2
 // FindRound.mPieceState: the piece enters the movement given by the pattern.
 #define FIND_PIECE_STATE_ENTER_MOVEMENT 0

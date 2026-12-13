@@ -18,7 +18,8 @@ class SlotPlayer;
 typedef BOOL (FlagEntrance::*FlagEntranceFn)(s32);
 typedef BOOL (SavageLift::*SavageLiftFn)(s32);
 
-// FlagEntrance: enabled by a bit of gFlags; a touching player is sent to the entry the creation value gives.
+// FlagEntrance: enabled by a bit of gFlags; while enabled, a non-giant player touching it and pressing up on the ground
+// is sent to the entry the creation value gives.
 class FlagEntrance : public ReactiveObject {
 public:
     virtual ~FlagEntrance() {}

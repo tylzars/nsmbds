@@ -1,6 +1,7 @@
 #pragma once
 
-// Process kinds: indexes of the process kind table; each name is the class its record creates.
+// Process kinds: indexes of the kind record table; each name is the class its record creates, with the variant added
+// where one class has several records.
 #define PROCESS_KIND_STARTUP_SCREEN 0x0
 #define PROCESS_KIND_ENTRY_MENU_PROCESS 2
 #define PROCESS_KIND_SAVE_RESET_SCENE 11

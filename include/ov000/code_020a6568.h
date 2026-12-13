@@ -16,7 +16,7 @@ public:
     /* 0x04 */ u32 mTileValue;
     /* 0x08 */ u16 mCoordColumn;
     /* 0x0a */ u16 mCoordRow;
-// 0 to 3; the row scans give no run for 254 and 255.
+// 0 to 3; the row scans give no run for 2 and 3.
     /* 0x0c */ u8 mDirection;
     /* 0x0d */ s8 mOwnerSlot;
 };

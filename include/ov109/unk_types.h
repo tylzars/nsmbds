@@ -71,9 +71,9 @@ public:
     /* 0a4 */ PathTileChain *mOwner;
 };
 
-// PathTileChain: two ends move along a path of step codes with tile value 13 written along the positions between them;
-// at the path end a handler chosen by the creation word writes the end tiles, reverses the path, or creates one element
-// per position and runs a state that moves the elements.
+// PathTileChain: two ends move along a path of step codes with tile value 13 written on the leading end and the
+// positions behind it; at the path end a handler chosen by the creation word writes the end tiles, reverses the path,
+// or creates one element per position and runs a state that moves the elements.
 class PathTileChain : public ReactiveObject {
 public:
     PathTileChain();
@@ -140,7 +140,7 @@ public:
     /* 3fe */ s8 mUnk_3fe;
     /* 3ff */ u8 pad_3ff;
     // Step codes read through gDirectionOffsetX and gDirectionOffsetY: 0 ends the path, 1 and 2 add +1 and -1 to y, 3
-    // and 4 add -1 and +1 to x.
+    // and 4 add -1 and +1 to x; the ends subtract them while the path is reversed.
     /* 400 */ s8 *mDirectionCodes;
     /* 404 */ s32 mDirectionCodeCount;
     /* 408 */ s8 mClearTilesPending;

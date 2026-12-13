@@ -989,7 +989,8 @@ void UploadExtendedPalettes(u8 rectId) {
     UploadMainObjExtendedPalette(gExtendedPaletteFileIds[1][rectPaletteIndex], 0x400);
 }
 
-// Returns NULL when the layout id a is already stored; otherwise sets the layout from b and creates the canvas.
+// Returns NULL when layoutId is already the stored layout id; otherwise stores it, sets the options layout when
+// useOptionsLayout is nonzero and the lines layout otherwise, and creates the canvas.
 TextRenderCanvas *CreateLinesCanvasIfLayoutChanged(s32 layoutId, s32 useOptionsLayout, void *messages) {
     s32 layoutIdValue;
     u32 currentLayoutId;

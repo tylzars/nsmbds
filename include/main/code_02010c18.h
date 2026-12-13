@@ -17,7 +17,7 @@ extern u8 gSendBytes[32];
 extern u32 gReservedMask;
 extern u8 gOwnSyncFlags;
 extern u8 gRandomSeedSyncState;
-// Value of gRandomSeedSyncState once the own seed bytes are set: waits for every participant, then takes the seed from
+// Value of gRandomSeedSyncState once own payload byte 40 is set: waits for every participant, then takes the seed from
 // the first.
 #define RANDOM_SEED_SYNC_STATE_RECEIVE_SEED 2
 extern u8 gReceiveStates[4];

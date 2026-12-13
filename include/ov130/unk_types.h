@@ -103,7 +103,8 @@ public:
 // Calls the bit has been held since the last repeat; counts up to the limit and then restarts.
     /* 70 */ s16 mUpRepeatFrames;
     /* 72 */ s16 mDownRepeatFrames;
-// Call count after which the next repeat comes: the table value at the stage; 0 while the bit is not held.
+// Call count after which the next repeat comes: set from the table entry at the stage, then the stage steps up to 4; 0
+// while the bit is not held.
     /* 74 */ s16 mUpRepeatFrameCount;
     /* 76 */ s16 mUpRepeatStage;
     /* 78 */ s16 mDownRepeatFrameCount;
@@ -899,8 +900,8 @@ public:
     /* 1ce */ u8 pad_1ce[0x2];
 };
 
-// EntryTab: one of the four strips of EntryPickScreen that slide in from the left; the touched strip becomes the
-// selected entry.
+// EntryTab: one of the four strips of EntryPickScreen that slide in from the left; a touched strip becomes the
+// selected entry group, except the fourth strip when three or more players are present.
 class EntryTab {
 public:
     EntryTab();
@@ -923,8 +924,8 @@ public:
 #define ENTRY_PICK_STATE_REMOVE_HOOK 2
 #define ENTRY_PICK_STATE_INPUT 3
 
-// EntryPickScreen: a pen touch picks an entry tab, then a cell of its 3 x 3 grid; the picked table record is copied
-// into gNextObjectId and the globals beside it.
+// EntryPickScreen: a pen touch picks an entry tab (not the fourth with three or more players), then a cell of its 3 x 3
+// grid; the fields of the picked table record are copied into gNextObjectId and the globals beside it.
 class EntryPickScreen : public EndFadeProcess {
 public:
     EntryPickScreen() {}

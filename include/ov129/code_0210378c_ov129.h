@@ -209,7 +209,7 @@ public:
     /* f2d */ u8 pad_f2d[0x3];
     /* f30 */ s32 mCountdownRemaining;
     /* f34 */ s32 mEndFrames;
-    // MultiBallScene.mUnk_f38: only written (0 at reset); DrawObject tests it above 0 in state 3, which never holds.
+    // MultiBallScene.mUnk_f38: set to 0 in ResetGame, read only by DrawObject (above 0 in state 3, never true).
     /* f38 */ s32 mUnk_f38;
     /* f3c */ PlaneVector mScrollPosByPlayer[4];
     /* f6c */ s32 mMarkerCycleFrames;

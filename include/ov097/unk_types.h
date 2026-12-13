@@ -151,7 +151,8 @@ extern s16 gSunaStripPoints[56];
 extern const s16 gPendulumPlatformNodeAnglePerCall[2];
 extern const s32 gPendulumPlatformFollowerSpeed[2];
 
-// WBouDrawer: draws two quads one below the other with the texture file W_bou.nsbtx, which LoadWBouNsbtx requests.
+// WBouDrawer: draws two quads end to end, turned about z by the angle it is given, with the texture file W_bou.nsbtx,
+// which LoadWBouNsbtx requests.
 class WBouDrawer {
 public:
     void DrawAtAngle(Vector *drawPos, u16 angle);

@@ -84,7 +84,7 @@ typedef struct WMArm9Buf {
     /* 000 */ void *mWM7;
     /* 004 */ WMStatus *mStatusArea;
     /* 008 */ u32 mIndBuf;
-    // Command request area; the command functions fill it in and WMi_SendCommand copies it for a command with no words.
+    // Set once at initialization, after mStatusArea; only used to place mMessageArea.
     /* 00c */ void *mRequestArea;
     /* 010 */ Unk0206f558M *mMessageArea;
     /* 014 */ u16 mDmaNo;

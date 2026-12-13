@@ -30,7 +30,8 @@ typedef BOOL (Seesaw::*SeesawCurrentFn)(s32);
 typedef void (Seesaw::*SeesawDrawFn)();
 typedef BOOL (WCannon::*WCannonFn)();
 
-// FallingQuadPlatform: waits for an object of group 1 on its line, then falls and asks to end when out of bounds.
+// FallingQuadPlatform: waits for an object of group 1 on its line, then falls; in every state it asks to end when out
+// of bounds.
 class FallingQuadPlatform : public ThreePartQuadObject {
 public:
     FallingQuadPlatform() {}

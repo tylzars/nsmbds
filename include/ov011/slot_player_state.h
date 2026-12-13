@@ -14,16 +14,16 @@ class Vector;
 class SlotPlayer;
 class Tobira;
 
-// Bit of SlotPlayer.mUnk_778, set from the dive after the ground pound flip until landing.
+// Bit of SlotPlayerState.mUnk_778, set by StartGroundPoundDive, cleared when the dive stops or the state exits.
 #define PLAYER_FLAG_GROUND_POUND_DIVE 0x800000
-// Bit of SlotPlayer.mUnk_778, set while the player is inside the blue shell (slide and ground pound).
+// Bit of SlotPlayerState.mUnk_778, set while the player is inside the blue shell (slide and ground pound).
 #define PLAYER_FLAG_IN_BLUE_SHELL 0x400000
 // Bit of SlotPlayerState.mUnk_778, set when AdvanceSpinJump starts and cleared when it ends.
 #define PLAYER_FLAG_SPIN_JUMP 0x80000000
 // Bit of SlotPlayerState.mUnk_778, set when AdvanceNetOrPeaPlantMove, AdvanceNetOrPeaPlantWaitAnimation or
 // AdvanceNetAttack starts and cleared when it ends.
 #define PLAYER_FLAG_ON_NET_OR_PEA_PLANT 0x10000
-// Bit of SlotPlayerState.mUnk_778, set after a successful TryJumpWithSpeed; UpdateGravityInAir calls
+// Bit of SlotPlayerState.mUnk_778, set by TryJumpWithSpeedAndFlagFastRise after a successful TryJumpWithSpeed;
 // UpdateGravityByFastRise while it is set (after its earlier checks).
 #define PLAYER_FLAG_FAST_RISE 0x80000
 // Bit of SlotPlayerState.mUnk_778, set by TryAddPosXAndFlagDirection when the added x is positive.
@@ -32,8 +32,8 @@ class Tobira;
 #define PLAYER_FLAG_ADDED_X_NEGATIVE 0x40000
 // Bit of SlotPlayerState.mUnk_77c, set when the vertical approach step of AdvanceApproachTargetPosAndFlag finishes.
 #define PLAYER_FLAG_APPROACH_DONE 0x80000
-// Bit of SlotPlayerState.mUnk_77c, set by RequestSoundForCurrentSlot with mSoundRequest; ClearOwnSoundRequest clears it
-// and ends the request.
+// Bit of SlotPlayerState.mUnk_77c, set by RequestSoundForCurrentSlot (owner slot is the current slot, not request 3 in
+// a link session); ClearOwnSoundRequest clears it and calls RequestSoundEndIfLastRequest with mSoundRequest.
 #define PLAYER_FLAG_SOUND_REQUESTED 0x800000
 // Bit of SlotPlayerState.mUnk_77c, set when AdvanceKnockBackHeavy starts and cleared when it ends.
 #define PLAYER_FLAG_HEAVY_KNOCK_BACK 0x4000000
@@ -55,7 +55,7 @@ class Tobira;
 // it is set.
 #define PLAYER_FLAG_HIDDEN 8
 // Bit of SlotPlayerState.mUnk_778, set by SetTargetPosAndFlag (from GoalFlag::TryStartGrabAndAward);
-// AdvanceDefaultAction starts AdvanceGoalPole while it is set.
+// AdvanceDefaultAction starts AdvanceGoalPole while it is set, after its earlier checks.
 #define PLAYER_FLAG_GOAL_POLE_GRABBED 0x2000
 // Bit of SlotPlayerState.mUnk_778, set by AdvanceGoalPole when its animation ends, with StartTreePose;
 // GoalFlag::AdvanceLowerFlag lowers the flag only while it is set.
@@ -79,7 +79,7 @@ class Tobira;
 #define SLOT_PLAYER_KIND_GUIDED 6
 // Value of SlotPlayerState.mKind set by AdvanceKnockBack, AdvanceEShockThenDamage and AdvanceEShockThenTiny.
 #define SLOT_PLAYER_KIND_KNOCK_BACK_OR_E_SHOCK 4
-// Value of SlotPlayerState.mKind set by AdvanceShootPose and AdvanceApproachTargetPosAndFlag.
+// Value of mKind set by AdvanceShootPose, AdvanceApproachTargetPosAndFlag and AdvanceApproachTargetVerticalOnly.
 #define SLOT_PLAYER_KIND_SHOOT_POSE_OR_APPROACH_TARGET 7
 #define SLOT_PLAYER_STATE_VIEW_CENTER_KIND_FOLLOW_PLAYER 0
 #define SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_ANCHOR_X 1
@@ -286,7 +286,7 @@ public:
     /* 774 */ s32 mUnk_774;
     /* 778 */ u32 mUnk_778;
     /* 77c */ u32 mUnk_77c;
-    // Bit 0x1000000 is set by the ground pound dive and cleared when the ground pound state exits.
+    // Bit 0x1000000: RefreshGroundPoundFallFlag sets it when mPower is not 0 or 4 and mVelocity.y < 0; exit clears it.
     /* 780 */ u32 mUnk_780;
     /* 784 */ u32 mUnk_784;
     /* 788 */ u32 mContactFlags;
@@ -304,7 +304,7 @@ public:
     /* 7a9 */ u8 mKind;
     /* 7aa */ u8 mTableSetIndex;
     /* 7ab */ s8 mRequestedPower;
-    // Power: 0 small, 1 bigger, 2 white and red, 3 giant, 4 tiny, 5 blue shell on the back.
+    // Power values with constants: 2 projectile, 3 giant, 4 tiny, 5 blue shell; 0 and 1 have no constant.
     /* 7ac */ s8 mPower;
     /* 7ad */ s8 mPrevPower;
     /* 7ae */ u8 pad_7ae;

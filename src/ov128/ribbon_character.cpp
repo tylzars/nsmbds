@@ -56,7 +56,7 @@ inline RibbonCharacterFn RibbonCharacter::GetAdvanceMoveRightThenRiseFunc() {
 }
 NNSG3dResFileHeader **gRibbonAnimationTable[] = {&gRibbonJumpAnimation, &gRibbonAlternateJumpAnimation,
                                                  &gRibbonWjmpAnimation};
-// located from the 2jmp2 file object, never read.
+// acquired in TryInitModelAndAnimation and cleared in the destructor, never read.
 NNSG3dResFileHeader *gRibbonUnreadAnimation;
 NNSG3dResFileHeader *gRibbonTurnAnimation;
 static s32 data_ov128_unused_06[2] = {1, 1}; // no code reads it; the link drops it

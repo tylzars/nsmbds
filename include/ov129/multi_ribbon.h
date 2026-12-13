@@ -45,8 +45,8 @@ public:
     /* 1f4 */ Vec3 mGridNormals[16];
     /* 2b4 */ s32 mGridOffsets[16];
     /* 2f4 */ u32 mGridPackedNormals[16];
-// MultiRibbon.mIsMirrored: TRUE when the allocator's flag was set (the points were mirrored); it flips the cross
-// direction, picks the live count, the sign of the light vector's y and the contact kind tests.
+// MultiRibbon.mIsMirrored: TRUE when the allocator's flag was set (the points were mirrored); it picks the
+// live count, the sign of the light vector's y and the contact kind tests.
     /* 334 */ s32 mIsMirrored;
     /* 338 */ s16 mTimer;
     /* 33a */ s16 mPolygonId;

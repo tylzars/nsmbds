@@ -46,7 +46,7 @@ extern const s32 gITekkyuPointDistances[];
 extern const s16 gITekkyuAngleZTable[];
 extern const ColliderParams gITekkyuColliderParams;
 
-// Burner1x3: the stem of the file /enemy/burner1x3_right.nsbmd this object loads.
+// Burner1x3: burner1x3 is the start of the stem of the file /enemy/burner1x3_right.nsbmd this object loads.
 class Burner1x3 : public ReactiveObject {
 public:
     Burner1x3();
@@ -78,7 +78,7 @@ public:
 #define BURNER_1X6_DIRECTION_UP 2
 #define BURNER_1X6_DIRECTION_DOWN 3
 
-// Burner1x6: the stem of the file /enemy/burner1x6_right.nsbmd this object loads.
+// Burner1x6: burner1x6 is the start of the stem of the file /enemy/burner1x6_right.nsbmd this object loads.
 class Burner1x6 : public ReactiveObject {
 public:
     Burner1x6();

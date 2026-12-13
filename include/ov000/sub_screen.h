@@ -22,8 +22,8 @@ struct Unk020bde4cA {
     s32 AdvanceRememberedMarkerOffsetY();
     /* 00 */ u8 pad_00[4];
     /* 04 */ s32 mRememberedMarkerPrevOffsetYFixed;
-// One per call of the function that steps the remembered marker offset, not per frame; zero when the marker motion
-// starts and at each step of the coefficient index.
+// Incremented in each call of AdvanceRememberedMarkerOffsetY that returns 0; zero when the marker motion starts and
+// at each step of the coefficient index (zeroed before that call's increment).
     /* 08 */ s32 mRememberedMarkerFrames;
     /* 0c */ s32 mRememberedMarkerOffsetY;
     /* 10 */ u8 pad_10[0x74 - 0x10];

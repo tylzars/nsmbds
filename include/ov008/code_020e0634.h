@@ -12,7 +12,7 @@ class EndKp;
 typedef BOOL (EndKp::*EndKpBoolFn)();
 typedef void (EndKp::*EndKpVoidFn)();
 
-// EndKp: a model with its animation file, a position and a four-entry state table; its states copy the position that
+// EndKp: a model with its animation file, a position and a four-entry state table; two states copy the position that
 // EndKpjr stores in gEndKpjrPos and one of them sets up a screen transition.
 class EndKp {
 public:

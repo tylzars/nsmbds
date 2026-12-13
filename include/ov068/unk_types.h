@@ -160,7 +160,7 @@ typedef BOOL (Bilikyu::*BilikyuFn)(s32);
 
 class Collider;
 
-// Bilikyu: the stem of the file /enemy/bilikyu.nsbca this object loads.
+// Bilikyu: the stem of the files /enemy/bilikyu.nsbmd and bilikyu.nsbca this object loads.
 class Bilikyu : public ReactiveObject {
 public:
     virtual ~Bilikyu() {}

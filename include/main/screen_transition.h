@@ -38,7 +38,7 @@ void ApplyWindowInsetsOnHBlank(void);
 #define SCREEN_TRANSITION_PLACEMENT_KIND_SLOT_TILE_ALIGNED_BY_POWER 3
 #define SCREEN_TRANSITION_PLACEMENT_KIND_SLOT_TILE_ALIGNED 4
 
-// ScreenTransition: a level per slot (0 = shown, 0x1000 = hidden) moved by StartFadeIn and StartFadeOut.
+// ScreenTransition: a level per slot (0 = shown, 0x1000 = hidden), stepped by UpdateTransition.
 class ScreenTransition {
 public:
     ScreenTransition();
@@ -84,7 +84,7 @@ public:
     /* 0x5c5 */ u8 mSkipLevelStep;
 };
 
-// ScreenTransitionHolder: the global holder of the one ScreenTransition.
+// ScreenTransitionHolder: holds one ScreenTransition; gScreenTransitionHolder is the global instance.
 class ScreenTransitionHolder {
 public:
     ScreenTransitionHolder();

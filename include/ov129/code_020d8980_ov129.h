@@ -34,7 +34,7 @@ u8 TakeDeckIndex(void);
 #define PLAYER_CARD_STATE_RETURN_TO_TARGET 4
 // PlayerCard.mState: y moves to a fixed value
 #define PLAYER_CARD_STATE_MOVE_TO_FIXED_Y 6
-// PlayerCard.mState: set by StartMoveOffLeft, x moves toward mOffLeftPos
+// PlayerCard.mState: set by StartMoveOffLeft, after mTimer runs out x moves toward mOffLeftPos
 #define PLAYER_CARD_STATE_MOVE_OFF_LEFT 7
 class PlayerCard {
 public:

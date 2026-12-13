@@ -3,8 +3,8 @@
 #include "registers.h"
 #include "types.h"
 
-// Geometry-engine register writes for the strip and quad drawers.
-// A narrowing cast on each packed half is part of the spelling; the variants differ only in where it sits.
+// Geometry-engine register writes for texture coordinates and vertices.
+// The variants differ in which packed half carries a narrowing cast: both, one of them, or neither.
 
 static inline void WriteTexCoord(s16 horizontalTextureCoord, s16 verticalTextureCoord) {
     reg_G3_TEXCOORD = (u16) horizontalTextureCoord | (verticalTextureCoord << 16);

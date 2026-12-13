@@ -20,7 +20,7 @@ typedef struct TileStrikeRecord {
 
 extern "C" u32 ApplyNeighborSlopeRule(u32 tileValue, s32 positionInTile, u32 ruleIndex, u32 sideIndex);
 
-// Shared by the ITCM block checks: the 0x100000 block flag, allowed by d unless the block needs 0x8000000 too.
+// Block flag test: tile flag 0x100000 with request bit 25, plus request bit 27 when the tile has 0x100.
 static inline BOOL DoesRequestAllowTile(u32 tileValue, u32 requestFlags) {
     BOOL isBlockFlagAllowed;
 

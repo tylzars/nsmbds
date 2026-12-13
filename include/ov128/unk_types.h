@@ -430,7 +430,7 @@ extern Piece *gSecondTouchedPiece;
 extern Piece *gFirstPiece;
 
 // RibbonCharacter: an object the ribbon tests. mHandlerFunc is the state run every call; Right means x > 0, the side
-// where AdvanceLandOnRow tests the rows, Left means x <= 0.
+// where AdvanceLandOnRow picks the row from mRow, Left means x <= 0, where it tests only the first row height.
 class RibbonCharacter : public RibbonTarget {
 public:
     RibbonCharacter();

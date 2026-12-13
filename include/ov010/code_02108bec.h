@@ -99,7 +99,7 @@ class JumpStartParams;
 #define SLOT_PLAYER_PIPE_POS_Z -0x80000
 // SlotPlayer.mTargetRangeHalfWidth of the pipe entry approach unless the entrance result is the tiny pipe.
 #define SLOT_PLAYER_PIPE_ENTER_HALF_WIDTH 0x4000
-// Frames set in SlotPlayer.mInvulnerableTimer when an exit starts.
+// Frames set in SlotPlayer.mInvulnerableTimer when an exit starts, unless the long exit pipe argument sets 0.
 #define SLOT_PLAYER_EXIT_INVULNERABLE_TIMER 0x23
 // Distance per call of the ApproachTargetPos* calls while a pipe is entered or exited.
 #define SLOT_PLAYER_PIPE_DISTANCE_PER_CALL 0xc00

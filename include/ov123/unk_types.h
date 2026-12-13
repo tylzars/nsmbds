@@ -96,7 +96,7 @@ public:
     /* 523 */ s8 mCurrentFuncStep;
 };
 
-// ChildBlock: created by the object of kind 0x86, which it finds again as its parent; bumps up or down when struck, and
+// ChildBlock: finds the object of kind 0x86 as its parent; bumps up or down when struck, and
 // draws images chosen by mKind.
 class ChildBlock : public BumpingBlock {
 public:

@@ -10,8 +10,8 @@ class PukupukuCreator;
 
 typedef BOOL (PukupukuCreator::*PukupukuCreatorFn)();
 
-// PukupukuCreator: not visible; it creates objects of kind 0x1c (Pukupuku) outside the views of the player slots while
-// a player is inside the zone rectangle of its creation word.
+// PukupukuCreator: not visible; it creates objects of kind 0x1c (Pukupuku) outside the views of the player slots.
+// It creates, or starts a run of creations, only when a player is inside the zone rectangle of its creation word.
 class PukupukuCreator : public ReactiveObject {
 public:
     PukupukuCreator() {}

@@ -23,7 +23,7 @@ class Collider;
 // is only tested, nothing in the tree stores it.
 #define BOSS_PACKUN_OVERRIDE_FIRST_SECOND 1
 #define BOSS_PACKUN_OVERRIDE_THIRD 2
-// NNSG3dRS.mC[1] values for which ApplyJointRotations writes the first, second and third joint rotation.
+// NNSG3dRS.mC[1] values 1, 2, 4 pick the joint ApplyJointRotations writes (1 and 2 for kind 1, 4 for kind 2).
 #define BOSS_PACKUN_ROTATED_JOINT_FIRST 1
 #define BOSS_PACKUN_ROTATED_JOINT_SECOND 2
 #define BOSS_PACKUN_ROTATED_JOINT_THIRD 4
