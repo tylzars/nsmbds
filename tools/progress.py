@@ -51,6 +51,7 @@ SERIES = [
 def image_code() -> int:
     """Bytes of every module's code sections (the section lines at the top of its delinks.txt with kind:code)."""
     total = 0
+    sections, ends = [], []
     for module in modules():
         delinks = module_paths(module)[0] / "delinks.txt"
         if not delinks.is_file():
@@ -73,6 +74,18 @@ def read_report() -> dict:
     row = {k: int(m.get(k, 0)) for k in FIELDS[1:-1]}
     row["fuzzy_match_percent"] = round(float(m.get("fuzzy_match_percent", 0)), 3)
     # objdiff counts every symbol in a code section as a function, so data placed inside .text is not one.
+    # Alignment padding after a function (the 2 bytes after a Thumb function whose size is not a multiple of 4) has no
+    # symbol, so objdiff counts it nowhere; inside a code section objdiff matches 100%, it is matched too.
+    pad = 0
+    for unit in report["units"]:
+        code = [sec for sec in unit.get("sections", []) if sec["name"] in (".text", ".init")]
+        if code and all(float(sec.get("fuzzy_match_percent", 0)) >= 100 for sec in code):
+            pad += sum(int(sec["size"]) for sec in code) - sum(int(fn.get("size", 0)) for fn in unit.get("functions", []))
+    if pad > 0:
+        credited = row["fuzzy_match_percent"] * row["total_code"] / 100 + pad
+        row["matched_code"] += pad
+        row["total_code"] += pad
+        row["fuzzy_match_percent"] = round(100 * credited / row["total_code"], 3)
     data = data_symbols()
     for unit in report["units"]:
         for fn in unit.get("functions", []):

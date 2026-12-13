@@ -109,7 +109,11 @@ def check(module: str, unit: dict, syms: dict[str, int]):
     if unknown:
         problems.append("unknown symbols: " + ", ".join(unknown[:5]))
     lo, hi = unit["ranges"].get(".text", (0, 0))
-    foreign = [n for a, n in addrs if a is not None and not lo <= a < hi]
+    # An inline structor copy whose kept copy sits earlier in this module is dropped at link: the linker keeps the
+    # first copy in link order (CPP_MWCC.md "Inline Copies and the Linker", binding 14).
+    def earlier_copy(a, n):
+        return a < lo and re.match(r"^_ZN.*[CD][012]E", n) is not None
+    foreign = [n for a, n in addrs if a is not None and not lo <= a < hi and not earlier_copy(a, n)]
     if foreign:
         problems.append("defined outside the unit's .text (inline copies?): " + ", ".join(foreign[:5]))
     known = [(a, n) for a, n in addrs if a is not None and lo <= a < hi]

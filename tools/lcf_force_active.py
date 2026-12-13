@@ -186,7 +186,11 @@ if edits.exists():
             aliases.append((block_of(base)[0], f"    {name} = {base} + {offset};"))
         elif words[0] == "inner":
             base, size = words[1], int(words[2], 0)
-            blk, addrs = block_of(base)
+            if ":" in base:
+                mod, base = base.split(":", 1)
+                blk, addrs = mod_syms[mod]
+            else:
+                blk, addrs = block_of(base)
             start = addrs[base]
             for name, addr in sorted(addrs.items(), key=lambda kv: kv[1]):
                 if start < addr < start + size:

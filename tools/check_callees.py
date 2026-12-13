@@ -20,7 +20,25 @@ from elftools.elf.elffile import ELFFile
 sys.path.insert(0, str(Path(__file__).parent))
 from check_calls import ROOT, load_symbols, module_bytes, module_of  # noqa: E402
 from probe_compilers import thumb_branch_target  # noqa: E402
-from project import VERSION  # noqa: E402  (tools/project.py)
+from project import VERSION, module_paths  # noqa: E402  (tools/project.py)
+import re  # noqa: E402
+
+_RANGES = {}
+
+
+def unit_text_range(module, obj):
+    """The .text range delinks.txt gives the object's source file, or None."""
+    if module not in _RANGES:
+        cfg, _, _ = module_paths(module)
+        d = cfg / "delinks.txt"
+        _RANGES[module] = {}
+        if d.is_file():
+            for m in re.finditer(r"^(\S+)\.(?:c|cpp|s):\n((?:    .*\n?)+)", d.read_text(), re.M):
+                t = re.search(r"\.text\s+start:(0x[0-9a-f]+) end:(0x[0-9a-f]+)", m.group(2))
+                if t:
+                    _RANGES[module][m.group(1)] = (int(t.group(1), 16), int(t.group(2), 16))
+    rel = str(obj.relative_to(ROOT / f"build/{VERSION}"))[:-2]
+    return _RANGES[module].get(rel)
 
 
 def original_callees(blob, base, start, size, thumb=False):
