@@ -107,7 +107,8 @@
 ## Reads, Reloads And Locals
 - A member loaded again although its value is at hand, or two loads of one value in a compare and the statement after it
   -> the compare or read goes through a pointer to const or a static inline taking `const T *` (AdvanceMoveWithMicLift,
-  StartFromSideDuringPlay, StartFromSideAtGameStart, FindTopContacts, MultiDraggableCardScene::AdvanceCardDragsAndFinishes, LoadAndSetupCourseTables,
+  StartFromSideDuringPlay, StartFromSideAtGameStart, FindTopContacts,
+  MultiDraggableCardScene::AdvanceCardDragsAndFinishes, LoadAndSetupCourseTables,
   Ribbon::SetupFromPoints, MultiRibbon::SetupFromPoints).
 - A shift or sum of a local computed again after a call -> one of the two goes through a static inline whose parameter
   is a const reference (RefreshLines).
@@ -159,13 +160,15 @@
 - A pool address loaded once into a saved register at the start of a block and used for every field and for `&p->f`
   after calls -> `T *const p = &data` at the start of an inline; a plain `T *p` is folded into `&data`.
 - A word read again after its bits were taken apart -> the first reads are bit-fields of a struct and the second is the
-  whole word; two reads of the same whole word are merged into one (AddMainOamEntriesUnscaled, AddSubOamEntriesUnscaled).
+  whole word; two reads of the same whole word are merged into one (AddMainOamEntriesUnscaled,
+  AddSubOamEntriesUnscaled).
 - A byte loaded once and tested with `ands r1, r0, #n`, then used again as r0 in the next block -> one of the two reads
   is an 8-bit bit-field of a struct and the other a plain `*p`; two plain reads give `ands r0, r1` (func_0207f730).
 - A global table read again after a store to a member of `this` -> the table is declared as plain integers, not as a
   struct with integer fields; the struct read is kept in a register (UpdateHorizontalPos).
 - A local read from memory and used only in the next statement comes out inside that statement, even past a call in it;
-  a read that stays before the call -> the call in its own statement, its result in its own local (OpenMenuPageAndWriteNumber).
+  a read that stays before the call -> the call in its own statement, its result in its own local
+  (OpenMenuPageAndWriteNumber).
 - Members read more than once into registers that do not fit a local for each -> read the member directly in every
   expression (`a->mUnk_00 * a->mUnk_04`); the loads are still done once, but their registers change
   (WriteRotationMatrix). Likewise `0x1000 - ((b + c) << 1)` in place; `lsl` then `rsb` is this form.
@@ -194,7 +197,8 @@
   (SegmentChain::UpdateSegmentsAndOffsets).
 - A masked value on the stack above a shared address -> written twice, not in a local
   (TileMapView::LoadBg1AndBg3ScreenData).
-- Extra stack slots or a member reached through a raw pointer -> the member arrays directly, `mLevelFlags[i]`, no pointer
+- Extra stack slots or a member reached through a raw pointer -> the member arrays directly, `mLevelFlags[i]`, no
+  pointer
   local, and a vector's fields passed as `&e.x` (UpdateTransition).
 - `add rX, rY, #0x7800` for a store made before the stored value, or the strides of nested arrays multiplied in another
   order -> the real member arrays (`mUnk_7824[i].mUnk_000[j].mUnk_06`), not sums on a byte pointer
@@ -204,7 +208,8 @@
 - Many loads done before their stores, in groups that a struct copy separates -> every part is a member of the one
   object (`data.mUnk_44 = s.mUnk_44;`, the base part as `*(Base *) &data = s;`), not a symbol per part and no pointer
   local to the object (RefreshSlotSummaries).
-- A member's address in one register and a copy of it in another -> the copy comes from the local (`v2 = mThicknesses; v4 =
+- A member's address in one register and a copy of it in another -> the copy comes from the local (`v2 = mThicknesses;
+  v4 =
   v2;`), and an end pointer is one expression, `v7 = mCurveEnd - 1` (ClampThicknesses).
 - A pointer kept in a register for the second store while the first store uses the base and the whole offset -> one
   pointer local, stored through, then `p += n`, then stored through again (MultiLivesScene::func_v24).
@@ -248,7 +253,8 @@
   (Thrower::ResolveSupplyContacts).
 - An array's zeros stored through a kept address, then single elements through sp (`add r4, sp, #8` with `str` through
   r4, then `str [sp, #8]`) -> `s32 m[4] = {0};` declared at that point and plain stores, not four stores or a clearing
-  inline; the other locals declared where first used too (DrawEntriesPulse, DrawEntriesGrowThenPulse, DrawEntriesBigGrowThenPulse,
+  inline; the other locals declared where first used too (DrawEntriesPulse, DrawEntriesGrowThenPulse,
+  DrawEntriesBigGrowThenPulse,
   DrawEntriesGrowThenPulse2).
 
 ## Constants And Literal Pools
@@ -371,7 +377,8 @@
 - Rounded products made in declaration order, before the sums that use them, not inside the sums -> assign each product
   to the variable that held its first factor (`s32 v8 = table[i]; v8 = MUL(v8, v7);`); a product in its own new variable
   moves to its first use. The same for the angle and the length when two objects are handled one after the other: one
-  variable, assigned again for the second (MultiFlyerShotScene::ReflectOffOtherFlyingShots). The order of these statements
+  variable, assigned again for the second (MultiFlyerShotScene::ReflectOffOtherFlyingShots). The order of these
+  statements
   decides which table load has which register; the `adds`/`adc` pairs fix the order of the products, so only the loads
   can move. Check also which product goes in which sum (cosine with sine).
 - A difference of two table entries made before the other factor's index, its product in another register -> one local
@@ -427,7 +434,8 @@
   `if`s.
 - A quotient by ten made twice, the second multiplied with `smull` -> `n % 10`, not `n - n / 10 * 10`
   (MultiBallScene::func_v9).
-- A bit cleared with `mvn r, #0; sub r, r, b; and` -> `x &= -1 - b`, not `~b` (TileMapView::AdvanceFlagFadeImagesAndBg3Cycle).
+- A bit cleared with `mvn r, #0; sub r, r, b; and` -> `x &= -1 - b`, not `~b`
+  (TileMapView::AdvanceFlagFadeImagesAndBg3Cycle).
 - `lsl r, v, #1` then `rsb r, r, #0` of a loaded value, in other registers than `-(v * 2)` gives -> `-2 * v`
   (texmtxCalc_flagR_).
 - A subtraction `x - (n * k + c)` made first and into the argument register, before the call's table address -> `x -= n
@@ -461,7 +469,8 @@
   other -> s16 locals changed in steps: `d = 0; d -= v; ... d >>= a; d += b;` (BulgeCurveStrip::ReduceWaveAmplitude,
   TipCurveStrip::AdvanceZigzag).
 - A `u16` computed in several steps with the constant loaded after the first ones -> one variable assigned step by step
-  (`d = k - x; d = c - d; d &= 0xfff0;`) (Unk020ba33cA::AdvanceFilledLeftByRegion, Unk020ba33cA::AdvanceFilledRightByRegion).
+  (`d = k - x; d = c - d; d &= 0xfff0;`) (Unk020ba33cA::AdvanceFilledLeftByRegion,
+  Unk020ba33cA::AdvanceFilledRightByRegion).
 - A scaled random value in lr and a byte member loaded after it in ip -> the sum `r + k` in the local itself, not a
   local without it (Chorotank::ThrowBombhei).
 - A shift that another local already holds is done again for a later call and compare -> the later ones shift the
@@ -672,7 +681,8 @@
   with both arms stored (`movne/strne/moveq/streq`, 1 and 0 swapped) -> a `?:` between two enum values, the 0 value
   first: `a <= b ? E_0 : E_1` (SlotPlayer::func_v0, FingerTarget::FingerTarget,
   NNSi_SndCaptureStart).
-- `movne r9, sl` after `movne sl, #0` -> one variable copied from the other (`s = 0; o = s;`) (ReadHeaderRangesIntoBlock).
+- `movne r9, sl` after `movne sl, #0` -> one variable copied from the other (`s = 0; o = s;`)
+  (ReadHeaderRangesIntoBlock).
 - `a ? b : 0` shape with two `bne` -> `d = !c && b != 0;` (ReadHeaderRangesIntoBlock).
 - `ldrne rN, [sp, #n]` / `ldreq rN, [pc]` with a shift several instructions later -> a `?:` in one variable and the
   shift in a second after the next assignment (WorldMapScene::DrawEntries).
@@ -700,7 +710,8 @@
 - `ldrh` of a stack argument in the callee and `lsl #10; asr #16` in the callers -> the parameter is `s16` and the
   callers pass `x >> 6` (NinePartQuad::DrawTexturedQuad).
 - `mov r3, r2` of a parameter at the entry, the caller holding the argument as a `u16` -> the parameter is a `u16` and
-  the function assigns it again later (Unk020ba33cA::AdvanceFilledLeftByRegion, Unk020ba33cA::AdvanceFilledRightByRegion).
+  the function assigns it again later (Unk020ba33cA::AdvanceFilledLeftByRegion,
+  Unk020ba33cA::AdvanceFilledRightByRegion).
 - The packed write from bitfields, where a compare (`cmp rX, #2`) has to stay after the store -> the inline's parameters
   are an enum type (or u32), not s32 (SPLUtil_SetTexture).
 - `lsl #10; asr #16` of a member, its registers in each other's places -> `(s16) (x >> 6)`, and `(s16) (x >> 7)` for
@@ -719,7 +730,8 @@
   (Unk020ba33cA::AdvanceFilledLeftWithWrapMask, Unk020ba33cA::AdvanceFilledRightWithWrapMask).
 - A halfword compared with many constants, in the register of a temporary that is made later -> the local holding it is
   an s32, and the loop counter a u16 (`lsl`/`lsr` by 16 of the counter) (TileMapView::StoreQuadGridValueAndGetTile).
-- `and` then `ands` with 255 on the same value -> the masked bit is cast, `(u8) (x & 1) == 0` (SetSlotPositionAndCopyFlag).
+- `and` then `ands` with 255 on the same value -> the masked bit is cast, `(u8) (x & 1) == 0`
+  (SetSlotPositionAndCopyFlag).
 - A byte mask kept on a bit field (`and #255` early) -> cast it when read and adjust the sign right there, before any
   stores: `s32 v = (u8) x.f; if (v >= 8) v -= 16;` (SaggingRope::func_v0).
 - The index of a later loop and a sum beside it swapped (r5 / r6) -> the index is an `unsigned long`, the type of a
@@ -734,7 +746,8 @@
   with `and #255` once -> the `u8` index goes into an `s32` local that all the member accesses use
   (MultiPlayerCardScene::AdvanceConfirmByPlayerOrder).
 - Locals compared through casts (`<= (u32) h`), in other registers than their declaration order gives -> give the locals
-  the type of the compare and drop the cast, also when the cast names the local's own type (IsBoundsOutsideViewPaddedWrapped).
+  the type of the compare and drop the cast, also when the cast names the local's own type
+  (IsBoundsOutsideViewPaddedWrapped).
 - A pointer passed as `(s32) p` to a parameter that should be a pointer, or the address of a loop's local built before
   each call with `add r3, sp, #n` -> the parameter is a pointer, not an s32 that gets a cast
   (WorldMap::func_v0, WorldMapScene::DrawEntries).
@@ -754,7 +767,8 @@
 
 ## Calls, Parameters And Frames
 - A callback call that also loads r1 -> the pointer type has a second parameter (FindUndersideContacts). When r1 is not
-  touched before the call, it is the first argument passed on (AdvanceMirrorTransition); a base address kept in r1 up to a
+  touched before the call, it is the first argument passed on (AdvanceMirrorTransition); a base address kept in r1 up to
+  a
   call is the second argument (RemoveLifeOnce).
 - A pointer loaded, tested, and called without reloading its register -> the callback takes the first argument still in
   `r0`; give the function pointer its real parameter instead of `(void)`.
@@ -834,10 +848,12 @@
 - Members loaded ahead of three stores to one register, the stores in reverse of the loads (one load of the base
   pointer, then all loads, then the stores) -> an inline that takes the three values and stores them
   (Surface::DrawQuadIfInRange, RotatedStrip::FlushAndDrawStrip,
-  ThreePartHeightBand::DrawWithHeights; SPLDraw_Child_Polygon, SPLDraw_Polygon, SPLDraw_Child_DirectionalPolygon, SPLDraw_DirectionalPolygon).
+  ThreePartHeightBand::DrawWithHeights; SPLDraw_Child_Polygon, SPLDraw_Polygon, SPLDraw_Child_DirectionalPolygon,
+  SPLDraw_DirectionalPolygon).
 - A register written with several fields packed by `orr`, a shift pair or a load between them earlier than a one-line
   expression puts it -> an inline that takes every field as its own argument, constants included (`inline(a->x, 0, 3,
-  a->y, n >> 5, 0)`) (SPLDraw_Child_Polygon, SPLDraw_Polygon, SPLDraw_Child_DirectionalPolygon, SPLDraw_DirectionalPolygon).
+  a->y, n >> 5, 0)`) (SPLDraw_Child_Polygon, SPLDraw_Polygon, SPLDraw_Child_DirectionalPolygon,
+  SPLDraw_DirectionalPolygon).
 - Fields loaded far ahead of their first use, between the steps of a packed register write (`ldrsh` of a factor, `ldr`
   of a pointer member) -> each is a local set before the write (`t = r->x; w = a->y;`), and the rounded product uses the
   local (SPLDraw_Child_Billboard, SPLDraw_Billboard, SPLDraw_Child_DirectionalBillboard).
@@ -927,9 +943,11 @@
   it is written (`x = a; y = b; x = m + (x << 12); p = x; y = n + (y << 12); q = y;`), the later reads of the same
   members through inlines so that they are loaded again (ShotScene::AdvanceDragThenLaunchOnRelease and
   AdvanceShotDragThenLaunch, where the later `>> 12` values also go into the local that held the first value;
-  MultiFlyerShotScene::AdvanceDragThenLaunchOnRelease, where `c` and `b` first take the bytes and then have the members subtracted;
+  MultiFlyerShotScene::AdvanceDragThenLaunchOnRelease, where `c` and `b` first take the bytes and then have the members
+  subtracted;
   MultiCatcherScene::AdvanceDragThenLaunchOnRelease, where the reused local is `u32` and the compares cast it;
-  PaddleBallScene::AdvanceDragUntilRelease, one pair of locals for all values, the bytes in the last part read by inlines
+  PaddleBallScene::AdvanceDragUntilRelease, one pair of locals for all values, the bytes in the last part read by
+  inlines
   that take a `u32` index).
 - Two members set from the fields of one table entry, both loaded first, the second field's load in front -> a local for
   the second value before the first store, set to itself as `v = (u8) v` after it (BallScene::func_v6,
@@ -946,7 +964,8 @@
   RibbonCharacter::StartImpulseMoveWithEmitters, RibbonCharacter::StartImpulseMove).
 - The vtable word copied to another register for one of several vectors made alike, a member argument loaded after the
   vector's values -> that vector and its call in an inline that takes the member and the three values
-  (MultiRibbonCharacter::StartImpulseMoveWithEmitters); all of them in such inlines when a later temporary sits below them in the
+  (MultiRibbonCharacter::StartImpulseMoveWithEmitters); all of them in such inlines when a later temporary sits below
+  them in the
   frame (RibbonCharacter::StartImpulseMoveWithEmitters).
 - A returned vector copied into a member and its vtable stored again right after the copy, before other stores -> assign
   the call's result to the member (`m = f(...)`), no local (Sanbo::func_v23, Sanbo::func_v24,
@@ -981,7 +1000,8 @@
 - A vector copied through three loads and stores -> one whole-object assignment, also between array elements; a new
   object built from the three members adds stack space (UpdateSegmentPositions).
 - A whole struct copied into a table element (`table[i] = o;`) keeps the two word stores together, before the next store
-  to another table; storing the two words through the members lets that other store move in between (AddMainOamEntriesUnscaled,
+  to another table; storing the two words through the members lets that other store move in between
+  (AddMainOamEntriesUnscaled,
   AddSubOamEntriesUnscaled, AddSubOamEntriesWithMatrix).
 - Two halves of a pair copied from a fixed address -> struct copy `v[0] = *(T *) ADDRESS;` (ReadHeaderRangesIntoBlock).
 - `v += w` and `u -= w` on pairs where each component of `w` is loaded once and stays in a register -> an inline for
@@ -998,7 +1018,8 @@
 - Sums that go into a class object -> each coordinate a local computed before the constructor call, and a choice between
   two addends one conditional expression (IsBoundsOutsideViewPadded).
 - A 4x3 block of stores where the last row's x and y are stored before the first products and the constant 0x1000 last
-  -> the assignments written column by column (all `.x`, then all `.y`, then all `.z`) (SPLDraw_Child_DirectionalBillboard, SPLDraw_DirectionalBillboard).
+  -> the assignments written column by column (all `.x`, then all `.y`, then all `.z`)
+  (SPLDraw_Child_DirectionalBillboard, SPLDraw_DirectionalBillboard).
 - `v.x = v.y = v.z = 0` stores the last member first (SPLEmitter_Update).
 - Two squared fields loaded after both addresses -> local pointers to the fields
   (ShotScene::AimFallerAtRandomTarget).
@@ -1058,7 +1079,8 @@
 - A post-indexed load `ldr rX, [rY], #4` in a block whose values stand in their source order (three loads of a vector x,
   y, z, then their shifts) -> the read and the step are two statements, `x = *p; p++;`, not `x = *p++`
   (Ribbon::DrawVertexGrid, MultiRibbon::DrawVertexGrid).
-- `mov r, #0` before a search loop although the variable is already 0 there -> `g = 0;` written again (PrintHaltScreenInfo).
+- `mov r, #0` before a search loop although the variable is already 0 there -> `g = 0;` written again
+  (PrintHaltScreenInfo).
 - A test of a point against a rectangle -> the far edges computed first, then a pointer to the point and its two fields,
   then one `&&` chain on the array elements (IsObjectInRect, IsObjectInRectBounds).
 
