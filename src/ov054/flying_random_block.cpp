@@ -22,7 +22,7 @@ inline FlyingRandomBlockCurrentFn FlyingRandomBlock::UsedBlockFromDraw() {
     return &FlyingRandomBlock::AdvanceUsedBlock;
 }
 
-inline FlyingRandomBlockEndTestFn FlyingRandomBlock::FarEndTestFromInit() {
+inline FlyingRandomBlockEndTestFn FlyingRandomBlock::FarFromPlayerEndTestFromInit() {
     return &FlyingRandomBlock::IsFarFromPlayer;
 }
 
@@ -50,7 +50,7 @@ inline FlyingRandomBlockCurrentFn FlyingRandomBlock::FlyingFromCreateContent() {
     return &FlyingRandomBlock::AdvanceFlying;
 }
 
-inline FlyingRandomBlockEndTestFn FlyingRandomBlock::FarOrAwayEndTestFromInit() {
+inline FlyingRandomBlockEndTestFn FlyingRandomBlock::FarFromPlayerOrMovingAwayEndTestFromInit() {
     return &FlyingRandomBlock::IsFarFromPlayerOrMovingAway;
 }
 
@@ -328,9 +328,9 @@ s32 FlyingRandomBlock::TryInitOnCreate() {
         mVelocity.z = 0;
     }
     FlyingRandomBlockEndTestFn endTestFuncs[3];
-    endTestFuncs[0] = FarOrAwayEndTestFromInit();
+    endTestFuncs[0] = FarFromPlayerOrMovingAwayEndTestFromInit();
     endTestFuncs[1] = FarFromSlotObjectEndTestFromInit();
-    endTestFuncs[2] = FarEndTestFromInit();
+    endTestFuncs[2] = FarFromPlayerEndTestFromInit();
     mEndTestFunc = endTestFuncs[(mCreationParam >> 12) & 0xf];
     RefreshContentIndex();
     mWaveAngle = 0;

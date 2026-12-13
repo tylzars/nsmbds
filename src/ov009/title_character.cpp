@@ -25,7 +25,7 @@ inline TitleCharacterFn TitleCharacter::GetStartSoundAfterAnimationEnd() {
     return &TitleCharacter::StartSoundAfterAnimationEnd;
 }
 
-inline TitleCharacterFn TitleCharacter::GetStartSoundOnCreatorSurprise() {
+inline TitleCharacterFn TitleCharacter::GetStartSoundOnCreatorEnterKoopajrState() {
     return &TitleCharacter::StartSoundOnCreatorSurprise;
 }
 
@@ -45,7 +45,7 @@ inline TitleCharacterFn TitleCharacter::GetStartSoundAndAnimationAfterFrames() {
     return &TitleCharacter::StartSoundAndAnimationAfterFrames;
 }
 
-inline TitleCharacterFn TitleCharacter::GetStartSoundOnCreatorCatch() {
+inline TitleCharacterFn TitleCharacter::GetStartSoundOnCreatorKoopajrSecondAnimation() {
     return &TitleCharacter::StartSoundOnCreatorCatch;
 }
 
@@ -113,7 +113,7 @@ inline TitleCharacterFn TitleCharacter::GetNotifyCreatorAtPosition() {
     return &TitleCharacter::NotifyCreatorAtPosition;
 }
 
-inline TitleCharacterFn TitleCharacter::GetEmitAndStartAnimationWhenSlowRight() {
+inline TitleCharacterFn TitleCharacter::GetEmitAndStartAnimationAfterBrakingRight() {
     return &TitleCharacter::EmitAndStartAnimationWhenSlowRight;
 }
 
@@ -192,12 +192,12 @@ inline TitleCharacterFn TitleCharacter::GetStartCircleLuigiRunOnCreatorState() {
 TitleCharacterFn gTitleCharacterStateHandlerTable[44] = {
     TitleCharacter::GetStopOnCreatorHalt(),
     TitleCharacter::GetStartSoundAfterAnimationEnd(),
-    TitleCharacter::GetStartSoundOnCreatorSurprise(),
+    TitleCharacter::GetStartSoundOnCreatorEnterKoopajrState(),
     TitleCharacter::GetStartMovingAfterAnimationEnd(),
     TitleCharacter::GetAdvanceShrinkAndIncreaseAngle(),
     TitleCharacter::GetAdvanceShrinkAndDecreaseAngle(),
     TitleCharacter::GetStartSoundAndAnimationAfterFrames(),
-    TitleCharacter::GetStartSoundOnCreatorCatch(),
+    TitleCharacter::GetStartSoundOnCreatorKoopajrSecondAnimation(),
     TitleCharacter::GetStartMovingAfterAnimationFrame(),
     TitleCharacter::GetAdvanceGrowAndIncreaseAngle(),
     TitleCharacter::GetAdvanceGrowAndDecreaseAngle(),
@@ -214,7 +214,7 @@ TitleCharacterFn gTitleCharacterStateHandlerTable[44] = {
     TitleCharacter::GetResetScaleAtLeftLimit(),
     TitleCharacter::GetMoveRightOnCreatorState(),
     TitleCharacter::GetStartBrakingAtRightPosition(),
-    TitleCharacter::GetEmitAndStartAnimationWhenSlowRight(),
+    TitleCharacter::GetEmitAndStartAnimationAfterBrakingRight(),
     TitleCharacter::GetFaceLeftAfterAnimationEnd(),
     TitleCharacter::GetStartJumpAfterFrames(),
     TitleCharacter::GetAdvanceJumpUntilLanding(),
@@ -368,7 +368,7 @@ void TitleCharacter::StartSoundAfterAnimationEnd() {
         StartSoundId(SE_VOC_OPDM_UN_02_L, &mPos);
     }
     mModel.StartAnimation(9, 0);
-    SetState(TITLE_CHARACTER_STATE_START_SOUND_ON_CREATOR_SURPRISE);
+    SetState(TITLE_CHARACTER_STATE_START_SOUND_ON_CREATOR_ENTER_KOOPAJR_STATE);
 }
 
 void TitleCharacter::StartSoundOnCreatorSurprise() {
@@ -448,7 +448,7 @@ void TitleCharacter::StartSoundAndAnimationAfterFrames() {
         StartSoundId(SE_VOC_OPDM_UN_01_L, &mPos);
     }
     mModel.StartAnimation(0xc, 0);
-    SetState(TITLE_CHARACTER_STATE_START_SOUND_ON_CREATOR_CATCH);
+    SetState(TITLE_CHARACTER_STATE_START_SOUND_ON_CREATOR_KOOPAJR_SECOND_ANIMATION);
 }
 
 void TitleCharacter::StartSoundOnCreatorCatch() {
@@ -596,7 +596,7 @@ void TitleCharacter::NotifyCreatorAtRightLimit() {
         return;
     }
     if (mCreator->mAlternateSequence == 0) {
-        mCreator->SetState(TITLE_SEQUENCE_STATE_FINISH_DEMO_OR_CONTINUE_AFTER_FRAMES);
+        mCreator->SetState(TITLE_SEQUENCE_STATE_FADE_OUT_OR_MOVE_FIRST_CHARACTER_LEFT_AFTER_FRAMES);
     } else {
         mCreator->SetState(TITLE_SEQUENCE_STATE_START_LUIGI_MOVING_AFTER_FRAMES);
     }
@@ -604,7 +604,7 @@ void TitleCharacter::NotifyCreatorAtRightLimit() {
 }
 
 void TitleCharacter::MoveLeftOnCreatorState() {
-    if (mCreator->mState != TITLE_SEQUENCE_STATE_DEMO_FINISHED) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_MOVE_FIRST_CHARACTER_LEFT) {
         return;
     }
     mTargetSpeed = 0x2300;
@@ -709,7 +709,7 @@ void TitleCharacter::StartBrakingAtRightPosition() {
     mTargetSpeed = 0;
     mSpeedPerCall = 0x140;
     mModel.StartAnimation(5, 0);
-    SetState(TITLE_CHARACTER_STATE_EMIT_AND_START_ANIMATION_WHEN_SLOW_RIGHT);
+    SetState(TITLE_CHARACTER_STATE_EMIT_AND_START_ANIMATION_AFTER_BRAKING_RIGHT);
 }
 
 void TitleCharacter::EmitAndStartAnimationWhenSlowRight() {
@@ -759,7 +759,7 @@ void TitleCharacter::AdvanceJumpUntilLanding() {
         mVerticalAcceleration = -0x400;
     } else {
         if (mCreator->mState == TITLE_SEQUENCE_STATE_FIRST_CHARACTER_MOVING_RIGHT) {
-            mCreator->SetState(TITLE_SEQUENCE_STATE_JUMP_LANDING);
+            mCreator->SetState(TITLE_SEQUENCE_STATE_JUMP_HIT);
             {
                 Vector emitterPoint = mPos;
                 emitterPoint.y += 0x18000;
@@ -869,7 +869,7 @@ void TitleCharacter::NotifyCreatorAtPosition() {
         return;
     }
     SetState(TITLE_CHARACTER_STATE_STOP_AT_POSITION_AND_START_SOUND);
-    mCreator->SetState(TITLE_SEQUENCE_STATE_DEMO_FINISHED);
+    mCreator->SetState(TITLE_SEQUENCE_STATE_MOVE_FIRST_CHARACTER_LEFT);
 }
 
 void TitleCharacter::StopAtPositionAndStartSound() {

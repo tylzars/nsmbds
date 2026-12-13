@@ -58,7 +58,7 @@ inline SurfaceJumperFn SurfaceJumper::MoveBelowFromJumpArc() {
     return &SurfaceJumper::AdvanceMoveBelowSurface;
 }
 
-inline SurfaceJumperFn SurfaceJumper::DiveThenRiseFromEnterView() {
+inline SurfaceJumperFn SurfaceJumper::DiveThenRiseFromNearViewEdge() {
     return &SurfaceJumper::AdvanceDiveThenRise;
 }
 
@@ -323,7 +323,7 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 funcArgument) {
                 }
                 if (mUnk_4c2 == 0 && isNearViewEdge == 1) {
                     mUnk_4c2 = 1;
-                    SetCurrentFunc(DiveThenRiseFromEnterView(), 0);
+                    SetCurrentFunc(DiveThenRiseFromNearViewEdge(), 0);
                 }
             } else {
                 mUnk_4c2 = mUnk_4c2 + 1;

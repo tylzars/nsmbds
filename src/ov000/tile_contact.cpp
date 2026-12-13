@@ -1039,7 +1039,7 @@ u32 TileContact::RefreshPlayerTopContacts(SlotPlayer *player) {
                     if (lineTileType != 0) {
                         TryStoreBestTile(lineTileType << 12);
                     }
-                    if ((u16) (lineRecord->mLineFlags & POINT_LINE_FLAG_GROUP_ONE_ONLY)) {
+                    if ((u16) (lineRecord->mLineFlags & POINT_LINE_FLAG_SLOT_PLAYER_GROUP_ONLY)) {
                         result &= ~(TILE_CONTACT_FLAG_SLOPE | TILE_CONTACT_FLAG_LINE_FOUND);
                         mContactFlags &= ~(TILE_CONTACT_FLAG_SLOPE | TILE_CONTACT_FLAG_LINE_FOUND);
                     }

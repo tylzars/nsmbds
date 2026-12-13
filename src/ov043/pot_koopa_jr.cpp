@@ -322,7 +322,7 @@ BOOL PotKoopaJr::AdvancePotSequence(s32 funcArgument) {
                             ->mFlagHandles;
                     Vector spawnPosition(mPos);
                     spawnPosition.z = 0x80000;
-                    ((ReactiveObject *) CreateWithStartValues(PROCESS_KIND_THIRD, 1, &spawnPosition, NULL,
+                    ((ReactiveObject *) CreateWithStartValues(PROCESS_KIND_KOOPA_NEW_THIRD, 1, &spawnPosition, NULL,
                                                                           NULL, NULL))
                         ->mFlagHandles = carriedValue << 8;
                     SetCurrentFunc(&PotKoopaJr::AdvanceAnimationBeforeSecondAngle, 0);

@@ -19,7 +19,7 @@
                                  ".bss" abs32 RWX
 #pragma section ZERO_TEXT begin
 
-u8 sVtableOrderBlock[0x14] = {0};
+u8 gUnusedZeroTextBlock[0x14] = {0};
 
 #pragma section ZERO_TEXT end
 #pragma explicit_zero_data reset

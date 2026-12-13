@@ -73,16 +73,16 @@ s32 AttributeEdgeRowMarker::TryInitOnCreate() {
     }
     if (mKindNumber == PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER_LEFT || mKindNumber == 0x11b) {
         if (mKindNumber == 0x11b) {
-            record.mFlags |= ATTRIBUTE_RECT_FLAG_ADD_CELL_BIT;
+            record.mFlags |= ATTRIBUTE_RECT_FLAG_BOUND_GATED;
         }
         record.mLeft = mPos.x >> 12;
         record.mRight = 0;
         gTileMapView->AddAttributeRect(&record, mContainingRectId, 1, (u8) ((initWord >> 8) & 0xf));
     }
     if (mKindNumber == PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER_RIGHT ||
-        mKindNumber == PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER) {
-        if (mKindNumber == PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER) {
-            record.mFlags |= ATTRIBUTE_RECT_FLAG_ADD_CELL_BIT;
+        mKindNumber == PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER_RIGHT_WITH_CELL_BIT) {
+        if (mKindNumber == PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER_RIGHT_WITH_CELL_BIT) {
+            record.mFlags |= ATTRIBUTE_RECT_FLAG_BOUND_GATED;
         }
         record.mLeft = 0;
         record.mRight = mPos.x >> 12;

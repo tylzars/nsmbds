@@ -9,10 +9,10 @@ typedef struct NNSG3dResJntAnm NNSG3dResJntAnm;
 extern "C" {
 #endif
 
-typedef union Unk0205afb4 {
+typedef union TranslationKeyArray {
     /* 00 */ s32 mUnk_00[1];
     /* 00 */ s16 mUnk_00_s16[2];
-} Unk0205afb4;
+} TranslationKeyArray;
 
 extern const u32 data_0208029c[];
 extern const u8 data_020802bc[][4];

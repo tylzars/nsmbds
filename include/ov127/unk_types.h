@@ -203,7 +203,7 @@ public:
     TouchButtonFn GetDrawEntriesAndPlayerEntriesFunc();
     static TouchButtonFn GetStartGrowThenPulseWithBurstForEntranceStyle6();
     static TouchButtonFn GetAdvanceShrinkInThenRockForEntranceStyle10();
-    TouchButtonFn GetApproachProgressThenClearFunc();
+    TouchButtonFn GetAdvanceProgressCycle2Func();
     static TouchButtonFn GetStartShrinkInThenRockForEntranceStyle7();
     static TouchButtonFn GetStartSlideFromRightAndProgressFunc();
     static TouchButtonFn GetAdvanceGrowThenPulseForEntranceStyle6();

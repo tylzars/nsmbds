@@ -130,7 +130,7 @@ void ValueGauge::ResetCellTiles() {
     s32 cellIndex;
     for (cellIndex = 0; cellIndex < 5; cellIndex++) {
         cellRecord->mTh = emptyRecord->mTh;
-        cellRecord->mLh = emptyRecord->mLh;
+        cellRecord->mAddendFieldh = emptyRecord->mAddendFieldh;
         cellRecord++;
     }
 }
@@ -151,15 +151,15 @@ void ValueGauge::RefreshCellTiles() {
     OamSourceEntry *fullRecord = gCellTileEntries[20];
     for (cellIndex = 0; cellIndex < fullCellCount; cellIndex++) {
         cellRecord->mTh = fullRecord->mTh;
-        copiedLowField = fullRecord->mLh;
-        cellRecord->mLh = copiedLowField;
+        copiedLowField = fullRecord->mAddendFieldh;
+        cellRecord->mAddendFieldh = copiedLowField;
         cellRecord++;
     }
 
     if (fullCellCount < 5) {
         OamSourceEntry *partialRecord = gCellTileEntries[partialIndex];
         cellRecord->mTh = partialRecord->mTh;
-        cellRecord->mLh = partialRecord->mLh;
+        cellRecord->mAddendFieldh = partialRecord->mAddendFieldh;
     }
     mDrawnValue = mDisplayedValue;
 }
@@ -276,7 +276,7 @@ void ValueGauge::AdvanceRiseToSlotValue() {
         }
         if (TryMarkFullIcons() != 0) {
             EnterStateByIndex(VALUE_GAUGE_STATE_BLINK_ANCHOR);
-            EnterLaunchStateByIndex(VALUE_GAUGE_LAUNCH_STATE_FOLLOW_FRAME_OFFSET);
+            EnterLaunchStateByIndex(VALUE_GAUGE_LAUNCH_STATE_FOLLOW_ANCHOR_OFFSET);
         } else {
             EnterStateByIndex(VALUE_GAUGE_STATE_SLIDE_OUT);
         }

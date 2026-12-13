@@ -211,17 +211,17 @@ BOOL DiceScene::TryAllowSceneFinish(s32 callerState) {
 
 void DiceScene::NotifyDealCycleReached() {
     s32 tallyCount = mTallyCount;
-    s32 pace;
+    s32 pacedCount;
     if (tallyCount < 5) {
-        pace = 1;
+        pacedCount = 1;
     } else if (tallyCount < 10) {
-        pace = 2;
+        pacedCount = 2;
     } else if (tallyCount < 15) {
-        pace = 3;
+        pacedCount = 3;
     } else {
-        pace = 4;
+        pacedCount = 4;
     }
-    StartAddSlotsPaced(pace);
+    StartAddSlotsPaced(pacedCount);
 }
 
 void DiceScene::AdvanceStateAndDice() {

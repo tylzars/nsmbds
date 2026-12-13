@@ -1553,8 +1553,8 @@ BOOL ContentObject::TryCreateModelsOrLocateTexture() {
         }
     } else {
         NNSG3dResFileHeader *modelHeader = FindSlotFileData(0xc52f05a2);
-        NNSG3dResFileHeader *secondFile = FindSlotFileData(0xc52e05a1);
-        if (!mModelAndAnimation.TryInitModelAndAnm(modelHeader, secondFile, 0, 0, 0)) {
+        NNSG3dResFileHeader *animationFile = FindSlotFileData(0xc52e05a1);
+        if (!mModelAndAnimation.TryInitModelAndAnm(modelHeader, animationFile, 0, 0, 0)) {
             return FALSE;
         }
         if (!mModelRender.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0)) {

@@ -223,7 +223,7 @@ BOOL LineAttachment::TrySnapToSlopedLine(PointLine *line, BOOL topResult, u32 li
     position = mPosition;
     PlaneVector offsetFromLeft;
     lineBits = line->mLineFlags;
-    if (lineBits & POINT_LINE_FLAG_GROUP_ONE_ONLY) {
+    if (lineBits & POINT_LINE_FLAG_SLOT_PLAYER_GROUP_ONLY) {
         isOwnerGroupOne = mOwner->mGroup == 1;
         if (isOwnerGroupOne == FALSE) {
             return FALSE;
@@ -324,7 +324,7 @@ BOOL LineAttachment::TrySnapToRotatedLine(PointLine *line, BOOL topResult, u32 l
     BOOL isOwnerGroupOne;
     position = mPosition;
     lineBits = line->mLineFlags;
-    if (lineBits & POINT_LINE_FLAG_GROUP_ONE_ONLY) {
+    if (lineBits & POINT_LINE_FLAG_SLOT_PLAYER_GROUP_ONLY) {
         isOwnerGroupOne = mOwner->mGroup == 1;
         if (isOwnerGroupOne == FALSE) {
             return FALSE;
@@ -506,7 +506,7 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(CircleLine *line, s32 topResult, s
     s32 circleOffsetHorizontal;
     s32 circleOffsetVertical;
 
-    if (lineBits & POINT_LINE_FLAG_GROUP_ONE_ONLY) {
+    if (lineBits & POINT_LINE_FLAG_SLOT_PLAYER_GROUP_ONLY) {
         if (!IsSlotPlayerGroup(mOwner->mGroup)) {
             return FALSE;
         }
@@ -589,7 +589,7 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(CircleLine *line, s32 topResult, s
     s32 circleOffsetHorizontal;
     s32 circleOffsetVertical;
 
-    if (lineBits & POINT_LINE_FLAG_GROUP_ONE_ONLY) {
+    if (lineBits & POINT_LINE_FLAG_SLOT_PLAYER_GROUP_ONLY) {
         if (!IsSlotPlayerGroup(mOwner->mGroup)) {
             return FALSE;
         }

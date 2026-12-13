@@ -21,11 +21,11 @@ static inline BOOL HasHeightBumpNopHandler(HeightBump *heightBump) {
     return heightBump->mUnk_00 == &HeightBump::NopHandler;
 }
 
-static inline BOOL func_ov097_021872d0_inline(ReactiveObject *reactiveObject) {
+static inline BOOL IsObjectInGroupOne(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
-static inline BOOL func_ov097_021872d0_inline2(ReactiveObject *reactiveObject) {
+static inline BOOL IsObjectInReactiveObjectGroup(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
 }
 
@@ -52,7 +52,7 @@ void HeightBumpSurface::UpdateContactsAndStartBump() {
         do {
             ReactiveObject *chain1Owner = chain1Contact->mOwner;
             if (chain1Owner != NULL) {
-                if (func_ov097_021872d0_inline(chain1Owner)) {
+                if (IsObjectInGroupOne(chain1Owner)) {
                     s32 contactOwnerSlot = chain1Contact->mOwnerSlot;
                     if ((u32) contactOwnerSlot < 2) {
                         s32 contactPosX = chain1Contact->mPosition->x;
@@ -80,7 +80,7 @@ void HeightBumpSurface::UpdateContactsAndStartBump() {
             do {
                 if (!HasHeightBumpNopHandler(bump)) {
                     s32 bumpWorldX = bump->mCenterX + mPos.x;
-                    if (func_ov097_021872d0_inline(chain0Owner)) {
+                    if (IsObjectInGroupOne(chain0Owner)) {
                         s32 knockDeltaX = chain0Owner->mPos.x - bumpWorldX;
                         if (knockDeltaX >= -0x10000 && knockDeltaX < 0x10000) {
                             PlaneVector knockVector;
@@ -94,7 +94,7 @@ void HeightBumpSurface::UpdateContactsAndStartBump() {
                             break;
                         }
                     } else {
-                        if (func_ov097_021872d0_inline2(chain0Owner)) {
+                        if (IsObjectInReactiveObjectGroup(chain0Owner)) {
                             s32 hazardDeltaX = chain0Owner->mPos.x - bumpWorldX;
                             if (hazardDeltaX >= -0x10000 && hazardDeltaX < 0x10000 &&
                                 chain0Owner->mBehaviorState != REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED &&

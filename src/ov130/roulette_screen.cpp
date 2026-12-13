@@ -460,7 +460,7 @@ void RouletteScreen::DrawCursor() {
 
 void RouletteScreen::DrawRevealedNumber() {
     u8 randomNumber;
-    u8 digitX;
+    u8 numberColumn;
     if (mState < ROULETTE_SCREEN_STATE_SPIN_UNTIL_FRAME_COUNT) {
         return;
     }
@@ -472,19 +472,19 @@ void RouletteScreen::DrawRevealedNumber() {
         return;
     }
     if (gRouletteNumberIndex + 1 == 10) {
-        digitX = 100;
+        numberColumn = 100;
     } else {
-        digitX = 104;
+        numberColumn = 104;
     }
-    AddOamEntriesToSecondListEx(gOamSourceEntryTable[52], digitX, 112, -1, 1);
+    AddOamEntriesToSecondListEx(gOamSourceEntryTable[52], numberColumn, 112, -1, 1);
     if (gRouletteNumberIndex + 1 == 10) {
-        AddOamEntriesToSecondListEx(gOamSourceEntryTable[35], (u8) (digitX + 24), 112, -1, 1);
-        digitX = digitX + 40;
+        AddOamEntriesToSecondListEx(gOamSourceEntryTable[35], (u8) (numberColumn + 24), 112, -1, 1);
+        numberColumn = numberColumn + 40;
     } else {
-        digitX = digitX + 32;
+        numberColumn = numberColumn + 32;
     }
-    AddOamEntriesToSecondListEx(gOamSourceEntryTable[(gRouletteNumberIndex + 1) % 10 + 34], digitX, 112, -1, 1);
-    AddOamEntriesToSecondListEx(gOamSourceEntryTable[34], (u8) (digitX + 16), 112, -1, 1);
+    AddOamEntriesToSecondListEx(gOamSourceEntryTable[(gRouletteNumberIndex + 1) % 10 + 34], numberColumn, 112, -1, 1);
+    AddOamEntriesToSecondListEx(gOamSourceEntryTable[34], (u8) (numberColumn + 16), 112, -1, 1);
 }
 
 void RouletteScreen::DrawRoundNumbers(s32 isFixed) {

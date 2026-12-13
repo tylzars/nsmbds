@@ -468,7 +468,7 @@ inline TouchButtonFn TouchButton::GetAdvanceShrinkInThenRockForEntranceStyle10()
     return &TouchButton::AdvanceShrinkInThenRock;
 }
 
-inline TouchButtonFn TouchButton::GetApproachProgressThenClearFunc() {
+inline TouchButtonFn TouchButton::GetAdvanceProgressCycle2Func() {
     return &TouchButton::AdvanceProgressCycle2;
 }
 
@@ -927,7 +927,7 @@ void TouchButton::StartPulseWithBurst() {
     s32 i;
     mProgress = 0;
     mProgressEnd = (mEntryCount + 1) << 14;
-    mHandlerFunc = GetApproachProgressThenClearFunc();
+    mHandlerFunc = GetAdvanceProgressCycle2Func();
     mDrawFunc = GetDrawEntriesPulseFunc();
     PlaneVector rotatingVelocity;
     rotatingVelocity.mX = 0;

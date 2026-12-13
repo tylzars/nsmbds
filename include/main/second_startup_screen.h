@@ -52,7 +52,7 @@ class LineAttachment;
 #define POINT_LINE_FLAG_START_BLOCKED 0x100
 #define POINT_LINE_FLAG_NO_END_EXTENSION 0x400
 #define POINT_LINE_FLAG_NO_START_EXTENSION 0x800
-#define POINT_LINE_FLAG_GROUP_ONE_ONLY 0x200
+#define POINT_LINE_FLAG_SLOT_PLAYER_GROUP_ONLY 0x200
 #define POINT_LINE_LAYER_ANY 0xff
 
 // PointLine: owner, list links, attached objects, two end points and angle of the line classes derived from it.

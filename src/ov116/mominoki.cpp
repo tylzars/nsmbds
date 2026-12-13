@@ -45,7 +45,7 @@ static inline BOOL func_ov116_0218ec28_inlineB(SlotPlayer *slotPlayer) {
     return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
-static inline void func_ov116_0218ec28_inlineC(Mominoki *mominoki);
+static inline void StartFallIfNotFalling(Mominoki *mominoki);
 
 inline MominokiFn Mominoki::GetNoYukiFromHoldContactPlayer() {
     return &Mominoki::AdvanceNoYukiState;
@@ -74,7 +74,7 @@ void Mominoki::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
         mContactPlayer->TryEnterStruggleState();
         mCollider.RemoveFromColliderList();
         mYukiPos.z = 0x200000;
-        func_ov116_0218ec28_inlineC(this);
+        StartFallIfNotFalling(this);
     } else {
         Vector emitterPos(mYukiPos.x, mYukiPos.y, 0x200000);
         CreateEmitterAt(150, &emitterPos);
@@ -580,7 +580,7 @@ s32 Mominoki::TryInitOnCreate() {
     return TRUE;
 }
 
-static inline void func_ov116_0218ec28_inlineC(Mominoki *mominoki) {
+static inline void StartFallIfNotFalling(Mominoki *mominoki) {
     if (mominoki->mCurrentFunc != &Mominoki::AdvanceFallState) {
         mominoki->SetCurrentFunc(mominoki->GetFallWhenContacted(), 0);
     }

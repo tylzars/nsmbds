@@ -483,7 +483,7 @@ void LaneBridgeScene::SetupLayout() {
             case 1:
                 skipFlags[(AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 5 >> 15] = 1;
                 break;
-            case BRIDGE_LAYOUT_UPPER_BRIDGE_KIND_ALL_WITH_RANDOM_SKIPS: {
+            case BRIDGE_LAYOUT_UPPER_BRIDGE_KIND_ALL_RANDOM_SKIPS_IN_RANDOM_LAYOUT: {
                 s32 skipCount = ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 3 >> 15) + 1;
                 s32 skipIndex;
                 for (skipIndex = 0; skipIndex < skipCount; skipIndex++) {
@@ -506,7 +506,7 @@ void LaneBridgeScene::SetupLayout() {
             }
             break;
         }
-        case BRIDGE_LAYOUT_UPPER_BRIDGE_KIND_ALL_WITH_RANDOM_SKIPS:
+        case BRIDGE_LAYOUT_UPPER_BRIDGE_KIND_ALL_RANDOM_SKIPS_IN_RANDOM_LAYOUT:
         case BRIDGE_LAYOUT_UPPER_BRIDGE_KIND_ALL: {
             s32 bridgeIndex;
             for (bridgeIndex = 0; bridgeIndex < 11; bridgeIndex++) {

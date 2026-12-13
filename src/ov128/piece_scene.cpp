@@ -167,7 +167,7 @@ BOOL PieceScene::TryAllowSceneFinish(s32 callerState) {
             RemoveButtonsOfKind(47);
             mState++;
             break;
-        case PIECE_SCENE_STATE_UNTIL_DEALER_READY_THEN_START_PAYOUT:
+        case PIECE_SCENE_STATE_UNTIL_DEALER_READY_THEN_START_AMOUNT_CHANGE:
             if (mDealer.IsReady() != 0) {
                 if (gPiecesRemaining != 0) {
                     StartRemoveFromFront(gPiecesRemaining);

@@ -232,7 +232,7 @@ void Kuribo::UpdateScalePulse() {
 void Kuribo::PlaceAndAddMiddleBounds() {
     mMiddleBounds.SetupFromArgs(this, mBoundsAnchorPos.x - 0x10000 - mPos.x, mBoundsAnchorPos.y + 0x28000 - mPos.y,
                                 mBoundsAnchorPos.x + 0x10000 - mPos.x, mBoundsAnchorPos.y + 0x28000 - mPos.y);
-    mMiddleBounds.mLineFlags = POINT_LINE_FLAG_GROUP_ONE_ONLY;
+    mMiddleBounds.mLineFlags = POINT_LINE_FLAG_SLOT_PLAYER_GROUP_ONLY;
     mMiddleBounds.AddToList();
     mBoundsActive = 1;
 }
@@ -240,7 +240,7 @@ void Kuribo::PlaceAndAddMiddleBounds() {
 void Kuribo::PlaceAndAddLeftBounds() {
     mLeftBounds.SetupFromArgs(this, mBoundsAnchorPos.x - 0x30000 - mPos.x, mBoundsAnchorPos.y - 0x14000 - mPos.y,
                               mBoundsAnchorPos.x - 0x10000 - mPos.x, mBoundsAnchorPos.y + 0x28000 - mPos.y);
-    mLeftBounds.mLineFlags = POINT_LINE_FLAG_GROUP_ONE_ONLY;
+    mLeftBounds.mLineFlags = POINT_LINE_FLAG_SLOT_PLAYER_GROUP_ONLY;
     mLeftBounds.AddToList();
     mBoundsActive = 1;
 }
@@ -248,7 +248,7 @@ void Kuribo::PlaceAndAddLeftBounds() {
 void Kuribo::PlaceAndAddRightBounds() {
     mRightBounds.SetupFromArgs(this, mBoundsAnchorPos.x + 0x30000 - mPos.x, mBoundsAnchorPos.y - 0x14000 - mPos.y,
                                mBoundsAnchorPos.x + 0x10000 - mPos.x, mBoundsAnchorPos.y + 0x28000 - mPos.y);
-    mRightBounds.mLineFlags = POINT_LINE_FLAG_GROUP_ONE_ONLY;
+    mRightBounds.mLineFlags = POINT_LINE_FLAG_SLOT_PLAYER_GROUP_ONLY;
     mRightBounds.AddToList();
     mBoundsActive = 1;
 }
@@ -640,12 +640,12 @@ void Kuribo::AdvanceFogTable() {
             }
             G3X_SetFogTable(mFogTable);
             reg_G3X_FOG_COLOR = 0x1f7fff;
-            mFogState = KURIBO_FOG_STATE_START_FLASH;
+            mFogState = KURIBO_FOG_STATE_START_PULSE;
             mFogPulseCount = 0;
             mIsFogEnabled = 1;
             break;
         }
-        case KURIBO_FOG_STATE_START_FLASH:
+        case KURIBO_FOG_STATE_START_PULSE:
             mUnk_7db = 1;
             mFogPulseTimer = 6;
             mFogState = KURIBO_FOG_STATE_PULSE_FOG;
@@ -689,7 +689,7 @@ void Kuribo::AdvanceFogTable() {
                 }
             } else {
                 mFogPulseTimer = 20;
-                mFogState = KURIBO_FOG_STATE_UNTIL_FOG_FRAMES;
+                mFogState = KURIBO_FOG_STATE_HOLD_AFTER_FULL;
             }
             u32 fogByte = mFogTableByte;
             u32 fogTableEntry = (fogByte << 24) | (fogByte << 16) | (fogByte << 8) | fogByte;
@@ -699,7 +699,7 @@ void Kuribo::AdvanceFogTable() {
             G3X_SetFogTable(mFogTable);
             break;
         }
-        case KURIBO_FOG_STATE_UNTIL_FOG_FRAMES:
+        case KURIBO_FOG_STATE_HOLD_AFTER_FULL:
             if (mUnk_7d9 >= 0x50) {
                 mFogState = 5;
             }

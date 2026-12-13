@@ -93,8 +93,8 @@ public:
     void Reset();
     void AdvanceRiseAndFall();
     void NopHandler();
-    HeightBumpFn RiseAndFallFromStartRise();
-    HeightBumpFn NopFromReset();
+    HeightBumpFn AdvanceRiseAndFallFromStartRise();
+    HeightBumpFn NopHandlerFromReset();
 
     /* 00 */ HeightBumpFn mUnk_00;
     /* 08 */ s32 mCenterX;

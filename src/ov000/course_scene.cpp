@@ -170,7 +170,7 @@ void CourseScene::RefreshCounterDigits() {
 }
 
 CourseScene::CourseScene() {
-    mWorkAreaReady = 0;
+    mIsInitDone = 0;
     gFingerTargetPos.x = 0;
     gFingerTargetPos.y = 0;
     gFingerTargetPos.z = 0;
@@ -180,7 +180,7 @@ CourseScene::CourseScene() {
 
 s32 CourseScene::TryInitOnCreate() {
     gIsChorotankIntroActive = 0;
-    if (mWorkAreaReady == 0) {
+    if (mIsInitDone == 0) {
         gCourseSceneFlags = 0;
         BOOL isLinkSession = gLinkSessionKind != 0;
         if (isLinkSession) {
@@ -196,7 +196,7 @@ s32 CourseScene::TryInitOnCreate() {
             SetOwnSyncBitWrapper(0);
         }
         gSoundRequestBlockFlags = 0;
-        mWorkAreaReady = 1;
+        mIsInitDone = 1;
     }
     if (IsConnectionActiveNotState8ForInit()) {
         if (DoesAllHaveSyncBitWrapper(0) == 0) {

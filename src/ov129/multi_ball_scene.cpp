@@ -948,7 +948,7 @@ BOOL MultiBall::IsPointSolid(PlaneVector *pointPtr) {
         case MULTI_TILE_KIND_SOLID_ALL_BUT_TOP_LEFT_TRIANGLE:
             return inTileTotal >= 8;
 
-        case MULTI_TILE_KIND_NOT_SOLID:
+        case MULTI_TILE_KIND_PIECE_SPOT:
             return FALSE;
 
         default:
@@ -1041,7 +1041,7 @@ BOOL MultiBall::IsPointBlocked(PlaneVector *pointPtr) {
             return inTileTotal >= 24;
         case MULTI_TILE_KIND_BLOCKED_ALL_BUT_TOP_LEFT_TRIANGLE:
             return inTileTotal >= 8;
-        case MULTI_TILE_KIND_NOT_SOLID:
+        case MULTI_TILE_KIND_PIECE_SPOT:
             return FALSE;
         default:
             return FALSE;

@@ -30,18 +30,18 @@ u32 TileContact::ProbeTopTileSpan(const TileBoundsRecord *bounds, u32 requestFla
     u32 result;
     s32 spanCursor;
     s32 spanEnd;
-    s32 spanEndpoint;
+    s32 firstEndpoint;
     s32 probeOffset;
     s32 offsetY;
     TileStrikeRecord pending;
     spanEnd = bounds->mSecond;
-    spanEndpoint = bounds->mFirst;
+    firstEndpoint = bounds->mFirst;
     result = 0;
-    if (spanEndpoint < spanEnd) {
-        spanCursor = spanEndpoint;
+    if (firstEndpoint < spanEnd) {
+        spanCursor = firstEndpoint;
     } else {
         spanCursor = spanEnd;
-        spanEnd = spanEndpoint;
+        spanEnd = firstEndpoint;
     }
     probeOffset = spanCursor;
     offsetY = bounds->mThirdValues[0];

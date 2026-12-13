@@ -25,12 +25,12 @@ struct OamSourceEntry {
         struct {
             u16 mYh : 8;
             u16 mUnk_08h : 2;
-            u16 mMh : 2;
+            u16 mFlagBits6To7h : 2;
             u16 mUnk_0ch : 1;
             u16 mUnk_0dh : 1;
             u16 mShapeIndexh : 2;
             u16 mXh : 9;
-            u16 mAh : 5;
+            u16 mMatrixIndexh : 5;
             u16 mSizeIndexh : 2;
         };
     };
@@ -48,8 +48,8 @@ struct OamSourceEntry {
         };
         struct {
             u16 mTh : 10;
-            u16 mPh : 2;
-            u16 mLh : 4;
+            u16 mFlagBits4To5h : 2;
+            u16 mAddendFieldh : 4;
             u16 mUnk_10h;
         };
     };

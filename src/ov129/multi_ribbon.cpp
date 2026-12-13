@@ -256,8 +256,8 @@ void MultiRibbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoin
     secondPoint->mPosX = secondPoint->mPosX - 128;
     secondPoint->mPosY = -secondPoint->mPosY;
     const TouchPoint &aView = *firstPoint;
-    const TouchPoint &bView = *secondPoint;
-    if (aView.mPosX > bView.mPosX) {
+    const TouchPoint &secondView = *secondPoint;
+    if (aView.mPosX > secondView.mPosX) {
         TouchPoint swapPoint;
         swapPoint.mPosX = firstPoint->mPosX;
         swapPoint.mPosY = firstPoint->mPosY;

@@ -2267,8 +2267,8 @@ struct Init {
 };
 static Init sInit;
 
-struct Init2 {
-    Init2() {
+struct EntryInit {
+    EntryInit() {
         gKoopaJrGuardEndEntry = KoopaJr::GetAdvanceGuardEndFunc();
         gKoopaJrKnockedUpEntry = KoopaJr::GetAdvanceKnockedUpFunc();
         gKoopaJrStunnedEntry = KoopaJr::GetAdvanceStunnedFunc();
@@ -2284,4 +2284,4 @@ struct Init2 {
         gKoopaJrRunOffAndEndEntry = KoopaJr::GetAdvanceRunOffAndEndFunc();
     }
 };
-static Init2 sInit2;
+static EntryInit sEntryInit;

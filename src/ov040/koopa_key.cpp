@@ -301,21 +301,21 @@ BOOL KoopaKey::AdvanceCarriedState() {
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
                     gCourseEndFlags |= 0x40000;
-                    mCarriedState = KOOPA_KEY_CARRIED_STEP_UNTIL_VIEW_NEAR_GOAL;
+                    mCarriedState = KOOPA_KEY_CARRIED_STEP_UNTIL_VIEW_NEAR_SCROLL_TARGET;
                 }
                 break;
-            case KOOPA_KEY_CARRIED_STEP_UNTIL_VIEW_NEAR_GOAL:
+            case KOOPA_KEY_CARRIED_STEP_UNTIL_VIEW_NEAR_SCROLL_TARGET:
                 if (gViewLeft[0] >= mScrollTargetX - 0x50000) {
                     gCourseEndFlags &= ~0x40000;
                     if (IsNodeKindWorldFlagSet() == 0) {
-                        mCarriedState = KOOPA_KEY_CARRIED_STEP_UNTIL_VIEW_CLOSER_TO_GOAL;
+                        mCarriedState = KOOPA_KEY_CARRIED_STEP_UNTIL_VIEW_CLOSER_TO_SCROLL_TARGET;
                     } else {
                         mStepTimer = 30;
                         mCarriedState = KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_ADVANCE_PEACH;
                     }
                 }
                 break;
-            case KOOPA_KEY_CARRIED_STEP_UNTIL_VIEW_CLOSER_TO_GOAL:
+            case KOOPA_KEY_CARRIED_STEP_UNTIL_VIEW_CLOSER_TO_SCROLL_TARGET:
                 if (gViewLeft[0] >= mScrollTargetX - 0x38000) {
                     gCourseEndFlags |= 0x200000;
                     mCarriedState = KOOPA_KEY_CARRIED_STEP_STORE_SCROLL_LIMITS;
@@ -355,10 +355,10 @@ BOOL KoopaKey::AdvanceCarriedState() {
                 if (mStepTimer == 0) {
                     gCourseEndFlags |= 0x40000;
                     mStepTimer = 120;
-                    mCarriedState = KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_SET_COURSE_END_FLAG_BIT;
+                    mCarriedState = KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_SET_COURSE_END_FLAG_AND_DONE;
                 }
                 break;
-            case KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_SET_COURSE_END_FLAG_BIT:
+            case KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_SET_COURSE_END_FLAG_AND_DONE:
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
                     gCourseEndFlags |= 0x10;

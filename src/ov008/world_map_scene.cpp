@@ -1715,7 +1715,7 @@ s32 WorldMapScene::DrawObject() {
     AddMainOamEntriesAtEntryPos(1, (gWorldMapOamEntries + 1)[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     AddMainOamEntriesAtEntryPos(2, gWorldMapOamEntries[gNodeKind], 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     AddMainOamEntriesAtEntryPos(0, gWorldMapDigitEntryList30, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
-    if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & WORLD_MAP_NODE_BIT_KINOKO_SET) != 0) {
+    if ((u16) (gCurrentNodes[gSaveCache.mCourseIndex].mBits & WORLD_MAP_NODE_BIT_HAS_COURSE_BITS) != 0) {
         u8 courseBit = 1;
         u32 courseBits = GetCourseLowBits(worldIndex, courseIndex);
         u8 rememberedBits = 0;

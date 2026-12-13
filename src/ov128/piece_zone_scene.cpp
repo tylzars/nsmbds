@@ -1794,8 +1794,8 @@ struct Init {
 };
 static Init sInit;
 
-struct Init2 {
-    Init2() {
+struct EntryInit {
+    EntryInit() {
         gPieceStepAdvanceFuncs[0] = PieceZoneScene::GetAdvanceMoveToSideEdgeFunc();
         gPieceStepAdvanceFuncs[1] = PieceZoneScene::GetAdvanceMoveOffScreenFunc();
         gPieceStepAdvanceFuncs[2] = PieceZoneScene::GetNopStateHandlerFunc();
@@ -1815,4 +1815,4 @@ struct Init2 {
         gTopActorStateAdvanceFuncs[3] = PieceZoneScene::GetAdvanceTopFrameDownFunc();
     }
 };
-static Init2 sInit2;
+static EntryInit sEntryInit;

@@ -179,7 +179,7 @@ extern const WrongFigureFrameOrder gWrongFigureFrameOrder;
 #define BRIDGE_LAYOUT_SOLVED_SPEED_UP_EVERY_OTHER_SOLVED 1
 #define BRIDGE_LAYOUT_SOLVED_SPEED_UP_EVERY_SOLVED 2
 
-#define BRIDGE_LAYOUT_UPPER_BRIDGE_KIND_ALL_WITH_RANDOM_SKIPS 2
+#define BRIDGE_LAYOUT_UPPER_BRIDGE_KIND_ALL_RANDOM_SKIPS_IN_RANDOM_LAYOUT 2
 #define BRIDGE_LAYOUT_UPPER_BRIDGE_KIND_ALL 3
 
 typedef struct BridgeLayout {
@@ -612,7 +612,7 @@ public:
 #define PIECE_SCENE_STATE_UNTIL_DEAL_NOT_BUSY 2
 #define PIECE_SCENE_STATE_MATCH_PAIRS 3
 #define PIECE_SCENE_STATE_REMOVE_BUTTONS 4
-#define PIECE_SCENE_STATE_UNTIL_DEALER_READY_THEN_START_PAYOUT 5
+#define PIECE_SCENE_STATE_UNTIL_DEALER_READY_THEN_START_AMOUNT_CHANGE 5
 #define PIECE_SCENE_STATE_HIDE_PIECES_UNTIL_STATUS 6
 #define PIECE_SCENE_STATE_MOVE_PIECES_OFF_UNLESS_TARGET_AMOUNT 7
 #define PIECE_SCENE_STATE_TIMER_THEN_FINISH 8
@@ -1178,7 +1178,7 @@ public:
     const ChainFn &GetAdvanceHeadAngleToTargetAngleFromAdvanceHeadAngleAndBlink();
     const ChainFn &GetAdvanceHeadAngleToTargetAngleFromStartReactionOrHeadBlinkCheck();
     const ChainFn &GetAdvanceTargetAngleToRandomPointFromStartReactionOrHeadBlink();
-    const ChainFn &GetFuncFromInitRowWithRandomTargetAngle();
+    const ChainFn &GetWrapRowAtEdges2Func();
     const ChainFn &GetAdvanceHeadAngleToTargetAngleFromAdvanceWaveAngle();
     const ChainFn &GetAdvanceHeadAngleToTargetAngleFromStartShrinkOrHeadBlink();
     const ChainFn &GetAdvanceReactionStartTimerThenReactFromComputeSegmentDrawArg();
@@ -1250,12 +1250,12 @@ public:
     const ChainSceneFn &GetAdvanceStartTimerThenEnterTouchFromInitChainsAndTarget();
     const ChainSceneFn &GetAdvanceTouchOrCountdownFromEnterTouch();
     const ChainSceneFn &GetAdvanceRevealThenEnterByTouchFromEnterReveal();
-    const ChainSceneFn &GetFuncFromEnterNopHandler();
+    const ChainSceneFn &GetNopHandlerFromRevealTouchedFromEnterNopHandler();
     const ChainSceneFn &GetAdvanceTouchOrCountdownFromDrawObject();
     const ChainSceneFn &GetAdvanceRevealThenEnterByTouchFromDrawObject();
     const ChainSceneFn &GetAdvanceUntilTimerOrTouchFromDrawObject();
     const ChainSceneFn &GetAdvanceStartTimerThenEnterTouchFromDrawObject();
-    const ChainSceneFn &GetFuncFromDrawObject();
+    const ChainSceneFn &GetNopHandlerFromRevealTouchedFromDrawObject();
     const ChainSceneFn &GetNopHandlerFunc();
 
     /* 2520 */ ChainSceneFn mHandlerFunc;

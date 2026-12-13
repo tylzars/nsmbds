@@ -186,10 +186,10 @@ s32 EntryScreen::AdvanceOnExecute() {
             if (gSubBg2ScrollX >= 256) {
                 SetSubBg2Scroll(256, 0);
                 mTimer = 30;
-                mState = ENTRY_SCREEN_STATE_WAIT_BACK_BUTTON;
+                mState = ENTRY_SCREEN_STATE_WAIT_BACK_BUTTON_MOVE_STATE_ZERO;
             }
             break;
-        case ENTRY_SCREEN_STATE_WAIT_BACK_BUTTON:
+        case ENTRY_SCREEN_STATE_WAIT_BACK_BUTTON_MOVE_STATE_ZERO:
             if (IsWidgetMoveStateZero(&mBackButton)) {
                 mState = ENTRY_SCREEN_STATE_TAKE_ENTRY_PRESS;
             }

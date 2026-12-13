@@ -56,7 +56,7 @@ public:
     PeachAndSignFn OhCryFromOtherWorldOdd();
     PeachAndSignFn KissFromSignWorldEven();
     PeachAndSignFn OhCryFromSignWorldOdd();
-    PeachAndSignFn FlipSignFromSignWorldRequested();
+    PeachAndSignFn FlipSignFromSignWorldFlagSet();
 
     /* 3f4 */ ModelRenderAnimation mPeachNsbmdAndNsbca;
     /* 49c */ ModelRender mW3SignOrW6SignNsbmd;

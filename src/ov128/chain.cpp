@@ -73,7 +73,7 @@ inline const ChainSceneFn &ChainScene::GetAdvanceRevealThenEnterByTouchFromEnter
     return &ChainScene::AdvanceRevealThenEnterByTouch;
 }
 
-inline const ChainSceneFn &ChainScene::GetFuncFromEnterNopHandler() {
+inline const ChainSceneFn &ChainScene::GetNopHandlerFromRevealTouchedFromEnterNopHandler() {
     return &ChainScene::NopHandlerFromRevealTouched;
 }
 
@@ -137,7 +137,7 @@ inline const ChainFn &Chain::GetAdvanceHeadAngleToTargetAngleFromStartReactionOr
     return &Chain::AdvanceHeadAngleToTargetAngle;
 }
 
-inline const ChainSceneFn &ChainScene::GetFuncFromDrawObject() {
+inline const ChainSceneFn &ChainScene::GetNopHandlerFromRevealTouchedFromDrawObject() {
     return &ChainScene::NopHandlerFromRevealTouched;
 }
 
@@ -149,7 +149,7 @@ inline const ChainSceneFn &ChainScene::GetNopHandlerFunc() {
     return &ChainScene::NopHandler;
 }
 
-inline const ChainFn &Chain::GetFuncFromInitRowWithRandomTargetAngle() {
+inline const ChainFn &Chain::GetWrapRowAtEdges2Func() {
     return &Chain::WrapRowAtEdges2;
 }
 
@@ -409,7 +409,7 @@ void ChainScene::AdvanceRevealThenEnterByTouch() {
 }
 
 void ChainScene::EnterNopHandler() {
-    mHandlerFunc = GetFuncFromEnterNopHandler();
+    mHandlerFunc = GetNopHandlerFromRevealTouchedFromEnterNopHandler();
 }
 
 void ChainScene::NopHandlerFromRevealTouched() {}
@@ -471,7 +471,8 @@ s32 ChainScene::DrawObject() {
                 mChains[i].DrawSegments();
             }
         }
-    } else if (mHandlerFunc == GetFuncFromDrawObject() || mHandlerFunc == GetAdvanceUntilTimerOrTouchFromDrawObject()) {
+    } else if (mHandlerFunc == GetNopHandlerFromRevealTouchedFromDrawObject() ||
+               mHandlerFunc == GetAdvanceUntilTimerOrTouchFromDrawObject()) {
         mTargetChain->DrawSegments();
     }
     mTargetChain->DrawSegmentsInRow();
@@ -596,7 +597,7 @@ void Chain::InitRowWithRandomTargetAngle(s32 chainIndex) {
     RefreshSegmentsFromAnchor();
     mPlayingSoundId = 0;
     mSoundId = 367;
-    mHandlerFunc = GetFuncFromInitRowWithRandomTargetAngle();
+    mHandlerFunc = GetWrapRowAtEdges2Func();
     mMoveHandlerFunc = mHandlerFunc;
 }
 

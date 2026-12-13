@@ -585,8 +585,8 @@ struct Init {
 };
 static Init sInit;
 
-struct Init2 {
-    Init2() {
+struct EntryInit {
+    EntryInit() {
         gEllipseStepAdvanceFuncs[0] = MultiCatcherScene::GetStartFallIntoEllipseFunc();
         gEllipseStepAdvanceFuncs[1] = MultiCatcherScene::GetAdvanceFallIntoEllipseFunc();
         gEllipseStepAdvanceFuncs[2] = MultiCatcherScene::GetAdvanceEllipseOrbitFunc();
@@ -603,7 +603,7 @@ struct Init2 {
         gMultiRunnerStateAdvanceFuncs[4] = MultiCatcherScene::GetEnterRandomEndMoveFunc();
     }
 };
-static Init2 sInit2;
+static EntryInit sEntryInit;
 
 void MultiCatcherScene::AdvanceGroundMoveThenEnterRemove(s32 shotIndex) {
     mShots[shotIndex].mCounter++;

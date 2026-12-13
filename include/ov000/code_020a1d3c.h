@@ -50,7 +50,7 @@ public:
     /* 0x63fc */ s32 mState;
     /* 0x6400 */ s32 mStep;
     /* 0x6404 */ u8 pad_6404[0x640c - 0x6404];
-    /* 0x640c */ s32 mWorkAreaReady;
+    /* 0x640c */ s32 mIsInitDone;
     /* 0x6410 */ s32 mUnk_6410;
     /* 0x6414 */ s32 mCounterOffset;
     /* 0x6418 */ s32 mDisplayedValue;

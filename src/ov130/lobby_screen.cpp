@@ -290,7 +290,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 break;
             }
             if (func_ov130_02128fb8_inline_a() == 0) {
-                mState = LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_READY;
+                mState = LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_CONNECTION_LEVEL_2;
                 mStateCounter = 0;
                 PrintMainScreenMessage(151);
                 mBackButton.mIsShown = 0;
@@ -316,7 +316,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
         case LOBBY_SCREEN_STATE_START_PRESS_RENEW_SOUND:
             RenewPlayingSound();
             if (func_ov130_02128fb8_inline_b() == 0) {
-                mState = LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_READY;
+                mState = LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_CONNECTION_LEVEL_2;
                 mStateCounter = 0;
                 TryLoadUnloadableArchiveSlotList();
                 mUnloadsArchiveSlotList = 1;
@@ -327,7 +327,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 gStatusBits |= 0x8000;
             }
             break;
-        case LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_READY:
+        case LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_CONNECTION_LEVEL_2:
             RenewPlayingSound();
             if (func_ov130_02128fb8_inline_c() != 0) {
                 if (IsMultiBootParentActive() != 0) {
@@ -364,11 +364,11 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 ClearUnreadSoundEngineByte();
                 SetupSoundGroupWithOne(2);
                 SetOwnSyncBitWrapper(0);
-                mState = LOBBY_SCREEN_STATE_WAIT_OUTPUT_EFFECT;
+                mState = LOBBY_SCREEN_STATE_WAIT_ALL_SYNC_BITS;
                 mStateCounter = 60;
             }
             break;
-        case LOBBY_SCREEN_STATE_WAIT_OUTPUT_EFFECT:
+        case LOBBY_SCREEN_STATE_WAIT_ALL_SYNC_BITS:
             if (DoesAllHaveSyncBitWrapper(0) == 0) {
                 mStateCounter -= 1;
                 if (mStateCounter == 0) {

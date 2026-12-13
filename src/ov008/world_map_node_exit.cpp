@@ -11,10 +11,11 @@ BOOL WorldMapNodeExit::IsDestinationNodeBitsMatching() {
     if ((u16) (nodeBits & WORLD_MAP_NODE_BIT_DRAWS_MAP_POINT) == 0) {
         return FALSE;
     }
-    if ((u16) (nodeBits & WORLD_MAP_NODE_BIT_KINOKO_SET) == 0) {
+    if ((u16) (nodeBits & WORLD_MAP_NODE_BIT_HAS_COURSE_BITS) == 0) {
         return FALSE;
     }
-    if ((u16) (nodeBits & WORLD_MAP_NODE_BIT_SECOND_SCRIPT) != 0 || (u16) (nodeBits & WORLD_MAP_NODE_BIT_FOURTH_SCRIPT) != 0) {
+    if ((u16) (nodeBits & WORLD_MAP_NODE_BIT_SECOND_SCRIPT) != 0 ||
+        (u16) (nodeBits & WORLD_MAP_NODE_BIT_FOURTH_SCRIPT) != 0) {
         return FALSE;
     }
     return TRUE;

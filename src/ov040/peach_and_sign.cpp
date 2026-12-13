@@ -19,7 +19,7 @@
 #include "code_02044cc8.h"
 #include "ov000/course_scene.h"
 
-inline PeachAndSignFn PeachAndSign::FlipSignFromSignWorldRequested() {
+inline PeachAndSignFn PeachAndSign::FlipSignFromSignWorldFlagSet() {
     return &PeachAndSign::AdvanceFlipSignAfterRequest;
 }
 inline PeachAndSignFn PeachAndSign::KissFromOtherWorldEven() { return &PeachAndSign::AdvanceOhCryFallThankYouAndKiss; }
@@ -425,7 +425,7 @@ s32 PeachAndSign::TryInitOnCreate() {
             }
             mIsPeachShown = 1;
         } else {
-            SetCurrentFunc(FlipSignFromSignWorldRequested(), 0);
+            SetCurrentFunc(FlipSignFromSignWorldFlagSet(), 0);
             mIsPeachShown = 0;
         }
     } else {

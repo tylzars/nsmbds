@@ -181,8 +181,8 @@ class MHole;
 typedef BOOL (MHole::*MHoleFn)(s32);
 
 #define MHOLE_CONTACT_KIND_GROUND_POUND_DIVE 2
-#define HANGING_STRIP_BREAK_CODE_VERTICAL_STRIKE 2
-#define HANGING_STRIP_BREAK_CODE_CONTACT_BY_GIANT 3
+#define BLOCK_BREAK_CODE_VERTICAL_STRIKE 2
+#define BLOCK_BREAK_CODE_CONTACT_BY_GIANT 3
 
 class MHole : public ReactiveObject {
 public:
@@ -200,13 +200,13 @@ public:
     s32 ComputeContactKind();
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(MHoleFn newFunc, s32 funcArgument);
-    MHoleFn WaveFromPosDecay();
-    MHoleFn WaveFromInit();
-    MHoleFn WaveFromNegDecay();
-    MHoleFn PosDecayFromNegDecay();
-    MHoleFn NegDecayFromWave();
-    MHoleFn PosDecayFromWave();
-    MHoleFn NegDecayFromPosDecay();
+    MHoleFn AdvanceWaveOnContactFromAdvanceDecayFromPositiveOffset();
+    MHoleFn AdvanceWaveOnContactFromTryInitOnCreate();
+    MHoleFn AdvanceWaveOnContactFromAdvanceDecayFromNegativeOffset();
+    MHoleFn AdvanceDecayFromPositiveOffsetFromAdvanceDecayFromNegativeOffset();
+    MHoleFn AdvanceDecayFromNegativeOffsetFromAdvanceWaveOnContact();
+    MHoleFn AdvanceDecayFromPositiveOffsetFromAdvanceWaveOnContact();
+    MHoleFn AdvanceDecayFromNegativeOffsetFromAdvanceDecayFromPositiveOffset();
 
     /* 3f4 */ MHoleFn mCurrentFunc;
     /* 3fc */ ModelRender mModel;

@@ -55,7 +55,7 @@ s32 AttributeEdgeMarker::TryInitOnCreate() {
         record.mRight = 0;
         gTileMapView->AddAttributeRect(&record, mContainingRectId, 1, (u8) ((initWord >> 8) & 0xf));
     }
-    if (mKindNumber == PROCESS_KIND_ATTRIBUTE_EDGE_MARKER) {
+    if (mKindNumber == PROCESS_KIND_ATTRIBUTE_EDGE_MARKER_RIGHT) {
         u8 listIndex = (initWord >> 8) & 0xf;
         record.mLeft = 0;
         record.mRight = mPos.x >> 12;

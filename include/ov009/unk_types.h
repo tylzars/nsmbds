@@ -197,14 +197,14 @@ extern TitleMenu *gTitleMenu;
 #define TITLE_SEQUENCE_STATE_KOOPAJR_SECOND_ANIMATION 7
 #define TITLE_SEQUENCE_STATE_DISABLE_WINDOW_AFTER_FRAMES 8
 #define TITLE_SEQUENCE_STATE_WINDOW_DISABLED 9
-#define TITLE_SEQUENCE_STATE_FINISH_DEMO_OR_CONTINUE_AFTER_FRAMES 10
+#define TITLE_SEQUENCE_STATE_FADE_OUT_OR_MOVE_FIRST_CHARACTER_LEFT_AFTER_FRAMES 10
 #define TITLE_SEQUENCE_STATE_START_LUIGI_MOVING_AFTER_FRAMES 11
 #define TITLE_SEQUENCE_STATE_LUIGI_MOVING 12
-#define TITLE_SEQUENCE_STATE_DEMO_FINISHED 13
+#define TITLE_SEQUENCE_STATE_MOVE_FIRST_CHARACTER_LEFT 13
 #define TITLE_SEQUENCE_STATE_CHARACTER_MOVING_LEFT 14
 #define TITLE_SEQUENCE_STATE_MOVE_FIRST_CHARACTER_RIGHT_AFTER_FRAMES 15
 #define TITLE_SEQUENCE_STATE_FIRST_CHARACTER_MOVING_RIGHT 16
-#define TITLE_SEQUENCE_STATE_JUMP_LANDING 17
+#define TITLE_SEQUENCE_STATE_JUMP_HIT 17
 #define TITLE_SEQUENCE_STATE_MOVE_LUIGI_RIGHT_AFTER_FRAMES 20
 #define TITLE_SEQUENCE_STATE_LUIGI_MOVING_RIGHT 21
 #define TITLE_SEQUENCE_STATE_PUT_BACKGROUND_TWO_IN_FRONT_AFTER_FRAMES 22
@@ -258,7 +258,7 @@ typedef struct TitleSequence {
     static TitleSequenceFn GetNopStateHandlerForState6();
     static TitleSequenceFn GetNopStateHandlerForState18();
     static TitleSequenceFn GetStartLuigiMovingAfterFrames();
-    static TitleSequenceFn GetFinishDemoOrContinueAfterFrames();
+    static TitleSequenceFn GetFadeOutOrMoveFirstCharacterLeftAfterFrames();
     static TitleSequenceFn GetMoveFirstCharacterRightAfterFrames();
     static TitleSequenceFn GetResetSceneAfterTransitionForState28();
     static TitleSequenceFn GetNopStateHandlerForState21();
@@ -476,12 +476,12 @@ typedef void (TitleCharacter::*TitleCharacterFn)();
 
 #define TITLE_CHARACTER_STATE_STOP_ON_CREATOR_HALT 0
 #define TITLE_CHARACTER_STATE_START_SOUND_AFTER_ANIMATION_END 1
-#define TITLE_CHARACTER_STATE_START_SOUND_ON_CREATOR_SURPRISE 2
+#define TITLE_CHARACTER_STATE_START_SOUND_ON_CREATOR_ENTER_KOOPAJR_STATE 2
 #define TITLE_CHARACTER_STATE_START_MOVING_AFTER_ANIMATION_END 3
 #define TITLE_CHARACTER_STATE_SHRINK_AND_INCREASE_ANGLE 4
 #define TITLE_CHARACTER_STATE_SHRINK_AND_DECREASE_ANGLE 5
 #define TITLE_CHARACTER_STATE_START_SOUND_AND_ANIMATION_AFTER_FRAMES 6
-#define TITLE_CHARACTER_STATE_START_SOUND_ON_CREATOR_CATCH 7
+#define TITLE_CHARACTER_STATE_START_SOUND_ON_CREATOR_KOOPAJR_SECOND_ANIMATION 7
 #define TITLE_CHARACTER_STATE_START_MOVING_AFTER_ANIMATION_FRAME 8
 #define TITLE_CHARACTER_STATE_GROW_AND_INCREASE_ANGLE 9
 #define TITLE_CHARACTER_STATE_GROW_AND_DECREASE_ANGLE 10
@@ -498,7 +498,7 @@ typedef void (TitleCharacter::*TitleCharacterFn)();
 #define TITLE_CHARACTER_STATE_RESET_SCALE_AT_LEFT_LIMIT 21
 #define TITLE_CHARACTER_STATE_MOVE_RIGHT_ON_CREATOR_STATE 22
 #define TITLE_CHARACTER_STATE_START_BRAKING_AT_RIGHT_POSITION 23
-#define TITLE_CHARACTER_STATE_EMIT_AND_START_ANIMATION_WHEN_SLOW_RIGHT 24
+#define TITLE_CHARACTER_STATE_EMIT_AND_START_ANIMATION_AFTER_BRAKING_RIGHT 24
 #define TITLE_CHARACTER_STATE_FACE_LEFT_AFTER_ANIMATION_END 25
 #define TITLE_CHARACTER_STATE_START_JUMP_AFTER_FRAMES 26
 #define TITLE_CHARACTER_STATE_JUMP_UNTIL_LANDING 27
@@ -578,12 +578,12 @@ public:
     static TitleCharacterFn GetNotifyCreatorAtRightLimit();
     static TitleCharacterFn GetStopOnCreatorHalt();
     static TitleCharacterFn GetStartSoundAfterAnimationEnd();
-    static TitleCharacterFn GetStartSoundOnCreatorSurprise();
+    static TitleCharacterFn GetStartSoundOnCreatorEnterKoopajrState();
     static TitleCharacterFn GetStartMovingAfterAnimationEnd();
     static TitleCharacterFn GetAdvanceShrinkAndIncreaseAngle();
     static TitleCharacterFn GetAdvanceShrinkAndDecreaseAngle();
     static TitleCharacterFn GetStartSoundAndAnimationAfterFrames();
-    static TitleCharacterFn GetStartSoundOnCreatorCatch();
+    static TitleCharacterFn GetStartSoundOnCreatorKoopajrSecondAnimation();
     static TitleCharacterFn GetStartMovingAfterAnimationFrame();
     static TitleCharacterFn GetAdvanceGrowAndIncreaseAngle();
     static TitleCharacterFn GetAdvanceGrowAndDecreaseAngle();
@@ -600,7 +600,7 @@ public:
     static TitleCharacterFn GetResetScaleAtLeftLimit();
     static TitleCharacterFn GetMoveRightOnCreatorState();
     static TitleCharacterFn GetNotifyCreatorAtPosition();
-    static TitleCharacterFn GetEmitAndStartAnimationWhenSlowRight();
+    static TitleCharacterFn GetEmitAndStartAnimationAfterBrakingRight();
     static TitleCharacterFn GetFaceLeftAfterAnimationEnd();
     static TitleCharacterFn GetStartJumpAfterFrames();
     static TitleCharacterFn GetAdvanceJumpUntilLanding();

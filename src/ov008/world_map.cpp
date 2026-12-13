@@ -567,8 +567,8 @@ s32 WorldMap::TryInitOnCreate() {
                     mKinokoFlags[i] = 27;
                 }
             } else if ((gWorldMapFlags & 0x100) != 0) {
-                u16 kinokoSetBit = gCurrentNodes[gSaveCache.mCourseIndex].mBits & WORLD_MAP_NODE_BIT_KINOKO_SET;
-                if (kinokoSetBit != 0) {
+                u16 hasCourseBits = gCurrentNodes[gSaveCache.mCourseIndex].mBits & WORLD_MAP_NODE_BIT_HAS_COURSE_BITS;
+                if (hasCourseBits != 0) {
                     s32 valueMod100 = gTimeRemainingRoundedUp % 100;
                     for (v6 = 1; v6 < 10; v6++) {
                         if (v6 * 11 == valueMod100) {

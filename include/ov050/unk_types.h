@@ -48,7 +48,7 @@ public:
     SurfaceJumperFn JumpArcFromDiveThenRise();
     SurfaceJumperFn DiveThenRiseFromTimer();
     SurfaceJumperFn MoveBelowFromJumpArc();
-    SurfaceJumperFn DiveThenRiseFromEnterView();
+    SurfaceJumperFn DiveThenRiseFromNearViewEdge();
     SurfaceJumperFn DefeatedFallFromBlueShell();
     SurfaceJumperFn DefeatedFallFromContact();
     SurfaceJumperFn DefeatedFallFromProjectile();

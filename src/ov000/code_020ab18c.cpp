@@ -334,9 +334,9 @@ u32 TileContact::FindSideContacts(u32 requestFlags, u32 side, s32 wrapOffset) {
         }
         bounds->mContactFlags |= contactBits;
         result |= contactBits & ~BOUNDS_CONTACT_FLAG_COIN_COLLECTED;
-        bounds->mScanFlags &= ~BOUNDS_SCAN_FLAG_SIDE_PARAM_SET;
+        bounds->mScanFlags &= ~BOUNDS_SCAN_FLAG_LAST_SIDE_NONZERO;
         if (side != 0) {
-            bounds->mScanFlags |= BOUNDS_SCAN_FLAG_SIDE_PARAM_SET;
+            bounds->mScanFlags |= BOUNDS_SCAN_FLAG_LAST_SIDE_NONZERO;
         }
         if (bounds->mSideContactFunc != NULL && mOwner != NULL) {
             bounds->mSideContactFunc(bounds->mOwner, mOwner);

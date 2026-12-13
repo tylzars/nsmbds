@@ -2737,8 +2737,8 @@ _ZTV18GrowingPartQuadBar kind:data(any) addr:0x021291c8
 gPointValues kind:bss(size=0x100) addr:0x02129220
 data_ov010_02129320 kind:bss addr:0x02129320
 data_ov010_02129324 kind:bss addr:0x02129324
-gCamStateEnterFuncs kind:bss addr:0x02129328
-gCamStateUpdateFuncs kind:bss(size=0x10) addr:0x02129338
+gCameraStateEnterFuncs kind:bss addr:0x02129328
+gCameraStateAdvanceFuncs kind:bss(size=0x10) addr:0x02129338
 gBumpDownFuncEntry kind:bss addr:0x02129348
 gBumpUpFuncEntry kind:bss addr:0x02129350
 gUnreadIncrementStepOnceFuncEntry kind:bss addr:0x02129358

@@ -3353,7 +3353,7 @@ BOOL KoopaNew::TryStartBarrage() {
 }
 
 void KoopaNew::SetupKindFuncs() {
-    if (mKindNumber == PROCESS_KIND_FIRST) {
+    if (mKindNumber == PROCESS_KIND_KOOPA_NEW_FIRST) {
         KoopaNewVectorFn createObjectFunc;
         KoopaNewVoidNoArgFn headBoxFunc;
         KoopaNewVoidNoArgFn secondBodyBoxFunc;
@@ -3386,7 +3386,7 @@ void KoopaNew::SetupKindFuncs() {
         mMoveEventsFunc = GetAdvanceMoveEventsWithShakeFirstKindFunc();
         mStartMoveEventsFunc = startMoveEventsFunc;
         mImpactFunc = impactFunc;
-    } else if (mKindNumber == PROCESS_KIND_SECOND) {
+    } else if (mKindNumber == PROCESS_KIND_KOOPA_NEW_SECOND) {
         KoopaNewVectorFn createObjectFunc;
         KoopaNewVoidNoArgFn headBoxFunc;
         KoopaNewVoidNoArgFn secondBodyBoxFunc;
@@ -3419,7 +3419,7 @@ void KoopaNew::SetupKindFuncs() {
         mMoveEventsFunc = GetAdvanceMoveSoundEventsFunc();
         mStartMoveEventsFunc = startMoveEventsFunc;
         mImpactFunc = impactFunc;
-    } else if (mKindNumber == PROCESS_KIND_THIRD) {
+    } else if (mKindNumber == PROCESS_KIND_KOOPA_NEW_THIRD) {
         KoopaNewVectorFn createObjectFunc;
         KoopaNewVoidNoArgFn headBoxFunc;
         KoopaNewVoidNoArgFn secondBodyBoxFunc;

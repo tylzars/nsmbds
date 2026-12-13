@@ -1916,7 +1916,7 @@ inline TitleMenuFn TitleMenu::GetAdvanceMenu() {
     return &TitleMenu::AdvanceMenu;
 }
 
-inline TitleSequenceFn TitleSequence::GetFinishDemoOrContinueAfterFrames() {
+inline TitleSequenceFn TitleSequence::GetFadeOutOrMoveFirstCharacterLeftAfterFrames() {
     return &TitleSequence::FinishDemoOrContinueAfterFrames;
 }
 
@@ -2228,7 +2228,7 @@ TitleSequenceFn gStateHandlers[30] = {
     TitleSequence::GetNopStateHandlerForState7(),
     TitleSequence::GetDisableWindowAfterFrames(),
     TitleSequence::GetNopStateHandlerForState9(),
-    TitleSequence::GetFinishDemoOrContinueAfterFrames(),
+    TitleSequence::GetFadeOutOrMoveFirstCharacterLeftAfterFrames(),
     TitleSequence::GetStartLuigiMovingAfterFrames(),
     TitleSequence::GetNopStateHandlerForState12(),
     TitleSequence::GetNopStateHandlerForState13(),
@@ -3229,7 +3229,7 @@ void TitleSequence::FinishDemoOrContinueAfterFrames() {
     if (mStateFrames < 80) {
         return;
     }
-    SetState(TITLE_SEQUENCE_STATE_DEMO_FINISHED);
+    SetState(TITLE_SEQUENCE_STATE_MOVE_FIRST_CHARACTER_LEFT);
 }
 
 void TitleSequence::StartLuigiMovingAfterFrames() {
@@ -3471,7 +3471,7 @@ void TitleLogoPart::UpdateMotionAndState(s32 partIndex) {
 }
 
 void TitleLogoPart::FirstStartSlide(s32 partIndex) {
-    if (gTitleSequence->mState != TITLE_SEQUENCE_STATE_JUMP_LANDING) {
+    if (gTitleSequence->mState != TITLE_SEQUENCE_STATE_JUMP_HIT) {
         return;
     }
     Vector soundPosition(0x42000, -0x64000, 0);
@@ -3542,7 +3542,7 @@ void TitleLogoPart::SecondStopAtZeroAndSwitchTable(s32 partIndex) {
 }
 
 void TitleLogoPart::SecondStartRise(s32 partIndex) {
-    if (gTitleSequence->mState != TITLE_SEQUENCE_STATE_JUMP_LANDING) {
+    if (gTitleSequence->mState != TITLE_SEQUENCE_STATE_JUMP_HIT) {
         return;
     }
     mOffsetPerFrame = -0x4000;
@@ -3629,7 +3629,7 @@ void TitleLogoPart::ThirdStopAtZeroAndSwitchTable(s32 partIndex) {
 }
 
 void TitleLogoPart::ThirdStartRise(s32 partIndex) {
-    if (gTitleSequence->mState != TITLE_SEQUENCE_STATE_JUMP_LANDING) {
+    if (gTitleSequence->mState != TITLE_SEQUENCE_STATE_JUMP_HIT) {
         return;
     }
     mOffsetPerFrame = -0x4000;

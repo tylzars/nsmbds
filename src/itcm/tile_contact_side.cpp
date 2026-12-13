@@ -338,7 +338,7 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
     s32 column;
     u32 tileValue;
     u32 sampleColumnMask;
-    s32 breakKind;
+    s32 tableKind;
     s32 isRequestAllowed;
     s32 tileRunResult;
     s32 deltaLimit;
@@ -376,14 +376,14 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
             CollectCoinTile(tileColumn, tileRow, tileValue, &tileCenterPos);
         }
     } else if ((requestFlags & 0x2000) && (tileValue & 0x1c0000) && !(tileValue & 0x20000000)) {
-        breakKind = 1;
+        tableKind = 1;
         if (tileValue & TILE_VALUE_STRIKE_BLOCK) {
-            breakKind = 0;
+            tableKind = 0;
         }
         if (tileValue & 0x80000) {
-            breakKind = 2;
+            tableKind = 2;
         }
-        WriteTileAndBreakBlock(tileLeft, tileTop, tileValue & 0xff, breakKind, side & 0xff, mOwnerSlot,
+        WriteTileAndBreakBlock(tileLeft, tileTop, tileValue & 0xff, tableKind, side & 0xff, mOwnerSlot,
                                GetOwnerGroup());
         if (GetOwnerGroup() == 1) {
             AddGaugeValueClamped(mOwnerSlot, 10);

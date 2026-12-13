@@ -52,7 +52,7 @@ inline EndFadeProcess::~EndFadeProcess() {}
 const s32 gEntryCellRecordsByteSize = 360;
 const Vec3 gDrawWithScaleDefaultScale = {0x1000, 0x1000, 0x1000};
 const Vec3 gDrawWithScaleAddressDefaultScale = {0x1000, 0x1000, 0x1000};
-static const s32 data_ov130_unused = 1;
+static const s32 gUnreadOne = 1;
 
 void FrameSequence::SetupFromTable(FrameSequenceTable *table, s32 listIndex, u8 cycleCount, u8 isRunning,
                                    u8 isSequenceShown) {
@@ -470,7 +470,7 @@ void MaterialShapeModel::DrawMaterialShape(void *matrix, s32 sendMat, void *thre
 
 void MaterialShapeModel::DrawTwiceWithPolyAttr(MtxFx43 *matrix, s32 firstWord, s32 secondWord, s32 thirdWord,
                                                u8 polyAttrValue) {
-    (void) &data_ov130_unused;
+    (void) &gUnreadOne;
     s32 threeWords[3];
     NNSG3dResMat *materialSet;
     NNSG3dResMatData *materialData;

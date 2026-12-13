@@ -91,12 +91,12 @@ void getMdlRot_(NNSG3dJntAnmResult *out) {
     }
 }
 
-static inline s16 func_0205afb4_inline(const Unk0205afb4 *p, u32 k) {
+static inline s16 func_0205afb4_inline(const TranslationKeyArray *p, u32 k) {
     return *((volatile s16 *) &p->mUnk_00_s16[k]);
 }
 
 void getTransData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm) {
-    const Unk0205afb4 *p;
+    const TranslationKeyArray *p;
     u32 f;
     u32 n;
     u32 i;
@@ -104,7 +104,7 @@ void getTransData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *
     u32 k;
     s64 e;
     i = frame >> 12;
-    p = PTR_AT(const Unk0205afb4, jntAnm, desc[1]);
+    p = PTR_AT(const TranslationKeyArray, jntAnm, desc[1]);
     f = desc[0];
     if (f & 0xc0000000) {
         n = (f & 0x1fff0000) >> 16;
@@ -164,7 +164,7 @@ plain:
 }
 
 void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm) {
-    const Unk0205afb4 *p;
+    const TranslationKeyArray *p;
     s32 w;
     u32 f;
     u32 n;
@@ -175,7 +175,7 @@ void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
     s32 v;
     s32 e;
     s32 g;
-    p = PTR_AT(const Unk0205afb4, jntAnm, desc[1]);
+    p = PTR_AT(const TranslationKeyArray, jntAnm, desc[1]);
     f = desc[0];
     i = frame >> 12;
     if (i == jntAnm->mNumFrame - 1) {

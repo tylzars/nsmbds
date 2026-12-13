@@ -3508,7 +3508,7 @@ void TileMapView::ApplyAttributeRectBottomEdge(AttributeRect *rect) {
     u32 unusedValue;
     y = rect->mBottom;
     edgeFlags = (y & 15) + 0x4010;
-    if (rect->mFlags & ATTRIBUTE_RECT_FLAG_ADD_CELL_BIT) {
+    if (rect->mFlags & ATTRIBUTE_RECT_FLAG_BOUND_GATED) {
         edgeFlags |= TILE_ATTRIBUTE_FLAG_BOUND_GATED;
     }
     for (z = rect->mLeft; z < rect->mRight; z += 16) {
@@ -3559,7 +3559,7 @@ void TileMapView::ApplyAttributeRect(AttributeRect *rect) {
     }
     cellFlags = TILE_ATTRIBUTE_FLAG_VERTICAL_SCROLL_BOUND;
     x = rect->mLeft;
-    if (rect->mFlags & ATTRIBUTE_RECT_FLAG_ADD_CELL_BIT) {
+    if (rect->mFlags & ATTRIBUTE_RECT_FLAG_BOUND_GATED) {
         cellFlags |= TILE_ATTRIBUTE_FLAG_BOUND_GATED;
     }
     for (; x < (u16) rect->mRight; x += 16) {

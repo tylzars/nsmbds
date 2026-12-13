@@ -173,7 +173,7 @@ void EntryMenuScreen::RefreshBg1Scr() {
     s32 rowIndex;
     s32 entryCount;
     s8 *buildtimeCursor;
-    s32 bannerColumn;
+    s32 buildtimeColumn;
     s32 selectedEntryIndex;
     if (mEntryCount <= 10) {
         firstVisibleIndex = 0;
@@ -184,7 +184,7 @@ void EntryMenuScreen::RefreshBg1Scr() {
         if (rowIndex < 4) {
             if (rowIndex == 0) {
                 buildtimeCursor = (s8 *) gBuildtimeText;
-                bannerColumn = buildtimeStartColumn;
+                buildtimeColumn = buildtimeStartColumn;
                 do {
                     if (*buildtimeCursor != 0) {
                         MIi_CpuClear16(*buildtimeCursor, mainScrCursor, 2);
@@ -194,10 +194,10 @@ void EntryMenuScreen::RefreshBg1Scr() {
                         MIi_CpuClear16(32, mainScrCursor, 2);
                         MIi_CpuClear16(32, subScrCursor, 2);
                     }
-                    bannerColumn++;
+                    buildtimeColumn++;
                     mainScrCursor++;
                     subScrCursor++;
-                } while (bannerColumn < 32);
+                } while (buildtimeColumn < 32);
             } else {
                 MIi_CpuClear16(32, mainScrCursor, 64);
                 MIi_CpuClear16(32, subScrCursor, 64);

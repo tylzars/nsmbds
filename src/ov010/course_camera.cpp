@@ -28,8 +28,9 @@ CameraLevelParams gCameraLevelParams[4] = {{0x25555, 0x15000, -0xf00, 0x38},
                                            {0x25555, 0x15000, -0xf00, 0x38},
                                            {0x2e555, 0x1c000, -0xf00, 0x2e},
                                            {0x2e555, 0x1c000, -0xf00, 0x2e}};
-void (CourseCamera::*gCamStateEnterFuncs[2])() = {&CourseCamera::NopHandler, &CourseCamera::EnterFollowState};
-void (CourseCamera::*gCamStateUpdateFuncs[2])() = {&CourseCamera::AdvanceViewState, &CourseCamera::AdvanceFollowState};
+void (CourseCamera::*gCameraStateEnterFuncs[2])() = {&CourseCamera::NopHandler, &CourseCamera::EnterFollowState};
+void (CourseCamera::*gCameraStateAdvanceFuncs[2])() = {&CourseCamera::AdvanceViewState,
+                                                       &CourseCamera::AdvanceFollowState};
 
 inline CameraProcess::~CameraProcess() {}
 
@@ -169,13 +170,13 @@ void CourseCamera::AdvanceFollowState() {
 
 void CourseCamera::SetState(s32 state) {
     mState = state;
-    mStateFunc = gCamStateUpdateFuncs[state];
+    mStateFunc = gCameraStateAdvanceFuncs[state];
     mEnterPending = 1;
 }
 
 void CourseCamera::AdvanceState() {
     if (mEnterPending != 0) {
-        (this->*gCamStateEnterFuncs[mState])();
+        (this->*gCameraStateEnterFuncs[mState])();
         mEnterPending = 0;
     }
     (this->*mStateFunc)();

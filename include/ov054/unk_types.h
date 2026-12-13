@@ -733,14 +733,14 @@ public:
     void AdvanceCurrentFunc(s32 funcArg);
     void SetCurrentFunc(FlyingRandomBlockCurrentFn newFunc, s32 funcArg);
     FlyingRandomBlockCurrentFn UsedBlockFromDraw();
-    FlyingRandomBlockEndTestFn FarEndTestFromInit();
+    FlyingRandomBlockEndTestFn FarFromPlayerEndTestFromInit();
     FlyingRandomBlockEndTestFn FarFromSlotObjectEndTestFromInit();
     FlyingRandomBlockCurrentFn BumpUpFromDraw();
     FlyingRandomBlockCurrentFn UsedBlockFromStrike();
     FlyingRandomBlockCurrentFn UsedBlockFromBumpUp();
     FlyingRandomBlockCurrentFn FlyingFromInit();
     FlyingRandomBlockCurrentFn FlyingFromCreateContent();
-    FlyingRandomBlockEndTestFn FarOrAwayEndTestFromInit();
+    FlyingRandomBlockEndTestFn FarFromPlayerOrMovingAwayEndTestFromInit();
     FlyingRandomBlockCurrentFn UsedBlockFromNormalState();
     FlyingRandomBlockCurrentFn FlyingFromDraw();
     FlyingRandomBlockCurrentFn BumpUpFromStrike();
@@ -1085,7 +1085,7 @@ typedef struct GaugeStateEntry {
 #define VALUE_GAUGE_STATE_SLIDE_OUT 3
 #define VALUE_GAUGE_STATE_BLINK_ANCHOR 4
 
-#define VALUE_GAUGE_LAUNCH_STATE_FOLLOW_FRAME_OFFSET 0
+#define VALUE_GAUGE_LAUNCH_STATE_FOLLOW_ANCHOR_OFFSET 0
 #define VALUE_GAUGE_LAUNCH_STATE_LAUNCH_ICONS 1
 
 class ValueGauge : public EndOnFailedCreateProcess {

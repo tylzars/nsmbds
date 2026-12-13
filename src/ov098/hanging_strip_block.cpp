@@ -37,7 +37,7 @@ void HangingStripBlock::RecordContactAndScoreChain(HangingStripBlock *self, Reac
         self->mUnk_a9e = 1;
         if (((SlotPlayerState *) contactObject)->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
             self->mBreakSlots[contactSlot] = contactSlot;
-            self->mBreakCodes[contactSlot] = HANGING_STRIP_BREAK_CODE_CONTACT_BY_GIANT;
+            self->mBreakCodes[contactSlot] = BLOCK_BREAK_CODE_CONTACT_BY_GIANT;
             self->mIsBreakPending = 1;
         }
         if ((((SlotPlayerState *) contactObject)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
@@ -85,7 +85,7 @@ void HangingStripBlock::RecordVerticalStrikeAndBreak(HangingStripBlock *self, Re
     s8 contactSlot = contactObject->mOwnerSlot;
     if (((SlotPlayerState *) contactObject)->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
         self->mBreakSlots[contactSlot] = contactSlot;
-        self->mBreakCodes[contactSlot] = HANGING_STRIP_BREAK_CODE_VERTICAL_STRIKE;
+        self->mBreakCodes[contactSlot] = BLOCK_BREAK_CODE_VERTICAL_STRIKE;
         self->mIsBreakPending = 1;
     }
     self->mVerticalContactSlots[contactSlot] = contactSlot;
