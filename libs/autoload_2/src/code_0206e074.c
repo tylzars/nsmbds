@@ -16,7 +16,7 @@
 #include "autoload_3/data_02094264.h"
 #include "code_01ff8548.h"
 
-extern void CARD_GetBackupSectorSize(u32 a);
+extern void func_02000b44(u32 a);
 extern void func_020045ec(void);
 extern void CARD_CheckEnabled(void);
 extern void CARDi_SetRomOp(u32 a, u32 b);
@@ -274,7 +274,7 @@ void CARDi_RequestStreamCommandCore(CARDiCommon *common) {
     void (*j)(void *common);
     void *k;
     u32 l;
-    CARD_GetBackupSectorSize(0x02000b6c);
+    func_02000b44(0x02000b6c);
     e = common->mBackupCachePageBuf;
     f = 0x100;
     g = 9;
@@ -335,7 +335,7 @@ s32 CARDi_RequestStreamCommand(u32 src, u32 dst, u32 len, u32 callback, void *ca
     CARDiCommon *const p = &cardi_common;
     u32 j;
     u32 k = 0x02000b6c;
-    CARD_GetBackupSectorSize(k);
+    func_02000b44(k);
     j = OS_DisableInterrupts();
     while (p->mFlag & 4) {
         OS_SleepThread(&p->mBusyQ);
@@ -370,7 +370,7 @@ s32 CARD_IdentifyBackup(s32 type) {
     void (*d)(void *type);
     void *e;
 
-    CARD_GetBackupSectorSize(0x02000b6c);
+    func_02000b44(0x02000b6c);
     if (type == 0) {
         func_020045ec();
     }

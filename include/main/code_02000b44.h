@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void CARD_GetBackupSectorSize(u32 a);
+void func_02000b44(u32 a);
