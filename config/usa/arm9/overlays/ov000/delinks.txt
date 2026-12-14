@@ -65,18 +65,13 @@ src/ov000/tile_contact.cpp:
     .bss        start:0x020cab0c end:0x020cabe4
 
 // provisional: file name and boundaries
-src/ov000/code_020ab18c.cpp:
+src/ov000/tile_contact_find.cpp:
     complete
-    .text       start:0x020ab18c end:0x020ac7bc
+    .text       start:0x020ab18c end:0x020acd84
     .init       start:0x020c341c end:0x020c356c
     .ctor       start:0x020c4e94 end:0x020c4e98
     .data       start:0x020c71cc end:0x020c7234
     .bss        start:0x020cabe4 end:0x020cac6c
-
-// provisional: file name and boundaries
-src/ov000/tile_contact_find.cpp:
-    complete
-    .text       start:0x020ac7bc end:0x020acd84
 
 // provisional: file name and boundaries
 src/ov000/tile_map_view_ov000.cpp:

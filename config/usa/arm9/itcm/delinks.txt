@@ -292,21 +292,6 @@ libs/itcm/src/code_01ffd85c.cpp:
     .text       start:0x01ffd85c end:0x01ffdbb8
 
 // provisional: file name and boundaries
-src/itcm/pair_overlap.cpp:
+src/itcm/tile_contact_itcm.cpp:
     complete
-    .text       start:0x01ffdbb8 end:0x01ffe0e4
-
-// provisional: file name and boundaries
-src/itcm/tile_contact_side.cpp:
-    complete
-    .text       start:0x01ffe0e4 end:0x01ffef50
-
-// provisional: file name and boundaries
-src/itcm/tile_contact_top.cpp:
-    complete
-    .text       start:0x01ffef50 end:0x01fff93c
-
-// provisional: file name and boundaries
-src/itcm/tile_map_view.cpp:
-    complete
-    .text       start:0x01fff93c end:0x01ffff84
+    .text       start:0x01ffdbb8 end:0x01ffff84

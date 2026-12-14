@@ -1,4 +1,4 @@
-#include "ov008/world_map_node_exit.h"
+#include "ov008/world_map.h"
 #include "ov008/unk_types.h"
 #include "autoload_3/scratch_matrix.h"
 #include "autoload_2/process_create_delete.h"
@@ -8,7 +8,6 @@
 #include "main/code_020204d0.h"
 #include "main/code_02021d78.h"
 #include "ov008/code_020cd6e8.h"
-#include "ov008/world_map.h"
 #include "code_01ffbcac.h"
 #include "code_0205a050.h"
 #include "code_0205a340.h"

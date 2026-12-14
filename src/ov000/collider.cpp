@@ -3,7 +3,7 @@
 #include "ov000/code_020a9c8c.h"
 #include "ov000/collider.h"
 #include "ov010/code_02108bec.h"
-#include "itcm/pair_overlap.h"
+#include "itcm/tile_contact_itcm.h"
 #include "main/bounds_outside_view.h"
 #include "main/code_020204d0.h"
 #include "code_01ffc968.h"

@@ -4,7 +4,7 @@
 #include "ov000/code_020c4608.h"
 #include "ov000/tile_contact_find.h"
 #include "ov010/unk_types.h"
-#include "itcm/tile_map_view.h"
+#include "itcm/tile_contact_itcm.h"
 #include "ov000/code_020b16a0.h"
 #include "ov000/code_020bbbdc.h"
 #include "ov000/code_020b063c.h"

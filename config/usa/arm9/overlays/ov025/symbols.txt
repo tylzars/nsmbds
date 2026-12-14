@@ -148,29 +148,29 @@ __sinit_pukupuku_creator.cpp kind:function(arm,size=0x50) addr:0x0214156c local
 __sinit_pukupuku.cpp kind:function(arm,size=0xd0) addr:0x021415bc local
 .p__sinit_pukupuku_creator.cpp kind:data(word) addr:0x0214168c local
 .p__sinit_pukupuku.cpp kind:data(word) addr:0x02141690 local
-@3583 kind:data(any) addr:0x021416a0 local
-@3585 kind:data(any) addr:0x021416a8 local
+@3587 kind:data(any) addr:0x021416a0 local
+@3589 kind:data(any) addr:0x021416a8 local
 gPukupukuCreatorRecord kind:data(any) addr:0x021416b0
-@4072 kind:data(any) addr:0x021417d0 local
-@4048 kind:data(any) addr:0x021417d8 local
-@4042 kind:data(any) addr:0x021417e0 local
-@4066 kind:data(any) addr:0x021417e8 local
-@4054 kind:data(any) addr:0x021417f0 local
-@4060 kind:data(any) addr:0x021417f8 local
+@4076 kind:data(any) addr:0x021417d0 local
+@4052 kind:data(any) addr:0x021417d8 local
+@4046 kind:data(any) addr:0x021417e0 local
+@4070 kind:data(any) addr:0x021417e8 local
+@4058 kind:data(any) addr:0x021417f0 local
+@4064 kind:data(any) addr:0x021417f8 local
 gPukupukuRecord kind:data(any) addr:0x02141800
 gCoinTrailPukupukuRecord kind:data(any) addr:0x0214180c
 _ZTV8Pukupuku kind:data(word[71]) addr:0x02141818
 _ZTV17CoinTrailPukupuku kind:data(word[71]) addr:0x02141934 weak
 gObjWakameRecord kind:data(any) addr:0x02141a50
-@3534 kind:data(any) addr:0x02141b78 local
-@3647 kind:data(any) addr:0x02141b80 local
-@3643 kind:data(any) addr:0x02141b88 local
-@3492 kind:data(any) addr:0x02141b90 local
-@3567 kind:data(any) addr:0x02141b98 local
+@3538 kind:data(any) addr:0x02141b78 local
+@3651 kind:data(any) addr:0x02141b80 local
+@3647 kind:data(any) addr:0x02141b88 local
+@3496 kind:data(any) addr:0x02141b90 local
+@3571 kind:data(any) addr:0x02141b98 local
 gKindRecord144 kind:data(any) addr:0x02141ba0
 gGessoRecord kind:data(any) addr:0x02141bac
 gKindRecord143 kind:data(any) addr:0x02141bb8
-@3329 kind:data(any) addr:0x02141cdc local
+@3333 kind:data(any) addr:0x02141cdc local
 gGessoChildRecord kind:data(any) addr:0x02141ce4
 gPukupukuCreatorInRectFuncEntry kind:bss addr:0x02141e20
 gPukupukuCreatorRunsFuncEntry kind:bss(size=0x8) addr:0x02141e28

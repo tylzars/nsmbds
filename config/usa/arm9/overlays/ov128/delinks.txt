@@ -116,17 +116,12 @@ src/ov128/drop_bin_scene.cpp:
 // provisional: file name and boundaries
 src/ov128/chain.cpp:
     complete
-    .text       start:0x020d0eac end:0x020d4838
+    .text       start:0x020d0eac end:0x020d4a54
     .init       start:0x020fc79c end:0x020fc83c
-    .rodata     start:0x020fb778 end:0x020fb7b4
     .ctor       start:0x020fddb4 end:0x020fddb8
+    .rodata     start:0x020fb778 end:0x020fb7b4
     .data       start:0x020ff194 end:0x020ff370
     .bss        start:0x02105d1c end:0x02105ed4
-
-// provisional: file name and boundaries
-src/ov128/chain_scene.cpp:
-    complete
-    .text       start:0x020d4838 end:0x020d4a54
 
 // provisional: file name and boundaries
 src/ov128/jump_scene.cpp:

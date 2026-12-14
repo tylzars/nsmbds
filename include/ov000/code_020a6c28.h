@@ -6,7 +6,7 @@
 #include "main/file_slot.h"
 #include "main/code_020030d8.h"
 #include "code_0204baf0.h"
-#include "itcm/tile_contact_top.h"
+#include "itcm/tile_contact_itcm.h"
 
 struct Bounds;
 class ReactiveObject;

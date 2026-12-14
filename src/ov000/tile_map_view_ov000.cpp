@@ -13,7 +13,7 @@
 #include "ov000/code_020adc74.h"
 #include "code_0204baf0.h"
 #include "code_02066e64.h"
-#include "itcm/tile_map_view.h"
+#include "itcm/tile_contact_itcm.h"
 #include "ov000/code_020b063c.h"
 #include "main/code_020119e8.h"
 #include "ov000/code_020af0cc.h"

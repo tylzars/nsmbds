@@ -2,7 +2,7 @@
 #include "ov010/code_02108bec.h"
 #include "ov010/hanging_strip.h"
 #include "autoload_3/scratch_matrix.h"
-#include "itcm/pair_overlap.h"
+#include "itcm/tile_contact_itcm.h"
 #include "code_0204430c.h"
 #include "code_02059220.h"
 #include "code_01ff9010.h"

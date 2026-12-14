@@ -4,7 +4,7 @@
 #include "ov011/slot_player_state.h"
 #include "ov010/code_02108bec.h"
 #include "main/screen_transition.h"
-#include "ov000/code_020ab18c.h"
+#include "ov000/tile_contact_find.h"
 #include "ov000/world_object.h"
 
 class ColliderObjectStaticInitStub {

@@ -92,43 +92,43 @@ gTogeMetBodyCrawlPosOffsetsX kind:data(any) addr:0x0217904c
 gTogeMetBodyCrawlPosOffsetsY kind:data(any) addr:0x0217905c
 gTogeMetBodyColliderParams kind:data(word[7]) addr:0x0217906c
 gBilikyuColliderParams kind:data(any) addr:0x02179088
-@3560 kind:data(any) addr:0x021790c0 local
-@3588 kind:data(any) addr:0x021790c8 local
-@3595 kind:data(any) addr:0x021790d0 local
-@3665 kind:data(any) addr:0x021790d8 local
-@3574 kind:data(any) addr:0x021790e0 local
-@3651 kind:data(any) addr:0x021790e8 local
-@3721 kind:data(any) addr:0x021790f0 local
-@3714 kind:data(any) addr:0x021790f8 local
-@3707 kind:data(any) addr:0x02179100 local
-@3700 kind:data(any) addr:0x02179108 local
-@3679 kind:data(any) addr:0x02179110 local
-@3686 kind:data(any) addr:0x02179118 local
-@3581 kind:data(any) addr:0x02179120 local
-@3672 kind:data(any) addr:0x02179128 local
-@3693 kind:data(any) addr:0x02179130 local
-@3658 kind:data(any) addr:0x02179138 local
-@3567 kind:data(any) addr:0x02179140 local
-@3644 kind:data(any) addr:0x02179148 local
-@3637 kind:data(any) addr:0x02179150 local
-@3630 kind:data(any) addr:0x02179158 local
-@3623 kind:data(any) addr:0x02179160 local
-@3616 kind:data(any) addr:0x02179168 local
-@3609 kind:data(any) addr:0x02179170 local
-@3602 kind:data(any) addr:0x02179178 local
+@3564 kind:data(any) addr:0x021790c0 local
+@3592 kind:data(any) addr:0x021790c8 local
+@3599 kind:data(any) addr:0x021790d0 local
+@3669 kind:data(any) addr:0x021790d8 local
+@3578 kind:data(any) addr:0x021790e0 local
+@3655 kind:data(any) addr:0x021790e8 local
+@3725 kind:data(any) addr:0x021790f0 local
+@3718 kind:data(any) addr:0x021790f8 local
+@3711 kind:data(any) addr:0x02179100 local
+@3704 kind:data(any) addr:0x02179108 local
+@3683 kind:data(any) addr:0x02179110 local
+@3690 kind:data(any) addr:0x02179118 local
+@3585 kind:data(any) addr:0x02179120 local
+@3676 kind:data(any) addr:0x02179128 local
+@3697 kind:data(any) addr:0x02179130 local
+@3662 kind:data(any) addr:0x02179138 local
+@3571 kind:data(any) addr:0x02179140 local
+@3648 kind:data(any) addr:0x02179148 local
+@3641 kind:data(any) addr:0x02179150 local
+@3634 kind:data(any) addr:0x02179158 local
+@3627 kind:data(any) addr:0x02179160 local
+@3620 kind:data(any) addr:0x02179168 local
+@3613 kind:data(any) addr:0x02179170 local
+@3606 kind:data(any) addr:0x02179178 local
 gMetRecord kind:data(any) addr:0x02179180 ambiguous
-@2514 kind:data(any) addr:0x021792a0 local
-@2567 kind:data(any) addr:0x021792a8 local
-@2578 kind:data(any) addr:0x021792b0 local
-@2426 kind:data(any) addr:0x021792b8 local
+@2518 kind:data(any) addr:0x021792a0 local
+@2571 kind:data(any) addr:0x021792a8 local
+@2582 kind:data(any) addr:0x021792b0 local
+@2430 kind:data(any) addr:0x021792b8 local
 gTogeMetBodyRecord kind:data(any) addr:0x021792c0 ambiguous
 gTogeMetBodyPathOffsetsX kind:data(any) addr:0x021792cc
-@2524 kind:data(any) addr:0x021793f0 local
-@2534 kind:data(any) addr:0x021793f8 local
-@2547 kind:data(any) addr:0x02179400 local
-@2509 kind:data(any) addr:0x02179408 local
-@2486 kind:data(any) addr:0x02179410 local
-@2444 kind:data(any) addr:0x02179418 local
+@2528 kind:data(any) addr:0x021793f0 local
+@2538 kind:data(any) addr:0x021793f8 local
+@2551 kind:data(any) addr:0x02179400 local
+@2513 kind:data(any) addr:0x02179408 local
+@2490 kind:data(any) addr:0x02179410 local
+@2448 kind:data(any) addr:0x02179418 local
 gBilikyuRecord kind:data(any) addr:0x02179420 ambiguous
 _ZTV3Met kind:data(word[69]) addr:0x0217918c
 _ZTV11TogeMetBody kind:data(word[69]) addr:0x021792dc

@@ -11,7 +11,7 @@
 #include "main/code_02009560.h"
 #include "main/bounds_outside_view.h"
 #include "main/code_020204d0.h"
-#include "ov000/code_020ab18c.h"
+#include "ov000/tile_contact_find.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "ov000/world_object.h"

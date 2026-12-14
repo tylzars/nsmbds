@@ -2321,27 +2321,27 @@ gMultiCrashEndImageFrameCounts kind:data(any) addr:0x021190a8
 gMultiFallImageFrameCounts kind:data(any) addr:0x021190ac
 gMultiCrashImages kind:data(any) addr:0x021190b0
 gMultiCrashImageFrameCounts kind:data(any) addr:0x021190b8
-@3586 kind:data(any) addr:0x021190c0 local
-@3592 kind:data(any) addr:0x021190c8 local
+@3783 kind:data(any) addr:0x021190c0 local
+@3789 kind:data(any) addr:0x021190c8 local
 gKindRecord381ArchiveSlots kind:data(any) addr:0x021190d0
-@3604 kind:data(any) addr:0x021190d8 local
-@3550 kind:data(any) addr:0x021190e0 local
-@3538 kind:data(any) addr:0x021190e8 local
-@3544 kind:data(any) addr:0x021190f0 local
+@3801 kind:data(any) addr:0x021190d8 local
+@3747 kind:data(any) addr:0x021190e0 local
+@3735 kind:data(any) addr:0x021190e8 local
+@3741 kind:data(any) addr:0x021190f0 local
 gMultiTopFirstImages kind:data(any) addr:0x021190f8
-@2254 kind:data(any) addr:0x02119100 local
-@3598 kind:data(any) addr:0x02119108 local
-@3556 kind:data(any) addr:0x02119110 local
-@3562 kind:data(any) addr:0x02119118 local
-@3568 kind:data(any) addr:0x02119120 local
+@2451 kind:data(any) addr:0x02119100 local
+@3795 kind:data(any) addr:0x02119108 local
+@3753 kind:data(any) addr:0x02119110 local
+@3759 kind:data(any) addr:0x02119118 local
+@3765 kind:data(any) addr:0x02119120 local
 gMultiTopFirstImageFrameCounts kind:data(any) addr:0x02119128
-@2717 kind:data(any) addr:0x02119130 local
+@2914 kind:data(any) addr:0x02119130 local
 gMultiPlayerSequenceImageCounts kind:data(any) addr:0x02119138
-@2711 kind:data(any) addr:0x02119140 local
-@3574 kind:data(any) addr:0x02119148 local
-@2723 kind:data(any) addr:0x02119150 local
-@3580 kind:data(any) addr:0x02119158 local
-@3610 kind:data(any) addr:0x02119160 local
+@2908 kind:data(any) addr:0x02119140 local
+@3771 kind:data(any) addr:0x02119148 local
+@2920 kind:data(any) addr:0x02119150 local
+@3777 kind:data(any) addr:0x02119158 local
+@3807 kind:data(any) addr:0x02119160 local
 gMultiHurtImages kind:data(any) addr:0x02119168
 gMultiHurtImageFrameCounts kind:data(any) addr:0x02119174
 gMultiFollowerTargetXByCount kind:data(any) addr:0x02119180

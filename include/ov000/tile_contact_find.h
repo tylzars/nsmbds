@@ -3,6 +3,15 @@
 #include "types.h"
 #include "main/code_020030d8.h"
 
+struct Bounds;
+class TileContact;
+
+BOOL IsPointInsideAnyBoundsWithFilter(s32 pointX, s32 pointY, u32 depthFilter);
+BOOL TryAddToParentLists(TileContact *contact);
+void ClearAttachCandidates(TileContact *contact);
+
+extern Bounds *gBoundsListTail;
+
 class TileMapView;
 #include "ov000/code_020a94c8.h"
 

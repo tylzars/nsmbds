@@ -5,7 +5,7 @@
 #include "ov011/slot_player_state.h"
 #include "ov010/code_02108bec.h"
 #include "code_02059220.h"
-#include "itcm/tile_map_view.h"
+#include "itcm/tile_contact_itcm.h"
 #include "main/code_02003bf8.h"
 #include "main/code_02005230.h"
 #include "main/code_02009560.h"

@@ -58,17 +58,12 @@ src/ov008/world_map_camera.cpp:
 // provisional: file name and boundaries
 src/ov008/world_map.cpp:
     complete
-    .text       start:0x020d2264 end:0x020daaac
+    .text       start:0x020d2264 end:0x020db204
     .init       start:0x020e4f8c end:0x020e53ec
-    .rodata     start:0x020e2e3c end:0x020e2e54
     .ctor       start:0x020e57f4 end:0x020e57f8
+    .rodata     start:0x020e2e3c end:0x020e2e54
     .data       start:0x020e9394 end:0x020e988c
     .bss        start:0x020ee624 end:0x020ee79c
-
-// provisional: file name and boundaries
-src/ov008/world_map_node_exit.cpp:
-    complete
-    .text       start:0x020daaac end:0x020db204
 
 // provisional: file name and boundaries
 src/ov008/scripted_cursor.cpp:

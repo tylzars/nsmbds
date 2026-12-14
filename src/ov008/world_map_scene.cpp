@@ -40,7 +40,6 @@
 #include "ov000/code_020c14e0.h"
 #include "ov008/save_slot_scene.h"
 #include "ov008/world_map.h"
-#include "ov008/world_map_node_exit.h"
 #include "ov008/roaming_model.h"
 #include "ov008/code_020dd21c_ov008.h"
 #include "registers.h"

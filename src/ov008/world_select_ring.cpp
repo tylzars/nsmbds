@@ -25,7 +25,6 @@
 #include "ov000/tile_map_view_display_layers.h"
 #include "ov000/code_020bd0cc.h"
 #include "ov008/world_map.h"
-#include "ov008/world_map_node_exit.h"
 #include "ov008/roaming_model.h"
 #include "code_02060d30.h"
 #include "code_02061d7c.h"

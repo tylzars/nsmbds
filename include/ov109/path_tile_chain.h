@@ -5,3 +5,7 @@
 struct ProcessKindRecord;
 
 extern ProcessKindRecord gPathTileChainRecord;
+
+class Process;
+
+Process *CreatePathTileChain(void);
