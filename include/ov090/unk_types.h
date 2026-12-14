@@ -310,24 +310,6 @@ public:
     void AddLines();
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(RideHeightMushroomFn newFunc, s32 funcArgument);
-    RideHeightMushroomFn GetAdvanceRemovedFromTryInitOnCreate();
-    RideHeightMushroomVoidNoArgFn GetFlushBufferAndDrawAtPositionFromAdvanceTowardStartHeight();
-    RideHeightMushroomVoidNoArgFn GetNopDrawFromAdvanceRemoved();
-    RideHeightMushroomFn GetAdvanceTowardStartHeightFromAdvanceRemoved();
-    RideHeightMushroomFn GetAdvanceUntilRiddenFromAdvanceRemoved();
-    RideHeightMushroomVoidNoArgFn GetFlushBufferAndDrawAtPositionFromAdvanceUntilRidden();
-    RideHeightMushroomFn GetAdvanceVanishingFromAdvanceUntilRidden();
-    RideHeightMushroomFn GetAdvanceOneWayToRiddenHeightFromAdvanceUntilRidden();
-    RideHeightMushroomFn GetAdvanceVanishingFromAdvanceOneWayToRiddenHeight();
-    RideHeightMushroomVoidNoArgFn GetFlushBufferAndDrawAtPositionFromAdvanceTowardRiddenHeight();
-    RideHeightMushroomFn GetAdvanceVanishingFromAdvanceTowardRiddenHeight();
-    RideHeightMushroomFn GetAdvanceTowardStartHeightFromAdvanceTowardRiddenHeight();
-    RideHeightMushroomVoidNoArgFn GetFlushBufferAndDrawAtPositionFromTryInitOnCreate();
-    RideHeightMushroomFn GetAdvanceVanishingFromAdvanceTowardStartHeight();
-    RideHeightMushroomFn GetAdvanceTowardRiddenHeightFromAdvanceTowardStartHeight();
-    RideHeightMushroomFn GetAdvanceRemovedFromAdvanceVanishing();
-    RideHeightMushroomFn GetAdvanceTowardStartHeightFromTryInitOnCreate();
-    RideHeightMushroomFn GetAdvanceUntilRiddenFromTryInitOnCreate();
     void FlushBufferAndDrawAtPosition();
     void NopDraw();
 

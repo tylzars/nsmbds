@@ -77,20 +77,6 @@ public:
     void AddLines();
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(PlainRideHeightMushroomFn newFunc, s32 funcArgument);
-    PlainRideHeightMushroomFn UntilRiddenFromInit();
-    PlainRideHeightMushroomVoidNoArgFn DrawFromTowardStart();
-    PlainRideHeightMushroomFn RemovedFromTryEnter();
-    PlainRideHeightMushroomVoidNoArgFn NopDrawFromRemoved();
-    PlainRideHeightMushroomFn TowardStartFromRemoved();
-    PlainRideHeightMushroomFn UntilRiddenFromRemoved();
-    PlainRideHeightMushroomVoidNoArgFn DrawFromUntilRidden();
-    PlainRideHeightMushroomFn OneWayFromUntilRidden();
-    PlainRideHeightMushroomVoidNoArgFn DrawFromTowardRidden();
-    PlainRideHeightMushroomFn TowardStartFromTowardRidden();
-    PlainRideHeightMushroomFn RemovedFromInit();
-    PlainRideHeightMushroomFn TowardRiddenFromTowardStart();
-    PlainRideHeightMushroomFn TowardStartFromInit();
-    PlainRideHeightMushroomVoidNoArgFn DrawFromInit();
     void FlushBufferAndDrawAtPosition();
     void NopDraw();
 

@@ -30,85 +30,12 @@
 #include "ov090/unk_types.h"
 #include "code_02044cc8.h"
 
-inline RideHeightMushroomFn RideHeightMushroom::GetAdvanceRemovedFromTryInitOnCreate() {
-    return &RideHeightMushroom::AdvanceRemoved;
-}
-
-inline RideHeightMushroomVoidNoArgFn RideHeightMushroom::GetFlushBufferAndDrawAtPositionFromAdvanceTowardStartHeight() {
-    return &RideHeightMushroom::FlushBufferAndDrawAtPosition;
-}
-
-inline RideHeightMushroomVoidNoArgFn RideHeightMushroom::GetNopDrawFromAdvanceRemoved() {
-    return &RideHeightMushroom::NopDraw;
-}
-
-inline RideHeightMushroomFn RideHeightMushroom::GetAdvanceTowardStartHeightFromAdvanceRemoved() {
-    return &RideHeightMushroom::AdvanceTowardStartHeight;
-}
-
-inline RideHeightMushroomFn RideHeightMushroom::GetAdvanceUntilRiddenFromAdvanceRemoved() {
-    return &RideHeightMushroom::AdvanceUntilRidden;
-}
-
-inline RideHeightMushroomVoidNoArgFn RideHeightMushroom::GetFlushBufferAndDrawAtPositionFromAdvanceUntilRidden() {
-    return &RideHeightMushroom::FlushBufferAndDrawAtPosition;
-}
-
-inline RideHeightMushroomFn RideHeightMushroom::GetAdvanceVanishingFromAdvanceUntilRidden() {
-    return &RideHeightMushroom::AdvanceVanishing;
-}
-
-inline RideHeightMushroomFn RideHeightMushroom::GetAdvanceOneWayToRiddenHeightFromAdvanceUntilRidden() {
-    return &RideHeightMushroom::AdvanceOneWayToRiddenHeight;
-}
-
-inline RideHeightMushroomFn RideHeightMushroom::GetAdvanceVanishingFromAdvanceOneWayToRiddenHeight() {
-    return &RideHeightMushroom::AdvanceVanishing;
-}
-
-inline RideHeightMushroomVoidNoArgFn
-RideHeightMushroom::GetFlushBufferAndDrawAtPositionFromAdvanceTowardRiddenHeight() {
-    return &RideHeightMushroom::FlushBufferAndDrawAtPosition;
-}
-
-inline RideHeightMushroomFn RideHeightMushroom::GetAdvanceVanishingFromAdvanceTowardRiddenHeight() {
-    return &RideHeightMushroom::AdvanceVanishing;
-}
-
-inline RideHeightMushroomFn RideHeightMushroom::GetAdvanceTowardStartHeightFromAdvanceTowardRiddenHeight() {
-    return &RideHeightMushroom::AdvanceTowardStartHeight;
-}
-
-inline RideHeightMushroomVoidNoArgFn RideHeightMushroom::GetFlushBufferAndDrawAtPositionFromTryInitOnCreate() {
-    return &RideHeightMushroom::FlushBufferAndDrawAtPosition;
-}
-
-inline RideHeightMushroomFn RideHeightMushroom::GetAdvanceVanishingFromAdvanceTowardStartHeight() {
-    return &RideHeightMushroom::AdvanceVanishing;
-}
-
-inline RideHeightMushroomFn RideHeightMushroom::GetAdvanceTowardRiddenHeightFromAdvanceTowardStartHeight() {
-    return &RideHeightMushroom::AdvanceTowardRiddenHeight;
-}
-
-inline RideHeightMushroomFn RideHeightMushroom::GetAdvanceRemovedFromAdvanceVanishing() {
-    return &RideHeightMushroom::AdvanceRemoved;
-}
-
-inline RideHeightMushroomFn RideHeightMushroom::GetAdvanceTowardStartHeightFromTryInitOnCreate() {
-    return &RideHeightMushroom::AdvanceTowardStartHeight;
-}
-
-inline RideHeightMushroomFn RideHeightMushroom::GetAdvanceUntilRiddenFromTryInitOnCreate() {
-    return &RideHeightMushroom::AdvanceUntilRidden;
-}
+// Not read. An 8-byte object defined before every other object of this file gives its member-pointer
+// constants their order; the values are made up.
+static const s32 sUnreadPair[2] = {1, 2};
+ProcessKindRecord gRideHeightMushroomRecord = {{CreateRideHeightMushroom, 0xbf, 0xed}, LoadRideHeightMushroomFiles};
 
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
-
-const ColliderParams gRideHeightMushroomColliderParams = {0, 0, 0, 0x8000, 4,
-                                                          0, 1, 0, 0,      ResolveRideHeightPlayerContact};
-
-ProcessKindRecord gRideHeightMushroomRecord = {{CreateRideHeightMushroom, 0xbf, 0xed}, LoadRideHeightMushroomFiles};
 
 Process *CreateRideHeightMushroom(void) {
     return new RideHeightMushroom;
@@ -273,7 +200,7 @@ BOOL RideHeightMushroom::AdvanceRemoved(s32 funcArgument) {
         mCurrentFuncStep = funcStep + 1;
         mCollider.RemoveFromColliderList();
         RemoveLines();
-        mDrawFunc = GetNopDrawFromAdvanceRemoved();
+        mDrawFunc = &RideHeightMushroom::NopDraw;
     } else if (funcStep != -1) {
         if ((gFlags & mFlagMask) != 0) {
             if (mMovesBothWays != 0) {
@@ -281,9 +208,9 @@ BOOL RideHeightMushroom::AdvanceRemoved(s32 funcArgument) {
                 mHeightSpeed = 0;
                 mCollider.AddToColliderList();
                 StartParticlesAtTop();
-                SetCurrentFunc(GetAdvanceTowardStartHeightFromAdvanceRemoved(), 0);
+                SetCurrentFunc(&RideHeightMushroom::AdvanceTowardStartHeight, 0);
             } else {
-                SetCurrentFunc(GetAdvanceUntilRiddenFromAdvanceRemoved(), 0);
+                SetCurrentFunc(&RideHeightMushroom::AdvanceUntilRidden, 0);
             }
         }
     }
@@ -300,12 +227,12 @@ BOOL RideHeightMushroom::AdvanceUntilRidden(s32 funcArgument) {
         if (mIsFlagControlled != 0) {
             StartParticlesAtTop();
         }
-        mDrawFunc = GetFlushBufferAndDrawAtPositionFromAdvanceUntilRidden();
+        mDrawFunc = &RideHeightMushroom::FlushBufferAndDrawAtPosition;
     } else if (funcStep != -1) {
         if (mIsFlagControlled != 0 && (gFlags & mFlagMask) == 0) {
-            SetCurrentFunc(GetAdvanceVanishingFromAdvanceUntilRidden(), 0);
+            SetCurrentFunc(&RideHeightMushroom::AdvanceVanishing, 0);
         } else if (GetRiderContactCode() != 0) {
-            SetCurrentFunc(GetAdvanceOneWayToRiddenHeightFromAdvanceUntilRidden(), 0);
+            SetCurrentFunc(&RideHeightMushroom::AdvanceOneWayToRiddenHeight, 0);
         }
     }
     return TRUE;
@@ -317,7 +244,7 @@ BOOL RideHeightMushroom::AdvanceOneWayToRiddenHeight(s32 funcArgument) {
         mCurrentFuncStep = funcStep + 1;
     } else if (funcStep != -1) {
         if (mIsFlagControlled != 0 && (gFlags & mFlagMask) == 0) {
-            SetCurrentFunc(GetAdvanceVanishingFromAdvanceOneWayToRiddenHeight(), 0);
+            SetCurrentFunc(&RideHeightMushroom::AdvanceVanishing, 0);
         } else {
             AdvanceHeightToward(mRiddenHeight);
             StartMoveSound();
@@ -332,17 +259,17 @@ BOOL RideHeightMushroom::AdvanceTowardRiddenHeight(s32 funcArgument) {
         mCurrentFuncStep = funcStep + 1;
         mCollider.AddToColliderList();
         AddLines();
-        mDrawFunc = GetFlushBufferAndDrawAtPositionFromAdvanceTowardRiddenHeight();
+        mDrawFunc = &RideHeightMushroom::FlushBufferAndDrawAtPosition;
     } else if (funcStep != -1) {
         if (mIsFlagControlled != 0 && (gFlags & mFlagMask) == 0) {
-            SetCurrentFunc(GetAdvanceVanishingFromAdvanceTowardRiddenHeight(), 0);
+            SetCurrentFunc(&RideHeightMushroom::AdvanceVanishing, 0);
         } else if (GetRiderContactCode() != 0) {
             AdvanceHeightToward(mRiddenHeight);
             StartMoveSound();
         } else if (mPlayerTouched != 0) {
             mHeightSpeed = 0;
         } else {
-            SetCurrentFunc(GetAdvanceTowardStartHeightFromAdvanceTowardRiddenHeight(), 0);
+            SetCurrentFunc(&RideHeightMushroom::AdvanceTowardStartHeight, 0);
         }
         mPlayerTouched = 0;
         mCollider.mParams.mOffsetY = mHeight + 0x1d000;
@@ -356,12 +283,12 @@ BOOL RideHeightMushroom::AdvanceTowardStartHeight(s32 funcArgument) {
         mCurrentFuncStep = funcStep + 1;
         mCollider.AddToColliderList();
         AddLines();
-        mDrawFunc = GetFlushBufferAndDrawAtPositionFromAdvanceTowardStartHeight();
+        mDrawFunc = &RideHeightMushroom::FlushBufferAndDrawAtPosition;
     } else if (funcStep != -1) {
         if (mIsFlagControlled != 0 && (gFlags & mFlagMask) == 0) {
-            SetCurrentFunc(GetAdvanceVanishingFromAdvanceTowardStartHeight(), 0);
+            SetCurrentFunc(&RideHeightMushroom::AdvanceVanishing, 0);
         } else if (GetRiderContactCode() != 0) {
-            SetCurrentFunc(GetAdvanceTowardRiddenHeightFromAdvanceTowardStartHeight(), 0);
+            SetCurrentFunc(&RideHeightMushroom::AdvanceTowardRiddenHeight, 0);
         } else {
             AdvanceHeightToward(mStartHeight);
             StartMoveSound();
@@ -381,11 +308,14 @@ BOOL RideHeightMushroom::AdvanceVanishing(s32 funcArgument) {
     } else if (funcStep != -1) {
         mTimer = mTimer - 1;
         if (mTimer == 0) {
-            SetCurrentFunc(GetAdvanceRemovedFromAdvanceVanishing(), 0);
+            SetCurrentFunc(&RideHeightMushroom::AdvanceRemoved, 0);
         }
     }
     return TRUE;
 }
+
+const ColliderParams gRideHeightMushroomColliderParams = {0, 0, 0, 0x8000, 4,
+                                                          0, 1, 0, 0,      ResolveRideHeightPlayerContact};
 
 s32 RideHeightMushroom::TryInitOnCreate() {
     s32 startSize;
@@ -452,17 +382,17 @@ s32 RideHeightMushroom::TryInitOnCreate() {
     u32 movesBothWays = (creationValue & 0x1000) >> 12;
     mPlayerTouched = 0;
     mMovesBothWays = movesBothWays;
-    mDrawFunc = GetFlushBufferAndDrawAtPositionFromTryInitOnCreate();
+    mDrawFunc = &RideHeightMushroom::FlushBufferAndDrawAtPosition;
     mCurrentFunc = 0;
     if (gCreationFlagMask != 0) {
         mIsFlagControlled = 1;
-        SetCurrentFunc(GetAdvanceRemovedFromTryInitOnCreate(), 0);
+        SetCurrentFunc(&RideHeightMushroom::AdvanceRemoved, 0);
     } else {
         mIsFlagControlled = 0;
         if (movesBothWays != 0) {
-            SetCurrentFunc(GetAdvanceTowardStartHeightFromTryInitOnCreate(), 0);
+            SetCurrentFunc(&RideHeightMushroom::AdvanceTowardStartHeight, 0);
         } else {
-            SetCurrentFunc(GetAdvanceUntilRiddenFromTryInitOnCreate(), 0);
+            SetCurrentFunc(&RideHeightMushroom::AdvanceUntilRidden, 0);
         }
     }
     return TRUE;
