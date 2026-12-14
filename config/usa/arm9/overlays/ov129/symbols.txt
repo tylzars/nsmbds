@@ -2566,11 +2566,11 @@ gMultiLivesSceneArchiveSlots kind:data(any) addr:0x02119f20
 gMultiLivesSceneRecord kind:data(any) addr:0x02119f30
 _ZTV14RiseSwayMarker kind:data(any) addr:0x02119f44
 _ZTV15MultiLivesScene kind:data(word[34]) addr:0x02119f5c
-@2788 kind:data(any) addr:0x02119fe4 local
-@2760 kind:data(any) addr:0x02119fec local
-@2774 kind:data(any) addr:0x02119ff4 local
-@2767 kind:data(any) addr:0x02119ffc local
-@2781 kind:data(any) addr:0x0211a004 local
+@2904 kind:data(any) addr:0x02119fe4 local
+@2856 kind:data(any) addr:0x02119fec local
+@2844 kind:data(any) addr:0x02119ff4 local
+@2941 kind:data(any) addr:0x02119ffc local
+@2926 kind:data(any) addr:0x0211a004 local
 gMultiJumpSceneArchiveSlots kind:data(any) addr:0x0211a00c
 gMultiJumpSceneRecord kind:data(any) addr:0x0211a01c
 _ZTV24MultiJumpContactAddToken kind:data(word[6]) addr:0x0211a030

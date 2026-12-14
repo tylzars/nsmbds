@@ -19,23 +19,17 @@
 #include "code_02044cc8.h"
 #include "ov000/tile_map_view_ov000.h"
 
-s16 gDossyAngleYByFacing[2] = {0x4000, -0x4000};
-ProcessKindRecord gDossyRecord = {{CreateDossy, 0x4f, 0x5e}, LoadDossyFiles};
-
-struct Init {
-    Init() {
-        gDossyStateAdvanceFuncs[0] = &Dossy::AdvanceUntilFlagMaskSet;
-        gDossyStateAdvanceFuncs[1] = &Dossy::AdvanceRotateThenAddLines;
-        gDossyStateAdvanceFuncs[2] = &Dossy::AdvanceUntilRiderOn;
-        gDossyStateAdvanceFuncs[3] = &Dossy::AdvanceFollowPath;
-    }
-};
-static Init sInit;
 s32 gDossyEmitterKindBySize[4] = {0x1b, 0x1a, 0x1a, 0x1a};
-DossyFn gDossyStateAdvanceFuncs[4];
 s32 gDossyScaleBySize[4] = {0xa00, 0x1000, 0x1200, 0x1800};
+
+s16 gDossyAngleYByFacing[2] = {0x4000, -0x4000};
+
 AngleLineRecord gDossyAngleLineByFacing[2] = {{0, 0, 0x24800, 0x2c000, -0x10000, 0, 0},
                                               {0, 0, 0x24800, 0x10000, -0x2c000, 0, 0}};
+
+DossyFn gDossyStateAdvanceFuncs[4] = {&Dossy::AdvanceUntilFlagMaskSet, &Dossy::AdvanceRotateThenAddLines, &Dossy::AdvanceUntilRiderOn, &Dossy::AdvanceFollowPath};
+
+ProcessKindRecord gDossyRecord = {{CreateDossy, 0x4f, 0x5e}, LoadDossyFiles};
 
 Process *CreateDossy(void) {
     return new Dossy();

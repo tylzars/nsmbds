@@ -27,35 +27,14 @@
 #include "ov129/multi_character.h"
 #include "code_01ffc968.h"
 #include "fixed12.h"
+// Not read. The data order of this file needs this object here; what it held is not known.
+static const s16 sUnreadPair[2] = {1, 2};
 // gScore at which gFloaterCount becomes 4
 #define MULTI_JUMP_SCORE_FOR_4_FLOATERS 3
 // gScore at which gFloaterCount becomes 5
 #define MULTI_JUMP_SCORE_FOR_5_FLOATERS 6
 // gScore at which gFloaterCount becomes 6
 #define MULTI_JUMP_SCORE_FOR_6_FLOATERS 15
-
-inline MultiJumpSceneFn MultiJumpScene::GetAdvanceRunFromStartRun() {
-    return &MultiJumpScene::AdvanceRun;
-}
-
-inline MultiJumpSceneFn MultiJumpScene::GetNopHandlerFromAdvanceUntilAllHiddenThenShowResult() {
-    return &MultiJumpScene::NopHandler;
-}
-
-inline MultiJumpSceneFn MultiJumpScene::GetAdvanceCountdownThenStartRunFromStartCountdown() {
-    return &MultiJumpScene::AdvanceCountdownThenStartRun;
-}
-
-inline MultiJumpSceneFn MultiJumpScene::GetAdvanceUntilAllHiddenThenShowResultFunc() {
-    return &MultiJumpScene::AdvanceUntilAllHiddenThenShowResult;
-}
-
-inline MultiJumpSceneFn MultiJumpScene::GetAdvanceFinishTimerThenStartResultFromStartFinishTimer() {
-    return &MultiJumpScene::AdvanceFinishTimerThenStartResult;
-}
-
-s32 gMultiJumpSceneArchiveSlots[4] = {0x13, 0x1c, 0x11, 0x2f};
-KindTableRecord gMultiJumpSceneRecord = {{CreateMultiJumpScene, 0x168, 0x168}, 1, 0xc, gMultiJumpSceneArchiveSlots};
 
 MultiJumpCounterAddToken::MultiJumpCounterAddToken() {}
 
@@ -201,7 +180,7 @@ void MultiJumpScene::StartCountdown() {
     mSecondFrames = 0;
     mScrollY = 0;
     mScrollYPerCall = -2048;
-    mHandlerFunc = GetAdvanceCountdownThenStartRunFromStartCountdown();
+    mHandlerFunc = &MultiJumpScene::AdvanceCountdownThenStartRun;
 }
 
 void MultiJumpScene::AdvanceCountdownThenStartRun() {
@@ -216,7 +195,7 @@ void MultiJumpScene::AdvanceCountdownThenStartRun() {
 void MultiJumpScene::StartRun() {
     mTimer = 240;
     mPenMarkers.ShowMarkers(-1);
-    mHandlerFunc = GetAdvanceRunFromStartRun();
+    mHandlerFunc = &MultiJumpScene::AdvanceRun;
 }
 
 void MultiJumpScene::AdvanceRun() {
@@ -290,7 +269,7 @@ void MultiJumpScene::StartFinishTimer() {
     mTimer = 32;
     SetLowMusicTargetBigStepFlagOn();
     mPenMarkers.HideMarkers(-1);
-    mHandlerFunc = GetAdvanceFinishTimerThenStartResultFromStartFinishTimer();
+    mHandlerFunc = &MultiJumpScene::AdvanceFinishTimerThenStartResult;
 }
 
 void MultiJumpScene::AdvanceFinishTimerThenStartResult() {
@@ -313,7 +292,7 @@ void MultiJumpScene::AdvanceFinishTimerThenStartResult() {
     StartRiseOrLowerCharactersOffscreen(highestFlags);
     StartAllFloatersFlyAway();
     mEntriesAndCounters.StartOffsetMove(786432);
-    mHandlerFunc = GetAdvanceUntilAllHiddenThenShowResultFunc();
+    mHandlerFunc = &MultiJumpScene::AdvanceUntilAllHiddenThenShowResult;
 }
 
 void MultiJumpScene::AdvanceUntilAllHiddenThenShowResult() {
@@ -325,7 +304,7 @@ void MultiJumpScene::AdvanceUntilAllHiddenThenShowResult() {
         } else {
             StartLiveSceneState(10);
         }
-        mHandlerFunc = GetNopHandlerFromAdvanceUntilAllHiddenThenShowResult();
+        mHandlerFunc = &MultiJumpScene::NopHandler;
     }
     AdvanceFloatersAndPushApart();
     AdvanceCharactersAndContacts();
@@ -387,6 +366,8 @@ s32 MultiJumpScene::Release() {
     return 1;
 }
 
+KindTableRecord gMultiJumpSceneRecord = {{CreateMultiJumpScene, 0x168, 0x168}, 1, 0xc, gMultiJumpSceneArchiveSlots};
+
 void MultiJumpCounterAddToken::StartAtPosWithAmount(PlaneVector *startPos, s16 playerIndex, s16 amount) {
     mPos.mX = startPos->mX;
     mPos.mY = startPos->mY;
@@ -399,6 +380,8 @@ void MultiJumpCounterAddToken::StartAtPosWithAmount(PlaneVector *startPos, s16 p
     mIsActive = 1;
     mTimer = 80;
 }
+
+s32 gMultiJumpSceneArchiveSlots[4] = {0x13, 0x1c, 0x11, 0x2f};
 
 void MultiJumpCounterAddToken::UpdateLiveItem() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1)) {
@@ -666,4 +649,3 @@ MultiJumpContactRemoveToken::~MultiJumpContactRemoveToken() {}
 MultiJumpContactAddToken::~MultiJumpContactAddToken() {}
 
 MultiJumpCounterAddToken::~MultiJumpCounterAddToken() {}
-
