@@ -418,7 +418,7 @@ void RenderEntryTextToScreenMap(u32 entryIndex, u16 mapOffset, s32 widthTiles, u
     gTileCursor += widthTiles * 2;
 }
 
-void ParticipantInfo::RenderTextToObjVram(s32 destination, s32 slot, s32 alignment, u8 maskSelect) {
+void ParticipantInfo::RenderTextToObjVram(s32 destination, s32 slot, s32 alignment, volatile u8 maskSelect) {
     ConvertedText convertedText;
     ConvertTextToGlyphs(this, &convertedText);
     if (convertedText.mGlyphCount != 0) {
@@ -435,7 +435,7 @@ void ParticipantInfo::RenderTextToObjVram(s32 destination, s32 slot, s32 alignme
         i = startPixelOffset >> 3;
         gBufferIndex += (u32) i << 3;
         for (i = 0; i < convertedText.mGlyphCount; i++) {
-            AppendGlyph(convertedText.mGlyphIndices[i], *(volatile u8 *) &maskSelect);
+            AppendGlyph(convertedText.mGlyphIndices[i], maskSelect);
         }
         if (destination != 1) {
             copyDestination = OBJ_VRAM_U8 + (gObjVramOffsetBySlot[slot] << 7);

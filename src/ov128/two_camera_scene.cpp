@@ -79,7 +79,7 @@ void InitSubOamEntries(void) {
     s32 colLeft;
     s32 rowTop;
     s32 entryIndex;
-    u32 tileRow;
+    s32 tileRow;
     s32 tileColumn;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x60) | 0x20;
     entryIndex = 0;
@@ -88,13 +88,13 @@ void InitSubOamEntries(void) {
         gSceneSubOamCopy[clearIndex].mUnk_04 = 0;
     }
 
-    for (rowTop = 0, tileRow = 0; rowTop < 192; rowTop += 64, tileRow = (s32) (tileRow + 8)) {
+    for (rowTop = 0, tileRow = 0; rowTop < 192; rowTop += 64, tileRow += 8) {
         colLeft = 0;
         tileColumn = 0;
         if (colLeft < 256) {
             do {
                 gSceneSubOamCopy[entryIndex].mUnk_00 = rowTop & 0xff | 0xc0000c00 | (colLeft & 0x1ff) << 16;
-                gSceneSubOamCopy[entryIndex].mUnk_04h = tileColumn + (tileRow << 5) | 0xf000;
+                gSceneSubOamCopy[entryIndex].mUnk_04h = tileColumn + ((u32) tileRow << 5) | 0xf000;
                 colLeft += 64;
                 tileColumn += 8;
                 entryIndex++;

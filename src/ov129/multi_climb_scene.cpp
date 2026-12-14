@@ -751,7 +751,8 @@ void MultiClimbScene::AdvanceMoveWithMicLift(s32 playerIndex) {
         }
         return;
     }
-    s32 speedBefore = ((const MultiClimbScene *) this)->mPlayers[playerIndex].mVelocityY;
+    const MultiClimbScene *readOnlyThis = this;
+    s32 speedBefore = readOnlyThis->mPlayers[playerIndex].mVelocityY;
     s32 speedStep = 4;
     if (speedBefore < 0) {
         speedStep += 120;

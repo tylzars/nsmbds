@@ -330,7 +330,8 @@ void ComputeTouch(Unk02044444 *a) {
         if (((Unk02044444A *) gTouchHistory)[f].mUnk_00[2] != 0) {
             e = 1;
         }
-        if (((const Unk02044444 *) gTouchHistory)[f].mUnk_06 != 0) {
+        const Unk02044444 *history = gTouchHistory;
+        if (history[f].mUnk_06 != 0) {
             b[d].mUnk_04 = 0;
         } else {
             b[d].mUnk_00 = gTouchHistory[f].mUnk_00;
