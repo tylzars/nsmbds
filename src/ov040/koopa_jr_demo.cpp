@@ -1,4 +1,4 @@
-#include "ov040/code_02141e80_ov040.h"
+#include "ov040/koopa_jr_demo.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov040/peach_and_sign.h"
 #include "main/code_020119e8.h"

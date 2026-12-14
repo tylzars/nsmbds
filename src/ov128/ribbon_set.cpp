@@ -1,5 +1,5 @@
 #include "ov128/code_020c44c8_ov128.h"
-#include "ov128/code_020c4298_ov128.h"
+#include "ov128/ribbon_set.h"
 #include "ov128/code_020c22e4_ov128.h"
 #include "autoload_3/data_02085b10.h"
 #include "autoload_2/code_02045760.h"

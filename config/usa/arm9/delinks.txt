@@ -298,7 +298,7 @@ src/main/screen_transition_process.cpp:
     .autobss_3  start:0x02088f2c end:0x02089510
 
 // provisional: file name and boundaries
-src/main/code_02013c00.cpp:
+src/main/screen_transition_shape_model.cpp:
     complete
     .text       start:0x02013c00 end:0x020141b8
     .rodata     start:0x02026634 end:0x0202665c

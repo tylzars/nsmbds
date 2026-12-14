@@ -13,7 +13,7 @@ src/ov052/two_player_course_intro_screen.cpp:
     .bss        start:0x0215c880 end:0x0215c884
 
 // provisional: file name and boundaries
-src/ov052/code_02152cbc.cpp:
+src/ov052/course_scene_upper_file_setup.cpp:
     complete
     .text       start:0x02152cbc end:0x021535a0
 

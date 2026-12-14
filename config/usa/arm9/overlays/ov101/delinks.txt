@@ -5,7 +5,7 @@
     .bss        start:0x02187800 end:0x02187800 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov101/code_02185600_ov101.cpp:
+src/ov101/burner1x3.cpp:
     complete
     .text       start:0x02185600 end:0x02185e5c
     .rodata     start:0x0218727c end:0x02187348

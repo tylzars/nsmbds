@@ -1,4 +1,4 @@
-#include "ov052/code_02152cbc.h"
+#include "ov052/course_scene_upper_file_setup.h"
 #include "ov000/collider.h"
 #include "ov000/reactive_object.h"
 #include "ov011/slot_player_state.h"

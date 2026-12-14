@@ -137,7 +137,7 @@ src/ov129/multi_climb_scene.cpp:
     .bss        start:0x02121c08 end:0x02121c90
 
 // provisional: file name and boundaries
-src/ov129/code_020d0448_ov129.cpp:
+src/ov129/multi_climb_scene_init.cpp:
     complete
     .text       start:0x020d0448 end:0x020d0ae8
 

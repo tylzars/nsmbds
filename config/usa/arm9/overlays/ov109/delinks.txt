@@ -13,6 +13,6 @@ src/ov109/path_tile_chain.cpp:
     .bss        start:0x0218c7a0 end:0x0218c7a4
 
 // provisional: file name and boundaries
-src/ov109/code_0218c2e4_ov109.cpp:
+src/ov109/path_tile_chain_end.cpp:
     complete
     .text       start:0x0218c2e4 end:0x0218c584

@@ -1,4 +1,4 @@
-#include "ov100/code_02186e38_ov100.h"
+#include "ov100/tri_lift.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov000/reactive_object.h"
 #include "ov000/code_020a3e04.h"
@@ -11,7 +11,7 @@
 #include "ov011/slot_player_state.h"
 #include "ov010/code_02108bec.h"
 #include "autoload_3/scratch_matrix.h"
-#include "ov100/code_02186b1c_ov100.h"
+#include "ov100/rect_lift.h"
 #include "code_02044cc8.h"
 
 Process *CreateTriLift(void) {

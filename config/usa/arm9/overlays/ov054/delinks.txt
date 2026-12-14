@@ -143,7 +143,7 @@ src/ov054/hammer_bros.cpp:
     .bss        start:0x02171898 end:0x021718a4
 
 // provisional: file name and boundaries
-src/ov054/code_0215e46c_ov054.cpp:
+src/ov054/course_scene_course_setup.cpp:
     complete
     .text       start:0x0215e46c end:0x0215eea0
 
@@ -180,7 +180,7 @@ src/ov054/checkpoint_flag.cpp:
     .data       start:0x0216ff58 end:0x02170084
 
 // provisional: file name and boundaries
-src/ov054/code_02162714_ov054.cpp:
+src/ov054/ef_water.cpp:
     complete
     .text       start:0x02162714 end:0x021629d4
     .data       start:0x02170084 end:0x021700e8

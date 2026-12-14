@@ -333,12 +333,12 @@ __sinit_scene.cpp kind:function(arm,size=0x14) addr:0x020a8774 local
 __sinit_touch_button.cpp kind:function(arm,size=0x7b8) addr:0x020a8788 local
 __sinit_floater.cpp kind:function(arm,size=0x64) addr:0x020a8f40 local
 __sinit_character.cpp kind:function(arm,size=0x12c) addr:0x020a8fa4 local
-__sinit_code_020a4bf4_ov127.cpp kind:function(arm,size=0x50) addr:0x020a90d0 local
+__sinit_fall_marker.cpp kind:function(arm,size=0x50) addr:0x020a90d0 local
 .p__sinit_scene.cpp kind:data(word) addr:0x020a9120 local
 .p__sinit_touch_button.cpp kind:data(word) addr:0x020a9124 local
 .p__sinit_floater.cpp kind:data(word) addr:0x020a9128 local
 .p__sinit_character.cpp kind:data(word) addr:0x020a912c local
-.p__sinit_code_020a4bf4_ov127.cpp kind:data(word) addr:0x020a9130 local
+.p__sinit_fall_marker.cpp kind:data(word) addr:0x020a9130 local
 gKind22Chars kind:data(any) addr:0x020a9140
 gKind27Chars kind:data(any) addr:0x020a92b8
 gKind21Chars kind:data(any) addr:0x020a9434

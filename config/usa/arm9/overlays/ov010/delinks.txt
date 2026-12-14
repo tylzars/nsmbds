@@ -82,7 +82,7 @@ src/ov010/timed_bump.cpp:
     .data       start:0x02124598 end:0x021246c8
 
 // provisional: file name and boundaries
-src/ov010/code_020d5894_ov010.cpp:
+src/ov010/attribute_rect_marker.cpp:
     complete
     .text       start:0x020d5894 end:0x020d5af0
     .data       start:0x021246c8 end:0x021247f4
@@ -100,7 +100,7 @@ src/ov010/attribute_edge_row_marker.cpp:
     .data       start:0x02124920 end:0x02124a64
 
 // provisional: file name and boundaries
-src/ov010/code_020d61c4_ov010.cpp:
+src/ov010/scroll_zone_marker.cpp:
     complete
     .text       start:0x020d61c4 end:0x020d6378
     .data       start:0x02124a64 end:0x02124b84
@@ -179,7 +179,7 @@ src/ov010/horizontal_quad_mover.cpp:
     .data       start:0x02125a24 end:0x02125b78
 
 // provisional: file name and boundaries
-src/ov010/code_020dc660_ov010.cpp:
+src/ov010/nine_part_quad_object.cpp:
     complete
     .text       start:0x020dc660 end:0x020dc7dc
     .data       start:0x02125b78 end:0x02125c8c

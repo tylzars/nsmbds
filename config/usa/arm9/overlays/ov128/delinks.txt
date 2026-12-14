@@ -63,7 +63,7 @@ src/ov128/ribbon.cpp:
     .data       start:0x020fe6f0 end:0x020fe728
 
 // provisional: file name and boundaries
-src/ov128/code_020c4298_ov128.cpp:
+src/ov128/ribbon_set.cpp:
     complete
     .text       start:0x020c4298 end:0x020c4958
     .init       start:0x020fc0d0 end:0x020fc120
@@ -124,7 +124,7 @@ src/ov128/chain.cpp:
     .bss        start:0x02105d1c end:0x02105ed4
 
 // provisional: file name and boundaries
-src/ov128/code_020d4838_ov128.cpp:
+src/ov128/chain_scene.cpp:
     complete
     .text       start:0x020d4838 end:0x020d4a54
 

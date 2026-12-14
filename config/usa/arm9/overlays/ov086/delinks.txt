@@ -13,7 +13,7 @@ src/ov086/wheel_lift.cpp:
     .bss        start:0x0217edc0 end:0x0217ede0
 
 // provisional: file name and boundaries
-src/ov086/code_0217e3c4_ov086.cpp:
+src/ov086/sand_tornado.cpp:
     complete
     .text       start:0x0217e3c4 end:0x0217eb14
     .rodata     start:0x0217eb40 end:0x0217eb5c

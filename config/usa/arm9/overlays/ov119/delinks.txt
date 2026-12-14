@@ -11,12 +11,12 @@ src/ov119/path_wiggler.cpp:
     .data       start:0x0218e180 end:0x0218e2a0
 
 // provisional: file name and boundaries
-src/ov119/code_0218d0bc_ov119.cpp:
+src/ov119/path_wiggler_normal_state.cpp:
     complete
     .text       start:0x0218d0bc end:0x0218dafc
     .rodata     start:0x0218e0e0 end:0x0218e168
 
 // provisional: file name and boundaries
-src/ov119/code_0218dafc_ov119.cpp:
+src/ov119/path_wiggler_creation.cpp:
     complete
     .text       start:0x0218dafc end:0x0218e0e0

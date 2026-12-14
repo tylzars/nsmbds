@@ -8,7 +8,7 @@
 #include "ov012/unk_types.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
-#include "ov012/code_02131944_ov012.h"
+#include "ov012/s_flag.h"
 
 Process *CreateSFlag(void) {
     return new SFlag();

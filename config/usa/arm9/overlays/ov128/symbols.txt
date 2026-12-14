@@ -1392,7 +1392,7 @@ gObstacleOrbitStartOffsetY kind:data(any) addr:0x020fbd90
 __sinit_two_camera_scene.cpp kind:function(arm,size=0x4) addr:0x020fbda0 local
 __sinit_amount_slot.cpp kind:function(arm,size=0x50) addr:0x020fbda4 local
 __sinit_ribbon_character.cpp kind:function(arm,size=0x2dc) addr:0x020fbdf4 local
-__sinit_code_020c4298_ov128.cpp kind:function(arm,size=0x50) addr:0x020fc0d0 local
+__sinit_ribbon_set.cpp kind:function(arm,size=0x50) addr:0x020fc0d0 local
 __sinit_piece_zone_scene.cpp kind:function(arm,size=0x364) addr:0x020fc120 local
 __sinit_dice_scene.cpp kind:function(arm,size=0x98) addr:0x020fc484 local
 __sinit_drop_bin_scene.cpp kind:function(arm,size=0x280) addr:0x020fc51c local
@@ -1409,7 +1409,7 @@ __sinit_climb_scene.cpp kind:function(arm,size=0x1cc) addr:0x020fdbcc local
 .p__sinit_two_camera_scene.cpp kind:data(word) addr:0x020fdd98 local
 .p__sinit_amount_slot.cpp kind:data(word) addr:0x020fdd9c local
 .p__sinit_ribbon_character.cpp kind:data(word) addr:0x020fdda0 local
-.p__sinit_code_020c4298_ov128.cpp kind:data(word) addr:0x020fdda4 local
+.p__sinit_ribbon_set.cpp kind:data(word) addr:0x020fdda4 local
 .p__sinit_piece_zone_scene.cpp kind:data(word) addr:0x020fdda8 local
 .p__sinit_dice_scene.cpp kind:data(word) addr:0x020fddac local
 .p__sinit_drop_bin_scene.cpp kind:data(word) addr:0x020fddb0 local
