@@ -16,19 +16,27 @@
 #include "code_02044cc8.h"
 #include "autoload_3/scratch_matrix.h"
 
-WCannonFn gWCannonDefaultFuncEntry = &WCannon::AdvanceUntilPlayerCarried;
-WCannonFn gWCannonNodeTranslateFuncEntry = &WCannon::AdvanceNodeTranslateState;
-WCannonFn gWCannonRotateNodesFuncEntry = &WCannon::AdvanceRotateNodesState;
-WCannonFn gWCannonNodeAngleToLimitFuncEntry = &WCannon::AdvanceNodeAngleToLimitState;
-WCannonFn gWCannonLaunchPlayerFuncEntry = &WCannon::AdvanceLaunchPlayerState;
+struct WCannonStartup {
+    WCannonStartup();
+};
 
-WCannonFn gWCannonAfterLaunchFuncEntry = &WCannon::AdvanceAfterLaunchState;
-
+WCannonFn gWCannonAfterLaunchFuncEntry;
 ProcessKindRecord gWCannonRecord = {{CreateWCannon, 0x10d, 0x67}, LoadWCannonFiles};
-// Not read. The data order of this file needs this object here; what it held is not known.
-static const s16 sUnreadPair[2] = {1, 2};
-// Not read. The data order of this file needs this object here; what it held is not known.
-static const s16 sUnreadPair2[2] = {1, 2};
+const ColliderParams gWCannonColliderParams = {0, -0x18000, 0x18000, 0x16000, 4, 0, 3, 0xfffe, 0, 0};
+inline WCannonStartup::WCannonStartup() {
+    gWCannonDefaultFuncEntry = &WCannon::AdvanceUntilPlayerCarried;
+    gWCannonNodeTranslateFuncEntry = &WCannon::AdvanceNodeTranslateState;
+    gWCannonRotateNodesFuncEntry = &WCannon::AdvanceRotateNodesState;
+    gWCannonNodeAngleToLimitFuncEntry = &WCannon::AdvanceNodeAngleToLimitState;
+    gWCannonLaunchPlayerFuncEntry = &WCannon::AdvanceLaunchPlayerState;
+    gWCannonAfterLaunchFuncEntry = &WCannon::AdvanceAfterLaunchState;
+}
+WCannonFn gWCannonNodeTranslateFuncEntry;
+static WCannonStartup sWCannonStartup;
+const s16 gWCannonFinalNodeAngleXTable[2] = {-0x1c00, 0x1c00};
+WCannonFn gWCannonLaunchPlayerFuncEntry;
+WCannonFn gWCannonDefaultFuncEntry;
+WCannonFn gWCannonRotateNodesFuncEntry;
 
 Process *CreateWCannon(void) {
     return new WCannon;
@@ -60,6 +68,8 @@ void WCannon::AdvanceCurrentFuncOrDefault() {
     }
     (this->*(*mCurrentFuncEntry))();
 }
+
+WCannonFn gWCannonNodeAngleToLimitFuncEntry;
 
 void RecordWCannonNearbyPlayer(WCannon *cannon, SlotPlayer *player) {
     if (!player->IsGroupOne()) {
@@ -279,8 +289,6 @@ void WCannon::SetRenderObjectCallback(NNSG3dSbcCallBackFunc renderCallback) {
     mWCannonNsbmdAndNsbca.SetRenderObjectCallback(renderCallback, NULL, 6, 2);
 }
 
-BoundsRecord gWCannonBoundsRecord = {-0xc000, 0x18000, 0xc000, -0x10000, RecordWCannonNearbyPlayer, 0, 0};
-
 BOOL WCannon::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *nsbmdData = FindSlotFileData(FILE_ENEMY_W_CANNON_NSBMD);
     NNSG3dResFileHeader *nsbcaData = FindSlotFileData(FILE_ENEMY_W_CANNON_NSBCA);
@@ -378,6 +386,8 @@ BOOL WCannon::AdvanceNormalState() {
     return TRUE;
 }
 
+BoundsRecord gWCannonBoundsRecord = {-0xc000, 0x18000, 0xc000, -0x10000, RecordWCannonNearbyPlayer, 0, 0};
+
 s32 WCannon::DrawObject() {
     Vector position = mPos;
     WriteTranslationMatrix(&gScratchMatrix, position.x, position.y, position.z);
@@ -388,8 +398,6 @@ s32 WCannon::DrawObject() {
     mWCannonNsbmdAndNsbca.TryGetNodePosition(8, &mLaunchNodePos);
     return TRUE;
 }
-
-const ColliderParams gWCannonColliderParams = {0, -0x18000, 0x18000, 0x16000, 4, 0, 3, 0xfffe, 0, 0};
 
 void WCannon::AdvanceVisualsAfterMove() {}
 
@@ -402,5 +410,3 @@ s32 WCannon::Release() {
     mRightLine.RemoveFromList();
     return TRUE;
 }
-
-const s16 gWCannonFinalNodeAngleXTable[2] = {-0x1c00, 0x1c00};

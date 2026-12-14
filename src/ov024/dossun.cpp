@@ -9,29 +9,39 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-const TileBoundsRecord gDossunTopBounds = {1, -0xf000, 0xf000, {0x1000}};
-DossunFn gDossunDefaultFuncEntry = &Dossun::AdvanceUntilPlayerNear;
-const TileBoundsRecord gDossunUndersideBounds = {1, -0xf000, 0xf000, {0x24000}};
-const ColliderParams gDossunColliderParams = {0, 0x12000, 0xd000, 0xf000, 4,
-                                              0, 0x83,    4,      0,      ResolveEnemyOrPlayerContact};
-DossunFn gDossunTextureAnimationFuncEntry = &Dossun::AdvanceTextureAnimationState;
-ProcessKindRecord gDossunBigRecord = {{CreateDossunBig, 0x26, 0x34}, LoadDossunFiles};
-
-inline ModelObject::~ModelObject() {}
-
-const s32 gDrawOffsetXByIndex[2] = {0x2000, 0};
-
-const s32 gNearDistanceXByIsBig[2] = {0x30000, 0x50000};
+struct DossunStartup {
+    DossunStartup();
+};
 
 const TileBoundsRecord gDossunBigUndersideBounds = {1, -0x1f000, 0x1f000, {0x48000}};
-// Not read. The data order of this file needs this object here; what it held is not known.
-static const s32 sUnreadTriple[3] = {1, 2, 3};
+const s32 gNearDistanceXByIsBig[2] = {0x30000, 0x50000};
+const TileBoundsRecord gDossunTopBounds = {1, -0xf000, 0xf000, {0x1000}};
+DossunFn gDossunDrawOffsetFuncEntry;
+DossunFn gDossunTextureAnimationFuncEntry;
+const ColliderParams gDossunColliderParams = {0, 0x12000, 0xd000, 0xf000, 4,
+                                              0, 0x83,    4,      0,      ResolveEnemyOrPlayerContact};
+DossunFn gDossunFallFuncEntry;
+ProcessKindRecord gDossunBigRecord = {{CreateDossunBig, 0x26, 0x34}, LoadDossunFiles};
+DossunFn gDossunLandedFuncEntry;
+ProcessKindRecord gDossunRecord = {{CreateDossun, 0x25, 0x33}, LoadDossunFiles};
+DossunFn gDossunRiseFuncEntry;
+inline DossunStartup::DossunStartup() {
+    gDossunDefaultFuncEntry = &Dossun::AdvanceUntilPlayerNear;
+    gDossunTextureAnimationFuncEntry = &Dossun::AdvanceTextureAnimationState;
+    gDossunDrawOffsetFuncEntry = &Dossun::AdvanceDrawOffsetState;
+    gDossunFallFuncEntry = &Dossun::AdvanceFallState;
+    gDossunLandedFuncEntry = &Dossun::AdvanceLandedState;
+    gDossunRiseFuncEntry = &Dossun::AdvanceRiseState;
+}
+DossunFn gDossunDefaultFuncEntry;
+
+inline ModelObject::~ModelObject() {}
 
 Process *CreateDossun(void) {
     return new Dossun;
 }
 
-DossunFn gDossunDrawOffsetFuncEntry = &Dossun::AdvanceDrawOffsetState;
+static DossunStartup sDossunStartup;
 
 Process *CreateDossunBig(void) {
     return new DossunBig;
@@ -42,6 +52,9 @@ BOOL LoadDossunFiles(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_DOSSUN_NSBTP, 0);
     return TRUE;
 }
+
+const ColliderParams gDossunBigColliderParams = {0, 0x23000, 0x18000, 0x1d000, 4,
+                                                 0, 0x83,    4,       0,       ResolveEnemyOrPlayerContact};
 
 BOOL Dossun::SetCurrentFunc(DossunFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
@@ -55,8 +68,6 @@ BOOL Dossun::SetCurrentFunc(DossunFn *newFuncEntry) {
     }
     return TRUE;
 }
-
-DossunFn gDossunFallFuncEntry = &Dossun::AdvanceFallState;
 
 void Dossun::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == NULL) {
@@ -74,6 +85,8 @@ void Dossun::ReactToRecordedContact() {
     ReactiveObject::ReactToRecordedContact();
     mRotation.mAngleY = 0;
 }
+
+const s32 gDrawOffsetXByIndex[2] = {0x2000, 0};
 
 void Dossun::ReactToPlayerAttack() {
     ReactiveObject::ReactToPlayerAttack();
@@ -99,10 +112,6 @@ BOOL Dossun::AdvanceDefeatedFlightState() {
     RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_END_OUT_OF_BOUNDS) << 15) >> 16);
     return TRUE;
 }
-
-ProcessKindRecord gDossunRecord = {{CreateDossun, 0x25, 0x33}, LoadDossunFiles};
-
-DossunFn gDossunLandedFuncEntry = &Dossun::AdvanceLandedState;
 
 BOOL Dossun::AdvanceSoundStartedFlightState() {
     mRotation.mAngleY = 0;
@@ -232,6 +241,8 @@ BOOL Dossun::AdvanceLandedState() {
     return TRUE;
 }
 
+const TileBoundsRecord gDossunUndersideBounds = {1, -0xf000, 0xf000, {0x24000}};
+
 BOOL Dossun::AdvanceRiseState() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
@@ -260,9 +271,6 @@ BOOL Dossun::TryCreateModelsOrLocateTexture() {
     }
     return FALSE;
 }
-
-const ColliderParams gDossunBigColliderParams = {0, 0x23000, 0x18000, 0x1d000, 4,
-                                                 0, 0x83,    4,       0,       ResolveEnemyOrPlayerContact};
 
 s32 Dossun::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x60, gProcessHeap) == 0) {
@@ -321,8 +329,6 @@ BOOL Dossun::AdvanceNormalState() {
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
-
-DossunFn gDossunRiseFuncEntry = &Dossun::AdvanceRiseState;
 
 s32 Dossun::Release() {
     return TRUE;
