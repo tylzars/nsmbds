@@ -559,7 +559,7 @@ u32 TileContact::RefreshContactFlags(u32 requestFlags) {
     if (mDamageFlags & 0x80) {
         mDamageFlags &= ~0x82;
     }
-    mContactFlags &= 0x7fef1fff;
+    mContactFlags &= TILE_CONTACT_REFRESH_KEEP_MASK;
     mContactFlags |= contactBits;
     return contactBits;
 }
@@ -2618,7 +2618,7 @@ u8 TileContact::GetOwnerGroup() {
 }
 
 BOOL GetTileContactMaskedFlags(TileContact *tileContact) {
-    return tileContact->mContactFlags & 0x1c40;
+    return tileContact->mContactFlags & TILE_CONTACT_SKIP_VIEW_END_MASK;
 }
 
 BOOL TileContact::IsOnSlope() {

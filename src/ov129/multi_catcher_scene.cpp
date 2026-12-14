@@ -651,7 +651,7 @@ void MultiCatcherScene::AdvanceLandedThenEnterGroundMove(s32 shotIndex) {
         }
     }
     if ((mShots[shotIndex].mPosY >> 12) >= 168) {
-        mShots[shotIndex].mPosY = 0xa8000;
+        mShots[shotIndex].mPosY = MULTI_THROWN_SHOT_GROUND_POS_Y;
         mShots[shotIndex].mState = MULTI_THROWN_SHOT_STATE_GROUND_MOVE_THEN_ENTER_REMOVE;
     }
 }
@@ -662,8 +662,8 @@ void MultiCatcherScene::AdvanceFallUntilGround(s32 shotIndex) {
     mShots[shotIndex].mAcceleration += 32;
     mShots[shotIndex].mVelocityY += mShots[shotIndex].mAcceleration;
     mShots[shotIndex].mAngle += mShots[shotIndex].mAngleStep;
-    if (mShots[shotIndex].mVelocityY >= 0x8000) {
-        mShots[shotIndex].mVelocityY = 0x8000;
+    if (mShots[shotIndex].mVelocityY >= MULTI_THROWN_SHOT_MAX_VELOCITY_Y) {
+        mShots[shotIndex].mVelocityY = MULTI_THROWN_SHOT_MAX_VELOCITY_Y;
     }
     s32 column = mShots[shotIndex].mPosX >> 12;
     u8 playerIndex = mShots[shotIndex].mPlayerIndex;
@@ -695,8 +695,8 @@ void MultiCatcherScene::AdvanceFlightThenEnterFall(s32 shotIndex) {
         mShots[shotIndex].mPosY += MUL_FIXED12_ROUNDED(data_02080304[tableIndex], mShots[shotIndex].mSpeed);
         mShots[shotIndex].mAcceleration += 16;
         mShots[shotIndex].mSpeed -= mShots[shotIndex].mAcceleration;
-        if (mShots[shotIndex].mAcceleration >= 0x600) {
-            mShots[shotIndex].mAcceleration = 0x600;
+        if (mShots[shotIndex].mAcceleration >= MULTI_THROWN_SHOT_MAX_ACCELERATION) {
+            mShots[shotIndex].mAcceleration = MULTI_THROWN_SHOT_MAX_ACCELERATION;
         }
         if (mShots[shotIndex].mSpeed < 0) {
             mShots[shotIndex].mState = MULTI_THROWN_SHOT_STATE_FALL_UNTIL_GROUND;
@@ -766,16 +766,16 @@ void MultiCatcherScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
         column = mShots[shotIndex].mPosX >> 12;
         row = mShots[shotIndex].mPosY >> 12;
         if ((s32) column >= 248) {
-            mShots[shotIndex].mPosX = 0xf8000;
+            mShots[shotIndex].mPosX = MULTI_THROWN_SHOT_DRAG_MAX_POS_X;
         }
         if ((s32) column <= 8) {
-            mShots[shotIndex].mPosX = 0x8000;
+            mShots[shotIndex].mPosX = MULTI_THROWN_SHOT_DRAG_MIN_POS_X;
         }
         if (row >= 184) {
-            mShots[shotIndex].mPosY = 0xb8000;
+            mShots[shotIndex].mPosY = MULTI_THROWN_SHOT_DRAG_MAX_POS_Y;
         }
         if (row <= 8) {
-            mShots[shotIndex].mPosY = 0x8000;
+            mShots[shotIndex].mPosY = MULTI_THROWN_SHOT_DRAG_MIN_POS_Y;
         }
         s32 deltaColumn;
         s32 deltaRow;
@@ -810,8 +810,8 @@ void MultiCatcherScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
             mShots[shotIndex].mSpeed = ComputeSquareRoot(squaredDistance) << 8;
             mShots[shotIndex].mSpeed += mShots[shotIndex].mSpeed >> 3;
             mShots[shotIndex].mSpeed += 0x1800;
-            if (mShots[shotIndex].mSpeed >= 0x9400) {
-                mShots[shotIndex].mSpeed = 0x9400;
+            if (mShots[shotIndex].mSpeed >= MULTI_THROWN_SHOT_MAX_LAUNCH_SPEED) {
+                mShots[shotIndex].mSpeed = MULTI_THROWN_SHOT_MAX_LAUNCH_SPEED;
             }
             mNextShotTimerByPlayer[playerIndex] = mShots[shotIndex].mSpeed >> 11;
             mNextShotTimerByPlayer[playerIndex] += mNextShotTimerByPlayer[playerIndex] >> 1;
@@ -830,8 +830,8 @@ void MultiCatcherScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
                 StartSound2(NCS_SE_MGM_PCH_BALL1);
             }
         } else {
-            mShots[shotIndex].mPosX = 0x80000;
-            mShots[shotIndex].mPosY = 0x28000;
+            mShots[shotIndex].mPosX = MULTI_THROWN_SHOT_WAIT_POS_X;
+            mShots[shotIndex].mPosY = MULTI_THROWN_SHOT_WAIT_POS_Y;
             mShots[shotIndex].mState = MULTI_THROWN_SHOT_STATE_UNTIL_GRABBED_THEN_ENTER_DRAG;
         }
     }
@@ -905,7 +905,7 @@ void MultiCatcherScene::StartLanding(s32 shotIndex) {
     mShots[shotIndex].mVelocityX = 0;
     mShots[shotIndex].mCounter = 0;
     mShots[shotIndex].mSequenceIndex = 0;
-    mShots[shotIndex].mPosY = 0xa8000;
+    mShots[shotIndex].mPosY = MULTI_THROWN_SHOT_GROUND_POS_Y;
     StartSoundWithPanFromFixedX(NCS_SE_MGM_BALL_GRND, mShots[shotIndex].mPosX);
 }
 

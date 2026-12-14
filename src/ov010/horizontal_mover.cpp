@@ -244,7 +244,7 @@ s32 HorizontalMover::TryInitOnCreate() {
                            (BoundsContactFn) HorizontalMover::ResolveSideContact, 0, 0xff, 0);
     mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_STORE_PENDING_SHIFT;
     if ((initWord & 0x100000) != 0) {
-        mBounds.mOptionFlags = mBounds.mOptionFlags | 0x80;
+        mBounds.mOptionFlags = mBounds.mOptionFlags | BOUNDS_OPTION_FLAG_ADD_TOP_CONTACT_BIT;
     }
     mBounds.AddToList();
     s32 distance = (initWord & 0xf00) >> 8;

@@ -2307,7 +2307,7 @@ u32 CountFirstLowBitsAndCombineFlags(void) {
         worldSetCount = 0;
         u8 entryCount = nodeCount;
         for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
-            if ((entry->mBits & 1) != 0) {
+            if ((entry->mBits & WORLD_MAP_NODE_BIT_HAS_COURSE_BITS) != 0) {
                 for (s32 i = 0; i < 3; i++) {
                     if ((u8) ((u8) (1 << i) & gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][entryIndex]) != 0) {
                         worldSetCount++;
@@ -2379,7 +2379,7 @@ u32 CountFirstHighBitsAndCombineFlags(void) {
         entryCount = gWorldMapTables[worldIndex].mNodeCount;
         entry = gWorldMapTables[worldIndex].mNodes;
         for (u8 entryIndex = 0; entryIndex < entryCount; entryIndex++) {
-            if ((entry->mBits & 1) != 0) {
+            if ((entry->mBits & WORLD_MAP_NODE_BIT_HAS_COURSE_BITS) != 0) {
                 bit0Count++;
                 if ((u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
                     bit0HighSetCount++;

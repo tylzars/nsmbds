@@ -2125,10 +2125,10 @@ void MultiBallScene::RefreshCamerasAndModelMatrices() {
     s32 cameraDepth = FX_Div(0xc0000, data_02080304[0x80]);
     SetCameraTargetXyz(gFirstCamera, 0, -0x60000, 0);
     SetCameraPosXyz(gFirstCamera, 0, 0, cameraDepth);
-    gFirstCamera->mFovAngle = 0x200;
+    gFirstCamera->mFovAngle = MULTI_BALL_SCENE_CAMERA_FOV_ANGLE;
     SetCameraTargetXyz(gSecondCamera, 0, 0xb0000, 0);
     SetCameraPosXyz(gSecondCamera, 0, 0, cameraDepth);
-    gSecondCamera->mFovAngle = 0x200;
+    gSecondCamera->mFovAngle = MULTI_BALL_SCENE_CAMERA_FOV_ANGLE;
     for (s32 i = 0; i < 4; i++) {
         if (mPlayers[i] != NULL) {
             mPlayers[i]->RefreshModelMatrix();

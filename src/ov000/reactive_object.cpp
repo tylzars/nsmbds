@@ -839,7 +839,7 @@ void ReactiveObject::EnterState4AndClearContactHandler() {
     if (mBehaviorState != 0) {
         return;
     }
-    mBehaviorState = 4;
+    mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_FLIP_CARRIED;
     ClearContactHandler();
 }
 
@@ -1289,7 +1289,7 @@ s32 ReactiveObject::AdvanceOnExecute() {
         AdvanceDefeatedFlightState();
     } else if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_SOUND_STARTED_FLIGHT) {
         AdvanceSoundStartedFlightState();
-    } else if (mBehaviorState == 4) {
+    } else if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_FLIP_CARRIED) {
         ((ReactiveObjectView *) this)->func_v25();
     } else if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
         AdvanceBeingCarriedState();
@@ -4280,7 +4280,7 @@ BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *ownCollider, Collider *
             return TRUE;
         }
     }
-    if ((pView->mUnk_77c & 0x10) && (u16) (ownCollider->mParams.mSecondCategoryMask & 0x20)) {
+    if ((pView->mUnk_77c & 0x10) && (u16) (ownCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_SLIP)) {
         if (TryRequestMovingPlayer(otherObject)) {
             return TRUE;
         }

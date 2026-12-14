@@ -115,7 +115,7 @@ u32 TileContact::FindTopContacts(u32 requestFlags, s32 xShift) {
             }
         } else {
             contactFlags = 0x1000;
-            if ((u8) (bounds->mOptionFlags & 0x80)) {
+            if ((u8) (bounds->mOptionFlags & BOUNDS_OPTION_FLAG_ADD_TOP_CONTACT_BIT)) {
                 contactFlags |= 0x40;
             }
             if ((requestFlags & 0x2002000) == 0x2002000 && (boundsValue & 0x1c0000)) {
