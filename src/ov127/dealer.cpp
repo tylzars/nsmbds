@@ -25,74 +25,9 @@
 #include "code_01ffc968.h"
 #include "code_02055adc.h"
 
-const Vec3 gFacingPoint = {0, 0x8000, 0x100000};
-const s16 gLightPatternFrameCounts[8] = {0x78, 0x1e, 0x1e, 0x78, 0x1e, 0x1e, 0xb4, 0x78};
-const char gBoardMaterialName[20] = "mat_board";
-const char gLightMaterialName[20] = "mat_light";
-const char gSlotMaterialName[20] = "mat_slot";
-const char gDrawBoardMaterialName[20] = "mat_board";
-const char gDrawLightMaterialName[20] = "mat_light";
-const char gDrawSlotMaterialName[20] = "mat_slot";
-const MtxFx43 gIdentityMatrix = {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}, {0, 0, 0}}}};
-Vec3 gPath3Points[3] = {{-0x27000, 0, -0x11000}, {0xc000, 0, -0x11000}, {0x27000, 0, -0x11000}};
-Vec3 gPath2Points[3] = {{0x27000, 0, -0x11000}, {0xc000, 0, -0x11000}, {-0x27000, 0, -0x11000}};
-Vec3 gPath0Points[4] = {{0x27000, 0, -0x34000}, {0xc000, 0, -0x34000}, {-0x4000, 0, -0x11000}, {-0x27000, 0, -0x11000}};
-Vec3 gPath1Points[4] = {{-0x27000, 0, -0x11000}, {-0x4000, 0, -0x11000}, {0xc000, 0, -0x34000}, {0x27000, 0, -0x34000}};
-WalkPath gPaths[4] = {{4, gPath0Points}, {4, gPath1Points}, {3, gPath2Points}, {3, gPath3Points}};
+static inline BOOL IsNopHandlerWithWaitAnimation(Dealer *dealer);
 
-static inline void ApproachAngleByDivisorNoMin(s32 maxStep, s32 divisor, s32 target, s16 *angle) {
-    ApproachTargetAngleByDivisorNoMin(angle, target, divisor, maxStep);
-}
-
-static inline BOOL IsHandlerNotDealCycles(Dealer *dealer);
-
-inline PathModelFn PathModel::GetAdvanceAlongPathFromStartNextPath() {
-    return &PathModel::AdvanceAlongPath;
-}
-
-inline DealerFn Dealer::GetAdvanceFailFromStartFail() {
-    return &Dealer::AdvanceFail;
-}
-
-inline PathModelFn PathModel::GetAdvanceAlongPathFromAdvanceTimerThenStartPath() {
-    return &PathModel::AdvanceAlongPath;
-}
-
-inline DealerFn Dealer::GetAdvanceShuffleThenDealFromStartShuffleThenDeal() {
-    return &Dealer::AdvanceShuffleThenDeal;
-}
-
-static inline BOOL HasDealerNopHandler(Dealer *dealer) {
-    return dealer->mHandlerFunc == &Dealer::NopHandler;
-}
-
-inline PathModelFn PathModel::GetAdvanceTimerThenStartPathFromStartPause() {
-    return &PathModel::AdvanceTimerThenStartPath;
-}
-
-static inline BOOL IsHandlerNotDealCycles(Dealer *dealer) {
-    return dealer->mHandlerFunc != &Dealer::AdvanceDealCycles;
-}
-
-inline DealerFn Dealer::GetAdvanceDealCyclesFromStartDealCycles() {
-    return &Dealer::AdvanceDealCycles;
-}
-
-inline DealerFn Dealer::GetNopHandlerFromEnterReadyState() {
-    return &Dealer::NopHandler;
-}
-
-inline DealerFn Dealer::GetAdvanceWinFromStartWin() {
-    return &Dealer::AdvanceWin;
-}
-
-inline DealerFn Dealer::GetAdvanceDealSequenceFromStartDeal() {
-    return &Dealer::AdvanceDealSequence;
-}
-
-static inline BOOL IsDealSequenceOrNotDealCycles(Dealer *dealer) {
-    return dealer->mHandlerFunc == &Dealer::AdvanceDealSequence || !IsHandlerNotDealCycles(dealer);
-}
+static inline void ApproachAngleByDivisorNoMin(s32 maxStep, s32 divisor, s32 target, s16 *angle);
 
 static inline void ApproachBodyAngleUnlessOnPath(PathModel *pathModel, s16 facingAngle, s16 angleDifference) {
     s32 bodyTargetAngle;
@@ -101,17 +36,20 @@ static inline void ApproachBodyAngleUnlessOnPath(PathModel *pathModel, s16 facin
         ApproachAngleByDivisorNoMin(0x200, 8, bodyTargetAngle, &pathModel->mRotation.mAngleY);
     }
 }
-
-static inline BOOL IsNopHandlerWithWaitAnimation(Dealer *dealer) {
-    BOOL isReadyInPose = FALSE;
-    BOOL hasHandler = dealer->mHandlerFunc != &Dealer::NopHandler;
-    if (hasHandler == 0) {
-        if (dealer->mCharacterModel.mAnimationResource == GetFileEntryByIndex(dealer->mLuigiDWaitFile.mData, 0)) {
-            isReadyInPose = TRUE;
-        }
-    }
-    return isReadyInPose;
+static inline BOOL HasDealerNopHandler(Dealer *dealer) {
+    return dealer->mHandlerFunc == &Dealer::NopHandler;
 }
+const char gLightMaterialName[20] = "mat_light";
+
+static inline void ApproachAngleByDivisorNoMin(s32 maxStep, s32 divisor, s32 target, s16 *angle) {
+    ApproachTargetAngleByDivisorNoMin(angle, target, divisor, maxStep);
+}
+
+static inline BOOL IsHandlerNotDealCycles(Dealer *dealer);
+
+const char gSlotMaterialName[20] = "mat_slot";
+
+Vec3 gPath0Points[4] = {{0x27000, 0, -0x34000}, {0xc000, 0, -0x34000}, {-0x4000, 0, -0x11000}, {-0x27000, 0, -0x11000}};
 
 Dealer::Dealer()
     : mMode(DEALER_MODE_DEAL_END), mShuffleStartCount(0), mUnk_2ea(0),
@@ -224,6 +162,8 @@ BOOL Dealer::LoadModelsAndStart() {
     return TRUE;
 }
 
+const s16 gLightPatternFrameCounts[8] = {0x78, 0x1e, 0x1e, 0x78, 0x1e, 0x1e, 0xb4, 0x78};
+
 void Dealer::AdvanceHandlerLightsAndPathModel() {
     if (mHandlerFunc) {
         (this->*mHandlerFunc)();
@@ -301,14 +241,22 @@ void Dealer::EnterReadyState() {
     } else {
         mCharacterModel.StartAnimationBlend(mLuigiDWaitFile.mData, 0, 0, 0, 0x800, 0);
     }
-    mHandlerFunc = GetNopHandlerFromEnterReadyState();
+    mHandlerFunc = &Dealer::NopHandler;
 }
 
 void Dealer::NopHandler() {}
 
+const char gDrawBoardMaterialName[20] = "mat_board";
+
 BOOL Dealer::IsReady() {
     return HasDealerNopHandler(this);
 }
+
+const Vec3 gFacingPoint = {0, 0x8000, 0x100000};
+
+const MtxFx43 gIdentityMatrix = {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}, {0, 0, 0}}}};
+
+const char gDrawLightMaterialName[20] = "mat_light";
 
 BOOL Dealer::IsReadyInWaitFilePose() {
     return IsNopHandlerWithWaitAnimation(this);
@@ -329,7 +277,7 @@ void Dealer::StartShuffleThenDeal(s32 a, s16 dealCycles, s16 *dealtCountPtr) {
     mDealCyclesRemaining = dealCycles;
     mDealtCountPtr = dealtCountPtr;
     mCharacterModel.StartAnimationBlend(mLuigiDShuffleStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
-    mHandlerFunc = GetAdvanceShuffleThenDealFromStartShuffleThenDeal();
+    mHandlerFunc = &Dealer::AdvanceShuffleThenDeal;
 }
 
 void Dealer::AdvanceShuffleThenDeal() {
@@ -369,7 +317,7 @@ void Dealer::StartDeal(s16 dealCycles, s16 *dealtCountPtr) {
     } else {
         mCharacterModel.StartAnimationBlend(mLuigiDDealStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
     }
-    mHandlerFunc = GetAdvanceDealSequenceFromStartDeal();
+    mHandlerFunc = &Dealer::AdvanceDealSequence;
 }
 
 void Dealer::AdvanceDealSequence() {
@@ -432,7 +380,11 @@ void Dealer::StartDealCycles(s16 dealCycles, s16 *dealtCountPtr) {
     mDealCyclesRemaining = dealCycles;
     mDealtCountPtr = dealtCountPtr;
     mCharacterModel.StartAnimationBlend(mLuigiDDealFile.mData, 0, 8, 0, 0x800, 0);
-    mHandlerFunc = GetAdvanceDealCyclesFromStartDealCycles();
+    mHandlerFunc = &Dealer::AdvanceDealCycles;
+}
+
+static inline BOOL IsDealSequenceOrNotDealCycles(Dealer *dealer) {
+    return dealer->mHandlerFunc == &Dealer::AdvanceDealSequence || !IsHandlerNotDealCycles(dealer);
 }
 
 void Dealer::AdvanceDealCycles() {
@@ -479,6 +431,17 @@ void Dealer::AdvanceDealCycles() {
     }
 }
 
+static inline BOOL IsNopHandlerWithWaitAnimation(Dealer *dealer) {
+    BOOL isReadyInPose = FALSE;
+    BOOL hasHandler = dealer->mHandlerFunc != &Dealer::NopHandler;
+    if (hasHandler == 0) {
+        if (dealer->mCharacterModel.mAnimationResource == GetFileEntryByIndex(dealer->mLuigiDWaitFile.mData, 0)) {
+            isReadyInPose = TRUE;
+        }
+    }
+    return isReadyInPose;
+}
+
 BOOL Dealer::IsDealing() {
     return IsDealSequenceOrNotDealCycles(this);
 }
@@ -490,7 +453,7 @@ void Dealer::StartFail() {
         StartSound2(NCS_SE_MGM_L_LOSE);
         mCharacterModel.StartAnimationBlend(mLuigiDLoseFile.mData, 0, 0, 0x40000000, 0x800, 0);
     }
-    mHandlerFunc = GetAdvanceFailFromStartFail();
+    mHandlerFunc = &Dealer::AdvanceFail;
 }
 
 void Dealer::AdvanceFail() {
@@ -510,7 +473,7 @@ void Dealer::StartWin() {
     StartSound2(NCS_SE_MGM_L_CLAP);
     mCharacterModel.StartAnimationBlend(mLuigiDWinStartFile.mData, 0, 0, 0x40000000, 0x800, 0);
     mCyclesRemaining = 5;
-    mHandlerFunc = GetAdvanceWinFromStartWin();
+    mHandlerFunc = &Dealer::AdvanceWin;
 }
 
 void Dealer::AdvanceWin() {
@@ -534,6 +497,8 @@ void Dealer::AdvanceWin() {
         EnterReadyState();
     }
 }
+
+Vec3 gPath3Points[3] = {{-0x27000, 0, -0x11000}, {0xc000, 0, -0x11000}, {0x27000, 0, -0x11000}};
 
 void Dealer::SetIdentityMatrices() {
     MtxFx43 identityCopy = gIdentityMatrix;
@@ -559,6 +524,8 @@ PathModel::PathModel()
     mTiltAngle = 0;
     mIsFacingPoint = 0;
 }
+
+Vec3 gPath2Points[3] = {{0x27000, 0, -0x11000}, {0xc000, 0, -0x11000}, {-0x27000, 0, -0x11000}};
 
 PathModel::~PathModel() {
     ReleaseFileReference(&mKinoDModelFile);
@@ -611,6 +578,8 @@ void PathModel::LoadModelsAndStart() {
     StartNextPath();
 }
 
+WalkPath gPaths[4] = {{4, gPath0Points}, {4, gPath1Points}, {3, gPath2Points}, {3, gPath3Points}};
+
 void PathModel::AdvanceHandlerAndFacing() {
     s16 facingAngle;
     s16 angleDifference;
@@ -643,11 +612,17 @@ void PathModel::DrawShadow() {
     mShadow.DrawTwiceWithPolyAttr(&mModel.mDrawMatrix, 0x3c000, 0x14000, 0x3c000, 12);
 }
 
+const char gBoardMaterialName[20] = "mat_board";
+
 void PathModel::RefreshModelMatrix() {
     mModel.NopBeforeMatrixRefresh();
     WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
     ConcatRotationMatrixY(&gScratchMatrix, mRotation.mAngleY);
     mModel.mDrawMatrix = gScratchMatrix;
+}
+
+static inline BOOL IsHandlerNotDealCycles(Dealer *dealer) {
+    return dealer->mHandlerFunc != &Dealer::AdvanceDealCycles;
 }
 
 void PathModel::StartNextPath() {
@@ -683,7 +658,7 @@ void PathModel::StartNextPath() {
         target.z = nextPoint->z;
         mTargetAngle = ComputeAngleToPointXZ(&mPos, &target);
     }
-    mHandlerFunc = GetAdvanceAlongPathFromStartNextPath();
+    mHandlerFunc = &PathModel::AdvanceAlongPath;
 }
 
 void PathModel::AdvanceAlongPath() {
@@ -738,7 +713,7 @@ void PathModel::StartPause() {
     mModel.StartAnimationBlend(mKinoWaitFile.mData, 0, 8, 0, 0x800, 0);
     mTimer = 120;
     mIsFacingPoint = 1;
-    mHandlerFunc = GetAdvanceTimerThenStartPathFromStartPause();
+    mHandlerFunc = &PathModel::AdvanceTimerThenStartPath;
 }
 
 void PathModel::AdvanceTimerThenStartPath() {
@@ -748,14 +723,18 @@ void PathModel::AdvanceTimerThenStartPath() {
     mModel.StartAnimationBlend(mKinoWalkFile.mData, 0, 0, 0, 0x800, 0);
     mTimer = (AdvanceRandomAndSetCallerShifted() * 600 >> 12) + 600;
     mIsFacingPoint = 0;
-    mHandlerFunc = GetAdvanceAlongPathFromAdvanceTimerThenStartPath();
+    mHandlerFunc = &PathModel::AdvanceAlongPath;
 }
+
+const char gDrawSlotMaterialName[20] = "mat_slot";
 
 Camera::Camera() {
     mCamUp.x = 0;
     mCamUp.y = 0x1000;
     mCamUp.z = 0;
 }
+
+Vec3 gPath1Points[4] = {{-0x27000, 0, -0x11000}, {-0x4000, 0, -0x11000}, {0xc000, 0, -0x34000}, {0x27000, 0, -0x34000}};
 
 void Camera::RefreshMatrices() {
     Vector upDirection(mCamUp);

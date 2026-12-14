@@ -123,14 +123,6 @@ public:
     BOOL TryStartBump();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(ChildBlockFn *newFuncEntry);
-    static ChildBlockFn AdvanceUntilParentFlagFunc();
-    static ChildBlockFn AdvanceMarkOnBumpFunc();
-    static ChildBlockFn AdvanceBumpUpFunc();
-    static ChildBlockFn AdvanceHopAndSignalFunc();
-    static ChildBlockFn AdvanceCycleUntilBumpFunc();
-    static ChildBlockFn AdvanceNoContactsFunc();
-    static ChildBlockFn AdvanceBumpDownFunc();
-    static ChildBlockFn AdvanceOnParentFlagsFunc();
 
     /* 41c */ ChildBlockParent *mParent;
     /* 420 */ Bounds mBounds;

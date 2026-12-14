@@ -74,12 +74,6 @@ public:
     void EnterRoundState();
     void AdvanceDealThenCountdown();
     void ResetTimersAndEnterDealState();
-    MultiPieceSceneFn GetAdvanceDealThenCountdownFunc();
-    MultiPieceSceneFn GetAdvanceTimerThenShowResultFunc();
-    MultiPieceSceneFn GetAdvanceSecondsAndPiecesFunc();
-    MultiPieceSceneFn GetAdvanceClearingPiecesFunc();
-    MultiPieceSceneFn GetNopHandlerFunc();
-    MultiPieceSceneFn GetEnterClearingWhenNoneFlyingOrBusyFunc();
 
     /* 97c */ MultiPieceSceneFn mHandlerFunc;
     /* 984 */ Dealer mDealer;

@@ -56,9 +56,6 @@ public:
     void AdvanceHandlerAndFacing();
     void LoadModelsAndStart();
     void ApplyJointTilt(NNSG3dRS *renderState);
-    PathModelFn GetAdvanceAlongPathFromStartNextPath();
-    PathModelFn GetAdvanceAlongPathFromAdvanceTimerThenStartPath();
-    PathModelFn GetAdvanceTimerThenStartPathFromStartPause();
 
     /* 00 */ ModelFile mKinoDModelFile;
     /* 08 */ ModelFile mShadowCylinderModelFile;

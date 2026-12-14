@@ -67,14 +67,14 @@ __sinit_child_block.cpp kind:function(arm,size=0x110) addr:0x0218f274 local
 @4000 kind:data(any) addr:0x0218f3d8 local
 @3998 kind:data(any) addr:0x0218f3e0 local
 gKindRecord134 kind:data(any) addr:0x0218f3e8
-@3970 kind:data(any) addr:0x0218f510 local
-@3964 kind:data(any) addr:0x0218f518 local
-@3934 kind:data(any) addr:0x0218f520 local
-@3958 kind:data(any) addr:0x0218f528 local
-@3952 kind:data(any) addr:0x0218f530 local
-@3946 kind:data(any) addr:0x0218f538 local
-@3940 kind:data(any) addr:0x0218f540 local
-@3928 kind:data(any) addr:0x0218f548 local
+@3439 kind:data(any) addr:0x0218f510 local
+@3477 kind:data(any) addr:0x0218f518 local
+@3449 kind:data(any) addr:0x0218f520 local
+@3554 kind:data(any) addr:0x0218f528 local
+@3447 kind:data(any) addr:0x0218f530 local
+@3445 kind:data(any) addr:0x0218f538 local
+@3443 kind:data(any) addr:0x0218f540 local
+@3441 kind:data(any) addr:0x0218f548 local
 gChildBlockRecord kind:data(any) addr:0x0218f550
 _ZTV10ChildBlock kind:data(word[69]) addr:0x0218f55c
 _ZTV12BumpingBlock kind:data(word[69]) addr:0x0218f670 local

@@ -21,49 +21,12 @@
 #include "ov000/course_scene.h"
 #include "ov000/tile_map_view_ov000.h"
 
-ProcessKindRecord gLavaSurfaceRecord = {{CreateLavaSurface, 0x117, 0x136}, LoadLavaSurfaceFiles};
+// Not read. The data order of this file needs this object here; what it held is not known.
+static const s32 sUnreadPair[2] = {1, 2};
 ProcessKindRecord gPoisonSurfaceRecord = {{CreatePoisonSurface, 0x119, 0x137}, LoadPoisonSurfaceFiles};
-ProcessKindRecord gQuadSurfaceRecord = {{CreateQuadSurface, 0x118, 0x134}, LoadQuadSurfaceFiles};
-ProcessKindRecord gWaterSurfaceRecord = {{CreateSurface, 0x116, 0x135}, LoadWaterSurfaceFiles};
-
-extern "C" const WaveSegmentSigns gWaveSegmentSigns[6] = {{1, 1}, {-1, -1}, {1, -1}, {-1, 1}, {1, 1}, {-1, -1}};
-
-inline SurfaceFn Surface::DrawIfSetAndNotBelowBoundFromTryInitPoisonFunc() {
-    return &Surface::DrawIfSetAndNotBelowBound;
-}
-
-inline SurfaceFn Surface::AdvanceMoveClampedToViewFunc() {
-    return &Surface::AdvanceMoveClampedToView;
-}
-
-inline SurfaceFn Surface::RefreshHoldFrameCountsFunc() {
-    return &Surface::RefreshHoldFrameCounts;
-}
-
-inline SurfaceFn Surface::DrawIfSetAndNotBelowBoundFromTryInitWaterFunc() {
-    return &Surface::DrawIfSetAndNotBelowBound;
-}
-
-SurfaceStateEntry gStateEntries[3] = {{0, Surface::AdvanceMoveByFlagsFunc(), 0},
-                                      {0, Surface::AdvanceMoveClampedToViewFunc(), 0},
-                                      {Surface::RefreshHoldFrameCountsFunc(), Surface::AdvanceWaveFunc(), 0}};
+ProcessKindRecord gLavaSurfaceRecord = {{CreateLavaSurface, 0x117, 0x136}, LoadLavaSurfaceFiles};
 SurfaceWaves gSurfaceWaves;
-
-inline SurfaceFn Surface::DrawIfSetAndNotBelowBoundFromTryInitLavaFunc() {
-    return &Surface::DrawIfSetAndNotBelowBound;
-}
-
-inline SurfaceFn Surface::AdvanceWaveFunc() {
-    return &Surface::AdvanceWave;
-}
-
-inline SurfaceFn Surface::AdvanceMoveByFlagsFunc() {
-    return &Surface::AdvanceMoveByFlags;
-}
-
-inline SurfaceFn Surface::DrawQuadIfInRangeFunc() {
-    return &Surface::DrawQuadIfInRange;
-}
+ProcessKindRecord gQuadSurfaceRecord = {{CreateQuadSurface, 0x118, 0x134}, LoadQuadSurfaceFiles};
 
 static inline void func_ov054_02165cb8_inline2(s16 lowHalf, s16 highHalf) {
     reg_G3_TEXCOORD = (u16) lowHalf | highHalf << 16;
@@ -74,6 +37,12 @@ static inline void func_ov054_02165cb8_inline(s32 x, s32 y, s32 z) {
     reg_G3_MTX_TRANS = y;
     reg_G3_MTX_TRANS = z;
 }
+
+SurfaceStateEntry gStateEntries[3] = {{0, &Surface::AdvanceMoveByFlags, 0},
+                                      {0, &Surface::AdvanceMoveClampedToView, 0},
+                                      {&Surface::RefreshHoldFrameCounts, &Surface::AdvanceWave, 0}};
+
+extern "C" const WaveSegmentSigns gWaveSegmentSigns[6] = {{1, 1}, {-1, -1}, {1, -1}, {-1, 1}, {1, 1}, {-1, -1}};
 
 Process *CreateSurface(void) {
     return new Surface;
@@ -325,7 +294,7 @@ BOOL Surface::TryInitWater() {
     }
     mAlpha = (u16) ((parameter >> 16) & 0xff);
     gSurfaceAlpha = mAlpha;
-    SetDrawFunc(Surface::DrawIfSetAndNotBelowBoundFromTryInitWaterFunc());
+    SetDrawFunc(&Surface::DrawIfSetAndNotBelowBound);
     AdvanceNormalState();
     UpdateHorizontalPos();
     RequestEndIfOutOfBounds(2);
@@ -351,7 +320,7 @@ BOOL Surface::TryInitLava() {
     gPrevSurfaceHeights[gCurrentSlot] = mPos.y - mSurfaceDrop;
     gSurfaceInitValueBySlot[(s8) currentSlot] = 2;
     mAlpha = 0x1f;
-    SetDrawFunc(Surface::DrawIfSetAndNotBelowBoundFromTryInitLavaFunc());
+    SetDrawFunc(&Surface::DrawIfSetAndNotBelowBound);
     AdvanceNormalState();
     UpdateHorizontalPos();
     RequestEndIfOutOfBounds(2);
@@ -375,7 +344,7 @@ BOOL Surface::TryInitPoison() {
     gPrevSurfaceHeights[gCurrentSlot] = mPos.y - mSurfaceDrop;
     gSurfaceInitValueBySlot[(s8) currentSlot] = 4;
     mAlpha = 0x18;
-    SetDrawFunc(Surface::DrawIfSetAndNotBelowBoundFromTryInitPoisonFunc());
+    SetDrawFunc(&Surface::DrawIfSetAndNotBelowBound);
     AdvanceNormalState();
     UpdateHorizontalPos();
     RequestEndIfOutOfBounds(2);
@@ -394,7 +363,7 @@ BOOL Surface::TryInitQuad() {
     mHasSurfaceLevel = 0;
     gSurfaceInitValueBySlot[(s8) currentSlot] = 3;
     mAlpha = 0x1f;
-    SetDrawFunc(Surface::DrawQuadIfInRangeFunc());
+    SetDrawFunc(&Surface::DrawQuadIfInRange);
     AdvanceNormalState();
     UpdateHorizontalPos();
     RequestEndIfOutOfBounds(2);
@@ -439,6 +408,8 @@ void Surface::AdvanceMoveClampedToView() {
     }
     mOffsetY = mOffsetY + mSpeedPerCall;
 }
+
+ProcessKindRecord gWaterSurfaceRecord = {{CreateSurface, 0x116, 0x135}, LoadWaterSurfaceFiles};
 
 void Surface::AdvanceMoveByFlags() {
     if (mUnk_47a == 0) {

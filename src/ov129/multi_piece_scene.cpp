@@ -32,25 +32,56 @@
 #include "main/minigames_text_screen.h"
 #include "ov127/matrix_entry.h"
 
-inline MultiPieceSceneFn MultiPieceScene::GetAdvanceDealThenCountdownFunc() {
-    return &MultiPieceScene::AdvanceDealThenCountdown;
-}
+void *gMultiPieceImages[38] = {gImageEntryLists.mFirstFrameEntries,
+                               gImageEntryLists.mSecondFrameEntries,
+                               gImageEntryLists.mThirdFrameEntries,
+                               gImageEntryLists.mUnk_2c,
+                               gImageEntryLists.mUnk_30,
+                               gImageEntryLists.mUnk_34,
+                               gImageEntryLists.mUnk_38,
+                               gImageEntryLists.mUnk_0c,
+                               gImageEntryLists.mUnk_10,
+                               gImageEntryLists.mUnk_14,
+                               gImageEntryLists.mUnk_18,
+                               gImageEntryLists.mUnk_24,
+                               gImageEntryLists.mUnk_28,
+                               gImageEntryLists.mUnk_1c,
+                               gImageEntryLists.mUnk_20,
+                               gImageEntryLists.mUnk_3c,
+                               gImageEntryLists.mUnk_40,
+                               gImageEntryLists.mUnk_44,
+                               gImageEntryLists.mUnk_48,
+                               gImageEntryLists.mOpponentFirstFrameEntries,
+                               gImageEntryLists.mOpponentSecondFrameEntries,
+                               gImageEntryLists.mOpponentThirdFrameEntries,
+                               gImageEntryLists.mUnk_88,
+                               gImageEntryLists.mUnk_8c,
+                               gImageEntryLists.mUnk_90,
+                               gImageEntryLists.mUnk_94,
+                               gImageEntryLists.mUnk_68,
+                               gImageEntryLists.mUnk_6c,
+                               gImageEntryLists.mUnk_70,
+                               gImageEntryLists.mUnk_74,
+                               gImageEntryLists.mUnk_80,
+                               gImageEntryLists.mUnk_84,
+                               gImageEntryLists.mUnk_78,
+                               gImageEntryLists.mUnk_7c,
+                               gImageEntryLists.mUnk_98,
+                               gImageEntryLists.mUnk_9c,
+                               gImageEntryLists.mUnk_a0,
+                               gImageEntryLists.mUnk_a4};
+s32 gMultiPiecesPerKind;
+u16 gMultiPieceImageIndices[46] = {0, 0,   0,   0, 0, 0, 1,    2,   4, 3, 0, 1,    2,    6,   5, 0,
+                                   1, 2,   8,   7, 0, 1, 2,    0xa, 9, 0, 1, 2,    0xc,  0xb, 0, 1,
+                                   2, 0xe, 0xd, 0, 1, 2, 0x10, 0xf, 0, 1, 2, 0x12, 0x11, 0};
+
+// Not read. The data order of this file needs this object here; what it held is not known.
+static const s32 sUnreadPair[2] = {1, 2};
+s32 gMultiKindCount;
+
+s32 gMultiPieceSceneArchiveSlotList[4] = {0x12, 0xe, 0xd, 0x2f};
 
 KindTableRecord gKindRecord383 = {{CreateMultiPieceScene, 0x17f, 0x17f}, 2, 6, gMultiPieceSceneArchiveSlotList};
-
-inline MultiPieceSceneFn MultiPieceScene::GetAdvanceTimerThenShowResultFunc() {
-    return &MultiPieceScene::AdvanceTimerThenShowResult;
-}
-
-inline MultiPieceSceneFn MultiPieceScene::GetAdvanceSecondsAndPiecesFunc() {
-    return &MultiPieceScene::AdvanceSecondsAndPieces;
-}
-
-inline MultiPieceSceneFn MultiPieceScene::GetAdvanceClearingPiecesFunc() {
-    return &MultiPieceScene::AdvanceClearingPieces;
-}
-
-s32 gMultiKindCount;
 
 MultiPiece::MultiPiece() : mPrevPiece(NULL), mNextPiece(NULL) {}
 
@@ -116,7 +147,7 @@ void MultiPieceScene::ResetTimersAndEnterDealState() {
     mTimer = 30;
     mCountPos.mX = 458752;
     mCountPos.mY = -196608;
-    mHandlerFunc = GetAdvanceDealThenCountdownFunc();
+    mHandlerFunc = &MultiPieceScene::AdvanceDealThenCountdown;
 }
 
 void MultiPieceScene::AdvanceDealThenCountdown() {
@@ -160,57 +191,9 @@ void MultiPieceScene::AdvanceDealThenCountdown() {
     }
 }
 
-u16 gMultiPieceImageIndices[46] = {0, 0,   0,   0, 0, 0, 1,    2,   4, 3, 0, 1,    2,    6,   5, 0,
-                                   1, 2,   8,   7, 0, 1, 2,    0xa, 9, 0, 1, 2,    0xc,  0xb, 0, 1,
-                                   2, 0xe, 0xd, 0, 1, 2, 0x10, 0xf, 0, 1, 2, 0x12, 0x11, 0};
-
-inline MultiPieceSceneFn MultiPieceScene::GetNopHandlerFunc() {
-    return &MultiPieceScene::NopHandler;
-}
-
-void *gMultiPieceImages[38] = {gImageEntryLists.mFirstFrameEntries,
-                               gImageEntryLists.mSecondFrameEntries,
-                               gImageEntryLists.mThirdFrameEntries,
-                               gImageEntryLists.mUnk_2c,
-                               gImageEntryLists.mUnk_30,
-                               gImageEntryLists.mUnk_34,
-                               gImageEntryLists.mUnk_38,
-                               gImageEntryLists.mUnk_0c,
-                               gImageEntryLists.mUnk_10,
-                               gImageEntryLists.mUnk_14,
-                               gImageEntryLists.mUnk_18,
-                               gImageEntryLists.mUnk_24,
-                               gImageEntryLists.mUnk_28,
-                               gImageEntryLists.mUnk_1c,
-                               gImageEntryLists.mUnk_20,
-                               gImageEntryLists.mUnk_3c,
-                               gImageEntryLists.mUnk_40,
-                               gImageEntryLists.mUnk_44,
-                               gImageEntryLists.mUnk_48,
-                               gImageEntryLists.mOpponentFirstFrameEntries,
-                               gImageEntryLists.mOpponentSecondFrameEntries,
-                               gImageEntryLists.mOpponentThirdFrameEntries,
-                               gImageEntryLists.mUnk_88,
-                               gImageEntryLists.mUnk_8c,
-                               gImageEntryLists.mUnk_90,
-                               gImageEntryLists.mUnk_94,
-                               gImageEntryLists.mUnk_68,
-                               gImageEntryLists.mUnk_6c,
-                               gImageEntryLists.mUnk_70,
-                               gImageEntryLists.mUnk_74,
-                               gImageEntryLists.mUnk_80,
-                               gImageEntryLists.mUnk_84,
-                               gImageEntryLists.mUnk_78,
-                               gImageEntryLists.mUnk_7c,
-                               gImageEntryLists.mUnk_98,
-                               gImageEntryLists.mUnk_9c,
-                               gImageEntryLists.mUnk_a0,
-                               gImageEntryLists.mUnk_a4};
-s32 gMultiPieceSceneArchiveSlotList[4] = {0x12, 0xe, 0xd, 0x2f};
-
 void MultiPieceScene::EnterRoundState() {
     mDealProgress = 0;
-    mHandlerFunc = GetAdvanceSecondsAndPiecesFunc();
+    mHandlerFunc = &MultiPieceScene::AdvanceSecondsAndPieces;
 }
 
 void MultiPieceScene::AdvanceSecondsAndPieces() {
@@ -299,7 +282,7 @@ void MultiPieceScene::EndRound() {
     mPlayerPieces[0].mIsEnded = 1;
     mPlayerPieces[1].mIsEnded = 1;
     SetLowMusicTargetBigStepFlagOn();
-    mHandlerFunc = GetEnterClearingWhenNoneFlyingOrBusyFunc();
+    mHandlerFunc = &MultiPieceScene::EnterClearingWhenNoneFlyingOrBusy;
 }
 
 void MultiPieceScene::EnterClearingWhenNoneFlyingOrBusy() {
@@ -320,7 +303,7 @@ void MultiPieceScene::EnterClearingWhenNoneFlyingOrBusy() {
 
 void MultiPieceScene::EnterClearingState() {
     mTimer = 4;
-    mHandlerFunc = GetAdvanceClearingPiecesFunc();
+    mHandlerFunc = &MultiPieceScene::AdvanceClearingPieces;
 }
 
 void MultiPieceScene::AdvanceClearingPieces() {
@@ -348,7 +331,7 @@ void MultiPieceScene::AdvanceClearingPieces() {
 
 void MultiPieceScene::EnterResultState() {
     mTimer = 60;
-    mHandlerFunc = GetAdvanceTimerThenShowResultFunc();
+    mHandlerFunc = &MultiPieceScene::AdvanceTimerThenShowResult;
 }
 
 void MultiPieceScene::AdvanceTimerThenShowResult() {
@@ -377,14 +360,8 @@ void MultiPieceScene::AdvanceTimerThenShowResult() {
     EnterNopState();
 }
 
-s32 gMultiPiecesPerKind;
-
-inline MultiPieceSceneFn MultiPieceScene::GetEnterClearingWhenNoneFlyingOrBusyFunc() {
-    return &MultiPieceScene::EnterClearingWhenNoneFlyingOrBusy;
-}
-
 void MultiPieceScene::EnterNopState() {
-    mHandlerFunc = GetNopHandlerFunc();
+    mHandlerFunc = &MultiPieceScene::NopHandler;
 }
 
 void MultiPieceScene::NopHandler() {}
@@ -1098,4 +1075,3 @@ BOOL PlayerPieces::RemoveLastVisiblePieceUnlessEmpty() {
 }
 
 MultiPiece::~MultiPiece() {}
-

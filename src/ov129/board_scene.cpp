@@ -20,12 +20,11 @@
 #include "ov129/live_scene.h"
 #include "ov129/code_020b9e04_ov129.h"
 
-inline BoardSceneFn BoardScene::GetStartQueueAdvanceFromAdvanceElimination() {
-    return &BoardScene::StartQueueAdvance;
-}
-
+s32 gBoardSceneArchiveSlots[2] = {0x28, 0x2f};
 KindTableRecord gBoardSceneRecord = {{CreateBoardScene, 0x17c, 0x17c}, 2, 0x1d, gBoardSceneArchiveSlots};
 
+// Not read. The data order of this file needs this object here; what it held is not known.
+static const s16 sUnreadPair[2] = {1, 2};
 BoardCell::BoardCell() {}
 
 Process *CreateBoardScene(void) {
@@ -405,114 +404,8 @@ BOOL BoardScene::TryContinueVBlankWrite() {
     return TRUE;
 }
 
-inline BoardSceneFn BoardScene::GetStartPlacementFunc() {
-    return &BoardScene::StartPlacement;
-}
-
-inline BoardSceneFn BoardScene::GetAdvanceUntilCellTimersEndFunc() {
-    return &BoardScene::AdvanceUntilCellTimersEnd;
-}
-
-inline BoardSceneFn BoardScene::GetAdvanceUntilPlayerCycleEndsFunc() {
-    return &BoardScene::AdvanceUntilPlayerCycleEnds;
-}
-
-inline BoardSceneFn BoardScene::GetEnterQueueSlideInStateFunc() {
-    return &BoardScene::EnterQueueSlideInState;
-}
-
-inline BoardSceneFn BoardScene::GetAdvanceQueueSlideInFunc() {
-    return &BoardScene::AdvanceQueueSlideIn;
-}
-
-inline BoardSceneFn BoardScene::GetEnterNextPlayerRelayStateFunc() {
-    return &BoardScene::EnterNextPlayerRelayState;
-}
-
-inline BoardSceneFn BoardScene::GetEnterNextPlayerStateFunc() {
-    return &BoardScene::EnterNextPlayerState;
-}
-
-inline BoardSceneFn BoardScene::GetStartNextPlayerFromEnterNextPlayerState() {
-    return &BoardScene::StartNextPlayer;
-}
-
-inline BoardSceneFn BoardScene::GetAdvanceQueueThenNextPlayerFunc() {
-    return &BoardScene::AdvanceQueueThenNextPlayer;
-}
-
-inline BoardSceneFn BoardScene::GetStartNextPlayerFromAdvanceQueueThenNextPlayer() {
-    return &BoardScene::StartNextPlayer;
-}
-
-inline BoardSceneFn BoardScene::GetAdvanceNextPlayerTimerFunc() {
-    return &BoardScene::AdvanceNextPlayerTimer;
-}
-
-inline BoardSceneFn BoardScene::GetStartFinalRankMessageFunc() {
-    return &BoardScene::StartFinalRankMessage;
-}
-
-inline BoardSceneFn BoardScene::GetStartSortPiecesFunc() {
-    return &BoardScene::StartSortPieces;
-}
-
-inline BoardSceneFn BoardScene::GetNopHandlerFunc() {
-    return &BoardScene::NopHandler;
-}
-
-inline BoardSceneFn BoardScene::GetStartQueueAdvanceForPlayerWithoutPlacement() {
-    return &BoardScene::StartQueueAdvance;
-}
-
-inline BoardSceneFn BoardScene::GetEnterUntilPlayerCycleEndsStateFunc() {
-    return &BoardScene::EnterUntilPlayerCycleEndsState;
-}
-
-inline BoardSceneFn BoardScene::GetAdvancePlacementFunc() {
-    return &BoardScene::AdvancePlacement;
-}
-
-inline BoardSceneFn BoardScene::GetStartEliminationFunc() {
-    return &BoardScene::StartElimination;
-}
-
-inline BoardSceneFn BoardScene::GetStartQueueAdvanceWhenNoneEliminated() {
-    return &BoardScene::StartQueueAdvance;
-}
-
-inline BoardSceneFn BoardScene::GetAdvanceEliminationFunc() {
-    return &BoardScene::AdvanceElimination;
-}
-
-inline BoardSceneFn BoardScene::GetStartNonHighestPieceImagesFunc() {
-    return &BoardScene::StartNonHighestPieceImages;
-}
-
-s32 gBoardSceneArchiveSlots[2] = {0x28, 0x2f};
-
-inline BoardSceneFn BoardScene::GetStartEndWhenAllPlayersPassed() {
-    return &BoardScene::StartEnd;
-}
-
-inline BoardSceneFn BoardScene::GetAdvanceSortThenBlinkHighestFunc() {
-    return &BoardScene::AdvanceSortThenBlinkHighest;
-}
-
-inline BoardSceneFn BoardScene::GetStartEndWhenBoardFull() {
-    return &BoardScene::StartEnd;
-}
-
-inline BoardSceneFn BoardScene::GetStartEndWhenAtMostOnePlayerWithPieces() {
-    return &BoardScene::StartEnd;
-}
-
-inline BoardSceneFn BoardScene::GetAdvanceEndTimerThenRankFunc() {
-    return &BoardScene::AdvanceEndTimerThenRank;
-}
-
 void BoardScene::ResetForStartCode(s32 startCode) {
-    mHandlerFunc = GetEnterUntilPlayerCycleEndsStateFunc();
+    mHandlerFunc = &BoardScene::EnterUntilPlayerCycleEndsState;
     mEntriesAndCounters.ClearBlinkValuesAndOffset();
     switch (gPresentParticipantCount) {
         case 2:
@@ -975,18 +868,18 @@ void AddToPieceCounter(s32 kind, s32 amount) {
 }
 
 void BoardScene::EnterUntilPlayerCycleEndsState() {
-    mHandlerFunc = GetAdvanceUntilPlayerCycleEndsFunc();
+    mHandlerFunc = &BoardScene::AdvanceUntilPlayerCycleEnds;
 }
 
 void BoardScene::AdvanceUntilPlayerCycleEnds() {
     BOOL isCycleDone = mPlayerCycle.mTimer < 0;
     if (isCycleDone) {
-        mHandlerFunc = GetEnterQueueSlideInStateFunc();
+        mHandlerFunc = &BoardScene::EnterQueueSlideInState;
     }
 }
 
 void BoardScene::EnterQueueSlideInState() {
-    mHandlerFunc = GetAdvanceQueueSlideInFunc();
+    mHandlerFunc = &BoardScene::AdvanceQueueSlideIn;
 }
 
 void BoardScene::AdvanceQueueSlideIn() {
@@ -996,20 +889,20 @@ void BoardScene::AdvanceQueueSlideIn() {
         return;
     }
     mQueueOffsetX = 0;
-    mHandlerFunc = GetEnterNextPlayerRelayStateFunc();
+    mHandlerFunc = &BoardScene::EnterNextPlayerRelayState;
 }
 
 void BoardScene::EnterNextPlayerRelayState() {
-    mHandlerFunc = GetEnterNextPlayerStateFunc();
+    mHandlerFunc = &BoardScene::EnterNextPlayerState;
 }
 
 void BoardScene::EnterNextPlayerState() {
-    mHandlerFunc = GetStartNextPlayerFromEnterNextPlayerState();
+    mHandlerFunc = &BoardScene::StartNextPlayer;
 }
 
 void BoardScene::StartQueueAdvance() {
     mPlacementFrames = 0;
-    mHandlerFunc = GetAdvanceQueueThenNextPlayerFunc();
+    mHandlerFunc = &BoardScene::AdvanceQueueThenNextPlayer;
 }
 
 void BoardScene::AdvanceQueueThenNextPlayer() {
@@ -1024,7 +917,7 @@ void BoardScene::AdvanceQueueThenNextPlayer() {
         return;
     }
     RemoveButtonsOfKind(47);
-    mHandlerFunc = GetStartNextPlayerFromAdvanceQueueThenNextPlayer();
+    mHandlerFunc = &BoardScene::StartNextPlayer;
 }
 
 void BoardScene::StartNextPlayer() {
@@ -1051,7 +944,7 @@ void BoardScene::StartNextPlayer() {
         mBannerTimer = 0;
         StartSound2(NCS_SE_VS_REV_BLACKBOMB);
     }
-    mHandlerFunc = GetAdvanceNextPlayerTimerFunc();
+    mHandlerFunc = &BoardScene::AdvanceNextPlayerTimer;
 }
 
 void BoardScene::AdvanceNextPlayerTimer() {
@@ -1062,28 +955,28 @@ void BoardScene::AdvanceNextPlayerTimer() {
         return;
     }
     if (IsBoardFull()) {
-        mHandlerFunc = GetStartEndWhenBoardFull();
+        mHandlerFunc = &BoardScene::StartEnd;
         return;
     }
     if (IsAtMostOnePlayerWithPieces()) {
-        mHandlerFunc = GetStartEndWhenAtMostOnePlayerWithPieces();
+        mHandlerFunc = &BoardScene::StartEnd;
         return;
     }
     if (mConsecutivePassCount >= gPresentParticipantCount) {
-        mHandlerFunc = GetStartEndWhenAllPlayersPassed();
+        mHandlerFunc = &BoardScene::StartEnd;
         return;
     }
     if (IsPlayerWithoutPlacement(mCurrentPlayer)) {
         StartPassTimerAndImage();
-        mHandlerFunc = GetStartQueueAdvanceForPlayerWithoutPlacement();
+        mHandlerFunc = &BoardScene::StartQueueAdvance;
     } else {
-        mHandlerFunc = GetStartPlacementFunc();
+        mHandlerFunc = &BoardScene::StartPlacement;
     }
 }
 
 void BoardScene::StartPlacement() {
     mPlacementFrames = 0;
-    mHandlerFunc = GetAdvancePlacementFunc();
+    mHandlerFunc = &BoardScene::AdvancePlacement;
 }
 
 void BoardScene::AdvancePlacement() {
@@ -1165,16 +1058,16 @@ void BoardScene::AdvancePlacement() {
             }
 
             if (isAnyEliminated != FALSE) {
-                mHandlerFunc = GetStartEliminationFunc();
+                mHandlerFunc = &BoardScene::StartElimination;
             } else {
-                mHandlerFunc = GetStartQueueAdvanceWhenNoneEliminated();
+                mHandlerFunc = &BoardScene::StartQueueAdvance;
             }
         }
     }
 }
 
 void BoardScene::StartElimination() {
-    mHandlerFunc = GetAdvanceEliminationFunc();
+    mHandlerFunc = &BoardScene::AdvanceElimination;
     mEliminationTimer = 288;
     mEliminationVelocityY = 0x4000;
     mEliminatedRowPosY = 208;
@@ -1266,7 +1159,7 @@ void BoardScene::AdvanceElimination() {
         for (s32 i = 0; i < gPresentParticipantCount; i++) {
             mIsEliminatedByPlayer[i] = 0;
         }
-        mHandlerFunc = GetStartQueueAdvanceFromAdvanceElimination();
+        mHandlerFunc = &BoardScene::StartQueueAdvance;
     }
     if (hasLanded != FALSE) {
         StartSound2(NCS_SE_VS_REV_PIECE_LAND);
@@ -1277,7 +1170,7 @@ void BoardScene::StartEnd() {
     RemoveButtonsOfKind(47);
     mPlacementFrames = 0;
     SetLowMusicTargetBigStepFlagOn();
-    mHandlerFunc = GetAdvanceUntilCellTimersEndFunc();
+    mHandlerFunc = &BoardScene::AdvanceUntilCellTimersEnd;
 }
 
 void BoardScene::AdvanceUntilCellTimersEnd() {
@@ -1288,7 +1181,7 @@ void BoardScene::AdvanceUntilCellTimersEnd() {
             }
         }
     }
-    mHandlerFunc = GetStartSortPiecesFunc();
+    mHandlerFunc = &BoardScene::StartSortPieces;
 }
 
 void BoardScene::StartSortPieces() {
@@ -1328,7 +1221,7 @@ void BoardScene::StartSortPieces() {
         }
     }
     StartSound2(NCS_SE_VS_REV_LINEUP);
-    mHandlerFunc = GetAdvanceSortThenBlinkHighestFunc();
+    mHandlerFunc = &BoardScene::AdvanceSortThenBlinkHighest;
 }
 void BoardScene::AdvanceSortThenBlinkHighest() {
     for (s32 i = 0; i < 11; i++) {
@@ -1351,7 +1244,7 @@ void BoardScene::AdvanceSortThenBlinkHighest() {
     } else if (mBlinkTimer > 0) {
         mBlinkTimer--;
     } else {
-        mHandlerFunc = GetStartNonHighestPieceImagesFunc();
+        mHandlerFunc = &BoardScene::StartNonHighestPieceImages;
     }
 }
 
@@ -1377,19 +1270,19 @@ void BoardScene::StartNonHighestPieceImages() {
         StartSound2(NCS_SE_VS_REV_EXPLOSION);
     }
     mEndTimer = 90;
-    mHandlerFunc = GetAdvanceEndTimerThenRankFunc();
+    mHandlerFunc = &BoardScene::AdvanceEndTimerThenRank;
 }
 
 void BoardScene::AdvanceEndTimerThenRank() {
     if (mEndTimer > 0) {
         mEndTimer--;
     } else {
-        mHandlerFunc = GetStartFinalRankMessageFunc();
+        mHandlerFunc = &BoardScene::StartFinalRankMessage;
     }
 }
 
 void BoardScene::StartFinalRankMessage() {
-    mHandlerFunc = GetNopHandlerFunc();
+    mHandlerFunc = &BoardScene::NopHandler;
     u16 ownIndex = GetOwnParticipantIndex();
     SetKindLayer(1);
     if (mEntriesAndCounters.DoCounterValuesMatch() == 1) {
@@ -1408,4 +1301,3 @@ void BoardScene::StartFinalRankMessage() {
 void BoardScene::NopHandler() {}
 
 BoardCell::~BoardCell() {}
-
