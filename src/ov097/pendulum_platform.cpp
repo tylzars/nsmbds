@@ -1,5 +1,5 @@
 #include "ov097/pendulum_platform.h"
-#include "ov097/w_bou_drawer.h"
+#include "ov097/height_bump_surface.h"
 #include "code_01ff9010.h"
 #include "code_02061d7c.h"
 #include "registers.h"

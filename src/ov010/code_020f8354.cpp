@@ -6,7 +6,7 @@
 #include "ov000/code_020bbbdc.h"
 #include "ov010/code_020d9fe4.h"
 #include "ov010/code_020dc99c.h"
-#include "ov010/code_020f51f0.h"
+#include "ov010/tiled_part_quad_bar.h"
 #include "ov010/code_020f8464.h"
 #include "ov010/code_02108bec.h"
 #include "registers.h"

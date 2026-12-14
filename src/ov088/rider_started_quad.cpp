@@ -17,7 +17,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "ov010/code_02108bec.h"
 #include "main/code_020119e8.h"
-#include "ov010/code_020f51f0.h"
+#include "ov010/tiled_part_quad_bar.h"
 #include "main/code_02005eb0.h"
 #include "main/smoothed_value.h"
 #include "ov012/code_02130e10.h"

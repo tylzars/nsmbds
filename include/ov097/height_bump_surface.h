@@ -9,3 +9,5 @@ class Process;
 Process *CreateHeightBumpSurface(void);
 
 extern ProcessKindRecord gHeightBumpSurfaceRecord;
+
+void LoadWBouNsbtx(void);

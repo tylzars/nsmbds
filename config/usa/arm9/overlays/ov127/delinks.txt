@@ -88,13 +88,8 @@ src/ov127/code_020a4f6c_ov127.cpp:
 // provisional: file name and boundaries
 src/ov127/code_020a5390_ov127.cpp:
     complete
-    .text       start:0x020a5390 end:0x020a6bd0
+    .text       start:0x020a5390 end:0x020a6ce0
     .bss        start:0x020b88e4 end:0x020b8920
-
-// provisional: file name and boundaries
-src/ov127/code_020a6bd0_ov127.cpp:
-    complete
-    .text       start:0x020a6bd0 end:0x020a6ce0
 
 // provisional: file name and boundaries
 src/ov127/touch_button_particle_entry_lists.cpp:

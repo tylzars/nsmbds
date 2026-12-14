@@ -1,4 +1,4 @@
-#include "ov010/code_020f51f0.h"
+#include "ov010/tiled_part_quad_bar.h"
 #include "main/code_020119e8.h"
 #include "ov010/code_02108bec.h"
 #include "autoload_3/data_02085b10.h"

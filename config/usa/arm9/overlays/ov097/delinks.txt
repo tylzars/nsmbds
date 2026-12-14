@@ -30,14 +30,9 @@ src/ov097/three_part_height_band.cpp:
 // provisional: file name and boundaries
 src/ov097/height_bump_surface.cpp:
     complete
-    .text       start:0x02186c40 end:0x02187620
+    .text       start:0x02186c40 end:0x02187828
     .rodata     start:0x021886d8 end:0x021886e4
     .data       start:0x02188968 end:0x02188a90
-
-// provisional: file name and boundaries
-src/ov097/w_bou_drawer.cpp:
-    complete
-    .text       start:0x02187620 end:0x02187828
 
 // provisional: file name and boundaries
 src/ov097/pendulum_platform.cpp:

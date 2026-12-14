@@ -1,7 +1,7 @@
 #include "ov010/quad_grid.h"
 #include "autoload_3/data_02085b10.h"
 #include "main/code_02025a44.h"
-#include "ov010/code_020f51f0.h"
+#include "ov010/tiled_part_quad_bar.h"
 #include "autoload_2/code_02045760.h"
 #include "main/code_02009560.h"
 #include "ov000/code_020adc74.h"

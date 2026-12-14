@@ -2251,56 +2251,56 @@ _ZTV13RiderPlatform kind:data(word[69]) addr:0x02126d10
 gWavePlatformRecord kind:data(any) addr:0x02126e2c
 _ZTV12WavePlatform kind:data(word[69]) addr:0x02126e38
 @2968 kind:data(word[2]) addr:0x02126f4c local
-@4185 kind:data(any) addr:0x02126f54 local
-@4177 kind:data(any) addr:0x02126f5c local
-@4169 kind:data(any) addr:0x02126f64 local
-@4163 kind:data(any) addr:0x02126f6c local
-@4155 kind:data(any) addr:0x02126f74 local
-@4147 kind:data(any) addr:0x02126f7c local
-@4141 kind:data(any) addr:0x02126f84 local
-@4133 kind:data(any) addr:0x02126f8c local
-@4125 kind:data(any) addr:0x02126f94 local
-@4119 kind:data(any) addr:0x02126f9c local
-@4113 kind:data(any) addr:0x02126fa4 local
-@4107 kind:data(any) addr:0x02126fac local
-@4101 kind:data(any) addr:0x02126fb4 local
-@4095 kind:data(any) addr:0x02126fbc local
-@4089 kind:data(any) addr:0x02126fc4 local
-@4083 kind:data(any) addr:0x02126fcc local
-@4077 kind:data(any) addr:0x02126fd4 local
-@4071 kind:data(any) addr:0x02126fdc local
-@4065 kind:data(any) addr:0x02126fe4 local
-@4059 kind:data(any) addr:0x02126fec local
-@4053 kind:data(any) addr:0x02126ff4 local
-@4047 kind:data(any) addr:0x02126ffc local
-@4041 kind:data(any) addr:0x02127004 local
-@4035 kind:data(any) addr:0x0212700c local
-@4193 kind:data(word[2]) addr:0x02127014 local
+@4188 kind:data(any) addr:0x02126f54 local
+@4180 kind:data(any) addr:0x02126f5c local
+@4172 kind:data(any) addr:0x02126f64 local
+@4166 kind:data(any) addr:0x02126f6c local
+@4158 kind:data(any) addr:0x02126f74 local
+@4150 kind:data(any) addr:0x02126f7c local
+@4144 kind:data(any) addr:0x02126f84 local
+@4136 kind:data(any) addr:0x02126f8c local
+@4128 kind:data(any) addr:0x02126f94 local
+@4122 kind:data(any) addr:0x02126f9c local
+@4116 kind:data(any) addr:0x02126fa4 local
+@4110 kind:data(any) addr:0x02126fac local
+@4104 kind:data(any) addr:0x02126fb4 local
+@4098 kind:data(any) addr:0x02126fbc local
+@4092 kind:data(any) addr:0x02126fc4 local
+@4086 kind:data(any) addr:0x02126fcc local
+@4080 kind:data(any) addr:0x02126fd4 local
+@4074 kind:data(any) addr:0x02126fdc local
+@4068 kind:data(any) addr:0x02126fe4 local
+@4062 kind:data(any) addr:0x02126fec local
+@4056 kind:data(any) addr:0x02126ff4 local
+@4050 kind:data(any) addr:0x02126ffc local
+@4044 kind:data(any) addr:0x02127004 local
+@4038 kind:data(any) addr:0x0212700c local
+@4196 kind:data(word[2]) addr:0x02127014 local
 _ZTV8QuadGrid kind:data(word[4]) addr:0x0212701c
-@2774 kind:data(any) addr:0x0212702c local
-@2785 kind:data(any) addr:0x02127034 local
-@2796 kind:data(any) addr:0x0212703c local
-@2745 kind:data(any) addr:0x02127044 local
+@3014 kind:data(any) addr:0x0212702c local
+@3025 kind:data(any) addr:0x02127034 local
+@3036 kind:data(any) addr:0x0212703c local
+@2985 kind:data(any) addr:0x02127044 local
 gKindRecord211 kind:data(any) addr:0x0212704c
 gPartQuadBarFirstPartKinds kind:data(any) addr:0x02127058
 gPartQuadBarLastPartKinds kind:data(any) addr:0x0212708c
 _ZTV16TiledPartQuadBar kind:data(word[69]) addr:0x021270c0
 @3483 kind:data(any) addr:0x021271d4 local
 gHiddenBlockRecord kind:data(word[3]) addr:0x021271dc
-@3977 kind:data(any) addr:0x021272fc local
-@3967 kind:data(any) addr:0x02127304 local
-@3982 kind:data(any) addr:0x0212730c local
-@3972 kind:data(any) addr:0x02127314 local
+@3980 kind:data(any) addr:0x021272fc local
+@3970 kind:data(any) addr:0x02127304 local
+@3985 kind:data(any) addr:0x0212730c local
+@3975 kind:data(any) addr:0x02127314 local
 _ZTV12SegmentChain kind:data(word[69]) addr:0x0212731c
-@3366 kind:data(any) addr:0x02127430 local
-@3373 kind:data(any) addr:0x02127438 local
-@3387 kind:data(any) addr:0x02127440 local
-@3401 kind:data(any) addr:0x02127448 local
-@3394 kind:data(any) addr:0x02127450 local
-@3359 kind:data(any) addr:0x02127458 local
-@3352 kind:data(any) addr:0x02127460 local
-@3345 kind:data(any) addr:0x02127468 local
-@3380 kind:data(any) addr:0x02127470 local
+@3369 kind:data(any) addr:0x02127430 local
+@3376 kind:data(any) addr:0x02127438 local
+@3390 kind:data(any) addr:0x02127440 local
+@3404 kind:data(any) addr:0x02127448 local
+@3397 kind:data(any) addr:0x02127450 local
+@3362 kind:data(any) addr:0x02127458 local
+@3355 kind:data(any) addr:0x02127460 local
+@3348 kind:data(any) addr:0x02127468 local
+@3383 kind:data(any) addr:0x02127470 local
 gCarryingSegmentChainRecord kind:data(word[3]) addr:0x02127478
 _ZTV20CarryingSegmentChain kind:data(word[69]) addr:0x02127484
 gShakeDirections kind:data(any) addr:0x02127598
@@ -2791,9 +2791,9 @@ gModelProjectileCollider kind:bss addr:0x0212a704
 gModelProjectileContact kind:bss(size=0xb8) addr:0x0212a7b4
 gTextureParamTable kind:bss(size=0x470) addr:0x0212a86c
 gDefaultCurrentFunc kind:bss(size=0x8) addr:0x0212acdc
-@3581 kind:bss addr:0x0212ace4 local
+@3584 kind:bss addr:0x0212ace4 local
 gDrawScale kind:bss(size=0x10) addr:0x0212acf0
-@3338 kind:bss addr:0x0212ad00 local
+@3341 kind:bss addr:0x0212ad00 local
 gZeroTextureOffset kind:bss(size=0xc) addr:0x0212ad0c
 gSlotShakeOffsetsX kind:bss(size=0x8) addr:0x0212ad18
 gSlotShakeOffsetsY kind:bss(size=0x8) addr:0x0212ad20

@@ -4,7 +4,7 @@
 #include "ov000/reactive_object.h"
 #include "ov010/hanging_strip.h"
 #include "ov010/code_020d9fe4.h"
-#include "ov010/code_020f51f0.h"
+#include "ov010/tiled_part_quad_bar.h"
 #include "ov011/slot_player_state.h"
 #include "main/code_02005230.h"
 #include "main/code_02009560.h"

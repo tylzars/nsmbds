@@ -88,7 +88,7 @@ data_ov097_02188844 kind:data(word[67]) addr:0x02188844
 @2503 kind:data(any) addr:0x02188950 local
 @2488 kind:data(any) addr:0x02188958 local
 @2510 kind:data(any) addr:0x02188960 local
-@3283 kind:data(any) addr:0x02188968 local
+@3404 kind:data(any) addr:0x02188968 local
 gHeightBumpSurfaceRecord kind:data(any) addr:0x02188970 ambiguous
 @3491 kind:data(any) addr:0x02188a90 local
 gPendulumPlatformRecord kind:data(any) addr:0x02188a98 ambiguous

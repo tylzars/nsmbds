@@ -37,18 +37,8 @@ src/ov130/code_02124a70_ov130.cpp:
 // provisional: file name and boundaries
 src/ov130/frame_sequence.cpp:
     complete
-    .text       start:0x02125ae8 end:0x02125c28
+    .text       start:0x02125ae8 end:0x02126a38
     .data       start:0x021387b8 end:0x021387c8
-
-// provisional: file name and boundaries
-src/ov130/code_02125c28_ov130.cpp:
-    complete
-    .text       start:0x02125c28 end:0x02126290
-
-// provisional: file name and boundaries
-src/ov130/code_02126290_ov130.cpp:
-    complete
-    .text       start:0x02126290 end:0x02126a38
 
 // provisional: file name and boundaries
 src/ov130/value_table_obj_palette.cpp:

@@ -1,14 +1,371 @@
 #include "ov119/path_wiggler.h"
-#include "ov119/path_wiggler_creation.h"
+#include "ov119/unk_types.h"
+#include "ov000/reactive_object.h"
+#include "autoload_2/code_02045760.h"
+#include "main/code_02009560.h"
+#include "main/code_0200da60.h"
+#include "ov000/code_020b2408.h"
+#include "code_0205a340.h"
+#include "code_02044cc8.h"
+#include "types.h"
+#include "fixed12.h"
+#include "ov000/code_020a3e04.h"
+#include "ov011/slot_player_state.h"
+#include "ov010/code_02108bec.h"
+#include "main/code_0201cd7c.h"
+#include "ov000/tile_contact_find.h"
+#include "main/file_ids.h"
 #include "autoload_2/process_create_delete.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/code_02025a44.h"
-#include "autoload_2/code_02045760.h"
 #include "main/code_02006b64.h"
 #include "main/bounds_outside_view.h"
 #include "ov000/code_020bbbdc.h"
-#include "ov119/unk_types.h"
 #include "code_0204430c.h"
+
+Process *CreatePathWiggler(void) {
+    return new PathWiggler;
+}
+
+BOOL LoadPathWigglerFiles(void) {
+    s32 i;
+    for (i = 0; i < 5; i++) {
+        AcquireHeapFileInActiveSlots(gSegmentModelFileIds[i], 0);
+    }
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_T_HANACHAN_HEAD_NSBCA, 0);
+    AcquireHeapFileInActiveSlots(FILE_ENEMY_T_HANACHAN_NSBTP, 0);
+    return TRUE;
+}
+
+BOOL PathWiggler::TryCreateModelsOrLocateTexture() {
+    s32 i;
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_T_HEAD_NSBMD);
+    if (mTHeadNsbmdAndTHanachanHeadNsbca.TryInitModelAndAnm(
+            modelFileData, FindSlotFileData(FILE_ENEMY_T_HANACHAN_HEAD_NSBCA), 0, 0, 0) == 0) {
+        return FALSE;
+    }
+    mTHeadNsbmdAndTHanachanHeadNsbca.StartAnimation(0, 0, 0x800, 0);
+    if (mTHanachanNsbtp.InitAnimationObjectAndCounter(&mTHeadNsbmdAndTHanachanHeadNsbca.mRenderObject,
+                                                      FindSlotFileData(FILE_ENEMY_T_HANACHAN_NSBTP), 0,
+                                                      mTHeadNsbmdAndTHanachanHeadNsbca.mTextureResource) == 0) {
+        return FALSE;
+    }
+    mTHanachanNsbtp.StartAnimation(0, 0x40000000, 0x800, 0);
+    mWaitTimer = 0;
+    for (i = 0; i < 4; i++) {
+        if (mSegmentModels[i].InitModelRenderObject(FindSlotFileData(gSegmentModelFileIds[i + 1]), 0, 0) == 0) {
+            return FALSE;
+        }
+    }
+    return TRUE;
+}
+
+s32 PathWiggler::GetNegatedY(s32 x) {
+    return -mPathFollower.mPoints->mY << 12;
+}
+
+s32 PathWiggler::TryInitOnCreate() {
+    Vector unusedVector;
+    s32 i;
+    if (TryCreateFittedHeap(0xa0, gProcessHeap) == 0) {
+        return FALSE;
+    }
+    mPathFollower.TryStartOnPath(mCreationParam & 0xf, &mPathPos, &mVelocity, &mMoveSpeed, 0, 0);
+    mPos.x = mPathPos.x;
+    mPos.y = mPathPos.y;
+    mPos.z = mPathPos.z;
+    mScale.x = 0x1000;
+    mScale.y = 0x1000;
+    mScale.z = 0x1000;
+    mRotation.mAngleY = gFacingAngleY[0];
+    mWaveKind = 3;
+    mWaveCount = 0;
+    mWaveAnglePerFrame = 0;
+    mSecondTimer = 0;
+    mHistoryIndex = 0;
+    gTileMapView->StoreScrollLimit(((gViewLeft[0] + gViewWidth[0]) << 4) >> 16, 0);
+    if ((u16) (mPathFollower.mPointBits & 0x100)) {
+        mUnk_43e = 1;
+    } else if ((u16) (mPathFollower.mPointBits & 0x200)) {
+        mUnk_43e = 2;
+    } else {
+        mUnk_43e = 0;
+    }
+    for (i = 0; i < 232; i++) {
+        mHeightHistory[i] = 0;
+        mKindHistory[i] = 3;
+    }
+    for (i = 0; i < 29; i++) {
+        mSegmentOutOfBounds[i] = 1;
+        if ((i & 3) != 0) {
+            mSegmentKind[i] = i & 3;
+        } else if (i != 0) {
+            if (i == 28) {
+                mSegmentKind[i] = 4;
+            } else {
+                mSegmentKind[i] = 2;
+            }
+        } else {
+            mSegmentKind[i] = 0;
+        }
+        mSegmentWaveCount[i] = ((AdvanceRandomAndSetCaller() & 0x7fff) * 15) >> 15;
+        if (i != 0) {
+            mSegmentPos[i].x = mSegmentPos[i - 1].x - gSegmentSpacing[mSegmentKind[i - 1]];
+            mSegmentPos[i].y = GetNegatedY(mSegmentPos[i].x);
+            mSegmentPos[i].z = mPos.z;
+        } else {
+            mSegmentPos[i].x = mPos.x;
+            mSegmentPos[i].y = mPos.y;
+            mSegmentPos[i].z = mPos.z;
+            mSegmentPos[i].x += 0x2000;
+        }
+        mPrevSegmentPos[i].x = mSegmentPos[i].x;
+        mPrevSegmentPos[i].y = mSegmentPos[i].y;
+        mPrevSegmentPos[i].z = mSegmentPos[i].z;
+        Vector offsetFromPos = ComputeVectorDifference(mSegmentPos[i], mPos);
+        mSegmentOffset[i].x = offsetFromPos.x;
+        mSegmentOffset[i].y = offsetFromPos.y;
+        mSegmentOffset[i].z = offsetFromPos.z;
+    }
+    mPendingReactions = 1;
+    return TRUE;
+}
+
+BOOL PathWiggler::AdvanceNormalState() {
+    s32 scrollLimitPosX = mSegmentPos[0].x + 0x50000;
+    s32 i;
+    if (scrollLimitPosX < gSlotRectLeftRightFixed[0][1]) {
+        if (scrollLimitPosX > gViewLeft[0] + gViewWidth[0]) {
+            gTileMapView->StoreScrollLimit((scrollLimitPosX << 4) >> 16, 0);
+        }
+    } else {
+        gTileMapView->StoreScrollLimit(0, 0);
+    }
+    if ((u16) (mPathFollower.mFlags & PATH_FOLLOWER_FLAG_STOPPED) == 0 && mSecondTimer == 0) {
+        mWaveCount++;
+        if (mWaveCount > 2) {
+            mWaveCount = 0;
+            if (mUnk_43e == 0) {
+                mWaveKind = 1;
+            } else {
+                mWaveKind = 0;
+            }
+        } else {
+            mWaveKind = 0;
+        }
+        mSecondTimer = gWaveTimerStart[mWaveKind];
+        mWaveAnglePerFrame = gWaveAnglePerFrame[mWaveKind];
+    }
+    if (mPathFollower.AdvanceAlongPath(NULL)) {
+        if ((u16) (mPathFollower.mPointBits & 0x400)) {
+            mUnk_43e = 3;
+        } else {
+            mUnk_43e = 0;
+        }
+    }
+    mPos.x = mPathPos.x;
+    mPos.y = mPathPos.y;
+    mPos.z = mPathPos.z;
+    mWaveAngle += mWaveAnglePerFrame;
+    if (mWaveAngle < 0) {
+        mWaveAngle = 0;
+        mWaveAnglePerFrame = 0;
+    }
+    if (mWaveAngle != 0) {
+        mHeightHistory[mHistoryIndex] =
+            MUL_FIXED12_ROUNDED(gWaveAmplitude[mWaveKind], data_02080304[(mWaveAngle >> 4) * 2]) >> 12;
+        mKindHistory[mHistoryIndex] = mWaveKind;
+    } else {
+        mHeightHistory[mHistoryIndex] = 0;
+        mKindHistory[mHistoryIndex] = 3;
+    }
+    for (i = 0; i < 29; i++) {
+        s16 historyIndexForSegment;
+        LineAttachment *rider;
+        mSegmentWaveCount[i]++;
+        historyIndexForSegment = mHistoryIndex - i * 8;
+        if (historyIndexForSegment < 0) {
+            historyIndexForSegment += 232;
+        }
+        if (i != 0) {
+            mSegmentPos[i].x = mSegmentPos[i - 1].x - gSegmentSpacing[mSegmentKind[i - 1]];
+            mSegmentPos[i].y = GetNegatedY(mSegmentPos[i].x) + (mHeightHistory[historyIndexForSegment] << 12);
+        } else {
+            mSegmentPos[i].x = mPos.x;
+            mSegmentPos[i].y = mPathPos.y + (mHeightHistory[historyIndexForSegment] << 12);
+        }
+        if (mSegmentWaveCount[i] & 0x10) {
+            mSegmentPos[i].y += 0x800;
+        } else {
+            mSegmentPos[i].y -= 0x800;
+        }
+        mPrevSegmentOutOfBounds[i] = mSegmentOutOfBounds[i];
+        mSegmentOutOfBounds[i] = IsSegmentOutOfBounds(i);
+        if (mPrevSegmentOutOfBounds[i] == 0 && mSegmentOutOfBounds[i] != 0) {
+            mSegmentColliders[i].RemoveFromColliderList();
+            mRiderCarryLines[i].RemoveFromList();
+            if (i == 0) {
+                mRiderCarryLines[29].RemoveFromList();
+            }
+        } else if (mPrevSegmentOutOfBounds[i] != 0 && mSegmentOutOfBounds[i] == 0) {
+            mRiderCarryLines[i].SetupFromArgs(this, gSegmentExtent[mSegmentKind[i]], mSegmentOffset[i].x,
+                                              mSegmentOffset[i].y, mSegmentOffset[i].x, mSegmentOffset[i].y, -0x4000, 0,
+                                              0x10000, 1);
+            mRiderCarryLines[i].mTileType = 11;
+            mRiderCarryLines[i].mLineFlags = 17;
+            mRiderCarryLines[i].AddToList();
+            if (i == 0) {
+                mRiderCarryLines[29].SetupFromArgs(this, 0x12000, mSegmentOffset[i].x + 0x2e000,
+                                                   mSegmentOffset[i].y - 0x2000, mSegmentOffset[i].x + 0x2e000,
+                                                   mSegmentOffset[i].y - 0x2000, -0x4000, 0, 0x10000, 1);
+                mRiderCarryLines[29].mTileType = 11;
+                mRiderCarryLines[29].mLineFlags = 17;
+                mRiderCarryLines[29].AddToList();
+            }
+            mSegmentColliders[i].SetupCollider(this, &gSegmentColliderParams, 0);
+            mSegmentColliders[i].AddToColliderList();
+        }
+        {
+            Vector segmentOffsetFromPos = ComputeVectorDifference(mSegmentPos[i], mPos);
+            mSegmentOffset[i].x = segmentOffsetFromPos.x;
+            mSegmentOffset[i].y = segmentOffsetFromPos.y;
+            mSegmentOffset[i].z = segmentOffsetFromPos.z;
+        }
+        if (mSegmentOutOfBounds[i] == 0) {
+            s32 offsetY = mSegmentOffset[i].y;
+            s32 offsetX = mSegmentOffset[i].x;
+            mRiderCarryLines[i].mOffset.mX = offsetX;
+            mRiderCarryLines[i].mOffset.mY = offsetY;
+            for (rider = mRiderCarryLines[i].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+                ReactiveObject *riderOwner = rider->mOwner;
+                if (riderOwner != NULL) {
+                    s32 earlierIndexRaw = historyIndexForSegment - 8;
+                    s32 earlierHistoryIndex = earlierIndexRaw;
+                    u8 waveKindAtSegment = mKindHistory[historyIndexForSegment];
+                    mRiderCarryLines[i].mLineFlags &= ~POINT_LINE_FLAG_Y_NOT_CARRIED;
+                    if (earlierIndexRaw < 0) {
+                        earlierHistoryIndex = earlierIndexRaw + 232;
+                    }
+                    BOOL isGroupOne = riderOwner->mGroup == 1 ? TRUE : FALSE;
+                    if (isGroupOne) {
+                        if (waveKindAtSegment == 2) {
+                            s16 earlierHeight = mHeightHistory[earlierHistoryIndex];
+                            s16 currentHeight = mHeightHistory[historyIndexForSegment];
+                            if (currentHeight > earlierHeight) {
+                                if (currentHeight << 12 > gWaveAmplitude[waveKindAtSegment] >> 1) {
+                                    ((SlotPlayer *) riderOwner)
+                                        ->TryJumpWithSpeedIgnoreJumpKey(
+                                            gPathWigglerJumpSpeedByWaveKind[waveKindAtSegment],
+                                            gNoGravityTimerByWaveKind[waveKindAtSegment], 0, 1, 0);
+                                }
+                            }
+                            mRiderCarryLines[i].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
+                        }
+                    } else {
+                        if (waveKindAtSegment == 2) {
+                            s16 earlierHeight = mHeightHistory[earlierHistoryIndex];
+                            s16 currentHeight = mHeightHistory[historyIndexForSegment];
+                            if (currentHeight > earlierHeight) {
+                                if (currentHeight << 12 > gWaveAmplitude[waveKindAtSegment] >> 1) {
+                                    riderOwner->mVelocity.y = gVelocityYByWaveKind[waveKindAtSegment];
+                                }
+                            }
+                            mRiderCarryLines[i].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
+                        }
+                    }
+                }
+            }
+            mRiderCarryLines[i].RefreshPointsFromOwner();
+            mRiderCarryLines[i].CarryRidersAlongLine();
+            if (i == 0) {
+                s32 extraLineOffsetY = mSegmentOffset[i].y - 0x2000;
+                s32 extraLineOffsetX = mSegmentOffset[i].x + 0x2e000;
+                mRiderCarryLines[29].mOffset.mX = extraLineOffsetX;
+                mRiderCarryLines[29].mOffset.mY = extraLineOffsetY;
+                for (rider = mRiderCarryLines[29].mFirstRider; rider != NULL; rider = rider->mNextObject) {
+                    ReactiveObject *riderOwner = rider->mOwner;
+                    if (riderOwner != NULL) {
+                        s32 earlierIndexRaw = historyIndexForSegment - 8;
+                        s32 earlierHistoryIndex = earlierIndexRaw;
+                        u8 waveKindAtSegment = mKindHistory[historyIndexForSegment];
+                        mRiderCarryLines[29].mLineFlags &= ~POINT_LINE_FLAG_Y_NOT_CARRIED;
+                        if (earlierIndexRaw < 0) {
+                            earlierHistoryIndex = earlierIndexRaw + 232;
+                        }
+                        BOOL isGroupOne = riderOwner->mGroup == 1 ? TRUE : FALSE;
+                        if (isGroupOne) {
+                            if (waveKindAtSegment == 2) {
+                                s16 earlierHeight = mHeightHistory[earlierHistoryIndex];
+                                s16 currentHeight = mHeightHistory[historyIndexForSegment];
+                                if (currentHeight > earlierHeight) {
+                                    if (currentHeight << 12 > gWaveAmplitude[waveKindAtSegment] >> 1) {
+                                        ((SlotPlayer *) riderOwner)
+                                            ->TryJumpWithSpeedIgnoreJumpKey(
+                                                gPathWigglerJumpSpeedByWaveKind[waveKindAtSegment],
+                                                gNoGravityTimerByWaveKind[waveKindAtSegment], 0, 1, 0);
+                                    }
+                                }
+                                mRiderCarryLines[29].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
+                            }
+                        } else {
+                            if (waveKindAtSegment == 2) {
+                                s16 earlierHeight = mHeightHistory[earlierHistoryIndex];
+                                s16 currentHeight = mHeightHistory[historyIndexForSegment];
+                                if (currentHeight > earlierHeight) {
+                                    if (currentHeight << 12 > gWaveAmplitude[waveKindAtSegment] >> 1) {
+                                        riderOwner->mVelocity.y = gVelocityYByWaveKind[waveKindAtSegment];
+                                    }
+                                }
+                                mRiderCarryLines[29].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
+                            }
+                        }
+                    }
+                }
+                mRiderCarryLines[29].RefreshPointsFromOwner();
+                mRiderCarryLines[29].CarryRidersAlongLine();
+            }
+            s32 colliderOffsetY = mSegmentOffset[i].y - gSegmentExtent[mSegmentKind[i]] + 0x8000;
+            s32 colliderOffsetX = mSegmentOffset[i].x;
+            mSegmentColliders[i].mParams.mOffsetX = colliderOffsetX;
+            mSegmentColliders[i].mParams.mOffsetY = colliderOffsetY;
+            s32 segmentExtent = gSegmentExtent[mSegmentKind[i]];
+            mSegmentColliders[i].mParams.mHalfWidth = segmentExtent;
+            mSegmentColliders[i].mParams.mHalfHeight = segmentExtent;
+            mSegmentColliders[i].ResetContactsKeepPrevBits();
+        }
+        mPrevSegmentPos[i].x = mSegmentPos[i].x;
+        mPrevSegmentPos[i].y = mSegmentPos[i].y;
+        mPrevSegmentPos[i].z = mSegmentPos[i].z;
+    }
+    mTHeadNsbmdAndTHanachanHeadNsbca.mFrameIndexCounter.AdvanceFrame();
+    if (mWaitTimer != 0) {
+        mWaitTimer--;
+    } else {
+        mTHanachanNsbtp.AdvanceAnimationFrame();
+        if (mTHanachanNsbtp.mFrameCounter.IsAtEnd()) {
+            mTHanachanNsbtp.SetFrameIndex(0);
+            mWaitTimer = 0x60;
+        }
+    }
+    mHistoryIndex++;
+    if (mHistoryIndex >= 232) {
+        mHistoryIndex -= 232;
+    }
+    return TRUE;
+}
+
+const u8 gWaveTimerStart[4] = {0x30, 0x30, 0x30, 0x30};
+const s8 gNoGravityTimerByWaveKind[4] = {0, 0, 0x10, 0};
+const s16 gVelocityYByWaveKind[4] = {0, 0, 0x5000, 0};
+const s16 gWaveAnglePerFrame[4] = {0x400, 0x480, 0x300, 0};
+const s16 gPathWigglerJumpSpeedByWaveKind[4] = {0, 0, 0x2000, 0};
+const s32 gWaveAmplitude[4] = {0xe000, 0x26000, 0x3e000, 0};
+const u32 gSegmentModelFileIds[5] = {FILE_ENEMY_T_HEAD_NSBMD, FILE_ENEMY_T_BODY01_NSBMD, FILE_ENEMY_T_BODY02_NSBMD,
+                                     FILE_ENEMY_T_BODY03_NSBMD, FILE_ENEMY_T_BODY04_NSBMD};
+const s32 gSegmentSpacing[5] = {0x32000, 0x30000, 0x2e000, 0x2e000, 0x2e000};
+const s32 gSegmentExtent[5] = {0x28000, 0x22000, 0x26000, 0x22000, 0x26000};
+const ColliderParams gSegmentColliderParams = {
+    0, 0x8000, 0x8000, 0x8000, 4, 0, 0x93, 0, 0, (ColliderContactFn) ApplySegmentShiftToObject};
 
 s32 PathWiggler::DrawObject() {
     Vector drawPos;

@@ -5,7 +5,7 @@
 #include "main/second_startup_screen.h"
 #include "main/code_02018fb8.h"
 #include "ov010/unk_types.h"
-#include "ov010/code_020f51f0.h"
+#include "ov010/tiled_part_quad_bar.h"
 #include "main/file_slot.h"
 
 // StopRecord: side offset, end distance, start distance and angle of one line; Lift also steps through them as stops.

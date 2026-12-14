@@ -1,4 +1,4 @@
-#include "ov010/code_020f51f0.h"
+#include "ov010/tiled_part_quad_bar.h"
 #include "main/code_020119e8.h"
 #include "ov010/code_02108bec.h"
 #include "autoload_3/data_02085b10.h"
@@ -10,7 +10,6 @@
 #include "ov010/code_020d9fe4.h"
 #include "ov010/code_020e6320.h"
 #include "ov010/quad_grid.h"
-#include "ov010/tiled_part_quad_bar.h"
 #include "registers.h"
 #include "code_02061d7c.h"
 #include "code_02055adc.h"
