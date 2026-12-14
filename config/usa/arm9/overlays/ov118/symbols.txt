@@ -96,12 +96,12 @@ gAnglePerFrameBySide kind:data(any) addr:0x0218fafc
 gJointOffset kind:data(any) addr:0x0218fb00
 __sinit_w_turntable.cpp kind:function(arm,size=0xe0) addr:0x0218fb0c local
 .p__sinit_w_turntable.cpp kind:data(word) addr:0x0218fbec local
-@3558 kind:data(any) addr:0x0218fc00 local
-@3551 kind:data(any) addr:0x0218fc08 local
-@3586 kind:data(any) addr:0x0218fc10 local
-@3579 kind:data(any) addr:0x0218fc18 local
-@3572 kind:data(any) addr:0x0218fc20 local
-@3565 kind:data(any) addr:0x0218fc28 local
+@3683 kind:data(any) addr:0x0218fc00 local
+@3703 kind:data(any) addr:0x0218fc08 local
+@3710 kind:data(any) addr:0x0218fc10 local
+@3665 kind:data(any) addr:0x0218fc18 local
+@3650 kind:data(any) addr:0x0218fc20 local
+@3621 kind:data(any) addr:0x0218fc28 local
 gFlagEntranceRecord kind:data(any) addr:0x0218fc30
 @2588 kind:data(any) addr:0x0218fd50 local
 @2602 kind:data(any) addr:0x0218fd58 local

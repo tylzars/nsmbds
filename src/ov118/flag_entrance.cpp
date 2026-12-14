@@ -16,29 +16,9 @@
 #include "main/code_020204d0.h"
 #include "code_02044cc8.h"
 
-inline FlagEntranceFn FlagEntrance::EnableFromMaskBit() {
-    return &FlagEntrance::EnableOnSecondStep;
-}
-
-inline FlagEntranceFn FlagEntrance::FirstStepFromInit() {
-    return &FlagEntrance::AdvanceFirstStepOnly;
-}
-
-inline FlagEntranceFn FlagEntrance::FirstStepFromDefault() {
-    return &FlagEntrance::AdvanceFirstStepOnly;
-}
-
-inline FlagEntranceFn FlagEntrance::FirstStepFromEnable() {
-    return &FlagEntrance::AdvanceFirstStepOnly;
-}
-
-inline FlagEntranceFn FlagEntrance::FirstStepFromDisable() {
-    return &FlagEntrance::AdvanceFirstStepOnly;
-}
-
-inline FlagEntranceFn FlagEntrance::DisableFromMaskBit() {
-    return &FlagEntrance::DisableOnSecondStep;
-}
+ProcessKindRecord gFlagEntranceRecord = {{CreateFlagEntrance, 0x107, 0x106}, FlagEntrance::LoadFlagEntranceFiles};
+const ColliderParams gFlagEntranceColliderParams = {0, 0x14000, 0xa000, 0x14000, 4,
+                                                    0, 3,       0xfffe, 0,       ResolveFlagEntranceContact};
 
 static inline BOOL func_ov118_0218cdb4_inline(SlotPlayer *slotPlayer) {
     return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
@@ -101,7 +81,7 @@ BOOL FlagEntrance::SetCurrentFunc(FlagEntranceFn newFunc, s32 argument) {
 
 void FlagEntrance::AdvanceCurrentFuncOrDefault(s32 argument) {
     if (mCurrentFunc == 0) {
-        SetCurrentFunc(FirstStepFromDefault(), 0);
+        SetCurrentFunc(&FlagEntrance::AdvanceFirstStepOnly, 0);
     }
     (this->*mCurrentFunc)(argument);
 }
@@ -124,7 +104,7 @@ BOOL FlagEntrance::EnableOnSecondStep(s32 funcArgument) {
         burstPosition.y = mPos.y + 0x18000;
         burstPosition.z = mPos.z;
         CreateEmitters118To120At(burstPosition);
-        SetCurrentFunc(FirstStepFromEnable(), 0);
+        SetCurrentFunc(&FlagEntrance::AdvanceFirstStepOnly, 0);
         mEnabled = 1;
     }
     return TRUE;
@@ -140,7 +120,7 @@ BOOL FlagEntrance::DisableOnSecondStep(s32 funcArgument) {
         burstPosition.y = mPos.y + 0x18000;
         burstPosition.z = mPos.z;
         CreateEmitters118To120At(burstPosition);
-        SetCurrentFunc(FirstStepFromDisable(), 0);
+        SetCurrentFunc(&FlagEntrance::AdvanceFirstStepOnly, 0);
         mEnabled = 0;
     }
     return TRUE;
@@ -169,7 +149,7 @@ s32 FlagEntrance::TryInitOnCreate() {
         mPrevBitSet = 0;
         mEnabled = 0;
     }
-    SetCurrentFunc(FirstStepFromInit(), 0);
+    SetCurrentFunc(&FlagEntrance::AdvanceFirstStepOnly, 0);
     return TRUE;
 }
 
@@ -189,9 +169,9 @@ BOOL FlagEntrance::UpdateMaskBit() {
     s8 currentBitSet = mBitSet;
     if (currentBitSet != mPrevBitSet) {
         if (currentBitSet == 1 && mEnabled == 0) {
-            SetCurrentFunc(EnableFromMaskBit(), 0);
+            SetCurrentFunc(&FlagEntrance::EnableOnSecondStep, 0);
         } else if (currentBitSet == 0 && mEnabled == 1) {
-            SetCurrentFunc(DisableFromMaskBit(), 0);
+            SetCurrentFunc(&FlagEntrance::DisableOnSecondStep, 0);
         }
     }
     mPrevBitSet = currentBitSet;
@@ -218,7 +198,3 @@ void FlagEntrance::NotifyEndRequested() {}
 s32 FlagEntrance::Release() {
     return TRUE;
 }
-
-const ColliderParams gFlagEntranceColliderParams = {0, 0x14000, 0xa000, 0x14000, 4,
-                                                    0, 3,       0xfffe, 0,       ResolveFlagEntranceContact};
-ProcessKindRecord gFlagEntranceRecord = {{CreateFlagEntrance, 0x107, 0x106}, FlagEntrance::LoadFlagEntranceFiles};

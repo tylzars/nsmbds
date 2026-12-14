@@ -36,12 +36,6 @@ public:
     BOOL AdvanceFirstStepOnly(s32 funcArgument);
     void AdvanceCurrentFuncOrDefault(s32 argument);
     BOOL SetCurrentFunc(FlagEntranceFn newFunc, s32 argument);
-    FlagEntranceFn EnableFromMaskBit();
-    FlagEntranceFn FirstStepFromInit();
-    FlagEntranceFn FirstStepFromDefault();
-    FlagEntranceFn FirstStepFromEnable();
-    FlagEntranceFn FirstStepFromDisable();
-    FlagEntranceFn DisableFromMaskBit();
 
     /* 3f4 */ FlagEntranceFn mCurrentFunc;
     /* 3fc */ s8 mCurrentFuncStep;
