@@ -122,17 +122,6 @@ public:
     void StartArrival();
     void AdvanceFirstPlayerCycle();
     void StartFirstPlayerCycle();
-    MultiPlayerCardSceneFn GetAdvanceArrivalAndStartTokensFromStartArrival();
-    MultiPlayerCardSceneFn GetAdvanceConfirmByPlayerOrderFromAdvancePlayerOrderAndIsDone();
-    MultiPlayerCardSceneFn GetAdvanceOwnOffsetMoveFromStartOwnOffsetMove();
-    MultiPlayerCardSceneFn GetAdvanceStartOwnRevealFromCountRoundAndStartReveal();
-    MultiPlayerCardSceneFn GetAdvanceTimerThenStartWinnerTimerFromStartOwnReveal();
-    MultiPlayerCardSceneFn GetAdvanceTimerThenFlagWinnersFromStartWinnerTimer();
-    MultiPlayerCardSceneFn GetAdvanceFirstPlayerCycleFromStartFirstPlayerCycle();
-    MultiPlayerCardSceneFn GetAdvanceTimerThenStartRankMessageFunc();
-    MultiPlayerCardSceneFn GetNopHandlerFromStartNopHandler();
-    MultiPlayerCardSceneFn GetAdvanceTimerAndTallyPayoutFromStartPayoutTimers();
-    MultiPlayerCardSceneFn GetAdvanceCountersToFinalPositionsFunc();
 
     /* 97c */ MultiPlayerCardSceneFn mHandlerFunc;
     /* 984 */ u8 pad_984[0x8];

@@ -175,9 +175,19 @@ src/ov129/multi_dice_scene.cpp:
 src/ov129/multi_player_card_scene.cpp:
     complete
     .text       start:0x020d917c end:0x020dbc74
-    .rodata     start:0x021155d8 end:0x02115628
+    .rodata     start:0x021155e0 end:0x02115628
     .data       start:0x02119964 end:0x02119ac8
-    .bss        start:0x02121df4 end:0x02121e0c
+    .bss        start:0x02121df8 end:0x02121e0c
+
+// provisional: file name and boundaries
+src/ov129/suit_order_by_suit.cpp:
+    complete
+    .rodata     start:0x021155d8 end:0x021155e0
+
+// provisional: file name and boundaries
+src/ov129/acted_player_count.cpp:
+    complete
+    .bss        start:0x02121df4 end:0x02121df8
 
 // provisional: file name and boundaries
 src/ov129/multi_drop_bin_scene.cpp:

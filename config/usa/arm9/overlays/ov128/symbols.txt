@@ -1902,33 +1902,33 @@ gPatternCells kind:data(any) addr:0x0210039c
 gCellPosXGridSix kind:data(any) addr:0x021003e0
 gCellPosYGridSix kind:data(any) addr:0x02100428
 gRoamerTrapSceneArchiveSlots kind:data(any) addr:0x02100510
-@2428 kind:data(any) addr:0x02100518 local
-@3554 kind:data(any) addr:0x02100520 local
-@3614 kind:data(any) addr:0x02100528 local
-@3548 kind:data(any) addr:0x02100530 local
-@3626 kind:data(any) addr:0x02100538 local
-@3590 kind:data(any) addr:0x02100540 local
-@3620 kind:data(any) addr:0x02100548 local
-@3632 kind:data(any) addr:0x02100550 local
-@3578 kind:data(any) addr:0x02100558 local
-@3572 kind:data(any) addr:0x02100560 local
-@3566 kind:data(any) addr:0x02100568 local
-@3482 kind:data(any) addr:0x02100570 local
-@3602 kind:data(any) addr:0x02100578 local
-@3596 kind:data(any) addr:0x02100580 local
-@3542 kind:data(any) addr:0x02100588 local
-@3536 kind:data(any) addr:0x02100590 local
-@3530 kind:data(any) addr:0x02100598 local
-@3524 kind:data(any) addr:0x021005a0 local
-@3518 kind:data(any) addr:0x021005a8 local
-@3512 kind:data(any) addr:0x021005b0 local
-@3584 kind:data(any) addr:0x021005b8 local
-@3506 kind:data(any) addr:0x021005c0 local
-@3500 kind:data(any) addr:0x021005c8 local
-@3494 kind:data(any) addr:0x021005d0 local
-@3488 kind:data(any) addr:0x021005d8 local
-@3608 kind:data(any) addr:0x021005e0 local
-@3560 kind:data(any) addr:0x021005e8 local
+@2777 kind:data(any) addr:0x02100518 local
+@3149 kind:data(any) addr:0x02100520 local
+@3141 kind:data(any) addr:0x02100528 local
+@2415 kind:data(any) addr:0x02100530 local
+@2771 kind:data(any) addr:0x02100538 local
+@2421 kind:data(any) addr:0x02100540 local
+@3151 kind:data(any) addr:0x02100548 local
+@3137 kind:data(any) addr:0x02100550 local
+@3135 kind:data(any) addr:0x02100558 local
+@3147 kind:data(any) addr:0x02100560 local
+@2451 kind:data(any) addr:0x02100568 local
+@3145 kind:data(any) addr:0x02100570 local
+@3143 kind:data(any) addr:0x02100578 local
+@2775 kind:data(any) addr:0x02100580 local
+@2773 kind:data(any) addr:0x02100588 local
+@2419 kind:data(any) addr:0x02100590 local
+@2769 kind:data(any) addr:0x02100598 local
+@3139 kind:data(any) addr:0x021005a0 local
+@2413 kind:data(any) addr:0x021005a8 local
+@2465 kind:data(any) addr:0x021005b0 local
+@2463 kind:data(any) addr:0x021005b8 local
+@2461 kind:data(any) addr:0x021005c0 local
+@2459 kind:data(any) addr:0x021005c8 local
+@2457 kind:data(any) addr:0x021005d0 local
+@2455 kind:data(any) addr:0x021005d8 local
+@2453 kind:data(any) addr:0x021005e0 local
+@2417 kind:data(any) addr:0x021005e8 local
 gRoamerTrapSceneRecord kind:data(any) addr:0x021005f0
 gStampMask kind:data(any) addr:0x02100604
 gObjectFadeLatch kind:data(any) addr:0x021006c4

@@ -60,12 +60,7 @@ public:
     void NopDraw();
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(HorizontalMoverBoolS32ArgFn newFunc, s32 funcArgument);
-    HorizontalMoverVoidNoArgFn GetNopDrawFromAdvanceHiddenState();
-    HorizontalMoverBoolS32ArgFn GetAdvanceMovingStateFromAdvanceHiddenState();
-    HorizontalMoverBoolS32ArgFn GetAdvanceHiddenStateFromAdvanceMovingState();
-    HorizontalMoverBoolS32ArgFn GetAdvanceHiddenStateFromTryInitOnCreate();
     HorizontalMoverVoidNoArgFn GetFlushAndDrawFromAdvanceMovingStateAndTryInitOnCreate();
-    HorizontalMoverBoolS32ArgFn GetAdvanceMovingStateFromTryInitOnCreate();
 
     /* 4bc */ HorizontalMoverBoolS32ArgFn mCurrentFunc;
     /* 4c4 */ HorizontalMoverVoidNoArgFn mDrawFunc;

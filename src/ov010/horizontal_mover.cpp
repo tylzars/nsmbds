@@ -8,6 +8,10 @@
 #include "code_01ff9010.h"
 #include "ov010/horizontal_mover.h"
 #include "ov000/course_scene.h"
+// Not read. The data order of this file needs this object here; what it held is not known.
+static const s16 sUnreadPair2[2] = {1, 2};
+// Not read. The data order of this file needs this object here; what it held is not known.
+static const s32 sUnreadPair[2] = {1, 2};
 
 static inline BOOL IsValueEqual(s32 value, s32 expected) {
     return value == expected;
@@ -18,36 +22,6 @@ static inline s32 GetMoverPositionX(HorizontalMover *mover) {
 }
 
 inline NinePartQuadObject::~NinePartQuadObject() {}
-
-ProcessKindRecord gHorizontalMoverRecord = {{CreateHorizontalMover, 0xa7, 0xce}, LoadNinePartQuadFilesWrapper};
-ProcessKindRecord gHorizontalMoverKind166Record = {{CreateHorizontalMoverKind166, 0xa6, 0xcd},
-                                                   LoadNinePartQuadFilesWrapper};
-
-inline HorizontalMoverVoidNoArgFn HorizontalMover::GetNopDrawFromAdvanceHiddenState() {
-    return &HorizontalMover::NopDraw;
-}
-
-const s16 gHorizontalMoverMaxSpeeds[2] = {0x1000, 0x800};
-
-inline HorizontalMoverBoolS32ArgFn HorizontalMover::GetAdvanceMovingStateFromAdvanceHiddenState() {
-    return &HorizontalMover::AdvanceMovingState;
-}
-
-inline HorizontalMoverBoolS32ArgFn HorizontalMover::GetAdvanceHiddenStateFromAdvanceMovingState() {
-    return &HorizontalMover::AdvanceHiddenState;
-}
-
-inline HorizontalMoverBoolS32ArgFn HorizontalMover::GetAdvanceHiddenStateFromTryInitOnCreate() {
-    return &HorizontalMover::AdvanceHiddenState;
-}
-
-inline HorizontalMoverVoidNoArgFn HorizontalMover::GetFlushAndDrawFromAdvanceMovingStateAndTryInitOnCreate() {
-    return &HorizontalMover::FlushAndDraw;
-}
-
-inline HorizontalMoverBoolS32ArgFn HorizontalMover::GetAdvanceMovingStateFromTryInitOnCreate() {
-    return &HorizontalMover::AdvanceMovingState;
-}
 
 Process *CreateHorizontalMoverKind166(void) {
     return new HorizontalMover();
@@ -144,18 +118,20 @@ BOOL HorizontalMover::AdvanceHiddenState(s32 funcArgument) {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mDrawFunc = GetNopDrawFromAdvanceHiddenState();
+        mDrawFunc = &HorizontalMover::NopDraw;
         mOffsetX = 0;
         mVelocityX = 0;
         mFacing = mStartLimitIndex;
         mBounds.RemoveFromList();
     } else if (step != -1) {
         if ((gFlags & mFlagMask) != 0) {
-            SetCurrentFunc(GetAdvanceMovingStateFromAdvanceHiddenState(), 0);
+            SetCurrentFunc(&HorizontalMover::AdvanceMovingState, 0);
         }
     }
     return TRUE;
 }
+
+const s16 gHorizontalMoverMaxSpeeds[2] = {0x1000, 0x800};
 
 BOOL HorizontalMover::AdvanceMovingState(s32 funcArgument) {
     s32 step;
@@ -208,12 +184,17 @@ BOOL HorizontalMover::AdvanceMovingState(s32 funcArgument) {
         mOffsetX = offset;
         if (mFlagGated != 0) {
             if ((gFlags & mFlagMask) == 0) {
-                SetCurrentFunc(GetAdvanceHiddenStateFromAdvanceMovingState(), 0);
+                SetCurrentFunc(&HorizontalMover::AdvanceHiddenState, 0);
             }
         }
     }
     return TRUE;
 }
+
+ProcessKindRecord gHorizontalMoverRecord = {{CreateHorizontalMover, 0xa7, 0xce}, LoadNinePartQuadFilesWrapper};
+
+ProcessKindRecord gHorizontalMoverKind166Record = {{CreateHorizontalMoverKind166, 0xa6, 0xcd},
+                                                   LoadNinePartQuadFilesWrapper};
 
 s32 HorizontalMover::TryInitOnCreate() {
     if (NinePartQuadObject::TryInitOnCreate() == 0) {
@@ -265,11 +246,15 @@ s32 HorizontalMover::TryInitOnCreate() {
     u32 gatedBit = initWord & 0x10000000;
     mFlagGated = gatedBit;
     if (gatedBit != 0) {
-        SetCurrentFunc(GetAdvanceHiddenStateFromTryInitOnCreate(), 0);
+        SetCurrentFunc(&HorizontalMover::AdvanceHiddenState, 0);
     } else {
-        SetCurrentFunc(GetAdvanceMovingStateFromTryInitOnCreate(), 0);
+        SetCurrentFunc(&HorizontalMover::AdvanceMovingState, 0);
     }
     return 1;
+}
+
+inline HorizontalMoverVoidNoArgFn HorizontalMover::GetFlushAndDrawFromAdvanceMovingStateAndTryInitOnCreate() {
+    return &HorizontalMover::FlushAndDraw;
 }
 
 BOOL HorizontalMover::AdvanceNormalState() {

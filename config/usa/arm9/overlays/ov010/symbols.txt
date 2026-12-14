@@ -2033,12 +2033,12 @@ _ZTV18NinePartQuadObject kind:data(any) addr:0x02125b78
 @2750 kind:data(any) addr:0x02125dc8 local
 @2754 kind:data(any) addr:0x02125dd0 local
 gKindRecord165 kind:data(any) addr:0x02125dd8
-@3212 kind:data(any) addr:0x02125ef8 local
-@3219 kind:data(any) addr:0x02125f00 local
-@3198 kind:data(any) addr:0x02125f08 local
-@3191 kind:data(any) addr:0x02125f10 local
-@3205 kind:data(any) addr:0x02125f18 local
-@3184 kind:data(any) addr:0x02125f20 local
+@3379 kind:data(any) addr:0x02125ef8 local
+@3370 kind:data(any) addr:0x02125f00 local
+@3338 kind:data(any) addr:0x02125f08 local
+@3302 kind:data(any) addr:0x02125f10 local
+@3366 kind:data(any) addr:0x02125f18 local
+@3294 kind:data(any) addr:0x02125f20 local
 gHorizontalMoverRecord kind:data(any) addr:0x02125f28
 gHorizontalMoverKind166Record kind:data(any) addr:0x02125f34
 @3621 kind:data(any) addr:0x02126054 local

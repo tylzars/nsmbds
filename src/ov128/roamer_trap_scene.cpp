@@ -25,30 +25,24 @@
 #include "code_02067258.h"
 #include "ov128/oam_source_entries.h"
 
+u32 gStampMask[8] = {0x00111100, 0x01111110, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x01111110, 0x00111100};
+const u16 gBlinkStepFrameCounts[8] = {24, 24, 8, 8, 4, 4, 4, 4};
+RoamerTrapSceneVoidNoArgFn gRoundStateAdvanceFuncs[5] = {
+    &RoamerTrapScene::AdvanceStartThenEnterIntro, &RoamerTrapScene::AdvanceIntro,
+    &RoamerTrapScene::AdvanceDrawingAndCountdown, &RoamerTrapScene::AdvanceNumberingThenEnterResult,
+    &RoamerTrapScene::AdvanceResultTimerThenChangeTally};
+
 static inline s32 MultiplyFx32Rounded(s32 multiplicand, s32 multiplier) {
     return ((s64) multiplicand * multiplier + 0x800) >> 12;
 }
 
+const u8 gDasherFirstRunStates[4] = {DASHER_STATE_RUN_LEFT, DASHER_STATE_RUN_RIGHT, 0, 0};
+
+const u8 gIntroActorMoveImages[8] = {0, 1, 2, 3, 4, 3, 2, 1};
+
 Process *CreateRoamerTrapScene(void) {
     return new RoamerTrapScene();
 }
-
-const u16 gDasherStandFrameCounts[2] = {8, 12};
-const u8 gDasherFirstRunStates[4] = {DASHER_STATE_RUN_LEFT, DASHER_STATE_RUN_RIGHT, 0, 0};
-const u8 gIntroActorMoveImages[8] = {0, 1, 2, 3, 4, 3, 2, 1};
-const u8 gIntroActorStandImages[8] = {0, 1, 2, 3, 4, 3, 2, 1};
-const u16 gBlinkStepFrameCounts[8] = {24, 24, 8, 8, 4, 4, 4, 4};
-const s32 gTrapPointOffsets[10] = {0, 0, -6, -6, -6, 6, 6, -6, 6, 6};
-const s32 gRoamerCountByPattern[15] = {1, 2, 3, 2, 3, 4, 3, 5, 4, 2, 5, 4, 6, 4, 8};
-const s32 gRoamerSpeedKindByPattern[15] = {1, 1, 1, 3, 3, 1, 5, 1, 2, 6, 3, 4, 1, 5, 8};
-const s32 gRoamerStartKindByPattern[15] = {0, 0, 2, 0, 0, 2, 0, 2, 0, 0, 2, 0, 2, 0, 0};
-
-inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceTimerThenEndIntroFunc() {
-    return &RoamerTrapScene::AdvanceTimerThenEndIntro;
-}
-
-KindTableRecord gRoamerTrapSceneRecord = {{CreateRoamerTrapScene, 354, 354}, 1, 11, gRoamerTrapSceneArchiveSlots};
-u32 gStampMask[8] = {0x00111100, 0x01111110, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x01111110, 0x00111100};
 
 s32 RoamerTrapScene::TryInitOnCreate() {
     reg_G2_BG2CNT &= ~3;
@@ -122,6 +116,14 @@ s32 RoamerTrapScene::AdvanceOnExecute() {
     AdvanceMarkers();
     return 1;
 }
+
+const u16 gDasherStandFrameCounts[2] = {8, 12};
+
+RoamerTrapSceneIndexFn gRoamerStateAdvanceFuncs[8] = {
+    &RoamerTrapScene::AdvanceSetupThenEnterMove,        &RoamerTrapScene::AdvanceMoveUntilIntroEnds,
+    &RoamerTrapScene::AdvanceFadeThenEnterMoveAndTrap,  &RoamerTrapScene::AdvanceMoveReverseAndTrap,
+    &RoamerTrapScene::AdvanceMoveAndTrapUntilTimer,     &RoamerTrapScene::AdvanceTimerThenAddBurstAndRemove,
+    &RoamerTrapScene::AdvanceFadeThenEnterReverseTimer, &RoamerTrapScene::AdvanceTimerThenReverseAndFade};
 
 s32 RoamerTrapScene::DrawObject() {
     DrawTally(224, 20, 1);
@@ -224,6 +226,8 @@ void RoamerTrapScene::AdvanceDrawingAndCountdown() {
     AdvanceDasher();
     EnterNumberingIfTimeUpOrAllTrapped();
 }
+
+const s32 gTrapPointOffsets[10] = {0, 0, -6, -6, -6, 6, 6, -6, 6, 6};
 
 void RoamerTrapScene::AdvanceNumberingThenEnterResult() {
     AdvanceDasher();
@@ -592,6 +596,11 @@ void RoamerTrapScene::AdvanceMoveReverseAndTrap(s32 roamerIndex) {
     }
 }
 
+RoamerTrapSceneIndexFn gIntroActorStateAdvanceFuncs[5] = {
+    &RoamerTrapScene::AdvanceStartThenEnterMoveIn, &RoamerTrapScene::AdvanceMoveInThenEnterPose,
+    &RoamerTrapScene::AdvanceStandThenEnterLower, &RoamerTrapScene::AdvanceLowerThenRise,
+    &RoamerTrapScene::AdvanceTimerThenEndIntro};
+
 void RoamerTrapScene::AdvanceMoveAndTrapUntilTimer(s32 roamerIndex) {
     if (mRoamers[roamerIndex].mCounter != 0) {
         mRoamers[roamerIndex].mCounter--;
@@ -722,6 +731,8 @@ void RoamerTrapScene::AdvanceTimerThenReverseAndFade(s32 roamerIndex) {
     }
 }
 
+const s32 gRoamerCountByPattern[15] = {1, 2, 3, 2, 3, 4, 3, 5, 4, 2, 5, 4, 6, 4, 8};
+
 void RoamerTrapScene::MoveAndReflectIfSpeedKindNonZero(s32 roamerIndex) {
     if (mRoamers[roamerIndex].mSpeedKind == 0) {
         return;
@@ -845,6 +856,8 @@ void RoamerTrapScene::DrawRoamers() {
     }
 }
 
+const u8 gIntroActorStandImages[8] = {0, 1, 2, 3, 4, 3, 2, 1};
+
 void RoamerTrapScene::EnterNumberingIfTimeUpOrAllTrapped() {
     if (mSecondsRemaining == 0 && mIsDrawingEnabled != 0) {
         mIsSuccess = 0;
@@ -932,6 +945,8 @@ void RoamerTrapScene::DrawMarkers() {
         }
     }
 }
+
+KindTableRecord gRoamerTrapSceneRecord = {{CreateRoamerTrapScene, 354, 354}, 1, 11, gRoamerTrapSceneArchiveSlots};
 
 void RoamerTrapScene::StartCountdownIfDrawingEnabled() {
     if (mIsDrawingEnabled == 0) {
@@ -1032,6 +1047,16 @@ void RoamerTrapScene::AddOrderNumbersForTrapped() {
         }
     }
 }
+
+RoamerTrapSceneIndexFn gDasherStateAdvanceFuncs[9] = {&RoamerTrapScene::AdvanceRiseThenEnterTimer,
+                                                      &RoamerTrapScene::AdvanceTimerThenEnterRandomRun,
+                                                      &RoamerTrapScene::AdvanceRunLeft,
+                                                      &RoamerTrapScene::AdvanceRunRight,
+                                                      &RoamerTrapScene::AdvanceTimerThenEnterOppositeRun,
+                                                      &RoamerTrapScene::AdvanceRunOutThenEnterStop,
+                                                      &RoamerTrapScene::AdvanceStopAndLoadImages,
+                                                      &RoamerTrapScene::NopDasherStateAdvance,
+                                                      &RoamerTrapScene::AdvanceEndPoseRiseThenImages};
 
 void RoamerTrapScene::AddOrderNumber(s32 roamerIndex) {
     for (s32 i = 0; i < 16; i++) {
@@ -1322,6 +1347,8 @@ void RoamerTrapScene::AdvanceDasher() {
     (this->*gDasherStateAdvanceFuncs[mDashers[0].mState])(0);
 }
 
+s32 gRoamerTrapSceneArchiveSlots[2] = {0x19, 0x2f};
+
 void RoamerTrapScene::AdvanceRiseThenEnterTimer(s32 dasherIndex) {
     mDashers[dasherIndex].mIsVisible = 1;
     mDashers[dasherIndex].mPosY += mDashers[dasherIndex].mVelocityY;
@@ -1488,6 +1515,8 @@ void RoamerTrapScene::AdvanceRunOutThenEnterStop(s32 dasherIndex) {
     }
 }
 
+const s32 gRoamerSpeedKindByPattern[15] = {1, 1, 1, 3, 3, 1, 5, 1, 2, 6, 3, 4, 1, 5, 8};
+
 void RoamerTrapScene::AdvanceStopAndLoadImages(s32 dasherIndex) {
     mDashers[dasherIndex].mVelocityX = 0;
     mDashers[dasherIndex].mVelocityY = 0;
@@ -1574,134 +1603,3 @@ void RoamerTrapScene::EnterDasherEndPose() {
     mDashers[0].mIsVisible = 1;
     mIsCountdownShown = 0;
 }
-
-inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceRunOutThenEnterStopFunc() {
-    return &RoamerTrapScene::AdvanceRunOutThenEnterStop;
-}
-
-inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceFadeThenEnterMoveAndTrapFunc() {
-    return &RoamerTrapScene::AdvanceFadeThenEnterMoveAndTrap;
-}
-
-inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceMoveReverseAndTrapFunc() {
-    return &RoamerTrapScene::AdvanceMoveReverseAndTrap;
-}
-
-inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceMoveAndTrapUntilTimerFunc() {
-    return &RoamerTrapScene::AdvanceMoveAndTrapUntilTimer;
-}
-
-inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceTimerThenAddBurstAndRemoveFunc() {
-    return &RoamerTrapScene::AdvanceTimerThenAddBurstAndRemove;
-}
-
-RoamerTrapSceneVoidNoArgFn gRoundStateAdvanceFuncs[5] = {
-    RoamerTrapScene::AdvanceStartThenEnterIntroFunc(), RoamerTrapScene::AdvanceIntroFunc(),
-    RoamerTrapScene::AdvanceDrawingAndCountdownFunc(), RoamerTrapScene::AdvanceNumberingThenEnterResultFunc(),
-    RoamerTrapScene::AdvanceResultTimerThenChangeTallyFunc()};
-
-inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceTimerThenReverseAndFadeFunc() {
-    return &RoamerTrapScene::AdvanceTimerThenReverseAndFade;
-}
-
-inline RoamerTrapSceneVoidNoArgFn RoamerTrapScene::AdvanceStartThenEnterIntroFunc() {
-    return &RoamerTrapScene::AdvanceStartThenEnterIntro;
-}
-
-inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceRunLeftFunc() {
-    return &RoamerTrapScene::AdvanceRunLeft;
-}
-
-inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceStartThenEnterMoveInFunc() {
-    return &RoamerTrapScene::AdvanceStartThenEnterMoveIn;
-}
-
-inline RoamerTrapSceneVoidNoArgFn RoamerTrapScene::AdvanceNumberingThenEnterResultFunc() {
-    return &RoamerTrapScene::AdvanceNumberingThenEnterResult;
-}
-
-inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceStandThenEnterLowerFunc() {
-    return &RoamerTrapScene::AdvanceStandThenEnterLower;
-}
-
-inline RoamerTrapSceneVoidNoArgFn RoamerTrapScene::AdvanceIntroFunc() {
-    return &RoamerTrapScene::AdvanceIntro;
-}
-
-inline RoamerTrapSceneIndexFn RoamerTrapScene::NopDasherStateAdvanceFunc() {
-    return &RoamerTrapScene::NopDasherStateAdvance;
-}
-
-RoamerTrapSceneIndexFn gRoamerStateAdvanceFuncs[8] = {
-    RoamerTrapScene::AdvanceSetupThenEnterMoveFunc(),        RoamerTrapScene::AdvanceMoveUntilIntroEndsFunc(),
-    RoamerTrapScene::AdvanceFadeThenEnterMoveAndTrapFunc(),  RoamerTrapScene::AdvanceMoveReverseAndTrapFunc(),
-    RoamerTrapScene::AdvanceMoveAndTrapUntilTimerFunc(),     RoamerTrapScene::AdvanceTimerThenAddBurstAndRemoveFunc(),
-    RoamerTrapScene::AdvanceFadeThenEnterReverseTimerFunc(), RoamerTrapScene::AdvanceTimerThenReverseAndFadeFunc()};
-
-inline RoamerTrapSceneVoidNoArgFn RoamerTrapScene::AdvanceDrawingAndCountdownFunc() {
-    return &RoamerTrapScene::AdvanceDrawingAndCountdown;
-}
-
-inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceSetupThenEnterMoveFunc() {
-    return &RoamerTrapScene::AdvanceSetupThenEnterMove;
-}
-
-inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceStopAndLoadImagesFunc() {
-    return &RoamerTrapScene::AdvanceStopAndLoadImages;
-}
-
-inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceRiseThenEnterTimerFunc() {
-    return &RoamerTrapScene::AdvanceRiseThenEnterTimer;
-}
-
-inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceFadeThenEnterReverseTimerFunc() {
-    return &RoamerTrapScene::AdvanceFadeThenEnterReverseTimer;
-}
-
-RoamerTrapSceneIndexFn gIntroActorStateAdvanceFuncs[5] = {
-    RoamerTrapScene::AdvanceStartThenEnterMoveInFunc(), RoamerTrapScene::AdvanceMoveInThenEnterPoseFunc(),
-    RoamerTrapScene::AdvanceStandThenEnterLowerFunc(), RoamerTrapScene::AdvanceLowerThenRiseFunc(),
-    RoamerTrapScene::AdvanceTimerThenEndIntroFunc()};
-
-inline RoamerTrapSceneVoidNoArgFn RoamerTrapScene::AdvanceResultTimerThenChangeTallyFunc() {
-    return &RoamerTrapScene::AdvanceResultTimerThenChangeTally;
-}
-
-inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceLowerThenRiseFunc() {
-    return &RoamerTrapScene::AdvanceLowerThenRise;
-}
-
-inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceTimerThenEnterOppositeRunFunc() {
-    return &RoamerTrapScene::AdvanceTimerThenEnterOppositeRun;
-}
-
-inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceMoveUntilIntroEndsFunc() {
-    return &RoamerTrapScene::AdvanceMoveUntilIntroEnds;
-}
-
-inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceRunRightFunc() {
-    return &RoamerTrapScene::AdvanceRunRight;
-}
-
-inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceEndPoseRiseThenImagesFunc() {
-    return &RoamerTrapScene::AdvanceEndPoseRiseThenImages;
-}
-
-inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceMoveInThenEnterPoseFunc() {
-    return &RoamerTrapScene::AdvanceMoveInThenEnterPose;
-}
-
-s32 gRoamerTrapSceneArchiveSlots[2] = {0x19, 0x2f};
-inline RoamerTrapSceneIndexFn RoamerTrapScene::AdvanceTimerThenEnterRandomRunFunc() {
-    return &RoamerTrapScene::AdvanceTimerThenEnterRandomRun;
-}
-
-RoamerTrapSceneIndexFn gDasherStateAdvanceFuncs[9] = {RoamerTrapScene::AdvanceRiseThenEnterTimerFunc(),
-                                                      RoamerTrapScene::AdvanceTimerThenEnterRandomRunFunc(),
-                                                      RoamerTrapScene::AdvanceRunLeftFunc(),
-                                                      RoamerTrapScene::AdvanceRunRightFunc(),
-                                                      RoamerTrapScene::AdvanceTimerThenEnterOppositeRunFunc(),
-                                                      RoamerTrapScene::AdvanceRunOutThenEnterStopFunc(),
-                                                      RoamerTrapScene::AdvanceStopAndLoadImagesFunc(),
-                                                      RoamerTrapScene::NopDasherStateAdvanceFunc(),
-                                                      RoamerTrapScene::AdvanceEndPoseRiseThenImagesFunc()};

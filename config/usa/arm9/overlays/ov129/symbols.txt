@@ -2460,19 +2460,19 @@ _ZTV14MultiDiceScene kind:data(any) addr:0x021198c8
 _ZTV8LiveItem kind:data(word[5]) addr:0x02119950 weak
 gCardImageEntryListsPointer kind:data(any) addr:0x02119964
 gCurrentBannerId kind:data(any) addr:0x02119968
-@2492 kind:data(any) addr:0x0211996c local
-@2636 kind:data(word[2]) addr:0x02119974 local
-@2513 kind:data(any) addr:0x0211997c local
-@2520 kind:data(any) addr:0x02119984 local
-@2506 kind:data(any) addr:0x0211998c local
-@2499 kind:data(any) addr:0x02119994 local
-@2745 kind:data(any) addr:0x0211999c local
-@2485 kind:data(any) addr:0x021199a4 local
-@2471 kind:data(any) addr:0x021199ac local
-@2478 kind:data(any) addr:0x021199b4 local
-@2534 kind:data(any) addr:0x021199bc local
-@2464 kind:data(any) addr:0x021199c4 local
-@2527 kind:data(any) addr:0x021199cc local
+@2746 kind:data(any) addr:0x0211996c local
+@2559 kind:data(word[2]) addr:0x02119974 local
+@2900 kind:data(any) addr:0x0211997c local
+@2830 kind:data(any) addr:0x02119984 local
+@2607 kind:data(any) addr:0x0211998c local
+@2758 kind:data(any) addr:0x02119994 local
+@2668 kind:data(any) addr:0x0211999c local
+@2735 kind:data(any) addr:0x021199a4 local
+@2677 kind:data(any) addr:0x021199ac local
+@2723 kind:data(any) addr:0x021199b4 local
+@2849 kind:data(any) addr:0x021199bc local
+@2623 kind:data(any) addr:0x021199c4 local
+@2816 kind:data(any) addr:0x021199cc local
 gCounterPosXByPlayer kind:data(any) addr:0x021199d4
 gMultiPlayerCardSceneArchiveSlots kind:data(any) addr:0x021199e4
 gMultiPlayerCardSceneRecord kind:data(any) addr:0x021199f8

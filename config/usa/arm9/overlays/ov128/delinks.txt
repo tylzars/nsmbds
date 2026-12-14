@@ -194,10 +194,15 @@ src/ov128/roamer_trap_scene.cpp:
     complete
     .text       start:0x020e90c0 end:0x020ec94c
     .init       start:0x020fd784 end:0x020fda44
-    .rodata     start:0x020fbaec end:0x020fbbf0
+    .rodata     start:0x020fbaec end:0x020fbbb4
     .ctor       start:0x020fddd0 end:0x020fddd4
     .data       start:0x02100510 end:0x021006c4
     .bss        start:0x02106410 end:0x021064e8
+
+// provisional: file name and boundaries
+src/ov128/roamer_start_kind_by_pattern.cpp:
+    complete
+    .rodata     start:0x020fbbb4 end:0x020fbbf0
 
 // provisional: file name and boundaries
 src/ov128/ribbon_scene.cpp:

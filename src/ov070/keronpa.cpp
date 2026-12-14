@@ -12,11 +12,17 @@
 #include "code_01ffcedc.h"
 #include "autoload_3/scratch_matrix.h"
 
-static const s32 data_ov070_unused[2] = {0, 0};
+inline const KeronpaFn &Keronpa::GetAdvanceShootSegmentFromDrawObject() {
+    return &Keronpa::AdvanceShootSegment;
+}
+// Not read. The data order of this file needs this object here; what it held is not known.
+static const s32 sUnreadPair[2] = {1, 2};
 
 static inline const KeronpaFn &GetAdvanceShootSegmentFromAdvanceChase();
 static inline const KeronpaFn &GetAdvanceChaseFromAdvanceShootSegment();
 static inline const KeronpaFn &GetAdvanceShootSegmentFromDrawObject();
+
+ProcessKindRecord gKeronpaRecord = {{CreateKeronpa, 0x6c, 0x7c}, LoadKeronpaAndKeronpaBodyFiles};
 
 Process *CreateKeronpa(void) {
     return new Keronpa;
@@ -124,18 +130,6 @@ void Keronpa::UpdateChaseVelocity() {
     mTargetVelocity.y = nextVelocityVertical;
 }
 
-inline const KeronpaFn &Keronpa::GetAdvanceFallFromReactToEnemyContact() {
-    return &Keronpa::AdvanceFall;
-}
-
-inline const KeronpaFn &Keronpa::GetAdvanceChaseFromDrawObject() {
-    return &Keronpa::AdvanceChase;
-}
-
-inline const KeronpaFn &Keronpa::GetAdvanceBurstFromAdvanceChase() {
-    return &Keronpa::AdvanceBurst;
-}
-
 BOOL Keronpa::AdvanceChase(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
@@ -150,11 +144,15 @@ BOOL Keronpa::AdvanceChase(s32 funcArgument) {
             if (mSegmentsRemaining != 0) {
                 SetCurrentFunc(GetAdvanceShootSegmentFromAdvanceChase(), 0);
             } else {
-                SetCurrentFunc(GetAdvanceBurstFromAdvanceChase(), 0);
+                SetCurrentFunc(&Keronpa::AdvanceBurst, 0);
             }
         }
     }
     return TRUE;
+}
+
+inline const KeronpaFn &Keronpa::GetAdvanceChaseFromAdvanceShootSegment() {
+    return &Keronpa::AdvanceChase;
 }
 
 BOOL Keronpa::AdvanceShootSegment(s32 funcArgument) {
@@ -184,19 +182,7 @@ BOOL Keronpa::AdvanceShootSegment(s32 funcArgument) {
     return TRUE;
 }
 
-ProcessKindRecord gKeronpaRecord = {{CreateKeronpa, 0x6c, 0x7c}, LoadKeronpaAndKeronpaBodyFiles};
-
-inline const KeronpaFn &Keronpa::GetAdvanceFallFromReactToStomp() {
-    return &Keronpa::AdvanceFall;
-}
-
-inline const KeronpaFn &Keronpa::GetAdvanceChaseFromTryInitOnCreate() {
-    return &Keronpa::AdvanceChase;
-}
-
-inline const KeronpaFn &Keronpa::GetAdvanceBurstFromDrawObject() {
-    return &Keronpa::AdvanceBurst;
-}
+const ColliderParams gKeronpaColliderParams = {0, 0, 0x8000, 0x8000, 5, 0, 0x93, 0x402, 0, ResolveEnemyOrPlayerContact};
 
 BOOL Keronpa::AdvanceBurst(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
@@ -280,7 +266,7 @@ s32 Keronpa::TryInitOnCreate() {
     mSegmentSpacing = 8;
     mTimer = 0x40;
     mCurrentFunc = 0;
-    SetCurrentFunc(GetAdvanceChaseFromTryInitOnCreate(), 0);
+    SetCurrentFunc(&Keronpa::AdvanceChase, 0);
     InitTrail();
     mSegmentsRemaining = 4;
     mTrailIndex = 0;
@@ -309,11 +295,11 @@ BOOL Keronpa::AdvanceNormalState() {
 }
 
 s32 Keronpa::DrawObject() {
-    if (mCurrentFunc == GetAdvanceBurstFromDrawObject()) {
+    if (mCurrentFunc == &Keronpa::AdvanceBurst) {
         return TRUE;
     }
     RefreshDrawScale();
-    if (mCurrentFunc == GetAdvanceChaseFromDrawObject() && mSegmentsRemaining == 0 && mTimer < 0x40 &&
+    if (mCurrentFunc == &Keronpa::AdvanceChase && mSegmentsRemaining == 0 && mTimer < 0x40 &&
         ((mTimer >> 2) & 1) != 0) {
         return TRUE;
     }
@@ -350,44 +336,12 @@ s32 Keronpa::DrawObject() {
     return TRUE;
 }
 
-inline const KeronpaFn &Keronpa::GetAdvanceFallFromReactToPlayerAttack() {
-    return &Keronpa::AdvanceFall;
-}
-
-inline const KeronpaFn &Keronpa::GetAdvanceShootSegmentFromDrawObject() {
-    return &Keronpa::AdvanceShootSegment;
-}
-
-inline const KeronpaFn &Keronpa::GetAdvanceChaseFromAdvanceShootSegment() {
-    return &Keronpa::AdvanceChase;
-}
-
-inline const KeronpaFn &Keronpa::GetAdvanceFallFromReactToMovingPlayer() {
-    return &Keronpa::AdvanceFall;
-}
-
-inline const KeronpaFn &Keronpa::GetAdvanceFallFromReactToPowerThreeContact() {
-    return &Keronpa::AdvanceFall;
-}
-
-inline const KeronpaFn &Keronpa::GetAdvanceFallFromReactToProjectile() {
-    return &Keronpa::AdvanceFall;
-}
-
-inline const KeronpaFn &Keronpa::GetAdvanceFallFromReactToBlueShellSlide() {
-    return &Keronpa::AdvanceFall;
-}
-
-inline const KeronpaFn &Keronpa::GetAdvanceBurstFromResolveContactWithPlayer() {
-    return &Keronpa::AdvanceBurst;
-}
-
 inline const KeronpaFn &Keronpa::GetAdvanceShootSegmentFromAdvanceChase() {
     return &Keronpa::AdvanceShootSegment;
 }
 
 void Keronpa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
-    if (mCurrentFunc == GetAdvanceBurstFromResolveContactWithPlayer()) {
+    if (mCurrentFunc == &Keronpa::AdvanceBurst) {
         if (((SlotPlayer *) otherObject)->IsAnyInvulnerableTimerRunning()) {
             return;
         }
@@ -412,43 +366,41 @@ void Keronpa::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
 }
 
 void Keronpa::ReactToStomp() {
-    SetCurrentFunc(GetAdvanceFallFromReactToStomp(), 0);
+    SetCurrentFunc(&Keronpa::AdvanceFall, 0);
 }
 
 void Keronpa::ReactToEnemyContact() {
     ReactiveObject::ReactToEnemyContact();
     mBehaviorState = 0;
-    SetCurrentFunc(GetAdvanceFallFromReactToEnemyContact(), 0);
+    SetCurrentFunc(&Keronpa::AdvanceFall, 0);
 }
 
 void Keronpa::ReactToProjectile() {
     ReactiveObject::ReactToProjectile();
     mBehaviorState = 0;
-    SetCurrentFunc(GetAdvanceFallFromReactToProjectile(), 0);
+    SetCurrentFunc(&Keronpa::AdvanceFall, 0);
 }
 
 void Keronpa::ReactToPlayerAttack() {
     ReactiveObject::ReactToPlayerAttack();
     mBehaviorState = 0;
-    SetCurrentFunc(GetAdvanceFallFromReactToPlayerAttack(), 0);
+    SetCurrentFunc(&Keronpa::AdvanceFall, 0);
 }
 
 void Keronpa::ReactToMovingPlayer() {
     ReactiveObject::ReactToMovingPlayer();
     mBehaviorState = 0;
-    SetCurrentFunc(GetAdvanceFallFromReactToMovingPlayer(), 0);
+    SetCurrentFunc(&Keronpa::AdvanceFall, 0);
 }
 
 void Keronpa::ReactToBlueShellSlide() {
     ReactiveObject::ReactToBlueShellSlide();
     mBehaviorState = 0;
-    SetCurrentFunc(GetAdvanceFallFromReactToBlueShellSlide(), 0);
+    SetCurrentFunc(&Keronpa::AdvanceFall, 0);
 }
 
 void Keronpa::ReactToPowerThreeContact() {
     ReactiveObject::ReactToPowerThreeContact();
     mBehaviorState = 0;
-    SetCurrentFunc(GetAdvanceFallFromReactToPowerThreeContact(), 0);
+    SetCurrentFunc(&Keronpa::AdvanceFall, 0);
 }
-
-const ColliderParams gKeronpaColliderParams = {0, 0, 0x8000, 0x8000, 5, 0, 0x93, 0x402, 0, ResolveEnemyOrPlayerContact};

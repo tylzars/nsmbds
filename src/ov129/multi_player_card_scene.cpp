@@ -18,6 +18,11 @@
 #include "code_0206320c.h"
 #include "code_02067258.h"
 
+const IsTopByPlayerFlags gRankTimerTopFlagsInitial = {1, 1, 1, 1};
+s32 gMultiPlayerCardSceneArchiveSlots[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
+const IsTopByPlayerFlags gWinnerFlagsInitial = {1, 1, 1, 1};
+s32 gPlayerOrderOffset;
+
 static inline u8 ComputeRankStrength(u8 rankIndex) {
     if (rankIndex == 0) {
         return 12;
@@ -25,66 +30,9 @@ static inline u8 ComputeRankStrength(u8 rankIndex) {
     return rankIndex - 1;
 }
 
-u64 gDeckRefillMask;
-const IsTopByPlayerFlags gRankTimerTopFlagsInitial = {1, 1, 1, 1};
 const YByPlayerCountTable gOtherStartPosYByPlayerCount = {-0x1000, -0x48000, -0x70000};
 
-s32 gCurrentBannerId = 0x2f;
-void **gCardImageEntryListsPointer = gCardImageEntryLists;
-s32 gMultiPlayerCardSceneArchiveSlots[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
-KindTableRecord gMultiPlayerCardSceneRecord = {
-    {CreateMultiPlayerCardScene, 0x17b, 0x17b}, 2, 6, gMultiPlayerCardSceneArchiveSlots};
-
-s32 gPlayerOrderOffset;
-u64 gDeckAvailableMask;
-const YByPlayerCountTable gOtherSpacingYByPlayerCount = {0, 0x38000, 0x38000};
-s32 gCounterPosXByPlayer[4] = {0x18000, 0x58000, 0x98000, 0xd8000};
-const IsTopByPlayerFlags gWinnerFlagsInitial = {1, 1, 1, 1};
 const IsTopByPlayerFlags gRankMessageTopFlagsInitial = {1, 1, 1, 1};
-
-inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetAdvanceArrivalAndStartTokensFromStartArrival() {
-    return &MultiPlayerCardScene::AdvanceArrivalAndStartTokens;
-}
-
-inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetAdvanceConfirmByPlayerOrderFromAdvancePlayerOrderAndIsDone() {
-    return &MultiPlayerCardScene::AdvanceConfirmByPlayerOrder;
-}
-
-inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetAdvanceOwnOffsetMoveFromStartOwnOffsetMove() {
-    return &MultiPlayerCardScene::AdvanceOwnOffsetMove;
-}
-
-inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetAdvanceStartOwnRevealFromCountRoundAndStartReveal() {
-    return &MultiPlayerCardScene::AdvanceStartOwnReveal;
-}
-
-inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetAdvanceTimerThenStartWinnerTimerFromStartOwnReveal() {
-    return &MultiPlayerCardScene::AdvanceTimerThenStartWinnerTimer;
-}
-
-inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetAdvanceTimerThenFlagWinnersFromStartWinnerTimer() {
-    return &MultiPlayerCardScene::AdvanceTimerThenFlagWinners;
-}
-
-inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetAdvanceFirstPlayerCycleFromStartFirstPlayerCycle() {
-    return &MultiPlayerCardScene::AdvanceFirstPlayerCycle;
-}
-
-inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetAdvanceTimerThenStartRankMessageFunc() {
-    return &MultiPlayerCardScene::AdvanceTimerThenStartRankMessage;
-}
-
-inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetNopHandlerFromStartNopHandler() {
-    return &MultiPlayerCardScene::NopHandler;
-}
-
-inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetAdvanceTimerAndTallyPayoutFromStartPayoutTimers() {
-    return &MultiPlayerCardScene::AdvanceTimerAndTallyPayout;
-}
-
-inline MultiPlayerCardSceneFn MultiPlayerCardScene::GetAdvanceCountersToFinalPositionsFunc() {
-    return &MultiPlayerCardScene::AdvanceCountersToFinalPositions;
-}
 
 PlayerCard::PlayerCard() {}
 
@@ -243,6 +191,8 @@ BOOL MultiPlayerCardScene::TryAllowSceneFinish(s32 requestCode) {
 
 void MultiPlayerCardScene::NotifyDealCycleReached() {}
 
+u64 gDeckRefillMask;
+
 s32 MultiPlayerCardScene::AdvanceOnExecute() {
     mPlayerCycle.AdvanceCycleToTargetPlayer();
     mAdvanceFrames++;
@@ -260,6 +210,8 @@ s32 MultiPlayerCardScene::AdvanceOnExecute() {
     return 1;
 }
 
+s32 gCounterPosXByPlayer[4] = {0x18000, 0x58000, 0x98000, 0xd8000};
+
 void MultiPlayerCardScene::StartFirstPlayerCycle() {
     gMainDispcntFlags &= ~4;
     if ((gMainDispcntFlags & 8) != 0) {
@@ -267,7 +219,7 @@ void MultiPlayerCardScene::StartFirstPlayerCycle() {
         gMainDispcntFlags |= 1;
     }
     mTimer = 1;
-    mHandlerFunc = GetAdvanceFirstPlayerCycleFromStartFirstPlayerCycle();
+    mHandlerFunc = &MultiPlayerCardScene::AdvanceFirstPlayerCycle;
 }
 
 void MultiPlayerCardScene::AdvanceFirstPlayerCycle() {
@@ -282,6 +234,8 @@ void MultiPlayerCardScene::AdvanceFirstPlayerCycle() {
     StartArrival();
 }
 
+void **gCardImageEntryListsPointer = gCardImageEntryLists;
+
 void MultiPlayerCardScene::StartArrival() {
     mCardStartsRemaining = 0;
     mDealer.StartShuffleThenDeal(4, 1, &mCardStartsRemaining);
@@ -292,7 +246,7 @@ void MultiPlayerCardScene::StartArrival() {
         gMainDispcntFlags &= ~12;
         gMainDispcntFlags |= 1;
     }
-    mHandlerFunc = GetAdvanceArrivalAndStartTokensFromStartArrival();
+    mHandlerFunc = &MultiPlayerCardScene::AdvanceArrivalAndStartTokens;
 }
 
 void MultiPlayerCardScene::AdvanceArrivalAndStartTokens() {
@@ -329,6 +283,8 @@ void MultiPlayerCardScene::AdvanceArrivalAndStartTokens() {
     mCardStartsRemaining--;
 }
 
+const YByPlayerCountTable gOtherSpacingYByPlayerCount = {0, 0x38000, 0x38000};
+
 BOOL MultiPlayerCardScene::AdvancePlayerOrderAndIsDone() {
     if (DoesAnyPlayerRemainToAct() != 0) {
         s32 orderOffset = gPlayerOrderOffset + 1;
@@ -346,7 +302,7 @@ BOOL MultiPlayerCardScene::AdvancePlayerOrderAndIsDone() {
                 mPlayerCounters[playerInOrder].mRaiseLimit = 5;
             }
         }
-        mHandlerFunc = GetAdvanceConfirmByPlayerOrderFromAdvancePlayerOrderAndIsDone();
+        mHandlerFunc = &MultiPlayerCardScene::AdvanceConfirmByPlayerOrder;
         return FALSE;
     }
     gPlayerOrderOffset = 0;
@@ -413,7 +369,7 @@ void MultiPlayerCardScene::AdvanceConfirmByPlayerOrder() {
 }
 
 void MultiPlayerCardScene::StartOwnOffsetMove() {
-    mHandlerFunc = GetAdvanceOwnOffsetMoveFromStartOwnOffsetMove();
+    mHandlerFunc = &MultiPlayerCardScene::AdvanceOwnOffsetMove;
 }
 
 void MultiPlayerCardScene::AdvanceOwnOffsetMove() {
@@ -425,7 +381,7 @@ void MultiPlayerCardScene::AdvanceOwnOffsetMove() {
 
 void MultiPlayerCardScene::CountRoundAndStartReveal() {
     mRoundIndex++;
-    mHandlerFunc = GetAdvanceStartOwnRevealFromCountRoundAndStartReveal();
+    mHandlerFunc = &MultiPlayerCardScene::AdvanceStartOwnReveal;
 }
 
 void MultiPlayerCardScene::AdvanceStartOwnReveal() {
@@ -440,7 +396,7 @@ void MultiPlayerCardScene::StartOwnReveal() {
     ownCard->mIsRevealed = 1;
     StartSound2(NCS_SE_MGM_C_TURN_POKER);
     mPlayerCards[gOwnParticipantIndex].mState = PLAYER_CARD_STATE_MOVE_TO_FIXED_Y;
-    mHandlerFunc = GetAdvanceTimerThenStartWinnerTimerFromStartOwnReveal();
+    mHandlerFunc = &MultiPlayerCardScene::AdvanceTimerThenStartWinnerTimer;
 }
 
 void MultiPlayerCardScene::AdvanceTimerThenStartWinnerTimer() {
@@ -452,7 +408,7 @@ void MultiPlayerCardScene::AdvanceTimerThenStartWinnerTimer() {
 
 void MultiPlayerCardScene::StartWinnerTimer() {
     mTimer = 120;
-    mHandlerFunc = GetAdvanceTimerThenFlagWinnersFromStartWinnerTimer();
+    mHandlerFunc = &MultiPlayerCardScene::AdvanceTimerThenFlagWinners;
 }
 
 void MultiPlayerCardScene::AdvanceTimerThenFlagWinners() {
@@ -512,7 +468,7 @@ void MultiPlayerCardScene::StartPayoutTimers() {
     mTimer = 120;
     mPayoutTimer = 60;
     mUnk_1a1e = 0;
-    mHandlerFunc = GetAdvanceTimerAndTallyPayoutFromStartPayoutTimers();
+    mHandlerFunc = &MultiPlayerCardScene::AdvanceTimerAndTallyPayout;
 }
 
 void MultiPlayerCardScene::AdvanceTimerAndTallyPayout() {
@@ -526,7 +482,7 @@ void MultiPlayerCardScene::AdvanceTimerAndTallyPayout() {
 }
 
 void MultiPlayerCardScene::StartNopHandler() {
-    mHandlerFunc = GetNopHandlerFromStartNopHandler();
+    mHandlerFunc = &MultiPlayerCardScene::NopHandler;
 }
 
 void MultiPlayerCardScene::NopHandler() {}
@@ -546,11 +502,8 @@ void MultiPlayerCardScene::StartCountersToFinalPositions() {
         }
     }
     SetLowMusicTargetBigStepFlagOn();
-    mHandlerFunc = GetAdvanceCountersToFinalPositionsFunc();
+    mHandlerFunc = &MultiPlayerCardScene::AdvanceCountersToFinalPositions;
 }
-
-s32 gActedPlayerCount;
-const u8 gSuitOrderBySuit[8] = {0, 3, 2, 1, 4, 0, 0, 0};
 
 void MultiPlayerCardScene::AdvanceCountersToFinalPositions() {
     if (AdvanceAllOffsetsToTargets(mPlayerCounters) == 0) {
@@ -595,7 +548,7 @@ void MultiPlayerCardScene::FlagTopAmountAndStartRankTimer() {
     }
     mTimer = 60;
     mIsPayoutShown = 0;
-    mHandlerFunc = GetAdvanceTimerThenStartRankMessageFunc();
+    mHandlerFunc = &MultiPlayerCardScene::AdvanceTimerThenStartRankMessage;
 }
 
 void MultiPlayerCardScene::AdvanceTimerThenStartRankMessage() {
@@ -675,6 +628,11 @@ BOOL MultiPlayerCardScene::DoesAnyPlayerRemainToAct() {
     }
     return FALSE;
 }
+
+KindTableRecord gMultiPlayerCardSceneRecord = {
+    {CreateMultiPlayerCardScene, 0x17b, 0x17b}, 2, 6, gMultiPlayerCardSceneArchiveSlots};
+
+s32 gCurrentBannerId = 0x2f;
 
 s32 MultiPlayerCardScene::DrawObject() {
     mPlayerCycle.DrawCurrentPlayer();
@@ -1052,7 +1010,8 @@ BOOL AdvanceAllOffsetsToTargets(TallyPayoutCounter *counters) {
     return areAllArrived;
 }
 
+u64 gDeckAvailableMask;
+
 TallyPayoutCounter::~TallyPayoutCounter() {}
 
 PlayerCard::~PlayerCard() {}
-
