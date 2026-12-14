@@ -4,6 +4,7 @@
 #include "code_01ffbcac.h"
 #include "code_02061d7c.h"
 #include "registers.h"
+#include "g3_state.h"
 #include "code_0204f4e0.h"
 #include "code_0205339c.h"
 #include "fixed12.h"
@@ -11,16 +12,6 @@
 #include "code_02066e98.h"
 
 #define RES (mgr->mUnk_40->mUnk_20->mUnk_00)
-
-static inline void func_02051bf8_inline(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
-    reg_G3_POLYGON_ATTR = a | (b << 4) | (c << 6) | f | (d << 24) | (e << 16);
-}
-
-static inline void func_02051bf8_inline2(s32 x, s32 y, s32 z) {
-    reg_G3_MTX_TRANS = x;
-    reg_G3_MTX_TRANS = y;
-    reg_G3_MTX_TRANS = z;
-}
 
 void SPLDraw_Child_DirectionalBillboard(SPLManager *mgr, Unk0204f4e0P *ptcl) {
     Vec3 u;
@@ -41,7 +32,7 @@ void SPLDraw_Child_DirectionalBillboard(SPLManager *mgr, Unk0204f4e0P *ptcl) {
     m = mgr->mUnk_44;
     j = ptcl->mUnk_2e_a * (ptcl->mUnk_2e_b + 1);
     factor = RES->mUnk_34;
-    func_02051bf8_inline(mgr->mUnk_3c, 0, 3, ptcl->mUnk_2e_c, j >> 5, 0);
+    WriteG3PolygonAttr(mgr->mUnk_3c, 0, 3, ptcl->mUnk_2e_c, j >> 5, 0);
     reg_G3_POLYGON_ATTR;
     if ((j >> 5) == 0) {
         return;
@@ -149,7 +140,7 @@ void SPLDraw_Child_DirectionalBillboard(SPLManager *mgr, Unk0204f4e0P *ptcl) {
         e.mRows[2].z = 0x1000;
         e.mRows[3].z = f.z;
         reg_G3_MTX_IDENTITY = 0;
-        func_02051bf8_inline2(RES->mUnk_04.x, RES->mUnk_04.y, RES->mUnk_04.z);
+        WriteG3MtxTrans(RES->mUnk_04.x, RES->mUnk_04.y, RES->mUnk_04.z);
         G3_MultMtx43(&e);
     }
     y = ptcl->mUnk_36;

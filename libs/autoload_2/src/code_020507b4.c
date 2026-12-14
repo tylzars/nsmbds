@@ -2,6 +2,7 @@
 #include "code_01ffc9dc.h"
 #include "code_02061d7c.h"
 #include "registers.h"
+#include "g3_state.h"
 #include "code_02054a64.h"
 #include "code_020533dc.h"
 #include "code_0205339c.h"
@@ -14,16 +15,6 @@
 void (*data_02085324[2])(s32 a, s32 b, s32 c, s32 d) = {SPLUtil_DrawXYPlane, SPLUtil_DrawXZPlane};
 void (*data_0208532c[3])(s32 a, s32 b, MtxFx43 *c) = {SPLUtil_RotateY, SPLUtil_RotateXYZ,
                                                       (void (*)(s32, s32, MtxFx43 *)) func_02053484};
-
-static inline void func_020507b4_inline(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
-    reg_G3_POLYGON_ATTR = a | (b << 4) | (c << 6) | f | (d << 24) | (e << 16);
-}
-
-static inline void func_020507b4_inline2(s32 x, s32 y, s32 z) {
-    reg_G3_MTX_TRANS = x;
-    reg_G3_MTX_TRANS = y;
-    reg_G3_MTX_TRANS = z;
-}
 
 static inline void func_02050aa4_inline3(s32 x, s32 y, s32 z) {
     reg_G3_MTX_SCALE = x;
@@ -55,7 +46,7 @@ void SPLDraw_Polygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
 
     s = ptcl->mUnk_2e_a * (ptcl->mUnk_2e_b + 1);
     t = mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_34;
-    func_020507b4_inline(mgr->mUnk_3c, 0, 3, ptcl->mUnk_2e_c, s >> 5, 0);
+    WriteG3PolygonAttr(mgr->mUnk_3c, 0, 3, ptcl->mUnk_2e_c, s >> 5, 0);
     reg_G3_POLYGON_ATTR;
     if ((s >> 5) == 0) {
         return;
@@ -94,8 +85,8 @@ void SPLDraw_Polygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
         m0.mRows[3].y = ptcl->mUnk_08.y + ptcl->mUnk_38.y - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y;
         m0.mRows[3].z = ptcl->mUnk_08.z + ptcl->mUnk_38.z - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z;
         reg_G3_MTX_IDENTITY = 0;
-        func_020507b4_inline2(mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x, mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y,
-                              mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z);
+        WriteG3MtxTrans(mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x, mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y,
+                        mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z);
         G3_MultMtx43(mgr->mUnk_44);
         G3_MultMtx43(&m0);
     }
@@ -122,7 +113,7 @@ void SPLDraw_Child_Polygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
 
     s = ptcl->mUnk_2e_a * (ptcl->mUnk_2e_b + 1);
     t = mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_34;
-    func_020507b4_inline(mgr->mUnk_3c, 0, 3, ptcl->mUnk_2e_c, s >> 5, 0);
+    WriteG3PolygonAttr(mgr->mUnk_3c, 0, 3, ptcl->mUnk_2e_c, s >> 5, 0);
     reg_G3_POLYGON_ATTR;
     if ((s >> 5) == 0) {
         return;
@@ -161,8 +152,8 @@ void SPLDraw_Child_Polygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
         m0.mRows[3].y = ptcl->mUnk_08.y + ptcl->mUnk_38.y - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y;
         m0.mRows[3].z = ptcl->mUnk_08.z + ptcl->mUnk_38.z - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z;
         reg_G3_MTX_IDENTITY = 0;
-        func_020507b4_inline2(mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x, mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y,
-                              mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z);
+        WriteG3MtxTrans(mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x, mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y,
+                        mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z);
         G3_MultMtx43(mgr->mUnk_44);
         G3_MultMtx43(&m0);
     }
@@ -192,7 +183,7 @@ void SPLDraw_DirectionalPolygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
 
     s = ptcl->mUnk_2e_a * (ptcl->mUnk_2e_b + 1);
     t = mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_34;
-    func_020507b4_inline(mgr->mUnk_3c, 0, 3, ptcl->mUnk_2e_c, s >> 5, 0);
+    WriteG3PolygonAttr(mgr->mUnk_3c, 0, 3, ptcl->mUnk_2e_c, s >> 5, 0);
     reg_G3_POLYGON_ATTR;
     if ((s >> 5) == 0) {
         return;
@@ -260,8 +251,8 @@ void SPLDraw_DirectionalPolygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
         m0.mRows[3].y = ptcl->mUnk_08.y + ptcl->mUnk_38.y - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y;
         m0.mRows[3].z = ptcl->mUnk_08.z + ptcl->mUnk_38.z - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z;
         reg_G3_MTX_IDENTITY = 0;
-        func_020507b4_inline2(mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x, mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y,
-                              mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z);
+        WriteG3MtxTrans(mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x, mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y,
+                        mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z);
         G3_MultMtx43(mgr->mUnk_44);
         G3_MultMtx43(&m0);
     }
@@ -293,7 +284,7 @@ void SPLDraw_Child_DirectionalPolygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
 
     s = ptcl->mUnk_2e_a * (ptcl->mUnk_2e_b + 1);
     t = mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_34;
-    func_020507b4_inline(mgr->mUnk_3c, 0, 3, ptcl->mUnk_2e_c, s >> 5, 0);
+    WriteG3PolygonAttr(mgr->mUnk_3c, 0, 3, ptcl->mUnk_2e_c, s >> 5, 0);
     reg_G3_POLYGON_ATTR;
     if ((s >> 5) == 0) {
         return;
@@ -361,8 +352,8 @@ void SPLDraw_Child_DirectionalPolygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
         m0.mRows[3].y = ptcl->mUnk_08.y + ptcl->mUnk_38.y - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y;
         m0.mRows[3].z = ptcl->mUnk_08.z + ptcl->mUnk_38.z - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z;
         reg_G3_MTX_IDENTITY = 0;
-        func_020507b4_inline2(mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x, mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y,
-                              mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z);
+        WriteG3MtxTrans(mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x, mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y,
+                        mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z);
         G3_MultMtx43(mgr->mUnk_44);
         G3_MultMtx43(&m0);
     }
