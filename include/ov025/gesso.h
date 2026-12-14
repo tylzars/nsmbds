@@ -19,7 +19,7 @@ class SlotPlayer;
 class Gesso : public ReactiveObject {
 public:
     Gesso() {}
-    virtual ~Gesso();
+    virtual ~Gesso() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();

@@ -32,10 +32,6 @@ void (CourseCamera::*gCameraStateEnterFuncs[2])() = {&CourseCamera::NopHandler, 
 void (CourseCamera::*gCameraStateAdvanceFuncs[2])() = {&CourseCamera::AdvanceViewState,
                                                        &CourseCamera::AdvanceFollowState};
 
-inline CameraProcess::~CameraProcess() {}
-
-inline CameraPose::~CameraPose() {}
-
 Process *CreateCourseCamera(void) {
     return new CourseCamera();
 }

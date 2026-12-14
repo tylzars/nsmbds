@@ -34,7 +34,7 @@ typedef BOOL (ObjE3Ring::*ObjE3RingFn)(s32);
 
 class ObjE3Ring : public ReactiveObject {
 public:
-    virtual ~ObjE3Ring();
+    virtual ~ObjE3Ring() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -67,7 +67,7 @@ typedef BOOL (RedCoin::*RedCoinFn)();
 class RedCoin : public ModelObject {
 public:
     RedCoin() {}
-    virtual ~RedCoin();
+    virtual ~RedCoin() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();

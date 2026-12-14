@@ -81,7 +81,7 @@ public:
 
 class CarryingSegmentChain : public SegmentChain {
 public:
-    virtual ~CarryingSegmentChain();
+    virtual ~CarryingSegmentChain() {}
     virtual s32 TryInitOnCreate();
     virtual BOOL AdvanceNormalState();
 };

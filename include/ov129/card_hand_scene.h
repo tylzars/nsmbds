@@ -43,7 +43,7 @@ typedef void (CardHandScene::*CardHandSceneFn)();
 class CardHandScene : public MultiSingleCameraScene {
 public:
     CardHandScene() {}
-    virtual ~CardHandScene();
+    virtual ~CardHandScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

@@ -191,4 +191,3 @@ s32 CheckpointFlag::Release() {
     return TRUE;
 }
 
-inline CheckpointFlag::~CheckpointFlag() {}

@@ -24,8 +24,6 @@
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
 
-inline AngleLine::~AngleLine() {}
-
 Process *CreateGorem() {
     return new Gorem;
 }

@@ -99,7 +99,7 @@ typedef void (MultiFindScene::*MultiFindSceneVoidNoArgFn)();
 class MultiFindScene : public LiveScene {
 public:
     MultiFindScene() {}
-    virtual ~MultiFindScene();
+    virtual ~MultiFindScene() {}
     virtual s32 TryInitOnCreate();
     virtual void ProcessDeleteResult(s32 deleteResult);
     virtual s32 AdvanceOnExecute();

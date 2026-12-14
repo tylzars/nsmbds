@@ -35,8 +35,6 @@ static inline BOOL func_ov020_02130a54_inline_b(SlotPlayer *slotPlayer) {
     return FALSE;
 }
 
-inline AngleLine::~AngleLine() {}
-
 Process *CreateDamagingEdgeMover() {
     return new DamagingEdgeMover;
 }

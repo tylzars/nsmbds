@@ -9,7 +9,7 @@ struct ProcessKindRecord;
 class ObjWakame : public AnimatedModelObject {
 public:
     ObjWakame() {}
-    virtual ~ObjWakame();
+    virtual ~ObjWakame() {}
     virtual s32 TryInitOnCreate();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();

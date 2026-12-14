@@ -54,7 +54,7 @@ typedef void (MultiPieceScene::*MultiPieceSceneFn)();
 class MultiPieceScene : public MultiSingleCameraScene {
 public:
     MultiPieceScene() {}
-    virtual ~MultiPieceScene();
+    virtual ~MultiPieceScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();

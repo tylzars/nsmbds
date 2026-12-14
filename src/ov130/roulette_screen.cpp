@@ -33,8 +33,6 @@
 #include "ov130/roulette_screen.h"
 #include "main/oam_source_entry_tables.h"
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
 Process *CreateRouletteScreen(void) {
     return new RouletteScreen();
 }
@@ -506,8 +504,6 @@ void RouletteScreen::DrawRoundNumbers(s32 isFixed) {
         AddOamEntriesToSecondListEx(gOamSourceEntryTable[151], 124 - scrollOffset, 76, -1, fixedFlag);
     }
 }
-
-inline RouletteScreen::~RouletteScreen() {}
 
 u8 gCursorImageSequence[4] = {0x43, 0x44, 0x45, 0x44};
 

@@ -28,8 +28,6 @@
 #include "code_02059220.h"
 #include "ov000/course_scene.h"
 
-inline AngleLine::~AngleLine() {}
-
 template <class T> static inline BOOL IsPowerEqual(T value, s32 comparand) {
     return value == comparand;
 }

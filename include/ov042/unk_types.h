@@ -36,7 +36,7 @@ class Collider;
 class Togezo : public ReactiveObject {
 public:
     Togezo() {}
-    virtual ~Togezo();
+    virtual ~Togezo() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();

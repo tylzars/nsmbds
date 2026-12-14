@@ -26,8 +26,6 @@
 #include "code_02044cc8.h"
 #include "ov000/course_scene.h"
 
-inline AngleLine::~AngleLine() {}
-
 void SetVertexCoord(u16 *outCoord, s32 value) {
     *outCoord = value >> 6;
 }

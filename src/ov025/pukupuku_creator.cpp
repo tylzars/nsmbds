@@ -510,7 +510,5 @@ s32 PukupukuCreator::AdvanceOnExecute() {
     return TRUE;
 }
 
-inline PukupukuCreator::~PukupukuCreator() {}
-
 PukupukuCreatorFn gPukupukuCreatorInRectFuncEntry = &PukupukuCreator::AdvanceCreateWhileInRect;
 PukupukuCreatorFn gPukupukuCreatorRunsFuncEntry = &PukupukuCreator::AdvanceCreateRuns;

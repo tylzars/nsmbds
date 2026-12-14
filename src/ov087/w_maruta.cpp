@@ -18,8 +18,6 @@
 #include "autoload_3/scratch_matrix.h"
 #include "code_02044cc8.h"
 
-inline AngleLine::~AngleLine() {}
-
 Process *CreateWMaruta(void) {
     return new WMaruta;
 }

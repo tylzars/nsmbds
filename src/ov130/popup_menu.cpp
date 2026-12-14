@@ -445,8 +445,6 @@ void MenuButton::StartSlideIn(s32 buttonIndex) {
 
 LevelButton::LevelButton() {}
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
 LevelButton::~LevelButton() {}
 
 void LevelButton::InitLevelButton(s32 buttonKind, s32 column, s32 row) {

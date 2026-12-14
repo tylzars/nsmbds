@@ -15,7 +15,7 @@ typedef BOOL (PukupukuCreator::*PukupukuCreatorFn)();
 class PukupukuCreator : public ReactiveObject {
 public:
     PukupukuCreator() {}
-    virtual ~PukupukuCreator();
+    virtual ~PukupukuCreator() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     void RequestEndIfNoPlayerInZone();

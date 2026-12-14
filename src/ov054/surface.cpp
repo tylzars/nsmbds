@@ -75,8 +75,6 @@ static inline void func_ov054_02165cb8_inline(s32 x, s32 y, s32 z) {
     reg_G3_MTX_TRANS = z;
 }
 
-inline Surface::~Surface() {}
-
 Process *CreateSurface(void) {
     return new Surface;
 }

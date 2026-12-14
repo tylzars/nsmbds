@@ -43,7 +43,7 @@ typedef void (MultiDraggableCardScene::*MultiDraggableCardSceneFn)();
 class MultiDraggableCardScene : public MultiSingleCameraScene {
 public:
     MultiDraggableCardScene() {}
-    virtual ~MultiDraggableCardScene();
+    virtual ~MultiDraggableCardScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

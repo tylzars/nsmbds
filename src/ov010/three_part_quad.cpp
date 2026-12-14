@@ -38,8 +38,6 @@ static inline void func_ov010_020daf10_inline3(s16 horizontal, s16 vertical) {
     reg_G3_VTX_XY = (u16) horizontal | ((u16) vertical << 16);
 }
 
-inline RotatingPlatform::~RotatingPlatform() {}
-
 BOOL ThreePartQuad::TryLocateTextureById(u32 fileId) {
     return mTextureParts.LocateTexture(FindSlotFileData(fileId)) != 0;
 }

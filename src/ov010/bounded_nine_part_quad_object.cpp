@@ -51,8 +51,6 @@ s32 BoundedNinePartQuadObject::TryInitOnCreate() {
     return 1;
 }
 
-inline AngleLine::~AngleLine() {}
-
 inline NinePartQuadObject::~NinePartQuadObject() {}
 
 BOOL BoundedNinePartQuadObject::AdvanceNormalState() {

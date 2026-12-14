@@ -21,8 +21,6 @@ static inline BOOL IsScaleStateEqual(s32 value, s32 compareValue) {
     return value == compareValue;
 }
 
-inline AngleLine::~AngleLine() {}
-
 inline ThreePartQuadObject::~ThreePartQuadObject() {}
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 

@@ -184,7 +184,7 @@ extern FindSceneIndexFn gFindPieceStateAdvanceFuncs[];
 class FindScene : public ValueTableScene {
 public:
     FindScene() {}
-    virtual ~FindScene();
+    virtual ~FindScene() {}
     virtual s32 TryInitOnCreate();
     virtual void ProcessDeleteResult(s32 deleteResult);
     virtual s32 AdvanceOnExecute();

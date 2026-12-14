@@ -178,8 +178,6 @@ const ColliderParams gKuriboColliderParams = {0, 0x50000, 0x30000, 0x24000, 4,
 
 ProcessKindRecord gKuriboRecord = {{CreateKuribo, 0xef, 0x1e}, Kuribo::LoadKuriboFiles};
 
-inline TwoPointLine::~TwoPointLine() {}
-
 Process *CreateKuribo(void) {
     return new Kuribo();
 }

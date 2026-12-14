@@ -37,7 +37,7 @@ public:
 class LaneBridgeScene : public ValueTableScene {
 public:
     LaneBridgeScene() {}
-    virtual ~LaneBridgeScene();
+    virtual ~LaneBridgeScene() {}
     virtual s32 TryInitOnCreate();
     virtual void ProcessDeleteResult(s32 deleteResult);
     virtual s32 AdvanceOnExecute();

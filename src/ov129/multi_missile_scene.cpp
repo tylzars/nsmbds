@@ -1976,4 +1976,3 @@ ScoreToken::~ScoreToken() {}
 
 Supply::~Supply() {}
 
-inline MultiMissileScene::~MultiMissileScene() {}

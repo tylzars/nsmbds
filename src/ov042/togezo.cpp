@@ -1400,4 +1400,3 @@ Togezo *CreateWithMaskedParam(Vector *pos, u32 param) {
     return CreateWithStartValuesAs<Togezo>(PROCESS_KIND_TOGEZO, (param & 0x1113) | 0x8000, pos, NULL, NULL, NULL);
 }
 
-inline Togezo::~Togezo() {}

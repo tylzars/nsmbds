@@ -22,7 +22,7 @@ struct OutsideViewBounds {
 class StarCoin : public ModelObject {
 public:
     StarCoin() {}
-    virtual ~StarCoin();
+    virtual ~StarCoin() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual BOOL TryCreateModelsOrLocateTexture();
@@ -63,7 +63,7 @@ typedef BOOL (JumpStep::*JumpStepFn)();
 class JumpStep : public ModelObject {
 public:
     JumpStep() {}
-    virtual ~JumpStep();
+    virtual ~JumpStep() {}
     virtual s32 TryInitOnCreate();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();

@@ -17,7 +17,7 @@ typedef BOOL (TimedBump::*TimedBumpFn)(u8);
 
 class TimedBump : public BumpingBlock {
 public:
-    virtual ~TimedBump();
+    virtual ~TimedBump() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

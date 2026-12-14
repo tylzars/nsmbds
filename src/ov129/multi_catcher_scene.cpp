@@ -2140,4 +2140,3 @@ void MultiCatcherScene::DrawIntroNumber() {
     DrawFourDigitNumberWithMatrix(128, 96, mIntroNumber, 1, 0, 2048, 0, 0);
 }
 
-inline MultiCatcherScene::~MultiCatcherScene() {}

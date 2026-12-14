@@ -40,8 +40,6 @@ static inline BOOL IsWidgetMoveStateZero(MovingWidget *movingWidget) {
     return !IsWidgetMoveStateNonzero(movingWidget);
 }
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
 Process *CreateEntryScreen(void) {
     return new EntryScreen();
 }
@@ -412,8 +410,6 @@ void EntryScreenPopupMenu::HideMainScreenMessage() {
 void EntryScreenPopupMenu::HideSubScreenMessage() {
     gSubDispcntFlags &= ~3;
 }
-
-inline EntryScreen::~EntryScreen() {}
 
 u8 gRoundCountButtonImageIndices[2] = {0x48, 0x4a};
 

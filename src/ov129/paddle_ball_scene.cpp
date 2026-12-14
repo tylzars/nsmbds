@@ -1119,4 +1119,3 @@ void PaddleBallScene::UploadTileCycleImage(s32 cycleIndex, s32 imageIndex) {
     MIi_CpuCopy16(subSource, subDest, 32);
 }
 
-inline PaddleBallScene::~PaddleBallScene() {}

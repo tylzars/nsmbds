@@ -534,4 +534,3 @@ s32 WYougan::GetColliderSlotIndex(Collider *collider) {
 
 s32 WYougan::ReactToHazard() {}
 
-inline WYougan::~WYougan() {}

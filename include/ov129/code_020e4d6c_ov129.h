@@ -94,7 +94,7 @@ typedef void (MultiJumpScene::*MultiJumpSceneFn)();
 class MultiJumpScene : public MultiCameraScene {
 public:
     MultiJumpScene() {}
-    virtual ~MultiJumpScene();
+    virtual ~MultiJumpScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

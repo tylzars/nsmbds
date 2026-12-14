@@ -177,7 +177,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void ResetForStartCode(s32 startCode);
-    virtual ~MultiDropBinScene();
+    virtual ~MultiDropBinScene() {}
     void AdvanceTimerAndAlternatingOffset();
     void WriteBinMarkerTiles(s32 binIndex);
     void WriteBinTiles(s32 binIndex);

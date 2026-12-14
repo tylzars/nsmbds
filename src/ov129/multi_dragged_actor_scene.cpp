@@ -1084,4 +1084,3 @@ MultiEdgeShot::~MultiEdgeShot() {}
 
 MultiDraggedActor::~MultiDraggedActor() {}
 
-inline MultiDraggedActorScene::~MultiDraggedActorScene() {}

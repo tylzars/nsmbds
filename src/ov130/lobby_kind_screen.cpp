@@ -153,8 +153,6 @@ void LobbyKindButton::InitLobbyKindButton(s32 buttonIndex) {
     mImageIndex = gLobbyKindButtonImageIndices[buttonIndex];
 }
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
 void LobbyKindButton::DrawItem() {
     AddOamEntriesToSecondList(gOamSourceEntryTable[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
@@ -168,8 +166,6 @@ BOOL LobbyKindButton::TryTakeLobbyKindPress() {
     }
     return isTaken;
 }
-
-inline LobbyKindScreen::~LobbyKindScreen() {}
 
 u8 gLobbyKindButtonHalfSizes[2][2] = {{0x78, 0x1c}, {0x78, 0x1c}};
 

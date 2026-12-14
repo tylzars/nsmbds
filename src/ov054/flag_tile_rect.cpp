@@ -16,8 +16,6 @@ const u16 gFlagTileRectTileValues[6] = {0x84, 2, 0x10, 0x81, 0x14, 0};
 
 FlagTileRectFn gFlagTileRectTrackFlagFuncEntry = &FlagTileRect::AdvanceTrackFlag;
 
-inline FlagTileRect::~FlagTileRect() {}
-
 Process *CreateFlagTileRect(void) {
     return new FlagTileRect;
 }

@@ -411,6 +411,4 @@ BOOL AcquireScriptedCursorFiles(void) {
     return TRUE;
 }
 
-inline ScriptedCursor::~ScriptedCursor() {}
-
 ProcessKindRecord gScriptedCursorRecord = {{CreateScriptedCursor, 0x140, 0x127}, AcquireScriptedCursorFiles};

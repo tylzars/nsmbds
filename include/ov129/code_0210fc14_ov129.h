@@ -146,7 +146,7 @@ public:
     virtual void StampLinePoint(s32 stampCenterColumn, s32 stampCenterRow, s32 colorIndex, s32 stampSize);
     virtual void ResetForStartCode(s32 startCode);
     virtual void func_v32();
-    virtual ~MultiRoamerTrapScene();
+    virtual ~MultiRoamerTrapScene() {}
     void AdvanceMoveUntilIntroEnds(s32 roamerIndex);
     void AdvanceSetupThenEnterMove(s32 roamerIndex);
     void AdvanceRoamerImage(s32 roamerIndex);

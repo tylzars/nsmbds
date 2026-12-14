@@ -89,7 +89,7 @@ typedef void (MultiPlayerCardScene::*MultiPlayerCardSceneFn)();
 class MultiPlayerCardScene : public MultiSingleCameraScene {
 public:
     MultiPlayerCardScene() {}
-    virtual ~MultiPlayerCardScene();
+    virtual ~MultiPlayerCardScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

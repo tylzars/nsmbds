@@ -10,8 +10,6 @@ ProcessKindRecord gFallingPlatformRecord = {{CreateFallingPlatform, 0x48, 0x54},
 
 FallingPlatformFn gFallingPlatformDefaultFuncEntry = &FallingPlatform::AdvanceJitterThenFall;
 
-inline FallingPlatform::~FallingPlatform() {}
-
 Process *CreateFallingPlatform(void) {
     return new FallingPlatform;
 }

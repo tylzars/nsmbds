@@ -1259,4 +1259,3 @@ void CardHandScene::ShowPlayerBanner(s32 playerIndex) {
 
 DrawPosCard::~DrawPosCard() {}
 
-inline CardHandScene::~CardHandScene() {}

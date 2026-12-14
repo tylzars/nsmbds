@@ -20,7 +20,7 @@ public:
 class ObjRotCannon : public ReactiveObject {
 public:
     ObjRotCannon() {}
-    virtual ~ObjRotCannon();
+    virtual ~ObjRotCannon() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();

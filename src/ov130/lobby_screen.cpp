@@ -609,10 +609,6 @@ void SlotButton::ResetAndSlideOut() {
     StartSlideToRow(0, -1);
 }
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
-inline LobbyScreen::~LobbyScreen() {}
-
 s16 gStartButtonPosX[2] = {-128, 104};
 
 ProcessKind gKindRecord334 = {CreateLobbyScreen, 0x14e, 0x14e};

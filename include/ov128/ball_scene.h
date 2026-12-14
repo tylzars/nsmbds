@@ -112,7 +112,7 @@ public:
 class BallScene : public CameraScene {
 public:
     BallScene();
-    virtual ~BallScene();
+    virtual ~BallScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

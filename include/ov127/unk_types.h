@@ -144,7 +144,7 @@ public:
     void AdvanceSlideVertical2();
     void StartSlideFromTop();
     TouchButton();
-    ~TouchButton();
+    ~TouchButton() {}
     void DrawEntriesBobbing();
     void AdvanceSlideDownThenBob();
     void StartSlideDownAndBob();
@@ -354,7 +354,7 @@ typedef void (Particle::*ParticleFn)();
 class Particle {
 public:
     Particle();
-    ~Particle();
+    ~Particle() {}
     void DrawFixedEntry();
     void DrawEntryByTimer();
     void DrawByKind();

@@ -833,7 +833,7 @@ public:
 
 class LookAtCameraProcess : public CameraProcess {
 public:
-    virtual ~LookAtCameraProcess();
+    virtual ~LookAtCameraProcess() {}
 
     /* cc */ Vector mCamTarget;
     /* dc */ Vector mCamPos;

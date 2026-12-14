@@ -12,8 +12,6 @@
 #include "autoload_3/data_02085b10.h"
 #include "main/code_0201cd7c.h"
 
-inline AngleLine::~AngleLine() {}
-
 inline ThreePartQuadObject::~ThreePartQuadObject() {}
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 

@@ -8,8 +8,6 @@
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
 
-inline AngleLine::~AngleLine() {}
-
 BOOL RiderPlatform::TryCreateModelsOrLocateTexture() {
     return mThreePartQuad.TryLocateTextureById(0xc70b0596);
 }

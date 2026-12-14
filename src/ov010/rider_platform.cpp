@@ -7,8 +7,6 @@
 
 ProcessKindRecord gWavePlatformRecord = {{CreateWavePlatform, 0xb0, 0xd7}, LoadThreePartQuadTextureFile};
 
-inline AngleLine::~AngleLine() {}
-
 inline RiderPlatform::~RiderPlatform() {}
 
 Process *CreateWavePlatform(void) {

@@ -69,8 +69,6 @@ static inline BOOL func_ov130_02130680_inline(s32 touchIndex) {
     return isDownChanged;
 }
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
 EntryTab::EntryTab() {}
 
 Process *CreateEntryPickScreen(void) {
@@ -443,8 +441,6 @@ void EntryPickScreen::ClearTimerAndPrintEntryMessage(s32 entryIndex) {
     }
     RenderTextToScreenMap(messageIndex, 0, 0, 1, 0);
 }
-
-inline EntryPickScreen::~EntryPickScreen() {}
 
 void EntryPickScreen::NopAfterRandomAdvance() {}
 

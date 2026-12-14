@@ -88,7 +88,7 @@ public:
 class ScreenTransitionHolder {
 public:
     ScreenTransitionHolder();
-    ~ScreenTransitionHolder();
+    ~ScreenTransitionHolder() {}
 
     /* 0x000 */ ScreenTransition mScreenTransition;
 };

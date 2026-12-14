@@ -100,7 +100,7 @@ class Collider;
 class HammerBros : public AnimatedModelObject {
 public:
     HammerBros() {}
-    virtual ~HammerBros();
+    virtual ~HammerBros() {}
     virtual s32 TryInitOnCreate();
     virtual BOOL TryCreateModelsOrLocateTexture();
     virtual BOOL AdvanceNormalState();
@@ -396,7 +396,7 @@ typedef BOOL (EntranceCollider::*EntranceColliderFn)();
 
 class EntranceCollider : public ReactiveObject {
 public:
-    virtual ~EntranceCollider();
+    virtual ~EntranceCollider() {}
     virtual s32 TryInitOnCreate();
     virtual s32 DrawObject();
     virtual BOOL AdvanceNormalState();
@@ -428,7 +428,7 @@ typedef BOOL (FlagTileRect::*FlagTileRectFn)();
 
 class FlagTileRect : public ReactiveObject {
 public:
-    virtual ~FlagTileRect();
+    virtual ~FlagTileRect() {}
     virtual s32 TryInitOnCreate();
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceTrackFlag();
@@ -453,7 +453,7 @@ typedef BOOL (CoinCreator::*CoinCreatorFn)();
 
 class CoinCreator : public ReactiveObject {
 public:
-    virtual ~CoinCreator();
+    virtual ~CoinCreator() {}
     virtual s32 TryInitOnCreate();
     virtual BOOL AdvanceNormalState();
     BOOL AdvanceCreateCoins();
@@ -474,7 +474,7 @@ typedef BOOL (ViewTopObjectCreator::*ViewTopObjectCreatorFn)();
 
 class ViewTopObjectCreator : public ReactiveObject {
 public:
-    virtual ~ViewTopObjectCreator();
+    virtual ~ViewTopObjectCreator() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     void RequestEndIfNoPlayerInZone();
@@ -528,7 +528,7 @@ typedef BOOL (RouletteBlock::*RouletteBlockFn)();
 class RouletteBlock : public BumpableBlock {
 public:
     RouletteBlock() {}
-    virtual ~RouletteBlock();
+    virtual ~RouletteBlock() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -615,7 +615,7 @@ typedef BOOL (FlagToggleBlock::*FlagToggleBlockFn)();
 class FlagToggleBlock : public BumpableBlock {
 public:
     FlagToggleBlock() {}
-    virtual ~FlagToggleBlock();
+    virtual ~FlagToggleBlock() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -709,7 +709,7 @@ typedef BOOL (FlyingRandomBlock::*FlyingRandomBlockEndTestFn)();
 class FlyingRandomBlock : public ReactiveObject {
 public:
     FlyingRandomBlock() {}
-    virtual ~FlyingRandomBlock();
+    virtual ~FlyingRandomBlock() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -803,7 +803,7 @@ class CheckpointFlag;
 
 class CheckpointFlag : public ReactiveObject {
 public:
-    virtual ~CheckpointFlag();
+    virtual ~CheckpointFlag() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -838,7 +838,7 @@ typedef BOOL (WYougan::*WYouganFn)();
 // WYougan: yougan is Japanese for lava.
 class WYougan : public ReactiveObject {
 public:
-    virtual ~WYougan();
+    virtual ~WYougan() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -902,7 +902,7 @@ extern SurfaceStateEntry gStateEntries[];
 class Surface : public ReactiveObject {
 public:
     Surface();
-    virtual ~Surface();
+    virtual ~Surface() {}
     virtual s32 TryInitOnCreate();
     virtual BOOL TryPassExecuteGate();
     virtual s32 DrawObject();
@@ -971,7 +971,7 @@ public:
 class RegionPartMarker : public ReactiveObject {
 public:
     RegionPartMarker() {}
-    virtual ~RegionPartMarker();
+    virtual ~RegionPartMarker() {}
     virtual s32 TryInitOnCreate();
 };
 
@@ -1014,7 +1014,7 @@ typedef BOOL (FallingBlock::*FallingBlockFn)();
 class FallingBlock : public ReactiveObject {
 public:
     FallingBlock() {}
-    virtual ~FallingBlock();
+    virtual ~FallingBlock() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
@@ -1044,7 +1044,7 @@ typedef BOOL (FallingPlatform::*FallingPlatformFn)();
 class FallingPlatform : public ReactiveObject {
 public:
     FallingPlatform() {}
-    virtual ~FallingPlatform();
+    virtual ~FallingPlatform() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();

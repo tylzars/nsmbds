@@ -47,8 +47,6 @@
 #include "ov130/unk_types.h"
 #include "code_0205a340.h"
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
 const s32 gEntryCellRecordsByteSize = 360;
 const Vec3 gDrawWithScaleDefaultScale = {0x1000, 0x1000, 0x1000};
 const Vec3 gDrawWithScaleAddressDefaultScale = {0x1000, 0x1000, 0x1000};

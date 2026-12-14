@@ -31,7 +31,7 @@ typedef void (MultiLivesScene::*MultiLivesSceneHandlerFn)();
 class MultiLivesScene : public MultiCameraScene {
 public:
     MultiLivesScene() {}
-    virtual ~MultiLivesScene();
+    virtual ~MultiLivesScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

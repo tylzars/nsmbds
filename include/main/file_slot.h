@@ -130,7 +130,7 @@ public:
 #if !__option(dont_inline)
     Vector(const Vec3 *a) : CopyableVec3(*a) {}
 #endif
-    virtual ~Vector();
+    virtual ~Vector() {}
 };
 
 struct RotationAngles {
@@ -142,7 +142,7 @@ struct RotationAngles {
 class Rotation : public RotationAngles {
 public:
     Rotation();
-    virtual ~Rotation();
+    virtual ~Rotation() {}
 };
 
 #include "main/code_020030d8.h"

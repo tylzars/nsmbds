@@ -92,7 +92,7 @@ class AngleLine : public PointLine {
 public:
     AngleLine();
     virtual void RefreshPointsFromOwner();
-    virtual ~AngleLine();
+    virtual ~AngleLine() {}
     void SetDistancesAndLength(s32 startDistance, s32 endDistance);
     void SetStartDistanceAndLength(s32 startDistance);
     void SetEndDistanceAndLength(s32 endDistance);
@@ -112,7 +112,7 @@ class TwoPointLine : public PointLine {
 public:
     TwoPointLine();
     virtual void RefreshPointsFromOwner();
-    virtual ~TwoPointLine();
+    virtual ~TwoPointLine() {}
     void SortCoordinatesLeftToRight(s32 firstHorizontal, s32 firstVertical, s32 secondHorizontal, s32 secondVertical);
     void SortPointsLeftToRight(PlaneVector firstPoint, PlaneVector secondPoint);
     void SetupFromArgs(WorldObject *owner, s32 firstHorizontal, s32 firstVertical, s32 secondHorizontal,
@@ -127,7 +127,7 @@ public:
 class ThreePartLine : public PointLine {
 public:
     ThreePartLine();
-    virtual ~ThreePartLine();
+    virtual ~ThreePartLine() {}
     virtual void RefreshPointsFromOwner();
     virtual void func_v4();
     void SortPointsLeftToRight(PlaneVector firstPoint, PlaneVector secondPoint);
@@ -146,7 +146,7 @@ public:
 class CircleLine : public PointLine {
 public:
     CircleLine();
-    virtual ~CircleLine();
+    virtual ~CircleLine() {}
     virtual void RefreshPointsFromOwner();
     virtual void CarryRidersAlongLine();
     virtual void func_v4();
@@ -168,7 +168,7 @@ public:
 class BandPoint {
 public:
     BandPoint();
-    ~BandPoint();
+    ~BandPoint() {}
 
     /* 0x0 */ PlaneVector mPos;
     /* 0xc */ s32 mDistance;

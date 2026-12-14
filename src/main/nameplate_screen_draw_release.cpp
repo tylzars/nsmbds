@@ -8,8 +8,6 @@ u16 gNextObjectId = 0x181;
 u16 gLoadedObjectId = 0x181;
 NameplateScreenRecord gNameplateScreenRecord = {CreateNameplateScreen, 0x1470147};
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
 s32 NameplateScreen::DrawObject() {
     s32 i;
     if (mElements != NULL && mHasElements != 0) {

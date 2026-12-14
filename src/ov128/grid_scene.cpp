@@ -1617,8 +1617,6 @@ void GridScene::DrawParticles() {
     }
 }
 
-inline GridScene::~GridScene() {}
-
 void *gCellEntries[6] = {gCellZeroEntries.mStillEntries,      gCellZeroEntries.mSecondFrameEntries,
                          gCellZeroEntries.mThirdFrameEntries, gCellOneEntries.mStillEntries,
                          gCellOneEntries.mSecondFrameEntries, gCellOneEntries.mThirdFrameEntries};

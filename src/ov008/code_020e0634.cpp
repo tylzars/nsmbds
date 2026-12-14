@@ -14,8 +14,6 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline ScreenTransitionHolder::~ScreenTransitionHolder() {}
-
 BOOL StaffrollAndEnd::TryCreateModelsOrLocateTexture() {
     if (mStaffroll.TryInitModelsAndAnimations() == 0) {
         return FALSE;

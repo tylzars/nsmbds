@@ -153,4 +153,3 @@ s32 TimedBump::Release() {
     return 1;
 }
 
-inline TimedBump::~TimedBump() {}

@@ -64,7 +64,7 @@ extern u16 gMultiCardImageIndices[];
 class MultiPairScene : public MultiSingleCameraScene {
 public:
     MultiPairScene() {}
-    virtual ~MultiPairScene();
+    virtual ~MultiPairScene() {}
     virtual s32 TryInitOnCreate();
     void EnterResultWhenAllPairsMatched();
     void ResolveOpenedPair();

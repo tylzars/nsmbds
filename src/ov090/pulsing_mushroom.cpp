@@ -29,8 +29,6 @@
 #include "ov090/unk_types.h"
 #include "code_02044cc8.h"
 
-inline AngleLine::~AngleLine() {}
-
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
 ProcessKindRecord gPulsingMushroomRecord = {{CreatePulsingMushroom, 0xc1, 0xef}, LoadPulsingMushroomFiles};

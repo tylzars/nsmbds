@@ -30,8 +30,6 @@
 #include "ov090/unk_types.h"
 #include "code_02044cc8.h"
 
-inline AngleLine::~AngleLine() {}
-
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 ProcessKindRecord gSpringMushroomRecord = {{CreateSpringMushroom, 0xc2, 0xf0}, LoadSpringMushroomFiles};
 

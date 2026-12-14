@@ -621,4 +621,3 @@ void MultiPairScene::EnterResultWhenAllPairsMatched() {
     SetLowMusicTargetBigStepFlagOn();
 }
 
-inline MultiPairScene::~MultiPairScene() {}

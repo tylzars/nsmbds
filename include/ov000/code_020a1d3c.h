@@ -18,7 +18,7 @@ class Vector;
 class CourseScene : public ScreenTransitionProcess {
 public:
     CourseScene();
-    virtual ~CourseScene();
+    virtual ~CourseScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

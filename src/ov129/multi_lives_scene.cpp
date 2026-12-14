@@ -479,4 +479,3 @@ void RemoveLifeAndStartMarkerAtPos(PlaneVector &pos, s16 playerIndex) {
 
 RiseSwayMarker::~RiseSwayMarker() {}
 
-inline MultiLivesScene::~MultiLivesScene() {}

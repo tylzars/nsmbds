@@ -28,8 +28,6 @@
 #include "code_01ff9010.h"
 #include "main/input_repeat.h"
 
-inline ScreenTransitionHolder::~ScreenTransitionHolder() {}
-
 u8 gSelectedOptionIndex __attribute__((aligned(4)));
 void *gMessageFileBlock;
 s32 gFadeTimer;

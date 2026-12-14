@@ -29,8 +29,6 @@
 #include "ov090/unk_types.h"
 #include "code_02044cc8.h"
 
-inline AngleLine::~AngleLine() {}
-
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
 ProcessKindRecord gSeesawMushroomRecord = {{CreateSeesawMushroom, 0xbe, 0xec}, LoadSeesawMushroomFiles};

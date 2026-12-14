@@ -241,7 +241,7 @@ public:
         MTX_Identity44_(&mUnk_5c);
         MTX_Identity43_(&mViewMatrix);
     }
-    virtual ~CameraProcess();
+    virtual ~CameraProcess() {}
     virtual s32 DrawObject();
 
     /* 5c */ MtxFx44 mUnk_5c;
@@ -250,7 +250,7 @@ public:
 
 class CameraPose : public CameraProcess {
 public:
-    virtual ~CameraPose();
+    virtual ~CameraPose() {}
 
     /* cc */ Vector mCamTarget;
     /* dc */ Vector mCamPos;

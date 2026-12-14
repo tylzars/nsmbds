@@ -32,7 +32,7 @@ class EndFadeProcess : public EndOnFailedCreateProcess {
 public:
     BOOL TryPassGateSetFadeResetMusic();
     EndFadeProcess();
-    virtual ~EndFadeProcess();
+    virtual ~EndFadeProcess() {}
     virtual BOOL TryPassCreateGate();
     virtual void ProcessCreateResult(s32 createResult);
     virtual BOOL TryPassDeleteGate();

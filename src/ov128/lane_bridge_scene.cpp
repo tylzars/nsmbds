@@ -1353,4 +1353,3 @@ BOOL LaneBridgeScene::func_v37() {
 
 LaneBridgeParticle::~LaneBridgeParticle() {}
 
-inline LaneBridgeScene::~LaneBridgeScene() {}

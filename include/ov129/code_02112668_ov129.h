@@ -37,7 +37,7 @@ typedef void (MultiFallOutScene::*MultiFallOutSceneFn)();
 class MultiFallOutScene : public MultiCameraScene {
 public:
     MultiFallOutScene() {}
-    virtual ~MultiFallOutScene();
+    virtual ~MultiFallOutScene() {}
     virtual s32 TryInitOnCreate();
     void InitDrawingBgs();
     BOOL TryAllocRibbonForPlayer(TouchPoint *startPoint, TouchPoint *endPoint, s32 player);

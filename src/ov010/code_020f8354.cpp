@@ -464,4 +464,3 @@ BOOL CarryingSegmentChain::AdvanceNormalState() {
 
 inline SegmentChain::~SegmentChain() {}
 
-inline CarryingSegmentChain::~CarryingSegmentChain() {}

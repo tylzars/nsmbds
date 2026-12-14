@@ -48,8 +48,6 @@
 #include "code_0205a340.h"
 #include "main/oam_source_entry_tables.h"
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
 u8 gRowSpacingByPlayerCount[4] = {0x00, 0x38, 0x2c, 0x24};
 u8 gFirstRowByPlayerCount[4] = {0x00, 0x2a, 0x1e, 0x12};
 u8 gSlideRowByPlayerCountAndPlayer[4][4] = {

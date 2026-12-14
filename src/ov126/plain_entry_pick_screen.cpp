@@ -287,8 +287,6 @@ const s32 gPlainCellPaletteRows[4][9] = {
     {0, 1, 2, 3, 5, -1, -2, -1, 0},
 };
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
 BgVBlankWriter gBgVBlankWriter;
 
 static inline BOOL IsMoveStateSet(s32 value) {

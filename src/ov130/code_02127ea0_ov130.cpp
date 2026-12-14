@@ -4,8 +4,6 @@
 #include "ov130/unk_types.h"
 #include "ov130/code_021226e0_ov130.h"
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
 inline EntryMenuScreen::~EntryMenuScreen() {}
 
 Process *CreateKind329(void) {

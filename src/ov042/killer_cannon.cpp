@@ -21,8 +21,6 @@
 #include "ov000/world_object.h"
 #include "ov000/course_scene.h"
 
-inline TwoPointLine::~TwoPointLine() {}
-
 const s32 gHeapSizeByKind[2] = {0x60, 0x40};
 const s32 gCreateVerticalOffsetByKind[2] = {0x30000, 0x18000};
 ProcessKindRecord gMagnumBatteryRecord = {{CreateMagnumBattery, 0xf9, 0x25}, LoadMagnumBatteryFiles};

@@ -47,7 +47,7 @@ typedef s32 (KoopaNew::*KoopaNewIntNoArgFn)();
 class KoopaNew : public ReactiveObject {
 public:
     KoopaNew();
-    virtual ~KoopaNew();
+    virtual ~KoopaNew() {}
 // KoopaNew.mParticleKind: StartHeadParticles creates the emitter pair chosen by mKind for this value.
 #define KOOPA_NEW_PARTICLE_BY_KIND 0
     virtual s32 TryInitOnCreate();

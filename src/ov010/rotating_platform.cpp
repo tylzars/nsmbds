@@ -43,8 +43,6 @@ static inline void func_ov010_020daf10_inline3(s16 horizontal, s16 vertical) {
 
 inline ModelObject::~ModelObject() {}
 
-inline RotatingPlatform::~RotatingPlatform() {}
-
 RotatingPlatformFn gRotatingPlatformDefaultFuncEntry = &RotatingPlatform::AdvanceMotion;
 
 ProcessKindRecord gRotatingPlatformRecord = {{&CreateRotatingPlatform, 0xfe, 0x5b}, &LoadRotatingPlatformModel};

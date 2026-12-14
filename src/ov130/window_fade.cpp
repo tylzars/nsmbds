@@ -28,8 +28,6 @@ inline BlendBrightnessFade::BlendBrightnessFade() {
     mIsPositiveBrightness = 0;
 }
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
 u16 gFadeOutColorDefault = 0x7fff;
 u16 gFadeInColorDefault = 0x7fff;
 u8 gKindChars0[848] = {

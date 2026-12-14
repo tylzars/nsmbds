@@ -20,8 +20,6 @@
 #include "code_02044cc8.h"
 #include "ov000/tile_map_view_ov000.h"
 
-inline AngleLine::~AngleLine() {}
-
 static const s32 data_ov096_unused[2] = {0, 0};
 
 ProcessKindRecord gBarrelRecord = {{CreateBarrel, 0xd0, 0xff}, LoadBarrelNsbmd};

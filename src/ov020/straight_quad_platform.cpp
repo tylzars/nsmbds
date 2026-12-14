@@ -10,8 +10,6 @@
 #include "code_02061d7c.h"
 #include "code_01ff9010.h"
 
-inline AngleLine::~AngleLine() {}
-
 inline ThreePartQuadObject::~ThreePartQuadObject() {}
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 

@@ -37,20 +37,6 @@ EmptyLinkList::EmptyLinkList() {
 
 ObjectIdList::ObjectIdList() {}
 
-inline BandPoint::~BandPoint() {}
-
-inline AngleLine::~AngleLine() {}
-
-inline PlaneVector::~PlaneVector() {}
-
-inline TwoPointLine::~TwoPointLine() {}
-
-inline ScreenTransitionHolder::~ScreenTransitionHolder() {}
-
-inline Vector::~Vector() {}
-
-inline Rotation::~Rotation() {}
-
 // Not called. Its destructor calls make this file hold the copies of these destructors.
 void DestroyEach(Rotation *rotation, Vector *vector, ScreenTransitionHolder *holder, TwoPointLine *twoPointLine,
                  PlaneVector *planeVector, AngleLine *angleLine, BandPoint *bandPoint) {

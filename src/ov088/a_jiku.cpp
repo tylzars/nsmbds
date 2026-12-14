@@ -27,8 +27,6 @@
 #include "autoload_3/data_02085b10.h"
 #include "code_02044cc8.h"
 
-inline AngleLine::~AngleLine() {}
-
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
 ProcessKindRecord gAJikuRecord = {{CreateAJiku, 0xba, 0xe7}, LoadAJikuFilesAndResetNextZIndex};

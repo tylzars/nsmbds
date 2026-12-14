@@ -6,8 +6,6 @@
 #include "main/bounds_outside_view.h"
 #include "main/code_02006b64.h"
 
-inline StraightLine::~StraightLine() {}
-
 inline LineRiderU32S32ArgFn LineRider::AdvanceAlongSegmentedLineFunc() {
     return &LineRider::AdvanceAlongSegmentedLine;
 }

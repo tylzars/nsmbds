@@ -98,7 +98,7 @@ typedef void (DraggedActorScene::*DraggedActorSceneHandlerFn)();
 
 class DraggedActorScene : public ValueTableScene {
 public:
-    virtual ~DraggedActorScene();
+    virtual ~DraggedActorScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();

@@ -13,8 +13,6 @@
 
 inline StraightLine::StraightLine() {}
 
-inline StraightLine::~StraightLine() {}
-
 void LoadWBouNsbtx(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_W_BOU_NSBTX, 0);
 }

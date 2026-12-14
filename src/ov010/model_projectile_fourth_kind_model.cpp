@@ -23,8 +23,6 @@ const TileBoundsRecord gModelProjectileSideBounds = {0, 0x4000, 0};
 const TileBoundsRecord gModelProjectileUndersideBounds = {0, 0, 0x4000};
 const TileBoundsRecord gModelProjectileTopBounds = {0, 0, -0x4000};
 
-inline AngleLine::~AngleLine() {}
-
 FourthKindModel::FourthKindModel() {}
 
 FourthKindModel::~FourthKindModel() {}

@@ -1779,12 +1779,12 @@ gFakeChildState kind:data(any) addr:0x02085204
 data_02085208 kind:data(word[6]) addr:0x02085208
 @4501 kind:data(any) addr:0x02085220 local
 gNextProcessId kind:data(any) addr:0x02085224
-@1348 kind:data(any) addr:0x02085228 local
-@1354 kind:data(any) addr:0x02085230 local
-@1372 kind:data(any) addr:0x02085238 local
-@1360 kind:data(any) addr:0x02085240 local
-@1366 kind:data(any) addr:0x02085248 local
-@1378 kind:data(any) addr:0x02085250 local
+@1403 kind:data(any) addr:0x02085228 local
+@1409 kind:data(any) addr:0x02085230 local
+@1427 kind:data(any) addr:0x02085238 local
+@1415 kind:data(any) addr:0x02085240 local
+@1421 kind:data(any) addr:0x02085248 local
+@1433 kind:data(any) addr:0x02085250 local
 _ZTV7Process kind:data(word[20]) addr:0x02085258
 data_02085260 kind:data(word[2]) addr:0x02085260
 gLoopProcNumber kind:data(any) addr:0x020852a8
@@ -1792,13 +1792,13 @@ gLoopProcNameDraw kind:data(byte[5]) addr:0x020852ac
 gLoopProcNameNull kind:data(byte[5]) addr:0x020852b4
 gLoopProcNameDelete kind:data(byte[7]) addr:0x020852bc
 gLoopProcNameCreate kind:data(byte[7]) addr:0x020852c4
-@1715 kind:data(any) addr:0x020852cc local
-@1703 kind:data(any) addr:0x020852d4 local
-@1707 kind:data(any) addr:0x020852dc local
-@1719 kind:data(any) addr:0x020852e4 local
+@1770 kind:data(any) addr:0x020852cc local
+@1758 kind:data(any) addr:0x020852d4 local
+@1762 kind:data(any) addr:0x020852dc local
+@1774 kind:data(any) addr:0x020852e4 local
 gLoopProcNameConnect kind:data(byte[8]) addr:0x020852ec
 gLoopProcNameExecute kind:data(byte[8]) addr:0x020852f4
-@1711 kind:data(any) addr:0x020852fc local
+@1766 kind:data(any) addr:0x020852fc local
 data_02085304 kind:data(any) addr:0x02085304
 data_02085308 kind:data(any) addr:0x02085308
 data_0208530c kind:data(any) addr:0x0208530c

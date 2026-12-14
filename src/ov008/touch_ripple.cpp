@@ -22,12 +22,6 @@ const s32 gGlyphFirstSoundIds[26] = {0x34,  0x35,  0x39,  0x6e,  0x6f,  0x70,  0
 const s32 gGlyphSecondSoundIds[22] = {0x36,  0x37,  0x3b,  0x3c,  0x3d,  0x77,  0xf6,  0xfc,  0xff,  0x10a, 0x101,
                                       0x102, 0x104, 0x109, 0x10d, 0x10e, 0x10f, 0x110, 0x170, 0x174, 0x13a, 0x13e};
 
-inline CameraProcess::~CameraProcess() {}
-
-inline CameraPose::~CameraPose() {}
-
-inline FixedOrthographicCamera::~FixedOrthographicCamera() {}
-
 void DrawGlyphsIfStateInRange(void) {
     s32 state = gSubScreenState;
     if (state < 2) {

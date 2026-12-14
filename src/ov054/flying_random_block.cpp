@@ -720,4 +720,3 @@ BOOL FlyingRandomBlock::IsOutsideView() {
     return FALSE;
 }
 
-inline FlyingRandomBlock::~FlyingRandomBlock() {}

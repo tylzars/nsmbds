@@ -8,10 +8,6 @@
 #include "code_02061d7c.h"
 #include "code_01ff9010.h"
 
-inline CameraProcess::~CameraProcess() {}
-
-inline CameraPose::~CameraPose() {}
-
 void BulgeCurveStrip::RefreshControlPoints() {
     s32 i = mEndAngle >> 4;
     s32 endDistance = mEndDistance;

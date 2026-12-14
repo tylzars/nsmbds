@@ -51,9 +51,6 @@ s32 gSineByDegree[450] = {
     4094,  4095};
 s32 gWorldMapCameraShakeDirections[8][2] = {{0, 1}, {1, 1}, {1, 0}, {1, -1}, {0, -1}, {-1, -1}, {-1, 0}, {-1, 1}};
 
-inline CameraProcess::~CameraProcess() {}
-inline CameraPose::~CameraPose() {}
-
 void SetNodeKindFromNode(WorldMap *unusedArgument, s32 nodeIndex) {
     u8 kind = gCurrentNodes[nodeIndex].mKind;
     u32 worldIndex = gSaveCache.mWorldIndex;
@@ -330,8 +327,6 @@ void WorldMapCamera::AdvanceState() {
     }
     (this->*mStateFunc)();
 }
-
-inline WorldMapCamera::~WorldMapCamera() {}
 
 void (WorldMapCamera::*gWorldMapCameraStateEnterFuncs[])() = {&WorldMapCamera::NopHandler,
                                                               &WorldMapCamera::EnterToggleViewState};

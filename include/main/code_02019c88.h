@@ -40,7 +40,7 @@ class StraightLine : public Line {
 public:
     StraightLine();
     virtual s32 GetAngle();
-    virtual ~StraightLine();
+    virtual ~StraightLine() {}
     void SetAngleAndStoreChange(s16 newAngle);
     void CarryRider(LineRider *rider);
     void CarryRiders();

@@ -48,8 +48,6 @@
 #include "code_0205e9f8.h"
 #include "code_0205ea1c.h"
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
 inline SoundEntryPool::SoundEntryPool() {
     InitEntries();
 }

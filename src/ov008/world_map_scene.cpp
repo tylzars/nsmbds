@@ -57,9 +57,6 @@
 #include "main/input_repeat.h"
 #include "ov000/camera_process.h"
 
-inline CameraProcess::~CameraProcess() {}
-inline CameraPose::~CameraPose() {}
-
 ScaleWave::~ScaleWave() {}
 
 ButtonCombo::~ButtonCombo() {}
@@ -2529,4 +2526,3 @@ u8 GetPathBits(s32 worldIndex, s32 pathIndex, u32 mask) {
     return mask & gWorldMapTables[worldIndex].mPaths[pathIndex].mBits;
 }
 
-inline WorldMapScene::~WorldMapScene() {}

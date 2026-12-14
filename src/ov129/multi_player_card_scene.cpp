@@ -1056,4 +1056,3 @@ TallyPayoutCounter::~TallyPayoutCounter() {}
 
 PlayerCard::~PlayerCard() {}
 
-inline MultiPlayerCardScene::~MultiPlayerCardScene() {}

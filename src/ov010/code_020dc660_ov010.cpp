@@ -6,8 +6,6 @@ static inline BOOL IsScaleStateValueEqual(s32 value, s32 expected) {
     return value == expected;
 }
 
-inline AngleLine::~AngleLine() {}
-
 BOOL LoadNinePartQuadFilesWrapper(void) {
     LoadNinePartQuadFiles();
     return TRUE;

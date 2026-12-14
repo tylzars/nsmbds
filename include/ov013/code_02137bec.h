@@ -17,7 +17,7 @@ typedef BOOL (Koopafire::*KoopafireFn)(s32);
 class Koopafire : public ReactiveObject {
 public:
     Koopafire() {}
-    virtual ~Koopafire();
+    virtual ~Koopafire() {}
     virtual s32 TryCreateModelsOrLocateTexture();
     virtual void RequestEndOnEvent(ReactiveObject *other);
     BOOL AdvanceCurrentFunc(s32 funcArgument);

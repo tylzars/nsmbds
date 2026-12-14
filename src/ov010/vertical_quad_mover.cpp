@@ -13,8 +13,6 @@ static inline BOOL IsScaleStateValueEqual(s32 value, s32 expected) {
 
 ProcessKindRecord gKindRecord161 = {{CreateVerticalQuadMover, 0xa1, 0xc8}, LoadFileAndResetNextZIndex};
 
-inline AngleLine::~AngleLine() {}
-
 inline ThreePartQuadObject::~ThreePartQuadObject() {}
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 

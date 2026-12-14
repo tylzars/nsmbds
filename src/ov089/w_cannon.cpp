@@ -16,8 +16,6 @@
 #include "code_02044cc8.h"
 #include "autoload_3/scratch_matrix.h"
 
-inline TwoPointLine::~TwoPointLine() {}
-
 Process *CreateWCannon(void) {
     return new WCannon;
 }

@@ -13,7 +13,7 @@ typedef BOOL (GessoChild::*GessoChildFn)();
 class GessoChild : public ReactiveObject {
 public:
     GessoChild() {}
-    virtual ~GessoChild();
+    virtual ~GessoChild() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();

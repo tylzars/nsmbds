@@ -183,7 +183,7 @@ extern const s32 gMultiScoreBySentAwayCount[];
 class MultiFlyerShotScene : public LiveScene {
 public:
     MultiFlyerShotScene() {}
-    virtual ~MultiFlyerShotScene();
+    virtual ~MultiFlyerShotScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();

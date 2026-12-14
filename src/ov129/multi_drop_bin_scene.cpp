@@ -1602,4 +1602,3 @@ void MultiDropBinScene::AdvanceTimerAndAlternatingOffset() {
     SetMainBg3Scroll(0, offsetAmount);
 }
 
-inline MultiDropBinScene::~MultiDropBinScene() {}

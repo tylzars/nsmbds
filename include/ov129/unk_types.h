@@ -604,7 +604,7 @@ typedef void (MultiPieceZoneScene::*MultiPieceZoneSceneVoidNoArgFn)();
 class MultiPieceZoneScene : public LiveScene {
 public:
     MultiPieceZoneScene() {}
-    virtual ~MultiPieceZoneScene();
+    virtual ~MultiPieceZoneScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
@@ -793,7 +793,7 @@ typedef void (PaddleBallScene::*PaddleBallSceneIndexFn)(s32);
 class PaddleBallScene : public LiveScene {
 public:
     PaddleBallScene() {}
-    virtual ~PaddleBallScene();
+    virtual ~PaddleBallScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();

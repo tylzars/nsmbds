@@ -50,4 +50,3 @@ BOOL ObjWakame::AdvanceNormalState() {
     return TRUE;
 }
 
-inline ObjWakame::~ObjWakame() {}

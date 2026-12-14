@@ -945,4 +945,3 @@ BOOL MultiDraggableCardScene::IsAnyHandCardPlayable() {
 
 DraggableCard::~DraggableCard() {}
 
-inline MultiDraggableCardScene::~MultiDraggableCardScene() {}

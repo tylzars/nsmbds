@@ -57,8 +57,6 @@
 #include "code_02067258.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
 const s16 gEntryMenuRepeatFrameCounts[6] = {0x14, 0xc, 8, 6, 4, 0};
 
 void EntryMenuScreen::PickSelectedOrTouchedEntry() {

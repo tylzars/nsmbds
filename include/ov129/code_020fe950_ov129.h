@@ -58,7 +58,7 @@ struct GridPos {
 class BoardScene : public LiveScene {
 public:
     BoardScene() {}
-    virtual ~BoardScene();
+    virtual ~BoardScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();

@@ -103,8 +103,6 @@ inline RideHeightMushroomFn RideHeightMushroom::GetAdvanceUntilRiddenFromTryInit
     return &RideHeightMushroom::AdvanceUntilRidden;
 }
 
-inline AngleLine::~AngleLine() {}
-
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
 const ColliderParams gRideHeightMushroomColliderParams = {0, 0, 0, 0x8000, 4,

@@ -24,8 +24,6 @@
 #include "main/input_repeat.h"
 #include "ov000/camera_process.h"
 
-inline CameraProcess::~CameraProcess() {}
-
 Process *CreateWorldSelectScene(void) {
     return new WorldSelectScene();
 }
@@ -151,4 +149,3 @@ s32 WorldSelectScene::AdvanceOnExecute() {
     return 1;
 }
 
-inline WorldSelectScene::~WorldSelectScene() {}

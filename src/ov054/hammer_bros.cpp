@@ -37,8 +37,6 @@ const u16 gHammerBrosPaletteOffsetByIndex[2] = {0, 0};
 u16 gHammerBrosTexPlttBase;
 HammerBrosFn gHammerBrosFuncEntry = &HammerBros::AdvanceJumpAndThrowHammers;
 
-inline HammerBros::~HammerBros() {}
-
 void ReleaseOverlaysAndSlotFilesBothSets(void) {
     LoadOrReleaseOverlaysByRowValues(gCourseTables[13].mBytes, 0);
     ReleaseAllSlotFilesInBothSets();

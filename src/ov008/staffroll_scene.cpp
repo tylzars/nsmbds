@@ -21,9 +21,6 @@ static inline Vec3 *GetVectorAsVec3(Vector *vector) {
     return vector;
 }
 
-inline CameraProcess::~CameraProcess() {}
-inline CameraPose::~CameraPose() {}
-
 Process *CreateStaffrollScene(void) {
     return new StaffrollScene();
 }
@@ -107,8 +104,6 @@ s32 StaffrollScene::AdvanceOnExecute() {
     AdvanceFadeAndSelectionState();
     return 1;
 }
-
-inline StaffrollScene::~StaffrollScene() {}
 
 ProcessKind gStaffrollSceneRecord = {CreateStaffrollScene, 0xc, 0x13};
 

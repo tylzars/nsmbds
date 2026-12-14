@@ -369,4 +369,3 @@ BOOL ObjRotCannon::IsOutsideView() {
     return ReactiveObject::IsOutsideView();
 }
 
-inline ObjRotCannon::~ObjRotCannon() {}

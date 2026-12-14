@@ -31,8 +31,6 @@ static inline BOOL IsObjectInReactiveObjectGroup(ReactiveObject *reactiveObject)
 
 inline StraightLine::StraightLine() {}
 
-inline StraightLine::~StraightLine() {}
-
 Process *CreateHeightBumpSurface(void) {
     return new HeightBumpSurface();
 }

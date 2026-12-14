@@ -51,4 +51,3 @@ s32 RegionPartMarker::TryInitOnCreate() {
     return 0;
 }
 
-inline RegionPartMarker::~RegionPartMarker() {}

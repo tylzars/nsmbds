@@ -1537,8 +1537,6 @@ SinkingToken::~SinkingToken() {}
 
 RisingToken::~RisingToken() {}
 
-inline MultiGridScene::~MultiGridScene() {}
-
 inline MultiGridSceneVoidNoArgFn MultiGridScene::EnterShowCellsStateFunc() {
     return &MultiGridScene::EnterShowCellsState;
 }

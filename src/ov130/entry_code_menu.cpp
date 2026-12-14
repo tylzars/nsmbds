@@ -35,8 +35,6 @@ u16 gMenuEntryCodes[27] = {
     0x174, 0x173, 0x176, 0x177, 0x178, 0x179, 0x17a, 0x17b, 0x17c, 0x17d, 0x17e, 0x17f, 0x148,
 };
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
 Process *CreateEntryCodeMenu(void) {
     return new EntryCodeMenu();
 }

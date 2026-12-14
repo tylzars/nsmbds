@@ -36,7 +36,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void ResetForStartCode(s32 restartArg);
-    virtual ~MultiRingPieceScene();
+    virtual ~MultiRingPieceScene() {}
     BOOL DoesAnotherRoundRemain();
     void NopHandler();
     void StartRankMessage();

@@ -16,8 +16,6 @@
 #include "code_01ff9010.h"
 #include "code_01ffc968.h"
 
-inline ThreePartLine::~ThreePartLine() {}
-
 Process *CreateSaggingRope(void) {
     return new SaggingRope();
 }

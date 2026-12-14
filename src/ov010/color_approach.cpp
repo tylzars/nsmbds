@@ -2,8 +2,6 @@
 #include "main/code_020119e8.h"
 #include "ov010/code_02108bec.h"
 
-inline AngleLine::~AngleLine() {}
-
 ColorApproach::ColorApproach() {
     mChannels[0] = 0;
     mChannels[1] = 0;

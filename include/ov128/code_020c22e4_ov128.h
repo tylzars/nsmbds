@@ -12,7 +12,7 @@ typedef void (Ribbon::*RibbonFn)();
 class Ribbon {
 public:
     Ribbon();
-    ~Ribbon();
+    ~Ribbon() {}
     void RefreshGridOffsets(Vector *hitPoint, Vector *hitNormal);
     void UpdateGridNormals();
     void DrawVertexGrid();

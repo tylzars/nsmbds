@@ -1715,4 +1715,3 @@ void BallScene::DrawParticles() {
 
 BallParticle::~BallParticle() {}
 
-inline BallScene::~BallScene() {}

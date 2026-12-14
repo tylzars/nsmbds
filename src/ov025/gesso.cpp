@@ -634,4 +634,3 @@ BOOL Gesso::AdvanceDefeatedFlightState() {
 
 s32 Gesso::ReactToHazard() {}
 
-inline Gesso::~Gesso() {}

@@ -45,8 +45,6 @@ static inline BOOL func_ov130_02127794_inlineB(void) {
     return result;
 }
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
 Process *CreateTitleScreen(void) {
     return new TitleScreen();
 }

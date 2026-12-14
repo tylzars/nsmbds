@@ -47,8 +47,6 @@
 #include "autoload_3/data_02087650.h"
 #include "ov130/unk_types.h"
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
 s16 gFirstTextIndex = -1;
 s16 gPickedTableIndex = -1;
 u16 gObjectIdToRequest = 0x152;

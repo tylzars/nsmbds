@@ -12,7 +12,7 @@ class FixedOrthographicCamera;
 class StaffrollScene : public ScreenTransitionProcess {
 public:
     StaffrollScene() {}
-    virtual ~StaffrollScene();
+    virtual ~StaffrollScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

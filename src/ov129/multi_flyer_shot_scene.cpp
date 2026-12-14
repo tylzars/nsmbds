@@ -2130,4 +2130,3 @@ void MultiFlyerShotScene::AddBonusSparks(s32 bonusIndex) {
     }
 }
 
-inline MultiFlyerShotScene::~MultiFlyerShotScene() {}

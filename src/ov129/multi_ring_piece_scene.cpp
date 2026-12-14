@@ -709,4 +709,3 @@ BOOL MultiRingPieceScene::DoesAnotherRoundRemain() {
 
 RingPiece::~RingPiece() {}
 
-inline MultiRingPieceScene::~MultiRingPieceScene() {}

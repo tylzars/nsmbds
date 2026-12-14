@@ -1660,4 +1660,3 @@ MultiFindCounterRemoveToken::~MultiFindCounterRemoveToken() {}
 
 MultiFindCounterAddToken::~MultiFindCounterAddToken() {}
 
-inline MultiFindScene::~MultiFindScene() {}

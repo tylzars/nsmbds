@@ -25,8 +25,6 @@ StarCoinFn gRiseHoldAndFallFuncEntry = &StarCoin::AdvanceRiseHoldAndFall;
 
 inline ModelObject::~ModelObject() {}
 
-inline StarCoin::~StarCoin() {}
-
 Process *CreateStarCoin(void) {
     return new StarCoin;
 }

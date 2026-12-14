@@ -37,8 +37,6 @@ BOOL Kuruma4::TryCreateModelsOrLocateTexture() {
     return mKurumaLiftNsbtx.TryLocateTextureById(0x588);
 }
 
-inline AngleLine::~AngleLine() {}
-
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
 BOOL Kuruma4::IsTileBitSetAtPos(PlaneVector *pos) {

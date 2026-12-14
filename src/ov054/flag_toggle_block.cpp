@@ -17,8 +17,6 @@ BoundsRecord gFlagToggleBlockBoundsRecord = {
 
 const u8 gFlagToggleBlockImageIndices[4] = {7, 6, 0, 0};
 
-inline FlagToggleBlock::~FlagToggleBlock() {}
-
 Process *CreateFlagToggleBlock(void) {
     return new FlagToggleBlock;
 }

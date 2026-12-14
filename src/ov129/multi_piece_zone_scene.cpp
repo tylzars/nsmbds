@@ -1224,4 +1224,3 @@ void MultiPieceZoneScene::WriteZoneTileBlock(s32 slotIndex) {
     }
 }
 
-inline MultiPieceZoneScene::~MultiPieceZoneScene() {}

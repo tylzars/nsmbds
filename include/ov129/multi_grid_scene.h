@@ -103,7 +103,7 @@ typedef void (MultiGridScene::*MultiGridSceneIndexFn)(s32);
 class MultiGridScene : public LiveScene {
 public:
     MultiGridScene() {}
-    virtual ~MultiGridScene();
+    virtual ~MultiGridScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();

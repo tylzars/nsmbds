@@ -45,8 +45,6 @@ u32 gWorldNsbmdFileIds[8] = {FILE_MAP_WORLD1_NSBMD, FILE_MAP_WORLD2_NSBMD, FILE_
                              FILE_MAP_WORLD4_NSBMD, FILE_MAP_WORLD5_NSBMD, FILE_MAP_WORLD6_NSBMD,
                              FILE_MAP_WORLD7_NSBMD, FILE_MAP_WORLD8_NSBMD};
 
-inline CameraProcess::~CameraProcess() {}
-
 Process *CreateWorldSelectRing(void) {
     return new WorldSelectRing();
 }
@@ -196,8 +194,6 @@ BOOL AcquireWorldSelectRingFiles(void) {
 }
 
 ProcessKindRecord gWorldSelectRingRecord = {{CreateWorldSelectRing, 0x13d, 0x124}, AcquireWorldSelectRingFiles};
-
-inline WorldSelectRing::~WorldSelectRing() {}
 
 void (WorldSelectRing::*gWorldSelectRingStateEnterFuncs[])() = {&WorldSelectRing::NopEnterSelection,
                                                                 &WorldSelectRing::EnterSlideOffsetAndSelectedIndex};

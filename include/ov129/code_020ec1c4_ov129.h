@@ -98,7 +98,7 @@ typedef void (MultiRisingTargetScene::*MultiRisingTargetSceneFn)();
 class MultiRisingTargetScene : public LiveScene {
 public:
     MultiRisingTargetScene() {}
-    virtual ~MultiRisingTargetScene();
+    virtual ~MultiRisingTargetScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();

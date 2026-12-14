@@ -45,8 +45,6 @@
 #include "code_0207d1b8.h"
 #include "ov130/code_02124a70_ov130.h"
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
 s32 FindOrAddMatrix(OamRecord *records, s32 *usedCountPointer, s32 *matrix) {
     u32 *matrixWords = (u32 *) matrix;
     u16 firstValue = matrixWords[0] >> 4;

@@ -1382,4 +1382,3 @@ CounterAddToken::~CounterAddToken() {}
 
 MultiChain::~MultiChain() {}
 
-inline MultiChainScene::~MultiChainScene() {}

@@ -41,7 +41,7 @@ typedef void (ScriptedCursor::*ScriptedCursorFn)();
 class ScriptedCursor : public WorldObject {
 public:
     ScriptedCursor() {}
-    virtual ~ScriptedCursor();
+    virtual ~ScriptedCursor() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -107,7 +107,7 @@ public:
 
 class WorldSelectCamera : public CameraPose {
 public:
-    virtual ~WorldSelectCamera();
+    virtual ~WorldSelectCamera() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
@@ -128,7 +128,7 @@ public:
 
 class WorldMapCamera : public CameraPose {
 public:
-    virtual ~WorldMapCamera();
+    virtual ~WorldMapCamera() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
@@ -158,7 +158,7 @@ extern void (WorldMapCamera::*gWorldMapCameraStateAdvanceFuncs[])();
 
 class FixedOrthographicCamera : public CameraPose {
 public:
-    virtual ~FixedOrthographicCamera();
+    virtual ~FixedOrthographicCamera() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
@@ -182,7 +182,7 @@ extern void (FixedOrthographicCamera::*gFixedOrthographicCameraEnterFuncs[])();
 class SaveSlotScene : public ScreenTransitionProcess {
 public:
     SaveSlotScene() {}
-    virtual ~SaveSlotScene();
+    virtual ~SaveSlotScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -196,7 +196,7 @@ public:
 class WorldSelectScene : public ScreenTransitionProcess {
 public:
     WorldSelectScene() {}
-    virtual ~WorldSelectScene();
+    virtual ~WorldSelectScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -211,7 +211,7 @@ public:
 
 class WorldSelectRing : public WorldObject {
 public:
-    virtual ~WorldSelectRing();
+    virtual ~WorldSelectRing() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

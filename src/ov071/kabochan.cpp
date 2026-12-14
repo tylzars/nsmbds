@@ -345,4 +345,3 @@ s32 Kabochan::Release() {
     return 1;
 }
 
-inline Kabochan::~Kabochan() {}

@@ -8,8 +8,6 @@
 
 inline ModelObject::~ModelObject() {}
 
-inline AngleLine::~AngleLine() {}
-
 Process *CreateYajirusi(void) {
     return new Yajirusi();
 }

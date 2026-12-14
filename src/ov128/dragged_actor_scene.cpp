@@ -823,4 +823,3 @@ Faller::~Faller() {}
 
 EdgeShot::~EdgeShot() {}
 
-inline DraggedActorScene::~DraggedActorScene() {}

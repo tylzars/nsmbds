@@ -28,8 +28,6 @@ JumpStepFn gJumpStepNopFuncEntry = &JumpStep::NopHandler;
 
 inline ModelObject::~ModelObject() {}
 
-inline JumpStep::~JumpStep() {}
-
 Process *CreateJumpStep(void) {
     return new JumpStep;
 }

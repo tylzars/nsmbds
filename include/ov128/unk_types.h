@@ -104,7 +104,7 @@ typedef void (AmountSlot::*AmountSlotFn)();
 class AmountSlot {
 public:
     AmountSlot();
-    ~AmountSlot();
+    ~AmountSlot() {}
     void AdvanceAfterTimerToTargetAddAmount();
     void ResetSlot();
     void StartMoveToCorner(PlaneVector *startPos);
@@ -998,7 +998,7 @@ typedef void (DropBinScene::*DropBinSceneVoidNoArgFn)();
 class DropBinScene : public ValueTableScene {
 public:
     DropBinScene() {}
-    virtual ~DropBinScene();
+    virtual ~DropBinScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();

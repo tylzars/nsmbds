@@ -24,9 +24,6 @@
 #include "code_01ff9010.h"
 #include "ov000/camera_process.h"
 
-inline CameraProcess::~CameraProcess() {}
-inline LookAtCameraProcess::~LookAtCameraProcess() {}
-
 static inline Vec3 *func_ov009_020d3a94_inline(Vector *vector) {
     return vector;
 }

@@ -13,7 +13,7 @@ extern KindTableRecord gPieceSceneRecord;
 class PieceScene : public CameraScene {
 public:
     PieceScene() {}
-    virtual ~PieceScene();
+    virtual ~PieceScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();

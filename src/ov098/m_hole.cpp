@@ -14,8 +14,6 @@
 #include "code_02044cc8.h"
 #include "ov011/slot_player_state.h"
 
-inline AngleLine::~AngleLine() {}
-
 // Definition order sets the order of the member-pointer constants.
 inline MHoleFn MHole::AdvanceDecayFromNegativeOffsetFromAdvanceDecayFromPositiveOffset() {
     return &MHole::AdvanceDecayFromNegativeOffset;

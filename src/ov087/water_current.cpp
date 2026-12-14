@@ -20,8 +20,6 @@
 #include "main/code_020119e8.h"
 #include "ov087/water_current.h"
 
-inline AngleLine::~AngleLine() {}
-
 static inline BOOL func_ov087_0217e578_inline(s8 power, s32 comparedPower) {
     return power == comparedPower;
 }

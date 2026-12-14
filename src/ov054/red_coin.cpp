@@ -29,8 +29,6 @@ const u32 gRedCoinContentKinds[3] = {0x1088, 0x1089, 0x1087};
 
 inline ModelObject::~ModelObject() {}
 
-inline RedCoin::~RedCoin() {}
-
 Process *CreateRedCoin(void) {
     return new RedCoin;
 }

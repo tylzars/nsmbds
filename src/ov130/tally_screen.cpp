@@ -57,8 +57,6 @@ static inline u32 KeepOrAddEmitterEntryAtPosition(u32 emitterHandle, u32 emitter
     return KeepOrAddEmitterEntry(emitterHandle, emitterIndex, position, NULL, NULL, NULL, NULL);
 }
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
 Process *CreateTallyScreen(void) {
     return new TallyScreen();
 }
@@ -1365,8 +1363,6 @@ void BackgroundAffineWriter::UpdateScalePulse() {
     mMatrix.mElements[2] = -mMatrix.mElements[1];
     mMatrix.mElements[3] = mMatrix.mElements[0];
 }
-
-inline TallyScreen::~TallyScreen() {}
 
 const s32 gRankSoundIds[4] = {0x8a, 0x8b, 0x8c, 0x8d};
 

@@ -20,8 +20,6 @@
 
 inline StraightLine::StraightLine() {}
 
-inline StraightLine::~StraightLine() {}
-
 Process *CreatePendulumPlatform(void) {
     return new PendulumPlatform();
 }

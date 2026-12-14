@@ -8,9 +8,6 @@
 #include "code_01ff9010.h"
 #include "code_01ffcedc.h"
 
-inline CameraProcess::~CameraProcess() {}
-inline CameraPose::~CameraPose() {}
-
 void HangingStrip::UpdateLengthScale() {
     s32 scale;
     s32 targetScale;

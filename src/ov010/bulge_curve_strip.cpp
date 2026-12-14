@@ -16,8 +16,6 @@ inline PointValueStaticInitStub::PointValueStaticInitStub() {}
 
 static PointValueStaticInitStub sUnk02123414;
 
-inline CameraProcess::~CameraProcess() {}
-
 void ResetPointValues(void) {
     for (s32 i = 0; i < 32; i++) {
         gPointValues[i].mFlagTableIndex = POINT_VALUE_FLAG_TABLE_INDEX_UNUSED;

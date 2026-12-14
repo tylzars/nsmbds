@@ -1099,4 +1099,3 @@ BOOL PlayerPieces::RemoveLastVisiblePieceUnlessEmpty() {
 
 MultiPiece::~MultiPiece() {}
 
-inline MultiPieceScene::~MultiPieceScene() {}

@@ -32,8 +32,6 @@ AmountSlot gSlots[20];
 
 inline AmountSlot::AmountSlot() {}
 
-inline AmountSlot::~AmountSlot() {}
-
 void ResetSlots(void) {
     for (s32 slotIndex = 0; slotIndex < 20; slotIndex++) {
         gSlots[slotIndex].ResetSlot();

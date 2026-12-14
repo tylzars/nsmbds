@@ -249,4 +249,3 @@ void TiledPartQuadBar::RequestEndOnEvent(ReactiveObject *other) {
     this->RequestEnd();
 }
 
-inline TiledPartQuadBar::~TiledPartQuadBar() {}

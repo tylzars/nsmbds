@@ -10,14 +10,10 @@
 #include "ov012/unk_types.h"
 #include "code_02044cc8.h"
 
-inline AngleLine::~AngleLine() {}
-
 BOOL LoadFileAndResetNextZIndex(void) {
     LoadFileById(0xc70b0596);
     return ResetNextZIndex();
 }
-
-inline RotatingPlatform::~RotatingPlatform() {}
 
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 

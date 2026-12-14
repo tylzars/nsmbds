@@ -18,11 +18,6 @@
 static inline Vec3 *GetVectorAsVec3(Vector *vector) {
     return vector;
 }
-inline CameraProcess::~CameraProcess() {}
-
-inline CameraPose::~CameraPose() {}
-
-inline FixedOrthographicCamera::~FixedOrthographicCamera() {}
 
 ProcessKind gFixedOrthographicCameraRecord = {CreateFixedOrthographicCamera, 0x144, 4};
 

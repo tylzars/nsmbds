@@ -105,7 +105,7 @@ typedef void (MultiDraggedActorScene::*MultiDraggedActorSceneHandlerFn)();
 // ends when all but one actor have no life left.
 class MultiDraggedActorScene : public LiveScene {
 public:
-    virtual ~MultiDraggedActorScene();
+    virtual ~MultiDraggedActorScene() {}
     virtual s32 TryInitOnCreate();
     void AdvanceTrailState();
     void AdvanceDropperSequence();

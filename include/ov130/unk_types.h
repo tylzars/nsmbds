@@ -327,7 +327,7 @@ public:
 class LobbyKindScreen : public EndFadeProcess {
 public:
     LobbyKindScreen() {}
-    virtual ~LobbyKindScreen();
+    virtual ~LobbyKindScreen() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -690,7 +690,7 @@ public:
 class LobbyScreen : public EndFadeProcess {
 public:
     LobbyScreen() {}
-    virtual ~LobbyScreen();
+    virtual ~LobbyScreen() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -748,7 +748,7 @@ void ResetVramAllocators(void);
 class TallyScreen : public EndFadeProcess {
 public:
     TallyScreen() {}
-    virtual ~TallyScreen();
+    virtual ~TallyScreen() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -831,7 +831,7 @@ public:
 class EntryScreen : public EndFadeProcess {
 public:
     EntryScreen() {}
-    virtual ~EntryScreen();
+    virtual ~EntryScreen() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -864,7 +864,7 @@ public:
 class RouletteScreen : public EndFadeProcess {
 public:
     RouletteScreen() {}
-    virtual ~RouletteScreen();
+    virtual ~RouletteScreen() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -929,7 +929,7 @@ public:
 class EntryPickScreen : public EndFadeProcess {
 public:
     EntryPickScreen() {}
-    virtual ~EntryPickScreen();
+    virtual ~EntryPickScreen() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();
@@ -980,7 +980,7 @@ public:
 class PickedEntryScreen : public EndFadeProcess {
 public:
     PickedEntryScreen();
-    virtual ~PickedEntryScreen();
+    virtual ~PickedEntryScreen() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

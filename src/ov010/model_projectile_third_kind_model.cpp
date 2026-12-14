@@ -20,8 +20,6 @@ const ColliderParams gThirdKindAbsAngleOutsideParams = {0, 0x10000, 0x8000, 0x40
 const BoundsRect gThirdKindBoundsRect = {0, 0x10000, 0x10000, 0x10000};
 const s32 gThirdKindVelocityXs[2] = {0x1400, -0x1400};
 
-inline AngleLine::~AngleLine() {}
-
 ThirdKindModel::ThirdKindModel() {}
 
 ThirdKindModel::~ThirdKindModel() {}

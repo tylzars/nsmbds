@@ -1081,8 +1081,6 @@ void UnblockExecuteAndSetUnblockedFlag(void) {
     gCourseSceneFlags &= ~4;
 }
 
-inline CourseScene::~CourseScene() {}
-
 #include "main/code_02013c00.h"
 #include "main/file_slot.h"
 #include "ov000/code_020bec0c.h"

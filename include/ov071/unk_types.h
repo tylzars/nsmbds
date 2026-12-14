@@ -76,7 +76,7 @@ class Collider;
 class Kabochan : public ReactiveObject {
 public:
     Kabochan() {}
-    virtual ~Kabochan();
+    virtual ~Kabochan() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();

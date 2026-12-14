@@ -111,7 +111,7 @@ typedef void (WorldMapScene::*WorldMapSceneFn)();
 class WorldMapScene : public ScreenTransitionProcess {
 public:
     WorldMapScene() {}
-    virtual ~WorldMapScene();
+    virtual ~WorldMapScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

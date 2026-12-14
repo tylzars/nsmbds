@@ -1418,4 +1418,3 @@ s32 MultiTokenScene::func_v33() {
     return (u8) mCreationParam == 1;
 }
 
-inline MultiTokenScene::~MultiTokenScene() {}

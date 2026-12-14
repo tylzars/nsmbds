@@ -3960,8 +3960,6 @@ void TileFollower::AdvanceShallowLowerBottom() {
     }
 }
 
-inline AngleLine::~AngleLine() {}
-
 void TileFollower::AdvanceSteepRiseRight() {
     PlaneVector prevPos;
     s32 rowBase;

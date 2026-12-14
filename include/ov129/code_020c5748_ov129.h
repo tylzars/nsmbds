@@ -28,7 +28,7 @@ extern u16 gMultiRibbonTexPlttColors[16];
 class MultiTokenScene : public LiveScene {
 public:
     MultiTokenScene() {}
-    virtual ~MultiTokenScene();
+    virtual ~MultiTokenScene() {}
     virtual s32 TryInitOnCreate();
     virtual void ProcessDeleteResult(s32 deleteResult);
     virtual s32 AdvanceOnExecute();

@@ -32,8 +32,6 @@ inline TouchButtonFn TouchButton::GetDrawUnpressedEntryFunc() {
     return &TouchButton::DrawUnpressedEntry;
 }
 
-inline TouchButton::~TouchButton() {}
-
 TouchButton gButtons[6];
 
 inline TouchButtonFn TouchButton::GetDrawEntriesPulseFunc() {
@@ -139,8 +137,6 @@ const u8 *gKindChars[47] = {gKindChars0,
                             gPlayerEntriesChars};
 
 inline Particle::Particle() {}
-
-inline Particle::~Particle() {}
 
 Particle gParticles[64];
 

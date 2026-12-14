@@ -865,4 +865,3 @@ MultiPile::~MultiPile() {}
 
 MultiRisingTarget::~MultiRisingTarget() {}
 
-inline MultiRisingTargetScene::~MultiRisingTargetScene() {}

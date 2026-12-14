@@ -22,8 +22,6 @@
 u8 gRequestedObjectLatch = 1;
 u16 gRequestedObjectId = 0x181;
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
 #pragma thumb on
 EndFadeProcess::EndFadeProcess() {
     mGateBlockFlags |= PROCESS_FLAG_BLOCK_CHILD_EXECUTE;

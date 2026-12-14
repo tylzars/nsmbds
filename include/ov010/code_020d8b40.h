@@ -15,7 +15,7 @@ class RotatingPlatform : public ModelObject {
 public:
     static void RecordSlotAndStartTimer(RotatingPlatform *platform, ReactiveObject *otherObject);
     RotatingPlatform() {}
-    virtual ~RotatingPlatform();
+    virtual ~RotatingPlatform() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual BOOL TryCreateModelsOrLocateTexture();

@@ -1409,4 +1409,3 @@ void BoardScene::NopHandler() {}
 
 BoardCell::~BoardCell() {}
 
-inline BoardScene::~BoardScene() {}

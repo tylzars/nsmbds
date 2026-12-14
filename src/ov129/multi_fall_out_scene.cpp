@@ -616,6 +616,4 @@ FallOutMarker::~FallOutMarker() {}
 
 MultiRibbon::~MultiRibbon() {}
 
-inline MultiFallOutScene::~MultiFallOutScene() {}
-
 inline MultiRoamerTrapScene::MultiRoamerTrapScene() {}

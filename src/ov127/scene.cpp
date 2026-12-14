@@ -693,8 +693,6 @@ u32 AllocPaletteVramKey(u32 size, u32 fromStart) {
     return ((offset >> 3) & 0xffff) | ((size >> 3) << 16);
 }
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
 void ResetVramAllocators(void) {
     u32 textureBanks = GX_GetBankForTex();
     s32 slotCount;

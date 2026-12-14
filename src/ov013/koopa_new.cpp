@@ -4088,4 +4088,3 @@ BOOL KoopaNew::IsOutsideView() {
 
 KoopaNewPiece::~KoopaNewPiece() {}
 
-inline KoopaNew::~KoopaNew() {}

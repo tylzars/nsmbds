@@ -61,8 +61,6 @@ static inline BOOL IsBackButtonMoveStateNonzero(s32 moveState) {
     return moveState != 0;
 }
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
 inline EntryMenuScreen::~EntryMenuScreen() {}
 
 Process *CreatePickedEntryScreen(void) {
@@ -832,8 +830,6 @@ void NumberAdjustButton::DrawItem() {
     }
     AddOamEntriesToSecondList(gOamSourceEntryTable[mImageIndex + mIsAlternateImage], mPosX, mPosY);
 }
-
-inline PickedEntryScreen::~PickedEntryScreen() {}
 
 u8 gProceedButtonImageIndices[2] = {0x88, 0xc5};
 

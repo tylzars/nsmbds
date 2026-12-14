@@ -667,4 +667,3 @@ MultiJumpContactAddToken::~MultiJumpContactAddToken() {}
 
 MultiJumpCounterAddToken::~MultiJumpCounterAddToken() {}
 
-inline MultiJumpScene::~MultiJumpScene() {}

@@ -28,7 +28,7 @@ public:
         mX = x;
         mY = y;
     }
-    virtual ~PlaneVector();
+    virtual ~PlaneVector() {}
 
     /* 04 */ s32 mX;
     /* 08 */ s32 mY;

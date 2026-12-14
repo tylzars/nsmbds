@@ -1081,4 +1081,3 @@ Bombhei *CreateBombheiByKind(Vector *position, s32 kind) {
                                           NULL, NULL);
 }
 
-inline Bombhei::~Bombhei() {}

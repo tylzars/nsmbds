@@ -148,4 +148,3 @@ void GessoChild::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocit
 
 s32 GessoChild::ReactToHazard() {}
 
-inline GessoChild::~GessoChild() {}

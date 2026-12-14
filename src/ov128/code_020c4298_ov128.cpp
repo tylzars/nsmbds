@@ -85,8 +85,6 @@ inline Ribbon::Ribbon() {
     mStatus = 0;
 }
 
-inline Ribbon::~Ribbon() {}
-
 Ribbon *TryAllocRibbonFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
     TouchPoint pointDelta = firstPoint->ComputeDifference(secondPoint);
     if (ComputeAbsoluteTouchPosX(&pointDelta) < 8) {

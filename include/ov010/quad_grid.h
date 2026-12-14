@@ -54,7 +54,7 @@ typedef BOOL (TiledPartQuadBar::*TiledPartQuadBarFn)(s32);
 
 class TiledPartQuadBar : public ReactiveObject {
 public:
-    virtual ~TiledPartQuadBar();
+    virtual ~TiledPartQuadBar() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();

@@ -9,8 +9,6 @@
 
 ProcessKindRecord gSceneDriverRecord = {{CreateSceneDriver, 0x145, 0x133}, 0};
 
-inline CameraProcess::~CameraProcess() {}
-
 void ModelObject::NotifyBeforeDraw() {}
 
 void ModelObject::RefreshNodePositionsAfterDraw() {}

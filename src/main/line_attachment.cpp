@@ -1144,10 +1144,3 @@ void CircleLine::CarryRidersAlongLine() {
 
 void CircleLine::func_v4() {}
 
-inline CircleLine::~CircleLine() {}
-
-inline ThreePartLine::~ThreePartLine() {}
-
-inline TwoPointLine::~TwoPointLine() {}
-
-inline AngleLine::~AngleLine() {}

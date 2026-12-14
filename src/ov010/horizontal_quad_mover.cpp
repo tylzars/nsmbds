@@ -16,8 +16,6 @@ ProcessKindRecord gHorizontalQuadMoverKind162Record = {{CreateHorizontalQuadMove
                                                        LoadFileAndResetNextZIndex};
 ProcessKindRecord gHorizontalQuadMoverRecord = {{CreateHorizontalQuadMover, 0xa3, 0xca}, LoadFileAndResetNextZIndex};
 
-inline AngleLine::~AngleLine() {}
-
 inline ThreePartQuadObject::~ThreePartQuadObject() {}
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 

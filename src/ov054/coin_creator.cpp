@@ -12,8 +12,6 @@ ProcessKindRecord gCoinCreatorRecord = {{CreateCoinCreator, 0x5c, 0x77}, 0};
 
 CoinCreatorFn gCoinCreatorFuncEntry = &CoinCreator::AdvanceCreateCoins;
 
-inline CoinCreator::~CoinCreator() {}
-
 Process *CreateCoinCreator(void) {
     return new CoinCreator;
 }

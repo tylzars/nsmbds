@@ -126,7 +126,7 @@ public:
 class MultiChainScene : public LiveScene {
 public:
     MultiChainScene() {}
-    virtual ~MultiChainScene();
+    virtual ~MultiChainScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

@@ -29,8 +29,6 @@
 #include "ov130/hub_screen.h"
 #include "main/oam_source_entry_tables.h"
 
-inline EndFadeProcess::~EndFadeProcess() {}
-
 inline EntryMenuScreen::~EntryMenuScreen() {}
 
 Process *CreateHubScreen(void) {

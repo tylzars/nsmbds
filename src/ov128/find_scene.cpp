@@ -1485,8 +1485,6 @@ void FindScene::ProcessDeleteResult(s32 deleteResult) {
     gUnreadIsWindowActive = 0;
 }
 
-inline FindScene::~FindScene() {}
-
 inline FindSceneIndexFn FindScene::AdvanceMoveHorizontalFunc() {
     return &FindScene::AdvanceMoveHorizontal;
 }

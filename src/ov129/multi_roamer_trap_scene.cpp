@@ -1533,4 +1533,3 @@ void MultiRoamerTrapScene::DrawExtra() {
     DrawEntriesOnUpper(gExtraEntriesByImageIndex[mExtraImageIndex], mExtraPosX >> 12, mExtraPosY >> 12, -1, -1);
 }
 
-inline MultiRoamerTrapScene::~MultiRoamerTrapScene() {}

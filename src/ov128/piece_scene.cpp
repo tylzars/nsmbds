@@ -784,4 +784,3 @@ void AdvancePiecesAndRemovePair(void) {
 
 Piece::~Piece() {}
 
-inline PieceScene::~PieceScene() {}

@@ -70,7 +70,7 @@ typedef void (MultiDiceScene::*MultiDiceSceneFn)();
 class MultiDiceScene : public MultiSingleCameraScene {
 public:
     MultiDiceScene() {}
-    virtual ~MultiDiceScene();
+    virtual ~MultiDiceScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

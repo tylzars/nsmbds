@@ -258,4 +258,3 @@ s32 ObjE3Ring::Release() {
     return TRUE;
 }
 
-inline ObjE3Ring::~ObjE3Ring() {}

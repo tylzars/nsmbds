@@ -25,8 +25,6 @@
 #include "autoload_3/scratch_matrix.h"
 #include "code_02044cc8.h"
 
-inline AngleLine::~AngleLine() {}
-
 ProcessKindRecord gSwingRecord = {{CreateSwing, 0xe4, 0xbf}, LoadSwingNsbmd};
 
 Process *CreateSwing(void) {

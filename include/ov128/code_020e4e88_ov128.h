@@ -70,7 +70,7 @@ struct GridOffsetStep {
 
 class GridScene : public ValueTableScene {
 public:
-    virtual ~GridScene();
+    virtual ~GridScene() {}
     virtual s32 TryInitOnCreate();
     void DrawParticles();
     void AdvanceParticles();

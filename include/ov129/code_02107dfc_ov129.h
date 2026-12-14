@@ -58,7 +58,7 @@ typedef void (MultiMissileScene::*MultiMissileSceneFn)();
 class MultiMissileScene : public MultiCameraScene {
 public:
     void LoadBgAndObjGraphics();
-    virtual ~MultiMissileScene();
+    virtual ~MultiMissileScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 AdvanceOnExecute();

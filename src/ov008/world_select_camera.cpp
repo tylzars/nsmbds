@@ -18,9 +18,6 @@
 #include "main/input_repeat.h"
 #include "ov000/camera_process.h"
 
-inline CameraProcess::~CameraProcess() {}
-inline CameraPose::~CameraPose() {}
-
 Process *CreateWorldSelectCamera(void) {
     return new WorldSelectCamera();
 }
@@ -154,8 +151,6 @@ void WorldSelectCamera::AdvanceState() {
     }
     (this->*mStateFunc)();
 }
-
-inline WorldSelectCamera::~WorldSelectCamera() {}
 
 static inline void (WorldSelectCamera::*GetSelectCameraNopStateHandler())() {
     return &WorldSelectCamera::NopStateHandler;

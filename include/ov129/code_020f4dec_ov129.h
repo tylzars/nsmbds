@@ -186,7 +186,7 @@ extern void *gMultiThrownShotRotatedEntryLists[];
 class MultiCatcherScene : public LiveScene {
 public:
     MultiCatcherScene() {}
-    virtual ~MultiCatcherScene();
+    virtual ~MultiCatcherScene() {}
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();

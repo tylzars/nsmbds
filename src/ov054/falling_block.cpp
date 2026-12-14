@@ -12,8 +12,6 @@ ProcessKindRecord gFallingBlockRecord = {{CreateFallingBlock, 0x47, 0x53}, NULL}
 
 FallingBlockFn gFallingBlockDefaultFuncEntry = &FallingBlock::AdvanceJitterThenFall;
 
-inline FallingBlock::~FallingBlock() {}
-
 Process *CreateFallingBlock(void) {
     return new FallingBlock;
 }

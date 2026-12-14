@@ -1838,4 +1838,3 @@ MultiDie::~MultiDie() {}
 
 LiveToken::~LiveToken() {}
 
-inline MultiDiceScene::~MultiDiceScene() {}

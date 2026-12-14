@@ -1211,8 +1211,6 @@ void DropBinScene::AdvanceTimerAndAlternatingOffset() {
     SetMainBg3Scroll(0, scrollOffset);
 }
 
-inline DropBinScene::~DropBinScene() {}
-
 inline DropBinSceneIndexFn DropBinScene::AdvanceSpinnerTimerThenFallFunc() {
     return &DropBinScene::AdvanceSpinnerTimerThenFall;
 }

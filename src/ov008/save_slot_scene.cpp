@@ -19,8 +19,6 @@
 
 u32 gSaveSlotSceneBgPaletteSource;
 
-inline CameraProcess::~CameraProcess() {}
-
 Process *CreateSaveSlotScene(void) {
     return new SaveSlotScene();
 }
@@ -110,4 +108,3 @@ s32 SaveSlotScene::AdvanceOnExecute() {
     return 1;
 }
 
-inline SaveSlotScene::~SaveSlotScene() {}

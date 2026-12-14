@@ -7,8 +7,6 @@ const ColliderParams gEntranceColliderParams = {0, 0, 0x10000, 0x10000, 4, 0, 3,
 
 EntranceColliderFn gEntranceColliderFuncEntry = &EntranceCollider::AdvanceContactThenStartEntrance;
 
-inline EntranceCollider::~EntranceCollider() {}
-
 Process *CreateEntranceCollider(void) {
     return new EntranceCollider;
 }

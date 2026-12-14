@@ -14,7 +14,7 @@ class Collider;
 // Bombhei: hei is Japanese for a soldier, so a bomb soldier.
 class Bombhei : public ReactiveObject {
 public:
-    virtual ~Bombhei();
+    virtual ~Bombhei() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual s32 DrawObject();
