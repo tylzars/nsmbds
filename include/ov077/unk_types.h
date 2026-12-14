@@ -55,14 +55,6 @@ public:
     void UpdateSegmentPositions();
     BOOL AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(WakabaFn *newFuncEntry);
-    static WakabaFn GetAdvanceHoldBeforeEntryFunc();
-    static WakabaFn GetAdvanceEntryMoveFunc();
-    static WakabaFn GetAdvanceDefeatedFallFunc();
-    static WakabaFn GetAdvanceLookAroundAfterLandingFunc();
-    static WakabaFn GetAdvanceLookAroundAfterEntryFunc();
-    static WakabaFn GetAdvanceFallFunc();
-    static WakabaFn GetAdvanceLandingFunc();
-    static WakabaFn GetAdvanceCrawlFunc();
 
     /* 4a0 */ ModelRender mSideModel;
     /* 530 */ ModelRender mSegmentModel;

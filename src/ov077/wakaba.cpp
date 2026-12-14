@@ -9,11 +9,35 @@
 #include "code_0205a094.h"
 #include "code_01ffcedc.h"
 
+struct WakabaStartup {
+    WakabaStartup();
+};
+
+inline WakabaStartup::WakabaStartup() {
+    gHoldBeforeEntryFuncEntry = &Wakaba::AdvanceHoldBeforeEntry;
+    gEntryMoveFuncEntry = &Wakaba::AdvanceEntryMove;
+    gLookAroundAfterEntryFuncEntry = &Wakaba::AdvanceLookAroundAfterEntry;
+    gFallFuncEntry = &Wakaba::AdvanceFall;
+    gLandingFuncEntry = &Wakaba::AdvanceLanding;
+    gLookAroundAfterLandingFuncEntry = &Wakaba::AdvanceLookAroundAfterLanding;
+    gCrawlFuncEntry = &Wakaba::AdvanceCrawl;
+    gDefeatedFallFuncEntry = &Wakaba::AdvanceDefeatedFall;
+}
+WakabaFn gCrawlFuncEntry;
+WakabaFn gLookAroundAfterEntryFuncEntry;
+const s32 gEntryStartOffsetY[4] = {-0x20000, 0x8000, -0x18000, -0x18000};
+const s32 gEntryAccelerationX[4] = {0, 0, 0x400, -0x400};
+WakabaFn gLookAroundAfterLandingFuncEntry;
+
 inline ModelObject::~ModelObject() {}
 
 Process *CreateWakaba(void) {
     return new Wakaba();
 }
+
+ProcessKindRecord gWakabaRecord = {{CreateWakaba, 0x7e, 0x91}, LoadWakabaFiles};
+
+PathDirection gPathDirectionByFacing[4] = {{0x1000, 0}, {0, 0x1000}, {-0x1000, 0}, {0, -0x1000}};
 
 BOOL LoadWakabaFiles(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_WAKABA_NSBMD, 0);
@@ -21,6 +45,8 @@ BOOL LoadWakabaFiles(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_I_WAKABA_NSBMD, 0);
     return TRUE;
 }
+
+const s16 gEntryAngleX[4] = {0, -0x8000, 0, 0};
 
 BOOL Wakaba::SetCurrentFunc(WakabaFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
@@ -35,6 +61,8 @@ BOOL Wakaba::SetCurrentFunc(WakabaFn *newFuncEntry) {
     }
     return TRUE;
 }
+
+const s32 gEntryTargetOffsetX[4] = {0, 0, 0x12000, -0x2000};
 
 BOOL Wakaba::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == NULL) {
@@ -68,6 +96,10 @@ void Wakaba::UpdateSegmentPositions() {
         mSegmentPositions[i].z = trail.z - i * 0x1000;
     }
 }
+
+WakabaFn gEntryMoveFuncEntry;
+
+const s32 gAfterLookShiftX[4] = {0, 0, 0x4000, -0x4000};
 
 void Wakaba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     if (GetBlueShellSlideKind(reactiveObject) == 1) {
@@ -104,17 +136,25 @@ void Wakaba::ReactToPlayerAttack() {
     SetCurrentFunc(&gDefeatedFallFuncEntry);
 }
 
+WakabaFn gDefeatedFallFuncEntry;
+
+WakabaFn gLandingFuncEntry;
+
 void Wakaba::ReactToEnemyContact() {
     ReactiveObject::ReactToEnemyContact();
     mBehaviorState = 0;
     SetCurrentFunc(&gDefeatedFallFuncEntry);
 }
 
+const s32 gEntryStartOffsetX[4] = {0x10000, 0x10000, -0x8000, 0x18000};
+
 void Wakaba::ReactToBlueShellSlide() {
     ReactiveObject::ReactToBlueShellSlide();
     mBehaviorState = 0;
     SetCurrentFunc(&gDefeatedFallFuncEntry);
 }
+
+s16 gLookAngleZByFacing[2] = {0x1000, -0x1000};
 
 void Wakaba::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
     ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
@@ -130,11 +170,16 @@ s32 Wakaba::ReactToHazard() {
     return SetCurrentFunc(&gDefeatedFallFuncEntry);
 }
 
+const TileBoundsRecord gSideBounds = {0, 0x4000, 0x4000};
+
 void Wakaba::ReactToPowerThreeContact() {
     ReactiveObject::ReactToPowerThreeContact();
     mBehaviorState = 0;
     SetCurrentFunc(&gDefeatedFallFuncEntry);
 }
+
+const ColliderParams gBodyColliderParams = {0, 0x2000, 0x4000, 0x4000, 4,
+                                            0, 0xc3,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 
 BOOL Wakaba::AdvanceHoldBeforeEntry() {
     if (mCurrentFuncStep == 0) {
@@ -322,6 +367,10 @@ BOOL Wakaba::AdvanceLookAroundAfterEntry() {
 static inline BOOL IsFacingEqualEntryKind(s32 facing, s32 entryKind) {
     return facing == entryKind;
 }
+
+static WakabaStartup sWakabaStartup;
+
+const s16 gEntryAngleY[4] = {0, -0x8000, 0x2000, -0x2000};
 
 BOOL Wakaba::AdvanceFall() {
     if (mCurrentFuncStep == 0) {
@@ -846,6 +895,11 @@ BOOL Wakaba::AdvanceCrawl() {
     return TRUE;
 }
 
+WakabaFn gFallFuncEntry;
+
+const ColliderParams gHeadColliderParams = {0, 0x8000, 0x6000, 0x6000, 4,
+                                            0, 0xd3,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
+
 BOOL Wakaba::AdvanceDefeatedFall() {
     if (mCurrentFuncStep == 0) {
         mCollider.RemoveFromColliderList();
@@ -883,6 +937,8 @@ BOOL Wakaba::AdvanceDefeatedFall() {
     return TRUE;
 }
 
+WakabaFn gHoldBeforeEntryFuncEntry;
+
 BOOL Wakaba::AdvanceNormalState() {
     BoundsRect endBoundsRect;
 
@@ -910,6 +966,8 @@ BOOL Wakaba::TryCreateModelsOrLocateTexture() {
     }
     return mSegmentModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_WAKABA_NSBMD), 0, 0) != 0;
 }
+
+const s32 gEntryTargetOffsetY[4] = {0, -0x10000, 0, 0};
 
 s32 Wakaba::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
@@ -963,6 +1021,8 @@ s32 Wakaba::TryInitOnCreate() {
     return TRUE;
 }
 
+const TileBoundsRecord gEmptyBounds = {0, 0, 0, {0}};
+
 s32 Wakaba::DrawObject() {
     Vector drawPos = mPos;
     Rotation drawRotation = mRotation;
@@ -1013,6 +1073,8 @@ s32 Wakaba::DrawObject() {
     return TRUE;
 }
 
+const s32 gEntryAccelerationY[4] = {0x400, -0x400, 0, 0};
+
 void Wakaba::NotifyEndRequested() {
     mCollider.RemoveFromColliderList();
     mBodyCollider.RemoveFromColliderList();
@@ -1023,76 +1085,3 @@ s32 Wakaba::Release() {
     mBodyCollider.RemoveFromColliderList();
     return TRUE;
 }
-
-WakabaFn gCrawlFuncEntry;
-const TileBoundsRecord gSideBounds = {0, 0x4000, 0x4000};
-WakabaFn gEntryMoveFuncEntry;
-WakabaFn gLookAroundAfterLandingFuncEntry;
-const ColliderParams gHeadColliderParams = {0, 0x8000, 0x6000, 0x6000, 4,
-                                            0, 0xd3,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
-const s32 gEntryStartOffsetY[4] = {-0x20000, 0x8000, -0x18000, -0x18000};
-WakabaFn gDefeatedFallFuncEntry;
-s16 gLookAngleZByFacing[2] = {0x1000, -0x1000};
-const s32 gEntryAccelerationX[4] = {0, 0, 0x400, -0x400};
-const s32 gEntryAccelerationY[4] = {0x400, -0x400, 0, 0};
-ProcessKindRecord gWakabaRecord = {{CreateWakaba, 0x7e, 0x91}, LoadWakabaFiles};
-WakabaFn gHoldBeforeEntryFuncEntry;
-const s16 gEntryAngleY[4] = {0, -0x8000, 0x2000, -0x2000};
-const s32 gEntryTargetOffsetX[4] = {0, 0, 0x12000, -0x2000};
-WakabaFn gLandingFuncEntry;
-const s32 gAfterLookShiftX[4] = {0, 0, 0x4000, -0x4000};
-const ColliderParams gBodyColliderParams = {0, 0x2000, 0x4000, 0x4000, 4,
-                                            0, 0xc3,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
-const s32 gEntryTargetOffsetY[4] = {0, -0x10000, 0, 0};
-WakabaFn gFallFuncEntry;
-const s32 gEntryStartOffsetX[4] = {0x10000, 0x10000, -0x8000, 0x18000};
-const TileBoundsRecord gEmptyBounds = {0, 0, 0, {0}};
-const s16 gEntryAngleX[4] = {0, -0x8000, 0, 0};
-WakabaFn gLookAroundAfterEntryFuncEntry;
-PathDirection gPathDirectionByFacing[4] = {{0x1000, 0}, {0, 0x1000}, {-0x1000, 0}, {0, -0x1000}};
-
-inline WakabaFn Wakaba::GetAdvanceHoldBeforeEntryFunc() {
-    return &Wakaba::AdvanceHoldBeforeEntry;
-}
-
-inline WakabaFn Wakaba::GetAdvanceEntryMoveFunc() {
-    return &Wakaba::AdvanceEntryMove;
-}
-
-inline WakabaFn Wakaba::GetAdvanceDefeatedFallFunc() {
-    return &Wakaba::AdvanceDefeatedFall;
-}
-
-inline WakabaFn Wakaba::GetAdvanceLookAroundAfterLandingFunc() {
-    return &Wakaba::AdvanceLookAroundAfterLanding;
-}
-
-inline WakabaFn Wakaba::GetAdvanceLookAroundAfterEntryFunc() {
-    return &Wakaba::AdvanceLookAroundAfterEntry;
-}
-
-inline WakabaFn Wakaba::GetAdvanceFallFunc() {
-    return &Wakaba::AdvanceFall;
-}
-
-inline WakabaFn Wakaba::GetAdvanceLandingFunc() {
-    return &Wakaba::AdvanceLanding;
-}
-
-inline WakabaFn Wakaba::GetAdvanceCrawlFunc() {
-    return &Wakaba::AdvanceCrawl;
-}
-
-struct Init {
-    Init() {
-        gHoldBeforeEntryFuncEntry = Wakaba::GetAdvanceHoldBeforeEntryFunc();
-        gEntryMoveFuncEntry = Wakaba::GetAdvanceEntryMoveFunc();
-        gLookAroundAfterEntryFuncEntry = Wakaba::GetAdvanceLookAroundAfterEntryFunc();
-        gFallFuncEntry = Wakaba::GetAdvanceFallFunc();
-        gLandingFuncEntry = Wakaba::GetAdvanceLandingFunc();
-        gLookAroundAfterLandingFuncEntry = Wakaba::GetAdvanceLookAroundAfterLandingFunc();
-        gCrawlFuncEntry = Wakaba::GetAdvanceCrawlFunc();
-        gDefeatedFallFuncEntry = Wakaba::GetAdvanceDefeatedFallFunc();
-    }
-};
-static Init sInit;

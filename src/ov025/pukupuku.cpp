@@ -16,39 +16,41 @@
 #include "code_02044cc8.h"
 #include "ov000/tile_map_view_ov000.h"
 
-const u8 gPukupukuCrawlSides[] = {0, 1, 2, 3};
-const u16 gPukupukuTexPlttOffsets[] = {0, 2};
-const s16 gPukupukuRotateYawPerCallByFacing[] = {0x400, -0x400};
-const s16 gPukupukuAngleYByFacing[] = {0x4000, -0x4000};
-PukupukuFn gPukupukuBobFuncEntry = Pukupuku::AdvanceBobAndRotateToVelocityFunc();
-const s32 gPukupukuBobKindZeroStepY[] = {-0x100, 0x100};
-const s32 gPukupukuChaseRangeXByFacing[] = {0x68000, -0x68000};
-const s32 gPukupukuBobStepY[] = {-0x1c0, 0x1c0};
-const s32 gPukupukuBobKindZeroEndY[] = {-0x400, 0x400};
-const s32 gPukupukuBobKindNonzeroEndY[] = {-0x100, 0x100};
-const s32 gPukupukuVelocityXByFacing[] = {0x800, -0x800};
-const s32 gPukupukuBobKindNonzeroStepY[] = {-0x20, 0x20};
-const s32 gPukupukuTargetVelocityXByFacing[] = {0xc00, -0xc00};
-const s32 gPukupukuHopCreateVelocityXByFacing[] = {0xc00, -0xc00};
-const s32 gPukupukuBobLimitY[] = {-0x600, 0x600};
-const u16 gPukupukuCoinHistoryOffsets[] = {0x80, 0x68, 0x50, 0x38, 0x20, 0};
-const s32 gPukupukuSurfaceHeightOffsets[] = {0x10000, 0x20000, 0x30000};
-const s32 gPukupukuCrawlStartOffsetY[] = {-1, 0, 0x14000, 0};
+struct PukupukuStartup {
+    PukupukuStartup();
+};
+
+inline PukupukuStartup::PukupukuStartup() {
+    gPukupukuBobFuncEntry = &Pukupuku::AdvanceBobAndRotateToVelocity;
+    gPukupukuChaseFuncEntry = &Pukupuku::AdvanceChaseSlotObject;
+    gPukupukuCrawlFuncEntry = &Pukupuku::AdvanceCrawl;
+    gPukupukuHopFuncEntry = &Pukupuku::AdvanceHop;
+    gPukupukuUntilNearFuncEntry = &Pukupuku::AdvanceUntilSlotObjectNear;
+    gPukupukuAccelerateFuncEntry = &Pukupuku::AdvanceAccelerateAndBob;
+}
 const TileBoundsRecord gPukupukuCrawlTileBounds = {0, 0, 0, {0}};
-const s32 gPukupukuCrawlStartOffsetX[] = {0, 0x9000, 0, -0x9000};
 const ColliderParams gPukupukuColliderParams[] = {
     {0, 0x2000, 0x8000, 0x6000, 5, 0, 0x93, 0x406, 0, ResolveEnemyOrPlayerContact}};
-
-ProcessKindRecord gCoinTrailPukupukuRecord = {{CreateCoinTrailPukupuku, 0x1e, 0x2a}, LoadPukupukuFilesAndTexPlttBase};
-ProcessKindRecord gPukupukuRecord = {{CreatePukupuku, 0x1c, 0x28}, LoadPukupukuFilesAndTexPlttBase};
+const u16 gPukupukuTexPlttOffsets[] = {0, 2};
+const u16 gPukupukuCoinHistoryOffsets[] = {0x80, 0x68, 0x50, 0x38, 0x20, 0};
+PukupukuFn gPukupukuUntilNearFuncEntry;
+const s16 gPukupukuRotateYawPerCallByFacing[] = {0x400, -0x400};
 
 Process *CreatePukupuku(void) {
     return new Pukupuku;
 }
 
+const s32 gPukupukuBobKindZeroEndY[] = {-0x400, 0x400};
+
+ProcessKindRecord gPukupukuRecord = {{CreatePukupuku, 0x1c, 0x28}, LoadPukupukuFilesAndTexPlttBase};
+
+const s32 gPukupukuSurfaceHeightOffsets[] = {0x10000, 0x20000, 0x30000};
+
 Process *CreateCoinTrailPukupuku(void) {
     return new CoinTrailPukupuku;
 }
+
+u16 gPukupukuTexPlttBase;
 
 BOOL LoadPukupukuFilesAndTexPlttBase(void) {
     void *modelFile = AcquireHeapFileInActiveSlots(FILE_ENEMY_PUKUPUKU_NSBMD, 0);
@@ -67,6 +69,8 @@ BOOL LoadPukupukuFilesAndTexPlttBase(void) {
     return TRUE;
 }
 
+const s32 gPukupukuBobKindNonzeroStepY[] = {-0x20, 0x20};
+
 BOOL Pukupuku::SetCurrentFunc(PukupukuFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
@@ -79,6 +83,8 @@ BOOL Pukupuku::SetCurrentFunc(PukupukuFn *newFuncEntry) {
     }
     return TRUE;
 }
+
+const s32 gPukupukuTargetVelocityXByFacing[] = {0xc00, -0xc00};
 
 void Pukupuku::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == NULL) {
@@ -117,6 +123,12 @@ void Pukupuku::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveO
     }
 }
 
+ProcessKindRecord gCoinTrailPukupukuRecord = {{CreateCoinTrailPukupuku, 0x1e, 0x2a}, LoadPukupukuFilesAndTexPlttBase};
+
+PukupukuFn gPukupukuCrawlFuncEntry;
+
+static PukupukuStartup sPukupukuStartup;
+
 void Pukupuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     BOOL isHopping = mCurrentFuncEntry == &gPukupukuHopFuncEntry;
     if (isHopping) {
@@ -154,9 +166,13 @@ void Pukupuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
     }
 }
 
+const s32 gPukupukuCrawlStartOffsetY[] = {-1, 0, 0x14000, 0};
+
 void Pukupuku::ReactToStomp() {
     mCollider.RemoveFromColliderList();
 }
+
+const s16 gPukupukuAngleYByFacing[] = {0x4000, -0x4000};
 
 s32 Pukupuku::ReactToHazard() {
     if (mVariant == 2) {
@@ -197,6 +213,10 @@ void Pukupuku::ReactToEnemyContact() {
     }
 }
 
+PukupukuFn gPukupukuHopFuncEntry;
+
+PukupukuFn gPukupukuAccelerateFuncEntry;
+
 void Pukupuku::ReactToProjectile() {
     mCollider.RemoveFromColliderList();
     mModel.mFrameIndexCounter.mSpeedPerCall = 0x800;
@@ -216,6 +236,8 @@ void Pukupuku::ReactToProjectile() {
     }
 }
 
+const s32 gPukupukuChaseRangeXByFacing[] = {0x68000, -0x68000};
+
 BOOL Pukupuku::AdvanceDefeatedFlightState() {
     StartDropTrailCoins();
     if (mVariant == 2) {
@@ -232,6 +254,8 @@ BOOL Pukupuku::AdvanceDefeatedFlightState() {
     return TRUE;
 }
 
+const s32 gPukupukuBobKindZeroStepY[] = {-0x100, 0x100};
+
 void Pukupuku::SetFrameSpeedByUzuContact() {
     if (mChaseStep != 1) {
         if (mHasUzuContact != 0) {
@@ -241,6 +265,8 @@ void Pukupuku::SetFrameSpeedByUzuContact() {
         }
     }
 }
+
+const s32 gPukupukuBobNonzeroVelocityXByFacing[] = {0x400, -0x400};
 
 BOOL Pukupuku::AdvanceRotateToFacing() {
     if (mIsRotatingToFacing != 0) {
@@ -423,6 +449,8 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
     return TRUE;
 }
 
+const s32 gPukupukuBobLimitY[] = {-0x600, 0x600};
+
 BOOL Pukupuku::AdvanceCrawl() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -501,6 +529,8 @@ BOOL Pukupuku::AdvanceHop() {
     }
     return TRUE;
 }
+
+const s32 gPukupukuHopCreateVelocityXByFacing[] = {0xc00, -0xc00};
 
 BOOL Pukupuku::AdvanceUntilSlotObjectNear() {
     if (mCurrentFuncStep == 0) {
@@ -787,6 +817,10 @@ void Pukupuku::RequestEndTrailCoins() {
     }
 }
 
+PukupukuFn gPukupukuBobFuncEntry;
+
+PukupukuFn gPukupukuChaseFuncEntry;
+
 BOOL Pukupuku::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     if (mVariant == 0 || mVariant - 4 <= 2) {
@@ -812,6 +846,8 @@ BOOL Pukupuku::AdvanceNormalState() {
     }
     return TRUE;
 }
+
+const s32 gPukupukuBobKindNonzeroEndY[] = {-0x100, 0x100};
 
 s32 Pukupuku::DrawObject() {
     if (mVariant != 3) {
@@ -841,11 +877,17 @@ s32 Pukupuku::DrawObject() {
     return TRUE;
 }
 
+const u8 gPukupukuCrawlSides[] = {0, 1, 2, 3};
+
 void Pukupuku::NotifyBeforeDraw() {
     NNSG3dResMatData *matData = mModel.GetMatData(0);
     u16 texPlttOffset = gPukupukuTexPlttOffsets[mTexPlttIndex];
     matData->mTexPlttBase = texPlttOffset + gPukupukuTexPlttBase;
 }
+
+const s32 gPukupukuVelocityXByFacing[] = {0x800, -0x800};
+
+const s32 gPukupukuBobStepY[] = {-0x1c0, 0x1c0};
 
 void Pukupuku::NotifyEndRequested() {}
 
@@ -853,34 +895,4 @@ s32 Pukupuku::Release() {
     return TRUE;
 }
 
-PukupukuFn gPukupukuChaseFuncEntry = Pukupuku::AdvanceChaseSlotObjectFunc();
-const s32 gPukupukuBobNonzeroVelocityXByFacing[] = {0x400, -0x400};
-inline PukupukuFn Pukupuku::AdvanceCrawlFunc() {
-    return &Pukupuku::AdvanceCrawl;
-}
-
-inline PukupukuFn Pukupuku::AdvanceHopFunc() {
-    return &Pukupuku::AdvanceHop;
-}
-
-PukupukuFn gPukupukuCrawlFuncEntry = Pukupuku::AdvanceCrawlFunc();
-inline PukupukuFn Pukupuku::AdvanceChaseSlotObjectFunc() {
-    return &Pukupuku::AdvanceChaseSlotObject;
-}
-
-inline PukupukuFn Pukupuku::AdvanceUntilSlotObjectNearFunc() {
-    return &Pukupuku::AdvanceUntilSlotObjectNear;
-}
-
-inline PukupukuFn Pukupuku::AdvanceAccelerateAndBobFunc() {
-    return &Pukupuku::AdvanceAccelerateAndBob;
-}
-
-PukupukuFn gPukupukuHopFuncEntry = Pukupuku::AdvanceHopFunc();
-PukupukuFn gPukupukuUntilNearFuncEntry = Pukupuku::AdvanceUntilSlotObjectNearFunc();
-PukupukuFn gPukupukuAccelerateFuncEntry = Pukupuku::AdvanceAccelerateAndBobFunc();
-inline PukupukuFn Pukupuku::AdvanceBobAndRotateToVelocityFunc() {
-    return &Pukupuku::AdvanceBobAndRotateToVelocity;
-}
-
-u16 gPukupukuTexPlttBase;
+const s32 gPukupukuCrawlStartOffsetX[] = {0, 0x9000, 0, -0x9000};
