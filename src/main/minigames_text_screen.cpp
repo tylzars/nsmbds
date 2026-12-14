@@ -10,7 +10,7 @@
 #include "main/code_020046d8.h"
 #include "main/code_02005230.h"
 #include "main/code_02007f70.h"
-#include "main/code_0200f3d8.h"
+#include "main/code_0200e73c.h"
 #include "main/code_02018220.h"
 #include "main/code_02023acc.h"
 #include "main/screen_oam.h"

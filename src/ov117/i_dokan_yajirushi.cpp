@@ -1,7 +1,7 @@
 #include "ov117/i_dokan_yajirushi.h"
 #include "main/code_020119e8.h"
 #include "ov000/code_020a3e04.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "main/code_02005230.h"
 #include "main/code_02013c00.h"
 #include "code_0204430c.h"
@@ -10,7 +10,7 @@
 #include "ov010/code_02108bec.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov054/file_table_slot_image_oam_entries.h"
-#include "main/main_oam.h"
+#include "main/code_0200c7d4.h"
 
 Process *CreateIDokanYajirushi(void) {
     return new IDokanYajirushi;

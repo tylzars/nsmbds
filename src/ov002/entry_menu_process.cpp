@@ -16,7 +16,7 @@
 #include "main/code_02025a44.h"
 #include "main/screen_transition.h"
 #include "main/code_020119e8.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 #include "main/input_repeat.h"
 
 char gEntryTableTextError[] = "ERROR";

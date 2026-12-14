@@ -2,7 +2,7 @@
 #include "main/code_020119e8.h"
 #include "ov000/reactive_object.h"
 #include "ov000/code_020a3e04.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "main/code_02005230.h"
 #include "main/code_02009560.h"
 #include "main/code_02013c00.h"

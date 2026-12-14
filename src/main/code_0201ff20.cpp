@@ -1,15 +1,292 @@
+#include "main/code_0201ff20.h"
 #include "main/frame_counter.h"
-#include "main/code_020a0edc.h"
-#include "autoload_3/course_tables_rect_entries.h"
+#include "ov010/code_02108bec.h"
+#include "ov011/code_0212d6a0.h"
+#include "ov011/code_0212e180.h"
 #include "autoload_3/data_0208b320.h"
 #include "main/code_02025a44.h"
-#include "main/code_02005eb0.h"
 #include "main/code_02009560.h"
-#include "main/course_table.h"
-#include "main/code_020204d0.h"
-#include "ov011/slot_player_state.h"
+#include "main/code_020119e8.h"
+#include "code_0205a050.h"
+#include "code_0205a340.h"
 #include "main/code_02006b64.h"
+#include "main/code_020a0edc.h"
+#include "autoload_3/course_tables_rect_entries.h"
+#include "main/code_02005eb0.h"
+#include "main/course_table.h"
+#include "ov011/slot_player_state.h"
 #include "ov000/course_scene.h"
+
+const u16 gSlotPlayerObjectIds[2] = {0x15, 0x15};
+
+static inline NNSG3dResMat *GetMaterialTable(NNSG3dResMdl *model);
+
+static inline NNSG3dResMatData *GetMaterialByIndex(NNSG3dResMat *materialTable, u32 index);
+
+static inline NNSG3dResMdl *GetModelByIndex(NNSG3dResMdlSet *modelSet, u32 index);
+
+void ResumeAndStartSeqAtNormalTempo(s32 sequenceId) {
+    ResumeCurrentSeqAndStopSecondSeq(0, 30);
+    StartSeqUnlessCurrent(sequenceId, 0);
+    SetSeqTempoRatio(0x100);
+}
+
+s32 LoadMarioMatTextureParams(void) {
+    NNSG3dResMat *materialTable = NULL;
+    NNSG3dResMdlSet *modelSet;
+    NNSG3dResMdl *model;
+    NNSG3dResMatData *material;
+    NNSG3dResMatData *materialData;
+    NNSG3dResMat *materialBlock;
+    u32 i;
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52c06dc, 1));
+    model = GetModelByIndex(modelSet, 0);
+    materialTable = GetMaterialTable(model);
+    material = GetMaterialByIndex(materialTable, 0);
+    SetMatTexPlttBase(0, material->mTexPlttBase);
+    SetMatTexImageParam(0, material->mTexImageParam);
+    model = GetModelByIndex(modelSet, 1);
+    materialTable = GetMaterialTable(model);
+    material = GetMaterialByIndex(materialTable, 0);
+    SetMatTexPlttBase(1, material->mTexPlttBase);
+    SetMatTexImageParam(1, material->mTexImageParam);
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52a06d9, 1));
+    model = GetModelByIndex(modelSet, 0);
+    materialBlock = PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+    materialTable = materialBlock;
+    material = GetMaterialByIndex(materialTable, 1);
+    SetMatTexPlttBase(2, material->mTexPlttBase);
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        material = GetMaterialByIndex(materialTable, i);
+        SetMatTexImageParam(i + 2, material->mTexImageParam);
+    }
+
+    model = GetModelByIndex(modelSet, 1);
+    materialTable = GetMaterialTable(model);
+    material = GetMaterialByIndex(materialTable, 1);
+    SetMatTexPlttBase(3, material->mTexPlttBase);
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        material = GetMaterialByIndex(materialTable, i);
+        SetMatTexImageParam(i + 4, material->mTexImageParam);
+    }
+
+    model = GetModelByIndex(
+        (modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52b06da, 1))), 0);
+    materialTable = GetMaterialTable(model);
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        materialData = GetMaterialByIndex(materialTable, i);
+        SetMatTexImageParam(i + 6, materialData->mTexImageParam);
+    }
+
+    model = GetModelByIndex(modelSet, 1);
+    materialTable = GetMaterialTable(model);
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        material = GetMaterialByIndex(materialTable, i);
+        SetMatTexImageParam(i + 8, material->mTexImageParam);
+    }
+
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52806d7, 1));
+    model = GetModelByIndex(modelSet, 0);
+    materialTable = GetMaterialTable(model);
+    material = GetMaterialByIndex(materialTable, 1);
+    SetMatTexPlttBase(4, material->mTexPlttBase);
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        material = GetMaterialByIndex(materialTable, i);
+        SetMatTexImageParam(i + 10, material->mTexImageParam);
+    }
+
+    model = GetModelByIndex(modelSet, 1);
+    materialTable = GetMaterialTable(model);
+    material = GetMaterialByIndex(materialTable, 1);
+    SetMatTexPlttBase(5, material->mTexPlttBase);
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        material = GetMaterialByIndex(materialTable, i);
+        SetMatTexImageParam(i + 12, material->mTexImageParam);
+    }
+
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52906d8, 1));
+    model = GetModelByIndex(modelSet, 0);
+    materialTable = GetMaterialTable(model);
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        material = GetMaterialByIndex(materialTable, i);
+        SetMatTexImageParam(i + 14, material->mTexImageParam);
+    }
+
+    return 1;
+}
+
+s32 LoadLuigiMatTextureParams(void) {
+    NNSG3dResMdlSet *modelSet;
+    NNSG3dResMat *materialTable;
+    u32 i;
+    NNSG3dResMatData *material;
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52606d6, 1));
+    material = GetMaterialByIndex(GetMaterialTable(GetModelByIndex(modelSet, 0)), 0);
+    SetMatTexPlttBase(6, material->mTexPlttBase);
+    SetMatTexImageParam(16, material->mTexImageParam);
+    material = GetMaterialByIndex(GetMaterialTable(GetModelByIndex(modelSet, 1)), 0);
+    SetMatTexPlttBase(7, material->mTexPlttBase);
+    SetMatTexImageParam(17, material->mTexImageParam);
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52406d3, 1));
+    materialTable = GetMaterialTable(GetModelByIndex(modelSet, 0));
+    SetMatTexPlttBase(8, GetMaterialByIndex(materialTable, 1)->mTexPlttBase);
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        SetMatTexImageParam(i + 18, GetMaterialByIndex(materialTable, i)->mTexImageParam);
+    }
+    materialTable = GetMaterialTable(GetModelByIndex(modelSet, 1));
+    SetMatTexPlttBase(9, GetMaterialByIndex(materialTable, 1)->mTexPlttBase);
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        SetMatTexImageParam(i + 20, GetMaterialByIndex(materialTable, i)->mTexImageParam);
+    }
+    AcquireHeapFileInActiveSlots(0xc52506d4, 1);
+    materialTable = GetMaterialTable(GetModelByIndex(modelSet, 0));
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        SetMatTexImageParam(i + 22, GetMaterialByIndex(materialTable, i)->mTexImageParam);
+    }
+    materialTable = GetMaterialTable(GetModelByIndex(modelSet, 1));
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        SetMatTexImageParam(i + 24, GetMaterialByIndex(materialTable, i)->mTexImageParam);
+    }
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52206d1, 1));
+    materialTable = GetMaterialTable(GetModelByIndex(modelSet, 0));
+    SetMatTexPlttBase(10, GetMaterialByIndex(materialTable, 1)->mTexPlttBase);
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        SetMatTexImageParam(i + 26, GetMaterialByIndex(materialTable, i)->mTexImageParam);
+    }
+    materialTable = GetMaterialTable(GetModelByIndex(modelSet, 1));
+    SetMatTexPlttBase(11, GetMaterialByIndex(materialTable, 1)->mTexPlttBase);
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        SetMatTexImageParam(i + 28, GetMaterialByIndex(materialTable, i)->mTexImageParam);
+    }
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) AcquireHeapFileInActiveSlots(0xc52306d2, 1));
+    materialTable = GetMaterialTable(GetModelByIndex(modelSet, 0));
+    for (i = 0; i < materialTable->mDict.mNumEntry; i++) {
+        SetMatTexImageParam(i + 30, GetMaterialByIndex(materialTable, i)->mTexImageParam);
+    }
+    return 1;
+}
+
+s32 LoadSlotPlayerFiles(void) {
+    s32 isLinkSession;
+    AcquireHeapFileInActiveSlots(FILE_PLAYER_PL_LZ_BIN, 1);
+    AcquireHeapFileInActiveSlots(FILE_PLAYER_PL2_LZ_BIN, 1);
+    isLinkSession = gLinkSessionKind != 0;
+    if (!isLinkSession) {
+        AcquireHeapFileInActiveSlots(FILE_PLAYER_PLNOVS_LZ_BIN, 1);
+    }
+    AcquireHeapFileInActiveSlots(0xc52706db, 1);
+    AcquireHeapFileInActiveSlots(0xc52006d5, 1);
+    if (GetSlotCount() == 1) {
+        if (GetSlotCharacter(0) == 1) {
+            AcquireHeapFileInActiveSlots(FILE_PLAYER_PL_LUIGI_LZ_BIN, 1);
+            LoadLuigiMatTextureParams();
+        } else {
+            AcquireHeapFileInActiveSlots(FILE_PLAYER_PL_MARIO_LZ_BIN, 1);
+            LoadMarioMatTextureParams();
+        }
+    } else {
+        AcquireHeapFileInActiveSlots(FILE_PLAYER_PL_LUIGI_LZ_BIN, 1);
+        AcquireHeapFileInActiveSlots(FILE_PLAYER_PL_MARIO_LZ_BIN, 1);
+        LoadMarioMatTextureParams();
+        LoadLuigiMatTextureParams();
+    }
+    LoadTwoMatTextureParams();
+    LoadOneMatTextureParams();
+    return 1;
+}
+
+void ResetAllSlots(void) {
+    s32 i;
+    s32 j;
+    for (i = 0; i < 2; i++) {
+        s32 isLinkSession;
+        gObjectBySlot[i] = NULL;
+        gLivesRemaining[i] = 5;
+        gCoinCounts[i] = 0;
+        gScores[i] = 0;
+        isLinkSession = gLinkSessionKind != 0;
+        if (!isLinkSession) {
+            gSlotStoredPowers[i] = 1;
+        } else {
+            gSlotStoredPowers[i] = 0;
+        }
+        SetSlotPower(i, 0);
+        for (j = 0; j < 4; j++) {
+            gJumpPressedHistory[i][j] = 0;
+            gJumpDownHistory[i][j] = 0;
+        }
+    }
+}
+
+void SlotPlayer::SetSlotObject(s32 slotIndex) {
+    gObjectBySlot[slotIndex] = this;
+}
+
+SlotPlayer *GetObjectBySlot(u32 slot) {
+    return gObjectBySlot[slot];
+}
+
+SlotPlayer *GetCurrentSlotObject(void) {
+    return gObjectBySlot[gCurrentSlot];
+}
+
+void CreateSlotObject(u32 slotIndex, u32 character, u32 paramUpperBits, Vector *position, Rotation *rotation) {
+    gObjectBySlot[slotIndex] = (SlotPlayer *) CreateWithStartValues(
+        gSlotPlayerObjectIds[character], (slotIndex & 15) + ((paramUpperBits & ~0xff) + ((character & 15) << 4)),
+        position, rotation, NULL, NULL);
+}
+
+void SetLivesRemaining(s32 slotIndex, s32 lives) {
+    gLivesRemaining[slotIndex] = lives;
+}
+
+s32 GetSlotLivesRemaining(s32 slotIndex) {
+    return gLivesRemaining[slotIndex];
+}
+
+static inline u32 *GetDictEntryOffsetPointer(NNSG3dResDict *dictionary, u32 index) {
+    NNSG3dResDictEntryHeader *entryHeader = PTR_AT(NNSG3dResDictEntryHeader, dictionary, dictionary->mOfsEntry);
+    return &PTR_AT(NNSG3dResDictEntryHeader, entryHeader, entryHeader->mSizeUnit * index)->mUnk_04;
+}
+
+static inline NNSG3dResMdl *GetModelByIndex(NNSG3dResMdlSet *modelSet, u32 index) {
+    return PTR_AT(NNSG3dResMdl, modelSet, *GetDictEntryOffsetPointer(&modelSet->mDict, index));
+}
+
+static inline NNSG3dResMat *GetMaterialTable(NNSG3dResMdl *model) {
+    return PTR_AT(NNSG3dResMat, model, model->mOfsMat);
+}
+
+static inline NNSG3dResMatData *GetMaterialByIndex(NNSG3dResMat *materialTable, u32 index) {
+    return PTR_AT(NNSG3dResMatData, materialTable, *GetDictEntryOffsetPointer(&materialTable->mDict, index));
+}
+
+void AddLifeToSlot(u32 slotIndex) {
+    if (slotIndex & ~1) {
+        return;
+    }
+    if (gLivesRemaining[slotIndex] < 99) {
+        gLivesRemaining[slotIndex] += 1;
+    }
+}
+
+s32 RemoveLifeFromSlot(u32 slotIndex) {
+    s32 isLinkSession = gLinkSessionKind != 0;
+    if (isLinkSession) {
+        if (gLivesLevel == 2) {
+            return gLivesRemaining[slotIndex];
+        }
+    }
+    if ((slotIndex & ~1) == 0) {
+        gLivesRemaining[slotIndex] -= 1;
+        return gLivesRemaining[slotIndex];
+    }
+    return 0;
+}
+
+void SetLifeRemovalCount(s32 slotIndex, s32 count) {
+    gLifeRemovalCounts[slotIndex] = count;
+}
 
 u32 GetLifeRemovalCount(s32 slotIndex) {
     return gLifeRemovalCounts[slotIndex];

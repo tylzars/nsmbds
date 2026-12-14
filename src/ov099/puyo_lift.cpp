@@ -3,7 +3,7 @@
 #include "main/code_02005230.h"
 #include "main/code_02006b64.h"
 #include "main/code_02009560.h"
-#include "main/sub_oam.h"
+#include "main/code_0200b8c8.h"
 #include "code_01ff9010.h"
 #include "autoload_2/code_02043380.h"
 #include "code_02061d7c.h"

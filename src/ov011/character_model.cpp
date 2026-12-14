@@ -3,7 +3,7 @@
 #include "ov011/character_model.h"
 #include "main/code_02009560.h"
 #include "main/frame_counter.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 #include "main/textured_strip.h"
 #include "ov011/unk_types.h"
 #include "code_0205a050.h"

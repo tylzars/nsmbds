@@ -4,7 +4,7 @@
 #include "main/code_02016268.h"
 #include "registers.h"
 #include "main/code_02007f70.h"
-#include "main/main_oam.h"
+#include "main/code_0200c7d4.h"
 #include "main/code_02015590.h"
 #include "code_02066e98.h"
 

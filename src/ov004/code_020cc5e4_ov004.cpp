@@ -8,7 +8,7 @@
 #include "main/code_02003bf8.h"
 #include "main/code_02007f70.h"
 #include "main/code_02009560.h"
-#include "main/main_oam.h"
+#include "main/code_0200c7d4.h"
 #include "main/code_020119e8.h"
 #include "main/code_02012638.h"
 #include "ov004/unk_types.h"

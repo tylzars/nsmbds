@@ -49,9 +49,9 @@ gBigIronBallSideBounds kind:data(any) addr:0x0218df4c
 gBigIronBallVelocityXByRow kind:data(any) addr:0x0218df5c
 gBigIronBallSpeedPerCallTable kind:data(any) addr:0x0218df6c
 gBigIronBallColliderParams kind:data(any) addr:0x0218df80
-@2411 kind:data(any) addr:0x0218dfa0 local
+@2414 kind:data(any) addr:0x0218dfa0 local
 gIronBallRecord kind:data(any) addr:0x0218dfa8 ambiguous
-@2404 kind:data(any) addr:0x0218e0c8 local
+@2407 kind:data(any) addr:0x0218e0c8 local
 gBigIronBallRecord kind:data(any) addr:0x0218e0d0 ambiguous
 gIronBallStarterRecord kind:data(any) addr:0x0218e1f0 ambiguous
 _ZTV8IronBall kind:data(word[69]) addr:0x0218dfb4

@@ -22,7 +22,7 @@
 #include "main/code_02025a44.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/code_02006b64.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 #include "main/code_02022a50.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"

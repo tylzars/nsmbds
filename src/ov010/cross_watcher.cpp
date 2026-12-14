@@ -4,7 +4,7 @@
 #include "ov010/code_020d8628.h"
 #include "ov000/reactive_object.h"
 #include "ov010/code_020d775c.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 #include "ov010/cross_watcher.h"
 
 ProcessKindRecord gKindRecord49 = {{CreateCrossWatcher, 0x31, 0x3f}, 0};

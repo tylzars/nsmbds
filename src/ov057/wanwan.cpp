@@ -6,7 +6,7 @@
 #include "autoload_3/scratch_matrix.h"
 #include "main/code_02025a44.h"
 #include "main/code_02009560.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "main/code_0200da60.h"
 #include "ov010/code_020cd7e0.h"
 #include "ov057/w_pile_quad.h"

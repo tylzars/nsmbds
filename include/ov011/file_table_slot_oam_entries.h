@@ -2,8 +2,8 @@
 
 #include "types.h"
 #include "ov011/data_ov011.h"
-#include "main/sub_oam.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200b8c8.h"
+#include "main/code_0200a6e4.h"
 
 struct FileTableEntry;
 

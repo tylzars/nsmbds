@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/sub_oam.h"
+#include "main/code_0200b8c8.h"
 
 extern OamSourceEntry gStartPosEntries[1];
 extern OamSourceEntry gDrifterParticle4Entries[1];

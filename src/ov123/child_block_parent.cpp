@@ -4,7 +4,7 @@
 #include "ov010/code_0211ebe4.h"
 #include "main/code_020119e8.h"
 #include "main/code_02009560.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "main/code_0200da60.h"
 #include "main/code_02021d78.h"
 #include "main/code_02022a50.h"
@@ -12,7 +12,7 @@
 #include "ov010/code_02108bec.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/code_02025a44.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 #include "code_02044cc8.h"
 
 Process *CreateChildBlockParent(void) {

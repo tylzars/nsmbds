@@ -16,7 +16,7 @@
 #include "autoload_2/code_0204d23c.h"
 #include "code_01ffef50.h"
 #include "autoload_3/scratch_matrix.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 #include "code_02044cc8.h"
 
 static inline BOOL IsRotationAngleEqual(s32 value, s32 comparisonValue) {

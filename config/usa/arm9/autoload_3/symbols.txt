@@ -89,7 +89,7 @@ gSceneStateFlags kind:bss addr:0x02085acc
 data_02085ad0 kind:bss addr:0x02085ad0
 gButtonLayouts kind:bss addr:0x02085ad4
 gUnreadBytes kind:bss addr:0x02085adc
-@6374 kind:bss addr:0x02085ae4 local
+@6377 kind:bss addr:0x02085ae4 local
 gSavedGameState kind:bss(size=0x20) addr:0x02085af0
 gActiveWindowSwitch kind:bss addr:0x02085b10
 gScreenTransition kind:bss addr:0x02085b14
@@ -221,8 +221,8 @@ gReceivedByteCounts kind:bss addr:0x02088a5c
 gReservedMask kind:bss addr:0x02088a60
 gReceiveLengths kind:bss addr:0x02088a64
 gByteExchangeRandomState kind:bss addr:0x02088a68
-@1609 kind:bss addr:0x02088a6c local
-@1610 kind:bss addr:0x02088a78 local
+@1612 kind:bss addr:0x02088a6c local
+@1613 kind:bss addr:0x02088a78 local
 gParticipantMasks kind:bss addr:0x02088a84
 gSendBytes kind:bss addr:0x02088a94
 gSendQueue kind:bss addr:0x02088ab4
@@ -254,7 +254,7 @@ gIsEndFadeBitsReleased kind:bss(size=0x1) addr:0x02088f2c
 gIsEndFadeBitsActionEnabled kind:bss(size=0x1) addr:0x02088f30
 gIsObjectRequestLocked kind:bss(size=0x1) addr:0x02088f34
 gRequestedKindParam kind:bss(size=0x4) addr:0x02088f38
-@1433 kind:bss(size=0xc) addr:0x02088f3c local
+@1436 kind:bss(size=0xc) addr:0x02088f3c local
 gScreenTransitionHolder kind:bss(size=0x5c8) addr:0x02088f48
 @2974 kind:bss addr:0x02089518 local
 _ZGVhandlerTable$2438 kind:bss addr:0x02089510 local
@@ -352,7 +352,7 @@ gStripTextureCoords kind:bss addr:0x0208b498
 gStripTextureImageParam kind:bss addr:0x0208b49c
 gStripPointCount kind:bss addr:0x0208b4a0
 gStripTexturePaletteBase kind:bss addr:0x0208b4a4
-@1042 kind:bss addr:0x0208b4a8 local
+@1045 kind:bss addr:0x0208b4a8 local
 gStripScale kind:bss(size=0x10) addr:0x0208b4b4
 gTouchRecordIndex kind:bss(size=0x1) addr:0x0208b4c4
 gTouchRecords kind:bss addr:0x0208b4c8
@@ -407,7 +407,7 @@ gActiveBrightnessFade kind:bss addr:0x0208b5dc
 gActiveEndFade kind:bss addr:0x0208b5e0
 gSceneHooks kind:bss(size=0x4) addr:0x0208b5e4
 gTickSeededRandomState kind:bss addr:0x0208b5e8
-@220 kind:bss(size=0xc) addr:0x0208b5ec local
+@223 kind:bss(size=0xc) addr:0x0208b5ec local
 gIsMainOamOnly kind:bss(size=0x1) addr:0x0208b5f8
 gFirstScreenMatrixRecordCount kind:bss addr:0x0208b5fc
 gSecondScreenOamEntryCount kind:bss addr:0x0208b600

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/sub_oam.h"
+#include "main/code_0200b8c8.h"
 
 extern OamSourceEntry gProgressMarkerSourceEntries[1];
 extern OamSourceEntry gBoxContentEntry11[1];

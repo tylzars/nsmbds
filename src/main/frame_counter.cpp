@@ -1,4 +1,4 @@
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "main/frame_counter.h"
 #include "autoload_3/course_tables_rect_entries.h"
 #include "main/code_02005eb0.h"

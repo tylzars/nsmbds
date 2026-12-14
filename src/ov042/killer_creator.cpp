@@ -6,7 +6,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "main/code_0200da60.h"
 #include "main/code_0201e64c.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 #include "ov042/code_02147af0_ov042.h"
 
 Process *CreateKillerCreator(void) {

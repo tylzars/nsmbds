@@ -1,5 +1,5 @@
 #include "ov010/slot_player_pch.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 
 #include "ov010/code_02112a20.h"
 #include "ov010/code_0210efdc.h"
@@ -16,7 +16,7 @@
 #include "autoload_3/data_02087650.h"
 #include "main/screen_transition.h"
 #include "main/code_02009560.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "main/code_0200da60.h"
 #include "main/code_020119e8.h"
 #include "main/code_0201e64c.h"

@@ -19,7 +19,7 @@
 #include "autoload_3/scratch_matrix.h"
 #include "main/code_02025a44.h"
 #include "main/code_02006b64.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "ov000/code_020bbbdc.h"
 #include "code_0204430c.h"
 

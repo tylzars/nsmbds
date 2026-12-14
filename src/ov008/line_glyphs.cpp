@@ -5,7 +5,7 @@
 #include "main/code_02006b64.h"
 #include "main/code_02007f70.h"
 #include "main/code_02009560.h"
-#include "main/sub_oam.h"
+#include "main/code_0200b8c8.h"
 #include "main/code_0201b518.h"
 #include "ov008/code_020ddd50.h"
 #include "ov008/unk_types.h"

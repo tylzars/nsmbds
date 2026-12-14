@@ -11,7 +11,7 @@
 #include "ov010/code_020e8168.h"
 #include "ov000/code_020a9c8c.h"
 #include "ov000/code_020a3e04.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "code_0204430c.h"
 #include "code_02044cc8.h"
 

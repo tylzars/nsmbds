@@ -1,4 +1,4 @@
-#include "main/sub_oam.h"
+#include "main/code_0200b8c8.h"
 #include "ov128/ribbon_scene_image_entries.h"
 
 OamSourceEntry gRibbonImage1Entries[1] = {{0x1f840fc, 0xffff107a}};

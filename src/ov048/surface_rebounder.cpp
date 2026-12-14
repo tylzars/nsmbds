@@ -7,8 +7,8 @@
 #include "autoload_2/process_create_delete.h"
 #include "main/code_02025a44.h"
 #include "ov054/file_table_slot_image_oam_entries.h"
-#include "main/main_oam.h"
-#include "main/code_020204d0.h"
+#include "main/code_0200c7d4.h"
+#include "main/code_0201ff20.h"
 #include "ov000/tile_contact_find.h"
 #include "ov000/tile_map_view_ov000.h"
 

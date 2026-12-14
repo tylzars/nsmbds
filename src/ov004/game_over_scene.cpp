@@ -4,7 +4,7 @@
 #include "main/code_02009560.h"
 #include "main/code_02006b64.h"
 #include "main/screen_transition.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "main/code_020119e8.h"
 #include "ov000/reactive_object.h"
 #include "ov004/unk_types.h"

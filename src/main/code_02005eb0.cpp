@@ -12,7 +12,7 @@
 #include "main/code_02005230.h"
 #include "main/screen_transition.h"
 #include "main/file_slot.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 #include "code_02063894.h"
 #include "code_020643d4.h"
 #include "code_02063b4c.h"

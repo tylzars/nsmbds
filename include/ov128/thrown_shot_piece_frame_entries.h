@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/sub_oam.h"
+#include "main/code_0200b8c8.h"
 
 extern OamSourceEntry gThrownShotImage0Entry[1];
 extern OamSourceEntry gThrownShotImage7Entries[3];

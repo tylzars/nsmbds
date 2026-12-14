@@ -2,7 +2,7 @@
 #include "registers.h"
 #include "ov128/code_020caae4_ov128.h"
 #include "ov128/piece_zone_scene.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "main/textured_strip.h"
 #include "ov128/code_020c7e58_ov128.h"
 #include "ov128/lane_bridge_scene.h"

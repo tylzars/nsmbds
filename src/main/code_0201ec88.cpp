@@ -1,4 +1,4 @@
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "main/code_0201e64c.h"
 #include "autoload_3/data_02088b4c.h"
 #include "main/smoothed_value.h"

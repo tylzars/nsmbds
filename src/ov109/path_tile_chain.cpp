@@ -9,7 +9,7 @@
 #include "ov010/code_02108bec.h"
 #include "ov010/code_020f9900.h"
 #include "code_0204baf0.h"
-#include "main/main_oam.h"
+#include "main/code_0200c7d4.h"
 #include "main/unk_types.h"
 #include "main/code_0201e64c.h"
 #include "main/nameplate_screen.h"

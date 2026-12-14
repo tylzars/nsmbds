@@ -10,7 +10,7 @@
 #include "main/code_02025a44.h"
 #include "autoload_2/code_02045760.h"
 #include "main/code_02009560.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 #include "code_0205a050.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"

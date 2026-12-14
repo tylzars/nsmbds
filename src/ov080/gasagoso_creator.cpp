@@ -7,7 +7,7 @@
 #include "ov000/code_020abcfc.h"
 #include "ov000/code_020a0500.h"
 #include "main/code_02009560.h"
-#include "main/main_oam.h"
+#include "main/code_0200c7d4.h"
 #include "main/code_02013c00.h"
 #include "main/unk_types.h"
 #include "code_01ffef50.h"
@@ -16,7 +16,7 @@
 #include "ov010/code_02108bec.h"
 #include "main/code_02010094.h"
 #include "main/code_0201e64c.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 
 Process *CreateGasagosoCreator() {
     return new GasagosoCreator();

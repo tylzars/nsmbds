@@ -4,7 +4,7 @@
 #include "main/code_02010094.h"
 #include "main/nameplate_screen.h"
 #include "main/code_02003bf8.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "main/unk_types.h"
 #include "autoload_2/code_02043380.h"
 #include "code_02061d7c.h"

@@ -18,7 +18,7 @@
 #include "ov010/code_02108bec.h"
 #include "types.h"
 #include "autoload_3/scratch_matrix.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 #include "code_02044cc8.h"
 
 typedef Vector (*ComputeVectorFn)(const Vector &, const Vec3 &);

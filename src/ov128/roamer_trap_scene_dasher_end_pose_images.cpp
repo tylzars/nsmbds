@@ -1,4 +1,4 @@
-#include "main/sub_oam.h"
+#include "main/code_0200b8c8.h"
 #include "ov128/roamer_trap_scene_dasher_end_pose_images.h"
 
 OamSourceEntry gDasherEndPoseImage2[73] = {

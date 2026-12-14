@@ -1,6 +1,6 @@
 #include "ov129/code_020f08d4_ov129.h"
 #include "ov129/entries_and_counters.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "main/code_0200da60.h"
 #include "main/code_0200e73c.h"
 #include "main/nameplate_screen.h"

@@ -6,7 +6,7 @@
 #include "main/code_02025a44.h"
 #include "main/screen_transition.h"
 #include "main/code_02009560.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 #include "ov000/tile_contact_find.h"
 #include "code_01ffbcac.h"
 #include "code_02059220.h"

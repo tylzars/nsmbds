@@ -1,10 +1,10 @@
 #include "ov011/data_ov011.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "main/second_startup_screen.h"
 #include "main/code_02007f70.h"
 #include "main/code_02009560.h"
-#include "main/sub_oam.h"
-#include "main/main_oam.h"
+#include "main/code_0200b8c8.h"
+#include "main/code_0200c7d4.h"
 
 void CopyBoundsRect(BoundsRect *source, BoundsRect *destination) {
     destination->mOffsetX = source->mOffsetX;

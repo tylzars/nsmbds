@@ -10,7 +10,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "main/code_0201e64c.h"
 #include "main/code_0201f624.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 
 FlagGateFn gFlagGateDefaultFuncEntry = &FlagGate::NopHandler;
 FlagGateFn gWriteOnAllFlagsFuncEntry = &FlagGate::AdvanceWriteOnAllFlags;

@@ -7,7 +7,7 @@
 #include "ov010/code_020d9fe4.h"
 #include "types.h"
 #include "main/code_02009560.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 #include "registers.h"
 #include "code_02044cc8.h"
 #include "code_0205a094.h"

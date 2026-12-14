@@ -12,7 +12,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "main/code_02005eb0.h"
 #include "main/code_02009560.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 #include "ov000/tile_contact_find.h"
 #include "ov000/sub_screen.h"
 #include "ov000/code_020c090c.h"

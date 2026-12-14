@@ -1,5 +1,5 @@
 #include "ov130/unk_types.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "registers.h"
 #include "ov130/code_021251b0_ov130.h"
 #include "main/nameplate_screen.h"

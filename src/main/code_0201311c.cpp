@@ -7,7 +7,7 @@
 #include "main/screen_transition.h"
 #include "main/code_02008a6c.h"
 #include "main/code_020119e8.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 #include "code_0204baf0.h"
 #include "code_02060f04.h"
 #include "code_02066e98.h"

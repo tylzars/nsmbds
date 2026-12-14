@@ -4,8 +4,8 @@
 #include "ov000/collider.h"
 #include "ov010/code_02108bec.h"
 #include "itcm/tile_contact_itcm.h"
-#include "main/bounds_outside_view.h"
-#include "main/code_020204d0.h"
+#include "main/code_0200a6e4.h"
+#include "main/code_0201ff20.h"
 #include "code_01ffc968.h"
 
 BOOL(*gOverlapFuncTable[3])

@@ -6,7 +6,7 @@
 #include "ov010/hanging_strip.h"
 #include "main/code_02005230.h"
 #include "main/code_02009560.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "main/code_02013c00.h"
 #include "main/smoothed_value.h"
 #include "code_0204430c.h"

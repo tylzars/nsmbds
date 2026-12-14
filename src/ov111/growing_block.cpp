@@ -2,7 +2,7 @@
 #include "main/code_020119e8.h"
 #include "ov111/unk_types.h"
 #include "autoload_2/process_create_delete.h"
-#include "main/main_oam.h"
+#include "main/code_0200c7d4.h"
 #include "main/unk_types.h"
 #include "ov000/code_020b2408.h"
 #include "ov010/code_020ced44.h"

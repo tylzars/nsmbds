@@ -1,4 +1,4 @@
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "main/code_02009560.h"
 #include "main/file_slot.h"
 #include "autoload_3/data_0208b690.h"

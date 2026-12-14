@@ -1,4 +1,4 @@
-#include "main/sub_oam.h"
+#include "main/code_0200b8c8.h"
 #include "ov128/lane_bridge_scene_wrong_figure_images.h"
 
 OamSourceEntry gWrongFigureImage2Entries[3] = {{0x81eb00e0, 0x3009}, {0x400b80e0, 0x300d}, {0x81f04000, 0xffff205a}};

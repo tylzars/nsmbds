@@ -1,4 +1,4 @@
-#include "main/sub_oam.h"
+#include "main/code_0200b8c8.h"
 #include "ov128/shot_scene_catcher_oam_entries.h"
 
 OamSourceEntry gCatcherOamEntries[4] = {

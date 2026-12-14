@@ -1,7 +1,7 @@
 #include "ov098/sagging_rope.h"
 #include "main/code_02009560.h"
 #include "main/code_02013c00.h"
-#include "main/sub_oam.h"
+#include "main/code_0200b8c8.h"
 #include "autoload_2/code_02043380.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov098/unk_types.h"

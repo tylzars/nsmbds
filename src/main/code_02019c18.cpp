@@ -3,7 +3,7 @@
 #include "main/code_02018fb8.h"
 #include "main/code_02025a44.h"
 #include "main/code_0201b518.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "main/code_02006b64.h"
 
 inline LineRiderU32S32ArgFn LineRider::AdvanceAlongSegmentedLineFunc() {

@@ -11,7 +11,7 @@
 #include "ov011/file_table_slot_oam_entries.h"
 #include "main/code_02005230.h"
 #include "main/code_02007f70.h"
-#include "main/main_oam.h"
+#include "main/code_0200c7d4.h"
 #include "registers.h"
 #include "code_02060d30.h"
 #include "code_02066e64.h"

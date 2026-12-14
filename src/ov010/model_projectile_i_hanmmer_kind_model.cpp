@@ -2,7 +2,7 @@
 #include "ov010/code_02108bec.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/code_02009560.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "code_0205a340.h"
 #include "code_0205a094.h"
 

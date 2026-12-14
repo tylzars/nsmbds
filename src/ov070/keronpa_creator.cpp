@@ -16,7 +16,7 @@
 #include "ov070/unk_types.h"
 #include "ov011/slot_player_state.h"
 #include "ov010/code_02108bec.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 
 Process *CreateKeronpaCreator(void) {
     return new KeronpaCreator;

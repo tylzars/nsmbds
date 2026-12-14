@@ -7,7 +7,7 @@
 #include "autoload_2/code_02045760.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/code_02009560.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 #include "main/code_0201cd7c.h"
 #include "main/code_02021d78.h"
 #include "main/code_02022a50.h"

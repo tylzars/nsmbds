@@ -1,4 +1,4 @@
-#include "main/sub_oam.h"
+#include "main/code_0200b8c8.h"
 #include "ov128/shot_scene_burst_image_entries.h"
 
 OamSourceEntry gBurstImage1Entries[6] = {{0x1f380f1, 0x5104}, {0x11fb00ef, 0x5105}, {0x1ff40f1, 0x5106},

@@ -11,7 +11,7 @@
 #include "autoload_2/sine_table.h"
 #include "ov129/code_020e4d6c_ov129.h"
 #include "main/code_02003bf8.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "main/unk_types.h"
 #include "autoload_2/code_02043380.h"
 #include "code_02063894.h"

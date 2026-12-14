@@ -6,7 +6,7 @@
 #include "main/code_02025a44.h"
 #include "main/unk_types.h"
 #include "autoload_2/code_02045760.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "main/code_02019c88.h"
 #include "code_01ffc968.h"
 #include "code_01ffcedc.h"

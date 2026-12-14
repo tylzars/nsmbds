@@ -1,9 +1,9 @@
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "ov052/file_table_slot8_oam_entries.h"
 #include "ov052/file_table_slot3_oam_entries.h"
 #include "ov052/link_round_banner_entries.h"
 #include "ov052/drop_in_oam_source_entries.h"
-#include "main/sub_oam.h"
+#include "main/code_0200b8c8.h"
 #include "ov052/slot_value_digit_oam_entries.h"
 
 FileTableEntry gFileTableSlot8Table[2] = {{0xc00f0798, gFileTableSlot8Tables0, 0x19, 0},

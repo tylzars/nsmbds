@@ -1,6 +1,6 @@
 #include "main/code_02001000.h"
 #include "main/code_02010094.h"
-#include "main/code_0200f3d8.h"
+#include "main/code_0200e73c.h"
 #include "code_02066e98.h"
 
 static inline BOOL IsConnectionInitBitsSet(void) {

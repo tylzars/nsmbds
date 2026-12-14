@@ -1,7 +1,7 @@
 #include "ov123/child_block.h"
 #include "ov123/code_0218dbc0_ov123.h"
 #include "ov010/code_020d0da4.h"
-#include "main/main_oam.h"
+#include "main/code_0200c7d4.h"
 #include "main/code_020119e8.h"
 #include "ov010/code_020ced44.h"
 #include "ov000/code_020a0500.h"
@@ -18,7 +18,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "main/code_02025a44.h"
 #include "main/code_02006b64.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 
 Process *CreateChildBlock(void) {
     return new ChildBlock();

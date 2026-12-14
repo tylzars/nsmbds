@@ -3,7 +3,7 @@
 #include "ov000/reactive_object.h"
 #include "types.h"
 #include "autoload_2/process_create_delete.h"
-#include "main/main_oam.h"
+#include "main/code_0200c7d4.h"
 #include "ov010/code_020ced44.h"
 
 FlagToggleBlockFn gFlagToggleBlockTrackFlagFuncEntry = &FlagToggleBlock::AdvanceTrackFlag;

@@ -9,7 +9,7 @@
 #include "main/code_02006b64.h"
 #include "main/screen_transition.h"
 #include "main/code_020119e8.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 #include "main/code_02022a50.h"
 #include "ov000/code_020a25ac.h"
 #include "ov000/tile_contact_find.h"

@@ -4,7 +4,7 @@
 #include "types.h"
 #include "code_02056c7c.h"
 #include "main/file_slot.h"
-#include "main/sub_oam.h"
+#include "main/code_0200b8c8.h"
 struct NNSG2dFont;
 
 class TextRenderer;

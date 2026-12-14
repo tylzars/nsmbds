@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/sub_oam.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200b8c8.h"
+#include "main/code_0200a6e4.h"
 
 // code_020db198
 extern OamSourceEntry *gFileTableSlot5Tables0[];

@@ -57,24 +57,24 @@ __sinit_child_block_parent.cpp kind:function(arm,size=0x130) addr:0x0218f144 loc
 __sinit_child_block.cpp kind:function(arm,size=0x110) addr:0x0218f274 local
 .p__sinit_child_block_parent.cpp kind:data(word) addr:0x0218f384 local
 .p__sinit_child_block.cpp kind:data(word) addr:0x0218f388 local
-@3993 kind:data(any) addr:0x0218f3a0 local
-@4009 kind:data(any) addr:0x0218f3a8 local
-@4007 kind:data(any) addr:0x0218f3b0 local
-@4005 kind:data(any) addr:0x0218f3b8 local
-@4003 kind:data(any) addr:0x0218f3c0 local
-@4001 kind:data(any) addr:0x0218f3c8 local
-@3999 kind:data(any) addr:0x0218f3d0 local
-@3997 kind:data(any) addr:0x0218f3d8 local
-@3995 kind:data(any) addr:0x0218f3e0 local
+@3996 kind:data(any) addr:0x0218f3a0 local
+@4012 kind:data(any) addr:0x0218f3a8 local
+@4010 kind:data(any) addr:0x0218f3b0 local
+@4008 kind:data(any) addr:0x0218f3b8 local
+@4006 kind:data(any) addr:0x0218f3c0 local
+@4004 kind:data(any) addr:0x0218f3c8 local
+@4002 kind:data(any) addr:0x0218f3d0 local
+@4000 kind:data(any) addr:0x0218f3d8 local
+@3998 kind:data(any) addr:0x0218f3e0 local
 gKindRecord134 kind:data(any) addr:0x0218f3e8
-@3967 kind:data(any) addr:0x0218f510 local
-@3961 kind:data(any) addr:0x0218f518 local
-@3931 kind:data(any) addr:0x0218f520 local
-@3955 kind:data(any) addr:0x0218f528 local
-@3949 kind:data(any) addr:0x0218f530 local
-@3943 kind:data(any) addr:0x0218f538 local
-@3937 kind:data(any) addr:0x0218f540 local
-@3925 kind:data(any) addr:0x0218f548 local
+@3970 kind:data(any) addr:0x0218f510 local
+@3964 kind:data(any) addr:0x0218f518 local
+@3934 kind:data(any) addr:0x0218f520 local
+@3958 kind:data(any) addr:0x0218f528 local
+@3952 kind:data(any) addr:0x0218f530 local
+@3946 kind:data(any) addr:0x0218f538 local
+@3940 kind:data(any) addr:0x0218f540 local
+@3928 kind:data(any) addr:0x0218f548 local
 gChildBlockRecord kind:data(any) addr:0x0218f550
 _ZTV10ChildBlock kind:data(word[69]) addr:0x0218f55c
 _ZTV12BumpingBlock kind:data(word[69]) addr:0x0218f670 local

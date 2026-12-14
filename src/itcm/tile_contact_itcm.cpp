@@ -20,7 +20,7 @@
 #include "code_01ffef50.h"
 #include "code_01ffe8e0.h"
 #include "ov000/code_020a6d3c.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "ov000/code_020a94c8.h"
 #include "main/code_020a0edc.h"
 #include "main/code_02019c88.h"

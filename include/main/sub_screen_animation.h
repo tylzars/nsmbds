@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/sub_oam.h"
+#include "main/code_0200b8c8.h"
 #include "main/code_02003bf8.h"
 #include "main/second_startup_screen.h"
 

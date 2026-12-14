@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/sub_oam.h"
+#include "main/code_0200b8c8.h"
 
 typedef struct UpperEntryRecord {
     /* 00 */ u32 mUnk_00;

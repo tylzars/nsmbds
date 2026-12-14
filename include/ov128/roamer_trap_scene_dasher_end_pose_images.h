@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/sub_oam.h"
+#include "main/code_0200b8c8.h"
 
 extern OamSourceEntry gDasherEndPoseImage5[23];
 extern OamSourceEntry gDasherEndPoseImage4[23];

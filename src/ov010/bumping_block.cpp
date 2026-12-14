@@ -1,7 +1,7 @@
 #include "ov010/code_020d0288.h"
 #include "ov010/code_02108bec.h"
 #include "ov010/code_020ced44.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 #include "main/code_02006b64.h"
 #include "ov000/world_object.h"
 

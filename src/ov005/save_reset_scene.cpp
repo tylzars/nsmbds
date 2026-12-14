@@ -10,7 +10,7 @@
 #include "main/code_02005eb0.h"
 #include "main/screen_transition.h"
 #include "main/code_02007f70.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "main/code_020119e8.h"
 #include "main/code_02015590.h"
 #include "main/code_02016e98.h"

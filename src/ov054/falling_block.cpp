@@ -2,7 +2,7 @@
 #include "ov054/unk_types.h"
 #include "ov054/file_table_slot_image_oam_entries.h"
 #include "autoload_2/process_create_delete.h"
-#include "main/main_oam.h"
+#include "main/code_0200c7d4.h"
 #include "ov000/code_020b2408.h"
 
 BoundsRecord gFallingBlockBoundsRecord = {-0x8000, 0x10000, 0x8000, 0x8000, FallingBlock::RecordPlayerContactSlot,

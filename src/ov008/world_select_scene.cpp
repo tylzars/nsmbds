@@ -10,7 +10,7 @@
 #include "main/code_02009560.h"
 #include "main/code_02006b64.h"
 #include "main/screen_transition.h"
-#include "main/code_0200f3d8.h"
+#include "main/code_0200e73c.h"
 #include "main/code_020119e8.h"
 #include "ov008/unk_types.h"
 #include "registers.h"

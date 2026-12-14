@@ -20,7 +20,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "autoload_3/data_02087650.h"
 #include "main/code_02007f70.h"
-#include "main/code_0200f3d8.h"
+#include "main/code_0200e73c.h"
 #include "ov130/unk_types.h"
 #include "code_02060d30.h"
 #include "code_02061d7c.h"

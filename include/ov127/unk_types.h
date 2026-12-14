@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/end_fade_process.h"
-#include "main/sub_oam.h"
+#include "main/code_0200b8c8.h"
 #include "main/code_020030d8.h"
 #include "code_0204430c.h"
 #include "main/code_02023acc.h"

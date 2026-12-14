@@ -11,7 +11,7 @@
 #include "main/code_02018fb8.h"
 #include "main/frame_counter.h"
 #include "main/code_020030d8.h"
-#include "main/sub_oam.h"
+#include "main/code_0200b8c8.h"
 #include "main/code_02018b1c.h"
 #include "main/smoothed_value.h"
 #include "code_0204baf0.h"

@@ -22,7 +22,7 @@
 #include "main/smoothed_value.h"
 #include "ov012/code_02130e10.h"
 #include "ov000/code_020adc74.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "types.h"
 #include "autoload_3/data_02085b10.h"
 

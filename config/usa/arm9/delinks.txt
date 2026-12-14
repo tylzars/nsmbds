@@ -189,14 +189,9 @@ src/main/input_repeat.cpp:
 // provisional: file name and boundaries
 src/main/code_0200a6e4.cpp:
     complete
-    .text       start:0x0200a6e4 end:0x0200aed8
+    .text       start:0x0200a6e4 end:0x0200b358
     .rodata     start:0x020262ec end:0x0202630c
     .autobss_3  start:0x02087660 end:0x020876e0
-
-// provisional: file name and boundaries
-src/main/bounds_outside_view.cpp:
-    complete
-    .text       start:0x0200aed8 end:0x0200b358
 
 // provisional: file name and boundaries
 src/main/asm_0200b358.s:
@@ -211,25 +206,15 @@ src/main/code_0200b39c.cpp:
 // provisional: file name and boundaries
 src/main/code_0200b8c8.cpp:
     complete
-    .text       start:0x0200b8c8 end:0x0200bed4
-
-// provisional: file name and boundaries
-src/main/sub_oam.cpp:
-    complete
-    .text       start:0x0200bed4 end:0x0200c7d4
+    .text       start:0x0200b8c8 end:0x0200c7d4
 
 // provisional: file name and boundaries
 src/main/code_0200c7d4.cpp:
     complete
-    .text       start:0x0200c7d4 end:0x0200ce10
-
-// provisional: file name and boundaries
-src/main/main_oam.cpp:
-    complete
-    .text       start:0x0200ce10 end:0x0200dee0
+    .text       start:0x0200c7d4 end:0x0200dee0
     .init       start:0x02025b0c end:0x02025b5c
-    .rodata     start:0x0202630c end:0x0202632c
     .ctor       start:0x02039180 end:0x02039184
+    .rodata     start:0x0202630c end:0x0202632c
     .data       start:0x0203ab68 end:0x0203ab6c
     .autobss_3  start:0x020876e0 end:0x020887e0
 
@@ -243,13 +228,8 @@ src/main/kind_overlays.cpp:
 // provisional: file name and boundaries
 src/main/code_0200e73c.cpp:
     complete
-    .text       start:0x0200e73c end:0x0200f3d8
+    .text       start:0x0200e73c end:0x02010094
     .data       start:0x0203ab88 end:0x0203abb0
-
-// provisional: file name and boundaries
-src/main/code_0200f3d8.cpp:
-    complete
-    .text       start:0x0200f3d8 end:0x02010094
 
 // provisional: file name and boundaries
 src/main/code_02010094.cpp:
@@ -401,14 +381,9 @@ src/main/frame_counter.cpp:
 // provisional: file name and boundaries
 src/main/code_0201ff20.cpp:
     complete
-    .text       start:0x0201ff20 end:0x020204d0
-    .data       start:0x0203cf28 end:0x0203cf80
-
-// provisional: file name and boundaries
-src/main/code_020204d0.cpp:
-    complete
-    .text       start:0x020204d0 end:0x02021108
+    .text       start:0x0201ff20 end:0x02021108
     .rodata     start:0x02026c70 end:0x02026c74
+    .data       start:0x0203cf28 end:0x0203cf80
 
 // provisional: file name and boundaries
 src/main/textured_strip.cpp:

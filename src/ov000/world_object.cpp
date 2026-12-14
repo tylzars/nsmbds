@@ -11,7 +11,7 @@
 #include "autoload_2/code_02045760.h"
 #include "main/code_02005eb0.h"
 #include "main/code_02006b64.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 #include "ov000/tile_contact_find.h"
 
 extern "C" SlotPlayer *(*gNearestFinderTable[3])(s32 goalColumn, s32 goalRow, void *outColumn, void *outRow) = {

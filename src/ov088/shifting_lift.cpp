@@ -21,11 +21,11 @@
 #include "main/smoothed_value.h"
 #include "ov012/code_02130e10.h"
 #include "ov000/code_020adc74.h"
-#include "main/bounds_outside_view.h"
+#include "main/code_0200a6e4.h"
 #include "autoload_3/data_02085b10.h"
 #include "autoload_3/data_02085a04.h"
 #include "main/code_02025a44.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 #include "code_02044cc8.h"
 #include "ov088/shifting_lift.h"
 

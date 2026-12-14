@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/sub_oam.h"
+#include "main/code_0200b8c8.h"
 
 extern OamSourceEntry gFileTableSlot6Tables0Entry0;
 extern OamSourceEntry gFileTableSlot6Tables0Entry1;

@@ -2,7 +2,7 @@
 #include "ov078/code_0217ae78_ov078.h"
 #include "ov000/reactive_object.h"
 #include "main/code_02013c00.h"
-#include "main/code_020204d0.h"
+#include "main/code_0201ff20.h"
 #include "ov078/unk_types.h"
 #include "ov010/code_02108bec.h"
 #include "ov078/hojiro.h"
