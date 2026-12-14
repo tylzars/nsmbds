@@ -421,14 +421,6 @@ public:
     void AdvanceSecondAnimation();
     void AdvanceFirstAnimation();
     void AdvanceHoldThenStartFirstAnimation();
-    static TitleKoopajrFn AdvanceOrbitFunc();
-    static TitleKoopajrFn AdvanceHoldThenStartOrbitFunc();
-    static TitleKoopajrFn AdvanceHoldThenStartFirstAnimationFunc();
-    static TitleKoopajrFn AdvanceUntilRightLimitFunc();
-    static TitleKoopajrFn AdvanceFirstAnimationFunc();
-    static TitleKoopajrFn AdvanceSecondAnimationFunc();
-    static TitleKoopajrFn StopAtLeftLimitFunc();
-    static TitleKoopajrFn AdvanceHoldThenMoveRightFunc();
 
     /* 120 */ ModelRenderAnimation mKoopajrDemoNsbmdAndKoopajrTtlNsbca;
     /* 1c8 */ TitleKoopajrFn mStateHandler;

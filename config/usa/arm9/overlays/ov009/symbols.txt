@@ -594,14 +594,14 @@ _ZTV19TitleCharacterModel kind:data(word[4]) addr:0x020dab84
 @1760 kind:data(any) addr:0x020dabac local
 gTitleFlasherRecord kind:data(any) addr:0x020dabb4
 _ZTV12TitleFlasher kind:data(word[22]) addr:0x020dabc0
-@1935 kind:data(any) addr:0x020dac18 local
-@1941 kind:data(any) addr:0x020dac20 local
-@1929 kind:data(any) addr:0x020dac28 local
-@1923 kind:data(any) addr:0x020dac30 local
-@1965 kind:data(any) addr:0x020dac38 local
-@1959 kind:data(any) addr:0x020dac40 local
-@1953 kind:data(any) addr:0x020dac48 local
-@1947 kind:data(any) addr:0x020dac50 local
+@1919 kind:data(any) addr:0x020dac18 local
+@1929 kind:data(any) addr:0x020dac20 local
+@1931 kind:data(any) addr:0x020dac28 local
+@1933 kind:data(any) addr:0x020dac30 local
+@1927 kind:data(any) addr:0x020dac38 local
+@1925 kind:data(any) addr:0x020dac40 local
+@1923 kind:data(any) addr:0x020dac48 local
+@1921 kind:data(any) addr:0x020dac50 local
 gTitleKoopajrRecord kind:data(any) addr:0x020dac58
 _ZTV12TitleKoopajr kind:data(word[22]) addr:0x020dac64
 @1923 kind:data(any) addr:0x020dacbc local

@@ -11,51 +11,28 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline TitleKoopajrFn TitleKoopajr::AdvanceOrbitFunc() {
-    return &TitleKoopajr::AdvanceOrbit;
-}
-inline TitleKoopajrFn TitleKoopajr::AdvanceHoldThenStartOrbitFunc() {
-    return &TitleKoopajr::AdvanceHoldThenStartOrbit;
-}
-inline TitleKoopajrFn TitleKoopajr::AdvanceHoldThenStartFirstAnimationFunc() {
-    return &TitleKoopajr::AdvanceHoldThenStartFirstAnimation;
-}
-inline TitleKoopajrFn TitleKoopajr::AdvanceUntilRightLimitFunc() {
-    return &TitleKoopajr::AdvanceUntilRightLimit;
-}
-inline TitleKoopajrFn TitleKoopajr::AdvanceFirstAnimationFunc() {
-    return &TitleKoopajr::AdvanceFirstAnimation;
-}
-inline TitleKoopajrFn TitleKoopajr::AdvanceSecondAnimationFunc() {
-    return &TitleKoopajr::AdvanceSecondAnimation;
-}
-inline TitleKoopajrFn TitleKoopajr::StopAtLeftLimitFunc() {
-    return &TitleKoopajr::StopAtLeftLimit;
-}
-inline TitleKoopajrFn TitleKoopajr::AdvanceHoldThenMoveRightFunc() {
-    return &TitleKoopajr::AdvanceHoldThenMoveRight;
-}
-TitleKoopajrFn gTitleKoopajrStateHandlers[8] = {
-    TitleKoopajr::AdvanceHoldThenStartFirstAnimationFunc(),
-    TitleKoopajr::AdvanceFirstAnimationFunc(),
-    TitleKoopajr::AdvanceSecondAnimationFunc(),
-    TitleKoopajr::StopAtLeftLimitFunc(),
-    TitleKoopajr::AdvanceHoldThenMoveRightFunc(),
-    TitleKoopajr::AdvanceUntilRightLimitFunc(),
-    TitleKoopajr::AdvanceHoldThenStartOrbitFunc(),
-    TitleKoopajr::AdvanceOrbitFunc(),
-};
+const u16 gTitleKoopajrFirstSoundFrames[8] = {0xa, 0x28, 0x50, 0x71, 0x9a, 0xb9, 0xffff, 0x0};
+const u16 gTitleKoopajrSecondSoundFrames[6] = {0x7, 0x14, 0x1e, 0x27, 0xffff, 0x0};
 
-ProcessKindRecord gTitleKoopajrRecord = {{CreateTitleKoopajr, PROCESS_KIND_TITLE_KOOPAJR, 0x129},
-                                         LoadTitleKoopajrFiles};
+// Not read. The data order of this file needs this object here; what it held is not known.
+static const s32 sUnreadPair[2] = {1, 2};
+TitleKoopajrFn gTitleKoopajrStateHandlers[8] = {
+    &TitleKoopajr::AdvanceHoldThenStartFirstAnimation,
+    &TitleKoopajr::AdvanceFirstAnimation,
+    &TitleKoopajr::AdvanceSecondAnimation,
+    &TitleKoopajr::StopAtLeftLimit,
+    &TitleKoopajr::AdvanceHoldThenMoveRight,
+    &TitleKoopajr::AdvanceUntilRightLimit,
+    &TitleKoopajr::AdvanceHoldThenStartOrbit,
+    &TitleKoopajr::AdvanceOrbit,
+};
 
 Process *CreateTitleKoopajr(void) {
     return new TitleKoopajr();
 }
 
-const u16 gTitleKoopajrSecondSoundFrames[6] = {0x7, 0x14, 0x1e, 0x27, 0xffff, 0x0};
-const u16 gTitleKoopajrFirstSoundFrames[8] = {0xa, 0x28, 0x50, 0x71, 0x9a, 0xb9, 0xffff, 0x0};
-
+// Not read. The data order of this file needs this object here; what it held is not known.
+static const s32 sUnreadPair2[2] = {1, 2};
 s32 TitleKoopajr::TryInitOnCreate() {
     return TryCreateFittedHeap(0x80, gProcessHeap);
 }
@@ -157,6 +134,8 @@ void TitleKoopajr::AdvanceSecondAnimation() {
     SetState(TITLE_KOOPAJR_STATE_STOP_AT_LEFT_LIMIT);
 }
 
+// Not read. The data order of this file needs this object here; what it held is not known.
+static const s32 sUnreadPair3[2] = {1, 2};
 void TitleKoopajr::StopAtLeftLimit() {
     if (mPos.x >= -0x20000) {
         return;
@@ -193,6 +172,9 @@ void TitleKoopajr::AdvanceUntilRightLimit() {
     mMoveSpeed = 0;
     SetState(TITLE_KOOPAJR_STATE_HOLD_THEN_START_ORBIT);
 }
+
+ProcessKindRecord gTitleKoopajrRecord = {{CreateTitleKoopajr, PROCESS_KIND_TITLE_KOOPAJR, 0x129},
+                                         LoadTitleKoopajrFiles};
 
 void TitleKoopajr::AdvanceHoldThenStartOrbit() {
     if (mCreator->mState != TITLE_SEQUENCE_STATE_BACKGROUND_TWO_IN_FRONT) {
