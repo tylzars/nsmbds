@@ -96,9 +96,6 @@ public:
     void ClampLinksHorizontal(Vector *headPos, s32 spacing);
     void UpdateLinksFall(Vector *headPos);
     BOOL TryInitModelRenderObject();
-    WanwanChainFn GetChainNopHandlerFunc();
-    WanwanChainFn GetWaveFunc();
-    WanwanChainFn GetStretchToAnchorFunc();
     WanwanChainFn GetFollowTrailFunc();
 
     /* 000 */ WanwanChainFn mHandlerFunc;

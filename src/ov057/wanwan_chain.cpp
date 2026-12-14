@@ -9,21 +9,6 @@
 inline WanwanChainFn WanwanChain::GetFollowTrailFunc() {
     return &WanwanChain::AdvanceFollowTrail;
 }
-inline WanwanChainFn WanwanChain::GetStretchToAnchorFunc() {
-    return &WanwanChain::AdvanceStretchToAnchor;
-}
-inline WanwanChainFn WanwanChain::GetWaveFunc() {
-    return &WanwanChain::AdvanceWave;
-}
-inline ChainLinkFn ChainLink::GetFallFunc() {
-    return &ChainLink::AdvanceFall;
-}
-inline ChainLinkFn ChainLink::GetLinkNopHandlerFunc() {
-    return &ChainLink::NopHandler;
-}
-inline WanwanChainFn WanwanChain::GetChainNopHandlerFunc() {
-    return &WanwanChain::NopHandler;
-}
 
 static inline void SubtractVector(Vector *minuend, Vec3 &subtrahend) {
     VEC_Subtract(minuend, &subtrahend, minuend);
@@ -214,7 +199,7 @@ void WanwanChain::AdvanceFollowTrail(Vector *headPos) {
 void WanwanChain::NopHandler(Vector *headPos) {}
 
 void WanwanChain::Init(Vector *anchorPos) {
-    mHandlerFunc = GetStretchToAnchorFunc();
+    mHandlerFunc = &WanwanChain::AdvanceStretchToAnchor;
     mAnchorPos.x = anchorPos->x;
     mAnchorPos.y = anchorPos->y;
     mAnchorPos.z = anchorPos->z;
@@ -260,7 +245,7 @@ void WanwanChain::DrawLinks() {
 void WanwanChain::StartWave() {
     mWaveAmplitude = 0x8000;
     mWaveAngle = 0;
-    mHandlerFunc = GetWaveFunc();
+    mHandlerFunc = &WanwanChain::AdvanceWave;
 }
 
 void WanwanChain::StartFollowTrail(Vector *headPos) {
@@ -296,13 +281,21 @@ void WanwanChain::StartFollowTrail(Vector *headPos) {
     mHandlerFunc = GetFollowTrailFunc();
 }
 
+inline ChainLinkFn ChainLink::GetFallFunc() {
+    return &ChainLink::AdvanceFall;
+}
+
+inline ChainLinkFn ChainLink::GetLinkNopHandlerFunc() {
+    return &ChainLink::NopHandler;
+}
+
 void WanwanChain::StartFlyingApart() {
     ChainLink *link = mLinks;
     ChainLink *linksEnd = link + 7;
     for (; link < linksEnd; link++) {
         link->StartFlyingApart();
     }
-    mHandlerFunc = GetChainNopHandlerFunc();
+    mHandlerFunc = &WanwanChain::NopHandler;
 }
 
 void ChainLink::NopHandler() {}
