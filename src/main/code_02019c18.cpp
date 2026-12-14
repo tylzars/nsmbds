@@ -6,12 +6,11 @@
 #include "main/code_0200a6e4.h"
 #include "main/code_02006b64.h"
 
-inline LineRiderU32S32ArgFn LineRider::AdvanceAlongSegmentedLineFunc() {
-    return &LineRider::AdvanceAlongSegmentedLine;
-}
-
-BOOL gAreMainScreenOverlaysLoaded;
 u8 gParticipantCharacterIndices[2];
+BOOL gAreMainScreenOverlaysLoaded;
+
+Line *gLineTail;
+
 Line *gLineHead;
 
 void LineRider::ClearLine() {
@@ -54,6 +53,10 @@ BOOL LineRider::TryAttachToLine(SegmentedLine *line) {
                                                              &LineRider::TryAttachToSegmentedLine};
 
     return (this->*attachFuncs[line->mIsSegmented])(line);
+}
+
+inline LineRiderU32S32ArgFn LineRider::AdvanceAlongSegmentedLineFunc() {
+    return &LineRider::AdvanceAlongSegmentedLine;
 }
 
 BOOL LineRider::TryAttachToStraightLine(SegmentedLine *line) {
@@ -235,8 +238,6 @@ BOOL LineRider::TryAttachToSegmentedLine(SegmentedLine *line) {
     }
     return FALSE;
 }
-
-Line *gLineTail;
 
 u32 LineRider::AdvanceAlongLine(s32 distance) {
     if (mLine == NULL) {

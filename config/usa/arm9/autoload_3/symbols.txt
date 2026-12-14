@@ -284,12 +284,12 @@ gFontData kind:bss addr:0x0208ae4c
 gTopLineBuffer kind:bss(size=0x4) addr:0x0208ae50
 gParticipantCharacterIndices kind:bss(size=0x2) addr:0x0208ae54
 gAreMainScreenOverlaysLoaded kind:bss addr:0x0208ae58
-_ZGVattachFuncs$917 kind:bss addr:0x0208ae5c local
+_ZGVattachFuncs$911 kind:bss addr:0x0208ae5c local
 gLineHead kind:bss addr:0x0208ae60
 gLineTail kind:bss addr:0x0208ae64
 _ZGVadvanceFuncs$1068 kind:bss addr:0x0208ae68 local
 advanceFuncs$1068 kind:bss(size=0x10) addr:0x0208ae6c local
-attachFuncs$917 kind:bss(size=0x10) addr:0x0208ae7c local
+attachFuncs$911 kind:bss(size=0x10) addr:0x0208ae7c local
 gLineAttachmentPointLine kind:bss addr:0x0208ae8c
 gListHead kind:bss addr:0x0208ae90
 gListTail kind:bss addr:0x0208ae94

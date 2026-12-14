@@ -722,17 +722,8 @@ public:
     BOOL AdvanceFlying(s32 funcArg);
     void AdvanceCurrentFunc(s32 funcArg);
     void SetCurrentFunc(FlyingRandomBlockCurrentFn newFunc, s32 funcArg);
-    FlyingRandomBlockCurrentFn UsedBlockFromDraw();
-    FlyingRandomBlockEndTestFn FarFromPlayerEndTestFromInit();
     FlyingRandomBlockEndTestFn FarFromSlotObjectEndTestFromInit();
-    FlyingRandomBlockCurrentFn BumpUpFromDraw();
-    FlyingRandomBlockCurrentFn UsedBlockFromStrike();
-    FlyingRandomBlockCurrentFn UsedBlockFromBumpUp();
     FlyingRandomBlockCurrentFn FlyingFromInit();
-    FlyingRandomBlockCurrentFn FlyingFromCreateContent();
-    FlyingRandomBlockEndTestFn FarFromPlayerOrMovingAwayEndTestFromInit();
-    FlyingRandomBlockCurrentFn UsedBlockFromNormalState();
-    FlyingRandomBlockCurrentFn FlyingFromDraw();
     FlyingRandomBlockCurrentFn BumpUpFromStrike();
 
     /* 3f4 */ ModelRenderAnimation mPataBlockNsbmdAndNsbca;

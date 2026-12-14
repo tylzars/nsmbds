@@ -2307,34 +2307,34 @@ gShakeDirections kind:data(any) addr:0x02127598
 gShakePresets kind:data(word[60]) addr:0x021275d8
 _ZTV12PathFollower kind:data(word[3]) addr:0x021276c8
 gZoomFactorLimits kind:data(word[2]) addr:0x021276d4
-@3621 kind:data(any) addr:0x021276dc local
+@3624 kind:data(any) addr:0x021276dc local
 gDropInOamSourceEntryByVariant kind:data(any) addr:0x021276e4
-@3603 kind:data(any) addr:0x021276ec local
-@3609 kind:data(any) addr:0x021276f4 local
-@3795 kind:data(any) addr:0x021276fc local
+@3618 kind:data(any) addr:0x021276ec local
+@3620 kind:data(any) addr:0x021276f4 local
+@3682 kind:data(any) addr:0x021276fc local
 gDropInFileIdByVariant kind:data(any) addr:0x02127704
 gSlideInFileIdByVariant kind:data(any) addr:0x0212770c
-@3675 kind:data(any) addr:0x02127714 local
+@3665 kind:data(any) addr:0x02127714 local
 gRoundBannerDrawArgumentsByVariant kind:data(any) addr:0x0212771c
-@3717 kind:data(any) addr:0x02127724 local
-@3711 kind:data(any) addr:0x0212772c local
-@3699 kind:data(any) addr:0x02127734 local
-@3705 kind:data(any) addr:0x0212773c local
-@3693 kind:data(any) addr:0x02127744 local
+@3694 kind:data(any) addr:0x02127724 local
+@3684 kind:data(any) addr:0x0212772c local
+@3688 kind:data(any) addr:0x02127734 local
+@3690 kind:data(any) addr:0x0212773c local
+@3686 kind:data(any) addr:0x02127744 local
 gLinkSlideInFileIdByVariant kind:data(any) addr:0x0212774c
 gLinkSlideInOamSourceEntryByVariant kind:data(any) addr:0x02127754
-@3687 kind:data(any) addr:0x0212775c local
+@3863 kind:data(any) addr:0x0212775c local
 gSlideInOamSourceEntryByVariant kind:data(any) addr:0x02127764
-@3681 kind:data(any) addr:0x0212776c local
-@3615 kind:data(any) addr:0x02127774 local
-@3669 kind:data(any) addr:0x0212777c local
-@3663 kind:data(any) addr:0x02127784 local
-@3657 kind:data(any) addr:0x0212778c local
-@3651 kind:data(any) addr:0x02127794 local
-@3645 kind:data(any) addr:0x0212779c local
-@3639 kind:data(any) addr:0x021277a4 local
-@3633 kind:data(any) addr:0x021277ac local
-@3627 kind:data(any) addr:0x021277b4 local
+@3667 kind:data(any) addr:0x0212776c local
+@3597 kind:data(any) addr:0x02127774 local
+@3663 kind:data(any) addr:0x0212777c local
+@3661 kind:data(any) addr:0x02127784 local
+@3659 kind:data(any) addr:0x0212778c local
+@3657 kind:data(any) addr:0x02127794 local
+@3655 kind:data(any) addr:0x0212779c local
+@3622 kind:data(any) addr:0x021277a4 local
+@3692 kind:data(any) addr:0x021277ac local
+@3626 kind:data(any) addr:0x021277b4 local
 gRoundBannerDrawArgumentsByVariant1 kind:data(byte[12]) addr:0x021277bc
 gRoundBannerDrawArgumentsByVariant0 kind:data(byte[12]) addr:0x021277c8
 gRoundBannerRecord kind:data(word[3]) addr:0x021277d4
@@ -2822,12 +2822,12 @@ gZoomPerCall kind:bss(size=0x8) addr:0x0212ae84
 gTargetZoom kind:bss(size=0x8) addr:0x0212ae8c
 gZoomFactor kind:bss(size=0x8) addr:0x0212ae94
 gEdgeZoomRequestXs kind:bss(size=0x8) addr:0x0212ae9c
-_ZGVhandlers$3767 kind:bss(size=0x4) addr:0x0212aea4 local
-_ZGVhandlers$3800 kind:bss(size=0x4) addr:0x0212aea8 local
-_ZGVhandlers$3730 kind:bss(size=0x4) addr:0x0212aeac local
-handlers$3730 kind:bss(size=0x38) addr:0x0212aeb0 local
-handlers$3800 kind:bss(size=0x38) addr:0x0212aee8 local
-handlers$3767 kind:bss(size=0x38) addr:0x0212af20 local
+_ZGVhandlers$3653 kind:bss(size=0x4) addr:0x0212aea4 local
+_ZGVhandlers$3680 kind:bss(size=0x4) addr:0x0212aea8 local
+_ZGVhandlers$3616 kind:bss(size=0x4) addr:0x0212aeac local
+handlers$3616 kind:bss(size=0x38) addr:0x0212aeb0 local
+handlers$3680 kind:bss(size=0x38) addr:0x0212aee8 local
+handlers$3653 kind:bss(size=0x38) addr:0x0212af20 local
 _ZGVstartFuncs$9554 kind:bss addr:0x0212af58 local
 _ZGVsetupFuncs$9628 kind:bss addr:0x0212af5c local
 gContactHalfOverlapRow kind:bss addr:0x0212af60

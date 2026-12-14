@@ -739,18 +739,18 @@ _ZTV15FlagToggleBlock kind:data(word[69]) addr:0x0216dd68
 @4352 kind:data(any) addr:0x0216debc local
 gFlyingBlockRecord kind:data(any) addr:0x0216dec4 ambiguous
 _ZTV11FlyingBlock kind:data(word[69]) addr:0x0216ded0
-@4353 kind:data(any) addr:0x0216dfe4 local
-@4360 kind:data(any) addr:0x0216dfec local
-@4332 kind:data(any) addr:0x0216dff4 local
-@4346 kind:data(any) addr:0x0216dffc local
-@4318 kind:data(any) addr:0x0216e004 local
-@4311 kind:data(any) addr:0x0216e00c local
-@4304 kind:data(any) addr:0x0216e014 local
-@4325 kind:data(any) addr:0x0216e01c local
-@4339 kind:data(any) addr:0x0216e024 local
-@4381 kind:data(any) addr:0x0216e02c local
-@4374 kind:data(any) addr:0x0216e034 local
-@4367 kind:data(any) addr:0x0216e03c local
+@4446 kind:data(any) addr:0x0216dfe4 local
+@4527 kind:data(any) addr:0x0216dfec local
+@4436 kind:data(any) addr:0x0216dff4 local
+@4510 kind:data(any) addr:0x0216dffc local
+@4568 kind:data(any) addr:0x0216e004 local
+@4529 kind:data(any) addr:0x0216e00c local
+@4832 kind:data(any) addr:0x0216e014 local
+@4823 kind:data(any) addr:0x0216e01c local
+@4402 kind:data(any) addr:0x0216e024 local
+@4878 kind:data(any) addr:0x0216e02c local
+@4814 kind:data(any) addr:0x0216e034 local
+@4693 kind:data(any) addr:0x0216e03c local
 gFlyingRandomBlockRecord kind:data(any) addr:0x0216e044 ambiguous
 _ZTV17FlyingRandomBlock kind:data(word[69]) addr:0x0216e050
 @4017 kind:data(any) addr:0x0216e164 local
@@ -1238,9 +1238,9 @@ gRotatingBlockBumpDownFuncEntry kind:bss(size=0x8) addr:0x021717b0
 gFlagToggleBlockBumpDownFuncEntry kind:bss addr:0x021717b8
 gFlagToggleBlockBumpUpFuncEntry kind:bss addr:0x021717c0
 gFlagToggleBlockTrackFlagFuncEntry kind:bss(size=0x8) addr:0x021717c8
-_ZGVtileContact$4570 kind:bss addr:0x021717d0 local
-@4573 kind:bss addr:0x021717d4 local
-tileContact$4570 kind:bss(size=0xb8) addr:0x021717e0 local
+_ZGVtileContact$4488 kind:bss addr:0x021717d0 local
+@4491 kind:bss addr:0x021717d4 local
+tileContact$4488 kind:bss(size=0xb8) addr:0x021717e0 local
 gHammerBrosTexPlttBase kind:bss(size=0x2) addr:0x02171898
 gHammerBrosFuncEntry kind:bss(size=0x8) addr:0x0217189c
 gValueGauge kind:bss addr:0x021718a4

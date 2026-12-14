@@ -2509,16 +2509,16 @@ gMultiDropBinSceneArchiveSlots kind:data(any) addr:0x02119b38
 gMultiDropBinSceneRecord kind:data(any) addr:0x02119ba0
 _ZTV17MultiDropBinScene kind:data(word[34]) addr:0x02119bb4
 data_ov129_02119bbc kind:data(any) addr:0x02119bbc
-@2724 kind:data(any) addr:0x02119c3c local
-@2700 kind:data(any) addr:0x02119c44 local
-@2712 kind:data(any) addr:0x02119c4c local
-@2706 kind:data(any) addr:0x02119c54 local
-@2718 kind:data(any) addr:0x02119c5c local
-@2694 kind:data(any) addr:0x02119c64 local
-@2688 kind:data(any) addr:0x02119c6c local
-@2682 kind:data(any) addr:0x02119c74 local
-@2676 kind:data(any) addr:0x02119c7c local
-@2670 kind:data(any) addr:0x02119c84 local
+@2670 kind:data(any) addr:0x02119c3c local
+@2676 kind:data(any) addr:0x02119c44 local
+@3012 kind:data(any) addr:0x02119c4c local
+@3055 kind:data(any) addr:0x02119c54 local
+@2917 kind:data(any) addr:0x02119c5c local
+@3043 kind:data(any) addr:0x02119c64 local
+@2906 kind:data(any) addr:0x02119c6c local
+@2891 kind:data(any) addr:0x02119c74 local
+@2882 kind:data(any) addr:0x02119c7c local
+@2800 kind:data(any) addr:0x02119c84 local
 gMultiRingPieceSceneArchiveSlots kind:data(any) addr:0x02119c8c
 gMultiRingPieceSceneRecord kind:data(any) addr:0x02119c9c
 _ZTV19MultiRingPieceScene kind:data(word[34]) addr:0x02119cb0

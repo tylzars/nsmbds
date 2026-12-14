@@ -27,47 +27,12 @@
 #include "ov127/code_0209c96c_ov127.h"
 #include "code_02066e64.h"
 
-s32 gMultiRingPieceSceneArchiveSlots[4] = {0x16, 0x25, 0xf, 0x2f};
-KindTableRecord gMultiRingPieceSceneRecord = {
-    {CreateMultiRingPieceScene, 0x16c, 0x16c}, 2, 0xf, gMultiRingPieceSceneArchiveSlots};
-inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetEnterUntilCycleDoneFunc() {
-    return &MultiRingPieceScene::EnterUntilCycleDone;
-}
-
-inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetAdvanceUntilCycleDoneFunc() {
-    return &MultiRingPieceScene::AdvanceUntilCycleDone;
-}
-
-inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetStartNextPlayerFromAdvanceUntilCycleDone() {
+inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetStartNextPlayerAfterNextPlayerBoxPressed() {
     return &MultiRingPieceScene::StartNextPlayer;
-}
-
-inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetAdvanceDraggingAndTakePiecesFunc() {
-    return &MultiRingPieceScene::AdvanceDraggingAndTakePieces;
-}
-
-inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetStartRankMessageFunc() {
-    return &MultiRingPieceScene::StartRankMessage;
 }
 
 inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetStartResultTimerAndAdjustCountersFunc() {
     return &MultiRingPieceScene::StartResultTimerAndAdjustCounters;
-}
-
-inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetNopHandlerFunc() {
-    return &MultiRingPieceScene::NopHandler;
-}
-
-inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetAdvanceTimerThenNextRoundOrEndFunc() {
-    return &MultiRingPieceScene::AdvanceTimerThenNextRoundOrEnd;
-}
-
-inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetStartNextPlayerAfterNextPlayerTimer() {
-    return &MultiRingPieceScene::StartNextPlayer;
-}
-
-inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetStartNextPlayerAfterNextPlayerBoxPressed() {
-    return &MultiRingPieceScene::StartNextPlayer;
 }
 
 RingPiece::RingPiece() {}
@@ -328,7 +293,7 @@ void MultiRingPieceScene::ResetForStartCode(s32 restartArg) {
     mCurrentPlayer = -1;
     mDraggedPieceIndex = -1;
     mIsTakeCountOdd = 0;
-    mHandlerFunc = GetEnterUntilCycleDoneFunc();
+    mHandlerFunc = &MultiRingPieceScene::EnterUntilCycleDone;
     mCenterImageTimer = 0;
     mResultTimer = 0;
     mCenterImageIndex = 2;
@@ -427,13 +392,13 @@ BOOL MultiRingPieceScene::IsTouchPressedInNextPlayerBox() {
 
 void MultiRingPieceScene::EnterUntilCycleDone() {
     mCycleCount += 1;
-    mHandlerFunc = GetAdvanceUntilCycleDoneFunc();
+    mHandlerFunc = &MultiRingPieceScene::AdvanceUntilCycleDone;
 }
 
 void MultiRingPieceScene::AdvanceUntilCycleDone() {
     BOOL isCycleDone = mPlayerCycle.mTimer < 0;
     if (isCycleDone) {
-        mHandlerFunc = GetStartNextPlayerFromAdvanceUntilCycleDone();
+        mHandlerFunc = &MultiRingPieceScene::StartNextPlayer;
     }
 }
 
@@ -455,15 +420,17 @@ void MultiRingPieceScene::StartNextPlayer() {
     }
     OpenButton(mCurrentPlayer + TOUCH_BUTTON_KIND_PARTICIPANT_FIRST, 128, 184, 0, -1, 4);
     mIsCurrentPlayerStarted = 1;
-    mHandlerFunc = GetAdvanceDraggingAndTakePiecesFunc();
+    mHandlerFunc = &MultiRingPieceScene::AdvanceDraggingAndTakePieces;
 }
+
+s32 gMultiRingPieceSceneArchiveSlots[4] = {0x16, 0x25, 0xf, 0x2f};
 
 void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
     u8 touchPixelTop;
     if (mNextPlayerTimer > 0) {
         mNextPlayerTimer -= 1;
         if (mNextPlayerTimer <= 0) {
-            mHandlerFunc = GetStartNextPlayerAfterNextPlayerTimer();
+            mHandlerFunc = &MultiRingPieceScene::StartNextPlayer;
         }
         AdvanceFallingPieces();
         return;
@@ -624,11 +591,14 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
     AdvanceFallingPieces();
 }
 
+KindTableRecord gMultiRingPieceSceneRecord = {
+    {CreateMultiRingPieceScene, 0x16c, 0x16c}, 2, 0xf, gMultiRingPieceSceneArchiveSlots};
+
 void MultiRingPieceScene::StartResultTimerAndAdjustCounters() {
     mResultTimer = 120;
     mIsCurrentPlayerStarted = 0;
     mIsResultShown = 1;
-    mHandlerFunc = GetAdvanceTimerThenNextRoundOrEndFunc();
+    mHandlerFunc = &MultiRingPieceScene::AdvanceTimerThenNextRoundOrEnd;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
             if (mIsTakeCountOdd == 1) {
@@ -663,7 +633,7 @@ void MultiRingPieceScene::AdvanceTimerThenNextRoundOrEnd() {
                 return;
             }
             mIsRoundShown = 0;
-            mHandlerFunc = GetStartRankMessageFunc();
+            mHandlerFunc = &MultiRingPieceScene::StartRankMessage;
         }
     }
     AdvanceFallingPieces();
@@ -689,7 +659,7 @@ void MultiRingPieceScene::StartRankMessage() {
             mCenterImageIndex = 4;
         }
     }
-    mHandlerFunc = GetNopHandlerFunc();
+    mHandlerFunc = &MultiRingPieceScene::NopHandler;
 }
 
 void MultiRingPieceScene::NopHandler() {}
@@ -708,4 +678,3 @@ BOOL MultiRingPieceScene::DoesAnotherRoundRemain() {
 }
 
 RingPiece::~RingPiece() {}
-

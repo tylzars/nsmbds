@@ -936,27 +936,8 @@ public:
     void AdvanceStart();
     void NopDraw();
     void InitStart();
-    static RoundBannerFn InitStartOnCreate();
-    static RoundBannerFn InitDropInOnCreate();
     static RoundBannerFn InitScaleInOnCreate();
-    static RoundBannerFn InitSlideInWithHoldOnCreate();
-    static RoundBannerFn InitDropInWithHoldOnCreate();
-    static RoundBannerFn AdvanceHoldThenSlideOnExecute();
-    static RoundBannerFn InitRecordAndYOnCreate();
-    static RoundBannerFn NopDrawForState0();
-    static RoundBannerFn DrawAtPositionForState1();
-    static RoundBannerFn DrawWithStretchForState2();
-    static RoundBannerFn DrawAtScreenCenterForState3();
-    static RoundBannerFn DrawAtCenterXForState4();
-    static RoundBannerFn DrawAtPositionForState5();
-    static RoundBannerFn DrawWithStretchForState6();
     static RoundBannerFn InitSlideInOnCreate();
-    static RoundBannerFn AdvanceDropInAndOutOnExecute();
-    static RoundBannerFn AdvanceScaleOrRequestEndOnExecute();
-    static RoundBannerFn AdvanceScaleInThenCompareOnExecute();
-    static RoundBannerFn AdvanceSlideInAndOutOnExecute();
-    static RoundBannerFn AdvanceHoldThenDropOnExecute();
-    static RoundBannerFn AdvanceStartOnExecute();
 
     /* 121 */ u8 pad_121[3];
     /* 124 */ s32 mState;

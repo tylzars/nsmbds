@@ -1732,10 +1732,10 @@ _ZTV15AnimationHolder kind:data(any) addr:0x0203c4c4
 _ZTV25ModelRenderAnimationBlend kind:data(any) addr:0x0203c4d4
 _ZTV20ModelRenderAnimation kind:data(any) addr:0x0203c4f4
 _ZTV11ModelRender kind:data(word[8]) addr:0x0203c514
-@878 kind:data(any) addr:0x0203c534 local
+@929 kind:data(any) addr:0x0203c534 local
 @1070 kind:data(any) addr:0x0203c53c local
-@919 kind:data(any) addr:0x0203c544 local
-@921 kind:data(any) addr:0x0203c54c local
+@913 kind:data(any) addr:0x0203c544 local
+@915 kind:data(any) addr:0x0203c54c local
 _ZTV13SegmentedLine kind:data(any) addr:0x0203c554
 _ZTV12StraightLine kind:data(any) addr:0x0203c568
 _ZTV4Line kind:data(word[5]) addr:0x0203c57c

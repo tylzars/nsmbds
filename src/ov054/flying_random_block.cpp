@@ -18,72 +18,20 @@
 #include "code_0205a094.h"
 #include "ov000/world_object.h"
 
-inline FlyingRandomBlockCurrentFn FlyingRandomBlock::UsedBlockFromDraw() {
-    return &FlyingRandomBlock::AdvanceUsedBlock;
-}
-
-inline FlyingRandomBlockEndTestFn FlyingRandomBlock::FarFromPlayerEndTestFromInit() {
-    return &FlyingRandomBlock::IsFarFromPlayer;
-}
-
-inline FlyingRandomBlockEndTestFn FlyingRandomBlock::FarFromSlotObjectEndTestFromInit() {
-    return &FlyingRandomBlock::IsFarFromSlotObject;
-}
-
-inline FlyingRandomBlockCurrentFn FlyingRandomBlock::BumpUpFromDraw() {
-    return &FlyingRandomBlock::AdvanceBumpUp;
-}
-
-inline FlyingRandomBlockCurrentFn FlyingRandomBlock::UsedBlockFromStrike() {
-    return &FlyingRandomBlock::AdvanceUsedBlock;
-}
-
-inline FlyingRandomBlockCurrentFn FlyingRandomBlock::UsedBlockFromBumpUp() {
-    return &FlyingRandomBlock::AdvanceUsedBlock;
-}
-
-inline FlyingRandomBlockCurrentFn FlyingRandomBlock::FlyingFromInit() {
-    return &FlyingRandomBlock::AdvanceFlying;
-}
-
-inline FlyingRandomBlockCurrentFn FlyingRandomBlock::FlyingFromCreateContent() {
-    return &FlyingRandomBlock::AdvanceFlying;
-}
-
-inline FlyingRandomBlockEndTestFn FlyingRandomBlock::FarFromPlayerOrMovingAwayEndTestFromInit() {
-    return &FlyingRandomBlock::IsFarFromPlayerOrMovingAway;
-}
-
-inline FlyingRandomBlockCurrentFn FlyingRandomBlock::UsedBlockFromNormalState() {
-    return &FlyingRandomBlock::AdvanceUsedBlock;
-}
-
-inline FlyingRandomBlockCurrentFn FlyingRandomBlock::FlyingFromDraw() {
-    return &FlyingRandomBlock::AdvanceFlying;
-}
-
-inline FlyingRandomBlockCurrentFn FlyingRandomBlock::BumpUpFromStrike() {
-    return &FlyingRandomBlock::AdvanceBumpUp;
-}
-
-ProcessKindRecord gFlyingRandomBlockRecord = {{CreateFlyingRandomBlock, 0x105, 0x105}, LoadFlyingRandomBlockFiles};
-
-extern "C" const s8 gFlyingRandomContentIndices[2][10] = {{0, 0, 0, 3, 3, 3, 2, 1, 1, 1},
-                                                          {0, 0, 3, 3, 4, 4, 4, 4, 1, 1}};
-extern "C" const TileBoundsRecord gFlyingRandomSideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0x18000, 0x8000};
-extern "C" const Vec3 gFlyingRandomWallSideBounds = {-1073741824, 0x18000, 0x8000};
-extern "C" const s32 gFlyingRandomHoldTimerStartValues[3] = {0, 0x180, 0x199};
-extern "C" const u8 gFlyingRandomContentKinds[8] = {4, 5, 3, 6, 7, 0, 0, 0};
 extern "C" const TileBoundsRecord gFlyingRandomTopBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0, -65536};
-extern "C" const TileBoundsRecord gFlyingRandomUndersideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0, 0x20000};
+extern "C" const s32 gFlyingRandomHoldTimerStartValues[3] = {0, 0x180, 0x199};
 
 static inline u32 GetLowFifteenBits(u32 value) {
     return value & 0x7fff;
 }
 
+extern "C" const TileBoundsRecord gFlyingRandomUndersideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0, 0x20000};
+
 Process *CreateFlyingRandomBlock(void) {
     return new FlyingRandomBlock();
 }
+
+extern "C" const TileBoundsRecord gFlyingRandomSideBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0x18000, 0x8000};
 
 BOOL LoadFlyingRandomBlockFiles(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_PATA_BLOCK_NSBMD, 0);
@@ -189,7 +137,7 @@ BOOL FlyingRandomBlock::AdvanceBumpUp(s32 funcArg) {
             mPos.x = posBeforeWavePtr->x;
             mPos.y = posBeforeWavePtr->y;
             mPos.z = posBeforeWavePtr->z;
-            SetCurrentFunc(UsedBlockFromBumpUp(), 1);
+            SetCurrentFunc(&FlyingRandomBlock::AdvanceUsedBlock, 1);
         }
     }
     return TRUE;
@@ -237,13 +185,18 @@ BOOL FlyingRandomBlock::TryStartStrike(s32 strikeCode) {
     if (strikeCode == 0x80000) {
         SetCurrentFunc(BumpUpFromStrike(), strikeCode);
     } else {
-        SetCurrentFunc(UsedBlockFromStrike(), strikeCode);
+        SetCurrentFunc(&FlyingRandomBlock::AdvanceUsedBlock, strikeCode);
     }
     return TRUE;
 }
 
+extern "C" const s8 gFlyingRandomContentIndices[2][10] = {{0, 0, 0, 3, 3, 3, 2, 1, 1, 1},
+                                                          {0, 0, 3, 3, 4, 4, 4, 4, 1, 1}};
+
+extern "C" const Vec3 gFlyingRandomWallSideBounds = {-1073741824, 0x18000, 0x8000};
+
 BOOL FlyingRandomBlock::TryCreateContent(s32 strikeCode) {
-    FlyingRandomBlockCurrentFn flyingFunc = FlyingFromCreateContent();
+    FlyingRandomBlockCurrentFn flyingFunc = &FlyingRandomBlock::AdvanceFlying;
     BOOL isFlying = mCurrentFunc == flyingFunc;
     if (isFlying == 0) {
         return FALSE;
@@ -301,6 +254,10 @@ s32 FlyingRandomBlock::FindWallSide() {
     return -1;
 }
 
+inline FlyingRandomBlockCurrentFn FlyingRandomBlock::FlyingFromInit() {
+    return &FlyingRandomBlock::AdvanceFlying;
+}
+
 s32 FlyingRandomBlock::TryInitOnCreate() {
     mTilePos.mX = mPos.x >> 12;
     mTilePos.mY = -(mPos.y >> 12);
@@ -328,9 +285,9 @@ s32 FlyingRandomBlock::TryInitOnCreate() {
         mVelocity.z = 0;
     }
     FlyingRandomBlockEndTestFn endTestFuncs[3];
-    endTestFuncs[0] = FarFromPlayerOrMovingAwayEndTestFromInit();
+    endTestFuncs[0] = &FlyingRandomBlock::IsFarFromPlayerOrMovingAway;
     endTestFuncs[1] = FarFromSlotObjectEndTestFromInit();
-    endTestFuncs[2] = FarFromPlayerEndTestFromInit();
+    endTestFuncs[2] = &FlyingRandomBlock::IsFarFromPlayer;
     mEndTestFunc = endTestFuncs[(mCreationParam >> 12) & 0xf];
     RefreshContentIndex();
     mWaveAngle = 0;
@@ -386,6 +343,12 @@ void FlyingRandomBlock::RefreshContentIndex() {
         }
     }
     mContentIndex = contentIndex;
+}
+
+extern "C" const u8 gFlyingRandomContentKinds[8] = {4, 5, 3, 6, 7, 0, 0, 0};
+
+inline FlyingRandomBlockEndTestFn FlyingRandomBlock::FarFromSlotObjectEndTestFromInit() {
+    return &FlyingRandomBlock::IsFarFromSlotObject;
 }
 
 void FlyingRandomBlock::SetupBounds() {
@@ -547,7 +510,7 @@ BOOL FlyingRandomBlock::AdvanceNormalState() {
                 return TRUE;
             }
             s32 invertedNearestHorizontalSignBit = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
-            FlyingRandomBlockCurrentFn usedBlockFunc = UsedBlockFromNormalState();
+            FlyingRandomBlockCurrentFn usedBlockFunc = &FlyingRandomBlock::AdvanceUsedBlock;
             BOOL isUsedBlock = mCurrentFunc == usedBlockFunc;
             s32 transientInitValue;
             if (isUsedBlock) {
@@ -675,18 +638,18 @@ s32 FlyingRandomBlock::DrawObject() {
     drawRotation.mAngleY = mRotation.mAngleY;
     drawRotation.mAngleZ = mRotation.mAngleZ;
     ModelRender *drawnModel;
-    FlyingRandomBlockCurrentFn flyingFunc = FlyingFromDraw();
+    FlyingRandomBlockCurrentFn flyingFunc = &FlyingRandomBlock::AdvanceFlying;
     BOOL isFlying = mCurrentFunc == flyingFunc;
     if (isFlying) {
         drawnModel = &mPataBlockNsbmdAndNsbca;
     } else {
-        FlyingRandomBlockCurrentFn bumpUpFunc = BumpUpFromDraw();
+        FlyingRandomBlockCurrentFn bumpUpFunc = &FlyingRandomBlock::AdvanceBumpUp;
         BOOL isBumpUp = mCurrentFunc == bumpUpFunc;
         if (isBumpUp) {
             drawPos.y = drawPos.y + 0x8000;
             drawnModel = &mIHatenaPataNsbmd;
         } else {
-            FlyingRandomBlockCurrentFn usedBlockFunc = UsedBlockFromDraw();
+            FlyingRandomBlockCurrentFn usedBlockFunc = &FlyingRandomBlock::AdvanceUsedBlock;
             BOOL isUsedBlock = mCurrentFunc == usedBlockFunc;
             if (isUsedBlock) {
                 drawPos.y = drawPos.y + 0x8000;
@@ -720,3 +683,8 @@ BOOL FlyingRandomBlock::IsOutsideView() {
     return FALSE;
 }
 
+inline FlyingRandomBlockCurrentFn FlyingRandomBlock::BumpUpFromStrike() {
+    return &FlyingRandomBlock::AdvanceBumpUp;
+}
+
+ProcessKindRecord gFlyingRandomBlockRecord = {{CreateFlyingRandomBlock, 0x105, 0x105}, LoadFlyingRandomBlockFiles};

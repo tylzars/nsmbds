@@ -17,100 +17,32 @@
 #include "ov000/course_scene.h"
 #include "ov052/slot_value_digit_oam_entries.h"
 
+extern u32 gDropInFileIdByVariant[2];
+
+extern u8 *gRoundBannerDrawArgumentsByVariant[2];
+
+extern u32 gSlideInFileIdByVariant[2];
+
+extern OamSourceEntry *gSlideInOamSourceEntryByVariant[2];
+
+extern u32 gLinkSlideInFileIdByVariant[2];
+
+extern OamSourceEntry *gLinkSlideInOamSourceEntryByVariant[2];
+
+u8 gRoundBannerDrawArgumentsByVariant0[12] = {14, 14, 14, 14, 15, 15, 15, 15, 1, 1, 0, 0};
+s32 gPulseScales[11] = {4096, 4352, 4608, 4864, 4915, 4915, 4864, 4608, 4352, 4096, 0};
+OamSourceEntry *gDropInOamSourceEntryByVariant[2] = {gDropInOamSourceEntries, gDropInOamSourceEntries};
+
 static inline BOOL func_ov010_020fc2b4_inline(void) {
     return gLinkSessionKind != 0;
 }
 
-Process *CreateRoundBanner(void) {
-    return new RoundBanner();
-}
-
-u8 gRoundBannerDrawArgumentsByVariant0[12] = {14, 14, 14, 14, 15, 15, 15, 15, 1, 1, 0, 0};
-
-u8 *gRoundBannerDrawArgumentsByVariant[2] = {gRoundBannerDrawArgumentsByVariant0, gRoundBannerDrawArgumentsByVariant1};
-OamSourceEntry *gDropInOamSourceEntryByVariant[2] = {gDropInOamSourceEntries, gDropInOamSourceEntries};
-OamSourceEntry *gSlideInOamSourceEntryByVariant[2] = {gSlideInOamSourceEntries, gSlideInOamSourceEntries};
-inline RoundBannerFn RoundBanner::InitStartOnCreate() {
-    return &RoundBanner::InitStart;
-}
-inline RoundBannerFn RoundBanner::InitDropInOnCreate() {
-    return &RoundBanner::InitDropIn;
-}
 inline RoundBannerFn RoundBanner::InitScaleInOnCreate() {
     return &RoundBanner::InitScaleIn;
 }
-inline RoundBannerFn RoundBanner::InitSlideInWithHoldOnCreate() {
-    return &RoundBanner::InitSlideInWithHold;
-}
 
-inline RoundBannerFn RoundBanner::InitDropInWithHoldOnCreate() {
-    return &RoundBanner::InitDropInWithHold;
-}
-
-inline RoundBannerFn RoundBanner::AdvanceHoldThenSlideOnExecute() {
-    return &RoundBanner::AdvanceHoldThenSlide;
-}
-
-inline RoundBannerFn RoundBanner::InitRecordAndYOnCreate() {
-    return &RoundBanner::InitRecordAndY;
-}
-
-inline RoundBannerFn RoundBanner::NopDrawForState0() {
-    return &RoundBanner::NopDraw;
-}
-
-inline RoundBannerFn RoundBanner::DrawAtPositionForState1() {
-    return &RoundBanner::DrawAtPosition;
-}
-
-inline RoundBannerFn RoundBanner::DrawWithStretchForState2() {
-    return &RoundBanner::DrawWithStretch;
-}
-
-inline RoundBannerFn RoundBanner::DrawAtScreenCenterForState3() {
-    return &RoundBanner::DrawAtScreenCenter;
-}
-
-inline RoundBannerFn RoundBanner::DrawAtCenterXForState4() {
-    return &RoundBanner::DrawAtCenterX;
-}
-
-inline RoundBannerFn RoundBanner::DrawAtPositionForState5() {
-    return &RoundBanner::DrawAtPosition;
-}
-
-inline RoundBannerFn RoundBanner::DrawWithStretchForState6() {
-    return &RoundBanner::DrawWithStretch;
-}
-
-u32 gSlideInFileIdByVariant[2] = {0x692, 0x68e};
-
-inline RoundBannerFn RoundBanner::InitSlideInOnCreate() {
-    return &RoundBanner::InitSlideIn;
-}
-
-u32 gDropInFileIdByVariant[2] = {0xc5060693, 0xc504068f};
-
-u32 gLinkSlideInFileIdByVariant[2] = {0xc5080696, 0xc5050691};
-
-inline RoundBannerFn RoundBanner::AdvanceDropInAndOutOnExecute() {
-    return &RoundBanner::AdvanceDropInAndOut;
-}
-
-inline RoundBannerFn RoundBanner::AdvanceScaleOrRequestEndOnExecute() {
-    return &RoundBanner::AdvanceScaleOrRequestEnd;
-}
-
-inline RoundBannerFn RoundBanner::AdvanceScaleInThenCompareOnExecute() {
-    return &RoundBanner::AdvanceScaleInThenCompare;
-}
-
-inline RoundBannerFn RoundBanner::AdvanceSlideInAndOutOnExecute() {
-    return &RoundBanner::AdvanceSlideInAndOut;
-}
-
-inline RoundBannerFn RoundBanner::AdvanceHoldThenDropOnExecute() {
-    return &RoundBanner::AdvanceHoldThenDrop;
+Process *CreateRoundBanner(void) {
+    return new RoundBanner();
 }
 
 s32 RoundBanner::TryInitOnCreate() {
@@ -133,8 +65,8 @@ s32 RoundBanner::TryInitOnCreate() {
         }
     }
     static RoundBannerFn handlers[7] = {
-        InitStartOnCreate(),      InitSlideInOnCreate(),         InitDropInOnCreate(),        InitScaleInOnCreate(),
-        InitRecordAndYOnCreate(), InitSlideInWithHoldOnCreate(), InitDropInWithHoldOnCreate()};
+        &RoundBanner::InitStart,      InitSlideInOnCreate(),         &RoundBanner::InitDropIn,        InitScaleInOnCreate(),
+        &RoundBanner::InitRecordAndY, &RoundBanner::InitSlideInWithHold, &RoundBanner::InitDropInWithHold};
     (this->*handlers[mState])();
     return 1;
 }
@@ -150,37 +82,23 @@ void RoundBanner::NotifyEndRequested() {}
 
 s32 RoundBanner::DrawObject() {
     static RoundBannerFn handlers[7] = {
-        NopDrawForState0(),       DrawAtPositionForState1(), DrawWithStretchForState2(), DrawAtScreenCenterForState3(),
-        DrawAtCenterXForState4(), DrawAtPositionForState5(), DrawWithStretchForState6()};
+        &RoundBanner::NopDraw,       &RoundBanner::DrawAtPosition, &RoundBanner::DrawWithStretch, &RoundBanner::DrawAtScreenCenter,
+        &RoundBanner::DrawAtCenterX, &RoundBanner::DrawAtPosition, &RoundBanner::DrawWithStretch};
     (this->*handlers[mState])();
     return 1;
 }
-
-inline RoundBannerFn RoundBanner::AdvanceStartOnExecute() {
-    return &RoundBanner::AdvanceStart;
-}
-
-ProcessKindRecord gRoundBannerRecord = {{CreateRoundBanner, 0x12, 0x19}, 0};
-
-u8 gRoundBannerDrawArgumentsByVariant1[12] = {14, 14, 14, 14, 15, 15, 15, 15, 3, 3, 0, 0};
 
 s32 RoundBanner::AdvanceOnExecute() {
-    static RoundBannerFn handlers[7] = {AdvanceStartOnExecute(),
-                                        AdvanceSlideInAndOutOnExecute(),
-                                        AdvanceDropInAndOutOnExecute(),
-                                        AdvanceScaleOrRequestEndOnExecute(),
-                                        AdvanceScaleInThenCompareOnExecute(),
-                                        AdvanceHoldThenSlideOnExecute(),
-                                        AdvanceHoldThenDropOnExecute()};
+    static RoundBannerFn handlers[7] = {&RoundBanner::AdvanceStart,
+                                        &RoundBanner::AdvanceSlideInAndOut,
+                                        &RoundBanner::AdvanceDropInAndOut,
+                                        &RoundBanner::AdvanceScaleOrRequestEnd,
+                                        &RoundBanner::AdvanceScaleInThenCompare,
+                                        &RoundBanner::AdvanceHoldThenSlide,
+                                        &RoundBanner::AdvanceHoldThenDrop};
     (this->*handlers[mState])();
     return 1;
 }
-
-OamSourceEntry *gLinkSlideInOamSourceEntryByVariant[2] = {gLinkRoundBannerEntries, gLinkRoundBannerEntries};
-
-s32 gOvershootScales[11] = {2048, 2432, 2816, 3200, 3584, 3968, 4352, 4736, 4352, 4096, 0};
-
-s32 gPulseScales[11] = {4096, 4352, 4608, 4864, 4915, 4915, 4864, 4608, 4352, 4096, 0};
 
 void RoundBanner::InitStart() {
     mStep = 0;
@@ -284,6 +202,8 @@ void RoundBanner::InitSlideIn() {
     }
 }
 
+OamSourceEntry *gSlideInOamSourceEntryByVariant[2] = {gSlideInOamSourceEntries, gSlideInOamSourceEntries};
+
 void RoundBanner::DrawAtPosition() {
     AddMainOamEntriesWithScale(mOamSourceEntry, mPos.x >> 12, mPos.y, 0, mDrawArgument, 0, (PlaneVector *) &mScale, 0,
                                NULL, 0);
@@ -371,6 +291,8 @@ void RoundBanner::DrawWithStretch() {
     DrawSlotValues();
 }
 
+OamSourceEntry *gLinkSlideInOamSourceEntryByVariant[2] = {gLinkRoundBannerEntries, gLinkRoundBannerEntries};
+
 void RoundBanner::AdvanceDropInAndOut() {
     if (mStep == 0) {
         mTimer = mTimer - 1;
@@ -452,6 +374,12 @@ void RoundBanner::InitScaleIn() {
     UploadSlotFileToMainObjVram(FILE_OBJ_A_TEXT_TIMEUP_NCG_BIN, 0);
 }
 
+ProcessKindRecord gRoundBannerRecord = {{CreateRoundBanner, 0x12, 0x19}, 0};
+
+inline RoundBannerFn RoundBanner::InitSlideInOnCreate() {
+    return &RoundBanner::InitSlideIn;
+}
+
 void RoundBanner::DrawAtScreenCenter() {
     AddMainOamEntriesWithScale(gTimeUpTextEntries, 0x80, 0x60, 0, 0, 0, (PlaneVector *) &mScale, 0, NULL, 0);
 }
@@ -464,6 +392,8 @@ void RoundBanner::AdvanceScaleOrRequestEnd() {
     }
 }
 
+u8 gRoundBannerDrawArgumentsByVariant1[12] = {14, 14, 14, 14, 15, 15, 15, 15, 3, 3, 0, 0};
+
 void RoundBanner::InitRecordAndY() {
     mOamSourceEntry = gTimeUpTextEntries;
     mTargetPosY = 0x5c;
@@ -471,10 +401,14 @@ void RoundBanner::InitRecordAndY() {
     UploadSlotFileToMainObjVram(FILE_OBJ_A_TEXT_TIMEUP_NCG_BIN, 0);
 }
 
+s32 gOvershootScales[11] = {2048, 2432, 2816, 3200, 3584, 3968, 4352, 4736, 4352, 4096, 0};
+
 void RoundBanner::DrawAtCenterX() {
     AddMainOamEntriesWithScale(mOamSourceEntry, 0x80, mTargetPosY, 0, 0, 0, (PlaneVector *) &mScale, 0, NULL, 0);
     DrawSlotValues();
 }
+
+u32 gSlideInFileIdByVariant[2] = {0x692, 0x68e};
 
 void RoundBanner::AdvanceScaleInThenCompare() {
     if (mStep == 0) {
@@ -529,6 +463,8 @@ void RoundBanner::AdvanceScaleInThenCompare() {
     }
 }
 
+u32 gLinkSlideInFileIdByVariant[2] = {0xc5080696, 0xc5050691};
+
 void RoundBanner::InitSlideInWithHold() {
     mTimer = 0x3c;
     InitSlideIn();
@@ -579,6 +515,8 @@ BOOL RoundBanner::AdvanceScaleTable(s32 *table, u8 *drawArguments) {
     return TRUE;
 }
 
+u8 *gRoundBannerDrawArgumentsByVariant[2] = {gRoundBannerDrawArgumentsByVariant0, gRoundBannerDrawArgumentsByVariant1};
+
 void RoundBanner::DrawSlotValues() {
     if (mValuesVisible == 0) {
         return;
@@ -613,6 +551,8 @@ void RoundBanner::DrawSlotValues() {
     AddMainOamEntriesWithScale(gDigitOamEntries[secondValue % 10], secondX, 0x78, 0, 0, 0, NULL, 0, NULL, 0);
     AddMainOamEntriesWithScale(gSlotValueFixedPos1Entries, 0x90, 0x64, 0, 0, 0, NULL, 0, NULL, 0);
 }
+
+u32 gDropInFileIdByVariant[2] = {0xc5060693, 0xc504068f};
 
 u32 ComputeCreateArgument(u32 state, u32 variantFlag, u32 highFlag) {
     return (state & 0xf) | ((variantFlag & 1) << 4) | ((highFlag & 1) << 15);

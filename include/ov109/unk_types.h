@@ -113,21 +113,7 @@ public:
     BOOL AdvanceEndsOrRunPathEndHandler(s32 funcArgument);
     BOOL AdvanceCurrentFunc(s32 funcArgument);
     void SetCurrentFunc(PathTileChainCurrentFn newFunc, s32 funcArgument);
-    PathTileChainCurrentFn GetAdvanceFallOneByOneFunc();
-    PathTileChainVoidNoArgFn GetWriteEndTilesFunc();
-    PathTileChainCurrentFn GetAdvanceUntilRiddenThenMoveEndsFunc();
-    PathTileChainVoidNoArgFn GetEnterReverseXThenVelocityFunc();
     PathTileChainVoidNoArgFn GetDrawEndsFunc();
-    PathTileChainCurrentFn GetAdvanceElementsByVelocityFunc();
-    PathTileChainVoidNoArgFn GetReversePathFunc();
-    PathTileChainVoidNoArgFn GetDrawElementsWrapperFromEnterReverseXThenVelocity();
-    PathTileChainCurrentFn GetAdvanceReverseXThenPickFromEnterReverseXThenVelocity();
-    PathTileChainVoidNoArgFn GetDrawElementsWrapperFromEnterReverseXFromParam();
-    PathTileChainCurrentFn GetAdvanceReverseXThenPickFromEnterReverseXFromParam();
-    PathTileChainCurrentFn GetAdvanceEndsOrRunPathEndHandlerFunc();
-    PathTileChainVoidNoArgFn GetEnterReverseXFromParamHandler1Func();
-    PathTileChainCurrentFn GetAdvanceFallOneByOneOnPathFunc();
-    PathTileChainVoidNoArgFn GetEnterReverseXFromParamHandler4Func();
     static void ResolveEndSideContact(PathTileChain *chain, SlotPlayer *player);
     static void ResolveEndTopContact(PathTileChain *chain, SlotPlayer *player);
 

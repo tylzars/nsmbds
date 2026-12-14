@@ -20,6 +20,25 @@
 #include "ov000/code_020b2408.h"
 #include "code_02044cc8.h"
 
+BoundsRecord gPathTileChainEndBoundsRecord = {0,
+                                              0,
+                                              0x10000,
+                                              -0x10000,
+                                              PathTileChain::ResolveEndTopContact,
+                                              0,
+                                              (BoundsContactFn) PathTileChain::ResolveEndSideContact};
+inline PathTileChainVoidNoArgFn PathTileChain::GetDrawEndsFunc() {
+    return &PathTileChain::DrawEnds;
+}
+ProcessKindRecord gPathTileChainRecord = {{CreatePathTileChain, 0xd6, 0x114}, NopLoadPathTileChainFiles};
+const s32 gDirectionOffsetX[5] = {0, 0, 0, -1, 1};
+
+const s32 gDirectionOffsetY[5] = {0, 1, -1, 0, 0};
+
+BoundsRecord gPathTileChainElementBoundsRecord = {0, 0, 0x10000, -0x10000, 0, 0, 0};
+
+s8 gInstanceCount;
+
 Process *CreatePathTileChain(void) {
     return new PathTileChain;
 }
@@ -105,66 +124,6 @@ BOOL PathTileChainEnd::AdvanceAlongPath() {
         return TRUE;
     }
     return FALSE;
-}
-
-inline PathTileChainCurrentFn PathTileChain::GetAdvanceFallOneByOneFunc() {
-    return &PathTileChain::AdvanceFallOneByOne;
-}
-
-inline PathTileChainVoidNoArgFn PathTileChain::GetWriteEndTilesFunc() {
-    return &PathTileChain::WriteEndTiles;
-}
-
-inline PathTileChainCurrentFn PathTileChain::GetAdvanceUntilRiddenThenMoveEndsFunc() {
-    return &PathTileChain::AdvanceUntilRiddenThenMoveEnds;
-}
-
-inline PathTileChainVoidNoArgFn PathTileChain::GetEnterReverseXThenVelocityFunc() {
-    return &PathTileChain::EnterReverseXThenVelocity;
-}
-
-inline PathTileChainVoidNoArgFn PathTileChain::GetDrawEndsFunc() {
-    return &PathTileChain::DrawEnds;
-}
-
-inline PathTileChainCurrentFn PathTileChain::GetAdvanceElementsByVelocityFunc() {
-    return &PathTileChain::AdvanceElementsByVelocity;
-}
-
-inline PathTileChainVoidNoArgFn PathTileChain::GetReversePathFunc() {
-    return &PathTileChain::ReversePath;
-}
-
-inline PathTileChainVoidNoArgFn PathTileChain::GetDrawElementsWrapperFromEnterReverseXThenVelocity() {
-    return &PathTileChain::DrawElementsWrapper;
-}
-
-inline PathTileChainCurrentFn PathTileChain::GetAdvanceReverseXThenPickFromEnterReverseXThenVelocity() {
-    return &PathTileChain::AdvanceReverseXThenPick;
-}
-
-inline PathTileChainVoidNoArgFn PathTileChain::GetDrawElementsWrapperFromEnterReverseXFromParam() {
-    return &PathTileChain::DrawElementsWrapper;
-}
-
-inline PathTileChainCurrentFn PathTileChain::GetAdvanceReverseXThenPickFromEnterReverseXFromParam() {
-    return &PathTileChain::AdvanceReverseXThenPick;
-}
-
-inline PathTileChainCurrentFn PathTileChain::GetAdvanceEndsOrRunPathEndHandlerFunc() {
-    return &PathTileChain::AdvanceEndsOrRunPathEndHandler;
-}
-
-inline PathTileChainVoidNoArgFn PathTileChain::GetEnterReverseXFromParamHandler1Func() {
-    return &PathTileChain::EnterReverseXFromParam;
-}
-
-inline PathTileChainCurrentFn PathTileChain::GetAdvanceFallOneByOneOnPathFunc() {
-    return &PathTileChain::AdvanceFallOneByOneOnPath;
-}
-
-inline PathTileChainVoidNoArgFn PathTileChain::GetEnterReverseXFromParamHandler4Func() {
-    return &PathTileChain::EnterReverseXFromParam;
 }
 
 void PathTileChainEnd::AdvancePathIndex() {
@@ -519,8 +478,8 @@ void PathTileChain::EnterReverseXThenVelocity() {
     mEnds[0].RemoveFromListAtPos();
     mEnds[1].RemoveFromListAtPos();
     mNextFuncKind = 0;
-    mDrawFunc = GetDrawElementsWrapperFromEnterReverseXThenVelocity();
-    SetCurrentFunc(GetAdvanceReverseXThenPickFromEnterReverseXThenVelocity(), 1);
+    mDrawFunc = &PathTileChain::DrawElementsWrapper;
+    SetCurrentFunc(&PathTileChain::AdvanceReverseXThenPick, 1);
 }
 
 void PathTileChain::ReversePath() {
@@ -585,8 +544,8 @@ void PathTileChain::EnterReverseXFromParam() {
     } else if (handlerIndex == 4) {
         mNextFuncKind = 2;
     }
-    mDrawFunc = GetDrawElementsWrapperFromEnterReverseXFromParam();
-    SetCurrentFunc(GetAdvanceReverseXThenPickFromEnterReverseXFromParam(), 1);
+    mDrawFunc = &PathTileChain::DrawElementsWrapper;
+    SetCurrentFunc(&PathTileChain::AdvanceReverseXThenPick, 1);
 }
 
 BOOL PathTileChain::AdvanceUntilRiddenThenMoveEnds(s32 funcArgument) {
@@ -596,7 +555,7 @@ BOOL PathTileChain::AdvanceUntilRiddenThenMoveEnds(s32 funcArgument) {
     } else if (mCurrentFuncStep == -1) {
         mLine.RemoveFromList();
     } else if (IsPlayerOnLine()) {
-        SetCurrentFunc(GetAdvanceEndsOrRunPathEndHandlerFunc(), 0);
+        SetCurrentFunc(&PathTileChain::AdvanceEndsOrRunPathEndHandler, 0);
     }
     return TRUE;
 }
@@ -648,15 +607,15 @@ BOOL PathTileChain::AdvanceReverseXThenPick(s32 funcArgument) {
         if (mTimer < 0) {
             BOOL isFallOnPath = mNextFuncKind == 1;
             if (isFallOnPath) {
-                SetCurrentFunc(GetAdvanceFallOneByOneOnPathFunc(), 1);
+                SetCurrentFunc(&PathTileChain::AdvanceFallOneByOneOnPath, 1);
             } else {
                 BOOL isFall = mNextFuncKind == 2;
                 if (isFall) {
-                    SetCurrentFunc(GetAdvanceFallOneByOneFunc(), 1);
+                    SetCurrentFunc(&PathTileChain::AdvanceFallOneByOne, 1);
                 } else {
                     BOOL isByVelocity = mNextFuncKind == 0;
                     if (isByVelocity) {
-                        SetCurrentFunc(GetAdvanceElementsByVelocityFunc(), 1);
+                        SetCurrentFunc(&PathTileChain::AdvanceElementsByVelocity, 1);
                     }
                 }
             }
@@ -935,7 +894,7 @@ s32 PathTileChain::TryInitOnCreate() {
     mClearTilesPending = 1;
     InitPathEndHandler();
     mDrawFunc = GetDrawEndsFunc();
-    SetCurrentFunc(GetAdvanceUntilRiddenThenMoveEndsFunc(), 0);
+    SetCurrentFunc(&PathTileChain::AdvanceUntilRiddenThenMoveEnds, 0);
     return TRUE;
 }
 
@@ -945,9 +904,9 @@ void PathTileChain::InitSpeed() {
 }
 
 void PathTileChain::InitPathEndHandler() {
-    PathTileChainVoidNoArgFn handlers[5] = {GetWriteEndTilesFunc(), GetEnterReverseXFromParamHandler1Func(),
-                                            GetReversePathFunc(), GetEnterReverseXThenVelocityFunc(),
-                                            GetEnterReverseXFromParamHandler4Func()};
+    PathTileChainVoidNoArgFn handlers[5] = {&PathTileChain::WriteEndTiles, &PathTileChain::EnterReverseXFromParam,
+                                            &PathTileChain::ReversePath, &PathTileChain::EnterReverseXThenVelocity,
+                                            &PathTileChain::EnterReverseXFromParam};
     mPathEndHandler = handlers[(mCreationParam >> 28) & 7];
 }
 
@@ -1205,16 +1164,3 @@ void PathTileChain::ReactToStomp() {
 BOOL PathTileChain::IsOutsideView() {
     return FALSE;
 }
-
-const s32 gDirectionOffsetX[5] = {0, 0, 0, -1, 1};
-const s32 gDirectionOffsetY[5] = {0, 1, -1, 0, 0};
-ProcessKindRecord gPathTileChainRecord = {{CreatePathTileChain, 0xd6, 0x114}, NopLoadPathTileChainFiles};
-BoundsRecord gPathTileChainElementBoundsRecord = {0, 0, 0x10000, -0x10000, 0, 0, 0};
-BoundsRecord gPathTileChainEndBoundsRecord = {0,
-                                              0,
-                                              0x10000,
-                                              -0x10000,
-                                              PathTileChain::ResolveEndTopContact,
-                                              0,
-                                              (BoundsContactFn) PathTileChain::ResolveEndSideContact};
-s8 gInstanceCount;
