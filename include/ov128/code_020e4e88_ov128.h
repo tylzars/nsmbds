@@ -82,7 +82,7 @@ public:
     void StartOffsetStepIfStopped();
     void AdvanceSmallOffsetStepThenFinish(s32 offsetIndex);
     void AdvanceLargeOffsetStep(s32 offsetIndex);
-    void NopOffsetStepHandler(s32 a);
+    void NopOffsetStepHandler(s32 offsetIndex);
     void AdvanceOffsetStep();
     void EnableOffsetSteps();
     void DisableOffsetSteps();
@@ -115,7 +115,7 @@ public:
     void DrawCells();
     void StartBlinkingMismatchedCells();
     void EnterResultStateWhenSolved();
-    void SetAllCellsVisible(s32 a);
+    void SetAllCellsVisible(s32 unusedArg);
     void AdvanceSolvedSoundTimer();
     void ToggleCellAndNeighboursAtTouch();
     void ToggleCellAndNeighbourValues(s32 cell);

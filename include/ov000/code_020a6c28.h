@@ -79,13 +79,13 @@ public:
     u32 RefreshSideContactFlags(u32 *velocityPtr, u32 extraFlags);
     u32 SnapToTopSlope(u32 requestFlags, s32 canRetryNeighbors);
     u32 ProbeTopBumpTile(s32 offsetX, s32 offsetY, u32 requestFlags, TileStrikeRecord *pending);
-    u32 ProbeTopTile(s32 b, s32 c, u32 requestFlags);
+    u32 ProbeTopTile(s32 offsetX, s32 offsetY, u32 requestFlags);
     u32 ProbeTopTileSpan(const TileBoundsRecord *bounds, u32 requestFlags);
     u32 ProbeTopTilePoint(const TileBoundsRecord *bounds, u32 requestFlags);
     u32 RefreshTopContactFlags(u32 canRetryNeighbors);
     u32 RefreshSideContactFlagsAndStorePrev(s32 *velocityPtr, u32 extraFlags);
     u32 RefreshTopContactWithLine();
-    u32 RefreshContactFlags(u32 a);
+    u32 RefreshContactFlags(u32 requestFlags);
     u32 GetSlopeDirectionAngle(u8 addHalfTurn);
     u32 AdvanceCornerLeft();
     u32 AdvanceCrawlLeft();
@@ -101,7 +101,7 @@ public:
     void SetSlopeFollowAndDirection(u8 followActive, u8 direction);
     u32 SetupFromPointers(Vector *position, Vector *velocity, s8 *ownerSlotPtr, const TileBoundsRecord *topBounds,
                           const TileBoundsRecord *undersideBounds, const TileBoundsRecord *sideBounds,
-                          LineAttachment *lineAttachment, u8 h);
+                          LineAttachment *lineAttachment, u8 layer);
     u32 ProbeBodyCornerTiles(s32 rowTop, s32 rowBottom, s32 columnRight, s32 columnLeft);
     u32 RefreshPlayerContacts(SlotPlayer *player);
     u32 RefreshPlayerTopContacts(SlotPlayer *player);

@@ -107,7 +107,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
-    virtual void ResetForStartCode(s32 a);
+    virtual void ResetForStartCode(s32 startCode);
     void StartHintFlipThenSlideIfTimeUp();
     void AdvanceCellSlide(s32 cell);
     void AdvanceCellBlink(s32 cell);

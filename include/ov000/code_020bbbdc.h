@@ -38,8 +38,6 @@ struct SlotView {
 // ScrollCatchUp.mVerticalState: holds the saved scroll while the slot player's actions are blocked, then measures the
 // gap.
 #define SCROLL_CATCH_UP_STATE_WAIT_ACTIONS 1
-// ScrollCatchUp.mVerticalState: moves the vertical gap toward 0 by 0x1000 per call.
-#define SCROLL_CATCH_UP_STATE_CLOSE_GAP 2
     /* 00 */ ViewTransform mViews[2];
 };
 

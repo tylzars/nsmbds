@@ -242,7 +242,7 @@ public:
     void ClearTargets();
     void DrawFlyer();
     void StartFallerBurstsIfShotNearFlyer(s32 flyerIndex);
-    void AdvanceFlyerUntilOffScreen(s32 flyerIndex);
+    void AdvanceFlyerUntilOffscreen(s32 flyerIndex);
     void AdvanceFlyerTimerThenSweep(s32 flyerIndex);
     void AdvanceFlyerSweep(s32 flyerIndex);
     void AdvanceFlyerDescendAndSweep(s32 flyerIndex);
@@ -259,7 +259,7 @@ public:
     void AdvanceScorePopups();
     void AddScorePopupAndAddToScore(s32 burstIndex, u16 score);
     void ClearLineShotIfNearFixedPoint();
-    void PlotBg2Block(s32 a, s32 pixelRow, s32 colorIndex);
+    void PlotBg2Block(s32 pixelColumn, s32 pixelRow, s32 colorIndex);
     void DrawLinesToShot();
     void DrawMovers();
     void StartMoversCycle(s32 isEndless);
@@ -309,7 +309,7 @@ public:
     static ShotSceneFn AdvanceFallerStraightFallFunc();
     static ShotSceneFn AdvanceScrollUntilXLimitFunc();
     static ShotSceneFn ClearShotActiveAndShownFunc();
-    static ShotSceneFn AdvanceFlyerUntilOffScreenFunc();
+    static ShotSceneFn AdvanceFlyerUntilOffscreenFunc();
     static ShotSceneFn AdvanceFallerTimerThenStartFallFunc();
     static ShotSceneFn AdvanceShotFlightFunc();
     static ShotSceneFn AdvanceFallerSidewaysFallFunc();

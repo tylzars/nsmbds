@@ -50,8 +50,8 @@ struct Bounds {
     void SetLocalBoundsFromInts(s32 left, s32 top, s32 right, s32 bottom, Vector *scale);
     void InitFromRecord(WorldObject *owner, BoundsRecord *record, u32 boundsValue, u8 depthFilter, Vector *scale);
     void InitWithBounds(WorldObject *owner, s32 left, s32 top, s32 right, s32 bottom, void *topContactFunc,
-                        BoundsContactFn undersideContactFunc, BoundsContactFn sideContactFunc, u32 i, u8 depthFilter,
-                        Vector *scale);
+                        BoundsContactFn undersideContactFunc, BoundsContactFn sideContactFunc, u32 boundsValue,
+                        u8 depthFilter, Vector *scale);
     void ClearLinks();
 
     /* 00 */ WorldObject *mOwner;

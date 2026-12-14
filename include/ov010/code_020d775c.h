@@ -31,7 +31,7 @@ public:
     virtual s32 ReactToHazard();
     virtual void RequestEndOnEvent(ReactiveObject *taker);
     void SetCreatorId(s32 creatorId);
-    void StartDropFall(s32 facing, u8 b);
+    void StartDropFall(s32 facing, u8 unusedIndex);
     void DrawExtraEntry();
     BOOL SetCurrentFunc(CoinFn *newFuncEntry);
     static const CoinFn &GetAdvanceStraightMoveFunc();

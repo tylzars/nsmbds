@@ -782,7 +782,7 @@ void PieceZoneScene::AdvanceMoveToSideEdge(s32 pieceIndex) {
     StartZoneActor(mPieces[pieceIndex].mSide);
 }
 
-void PieceZoneScene::AdvanceMoveOffScreen(s32 pieceIndex) {
+void PieceZoneScene::AdvanceMoveOffscreen(s32 pieceIndex) {
     mPieces[pieceIndex].mPosX += func_ov128_020ca088_inline(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2 + 1],
                                                             mPieces[pieceIndex].mSpeed);
     mPieces[pieceIndex].mPosY +=
@@ -1676,8 +1676,8 @@ inline PieceZoneSceneIndexFn PieceZoneScene::GetClearTopActorCounterFunc() {
     return &PieceZoneScene::ClearTopActorCounter;
 }
 
-inline PieceZoneSceneIndexFn PieceZoneScene::GetAdvanceMoveOffScreenFunc() {
-    return &PieceZoneScene::AdvanceMoveOffScreen;
+inline PieceZoneSceneIndexFn PieceZoneScene::GetAdvanceMoveOffscreenFunc() {
+    return &PieceZoneScene::AdvanceMoveOffscreen;
 }
 
 inline PieceZoneSceneIndexFn PieceZoneScene::GetNopStateHandlerFunc() {
@@ -1797,7 +1797,7 @@ static Init sInit;
 struct EntryInit {
     EntryInit() {
         gPieceStepAdvanceFuncs[0] = PieceZoneScene::GetAdvanceMoveToSideEdgeFunc();
-        gPieceStepAdvanceFuncs[1] = PieceZoneScene::GetAdvanceMoveOffScreenFunc();
+        gPieceStepAdvanceFuncs[1] = PieceZoneScene::GetAdvanceMoveOffscreenFunc();
         gPieceStepAdvanceFuncs[2] = PieceZoneScene::GetNopStateHandlerFunc();
         gPieceStepAdvanceFuncs[3] = PieceZoneScene::GetAdvanceMoveToGridSlotFunc();
         gPieceStepAdvanceFuncs[4] = PieceZoneScene::GetNopPieceStepHandlerFunc();

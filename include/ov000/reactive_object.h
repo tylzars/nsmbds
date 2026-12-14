@@ -241,12 +241,14 @@ public:
     void EnterState4AndClearContactHandler();
     u8 IsRightOfOther(WorldObject *other);
     void AddTransientAtOffsetToPool(s32 offsetX, s32 offsetY, u32 transientIndex);
-    Process *CreateContentObjectWithSound(Vector *position, u32 b, u32 slot, u32 startValues, u8 e);
-    Process *CreateContentObjectBySlotSide(Vector *position, u32 b, u32 slot, u32 startValues, u8 e, u8 f);
+    Process *CreateContentObjectWithSound(Vector *position, u32 contentIndex, u32 slot, u32 startValues,
+                                          u8 valueAtBit31);
+    Process *CreateContentObjectBySlotSide(Vector *position, u32 contentIndex, u32 slot, u32 startValues, u8 flagValue,
+                                           u8 f);
     SlotPlayer *FindNearestSlotObject(void *horizontalOut, void *verticalOut);
     BOOL IsAnySlotObjectInSameRect();
     void PlaceAtCarrier(s32 depth, s32 vertical, s32 horizontal);
-    u32 ResolvePlayerContactRecordOverlap(s32 usesDirectionFlag, u32 b, s32 slot);
+    u32 ResolvePlayerContactRecordOverlap(s32 usesDirectionFlag, u32 skipBits, s32 slot);
     BOOL IsWithinStompReach(Collider *collider, SlotPlayer *player, s32 allowRising);
     void ResolvePlayerStomp(SlotPlayer *player, s32 extraJumpSpeed, u8 skipChainAndScore);
     s32 ResolveStompContact(Collider *collider, s32 jumpSpeed, s32 allowRising, u8 skipChainAndScore);

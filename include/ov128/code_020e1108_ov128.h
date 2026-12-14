@@ -206,7 +206,7 @@ public:
     void DrawSecondsRemaining();
     void AdvanceSecondsRemaining();
     void ClearBandWhenShotNearFixedPoint();
-    void PlotBg2Block2(s32 a, s32 centerRow, s32 color);
+    void PlotBg2Block2(s32 column, s32 centerRow, s32 color);
     void RefreshBandLines();
     void AddDroppedShot(s32 startColumn, s32 startRow, s32 isOddCount);
     void StartLanding(s32 shotIndex);

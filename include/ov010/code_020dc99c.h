@@ -110,7 +110,8 @@ public:
     virtual void ReactToGroundPoundDive();
     virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *other);
     virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *other);
-    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
+    virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration,
+                                     u8 unreadStoredByte);
     virtual BOOL TryReflectOffObject(ReactiveObject *other);
     void SetColliderFlag();
     void SetupDirectionAndKind(s32 direction, u32 kind);

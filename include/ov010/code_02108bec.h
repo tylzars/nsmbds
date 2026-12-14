@@ -331,7 +331,7 @@ public:
     virtual BOOL TryJumpWithSpeedAndTimer(s32 jumpSpeed, s16 noGravityFrames, u8 inputLockFrames, u8 soundFlag,
                                           u8 refreshChain, s8 jumpKind);
     virtual BOOL TryEnterAttachedState();
-    virtual BOOL TryLaunchFromCarriedState(ReactiveObject *b, s32 speed, s32 firstAngle, s16 facingAngle,
+    virtual BOOL TryLaunchFromCarriedState(ReactiveObject *reactiveObject, s32 speed, s32 firstAngle, s16 facingAngle,
                                            s32 useShootFlight, s32 g, s16 h);
     void PlaceAtOffsetFromPointWithAngles(Vector *anchorPoint, s32 firstAngle, s16 facingAngle);
     virtual BOOL TryUnlinkFromMonkeyWait();
@@ -1010,7 +1010,7 @@ public:
     SlotPlayerFn GetAdvanceShootFlight();
     SlotPlayerFn GetAdvanceBlueShellSlideFromTryInitOnCreate();
     SlotPlayerFn GetAdvanceBlueShellSlideFromTryApplyBlueShellSlideSpeedFourth();
-    SlotPlayerFn GetAdvanceShootPoseFromPlaceAtOffsetFromPointWithAngles();
+    SlotPlayerFn GetAdvanceShootPoseFromTryLaunchFromCarriedState();
     SlotPlayerFn GetAdvanceFallFromTryStartJumpFirst();
     SlotPlayerFn GetAdvanceFallFromAdvanceSquat();
     SlotPlayerFn GetAdvanceGroundMoveFromStartGoalJumpSurpriseOrFacingZero();
@@ -1060,7 +1060,7 @@ public:
     SlotPlayerFn GetAdvanceGroundMoveFromAdvancePowerGrow();
     SlotPlayerFn GetAdvanceBlueShellSlideFromTryStartSquatSlipOrBlueShellSlideThird();
     SlotPlayerFn GetAdvanceBlueShellSlideFromTryApplyBlueShellSlideSpeedSecond();
-    SlotPlayerFn GetAdvanceShootPoseFromTryUnlinkFromMonkeyWait();
+    SlotPlayerFn GetAdvanceShootPoseFromTryEnterCarriedStateAtPoint();
     SlotPlayerFn GetAdvancePeaPlantEntrance();
     SlotPlayerFn GetAdvanceGroundMoveFromAdvanceSquatStoopThenRise();
     SlotPlayerFn GetAdvanceGoalJumpFacingZero();

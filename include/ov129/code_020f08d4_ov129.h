@@ -225,14 +225,14 @@ public:
     void StartCountdown();
     void ResetCountdown();
     void RemoveFlyer(s32 flyerIndex);
-    void AdvanceWaveUntilOffScreen(s32 flyerIndex);
+    void AdvanceWaveUntilOffscreen(s32 flyerIndex);
     void StartWave(s32 flyerIndex);
     void AdvanceWave(s32 flyerIndex);
-    void AdvanceOrbitUntilOffScreen(s32 flyerIndex);
+    void AdvanceOrbitUntilOffscreen(s32 flyerIndex);
     void AdvanceOrbitUntilRepeatsEnd(s32 flyerIndex);
     void StartOrbit(s32 flyerIndex);
     void AdvanceOrbit(s32 flyerIndex);
-    void AdvanceSweepUntilOffScreen(s32 flyerIndex);
+    void AdvanceSweepUntilOffscreen(s32 flyerIndex);
     void AdvanceSweepPause(s32 flyerIndex);
     void AdvanceSweepMove(s32 flyerIndex);
     void StartSweep(s32 flyerIndex);

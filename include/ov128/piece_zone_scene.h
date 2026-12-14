@@ -135,7 +135,7 @@ public:
     void NopPieceStepHandler(s32 pieceIndex);
     void AdvanceMoveToGridSlot(s32 pieceIndex);
     void NopStateHandler(s32 pieceIndex);
-    void AdvanceMoveOffScreen(s32 pieceIndex);
+    void AdvanceMoveOffscreen(s32 pieceIndex);
     void AdvanceMoveToSideEdge(s32 pieceIndex);
     void AdvanceByStep(s32 pieceIndex);
     void AdvanceMoveInZone(s32 pieceIndex);
@@ -171,7 +171,7 @@ public:
     static PieceZoneSceneIndexFn GetAdvanceMoveInZoneFunc();
     static PieceZoneSceneIndexFn GetAdvanceTimerThenStartRemovalFunc();
     static PieceZoneSceneIndexFn GetClearTopActorCounterFunc();
-    static PieceZoneSceneIndexFn GetAdvanceMoveOffScreenFunc();
+    static PieceZoneSceneIndexFn GetAdvanceMoveOffscreenFunc();
     static PieceZoneSceneIndexFn GetNopStateHandlerFunc();
     static PieceZoneSceneIndexFn GetClearZoneActorCounterFunc();
     static PieceZoneSceneIndexFn GetAdvanceTopFrameUpFunc();

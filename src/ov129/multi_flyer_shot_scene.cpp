@@ -48,13 +48,13 @@ MultiFlyerShotSceneFn gMultiFlyerStateAdvanceFuncs[4] = {
     &MultiFlyerShotScene::AdvanceOrbit, &MultiFlyerShotScene::AdvanceWave};
 MultiFlyerShotSceneFn gMultiFlyerSweepStepAdvanceFuncs[4] = {
     &MultiFlyerShotScene::StartSweep, &MultiFlyerShotScene::AdvanceSweepMove, &MultiFlyerShotScene::AdvanceSweepPause,
-    &MultiFlyerShotScene::AdvanceSweepUntilOffScreen};
+    &MultiFlyerShotScene::AdvanceSweepUntilOffscreen};
 const s32 gSweepRowPosYs[8] = {-0xb0, -0x90, -0x50, -0x30, 0x10, 0x30, 0x70, 0x90};
 MultiFlyerShotSceneFn gMultiFlyerOrbitStepAdvanceFuncs[3] = {&MultiFlyerShotScene::StartOrbit,
                                                              &MultiFlyerShotScene::AdvanceOrbitUntilRepeatsEnd,
-                                                             &MultiFlyerShotScene::AdvanceOrbitUntilOffScreen};
+                                                             &MultiFlyerShotScene::AdvanceOrbitUntilOffscreen};
 MultiFlyerShotSceneFn gMultiFlyerWaveStepAdvanceFuncs[3] = {&MultiFlyerShotScene::StartWave,
-                                                            &MultiFlyerShotScene::AdvanceWaveUntilOffScreen,
+                                                            &MultiFlyerShotScene::AdvanceWaveUntilOffscreen,
                                                             &MultiFlyerShotScene::RemoveFlyer};
 MultiFlyerShotSceneFn gMultiBonusStateAdvanceFuncs[3] = {&MultiFlyerShotScene::ShowAndEnterFollowState,
                                                          &MultiFlyerShotScene::AdvanceFollowFlyer,
@@ -1292,7 +1292,7 @@ void MultiFlyerShotScene::AdvanceSweepPause(s32 flyerIndex) {
     }
 }
 
-void MultiFlyerShotScene::AdvanceSweepUntilOffScreen(s32 flyerIndex) {
+void MultiFlyerShotScene::AdvanceSweepUntilOffscreen(s32 flyerIndex) {
     u8 *bonusIndexPtr = &mFlyers[flyerIndex].mBonusIndex;
     if (*bonusIndexPtr != MULTI_FLYER_BONUS_INDEX_NONE) {
         mFlyers[flyerIndex].mPlayingSoundId =
@@ -1391,7 +1391,7 @@ void MultiFlyerShotScene::AdvanceOrbitUntilRepeatsEnd(s32 flyerIndex) {
     }
 }
 
-void MultiFlyerShotScene::AdvanceOrbitUntilOffScreen(s32 flyerIndex) {
+void MultiFlyerShotScene::AdvanceOrbitUntilOffscreen(s32 flyerIndex) {
     s32 *amplitudePtr = &mFlyers[flyerIndex].mAmplitude;
     u32 cosineIndex;
     s16 sineValue;
@@ -1457,7 +1457,7 @@ void MultiFlyerShotScene::StartWave(s32 flyerIndex) {
     }
 }
 
-void MultiFlyerShotScene::AdvanceWaveUntilOffScreen(s32 flyerIndex) {
+void MultiFlyerShotScene::AdvanceWaveUntilOffscreen(s32 flyerIndex) {
     u16 *anglePtr = &mFlyers[flyerIndex].mAngle;
     s32 sineValue;
     *anglePtr += mFlyers[flyerIndex].mAngleStep;

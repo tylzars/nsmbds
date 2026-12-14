@@ -797,7 +797,7 @@ public:
     TtlBirdEntry();
     ~TtlBirdEntry();
     void InitFromTable(s32 tableIndex);
-    void ShrinkUntilOffScreen();
+    void ShrinkUntilOffscreen();
     void AdvanceUntilSurprise();
     void AdvanceUntilHalt();
     void StartWhenChildrenShown();

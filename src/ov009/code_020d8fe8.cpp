@@ -32,7 +32,7 @@ TtlBirdEntryFn gTtlBirdEntryStateHandlers[4] = {
     &TtlBirdEntry::StartWhenChildrenShown,
     &TtlBirdEntry::AdvanceUntilHalt,
     &TtlBirdEntry::AdvanceUntilSurprise,
-    &TtlBirdEntry::ShrinkUntilOffScreen,
+    &TtlBirdEntry::ShrinkUntilOffscreen,
 };
 
 Process *CreateTtlBird(void) {
@@ -152,7 +152,7 @@ void TtlBirdEntry::AdvanceUntilSurprise() {
     mAngleY = mAngleY + (((AdvanceRandomAndSetCaller() >> 16) & 0x7ff) + 0x100);
 }
 
-void TtlBirdEntry::ShrinkUntilOffScreen() {
+void TtlBirdEntry::ShrinkUntilOffscreen() {
     const TtlBirdEntryTableRow *tableRow = &gTtlBirdEntryTable[mTableIndex];
     ApproachTargetAngle(&mAngleX, tableRow->mTargetAngleX, 0x550);
     ApproachTargetValue(&mScale, 0, 10);

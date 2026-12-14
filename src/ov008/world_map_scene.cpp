@@ -2388,7 +2388,7 @@ u32 CountFirstHighBitsAndCombineFlags(void) {
                     bit0HighSetCount++;
                 }
             }
-            if (entry->mKind == 0x10) {
+            if (entry->mKind == WORLD_MAP_NODE_KIND_FIRST_KIND_HIGH_SET_GROUP) {
                 kind16Count++;
                 if ((u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
                     kind16HighSetCount++;

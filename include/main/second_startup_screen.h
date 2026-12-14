@@ -355,5 +355,5 @@ void operator delete(void *memory);
 int main(void);
 void ReceiveSlotValueWrapper(s32 slotIndex, ValueExchangeScreen *screen);
 void RunStartupThenLoadOverlays(s32 p);
-void LoadOverlaysArchivesAndSoundGroup(s32 a);
+void LoadOverlaysArchivesAndSoundGroup(s32 unusedArgument);
 Process *CreateValueExchangeScreen(void);

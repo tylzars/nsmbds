@@ -197,8 +197,8 @@ public:
     s32 ScaleForTinyPower(s32 value);
     void SetPosXY(Vector *point);
     BOOL RemoveLifeOnce();
-    void RemoveCoinsCreateSecondPickupCoin(BOOL a, BOOL b);
-    BOOL ComputeStrikeSideFlag(s32 a, s32 b, s32 c, u8 d, u8 e);
+    void RemoveCoinsCreateSecondPickupCoin(BOOL a, BOOL removesUpToThree);
+    BOOL ComputeStrikeSideFlag(s32 strikeX, s32 slotObjectX, s32 compareCode, u8 branchCode, u8 e);
     BOOL IsLeftKeyDownWrapper();
     BOOL IsRightKeyDownWrapper();
     BOOL IsRightKeyDown();

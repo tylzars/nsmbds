@@ -113,8 +113,8 @@ inline ShotSceneFn ShotScene::ClearShotActiveAndShownFunc() {
     return &ShotScene::ClearShotActiveAndShown;
 }
 
-inline ShotSceneFn ShotScene::AdvanceFlyerUntilOffScreenFunc() {
-    return &ShotScene::AdvanceFlyerUntilOffScreen;
+inline ShotSceneFn ShotScene::AdvanceFlyerUntilOffscreenFunc() {
+    return &ShotScene::AdvanceFlyerUntilOffscreen;
 }
 
 inline ShotSceneFn ShotScene::AdvanceFallerTimerThenStartFallFunc() {
@@ -1815,7 +1815,7 @@ void ShotScene::AdvanceFlyerTimerThenSweep(s32 flyerIndex) {
     mFlyers[flyerIndex].mSweepsRemaining--;
 }
 
-void ShotScene::AdvanceFlyerUntilOffScreen(s32 flyerIndex) {
+void ShotScene::AdvanceFlyerUntilOffscreen(s32 flyerIndex) {
     s32 column;
     mFlyers[flyerIndex].mPlayingSoundId =
         StartOrRenewEntryIdAndSetupTracks(mFlyers[flyerIndex].mPlayingSoundId, 1, 0x130, 4, 0, 0,
@@ -2079,7 +2079,7 @@ ShotSceneFn gMoverStateAdvanceFuncs[4] = {
 ShotSceneFn gFlyerStateAdvanceFuncs[5] = {
     ShotScene::AdvanceFlyerTimerThenEnterFunc(), ShotScene::AdvanceFlyerDescendAndSweepFunc(),
     ShotScene::AdvanceFlyerSweepFunc(), ShotScene::AdvanceFlyerTimerThenSweepFunc(),
-    ShotScene::AdvanceFlyerUntilOffScreenFunc()};
+    ShotScene::AdvanceFlyerUntilOffscreenFunc()};
 
 ShotSceneFn gScrollStateAdvanceFuncs[4] = {
     ShotScene::AdvanceScrollTimerThenStartFunc(), ShotScene::AdvanceScrollUntilTopFunc(),

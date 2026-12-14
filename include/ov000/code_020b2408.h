@@ -184,7 +184,7 @@ public:
     void ApproachZeroOffsets(s32 slotIndex);
     void StartMirrorTransitionIfChanged(s32 slotIndex);
     void RequestEndAllOfKind(s32 kind);
-    u16 ReplaceTileValue(u16 a, u16 b, u16 tileValue, s32 slotIndex);
+    u16 ReplaceTileValue(u16 pixelX, u16 pixelY, u16 tileValue, s32 slotIndex);
     void MoveReactiveObjectsToMirroredScroll(s32 slot);
     void AddRegionPart(RegionPartBounds *bounds, s32 destinationPosX, u8 recordIndex, u8 extendsLeft, u8 partIndex);
     void AddRegionPartEntry(RegionPartBounds *bounds, u8 recordIndex, u8 partIndex);
@@ -520,7 +520,7 @@ public:
     void AdvanceFilledLeftWithWrapMask(s32 slot, u16 column);
     void AdvanceFilledRightWithWrapMask(s32 slot, u16 column);
     void RefreshLineScrollBuffers(s32 slot);
-    void WriteTileValueFromTable(u16 pixelX, u16 pixelY, u16 valueIndex, s32 e);
+    void WriteTileValueFromTable(u16 pixelX, u16 pixelY, u16 valueIndex, s32 unusedArg);
 
     /* 05c */ s32 mPrevScale[2];
     /* 064 */ u8 mTilePageIndices[0x200];

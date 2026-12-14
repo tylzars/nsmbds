@@ -1396,7 +1396,7 @@ inline SlotPlayerFn SlotPlayer::GetAdvanceBlueShellSlideFromTryApplyBlueShellSli
     return &SlotPlayer::AdvanceBlueShellSlide;
 }
 
-inline SlotPlayerFn SlotPlayer::GetAdvanceShootPoseFromPlaceAtOffsetFromPointWithAngles() {
+inline SlotPlayerFn SlotPlayer::GetAdvanceShootPoseFromTryLaunchFromCarriedState() {
     return &SlotPlayer::AdvanceShootPose;
 }
 
@@ -1634,7 +1634,7 @@ inline SlotPlayerFn SlotPlayer::GetAdvanceBlueShellSlideFromTryApplyBlueShellSli
     return &SlotPlayer::AdvanceBlueShellSlide;
 }
 
-inline SlotPlayerFn SlotPlayer::GetAdvanceShootPoseFromTryUnlinkFromMonkeyWait() {
+inline SlotPlayerFn SlotPlayer::GetAdvanceShootPoseFromTryEnterCarriedStateAtPoint() {
     return &SlotPlayer::AdvanceShootPose;
 }
 
@@ -14769,7 +14769,7 @@ BOOL SlotPlayer::TryEnterCarriedStateAtPoint(ReactiveObject *objectToLink, Vecto
         mGuidedByObjectState.mAnchorPos.y = anchorPoint->y;
         mGuidedByObjectState.mAnchorPos.z = anchorPoint->z;
         PlaceAtOffsetFromPointWithAngles(anchorPoint, firstAngle, facingAngle);
-        SetCurrentFunc(GetAdvanceShootPoseFromTryUnlinkFromMonkeyWait(), 0);
+        SetCurrentFunc(GetAdvanceShootPoseFromTryEnterCarriedStateAtPoint(), 0);
         LinkObject(objectToLink);
         return TRUE;
     }
@@ -14799,7 +14799,7 @@ void SlotPlayer::PlaceAtOffsetFromPointWithAngles(Vector *anchorPoint, s32 first
 
 BOOL SlotPlayer::TryLaunchFromCarriedState(ReactiveObject *reactiveObject, s32 speed, s32 firstAngle, s16 facingAngle,
                                            s32 useShootFlight, s32 g, s16 h) {
-    SlotPlayerFn shootPoseFunc = GetAdvanceShootPoseFromPlaceAtOffsetFromPointWithAngles();
+    SlotPlayerFn shootPoseFunc = GetAdvanceShootPoseFromTryLaunchFromCarriedState();
     if (IsFuncSameForMotion(&mCurrentFunc, &shootPoseFunc)) {
         ShootLaunch launch;
         launch.mSpeed = speed;
