@@ -41,13 +41,8 @@ src/ov001/sub_bg2_scr_data.cpp:
     .data       start:0x020ce86c end:0x020ceb24
 
 // provisional: file name and boundaries
-src/ov001/no_level_fade_second_startup_screen_destructors.cpp:
-    complete
-    .text       start:0x020ccf0c end:0x020ccffc
-
-// provisional: file name and boundaries
 src/ov001/no_level_fade.cpp:
     complete
-    .text       start:0x020ccffc end:0x020cd0d4
+    .text       start:0x020ccf0c end:0x020cd0d4
     .data       start:0x020ceb24 end:0x020cebac
     .bss        start:0x020cebc4 end:0x020cebc8

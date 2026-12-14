@@ -54,4 +54,6 @@ Process *CreateSecondStartupScreen(void) {
 
 inline EndFadeProcess::~EndFadeProcess() {}
 
-SecondStartupScreen::~SecondStartupScreen() {}
+// The methods of SecondStartupScreen are compiled here too: this file holds its vtable and destructors.
+#include "main/second_startup_screen_body.h"
+#pragma dont_inline off

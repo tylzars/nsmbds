@@ -19,12 +19,29 @@ main/code_02003000.o _ZN11PlaneVectorC1Ev global
 main/code_02003000.o .dwarf._ZN6VectorD0Ev weak
 main/code_02003000.o .dwarf._ZN8RotationD0Ev weak
 main/code_02003000.o .dwarf._ZN11PlaneVectorD0Ev weak
-ov001/no_level_fade.o _ZN19SecondStartupScreenD0Ev weak
-ov001/no_level_fade.o .dwarf._ZN19SecondStartupScreenD0Ev weak
-ov001/no_level_fade.o _ZN19SecondStartupScreenD1Ev weak
-ov001/no_level_fade.o .dwarf._ZN19SecondStartupScreenD1Ev weak
-ov001/no_level_fade.o _ZN19SecondStartupScreenD2Ev weak
-ov001/no_level_fade.o .dwarf._ZN19SecondStartupScreenD2Ev weak
 ov123/child_block.o _ZN12BumpingBlockD1Ev local
 ov123/child_block.o _ZN12BumpingBlockD0Ev local
 ov123/child_block.o _ZTV12BumpingBlock local
+ov001/no_level_fade.o _ZN19SecondStartupScreen15TryInitOnCreateEv weak
+ov001/no_level_fade.o _ZN19SecondStartupScreen16AdvanceOnExecuteEv weak
+ov001/no_level_fade.o _ZN19SecondStartupScreen19ProcessDeleteResultEi weak
+main/second_startup_screen.o _ZTV19SecondStartupScreen weak
+main/second_startup_screen.o _ZN19SecondStartupScreenD0Ev weak
+main/second_startup_screen.o _ZN19SecondStartupScreenD1Ev weak
+main/second_startup_screen.o _ZN11NoLevelFadeD0Ev weak
+main/second_startup_screen.o _ZN11NoLevelFadeD1Ev weak
+ov001/no_level_fade.o .dwarf._ZN19SecondStartupScreen15TryInitOnCreateEv weak
+ov001/no_level_fade.o .dwarf._ZN19SecondStartupScreen16AdvanceOnExecuteEv weak
+ov001/no_level_fade.o .dwarf._ZN19SecondStartupScreen19ProcessDeleteResultEi weak
+main/second_startup_screen.o .dwarf._ZN19SecondStartupScreenD0Ev weak
+main/second_startup_screen.o .dwarf._ZN19SecondStartupScreenD1Ev weak
+main/second_startup_screen.o .dwarf._ZN11NoLevelFadeD0Ev weak
+main/second_startup_screen.o .dwarf._ZN11NoLevelFadeD1Ev weak
+ov001/no_level_fade.o _ZN19SecondStartupScreenD0Ev
+ov001/no_level_fade.o .dwarf._ZN19SecondStartupScreenD0Ev
+ov001/no_level_fade.o _ZN19SecondStartupScreenD1Ev
+ov001/no_level_fade.o .dwarf._ZN19SecondStartupScreenD1Ev
+ov001/no_level_fade.o _ZN11NoLevelFadeD0Ev
+ov001/no_level_fade.o .dwarf._ZN11NoLevelFadeD0Ev
+ov001/no_level_fade.o _ZN11NoLevelFadeD1Ev
+ov001/no_level_fade.o .dwarf._ZN11NoLevelFadeD1Ev

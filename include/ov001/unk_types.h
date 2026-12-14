@@ -7,7 +7,6 @@
 class NoLevelFade : public VirtualRoot {
 public:
     NoLevelFade();
-    virtual ~NoLevelFade() {}
     virtual void NopUpdateFade();
     virtual s32 StartFadeIn(s32 stepDivisor, s32 b);
     virtual s32 StartFadeOut();
@@ -25,7 +24,6 @@ public:
 class SecondStartupScreen : public EndFadeProcess {
 public:
     SecondStartupScreen() {}
-    virtual ~SecondStartupScreen();
     virtual s32 TryInitOnCreate();
     virtual void ProcessDeleteResult(s32 deleteResult);
     virtual s32 AdvanceOnExecute();
