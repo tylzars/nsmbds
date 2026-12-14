@@ -26,157 +26,25 @@
 #include "code_02059220.h"
 #include "ov042/bombhei.h"
 
-inline BombheiFn Bombhei::GetSlideAndHalveAtWallsFunc() {
-    return &Bombhei::AdvanceSlideAndHalveAtWalls;
-}
-
-inline BombheiFn Bombhei::MoveAndCountFuseFromResolveContactWithPlayer() {
-    return &Bombhei::AdvanceMoveAndCountFuse;
-}
-
-inline BombheiFn Bombhei::GetMoveFromParamVelocityFunc() {
-    return &Bombhei::AdvanceMoveFromParamVelocity;
-}
-
-inline BombheiFn Bombhei::GetMoveAndReverseAtWallsFunc() {
-    return &Bombhei::AdvanceMoveAndReverseAtWalls;
-}
-
-inline BombheiFn Bombhei::MoveAndReverseAtWallsFromResolveContactWithPlayer() {
-    return &Bombhei::AdvanceMoveAndReverseAtWalls;
-}
-
-inline BombheiFn Bombhei::ExplodeAndBreakTilesFromBeingCarriedState() {
-    return &Bombhei::AdvanceExplodeAndBreakTiles;
-}
-
-inline BombheiFn Bombhei::GetFlipFacingAndRotateFunc() {
-    return &Bombhei::AdvanceFlipFacingAndRotate;
-}
-
-inline BombheiFn Bombhei::GetMoveAndCountFuseFunc() {
-    return &Bombhei::AdvanceMoveAndCountFuse;
-}
-
-inline BombheiFn Bombhei::MoveAndCountFuseFromReactToProjectile() {
-    return &Bombhei::AdvanceMoveAndCountFuse;
-}
-
-inline BombheiFn Bombhei::FlipFacingAndRotateFromMoveUntilWall() {
-    return &Bombhei::AdvanceFlipFacingAndRotate;
-}
-
-inline BombheiFn Bombhei::ExplodeAndBreakTilesFromMoveAndCountFuse() {
-    return &Bombhei::AdvanceExplodeAndBreakTiles;
-}
-
-inline BombheiFn Bombhei::ExplodeAndBreakTilesFromSlideAndHalveAtWalls() {
-    return &Bombhei::AdvanceExplodeAndBreakTiles;
-}
-
-inline BombheiFn Bombhei::MoveAndCountFuseFromSlideAndHalveAtWalls() {
-    return &Bombhei::AdvanceMoveAndCountFuse;
-}
-
-inline BombheiFn Bombhei::MoveUntilWallFromMoveFromParamVelocity() {
-    return &Bombhei::AdvanceMoveUntilWall;
-}
-
-inline BombheiFn Bombhei::ExplodeAndBreakTilesFromReactToHazard() {
-    return &Bombhei::AdvanceExplodeAndBreakTiles;
-}
-
-inline BombheiFn Bombhei::MoveFromParamVelocityFromResolveContactWithPlayer() {
-    return &Bombhei::AdvanceMoveFromParamVelocity;
-}
-
-inline BombheiFn Bombhei::ExplodeAndBreakTilesFromMoveAndReverseAtWalls() {
-    return &Bombhei::AdvanceExplodeAndBreakTiles;
-}
-
-inline BombheiFn Bombhei::MoveAndCountFuseFromResolveContactWithPlayerStomp() {
-    return &Bombhei::AdvanceMoveAndCountFuse;
-}
-
-inline BombheiFn Bombhei::MoveAndCountFuseFromMoveAndReverseAtWalls() {
-    return &Bombhei::AdvanceMoveAndCountFuse;
-}
-
-inline BombheiFn Bombhei::MoveAndCountFuseFromWhileCarried() {
-    return &Bombhei::AdvanceMoveAndCountFuse;
-}
-
-inline BombheiFn Bombhei::MoveUntilWallFromResolveContactWithPlayer() {
-    return &Bombhei::AdvanceMoveUntilWall;
-}
-
-inline BombheiFn Bombhei::FlipFacingAndRotateFromResolveContactWithPlayer() {
-    return &Bombhei::AdvanceFlipFacingAndRotate;
-}
-
-inline BombheiFn Bombhei::MoveUntilWallFromResolveEnemyContact() {
-    return &Bombhei::AdvanceMoveUntilWall;
-}
-
-inline BombheiFn Bombhei::ExplodeAndBreakTilesFromThrownReverseKeepSpeedState() {
-    return &Bombhei::AdvanceExplodeAndBreakTiles;
-}
-
-inline BombheiFn Bombhei::GetWhileCarriedFunc() {
-    return &Bombhei::AdvanceWhileCarried;
-}
-
-inline BombheiFn Bombhei::ExplodeAndBreakTilesFromResetStateValueAndStartExplode() {
-    return &Bombhei::AdvanceExplodeAndBreakTiles;
-}
-
-inline BombheiFn Bombhei::GetMoveUntilWallFunc() {
-    return &Bombhei::AdvanceMoveUntilWall;
-}
-
-inline BombheiFn Bombhei::MoveAndReverseAtWallsFromResolveContactWithPlayerHit() {
-    return &Bombhei::AdvanceMoveAndReverseAtWalls;
-}
-
-inline BombheiFn Bombhei::SlideAndHalveAtWallsFromResolveContactWithPlayer() {
-    return &Bombhei::AdvanceSlideAndHalveAtWalls;
-}
-
-inline BombheiFn Bombhei::ExplodeAndBreakTilesFromNormalState() {
-    return &Bombhei::AdvanceExplodeAndBreakTiles;
-}
-
-inline BombheiFn Bombhei::WhileCarriedFromNormalState() {
-    return &Bombhei::AdvanceWhileCarried;
-}
-
-inline BombheiFn Bombhei::MoveAndCountFuseFromReactToHazard() {
-    return &Bombhei::AdvanceMoveAndCountFuse;
-}
-
-inline BombheiFn Bombhei::GetExplodeAndBreakTilesFunc() {
-    return &Bombhei::AdvanceExplodeAndBreakTiles;
-}
-
-const s16 gMoveVelocityXByFacing[2] = {0x800, -0x800};
-const u8 gTransientInitByteByTileValue[4] = {5, 2, 1, 6};
-const s16 gPushVelocityXByFacing[2] = {0x2800, -0x2800};
-const s16 gYawPerCallByFacing[2] = {0x400, -0x400};
-const TileBoundsRecord gBombheiTopBounds = {0, 0, 0};
-const TileBoundsRecord gBombheiSideBounds = {0, 0x6000, 0x6000};
 const TileBoundsRecord gBombheiUndersideBounds = {0, 0, 0x10000};
-const s32 gStartVelocityXByKind[4] = {0, 0, -0x800, 0x800};
-const s32 gStartVelocityYByKind[4] = {0x800, -0x800, 0, 0};
-const ColliderParams gBombheiColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
-                                               0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
-const u16 gExplosionTileOffsets[18] = {0xfff0, 0,      0x10,   0xfff0, 0, 0x10, 0xfff0, 0,    0x10,
-                                       0xfff0, 0xfff0, 0xfff0, 0,      0, 0,    0x10,   0x10, 0x10};
-
-ProcessKindRecord gBombheiRecord = {{CreateBombhei, 0x23, 0x30}, LoadBombheiFiles};
+const TileBoundsRecord gBombheiTopBounds = {0, 0, 0};
 
 static inline BOOL IsCurrentFuncEqual(BombheiFn *currentFuncEntry, BombheiFn expectedFunc) {
     return *currentFuncEntry == expectedFunc;
 }
+
+const TileBoundsRecord gBombheiSideBounds = {0, 0x6000, 0x6000};
+
+ProcessKindRecord gBombheiRecord = {{CreateBombhei, 0x23, 0x30}, LoadBombheiFiles};
+
+const ColliderParams gBombheiColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
+                                               0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
+
+const s16 gYawPerCallByFacing[2] = {0x400, -0x400};
+// Not read. The data order of this file needs this object here; what it held is not known.
+static const s16 sUnreadPair[2] = {1, 2};
+
+const s16 gMoveVelocityXByFacing[2] = {0x800, -0x800};
 
 Process *CreateBombhei() {
     return new Bombhei();
@@ -187,6 +55,8 @@ BOOL LoadBombheiFiles() {
     AcquireHeapFileInActiveSlots(0xc70804d0, 0);
     return TRUE;
 }
+
+const s16 gPushVelocityXByFacing[2] = {0x2800, -0x2800};
 
 BOOL Bombhei::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFile = FindSlotFileData(0xc70904d1);
@@ -231,7 +101,7 @@ BOOL Bombhei::AdvanceMoveUntilWall(s32 handlerArg) {
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         RefreshSideContactsByMove();
         if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
-            SetCurrentFunc(FlipFacingAndRotateFromMoveUntilWall(), 0);
+            SetCurrentFunc(&Bombhei::AdvanceFlipFacingAndRotate, 0);
             return TRUE;
         }
         mBombheiNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -299,7 +169,7 @@ BOOL Bombhei::AdvanceMoveAndCountFuse(s32 handlerArg) {
             RefreshSideContactsByMove();
         }
         if (TryExpireFuse() != 0) {
-            SetCurrentFunc(ExplodeAndBreakTilesFromMoveAndCountFuse(), 0);
+            SetCurrentFunc(&Bombhei::AdvanceExplodeAndBreakTiles, 0);
             return TRUE;
         }
         mBombheiNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -347,11 +217,11 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
             mVelocity.x = -mVelocity.x >> 1;
         }
         if (TryExpireFuse() != 0) {
-            SetCurrentFunc(ExplodeAndBreakTilesFromSlideAndHalveAtWalls(), 0);
+            SetCurrentFunc(&Bombhei::AdvanceExplodeAndBreakTiles, 0);
             return TRUE;
         }
         if (mVelocity.x == 0) {
-            SetCurrentFunc(MoveAndCountFuseFromSlideAndHalveAtWalls(), 0);
+            SetCurrentFunc(&Bombhei::AdvanceMoveAndCountFuse, 0);
             return TRUE;
         }
         mBombheiNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -396,7 +266,7 @@ BOOL Bombhei::AdvanceBeingCarriedState() {
         mLastPlayerSlot = mOwnerSlot;
         StopBeingCarried();
         mBehaviorState = 0;
-        SetCurrentFunc(ExplodeAndBreakTilesFromBeingCarriedState(), 0);
+        SetCurrentFunc(&Bombhei::AdvanceExplodeAndBreakTiles, 0);
         return TRUE;
     }
     return ReactiveObject::AdvanceBeingCarriedState();
@@ -407,7 +277,7 @@ BOOL Bombhei::AdvanceThrownReverseKeepSpeedState() {
         mLastPlayerSlot = mOwnerSlot;
         StopBeingThrown();
         mBehaviorState = 0;
-        SetCurrentFunc(ExplodeAndBreakTilesFromThrownReverseKeepSpeedState(), 0);
+        SetCurrentFunc(&Bombhei::AdvanceExplodeAndBreakTiles, 0);
         return TRUE;
     }
     return ReactiveObject::AdvanceThrownReverseKeepSpeedState();
@@ -446,16 +316,21 @@ BOOL Bombhei::AdvanceMoveAndReverseAtWalls(s32 funcArgument) {
             mVelocity.x = -mVelocity.x;
         }
         if (mVelocity.x == 0) {
-            SetCurrentFunc(MoveAndCountFuseFromMoveAndReverseAtWalls(), 0);
+            SetCurrentFunc(&Bombhei::AdvanceMoveAndCountFuse, 0);
             return TRUE;
         }
         if (TryExpireFuse() != 0) {
-            SetCurrentFunc(ExplodeAndBreakTilesFromMoveAndReverseAtWalls(), 0);
+            SetCurrentFunc(&Bombhei::AdvanceExplodeAndBreakTiles, 0);
             return TRUE;
         }
     }
     return TRUE;
 }
+
+const u16 gExplosionTileOffsets[18] = {0xfff0, 0,      0x10,   0xfff0, 0, 0x10, 0xfff0, 0,    0x10,
+                                       0xfff0, 0xfff0, 0xfff0, 0,      0, 0,    0x10,   0x10, 0x10};
+
+const u8 gTransientInitByteByTileValue[4] = {5, 2, 1, 6};
 
 BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
@@ -548,13 +423,17 @@ BOOL Bombhei::AdvanceWhileCarried(s32 funcArgument) {
     } else {
         if (mIsCarried == 0) {
             mLastPlayerSlot = 0;
-            SetCurrentFunc(MoveAndCountFuseFromWhileCarried(), 0);
+            SetCurrentFunc(&Bombhei::AdvanceMoveAndCountFuse, 0);
             return TRUE;
         }
         mBombheiNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     }
     return TRUE;
 }
+
+const s32 gStartVelocityXByKind[4] = {0, 0, -0x800, 0x800};
+
+const s32 gStartVelocityYByKind[4] = {0x800, -0x800, 0, 0};
 
 BOOL Bombhei::AdvanceMoveFromParamVelocity(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
@@ -580,7 +459,7 @@ BOOL Bombhei::AdvanceMoveFromParamVelocity(s32 funcArgument) {
         mPos.z = 0x80000;
     } else {
         if (mFirstTimer == 0) {
-            SetCurrentFunc(MoveUntilWallFromMoveFromParamVelocity(), 0);
+            SetCurrentFunc(&Bombhei::AdvanceMoveUntilWall, 0);
             return TRUE;
         }
         AdvancePosByVelocity();
@@ -625,21 +504,21 @@ s32 Bombhei::TryInitOnCreate() {
     u32 parameter = mCreationParam;
     if ((parameter & 0x80000000) != 0) {
         mHasCreatorBit = 1;
-        SetCurrentFunc(GetWhileCarriedFunc(), 0);
+        SetCurrentFunc(&Bombhei::AdvanceWhileCarried, 0);
     } else if ((parameter & 0x40000000) != 0) {
-        SetCurrentFunc(GetMoveFromParamVelocityFunc(), 0);
+        SetCurrentFunc(&Bombhei::AdvanceMoveFromParamVelocity, 0);
     } else if ((parameter & 0x20000000) != 0) {
         mHasCreatorBit = 1;
         mStartTimer = 5;
         mCollider.SetupCollider(this, &gBombheiColliderParams, 0);
         mCollider.AddToColliderList();
-        SetCurrentFunc(GetMoveAndCountFuseFunc(), 0);
+        SetCurrentFunc(&Bombhei::AdvanceMoveAndCountFuse, 0);
     } else {
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
         mRotation.mAngleY = gFacingAngleY[mFacing];
         mCollider.SetupCollider(this, &gBombheiColliderParams, 0);
         mCollider.AddToColliderList();
-        SetCurrentFunc(GetMoveUntilWallFunc(), 0);
+        SetCurrentFunc(&Bombhei::AdvanceMoveUntilWall, 0);
     }
     return 1;
 }
@@ -650,20 +529,20 @@ void Bombhei::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
     }
     s32 sideValue;
     u8 contactSide = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
-    BombheiFn countFuseFunc = MoveAndCountFuseFromResolveContactWithPlayer();
+    BombheiFn countFuseFunc = &Bombhei::AdvanceMoveAndCountFuse;
     BOOL isCountFuse = mCurrentFunc == countFuseFunc;
     if (isCountFuse) {
         goto hit;
     }
     {
-        BombheiFn slideFunc = SlideAndHalveAtWallsFromResolveContactWithPlayer();
+        BombheiFn slideFunc = &Bombhei::AdvanceSlideAndHalveAtWalls;
         BOOL isSlide = mCurrentFunc == slideFunc;
         if (isSlide) {
             goto hit;
         }
     }
     {
-        BombheiFn reverseFunc = MoveAndReverseAtWallsFromResolveContactWithPlayer();
+        BombheiFn reverseFunc = &Bombhei::AdvanceMoveAndReverseAtWalls;
         BOOL isReverse = mCurrentFunc == reverseFunc;
         if (isReverse == 0) {
             goto miss;
@@ -677,7 +556,7 @@ hit: {
     SetFacingAndPushVelocity();
     mLastPlayerSlot = other->mOwnerSlot;
     mCurrentFuncStep = 0;
-    SetCurrentFunc(MoveAndReverseAtWallsFromResolveContactWithPlayerHit(), 0);
+    SetCurrentFunc(&Bombhei::AdvanceMoveAndReverseAtWalls, 0);
     return;
 }
 miss:
@@ -686,7 +565,7 @@ miss:
         if (contactResult != 1) {
             return;
         }
-        BombheiFn paramVelocityFunc = MoveFromParamVelocityFromResolveContactWithPlayer();
+        BombheiFn paramVelocityFunc = &Bombhei::AdvanceMoveFromParamVelocity;
         BOOL isParamVelocity = mCurrentFunc == paramVelocityFunc;
         if (isParamVelocity) {
             sideValue = gSignByDirection[mFacing ^ 1];
@@ -696,7 +575,7 @@ miss:
         mVelocity.y = 0;
         mVelocity.z = 0;
         mLastPlayerSlot = other->mOwnerSlot;
-        SetCurrentFunc(MoveAndCountFuseFromResolveContactWithPlayerStomp(), 0);
+        SetCurrentFunc(&Bombhei::AdvanceMoveAndCountFuse, 0);
         return;
     }
     if (GetBlueShellSlideKind(other) == 1) {
@@ -706,12 +585,12 @@ miss:
         if (mFacing == contactSide) {
             return;
         }
-        BombheiFn moveUntilWallFunc = MoveUntilWallFromResolveContactWithPlayer();
+        BombheiFn moveUntilWallFunc = &Bombhei::AdvanceMoveUntilWall;
         BOOL isMoveUntilWall = mCurrentFunc == moveUntilWallFunc;
         if (isMoveUntilWall == 0) {
             return;
         }
-        SetCurrentFunc(FlipFacingAndRotateFromResolveContactWithPlayer(), 0);
+        SetCurrentFunc(&Bombhei::AdvanceFlipFacingAndRotate, 0);
     } else {
         other->TryTakeDamage(this, 0, 0x4000, 0);
     }
@@ -720,7 +599,7 @@ miss:
 void Bombhei::ResolveEnemyContact(Collider *collider, ReactiveObject *other) {
     if (mHasCreatorBit != 0 && other->mKindNumber == PROCESS_KIND_CHOROTANK) {
         if (mBehaviorState == 0) {
-            BombheiFn reverseFunc = GetMoveAndReverseAtWallsFunc();
+            BombheiFn reverseFunc = &Bombhei::AdvanceMoveAndReverseAtWalls;
             BOOL isReverse = mCurrentFunc == reverseFunc;
             if (isReverse == 0) {
                 goto skip;
@@ -730,7 +609,7 @@ void Bombhei::ResolveEnemyContact(Collider *collider, ReactiveObject *other) {
         return;
     }
 skip:
-    BombheiFn moveUntilWallFunc = MoveUntilWallFromResolveEnemyContact();
+    BombheiFn moveUntilWallFunc = &Bombhei::AdvanceMoveUntilWall;
     BOOL isMoveUntilWall = mCurrentFunc == moveUntilWallFunc;
     if (isMoveUntilWall == 0) {
         return;
@@ -738,16 +617,16 @@ skip:
     u8 facingBit = mFacing;
     s32 contactEntry = collider->mHalfOverlapColumns[4];
     if ((facingBit == 1 && contactEntry > 0) || (facingBit == 0 && contactEntry < 0)) {
-        SetCurrentFunc(GetFlipFacingAndRotateFunc(), 0);
+        SetCurrentFunc(&Bombhei::AdvanceFlipFacingAndRotate, 0);
     }
 }
 
 BOOL Bombhei::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
     if (IsPushedIntoSurface() != 0) {
-        SetCurrentFunc(ExplodeAndBreakTilesFromNormalState(), 0);
+        SetCurrentFunc(&Bombhei::AdvanceExplodeAndBreakTiles, 0);
     }
-    BombheiFn carriedFunc = WhileCarriedFromNormalState();
+    BombheiFn carriedFunc = &Bombhei::AdvanceWhileCarried;
     BOOL isCarriedFunc = mCurrentFunc == carriedFunc;
     if (isCarriedFunc == 0) {
         RequestEndIfOutOfBounds(0);
@@ -771,7 +650,7 @@ s32 Bombhei::DrawObject() {
     }
     Vector drawPosition = mPos;
     Rotation drawAngles = mRotation;
-    if (IsCurrentFuncEqual(&mCurrentFunc, GetExplodeAndBreakTilesFunc())) {
+    if (IsCurrentFuncEqual(&mCurrentFunc, &Bombhei::AdvanceExplodeAndBreakTiles)) {
         return 1;
     }
     CallWrapPositionFunc(&drawPosition, &drawAngles, 1);
@@ -802,7 +681,7 @@ s32 Bombhei::DrawObject() {
 }
 
 s32 Bombhei::ReactToHazard() {
-    BombheiFn explodeFunc = ExplodeAndBreakTilesFromReactToHazard();
+    BombheiFn explodeFunc = &Bombhei::AdvanceExplodeAndBreakTiles;
     BOOL isExploding = mCurrentFunc == explodeFunc;
     if (isExploding) {
         return isExploding;
@@ -822,7 +701,7 @@ s32 Bombhei::ReactToHazard() {
     mVelocity.y = 0x3000;
     mVelocity.z = 0;
     mCurrentFuncStep = 0;
-    return SetCurrentFunc(MoveAndCountFuseFromReactToHazard(), 0);
+    return SetCurrentFunc(&Bombhei::AdvanceMoveAndCountFuse, 0);
 }
 
 void Bombhei::NotifyEndRequested() {}
@@ -842,14 +721,14 @@ void Bombhei::ReactToProjectile() {
     mVelocity.x = gSignByDirection[mFacing] << 11;
     mVelocity.y = 0x1800;
     mTargetVelocity.x = 0;
-    SetCurrentFunc(MoveAndCountFuseFromReactToProjectile(), 0);
+    SetCurrentFunc(&Bombhei::AdvanceMoveAndCountFuse, 0);
 }
 
 void Bombhei::ReactToGroundPoundDive() {
     mFacing = mContactSide;
     mLastPlayerSlot = mOwnerSlot;
     mCurrentFuncStep = 0;
-    SetCurrentFunc(GetSlideAndHalveAtWallsFunc(), 0);
+    SetCurrentFunc(&Bombhei::AdvanceSlideAndHalveAtWalls, 0);
 }
 
 void ResolveExplosionContact(Collider *ownCollider, Collider *otherCollider) {
@@ -1073,11 +952,10 @@ BOOL Bombhei::ResetStateValueAndStartExplode() {
         }
         mBehaviorState = 0;
     }
-    return SetCurrentFunc(ExplodeAndBreakTilesFromResetStateValueAndStartExplode(), 0);
+    return SetCurrentFunc(&Bombhei::AdvanceExplodeAndBreakTiles, 0);
 }
 
 Bombhei *CreateBombheiByKind(Vector *position, s32 kind) {
     return CreateWithStartValuesAs<Bombhei>(PROCESS_KIND_BOMBHEI, kind == 0 ? 0x80000000 : 0x20000000, position, NULL,
                                           NULL, NULL);
 }
-
