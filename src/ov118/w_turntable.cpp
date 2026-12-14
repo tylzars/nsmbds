@@ -438,50 +438,28 @@ s32 WTurntable::TryInitOnCreate() {
 WTurntableFn gStateEnterFuncs[4];
 WTurntableFn gStateAdvanceFuncs[4];
 
-inline WTurntableFn WTurntable::GetAdvanceRotateNodesAndFlipAfterFindObjectFunc() {
-    return &WTurntable::AdvanceRotateNodesAndFlip;
-}
-
-inline WTurntableFn WTurntable::GetEnterRotateNodesAndFlipAfterFindObjectFunc() {
-    return &WTurntable::EnterRotateNodesAndFlip;
-}
-
-inline WTurntableFn WTurntable::GetAdvanceFindAfterObjectGoneFunc() {
-    return &WTurntable::AdvanceFindAfterObjectGone;
-}
-
-inline WTurntableFn WTurntable::GetEnterFindAfterObjectGoneFunc() {
-    return &WTurntable::EnterFindAfterObjectGone;
-}
-
-inline WTurntableFn WTurntable::GetAdvanceRotateNodesAndFlipAfterObjectGoneFunc() {
-    return &WTurntable::AdvanceRotateNodesAndFlip;
-}
-
-inline WTurntableFn WTurntable::GetAdvanceFindObjectFunc() {
-    return &WTurntable::AdvanceFindObject;
-}
-
-inline WTurntableFn WTurntable::GetEnterRotateNodesAndFlipAfterObjectGoneFunc() {
-    return &WTurntable::EnterRotateNodesAndFlip;
-}
-
-inline WTurntableFn WTurntable::GetEnterFindObjectFunc() {
-    return &WTurntable::EnterFindObject;
-}
-
 struct Init {
     Init() {
-        gStateEnterFuncs[0] = WTurntable::GetEnterFindObjectFunc();
-        gStateEnterFuncs[1] = WTurntable::GetEnterRotateNodesAndFlipAfterFindObjectFunc();
-        gStateEnterFuncs[2] = WTurntable::GetEnterFindAfterObjectGoneFunc();
-        gStateEnterFuncs[3] = WTurntable::GetEnterRotateNodesAndFlipAfterObjectGoneFunc();
-        gStateAdvanceFuncs[0] = WTurntable::GetAdvanceFindObjectFunc();
-        gStateAdvanceFuncs[1] = WTurntable::GetAdvanceRotateNodesAndFlipAfterFindObjectFunc();
-        gStateAdvanceFuncs[2] = WTurntable::GetAdvanceFindAfterObjectGoneFunc();
-        gStateAdvanceFuncs[3] = WTurntable::GetAdvanceRotateNodesAndFlipAfterObjectGoneFunc();
+        const WTurntableFn &advanceRotateNodesAndFlipAfterFindObject = &WTurntable::AdvanceRotateNodesAndFlip;
+        const WTurntableFn &enterRotateNodesAndFlipAfterFindObject = &WTurntable::EnterRotateNodesAndFlip;
+        const WTurntableFn &advanceFindAfterObjectGone = &WTurntable::AdvanceFindAfterObjectGone;
+        const WTurntableFn &enterFindAfterObjectGone = &WTurntable::EnterFindAfterObjectGone;
+        const WTurntableFn &advanceRotateNodesAndFlipAfterObjectGone = &WTurntable::AdvanceRotateNodesAndFlip;
+        const WTurntableFn &advanceFindObject = &WTurntable::AdvanceFindObject;
+        const WTurntableFn &enterRotateNodesAndFlipAfterObjectGone = &WTurntable::EnterRotateNodesAndFlip;
+        const WTurntableFn &enterFindObject = &WTurntable::EnterFindObject;
+        gStateEnterFuncs[0] = enterFindObject;
+        gStateEnterFuncs[1] = enterRotateNodesAndFlipAfterFindObject;
+        gStateEnterFuncs[2] = enterFindAfterObjectGone;
+        gStateEnterFuncs[3] = enterRotateNodesAndFlipAfterObjectGone;
+        gStateAdvanceFuncs[0] = advanceFindObject;
+        gStateAdvanceFuncs[1] = advanceRotateNodesAndFlipAfterFindObject;
+        gStateAdvanceFuncs[2] = advanceFindAfterObjectGone;
+        gStateAdvanceFuncs[3] = advanceRotateNodesAndFlipAfterObjectGone;
     }
 };
+
+
 static Init sInit;
 
 const s16 gAnglePerFrameBySide[2] = {0x200, -0x200};

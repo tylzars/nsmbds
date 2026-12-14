@@ -36,6 +36,11 @@
 #include "ov000/course_scene.h"
 #include "ov000/tile_map_view_ov000.h"
 
+enum {
+    HANDLER_ADVANCE_UNTIL_FLAG,
+    HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_RECOIL_AFTER_DAMAGE,
+};
+
 s8 gIsAttackRaised;
 s8 gDefeatProgress;
 const s16 gRotationPerCallByDirection[2] = {0x444, -1092};
@@ -397,12 +402,9 @@ inline KoopaNewCurrentFn KoopaNew::HandlerForGroup12(s32 use) {
            : &KoopaNew::AdvanceIntroThirdKind;
 }
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceUntilFlagFunc() {
-    return &KoopaNew::AdvanceUntilFlag;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceRotateAndAccelerateInAdvanceRecoilAfterDamageFunc() {
-    return &KoopaNew::AdvanceRotateAndAccelerate;
+inline KoopaNewCurrentFn KoopaNew::HandlerFor(s32 use) {
+    return use == HANDLER_ADVANCE_UNTIL_FLAG ? &KoopaNew::AdvanceUntilFlag
+           : &KoopaNew::AdvanceRotateAndAccelerate;
 }
 
 enum {
@@ -2529,7 +2531,7 @@ BOOL KoopaNew::AdvanceRecoilAfterDamage(s32 funcArgument) {
             if (GetNearestHorizontalSignBit(this, &mPos) != 0) {
                 SetKoopaNewCurrentFunc(this, HandlerForGroup3(HANDLER_ADVANCE_ROTATE_THEN_MOVE_TO_EDGE_IN_ADVANCE_RECOIL_AFTER_DAMAGE), 1);
             } else {
-                SetKoopaNewCurrentFunc(this, GetAdvanceRotateAndAccelerateInAdvanceRecoilAfterDamageFunc(), 1);
+                SetKoopaNewCurrentFunc(this, HandlerFor(HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_RECOIL_AFTER_DAMAGE), 1);
             }
         }
     }
@@ -3691,7 +3693,7 @@ BOOL KoopaNew::AdvanceNormalState() {
     if (mIsEdgeZoomRequested != 0) {
         RequestEdgeZoom(mPos.x);
     }
-    KoopaNewCurrentFn listedFuncs = GetAdvanceUntilFlagFunc();
+    KoopaNewCurrentFn listedFuncs = HandlerFor(HANDLER_ADVANCE_UNTIL_FLAG);
     if (!func_ov013_02137a14_inline_fn(&mCurrentFunc, &listedFuncs) && mEndProgress != 2) {
         Vector focusPos;
         focusPos.SetComponents(mHeadPos.x, mHeadPos.y - 0x8000, mHeadPos.z);

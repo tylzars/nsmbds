@@ -19,6 +19,38 @@
 #include "code_02067258.h"
 #include "fixed12.h"
 
+enum {
+    HANDLER_ADVANCE_DEAL_FIRST_ROW,
+    HANDLER_ADVANCE_OPEN_REVEAL_CARDS,
+    HANDLER_ADVANCE_UNTIL_TOUCH_THEN_END,
+    HANDLER_ADVANCE_DEAL_FOURTH_ROW,
+};
+
+enum {
+    HANDLER_ADVANCE_DEAL_STEP_AND_CARDS,
+    HANDLER_ADVANCE_DEAL_SECOND_ROW,
+};
+
+enum {
+    HANDLER_ADVANCE_CARDS_AND_RESOLVE_PAIR,
+    HANDLER_ADVANCE_RESULT_STEP,
+};
+
+enum {
+    HANDLER_ADVANCE_TIMER_THEN_ENTER_MATCH_STATE,
+    HANDLER_ADVANCE_CLOSE_REVEAL_CARDS,
+};
+
+enum {
+    HANDLER_ADVANCE_DEAL_THIRD_ROW,
+    HANDLER_ADVANCE_RESULT_TIMER_THEN_CHANGE_TALLY,
+};
+
+enum {
+    HANDLER_START_DEAL_SEQUENCE,
+    HANDLER_OPEN_REMAINING_CARDS_AND_SHOW_PROMPT,
+};
+
 u16 gCardSlotsSixteen[32] = {0xb0, 0xa8, 0x90, 0xa8, 0x70, 0xa8, 0x50, 0xa8, 0xb0, 0x78, 0x90,
                              0x78, 0x70, 0x78, 0x50, 0x78, 0xb0, 0x48, 0x90, 0x48, 0x70, 0x48,
                              0x50, 0x48, 0xb0, 0x18, 0x90, 0x18, 0x70, 0x18, 0x50, 0x18};
@@ -1040,25 +1072,16 @@ inline PairSceneIndexFn PairScene::NopIconStateHandlerFunc() {
     return &PairScene::NopIconStateHandler;
 }
 
-inline PairSceneVoidNoArgFn PairScene::AdvanceDealFirstRowFunc() {
-    return &PairScene::AdvanceDealFirstRow;
-}
-
-inline PairSceneVoidNoArgFn PairScene::AdvanceOpenRevealCardsFunc() {
-    return &PairScene::AdvanceOpenRevealCards;
-}
-
-inline PairSceneVoidNoArgFn PairScene::AdvanceUntilTouchThenEndFunc() {
-    return &PairScene::AdvanceUntilTouchThenEnd;
-}
-
-inline PairSceneVoidNoArgFn PairScene::AdvanceDealFourthRowFunc() {
-    return &PairScene::AdvanceDealFourthRow;
+inline PairSceneVoidNoArgFn PairScene::HandlerForGroup1(s32 use) {
+    return use == HANDLER_ADVANCE_DEAL_FOURTH_ROW ? &PairScene::AdvanceDealFourthRow
+           : use == HANDLER_ADVANCE_UNTIL_TOUCH_THEN_END ? &PairScene::AdvanceUntilTouchThenEnd
+           : use == HANDLER_ADVANCE_DEAL_FIRST_ROW ? &PairScene::AdvanceDealFirstRow
+           : &PairScene::AdvanceOpenRevealCards;
 }
 
 PairSceneVoidNoArgFn gPairStateAdvanceFuncs[5] = {
-    PairScene::SetupCardsAndEnterDealStateFunc(), PairScene::AdvanceDealStepAndCardsFunc(),
-    PairScene::AdvanceCardsAndResolvePairFunc(), PairScene::AdvanceResultStepFunc(),
+    PairScene::SetupCardsAndEnterDealStateFunc(), PairScene::HandlerForGroup2(HANDLER_ADVANCE_DEAL_STEP_AND_CARDS),
+    PairScene::HandlerForGroup3(HANDLER_ADVANCE_CARDS_AND_RESOLVE_PAIR), PairScene::HandlerForGroup3(HANDLER_ADVANCE_RESULT_STEP),
     PairScene::AdvanceCardsAndTimerFunc()};
 
 inline PairSceneVoidNoArgFn PairScene::AdvanceCardsBackToSlotFunc() {
@@ -1077,40 +1100,34 @@ inline PairSceneIndexFn PairScene::AdvanceMistakeIconFlyFunc() {
     return &PairScene::AdvanceMistakeIconFly;
 }
 
-inline PairSceneVoidNoArgFn PairScene::AdvanceDealStepAndCardsFunc() {
-    return &PairScene::AdvanceDealStepAndCards;
-}
-
-inline PairSceneVoidNoArgFn PairScene::AdvanceDealSecondRowFunc() {
-    return &PairScene::AdvanceDealSecondRow;
+inline PairSceneVoidNoArgFn PairScene::HandlerForGroup2(s32 use) {
+    return use == HANDLER_ADVANCE_DEAL_STEP_AND_CARDS ? &PairScene::AdvanceDealStepAndCards
+           : &PairScene::AdvanceDealSecondRow;
 }
 
 inline PairSceneIndexFn PairScene::AdvanceMistakeIconWaitFunc() {
     return &PairScene::AdvanceMistakeIconWait;
 }
 
-inline PairSceneVoidNoArgFn PairScene::AdvanceCardsAndResolvePairFunc() {
-    return &PairScene::AdvanceCardsAndResolvePair;
-}
-
-inline PairSceneVoidNoArgFn PairScene::AdvanceResultStepFunc() {
-    return &PairScene::AdvanceResultStep;
+inline PairSceneVoidNoArgFn PairScene::HandlerForGroup3(s32 use) {
+    return use == HANDLER_ADVANCE_CARDS_AND_RESOLVE_PAIR ? &PairScene::AdvanceCardsAndResolvePair
+           : &PairScene::AdvanceResultStep;
 }
 
 inline PairSceneIndexFn PairScene::NopOpenedIdleCardStateHandlerFunc() {
     return &PairScene::NopOpenedIdleCardStateHandler;
 }
 
-PairSceneVoidNoArgFn gPairDealStepAdvanceFuncs[10] = {PairScene::StartDealSequenceFunc(),
-                                                      PairScene::AdvanceDealFirstRowFunc(),
-                                                      PairScene::AdvanceDealSecondRowFunc(),
-                                                      PairScene::AdvanceDealThirdRowFunc(),
-                                                      PairScene::AdvanceDealFourthRowFunc(),
-                                                      PairScene::AdvanceOpenRevealCardsFunc(),
-                                                      PairScene::AdvanceCloseRevealCardsFunc(),
+PairSceneVoidNoArgFn gPairDealStepAdvanceFuncs[10] = {PairScene::HandlerForGroup6(HANDLER_START_DEAL_SEQUENCE),
+                                                      PairScene::HandlerForGroup1(HANDLER_ADVANCE_DEAL_FIRST_ROW),
+                                                      PairScene::HandlerForGroup2(HANDLER_ADVANCE_DEAL_SECOND_ROW),
+                                                      PairScene::HandlerForGroup5(HANDLER_ADVANCE_DEAL_THIRD_ROW),
+                                                      PairScene::HandlerForGroup1(HANDLER_ADVANCE_DEAL_FOURTH_ROW),
+                                                      PairScene::HandlerForGroup1(HANDLER_ADVANCE_OPEN_REVEAL_CARDS),
+                                                      PairScene::HandlerForGroup4(HANDLER_ADVANCE_CLOSE_REVEAL_CARDS),
                                                       PairScene::AdvanceCardsBackToSlotFunc(),
                                                       PairScene::EnterMatchStateWhenCardsAtSlotFunc(),
-                                                      PairScene::AdvanceTimerThenEnterMatchStateFunc()};
+                                                      PairScene::HandlerForGroup4(HANDLER_ADVANCE_TIMER_THEN_ENTER_MATCH_STATE)};
 
 inline PairSceneVoidNoArgFn PairScene::AdvanceCardsAndTimerFunc() {
     return &PairScene::AdvanceCardsAndTimer;
@@ -1120,17 +1137,14 @@ inline PairSceneIndexFn PairScene::AdvanceCardSlideOffFunc() {
     return &PairScene::AdvanceCardSlideOff;
 }
 
-inline PairSceneVoidNoArgFn PairScene::AdvanceTimerThenEnterMatchStateFunc() {
-    return &PairScene::AdvanceTimerThenEnterMatchState;
-}
-
-inline PairSceneVoidNoArgFn PairScene::AdvanceCloseRevealCardsFunc() {
-    return &PairScene::AdvanceCloseRevealCards;
+inline PairSceneVoidNoArgFn PairScene::HandlerForGroup4(s32 use) {
+    return use == HANDLER_ADVANCE_TIMER_THEN_ENTER_MATCH_STATE ? &PairScene::AdvanceTimerThenEnterMatchState
+           : &PairScene::AdvanceCloseRevealCards;
 }
 
 PairSceneVoidNoArgFn gPairResultStepAdvanceFuncs[4] = {
-    PairScene::AdvanceResultTimerThenChangeTallyFunc(), PairScene::AdvanceTimerThenStartAddAmountFunc(),
-    PairScene::OpenRemainingCardsAndShowPromptFunc(), PairScene::AdvanceUntilTouchThenEndFunc()};
+    PairScene::HandlerForGroup5(HANDLER_ADVANCE_RESULT_TIMER_THEN_CHANGE_TALLY), PairScene::AdvanceTimerThenStartAddAmountFunc(),
+    PairScene::HandlerForGroup6(HANDLER_OPEN_REMAINING_CARDS_AND_SHOW_PROMPT), PairScene::HandlerForGroup1(HANDLER_ADVANCE_UNTIL_TOUCH_THEN_END)};
 
 inline PairSceneVoidNoArgFn PairScene::AdvanceTimerThenStartAddAmountFunc() {
     return &PairScene::AdvanceTimerThenStartAddAmount;
@@ -1140,12 +1154,9 @@ inline PairSceneIndexFn PairScene::AdvanceCardOpenFunc() {
     return &PairScene::AdvanceCardOpen;
 }
 
-inline PairSceneVoidNoArgFn PairScene::AdvanceDealThirdRowFunc() {
-    return &PairScene::AdvanceDealThirdRow;
-}
-
-inline PairSceneVoidNoArgFn PairScene::AdvanceResultTimerThenChangeTallyFunc() {
-    return &PairScene::AdvanceResultTimerThenChangeTally;
+inline PairSceneVoidNoArgFn PairScene::HandlerForGroup5(s32 use) {
+    return use == HANDLER_ADVANCE_DEAL_THIRD_ROW ? &PairScene::AdvanceDealThirdRow
+           : &PairScene::AdvanceResultTimerThenChangeTally;
 }
 
 inline PairSceneIndexFn PairScene::AdvanceCardCloseFunc() {
@@ -1168,12 +1179,9 @@ PairSceneIndexFn gPairCardStateAdvanceFuncs[7] = {PairScene::AdvanceCardToSlotFu
                                                   PairScene::AdvanceCardCloseFunc(),
                                                   PairScene::AdvanceCardSlideOffFunc()};
 
-inline PairSceneVoidNoArgFn PairScene::StartDealSequenceFunc() {
-    return &PairScene::StartDealSequence;
-}
-
-inline PairSceneVoidNoArgFn PairScene::OpenRemainingCardsAndShowPromptFunc() {
-    return &PairScene::OpenRemainingCardsAndShowPrompt;
+inline PairSceneVoidNoArgFn PairScene::HandlerForGroup6(s32 use) {
+    return use == HANDLER_START_DEAL_SEQUENCE ? &PairScene::StartDealSequence
+           : &PairScene::OpenRemainingCardsAndShowPrompt;
 }
 
 inline PairSceneIndexFn PairScene::AdvanceCardUntilPressedFunc() {

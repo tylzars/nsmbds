@@ -31,6 +31,23 @@
 #include "code_0206320c.h"
 #include "code_02067258.h"
 
+enum {
+    HANDLER_START_TOUCH_COUNTER_AND_ENTER_NEXT_STATE,
+    HANDLER_ADVANCE_NEXT_SCRAMBLE_TOUCH,
+};
+
+enum {
+    HANDLER_ADVANCE_SOLUTION_STATE,
+    HANDLER_ADVANCE_REBUILD_SCRAMBLED_CELLS,
+    HANDLER_ADVANCE_MARKER_LOWER,
+};
+
+enum {
+    HANDLER_NOP_MARKER_STEP_HANDLER,
+    HANDLER_ADVANCE_MARKER_RISE,
+    HANDLER_START_SOLUTION_ON_BUTTON_TOUCH,
+};
+
 const s32 gLargeStepOffsets[5] = {0x2, -0x2, 0x2, -0x2, 0x2};
 const s32 gSmallStepOffsets[5] = {0x1, -0x1, 0x1, -0x1, 0x1};
 
@@ -1621,12 +1638,12 @@ void *gCellEntries[6] = {gCellZeroEntries.mStillEntries,      gCellZeroEntries.m
                          gCellZeroEntries.mThirdFrameEntries, gCellOneEntries.mStillEntries,
                          gCellOneEntries.mSecondFrameEntries, gCellOneEntries.mThirdFrameEntries};
 
-GridSceneVoidNoArgFn gGridStateAdvanceFuncs[8] = {GridScene::StartTouchCounterAndEnterNextStateFunc(),
+GridSceneVoidNoArgFn gGridStateAdvanceFuncs[8] = {GridScene::HandlerForGroup1(HANDLER_START_TOUCH_COUNTER_AND_ENTER_NEXT_STATE),
                                                   GridScene::AdvanceTouchCounterStateFunc(),
                                                   GridScene::AdvanceTouchStateFunc(),
                                                   GridScene::AdvanceMismatchThenEnterUndoStateFunc(),
                                                   GridScene::AdvanceUndoStateFunc(),
-                                                  GridScene::AdvanceSolutionStateFunc(),
+                                                  GridScene::HandlerForGroup2(HANDLER_ADVANCE_SOLUTION_STATE),
                                                   GridScene::AdvanceResultStateFunc(),
                                                   GridScene::AdvanceSlideOutStateFunc()};
 
@@ -1635,8 +1652,8 @@ GridSceneIndexFn gGridCellStateAdvanceFuncs[4] = {GridScene::AdvanceCellNoneStat
                                                   GridScene::AdvanceCellSlideFunc()};
 
 GridSceneVoidNoArgFn gGridSolutionStepAdvanceFuncs[4] = {
-    GridScene::StartSolutionOnButtonTouchFunc(), GridScene::AdvanceToggleAllCellsFunc(),
-    GridScene::AdvanceRebuildScrambledCellsFunc(), GridScene::AdvanceNextScrambleTouchFunc()};
+    GridScene::HandlerForGroup3(HANDLER_START_SOLUTION_ON_BUTTON_TOUCH), GridScene::AdvanceToggleAllCellsFunc(),
+    GridScene::HandlerForGroup2(HANDLER_ADVANCE_REBUILD_SCRAMBLED_CELLS), GridScene::HandlerForGroup1(HANDLER_ADVANCE_NEXT_SCRAMBLE_TOUCH)};
 
 GridSceneVoidNoArgFn gGridTouchCounterStepAdvanceFuncs[5] = {
     GridScene::StartTouchCounterSlideInFunc(), GridScene::AdvanceTouchCounterSlideInFunc(),
@@ -1644,7 +1661,7 @@ GridSceneVoidNoArgFn gGridTouchCounterStepAdvanceFuncs[5] = {
     GridScene::NopTouchCounterStepHandlerFunc()};
 
 GridSceneVoidNoArgFn gGridMarkerStepAdvanceFuncs[3] = {
-    GridScene::AdvanceMarkerRiseFunc(), GridScene::AdvanceMarkerLowerFunc(), GridScene::NopMarkerStepHandlerFunc()};
+    GridScene::HandlerForGroup3(HANDLER_ADVANCE_MARKER_RISE), GridScene::HandlerForGroup2(HANDLER_ADVANCE_MARKER_LOWER), GridScene::HandlerForGroup3(HANDLER_NOP_MARKER_STEP_HANDLER)};
 
 GridSceneIndexFn gGridOffsetStepAdvanceFuncs[3] = {GridScene::NopOffsetStepHandlerFunc(),
                                                    GridScene::AdvanceLargeOffsetStepFunc(),
@@ -1682,12 +1699,9 @@ inline GridSceneVoidNoArgFn GridScene::AdvanceTouchCounterHoldFunc() {
     return &GridScene::AdvanceTouchCounterHold;
 }
 
-inline GridSceneVoidNoArgFn GridScene::StartTouchCounterAndEnterNextStateFunc() {
-    return &GridScene::StartTouchCounterAndEnterNextState;
-}
-
-inline GridSceneVoidNoArgFn GridScene::AdvanceNextScrambleTouchFunc() {
-    return &GridScene::AdvanceNextScrambleTouch;
+inline GridSceneVoidNoArgFn GridScene::HandlerForGroup1(s32 use) {
+    return use == HANDLER_START_TOUCH_COUNTER_AND_ENTER_NEXT_STATE ? &GridScene::StartTouchCounterAndEnterNextState
+           : &GridScene::AdvanceNextScrambleTouch;
 }
 
 s32 gGridSceneArchiveSlots[2] = {0x1e, 0x2f};
@@ -1703,32 +1717,20 @@ inline GridSceneVoidNoArgFn GridScene::AdvanceMismatchThenEnterUndoStateFunc() {
     return &GridScene::AdvanceMismatchThenEnterUndoState;
 }
 
-inline GridSceneVoidNoArgFn GridScene::AdvanceSolutionStateFunc() {
-    return &GridScene::AdvanceSolutionState;
-}
-
-inline GridSceneVoidNoArgFn GridScene::AdvanceRebuildScrambledCellsFunc() {
-    return &GridScene::AdvanceRebuildScrambledCells;
-}
-
-inline GridSceneVoidNoArgFn GridScene::AdvanceMarkerLowerFunc() {
-    return &GridScene::AdvanceMarkerLower;
+inline GridSceneVoidNoArgFn GridScene::HandlerForGroup2(s32 use) {
+    return use == HANDLER_ADVANCE_MARKER_LOWER ? &GridScene::AdvanceMarkerLower
+           : use == HANDLER_ADVANCE_SOLUTION_STATE ? &GridScene::AdvanceSolutionState
+           : &GridScene::AdvanceRebuildScrambledCells;
 }
 
 inline GridSceneIndexFn GridScene::NopOffsetStepHandlerFunc() {
     return &GridScene::NopOffsetStepHandler;
 }
 
-inline GridSceneVoidNoArgFn GridScene::NopMarkerStepHandlerFunc() {
-    return &GridScene::NopMarkerStepHandler;
-}
-
-inline GridSceneVoidNoArgFn GridScene::AdvanceMarkerRiseFunc() {
-    return &GridScene::AdvanceMarkerRise;
-}
-
-inline GridSceneVoidNoArgFn GridScene::StartSolutionOnButtonTouchFunc() {
-    return &GridScene::StartSolutionOnButtonTouch;
+inline GridSceneVoidNoArgFn GridScene::HandlerForGroup3(s32 use) {
+    return use == HANDLER_START_SOLUTION_ON_BUTTON_TOUCH ? &GridScene::StartSolutionOnButtonTouch
+           : use == HANDLER_NOP_MARKER_STEP_HANDLER ? &GridScene::NopMarkerStepHandler
+           : &GridScene::AdvanceMarkerRise;
 }
 
 inline GridSceneIndexFn GridScene::AdvanceSmallOffsetStepThenFinishFunc() {

@@ -22,6 +22,44 @@
 #include "ov128/oam_source_entries.h"
 #include "fixed12.h"
 
+enum {
+    HANDLER_ADVANCE_SPINNER_TIMER_THEN_FALL,
+    HANDLER_ADVANCE_DROP_INTO_BIN,
+    HANDLER_ADVANCE_DROP_SEEK_BIN,
+};
+
+enum {
+    HANDLER_ADVANCE_DROP_TIMER_THEN_FALL,
+    HANDLER_ADVANCE_SPINNER_RISE,
+};
+
+enum {
+    HANDLER_ADVANCE_DROP_RISE_THEN_ADD_TO_AMOUNT,
+    HANDLER_ADVANCE_ACTOR_CYCLE_THEN_TIMER,
+    HANDLER_ADVANCE_BIN_JUMP,
+};
+
+enum {
+    HANDLER_CLEAR_BIN_ACTIVE,
+    HANDLER_ADVANCE_DROP_FALL_THROUGH_ROWS,
+    HANDLER_ADVANCE_ACTOR_SEQUENCE_AND_UNBLOCK,
+};
+
+enum {
+    HANDLER_ADVANCE_ACTOR_SEQUENCE_THEN_NEXT_STATE,
+    HANDLER_NOP_DROP_STATE_HANDLER,
+};
+
+enum {
+    HANDLER_ADVANCE_TIMER_THEN_BLANK_BIN_TILES,
+    HANDLER_NOP_HANDLER,
+};
+
+enum {
+    HANDLER_ADVANCE_ACTOR_TIMER,
+    HANDLER_ADVANCE_SPINNER_FALL,
+};
+
 const s32 gSeekRowExtent[6] = {0x10, 0x10, 0x10, 0x18, 0x18, 0x18};
 const s32 gIntoBinRowY[6] = {-0xa8, -0x6c, -0x30, 0x30, 0x70, 0xb0};
 const u8 gActorSequenceImages[16] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x5, 0x6, 0x5, 0x6, 0x5, 0x6, 0x7, 0x0, 0x0};
@@ -1211,32 +1249,23 @@ void DropBinScene::AdvanceTimerAndAlternatingOffset() {
     SetMainBg3Scroll(0, scrollOffset);
 }
 
-inline DropBinSceneIndexFn DropBinScene::AdvanceSpinnerTimerThenFallFunc() {
-    return &DropBinScene::AdvanceSpinnerTimerThenFall;
-}
-
-inline DropBinSceneIndexFn DropBinScene::AdvanceDropIntoBinFunc() {
-    return &DropBinScene::AdvanceDropIntoBin;
-}
-
-inline DropBinSceneIndexFn DropBinScene::AdvanceDropSeekBinFunc() {
-    return &DropBinScene::AdvanceDropSeekBin;
+inline DropBinSceneIndexFn DropBinScene::HandlerForGroup1(s32 use) {
+    return use == HANDLER_ADVANCE_DROP_SEEK_BIN ? &DropBinScene::AdvanceDropSeekBin
+           : use == HANDLER_ADVANCE_SPINNER_TIMER_THEN_FALL ? &DropBinScene::AdvanceSpinnerTimerThenFall
+           : &DropBinScene::AdvanceDropIntoBin;
 }
 
 s32 gDropBinSceneArchiveSlots[2] = {0x2d, 0x2f};
-inline DropBinSceneIndexFn DropBinScene::AdvanceDropTimerThenFallFunc() {
-    return &DropBinScene::AdvanceDropTimerThenFall;
+inline DropBinSceneIndexFn DropBinScene::HandlerForGroup2(s32 use) {
+    return use == HANDLER_ADVANCE_DROP_TIMER_THEN_FALL ? &DropBinScene::AdvanceDropTimerThenFall
+           : &DropBinScene::AdvanceSpinnerRise;
 }
 
-inline DropBinSceneIndexFn DropBinScene::AdvanceSpinnerRiseFunc() {
-    return &DropBinScene::AdvanceSpinnerRise;
-}
-
-DropBinSceneVoidNoArgFn gGameStateAdvanceFuncs[6] = {DropBinScene::NopHandlerFunc(),
+DropBinSceneVoidNoArgFn gGameStateAdvanceFuncs[6] = {DropBinScene::HandlerForGroup6(HANDLER_NOP_HANDLER),
                                                      DropBinScene::AdvanceDropsAndBinsBeforeTouchFunc(),
                                                      DropBinScene::AdvanceDropsBinsUntilAllTouchedFunc(),
                                                      DropBinScene::AdvanceDropsBinsThenSetLatestValueFunc(),
-                                                     DropBinScene::AdvanceTimerThenBlankBinTilesFunc(),
+                                                     DropBinScene::HandlerForGroup6(HANDLER_ADVANCE_TIMER_THEN_BLANK_BIN_TILES),
                                                      DropBinScene::AdvanceFinishAfterTimerOrTouchFunc()};
 
 inline DropBinSceneVoidNoArgFn DropBinScene::AdvanceDropsBinsUntilAllTouchedFunc() {
@@ -1251,37 +1280,25 @@ inline DropBinSceneVoidNoArgFn DropBinScene::AdvanceFinishAfterTimerOrTouchFunc(
     return &DropBinScene::AdvanceFinishAfterTimerOrTouch;
 }
 
-inline DropBinSceneIndexFn DropBinScene::AdvanceDropRiseThenAddToAmountFunc() {
-    return &DropBinScene::AdvanceDropRiseThenAddToAmount;
-}
-
-inline DropBinSceneIndexFn DropBinScene::AdvanceActorCycleThenTimerFunc() {
-    return &DropBinScene::AdvanceActorCycleThenTimer;
-}
-
-inline DropBinSceneIndexFn DropBinScene::AdvanceBinJumpFunc() {
-    return &DropBinScene::AdvanceBinJump;
+inline DropBinSceneIndexFn DropBinScene::HandlerForGroup3(s32 use) {
+    return use == HANDLER_ADVANCE_BIN_JUMP ? &DropBinScene::AdvanceBinJump
+           : use == HANDLER_ADVANCE_DROP_RISE_THEN_ADD_TO_AMOUNT ? &DropBinScene::AdvanceDropRiseThenAddToAmount
+           : &DropBinScene::AdvanceActorCycleThenTimer;
 }
 
 DropBinSceneIndexFn gDropStateAdvanceFuncs[6] = {
-    DropBinScene::AdvanceDropTimerThenFallFunc(), DropBinScene::AdvanceDropFallThroughRowsFunc(),
-    DropBinScene::AdvanceDropSeekBinFunc(),       DropBinScene::AdvanceDropIntoBinFunc(),
-    DropBinScene::NopDropStateHandlerFunc(),      DropBinScene::AdvanceDropRiseThenAddToAmountFunc()};
+    DropBinScene::HandlerForGroup2(HANDLER_ADVANCE_DROP_TIMER_THEN_FALL), DropBinScene::HandlerForGroup4(HANDLER_ADVANCE_DROP_FALL_THROUGH_ROWS),
+    DropBinScene::HandlerForGroup1(HANDLER_ADVANCE_DROP_SEEK_BIN),       DropBinScene::HandlerForGroup1(HANDLER_ADVANCE_DROP_INTO_BIN),
+    DropBinScene::HandlerForGroup5(HANDLER_NOP_DROP_STATE_HANDLER),      DropBinScene::HandlerForGroup3(HANDLER_ADVANCE_DROP_RISE_THEN_ADD_TO_AMOUNT)};
 
-inline DropBinSceneIndexFn DropBinScene::ClearBinActiveFunc() {
-    return &DropBinScene::ClearBinActive;
-}
-
-inline DropBinSceneIndexFn DropBinScene::AdvanceDropFallThroughRowsFunc() {
-    return &DropBinScene::AdvanceDropFallThroughRows;
-}
-
-inline DropBinSceneIndexFn DropBinScene::AdvanceActorSequenceAndUnblockFunc() {
-    return &DropBinScene::AdvanceActorSequenceAndUnblock;
+inline DropBinSceneIndexFn DropBinScene::HandlerForGroup4(s32 use) {
+    return use == HANDLER_ADVANCE_ACTOR_SEQUENCE_AND_UNBLOCK ? &DropBinScene::AdvanceActorSequenceAndUnblock
+           : use == HANDLER_CLEAR_BIN_ACTIVE ? &DropBinScene::ClearBinActive
+           : &DropBinScene::AdvanceDropFallThroughRows;
 }
 
 DropBinSceneIndexFn gBinStateAdvanceFuncs[3] = {DropBinScene::AdvanceBinImageAndHandleTouchFunc(),
-                                                DropBinScene::AdvanceBinJumpFunc(), DropBinScene::ClearBinActiveFunc()};
+                                                DropBinScene::HandlerForGroup3(HANDLER_ADVANCE_BIN_JUMP), DropBinScene::HandlerForGroup4(HANDLER_CLEAR_BIN_ACTIVE)};
 
 inline DropBinSceneVoidNoArgFn DropBinScene::AdvanceDropsBinsThenSetLatestValueFunc() {
     return &DropBinScene::AdvanceDropsBinsThenSetLatestValue;
@@ -1295,35 +1312,26 @@ inline DropBinSceneVoidNoArgFn DropBinScene::AdvanceDropsAndBinsBeforeTouchFunc(
     return &DropBinScene::AdvanceDropsAndBinsBeforeTouch;
 }
 
-inline DropBinSceneIndexFn DropBinScene::AdvanceActorSequenceThenNextStateFunc() {
-    return &DropBinScene::AdvanceActorSequenceThenNextState;
-}
-
-inline DropBinSceneIndexFn DropBinScene::NopDropStateHandlerFunc() {
-    return &DropBinScene::NopDropStateHandler;
+inline DropBinSceneIndexFn DropBinScene::HandlerForGroup5(s32 use) {
+    return use == HANDLER_ADVANCE_ACTOR_SEQUENCE_THEN_NEXT_STATE ? &DropBinScene::AdvanceActorSequenceThenNextState
+           : &DropBinScene::NopDropStateHandler;
 }
 
 DropBinSceneIndexFn gActorStateAdvanceFuncs[5] = {
-    DropBinScene::AdvanceActorTimerFunc(), DropBinScene::AdvanceActorSequenceThenNextStateFunc(),
-    DropBinScene::AdvanceActorCycleThenTimerFunc(), DropBinScene::ClearActorImageIndexFunc(),
-    DropBinScene::AdvanceActorSequenceAndUnblockFunc()};
+    DropBinScene::HandlerForGroup7(HANDLER_ADVANCE_ACTOR_TIMER), DropBinScene::HandlerForGroup5(HANDLER_ADVANCE_ACTOR_SEQUENCE_THEN_NEXT_STATE),
+    DropBinScene::HandlerForGroup3(HANDLER_ADVANCE_ACTOR_CYCLE_THEN_TIMER), DropBinScene::ClearActorImageIndexFunc(),
+    DropBinScene::HandlerForGroup4(HANDLER_ADVANCE_ACTOR_SEQUENCE_AND_UNBLOCK)};
 
-inline DropBinSceneVoidNoArgFn DropBinScene::AdvanceTimerThenBlankBinTilesFunc() {
-    return &DropBinScene::AdvanceTimerThenBlankBinTiles;
+inline DropBinSceneVoidNoArgFn DropBinScene::HandlerForGroup6(s32 use) {
+    return use == HANDLER_ADVANCE_TIMER_THEN_BLANK_BIN_TILES ? &DropBinScene::AdvanceTimerThenBlankBinTiles
+           : &DropBinScene::NopHandler;
 }
 
-inline DropBinSceneVoidNoArgFn DropBinScene::NopHandlerFunc() {
-    return &DropBinScene::NopHandler;
-}
-
-inline DropBinSceneIndexFn DropBinScene::AdvanceActorTimerFunc() {
-    return &DropBinScene::AdvanceActorTimer;
-}
-
-inline DropBinSceneIndexFn DropBinScene::AdvanceSpinnerFallFunc() {
-    return &DropBinScene::AdvanceSpinnerFall;
+inline DropBinSceneIndexFn DropBinScene::HandlerForGroup7(s32 use) {
+    return use == HANDLER_ADVANCE_ACTOR_TIMER ? &DropBinScene::AdvanceActorTimer
+           : &DropBinScene::AdvanceSpinnerFall;
 }
 
 DropBinSceneIndexFn gSpinnerStateAdvanceFuncs[4] = {
-    DropBinScene::NopSpinnerStateHandlerFunc(), DropBinScene::AdvanceSpinnerRiseFunc(),
-    DropBinScene::AdvanceSpinnerTimerThenFallFunc(), DropBinScene::AdvanceSpinnerFallFunc()};
+    DropBinScene::NopSpinnerStateHandlerFunc(), DropBinScene::HandlerForGroup2(HANDLER_ADVANCE_SPINNER_RISE),
+    DropBinScene::HandlerForGroup1(HANDLER_ADVANCE_SPINNER_TIMER_THEN_FALL), DropBinScene::HandlerForGroup7(HANDLER_ADVANCE_SPINNER_FALL)};

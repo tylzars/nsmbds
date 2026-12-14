@@ -112,14 +112,14 @@ gFlagEntranceRecord kind:data(any) addr:0x0218fc30
 @2596 kind:data(any) addr:0x0218fd80 local
 gSavageLiftRecord kind:data(any) addr:0x0218fd88
 gAngleBySide kind:data(any) addr:0x0218fea8
-@3774 kind:data(any) addr:0x0218feac local
-@3744 kind:data(any) addr:0x0218feb4 local
-@3732 kind:data(any) addr:0x0218febc local
-@3756 kind:data(any) addr:0x0218fec4 local
-@3762 kind:data(any) addr:0x0218fecc local
-@3768 kind:data(any) addr:0x0218fed4 local
+@3770 kind:data(any) addr:0x0218feac local
+@3745 kind:data(any) addr:0x0218feb4 local
+@3735 kind:data(any) addr:0x0218febc local
+@3755 kind:data(any) addr:0x0218fec4 local
+@3760 kind:data(any) addr:0x0218fecc local
+@3765 kind:data(any) addr:0x0218fed4 local
 @3750 kind:data(any) addr:0x0218fedc local
-@3738 kind:data(any) addr:0x0218fee4 local
+@3740 kind:data(any) addr:0x0218fee4 local
 gWTurntableRecord kind:data(any) addr:0x0218feec
 _ZTV10WTurntable kind:data(word[69]) addr:0x0218fef8
 data_ov118_0218ff00 kind:data(word[67]) addr:0x0218ff00

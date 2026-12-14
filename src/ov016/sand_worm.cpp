@@ -1763,93 +1763,44 @@ SandWormFn gSandWormRisePartialFuncEntry;
 SandWormFn gSandWormUntilFlagFuncEntry;
 SandWormFn gSandWormDefeatFuncEntry;
 
-inline SandWormFn SandWorm::GetAdvanceCarryPlayerDownFunc() {
-    return &SandWorm::AdvanceCarryPlayerDown;
-}
-
-inline SandWormFn SandWorm::GetAdvanceHoldBeforeSubmergeFunc() {
-    return &SandWorm::AdvanceHoldBeforeSubmerge;
-}
-
-inline SandWormFn SandWorm::GetAdvanceSubmergeFunc() {
-    return &SandWorm::AdvanceSubmerge;
-}
-
-inline SandWormFn SandWorm::GetAdvanceRiseFullFunc() {
-    return &SandWorm::AdvanceRiseFull;
-}
-
-inline SandWormFn SandWorm::GetAdvanceSquashFunc() {
-    return &SandWorm::AdvanceSquash;
-}
-
-inline SandWormFn SandWorm::GetAdvanceUntilFlagFunc() {
-    return &SandWorm::AdvanceUntilFlag;
-}
-
-inline SandWormFn SandWorm::GetAdvanceDefeatFunc() {
-    return &SandWorm::AdvanceDefeat;
-}
-
-inline SandWormFn SandWorm::GetAdvanceDefeatFinishFunc() {
-    return &SandWorm::AdvanceDefeatFinish;
-}
-
-inline SandWormFn SandWorm::GetAdvanceThrowPlayerAwayFunc() {
-    return &SandWorm::AdvanceThrowPlayerAway;
-}
-
-inline SandWormFn SandWorm::GetAdvancePartialRiseHoldFunc() {
-    return &SandWorm::AdvancePartialRiseHold;
-}
-
-inline SandWormFn SandWorm::GetAdvanceAimAndShootFunc() {
-    return &SandWorm::AdvanceAimAndShoot;
-}
-
-inline SandWormFn SandWorm::GetAdvanceRisePartialFunc() {
-    return &SandWorm::AdvanceRisePartial;
-}
-
-inline SandWormFn SandWorm::GetAdvanceRelocateWhileHiddenFunc() {
-    return &SandWorm::AdvanceRelocateWhileHidden;
-}
-
-inline SandWormFn SandWorm::GetAdvanceIntroEndFunc() {
-    return &SandWorm::AdvanceIntroEnd;
-}
-
-inline SandWormFn SandWorm::GetAdvanceStopThenSubmergeFunc() {
-    return &SandWorm::AdvanceStopThenSubmerge;
-}
-
-inline SandWormFn SandWorm::GetAdvanceFallToHiddenFunc() {
-    return &SandWorm::AdvanceFallToHidden;
-}
-
-inline SandWormFn SandWorm::GetAdvanceIntroRiseFunc() {
-    return &SandWorm::AdvanceIntroRise;
-}
-
 struct Init {
     Init() {
-        gSandWormUntilFlagFuncEntry = SandWorm::GetAdvanceUntilFlagFunc();
-        gSandWormIntroRiseFuncEntry = SandWorm::GetAdvanceIntroRiseFunc();
-        gSandWormIntroEndFuncEntry = SandWorm::GetAdvanceIntroEndFunc();
-        gRelocateWhileHiddenFuncEntry = SandWorm::GetAdvanceRelocateWhileHiddenFunc();
-        gSandWormRisePartialFuncEntry = SandWorm::GetAdvanceRisePartialFunc();
-        gSandWormPartialRiseHoldFuncEntry = SandWorm::GetAdvancePartialRiseHoldFunc();
-        gSandWormRiseFullFuncEntry = SandWorm::GetAdvanceRiseFullFunc();
-        gSandWormAimAndShootFuncEntry = SandWorm::GetAdvanceAimAndShootFunc();
-        gHoldBeforeSubmergeFuncEntry = SandWorm::GetAdvanceHoldBeforeSubmergeFunc();
-        gSandWormSubmergeFuncEntry = SandWorm::GetAdvanceSubmergeFunc();
-        gSandWormFallToHiddenFuncEntry = SandWorm::GetAdvanceFallToHiddenFunc();
-        gSandWormCarryPlayerDownFuncEntry = SandWorm::GetAdvanceCarryPlayerDownFunc();
-        gSandWormThrowPlayerAwayFuncEntry = SandWorm::GetAdvanceThrowPlayerAwayFunc();
-        gSandWormStopThenSubmergeFuncEntry = SandWorm::GetAdvanceStopThenSubmergeFunc();
-        gSandWormSquashFuncEntry = SandWorm::GetAdvanceSquashFunc();
-        gSandWormDefeatFuncEntry = SandWorm::GetAdvanceDefeatFunc();
-        gSandWormDefeatFinishFuncEntry = SandWorm::GetAdvanceDefeatFinishFunc();
+        const SandWormFn &advanceCarryPlayerDown = &SandWorm::AdvanceCarryPlayerDown;
+        const SandWormFn &advanceHoldBeforeSubmerge = &SandWorm::AdvanceHoldBeforeSubmerge;
+        const SandWormFn &advanceSubmerge = &SandWorm::AdvanceSubmerge;
+        const SandWormFn &advanceRiseFull = &SandWorm::AdvanceRiseFull;
+        const SandWormFn &advanceSquash = &SandWorm::AdvanceSquash;
+        const SandWormFn &advanceUntilFlag = &SandWorm::AdvanceUntilFlag;
+        const SandWormFn &advanceDefeat = &SandWorm::AdvanceDefeat;
+        const SandWormFn &advanceDefeatFinish = &SandWorm::AdvanceDefeatFinish;
+        const SandWormFn &advanceThrowPlayerAway = &SandWorm::AdvanceThrowPlayerAway;
+        const SandWormFn &advancePartialRiseHold = &SandWorm::AdvancePartialRiseHold;
+        const SandWormFn &advanceAimAndShoot = &SandWorm::AdvanceAimAndShoot;
+        const SandWormFn &advanceRisePartial = &SandWorm::AdvanceRisePartial;
+        const SandWormFn &advanceRelocateWhileHidden = &SandWorm::AdvanceRelocateWhileHidden;
+        const SandWormFn &advanceIntroEnd = &SandWorm::AdvanceIntroEnd;
+        const SandWormFn &advanceStopThenSubmerge = &SandWorm::AdvanceStopThenSubmerge;
+        const SandWormFn &advanceFallToHidden = &SandWorm::AdvanceFallToHidden;
+        const SandWormFn &advanceIntroRise = &SandWorm::AdvanceIntroRise;
+        gSandWormUntilFlagFuncEntry = advanceUntilFlag;
+        gSandWormIntroRiseFuncEntry = advanceIntroRise;
+        gSandWormIntroEndFuncEntry = advanceIntroEnd;
+        gRelocateWhileHiddenFuncEntry = advanceRelocateWhileHidden;
+        gSandWormRisePartialFuncEntry = advanceRisePartial;
+        gSandWormPartialRiseHoldFuncEntry = advancePartialRiseHold;
+        gSandWormRiseFullFuncEntry = advanceRiseFull;
+        gSandWormAimAndShootFuncEntry = advanceAimAndShoot;
+        gHoldBeforeSubmergeFuncEntry = advanceHoldBeforeSubmerge;
+        gSandWormSubmergeFuncEntry = advanceSubmerge;
+        gSandWormFallToHiddenFuncEntry = advanceFallToHidden;
+        gSandWormCarryPlayerDownFuncEntry = advanceCarryPlayerDown;
+        gSandWormThrowPlayerAwayFuncEntry = advanceThrowPlayerAway;
+        gSandWormStopThenSubmergeFuncEntry = advanceStopThenSubmerge;
+        gSandWormSquashFuncEntry = advanceSquash;
+        gSandWormDefeatFuncEntry = advanceDefeat;
+        gSandWormDefeatFinishFuncEntry = advanceDefeatFinish;
     }
 };
+
+
 static Init sInit;

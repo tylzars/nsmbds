@@ -169,11 +169,9 @@ public:
     BOOL TryAddScrambleToHistory();
     void ResetScrambleHistory();
     void ResetRoundState();
-    static MultiGridSceneVoidNoArgFn EnterShowCellsStateFunc();
-    static MultiGridSceneVoidNoArgFn AdvanceSolvedBlinkStateFunc();
+    static MultiGridSceneVoidNoArgFn HandlerForGroup1(s32 use);
     static MultiGridSceneIndexFn AdvanceCellBlinkFunc();
-    static MultiGridSceneVoidNoArgFn AdvanceRoundEndStateFunc();
-    static MultiGridSceneVoidNoArgFn AdvanceScrollThenShowRankFunc();
+    static MultiGridSceneVoidNoArgFn HandlerForGroup2(s32 use);
     static MultiGridSceneIndexFn AdvanceLargeOffsetStepFunc();
     static MultiGridSceneVoidNoArgFn AdvanceTouchCounterSlideInFunc();
     static MultiGridSceneIndexFn AdvanceCellNoneStateFunc();

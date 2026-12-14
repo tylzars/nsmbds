@@ -1990,16 +1990,16 @@ gColumnCountByKind kind:data(any) addr:0x02124f3c
 gAlphaByKind kind:data(any) addr:0x02124f58
 gKindRecord49 kind:data(any) addr:0x02125088
 _ZTV12CrossWatcher kind:data(word[69]) addr:0x02125094
-@3611 kind:data(any) addr:0x021251a8 local
-@3586 kind:data(any) addr:0x021251b0 local
-@3606 kind:data(any) addr:0x021251b8 local
-@3621 kind:data(any) addr:0x021251c0 local
-@3581 kind:data(any) addr:0x021251c8 local
-@3591 kind:data(any) addr:0x021251d0 local
-@3576 kind:data(any) addr:0x021251d8 local
-@3601 kind:data(any) addr:0x021251e0 local
-@3616 kind:data(any) addr:0x021251e8 local
-@3596 kind:data(any) addr:0x021251f0 local
+@3615 kind:data(any) addr:0x021251a8 local
+@3590 kind:data(any) addr:0x021251b0 local
+@3610 kind:data(any) addr:0x021251b8 local
+@3625 kind:data(any) addr:0x021251c0 local
+@3585 kind:data(any) addr:0x021251c8 local
+@3595 kind:data(any) addr:0x021251d0 local
+@3580 kind:data(any) addr:0x021251d8 local
+@3605 kind:data(any) addr:0x021251e0 local
+@3620 kind:data(any) addr:0x021251e8 local
+@3600 kind:data(any) addr:0x021251f0 local
 gCoinRecord kind:data(any) addr:0x021251f8
 gCoinBoundsRecord kind:data(any) addr:0x02125204
 @3617 kind:data(any) addr:0x02125334 local

@@ -47,6 +47,32 @@
 #include "code_01ffc968.h"
 #include "fixed12.h"
 
+enum {
+    HANDLER_ADVANCE_VERTICAL_REMAINING_THEN_LOWER,
+    HANDLER_ADVANCE_FAST_STEPS,
+    HANDLER_ADVANCE_SLOW_PAUSE_THEN_RANDOM_STEP,
+};
+
+enum {
+    HANDLER_ADVANCE_SLOW_AND_VERTICAL_STEPS,
+    HANDLER_ADVANCE_SLOW_RIGHT_THEN_BRAKE,
+    HANDLER_ADVANCE_FAST_LEFT_THEN_BRAKE,
+    HANDLER_ADVANCE_FAST_BRAKE,
+};
+
+enum {
+    HANDLER_ADVANCE_FAST_PAUSE_THEN_RANDOM_STEP,
+    HANDLER_ADVANCE_SLOW_BRAKE,
+    HANDLER_ADVANCE_FAST_RIGHT_THEN_BRAKE,
+    HANDLER_ADVANCE_TO_RANDOM_STATE,
+};
+
+enum {
+    HANDLER_ADVANCE_SLOW_LEFT_THEN_BRAKE,
+    HANDLER_ADVANCE_VERTICAL_TO_RANDOM_TARGET,
+    HANDLER_ADVANCE_VERTICAL_TO_TARGET,
+};
+
 u8 gIsSwitchSoundStarted;
 s32 gMultiBallSceneArchiveSlots[3] = {0x1f, 0x29, 0x2f};
 KindTableRecord gMultiBallSceneRecord = {{CreateMultiBallScene, 0x169, 0x169}, 1, 9, gMultiBallSceneArchiveSlots};
@@ -91,21 +117,15 @@ void MultiBallScene::ResetDrifters() {
     }
 }
 
-inline const MultiBallSceneFn &MultiBallScene::GetAdvanceVerticalRemainingThenLowerFunc() {
-    return &MultiBallScene::AdvanceVerticalRemainingThenLower;
+inline const MultiBallSceneFn &MultiBallScene::HandlerForGroup1(s32 use) {
+    return use == HANDLER_ADVANCE_SLOW_PAUSE_THEN_RANDOM_STEP ? &MultiBallScene::AdvanceSlowPauseThenRandomStep
+           : use == HANDLER_ADVANCE_VERTICAL_REMAINING_THEN_LOWER ? &MultiBallScene::AdvanceVerticalRemainingThenLower
+           : &MultiBallScene::AdvanceFastSteps;
 }
 
-inline const MultiBallSceneFn &MultiBallScene::GetAdvanceFastStepsFunc() {
-    return &MultiBallScene::AdvanceFastSteps;
-}
-
-inline const MultiBallSceneFn &MultiBallScene::GetAdvanceSlowPauseThenRandomStepFunc() {
-    return &MultiBallScene::AdvanceSlowPauseThenRandomStep;
-}
-
-MultiBallSceneFn gMultiDrifterStateAdvanceFuncs[3] = {MultiBallScene::GetAdvanceToRandomStateFunc(),
-                                                      MultiBallScene::GetAdvanceFastStepsFunc(),
-                                                      MultiBallScene::GetAdvanceSlowAndVerticalStepsFunc()};
+MultiBallSceneFn gMultiDrifterStateAdvanceFuncs[3] = {MultiBallScene::HandlerForGroup3(HANDLER_ADVANCE_TO_RANDOM_STATE),
+                                                      MultiBallScene::HandlerForGroup1(HANDLER_ADVANCE_FAST_STEPS),
+                                                      MultiBallScene::HandlerForGroup2(HANDLER_ADVANCE_SLOW_AND_VERTICAL_STEPS)};
 
 void MultiBallScene::AdvanceDrifters() {
     for (s32 i = 0; i < 50; i++) {
@@ -135,25 +155,16 @@ void MultiBallScene::AdvanceToRandomState(s32 drifterIndex) {
     mDrifters[drifterIndex].mHorizontalStep = MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE_THEN_RANDOM_STEP;
 }
 
-inline const MultiBallSceneFn &MultiBallScene::GetAdvanceSlowAndVerticalStepsFunc() {
-    return &MultiBallScene::AdvanceSlowAndVerticalSteps;
-}
-
-inline const MultiBallSceneFn &MultiBallScene::GetAdvanceSlowRightThenBrakeFunc() {
-    return &MultiBallScene::AdvanceSlowRightThenBrake;
-}
-
-inline const MultiBallSceneFn &MultiBallScene::GetAdvanceFastLeftThenBrakeFunc() {
-    return &MultiBallScene::AdvanceFastLeftThenBrake;
-}
-
-inline const MultiBallSceneFn &MultiBallScene::GetAdvanceFastBrakeFunc() {
-    return &MultiBallScene::AdvanceFastBrake;
+inline const MultiBallSceneFn &MultiBallScene::HandlerForGroup2(s32 use) {
+    return use == HANDLER_ADVANCE_FAST_BRAKE ? &MultiBallScene::AdvanceFastBrake
+           : use == HANDLER_ADVANCE_FAST_LEFT_THEN_BRAKE ? &MultiBallScene::AdvanceFastLeftThenBrake
+           : use == HANDLER_ADVANCE_SLOW_AND_VERTICAL_STEPS ? &MultiBallScene::AdvanceSlowAndVerticalSteps
+           : &MultiBallScene::AdvanceSlowRightThenBrake;
 }
 
 MultiBallSceneFn gMultiDrifterFastStepAdvanceFuncs[4] = {
-    MultiBallScene::GetAdvanceFastPauseThenRandomStepFunc(), MultiBallScene::GetAdvanceFastRightThenBrakeFunc(),
-    MultiBallScene::GetAdvanceFastLeftThenBrakeFunc(), MultiBallScene::GetAdvanceFastBrakeFunc()};
+    MultiBallScene::HandlerForGroup3(HANDLER_ADVANCE_FAST_PAUSE_THEN_RANDOM_STEP), MultiBallScene::HandlerForGroup3(HANDLER_ADVANCE_FAST_RIGHT_THEN_BRAKE),
+    MultiBallScene::HandlerForGroup2(HANDLER_ADVANCE_FAST_LEFT_THEN_BRAKE), MultiBallScene::HandlerForGroup2(HANDLER_ADVANCE_FAST_BRAKE)};
 
 void MultiBallScene::AdvanceFastSteps(s32 drifterIndex) {
     (this->*gMultiDrifterFastStepAdvanceFuncs[mDrifters[drifterIndex].mHorizontalStep])(drifterIndex);
@@ -253,41 +264,26 @@ void MultiBallScene::AdvanceFastBrake(s32 drifterIndex) {
     mDrifters[drifterIndex].mHorizontalStep = MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE_THEN_RANDOM_STEP;
 }
 
-inline const MultiBallSceneFn &MultiBallScene::GetAdvanceFastPauseThenRandomStepFunc() {
-    return &MultiBallScene::AdvanceFastPauseThenRandomStep;
-}
-
-inline const MultiBallSceneFn &MultiBallScene::GetAdvanceSlowBrakeFunc() {
-    return &MultiBallScene::AdvanceSlowBrake;
-}
-
-inline const MultiBallSceneFn &MultiBallScene::GetAdvanceFastRightThenBrakeFunc() {
-    return &MultiBallScene::AdvanceFastRightThenBrake;
-}
-
-inline const MultiBallSceneFn &MultiBallScene::GetAdvanceToRandomStateFunc() {
-    return &MultiBallScene::AdvanceToRandomState;
+inline const MultiBallSceneFn &MultiBallScene::HandlerForGroup3(s32 use) {
+    return use == HANDLER_ADVANCE_TO_RANDOM_STATE ? &MultiBallScene::AdvanceToRandomState
+           : use == HANDLER_ADVANCE_FAST_RIGHT_THEN_BRAKE ? &MultiBallScene::AdvanceFastRightThenBrake
+           : use == HANDLER_ADVANCE_FAST_PAUSE_THEN_RANDOM_STEP ? &MultiBallScene::AdvanceFastPauseThenRandomStep
+           : &MultiBallScene::AdvanceSlowBrake;
 }
 
 MultiBallSceneFn gMultiDrifterSlowStepAdvanceFuncs[4] = {
-    MultiBallScene::GetAdvanceSlowPauseThenRandomStepFunc(), MultiBallScene::GetAdvanceSlowRightThenBrakeFunc(),
-    MultiBallScene::GetAdvanceSlowLeftThenBrakeFunc(), MultiBallScene::GetAdvanceSlowBrakeFunc()};
+    MultiBallScene::HandlerForGroup1(HANDLER_ADVANCE_SLOW_PAUSE_THEN_RANDOM_STEP), MultiBallScene::HandlerForGroup2(HANDLER_ADVANCE_SLOW_RIGHT_THEN_BRAKE),
+    MultiBallScene::HandlerForGroup4(HANDLER_ADVANCE_SLOW_LEFT_THEN_BRAKE), MultiBallScene::HandlerForGroup3(HANDLER_ADVANCE_SLOW_BRAKE)};
 
-inline const MultiBallSceneFn &MultiBallScene::GetAdvanceSlowLeftThenBrakeFunc() {
-    return &MultiBallScene::AdvanceSlowLeftThenBrake;
+inline const MultiBallSceneFn &MultiBallScene::HandlerForGroup4(s32 use) {
+    return use == HANDLER_ADVANCE_VERTICAL_TO_TARGET ? &MultiBallScene::AdvanceVerticalToTarget
+           : use == HANDLER_ADVANCE_SLOW_LEFT_THEN_BRAKE ? &MultiBallScene::AdvanceSlowLeftThenBrake
+           : &MultiBallScene::AdvanceVerticalToRandomTarget;
 }
 
-inline const MultiBallSceneFn &MultiBallScene::GetAdvanceVerticalToRandomTargetFunc() {
-    return &MultiBallScene::AdvanceVerticalToRandomTarget;
-}
-
-inline const MultiBallSceneFn &MultiBallScene::GetAdvanceVerticalToTargetFunc() {
-    return &MultiBallScene::AdvanceVerticalToTarget;
-}
-
-MultiBallSceneFn gMultiDrifterVerticalAdvanceFuncs[3] = {MultiBallScene::GetAdvanceVerticalToRandomTargetFunc(),
-                                                         MultiBallScene::GetAdvanceVerticalToTargetFunc(),
-                                                         MultiBallScene::GetAdvanceVerticalRemainingThenLowerFunc()};
+MultiBallSceneFn gMultiDrifterVerticalAdvanceFuncs[3] = {MultiBallScene::HandlerForGroup4(HANDLER_ADVANCE_VERTICAL_TO_RANDOM_TARGET),
+                                                         MultiBallScene::HandlerForGroup4(HANDLER_ADVANCE_VERTICAL_TO_TARGET),
+                                                         MultiBallScene::HandlerForGroup1(HANDLER_ADVANCE_VERTICAL_REMAINING_THEN_LOWER)};
 
 void MultiBallScene::AdvanceSlowAndVerticalSteps(s32 drifterIndex) {
     (this->*gMultiDrifterSlowStepAdvanceFuncs[mDrifters[drifterIndex].mHorizontalStep])(drifterIndex);

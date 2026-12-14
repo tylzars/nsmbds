@@ -28,6 +28,39 @@
 #include "code_02067258.h"
 #include "fixed12.h"
 
+enum {
+    HANDLER_ADVANCE_UNTIL_GRABBED_THEN_ENTER_DRAG,
+    HANDLER_ADVANCE_TIMER_THEN_FLY_TO_CENTER,
+    HANDLER_ADVANCE_DROP_CAUGHT_SHOTS,
+    HANDLER_ADVANCE_RUN_RIGHT,
+    HANDLER_ADVANCE_STAND_OR_END_POSE_IMAGES,
+    HANDLER_ADVANCE_RUN_LEFT,
+    HANDLER_ADVANCE_FLIGHT_THEN_ENTER_FALL,
+    HANDLER_ENTER_RANDOM_END_MOVE,
+};
+
+enum {
+    HANDLER_ADVANCE_RECTANGLE_CYCLE,
+    HANDLER_ADVANCE_SIDE_TO_SIDE_UNTIL_AT_SAVED_X,
+    HANDLER_ADVANCE_SWEEP_BETWEEN_LIMITS,
+    HANDLER_ADVANCE_ZIGZAG_SWEEP,
+    HANDLER_ADVANCE_SWEEP_AND_MOVE_TO_ROW,
+    HANDLER_ADVANCE_FALL_THEN_ENTER_SIDE_TO_SIDE,
+    HANDLER_ADVANCE_DRAG_THEN_LAUNCH_ON_RELEASE,
+    HANDLER_ADVANCE_TIMER_THEN_RESUME_MOVE,
+    HANDLER_SHOW_AND_ENTER_STAND,
+    HANDLER_ADVANCE_GROUND_MOVE_THEN_ENTER_REMOVE,
+    HANDLER_ADVANCE_LANDED_THEN_ENTER_GROUND_MOVE,
+    HANDLER_ADVANCE_TIMER_THEN_RISE_TO_SAVED_Y,
+    HANDLER_ADVANCE_DESCENT_THEN_ENTER_LAYOUT_MOVE,
+};
+
+enum {
+    HANDLER_ADVANCE_FALL_AND_ADD_VALUE,
+    HANDLER_ADVANCE_TIMER_THEN_FLY_UP_AND_OUT,
+    HANDLER_REMOVE_SHOT,
+};
+
 static inline s32 GetTouchRecordXForThrownShot(s32 k) {
     return gTouchRecords[k].mX;
 }
@@ -2150,97 +2183,40 @@ void CatcherScene::DrawRunners() {
     }
 }
 
-inline CatcherSceneFn CatcherScene::AdvanceUntilGrabbedThenEnterDragFunc() {
-    return &CatcherScene::AdvanceUntilGrabbedThenEnterDrag;
+inline CatcherSceneFn CatcherScene::HandlerForGroup1(s32 use) {
+    return use == HANDLER_ENTER_RANDOM_END_MOVE ? &CatcherScene::EnterRandomEndMove
+           : use == HANDLER_ADVANCE_FLIGHT_THEN_ENTER_FALL ? &CatcherScene::AdvanceFlightThenEnterFall
+           : use == HANDLER_ADVANCE_RUN_LEFT ? &CatcherScene::AdvanceRunLeft
+           : use == HANDLER_ADVANCE_STAND_OR_END_POSE_IMAGES ? &CatcherScene::AdvanceStandOrEndPoseImages
+           : use == HANDLER_ADVANCE_RUN_RIGHT ? &CatcherScene::AdvanceRunRight
+           : use == HANDLER_ADVANCE_DROP_CAUGHT_SHOTS ? &CatcherScene::AdvanceDropCaughtShots
+           : use == HANDLER_ADVANCE_UNTIL_GRABBED_THEN_ENTER_DRAG ? &CatcherScene::AdvanceUntilGrabbedThenEnterDrag
+           : &CatcherScene::AdvanceTimerThenFlyToCenter;
 }
 
-inline CatcherSceneFn CatcherScene::AdvanceTimerThenFlyToCenterFunc() {
-    return &CatcherScene::AdvanceTimerThenFlyToCenter;
-}
-
-inline CatcherSceneFn CatcherScene::AdvanceDropCaughtShotsFunc() {
-    return &CatcherScene::AdvanceDropCaughtShots;
-}
-
-inline CatcherSceneFn CatcherScene::AdvanceRunRightFunc() {
-    return &CatcherScene::AdvanceRunRight;
-}
-
-inline CatcherSceneFn CatcherScene::AdvanceStandOrEndPoseImagesFunc() {
-    return &CatcherScene::AdvanceStandOrEndPoseImages;
-}
-
-inline CatcherSceneFn CatcherScene::AdvanceRunLeftFunc() {
-    return &CatcherScene::AdvanceRunLeft;
-}
-
-inline CatcherSceneFn CatcherScene::AdvanceFlightThenEnterFallFunc() {
-    return &CatcherScene::AdvanceFlightThenEnterFall;
-}
-
-inline CatcherSceneFn CatcherScene::EnterRandomEndMoveFunc() {
-    return &CatcherScene::EnterRandomEndMove;
-}
-
-CatcherSceneFn gThrownShotStateAdvanceFuncs[8] = {CatcherScene::AdvanceUntilGrabbedThenEnterDragFunc(),
-                                                  CatcherScene::AdvanceDragThenLaunchOnReleaseFunc(),
-                                                  CatcherScene::AdvanceFlightThenEnterFallFunc(),
+CatcherSceneFn gThrownShotStateAdvanceFuncs[8] = {CatcherScene::HandlerForGroup1(HANDLER_ADVANCE_UNTIL_GRABBED_THEN_ENTER_DRAG),
+                                                  CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_DRAG_THEN_LAUNCH_ON_RELEASE),
+                                                  CatcherScene::HandlerForGroup1(HANDLER_ADVANCE_FLIGHT_THEN_ENTER_FALL),
                                                   CatcherScene::AdvanceFallUntilGroundFunc(),
-                                                  CatcherScene::AdvanceLandedThenEnterGroundMoveFunc(),
-                                                  CatcherScene::AdvanceGroundMoveThenEnterRemoveFunc(),
-                                                  CatcherScene::RemoveShotFunc(),
-                                                  CatcherScene::AdvanceFallAndAddValueFunc()};
+                                                  CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_LANDED_THEN_ENTER_GROUND_MOVE),
+                                                  CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_GROUND_MOVE_THEN_ENTER_REMOVE),
+                                                  CatcherScene::HandlerForGroup3(HANDLER_REMOVE_SHOT),
+                                                  CatcherScene::HandlerForGroup3(HANDLER_ADVANCE_FALL_AND_ADD_VALUE)};
 
-inline CatcherSceneFn CatcherScene::AdvanceRectangleCycleFunc() {
-    return &CatcherScene::AdvanceRectangleCycle;
-}
-
-inline CatcherSceneFn CatcherScene::AdvanceSideToSideUntilAtSavedXFunc() {
-    return &CatcherScene::AdvanceSideToSideUntilAtSavedX;
-}
-
-inline CatcherSceneFn CatcherScene::AdvanceSweepBetweenLimitsFunc() {
-    return &CatcherScene::AdvanceSweepBetweenLimits;
-}
-
-inline CatcherSceneFn CatcherScene::AdvanceZigzagSweepFunc() {
-    return &CatcherScene::AdvanceZigzagSweep;
-}
-
-inline CatcherSceneFn CatcherScene::AdvanceSweepAndMoveToRowFunc() {
-    return &CatcherScene::AdvanceSweepAndMoveToRow;
-}
-
-inline CatcherSceneFn CatcherScene::AdvanceFallThenEnterSideToSideFunc() {
-    return &CatcherScene::AdvanceFallThenEnterSideToSide;
-}
-
-inline CatcherSceneFn CatcherScene::AdvanceDragThenLaunchOnReleaseFunc() {
-    return &CatcherScene::AdvanceDragThenLaunchOnRelease;
-}
-
-inline CatcherSceneFn CatcherScene::AdvanceTimerThenResumeMoveFunc() {
-    return &CatcherScene::AdvanceTimerThenResumeMove;
-}
-
-inline CatcherSceneFn CatcherScene::ShowAndEnterStandFunc() {
-    return &CatcherScene::ShowAndEnterStand;
-}
-
-inline CatcherSceneFn CatcherScene::AdvanceGroundMoveThenEnterRemoveFunc() {
-    return &CatcherScene::AdvanceGroundMoveThenEnterRemove;
-}
-
-inline CatcherSceneFn CatcherScene::AdvanceLandedThenEnterGroundMoveFunc() {
-    return &CatcherScene::AdvanceLandedThenEnterGroundMove;
-}
-
-inline CatcherSceneFn CatcherScene::AdvanceTimerThenRiseToSavedYFunc() {
-    return &CatcherScene::AdvanceTimerThenRiseToSavedY;
-}
-
-inline CatcherSceneFn CatcherScene::AdvanceDescentThenEnterLayoutMoveFunc() {
-    return &CatcherScene::AdvanceDescentThenEnterLayoutMove;
+inline CatcherSceneFn CatcherScene::HandlerForGroup2(s32 use) {
+    return use == HANDLER_ADVANCE_DESCENT_THEN_ENTER_LAYOUT_MOVE ? &CatcherScene::AdvanceDescentThenEnterLayoutMove
+           : use == HANDLER_ADVANCE_TIMER_THEN_RISE_TO_SAVED_Y ? &CatcherScene::AdvanceTimerThenRiseToSavedY
+           : use == HANDLER_ADVANCE_LANDED_THEN_ENTER_GROUND_MOVE ? &CatcherScene::AdvanceLandedThenEnterGroundMove
+           : use == HANDLER_ADVANCE_GROUND_MOVE_THEN_ENTER_REMOVE ? &CatcherScene::AdvanceGroundMoveThenEnterRemove
+           : use == HANDLER_SHOW_AND_ENTER_STAND ? &CatcherScene::ShowAndEnterStand
+           : use == HANDLER_ADVANCE_TIMER_THEN_RESUME_MOVE ? &CatcherScene::AdvanceTimerThenResumeMove
+           : use == HANDLER_ADVANCE_DRAG_THEN_LAUNCH_ON_RELEASE ? &CatcherScene::AdvanceDragThenLaunchOnRelease
+           : use == HANDLER_ADVANCE_FALL_THEN_ENTER_SIDE_TO_SIDE ? &CatcherScene::AdvanceFallThenEnterSideToSide
+           : use == HANDLER_ADVANCE_SWEEP_AND_MOVE_TO_ROW ? &CatcherScene::AdvanceSweepAndMoveToRow
+           : use == HANDLER_ADVANCE_ZIGZAG_SWEEP ? &CatcherScene::AdvanceZigzagSweep
+           : use == HANDLER_ADVANCE_SWEEP_BETWEEN_LIMITS ? &CatcherScene::AdvanceSweepBetweenLimits
+           : use == HANDLER_ADVANCE_RECTANGLE_CYCLE ? &CatcherScene::AdvanceRectangleCycle
+           : &CatcherScene::AdvanceSideToSideUntilAtSavedX;
 }
 
 inline CatcherSceneFn CatcherScene::AdvanceOrbitFunc() {
@@ -2252,32 +2228,26 @@ inline CatcherSceneFn CatcherScene::AdvanceLowerThenEnterRiseFunc() {
 }
 
 CatcherSceneFn gCatcherStateAdvanceFuncs[15] = {CatcherScene::AdvanceTimerThenEnterFromSideFunc(),
-                                                CatcherScene::AdvanceDescentThenEnterLayoutMoveFunc(),
-                                                CatcherScene::AdvanceSweepBetweenLimitsFunc(),
-                                                CatcherScene::AdvanceRectangleCycleFunc(),
+                                                CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_DESCENT_THEN_ENTER_LAYOUT_MOVE),
+                                                CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_SWEEP_BETWEEN_LIMITS),
+                                                CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_RECTANGLE_CYCLE),
                                                 CatcherScene::AdvanceOrbitFunc(),
-                                                CatcherScene::AdvanceZigzagSweepFunc(),
-                                                CatcherScene::AdvanceSweepAndMoveToRowFunc(),
-                                                CatcherScene::AdvanceTimerThenResumeMoveFunc(),
+                                                CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_ZIGZAG_SWEEP),
+                                                CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_SWEEP_AND_MOVE_TO_ROW),
+                                                CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_TIMER_THEN_RESUME_MOVE),
                                                 CatcherScene::AdvanceLowerThenEnterRiseFunc(),
-                                                CatcherScene::AdvanceFallThenEnterSideToSideFunc(),
-                                                CatcherScene::AdvanceSideToSideUntilAtSavedXFunc(),
-                                                CatcherScene::AdvanceTimerThenRiseToSavedYFunc(),
-                                                CatcherScene::AdvanceTimerThenFlyToCenterFunc(),
-                                                CatcherScene::AdvanceDropCaughtShotsFunc(),
-                                                CatcherScene::AdvanceTimerThenFlyUpAndOutFunc()};
+                                                CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_FALL_THEN_ENTER_SIDE_TO_SIDE),
+                                                CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_SIDE_TO_SIDE_UNTIL_AT_SAVED_X),
+                                                CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_TIMER_THEN_RISE_TO_SAVED_Y),
+                                                CatcherScene::HandlerForGroup1(HANDLER_ADVANCE_TIMER_THEN_FLY_TO_CENTER),
+                                                CatcherScene::HandlerForGroup1(HANDLER_ADVANCE_DROP_CAUGHT_SHOTS),
+                                                CatcherScene::HandlerForGroup3(HANDLER_ADVANCE_TIMER_THEN_FLY_UP_AND_OUT)};
 
 const u16 *gRunnerStandImages[2] = {gRunnerStandImages0, gRunnerStandImages1};
-inline CatcherSceneFn CatcherScene::AdvanceFallAndAddValueFunc() {
-    return &CatcherScene::AdvanceFallAndAddValue;
-}
-
-inline CatcherSceneFn CatcherScene::AdvanceTimerThenFlyUpAndOutFunc() {
-    return &CatcherScene::AdvanceTimerThenFlyUpAndOut;
-}
-
-inline CatcherSceneFn CatcherScene::RemoveShotFunc() {
-    return &CatcherScene::RemoveShot;
+inline CatcherSceneFn CatcherScene::HandlerForGroup3(s32 use) {
+    return use == HANDLER_REMOVE_SHOT ? &CatcherScene::RemoveShot
+           : use == HANDLER_ADVANCE_FALL_AND_ADD_VALUE ? &CatcherScene::AdvanceFallAndAddValue
+           : &CatcherScene::AdvanceTimerThenFlyUpAndOut;
 }
 
 inline CatcherSceneFn CatcherScene::AdvanceFallUntilGroundFunc() {
@@ -2285,5 +2255,5 @@ inline CatcherSceneFn CatcherScene::AdvanceFallUntilGroundFunc() {
 }
 
 CatcherSceneFn gRunnerStateAdvanceFuncs[5] = {
-    CatcherScene::ShowAndEnterStandFunc(), CatcherScene::AdvanceStandOrEndPoseImagesFunc(),
-    CatcherScene::AdvanceRunLeftFunc(), CatcherScene::AdvanceRunRightFunc(), CatcherScene::EnterRandomEndMoveFunc()};
+    CatcherScene::HandlerForGroup2(HANDLER_SHOW_AND_ENTER_STAND), CatcherScene::HandlerForGroup1(HANDLER_ADVANCE_STAND_OR_END_POSE_IMAGES),
+    CatcherScene::HandlerForGroup1(HANDLER_ADVANCE_RUN_LEFT), CatcherScene::HandlerForGroup1(HANDLER_ADVANCE_RUN_RIGHT), CatcherScene::HandlerForGroup1(HANDLER_ENTER_RANDOM_END_MOVE)};

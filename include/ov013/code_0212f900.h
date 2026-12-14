@@ -195,8 +195,7 @@ public:
     static KoopaNewVoidNoArgFn HandlerForGroup10(s32 use);
     static KoopaNewVoidNoArgFn HandlerForGroup11(s32 use);
     static KoopaNewCurrentFn HandlerForGroup12(s32 use);
-    static KoopaNewCurrentFn GetAdvanceUntilFlagFunc();
-    static KoopaNewCurrentFn GetAdvanceRotateAndAccelerateInAdvanceRecoilAfterDamageFunc();
+    static KoopaNewCurrentFn HandlerFor(s32 use);
     static KoopaNewVoidNoArgFn HandlerForGroup13(s32 use);
     static KoopaNewCurrentFn HandlerForGroup14(s32 use);
     static KoopaNewCurrentFn HandlerForGroup15(s32 use);

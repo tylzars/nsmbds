@@ -106,15 +106,11 @@ public:
     void AdvanceCurrentFuncOrDefault();
     void SetCurrentFuncOnly(ThunderJugemFn *newFuncEntry);
     BOOL SetCurrentFunc(ThunderJugemFn *newFuncEntry);
-    static ThunderJugemFn AdvanceCircleAndSwoopFunc();
-    static ThunderJugemFn AdvanceIntroLightningFunc();
+    static ThunderJugemFn HandlerForGroup1(s32 use);
     static ThunderJugemFn AdvanceCreateAndThrowFunc();
-    static ThunderJugemFn AdvanceIntroGrowFunc();
-    static ThunderJugemFn AdvanceFlipFacingFunc();
+    static ThunderJugemFn HandlerForGroup2(s32 use);
     static ThunderJugemFn AdvanceFlyThenThrowFunc();
-    static ThunderJugemFn AdvanceFlyAndCreateLightningFunc();
-    static ThunderJugemFn AdvanceHurtAfterStompFunc();
-    static ThunderJugemFn AdvanceKnockBackSpinFunc();
+    static ThunderJugemFn HandlerForGroup3(s32 use);
     static ThunderJugemFn AdvanceDefeatFunc();
     static ThunderJugemFn AdvanceSquashFunc();
     static ThunderJugemFn AdvanceIntroEndFunc();

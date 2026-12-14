@@ -21,6 +21,16 @@
 #include "code_0206320c.h"
 #include "code_02067258.h"
 
+enum {
+    HANDLER_ENTER_SHOW_CELLS_STATE,
+    HANDLER_ADVANCE_SOLVED_BLINK_STATE,
+};
+
+enum {
+    HANDLER_ADVANCE_ROUND_END_STATE,
+    HANDLER_ADVANCE_SCROLL_THEN_SHOW_RANK,
+};
+
 static inline void StartFirstFreeSlotAtPosCopy(LivePool *livePool, PlaneVector *startPos, s16 playerIndex) {
     PlaneVector startPosCopy = *startPos;
     livePool->StartFirstFreeSlotAtPos(&startPosCopy, playerIndex);
@@ -502,16 +512,16 @@ void *gMultiCellEntries[6] = {gCellZeroEntries.mStillEntries,      gCellZeroEntr
                               gCellZeroEntries.mThirdFrameEntries, gCellOneEntries.mStillEntries,
                               gCellOneEntries.mSecondFrameEntries, gCellOneEntries.mThirdFrameEntries};
 
-MultiGridSceneVoidNoArgFn gMultiGridStateAdvanceFuncs[10] = {MultiGridScene::EnterShowCellsStateFunc(),
+MultiGridSceneVoidNoArgFn gMultiGridStateAdvanceFuncs[10] = {MultiGridScene::HandlerForGroup1(HANDLER_ENTER_SHOW_CELLS_STATE),
                                                              MultiGridScene::AdvanceShowCellsStateFunc(),
                                                              MultiGridScene::AdvanceTouchStateFunc(),
                                                              MultiGridScene::AdvanceMismatchThenEnterUndoStateFunc(),
                                                              MultiGridScene::AdvanceUndoStateFunc(),
-                                                             MultiGridScene::AdvanceRoundEndStateFunc(),
+                                                             MultiGridScene::HandlerForGroup2(HANDLER_ADVANCE_ROUND_END_STATE),
                                                              MultiGridScene::AdvanceHintStateFunc(),
-                                                             MultiGridScene::AdvanceSolvedBlinkStateFunc(),
+                                                             MultiGridScene::HandlerForGroup1(HANDLER_ADVANCE_SOLVED_BLINK_STATE),
                                                              MultiGridScene::AdvanceSyncThenMessageOrScrollFunc(),
-                                                             MultiGridScene::AdvanceScrollThenShowRankFunc()};
+                                                             MultiGridScene::HandlerForGroup2(HANDLER_ADVANCE_SCROLL_THEN_SHOW_RANK)};
 
 MultiGridSceneIndexFn gMultiGridCellStateAdvanceFuncs[4] = {
     MultiGridScene::AdvanceCellNoneStateFunc(), MultiGridScene::AdvanceCellFlipFunc(),
@@ -1537,24 +1547,18 @@ SinkingToken::~SinkingToken() {}
 
 RisingToken::~RisingToken() {}
 
-inline MultiGridSceneVoidNoArgFn MultiGridScene::EnterShowCellsStateFunc() {
-    return &MultiGridScene::EnterShowCellsState;
-}
-
-inline MultiGridSceneVoidNoArgFn MultiGridScene::AdvanceSolvedBlinkStateFunc() {
-    return &MultiGridScene::AdvanceSolvedBlinkState;
+inline MultiGridSceneVoidNoArgFn MultiGridScene::HandlerForGroup1(s32 use) {
+    return use == HANDLER_ENTER_SHOW_CELLS_STATE ? &MultiGridScene::EnterShowCellsState
+           : &MultiGridScene::AdvanceSolvedBlinkState;
 }
 
 inline MultiGridSceneIndexFn MultiGridScene::AdvanceCellBlinkFunc() {
     return &MultiGridScene::AdvanceCellBlink;
 }
 
-inline MultiGridSceneVoidNoArgFn MultiGridScene::AdvanceRoundEndStateFunc() {
-    return &MultiGridScene::AdvanceRoundEndState;
-}
-
-inline MultiGridSceneVoidNoArgFn MultiGridScene::AdvanceScrollThenShowRankFunc() {
-    return &MultiGridScene::AdvanceScrollThenShowRank;
+inline MultiGridSceneVoidNoArgFn MultiGridScene::HandlerForGroup2(s32 use) {
+    return use == HANDLER_ADVANCE_ROUND_END_STATE ? &MultiGridScene::AdvanceRoundEndState
+           : &MultiGridScene::AdvanceScrollThenShowRank;
 }
 
 inline MultiGridSceneIndexFn MultiGridScene::AdvanceLargeOffsetStepFunc() {

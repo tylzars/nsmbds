@@ -28,6 +28,34 @@
 #include "code_0206320c.h"
 #include "code_02067258.h"
 
+enum {
+    HANDLER_ADVANCE_FALLER_ACCELERATING_FALL,
+    HANDLER_ADVANCE_SCROLL_UNTIL_TOP,
+    HANDLER_ADVANCE_SHOT_UNTIL_GRABBED,
+    HANDLER_ADVANCE_FLYER_DESCEND_AND_SWEEP,
+    HANDLER_ADVANCE_FLYER_TIMER_THEN_SWEEP,
+    HANDLER_ADVANCE_FLYER_SWEEP,
+    HANDLER_ADVANCE_SCROLL_DOWN_THEN_RESTART,
+    HANDLER_ADVANCE_FLYER_TIMER_THEN_ENTER,
+    HANDLER_ADVANCE_MOVER_CYCLE_THEN_RESTART,
+    HANDLER_ADVANCE_SHOT_ALONG_ANGLE_THEN_CLEAR,
+    HANDLER_ADVANCE_MOVER_LEFT_THEN_RIGHT,
+    HANDLER_ADVANCE_FALLER_STRAIGHT_FALL,
+    HANDLER_ADVANCE_SCROLL_UNTIL_X_LIMIT,
+    HANDLER_CLEAR_SHOT_ACTIVE_AND_SHOWN,
+    HANDLER_ADVANCE_FLYER_UNTIL_OFFSCREEN,
+    HANDLER_ADVANCE_FALLER_TIMER_THEN_START_FALL,
+    HANDLER_ADVANCE_SHOT_FLIGHT,
+    HANDLER_ADVANCE_FALLER_SIDEWAYS_FALL,
+    HANDLER_ADVANCE_FALLER_SPINNING_AWAY,
+    HANDLER_ADVANCE_FALLER_TIMER_THEN_BURST,
+    HANDLER_START_MOVER_IN_RANDOM_DIRECTION,
+    HANDLER_ADVANCE_SHOT_DRAG_THEN_LAUNCH,
+    HANDLER_ADVANCE_MOVER_RIGHT_THEN_LEFT,
+    HANDLER_ADVANCE_SCROLL_TIMER_THEN_START,
+    HANDLER_ADVANCE_FALLER_ANGLE_TOWARD_MOVE_ANGLE,
+};
+
 static inline s32 GetTouchRecordXForShot(s32 recordIndex) {
     return gTouchRecords[recordIndex].mX;
 }
@@ -57,104 +85,32 @@ Process *CreateShotScene(void) {
     return new ShotScene();
 }
 
-inline ShotSceneFn ShotScene::AdvanceFallerAcceleratingFallFunc() {
-    return &ShotScene::AdvanceFallerAcceleratingFall;
-}
-
-inline ShotSceneFn ShotScene::AdvanceScrollUntilTopFunc() {
-    return &ShotScene::AdvanceScrollUntilTop;
-}
-
-inline ShotSceneFn ShotScene::AdvanceShotUntilGrabbedFunc() {
-    return &ShotScene::AdvanceShotUntilGrabbed;
-}
-
-inline ShotSceneFn ShotScene::AdvanceFlyerDescendAndSweepFunc() {
-    return &ShotScene::AdvanceFlyerDescendAndSweep;
-}
-
-inline ShotSceneFn ShotScene::AdvanceFlyerTimerThenSweepFunc() {
-    return &ShotScene::AdvanceFlyerTimerThenSweep;
-}
-
-inline ShotSceneFn ShotScene::AdvanceFlyerSweepFunc() {
-    return &ShotScene::AdvanceFlyerSweep;
-}
-
-inline ShotSceneFn ShotScene::AdvanceScrollDownThenRestartFunc() {
-    return &ShotScene::AdvanceScrollDownThenRestart;
-}
-
-inline ShotSceneFn ShotScene::AdvanceFlyerTimerThenEnterFunc() {
-    return &ShotScene::AdvanceFlyerTimerThenEnter;
-}
-
-inline ShotSceneFn ShotScene::AdvanceMoverCycleThenRestartFunc() {
-    return &ShotScene::AdvanceMoverCycleThenRestart;
-}
-
-inline ShotSceneFn ShotScene::AdvanceShotAlongAngleThenClearFunc() {
-    return &ShotScene::AdvanceShotAlongAngleThenClear;
-}
-
-inline ShotSceneFn ShotScene::AdvanceMoverLeftThenRightFunc() {
-    return &ShotScene::AdvanceMoverLeftThenRight;
-}
-
-inline ShotSceneFn ShotScene::AdvanceFallerStraightFallFunc() {
-    return &ShotScene::AdvanceFallerStraightFall;
-}
-
-inline ShotSceneFn ShotScene::AdvanceScrollUntilXLimitFunc() {
-    return &ShotScene::AdvanceScrollUntilXLimit;
-}
-
-inline ShotSceneFn ShotScene::ClearShotActiveAndShownFunc() {
-    return &ShotScene::ClearShotActiveAndShown;
-}
-
-inline ShotSceneFn ShotScene::AdvanceFlyerUntilOffscreenFunc() {
-    return &ShotScene::AdvanceFlyerUntilOffscreen;
-}
-
-inline ShotSceneFn ShotScene::AdvanceFallerTimerThenStartFallFunc() {
-    return &ShotScene::AdvanceFallerTimerThenStartFall;
-}
-
-inline ShotSceneFn ShotScene::AdvanceShotFlightFunc() {
-    return &ShotScene::AdvanceShotFlight;
-}
-
-inline ShotSceneFn ShotScene::AdvanceFallerSidewaysFallFunc() {
-    return &ShotScene::AdvanceFallerSidewaysFall;
-}
-
-inline ShotSceneFn ShotScene::AdvanceFallerSpinningAwayFunc() {
-    return &ShotScene::AdvanceFallerSpinningAway;
-}
-
-inline ShotSceneFn ShotScene::AdvanceFallerTimerThenBurstFunc() {
-    return &ShotScene::AdvanceFallerTimerThenBurst;
-}
-
-inline ShotSceneFn ShotScene::StartMoverInRandomDirectionFunc() {
-    return &ShotScene::StartMoverInRandomDirection;
-}
-
-inline ShotSceneFn ShotScene::AdvanceShotDragThenLaunchFunc() {
-    return &ShotScene::AdvanceShotDragThenLaunch;
-}
-
-inline ShotSceneFn ShotScene::AdvanceMoverRightThenLeftFunc() {
-    return &ShotScene::AdvanceMoverRightThenLeft;
-}
-
-inline ShotSceneFn ShotScene::AdvanceScrollTimerThenStartFunc() {
-    return &ShotScene::AdvanceScrollTimerThenStart;
-}
-
-inline ShotSceneFn ShotScene::AdvanceFallerAngleTowardMoveAngleFunc() {
-    return &ShotScene::AdvanceFallerAngleTowardMoveAngle;
+inline ShotSceneFn ShotScene::HandlerFor(s32 use) {
+    return use == HANDLER_ADVANCE_FALLER_ANGLE_TOWARD_MOVE_ANGLE ? &ShotScene::AdvanceFallerAngleTowardMoveAngle
+           : use == HANDLER_ADVANCE_SCROLL_TIMER_THEN_START ? &ShotScene::AdvanceScrollTimerThenStart
+           : use == HANDLER_ADVANCE_MOVER_RIGHT_THEN_LEFT ? &ShotScene::AdvanceMoverRightThenLeft
+           : use == HANDLER_ADVANCE_SHOT_DRAG_THEN_LAUNCH ? &ShotScene::AdvanceShotDragThenLaunch
+           : use == HANDLER_START_MOVER_IN_RANDOM_DIRECTION ? &ShotScene::StartMoverInRandomDirection
+           : use == HANDLER_ADVANCE_FALLER_TIMER_THEN_BURST ? &ShotScene::AdvanceFallerTimerThenBurst
+           : use == HANDLER_ADVANCE_FALLER_SPINNING_AWAY ? &ShotScene::AdvanceFallerSpinningAway
+           : use == HANDLER_ADVANCE_FALLER_SIDEWAYS_FALL ? &ShotScene::AdvanceFallerSidewaysFall
+           : use == HANDLER_ADVANCE_SHOT_FLIGHT ? &ShotScene::AdvanceShotFlight
+           : use == HANDLER_ADVANCE_FALLER_TIMER_THEN_START_FALL ? &ShotScene::AdvanceFallerTimerThenStartFall
+           : use == HANDLER_ADVANCE_FLYER_UNTIL_OFFSCREEN ? &ShotScene::AdvanceFlyerUntilOffscreen
+           : use == HANDLER_CLEAR_SHOT_ACTIVE_AND_SHOWN ? &ShotScene::ClearShotActiveAndShown
+           : use == HANDLER_ADVANCE_SCROLL_UNTIL_X_LIMIT ? &ShotScene::AdvanceScrollUntilXLimit
+           : use == HANDLER_ADVANCE_FALLER_STRAIGHT_FALL ? &ShotScene::AdvanceFallerStraightFall
+           : use == HANDLER_ADVANCE_MOVER_LEFT_THEN_RIGHT ? &ShotScene::AdvanceMoverLeftThenRight
+           : use == HANDLER_ADVANCE_SHOT_ALONG_ANGLE_THEN_CLEAR ? &ShotScene::AdvanceShotAlongAngleThenClear
+           : use == HANDLER_ADVANCE_MOVER_CYCLE_THEN_RESTART ? &ShotScene::AdvanceMoverCycleThenRestart
+           : use == HANDLER_ADVANCE_FLYER_TIMER_THEN_ENTER ? &ShotScene::AdvanceFlyerTimerThenEnter
+           : use == HANDLER_ADVANCE_SCROLL_DOWN_THEN_RESTART ? &ShotScene::AdvanceScrollDownThenRestart
+           : use == HANDLER_ADVANCE_FLYER_SWEEP ? &ShotScene::AdvanceFlyerSweep
+           : use == HANDLER_ADVANCE_FLYER_TIMER_THEN_SWEEP ? &ShotScene::AdvanceFlyerTimerThenSweep
+           : use == HANDLER_ADVANCE_FLYER_DESCEND_AND_SWEEP ? &ShotScene::AdvanceFlyerDescendAndSweep
+           : use == HANDLER_ADVANCE_SHOT_UNTIL_GRABBED ? &ShotScene::AdvanceShotUntilGrabbed
+           : use == HANDLER_ADVANCE_FALLER_ACCELERATING_FALL ? &ShotScene::AdvanceFallerAcceleratingFall
+           : &ShotScene::AdvanceScrollUntilTop;
 }
 
 const u8 gMoverCycleFrameCounts[8] = {0x4, 0x2, 0x3, 0x2, 0x4, 0x2, 0x3, 0x2};
@@ -2061,26 +2017,26 @@ void ShotScene::DrawRockers() {
     }
 }
 
-ShotSceneFn gShotStateAdvanceFuncs[5] = {ShotScene::AdvanceShotUntilGrabbedFunc(),
-                                         ShotScene::AdvanceShotDragThenLaunchFunc(), ShotScene::AdvanceShotFlightFunc(),
-                                         ShotScene::AdvanceShotAlongAngleThenClearFunc(),
-                                         ShotScene::ClearShotActiveAndShownFunc()};
+ShotSceneFn gShotStateAdvanceFuncs[5] = {ShotScene::HandlerFor(HANDLER_ADVANCE_SHOT_UNTIL_GRABBED),
+                                         ShotScene::HandlerFor(HANDLER_ADVANCE_SHOT_DRAG_THEN_LAUNCH), ShotScene::HandlerFor(HANDLER_ADVANCE_SHOT_FLIGHT),
+                                         ShotScene::HandlerFor(HANDLER_ADVANCE_SHOT_ALONG_ANGLE_THEN_CLEAR),
+                                         ShotScene::HandlerFor(HANDLER_CLEAR_SHOT_ACTIVE_AND_SHOWN)};
 
 ShotSceneFn gFallerStateAdvanceFuncs[7] = {
-    ShotScene::AdvanceFallerTimerThenStartFallFunc(),   ShotScene::AdvanceFallerStraightFallFunc(),
-    ShotScene::AdvanceFallerSidewaysFallFunc(),         ShotScene::AdvanceFallerAcceleratingFallFunc(),
-    ShotScene::AdvanceFallerAngleTowardMoveAngleFunc(), ShotScene::AdvanceFallerSpinningAwayFunc(),
-    ShotScene::AdvanceFallerTimerThenBurstFunc()};
+    ShotScene::HandlerFor(HANDLER_ADVANCE_FALLER_TIMER_THEN_START_FALL),   ShotScene::HandlerFor(HANDLER_ADVANCE_FALLER_STRAIGHT_FALL),
+    ShotScene::HandlerFor(HANDLER_ADVANCE_FALLER_SIDEWAYS_FALL),         ShotScene::HandlerFor(HANDLER_ADVANCE_FALLER_ACCELERATING_FALL),
+    ShotScene::HandlerFor(HANDLER_ADVANCE_FALLER_ANGLE_TOWARD_MOVE_ANGLE), ShotScene::HandlerFor(HANDLER_ADVANCE_FALLER_SPINNING_AWAY),
+    ShotScene::HandlerFor(HANDLER_ADVANCE_FALLER_TIMER_THEN_BURST)};
 
 ShotSceneFn gMoverStateAdvanceFuncs[4] = {
-    ShotScene::StartMoverInRandomDirectionFunc(), ShotScene::AdvanceMoverLeftThenRightFunc(),
-    ShotScene::AdvanceMoverRightThenLeftFunc(), ShotScene::AdvanceMoverCycleThenRestartFunc()};
+    ShotScene::HandlerFor(HANDLER_START_MOVER_IN_RANDOM_DIRECTION), ShotScene::HandlerFor(HANDLER_ADVANCE_MOVER_LEFT_THEN_RIGHT),
+    ShotScene::HandlerFor(HANDLER_ADVANCE_MOVER_RIGHT_THEN_LEFT), ShotScene::HandlerFor(HANDLER_ADVANCE_MOVER_CYCLE_THEN_RESTART)};
 
 ShotSceneFn gFlyerStateAdvanceFuncs[5] = {
-    ShotScene::AdvanceFlyerTimerThenEnterFunc(), ShotScene::AdvanceFlyerDescendAndSweepFunc(),
-    ShotScene::AdvanceFlyerSweepFunc(), ShotScene::AdvanceFlyerTimerThenSweepFunc(),
-    ShotScene::AdvanceFlyerUntilOffscreenFunc()};
+    ShotScene::HandlerFor(HANDLER_ADVANCE_FLYER_TIMER_THEN_ENTER), ShotScene::HandlerFor(HANDLER_ADVANCE_FLYER_DESCEND_AND_SWEEP),
+    ShotScene::HandlerFor(HANDLER_ADVANCE_FLYER_SWEEP), ShotScene::HandlerFor(HANDLER_ADVANCE_FLYER_TIMER_THEN_SWEEP),
+    ShotScene::HandlerFor(HANDLER_ADVANCE_FLYER_UNTIL_OFFSCREEN)};
 
 ShotSceneFn gScrollStateAdvanceFuncs[4] = {
-    ShotScene::AdvanceScrollTimerThenStartFunc(), ShotScene::AdvanceScrollUntilTopFunc(),
-    ShotScene::AdvanceScrollUntilXLimitFunc(), ShotScene::AdvanceScrollDownThenRestartFunc()};
+    ShotScene::HandlerFor(HANDLER_ADVANCE_SCROLL_TIMER_THEN_START), ShotScene::HandlerFor(HANDLER_ADVANCE_SCROLL_UNTIL_TOP),
+    ShotScene::HandlerFor(HANDLER_ADVANCE_SCROLL_UNTIL_X_LIMIT), ShotScene::HandlerFor(HANDLER_ADVANCE_SCROLL_DOWN_THEN_RESTART)};

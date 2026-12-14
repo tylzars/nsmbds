@@ -13,45 +13,40 @@
 #include "ov010/coin.h"
 #include "ov000/tile_map_view_ov000.h"
 
-inline const CoinFn &Coin::GetAdvanceStraightMoveFunc() {
-    return &Coin::AdvanceStraightMove;
-}
-
-inline const CoinFn &Coin::GetAdvanceDropFallFunc() {
-    return &Coin::AdvanceDropFall;
-}
-
-inline const CoinFn &Coin::GetAdvanceMoveThenFallFunc() {
-    return &Coin::AdvanceMoveThenFall;
-}
-
-inline const CoinFn &Coin::GetAdvanceScatterThenSlideFunc() {
-    return &Coin::AdvanceScatterThenSlide;
-}
-
-inline const CoinFn &Coin::GetAdvanceCollectedThenAddCoinFunc() {
-    return &Coin::AdvanceCollectedThenAddCoin;
-}
-
-inline const CoinFn &Coin::GetAdvanceFallToFacingSideFunc() {
-    return &Coin::AdvanceFallToFacingSide;
-}
-
-inline const CoinFn &Coin::GetAdvanceScatterFunc() {
-    return &Coin::AdvanceScatter;
-}
-
-inline const CoinFn &Coin::GetAdvanceStationaryFunc() {
-    return &Coin::AdvanceStationary;
-}
-
-inline const CoinFn &Coin::GetAdvanceUntilCreatorGoneFunc() {
-    return &Coin::AdvanceUntilCreatorGone;
-}
-
-inline const CoinFn &Coin::GetAdvanceAngledMoveWithTrailFunc() {
-    return &Coin::AdvanceAngledMoveWithTrail;
-}
+extern CoinFn gStationaryFuncEntry;
+extern CoinFn gScatterFuncEntry;
+extern CoinFn gScatterThenSlideFuncEntry;
+extern CoinFn gDropFallFuncEntry;
+extern CoinFn gStraightMoveFuncEntry;
+extern CoinFn gAngledMoveWithTrailFuncEntry;
+extern CoinFn gUntilCreatorGoneFuncEntry;
+extern CoinFn gMoveThenFallFuncEntry;
+extern CoinFn gCollectedThenAddCoinFuncEntry;
+extern CoinFn gFallToFacingSideFuncEntry;
+struct Init {
+    Init() {
+        const CoinFn &advanceStraightMove = &Coin::AdvanceStraightMove;
+        const CoinFn &advanceDropFall = &Coin::AdvanceDropFall;
+        const CoinFn &advanceMoveThenFall = &Coin::AdvanceMoveThenFall;
+        const CoinFn &advanceScatterThenSlide = &Coin::AdvanceScatterThenSlide;
+        const CoinFn &advanceCollectedThenAddCoin = &Coin::AdvanceCollectedThenAddCoin;
+        const CoinFn &advanceFallToFacingSide = &Coin::AdvanceFallToFacingSide;
+        const CoinFn &advanceScatter = &Coin::AdvanceScatter;
+        const CoinFn &advanceStationary = &Coin::AdvanceStationary;
+        const CoinFn &advanceUntilCreatorGone = &Coin::AdvanceUntilCreatorGone;
+        const CoinFn &advanceAngledMoveWithTrail = &Coin::AdvanceAngledMoveWithTrail;
+        gStationaryFuncEntry = advanceStationary;
+        gScatterFuncEntry = advanceScatter;
+        gScatterThenSlideFuncEntry = advanceScatterThenSlide;
+        gDropFallFuncEntry = advanceDropFall;
+        gStraightMoveFuncEntry = advanceStraightMove;
+        gAngledMoveWithTrailFuncEntry = advanceAngledMoveWithTrail;
+        gUntilCreatorGoneFuncEntry = advanceUntilCreatorGone;
+        gMoveThenFallFuncEntry = advanceMoveThenFall;
+        gCollectedThenAddCoinFuncEntry = advanceCollectedThenAddCoin;
+        gFallToFacingSideFuncEntry = advanceFallToFacingSide;
+    }
+};
 
 const s32 gScatterThresholdByLevel[3] = {0x1000, 0x3000, 0x4000};
 CoinFn gAngledMoveWithTrailFuncEntry;
@@ -83,20 +78,7 @@ ProcessKindRecord gCoinRecord = {{CreateCoin, 0x42, 0x9e}, 0};
 CoinFn gDropFallFuncEntry;
 const TileBoundsRecord gCoinUndersideBounds = {0, 0, 0x10000};
 
-struct Init {
-    Init() {
-        gStationaryFuncEntry = Coin::GetAdvanceStationaryFunc();
-        gScatterFuncEntry = Coin::GetAdvanceScatterFunc();
-        gScatterThenSlideFuncEntry = Coin::GetAdvanceScatterThenSlideFunc();
-        gDropFallFuncEntry = Coin::GetAdvanceDropFallFunc();
-        gStraightMoveFuncEntry = Coin::GetAdvanceStraightMoveFunc();
-        gAngledMoveWithTrailFuncEntry = Coin::GetAdvanceAngledMoveWithTrailFunc();
-        gUntilCreatorGoneFuncEntry = Coin::GetAdvanceUntilCreatorGoneFunc();
-        gMoveThenFallFuncEntry = Coin::GetAdvanceMoveThenFallFunc();
-        gCollectedThenAddCoinFuncEntry = Coin::GetAdvanceCollectedThenAddCoinFunc();
-        gFallToFacingSideFuncEntry = Coin::GetAdvanceFallToFacingSideFunc();
-    }
-};
+
 static Init sInit;
 
 Process *CreateCoin(void) {
