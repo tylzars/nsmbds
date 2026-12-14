@@ -92,9 +92,9 @@ BOOL AddSubOamEntriesUnscaled(OamSourceEntry *entries, s32 anchorColumn, s32 anc
                     newEntry.mX = x;
                     newEntry.mY = y;
                     newEntry.mUnk_00 |= (entries->mUnk_00 & 0x30000000) ^ flipBitsShifted;
-                    newEntry.mL = addend + entries->mL;
-                    newEntry.mP = flagBitsShifted;
-                    newEntry.mM = flagBitsHigh;
+                    newEntry.mAddendField = addend + entries->mAddendField;
+                    newEntry.mFlagBits4To5 = flagBitsShifted;
+                    newEntry.mFlagBits6To7 = flagBitsHigh;
                     if (flags & 8) {
                         newEntry.mUnk_06 = gSubEntryLists[listRecordIndex].mUnk_02;
                         gSubEntryPool[gSubSecondNextIndex] = newEntry;
@@ -192,9 +192,9 @@ BOOL AddSubOamEntriesWithMatrix(OamSourceEntry *entries, s32 anchorColumn, s32 a
                     newEntry.mUnk_04h = entries->mUnk_04h & ~0xf000;
                     newEntry.mX = x;
                     newEntry.mY = y;
-                    newEntry.mA = matrixIndex;
-                    newEntry.mL = addend + entries->mL;
-                    newEntry.mP = flagBitsShifted;
+                    newEntry.mMatrixIndex = matrixIndex;
+                    newEntry.mAddendField = addend + entries->mAddendField;
+                    newEntry.mFlagBits4To5 = flagBitsShifted;
                     if (flags & 8) {
                         newEntry.mUnk_06 = gSubEntryLists[listRecordIndex].mUnk_02;
                         gSubEntryPool[gSubSecondNextIndex] = newEntry;

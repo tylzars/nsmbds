@@ -77,13 +77,13 @@ inline ValueGaugeEnterFn ValueGauge::EnterSlideInStateFunc() {
     return &ValueGauge::EnterSlideInState;
 }
 
-ValueGaugeVoidNoArgFn gGaugeLaunchStateFuncs[2] = {ValueGauge::AdvanceFollowFrameOffsetFunc(),
+ValueGaugeVoidNoArgFn gGaugeLaunchStateFuncs[2] = {ValueGauge::AdvanceFollowAnchorOffsetFunc(),
                                                    ValueGauge::AdvanceLaunchIconsFunc()};
 
 ProcessKind gValueGaugeRecord = {CreateValueGauge, 0xa0, 0x6};
 
-inline ValueGaugeVoidNoArgFn ValueGauge::AdvanceFollowFrameOffsetFunc() {
-    return &ValueGauge::AdvanceFollowFrameOffset;
+inline ValueGaugeVoidNoArgFn ValueGauge::AdvanceFollowAnchorOffsetFunc() {
+    return &ValueGauge::AdvanceFollowAnchorOffset;
 }
 
 static inline BOOL func_ov054_0215f7e4_inline(SlotPlayer *slotPlayer) {
@@ -315,7 +315,7 @@ void ValueGauge::AdvanceBlinkAnchor() {
     EnterStateByIndex(VALUE_GAUGE_STATE_SLIDE_IN_ON_COLOR_TIMER);
 }
 
-void ValueGauge::AdvanceFollowFrameOffset() {
+void ValueGauge::AdvanceFollowAnchorOffset() {
     mIconOffsetY = mAnchorOffsetY;
     if (mTimer != 0) {
         return;

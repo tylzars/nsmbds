@@ -1106,7 +1106,7 @@ public:
     void CreateContentWithVelocityAtIcon(Vector *iconPosition, s32 iconIndex);
     void CreateContentAtIcon(Vector *iconPosition, s32 iconIndex);
     void FillLaunchVelocity(Vector *outVelocity, Vector *iconPosition, s32 iconIndex);
-    void AdvanceFollowFrameOffset();
+    void AdvanceFollowAnchorOffset();
     void AdvanceBlinkAnchor();
     BOOL EnterBlinkAnchorState();
     void AdvanceSlideOut();
@@ -1131,7 +1131,7 @@ public:
     static ValueGaugeVoidNoArgFn AdvanceBlinkAnchorFunc();
     static ValueGaugeCreateFn CreateContentWithVelocityAtIconFunc();
     static ValueGaugeEnterFn EnterSlideInStateFunc();
-    static ValueGaugeVoidNoArgFn AdvanceFollowFrameOffsetFunc();
+    static ValueGaugeVoidNoArgFn AdvanceFollowAnchorOffsetFunc();
 
     /* 5c */ s16 mAnchorPosX;
     /* 5e */ s16 mAnchorPosY;

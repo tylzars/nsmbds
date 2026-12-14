@@ -126,7 +126,7 @@ void AddOamEntryWithMatrix(s32 listIndex, void *entries, s32 anchorColumn, s32 a
         matrixIndex = 0;
         recordWordBits = v1->mUnk_00 & 0x30000000;
     }
-    WriteOamRecordWords(record, column, row, lowerField, o->mM, o->mUnk_0c, recordWordBits, o->mUnk_00 & 0xc000c000,
+    WriteOamRecordWords(record, column, row, lowerField, o->mFlagBits6To7, o->mUnk_0c, recordWordBits, o->mUnk_00 & 0xc000c000,
                         o->mUnk_0d, o->mT, upperField, matrixIndex);
     *recordCountPointer += 1;
 }
@@ -243,7 +243,7 @@ OamRecord *AddOamEntryWithScaleAndAngle(s32 listIndex, void *entries, s32 anchor
         matrixIndex = 0;
         recordWordBits = v1->mUnk_00 & 0x30000000;
     }
-    WriteOamRecordWords(record, column, row, lowerField, o->mM, o->mUnk_0c, recordWordBits, o->mUnk_00 & 0xc000c000,
+    WriteOamRecordWords(record, column, row, lowerField, o->mFlagBits6To7, o->mUnk_0c, recordWordBits, o->mUnk_00 & 0xc000c000,
                         o->mUnk_0d, o->mT, upperField, matrixIndex);
     *recordCountPointer += 1;
     return record;

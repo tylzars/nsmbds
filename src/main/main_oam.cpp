@@ -317,9 +317,9 @@ BOOL AddMainOamEntriesUnscaled(OamSourceEntry *entries, s32 anchorColumn, s32 an
                     entry.mX = x;
                     entry.mY = y;
                     entry.mUnk_00 |= (entries->mUnk_00 & 0x30000000) ^ flipBits;
-                    entry.mL = addend + entries->mL;
-                    entry.mP = flagsBits4To5;
-                    entry.mM = flagsBits6To7;
+                    entry.mAddendField = addend + entries->mAddendField;
+                    entry.mFlagBits4To5 = flagsBits4To5;
+                    entry.mFlagBits6To7 = flagsBits6To7;
                     if (flags & 8) {
                         entry.mUnk_06 = gMainEntryLists[listRecordIndex].mUnk_02;
                         gMainEntryPool[gMainSecondNextIndex] = entry;
@@ -420,10 +420,10 @@ BOOL AddMainOamEntriesWithMatrix(OamSourceEntry *entries, s32 anchorColumn, s32 
                     entry.mUnk_04h = entries->mUnk_04h & ~0xf000;
                     entry.mX = x;
                     entry.mY = y;
-                    entry.mA = matrixSlot;
-                    entry.mL = addend + entries->mL;
-                    entry.mP = flagsBits4To5;
-                    entry.mM = flagsBits6To7;
+                    entry.mMatrixIndex = matrixSlot;
+                    entry.mAddendField = addend + entries->mAddendField;
+                    entry.mFlagBits4To5 = flagsBits4To5;
+                    entry.mFlagBits6To7 = flagsBits6To7;
                     if (flags & 8) {
                         entry.mUnk_06 = gMainEntryLists[listRecordIndex].mUnk_02;
                         gMainEntryPool[gMainSecondNextIndex] = entry;

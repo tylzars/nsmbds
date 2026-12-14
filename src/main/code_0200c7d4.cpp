@@ -99,10 +99,10 @@ BOOL AddMainOamEntriesRotatedScaled(OamSourceEntry *sourceEntry, s32 offsetX, s3
                 outputEntry.mUnk_04h = sourceEntry->mUnk_04h & ~0xf000;
                 outputEntry.mX = x;
                 outputEntry.mY = y;
-                outputEntry.mA = entryMatrixIndex;
-                outputEntry.mL = addend + sourceEntry->mL;
-                outputEntry.mP = k;
-                outputEntry.mM = entryMBits;
+                outputEntry.mMatrixIndex = entryMatrixIndex;
+                outputEntry.mAddendField = addend + sourceEntry->mAddendField;
+                outputEntry.mFlagBits4To5 = k;
+                outputEntry.mFlagBits6To7 = entryMBits;
                 if (flags & 8) {
                     outputEntry.mUnk_06 = gMainEntryLists[listRecordIndex].mUnk_02;
                     gMainEntryPool[gMainSecondNextIndex] = outputEntry;
