@@ -65,20 +65,6 @@ public:
     void UpdateColliderByHeight();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(GasagosoFn *newFuncEntry);
-    static const GasagosoFn &GetAdvanceSpinWithOscillationFunc();
-    static const GasagosoFn &GetAdvanceReverseFacingToMoveFunc();
-    static const GasagosoFn &GetAdvanceSlowToStopFunc();
-    static const GasagosoFn &GetAdvanceUntilSlotObjectNearFunc();
-    static const GasagosoFn &GetAdvanceUntilSlotObjectCloseFunc();
-    static const GasagosoFn &GetAdvanceCountdownThenCurveFunc();
-    static const GasagosoFn &GetAdvanceLengthDownToStartFunc();
-    static const GasagosoFn &GetAdvanceDropToGroundFunc();
-    static const GasagosoFn &GetAdvanceMoveOnGroundFunc();
-    static const GasagosoFn &GetAdvanceReverseFacingToJumpFunc();
-    static const GasagosoFn &GetAdvanceJumpFunc();
-    static const GasagosoFn &GetAdvanceMoveFastFunc();
-    static const GasagosoFn &GetAdvanceNearOrLengthDownFunc();
-    static const GasagosoFn &GetAdvanceSquashThenEndFunc();
 
     /* 4bc */ TipCurveStrip mCurve;
     /* 5a0 */ s32 mColliderOffsetHorizontal;

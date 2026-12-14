@@ -87,19 +87,6 @@ public:
     void CreateEmittersAtOffsetPosition();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(BattanFn *newFuncEntry);
-    static BattanFn GetAdvanceMoveFastUntilPlayerNearFunc();
-    static BattanFn GetAdvanceCreateCoinsThenRequestEndFunc();
-    static BattanFn GetAdvanceJumpThenTiltToLimitFunc();
-    static BattanFn GetAdvanceFlipFacingAndRotateYawFunc();
-    static BattanFn GetAdvanceTiltToLimitAndCreateEmittersFunc();
-    static BattanFn GetAdvanceTiltBackToZeroFunc();
-    static BattanFn GetAdvanceUntilPlayerNearFunc();
-    static BattanFn GetAdvanceTiltToLimitAndShakeSlotsFunc();
-    static BattanFn GetAdvancePatrolFlipOrMoveFastFunc();
-    static BattanFn GetAdvanceTiltedTimerAlternateYawFunc();
-    static BattanFn GetAdvanceResetYawAndTiltBackToZeroFunc();
-    static BattanFn GetAdvanceTiltedTimerAlternateDrawYawFunc();
-    static BattanFn GetAdvanceJumpThenTiltAndShakeFunc();
 
     /* 4bc */ s32 mUprightCollider[4];
     /* 4cc */ s32 mTiltedCollider[4];
