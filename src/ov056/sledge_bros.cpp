@@ -14,6 +14,29 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
+struct SledgeBrosStartup {
+    SledgeBrosStartup();
+};
+
+const ColliderParams gMainColliderParams = {0, 0x14000, 0x8000, 0x4000, 4,
+                                            0, 0x93,    0xfffe, 0,      ResolveEnemyOrPlayerContact};
+const ColliderParams gSecondColliderParams = {0, 0x8000, 0xc000, 0x8000, 4,
+                                              0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
+inline SledgeBrosStartup::SledgeBrosStartup() {
+    gBackAndForthFuncEntry = &SledgeBros::AdvanceBackAndForth;
+    gThrowThenJumpFuncEntry = &SledgeBros::AdvanceThrowThenJump;
+    gAnimationThenJumpFuncEntry = &SledgeBros::AdvanceAnimationThenJump;
+    gSledgeBrosJumpFuncEntry = &SledgeBros::AdvanceJump;
+    gLandingAnimationFuncEntry = &SledgeBros::AdvanceLandingAnimation;
+}
+ProcessKindRecord gSledgeBrosRecord = {{CreateSledgeBros, 0x46, 0x52}, LoadSledgeBrosFiles};
+SledgeBrosFn gSledgeBrosJumpFuncEntry;
+SledgeBrosFn gBackAndForthFuncEntry;
+SledgeBrosFn gLandingAnimationFuncEntry;
+SledgeBrosFn gThrowThenJumpFuncEntry;
+static SledgeBrosStartup sSledgeBrosStartup;
+SledgeBrosFn gAnimationThenJumpFuncEntry;
+
 Process *CreateSledgeBros(void) {
     return new SledgeBros;
 }
@@ -526,29 +549,6 @@ s32 SledgeBros::TryInitOnCreate() {
     SetCurrentFunc(&gBackAndForthFuncEntry);
     return TRUE;
 }
-
-SledgeBrosFn gThrowThenJumpFuncEntry;
-SledgeBrosFn gBackAndForthFuncEntry;
-SledgeBrosFn gLandingAnimationFuncEntry;
-SledgeBrosFn gAnimationThenJumpFuncEntry;
-SledgeBrosFn gSledgeBrosJumpFuncEntry;
-const ColliderParams gSecondColliderParams = {0, 0x8000, 0xc000, 0x8000, 4,
-                                              0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
-
-struct Init {
-    Init() {
-        gBackAndForthFuncEntry = &SledgeBros::AdvanceBackAndForth;
-        gThrowThenJumpFuncEntry = &SledgeBros::AdvanceThrowThenJump;
-        gAnimationThenJumpFuncEntry = &SledgeBros::AdvanceAnimationThenJump;
-        gSledgeBrosJumpFuncEntry = &SledgeBros::AdvanceJump;
-        gLandingAnimationFuncEntry = &SledgeBros::AdvanceLandingAnimation;
-    }
-};
-
-ProcessKindRecord gSledgeBrosRecord = {{CreateSledgeBros, 0x46, 0x52}, LoadSledgeBrosFiles};
-const ColliderParams gMainColliderParams = {0, 0x14000, 0x8000, 0x4000, 4,
-                                            0, 0x93,    0xfffe, 0,      ResolveEnemyOrPlayerContact};
-static Init sInit;
 
 BOOL SledgeBros::AdvanceNormalState() {
     mColliderOffsetX = mColliderNodePos.x - mPos.x;

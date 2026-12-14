@@ -9,16 +9,22 @@
 #include "main/code_0201ff20.h"
 #include "ov042/code_02147af0_ov042.h"
 
-KillerCreatorFn gAdvanceCreateWhilePlayerInRectFunc = &KillerCreator::AdvanceCreateWhilePlayerInRect;
-KillerCreatorFn gAdvanceCreateAtHeadOffsetsFunc = &KillerCreator::AdvanceCreateAtHeadOffsets;
-KillerCreatorFn gAdvanceCreateAtTailOffsetsFunc = &KillerCreator::AdvanceCreateAtTailOffsets;
-ProcessKindRecord gKillerCreatorRecord = {{CreateKillerCreator, 0x3a, 0x48}, LoadKillerNsbmdWrapper};
+struct KillerCreatorStartup {
+    KillerCreatorStartup();
+};
 
+KillerCreatorFn gAdvanceCreateWhilePlayerInRectFunc;
+inline KillerCreatorStartup::KillerCreatorStartup() {
+    gAdvanceCreateWhilePlayerInRectFunc = &KillerCreator::AdvanceCreateWhilePlayerInRect;
+    gAdvanceCreateAtHeadOffsetsFunc = &KillerCreator::AdvanceCreateAtHeadOffsets;
+    gAdvanceCreateAtTailOffsetsFunc = &KillerCreator::AdvanceCreateAtTailOffsets;
+}
 const s32 gViewOffsetXByIndex[8] = {-65536, 1048576, 262144, 786432, 1048576, -65536, -65536, 1048576};
-// Not read. The data order of this file needs this object here; what it held is not known.
-static const s32 sUnreadTriple[3] = {1, 2, 3};
-
+ProcessKindRecord gKillerCreatorRecord = {{CreateKillerCreator, 0x3a, 0x48}, LoadKillerNsbmdWrapper};
 const s32 gViewOffsetYByIndex[8] = {131072, 524288, -65536, 884736, 327680, -65536, 622592, 622592};
+KillerCreatorFn gAdvanceCreateAtHeadOffsetsFunc;
+KillerCreatorFn gAdvanceCreateAtTailOffsetsFunc;
+static KillerCreatorStartup sKillerCreatorStartup;
 
 Process *CreateKillerCreator(void) {
     return new KillerCreator();
