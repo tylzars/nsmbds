@@ -1812,8 +1812,8 @@ gRequestedObjectLatch kind:data(byte[1]) addr:0x0203d2ac
 gRequestedObjectId kind:data(byte[2]) addr:0x0203d2b0
 _ZTV12EndResetHook kind:data(any) addr:0x0203d2b4
 _ZTV14EndFadeProcess kind:data(word[20]) addr:0x0203d2c8
-gNextObjectId kind:data(any) addr:0x0203d318
-gLoadedObjectId kind:data(any) addr:0x0203d31c
+gNextObjectId kind:data(byte[2]) addr:0x0203d318
+gLoadedObjectId kind:data(byte[2]) addr:0x0203d31c
 gNameplateScreenRecord kind:data(any) addr:0x0203d320
 _ZTV15NameplateScreen kind:data(word[20]) addr:0x0203d328
 gOamSourceEntry53 kind:data(any) addr:0x0203d378

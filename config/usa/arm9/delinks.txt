@@ -512,15 +512,10 @@ src/main/code_02024f1c.cpp:
     .text       start:0x02024f1c end:0x02024f40
 
 // provisional: file name and boundaries
-src/main/nameplate_screen_draw_release.cpp:
-    complete
-    .text       start:0x02024f40 end:0x0202509c
-    .data       start:0x0203d318 end:0x0203d378
-
-// provisional: file name and boundaries
 src/main/nameplate_screen.cpp:
     complete
-    .text       start:0x0202509c end:0x02025878
+    .text       start:0x02024f40 end:0x02025878
+    .data       start:0x0203d318 end:0x0203d378
 
 // provisional: file name and boundaries
 src/main/code_02026148.cpp:
