@@ -68,9 +68,9 @@ __sinit_child_block.cpp kind:function(arm,size=0x110) addr:0x0218f274 local
 @3998 kind:data(any) addr:0x0218f3e0 local
 gKindRecord134 kind:data(any) addr:0x0218f3e8
 @3439 kind:data(any) addr:0x0218f510 local
-@3477 kind:data(any) addr:0x0218f518 local
-@3449 kind:data(any) addr:0x0218f520 local
-@3554 kind:data(any) addr:0x0218f528 local
+@3455 kind:data(any) addr:0x0218f518 local
+@3453 kind:data(any) addr:0x0218f520 local
+@3457 kind:data(any) addr:0x0218f528 local
 @3447 kind:data(any) addr:0x0218f530 local
 @3445 kind:data(any) addr:0x0218f538 local
 @3443 kind:data(any) addr:0x0218f540 local

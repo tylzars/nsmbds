@@ -20,24 +20,27 @@
 #include "main/code_02006b64.h"
 #include "main/code_0201ff20.h"
 
-const u8 gChildBlockAlternateImageIndices[8] = {16, 17, 18, 19, 20, 0, 0, 0};
-// Not read. The data order of this file needs this object here; what it held is not known.
-static const s32 sUnreadTriple[3] = {1, 2, 3};
+struct ChildBlockStartup {
+    ChildBlockStartup();
+};
+
 ChildBlockFn gChildBlockOnParentFlagsFuncEntry = &ChildBlock::AdvanceOnParentFlags;
+ChildBlockFn gChildBlockNoContactsFuncEntry;
 ChildBlockFn gChildBlockUntilParentFlagFuncEntry = &ChildBlock::AdvanceUntilParentFlag;
-const u8 gChildBlockAboveImageIndices[4] = {28, 28, 28, 28};
 ChildBlockFn gChildBlockBumpUpFuncEntry = &ChildBlock::AdvanceBumpUp;
-const u8 gChildBlockCycleImageIndices[4] = {5, 6, 7, 8};
-
+ChildBlockFn gChildBlockBumpDownFuncEntry;
 ChildBlockFn gChildBlockHopAndSignalFuncEntry = &ChildBlock::AdvanceHopAndSignal;
-
 ChildBlockFn gChildBlockCycleUntilBumpFuncEntry = &ChildBlock::AdvanceCycleUntilBump;
-// Not read. The data order of this file needs this object here; what it held is not known.
-static const s32 sUnreadTriple2[3] = {1, 2, 3};
-
-ChildBlockFn gChildBlockMarkOnBumpFuncEntry = &ChildBlock::AdvanceMarkOnBump;
-
+ProcessKindRecord gChildBlockRecord = {{CreateChildBlock, 0x108, 0xb9}, 0};
+inline ChildBlockStartup::ChildBlockStartup() {
+    gChildBlockMarkOnBumpFuncEntry = &ChildBlock::AdvanceMarkOnBump;
+    gChildBlockBumpDownFuncEntry = &ChildBlock::AdvanceBumpDown;
+    gChildBlockNoContactsFuncEntry = &ChildBlock::AdvanceNoContacts;
+}
 const u8 gChildBlockPlainImageIndices[8] = {21, 22, 23, 24, 25, 0, 0, 0};
+ChildBlockFn gChildBlockMarkOnBumpFuncEntry;
+const u8 gChildBlockAboveImageIndices[4] = {28, 28, 28, 28};
+const u8 gChildBlockQuarterImageIndices[4] = {0, 2, 3, 4};
 
 Process *CreateChildBlock(void) {
     return new ChildBlock();
@@ -55,8 +58,6 @@ BOOL ChildBlock::SetCurrentFunc(ChildBlockFn *newFuncEntry) {
     }
     return TRUE;
 }
-
-ChildBlockFn gChildBlockBumpDownFuncEntry = &ChildBlock::AdvanceBumpDown;
 
 void ChildBlock::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == NULL) {
@@ -150,8 +151,6 @@ void ChildBlock::MarkChildInParentAndCreateObject(u8 unused) {
         CreateChildEmittersObjectAndSound(1);
     }
 }
-
-ChildBlockFn gChildBlockNoContactsFuncEntry = &ChildBlock::AdvanceNoContacts;
 
 BOOL ChildBlock::AdvanceOnParentFlags() {
     if (mCurrentFuncStep == 0) {
@@ -252,8 +251,6 @@ BOOL ChildBlock::AdvanceUntilParentFlag() {
     }
     return TRUE;
 }
-
-ProcessKindRecord gChildBlockRecord = {{CreateChildBlock, 0x108, 0xb9}, 0};
 
 BOOL ChildBlock::AdvanceHopAndSignal() {
     if (mCurrentFuncStep == 0) {
@@ -559,7 +556,7 @@ BOOL ChildBlock::AdvanceNoContacts() {
     return TRUE;
 }
 
-const u8 gChildBlockQuarterImageIndices[4] = {0, 2, 3, 4};
+static ChildBlockStartup sChildBlockStartup;
 
 s32 ChildBlock::TryInitOnCreate() {
     u32 creationValue = mCreationParam;
@@ -715,7 +712,11 @@ s32 ChildBlock::DrawObject() {
 
 void ChildBlock::NotifyEndRequested() {}
 
+const u8 gChildBlockCycleImageIndices[4] = {5, 6, 7, 8};
+
 s32 ChildBlock::Release() {
     mBounds.RemoveFromList();
     return TRUE;
 }
+
+const u8 gChildBlockAlternateImageIndices[8] = {16, 17, 18, 19, 20, 0, 0, 0};

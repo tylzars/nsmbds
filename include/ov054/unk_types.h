@@ -197,16 +197,6 @@ public:
     void SetupBounds();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(BlockFn *newFuncEntry);
-    static BlockFn GetAdvanceFallUntilGroundedFunc();
-    static BlockFn GetAdvanceFallUntilContactFunc();
-    static BlockFn GetAdvanceActivateFunc();
-    static BlockFn GetAdvanceEndOrHideFunc();
-    static BlockFn GetAdvanceHoldThenResetFunc();
-    static BlockFn GetAdvanceUntilTimerEndsFunc();
-    static BlockFn GetAdvanceContactResponseFunc();
-    static BlockFn GetAdvanceBumpDownFunc();
-    static BlockFn GetAdvanceHideUntilFlagClearFunc();
-    static BlockFn GetAdvanceBumpUpFunc();
     void StartBumpOrFlip();
     void StartTopPlayersJump();
 
