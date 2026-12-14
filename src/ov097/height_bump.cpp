@@ -11,13 +11,6 @@ static inline BOOL TryStartRiseIfNopHandler(HeightBump *heightBump, s32 bumpColu
     return hasNopHandler;
 }
 
-inline HeightBumpFn HeightBump::NopHandlerFromReset() {
-    return &HeightBump::NopHandler;
-}
-inline HeightBumpFn HeightBump::AdvanceRiseAndFallFromStartRise() {
-    return &HeightBump::AdvanceRiseAndFall;
-}
-
 void HeightBump::NopHandler() {}
 
 void HeightBump::AdvanceRiseAndFall() {
@@ -33,12 +26,12 @@ void HeightBump::AdvanceRiseAndFall() {
 
 void HeightBump::Reset() {
     mHeight = 0;
-    mUnk_00 = NopHandlerFromReset();
+    mUnk_00 = &HeightBump::NopHandler;
 }
 
 void HeightBump::StartRise() {
     mRiseSpeed = 0x1000;
-    mUnk_00 = AdvanceRiseAndFallFromStartRise();
+    mUnk_00 = &HeightBump::AdvanceRiseAndFall;
 }
 
 void HeightBump::Init(s32 bumpColumn) {

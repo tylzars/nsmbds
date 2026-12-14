@@ -16,46 +16,24 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
+ProcessKindRecord gSavageLiftRecord = {{CreateSavageLift, 0xd7, 0x107}, LoadSavageLiftNsbmd};
+
+const SequenceTableEntry gSequenceTable[14] = {{1, 0},          {5, 0},        {2, 0x80008},  {4, 0}, {2, 0x80008},
+                                               {3, 8},          {6, 8},        {2, 0x100010}, {4, 0}, {2, 0x10480018},
+                                               {4, 0x10000000}, {2, 0x400040}, {4, 0},        {0, 0}};
+
 Process *CreateSavageLift(void) {
     return new SavageLift;
 }
 
-inline SavageLiftFn SavageLift::StoppedFunc() {
-    return &SavageLift::AdvanceStopped;
-}
-
-inline SavageLiftFn SavageLift::VelocityUntilDistanceFunc() {
-    return &SavageLift::AdvanceVelocityUntilDistance;
-}
-
-inline SavageLiftFn SavageLift::LowerThenRiseFunc() {
-    return &SavageLift::AdvanceLowerThenRise;
-}
-
-inline SavageLiftFn SavageLift::UntilRiddenFunc() {
-    return &SavageLift::AdvanceUntilRidden;
-}
-
-inline SavageLiftFn SavageLift::WaitTimerFunc() {
-    return &SavageLift::AdvanceWaitTimer;
-}
-
-inline SavageLiftFn SavageLift::TiltWithSineHeightFunc() {
-    return &SavageLift::AdvanceTiltWithSineHeight;
-}
-
-inline SavageLiftFn SavageLift::VelocityToZeroThenSineWaveFunc() {
-    return &SavageLift::AdvanceVelocityToZeroThenSineWave;
-}
-
 void SavageLift::AdvanceSequence() {
-    static SavageLiftFn kindHandlers[7] = {StoppedFunc(),
-                                           UntilRiddenFunc(),
-                                           VelocityUntilDistanceFunc(),
-                                           TiltWithSineHeightFunc(),
-                                           VelocityToZeroThenSineWaveFunc(),
-                                           LowerThenRiseFunc(),
-                                           WaitTimerFunc()};
+    static SavageLiftFn kindHandlers[7] = {&SavageLift::AdvanceStopped,
+                                           &SavageLift::AdvanceUntilRidden,
+                                           &SavageLift::AdvanceVelocityUntilDistance,
+                                           &SavageLift::AdvanceTiltWithSineHeight,
+                                           &SavageLift::AdvanceVelocityToZeroThenSineWave,
+                                           &SavageLift::AdvanceLowerThenRise,
+                                           &SavageLift::AdvanceWaitTimer};
     mSequenceTableIndex = mSequenceTableIndex + 1;
     SetCurrentFunc(kindHandlers[gSequenceTable[mSequenceTableIndex].mKind],
                    gSequenceTable[mSequenceTableIndex].mFuncArgument);
@@ -343,11 +321,6 @@ void SavageLift::CombineLineFlags(s32 flagBits) {
 void SavageLift::ClearLineFlagBits(s32 flagBits) {
     mLine.mLineFlags = mLine.mLineFlags & ~flagBits;
 }
-
-ProcessKindRecord gSavageLiftRecord = {{CreateSavageLift, 0xd7, 0x107}, LoadSavageLiftNsbmd};
-const SequenceTableEntry gSequenceTable[14] = {{1, 0},          {5, 0},        {2, 0x80008},  {4, 0}, {2, 0x80008},
-                                               {3, 8},          {6, 8},        {2, 0x100010}, {4, 0}, {2, 0x10480018},
-                                               {4, 0x10000000}, {2, 0x400040}, {4, 0},        {0, 0}};
 
 s32 SavageLift::DrawObject() {
     Vector drawPos = mPos;

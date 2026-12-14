@@ -11,30 +11,20 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline NetNokonokoFn NetNokonoko::RotateToOtherDepthFromMoveAlongX() {
-    return &NetNokonoko::AdvanceRotateToOtherDepth;
-}
-inline NetNokonokoFn NetNokonoko::MoveAlongYFromJumpLand() {
-    return &NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile;
-}
-inline NetNokonokoFn NetNokonoko::MoveAlongXFromRotate() {
-    return &NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile;
-}
-inline NetNokonokoFn NetNokonoko::MoveAlongYFromRotate() {
-    return &NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile;
-}
-inline NetNokonokoFn NetNokonoko::MoveAlongYFromInit() {
-    return &NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile;
-}
-inline NetNokonokoFn NetNokonoko::FlipFacingFromMoveAlongY() {
-    return &NetNokonoko::AdvanceFlipFacingAndAnimate;
-}
-inline NetNokonokoFn NetNokonoko::MoveAlongXFromInit() {
-    return &NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile;
-}
-inline NetNokonokoFn NetNokonoko::JumpFromFlipFacing() {
-    return &NetNokonoko::AdvanceJumpRotateYawAndLand;
-}
+const TileBoundsRecord gNetNokonokoUndersideBounds = {0, 0, 0xc000};
+u16 gNetNokonokoTexPlttBase;
+const TileBoundsRecord gNetNokonokoTopBounds = {0, 0, 0};
+ProcessKindRecord gNetNokonokoRecord = {{CreateNetNokonoko, 0x60, 0xf4}, LoadNetNokonokoFiles};
+const TileBoundsRecord gNetNokonokoSideBounds = {0, 0x3000, 0x6000};
+
+const ColliderParams gNetNokonokoColliderParams = {0, 0xb000, 0x8000, 0xb000, 4,
+                                                   0, 0x93,   0xfffe, 0,      ResolveNetNokonokoContact};
+
+const s16 gNetNokonokoVelocityByFacing[2] = {0x800, -0x800};
+
+const s16 gAngleYByDepthIndex[2] = {-0x8000, 0};
+
+const s16 gNetNokonokoFastVelocityByFacing[2] = {0xc00, -0xc00};
 
 Process *CreateNetNokonoko(void) {
     return new NetNokonoko;
@@ -129,7 +119,7 @@ BOOL NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile(s32 funcArgument) {
             if (absTravelledXRecheck >= 0x8000) {
                 if (GetFlaggedTileValueAtBounds(&gNetNokonokoSideBounds) == 0) {
                     mPos.x = mPrevPos.x;
-                    SetCurrentFunc(RotateToOtherDepthFromMoveAlongX(), 0);
+                    SetCurrentFunc(&NetNokonoko::AdvanceRotateToOtherDepth, 0);
                     return TRUE;
                 }
             }
@@ -165,7 +155,7 @@ BOOL NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile(s32 funcArgument) {
                 mVelocity.y = -mVelocity.y;
             }
         } else if (GetFlaggedTileValueAtBounds(&gNetNokonokoUndersideBounds) == 0) {
-            SetCurrentFunc(FlipFacingFromMoveAlongY(), 0);
+            SetCurrentFunc(&NetNokonoko::AdvanceFlipFacingAndAnimate, 0);
             return TRUE;
         }
         mNetNokonokoNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -193,9 +183,9 @@ BOOL NetNokonoko::AdvanceRotateToOtherDepth(s32 funcArgument) {
         mRotation.mAngleY = mRotation.mAngleY + rotationStep;
         if (mRotation.mAngleY == gAngleYByDepthIndex[mDepthIndex]) {
             if (mIsMovingAlongY == 0) {
-                SetCurrentFunc(MoveAlongXFromRotate(), 0);
+                SetCurrentFunc(&NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile, 0);
             } else {
-                SetCurrentFunc(MoveAlongYFromRotate(), 0);
+                SetCurrentFunc(&NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile, 0);
             }
             return TRUE;
         }
@@ -225,7 +215,7 @@ BOOL NetNokonoko::AdvanceFlipFacingAndAnimate(s32 funcArgument) {
     } else if (mCurrentFuncStep != -1) {
         mNetNokonokoNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         if (mNetNokonokoNsbmdAndNsbca.mFrameIndexCounter.mFramePosition >= 0xf000) {
-            SetCurrentFunc(JumpFromFlipFacing(), 0);
+            SetCurrentFunc(&NetNokonoko::AdvanceJumpRotateYawAndLand, 0);
             return TRUE;
         }
     }
@@ -261,7 +251,7 @@ BOOL NetNokonoko::AdvanceJumpRotateYawAndLand(s32 funcArgument) {
             mPos.y = startHeight;
             mNetNokonokoNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
             if (mNetNokonokoNsbmdAndNsbca.mFrameIndexCounter.mFramePosition >= 0xd000) {
-                SetCurrentFunc(MoveAlongYFromJumpLand(), 0);
+                SetCurrentFunc(&NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile, 0);
                 return TRUE;
             }
         }
@@ -291,10 +281,10 @@ s32 NetNokonoko::TryInitOnCreate() {
     mRotation.mAngleY = gAngleYByDepthIndex[mDepthIndex];
     if (mIsMovingAlongY == 0) {
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
-        SetCurrentFunc(MoveAlongXFromInit(), 0);
+        SetCurrentFunc(&NetNokonoko::AdvanceMoveAlongXUntilNoFlaggedTile, 0);
     } else {
         mFacing = GetNearestVerticalSignBit(this, &mPos);
-        SetCurrentFunc(MoveAlongYFromInit(), 0);
+        SetCurrentFunc(&NetNokonoko::AdvanceMoveAlongYUntilNoFlaggedTile, 0);
     }
     return TRUE;
 }
@@ -364,6 +354,8 @@ void NetNokonoko::NotifyEndRequested() {}
 s32 NetNokonoko::Release() {
     return TRUE;
 }
+
+const u16 gNetNokonokoPaletteOffsetByIndex[2] = {0, 2};
 
 s32 NetNokonoko::ReactToHazard() {
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
@@ -454,17 +446,3 @@ void ResolveNetNokonokoContact(Collider *ownCollider, Collider *otherCollider) {
     }
     ownObject->ResolveContactWithPlayer(ownCollider, otherObject);
 }
-
-const s16 gNetNokonokoFastVelocityByFacing[2] = {0xc00, -0xc00};
-const s16 gAngleYByDepthIndex[2] = {-0x8000, 0};
-const s16 gNetNokonokoVelocityByFacing[2] = {0x800, -0x800};
-const u16 gNetNokonokoPaletteOffsetByIndex[2] = {0, 2};
-const TileBoundsRecord gNetNokonokoSideBounds = {0, 0x3000, 0x6000};
-const TileBoundsRecord gNetNokonokoUndersideBounds = {0, 0, 0xc000};
-const TileBoundsRecord gNetNokonokoTopBounds = {0, 0, 0};
-const ColliderParams gNetNokonokoColliderParams = {0, 0xb000, 0x8000, 0xb000, 4,
-                                                   0, 0x93,   0xfffe, 0,      ResolveNetNokonokoContact};
-
-ProcessKindRecord gNetNokonokoRecord = {{CreateNetNokonoko, 0x60, 0xf4}, LoadNetNokonokoFiles};
-
-u16 gNetNokonokoTexPlttBase;

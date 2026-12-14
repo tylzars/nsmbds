@@ -14,125 +14,43 @@
 #include "code_02044cc8.h"
 #include "main/file_ids.h"
 
-inline WigglerFn Wiggler::MoveAlongGroundFromResolveEnemyContact() {
-    return &Wiggler::AdvanceMoveAlongGround;
-}
-
-inline WigglerFn Wiggler::MoveAlongGroundFromResolveContactWithPlayerShellSlide() {
-    return &Wiggler::AdvanceMoveAlongGround;
-}
-
-inline WigglerFn Wiggler::FlipOverFromReactToGroundPoundDive() {
-    return &Wiggler::AdvanceFlipOver;
-}
-
-inline WigglerFn Wiggler::FlipOverFromUpdateSegments() {
-    return &Wiggler::AdvanceFlipOver;
-}
-
-inline WigglerFn Wiggler::FlipBackFromUpdateSegments() {
-    return &Wiggler::AdvanceFlipBack;
-}
-
-inline WigglerFn Wiggler::AfterStompFromResolveContactWithPlayer() {
-    return &Wiggler::AdvanceAfterStomp;
-}
-
-inline WigglerFn Wiggler::ReverseFromResolveContactWithPlayerShellSlide() {
-    return &Wiggler::AdvanceReverse;
-}
-
-inline WigglerFn Wiggler::ReverseFromResolveContactWithPlayerShellSlideCheck() {
-    return &Wiggler::AdvanceReverse;
-}
-
-inline WigglerFn Wiggler::ReverseFromResolveEnemyContactCheck() {
-    return &Wiggler::AdvanceReverse;
-}
-
-inline WigglerFn Wiggler::ReverseFromMoveAlongGroundTopContactLost() {
-    return &Wiggler::AdvanceReverse;
-}
-
-inline WigglerFn Wiggler::MoveAlongGroundFromResolveContactWithPlayer() {
-    return &Wiggler::AdvanceMoveAlongGround;
-}
-
-inline WigglerFn Wiggler::ReverseFromResolveContactWithPlayer() {
-    return &Wiggler::AdvanceReverse;
-}
-
-inline WigglerFn Wiggler::AfterStompFromUpdateSegments() {
-    return &Wiggler::AdvanceAfterStomp;
-}
-
-inline WigglerFn Wiggler::ReverseFromMoveAlongGroundSideContact() {
-    return &Wiggler::AdvanceReverse;
-}
-
-inline WigglerFn Wiggler::ReverseFromMoveAlongGroundReverseTimerZero() {
-    return &Wiggler::AdvanceReverse;
-}
-
-inline WigglerFn Wiggler::FlipBackFromFlipOver() {
-    return &Wiggler::AdvanceFlipBack;
-}
-
-inline WigglerFn Wiggler::MoveAlongGroundFromFlipBack() {
-    return &Wiggler::AdvanceMoveAlongGround;
-}
-
-inline WigglerFn Wiggler::MoveAlongGroundFromTryInitOnCreate() {
-    return &Wiggler::AdvanceMoveAlongGround;
-}
-
-inline WigglerFn Wiggler::MoveAlongGroundFromReverse() {
-    return &Wiggler::AdvanceMoveAlongGround;
-}
-
-inline WigglerFn Wiggler::ReverseFromResolveEnemyContact() {
-    return &Wiggler::AdvanceReverse;
-}
-
-inline WigglerFn Wiggler::MoveAlongGroundFromAfterStomp() {
-    return &Wiggler::AdvanceMoveAlongGround;
-}
-
-inline WigglerFn Wiggler::FlipOverFromResolveContactWithPlayer() {
-    return &Wiggler::AdvanceFlipOver;
-}
+ProcessKindRecord gWigglerRecord = {{CreateWiggler, 0x6f, 0x81}, LoadWigglerFiles};
 
 static inline BOOL IsCurrentFuncEqualToFunc(WigglerFn *currentFuncEntry, WigglerFn expectedFunc) {
     return *currentFuncEntry == expectedFunc;
 }
 
-const s16 gFacingAnglesY[2] = {0x1000, -0x1000};
-const s16 gReverseAngleSteps[2] = {0x400, -0x400};
-const s32 gDrawCenterOffsets[2] = {0xa000, 0x14000};
-const s16 gMoveSpeeds[2][2] = {{0x800, -0x800}, {0x1000, -0x1000}};
-const TileBoundsRecord gZeroTileBounds = {0, 0, 0};
-const FixedTileBoundsRecord gSegmentSpanBounds = {0x80000001, -0x8000, 0x7000, 0};
-const u32 gAnimationFileIds[5] = {FILE_ENEMY_HANACHAN_NSBCA, FILE_ENEMY_HANACHAN_B1_NSBCA, FILE_ENEMY_HANACHAN_B2_NSBCA,
-                                  FILE_ENEMY_HANACHAN_B3_NSBCA, FILE_ENEMY_HANACHAN_B4_NSBCA};
-const u32 gTexturePatternAnimationFileIds[5] = {FILE_ENEMY_HEAD_NSBTP, FILE_ENEMY_BODY01_NSBTP, FILE_ENEMY_BODY02_NSBTP,
-                                                FILE_ENEMY_BODY03_NSBTP, FILE_ENEMY_BODY04_NSBTP};
-const u32 gWigglerModelFileIds[5] = {FILE_ENEMY_HEAD_NSBMD, FILE_ENEMY_BODY01_NSBMD, FILE_ENEMY_BODY02_NSBMD,
-                                     FILE_ENEMY_BODY03_NSBMD, FILE_ENEMY_BODY04_NSBMD};
-const s32 gTileBoundsBySize[2][3] = {{0, 0x8000, 0x8000}, {0, 0x10000, 0x10000}};
-const ColliderParams gWigglerColliderParams = {0, 0xe000, 0xe000, 0xe000, 4,
-                                               0, 0x93,   -4,     2,      ResolveEnemyOrPlayerContact};
 const s32 gSegmentSpacings[2][5] = {{0, 0xd, 0x22, 0x34, 0x48}, {0, 6, 0x11, 0x1a, 0x24}};
+
+const TileBoundsRecord gZeroTileBounds = {0, 0, 0};
+
+const FixedTileBoundsRecord gSegmentSpanBounds = {0x80000001, -0x8000, 0x7000, 0};
+
 const SegmentColliderRow gSegmentColliderRows[5] = {{0x4000, 0x8000, 0x6000, 0x8000},
                                                     {0, 0x8000, 0x6000, 0x8000},
                                                     {0, 0x8000, 0x6000, 0x8000},
                                                     {0, 0x8000, 0x6000, 0x8000},
                                                     {0, 0x8000, 0x6000, 0x8000}};
 
-ProcessKindRecord gWigglerRecord = {{CreateWiggler, 0x6f, 0x81}, LoadWigglerFiles};
+const u32 gTexturePatternAnimationFileIds[5] = {FILE_ENEMY_HEAD_NSBTP, FILE_ENEMY_BODY01_NSBTP, FILE_ENEMY_BODY02_NSBTP,
+                                                FILE_ENEMY_BODY03_NSBTP, FILE_ENEMY_BODY04_NSBTP};
+
+const s16 gFacingAnglesY[2] = {0x1000, -0x1000};
+
+const s16 gReverseAngleSteps[2] = {0x400, -0x400};
+// Not read. The data order of this file needs this object here; what it held is not known.
+static const s32 sUnreadPair[2] = {1, 2};
 
 Process *CreateWiggler(void) {
     return new Wiggler;
 }
+
+const ColliderParams gWigglerColliderParams = {0, 0xe000, 0xe000, 0xe000, 4,
+                                               0, 0x93,   -4,     2,      ResolveEnemyOrPlayerContact};
+
+const s32 gDrawCenterOffsets[2] = {0xa000, 0x14000};
+
+const s16 gMoveSpeeds[2][2] = {{0x800, -0x800}, {0x1000, -0x1000}};
 
 BOOL Wiggler::TryCreateModelsOrLocateTexture() {
     for (s32 i = 0; i < 5; i++) {
@@ -162,6 +80,11 @@ BOOL LoadWigglerFiles(void) {
     }
     return TRUE;
 }
+
+const u32 gAnimationFileIds[5] = {FILE_ENEMY_HANACHAN_NSBCA, FILE_ENEMY_HANACHAN_B1_NSBCA, FILE_ENEMY_HANACHAN_B2_NSBCA,
+                                  FILE_ENEMY_HANACHAN_B3_NSBCA, FILE_ENEMY_HANACHAN_B4_NSBCA};
+
+const s32 gTileBoundsBySize[2][3] = {{0, 0x8000, 0x8000}, {0, 0x10000, 0x10000}};
 
 BOOL Wiggler::SetCurrentFunc(WigglerFn newFunc) {
     if (mCurrentFunc != 0) {
@@ -202,13 +125,13 @@ BOOL Wiggler::AdvanceMoveAlongGround() {
             mPos.y = mPrevPos.y;
             mPos.z = mPrevPos.z;
             mMainTileContact.RefreshTopContactWithLine();
-            SetCurrentFunc(ReverseFromMoveAlongGroundTopContactLost());
+            SetCurrentFunc(&Wiggler::AdvanceReverse);
             return TRUE;
         } else {
             mIsOnGround = 0;
         }
         if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
-            SetCurrentFunc(ReverseFromMoveAlongGroundSideContact());
+            SetCurrentFunc(&Wiggler::AdvanceReverse);
             return TRUE;
         }
         if (mSpeedLevel != 0) {
@@ -218,7 +141,7 @@ BOOL Wiggler::AdvanceMoveAlongGround() {
             } else {
                 mReverseTimer = mReverseTimer - 1;
                 if (mReverseTimer == 0) {
-                    SetCurrentFunc(ReverseFromMoveAlongGroundReverseTimerZero());
+                    SetCurrentFunc(&Wiggler::AdvanceReverse);
                     return TRUE;
                 }
             }
@@ -267,7 +190,7 @@ BOOL Wiggler::AdvanceFlipOver() {
             if (mStateCounter != 0) {
                 mStateCounter = mStateCounter - 1;
             } else if (flipAngle == 0x8000) {
-                SetCurrentFunc(FlipBackFromFlipOver());
+                SetCurrentFunc(&Wiggler::AdvanceFlipBack);
                 return TRUE;
             }
         }
@@ -296,7 +219,7 @@ BOOL Wiggler::AdvanceFlipBack() {
             u16 flipAngle = (u16) mRotation.mAngleZ + 0x800;
             mRotation.mAngleZ = flipAngle;
             if (flipAngle == 0) {
-                SetCurrentFunc(MoveAlongGroundFromFlipBack());
+                SetCurrentFunc(&Wiggler::AdvanceMoveAlongGround);
                 return TRUE;
             }
         }
@@ -335,7 +258,7 @@ BOOL Wiggler::AdvanceAfterStomp() {
             *mTexturePatternAnimations[segmentIndex].mAnimationObject = 0x2000;
         }
         if (mStateCounter > 0x60) {
-            SetCurrentFunc(MoveAlongGroundFromAfterStomp());
+            SetCurrentFunc(&Wiggler::AdvanceMoveAlongGround);
             return TRUE;
         }
         if (mStateCounter >= 0x4c && mStateCounter <= 0x5d) {
@@ -373,7 +296,7 @@ BOOL Wiggler::AdvanceReverse() {
             mRotation.mAngleY = gFacingAnglesY[mFacing];
         }
         if (mRotation.mAngleY == gFacingAnglesY[mFacing]) {
-            SetCurrentFunc(MoveAlongGroundFromReverse());
+            SetCurrentFunc(&Wiggler::AdvanceMoveAlongGround);
             return TRUE;
         }
         if (mSpeedLevel != 0) {
@@ -485,7 +408,7 @@ s32 Wiggler::TryInitOnCreate() {
         segmentCollider->AddToColliderList();
     }
     mAnimationSpeed = 0x800;
-    SetCurrentFunc(MoveAlongGroundFromTryInitOnCreate());
+    SetCurrentFunc(&Wiggler::AdvanceMoveAlongGround);
     return TRUE;
 }
 
@@ -627,10 +550,10 @@ void Wiggler::UpdateSegments() {
         UpdateSegmentAnimations();
         return;
     }
-    if (IsCurrentFuncEqualToFunc(&mCurrentFunc, FlipOverFromUpdateSegments()) ||
-        IsCurrentFuncEqualToFunc(&mCurrentFunc, FlipBackFromUpdateSegments())) {
+    if (IsCurrentFuncEqualToFunc(&mCurrentFunc, &Wiggler::AdvanceFlipOver) ||
+        IsCurrentFuncEqualToFunc(&mCurrentFunc, &Wiggler::AdvanceFlipBack)) {
         UpdateSegmentHeights();
-    } else if (IsCurrentFuncEqualToFunc(&mCurrentFunc, AfterStompFromUpdateSegments())) {
+    } else if (IsCurrentFuncEqualToFunc(&mCurrentFunc, &Wiggler::AdvanceAfterStomp)) {
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
             UpdateSegmentPositions();
             AdvanceSegmentIndices();
@@ -699,8 +622,8 @@ BOOL Wiggler::AdvanceSoundStartedFlightState() {
 void Wiggler::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other) {
     SlotPlayer *player = (SlotPlayer *) other;
     s32 jumpSpeed = player->mPowerRecord->mJumpSpeed + 0x480;
-    if (IsCurrentFuncEqualToFunc(&mCurrentFunc, MoveAlongGroundFromResolveContactWithPlayer()) ||
-        IsCurrentFuncEqualToFunc(&mCurrentFunc, ReverseFromResolveContactWithPlayer())) {
+    if (IsCurrentFuncEqualToFunc(&mCurrentFunc, &Wiggler::AdvanceMoveAlongGround) ||
+        IsCurrentFuncEqualToFunc(&mCurrentFunc, &Wiggler::AdvanceReverse)) {
         s32 stompResult = ResolveStompContact(collider, 0x480, 1, 1);
         if (stompResult != 0) {
             if (stompResult == 1) {
@@ -709,13 +632,13 @@ void Wiggler::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
                 mIsPulsing = 1;
                 if (mSpeedLevel < 1) {
                     mSpeedLevel = mSpeedLevel + 1;
-                    SetCurrentFunc(AfterStompFromResolveContactWithPlayer());
+                    SetCurrentFunc(&Wiggler::AdvanceAfterStomp);
                 }
             }
         } else if (GetBlueShellSlideKind(other) == 1) {
             u8 contactSide = (collider->mHalfOverlapColumns[0] & 0x80000000) >> 31;
-            if (!IsCurrentFuncEqualToFunc(&mCurrentFunc, MoveAlongGroundFromResolveContactWithPlayerShellSlide()) &&
-                !IsCurrentFuncEqualToFunc(&mCurrentFunc, ReverseFromResolveContactWithPlayerShellSlideCheck())) {
+            if (!IsCurrentFuncEqualToFunc(&mCurrentFunc, &Wiggler::AdvanceMoveAlongGround) &&
+                !IsCurrentFuncEqualToFunc(&mCurrentFunc, &Wiggler::AdvanceReverse)) {
                 return;
             }
             if ((contactSide == 0 && other->mMoveSpeed > 0) || (contactSide != 0 && other->mMoveSpeed < 0)) {
@@ -724,11 +647,11 @@ void Wiggler::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
             if (mFacing == contactSide) {
                 return;
             }
-            SetCurrentFunc(ReverseFromResolveContactWithPlayerShellSlide());
+            SetCurrentFunc(&Wiggler::AdvanceReverse);
         } else {
             other->TryTakeDamage(this, 0, 0x4000, 0);
         }
-    } else if (IsCurrentFuncEqualToFunc(&mCurrentFunc, FlipOverFromResolveContactWithPlayer())) {
+    } else if (IsCurrentFuncEqualToFunc(&mCurrentFunc, &Wiggler::AdvanceFlipOver)) {
         player->TryJumpWithSpeed(jumpSpeed, 0, 1, 1, 0);
         StartSoundId(mStompSoundId, &mPos);
     } else {
@@ -746,8 +669,8 @@ void Wiggler::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other
 
 void Wiggler::ResolveEnemyContact(Collider *collider, ReactiveObject *other) {
     s32 otherSpeed = collider->mHalfOverlapColumns[4];
-    if (!IsCurrentFuncEqualToFunc(&mCurrentFunc, MoveAlongGroundFromResolveEnemyContact()) &&
-        !IsCurrentFuncEqualToFunc(&mCurrentFunc, ReverseFromResolveEnemyContactCheck())) {
+    if (!IsCurrentFuncEqualToFunc(&mCurrentFunc, &Wiggler::AdvanceMoveAlongGround) &&
+        !IsCurrentFuncEqualToFunc(&mCurrentFunc, &Wiggler::AdvanceReverse)) {
         return;
     }
     u8 facing = mFacing;
@@ -759,7 +682,7 @@ void Wiggler::ResolveEnemyContact(Collider *collider, ReactiveObject *other) {
             return;
         }
     }
-    SetCurrentFunc(ReverseFromResolveEnemyContact());
+    SetCurrentFunc(&Wiggler::AdvanceReverse);
 }
 
 void Wiggler::AdvanceVisualsAfterMove() {
@@ -788,6 +711,9 @@ void Wiggler::UpdateScalePulse() {
         mScalePulse = mScalePulse - 0x100;
     }
 }
+
+const u32 gWigglerModelFileIds[5] = {FILE_ENEMY_HEAD_NSBMD, FILE_ENEMY_BODY01_NSBMD, FILE_ENEMY_BODY02_NSBMD,
+                                     FILE_ENEMY_BODY03_NSBMD, FILE_ENEMY_BODY04_NSBMD};
 
 s32 Wiggler::DrawObject() {
     Vector segmentPos;
@@ -891,7 +817,7 @@ void Wiggler::ReactToGroundPoundDive() {
         for (s32 i = 0; i < 5; i++) {
             *mTexturePatternAnimations[i].mAnimationObject = 0x2000;
         }
-        SetCurrentFunc(FlipOverFromReactToGroundPoundDive());
+        SetCurrentFunc(&Wiggler::AdvanceFlipOver);
     }
     player->TryJumpWithSpeed(jumpSpeed, 0, 1, 1, 0);
     StartSoundId(mStompSoundId, &mPos);

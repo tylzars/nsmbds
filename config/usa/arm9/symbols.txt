@@ -1491,13 +1491,13 @@ gIsSubScreenUpdateEnabled kind:data(any) addr:0x02039678
 gValueExchangeScreenRecord kind:data(any) addr:0x0203967c
 _ZTV19ValueExchangeScreen kind:data(any) addr:0x02039684
 data_0203968c kind:data(word[18]) addr:0x0203968c
-@1223 kind:data(any) addr:0x020396d4 local
-@1477 kind:data(any) addr:0x020396dc local
-@1446 kind:data(any) addr:0x020396e4 local
-@1211 kind:data(any) addr:0x020396ec local
-@1229 kind:data(any) addr:0x020396f4 local
-@1217 kind:data(any) addr:0x020396fc local
-@1374 kind:data(any) addr:0x02039704 local
+@1404 kind:data(any) addr:0x020396d4 local
+@1402 kind:data(any) addr:0x020396dc local
+@1368 kind:data(any) addr:0x020396e4 local
+@1354 kind:data(any) addr:0x020396ec local
+@1352 kind:data(any) addr:0x020396f4 local
+@1419 kind:data(any) addr:0x020396fc local
+@1441 kind:data(any) addr:0x02039704 local
 gFirstMarkerEntry kind:data(any) addr:0x0203970c
 gSecondMarkerFirstEntry kind:data(any) addr:0x02039714
 gTargetEntry kind:data(any) addr:0x0203971c

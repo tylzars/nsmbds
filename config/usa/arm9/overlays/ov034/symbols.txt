@@ -75,14 +75,14 @@ gBattanSideBounds kind:data(any) addr:0x02144fd4
 gBattanColliderParams kind:data(any) addr:0x02144fe0
 __sinit_battan.cpp kind:function(arm,size=0x1b8) addr:0x02144ffc local
 .p__sinit_battan.cpp kind:data(word) addr:0x021451b4 local
-@3479 kind:data(any) addr:0x021451c0 local
-@3493 kind:data(any) addr:0x021451c8 local
-@3472 kind:data(any) addr:0x021451d0 local
-@3444 kind:data(any) addr:0x021451d8 local
-@3451 kind:data(any) addr:0x021451e0 local
-@3458 kind:data(any) addr:0x021451e8 local
-@3486 kind:data(any) addr:0x021451f0 local
-@3465 kind:data(any) addr:0x021451f8 local
+@3563 kind:data(any) addr:0x021451c0 local
+@3612 kind:data(any) addr:0x021451c8 local
+@3657 kind:data(any) addr:0x021451d0 local
+@3537 kind:data(any) addr:0x021451d8 local
+@3642 kind:data(any) addr:0x021451e0 local
+@3586 kind:data(any) addr:0x021451e8 local
+@3653 kind:data(any) addr:0x021451f0 local
+@3590 kind:data(any) addr:0x021451f8 local
 gNetNokonokoRecord kind:data(any) addr:0x02145200
 @3814 kind:data(any) addr:0x02145320 local
 @3784 kind:data(any) addr:0x02145328 local

@@ -18,101 +18,20 @@
 #include "main/code_0201ff20.h"
 #include "code_02044cc8.h"
 
-inline MetFn Met::FlipFacingAndRotateYawFromResolveContactWithPlayer() {
-    return &Met::AdvanceFlipFacingAndRotateYaw;
-}
+const TileBoundsRecord gMetUndersideBounds = {0x0, 0x0, 0xc000};
+const TileBoundsRecord gMetTopBounds = {0x0, 0x0, 0x0};
+const TileBoundsRecord gMetSideBounds = {0x0, 0x6000, 0x6000};
 
-inline MetFn Met::MoveAlongCeilingFromStartSlide() {
-    return &Met::AdvanceMoveAlongCeiling;
-}
+const ColliderParams gMetColliderParams = {0x0, 0x7800, 0x8000, 0x7800, 0x4,
+                                           0x0, 0x93,   0xfffc, 0x0,    ResolveEnemyOrPlayerContact};
 
-inline MetFn Met::UpsideDownUntilRecoveredFromReactToGroundPoundDive() {
-    return &Met::AdvanceUpsideDownUntilRecovered;
-}
+ProcessKindRecord gMetRecord = {{CreateMet, 0x36, 0x44}, LoadMetBodyMetShellNsbmdAndMetNsbca};
 
-inline MetFn Met::UpsideDownUntilRecoveredFromTryInitOnCreate() {
-    return &Met::AdvanceUpsideDownUntilRecovered;
-}
+const s16 gMetCeilingYawByFacing[2] = {-0x6000, 0x6000};
 
-inline MetFn Met::UpsideDownUntilRecoveredFromReactToHazard() {
-    return &Met::AdvanceUpsideDownUntilRecovered;
-}
+const s16 gMetMoveVelocityXByFacing[2] = {0x800, -0x800};
 
-inline MetFn Met::MoveOnGroundFromResolveEnemyContact() {
-    return &Met::AdvanceMoveOnGround;
-}
-
-inline MetFn Met::MoveAlongCeilingFromTryInitOnCreate() {
-    return &Met::AdvanceMoveAlongCeiling;
-}
-
-inline MetFn Met::MoveOnGroundFromTryInitOnCreate() {
-    return &Met::AdvanceMoveOnGround;
-}
-
-inline MetFn Met::FlipFacingAndRotateYawFromMoveOnGround() {
-    return &Met::AdvanceFlipFacingAndRotateYaw;
-}
-
-inline MetFn Met::UpsideDownUntilRecoveredFromStartSlideFromStriker() {
-    return &Met::AdvanceUpsideDownUntilRecovered;
-}
-
-inline MetFn Met::FlipFacingAndRotateYawFromMoveAlongCeilingUndersideLost() {
-    return &Met::AdvanceFlipFacingAndRotateYaw;
-}
-
-inline MetFn Met::FlipFacingAndRotateYawFromResolveContactWithPlayerShellSlide() {
-    return &Met::AdvanceFlipFacingAndRotateYaw;
-}
-
-inline MetFn Met::MoveAlongCeilingFromResolveContactWithPlayer() {
-    return &Met::AdvanceMoveAlongCeiling;
-}
-
-inline MetFn Met::MoveAlongCeilingFromResolveEnemyContact() {
-    return &Met::AdvanceMoveAlongCeiling;
-}
-
-inline MetFn Met::UpsideDownUntilRecoveredFromStopSlide() {
-    return &Met::AdvanceUpsideDownUntilRecovered;
-}
-
-inline MetFn Met::UpsideDownUntilRecoveredFromResolveContactWithPlayerStomp() {
-    return &Met::AdvanceUpsideDownUntilRecovered;
-}
-
-inline MetFn Met::FlipFacingAndRotateYawFromResolveEnemyContact() {
-    return &Met::AdvanceFlipFacingAndRotateYaw;
-}
-
-inline MetFn Met::MoveOnGroundFromUpsideDownUntilRecovered() {
-    return &Met::AdvanceMoveOnGround;
-}
-
-inline MetFn Met::MoveOnGroundFromResolveContactWithPlayerShellSlide() {
-    return &Met::AdvanceMoveOnGround;
-}
-
-inline MetFn Met::MoveOnGroundFromBeingCarriedState() {
-    return &Met::AdvanceMoveOnGround;
-}
-
-inline MetFn Met::UpsideDownUntilRecoveredFromResolveContactWithPlayer() {
-    return &Met::AdvanceUpsideDownUntilRecovered;
-}
-
-inline MetFn Met::MoveAlongCeilingFromNormalState() {
-    return &Met::AdvanceMoveAlongCeiling;
-}
-
-inline MetFn Met::MoveOnGroundFromResolveContactWithPlayer() {
-    return &Met::AdvanceMoveOnGround;
-}
-
-inline MetFn Met::FlipFacingAndRotateYawFromMoveAlongCeilingSideContact() {
-    return &Met::AdvanceFlipFacingAndRotateYaw;
-}
+const s16 gMetSlideVelocityXByFacing[2] = {0x1800, -0x1800};
 
 Process *CreateMet(void) {
     return new Met;
@@ -164,7 +83,7 @@ BOOL Met::AdvanceMoveOnGround(s32 funcArgument) {
             mVelocity.y = 0;
         }
         if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
-            SetCurrentFunc(FlipFacingAndRotateYawFromMoveOnGround(), 0);
+            SetCurrentFunc(&Met::AdvanceFlipFacingAndRotateYaw, 0);
             return TRUE;
         }
         mMetBodyNsbmdAndMetNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -173,7 +92,7 @@ BOOL Met::AdvanceMoveOnGround(s32 funcArgument) {
 }
 
 void Met::StartSlideFromStriker(ReactiveObject *striker) {
-    MetFn shellFunc = UpsideDownUntilRecoveredFromStartSlideFromStriker();
+    MetFn shellFunc = &Met::AdvanceUpsideDownUntilRecovered;
     BOOL isShellFunc = mCurrentFunc == shellFunc;
     if (isShellFunc != 0) {
         ReactiveObject::StartSlideFromStriker(striker);
@@ -237,14 +156,14 @@ BOOL Met::AdvanceMoveAlongCeiling(s32 funcArgument) {
                 mPos.x = mPrevPos.x;
                 mPos.y = mPrevPos.y;
                 mPos.z = mPrevPos.z;
-                SetCurrentFunc(FlipFacingAndRotateYawFromMoveAlongCeilingUndersideLost(), 0);
+                SetCurrentFunc(&Met::AdvanceFlipFacingAndRotateYaw, 0);
                 return TRUE;
             }
             StartSlideFromStriker((ReactiveObject *) nearestPlayer);
             return TRUE;
         }
         if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
-            SetCurrentFunc(FlipFacingAndRotateYawFromMoveAlongCeilingSideContact(), 0);
+            SetCurrentFunc(&Met::AdvanceFlipFacingAndRotateYaw, 0);
             return TRUE;
         }
         if (playerOffset.mX > -0x40 && playerOffset.mX < 0x40) {
@@ -256,9 +175,11 @@ BOOL Met::AdvanceMoveAlongCeiling(s32 funcArgument) {
     return TRUE;
 }
 
+const TileBoundsRecord gMetCeilingSlideTopBounds = {0x1, -0x3000, 0x2000, {0x0}};
+
 void Met::StartSlide() {
     ReactiveObject::StartSlide();
-    MetFn ceilingFunc = MoveAlongCeilingFromStartSlide();
+    MetFn ceilingFunc = &Met::AdvanceMoveAlongCeiling;
     BOOL isCeilingFunc = mCurrentFunc == ceilingFunc;
     if (isCeilingFunc != 0) {
         mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2400000;
@@ -287,7 +208,7 @@ void Met::StopSlide() {
     mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, NULL);
     mMainTileContact.mOwnerSlot = -1;
     mUnk_3df = 0;
-    SetCurrentFunc(UpsideDownUntilRecoveredFromStopSlide(), 1);
+    SetCurrentFunc(&Met::AdvanceUpsideDownUntilRecovered, 1);
 }
 
 void Met::StartBeingCarried() {
@@ -317,7 +238,7 @@ BOOL Met::AdvanceBeingCarriedState() {
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
         mIsUpsideDown = 0;
         mRotation.mAngleX = 0;
-        SetCurrentFunc(MoveOnGroundFromBeingCarriedState(), 0);
+        SetCurrentFunc(&Met::AdvanceMoveOnGround, 0);
         mBehaviorState = 0;
         return TRUE;
     }
@@ -367,6 +288,8 @@ BOOL Met::AdvanceRecoveryCountdown() {
     return FALSE;
 }
 
+const u16 gMetRecoveryPitchOffsets[2] = {0xa00, 0xf600};
+
 BOOL Met::AdvanceUpsideDownUntilRecovered(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
@@ -400,7 +323,7 @@ BOOL Met::AdvanceUpsideDownUntilRecovered(s32 funcArgument) {
             mFacing = GetNearestHorizontalSignBit(this, &mPos);
             mIsUpsideDown = 0;
             mRotation.mAngleX = 0;
-            SetCurrentFunc(MoveOnGroundFromUpsideDownUntilRecovered(), 0);
+            SetCurrentFunc(&Met::AdvanceMoveOnGround, 0);
             return TRUE;
         }
     }
@@ -490,12 +413,12 @@ s32 Met::TryInitOnCreate() {
     if ((mModelKind & 2) != 0) {
         mModelKind = 2;
         mVelocity.y = 0;
-        SetCurrentFunc(UpsideDownUntilRecoveredFromTryInitOnCreate(), 0);
+        SetCurrentFunc(&Met::AdvanceUpsideDownUntilRecovered, 0);
     } else if (mModelKind == 0) {
-        SetCurrentFunc(MoveOnGroundFromTryInitOnCreate(), 0);
+        SetCurrentFunc(&Met::AdvanceMoveOnGround, 0);
     } else {
         mPos.y = mPos.y + 0x4000;
-        SetCurrentFunc(MoveAlongCeilingFromTryInitOnCreate(), 0);
+        SetCurrentFunc(&Met::AdvanceMoveAlongCeiling, 0);
     }
     return TRUE;
 }
@@ -503,7 +426,7 @@ s32 Met::TryInitOnCreate() {
 BOOL Met::AdvanceNormalState() {
     AdvanceUpsideDownPitchAndFunc(0);
     RefreshFallSlowdownAndAddRipple(-0x300);
-    MetFn ceilingFunc = MoveAlongCeilingFromNormalState();
+    MetFn ceilingFunc = &Met::AdvanceMoveAlongCeiling;
     BOOL isCeilingFunc = mCurrentFunc == ceilingFunc;
     if (isCeilingFunc != 0) {
         mVerticalTarget = 0x4000;
@@ -514,20 +437,20 @@ BOOL Met::AdvanceNormalState() {
 
 void Met::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
     u8 contactSide = ((mCollider.mHalfOverlapColumns[0] & 0x80000000) >> 31) ^ 1;
-    MetFn groundFunc = MoveOnGroundFromResolveContactWithPlayer();
+    MetFn groundFunc = &Met::AdvanceMoveOnGround;
     BOOL isGroundFunc = mCurrentFunc == groundFunc;
     if (isGroundFunc) {
         goto hit;
     }
     {
-        MetFn flipFacingFunc = FlipFacingAndRotateYawFromResolveContactWithPlayer();
+        MetFn flipFacingFunc = &Met::AdvanceFlipFacingAndRotateYaw;
         BOOL isFlipFacingFunc = mCurrentFunc == flipFacingFunc;
         if (isFlipFacingFunc) {
             goto hit;
         }
     }
     {
-        MetFn ceilingFunc = MoveAlongCeilingFromResolveContactWithPlayer();
+        MetFn ceilingFunc = &Met::AdvanceMoveAlongCeiling;
         BOOL isCeilingFunc = mCurrentFunc == ceilingFunc;
         if (isCeilingFunc == 0) {
             goto miss;
@@ -540,7 +463,7 @@ hit: {
             return;
         }
         mVelocity.y = 0;
-        SetCurrentFunc(UpsideDownUntilRecoveredFromResolveContactWithPlayerStomp(), 0);
+        SetCurrentFunc(&Met::AdvanceUpsideDownUntilRecovered, 0);
         return;
     }
     if (GetBlueShellSlideKind(otherObject) == 1) {
@@ -550,19 +473,19 @@ hit: {
         if (mFacing != contactSide) {
             return;
         }
-        MetFn sameGroundFunc = MoveOnGroundFromResolveContactWithPlayerShellSlide();
+        MetFn sameGroundFunc = &Met::AdvanceMoveOnGround;
         BOOL isSameGroundFunc = mCurrentFunc == sameGroundFunc;
         if (isSameGroundFunc == 0) {
             return;
         }
-        SetCurrentFunc(FlipFacingAndRotateYawFromResolveContactWithPlayerShellSlide(), 0);
+        SetCurrentFunc(&Met::AdvanceFlipFacingAndRotateYaw, 0);
     } else {
         TryResolveContactAndSetFacing(otherObject);
     }
     return;
 }
 miss: {
-    MetFn shellFunc = UpsideDownUntilRecoveredFromResolveContactWithPlayer();
+    MetFn shellFunc = &Met::AdvanceUpsideDownUntilRecovered;
     BOOL isShellFunc = mCurrentFunc == shellFunc;
     if (isShellFunc == 0) {
         return;
@@ -595,10 +518,10 @@ BOOL Met::TryResolveContactAndSetFacing(ReactiveObject *otherObject) {
 
 void Met::ResolveEnemyContact(Collider *collider, ReactiveObject *otherObject) {
     s32 contactDirection = mCollider.mHalfOverlapColumns[4];
-    MetFn groundFunc = MoveOnGroundFromResolveEnemyContact();
+    MetFn groundFunc = &Met::AdvanceMoveOnGround;
     BOOL isGroundFunc = mCurrentFunc == groundFunc;
     if (isGroundFunc == 0) {
-        MetFn ceilingFunc = MoveAlongCeilingFromResolveEnemyContact();
+        MetFn ceilingFunc = &Met::AdvanceMoveAlongCeiling;
         BOOL isCeilingFunc = mCurrentFunc == ceilingFunc;
         if (isCeilingFunc == 0) {
             return;
@@ -606,7 +529,7 @@ void Met::ResolveEnemyContact(Collider *collider, ReactiveObject *otherObject) {
     }
     u8 facing = mFacing;
     if ((facing == 1 && contactDirection > 0) || (facing == 0 && contactDirection < 0)) {
-        SetCurrentFunc(FlipFacingAndRotateYawFromResolveEnemyContact(), 0);
+        SetCurrentFunc(&Met::AdvanceFlipFacingAndRotateYaw, 0);
     }
 }
 
@@ -661,7 +584,7 @@ s32 Met::ReactToHazard() {
     mVelocity.x = gSideVelocityX[mFacing] >> 1;
     mVelocity.y = 0x3800;
     mVelocity.z = 0;
-    return SetCurrentFunc(UpsideDownUntilRecoveredFromReactToHazard(), 1);
+    return SetCurrentFunc(&Met::AdvanceUpsideDownUntilRecovered, 1);
 }
 
 void Met::AdvanceVisualsAfterMove() {
@@ -689,21 +612,9 @@ void Met::ReactToGroundPoundDive() {
     CreateEmitterAt(0xb7, &contactPos);
     CreateEmitterAt(0xb8, &contactPos);
     CreateEmitterAt(0xb9, &contactPos);
-    SetCurrentFunc(UpsideDownUntilRecoveredFromReactToGroundPoundDive(), 0);
+    SetCurrentFunc(&Met::AdvanceUpsideDownUntilRecovered, 0);
     mUnk_3df = 1;
     StartSlideFromStriker((ReactiveObject *) player);
     mTargetVelocity.x = gStrikerSlideVelocityXByFacing[isLeftOfPlayer];
     mVelocity.x = mTargetVelocity.x;
 }
-
-const s16 gMetSlideVelocityXByFacing[2] = {0x1800, -0x1800};
-const s16 gMetCeilingYawByFacing[2] = {-0x6000, 0x6000};
-const u16 gMetRecoveryPitchOffsets[2] = {0xa00, 0xf600};
-const s16 gMetMoveVelocityXByFacing[2] = {0x800, -0x800};
-const TileBoundsRecord gMetUndersideBounds = {0x0, 0x0, 0xc000};
-const TileBoundsRecord gMetTopBounds = {0x0, 0x0, 0x0};
-const TileBoundsRecord gMetSideBounds = {0x0, 0x6000, 0x6000};
-const TileBoundsRecord gMetCeilingSlideTopBounds = {0x1, -0x3000, 0x2000, {0x0}};
-const ColliderParams gMetColliderParams = {0x0, 0x7800, 0x8000, 0x7800, 0x4,
-                                           0x0, 0x93,   0xfffc, 0x0,    ResolveEnemyOrPlayerContact};
-ProcessKindRecord gMetRecord = {{CreateMet, 0x36, 0x44}, LoadMetBodyMetShellNsbmdAndMetNsbca};

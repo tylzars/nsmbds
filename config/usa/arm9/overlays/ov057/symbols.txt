@@ -86,10 +86,10 @@ gWanwanAwayVelocityXByFacing kind:data(any) addr:0x021754f4
 gWanwanAccelerationXByFacing kind:data(any) addr:0x021754fc
 gWanwanMaxVelocityXByFacing kind:data(any) addr:0x02175504
 gWanwanColliderParams kind:data(any) addr:0x0217550c
-@2962 kind:data(any) addr:0x02175540 local
-@2969 kind:data(any) addr:0x02175548 local
-@2948 kind:data(any) addr:0x02175550 local
-@2955 kind:data(any) addr:0x02175558 local
+@3160 kind:data(any) addr:0x02175540 local
+@3106 kind:data(any) addr:0x02175548 local
+@3102 kind:data(any) addr:0x02175550 local
+@3135 kind:data(any) addr:0x02175558 local
 gWanwanAnchorRecord kind:data(any) addr:0x02175560 ambiguous
 @3148 kind:data(any) addr:0x02175680 local
 @3141 kind:data(any) addr:0x02175688 local

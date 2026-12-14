@@ -85,9 +85,9 @@ gPointTables kind:data(any) addr:0x02188808
 gSunaSurfaceRecord kind:data(any) addr:0x02188830 ambiguous
 _ZTV11SunaSurface kind:data(word[69]) addr:0x0218883c
 data_ov097_02188844 kind:data(word[67]) addr:0x02188844
-@2506 kind:data(any) addr:0x02188950 local
+@2517 kind:data(any) addr:0x02188950 local
 @2491 kind:data(any) addr:0x02188958 local
-@2513 kind:data(any) addr:0x02188960 local
+@2523 kind:data(any) addr:0x02188960 local
 @3454 kind:data(any) addr:0x02188968 local
 gHeightBumpSurfaceRecord kind:data(any) addr:0x02188970 ambiguous
 @3494 kind:data(any) addr:0x02188a90 local

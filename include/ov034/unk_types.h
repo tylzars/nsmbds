@@ -39,14 +39,6 @@ public:
     BOOL AdvanceMoveAlongXUntilNoFlaggedTile(s32 funcArgument);
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(NetNokonokoFn newFunc, s32 funcArgument);
-    NetNokonokoFn JumpFromFlipFacing();
-    NetNokonokoFn MoveAlongXFromInit();
-    NetNokonokoFn FlipFacingFromMoveAlongY();
-    NetNokonokoFn MoveAlongYFromInit();
-    NetNokonokoFn MoveAlongYFromRotate();
-    NetNokonokoFn MoveAlongXFromRotate();
-    NetNokonokoFn MoveAlongYFromJumpLand();
-    NetNokonokoFn RotateToOtherDepthFromMoveAlongX();
 
     /* 3f4 */ ModelRenderAnimation mNetNokonokoNsbmdAndNsbca;
     /* 49c */ NetNokonokoFn mCurrentFunc;

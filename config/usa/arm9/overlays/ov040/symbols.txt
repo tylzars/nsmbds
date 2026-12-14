@@ -85,15 +85,15 @@ __sinit_koopa_key.cpp kind:function(arm,size=0x68) addr:0x02146654 local
 @4256 kind:data(any) addr:0x02146718 local
 gKindRecord114 kind:data(any) addr:0x02146720
 _ZTV11KoopaJrDemo kind:data(word[71]) addr:0x0214672c
-@3656 kind:data(any) addr:0x02146848 local
-@3663 kind:data(any) addr:0x02146850 local
-@3684 kind:data(any) addr:0x02146858 local
-@3677 kind:data(any) addr:0x02146860 local
-@3670 kind:data(any) addr:0x02146868 local
+@3908 kind:data(any) addr:0x02146848 local
+@3918 kind:data(any) addr:0x02146850 local
+@3904 kind:data(any) addr:0x02146858 local
+@3900 kind:data(any) addr:0x02146860 local
+@3914 kind:data(any) addr:0x02146868 local
 gPeachAndSignRecord kind:data(any) addr:0x02146870
-@4178 kind:data(any) addr:0x02146990 local
-@3909 kind:data(any) addr:0x02146998 local
-@3915 kind:data(any) addr:0x021469a0 local
+@4166 kind:data(any) addr:0x02146990 local
+@3901 kind:data(any) addr:0x02146998 local
+@3899 kind:data(any) addr:0x021469a0 local
 @3903 kind:data(any) addr:0x021469a8 local
 gKoopaKeyRecord kind:data(any) addr:0x021469b0
 _ZTV8KoopaKey kind:data(word[71]) addr:0x021469bc

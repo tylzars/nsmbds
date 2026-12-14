@@ -48,9 +48,6 @@ public:
     BOOL EnterCarriedStateOnContact();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(KoopaKeyFn *newFuncEntry);
-    static KoopaKeyFn AdvanceCarriedStateFunc();
-    static KoopaKeyFn AdvanceFirstStepOnlyFunc();
-    static KoopaKeyFn AdvancePathToMarkerThenDropFunc();
 
     /* 4a0 */ KoopaKeyFn *mCurrentFuncEntry;
     /* 4a4 */ s32 mParamObjectId;

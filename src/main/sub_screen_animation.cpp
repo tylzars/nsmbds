@@ -19,33 +19,31 @@
 #include "code_0205582c.h"
 #include "main/code_020a0edc.h"
 
-inline SubScreenAnimationFn SubScreenAnimation::DrawFirstMarkerFunc() {
-    return &SubScreenAnimation::DrawFirstMarker;
-}
+extern OamSourceEntry gFirstPartEntries[2];
 
-inline SubScreenAnimationFn SubScreenAnimation::AdvanceSecondPulseFunc() {
-    return &SubScreenAnimation::AdvanceSecondPulse;
-}
+extern OamSourceEntry gSecondPartEntries[3];
 
-inline SubScreenAnimationFn SubScreenAnimation::DrawSecondMarkerFunc() {
-    return &SubScreenAnimation::DrawSecondMarker;
-}
-
-inline SubScreenAnimationFn SubScreenAnimation::AdvanceFirstApproachFunc() {
-    return &SubScreenAnimation::AdvanceFirstApproach;
-}
-
-OamSourceEntry gFirstPartEntries[2] = {{{0x1f840f8}, {0x24}}, {{0x41f800e8}, {0xffff0026}}};
-EntryTable gAnimationTables[2] = {{gTargetFrames, 8}, {gSecondMarkerFrames, 2}};
-EntryTableRow gSecondMarkerFrames[2] = {{&gSecondMarkerFirstEntry, 0xc, 0}, {&gSecondMarkerSecondEntry, 0xc, 0}};
-OamSourceEntry gSecondPartEntries[3] = {{{0x81d040f8}, {0x0}}, {{0x81f040f8}, {0x8}}, {{0x801040f8}, {0xffff0010}}};
-EntryTableRow gTargetFrames[8] = {
-    {&gTargetEntry, 6, 0}, {gTargetAlternateEntries, 6, 0}, {&gTargetEntry, 6, 0}, {gTargetAlternateEntries, 6, 0},
-    {&gTargetEntry, 6, 0}, {gTargetAlternateEntries, 6, 0}, {&gTargetEntry, 6, 0}, {gTargetAlternateEntries, 6, 0}};
-OamSourceEntry gTargetAlternateEntries[2] = {{{0x41f800f0}, {0x1c}}, {{0x41f800e0}, {0xffff0020}}};
+u8 gSubBgPaletteFirstBytes[4];
 OamSourceEntry *gSubScreenEntryLists[7] = {gSecondPartEntries,       &gTargetEntry,      gTargetAlternateEntries,
                                            gFirstPartEntries,        &gFirstMarkerEntry, &gSecondMarkerFirstEntry,
                                            &gSecondMarkerSecondEntry};
+OamSourceEntry gSecondPartEntries[3] = {{{0x81d040f8}, {0x0}}, {{0x81f040f8}, {0x8}}, {{0x801040f8}, {0xffff0010}}};
+
+OamSourceEntry gFirstPartEntries[2] = {{{0x1f840f8}, {0x24}}, {{0x41f800e8}, {0xffff0026}}};
+
+EntryTable gAnimationTables[2] = {{gTargetFrames, 8}, {gSecondMarkerFrames, 2}};
+
+Unk02055978 *gLayoutBncdFiles[2];
+
+RectTable *gRectTables[2];
+
+OamSourceEntry gSecondMarkerSecondEntry = {{0x51f800f0}, {0xffff002e}};
+
+LayoutFile *gLayoutFiles[2];
+
+OamSourceEntry gTargetEntry = {{0x41f800f0}, {0xffff0018}};
+
+OamSourceEntry gSecondMarkerFirstEntry = {{0x41f800f0}, {0xffff002e}};
 
 void SetSecondLayoutSet(Unk02055978 *layoutBncdFile, LayoutFile *layoutFile, void *rectTable) {
     gLayoutBncdFiles[1] = layoutBncdFile;
@@ -249,6 +247,10 @@ void SubScreenAnimation::UpdateSubScreen() {
     }
 }
 
+OamSourceEntry gTargetAlternateEntries[2] = {{{0x41f800f0}, {0x1c}}, {{0x41f800e0}, {0xffff0020}}};
+
+OamSourceEntry gFirstMarkerEntry = {{0x41f800f0}, {0xffff002a}};
+
 void SubScreenAnimation::DrawSubScreen() {
     if (mDrawFunc) {
         (this->*mDrawFunc)();
@@ -258,11 +260,7 @@ void SubScreenAnimation::DrawSubScreen() {
     AddSubOamEntriesWithScale(gSubScreenEntryLists[0], mSecondPartPosX, mSecondPartPosY, 16, 0, 0, NULL, 0, NULL, 0);
 }
 
-OamSourceEntry gFirstMarkerEntry = {{0x41f800f0}, {0xffff002a}};
-
-inline SubScreenAnimationFn SubScreenAnimation::AdvanceLeaveFunc() {
-    return &SubScreenAnimation::AdvanceLeave;
-}
+EntryTableRow gSecondMarkerFrames[2] = {{&gSecondMarkerFirstEntry, 0xc, 0}, {&gSecondMarkerSecondEntry, 0xc, 0}};
 
 void SubScreenAnimation::ResetAnimation() {
     mIsFirstMarkerShown = TRUE;
@@ -272,8 +270,8 @@ void SubScreenAnimation::ResetAnimation() {
     if (mLevel == 0) {
         mTargetAnimation.SetupEntryTable(gAnimationTables, 0, 2, 0x1000, 0);
     }
-    mHandlerFunc = SubScreenAnimation::AdvanceFirstApproachFunc();
-    mDrawFunc = SubScreenAnimation::DrawFirstMarkerFunc();
+    mHandlerFunc = &SubScreenAnimation::AdvanceFirstApproach;
+    mDrawFunc = &SubScreenAnimation::DrawFirstMarker;
 }
 
 void SubScreenAnimation::AdvanceFirstApproach() {
@@ -281,8 +279,6 @@ void SubScreenAnimation::AdvanceFirstApproach() {
         EnterFirstPulseState();
     }
 }
-
-OamSourceEntry gSecondMarkerFirstEntry = {{0x41f800f0}, {0xffff002e}};
 
 void SubScreenAnimation::EnterFirstPulseState() {
     mIsFirstMarkerShown = FALSE;
@@ -293,9 +289,13 @@ void SubScreenAnimation::EnterFirstPulseState() {
     if (mLevel == 2) {
         mUnk_68 = 0x2000;
     }
-    mHandlerFunc = SubScreenAnimation::AdvanceFirstPulseFunc();
+    mHandlerFunc = &SubScreenAnimation::AdvanceFirstPulse;
     mDrawFunc = 0;
 }
+
+EntryTableRow gTargetFrames[8] = {
+    {&gTargetEntry, 6, 0}, {gTargetAlternateEntries, 6, 0}, {&gTargetEntry, 6, 0}, {gTargetAlternateEntries, 6, 0},
+    {&gTargetEntry, 6, 0}, {gTargetAlternateEntries, 6, 0}, {&gTargetEntry, 6, 0}, {gTargetAlternateEntries, 6, 0}};
 
 void SubScreenAnimation::AdvanceFirstPulse() {
     s32 randomValue;
@@ -329,16 +329,12 @@ void SubScreenAnimation::DrawFirstMarker() {
     AddSubOamEntriesWithScale(gSubScreenEntryLists[4], mFirstMarkerPosX, mFirstMarkerPosY, 16, 0, 0, NULL, 0, NULL, 0);
 }
 
-OamSourceEntry gSecondMarkerSecondEntry = {{0x51f800f0}, {0xffff002e}};
-
-OamSourceEntry gTargetEntry = {{0x41f800f0}, {0xffff0018}};
-
 void SubScreenAnimation::EnterSecondApproachState() {
     mIsFirstMarkerShown = 1;
     mSecondMarkerPosX = mMarkerStartPosX;
     mSecondMarkerPosY = mMarkerStartPosY;
-    mHandlerFunc = SubScreenAnimation::AdvanceSecondApproachFunc();
-    mDrawFunc = SubScreenAnimation::DrawSecondMarkerFunc();
+    mHandlerFunc = &SubScreenAnimation::AdvanceSecondApproach;
+    mDrawFunc = &SubScreenAnimation::DrawSecondMarker;
 }
 
 void SubScreenAnimation::AdvanceSecondApproach() {
@@ -348,10 +344,6 @@ void SubScreenAnimation::AdvanceSecondApproach() {
     mSecondMarkerAnimation.AdvanceEntryTable();
 }
 
-inline SubScreenAnimationFn SubScreenAnimation::AdvanceFirstPulseFunc() {
-    return &SubScreenAnimation::AdvanceFirstPulse;
-}
-
 void SubScreenAnimation::EnterSecondPulseState() {
     mIsFirstMarkerShown = 1;
     if (ApproachTargetValue2(&mLevel, 0, 1) != 0) {
@@ -359,7 +351,7 @@ void SubScreenAnimation::EnterSecondPulseState() {
     } else {
         mUnk_68 = 0x1000;
     }
-    mHandlerFunc = SubScreenAnimation::AdvanceSecondPulseFunc();
+    mHandlerFunc = &SubScreenAnimation::AdvanceSecondPulse;
     mTimer = 0x28;
     mBlinkTimer = mTimer + 0x20;
     mPulseCount = 0;
@@ -384,13 +376,9 @@ void SubScreenAnimation::AdvanceSecondPulse() {
     }
 }
 
-inline SubScreenAnimationFn SubScreenAnimation::AdvanceSecondApproachFunc() {
-    return &SubScreenAnimation::AdvanceSecondApproach;
-}
-
 void SubScreenAnimation::EnterLeaveState() {
     mIsFirstMarkerShown = 1;
-    mHandlerFunc = SubScreenAnimation::AdvanceLeaveFunc();
+    mHandlerFunc = &SubScreenAnimation::AdvanceLeave;
 }
 
 void SubScreenAnimation::AdvanceLeave() {
@@ -430,8 +418,3 @@ void SubScreenAnimation::DrawTarget() {
 }
 
 S16PointXY::~S16PointXY() {}
-
-u8 gSubBgPaletteFirstBytes[4];
-Unk02055978 *gLayoutBncdFiles[2];
-RectTable *gRectTables[2];
-LayoutFile *gLayoutFiles[2];

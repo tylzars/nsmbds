@@ -42,20 +42,6 @@ public:
     BOOL AdvanceDiveThenRise(s32 funcArgument);
     BOOL AdvanceMoveBelowSurface(s32 funcArgument);
     BOOL SetCurrentFunc(SurfaceJumperFn newFunc, s32 funcArg);
-    SurfaceJumperFn JumpArcFromContact();
-    SurfaceJumperFn MoveBelowFromInit();
-    SurfaceJumperFn ClearChildFromDefeatedFall();
-    SurfaceJumperFn JumpArcFromDiveThenRise();
-    SurfaceJumperFn DiveThenRiseFromTimer();
-    SurfaceJumperFn MoveBelowFromJumpArc();
-    SurfaceJumperFn DiveThenRiseFromNearViewEdge();
-    SurfaceJumperFn DefeatedFallFromBlueShell();
-    SurfaceJumperFn DefeatedFallFromContact();
-    SurfaceJumperFn DefeatedFallFromProjectile();
-    SurfaceJumperFn DefeatedFallFromPowerThree();
-    SurfaceJumperFn DefeatedFallFromGroundPound();
-    SurfaceJumperFn DiveThenRiseFromBossOrder();
-    SurfaceJumperFn DiveThenRiseFromNoBoss();
 
     /* 3f4 */ ModelRenderAnimation mPukupukuNsbmdAndNsbca;
     /* 49c */ s32 mBosspukuId;

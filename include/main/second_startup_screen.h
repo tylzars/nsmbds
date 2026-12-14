@@ -253,13 +253,6 @@ public:
     void DrawSubScreen();
     void UpdateSubScreen();
     void LoadSubScreen();
-    static SubScreenAnimationFn DrawFirstMarkerFunc();
-    static SubScreenAnimationFn AdvanceSecondPulseFunc();
-    static SubScreenAnimationFn DrawSecondMarkerFunc();
-    static SubScreenAnimationFn AdvanceFirstApproachFunc();
-    static SubScreenAnimationFn AdvanceLeaveFunc();
-    static SubScreenAnimationFn AdvanceFirstPulseFunc();
-    static SubScreenAnimationFn AdvanceSecondApproachFunc();
 
     /* 0x00 */ void (SubScreenAnimation::*mHandlerFunc)();
     /* 0x08 */ void (SubScreenAnimation::*mDrawFunc)();

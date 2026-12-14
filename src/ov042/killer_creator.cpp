@@ -9,6 +9,17 @@
 #include "main/code_0201ff20.h"
 #include "ov042/code_02147af0_ov042.h"
 
+KillerCreatorFn gAdvanceCreateWhilePlayerInRectFunc = &KillerCreator::AdvanceCreateWhilePlayerInRect;
+KillerCreatorFn gAdvanceCreateAtHeadOffsetsFunc = &KillerCreator::AdvanceCreateAtHeadOffsets;
+KillerCreatorFn gAdvanceCreateAtTailOffsetsFunc = &KillerCreator::AdvanceCreateAtTailOffsets;
+ProcessKindRecord gKillerCreatorRecord = {{CreateKillerCreator, 0x3a, 0x48}, LoadKillerNsbmdWrapper};
+
+const s32 gViewOffsetXByIndex[8] = {-65536, 1048576, 262144, 786432, 1048576, -65536, -65536, 1048576};
+// Not read. The data order of this file needs this object here; what it held is not known.
+static const s32 sUnreadTriple[3] = {1, 2, 3};
+
+const s32 gViewOffsetYByIndex[8] = {131072, 524288, -65536, 884736, 327680, -65536, 622592, 622592};
+
 Process *CreateKillerCreator(void) {
     return new KillerCreator();
 }
@@ -219,19 +230,3 @@ s32 KillerCreator::AdvanceOnExecute() {
     RequestEndUnlessMatchesSlotObject();
     return 1;
 }
-
-ProcessKindRecord gKillerCreatorRecord = {{CreateKillerCreator, 0x3a, 0x48}, LoadKillerNsbmdWrapper};
-inline KillerCreatorFn KillerCreator::AdvanceCreateWhilePlayerInRectFunc() {
-    return &KillerCreator::AdvanceCreateWhilePlayerInRect;
-}
-inline KillerCreatorFn KillerCreator::AdvanceCreateAtHeadOffsetsFunc() {
-    return &KillerCreator::AdvanceCreateAtHeadOffsets;
-}
-inline KillerCreatorFn KillerCreator::AdvanceCreateAtTailOffsetsFunc() {
-    return &KillerCreator::AdvanceCreateAtTailOffsets;
-}
-const s32 gViewOffsetXByIndex[8] = {-65536, 1048576, 262144, 786432, 1048576, -65536, -65536, 1048576};
-KillerCreatorFn gAdvanceCreateWhilePlayerInRectFunc = KillerCreator::AdvanceCreateWhilePlayerInRectFunc();
-KillerCreatorFn gAdvanceCreateAtHeadOffsetsFunc = KillerCreator::AdvanceCreateAtHeadOffsetsFunc();
-KillerCreatorFn gAdvanceCreateAtTailOffsetsFunc = KillerCreator::AdvanceCreateAtTailOffsetsFunc();
-const s32 gViewOffsetYByIndex[8] = {131072, 524288, -65536, 884736, 327680, -65536, 622592, 622592};

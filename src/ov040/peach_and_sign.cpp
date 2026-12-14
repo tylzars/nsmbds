@@ -19,16 +19,9 @@
 #include "code_02044cc8.h"
 #include "ov000/course_scene.h"
 
-inline PeachAndSignFn PeachAndSign::FlipSignFromSignWorldFlagSet() {
-    return &PeachAndSign::AdvanceFlipSignAfterRequest;
-}
-inline PeachAndSignFn PeachAndSign::KissFromOtherWorldEven() { return &PeachAndSign::AdvanceOhCryFallThankYouAndKiss; }
-inline PeachAndSignFn PeachAndSign::OhCryFromOtherWorldOdd() { return &PeachAndSign::AdvanceOhCryThenFlipSign; }
-inline PeachAndSignFn PeachAndSign::OhCryFromSignWorldOdd() { return &PeachAndSign::AdvanceOhCryThenFlipSign; }
-inline PeachAndSignFn PeachAndSign::KissFromSignWorldEven() { return &PeachAndSign::AdvanceOhCryFallThankYouAndKiss; }
-
+// Not read. The data order of this file needs this object here; what it held is not known.
+static const s32 sUnreadPair[2] = {1, 2};
 const TileBoundsRecord gPeachAndSignBoundsRecord = {0, 0, 0};
-
 ProcessKindRecord gPeachAndSignRecord = {{CreatePeachAndSign, 0x73, 0x85}, LoadPeachFilesAndW3SignAndW6Sign};
 
 Process *CreatePeachAndSign(void) {
@@ -419,20 +412,20 @@ s32 PeachAndSign::TryInitOnCreate() {
     if (gSaveCache.mWorldIndex == 1 || gSaveCache.mWorldIndex == 4) {
         if (IsNodeKindWorldFlagSet() == 0) {
             if ((mCreationParam & 1) != 0) {
-                SetCurrentFunc(OhCryFromSignWorldOdd(), 0);
+                SetCurrentFunc(&PeachAndSign::AdvanceOhCryThenFlipSign, 0);
             } else {
-                SetCurrentFunc(KissFromSignWorldEven(), 0);
+                SetCurrentFunc(&PeachAndSign::AdvanceOhCryFallThankYouAndKiss, 0);
             }
             mIsPeachShown = 1;
         } else {
-            SetCurrentFunc(FlipSignFromSignWorldFlagSet(), 0);
+            SetCurrentFunc(&PeachAndSign::AdvanceFlipSignAfterRequest, 0);
             mIsPeachShown = 0;
         }
     } else {
         if ((mCreationParam & 1) != 0) {
-            SetCurrentFunc(OhCryFromOtherWorldOdd(), 0);
+            SetCurrentFunc(&PeachAndSign::AdvanceOhCryThenFlipSign, 0);
         } else {
-            SetCurrentFunc(KissFromOtherWorldEven(), 0);
+            SetCurrentFunc(&PeachAndSign::AdvanceOhCryFallThankYouAndKiss, 0);
         }
         mIsPeachShown = 1;
     }

@@ -12,18 +12,9 @@
 #include "code_01ff9010.h"
 #include "ov057/wanwan_anchor.h"
 
-inline WanwanAnchorFn WanwanAnchor::SinkFromGiantPound() {
-    return &WanwanAnchor::AdvanceSinkToTarget;
-}
-inline WanwanAnchorFn WanwanAnchor::GroundPoundedFromSink() {
-    return &WanwanAnchor::AdvanceUntilGroundPounded;
-}
-inline WanwanAnchorFn WanwanAnchor::GroundPoundedFromInit() {
-    return &WanwanAnchor::AdvanceUntilGroundPounded;
-}
-inline WanwanAnchorFn WanwanAnchor::SinkFromNormalPound() {
-    return &WanwanAnchor::AdvanceSinkToTarget;
-}
+ProcessKindRecord gWanwanAnchorRecord = {{CreateWanwanAnchor, 0x2c, 0x3a}, LoadWPileNsbtxAndWanwanFiles};
+
+const s32 gChainLinkScale = 0x1000;
 
 Process *CreateWanwanAnchor(void) {
     return new WanwanAnchor;
@@ -142,11 +133,11 @@ BOOL WanwanAnchor::AdvanceUntilGroundPounded(s32 argument) {
         if (poundLevel != 1) {
             if (poundLevel == 2) {
                 mIsGiantGroundPound = 1;
-                SetCurrentFunc(SinkFromGiantPound(), 0);
+                SetCurrentFunc(&WanwanAnchor::AdvanceSinkToTarget, 0);
             }
         } else {
             mIsGiantGroundPound = 0;
-            SetCurrentFunc(SinkFromNormalPound(), 0);
+            SetCurrentFunc(&WanwanAnchor::AdvanceSinkToTarget, 0);
         }
     }
     return TRUE;
@@ -182,7 +173,7 @@ BOOL WanwanAnchor::AdvanceSinkToTarget(s32 argument) {
             pointValue = pointValue | groundPoundCount;
             SetPointValue(mPos.x, mPos.y, pointValue);
             if (groundPoundCount < 3) {
-                SetCurrentFunc(GroundPoundedFromSink(), 0);
+                SetCurrentFunc(&WanwanAnchor::AdvanceUntilGroundPounded, 0);
             } else {
                 mReleaseKind = 2;
                 for (s32 i = 0; i < 3; i++) {
@@ -228,7 +219,7 @@ s32 WanwanAnchor::TryInitOnCreate() {
     mBounds.InitWithBounds(this, -0x7000, startHeight, 0x6000, -0xf000, NULL, NULL, NULL, 0, 0, NULL);
     mBounds.AddToList();
     mCurrentFunc = 0;
-    SetCurrentFunc(GroundPoundedFromInit(), 0);
+    SetCurrentFunc(&WanwanAnchor::AdvanceUntilGroundPounded, 0);
     return TRUE;
 }
 
@@ -240,6 +231,8 @@ BOOL WanwanAnchor::AdvanceNormalState() {
     mBounds.RefreshBounds();
     return TRUE;
 }
+
+const s32 gChainTrailOffsetY = 0;
 
 s32 WanwanAnchor::DrawObject() {
     Vector drawPos(mPos);
@@ -262,7 +255,3 @@ s32 WanwanAnchor::Release() {
     mBounds.RemoveFromList();
     return TRUE;
 }
-
-ProcessKindRecord gWanwanAnchorRecord = {{CreateWanwanAnchor, 0x2c, 0x3a}, LoadWPileNsbtxAndWanwanFiles};
-const s32 gChainLinkScale = 0x1000;
-const s32 gChainTrailOffsetY = 0;

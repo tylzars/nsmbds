@@ -18,6 +18,20 @@
 #include "code_02044cc8.h"
 #include "ov000/tile_map_view_ov000.h"
 
+const s32 gSurfaceJumperSpeedPerCallByLevel[3] = {0x100, 0x200, 0x400};
+const s32 gSurfaceJumperAngleYStepByLevel[3] = {0x400, 0x800, 0xc00};
+const TileBoundsRecord gSurfaceJumperTileBounds = {0, 0, -0x10000};
+// Not read. The data order of this file needs this object here; what it held is not known.
+static const s32 sUnreadTriple[3] = {1, 2, 3};
+
+const s32 gSurfaceJumperMoveVelocityByFacing[2] = {0x1000, -0x1000};
+
+const u16 gSurfaceJumperNonChildVelocities[8] = {0x7000, 0x2000, 0x5400, 0x1c00, 0x5200, 0x1e00, 0x4e00, 0x1c00};
+
+const s16 gSurfaceJumperJumpAngleYByFacing[2] = {0x3000, -0x3000};
+// Not read. The data order of this file needs this object here; what it held is not known.
+static const s16 sUnreadPair2[2] = {1, 2};
+
 Process *CreateSurfaceJumper() {
     return new SurfaceJumper();
 }
@@ -34,83 +48,14 @@ BOOL SurfaceJumper::TryCreateModelsOrLocateTexture() {
     return mPukupukuNsbmdAndNsbca.TryInitModelAndAnm(pukupukuNsbmd, pukupukuNsbca, 0, 0, 0) != 0;
 }
 
-inline SurfaceJumperFn SurfaceJumper::JumpArcFromContact() {
-    return &SurfaceJumper::AdvanceJumpArc;
-}
-
-inline SurfaceJumperFn SurfaceJumper::MoveBelowFromInit() {
-    return &SurfaceJumper::AdvanceMoveBelowSurface;
-}
-
-inline SurfaceJumperFn SurfaceJumper::ClearChildFromDefeatedFall() {
-    return &SurfaceJumper::AdvanceClearChildAndEnd;
-}
-
-inline SurfaceJumperFn SurfaceJumper::JumpArcFromDiveThenRise() {
-    return &SurfaceJumper::AdvanceJumpArc;
-}
-
-inline SurfaceJumperFn SurfaceJumper::DiveThenRiseFromTimer() {
-    return &SurfaceJumper::AdvanceDiveThenRise;
-}
-
-inline SurfaceJumperFn SurfaceJumper::MoveBelowFromJumpArc() {
-    return &SurfaceJumper::AdvanceMoveBelowSurface;
-}
-
-inline SurfaceJumperFn SurfaceJumper::DiveThenRiseFromNearViewEdge() {
-    return &SurfaceJumper::AdvanceDiveThenRise;
-}
-
-inline SurfaceJumperFn SurfaceJumper::DefeatedFallFromBlueShell() {
-    return &SurfaceJumper::AdvanceDefeatedFall;
-}
-
-inline SurfaceJumperFn SurfaceJumper::DefeatedFallFromContact() {
-    return &SurfaceJumper::AdvanceDefeatedFall;
-}
-
-inline SurfaceJumperFn SurfaceJumper::DefeatedFallFromProjectile() {
-    return &SurfaceJumper::AdvanceDefeatedFall;
-}
-
-inline SurfaceJumperFn SurfaceJumper::DefeatedFallFromPowerThree() {
-    return &SurfaceJumper::AdvanceDefeatedFall;
-}
-
-inline SurfaceJumperFn SurfaceJumper::DefeatedFallFromGroundPound() {
-    return &SurfaceJumper::AdvanceDefeatedFall;
-}
-
-inline SurfaceJumperFn SurfaceJumper::DiveThenRiseFromBossOrder() {
-    return &SurfaceJumper::AdvanceDiveThenRise;
-}
-
-inline SurfaceJumperFn SurfaceJumper::DiveThenRiseFromNoBoss() {
-    return &SurfaceJumper::AdvanceDiveThenRise;
-}
-
-const s16 gSurfaceJumperJumpAngleYByFacing[2] = {0x3000, -0x3000};
-const s32 gSurfaceJumperMoveVelocityByFacing[2] = {0x1000, -0x1000};
-const s32 gSurfaceJumperAngleYStepByLevel[3] = {0x400, 0x800, 0xc00};
-const TileBoundsRecord gSurfaceJumperTileBounds = {0, 0, -0x10000};
-const s32 gSurfaceJumperDiveAccelerations[3] = {-0x400, -0x600, -0x800};
-const s32 gSurfaceJumperSpeedPerCallByLevel[3] = {0x100, 0x200, 0x400};
 // Row picked by a random value from 0 to 3: the upward speed first, the sideways speed second.
-const u16 gSurfaceJumperJumpVelocities[4][2] = {{0x6000, 0x2000}, {0x6400, 0x1c00}, {0x6200, 0x1e00}, {0x5e00, 0x1c00}};
-const u16 gSurfaceJumperNonChildVelocities[8] = {0x7000, 0x2000, 0x5400, 0x1c00, 0x5200, 0x1e00, 0x4e00, 0x1c00};
-const s32 gSurfaceJumperMoveVelocitiesByLevel[3][2] = {{0x2000, -0x2000}, {0x3000, -0x3000}, {0x4000, -0x4000}};
-const ColliderParams gSurfaceJumperColliderParams = {0, 0,    0x4000, 0x4000, 4,
-                                                     0, 0x93, -2,     0,      ResolveEnemyOrPlayerContact};
-
-ProcessKindRecord gSurfaceJumperRecord = {{CreateSurfaceJumper, 0x88, 0x9a}, LoadPukupukuFiles};
 
 void SurfaceJumper::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *otherObject) {
     s32 stompResult = 0;
     if (GetBlueShellSlideKind(otherObject) == 1) {
         return;
     }
-    SurfaceJumperFn jumpArcFunc = JumpArcFromContact();
+    SurfaceJumperFn jumpArcFunc = &SurfaceJumper::AdvanceJumpArc;
     BOOL isJumpArc = mCurrentFunc == jumpArcFunc;
     if (isJumpArc != 0) {
         stompResult = ResolveStompContact(ownCollider, 0x480, 1, 1);
@@ -118,7 +63,7 @@ void SurfaceJumper::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObje
     if (stompResult == 1) {
         ReactToStomp();
         mBehaviorState = 0;
-        SetCurrentFunc(DefeatedFallFromContact(), 0);
+        SetCurrentFunc(&SurfaceJumper::AdvanceDefeatedFall, 0);
     } else if (stompResult == 2) {
         ((SlotPlayer *) otherObject)->TryJumpWithSpeed(0x3480, 0, 0, 1, 0);
         if (mVelocity.y > 0) {
@@ -142,13 +87,13 @@ void SurfaceJumper::ReactToStomp() {
 void SurfaceJumper::ReactToProjectile() {
     ReactiveObject::ReactToProjectile();
     mBehaviorState = 0;
-    SetCurrentFunc(DefeatedFallFromProjectile(), 1);
+    SetCurrentFunc(&SurfaceJumper::AdvanceDefeatedFall, 1);
 }
 
 void SurfaceJumper::ReactToBlueShellSlide() {
     ReactiveObject::ReactToBlueShellSlide();
     mBehaviorState = 0;
-    SetCurrentFunc(DefeatedFallFromBlueShell(), 1);
+    SetCurrentFunc(&SurfaceJumper::AdvanceDefeatedFall, 1);
 }
 
 void SurfaceJumper::ReactToGroundPoundDive() {
@@ -177,11 +122,13 @@ void SurfaceJumper::ReactToGroundPoundDive() {
     }
     StartSoundId(SE_EMY_KAME_KERU, &centerPos);
     mBehaviorState = 0;
-    SetCurrentFunc(DefeatedFallFromGroundPound(), 1);
+    SetCurrentFunc(&SurfaceJumper::AdvanceDefeatedFall, 1);
 }
 
+const u16 gSurfaceJumperJumpVelocities[4][2] = {{0x6000, 0x2000}, {0x6400, 0x1c00}, {0x6200, 0x1e00}, {0x5e00, 0x1c00}};
+
 void SurfaceJumper::ReactToPowerThreeContact() {
-    SetCurrentFunc(DefeatedFallFromPowerThree(), 2);
+    SetCurrentFunc(&SurfaceJumper::AdvanceDefeatedFall, 2);
     ReactiveObject::ReactToPowerThreeContact();
     mBehaviorState = 0;
 }
@@ -283,11 +230,11 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 funcArgument) {
                         }
                         if (actionOrderResult == 0) {
                             mUnk_4c2 = 1;
-                            SetCurrentFunc(DiveThenRiseFromBossOrder(), 0);
+                            SetCurrentFunc(&SurfaceJumper::AdvanceDiveThenRise, 0);
                         }
                     } else {
                         mUnk_4c2 = 1;
-                        SetCurrentFunc(DiveThenRiseFromNoBoss(), 0);
+                        SetCurrentFunc(&SurfaceJumper::AdvanceDiveThenRise, 0);
                     }
                 }
             }
@@ -323,12 +270,12 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 funcArgument) {
                 }
                 if (mUnk_4c2 == 0 && isNearViewEdge == 1) {
                     mUnk_4c2 = 1;
-                    SetCurrentFunc(DiveThenRiseFromNearViewEdge(), 0);
+                    SetCurrentFunc(&SurfaceJumper::AdvanceDiveThenRise, 0);
                 }
             } else {
                 mUnk_4c2 = mUnk_4c2 + 1;
                 if (mUnk_4c2 == 20) {
-                    SetCurrentFunc(DiveThenRiseFromTimer(), 0);
+                    SetCurrentFunc(&SurfaceJumper::AdvanceDiveThenRise, 0);
                 }
             }
             mPukupukuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -381,7 +328,7 @@ BOOL SurfaceJumper::AdvanceDiveThenRise(s32 funcArgument) {
             CreateEmitters165And166At(surfacePos);
             StartSoundId(SE_OBJ_SPRAY, &mPos);
             AddSurfaceRipple(mPos.x, 1);
-            SetCurrentFunc(JumpArcFromDiveThenRise(), 0);
+            SetCurrentFunc(&SurfaceJumper::AdvanceJumpArc, 0);
             return TRUE;
         }
         if (mVelocity.y == mVerticalTarget) {
@@ -467,7 +414,7 @@ BOOL SurfaceJumper::AdvanceJumpArc(s32 funcArgument) {
                 AddSurfaceRipple(mPos.x, 1);
                 mVelocity.x = gSurfaceJumperMoveVelocitiesByLevel[mLevel][mFacing];
                 mVelocity.y = -0x1800;
-                SetCurrentFunc(MoveBelowFromJumpArc(), 0);
+                SetCurrentFunc(&SurfaceJumper::AdvanceMoveBelowSurface, 0);
                 return TRUE;
             }
         }
@@ -475,6 +422,8 @@ BOOL SurfaceJumper::AdvanceJumpArc(s32 funcArgument) {
     }
     return TRUE;
 }
+
+ProcessKindRecord gSurfaceJumperRecord = {{CreateSurfaceJumper, 0x88, 0x9a}, LoadPukupukuFiles};
 
 BOOL SurfaceJumper::AdvanceDefeatedFall(s32 defeatKind) {
     if (mCurrentFuncStep == 0) {
@@ -536,7 +485,7 @@ BOOL SurfaceJumper::AdvanceDefeatedFall(s32 defeatKind) {
             mUnk_4c2 = 1;
         }
         if (mPos.y < gSurfaceHeights[gCurrentSlot] - 0x60000) {
-            SetCurrentFunc(ClearChildFromDefeatedFall(), 0);
+            SetCurrentFunc(&SurfaceJumper::AdvanceClearChildAndEnd, 0);
         }
     }
     return TRUE;
@@ -555,6 +504,9 @@ BOOL SurfaceJumper::AdvanceClearChildAndEnd(s32 funcArgument) {
     return TRUE;
 }
 
+const ColliderParams gSurfaceJumperColliderParams = {0, 0,    0x4000, 0x4000, 4,
+                                                     0, 0x93, -2,     0,      ResolveEnemyOrPlayerContact};
+
 void SurfaceJumper::AdvanceCurrentFunc(s32 funcArg) {
     (this->*mCurrentFunc)(funcArg);
 }
@@ -566,6 +518,10 @@ BOOL SurfaceJumper::AdvanceNormalState() {
     }
     return TRUE;
 }
+
+const s32 gSurfaceJumperDiveAccelerations[3] = {-0x400, -0x600, -0x800};
+
+const s32 gSurfaceJumperMoveVelocitiesByLevel[3][2] = {{0x2000, -0x2000}, {0x3000, -0x3000}, {0x4000, -0x4000}};
 
 s32 SurfaceJumper::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
@@ -598,7 +554,7 @@ s32 SurfaceJumper::TryInitOnCreate() {
     mViewLeftX = gViewLeft[0];
     mViewRightX = mViewLeftX + 0x100000;
     mPukupukuNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
-    SetCurrentFunc(MoveBelowFromInit(), 0);
+    SetCurrentFunc(&SurfaceJumper::AdvanceMoveBelowSurface, 0);
     return TRUE;
 }
 

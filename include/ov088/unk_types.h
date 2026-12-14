@@ -71,18 +71,6 @@ public:
     void NopStateHandler();
     void AdvanceHoldAfterAddSpeed();
     void EnterHoldAfterAddSpeedState();
-    static MirroredLinePairFn AdvanceHoldAfterAddSpeedFunc();
-    static MirroredLinePairFn AdvanceAddSpeedToAngleFunc();
-    static MirroredLinePairFn NopStateHandlerFunc();
-    static MirroredLinePairFn EnterSpeedCyclesStateFunc();
-    static MirroredLinePairFn EnterHoldAfterSubtractSpeedStateFunc();
-    static MirroredLinePairFn NopEnterAngleTowardZeroStateFunc();
-    static MirroredLinePairFn EnterAddSpeedToAngleStateFunc();
-    static MirroredLinePairFn AdvanceHoldAfterSubtractSpeedFunc();
-    static MirroredLinePairFn AdvanceAngleTowardZeroFunc();
-    static MirroredLinePairFn AdvanceAngleTowardLimitFunc();
-    static MirroredLinePairFn AdvanceSubtractSpeedFromAngleFunc();
-    static MirroredLinePairFn EnterHoldAfterAddSpeedStateFunc();
 
     /* 3f4 */ AngleLine mLines[2];
     /* 4d4 */ ThreePartQuad mThreePartQuads[2];

@@ -18,19 +18,25 @@
 #include "code_02044cc8.h"
 #include "ov000/course_scene.h"
 
-inline KoopaKeyFn KoopaKey::AdvanceCarriedStateFunc() {
-    return &KoopaKey::AdvanceCarriedState;
-}
-
-inline KoopaKeyFn KoopaKey::AdvanceFirstStepOnlyFunc() {
-    return &KoopaKey::AdvanceFirstStepOnly;
-}
-
-inline KoopaKeyFn KoopaKey::AdvancePathToMarkerThenDropFunc() {
-    return &KoopaKey::AdvancePathToMarkerThenDrop;
-}
+const TileBoundsRecord gKoopaKeySideBounds = {0, 0xc000, 0x8000};
+KoopaKeyFn gKoopaKeyDefaultFuncEntry = &KoopaKey::AdvancePathToMarkerThenDrop;
+const TileBoundsRecord gKoopaKeyTopBounds = {0, 0, 0};
+KoopaKeyFn gKoopaKeyFirstStepFuncEntry = &KoopaKey::AdvanceFirstStepOnly;
+KoopaKeyFn gKoopaKeyCarriedFuncEntry = &KoopaKey::AdvanceCarriedState;
+const ColliderParams gKoopaKeyColliderParams = {0, 0x12000, 0xc000, 0x12000, 6, 0, 3, 0xfffe, 0, NULL};
 
 inline ModelObject::~ModelObject() {}
+
+ProcessKindRecord gKoopaKeyRecord = {{CreateKoopaKey, 0x5d, 0x79}, LoadKoopaKeyNsbmd};
+
+const s32 gNoMarkerPositionsByIndex[8][3] = {{0x2e8000, 0xffe30000, 0},
+                                             {0x388000, 0xfff20000, 0},
+                                             {0x208000, 0xffe20000, 0},
+                                             {0x278000, 0xffe30000, 0},
+                                             {0x2f8000, 0xffe80000, 0},
+                                             {0, 0, 0},
+                                             {0, 0, 0},
+                                             {0, 0, 0}};
 
 Process *CreateKoopaKey(void) {
     return new KoopaKey();
@@ -537,19 +543,3 @@ s32 KoopaKey::DrawObject() {
     }
     return 1;
 }
-
-KoopaKeyFn gKoopaKeyDefaultFuncEntry = KoopaKey::AdvancePathToMarkerThenDropFunc();
-KoopaKeyFn gKoopaKeyFirstStepFuncEntry = KoopaKey::AdvanceFirstStepOnlyFunc();
-KoopaKeyFn gKoopaKeyCarriedFuncEntry = KoopaKey::AdvanceCarriedStateFunc();
-const TileBoundsRecord gKoopaKeySideBounds = {0, 0xc000, 0x8000};
-const TileBoundsRecord gKoopaKeyTopBounds = {0, 0, 0};
-const ColliderParams gKoopaKeyColliderParams = {0, 0x12000, 0xc000, 0x12000, 6, 0, 3, 0xfffe, 0, NULL};
-const s32 gNoMarkerPositionsByIndex[8][3] = {{0x2e8000, 0xffe30000, 0},
-                                             {0x388000, 0xfff20000, 0},
-                                             {0x208000, 0xffe20000, 0},
-                                             {0x278000, 0xffe30000, 0},
-                                             {0x2f8000, 0xffe80000, 0},
-                                             {0, 0, 0},
-                                             {0, 0, 0},
-                                             {0, 0, 0}};
-ProcessKindRecord gKoopaKeyRecord = {{CreateKoopaKey, 0x5d, 0x79}, LoadKoopaKeyNsbmd};

@@ -40,16 +40,6 @@ public:
     void NopDonketu();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(DonketuFn *newFuncEntry);
-    static DonketuFn AdvanceJumpUntilGroundFunc();
-    static DonketuFn AdvanceAccelerateInFacingFunc();
-    static DonketuFn AdvanceApproachZeroVelocityXFunc();
-    static DonketuFn AdvanceFlipFacingAndSetColliderBoxFunc();
-    static DonketuFn AdvanceSlideUntilVelocityZeroFunc();
-    static DonketuFn AdvanceTimerThenEnterByPlayerFunc();
-    static DonketuFn AdvanceRemoveColliderRotateXThenEndFunc();
-    static DonketuFn AdvanceUntilFirstTimerEndsFunc();
-    static DonketuFn AdvanceFlipFacingAndRotateYawFunc();
-    static DonketuFn AdvanceMoveUntilEdgeOrWallFunc();
 
     /* 4bc */ s32 mColliderOffsetHorizontal;
     /* 4c0 */ s32 mColliderOffsetVertical;

@@ -9,6 +9,15 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
+DonketuFn gDonketuInitialFuncEntry = &Donketu::AdvanceUntilFirstTimerEnds;
+DonketuFn gDonketuDefaultFuncEntry = &Donketu::AdvanceMoveUntilEdgeOrWall;
+DonketuFn gDonketuHandler = &Donketu::AdvanceFlipFacingAndRotateYaw;
+DonketuFn gDonketuJumpUntilGroundFuncEntry = &Donketu::AdvanceJumpUntilGround;
+DonketuFn gDonketuAccelerateInFacingFuncEntry = &Donketu::AdvanceAccelerateInFacing;
+const s32 gDonketuSpeedPerCallBySurfaceFlag[2] = {0x200, 0x100};
+DonketuFn gDonketuApproachZeroVelocityXFuncEntry = &Donketu::AdvanceApproachZeroVelocityX;
+DonketuFn gDonketuFlipFacingAndBoxFuncEntry = &Donketu::AdvanceFlipFacingAndSetColliderBox;
+
 static inline BOOL IsSameFuncEntryForEnemyContact(DonketuFn *funcEntry, DonketuFn *otherFuncEntry) {
     return funcEntry == otherFuncEntry;
 }
@@ -16,6 +25,23 @@ static inline BOOL IsSameFuncEntryForEnemyContact(DonketuFn *funcEntry, DonketuF
 static inline BOOL func_ov036_02142724_inline(DonketuFn *funcEntry, DonketuFn *otherFuncEntry) {
     return funcEntry == otherFuncEntry;
 }
+
+const s32 gDonketuMoveVelocityXByFacing[2] = {0xa00, -0xa00};
+
+DonketuFn gDonketuSlideUntilZeroFuncEntry = &Donketu::AdvanceSlideUntilVelocityZero;
+
+DonketuFn gDonketuTimerThenEnterFuncEntry = &Donketu::AdvanceTimerThenEnterByPlayer;
+
+DonketuFn gUnreadRemoveColliderRotateXThenEnd = &Donketu::AdvanceRemoveColliderRotateXThenEnd;
+
+ProcessKindRecord gDonketuRecord = {{CreateDonketu, 0x5b, 0x7f}, LoadDonketuFiles};
+
+const ColliderParams gDonketuColliderParams = {0, 0xc000, 0xd000, 0xc000, 4,
+                                               0, 0x93,   0x5f8,  0,      ResolveEnemyOrPlayerContact};
+
+const TileBoundsRecord gDonketuSideBounds = {0, 0x8000, 0x8000};
+// Not read. The data order of this file needs this object here; what it held is not known.
+static const s32 sUnreadTriple[3] = {1, 2, 3};
 
 Process *CreateDonketu() {
     return new Donketu();
@@ -384,6 +410,10 @@ BOOL Donketu::AdvanceAccelerateInFacing() {
     return TRUE;
 }
 
+const TileBoundsRecord gDonketuTopBounds = {0, 0, 0};
+
+const s32 gDonketuAccelTargetXByFacing[2] = {0x2000, -0x2000};
+
 BOOL Donketu::AdvanceApproachZeroVelocityX() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -660,52 +690,3 @@ BOOL Donketu::AdvanceNormalState() {
     }
     return TRUE;
 }
-
-DonketuFn gDonketuInitialFuncEntry = Donketu::AdvanceUntilFirstTimerEndsFunc();
-DonketuFn gDonketuDefaultFuncEntry = Donketu::AdvanceMoveUntilEdgeOrWallFunc();
-const s32 gDonketuMoveVelocityXByFacing[2] = {0xa00, -0xa00};
-const s32 gDonketuAccelTargetXByFacing[2] = {0x2000, -0x2000};
-const s32 gDonketuSpeedPerCallBySurfaceFlag[2] = {0x200, 0x100};
-inline DonketuFn Donketu::AdvanceJumpUntilGroundFunc() {
-    return &Donketu::AdvanceJumpUntilGround;
-}
-inline DonketuFn Donketu::AdvanceAccelerateInFacingFunc() {
-    return &Donketu::AdvanceAccelerateInFacing;
-}
-inline DonketuFn Donketu::AdvanceApproachZeroVelocityXFunc() {
-    return &Donketu::AdvanceApproachZeroVelocityX;
-}
-inline DonketuFn Donketu::AdvanceFlipFacingAndSetColliderBoxFunc() {
-    return &Donketu::AdvanceFlipFacingAndSetColliderBox;
-}
-inline DonketuFn Donketu::AdvanceSlideUntilVelocityZeroFunc() {
-    return &Donketu::AdvanceSlideUntilVelocityZero;
-}
-inline DonketuFn Donketu::AdvanceTimerThenEnterByPlayerFunc() {
-    return &Donketu::AdvanceTimerThenEnterByPlayer;
-}
-inline DonketuFn Donketu::AdvanceRemoveColliderRotateXThenEndFunc() {
-    return &Donketu::AdvanceRemoveColliderRotateXThenEnd;
-}
-inline DonketuFn Donketu::AdvanceUntilFirstTimerEndsFunc() {
-    return &Donketu::AdvanceUntilFirstTimerEnds;
-}
-inline DonketuFn Donketu::AdvanceFlipFacingAndRotateYawFunc() {
-    return &Donketu::AdvanceFlipFacingAndRotateYaw;
-}
-inline DonketuFn Donketu::AdvanceMoveUntilEdgeOrWallFunc() {
-    return &Donketu::AdvanceMoveUntilEdgeOrWall;
-}
-DonketuFn gDonketuHandler = Donketu::AdvanceFlipFacingAndRotateYawFunc();
-DonketuFn gDonketuJumpUntilGroundFuncEntry = Donketu::AdvanceJumpUntilGroundFunc();
-DonketuFn gDonketuAccelerateInFacingFuncEntry = Donketu::AdvanceAccelerateInFacingFunc();
-DonketuFn gDonketuApproachZeroVelocityXFuncEntry = Donketu::AdvanceApproachZeroVelocityXFunc();
-DonketuFn gDonketuFlipFacingAndBoxFuncEntry = Donketu::AdvanceFlipFacingAndSetColliderBoxFunc();
-DonketuFn gDonketuSlideUntilZeroFuncEntry = Donketu::AdvanceSlideUntilVelocityZeroFunc();
-DonketuFn gDonketuTimerThenEnterFuncEntry = Donketu::AdvanceTimerThenEnterByPlayerFunc();
-DonketuFn gUnreadRemoveColliderRotateXThenEnd = Donketu::AdvanceRemoveColliderRotateXThenEndFunc();
-const TileBoundsRecord gDonketuTopBounds = {0, 0, 0};
-const TileBoundsRecord gDonketuSideBounds = {0, 0x8000, 0x8000};
-const ColliderParams gDonketuColliderParams = {0, 0xc000, 0xd000, 0xc000, 4,
-                                               0, 0x93,   0x5f8,  0,      ResolveEnemyOrPlayerContact};
-ProcessKindRecord gDonketuRecord = {{CreateDonketu, 0x5b, 0x7f}, LoadDonketuFiles};

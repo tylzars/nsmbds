@@ -40,10 +40,6 @@ public:
     void CreateWanwans(s32 count);
     void AdvanceCurrentFunc(s32 argument);
     BOOL SetCurrentFunc(WanwanAnchorFn newFunc, s32 argument);
-    WanwanAnchorFn SinkFromNormalPound();
-    WanwanAnchorFn GroundPoundedFromInit();
-    WanwanAnchorFn GroundPoundedFromSink();
-    WanwanAnchorFn SinkFromGiantPound();
 
     /* 3f4 */ Bounds mBounds;
     /* 460 */ WPileQuad mQuad;

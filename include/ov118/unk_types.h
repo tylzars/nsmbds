@@ -67,13 +67,6 @@ public:
     BOOL AdvanceUntilRidden(s32 funcArgument);
     BOOL IsRiddenByGroupOne();
     void SetCurrentFunc(SavageLiftFn newFunc, s32 argument);
-    SavageLiftFn StoppedFunc();
-    SavageLiftFn VelocityUntilDistanceFunc();
-    SavageLiftFn LowerThenRiseFunc();
-    SavageLiftFn UntilRiddenFunc();
-    SavageLiftFn WaitTimerFunc();
-    SavageLiftFn TiltWithSineHeightFunc();
-    SavageLiftFn VelocityToZeroThenSineWaveFunc();
     void AdvanceSequence();
 
     /* 3f4 */ ModelRender mSavageLiftNsbmd;
