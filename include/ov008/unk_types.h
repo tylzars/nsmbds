@@ -58,14 +58,6 @@ public:
     void EnterFollowPath();
     void AdvanceStartOnHandlersEnabled();
     void NopStateHandler();
-    static ScriptedCursorFn AdvanceHideTimerFunc();
-    static ScriptedCursorFn AdvanceFollowPathFunc();
-    static ScriptedCursorFn EnterFollowPathFunc();
-    static ScriptedCursorFn AdvanceEndTimerFunc();
-    static ScriptedCursorFn EnterHideTimerFunc();
-    static ScriptedCursorFn EnterEndTimerFunc();
-    static ScriptedCursorFn NopStateHandlerFunc();
-    static ScriptedCursorFn AdvanceStartOnHandlersEnabledFunc();
 
     /* 120 */ ModelRenderAnimation mCursorModel;
     /* 1c8 */ ModelRenderAnimation mPlayerCursorNsbmdAndMoveNsbca;

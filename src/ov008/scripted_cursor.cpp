@@ -13,48 +13,16 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-inline ScriptedCursorFn ScriptedCursor::AdvanceHideTimerFunc() {
-    return &ScriptedCursor::AdvanceHideTimer;
-}
-
-inline ScriptedCursorFn ScriptedCursor::AdvanceFollowPathFunc() {
-    return &ScriptedCursor::AdvanceFollowPath;
-}
-
-inline ScriptedCursorFn ScriptedCursor::EnterFollowPathFunc() {
-    return &ScriptedCursor::EnterFollowPath;
-}
-
-inline ScriptedCursorFn ScriptedCursor::AdvanceEndTimerFunc() {
-    return &ScriptedCursor::AdvanceEndTimer;
-}
-
-inline ScriptedCursorFn ScriptedCursor::EnterHideTimerFunc() {
-    return &ScriptedCursor::EnterHideTimer;
-}
-
-inline ScriptedCursorFn ScriptedCursor::EnterEndTimerFunc() {
-    return &ScriptedCursor::EnterEndTimer;
-}
-
-inline ScriptedCursorFn ScriptedCursor::NopStateHandlerFunc() {
-    return &ScriptedCursor::NopStateHandler;
-}
-
-inline ScriptedCursorFn ScriptedCursor::AdvanceStartOnHandlersEnabledFunc() {
-    return &ScriptedCursor::AdvanceStartOnHandlersEnabled;
-}
+ProcessKindRecord gScriptedCursorRecord = {{CreateScriptedCursor, 0x140, 0x127}, AcquireScriptedCursorFiles};
+CursorFilePair gCursorFilePairs[2] = {{0x61c, 0x61b}, {0x61e, 0x61d}};
 
 void (ScriptedCursor::*gScriptedCursorEnterFuncs[])() = {
-    ScriptedCursor::NopStateHandlerFunc(), ScriptedCursor::EnterFollowPathFunc(), ScriptedCursor::EnterHideTimerFunc(),
-    ScriptedCursor::EnterEndTimerFunc()};
+    &ScriptedCursor::NopStateHandler, &ScriptedCursor::EnterFollowPath, &ScriptedCursor::EnterHideTimer,
+    &ScriptedCursor::EnterEndTimer};
 
 void (ScriptedCursor::*gScriptedCursorStateFuncs[])() = {
-    ScriptedCursor::AdvanceStartOnHandlersEnabledFunc(), ScriptedCursor::AdvanceFollowPathFunc(),
-    ScriptedCursor::AdvanceHideTimerFunc(), ScriptedCursor::AdvanceEndTimerFunc()};
-
-const u16 gTexturePaletteOffsetByKind[2] = {0, 0xffff};
-CursorFilePair gCursorFilePairs[2] = {{0x61c, 0x61b}, {0x61e, 0x61d}};
+    &ScriptedCursor::AdvanceStartOnHandlersEnabled, &ScriptedCursor::AdvanceFollowPath,
+    &ScriptedCursor::AdvanceHideTimer, &ScriptedCursor::AdvanceEndTimer};
 
 void RoamingModel::DrawModelsWithTexPlttBase(MtxFx43 *drawMatrix, Vector *scale, Vector *roamingOffset) {
     u16 tableValue = gTexturePaletteOffsetByKind[mKind];
@@ -409,5 +377,3 @@ BOOL AcquireScriptedCursorFiles(void) {
     AcquireHeapFileInActiveSlots(FILE_MAP_CURSOR_PEACH_NSBCA, 0);
     return TRUE;
 }
-
-ProcessKindRecord gScriptedCursorRecord = {{CreateScriptedCursor, 0x140, 0x127}, AcquireScriptedCursorFiles};

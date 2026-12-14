@@ -2292,15 +2292,15 @@ gHiddenBlockRecord kind:data(word[3]) addr:0x021271dc
 @3988 kind:data(any) addr:0x0212730c local
 @3978 kind:data(any) addr:0x02127314 local
 _ZTV12SegmentChain kind:data(word[69]) addr:0x0212731c
-@3419 kind:data(any) addr:0x02127430 local
-@3426 kind:data(any) addr:0x02127438 local
-@3440 kind:data(any) addr:0x02127440 local
-@3454 kind:data(any) addr:0x02127448 local
-@3447 kind:data(any) addr:0x02127450 local
-@3412 kind:data(any) addr:0x02127458 local
-@3405 kind:data(any) addr:0x02127460 local
-@3398 kind:data(any) addr:0x02127468 local
-@3433 kind:data(any) addr:0x02127470 local
+@3745 kind:data(any) addr:0x02127430 local
+@3600 kind:data(any) addr:0x02127438 local
+@3727 kind:data(any) addr:0x02127440 local
+@3711 kind:data(any) addr:0x02127448 local
+@3692 kind:data(any) addr:0x02127450 local
+@3672 kind:data(any) addr:0x02127458 local
+@3651 kind:data(any) addr:0x02127460 local
+@3633 kind:data(any) addr:0x02127468 local
+@3617 kind:data(any) addr:0x02127470 local
 gCarryingSegmentChainRecord kind:data(word[3]) addr:0x02127478
 _ZTV20CarryingSegmentChain kind:data(word[69]) addr:0x02127484
 gShakeDirections kind:data(any) addr:0x02127598

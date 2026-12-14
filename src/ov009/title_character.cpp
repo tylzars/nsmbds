@@ -13,236 +13,57 @@
 #include "code_0204430c.h"
 #include "code_02044cc8.h"
 
-inline TitleCharacterFn TitleCharacter::GetNotifyCreatorAtRightLimit() {
-    return &TitleCharacter::NotifyCreatorAtRightLimit;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStopOnCreatorHalt() {
-    return &TitleCharacter::StopOnCreatorHalt;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStartSoundAfterAnimationEnd() {
-    return &TitleCharacter::StartSoundAfterAnimationEnd;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStartSoundOnCreatorEnterKoopajrState() {
-    return &TitleCharacter::StartSoundOnCreatorSurprise;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStartMovingAfterAnimationEnd() {
-    return &TitleCharacter::StartMovingAfterAnimationEnd;
-}
-
-inline TitleCharacterFn TitleCharacter::GetAdvanceShrinkAndIncreaseAngle() {
-    return &TitleCharacter::AdvanceShrinkAndIncreaseAngle;
-}
-
-inline TitleCharacterFn TitleCharacter::GetAdvanceShrinkAndDecreaseAngle() {
-    return &TitleCharacter::AdvanceShrinkAndDecreaseAngle;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStartSoundAndAnimationAfterFrames() {
-    return &TitleCharacter::StartSoundAndAnimationAfterFrames;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStartSoundOnCreatorKoopajrSecondAnimation() {
-    return &TitleCharacter::StartSoundOnCreatorCatch;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStartMovingAfterAnimationFrame() {
-    return &TitleCharacter::StartMovingAfterAnimationFrame;
-}
-
-inline TitleCharacterFn TitleCharacter::GetAdvanceGrowAndIncreaseAngle() {
-    return &TitleCharacter::AdvanceGrowAndIncreaseAngle;
-}
-
-inline TitleCharacterFn TitleCharacter::GetAdvanceGrowAndDecreaseAngle() {
-    return &TitleCharacter::AdvanceGrowAndDecreaseAngle;
-}
-
-inline TitleCharacterFn TitleCharacter::GetGrowAndStopAfterFrames() {
-    return &TitleCharacter::GrowAndStopAfterFrames;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStartMovingLeftAfterAnimationFrame() {
-    return &TitleCharacter::StartMovingLeftAfterAnimationFrame;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStopAtLeftLimitAndNotifyCreator() {
-    return &TitleCharacter::StopAtLeftLimitAndNotifyCreator;
-}
-
-inline TitleCharacterFn TitleCharacter::GetMoveRightFromEdgeOnCreator() {
-    return &TitleCharacter::MoveRightFromEdgeOnCreator;
-}
-
-inline TitleCharacterFn TitleCharacter::GetAdvanceAroundCircle() {
-    return &TitleCharacter::AdvanceAroundCircle;
-}
-
-inline TitleCharacterFn TitleCharacter::GetMoveLeftOnCreatorState() {
-    return &TitleCharacter::MoveLeftOnCreatorState;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStartBrakingAtLeftPosition() {
-    return &TitleCharacter::StartBrakingAtLeftPosition;
-}
-
-inline TitleCharacterFn TitleCharacter::GetEmitAndStartAnimationWhenSlowLeft() {
-    return &TitleCharacter::EmitAndStartAnimationWhenSlowLeft;
-}
-
-inline TitleCharacterFn TitleCharacter::GetFaceRightAfterAnimationEnd() {
-    return &TitleCharacter::FaceRightAfterAnimationEnd;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStartMovingLeftWithRunAnimation() {
-    return &TitleCharacter::StartMovingLeftWithRunAnimation;
-}
-
-inline TitleCharacterFn TitleCharacter::GetResetScaleAtLeftLimit() {
-    return &TitleCharacter::ResetScaleAtLeftLimit;
-}
-
-inline TitleCharacterFn TitleCharacter::GetMoveRightOnCreatorState() {
-    return &TitleCharacter::MoveRightOnCreatorState;
-}
-
-inline TitleCharacterFn TitleCharacter::GetNotifyCreatorAtPosition() {
-    return &TitleCharacter::NotifyCreatorAtPosition;
-}
-
-inline TitleCharacterFn TitleCharacter::GetEmitAndStartAnimationAfterBrakingRight() {
-    return &TitleCharacter::EmitAndStartAnimationWhenSlowRight;
-}
-
-inline TitleCharacterFn TitleCharacter::GetFaceLeftAfterAnimationEnd() {
-    return &TitleCharacter::FaceLeftAfterAnimationEnd;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStartJumpAfterFrames() {
-    return &TitleCharacter::StartJumpAfterFrames;
-}
-
-inline TitleCharacterFn TitleCharacter::GetAdvanceJumpUntilLanding() {
-    return &TitleCharacter::AdvanceJumpUntilLanding;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStartAnimationWhenSlow() {
-    return &TitleCharacter::StartAnimationWhenSlow;
-}
-
-inline TitleCharacterFn TitleCharacter::GetFaceRightWhenStopped() {
-    return &TitleCharacter::FaceRightWhenStopped;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStartMovingAfterFrames() {
-    return &TitleCharacter::StartMovingAfterFrames;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStopAtLeftLimitAndResetScale() {
-    return &TitleCharacter::StopAtLeftLimitAndResetScale;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStartCircleOnCreatorState() {
-    return &TitleCharacter::StartCircleOnCreatorState;
-}
-
-inline TitleCharacterFn TitleCharacter::GetAdvanceAroundCircleAndNotifyCreator() {
-    return &TitleCharacter::AdvanceAroundCircleAndNotifyCreator;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStartMovingOnCreatorState() {
-    return &TitleCharacter::StartMovingOnCreatorState;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStopAtRightLimitAndNotifyCreator() {
-    return &TitleCharacter::StopAtRightLimitAndNotifyCreator;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStopAtPositionAndStartSound() {
-    return &TitleCharacter::StopAtPositionAndStartSound;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStartSoundAndAnimationAfterStop() {
-    return &TitleCharacter::StartSoundAndAnimationAfterStop;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStartMovingLeftLuigiRun() {
-    return &TitleCharacter::StartMovingLeftLuigiRun;
-}
-
-inline TitleCharacterFn TitleCharacter::GetEmitUntilRightLimit() {
-    return &TitleCharacter::EmitUntilRightLimit;
-}
-
-inline TitleCharacterFn TitleCharacter::GetMoveRightLuigiRunOnCreatorState() {
-    return &TitleCharacter::MoveRightLuigiRunOnCreatorState;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStartBrakingAtRightPosition() {
-    return &TitleCharacter::StartBrakingAtRightPosition;
-}
-
-inline TitleCharacterFn TitleCharacter::GetStartCircleLuigiRunOnCreatorState() {
-    return &TitleCharacter::StartCircleLuigiRunOnCreatorState;
-}
-
-TitleCharacterFn gTitleCharacterStateHandlerTable[44] = {
-    TitleCharacter::GetStopOnCreatorHalt(),
-    TitleCharacter::GetStartSoundAfterAnimationEnd(),
-    TitleCharacter::GetStartSoundOnCreatorEnterKoopajrState(),
-    TitleCharacter::GetStartMovingAfterAnimationEnd(),
-    TitleCharacter::GetAdvanceShrinkAndIncreaseAngle(),
-    TitleCharacter::GetAdvanceShrinkAndDecreaseAngle(),
-    TitleCharacter::GetStartSoundAndAnimationAfterFrames(),
-    TitleCharacter::GetStartSoundOnCreatorKoopajrSecondAnimation(),
-    TitleCharacter::GetStartMovingAfterAnimationFrame(),
-    TitleCharacter::GetAdvanceGrowAndIncreaseAngle(),
-    TitleCharacter::GetAdvanceGrowAndDecreaseAngle(),
-    TitleCharacter::GetGrowAndStopAfterFrames(),
-    TitleCharacter::GetStartMovingLeftAfterAnimationFrame(),
-    TitleCharacter::GetStopAtLeftLimitAndNotifyCreator(),
-    TitleCharacter::GetMoveRightFromEdgeOnCreator(),
-    TitleCharacter::GetNotifyCreatorAtRightLimit(),
-    TitleCharacter::GetMoveLeftOnCreatorState(),
-    TitleCharacter::GetStartBrakingAtLeftPosition(),
-    TitleCharacter::GetEmitAndStartAnimationWhenSlowLeft(),
-    TitleCharacter::GetFaceRightAfterAnimationEnd(),
-    TitleCharacter::GetStartMovingLeftWithRunAnimation(),
-    TitleCharacter::GetResetScaleAtLeftLimit(),
-    TitleCharacter::GetMoveRightOnCreatorState(),
-    TitleCharacter::GetStartBrakingAtRightPosition(),
-    TitleCharacter::GetEmitAndStartAnimationAfterBrakingRight(),
-    TitleCharacter::GetFaceLeftAfterAnimationEnd(),
-    TitleCharacter::GetStartJumpAfterFrames(),
-    TitleCharacter::GetAdvanceJumpUntilLanding(),
-    TitleCharacter::GetStartAnimationWhenSlow(),
-    TitleCharacter::GetFaceRightWhenStopped(),
-    TitleCharacter::GetStartMovingAfterFrames(),
-    TitleCharacter::GetEmitUntilRightLimit(),
-    TitleCharacter::GetStartCircleOnCreatorState(),
-    TitleCharacter::GetAdvanceAroundCircleAndNotifyCreator(),
-    TitleCharacter::GetStartMovingOnCreatorState(),
-    TitleCharacter::GetNotifyCreatorAtPosition(),
-    TitleCharacter::GetStopAtPositionAndStartSound(),
-    TitleCharacter::GetStartSoundAndAnimationAfterStop(),
-    TitleCharacter::GetStartMovingLeftLuigiRun(),
-    TitleCharacter::GetStopAtLeftLimitAndResetScale(),
-    TitleCharacter::GetMoveRightLuigiRunOnCreatorState(),
-    TitleCharacter::GetStopAtRightLimitAndNotifyCreator(),
-    TitleCharacter::GetStartCircleLuigiRunOnCreatorState(),
-    TitleCharacter::GetAdvanceAroundCircle(),
-};
-
 ProcessKindRecord gTitleCharacterRecord = {{CreateTitleCharacter, 0x134, 0x12b}, LoadMatTextureParamsCallback};
+TitleCharacterFn gTitleCharacterStateHandlerTable[44] = {
+    &TitleCharacter::StopOnCreatorHalt,
+    &TitleCharacter::StartSoundAfterAnimationEnd,
+    &TitleCharacter::StartSoundOnCreatorSurprise,
+    &TitleCharacter::StartMovingAfterAnimationEnd,
+    &TitleCharacter::AdvanceShrinkAndIncreaseAngle,
+    &TitleCharacter::AdvanceShrinkAndDecreaseAngle,
+    &TitleCharacter::StartSoundAndAnimationAfterFrames,
+    &TitleCharacter::StartSoundOnCreatorCatch,
+    &TitleCharacter::StartMovingAfterAnimationFrame,
+    &TitleCharacter::AdvanceGrowAndIncreaseAngle,
+    &TitleCharacter::AdvanceGrowAndDecreaseAngle,
+    &TitleCharacter::GrowAndStopAfterFrames,
+    &TitleCharacter::StartMovingLeftAfterAnimationFrame,
+    &TitleCharacter::StopAtLeftLimitAndNotifyCreator,
+    &TitleCharacter::MoveRightFromEdgeOnCreator,
+    &TitleCharacter::NotifyCreatorAtRightLimit,
+    &TitleCharacter::MoveLeftOnCreatorState,
+    &TitleCharacter::StartBrakingAtLeftPosition,
+    &TitleCharacter::EmitAndStartAnimationWhenSlowLeft,
+    &TitleCharacter::FaceRightAfterAnimationEnd,
+    &TitleCharacter::StartMovingLeftWithRunAnimation,
+    &TitleCharacter::ResetScaleAtLeftLimit,
+    &TitleCharacter::MoveRightOnCreatorState,
+    &TitleCharacter::StartBrakingAtRightPosition,
+    &TitleCharacter::EmitAndStartAnimationWhenSlowRight,
+    &TitleCharacter::FaceLeftAfterAnimationEnd,
+    &TitleCharacter::StartJumpAfterFrames,
+    &TitleCharacter::AdvanceJumpUntilLanding,
+    &TitleCharacter::StartAnimationWhenSlow,
+    &TitleCharacter::FaceRightWhenStopped,
+    &TitleCharacter::StartMovingAfterFrames,
+    &TitleCharacter::EmitUntilRightLimit,
+    &TitleCharacter::StartCircleOnCreatorState,
+    &TitleCharacter::AdvanceAroundCircleAndNotifyCreator,
+    &TitleCharacter::StartMovingOnCreatorState,
+    &TitleCharacter::NotifyCreatorAtPosition,
+    &TitleCharacter::StopAtPositionAndStartSound,
+    &TitleCharacter::StartSoundAndAnimationAfterStop,
+    &TitleCharacter::StartMovingLeftLuigiRun,
+    &TitleCharacter::StopAtLeftLimitAndResetScale,
+    &TitleCharacter::MoveRightLuigiRunOnCreatorState,
+    &TitleCharacter::StopAtRightLimitAndNotifyCreator,
+    &TitleCharacter::StartCircleLuigiRunOnCreatorState,
+    &TitleCharacter::AdvanceAroundCircle,
+};
 
 Process *CreateTitleCharacter(void) {
     return new TitleCharacter();
 }
-
-const s16 gTitleCharacterEmitterHalfwords[2] = {0x4000, 0};
 
 s32 TitleCharacter::TryInitOnCreate() {
     return TryCreateFittedHeap(0x700, gProcessHeap);

@@ -18,11 +18,27 @@
 #include "ov000/code_020b2408.h"
 #include "code_02044cc8.h"
 
+BulgeCurveBlockFn gCurveDefaultFuncEntry = &BulgeCurveBlock::AdvanceResolveStrikeAndBreak;
+BulgeCurveBlockFn gCurveInitialFuncEntry = &BulgeCurveBlock::AdvanceStartCurveWhenFlagged;
+const u16 gCurveBreakValues[2] = {3, 6};
+
 static inline s8 *GetSignByDirectionPtr(u8 i) {
     return &gSignByDirection[i];
 }
 
 inline ModelObject::~ModelObject() {}
+
+BulgeCurveBlockFn gCurveBrokenFuncEntry = &BulgeCurveBlock::AdvanceEndWhenCurveFinished;
+
+BoundsRecord gCurveBoundsRecord = {-0x8000,
+                                   0x8000,
+                                   0x8000,
+                                   -0x8000,
+                                   BulgeCurveBlock::RecordContactAndScoreChain,
+                                   (BoundsContactFn) BulgeCurveBlock::RecordVerticalStrikeAndBreak,
+                                   (BoundsContactFn) BulgeCurveBlock::RecordSideAndBreakOnGiant};
+
+ProcessKindRecord gCurveRecord = {{CreateBulgeCurveBlock, 0xfa, 0x6a}, LoadBulgeCurveBlockFiles};
 
 Process *CreateBulgeCurveBlock(void) {
     return new BulgeCurveBlock();
@@ -419,26 +435,3 @@ s32 BulgeCurveBlock::Release() {
     mBounds.RemoveFromList();
     return TRUE;
 }
-
-BoundsRecord gCurveBoundsRecord = {-0x8000,
-                                   0x8000,
-                                   0x8000,
-                                   -0x8000,
-                                   BulgeCurveBlock::RecordContactAndScoreChain,
-                                   (BoundsContactFn) BulgeCurveBlock::RecordVerticalStrikeAndBreak,
-                                   (BoundsContactFn) BulgeCurveBlock::RecordSideAndBreakOnGiant};
-
-struct Init {
-    Init() {
-        gCurveDefaultFuncEntry = &BulgeCurveBlock::AdvanceResolveStrikeAndBreak;
-        gCurveInitialFuncEntry = &BulgeCurveBlock::AdvanceStartCurveWhenFlagged;
-        gCurveBrokenFuncEntry = &BulgeCurveBlock::AdvanceEndWhenCurveFinished;
-    }
-};
-
-const u16 gCurveBreakValues[2] = {3, 6};
-BulgeCurveBlockFn gCurveDefaultFuncEntry;
-BulgeCurveBlockFn gCurveInitialFuncEntry;
-ProcessKindRecord gCurveRecord = {{CreateBulgeCurveBlock, 0xfa, 0x6a}, LoadBulgeCurveBlockFiles};
-BulgeCurveBlockFn gCurveBrokenFuncEntry;
-static Init sInit;

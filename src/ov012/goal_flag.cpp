@@ -14,9 +14,28 @@
 #include "code_02044cc8.h"
 #include "ov000/course_scene.h"
 
+const ColliderParams gGoalFlagBlockerColliderParams = {
+    0x8000, 0x210000, 0x6000, 0x180000, 4, 0, 3, 0, 0, GoalFlag::StopPlayerAtGoalFlag};
+ProcessKindRecord gGoalFlagRecord = {{CreateGoalFlag, 0x24, 0x31}, LoadGoalFlagAndSFlagFiles};
+const u16 gGoalFlagAwardHandles[8] = {8, 7, 6, 5, 4, 3, 2, 1};
+const ColliderParams gGoalFlagColliderParams = {0, 0x48000, 0x3000, 0x48000, 4, 0, 3, 0, 0, 0};
+GoalFlagFn gGoalFlagUntilGrabbedFuncEntry = &GoalFlag::AdvanceUntilGrabbed;
+const s32 gGoalFlagScores[8] = {0x1f40, 0xfa0, 0x7d0, 0x3e8, 0x320, 0x190, 0xc8, 0x64};
+BoundsRecord gGoalFlagBoundsRecord = {
+    -0x10000, 0, 0x10000, -0x10000, NopGoalFlagTopContact, 0, (BoundsContactFn) NopGoalFlagSideContact};
+
 static inline BOOL func_ov012_0212fcac_inline(s32 first, s32 second) {
     return first == second;
 }
+
+const ColliderParams gGoalFlagTopColliderParams = {0, 0x93000, 0x3000, 0x3000, 4,
+                                                   0, 3,       0,      0,      GoalFlag::FlagTopContactOnGoalFlag};
+
+GoalFlagFn gGoalFlagKnockedAwayFuncEntry = &GoalFlag::AdvanceKnockedAway;
+
+GoalFlagFn gGoalFlagLowerFlagFuncEntry = &GoalFlag::AdvanceLowerFlag;
+
+const s32 gGoalFlagKnockedVelocityXByFacing[2] = {-0x4000, 0x4000};
 
 Process *CreateGoalFlag(void) {
     return new GoalFlag();
@@ -176,6 +195,8 @@ BOOL GoalFlag::AdvanceUntilGrabbed() {
     }
     return TRUE;
 }
+
+GoalFlagFn gGoalFlagAtBottomFuncEntry = &GoalFlag::AdvanceAtBottom;
 
 BOOL GoalFlag::AdvanceKnockedAway() {
     s32 step = mCurrentFuncStep;
@@ -378,30 +399,3 @@ s32 GoalFlag::Release() {
     mTopCollider.RemoveFromColliderList();
     return 1;
 }
-
-GoalFlagFn gGoalFlagKnockedAwayFuncEntry;
-const ColliderParams gGoalFlagBlockerColliderParams = {
-    0x8000, 0x210000, 0x6000, 0x180000, 4, 0, 3, 0, 0, GoalFlag::StopPlayerAtGoalFlag};
-GoalFlagFn gGoalFlagLowerFlagFuncEntry;
-GoalFlagFn gGoalFlagAtBottomFuncEntry;
-const u16 gGoalFlagAwardHandles[8] = {8, 7, 6, 5, 4, 3, 2, 1};
-BoundsRecord gGoalFlagBoundsRecord = {
-    -0x10000, 0, 0x10000, -0x10000, NopGoalFlagTopContact, 0, (BoundsContactFn) NopGoalFlagSideContact};
-const s32 gGoalFlagKnockedVelocityXByFacing[2] = {-0x4000, 0x4000};
-const ColliderParams gGoalFlagColliderParams = {0, 0x48000, 0x3000, 0x48000, 4, 0, 3, 0, 0, 0};
-const ColliderParams gGoalFlagTopColliderParams = {0, 0x93000, 0x3000, 0x3000, 4,
-                                                   0, 3,       0,      0,      GoalFlag::FlagTopContactOnGoalFlag};
-
-struct Init {
-    Init() {
-        gGoalFlagUntilGrabbedFuncEntry = &GoalFlag::AdvanceUntilGrabbed;
-        gGoalFlagKnockedAwayFuncEntry = &GoalFlag::AdvanceKnockedAway;
-        gGoalFlagLowerFlagFuncEntry = &GoalFlag::AdvanceLowerFlag;
-        gGoalFlagAtBottomFuncEntry = &GoalFlag::AdvanceAtBottom;
-    }
-};
-
-GoalFlagFn gGoalFlagUntilGrabbedFuncEntry;
-static Init sInit;
-ProcessKindRecord gGoalFlagRecord = {{CreateGoalFlag, 0x24, 0x31}, LoadGoalFlagAndSFlagFiles};
-const s32 gGoalFlagScores[8] = {0x1f40, 0xfa0, 0x7d0, 0x3e8, 0x320, 0x190, 0xc8, 0x64};

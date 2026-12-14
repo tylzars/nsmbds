@@ -16,25 +16,27 @@
 #include "main/code_0201ff20.h"
 #include "code_02044cc8.h"
 
+// Not read. The data order of this file needs this object here; what it held is not known.
+static const s32 sUnreadTriple[3] = {1, 2, 3};
+static inline void SetHasContactBelowFacing4(WBen *wben) {
+    if (wben->mCurrentFunc == &WBen::AdvanceUntilContactThenRotate) {
+        if (wben->mFacing < 4) {
+            wben->mHasContact = 1;
+        }
+    }
+}
+
 static inline BOOL IsCurrentFuncDifferent(WBenFn *first, WBenFn *second) {
     return *first != *second;
 }
 
-inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackFacing6() {
-    return &WBen::AdvanceUntilContactThenRotate;
-}
+const ColliderParams gWBenFacing4ColliderParams = {
+    0x18000, -0x4000, 0x10000, 0xc000, 4, 0, 3, 0, 0, (ColliderContactFn) ResolveWBenContact};
 
-inline WBenFn WBen::GetAdvanceQuiverFunc() {
-    return &WBen::AdvanceQuiver;
-}
+const ColliderParams gWBenFacing6ColliderParams = {
+    -0x18000, -0x4000, 0x10000, 0xc000, 4, 0, 3, 0, 0, (ColliderContactFn) ResolveWBenContact};
 
-inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackFacing4() {
-    return &WBen::AdvanceUntilContactThenRotate;
-}
-
-inline WBenFn WBen::GetAdvanceRotateBackFunc() {
-    return &WBen::AdvanceRotateBack;
-}
+ProcessKindRecord gWBenRecord = {{CreateWBen, 0xd5, 0x103}, LoadWBenFiles};
 
 static inline BOOL SetHasContactAtFacing4Or6(Collider *collider) {
     WBen *owner = (WBen *) collider->mOwner;
@@ -46,78 +48,6 @@ static inline BOOL SetHasContactAtFacing4Or6(Collider *collider) {
         }
     }
     return TRUE;
-}
-
-inline WBenFn WBen::GetAdvanceRotateAwayFunc() {
-    return &WBen::AdvanceRotateAway;
-}
-
-inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing0() {
-    return &WBen::AdvanceUntilNearestOutOfRange;
-}
-
-inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing1() {
-    return &WBen::AdvanceUntilNearestOutOfRange;
-}
-
-inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing2() {
-    return &WBen::AdvanceUntilNearestOutOfRange;
-}
-
-inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing3() {
-    return &WBen::AdvanceUntilNearestOutOfRange;
-}
-
-inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing4() {
-    return &WBen::AdvanceUntilNearestOutOfRange;
-}
-
-inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing5() {
-    return &WBen::AdvanceUntilNearestOutOfRange;
-}
-
-inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing6() {
-    return &WBen::AdvanceUntilNearestOutOfRange;
-}
-
-inline WBenFn WBen::GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing7() {
-    return &WBen::AdvanceUntilNearestOutOfRange;
-}
-
-inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackFacing7() {
-    return &WBen::AdvanceUntilContactThenRotate;
-}
-
-inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackFacing5() {
-    return &WBen::AdvanceUntilContactThenRotate;
-}
-
-inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackFacing0() {
-    return &WBen::AdvanceUntilContactThenRotate;
-}
-
-inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackFacing1() {
-    return &WBen::AdvanceUntilContactThenRotate;
-}
-
-inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackFacing2() {
-    return &WBen::AdvanceUntilContactThenRotate;
-}
-
-inline WBenFn WBen::GetAdvanceUntilContactThenRotateAfterRotateBackFacing3() {
-    return &WBen::AdvanceUntilContactThenRotate;
-}
-
-static inline void SetHasContactBelowFacing4(WBen *wben) {
-    if (wben->mCurrentFunc == &WBen::AdvanceUntilContactThenRotate) {
-        if (wben->mFacing < 4) {
-            wben->mHasContact = 1;
-        }
-    }
-}
-
-inline WBenFn WBen::GetAdvanceUntilContactThenRotateFromTryInitOnCreate() {
-    return &WBen::AdvanceUntilContactThenRotate;
 }
 
 Process *CreateWBen(void) {
@@ -233,7 +163,7 @@ BOOL WBen::AdvanceUntilContactThenRotate(s32 funcArgument) {
             if (shouldRotateAway != 1) {
                 mHasContact = 0;
             } else {
-                SetCurrentFunc(GetAdvanceRotateAwayFunc(), 0);
+                SetCurrentFunc(&WBen::AdvanceRotateAway, 0);
                 mHasContact = 0;
             }
         }
@@ -262,56 +192,56 @@ BOOL WBen::AdvanceRotateAway(s32 funcArgument) {
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x400;
                 if (mRotation.mAngleZ <= -0x4000) {
                     mRotation.mAngleZ = -0x4000;
-                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing0(), 0);
+                    SetCurrentFunc(&WBen::AdvanceUntilNearestOutOfRange, 0);
                 }
                 break;
             case 1:
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x400;
                 if (mRotation.mAngleZ >= 0x4000) {
                     mRotation.mAngleZ = 0x4000;
-                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing1(), 0);
+                    SetCurrentFunc(&WBen::AdvanceUntilNearestOutOfRange, 0);
                 }
                 break;
             case 2:
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x400;
                 if (mRotation.mAngleZ >= -0x4000) {
                     mRotation.mAngleZ = -0x4000;
-                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing2(), 0);
+                    SetCurrentFunc(&WBen::AdvanceUntilNearestOutOfRange, 0);
                 }
                 break;
             case 3:
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x400;
                 if (mRotation.mAngleZ <= 0x4000) {
                     mRotation.mAngleZ = 0x4000;
-                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing3(), 0);
+                    SetCurrentFunc(&WBen::AdvanceUntilNearestOutOfRange, 0);
                 }
                 break;
             case 4:
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
                 if (mRotation.mAngleZ >= 0) {
                     mRotation.mAngleZ = 0;
-                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing4(), 0);
+                    SetCurrentFunc(&WBen::AdvanceUntilNearestOutOfRange, 0);
                 }
                 break;
             case 5:
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
                 if ((u16) mRotation.mAngleZ <= 0x8000) {
                     mRotation.mAngleZ = -0x8000;
-                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing5(), 0);
+                    SetCurrentFunc(&WBen::AdvanceUntilNearestOutOfRange, 0);
                 }
                 break;
             case 6:
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
                 if (mRotation.mAngleZ <= 0) {
                     mRotation.mAngleZ = 0;
-                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing6(), 0);
+                    SetCurrentFunc(&WBen::AdvanceUntilNearestOutOfRange, 0);
                 }
                 break;
             case 7:
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
                 if ((u16) mRotation.mAngleZ >= 0x8000) {
                     mRotation.mAngleZ = -0x8000;
-                    SetCurrentFunc(GetAdvanceUntilNearestOutOfRangeAfterRotateAwayFacing7(), 0);
+                    SetCurrentFunc(&WBen::AdvanceUntilNearestOutOfRange, 0);
                 }
                 break;
         }
@@ -434,16 +364,11 @@ BOOL WBen::AdvanceUntilNearestOutOfRange(s32 funcArgument) {
                 break;
         }
         if (isOutOfRange == 1) {
-            SetCurrentFunc(GetAdvanceQuiverFunc(), 0);
+            SetCurrentFunc(&WBen::AdvanceQuiver, 0);
         }
     }
     return TRUE;
 }
-
-const ColliderParams gWBenFacing6ColliderParams = {
-    -0x18000, -0x4000, 0x10000, 0xc000, 4, 0, 3, 0, 0, (ColliderContactFn) ResolveWBenContact};
-const ColliderParams gWBenFacing4ColliderParams = {
-    0x18000, -0x4000, 0x10000, 0xc000, 4, 0, 3, 0, 0, (ColliderContactFn) ResolveWBenContact};
 
 BOOL WBen::AdvanceQuiver(s32 funcArgument) {
     s16 funcStep = mCurrentFuncStep;
@@ -460,7 +385,7 @@ BOOL WBen::AdvanceQuiver(s32 funcArgument) {
         }
         mTimer = mTimer - 1;
         if (mTimer == 0) {
-            SetCurrentFunc(GetAdvanceRotateBackFunc(), 0);
+            SetCurrentFunc(&WBen::AdvanceRotateBack, 0);
         }
     }
     return TRUE;
@@ -501,64 +426,62 @@ BOOL WBen::AdvanceRotateBack(s32 funcArgument) {
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
                 if (mRotation.mAngleZ >= 0) {
                     mRotation.mAngleZ = 0;
-                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackFacing0(), 0);
+                    SetCurrentFunc(&WBen::AdvanceUntilContactThenRotate, 0);
                 }
                 break;
             case 1:
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
                 if (mRotation.mAngleZ <= 0) {
                     mRotation.mAngleZ = 0;
-                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackFacing1(), 0);
+                    SetCurrentFunc(&WBen::AdvanceUntilContactThenRotate, 0);
                 }
                 break;
             case 2:
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
                 if ((u16) mRotation.mAngleZ <= 0x8000) {
                     mRotation.mAngleZ = -0x8000;
-                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackFacing2(), 0);
+                    SetCurrentFunc(&WBen::AdvanceUntilContactThenRotate, 0);
                 }
                 break;
             case 3:
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
                 if ((u16) mRotation.mAngleZ >= 0x8000) {
                     mRotation.mAngleZ = -0x8000;
-                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackFacing3(), 0);
+                    SetCurrentFunc(&WBen::AdvanceUntilContactThenRotate, 0);
                 }
                 break;
             case 4:
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
                 if (mRotation.mAngleZ <= -0x4000) {
                     mRotation.mAngleZ = -0x4000;
-                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackFacing4(), 0);
+                    SetCurrentFunc(&WBen::AdvanceUntilContactThenRotate, 0);
                 }
                 break;
             case 5:
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
                 if (mRotation.mAngleZ >= -0x4000) {
                     mRotation.mAngleZ = -0x4000;
-                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackFacing5(), 0);
+                    SetCurrentFunc(&WBen::AdvanceUntilContactThenRotate, 0);
                 }
                 break;
             case 6:
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
                 if (mRotation.mAngleZ >= 0x4000) {
                     mRotation.mAngleZ = 0x4000;
-                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackFacing6(), 0);
+                    SetCurrentFunc(&WBen::AdvanceUntilContactThenRotate, 0);
                 }
                 break;
             case 7:
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
                 if (mRotation.mAngleZ <= 0x4000) {
                     mRotation.mAngleZ = 0x4000;
-                    SetCurrentFunc(GetAdvanceUntilContactThenRotateAfterRotateBackFacing7(), 0);
+                    SetCurrentFunc(&WBen::AdvanceUntilContactThenRotate, 0);
                 }
                 break;
         }
     }
     return TRUE;
 }
-
-ProcessKindRecord gWBenRecord = {{CreateWBen, 0xd5, 0x103}, LoadWBenFiles};
 
 BOOL WBen::AdvanceNormalState() {
     (this->*mCurrentFunc)(0);
@@ -654,6 +577,6 @@ s32 WBen::TryInitOnCreate() {
     mSavedRotation.mAngleY = mRotation.mAngleY;
     mSavedRotation.mAngleZ = mRotation.mAngleZ;
     mHasContact = 0;
-    SetCurrentFunc(GetAdvanceUntilContactThenRotateFromTryInitOnCreate(), 0);
+    SetCurrentFunc(&WBen::AdvanceUntilContactThenRotate, 0);
     return TRUE;
 }

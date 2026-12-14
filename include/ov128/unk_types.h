@@ -1159,30 +1159,6 @@ public:
     void AdvanceHeadAngleToTargetAngle();
     void InitAtAlternatingSide(s32 chainIndex);
     void InitForMoveKind(s32 chainIndex, s32 roundIndex);
-    const ChainFn &GetAdvanceHeadAngleToTargetAngleFromAdvanceHeadAngleAndBlinkThenResume();
-    const ChainFn &GetAdvanceHeadAngleToTargetAngleFromStartShrinkOrHeadBlinkAfterMiss();
-    const ChainFn &GetAdvanceReactionStartTimerThenShrinkFromStartShrinkOrHeadBlinkAfterMiss();
-    const ChainFn &GetAdvanceHeadAngleAndBlinkThenResumeFunc();
-    const ChainFn &GetAdvanceHeadAngleAndBlinkFromStartShrinkOrHeadBlinkAfterMiss();
-    const ChainFn &GetAdvanceReactionStartTimerThenShrinkFromComputeSegmentDrawArg();
-    const ChainFn &GetAdvanceHeadAngleToTargetAngleFromStartReactionOrHeadBlinkResume();
-    static const ChainFn &GetAdvanceHeadAngleToTargetAngleFromTouchOrCountdownTouched();
-    static const ChainFn &GetAdvanceHeadAngleToTargetAngleFromTouchOrCountdownTarget();
-    const ChainFn &GetAdvanceReactionStartTimerThenReactFromStartShrinkOrHeadBlinkAfterMiss();
-    const ChainFn &GetAdvanceReactionStartTimerThenReactFromStartReactionOrHeadBlink();
-    const ChainFn &GetAdvanceHeadAngleToTargetAngleFromInitAtAlternatingSide();
-    const ChainFn &GetAdvanceMoveThenShrinkFunc();
-    const ChainFn &GetAdvanceReactionStartTimerThenReactFromDrawSegments();
-    const ChainFn &GetAdvanceHeadAngleAndBlinkFromStartShrinkOrHeadBlink();
-    const ChainFn &GetWrapRowAtEdgesFunc();
-    const ChainFn &GetAdvanceHeadAngleToTargetAngleFromAdvanceHeadAngleAndBlink();
-    const ChainFn &GetAdvanceHeadAngleToTargetAngleFromStartReactionOrHeadBlinkCheck();
-    const ChainFn &GetAdvanceTargetAngleToRandomPointFromStartReactionOrHeadBlink();
-    const ChainFn &GetWrapRowAtEdges2Func();
-    const ChainFn &GetAdvanceHeadAngleToTargetAngleFromAdvanceWaveAngle();
-    const ChainFn &GetAdvanceHeadAngleToTargetAngleFromStartShrinkOrHeadBlink();
-    const ChainFn &GetAdvanceReactionStartTimerThenReactFromComputeSegmentDrawArg();
-    const ChainFn &GetAdvanceTargetAngleToRandomPointFromInitRandomPositions();
 
     /* 00 */ ChainFn mHandlerFunc;
     /* 08 */ ChainFn mMoveHandlerFunc;
@@ -1246,17 +1222,6 @@ public:
     void EnterTouch();
     void AdvanceStartTimerThenEnterTouch();
     void InitChainsAndTarget();
-    const ChainSceneFn &GetAdvanceUntilTimerOrTouchFromEnterUntilTimerOrTouch();
-    const ChainSceneFn &GetAdvanceStartTimerThenEnterTouchFromInitChainsAndTarget();
-    const ChainSceneFn &GetAdvanceTouchOrCountdownFromEnterTouch();
-    const ChainSceneFn &GetAdvanceRevealThenEnterByTouchFromEnterReveal();
-    const ChainSceneFn &GetNopHandlerFromRevealTouchedFromEnterNopHandler();
-    const ChainSceneFn &GetAdvanceTouchOrCountdownFromDrawObject();
-    const ChainSceneFn &GetAdvanceRevealThenEnterByTouchFromDrawObject();
-    const ChainSceneFn &GetAdvanceUntilTimerOrTouchFromDrawObject();
-    const ChainSceneFn &GetAdvanceStartTimerThenEnterTouchFromDrawObject();
-    const ChainSceneFn &GetNopHandlerFromRevealTouchedFromDrawObject();
-    const ChainSceneFn &GetNopHandlerFunc();
 
     /* 2520 */ ChainSceneFn mHandlerFunc;
     /* 2528 */ s32 mStartTimer;

@@ -1056,14 +1056,14 @@ gFacingAxes kind:data(any) addr:0x020e96d0
 gCurveHorizontalValues kind:data(any) addr:0x020e9760
 gCurveYValues kind:data(any) addr:0x020e97f0
 @8449 kind:data(byte[9]) addr:0x020e9880 local
-@2365 kind:data(any) addr:0x020e988c local
-@2389 kind:data(any) addr:0x020e9894 local
-@2353 kind:data(any) addr:0x020e989c local
+@2351 kind:data(any) addr:0x020e988c local
+@2349 kind:data(any) addr:0x020e9894 local
+@2361 kind:data(any) addr:0x020e989c local
 @2359 kind:data(any) addr:0x020e98a4 local
-@2395 kind:data(any) addr:0x020e98ac local
-@2371 kind:data(any) addr:0x020e98b4 local
-@2383 kind:data(any) addr:0x020e98bc local
-@2377 kind:data(any) addr:0x020e98c4 local
+@2357 kind:data(any) addr:0x020e98ac local
+@2363 kind:data(any) addr:0x020e98b4 local
+@2355 kind:data(any) addr:0x020e98bc local
+@2353 kind:data(any) addr:0x020e98c4 local
 gScriptedCursorRecord kind:data(any) addr:0x020e98cc ambiguous
 gCursorFilePairs kind:data(any) addr:0x020e98d8
 _ZTV14ScriptedCursor kind:data(word[22]) addr:0x020e98e8

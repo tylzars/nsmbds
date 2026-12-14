@@ -19,11 +19,31 @@
 #include "ov000/code_020b2408.h"
 #include "code_02044cc8.h"
 
+ProcessKindRecord gStripRecord = {{CreateHangingStripBlock, 0x102, 0xab}, LoadHangingStripBlockFiles};
+HangingStripBlockFn gStripDefaultFuncEntry = &HangingStripBlock::AdvanceResolveStrikeBreakAndSide;
+HangingStripBlockFn gStripStruckFuncEntry = &HangingStripBlock::AdvanceStripOffsetThenDefault;
+
 static inline s8 *func_ov098_0218748c_inline(s16 i) {
     return &gSignByDirection[i];
 }
 
 inline ModelObject::~ModelObject() {}
+
+BoundsRecord gStripBoundsRecord = {-0x8000,
+                                   0x8000,
+                                   0x8000,
+                                   -0x8000,
+                                   HangingStripBlock::RecordContactAndScoreChain,
+                                   (BoundsContactFn) HangingStripBlock::RecordVerticalStrikeAndBreak,
+                                   (BoundsContactFn) HangingStripBlock::RecordSideAndBreakOnGiant};
+
+const u16 gStripBreakValues[2] = {3, 6};
+
+const s32 gStripSideOffsets[2] = {0x2000, -0x2000};
+
+HangingStripBlockFn gStripBrokenFuncEntry = &HangingStripBlock::AdvanceBroken;
+
+const u8 gStripTimerValues[4] = {7, 0xf, 0x17, 0x1f};
 
 Process *CreateHangingStripBlock(void) {
     return new HangingStripBlock();
@@ -526,28 +546,3 @@ s32 HangingStripBlock::Release() {
     mBounds.RemoveFromList();
     return TRUE;
 }
-
-const u8 gStripTimerValues[4] = {7, 0xf, 0x17, 0x1f};
-
-struct Init {
-    Init() {
-        gStripDefaultFuncEntry = &HangingStripBlock::AdvanceResolveStrikeBreakAndSide;
-        gStripStruckFuncEntry = &HangingStripBlock::AdvanceStripOffsetThenDefault;
-        gStripBrokenFuncEntry = &HangingStripBlock::AdvanceBroken;
-    }
-};
-
-const s32 gStripSideOffsets[2] = {0x2000, -0x2000};
-const u16 gStripBreakValues[2] = {3, 6};
-HangingStripBlockFn gStripBrokenFuncEntry;
-BoundsRecord gStripBoundsRecord = {-0x8000,
-                                   0x8000,
-                                   0x8000,
-                                   -0x8000,
-                                   HangingStripBlock::RecordContactAndScoreChain,
-                                   (BoundsContactFn) HangingStripBlock::RecordVerticalStrikeAndBreak,
-                                   (BoundsContactFn) HangingStripBlock::RecordSideAndBreakOnGiant};
-HangingStripBlockFn gStripDefaultFuncEntry;
-ProcessKindRecord gStripRecord = {{CreateHangingStripBlock, 0x102, 0xab}, LoadHangingStripBlockFiles};
-HangingStripBlockFn gStripStruckFuncEntry;
-static Init sInit;
