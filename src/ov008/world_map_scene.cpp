@@ -56,6 +56,22 @@
 #include "main/input_repeat.h"
 #include "ov000/camera_process.h"
 
+enum {
+    HANDLER_ADVANCE_ROW_OFFSETS_OR_SCROLL_SHRINK_FOR_ADVANCE_SELECTION_STATE10,
+    HANDLER_RECORD_TOUCHED_ENTRY,
+};
+
+enum {
+    HANDLER_DRAW_SELECTION_ROWS_WRAPPER_FOR_DRAW_SELECTION_STATE3,
+    HANDLER_ADVANCE_BY_SELECTION_SCREEN_STATE_FOR_ADVANCE_SELECTION_STATE5,
+};
+
+enum {
+    HANDLER_ADVANCE_BY_SELECTION_SCREEN_STATE_FOR_ADVANCE_SELECTION_STATE6,
+    HANDLER_ADVANCE_INITIAL_STATE,
+    HANDLER_DRAW_SELECTION_ROWS_WRAPPER_FOR_DRAW_SELECTION_STATE5,
+};
+
 ScaleWave::~ScaleWave() {}
 
 ButtonCombo::~ButtonCombo() {}
@@ -548,11 +564,9 @@ WorldMapPath gWorld4Paths[23] = {{0x0},
                                  {0x14, 0x0, 0x40},
                                  {0x15, 0x0, 0x40},
                                  {0x16, 0x0, 0x40}};
-inline const WorldMapSceneFn &WorldMapScene::GetAdvanceRowOffsetsOrScrollShrinkForAdvanceSelectionState10Func() {
-    return &WorldMapScene::AdvanceRowOffsetsOrScrollShrink;
-}
-inline const WorldMapSceneFn &WorldMapScene::GetRecordTouchedEntryFunc() {
-    return &WorldMapScene::RecordTouchedEntry;
+inline const WorldMapSceneFn &WorldMapScene::HandlerForGroup1(s32 use) {
+    return use == HANDLER_ADVANCE_ROW_OFFSETS_OR_SCROLL_SHRINK_FOR_ADVANCE_SELECTION_STATE10 ? &WorldMapScene::AdvanceRowOffsetsOrScrollShrink
+           : &WorldMapScene::RecordTouchedEntry;
 }
 WorldMapNodeExit gWorld4Node2Exits[4] = {{0x1, 0x1, 0x43}, {0x3, 0x2, 0x1}, {0xc, 0xb, 0x2}, {0xff}};
 WorldMapPathPosition gWorld5DragonPositions[6] = {{12, -0xa0000, 0, 0x32000},   {14, 0x20000, 0, 0x32000},
@@ -787,11 +801,9 @@ WorldMapNode gWorld6Nodes[21] = {
     {gWorld6Node18Exits, 0xb1, 0x0, 0x11, 0x8}, {gWorld6Node19Exits, 0x79, 0x0, 0xa, 0x9},
     {gWorld6Node20Exits, 0xb0, 0x0, 0x12, 0x8}};
 WorldMapNodeExit gWorld7Node1Exits[4] = {{0x0, 0x0, 0x43}, {0x2, 0x1, 0x1}, {0xb, 0xa, 0x2}, {0xff}};
-inline const WorldMapSceneFn &WorldMapScene::GetDrawSelectionRowsWrapperForDrawSelectionState3Func() {
-    return &WorldMapScene::DrawSelectionRowsWrapper;
-}
-inline const WorldMapSceneFn &WorldMapScene::GetAdvanceBySelectionScreenStateForAdvanceSelectionState5Func() {
-    return &WorldMapScene::AdvanceBySelectionScreenState;
+inline const WorldMapSceneFn &WorldMapScene::HandlerForGroup2(s32 use) {
+    return use == HANDLER_DRAW_SELECTION_ROWS_WRAPPER_FOR_DRAW_SELECTION_STATE3 ? &WorldMapScene::DrawSelectionRowsWrapper
+           : &WorldMapScene::AdvanceBySelectionScreenState;
 }
 WorldMapNodeExit gWorld7Node2Exits[4] = {{0x1, 0x1, 0x43}, {0x3, 0x2, 0x1}, {0xe, 0xd}, {0xff}};
 WorldMapNodeExit gWorld2Node10Exits[3] = {{0x9, 0x9, 0x43}, {0x13, 0x13, 0x40}, {0xff}};
@@ -1030,14 +1042,10 @@ WorldMapNodePosition gWorld6BuildingPositions[4] = {
 WorldMapNodeExit gWorld2Node13Exits[2] = {{0xc, 0xc, 0x41}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit gWorld2Node1Exits[3] = {{0x0, 0x0, 0x43}, {0x2, 0x1, 0x1}, {0xff}};
 WorldMapNodeExit gWorld2Node14Exits[3] = {{0xc, 0xd, 0x43}, {0x13, 0x14, 0x10}, {0xff}};
-inline const WorldMapSceneFn &WorldMapScene::GetAdvanceBySelectionScreenStateForAdvanceSelectionState6Func() {
-    return &WorldMapScene::AdvanceBySelectionScreenState;
-}
-inline const WorldMapSceneFn &WorldMapScene::GetAdvanceInitialStateFunc() {
-    return &WorldMapScene::AdvanceInitialState;
-}
-inline const WorldMapSceneFn &WorldMapScene::GetDrawSelectionRowsWrapperForDrawSelectionState5Func() {
-    return &WorldMapScene::DrawSelectionRowsWrapper;
+inline const WorldMapSceneFn &WorldMapScene::HandlerForGroup3(s32 use) {
+    return use == HANDLER_DRAW_SELECTION_ROWS_WRAPPER_FOR_DRAW_SELECTION_STATE5 ? &WorldMapScene::DrawSelectionRowsWrapper
+           : use == HANDLER_ADVANCE_BY_SELECTION_SCREEN_STATE_FOR_ADVANCE_SELECTION_STATE6 ? &WorldMapScene::AdvanceBySelectionScreenState
+           : &WorldMapScene::AdvanceInitialState;
 }
 u8 gWorld3ScriptPair0[16] = {0, 0, 1, 0x20, 2, 0, 3, 0, 4, 0, 0x15, 4, 0xff};
 u8 gWorld7RoamingEntries[2][2] = {{0x3, 0x1}, {0x7, 0x0}};
@@ -1101,7 +1109,7 @@ WorldMapNodeExit gWorld1Node4Exits[4] = {{0xe, 0x4, 0x43}, {0x5, 0x5, 0x1}, {0x9
 WorldMapNodeExit gWorld2Node4Exits[5] = {{0x3, 0x3, 0x43}, {0x5, 0x4, 0x1}, {0xf, 0xe, 0x2}, {0x10, 0xf}, {0xff}};
 WorldMapNodeExit gWorld6Node16Exits[2] = {{0x5, 0x10, 0x42}, {0xff, 0x0, 0x0}};
 void (WorldMapScene::*gStateHandlerTable[])() = {
-    WorldMapScene::GetAdvanceInitialStateFunc(), WorldMapScene::GetAdvanceMapStateFunc(),
+    WorldMapScene::HandlerForGroup3(HANDLER_ADVANCE_INITIAL_STATE), WorldMapScene::GetAdvanceMapStateFunc(),
     WorldMapScene::GetAdvanceMenuStateFunc(), WorldMapScene::GetAdvanceSaveChoiceStateFunc(),
     WorldMapScene::GetNopStateHandlerFunc()};
 
@@ -1109,9 +1117,9 @@ void WorldMapScene::DrawSelectionState() {
     static void (WorldMapScene::*v1[11])() = {GetDrawEntriesForDrawSelectionState0Func(),
                                               GetDrawEntriesForDrawSelectionState1Func(),
                                               GetDrawSelectionRowsWrapperForDrawSelectionState2Func(),
-                                              GetDrawSelectionRowsWrapperForDrawSelectionState3Func(),
+                                              HandlerForGroup2(HANDLER_DRAW_SELECTION_ROWS_WRAPPER_FOR_DRAW_SELECTION_STATE3),
                                               GetDrawSelectionRowsWrapperForDrawSelectionState4Func(),
-                                              GetDrawSelectionRowsWrapperForDrawSelectionState5Func(),
+                                              HandlerForGroup3(HANDLER_DRAW_SELECTION_ROWS_WRAPPER_FOR_DRAW_SELECTION_STATE5),
                                               GetDrawSelectionRowsWrapperForDrawSelectionState6Func(),
                                               GetDrawSelectionRowsWrapperForDrawSelectionState7Func(),
                                               GetDrawSelectionRowsWrapperForDrawSelectionState8Func(),
@@ -1229,17 +1237,17 @@ u8 gIsScrolling __attribute__((aligned(4)));
 u32 gWorldMapSeqIds[10] = {0x64, 0x65, 0x66, 0x67, 0x68, 0x69, 0x6a, 0x6b, 0x1d, 0x70};
 
 void WorldMapScene::AdvanceSelectionState() {
-    static void (WorldMapScene::*v1[11])() = {GetRecordTouchedEntryFunc(),
+    static void (WorldMapScene::*v1[11])() = {HandlerForGroup1(HANDLER_RECORD_TOUCHED_ENTRY),
                                               GetAdvanceBySelectionScreenStateForAdvanceSelectionState1Func(),
                                               GetInitSelectionRowsWrapperFunc(),
                                               GetAdvanceRowOffsetsOrScrollShrinkForAdvanceSelectionState3Func(),
                                               GetAdvanceSelectionInputWrapperFunc(),
-                                              GetAdvanceBySelectionScreenStateForAdvanceSelectionState5Func(),
-                                              GetAdvanceBySelectionScreenStateForAdvanceSelectionState6Func(),
+                                              HandlerForGroup2(HANDLER_ADVANCE_BY_SELECTION_SCREEN_STATE_FOR_ADVANCE_SELECTION_STATE5),
+                                              HandlerForGroup3(HANDLER_ADVANCE_BY_SELECTION_SCREEN_STATE_FOR_ADVANCE_SELECTION_STATE6),
                                               GetAdvanceBySelectionScreenStateForAdvanceSelectionState7Func(),
                                               GetAdvanceBySelectionScreenStateForAdvanceSelectionState8Func(),
                                               GetUploadShowBgsStartShrinkWrapperFunc(),
-                                              GetAdvanceRowOffsetsOrScrollShrinkForAdvanceSelectionState10Func()};
+                                              HandlerForGroup1(HANDLER_ADVANCE_ROW_OFFSETS_OR_SCROLL_SHRINK_FOR_ADVANCE_SELECTION_STATE10)};
     (this->*v1[gSelectionScreenState])();
 }
 

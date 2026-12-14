@@ -447,8 +447,7 @@ public:
     RibbonCharacterFn GetAdvanceRisingMoveFromStartImpulseMove();
     static RibbonCharacterFn GetAdvanceMoveToRightLimitAndTurnFunc();
     RibbonCharacterFn GetAdvanceRisingMoveWithFrameSoundsFunc();
-    RibbonCharacterFn GetAdvanceMoveLeftThenRiseFunc();
-    RibbonCharacterFn GetAdvanceMoveOffscreenThenResetFunc();
+    RibbonCharacterFn HandlerFor(s32 use);
     RibbonCharacterFn GetAdvanceFallOutFunc();
     RibbonCharacterFn GetSetYToFirstRowHeightFunc();
     RibbonCharacterFn GetAdvanceMoveToLeftLimitAndTurnFunc();

@@ -49,8 +49,7 @@ public:
     BOOL IsTouchPressedInNextPlayerBox();
     void ReplaceShownKind(s32 kind);
     void AdvanceFallingPieces();
-    const MultiRingPieceSceneFn &GetStartResultTimerAndAdjustCountersFunc();
-    const MultiRingPieceSceneFn &GetStartNextPlayerAfterNextPlayerBoxPressed();
+    const MultiRingPieceSceneFn &HandlerFor(s32 use);
 
     /* 097c */ RingPiece mPieces[21];
     /* 0d6c */ EntriesAndCounters mEntriesAndCounters;

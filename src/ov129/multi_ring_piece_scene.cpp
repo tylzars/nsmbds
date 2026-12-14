@@ -27,12 +27,14 @@
 #include "ov127/code_0209c96c_ov127.h"
 #include "code_02066e64.h"
 
-inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetStartNextPlayerAfterNextPlayerBoxPressed() {
-    return &MultiRingPieceScene::StartNextPlayer;
-}
+enum {
+    HANDLER_START_NEXT_PLAYER_AFTER_NEXT_PLAYER_BOX_PRESSED,
+    HANDLER_START_RESULT_TIMER_AND_ADJUST_COUNTERS,
+};
 
-inline const MultiRingPieceSceneFn &MultiRingPieceScene::GetStartResultTimerAndAdjustCountersFunc() {
-    return &MultiRingPieceScene::StartResultTimerAndAdjustCounters;
+inline const MultiRingPieceSceneFn &MultiRingPieceScene::HandlerFor(s32 use) {
+    return use == HANDLER_START_NEXT_PLAYER_AFTER_NEXT_PLAYER_BOX_PRESSED ? &MultiRingPieceScene::StartNextPlayer
+           : &MultiRingPieceScene::StartResultTimerAndAdjustCounters;
 }
 
 RingPiece::RingPiece() {}
@@ -448,7 +450,7 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
     if (draggedIndex < 0) {
         if (IsTouchPressedInNextPlayerBox()) {
             StartSound2(NCS_SE_VS_PLAYER_PASS);
-            mHandlerFunc = GetStartNextPlayerAfterNextPlayerBoxPressed();
+            mHandlerFunc = HandlerFor(HANDLER_START_NEXT_PLAYER_AFTER_NEXT_PLAYER_BOX_PRESSED);
         } else {
             BOOL isPressed = FALSE;
             if (gTouchRecords[mCurrentPlayer].mDown != 0) {
@@ -569,7 +571,7 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
         if (mResultTimer > 0) {
             mResultTimer -= 1;
             if (mResultTimer <= 0) {
-                mHandlerFunc = GetStartResultTimerAndAdjustCountersFunc();
+                mHandlerFunc = HandlerFor(HANDLER_START_RESULT_TIMER_AND_ADJUST_COUNTERS);
             }
         } else {
             RemoveButtonsOfKind(47);

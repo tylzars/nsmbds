@@ -66,8 +66,7 @@ public:
     void ResetToIdle();
     void AdvanceFall();
     void NopHandler();
-    ChainLinkFn GetLinkNopHandlerFunc();
-    ChainLinkFn GetFallFunc();
+    ChainLinkFn HandlerFor(s32 use);
 
     /* 00 */ ChainLinkFn mHandlerFunc;
     /* 08 */ Vector mPos;
@@ -149,21 +148,11 @@ public:
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(WanwanFn newFunc, s32 funcArgument);
     WanwanChainFn GetStretchToAnchorFunc();
-    WanwanFn LungeFromFaceTarget();
-    WanwanFn FlyApartFromPlayerAttack();
-    WanwanFn FlyApartFromEnemyContact();
+    WanwanFn HandlerForGroup3(s32 use);
     WanwanFn FlyApartFromBlueShellSlide();
-    WanwanFn PostLungeFromLunge();
-    WanwanFn FaceTargetFromPatrolRight();
-    WanwanFn PatrolFromPostLungeLeft();
-    WanwanFn MoveAwayFromAnchorStart();
-    WanwanFn PatrolFromInit();
+    WanwanFn HandlerForGroup2(s32 use);
     WanwanChainFn GetHangFunc();
-    WanwanFn FlyApartFromPowerThree();
-    WanwanFn FaceTargetFromPatrolLeft();
-    WanwanFn FaceTargetFromPostLungeRight();
-    WanwanFn FaceTargetFromPostLungeLeft();
-    WanwanFn PatrolFromPostLungeRight();
+    WanwanFn HandlerForGroup1(s32 use);
 
     /* 3f4 */ WanwanChain mChain;
     /* 7c4 */ WanwanFn mCurrentFunc;

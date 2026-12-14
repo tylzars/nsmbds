@@ -1193,308 +1193,265 @@ inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen47Func() {
 }
 u16 gSecondPaletteSizes[2] = {0xe0, 0xe0};
 u16 gFirstPaletteSizes[2] = {0xe0, 0xe0};
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen34Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen72Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen57Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen33Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen51Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen66Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen63Func() {
-    return &TileMapView::SetAllDisplayLayers;
+enum {
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN34,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN72,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN57,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN33,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN51,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN66,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN63,
+};
+
+inline Bg3ScreenFn TileMapView::HandlerForGroup1(s32 use) {
+    return use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN63 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN66 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN51 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN33 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN57 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN34 ? &TileMapView::SetAllDisplayLayers
+           : &TileMapView::SetAllDisplayLayers;
 }
 u16 gPaletteCycleIndices[4] = {0x11, 0x3, 0x4c, 0x0};
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen7Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen65Func() {
-    return &TileMapView::SetAllDisplayLayers;
+enum {
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN7,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN65,
+};
+
+inline Bg3ScreenFn TileMapView::HandlerForGroup2(s32 use) {
+    return use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN7 ? &TileMapView::SetAllDisplayLayers
+           : &TileMapView::SetAllDisplayLayers;
 }
 u16 gSecondPaletteIndices[4] = {0x7, 0x1f, 0x4c, 0x0};
 u16 gFirstPaletteIndices[4] = {0x7, 0x1f, 0x4c, 0x0};
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen74Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen38Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen75Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen71Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen0Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen1Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen2Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen3Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen4Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen5Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen6Func() {
-    return &TileMapView::SetAllDisplayLayers;
+enum {
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN74,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN38,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN75,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN71,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN0,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN1,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN2,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN3,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN4,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN5,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN6,
+};
+
+inline Bg3ScreenFn TileMapView::HandlerForGroup3(s32 use) {
+    return use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN6 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN5 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN4 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN3 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN2 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN1 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN0 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN71 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN75 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN74 ? &TileMapView::SetAllDisplayLayers
+           : &TileMapView::SetAllDisplayLayers;
 }
 u32 gSecondPaletteTableFileIds[3] = {0x11b, 0x11c, 0x7a5};
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen8Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen9Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen10Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen11Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen12Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen13Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen70Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen44Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen16Func() {
-    return &TileMapView::LoadThemeFilesAndResetBg3Sequence;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen17Func() {
-    return &TileMapView::SetAllDisplayLayers;
+enum {
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN8,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN9,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN10,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN11,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN12,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN13,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN70,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN44,
+    HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN16,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN17,
+};
+
+inline Bg3ScreenFn TileMapView::HandlerForGroup4(s32 use) {
+    return use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN17 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN16 ? &TileMapView::LoadThemeFilesAndResetBg3Sequence
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN44 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN70 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN13 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN12 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN11 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN10 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN8 ? &TileMapView::SetAllDisplayLayers
+           : &TileMapView::SetAllDisplayLayers;
 }
 u16 gPaletteCycleSizes[2] = {0x200, 0x200};
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen19Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen20Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen21Func() {
-    return &TileMapView::SetAllDisplayLayers;
+enum {
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN19,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN20,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN21,
+};
+
+inline Bg3ScreenFn TileMapView::HandlerForGroup5(s32 use) {
+    return use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN21 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN19 ? &TileMapView::SetAllDisplayLayers
+           : &TileMapView::SetAllDisplayLayers;
 }
 ProcessKindRecord gTileMapViewProcessRecord = {{CreateTileMapViewProcess, 0x12f, 0x123}, 0};
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen23Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen24Func() {
-    return &TileMapView::LoadThemeFilesAndResetBg3Sequence;
-}
-inline Bg3ScreenFn TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen25Func() {
-    return &TileMapView::LoadThemeFilesAndResetBg3Sequence;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen26Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen27Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen28Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen29Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen73Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen15Func() {
-    return &TileMapView::LoadThemeFilesAndResetBg3Sequence;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen31Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen30Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen68Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen14Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen36Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen37Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen56Func() {
-    return &TileMapView::LoadThemeFilesAndResetBg3Sequence;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen46Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen40Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen41Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen42Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen43Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen62Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen45Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen69Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen18Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen48Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen49Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen50Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen22Func() {
-    return &TileMapView::LoadThemeFilesAndResetBg3Sequence;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen52Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen53Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen54Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen67Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen55Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen35Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen58Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen59Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen61Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen60Func() {
-    return &TileMapView::SetAllDisplayLayers;
-}
-inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen39Func() {
-    return &TileMapView::SetAllDisplayLayers;
+enum {
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN23,
+    HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN24,
+    HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN25,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN26,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN27,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN28,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN29,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN73,
+    HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN15,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN31,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN30,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN68,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN14,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN36,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN37,
+    HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN56,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN46,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN40,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN41,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN42,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN43,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN62,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN45,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN69,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN18,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN48,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN49,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN50,
+    HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN22,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN52,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN53,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN54,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN67,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN55,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN35,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN58,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN59,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN61,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN60,
+    HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN39,
+};
+
+inline Bg3ScreenFn TileMapView::HandlerForGroup6(s32 use) {
+    return use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN39 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN60 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN61 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN59 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN58 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN35 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN55 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN67 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN54 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN53 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN52 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN22 ? &TileMapView::LoadThemeFilesAndResetBg3Sequence
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN50 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN49 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN48 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN18 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN69 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN45 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN62 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN43 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN42 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN41 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN40 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN46 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN56 ? &TileMapView::LoadThemeFilesAndResetBg3Sequence
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN37 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN36 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN14 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN68 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN30 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN31 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN15 ? &TileMapView::LoadThemeFilesAndResetBg3Sequence
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN73 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN29 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN28 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN27 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN26 ? &TileMapView::SetAllDisplayLayers
+           : use == HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN25 ? &TileMapView::LoadThemeFilesAndResetBg3Sequence
+           : use == HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN23 ? &TileMapView::SetAllDisplayLayers
+           : &TileMapView::LoadThemeFilesAndResetBg3Sequence;
 }
 Bg3ScreenFn gBg3ScreenResetHandlers[76] = {
-    TileMapView::SetAllDisplayLayersForScreen0Func(),
-    TileMapView::SetAllDisplayLayersForScreen1Func(),
-    TileMapView::SetAllDisplayLayersForScreen2Func(),
-    TileMapView::SetAllDisplayLayersForScreen3Func(),
-    TileMapView::SetAllDisplayLayersForScreen4Func(),
-    TileMapView::SetAllDisplayLayersForScreen5Func(),
-    TileMapView::SetAllDisplayLayersForScreen6Func(),
-    TileMapView::SetAllDisplayLayersForScreen7Func(),
-    TileMapView::SetAllDisplayLayersForScreen8Func(),
-    TileMapView::SetAllDisplayLayersForScreen9Func(),
-    TileMapView::SetAllDisplayLayersForScreen10Func(),
-    TileMapView::SetAllDisplayLayersForScreen11Func(),
-    TileMapView::SetAllDisplayLayersForScreen12Func(),
-    TileMapView::SetAllDisplayLayersForScreen13Func(),
-    TileMapView::SetAllDisplayLayersForScreen14Func(),
-    TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen15Func(),
-    TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen16Func(),
-    TileMapView::SetAllDisplayLayersForScreen17Func(),
-    TileMapView::SetAllDisplayLayersForScreen18Func(),
-    TileMapView::SetAllDisplayLayersForScreen19Func(),
-    TileMapView::SetAllDisplayLayersForScreen20Func(),
-    TileMapView::SetAllDisplayLayersForScreen21Func(),
-    TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen22Func(),
-    TileMapView::SetAllDisplayLayersForScreen23Func(),
-    TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen24Func(),
-    TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen25Func(),
-    TileMapView::SetAllDisplayLayersForScreen26Func(),
-    TileMapView::SetAllDisplayLayersForScreen27Func(),
-    TileMapView::SetAllDisplayLayersForScreen28Func(),
-    TileMapView::SetAllDisplayLayersForScreen29Func(),
-    TileMapView::SetAllDisplayLayersForScreen30Func(),
-    TileMapView::SetAllDisplayLayersForScreen31Func(),
+    TileMapView::HandlerForGroup3(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN0),
+    TileMapView::HandlerForGroup3(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN1),
+    TileMapView::HandlerForGroup3(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN2),
+    TileMapView::HandlerForGroup3(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN3),
+    TileMapView::HandlerForGroup3(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN4),
+    TileMapView::HandlerForGroup3(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN5),
+    TileMapView::HandlerForGroup3(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN6),
+    TileMapView::HandlerForGroup2(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN7),
+    TileMapView::HandlerForGroup4(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN8),
+    TileMapView::HandlerForGroup4(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN9),
+    TileMapView::HandlerForGroup4(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN10),
+    TileMapView::HandlerForGroup4(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN11),
+    TileMapView::HandlerForGroup4(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN12),
+    TileMapView::HandlerForGroup4(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN13),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN14),
+    TileMapView::HandlerForGroup6(HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN15),
+    TileMapView::HandlerForGroup4(HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN16),
+    TileMapView::HandlerForGroup4(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN17),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN18),
+    TileMapView::HandlerForGroup5(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN19),
+    TileMapView::HandlerForGroup5(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN20),
+    TileMapView::HandlerForGroup5(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN21),
+    TileMapView::HandlerForGroup6(HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN22),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN23),
+    TileMapView::HandlerForGroup6(HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN24),
+    TileMapView::HandlerForGroup6(HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN25),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN26),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN27),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN28),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN29),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN30),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN31),
     TileMapView::SetAllDisplayLayersForScreen32Func(),
-    TileMapView::SetAllDisplayLayersForScreen33Func(),
-    TileMapView::SetAllDisplayLayersForScreen34Func(),
-    TileMapView::SetAllDisplayLayersForScreen35Func(),
-    TileMapView::SetAllDisplayLayersForScreen36Func(),
-    TileMapView::SetAllDisplayLayersForScreen37Func(),
-    TileMapView::SetAllDisplayLayersForScreen38Func(),
-    TileMapView::SetAllDisplayLayersForScreen39Func(),
-    TileMapView::SetAllDisplayLayersForScreen40Func(),
-    TileMapView::SetAllDisplayLayersForScreen41Func(),
-    TileMapView::SetAllDisplayLayersForScreen42Func(),
-    TileMapView::SetAllDisplayLayersForScreen43Func(),
-    TileMapView::SetAllDisplayLayersForScreen44Func(),
-    TileMapView::SetAllDisplayLayersForScreen45Func(),
-    TileMapView::SetAllDisplayLayersForScreen46Func(),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN33),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN34),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN35),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN36),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN37),
+    TileMapView::HandlerForGroup3(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN38),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN39),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN40),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN41),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN42),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN43),
+    TileMapView::HandlerForGroup4(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN44),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN45),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN46),
     TileMapView::SetAllDisplayLayersForScreen47Func(),
-    TileMapView::SetAllDisplayLayersForScreen48Func(),
-    TileMapView::SetAllDisplayLayersForScreen49Func(),
-    TileMapView::SetAllDisplayLayersForScreen50Func(),
-    TileMapView::SetAllDisplayLayersForScreen51Func(),
-    TileMapView::SetAllDisplayLayersForScreen52Func(),
-    TileMapView::SetAllDisplayLayersForScreen53Func(),
-    TileMapView::SetAllDisplayLayersForScreen54Func(),
-    TileMapView::SetAllDisplayLayersForScreen55Func(),
-    TileMapView::LoadThemeFilesAndResetBg3SequenceForScreen56Func(),
-    TileMapView::SetAllDisplayLayersForScreen57Func(),
-    TileMapView::SetAllDisplayLayersForScreen58Func(),
-    TileMapView::SetAllDisplayLayersForScreen59Func(),
-    TileMapView::SetAllDisplayLayersForScreen60Func(),
-    TileMapView::SetAllDisplayLayersForScreen61Func(),
-    TileMapView::SetAllDisplayLayersForScreen62Func(),
-    TileMapView::SetAllDisplayLayersForScreen63Func(),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN48),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN49),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN50),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN51),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN52),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN53),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN54),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN55),
+    TileMapView::HandlerForGroup6(HANDLER_LOAD_THEME_FILES_AND_RESET_BG3_SEQUENCE_FOR_SCREEN56),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN57),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN58),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN59),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN60),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN61),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN62),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN63),
     TileMapView::SetAllDisplayLayersForScreen64Func(),
-    TileMapView::SetAllDisplayLayersForScreen65Func(),
-    TileMapView::SetAllDisplayLayersForScreen66Func(),
-    TileMapView::SetAllDisplayLayersForScreen67Func(),
-    TileMapView::SetAllDisplayLayersForScreen68Func(),
-    TileMapView::SetAllDisplayLayersForScreen69Func(),
-    TileMapView::SetAllDisplayLayersForScreen70Func(),
-    TileMapView::SetAllDisplayLayersForScreen71Func(),
-    TileMapView::SetAllDisplayLayersForScreen72Func(),
-    TileMapView::SetAllDisplayLayersForScreen73Func(),
-    TileMapView::SetAllDisplayLayersForScreen74Func(),
-    TileMapView::SetAllDisplayLayersForScreen75Func(),
+    TileMapView::HandlerForGroup2(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN65),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN66),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN67),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN68),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN69),
+    TileMapView::HandlerForGroup4(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN70),
+    TileMapView::HandlerForGroup3(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN71),
+    TileMapView::HandlerForGroup1(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN72),
+    TileMapView::HandlerForGroup6(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN73),
+    TileMapView::HandlerForGroup3(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN74),
+    TileMapView::HandlerForGroup3(HANDLER_SET_ALL_DISPLAY_LAYERS_FOR_SCREEN75),
 };
 inline Bg3ScreenFn TileMapView::SetAllDisplayLayersForScreen64Func() {
     return &TileMapView::SetAllDisplayLayers;

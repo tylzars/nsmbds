@@ -21,6 +21,41 @@
 #include "code_02059220.h"
 #include "code_0205a70c.h"
 
+enum {
+    HANDLER_ADVANCE_APPROACH_DURING_PLAY,
+    HANDLER_ADVANCE_DODGE_FROM_START_DODGE,
+};
+
+enum {
+    HANDLER_NOP_HANDLER_FROM_IS_EVERY_FLOATER_PARKED,
+    HANDLER_ADVANCE_WAVE_IN_PLACE,
+};
+
+enum {
+    HANDLER_ADVANCE_REFLECT_IN_BOUNDS,
+    HANDLER_ADVANCE_APPROACH_AT_GAME_START,
+};
+
+enum {
+    HANDLER_ADVANCE_EDGES_COUNTERCLOCKWISE,
+    HANDLER_NOP_HANDLER_FROM_ENTER_PARKED_STATE,
+};
+
+enum {
+    HANDLER_ADVANCE_FLY_AWAY_THEN_PARK,
+    HANDLER_ADVANCE_SQUASH_FROM_START_FLY_AWAY,
+};
+
+enum {
+    HANDLER_ADVANCE_DIAGONAL_SHUTTLE_FALLING,
+    HANDLER_ADVANCE_DIAGONAL_SHUTTLE_RISING,
+};
+
+enum {
+    HANDLER_ADVANCE_SQUASH_FROM_START_SQUASH,
+    HANDLER_ADVANCE_DODGE_FROM_IS_BUMPABLE,
+};
+
 static inline BOOL IsKindNumberEqual(u16 kindNumber, s32 comparedKind) {
     return kindNumber == comparedKind;
 }
@@ -120,7 +155,7 @@ void Floater::StartFromSideAtGameStart(const FloaterParams *params) {
     mRotation.mAngleY = 0;
     mTimer = 8;
     mIsBumped = 0;
-    mHandlerFunc = GetAdvanceApproachAtGameStartFunc();
+    mHandlerFunc = HandlerForGroup3(HANDLER_ADVANCE_APPROACH_AT_GAME_START);
 }
 
 void Floater::AdvanceApproachAtGameStart() {
@@ -177,12 +212,9 @@ void Floater::AdvanceApproachAtGameStart() {
         StartSoundWithPanFromFixedX(NCS_SE_MGS_HEIHOFLY, mPos.x + 0x80000);
     }
 }
-inline const FloaterFn &Floater::GetAdvanceApproachDuringPlayFunc() {
-    return &Floater::AdvanceApproachDuringPlay;
-}
-
-inline const FloaterFn &Floater::GetAdvanceDodgeFromStartDodge() {
-    return &Floater::AdvanceDodge;
+inline const FloaterFn &Floater::HandlerForGroup1(s32 use) {
+    return use == HANDLER_ADVANCE_APPROACH_DURING_PLAY ? &Floater::AdvanceApproachDuringPlay
+           : &Floater::AdvanceDodge;
 }
 const FloaterParams gStartLayouts[15][3] = {
     {{0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x40000, -0xcb000, 0}, 0},
@@ -272,7 +304,7 @@ void Floater::StartFromSideDuringPlay(const FloaterParams *params) {
     mScale = mStartScale;
     mRotation.mAngleY = 0;
     mIsBumped = 0;
-    mHandlerFunc = GetAdvanceApproachDuringPlayFunc();
+    mHandlerFunc = HandlerForGroup1(HANDLER_ADVANCE_APPROACH_DURING_PLAY);
 }
 
 void Floater::AdvanceApproachDuringPlay() {
@@ -340,7 +372,7 @@ void Floater::StartFlyAway() {
     if (mHandlerFunc == GetNopHandlerFromStartFlyAway()) {
         return;
     }
-    if (mHandlerFunc == GetAdvanceSquashFromStartFlyAway()) {
+    if (mHandlerFunc == HandlerForGroup5(HANDLER_ADVANCE_SQUASH_FROM_START_FLY_AWAY)) {
         return;
     }
     static Vector leftOffset(-0x100000, 0, 0);
@@ -360,7 +392,7 @@ void Floater::StartFlyAway() {
     mScaleFactors.x = 0x1400;
     mScaleFactors.y = 0x1400;
     mScaleFactors.z = 0x1400;
-    mHandlerFunc = GetAdvanceFlyAwayThenParkFunc();
+    mHandlerFunc = HandlerForGroup5(HANDLER_ADVANCE_FLY_AWAY_THEN_PARK);
 }
 
 void Floater::AdvanceFlyAwayThenPark() {
@@ -379,17 +411,14 @@ void Floater::AdvanceFlyAwayThenPark() {
         EnterParkedState();
     }
 }
-inline const FloaterFn &Floater::GetNopHandlerFromIsEveryFloaterParked() {
-    return &Floater::NopHandler;
-}
-
-inline const FloaterFn &Floater::GetAdvanceWaveInPlaceFunc() {
-    return &Floater::AdvanceWaveInPlace;
+inline const FloaterFn &Floater::HandlerForGroup2(s32 use) {
+    return use == HANDLER_NOP_HANDLER_FROM_IS_EVERY_FLOATER_PARKED ? &Floater::NopHandler
+           : &Floater::AdvanceWaveInPlace;
 }
 
 void Floater::StartWaveInPlace() {
     mRotation.mAngleY = 0;
-    mHandlerFunc = GetAdvanceWaveInPlaceFunc();
+    mHandlerFunc = HandlerForGroup2(HANDLER_ADVANCE_WAVE_IN_PLACE);
 }
 
 void Floater::AdvanceWaveInPlace() {
@@ -582,19 +611,16 @@ void Floater::AdvanceVShapeShuttle() {
     }
     StartSquashOrPushOnContact();
 }
-inline const FloaterFn &Floater::GetAdvanceReflectInBoundsFunc() {
-    return &Floater::AdvanceReflectInBounds;
-}
-
-inline const FloaterFn &Floater::GetAdvanceApproachAtGameStartFunc() {
-    return &Floater::AdvanceApproachAtGameStart;
+inline const FloaterFn &Floater::HandlerForGroup3(s32 use) {
+    return use == HANDLER_ADVANCE_REFLECT_IN_BOUNDS ? &Floater::AdvanceReflectInBounds
+           : &Floater::AdvanceApproachAtGameStart;
 }
 
 void Floater::StartReflectInBounds() {
     mVelocity.x = mStartVelocity.x;
     mVelocity.y = mStartVelocity.y;
     mVelocity.z = mStartVelocity.z;
-    mHandlerFunc = GetAdvanceReflectInBoundsFunc();
+    mHandlerFunc = HandlerForGroup3(HANDLER_ADVANCE_REFLECT_IN_BOUNDS);
 }
 
 void Floater::AdvanceReflectInBounds() {
@@ -627,12 +653,9 @@ static inline void CopyVec3ToVector(Vector *dest, const Vec3 &source) {
     dest->z = source.z;
 }
 s32 gFloaterCount;
-inline const FloaterFn &Floater::GetAdvanceEdgesCounterclockwiseFunc() {
-    return &Floater::AdvanceEdgesCounterclockwise;
-}
-
-inline const FloaterFn &Floater::GetNopHandlerFromEnterParkedState() {
-    return &Floater::NopHandler;
+inline const FloaterFn &Floater::HandlerForGroup4(s32 use) {
+    return use == HANDLER_ADVANCE_EDGES_COUNTERCLOCKWISE ? &Floater::AdvanceEdgesCounterclockwise
+           : &Floater::NopHandler;
 }
 
 void Floater::StartDiagonalShuttleFalling() {
@@ -675,7 +698,7 @@ void Floater::StartDiagonalShuttleFalling() {
     } else {
         mVelocity.MultiplyInPlace(mSpeed);
     }
-    mHandlerFunc = GetAdvanceDiagonalShuttleFallingFunc();
+    mHandlerFunc = HandlerForGroup6(HANDLER_ADVANCE_DIAGONAL_SHUTTLE_FALLING);
 }
 
 void Floater::AdvanceDiagonalShuttleFalling() {
@@ -766,7 +789,7 @@ void Floater::StartDiagonalShuttleRising() {
     } else {
         mVelocity.MultiplyInPlace(mSpeed);
     }
-    mHandlerFunc = GetAdvanceDiagonalShuttleRisingFunc();
+    mHandlerFunc = HandlerForGroup6(HANDLER_ADVANCE_DIAGONAL_SHUTTLE_RISING);
 }
 
 void Floater::AdvanceDiagonalShuttleRising() {
@@ -904,7 +927,7 @@ void Floater::StartEdgesCounterclockwise() {
     mVelocity.x = mStartVelocity.x;
     mVelocity.y = mStartVelocity.y;
     mVelocity.z = mStartVelocity.z;
-    mHandlerFunc = GetAdvanceEdgesCounterclockwiseFunc();
+    mHandlerFunc = HandlerForGroup4(HANDLER_ADVANCE_EDGES_COUNTERCLOCKWISE);
 }
 
 void Floater::AdvanceEdgesCounterclockwise() {
@@ -947,7 +970,7 @@ void Floater::StartDodge() {
     mVelocity.x = mStartVelocity.x;
     mVelocity.y = mStartVelocity.y;
     mVelocity.z = mStartVelocity.z;
-    mHandlerFunc = GetAdvanceDodgeFromStartDodge();
+    mHandlerFunc = HandlerForGroup1(HANDLER_ADVANCE_DODGE_FROM_START_DODGE);
 }
 
 void Floater::AdvanceDodge() {
@@ -1066,7 +1089,7 @@ void Floater::StartSquash() {
         PlaneVector screenPos(screenColumn << 12, screenRow << 12);
         StartCounterAddToken(screenPos, mContactPlayerIndex, 1);
     }
-    mHandlerFunc = GetAdvanceSquashFromStartSquash();
+    mHandlerFunc = HandlerForGroup7(HANDLER_ADVANCE_SQUASH_FROM_START_SQUASH);
 }
 
 void Floater::AdvanceSquash() {
@@ -1134,7 +1157,7 @@ inline const FloaterFn &Floater::GetAdvanceReflectInFixedBoxFunc() {
 }
 
 void Floater::EnterParkedState() {
-    mHandlerFunc = GetNopHandlerFromEnterParkedState();
+    mHandlerFunc = HandlerForGroup4(HANDLER_NOP_HANDLER_FROM_ENTER_PARKED_STATE);
 }
 
 void Floater::NopHandler() {}
@@ -1294,7 +1317,7 @@ BOOL Floater::IsBumpable() {
     BOOL isNotFlyingAway = mHandlerFunc != &Floater::AdvanceFlyAwayThenPark;
     if (isNotFlyingAway) {
         BOOL isNotDodgeTilted = TRUE;
-        BOOL isNotDodging = mHandlerFunc != GetAdvanceDodgeFromIsBumpable();
+        BOOL isNotDodging = mHandlerFunc != HandlerForGroup7(HANDLER_ADVANCE_DODGE_FROM_IS_BUMPABLE);
         if (!isNotDodging) {
             if (mRotation.mAngleY != 0) {
                 isNotDodgeTilted = FALSE;
@@ -1401,12 +1424,9 @@ void DrawFloaters() {
         gFloaters[i].DrawModelUnlessParked();
     }
 }
-inline const FloaterFn &Floater::GetAdvanceFlyAwayThenParkFunc() {
-    return &Floater::AdvanceFlyAwayThenPark;
-}
-
-inline const FloaterFn &Floater::GetAdvanceSquashFromStartFlyAway() {
-    return &Floater::AdvanceSquash;
+inline const FloaterFn &Floater::HandlerForGroup5(s32 use) {
+    return use == HANDLER_ADVANCE_FLY_AWAY_THEN_PARK ? &Floater::AdvanceFlyAwayThenPark
+           : &Floater::AdvanceSquash;
 }
 
 void StartParkedFloaterFromLateRecords() {
@@ -1423,12 +1443,9 @@ void StartParkedFloaterFromLateRecords() {
         }
     }
 }
-inline const FloaterFn &Floater::GetAdvanceDiagonalShuttleFallingFunc() {
-    return &Floater::AdvanceDiagonalShuttleFalling;
-}
-
-inline const FloaterFn &Floater::GetAdvanceDiagonalShuttleRisingFunc() {
-    return &Floater::AdvanceDiagonalShuttleRising;
+inline const FloaterFn &Floater::HandlerForGroup6(s32 use) {
+    return use == HANDLER_ADVANCE_DIAGONAL_SHUTTLE_FALLING ? &Floater::AdvanceDiagonalShuttleFalling
+           : &Floater::AdvanceDiagonalShuttleRising;
 }
 
 void StartParkedFloaterFromEarlyRecords() {
@@ -1477,18 +1494,15 @@ const FloaterParams gRandomStartRecords[4][4] = {
 BOOL IsEveryFloaterParked() {
     s32 i;
     for (i = 0; i < gFloaterCount; i++) {
-        if (!(gFloaters[i].mHandlerFunc == Floater::GetNopHandlerFromIsEveryFloaterParked())) {
+        if (!(gFloaters[i].mHandlerFunc == Floater::HandlerForGroup2(HANDLER_NOP_HANDLER_FROM_IS_EVERY_FLOATER_PARKED))) {
             return FALSE;
         }
     }
     return TRUE;
 }
-inline const FloaterFn &Floater::GetAdvanceSquashFromStartSquash() {
-    return &Floater::AdvanceSquash;
-}
-
-inline const FloaterFn &Floater::GetAdvanceDodgeFromIsBumpable() {
-    return &Floater::AdvanceDodge;
+inline const FloaterFn &Floater::HandlerForGroup7(s32 use) {
+    return use == HANDLER_ADVANCE_SQUASH_FROM_START_SQUASH ? &Floater::AdvanceSquash
+           : &Floater::AdvanceDodge;
 }
 
 ContactTarget::ContactTarget() {

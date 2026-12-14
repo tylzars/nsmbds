@@ -28,164 +28,90 @@
 #include "code_02044cc8.h"
 #include "ov000/tile_map_view_ov000.h"
 
-inline TogezoFn Togezo::GetUpsideDownUntilRecoveredFunc() {
-    return &Togezo::AdvanceUpsideDownUntilRecovered;
-}
+enum {
+    HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED,
+    HANDLER_ROTATE_PITCH_DOWN_FROM_ROTATE_PITCH_UP,
+    HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_RESOLVE_CONTACT_WITH_PLAYER,
+    HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_ALONG_CEILING_SIDE_CONTACTS,
+    HANDLER_UNTIL_NOT_CARRIED,
+    HANDLER_UNTIL_NOT_CARRIED_FROM_TRY_INIT_ON_CREATE,
+    HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_ROTATE_PITCH_UP,
+    HANDLER_MOVE_ALONG_CEILING,
+    HANDLER_ROTATE_PITCH_DOWN,
+    HANDLER_MOVE_UNTIL_WALL_OR_TILE,
+    HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_REACT_TO_GROUND_POUND_DIVE,
+    HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_REACT_TO_HAZARD,
+    HANDLER_ROLL_AND_REFLECT_FROM_UNTIL_NOT_CARRIED,
+    HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_RESOLVE_ENEMY_CONTACT,
+    HANDLER_ROTATE_PITCH_UP_FROM_ROLL_AND_REFLECT,
+    HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_UNTIL_WALL_OR_TILE_TOP_CONTACT,
+    HANDLER_ROTATE_PITCH_UP_FROM_MOVE_UNTIL_WALL_OR_TILE,
+    HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_UNTIL_WALL_OR_TILE_SAVED_FACING_DIFFERS,
+    HANDLER_ROTATE_PITCH_DOWN_FROM_MOVE_UNTIL_WALL_OR_TILE,
+    HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_UNTIL_WALL_OR_TILE_SIDE_CONTACT,
+    HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_FLIP_FACING_AND_ROTATE_YAW,
+    HANDLER_ROTATE_PITCH_DOWN_FROM_UPSIDE_DOWN_UNTIL_RECOVERED,
+    HANDLER_ROTATE_PITCH_DOWN_FROM_THROWN_REVERSE_KEEP_SPEED_STATE,
+    HANDLER_ROTATE_PITCH_DOWN_FROM_MOVE_ALONG_CEILING,
+    HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_TRY_INIT_ON_CREATE,
+    HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_REACT_TO_GROUND_POUND_DIVE_CHECK,
+    HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_RESOLVE_CONTACT_WITH_PLAYER,
+    HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_ALONG_CEILING_NO_CONTACT,
+    HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_UPSIDE_DOWN_UNTIL_RECOVERED,
+    HANDLER_MOVE_ALONG_CEILING_FROM_TRY_INIT_ON_CREATE,
+    HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_START_SLIDE_FROM_STRIKER,
+    HANDLER_FLIP_FACING_AND_ROTATE_YAW,
+    HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_STOP_SLIDE,
+    HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_BEING_CARRIED_STATE,
+    HANDLER_ROTATE_PITCH_DOWN_FROM_FLIP_FACING_AND_ROTATE_YAW_MODEL_KIND4,
+    HANDLER_ROTATE_PITCH_UP,
+    HANDLER_MOVE_ALONG_CEILING_FROM_FLIP_FACING_AND_ROTATE_YAW,
+    HANDLER_ROTATE_PITCH_DOWN_FROM_FLIP_FACING_AND_ROTATE_YAW_NOT_MODEL_KIND4,
+    HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_RESOLVE_ENEMY_CONTACT,
+    HANDLER_ROLL_AND_REFLECT,
+};
 
-inline TogezoFn Togezo::RotatePitchDownFromRotatePitchUp() {
-    return &Togezo::AdvanceRotatePitchDown;
-}
-
-inline TogezoFn Togezo::UpsideDownUntilRecoveredFromResolveContactWithPlayer() {
-    return &Togezo::AdvanceUpsideDownUntilRecovered;
-}
-
-inline TogezoFn Togezo::FlipFacingAndRotateYawFromMoveAlongCeilingSideContacts() {
-    return &Togezo::AdvanceFlipFacingAndRotateYaw;
-}
-
-inline TogezoFn Togezo::GetUntilNotCarriedFunc() {
-    return &Togezo::AdvanceUntilNotCarried;
-}
-
-inline TogezoFn Togezo::UntilNotCarriedFromTryInitOnCreate() {
-    return &Togezo::AdvanceUntilNotCarried;
-}
-
-inline TogezoFn Togezo::MoveUntilWallOrTileFromRotatePitchUp() {
-    return &Togezo::AdvanceMoveUntilWallOrTile;
-}
-
-inline TogezoFn Togezo::GetMoveAlongCeilingFunc() {
-    return &Togezo::AdvanceMoveAlongCeiling;
-}
-
-inline TogezoFn Togezo::GetRotatePitchDownFunc() {
-    return &Togezo::AdvanceRotatePitchDown;
-}
-
-inline TogezoFn Togezo::GetMoveUntilWallOrTileFunc() {
-    return &Togezo::AdvanceMoveUntilWallOrTile;
-}
-
-inline TogezoFn Togezo::UpsideDownUntilRecoveredFromReactToGroundPoundDive() {
-    return &Togezo::AdvanceUpsideDownUntilRecovered;
-}
-
-inline TogezoFn Togezo::UpsideDownUntilRecoveredFromReactToHazard() {
-    return &Togezo::AdvanceUpsideDownUntilRecovered;
-}
-
-inline TogezoFn Togezo::RollAndReflectFromUntilNotCarried() {
-    return &Togezo::AdvanceRollAndReflect;
-}
-
-inline TogezoFn Togezo::FlipFacingAndRotateYawFromResolveEnemyContact() {
-    return &Togezo::AdvanceFlipFacingAndRotateYaw;
-}
-
-inline TogezoFn Togezo::RotatePitchUpFromRollAndReflect() {
-    return &Togezo::AdvanceRotatePitchUp;
-}
-
-inline TogezoFn Togezo::FlipFacingAndRotateYawFromMoveUntilWallOrTileTopContact() {
-    return &Togezo::AdvanceFlipFacingAndRotateYaw;
-}
-
-inline TogezoFn Togezo::RotatePitchUpFromMoveUntilWallOrTile() {
-    return &Togezo::AdvanceRotatePitchUp;
-}
-
-inline TogezoFn Togezo::FlipFacingAndRotateYawFromMoveUntilWallOrTileSavedFacingDiffers() {
-    return &Togezo::AdvanceFlipFacingAndRotateYaw;
-}
-
-inline TogezoFn Togezo::RotatePitchDownFromMoveUntilWallOrTile() {
-    return &Togezo::AdvanceRotatePitchDown;
-}
-
-inline TogezoFn Togezo::FlipFacingAndRotateYawFromMoveUntilWallOrTileSideContact() {
-    return &Togezo::AdvanceFlipFacingAndRotateYaw;
-}
-
-inline TogezoFn Togezo::MoveUntilWallOrTileFromFlipFacingAndRotateYaw() {
-    return &Togezo::AdvanceMoveUntilWallOrTile;
-}
-
-inline TogezoFn Togezo::RotatePitchDownFromUpsideDownUntilRecovered() {
-    return &Togezo::AdvanceRotatePitchDown;
-}
-
-inline TogezoFn Togezo::RotatePitchDownFromThrownReverseKeepSpeedState() {
-    return &Togezo::AdvanceRotatePitchDown;
-}
-
-inline TogezoFn Togezo::RotatePitchDownFromMoveAlongCeiling() {
-    return &Togezo::AdvanceRotatePitchDown;
-}
-
-inline TogezoFn Togezo::UpsideDownUntilRecoveredFromTryInitOnCreate() {
-    return &Togezo::AdvanceUpsideDownUntilRecovered;
-}
-
-inline TogezoFn Togezo::UpsideDownUntilRecoveredFromReactToGroundPoundDiveCheck() {
-    return &Togezo::AdvanceUpsideDownUntilRecovered;
-}
-
-inline TogezoFn Togezo::MoveUntilWallOrTileFromResolveContactWithPlayer() {
-    return &Togezo::AdvanceMoveUntilWallOrTile;
-}
-
-inline TogezoFn Togezo::FlipFacingAndRotateYawFromMoveAlongCeilingNoContact() {
-    return &Togezo::AdvanceFlipFacingAndRotateYaw;
-}
-
-inline TogezoFn Togezo::MoveUntilWallOrTileFromUpsideDownUntilRecovered() {
-    return &Togezo::AdvanceMoveUntilWallOrTile;
-}
-
-inline TogezoFn Togezo::MoveAlongCeilingFromTryInitOnCreate() {
-    return &Togezo::AdvanceMoveAlongCeiling;
-}
-
-inline TogezoFn Togezo::UpsideDownUntilRecoveredFromStartSlideFromStriker() {
-    return &Togezo::AdvanceUpsideDownUntilRecovered;
-}
-
-inline TogezoFn Togezo::GetFlipFacingAndRotateYawFunc() {
-    return &Togezo::AdvanceFlipFacingAndRotateYaw;
-}
-
-inline TogezoFn Togezo::UpsideDownUntilRecoveredFromStopSlide() {
-    return &Togezo::AdvanceUpsideDownUntilRecovered;
-}
-
-inline TogezoFn Togezo::MoveUntilWallOrTileFromBeingCarriedState() {
-    return &Togezo::AdvanceMoveUntilWallOrTile;
-}
-
-inline TogezoFn Togezo::RotatePitchDownFromFlipFacingAndRotateYawModelKind4() {
-    return &Togezo::AdvanceRotatePitchDown;
-}
-
-inline TogezoFn Togezo::GetRotatePitchUpFunc() {
-    return &Togezo::AdvanceRotatePitchUp;
-}
-
-inline TogezoFn Togezo::MoveAlongCeilingFromFlipFacingAndRotateYaw() {
-    return &Togezo::AdvanceMoveAlongCeiling;
-}
-
-inline TogezoFn Togezo::RotatePitchDownFromFlipFacingAndRotateYawNotModelKind4() {
-    return &Togezo::AdvanceRotatePitchDown;
-}
-
-inline TogezoFn Togezo::MoveUntilWallOrTileFromResolveEnemyContact() {
-    return &Togezo::AdvanceMoveUntilWallOrTile;
-}
-
-inline TogezoFn Togezo::GetRollAndReflectFunc() {
-    return &Togezo::AdvanceRollAndReflect;
+inline TogezoFn Togezo::HandlerFor(s32 use) {
+    return use == HANDLER_ROLL_AND_REFLECT ? &Togezo::AdvanceRollAndReflect
+           : use == HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_RESOLVE_ENEMY_CONTACT ? &Togezo::AdvanceMoveUntilWallOrTile
+           : use == HANDLER_ROTATE_PITCH_DOWN_FROM_FLIP_FACING_AND_ROTATE_YAW_NOT_MODEL_KIND4 ? &Togezo::AdvanceRotatePitchDown
+           : use == HANDLER_MOVE_ALONG_CEILING_FROM_FLIP_FACING_AND_ROTATE_YAW ? &Togezo::AdvanceMoveAlongCeiling
+           : use == HANDLER_ROTATE_PITCH_UP ? &Togezo::AdvanceRotatePitchUp
+           : use == HANDLER_ROTATE_PITCH_DOWN_FROM_FLIP_FACING_AND_ROTATE_YAW_MODEL_KIND4 ? &Togezo::AdvanceRotatePitchDown
+           : use == HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_BEING_CARRIED_STATE ? &Togezo::AdvanceMoveUntilWallOrTile
+           : use == HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_STOP_SLIDE ? &Togezo::AdvanceUpsideDownUntilRecovered
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_YAW ? &Togezo::AdvanceFlipFacingAndRotateYaw
+           : use == HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_START_SLIDE_FROM_STRIKER ? &Togezo::AdvanceUpsideDownUntilRecovered
+           : use == HANDLER_MOVE_ALONG_CEILING_FROM_TRY_INIT_ON_CREATE ? &Togezo::AdvanceMoveAlongCeiling
+           : use == HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_UPSIDE_DOWN_UNTIL_RECOVERED ? &Togezo::AdvanceMoveUntilWallOrTile
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_ALONG_CEILING_NO_CONTACT ? &Togezo::AdvanceFlipFacingAndRotateYaw
+           : use == HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_RESOLVE_CONTACT_WITH_PLAYER ? &Togezo::AdvanceMoveUntilWallOrTile
+           : use == HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_REACT_TO_GROUND_POUND_DIVE_CHECK ? &Togezo::AdvanceUpsideDownUntilRecovered
+           : use == HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_TRY_INIT_ON_CREATE ? &Togezo::AdvanceUpsideDownUntilRecovered
+           : use == HANDLER_ROTATE_PITCH_DOWN_FROM_MOVE_ALONG_CEILING ? &Togezo::AdvanceRotatePitchDown
+           : use == HANDLER_ROTATE_PITCH_DOWN_FROM_THROWN_REVERSE_KEEP_SPEED_STATE ? &Togezo::AdvanceRotatePitchDown
+           : use == HANDLER_ROTATE_PITCH_DOWN_FROM_UPSIDE_DOWN_UNTIL_RECOVERED ? &Togezo::AdvanceRotatePitchDown
+           : use == HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_FLIP_FACING_AND_ROTATE_YAW ? &Togezo::AdvanceMoveUntilWallOrTile
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_UNTIL_WALL_OR_TILE_SIDE_CONTACT ? &Togezo::AdvanceFlipFacingAndRotateYaw
+           : use == HANDLER_ROTATE_PITCH_DOWN_FROM_MOVE_UNTIL_WALL_OR_TILE ? &Togezo::AdvanceRotatePitchDown
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_UNTIL_WALL_OR_TILE_SAVED_FACING_DIFFERS ? &Togezo::AdvanceFlipFacingAndRotateYaw
+           : use == HANDLER_ROTATE_PITCH_UP_FROM_MOVE_UNTIL_WALL_OR_TILE ? &Togezo::AdvanceRotatePitchUp
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_UNTIL_WALL_OR_TILE_TOP_CONTACT ? &Togezo::AdvanceFlipFacingAndRotateYaw
+           : use == HANDLER_ROTATE_PITCH_UP_FROM_ROLL_AND_REFLECT ? &Togezo::AdvanceRotatePitchUp
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_RESOLVE_ENEMY_CONTACT ? &Togezo::AdvanceFlipFacingAndRotateYaw
+           : use == HANDLER_ROLL_AND_REFLECT_FROM_UNTIL_NOT_CARRIED ? &Togezo::AdvanceRollAndReflect
+           : use == HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_REACT_TO_HAZARD ? &Togezo::AdvanceUpsideDownUntilRecovered
+           : use == HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_REACT_TO_GROUND_POUND_DIVE ? &Togezo::AdvanceUpsideDownUntilRecovered
+           : use == HANDLER_MOVE_UNTIL_WALL_OR_TILE ? &Togezo::AdvanceMoveUntilWallOrTile
+           : use == HANDLER_ROTATE_PITCH_DOWN ? &Togezo::AdvanceRotatePitchDown
+           : use == HANDLER_MOVE_ALONG_CEILING ? &Togezo::AdvanceMoveAlongCeiling
+           : use == HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_ROTATE_PITCH_UP ? &Togezo::AdvanceMoveUntilWallOrTile
+           : use == HANDLER_UNTIL_NOT_CARRIED_FROM_TRY_INIT_ON_CREATE ? &Togezo::AdvanceUntilNotCarried
+           : use == HANDLER_UNTIL_NOT_CARRIED ? &Togezo::AdvanceUntilNotCarried
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_ALONG_CEILING_SIDE_CONTACTS ? &Togezo::AdvanceFlipFacingAndRotateYaw
+           : use == HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_RESOLVE_CONTACT_WITH_PLAYER ? &Togezo::AdvanceUpsideDownUntilRecovered
+           : use == HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED ? &Togezo::AdvanceUpsideDownUntilRecovered
+           : &Togezo::AdvanceRotatePitchDown;
 }
 
 const s16 gSlideVelocityXByFacing[2] = {0x1800, -0x1800};
@@ -292,7 +218,7 @@ BOOL Togezo::AdvanceUntilNotCarried() {
         mSideBounds.mFlags |= TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS;
         mMainTileContact.SetBoundsFromObject(this, &mTopBounds, &mUndersideBounds, &mSideBounds, NULL);
         mPos.z = 0x80000;
-        SetCurrentFunc(RollAndReflectFromUntilNotCarried());
+        SetCurrentFunc(HandlerFor(HANDLER_ROLL_AND_REFLECT_FROM_UNTIL_NOT_CARRIED));
         return TRUE;
     }
     return TRUE;
@@ -376,7 +302,7 @@ BOOL Togezo::AdvanceRollAndReflect() {
                 if (mIsInFlaggedTileOrBelowLimit == 0 && mFlaggedTileEntrancesRemaining == 0 &&
                     (mCreationParam & 0x10) == 0) {
                     mVelocity.y = 0x2000;
-                    SetCurrentFunc(GetRotatePitchUpFunc());
+                    SetCurrentFunc(HandlerFor(HANDLER_ROTATE_PITCH_UP));
                     return TRUE;
                 }
             } else if (mHasUsedSavedFacing == 0 && mVelocity.y == 0 && mFirstTimer == 0) {
@@ -386,7 +312,7 @@ BOOL Togezo::AdvanceRollAndReflect() {
                     mVelocity.x = gLandedVelocityXByFacing[mFacing];
                 } else {
                     mVelocity.y = 0x2000;
-                    SetCurrentFunc(RotatePitchUpFromRollAndReflect());
+                    SetCurrentFunc(HandlerFor(HANDLER_ROTATE_PITCH_UP_FROM_ROLL_AND_REFLECT));
                     return TRUE;
                 }
                 mHasUsedSavedFacing = mHasUsedSavedFacing + 1;
@@ -444,26 +370,26 @@ BOOL Togezo::AdvanceMoveUntilWallOrTile() {
             if ((s32) gSeqVariables[2] > 0) {
                 mVelocity.y = 0x2000;
                 mTimer = 10;
-                SetCurrentFunc(FlipFacingAndRotateYawFromMoveUntilWallOrTileTopContact());
+                SetCurrentFunc(HandlerFor(HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_UNTIL_WALL_OR_TILE_TOP_CONTACT));
                 return TRUE;
             }
-            TogezoFn rotateUpFunc = RotatePitchUpFromMoveUntilWallOrTile();
+            TogezoFn rotateUpFunc = HandlerFor(HANDLER_ROTATE_PITCH_UP_FROM_MOVE_UNTIL_WALL_OR_TILE);
             BOOL cameFromRotateUp = mPrevFunc == rotateUpFunc;
             if (cameFromRotateUp != 0) {
                 if (mFacing == mSavedFacing) {
                     mVelocity.x = gVelocityXByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
                 } else {
-                    SetCurrentFunc(FlipFacingAndRotateYawFromMoveUntilWallOrTileSavedFacingDiffers());
+                    SetCurrentFunc(HandlerFor(HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_UNTIL_WALL_OR_TILE_SAVED_FACING_DIFFERS));
                     return TRUE;
                 }
             }
         }
         if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, NULL, -1) != 0) {
-            SetCurrentFunc(RotatePitchDownFromMoveUntilWallOrTile());
+            SetCurrentFunc(HandlerFor(HANDLER_ROTATE_PITCH_DOWN_FROM_MOVE_UNTIL_WALL_OR_TILE));
             return TRUE;
         }
         if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
-            SetCurrentFunc(FlipFacingAndRotateYawFromMoveUntilWallOrTileSideContact());
+            SetCurrentFunc(HandlerFor(HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_UNTIL_WALL_OR_TILE_SIDE_CONTACT));
             return TRUE;
         }
         if (mTimer != 0) {
@@ -531,7 +457,7 @@ BOOL Togezo::AdvanceUpsideDownUntilRecovered() {
             mTargetVelocity.x = -mTargetVelocity.x;
         }
         if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, NULL, -1) != 0) {
-            SetCurrentFunc(RotatePitchDownFromUpsideDownUntilRecovered());
+            SetCurrentFunc(HandlerFor(HANDLER_ROTATE_PITCH_DOWN_FROM_UPSIDE_DOWN_UNTIL_RECOVERED));
             return TRUE;
         }
         if (AdvanceRecoveryCountdown() != 0) {
@@ -539,7 +465,7 @@ BOOL Togezo::AdvanceUpsideDownUntilRecovered() {
             mIsUpsideDown = 0;
             mRotation.mAngleX = 0;
             mVelocity.x = gVelocityXByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
-            SetCurrentFunc(MoveUntilWallOrTileFromUpsideDownUntilRecovered());
+            SetCurrentFunc(HandlerFor(HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_UPSIDE_DOWN_UNTIL_RECOVERED));
             return TRUE;
         }
     }
@@ -590,21 +516,21 @@ BOOL Togezo::AdvanceMoveAlongCeiling() {
             mVelocity.y = 0;
         }
         if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, NULL, -1) != 0) {
-            SetCurrentFunc(RotatePitchDownFromMoveAlongCeiling());
+            SetCurrentFunc(HandlerFor(HANDLER_ROTATE_PITCH_DOWN_FROM_MOVE_ALONG_CEILING));
             return TRUE;
         }
         mIsFlippingFacing = 0;
         if (RefreshSideContactsByMove() != 0) {
             mVerticalAcceleration = 0;
             mIsFlippingFacing = 1;
-            SetCurrentFunc(FlipFacingAndRotateYawFromMoveAlongCeilingSideContacts());
+            SetCurrentFunc(HandlerFor(HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_ALONG_CEILING_SIDE_CONTACTS));
             return TRUE;
         }
         if (contactFlags == 0) {
             mVelocity.y = 0;
             mVerticalAcceleration = 0;
             mIsFlippingFacing = 1;
-            SetCurrentFunc(FlipFacingAndRotateYawFromMoveAlongCeilingNoContact());
+            SetCurrentFunc(HandlerFor(HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_MOVE_ALONG_CEILING_NO_CONTACT));
             return TRUE;
         }
         PlaneVector secondNearestOffset;
@@ -619,7 +545,7 @@ BOOL Togezo::AdvanceMoveAlongCeiling() {
 }
 
 void Togezo::StartSlideFromStriker(ReactiveObject *striker) {
-    TogezoFn upsideDownFunc = UpsideDownUntilRecoveredFromStartSlideFromStriker();
+    TogezoFn upsideDownFunc = HandlerFor(HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_START_SLIDE_FROM_STRIKER);
     BOOL isUpsideDownFunc = mCurrentFunc == upsideDownFunc;
     if (isUpsideDownFunc != 0) {
         ReactiveObject::StartSlideFromStriker(striker);
@@ -648,7 +574,7 @@ void Togezo::StartSlideFromStriker(ReactiveObject *striker) {
     mCollider.mParams.mContactCallback = ResolveSlideOrThrownContact;
     mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2400000;
     mSideBounds.mFlags = mSideBounds.mFlags | 0x2400000;
-    TogezoFn kindFourFunc = GetMoveAlongCeilingFunc();
+    TogezoFn kindFourFunc = HandlerFor(HANDLER_MOVE_ALONG_CEILING);
     BOOL isKindFourFunc = mCurrentFunc == kindFourFunc;
     if (isKindFourFunc != 0) {
         mMainTileContact.SetBoundsFromObject(this, &gCeilingSlideTopBounds, &mUndersideBounds, &mSideBounds, NULL);
@@ -662,7 +588,7 @@ BOOL Togezo::AdvanceThrownReverseKeepSpeedState() {
     if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, NULL, -1) != 0) {
         StopBeingThrown();
         mBehaviorState = 0;
-        SetCurrentFunc(RotatePitchDownFromThrownReverseKeepSpeedState());
+        SetCurrentFunc(HandlerFor(HANDLER_ROTATE_PITCH_DOWN_FROM_THROWN_REVERSE_KEEP_SPEED_STATE));
         return TRUE;
     }
     return TRUE;
@@ -673,7 +599,7 @@ BOOL Togezo::AdvanceSlideState() {
     if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, NULL, -1) != 0) {
         StopSlide();
         mBehaviorState = 0;
-        SetCurrentFunc(GetRotatePitchDownFunc());
+        SetCurrentFunc(HandlerFor(HANDLER_ROTATE_PITCH_DOWN));
         return TRUE;
     }
     if (mTargetVelocity.x == 0 && (mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
@@ -709,7 +635,7 @@ void Togezo::StopSlide() {
     mMainTileContact.mOwnerSlot = -1;
     mUnk_3df = 0;
     mCurrentFuncStep = 0;
-    SetCurrentFunc(UpsideDownUntilRecoveredFromStopSlide());
+    SetCurrentFunc(HandlerFor(HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_STOP_SLIDE));
 }
 
 void Togezo::StartBeingCarried() {
@@ -745,7 +671,7 @@ BOOL Togezo::AdvanceBeingCarriedState() {
         mIsUpsideDown = 0;
         mRotation.mAngleX = 0;
         mVelocity.x = gVelocityXByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
-        SetCurrentFunc(MoveUntilWallOrTileFromBeingCarriedState());
+        SetCurrentFunc(HandlerFor(HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_BEING_CARRIED_STATE));
         return TRUE;
     }
     return ReactiveObject::AdvanceBeingCarriedState();
@@ -799,7 +725,7 @@ BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
                 mVelocity.y = 0;
             }
             if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, NULL, -1) != 0) {
-                SetCurrentFunc(RotatePitchDownFromFlipFacingAndRotateYawModelKind4());
+                SetCurrentFunc(HandlerFor(HANDLER_ROTATE_PITCH_DOWN_FROM_FLIP_FACING_AND_ROTATE_YAW_MODEL_KIND4));
                 return TRUE;
             }
             Unk02151a7c endYaws = gEndYawByFacing;
@@ -807,7 +733,7 @@ BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
                 mRotation.mAngleY + gYawPerCallByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
             if (mRotation.mAngleY == endYaws.mUnk_00[mFacing]) {
                 mVelocity.x = gVelocityXByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
-                SetCurrentFunc(MoveAlongCeilingFromFlipFacingAndRotateYaw());
+                SetCurrentFunc(HandlerFor(HANDLER_MOVE_ALONG_CEILING_FROM_FLIP_FACING_AND_ROTATE_YAW));
                 return TRUE;
             }
         } else {
@@ -824,14 +750,14 @@ BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
                 }
             }
             if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, 0, -1) != 0) {
-                SetCurrentFunc(RotatePitchDownFromFlipFacingAndRotateYawNotModelKind4());
+                SetCurrentFunc(HandlerFor(HANDLER_ROTATE_PITCH_DOWN_FROM_FLIP_FACING_AND_ROTATE_YAW_NOT_MODEL_KIND4));
                 return TRUE;
             }
             mRotation.mAngleY =
                 mRotation.mAngleY + gYawPerCallByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
             if (mRotation.mAngleY == gFacingAngleY[mFacing]) {
                 mVelocity.x = gVelocityXByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
-                SetCurrentFunc(MoveUntilWallOrTileFromFlipFacingAndRotateYaw());
+                SetCurrentFunc(HandlerFor(HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_FLIP_FACING_AND_ROTATE_YAW));
                 return TRUE;
             }
         }
@@ -904,7 +830,7 @@ BOOL Togezo::AdvanceRotatePitchDown() {
         mCounter = mCounter - 0x800;
         mRotation.mAngleX = pitch - 0x800;
         if (mCounter == 0) {
-            SetCurrentFunc(GetRollAndReflectFunc());
+            SetCurrentFunc(HandlerFor(HANDLER_ROLL_AND_REFLECT));
             return TRUE;
         }
     }
@@ -930,7 +856,7 @@ BOOL Togezo::AdvanceRotatePitchUp() {
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         RefreshSideContactsByMove();
         if (IsInFlaggedTileOrBelowLimit(mPos.x, mPos.y + 0x6000, NULL, -1) != 0) {
-            SetCurrentFunc(RotatePitchDownFromRotatePitchUp());
+            SetCurrentFunc(HandlerFor(HANDLER_ROTATE_PITCH_DOWN_FROM_ROTATE_PITCH_UP));
             return TRUE;
         }
         DecayVelocityOnGround(0x300, 0x1000, 0x800);
@@ -947,7 +873,7 @@ BOOL Togezo::AdvanceRotatePitchUp() {
         mCounter = mCounter - 0xc00;
         mRotation.mAngleX = pitch + 0xc00;
         if ((u32) mCounter > 0x8000) {
-            SetCurrentFunc(MoveUntilWallOrTileFromRotatePitchUp());
+            SetCurrentFunc(HandlerFor(HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_ROTATE_PITCH_UP));
             return TRUE;
         }
     }
@@ -1048,21 +974,21 @@ s32 Togezo::TryInitOnCreate() {
     if (modelKind == 4) {
         mPos.y = mPos.y + 0x6000;
         mHasEnteredMoveAlongCeiling = 0;
-        SetCurrentFunc(MoveAlongCeilingFromTryInitOnCreate());
+        SetCurrentFunc(HandlerFor(HANDLER_MOVE_ALONG_CEILING_FROM_TRY_INIT_ON_CREATE));
     } else if (modelKind == 1) {
-        SetCurrentFunc(UntilNotCarriedFromTryInitOnCreate());
+        SetCurrentFunc(HandlerFor(HANDLER_UNTIL_NOT_CARRIED_FROM_TRY_INIT_ON_CREATE));
     } else if (modelKind == 2) {
         mVelocity.y = 0;
-        SetCurrentFunc(UpsideDownUntilRecoveredFromTryInitOnCreate());
+        SetCurrentFunc(HandlerFor(HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_TRY_INIT_ON_CREATE));
     } else if (modelKind == 3) {
         mModelKind = 2;
         mIsUpsideDown = 1;
         mRotation.mAngleX = -0x8000;
         mVelocity.y = 0;
-        SetCurrentFunc(GetUpsideDownUntilRecoveredFunc());
+        SetCurrentFunc(HandlerFor(HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED));
     } else {
         mVelocity.x = gVelocityXByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
-        SetCurrentFunc(GetMoveUntilWallOrTileFunc());
+        SetCurrentFunc(HandlerFor(HANDLER_MOVE_UNTIL_WALL_OR_TILE));
     }
     return TRUE;
 }
@@ -1091,7 +1017,7 @@ BOOL Togezo::AdvanceNormalState() {
     } else {
         RefreshFallSlowdownAndAddRipple(-0x300);
     }
-    TogezoFn carriedFunc = GetUntilNotCarriedFunc();
+    TogezoFn carriedFunc = HandlerFor(HANDLER_UNTIL_NOT_CARRIED);
     BOOL isCarriedFunc = mCurrentFunc == carriedFunc;
     if (isCarriedFunc == 0) {
         RequestEndIfOutOfBounds(0);
@@ -1120,14 +1046,14 @@ void Togezo::ResetToKindZero() {
 
 void Togezo::ResolveEnemyContact(Collider *ownCollider, ReactiveObject *otherObject) {
     s32 contactValue = mCollider.mHalfOverlapColumns[4];
-    TogezoFn moveFunc = MoveUntilWallOrTileFromResolveEnemyContact();
+    TogezoFn moveFunc = HandlerFor(HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_RESOLVE_ENEMY_CONTACT);
     BOOL isMoveFunc = mCurrentFunc == moveFunc;
     if (isMoveFunc == 0) {
         return;
     }
     u8 facing = mFacing;
     if ((facing == 1 && contactValue > 0) || (facing == 0 && contactValue < 0)) {
-        SetCurrentFunc(FlipFacingAndRotateYawFromResolveEnemyContact());
+        SetCurrentFunc(HandlerFor(HANDLER_FLIP_FACING_AND_ROTATE_YAW_FROM_RESOLVE_ENEMY_CONTACT));
     }
 }
 
@@ -1150,14 +1076,14 @@ void Togezo::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject *oth
         if (mFacing == side) {
             return;
         }
-        TogezoFn moveFunc = MoveUntilWallOrTileFromResolveContactWithPlayer();
+        TogezoFn moveFunc = HandlerFor(HANDLER_MOVE_UNTIL_WALL_OR_TILE_FROM_RESOLVE_CONTACT_WITH_PLAYER);
         BOOL isMoveFunc = mCurrentFunc == moveFunc;
         if (isMoveFunc == 0) {
             return;
         }
-        SetCurrentFunc(GetFlipFacingAndRotateYawFunc());
+        SetCurrentFunc(HandlerFor(HANDLER_FLIP_FACING_AND_ROTATE_YAW));
     } else {
-        TogezoFn upsideDownFunc = UpsideDownUntilRecoveredFromResolveContactWithPlayer();
+        TogezoFn upsideDownFunc = HandlerFor(HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_RESOLVE_CONTACT_WITH_PLAYER);
         BOOL isUpsideDownFunc = mCurrentFunc == upsideDownFunc;
         if (isUpsideDownFunc != 0) {
             if (TryStartBeingCarriedBy((SlotPlayer *) otherObject) != 0) {
@@ -1295,7 +1221,7 @@ s32 Togezo::ReactToHazard() {
     mVelocity.y = 0x3800;
     mVelocity.z = 0;
     mCurrentFuncStep = 0;
-    SetCurrentFunc(UpsideDownUntilRecoveredFromReactToHazard());
+    SetCurrentFunc(HandlerFor(HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_REACT_TO_HAZARD));
 }
 
 void Togezo::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
@@ -1339,7 +1265,7 @@ void Togezo::ReactToGroundPoundDive() {
     SlotPlayer *slotObject = GetObjectBySlot(mOwnerSlot);
     Vector emitterPos;
     u8 side = IsLeftOfOther((ReactiveObject *) slotObject);
-    TogezoFn upsideDownFunc = UpsideDownUntilRecoveredFromReactToGroundPoundDiveCheck();
+    TogezoFn upsideDownFunc = HandlerFor(HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_REACT_TO_GROUND_POUND_DIVE_CHECK);
     BOOL isUpsideDownFunc = mCurrentFunc == upsideDownFunc;
     if (isUpsideDownFunc != 0 || GetBlueShellSlideKind(slotObject) == 1 || mKindNumber == PROCESS_KIND_CEILING_TOGEZO) {
         if (GetBlueShellSlideKind(slotObject) == 1 && mModelKind == 1) {
@@ -1358,7 +1284,7 @@ void Togezo::ReactToGroundPoundDive() {
         CreateEmitterAt(0xb7, &emitterPos);
         CreateEmitterAt(0xb8, &emitterPos);
         CreateEmitterAt(0xb9, &emitterPos);
-        SetCurrentFunc(UpsideDownUntilRecoveredFromReactToGroundPoundDive());
+        SetCurrentFunc(HandlerFor(HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_REACT_TO_GROUND_POUND_DIVE));
         mUnk_3df = 1;
         StartSlideFromStriker((ReactiveObject *) slotObject);
         mTargetVelocity.x = gStrikerSlideVelocityXByFacing[side];

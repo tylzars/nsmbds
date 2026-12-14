@@ -20,6 +20,11 @@
 #include "autoload_3/scratch_matrix.h"
 #include "fixed12.h"
 
+enum {
+    HANDLER_ADVANCE_TIMER_THEN_LAUNCH_AT_RANDOM_X,
+    HANDLER_ADVANCE_FALLING_MOVE_FROM_START_LAUNCH_ALTERNATING_SIDE,
+};
+
 BOOL MultiRibbonCharacter::TryInitArray(s32 objectCount) {
     gObjectCount = objectCount;
     gObjectCountLimit = objectCount;
@@ -374,7 +379,7 @@ void MultiRibbonCharacter::StartTimerBeforeLaunchAtRandomX() {
     mPrevPos.z = mPos.z;
     mVelocity.y = 0;
     mModelAndAnimation.StartAnm(gObjectWjmpAnmHeader, 0, 1073741824, 2048, 0);
-    mHandlerFunc = GetAdvanceTimerThenLaunchAtRandomXFunc();
+    mHandlerFunc = HandlerFor(HANDLER_ADVANCE_TIMER_THEN_LAUNCH_AT_RANDOM_X);
 }
 
 void MultiRibbonCharacter::AdvanceTimerThenLaunchAtRandomX() {
@@ -418,7 +423,7 @@ void MultiRibbonCharacter::StartLaunchAlternatingSide() {
     mModelAndAnimation.StartAnm(gObjectWjmpAnmHeader, 0, 1073741824, 2048, 0);
     StartSoundForLocalPlayer(NCS_SE_MGH_YAHHA, mPos.x);
     mUnk_8c = 0;
-    mHandlerFunc = GetAdvanceFallingMoveFromStartLaunchAlternatingSide();
+    mHandlerFunc = HandlerFor(HANDLER_ADVANCE_FALLING_MOVE_FROM_START_LAUNCH_ALTERNATING_SIDE);
 }
 
 void MultiRibbonCharacter::StartImpulseMove() {
@@ -702,12 +707,9 @@ inline const MultiRibbonCharacterFn &MultiRibbonCharacter::GetClearPosYFromAddOb
 inline const MultiRibbonCharacterFn &MultiRibbonCharacter::GetAdvanceRisingMoveFromStartImpulseMove() {
     return &MultiRibbonCharacter::AdvanceRisingMove;
 }
-static s32 data_ov129_unused_00[2] = {1, 1}; // no code reads it; the link drops it
-inline const MultiRibbonCharacterFn &MultiRibbonCharacter::GetAdvanceTimerThenLaunchAtRandomXFunc() {
-    return &MultiRibbonCharacter::AdvanceTimerThenLaunchAtRandomX;
-}
-inline const MultiRibbonCharacterFn &MultiRibbonCharacter::GetAdvanceFallingMoveFromStartLaunchAlternatingSide() {
-    return &MultiRibbonCharacter::AdvanceFallingMove;
+static s32 data_ov129_unused_00[2] = {1, 1}; inline const MultiRibbonCharacterFn &MultiRibbonCharacter::HandlerFor(s32 use) {
+    return use == HANDLER_ADVANCE_TIMER_THEN_LAUNCH_AT_RANDOM_X ? &MultiRibbonCharacter::AdvanceTimerThenLaunchAtRandomX
+           : &MultiRibbonCharacter::AdvanceFallingMove;
 }
 inline const MultiRibbonCharacterFn &
 MultiRibbonCharacter::GetAdvanceTimerThenShowAndLaunchFromStartImpulseMoveWithEmitters() {

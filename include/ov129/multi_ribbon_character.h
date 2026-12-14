@@ -52,12 +52,11 @@ public:
     const MultiRibbonCharacterFn &GetAdvanceTimerThenShowAndLaunchFromStartImpulseMoveWithEmitters();
     static const MultiRibbonCharacterFn &GetClearPosYFromAddObjectAndStartTimer();
     const MultiRibbonCharacterFn &GetAdvanceRisingMoveFromStartImpulseMove();
-    const MultiRibbonCharacterFn &GetAdvanceFallingMoveFromStartLaunchAlternatingSide();
     static const MultiRibbonCharacterFn &GetClearPosYFromDoesEveryObjectHaveClearPosYHandler();
     const MultiRibbonCharacterFn &GetClearPosYFromResetToStart();
     const MultiRibbonCharacterFn &GetAdvanceFallingMoveFromStartFallingMove();
     const MultiRibbonCharacterFn &GetAdvanceFallOutFunc();
-    const MultiRibbonCharacterFn &GetAdvanceTimerThenLaunchAtRandomXFunc();
+    const MultiRibbonCharacterFn &HandlerFor(s32 use);
     const MultiRibbonCharacterFn &GetAdvanceTimerThenShowAndLaunchFromStartTimerBeforeShowAndLaunch();
     const MultiRibbonCharacterFn &GetAdvanceRisingMoveWithFrameSoundsFunc();
 

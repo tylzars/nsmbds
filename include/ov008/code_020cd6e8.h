@@ -144,14 +144,12 @@ public:
     const WorldMapSceneFn &GetDrawSelectionRowsWrapperForDrawSelectionState2Func();
     const WorldMapSceneFn &GetAdvanceBySelectionScreenStateForAdvanceSelectionState8Func();
     const WorldMapSceneFn &GetDrawEntriesForDrawSelectionState0Func();
-    const WorldMapSceneFn &GetAdvanceRowOffsetsOrScrollShrinkForAdvanceSelectionState10Func();
-    const WorldMapSceneFn &GetRecordTouchedEntryFunc();
+    static const WorldMapSceneFn &HandlerForGroup1(s32 use);
     const WorldMapSceneFn &GetDrawSelectionRowsWrapperForDrawSelectionState4Func();
     const WorldMapSceneFn &GetDrawEntriesForDrawSelectionState9Func();
     const WorldMapSceneFn &GetDrawEntriesForDrawSelectionState10Func();
     const WorldMapSceneFn &GetAdvanceBySelectionScreenStateForAdvanceSelectionState1Func();
-    const WorldMapSceneFn &GetDrawSelectionRowsWrapperForDrawSelectionState3Func();
-    const WorldMapSceneFn &GetAdvanceBySelectionScreenStateForAdvanceSelectionState5Func();
+    static const WorldMapSceneFn &HandlerForGroup2(s32 use);
     const WorldMapSceneFn &GetAdvanceBySelectionScreenStateForAdvanceSelectionState7Func();
     const WorldMapSceneFn &GetInitSelectionRowsWrapperFunc();
     const WorldMapSceneFn &GetAdvanceSelectionInputWrapperFunc();
@@ -159,9 +157,7 @@ public:
     const WorldMapSceneFn &GetAdvanceRowOffsetsOrScrollShrinkForAdvanceSelectionState3Func();
     const WorldMapSceneFn &GetDrawSelectionRowsWrapperForDrawSelectionState6Func();
     const WorldMapSceneFn &GetDrawSelectionRowsWrapperForDrawSelectionState8Func();
-    const WorldMapSceneFn &GetAdvanceBySelectionScreenStateForAdvanceSelectionState6Func();
-    static const WorldMapSceneFn &GetAdvanceInitialStateFunc();
-    const WorldMapSceneFn &GetDrawSelectionRowsWrapperForDrawSelectionState5Func();
+    static const WorldMapSceneFn &HandlerForGroup3(s32 use);
 
     /* 064 */ EmitterManagerHolder mEmitterManagers;
     /* 858 */ PlaneVector mDrawScale;

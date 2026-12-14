@@ -33,20 +33,20 @@ _ZN8FlagRamp15TryInitOnCreateEv kind:function(arm,size=0x124) addr:0x02186128
 _Z14CreateFlagRampv kind:function(arm,size=0x2c) addr:0x0218624c
 __sinit_flag_ramp.cpp kind:function(arm,size=0xe0) addr:0x02186278 local
 .p__sinit_flag_ramp.cpp kind:data(word) addr:0x02186358 local
-@3408 kind:data(any) addr:0x02186360 local
-@3410 kind:data(any) addr:0x02186368 local
+@3470 kind:data(any) addr:0x02186360 local
+@3472 kind:data(any) addr:0x02186368 local
 gPuyoLiftRecord kind:data(any) addr:0x02186370 ambiguous
-@2672 kind:data(any) addr:0x02186490 local
-@2666 kind:data(any) addr:0x02186498 local
-@2676 kind:data(any) addr:0x021864a0 local
-@2674 kind:data(any) addr:0x021864a8 local
-@2664 kind:data(any) addr:0x021864b0 local
-@2678 kind:data(any) addr:0x021864b8 local
-@2670 kind:data(any) addr:0x021864c0 local
-@2668 kind:data(any) addr:0x021864c8 local
+@2693 kind:data(any) addr:0x02186490 local
+@2687 kind:data(any) addr:0x02186498 local
+@2697 kind:data(any) addr:0x021864a0 local
+@2695 kind:data(any) addr:0x021864a8 local
+@2685 kind:data(any) addr:0x021864b0 local
+@2699 kind:data(any) addr:0x021864b8 local
+@2691 kind:data(any) addr:0x021864c0 local
+@2689 kind:data(any) addr:0x021864c8 local
 gFlagRampRecord kind:data(any) addr:0x021864d0 ambiguous
-_ZGVstateFuncs$3406 kind:bss addr:0x02186600 local
-stateFuncs$3406 kind:bss(size=0x10) addr:0x02186604 local
+_ZGVstateFuncs$3468 kind:bss addr:0x02186600 local
+stateFuncs$3468 kind:bss(size=0x10) addr:0x02186604 local
 gFlagRampHandlersByState kind:bss addr:0x02186614
 gFlagRampStateFuncTable kind:bss(size=0x20) addr:0x02186634
 _ZTV8PuyoLift kind:data(word[69]) addr:0x0218637c

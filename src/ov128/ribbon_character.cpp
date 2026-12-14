@@ -124,11 +124,14 @@ inline RibbonCharacterFn RibbonCharacter::GetAdvanceRisingMoveWithFrameSoundsFun
 // StartMoveOffscreen.
 s16 gOffscreenRow;
 NNSG3dResFileHeader *gRibbonStruggleAnimation;
-inline RibbonCharacterFn RibbonCharacter::GetAdvanceMoveLeftThenRiseFunc() {
-    return &RibbonCharacter::AdvanceMoveLeftThenRise;
-}
-inline RibbonCharacterFn RibbonCharacter::GetAdvanceMoveOffscreenThenResetFunc() {
-    return &RibbonCharacter::AdvanceMoveOffscreenThenReset;
+enum {
+    HANDLER_ADVANCE_MOVE_LEFT_THEN_RISE,
+    HANDLER_ADVANCE_MOVE_OFFSCREEN_THEN_RESET,
+};
+
+inline RibbonCharacterFn RibbonCharacter::HandlerFor(s32 use) {
+    return use == HANDLER_ADVANCE_MOVE_LEFT_THEN_RISE ? &RibbonCharacter::AdvanceMoveLeftThenRise
+           : &RibbonCharacter::AdvanceMoveOffscreenThenReset;
 }
 AnimationFile gRibbonRollJumpAnimationFile(0xd308);
 AnimationFile gRibbonStruggleAnimationFile(0xd30b);
@@ -481,7 +484,7 @@ void RibbonCharacter::StartMoveLeft() {
     mVelocity.z = 0;
     mRotation.mAngleY = -16384;
     mModelAndAnimation.StartAnm(gRibbonWalkAnimation, 0, 0, 2048, 0);
-    mHandlerFunc = GetAdvanceMoveLeftThenRiseFunc();
+    mHandlerFunc = HandlerFor(HANDLER_ADVANCE_MOVE_LEFT_THEN_RISE);
 }
 
 void RibbonCharacter::AdvanceMoveLeftThenRise() {
@@ -905,7 +908,7 @@ void RibbonCharacter::StartMoveOffscreen() {
     StartSoundSeqWithPanFromX(0, 16, mPos.x);
     mModelAndAnimation.StartAnm(gRibbonRollJumpEndAnimation, 0, 0x40000000, 2048, 0);
     gSideSwapBlockCount = gSideSwapBlockCount + 1;
-    mHandlerFunc = GetAdvanceMoveOffscreenThenResetFunc();
+    mHandlerFunc = HandlerFor(HANDLER_ADVANCE_MOVE_OFFSCREEN_THEN_RESET);
     AdvanceMoveOffscreenThenReset();
 }
 

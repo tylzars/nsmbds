@@ -43,20 +43,18 @@ inline SubScreenPanelIndexFn SubScreenPanel::GrowBoxScaleFromZeroFunc() {
 
 u32 gIsCheckpointFlagDefeated;
 
-inline SubScreenPanelIndexFn SubScreenPanel::ShrinkButtonScaleFunc() {
-    return &SubScreenPanel::ShrinkButtonScale;
-}
+enum {
+    HANDLER_SHRINK_BUTTON_SCALE,
+    HANDLER_REFRESH_BOX_SCALE_FROM_TABLE_FOR_BOX_STATE2,
+    HANDLER_REFRESH_SLOT_PANEL,
+    HANDLER_DRAW_BOX_PROGRESS_AND_BUTTON_FOR_FADE_OUT,
+};
 
-inline SubScreenPanelIndexFn SubScreenPanel::RefreshBoxScaleFromTableForBoxState2Func() {
-    return &SubScreenPanel::RefreshBoxScaleFromTable;
-}
-
-inline SubScreenPanelIndexFn SubScreenPanel::RefreshSlotPanelFunc() {
-    return &SubScreenPanel::RefreshSlotPanel;
-}
-
-inline SubScreenPanelIndexFn SubScreenPanel::DrawBoxProgressAndButtonForFadeOutFunc() {
-    return &SubScreenPanel::DrawBoxProgressAndButtonForFadeOut;
+inline SubScreenPanelIndexFn SubScreenPanel::HandlerForGroup1(s32 use) {
+    return use == HANDLER_DRAW_BOX_PROGRESS_AND_BUTTON_FOR_FADE_OUT ? &SubScreenPanel::DrawBoxProgressAndButtonForFadeOut
+           : use == HANDLER_REFRESH_SLOT_PANEL ? &SubScreenPanel::RefreshSlotPanel
+           : use == HANDLER_SHRINK_BUTTON_SCALE ? &SubScreenPanel::ShrinkButtonScale
+           : &SubScreenPanel::RefreshBoxScaleFromTable;
 }
 
 extern "C" const s32 gRememberedMarkerLinearCoefficients[3] = {0x0, 0x83, 0x42};
@@ -67,30 +65,30 @@ inline SubScreenPanelIndexFn SubScreenPanel::AdvanceFadeOutAfterTimerFunc() {
 
 OamSourceEntry *gLivesDigitEntriesByCharacter[2] = {gLivesDigitEntriesCharacterZero, gLivesDigitEntriesCharacterOne};
 
-inline SubScreenPanelIndexFn SubScreenPanel::RefreshBoxScaleFromTableForBoxState1Func() {
-    return &SubScreenPanel::RefreshBoxScaleFromTable;
-}
+enum {
+    HANDLER_REFRESH_BOX_SCALE_FROM_TABLE_FOR_BOX_STATE1,
+    HANDLER_ENTER_NEXT_BOX_STATE_FOR_BOX_STATE2,
+    HANDLER_RESET_BOX_STATE_FOR_BOX_STATE3,
+    HANDLER_REFRESH_BOX_SCALE_FROM_TABLE_FOR_BOX_STATE3,
+};
 
-inline SubScreenPanelIndexFn SubScreenPanel::EnterNextBoxStateForBoxState2Func() {
-    return &SubScreenPanel::EnterNextBoxState;
-}
-
-inline SubScreenPanelIndexFn SubScreenPanel::ResetBoxStateForBoxState3Func() {
-    return &SubScreenPanel::ResetBoxState;
-}
-
-inline SubScreenPanelIndexFn SubScreenPanel::RefreshBoxScaleFromTableForBoxState3Func() {
-    return &SubScreenPanel::RefreshBoxScaleFromTable;
+inline SubScreenPanelIndexFn SubScreenPanel::HandlerForGroup2(s32 use) {
+    return use == HANDLER_REFRESH_BOX_SCALE_FROM_TABLE_FOR_BOX_STATE3 ? &SubScreenPanel::RefreshBoxScaleFromTable
+           : use == HANDLER_RESET_BOX_STATE_FOR_BOX_STATE3 ? &SubScreenPanel::ResetBoxState
+           : use == HANDLER_REFRESH_BOX_SCALE_FROM_TABLE_FOR_BOX_STATE1 ? &SubScreenPanel::RefreshBoxScaleFromTable
+           : &SubScreenPanel::EnterNextBoxState;
 }
 
 void *gBoxFrameEntries[2] = {gBoxFrameEntriesNoLink, gBoxFrameEntry1};
 
-inline SubScreenPanelIndexFn SubScreenPanel::EnterBoxResetScaleStateFunc() {
-    return &SubScreenPanel::EnterBoxResetScaleState;
-}
+enum {
+    HANDLER_ENTER_BOX_RESET_SCALE_STATE,
+    HANDLER_GROW_BUTTON_SCALE,
+};
 
-inline SubScreenPanelIndexFn SubScreenPanel::GrowButtonScaleFunc() {
-    return &SubScreenPanel::GrowButtonScale;
+inline SubScreenPanelIndexFn SubScreenPanel::HandlerForGroup3(s32 use) {
+    return use == HANDLER_ENTER_BOX_RESET_SCALE_STATE ? &SubScreenPanel::EnterBoxResetScaleState
+           : &SubScreenPanel::GrowButtonScale;
 }
 
 void *gSlotCharacterMarkerEntries[2] = {gSlotCharacterMarkerEntry0, gSlotCharacterMarkerEntry1};
@@ -100,34 +98,32 @@ extern "C" const s32 gPickLimitsFewerCoinsGoalCount3[12] = {0x1, 0x3, 0x8, 0xa, 
                                                             0x0, 0x0, 0x2, 0x4, 0x8, 0x10};
 extern "C" const u16 gSubBg1CycleTiles[4] = {0x80e0, 0x80e1, 0x8100, 0x8101};
 
-inline SubScreenPanelIndexFn SubScreenPanel::DrawBoxProgressAndButtonForGrowFunc() {
-    return &SubScreenPanel::DrawBoxProgressAndButtonForGrow;
-}
+enum {
+    HANDLER_DRAW_BOX_PROGRESS_AND_BUTTON_FOR_GROW,
+    HANDLER_MOVE_BUTTON_AFTER_TIMER,
+    HANDLER_ENTER_BOX_FALL_STATE,
+    HANDLER_START_IF_TOUCHED_OR_PRESSED,
+    HANDLER_DRAW_BOX_AND_PROGRESS_BAR_WRAPPER,
+};
 
-inline SubScreenPanelIndexFn SubScreenPanel::MoveButtonAfterTimerFunc() {
-    return &SubScreenPanel::MoveButtonAfterTimer;
-}
-
-inline SubScreenPanelIndexFn SubScreenPanel::EnterBoxFallStateFunc() {
-    return &SubScreenPanel::EnterBoxFallState;
-}
-
-inline SubScreenPanelIndexFn SubScreenPanel::StartIfTouchedOrPressedFunc() {
-    return &SubScreenPanel::StartIfTouchedOrPressed;
-}
-
-inline SubScreenPanelIndexFn SubScreenPanel::DrawBoxAndProgressBarWrapperFunc() {
-    return &SubScreenPanel::DrawBoxAndProgressBarWrapper;
+inline SubScreenPanelIndexFn SubScreenPanel::HandlerForGroup4(s32 use) {
+    return use == HANDLER_DRAW_BOX_AND_PROGRESS_BAR_WRAPPER ? &SubScreenPanel::DrawBoxAndProgressBarWrapper
+           : use == HANDLER_START_IF_TOUCHED_OR_PRESSED ? &SubScreenPanel::StartIfTouchedOrPressed
+           : use == HANDLER_ENTER_BOX_FALL_STATE ? &SubScreenPanel::EnterBoxFallState
+           : use == HANDLER_DRAW_BOX_PROGRESS_AND_BUTTON_FOR_GROW ? &SubScreenPanel::DrawBoxProgressAndButtonForGrow
+           : &SubScreenPanel::MoveButtonAfterTimer;
 }
 
 extern "C" const u32 gPickedCreateParams[6] = {0x1099, 0x1088, 0x1089, 0x108b, 0x1081, 0x1085};
 
-inline SubScreenPanelIndexFn SubScreenPanel::DrawBoxProgressAndButtonForShrinkFunc() {
-    return &SubScreenPanel::DrawBoxProgressAndButtonForShrink;
-}
+enum {
+    HANDLER_DRAW_BOX_PROGRESS_AND_BUTTON_FOR_SHRINK,
+    HANDLER_ENTER_BOX_GROW_TO_NORMAL_STATE,
+};
 
-inline SubScreenPanelIndexFn SubScreenPanel::EnterBoxGrowToNormalStateFunc() {
-    return &SubScreenPanel::EnterBoxGrowToNormalState;
+inline SubScreenPanelIndexFn SubScreenPanel::HandlerForGroup5(s32 use) {
+    return use == HANDLER_DRAW_BOX_PROGRESS_AND_BUTTON_FOR_SHRINK ? &SubScreenPanel::DrawBoxProgressAndButtonForShrink
+           : &SubScreenPanel::EnterBoxGrowToNormalState;
 }
 
 s32 gLastNonNegativeSlotProgress[2];
@@ -146,30 +142,30 @@ u16 gBoxAngles[2];
 u8 gSubBg3ScreenIndex;
 u32 gBoxFrameEntryIndices[2] = {0xe, 0x3};
 
-inline SubScreenPanelIndexFn SubScreenPanel::DrawBoxProgressAndScrollSubBgsFunc() {
-    return &SubScreenPanel::DrawBoxProgressAndScrollSubBgs;
-}
+enum {
+    HANDLER_DRAW_BOX_PROGRESS_AND_SCROLL_SUB_BGS,
+    HANDLER_GROW_BOX_SCALE_TO_NORMAL,
+    HANDLER_RESET_BOX_SCALE,
+};
 
-inline SubScreenPanelIndexFn SubScreenPanel::GrowBoxScaleToNormalFunc() {
-    return &SubScreenPanel::GrowBoxScaleToNormal;
-}
-
-inline SubScreenPanelIndexFn SubScreenPanel::ResetBoxScaleFunc() {
-    return &SubScreenPanel::ResetBoxScale;
+inline SubScreenPanelIndexFn SubScreenPanel::HandlerForGroup6(s32 use) {
+    return use == HANDLER_RESET_BOX_SCALE ? &SubScreenPanel::ResetBoxScale
+           : use == HANDLER_DRAW_BOX_PROGRESS_AND_SCROLL_SUB_BGS ? &SubScreenPanel::DrawBoxProgressAndScrollSubBgs
+           : &SubScreenPanel::GrowBoxScaleToNormal;
 }
 
 u8 gStarCoinPulseFlags;
 
-inline SubScreenPanelIndexFn SubScreenPanel::ResetBoxStateForBoxState9Func() {
-    return &SubScreenPanel::ResetBoxState;
-}
+enum {
+    HANDLER_RESET_BOX_STATE_FOR_BOX_STATE9,
+    HANDLER_SHRINK_BOX_SCALE_TO_NORMAL,
+    HANDLER_ADVANCE_CURRENT_SLOT_FADE_OUT_AFTER_TIMER,
+};
 
-inline SubScreenPanelIndexFn SubScreenPanel::ShrinkBoxScaleToNormalFunc() {
-    return &SubScreenPanel::ShrinkBoxScaleToNormal;
-}
-
-inline SubScreenPanelIndexFn SubScreenPanel::AdvanceCurrentSlotFadeOutAfterTimerFunc() {
-    return &SubScreenPanel::AdvanceCurrentSlotFadeOutAfterTimer;
+inline SubScreenPanelIndexFn SubScreenPanel::HandlerForGroup7(s32 use) {
+    return use == HANDLER_ADVANCE_CURRENT_SLOT_FADE_OUT_AFTER_TIMER ? &SubScreenPanel::AdvanceCurrentSlotFadeOutAfterTimer
+           : use == HANDLER_RESET_BOX_STATE_FOR_BOX_STATE9 ? &SubScreenPanel::ResetBoxState
+           : &SubScreenPanel::ShrinkBoxScaleToNormal;
 }
 
 extern "C" const s32 gPickLimitsFewerCoinsGoalCount5[18] = {0x2, 0x6, 0xb,  0xd, 0x10, 0x10, 0x1, 0x3, 0x6,
@@ -177,12 +173,14 @@ extern "C" const s32 gPickLimitsFewerCoinsGoalCount5[18] = {0x2, 0x6, 0xb,  0xd,
 extern "C" const s32 gPickLimitsFewerCoinsGoalCount10[18] = {0x2, 0x6, 0xb,  0xd, 0x10, 0x10, 0x1, 0x3, 0x6,
                                                              0x9, 0xd, 0x10, 0x0, 0x0,  0x2,  0x4, 0x8, 0x10};
 
-inline SubScreenPanelIndexFn SubScreenPanel::CreateObjectAndResetBoxFunc() {
-    return &SubScreenPanel::CreateObjectAndResetBox;
-}
+enum {
+    HANDLER_CREATE_OBJECT_AND_RESET_BOX,
+    HANDLER_ENTER_BOX_SHRINK_TO_NORMAL_STATE,
+};
 
-inline SubScreenPanelIndexFn SubScreenPanel::EnterBoxShrinkToNormalStateFunc() {
-    return &SubScreenPanel::EnterBoxShrinkToNormalState;
+inline SubScreenPanelIndexFn SubScreenPanel::HandlerForGroup8(s32 use) {
+    return use == HANDLER_CREATE_OBJECT_AND_RESET_BOX ? &SubScreenPanel::CreateObjectAndResetBox
+           : &SubScreenPanel::EnterBoxShrinkToNormalState;
 }
 
 extern "C" const u32 gStoredPowerCreateParams[5] = {0x1088, 0x1089, 0x108b, 0x1099, 0x1085};
@@ -378,14 +376,14 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 slot) {
 }
 
 void SubScreenPanel::AdvanceButtonState(s32 slot) {
-    static SubScreenPanelIndexFn buttonStateHandlers[8] = {SubScreenPanel::RefreshSlotPanelFunc(),
-                                                           SubScreenPanel::MoveButtonAfterTimerFunc(),
+    static SubScreenPanelIndexFn buttonStateHandlers[8] = {SubScreenPanel::HandlerForGroup1(HANDLER_REFRESH_SLOT_PANEL),
+                                                           SubScreenPanel::HandlerForGroup4(HANDLER_MOVE_BUTTON_AFTER_TIMER),
                                                            SubScreenPanel::MoveButtonInFunc(),
-                                                           SubScreenPanel::StartIfTouchedOrPressedFunc(),
-                                                           SubScreenPanel::GrowButtonScaleFunc(),
-                                                           SubScreenPanel::ShrinkButtonScaleFunc(),
+                                                           SubScreenPanel::HandlerForGroup4(HANDLER_START_IF_TOUCHED_OR_PRESSED),
+                                                           SubScreenPanel::HandlerForGroup3(HANDLER_GROW_BUTTON_SCALE),
+                                                           SubScreenPanel::HandlerForGroup1(HANDLER_SHRINK_BUTTON_SCALE),
                                                            SubScreenPanel::AdvanceFadeOutAfterTimerFunc(),
-                                                           SubScreenPanel::AdvanceCurrentSlotFadeOutAfterTimerFunc()};
+                                                           SubScreenPanel::HandlerForGroup7(HANDLER_ADVANCE_CURRENT_SLOT_FADE_OUT_AFTER_TIMER)};
 
     (this->*buttonStateHandlers[mButtonState[slot]])(slot);
 }
@@ -603,13 +601,13 @@ inline SubScreenPanelIndexFn SubScreenPanel::DrawPanelOrBoxAndProgressBarFunc() 
 
 void SubScreenPanel::DrawByButtonState(s32 slot) {
     static SubScreenPanelIndexFn drawHandlers[8] = {SubScreenPanel::DrawPanelOrBoxAndProgressBarFunc(),
-                                                    SubScreenPanel::DrawBoxProgressAndScrollSubBgsFunc(),
+                                                    SubScreenPanel::HandlerForGroup6(HANDLER_DRAW_BOX_PROGRESS_AND_SCROLL_SUB_BGS),
                                                     SubScreenPanel::DrawBoxProgressAndButtonFunc(),
                                                     SubScreenPanel::DrawBoxProgressAndButtonForStartFunc(),
-                                                    SubScreenPanel::DrawBoxProgressAndButtonForGrowFunc(),
-                                                    SubScreenPanel::DrawBoxProgressAndButtonForShrinkFunc(),
-                                                    SubScreenPanel::DrawBoxProgressAndButtonForFadeOutFunc(),
-                                                    SubScreenPanel::DrawBoxAndProgressBarWrapperFunc()};
+                                                    SubScreenPanel::HandlerForGroup4(HANDLER_DRAW_BOX_PROGRESS_AND_BUTTON_FOR_GROW),
+                                                    SubScreenPanel::HandlerForGroup5(HANDLER_DRAW_BOX_PROGRESS_AND_BUTTON_FOR_SHRINK),
+                                                    SubScreenPanel::HandlerForGroup1(HANDLER_DRAW_BOX_PROGRESS_AND_BUTTON_FOR_FADE_OUT),
+                                                    SubScreenPanel::HandlerForGroup4(HANDLER_DRAW_BOX_AND_PROGRESS_BAR_WRAPPER)};
 
     if (slot != gCurrentSlot) {
         return;
@@ -706,25 +704,25 @@ inline SubScreenPanelIndexFn SubScreenPanel::ShrinkBoxScaleFromNormalFunc() {
 
 void SubScreenPanel::AdvanceBoxState(s32 slot) {
     static SubScreenPanelIndexFn boxStateHandlers[10] = {SubScreenPanel::RefreshBoxScaleFromTableForBoxState0Func(),
-                                                         SubScreenPanel::RefreshBoxScaleFromTableForBoxState1Func(),
-                                                         SubScreenPanel::RefreshBoxScaleFromTableForBoxState2Func(),
-                                                         SubScreenPanel::RefreshBoxScaleFromTableForBoxState3Func(),
+                                                         SubScreenPanel::HandlerForGroup2(HANDLER_REFRESH_BOX_SCALE_FROM_TABLE_FOR_BOX_STATE1),
+                                                         SubScreenPanel::HandlerForGroup1(HANDLER_REFRESH_BOX_SCALE_FROM_TABLE_FOR_BOX_STATE2),
+                                                         SubScreenPanel::HandlerForGroup2(HANDLER_REFRESH_BOX_SCALE_FROM_TABLE_FOR_BOX_STATE3),
                                                          SubScreenPanel::ShrinkBoxScaleFromNormalFunc(),
-                                                         SubScreenPanel::GrowBoxScaleToNormalFunc(),
-                                                         SubScreenPanel::ResetBoxScaleFunc(),
+                                                         SubScreenPanel::HandlerForGroup6(HANDLER_GROW_BOX_SCALE_TO_NORMAL),
+                                                         SubScreenPanel::HandlerForGroup6(HANDLER_RESET_BOX_SCALE),
                                                          SubScreenPanel::AdvanceBoxFallFunc(),
                                                          SubScreenPanel::GrowBoxScaleFromZeroFunc(),
-                                                         SubScreenPanel::ShrinkBoxScaleToNormalFunc()};
+                                                         SubScreenPanel::HandlerForGroup7(HANDLER_SHRINK_BOX_SCALE_TO_NORMAL)};
     static SubScreenPanelIndexFn timerZeroFuncs[10] = {SubScreenPanel::EnterNextBoxStateForBoxState0Func(),
                                                        SubScreenPanel::StartHintAndEnterNextBoxStateFunc(),
-                                                       SubScreenPanel::EnterNextBoxStateForBoxState2Func(),
-                                                       SubScreenPanel::ResetBoxStateForBoxState3Func(),
-                                                       SubScreenPanel::EnterBoxGrowToNormalStateFunc(),
-                                                       SubScreenPanel::EnterBoxResetScaleStateFunc(),
-                                                       SubScreenPanel::EnterBoxFallStateFunc(),
-                                                       SubScreenPanel::CreateObjectAndResetBoxFunc(),
-                                                       SubScreenPanel::EnterBoxShrinkToNormalStateFunc(),
-                                                       SubScreenPanel::ResetBoxStateForBoxState9Func()};
+                                                       SubScreenPanel::HandlerForGroup2(HANDLER_ENTER_NEXT_BOX_STATE_FOR_BOX_STATE2),
+                                                       SubScreenPanel::HandlerForGroup2(HANDLER_RESET_BOX_STATE_FOR_BOX_STATE3),
+                                                       SubScreenPanel::HandlerForGroup5(HANDLER_ENTER_BOX_GROW_TO_NORMAL_STATE),
+                                                       SubScreenPanel::HandlerForGroup3(HANDLER_ENTER_BOX_RESET_SCALE_STATE),
+                                                       SubScreenPanel::HandlerForGroup4(HANDLER_ENTER_BOX_FALL_STATE),
+                                                       SubScreenPanel::HandlerForGroup8(HANDLER_CREATE_OBJECT_AND_RESET_BOX),
+                                                       SubScreenPanel::HandlerForGroup8(HANDLER_ENTER_BOX_SHRINK_TO_NORMAL_STATE),
+                                                       SubScreenPanel::HandlerForGroup7(HANDLER_RESET_BOX_STATE_FOR_BOX_STATE9)};
 
     (this->*boxStateHandlers[gBoxStates[slot]])(slot);
     if (GetSlotStoredPower(slot) == 0) {

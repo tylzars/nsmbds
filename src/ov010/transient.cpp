@@ -160,16 +160,16 @@ void RemoveTransientFromPool(s32 poolIndex) {
     gTransientPool->RemoveTransient(poolIndex);
 }
 
-inline TransientFn Transient::DrawByKindForKind4() {
-    return &Transient::DrawByKind;
-}
+enum {
+    HANDLER_DRAW_BY_KIND_FOR_KIND4,
+    HANDLER_DRAW_FIXED_FRAME_FOR_KIND17,
+    HANDLER_COPY_SLOT_VALUE_FOR_KIND0,
+};
 
-inline TransientFn Transient::DrawFixedFrameForKind17() {
-    return &Transient::DrawFixedFrame;
-}
-
-inline TransientFn Transient::CopySlotValueForKind0() {
-    return &Transient::CopySlotValue;
+inline TransientFn Transient::HandlerForGroup1(s32 use) {
+    return use == HANDLER_COPY_SLOT_VALUE_FOR_KIND0 ? &Transient::CopySlotValue
+           : use == HANDLER_DRAW_BY_KIND_FOR_KIND4 ? &Transient::DrawByKind
+           : &Transient::DrawFixedFrame;
 }
 
 const s32 gThrottledPartRowsPlainSecond[40] = {0,       0,      0x2800,  0x800,  -0x2800, 0x800,  -0x1000, 0x2800,
@@ -178,296 +178,156 @@ const s32 gThrottledPartRowsPlainSecond[40] = {0,       0,      0x2800,  0x800, 
                                                -0x3000, 0x1800, -0x1800, 0x3000, -0x1800, 0x1800, 0,       0x6c00,
                                                0x2800,  0x800,  -0x2800, 0x800,  0x1800,  0x3000, 0x1800,  0x1800};
 
-inline TransientFn Transient::DrawByKindForKind5() {
-    return &Transient::DrawByKind;
-}
-
-inline TransientFn Transient::AdvanceUntilTimerOrChangeForKind5() {
-    return &Transient::AdvanceUntilTimerOrChange;
-}
-
-inline TransientFn Transient::CopySlotValueForKind6() {
-    return &Transient::CopySlotValue;
-}
-
-inline TransientFn Transient::DrawByKindForKind0() {
-    return &Transient::DrawByKind;
-}
-
-inline TransientFn Transient::AdvanceUntilTimerOrChangeForKind6() {
-    return &Transient::AdvanceUntilTimerOrChange;
-}
-
-inline TransientFn Transient::CopySlotValueForKind7() {
-    return &Transient::CopySlotValue;
-}
-
-inline TransientFn Transient::AdvanceEntryTableThenRemoveForKind18() {
-    return &Transient::AdvanceEntryTableThenRemove;
-}
-
-inline TransientFn Transient::AdvanceUntilTimerOrChangeForKind7() {
-    return &Transient::AdvanceUntilTimerOrChange;
-}
-
-inline TransientFn Transient::CopySlotValueForKind8() {
-    return &Transient::CopySlotValue;
-}
-
-inline TransientFn Transient::DrawByKindForKind8() {
-    return &Transient::DrawByKind;
-}
-
-inline TransientFn Transient::AdvanceUntilTimerOrChangeForKind8() {
-    return &Transient::AdvanceUntilTimerOrChange;
-}
-
-inline TransientFn Transient::SetupFirstPartsForKind21() {
-    return &Transient::SetupFirstParts;
-}
-
-inline TransientFn Transient::AdvanceFramesThenRemoveForKind19() {
-    return &Transient::AdvanceFramesThenRemove;
-}
-
-inline TransientFn Transient::AdvanceFramesThenRemoveForKind20() {
-    return &Transient::AdvanceFramesThenRemove;
-}
-
-inline TransientFn Transient::SetupFrameSequenceForKind10() {
-    return &Transient::SetupFrameSequence;
-}
-
-inline TransientFn Transient::AdvanceUntilTimerOrChangeForKind9() {
-    return &Transient::AdvanceUntilTimerOrChange;
-}
-
-inline TransientFn Transient::AdvanceFrameSequenceForKind10() {
-    return &Transient::AdvanceFrameSequence;
-}
-
-inline TransientFn Transient::SetupFrameSequenceForKind11() {
-    return &Transient::SetupFrameSequence;
-}
-
-inline TransientFn Transient::DrawSequenceFrameForKind11() {
-    return &Transient::DrawSequenceFrame;
-}
-
-inline TransientFn Transient::DrawByKindForKind9() {
-    return &Transient::DrawByKind;
-}
-
-inline TransientFn Transient::SetupFrameSequenceForKind12() {
-    return &Transient::SetupFrameSequence;
-}
-
-inline TransientFn Transient::DrawSequenceFrameForKind12() {
-    return &Transient::DrawSequenceFrame;
-}
-
-inline TransientFn Transient::AdvanceFrameSequenceForKind12() {
-    return &Transient::AdvanceFrameSequence;
-}
-
-inline TransientFn Transient::SetupFrameSequenceForKind13() {
-    return &Transient::SetupFrameSequence;
-}
-
-inline TransientFn Transient::DrawSequenceFrameForKind13() {
-    return &Transient::DrawSequenceFrame;
-}
-
-inline TransientFn Transient::AdvanceFrameSequenceForKind13() {
-    return &Transient::AdvanceFrameSequence;
-}
-
-inline TransientFn Transient::SetupFrameSequenceForKind14() {
-    return &Transient::SetupFrameSequence;
-}
-
-inline TransientFn Transient::DrawSequenceFrameForKind14() {
-    return &Transient::DrawSequenceFrame;
-}
-
-inline TransientFn Transient::AdvanceFrameSequenceForKind14() {
-    return &Transient::AdvanceFrameSequence;
-}
-
-inline TransientFn Transient::NopHandlerForKind15() {
-    return &Transient::NopHandler;
-}
-
-inline TransientFn Transient::AdvanceThrottledPartsForKind22() {
-    return &Transient::AdvanceThrottledParts;
-}
-
-inline TransientFn Transient::DrawFixedFrameForKind15() {
-    return &Transient::DrawFixedFrame;
-}
-
-inline TransientFn Transient::DrawScatteredPartsForKind23() {
-    return &Transient::DrawScatteredParts;
-}
-
-inline TransientFn Transient::DrawByKindForKind1() {
-    return &Transient::DrawByKind;
-}
-
-inline TransientFn Transient::AdvanceToCountPositionAfterRise() {
-    return &Transient::AdvanceToCountPosition;
-}
-
-inline TransientFn Transient::DrawFixedFrameForKind16() {
-    return &Transient::DrawFixedFrame;
-}
-
-inline TransientFn Transient::AdvanceUntilTimerOrChangeForKind3() {
-    return &Transient::AdvanceUntilTimerOrChange;
-}
-
-inline TransientFn Transient::CopySlotValueForKind4() {
-    return &Transient::CopySlotValue;
-}
-
-inline TransientFn Transient::AdvanceUntilTimerOrChangeForKind1() {
-    return &Transient::AdvanceUntilTimerOrChange;
-}
-
-inline TransientFn Transient::CopySlotValueForKind1() {
-    return &Transient::CopySlotValue;
-}
-
-inline TransientFn Transient::SetupEntryTableForKind18() {
-    return &Transient::SetupEntryTable;
-}
-
-inline TransientFn Transient::AdvanceUntilTimerOrChangeForKind4() {
-    return &Transient::AdvanceUntilTimerOrChange;
-}
-
-inline TransientFn Transient::CopySlotValueForKind5() {
-    return &Transient::CopySlotValue;
-}
-
-inline TransientFn Transient::DrawByKindForKind6() {
-    return &Transient::DrawByKind;
-}
-
-inline TransientFn Transient::DrawByInitValueForKind24() {
-    return &Transient::DrawByInitValue;
-}
-
-inline TransientFn Transient::DrawSixFramesForKind19() {
-    return &Transient::DrawSixFrames;
-}
-
-inline TransientFn Transient::DrawSequenceFrameForKind10() {
-    return &Transient::DrawSequenceFrame;
-}
-
-inline TransientFn Transient::CopySlotValueForKind9() {
-    return &Transient::CopySlotValue;
-}
-
-inline TransientFn Transient::SetupFiveFramesForKind20() {
-    return &Transient::SetupFiveFrames;
-}
-
-inline TransientFn Transient::AdvanceUntilTimerOrChangeForKind0() {
-    return &Transient::AdvanceUntilTimerOrChange;
-}
-
-inline TransientFn Transient::DrawFirstPartsForKind21() {
-    return &Transient::DrawFirstParts;
-}
-
-inline TransientFn Transient::AdvanceFrameSequenceForKind11() {
-    return &Transient::AdvanceFrameSequence;
-}
-
-inline TransientFn Transient::SetupThrottledPartsForKind22() {
-    return &Transient::SetupThrottledParts;
-}
-
-inline TransientFn Transient::DrawThrottledPartsForKind22() {
-    return &Transient::DrawThrottledParts;
-}
-
-inline TransientFn Transient::AdvanceFirstPartsForKind21() {
-    return &Transient::AdvanceFirstParts;
-}
-
-inline TransientFn Transient::AdvanceScatteredPartsForKind23() {
-    return &Transient::AdvanceScatteredParts;
-}
-
-inline TransientFn Transient::SetupScatteredPartsForKind23() {
-    return &Transient::SetupScatteredParts;
-}
-
-inline TransientFn Transient::DrawByKindForKind3() {
-    return &Transient::DrawByKind;
-}
-
-inline TransientFn Transient::NopHandlerForKind17() {
-    return &Transient::NopHandler;
-}
-
-inline TransientFn Transient::AdvanceFallInWorldForKind17() {
-    return &Transient::AdvanceFallInWorld;
-}
-
-inline TransientFn Transient::AdvanceRiseAndPulseForKind24() {
-    return &Transient::AdvanceRiseAndPulse;
-}
-
-inline TransientFn Transient::DrawFiveFramesForKind20() {
-    return &Transient::DrawFiveFrames;
-}
-
-inline TransientFn Transient::DrawByKindForKind7() {
-    return &Transient::DrawByKind;
-}
-
-inline TransientFn Transient::SetupSixFramesForKind19() {
-    return &Transient::SetupSixFrames;
-}
-
-inline TransientFn Transient::CopySlotValueForKind2() {
-    return &Transient::CopySlotValue;
-}
-
-inline TransientFn Transient::DrawEntryTableForKind18() {
-    return &Transient::DrawEntryTable;
-}
-
-inline TransientFn Transient::AdvanceRiseThenToCountPositionForKind15() {
-    return &Transient::AdvanceRiseThenToCountPosition;
-}
-
-inline TransientFn Transient::NopHandlerForKind16() {
-    return &Transient::NopHandler;
-}
-
-inline TransientFn Transient::AdvanceFallOnScreenForKind16() {
-    return &Transient::AdvanceFallOnScreen;
-}
-
-inline TransientFn Transient::SetupForKind24() {
-    return &Transient::NopSetupForKind24;
-}
-
-inline TransientFn Transient::DrawByKindForKind2() {
-    return &Transient::DrawByKind;
-}
-
-inline TransientFn Transient::AdvanceUntilTimerOrChangeForKind2() {
-    return &Transient::AdvanceUntilTimerOrChange;
-}
-
-inline TransientFn Transient::CopySlotValueForKind3() {
-    return &Transient::CopySlotValue;
+enum {
+    HANDLER_DRAW_BY_KIND_FOR_KIND5,
+    HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND5,
+    HANDLER_COPY_SLOT_VALUE_FOR_KIND6,
+    HANDLER_DRAW_BY_KIND_FOR_KIND0,
+    HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND6,
+    HANDLER_COPY_SLOT_VALUE_FOR_KIND7,
+    HANDLER_ADVANCE_ENTRY_TABLE_THEN_REMOVE_FOR_KIND18,
+    HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND7,
+    HANDLER_COPY_SLOT_VALUE_FOR_KIND8,
+    HANDLER_DRAW_BY_KIND_FOR_KIND8,
+    HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND8,
+    HANDLER_SETUP_FIRST_PARTS_FOR_KIND21,
+    HANDLER_ADVANCE_FRAMES_THEN_REMOVE_FOR_KIND19,
+    HANDLER_ADVANCE_FRAMES_THEN_REMOVE_FOR_KIND20,
+    HANDLER_SETUP_FRAME_SEQUENCE_FOR_KIND10,
+    HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND9,
+    HANDLER_ADVANCE_FRAME_SEQUENCE_FOR_KIND10,
+    HANDLER_SETUP_FRAME_SEQUENCE_FOR_KIND11,
+    HANDLER_DRAW_SEQUENCE_FRAME_FOR_KIND11,
+    HANDLER_DRAW_BY_KIND_FOR_KIND9,
+    HANDLER_SETUP_FRAME_SEQUENCE_FOR_KIND12,
+    HANDLER_DRAW_SEQUENCE_FRAME_FOR_KIND12,
+    HANDLER_ADVANCE_FRAME_SEQUENCE_FOR_KIND12,
+    HANDLER_SETUP_FRAME_SEQUENCE_FOR_KIND13,
+    HANDLER_DRAW_SEQUENCE_FRAME_FOR_KIND13,
+    HANDLER_ADVANCE_FRAME_SEQUENCE_FOR_KIND13,
+    HANDLER_SETUP_FRAME_SEQUENCE_FOR_KIND14,
+    HANDLER_DRAW_SEQUENCE_FRAME_FOR_KIND14,
+    HANDLER_ADVANCE_FRAME_SEQUENCE_FOR_KIND14,
+    HANDLER_NOP_HANDLER_FOR_KIND15,
+    HANDLER_ADVANCE_THROTTLED_PARTS_FOR_KIND22,
+    HANDLER_DRAW_FIXED_FRAME_FOR_KIND15,
+    HANDLER_DRAW_SCATTERED_PARTS_FOR_KIND23,
+    HANDLER_DRAW_BY_KIND_FOR_KIND1,
+    HANDLER_ADVANCE_TO_COUNT_POSITION_AFTER_RISE,
+    HANDLER_DRAW_FIXED_FRAME_FOR_KIND16,
+    HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND3,
+    HANDLER_COPY_SLOT_VALUE_FOR_KIND4,
+    HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND1,
+    HANDLER_COPY_SLOT_VALUE_FOR_KIND1,
+    HANDLER_SETUP_ENTRY_TABLE_FOR_KIND18,
+    HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND4,
+    HANDLER_COPY_SLOT_VALUE_FOR_KIND5,
+    HANDLER_DRAW_BY_KIND_FOR_KIND6,
+    HANDLER_DRAW_BY_INIT_VALUE_FOR_KIND24,
+    HANDLER_DRAW_SIX_FRAMES_FOR_KIND19,
+    HANDLER_DRAW_SEQUENCE_FRAME_FOR_KIND10,
+    HANDLER_COPY_SLOT_VALUE_FOR_KIND9,
+    HANDLER_SETUP_FIVE_FRAMES_FOR_KIND20,
+    HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND0,
+    HANDLER_DRAW_FIRST_PARTS_FOR_KIND21,
+    HANDLER_ADVANCE_FRAME_SEQUENCE_FOR_KIND11,
+    HANDLER_SETUP_THROTTLED_PARTS_FOR_KIND22,
+    HANDLER_DRAW_THROTTLED_PARTS_FOR_KIND22,
+    HANDLER_ADVANCE_FIRST_PARTS_FOR_KIND21,
+    HANDLER_ADVANCE_SCATTERED_PARTS_FOR_KIND23,
+    HANDLER_SETUP_SCATTERED_PARTS_FOR_KIND23,
+    HANDLER_DRAW_BY_KIND_FOR_KIND3,
+    HANDLER_NOP_HANDLER_FOR_KIND17,
+    HANDLER_ADVANCE_FALL_IN_WORLD_FOR_KIND17,
+    HANDLER_ADVANCE_RISE_AND_PULSE_FOR_KIND24,
+    HANDLER_DRAW_FIVE_FRAMES_FOR_KIND20,
+    HANDLER_DRAW_BY_KIND_FOR_KIND7,
+    HANDLER_SETUP_SIX_FRAMES_FOR_KIND19,
+    HANDLER_COPY_SLOT_VALUE_FOR_KIND2,
+    HANDLER_DRAW_ENTRY_TABLE_FOR_KIND18,
+    HANDLER_ADVANCE_RISE_THEN_TO_COUNT_POSITION_FOR_KIND15,
+    HANDLER_NOP_HANDLER_FOR_KIND16,
+    HANDLER_ADVANCE_FALL_ON_SCREEN_FOR_KIND16,
+    HANDLER_SETUP_FOR_KIND24,
+    HANDLER_DRAW_BY_KIND_FOR_KIND2,
+    HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND2,
+    HANDLER_COPY_SLOT_VALUE_FOR_KIND3,
+};
+
+inline TransientFn Transient::HandlerForGroup2(s32 use) {
+    return use == HANDLER_COPY_SLOT_VALUE_FOR_KIND3 ? &Transient::CopySlotValue
+           : use == HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND2 ? &Transient::AdvanceUntilTimerOrChange
+           : use == HANDLER_DRAW_BY_KIND_FOR_KIND2 ? &Transient::DrawByKind
+           : use == HANDLER_SETUP_FOR_KIND24 ? &Transient::NopSetupForKind24
+           : use == HANDLER_ADVANCE_FALL_ON_SCREEN_FOR_KIND16 ? &Transient::AdvanceFallOnScreen
+           : use == HANDLER_NOP_HANDLER_FOR_KIND16 ? &Transient::NopHandler
+           : use == HANDLER_ADVANCE_RISE_THEN_TO_COUNT_POSITION_FOR_KIND15 ? &Transient::AdvanceRiseThenToCountPosition
+           : use == HANDLER_DRAW_ENTRY_TABLE_FOR_KIND18 ? &Transient::DrawEntryTable
+           : use == HANDLER_COPY_SLOT_VALUE_FOR_KIND2 ? &Transient::CopySlotValue
+           : use == HANDLER_SETUP_SIX_FRAMES_FOR_KIND19 ? &Transient::SetupSixFrames
+           : use == HANDLER_DRAW_BY_KIND_FOR_KIND7 ? &Transient::DrawByKind
+           : use == HANDLER_DRAW_FIVE_FRAMES_FOR_KIND20 ? &Transient::DrawFiveFrames
+           : use == HANDLER_ADVANCE_RISE_AND_PULSE_FOR_KIND24 ? &Transient::AdvanceRiseAndPulse
+           : use == HANDLER_ADVANCE_FALL_IN_WORLD_FOR_KIND17 ? &Transient::AdvanceFallInWorld
+           : use == HANDLER_NOP_HANDLER_FOR_KIND17 ? &Transient::NopHandler
+           : use == HANDLER_DRAW_BY_KIND_FOR_KIND3 ? &Transient::DrawByKind
+           : use == HANDLER_SETUP_SCATTERED_PARTS_FOR_KIND23 ? &Transient::SetupScatteredParts
+           : use == HANDLER_ADVANCE_SCATTERED_PARTS_FOR_KIND23 ? &Transient::AdvanceScatteredParts
+           : use == HANDLER_ADVANCE_FIRST_PARTS_FOR_KIND21 ? &Transient::AdvanceFirstParts
+           : use == HANDLER_DRAW_THROTTLED_PARTS_FOR_KIND22 ? &Transient::DrawThrottledParts
+           : use == HANDLER_SETUP_THROTTLED_PARTS_FOR_KIND22 ? &Transient::SetupThrottledParts
+           : use == HANDLER_ADVANCE_FRAME_SEQUENCE_FOR_KIND11 ? &Transient::AdvanceFrameSequence
+           : use == HANDLER_DRAW_FIRST_PARTS_FOR_KIND21 ? &Transient::DrawFirstParts
+           : use == HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND0 ? &Transient::AdvanceUntilTimerOrChange
+           : use == HANDLER_SETUP_FIVE_FRAMES_FOR_KIND20 ? &Transient::SetupFiveFrames
+           : use == HANDLER_COPY_SLOT_VALUE_FOR_KIND9 ? &Transient::CopySlotValue
+           : use == HANDLER_DRAW_SEQUENCE_FRAME_FOR_KIND10 ? &Transient::DrawSequenceFrame
+           : use == HANDLER_DRAW_SIX_FRAMES_FOR_KIND19 ? &Transient::DrawSixFrames
+           : use == HANDLER_DRAW_BY_INIT_VALUE_FOR_KIND24 ? &Transient::DrawByInitValue
+           : use == HANDLER_DRAW_BY_KIND_FOR_KIND6 ? &Transient::DrawByKind
+           : use == HANDLER_COPY_SLOT_VALUE_FOR_KIND5 ? &Transient::CopySlotValue
+           : use == HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND4 ? &Transient::AdvanceUntilTimerOrChange
+           : use == HANDLER_SETUP_ENTRY_TABLE_FOR_KIND18 ? &Transient::SetupEntryTable
+           : use == HANDLER_COPY_SLOT_VALUE_FOR_KIND1 ? &Transient::CopySlotValue
+           : use == HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND1 ? &Transient::AdvanceUntilTimerOrChange
+           : use == HANDLER_COPY_SLOT_VALUE_FOR_KIND4 ? &Transient::CopySlotValue
+           : use == HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND3 ? &Transient::AdvanceUntilTimerOrChange
+           : use == HANDLER_DRAW_FIXED_FRAME_FOR_KIND16 ? &Transient::DrawFixedFrame
+           : use == HANDLER_ADVANCE_TO_COUNT_POSITION_AFTER_RISE ? &Transient::AdvanceToCountPosition
+           : use == HANDLER_DRAW_BY_KIND_FOR_KIND1 ? &Transient::DrawByKind
+           : use == HANDLER_DRAW_SCATTERED_PARTS_FOR_KIND23 ? &Transient::DrawScatteredParts
+           : use == HANDLER_DRAW_FIXED_FRAME_FOR_KIND15 ? &Transient::DrawFixedFrame
+           : use == HANDLER_ADVANCE_THROTTLED_PARTS_FOR_KIND22 ? &Transient::AdvanceThrottledParts
+           : use == HANDLER_NOP_HANDLER_FOR_KIND15 ? &Transient::NopHandler
+           : use == HANDLER_ADVANCE_FRAME_SEQUENCE_FOR_KIND14 ? &Transient::AdvanceFrameSequence
+           : use == HANDLER_DRAW_SEQUENCE_FRAME_FOR_KIND14 ? &Transient::DrawSequenceFrame
+           : use == HANDLER_SETUP_FRAME_SEQUENCE_FOR_KIND14 ? &Transient::SetupFrameSequence
+           : use == HANDLER_ADVANCE_FRAME_SEQUENCE_FOR_KIND13 ? &Transient::AdvanceFrameSequence
+           : use == HANDLER_DRAW_SEQUENCE_FRAME_FOR_KIND13 ? &Transient::DrawSequenceFrame
+           : use == HANDLER_SETUP_FRAME_SEQUENCE_FOR_KIND13 ? &Transient::SetupFrameSequence
+           : use == HANDLER_ADVANCE_FRAME_SEQUENCE_FOR_KIND12 ? &Transient::AdvanceFrameSequence
+           : use == HANDLER_DRAW_SEQUENCE_FRAME_FOR_KIND12 ? &Transient::DrawSequenceFrame
+           : use == HANDLER_SETUP_FRAME_SEQUENCE_FOR_KIND12 ? &Transient::SetupFrameSequence
+           : use == HANDLER_DRAW_BY_KIND_FOR_KIND9 ? &Transient::DrawByKind
+           : use == HANDLER_DRAW_SEQUENCE_FRAME_FOR_KIND11 ? &Transient::DrawSequenceFrame
+           : use == HANDLER_SETUP_FRAME_SEQUENCE_FOR_KIND11 ? &Transient::SetupFrameSequence
+           : use == HANDLER_ADVANCE_FRAME_SEQUENCE_FOR_KIND10 ? &Transient::AdvanceFrameSequence
+           : use == HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND9 ? &Transient::AdvanceUntilTimerOrChange
+           : use == HANDLER_SETUP_FRAME_SEQUENCE_FOR_KIND10 ? &Transient::SetupFrameSequence
+           : use == HANDLER_ADVANCE_FRAMES_THEN_REMOVE_FOR_KIND20 ? &Transient::AdvanceFramesThenRemove
+           : use == HANDLER_ADVANCE_FRAMES_THEN_REMOVE_FOR_KIND19 ? &Transient::AdvanceFramesThenRemove
+           : use == HANDLER_SETUP_FIRST_PARTS_FOR_KIND21 ? &Transient::SetupFirstParts
+           : use == HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND8 ? &Transient::AdvanceUntilTimerOrChange
+           : use == HANDLER_DRAW_BY_KIND_FOR_KIND8 ? &Transient::DrawByKind
+           : use == HANDLER_COPY_SLOT_VALUE_FOR_KIND8 ? &Transient::CopySlotValue
+           : use == HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND7 ? &Transient::AdvanceUntilTimerOrChange
+           : use == HANDLER_ADVANCE_ENTRY_TABLE_THEN_REMOVE_FOR_KIND18 ? &Transient::AdvanceEntryTableThenRemove
+           : use == HANDLER_COPY_SLOT_VALUE_FOR_KIND7 ? &Transient::CopySlotValue
+           : use == HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND6 ? &Transient::AdvanceUntilTimerOrChange
+           : use == HANDLER_DRAW_BY_KIND_FOR_KIND0 ? &Transient::DrawByKind
+           : use == HANDLER_COPY_SLOT_VALUE_FOR_KIND6 ? &Transient::CopySlotValue
+           : use == HANDLER_DRAW_BY_KIND_FOR_KIND5 ? &Transient::DrawByKind
+           : &Transient::AdvanceUntilTimerOrChange;
 }
 
 TransientPart::TransientPart() {}
@@ -487,31 +347,31 @@ TransientPart::~TransientPart() {}
 
 BOOL Transient::SetupAtPosition(s32 kind, Vector *pos, u32 unreadValue, s16 direction, s8 slotIndex, u32 initValue) {
     static TransientKindFuncs kindFuncs[25] = {
-        {CopySlotValueForKind0(), DrawByKindForKind0(), AdvanceUntilTimerOrChangeForKind0()},
-        {CopySlotValueForKind1(), DrawByKindForKind1(), AdvanceUntilTimerOrChangeForKind1()},
-        {CopySlotValueForKind2(), DrawByKindForKind2(), AdvanceUntilTimerOrChangeForKind2()},
-        {CopySlotValueForKind3(), DrawByKindForKind3(), AdvanceUntilTimerOrChangeForKind3()},
-        {CopySlotValueForKind4(), DrawByKindForKind4(), AdvanceUntilTimerOrChangeForKind4()},
-        {CopySlotValueForKind5(), DrawByKindForKind5(), AdvanceUntilTimerOrChangeForKind5()},
-        {CopySlotValueForKind6(), DrawByKindForKind6(), AdvanceUntilTimerOrChangeForKind6()},
-        {CopySlotValueForKind7(), DrawByKindForKind7(), AdvanceUntilTimerOrChangeForKind7()},
-        {CopySlotValueForKind8(), DrawByKindForKind8(), AdvanceUntilTimerOrChangeForKind8()},
-        {CopySlotValueForKind9(), DrawByKindForKind9(), AdvanceUntilTimerOrChangeForKind9()},
-        {SetupFrameSequenceForKind10(), DrawSequenceFrameForKind10(), AdvanceFrameSequenceForKind10()},
-        {SetupFrameSequenceForKind11(), DrawSequenceFrameForKind11(), AdvanceFrameSequenceForKind11()},
-        {SetupFrameSequenceForKind12(), DrawSequenceFrameForKind12(), AdvanceFrameSequenceForKind12()},
-        {SetupFrameSequenceForKind13(), DrawSequenceFrameForKind13(), AdvanceFrameSequenceForKind13()},
-        {SetupFrameSequenceForKind14(), DrawSequenceFrameForKind14(), AdvanceFrameSequenceForKind14()},
-        {NopHandlerForKind15(), DrawFixedFrameForKind15(), AdvanceRiseThenToCountPositionForKind15()},
-        {NopHandlerForKind16(), DrawFixedFrameForKind16(), AdvanceFallOnScreenForKind16()},
-        {NopHandlerForKind17(), DrawFixedFrameForKind17(), AdvanceFallInWorldForKind17()},
-        {SetupEntryTableForKind18(), DrawEntryTableForKind18(), AdvanceEntryTableThenRemoveForKind18()},
-        {SetupSixFramesForKind19(), DrawSixFramesForKind19(), AdvanceFramesThenRemoveForKind19()},
-        {SetupFiveFramesForKind20(), DrawFiveFramesForKind20(), AdvanceFramesThenRemoveForKind20()},
-        {SetupFirstPartsForKind21(), DrawFirstPartsForKind21(), AdvanceFirstPartsForKind21()},
-        {SetupThrottledPartsForKind22(), DrawThrottledPartsForKind22(), AdvanceThrottledPartsForKind22()},
-        {SetupScatteredPartsForKind23(), DrawScatteredPartsForKind23(), AdvanceScatteredPartsForKind23()},
-        {SetupForKind24(), DrawByInitValueForKind24(), AdvanceRiseAndPulseForKind24()}};
+        {HandlerForGroup1(HANDLER_COPY_SLOT_VALUE_FOR_KIND0), HandlerForGroup2(HANDLER_DRAW_BY_KIND_FOR_KIND0), HandlerForGroup2(HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND0)},
+        {HandlerForGroup2(HANDLER_COPY_SLOT_VALUE_FOR_KIND1), HandlerForGroup2(HANDLER_DRAW_BY_KIND_FOR_KIND1), HandlerForGroup2(HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND1)},
+        {HandlerForGroup2(HANDLER_COPY_SLOT_VALUE_FOR_KIND2), HandlerForGroup2(HANDLER_DRAW_BY_KIND_FOR_KIND2), HandlerForGroup2(HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND2)},
+        {HandlerForGroup2(HANDLER_COPY_SLOT_VALUE_FOR_KIND3), HandlerForGroup2(HANDLER_DRAW_BY_KIND_FOR_KIND3), HandlerForGroup2(HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND3)},
+        {HandlerForGroup2(HANDLER_COPY_SLOT_VALUE_FOR_KIND4), HandlerForGroup1(HANDLER_DRAW_BY_KIND_FOR_KIND4), HandlerForGroup2(HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND4)},
+        {HandlerForGroup2(HANDLER_COPY_SLOT_VALUE_FOR_KIND5), HandlerForGroup2(HANDLER_DRAW_BY_KIND_FOR_KIND5), HandlerForGroup2(HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND5)},
+        {HandlerForGroup2(HANDLER_COPY_SLOT_VALUE_FOR_KIND6), HandlerForGroup2(HANDLER_DRAW_BY_KIND_FOR_KIND6), HandlerForGroup2(HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND6)},
+        {HandlerForGroup2(HANDLER_COPY_SLOT_VALUE_FOR_KIND7), HandlerForGroup2(HANDLER_DRAW_BY_KIND_FOR_KIND7), HandlerForGroup2(HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND7)},
+        {HandlerForGroup2(HANDLER_COPY_SLOT_VALUE_FOR_KIND8), HandlerForGroup2(HANDLER_DRAW_BY_KIND_FOR_KIND8), HandlerForGroup2(HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND8)},
+        {HandlerForGroup2(HANDLER_COPY_SLOT_VALUE_FOR_KIND9), HandlerForGroup2(HANDLER_DRAW_BY_KIND_FOR_KIND9), HandlerForGroup2(HANDLER_ADVANCE_UNTIL_TIMER_OR_CHANGE_FOR_KIND9)},
+        {HandlerForGroup2(HANDLER_SETUP_FRAME_SEQUENCE_FOR_KIND10), HandlerForGroup2(HANDLER_DRAW_SEQUENCE_FRAME_FOR_KIND10), HandlerForGroup2(HANDLER_ADVANCE_FRAME_SEQUENCE_FOR_KIND10)},
+        {HandlerForGroup2(HANDLER_SETUP_FRAME_SEQUENCE_FOR_KIND11), HandlerForGroup2(HANDLER_DRAW_SEQUENCE_FRAME_FOR_KIND11), HandlerForGroup2(HANDLER_ADVANCE_FRAME_SEQUENCE_FOR_KIND11)},
+        {HandlerForGroup2(HANDLER_SETUP_FRAME_SEQUENCE_FOR_KIND12), HandlerForGroup2(HANDLER_DRAW_SEQUENCE_FRAME_FOR_KIND12), HandlerForGroup2(HANDLER_ADVANCE_FRAME_SEQUENCE_FOR_KIND12)},
+        {HandlerForGroup2(HANDLER_SETUP_FRAME_SEQUENCE_FOR_KIND13), HandlerForGroup2(HANDLER_DRAW_SEQUENCE_FRAME_FOR_KIND13), HandlerForGroup2(HANDLER_ADVANCE_FRAME_SEQUENCE_FOR_KIND13)},
+        {HandlerForGroup2(HANDLER_SETUP_FRAME_SEQUENCE_FOR_KIND14), HandlerForGroup2(HANDLER_DRAW_SEQUENCE_FRAME_FOR_KIND14), HandlerForGroup2(HANDLER_ADVANCE_FRAME_SEQUENCE_FOR_KIND14)},
+        {HandlerForGroup2(HANDLER_NOP_HANDLER_FOR_KIND15), HandlerForGroup2(HANDLER_DRAW_FIXED_FRAME_FOR_KIND15), HandlerForGroup2(HANDLER_ADVANCE_RISE_THEN_TO_COUNT_POSITION_FOR_KIND15)},
+        {HandlerForGroup2(HANDLER_NOP_HANDLER_FOR_KIND16), HandlerForGroup2(HANDLER_DRAW_FIXED_FRAME_FOR_KIND16), HandlerForGroup2(HANDLER_ADVANCE_FALL_ON_SCREEN_FOR_KIND16)},
+        {HandlerForGroup2(HANDLER_NOP_HANDLER_FOR_KIND17), HandlerForGroup1(HANDLER_DRAW_FIXED_FRAME_FOR_KIND17), HandlerForGroup2(HANDLER_ADVANCE_FALL_IN_WORLD_FOR_KIND17)},
+        {HandlerForGroup2(HANDLER_SETUP_ENTRY_TABLE_FOR_KIND18), HandlerForGroup2(HANDLER_DRAW_ENTRY_TABLE_FOR_KIND18), HandlerForGroup2(HANDLER_ADVANCE_ENTRY_TABLE_THEN_REMOVE_FOR_KIND18)},
+        {HandlerForGroup2(HANDLER_SETUP_SIX_FRAMES_FOR_KIND19), HandlerForGroup2(HANDLER_DRAW_SIX_FRAMES_FOR_KIND19), HandlerForGroup2(HANDLER_ADVANCE_FRAMES_THEN_REMOVE_FOR_KIND19)},
+        {HandlerForGroup2(HANDLER_SETUP_FIVE_FRAMES_FOR_KIND20), HandlerForGroup2(HANDLER_DRAW_FIVE_FRAMES_FOR_KIND20), HandlerForGroup2(HANDLER_ADVANCE_FRAMES_THEN_REMOVE_FOR_KIND20)},
+        {HandlerForGroup2(HANDLER_SETUP_FIRST_PARTS_FOR_KIND21), HandlerForGroup2(HANDLER_DRAW_FIRST_PARTS_FOR_KIND21), HandlerForGroup2(HANDLER_ADVANCE_FIRST_PARTS_FOR_KIND21)},
+        {HandlerForGroup2(HANDLER_SETUP_THROTTLED_PARTS_FOR_KIND22), HandlerForGroup2(HANDLER_DRAW_THROTTLED_PARTS_FOR_KIND22), HandlerForGroup2(HANDLER_ADVANCE_THROTTLED_PARTS_FOR_KIND22)},
+        {HandlerForGroup2(HANDLER_SETUP_SCATTERED_PARTS_FOR_KIND23), HandlerForGroup2(HANDLER_DRAW_SCATTERED_PARTS_FOR_KIND23), HandlerForGroup2(HANDLER_ADVANCE_SCATTERED_PARTS_FOR_KIND23)},
+        {HandlerForGroup2(HANDLER_SETUP_FOR_KIND24), HandlerForGroup2(HANDLER_DRAW_BY_INIT_VALUE_FOR_KIND24), HandlerForGroup2(HANDLER_ADVANCE_RISE_AND_PULSE_FOR_KIND24)}};
     mPresent = 1;
     mKind = kind;
     mPos.x = pos->x;
@@ -749,7 +609,7 @@ void Transient::AdvanceRiseThenToCountPosition() {
             mVelocity.y = 0;
         }
         if (mCounter == 0) {
-            SetCurrentFunc(AdvanceToCountPositionAfterRise());
+            SetCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_TO_COUNT_POSITION_AFTER_RISE));
         } else {
             mCounter = mCounter - 1;
             UpdatePos();

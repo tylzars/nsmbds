@@ -588,24 +588,26 @@ void MultiDropBinScene::AdvanceDropRiseThenStartMove(s32 dropIndex) {
     AddToParticlePool(1, 32, &startPos, &startPos, &targetPos, NULL);
 }
 
-inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetAdvanceActorSequenceThenNextState() {
-    return &MultiDropBinScene::AdvanceActorSequenceThenNextState;
+enum {
+    HANDLER_ADVANCE_ACTOR_SEQUENCE_THEN_NEXT_STATE,
+    HANDLER_CLEAR_BIN_ACTIVE,
+    HANDLER_ADVANCE_BIN_TIMER_THEN_FINISH_STEP,
+};
+
+inline const MultiDropBinSceneIndexFn &MultiDropBinScene::HandlerForGroup1(s32 use) {
+    return use == HANDLER_ADVANCE_BIN_TIMER_THEN_FINISH_STEP ? &MultiDropBinScene::AdvanceBinTimerThenFinishStep
+           : use == HANDLER_ADVANCE_ACTOR_SEQUENCE_THEN_NEXT_STATE ? &MultiDropBinScene::AdvanceActorSequenceThenNextState
+           : &MultiDropBinScene::ClearBinActive;
 }
 
-inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetClearBinActive() {
-    return &MultiDropBinScene::ClearBinActive;
-}
+enum {
+    HANDLER_ADVANCE_DROPS_BINS_THEN_END_MESSAGE,
+    HANDLER_ADVANCE_DROPS_BINS_UNTIL_ALL_TOUCHED,
+};
 
-inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetAdvanceBinTimerThenFinishStep() {
-    return &MultiDropBinScene::AdvanceBinTimerThenFinishStep;
-}
-
-inline const MultiDropBinSceneVoidNoArgFn &MultiDropBinScene::GetAdvanceDropsBinsThenEndMessage() {
-    return &MultiDropBinScene::AdvanceDropsBinsThenEndMessage;
-}
-
-inline const MultiDropBinSceneVoidNoArgFn &MultiDropBinScene::GetAdvanceDropsBinsUntilAllTouched() {
-    return &MultiDropBinScene::AdvanceDropsBinsUntilAllTouched;
+inline const MultiDropBinSceneVoidNoArgFn &MultiDropBinScene::HandlerForGroup2(s32 use) {
+    return use == HANDLER_ADVANCE_DROPS_BINS_THEN_END_MESSAGE ? &MultiDropBinScene::AdvanceDropsBinsThenEndMessage
+           : &MultiDropBinScene::AdvanceDropsBinsUntilAllTouched;
 }
 
 inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetNopDropStateHandler() {
@@ -616,28 +618,22 @@ inline const MultiDropBinSceneVoidNoArgFn &MultiDropBinScene::GetAdvanceTimerSho
     return &MultiDropBinScene::AdvanceTimerShowingRankMessage;
 }
 
-inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetAdvanceSpinnerTimerThenFall() {
-    return &MultiDropBinScene::AdvanceSpinnerTimerThenFall;
-}
+enum {
+    HANDLER_ADVANCE_SPINNER_TIMER_THEN_FALL,
+    HANDLER_ADVANCE_DROP_SEEK_BIN,
+    HANDLER_ADVANCE_BIN_IMAGE_AND_HANDLE_TOUCH,
+    HANDLER_ADVANCE_SPINNER_RISE,
+    HANDLER_CLEAR_ACTOR_IMAGE_INDEX,
+    HANDLER_ADVANCE_SPINNER_FALL,
+};
 
-inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetAdvanceDropSeekBin() {
-    return &MultiDropBinScene::AdvanceDropSeekBin;
-}
-
-inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetAdvanceBinImageAndHandleTouch() {
-    return &MultiDropBinScene::AdvanceBinImageAndHandleTouch;
-}
-
-inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetAdvanceSpinnerRise() {
-    return &MultiDropBinScene::AdvanceSpinnerRise;
-}
-
-inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetClearActorImageIndex() {
-    return &MultiDropBinScene::ClearActorImageIndex;
-}
-
-inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetAdvanceSpinnerFall() {
-    return &MultiDropBinScene::AdvanceSpinnerFall;
+inline const MultiDropBinSceneIndexFn &MultiDropBinScene::HandlerForGroup3(s32 use) {
+    return use == HANDLER_ADVANCE_SPINNER_FALL ? &MultiDropBinScene::AdvanceSpinnerFall
+           : use == HANDLER_CLEAR_ACTOR_IMAGE_INDEX ? &MultiDropBinScene::ClearActorImageIndex
+           : use == HANDLER_ADVANCE_SPINNER_RISE ? &MultiDropBinScene::AdvanceSpinnerRise
+           : use == HANDLER_ADVANCE_BIN_IMAGE_AND_HANDLE_TOUCH ? &MultiDropBinScene::AdvanceBinImageAndHandleTouch
+           : use == HANDLER_ADVANCE_SPINNER_TIMER_THEN_FALL ? &MultiDropBinScene::AdvanceSpinnerTimerThenFall
+           : &MultiDropBinScene::AdvanceDropSeekBin;
 }
 
 inline const MultiDropBinSceneVoidNoArgFn &MultiDropBinScene::GetAdvanceDropsAndBinsBeforeTouch() {
@@ -652,72 +648,72 @@ inline const MultiDropBinSceneVoidNoArgFn &MultiDropBinScene::GetAdvanceTimerThe
     return &MultiDropBinScene::AdvanceTimerThenBlankBinTiles;
 }
 
-inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetAdvanceBinTimerThenStartCountNumber() {
-    return &MultiDropBinScene::AdvanceBinTimerThenStartCountNumber;
-}
+enum {
+    HANDLER_ADVANCE_BIN_TIMER_THEN_START_COUNT_NUMBER,
+    HANDLER_ADVANCE_DROP_RISE_THEN_START_MOVE,
+};
 
-inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetAdvanceDropRiseThenStartMove() {
-    return &MultiDropBinScene::AdvanceDropRiseThenStartMove;
+inline const MultiDropBinSceneIndexFn &MultiDropBinScene::HandlerForGroup4(s32 use) {
+    return use == HANDLER_ADVANCE_BIN_TIMER_THEN_START_COUNT_NUMBER ? &MultiDropBinScene::AdvanceBinTimerThenStartCountNumber
+           : &MultiDropBinScene::AdvanceDropRiseThenStartMove;
 }
 
 inline const MultiDropBinSceneVoidNoArgFn &MultiDropBinScene::GetNopHandler() {
     return &MultiDropBinScene::NopHandler;
 }
 
-inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetAdvanceDropIntoBin() {
-    return &MultiDropBinScene::AdvanceDropIntoBin;
-}
+enum {
+    HANDLER_ADVANCE_DROP_INTO_BIN,
+    HANDLER_ADVANCE_ACTOR_SEQUENCE_AND_UNBLOCK,
+    HANDLER_ADVANCE_ACTOR_TIMER,
+    HANDLER_NOP_SPINNER_STATE_HANDLER,
+    HANDLER_ADVANCE_ACTOR_CYCLE_THEN_TIMER,
+};
 
-inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetAdvanceActorSequenceAndUnblock() {
-    return &MultiDropBinScene::AdvanceActorSequenceAndUnblock;
-}
-
-inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetAdvanceActorTimer() {
-    return &MultiDropBinScene::AdvanceActorTimer;
-}
-
-inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetNopSpinnerStateHandler() {
-    return &MultiDropBinScene::NopSpinnerStateHandler;
-}
-
-inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetAdvanceActorCycleThenTimer() {
-    return &MultiDropBinScene::AdvanceActorCycleThenTimer;
+inline const MultiDropBinSceneIndexFn &MultiDropBinScene::HandlerForGroup5(s32 use) {
+    return use == HANDLER_ADVANCE_ACTOR_CYCLE_THEN_TIMER ? &MultiDropBinScene::AdvanceActorCycleThenTimer
+           : use == HANDLER_NOP_SPINNER_STATE_HANDLER ? &MultiDropBinScene::NopSpinnerStateHandler
+           : use == HANDLER_ADVANCE_ACTOR_TIMER ? &MultiDropBinScene::AdvanceActorTimer
+           : use == HANDLER_ADVANCE_DROP_INTO_BIN ? &MultiDropBinScene::AdvanceDropIntoBin
+           : &MultiDropBinScene::AdvanceActorSequenceAndUnblock;
 }
 
 s32 gMultiDropBinSceneArchiveSlots[2] = {0x2d, 0x2f};
-inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetAdvanceDropTimerThenFall() {
-    return &MultiDropBinScene::AdvanceDropTimerThenFall;
-}
+enum {
+    HANDLER_ADVANCE_DROP_TIMER_THEN_FALL,
+    HANDLER_ADVANCE_DROP_FALL_THROUGH_ROWS,
+};
 
-inline const MultiDropBinSceneIndexFn &MultiDropBinScene::GetAdvanceDropFallThroughRows() {
-    return &MultiDropBinScene::AdvanceDropFallThroughRows;
+inline const MultiDropBinSceneIndexFn &MultiDropBinScene::HandlerForGroup6(s32 use) {
+    return use == HANDLER_ADVANCE_DROP_TIMER_THEN_FALL ? &MultiDropBinScene::AdvanceDropTimerThenFall
+           : &MultiDropBinScene::AdvanceDropFallThroughRows;
 }
 
 MultiDropBinSceneVoidNoArgFn gMultiGameStateAdvanceFuncs[6] = {MultiDropBinScene::GetNopHandler(),
                                                                MultiDropBinScene::GetAdvanceDropsAndBinsBeforeTouch(),
-                                                               MultiDropBinScene::GetAdvanceDropsBinsUntilAllTouched(),
-                                                               MultiDropBinScene::GetAdvanceDropsBinsThenEndMessage(),
+                                                               MultiDropBinScene::HandlerForGroup2(HANDLER_ADVANCE_DROPS_BINS_UNTIL_ALL_TOUCHED),
+                                                               MultiDropBinScene::HandlerForGroup2(HANDLER_ADVANCE_DROPS_BINS_THEN_END_MESSAGE),
                                                                MultiDropBinScene::GetAdvanceTimerThenBlankBinTiles(),
                                                                MultiDropBinScene::GetAdvanceTimerShowingRankMessage()};
 
 MultiDropBinSceneIndexFn gMultiDropStateAdvanceFuncs[6] = {
-    MultiDropBinScene::GetAdvanceDropTimerThenFall(), MultiDropBinScene::GetAdvanceDropFallThroughRows(),
-    MultiDropBinScene::GetAdvanceDropSeekBin(),       MultiDropBinScene::GetAdvanceDropIntoBin(),
-    MultiDropBinScene::GetNopDropStateHandler(),      MultiDropBinScene::GetAdvanceDropRiseThenStartMove()};
+    MultiDropBinScene::HandlerForGroup6(HANDLER_ADVANCE_DROP_TIMER_THEN_FALL), MultiDropBinScene::HandlerForGroup6(HANDLER_ADVANCE_DROP_FALL_THROUGH_ROWS),
+    MultiDropBinScene::HandlerForGroup3(HANDLER_ADVANCE_DROP_SEEK_BIN),       MultiDropBinScene::HandlerForGroup5(HANDLER_ADVANCE_DROP_INTO_BIN),
+    MultiDropBinScene::GetNopDropStateHandler(),      MultiDropBinScene::HandlerForGroup4(HANDLER_ADVANCE_DROP_RISE_THEN_START_MOVE)};
 
 MultiDropBinSceneIndexFn gMultiBinStateAdvanceFuncs[5] = {
-    MultiDropBinScene::GetAdvanceBinImageAndHandleTouch(), MultiDropBinScene::GetAdvanceBinJump(),
-    MultiDropBinScene::GetAdvanceBinTimerThenStartCountNumber(), MultiDropBinScene::GetAdvanceBinTimerThenFinishStep(),
-    MultiDropBinScene::GetClearBinActive()};
+    MultiDropBinScene::HandlerForGroup3(HANDLER_ADVANCE_BIN_IMAGE_AND_HANDLE_TOUCH), MultiDropBinScene::GetAdvanceBinJump(),
+    MultiDropBinScene::HandlerForGroup4(HANDLER_ADVANCE_BIN_TIMER_THEN_START_COUNT_NUMBER), MultiDropBinScene::HandlerForGroup1(HANDLER_ADVANCE_BIN_TIMER_THEN_FINISH_STEP),
+    MultiDropBinScene::HandlerForGroup1(HANDLER_CLEAR_BIN_ACTIVE)};
 
 MultiDropBinSceneIndexFn gMultiActorStateAdvanceFuncs[5] = {
-    MultiDropBinScene::GetAdvanceActorTimer(), MultiDropBinScene::GetAdvanceActorSequenceThenNextState(),
-    MultiDropBinScene::GetAdvanceActorCycleThenTimer(), MultiDropBinScene::GetClearActorImageIndex(),
-    MultiDropBinScene::GetAdvanceActorSequenceAndUnblock()};
+    MultiDropBinScene::HandlerForGroup5(HANDLER_ADVANCE_ACTOR_TIMER), MultiDropBinScene::HandlerForGroup1(HANDLER_ADVANCE_ACTOR_SEQUENCE_THEN_NEXT_STATE),
+    MultiDropBinScene::HandlerForGroup5(HANDLER_ADVANCE_ACTOR_CYCLE_THEN_TIMER), MultiDropBinScene::HandlerForGroup3(HANDLER_CLEAR_ACTOR_IMAGE_INDEX),
+    MultiDropBinScene::HandlerForGroup5(HANDLER_ADVANCE_ACTOR_SEQUENCE_AND_UNBLOCK)};
 
 MultiDropBinSceneIndexFn gMultiSpinnerStateAdvanceFuncs[4] = {
-    MultiDropBinScene::GetNopSpinnerStateHandler(), MultiDropBinScene::GetAdvanceSpinnerRise(),
-    MultiDropBinScene::GetAdvanceSpinnerTimerThenFall(), MultiDropBinScene::GetAdvanceSpinnerFall()};
+    MultiDropBinScene::HandlerForGroup5(HANDLER_NOP_SPINNER_STATE_HANDLER), MultiDropBinScene::HandlerForGroup3(HANDLER_ADVANCE_SPINNER_RISE),
+    MultiDropBinScene::HandlerForGroup3(HANDLER_ADVANCE_SPINNER_TIMER_THEN_FALL), MultiDropBinScene::HandlerForGroup3(HANDLER_ADVANCE_SPINNER_FALL)};
 const u8 gMultiActorCycleFrameCounts[4] = {4, 4, 6, 4};
 const u8 gMultiActorCycleImages[4] = {0, 8, 9, 8};
 const u16 gBinMarkerTileByPlayer[4] = {0xd300, 0xc304, 0xb308, 0xa30c};

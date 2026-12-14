@@ -26,22 +26,27 @@
 #include "main/code_02006b64.h"
 #include "ov000/tile_map_view_ov000.h"
 
-inline TileContactU32NoArgFn TileContact::AdvanceCrawlLeftFunc() {
-    return &TileContact::AdvanceCrawlLeft;
-}
-inline TileContactU32NoArgFn TileContact::AdvanceCornerTopFunc() {
-    return &TileContact::AdvanceCornerTop;
+enum {
+    HANDLER_ADVANCE_CRAWL_LEFT,
+    HANDLER_ADVANCE_CORNER_TOP,
+};
+
+inline TileContactU32NoArgFn TileContact::HandlerForGroup1(s32 use) {
+    return use == HANDLER_ADVANCE_CRAWL_LEFT ? &TileContact::AdvanceCrawlLeft
+           : &TileContact::AdvanceCornerTop;
 }
 extern "C" const u8 gTileRankByKind[20] = {0x3, 0x5, 0xd, 0x4, 0x0, 0x1, 0x2,  0x6, 0x7, 0x8,
                                            0x9, 0xa, 0xb, 0xc, 0xe, 0xf, 0x10, 0x0, 0x0, 0x0};
-inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank7Func() {
-    return &TileContact::NopHandler;
-}
-inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank8Func() {
-    return &TileContact::NopHandler;
-}
-inline TileContactVoidNoArgFn TileContact::ApplySinkDriftFunc() {
-    return &TileContact::ApplySinkDrift;
+enum {
+    HANDLER_NOP_HANDLER_FOR_TILE_RANK7,
+    HANDLER_NOP_HANDLER_FOR_TILE_RANK8,
+    HANDLER_APPLY_SINK_DRIFT,
+};
+
+inline TileContactVoidNoArgFn TileContact::HandlerForGroup2(s32 use) {
+    return use == HANDLER_APPLY_SINK_DRIFT ? &TileContact::ApplySinkDrift
+           : use == HANDLER_NOP_HANDLER_FOR_TILE_RANK7 ? &TileContact::NopHandler
+           : &TileContact::NopHandler;
 }
 extern "C" const s32 gFixedScaleFactors[5] = {0x0, 0x400, 0x800, 0x1000, 0x2000};
 extern "C" const u8 gSlopeClassByShape[20] = {0x3, 0x3, 0x2, 0x2, 0x2, 0x2, 0x4, 0x4, 0x4, 0x4,
@@ -65,11 +70,14 @@ extern "C" const SlopeAngles gSlopeAnglesByShape[19] = {
     {-0x12ea, 0x12ea}, {0x2d16, -0x2d16}, {0x2d16, -0x2d16}, {-0x2d16, 0x2d16}, {-0x2d16, 0x2d16},
     {0x0, 0x0},        {0x9fb, -0x9fb},   {0x9fb, -0x9fb},   {0x9fb, -0x9fb},   {0x9fb, -0x9fb},
     {-0x9fb, 0x9fb},   {-0x9fb, 0x9fb},   {-0x9fb, 0x9fb},   {-0x9fb, 0x9fb}};
-inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank12Func() {
-    return &TileContact::NopHandler;
-}
-inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank15Func() {
-    return &TileContact::NopHandler;
+enum {
+    HANDLER_NOP_HANDLER_FOR_TILE_RANK12,
+    HANDLER_NOP_HANDLER_FOR_TILE_RANK15,
+};
+
+inline TileContactVoidNoArgFn TileContact::HandlerForGroup3(s32 use) {
+    return use == HANDLER_NOP_HANDLER_FOR_TILE_RANK12 ? &TileContact::NopHandler
+           : &TileContact::NopHandler;
 }
 extern "C" const s16 gUndersideSlopeAngles[38] = {
     0x6000,  -0x2000, -0x6000, 0x2000,  0x6d16,  -0x12ea, 0x6d16,  -0x12ea, -0x6d16, 0x12ea, -0x6d16, 0x12ea, 0x52ea,
@@ -152,11 +160,14 @@ extern "C" const s32 gSlopeRunScales[19][6] = {
 inline TileContactU32NoArgFn TileContact::AdvanceCornerUndersideFunc() {
     return &TileContact::AdvanceCornerUnderside;
 }
-inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank10Func() {
-    return &TileContact::NopHandler;
-}
-inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank13Func() {
-    return &TileContact::NopHandler;
+enum {
+    HANDLER_NOP_HANDLER_FOR_TILE_RANK10,
+    HANDLER_NOP_HANDLER_FOR_TILE_RANK13,
+};
+
+inline TileContactVoidNoArgFn TileContact::HandlerForGroup4(s32 use) {
+    return use == HANDLER_NOP_HANDLER_FOR_TILE_RANK10 ? &TileContact::NopHandler
+           : &TileContact::NopHandler;
 }
 u16 gLastTileBlockRow;
 u32 gCornerRightOwnTileMasks[2] = {0x200000, 0x400000};
@@ -180,12 +191,12 @@ u32 gCornerRightNeighborMasks[2] = {0x48d90000, 0x88b90000};
 TileContactVoidNoArgFn gTileRankFunctions[17] = {
     TileContact::ApplyRightDriftFunc(),         TileContact::ApplyLeftDriftFunc(),
     TileContact::NopHandlerForTileRank2Func(),  TileContact::NopHandlerForTileRank3Func(),
-    TileContact::ApplySinkDriftFunc(),          TileContact::NopHandlerForTileRank5Func(),
-    TileContact::NopHandlerForTileRank6Func(),  TileContact::NopHandlerForTileRank7Func(),
-    TileContact::NopHandlerForTileRank8Func(),  TileContact::NopHandlerForTileRank9Func(),
-    TileContact::NopHandlerForTileRank10Func(), TileContact::NopHandlerForTileRank11Func(),
-    TileContact::NopHandlerForTileRank12Func(), TileContact::NopHandlerForTileRank13Func(),
-    TileContact::NopHandlerForTileRank14Func(), TileContact::NopHandlerForTileRank15Func(),
+    TileContact::HandlerForGroup2(HANDLER_APPLY_SINK_DRIFT),          TileContact::NopHandlerForTileRank5Func(),
+    TileContact::NopHandlerForTileRank6Func(),  TileContact::HandlerForGroup2(HANDLER_NOP_HANDLER_FOR_TILE_RANK7),
+    TileContact::HandlerForGroup2(HANDLER_NOP_HANDLER_FOR_TILE_RANK8),  TileContact::NopHandlerForTileRank9Func(),
+    TileContact::HandlerForGroup4(HANDLER_NOP_HANDLER_FOR_TILE_RANK10), TileContact::NopHandlerForTileRank11Func(),
+    TileContact::HandlerForGroup3(HANDLER_NOP_HANDLER_FOR_TILE_RANK12), TileContact::HandlerForGroup4(HANDLER_NOP_HANDLER_FOR_TILE_RANK13),
+    TileContact::NopHandlerForTileRank14Func(), TileContact::HandlerForGroup3(HANDLER_NOP_HANDLER_FOR_TILE_RANK15),
     TileContact::NopHandlerForTileRank16Func(),
 };
 inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank6Func() {
@@ -198,7 +209,7 @@ TileContactU32NoArgFn gCrawlAdvanceBySide[4] = {
     TileContact::AdvanceCrawlTopFunc(),
     TileContact::AdvanceCrawlRightFunc(),
     TileContact::AdvanceCrawlUndersideFunc(),
-    TileContact::AdvanceCrawlLeftFunc(),
+    TileContact::HandlerForGroup1(HANDLER_ADVANCE_CRAWL_LEFT),
 };
 inline TileContactVoidNoArgFn TileContact::NopHandlerForTileRank5Func() {
     return &TileContact::NopHandler;
@@ -207,7 +218,7 @@ inline TileContactU32NoArgFn TileContact::AdvanceCrawlRightFunc() {
     return &TileContact::AdvanceCrawlRight;
 }
 TileContactU32NoArgFn gCornerAdvanceBySide[4] = {
-    TileContact::AdvanceCornerTopFunc(),
+    TileContact::HandlerForGroup1(HANDLER_ADVANCE_CORNER_TOP),
     TileContact::AdvanceCornerRightFunc(),
     TileContact::AdvanceCornerUndersideFunc(),
     TileContact::AdvanceCornerLeftFunc(),

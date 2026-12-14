@@ -42,144 +42,88 @@ extern "C" const u16 gSequenceImagesKindThree[8] = {0xc, 0xd, 0xe, 0xf, 0x10, 0x
 extern "C" const s32 gTargetOffsetYByDirection[4] = {0x10000, -0x10000, 0, 0};
 extern "C" const s32 gVelocityXByDirection[2] = {0x800, -0x800};
 
-inline GoombaFn Goomba::GetAdvanceStopFlipSequenceFromResolveEnemyContactCheck() {
-    return &Goomba::AdvanceStopFlipSequence;
-}
+enum {
+    HANDLER_ADVANCE_STOP_FLIP_SEQUENCE_FROM_RESOLVE_ENEMY_CONTACT_CHECK,
+    HANDLER_ADVANCE_SPIN_FALL_FROM_RESOLVE_ENEMY_CONTACT_CHECK,
+    HANDLER_ADVANCE_REMOVE_AFTER_TIMER_FROM_RESOLVE_ENEMY_CONTACT_CHECK,
+    HANDLER_ADVANCE_FACING_MOVE_FROM_ADVANCE_FACING_MOVE_TILE_CONTACT_CHECK,
+    HANDLER_ADVANCE_DEFAULT_MOVE_FROM_ADVANCE_FALL_UNTIL_GROUND,
+    HANDLER_ADVANCE_TO_TARGET_FROM_TRY_INIT_ON_CREATE,
+    HANDLER_ADVANCE_REMOVE_AFTER_TIMER_FROM_RESOLVE_CONTACT_WITH_PLAYER_SMALL,
+    HANDLER_ADVANCE_REMOVE_AFTER_TIMER_FROM_RESOLVE_CONTACT_WITH_PLAYER_STOMPED,
+    HANDLER_ADVANCE_REVERSE_FLIP_SEQUENCE_FROM_RESOLVE_CONTACT_WITH_PLAYER_REFLECT_WINGS_CHECK,
+    HANDLER_ADVANCE_DEFAULT_MOVE_FROM_TRY_INIT_ON_CREATE_OTHER_KIND,
+    HANDLER_ADVANCE_SPIN_FALL_FROM_NUDGE_UP_LIGHT,
+    HANDLER_ADVANCE_FACING_MOVE_FROM_ADVANCE_REVERSE_FLIP_SEQUENCE_DRAW_INDEX,
+    HANDLER_ADVANCE_DEFAULT_MOVE_FROM_ADVANCE_STOP_FLIP_SEQUENCE,
+    HANDLER_ADVANCE_DEFAULT_MOVE_FROM_ADVANCE_TO_TARGET_OTHER_DIRECTION,
+    HANDLER_ADVANCE_DEFAULT_MOVE_FROM_RESOLVE_CONTACT_WITH_PLAYER_REFLECT,
+    HANDLER_ADVANCE_STOP_FLIP_SEQUENCE_FROM_RESOLVE_CONTACT_WITH_PLAYER_REFLECT_CHECK,
+    HANDLER_ADVANCE_DEFAULT_MOVE_FROM_ADVANCE_CURRENT_FUNC_OR_DEFAULT,
+    HANDLER_ADVANCE_REVERSE_FLIP_SEQUENCE_FROM_RESOLVE_ENEMY_CONTACT,
+    HANDLER_ADVANCE_TO_TARGET_FROM_DRAW_OBJECT,
+    HANDLER_ADVANCE_DEFAULT_MOVE_FROM_TRY_INIT_ON_CREATE_SMALL,
+    HANDLER_ADVANCE_REMOVE_AFTER_TIMER_FROM_RESOLVE_CONTACT_WITH_PLAYER_CHECK,
+};
 
-inline GoombaFn Goomba::GetAdvanceSpinFallFromResolveEnemyContactCheck() {
-    return &Goomba::AdvanceSpinFall;
-}
-
-inline GoombaFn Goomba::GetAdvanceRemoveAfterTimerFromResolveEnemyContactCheck() {
-    return &Goomba::AdvanceRemoveAfterTimer;
-}
-
-inline GoombaFn Goomba::GetAdvanceFacingMoveFromAdvanceFacingMoveTileContactCheck() {
-    return &Goomba::AdvanceFacingMove;
-}
-
-inline GoombaFn Goomba::GetAdvanceDefaultMoveFromAdvanceFallUntilGround() {
-    return &Goomba::AdvanceDefaultMove;
-}
-
-inline GoombaFn Goomba::GetAdvanceToTargetFromTryInitOnCreate() {
-    return &Goomba::AdvanceToTarget;
-}
-
-inline GoombaFn Goomba::GetAdvanceRemoveAfterTimerFromResolveContactWithPlayerSmall() {
-    return &Goomba::AdvanceRemoveAfterTimer;
-}
-
-inline GoombaFn Goomba::GetAdvanceRemoveAfterTimerFromResolveContactWithPlayerStomped() {
-    return &Goomba::AdvanceRemoveAfterTimer;
-}
-
-inline GoombaFn Goomba::GetAdvanceReverseFlipSequenceFromResolveContactWithPlayerReflectWingsCheck() {
-    return &Goomba::AdvanceReverseFlipSequence;
-}
-
-inline GoombaFn Goomba::GetAdvanceDefaultMoveFromTryInitOnCreateOtherKind() {
-    return &Goomba::AdvanceDefaultMove;
-}
-
-inline GoombaFn Goomba::GetAdvanceSpinFallFromNudgeUpLight() {
-    return &Goomba::AdvanceSpinFall;
-}
-
-inline GoombaFn Goomba::GetAdvanceFacingMoveFromAdvanceReverseFlipSequenceDrawIndex() {
-    return &Goomba::AdvanceFacingMove;
-}
-
-inline GoombaFn Goomba::GetAdvanceDefaultMoveFromAdvanceStopFlipSequence() {
-    return &Goomba::AdvanceDefaultMove;
-}
-
-inline GoombaFn Goomba::GetAdvanceDefaultMoveFromAdvanceToTargetOtherDirection() {
-    return &Goomba::AdvanceDefaultMove;
-}
-
-inline GoombaFn Goomba::GetAdvanceDefaultMoveFromResolveContactWithPlayerReflect() {
-    return &Goomba::AdvanceDefaultMove;
-}
-
-inline GoombaFn Goomba::GetAdvanceStopFlipSequenceFromResolveContactWithPlayerReflectCheck() {
-    return &Goomba::AdvanceStopFlipSequence;
-}
-
-inline GoombaFn Goomba::GetAdvanceDefaultMoveFromAdvanceCurrentFuncOrDefault() {
-    return &Goomba::AdvanceDefaultMove;
-}
-
-inline GoombaFn Goomba::GetAdvanceReverseFlipSequenceFromResolveEnemyContact() {
-    return &Goomba::AdvanceReverseFlipSequence;
-}
-
-inline GoombaFn Goomba::GetAdvanceToTargetFromDrawObject() {
-    return &Goomba::AdvanceToTarget;
-}
-
-inline GoombaFn Goomba::GetAdvanceDefaultMoveFromTryInitOnCreateSmall() {
-    return &Goomba::AdvanceDefaultMove;
-}
-
-inline GoombaFn Goomba::GetAdvanceRemoveAfterTimerFromResolveContactWithPlayerCheck() {
-    return &Goomba::AdvanceRemoveAfterTimer;
+inline GoombaFn Goomba::HandlerForGroup1(s32 use) {
+    return use == HANDLER_ADVANCE_REMOVE_AFTER_TIMER_FROM_RESOLVE_CONTACT_WITH_PLAYER_CHECK ? &Goomba::AdvanceRemoveAfterTimer
+           : use == HANDLER_ADVANCE_DEFAULT_MOVE_FROM_TRY_INIT_ON_CREATE_SMALL ? &Goomba::AdvanceDefaultMove
+           : use == HANDLER_ADVANCE_TO_TARGET_FROM_DRAW_OBJECT ? &Goomba::AdvanceToTarget
+           : use == HANDLER_ADVANCE_REVERSE_FLIP_SEQUENCE_FROM_RESOLVE_ENEMY_CONTACT ? &Goomba::AdvanceReverseFlipSequence
+           : use == HANDLER_ADVANCE_DEFAULT_MOVE_FROM_ADVANCE_CURRENT_FUNC_OR_DEFAULT ? &Goomba::AdvanceDefaultMove
+           : use == HANDLER_ADVANCE_STOP_FLIP_SEQUENCE_FROM_RESOLVE_CONTACT_WITH_PLAYER_REFLECT_CHECK ? &Goomba::AdvanceStopFlipSequence
+           : use == HANDLER_ADVANCE_DEFAULT_MOVE_FROM_RESOLVE_CONTACT_WITH_PLAYER_REFLECT ? &Goomba::AdvanceDefaultMove
+           : use == HANDLER_ADVANCE_DEFAULT_MOVE_FROM_ADVANCE_TO_TARGET_OTHER_DIRECTION ? &Goomba::AdvanceDefaultMove
+           : use == HANDLER_ADVANCE_DEFAULT_MOVE_FROM_ADVANCE_STOP_FLIP_SEQUENCE ? &Goomba::AdvanceDefaultMove
+           : use == HANDLER_ADVANCE_FACING_MOVE_FROM_ADVANCE_REVERSE_FLIP_SEQUENCE_DRAW_INDEX ? &Goomba::AdvanceFacingMove
+           : use == HANDLER_ADVANCE_SPIN_FALL_FROM_NUDGE_UP_LIGHT ? &Goomba::AdvanceSpinFall
+           : use == HANDLER_ADVANCE_DEFAULT_MOVE_FROM_TRY_INIT_ON_CREATE_OTHER_KIND ? &Goomba::AdvanceDefaultMove
+           : use == HANDLER_ADVANCE_REVERSE_FLIP_SEQUENCE_FROM_RESOLVE_CONTACT_WITH_PLAYER_REFLECT_WINGS_CHECK ? &Goomba::AdvanceReverseFlipSequence
+           : use == HANDLER_ADVANCE_REMOVE_AFTER_TIMER_FROM_RESOLVE_CONTACT_WITH_PLAYER_STOMPED ? &Goomba::AdvanceRemoveAfterTimer
+           : use == HANDLER_ADVANCE_REMOVE_AFTER_TIMER_FROM_RESOLVE_CONTACT_WITH_PLAYER_SMALL ? &Goomba::AdvanceRemoveAfterTimer
+           : use == HANDLER_ADVANCE_TO_TARGET_FROM_TRY_INIT_ON_CREATE ? &Goomba::AdvanceToTarget
+           : use == HANDLER_ADVANCE_DEFAULT_MOVE_FROM_ADVANCE_FALL_UNTIL_GROUND ? &Goomba::AdvanceDefaultMove
+           : use == HANDLER_ADVANCE_FACING_MOVE_FROM_ADVANCE_FACING_MOVE_TILE_CONTACT_CHECK ? &Goomba::AdvanceFacingMove
+           : use == HANDLER_ADVANCE_REMOVE_AFTER_TIMER_FROM_RESOLVE_ENEMY_CONTACT_CHECK ? &Goomba::AdvanceRemoveAfterTimer
+           : use == HANDLER_ADVANCE_STOP_FLIP_SEQUENCE_FROM_RESOLVE_ENEMY_CONTACT_CHECK ? &Goomba::AdvanceStopFlipSequence
+           : &Goomba::AdvanceSpinFall;
 }
 
 inline GoombaFn Goomba::GetAdvanceFallUntilGroundFunc() {
     return &Goomba::AdvanceFallUntilGround;
 }
 
-inline GoombaFn Goomba::GetAdvanceStopFlipSequenceFromResolveContactWithPlayerBlueShellSlideCheck() {
-    return &Goomba::AdvanceStopFlipSequence;
-}
+enum {
+    HANDLER_ADVANCE_STOP_FLIP_SEQUENCE_FROM_RESOLVE_CONTACT_WITH_PLAYER_BLUE_SHELL_SLIDE_CHECK,
+    HANDLER_ADVANCE_SPIN_FALL_FROM_TRY_INIT_ON_CREATE,
+    HANDLER_ADVANCE_REVERSE_FLIP_SEQUENCE_FROM_ADVANCE_FACING_MOVE_TILE_CONTACT,
+    HANDLER_ADVANCE_FACING_MOVE_FROM_ADVANCE_REVERSE_FLIP_SEQUENCE_SEQUENCE_KIND,
+    HANDLER_ADVANCE_DEFAULT_MOVE_FROM_ADVANCE_STEPS_TO_LANDING,
+    HANDLER_ADVANCE_REVERSE_FLIP_SEQUENCE_FROM_RESOLVE_ENEMY_CONTACT_CHECK,
+    HANDLER_ADVANCE_STOP_FLIP_SEQUENCE_FROM_RESOLVE_ENEMY_CONTACT,
+    HANDLER_ADVANCE_REVERSE_FLIP_SEQUENCE_FROM_ADVANCE_FACING_MOVE_FACING_CHANGE,
+    HANDLER_ADVANCE_FACING_MOVE_FROM_RESOLVE_CONTACT_WITH_PLAYER_REFLECT_WINGS,
+    HANDLER_ADVANCE_FACING_MOVE_FROM_TRY_INIT_ON_CREATE_PARAGOOMBA,
+    HANDLER_ADVANCE_STOP_FLIP_SEQUENCE_FROM_ADVANCE_DEFAULT_MOVE,
+    HANDLER_ADVANCE_STOP_FLIP_SEQUENCE_FROM_RESOLVE_CONTACT_WITH_PLAYER_BLUE_SHELL_SLIDE,
+    HANDLER_ADVANCE_DEFAULT_MOVE_FROM_RESOLVE_CONTACT_WITH_PLAYER_WINGS_LOST,
+};
 
-inline GoombaFn Goomba::GetAdvanceSpinFallFromTryInitOnCreate() {
-    return &Goomba::AdvanceSpinFall;
-}
-
-inline GoombaFn Goomba::GetAdvanceReverseFlipSequenceFromAdvanceFacingMoveTileContact() {
-    return &Goomba::AdvanceReverseFlipSequence;
-}
-
-inline GoombaFn Goomba::GetAdvanceFacingMoveFromAdvanceReverseFlipSequenceSequenceKind() {
-    return &Goomba::AdvanceFacingMove;
-}
-
-inline GoombaFn Goomba::GetAdvanceDefaultMoveFromAdvanceStepsToLanding() {
-    return &Goomba::AdvanceDefaultMove;
-}
-
-inline GoombaFn Goomba::GetAdvanceReverseFlipSequenceFromResolveEnemyContactCheck() {
-    return &Goomba::AdvanceReverseFlipSequence;
-}
-
-inline GoombaFn Goomba::GetAdvanceStopFlipSequenceFromResolveEnemyContact() {
-    return &Goomba::AdvanceStopFlipSequence;
-}
-
-inline GoombaFn Goomba::GetAdvanceReverseFlipSequenceFromAdvanceFacingMoveFacingChange() {
-    return &Goomba::AdvanceReverseFlipSequence;
-}
-
-inline GoombaFn Goomba::GetAdvanceFacingMoveFromResolveContactWithPlayerReflectWings() {
-    return &Goomba::AdvanceFacingMove;
-}
-
-inline GoombaFn Goomba::GetAdvanceFacingMoveFromTryInitOnCreateParagoomba() {
-    return &Goomba::AdvanceFacingMove;
-}
-
-inline GoombaFn Goomba::GetAdvanceStopFlipSequenceFromAdvanceDefaultMove() {
-    return &Goomba::AdvanceStopFlipSequence;
-}
-
-inline GoombaFn Goomba::GetAdvanceStopFlipSequenceFromResolveContactWithPlayerBlueShellSlide() {
-    return &Goomba::AdvanceStopFlipSequence;
-}
-
-inline GoombaFn Goomba::GetAdvanceDefaultMoveFromResolveContactWithPlayerWingsLost() {
-    return &Goomba::AdvanceDefaultMove;
+inline GoombaFn Goomba::HandlerForGroup2(s32 use) {
+    return use == HANDLER_ADVANCE_DEFAULT_MOVE_FROM_RESOLVE_CONTACT_WITH_PLAYER_WINGS_LOST ? &Goomba::AdvanceDefaultMove
+           : use == HANDLER_ADVANCE_STOP_FLIP_SEQUENCE_FROM_RESOLVE_CONTACT_WITH_PLAYER_BLUE_SHELL_SLIDE ? &Goomba::AdvanceStopFlipSequence
+           : use == HANDLER_ADVANCE_STOP_FLIP_SEQUENCE_FROM_ADVANCE_DEFAULT_MOVE ? &Goomba::AdvanceStopFlipSequence
+           : use == HANDLER_ADVANCE_FACING_MOVE_FROM_TRY_INIT_ON_CREATE_PARAGOOMBA ? &Goomba::AdvanceFacingMove
+           : use == HANDLER_ADVANCE_FACING_MOVE_FROM_RESOLVE_CONTACT_WITH_PLAYER_REFLECT_WINGS ? &Goomba::AdvanceFacingMove
+           : use == HANDLER_ADVANCE_REVERSE_FLIP_SEQUENCE_FROM_ADVANCE_FACING_MOVE_FACING_CHANGE ? &Goomba::AdvanceReverseFlipSequence
+           : use == HANDLER_ADVANCE_STOP_FLIP_SEQUENCE_FROM_RESOLVE_ENEMY_CONTACT ? &Goomba::AdvanceStopFlipSequence
+           : use == HANDLER_ADVANCE_REVERSE_FLIP_SEQUENCE_FROM_RESOLVE_ENEMY_CONTACT_CHECK ? &Goomba::AdvanceReverseFlipSequence
+           : use == HANDLER_ADVANCE_DEFAULT_MOVE_FROM_ADVANCE_STEPS_TO_LANDING ? &Goomba::AdvanceDefaultMove
+           : use == HANDLER_ADVANCE_FACING_MOVE_FROM_ADVANCE_REVERSE_FLIP_SEQUENCE_SEQUENCE_KIND ? &Goomba::AdvanceFacingMove
+           : use == HANDLER_ADVANCE_REVERSE_FLIP_SEQUENCE_FROM_ADVANCE_FACING_MOVE_TILE_CONTACT ? &Goomba::AdvanceReverseFlipSequence
+           : use == HANDLER_ADVANCE_STOP_FLIP_SEQUENCE_FROM_RESOLVE_CONTACT_WITH_PLAYER_BLUE_SHELL_SLIDE_CHECK ? &Goomba::AdvanceStopFlipSequence
+           : &Goomba::AdvanceSpinFall;
 }
 
 Process *CreateGoomba(void) {
@@ -209,7 +153,7 @@ BOOL Goomba::SetCurrentFunc(GoombaFn newFunc, s32 funcArgument) {
 
 void Goomba::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     if (mCurrentFunc == 0) {
-        SetCurrentFunc(GetAdvanceDefaultMoveFromAdvanceCurrentFuncOrDefault(), 0);
+        SetCurrentFunc(HandlerForGroup1(HANDLER_ADVANCE_DEFAULT_MOVE_FROM_ADVANCE_CURRENT_FUNC_OR_DEFAULT), 0);
     }
     (this->*mCurrentFunc)(funcArgument);
 }
@@ -277,19 +221,19 @@ void Goomba::ResolveEnemyContact(Collider *collider, ReactiveObject *other) {
     u8 facing = mFacing;
     if ((facing == 1 && halfOverlap > 0) || (facing == 0 && halfOverlap < 0)) {
         if (mHasWings == 1) {
-            if (IsGoombaFuncEqual(&mCurrentFunc, GetAdvanceReverseFlipSequenceFromResolveEnemyContactCheck()) == 0) {
-                SetCurrentFunc(GetAdvanceReverseFlipSequenceFromResolveEnemyContact(), 0);
+            if (IsGoombaFuncEqual(&mCurrentFunc, HandlerForGroup2(HANDLER_ADVANCE_REVERSE_FLIP_SEQUENCE_FROM_RESOLVE_ENEMY_CONTACT_CHECK)) == 0) {
+                SetCurrentFunc(HandlerForGroup1(HANDLER_ADVANCE_REVERSE_FLIP_SEQUENCE_FROM_RESOLVE_ENEMY_CONTACT), 0);
             }
-        } else if (IsGoombaFuncEqual(&mCurrentFunc, GetAdvanceStopFlipSequenceFromResolveEnemyContactCheck()) == 0 &&
-                   IsGoombaFuncEqual(&mCurrentFunc, GetAdvanceSpinFallFromResolveEnemyContactCheck()) == 0 &&
-                   IsGoombaFuncEqual(&mCurrentFunc, GetAdvanceRemoveAfterTimerFromResolveEnemyContactCheck()) == 0) {
-            SetCurrentFunc(GetAdvanceStopFlipSequenceFromResolveEnemyContact(), 0);
+        } else if (IsGoombaFuncEqual(&mCurrentFunc, HandlerForGroup1(HANDLER_ADVANCE_STOP_FLIP_SEQUENCE_FROM_RESOLVE_ENEMY_CONTACT_CHECK)) == 0 &&
+                   IsGoombaFuncEqual(&mCurrentFunc, HandlerForGroup1(HANDLER_ADVANCE_SPIN_FALL_FROM_RESOLVE_ENEMY_CONTACT_CHECK)) == 0 &&
+                   IsGoombaFuncEqual(&mCurrentFunc, HandlerForGroup1(HANDLER_ADVANCE_REMOVE_AFTER_TIMER_FROM_RESOLVE_ENEMY_CONTACT_CHECK)) == 0) {
+            SetCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_STOP_FLIP_SEQUENCE_FROM_RESOLVE_ENEMY_CONTACT), 0);
         }
     }
 }
 
 void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other) {
-    if (IsGoombaFuncEqual(&mCurrentFunc, GetAdvanceRemoveAfterTimerFromResolveContactWithPlayerCheck()) != 0) {
+    if (IsGoombaFuncEqual(&mCurrentFunc, HandlerForGroup1(HANDLER_ADVANCE_REMOVE_AFTER_TIMER_FROM_RESOLVE_CONTACT_WITH_PLAYER_CHECK)) != 0) {
         return;
     }
     s32 stompJumpSpeed = 0x480;
@@ -303,11 +247,11 @@ void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
                 return;
             }
             mHasWings = 0;
-            SetCurrentFunc(GetAdvanceDefaultMoveFromResolveContactWithPlayerWingsLost(), 0);
+            SetCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_DEFAULT_MOVE_FROM_RESOLVE_CONTACT_WITH_PLAYER_WINGS_LOST), 0);
             return;
         }
         if (mIsSmall != 0) {
-            SetCurrentFunc(GetAdvanceRemoveAfterTimerFromResolveContactWithPlayerSmall(), 0);
+            SetCurrentFunc(HandlerForGroup1(HANDLER_ADVANCE_REMOVE_AFTER_TIMER_FROM_RESOLVE_CONTACT_WITH_PLAYER_SMALL), 0);
             if (contactResult != 2) {
                 return;
             }
@@ -327,7 +271,7 @@ void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
         if (contactResult == 2) {
             return;
         }
-        SetCurrentFunc(GetAdvanceRemoveAfterTimerFromResolveContactWithPlayerStomped(), 0);
+        SetCurrentFunc(HandlerForGroup1(HANDLER_ADVANCE_REMOVE_AFTER_TIMER_FROM_RESOLVE_CONTACT_WITH_PLAYER_STOMPED), 0);
         RequestStomp(other);
         return;
     }
@@ -337,10 +281,10 @@ void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
             return;
         }
         if (IsGoombaFuncEqual(&mCurrentFunc,
-                              GetAdvanceStopFlipSequenceFromResolveContactWithPlayerBlueShellSlideCheck()) != 0) {
+                              HandlerForGroup2(HANDLER_ADVANCE_STOP_FLIP_SEQUENCE_FROM_RESOLVE_CONTACT_WITH_PLAYER_BLUE_SHELL_SLIDE_CHECK)) != 0) {
             return;
         }
-        SetCurrentFunc(GetAdvanceStopFlipSequenceFromResolveContactWithPlayerBlueShellSlide(), 0);
+        SetCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_STOP_FLIP_SEQUENCE_FROM_RESOLVE_CONTACT_WITH_PLAYER_BLUE_SHELL_SLIDE), 0);
         return;
     }
     if (other->TryTakeDamage(this, 0, 0x4000, 0) == 0) {
@@ -352,14 +296,14 @@ void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
     }
     if (mHasWings == 1) {
         if (IsGoombaFuncEqual(&mCurrentFunc,
-                              GetAdvanceReverseFlipSequenceFromResolveContactWithPlayerReflectWingsCheck()) != 0) {
-            SetCurrentFunc(GetAdvanceFacingMoveFromResolveContactWithPlayerReflectWings(), 0);
+                              HandlerForGroup1(HANDLER_ADVANCE_REVERSE_FLIP_SEQUENCE_FROM_RESOLVE_CONTACT_WITH_PLAYER_REFLECT_WINGS_CHECK)) != 0) {
+            SetCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_FACING_MOVE_FROM_RESOLVE_CONTACT_WITH_PLAYER_REFLECT_WINGS), 0);
         }
         mVelocity.x = gVelocityXByDirection[mFacing];
     } else {
-        if (IsGoombaFuncEqual(&mCurrentFunc, GetAdvanceStopFlipSequenceFromResolveContactWithPlayerReflectCheck()) !=
+        if (IsGoombaFuncEqual(&mCurrentFunc, HandlerForGroup1(HANDLER_ADVANCE_STOP_FLIP_SEQUENCE_FROM_RESOLVE_CONTACT_WITH_PLAYER_REFLECT_CHECK)) !=
             0) {
-            SetCurrentFunc(GetAdvanceDefaultMoveFromResolveContactWithPlayerReflect(), 0);
+            SetCurrentFunc(HandlerForGroup1(HANDLER_ADVANCE_DEFAULT_MOVE_FROM_RESOLVE_CONTACT_WITH_PLAYER_REFLECT), 0);
             mDrawIndex = mSequenceIndex;
         }
         mVelocity.x = -mVelocity.x;
@@ -378,7 +322,7 @@ void Goomba::ReactToStomp() {
 }
 
 void Goomba::NudgeUpLight() {
-    if (IsGoombaFuncEqual(&mCurrentFunc, GetAdvanceSpinFallFromNudgeUpLight()) == 0) {
+    if (IsGoombaFuncEqual(&mCurrentFunc, HandlerForGroup1(HANDLER_ADVANCE_SPIN_FALL_FROM_NUDGE_UP_LIGHT)) == 0) {
         mVelocity.y = 0x2000;
     }
 }
@@ -420,7 +364,7 @@ void Goomba::AdvanceStepsToLanding() {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
             mRotation.mAngleX = 0;
-            SetCurrentFunc(GetAdvanceDefaultMoveFromAdvanceStepsToLanding(), 0);
+            SetCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_DEFAULT_MOVE_FROM_ADVANCE_STEPS_TO_LANDING), 0);
         }
         RefreshFallSlowdown(&mPos, -0x300);
     }
@@ -554,7 +498,7 @@ BOOL Goomba::AdvanceDefaultMove(s32 funcArgument) {
             mStompReachIndex = 0;
         }
         if ((contactBits & 4) != 0) {
-            SetCurrentFunc(GetAdvanceStopFlipSequenceFromAdvanceDefaultMove(), 0);
+            SetCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_STOP_FLIP_SEQUENCE_FROM_ADVANCE_DEFAULT_MOVE), 0);
         }
         RefreshFallSlowdownAndAddRipple(-0x300);
         AdvanceDrawIndex();
@@ -580,7 +524,7 @@ BOOL Goomba::AdvanceStopFlipSequence(s32 funcArgument) {
         }
         RefreshFallSlowdownAndAddRipple(-0x300);
         if (AdvanceDrawIndex() != 0) {
-            SetCurrentFunc(GetAdvanceDefaultMoveFromAdvanceStopFlipSequence(), 0);
+            SetCurrentFunc(HandlerForGroup1(HANDLER_ADVANCE_DEFAULT_MOVE_FROM_ADVANCE_STOP_FLIP_SEQUENCE), 0);
         }
         TrySetVelocityY(0x2000);
     }
@@ -647,7 +591,7 @@ BOOL Goomba::AdvanceFallUntilGround(s32 funcArgument) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if ((RefreshTileContactsClearVelocityY() & 1) != 0) {
-            SetCurrentFunc(GetAdvanceDefaultMoveFromAdvanceFallUntilGround(), 0);
+            SetCurrentFunc(HandlerForGroup1(HANDLER_ADVANCE_DEFAULT_MOVE_FROM_ADVANCE_FALL_UNTIL_GROUND), 0);
         }
         RefreshFallSlowdownAndAddRipple(-0x300);
         AdvanceDrawIndex();
@@ -678,7 +622,7 @@ BOOL Goomba::AdvanceFacingMove(s32 funcArgument) {
             if (mUnk_3ea == 0) {
                 if ((mFacingFrames & 0x3f) == 0) {
                     if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
-                        SetCurrentFunc(GetAdvanceReverseFlipSequenceFromAdvanceFacingMoveFacingChange(), 0);
+                        SetCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_REVERSE_FLIP_SEQUENCE_FROM_ADVANCE_FACING_MOVE_FACING_CHANGE), 0);
                     }
                 }
                 if (mFirstTimer == 0) {
@@ -698,8 +642,8 @@ BOOL Goomba::AdvanceFacingMove(s32 funcArgument) {
             mVelocity.y = -0x1000;
         }
         if ((contactBits & 4) != 0) {
-            if (IsGoombaFuncEqual(&mCurrentFunc, GetAdvanceFacingMoveFromAdvanceFacingMoveTileContactCheck()) != 0) {
-                SetCurrentFunc(GetAdvanceReverseFlipSequenceFromAdvanceFacingMoveTileContact(), 0);
+            if (IsGoombaFuncEqual(&mCurrentFunc, HandlerForGroup1(HANDLER_ADVANCE_FACING_MOVE_FROM_ADVANCE_FACING_MOVE_TILE_CONTACT_CHECK)) != 0) {
+                SetCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_REVERSE_FLIP_SEQUENCE_FROM_ADVANCE_FACING_MOVE_TILE_CONTACT), 0);
             }
         }
         TrySetVelocityY(0x3000);
@@ -727,9 +671,9 @@ BOOL Goomba::AdvanceReverseFlipSequence(s32 funcArgument) {
         TrySetVelocityY(0x3000);
         RefreshFallSlowdownAndAddRipple(-0x300);
         if (mSequenceKind != 5) {
-            SetCurrentFunc(GetAdvanceFacingMoveFromAdvanceReverseFlipSequenceSequenceKind(), 0);
+            SetCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_FACING_MOVE_FROM_ADVANCE_REVERSE_FLIP_SEQUENCE_SEQUENCE_KIND), 0);
         } else if (AdvanceDrawIndex() != 0) {
-            SetCurrentFunc(GetAdvanceFacingMoveFromAdvanceReverseFlipSequenceDrawIndex(), 0);
+            SetCurrentFunc(HandlerForGroup1(HANDLER_ADVANCE_FACING_MOVE_FROM_ADVANCE_REVERSE_FLIP_SEQUENCE_DRAW_INDEX), 0);
         }
     }
     return TRUE;
@@ -780,7 +724,7 @@ BOOL Goomba::AdvanceToTarget(s32 funcArgument) {
             if (mDirection == 1) {
                 SetCurrentFunc(GetAdvanceFallUntilGroundFunc(), 0);
             } else {
-                SetCurrentFunc(GetAdvanceDefaultMoveFromAdvanceToTargetOtherDirection(), 0);
+                SetCurrentFunc(HandlerForGroup1(HANDLER_ADVANCE_DEFAULT_MOVE_FROM_ADVANCE_TO_TARGET_OTHER_DIRECTION), 0);
             }
             mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | 0x10;
         }
@@ -836,7 +780,7 @@ s32 Goomba::TryInitOnCreate() {
                                              NULL);
         mFacingFrames = 0;
         mGroundContactCount = 0;
-        SetCurrentFunc(GetAdvanceFacingMoveFromTryInitOnCreateParagoomba(), 0);
+        SetCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_FACING_MOVE_FROM_TRY_INIT_ON_CREATE_PARAGOOMBA), 0);
         mHasWings = 1;
     } else {
         if (mIsSmall != 0) {
@@ -845,7 +789,7 @@ s32 Goomba::TryInitOnCreate() {
             mMainTileContact.SetBoundsFromObject(this, &gGoombaTopBounds, NULL, &gGoombaSideBounds, NULL);
         }
         if (mIsSmall != 0) {
-            SetCurrentFunc(GetAdvanceDefaultMoveFromTryInitOnCreateSmall(), 0);
+            SetCurrentFunc(HandlerForGroup1(HANDLER_ADVANCE_DEFAULT_MOVE_FROM_TRY_INIT_ON_CREATE_SMALL), 0);
         } else if ((initWord & 0xf) == 1) {
             if (GetSlotCount() == 1) {
                 mFallingTopBounds.mFlags = TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS;
@@ -853,13 +797,13 @@ s32 Goomba::TryInitOnCreate() {
                 mFallingTopBounds.mSecond = 0;
                 mMainTileContact.SetBoundsFromObject(this, &mFallingTopBounds, NULL, &gGoombaSideBounds, NULL);
             }
-            SetCurrentFunc(GetAdvanceSpinFallFromTryInitOnCreate(), 0);
+            SetCurrentFunc(HandlerForGroup2(HANDLER_ADVANCE_SPIN_FALL_FROM_TRY_INIT_ON_CREATE), 0);
         } else if ((initWord & 0xf) == 2) {
             mDirection = (initWord >> 4) & 0xf;
             mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask & ~0x10;
-            SetCurrentFunc(GetAdvanceToTargetFromTryInitOnCreate(), 0);
+            SetCurrentFunc(HandlerForGroup1(HANDLER_ADVANCE_TO_TARGET_FROM_TRY_INIT_ON_CREATE), 0);
         } else {
-            SetCurrentFunc(GetAdvanceDefaultMoveFromTryInitOnCreateOtherKind(), 0);
+            SetCurrentFunc(HandlerForGroup1(HANDLER_ADVANCE_DEFAULT_MOVE_FROM_TRY_INIT_ON_CREATE_OTHER_KIND), 0);
         }
     }
     return 1;
@@ -894,7 +838,7 @@ s32 Goomba::DrawObject() {
         drawFlags = 1;
     }
     u8 extraDrawFlags;
-    if (IsGoombaFuncEqual(&mCurrentFunc, GetAdvanceToTargetFromDrawObject()) != 0 && mDefeated == 0) {
+    if (IsGoombaFuncEqual(&mCurrentFunc, HandlerForGroup1(HANDLER_ADVANCE_TO_TARGET_FROM_DRAW_OBJECT)) != 0 && mDefeated == 0) {
         extraDrawFlags = 0x20;
     } else {
         extraDrawFlags = ComputeStateDrawFlags(0);

@@ -32,120 +32,68 @@ u16 gMatTexPlttBaseAddend;
 ProcessKindRecord gContentChildRecord = {{CreateContentChild, 0x20, 0x2d}, LoadContentFiles};
 ProcessKindRecord gContentObjectRecord = {{CreateContentObject, 0x1f, 0x2c}, LoadContentFiles};
 
-inline ContentObjectFn ContentObject::GetGrowTileTrailFromTryInitOnCreateInMode10() {
-    return &ContentObject::AdvanceGrowTileTrail;
-}
+enum {
+    HANDLER_GROW_TILE_TRAIL_FROM_TRY_INIT_ON_CREATE_IN_MODE10,
+    HANDLER_RUN_FROM_RESET_MOTION_AND_SET_HANDLER_FUNC_BY_KIND,
+    HANDLER_RUN_AND_JUMP_FROM_RESET_MOTION_AND_SET_HANDLER_FUNC_BY_KIND,
+    HANDLER_RUN_AFTER_ANIMATION_FROM_RESET_MOTION_AND_SET_HANDLER_FUNC_BY_KIND,
+    HANDLER_FALL_AND_STAY_FROM_RESET_MOTION_AND_SET_HANDLER_FUNC_BY_KIND,
+    HANDLER_RUN_FROM_DROP_UNTIL_CONTACT,
+    HANDLER_FALL_PULSE_THEN_RESET_BY_KIND_FROM_TRY_INIT_ON_CREATE_AFTER_MODE_BLOCKS,
+    HANDLER_FALL_PULSE_THEN_RESET_BY_KIND_FROM_TRY_INIT_ON_CREATE_IN_MODE5,
+    HANDLER_DROP_IN_FROM_ABOVE_FROM_TRY_INIT_ON_CREATE_IN_MODE5,
+    HANDLER_LAUNCH_FROM_TRY_INIT_ON_CREATE_AFTER_MODE_BLOCKS,
+    HANDLER_DROP_IN_FROM_ABOVE_FROM_TRY_INIT_ON_CREATE_VIEW_RELATIVE,
+    HANDLER_DROP_IN_FROM_ABOVE_FROM_TRY_INIT_ON_CREATE_INIT_BIT80,
+    HANDLER_RUN_AFTER_ANIMATION_FROM_TRY_INIT_ON_CREATE,
+    HANDLER_LOWER_FROM_TRY_INIT_ON_CREATE,
+    HANDLER_RISE_AND_ADD_COIN_FROM_TRY_INIT_ON_CREATE,
+    HANDLER_FALL_AND_STAY_FROM_HANDLER_FUNC_OR_DEFAULT,
+    HANDLER_UNTIL_PARENT_FLAG_FROM_RISE_INTO_PLACE,
+    HANDLER_GROW_TILE_TRAIL_FROM_TRY_INIT_ON_CREATE_IN_MODE18,
+    HANDLER_MOVE_TO_CHILD_HOME_FROM_INIT_CHILD_KIND,
+    HANDLER_FALL_AND_STAY_FROM_DROP_UNTIL_CONTACT,
+    HANDLER_FALL_FROM_CREATION_FROM_TRY_INIT_ON_CREATE,
+    HANDLER_FLIP_FACING_AND_CREATE_FROM_UNTIL_PARENT_FLAG,
+    HANDLER_RISE_INTO_PLACE_FROM_INIT_CHILD_KIND,
+    HANDLER_UNTIL_FLAG_SET_FROM_TRY_INIT_ON_CREATE,
+    HANDLER_RISE_FROM_TRY_INIT_ON_CREATE,
+    HANDLER_RUN_AFTER_ANIMATION_FROM_DROP_UNTIL_CONTACT,
+    HANDLER_RUN_AND_JUMP_FROM_DROP_UNTIL_CONTACT,
+    HANDLER_FLY_UNTIL_PLAYER_CONTACT_FROM_INIT_PRIZE_KIND,
+    HANDLER_LAUNCH_FROM_TRY_INIT_ON_CREATE_IN_MODE5,
+};
 
-inline ContentObjectFn ContentObject::GetRunFromResetMotionAndSetHandlerFuncByKind() {
-    return &ContentObject::AdvanceRun;
-}
-
-inline ContentObjectFn ContentObject::GetRunAndJumpFromResetMotionAndSetHandlerFuncByKind() {
-    return &ContentObject::AdvanceRunAndJump;
-}
-
-inline ContentObjectFn ContentObject::GetRunAfterAnimationFromResetMotionAndSetHandlerFuncByKind() {
-    return &ContentObject::AdvanceRunAfterAnimation;
-}
-
-inline ContentObjectFn ContentObject::GetFallAndStayFromResetMotionAndSetHandlerFuncByKind() {
-    return &ContentObject::AdvanceFallAndStay;
-}
-
-inline ContentObjectFn ContentObject::GetRunFromDropUntilContact() {
-    return &ContentObject::AdvanceRun;
-}
-
-inline ContentObjectFn ContentObject::GetFallPulseThenResetByKindFromTryInitOnCreateAfterModeBlocks() {
-    return &ContentObject::AdvanceFallPulseThenResetByKind;
-}
-
-inline ContentObjectFn ContentObject::GetFallPulseThenResetByKindFromTryInitOnCreateInMode5() {
-    return &ContentObject::AdvanceFallPulseThenResetByKind;
-}
-
-inline ContentObjectFn ContentObject::GetDropInFromAboveFromTryInitOnCreateInMode5() {
-    return &ContentObject::AdvanceDropInFromAbove;
-}
-
-inline ContentObjectFn ContentObject::GetLaunchFromTryInitOnCreateAfterModeBlocks() {
-    return &ContentObject::AdvanceLaunch;
-}
-
-inline ContentObjectFn ContentObject::GetDropInFromAboveFromTryInitOnCreateViewRelative() {
-    return &ContentObject::AdvanceDropInFromAbove;
-}
-
-inline ContentObjectFn ContentObject::GetDropInFromAboveFromTryInitOnCreateInitBit80() {
-    return &ContentObject::AdvanceDropInFromAbove;
-}
-
-inline ContentObjectFn ContentObject::GetRunAfterAnimationFromTryInitOnCreate() {
-    return &ContentObject::AdvanceRunAfterAnimation;
-}
-
-inline ContentObjectFn ContentObject::GetLowerFromTryInitOnCreate() {
-    return &ContentObject::AdvanceLower;
-}
-
-inline ContentObjectFn ContentObject::GetRiseAndAddCoinFromTryInitOnCreate() {
-    return &ContentObject::AdvanceRiseAndAddCoin;
-}
-
-inline ContentObjectFn ContentObject::GetFallAndStayFromHandlerFuncOrDefault() {
-    return &ContentObject::AdvanceFallAndStay;
-}
-
-inline ContentObjectFn ContentObject::GetUntilParentFlagFromRiseIntoPlace() {
-    return &ContentObject::AdvanceUntilParentFlag;
-}
-
-inline ContentObjectFn ContentObject::GetGrowTileTrailFromTryInitOnCreateInMode18() {
-    return &ContentObject::AdvanceGrowTileTrail;
-}
-
-inline ContentObjectFn ContentObject::GetMoveToChildHomeFromInitChildKind() {
-    return &ContentObject::AdvanceMoveToChildHome;
-}
-
-inline ContentObjectFn ContentObject::GetFallAndStayFromDropUntilContact() {
-    return &ContentObject::AdvanceFallAndStay;
-}
-
-inline ContentObjectFn ContentObject::GetFallFromCreationFromTryInitOnCreate() {
-    return &ContentObject::AdvanceFallFromCreation;
-}
-
-inline ContentObjectFn ContentObject::GetFlipFacingAndCreateFromUntilParentFlag() {
-    return &ContentObject::AdvanceFlipFacingAndCreate;
-}
-
-inline ContentObjectFn ContentObject::GetRiseIntoPlaceFromInitChildKind() {
-    return &ContentObject::AdvanceRiseIntoPlace;
-}
-
-inline ContentObjectFn ContentObject::GetUntilFlagSetFromTryInitOnCreate() {
-    return &ContentObject::AdvanceUntilFlagSet;
-}
-
-inline ContentObjectFn ContentObject::GetRiseFromTryInitOnCreate() {
-    return &ContentObject::AdvanceRise;
-}
-
-inline ContentObjectFn ContentObject::GetRunAfterAnimationFromDropUntilContact() {
-    return &ContentObject::AdvanceRunAfterAnimation;
-}
-
-inline ContentObjectFn ContentObject::GetRunAndJumpFromDropUntilContact() {
-    return &ContentObject::AdvanceRunAndJump;
-}
-
-inline ContentObjectFn ContentObject::GetFlyUntilPlayerContactFromInitPrizeKind() {
-    return &ContentObject::AdvanceFlyUntilPlayerContact;
-}
-
-inline ContentObjectFn ContentObject::GetLaunchFromTryInitOnCreateInMode5() {
-    return &ContentObject::AdvanceLaunch;
+inline ContentObjectFn ContentObject::HandlerFor(s32 use) {
+    return use == HANDLER_LAUNCH_FROM_TRY_INIT_ON_CREATE_IN_MODE5 ? &ContentObject::AdvanceLaunch
+           : use == HANDLER_FLY_UNTIL_PLAYER_CONTACT_FROM_INIT_PRIZE_KIND ? &ContentObject::AdvanceFlyUntilPlayerContact
+           : use == HANDLER_RUN_AND_JUMP_FROM_DROP_UNTIL_CONTACT ? &ContentObject::AdvanceRunAndJump
+           : use == HANDLER_RUN_AFTER_ANIMATION_FROM_DROP_UNTIL_CONTACT ? &ContentObject::AdvanceRunAfterAnimation
+           : use == HANDLER_RISE_FROM_TRY_INIT_ON_CREATE ? &ContentObject::AdvanceRise
+           : use == HANDLER_UNTIL_FLAG_SET_FROM_TRY_INIT_ON_CREATE ? &ContentObject::AdvanceUntilFlagSet
+           : use == HANDLER_RISE_INTO_PLACE_FROM_INIT_CHILD_KIND ? &ContentObject::AdvanceRiseIntoPlace
+           : use == HANDLER_FLIP_FACING_AND_CREATE_FROM_UNTIL_PARENT_FLAG ? &ContentObject::AdvanceFlipFacingAndCreate
+           : use == HANDLER_FALL_FROM_CREATION_FROM_TRY_INIT_ON_CREATE ? &ContentObject::AdvanceFallFromCreation
+           : use == HANDLER_FALL_AND_STAY_FROM_DROP_UNTIL_CONTACT ? &ContentObject::AdvanceFallAndStay
+           : use == HANDLER_MOVE_TO_CHILD_HOME_FROM_INIT_CHILD_KIND ? &ContentObject::AdvanceMoveToChildHome
+           : use == HANDLER_GROW_TILE_TRAIL_FROM_TRY_INIT_ON_CREATE_IN_MODE18 ? &ContentObject::AdvanceGrowTileTrail
+           : use == HANDLER_UNTIL_PARENT_FLAG_FROM_RISE_INTO_PLACE ? &ContentObject::AdvanceUntilParentFlag
+           : use == HANDLER_FALL_AND_STAY_FROM_HANDLER_FUNC_OR_DEFAULT ? &ContentObject::AdvanceFallAndStay
+           : use == HANDLER_RISE_AND_ADD_COIN_FROM_TRY_INIT_ON_CREATE ? &ContentObject::AdvanceRiseAndAddCoin
+           : use == HANDLER_LOWER_FROM_TRY_INIT_ON_CREATE ? &ContentObject::AdvanceLower
+           : use == HANDLER_RUN_AFTER_ANIMATION_FROM_TRY_INIT_ON_CREATE ? &ContentObject::AdvanceRunAfterAnimation
+           : use == HANDLER_DROP_IN_FROM_ABOVE_FROM_TRY_INIT_ON_CREATE_INIT_BIT80 ? &ContentObject::AdvanceDropInFromAbove
+           : use == HANDLER_DROP_IN_FROM_ABOVE_FROM_TRY_INIT_ON_CREATE_VIEW_RELATIVE ? &ContentObject::AdvanceDropInFromAbove
+           : use == HANDLER_LAUNCH_FROM_TRY_INIT_ON_CREATE_AFTER_MODE_BLOCKS ? &ContentObject::AdvanceLaunch
+           : use == HANDLER_DROP_IN_FROM_ABOVE_FROM_TRY_INIT_ON_CREATE_IN_MODE5 ? &ContentObject::AdvanceDropInFromAbove
+           : use == HANDLER_FALL_PULSE_THEN_RESET_BY_KIND_FROM_TRY_INIT_ON_CREATE_IN_MODE5 ? &ContentObject::AdvanceFallPulseThenResetByKind
+           : use == HANDLER_FALL_PULSE_THEN_RESET_BY_KIND_FROM_TRY_INIT_ON_CREATE_AFTER_MODE_BLOCKS ? &ContentObject::AdvanceFallPulseThenResetByKind
+           : use == HANDLER_RUN_FROM_DROP_UNTIL_CONTACT ? &ContentObject::AdvanceRun
+           : use == HANDLER_FALL_AND_STAY_FROM_RESET_MOTION_AND_SET_HANDLER_FUNC_BY_KIND ? &ContentObject::AdvanceFallAndStay
+           : use == HANDLER_RUN_AFTER_ANIMATION_FROM_RESET_MOTION_AND_SET_HANDLER_FUNC_BY_KIND ? &ContentObject::AdvanceRunAfterAnimation
+           : use == HANDLER_RUN_AND_JUMP_FROM_RESET_MOTION_AND_SET_HANDLER_FUNC_BY_KIND ? &ContentObject::AdvanceRunAndJump
+           : use == HANDLER_GROW_TILE_TRAIL_FROM_TRY_INIT_ON_CREATE_IN_MODE10 ? &ContentObject::AdvanceGrowTileTrail
+           : &ContentObject::AdvanceRun;
 }
 
 Process *CreateContentObject(void) {
@@ -217,7 +165,7 @@ BOOL ContentObject::SetHandlerFunc(ContentObjectFn newFunc) {
 
 void ContentObject::AdvanceHandlerFuncOrDefault() {
     if (mHandlerFunc == 0) {
-        SetHandlerFunc(GetFallAndStayFromHandlerFuncOrDefault());
+        SetHandlerFunc(HandlerFor(HANDLER_FALL_AND_STAY_FROM_HANDLER_FUNC_OR_DEFAULT));
     }
     (this->*mHandlerFunc)();
 }
@@ -536,15 +484,15 @@ void ContentObject::ResetMotionAndSetHandlerFuncByKind() {
     StartEndTimerWhenTwoSlots();
     u16 kind = mKind;
     if (kind == 0 || kind == 6 || kind == 13) {
-        SetHandlerFunc(GetRunFromResetMotionAndSetHandlerFuncByKind());
+        SetHandlerFunc(HandlerFor(HANDLER_RUN_FROM_RESET_MOTION_AND_SET_HANDLER_FUNC_BY_KIND));
     } else if (kind == 2) {
-        SetHandlerFunc(GetRunAndJumpFromResetMotionAndSetHandlerFuncByKind());
+        SetHandlerFunc(HandlerFor(HANDLER_RUN_AND_JUMP_FROM_RESET_MOTION_AND_SET_HANDLER_FUNC_BY_KIND));
     } else if (kind == 4) {
-        SetHandlerFunc(GetRunAfterAnimationFromResetMotionAndSetHandlerFuncByKind());
+        SetHandlerFunc(HandlerFor(HANDLER_RUN_AFTER_ANIMATION_FROM_RESET_MOTION_AND_SET_HANDLER_FUNC_BY_KIND));
         mIntroStep = 2;
         mModelAndAnimation.StartAnimation(1, 0, 0x1000, 0);
     } else {
-        SetHandlerFunc(GetFallAndStayFromResetMotionAndSetHandlerFuncByKind());
+        SetHandlerFunc(HandlerFor(HANDLER_FALL_AND_STAY_FROM_RESET_MOTION_AND_SET_HANDLER_FUNC_BY_KIND));
     }
 }
 
@@ -634,16 +582,16 @@ void ContentObject::AdvanceDropUntilContact() {
         StartEndTimerWhenTwoSlots();
         u16 kind = mKind;
         if (kind == 0 || kind == 6 || kind == 13) {
-            SetHandlerFunc(GetRunFromDropUntilContact());
+            SetHandlerFunc(HandlerFor(HANDLER_RUN_FROM_DROP_UNTIL_CONTACT));
         } else if (kind == 2) {
-            SetHandlerFunc(GetRunAndJumpFromDropUntilContact());
+            SetHandlerFunc(HandlerFor(HANDLER_RUN_AND_JUMP_FROM_DROP_UNTIL_CONTACT));
         } else if (kind == 4) {
-            SetHandlerFunc(GetRunAfterAnimationFromDropUntilContact());
+            SetHandlerFunc(HandlerFor(HANDLER_RUN_AFTER_ANIMATION_FROM_DROP_UNTIL_CONTACT));
             mIntroStep = 2;
             mModelAndAnimation.StartAnimation(1, 0, 0x1000, 0);
             mCollider.AddToColliderList();
         } else {
-            SetHandlerFunc(GetFallAndStayFromDropUntilContact());
+            SetHandlerFunc(HandlerFor(HANDLER_FALL_AND_STAY_FROM_DROP_UNTIL_CONTACT));
         }
     }
     if (this->RefreshFallSlowdown(&mPos, -0x280) == 0) {
@@ -1305,7 +1253,7 @@ BOOL ContentObject::AdvanceRiseIntoPlace() {
         this->AdvancePositionByAngle();
         if (mPos.y >= mTargetPosY) {
             mPos.y = mTargetPosY;
-            SetHandlerFunc(GetUntilParentFlagFromRiseIntoPlace());
+            SetHandlerFunc(HandlerFor(HANDLER_UNTIL_PARENT_FLAG_FROM_RISE_INTO_PLACE));
             mParent->mChildArrivedMask |= 1 << mChildIndex;
         }
     }
@@ -1348,7 +1296,7 @@ BOOL ContentObject::AdvanceUntilParentFlag() {
                     mFlipCount = 0;
                     mFacing = (((AdvanceRandomAndSetCaller() & 0x7fff) << 1) >> 15) << 4;
                     CreateWithStartValuesAtPos();
-                    SetHandlerFunc(GetFlipFacingAndCreateFromUntilParentFlag());
+                    SetHandlerFunc(HandlerFor(HANDLER_FLIP_FACING_AND_CREATE_FROM_UNTIL_PARENT_FLAG));
                 }
             }
         }
@@ -1581,7 +1529,7 @@ void ContentObject::InitChildKind() {
     if (mMode != 0) {
         mChildIndex = (initWord >> 8) & 0xf;
         if (((initWord >> 4) & 0xf) == 2) {
-            SetHandlerFunc(GetMoveToChildHomeFromInitChildKind());
+            SetHandlerFunc(HandlerFor(HANDLER_MOVE_TO_CHILD_HOME_FROM_INIT_CHILD_KIND));
             return;
         }
         mPos.y += 0x10000;
@@ -1591,7 +1539,7 @@ void ContentObject::InitChildKind() {
         } else {
             mTargetPosY = mPos.y + 0x10000;
         }
-        SetHandlerFunc(GetRiseIntoPlaceFromInitChildKind());
+        SetHandlerFunc(HandlerFor(HANDLER_RISE_INTO_PLACE_FROM_INIT_CHILD_KIND));
         return;
     }
     mScaleStep = 0;
@@ -1626,7 +1574,7 @@ BOOL ContentObject::InitPrizeKind() {
     mPos.y += 0x10000;
     mTargetPosY = mPos.y + 0x30000;
     mUnk_5bc = 2;
-    return SetHandlerFunc(GetFlyUntilPlayerContactFromInitPrizeKind());
+    return SetHandlerFunc(HandlerFor(HANDLER_FLY_UNTIL_PLAYER_CONTACT_FROM_INIT_PRIZE_KIND));
 }
 
 BOOL ContentObject::TryInitOnCreate() {
@@ -1736,7 +1684,7 @@ BOOL ContentObject::TryInitOnCreate() {
         mKind = 3;
         mPos.y += 0x10000;
         mTargetPosY = mPos.y + 0x10000;
-        SetHandlerFunc(GetRiseAndAddCoinFromTryInitOnCreate());
+        SetHandlerFunc(HandlerFor(HANDLER_RISE_AND_ADD_COIN_FROM_TRY_INIT_ON_CREATE));
         return TRUE;
     }
     if (mKind == 0 || mKind == 6 || mKind == 13) {
@@ -1751,7 +1699,7 @@ BOOL ContentObject::TryInitOnCreate() {
         mHomePos.mY = mPos.y + 0x80000;
         mHeightLimited = 1;
         mDirection = 2;
-        SetHandlerFunc(GetGrowTileTrailFromTryInitOnCreateInMode18());
+        SetHandlerFunc(HandlerFor(HANDLER_GROW_TILE_TRAIL_FROM_TRY_INIT_ON_CREATE_IN_MODE18));
         mDrawFlags = 0x20;
         mUnk_5cf = 0;
         mGroupMask &= ~4;
@@ -1769,7 +1717,7 @@ BOOL ContentObject::TryInitOnCreate() {
         mHomePos.mX = mPos.x;
         mHomePos.mY = mPos.y + 0x8000;
         mModelVisible = 1;
-        SetHandlerFunc(GetGrowTileTrailFromTryInitOnCreateInMode10());
+        SetHandlerFunc(HandlerFor(HANDLER_GROW_TILE_TRAIL_FROM_TRY_INIT_ON_CREATE_IN_MODE10));
         mDrawFlags = 0x20;
         if (initBit80 != 0) {
             mHandlerFuncStep = 2;
@@ -1818,7 +1766,7 @@ BOOL ContentObject::TryInitOnCreate() {
         if (initBit80 != 0) {
             mModelAndAnimation.StartAnimation(1, 0, 0x1000, 0);
             mPos.y = -0x20000 - gViewTop[mSlotIndex];
-            SetHandlerFunc(GetDropInFromAboveFromTryInitOnCreateInMode5());
+            SetHandlerFunc(HandlerFor(HANDLER_DROP_IN_FROM_ABOVE_FROM_TRY_INIT_ON_CREATE_IN_MODE5));
             mModelVisible = 0;
         } else if (mStartVariant == 1) {
             mStartKind = 3;
@@ -1834,12 +1782,12 @@ BOOL ContentObject::TryInitOnCreate() {
             mVelocity.x = gRunSpeedByFacing[mFacing];
             return TRUE;
         } else if (mStartKind == 5) {
-            SetHandlerFunc(GetLaunchFromTryInitOnCreateInMode5());
+            SetHandlerFunc(HandlerFor(HANDLER_LAUNCH_FROM_TRY_INIT_ON_CREATE_IN_MODE5));
             mModelVisible = 0;
             mVelocity.y = 0x4000;
             mVelocity.x = gRunSpeedByFacing[mFacing];
         } else if (mStartKind == 6) {
-            SetHandlerFunc(GetFallPulseThenResetByKindFromTryInitOnCreateInMode5());
+            SetHandlerFunc(HandlerFor(HANDLER_FALL_PULSE_THEN_RESET_BY_KIND_FROM_TRY_INIT_ON_CREATE_IN_MODE5));
             mModelVisible = 0;
             mVelocity.y = -0x4000;
             mVelocity.x = gRunSpeedByFacing[mFacing];
@@ -1848,18 +1796,18 @@ BOOL ContentObject::TryInitOnCreate() {
                 mPos.z = 0x40000;
                 mModelVisible = 0;
             }
-            SetHandlerFunc(GetRunAfterAnimationFromTryInitOnCreate());
+            SetHandlerFunc(HandlerFor(HANDLER_RUN_AFTER_ANIMATION_FROM_TRY_INIT_ON_CREATE));
         }
         return TRUE;
     }
     if (mViewRelative != 0) {
         mViewRelativePosX = mPos.x - gViewLeft[mSlotIndex];
-        SetHandlerFunc(GetDropInFromAboveFromTryInitOnCreateViewRelative());
+        SetHandlerFunc(HandlerFor(HANDLER_DROP_IN_FROM_ABOVE_FROM_TRY_INIT_ON_CREATE_VIEW_RELATIVE));
         mDrawFlags = 0;
         return TRUE;
     }
     if (mKeepsStartVelocity != 0) {
-        SetHandlerFunc(GetFallFromCreationFromTryInitOnCreate());
+        SetHandlerFunc(HandlerFor(HANDLER_FALL_FROM_CREATION_FROM_TRY_INIT_ON_CREATE));
         mDrawFlags = 0;
         mPendingReactions = 1;
         mIsExecuteHoldSkipped = 1;
@@ -1867,7 +1815,7 @@ BOOL ContentObject::TryInitOnCreate() {
     }
     if (initBit80 != 0) {
         mPos.y = -0x20000 - gViewTop[mSlotIndex];
-        SetHandlerFunc(GetDropInFromAboveFromTryInitOnCreateInitBit80());
+        SetHandlerFunc(HandlerFor(HANDLER_DROP_IN_FROM_ABOVE_FROM_TRY_INIT_ON_CREATE_INIT_BIT80));
         mDrawFlags = 0;
         return TRUE;
     }
@@ -1899,7 +1847,7 @@ BOOL ContentObject::TryInitOnCreate() {
         if (landingBits == 3) {
             mLandingStep = 1;
         }
-        SetHandlerFunc(GetUntilFlagSetFromTryInitOnCreate());
+        SetHandlerFunc(HandlerFor(HANDLER_UNTIL_FLAG_SET_FROM_TRY_INIT_ON_CREATE));
         return TRUE;
     }
     if (mStartKind == 3) {
@@ -1924,13 +1872,13 @@ BOOL ContentObject::TryInitOnCreate() {
         return TRUE;
     }
     if (mStartKind == 5) {
-        SetHandlerFunc(GetLaunchFromTryInitOnCreateAfterModeBlocks());
+        SetHandlerFunc(HandlerFor(HANDLER_LAUNCH_FROM_TRY_INIT_ON_CREATE_AFTER_MODE_BLOCKS));
         mVelocity.y = 0x4000;
         mVelocity.x = gRunSpeedByFacing[mFacing];
         return TRUE;
     }
     if (mStartKind == 6) {
-        SetHandlerFunc(GetFallPulseThenResetByKindFromTryInitOnCreateAfterModeBlocks());
+        SetHandlerFunc(HandlerFor(HANDLER_FALL_PULSE_THEN_RESET_BY_KIND_FROM_TRY_INIT_ON_CREATE_AFTER_MODE_BLOCKS));
         mVelocity.y = -0x4000;
         mVelocity.x = gRunSpeedByFacing[mFacing];
         return TRUE;
@@ -1947,7 +1895,7 @@ BOOL ContentObject::TryInitOnCreate() {
         if (mKind == 13) {
             mTargetPosY = mPos.y - 0xc000;
         }
-        SetHandlerFunc(GetLowerFromTryInitOnCreate());
+        SetHandlerFunc(HandlerFor(HANDLER_LOWER_FROM_TRY_INIT_ON_CREATE));
         return TRUE;
     }
     mTargetPosY = mPos.y + 0x10000;
@@ -1955,7 +1903,7 @@ BOOL ContentObject::TryInitOnCreate() {
     if (mKind == 13) {
         mPos.y += 0x4000;
     }
-    SetHandlerFunc(GetRiseFromTryInitOnCreate());
+    SetHandlerFunc(HandlerFor(HANDLER_RISE_FROM_TRY_INIT_ON_CREATE));
     return TRUE;
 }
 

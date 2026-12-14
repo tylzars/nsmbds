@@ -268,166 +268,104 @@ void WorldMap::PickRoamingExits() {
     }
 }
 
-inline WorldMapFn WorldMap::GetEnterRevealPaths() {
-    return &WorldMap::EnterRevealPaths;
-}
+enum {
+    HANDLER_ENTER_REVEAL_PATHS,
+    HANDLER_ADVANCE_TRAVEL_FOR_STATE3,
+    HANDLER_ENTER_SCRIPTED_TRAVEL_TIMER,
+    HANDLER_NOP_ENTER_FOR_STATE12,
+    HANDLER_ADVANCE_LEAVE_TIMER,
+    HANDLER_ADVANCE_SCRIPTED_TRAVEL,
+    HANDLER_ENTER_BRIDGE,
+    HANDLER_ENTER_REQUIREMENT_MESSAGE,
+    HANDLER_ADVANCE_APPROACH_CURSOR,
+    HANDLER_ADVANCE_TRAVEL_FOR_STATE2,
+    HANDLER_ENTER_REMOVE_KINOKO,
+    HANDLER_ENTER_SCRIPTED_CURSOR,
+    HANDLER_ADVANCE_SCROLL_VIEW,
+    HANDLER_ADVANCE_REVEAL_PATHS,
+};
 
-inline WorldMapFn WorldMap::GetAdvanceTravelForState3() {
-    return &WorldMap::AdvanceTravel;
-}
-
-inline WorldMapFn WorldMap::GetEnterScriptedTravelTimer() {
-    return &WorldMap::EnterScriptedTravelTimer;
-}
-
-inline WorldMapFn WorldMap::GetNopEnterForState12() {
-    return &WorldMap::NopEnterScrollView;
-}
-
-inline WorldMapFn WorldMap::GetAdvanceLeaveTimer() {
-    return &WorldMap::AdvanceLeaveTimer;
-}
-
-inline WorldMapFn WorldMap::GetAdvanceScriptedTravel() {
-    return &WorldMap::AdvanceScriptedTravel;
-}
-
-inline WorldMapFn WorldMap::GetEnterBridge() {
-    return &WorldMap::EnterBridge;
-}
-
-inline WorldMapFn WorldMap::GetEnterRequirementMessage() {
-    return &WorldMap::EnterRequirementMessage;
-}
-
-inline WorldMapFn WorldMap::GetAdvanceApproachCursor() {
-    return &WorldMap::AdvanceApproachCursor;
-}
-
-inline WorldMapFn WorldMap::GetAdvanceTravelForState2() {
-    return &WorldMap::AdvanceTravel;
-}
-
-inline WorldMapFn WorldMap::GetEnterRemoveKinoko() {
-    return &WorldMap::EnterRemoveKinoko;
-}
-
-inline WorldMapFn WorldMap::GetEnterScriptedCursor() {
-    return &WorldMap::EnterScriptedCursor;
-}
-
-inline WorldMapFn WorldMap::GetAdvanceScrollView() {
-    return &WorldMap::AdvanceScrollView;
-}
-
-inline WorldMapFn WorldMap::GetAdvanceRevealPaths() {
-    return &WorldMap::AdvanceRevealPaths;
+inline WorldMapFn WorldMap::HandlerForGroup1(s32 use) {
+    return use == HANDLER_ADVANCE_REVEAL_PATHS ? &WorldMap::AdvanceRevealPaths
+           : use == HANDLER_ADVANCE_SCROLL_VIEW ? &WorldMap::AdvanceScrollView
+           : use == HANDLER_ENTER_SCRIPTED_CURSOR ? &WorldMap::EnterScriptedCursor
+           : use == HANDLER_ENTER_REMOVE_KINOKO ? &WorldMap::EnterRemoveKinoko
+           : use == HANDLER_ADVANCE_TRAVEL_FOR_STATE2 ? &WorldMap::AdvanceTravel
+           : use == HANDLER_ADVANCE_APPROACH_CURSOR ? &WorldMap::AdvanceApproachCursor
+           : use == HANDLER_ENTER_REQUIREMENT_MESSAGE ? &WorldMap::EnterRequirementMessage
+           : use == HANDLER_ENTER_BRIDGE ? &WorldMap::EnterBridge
+           : use == HANDLER_ADVANCE_SCRIPTED_TRAVEL ? &WorldMap::AdvanceScriptedTravel
+           : use == HANDLER_ADVANCE_LEAVE_TIMER ? &WorldMap::AdvanceLeaveTimer
+           : use == HANDLER_NOP_ENTER_FOR_STATE12 ? &WorldMap::NopEnterScrollView
+           : use == HANDLER_ENTER_SCRIPTED_TRAVEL_TIMER ? &WorldMap::EnterScriptedTravelTimer
+           : use == HANDLER_ENTER_REVEAL_PATHS ? &WorldMap::EnterRevealPaths
+           : &WorldMap::AdvanceTravel;
 }
 
 u32 gInAirEmitterKinds[2] = {0xd, 0xe};
-inline WorldMapFn WorldMap::GetAdvanceNodeOpen() {
-    return &WorldMap::AdvanceNodeOpen;
-}
+enum {
+    HANDLER_ADVANCE_NODE_OPEN,
+    HANDLER_ADVANCE_REMOVE_DRAGON,
+    HANDLER_ENTER_APPEAR_KINOKO,
+    HANDLER_ENTER_BLINK_FANFARE_AND_PULSE_SCALE,
+    HANDLER_ADVANCE_APPEAR_KINOKO,
+    HANDLER_ADVANCE_ROAMING_MOVE,
+    HANDLER_ENTER_REMOVE_DRAGON,
+};
 
-inline WorldMapFn WorldMap::GetAdvanceRemoveDragon() {
-    return &WorldMap::AdvanceRemoveDragon;
-}
-
-inline WorldMapFn WorldMap::GetEnterAppearKinoko() {
-    return &WorldMap::EnterAppearKinoko;
-}
-
-inline WorldMapFn WorldMap::GetEnterBlinkFanfareAndPulseScale() {
-    return &WorldMap::EnterBlinkFanfareAndPulseScale;
-}
-
-inline WorldMapFn WorldMap::GetAdvanceAppearKinoko() {
-    return &WorldMap::AdvanceAppearKinoko;
-}
-
-inline WorldMapFn WorldMap::GetAdvanceRoamingMove() {
-    return &WorldMap::AdvanceRoamingMove;
-}
-
-inline WorldMapFn WorldMap::GetEnterRemoveDragon() {
-    return &WorldMap::EnterRemoveDragon;
+inline WorldMapFn WorldMap::HandlerForGroup2(s32 use) {
+    return use == HANDLER_ENTER_REMOVE_DRAGON ? &WorldMap::EnterRemoveDragon
+           : use == HANDLER_ADVANCE_ROAMING_MOVE ? &WorldMap::AdvanceRoamingMove
+           : use == HANDLER_ADVANCE_APPEAR_KINOKO ? &WorldMap::AdvanceAppearKinoko
+           : use == HANDLER_ENTER_BLINK_FANFARE_AND_PULSE_SCALE ? &WorldMap::EnterBlinkFanfareAndPulseScale
+           : use == HANDLER_ENTER_APPEAR_KINOKO ? &WorldMap::EnterAppearKinoko
+           : use == HANDLER_ADVANCE_NODE_OPEN ? &WorldMap::AdvanceNodeOpen
+           : &WorldMap::AdvanceRemoveDragon;
 }
 
 u32 gOnGroundObjectKinds[2] = {0x15, 0x16};
-inline WorldMapFn WorldMap::GetAdvanceInput() {
-    return &WorldMap::AdvanceInput;
-}
+enum {
+    HANDLER_ADVANCE_INPUT,
+    HANDLER_ADVANCE_REMOVE_KINOKO,
+    HANDLER_ADVANCE_REMOVE_ROAMING,
+    HANDLER_ADVANCE_REQUIREMENT_MESSAGE,
+    HANDLER_ENTER_INPUT,
+    HANDLER_ENTER_LEAVE_TIMER,
+    HANDLER_ENTER_TRAVEL_FOR_STATE2,
+    HANDLER_ENTER_TRAVEL_FOR_STATE3,
+    HANDLER_ENTER_SCRIPTED_TRAVEL,
+    HANDLER_ENTER_BUILDING_ENTRY,
+    HANDLER_ENTER_NODE_OPEN,
+    HANDLER_ENTER_ROAMING_MOVE,
+    HANDLER_ADVANCE_BUILDING_ENTRY,
+    HANDLER_ADVANCE_BRIDGE,
+    HANDLER_ENTER_REMOVE_ROAMING,
+    HANDLER_ADVANCE_SCRIPTED_CURSOR,
+    HANDLER_ADVANCE_BLINK_FANFARE_AND_PULSE_SCALE,
+    HANDLER_NOP_ENTER_FOR_STATE13,
+    HANDLER_ADVANCE_SCRIPTED_TRAVEL_TIMER,
+};
 
-inline WorldMapFn WorldMap::GetAdvanceRemoveKinoko() {
-    return &WorldMap::AdvanceRemoveKinoko;
-}
-
-inline WorldMapFn WorldMap::GetAdvanceRemoveRoaming() {
-    return &WorldMap::AdvanceRemoveRoaming;
-}
-
-inline WorldMapFn WorldMap::GetAdvanceRequirementMessage() {
-    return &WorldMap::AdvanceRequirementMessage;
-}
-
-inline WorldMapFn WorldMap::GetEnterInput() {
-    return &WorldMap::EnterInput;
-}
-
-inline WorldMapFn WorldMap::GetEnterLeaveTimer() {
-    return &WorldMap::EnterLeaveTimer;
-}
-
-inline WorldMapFn WorldMap::GetEnterTravelForState2() {
-    return &WorldMap::EnterTravel;
-}
-
-inline WorldMapFn WorldMap::GetEnterTravelForState3() {
-    return &WorldMap::EnterTravel;
-}
-
-inline WorldMapFn WorldMap::GetEnterScriptedTravel() {
-    return &WorldMap::EnterScriptedTravel;
-}
-
-inline WorldMapFn WorldMap::GetEnterBuildingEntry() {
-    return &WorldMap::EnterBuildingEntry;
-}
-
-inline WorldMapFn WorldMap::GetEnterNodeOpen() {
-    return &WorldMap::EnterNodeOpen;
-}
-
-inline WorldMapFn WorldMap::GetEnterRoamingMove() {
-    return &WorldMap::EnterRoamingMove;
-}
-
-inline WorldMapFn WorldMap::GetAdvanceBuildingEntry() {
-    return &WorldMap::AdvanceBuildingEntry;
-}
-
-inline WorldMapFn WorldMap::GetAdvanceBridge() {
-    return &WorldMap::AdvanceBridge;
-}
-
-inline WorldMapFn WorldMap::GetEnterRemoveRoaming() {
-    return &WorldMap::EnterRemoveRoaming;
-}
-
-inline WorldMapFn WorldMap::GetAdvanceScriptedCursor() {
-    return &WorldMap::AdvanceScriptedCursor;
-}
-
-inline WorldMapFn WorldMap::GetAdvanceBlinkFanfareAndPulseScale() {
-    return &WorldMap::AdvanceBlinkFanfareAndPulseScale;
-}
-
-inline WorldMapFn WorldMap::GetNopEnterForState13() {
-    return &WorldMap::NopEnterApproachCursor;
-}
-
-inline WorldMapFn WorldMap::GetAdvanceScriptedTravelTimer() {
-    return &WorldMap::AdvanceScriptedTravelTimer;
+inline WorldMapFn WorldMap::HandlerForGroup3(s32 use) {
+    return use == HANDLER_ADVANCE_SCRIPTED_TRAVEL_TIMER ? &WorldMap::AdvanceScriptedTravelTimer
+           : use == HANDLER_NOP_ENTER_FOR_STATE13 ? &WorldMap::NopEnterApproachCursor
+           : use == HANDLER_ADVANCE_BLINK_FANFARE_AND_PULSE_SCALE ? &WorldMap::AdvanceBlinkFanfareAndPulseScale
+           : use == HANDLER_ADVANCE_SCRIPTED_CURSOR ? &WorldMap::AdvanceScriptedCursor
+           : use == HANDLER_ENTER_REMOVE_ROAMING ? &WorldMap::EnterRemoveRoaming
+           : use == HANDLER_ADVANCE_BRIDGE ? &WorldMap::AdvanceBridge
+           : use == HANDLER_ADVANCE_BUILDING_ENTRY ? &WorldMap::AdvanceBuildingEntry
+           : use == HANDLER_ENTER_ROAMING_MOVE ? &WorldMap::EnterRoamingMove
+           : use == HANDLER_ENTER_NODE_OPEN ? &WorldMap::EnterNodeOpen
+           : use == HANDLER_ENTER_BUILDING_ENTRY ? &WorldMap::EnterBuildingEntry
+           : use == HANDLER_ENTER_SCRIPTED_TRAVEL ? &WorldMap::EnterScriptedTravel
+           : use == HANDLER_ENTER_TRAVEL_FOR_STATE3 ? &WorldMap::EnterTravel
+           : use == HANDLER_ENTER_TRAVEL_FOR_STATE2 ? &WorldMap::EnterTravel
+           : use == HANDLER_ENTER_LEAVE_TIMER ? &WorldMap::EnterLeaveTimer
+           : use == HANDLER_ENTER_INPUT ? &WorldMap::EnterInput
+           : use == HANDLER_ADVANCE_REQUIREMENT_MESSAGE ? &WorldMap::AdvanceRequirementMessage
+           : use == HANDLER_ADVANCE_REMOVE_ROAMING ? &WorldMap::AdvanceRemoveRoaming
+           : use == HANDLER_ADVANCE_INPUT ? &WorldMap::AdvanceInput
+           : &WorldMap::AdvanceRemoveKinoko;
 }
 
 const u8 gBridgeBlockedNodes[8] = {7, 8, 9, 10, 11};
@@ -3516,27 +3454,27 @@ Vector gFixedObjectPositions[2] = {
 };
 
 WorldMapFn gWorldMapStateEnterFuncs[] = {
-    WorldMap::GetEnterInput(),           WorldMap::GetEnterLeaveTimer(),
-    WorldMap::GetEnterTravelForState2(), WorldMap::GetEnterTravelForState3(),
-    WorldMap::GetEnterScriptedTravel(),  WorldMap::GetEnterBuildingEntry(),
-    WorldMap::GetEnterNodeOpen(),        WorldMap::GetEnterRoamingMove(),
-    WorldMap::GetEnterRemoveRoaming(),   WorldMap::GetEnterRevealPaths(),
-    WorldMap::GetEnterRemoveKinoko(),    WorldMap::GetEnterAppearKinoko(),
-    WorldMap::GetNopEnterForState12(),   WorldMap::GetNopEnterForState13(),
-    WorldMap::GetEnterScriptedCursor(),  WorldMap::GetEnterScriptedTravelTimer(),
-    WorldMap::GetEnterRemoveDragon(),    WorldMap::GetEnterRequirementMessage(),
-    WorldMap::GetEnterBridge(),          WorldMap::GetEnterBlinkFanfareAndPulseScale(),
+    WorldMap::HandlerForGroup3(HANDLER_ENTER_INPUT),           WorldMap::HandlerForGroup3(HANDLER_ENTER_LEAVE_TIMER),
+    WorldMap::HandlerForGroup3(HANDLER_ENTER_TRAVEL_FOR_STATE2), WorldMap::HandlerForGroup3(HANDLER_ENTER_TRAVEL_FOR_STATE3),
+    WorldMap::HandlerForGroup3(HANDLER_ENTER_SCRIPTED_TRAVEL),  WorldMap::HandlerForGroup3(HANDLER_ENTER_BUILDING_ENTRY),
+    WorldMap::HandlerForGroup3(HANDLER_ENTER_NODE_OPEN),        WorldMap::HandlerForGroup3(HANDLER_ENTER_ROAMING_MOVE),
+    WorldMap::HandlerForGroup3(HANDLER_ENTER_REMOVE_ROAMING),   WorldMap::HandlerForGroup1(HANDLER_ENTER_REVEAL_PATHS),
+    WorldMap::HandlerForGroup1(HANDLER_ENTER_REMOVE_KINOKO),    WorldMap::HandlerForGroup2(HANDLER_ENTER_APPEAR_KINOKO),
+    WorldMap::HandlerForGroup1(HANDLER_NOP_ENTER_FOR_STATE12),   WorldMap::HandlerForGroup3(HANDLER_NOP_ENTER_FOR_STATE13),
+    WorldMap::HandlerForGroup1(HANDLER_ENTER_SCRIPTED_CURSOR),  WorldMap::HandlerForGroup1(HANDLER_ENTER_SCRIPTED_TRAVEL_TIMER),
+    WorldMap::HandlerForGroup2(HANDLER_ENTER_REMOVE_DRAGON),    WorldMap::HandlerForGroup1(HANDLER_ENTER_REQUIREMENT_MESSAGE),
+    WorldMap::HandlerForGroup1(HANDLER_ENTER_BRIDGE),          WorldMap::HandlerForGroup2(HANDLER_ENTER_BLINK_FANFARE_AND_PULSE_SCALE),
 };
 
 WorldMapFn gWorldMapStateAdvanceFuncs[] = {
-    WorldMap::GetAdvanceInput(),           WorldMap::GetAdvanceLeaveTimer(),
-    WorldMap::GetAdvanceTravelForState2(), WorldMap::GetAdvanceTravelForState3(),
-    WorldMap::GetAdvanceScriptedTravel(),  WorldMap::GetAdvanceBuildingEntry(),
-    WorldMap::GetAdvanceNodeOpen(),        WorldMap::GetAdvanceRoamingMove(),
-    WorldMap::GetAdvanceRemoveRoaming(),   WorldMap::GetAdvanceRevealPaths(),
-    WorldMap::GetAdvanceRemoveKinoko(),    WorldMap::GetAdvanceAppearKinoko(),
-    WorldMap::GetAdvanceScrollView(),      WorldMap::GetAdvanceApproachCursor(),
-    WorldMap::GetAdvanceScriptedCursor(),  WorldMap::GetAdvanceScriptedTravelTimer(),
-    WorldMap::GetAdvanceRemoveDragon(),    WorldMap::GetAdvanceRequirementMessage(),
-    WorldMap::GetAdvanceBridge(),          WorldMap::GetAdvanceBlinkFanfareAndPulseScale(),
+    WorldMap::HandlerForGroup3(HANDLER_ADVANCE_INPUT),           WorldMap::HandlerForGroup1(HANDLER_ADVANCE_LEAVE_TIMER),
+    WorldMap::HandlerForGroup1(HANDLER_ADVANCE_TRAVEL_FOR_STATE2), WorldMap::HandlerForGroup1(HANDLER_ADVANCE_TRAVEL_FOR_STATE3),
+    WorldMap::HandlerForGroup1(HANDLER_ADVANCE_SCRIPTED_TRAVEL),  WorldMap::HandlerForGroup3(HANDLER_ADVANCE_BUILDING_ENTRY),
+    WorldMap::HandlerForGroup2(HANDLER_ADVANCE_NODE_OPEN),        WorldMap::HandlerForGroup2(HANDLER_ADVANCE_ROAMING_MOVE),
+    WorldMap::HandlerForGroup3(HANDLER_ADVANCE_REMOVE_ROAMING),   WorldMap::HandlerForGroup1(HANDLER_ADVANCE_REVEAL_PATHS),
+    WorldMap::HandlerForGroup3(HANDLER_ADVANCE_REMOVE_KINOKO),    WorldMap::HandlerForGroup2(HANDLER_ADVANCE_APPEAR_KINOKO),
+    WorldMap::HandlerForGroup1(HANDLER_ADVANCE_SCROLL_VIEW),      WorldMap::HandlerForGroup1(HANDLER_ADVANCE_APPROACH_CURSOR),
+    WorldMap::HandlerForGroup3(HANDLER_ADVANCE_SCRIPTED_CURSOR),  WorldMap::HandlerForGroup3(HANDLER_ADVANCE_SCRIPTED_TRAVEL_TIMER),
+    WorldMap::HandlerForGroup2(HANDLER_ADVANCE_REMOVE_DRAGON),    WorldMap::HandlerForGroup3(HANDLER_ADVANCE_REQUIREMENT_MESSAGE),
+    WorldMap::HandlerForGroup3(HANDLER_ADVANCE_BRIDGE),          WorldMap::HandlerForGroup3(HANDLER_ADVANCE_BLINK_FANFARE_AND_PULSE_SCALE),
 };

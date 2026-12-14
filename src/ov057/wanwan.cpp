@@ -15,6 +15,28 @@
 #include "code_01ffcedc.h"
 #include "ov057/wanwan.h"
 
+enum {
+    HANDLER_PATROL_FROM_POST_LUNGE_RIGHT,
+    HANDLER_FACE_TARGET_FROM_POST_LUNGE_LEFT,
+    HANDLER_FACE_TARGET_FROM_POST_LUNGE_RIGHT,
+    HANDLER_FACE_TARGET_FROM_PATROL_LEFT,
+    HANDLER_FLY_APART_FROM_POWER_THREE,
+};
+
+enum {
+    HANDLER_PATROL_FROM_INIT,
+    HANDLER_MOVE_AWAY_FROM_ANCHOR_START,
+    HANDLER_PATROL_FROM_POST_LUNGE_LEFT,
+    HANDLER_FACE_TARGET_FROM_PATROL_RIGHT,
+    HANDLER_POST_LUNGE_FROM_LUNGE,
+};
+
+enum {
+    HANDLER_FLY_APART_FROM_ENEMY_CONTACT,
+    HANDLER_FLY_APART_FROM_PLAYER_ATTACK,
+    HANDLER_LUNGE_FROM_FACE_TARGET,
+};
+
 static inline u8 GetNearestHorizontalSignBitForPos(Vector *position, void *object) {
     return GetNearestHorizontalSignBit(object, position);
 }
@@ -28,20 +50,12 @@ static inline void RequestEndUnlessFlyApart(Wanwan *wanwanObject) {
     wanwanObject->RequestEnd();
 }
 
-inline WanwanFn Wanwan::PatrolFromPostLungeRight() {
-    return &Wanwan::AdvancePatrol;
-}
-inline WanwanFn Wanwan::FaceTargetFromPostLungeLeft() {
-    return &Wanwan::AdvanceFaceTarget;
-}
-inline WanwanFn Wanwan::FaceTargetFromPostLungeRight() {
-    return &Wanwan::AdvanceFaceTarget;
-}
-inline WanwanFn Wanwan::FaceTargetFromPatrolLeft() {
-    return &Wanwan::AdvanceFaceTarget;
-}
-inline WanwanFn Wanwan::FlyApartFromPowerThree() {
-    return &Wanwan::AdvanceFlyApart;
+inline WanwanFn Wanwan::HandlerForGroup1(s32 use) {
+    return use == HANDLER_FLY_APART_FROM_POWER_THREE ? &Wanwan::AdvanceFlyApart
+           : use == HANDLER_FACE_TARGET_FROM_PATROL_LEFT ? &Wanwan::AdvanceFaceTarget
+           : use == HANDLER_FACE_TARGET_FROM_POST_LUNGE_RIGHT ? &Wanwan::AdvanceFaceTarget
+           : use == HANDLER_PATROL_FROM_POST_LUNGE_RIGHT ? &Wanwan::AdvancePatrol
+           : &Wanwan::AdvanceFaceTarget;
 }
 inline WanwanChainFn Wanwan::GetHangFunc() {
     return &WanwanChain::AdvanceHang;
@@ -131,7 +145,7 @@ void Wanwan::StartMovingAwayFromAnchor() {
     mTargetVelocity.x = awayVelocityX;
     mTargetVelocity.y = -0x8000;
     mTargetVelocity.z = 0;
-    SetCurrentFunc(MoveAwayFromAnchorStart(), 0);
+    SetCurrentFunc(HandlerForGroup2(HANDLER_MOVE_AWAY_FROM_ANCHOR_START), 0);
 }
 
 void Wanwan::RequestEndUnlessFlying() {
@@ -276,7 +290,7 @@ BOOL Wanwan::AdvancePatrol(s32 argument) {
                             angleWhenMovingLeft = 0x5800;
                         }
                         mAngleToSlotObject = angleWhenMovingLeft;
-                        SetCurrentFunc(FaceTargetFromPatrolLeft(), 0);
+                        SetCurrentFunc(HandlerForGroup1(HANDLER_FACE_TARGET_FROM_PATROL_LEFT), 0);
                     } else {
                         mFacing = FACING_RIGHT;
                         if (mVelocity.x < 0) {
@@ -298,7 +312,7 @@ BOOL Wanwan::AdvancePatrol(s32 argument) {
                             angleWhenMovingRight = 0x2800;
                         }
                         mAngleToSlotObject = angleWhenMovingRight;
-                        SetCurrentFunc(FaceTargetFromPatrolRight(), 0);
+                        SetCurrentFunc(HandlerForGroup2(HANDLER_FACE_TARGET_FROM_PATROL_RIGHT), 0);
                     } else {
                         mFacing = FACING_LEFT;
                         if (mVelocity.x > 0) {
@@ -353,7 +367,7 @@ BOOL Wanwan::AdvanceFaceTarget(s32 argument) {
                 if (mLandingsRemaining != 0) {
                     mVelocity.y = 0xa00;
                 } else {
-                    SetCurrentFunc(LungeFromFaceTarget(), 0);
+                    SetCurrentFunc(HandlerForGroup3(HANDLER_LUNGE_FROM_FACE_TARGET), 0);
                 }
             } else {
                 mVelocity.y = 0xa00;
@@ -415,7 +429,7 @@ BOOL Wanwan::AdvanceLunge(s32 argument) {
         mLungeFrames = mLungeFrames + 1;
         if (mLungeFrames >= 0x80) {
             mLandingsRemaining = 4;
-            SetCurrentFunc(PostLungeFromLunge(), 0);
+            SetCurrentFunc(HandlerForGroup2(HANDLER_POST_LUNGE_FROM_LUNGE), 0);
         }
     }
     return TRUE;
@@ -486,13 +500,13 @@ BOOL Wanwan::AdvancePatrolAfterLunge(s32 argument) {
                         if (angleWhenMovingLeft <= 0x4000) {
                             mFacing = FACING_RIGHT;
                             mHasChosenDirection = 1;
-                            SetCurrentFunc(PatrolFromPostLungeLeft(), 0);
+                            SetCurrentFunc(HandlerForGroup2(HANDLER_PATROL_FROM_POST_LUNGE_LEFT), 0);
                         } else {
                             if (angleWhenMovingLeft < 0x5800) {
                                 angleWhenMovingLeft = 0x5800;
                             }
                             mAngleToSlotObject = angleWhenMovingLeft;
-                            SetCurrentFunc(FaceTargetFromPostLungeLeft(), 0);
+                            SetCurrentFunc(HandlerForGroup1(HANDLER_FACE_TARGET_FROM_POST_LUNGE_LEFT), 0);
                         }
                     } else {
                         mVelocity.y = 0x2000;
@@ -503,13 +517,13 @@ BOOL Wanwan::AdvancePatrolAfterLunge(s32 argument) {
                         if (angleWhenMovingRight >= 0x4000) {
                             mFacing = FACING_LEFT;
                             mHasChosenDirection = 1;
-                            SetCurrentFunc(PatrolFromPostLungeRight(), 0);
+                            SetCurrentFunc(HandlerForGroup1(HANDLER_PATROL_FROM_POST_LUNGE_RIGHT), 0);
                         } else {
                             if (angleWhenMovingRight > 0x2800) {
                                 angleWhenMovingRight = 0x2800;
                             }
                             mAngleToSlotObject = angleWhenMovingRight;
-                            SetCurrentFunc(FaceTargetFromPostLungeRight(), 0);
+                            SetCurrentFunc(HandlerForGroup1(HANDLER_FACE_TARGET_FROM_POST_LUNGE_RIGHT), 0);
                         }
                     } else {
                         mVelocity.y = 0x2000;
@@ -631,7 +645,7 @@ s32 Wanwan::TryInitOnCreate() {
     mLandingsRemaining = 0;
     mHasLandedOnce = 0;
     mHasChosenDirection = 0;
-    SetCurrentFunc(PatrolFromInit(), 0);
+    SetCurrentFunc(HandlerForGroup2(HANDLER_PATROL_FROM_INIT), 0);
     return TRUE;
 }
 
@@ -655,20 +669,12 @@ BOOL Wanwan::AdvanceNormalState() {
     return TRUE;
 }
 
-inline WanwanFn Wanwan::PatrolFromInit() {
-    return &Wanwan::AdvancePatrol;
-}
-inline WanwanFn Wanwan::MoveAwayFromAnchorStart() {
-    return &Wanwan::AdvanceMoveAwayFromAnchor;
-}
-inline WanwanFn Wanwan::PatrolFromPostLungeLeft() {
-    return &Wanwan::AdvancePatrol;
-}
-inline WanwanFn Wanwan::FaceTargetFromPatrolRight() {
-    return &Wanwan::AdvanceFaceTarget;
-}
-inline WanwanFn Wanwan::PostLungeFromLunge() {
-    return &Wanwan::AdvancePatrolAfterLunge;
+inline WanwanFn Wanwan::HandlerForGroup2(s32 use) {
+    return use == HANDLER_POST_LUNGE_FROM_LUNGE ? &Wanwan::AdvancePatrolAfterLunge
+           : use == HANDLER_FACE_TARGET_FROM_PATROL_RIGHT ? &Wanwan::AdvanceFaceTarget
+           : use == HANDLER_PATROL_FROM_POST_LUNGE_LEFT ? &Wanwan::AdvancePatrol
+           : use == HANDLER_PATROL_FROM_INIT ? &Wanwan::AdvancePatrol
+           : &Wanwan::AdvanceMoveAwayFromAnchor;
 }
 
 s32 Wanwan::DrawObject() {
@@ -702,13 +708,13 @@ void Wanwan::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reacti
 void Wanwan::ReactToEnemyContact() {
     ReactiveObject::ReactToEnemyContact();
     mBehaviorState = 0;
-    SetCurrentFunc(FlyApartFromEnemyContact(), 0);
+    SetCurrentFunc(HandlerForGroup3(HANDLER_FLY_APART_FROM_ENEMY_CONTACT), 0);
 }
 
 void Wanwan::ReactToPlayerAttack() {
     ReactiveObject::ReactToPlayerAttack();
     mBehaviorState = 0;
-    SetCurrentFunc(FlyApartFromPlayerAttack(), 0);
+    SetCurrentFunc(HandlerForGroup3(HANDLER_FLY_APART_FROM_PLAYER_ATTACK), 0);
 }
 
 void Wanwan::ReactToBlueShellSlide() {
@@ -720,7 +726,7 @@ void Wanwan::ReactToBlueShellSlide() {
 void Wanwan::ReactToPowerThreeContact() {
     ReactiveObject::ReactToPowerThreeContact();
     mBehaviorState = 0;
-    SetCurrentFunc(FlyApartFromPowerThree(), 0);
+    SetCurrentFunc(HandlerForGroup1(HANDLER_FLY_APART_FROM_POWER_THREE), 0);
 }
 
 ChainLink::~ChainLink() {}
@@ -750,14 +756,10 @@ static inline void RequestEndUnlessAwayOrFlyApart(Wanwan *wanwanObject) {
     RequestEndUnlessFlyApart(wanwanObject);
 }
 
-inline WanwanFn Wanwan::FlyApartFromEnemyContact() {
-    return &Wanwan::AdvanceFlyApart;
-}
-inline WanwanFn Wanwan::FlyApartFromPlayerAttack() {
-    return &Wanwan::AdvanceFlyApart;
-}
-inline WanwanFn Wanwan::LungeFromFaceTarget() {
-    return &Wanwan::AdvanceLunge;
+inline WanwanFn Wanwan::HandlerForGroup3(s32 use) {
+    return use == HANDLER_LUNGE_FROM_FACE_TARGET ? &Wanwan::AdvanceLunge
+           : use == HANDLER_FLY_APART_FROM_ENEMY_CONTACT ? &Wanwan::AdvanceFlyApart
+           : &Wanwan::AdvanceFlyApart;
 }
 inline WanwanChainFn Wanwan::GetStretchToAnchorFunc() {
     return &WanwanChain::AdvanceStretchToAnchor;

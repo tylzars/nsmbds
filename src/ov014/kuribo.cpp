@@ -19,136 +19,76 @@
 #include "code_02044cc8.h"
 #include "ov000/course_scene.h"
 
-inline KuriboFn Kuribo::DefeatWithoutPlayerFromSpinThenDefeat() {
-    return &Kuribo::AdvanceDefeatWithoutPlayer;
-}
+enum {
+    HANDLER_DEFEAT_WITHOUT_PLAYER_FROM_SPIN_THEN_DEFEAT,
+    HANDLER_RECOIL_FROM_RECOIL,
+    HANDLER_HURT_THROW_PLAYER_AWAY_FROM_RESOLVE_BOUNDS_CONTACTS_GROUND_POUND_DIVE,
+    HANDLER_DEFEAT_FINISH_FROM_DEFEAT_FOG,
+    HANDLER_HURT_THROW_PLAYER_AWAY_FROM_RESOLVE_BOUNDS_CONTACTS_POWER_TINY,
+    HANDLER_DEFEAT_FOG_FROM_DEFEAT_WITHOUT_PLAYER,
+    HANDLER_DEFEAT_FOG_FROM_DEFEAT_RELEASE_PLAYER,
+    HANDLER_UNTIL_FLAG_FROM_TRY_INIT_ON_CREATE,
+    HANDLER_MOVE_TO_HOME_FROM_UNTIL_FLAG,
+    HANDLER_GROW_FROM_MOVE_TO_HOME,
+    HANDLER_MOVE_IN_FACING_FROM_CURRENT_FUNC_OR_DEFAULT,
+    HANDLER_MOVE_IN_FACING_FROM_GROW,
+    HANDLER_RECOIL_FROM_START_SQUASH_AND_REPEL_PLAYER_UP,
+    HANDLER_DEFEAT_CARRY_PLAYER_FROM_START_HURT_OR_DEFEAT,
+    HANDLER_FLIP_FACING_AND_ROTATE_FROM_HURT_THROW_PLAYER_AWAY_ANIMATION_END,
+    HANDLER_DEFEAT_WITHOUT_PLAYER_FROM_START_HURT_OR_DEFEAT,
+    HANDLER_DEFEAT_CARRY_PLAYER_FROM_RESOLVE_BOUNDS_CONTACTS,
+    HANDLER_FLIP_FACING_AND_ROTATE_FROM_HURT_THROW_PLAYER_AWAY_RESUME,
+    HANDLER_HURT_CARRY_PLAYER_FROM_RESOLVE_BOUNDS_CONTACTS_POWER_TINY,
+    HANDLER_FLIP_FACING_AND_ROTATE_FROM_MOVE_IN_FACING,
+    HANDLER_HURT_CARRY_PLAYER_FROM_RESOLVE_BOUNDS_CONTACTS_GROUND_POUND_DIVE,
+    HANDLER_FLIP_FACING_AND_ROTATE_FROM_MOVE_IN_FACING_CHECK,
+    HANDLER_HURT_THROW_PLAYER_AWAY_FROM_RESOLVE_BOUNDS_CONTACTS,
+    HANDLER_FLIP_FACING_AND_ROTATE_FROM_RESOLVE_BOUNDS_CONTACTS,
+    HANDLER_MOVE_IN_FACING_FROM_FLIP_FACING_AND_ROTATE_BY_WALL,
+    HANDLER_SPIN_THEN_DEFEAT_FROM_REACT_TO_PLAYER_ATTACK,
+    HANDLER_RECOIL_FROM_REACT_TO_POWER_THREE_CONTACT_CHECK,
+    HANDLER_RECOIL_FROM_REACT_TO_POWER_THREE_CONTACT,
+    HANDLER_DEFEAT_RELEASE_PLAYER_FROM_DEFEAT_CARRY_PLAYER,
+    HANDLER_HURT_THROW_PLAYER_AWAY_FROM_HURT_CARRY_PLAYER,
+    HANDLER_HURT_CARRY_PLAYER_FROM_START_HURT_OR_DEFEAT,
+    HANDLER_FLIP_FACING_AND_ROTATE_FROM_MOVE_IN_FACING_ON_TILE_CONTACT,
+    HANDLER_MOVE_IN_FACING_FROM_FLIP_FACING_AND_ROTATE_BY_CHANCE,
+};
 
-inline KuriboFn Kuribo::RecoilFromRecoil() {
-    return &Kuribo::AdvanceRecoil;
-}
-
-inline KuriboFn Kuribo::HurtThrowPlayerAwayFromResolveBoundsContactsGroundPoundDive() {
-    return &Kuribo::AdvanceHurtThrowPlayerAway;
-}
-
-inline KuriboFn Kuribo::DefeatFinishFromDefeatFog() {
-    return &Kuribo::AdvanceDefeatFinish;
-}
-
-inline KuriboFn Kuribo::HurtThrowPlayerAwayFromResolveBoundsContactsPowerTiny() {
-    return &Kuribo::AdvanceHurtThrowPlayerAway;
-}
-
-inline KuriboFn Kuribo::DefeatFogFromDefeatWithoutPlayer() {
-    return &Kuribo::AdvanceDefeatFog;
-}
-
-inline KuriboFn Kuribo::DefeatFogFromDefeatReleasePlayer() {
-    return &Kuribo::AdvanceDefeatFog;
-}
-
-inline KuriboFn Kuribo::UntilFlagFromTryInitOnCreate() {
-    return &Kuribo::AdvanceUntilFlag;
-}
-
-inline KuriboFn Kuribo::MoveToHomeFromUntilFlag() {
-    return &Kuribo::AdvanceMoveToHome;
-}
-
-inline KuriboFn Kuribo::GrowFromMoveToHome() {
-    return &Kuribo::AdvanceGrow;
-}
-
-inline KuriboFn Kuribo::MoveInFacingFromCurrentFuncOrDefault() {
-    return &Kuribo::AdvanceMoveInFacing;
-}
-
-inline KuriboFn Kuribo::MoveInFacingFromGrow() {
-    return &Kuribo::AdvanceMoveInFacing;
-}
-
-inline KuriboFn Kuribo::RecoilFromStartSquashAndRepelPlayerUp() {
-    return &Kuribo::AdvanceRecoil;
-}
-
-inline KuriboFn Kuribo::DefeatCarryPlayerFromStartHurtOrDefeat() {
-    return &Kuribo::AdvanceDefeatCarryPlayer;
-}
-
-inline KuriboFn Kuribo::FlipFacingAndRotateFromHurtThrowPlayerAwayAnimationEnd() {
-    return &Kuribo::AdvanceFlipFacingAndRotate;
-}
-
-inline KuriboFn Kuribo::DefeatWithoutPlayerFromStartHurtOrDefeat() {
-    return &Kuribo::AdvanceDefeatWithoutPlayer;
-}
-
-inline KuriboFn Kuribo::DefeatCarryPlayerFromResolveBoundsContacts() {
-    return &Kuribo::AdvanceDefeatCarryPlayer;
-}
-
-inline KuriboFn Kuribo::FlipFacingAndRotateFromHurtThrowPlayerAwayResumeFunc() {
-    return &Kuribo::AdvanceFlipFacingAndRotate;
-}
-
-inline KuriboFn Kuribo::HurtCarryPlayerFromResolveBoundsContactsPowerTiny() {
-    return &Kuribo::AdvanceHurtCarryPlayer;
-}
-
-inline KuriboFn Kuribo::FlipFacingAndRotateFromMoveInFacing() {
-    return &Kuribo::AdvanceFlipFacingAndRotate;
-}
-
-inline KuriboFn Kuribo::HurtCarryPlayerFromResolveBoundsContactsGroundPoundDive() {
-    return &Kuribo::AdvanceHurtCarryPlayer;
-}
-
-inline KuriboFn Kuribo::FlipFacingAndRotateFromMoveInFacingCheck() {
-    return &Kuribo::AdvanceFlipFacingAndRotate;
-}
-
-inline KuriboFn Kuribo::HurtThrowPlayerAwayFromResolveBoundsContacts() {
-    return &Kuribo::AdvanceHurtThrowPlayerAway;
-}
-
-inline KuriboFn Kuribo::FlipFacingAndRotateFromResolveBoundsContacts() {
-    return &Kuribo::AdvanceFlipFacingAndRotate;
-}
-
-inline KuriboFn Kuribo::MoveInFacingFromFlipFacingAndRotateByWall() {
-    return &Kuribo::AdvanceMoveInFacing;
-}
-
-inline KuriboFn Kuribo::SpinThenDefeatFromReactToPlayerAttack() {
-    return &Kuribo::AdvanceSpinThenDefeat;
-}
-
-inline KuriboFn Kuribo::RecoilFromReactToPowerThreeContactCheck() {
-    return &Kuribo::AdvanceRecoil;
-}
-
-inline KuriboFn Kuribo::RecoilFromReactToPowerThreeContact() {
-    return &Kuribo::AdvanceRecoil;
-}
-
-inline KuriboFn Kuribo::DefeatReleasePlayerFromDefeatCarryPlayer() {
-    return &Kuribo::AdvanceDefeatReleasePlayer;
-}
-
-inline KuriboFn Kuribo::HurtThrowPlayerAwayFromHurtCarryPlayer() {
-    return &Kuribo::AdvanceHurtThrowPlayerAway;
-}
-
-inline KuriboFn Kuribo::HurtCarryPlayerFromStartHurtOrDefeat() {
-    return &Kuribo::AdvanceHurtCarryPlayer;
-}
-
-inline KuriboFn Kuribo::FlipFacingAndRotateFromMoveInFacingOnTileContact() {
-    return &Kuribo::AdvanceFlipFacingAndRotate;
-}
-
-inline KuriboFn Kuribo::MoveInFacingFromFlipFacingAndRotateByChance() {
-    return &Kuribo::AdvanceMoveInFacing;
+inline KuriboFn Kuribo::HandlerFor(s32 use) {
+    return use == HANDLER_MOVE_IN_FACING_FROM_FLIP_FACING_AND_ROTATE_BY_CHANCE ? &Kuribo::AdvanceMoveInFacing
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_FROM_MOVE_IN_FACING_ON_TILE_CONTACT ? &Kuribo::AdvanceFlipFacingAndRotate
+           : use == HANDLER_HURT_CARRY_PLAYER_FROM_START_HURT_OR_DEFEAT ? &Kuribo::AdvanceHurtCarryPlayer
+           : use == HANDLER_HURT_THROW_PLAYER_AWAY_FROM_HURT_CARRY_PLAYER ? &Kuribo::AdvanceHurtThrowPlayerAway
+           : use == HANDLER_DEFEAT_RELEASE_PLAYER_FROM_DEFEAT_CARRY_PLAYER ? &Kuribo::AdvanceDefeatReleasePlayer
+           : use == HANDLER_RECOIL_FROM_REACT_TO_POWER_THREE_CONTACT ? &Kuribo::AdvanceRecoil
+           : use == HANDLER_RECOIL_FROM_REACT_TO_POWER_THREE_CONTACT_CHECK ? &Kuribo::AdvanceRecoil
+           : use == HANDLER_SPIN_THEN_DEFEAT_FROM_REACT_TO_PLAYER_ATTACK ? &Kuribo::AdvanceSpinThenDefeat
+           : use == HANDLER_MOVE_IN_FACING_FROM_FLIP_FACING_AND_ROTATE_BY_WALL ? &Kuribo::AdvanceMoveInFacing
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_FROM_RESOLVE_BOUNDS_CONTACTS ? &Kuribo::AdvanceFlipFacingAndRotate
+           : use == HANDLER_HURT_THROW_PLAYER_AWAY_FROM_RESOLVE_BOUNDS_CONTACTS ? &Kuribo::AdvanceHurtThrowPlayerAway
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_FROM_MOVE_IN_FACING_CHECK ? &Kuribo::AdvanceFlipFacingAndRotate
+           : use == HANDLER_HURT_CARRY_PLAYER_FROM_RESOLVE_BOUNDS_CONTACTS_GROUND_POUND_DIVE ? &Kuribo::AdvanceHurtCarryPlayer
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_FROM_MOVE_IN_FACING ? &Kuribo::AdvanceFlipFacingAndRotate
+           : use == HANDLER_HURT_CARRY_PLAYER_FROM_RESOLVE_BOUNDS_CONTACTS_POWER_TINY ? &Kuribo::AdvanceHurtCarryPlayer
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_FROM_HURT_THROW_PLAYER_AWAY_RESUME ? &Kuribo::AdvanceFlipFacingAndRotate
+           : use == HANDLER_DEFEAT_CARRY_PLAYER_FROM_RESOLVE_BOUNDS_CONTACTS ? &Kuribo::AdvanceDefeatCarryPlayer
+           : use == HANDLER_DEFEAT_WITHOUT_PLAYER_FROM_START_HURT_OR_DEFEAT ? &Kuribo::AdvanceDefeatWithoutPlayer
+           : use == HANDLER_FLIP_FACING_AND_ROTATE_FROM_HURT_THROW_PLAYER_AWAY_ANIMATION_END ? &Kuribo::AdvanceFlipFacingAndRotate
+           : use == HANDLER_DEFEAT_CARRY_PLAYER_FROM_START_HURT_OR_DEFEAT ? &Kuribo::AdvanceDefeatCarryPlayer
+           : use == HANDLER_RECOIL_FROM_START_SQUASH_AND_REPEL_PLAYER_UP ? &Kuribo::AdvanceRecoil
+           : use == HANDLER_MOVE_IN_FACING_FROM_GROW ? &Kuribo::AdvanceMoveInFacing
+           : use == HANDLER_MOVE_IN_FACING_FROM_CURRENT_FUNC_OR_DEFAULT ? &Kuribo::AdvanceMoveInFacing
+           : use == HANDLER_GROW_FROM_MOVE_TO_HOME ? &Kuribo::AdvanceGrow
+           : use == HANDLER_MOVE_TO_HOME_FROM_UNTIL_FLAG ? &Kuribo::AdvanceMoveToHome
+           : use == HANDLER_UNTIL_FLAG_FROM_TRY_INIT_ON_CREATE ? &Kuribo::AdvanceUntilFlag
+           : use == HANDLER_DEFEAT_FOG_FROM_DEFEAT_RELEASE_PLAYER ? &Kuribo::AdvanceDefeatFog
+           : use == HANDLER_DEFEAT_FOG_FROM_DEFEAT_WITHOUT_PLAYER ? &Kuribo::AdvanceDefeatFog
+           : use == HANDLER_HURT_THROW_PLAYER_AWAY_FROM_RESOLVE_BOUNDS_CONTACTS_POWER_TINY ? &Kuribo::AdvanceHurtThrowPlayerAway
+           : use == HANDLER_DEFEAT_FINISH_FROM_DEFEAT_FOG ? &Kuribo::AdvanceDefeatFinish
+           : use == HANDLER_HURT_THROW_PLAYER_AWAY_FROM_RESOLVE_BOUNDS_CONTACTS_GROUND_POUND_DIVE ? &Kuribo::AdvanceHurtThrowPlayerAway
+           : use == HANDLER_DEFEAT_WITHOUT_PLAYER_FROM_SPIN_THEN_DEFEAT ? &Kuribo::AdvanceDefeatWithoutPlayer
+           : &Kuribo::AdvanceRecoil;
 }
 
 static inline BOOL IsCurrentFuncEqualForBoundsContacts(KuriboFn *funcPtr, KuriboFn *otherFuncPtr) {
@@ -205,7 +145,7 @@ BOOL Kuribo::SetCurrentFunc(KuriboFn newFunc, s32 funcArgument) {
 
 void Kuribo::AdvanceCurrentFuncOrDefault(s32 funcArgument) {
     if (mCurrentFunc == NULL) {
-        SetCurrentFunc(MoveInFacingFromCurrentFuncOrDefault(), 0);
+        SetCurrentFunc(HandlerFor(HANDLER_MOVE_IN_FACING_FROM_CURRENT_FUNC_OR_DEFAULT), 0);
     }
     (this->*mCurrentFunc)(funcArgument);
 }
@@ -253,7 +193,7 @@ void Kuribo::PlaceAndAddRightBounds() {
 
 void Kuribo::StartSquashAndRepelPlayerUp(SlotPlayer *player, BOOL isSmallJump) {
     if (mSquashTimer < 0x12) {
-        KuriboFn recoilFunc = RecoilFromStartSquashAndRepelPlayerUp();
+        KuriboFn recoilFunc = HandlerFor(HANDLER_RECOIL_FROM_START_SQUASH_AND_REPEL_PLAYER_UP);
         if (!IsCurrentFuncEqualForSquash(&mCurrentFunc, &recoilFunc)) {
             mSquashTimer = 0x20;
             mSquashFrames = 0;
@@ -280,17 +220,17 @@ BOOL Kuribo::StartHurtOrDefeat(s32 defeatOnly) {
             mHaltPlayer = 0;
             DisableContacts();
             mDefeatWithoutPlayer = 0;
-            SetCurrentFunc(DefeatCarryPlayerFromStartHurtOrDefeat(), 0);
+            SetCurrentFunc(HandlerFor(HANDLER_DEFEAT_CARRY_PLAYER_FROM_START_HURT_OR_DEFEAT), 0);
             AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x48000, mOwnerSlot);
             defeated = 1;
         } else {
-            SetCurrentFunc(HurtCarryPlayerFromStartHurtOrDefeat(), 0);
+            SetCurrentFunc(HandlerFor(HANDLER_HURT_CARRY_PLAYER_FROM_START_HURT_OR_DEFEAT), 0);
         }
     } else if (mDamage >= 0x10e) {
         mHaltPlayer = 0;
         DisableContacts();
         mDefeatWithoutPlayer = 1;
-        SetCurrentFunc(DefeatWithoutPlayerFromStartHurtOrDefeat(), 0);
+        SetCurrentFunc(HandlerFor(HANDLER_DEFEAT_WITHOUT_PLAYER_FROM_START_HURT_OR_DEFEAT), 0);
         AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x48000, mOwnerSlot);
         defeated = 1;
     }
@@ -352,7 +292,7 @@ void Kuribo::ResolveBoundsContacts() {
                 mHaltPlayer = 1;
                 mDefeatWithoutPlayer = 0;
                 StartFlash();
-                SetCurrentFunc(DefeatCarryPlayerFromResolveBoundsContacts(), 0);
+                SetCurrentFunc(HandlerFor(HANDLER_DEFEAT_CARRY_PLAYER_FROM_RESOLVE_BOUNDS_CONTACTS), 0);
                 mStomperSlot = groupOneRider->mOwnerSlot;
                 AddGaugeValueClamped((s8) mStomperSlot, 10);
                 StartSoundId(SE_EMY_BK_FUMARE_BY_HUGE, &mPos);
@@ -381,9 +321,9 @@ void Kuribo::ResolveBoundsContacts() {
             }
             return;
         } else if (groupOneRider->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
-            KuriboFn throwFunc = HurtThrowPlayerAwayFromResolveBoundsContactsPowerTiny();
+            KuriboFn throwFunc = HandlerFor(HANDLER_HURT_THROW_PLAYER_AWAY_FROM_RESOLVE_BOUNDS_CONTACTS_POWER_TINY);
             if (!IsCurrentFuncEqualForBoundsContacts(&mCurrentFunc, &throwFunc)) {
-                KuriboFn carryFunc = HurtCarryPlayerFromResolveBoundsContactsPowerTiny();
+                KuriboFn carryFunc = HandlerFor(HANDLER_HURT_CARRY_PLAYER_FROM_RESOLVE_BOUNDS_CONTACTS_POWER_TINY);
                 if (!IsCurrentFuncEqualForBoundsContacts(&mCurrentFunc, &carryFunc)) {
                     if ((groupOneRider->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                         Vector *pos = &groupOneRider->mPos;
@@ -404,9 +344,9 @@ void Kuribo::ResolveBoundsContacts() {
                 }
             }
         } else if ((groupOneRider->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
-            KuriboFn groundPoundThrowFunc = HurtThrowPlayerAwayFromResolveBoundsContactsGroundPoundDive();
+            KuriboFn groundPoundThrowFunc = HandlerFor(HANDLER_HURT_THROW_PLAYER_AWAY_FROM_RESOLVE_BOUNDS_CONTACTS_GROUND_POUND_DIVE);
             if (!IsCurrentFuncEqualForBoundsContacts(&mCurrentFunc, &groundPoundThrowFunc)) {
-                KuriboFn groundPoundCarryFunc = HurtCarryPlayerFromResolveBoundsContactsGroundPoundDive();
+                KuriboFn groundPoundCarryFunc = HandlerFor(HANDLER_HURT_CARRY_PLAYER_FROM_RESOLVE_BOUNDS_CONTACTS_GROUND_POUND_DIVE);
                 if (!IsCurrentFuncEqualForBoundsContacts(&mCurrentFunc, &groundPoundCarryFunc)) {
                     Vector *pos = &groupOneRider->mPos;
                     riderPosition.x = pos->x;
@@ -415,7 +355,7 @@ void Kuribo::ResolveBoundsContacts() {
                     StartFlash();
                     mStomperPosY = riderPosition.y;
                     mStomperSlot = groupOneRider->mOwnerSlot;
-                    mResumeFunc = FlipFacingAndRotateFromResolveBoundsContacts();
+                    mResumeFunc = HandlerFor(HANDLER_FLIP_FACING_AND_ROTATE_FROM_RESOLVE_BOUNDS_CONTACTS);
                     groupOneRider->TryStartBlockedWithAnimation(1);
                     StartSoundId(SE_EMY_BIG_KURIBO_DAMAGE, &mPos);
                     mDamage += 0x5a;
@@ -427,7 +367,7 @@ void Kuribo::ResolveBoundsContacts() {
                 }
             }
         } else {
-            KuriboFn hurtThrowFunc = HurtThrowPlayerAwayFromResolveBoundsContacts();
+            KuriboFn hurtThrowFunc = HandlerFor(HANDLER_HURT_THROW_PLAYER_AWAY_FROM_RESOLVE_BOUNDS_CONTACTS);
             if (IsCurrentFuncEqualForBoundsContacts(&mCurrentFunc, &hurtThrowFunc)) {
                 if (groupOneRider->mVelocity.y < 0) {
                     groupOneRider->TryJumpWithSpeed(0x4000, 0, 1, 1, 0);
@@ -566,7 +506,7 @@ void Kuribo::ReactToProjectile() {
 
 void Kuribo::ReactToPlayerAttack() {
     DisableContacts();
-    SetCurrentFunc(SpinThenDefeatFromReactToPlayerAttack(), 0);
+    SetCurrentFunc(HandlerFor(HANDLER_SPIN_THEN_DEFEAT_FROM_REACT_TO_PLAYER_ATTACK), 0);
     StartSoundId(SE_EMY_DOWN_BY_PUNCH, &mPos);
 }
 
@@ -593,13 +533,13 @@ void Kuribo::ReactToPowerThreeContact() {
         ((SlotPlayer *) ownerSlotObject)->KnockBackOrNudgeLight(&knockBackVector);
         mKnockBackTimer = 0x10;
     }
-    KuriboFn recoilFunc = RecoilFromReactToPowerThreeContactCheck();
+    KuriboFn recoilFunc = HandlerFor(HANDLER_RECOIL_FROM_REACT_TO_POWER_THREE_CONTACT_CHECK);
     if (!IsCurrentFuncEqualForPowerThree(&mCurrentFunc, &recoilFunc)) {
         mRecoilTimer = 0x20;
         mVelocity.x = gKuriboRecoilVelocityX[nearestHorizontalSignBit ^ 1];
         mTargetVelocity.x = 0;
         mResumeFunc = mCurrentFunc;
-        SetCurrentFunc(RecoilFromReactToPowerThreeContact(), 0);
+        SetCurrentFunc(HandlerFor(HANDLER_RECOIL_FROM_REACT_TO_POWER_THREE_CONTACT), 0);
     }
 }
 
@@ -840,7 +780,7 @@ BOOL Kuribo::AdvanceUntilFlag(s32 funcArgument) {
         AdvancePositionByAngle();
         RefreshTileContactsClearVelocityY();
         if ((gFlags & ((u64) 1 << (mFirstFlagHandle - 1))) != 0) {
-            SetCurrentFunc(MoveToHomeFromUntilFlag(), 0);
+            SetCurrentFunc(HandlerFor(HANDLER_MOVE_TO_HOME_FROM_UNTIL_FLAG), 0);
             mUnk_760 |= 0x80000001;
             gViewScrollMode = 3;
         }
@@ -877,7 +817,7 @@ BOOL Kuribo::AdvanceMoveToHome(s32 funcArgument) {
                 mGrowStartTimer--;
             }
             if (mGrowStartTimer == 0) {
-                SetCurrentFunc(GrowFromMoveToHome(), 0);
+                SetCurrentFunc(HandlerFor(HANDLER_GROW_FROM_MOVE_TO_HOME), 0);
             }
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -919,7 +859,7 @@ BOOL Kuribo::AdvanceGrow(s32 funcArgument) {
             mDrawOffsetY = 0x6000;
             mDrawOffset.mY = mDrawOffsetY;
             ClearShakesWrapper();
-            SetCurrentFunc(MoveInFacingFromGrow(), 0);
+            SetCurrentFunc(HandlerFor(HANDLER_MOVE_IN_FACING_FROM_GROW), 0);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
     }
@@ -979,7 +919,7 @@ BOOL Kuribo::AdvanceMoveInFacing(s32 funcArgument) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if ((RefreshTileContactsClearVelocityY() & 4) != 0) {
-            SetCurrentFunc(FlipFacingAndRotateFromMoveInFacingOnTileContact(), 0);
+            SetCurrentFunc(HandlerFor(HANDLER_FLIP_FACING_AND_ROTATE_FROM_MOVE_IN_FACING_ON_TILE_CONTACT), 0);
             mFlipByChance = 0;
             mFlipTimer += 0x20;
         }
@@ -998,9 +938,9 @@ BOOL Kuribo::AdvanceMoveInFacing(s32 funcArgument) {
                 shouldFlip = 0;
             }
             if (shouldFlip) {
-                KuriboFn flipFunc = FlipFacingAndRotateFromMoveInFacingCheck();
+                KuriboFn flipFunc = HandlerFor(HANDLER_FLIP_FACING_AND_ROTATE_FROM_MOVE_IN_FACING_CHECK);
                 if (!IsCurrentFuncEqualForFlip(&mCurrentFunc, &flipFunc)) {
-                    SetCurrentFunc(FlipFacingAndRotateFromMoveInFacing(), 0);
+                    SetCurrentFunc(HandlerFor(HANDLER_FLIP_FACING_AND_ROTATE_FROM_MOVE_IN_FACING), 0);
                     mFlipByChance = 1;
                 }
             }
@@ -1046,11 +986,11 @@ BOOL Kuribo::AdvanceFlipFacingAndRotate(s32 funcArgument) {
             if (mFlipHoldTimer == 0) {
                 if (mFlipByChance != 0) {
                     if (AdvanceRotationToLimit(gFacingAngleY, gKuriboFlipRotationStepsByChance) != 0) {
-                        SetCurrentFunc(MoveInFacingFromFlipFacingAndRotateByChance(), 0);
+                        SetCurrentFunc(HandlerFor(HANDLER_MOVE_IN_FACING_FROM_FLIP_FACING_AND_ROTATE_BY_CHANCE), 0);
                     }
                 } else {
                     if (AdvanceRotationToLimit(gFacingAngleY, gKuriboFlipRotationStepsByWall) != 0) {
-                        SetCurrentFunc(MoveInFacingFromFlipFacingAndRotateByWall(), 0);
+                        SetCurrentFunc(HandlerFor(HANDLER_MOVE_IN_FACING_FROM_FLIP_FACING_AND_ROTATE_BY_WALL), 0);
                     }
                 }
                 StartFootstepImpactAtFrame();
@@ -1074,7 +1014,7 @@ BOOL Kuribo::AdvanceRecoil(s32 funcArgument) {
         AdvancePositionByAngle();
         RefreshTileContactsClearVelocityY();
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
-            KuriboFn recoilFunc = RecoilFromRecoil();
+            KuriboFn recoilFunc = HandlerFor(HANDLER_RECOIL_FROM_RECOIL);
             if (IsCurrentFuncEqualForRecoil(&mCurrentFunc, &recoilFunc)) {
                 SetCurrentFunc(mResumeFunc, 0);
             }
@@ -1120,7 +1060,7 @@ BOOL Kuribo::AdvanceHurtCarryPlayer(s32 funcArgument) {
         slotPlayer->mPos.y = anchorY;
         slotPlayer->mPos.z = z;
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0 && mFirstTimer == 0) {
-            SetCurrentFunc(HurtThrowPlayerAwayFromHurtCarryPlayer(), 0);
+            SetCurrentFunc(HandlerFor(HANDLER_HURT_THROW_PLAYER_AWAY_FROM_HURT_CARRY_PLAYER), 0);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
         mKuriboNsbtp.AdvanceAnimationFrame();
@@ -1161,7 +1101,7 @@ BOOL Kuribo::AdvanceHurtThrowPlayerAway(s32 funcArgument) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mModel.StartAnimation(2, 0x40000000, 0x800, 0);
         mKuriboNsbtp.StartAnimation(4, 0x40000000, 0x800, 0);
-        mResumeFunc = FlipFacingAndRotateFromHurtThrowPlayerAwayResumeFunc();
+        mResumeFunc = HandlerFor(HANDLER_FLIP_FACING_AND_ROTATE_FROM_HURT_THROW_PLAYER_AWAY_RESUME);
     } else if (step == -1) {
         GetObjectBySlot(mThrownPlayerSlot)->mUnk_778 &= ~PLAYER_FLAG_FAST_RISE;
     } else {
@@ -1169,7 +1109,7 @@ BOOL Kuribo::AdvanceHurtThrowPlayerAway(s32 funcArgument) {
         AdvancePositionByAngle();
         RefreshTileContactsClearVelocityY();
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
-            SetCurrentFunc(FlipFacingAndRotateFromHurtThrowPlayerAwayAnimationEnd(), 0);
+            SetCurrentFunc(HandlerFor(HANDLER_FLIP_FACING_AND_ROTATE_FROM_HURT_THROW_PLAYER_AWAY_ANIMATION_END), 0);
             mFlipByChance = 0;
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -1209,7 +1149,7 @@ BOOL Kuribo::AdvanceSpinThenDefeat(s32 funcArgument) {
                 mSpinSlowdownPerCall = 0x100;
                 if (mRotation.mAngleY < 0x400 && mRotation.mAngleY > -0x400) {
                     mRotation.mAngleY = 0;
-                    SetCurrentFunc(DefeatWithoutPlayerFromSpinThenDefeat(), 0);
+                    SetCurrentFunc(HandlerFor(HANDLER_DEFEAT_WITHOUT_PLAYER_FROM_SPIN_THEN_DEFEAT), 0);
                 }
             }
         }
@@ -1233,7 +1173,7 @@ BOOL Kuribo::AdvanceDefeatWithoutPlayer(s32 funcArgument) {
         RefreshTileContactsClearVelocityY();
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
             StartSoundId(SE_EMY_BATTAN_FALLDOWN, &mPos);
-            SetCurrentFunc(DefeatFogFromDefeatWithoutPlayer(), 0);
+            SetCurrentFunc(HandlerFor(HANDLER_DEFEAT_FOG_FROM_DEFEAT_WITHOUT_PLAYER), 0);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
         mKuriboNsbtp.AdvanceAnimationFrame();
@@ -1278,7 +1218,7 @@ BOOL Kuribo::AdvanceDefeatCarryPlayer(s32 funcArgument) {
             }
         }
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
-            SetCurrentFunc(DefeatReleasePlayerFromDefeatCarryPlayer(), 0);
+            SetCurrentFunc(HandlerFor(HANDLER_DEFEAT_RELEASE_PLAYER_FROM_DEFEAT_CARRY_PLAYER), 0);
             StartShakeOnMatchingSlots(4, mContainingRectId);
             mHaltPlayer = 0;
         }
@@ -1314,7 +1254,7 @@ BOOL Kuribo::AdvanceDefeatReleasePlayer(s32 funcArgument) {
         }
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
             StartSoundId(SE_EMY_BATTAN_FALLDOWN, &mPos);
-            SetCurrentFunc(DefeatFogFromDefeatReleasePlayer(), 0);
+            SetCurrentFunc(HandlerFor(HANDLER_DEFEAT_FOG_FROM_DEFEAT_RELEASE_PLAYER), 0);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
         mKuriboNsbtp.AdvanceAnimationFrame();
@@ -1358,7 +1298,7 @@ BOOL Kuribo::AdvanceDefeatFog(s32 funcArgument) {
             mScale.z = mScale.x;
             if (mScale.x == 0) {
                 StartSoundId(SE_EMY_BIG_KURIBO_SMOKE, &mPos);
-                SetCurrentFunc(DefeatFinishFromDefeatFog(), 0);
+                SetCurrentFunc(HandlerFor(HANDLER_DEFEAT_FINISH_FROM_DEFEAT_FOG), 0);
             }
         }
     }
@@ -1457,7 +1397,7 @@ s32 Kuribo::TryInitOnCreate() {
     mViewBoundsSize.mX = 0x100;
     mViewBoundsSize.mY = 0x100;
     mPendingReactions = 1;
-    SetCurrentFunc(UntilFlagFromTryInitOnCreate(), 0);
+    SetCurrentFunc(HandlerFor(HANDLER_UNTIL_FLAG_FROM_TRY_INIT_ON_CREATE), 0);
     return 1;
 }
 

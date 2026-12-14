@@ -98,11 +98,8 @@ public:
     s32 RunDrawPass();
     s32 RunCreatePass();
     void RunCreateOrQueue();
-    static ProcessS32NoArgFn TryInitOnCreateFunc();
-    static ProcessS32NoArgFn TryPassCreateGateFunc();
     static ProcessVoidS32ArgFn ProcessCreateResultFunc();
-    static ProcessS32NoArgFn ReleaseFunc();
-    static ProcessS32NoArgFn TryPassDeleteGateFunc();
+    static ProcessS32NoArgFn HandlerFor(s32 use);
     static ProcessVoidS32ArgFn ProcessDeleteResultFunc();
     Process *GetParent();
     void RequestEnd();

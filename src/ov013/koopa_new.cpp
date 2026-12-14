@@ -121,16 +121,16 @@ ProcessKindRecord gSecondKindRecord = {{CreateKoopaNewSecondKind, 0x84, 0x96}, L
 ProcessKindRecord gThirdKindRecord = {{CreateKoopaNewThirdKind, 0x85, 0x97}, LoadThirdKindFiles};
 const s16 *gAttackTimersByKind[3] = {gAttackTimersFirstKind, gAttackTimersSecondKind, gAttackTimersThirdKind};
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceIntroLandingFirstKindFunc() {
-    return &KoopaNew::AdvanceIntroLandingFirstKind;
-}
+enum {
+    HANDLER_ADVANCE_INTRO_LANDING_FIRST_KIND,
+    HANDLER_ADVANCE_INTRO_MOVE_IN_SECOND_KIND,
+    HANDLER_ADVANCE_THROWS_IN_ADVANCE_INTRO_MOVE_IN_SECOND_KIND,
+};
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceIntroMoveInSecondKindFunc() {
-    return &KoopaNew::AdvanceIntroMoveInSecondKind;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceThrowsInAdvanceIntroMoveInSecondKindFunc() {
-    return &KoopaNew::AdvanceThrows;
+inline KoopaNewCurrentFn KoopaNew::HandlerForGroup1(s32 use) {
+    return use == HANDLER_ADVANCE_THROWS_IN_ADVANCE_INTRO_MOVE_IN_SECOND_KIND ? &KoopaNew::AdvanceThrows
+           : use == HANDLER_ADVANCE_INTRO_LANDING_FIRST_KIND ? &KoopaNew::AdvanceIntroLandingFirstKind
+           : &KoopaNew::AdvanceIntroMoveInSecondKind;
 }
 
 inline void KoopaNew::GetSetThirdBodyBoxSmallFirstKindFunc(KoopaNewVoidNoArgFn *out) {
@@ -153,52 +153,50 @@ inline KoopaNewVoidNoArgFn KoopaNew::GetAdvanceAttackAndJumpTimersInAdvanceBarra
     return &KoopaNew::AdvanceAttackAndJumpTimers;
 }
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceRotateAndAccelerateInAdvanceMoveToEdgeFunc() {
-    return &KoopaNew::AdvanceRotateAndAccelerate;
-}
+enum {
+    HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_MOVE_TO_EDGE,
+    HANDLER_ADVANCE_PAUSE_AT_EDGE_IN_ADVANCE_MOVE_TO_EDGE,
+    HANDLER_ADVANCE_THROWS_IN_ADVANCE_MOVE_TO_EDGE,
+};
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvancePauseAtEdgeInAdvanceMoveToEdgeFunc() {
-    return &KoopaNew::AdvancePauseAtEdge;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceThrowsInAdvanceMoveToEdgeFunc() {
-    return &KoopaNew::AdvanceThrows;
+inline KoopaNewCurrentFn KoopaNew::HandlerForGroup2(s32 use) {
+    return use == HANDLER_ADVANCE_THROWS_IN_ADVANCE_MOVE_TO_EDGE ? &KoopaNew::AdvanceThrows
+           : use == HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_MOVE_TO_EDGE ? &KoopaNew::AdvanceRotateAndAccelerate
+           : &KoopaNew::AdvancePauseAtEdge;
 }
 
 inline KoopaNewVoidNoArgFn KoopaNew::GetDrawFirstKindFunc() {
     return &KoopaNew::DrawFirstKind;
 }
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceJumpInStartDefeatFromContactFunc() {
-    return &KoopaNew::AdvanceJump;
-}
+enum {
+    HANDLER_ADVANCE_JUMP_IN_START_DEFEAT_FROM_CONTACT,
+    HANDLER_ADVANCE_ROTATE_THEN_MOVE_TO_EDGE_IN_ADVANCE_RECOIL_AFTER_DAMAGE,
+};
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceRotateThenMoveToEdgeInAdvanceRecoilAfterDamageFunc() {
-    return &KoopaNew::AdvanceRotateThenMoveToEdge;
+inline KoopaNewCurrentFn KoopaNew::HandlerForGroup3(s32 use) {
+    return use == HANDLER_ADVANCE_JUMP_IN_START_DEFEAT_FROM_CONTACT ? &KoopaNew::AdvanceJump
+           : &KoopaNew::AdvanceRotateThenMoveToEdge;
 }
 
 inline KoopaNewVoidNoArgFn KoopaNew::GetDrawPiecesInAdvanceBreakIntoPiecesFunc() {
     return &KoopaNew::DrawPieces;
 }
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceRotateAndAccelerateInAdvanceJumpFunc() {
-    return &KoopaNew::AdvanceRotateAndAccelerate;
-}
+enum {
+    HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_JUMP,
+    HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_LANDING,
+    HANDLER_TRY_START_ACTION_SECOND_KIND,
+    HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_CREATE_OBJECT_NEAR_HEAD,
+    HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_OBJECT_THEN_IMPACT,
+};
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceRotateAndAccelerateInAdvanceLandingFunc() {
-    return &KoopaNew::AdvanceRotateAndAccelerate;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetTryStartActionSecondKindFunc() {
-    return &KoopaNew::TryStartActionSecondKind;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceRotateAndAccelerateInAdvanceCreateObjectNearHeadFunc() {
-    return &KoopaNew::AdvanceRotateAndAccelerate;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceRotateAndAccelerateInAdvanceObjectThenImpactFunc() {
-    return &KoopaNew::AdvanceRotateAndAccelerate;
+inline KoopaNewCurrentFn KoopaNew::HandlerForGroup4(s32 use) {
+    return use == HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_OBJECT_THEN_IMPACT ? &KoopaNew::AdvanceRotateAndAccelerate
+           : use == HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_CREATE_OBJECT_NEAR_HEAD ? &KoopaNew::AdvanceRotateAndAccelerate
+           : use == HANDLER_TRY_START_ACTION_SECOND_KIND ? &KoopaNew::TryStartActionSecondKind
+           : use == HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_JUMP ? &KoopaNew::AdvanceRotateAndAccelerate
+           : &KoopaNew::AdvanceRotateAndAccelerate;
 }
 
 inline KoopaNewVoidNoArgFn KoopaNew::GetDrawPiecesInAdvanceDefeatedIntoPiecesFunc() {
@@ -213,24 +211,20 @@ static inline KoopaNewCurrentFn GetAdvanceUntilFlagFuncPtr() {
     return &KoopaNew::AdvanceUntilFlag;
 }
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceRotateAndAccelerateInAdvanceRotateThenMoveToEdgeFunc() {
-    return &KoopaNew::AdvanceRotateAndAccelerate;
-}
+enum {
+    HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_ROTATE_THEN_MOVE_TO_EDGE,
+    HANDLER_ADVANCE_MOVE_TO_EDGE_IN_ADVANCE_ROTATE_THEN_MOVE_TO_EDGE,
+    HANDLER_ADVANCE_DEFEAT_ON_FLAG,
+    HANDLER_ADVANCE_REDUCE_SPEED_TO_STOP,
+    HANDLER_ADVANCE_ROTATE_THEN_MOVE_TO_EDGE_IN_ADVANCE_REDUCE_SPEED_TO_STOP,
+};
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceMoveToEdgeInAdvanceRotateThenMoveToEdgeFunc() {
-    return &KoopaNew::AdvanceMoveToEdge;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceDefeatOnFlagFunc() {
-    return &KoopaNew::AdvanceDefeatOnFlag;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceReduceSpeedToStopFunc() {
-    return &KoopaNew::AdvanceReduceSpeedToStop;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceRotateThenMoveToEdgeInAdvanceReduceSpeedToStopFunc() {
-    return &KoopaNew::AdvanceRotateThenMoveToEdge;
+inline KoopaNewCurrentFn KoopaNew::HandlerForGroup5(s32 use) {
+    return use == HANDLER_ADVANCE_ROTATE_THEN_MOVE_TO_EDGE_IN_ADVANCE_REDUCE_SPEED_TO_STOP ? &KoopaNew::AdvanceRotateThenMoveToEdge
+           : use == HANDLER_ADVANCE_REDUCE_SPEED_TO_STOP ? &KoopaNew::AdvanceReduceSpeedToStop
+           : use == HANDLER_ADVANCE_DEFEAT_ON_FLAG ? &KoopaNew::AdvanceDefeatOnFlag
+           : use == HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_ROTATE_THEN_MOVE_TO_EDGE ? &KoopaNew::AdvanceRotateAndAccelerate
+           : &KoopaNew::AdvanceMoveToEdge;
 }
 
 inline KoopaNewBoolNoArgFn KoopaNew::GetTryStartBarrageFunc() {
@@ -259,40 +253,28 @@ inline KoopaNewVoidNoArgFn KoopaNew::GetAdvanceMoveSoundEventsFunc() {
     return &KoopaNew::AdvanceMoveSoundEvents;
 }
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceFinishAnimationThenBreakAfterJumpFunc() {
-    return &KoopaNew::AdvanceFinishAnimationThenBreak;
-}
+enum {
+    HANDLER_ADVANCE_FINISH_ANIMATION_THEN_BREAK_AFTER_JUMP,
+    HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_RECOIL_AFTER_CONTACT,
+    HANDLER_ADVANCE_JUMP_CYCLES_AFTER_DEFEAT,
+    HANDLER_ADVANCE_SECOND_MODEL_RISE_AND_FALL,
+    HANDLER_ADVANCE_MOVE_TO_EDGE_IN_START_MOVE_TO_EDGE,
+    HANDLER_ADVANCE_BARRAGE_IN_TRY_START_BARRAGE,
+    HANDLER_ADVANCE_CARRY_SLOT_OBJECT_THEN_BREAK,
+    HANDLER_ADVANCE_CREATE_OBJECT_NEAR_HEAD_CHOICE3,
+    HANDLER_ADVANCE_DEFEAT_FIRST_KIND,
+};
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceRotateAndAccelerateInAdvanceRecoilAfterContactFunc() {
-    return &KoopaNew::AdvanceRotateAndAccelerate;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceJumpCyclesAfterDefeatFunc() {
-    return &KoopaNew::AdvanceJumpCyclesAfterDefeat;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceSecondModelRiseAndFallFunc() {
-    return &KoopaNew::AdvanceSecondModelRiseAndFall;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceMoveToEdgeInStartMoveToEdgeFunc() {
-    return &KoopaNew::AdvanceMoveToEdge;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceBarrageInTryStartBarrageFunc() {
-    return &KoopaNew::AdvanceBarrage;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceCarrySlotObjectThenBreakFunc() {
-    return &KoopaNew::AdvanceCarrySlotObjectThenBreak;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceCreateObjectNearHeadChoice3Func() {
-    return &KoopaNew::AdvanceCreateObjectNearHead;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceDefeatFirstKindFunc() {
-    return &KoopaNew::AdvanceDefeatFirstKind;
+inline KoopaNewCurrentFn KoopaNew::HandlerForGroup6(s32 use) {
+    return use == HANDLER_ADVANCE_DEFEAT_FIRST_KIND ? &KoopaNew::AdvanceDefeatFirstKind
+           : use == HANDLER_ADVANCE_CREATE_OBJECT_NEAR_HEAD_CHOICE3 ? &KoopaNew::AdvanceCreateObjectNearHead
+           : use == HANDLER_ADVANCE_CARRY_SLOT_OBJECT_THEN_BREAK ? &KoopaNew::AdvanceCarrySlotObjectThenBreak
+           : use == HANDLER_ADVANCE_BARRAGE_IN_TRY_START_BARRAGE ? &KoopaNew::AdvanceBarrage
+           : use == HANDLER_ADVANCE_MOVE_TO_EDGE_IN_START_MOVE_TO_EDGE ? &KoopaNew::AdvanceMoveToEdge
+           : use == HANDLER_ADVANCE_SECOND_MODEL_RISE_AND_FALL ? &KoopaNew::AdvanceSecondModelRiseAndFall
+           : use == HANDLER_ADVANCE_JUMP_CYCLES_AFTER_DEFEAT ? &KoopaNew::AdvanceJumpCyclesAfterDefeat
+           : use == HANDLER_ADVANCE_FINISH_ANIMATION_THEN_BREAK_AFTER_JUMP ? &KoopaNew::AdvanceFinishAnimationThenBreak
+           : &KoopaNew::AdvanceRotateAndAccelerate;
 }
 
 inline void KoopaNew::GetSetThirdBodyBoxSmallSecondKindFunc(KoopaNewVoidNoArgFn *out) {
@@ -303,12 +285,14 @@ inline KoopaNewCurrentFn KoopaNew::GetAdvanceFallToGroundFunc() {
     return &KoopaNew::AdvanceFallToGround;
 }
 
-inline KoopaNewVoidNoArgFn KoopaNew::GetSetBodyBoxSmallFirstKindFunc() {
-    return &KoopaNew::SetBodyBoxSmall;
-}
+enum {
+    HANDLER_SET_BODY_BOX_SMALL_FIRST_KIND,
+    HANDLER_SET_BODY_BOX_LARGE,
+};
 
-inline KoopaNewVoidNoArgFn KoopaNew::GetSetBodyBoxLargeFunc() {
-    return &KoopaNew::SetBodyBoxLarge;
+inline KoopaNewVoidNoArgFn KoopaNew::HandlerForGroup7(s32 use) {
+    return use == HANDLER_SET_BODY_BOX_SMALL_FIRST_KIND ? &KoopaNew::SetBodyBoxSmall
+           : &KoopaNew::SetBodyBoxLarge;
 }
 
 inline KoopaNewCurrentFn KoopaNew::GetAdvanceThrowsInTryStartActionSecondKindFunc() {
@@ -319,24 +303,26 @@ inline KoopaNewSlotPlayerFn KoopaNew::GetDamageSlotObjectIfVulnerableFirstKindFu
     return &KoopaNew::DamageSlotObjectIfVulnerable;
 }
 
-inline KoopaNewIntNoArgFn KoopaNew::GetEdgeReachedFirstKindFunc() {
-    return &KoopaNew::GetEdgeReachedFirstKind;
+enum {
+    HANDLER_EDGE_REACHED_FIRST_KIND,
+    HANDLER_EDGE_REACHED_THIRD_KIND,
+};
+
+inline KoopaNewIntNoArgFn KoopaNew::HandlerForGroup8(s32 use) {
+    return use == HANDLER_EDGE_REACHED_FIRST_KIND ? &KoopaNew::GetEdgeReachedFirstKind
+           : &KoopaNew::GetEdgeReachedThirdKind;
 }
 
-inline KoopaNewIntNoArgFn KoopaNew::GetEdgeReachedThirdKindFunc() {
-    return &KoopaNew::GetEdgeReachedThirdKind;
-}
+enum {
+    HANDLER_ADVANCE_JUMP_IN_TRY_START_ACTION_THIRD_KIND,
+    HANDLER_ADVANCE_PAUSE_AT_EDGE_IN_TRY_SET_JUMP_DIRECTION,
+    HANDLER_ADVANCE_CARRY_AND_JUMP_SLOT_OBJECT_THIRD_KIND,
+};
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceJumpInTryStartActionThirdKindFunc() {
-    return &KoopaNew::AdvanceJump;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvancePauseAtEdgeInTrySetJumpDirectionFunc() {
-    return &KoopaNew::AdvancePauseAtEdge;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceCarryAndJumpSlotObjectThirdKindFunc() {
-    return &KoopaNew::AdvanceCarryAndJumpSlotObject;
+inline KoopaNewCurrentFn KoopaNew::HandlerForGroup9(s32 use) {
+    return use == HANDLER_ADVANCE_CARRY_AND_JUMP_SLOT_OBJECT_THIRD_KIND ? &KoopaNew::AdvanceCarryAndJumpSlotObject
+           : use == HANDLER_ADVANCE_JUMP_IN_TRY_START_ACTION_THIRD_KIND ? &KoopaNew::AdvanceJump
+           : &KoopaNew::AdvancePauseAtEdge;
 }
 
 inline void KoopaNew::GetAdvanceStartEventsWithSoundFunc(KoopaNewVoidNoArgFn *out) {
@@ -367,12 +353,14 @@ inline void KoopaNew::GetSetFourthBodyBoxLargeFunc(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::SetFourthBodyBoxLarge;
 }
 
-inline KoopaNewVoidNoArgFn KoopaNew::GetAdvanceMoveEventsWithShakeThirdKindFunc() {
-    return &KoopaNew::AdvanceMoveEventsWithShake;
-}
+enum {
+    HANDLER_ADVANCE_MOVE_EVENTS_WITH_SHAKE_THIRD_KIND,
+    HANDLER_ADVANCE_MOVE_EVENTS_WITH_SHAKE_FIRST_KIND,
+};
 
-inline KoopaNewVoidNoArgFn KoopaNew::GetAdvanceMoveEventsWithShakeFirstKindFunc() {
-    return &KoopaNew::AdvanceMoveEventsWithShake;
+inline KoopaNewVoidNoArgFn KoopaNew::HandlerForGroup10(s32 use) {
+    return use == HANDLER_ADVANCE_MOVE_EVENTS_WITH_SHAKE_THIRD_KIND ? &KoopaNew::AdvanceMoveEventsWithShake
+           : &KoopaNew::AdvanceMoveEventsWithShake;
 }
 
 inline void KoopaNew::GetAdvanceStartEventsWithShakeFirstKindFunc(KoopaNewVoidNoArgFn *out) {
@@ -383,28 +371,30 @@ inline void KoopaNew::GetStartImpactFirstKindFunc(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::StartImpactFirstKind;
 }
 
-inline KoopaNewVoidNoArgFn KoopaNew::GetDrawSecondKindFunc() {
-    return &KoopaNew::DrawSecondKind;
-}
+enum {
+    HANDLER_DRAW_SECOND_KIND,
+    HANDLER_ADVANCE_ALL_TIMERS,
+};
 
-inline KoopaNewVoidNoArgFn KoopaNew::GetAdvanceAllTimersFunc() {
-    return &KoopaNew::AdvanceAllTimers;
+inline KoopaNewVoidNoArgFn KoopaNew::HandlerForGroup11(s32 use) {
+    return use == HANDLER_DRAW_SECOND_KIND ? &KoopaNew::DrawSecondKind
+           : &KoopaNew::AdvanceAllTimers;
 }
 
 inline void KoopaNew::GetCreateObjectAtPosSecondKindFunc(KoopaNewVectorFn *out) {
     *out = &KoopaNew::CreateObjectAtPos;
 }
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceRotateAndAccelerateInAdvanceThrowsFunc() {
-    return &KoopaNew::AdvanceRotateAndAccelerate;
-}
+enum {
+    HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_THROWS,
+    HANDLER_ADVANCE_INTRO_THIRD_KIND,
+    HANDLER_ADVANCE_ACCELERATE_TO_BOUND,
+};
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceIntroThirdKindFunc() {
-    return &KoopaNew::AdvanceIntroThirdKind;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceAccelerateToBoundFunc() {
-    return &KoopaNew::AdvanceAccelerateToBound;
+inline KoopaNewCurrentFn KoopaNew::HandlerForGroup12(s32 use) {
+    return use == HANDLER_ADVANCE_ACCELERATE_TO_BOUND ? &KoopaNew::AdvanceAccelerateToBound
+           : use == HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_THROWS ? &KoopaNew::AdvanceRotateAndAccelerate
+           : &KoopaNew::AdvanceIntroThirdKind;
 }
 
 inline KoopaNewCurrentFn KoopaNew::GetAdvanceUntilFlagFunc() {
@@ -415,64 +405,62 @@ inline KoopaNewCurrentFn KoopaNew::GetAdvanceRotateAndAccelerateInAdvanceRecoilA
     return &KoopaNew::AdvanceRotateAndAccelerate;
 }
 
-inline KoopaNewVoidNoArgFn KoopaNew::GetSetBodyBoxSmallSecondKindFunc() {
-    return &KoopaNew::SetBodyBoxSmall;
+enum {
+    HANDLER_SET_BODY_BOX_SMALL_SECOND_KIND,
+    HANDLER_DRAW_THIRD_KIND,
+    HANDLER_RESET_JUMP_TIMER_AND_ADVANCE_ATTACK_TIMER,
+};
+
+inline KoopaNewVoidNoArgFn KoopaNew::HandlerForGroup13(s32 use) {
+    return use == HANDLER_RESET_JUMP_TIMER_AND_ADVANCE_ATTACK_TIMER ? &KoopaNew::ResetJumpTimerAndAdvanceAttackTimer
+           : use == HANDLER_SET_BODY_BOX_SMALL_SECOND_KIND ? &KoopaNew::SetBodyBoxSmall
+           : &KoopaNew::DrawThirdKind;
 }
 
-inline KoopaNewVoidNoArgFn KoopaNew::GetDrawThirdKindFunc() {
-    return &KoopaNew::DrawThirdKind;
-}
+enum {
+    HANDLER_ADVANCE_RECOIL_AFTER_CONTACT,
+    HANDLER_TRY_START_ACTION_THIRD_KIND,
+    HANDLER_ADVANCE_CARRY_AND_JUMP_SLOT_OBJECT_FIRST_KIND,
+    HANDLER_ADVANCE_OBJECT_THEN_IMPACT_IN_START_RANDOM_ATTACK,
+    HANDLER_ADVANCE_RECOIL_AFTER_DAMAGE,
+};
 
-inline KoopaNewVoidNoArgFn KoopaNew::GetResetJumpTimerAndAdvanceAttackTimerFunc() {
-    return &KoopaNew::ResetJumpTimerAndAdvanceAttackTimer;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceRecoilAfterContactFunc() {
-    return &KoopaNew::AdvanceRecoilAfterContact;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetTryStartActionThirdKindFunc() {
-    return &KoopaNew::TryStartActionThirdKind;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceCarryAndJumpSlotObjectFirstKindFunc() {
-    return &KoopaNew::AdvanceCarryAndJumpSlotObject;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceObjectThenImpactInStartRandomAttackFunc() {
-    return &KoopaNew::AdvanceObjectThenImpact;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceRecoilAfterDamageFunc() {
-    return &KoopaNew::AdvanceRecoilAfterDamage;
+inline KoopaNewCurrentFn KoopaNew::HandlerForGroup14(s32 use) {
+    return use == HANDLER_ADVANCE_RECOIL_AFTER_DAMAGE ? &KoopaNew::AdvanceRecoilAfterDamage
+           : use == HANDLER_ADVANCE_OBJECT_THEN_IMPACT_IN_START_RANDOM_ATTACK ? &KoopaNew::AdvanceObjectThenImpact
+           : use == HANDLER_ADVANCE_CARRY_AND_JUMP_SLOT_OBJECT_FIRST_KIND ? &KoopaNew::AdvanceCarryAndJumpSlotObject
+           : use == HANDLER_ADVANCE_RECOIL_AFTER_CONTACT ? &KoopaNew::AdvanceRecoilAfterContact
+           : &KoopaNew::TryStartActionThirdKind;
 }
 
 inline void KoopaNew::GetSetSecondBodyBoxLargeFunc(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::SetSecondBodyBoxLarge;
 }
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceJumpInTryStartActionSecondKindFunc() {
-    return &KoopaNew::AdvanceJump;
-}
+enum {
+    HANDLER_ADVANCE_JUMP_IN_TRY_START_ACTION_SECOND_KIND,
+    HANDLER_ADVANCE_MOVE_TO_EDGE_IN_TRY_SET_JUMP_DIRECTION,
+};
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceMoveToEdgeInTrySetJumpDirectionFunc() {
-    return &KoopaNew::AdvanceMoveToEdge;
+inline KoopaNewCurrentFn KoopaNew::HandlerForGroup15(s32 use) {
+    return use == HANDLER_ADVANCE_JUMP_IN_TRY_START_ACTION_SECOND_KIND ? &KoopaNew::AdvanceJump
+           : &KoopaNew::AdvanceMoveToEdge;
 }
 
 inline void KoopaNew::GetSetHeadBoxLargeFunc(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::SetHeadBoxLarge;
 }
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceDefeatedIntoPiecesFunc() {
-    return &KoopaNew::AdvanceDefeatedIntoPieces;
-}
+enum {
+    HANDLER_ADVANCE_DEFEATED_INTO_PIECES,
+    HANDLER_ADVANCE_FINISH_ANIMATION_THEN_DEFEAT,
+    HANDLER_ADVANCE_ROTATE_THEN_MOVE_TO_EDGE_IN_ADVANCE_RECOIL_AFTER_CONTACT,
+};
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceFinishAnimationThenDefeatFunc() {
-    return &KoopaNew::AdvanceFinishAnimationThenDefeat;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceRotateThenMoveToEdgeInAdvanceRecoilAfterContactFunc() {
-    return &KoopaNew::AdvanceRotateThenMoveToEdge;
+inline KoopaNewCurrentFn KoopaNew::HandlerForGroup16(s32 use) {
+    return use == HANDLER_ADVANCE_ROTATE_THEN_MOVE_TO_EDGE_IN_ADVANCE_RECOIL_AFTER_CONTACT ? &KoopaNew::AdvanceRotateThenMoveToEdge
+           : use == HANDLER_ADVANCE_DEFEATED_INTO_PIECES ? &KoopaNew::AdvanceDefeatedIntoPieces
+           : &KoopaNew::AdvanceFinishAnimationThenDefeat;
 }
 
 inline void KoopaNew::GetSetHeadBoxSmallFirstKindFunc(KoopaNewVoidNoArgFn *out) {
@@ -519,20 +507,18 @@ inline KoopaNewBoolNoArgFn KoopaNew::GetNopTryInterruptInTryStartBarrageFunc() {
     return &KoopaNew::NopTryInterrupt;
 }
 
-inline KoopaNewCurrentFn KoopaNew::GetTryStartActionFirstKindFunc() {
-    return &KoopaNew::TryStartActionFirstKind;
-}
+enum {
+    HANDLER_TRY_START_ACTION_FIRST_KIND,
+    HANDLER_ADVANCE_JUMP_IN_TRY_START_ACTION_FIRST_KIND,
+    HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_PAUSE_AT_EDGE,
+    HANDLER_ADVANCE_OBJECT_THEN_IMPACT_IN_START_DEFEAT_FROM_CONTACT,
+};
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceJumpInTryStartActionFirstKindFunc() {
-    return &KoopaNew::AdvanceJump;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceRotateAndAccelerateInAdvancePauseAtEdgeFunc() {
-    return &KoopaNew::AdvanceRotateAndAccelerate;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceObjectThenImpactInStartDefeatFromContactFunc() {
-    return &KoopaNew::AdvanceObjectThenImpact;
+inline KoopaNewCurrentFn KoopaNew::HandlerForGroup17(s32 use) {
+    return use == HANDLER_ADVANCE_OBJECT_THEN_IMPACT_IN_START_DEFEAT_FROM_CONTACT ? &KoopaNew::AdvanceObjectThenImpact
+           : use == HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_PAUSE_AT_EDGE ? &KoopaNew::AdvanceRotateAndAccelerate
+           : use == HANDLER_TRY_START_ACTION_FIRST_KIND ? &KoopaNew::TryStartActionFirstKind
+           : &KoopaNew::AdvanceJump;
 }
 
 inline KoopaNewVectorFn KoopaNew::GetCreateThreeObjectsAtPosFunc() {
@@ -543,16 +529,16 @@ inline void KoopaNew::GetStartImpactThirdKindFunc(KoopaNewVoidNoArgFn *out) {
     *out = &KoopaNew::StartImpactThirdKind;
 }
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceShrinkToBodyScaleFunc() {
-    return &KoopaNew::AdvanceShrinkToBodyScale;
-}
+enum {
+    HANDLER_ADVANCE_SHRINK_TO_BODY_SCALE,
+    HANDLER_ADVANCE_FINISH_ANIMATION_THEN_BREAK_AFTER_OBJECT_THEN_IMPACT,
+    HANDLER_ADVANCE_DEFEAT_THIRD_KIND,
+};
 
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceFinishAnimationThenBreakAfterObjectThenImpactFunc() {
-    return &KoopaNew::AdvanceFinishAnimationThenBreak;
-}
-
-inline KoopaNewCurrentFn KoopaNew::GetAdvanceDefeatThirdKindFunc() {
-    return &KoopaNew::AdvanceDefeatThirdKind;
+inline KoopaNewCurrentFn KoopaNew::HandlerForGroup18(s32 use) {
+    return use == HANDLER_ADVANCE_DEFEAT_THIRD_KIND ? &KoopaNew::AdvanceDefeatThirdKind
+           : use == HANDLER_ADVANCE_SHRINK_TO_BODY_SCALE ? &KoopaNew::AdvanceShrinkToBodyScale
+           : &KoopaNew::AdvanceFinishAnimationThenBreak;
 }
 
 inline void KoopaNew::GetCreateObjectAtPosWithFlagsFunc(KoopaNewVectorFn *out) {
@@ -821,21 +807,21 @@ void KoopaNew::StartDefeatFromContact(SlotPlayer *slotObject) {
     Vector particlePos;
     if (mKind == 1) {
         u32 framePos = mBodyModel.mFrameIndexCounter.mFramePosition;
-        KoopaNewCurrentFn firstFunc = GetAdvanceJumpInStartDefeatFromContactFunc();
+        KoopaNewCurrentFn firstFunc = HandlerForGroup3(HANDLER_ADVANCE_JUMP_IN_START_DEFEAT_FROM_CONTACT);
         if (func_ov013_02138154_inline_fn(&mCurrentFunc, &firstFunc)) {
             if (framePos >= 0x12000) {
                 SetVectorXyz(&particlePos, mPos.x, mPos.y + 0x36000, mPos.z);
                 StartFiveParticlesAt(&particlePos);
-                SetKoopaNewCurrentFunc(this, GetAdvanceFinishAnimationThenBreakAfterJumpFunc(), 1);
+                SetKoopaNewCurrentFunc(this, HandlerForGroup6(HANDLER_ADVANCE_FINISH_ANIMATION_THEN_BREAK_AFTER_JUMP), 1);
                 return;
             }
         } else {
-            KoopaNewCurrentFn secondFunc = GetAdvanceObjectThenImpactInStartDefeatFromContactFunc();
+            KoopaNewCurrentFn secondFunc = HandlerForGroup17(HANDLER_ADVANCE_OBJECT_THEN_IMPACT_IN_START_DEFEAT_FROM_CONTACT);
             if (func_ov013_02138154_inline_fn(&mCurrentFunc, &secondFunc)) {
                 if (framePos >= 0x18000 && framePos <= 0x2b000) {
                     SetVectorXyz(&particlePos, mPos.x, mPos.y + 0x36000, mPos.z);
                     StartFiveParticlesAt(&particlePos);
-                    SetKoopaNewCurrentFunc(this, GetAdvanceFinishAnimationThenBreakAfterObjectThenImpactFunc(), 1);
+                    SetKoopaNewCurrentFunc(this, HandlerForGroup18(HANDLER_ADVANCE_FINISH_ANIMATION_THEN_BREAK_AFTER_OBJECT_THEN_IMPACT), 1);
                     return;
                 }
             }
@@ -866,7 +852,7 @@ void KoopaNew::StartRecoilFromContact(SlotPlayer *slotObject) {
     if (speedSize > 0x3800) {
         mHandlerParam = 1;
     }
-    SetKoopaNewCurrentFunc(this, GetAdvanceRecoilAfterContactFunc(), 1);
+    SetKoopaNewCurrentFunc(this, HandlerForGroup14(HANDLER_ADVANCE_RECOIL_AFTER_CONTACT), 1);
     KnockBackSlotObjectBySide(slotObject);
 }
 
@@ -971,7 +957,7 @@ void KoopaNew::ReactToProjectile() {
 }
 
 void KoopaNew::ReactToBlueShellSlide() {
-    KoopaNewCurrentFn blockedFunc = GetAdvanceFinishAnimationThenDefeatFunc();
+    KoopaNewCurrentFn blockedFunc = HandlerForGroup16(HANDLER_ADVANCE_FINISH_ANIMATION_THEN_DEFEAT);
     if (func_ov013_02137a14_inline_fn(&mCurrentFunc, &blockedFunc)) {
         return;
     }
@@ -1004,7 +990,7 @@ void KoopaNew::ReactToBlueShellSlide() {
         return;
     }
     mHandlerParam = 2;
-    SetKoopaNewCurrentFunc(this, GetAdvanceRecoilAfterDamageFunc(), 1);
+    SetKoopaNewCurrentFunc(this, HandlerForGroup14(HANDLER_ADVANCE_RECOIL_AFTER_DAMAGE), 1);
 }
 
 void KoopaNew::UpdatePulseScale() {
@@ -1089,14 +1075,14 @@ void KoopaNew::ToggleDirectionAndStartMoveToEdge() {
 BOOL KoopaNew::StartMoveToEdge() {
     ParamByDirectionTable moveParams = gMoveParamByDirection;
     mHandlerParam = moveParams.mParamByDirection[mMoveDirection];
-    SetKoopaNewCurrentFunc(this, GetAdvanceMoveToEdgeInStartMoveToEdgeFunc(), 1);
+    SetKoopaNewCurrentFunc(this, HandlerForGroup6(HANDLER_ADVANCE_MOVE_TO_EDGE_IN_START_MOVE_TO_EDGE), 1);
     return TRUE;
 }
 
 void KoopaNew::StartRandomAttack(s32 argument) {
     static KoopaNewCurrentFn attackFuncs[4] = {
-        GetAdvanceCreateObjectNearHeadChoice0Func(), GetAdvanceObjectThenImpactInStartRandomAttackFunc(),
-        GetAdvanceBarrageInStartRandomAttackFunc(), GetAdvanceCreateObjectNearHeadChoice3Func()};
+        GetAdvanceCreateObjectNearHeadChoice0Func(), HandlerForGroup14(HANDLER_ADVANCE_OBJECT_THEN_IMPACT_IN_START_RANDOM_ATTACK),
+        GetAdvanceBarrageInStartRandomAttackFunc(), HandlerForGroup6(HANDLER_ADVANCE_CREATE_OBJECT_NEAR_HEAD_CHOICE3)};
     ChoiceMaskTable masks = gAttackChoiceMasks;
     u32 randomValue = (AdvanceRandomAndSetCaller() & 0x7fff) * 0x7fff;
     s32 mask = masks.mChoiceMasks[GetAttackRaised()];
@@ -1104,15 +1090,15 @@ void KoopaNew::StartRandomAttack(s32 argument) {
 }
 
 void KoopaNew::StartDefeatSequence(s32 argument) {
-    static KoopaNewCurrentFn kindFuncs[3] = {GetAdvanceDefeatFirstKindFunc(), GetAdvanceDefeatSecondKindFunc(),
-                                             GetAdvanceDefeatThirdKindFunc()};
+    static KoopaNewCurrentFn kindFuncs[3] = {HandlerForGroup6(HANDLER_ADVANCE_DEFEAT_FIRST_KIND), GetAdvanceDefeatSecondKindFunc(),
+                                             HandlerForGroup18(HANDLER_ADVANCE_DEFEAT_THIRD_KIND)};
     SetKoopaNewCurrentFunc(this, kindFuncs[mKind], 1);
 }
 
 void KoopaNew::StartCarrySequence(s32 argument) {
-    static KoopaNewCurrentFn kindFuncs[3] = {GetAdvanceCarryAndJumpSlotObjectFirstKindFunc(),
-                                             GetAdvanceCarrySlotObjectThenBreakFunc(),
-                                             GetAdvanceCarryAndJumpSlotObjectThirdKindFunc()};
+    static KoopaNewCurrentFn kindFuncs[3] = {HandlerForGroup14(HANDLER_ADVANCE_CARRY_AND_JUMP_SLOT_OBJECT_FIRST_KIND),
+                                             HandlerForGroup6(HANDLER_ADVANCE_CARRY_SLOT_OBJECT_THEN_BREAK),
+                                             HandlerForGroup9(HANDLER_ADVANCE_CARRY_AND_JUMP_SLOT_OBJECT_THIRD_KIND)};
     SetKoopaNewCurrentFunc(this, kindFuncs[mKind], 1);
 }
 
@@ -1130,7 +1116,7 @@ BOOL KoopaNew::LatchFlagAndAdvanceCurrentFunc(s32 argument) {
         if (mEndProgress == 0) {
             mIsEdgeZoomRequested = 0;
             AddScore(gCurrentSlot, 4000);
-            SetKoopaNewCurrentFunc(this, GetAdvanceDefeatOnFlagFunc(), 1);
+            SetKoopaNewCurrentFunc(this, HandlerForGroup5(HANDLER_ADVANCE_DEFEAT_ON_FLAG), 1);
         } else if (mKind == 2) {
             if (IsAttackRaised() == 0) {
                 AddScore(gCurrentSlot, 4000);
@@ -1204,7 +1190,7 @@ BOOL KoopaNew::TryStartActionFirstKind(s32 index) {
     if (mJumpTimer <= 0 && framePos == gJumpFramePosFirstKind[index]) {
         StartJumpTimer();
         if (TrySetJumpDirection() != 0) {
-            SetKoopaNewCurrentFunc(this, GetAdvanceJumpInTryStartActionFirstKindFunc(), 1);
+            SetKoopaNewCurrentFunc(this, HandlerForGroup17(HANDLER_ADVANCE_JUMP_IN_TRY_START_ACTION_FIRST_KIND), 1);
             return TRUE;
         }
     }
@@ -1236,7 +1222,7 @@ BOOL KoopaNew::TryStartActionSecondKind(s32 index) {
     if (mJumpTimer <= 0) {
         StartJumpTimer();
         if (TrySetJumpDirection() != 0) {
-            SetKoopaNewCurrentFunc(this, GetAdvanceJumpInTryStartActionSecondKindFunc(), 1);
+            SetKoopaNewCurrentFunc(this, HandlerForGroup15(HANDLER_ADVANCE_JUMP_IN_TRY_START_ACTION_SECOND_KIND), 1);
             return TRUE;
         }
     }
@@ -1258,7 +1244,7 @@ BOOL KoopaNew::TryStartActionThirdKind(s32 index) {
     if (mJumpTimer <= 0 && framePos == gJumpFramePosThirdKind[index]) {
         StartJumpTimer();
         if (TrySetJumpDirection() != 0) {
-            SetKoopaNewCurrentFunc(this, GetAdvanceJumpInTryStartActionThirdKindFunc(), 1);
+            SetKoopaNewCurrentFunc(this, HandlerForGroup9(HANDLER_ADVANCE_JUMP_IN_TRY_START_ACTION_THIRD_KIND), 1);
             return TRUE;
         }
     }
@@ -1276,7 +1262,7 @@ BOOL KoopaNew::TrySetJumpDirection() {
     s32 middleBound = minBound + maxBound >> 1;
     leftEdge = GetMinBoundEdgePosX();
     rightEdge = GetMaxBoundEdgePosX();
-    firstFunc = GetAdvancePauseAtEdgeInTrySetJumpDirectionFunc();
+    firstFunc = HandlerForGroup9(HANDLER_ADVANCE_PAUSE_AT_EDGE_IN_TRY_SET_JUMP_DIRECTION);
     if (func_ov013_02137a14_inline_fn(&mCurrentFunc, &firstFunc)) {
         if (mPos.x < middleBound) {
             mHandlerParam = 0x10000;
@@ -1284,7 +1270,7 @@ BOOL KoopaNew::TrySetJumpDirection() {
             mHandlerParam = 0;
         }
     } else {
-        KoopaNewCurrentFn secondFunc = GetAdvanceMoveToEdgeInTrySetJumpDirectionFunc();
+        KoopaNewCurrentFn secondFunc = HandlerForGroup15(HANDLER_ADVANCE_MOVE_TO_EDGE_IN_TRY_SET_JUMP_DIRECTION);
         if (func_ov013_02137a14_inline_fn(&mCurrentFunc, &secondFunc)) {
             if (mVelocity.x < 0) {
                 if (leftEdge <= innerMin - 0x18000) {
@@ -1344,7 +1330,7 @@ BOOL KoopaNew::AdvancePauseAtEdge(s32 funcArgument) {
         }
         if (mFaceTimer > 0) {
             if (TryFaceAfterTimer() != 0) {
-                SetKoopaNewCurrentFunc(this, GetAdvanceRotateAndAccelerateInAdvancePauseAtEdgeFunc(), 1);
+                SetKoopaNewCurrentFunc(this, HandlerForGroup17(HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_PAUSE_AT_EDGE), 1);
                 return TRUE;
             }
         } else {
@@ -1401,7 +1387,7 @@ BOOL KoopaNew::AdvanceFallToGround(s32 funcArgument) {
                 if (mKind == 1) {
                     SetKoopaNewCurrentFunc(this, GetAdvanceIntroLandingSecondKindFunc(), 1);
                 } else {
-                    SetKoopaNewCurrentFunc(this, GetAdvanceIntroLandingFirstKindFunc(), 1);
+                    SetKoopaNewCurrentFunc(this, HandlerForGroup1(HANDLER_ADVANCE_INTRO_LANDING_FIRST_KIND), 1);
                 }
             }
         }
@@ -1491,7 +1477,7 @@ BOOL KoopaNew::AdvanceIntroLandingSecondKind(s32 funcArgument) {
                 StartSoundId(SE_EMY_HNKP_UNITE, &mPos);
             }
             if (mBodyModel.mFrameIndexCounter.IsAtEnd() != 0) {
-                SetKoopaNewCurrentFunc(this, GetAdvanceIntroMoveInSecondKindFunc(), 1);
+                SetKoopaNewCurrentFunc(this, HandlerForGroup1(HANDLER_ADVANCE_INTRO_MOVE_IN_SECOND_KIND), 1);
             }
         }
     }
@@ -1524,7 +1510,7 @@ BOOL KoopaNew::AdvanceIntroMoveInSecondKind(s32 funcArgument) {
             (this->*mMoveEventsFunc)();
             UpdateHeadAngleTowardSlotObject();
             if (mBodyModel.mFrameIndexCounter.IsAtEnd() != 0) {
-                SetKoopaNewCurrentFunc(this, GetAdvanceThrowsInAdvanceIntroMoveInSecondKindFunc(), 1);
+                SetKoopaNewCurrentFunc(this, HandlerForGroup1(HANDLER_ADVANCE_THROWS_IN_ADVANCE_INTRO_MOVE_IN_SECOND_KIND), 1);
             }
         }
     }
@@ -1665,7 +1651,7 @@ BOOL KoopaNew::AdvanceMoveToEdge(s32 funcArgument) {
         (this->*mMoveEventsFunc)();
         if (mFaceTimer > 0) {
             if (TryFaceAfterTimer() != 0) {
-                SetKoopaNewCurrentFunc(this, GetAdvanceRotateAndAccelerateInAdvanceMoveToEdgeFunc(), 1);
+                SetKoopaNewCurrentFunc(this, HandlerForGroup2(HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_MOVE_TO_EDGE), 1);
                 return TRUE;
             }
         } else {
@@ -1676,12 +1662,12 @@ BOOL KoopaNew::AdvanceMoveToEdge(s32 funcArgument) {
         UpdateHeadAngleTowardSlotObject();
         s32 edgeResult = GetEdgeReached();
         if (edgeResult == 1) {
-            SetKoopaNewCurrentFunc(this, GetAdvancePauseAtEdgeInAdvanceMoveToEdgeFunc(), 1);
+            SetKoopaNewCurrentFunc(this, HandlerForGroup2(HANDLER_ADVANCE_PAUSE_AT_EDGE_IN_ADVANCE_MOVE_TO_EDGE), 1);
         } else if (edgeResult == 2) {
             mPendingDirection = -1;
             mMoveDirection = 0;
             StartThrowTimer();
-            SetKoopaNewCurrentFunc(this, GetAdvanceThrowsInAdvanceMoveToEdgeFunc(), 1);
+            SetKoopaNewCurrentFunc(this, HandlerForGroup2(HANDLER_ADVANCE_THROWS_IN_ADVANCE_MOVE_TO_EDGE), 1);
         }
     }
     return TRUE;
@@ -1794,7 +1780,7 @@ BOOL KoopaNew::AdvanceJump(s32 funcArgument) {
         } else {
             if (mFaceTimer > 0) {
                 if (TryFaceAfterTimer() != 0) {
-                    SetKoopaNewCurrentFunc(this, GetAdvanceRotateAndAccelerateInAdvanceJumpFunc(), 1);
+                    SetKoopaNewCurrentFunc(this, HandlerForGroup4(HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_JUMP), 1);
                     return TRUE;
                 }
             } else {
@@ -1829,7 +1815,7 @@ BOOL KoopaNew::AdvanceLanding(s32 funcArgument) {
             }
             if (mFaceTimer > 0) {
                 if (TryFaceAfterTimer() != 0) {
-                    SetKoopaNewCurrentFunc(this, GetAdvanceRotateAndAccelerateInAdvanceLandingFunc(), 1);
+                    SetKoopaNewCurrentFunc(this, HandlerForGroup4(HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_LANDING), 1);
                     return TRUE;
                 }
             } else {
@@ -1892,7 +1878,7 @@ BOOL KoopaNew::AdvanceCreateObjectNearHead(s32 funcArgument) {
             }
             if (mFaceTimer > 0) {
                 if (TryFaceAfterTimer() != 0) {
-                    SetKoopaNewCurrentFunc(this, GetAdvanceRotateAndAccelerateInAdvanceCreateObjectNearHeadFunc(), 1);
+                    SetKoopaNewCurrentFunc(this, HandlerForGroup4(HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_CREATE_OBJECT_NEAR_HEAD), 1);
                     return TRUE;
                 }
             } else {
@@ -1942,7 +1928,7 @@ BOOL KoopaNew::AdvanceObjectThenImpact(s32 funcArgument) {
             } else if (framePos <= 0xd000 || framePos >= 0x32000) {
                 if (mFaceTimer > 0) {
                     if (TryFaceAfterTimer() != 0) {
-                        SetKoopaNewCurrentFunc(this, GetAdvanceRotateAndAccelerateInAdvanceObjectThenImpactFunc(), 1);
+                        SetKoopaNewCurrentFunc(this, HandlerForGroup4(HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_OBJECT_THEN_IMPACT), 1);
                         return TRUE;
                     }
                 } else {
@@ -1998,7 +1984,7 @@ BOOL KoopaNew::AdvanceThrows(s32 funcArgument) {
             }
             if (mFaceTimer > 0) {
                 if (TryFaceAfterTimer() != 0) {
-                    SetKoopaNewCurrentFunc(this, GetAdvanceRotateAndAccelerateInAdvanceThrowsFunc(), 1);
+                    SetKoopaNewCurrentFunc(this, HandlerForGroup12(HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_THROWS), 1);
                     return TRUE;
                 }
             } else {
@@ -2127,7 +2113,7 @@ BOOL KoopaNew::AdvanceRotateThenMoveToEdge(s32 funcArgument) {
             mMainCollider.AddToColliderList();
             (this->*mSetHeadBoxFunc)();
             mHeadCollider.AddToColliderList();
-            SetKoopaNewCurrentFunc(this, GetAdvanceRotateAndAccelerateInAdvanceRotateThenMoveToEdgeFunc(), 1);
+            SetKoopaNewCurrentFunc(this, HandlerForGroup5(HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_ROTATE_THEN_MOVE_TO_EDGE), 1);
         } else if (mRotation.mAngleY <= gFacingAngleByDirection[1]) {
             mRotation.mAngleY = gFacingAngleByDirection[1];
             (this->*mSetBodyBoxFunc)();
@@ -2136,7 +2122,7 @@ BOOL KoopaNew::AdvanceRotateThenMoveToEdge(s32 funcArgument) {
             mHeadCollider.AddToColliderList();
             mMoveDirection = 0;
             mHandlerParam = 0;
-            SetKoopaNewCurrentFunc(this, GetAdvanceMoveToEdgeInAdvanceRotateThenMoveToEdgeFunc(), 1);
+            SetKoopaNewCurrentFunc(this, HandlerForGroup5(HANDLER_ADVANCE_MOVE_TO_EDGE_IN_ADVANCE_ROTATE_THEN_MOVE_TO_EDGE), 1);
         }
     }
     return TRUE;
@@ -2179,7 +2165,7 @@ BOOL KoopaNew::AdvanceRotateAndAccelerate(s32 funcArgument) {
             (this->*mSetHeadBoxFunc)();
             mHeadCollider.AddToColliderList();
             if (mBodyModel.mFrameIndexCounter.IsAtEnd() != 0) {
-                SetKoopaNewCurrentFunc(this, GetAdvanceAccelerateToBoundFunc(), 1);
+                SetKoopaNewCurrentFunc(this, HandlerForGroup12(HANDLER_ADVANCE_ACCELERATE_TO_BOUND), 1);
             }
         }
     }
@@ -2221,7 +2207,7 @@ BOOL KoopaNew::AdvanceAccelerateToBound(s32 funcArgument) {
         }
         UpdateHeadAngleTowardSlotObject();
         if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
-            SetKoopaNewCurrentFunc(this, GetAdvanceReduceSpeedToStopFunc(), 1);
+            SetKoopaNewCurrentFunc(this, HandlerForGroup5(HANDLER_ADVANCE_REDUCE_SPEED_TO_STOP), 1);
         }
     }
     return TRUE;
@@ -2252,7 +2238,7 @@ BOOL KoopaNew::AdvanceReduceSpeedToStop(s32 funcArgument) {
         } else {
             mVelocity.x = 0;
             if (mBodyModel.mFrameIndexCounter.IsAtEnd() != 0) {
-                SetKoopaNewCurrentFunc(this, GetAdvanceRotateThenMoveToEdgeInAdvanceReduceSpeedToStopFunc(), 1);
+                SetKoopaNewCurrentFunc(this, HandlerForGroup5(HANDLER_ADVANCE_ROTATE_THEN_MOVE_TO_EDGE_IN_ADVANCE_REDUCE_SPEED_TO_STOP), 1);
             }
         }
     }
@@ -2304,7 +2290,7 @@ BOOL KoopaNew::AdvanceCarryAndJumpSlotObject(s32 funcArgument) {
             mSlotObject->EnterDefaultAction();
             mSlotObject->TryJumpWithSpeed(0x5000, 0, 1, 1, 0);
             StartCarryEndShakeAndSound();
-            SetKoopaNewCurrentFunc(this, GetAdvanceShrinkToBodyScaleFunc(), 1);
+            SetKoopaNewCurrentFunc(this, HandlerForGroup18(HANDLER_ADVANCE_SHRINK_TO_BODY_SCALE), 1);
         }
     }
     return TRUE;
@@ -2541,7 +2527,7 @@ BOOL KoopaNew::AdvanceRecoilAfterDamage(s32 funcArgument) {
         }
         if (mBodyModel.mFrameIndexCounter.IsAtEnd() != 0) {
             if (GetNearestHorizontalSignBit(this, &mPos) != 0) {
-                SetKoopaNewCurrentFunc(this, GetAdvanceRotateThenMoveToEdgeInAdvanceRecoilAfterDamageFunc(), 1);
+                SetKoopaNewCurrentFunc(this, HandlerForGroup3(HANDLER_ADVANCE_ROTATE_THEN_MOVE_TO_EDGE_IN_ADVANCE_RECOIL_AFTER_DAMAGE), 1);
             } else {
                 SetKoopaNewCurrentFunc(this, GetAdvanceRotateAndAccelerateInAdvanceRecoilAfterDamageFunc(), 1);
             }
@@ -2614,9 +2600,9 @@ BOOL KoopaNew::AdvanceRecoilAfterContact(s32 funcArgument) {
         }
         if (mBodyModel.mFrameIndexCounter.IsAtEnd() != 0) {
             if (GetNearestHorizontalSignBit(this, &mPos) != 0) {
-                SetKoopaNewCurrentFunc(this, GetAdvanceRotateThenMoveToEdgeInAdvanceRecoilAfterContactFunc(), 1);
+                SetKoopaNewCurrentFunc(this, HandlerForGroup16(HANDLER_ADVANCE_ROTATE_THEN_MOVE_TO_EDGE_IN_ADVANCE_RECOIL_AFTER_CONTACT), 1);
             } else {
-                SetKoopaNewCurrentFunc(this, GetAdvanceRotateAndAccelerateInAdvanceRecoilAfterContactFunc(), 1);
+                SetKoopaNewCurrentFunc(this, HandlerForGroup6(HANDLER_ADVANCE_ROTATE_AND_ACCELERATE_IN_ADVANCE_RECOIL_AFTER_CONTACT), 1);
             }
         }
     }
@@ -2746,7 +2732,7 @@ BOOL KoopaNew::AdvanceDefeatFirstKind(s32 funcArgument) {
         AdvancePositionByAngle();
         if (mPos.y + 0x50000 < gSurfaceHeights[gCurrentSlot] - 0x4000) {
             UpdateEmittersAtSlotHeight();
-            SetKoopaNewCurrentFunc(this, GetAdvanceJumpCyclesAfterDefeatFunc(), 1);
+            SetKoopaNewCurrentFunc(this, HandlerForGroup6(HANDLER_ADVANCE_JUMP_CYCLES_AFTER_DEFEAT), 1);
         }
     }
     return TRUE;
@@ -2781,7 +2767,7 @@ BOOL KoopaNew::AdvanceJumpCyclesAfterDefeat(s32 funcArgument) {
             mTimer--;
         }
         if (IsTimerZero(mTimer)) {
-            SetKoopaNewCurrentFunc(this, GetAdvanceSecondModelRiseAndFallFunc(), 1);
+            SetKoopaNewCurrentFunc(this, HandlerForGroup6(HANDLER_ADVANCE_SECOND_MODEL_RISE_AND_FALL), 1);
         }
     }
     return TRUE;
@@ -3131,7 +3117,7 @@ BOOL KoopaNew::AdvanceDefeatSecondKind(s32 funcArgument) {
             mTimer--;
         }
         if (IsTimerZeroForSecondAndThirdDefeat(mTimer)) {
-            SetKoopaNewCurrentFunc(this, GetAdvanceDefeatedIntoPiecesFunc(), 1);
+            SetKoopaNewCurrentFunc(this, HandlerForGroup16(HANDLER_ADVANCE_DEFEATED_INTO_PIECES), 1);
         }
     }
     return TRUE;
@@ -3347,7 +3333,7 @@ BOOL KoopaNew::TryStartBarrage() {
     if (IsAttackRaised() == 0) {
         return FALSE;
     }
-    SetKoopaNewCurrentFunc(this, GetAdvanceBarrageInTryStartBarrageFunc(), 1);
+    SetKoopaNewCurrentFunc(this, HandlerForGroup6(HANDLER_ADVANCE_BARRAGE_IN_TRY_START_BARRAGE), 1);
     mTryInterruptFunc = GetNopTryInterruptInTryStartBarrageFunc();
     return TRUE;
 }
@@ -3365,25 +3351,25 @@ void KoopaNew::SetupKindFuncs() {
         mScaleIndex = 0;
         mDrawFunc = GetDrawFirstKindFunc();
         mTimerFunc = GetAdvanceAttackAndJumpTimersFirstKindFunc();
-        mTryActionFunc = GetTryStartActionFirstKindFunc();
+        mTryActionFunc = HandlerForGroup17(HANDLER_TRY_START_ACTION_FIRST_KIND);
         GetCreateObjectAtPosFirstKindFunc(&createObjectFunc);
         mParticleKind = 0;
         mCreateObjectFunc = createObjectFunc;
         mTryInterruptFunc = GetNopTryInterruptFirstKindFunc();
-        mEdgeReachedFunc = GetEdgeReachedFirstKindFunc();
+        mEdgeReachedFunc = HandlerForGroup8(HANDLER_EDGE_REACHED_FIRST_KIND);
         mContactFunc = GetDamageSlotObjectIfVulnerableFirstKindFunc();
         GetSetFourthBodyBoxSmallFirstKindFunc(&fourthBodyBoxFunc);
         GetSetThirdBodyBoxSmallFirstKindFunc(&thirdBodyBoxFunc);
         GetSetSecondBodyBoxSmallFirstKindFunc(&secondBodyBoxFunc);
         GetSetHeadBoxSmallFirstKindFunc(&headBoxFunc);
-        mSetBodyBoxFunc = GetSetBodyBoxSmallFirstKindFunc();
+        mSetBodyBoxFunc = HandlerForGroup7(HANDLER_SET_BODY_BOX_SMALL_FIRST_KIND);
         mSetHeadBoxFunc = headBoxFunc;
         mSetSecondBodyBoxFunc = secondBodyBoxFunc;
         mSetThirdBodyBoxFunc = thirdBodyBoxFunc;
         mSetFourthBodyBoxFunc = fourthBodyBoxFunc;
         GetStartImpactFirstKindFunc(&impactFunc);
         GetAdvanceStartEventsWithShakeFirstKindFunc(&startMoveEventsFunc);
-        mMoveEventsFunc = GetAdvanceMoveEventsWithShakeFirstKindFunc();
+        mMoveEventsFunc = HandlerForGroup10(HANDLER_ADVANCE_MOVE_EVENTS_WITH_SHAKE_FIRST_KIND);
         mStartMoveEventsFunc = startMoveEventsFunc;
         mImpactFunc = impactFunc;
     } else if (mKindNumber == PROCESS_KIND_KOOPA_NEW_SECOND) {
@@ -3396,9 +3382,9 @@ void KoopaNew::SetupKindFuncs() {
         KoopaNewVoidNoArgFn impactFunc;
         mKind = 1;
         mScaleIndex = 0;
-        mDrawFunc = GetDrawSecondKindFunc();
-        mTimerFunc = GetAdvanceAllTimersFunc();
-        mTryActionFunc = GetTryStartActionSecondKindFunc();
+        mDrawFunc = HandlerForGroup11(HANDLER_DRAW_SECOND_KIND);
+        mTimerFunc = HandlerForGroup11(HANDLER_ADVANCE_ALL_TIMERS);
+        mTryActionFunc = HandlerForGroup4(HANDLER_TRY_START_ACTION_SECOND_KIND);
         GetCreateObjectAtPosSecondKindFunc(&createObjectFunc);
         mParticleKind = 0;
         mCreateObjectFunc = createObjectFunc;
@@ -3409,7 +3395,7 @@ void KoopaNew::SetupKindFuncs() {
         GetSetThirdBodyBoxSmallSecondKindFunc(&thirdBodyBoxFunc);
         GetSetSecondBodyBoxSmallSecondKindFunc(&secondBodyBoxFunc);
         GetSetHeadBoxSmallSecondKindFunc(&headBoxFunc);
-        mSetBodyBoxFunc = GetSetBodyBoxSmallSecondKindFunc();
+        mSetBodyBoxFunc = HandlerForGroup13(HANDLER_SET_BODY_BOX_SMALL_SECOND_KIND);
         mSetHeadBoxFunc = headBoxFunc;
         mSetSecondBodyBoxFunc = secondBodyBoxFunc;
         mSetThirdBodyBoxFunc = thirdBodyBoxFunc;
@@ -3429,27 +3415,27 @@ void KoopaNew::SetupKindFuncs() {
         KoopaNewVoidNoArgFn impactFunc;
         mKind = 2;
         mScaleIndex = 1;
-        mDrawFunc = GetDrawThirdKindFunc();
-        mTimerFunc = GetResetJumpTimerAndAdvanceAttackTimerFunc();
-        mTryActionFunc = GetTryStartActionThirdKindFunc();
+        mDrawFunc = HandlerForGroup13(HANDLER_DRAW_THIRD_KIND);
+        mTimerFunc = HandlerForGroup13(HANDLER_RESET_JUMP_TIMER_AND_ADVANCE_ATTACK_TIMER);
+        mTryActionFunc = HandlerForGroup14(HANDLER_TRY_START_ACTION_THIRD_KIND);
         GetCreateObjectAtPosWithFlagsFunc(&createObjectFunc);
         mParticleKind = 1;
         mCreateObjectFunc = createObjectFunc;
         mTryInterruptFunc = GetTryStartBarrageFunc();
-        mEdgeReachedFunc = GetEdgeReachedThirdKindFunc();
+        mEdgeReachedFunc = HandlerForGroup8(HANDLER_EDGE_REACHED_THIRD_KIND);
         mContactFunc = GetDamageAndKnockBackSlotObjectFunc();
         GetSetFourthBodyBoxLargeFunc(&fourthBodyBoxFunc);
         GetSetThirdBodyBoxLargeFunc(&thirdBodyBoxFunc);
         GetSetSecondBodyBoxLargeFunc(&secondBodyBoxFunc);
         GetSetHeadBoxLargeFunc(&headBoxFunc);
-        mSetBodyBoxFunc = GetSetBodyBoxLargeFunc();
+        mSetBodyBoxFunc = HandlerForGroup7(HANDLER_SET_BODY_BOX_LARGE);
         mSetHeadBoxFunc = headBoxFunc;
         mSetSecondBodyBoxFunc = secondBodyBoxFunc;
         mSetThirdBodyBoxFunc = thirdBodyBoxFunc;
         mSetFourthBodyBoxFunc = fourthBodyBoxFunc;
         GetStartImpactThirdKindFunc(&impactFunc);
         GetAdvanceStartEventsWithShakeThirdKindFunc(&startMoveEventsFunc);
-        mMoveEventsFunc = GetAdvanceMoveEventsWithShakeThirdKindFunc();
+        mMoveEventsFunc = HandlerForGroup10(HANDLER_ADVANCE_MOVE_EVENTS_WITH_SHAKE_THIRD_KIND);
         mStartMoveEventsFunc = startMoveEventsFunc;
         mImpactFunc = impactFunc;
     }
@@ -3474,7 +3460,7 @@ void KoopaNew::InitTimersAndStartFirstFunc() {
     mJumpTimer = 2;
     mThrowTimer = 4;
     if (mKind == 2) {
-        SetKoopaNewCurrentFunc(this, GetAdvanceIntroThirdKindFunc(), 1);
+        SetKoopaNewCurrentFunc(this, HandlerForGroup12(HANDLER_ADVANCE_INTRO_THIRD_KIND), 1);
         return;
     }
     u32 paramFlags = mCreationParam & 0xf;

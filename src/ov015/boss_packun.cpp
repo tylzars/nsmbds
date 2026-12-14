@@ -28,6 +28,69 @@
 #include "code_02059220.h"
 #include "ov000/course_scene.h"
 
+enum {
+    HANDLER_DEFEAT_FOG_FROM_REACT_TO_PROJECTILE,
+    HANDLER_JUMP_AND_LAND_FROM_ANIMATION_THEN_JUMP_OR_CHASE_FACING_MATCHES,
+    HANDLER_ANIMATION_THEN_JUMP_OR_CHASE_FROM_DAMAGEABLE_WITH_EMITTER_STEP0,
+    HANDLER_DEFEAT_FOG_FROM_REACT_TO_BLUE_SHELL_SLIDE,
+    HANDLER_FALL_THEN_SLAM_FROM_REACT_TO_BLUE_SHELL_SLIDE_DAMAGE90_CHECK,
+    HANDLER_FALL_THEN_SLAM_FROM_REACT_TO_BLUE_SHELL_SLIDE_DAMAGE90,
+    HANDLER_FALL_THEN_SLAM_FROM_REACT_TO_BLUE_SHELL_SLIDE_CHECK,
+    HANDLER_FALL_THEN_SLAM_FROM_REACT_TO_BLUE_SHELL_SLIDE,
+    HANDLER_ANIMATION_THEN_RESUME_FROM_REACT_TO_GROUND_POUND_DIVE,
+    HANDLER_DEFEAT_SCALE_UP_THEN_DOWN_FROM_REACT_TO_GROUND_POUND_DIVE,
+    HANDLER_DEFEAT_FOG_FROM_DAMAGEABLE_WITH_EMITTER_STEP2,
+    HANDLER_FALL_THEN_SLAM_FROM_REACT_TO_PLAYER_ATTACK,
+    HANDLER_UNTIL_BIT_SET_FROM_APPLY_BOUNDS_CONTACT_DAMAGE_AFTER_DAMAGE,
+    HANDLER_ANIMATION_THEN_RESUME_FROM_APPLY_BOUNDS_CONTACT_DAMAGE,
+    HANDLER_DEFEAT_SCALE_UP_THEN_DOWN_FROM_APPLY_BOUNDS_CONTACT_DAMAGE,
+    HANDLER_DEFEAT_FOG_FROM_APPLY_BOUNDS_CONTACT_DAMAGE_NOT_GIANT,
+    HANDLER_UNTIL_BIT_SET_FROM_APPLY_BOUNDS_CONTACT_DAMAGE,
+    HANDLER_INTRO_FROM_APPLY_BOUNDS_CONTACT_DAMAGE,
+    HANDLER_INTRO_WITH_PRELUDE_FROM_APPLY_BOUNDS_CONTACT_DAMAGE,
+    HANDLER_DEFEAT_FOG_FROM_APPLY_BOUNDS_CONTACT_DAMAGE_DAMAGE10,
+    HANDLER_INTRO_WITH_PRELUDE_FROM_UNTIL_BIT_SET,
+    HANDLER_INTRO_FROM_UNTIL_BIT_SET,
+};
+
+enum {
+    HANDLER_UNTIL_BIT_SET_FROM_TRY_INIT_ON_CREATE,
+    HANDLER_DEFEAT_FOG_FROM_FALL_THEN_SLAM,
+    HANDLER_CHASE_THEN_LEAP_FROM_INTRO_WITH_PRELUDE,
+    HANDLER_CHASE_THEN_LEAP_FROM_INTRO,
+    HANDLER_FALL_THEN_SLAM_FROM_RESOLVE_CONTACT_WITH_PLAYER,
+    HANDLER_INTRO_WITH_PRELUDE_FROM_REACT_TO_PROJECTILE,
+    HANDLER_CHASE_THEN_LEAP_FROM_ANIMATION_THEN_JUMP_OR_CHASE_FACING_MATCHES,
+    HANDLER_CHASE_THEN_LEAP_FROM_JUMP_AND_LAND_STEP4,
+    HANDLER_DEFEAT_FOG_FROM_DAMAGEABLE_WITH_EMITTER_STEP0,
+    HANDLER_ANIMATION_THEN_JUMP_OR_CHASE_FROM_DAMAGEABLE_WITH_EMITTER_STEP1,
+    HANDLER_ANIMATION_THEN_JUMP_OR_CHASE_FROM_DAMAGEABLE_WITH_EMITTER_STEP2,
+    HANDLER_SLAM_AND_CREATE_EMITTERS_FROM_FALL_THEN_SLAM_INIT,
+    HANDLER_ANIMATION_THEN_JUMP_OR_CHASE_FROM_ANIMATION_THEN_RESUME,
+    HANDLER_DEFEAT_FOG_FROM_ANIMATION_THEN_RESUME_AT_ANIMATION_END,
+    HANDLER_DEFEAT_FOG_FROM_ANIMATION_THEN_RESUME_DURING_ANIMATION,
+    HANDLER_JUMP_AND_LAND_FROM_ANIMATION_THEN_JUMP_OR_CHASE_FACING_DIFFERS,
+    HANDLER_SLAM_AND_CREATE_EMITTERS_FROM_FALL_THEN_SLAM_STEP5,
+    HANDLER_UNTIL_BIT_SET_FROM_REACT_TO_PROJECTILE,
+    HANDLER_SLAM_AND_CREATE_EMITTERS_FROM_CHASE_THEN_LEAP,
+    HANDLER_DEFEAT_FOG_FROM_REACT_TO_GROUND_POUND_DIVE,
+    HANDLER_DEFEAT_SCALE_UP_THEN_DOWN_FROM_RESOLVE_CONTACT_WITH_PLAYER,
+    HANDLER_FALL_THEN_SLAM_FROM_REACT_TO_PROJECTILE_CHECK,
+    HANDLER_CHASE_THEN_LEAP_FROM_JUMP_AND_LAND_STEP6,
+};
+
+enum {
+    HANDLER_DEFEAT_FOG_FROM_RESOLVE_CONTACT_WITH_PLAYER,
+    HANDLER_CHASE_THEN_LEAP_FROM_ANIMATION_THEN_JUMP_OR_CHASE_FACING_DIFFERS,
+    HANDLER_FALL_THEN_SLAM_FROM_REACT_TO_PROJECTILE,
+    HANDLER_DAMAGEABLE_WITH_EMITTER_FROM_SLAM_AND_CREATE_EMITTERS,
+    HANDLER_DEFEAT_FOG_FROM_DEFEAT_SCALE_UP_THEN_DOWN,
+    HANDLER_ANIMATION_THEN_RESUME_FROM_FALL_THEN_SLAM,
+    HANDLER_INTRO_FROM_REACT_TO_PROJECTILE,
+    HANDLER_FALL_THEN_SLAM_FROM_RESOLVE_CONTACT_WITH_PLAYER_CHECK,
+    HANDLER_ANIMATION_THEN_RESUME_FROM_RESOLVE_CONTACT_WITH_PLAYER,
+};
+
 template <class T> static inline BOOL IsPowerEqual(T value, s32 comparand) {
     return value == comparand;
 }
@@ -49,92 +112,29 @@ const ColliderParams gBossPackunColliderParams = {0x18000, 0x10000, 0x14000, 0x1
                                                   0,       0xd3,    0xfffe,  0,       ResolveEnemyOrPlayerContact};
 ProcessKindRecord gBossPackunRecord = {{CreateBossPackun, 0x77, 0x8a}, BossPackun::LoadBossPackunFiles};
 
-inline BossPackunFn BossPackun::DefeatFogFromReactToProjectile() {
-    return &BossPackun::AdvanceDefeatFog;
-}
-
-inline BossPackunFn BossPackun::JumpAndLandFromAnimationThenJumpOrChaseFacingMatches() {
-    return &BossPackun::AdvanceJumpAndLand;
-}
-
-inline BossPackunFn BossPackun::AnimationThenJumpOrChaseFromDamageableWithEmitterStep0() {
-    return &BossPackun::AdvanceAnimationThenJumpOrChase;
-}
-
-inline BossPackunFn BossPackun::DefeatFogFromReactToBlueShellSlide() {
-    return &BossPackun::AdvanceDefeatFog;
-}
-
-inline BossPackunFn BossPackun::FallThenSlamFromReactToBlueShellSlideDamage90Check() {
-    return &BossPackun::AdvanceFallThenSlam;
-}
-
-inline BossPackunFn BossPackun::FallThenSlamFromReactToBlueShellSlideDamage90() {
-    return &BossPackun::AdvanceFallThenSlam;
-}
-
-inline BossPackunFn BossPackun::FallThenSlamFromReactToBlueShellSlideCheck() {
-    return &BossPackun::AdvanceFallThenSlam;
-}
-
-inline BossPackunFn BossPackun::FallThenSlamFromReactToBlueShellSlide() {
-    return &BossPackun::AdvanceFallThenSlam;
-}
-
-inline BossPackunFn BossPackun::AnimationThenResumeFromReactToGroundPoundDive() {
-    return &BossPackun::AdvanceAnimationThenResume;
-}
-
-inline BossPackunFn BossPackun::DefeatScaleUpThenDownFromReactToGroundPoundDive() {
-    return &BossPackun::AdvanceDefeatScaleUpThenDown;
-}
-
-inline BossPackunFn BossPackun::DefeatFogFromDamageableWithEmitterStep2() {
-    return &BossPackun::AdvanceDefeatFog;
-}
-
-inline BossPackunFn BossPackun::FallThenSlamFromReactToPlayerAttack() {
-    return &BossPackun::AdvanceFallThenSlam;
-}
-
-inline BossPackunFn BossPackun::UntilBitSetFromApplyBoundsContactDamageAfterDamage() {
-    return &BossPackun::AdvanceUntilBitSet;
-}
-
-inline BossPackunFn BossPackun::AnimationThenResumeFromApplyBoundsContactDamage() {
-    return &BossPackun::AdvanceAnimationThenResume;
-}
-
-inline BossPackunFn BossPackun::DefeatScaleUpThenDownFromApplyBoundsContactDamage() {
-    return &BossPackun::AdvanceDefeatScaleUpThenDown;
-}
-
-inline BossPackunFn BossPackun::DefeatFogFromApplyBoundsContactDamageNotGiant() {
-    return &BossPackun::AdvanceDefeatFog;
-}
-
-inline BossPackunFn BossPackun::UntilBitSetFromApplyBoundsContactDamage() {
-    return &BossPackun::AdvanceUntilBitSet;
-}
-
-inline BossPackunFn BossPackun::IntroFromApplyBoundsContactDamage() {
-    return &BossPackun::AdvanceIntro;
-}
-
-inline BossPackunFn BossPackun::IntroWithPreludeFromApplyBoundsContactDamage() {
-    return &BossPackun::AdvanceIntroWithPrelude;
-}
-
-inline BossPackunFn BossPackun::DefeatFogFromApplyBoundsContactDamageDamage10() {
-    return &BossPackun::AdvanceDefeatFog;
-}
-
-inline BossPackunFn BossPackun::IntroWithPreludeFromUntilBitSet() {
-    return &BossPackun::AdvanceIntroWithPrelude;
-}
-
-inline BossPackunFn BossPackun::IntroFromUntilBitSet() {
-    return &BossPackun::AdvanceIntro;
+inline BossPackunFn BossPackun::HandlerForGroup1(s32 use) {
+    return use == HANDLER_INTRO_FROM_UNTIL_BIT_SET ? &BossPackun::AdvanceIntro
+           : use == HANDLER_INTRO_WITH_PRELUDE_FROM_UNTIL_BIT_SET ? &BossPackun::AdvanceIntroWithPrelude
+           : use == HANDLER_DEFEAT_FOG_FROM_APPLY_BOUNDS_CONTACT_DAMAGE_DAMAGE10 ? &BossPackun::AdvanceDefeatFog
+           : use == HANDLER_INTRO_WITH_PRELUDE_FROM_APPLY_BOUNDS_CONTACT_DAMAGE ? &BossPackun::AdvanceIntroWithPrelude
+           : use == HANDLER_INTRO_FROM_APPLY_BOUNDS_CONTACT_DAMAGE ? &BossPackun::AdvanceIntro
+           : use == HANDLER_UNTIL_BIT_SET_FROM_APPLY_BOUNDS_CONTACT_DAMAGE ? &BossPackun::AdvanceUntilBitSet
+           : use == HANDLER_DEFEAT_FOG_FROM_APPLY_BOUNDS_CONTACT_DAMAGE_NOT_GIANT ? &BossPackun::AdvanceDefeatFog
+           : use == HANDLER_DEFEAT_SCALE_UP_THEN_DOWN_FROM_APPLY_BOUNDS_CONTACT_DAMAGE ? &BossPackun::AdvanceDefeatScaleUpThenDown
+           : use == HANDLER_ANIMATION_THEN_RESUME_FROM_APPLY_BOUNDS_CONTACT_DAMAGE ? &BossPackun::AdvanceAnimationThenResume
+           : use == HANDLER_UNTIL_BIT_SET_FROM_APPLY_BOUNDS_CONTACT_DAMAGE_AFTER_DAMAGE ? &BossPackun::AdvanceUntilBitSet
+           : use == HANDLER_FALL_THEN_SLAM_FROM_REACT_TO_PLAYER_ATTACK ? &BossPackun::AdvanceFallThenSlam
+           : use == HANDLER_DEFEAT_FOG_FROM_DAMAGEABLE_WITH_EMITTER_STEP2 ? &BossPackun::AdvanceDefeatFog
+           : use == HANDLER_DEFEAT_SCALE_UP_THEN_DOWN_FROM_REACT_TO_GROUND_POUND_DIVE ? &BossPackun::AdvanceDefeatScaleUpThenDown
+           : use == HANDLER_ANIMATION_THEN_RESUME_FROM_REACT_TO_GROUND_POUND_DIVE ? &BossPackun::AdvanceAnimationThenResume
+           : use == HANDLER_FALL_THEN_SLAM_FROM_REACT_TO_BLUE_SHELL_SLIDE ? &BossPackun::AdvanceFallThenSlam
+           : use == HANDLER_FALL_THEN_SLAM_FROM_REACT_TO_BLUE_SHELL_SLIDE_CHECK ? &BossPackun::AdvanceFallThenSlam
+           : use == HANDLER_FALL_THEN_SLAM_FROM_REACT_TO_BLUE_SHELL_SLIDE_DAMAGE90 ? &BossPackun::AdvanceFallThenSlam
+           : use == HANDLER_FALL_THEN_SLAM_FROM_REACT_TO_BLUE_SHELL_SLIDE_DAMAGE90_CHECK ? &BossPackun::AdvanceFallThenSlam
+           : use == HANDLER_DEFEAT_FOG_FROM_REACT_TO_BLUE_SHELL_SLIDE ? &BossPackun::AdvanceDefeatFog
+           : use == HANDLER_ANIMATION_THEN_JUMP_OR_CHASE_FROM_DAMAGEABLE_WITH_EMITTER_STEP0 ? &BossPackun::AdvanceAnimationThenJumpOrChase
+           : use == HANDLER_DEFEAT_FOG_FROM_REACT_TO_PROJECTILE ? &BossPackun::AdvanceDefeatFog
+           : &BossPackun::AdvanceJumpAndLand;
 }
 
 static inline void SetColliderHalfWidthAndSlamOffset(BossPackun *bossPackun) {
@@ -146,96 +146,30 @@ static inline void SetColliderHalfWidthAndSlamOffset(BossPackun *bossPackun) {
     }
 }
 
-inline BossPackunFn BossPackun::UntilBitSetFromTryInitOnCreate() {
-    return &BossPackun::AdvanceUntilBitSet;
-}
-
-inline BossPackunFn BossPackun::DefeatFogFromFallThenSlam() {
-    return &BossPackun::AdvanceDefeatFog;
-}
-
-inline BossPackunFn BossPackun::ChaseThenLeapFromIntroWithPrelude() {
-    return &BossPackun::AdvanceChaseThenLeap;
-}
-
-inline BossPackunFn BossPackun::ChaseThenLeapFromIntro() {
-    return &BossPackun::AdvanceChaseThenLeap;
-}
-
-inline BossPackunFn BossPackun::FallThenSlamFromResolveContactWithPlayer() {
-    return &BossPackun::AdvanceFallThenSlam;
-}
-
-inline BossPackunFn BossPackun::IntroWithPreludeFromReactToProjectile() {
-    return &BossPackun::AdvanceIntroWithPrelude;
-}
-
-inline BossPackunFn BossPackun::ChaseThenLeapFromAnimationThenJumpOrChaseFacingMatches() {
-    return &BossPackun::AdvanceChaseThenLeap;
-}
-
-inline BossPackunFn BossPackun::ChaseThenLeapFromJumpAndLandStep4() {
-    return &BossPackun::AdvanceChaseThenLeap;
-}
-
-inline BossPackunFn BossPackun::DefeatFogFromDamageableWithEmitterStep0() {
-    return &BossPackun::AdvanceDefeatFog;
-}
-
-inline BossPackunFn BossPackun::AnimationThenJumpOrChaseFromDamageableWithEmitterStep1() {
-    return &BossPackun::AdvanceAnimationThenJumpOrChase;
-}
-
-inline BossPackunFn BossPackun::AnimationThenJumpOrChaseFromDamageableWithEmitterStep2() {
-    return &BossPackun::AdvanceAnimationThenJumpOrChase;
-}
-
-inline BossPackunFn BossPackun::SlamAndCreateEmittersFromFallThenSlamInit() {
-    return &BossPackun::AdvanceSlamAndCreateEmitters;
-}
-
-inline BossPackunFn BossPackun::AnimationThenJumpOrChaseFromAnimationThenResume() {
-    return &BossPackun::AdvanceAnimationThenJumpOrChase;
-}
-
-inline BossPackunFn BossPackun::DefeatFogFromAnimationThenResumeAtAnimationEnd() {
-    return &BossPackun::AdvanceDefeatFog;
-}
-
-inline BossPackunFn BossPackun::DefeatFogFromAnimationThenResumeDuringAnimation() {
-    return &BossPackun::AdvanceDefeatFog;
-}
-
-inline BossPackunFn BossPackun::JumpAndLandFromAnimationThenJumpOrChaseFacingDiffers() {
-    return &BossPackun::AdvanceJumpAndLand;
-}
-
-inline BossPackunFn BossPackun::SlamAndCreateEmittersFromFallThenSlamStep5() {
-    return &BossPackun::AdvanceSlamAndCreateEmitters;
-}
-
-inline BossPackunFn BossPackun::UntilBitSetFromReactToProjectile() {
-    return &BossPackun::AdvanceUntilBitSet;
-}
-
-inline BossPackunFn BossPackun::SlamAndCreateEmittersFromChaseThenLeap() {
-    return &BossPackun::AdvanceSlamAndCreateEmitters;
-}
-
-inline BossPackunFn BossPackun::DefeatFogFromReactToGroundPoundDive() {
-    return &BossPackun::AdvanceDefeatFog;
-}
-
-inline BossPackunFn BossPackun::DefeatScaleUpThenDownFromResolveContactWithPlayer() {
-    return &BossPackun::AdvanceDefeatScaleUpThenDown;
-}
-
-inline BossPackunFn BossPackun::FallThenSlamFromReactToProjectileCheck() {
-    return &BossPackun::AdvanceFallThenSlam;
-}
-
-inline BossPackunFn BossPackun::ChaseThenLeapFromJumpAndLandStep6() {
-    return &BossPackun::AdvanceChaseThenLeap;
+inline BossPackunFn BossPackun::HandlerForGroup2(s32 use) {
+    return use == HANDLER_CHASE_THEN_LEAP_FROM_JUMP_AND_LAND_STEP6 ? &BossPackun::AdvanceChaseThenLeap
+           : use == HANDLER_FALL_THEN_SLAM_FROM_REACT_TO_PROJECTILE_CHECK ? &BossPackun::AdvanceFallThenSlam
+           : use == HANDLER_DEFEAT_SCALE_UP_THEN_DOWN_FROM_RESOLVE_CONTACT_WITH_PLAYER ? &BossPackun::AdvanceDefeatScaleUpThenDown
+           : use == HANDLER_DEFEAT_FOG_FROM_REACT_TO_GROUND_POUND_DIVE ? &BossPackun::AdvanceDefeatFog
+           : use == HANDLER_SLAM_AND_CREATE_EMITTERS_FROM_CHASE_THEN_LEAP ? &BossPackun::AdvanceSlamAndCreateEmitters
+           : use == HANDLER_UNTIL_BIT_SET_FROM_REACT_TO_PROJECTILE ? &BossPackun::AdvanceUntilBitSet
+           : use == HANDLER_SLAM_AND_CREATE_EMITTERS_FROM_FALL_THEN_SLAM_STEP5 ? &BossPackun::AdvanceSlamAndCreateEmitters
+           : use == HANDLER_JUMP_AND_LAND_FROM_ANIMATION_THEN_JUMP_OR_CHASE_FACING_DIFFERS ? &BossPackun::AdvanceJumpAndLand
+           : use == HANDLER_DEFEAT_FOG_FROM_ANIMATION_THEN_RESUME_DURING_ANIMATION ? &BossPackun::AdvanceDefeatFog
+           : use == HANDLER_DEFEAT_FOG_FROM_ANIMATION_THEN_RESUME_AT_ANIMATION_END ? &BossPackun::AdvanceDefeatFog
+           : use == HANDLER_ANIMATION_THEN_JUMP_OR_CHASE_FROM_ANIMATION_THEN_RESUME ? &BossPackun::AdvanceAnimationThenJumpOrChase
+           : use == HANDLER_SLAM_AND_CREATE_EMITTERS_FROM_FALL_THEN_SLAM_INIT ? &BossPackun::AdvanceSlamAndCreateEmitters
+           : use == HANDLER_ANIMATION_THEN_JUMP_OR_CHASE_FROM_DAMAGEABLE_WITH_EMITTER_STEP2 ? &BossPackun::AdvanceAnimationThenJumpOrChase
+           : use == HANDLER_ANIMATION_THEN_JUMP_OR_CHASE_FROM_DAMAGEABLE_WITH_EMITTER_STEP1 ? &BossPackun::AdvanceAnimationThenJumpOrChase
+           : use == HANDLER_DEFEAT_FOG_FROM_DAMAGEABLE_WITH_EMITTER_STEP0 ? &BossPackun::AdvanceDefeatFog
+           : use == HANDLER_CHASE_THEN_LEAP_FROM_JUMP_AND_LAND_STEP4 ? &BossPackun::AdvanceChaseThenLeap
+           : use == HANDLER_CHASE_THEN_LEAP_FROM_ANIMATION_THEN_JUMP_OR_CHASE_FACING_MATCHES ? &BossPackun::AdvanceChaseThenLeap
+           : use == HANDLER_INTRO_WITH_PRELUDE_FROM_REACT_TO_PROJECTILE ? &BossPackun::AdvanceIntroWithPrelude
+           : use == HANDLER_FALL_THEN_SLAM_FROM_RESOLVE_CONTACT_WITH_PLAYER ? &BossPackun::AdvanceFallThenSlam
+           : use == HANDLER_CHASE_THEN_LEAP_FROM_INTRO ? &BossPackun::AdvanceChaseThenLeap
+           : use == HANDLER_CHASE_THEN_LEAP_FROM_INTRO_WITH_PRELUDE ? &BossPackun::AdvanceChaseThenLeap
+           : use == HANDLER_UNTIL_BIT_SET_FROM_TRY_INIT_ON_CREATE ? &BossPackun::AdvanceUntilBitSet
+           : &BossPackun::AdvanceDefeatFog;
 }
 
 Process *CreateBossPackun() {
@@ -333,7 +267,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
                 StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
                 AddDamageAndStartBlink(0x5a);
                 AddGaugeValueClamped(0, 10);
-                SetCurrentFunc(DefeatScaleUpThenDownFromResolveContactWithPlayer(), 0);
+                SetCurrentFunc(HandlerForGroup2(HANDLER_DEFEAT_SCALE_UP_THEN_DOWN_FROM_RESOLVE_CONTACT_WITH_PLAYER), 0);
             } else {
                 if (IsPowerEqual(player->mPower, SLOT_PLAYER_STATE_POWER_TINY)) {
                     CreateEmitterAt(0xe2, &otherPos);
@@ -354,7 +288,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
                         }
                     }
                     player->mMoveSpeed = stompPushSpeed;
-                    SetCurrentFunc(AnimationThenResumeFromResolveContactWithPlayer(), 0);
+                    SetCurrentFunc(HandlerForGroup3(HANDLER_ANIMATION_THEN_RESUME_FROM_RESOLVE_CONTACT_WITH_PLAYER), 0);
                 } else {
                     player->TryJumpWithSpeed(0x2480, 0, 0, 1, 0);
                     s32 finalPushSpeed;
@@ -364,7 +298,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
                         finalPushSpeed = -0x1800;
                     }
                     player->mMoveSpeed = finalPushSpeed;
-                    SetCurrentFunc(DefeatFogFromResolveContactWithPlayer(), 0);
+                    SetCurrentFunc(HandlerForGroup3(HANDLER_DEFEAT_FOG_FROM_RESOLVE_CONTACT_WITH_PLAYER), 0);
                 }
             }
         } else if (contactResult == 2) {
@@ -404,7 +338,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
         }
         player->mMoveSpeed = sidePushSpeed;
         if (IsPowerEqual(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-            BossPackunFn fallFunc = FallThenSlamFromResolveContactWithPlayerCheck();
+            BossPackunFn fallFunc = HandlerForGroup3(HANDLER_FALL_THEN_SLAM_FROM_RESOLVE_CONTACT_WITH_PLAYER_CHECK);
             if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &fallFunc) && mDamageableKind == 0 &&
                 mScalePulseRemaining == 0) {
                 mScalePulseRemaining = 0x18;
@@ -425,7 +359,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
                 CreateSecondEmitterAt(0xf, emitterPos);
                 CreateSecondEmitterAt(0x10, emitterPos);
                 StartSoundId(SE_PLY_CLASH_2, &mPos);
-                SetCurrentFunc(FallThenSlamFromResolveContactWithPlayer(), 0);
+                SetCurrentFunc(HandlerForGroup2(HANDLER_FALL_THEN_SLAM_FROM_RESOLVE_CONTACT_WITH_PLAYER), 0);
             }
         } else {
             mHasPlayerContact = 1;
@@ -438,15 +372,15 @@ void BossPackun::ReactToProjectile() {
     if (mBlinkTimer != 0) {
         return;
     }
-    BossPackunFn untilBitSetFunc = UntilBitSetFromReactToProjectile();
+    BossPackunFn untilBitSetFunc = HandlerForGroup2(HANDLER_UNTIL_BIT_SET_FROM_REACT_TO_PROJECTILE);
     if (func_ov015_02132f80_inline_b(&mCurrentFunc, &untilBitSetFunc)) {
         return;
     }
-    BossPackunFn introFunc = IntroFromReactToProjectile();
+    BossPackunFn introFunc = HandlerForGroup3(HANDLER_INTRO_FROM_REACT_TO_PROJECTILE);
     if (func_ov015_02132f80_inline_b(&mCurrentFunc, &introFunc)) {
         return;
     }
-    BossPackunFn preludeFunc = IntroWithPreludeFromReactToProjectile();
+    BossPackunFn preludeFunc = HandlerForGroup2(HANDLER_INTRO_WITH_PRELUDE_FROM_REACT_TO_PROJECTILE);
     if (func_ov015_02132f80_inline_b(&mCurrentFunc, &preludeFunc)) {
         return;
     }
@@ -457,14 +391,14 @@ void BossPackun::ReactToProjectile() {
     }
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
     if (mDamageableKind == 1) {
-        SetCurrentFunc(DefeatFogFromReactToProjectile(), 0);
+        SetCurrentFunc(HandlerForGroup1(HANDLER_DEFEAT_FOG_FROM_REACT_TO_PROJECTILE), 0);
         return;
     }
-    BossPackunFn fallFunc = FallThenSlamFromReactToProjectileCheck();
+    BossPackunFn fallFunc = HandlerForGroup2(HANDLER_FALL_THEN_SLAM_FROM_REACT_TO_PROJECTILE_CHECK);
     if (func_ov015_02132f80_inline_b(&mCurrentFunc, &fallFunc)) {
         return;
     }
-    SetCurrentFunc(FallThenSlamFromReactToProjectile(), 0);
+    SetCurrentFunc(HandlerForGroup3(HANDLER_FALL_THEN_SLAM_FROM_REACT_TO_PROJECTILE), 0);
 }
 
 void BossPackun::ReactToBlueShellSlide() {
@@ -488,17 +422,17 @@ void BossPackun::ReactToBlueShellSlide() {
     if (mDamageTaken >= 0x5a) {
         StartSoundId(SE_EMY_KAME_KERU, &mPos);
         if (mDamageableKind == 1) {
-            SetCurrentFunc(DefeatFogFromReactToBlueShellSlide(), 0);
+            SetCurrentFunc(HandlerForGroup1(HANDLER_DEFEAT_FOG_FROM_REACT_TO_BLUE_SHELL_SLIDE), 0);
         } else {
-            BossPackunFn fallFunc = FallThenSlamFromReactToBlueShellSlideDamage90Check();
+            BossPackunFn fallFunc = HandlerForGroup1(HANDLER_FALL_THEN_SLAM_FROM_REACT_TO_BLUE_SHELL_SLIDE_DAMAGE90_CHECK);
             if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &fallFunc)) {
-                SetCurrentFunc(FallThenSlamFromReactToBlueShellSlideDamage90(), 0);
+                SetCurrentFunc(HandlerForGroup1(HANDLER_FALL_THEN_SLAM_FROM_REACT_TO_BLUE_SHELL_SLIDE_DAMAGE90), 0);
             }
         }
     } else {
-        BossPackunFn otherFallFunc = FallThenSlamFromReactToBlueShellSlideCheck();
+        BossPackunFn otherFallFunc = HandlerForGroup1(HANDLER_FALL_THEN_SLAM_FROM_REACT_TO_BLUE_SHELL_SLIDE_CHECK);
         if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &otherFallFunc)) {
-            SetCurrentFunc(FallThenSlamFromReactToBlueShellSlide(), 0);
+            SetCurrentFunc(HandlerForGroup1(HANDLER_FALL_THEN_SLAM_FROM_REACT_TO_BLUE_SHELL_SLIDE), 0);
         }
     }
 }
@@ -544,9 +478,9 @@ void BossPackun::ReactToGroundPoundDive() {
                 }
             }
             player->mMoveSpeed = pushSpeed;
-            SetCurrentFunc(AnimationThenResumeFromReactToGroundPoundDive(), 0);
+            SetCurrentFunc(HandlerForGroup1(HANDLER_ANIMATION_THEN_RESUME_FROM_REACT_TO_GROUND_POUND_DIVE), 0);
         } else if (IsPowerEqual(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-            SetCurrentFunc(DefeatScaleUpThenDownFromReactToGroundPoundDive(), 0);
+            SetCurrentFunc(HandlerForGroup1(HANDLER_DEFEAT_SCALE_UP_THEN_DOWN_FROM_REACT_TO_GROUND_POUND_DIVE), 0);
         } else {
             player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
             s32 finalPushSpeed;
@@ -556,7 +490,7 @@ void BossPackun::ReactToGroundPoundDive() {
                 finalPushSpeed = -0x1800;
             }
             player->mMoveSpeed = finalPushSpeed;
-            SetCurrentFunc(DefeatFogFromReactToGroundPoundDive(), 0);
+            SetCurrentFunc(HandlerForGroup2(HANDLER_DEFEAT_FOG_FROM_REACT_TO_GROUND_POUND_DIVE), 0);
         }
     } else {
         mHasPlayerContact = 1;
@@ -579,7 +513,7 @@ void BossPackun::ReactToGroundPoundDive() {
 
 void BossPackun::ReactToPlayerAttack() {
     AddDamageAndStartBlink(0x5a);
-    SetCurrentFunc(FallThenSlamFromReactToPlayerAttack(), 0);
+    SetCurrentFunc(HandlerForGroup1(HANDLER_FALL_THEN_SLAM_FROM_REACT_TO_PLAYER_ATTACK), 0);
 }
 
 s32 BossPackun::ApplyBoundsContactDamage() {
@@ -664,7 +598,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
         }
         AddDamageAndStartBlink(damageAmount);
         if (mDamageTaken < 0x5a) {
-            BossPackunFn untilBitSetFunc = UntilBitSetFromApplyBoundsContactDamageAfterDamage();
+            BossPackunFn untilBitSetFunc = HandlerForGroup1(HANDLER_UNTIL_BIT_SET_FROM_APPLY_BOUNDS_CONTACT_DAMAGE_AFTER_DAMAGE);
             s32 speedAway;
             if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &untilBitSetFunc)) {
                 player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
@@ -679,13 +613,13 @@ s32 BossPackun::ApplyBoundsContactDamage() {
                         speedAway = -speedAway;
                     }
                 }
-                SetCurrentFunc(AnimationThenResumeFromApplyBoundsContactDamage(), 0);
+                SetCurrentFunc(HandlerForGroup1(HANDLER_ANIMATION_THEN_RESUME_FROM_APPLY_BOUNDS_CONTACT_DAMAGE), 0);
             }
             player->mMoveSpeed = speedAway;
             return 1;
         }
         if (IsPowerEqual(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-            SetCurrentFunc(DefeatScaleUpThenDownFromApplyBoundsContactDamage(), 0);
+            SetCurrentFunc(HandlerForGroup1(HANDLER_DEFEAT_SCALE_UP_THEN_DOWN_FROM_APPLY_BOUNDS_CONTACT_DAMAGE), 0);
         } else {
             player->TryJumpWithSpeed(0x2480, 0, 0, 1, 0);
             s32 speedBack;
@@ -695,21 +629,21 @@ s32 BossPackun::ApplyBoundsContactDamage() {
                 speedBack = -0x1800;
             }
             player->mMoveSpeed = speedBack;
-            SetCurrentFunc(DefeatFogFromApplyBoundsContactDamageNotGiant(), 0);
+            SetCurrentFunc(HandlerForGroup1(HANDLER_DEFEAT_FOG_FROM_APPLY_BOUNDS_CONTACT_DAMAGE_NOT_GIANT), 0);
         }
         return -1;
     }
-    BossPackunFn otherUntilBitSetFunc = UntilBitSetFromApplyBoundsContactDamage();
+    BossPackunFn otherUntilBitSetFunc = HandlerForGroup1(HANDLER_UNTIL_BIT_SET_FROM_APPLY_BOUNDS_CONTACT_DAMAGE);
     if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &otherUntilBitSetFunc)) {
-        BossPackunFn introFunc = IntroFromApplyBoundsContactDamage();
+        BossPackunFn introFunc = HandlerForGroup1(HANDLER_INTRO_FROM_APPLY_BOUNDS_CONTACT_DAMAGE);
         if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &introFunc)) {
-            BossPackunFn preludeFunc = IntroWithPreludeFromApplyBoundsContactDamage();
+            BossPackunFn preludeFunc = HandlerForGroup1(HANDLER_INTRO_WITH_PRELUDE_FROM_APPLY_BOUNDS_CONTACT_DAMAGE);
             if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &preludeFunc)) {
                 StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
                 AddDamageAndStartBlink(10);
                 if (mDamageTaken >= 0x5a) {
                     StartSoundId(SE_EMY_KAME_KERU, &mPos);
-                    SetCurrentFunc(DefeatFogFromApplyBoundsContactDamageDamage10(), 0);
+                    SetCurrentFunc(HandlerForGroup1(HANDLER_DEFEAT_FOG_FROM_APPLY_BOUNDS_CONTACT_DAMAGE_DAMAGE10), 0);
                 }
             }
         }
@@ -752,7 +686,7 @@ BOOL BossPackun::AdvanceUntilBitSet(s32 funcArgument) {
             }
             if ((mFlagMask & gFlags) != 0) {
                 mCollider.AddToColliderList();
-                SetCurrentFunc(IntroWithPreludeFromUntilBitSet(), 0);
+                SetCurrentFunc(HandlerForGroup1(HANDLER_INTRO_WITH_PRELUDE_FROM_UNTIL_BIT_SET), 0);
             }
         } else {
             s32 frameNumberAgain = mModelAndAnimation.mFrameIndexCounter.mFramePosition >> 12;
@@ -767,7 +701,7 @@ BOOL BossPackun::AdvanceUntilBitSet(s32 funcArgument) {
                 AddDamageAndStartBlink(0);
                 mBlinkTimer = 0x5a;
                 mCollider.AddToColliderList();
-                SetCurrentFunc(IntroFromUntilBitSet(), 0);
+                SetCurrentFunc(HandlerForGroup1(HANDLER_INTRO_FROM_UNTIL_BIT_SET), 0);
             }
         }
     }
@@ -790,7 +724,7 @@ BOOL BossPackun::AdvanceIntro(s32 funcArgument) {
         mModelAndAnimation.AdvanceAnimationBlend();
         if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
             mCounter = 0;
-            SetCurrentFunc(ChaseThenLeapFromIntro(), 0);
+            SetCurrentFunc(HandlerForGroup2(HANDLER_CHASE_THEN_LEAP_FROM_INTRO), 0);
             StartDefaultActionWithGroundMove(GetObjectBySlot(0));
             gCourseGateFlags &= ~1;
             gTimeRemainingGateFlags &= ~0x10;
@@ -831,7 +765,7 @@ BOOL BossPackun::AdvanceIntroWithPrelude(s32 funcArgument) {
             case BOSS_PACKUN_INTRO_STEP_UNTIL_ANIMATION_END:
                 mModelAndAnimation.AdvanceAnimationBlend();
                 if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
-                    SetCurrentFunc(ChaseThenLeapFromIntroWithPrelude(), 0);
+                    SetCurrentFunc(HandlerForGroup2(HANDLER_CHASE_THEN_LEAP_FROM_INTRO_WITH_PRELUDE), 0);
                     StartDefaultActionWithGroundMove(GetObjectBySlot(0));
                     gCourseGateFlags &= ~1;
                     gTimeRemainingGateFlags &= ~0x10;
@@ -1075,7 +1009,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                             StartShakeOnMatchingSlots(6, mContainingRectId);
                             mStep = BOSS_PACKUN_CHASE_STEP_UNTIL_LANDED_ANIMATION_END;
                         } else {
-                            SetCurrentFunc(SlamAndCreateEmittersFromChaseThenLeap(), 0);
+                            SetCurrentFunc(HandlerForGroup2(HANDLER_SLAM_AND_CREATE_EMITTERS_FROM_CHASE_THEN_LEAP), 0);
                         }
                         mUnk_6e6 = 0;
                     }
@@ -1211,7 +1145,7 @@ BOOL BossPackun::AdvanceSlamAndCreateEmitters(s32 funcArgument) {
                 CreateSecondManagerEmitterWithWord(12, mPos, &mPos.y);
                 CreateSecondManagerEmitterWithWord(13, mPos, &mPos.y);
             }
-            SetCurrentFunc(DamageableWithEmitterFromSlamAndCreateEmitters(), 0);
+            SetCurrentFunc(HandlerForGroup3(HANDLER_DAMAGEABLE_WITH_EMITTER_FROM_SLAM_AND_CREATE_EMITTERS), 0);
         }
     }
     return TRUE;
@@ -1246,10 +1180,10 @@ BOOL BossPackun::AdvanceDamageableWithEmitter(s32 funcArgument) {
                             mCounter = (3 - mDamageTaken / 30) * 180;
                             mStep = BOSS_PACKUN_DAMAGEABLE_STEP_UNTIL_COUNTER_OR_DAMAGE;
                         } else {
-                            SetCurrentFunc(AnimationThenJumpOrChaseFromDamageableWithEmitterStep0(), 0);
+                            SetCurrentFunc(HandlerForGroup1(HANDLER_ANIMATION_THEN_JUMP_OR_CHASE_FROM_DAMAGEABLE_WITH_EMITTER_STEP0), 0);
                         }
                     } else {
-                        SetCurrentFunc(DefeatFogFromDamageableWithEmitterStep0(), 0);
+                        SetCurrentFunc(HandlerForGroup2(HANDLER_DEFEAT_FOG_FROM_DAMAGEABLE_WITH_EMITTER_STEP0), 0);
                     }
                 }
                 break;
@@ -1263,15 +1197,15 @@ BOOL BossPackun::AdvanceDamageableWithEmitter(s32 funcArgument) {
                         mStep = BOSS_PACKUN_DAMAGEABLE_STEP_UNTIL_END_ANIMATION_END;
                     }
                 } else {
-                    SetCurrentFunc(AnimationThenJumpOrChaseFromDamageableWithEmitterStep1(), 0);
+                    SetCurrentFunc(HandlerForGroup2(HANDLER_ANIMATION_THEN_JUMP_OR_CHASE_FROM_DAMAGEABLE_WITH_EMITTER_STEP1), 0);
                 }
                 break;
             case BOSS_PACKUN_DAMAGEABLE_STEP_UNTIL_END_ANIMATION_END:
                 if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
                     if (mDamageTaken < 0x5a) {
-                        SetCurrentFunc(AnimationThenJumpOrChaseFromDamageableWithEmitterStep2(), 0);
+                        SetCurrentFunc(HandlerForGroup2(HANDLER_ANIMATION_THEN_JUMP_OR_CHASE_FROM_DAMAGEABLE_WITH_EMITTER_STEP2), 0);
                     } else {
-                        SetCurrentFunc(DefeatFogFromDamageableWithEmitterStep2(), 0);
+                        SetCurrentFunc(HandlerForGroup1(HANDLER_DEFEAT_FOG_FROM_DAMAGEABLE_WITH_EMITTER_STEP2), 0);
                     }
                 } else if ((((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition << 4) >> 16) >= 10) {
                     isEmitting = 0;
@@ -1298,12 +1232,12 @@ BOOL BossPackun::AdvanceAnimationThenResume(s32 funcArgument) {
         mModelAndAnimation.AdvanceAnimationBlend();
         if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
             if (mDamageTaken < 0x5a) {
-                SetCurrentFunc(AnimationThenJumpOrChaseFromAnimationThenResume(), 0);
+                SetCurrentFunc(HandlerForGroup2(HANDLER_ANIMATION_THEN_JUMP_OR_CHASE_FROM_ANIMATION_THEN_RESUME), 0);
             } else {
-                SetCurrentFunc(DefeatFogFromAnimationThenResumeAtAnimationEnd(), 0);
+                SetCurrentFunc(HandlerForGroup2(HANDLER_DEFEAT_FOG_FROM_ANIMATION_THEN_RESUME_AT_ANIMATION_END), 0);
             }
         } else if (mDamageTaken >= 0x5a) {
-            SetCurrentFunc(DefeatFogFromAnimationThenResumeDuringAnimation(), 0);
+            SetCurrentFunc(HandlerForGroup2(HANDLER_DEFEAT_FOG_FROM_ANIMATION_THEN_RESUME_DURING_ANIMATION), 0);
         }
     }
     return TRUE;
@@ -1320,14 +1254,14 @@ BOOL BossPackun::AdvanceAnimationThenJumpOrChase(s32 funcArgument) {
         if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
             if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
                 if (mDamageTaken >= 0x3c) {
-                    SetCurrentFunc(JumpAndLandFromAnimationThenJumpOrChaseFacingDiffers(), 2);
+                    SetCurrentFunc(HandlerForGroup2(HANDLER_JUMP_AND_LAND_FROM_ANIMATION_THEN_JUMP_OR_CHASE_FACING_DIFFERS), 2);
                 } else {
-                    SetCurrentFunc(ChaseThenLeapFromAnimationThenJumpOrChaseFacingDiffers(), 2);
+                    SetCurrentFunc(HandlerForGroup3(HANDLER_CHASE_THEN_LEAP_FROM_ANIMATION_THEN_JUMP_OR_CHASE_FACING_DIFFERS), 2);
                 }
             } else if (mDamageTaken >= 0x3c) {
-                SetCurrentFunc(JumpAndLandFromAnimationThenJumpOrChaseFacingMatches(), 0);
+                SetCurrentFunc(HandlerForGroup1(HANDLER_JUMP_AND_LAND_FROM_ANIMATION_THEN_JUMP_OR_CHASE_FACING_MATCHES), 0);
             } else {
-                SetCurrentFunc(ChaseThenLeapFromAnimationThenJumpOrChaseFacingMatches(), 1);
+                SetCurrentFunc(HandlerForGroup2(HANDLER_CHASE_THEN_LEAP_FROM_ANIMATION_THEN_JUMP_OR_CHASE_FACING_MATCHES), 1);
             }
         }
     }
@@ -1470,7 +1404,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                     if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
                         mStep = BOSS_PACKUN_JUMP_STEP_ROTATE_FACING;
                     } else {
-                        SetCurrentFunc(ChaseThenLeapFromJumpAndLandStep4(), 0);
+                        SetCurrentFunc(HandlerForGroup2(HANDLER_CHASE_THEN_LEAP_FROM_JUMP_AND_LAND_STEP4), 0);
                     }
                 }
                 break;
@@ -1486,7 +1420,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
             case BOSS_PACKUN_JUMP_STEP_UNTIL_COUNTER_AND_FRAME:
                 if (mCounter == 0 &&
                     ((((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition) << 4) >> 16) == 25) {
-                    SetCurrentFunc(ChaseThenLeapFromJumpAndLandStep6(), 0);
+                    SetCurrentFunc(HandlerForGroup2(HANDLER_CHASE_THEN_LEAP_FROM_JUMP_AND_LAND_STEP6), 0);
                 } else {
                     mModelAndAnimation.AdvanceAnimationBlend();
                     if (mCounter != 0) {
@@ -1533,11 +1467,11 @@ BOOL BossPackun::AdvanceFallThenSlam(s32 funcArgument) {
             mVerticalAcceleration = -0xc00;
             mStep = BOSS_PACKUN_FALL_STEP_UNTIL_ANIMATION_END;
         } else if (mAnimationIndex == 11) {
-            SetCurrentFunc(SlamAndCreateEmittersFromFallThenSlamInit(), 0);
+            SetCurrentFunc(HandlerForGroup2(HANDLER_SLAM_AND_CREATE_EMITTERS_FROM_FALL_THEN_SLAM_INIT), 0);
         } else if (mDamageTaken < 0x5a) {
-            SetCurrentFunc(AnimationThenResumeFromFallThenSlam(), 0);
+            SetCurrentFunc(HandlerForGroup3(HANDLER_ANIMATION_THEN_RESUME_FROM_FALL_THEN_SLAM), 0);
         } else {
-            SetCurrentFunc(DefeatFogFromFallThenSlam(), 0);
+            SetCurrentFunc(HandlerForGroup2(HANDLER_DEFEAT_FOG_FROM_FALL_THEN_SLAM), 0);
         }
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
@@ -1556,7 +1490,7 @@ BOOL BossPackun::AdvanceFallThenSlam(s32 funcArgument) {
                 if (mVelocity.y < 0 && mPos.y <= mHomePos.y) {
                     mPos.y = mHomePos.y;
                     CreateSecondEmitterAt(0x11, mPos);
-                    SetCurrentFunc(SlamAndCreateEmittersFromFallThenSlamStep5(), 0);
+                    SetCurrentFunc(HandlerForGroup2(HANDLER_SLAM_AND_CREATE_EMITTERS_FROM_FALL_THEN_SLAM_STEP5), 0);
                 }
                 break;
         }
@@ -1598,7 +1532,7 @@ BOOL BossPackun::AdvanceDefeatScaleUpThenDown(s32 funcArgument) {
             mDrawScale.x = mScale.x;
             mDrawScale.y = mScale.y;
             mDrawScale.z = mScale.z;
-            SetCurrentFunc(DefeatFogFromDefeatScaleUpThenDown(), 0);
+            SetCurrentFunc(HandlerForGroup3(HANDLER_DEFEAT_FOG_FROM_DEFEAT_SCALE_UP_THEN_DOWN), 0);
         }
     }
     return TRUE;
@@ -1860,40 +1794,16 @@ BOOL BossPackun::AdvanceNormalState() {
     return TRUE;
 }
 
-inline BossPackunFn BossPackun::DefeatFogFromResolveContactWithPlayer() {
-    return &BossPackun::AdvanceDefeatFog;
-}
-
-inline BossPackunFn BossPackun::ChaseThenLeapFromAnimationThenJumpOrChaseFacingDiffers() {
-    return &BossPackun::AdvanceChaseThenLeap;
-}
-
-inline BossPackunFn BossPackun::FallThenSlamFromReactToProjectile() {
-    return &BossPackun::AdvanceFallThenSlam;
-}
-
-inline BossPackunFn BossPackun::DamageableWithEmitterFromSlamAndCreateEmitters() {
-    return &BossPackun::AdvanceDamageableWithEmitter;
-}
-
-inline BossPackunFn BossPackun::DefeatFogFromDefeatScaleUpThenDown() {
-    return &BossPackun::AdvanceDefeatFog;
-}
-
-inline BossPackunFn BossPackun::AnimationThenResumeFromFallThenSlam() {
-    return &BossPackun::AdvanceAnimationThenResume;
-}
-
-inline BossPackunFn BossPackun::IntroFromReactToProjectile() {
-    return &BossPackun::AdvanceIntro;
-}
-
-inline BossPackunFn BossPackun::FallThenSlamFromResolveContactWithPlayerCheck() {
-    return &BossPackun::AdvanceFallThenSlam;
-}
-
-inline BossPackunFn BossPackun::AnimationThenResumeFromResolveContactWithPlayer() {
-    return &BossPackun::AdvanceAnimationThenResume;
+inline BossPackunFn BossPackun::HandlerForGroup3(s32 use) {
+    return use == HANDLER_ANIMATION_THEN_RESUME_FROM_RESOLVE_CONTACT_WITH_PLAYER ? &BossPackun::AdvanceAnimationThenResume
+           : use == HANDLER_FALL_THEN_SLAM_FROM_RESOLVE_CONTACT_WITH_PLAYER_CHECK ? &BossPackun::AdvanceFallThenSlam
+           : use == HANDLER_INTRO_FROM_REACT_TO_PROJECTILE ? &BossPackun::AdvanceIntro
+           : use == HANDLER_ANIMATION_THEN_RESUME_FROM_FALL_THEN_SLAM ? &BossPackun::AdvanceAnimationThenResume
+           : use == HANDLER_DEFEAT_FOG_FROM_DEFEAT_SCALE_UP_THEN_DOWN ? &BossPackun::AdvanceDefeatFog
+           : use == HANDLER_DAMAGEABLE_WITH_EMITTER_FROM_SLAM_AND_CREATE_EMITTERS ? &BossPackun::AdvanceDamageableWithEmitter
+           : use == HANDLER_FALL_THEN_SLAM_FROM_REACT_TO_PROJECTILE ? &BossPackun::AdvanceFallThenSlam
+           : use == HANDLER_DEFEAT_FOG_FROM_RESOLVE_CONTACT_WITH_PLAYER ? &BossPackun::AdvanceDefeatFog
+           : &BossPackun::AdvanceChaseThenLeap;
 }
 
 void BossPackun::SetCallbackUser(void *user) {
@@ -2018,7 +1928,7 @@ s32 BossPackun::TryInitOnCreate() {
     mScaleFactor.x = 0x1000;
     mScaleFactor.y = 0x1000;
     mScaleFactor.z = 0x1000;
-    SetCurrentFunc(UntilBitSetFromTryInitOnCreate(), 0);
+    SetCurrentFunc(HandlerForGroup2(HANDLER_UNTIL_BIT_SET_FROM_TRY_INIT_ON_CREATE), 0);
     mEndBoundsSize.mX = 0x200;
     mEndBoundsSize.mY = 0x200;
     mViewBoundsSize.mX = 0x100;

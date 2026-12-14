@@ -281,12 +281,14 @@ void WanwanChain::StartFollowTrail(Vector *headPos) {
     mHandlerFunc = GetFollowTrailFunc();
 }
 
-inline ChainLinkFn ChainLink::GetFallFunc() {
-    return &ChainLink::AdvanceFall;
-}
+enum {
+    HANDLER_FALL,
+    HANDLER_LINK_NOP_HANDLER,
+};
 
-inline ChainLinkFn ChainLink::GetLinkNopHandlerFunc() {
-    return &ChainLink::NopHandler;
+inline ChainLinkFn ChainLink::HandlerFor(s32 use) {
+    return use == HANDLER_FALL ? &ChainLink::AdvanceFall
+           : &ChainLink::NopHandler;
 }
 
 void WanwanChain::StartFlyingApart() {
@@ -314,7 +316,7 @@ void ChainLink::ResetToIdle() {
     mDrawOffsetY = 0;
     mVelocity.mX = 0;
     mVelocity.mY = 0;
-    mHandlerFunc = GetLinkNopHandlerFunc();
+    mHandlerFunc = HandlerFor(HANDLER_LINK_NOP_HANDLER);
 }
 
 void ChainLink::Update() {
@@ -329,5 +331,5 @@ void ChainLink::StartFlyingApart() {
     mVelocity.mY = ((AdvanceRandomAndSetCaller() & 0x7fff) << 14 >> 15) + 0x4000;
     mVelocity.mX = ((AdvanceRandomAndSetCaller() & 0x7fff) << 14 >> 15) - 0x2000;
     mDrawOffsetY = 0;
-    mHandlerFunc = GetFallFunc();
+    mHandlerFunc = HandlerFor(HANDLER_FALL);
 }

@@ -38,17 +38,18 @@ s32 gNextProcessId = 1;
 inline ProcessVoidS32ArgFn Process::ProcessCreateResultFunc() {
     return &Process::ProcessCreateResult;
 }
-inline ProcessS32NoArgFn Process::ReleaseFunc() {
-    return &Process::Release;
-}
-inline ProcessS32NoArgFn Process::TryInitOnCreateFunc() {
-    return &Process::TryInitOnCreate;
-}
-inline ProcessS32NoArgFn Process::TryPassDeleteGateFunc() {
-    return &Process::TryPassDeleteGate;
-}
-inline ProcessS32NoArgFn Process::TryPassCreateGateFunc() {
-    return &Process::TryPassCreateGate;
+enum {
+    HANDLER_RELEASE,
+    HANDLER_TRY_INIT_ON_CREATE,
+    HANDLER_TRY_PASS_DELETE_GATE,
+    HANDLER_TRY_PASS_CREATE_GATE,
+};
+
+inline ProcessS32NoArgFn Process::HandlerFor(s32 use) {
+    return use == HANDLER_TRY_PASS_CREATE_GATE ? &Process::TryPassCreateGate
+           : use == HANDLER_TRY_PASS_DELETE_GATE ? &Process::TryPassDeleteGate
+           : use == HANDLER_RELEASE ? &Process::Release
+           : &Process::TryInitOnCreate;
 }
 inline ProcessVoidS32ArgFn Process::ProcessDeleteResultFunc() {
     return &Process::ProcessDeleteResult;
@@ -343,13 +344,13 @@ void Process::RunCreateOrQueue() {
 }
 
 s32 Process::RunCreatePass() {
-    return RunGatedPass(Process::TryInitOnCreateFunc(), Process::TryPassCreateGateFunc(),
+    return RunGatedPass(Process::HandlerFor(HANDLER_TRY_INIT_ON_CREATE), Process::HandlerFor(HANDLER_TRY_PASS_CREATE_GATE),
                         Process::ProcessCreateResultFunc());
 }
 
 s32 Process::RunDeletePass() {
     u16 kindNumber = mKindNumber;
-    s32 result = RunGatedPass(Process::ReleaseFunc(), Process::TryPassDeleteGateFunc(),
+    s32 result = RunGatedPass(Process::HandlerFor(HANDLER_RELEASE), Process::HandlerFor(HANDLER_TRY_PASS_DELETE_GATE),
                               Process::ProcessDeleteResultFunc());
     if (result == 1) {
         RunReleaseKindOverlaysHook(kindNumber);
