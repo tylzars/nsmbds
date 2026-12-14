@@ -37,19 +37,31 @@ EmptyLinkList::EmptyLinkList() {
 
 ObjectIdList::ObjectIdList() {}
 
-BandPoint::~BandPoint() {}
+inline BandPoint::~BandPoint() {}
 
-AngleLine::~AngleLine() {}
+inline AngleLine::~AngleLine() {}
 
-PlaneVector::~PlaneVector() {}
+inline PlaneVector::~PlaneVector() {}
 
-TwoPointLine::~TwoPointLine() {}
+inline TwoPointLine::~TwoPointLine() {}
 
-ScreenTransitionHolder::~ScreenTransitionHolder() {}
+inline ScreenTransitionHolder::~ScreenTransitionHolder() {}
 
-Vector::~Vector() {}
+inline Vector::~Vector() {}
 
-Rotation::~Rotation() {}
+inline Rotation::~Rotation() {}
+
+// Not called. Its destructor calls make this file hold the copies of these destructors.
+void DestroyEach(Rotation *rotation, Vector *vector, ScreenTransitionHolder *holder, TwoPointLine *twoPointLine,
+                 PlaneVector *planeVector, AngleLine *angleLine, BandPoint *bandPoint) {
+    bandPoint->BandPoint::~BandPoint();
+    angleLine->AngleLine::~AngleLine();
+    planeVector->PlaneVector::~PlaneVector();
+    twoPointLine->TwoPointLine::~TwoPointLine();
+    holder->ScreenTransitionHolder::~ScreenTransitionHolder();
+    vector->Vector::~Vector();
+    rotation->Rotation::~Rotation();
+}
 
 int main(void) {
     u32 mainFunctionIndex;

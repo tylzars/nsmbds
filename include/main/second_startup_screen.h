@@ -27,17 +27,6 @@ void LoadOverlayAndSetHandlers(u32 isMultiBootChild);
 void InitMainScreenLoadOverlaysAndFiles(void);
 }
 
-struct RotationAngles {
-    /* 04 */ s16 mAngleX;
-    /* 06 */ s16 mAngleY;
-    /* 08 */ s16 mAngleZ;
-};
-
-class Rotation : public RotationAngles {
-public:
-    Rotation();
-    virtual ~Rotation();
-};
 
 #define POINT_LINE_FLAG_SLOPED 0x1000
 #define POINT_LINE_FLAG_DEEP_SNAP 0x2000

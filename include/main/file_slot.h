@@ -3,7 +3,6 @@
 #include "types.h"
 
 #include "autoload_2/code_0204d23c.h"
-#include "main/code_020030d8.h"
 #include "code_01ffc9dc.h"
 
 class Heap;
@@ -133,6 +132,20 @@ public:
 #endif
     virtual ~Vector();
 };
+
+struct RotationAngles {
+    /* 04 */ s16 mAngleX;
+    /* 06 */ s16 mAngleY;
+    /* 08 */ s16 mAngleZ;
+};
+
+class Rotation : public RotationAngles {
+public:
+    Rotation();
+    virtual ~Rotation();
+};
+
+#include "main/code_020030d8.h"
 
 s32 AddCrossingRippleAndEmitters(Vector &pos, Vector *prevPos, s32 rippleAmplitudeIndex, BOOL startSpraySound);
 BOOL TryFindTileTopBelow(Vector &pos, Vector *out);

@@ -62,22 +62,22 @@ _ZN19SecondStartupScreen16AdvanceOnExecuteEv kind:function(arm,size=0xb8) addr:0
 _ZN19SecondStartupScreen15TryInitOnCreateEv kind:function(arm,size=0xd4) addr:0x020018ec
 gUnusedZeroTextBytes kind:data(any) addr:0x020019c0
 main kind:function(arm,size=0x70) addr:0x02003000
-_ZN8RotationD1Ev kind:function(arm,size=0x10) addr:0x02003070
-_ZN6VectorD1Ev kind:function(arm,size=0x10) addr:0x02003080
-_ZN22ScreenTransitionHolderD1Ev kind:function(arm,size=0x14) addr:0x02003090
-_ZN12TwoPointLineD1Ev kind:function(arm,size=0x34) addr:0x020030a4
-_ZN11PlaneVectorD1Ev kind:function(arm,size=0x10) addr:0x020030d8
-_ZN9AngleLineD1Ev kind:function(arm,size=0x2c) addr:0x020030e8
-_ZN9BandPointD1Ev kind:function(arm,size=0x14) addr:0x02003114
+_ZN8RotationD1Ev kind:function(arm,size=0x10) addr:0x02003070 weak
+_ZN6VectorD1Ev kind:function(arm,size=0x10) addr:0x02003080 weak
+_ZN22ScreenTransitionHolderD1Ev kind:function(arm,size=0x14) addr:0x02003090 weak
+_ZN12TwoPointLineD1Ev kind:function(arm,size=0x34) addr:0x020030a4 weak
+_ZN11PlaneVectorD1Ev kind:function(arm,size=0x10) addr:0x020030d8 weak
+_ZN9AngleLineD1Ev kind:function(arm,size=0x2c) addr:0x020030e8 weak
+_ZN9BandPointD1Ev kind:function(arm,size=0x14) addr:0x02003114 weak
 _ZN12ObjectIdListC1Ev kind:function(arm,size=0x14) addr:0x02003128
 _ZN13EmptyLinkListC2Ev kind:function(arm,size=0x10) addr:0x0200313c
 _ZN9BandPointC1Ev kind:function(arm,size=0x14) addr:0x0200314c
 _ZN11PlaneVectorC1Ev kind:function(arm,size=0x10) addr:0x02003160
 _ZN8RotationC1Ev kind:function(arm,size=0x10) addr:0x02003170
 _ZN6VectorC1Ev kind:function(arm,size=0x10) addr:0x02003180
-_ZN6VectorD0Ev kind:function(arm,size=0x20) addr:0x02003190
-_ZN8RotationD0Ev kind:function(arm,size=0x20) addr:0x020031b0
-_ZN11PlaneVectorD0Ev kind:function(arm,size=0x20) addr:0x020031d0
+_ZN6VectorD0Ev kind:function(arm,size=0x20) addr:0x02003190 weak
+_ZN8RotationD0Ev kind:function(arm,size=0x20) addr:0x020031b0 weak
+_ZN11PlaneVectorD0Ev kind:function(arm,size=0x20) addr:0x020031d0 weak
 _ZN19ValueExchangeScreenD1Ev kind:function(arm,size=0x2c) addr:0x020031f0 weak
 _ZN19ValueExchangeScreenD0Ev kind:function(arm,size=0x34) addr:0x0200321c weak
 _ZN19ValueExchangeScreen16ReceiveSlotValueEi kind:function(arm,size=0x54) addr:0x02003250
@@ -1479,11 +1479,11 @@ __sinit__ kind:data(word) addr:0x02039170
 .p__sinit_code_02026148.cpp kind:data(word) addr:0x020391c4 local
 .p__sinit_code_0204d428.cpp kind:data(word) addr:0x020391c8 local
 .p__sinit_code_02026244.cpp kind:data(word) addr:0x020391cc local
-_ZTV11PlaneVector kind:data(any) addr:0x020391e0
-_ZTV8Rotation kind:data(any) addr:0x020391f0
+_ZTV11PlaneVector kind:data(any) addr:0x020391e0 weak
+_ZTV8Rotation kind:data(any) addr:0x020391f0 weak
 data_020391e8 kind:data(any) addr:0x020391e8
 data_020391f8 kind:data(any) addr:0x020391f8
-_ZTV6Vector kind:data(any) addr:0x02039200
+_ZTV6Vector kind:data(any) addr:0x02039200 weak
 data_02039208 kind:data(word[2]) addr:0x02039208
 gEntryMenuBgPalette kind:data(any) addr:0x02039210
 gBg1CharDataCompressed kind:data(any) addr:0x02039218
