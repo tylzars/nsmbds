@@ -12,11 +12,11 @@
 #include "code_02074b6c.h"
 extern Unk0207495c *mbc;
 
-s32 data_02085740 = 1;
-s32 data_0208573c = -1;
-u32 data_02085738 = -1;
-s32 data_02085734 = -1;
-u32 data_02085744 = -1;
+s32 gLastReplyIndex = 1;
+s32 gLastSentChunkIndex = -1;
+u32 gLastSentBlockId = -1;
+s32 gPrevSentChunkIndex = -1;
+u32 gOwnIndex = -1;
 
 s32 MBi_CommParentSendData(void) {
     u16 f[5];
@@ -112,42 +112,42 @@ s32 MBi_CommCallParentError(u32 aid, u16 errcode) {
 }
 
 u32 GetRequestId(void) {
-    return data_02097664;
+    return gRequestId;
 }
 
 void AdvanceRequestId(void) {
-    data_02097664++;
-    if (data_02097664 == 0) {
-        data_02097664++;
+    gRequestId++;
+    if (gRequestId == 0) {
+        gRequestId++;
     }
 }
 
 void ResetRequestId(void) {
-    data_02097664 = 0;
+    gRequestId = 0;
 }
 
 s16 WBT_GetPeerPacketLength(void) {
-    return data_02097668;
+    return gReceiveChunkSize;
 }
 
 s16 WBT_GetOwnPacketLength(void) {
-    return data_0209766c;
+    return gSendChunkSize;
 }
 
 void SetReceiveChunkSize(s32 a) {
-    data_02097668 = a;
+    gReceiveChunkSize = a;
 }
 
 void SetSendChunkSize(s32 a) {
-    data_0209766c = a;
+    gSendChunkSize = a;
 }
 
 Unk02072498 *GetBlockTransfer(void) {
-    return &data_02097674;
+    return &gBlockTransfer;
 }
 
 Unk02072498E *GetNextRequestAddress(void) {
-    return &data_02097674.mUnk_9c;
+    return &gBlockTransfer.mUnk_9c;
 }
 
 s32 TrySetNextRequest(Unk02072498E *a) {
@@ -164,17 +164,17 @@ s32 TrySetNextRequest(Unk02072498E *a) {
         OS_RestoreInterrupts(s);
         return 0;
     }
-    MIi_CpuCopy32(a, &data_02097674.mUnk_9c, 156);
+    MIi_CpuCopy32(a, &gBlockTransfer.mUnk_9c, 156);
     OS_RestoreInterrupts(s);
     return 1;
 }
 
 WBTBlockInfoList *GetBlockListHead(void) {
-    return data_02097670;
+    return gBlockListHead;
 }
 
 void SetBlockListHead(WBTBlockInfoList *a) {
-    data_02097670 = a;
+    gBlockListHead = a;
 }
 
 WBTBlockInfoList *FindBlockById(u32 a) {
@@ -191,11 +191,11 @@ WBTBlockInfoList *FindBlockById(u32 a) {
 }
 
 void WBT_SetOwnAid(u32 index) {
-    data_02085744 = index;
+    gOwnIndex = index;
 }
 
 u32 WBT_GetOwnAid(void) {
-    return data_02085744;
+    return gOwnIndex;
 }
 
 s32 WBT_AidbitmapToAid(s32 mask) {
@@ -396,7 +396,7 @@ s32 BuildParentPacketUnchecked(u8 *a, s32 b) {
     s32 r;
 
     c = GetBlockTransfer();
-    i = data_02085740;
+    i = gLastReplyIndex;
     do {
         i++;
         if (i > 15) {
@@ -404,25 +404,25 @@ s32 BuildParentPacketUnchecked(u8 *a, s32 b) {
         }
         r = ReplyToBytesPacket(c, i, a, b);
         if (r != 0) {
-            data_02085740 = i;
+            gLastReplyIndex = i;
             return r;
         }
         r = ReplyToBlockCountRequest(c, i, a, b);
         if (r != 0) {
-            data_02085740 = i;
+            gLastReplyIndex = i;
             return r;
         }
         r = ReplyToBlockNodeRequest(c, i, a, b);
         if (r != 0) {
-            data_02085740 = i;
+            gLastReplyIndex = i;
             return r;
         }
         r = ReplyToNoMissingChunk(c, i, a, b);
         if (r != 0) {
-            data_02085740 = i;
+            gLastReplyIndex = i;
             return r;
         }
-    } while (i != data_02085740);
+    } while (i != gLastReplyIndex);
     r = WBTi_CheckRequest(c, a, b);
     if (r != 0) {
         return r;
@@ -431,7 +431,7 @@ s32 BuildParentPacketUnchecked(u8 *a, s32 b) {
     if (r != 0) {
         return r;
     }
-    i = data_02085740;
+    i = gLastReplyIndex;
     do {
         i++;
         if (i > 15) {
@@ -439,10 +439,10 @@ s32 BuildParentPacketUnchecked(u8 *a, s32 b) {
         }
         r = ReplyToBlockDataRequest(c, i, a, b);
         if (r != 0) {
-            data_02085740 = i;
+            gLastReplyIndex = i;
             return r;
         }
-    } while (i != data_02085740);
+    } while (i != gLastReplyIndex);
     i = 1;
     do {
         r = ReplyToBlockNodeRequestAlways(c, i, a, b);
@@ -855,9 +855,9 @@ s32 PickSendChunkIndex(u32 a, s32 b) {
     }
     while (n != 0) {
         if (n->mUnk_00 == a) {
-            if (a == data_02085738) {
+            if (a == gLastSentBlockId) {
                 j = 0;
-                while (b == data_02085734 || b == data_0208573c) {
+                while (b == gPrevSentChunkIndex || b == gLastSentChunkIndex) {
                     b++;
                     s = WBT_GetOwnPacketLength();
                     if (b > (n->mUnk_04 + s - 1) / WBT_GetOwnPacketLength() - 1) {
@@ -869,9 +869,9 @@ s32 PickSendChunkIndex(u32 a, s32 b) {
                     }
                 }
             }
-            data_02085738 = a;
-            data_0208573c = data_02085734;
-            data_02085734 = b;
+            gLastSentBlockId = a;
+            gLastSentChunkIndex = gPrevSentChunkIndex;
+            gPrevSentChunkIndex = b;
             return b;
         }
         n = n->mUnk_28;

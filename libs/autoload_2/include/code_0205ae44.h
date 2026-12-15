@@ -14,7 +14,7 @@ typedef union TranslationKeyArray {
     /* 00 */ s16 mUnk_00_s16[2];
 } TranslationKeyArray;
 
-extern const u32 data_0208029c[];
+extern const u32 matColorMask_[];
 extern const u8 data_020802bc[][4];
 
 void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm);

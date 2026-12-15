@@ -13,7 +13,7 @@ u32 (*gAllocTextureVramKeyFunc)(u32, u32) = (u32(*)(u32, u32)) func_02056c84;
 s32 (*NNS_GfdDefaultFuncFreeTexVram)(void) = func_02056c7c;
 s32 (*NNS_GfdDefaultFuncFreePlttVram)(void) = func_02056c8c;
 u32 (*gAllocPaletteVramKeyFunc)(u32, u32, u32) = (u32(*)(u32, u32, u32)) func_02056c94;
-Unk02056c7cA *data_02085348[2] = {&gFrmTexVramRanges[0], &gFrmTexVramRanges[3]};
+Unk02056c7cA *tex4x4SearchArray_[2] = {&gFrmTexVramRanges[0], &gFrmTexVramRanges[3]};
 Unk02056c7cA *texNrmSearchArray_[5] = {&gFrmTexVramRanges[4], &gFrmTexVramRanges[3], &gFrmTexVramRanges[0],
                                   &gFrmTexVramRanges[2], &gFrmTexVramRanges[1]};
 Unk02056c7cA gFrmTexVramRanges[5] = {{-1, -1, 0, 0, 0, -1, 0},
@@ -355,7 +355,7 @@ static inline BOOL func_02056d3c_inline(u32 *i, u32 c, u32 d) {
     volatile Unk02056c7cA *g;
 
     for (e = 0; e < 2; e++) {
-        f = data_02085348[e];
+        f = tex4x4SearchArray_[e];
         if (f->mUnk_08 == 0) {
             continue;
         }

@@ -29,14 +29,14 @@
 
 extern s32 data_027e01a8[];
 
-s32 data_02085478[2] = {0x2a, 0};
-s32 data_02085480[2] = {0x2a, 0};
-void *data_02085488[4] = {NNSi_G3dFuncSbc_MAT_InternalDefault, NULL, NULL, NULL};
-s32 data_020854a8[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x10000, 0, 0, 0, 0, 0x10000};
-void *data_02085498[4] = {NNSi_G3dFuncSbc_SHP_InternalDefault, NULL, NULL, NULL};
+s32 gPrjMapTexImageParamCommand[2] = {0x2a, 0};
+s32 gEnvMapTexImageParamCommand[2] = {0x2a, 0};
+void *NNS_G3dFuncSbcMatTable[4] = {NNSi_G3dFuncSbc_MAT_InternalDefault, NULL, NULL, NULL};
+s32 gPrjMapTextureMtx[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x10000, 0, 0, 0, 0, 0x10000};
+void *NNS_G3dFuncSbcShpTable[4] = {NNSi_G3dFuncSbc_SHP_InternalDefault, NULL, NULL, NULL};
 s32 data_020854e8[18] = {0x1b171012, 1, 2, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0, 0, 0};
 s32 data_02085530[18] = {0x1b171012, 1, 2, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0, 0, 0};
-void *data_02085578[32] = {NNSi_G3dFuncSbc_NOP,      NNSi_G3dFuncSbc_RET,    NNSi_G3dFuncSbc_NODE,
+void *NNS_G3dFuncSbcTable[32] = {NNSi_G3dFuncSbc_NOP,      NNSi_G3dFuncSbc_RET,    NNSi_G3dFuncSbc_NODE,
                            NNSi_G3dFuncSbc_MTX,      NNSi_G3dFuncSbc_MAT,    NNSi_G3dFuncSbc_SHP,
                            NNSi_G3dFuncSbc_NODEDESC, NNSi_G3dFuncSbc_BB,     NNSi_G3dFuncSbc_BBY,
                            NNSi_G3dFuncSbc_NODEMIX,  NNSi_G3dFuncSbc_CALLDL, NNSi_G3dFuncSbc_POSSCALE,
@@ -654,8 +654,8 @@ void NNSi_G3dFuncSbc_ENVMAP(Unk02058424 *state) {
         if ((state->mUnk_b0->mUnk_10 & 0xc0000000) != 0x80000000) {
             state->mUnk_b0->mUnk_10 &= ~0xc0000000;
             state->mUnk_b0->mUnk_10 |= 0x80000000;
-            data_02085480[1] = state->mUnk_b0->mUnk_10;
-            NNS_G3dGeBufferOP_N(data_02085480[0], &data_02085480[1], 1);
+            gEnvMapTexImageParamCommand[1] = state->mUnk_b0->mUnk_10;
+            NNS_G3dGeBufferOP_N(gEnvMapTexImageParamCommand[0], &gEnvMapTexImageParamCommand[1], 1);
         }
         l0 = 3;
         NNS_G3dGeBufferOP_N(16, &l0, 1);
@@ -758,8 +758,8 @@ void NNSi_G3dFuncSbc_PRJMAP(Unk02058424 *state) {
         if ((state->mUnk_b0->mUnk_10 & 0xc0000000) != 0xc0000000) {
             state->mUnk_b0->mUnk_10 &= ~0xc0000000;
             state->mUnk_b0->mUnk_10 |= 0xc0000000;
-            data_02085478[1] = state->mUnk_b0->mUnk_10;
-            NNS_G3dGeBufferOP_N(data_02085478[0], &data_02085478[1], 1);
+            gPrjMapTexImageParamCommand[1] = state->mUnk_b0->mUnk_10;
+            NNS_G3dGeBufferOP_N(gPrjMapTexImageParamCommand[0], &gPrjMapTexImageParamCommand[1], 1);
         }
         st = state->mUnk_40 ? state->mUnk_99 : 0;
         if (st == 1) {
@@ -774,11 +774,11 @@ void NNSi_G3dFuncSbc_PRJMAP(Unk02058424 *state) {
             Unk02058424R *r = state->mUnk_b0;
             u32 h = r->mUnk_2e;
             u32 w = r->mUnk_2c;
-            data_020854a8[0] = w << 15;
-            data_020854a8[5] = -h << 15;
-            data_020854a8[12] = w << 15;
-            data_020854a8[13] = h << 15;
-            NNS_G3dGeBufferOP_N(22, data_020854a8, 16);
+            gPrjMapTextureMtx[0] = w << 15;
+            gPrjMapTextureMtx[5] = -h << 15;
+            gPrjMapTextureMtx[12] = w << 15;
+            gPrjMapTextureMtx[13] = h << 15;
+            NNS_G3dGeBufferOP_N(22, gPrjMapTextureMtx, 16);
         }
         if (st == 2) {
             state->mUnk_08 &= ~0x40;

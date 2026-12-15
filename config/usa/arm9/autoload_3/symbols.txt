@@ -701,11 +701,11 @@ data_02096bdc kind:bss addr:0x02096bdc
 fifoBuf kind:bss(size=0xa00) addr:0x02096be0
 tmpUserGameInfoBuf kind:bss(size=0x80) addr:0x020975e0
 data_02097660 kind:bss(size=0x4) addr:0x02097660
-data_02097664 kind:bss(size=0x1) addr:0x02097664
-data_02097668 kind:bss(size=0x2) addr:0x02097668
-data_0209766c kind:bss(size=0x2) addr:0x0209766c
-data_02097670 kind:bss addr:0x02097670
-data_02097674 kind:bss(size=0x854) addr:0x02097674
+gRequestId kind:bss(size=0x1) addr:0x02097664
+gReceiveChunkSize kind:bss(size=0x2) addr:0x02097668
+gSendChunkSize kind:bss(size=0x2) addr:0x0209766c
+gBlockListHead kind:bss addr:0x02097670
+gBlockTransfer kind:bss(size=0x854) addr:0x02097674
 data_02097ec8 kind:bss(size=0x4) addr:0x02097ec8
 gNextSeqNoFixed kind:bss(size=0x1) addr:0x02097ecc
 sUnlockFunc kind:bss addr:0x02097ed0

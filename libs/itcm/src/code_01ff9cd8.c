@@ -22,7 +22,7 @@ typedef struct Unk01ffa0fcLocal {
     u32 mUnk_48;
 } Unk01ffa0fcLocal;
 
-extern void (*data_02085498[])(UnkStruct_01ff9cd8 *a, u32 b, u8 *c, u32 d);
+extern void (*NNS_G3dFuncSbcShpTable[])(UnkStruct_01ff9cd8 *a, u32 b, u8 *c, u32 d);
 #include "autoload_3/model_render_scale_cache_and_state_records.h"
 #include "code_02055adc.h"
 #include "autoload_3/model_render_state.h"
@@ -186,7 +186,7 @@ void NNSi_G3dFuncSbc_SHP(UnkStruct_01ff9cd8 *renderState, u32 option) {
         g = renderState->mUnk_00[1];
         e = d + *((u16 *) (d + 6));
         f = d + *((u32 *) (e + *((u16 *) e) * g + 4));
-        data_02085498[*((u16 *) f)](renderState, option, f, g);
+        NNS_G3dFuncSbcShpTable[*((u16 *) f)](renderState, option, f, g);
     }
     renderState->mUnk_00 += 2;
 }

@@ -11,7 +11,7 @@ void G3dDrawInternal_Loop_(NNSG3dRS *renderState) {
     do {
         renderState->mFlag &= ~0x40;
         b = *renderState->mC;
-        data_02085578[b & 0x1f](renderState, b & 0xe0);
+        NNS_G3dFuncSbcTable[b & 0x1f](renderState, b & 0xe0);
     } while ((renderState->mFlag & 0x20) == 0);
 }
 

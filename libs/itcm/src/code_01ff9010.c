@@ -14,7 +14,7 @@ typedef struct Unk027e00c8 {
     u32 mUnk_9c;
 } Unk027e00c8;
 
-extern void (*data_02085488[])(NNSG3dRS *a, void *b, NNSG3dResMatData *c, u32 d);
+extern void (*NNS_G3dFuncSbcMatTable[])(NNSG3dRS *a, void *b, NNSG3dResMatData *c, u32 d);
 #include "autoload_3/model_render_state.h"
 #include "autoload_3/geometry_buffer_state.h"
 #include "code_02062530.h"
@@ -324,10 +324,10 @@ void NNSi_G3dFuncSbc_MAT_InternalDefault(NNSG3dRS *renderState, u32 option, NNSG
             if (md->mFlag & 0x20) {
                 r->mFlag |= 0x20;
             }
-            r->mPrmMatColor0 = NNS_G3dGlb.mPrmMatColor0 & ~data_0208029c[matData->mFlag >> 6 & 7] |
-                               matData->mDiffAmb & data_0208029c[matData->mFlag >> 6 & 7];
-            r->mPrmMatColor1 = NNS_G3dGlb.mPrmMatColor1 & ~data_0208029c[matData->mFlag >> 9 & 7] |
-                               matData->mSpecEmi & data_0208029c[matData->mFlag >> 9 & 7];
+            r->mPrmMatColor0 = NNS_G3dGlb.mPrmMatColor0 & ~matColorMask_[matData->mFlag >> 6 & 7] |
+                               matData->mDiffAmb & matColorMask_[matData->mFlag >> 6 & 7];
+            r->mPrmMatColor1 = NNS_G3dGlb.mPrmMatColor1 & ~matColorMask_[matData->mFlag >> 9 & 7] |
+                               matData->mSpecEmi & matColorMask_[matData->mFlag >> 9 & 7];
             r->mPrmPolygonAttr =
                 NNS_G3dGlb.mPrmPolygonAttr & ~matData->mPolyAttrMask | matData->mPolyAttr & matData->mPolyAttrMask;
             r->mPrmTexImage = matData->mTexImageParam;
@@ -423,7 +423,7 @@ void NNSi_G3dFuncSbc_MAT(NNSG3dRS *renderState, void *option) {
             d = renderState->mResMat;
             e = PTR_AT(NNSG3dResDictEntryHeader, &d->mDict, d->mDict.mOfsEntry);
             f = PTR_AT(NNSG3dResMatData, d, PTR_AT(NNSG3dResDictEntryHeader, e, e->mSizeUnit * c)->mUnk_04);
-            data_02085488[f->mItemTag](renderState, option, f, c);
+            NNS_G3dFuncSbcMatTable[f->mItemTag](renderState, option, f, c);
         }
     }
     renderState->mC += 2;
