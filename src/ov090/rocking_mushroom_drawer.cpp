@@ -106,7 +106,7 @@ BOOL LoadTextureByIdWrapper(u32 textureId) {
 }
 
 BOOL StalkBand::TryLocateTextureByIdWrapper(u32 textureId) {
-    return ((CurveBand *) this)->TryLocateTextureById(textureId);
+    return TryLocateTextureById(textureId);
 }
 
 void StalkBand::RefreshControlPoints(s32 angle) {
@@ -131,12 +131,12 @@ void StalkBand::InitBand(s32 length, u8 halfWidth, s32 textureHeight, u16 angle)
     RefreshControlPoints(angle);
     mControlPoints[1].mX = 0;
     mControlPoints[1].mY = 0;
-    ((CurveBand *) this)->InitDrawParams(halfWidth, textureHeight, 0, 3);
+    InitDrawParams(halfWidth, textureHeight, 0, 3);
 }
 
 void StalkBand::DrawAtAngle(Vector *drawPos, s32 angle) {
     RefreshControlPoints(angle);
-    ((CurveBand *) this)->BuildPointsAndDraw(drawPos, mControlPoints, mControlPoints + 3, &mUnk_15c, mBandPoints, 0);
+    BuildPointsAndDraw(drawPos, mControlPoints, mControlPoints + 3, &mUnk_15c, mBandPoints, 0);
 }
 
 void LoadCapTextureFileByTableIndex(u32 tableIndex) {

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "ov054/curve_band.h"
 #include "ov010/rotated_strip.h"
 #include "main/second_startup_screen.h"
 #include "main/model_render.h"
@@ -31,7 +32,7 @@ public:
 };
 
 // StalkBand: kuki is Japanese for stalk, as in the I_kinoko_kuki_l.nsbtx stalk texture file.
-class StalkBand {
+class StalkBand : public CurveBand {
 public:
     void DrawAtAngle(Vector *drawPos, s32 angle);
     void InitBand(s32 length, u8 halfWidth, s32 textureHeight, u16 angle);
@@ -41,10 +42,6 @@ public:
     BOOL TryLocateIKinokoKukiYLTexture();
     BOOL TryLocateIKinokoKukiSLTexture();
 
-    /* 000 */ TextureHolder mUnk_000;
-    /* 008 */ u8 pad_008[0x14];
-    /* 01c */ PlaneVector mUnk_01c[9];
-    /* 088 */ s32 mUnk_088[8];
     /* 0a8 */ BandPoint mBandPoints[9];
     /* 138 */ PlaneVector mControlPoints[3];
     /* 15c */ s32 mUnk_15c;

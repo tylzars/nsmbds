@@ -55,7 +55,7 @@ public:
     void RefreshAmplitudeFromRider();
     s32 AdvanceFixedAmplitude();
 
-    /* 3f4 */ CurveBand mRopeDrawer;
+    /* 3f4 */ ExtendedCurveBand mRopeDrawer;
     /* 6b4 */ SegmentedLine mSegmentChain;
     /* 720 */ s32 mTotalLength;
     /* 724 */ s32 mFirstLength;

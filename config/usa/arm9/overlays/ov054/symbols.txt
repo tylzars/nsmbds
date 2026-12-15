@@ -325,10 +325,10 @@ _ZN18ThreePartCurveBand11InsertGapAtEP18ThreePartBandPointS1_ kind:function(arm,
 _ZN18ThreePartCurveBand17RefreshBandPointsEP11PlaneVectorS1_PiP18ThreePartBandPoint kind:function(arm,size=0x200) addr:0x021612c8
 _ZN18ThreePartCurveBand15AddPointIfApartEP18ThreePartBandPointP11PlaneVectorPS1_i kind:function(arm,size=0x78) addr:0x021614c8
 _ZN18ThreePartCurveBand18GetRoundedOffsetOrEP11PlaneVectorS1_ kind:function(arm,size=0x5c) addr:0x02161540
-_ZN9CurveBand12FlushAndDrawEP6Vectori kind:function(arm,size=0x70) addr:0x0216159c
-_ZN9CurveBand20ResetPointsAndParamsEhi kind:function(arm,size=0x58) addr:0x0216160c
-_ZN9CurveBand21RefreshExtendedPointsEi kind:function(arm,size=0xb8) addr:0x02161664
-_ZN9CurveBand22RefreshExtendedLengthsEi kind:function(arm,size=0x3c) addr:0x0216171c
+_ZN17ExtendedCurveBand12FlushAndDrawEP6Vectori kind:function(arm,size=0x70) addr:0x0216159c
+_ZN17ExtendedCurveBand20ResetPointsAndParamsEhi kind:function(arm,size=0x58) addr:0x0216160c
+_ZN17ExtendedCurveBand21RefreshExtendedPointsEi kind:function(arm,size=0xb8) addr:0x02161664
+_ZN17ExtendedCurveBand22RefreshExtendedLengthsEi kind:function(arm,size=0x3c) addr:0x0216171c
 _ZN18ThreePartCurveBand12FlushAndDrawEP6Vectorii kind:function(arm,size=0x70) addr:0x02161758
 _ZN18ThreePartCurveBand20ResetPointsAndParamsEv kind:function(arm,size=0x34) addr:0x021617c8
 _ZN18ThreePartCurveBand21RefreshExtendedPointsEi kind:function(arm,size=0xb8) addr:0x021617fc

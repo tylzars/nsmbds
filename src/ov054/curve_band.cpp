@@ -247,7 +247,7 @@ void ThreePartCurveBand::FlushAndDraw(Vector *pos, s32 totalLength, s32 pointCou
     BuildPointsAndDraw(pos, mExtendedPoints, pointsEnd, &mLeadingExtendedLength, mBandPoints, totalLength);
 }
 
-void CurveBand::RefreshExtendedLengths(s32 count) {
+void ExtendedCurveBand::RefreshExtendedLengths(s32 count) {
     s32 *leading = &mLeadingExtendedLength;
     s32 *write = leading + 1;
     mLeadingExtendedLength = 0;
@@ -259,7 +259,7 @@ void CurveBand::RefreshExtendedLengths(s32 count) {
     write[-1] = write[-1] << 1;
 }
 
-PlaneVector *CurveBand::RefreshExtendedPoints(s32 count) {
+PlaneVector *ExtendedCurveBand::RefreshExtendedPoints(s32 count) {
     PlaneVector *extended = mExtendedPoints;
     PlaneVector *control = mControlPoints;
     PlaneVector *write = extended + 1;
@@ -278,13 +278,13 @@ PlaneVector *CurveBand::RefreshExtendedPoints(s32 count) {
     return write + 1;
 }
 
-void CurveBand::ResetPointsAndParams(u8 halfWidth, s32 textureHeight) {
+void ExtendedCurveBand::ResetPointsAndParams(u8 halfWidth, s32 textureHeight) {
     MIi_CpuClear32(0, mControlPoints, 0x30);
     MIi_CpuClear32(0, mSegmentLengths, 12);
     InitDrawParams(halfWidth, textureHeight, 0x10000, 2);
 }
 
-void CurveBand::FlushAndDraw(Vector *pos, s32 pointCount) {
+void ExtendedCurveBand::FlushAndDraw(Vector *pos, s32 pointCount) {
     RefreshExtendedLengths(pointCount);
     PlaneVector *pointsEnd = RefreshExtendedPoints(pointCount);
     NNS_G3dGeFlushBuffer();

@@ -20,10 +20,6 @@ public:
                             BandPoint *bandPoints, s32 startDistance);
     BandPoint *RefreshBandPoints(PlaneVector *points, PlaneVector *pointsEnd, s32 *lengths, BandPoint *bandPoints,
                                  s32 startDistance);
-    void FlushAndDraw(Vector *pos, s32 pointCount);
-    void ResetPointsAndParams(u8 halfWidth, s32 textureHeight);
-    PlaneVector *RefreshExtendedPoints(s32 count);
-    void RefreshExtendedLengths(s32 count);
     void Draw(Vector *pos, BandPoint *point, BandPoint *bandPointsEnd);
 
     /* 00 */ TextureHolder mTexture;
@@ -34,6 +30,16 @@ public:
     /* 19 */ u8 pad_19[3];
     /* 1c */ PlaneVector mCurvePoints[9];
     /* 88 */ s32 mCurveDistances[8];
+};
+
+// A curve band that holds its own band points and builds its control points from extended points.
+class ExtendedCurveBand : public CurveBand {
+public:
+    void FlushAndDraw(Vector *pos, s32 pointCount);
+    void ResetPointsAndParams(u8 halfWidth, s32 textureHeight);
+    PlaneVector *RefreshExtendedPoints(s32 count);
+    void RefreshExtendedLengths(s32 count);
+
     /* a8 */ BandPoint mBandPoints[25];
     /* 238 */ PlaneVector mControlPoints[4];
     /* 268 */ PlaneVector mExtendedPoints[5];
