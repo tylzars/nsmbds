@@ -50,7 +50,7 @@ public:
 class LivePool {
 public:
     void StartToken(PlaneVector *pos, s16 playerIndex, s16 remainingSigned);
-    void StartFirstFreeSlotAtPosWithAmount2(PlaneVector *posPtr, s16 playerIndex, s16 amount);
+    void MissileStartFirstFreeSlotAtPosWithAmount(PlaneVector *posPtr, s16 playerIndex, s16 amount);
     void StartFirstFreeSlotAtPos(PlaneVector *position, s16 playerIndex);
     void DrawLiveItems();
     void UpdateLiveItems();

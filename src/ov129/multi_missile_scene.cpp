@@ -540,7 +540,7 @@ void ScreenPoint::StartScoreToken(s16 playerIndex, s16 amount) {
     PlaneVector fixedPoint(fixedColumn, fixedRow);
     PlaneVector tokenPos(fixedColumn, fixedRow);
     MultiMissileScene *scene = (MultiMissileScene *) gLiveScene;
-    scene->mScoreTokenPool.StartFirstFreeSlotAtPosWithAmount2(&tokenPos, playerIndex, amount);
+    scene->mScoreTokenPool.MissileStartFirstFreeSlotAtPosWithAmount(&tokenPos, playerIndex, amount);
 }
 
 void AddTeamScore(s32 playerIndex, s32 amount) {
@@ -1763,7 +1763,7 @@ void ScoreTokenBase::StartFromRecord(LiveItemStartRecord *tokenRequestPtr) {
     StartAtPosWithAmount(&tokenPos, tokenRequestPtr->mPlayerIndex, tokenRequestPtr->mAmount);
 }
 
-void LivePool::StartFirstFreeSlotAtPosWithAmount2(PlaneVector *posPtr, s16 playerIndex, s16 amount) {
+void LivePool::MissileStartFirstFreeSlotAtPosWithAmount(PlaneVector *posPtr, s16 playerIndex, s16 amount) {
     LiveItemStartRecord tokenRequest;
     tokenRequest.mStartPos.mX = posPtr->mX;
     tokenRequest.mStartPos.mY = posPtr->mY;
@@ -2008,4 +2008,3 @@ BOOL TeamRoulette::TryDrawTeamLineup() {
 ScoreToken::~ScoreToken() {}
 
 Supply::~Supply() {}
-

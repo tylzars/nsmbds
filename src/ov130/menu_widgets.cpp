@@ -79,7 +79,7 @@ void *InitModelFileAndReturn(void *file, u32 fileId) {
     return file;
 }
 
-ReferenceCountedFile *SetFileIdGlobalAndReturnFile(ReferenceCountedFile *referenceCountedFile) {
+ReferenceCountedFile *SetModelFileIdGlobalAndReturnFile(ReferenceCountedFile *referenceCountedFile) {
     SetFileIdGlobal(referenceCountedFile);
     return referenceCountedFile;
 }
@@ -102,7 +102,7 @@ void *InitAnimationFileAndReturn(void *file, u32 fileId) {
     return file;
 }
 
-ReferenceCountedFile *SetFileIdGlobalAndReturnFile2(ReferenceCountedFile *referenceCountedFile) {
+ReferenceCountedFile *SetAnimationFileIdGlobalAndReturnFile(ReferenceCountedFile *referenceCountedFile) {
     SetFileIdGlobal(referenceCountedFile);
     return referenceCountedFile;
 }

@@ -12,7 +12,7 @@ class Process;
 
 class Collider;
 
-s8 GetDirectionFromCreationParam2(u32 initWord);
+s8 GetBurner1x6DirectionFromCreationParam(u32 initWord);
 
 BOOL LoadBurner1x6Files(void);
 

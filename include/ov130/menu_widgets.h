@@ -11,7 +11,7 @@ extern u8 gSlideRowByPlayerCountAndPlayer[][4];
 
 NNSG3dResFileHeader *AcquireFileHeader(ReferenceCountedFile *referenceCountedFile);
 
-ReferenceCountedFile *SetFileIdGlobalAndReturnFile2(ReferenceCountedFile *referenceCountedFile);
+ReferenceCountedFile *SetAnimationFileIdGlobalAndReturnFile(ReferenceCountedFile *referenceCountedFile);
 
 void *InitAnimationFileAndReturn(void *file, u32 fileId);
 
@@ -19,7 +19,7 @@ NNSG3dResFileHeader *AcquireFileHeaderWithResSetup(ReferenceCountedFile *referen
 
 BOOL NopAlwaysTrueAfterResSetup(ReferenceCountedFile *referenceCountedFile);
 
-ReferenceCountedFile *SetFileIdGlobalAndReturnFile(ReferenceCountedFile *referenceCountedFile);
+ReferenceCountedFile *SetModelFileIdGlobalAndReturnFile(ReferenceCountedFile *referenceCountedFile);
 
 void *InitModelFileAndReturn(void *file, u32 fileId);
 

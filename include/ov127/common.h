@@ -237,9 +237,9 @@ void StartSound2(s32 soundId);
 void *InitModelFileAndReturn(void *file, u32 fileId);
 void *InitAnimationFileAndReturn(void *file, u32 fileId);
 
-ReferenceCountedFile *SetFileIdGlobalAndReturnFile(ReferenceCountedFile *referenceCountedFile);
+ReferenceCountedFile *SetModelFileIdGlobalAndReturnFile(ReferenceCountedFile *referenceCountedFile);
 
-ReferenceCountedFile *SetFileIdGlobalAndReturnFile2(ReferenceCountedFile *referenceCountedFile);
+ReferenceCountedFile *SetAnimationFileIdGlobalAndReturnFile(ReferenceCountedFile *referenceCountedFile);
 
 NNSG3dResFileHeader *AcquireFileHeaderWithResSetup(ReferenceCountedFile *referenceCountedFile);
 
@@ -251,7 +251,6 @@ public:
         InitAnimationFileAndReturn(this, fileId);
     }
     ~ReferenceCountedFileById() {
-        SetFileIdGlobalAndReturnFile2(this);
+        SetAnimationFileIdGlobalAndReturnFile(this);
     }
 };
-

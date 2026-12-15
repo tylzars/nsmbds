@@ -402,7 +402,7 @@ void AddFallMarker(s32 screenColumn, s32 screenRow);
 NNSG3dResFileHeader *AcquireFileHeaderWithResSetup(ReferenceCountedFile *referenceCountedFile);
 NNSG3dResFileHeader *AcquireFileHeader(ReferenceCountedFile *referenceCountedFile);
 void *InitModelFileAndReturn(void *file, u32 fileId);
-ReferenceCountedFile *SetFileIdGlobalAndReturnFile(ReferenceCountedFile *referenceCountedFile);
+ReferenceCountedFile *SetModelFileIdGlobalAndReturnFile(ReferenceCountedFile *referenceCountedFile);
 
 typedef struct RiseMarker {
     /* 00 */ s32 mPosX;

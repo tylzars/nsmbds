@@ -71,7 +71,7 @@ void Burner1x6ContactCallback(Collider *ownCollider, Collider *otherCollider) {
     }
 }
 
-s8 GetDirectionFromCreationParam2(u32 initWord) {
+s8 GetBurner1x6DirectionFromCreationParam(u32 initWord) {
     return initWord & 3;
 }
 
@@ -79,7 +79,7 @@ Burner1x6::Burner1x6() {
     Burner1x6Fn nullFunc = 0;
     mCurrentFunc = nullFunc;
     mPrevFunc = nullFunc;
-    mDirection = GetDirectionFromCreationParam2(mCreationParam);
+    mDirection = GetBurner1x6DirectionFromCreationParam(mCreationParam);
 }
 
 Burner1x6::~Burner1x6() {}
