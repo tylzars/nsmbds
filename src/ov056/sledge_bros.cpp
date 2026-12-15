@@ -46,6 +46,32 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+// Values of mThrowStep; AdvanceThrowThenJump starts the jump once the step reaches GROW_PROJECTILE.
+#define SLEDGE_BROS_THROW_STEP_NONE 0
+#define SLEDGE_BROS_THROW_STEP_START_ANIMATION 1
+#define SLEDGE_BROS_THROW_STEP_ANIMATION_END 2
+#define SLEDGE_BROS_THROW_STEP_GROW_PROJECTILE 3
+#define SLEDGE_BROS_THROW_STEP_WAIT_THEN_RELEASE 4
+#define SLEDGE_BROS_THROW_STEP_RELEASE_END 5
+
+// Values of mJumpKind, named after the handler that starts the jump.
+#define SLEDGE_BROS_JUMP_KIND_NONE 0
+#define SLEDGE_BROS_JUMP_KIND_THROW_JUMP 1
+#define SLEDGE_BROS_JUMP_KIND_ANIMATION_JUMP 2
+
+// Frames mCycleTimer runs in the walking and in the pausing steps of the back-and-forth cycle.
+#define SLEDGE_BROS_CYCLE_WALK_FRAMES 0x20
+#define SLEDGE_BROS_CYCLE_PAUSE_FRAMES 0x40
+
+// Frames mCaptureTimer keeps a slot captured after a landing.
+#define SLEDGE_BROS_CAPTURE_FRAMES 0x2d
+
+// Frames mProjectileHoldTimer holds the projectile before it is released.
+#define SLEDGE_BROS_PROJECTILE_HOLD_FRAMES 3
+
+// Value mFirstTimer is reloaded with when it reaches zero.
+#define SLEDGE_BROS_FIRST_TIMER_RELOAD 0x91
+
 enum {
     HANDLER_ADVANCE_THROW_THEN_JUMP,
     HANDLER_ADVANCE_BACK_AND_FORTH,
@@ -201,16 +227,16 @@ void SledgeBros::AdvanceThrow() {
     if (mIsThrowing == 0) {
         return;
     }
-    if (mThrowStep == 1) {
+    if (mThrowStep == SLEDGE_BROS_THROW_STEP_START_ANIMATION) {
         mModel.mFrameIndexCounter.ReplaceClampBits(0x40000000);
-        mThrowStep = 2;
+        mThrowStep = SLEDGE_BROS_THROW_STEP_ANIMATION_END;
         return;
     }
-    if (mThrowStep == 2) {
+    if (mThrowStep == SLEDGE_BROS_THROW_STEP_ANIMATION_END) {
         if (mModel.mFrameIndexCounter.IsAtEnd() == 0) {
             return;
         }
-        mThrowStep = 3;
+        mThrowStep = SLEDGE_BROS_THROW_STEP_GROW_PROJECTILE;
         if (mFacing != FACING_RIGHT) {
             mModel.StartAnimation(4, 0x40000000, 0x800, 0);
         } else {
@@ -221,12 +247,12 @@ void SledgeBros::AdvanceThrow() {
         mProjectileScale.x = initialScale;
         mProjectileScale.y = initialScale;
         mProjectileScale.z = initialScale;
-        mProjectileHoldTimer = 3;
+        mProjectileHoldTimer = SLEDGE_BROS_PROJECTILE_HOLD_FRAMES;
         mProjectileRotation.mAngleZ = 0;
         return;
     }
-    if (mThrowStep == 3) {
-        mProjectileHoldTimer = 3;
+    if (mThrowStep == SLEDGE_BROS_THROW_STEP_GROW_PROJECTILE) {
+        mProjectileHoldTimer = SLEDGE_BROS_PROJECTILE_HOLD_FRAMES;
         mProjectileUniformScale += 0x200;
         if (mProjectileUniformScale >= 0x1000) {
             mProjectileUniformScale = 0x1000;
@@ -249,11 +275,11 @@ void SledgeBros::AdvanceThrow() {
         if (((mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000) != 0xa000) {
             return;
         }
-        mProjectileHoldTimer = 3;
-        mThrowStep = 4;
+        mProjectileHoldTimer = SLEDGE_BROS_PROJECTILE_HOLD_FRAMES;
+        mThrowStep = SLEDGE_BROS_THROW_STEP_WAIT_THEN_RELEASE;
         return;
     }
-    if (mThrowStep == 4) {
+    if (mThrowStep == SLEDGE_BROS_THROW_STEP_WAIT_THEN_RELEASE) {
         if (mProjectileHoldTimer == 0) {
             return;
         }
@@ -263,16 +289,16 @@ void SledgeBros::AdvanceThrow() {
         }
         CreateProjectile();
         mModel.mFrameIndexCounter.mSpeedPerCall = 0x1000;
-        mThrowStep = 5;
+        mThrowStep = SLEDGE_BROS_THROW_STEP_RELEASE_END;
         return;
     }
-    if (mThrowStep != 5) {
+    if (mThrowStep != SLEDGE_BROS_THROW_STEP_RELEASE_END) {
         return;
     }
     if (mModel.mFrameIndexCounter.IsAtEnd() == 0) {
         return;
     }
-    mThrowStep = 0;
+    mThrowStep = SLEDGE_BROS_THROW_STEP_NONE;
     mIsThrowing = 0;
     if (mModel.mAnimationIndex == 0) {
         return;
@@ -287,7 +313,7 @@ void SledgeBros::UpdateThrow() {
                 mModel.StartAnimation(0, 0, 0x1000, 0);
             }
             mIsThrowing = 1;
-            mThrowStep = 1;
+            mThrowStep = SLEDGE_BROS_THROW_STEP_START_ANIMATION;
         }
     }
     AdvanceThrow();
@@ -307,13 +333,13 @@ BOOL SledgeBros::AdvanceBackAndForth() {
         UpdateThrow();
         if (mFirstTimer == 0 || mIsActionPending != 0) {
             if (mFirstTimer == 0) {
-                mFirstTimer = 0x91;
+                mFirstTimer = SLEDGE_BROS_FIRST_TIMER_RELOAD;
             }
             if (mCaptureTimer == 0) {
                 s32 isReady = 0;
                 if (mIsThrowing == 0) {
                     isReady = 1;
-                } else if (mThrowStep == 1) {
+                } else if (mThrowStep == SLEDGE_BROS_THROW_STEP_START_ANIMATION) {
                     isReady = 1;
                 }
                 if (isReady != 0) {
@@ -322,12 +348,12 @@ BOOL SledgeBros::AdvanceBackAndForth() {
                     if ((randomBits & 3) != 0) {
                         if (randomBits == 1) {
                             SetCurrentFunc(&gAnimationThenJumpFuncEntry);
-                            mJumpKind = 2;
+                            mJumpKind = SLEDGE_BROS_JUMP_KIND_ANIMATION_JUMP;
                         } else {
                             SetCurrentFunc(&gThrowThenJumpFuncEntry);
                             mIsThrowing = 1;
-                            mThrowStep = 1;
-                            mJumpKind = 1;
+                            mThrowStep = SLEDGE_BROS_THROW_STEP_START_ANIMATION;
+                            mJumpKind = SLEDGE_BROS_JUMP_KIND_THROW_JUMP;
                         }
                         AdvanceRotationToFacing();
                         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -344,13 +370,13 @@ BOOL SledgeBros::AdvanceBackAndForth() {
         if (mCycleIndex == 0) {
             if (mCycleTimer == 0) {
                 mCycleIndex++;
-                mCycleTimer = 0x20;
+                mCycleTimer = SLEDGE_BROS_CYCLE_WALK_FRAMES;
             }
             mVelocity.x = -0x400;
         } else if (mCycleIndex == 1 || mCycleIndex == 3) {
             if (mCycleTimer == 0) {
                 mCycleIndex++;
-                mCycleTimer = 0x40;
+                mCycleTimer = SLEDGE_BROS_CYCLE_PAUSE_FRAMES;
                 if (mIsThrowing == 0 && mModel.mAnimationIndex != 0) {
                     mModel.StartAnimation(0, 0, 0x1000, 0);
                 }
@@ -359,7 +385,7 @@ BOOL SledgeBros::AdvanceBackAndForth() {
         } else {
             if (mCycleTimer == 0) {
                 mCycleIndex++;
-                mCycleTimer = 0x20;
+                mCycleTimer = SLEDGE_BROS_CYCLE_WALK_FRAMES;
             }
             mVelocity.x = 0x400;
         }
@@ -382,14 +408,14 @@ BOOL SledgeBros::AdvanceThrowThenJump() {
     } else if (mCurrentFuncStep != -1) {
         UpdateThrow();
         if (mFirstTimer == 0) {
-            mFirstTimer = 0x91;
+            mFirstTimer = SLEDGE_BROS_FIRST_TIMER_RELOAD;
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
         }
-        if (mThrowStep >= 3) {
+        if (mThrowStep >= SLEDGE_BROS_THROW_STEP_GROW_PROJECTILE) {
             SetCurrentFunc(&gSledgeBrosJumpFuncEntry);
         }
         AdvanceRotationToFacing();
@@ -405,7 +431,7 @@ BOOL SledgeBros::AdvanceAnimationThenJump() {
         mVelocity.x = 0;
     } else if (mCurrentFuncStep != -1) {
         if (mFirstTimer == 0) {
-            mFirstTimer = 0x91;
+            mFirstTimer = SLEDGE_BROS_FIRST_TIMER_RELOAD;
         }
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -430,11 +456,11 @@ BOOL SledgeBros::AdvanceJump() {
     } else if (mCurrentFuncStep == -1) {
         mTileBoundsRecord.mFlags = 1;
     } else {
-        if (mJumpKind != 2) {
+        if (mJumpKind != SLEDGE_BROS_JUMP_KIND_ANIMATION_JUMP) {
             UpdateThrow();
         }
         if (mFirstTimer == 0) {
-            mFirstTimer = 0x91;
+            mFirstTimer = SLEDGE_BROS_FIRST_TIMER_RELOAD;
         }
         AdvancePositionByAngle();
         s32 velocityY = mVelocity.y;
@@ -449,7 +475,7 @@ BOOL SledgeBros::AdvanceJump() {
             }
             mVelocity.y = mVelocity.y + (pullDown - 0x100);
         }
-        if (mJumpKind == 2) {
+        if (mJumpKind == SLEDGE_BROS_JUMP_KIND_ANIMATION_JUMP) {
             if (mVelocity.y < 0) {
                 mTileBoundsRecord.mFlags = 0x16002001;
             } else {
@@ -459,14 +485,14 @@ BOOL SledgeBros::AdvanceJump() {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
             CreateEmitterAt(0xa0, &mPos);
-            if (mJumpKind == 2) {
-                mCaptureTimer = 0x2d;
+            if (mJumpKind == SLEDGE_BROS_JUMP_KIND_ANIMATION_JUMP) {
+                mCaptureTimer = SLEDGE_BROS_CAPTURE_FRAMES;
                 SetCurrentFunc(&gLandingAnimationFuncEntry);
                 StartShakeOnMatchingSlots(3, mContainingRectId);
                 StartSoundId(SE_EMY_BATTAN_FALLDOWN, &mPos);
                 CaptureSlot(GetCurrentSlotObject()->mOwnerSlot);
             } else {
-                mJumpKind = 0;
+                mJumpKind = SLEDGE_BROS_JUMP_KIND_NONE;
                 SetCurrentFunc(&gBackAndForthFuncEntry);
             }
         }
@@ -484,7 +510,7 @@ BOOL SledgeBros::AdvanceLandingAnimation() {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         if (mFirstTimer == 0) {
-            mFirstTimer = 0x91;
+            mFirstTimer = SLEDGE_BROS_FIRST_TIMER_RELOAD;
         }
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
@@ -494,7 +520,7 @@ BOOL SledgeBros::AdvanceLandingAnimation() {
             if (mModel.mAnimationIndex != 0) {
                 mModel.StartAnimation(0, 0, 0x1000, 0);
             }
-            mJumpKind = 0;
+            mJumpKind = SLEDGE_BROS_JUMP_KIND_NONE;
         }
         AdvanceRotationToFacing();
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -569,8 +595,8 @@ s32 SledgeBros::TryInitOnCreate() {
     mCapturedSlots[1] = -1;
     mCaptureTimer = 0;
     mProjectileHoldTimer = 0;
-    mThrowStep = 0;
-    mJumpKind = 0;
+    mThrowStep = SLEDGE_BROS_THROW_STEP_NONE;
+    mJumpKind = SLEDGE_BROS_JUMP_KIND_NONE;
     mIsActionPending = 0;
     mScoreKind = 1;
     mModel.StartAnimation(0, 0, 0x1000, 0);

@@ -41,6 +41,17 @@
 #include "angle.h"
 #include "main/sound_ids.h"
 
+// Values of mThrowStep in AdvanceJumpAndThrowHammers.
+#define HAMMER_BROS_THROW_STEP_WAIT_VOLLEY 0
+#define HAMMER_BROS_THROW_STEP_WAIT_THROW 1
+#define HAMMER_BROS_THROW_STEP_THROW_PENDING 2
+#define HAMMER_BROS_THROW_STEP_AFTER_THROW 3
+
+// Frames mThrowHoldTimer holds in the throw steps.
+#define HAMMER_BROS_HOLD_AFTER_THROW_FRAMES 0xc
+#define HAMMER_BROS_HOLD_BEFORE_THROW_FRAMES 0x10
+#define HAMMER_BROS_HOLD_BEFORE_VOLLEY_FRAMES 0x80
+
 ProcessKindRecord gHammerBrosRecord = {{CreateHammerBros, 0x45, 0x51}, LoadHammerBrosFilesAndTexPlttBase};
 
 const TileBoundsRecord gHammerBrosSideBounds = {0, 0x8000, 0x8000};
@@ -335,7 +346,7 @@ BOOL HammerBros::AdvanceJumpAndThrowHammers() {
         mModel.StartAnimation(0, 0, 0x1000, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mUnk_5bc = 0;
-        mThrowStep = 0;
+        mThrowStep = HAMMER_BROS_THROW_STEP_WAIT_VOLLEY;
         mThrowHoldTimer = 0;
     } else if (step != -1) {
         u8 previousFacing = mFacing;
@@ -377,32 +388,32 @@ BOOL HammerBros::AdvanceJumpAndThrowHammers() {
                 BurstAndRequestEnd();
             }
         }
-        if (mThrowStep == 0) {
+        if (mThrowStep == HAMMER_BROS_THROW_STEP_WAIT_VOLLEY) {
             if (mThrowHoldTimer == 0) {
                 mThrowsRemaining = 1;
                 if (((AdvanceRandomAndSetCaller() & 0x7fff) * 3) >> 15 != 0) {
                     mThrowsRemaining = 3;
                 }
-                mThrowStep = 1;
+                mThrowStep = HAMMER_BROS_THROW_STEP_WAIT_THROW;
             }
-        } else if (mThrowStep == 1) {
+        } else if (mThrowStep == HAMMER_BROS_THROW_STEP_WAIT_THROW) {
             if (mThrowHoldTimer == 0) {
                 if (mIsRotatingToFacing == 0) {
                     AddPendingThrow(0x10);
-                    mThrowStep = 2;
+                    mThrowStep = HAMMER_BROS_THROW_STEP_THROW_PENDING;
                 }
             }
-        } else if (mThrowStep == 2) {
-            mThrowHoldTimer = 0xc;
-        } else if (mThrowStep == 3) {
+        } else if (mThrowStep == HAMMER_BROS_THROW_STEP_THROW_PENDING) {
+            mThrowHoldTimer = HAMMER_BROS_HOLD_AFTER_THROW_FRAMES;
+        } else if (mThrowStep == HAMMER_BROS_THROW_STEP_AFTER_THROW) {
             if (mThrowHoldTimer == 0) {
                 mThrowsRemaining = mThrowsRemaining - 1;
                 if (mThrowsRemaining == 0) {
-                    mThrowStep = 0;
-                    mThrowHoldTimer = 0x80;
+                    mThrowStep = HAMMER_BROS_THROW_STEP_WAIT_VOLLEY;
+                    mThrowHoldTimer = HAMMER_BROS_HOLD_BEFORE_VOLLEY_FRAMES;
                 } else {
-                    mThrowStep = 1;
-                    mThrowHoldTimer = 0x10;
+                    mThrowStep = HAMMER_BROS_THROW_STEP_WAIT_THROW;
+                    mThrowHoldTimer = HAMMER_BROS_HOLD_BEFORE_THROW_FRAMES;
                 }
             }
         }
@@ -411,7 +422,7 @@ BOOL HammerBros::AdvanceJumpAndThrowHammers() {
             Vector projectilePos = mProjectilePos;
             Vector projectileScale(0x1000, 0x1000, 0x1000);
             AddModelProjectileWithRotation(1, &projectilePos, 0, mFacing | 0x10, &projectileScale, 0);
-            mThrowStep = 3;
+            mThrowStep = HAMMER_BROS_THROW_STEP_AFTER_THROW;
             StartSoundId(SE_EMY_HAMMER, &mPos);
         }
         AdvanceRotationToFacing();

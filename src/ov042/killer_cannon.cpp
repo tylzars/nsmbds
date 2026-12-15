@@ -49,6 +49,22 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+// Values of mKind: the large cannon firing a big shot and the cannon firing small shots.
+#define KILLER_CANNON_KIND_MAGNUM 0
+#define KILLER_CANNON_KIND_KILLER 1
+
+// Values of mDirectionKind.
+#define KILLER_CANNON_DIRECTION_KIND_NEAREST 0
+#define KILLER_CANNON_DIRECTION_KIND_LEFT 1
+
+// Values of mPulseState: none, scale up and down after a shot, then flicker.
+#define KILLER_CANNON_PULSE_STATE_IDLE 0
+#define KILLER_CANNON_PULSE_STATE_SCALE_PULSE 1
+#define KILLER_CANNON_PULSE_STATE_FLICKER 2
+
+// Frames mTimer waits between shots; touching the cannon also resets it.
+#define KILLER_CANNON_FIRE_INTERVAL_FRAMES 192
+
 const s32 gHeapSizeByKind[2] = {0x60, 0x40};
 const s32 gCreateVerticalOffsetByKind[2] = {0x30000, 0x18000};
 ProcessKindRecord gMagnumBatteryRecord = {{CreateMagnumBattery, 0xf9, 0x25}, LoadMagnumBatteryFiles};
@@ -83,13 +99,13 @@ void FlagStrikeOrResetTimerUnlessBlocked(KillerCannon *cannon, SlotPlayer *other
         return;
     }
     BOOL isGiant = other->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
-    if (isGiant != 0 && cannon->mKind != 0) {
+    if (isGiant != 0 && cannon->mKind != KILLER_CANNON_KIND_MAGNUM) {
         s8 slotIndex = other->mOwnerSlot;
         cannon->mIsStruck = 1;
         cannon->mStruckSlots[slotIndex] = slotIndex;
         cannon->mIsRightOfPlayer = cannon->IsRightOfOther((ReactiveObject *) other);
     } else {
-        cannon->mTimer = 192;
+        cannon->mTimer = KILLER_CANNON_FIRE_INTERVAL_FRAMES;
     }
 }
 
@@ -99,7 +115,7 @@ void FlagStrikeUnlessBlockedOrResetTimer(KillerCannon *cannon, SlotPlayer *other
         return;
     }
     BOOL isGiant = other->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
-    if (isGiant != 0 && cannon->mKind != 0) {
+    if (isGiant != 0 && cannon->mKind != KILLER_CANNON_KIND_MAGNUM) {
         if ((u8) (gExecuteBlockedMask & 4) != 0) {
             return;
         }
@@ -111,7 +127,7 @@ void FlagStrikeUnlessBlockedOrResetTimer(KillerCannon *cannon, SlotPlayer *other
         cannon->mIsStruck = 1;
         cannon->mIsRightOfPlayer = cannon->IsRightOfOther((ReactiveObject *) other);
     } else {
-        cannon->mTimer = 192;
+        cannon->mTimer = KILLER_CANNON_FIRE_INTERVAL_FRAMES;
     }
 }
 
@@ -153,10 +169,10 @@ void KillerCannon::AdvanceCurrentFuncOrDefault() {
 
 void KillerCannon::AdvancePulseScale() {
     u8 pulseState = mPulseState;
-    if (pulseState == 0) {
+    if (pulseState == KILLER_CANNON_PULSE_STATE_IDLE) {
         return;
     }
-    if (pulseState == 1) {
+    if (pulseState == KILLER_CANNON_PULSE_STATE_SCALE_PULSE) {
         if (mPulseToggle == 0) {
             mPulseScale.y = mPulseScale.y + mScalePerCall;
             if (mPulseScale.y >= mMaxScale) {
@@ -168,7 +184,7 @@ void KillerCannon::AdvancePulseScale() {
             if (mPulseScale.y <= mMinScale) {
                 mPulseScale.y = mMinScale;
                 mPulseToggle = 0;
-                mPulseState = 2;
+                mPulseState = KILLER_CANNON_PULSE_STATE_FLICKER;
                 mFlickerCount = 0;
             }
         }
@@ -203,14 +219,14 @@ BOOL KillerCannon::TryCreateWhenTimerEnds() {
     }
     if (isDue != 0) {
         u32 maxCount;
-        if (mKind != 0) {
+        if (mKind != KILLER_CANNON_KIND_MAGNUM) {
             if (GetSlotCount() == 2) {
                 maxCount = 4;
             } else {
                 maxCount = 10;
             }
         }
-        mTimer = 192;
+        mTimer = KILLER_CANNON_FIRE_INTERVAL_FRAMES;
         s32 createVertical = mPos.y + gCreateVerticalOffsetByKind[mKind];
         s32 createHorizontal = mPos.x;
         Vector createPos;
@@ -222,17 +238,17 @@ BOOL KillerCannon::TryCreateWhenTimerEnds() {
         }
         u32 createParam;
         u32 isLeftward;
-        if (mDirectionKind == 0) {
+        if (mDirectionKind == KILLER_CANNON_DIRECTION_KIND_NEAREST) {
             createParam = 0;
             isLeftward = GetNearestHorizontalSignBit(this, &mPos);
-        } else if (mDirectionKind == 1) {
+        } else if (mDirectionKind == KILLER_CANNON_DIRECTION_KIND_LEFT) {
             createParam = 17;
             isLeftward = 1;
         } else {
             createParam = 1;
             isLeftward = 0;
         }
-        if (mKind == 0) {
+        if (mKind == KILLER_CANNON_KIND_MAGNUM) {
             CreateBigShot(&createPos, createParam);
         } else {
             if (TryCreateSmallShotBelowCount(&createPos, createParam, maxCount) == NULL) {
@@ -240,7 +256,7 @@ BOOL KillerCannon::TryCreateWhenTimerEnds() {
             }
         }
         createPos.z = 0x100000;
-        if (mKind == 0) {
+        if (mKind == KILLER_CANNON_KIND_MAGNUM) {
             if (isLeftward != 0) {
                 createPos.x = mPos.x - 0x20000;
             } else {
@@ -265,7 +281,7 @@ BOOL KillerCannon::TryCreateWhenTimerEnds() {
             CreateEmitterAt(208, &createPos);
             CreateEmitterAt(209, &createPos);
             mPulseToggle = 0;
-            mPulseState = 1;
+            mPulseState = KILLER_CANNON_PULSE_STATE_SCALE_PULSE;
         }
         return TRUE;
     }
@@ -279,7 +295,7 @@ BOOL KillerCannon::AdvanceCreateOrBreakApart() {
         mTimer = 48;
         mUnk_a3d = 0;
     } else if (step != -1) {
-        if (mIsStruck != 0 && mKind != 0) {
+        if (mIsStruck != 0 && mKind != KILLER_CANNON_KIND_MAGNUM) {
             s32 struckSlot;
             if (mStruckSlots[0] != -1) {
                 struckSlot = mStruckSlots[0];
@@ -294,7 +310,7 @@ BOOL KillerCannon::AdvanceCreateOrBreakApart() {
                 mFirstTimer = 32;
             }
         }
-        if (mKind == 0 && mIsAnimationRunning != 0) {
+        if (mKind == KILLER_CANNON_KIND_MAGNUM && mIsAnimationRunning != 0) {
             if (mMagnumBatteryNsbmdAndNsbca.mFrameIndexCounter.IsAtEnd() != 0) {
                 mIsAnimationRunning = 0;
             }
@@ -409,7 +425,7 @@ BOOL KillerCannon::AdvanceDefeatedFlightState() {
 }
 
 BOOL KillerCannon::TryCreateModelsOrLocateTexture() {
-    if (mKind == 0) {
+    if (mKind == KILLER_CANNON_KIND_MAGNUM) {
         NNSG3dResFileHeader *modelFile = FindSlotFileData(FILE_ENEMY_MAGNUM_BATTERY_NSBMD);
         NNSG3dResFileHeader *nsbcaFile = FindSlotFileData(FILE_ENEMY_MAGNUM_BATTERY_NSBCA);
         if (mMagnumBatteryNsbmdAndNsbca.TryInitModelAndAnm(modelFile, nsbcaFile, 0, 0, 0) == 0) {
@@ -434,9 +450,9 @@ BOOL KillerCannon::TryCreateModelsOrLocateTexture() {
 
 s32 KillerCannon::TryInitOnCreate() {
     if (mKindNumber == PROCESS_KIND_KILLER_CANNON) {
-        mKind = 1;
+        mKind = KILLER_CANNON_KIND_KILLER;
     } else {
-        mKind = 0;
+        mKind = KILLER_CANNON_KIND_MAGNUM;
     }
     if (TryCreateFittedHeap(gHeapSizeByKind[mKind], gProcessHeap) == 0) {
         return 0;
@@ -445,7 +461,7 @@ s32 KillerCannon::TryInitOnCreate() {
     mPos.y = mPos.y - 0x1000;
     CombineOrClearAllMaterialFlags(mBodyNsbmd.mModelResource, 1, 128);
     CombineOrClearAllMaterialFlags(mBodyNsbmd.mModelResource, 1, 1024);
-    if (mKind != 0) {
+    if (mKind != KILLER_CANNON_KIND_MAGNUM) {
         CombineOrClearAllMaterialFlags(mIKillerHoudaiNsbmd.mModelResource, 1, 128);
         CombineOrClearAllMaterialFlags(mIKillerHoudaiNsbmd.mModelResource, 1, 1024);
         CombineOrClearAllMaterialFlags(mIKillerAshibaNsbmd.mModelResource, 1, 128);
@@ -477,7 +493,7 @@ s32 KillerCannon::TryInitOnCreate() {
     mIsBrokenApart = 0;
     mIsStruck = 0;
     s32 extraHeight = 0;
-    if (mKind == 0) {
+    if (mKind == KILLER_CANNON_KIND_MAGNUM) {
         mSegmentCount = 0;
         mPos.x = mPos.x - 0x8000;
         mScale.x = 0x1000;
@@ -501,8 +517,8 @@ s32 KillerCannon::TryInitOnCreate() {
     mPulseScale.z = scaleValue;
     mMinScale = mPulseScale.x;
     mPulseToggle = 0;
-    mPulseState = 0;
-    if (mKind == 0) {
+    mPulseState = KILLER_CANNON_PULSE_STATE_IDLE;
+    if (mKind == KILLER_CANNON_KIND_MAGNUM) {
         mBoundsRecord.mLeft = -0x20000;
         mBoundsRecord.mTop = 0x4e000;
         mBoundsRecord.mRight = 0x20000;
@@ -520,7 +536,7 @@ s32 KillerCannon::TryInitOnCreate() {
     mBoundsScale.y = mScale.y;
     mBoundsScale.z = mScale.z;
     mBounds.InitFromRecord(this, &mBoundsRecord, 0, 0, &mBoundsScale);
-    if (mKind != 0) {
+    if (mKind != KILLER_CANNON_KIND_MAGNUM) {
         mBounds.mTileValue = 0x80000;
         mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
     }
@@ -547,7 +563,7 @@ s32 KillerCannon::DrawObject() {
     Vector drawPos(mPos);
     Vector drawScale(mScale);
     CallWrapPositionFunc(&drawPos, &angles, 1);
-    if (mKind == 0) {
+    if (mKind == KILLER_CANNON_KIND_MAGNUM) {
         drawPos.z = drawPos.z - 0x1000;
         WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
         ConcatRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);

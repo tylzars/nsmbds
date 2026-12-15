@@ -59,6 +59,10 @@
 #include "main/sound_ids.h"
 #include "timing.h"
 
+// Frames mFuseTimer counts before the fuse expires, and frames mStartTimer delays the surface check of a spawned one.
+#define BOMBHEI_FUSE_FRAMES 0xf0
+#define BOMBHEI_SURFACE_CHECK_DELAY_FRAMES 5
+
 const TileBoundsRecord gBombheiUndersideBounds = {0, 0, 0x10000};
 const TileBoundsRecord gBombheiTopBounds = {0, 0, 0};
 
@@ -517,7 +521,7 @@ s32 Bombhei::TryInitOnCreate() {
     mCarrierObjectId = 0;
     mCarryKind = 1;
     mThrowKind = 1;
-    mFuseTimer = 0xf0;
+    mFuseTimer = BOMBHEI_FUSE_FRAMES;
     mTargetVelocity.x = 0;
     mTargetVelocity.y = -0x4000;
     mTargetVelocity.z = 0;
@@ -542,7 +546,7 @@ s32 Bombhei::TryInitOnCreate() {
         SetCurrentFunc(&Bombhei::AdvanceMoveFromParamVelocity, 0);
     } else if ((parameter & 0x20000000) != 0) {
         mHasCreatorBit = 1;
-        mStartTimer = 5;
+        mStartTimer = BOMBHEI_SURFACE_CHECK_DELAY_FRAMES;
         mCollider.SetupCollider(this, &gBombheiColliderParams, 0);
         mCollider.AddToColliderList();
         SetCurrentFunc(&Bombhei::AdvanceMoveAndCountFuse, 0);

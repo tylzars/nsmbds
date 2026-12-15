@@ -44,6 +44,12 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+// Values of mState, indexed into gDossyStateAdvanceFuncs.
+#define DOSSY_STATE_UNTIL_FLAG_MASK_SET 0
+#define DOSSY_STATE_ROTATE_THEN_ADD_LINES 1
+#define DOSSY_STATE_UNTIL_RIDER_ON 2
+#define DOSSY_STATE_FOLLOW_PATH 3
+
 s32 gDossyEmitterKindBySize[4] = {0x1b, 0x1a, 0x1a, 0x1a};
 s32 gDossyScaleBySize[4] = {0xa00, 0x1000, 0x1200, 0x1800};
 
@@ -136,13 +142,13 @@ s32 Dossy::TryInitOnCreate() {
     }
     if (gCreationFlagMask == 0 || (gFlags & gCreationFlagMask) != 0) {
         mRotation.mAngleY = gDossyAngleYByFacing[mFacing];
-        mState = 2;
+        mState = DOSSY_STATE_UNTIL_RIDER_ON;
         for (i = 0; i < 4; i++) {
             mAllLines[i]->AddToList();
         }
     } else {
         mRotation.mAngleY = 0;
-        mState = 0;
+        mState = DOSSY_STATE_UNTIL_FLAG_MASK_SET;
     }
     return TRUE;
 }
@@ -190,7 +196,7 @@ BOOL Dossy::AdvanceNormalState() {
     mBobOffset.y = MUL_FIXED12_ROUNDED(data_02080304[(mBobAngle >> 4) * 2], 0x2000);
     mBobAngle = mBobAngle + 0x200;
     if ((mSwayAngle & 0x7fff) != 0 ||
-        (mState == 3 && (u16) (mPathFollower.mFlags & PATH_FOLLOWER_FLAG_DELAYING) == 0)) {
+        (mState == DOSSY_STATE_FOLLOW_PATH && (u16) (mPathFollower.mFlags & PATH_FOLLOWER_FLAG_DELAYING) == 0)) {
         mRotation.mAngleY =
             gDossyAngleYByFacing[mFacing] + MUL_FIXED12_ROUNDED(data_02080304[(mSwayAngle >> 4) * 2], 0x800);
         mSwayAngle = mSwayAngle + 0x200;
@@ -218,7 +224,7 @@ BOOL Dossy::AdvanceNormalState() {
 
 void Dossy::AdvanceUntilFlagMaskSet() {
     if ((gFlags & mFlagMask) != 0) {
-        mState = 1;
+        mState = DOSSY_STATE_ROTATE_THEN_ADD_LINES;
     }
 }
 
@@ -233,7 +239,7 @@ void Dossy::AdvanceRotateThenAddLines() {
             slotPlayer->EnterDefaultAction();
         }
     }
-    mState = 3;
+    mState = DOSSY_STATE_FOLLOW_PATH;
     for (i = 0; i < 4; i++) {
         mAllLines[i]->AddToList();
     }
@@ -245,7 +251,7 @@ void Dossy::AdvanceUntilRiderOn() {
         LineAttachment *rider = mAllLines[i]->mFirstRider;
         while (rider != NULL) {
             if (IsSlotPlayerGroupObject(rider->mOwner)) {
-                mState = 3;
+                mState = DOSSY_STATE_FOLLOW_PATH;
             }
             rider = rider->mNextObject;
         }

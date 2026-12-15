@@ -20,6 +20,22 @@
 #include "angle.h"
 #include "main/sound_ids.h"
 
+// Values of mBroKind, set from the process kind.
+#define THROWING_BROS_KIND_HAMMER 0
+#define THROWING_BROS_KIND_FIRE 1
+#define THROWING_BROS_KIND_BOOMERANG 2
+
+// Values of mThrowStep in AdvanceJumpAndThrowHammers.
+#define THROWING_BROS_THROW_STEP_WAIT_VOLLEY 0
+#define THROWING_BROS_THROW_STEP_WAIT_THROW 1
+#define THROWING_BROS_THROW_STEP_THROW_PENDING 2
+#define THROWING_BROS_THROW_STEP_AFTER_THROW 3
+
+// Frames mThrowHoldTimer holds in the throw steps.
+#define THROWING_BROS_HOLD_AFTER_THROW_FRAMES 0xc
+#define THROWING_BROS_HOLD_BEFORE_THROW_FRAMES 0x10
+#define THROWING_BROS_HOLD_BEFORE_VOLLEY_FRAMES 0x50
+
 Process *CreateThrowingBros(void) {
     return new ThrowingBros;
 }
@@ -187,7 +203,7 @@ BOOL ThrowingBros::AdvanceJumpAndThrowHammers() {
         mModel.StartAnimation(0, 0, 0x1000, 0);
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mHandlerFrames = 0;
-        mThrowStep = 0;
+        mThrowStep = THROWING_BROS_THROW_STEP_WAIT_VOLLEY;
         mThrowHoldTimer = 0;
     } else if (step != -1) {
         u8 previousFacing = mFacing;
@@ -223,32 +239,32 @@ BOOL ThrowingBros::AdvanceJumpAndThrowHammers() {
             }
             mMainTileContact.RefreshSideContactFlags(NULL, 0);
         }
-        if (mThrowStep == 0) {
+        if (mThrowStep == THROWING_BROS_THROW_STEP_WAIT_VOLLEY) {
             if (mThrowHoldTimer == 0) {
                 mThrowsRemaining = 1;
                 if (((AdvanceRandomAndSetCaller() & 0x7fff) * 3) >> 15 != 0) {
                     mThrowsRemaining = 3;
                 }
-                mThrowStep = 1;
+                mThrowStep = THROWING_BROS_THROW_STEP_WAIT_THROW;
             }
-        } else if (mThrowStep == 1) {
+        } else if (mThrowStep == THROWING_BROS_THROW_STEP_WAIT_THROW) {
             if (mThrowHoldTimer == 0) {
                 if (mIsRotatingToFacing == 0) {
                     AddPendingThrow(0x10);
-                    mThrowStep = 2;
+                    mThrowStep = THROWING_BROS_THROW_STEP_THROW_PENDING;
                 }
             }
-        } else if (mThrowStep == 2) {
-            mThrowHoldTimer = 0xc;
-        } else if (mThrowStep == 3) {
+        } else if (mThrowStep == THROWING_BROS_THROW_STEP_THROW_PENDING) {
+            mThrowHoldTimer = THROWING_BROS_HOLD_AFTER_THROW_FRAMES;
+        } else if (mThrowStep == THROWING_BROS_THROW_STEP_AFTER_THROW) {
             if (mThrowHoldTimer == 0) {
                 mThrowsRemaining = mThrowsRemaining - 1;
                 if (mThrowsRemaining == 0) {
-                    mThrowStep = 0;
-                    mThrowHoldTimer = 0x50;
+                    mThrowStep = THROWING_BROS_THROW_STEP_WAIT_VOLLEY;
+                    mThrowHoldTimer = THROWING_BROS_HOLD_BEFORE_VOLLEY_FRAMES;
                 } else {
-                    mThrowStep = 1;
-                    mThrowHoldTimer = 0x10;
+                    mThrowStep = THROWING_BROS_THROW_STEP_WAIT_THROW;
+                    mThrowHoldTimer = THROWING_BROS_HOLD_BEFORE_THROW_FRAMES;
                 }
             }
         }
@@ -258,7 +274,7 @@ BOOL ThrowingBros::AdvanceJumpAndThrowHammers() {
             Vector scale(0x1000, 0x1000, 0x1000);
             AddModelProjectileWithRotation(1, &startPos, 0, mFacing, &scale, 0);
             StartSoundId(SE_EMY_HAMMER, &mPos);
-            mThrowStep = 3;
+            mThrowStep = THROWING_BROS_THROW_STEP_AFTER_THROW;
         }
         AdvanceRotationToFacing();
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -445,12 +461,12 @@ BOOL ThrowingBros::TryCreateModelsOrLocateTexture() {
     if (mModel.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
         return FALSE;
     }
-    if (mBroKind == 2) {
+    if (mBroKind == THROWING_BROS_KIND_BOOMERANG) {
         if (mProjectileModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_BOOMERANG_NSBMD), 0, 0) == 0) {
             return FALSE;
         }
     }
-    if (mBroKind == 0) {
+    if (mBroKind == THROWING_BROS_KIND_HAMMER) {
         if (mProjectileModel.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_I_HANMMER_NSBMD), 0, 0) == 0) {
             return FALSE;
         }
@@ -460,11 +476,11 @@ BOOL ThrowingBros::TryCreateModelsOrLocateTexture() {
 
 s32 ThrowingBros::TryInitOnCreate() {
     if (mKindNumber == PROCESS_KIND_THROWING_BROS) {
-        mBroKind = 0;
+        mBroKind = THROWING_BROS_KIND_HAMMER;
     } else if (mKindNumber == PROCESS_KIND_FIRE_BROS) {
-        mBroKind = 1;
+        mBroKind = THROWING_BROS_KIND_FIRE;
     } else {
-        mBroKind = 2;
+        mBroKind = THROWING_BROS_KIND_BOOMERANG;
     }
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return FALSE;
@@ -505,9 +521,9 @@ s32 ThrowingBros::TryInitOnCreate() {
     mVelocity.y = 0;
     mVelocity.z = 0;
     mScoreKind = 1;
-    if (mBroKind == 0) {
+    if (mBroKind == THROWING_BROS_KIND_HAMMER) {
         SetCurrentFunc(&gJumpAndThrowHammersFuncEntry);
-    } else if (mBroKind == 1) {
+    } else if (mBroKind == THROWING_BROS_KIND_FIRE) {
         SetCurrentFunc(&gJumpAndThrowKindThreeFuncEntry);
     } else {
         s16 tiltAngle = gProjectileAngleZByFacing[mFacing];
@@ -547,7 +563,7 @@ void ThrowingBros::RefreshNodePositionsAfterDraw() {
     mProjectilePos.x = mThrowNodePos.x;
     mProjectilePos.y = mThrowNodePos.y;
     mProjectilePos.z = mThrowNodePos.z;
-    if (mBroKind == 0) {
+    if (mBroKind == THROWING_BROS_KIND_HAMMER) {
         if (FindPendingThrow() == -1) {
             return;
         }
@@ -561,7 +577,7 @@ void ThrowingBros::RefreshNodePositionsAfterDraw() {
         ConcatRotationMatrixZ(&gScratchMatrix, hammerRotation.mAngleZ);
         mProjectileModel.mDrawMatrix = gScratchMatrix;
         mProjectileModel.DrawWithScale(&mScale);
-    } else if (mBroKind == 2) {
+    } else if (mBroKind == THROWING_BROS_KIND_BOOMERANG) {
         if (FindPendingThrow() == -1) {
             return;
         }

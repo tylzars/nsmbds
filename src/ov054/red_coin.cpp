@@ -41,6 +41,15 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+// Values of mStep in AdvanceJumpAndPulse.
+#define RED_COIN_JUMP_STEP_ARC 0
+#define RED_COIN_JUMP_STEP_WAIT_AFTER_ARC 1
+#define RED_COIN_JUMP_STEP_PULSE_IN_PLACE 2
+
+// Frames mTimer waits after the arc, and frames mSequenceTimer shows each image of the sequence.
+#define RED_COIN_AFTER_ARC_WAIT_FRAMES 8
+#define RED_COIN_SEQUENCE_IMAGE_FRAMES 5
+
 RedCoinFn gRedCoinUntilFlagSetFuncEntry = &RedCoin::AdvanceUntilFlagSet;
 RedCoinFn gRedCoinDefaultFuncEntry = &RedCoin::AdvanceCollectUntilFlagClear;
 RedCoinFn gRedCoinJumpAndPulseFuncEntry = &RedCoin::AdvanceJumpAndPulse;
@@ -150,7 +159,7 @@ BOOL RedCoin::AdvanceCollectUntilFlagClear() {
 BOOL RedCoin::AdvanceJumpAndPulse() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mStep = 0;
+        mStep = RED_COIN_JUMP_STEP_ARC;
         mTimer = 0;
         mIsShrinking = 0;
         mPulseCount = 0;
@@ -159,7 +168,7 @@ BOOL RedCoin::AdvanceJumpAndPulse() {
         mVelocity.y = 0x3000;
         mDrawScale.mX = 0x1000;
         mDrawScale.mY = 0x1000;
-        mSequenceTimer = 5;
+        mSequenceTimer = RED_COIN_SEQUENCE_IMAGE_FRAMES;
         mSequenceIndex = 0;
         mImageIndex = 0;
         mEndBoundsSize.mX = 0x10;
@@ -169,20 +178,20 @@ BOOL RedCoin::AdvanceJumpAndPulse() {
         mViewBoundsSize.mX = 0x20;
         mViewBoundsSize.mY = 0x20;
     } else if (mCurrentFuncStep != -1) {
-        if (mStep == 0) {
+        if (mStep == RED_COIN_JUMP_STEP_ARC) {
             AdvanceVelocityY();
             AdvancePositionByAngle();
             if (mVelocity.y <= -0x1800) {
-                mTimer = 8;
-                mStep = 1;
+                mTimer = RED_COIN_AFTER_ARC_WAIT_FRAMES;
+                mStep = RED_COIN_JUMP_STEP_WAIT_AFTER_ARC;
             }
-        } else if (mStep == 1) {
+        } else if (mStep == RED_COIN_JUMP_STEP_WAIT_AFTER_ARC) {
             if (mTimer != 0) {
                 mTimer = mTimer - 1;
             }
             if (mTimer == 0) {
                 if (mCollectedCount == 8) {
-                    mStep = 2;
+                    mStep = RED_COIN_JUMP_STEP_PULSE_IN_PLACE;
                 } else {
                     this->RequestEnd();
                 }
@@ -214,7 +223,7 @@ BOOL RedCoin::AdvanceJumpAndPulse() {
                 mSequenceTimer = mSequenceTimer - 1;
             }
             if (mSequenceTimer == 0) {
-                mSequenceTimer = 5;
+                mSequenceTimer = RED_COIN_SEQUENCE_IMAGE_FRAMES;
                 mSequenceIndex = mSequenceIndex + 1;
                 if (mSequenceIndex >= 4) {
                     mSequenceIndex = 0;

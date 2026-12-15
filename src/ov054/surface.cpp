@@ -22,6 +22,12 @@
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
 
+// Values of mStep in AdvanceWave.
+#define SURFACE_WAVE_STEP_CYCLE 0
+#define SURFACE_WAVE_STEP_MOVE_OFFSET 1
+#define SURFACE_WAVE_STEP_DAMP_AMPLITUDE 2
+#define SURFACE_WAVE_STEP_HOLD_THEN_RESTART 3
+
 // Not read. The data order of this file needs this object here; what it held is not known.
 static const s32 sUnreadPair[2] = {1, 2};
 ProcessKindRecord gPoisonSurfaceRecord = {{CreatePoisonSurface, 0x119, 0x137}, LoadPoisonSurfaceFiles};
@@ -281,7 +287,7 @@ BOOL Surface::TryInitWater() {
     gSurfaceWaves.SetupRowOrHalt(&mTextureAnimation, 0);
     u32 parameter = mCreationParam;
     s8 currentSlot = gCurrentSlot;
-    mStep = 0;
+    mStep = SURFACE_WAVE_STEP_CYCLE;
     mWaveCycleIndex = 0xbf;
     mWaveSpeed = (parameter & 0xff) << 8;
     if ((mWaveSpeed & 0x8000) != 0) {
@@ -480,7 +486,7 @@ void Surface::RefreshHoldFrameCounts() {
 }
 
 void Surface::AdvanceWave() {
-    if (mStep == 0) {
+    if (mStep == SURFACE_WAVE_STEP_CYCLE) {
         s32 segment = mWaveCycleIndex >> 5;
         s32 speedPerCall = mSpeedPerCall >> 5;
         mWaveSpeed += speedPerCall * gWaveSegmentSigns[segment].mSpeedSign;
@@ -497,9 +503,9 @@ void Surface::AdvanceWave() {
         gSurfaceHeights[gCurrentSlot] = mOffsetPosition.y;
         mWaveCycleIndex -= 1;
         if (mWaveCycleIndex == 0) {
-            mStep = 1;
+            mStep = SURFACE_WAVE_STEP_MOVE_OFFSET;
         }
-    } else if (mStep == 1) {
+    } else if (mStep == SURFACE_WAVE_STEP_MOVE_OFFSET) {
         if (mUnk_47a != 0) {
             mOffsetY -= mSpeedPerCall;
             if (mOffsetY < 0) {
@@ -507,7 +513,7 @@ void Surface::AdvanceWave() {
                 mUnk_47a = 0;
                 mHoldTimer = mHomeHoldFrameCounts;
                 mAmplitude = 0x8000;
-                mStep = 2;
+                mStep = SURFACE_WAVE_STEP_DAMP_AMPLITUDE;
             }
         } else {
             mOffsetY += mSpeedPerCall;
@@ -516,13 +522,13 @@ void Surface::AdvanceWave() {
                 mUnk_47a = mUnk_47a + 1;
                 mHoldTimer = mUnk_480;
                 mAmplitude = 0x8000;
-                mStep = 2;
+                mStep = SURFACE_WAVE_STEP_DAMP_AMPLITUDE;
             }
         }
         mOffsetPosition.y = mPos.y + mOffsetY;
         gPrevSurfaceHeights[gCurrentSlot] = gSurfaceHeights[gCurrentSlot];
         gSurfaceHeights[gCurrentSlot] = mOffsetPosition.y;
-    } else if (mStep == 2) {
+    } else if (mStep == SURFACE_WAVE_STEP_DAMP_AMPLITUDE) {
         s32 angleIndex = ((u16) (mWaveCycleIndex << 9)) >> 4;
         s32 dampedOffset = MUL_FIXED12_ROUNDED(mAmplitude, data_02080304[angleIndex * 2]);
         mOffsetPosition.y = dampedOffset + (mPos.y + mOffsetY);
@@ -537,15 +543,15 @@ void Surface::AdvanceWave() {
         }
         mAmplitude -= 0x80;
         if (mAmplitude <= 0x3000) {
-            mStep = 3;
+            mStep = SURFACE_WAVE_STEP_HOLD_THEN_RESTART;
         }
-    } else if (mStep == 3) {
+    } else if (mStep == SURFACE_WAVE_STEP_HOLD_THEN_RESTART) {
         if (mHoldTimer != 0) {
             mHoldTimer -= 1;
         } else if ((mWaveCycleIndex & 0x7f) == 0) {
             mWaveSpeed = mSpeedPerCall;
             mWaveCycleIndex = 0x3f;
-            mStep = 0;
+            mStep = SURFACE_WAVE_STEP_CYCLE;
             return;
         }
         s32 holdAngleIndex = ((u16) (mWaveCycleIndex << 9)) >> 4;

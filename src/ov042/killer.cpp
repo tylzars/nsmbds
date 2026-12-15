@@ -43,6 +43,13 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+// Start delay frames of a shot (mStartTimer) and of its rear emitter (mEmitterStartTimer), and frames the emitter keeps
+// its first depth (mEmitterDepthTimer).
+#define KILLER_BIG_START_FRAMES 0x40
+#define KILLER_BIG_EMITTER_DEPTH_FRAMES 0x40
+#define KILLER_SMALL_START_FRAMES 8
+#define KILLER_SMALL_EMITTER_DEPTH_FRAMES 16
+
 KillerFn gAdvanceFlyAndCreateEmitterFunc = &Killer::AdvanceFlyAndCreateEmitter;
 
 const u16 gTiltSpeedPerCallByKind[2] = {0x100, 0x200};
@@ -519,13 +526,13 @@ s32 Killer::TryInitOnCreate() {
         mTargetVelocity.z = 0;
         mRotation.mAngleY = gShotYawByFacing[mFacing];
         if (mIsSmall == 0) {
-            mStartTimer = 0x40;
-            mEmitterStartTimer = 0x40;
-            mEmitterDepthTimer = 0x40;
+            mStartTimer = KILLER_BIG_START_FRAMES;
+            mEmitterStartTimer = KILLER_BIG_START_FRAMES;
+            mEmitterDepthTimer = KILLER_BIG_EMITTER_DEPTH_FRAMES;
         } else {
-            mStartTimer = 8;
-            mEmitterStartTimer = 8;
-            mEmitterDepthTimer = 16;
+            mStartTimer = KILLER_SMALL_START_FRAMES;
+            mEmitterStartTimer = KILLER_SMALL_START_FRAMES;
+            mEmitterDepthTimer = KILLER_SMALL_EMITTER_DEPTH_FRAMES;
         }
         SetCurrentFunc(&gAdvanceFlyAndCreateEmitterFunc);
     } else if (heading < 10) {

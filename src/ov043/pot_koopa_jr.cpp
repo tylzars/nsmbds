@@ -42,6 +42,10 @@
 #include "angle.h"
 #include "main/sound_ids.h"
 
+// Values of mStep in AdvanceTiltBonesUntilPlayerNear.
+#define POT_KOOPA_JR_TILT_STEP_UNTIL_PLAYER_NEAR 0
+#define POT_KOOPA_JR_TILT_STEP_FINISH_TILT 1
+
 Process *CreatePotKoopaJr(void) {
     return new PotKoopaJr();
 }
@@ -123,10 +127,10 @@ BOOL PotKoopaJr::AdvanceTiltBonesUntilPlayerNear(s32 funcArgument) {
         mTimer = 1;
         mTiltIndex = 0;
         mPrevTiltIndex = 7;
-        mStep = 0;
+        mStep = POT_KOOPA_JR_TILT_STEP_UNTIL_PLAYER_NEAR;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
-        if (mStep == 0) {
+        if (mStep == POT_KOOPA_JR_TILT_STEP_UNTIL_PLAYER_NEAR) {
             s32 horizontalOffset;
             s32 verticalOffset;
             SlotPlayer *nearestPlayerPtr = FindNearestSlotObject(&horizontalOffset, &verticalOffset);
@@ -149,7 +153,7 @@ BOOL PotKoopaJr::AdvanceTiltBonesUntilPlayerNear(s32 funcArgument) {
                     s32 rightEdge = zoneRect[0] + zoneRect[2];
                     gTileMapView->StoreScrollLimit((zoneRect[0] << 4) >> 16, 1);
                     gTileMapView->StoreScrollLimit((rightEdge << 4) >> 16, 0);
-                    mStep = 1;
+                    mStep = POT_KOOPA_JR_TILT_STEP_FINISH_TILT;
                 }
             }
         }
@@ -171,7 +175,7 @@ BOOL PotKoopaJr::AdvanceTiltBonesUntilPlayerNear(s32 funcArgument) {
                 mTiltCount = 99;
             }
             if (mTiltCount == 99) {
-                if (mStep == 0) {
+                if (mStep == POT_KOOPA_JR_TILT_STEP_UNTIL_PLAYER_NEAR) {
                     mTiltCount = 0;
                     mTimer = FRAMES_PER_SECOND;
                     mTiltIndex = AdvanceRandomAndSetCaller() & 3;
@@ -185,7 +189,7 @@ BOOL PotKoopaJr::AdvanceTiltBonesUntilPlayerNear(s32 funcArgument) {
                     gIsEntryObjectsSkipped = 1;
                 }
             }
-        } else if (mStep != 0) {
+        } else if (mStep != POT_KOOPA_JR_TILT_STEP_UNTIL_PLAYER_NEAR) {
             if (mTiltIndex != 0) {
                 mTimer = 1;
             }

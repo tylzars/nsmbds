@@ -40,6 +40,39 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+// Values of mSequenceStep in AdvanceFlagSequence.
+#define KOOPA_JR_DEMO_FLAG_STEP_COURSE_END_FLAG 0
+#define KOOPA_JR_DEMO_FLAG_STEP_CHARGE_FLAG 1
+#define KOOPA_JR_DEMO_FLAG_STEP_GAU_RESTARTS 2
+#define KOOPA_JR_DEMO_FLAG_STEP_ROTATE_TO_FACING 4
+#define KOOPA_JR_DEMO_FLAG_STEP_WALK_FLAG 5
+#define KOOPA_JR_DEMO_FLAG_STEP_WALK_END_FLAG 6
+#define KOOPA_JR_DEMO_FLAG_STEP_WALK_ON 7
+#define KOOPA_JR_DEMO_FLAG_STEP_CHARGE_ANIMATION 20
+#define KOOPA_JR_DEMO_FLAG_STEP_ZOOM_REACHED 21
+#define KOOPA_JR_DEMO_FLAG_STEP_START_GAU 22
+#define KOOPA_JR_DEMO_FLAG_STEP_SET_END_FLAG 40
+#define KOOPA_JR_DEMO_FLAG_STEP_DONE 41
+
+// Values of mSequenceStep in AdvanceReplaceTiles.
+#define KOOPA_JR_DEMO_REPLACE_STEP_START 0
+#define KOOPA_JR_DEMO_REPLACE_STEP_REPLACE_TILES 1
+#define KOOPA_JR_DEMO_REPLACE_STEP_AFTER_TILES 2
+#define KOOPA_JR_DEMO_REPLACE_STEP_FINISH 3
+
+// Values of mSequenceStep in AdvanceJumpSequence.
+#define KOOPA_JR_DEMO_JUMP_BEFORE_LAUNCH 0
+#define KOOPA_JR_DEMO_JUMP_AFTER_LAUNCH 1
+
+// Values of mJumpStep in AdvanceJumpSequence and AdvanceJumpForward.
+#define KOOPA_JR_DEMO_JUMP_STEP_ANIMATION_END 0
+#define KOOPA_JR_DEMO_JUMP_STEP_RISE 1
+#define KOOPA_JR_DEMO_JUMP_STEP_AIRBORNE 2
+#define KOOPA_JR_DEMO_JUMP_STEP_JUMP_FORWARD 3
+
+// Value of mKind whose AdvanceUntilPlayerNear moves the Chorotank.
+#define KOOPA_JR_DEMO_KIND_CHOROTANK 5
+
 enum {
     HANDLER_ADVANCE_ANIMATION_ONCE,
     HANDLER_ADVANCE_ROTATE_TO_FACING,
@@ -105,7 +138,7 @@ BOOL KoopaJrDemo::AdvanceUntilPlayerNear() {
     } else if (step != -1) {
         if (mHasCreatedObject == 0) {
             mHasCreatedObject = 1;
-            if (mKind != 5 && mKind != 8) {
+            if (mKind != KOOPA_JR_DEMO_KIND_CHOROTANK && mKind != 8) {
                 Vector createPos;
                 if ((u32) (mKind - 6) <= 1) {
                     ReactiveObject *tileClearSwitch =
@@ -181,7 +214,7 @@ BOOL KoopaJrDemo::AdvanceUntilPlayerNear() {
                 gCourseGateFlags |= 1;
                 StopSeqAndClearRequest(FRAMES_PER_SECOND / 2);
                 gTimeRemainingGateFlags |= 0x10;
-                if (mKind == 5) {
+                if (mKind == KOOPA_JR_DEMO_KIND_CHOROTANK) {
                     ReactiveObject *chorotank = (ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_CHOROTANK, NULL);
                     Vector *chorotankPos = &chorotank->mPos;
                     s32 x = chorotankPos->x;
@@ -269,32 +302,32 @@ BOOL KoopaJrDemo::AdvanceRotateToFacing() {
 BOOL KoopaJrDemo::AdvanceJumpSequence() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mSequenceStep = 0;
+        mSequenceStep = KOOPA_JR_DEMO_JUMP_BEFORE_LAUNCH;
         mModel.StartAnimation(3, 0x40000000, 0x800, 0);
-        mJumpStep = 0;
+        mJumpStep = KOOPA_JR_DEMO_JUMP_STEP_ANIMATION_END;
         mVelocity.x = 0;
         mVelocity.y = 0;
     } else if (mCurrentFuncStep != -1) {
         switch (mJumpStep) {
-            case 0:
+            case KOOPA_JR_DEMO_JUMP_STEP_ANIMATION_END:
                 if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
                     mVelocity.x = 0x1c00;
                     mVelocity.y = 0x6000;
                     mSequenceStep = mSequenceStep + 1;
                     StartSoundId(SE_EMY_KPJR_JUMP, &mPos);
                     mModel.StartAnimation(4, 0x40000000, 0x800, 0);
-                    mJumpStep = 1;
+                    mJumpStep = KOOPA_JR_DEMO_JUMP_STEP_RISE;
                 }
                 break;
-            case 1:
+            case KOOPA_JR_DEMO_JUMP_STEP_RISE:
                 AdvanceVelocityY();
                 AdvancePositionByAngle();
                 if (mVelocity.y < 0) {
                     mModel.StartAnimation(5, 0x40000000, 0x800, 0);
-                    mJumpStep = 2;
+                    mJumpStep = KOOPA_JR_DEMO_JUMP_STEP_AIRBORNE;
                 }
                 break;
-            case 2:
+            case KOOPA_JR_DEMO_JUMP_STEP_AIRBORNE:
                 AdvanceVelocityY();
                 AdvancePositionByAngle();
                 if (mMainTileContact.RefreshTopContactWithLine() != 0) {
@@ -303,16 +336,16 @@ BOOL KoopaJrDemo::AdvanceJumpSequence() {
                     StartSoundId(SE_EMY_KPJR_LAND, &mPos);
                 }
                 switch (mSequenceStep) {
-                    case 0:
+                    case KOOPA_JR_DEMO_JUMP_BEFORE_LAUNCH:
                         break;
-                    case 1:
+                    case KOOPA_JR_DEMO_JUMP_AFTER_LAUNCH:
                         if (mVelocity.y < 0) {
                             if (mStartPosY + 0x40000 > mPos.y) {
                                 WriteFlagAndFlagTimer((mFirstFlagHandle - 1), 0, 1, 0, 0);
                                 mVelocity.x = 0;
                                 mVelocity.y = 0;
                                 mModel.StartAnimation(6, 0x40000000, 0x800, 0);
-                                mJumpStep = 3;
+                                mJumpStep = KOOPA_JR_DEMO_JUMP_STEP_JUMP_FORWARD;
                                 mVelocity.x = 0;
                                 mVelocity.y = 0;
                             }
@@ -320,7 +353,7 @@ BOOL KoopaJrDemo::AdvanceJumpSequence() {
                         break;
                 }
                 break;
-            case 3:
+            case KOOPA_JR_DEMO_JUMP_STEP_JUMP_FORWARD:
                 if ((u32) (mModel.mFrameIndexCounter.mFramePosition << 4) >> 16 == 6) {
                     SetCurrentFunc(&gJumpForwardFuncEntry);
                 }
@@ -334,38 +367,38 @@ BOOL KoopaJrDemo::AdvanceJumpSequence() {
 BOOL KoopaJrDemo::AdvanceJumpForward() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mSequenceStep = 0;
+        mSequenceStep = KOOPA_JR_DEMO_JUMP_BEFORE_LAUNCH;
         mVelocity.x = 0;
         mVelocity.y = 0;
-        mJumpStep = 0;
+        mJumpStep = KOOPA_JR_DEMO_JUMP_STEP_ANIMATION_END;
         if (mKind == 2) {
             mModel.StartAnimation(4, 0x40000000, 0x800, 0);
             mVelocity.x = 0x3000;
             mVelocity.y = 0x6000;
-            mJumpStep = 2;
+            mJumpStep = KOOPA_JR_DEMO_JUMP_STEP_AIRBORNE;
         } else {
             mModel.StartAnimation(3, 0x40000000, 0x800, 0);
         }
     } else if (mCurrentFuncStep != -1) {
         switch (mJumpStep) {
-            case 0:
+            case KOOPA_JR_DEMO_JUMP_STEP_ANIMATION_END:
                 if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
                     StartSoundId(SE_EMY_KPJR_JUMP, &mPos);
                     mModel.StartAnimation(4, 0x40000000, 0x800, 0);
-                    mJumpStep = 1;
+                    mJumpStep = KOOPA_JR_DEMO_JUMP_STEP_RISE;
                     mVelocity.x = 0x3000;
                     mVelocity.y = 0x4c00;
                 }
                 break;
-            case 1:
+            case KOOPA_JR_DEMO_JUMP_STEP_RISE:
                 AdvanceVelocityY();
                 AdvancePositionByAngle();
                 if (mVelocity.y < 0) {
                     mModel.StartAnimation(5, 0x40000000, 0x800, 0);
-                    mJumpStep = 2;
+                    mJumpStep = KOOPA_JR_DEMO_JUMP_STEP_AIRBORNE;
                 }
                 break;
-            case 2:
+            case KOOPA_JR_DEMO_JUMP_STEP_AIRBORNE:
                 ApproachTargetVelocityX();
                 AdvanceVelocityY();
                 AdvancePositionByAngle();
@@ -408,7 +441,7 @@ void KoopaJrDemo::ReplaceTileAtMarker(u32 replaceLimit, BOOL createsEffects) {
     mReplacedCount = mReplacedCount + 1;
     mStateCounter = 8;
     if (mReplacedCount >= replaceLimit) {
-        mSequenceStep = 2;
+        mSequenceStep = KOOPA_JR_DEMO_REPLACE_STEP_AFTER_TILES;
         mStateCounter = 60;
     }
 }
@@ -451,7 +484,7 @@ void KoopaJrDemo::ReplaceTileAtMarkerWithSound(u32 replaceLimit) {
     mReplacedCount = mReplacedCount + 1;
     mStateCounter = 8;
     if (mReplacedCount >= replaceLimit) {
-        mSequenceStep = 2;
+        mSequenceStep = KOOPA_JR_DEMO_REPLACE_STEP_AFTER_TILES;
         mStateCounter = 60;
     }
 }
@@ -470,9 +503,9 @@ BOOL KoopaJrDemo::AdvanceReplaceTiles() {
     s32 step = mCurrentFuncStep;
     if (step == 0) {
         mStateCounter = 1;
-        mSequenceStep = 1;
-        if (mKind == 5) {
-            mSequenceStep = 2;
+        mSequenceStep = KOOPA_JR_DEMO_REPLACE_STEP_REPLACE_TILES;
+        if (mKind == KOOPA_JR_DEMO_KIND_CHOROTANK) {
+            mSequenceStep = KOOPA_JR_DEMO_REPLACE_STEP_AFTER_TILES;
             mStateCounter = 60;
         }
         mTileMarkPos.x += 0x10000;
@@ -480,10 +513,10 @@ BOOL KoopaJrDemo::AdvanceReplaceTiles() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         u32 sequenceStep = mSequenceStep;
-        if (sequenceStep == 0) {
-            mSequenceStep = 1;
+        if (sequenceStep == KOOPA_JR_DEMO_REPLACE_STEP_START) {
+            mSequenceStep = KOOPA_JR_DEMO_REPLACE_STEP_REPLACE_TILES;
             mStateCounter = 1;
-        } else if (sequenceStep == 1) {
+        } else if (sequenceStep == KOOPA_JR_DEMO_REPLACE_STEP_REPLACE_TILES) {
             mStateCounter = mStateCounter - 1;
             if (mStateCounter == 0) {
                 u32 kind = mKind;
@@ -508,7 +541,7 @@ BOOL KoopaJrDemo::AdvanceReplaceTiles() {
                         replacePos.x -= 0x120000;
                         replacePos.y -= 0x10000;
                         ReplaceTileAtPosition(4, &Vector(replacePos), TRUE);
-                        if (mSequenceStep == 2) {
+                        if (mSequenceStep == KOOPA_JR_DEMO_REPLACE_STEP_AFTER_TILES) {
                             if (mIsInvisible != 0) {
                                 mStateCounter = 10;
                             }
@@ -523,7 +556,7 @@ BOOL KoopaJrDemo::AdvanceReplaceTiles() {
                         replacePos.x -= 0x180000;
                         replacePos.y -= 0x10000;
                         ReplaceTileAtPosition(4, &Vector(replacePos), FALSE);
-                        if (mSequenceStep == 2) {
+                        if (mSequenceStep == KOOPA_JR_DEMO_REPLACE_STEP_AFTER_TILES) {
                             break;
                         }
                     }
@@ -533,22 +566,22 @@ BOOL KoopaJrDemo::AdvanceReplaceTiles() {
                     replacePos.x -= 0x120000;
                     replacePos.y -= 0x10000;
                     ReplaceTileAtPosition(4, &Vector(replacePos), FALSE);
-                } else if (kind == 5) {
-                    mSequenceStep = 2;
+                } else if (kind == KOOPA_JR_DEMO_KIND_CHOROTANK) {
+                    mSequenceStep = KOOPA_JR_DEMO_REPLACE_STEP_AFTER_TILES;
                     mStateCounter = 60;
                 } else if (kind == 6) {
                     ReplaceTileAtMarkerWithSound(4);
                 } else if (kind == 7) {
                     ReplaceTileAtMarkerWithSound(4);
                 } else {
-                    mSequenceStep = 2;
+                    mSequenceStep = KOOPA_JR_DEMO_REPLACE_STEP_AFTER_TILES;
                     mStateCounter = 60;
                 }
             }
-        } else if (sequenceStep == 2) {
+        } else if (sequenceStep == KOOPA_JR_DEMO_REPLACE_STEP_AFTER_TILES) {
             s32 kindCopy = mKind;
-            if (kindCopy == 5) {
-                if (kindCopy != 5) {
+            if (kindCopy == KOOPA_JR_DEMO_KIND_CHOROTANK) {
+                if (kindCopy != KOOPA_JR_DEMO_KIND_CHOROTANK) {
                     StoreZoneScrollLimits();
                 }
                 WriteFlagAndFlagTimer((mFirstFlagHandle - 1), 0, 1, 0, 0);
@@ -561,10 +594,10 @@ BOOL KoopaJrDemo::AdvanceReplaceTiles() {
                     mStateCounter = mStateCounter - 1;
                 }
                 if (mStateCounter == 0) {
-                    mSequenceStep = 3;
+                    mSequenceStep = KOOPA_JR_DEMO_REPLACE_STEP_FINISH;
                 }
             }
-        } else if (sequenceStep == 3) {
+        } else if (sequenceStep == KOOPA_JR_DEMO_REPLACE_STEP_FINISH) {
             StoreZoneScrollLimits();
             if (mKind != 1) {
                 WriteFlagAndFlagTimer((mFirstFlagHandle - 1), 0, 1, 0, 0);
@@ -572,7 +605,7 @@ BOOL KoopaJrDemo::AdvanceReplaceTiles() {
             if (mKind == 4) {
                 StartSeqRememberingId(BGM_BOSS);
             }
-            if (mKind != 5 && mKind != 8) {
+            if (mKind != KOOPA_JR_DEMO_KIND_CHOROTANK && mKind != 8) {
                 PeachAndSign *peachAndSign = (PeachAndSign *) mCreatedObject;
                 Vector *peachAndSignPos = &peachAndSign->mPos;
                 Vector newPos;
@@ -603,69 +636,69 @@ BOOL KoopaJrDemo::AdvanceFlagSequence() {
         mVelocity.z = 0;
         mPos.z = 0x40000;
         mUnk_53c = 0;
-        mSequenceStep = 0;
+        mSequenceStep = KOOPA_JR_DEMO_FLAG_STEP_COURSE_END_FLAG;
         if (IsNodeKindWorldFlagSet() != 0) {
             mStateCounter = 0x50;
-            mSequenceStep = 0x28;
+            mSequenceStep = KOOPA_JR_DEMO_FLAG_STEP_SET_END_FLAG;
         }
     } else if (mCurrentFuncStep != -1) {
         switch (mSequenceStep) {
-            case 0:
+            case KOOPA_JR_DEMO_FLAG_STEP_COURSE_END_FLAG:
                 if (gCourseEndFlags & 0x40000) {
-                    mSequenceStep = 1;
+                    mSequenceStep = KOOPA_JR_DEMO_FLAG_STEP_CHARGE_FLAG;
                 }
                 break;
-            case 1:
+            case KOOPA_JR_DEMO_FLAG_STEP_CHARGE_FLAG:
                 if (gCourseEndFlags & 0x200000) {
                     mVelocity.x = 0;
                     mVelocity.y = 0;
                     mVelocity.z = 0;
                     mModel.StartAnimation(7, 0x40000000, 0x1000, 0);
                     StartSoundId(SE_EMY_KPJR_CHARGE_V, &mPos);
-                    mSequenceStep = 20;
+                    mSequenceStep = KOOPA_JR_DEMO_FLAG_STEP_CHARGE_ANIMATION;
                 }
                 break;
-            case 20:
+            case KOOPA_JR_DEMO_FLAG_STEP_CHARGE_ANIMATION:
                 if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
-                    mSequenceStep = 21;
+                    mSequenceStep = KOOPA_JR_DEMO_FLAG_STEP_ZOOM_REACHED;
                 }
                 break;
-            case 21:
+            case KOOPA_JR_DEMO_FLAG_STEP_ZOOM_REACHED:
                 if (gZoom[0] == 0xc00) {
                     mStateCounter = 10;
-                    mSequenceStep = 22;
+                    mSequenceStep = KOOPA_JR_DEMO_FLAG_STEP_START_GAU;
                 }
                 break;
-            case 22:
+            case KOOPA_JR_DEMO_FLAG_STEP_START_GAU:
                 mStateCounter = mStateCounter - 1;
                 if (mStateCounter == 0) {
                     mModel.StartAnimation(8, 0, 0x1000, 0);
                     StartSoundId(SE_EMY_KPJR_GAU, &mPos);
                     mStateCounter = 0;
-                    mSequenceStep = 2;
+                    mSequenceStep = KOOPA_JR_DEMO_FLAG_STEP_GAU_RESTARTS;
                 }
                 break;
-            case 2:
+            case KOOPA_JR_DEMO_FLAG_STEP_GAU_RESTARTS:
                 if ((u16) (mModel.mFrameIndexCounter.mFramePosition >> 12) == 0) {
                     mStateCounter = mStateCounter + 1;
                     if (mStateCounter >= 2) {
                         mModel.StartAnimation(10, 0, 0x1000, 0);
                         gCourseEndFlags &= ~0x200000;
-                        mSequenceStep = 4;
+                        mSequenceStep = KOOPA_JR_DEMO_FLAG_STEP_ROTATE_TO_FACING;
                     } else {
                         StartSoundId(SE_EMY_KPJR_GAU, &mPos);
                     }
                 }
                 break;
-            case 4:
+            case KOOPA_JR_DEMO_FLAG_STEP_ROTATE_TO_FACING:
                 mRotation.mAngleY = mRotation.mAngleY + gRotateYawPerCallByFacing[0];
                 if (mRotation.mAngleY == gFacingAngleY[0]) {
                     mVelocity.x = 0x2000;
                     mStateCounter = 18;
-                    mSequenceStep = 5;
+                    mSequenceStep = KOOPA_JR_DEMO_FLAG_STEP_WALK_FLAG;
                 }
                 break;
-            case 5:
+            case KOOPA_JR_DEMO_FLAG_STEP_WALK_FLAG:
                 mStateCounter = mStateCounter - 1;
                 if (mStateCounter == 0) {
                     gCourseEndFlags |= 0x800000;
@@ -675,7 +708,7 @@ BOOL KoopaJrDemo::AdvanceFlagSequence() {
                             mStateCounter = 90;
                         }
                     }
-                    mSequenceStep = 6;
+                    mSequenceStep = KOOPA_JR_DEMO_FLAG_STEP_WALK_END_FLAG;
                 }
                 ApproachTargetVelocityX();
                 AdvancePositionByAngle();
@@ -684,7 +717,7 @@ BOOL KoopaJrDemo::AdvanceFlagSequence() {
                     StartSoundId(SE_EMY_KPJR_FOOTNOTE, &mPos);
                 }
                 break;
-            case 6:
+            case KOOPA_JR_DEMO_FLAG_STEP_WALK_END_FLAG:
                 if ((u32) (mModel.mFrameIndexCounter.mFramePosition << 4) >> 16 == 3 ||
                     (u32) (mModel.mFrameIndexCounter.mFramePosition << 4) >> 16 == 13) {
                     StartSoundId(SE_EMY_KPJR_FOOTNOTE, &mPos);
@@ -692,23 +725,23 @@ BOOL KoopaJrDemo::AdvanceFlagSequence() {
                 mStateCounter = mStateCounter - 1;
                 if (mStateCounter == 0) {
                     gCourseEndFlags |= 0x100000;
-                    mSequenceStep = 7;
+                    mSequenceStep = KOOPA_JR_DEMO_FLAG_STEP_WALK_ON;
                 }
                 ApproachTargetVelocityX();
                 AdvancePositionByAngle();
                 break;
-            case 7:
+            case KOOPA_JR_DEMO_FLAG_STEP_WALK_ON:
                 ApproachTargetVelocityX();
                 AdvancePositionByAngle();
                 break;
-            case 40:
+            case KOOPA_JR_DEMO_FLAG_STEP_SET_END_FLAG:
                 mStateCounter = mStateCounter - 1;
                 if (mStateCounter == 0) {
                     gCourseEndFlags |= 0x100000;
-                    mSequenceStep = 41;
+                    mSequenceStep = KOOPA_JR_DEMO_FLAG_STEP_DONE;
                 }
                 break;
-            case 41:
+            case KOOPA_JR_DEMO_FLAG_STEP_DONE:
                 break;
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -787,7 +820,7 @@ s32 KoopaJrDemo::TryInitOnCreate() {
             mCreatedObject = FindObjectById(mCreatedObjectId);
         }
     }
-    if (mKind != 5) {
+    if (mKind != KOOPA_JR_DEMO_KIND_CHOROTANK) {
         s32 zoneRect[4];
         FindZoneRectById(mZoneId & 0xff, zoneRect);
         gTileMapView->StoreScrollLimit((zoneRect[0] + zoneRect[2]) << 4 >> 16, 0);

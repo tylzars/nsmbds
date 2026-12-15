@@ -51,6 +51,12 @@
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
 
+// Values of mStep in AdvanceRiseHoldAndFall, and frames mHoldTimer holds in the hold step.
+#define STAR_COIN_STEP_RISE 0
+#define STAR_COIN_STEP_HOLD 1
+#define STAR_COIN_STEP_FALL 2
+#define STAR_COIN_HOLD_FRAMES 0x38
+
 // StarCoin.mCollider.mContactCategoryBits: the bits that collect the coin.
 #define STAR_COIN_COLLECT_CATEGORY_MASK 3
 const u8 gStarCoinBitByIndex[4] = {1, 2, 4, 0};
@@ -170,7 +176,7 @@ BOOL StarCoin::AdvanceRiseHoldAndFall() {
         mTargetVelocity.x = 0;
         mTargetVelocity.y = -0x6000;
         mTargetVelocity.z = 0;
-        mStep = 0;
+        mStep = STAR_COIN_STEP_RISE;
         mHoldTimer = 0;
         mFallsUpward = 0;
         if ((u8) (gSlotFlags[0] & 1) != 0) {
@@ -178,22 +184,22 @@ BOOL StarCoin::AdvanceRiseHoldAndFall() {
         }
     } else if (mCurrentFuncStep != -1) {
         mRotation.mAngleY += 0x1800;
-        if (mStep == 0) {
+        if (mStep == STAR_COIN_STEP_RISE) {
             AdvanceVelocityY();
             AdvancePositionByAngle();
             if (mVelocity.y < 0) {
                 if (mPos.y <= mHomePos.y) {
                     mPos.y = mHomePos.y;
-                    mStep = 1;
-                    mHoldTimer = 0x38;
+                    mStep = STAR_COIN_STEP_HOLD;
+                    mHoldTimer = STAR_COIN_HOLD_FRAMES;
                 }
             }
-        } else if (mStep == 1) {
+        } else if (mStep == STAR_COIN_STEP_HOLD) {
             if (mHoldTimer != 0) {
                 mHoldTimer = mHoldTimer - 1;
             }
             if (mHoldTimer == 0) {
-                mStep = 2;
+                mStep = STAR_COIN_STEP_FALL;
                 mVelocity.y = 0;
                 mVerticalAcceleration = -0x700;
                 if (mFallsUpward != 0) {

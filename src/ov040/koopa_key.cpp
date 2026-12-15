@@ -44,6 +44,11 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+// Frames mStepTimer counts after the end flag is seen, before the zoom, and before the placement.
+#define KOOPA_KEY_START_DELAY_FRAMES 68
+#define KOOPA_KEY_ZOOM_DELAY_FRAMES 31
+#define KOOPA_KEY_PLACEMENT_DELAY_FRAMES 90
+
 const TileBoundsRecord gKoopaKeySideBounds = {0, 0xc000, 0x8000};
 KoopaKeyFn gKoopaKeyDefaultFuncEntry = &KoopaKey::AdvancePathToMarkerThenDrop;
 const TileBoundsRecord gKoopaKeyTopBounds = {0, 0, 0};
@@ -257,10 +262,10 @@ BOOL KoopaKey::AdvanceCarriedState() {
                             }
                             Vector z(0, 0, 0);
                             mBreakCount = z.x;
-                            mStepTimer = 68;
+                            mStepTimer = KOOPA_KEY_START_DELAY_FRAMES;
                             mCarriedState = KOOPA_KEY_CARRIED_STEP_CLEAR_TILE_COLUMN;
                         } else {
-                            mStepTimer = 68;
+                            mStepTimer = KOOPA_KEY_START_DELAY_FRAMES;
                             mCarriedState = KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_SET_FLAG_BEFORE_ZOOM;
                         }
                     } else {
@@ -302,7 +307,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
                             break;
                     }
                     if (reachedCountLimit != 0) {
-                        mStepTimer = 31;
+                        mStepTimer = KOOPA_KEY_ZOOM_DELAY_FRAMES;
                         mCarriedState = KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_ZOOM;
                     }
                 }
@@ -399,7 +404,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
                 break;
             case KOOPA_KEY_CARRIED_STEP_UNTIL_END_FLAG_CLEARED:
                 if ((gCourseEndFlags & 0x20000) == 0) {
-                    mStepTimer = 90;
+                    mStepTimer = KOOPA_KEY_PLACEMENT_DELAY_FRAMES;
                     mCarriedState = KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_SET_PLACEMENT;
                 }
                 break;

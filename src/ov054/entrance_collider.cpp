@@ -3,6 +3,21 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+// Values of mStep, mTimerKind and mConditionKind, and frames mTimer counts for each timer kind.
+#define ENTRANCE_COLLIDER_STEP_WAIT_CONTACT 0
+#define ENTRANCE_COLLIDER_STEP_COUNT_DOWN 1
+#define ENTRANCE_COLLIDER_STEP_STARTED 2
+
+#define ENTRANCE_COLLIDER_TIMER_KIND_NONE 0
+#define ENTRANCE_COLLIDER_TIMER_KIND_SHOOT 2
+#define ENTRANCE_COLLIDER_TIMER_KIND_NOT_SHOOT 3
+
+#define ENTRANCE_COLLIDER_ON_NET_OR_PEA_PLANT 1
+#define ENTRANCE_COLLIDER_NO_IMMEDIATE_START 3
+
+#define ENTRANCE_COLLIDER_SHOOT_FRAMES 0x58
+#define ENTRANCE_COLLIDER_NOT_SHOOT_FRAMES 10
+
 ProcessKindRecord gEntranceColliderRecord = {{CreateEntranceCollider, 0x57, 0x6e}, NULL};
 
 const ColliderParams gEntranceColliderParams = {0, 0, 0x10000, 0x10000, 4, 0, 3, 0xfffe, 0, NULL};
@@ -55,7 +70,7 @@ BOOL EntranceCollider::TryStartOnPlayerContact() {
                 return FALSE;
             }
         }
-        if (mConditionKind == 1) {
+        if (mConditionKind == ENTRANCE_COLLIDER_ON_NET_OR_PEA_PLANT) {
             if ((contactSlotPlayer->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) == 0) {
                 return FALSE;
             }
@@ -63,8 +78,8 @@ BOOL EntranceCollider::TryStartOnPlayerContact() {
         if (contactSlotPlayer->mActionsBlocked != 0) {
             return FALSE;
         }
-        if (mConditionKind != 3 && mIsImmediateStart != 0) {
-            mStep = 2;
+        if (mConditionKind != ENTRANCE_COLLIDER_NO_IMMEDIATE_START && mIsImmediateStart != 0) {
+            mStep = ENTRANCE_COLLIDER_STEP_STARTED;
             contactSlotPlayer->StartBlockedWithAnimation(1);
             mGroupMask = mGroupMask & ~4;
             gCourseSceneFlags = gCourseSceneFlags | 1;
@@ -73,20 +88,20 @@ BOOL EntranceCollider::TryStartOnPlayerContact() {
         }
         BOOL contactResult = IsShootFlightCurrent(contactSlotPlayer);
         if (contactResult) {
-            if (mTimerKind == 0) {
-                mTimer = 0x58;
-                mTimerKind = 2;
-                mStep = 1;
+            if (mTimerKind == ENTRANCE_COLLIDER_TIMER_KIND_NONE) {
+                mTimer = ENTRANCE_COLLIDER_SHOOT_FRAMES;
+                mTimerKind = ENTRANCE_COLLIDER_TIMER_KIND_SHOOT;
+                mStep = ENTRANCE_COLLIDER_STEP_COUNT_DOWN;
                 mContactPlayer = contactSlotPlayer;
                 contactSlotPlayer->StartBlockedWithAnimation(1);
                 mGroupMask = mGroupMask & ~4;
                 gCourseSceneFlags = gCourseSceneFlags | 1;
             }
         } else {
-            if (mTimerKind == 0) {
-                mTimer = 10;
-                mTimerKind = 3;
-                mStep = 1;
+            if (mTimerKind == ENTRANCE_COLLIDER_TIMER_KIND_NONE) {
+                mTimer = ENTRANCE_COLLIDER_NOT_SHOOT_FRAMES;
+                mTimerKind = ENTRANCE_COLLIDER_TIMER_KIND_NOT_SHOOT;
+                mStep = ENTRANCE_COLLIDER_STEP_COUNT_DOWN;
                 mContactPlayer = contactSlotPlayer;
                 contactSlotPlayer->StartBlockedWithAnimation(1);
                 mGroupMask = mGroupMask & ~4;
@@ -115,13 +130,13 @@ BOOL EntranceCollider::AdvanceContactThenStartEntrance() {
             isConditionMet++;
         }
         if (isConditionMet != 0) {
-            if (mStep == 0) {
+            if (mStep == ENTRANCE_COLLIDER_STEP_WAIT_CONTACT) {
                 TryStartOnPlayerContact();
-            } else if (mStep == 1) {
+            } else if (mStep == ENTRANCE_COLLIDER_STEP_COUNT_DOWN) {
                 if (mTimer != 0) {
                     mTimer = mTimer - 1;
                 }
-                if (mTimerKind == 2 && mTimer == 10) {
+                if (mTimerKind == ENTRANCE_COLLIDER_TIMER_KIND_SHOOT && mTimer == 10) {
                     Vector soundPos = mContactPlayer->mPos;
                     if (mIsImmediateStart == 0) {
                         StartSoundIdStacked(SE_PLY_CHANGE_SMALL, &soundPos);
@@ -146,8 +161,8 @@ s32 EntranceCollider::TryInitOnCreate() {
     mAllowsGiant = (mCreationParam >> 28) & 0xf;
     mIsImmediateStart = (mCreationParam >> 24) & 0xf;
     mTimer = 0;
-    mTimerKind = 0;
-    mStep = 0;
+    mTimerKind = ENTRANCE_COLLIDER_TIMER_KIND_NONE;
+    mStep = ENTRANCE_COLLIDER_STEP_WAIT_CONTACT;
     mWidthTiles = mWidthTiles + 1;
     mHeightTiles = mHeightTiles + 1;
     s32 halfWidth = (mWidthTiles << 16) >> 1;

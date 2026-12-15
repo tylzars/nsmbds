@@ -32,6 +32,14 @@
 #include "angle.h"
 #include "timing.h"
 
+// Values of mContactKind: whether the slide after a contact waits for landing, and after what contact.
+#define DONKETU_CONTACT_KIND_NO_LANDING_SLIDE 0
+#define DONKETU_CONTACT_KIND_JUMP_LANDING_SLIDE 1
+#define DONKETU_CONTACT_KIND_DIVE_LANDING_SLIDE 2
+
+// Frames mHoldTimer holds the timer-then-enter handler after it damages the player.
+#define DONKETU_HOLD_FRAMES_AFTER_DAMAGE 0x38
+
 static inline BOOL IsSameFuncEntryForEnemyContact(DonketuFn *funcEntry, DonketuFn *otherFuncEntry) {
     return funcEntry == otherFuncEntry;
 }
@@ -128,12 +136,12 @@ void Donketu::ResolveContactWithPlayer(Collider *collider, ReactiveObject *react
             return;
         }
         mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask & ~3;
-        mContactKind = 0;
+        mContactKind = DONKETU_CONTACT_KIND_NO_LANDING_SLIDE;
         if (IsDonketuFuncEntryEqual(mCurrentFuncEntry, &gDonketuJumpUntilGroundFuncEntry)) {
-            mContactKind = 1;
+            mContactKind = DONKETU_CONTACT_KIND_JUMP_LANDING_SLIDE;
         }
         if (isGroundPoundDive != 0) {
-            mContactKind = 2;
+            mContactKind = DONKETU_CONTACT_KIND_DIVE_LANDING_SLIDE;
         }
         mSavedFuncEntry = mCurrentFuncEntry;
         SetCurrentFunc(&gDonketuSlideUntilZeroFuncEntry);
@@ -164,7 +172,7 @@ void Donketu::ResolveContactWithPlayer(Collider *collider, ReactiveObject *react
             CreateEmitterAt(0xb8, &emitterPos);
             CreateEmitterAt(0xb9, &emitterPos);
         }
-        if (mContactKind == 0) {
+        if (mContactKind == DONKETU_CONTACT_KIND_NO_LANDING_SLIDE) {
             if (reactiveObject->mPos.x >= mPos.x) {
                 mVelocity.x = -velocityMagnitude;
             } else {
@@ -172,7 +180,7 @@ void Donketu::ResolveContactWithPlayer(Collider *collider, ReactiveObject *react
             }
             mSpeedPerCall = mSlideSpeedPerCall;
         } else {
-            if (mContactKind == 1) {
+            if (mContactKind == DONKETU_CONTACT_KIND_JUMP_LANDING_SLIDE) {
                 if (reactiveObject->mPos.x >= mPos.x) {
                     mLandVelocityX = -velocityMagnitude;
                 } else {
@@ -216,7 +224,7 @@ void Donketu::ResolveContactWithPlayer(Collider *collider, ReactiveObject *react
         if (IsDonketuFuncEntryEqual(mCurrentFuncEntry, &gDonketuTimerThenEnterFuncEntry)) {
             return;
         }
-        mHoldTimer = 0x38;
+        mHoldTimer = DONKETU_HOLD_FRAMES_AFTER_DAMAGE;
         SetCurrentFunc(&gDonketuTimerThenEnterFuncEntry);
         mTimer = 0x40;
         mVelocity.x = 0;
@@ -536,7 +544,7 @@ BOOL Donketu::AdvanceSlideUntilVelocityZero() {
         mTargetVelocity.z = 0;
         mModel.StartAnimation(2, 0, 0x800, 0);
     } else if (mCurrentFuncStep != -1) {
-        if (mContactKind == 0 && mUnk_3eb != 0) {
+        if (mContactKind == DONKETU_CONTACT_KIND_NO_LANDING_SLIDE && mUnk_3eb != 0) {
             mSlideSpeedPerCall = mSlideSpeedPerCall - 0x80;
             if (mSlideSpeedPerCall <= 0x80) {
                 mSlideSpeedPerCall = 0x80;
@@ -549,18 +557,18 @@ BOOL Donketu::AdvanceSlideUntilVelocityZero() {
         u8 touchedGround = 0;
         if (RefreshSurfaceVelocity() != 0) {
             touchedGround = 1;
-            if (mContactKind != 0) {
+            if (mContactKind != DONKETU_CONTACT_KIND_NO_LANDING_SLIDE) {
                 mVelocity.x = mLandVelocityX;
                 mSpeedPerCall = mLandSpeedPerCall;
             }
-            mContactKind = 0;
+            mContactKind = DONKETU_CONTACT_KIND_NO_LANDING_SLIDE;
             mVelocity.y = 0;
             NopDonketu();
         }
         if (mMainTileContact.RefreshSideContactFlags(NULL, 0) != 0) {
             mVelocity.x = -mVelocity.x;
         }
-        if (mContactKind == 0 && mVelocity.x == 0) {
+        if (mContactKind == DONKETU_CONTACT_KIND_NO_LANDING_SLIDE && mVelocity.x == 0) {
             mHoldTimer = 0;
             SetCurrentFunc(&gDonketuTimerThenEnterFuncEntry);
             mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | 3;
@@ -677,7 +685,7 @@ s32 Donketu::TryInitOnCreate() {
     mViewBoundsSize.mX = 0;
     mViewBoundsSize.mY = 0;
     mInitialY = mPos.y;
-    mContactKind = 0;
+    mContactKind = DONKETU_CONTACT_KIND_NO_LANDING_SLIDE;
     mHoldTimer = 0;
     mIsBlocked = 0;
     mFlipDelayTimer = 0;

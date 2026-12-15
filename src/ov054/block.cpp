@@ -43,6 +43,15 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+// Values of mKind, from the Block, TileBlock, BlueSwitch, BlueTileSwitch, RedSwitch and RedTileSwitch process kinds;
+// the tile kinds start at BLOCK_KIND_TILE_BLOCK.
+#define BLOCK_KIND_BLOCK 0
+#define BLOCK_KIND_BLUE_SWITCH 1
+#define BLOCK_KIND_RED_SWITCH 2
+#define BLOCK_KIND_TILE_BLOCK 3
+#define BLOCK_KIND_BLUE_TILE_SWITCH 4
+#define BLOCK_KIND_RED_TILE_SWITCH 5
+
 BlockFn gBlockFallUntilContactFuncEntry = &Block::AdvanceFallUntilContact;
 BlockFn gBlockActivateFuncEntry = Block::AdvanceActivateFunc();
 BlockFn gBlockEndOrHideFuncEntry = &Block::AdvanceEndOrHide;
@@ -808,32 +817,32 @@ BOOL Block::StartContactResponse() {
 }
 
 s32 Block::TryInitOnCreate() {
-    mKind = 0;
+    mKind = BLOCK_KIND_BLOCK;
     mGlobalTimerId = 0;
     mSequenceRow = 2;
     u16 kindNumber = mKindNumber;
     if (kindNumber == 0xf4) {
-        mKind = 1;
+        mKind = BLOCK_KIND_BLUE_SWITCH;
         mGlobalTimerId = 1;
         mSequenceRow = 0;
     } else if (kindNumber == 0xf6) {
-        mKind = 2;
+        mKind = BLOCK_KIND_RED_SWITCH;
         mGlobalTimerId = 2;
         mSequenceRow = 1;
     } else if (kindNumber == 0xf3) {
-        mKind = 3;
+        mKind = BLOCK_KIND_TILE_BLOCK;
     } else if (kindNumber == 0xf5) {
-        mKind = 4;
+        mKind = BLOCK_KIND_BLUE_TILE_SWITCH;
         mGlobalTimerId = 1;
         mSequenceRow = 0;
     } else if (kindNumber == 0xf7) {
-        mKind = 5;
+        mKind = BLOCK_KIND_RED_TILE_SWITCH;
         mGlobalTimerId = 2;
         mSequenceRow = 1;
     }
     mIsTileKind = 0;
     mIsTileForm = 0;
-    if (mKind >= 3) {
+    if (mKind >= BLOCK_KIND_TILE_BLOCK) {
         mIsTileKind = 1;
         mIsTileForm = 1;
         mTileImageScale.mX = 0x1000;
@@ -873,7 +882,7 @@ s32 Block::TryInitOnCreate() {
     if (mIsPermanent != 0) {
         mDurationTens = 0;
     }
-    if (mKind < 3) {
+    if (mKind < BLOCK_KIND_TILE_BLOCK) {
         if (halfCellShift != 0) {
             mPos.x += 0x8000;
         }
@@ -902,7 +911,7 @@ s32 Block::TryInitOnCreate() {
                 gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12), 1, 0);
                 return FALSE;
             }
-        } else if (mKind == 1) {
+        } else if (mKind == BLOCK_KIND_BLUE_SWITCH) {
             if (GetPointValue(mPointValuePos.mX, mPointValuePos.mY) != 0) {
                 *gLastEntryFlagsPointer |= 1;
                 return alreadyUsed;

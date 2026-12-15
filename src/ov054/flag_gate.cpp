@@ -29,6 +29,12 @@
 #include "main/rect_records.h"
 #include "main/course_table.h"
 
+// Values of mState in AdvanceWriteFlagSequence.
+#define FLAG_GATE_SEQUENCE_WAIT_START_SET 0
+#define FLAG_GATE_SEQUENCE_SET_FLAGS 1
+#define FLAG_GATE_SEQUENCE_WAIT_START_CLEARED 2
+#define FLAG_GATE_SEQUENCE_CLEAR_FLAGS 3
+
 FlagGateFn gFlagGateDefaultFuncEntry = &FlagGate::NopHandler;
 FlagGateFn gWriteOnAllFlagsFuncEntry = &FlagGate::AdvanceWriteOnAllFlags;
 FlagGateFn gWriteOnAnyFlagFuncEntry = &FlagGate::AdvanceWriteOnAnyFlag;
@@ -556,33 +562,33 @@ BOOL FlagGate::AdvanceWriteFlagSequence() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mState = 0;
+        mState = FLAG_GATE_SEQUENCE_WAIT_START_SET;
     } else if (step != -1) {
         if (mWriteTimer != 0) {
             mWriteTimer -= 1;
         }
-        if (mState == 0) {
+        if (mState == FLAG_GATE_SEQUENCE_WAIT_START_SET) {
             if ((gFlags & ((u64) 1 << mStartFlagIndex)) != 0) {
-                mState = 1;
+                mState = FLAG_GATE_SEQUENCE_SET_FLAGS;
                 mWriteTimer = mPeriodFrameCounts;
                 mNextFlagIndex = mStartFlagIndex + 1;
             }
-        } else if (mState == 1) {
+        } else if (mState == FLAG_GATE_SEQUENCE_SET_FLAGS) {
             if (mWriteTimer == 0) {
                 mWriteTimer = mPeriodFrameCounts;
                 WriteFlagAndFlagTimer(mNextFlagIndex, 0, 1, 0, 0);
                 mNextFlagIndex = mNextFlagIndex + 1;
                 if (mNextFlagIndex > mOutputFlagIndex) {
                     if (mIsRepeating != 0) {
-                        mState = 2;
+                        mState = FLAG_GATE_SEQUENCE_WAIT_START_CLEARED;
                     } else {
                         this->RequestEnd();
                     }
                 }
             }
-        } else if (mState == 2) {
+        } else if (mState == FLAG_GATE_SEQUENCE_WAIT_START_CLEARED) {
             if ((gFlags & ((u64) 1 << mStartFlagIndex)) == 0) {
-                mState = 3;
+                mState = FLAG_GATE_SEQUENCE_CLEAR_FLAGS;
                 mWriteTimer = mPeriodFrameCounts;
                 mNextFlagIndex = mStartFlagIndex + 1;
             }
@@ -592,7 +598,7 @@ BOOL FlagGate::AdvanceWriteFlagSequence() {
                 WriteFlagAndFlagTimer(mNextFlagIndex, 0, 0, 0, 0);
                 mNextFlagIndex = mNextFlagIndex + 1;
                 if (mNextFlagIndex > mOutputFlagIndex) {
-                    mState = 0;
+                    mState = FLAG_GATE_SEQUENCE_WAIT_START_SET;
                 }
             }
         }
