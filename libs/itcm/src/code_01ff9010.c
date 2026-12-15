@@ -441,7 +441,7 @@ void NNS_G3dGeSendDL(u32 *commands, u32 commandLength) {
     }
     NNS_G3dGeFlushBuffer();
     NNS_G3dFlagGXDmaAsync = 1;
-    if (data_02092bb8 != 0) {
+    if (NNS_G3dFlagUseFastDma != 0) {
         MI_SendGXCommandAsyncFast(GXi_DmaId, commands, commandLength, (void (*)(u32)) func_01ff8714,
                                   (u32) &NNS_G3dFlagGXDmaAsync);
     } else {

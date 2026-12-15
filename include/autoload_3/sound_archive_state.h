@@ -6,4 +6,4 @@ typedef struct NNSSndArc NNSSndArc;
 typedef struct Unk0205f7fcD Unk0205f7fcD;
 
 extern NNSSndArc *sCurrent;
-extern Unk0205f7fcD data_02093748;
+extern Unk0205f7fcD sWaveArcHeader;

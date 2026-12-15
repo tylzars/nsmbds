@@ -7,14 +7,14 @@
 u32 DGT_SetOverlayTableMode(u32 flag) {
     u32 b;
 
-    b = data_02096170;
-    data_02096170 = flag;
+    b = DGTi_OverlayTableMode;
+    DGTi_OverlayTableMode = flag;
     if (flag != 0) {
-        data_0208572c = DGTi_Hash2ProcessMessageBlock;
+        DGTi_Hash2ProcessMessageBlockFunc = DGTi_Hash2ProcessMessageBlock;
     } else {
-        data_0208572c = DGTi_hash2_arm4_small;
+        DGTi_Hash2ProcessMessageBlockFunc = DGTi_hash2_arm4_small;
     }
     return b;
 }
 
-u32 data_02096170;
+u32 DGTi_OverlayTableMode;

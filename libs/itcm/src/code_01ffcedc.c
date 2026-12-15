@@ -80,7 +80,7 @@ u16 FX_Atan2Idx(s32 y, s32 x) {
         return 0;
     }
     if (e != 0) {
-        return d + data_02084304[FX_Div(c, x) >> 5];
+        return d + FX_AtanIdxTable_[FX_Div(c, x) >> 5];
     }
-    return d - data_02084304[FX_Div(c, x) >> 5];
+    return d - FX_AtanIdxTable_[FX_Div(c, x) >> 5];
 }

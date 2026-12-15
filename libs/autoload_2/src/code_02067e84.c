@@ -36,7 +36,7 @@ u32 SND_FlushCommand(u32 flags) {
             SND_RecvCommandReply(1);
         } while (sWaitingCommandListCount >= 8);
     }
-    DC_FlushRange(data_020948e0, 0x1800);
+    DC_FlushRange(sCommandArray, 0x1800);
     if (PXI_SendWordByFifo(7, (u32) sReserveList, 0) < 0) {
         if (!(flags & 1)) {
             OS_RestoreInterrupts(s);
@@ -53,10 +53,10 @@ u32 SND_FlushCommand(u32 flags) {
     if (flags & 2) {
         RequestCommandProc();
     }
-    sWaitingCommandListQueueRead[data_02094628] = sReserveList;
-    data_02094628++;
-    if (data_02094628 > 8) {
-        data_02094628 = 0;
+    sWaitingCommandListQueueRead[sWaitingCommandListQueueWrite] = sReserveList;
+    sWaitingCommandListQueueWrite++;
+    if (sWaitingCommandListQueueWrite > 8) {
+        sWaitingCommandListQueueWrite = 0;
     }
     sReserveList = 0;
     sReserveListEnd = 0;

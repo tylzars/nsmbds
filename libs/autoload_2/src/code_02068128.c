@@ -14,21 +14,21 @@ void SND_CommandInit(void) {
     s32 i;
 
     InitPXI();
-    sFreeList = data_020948e0;
+    sFreeList = sCommandArray;
     for (i = 0; i < 255; i++) {
-        data_020948e0[i].mNext = &data_020948e0[i + 1];
+        sCommandArray[i].mNext = &sCommandArray[i + 1];
     }
-    data_020948e0[255].mNext = 0;
-    sFreeListEnd = &data_020948e0[255];
+    sCommandArray[255].mNext = 0;
+    sFreeListEnd = &sCommandArray[255];
     sReserveList = 0;
     sReserveListEnd = 0;
     sWaitingCommandListCount = 0;
     sWaitingCommandListQueue = 0;
-    data_02094628 = 0;
+    sWaitingCommandListQueueWrite = 0;
     sCurrentTag = 1;
-    data_02094614 = 0;
-    SNDi_SharedWork = (SNDSharedWork *) data_02094660;
-    SNDi_InitSharedWork((SNDSharedWork *)data_02094660);
+    sFinishedTag = 0;
+    SNDi_SharedWork = (SNDSharedWork *) sSharedWork;
+    SNDi_InitSharedWork((SNDSharedWork *)sSharedWork);
     c = SND_AllocCommand(1);
     if (c == 0) {
         return;
@@ -45,15 +45,15 @@ SNDCommand *SND_RecvCommandReply(u32 flags) {
     SNDCommand *l;
     s32 i;
     if (flags & 1) {
-        if (data_02094614 == SNDi_GetFinishedCommandTag()) {
+        if (sFinishedTag == SNDi_GetFinishedCommandTag()) {
             do {
                 OS_RestoreInterrupts(s);
                 OS_SpinWait(100);
                 s = OS_DisableInterrupts();
-            } while (data_02094614 == SNDi_GetFinishedCommandTag());
+            } while (sFinishedTag == SNDi_GetFinishedCommandTag());
         }
     } else {
-        if (data_02094614 == SNDi_GetFinishedCommandTag()) {
+        if (sFinishedTag == SNDi_GetFinishedCommandTag()) {
             OS_RestoreInterrupts(s);
             return 0;
         }
@@ -77,7 +77,7 @@ SNDCommand *SND_RecvCommandReply(u32 flags) {
     }
     sFreeListEnd = l;
     sWaitingCommandListCount = sWaitingCommandListCount - 1;
-    data_02094614 = data_02094614 + 1;
+    sFinishedTag = sFinishedTag + 1;
     OS_RestoreInterrupts(s);
     return n;
 }

@@ -90,10 +90,10 @@ void TPi_TpCallback(u32 tag, u32 data, u32 err) {
 }
 
 void TP_Init(void) {
-    if (data_02096174 != 0) {
+    if (gTouchPanelInitialized != 0) {
         return;
     }
-    data_02096174 = 1;
+    gTouchPanelInitialized = 1;
     PXI_Init();
     gTouchPanelState.mUnk_32 = 0;
     gTouchPanelState.mUnk_36 = 0;

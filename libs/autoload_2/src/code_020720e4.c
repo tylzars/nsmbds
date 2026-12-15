@@ -19,14 +19,14 @@ s32 WM_SetGameInfo(void (*callback)(void *), void *userGameInfo, u32 userGameInf
     if (userGameInfoSize > 0x70) {
         return 6;
     }
-    MIi_CpuCopy16(userGameInfo, data_020975e0, userGameInfoSize);
-    DC_StoreRange(data_020975e0, userGameInfoSize);
+    MIi_CpuCopy16(userGameInfo, tmpUserGameInfoBuf, userGameInfoSize);
+    DC_StoreRange(tmpUserGameInfoBuf, userGameInfoSize);
     WMi_SetCallbackTable(24, callback);
-    r = WMi_SendCommand(24, 5, data_020975e0, userGameInfoSize, ggid, tgid, attr);
+    r = WMi_SendCommand(24, 5, tmpUserGameInfoBuf, userGameInfoSize, ggid, tgid, attr);
     if (r == 0) {
         r = 2;
     }
     return r;
 }
 
-u8 data_020975e0[128];
+u8 tmpUserGameInfoBuf[128];

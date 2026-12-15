@@ -606,7 +606,7 @@ void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr) {
     data_02097f00.mUnk_0a = mbss.mUnk_04->mUnk_358;
     data_02097f00.mUnk_0c.mH = mbss.mUnk_04->mUnk_35a;
     data_02097f00.mUnk_0e = mbss.mUnk_04->mUnk_35c;
-    if (data_02097ee0 == 0 && sSendVolatCallback != 0) {
+    if (sSendVolatCallbackTimming == 0 && sSendVolatCallback != 0) {
         sSendVolatCallback(mbss.mUnk_04->mUnk_4b8);
     }
     for (i = 0; i < 8; i++) {
@@ -640,7 +640,7 @@ void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr) {
         mbss.mUnk_0c = 1;
     }
     WM_SetGameInfo(0, &data_02097f00, 0x70, ggid, tgid, attr | 3);
-    if (data_02097ee0 == 1 && sSendVolatCallback != 0) {
+    if (sSendVolatCallbackTimming == 1 && sSendVolatCallback != 0) {
         sSendVolatCallback(mbss.mUnk_04->mUnk_4b8);
     }
 }

@@ -63,15 +63,15 @@ void func_020666a8(u32 a) {
 }
 
 void OS_InitVAlarm(void) {
-    if (data_020945c0 != 0) {
+    if (OSi_UseVAlarm != 0) {
         return;
     }
-    data_020945c0 = 1;
-    data_020945cc[0] = 0;
-    data_020945cc[1] = 0;
+    OSi_UseVAlarm = 1;
+    OSi_VAlarmQueue[0] = 0;
+    OSi_VAlarmQueue[1] = 0;
     OS_DisableIrqMask(4);
-    data_020945c8 = 0;
-    data_020945c4 = 0;
+    OSi_VFrameCount = 0;
+    OSi_PreviousVCount = 0;
 }
 
 void OS_InitAlarm(void) {

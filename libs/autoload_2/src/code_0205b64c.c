@@ -55,7 +55,7 @@ void NNSi_G3dAnmObjInitNsBta(NNSG3dAnmObj *pAnmObj, Unk0205b4acB *pResAnm, Unk02
     s32 r;
 
     p = (u8 *) pResMdl + pResMdl->mUnk_08;
-    pAnmObj->mFuncAnm = data_020853e8;
+    pAnmObj->mFuncAnm = NNS_G3dFuncAnmMatNsBtaDefault;
     pAnmObj->mNumMapData = pResMdl->mUnk_18;
     MIi_CpuClear16(0, pAnmObj->mMapData, pAnmObj->mNumMapData * 2);
     i = 0;

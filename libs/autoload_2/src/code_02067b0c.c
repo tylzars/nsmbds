@@ -8,10 +8,10 @@
 #include "code_02068374.h"
 
 void SND_Init(void) {
-    if (data_020945f4 != 0) {
+    if (sSndInitialized != 0) {
         return;
     }
-    data_020945f4 = 1;
+    sSndInitialized = 1;
     OS_InitMutex(&sSndMutex);
     SND_CommandInit();
     SND_AlarmInit();
@@ -25,5 +25,5 @@ void SNDi_UnlockMutex(void) {
     OS_UnlockMutex(&sSndMutex);
 }
 
-u32 data_020945f4;
+u32 sSndInitialized;
 OSMutex sSndMutex;

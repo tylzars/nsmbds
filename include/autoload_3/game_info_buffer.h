@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-extern u8 data_020975e0[128];
+extern u8 tmpUserGameInfoBuf[128];

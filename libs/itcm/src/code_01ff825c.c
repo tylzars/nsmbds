@@ -13,7 +13,7 @@ void OSi_IrqCallback(int index) {
     void (*b)(u32);
     u32 c;
     u32 *d;
-    c = 1 << data_027e00b8[index];
+    c = 1 << OSi_IrqCallbackInfoIndex[index];
     b = data_027e0058[index].mUnk_00;
     data_027e0058[index].mUnk_00 = 0;
     if (b != 0) {

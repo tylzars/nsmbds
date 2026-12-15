@@ -2,4 +2,4 @@
 #include "code_02056c7c.h"
 
 u16 data_0208fe9c;
-Unk02057030A data_0208fea0;
+Unk02057030A s_managerState_;

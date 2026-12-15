@@ -20,7 +20,7 @@ extern void CARDi_ReadRom(u32 dma, u32 src, u32 dst, u32 len, void (*callback)(v
 #include "main/file_loading.h"
 extern u8 SDK_OVERLAYTABLE_DIGEST[];
 
-u8 data_02085720[4] = {'r', 'o', 'm', 0};
+u8 gRomArchiveLabel[4] = {'r', 'o', 'm', 0};
 
 void FS_AttachOverlayTable(u32 selector, u32 data, u32 size) {
     OSIntrMode d;
@@ -98,7 +98,7 @@ void FSi_InitRom(u32 dmaNo) {
     fsi_ovt7.mUnk_04 = 0;
     CARD_Init();
     FS_InitArchive(&fsi_arc_rom);
-    FS_RegisterArchiveName(&fsi_arc_rom, data_02085720, 3);
+    FS_RegisterArchiveName(&fsi_arc_rom, gRomArchiveLabel, 3);
     if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType == 2) {
         fsi_ovt9.mUnk_00 = -1;
         fsi_ovt9.mUnk_04 = 0;

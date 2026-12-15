@@ -22,7 +22,7 @@ extern void (*gWordBase[22])(void);
 extern Unk027e0058 data_027e0058[];
 extern Unk027e005c data_027e005c[];
 extern Unk027e005c data_027e0060[];
-extern u16 data_027e00b8[];
+extern u16 OSi_IrqCallbackInfoIndex[];
 
 void OSi_IrqCallback(int index);
 void OSi_IrqDma0(void);

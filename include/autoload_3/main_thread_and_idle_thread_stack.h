@@ -2,5 +2,5 @@
 
 #include "code_02064dd8.h"
 
-extern OSThread data_02094384;
-extern u8 data_02094444[200];
+extern OSThread OSi_LauncherThread;
+extern u8 OSi_IdleThreadStack[200];

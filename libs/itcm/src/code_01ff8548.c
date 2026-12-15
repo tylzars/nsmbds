@@ -31,7 +31,7 @@ void OSi_RescheduleThread(void) {
         c->mUnk_00 = 1;
         return;
     }
-    a = *data_020942ac;
+    a = *OSi_CurrentThreadPtr;
     b = OS_SelectThread();
     if (a == b) {
         return;
@@ -44,8 +44,8 @@ void OSi_RescheduleThread(void) {
             return;
         }
     }
-    if (data_020942a8 != 0) {
-        data_020942a8(a, b);
+    if (OSi_SystemCallbackInSwitchThread != 0) {
+        OSi_SystemCallbackInSwitchThread(a, b);
     }
     if (c->mUnk_0c != 0) {
         c->mUnk_0c(a, b);

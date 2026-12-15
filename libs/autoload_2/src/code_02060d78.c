@@ -3,12 +3,12 @@
 
 #include "autoload_3/display_mode_values.h"
 
-u16 data_02085710 = 1;
+u16 gDispOn = 1;
 
 void GX_DispOn(void) {
     u16 a;
-    data_02085710 = 1;
-    a = data_02094244;
+    gDispOn = 1;
+    a = gSavedDispMode;
     switch (a) {
         default:
             reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x30000 | a << 16;
@@ -24,14 +24,14 @@ void GX_SetGraphicsMode(u32 dispMode, u32 bgMode, u32 bg0As) {
     u16 f;
     u32 r;
 
-    f = data_02085710;
+    f = gDispOn;
     r = reg_GX_DISPCNT;
-    data_02094244 = dispMode;
+    gSavedDispMode = dispMode;
     if (f == 0) {
         dispMode = 0;
     }
     reg_GX_DISPCNT = (r & 0xfff0fff0) | (dispMode << 16) | bgMode | (bg0As << 3);
-    if (data_02094244 == 0) {
-        data_02085710 = 0;
+    if (gSavedDispMode == 0) {
+        gDispOn = 0;
     }
 }

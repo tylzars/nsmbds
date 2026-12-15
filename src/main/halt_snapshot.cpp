@@ -28,7 +28,7 @@ void HaltWithSnapshot(u32 *registerSnapshot) {
     SendPxiWordWithRetry(1, 1);
     if (gHaltLatch == 0) {
         gHaltLatch = 1;
-        StoreSnapshotAndRunHaltScreen(registerSnapshot, &data_02094384);
+        StoreSnapshotAndRunHaltScreen(registerSnapshot, &OSi_LauncherThread);
     }
     while (gHaltLatch != 0) {
         OS_DisableInterrupts();

@@ -7,5 +7,5 @@ extern u32 sCaptureLock;
 extern u32 sAlarmLock;
 extern u32 sChannelLock;
 extern NNSFndList data_02092bec;
-extern NNSFndList data_02092bf8;
+extern NNSFndList sPrioList;
 extern NNSSndSeqPlayer sSeqPlayer[16];

@@ -22,8 +22,8 @@ typedef struct NNSSndHandle NNSSndHandle;
 
 void ForceStopStrm_(Unk0205f7fcP *player) {
     OS_LockMutex(&data_02093c5c);
-    if (data_02093784 != 0) {
-        OS_LockMutex((OSMutex *)(data_02093784 + 0x4c8));
+    if (sPrepareThread != 0) {
+        OS_LockMutex((OSMutex *)(sPrepareThread + 0x4c8));
     }
     if (player->mUnk_000.mPlayFlag) {
         NNS_SndStrmStop(&player->mUnk_000.mStream);
@@ -33,8 +33,8 @@ void ForceStopStrm_(Unk0205f7fcP *player) {
     }
     func_02060410(player);
     OS_UnlockMutex(&data_02093c5c);
-    if (data_02093784 != 0) {
-        OS_UnlockMutex((OSMutex *)(data_02093784 + 0x4c8));
+    if (sPrepareThread != 0) {
+        OS_UnlockMutex((OSMutex *)(sPrepareThread + 0x4c8));
     }
 }
 
@@ -45,8 +45,8 @@ void func_02060410(Unk0205f7fcP *a) {
     FreeChannel(a);
     a->mUnk_164(a);
     RemoveCommandByPlayer(data_02093c74, (s32) a);
-    if (data_02093784 != 0) {
-        RemoveCommandByPlayer(data_02093784 + 0x4e0, (s32) a);
+    if (sPrepareThread != 0) {
+        RemoveCommandByPlayer(sPrepareThread + 0x4e0, (s32) a);
     }
     FreePlayer(&a->mUnk_000);
 }
@@ -455,10 +455,10 @@ void *LoadWaveArcTable(u32 fileId, void *heap, s32 bSetAddr) {
     s32 n;
     r = NNS_SndArcGetFileAddress(fileId);
     if (r == 0) {
-        if (NNS_SndArcReadFile(fileId, &data_02093748, 60, 0) != 60) {
+        if (NNS_SndArcReadFile(fileId, &sWaveArcHeader, 60, 0) != 60) {
             return 0;
         }
-        n = data_02093748.mUnk_38 * 4;
+        n = sWaveArcHeader.mUnk_38 * 4;
         q = n * 2 + 60;
         if (heap == 0) {
             return 0;

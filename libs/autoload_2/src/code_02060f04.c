@@ -315,7 +315,7 @@ u32 disableBankForX_(u16 *group) {
     if (r & 0x100) {
         reg_GX_VRAMCNT_I = 0;
     }
-    OSi_UnlockVram(r, data_02094240);
+    OSi_UnlockVram(r, gVramLockId);
     return r;
 }
 

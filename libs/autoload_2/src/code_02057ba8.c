@@ -10,15 +10,15 @@
 #include "code_02057ec0.h"
 
 typedef void (*Unk02057e20Fn)(NNSG3dAnmObj *, const NNSG3dResAnmHeader *, const NNSG3dResMdl *);
-NNSG3dFuncAnmBlendMat data_020853fc = NNSi_G3dAnmBlendMat;
-NNSG3dFuncAnmBlendJnt data_020853f8 = NNSi_G3dAnmBlendJnt;
-NNSG3dFuncAnmBlendVis data_020853f4 = NNSi_G3dAnmBlendVis;
-NNSG3dFuncAnm data_020853f0 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBma;
-NNSG3dFuncAnm data_020853ec = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBtp;
-NNSG3dFuncAnm data_020853e8 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBta;
-NNSG3dFuncAnm data_020853e4 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBca;
-NNSG3dFuncAnm data_020853e0 = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBva;
-Unk02057e20A data_02085400[10] = {{0x4d, 0x4d41, (Unk02057e20Fn) NNSi_G3dAnmObjInitNsBma},
+NNSG3dFuncAnmBlendMat NNS_G3dFuncBlendMatDefault = NNSi_G3dAnmBlendMat;
+NNSG3dFuncAnmBlendJnt NNS_G3dFuncBlendJntDefault = NNSi_G3dAnmBlendJnt;
+NNSG3dFuncAnmBlendVis NNS_G3dFuncBlendVisDefault = NNSi_G3dAnmBlendVis;
+NNSG3dFuncAnm NNS_G3dFuncAnmMatNsBmaDefault = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBma;
+NNSG3dFuncAnm NNS_G3dFuncAnmMatNsBtpDefault = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBtp;
+NNSG3dFuncAnm NNS_G3dFuncAnmMatNsBtaDefault = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBta;
+NNSG3dFuncAnm NNS_G3dFuncAnmJntNsBcaDefault = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBca;
+NNSG3dFuncAnm NNS_G3dFuncAnmVisNsBvaDefault = (NNSG3dFuncAnm) NNSi_G3dAnmCalcNsBva;
+Unk02057e20A NNS_G3dAnmObjInitFuncArray[10] = {{0x4d, 0x4d41, (Unk02057e20Fn) NNSi_G3dAnmObjInitNsBma},
                                   {0x4d, 0x5450, (Unk02057e20Fn) NNSi_G3dAnmObjInitNsBtp},
                                   {0x4d, 0x5441, (Unk02057e20Fn) NNSi_G3dAnmObjInitNsBta},
                                   {0x56, 0x5641, (Unk02057e20Fn) NNSi_G3dAnmObjInitNsBva},
@@ -35,8 +35,8 @@ void NNS_G3dAnmObjInit(NNSG3dAnmObj *a, const NNSG3dResAnmHeader *b, const NNSG3
     a->mRatio = 0x1000;
     a->mResTex = d;
     for (e = 0; e < data_020853dc; e++) {
-        if (b->mCategory0 == data_02085400[e].mUnk_00 && b->mCategory1 == data_02085400[e].mUnk_02) {
-            data_02085400[e].mUnk_04(a, b, c);
+        if (b->mCategory0 == NNS_G3dAnmObjInitFuncArray[e].mUnk_00 && b->mCategory1 == NNS_G3dAnmObjInitFuncArray[e].mUnk_02) {
+            NNS_G3dAnmObjInitFuncArray[e].mUnk_04(a, b, c);
             return;
         }
     }
@@ -44,9 +44,9 @@ void NNS_G3dAnmObjInit(NNSG3dAnmObj *a, const NNSG3dResAnmHeader *b, const NNSG3
 
 void NNS_G3dRenderObjInit(NNSG3dRenderObj *renderObj, NNSG3dResMdl *resMdl) {
     MIi_CpuClear32(0, renderObj, 0x54);
-    renderObj->mFuncBlendMat = data_020853fc;
-    renderObj->mFuncBlendJnt = data_020853f8;
-    renderObj->mFuncBlendVis = data_020853f4;
+    renderObj->mFuncBlendMat = NNS_G3dFuncBlendMatDefault;
+    renderObj->mFuncBlendJnt = NNS_G3dFuncBlendJntDefault;
+    renderObj->mFuncBlendVis = NNS_G3dFuncBlendVisDefault;
     renderObj->mResMdl = resMdl;
 }
 

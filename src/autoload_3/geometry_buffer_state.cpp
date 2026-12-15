@@ -3,4 +3,4 @@
 
 volatile u32 NNS_G3dFlagGXDmaAsync;
 Unk02092bb0 *NNS_G3dGeBuffer;
-u32 data_02092bb8;
+u32 NNS_G3dFlagUseFastDma;

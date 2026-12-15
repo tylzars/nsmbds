@@ -12,7 +12,7 @@ extern void (*sSendVolatCallback)(u32);
 extern void (*sUnlockFunc)(void);
 extern void (*sLockFunc)(void *a);
 extern Unk02097ed8 *brecvBuffp;
-extern u32 data_02097ee0;
+extern u32 sSendVolatCallbackTimming;
 extern Unk02097ee8 mbss;
 
 extern Unk02097ed8 data_02097f00;

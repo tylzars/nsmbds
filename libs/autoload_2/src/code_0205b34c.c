@@ -12,7 +12,7 @@ void NNSi_G3dAnmObjInitNsBma(NNSG3dAnmObj *pAnmObj, Unk0205b4acB *pResAnm, Unk02
     s32 r;
 
     p = (u8 *) pResMdl + pResMdl->mUnk_08;
-    pAnmObj->mFuncAnm = data_020853f0;
+    pAnmObj->mFuncAnm = NNS_G3dFuncAnmMatNsBmaDefault;
     pAnmObj->mNumMapData = pResMdl->mUnk_18;
     MIi_CpuClear16(0, pAnmObj->mMapData, pAnmObj->mNumMapData * 2);
     i = 0;
@@ -64,7 +64,7 @@ void NNSi_G3dAnmObjInitNsBca(NNSG3dAnmObj *pAnmObj, Unk0205b34cB *pResAnm, Unk02
     u16 *q;
 
     pAnmObj->mResAnm = pResAnm;
-    pAnmObj->mFuncAnm = data_020853e4;
+    pAnmObj->mFuncAnm = NNS_G3dFuncAnmJntNsBcaDefault;
     pAnmObj->mNumMapData = pResMdl->mUnk_17;
     MIi_CpuClear16(0, pAnmObj->mMapData, pAnmObj->mNumMapData * 2);
     if (pResAnm->mUnk_06 > pResMdl->mUnk_17) {

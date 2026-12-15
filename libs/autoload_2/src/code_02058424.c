@@ -206,7 +206,7 @@ BOOL NNS_G3dResDefaultSetup(u32 *file) {
 }
 
 void NNS_G3dGeUseFastDma(s32 enabled) {
-    data_02092bb8 = enabled;
+    NNS_G3dFlagUseFastDma = enabled;
 }
 
 void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, s32 matId, s32 shpId, s32 sendMat) {

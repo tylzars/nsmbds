@@ -16,11 +16,11 @@ typedef struct Unk02057e20A {
     /* 04 */ void (*mUnk_04)(NNSG3dAnmObj *, const NNSG3dResAnmHeader *, const NNSG3dResMdl *);
 } Unk02057e20A;
 
-extern NNSG3dFuncAnm data_020853e4;
-extern NNSG3dFuncAnm data_020853f0;
-extern NNSG3dFuncAnm data_020853e0;
-extern NNSG3dFuncAnm data_020853ec;
-extern NNSG3dFuncAnm data_020853e8;
+extern NNSG3dFuncAnm NNS_G3dFuncAnmJntNsBcaDefault;
+extern NNSG3dFuncAnm NNS_G3dFuncAnmMatNsBmaDefault;
+extern NNSG3dFuncAnm NNS_G3dFuncAnmVisNsBvaDefault;
+extern NNSG3dFuncAnm NNS_G3dFuncAnmMatNsBtpDefault;
+extern NNSG3dFuncAnm NNS_G3dFuncAnmMatNsBtaDefault;
 
 void NNS_G3dRenderObjRemoveAnmObj(NNSG3dRenderObj *pRenderObj, NNSG3dAnmObj *pAnmObj);
 BOOL removeLink_(NNSG3dAnmObj **head, NNSG3dAnmObj *item);

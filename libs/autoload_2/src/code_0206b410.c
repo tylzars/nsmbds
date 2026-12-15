@@ -4,7 +4,7 @@
 #include "code_0206b208.h"
 
 
-void (*data_0208572c)(DGTHash2Context *, u8 *, int) = DGTi_hash2_arm4_small;
+void (*DGTi_Hash2ProcessMessageBlockFunc)(DGTHash2Context *, u8 *, int) = DGTi_hash2_arm4_small;
 
 void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
     u8 *d;
@@ -27,7 +27,7 @@ void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
             MI_CpuCopy8(input, d + ctx->mBufferLen, e);
             length -= e;
             input += e;
-            data_0208572c(ctx, d, 0x40);
+            DGTi_Hash2ProcessMessageBlockFunc(ctx, d, 0x40);
             ctx->mBufferLen = 0;
         } else {
             MI_CpuCopy8(input, d + ctx->mBufferLen, length);
@@ -39,13 +39,13 @@ void DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
         e = length & ~0x3f;
         length -= e;
         if (((u32) input & 3) == 0) {
-            data_0208572c(ctx, (u8 *) input, e);
+            DGTi_Hash2ProcessMessageBlockFunc(ctx, (u8 *) input, e);
             input += e;
         } else {
             do {
                 MI_CpuCopy8(input, d, 0x40);
                 input += 0x40;
-                data_0208572c(ctx, d, 0x40);
+                DGTi_Hash2ProcessMessageBlockFunc(ctx, d, 0x40);
                 e -= 0x40;
             } while ((s32) e > 0);
         }
@@ -81,7 +81,7 @@ void DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest, ...) {
         for (; f < 16; f++) {
             c[f] = 0;
         }
-        data_0208572c(ctx, (u8 *) c, 0x40);
+        DGTi_Hash2ProcessMessageBlockFunc(ctx, (u8 *) c, 0x40);
         f = 0;
     }
     for (; f < 14; f++) {
@@ -97,7 +97,7 @@ void DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest, ...) {
     d[58] = g >> 8;
     d[57] = g >> 16;
     d[56] = g >> 24;
-    data_0208572c(ctx, (u8 *) c, 0x40);
+    DGTi_Hash2ProcessMessageBlockFunc(ctx, (u8 *) c, 0x40);
     g = ctx->mWords[0];
     digest[0] = g >> 24;
     digest[1] = g >> 16;

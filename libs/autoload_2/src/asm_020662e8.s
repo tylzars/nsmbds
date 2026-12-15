@@ -1,12 +1,12 @@
     .text
     .extern OSi_UserExceptionHandler
-    .extern data_02094518
-    .extern data_02094520
+    .extern OSi_UserExceptionHandlerArg
+    .extern OSi_ExContext
     .extern OS_EnableProtectionUnit
     .extern OS_DisableProtectionUnit
     .arm
 
-// Saves the interrupted program's registers into the exception context at data_02094520, from the block
+// Saves the interrupted program's registers into the exception context at OSi_ExContext, from the block
 // OSi_ExceptionHandler pushed (ip = that block: r0-r3, sp, lr) and the four words at sp on entry to the handler; r0 =
 // bit 0 of that sp.
     .global OSi_SetExContext
@@ -58,11 +58,11 @@ OSi_SetExContext:
     bx lr
 func_020662e8_context:
     // the exception context
-    .word data_02094520
+    .word OSi_ExContext
     .size OSi_SetExContext, . - OSi_SetExContext
 
-// Calls the user exception callback (OSi_UserExceptionHandler) with the context data_02094520 and the argument
-//   data_02094518, in system mode with IRQ off on the current stack, with the protection unit turned on around the
+// Calls the user exception callback (OSi_UserExceptionHandler) with the context OSi_ExContext and the argument
+//   OSi_UserExceptionHandlerArg, in system mode with IRQ off on the current stack, with the protection unit turned on around the
 //   call; returns at once when no callback is set.
     .global OSi_DisplayExContext
     .type OSi_DisplayExContext, @function
@@ -103,8 +103,8 @@ func_02066378_system_mode_irq_off:
     .word 0x0000009f
 func_02066378_argument:
     // the callback's second argument
-    .word data_02094518
+    .word OSi_UserExceptionHandlerArg
 func_02066378_context:
     // the exception context, the callback's first argument
-    .word data_02094520
+    .word OSi_ExContext
     .size OSi_DisplayExContext, . - OSi_DisplayExContext

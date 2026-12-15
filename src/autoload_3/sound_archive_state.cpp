@@ -3,4 +3,4 @@
 #include "code_0205f7fc.h"
 
 NNSSndArc *sCurrent;
-Unk0205f7fcD data_02093748;
+Unk0205f7fcD sWaveArcHeader;

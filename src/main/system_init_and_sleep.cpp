@@ -205,7 +205,7 @@ void InitTickAlarmThreadThenSetHandler(void) {
     OS_InitTick();
     OS_InitAlarm();
     OS_InitThread();
-    SetUserExceptionHandlerAndArg((u32) StoreSnapshotAndRunHaltScreen, (u32) &data_02094384);
+    SetUserExceptionHandlerAndArg((u32) StoreSnapshotAndRunHaltScreen, (u32) &OSi_LauncherThread);
 }
 
 void InitTickThenSystemAndMainLoop(void) {

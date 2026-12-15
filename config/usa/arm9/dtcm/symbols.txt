@@ -6,7 +6,7 @@ data_027e0060 kind:data(any) addr:0x027e0060
 data_027e0088 kind:data(any) addr:0x027e0088
 data_027e008c kind:data(any) addr:0x027e008c
 data_027e0090 kind:data(word[10]) addr:0x027e0090
-data_027e00b8 kind:data(word[4]) addr:0x027e00b8
+OSi_IrqCallbackInfoIndex kind:data(word[4]) addr:0x027e00b8
 NNS_G3dGlb kind:data(any) addr:0x027e00c8
 gProjectionMatrix kind:data(any) addr:0x027e00d0
 gCameraMatrix kind:data(any) addr:0x027e0114

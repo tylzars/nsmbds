@@ -98,23 +98,23 @@ void GX_BeginLoadBGExtPltt(void) {
     case 0:
         break;
     case 16:
-        data_02094274 = 0x06880000;
-        data_02094270 = 0;
+        gBgExtPaletteLoadBase = 0x06880000;
+        gBgExtPaletteLoadBaseOffset = 0;
         break;
     case 64:
-        data_02094274 = 0x06894000;
-        data_02094270 = 0x4000;
+        gBgExtPaletteLoadBase = 0x06894000;
+        gBgExtPaletteLoadBaseOffset = 0x4000;
         break;
     case 32:
     case 96:
-        data_02094274 = 0x06890000;
-        data_02094270 = 0;
+        gBgExtPaletteLoadBase = 0x06890000;
+        gBgExtPaletteLoadBaseOffset = 0;
         break;
     }
 }
 
 void GX_LoadBGExtPltt(const void *src, u32 offset, u32 size) {
-    u32 d = data_02094274 + offset - data_02094270;
+    u32 d = gBgExtPaletteLoadBase + offset - gBgExtPaletteLoadBaseOffset;
 
     if (GXi_DmaId != -1) {
         MI_DmaCopy32Async(GXi_DmaId, src, (void *) d, size, 0, 0);
@@ -129,8 +129,8 @@ void GX_EndLoadBGExtPltt(void) {
     }
     GX_SetBankForBGExtPltt(sBGExtPltt);
     sBGExtPltt = 0;
-    data_02094274 = 0;
-    data_02094270 = 0;
+    gBgExtPaletteLoadBase = 0;
+    gBgExtPaletteLoadBaseOffset = 0;
 }
 
 void GX_BeginLoadOBJExtPltt(void) {
@@ -142,16 +142,16 @@ void GX_BeginLoadOBJExtPltt(void) {
     }
     switch (r) {
     case 32:
-        data_02094268 = 0x06890000;
+        gObjExtPaletteLoadBase = 0x06890000;
         break;
     case 64:
-        data_02094268 = 0x06894000;
+        gObjExtPaletteLoadBase = 0x06894000;
         break;
     }
 }
 
 void GX_LoadOBJExtPltt(const void *src, u32 offset, u32 size) {
-    u32 d = data_02094268 + offset;
+    u32 d = gObjExtPaletteLoadBase + offset;
 
     if (GXi_DmaId != -1) {
         MI_DmaCopy32Async(GXi_DmaId, src, (void *) d, size, 0, 0);
@@ -166,7 +166,7 @@ void GX_EndLoadOBJExtPltt(void) {
     }
     GX_SetBankForOBJExtPltt(sOBJExtPltt);
     sOBJExtPltt = 0;
-    data_02094268 = 0;
+    gObjExtPaletteLoadBase = 0;
 }
 
 void GXS_BeginLoadBGExtPltt(void) {

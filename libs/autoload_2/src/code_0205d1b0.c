@@ -40,7 +40,7 @@ void SetPlayerPriority(NNSSndSeqPlayer *seq, u32 priority) {
         NNS_FndRemoveListObject(&p->mPlayerList, seq);
         seq->mPlayer = NULL;
     }
-    NNS_FndRemoveListObject(&data_02092bf8, seq);
+    NNS_FndRemoveListObject(&sPrioList, seq);
     seq->mPrio = priority;
     if (p != NULL) {
         InsertPlayerList(p, seq);

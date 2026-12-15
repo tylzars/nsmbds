@@ -17,20 +17,20 @@
 #include "code_020689fc.h"
 #include "code_020689f0.h"
 
-u32 data_02085730 = 0x10000;
+u32 tgid_bak = 0x10000;
 
 u16 WM_GetNextTgid(void) {
     u32 b[3];
     u32 c;
 
-    if (data_02085730 == 0x10000) {
+    if (tgid_bak == 0x10000) {
         RTC_Init();
         if (RTC_GetTime(b) == 0) {
-            data_02085730 = (u16) (b[2] + (b[1] << 8));
+            tgid_bak = (u16) (b[2] + (b[1] << 8));
         }
     }
-    c = (u16) (data_02085730 + 1);
-    data_02085730 = c;
+    c = (u16) (tgid_bak + 1);
+    tgid_bak = c;
     return c;
 }
 

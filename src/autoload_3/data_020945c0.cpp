@@ -1,6 +1,6 @@
 #include "autoload_3/vertical_alarm_state.h"
 
-u16 data_020945c0;
-u32 data_020945c4;
-u32 data_020945c8;
-u32 data_020945cc[2];
+u16 OSi_UseVAlarm;
+u32 OSi_PreviousVCount;
+u32 OSi_VFrameCount;
+u32 OSi_VAlarmQueue[2];

@@ -57,35 +57,35 @@ extern void SDK_IRQ_STACKSIZE(void);
 void OS_InitThread(void) {
     u8 *t;
     u8 *e;
-    if (data_020942b0 != 0) {
+    if (OSi_IsThreadInitialized != 0) {
         return;
     }
-    data_020942b0 = 1;
-    data_020942ac = &gThreadInfo.mUnk_04;
-    data_02094384.mPriority = 16;
-    data_02094384.mId = 0;
-    data_02094384.mState = 1;
-    data_02094384.mNext = 0;
-    data_02094384.mProfiler = 0;
-    gThreadInfo.mUnk_08 = &data_02094384;
-    gThreadInfo.mUnk_04 = &data_02094384;
+    OSi_IsThreadInitialized = 1;
+    OSi_CurrentThreadPtr = &gThreadInfo.mUnk_04;
+    OSi_LauncherThread.mPriority = 16;
+    OSi_LauncherThread.mId = 0;
+    OSi_LauncherThread.mState = 1;
+    OSi_LauncherThread.mNext = 0;
+    OSi_LauncherThread.mProfiler = 0;
+    gThreadInfo.mUnk_08 = &OSi_LauncherThread;
+    gThreadInfo.mUnk_04 = &OSi_LauncherThread;
     e = (s32) SDK_SYS_STACKSIZE <= 0
             ? (u8 *) 0x027e0840 - (s32) SDK_SYS_STACKSIZE
             : (u8 *) ((u32) gWordBase + 0x3f80 - (u32) SDK_IRQ_STACKSIZE) - (s32) SDK_SYS_STACKSIZE;
     t = (u8 *) ((u32) gWordBase + 0x3f80 - (u32) SDK_IRQ_STACKSIZE);
-    data_02094384.mStackBottom = t;
-    data_02094384.mStackTop = e;
-    data_02094384.mStackWarningOffset = 0;
+    OSi_LauncherThread.mStackBottom = t;
+    OSi_LauncherThread.mStackTop = e;
+    OSi_LauncherThread.mStackWarningOffset = 0;
     ((u32 *) t)[-1] = 0xfddb597d;
-    *(u32 *) data_02094384.mStackTop = 0x7bf9dd5b;
-    data_02094384.mJoinQueue.mTail = 0;
-    data_02094384.mJoinQueue.mHead = 0;
+    *(u32 *) OSi_LauncherThread.mStackTop = 0x7bf9dd5b;
+    OSi_LauncherThread.mJoinQueue.mTail = 0;
+    OSi_LauncherThread.mJoinQueue.mHead = 0;
     gThreadInfo.mUnk_00 = 0;
     gThreadInfo.mUnk_02 = 0;
     ((OSSystemWork *) 0x027ffc00)->mUnk_3a0 = &gThreadInfo;
     OS_SetSwitchThreadCallback(0);
-    OS_CreateThread(&OSi_IdleThread, (void (*)(u32)) OSi_IdleThreadProc, 0, data_02094444 + sizeof(data_02094444),
-                    sizeof(data_02094444), 31);
+    OS_CreateThread(&OSi_IdleThread, (void (*)(u32)) OSi_IdleThreadProc, 0, OSi_IdleThreadStack + sizeof(OSi_IdleThreadStack),
+                    sizeof(OSi_IdleThreadStack), 31);
     OSi_IdleThread.mPriority = 32;
     OSi_IdleThread.mState = 1;
 }
@@ -144,7 +144,7 @@ void OSi_ExitThread_ArgSpecified(OSThread *thread, u32 arg) {
 }
 
 void OSi_ExitThread(u32 arg) {
-    OSThread *b = *data_020942ac;
+    OSThread *b = *OSi_CurrentThreadPtr;
     void (*c)(u32) = b->mDestructor;
 
     if (c != 0) {
@@ -156,7 +156,7 @@ void OSi_ExitThread(u32 arg) {
 }
 
 void OSi_ExitThread_Destroy(void) {
-    OSThread *a = *data_020942ac;
+    OSThread *a = *OSi_CurrentThreadPtr;
 
     OS_DisableScheduler();
     OSi_UnlockAllMutex(a);
@@ -186,7 +186,7 @@ s32 OS_IsThreadTerminated(OSThread *thread) {
 
 void OS_SleepThread(OSThreadQueue *queue) {
     u32 b = OS_DisableInterrupts();
-    OSThread *c = *data_020942ac;
+    OSThread *c = *OSi_CurrentThreadPtr;
 
     if (queue != 0) {
         c->mQueue = queue;

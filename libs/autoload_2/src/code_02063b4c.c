@@ -14,10 +14,10 @@ extern u8 gWordBase[];
 void GX_BeginLoadTex(void) {
     s32 r = GX_ResetBankForTex();
 
-    data_02094288 = r;
-    sTexLCDCBlk1 = data_02084418[r].mUnk_00 << 12;
-    sTex = data_02084418[r].mUnk_02 << 12;
-    sTexLCDCBlk2 = data_02084418[r].mUnk_04 << 12;
+    gTextureLoadBankMask = r;
+    sTexLCDCBlk1 = gTextureBlockTable[r].mUnk_00 << 12;
+    sTex = gTextureBlockTable[r].mUnk_02 << 12;
+    sTexLCDCBlk2 = gTextureBlockTable[r].mUnk_04 << 12;
 }
 
 void GX_LoadTex(const void *src, u32 offset, u32 size) {
@@ -61,18 +61,18 @@ void GX_EndLoadTex(void) {
     if (GXi_DmaId != -1) {
         MI_WaitDma(GXi_DmaId);
     }
-    GX_SetBankForTex(data_02094288);
+    GX_SetBankForTex(gTextureLoadBankMask);
     sTexLCDCBlk2 = 0;
     sTex = 0;
     sTexLCDCBlk1 = 0;
-    data_02094288 = 0;
+    gTextureLoadBankMask = 0;
 }
 
 void GX_BeginLoadTexPltt(void) {
     s32 r = GX_ResetBankForTexPltt();
 
-    data_02094284 = r;
-    sTexPltt = data_02084408[r >> 4] << 12;
+    gTexturePaletteLoadBankMask = r;
+    sTexPltt = gTexturePaletteBaseTable[r >> 4] << 12;
 }
 
 void GX_LoadTexPltt(const void *src, u32 offset, u32 size) {
@@ -89,7 +89,7 @@ void GX_EndLoadTexPltt(void) {
     if (GXi_DmaId != -1) {
         MI_WaitDma(GXi_DmaId);
     }
-    GX_SetBankForTexPltt(data_02094284);
-    data_02094284 = 0;
+    GX_SetBankForTexPltt(gTexturePaletteLoadBankMask);
+    gTexturePaletteLoadBankMask = 0;
     sTexPltt = 0;
 }

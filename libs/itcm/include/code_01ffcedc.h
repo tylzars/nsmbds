@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-extern s16 data_02084304[];
+extern s16 FX_AtanIdxTable_[];
 
 u16 FX_Atan2Idx(s32 y, s32 x);
 

@@ -11,7 +11,7 @@
 void NNSi_G3dAnmObjInitNsBva(NNSG3dAnmObj *pAnmObj, void *pResAnm, Unk0205be80C *pResMdl) {
     u32 i;
 
-    pAnmObj->mFuncAnm = data_020853e0;
+    pAnmObj->mFuncAnm = NNS_G3dFuncAnmVisNsBvaDefault;
     pAnmObj->mNumMapData = pResMdl->mUnk_17;
     pAnmObj->mResAnm = pResAnm;
     for (i = 0; i < pAnmObj->mNumMapData; i++) {
@@ -34,7 +34,7 @@ void NNSi_G3dAnmObjInitNsBtp(NNSG3dAnmObj *pAnmObj, Unk0205bd90B *pResAnm, Unk02
     s32 r;
 
     p = (u8 *) pResMdl + pResMdl->mUnk_08;
-    pAnmObj->mFuncAnm = data_020853ec;
+    pAnmObj->mFuncAnm = NNS_G3dFuncAnmMatNsBtpDefault;
     pAnmObj->mNumMapData = pResMdl->mUnk_18;
     pAnmObj->mResAnm = pResAnm;
     MIi_CpuClear16(0, pAnmObj->mMapData, pAnmObj->mNumMapData * 2);

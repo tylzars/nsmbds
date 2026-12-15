@@ -13,7 +13,7 @@ u16 SND_CalcChannelVolume(s32 dB) {
     } else if (dB > 0) {
         dB = 0;
     }
-    b = data_02084578[dB + 723];
+    b = VolumeTable[dB + 723];
     if (dB < -240) {
         h = 3;
     } else if (dB < -120) {

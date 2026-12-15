@@ -8,7 +8,7 @@ s32 SND_GetCurrentCommandTag(void) {
     u32 s = OS_DisableInterrupts();
 
     if (sReserveList == 0) {
-        r = data_02094614;
+        r = sFinishedTag;
     } else {
         r = sCurrentTag;
     }
@@ -19,7 +19,7 @@ s32 SND_GetCurrentCommandTag(void) {
 u32 SND_IsFinishedCommandTag(u32 tag) {
     u32 r;
     u32 s = OS_DisableInterrupts();
-    u32 t = data_02094614;
+    u32 t = sFinishedTag;
 
     if (tag > t) {
         if ((tag - t) < 0x80000000) {

@@ -27,5 +27,5 @@ void OS_InitException(void) {
 
 void SetUserExceptionHandlerAndArg(u32 a, u32 b) {
     OSi_UserExceptionHandler = a;
-    data_02094518 = b;
+    OSi_UserExceptionHandlerArg = b;
 }
