@@ -77,25 +77,25 @@ __sinit_goal_flag.cpp kind:function(arm,size=0x90) addr:0x02131fa8 local
 __sinit_yajirusi.cpp kind:function(arm,size=0x24) addr:0x02132038 local
 .p__sinit_goal_flag.cpp kind:data(word) addr:0x0213205c local
 .p__sinit_yajirusi.cpp kind:data(word) addr:0x02132060 local
-@4139 kind:data(any) addr:0x02132080 local
-@3992 kind:data(any) addr:0x02132088 local
-@3983 kind:data(any) addr:0x02132090 local
-@3990 kind:data(any) addr:0x02132098 local
+@4138 kind:data(any) addr:0x02132080 local
+@3991 kind:data(any) addr:0x02132088 local
+@3982 kind:data(any) addr:0x02132090 local
+@3989 kind:data(any) addr:0x02132098 local
 gGoalFlagRecord kind:data(any) addr:0x021320a0
 gGoalFlagBoundsRecord kind:data(any) addr:0x021320ac
 _ZTV8GoalFlag kind:data(word[71]) addr:0x021320c8
 @2311 kind:data(any) addr:0x021321e4 local
 gYajirusiRecord kind:data(any) addr:0x021321ec
-@3129 kind:data(any) addr:0x02132314 local
-@3192 kind:data(any) addr:0x0213231c local
-@3206 kind:data(any) addr:0x02132324 local
-@3202 kind:data(any) addr:0x0213232c local
-@3196 kind:data(any) addr:0x02132334 local
-@3125 kind:data(any) addr:0x0213233c local
-@3188 kind:data(any) addr:0x02132344 local
-@3169 kind:data(any) addr:0x0213234c local
-@3152 kind:data(any) addr:0x02132354 local
-@3146 kind:data(any) addr:0x0213235c local
+@3128 kind:data(any) addr:0x02132314 local
+@3191 kind:data(any) addr:0x0213231c local
+@3205 kind:data(any) addr:0x02132324 local
+@3201 kind:data(any) addr:0x0213232c local
+@3195 kind:data(any) addr:0x02132334 local
+@3124 kind:data(any) addr:0x0213233c local
+@3187 kind:data(any) addr:0x02132344 local
+@3168 kind:data(any) addr:0x0213234c local
+@3151 kind:data(any) addr:0x02132354 local
+@3145 kind:data(any) addr:0x0213235c local
 gTileFollowerPlatformRecord kind:data(any) addr:0x02132364
 _ZTV20TileFollowerPlatform kind:data(word[69]) addr:0x02132370
 @2280 kind:data(any) addr:0x02132484 local
@@ -106,9 +106,9 @@ gGoalFlagUntilGrabbedFuncEntry kind:bss addr:0x02132508
 gGoalFlagKnockedAwayFuncEntry kind:bss addr:0x02132510
 gGoalFlagAtBottomFuncEntry kind:bss(size=0x8) addr:0x02132518
 gYajirusiHandler kind:bss(size=0x8) addr:0x02132520
-_ZGVquadOffset$3220 kind:bss addr:0x02132528 local
-@3223 kind:bss addr:0x0213252c local
-quadOffset$3220 kind:bss(size=0x10) addr:0x02132538 local
+_ZGVquadOffset$3219 kind:bss addr:0x02132528 local
+@3222 kind:bss addr:0x0213252c local
+quadOffset$3219 kind:bss(size=0x10) addr:0x02132538 local
 gIsGoalPoleRunDone kind:bss(size=0x4) addr:0x02132548
 _ZTV8Yajirusi kind:data(word[71]) addr:0x021321f8
 _ZTV5SFlag kind:data(word[22]) addr:0x021324a0

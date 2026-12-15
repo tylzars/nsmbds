@@ -46,18 +46,21 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+enum {
+    HANDLER_ADVANCE_THROW_THEN_JUMP,
+    HANDLER_ADVANCE_BACK_AND_FORTH,
+};
+
 ProcessKindRecord gSledgeBrosRecord = {{CreateSledgeBros, 0x46, 0x52}, LoadSledgeBrosFiles};
-SledgeBrosFn gBackAndForthFuncEntry = SledgeBros::AdvanceBackAndForthFunc();
-SledgeBrosFn gThrowThenJumpFuncEntry = SledgeBros::AdvanceThrowThenJumpFunc();
+SledgeBrosFn gBackAndForthFuncEntry = SledgeBros::HandlerFor(HANDLER_ADVANCE_BACK_AND_FORTH);
+SledgeBrosFn gThrowThenJumpFuncEntry = SledgeBros::HandlerFor(HANDLER_ADVANCE_THROW_THEN_JUMP);
 const ColliderParams gMainColliderParams = {0, 0x14000, 0x8000, 0x4000, 4,
                                             0, 0x93,    0xfffe, 0,      ResolveEnemyOrPlayerContact};
 SledgeBrosFn gAnimationThenJumpFuncEntry = &SledgeBros::AdvanceAnimationThenJump;
 SledgeBrosFn gSledgeBrosJumpFuncEntry = &SledgeBros::AdvanceJump;
-inline SledgeBrosFn SledgeBros::AdvanceThrowThenJumpFunc() {
-    return &SledgeBros::AdvanceThrowThenJump;
-}
-inline SledgeBrosFn SledgeBros::AdvanceBackAndForthFunc() {
-    return &SledgeBros::AdvanceBackAndForth;
+inline SledgeBrosFn SledgeBros::HandlerFor(s32 use) {
+    return use == HANDLER_ADVANCE_THROW_THEN_JUMP ? &SledgeBros::AdvanceThrowThenJump
+           : &SledgeBros::AdvanceBackAndForth;
 }
 const ColliderParams gSecondColliderParams = {0, 0x8000, 0xc000, 0x8000, 4,
                                               0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};

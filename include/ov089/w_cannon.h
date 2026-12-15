@@ -36,9 +36,7 @@ typedef BOOL (WCannon::*WCannonFn)();
 class WCannon : public ReactiveObject {
 public:
     static WCannonFn AdvanceNodeTranslateStateFunc();
-    static WCannonFn AdvanceNodeAngleToLimitStateFunc();
-    static WCannonFn AdvanceLaunchPlayerStateFunc();
-    static WCannonFn AdvanceAfterLaunchStateFunc();
+    static WCannonFn HandlerFor(s32 use);
     WCannon() {}
     virtual ~WCannon() {}
     virtual s32 TryInitOnCreate();

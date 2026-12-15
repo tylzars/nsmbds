@@ -52,28 +52,30 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+enum {
+    HANDLER_ADVANCE_NODE_ANGLE_TO_LIMIT_STATE,
+    HANDLER_ADVANCE_LAUNCH_PLAYER_STATE,
+    HANDLER_ADVANCE_AFTER_LAUNCH_STATE,
+};
+
 WCannonFn gWCannonDefaultFuncEntry = &WCannon::AdvanceUntilPlayerCarried;
 ProcessKindRecord gWCannonRecord = {{CreateWCannon, 0x10d, 0x67}, LoadWCannonFiles};
 WCannonFn gWCannonNodeTranslateFuncEntry = WCannon::AdvanceNodeTranslateStateFunc();
 WCannonFn gWCannonRotateNodesFuncEntry = &WCannon::AdvanceRotateNodesState;
-inline WCannonFn WCannon::AdvanceNodeAngleToLimitStateFunc() {
-    return &WCannon::AdvanceNodeAngleToLimitState;
-}
-inline WCannonFn WCannon::AdvanceLaunchPlayerStateFunc() {
-    return &WCannon::AdvanceLaunchPlayerState;
-}
-inline WCannonFn WCannon::AdvanceAfterLaunchStateFunc() {
-    return &WCannon::AdvanceAfterLaunchState;
+inline WCannonFn WCannon::HandlerFor(s32 use) {
+    return use == HANDLER_ADVANCE_AFTER_LAUNCH_STATE ? &WCannon::AdvanceAfterLaunchState
+           : use == HANDLER_ADVANCE_NODE_ANGLE_TO_LIMIT_STATE ? &WCannon::AdvanceNodeAngleToLimitState
+           : &WCannon::AdvanceLaunchPlayerState;
 }
 const s16 gWCannonFinalNodeAngleXTable[2] = {-0x1c00, 0x1c00};
-WCannonFn gWCannonNodeAngleToLimitFuncEntry = WCannon::AdvanceNodeAngleToLimitStateFunc();
+WCannonFn gWCannonNodeAngleToLimitFuncEntry = WCannon::HandlerFor(HANDLER_ADVANCE_NODE_ANGLE_TO_LIMIT_STATE);
 inline WCannonFn WCannon::AdvanceNodeTranslateStateFunc() {
     return &WCannon::AdvanceNodeTranslateState;
 }
-WCannonFn gWCannonLaunchPlayerFuncEntry = WCannon::AdvanceLaunchPlayerStateFunc();
+WCannonFn gWCannonLaunchPlayerFuncEntry = WCannon::HandlerFor(HANDLER_ADVANCE_LAUNCH_PLAYER_STATE);
 const ColliderParams gWCannonColliderParams = {0, -0x18000, 0x18000, 0x16000, 4, 0, 3, 0xfffe, 0, 0};
 BoundsRecord gWCannonBoundsRecord = {-0xc000, 0x18000, 0xc000, -0x10000, RecordWCannonNearbyPlayer, 0, 0};
-WCannonFn gWCannonAfterLaunchFuncEntry = WCannon::AdvanceAfterLaunchStateFunc();
+WCannonFn gWCannonAfterLaunchFuncEntry = WCannon::HandlerFor(HANDLER_ADVANCE_AFTER_LAUNCH_STATE);
 Process *CreateWCannon(void) {
     return new WCannon;
 }

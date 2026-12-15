@@ -75,28 +75,28 @@ gBattanSideBounds kind:data(any) addr:0x02144fd4
 gBattanColliderParams kind:data(any) addr:0x02144fe0
 __sinit_battan.cpp kind:function(arm,size=0x1b8) addr:0x02144ffc local
 .p__sinit_battan.cpp kind:data(word) addr:0x021451b4 local
-@3062 kind:data(any) addr:0x021451c0 local
-@3111 kind:data(any) addr:0x021451c8 local
-@3156 kind:data(any) addr:0x021451d0 local
-@3036 kind:data(any) addr:0x021451d8 local
-@3141 kind:data(any) addr:0x021451e0 local
-@3085 kind:data(any) addr:0x021451e8 local
-@3152 kind:data(any) addr:0x021451f0 local
-@3089 kind:data(any) addr:0x021451f8 local
+@3061 kind:data(any) addr:0x021451c0 local
+@3110 kind:data(any) addr:0x021451c8 local
+@3155 kind:data(any) addr:0x021451d0 local
+@3035 kind:data(any) addr:0x021451d8 local
+@3140 kind:data(any) addr:0x021451e0 local
+@3084 kind:data(any) addr:0x021451e8 local
+@3151 kind:data(any) addr:0x021451f0 local
+@3088 kind:data(any) addr:0x021451f8 local
 gNetNokonokoRecord kind:data(any) addr:0x02145200
-@3268 kind:data(any) addr:0x02145320 local
-@3270 kind:data(any) addr:0x02145328 local
-@3296 kind:data(any) addr:0x02145330 local
-@3294 kind:data(any) addr:0x02145338 local
-@3278 kind:data(any) addr:0x02145340 local
-@3288 kind:data(any) addr:0x02145348 local
-@3286 kind:data(any) addr:0x02145350 local
-@3284 kind:data(any) addr:0x02145358 local
-@3282 kind:data(any) addr:0x02145360 local
-@3280 kind:data(any) addr:0x02145368 local
-@3276 kind:data(any) addr:0x02145370 local
-@3274 kind:data(any) addr:0x02145378 local
-@3272 kind:data(any) addr:0x02145380 local
+@3267 kind:data(any) addr:0x02145320 local
+@3269 kind:data(any) addr:0x02145328 local
+@3295 kind:data(any) addr:0x02145330 local
+@3293 kind:data(any) addr:0x02145338 local
+@3277 kind:data(any) addr:0x02145340 local
+@3287 kind:data(any) addr:0x02145348 local
+@3285 kind:data(any) addr:0x02145350 local
+@3283 kind:data(any) addr:0x02145358 local
+@3281 kind:data(any) addr:0x02145360 local
+@3279 kind:data(any) addr:0x02145368 local
+@3275 kind:data(any) addr:0x02145370 local
+@3273 kind:data(any) addr:0x02145378 local
+@3271 kind:data(any) addr:0x02145380 local
 gBattanRecord kind:data(any) addr:0x02145388
 gNetNokonokoTexPlttBase kind:bss(size=0x2) addr:0x021454c0
 gFlipFacingAndRotateYawFuncEntry kind:bss addr:0x021454c4

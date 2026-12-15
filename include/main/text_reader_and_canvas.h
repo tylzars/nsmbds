@@ -393,9 +393,7 @@ public:
     u32 CountLines(u8 *text);
     s32 MeasureLineWidth(u8 *text, NNSG2dFont *font, u32 letterSpacing, u32 lineIndex);
     u32 MeasureCurrentLineWidth(TextRenderer *renderer, NNSG2dFont *font, u32 letterSpacing);
-    static TextMeasurerFn HandlerForGroup1(s32 use);
-    static TextMeasurerFn HandlerForGroup2(s32 use);
-    static TextMeasurerFn HandlerForGroup3(s32 use);
+    static TextMeasurerFn HandlerFor(s32 use);
 };
 
 class TextRenderCanvas {
@@ -462,11 +460,8 @@ public:
     void RenderBusyCanvases();
     void ResetTextSources();
     void ClearArgumentTexts(s32 argumentIndex);
-    static TextRendererFn HandlerFor(s32 use);
-    static TextRendererFn InsertFourthArgumentTextFunc();
-    static TextRendererFn InsertFirstArgumentTextFunc();
-    static TextRendererFn SetColorIndexFunc();
-    static TextRendererFn InsertSecondArgumentTextFunc();
+    static TextRendererFn HandlerForGroup1(s32 use);
+    static TextRendererFn HandlerForGroup2(s32 use);
 };
 
 class TextSystem {

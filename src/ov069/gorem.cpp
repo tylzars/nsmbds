@@ -44,9 +44,15 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
-GoremFn gUntilPlayerNearFuncEntry = Gorem::AdvanceUntilPlayerNearFunc();
-GoremFn gWhilePlayerNearFuncEntry = Gorem::AdvanceWhilePlayerNearFunc();
-GoremFn gCrouchThenLeapFuncEntry = Gorem::AdvanceCrouchThenLeapFunc();
+enum {
+    HANDLER_ADVANCE_UNTIL_PLAYER_NEAR,
+    HANDLER_ADVANCE_WHILE_PLAYER_NEAR,
+    HANDLER_ADVANCE_CROUCH_THEN_LEAP,
+};
+
+GoremFn gUntilPlayerNearFuncEntry = Gorem::HandlerFor(HANDLER_ADVANCE_UNTIL_PLAYER_NEAR);
+GoremFn gWhilePlayerNearFuncEntry = Gorem::HandlerFor(HANDLER_ADVANCE_WHILE_PLAYER_NEAR);
+GoremFn gCrouchThenLeapFuncEntry = Gorem::HandlerFor(HANDLER_ADVANCE_CROUCH_THEN_LEAP);
 GoremFn gLeapFuncEntry = &Gorem::AdvanceLeap;
 GoremFn gLandAnimationFuncEntry = &Gorem::AdvanceLandAnimation;
 GoremFn gHoldThenMatchFacingFuncEntry = &Gorem::AdvanceHoldThenMatchFacing;
@@ -64,14 +70,10 @@ ProcessKindRecord gGoremRecord = {{CreateGorem, 0x103, 0x90}, LoadGoremFiles};
 AngleLineRecord gGoremAngleLineRecord = {0, 0, 0x18000, 0xc000, -0xc000, 0, 0};
 const ColliderParams gGoremColliderParams = {0, 0, 0, 0, 4, 0, 0x93, 0xfffe, 0, ResolveEnemyOrPlayerContact};
 const s32 gGoremTopBounds[2] = {0, 0};
-inline GoremFn Gorem::AdvanceUntilPlayerNearFunc() {
-    return &Gorem::AdvanceUntilPlayerNear;
-}
-inline GoremFn Gorem::AdvanceWhilePlayerNearFunc() {
-    return &Gorem::AdvanceWhilePlayerNear;
-}
-inline GoremFn Gorem::AdvanceCrouchThenLeapFunc() {
-    return &Gorem::AdvanceCrouchThenLeap;
+inline GoremFn Gorem::HandlerFor(s32 use) {
+    return use == HANDLER_ADVANCE_CROUCH_THEN_LEAP ? &Gorem::AdvanceCrouchThenLeap
+           : use == HANDLER_ADVANCE_UNTIL_PLAYER_NEAR ? &Gorem::AdvanceUntilPlayerNear
+           : &Gorem::AdvanceWhilePlayerNear;
 }
 const s32 gLeapSpeedX[2] = {0x1200, -0x1200};
 Process *CreateGorem() {

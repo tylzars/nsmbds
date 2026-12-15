@@ -52,22 +52,22 @@ gBombMenboBoundsRecord kind:data(any) addr:0x02143a10
 gBombMenboColliderParams kind:data(word[7]) addr:0x02143a1c
 gBakudanBoundsRecord kind:data(any) addr:0x02143a38
 gBakudanColliderParams kind:data(any) addr:0x02143a48
-@3915 kind:data(any) addr:0x02143a80 local
-@3830 kind:data(any) addr:0x02143a88 local
-@3834 kind:data(any) addr:0x02143a90 local
-@3865 kind:data(any) addr:0x02143a98 local
-@3859 kind:data(any) addr:0x02143aa0 local
-@3919 kind:data(any) addr:0x02143aa8 local
-@3902 kind:data(any) addr:0x02143ab0 local
-@3868 kind:data(any) addr:0x02143ab8 local
-@3824 kind:data(any) addr:0x02143ac0 local
-@3820 kind:data(any) addr:0x02143ac8 local
-@3812 kind:data(any) addr:0x02143ad0 local
-@3724 kind:data(any) addr:0x02143ad8 local
-@3720 kind:data(any) addr:0x02143ae0 local
-@3855 kind:data(any) addr:0x02143ae8 local
+@3914 kind:data(any) addr:0x02143a80 local
+@3829 kind:data(any) addr:0x02143a88 local
+@3833 kind:data(any) addr:0x02143a90 local
+@3864 kind:data(any) addr:0x02143a98 local
+@3858 kind:data(any) addr:0x02143aa0 local
+@3918 kind:data(any) addr:0x02143aa8 local
+@3901 kind:data(any) addr:0x02143ab0 local
+@3867 kind:data(any) addr:0x02143ab8 local
+@3823 kind:data(any) addr:0x02143ac0 local
+@3819 kind:data(any) addr:0x02143ac8 local
+@3811 kind:data(any) addr:0x02143ad0 local
+@3723 kind:data(any) addr:0x02143ad8 local
+@3719 kind:data(any) addr:0x02143ae0 local
+@3854 kind:data(any) addr:0x02143ae8 local
 gBombMenboRecord kind:data(any) addr:0x02143af0 ambiguous
-@3719 kind:data(any) addr:0x02143c10 local
+@3718 kind:data(any) addr:0x02143c10 local
 gBakudanRecord kind:data(word[3]) addr:0x02143c18
 _ZTV7Bakudan kind:data(word[69]) addr:0x02143c24
 _ZTV9BombMenbo kind:data(word[69]) addr:0x02143afc

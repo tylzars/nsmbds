@@ -42,6 +42,12 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+enum {
+    HANDLER_ADVANCE_UNTIL_SLOT_OBJECT_CLOSE,
+    HANDLER_ADVANCE_SPIN_WITH_OSCILLATION,
+    HANDLER_ADVANCE_NEAR_OR_LENGTH_DOWN,
+};
+
 static inline BOOL IsGasagosoFuncEntryEqual(GasagosoFn *funcEntry, GasagosoFn *otherEntry) {
     if (funcEntry == otherEntry) {
         return TRUE;
@@ -57,7 +63,7 @@ static inline BOOL IsSameFuncEntryForMovement(GasagosoFn *funcEntry, GasagosoFn 
 }
 
 const s32 gFastTargetSpeedByFacing[2] = {0x1000, -0x1000};
-GasagosoFn gUntilSlotObjectCloseFuncEntry = Gasagoso::AdvanceUntilSlotObjectCloseFunc();
+GasagosoFn gUntilSlotObjectCloseFuncEntry = Gasagoso::HandlerFor(HANDLER_ADVANCE_UNTIL_SLOT_OBJECT_CLOSE);
 Process *CreateGasagoso() {
     return new Gasagoso();
 }
@@ -337,9 +343,9 @@ BOOL Gasagoso::AdvanceCountdownThenCurve() {
 const s32 gNearRangeByIndex[2] = {0x100, 0x100};
 GasagosoFn gUntilSlotObjectNearFuncEntry = &Gasagoso::AdvanceUntilSlotObjectNear;
 const TileBoundsRecord gGasagosoSideBounds = {0, 0x10000, 0x7000};
-GasagosoFn gNearOrLengthDownFuncEntry = Gasagoso::AdvanceNearOrLengthDownFunc();
+GasagosoFn gNearOrLengthDownFuncEntry = Gasagoso::HandlerFor(HANDLER_ADVANCE_NEAR_OR_LENGTH_DOWN);
 GasagosoFn gCountdownThenCurveFuncEntry = &Gasagoso::AdvanceCountdownThenCurve;
-GasagosoFn gSpinWithOscillationFuncEntry = Gasagoso::AdvanceSpinWithOscillationFunc();
+GasagosoFn gSpinWithOscillationFuncEntry = Gasagoso::HandlerFor(HANDLER_ADVANCE_SPIN_WITH_OSCILLATION);
 BOOL Gasagoso::TryAdvanceLengthOscillation(s32 tableIndex) {
     if (mIsLengthIncreasing == 0) {
         mCurveLength = mCurveLength - mCurveLengthSpeed;
@@ -914,14 +920,10 @@ GasagosoFn gReverseFacingToMoveFuncEntry = &Gasagoso::AdvanceReverseFacingToMove
 GasagosoFn gSquashThenEndFuncEntry = &Gasagoso::AdvanceSquashThenEnd;
 const s32 gMaxLengthSpeed[2] = {0x2000, 0x1000};
 const s32 gMoveTargetSpeedByFacing[2] = {0x800, -0x800};
-inline GasagosoFn Gasagoso::AdvanceUntilSlotObjectCloseFunc() {
-    return &Gasagoso::AdvanceUntilSlotObjectClose;
-}
-inline GasagosoFn Gasagoso::AdvanceSpinWithOscillationFunc() {
-    return &Gasagoso::AdvanceSpinWithOscillation;
-}
-inline GasagosoFn Gasagoso::AdvanceNearOrLengthDownFunc() {
-    return &Gasagoso::AdvanceNearOrLengthDown;
+inline GasagosoFn Gasagoso::HandlerFor(s32 use) {
+    return use == HANDLER_ADVANCE_NEAR_OR_LENGTH_DOWN ? &Gasagoso::AdvanceNearOrLengthDown
+           : use == HANDLER_ADVANCE_UNTIL_SLOT_OBJECT_CLOSE ? &Gasagoso::AdvanceUntilSlotObjectClose
+           : &Gasagoso::AdvanceSpinWithOscillation;
 }
 BOOL Gasagoso::AdvanceNormalState() {
     if (mIsInactive == 0) {

@@ -31,24 +31,22 @@
 #include "main/sound_ids.h"
 
 enum {
-    HANDLER_TEXT_RENDERER_INSERT_NICKNAME_TEXT,
-    HANDLER_TEXT_RENDERER_INSERT_THIRD_ARGUMENT_TEXT,
-    HANDLER_TEXT_RENDERER_INSERT_NUMBER_TEXT,
+    HANDLER_INSERT_FOURTH_ARGUMENT_TEXT,
+    HANDLER_SET_COLOR_INDEX,
+    HANDLER_INSERT_THIRD_ARGUMENT_TEXT,
 };
 
 enum {
     HANDLER_INSERT_NICKNAME_TEXT,
-    HANDLER_INSERT_FOURTH_ARGUMENT_TEXT,
-};
-
-enum {
-    HANDLER_INSERT_THIRD_ARGUMENT_TEXT,
+    HANDLER_INSERT_FIRST_ARGUMENT_TEXT,
+    HANDLER_INSERT_NUMBER_TEXT,
     HANDLER_INSERT_SECOND_ARGUMENT_TEXT,
 };
 
 enum {
-    HANDLER_INSERT_NUMBER_TEXT,
-    HANDLER_INSERT_FIRST_ARGUMENT_TEXT,
+    HANDLER_INSERT_FOURTH_ARGUMENT_TEXT2,
+    HANDLER_INSERT_NICKNAME_TEXT2,
+    HANDLER_INSERT_FIRST_ARGUMENT_TEXT2,
 };
 
 u8 ComputeFirstLineRow(s32 areaHeight, s32 lineCount, s32 lineSpacing) {
@@ -846,29 +844,14 @@ void TextMeasurer::ProcessCharacter(DecodedCharacter *decodedCharacter) {
     }
 }
 
-inline TextRendererFn TextRenderer::HandlerFor(s32 use) {
-    return use == HANDLER_TEXT_RENDERER_INSERT_NUMBER_TEXT     ? &TextRenderer::InsertNumberText
-           : use == HANDLER_TEXT_RENDERER_INSERT_NICKNAME_TEXT ? &TextRenderer::InsertNicknameText
-                                                               : &TextRenderer::InsertThirdArgumentText;
-}
-
-inline TextMeasurerFn TextMeasurer::HandlerForGroup1(s32 use) {
-    return use == HANDLER_INSERT_NICKNAME_TEXT ? &TextMeasurer::InsertNicknameText
-                                               : &TextMeasurer::InsertFourthArgumentText;
-}
-
-inline TextRendererFn TextRenderer::InsertFourthArgumentTextFunc() {
-    return &TextRenderer::InsertFourthArgumentText;
-}
-
 void TextMeasurer::ProcessCommand(TextCommand *command) {
     static MeasurerCommandEntry handlerTable[6] = {
-        {1, 0, TextMeasurer::HandlerForGroup1(HANDLER_INSERT_NICKNAME_TEXT)},
-        {1, 1, TextMeasurer::HandlerForGroup3(HANDLER_INSERT_NUMBER_TEXT)},
-        {1, 2, TextMeasurer::HandlerForGroup3(HANDLER_INSERT_FIRST_ARGUMENT_TEXT)},
-        {1, 3, TextMeasurer::HandlerForGroup2(HANDLER_INSERT_SECOND_ARGUMENT_TEXT)},
-        {1, 4, TextMeasurer::HandlerForGroup2(HANDLER_INSERT_THIRD_ARGUMENT_TEXT)},
-        {1, 5, TextMeasurer::HandlerForGroup1(HANDLER_INSERT_FOURTH_ARGUMENT_TEXT)},
+        {1, 0, HandlerFor(HANDLER_INSERT_NICKNAME_TEXT2)},
+        {1, 1, &TextMeasurer::InsertNumberText},
+        {1, 2, HandlerFor(HANDLER_INSERT_FIRST_ARGUMENT_TEXT2)},
+        {1, 3, &TextMeasurer::InsertSecondArgumentText},
+        {1, 4, &TextMeasurer::InsertThirdArgumentText},
+        {1, 5, HandlerFor(HANDLER_INSERT_FOURTH_ARGUMENT_TEXT2)},
     };
     u32 commandType = command->mCommandType;
     u32 commandId = command->mCommandId;
@@ -883,6 +866,16 @@ void TextMeasurer::ProcessCommand(TextCommand *command) {
     }
 }
 
+TileRecord gLineTileRecords[8] = {
+    {0, 0, 0, 0, 0xc0000000},        {8, 0, 0x40, 0, 0xc0000000},     {0x10, 0, 0x80, 0, 0xc0000000},
+    {0x18, 0, 0xc0, 0, 0xc0008000},  {0, 8, 0xe0, 0, 0xc0004000},     {8, 8, 0x100, 0, 0xc0004000},
+    {0x10, 8, 0x120, 0, 0xc0004000}, {0x18, 8, 0x140, 0, 0x80000000},
+};
+inline TextRendererFn TextRenderer::HandlerForGroup1(s32 use) {
+    return use == HANDLER_INSERT_THIRD_ARGUMENT_TEXT ? &TextRenderer::InsertThirdArgumentText
+           : use == HANDLER_INSERT_FOURTH_ARGUMENT_TEXT ? &TextRenderer::InsertFourthArgumentText
+           : &TextRenderer::SetColorIndex;
+}
 void TextMeasurer::InsertNicknameText(TextCommand *) {
     PushAndReplaceReadPtr(mRenderer->mNicknameText.GetTextBuffer());
 }
@@ -1037,13 +1030,13 @@ void TextRenderer::ProcessCharacter(DecodedCharacter *decodedCharacter) {
 
 void TextRenderer::ProcessCommand(TextCommand *command) {
     static RendererCommandEntry handlerTable[7] = {
-        {1, 0, TextRenderer::HandlerFor(HANDLER_TEXT_RENDERER_INSERT_NICKNAME_TEXT)},
-        {1, 1, TextRenderer::HandlerFor(HANDLER_TEXT_RENDERER_INSERT_NUMBER_TEXT)},
-        {1, 2, TextRenderer::InsertFirstArgumentTextFunc()},
-        {1, 3, TextRenderer::InsertSecondArgumentTextFunc()},
-        {1, 4, TextRenderer::HandlerFor(HANDLER_TEXT_RENDERER_INSERT_THIRD_ARGUMENT_TEXT)},
-        {1, 5, TextRenderer::InsertFourthArgumentTextFunc()},
-        {0xff, 0, TextRenderer::SetColorIndexFunc()},
+        {1, 0, HandlerForGroup2(HANDLER_INSERT_NICKNAME_TEXT)},
+        {1, 1, HandlerForGroup2(HANDLER_INSERT_NUMBER_TEXT)},
+        {1, 2, HandlerForGroup2(HANDLER_INSERT_FIRST_ARGUMENT_TEXT)},
+        {1, 3, HandlerForGroup2(HANDLER_INSERT_SECOND_ARGUMENT_TEXT)},
+        {1, 4, HandlerForGroup1(HANDLER_INSERT_THIRD_ARGUMENT_TEXT)},
+        {1, 5, HandlerForGroup1(HANDLER_INSERT_FOURTH_ARGUMENT_TEXT)},
+        {0xff, 0, HandlerForGroup1(HANDLER_SET_COLOR_INDEX)},
     };
     u32 commandType = command->mCommandType;
     u32 commandId = command->mCommandId;
@@ -1058,6 +1051,25 @@ void TextRenderer::ProcessCommand(TextCommand *command) {
     }
 }
 
+inline TextRendererFn TextRenderer::HandlerForGroup2(s32 use) {
+    return use == HANDLER_INSERT_SECOND_ARGUMENT_TEXT ? &TextRenderer::InsertSecondArgumentText
+           : use == HANDLER_INSERT_NUMBER_TEXT ? &TextRenderer::InsertNumberText
+           : use == HANDLER_INSERT_NICKNAME_TEXT ? &TextRenderer::InsertNicknameText
+           : &TextRenderer::InsertFirstArgumentText;
+}
+TileRecord gOptionTileRecords[2] = {
+    {0, 0, 0, 0, 0x80004000},
+    {4, 0, 8, 0, 0x80004000},
+};
+const u16 gAsciiDigits[10] = {0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39};
+inline TextMeasurerFn TextMeasurer::HandlerFor(s32 use) {
+    return use == HANDLER_INSERT_FIRST_ARGUMENT_TEXT2 ? &TextMeasurer::InsertFirstArgumentText
+           : use == HANDLER_INSERT_FOURTH_ARGUMENT_TEXT2 ? &TextMeasurer::InsertFourthArgumentText
+           : &TextMeasurer::InsertNicknameText;
+}
+TextSystem gTextSystem;
+const u32 gMessageFileIds[5] = {FILE_SCRIPT_COURSE_BMG, FILE_SCRIPT_DATA_BMG, FILE_MESSAGE_COMMON_USA_ERROR_BMG,
+                                FILE_SCRIPT_GAME_BMG, FILE_MENU_TITLE_USA_VS_BMG};
 TextRenderCanvas *TextRenderer::FindFreeCanvas() {
     TextRenderCanvas *canvasEnd = &mCanvases[16];
     TextRenderCanvas *canvas = mCanvases;
@@ -1582,41 +1594,3 @@ u32 ChoicePanel::GetLineCount() {
     return mLineCount;
 }
 
-inline TextRendererFn TextRenderer::InsertFirstArgumentTextFunc() {
-    return &TextRenderer::InsertFirstArgumentText;
-}
-
-inline TextMeasurerFn TextMeasurer::HandlerForGroup2(s32 use) {
-    return use == HANDLER_INSERT_THIRD_ARGUMENT_TEXT ? &TextMeasurer::InsertThirdArgumentText
-                                                     : &TextMeasurer::InsertSecondArgumentText;
-}
-
-inline TextRendererFn TextRenderer::SetColorIndexFunc() {
-    return &TextRenderer::SetColorIndex;
-}
-
-inline TextMeasurerFn TextMeasurer::HandlerForGroup3(s32 use) {
-    return use == HANDLER_INSERT_NUMBER_TEXT ? &TextMeasurer::InsertNumberText : &TextMeasurer::InsertFirstArgumentText;
-}
-
-TileRecord gLineTileRecords[8] = {
-    {0, 0, 0, 0, 0xc0000000},        {8, 0, 0x40, 0, 0xc0000000},     {0x10, 0, 0x80, 0, 0xc0000000},
-    {0x18, 0, 0xc0, 0, 0xc0008000},  {0, 8, 0xe0, 0, 0xc0004000},     {8, 8, 0x100, 0, 0xc0004000},
-    {0x10, 8, 0x120, 0, 0xc0004000}, {0x18, 8, 0x140, 0, 0x80000000},
-};
-
-inline TextRendererFn TextRenderer::InsertSecondArgumentTextFunc() {
-    return &TextRenderer::InsertSecondArgumentText;
-}
-
-TileRecord gOptionTileRecords[2] = {
-    {0, 0, 0, 0, 0x80004000},
-    {4, 0, 8, 0, 0x80004000},
-};
-
-const u32 gMessageFileIds[5] = {FILE_SCRIPT_COURSE_BMG, FILE_SCRIPT_DATA_BMG, FILE_MESSAGE_COMMON_USA_ERROR_BMG,
-                                FILE_SCRIPT_GAME_BMG, FILE_MENU_TITLE_USA_VS_BMG};
-
-TextSystem gTextSystem;
-
-const u16 gAsciiDigits[10] = {0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39};

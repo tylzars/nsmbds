@@ -142,12 +142,12 @@ _ZTV4Lift kind:data(word[69]) addr:0x021891c4
 gRectLiftRecord kind:data(any) addr:0x021892d8 ambiguous
 gTriLiftRecord kind:data(any) addr:0x021893f8 ambiguous
 gSquareLiftRecord kind:data(any) addr:0x02189518 ambiguous
-@3224 kind:data(any) addr:0x02189638 local
-@3211 kind:data(any) addr:0x02189640 local
-@3195 kind:data(any) addr:0x02189648 local
+@3223 kind:data(any) addr:0x02189638 local
+@3210 kind:data(any) addr:0x02189640 local
+@3194 kind:data(any) addr:0x02189648 local
 gRLiftRecord kind:data(any) addr:0x02189650 ambiguous
-@3126 kind:data(any) addr:0x02189770 local
-@3128 kind:data(any) addr:0x02189778 local
+@3125 kind:data(any) addr:0x02189770 local
+@3127 kind:data(any) addr:0x02189778 local
 gKaitenAmiRecord kind:data(any) addr:0x02189780 ambiguous
 gKaitenWakuRecord kind:data(any) addr:0x0218978c ambiguous
 _ZTV9KaitenAmi kind:data(any) addr:0x021898ac weak

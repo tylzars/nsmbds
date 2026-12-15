@@ -50,8 +50,7 @@ typedef BOOL (SledgeBros::*SledgeBrosFn)();
 
 class SledgeBros : public AnimatedModelObject {
 public:
-    static SledgeBrosFn AdvanceBackAndForthFunc();
-    static SledgeBrosFn AdvanceThrowThenJumpFunc();
+    static SledgeBrosFn HandlerFor(s32 use);
     SledgeBros() {}
     virtual ~SledgeBros() {}
     virtual s32 TryInitOnCreate();

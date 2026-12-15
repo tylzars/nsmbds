@@ -14,9 +14,7 @@ class Collider;
 // Gasagoso is a Japanese word for the sound of rustling.
 class Gasagoso : public AnimatedModelObject {
 public:
-    static GasagosoFn AdvanceUntilSlotObjectCloseFunc();
-    static GasagosoFn AdvanceNearOrLengthDownFunc();
-    static GasagosoFn AdvanceSpinWithOscillationFunc();
+    static GasagosoFn HandlerFor(s32 use);
     virtual ~Gasagoso() {}
     virtual s32 TryInitOnCreate();
     virtual BOOL TryCreateModelsOrLocateTexture();
