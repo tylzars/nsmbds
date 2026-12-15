@@ -6,14 +6,14 @@
 #include "code_02055adc.h"
 #include "code_02057ba8.h"
 
-void NNSi_G3dAnmObjInitNsBma(NNSG3dAnmObj *pAnmObj, Unk0205b4acB *pResAnm, Unk0205b4acC *pResMdl) {
+void NNSi_G3dAnmObjInitNsBma(NNSG3dAnmObj *pAnmObj, Unk0205b4acB *pResAnm, NNSG3dResMdl *pResMdl) {
     u8 *p;
     u32 i;
     s32 r;
 
-    p = (u8 *) pResMdl + pResMdl->mUnk_08;
+    p = (u8 *) pResMdl + pResMdl->mOfsMat;
     pAnmObj->mFuncAnm = NNS_G3dFuncAnmMatNsBmaDefault;
-    pAnmObj->mNumMapData = pResMdl->mUnk_18;
+    pAnmObj->mNumMapData = pResMdl->mInfo.mNumMat;
     MIi_CpuClear16(0, pAnmObj->mMapData, pAnmObj->mNumMapData * 2);
     i = 0;
     while (i < pResAnm->mUnk_09) {
@@ -59,16 +59,16 @@ void NNSi_G3dAnmCalcNsBma(NNSG3dMatAnmResult *pResult, NNSG3dAnmObj *pAnmObj, u3
     pResult->mPrmPolygonAttr = pResult->mPrmPolygonAttr & ~0x1f0000 | y << 16;
 }
 
-void NNSi_G3dAnmObjInitNsBca(NNSG3dAnmObj *pAnmObj, Unk0205b34cB *pResAnm, Unk0205b34cC *pResMdl) {
+void NNSi_G3dAnmObjInitNsBca(NNSG3dAnmObj *pAnmObj, Unk0205b34cB *pResAnm, NNSG3dResMdl *pResMdl) {
     u32 i;
     u16 *q;
 
     pAnmObj->mResAnm = pResAnm;
     pAnmObj->mFuncAnm = NNS_G3dFuncAnmJntNsBcaDefault;
-    pAnmObj->mNumMapData = pResMdl->mUnk_17;
+    pAnmObj->mNumMapData = pResMdl->mInfo.mNumNode;
     MIi_CpuClear16(0, pAnmObj->mMapData, pAnmObj->mNumMapData * 2);
-    if (pResAnm->mUnk_06 > pResMdl->mUnk_17) {
-        pResAnm->mUnk_06 = pResMdl->mUnk_17;
+    if (pResAnm->mUnk_06 > pResMdl->mInfo.mNumNode) {
+        pResAnm->mUnk_06 = pResMdl->mInfo.mNumNode;
     }
     q = pResAnm->mUnk_14;
     for (i = 0; i < pResAnm->mUnk_06; i++) {

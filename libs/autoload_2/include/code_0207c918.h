@@ -6,11 +6,6 @@
 extern "C" {
 #endif
 
-typedef struct Unk0207c918 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-} Unk0207c918;
-
 typedef struct Unk020980c0 {
     /* 00 */ u8 mUnk_00[4];
     /* 04 */ u8 mUnk_04[0xa8];

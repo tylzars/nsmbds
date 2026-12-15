@@ -139,10 +139,10 @@ typedef struct Unk0207c414E {
     /* 00 */ u8 mUnk_00[32];
 } Unk0207c414E;
 
-typedef struct Unk0207c414 {
+typedef struct MbRequestPieceBuf {
     /* 000 */ Unk0207c414E mUnk_000[15];
     /* 1e0 */ u32 mUnk_1e0[15];
-} Unk0207c414;
+} MbRequestPieceBuf;
 
 typedef struct PieceSizes {
     /* 00 */ s32 mPieceSize;
@@ -150,15 +150,10 @@ typedef struct PieceSizes {
     /* 08 */ s32 mBufSize;
 } PieceSizes;
 
-typedef struct Unk0207c81c {
+typedef struct CTRDGLockByProc {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;
-} Unk0207c81c;
-
-typedef struct Unk0207c89c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-} Unk0207c89c;
+} CTRDGLockByProc;
 
 void MBi_TaskThread(Unk0207a674 *argument);
 s32 MB_FakeGetParentBssDesc(u32 index, void *destination);
@@ -210,13 +205,13 @@ void *MBi_ReceiveRequestDataPiece(Unk0207c474 *message, s32 child);
 void *MBi_SetRecvBufferFromChild(u8 *bytes, Unk0207c474 *message, s32 child);
 u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *message, u8 *output);
 void MBi_ClearParentPieceBuffer(s32 child);
-void MBi_SetParentPieceBuffer(Unk0207c414 *buffer);
+void MBi_SetParentPieceBuffer(MbRequestPieceBuf *buffer);
 void MBi_SetChildMPMaxSize(s32 packetSize);
 void CTRDGi_SendtoPxi(u32 a);
-void CTRDGi_UnlockByProcessor(u16 lockID, Unk0207c81c *info);
-void CTRDGi_LockByProcessor(u16 lockID, Unk0207c81c *info);
-void CTRDGi_RestoreAccessCycle(Unk0207c89c *a);
-void CTRDGi_ChangeLatestAccessCycle(Unk0207c89c *a);
+void CTRDGi_UnlockByProcessor(u16 lockID, CTRDGLockByProc *info);
+void CTRDGi_LockByProcessor(u16 lockID, CTRDGLockByProc *info);
+void CTRDGi_RestoreAccessCycle(CTRDGLockByProc *a);
+void CTRDGi_ChangeLatestAccessCycle(CTRDGLockByProc *a);
 
 #ifdef __cplusplus
 }

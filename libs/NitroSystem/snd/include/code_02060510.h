@@ -172,6 +172,10 @@ typedef struct NNSSndStrmPlayer {
     /* 154 */ s32 mInitVolume;
     /* 158 */ s32 mVolume;
     /* 15c */ u8 mUnk_15c[4];
+    /* 160 */ u8 mUnk_160[4];
+    /* 164 */ void (*mUnk_164)(void *a);
+    /* 168 */ u8 mUnk_168[4];
+    /* 16c */ void (*mUnk_16c)(void *a);
 } NNSSndStrmPlayer;
 
 void FreePlayer(NNSSndStrmPlayer *player);

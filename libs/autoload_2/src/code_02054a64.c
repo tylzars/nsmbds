@@ -1,4 +1,5 @@
 #include "code_02054a64.h"
+#include "code_0204f4e0.h"
 #include "code_01ffb74c.h"
 #include "autoload_3/root_list_and_random_state.h"
 #include "code_01ffb79c.h"
@@ -39,11 +40,11 @@ void SPLBehavior_ApplySpin(Unk020554c8 *a, ParticleInstance *b) {
     switch (a->mUnk_02) {
     case 0:
         d = a->mUnk_00 >> 4;
-        MTX_RotX33_((Unk01ffb74c *)&c, FX_SinCosTable_[d * 2], FX_SinCosTable_[d * 2 + 1]);
+        MTX_RotX33_(&c, FX_SinCosTable_[d * 2], FX_SinCosTable_[d * 2 + 1]);
         break;
     case 1:
         d = a->mUnk_00 >> 4;
-        MTX_RotY33_((Unk01ffb74c *)&c, FX_SinCosTable_[d * 2], FX_SinCosTable_[d * 2 + 1]);
+        MTX_RotY33_(&c, FX_SinCosTable_[d * 2], FX_SinCosTable_[d * 2 + 1]);
         break;
     case 2:
         d = a->mUnk_00 >> 4;
@@ -54,7 +55,7 @@ void SPLBehavior_ApplySpin(Unk020554c8 *a, ParticleInstance *b) {
 }
 
 void SPLBehavior_ApplyCollisionPlane(ParticleBehaviorCollisionPlane *plane, ParticleInstance *ptcl, void *acc,
-                                     Unk020553b0 *emtr) {
+                                     ParticleEmitter *emtr) {
     s32 e;
     s32 f;
 
@@ -92,7 +93,7 @@ void SPLBehavior_ApplyConvergence(Unk0205531c *a, ParticleInstance *b) {
     b->mOffset.z = b->mOffset.z + MUL_FIXED12_ROUNDED(a->mUnk_0c, a->mUnk_00.z - b->mOffset.z);
 }
 
-void SPLAnim_Scale(ParticleInstance *ptcl, Unk02054f6c *res, s32 lifeRate) {
+void SPLAnim_Scale(ParticleInstance *ptcl, ParticleResource *res, s32 lifeRate) {
     Unk02055298 *d;
     s32 e;
     s32 f;
@@ -112,12 +113,12 @@ void SPLAnim_Scale(ParticleInstance *ptcl, Unk02054f6c *res, s32 lifeRate) {
     }
 }
 
-void SPLAnim_Color(ParticleInstance *ptcl, Unk02054f6c *res, s32 lifeRate) {
+void SPLAnim_Color(ParticleInstance *ptcl, ParticleResource *res, s32 lifeRate) {
     s32 k = 0;
     Unk020550e4 *d;
     u16 g;
     u16 f;
-    Unk020550e4Src *e;
+    Unk0204f4e0R *e;
     s32 p;
     s32 h = 0;
     s32 l = 0;
@@ -175,7 +176,7 @@ void SPLAnim_Color(ParticleInstance *ptcl, Unk02054f6c *res, s32 lifeRate) {
     }
 }
 
-void SPLAnim_Alpha(ParticleInstance *ptcl, Unk02054f6c *res, s32 lifeRate) {
+void SPLAnim_Alpha(ParticleInstance *ptcl, ParticleResource *res, s32 lifeRate) {
     Unk0205500c *d;
     s32 e;
     s32 f;
@@ -195,7 +196,7 @@ void SPLAnim_Alpha(ParticleInstance *ptcl, Unk02054f6c *res, s32 lifeRate) {
     ptcl->mAnimAlpha = (e * (255 - ((d->mUnk_02 * (s32) ((u32) gParticleRandomState >> 24)) >> 8))) >> 8;
 }
 
-void SPLAnim_Texture(ParticleInstance *a, Unk02054f6c *b, s32 c) {
+void SPLAnim_Texture(ParticleInstance *a, ParticleResource *b, s32 c) {
     Unk02054fb4 *d;
     s32 e;
     s32 f;
@@ -210,24 +211,24 @@ void SPLAnim_Texture(ParticleInstance *a, Unk02054f6c *b, s32 c) {
     }
 }
 
-void SPLAnim_ChildScale(ParticleInstance *ptcl, Unk02054f6c *res, s32 lifeRate) {
+void SPLAnim_ChildScale(ParticleInstance *ptcl, ParticleResource *res, s32 lifeRate) {
     s32 d;
 
     d = res->mUnk_14->mUnk_04;
     ptcl->mScale = d + (d - 0x1000) * (lifeRate - 255) / 255;
 }
 
-void SPLAnim_ChildAlpha(ParticleInstance *ptcl, Unk02054f6c *res, s32 lifeRate) {
+void SPLAnim_ChildAlpha(ParticleInstance *ptcl, ParticleResource *res, s32 lifeRate) {
     ptcl->mAnimAlpha = (255 - lifeRate) * 31 / 255;
 }
 
-void SPLEmitter_ComputeOrthogonalAxes(Unk02054c94 *emtr) {
+void SPLEmitter_ComputeOrthogonalAxes(ParticleEmitter *emtr) {
     Vec3s16 b;
     Vec3s16 c;
     s32 d;
 
     b = gSplEmitterUpAxis;
-    switch ((*emtr->mUnk_20)->mUnk_00_6) {
+    switch (emtr->mUnk_20->mUnk_00->mUnk_00.mUnk_p) {
     case 2:
         c.x = 0x1000;
         c.y = 0;
@@ -263,7 +264,7 @@ void SPLEmitter_ComputeOrthogonalAxes(Unk02054c94 *emtr) {
     VEC_Fx16Normalize(&emtr->mUnk_8e, &emtr->mUnk_8e);
 }
 
-void SPLUtil_TiltCoordinates(Vec3 *ptclPos, Vec3 *pos, Unk02054c94 *emtr) {
+void SPLUtil_TiltCoordinates(Vec3 *ptclPos, Vec3 *pos, ParticleEmitter *emtr) {
     Vec3s16 d;
 
     VEC_Fx16CrossProduct(&emtr->mUnk_88, &emtr->mUnk_8e, &d);

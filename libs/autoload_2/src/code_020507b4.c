@@ -32,7 +32,7 @@ static inline void func_02050aa4_inline2(u32 a, Unk02050aa4A b) {
     reg_G3_TEXPLTT_BASE = a >> (4 - (b == 2));
 }
 
-void SPLDraw_Polygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
+void SPLDraw_Polygon(SPLManager *mgr, ParticleInstance *ptcl) {
     s32 i;
     MtxFx43 m0;
     MtxFx43 m1;
@@ -44,53 +44,53 @@ void SPLDraw_Polygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
     s32 c;
     s32 d;
 
-    s = ptcl->mUnk_2e_a * (ptcl->mUnk_2e_b + 1);
+    s = ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1);
     t = mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_34;
-    WriteG3PolygonAttr(mgr->mUnk_3c, 0, 3, ptcl->mUnk_2e_c, s >> 5, 0);
+    WriteG3PolygonAttr(mgr->mUnk_3c, 0, 3, ptcl->mPolygonId, s >> 5, 0);
     reg_G3_POLYGON_ATTR;
     if ((s >> 5) == 0) {
         return;
     }
-    i = (ptcl->mUnk_20 >> 4) * 2;
-    m1.mRows[0].x = ptcl->mUnk_22;
+    i = (ptcl->mAngle >> 4) * 2;
+    m1.mRows[0].x = ptcl->mAngleSpeed;
     gSplRotateFunctions[mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_g](FX_SinCosTable_[i], FX_SinCosTable_[i + 1], &m1);
-    x = ((s64) ptcl->mUnk_30 * t + 0x800) >> 12;
-    y = ptcl->mUnk_30;
+    x = ((s64) ptcl->mSize * t + 0x800) >> 12;
+    y = ptcl->mSize;
     switch (mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_4c.mUnk_0f) {
         case 0:
-            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
-            y = ((s64) y * ptcl->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mScale + 0x800) >> 12;
+            y = ((s64) y * ptcl->mScale + 0x800) >> 12;
             break;
         case 1:
-            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mScale + 0x800) >> 12;
             break;
         case 2:
-            y = ((s64) y * ptcl->mUnk_34 + 0x800) >> 12;
+            y = ((s64) y * ptcl->mScale + 0x800) >> 12;
             break;
         case 3:
-            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mScale + 0x800) >> 12;
             y = 0x7fff - x;
             break;
     }
     MTX_Scale43_(&m2, x, y, y);
     MTX_Concat43(&m2, &m1, &m0);
     if (mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_b23 == 0) {
-        m0.mRows[3].x = ptcl->mUnk_08.x + ptcl->mUnk_38.x;
-        m0.mRows[3].y = ptcl->mUnk_08.y + ptcl->mUnk_38.y;
-        m0.mRows[3].z = ptcl->mUnk_08.z + ptcl->mUnk_38.z;
+        m0.mRows[3].x = ptcl->mOffset.x + ptcl->mEmitterPosition.x;
+        m0.mRows[3].y = ptcl->mOffset.y + ptcl->mEmitterPosition.y;
+        m0.mRows[3].z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
         G3_LoadMtx43(mgr->mUnk_44);
         G3_MultMtx43(&m0);
     } else {
-        m0.mRows[3].x = ptcl->mUnk_08.x + ptcl->mUnk_38.x - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x;
-        m0.mRows[3].y = ptcl->mUnk_08.y + ptcl->mUnk_38.y - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y;
-        m0.mRows[3].z = ptcl->mUnk_08.z + ptcl->mUnk_38.z - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z;
+        m0.mRows[3].x = ptcl->mOffset.x + ptcl->mEmitterPosition.x - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x;
+        m0.mRows[3].y = ptcl->mOffset.y + ptcl->mEmitterPosition.y - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y;
+        m0.mRows[3].z = ptcl->mOffset.z + ptcl->mEmitterPosition.z - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z;
         reg_G3_MTX_IDENTITY = 0;
         WriteG3MtxTrans(mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x, mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y,
                         mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z);
         G3_MultMtx43(mgr->mUnk_44);
         G3_MultMtx43(&m0);
     }
-    c = ptcl->mUnk_36;
+    c = ptcl->mColor;
     d = mgr->mUnk_40->mUnk_76;
     reg_G3_COLOR = (u16) (((c & 0x1f) * (d & 0x1f) >> 5) | (((c & 0x3e0) * (d & 0x3e0) >> 15) << 5) |
                           (((c & 0x7c00) * (d & 0x7c00) >> 25) << 10));
@@ -99,7 +99,7 @@ void SPLDraw_Polygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
                                                                     mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_56);
 }
 
-void SPLDraw_Child_Polygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
+void SPLDraw_Child_Polygon(SPLManager *mgr, ParticleInstance *ptcl) {
     MtxFx43 m0;
     MtxFx43 m1;
     MtxFx43 m2;
@@ -111,60 +111,60 @@ void SPLDraw_Child_Polygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
     s32 d;
     s32 i;
 
-    s = ptcl->mUnk_2e_a * (ptcl->mUnk_2e_b + 1);
+    s = ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1);
     t = mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_34;
-    WriteG3PolygonAttr(mgr->mUnk_3c, 0, 3, ptcl->mUnk_2e_c, s >> 5, 0);
+    WriteG3PolygonAttr(mgr->mUnk_3c, 0, 3, ptcl->mPolygonId, s >> 5, 0);
     reg_G3_POLYGON_ATTR;
     if ((s >> 5) == 0) {
         return;
     }
-    i = (ptcl->mUnk_20 >> 4) * 2;
-    m1.mRows[0].x = ptcl->mUnk_22;
+    i = (ptcl->mAngle >> 4) * 2;
+    m1.mRows[0].x = ptcl->mAngleSpeed;
     gSplRotateFunctions[mgr->mUnk_40->mUnk_20->mUnk_14->mUnk_0c](FX_SinCosTable_[i], FX_SinCosTable_[i + 1], &m1);
-    x = ((s64) ptcl->mUnk_30 * t + 0x800) >> 12;
-    y = ptcl->mUnk_30;
+    x = ((s64) ptcl->mSize * t + 0x800) >> 12;
+    y = ptcl->mSize;
     switch (mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_4c.mUnk_0f) {
         case 0:
-            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
-            y = ((s64) y * ptcl->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mScale + 0x800) >> 12;
+            y = ((s64) y * ptcl->mScale + 0x800) >> 12;
             break;
         case 1:
-            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mScale + 0x800) >> 12;
             break;
         case 2:
-            y = ((s64) y * ptcl->mUnk_34 + 0x800) >> 12;
+            y = ((s64) y * ptcl->mScale + 0x800) >> 12;
             break;
         case 3:
-            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mScale + 0x800) >> 12;
             y = 0x7fff - x;
             break;
     }
     MTX_Scale43_(&m2, x, y, y);
     MTX_Concat43(&m1, &m2, &m0);
     if (mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_b23 == 0) {
-        m0.mRows[3].x = ptcl->mUnk_08.x + ptcl->mUnk_38.x;
-        m0.mRows[3].y = ptcl->mUnk_08.y + ptcl->mUnk_38.y;
-        m0.mRows[3].z = ptcl->mUnk_08.z + ptcl->mUnk_38.z;
+        m0.mRows[3].x = ptcl->mOffset.x + ptcl->mEmitterPosition.x;
+        m0.mRows[3].y = ptcl->mOffset.y + ptcl->mEmitterPosition.y;
+        m0.mRows[3].z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
         G3_LoadMtx43(mgr->mUnk_44);
         G3_MultMtx43(&m0);
     } else {
-        m0.mRows[3].x = ptcl->mUnk_08.x + ptcl->mUnk_38.x - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x;
-        m0.mRows[3].y = ptcl->mUnk_08.y + ptcl->mUnk_38.y - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y;
-        m0.mRows[3].z = ptcl->mUnk_08.z + ptcl->mUnk_38.z - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z;
+        m0.mRows[3].x = ptcl->mOffset.x + ptcl->mEmitterPosition.x - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x;
+        m0.mRows[3].y = ptcl->mOffset.y + ptcl->mEmitterPosition.y - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y;
+        m0.mRows[3].z = ptcl->mOffset.z + ptcl->mEmitterPosition.z - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z;
         reg_G3_MTX_IDENTITY = 0;
         WriteG3MtxTrans(mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x, mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y,
                         mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z);
         G3_MultMtx43(mgr->mUnk_44);
         G3_MultMtx43(&m0);
     }
-    c = ptcl->mUnk_36;
+    c = ptcl->mColor;
     d = mgr->mUnk_40->mUnk_76;
     reg_G3_COLOR = (u16) (((c & 0x1f) * (d & 0x1f) >> 5) | (((c & 0x3e0) * (d & 0x3e0) >> 15) << 5) |
                           (((c & 0x7c00) * (d & 0x7c00) >> 25) << 10));
     gSplPlaneDrawFunctions[mgr->mUnk_40->mUnk_20->mUnk_14->mUnk_0d](mgr->mUnk_40->mUnk_80, mgr->mUnk_40->mUnk_82, 0, 0);
 }
 
-void SPLDraw_DirectionalPolygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
+void SPLDraw_DirectionalPolygon(SPLManager *mgr, ParticleInstance *ptcl) {
     s32 i;
     MtxFx43 m0;
     MtxFx43 m1;
@@ -181,20 +181,20 @@ void SPLDraw_DirectionalPolygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
     Vec3 v3;
     MtxFx43 m3;
 
-    s = ptcl->mUnk_2e_a * (ptcl->mUnk_2e_b + 1);
+    s = ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1);
     t = mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_34;
-    WriteG3PolygonAttr(mgr->mUnk_3c, 0, 3, ptcl->mUnk_2e_c, s >> 5, 0);
+    WriteG3PolygonAttr(mgr->mUnk_3c, 0, 3, ptcl->mPolygonId, s >> 5, 0);
     reg_G3_POLYGON_ATTR;
     if ((s >> 5) == 0) {
         return;
     }
-    i = (ptcl->mUnk_20 >> 4) * 2;
+    i = (ptcl->mAngle >> 4) * 2;
     gSplRotateFunctions[mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_g](FX_SinCosTable_[i], FX_SinCosTable_[i + 1], &m1);
     MTX_Identity43_(&m3);
     if (mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_4c.mUnk_0c == 0) {
-        VEC_Normalize(&ptcl->mUnk_14, &v0);
+        VEC_Normalize(&ptcl->mVelocity, &v0);
     } else {
-        VEC_Normalize(&ptcl->mUnk_08, &v0);
+        VEC_Normalize(&ptcl->mOffset, &v0);
         v0.x = -v0.x;
         v0.y = -v0.y;
         v0.z = -v0.z;
@@ -220,43 +220,43 @@ void SPLDraw_DirectionalPolygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
     m3.mRows[2].y = v2.y;
     m3.mRows[2].z = v2.z;
     MTX_Concat43(&m1, &m3, &m1);
-    x = ((s64) ptcl->mUnk_30 * t + 0x800) >> 12;
-    y = ptcl->mUnk_30;
+    x = ((s64) ptcl->mSize * t + 0x800) >> 12;
+    y = ptcl->mSize;
     switch (mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_4c.mUnk_0f) {
         case 0:
-            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
-            y = ((s64) y * ptcl->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mScale + 0x800) >> 12;
+            y = ((s64) y * ptcl->mScale + 0x800) >> 12;
             break;
         case 1:
-            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mScale + 0x800) >> 12;
             break;
         case 2:
-            y = ((s64) y * ptcl->mUnk_34 + 0x800) >> 12;
+            y = ((s64) y * ptcl->mScale + 0x800) >> 12;
             break;
         case 3:
-            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mScale + 0x800) >> 12;
             y = 0x7fff - x;
             break;
     }
     MTX_Scale43_(&m2, x, y, y);
     MTX_Concat43(&m2, &m1, &m0);
     if (mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_b23 == 0) {
-        m0.mRows[3].x = ptcl->mUnk_08.x + ptcl->mUnk_38.x;
-        m0.mRows[3].y = ptcl->mUnk_08.y + ptcl->mUnk_38.y;
-        m0.mRows[3].z = ptcl->mUnk_08.z + ptcl->mUnk_38.z;
+        m0.mRows[3].x = ptcl->mOffset.x + ptcl->mEmitterPosition.x;
+        m0.mRows[3].y = ptcl->mOffset.y + ptcl->mEmitterPosition.y;
+        m0.mRows[3].z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
         G3_LoadMtx43(mgr->mUnk_44);
         G3_MultMtx43(&m0);
     } else {
-        m0.mRows[3].x = ptcl->mUnk_08.x + ptcl->mUnk_38.x - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x;
-        m0.mRows[3].y = ptcl->mUnk_08.y + ptcl->mUnk_38.y - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y;
-        m0.mRows[3].z = ptcl->mUnk_08.z + ptcl->mUnk_38.z - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z;
+        m0.mRows[3].x = ptcl->mOffset.x + ptcl->mEmitterPosition.x - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x;
+        m0.mRows[3].y = ptcl->mOffset.y + ptcl->mEmitterPosition.y - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y;
+        m0.mRows[3].z = ptcl->mOffset.z + ptcl->mEmitterPosition.z - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z;
         reg_G3_MTX_IDENTITY = 0;
         WriteG3MtxTrans(mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x, mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y,
                         mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z);
         G3_MultMtx43(mgr->mUnk_44);
         G3_MultMtx43(&m0);
     }
-    c = ptcl->mUnk_36;
+    c = ptcl->mColor;
     d = mgr->mUnk_40->mUnk_76;
     reg_G3_COLOR = (u16) (((c & 0x1f) * (d & 0x1f) >> 5) | (((c & 0x3e0) * (d & 0x3e0) >> 15) << 5) |
                           (((c & 0x7c00) * (d & 0x7c00) >> 25) << 10));
@@ -265,7 +265,7 @@ void SPLDraw_DirectionalPolygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
                                                                     mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_56);
 }
 
-void SPLDraw_Child_DirectionalPolygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
+void SPLDraw_Child_DirectionalPolygon(SPLManager *mgr, ParticleInstance *ptcl) {
     s32 i;
     MtxFx43 m0;
     MtxFx43 m1;
@@ -282,20 +282,20 @@ void SPLDraw_Child_DirectionalPolygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
     Vec3 v3;
     MtxFx43 m3;
 
-    s = ptcl->mUnk_2e_a * (ptcl->mUnk_2e_b + 1);
+    s = ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1);
     t = mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_34;
-    WriteG3PolygonAttr(mgr->mUnk_3c, 0, 3, ptcl->mUnk_2e_c, s >> 5, 0);
+    WriteG3PolygonAttr(mgr->mUnk_3c, 0, 3, ptcl->mPolygonId, s >> 5, 0);
     reg_G3_POLYGON_ATTR;
     if ((s >> 5) == 0) {
         return;
     }
-    i = (ptcl->mUnk_20 >> 4) * 2;
+    i = (ptcl->mAngle >> 4) * 2;
     gSplRotateFunctions[mgr->mUnk_40->mUnk_20->mUnk_14->mUnk_0c](FX_SinCosTable_[i], FX_SinCosTable_[i + 1], &m1);
     MTX_Identity43_(&m3);
     if (mgr->mUnk_40->mUnk_20->mUnk_14->mUnk_10_e == 0) {
-        VEC_Normalize(&ptcl->mUnk_14, &v0);
+        VEC_Normalize(&ptcl->mVelocity, &v0);
     } else {
-        VEC_Normalize(&ptcl->mUnk_08, &v0);
+        VEC_Normalize(&ptcl->mOffset, &v0);
         v0.x = -v0.x;
         v0.y = -v0.y;
         v0.z = -v0.z;
@@ -321,43 +321,43 @@ void SPLDraw_Child_DirectionalPolygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
     m3.mRows[2].y = v2.y;
     m3.mRows[2].z = v2.z;
     MTX_Concat43(&m1, &m3, &m1);
-    x = ((s64) ptcl->mUnk_30 * t + 0x800) >> 12;
-    y = ptcl->mUnk_30;
+    x = ((s64) ptcl->mSize * t + 0x800) >> 12;
+    y = ptcl->mSize;
     switch (mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_4c.mUnk_0f) {
         case 0:
-            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
-            y = ((s64) y * ptcl->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mScale + 0x800) >> 12;
+            y = ((s64) y * ptcl->mScale + 0x800) >> 12;
             break;
         case 1:
-            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mScale + 0x800) >> 12;
             break;
         case 2:
-            y = ((s64) y * ptcl->mUnk_34 + 0x800) >> 12;
+            y = ((s64) y * ptcl->mScale + 0x800) >> 12;
             break;
         case 3:
-            x = ((s64) x * ptcl->mUnk_34 + 0x800) >> 12;
+            x = ((s64) x * ptcl->mScale + 0x800) >> 12;
             y = 0x7fff - x;
             break;
     }
     MTX_Scale43_(&m2, x, y, y);
     MTX_Concat43(&m1, &m2, &m0);
     if (mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_b23 == 0) {
-        m0.mRows[3].x = ptcl->mUnk_08.x + ptcl->mUnk_38.x;
-        m0.mRows[3].y = ptcl->mUnk_08.y + ptcl->mUnk_38.y;
-        m0.mRows[3].z = ptcl->mUnk_08.z + ptcl->mUnk_38.z;
+        m0.mRows[3].x = ptcl->mOffset.x + ptcl->mEmitterPosition.x;
+        m0.mRows[3].y = ptcl->mOffset.y + ptcl->mEmitterPosition.y;
+        m0.mRows[3].z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
         G3_LoadMtx43(mgr->mUnk_44);
         G3_MultMtx43(&m0);
     } else {
-        m0.mRows[3].x = ptcl->mUnk_08.x + ptcl->mUnk_38.x - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x;
-        m0.mRows[3].y = ptcl->mUnk_08.y + ptcl->mUnk_38.y - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y;
-        m0.mRows[3].z = ptcl->mUnk_08.z + ptcl->mUnk_38.z - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z;
+        m0.mRows[3].x = ptcl->mOffset.x + ptcl->mEmitterPosition.x - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x;
+        m0.mRows[3].y = ptcl->mOffset.y + ptcl->mEmitterPosition.y - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y;
+        m0.mRows[3].z = ptcl->mOffset.z + ptcl->mEmitterPosition.z - mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z;
         reg_G3_MTX_IDENTITY = 0;
         WriteG3MtxTrans(mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.x, mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.y,
                         mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_04.z);
         G3_MultMtx43(mgr->mUnk_44);
         G3_MultMtx43(&m0);
     }
-    c = ptcl->mUnk_36;
+    c = ptcl->mColor;
     d = mgr->mUnk_40->mUnk_76;
     reg_G3_COLOR = (u16) (((c & 0x1f) * (d & 0x1f) >> 5) | (((c & 0x3e0) * (d & 0x3e0) >> 15) << 5) |
                           (((c & 0x7c00) * (d & 0x7c00) >> 25) << 10));
@@ -378,7 +378,7 @@ void SPLUtil_SetTexture(ParticleTexture *tex) {
 
 void SPLUtil_SetTextureNop(void) {}
 
-void SPLEmitter_Init(ParticleEmitter *emtr, Unk0204f4e0F *res, Vec3 *pos) {
+void SPLEmitter_Init(ParticleEmitter *emtr, ParticleResource *res, Vec3 *pos) {
     Unk0204f4e0R *r;
     u16 d;
     u32 e;
@@ -400,10 +400,10 @@ void SPLEmitter_Init(ParticleEmitter *emtr, Unk0204f4e0F *res, Vec3 *pos) {
     r = emtr->mUnk_20->mUnk_00;
     d = *((volatile u16 *) (&r->mUnk_20));
     g = r->mUnk_22;
-    emtr->mUnk_50 = d;
+    emtr->mUnk_50.x = d;
     d = g;
-    emtr->mUnk_52 = d;
-    emtr->mUnk_54 = r->mUnk_24;
+    emtr->mUnk_50.y = d;
+    emtr->mUnk_50.z = r->mUnk_24;
     emtr->mUnk_56 = emtr->mUnk_20->mUnk_00->mUnk_3c;
     emtr->mUnk_58 = emtr->mUnk_20->mUnk_00->mUnk_10;
     emtr->mUnk_5c = emtr->mUnk_20->mUnk_00->mUnk_14;

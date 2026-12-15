@@ -3786,7 +3786,7 @@ s32 KoopaNew::GetMaxBoundEdgePosX() {
 }
 
 void KoopaNew::GetEmitterParticlePositions(Vector *positions, u32 handle, u32 maxCount) {
-    Unk0204f4e0P *node;
+    ParticleInstance *node;
     u32 count;
     ParticleEmitter *record = GetEmitterByHandleUnchecked(handle);
     if (record == NULL) {
@@ -3798,17 +3798,17 @@ void KoopaNew::GetEmitterParticlePositions(Vector *positions, u32 handle, u32 ma
         return;
     }
     do {
-        s32 firstHorizontal = node->mUnk_08.x;
-        s32 secondHorizontal = node->mUnk_38.x;
-        s32 firstVertical = node->mUnk_08.y;
-        s32 secondVertical = node->mUnk_38.y;
-        s32 firstDepth = node->mUnk_08.z;
-        s32 secondDepth = node->mUnk_38.z;
+        s32 firstHorizontal = node->mOffset.x;
+        s32 secondHorizontal = node->mEmitterPosition.x;
+        s32 firstVertical = node->mOffset.y;
+        s32 secondVertical = node->mEmitterPosition.y;
+        s32 firstDepth = node->mOffset.z;
+        s32 secondDepth = node->mEmitterPosition.z;
         positions->x = firstHorizontal + secondHorizontal;
         positions->y = firstVertical + secondVertical;
         positions->z = firstDepth + secondDepth;
         count++;
-        node = node->mUnk_00;
+        node = node->mNext;
         positions++;
         if (count >= maxCount) {
             return;

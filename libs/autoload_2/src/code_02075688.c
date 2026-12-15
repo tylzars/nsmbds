@@ -1,5 +1,6 @@
 #include "autoload_3/wireless_buffer_state.h"
 #include "code_02075688.h"
+#include "code_02070734.h"
 #include "code_0206a300.h"
 #include "code_0206a778.h"
 #include "code_0206a284.h"
@@ -225,7 +226,7 @@ u32 MB_GetSegmentLength(FSFile *file) {
     return r;
 }
 
-s32 MB_ReadSegment(FSFile *a, Unk02076170B *b, u32 c) {
+s32 MB_ReadSegment(FSFile *a, SegmentBuffer *b, u32 c) {
     s32 ok;
     s32 opened;
     u32 rem;
@@ -239,7 +240,7 @@ s32 MB_ReadSegment(FSFile *a, Unk02076170B *b, u32 c) {
     MBiSegmentHeaderInfo r;
     Unk02076718L *l;
     s8 *nm;
-    Unk02076170B *rom;
+    SegmentBuffer *rom;
 
     ok = 0;
     if (c >= 356) {
@@ -260,7 +261,7 @@ s32 MB_ReadSegment(FSFile *a, Unk02076170B *b, u32 c) {
                 base = 0x1000000;
             }
         } else {
-            rom = (Unk02076170B *) 0x027ffe00;
+            rom = (SegmentBuffer *) 0x027ffe00;
             base = rom->mUnk_080;
             if (base == 0) {
                 base = 0x1000000;
@@ -384,7 +385,7 @@ void MBi_ReadSegmentHeader(MBiSegmentHeaderInfo *segmentHeader, u32 offsetStart,
     }
 }
 
-s32 MB_RegisterFile(u8 *rangeTable, Unk02076170B *source) {
+s32 MB_RegisterFile(u8 *rangeTable, SegmentBuffer *source) {
     Unk02074b6cE *e;
     u8 idx;
     u32 intr;
@@ -445,10 +446,10 @@ s32 MB_RegisterFile(u8 *rangeTable, Unk02076170B *source) {
     return 1;
 }
 
-void MBi_MakeDownloadFileInfo(Unk02074b6cE *record, Unk02076170B *source) {
+void MBi_MakeDownloadFileInfo(Unk02074b6cE *record, SegmentBuffer *source) {
     u32 *t;
     u32 limit;
-    Unk02076170S *s;
+    MbSegmentInfo *s;
     s32 i;
     u8 *src;
 
@@ -466,7 +467,7 @@ void MBi_MakeDownloadFileInfo(Unk02074b6cE *record, Unk02076170B *source) {
     MI_CpuCopy8(src, record->mUnk_03c, 136);
 }
 
-void MBi_SetSegmentInfo(Unk02076170B *source, u32 *kindWord, Unk02076170S *range, u32 *nextAddress) {
+void MBi_SetSegmentInfo(SegmentBuffer *source, u32 *kindWord, MbSegmentInfo *range, u32 *nextAddress) {
     u32 *q;
     s32 f1;
     s32 f2;
@@ -541,7 +542,7 @@ s32 MBi_MakeBlockInfoTable(Unk02074b6cA *a, Unk02074b6cE *b) {
     u8 j;
     u32 sum;
     u8 i;
-    Unk02076170S *s;
+    MbSegmentInfo *s;
     u16 v;
     h = a->mUnk_0c;
     sum = 0;
@@ -578,7 +579,7 @@ s32 MBi_get_blockinfo(Unk02074b6cO *a, Unk02074b6cA *b, u32 c, Unk02074b6cE *d) 
     s8 i;
     u32 off;
     u32 t;
-    Unk02076170S *s;
+    MbSegmentInfo *s;
 
     if (c >= b->mUnk_12) {
         return 0;
@@ -758,7 +759,7 @@ s32 MBi_CommChangeParentStateCallbackOnly(s32 a, s32 b, s32 c) {
     }
 }
 
-void MBi_CommParentCallback(s32 eventCode, Unk02075688M *eventData) {
+void MBi_CommParentCallback(s32 eventCode, WirelessMessage *eventData) {
     s32 i;
     u8 k;
     s32 id;
@@ -771,18 +772,18 @@ void MBi_CommParentCallback(s32 eventCode, Unk02075688M *eventData) {
             MBi_CommChangeParentState(0, 1, (s32) eventData);
             break;
         case 0:
-            if (eventData->mUnk_10 != 0 && eventData->mUnk_10 < 16) {
-                MBi_CommChangeParentState(eventData->mUnk_10, 2, (s32) eventData);
+            if (eventData->mLength != 0 && eventData->mLength < 16) {
+                MBi_CommChangeParentState(eventData->mLength, 2, (s32) eventData);
             }
             break;
         case 1:
-            if (eventData->mUnk_10 != 0 && eventData->mUnk_10 < 16) {
-                mbc->mUnk_148a[eventData->mUnk_10 - 1] = 0;
-                MI_CpuFill8(&mbc->mUnk_14a8[eventData->mUnk_10 - 1], 0, 4);
-                MI_CpuFill8(&mbc->mUnk_1340[eventData->mUnk_10 - 1], 0, 22);
-                MBi_ClearParentPieceBuffer(eventData->mUnk_10);
-                mbc->mUnk_1754[eventData->mUnk_10 - 1] = 0;
-                id = eventData->mUnk_10;
+            if (eventData->mLength != 0 && eventData->mLength < 16) {
+                mbc->mUnk_148a[eventData->mLength - 1] = 0;
+                MI_CpuFill8(&mbc->mUnk_14a8[eventData->mLength - 1], 0, 4);
+                MI_CpuFill8(&mbc->mUnk_1340[eventData->mLength - 1], 0, 22);
+                MBi_ClearParentPieceBuffer(eventData->mLength);
+                mbc->mUnk_1754[eventData->mLength - 1] = 0;
+                id = eventData->mLength;
                 id1 = id - 1;
                 slot = mbc->mUnk_1526[id1];
                 if (slot != -1) {
@@ -792,15 +793,15 @@ void MBi_CommParentCallback(s32 eventCode, Unk02075688M *eventData) {
                     mbc->mUnk_1526[id1] = -1;
                     UNK_ENTRY(k).mUnk_5c4 &= ~(1 << id);
                 }
-                if (mbc->mUnk_1536 & (1 << eventData->mUnk_10)) {
+                if (mbc->mUnk_1536 & (1 << eventData->mLength)) {
                     mbc->mUnk_1535--;
-                    mbc->mUnk_1536 &= ~(1 << eventData->mUnk_10);
+                    mbc->mUnk_1536 &= ~(1 << eventData->mLength);
                 }
-                if (mbc->mUnk_14e8[eventData->mUnk_10 - 1] == 8) {
-                    MBi_CommChangeParentState(eventData->mUnk_10, 9, 0);
+                if (mbc->mUnk_14e8[eventData->mLength - 1] == 8) {
+                    MBi_CommChangeParentState(eventData->mLength, 9, 0);
                 }
-                MBi_CommChangeParentState(eventData->mUnk_10, 3, (s32) eventData);
-                mbc->mUnk_14e8[eventData->mUnk_10 - 1] = 0;
+                MBi_CommChangeParentState(eventData->mLength, 3, (s32) eventData);
+                mbc->mUnk_14e8[eventData->mLength - 1] = 0;
             }
             break;
         case 3:
@@ -823,7 +824,7 @@ void MBi_CommParentCallback(s32 eventCode, Unk02075688M *eventData) {
         case 17:
             break;
         case 255:
-            switch (eventData->mUnk_02) {
+            switch (eventData->mResultCode) {
                 case 1:
                 case 4:
                 case 5:
@@ -848,7 +849,7 @@ void MBi_CommParentCallback(s32 eventCode, Unk02075688M *eventData) {
             }
             break;
         case 256:
-            switch (eventData->mUnk_00) {
+            switch (eventData->mCommand) {
                 case 0:
                 case 7:
                 case 8:

@@ -62,7 +62,7 @@ void MBi_ChildCallback(WirelessMessage *result) {
             gScanParams.mUnk_0d = 0xff;
             b->mUnk_5e4 = 1;
             b->mUnk_5e8 = 1;
-            MBi_CheckWmErrcode(10, WM_StartScan((void (*)(void *))MBi_ChildCallback, (Unk0207077c *)&gScanParams));
+            MBi_CheckWmErrcode(10, WM_StartScan((void (*)(void *))MBi_ChildCallback, &gScanParams));
             return;
         case 10:
             if (result->mResultCode != 0) {
@@ -110,7 +110,7 @@ void MBi_ChildCallback(WirelessMessage *result) {
                         }
                     }
                     MBi_CheckWmErrcode(
-                        10, WM_StartScan((void (*)(void *))MBi_ChildCallback, (Unk0207077c *)&gScanParams));
+                        10, WM_StartScan((void (*)(void *))MBi_ChildCallback, &gScanParams));
                     return;
                 case 4:
                     b->mUnk_51c(5, result);
@@ -123,7 +123,7 @@ void MBi_ChildCallback(WirelessMessage *result) {
                         }
                     }
                     MBi_CheckWmErrcode(
-                        10, WM_StartScan((void (*)(void *))MBi_ChildCallback, (Unk0207077c *)&gScanParams));
+                        10, WM_StartScan((void (*)(void *))MBi_ChildCallback, &gScanParams));
                     return;
                 default:
                     b->mUnk_51c(0x100, result);

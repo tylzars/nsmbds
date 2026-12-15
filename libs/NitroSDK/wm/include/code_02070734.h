@@ -150,7 +150,9 @@ struct WirelessMessage {
                 u16 mBusyRatio;
                 u16 mOwnAid;
                 u16 mAidBitmap;
+                u16 mUnk_0a;
             };
+            u16 mUnk_0c;
         };
         struct {
             u8 mUnk_08_b[2];
@@ -159,12 +161,26 @@ struct WirelessMessage {
     };
     /* 10 */ u16 mLength;
     /* 12 */ u16 mAid;
-    /* 14 */ u8 mPeerBytes[6];
+    union {
+        /* 14 */ u8 mPeerBytes[6];
+        struct {
+            /* 14 */ u8 mUnk_14[2];
+            /* 16 */ u16 mUnk_16;
+            /* 18 */ u16 mUnk_18;
+        };
+    };
     /* 1a */ u16 mSeqNo;
     /* 1c */ void *mArg;
     /* 20 */ u16 mOwnIndex;
     /* 22 */ u8 mUnk_22[2];
-    /* 24 */ u8 mSsid[0x12];
+    union {
+        /* 24 */ u8 mSsid[0x12];
+        struct {
+            /* 24 */ u8 mUnk_24[8];
+            /* 2c */ u16 mUnk_2c;
+            /* 2e */ u16 mUnk_2e;
+        };
+    };
     /* 36 */ u16 mGameInfoLength;
     /* 38 */ WMGameInfo mGameInfo;
 };

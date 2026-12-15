@@ -16,8 +16,8 @@ extern u32 (*gAllocTextureVramKeyFunc)(s32 a, s32 b, s32 c);
 void SPLManager_DrawParticles(SPLManager *mgr) {
     ParticleEmitter *n;
     Unk0204f4e0R *r;
-    Unk0204f4e0P *p;
-    void (*f)(SPLManager *, Unk0204f4e0P *);
+    ParticleInstance *p;
+    void (*f)(SPLManager *, ParticleInstance *);
     void (*g)(ParticleTexture *);
 
     n = mgr->mUnk_40;
@@ -26,7 +26,7 @@ void SPLManager_DrawParticles(SPLManager *mgr) {
     SPLUtil_SetTexture(&mgr->mUnk_2c[r->mUnk_4b]);
     switch (r->mUnk_00.mUnk_t) {
     case 0:
-        f = (void (*)(SPLManager *, Unk0204f4e0P *)) SPLDraw_Billboard;
+        f = SPLDraw_Billboard;
         break;
     case 1:
         f = SPLDraw_DirectionalBillboard;
@@ -51,17 +51,17 @@ void SPLManager_DrawParticles(SPLManager *mgr) {
         return;
     }
     do {
-        g(&mgr->mUnk_2c[p->mUnk_2c]);
+        g(&mgr->mUnk_2c[p->mTextureIndex]);
         f(mgr, p);
-        p = p->mUnk_00;
+        p = p->mNext;
     } while (p != 0);
 }
 
 void SPLManager_DrawChildParticles(SPLManager *mgr) {
     ParticleEmitter *n;
-    Unk0204f4e0F *e;
-    Unk0204f4e0P *p;
-    void (*f)(SPLManager *, Unk0204f4e0P *);
+    ParticleResource *e;
+    ParticleInstance *p;
+    void (*f)(SPLManager *, ParticleInstance *);
 
     n = mgr->mUnk_40;
     f = 0;
@@ -72,7 +72,7 @@ void SPLManager_DrawChildParticles(SPLManager *mgr) {
     SPLUtil_SetTexture(&mgr->mUnk_2c[e->mUnk_14->mUnk_0f]);
     switch (e->mUnk_14->mUnk_0b) {
     case 0:
-        f = (void (*)(SPLManager *, Unk0204f4e0P *)) SPLDraw_Child_Billboard;
+        f = SPLDraw_Child_Billboard;
         break;
     case 1:
         f = SPLDraw_Child_DirectionalBillboard;
@@ -93,7 +93,7 @@ void SPLManager_DrawChildParticles(SPLManager *mgr) {
     }
     do {
         f(mgr, p);
-        p = p->mUnk_00;
+        p = p->mNext;
     } while (p != 0);
 }
 
@@ -114,8 +114,8 @@ void SPLManager_DoDraw(SPLManager *mgr) {
     }
 }
 
-void func_0204fd18(SPLManager *a, ParticleEmitter *b, Unk0204f4e0L *c) {
-    SPLEmitter_EmitParticles((Unk020539c4 *) b, (ParticleList *) c, a->mUnk_44);
+void func_0204fd18(SPLManager *a, ParticleEmitter *b, ParticleList *c) {
+    SPLEmitter_EmitParticles((Unk020539c4 *) b, c, a->mUnk_44);
 }
 
 s32 SPLUtil_AllocTextureVRAM(s32 size, s32 is4x4) {
@@ -147,10 +147,10 @@ SPLManager *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParti
     m->mUnk_00 = alloc;
     m->mUnk_04.mUnk_04 = 0;
     m->mUnk_10.mUnk_04 = 0;
-    m->mUnk_1c.mUnk_04 = 0;
+    m->mUnk_1c.mCount = 0;
     m->mUnk_04.mUnk_00 = 0;
     m->mUnk_10.mUnk_00 = 0;
-    m->mUnk_1c.mUnk_00 = 0;
+    m->mUnk_1c.mFront = 0;
     m->mUnk_3c = 0;
     m->mUnk_48 = 0;
     p = alloc(maxEmitters * 164);
@@ -162,7 +162,7 @@ SPLManager *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParti
     q = alloc(maxParticles * 68);
     MI_CpuFill8(q, 0, maxParticles * 68);
     for (j = 0; j < maxParticles; j++) {
-        SPLList_PushFront((ParticleList *)&m->mUnk_1c, q);
+        SPLList_PushFront(&m->mUnk_1c, q);
         q = q + 68;
     }
     m->mUnk_28 = 0;
@@ -175,7 +175,7 @@ SPLManager *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParti
 void SPLManager_LoadResources(SPLManager *mgr, ParticleFileHeader *data) {
     s32 i;
     u32 o;
-    Unk0204f4e0F *e;
+    ParticleResource *e;
     Unk0204f4e0H h;
     u32 *q;
     ParticleTexture *g;
@@ -346,7 +346,7 @@ void SPLManager_Update(SPLManager *mgr) {
             }
             if (n->mUnk_24_c == 0) {
                 if (n->mUnk_84_b == 0 || mgr->mUnk_48 == n->mUnk_84_b - 1) {
-                    SPLEmitter_Update((Unk0204ff64M *) mgr, (Unk0204ff64N *) n);
+                    SPLEmitter_Update(mgr, (Unk0204ff64N *) n);
                 }
             }
             if ((r->mUnk_00.mUnk_b14 != 0 && r->mUnk_40 != 0 && n->mUnk_24_e != 0 && n->mUnk_4c > r->mUnk_40)

@@ -16,19 +16,19 @@
 #include "code_02063fec.h"
 #include "main/cpu_set_and_wait_loop.h"
 
-void CTRDGi_ChangeLatestAccessCycle(Unk0207c89c *a) {
+void CTRDGi_ChangeLatestAccessCycle(CTRDGLockByProc *a) {
     a->mUnk_00 = (reg_MI_EXMEMCNT & 12) >> 2;
     a->mUnk_04 = (reg_MI_EXMEMCNT & 16) >> 4;
     reg_MI_EXMEMCNT = (reg_MI_EXMEMCNT & ~12) | 12;
     reg_MI_EXMEMCNT = reg_MI_EXMEMCNT & ~16;
 }
 
-void CTRDGi_RestoreAccessCycle(Unk0207c89c *a) {
+void CTRDGi_RestoreAccessCycle(CTRDGLockByProc *a) {
     reg_MI_EXMEMCNT = (a->mUnk_00 << 2) | (reg_MI_EXMEMCNT & ~12);
     reg_MI_EXMEMCNT = (a->mUnk_04 << 4) | (reg_MI_EXMEMCNT & ~16);
 }
 
-void CTRDGi_LockByProcessor(u16 lockID, Unk0207c81c *info) {
+void CTRDGi_LockByProcessor(u16 lockID, CTRDGLockByProc *info) {
     while (1) {
         info->mUnk_04 = OS_DisableInterrupts();
         info->mUnk_00 = OS_ReadOwnerOfLockWord(&SYSTEM_WORK_PTR->mLockCartridge) & 0x40;
@@ -43,7 +43,7 @@ void CTRDGi_LockByProcessor(u16 lockID, Unk0207c81c *info) {
     }
 }
 
-void CTRDGi_UnlockByProcessor(u16 lockID, Unk0207c81c *info) {
+void CTRDGi_UnlockByProcessor(u16 lockID, CTRDGLockByProc *info) {
     if (info->mUnk_00 == 0) {
         OS_UnLockCartridge(lockID);
     }
@@ -62,7 +62,7 @@ void MBi_SetChildMPMaxSize(s32 packetSize) {
     gPieceSizes.mBufSize = 30;
 }
 
-void MBi_SetParentPieceBuffer(Unk0207c414 *buffer) {
+void MBi_SetParentPieceBuffer(MbRequestPieceBuf *buffer) {
     req_buf = buffer;
     MI_CpuFill8(buffer, 0, sizeof(*buffer));
 }
@@ -133,7 +133,7 @@ void *MBi_SetRecvBufferFromChild(u8 *bytes, Unk0207c474 *message, s32 child) {
 }
 
 void *MBi_ReceiveRequestDataPiece(Unk0207c474 *message, s32 child) {
-    Unk0207c414 *t = req_buf;
+    MbRequestPieceBuf *t = req_buf;
     u8 c;
 
     if (t == 0) {
@@ -206,5 +206,5 @@ u8 MBi_SendRequestDataPiece(void *output, void *pieces) {
 }
 
 u8 gLastPieceIndex;
-Unk0207c414 *req_buf;
+MbRequestPieceBuf *req_buf;
 PieceSizes gPieceSizes;

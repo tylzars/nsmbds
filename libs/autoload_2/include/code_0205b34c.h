@@ -14,11 +14,6 @@ typedef struct Unk0205b34cB {
     /* 14 */ u16 mUnk_14[1];
 } Unk0205b34cB;
 
-typedef struct Unk0205b34cC {
-    /* 00 */ u8 mUnk_00[23];
-    /* 17 */ u8 mUnk_17;
-} Unk0205b34cC;
-
 typedef struct Unk0205b3e0F {
     /* 00 */ u8 mUnk_00[8];
     /* 08 */ u8 mUnk_08[6];
@@ -33,16 +28,9 @@ typedef struct Unk0205b4acB {
     /* 0e */ u16 mUnk_0e;
 } Unk0205b4acB;
 
-typedef struct Unk0205b4acC {
-    /* 00 */ u8 mUnk_00[8];
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 mUnk_0c[12];
-    /* 18 */ u8 mUnk_18;
-} Unk0205b4acC;
-
-void NNSi_G3dAnmObjInitNsBca(NNSG3dAnmObj *pAnmObj, Unk0205b34cB *pResAnm, Unk0205b34cC *pResMdl);
+void NNSi_G3dAnmObjInitNsBca(NNSG3dAnmObj *pAnmObj, Unk0205b34cB *pResAnm, NNSG3dResMdl *pResMdl);
 void NNSi_G3dAnmCalcNsBma(NNSG3dMatAnmResult *pResult, NNSG3dAnmObj *pAnmObj, u32 dataIdx);
-void NNSi_G3dAnmObjInitNsBma(NNSG3dAnmObj *pAnmObj, Unk0205b4acB *pResAnm, Unk0205b4acC *pResMdl);
+void NNSi_G3dAnmObjInitNsBma(NNSG3dAnmObj *pAnmObj, Unk0205b4acB *pResAnm, NNSG3dResMdl *pResMdl);
 
 #ifdef __cplusplus
 }

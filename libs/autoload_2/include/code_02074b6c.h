@@ -4,7 +4,7 @@
 #include "code_02077340.h"
 #include "code_0207a674.h"
 
-typedef struct Unk02076170B Unk02076170B;
+typedef struct SegmentBuffer SegmentBuffer;
 
 #ifdef __cplusplus
 extern "C" {
@@ -23,12 +23,12 @@ typedef struct MBiCacheInfo {
     /* 0c */ u32 mState;
 } MBiCacheInfo;
 
-typedef struct Unk02076170S {
+typedef struct MbSegmentInfo {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
     /* 0c */ u32 mUnk_0c : 1;
-} Unk02076170S;
+} MbSegmentInfo;
 
 typedef struct Unk02074b6cP {
     /* 00 */ u32 mUnk_00;
@@ -52,14 +52,14 @@ typedef struct Unk02074b6cA {
     /* 0c */ u16 mUnk_0c[3];
     /* 12 */ u16 mUnk_12;
     /* 14 */ u8 *mUnk_14;
-    /* 18 */ struct Unk02076170B *mUnk_18;
+    /* 18 */ struct SegmentBuffer *mUnk_18;
 } Unk02074b6cA;
 
 typedef struct Unk02074b6cE {
     /* 000 */ u32 mUnk_000;
     /* 004 */ u32 mUnk_004;
     /* 008 */ u8 mUnk_008[4];
-    /* 00c */ Unk02076170S mUnk_00c[3];
+    /* 00c */ MbSegmentInfo mUnk_00c[3];
     /* 03c */ u8 mUnk_03c[136];
     /* 0c4 */ u8 mUnk_0c4[32];
     /* 0e4 */ u8 mUnk_0e4[1203];
@@ -98,7 +98,7 @@ typedef struct Unk0209804c {
     /* 1526 */ s8 mUnk_1526[15];
     /* 1535 */ u8 mUnk_1535;
     /* 1536 */ u16 mUnk_1536;
-    /* 1538 */ Unk0207c414 mUnk_1538;
+    /* 1538 */ MbRequestPieceBuf mUnk_1538;
     /* 1754 */ u16 mUnk_1754[15];
     /* 1772 */ u8 mUnk_1772[22];
     /* 1788 */ Unk02074b6cE mUnk_1788[16];

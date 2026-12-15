@@ -20,15 +20,15 @@ struct NNSSndHeap;
 typedef struct NNSSndSeqPlayer NNSSndSeqPlayer;
 typedef struct NNSSndHandle NNSSndHandle;
 
-void ForceStopStrm_(Unk0205f7fcP *player) {
+void ForceStopStrm_(NNSSndStrmPlayer *player) {
     OS_LockMutex(&data_02093c5c);
     if (sPrepareThread != 0) {
         OS_LockMutex((OSMutex *)(sPrepareThread + 0x4c8));
     }
-    if (player->mUnk_000.mPlayFlag) {
-        NNS_SndStrmStop(&player->mUnk_000.mStream);
+    if (player->mPlayFlag) {
+        NNS_SndStrmStop(&player->mStream);
     }
-    if (player->mUnk_000.mActiveFlag) {
+    if (player->mActiveFlag) {
         player->mUnk_16c(player);
     }
     func_02060410(player);
@@ -38,8 +38,8 @@ void ForceStopStrm_(Unk0205f7fcP *player) {
     }
 }
 
-void func_02060410(Unk0205f7fcP *a) {
-    if (!a->mUnk_000.mActiveFlag) {
+void func_02060410(NNSSndStrmPlayer *a) {
+    if (!a->mActiveFlag) {
         return;
     }
     FreeChannel(a);
@@ -48,16 +48,16 @@ void func_02060410(Unk0205f7fcP *a) {
     if (sPrepareThread != 0) {
         RemoveCommandByPlayer(sPrepareThread + 0x4e0, (s32) a);
     }
-    FreePlayer(&a->mUnk_000);
+    FreePlayer(a);
 }
 
-void FreeChannel(Unk0205f7fcP *a) {
-    if (a->mUnk_000.mAllocChannelCount == 0) {
+void FreeChannel(NNSSndStrmPlayer *a) {
+    if (a->mAllocChannelCount == 0) {
         return;
     }
-    a->mUnk_000.mAllocChannelCount--;
-    if (a->mUnk_000.mAllocChannelCount == 0) {
-        NNS_SndStrmFreeChannel(&a->mUnk_000.mStream);
+    a->mAllocChannelCount--;
+    if (a->mAllocChannelCount == 0) {
+        NNS_SndStrmFreeChannel(&a->mStream);
     }
 }
 
@@ -111,7 +111,7 @@ s32 NNS_SndArcPlayerSetup(void *heap) {
 }
 
 s32 NNS_SndArcPlayerStartSeq(void *handle, s32 seqNo) {
-    Unk0205f7fcL *l;
+    NNSSndArcSeqInfo *l;
 
     l = NNS_SndArcGetSeqInfo(seqNo);
     if (l == 0) {
@@ -123,7 +123,7 @@ s32 NNS_SndArcPlayerStartSeq(void *handle, s32 seqNo) {
 s32 NNS_SndArcPlayerStartSeqArc(void *handle, u32 seqArcNo, s32 index) {
     u32 *k;
     void *r;
-    Unk0205f7fcL *l;
+    NNSSndSeqArcSeqInfo *l;
 
     k = NNS_SndArcGetSeqArcInfo(seqArcNo);
     if (k == 0) {
@@ -133,14 +133,15 @@ s32 NNS_SndArcPlayerStartSeqArc(void *handle, u32 seqArcNo, s32 index) {
     if (r == 0) {
         return 0;
     }
-    l = (void *) NNSi_SndSeqArcGetSeqInfo(r, index);
+    l = NNSi_SndSeqArcGetSeqInfo(r, index);
     if (l == 0) {
         return 0;
     }
-    return StartSeqArc(handle, l->mUnk_09, l->mUnk_04, l->mUnk_08, l, r, seqArcNo, index);
+    return StartSeqArc(handle, l->mParam.mPlayerNo, l->mParam.mBankNo, l->mParam.mPlayerPrio, l, r, seqArcNo,
+                       index);
 }
 
-s32 StartSeq(void *handle, s32 playerNo, u32 bankNo, s32 playerPrio, Unk0205f7fcL *info, s32 seqNo) {
+s32 StartSeq(void *handle, s32 playerNo, u32 bankNo, s32 playerPrio, NNSSndArcSeqInfo *info, s32 seqNo) {
     void *p;
     void *q;
     void *s;
@@ -166,7 +167,7 @@ s32 StartSeq(void *handle, s32 playerNo, u32 bankNo, s32 playerPrio, Unk0205f7fc
     return 1;
 }
 
-s32 StartSeqArc(void *handle, s32 playerNo, u32 bankNo, s32 playerPrio, Unk0205f7fcL *sound, void *seqArc, s32 seqArcNo,
+s32 StartSeqArc(void *handle, s32 playerNo, u32 bankNo, s32 playerPrio, NNSSndSeqArcSeqInfo *sound, void *seqArc, s32 seqArcNo,
                 s32 index) {
     void *p;
     void *r;
@@ -179,9 +180,9 @@ s32 StartSeqArc(void *handle, s32 playerNo, u32 bankNo, s32 playerPrio, Unk0205f
         NNSi_SndPlayerFreeSeqPlayer(p);
         return 0;
     }
-    NNSi_SndPlayerStartSeq(p, seqArc + ((Unk0205f7fcF *) seqArc)->mUnk_18, sound->mUnk_00, r);
-    NNS_SndPlayerSetInitialVolume(handle, sound->mUnk_06);
-    NNS_SndPlayerSetChannelPriority(handle, sound->mUnk_07);
+    NNSi_SndPlayerStartSeq(p, seqArc + ((Unk0205f7fcF *) seqArc)->mUnk_18, sound->mOffset, r);
+    NNS_SndPlayerSetInitialVolume(handle, sound->mParam.mVolume);
+    NNS_SndPlayerSetChannelPriority(handle, sound->mParam.mChannelPrio);
     NNS_SndPlayerSetSeqArcNo(handle, seqArcNo, index);
     return 1;
 }

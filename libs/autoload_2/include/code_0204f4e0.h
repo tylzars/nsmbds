@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "code_02055710.h"
+#include "code_01ffc9dc.h"
 
 typedef struct MtxFx43 MtxFx43;
 
@@ -61,7 +63,7 @@ typedef struct Unk0204f4e0R {
     /* 20 */ u16 mUnk_20;
     /* 22 */ u16 mUnk_22;
     /* 24 */ u16 mUnk_24;
-    /* 26 */ u8 mUnk_26[2];
+    /* 26 */ u16 mUnk_26;
     /* 28 */ s32 mUnk_28;
     /* 2c */ s32 mUnk_2c;
     /* 30 */ s32 mUnk_30;
@@ -93,7 +95,9 @@ typedef struct Unk0204f4e0A {
     /* 00 */ u16 mUnk_0c : 2;
     /* 00 */ u16 mUnk_0d : 1;
     /* 00 */ u16 mUnk_0e : 4;
-    /* 02 */ u8 mUnk_02[13];
+    /* 02 */ u8 mUnk_02[2];
+    /* 04 */ s16 mUnk_04;
+    /* 06 */ u8 mUnk_06[9];
     /* 0f */ u8 mUnk_0f;
     /* 10 */ u32 mUnk_10_a : 2;
     /* 10 */ u32 mUnk_10_b : 2;
@@ -103,7 +107,7 @@ typedef struct Unk0204f4e0A {
     /* 10 */ u32 mUnk_10_f : 25;
 } Unk0204f4e0A;
 
-typedef struct Unk0204f4e0F {
+typedef struct ParticleResource {
     /* 00 */ Unk0204f4e0R *mUnk_00;
     /* 04 */ void *mUnk_04;
     /* 08 */ void *mUnk_08;
@@ -112,7 +116,7 @@ typedef struct Unk0204f4e0F {
     /* 14 */ Unk0204f4e0A *mUnk_14;
     /* 18 */ void *mUnk_18;
     /* 1c */ u16 mUnk_1c;
-} Unk0204f4e0F;
+} ParticleResource;
 
 typedef struct ParticleTextureParam {
     /* 00 */ u32 mFormat : 4;
@@ -145,27 +149,6 @@ typedef struct ParticleTexture {
     /* 12 */ u16 mHeight;
 } ParticleTexture;
 
-typedef struct Unk0204f4e0P {
-    /* 00 */ struct Unk0204f4e0P *mUnk_00;
-    /* 04 */ u8 mUnk_04[4];
-    /* 08 */ Vec3 mUnk_08;
-    /* 14 */ Vec3 mUnk_14;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ s16 mUnk_22;
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
-    /* 28 */ u8 pad_28[4];
-    /* 2c */ u8 mUnk_2c;
-    /* 2d */ u8 mUnk_2d;
-    /* 2e */ u16 mUnk_2e_a : 5;
-    /* 2e */ u16 mUnk_2e_b : 5;
-    /* 2e */ u16 mUnk_2e_c : 6;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
-    /* 38 */ Vec3 mUnk_38;
-} Unk0204f4e0P;
-
 typedef struct ParticleFileHeader {
     /* 00 */ u8 mUnk_00[8];
     /* 08 */ u16 mResCount;
@@ -175,13 +158,13 @@ typedef struct ParticleFileHeader {
 typedef struct ParticleEmitter {
     /* 00 */ struct ParticleEmitter *mUnk_00;
     /* 04 */ struct ParticleEmitter *mUnk_04;
-    /* 08 */ Unk0204f4e0P *mUnk_08;
+    /* 08 */ ParticleInstance *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ u8 mUnk_10[4];
-    /* 14 */ Unk0204f4e0P *mUnk_14;
+    /* 14 */ ParticleInstance *mUnk_14;
     /* 18 */ s32 mUnk_18;
     /* 1c */ u8 mUnk_1c[4];
-    /* 20 */ Unk0204f4e0F *mUnk_20;
+    /* 20 */ ParticleResource *mUnk_20;
     union {
         /* 24 */ u32 mUnk_24;
         struct {
@@ -204,9 +187,7 @@ typedef struct ParticleEmitter {
     /* 48 */ s32 mUnk_48;
     /* 4c */ u16 mUnk_4c;
     /* 4e */ s16 mUnk_4e;
-    /* 50 */ s16 mUnk_50;
-    /* 52 */ s16 mUnk_52;
-    /* 54 */ s16 mUnk_54;
+    /* 50 */ Vec3s16 mUnk_50;
     /* 56 */ u16 mUnk_56;
     /* 58 */ s32 mUnk_58;
     /* 5c */ s32 mUnk_5c;
@@ -233,7 +214,8 @@ typedef struct ParticleEmitter {
             /* 84 */ u32 mUnk_84_c : 13;
         };
     };
-    /* 88 */ u8 mUnk_88[12];
+    /* 88 */ Vec3s16 mUnk_88;
+    /* 8e */ Vec3s16 mUnk_8e;
     /* 94 */ s32 mUnk_94;
     /* 98 */ s32 mUnk_98;
     /* 9c */ s32 mUnk_9c;
@@ -245,8 +227,8 @@ typedef struct SPLManager {
     /* 00 */ void *(*mUnk_00)(u32);
     /* 04 */ Unk0204f4e0L mUnk_04;
     /* 10 */ Unk0204f4e0L mUnk_10;
-    /* 1c */ Unk0204f4e0L mUnk_1c;
-    /* 28 */ Unk0204f4e0F *mUnk_28;
+    /* 1c */ ParticleList mUnk_1c;
+    /* 28 */ ParticleResource *mUnk_28;
     /* 2c */ ParticleTexture *mUnk_2c;
     /* 30 */ u16 mUnk_30;
     /* 32 */ u16 mUnk_32;
@@ -274,7 +256,7 @@ SPLManager *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParti
                               u16 maxPolyId);
 s32 SPLUtil_AllocPaletteVRAM(s32 size, s32 is4Pltt);
 s32 SPLUtil_AllocTextureVRAM(s32 size, s32 is4x4);
-void func_0204fd18(SPLManager *a, ParticleEmitter *b, Unk0204f4e0L *c);
+void func_0204fd18(SPLManager *a, ParticleEmitter *b, ParticleList *c);
 void SPLManager_DoDraw(SPLManager *mgr);
 void SPLManager_DrawChildParticles(SPLManager *mgr);
 void SPLManager_DrawParticles(SPLManager *mgr);

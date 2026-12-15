@@ -13,7 +13,7 @@
 
 #define RES (mgr->mUnk_40->mUnk_20->mUnk_00)
 
-void SPLDraw_Child_DirectionalBillboard(SPLManager *mgr, Unk0204f4e0P *ptcl) {
+void SPLDraw_Child_DirectionalBillboard(SPLManager *mgr, ParticleInstance *ptcl) {
     Vec3 u;
     Vec3 f;
     Vec3 g;
@@ -30,40 +30,40 @@ void SPLDraw_Child_DirectionalBillboard(SPLManager *mgr, Unk0204f4e0P *ptcl) {
     s32 z;
 
     m = mgr->mUnk_44;
-    j = ptcl->mUnk_2e_a * (ptcl->mUnk_2e_b + 1);
+    j = ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1);
     factor = RES->mUnk_34;
-    WriteG3PolygonAttr(mgr->mUnk_3c, 0, 3, ptcl->mUnk_2e_c, j >> 5, 0);
+    WriteG3PolygonAttr(mgr->mUnk_3c, 0, 3, ptcl->mPolygonId, j >> 5, 0);
     reg_G3_POLYGON_ATTR;
     if ((j >> 5) == 0) {
         return;
     }
-    l = ptcl->mUnk_30;
+    l = ptcl->mSize;
     i = MUL_FIXED12_ROUNDED(l, factor);
     switch (RES->mUnk_4c.mUnk_0f) {
     case 0:
-        i = MUL_FIXED12_ROUNDED(i, ptcl->mUnk_34);
-        l = MUL_FIXED12_ROUNDED(l, ptcl->mUnk_34);
+        i = MUL_FIXED12_ROUNDED(i, ptcl->mScale);
+        l = MUL_FIXED12_ROUNDED(l, ptcl->mScale);
         break;
     case 1:
-        i = MUL_FIXED12_ROUNDED(i, ptcl->mUnk_34);
+        i = MUL_FIXED12_ROUNDED(i, ptcl->mScale);
         break;
     case 2:
-        l = MUL_FIXED12_ROUNDED(l, ptcl->mUnk_34);
+        l = MUL_FIXED12_ROUNDED(l, ptcl->mScale);
         break;
     case 3:
-        i = MUL_FIXED12_ROUNDED(i, ptcl->mUnk_34);
+        i = MUL_FIXED12_ROUNDED(i, ptcl->mScale);
         l = 0x7fff;
         l -= i;
         break;
     }
     if (RES->mUnk_00.mUnk_b23 == 0) {
-        f.x = ptcl->mUnk_08.x + ptcl->mUnk_38.x;
-        f.y = ptcl->mUnk_08.y + ptcl->mUnk_38.y;
-        f.z = ptcl->mUnk_08.z + ptcl->mUnk_38.z;
+        f.x = ptcl->mOffset.x + ptcl->mEmitterPosition.x;
+        f.y = ptcl->mOffset.y + ptcl->mEmitterPosition.y;
+        f.z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
         if (mgr->mUnk_40->mUnk_20->mUnk_14->mUnk_10_e == 0) {
-            VEC_Normalize(&ptcl->mUnk_14, &g);
+            VEC_Normalize(&ptcl->mVelocity, &g);
         } else {
-            VEC_Normalize(&ptcl->mUnk_08, &g);
+            VEC_Normalize(&ptcl->mOffset, &g);
             g.x = -g.x;
             g.y = -g.y;
             g.z = -g.z;
@@ -79,7 +79,7 @@ void SPLDraw_Child_DirectionalBillboard(SPLManager *mgr, Unk0204f4e0P *ptcl) {
         MI_Copy36B(m, &k);
         MTX_MultVec33(&g, &k, &g);
         MTX_MultVec43(&f, m, &f);
-        u = ptcl->mUnk_14;
+        u = ptcl->mVelocity;
         VEC_Normalize(&u, &u);
         w = MUL_FIXED12_ROUNDED(u.z, -m->mRows[2].z)
             + (MUL_FIXED12_ROUNDED(u.x, -m->mRows[0].z) + MUL_FIXED12_ROUNDED(u.y, -m->mRows[1].z));
@@ -103,10 +103,10 @@ void SPLDraw_Child_DirectionalBillboard(SPLManager *mgr, Unk0204f4e0P *ptcl) {
         reg_G3_MTX_IDENTITY = 0;
         G3_MultMtx43(&e);
     } else {
-        f.x = ptcl->mUnk_08.x + ptcl->mUnk_38.x - RES->mUnk_04.x;
-        f.y = ptcl->mUnk_08.y + ptcl->mUnk_38.y - RES->mUnk_04.y;
-        f.z = ptcl->mUnk_08.z + ptcl->mUnk_38.z - RES->mUnk_04.z;
-        g = ptcl->mUnk_14;
+        f.x = ptcl->mOffset.x + ptcl->mEmitterPosition.x - RES->mUnk_04.x;
+        f.y = ptcl->mOffset.y + ptcl->mEmitterPosition.y - RES->mUnk_04.y;
+        f.z = ptcl->mOffset.z + ptcl->mEmitterPosition.z - RES->mUnk_04.z;
+        g = ptcl->mVelocity;
         h.x = m->mRows[0].z;
         h.y = m->mRows[1].z;
         h.z = m->mRows[2].z;
@@ -118,7 +118,7 @@ void SPLDraw_Child_DirectionalBillboard(SPLManager *mgr, Unk0204f4e0P *ptcl) {
         MI_Copy36B(m, &k);
         MTX_MultVec33(&g, &k, &g);
         MTX_MultVec43(&f, m, &f);
-        u = ptcl->mUnk_14;
+        u = ptcl->mVelocity;
         VEC_Normalize(&u, &u);
         w = MUL_FIXED12_ROUNDED(u.z, -m->mRows[2].z)
             + (MUL_FIXED12_ROUNDED(u.x, -m->mRows[0].z) + MUL_FIXED12_ROUNDED(u.y, -m->mRows[1].z));
@@ -143,7 +143,7 @@ void SPLDraw_Child_DirectionalBillboard(SPLManager *mgr, Unk0204f4e0P *ptcl) {
         WriteG3MtxTrans(RES->mUnk_04.x, RES->mUnk_04.y, RES->mUnk_04.z);
         G3_MultMtx43(&e);
     }
-    y = ptcl->mUnk_36;
+    y = ptcl->mColor;
     z = mgr->mUnk_40->mUnk_76;
     reg_G3_COLOR = (u16) ((((y & 31) * (z & 31)) >> 5) | ((((y & 0x3e0) * (z & 0x3e0)) >> 15) << 5)
                           | ((((y & 0x7c00) * (z & 0x7c00)) >> 25) << 10));

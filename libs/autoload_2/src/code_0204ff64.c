@@ -1,4 +1,5 @@
 #include "code_0204ff64.h"
+#include "code_0204f4e0.h"
 #include "code_020533dc.h"
 #include "code_020539c4.h"
 #include "code_02054a64.h"
@@ -9,7 +10,7 @@ typedef struct Unk0204ff64E {
     s32 mUnk_04;
 } Unk0204ff64E;
 
-void SPLEmitter_Update(Unk0204ff64M *mgr, Unk0204ff64N *emtr) {
+void SPLEmitter_Update(SPLManager *mgr, Unk0204ff64N *emtr) {
     Unk0204ff64E d[4];
     Unk0204ff64E e[4];
     Vec3 v;
@@ -91,12 +92,12 @@ void SPLEmitter_Update(Unk0204ff64M *mgr, Unk0204ff64N *emtr) {
             }
         }
         if (emtr->mUnk_20->mUnk_00->mUnk_00.mUnk_b30 != 0) {
-            p->mPolygonId = mgr->mUnk_38_d;
+            p->mPolygonId = mgr->mUnk_0d;
         } else {
-            p->mPolygonId = mgr->mUnk_38_c;
-            mgr->mUnk_38_c++;
-            if (mgr->mUnk_38_c > mgr->mUnk_38_b) {
-                mgr->mUnk_38_c = mgr->mUnk_38_a;
+            p->mPolygonId = mgr->mUnk_0c;
+            mgr->mUnk_0c++;
+            if (mgr->mUnk_0c > mgr->mUnk_0b) {
+                mgr->mUnk_0c = mgr->mUnk_0a;
             }
         }
         p->mAge++;
@@ -144,12 +145,12 @@ void SPLEmitter_Update(Unk0204ff64M *mgr, Unk0204ff64N *emtr) {
             p->mOffset.y += p->mVelocity.y + emtr->mUnk_34.y;
             p->mOffset.z += p->mVelocity.z + emtr->mUnk_34.z;
             if (emtr->mUnk_20->mUnk_00->mUnk_00.mUnk_b31 != 0) {
-                p->mPolygonId = mgr->mUnk_38_d;
+                p->mPolygonId = mgr->mUnk_0d;
             } else {
-                p->mPolygonId = mgr->mUnk_38_c;
-                mgr->mUnk_38_c++;
-                if (mgr->mUnk_38_c > mgr->mUnk_38_b) {
-                    mgr->mUnk_38_c = mgr->mUnk_38_a;
+                p->mPolygonId = mgr->mUnk_0c;
+                mgr->mUnk_0c++;
+                if (mgr->mUnk_0c > mgr->mUnk_0b) {
+                    mgr->mUnk_0c = mgr->mUnk_0a;
                 }
             }
             p->mAge++;

@@ -38,8 +38,8 @@ void CTRDG_Init(void) {
 }
 
 void CTRDGi_InitModuleInfo(void) {
-    Unk0207c918 a;
-    Unk0207c918 b;
+    CTRDGLockByProc a;
+    CTRDGLockByProc b;
     s32 i;
     u32 q;
     s32 x;
@@ -56,15 +56,15 @@ void CTRDGi_InitModuleInfo(void) {
     q = OS_SetIrqMask(0x40000);
     e = reg_OS_IME;
     reg_OS_IME = 1;
-    CTRDGi_LockByProcessor(CTRDGi_Work[1], (Unk0207c81c *)&a);
+    CTRDGi_LockByProcessor(CTRDGi_Work[1], &a);
     x = (reg_MI_EXMEMCNT & 0x8000) >> 15;
-    CTRDGi_ChangeLatestAccessCycle((Unk0207c89c *) &b);
+    CTRDGi_ChangeLatestAccessCycle(&b);
     reg_MI_EXMEMCNT &= ~0x8000;
     DC_InvalidateRange((u8 *) (&gCartridgeHeaderCopy) + 0x80, 0x40);
     MI_DmaCopy16(1, (void *) 0x08000080, (u8 *) (&gCartridgeHeaderCopy) + 0x80, 0x40);
     reg_MI_EXMEMCNT = reg_MI_EXMEMCNT & ~0x8000 | x << 15;
-    CTRDGi_RestoreAccessCycle((Unk0207c89c *) &b);
-    CTRDGi_UnlockByProcessor(CTRDGi_Work[1], (Unk0207c81c *)&a);
+    CTRDGi_RestoreAccessCycle(&b);
+    CTRDGi_UnlockByProcessor(CTRDGi_Work[1], &a);
     c = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
     d = &gCartridgeHeaderCopy;
     c->mIdHalfword = d->mUnk_be;
@@ -125,8 +125,8 @@ void CTRDGi_InitCommon(void) {
 }
 
 s32 CTRDG_IsExisting(void) {
-    Unk0207c918 a;
-    Unk0207c918 b;
+    CTRDGLockByProc a;
+    CTRDGLockByProc b;
     s32 r;
     u8 *c;
     CTRDGModuleInfo *m;
@@ -139,8 +139,8 @@ s32 CTRDG_IsExisting(void) {
     if (m->mDetectPullOut == 1) {
         return 0;
     }
-    CTRDGi_LockByProcessor(CTRDGi_Work[1], (Unk0207c81c *)&a);
-    CTRDGi_ChangeLatestAccessCycle((Unk0207c89c *) &b);
+    CTRDGi_LockByProcessor(CTRDGi_Work[1], &a);
+    CTRDGi_ChangeLatestAccessCycle(&b);
     c = (u8 *) 0x08000000;
     if (c[0xb2] == 0x96 && m->mIdHalfword != *(u16 *) (c + 0xbe)) {
         goto bad;
@@ -154,7 +154,7 @@ s32 CTRDG_IsExisting(void) {
         r = 0;
         m->mDetectPullOut = 1;
     }
-    CTRDGi_RestoreAccessCycle((Unk0207c89c *) &b);
-    CTRDGi_UnlockByProcessor(CTRDGi_Work[1], (Unk0207c81c *)&a);
+    CTRDGi_RestoreAccessCycle(&b);
+    CTRDGi_UnlockByProcessor(CTRDGi_Work[1], &a);
     return r;
 }

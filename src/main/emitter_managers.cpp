@@ -261,9 +261,9 @@ ParticleEmitter *CreateEmitterAtWithOptionalCallback(u32 resourceId, Vector *pos
 }
 
 void StoreEmitterThreeHalfwords(ParticleEmitter *particleEmitter, void *sourceHalfwords) {
-    particleEmitter->mUnk_50 = ((s16 *) sourceHalfwords)[0];
-    particleEmitter->mUnk_52 = ((s16 *) sourceHalfwords)[1];
-    particleEmitter->mUnk_54 = ((s16 *) sourceHalfwords)[2];
+    particleEmitter->mUnk_50.x = ((s16 *) sourceHalfwords)[0];
+    particleEmitter->mUnk_50.y = ((s16 *) sourceHalfwords)[1];
+    particleEmitter->mUnk_50.z = ((s16 *) sourceHalfwords)[2];
 }
 
 ParticleEmitter *CreateEmitterAtWithThreeHalfwords(u32 resourceId, Vector *position, void *callbackData) {
@@ -314,9 +314,9 @@ u32 KeepOrAddEmitterEntry(u32 handle, u32 emitterIndex, const Vector &position, 
         emitter->mUnk_2c = wrappedPosition.y + emitter->mUnk_20->mUnk_00->mUnk_04.y;
         emitter->mUnk_30 = wrappedPosition.z + emitter->mUnk_20->mUnk_00->mUnk_04.z;
         if (optionalHalfwords != NULL) {
-            emitter->mUnk_50 = optionalHalfwords[0];
-            emitter->mUnk_52 = optionalHalfwords[1];
-            emitter->mUnk_54 = optionalHalfwords[2];
+            emitter->mUnk_50.x = optionalHalfwords[0];
+            emitter->mUnk_50.y = optionalHalfwords[1];
+            emitter->mUnk_50.z = optionalHalfwords[2];
         }
         if (optionalWord != NULL) {
             emitter->mUnk_78 = *optionalWord;
@@ -719,20 +719,20 @@ BOOL EmitOnStartKeeper::TryKeepRecord(ParticleEmitter *particleEmitter, s32 isKe
 }
 
 BOOL EmitOnStartExpireKeeper::TryKeepRecord(ParticleEmitter *particleEmitter, s32 isKept) {
-    Unk0204f4e0P *node = particleEmitter->mUnk_08;
+    ParticleInstance *node = particleEmitter->mUnk_08;
 
     while (node != NULL) {
-        if (IsInFlaggedTileOrBelowLimit(node->mUnk_08.x + node->mUnk_38.x, node->mUnk_08.y + node->mUnk_38.y, NULL,
-                                        -1) == 0) {
-            node->mUnk_26 = node->mUnk_24;
+        if (IsInFlaggedTileOrBelowLimit(node->mOffset.x + node->mEmitterPosition.x,
+                                        node->mOffset.y + node->mEmitterPosition.y, NULL, -1) == 0) {
+            node->mAge = node->mLife;
         }
-        node = node->mUnk_00;
+        node = node->mNext;
     }
     return EmitOnStartKeeper::TryKeepRecord(particleEmitter, isKept);
 }
 
 BOOL StopEmitExpireKeeper::TryKeepRecord(ParticleEmitter *particleEmitter, s32 isKept) {
-    Unk0204f4e0P *node = particleEmitter->mUnk_08;
+    ParticleInstance *node = particleEmitter->mUnk_08;
 
     if (isKept != 0) {
         particleEmitter->mUnk_24 &= ~2;
@@ -743,26 +743,26 @@ BOOL StopEmitExpireKeeper::TryKeepRecord(ParticleEmitter *particleEmitter, s32 i
         }
     }
     while (node != NULL) {
-        if (IsInFlaggedTileOrBelowLimit(node->mUnk_08.x + node->mUnk_38.x, node->mUnk_08.y + node->mUnk_38.y, NULL,
-                                        -1) == 0) {
-            node->mUnk_26 = node->mUnk_24;
+        if (IsInFlaggedTileOrBelowLimit(node->mOffset.x + node->mEmitterPosition.x,
+                                        node->mOffset.y + node->mEmitterPosition.y, NULL, -1) == 0) {
+            node->mAge = node->mLife;
         }
-        node = node->mUnk_00;
+        node = node->mNext;
     }
     return TRUE;
 }
 
 BOOL ExpireAllKeeper::TryKeepRecord(ParticleEmitter *particleEmitter, s32 isKept) {
     if (isKept == 0) {
-        Unk0204f4e0P *node = particleEmitter->mUnk_08;
+        ParticleInstance *node = particleEmitter->mUnk_08;
         while (node != NULL) {
-            node->mUnk_26 = node->mUnk_24;
-            node = node->mUnk_00;
+            node->mAge = node->mLife;
+            node = node->mNext;
         }
         node = particleEmitter->mUnk_14;
         while (node != NULL) {
-            node->mUnk_26 = node->mUnk_24;
-            node = node->mUnk_00;
+            node->mAge = node->mLife;
+            node = node->mNext;
         }
         return FALSE;
     }
@@ -789,9 +789,9 @@ s32 CreateEmitterEntry(EmitterEntry *emitterEntry, u32 handle, u32 emitterIndex,
     emitterBlock->mUnk_40 = 0;
     if (optionalHalfwords != NULL) {
         ParticleEmitter *emitter = emitterEntry->mEmitter;
-        emitter->mUnk_50 = optionalHalfwords[0];
-        emitter->mUnk_52 = optionalHalfwords[1];
-        emitter->mUnk_54 = optionalHalfwords[2];
+        emitter->mUnk_50.x = optionalHalfwords[0];
+        emitter->mUnk_50.y = optionalHalfwords[1];
+        emitter->mUnk_50.z = optionalHalfwords[2];
     }
     if (optionalWord != NULL) {
         emitterEntry->mEmitter->mUnk_78 = *optionalWord;

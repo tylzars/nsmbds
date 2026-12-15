@@ -512,7 +512,7 @@ void MBFi_StateInStartScan(void) {
     if (mbf_work->mUnk_0584 == 0) {
         mbf_work->mUnk_0584 = 1;
     }
-    r = WM_StartScan((void (*)(void *)) MBFi_StateOutStartScanParent, (Unk0207077c *) &mbf_work->mUnk_0580);
+    r = WM_StartScan((void (*)(void *)) MBFi_StateOutStartScanParent, (ScanParam *) &mbf_work->mUnk_0580);
     if (r != 2) {
         MBFi_ScanErrorCallback(10, r);
     }

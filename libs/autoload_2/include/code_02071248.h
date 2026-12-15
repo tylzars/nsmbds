@@ -8,7 +8,7 @@ typedef struct WMDataSharingInfo WMDataSharingInfo;
 extern "C" {
 #endif
 
-typedef struct Unk0207176c {
+typedef struct PortSendCallbackMessage {
     /* 00 */ u8 mUnk_00[2];
     /* 02 */ u16 mUnk_02;
     /* 04 */ u16 mUnk_04;
@@ -21,15 +21,15 @@ typedef struct Unk0207176c {
     /* 1a */ u16 mUnk_1a;
     /* 1c */ WMDataSharingInfo *mUnk_1c;
     /* 20 */ WMDataSharingInfo *mUnk_20;
-} Unk0207176c;
+} PortSendCallbackMessage;
 
 s32 WM_EndKeySharing(WMDataSharingInfo *buf);
 s32 WM_StartDataSharing(WMDataSharingInfo *dsInfo, u16 port, u32 aidBitmap, u32 dataLength, s32 doubleMode);
 s32 WM_EndDataSharing(WMDataSharingInfo *dsInfo);
 s32 WM_StepDataSharing(WMDataSharingInfo *dsInfo, void *sendData, void *receiveData);
-void WmDataSharingSetDataCallback(Unk0207176c *a);
-void WmDataSharingReceiveCallback_Parent(Unk0207176c *portMessage);
-void WmDataSharingReceiveCallback_Child(Unk0207176c *a);
+void WmDataSharingSetDataCallback(PortSendCallbackMessage *a);
+void WmDataSharingReceiveCallback_Parent(PortSendCallbackMessage *portMessage);
+void WmDataSharingReceiveCallback_Child(PortSendCallbackMessage *a);
 void WmDataSharingReceiveData(WMDataSharingInfo *dsInfo, u32 aid, void *data);
 void WmDataSharingSendDataSet(WMDataSharingInfo *dsInfo, s32 delayed);
 

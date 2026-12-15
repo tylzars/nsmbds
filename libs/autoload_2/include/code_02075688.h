@@ -1,6 +1,8 @@
 #pragma once
 
 #include "types.h"
+
+typedef struct WirelessMessage WirelessMessage;
 #include "code_02074b6c.h"
 
 typedef struct FSFile FSFile;
@@ -45,14 +47,7 @@ typedef struct Unk02097edc {
     /* 10 */ Unk02097edcE mUnk_10[16];
 } Unk02097edc;
 
-typedef struct Unk02075688M {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u8 mUnk_04[12];
-    /* 10 */ u16 mUnk_10;
-} Unk02075688M;
-
-typedef struct Unk02076170B {
+typedef struct SegmentBuffer {
     /* 000 */ u8 mUnk_000[32];
     /* 020 */ u32 mUnk_020;
     /* 024 */ u32 mUnk_024;
@@ -68,7 +63,7 @@ typedef struct Unk02076170B {
     /* 160 */ u8 mUnk_160[136];
     /* 1e8 */ Unk02074b6cP mUnk_1e8;
     /* 258 */ u32 mUnk_258[1];
-} Unk02076170B;
+} SegmentBuffer;
 
 typedef struct Unk02076b84H {
     /* 00 */ u8 mUnk_00[44];
@@ -106,7 +101,7 @@ typedef struct MBiSegmentHeaderInfo {
     /* 0c */ u32 mLen;
 } MBiSegmentHeaderInfo;
 
-void MBi_CommParentCallback(s32 eventCode, Unk02075688M *eventData);
+void MBi_CommParentCallback(s32 eventCode, WirelessMessage *eventData);
 s32 MBi_CommChangeParentStateCallbackOnly(s32 a, s32 b, s32 c);
 void MBi_CommChangeParentState(s32 child, s32 value, s32 data);
 s32 MB_CommResponseRequest(s32 child, s32 pairIndex);
@@ -117,11 +112,11 @@ s32 IsAbleToLoad(s32 rangeIndex, u32 address, u32 size);
 s32 MBi_IsAbleToRecv(s32 rangeIndex, u32 address, u32 size);
 s32 MBi_get_blockinfo(Unk02074b6cO *a, Unk02074b6cA *b, u32 c, Unk02074b6cE *d);
 s32 MBi_MakeBlockInfoTable(Unk02074b6cA *a, Unk02074b6cE *b);
-void MBi_SetSegmentInfo(Unk02076170B *source, u32 *kindWord, Unk02076170S *range, u32 *nextAddress);
-void MBi_MakeDownloadFileInfo(Unk02074b6cE *record, Unk02076170B *source);
-s32 MB_RegisterFile(u8 *rangeTable, Unk02076170B *source);
+void MBi_SetSegmentInfo(SegmentBuffer *source, u32 *kindWord, MbSegmentInfo *range, u32 *nextAddress);
+void MBi_MakeDownloadFileInfo(Unk02074b6cE *record, SegmentBuffer *source);
+s32 MB_RegisterFile(u8 *rangeTable, SegmentBuffer *source);
 void MBi_ReadSegmentHeader(MBiSegmentHeaderInfo *segmentHeader, u32 offsetStart, u32 offsetEnd, s32 fillFlag);
-s32 MB_ReadSegment(FSFile *a, Unk02076170B *b, u32 c);
+s32 MB_ReadSegment(FSFile *a, SegmentBuffer *b, u32 c);
 u32 MB_GetSegmentLength(FSFile *file);
 u16 MBi_calc_cksum(const u16 *data, s32 byteCount);
 s32 MBi_BlockHeaderEnd(s32 a, u16 b, void *c);

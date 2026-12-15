@@ -2,6 +2,7 @@
 #include "code_0205a390.h"
 #include "code_02063b4c.h"
 #include "code_02057b94.h"
+#include "code_0205a340.h"
 #include "code_02055adc.h"
 #include "code_01ffc968.h"
 
@@ -146,7 +147,7 @@ BOOL NNS_G3dBindMdlPltt(NNSG3dResMdl *mdl, NNSG3dResTex *tex) {
     return f;
 }
 
-BOOL NNS_G3dBindMdlSet(Unk0205768cA *mdlSet, NNSG3dResTex *tex) {
+BOOL NNS_G3dBindMdlSet(NNSG3dResMdlSet *mdlSet, NNSG3dResTex *tex) {
     u8 *d;
     u32 f;
     BOOL e;
@@ -154,14 +155,14 @@ BOOL NNS_G3dBindMdlSet(Unk0205768cA *mdlSet, NNSG3dResTex *tex) {
 
     e = 1;
     f = 0;
-    if (f < mdlSet->mUnk_08.mNumEntry) {
+    if (f < mdlSet->mDict.mNumEntry) {
         do {
-            d = (u8 *) &mdlSet->mUnk_08 + mdlSet->mUnk_08.mOfsEntry;
+            d = (u8 *) &mdlSet->mDict + mdlSet->mDict.mOfsEntry;
             g = PTR_AT(NNSG3dResMdl, mdlSet, *(u32 *) (d + *(u16 *) d * f + 4));
             e &= NNS_G3dBindMdlTex(g, tex);
             e &= NNS_G3dBindMdlPltt(g, tex);
             f++;
-        } while (f < mdlSet->mUnk_08.mNumEntry);
+        } while (f < mdlSet->mDict.mNumEntry);
     }
     return e;
 }

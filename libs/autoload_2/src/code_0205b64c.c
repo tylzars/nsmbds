@@ -49,14 +49,14 @@ void GetTexSRTAnm_(const NNSG3dResTexSRTAnm *pTexAnm, u32 idx, u32 frame, NNSG3d
     pResult->mFlag = f;
 }
 
-void NNSi_G3dAnmObjInitNsBta(NNSG3dAnmObj *pAnmObj, Unk0205b4acB *pResAnm, Unk0205b4acC *pResMdl) {
+void NNSi_G3dAnmObjInitNsBta(NNSG3dAnmObj *pAnmObj, Unk0205b4acB *pResAnm, NNSG3dResMdl *pResMdl) {
     u8 *p;
     u32 i;
     s32 r;
 
-    p = (u8 *) pResMdl + pResMdl->mUnk_08;
+    p = (u8 *) pResMdl + pResMdl->mOfsMat;
     pAnmObj->mFuncAnm = NNS_G3dFuncAnmMatNsBtaDefault;
-    pAnmObj->mNumMapData = pResMdl->mUnk_18;
+    pAnmObj->mNumMapData = pResMdl->mInfo.mNumMat;
     MIi_CpuClear16(0, pAnmObj->mMapData, pAnmObj->mNumMapData * 2);
     i = 0;
     while (i < pResAnm->mUnk_09) {

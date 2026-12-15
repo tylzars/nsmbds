@@ -7,7 +7,7 @@
 #include "code_0205339c.h"
 #include "code_02057b94.h"
 struct SPLManager;
-struct Unk0204f4e0P;
+struct ParticleInstance;
 
 class Vector;
 struct TouchRecord {

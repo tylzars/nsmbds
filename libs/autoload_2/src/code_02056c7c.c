@@ -47,7 +47,7 @@ static inline BOOL func_02057520_inline3(NNSiFndArchiveHeader *a, u32 s, u32 v) 
 }
 u32 NNSi_G2dGetUnpackedFont(NNSiFndArchiveHeader *file, NNSG2dFont *fontOut) {
     u32 c;
-    Unk02057210A *d;
+    NNSG2dBinaryBlockHeader *d;
 
     if (func_02057520_inline3(file, 0x4e465452, 0x100)) {
         c = 0;
@@ -71,12 +71,12 @@ u32 NNSi_G2dGetUnpackedFont(NNSiFndArchiveHeader *file, NNSG2dFont *fontOut) {
 }
 
 void NNSi_G2dUnpackNFT(NNSiFndArchiveHeader *file) {
-    Unk02057210A *b;
+    NNSG2dBinaryBlockHeader *b;
     Unk02057430A *c;
     s32 d;
     s32 e;
 
-    b = PTR_AT(Unk02057210A, file, file->mHeaderSize);
+    b = PTR_AT(NNSG2dBinaryBlockHeader, file, file->mHeaderSize);
     e = file->mDataBlocks;
     d = 0;
     if (e <= 0) {
@@ -109,7 +109,7 @@ void NNSi_G2dUnpackNFT(NNSiFndArchiveHeader *file) {
         case 0x43474c50:
             break;
         }
-        b = PTR_AT(Unk02057210A, b, b->mUnk_04);
+        b = PTR_AT(NNSG2dBinaryBlockHeader, b, b->mUnk_04);
         d++;
     } while (d < file->mDataBlocks);
 }
@@ -184,12 +184,12 @@ void *NNS_G2dFontGetCharWidthsFromIndex(NNSG2dFont *pFont, u32 idx) {
     return &c->mUnk_04;
 }
 
-Unk02057210A *FindPartByTag(NNSiFndArchiveHeader *a, u32 b) {
-    Unk02057210A *c;
+NNSG2dBinaryBlockHeader *FindPartByTag(NNSiFndArchiveHeader *a, u32 b) {
+    NNSG2dBinaryBlockHeader *c;
     u16 e;
     u16 d;
 
-    c = PTR_AT(Unk02057210A, a, a->mHeaderSize);
+    c = PTR_AT(NNSG2dBinaryBlockHeader, a, a->mHeaderSize);
     d = a->mDataBlocks;
     e = 0;
     while (e < d) {
@@ -197,7 +197,7 @@ Unk02057210A *FindPartByTag(NNSiFndArchiveHeader *a, u32 b) {
             return c;
         }
         e++;
-        c = PTR_AT(Unk02057210A, c, c->mUnk_04);
+        c = PTR_AT(NNSG2dBinaryBlockHeader, c, c->mUnk_04);
     }
     return 0;
 }

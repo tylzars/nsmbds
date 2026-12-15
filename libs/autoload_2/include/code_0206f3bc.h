@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+typedef struct WirelessMessage WirelessMessage;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -36,25 +38,6 @@ typedef struct WMStatus {
     /* 18a */ u8 mUnk_18a[0x636];
 } WMStatus;
 
-typedef struct Unk0206f558M {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u8 mUnk_0e[2];
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-    /* 14 */ u8 mUnk_14[2];
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u8 mUnk_1a[0x12];
-    /* 2c */ u16 mUnk_2c;
-    /* 2e */ u16 mUnk_2e;
-} Unk0206f558M;
-
 typedef struct Unk0206f558P {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
@@ -86,7 +69,7 @@ typedef struct WMArm9Buf {
     /* 008 */ u32 mIndBuf;
     // Set once at initialization, after mStatusArea; only used to place mMessageArea.
     /* 00c */ void *mRequestArea;
-    /* 010 */ Unk0206f558M *mMessageArea;
+    /* 010 */ WirelessMessage *mMessageArea;
     /* 014 */ u16 mDmaNo;
     /* 016 */ u16 mScanOnlyFlag;
     /* 018 */ void (*mCommandCallbacks[0x2c])(void *a);

@@ -515,7 +515,7 @@ BOOL TryStartScanOnNextChannel(void) {
     }
     gScanParameterBlock.mUnk_06 = WM_GetDispersionScanPeriod();
     gScanParameterBlock.mUnk_00 = gParentDescriptionBuffer;
-    r = WM_StartScan((void (*)(void *)) ProcessStartScanMessage, (struct Unk0207077c *) &gScanParameterBlock);
+    r = WM_StartScan((void (*)(void *)) ProcessStartScanMessage, (ScanParam *) &gScanParameterBlock);
     if (r == 2) {
         return 1;
     }
@@ -1288,8 +1288,8 @@ BOOL TryRegisterMultiBootFile(const u8 **a) {
     if (n != 0) {
         gMultiBootSegmentBuffer = AllocFromHeapEx(gSavedCurrentHeap, n, 32);
         if (gMultiBootSegmentBuffer != 0) {
-            if (MB_ReadSegment(h, (Unk02076170B *) gMultiBootSegmentBuffer, n) != 0) {
-                if (MB_RegisterFile((u8 *) a, (Unk02076170B *) gMultiBootSegmentBuffer) != 0) {
+            if (MB_ReadSegment(h, (SegmentBuffer *) gMultiBootSegmentBuffer, n) != 0) {
+                if (MB_RegisterFile((u8 *) a, (SegmentBuffer *) gMultiBootSegmentBuffer) != 0) {
                     r = 1;
                 }
             }

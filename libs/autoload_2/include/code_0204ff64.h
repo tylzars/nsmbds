@@ -4,6 +4,7 @@
 #include "code_02055710.h"
 
 typedef struct MtxFx43 MtxFx43;
+typedef struct SPLManager SPLManager;
 
 #ifdef __cplusplus
 extern "C" {
@@ -107,20 +108,7 @@ typedef struct Unk0204ff64N {
     /* 94 */ void (*mUnk_94)(struct Unk0204ff64N *a, s32 b);
 } Unk0204ff64N;
 
-typedef struct Unk0204ff64M {
-    /* 00 */ u8 mUnk_00[0x1c];
-    /* 1c */ ParticleList mUnk_1c;
-    /* 28 */ u8 mUnk_28[0x10];
-    /* 38 */ u32 mUnk_38_a : 6;
-    /* 38 */ u32 mUnk_38_b : 6;
-    /* 38 */ u32 mUnk_38_c : 6;
-    /* 38 */ u32 mUnk_38_d : 6;
-    /* 38 */ u32 mUnk_38_24 : 8;
-    /* 3c */ u8 mUnk_3c[8];
-    /* 44 */ MtxFx43 *mUnk_44;
-} Unk0204ff64M;
-
-void SPLEmitter_Update(Unk0204ff64M *mgr, Unk0204ff64N *emtr);
+void SPLEmitter_Update(SPLManager *mgr, Unk0204ff64N *emtr);
 
 #ifdef __cplusplus
 }

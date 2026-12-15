@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_02057b94.h"
 
-typedef struct Unk02058424 Unk02058424;
+typedef struct NNSG3dRS NNSG3dRS;
 
 #ifdef __cplusplus
 extern "C" {
@@ -24,8 +24,8 @@ typedef struct Unk02059950T {
     /* 34 */ u32 mUnk_34;
 } Unk02059950T;
 
-void NNSi_G3dFuncSbc_BBY(Unk02058424 *state, u32 mode);
-void NNSi_G3dFuncSbc_BB(Unk02058424 *state, u32 mode);
+void NNSi_G3dFuncSbc_BBY(NNSG3dRS *state, u32 mode);
+void NNSi_G3dFuncSbc_BB(NNSG3dRS *state, u32 mode);
 void SbcUpdateHintVec_(u32 *a, NNSG3dAnmObj *b);
 void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, s32 matId, s32 shpId, s32 sendMat);
 void NNS_G3dGeUseFastDma(s32 enabled);

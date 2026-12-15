@@ -4,6 +4,7 @@
 #include "code_0206f9e4.h"
 #include "code_02065cb0.h"
 #include "code_0206f3bc.h"
+#include "code_02070734.h"
 
 #include "autoload_3/cartridge_pulled_out_state.h"
 #include "autoload_3/wireless_manager_state.h"
@@ -38,7 +39,7 @@ done:
     return c;
 }
 
-void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
+void WmReceiveFifo(u32 tag, WirelessMessage *callback, s32 err) {
     u32 l;
     WMArm9Buf *p = wm9buf;
     u32 i;
@@ -61,10 +62,10 @@ void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
     if (callback != p->mMessageArea) {
         DC_InvalidateRange(callback, 0x100);
     }
-    d = callback->mUnk_00;
+    d = callback->mCommand;
     if (d >= 0x2c) {
         if (d == 0x80) {
-            if (callback->mUnk_02 == 0x13) {
+            if (callback->mResultCode == 0x13) {
                 HaltWithRegisters();
             }
             e = p->mIndicationCallback;
@@ -73,29 +74,29 @@ void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
             }
         } else if (d == 0x82) {
             Unk0206f558P *r = (Unk0206f558P *) callback;
-            if (p->mPortCallbacks[callback->mUnk_06] != 0) {
-                r->mUnk_1c = p->mPortCallbackArgs[callback->mUnk_06];
+            if (p->mPortCallbacks[callback->mPort] != 0) {
+                r->mUnk_1c = p->mPortCallbackArgs[callback->mPort];
                 r->mUnk_22 = p->mUnk_14c;
                 DC_InvalidateRange(r->mUnk_08, p->mStatusArea->mUnk_72);
-                p->mPortCallbacks[callback->mUnk_06](callback);
+                p->mPortCallbacks[callback->mPort](callback);
             }
         } else if (d == 0x81) {
             Unk0206f558P *r = (Unk0206f558P *) callback;
-            callback->mUnk_00 = 0xf;
+            callback->mCommand = 0xf;
             if (r->mUnk_1c != 0) {
                 ((void (*)(void *tag)) r->mUnk_1c)(callback);
             }
         }
     } else {
         if (d == 14) {
-            if ((u16) (callback->mUnk_04 + 0xfff5) <= 1) {
-                if (callback->mUnk_02 == 0) {
+            if ((u16) (callback->mState + 0xfff5) <= 1) {
+                if (callback->mResultCode == 0) {
                     DC_InvalidateRange(((Unk0206f558P *) callback)->mUnk_08, p->mStatusArea->mUnk_72);
                 }
             }
         }
-        d = callback->mUnk_00;
-        if (d == 2 && callback->mUnk_02 == 0) {
+        d = callback->mCommand;
+        if (d == 2 && callback->mResultCode == 0) {
             e = p->mCommandCallbacks[d];
             WM_Finish();
             if (e == 0) {
@@ -111,26 +112,26 @@ void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
                 return;
             }
         }
-        d = callback->mUnk_00;
+        d = callback->mCommand;
         if (d == 8 || d == 12) {
             if (d == 8) {
-                g = (u8 *) (&callback->mUnk_0a);
-                f = callback->mUnk_14;
-                i = callback->mUnk_08;
-                j = callback->mUnk_10;
-                k = callback->mUnk_12;
+                g = callback->mMacAddress;
+                f = callback->mPeerBytes;
+                i = callback->mReplyState;
+                j = callback->mLength;
+                k = callback->mAid;
                 h = callback->mUnk_2c;
                 l = callback->mUnk_2e;
                 m = 0;
             } else if (d == 12) {
                 h = callback->mUnk_16;
                 j = 0;
-                i = callback->mUnk_08;
+                i = callback->mReplyState;
                 m = callback->mUnk_0a;
                 k = callback->mUnk_0c;
                 l = callback->mUnk_18;
                 f = 0;
-                g = (u8 *) (&callback->mUnk_10);
+                g = (u8 *) (&callback->mLength);
             }
             if (i == 7 || i == 9 || i == 0x1a) {
                 if (i == 7) {
@@ -175,7 +176,7 @@ void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
     if (callback == p->mMessageArea) {
         return;
     }
-    callback->mUnk_00 |= 0x8000;
+    callback->mCommand |= 0x8000;
     DC_StoreRange(callback, 0x100);
 }
 

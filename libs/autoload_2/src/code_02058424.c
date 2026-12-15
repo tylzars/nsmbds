@@ -320,7 +320,7 @@ void SbcUpdateHintVec_(u32 *a, NNSG3dAnmObj *b) {
     } while (b != 0);
 }
 
-void NNSi_G3dFuncSbc_BB(Unk02058424 *state, u32 mode) {
+void NNSi_G3dFuncSbc_BB(NNSG3dRS *state, u32 mode) {
     u32 l0;
     u32 l4;
     MtxFx44 c;
@@ -332,37 +332,37 @@ void NNSi_G3dFuncSbc_BB(Unk02058424 *state, u32 mode) {
     u32 st;
     u32 f;
 
-    if (state->mUnk_08 & 0x200) {
+    if (state->mFlag & 0x200) {
         if (mode == 0x40 || mode == 0x60) {
             n++;
         }
         if (mode == 0x20 || mode == 0x60) {
             n++;
         }
-        state->mUnk_00 += n;
+        state->mC += n;
         return;
     }
     if (mode == 0x40 || mode == 0x60) {
         n++;
-        if (!(state->mUnk_08 & 0x100)) {
+        if (!(state->mFlag & 0x100)) {
             if (mode == 0x40) {
-                l0 = state->mUnk_00[2];
+                l0 = state->mC[2];
             } else {
-                l0 = state->mUnk_00[3];
+                l0 = state->mC[3];
             }
             NNS_G3dGeBufferOP_N(20, &l0, 1);
         }
     }
-    st = state->mUnk_28 ? state->mUnk_93 : 0;
+    st = state->mCbVecFunc[7] ? state->mCbVecTiming[7] : 0;
     if (st == 1) {
-        state->mUnk_08 &= ~0x40;
-        state->mUnk_28(state);
-        st = state->mUnk_28 ? state->mUnk_93 : 0;
-        f = state->mUnk_08 & 0x40;
+        state->mFlag &= ~0x40;
+        state->mCbVecFunc[7](state);
+        st = state->mCbVecFunc[7] ? state->mCbVecTiming[7] : 0;
+        f = state->mFlag & 0x40;
     } else {
         f = 0;
     }
-    if (!(state->mUnk_08 & 0x100) && f == 0) {
+    if (!(state->mFlag & 0x100) && f == 0) {
         NNS_G3dGeFlushBuffer();
         reg_G3X_GXFIFO = 0x151110;
         reg_G3X_GXFIFO = 0;
@@ -401,21 +401,21 @@ void NNSi_G3dFuncSbc_BB(Unk02058424 *state, u32 mode) {
     if (st != 3) {
         f = 0;
     } else {
-        state->mUnk_08 &= ~0x40;
-        state->mUnk_28(state);
-        f = state->mUnk_08 & 0x40;
+        state->mFlag &= ~0x40;
+        state->mCbVecFunc[7](state);
+        f = state->mFlag & 0x40;
     }
     if (mode == 0x20 || mode == 0x60) {
         n++;
-        if (f == 0 && !(state->mUnk_08 & 0x100)) {
-            l4 = state->mUnk_00[2];
+        if (f == 0 && !(state->mFlag & 0x100)) {
+            l4 = state->mC[2];
             NNS_G3dGeBufferOP_N(19, &l4, 1);
         }
     }
-    state->mUnk_00 += n;
+    state->mC += n;
 }
 
-void NNSi_G3dFuncSbc_BBY(Unk02058424 *state, u32 mode) {
+void NNSi_G3dFuncSbc_BBY(NNSG3dRS *state, u32 mode) {
     u32 l0;
     u32 l4;
     MtxFx44 c;
@@ -428,37 +428,37 @@ void NNSi_G3dFuncSbc_BBY(Unk02058424 *state, u32 mode) {
     u32 st;
     u32 f;
 
-    if (state->mUnk_08 & 0x200) {
+    if (state->mFlag & 0x200) {
         if (mode == 0x40 || mode == 0x60) {
             n++;
         }
         if (mode == 0x20 || mode == 0x60) {
             n++;
         }
-        state->mUnk_00 += n;
+        state->mC += n;
         return;
     }
     if (mode == 0x40 || mode == 0x60) {
         n++;
-        if (!(state->mUnk_08 & 0x100)) {
+        if (!(state->mFlag & 0x100)) {
             if (mode == 0x40) {
-                l0 = state->mUnk_00[2];
+                l0 = state->mC[2];
             } else {
-                l0 = state->mUnk_00[3];
+                l0 = state->mC[3];
             }
             NNS_G3dGeBufferOP_N(20, &l0, 1);
         }
     }
-    st = state->mUnk_2c ? state->mUnk_94 : 0;
+    st = state->mCbVecFunc[8] ? state->mCbVecTiming[8] : 0;
     if (st == 1) {
-        state->mUnk_08 &= ~0x40;
-        state->mUnk_2c(state);
-        st = state->mUnk_2c ? state->mUnk_94 : 0;
-        f = state->mUnk_08 & 0x40;
+        state->mFlag &= ~0x40;
+        state->mCbVecFunc[8](state);
+        st = state->mCbVecFunc[8] ? state->mCbVecTiming[8] : 0;
+        f = state->mFlag & 0x40;
     } else {
         f = 0;
     }
-    if (!(state->mUnk_08 & 0x100) && f == 0) {
+    if (!(state->mFlag & 0x100) && f == 0) {
         NNS_G3dGeFlushBuffer();
         reg_G3X_GXFIFO = 0x151110;
         reg_G3X_GXFIFO = 0;
@@ -506,22 +506,22 @@ void NNSi_G3dFuncSbc_BBY(Unk02058424 *state, u32 mode) {
     if (st != 3) {
         f = 0;
     } else {
-        state->mUnk_08 &= ~0x40;
-        state->mUnk_2c(state);
-        f = state->mUnk_08 & 0x40;
+        state->mFlag &= ~0x40;
+        state->mCbVecFunc[8](state);
+        f = state->mFlag & 0x40;
     }
     if (mode == 0x20 || mode == 0x60) {
         n++;
-        if (f == 0 && !(state->mUnk_08 & 0x100)) {
-            l4 = state->mUnk_00[2];
+        if (f == 0 && !(state->mFlag & 0x100)) {
+            l4 = state->mC[2];
             NNS_G3dGeBufferOP_N(19, &l4, 1);
         }
     }
-    state->mUnk_00 += n;
+    state->mC += n;
 }
 
-void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *state) {
-    Unk02058bb4C *b;
+void NNSi_G3dFuncSbc_NODEMIX(NNSG3dRS *state) {
+    NNSG3dResMdl *b;
     Unk02058bb4M *e;
     s64 f;
     u32 d;
@@ -532,11 +532,11 @@ void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *state) {
     Unk02058bb4N *n;
     s32 *o;
     s32 p;
-    b = state->mUnk_04->mUnk_04;
-    d = state->mUnk_00[2];
-    e = PTR_AT(Unk02058bb4M, b, b->mUnk_10);
+    b = state->mRenderObj->mResMdl;
+    d = state->mC[2];
+    e = PTR_AT(Unk02058bb4M, b, b->mOfsEvpMtx);
     f = 0;
-    h = state->mUnk_00 + 3;
+    h = state->mC + 3;
     MIi_CpuClearFast(0, &g, 84);
     NNS_G3dGeFlushBuffer();
     reg_G3_MTX_MODE = 0;
@@ -547,10 +547,10 @@ void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *state) {
     for (; i < d; i++) {
         u32 j;
         j = h[1];
-        m = (1 << (j & 31)) & *((volatile u32 *) (&state->mUnk_cc[j >> 5]));
+        m = (1 << (j & 31)) & *((volatile u32 *) (&state->mIsEvpCached[j >> 5]));
         n = PTR_AT(Unk02058bb4N, NNS_G3dRSOnGlb.mEvpCache, (j * 100));
         if (m == 0) {
-            state->mUnk_cc[j >> 5] |= (1 << (j & 31));
+            state->mIsEvpCached[j >> 5] |= (1 << (j & 31));
             reg_G3_MTX_RESTORE = h[0];
             reg_G3_MTX_MODE = 1;
             G3_MultMtx43(&e[j]);
@@ -610,36 +610,36 @@ void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *state) {
     reg_G3_MTX_MODE = 0;
     reg_G3_MTX_RESTORE = 1;
     reg_G3_MTX_MODE = 2;
-    reg_G3_MTX_STORE = state->mUnk_00[1];
-    state->mUnk_00 = state->mUnk_00 + (state->mUnk_00[2] + 1) * 3;
+    reg_G3_MTX_STORE = state->mC[1];
+    state->mC = state->mC + (state->mC[2] + 1) * 3;
 }
 
-void NNSi_G3dFuncSbc_CALLDL(Unk02058424 *state) {
-    u32 st = state->mUnk_34 ? state->mUnk_96 : 0;
+void NNSi_G3dFuncSbc_CALLDL(NNSG3dRS *state) {
+    u32 st = state->mCbVecFunc[10] ? state->mCbVecTiming[10] : 0;
     u32 f;
     u8 *p;
 
     if (st == 1) {
-        state->mUnk_08 &= ~0x40;
-        state->mUnk_34(state);
-        st = state->mUnk_34 ? state->mUnk_96 : 0;
-        f = state->mUnk_08 & 0x40;
+        state->mFlag &= ~0x40;
+        state->mCbVecFunc[10](state);
+        st = state->mCbVecFunc[10] ? state->mCbVecTiming[10] : 0;
+        f = state->mFlag & 0x40;
     } else {
         f = 0;
     }
-    if (!(state->mUnk_08 & 0x100) && f == 0) {
-        p = state->mUnk_00;
+    if (!(state->mFlag & 0x100) && f == 0) {
+        p = state->mC;
         NNS_G3dGeSendDL((u32 *) (p + (p[1] | p[2] << 8 | p[3] << 16 | p[4] << 24)),
                         p[5] | p[6] << 8 | p[7] << 16 | p[8] << 24);
     }
     if (st == 3) {
-        state->mUnk_08 &= ~0x40;
-        state->mUnk_34(state);
+        state->mFlag &= ~0x40;
+        state->mCbVecFunc[10](state);
     }
-    state->mUnk_00 += 9;
+    state->mC += 9;
 }
 
-void NNSi_G3dFuncSbc_ENVMAP(Unk02058424 *state) {
+void NNSi_G3dFuncSbc_ENVMAP(NNSG3dRS *state) {
     u32 l0;
     u32 l4;
     u32 l8;
@@ -652,28 +652,28 @@ void NNSi_G3dFuncSbc_ENVMAP(Unk02058424 *state) {
     u32 st;
     u32 f;
 
-    if (!(state->mUnk_08 & 0x200) && (state->mUnk_08 & 1)) {
-        if ((state->mUnk_b0->mUnk_10 & 0xc0000000) != 0x80000000) {
-            state->mUnk_b0->mUnk_10 &= ~0xc0000000;
-            state->mUnk_b0->mUnk_10 |= 0x80000000;
-            gEnvMapTexImageParamCommand[1] = state->mUnk_b0->mUnk_10;
+    if (!(state->mFlag & 0x200) && (state->mFlag & 1)) {
+        if ((state->mMatAnmResult->mPrmTexImage & 0xc0000000) != 0x80000000) {
+            state->mMatAnmResult->mPrmTexImage &= ~0xc0000000;
+            state->mMatAnmResult->mPrmTexImage |= 0x80000000;
+            gEnvMapTexImageParamCommand[1] = state->mMatAnmResult->mPrmTexImage;
             NNS_G3dGeBufferOP_N(gEnvMapTexImageParamCommand[0], &gEnvMapTexImageParamCommand[1], 1);
         }
         l0 = 3;
         NNS_G3dGeBufferOP_N(16, &l0, 1);
-        st = state->mUnk_3c ? state->mUnk_98 : 0;
+        st = state->mCbVecFunc[12] ? state->mCbVecTiming[12] : 0;
         if (st == 1) {
-            state->mUnk_08 &= ~0x40;
-            state->mUnk_3c(state);
-            st = state->mUnk_3c ? state->mUnk_98 : 0;
-            f = state->mUnk_08 & 0x40;
+            state->mFlag &= ~0x40;
+            state->mCbVecFunc[12](state);
+            st = state->mCbVecFunc[12] ? state->mCbVecTiming[12] : 0;
+            f = state->mFlag & 0x40;
         } else {
             f = 0;
         }
         if (f == 0) {
-            Unk02058424R *r = state->mUnk_b0;
-            u32 w = r->mUnk_2c;
-            u32 h = r->mUnk_2e;
+            NNSG3dMatAnmResult *r = state->mMatAnmResult;
+            u32 w = r->mOrigWidth;
+            u32 h = r->mOrigHeight;
 
             v[0] = w << 15;
             v[1] = -h << 15;
@@ -685,17 +685,17 @@ void NNSi_G3dFuncSbc_ENVMAP(Unk02058424 *state) {
             NNS_G3dGeBufferOP_N(34, &l4, 1);
         }
         if (st == 2) {
-            state->mUnk_08 &= ~0x40;
-            state->mUnk_3c(state);
-            st = state->mUnk_3c ? state->mUnk_98 : 0;
-            f = state->mUnk_08 & 0x40;
+            state->mFlag &= ~0x40;
+            state->mCbVecFunc[12](state);
+            st = state->mCbVecFunc[12] ? state->mCbVecTiming[12] : 0;
+            f = state->mFlag & 0x40;
         } else {
             f = 0;
         }
         if (f == 0) {
-            NNSG3dResMat *p = state->mUnk_d8;
+            NNSG3dResMat *p = state->mResMat;
             NNSG3dResDictEntryHeader *d = PTR_AT(NNSG3dResDictEntryHeader, &p->mDict, p->mDict.mOfsEntry);
-            Unk0205a094E *e = PTR_AT(Unk0205a094E, d, d->mSizeUnit * state->mUnk_00[1]);
+            Unk0205a094E *e = PTR_AT(Unk0205a094E, d, d->mSizeUnit * state->mC[1]);
             NNSG3dResMatData *k = PTR_AT(NNSG3dResMatData, p, e->mUnk_04);
             u32 g = k->mFlag;
 
@@ -717,9 +717,9 @@ void NNSi_G3dFuncSbc_ENVMAP(Unk02058424 *state) {
         if (st != 3) {
             f = 0;
         } else {
-            state->mUnk_08 &= ~0x40;
-            state->mUnk_3c(state);
-            f = state->mUnk_08 & 0x40;
+            state->mFlag &= ~0x40;
+            state->mCbVecFunc[12](state);
+            f = state->mFlag & 0x40;
         }
         if (f == 0) {
             l8 = 2;
@@ -741,10 +741,10 @@ void NNSi_G3dFuncSbc_ENVMAP(Unk02058424 *state) {
         l10 = 2;
         NNS_G3dGeBufferOP_N(16, &l10, 1);
     }
-    state->mUnk_00 += 3;
+    state->mC += 3;
 }
 
-void NNSi_G3dFuncSbc_PRJMAP(Unk02058424 *state) {
+void NNSi_G3dFuncSbc_PRJMAP(NNSG3dRS *state) {
     u32 l0;
     u32 l4;
     u32 l8;
@@ -753,29 +753,29 @@ void NNSi_G3dFuncSbc_PRJMAP(Unk02058424 *state) {
     s32 c[16];
     u32 st;
     u32 f;
-    if (!(state->mUnk_08 & 0x200) && state->mUnk_08 & 1) {
+    if (!(state->mFlag & 0x200) && state->mFlag & 1) {
         NNS_G3dGetCurrentMtx(m, 0);
         l0 = 30;
         NNS_G3dGeBufferOP_N(19, &l0, 1);
-        if ((state->mUnk_b0->mUnk_10 & 0xc0000000) != 0xc0000000) {
-            state->mUnk_b0->mUnk_10 &= ~0xc0000000;
-            state->mUnk_b0->mUnk_10 |= 0xc0000000;
-            gPrjMapTexImageParamCommand[1] = state->mUnk_b0->mUnk_10;
+        if ((state->mMatAnmResult->mPrmTexImage & 0xc0000000) != 0xc0000000) {
+            state->mMatAnmResult->mPrmTexImage &= ~0xc0000000;
+            state->mMatAnmResult->mPrmTexImage |= 0xc0000000;
+            gPrjMapTexImageParamCommand[1] = state->mMatAnmResult->mPrmTexImage;
             NNS_G3dGeBufferOP_N(gPrjMapTexImageParamCommand[0], &gPrjMapTexImageParamCommand[1], 1);
         }
-        st = state->mUnk_40 ? state->mUnk_99 : 0;
+        st = state->mCbVecFunc[13] ? state->mCbVecTiming[13] : 0;
         if (st == 1) {
-            state->mUnk_08 &= ~0x40;
-            state->mUnk_40(state);
-            st = state->mUnk_40 ? state->mUnk_99 : 0;
-            f = state->mUnk_08 & 0x40;
+            state->mFlag &= ~0x40;
+            state->mCbVecFunc[13](state);
+            st = state->mCbVecFunc[13] ? state->mCbVecTiming[13] : 0;
+            f = state->mFlag & 0x40;
         } else {
             f = 0;
         }
         if (f == 0) {
-            Unk02058424R *r = state->mUnk_b0;
-            u32 h = r->mUnk_2e;
-            u32 w = r->mUnk_2c;
+            NNSG3dMatAnmResult *r = state->mMatAnmResult;
+            u32 h = r->mOrigHeight;
+            u32 w = r->mOrigWidth;
             gPrjMapTextureMtx[0] = w << 15;
             gPrjMapTextureMtx[5] = -h << 15;
             gPrjMapTextureMtx[12] = w << 15;
@@ -783,17 +783,17 @@ void NNSi_G3dFuncSbc_PRJMAP(Unk02058424 *state) {
             NNS_G3dGeBufferOP_N(22, gPrjMapTextureMtx, 16);
         }
         if (st == 2) {
-            state->mUnk_08 &= ~0x40;
-            state->mUnk_40(state);
-            st = state->mUnk_40 ? state->mUnk_99 : 0;
-            f = state->mUnk_08 & 0x40;
+            state->mFlag &= ~0x40;
+            state->mCbVecFunc[13](state);
+            st = state->mCbVecFunc[13] ? state->mCbVecTiming[13] : 0;
+            f = state->mFlag & 0x40;
         } else {
             f = 0;
         }
         if (f == 0) {
-            NNSG3dResMat *p = state->mUnk_d8;
+            NNSG3dResMat *p = state->mResMat;
             NNSG3dResDictEntryHeader *d = PTR_AT(NNSG3dResDictEntryHeader, &p->mDict, p->mDict.mOfsEntry);
-            Unk0205a094E *e = PTR_AT(Unk0205a094E, d, d->mSizeUnit * state->mUnk_00[1]);
+            Unk0205a094E *e = PTR_AT(Unk0205a094E, d, d->mSizeUnit * state->mC[1]);
             NNSG3dResMatData *k = PTR_AT(NNSG3dResMatData, p, e->mUnk_04);
             u32 g = k->mFlag;
             if (g & 0x2000) {
@@ -813,9 +813,9 @@ void NNSi_G3dFuncSbc_PRJMAP(Unk02058424 *state) {
         if (st != 3) {
             f = 0;
         } else {
-            state->mUnk_08 &= ~0x40;
-            state->mUnk_40(state);
-            f = state->mUnk_08 & 0x40;
+            state->mFlag &= ~0x40;
+            state->mCbVecFunc[13](state);
+            f = state->mFlag & 0x40;
         }
         if (f == 0) {
             if (NNS_G3dGlb.mFlag & 1) {
@@ -846,5 +846,5 @@ void NNSi_G3dFuncSbc_PRJMAP(Unk02058424 *state) {
         lc = 30;
         NNS_G3dGeBufferOP_N(20, &lc, 1);
     }
-    state->mUnk_00 += 3;
+    state->mC += 3;
 }

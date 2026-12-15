@@ -1,6 +1,7 @@
 #include "code_020539c4.h"
 #include "code_01ffc968.h"
 #include "code_02054a64.h"
+#include "code_0204f4e0.h"
 #include "code_0205582c.h"
 #include "autoload_3/root_list_and_random_state.h"
 #include "code_0205339c.h"
@@ -37,7 +38,7 @@ void SPLEmitter_EmitParticles(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
             a->mUnk_50.y = -FX_Div(c->mRows[1].z, c->mRows[3].z);
             a->mUnk_50.z = -FX_Div(c->mRows[2].z, c->mRows[3].z);
         }
-        SPLEmitter_ComputeOrthogonalAxes((Unk02054c94 *) a);
+        SPLEmitter_ComputeOrthogonalAxes((ParticleEmitter *) a);
     }
     i = 0;
     if (j <= 0) {
@@ -67,7 +68,7 @@ void SPLEmitter_EmitParticles(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                 v.x = MUL_FIXED12_ROUNDED(v.x, a->mUnk_5c);
                 v.y = MUL_FIXED12_ROUNDED(v.y, a->mUnk_5c);
                 v.z = 0;
-                SPLUtil_TiltCoordinates(&p->mOffset, &v, (Unk02054c94 *) a);
+                SPLUtil_TiltCoordinates(&p->mOffset, &v, (ParticleEmitter *) a);
                 break;
             }
             case 3: {
@@ -84,7 +85,7 @@ void SPLEmitter_EmitParticles(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                 v.x = MUL_FIXED12_ROUNDED(e, a->mUnk_5c);
                 v.y = MUL_FIXED12_ROUNDED(g, a->mUnk_5c);
                 v.z = 0;
-                SPLUtil_TiltCoordinates(&p->mOffset, &v, (Unk02054c94 *) a);
+                SPLUtil_TiltCoordinates(&p->mOffset, &v, (ParticleEmitter *) a);
                 break;
             }
             case 4:
@@ -104,7 +105,7 @@ void SPLEmitter_EmitParticles(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                                           ((s32) ((func_020539c4_inline() >> 23) << 12) - 0x100000) >> 8);
                 v.y = MUL_FIXED12_ROUNDED(MUL_FIXED12_ROUNDED(v.y, a->mUnk_5c),
                                           ((s32) ((func_020539c4_inline() >> 23) << 12) - 0x100000) >> 8);
-                SPLUtil_TiltCoordinates(&p->mOffset, &v, (Unk02054c94 *) a);
+                SPLUtil_TiltCoordinates(&p->mOffset, &v, (ParticleEmitter *) a);
                 break;
             }
             case 8: {
@@ -158,7 +159,7 @@ void SPLEmitter_EmitParticles(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                 v.x = MUL_FIXED12_ROUNDED(p->mVelocity.x, a->mUnk_5c);
                 v.y = MUL_FIXED12_ROUNDED(p->mVelocity.y, a->mUnk_5c);
                 v.z = (a->mUnk_60 * (s32) (func_020539c4_inline() >> 23) - (a->mUnk_60 << 8)) >> 8;
-                SPLUtil_TiltCoordinates(&p->mOffset, &v, (Unk02054c94 *) a);
+                SPLUtil_TiltCoordinates(&p->mOffset, &v, (ParticleEmitter *) a);
                 break;
             }
             case 7: {
@@ -170,7 +171,7 @@ void SPLEmitter_EmitParticles(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                 v.y = MUL_FIXED12_ROUNDED(MUL_FIXED12_ROUNDED(p->mVelocity.y, a->mUnk_5c),
                                           ((s32) ((func_020539c4_inline() >> 23) << 12) - 0x100000) >> 8);
                 v.z = (a->mUnk_60 * (s32) (func_020539c4_inline() >> 23) - (a->mUnk_60 << 8)) >> 8;
-                SPLUtil_TiltCoordinates(&p->mOffset, &v, (Unk02054c94 *) a);
+                SPLUtil_TiltCoordinates(&p->mOffset, &v, (ParticleEmitter *) a);
                 break;
             }
             case 10:

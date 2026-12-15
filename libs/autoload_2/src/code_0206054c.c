@@ -242,33 +242,33 @@ void NNSi_SndArcStrmMain(void) {
     s16 *t;
     s32 i;
     s32 r;
-    Unk0205f7fcP *p;
+    NNSSndStrmPlayer *p;
     u32 a;
     for (p = gStreamPlayers, i = 0, t = sStrmPlayer; i < 4; i++, p++) {
-        if (!p->mUnk_000.mActiveFlag) {
+        if (!p->mActiveFlag) {
             continue;
         }
-        if (p->mUnk_000.mFinishCounter == 0) {
+        if (p->mFinishCounter == 0) {
             ForceStopStrm_(p);
             continue;
         }
-        if (p->mUnk_000.mStartFlag && p->mUnk_000.mPrepareFlag != 0) {
-            NNS_SndStrmStart(&p->mUnk_000.mStream);
-            p->mUnk_000.mPlayFlag = 1;
-            p->mUnk_000.mStartFlag = 0;
+        if (p->mStartFlag && p->mPrepareFlag != 0) {
+            NNS_SndStrmStart(&p->mStream);
+            p->mPlayFlag = 1;
+            p->mStartFlag = 0;
         }
-        if (!p->mUnk_000.mPlayFlag) {
+        if (!p->mPlayFlag) {
             continue;
         }
-        NNSi_SndFaderUpdate(&p->mUnk_000.mFader);
-        r = sStrmPlayer[p->mUnk_000.mInitVolume];
-        a = sStrmPlayer[NNSi_SndFaderGet(&p->mUnk_000.mFader) >> 8];
+        NNSi_SndFaderUpdate(&p->mFader);
+        r = sStrmPlayer[p->mInitVolume];
+        a = sStrmPlayer[NNSi_SndFaderGet(&p->mFader) >> 8];
         r = a + r;
-        if (r != p->mUnk_000.mVolume) {
-            NNS_SndStrmSetVolume(&p->mUnk_000.mStream, r);
-            p->mUnk_000.mVolume = r;
+        if (r != p->mVolume) {
+            NNS_SndStrmSetVolume(&p->mStream, r);
+            p->mVolume = r;
         }
-        if (p->mUnk_000.mFadeOutFlag && NNSi_SndFaderIsFinished(&p->mUnk_000.mFader) != 0) {
+        if (p->mFadeOutFlag && NNSi_SndFaderIsFinished(&p->mFader) != 0) {
             ForceStopStrm_(p);
         }
     }

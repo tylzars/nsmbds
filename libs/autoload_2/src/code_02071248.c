@@ -210,7 +210,7 @@ done:
     return ret;
 }
 
-void WmDataSharingSetDataCallback(Unk0207176c *a) {
+void WmDataSharingSetDataCallback(PortSendCallbackMessage *a) {
     WMArm9Buf *w;
     WMDataSharingInfo *d;
     void (*cb)(void *);
@@ -246,7 +246,7 @@ void WmDataSharingSetDataCallback(Unk0207176c *a) {
     }
 }
 
-void WmDataSharingReceiveCallback_Parent(Unk0207176c *portMessage) {
+void WmDataSharingReceiveCallback_Parent(PortSendCallbackMessage *portMessage) {
     WMDataSharingInfo *d;
     u16 n;
     u32 i;
@@ -300,7 +300,7 @@ void WmDataSharingReceiveCallback_Parent(Unk0207176c *portMessage) {
     }
 }
 
-void WmDataSharingReceiveCallback_Child(Unk0207176c *a) {
+void WmDataSharingReceiveCallback_Child(PortSendCallbackMessage *a) {
     WMDataSharingInfo *d;
     u16 aid;
     u32 len;

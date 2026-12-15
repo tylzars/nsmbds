@@ -28,10 +28,10 @@ typedef struct NNSGfdFrmPlttVramManager {
     /* 08 */ u32 mSzTotal;
 } NNSGfdFrmPlttVramManager;
 
-typedef struct Unk02057210A {
+typedef struct NNSG2dBinaryBlockHeader {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;
-} Unk02057210A;
+} NNSG2dBinaryBlockHeader;
 
 typedef struct Unk02057268C {
     /* 00 */ u16 mUnk_00;
@@ -100,7 +100,7 @@ void NNS_GfdGetFrmPlttVramState(u32 *a);
 s32 NNS_GfdFreeFrmPlttVram(void);
 u32 NNS_GfdAllocFrmPlttVram(u32 szByte, u32 bPltt4, u32 allocFrom);
 void NNS_GfdInitFrmPlttVramManager(u32 szByte, u32 useAsDefault);
-Unk02057210A *FindPartByTag(NNSiFndArchiveHeader *a, u32 b);
+NNSG2dBinaryBlockHeader *FindPartByTag(NNSiFndArchiveHeader *a, u32 b);
 void *NNS_G2dFontGetCharWidthsFromIndex(NNSG2dFont *pFont, u32 idx);
 u16 NNS_G2dFontFindGlyphIndex(NNSG2dFont *pFont, u32 code);
 void NNS_G2dFontInitUTF16(NNSG2dFont *pFont, void *pNftrFile);
