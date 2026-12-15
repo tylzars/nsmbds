@@ -20,10 +20,10 @@ void SPLManager_DrawParticles(SPLManager *mgr) {
     void (*f)(SPLManager *, ParticleInstance *);
     void (*g)(ParticleTexture *);
 
-    n = mgr->mUnk_40;
+    n = mgr->mRenderStateEmitter;
     r = n->mUnk_20->mUnk_00;
     f = 0;
-    SPLUtil_SetTexture(&mgr->mUnk_2c[r->mUnk_4b]);
+    SPLUtil_SetTexture(&mgr->mTextures[r->mUnk_4b]);
     switch (r->mUnk_00.mUnk_t) {
     case 0:
         f = SPLDraw_Billboard;
@@ -51,7 +51,7 @@ void SPLManager_DrawParticles(SPLManager *mgr) {
         return;
     }
     do {
-        g(&mgr->mUnk_2c[p->mTextureIndex]);
+        g(&mgr->mTextures[p->mTextureIndex]);
         f(mgr, p);
         p = p->mNext;
     } while (p != 0);
@@ -63,13 +63,13 @@ void SPLManager_DrawChildParticles(SPLManager *mgr) {
     ParticleInstance *p;
     void (*f)(SPLManager *, ParticleInstance *);
 
-    n = mgr->mUnk_40;
+    n = mgr->mRenderStateEmitter;
     f = 0;
     e = n->mUnk_20;
     if (e->mUnk_00->mUnk_00.mUnk_b16 == 0) {
         return;
     }
-    SPLUtil_SetTexture(&mgr->mUnk_2c[e->mUnk_14->mUnk_0f]);
+    SPLUtil_SetTexture(&mgr->mTextures[e->mUnk_14->mUnk_0f]);
     switch (e->mUnk_14->mUnk_0b) {
     case 0:
         f = SPLDraw_Child_Billboard;
@@ -100,7 +100,7 @@ void SPLManager_DrawChildParticles(SPLManager *mgr) {
 void SPLManager_DoDraw(SPLManager *mgr) {
     Unk0204f4e0R *r;
 
-    r = mgr->mUnk_40->mUnk_20->mUnk_00;
+    r = mgr->mRenderStateEmitter->mUnk_20->mUnk_00;
     if (r->mUnk_00.mUnk_b21 != 0) {
         SPLManager_DrawChildParticles(mgr);
         if (r->mUnk_00.mUnk_b22 == 0) {
@@ -115,7 +115,7 @@ void SPLManager_DoDraw(SPLManager *mgr) {
 }
 
 void EmitParticlesWithManagerArg(SPLManager *a, ParticleEmitter *b, ParticleList *c) {
-    SPLEmitter_EmitParticles((Unk020539c4 *) b, c, a->mUnk_44);
+    SPLEmitter_EmitParticles((Unk020539c4 *) b, c, a->mRenderStateViewMatrix);
 }
 
 s32 SPLUtil_AllocTextureVRAM(s32 size, s32 is4x4) {
@@ -136,8 +136,8 @@ SPLManager *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParti
 
     m = alloc(76);
     MI_CpuFill8(m, 0, 76);
-    m->mUnk_34 = maxEmitters;
-    m->mUnk_36 = maxParticles;
+    m->mMaxEmitters = maxEmitters;
+    m->mMaxParticles = maxParticles;
     m->mUnk_0a = minPolyId;
     m->mUnk_0b = maxPolyId;
     m->mUnk_0c = m->mUnk_0a;
@@ -151,8 +151,8 @@ SPLManager *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParti
     m->mUnk_04.mUnk_00 = 0;
     m->mUnk_10.mUnk_00 = 0;
     m->mUnk_1c.mFront = 0;
-    m->mUnk_3c = 0;
-    m->mUnk_48 = 0;
+    m->mMiscPolygonAttr = 0;
+    m->mCurrentCycle = 0;
     p = alloc(maxEmitters * 164);
     MI_CpuFill8(p, 0, maxEmitters * 164);
     for (i = 0; i < maxEmitters; i++) {
@@ -165,10 +165,10 @@ SPLManager *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParti
         SPLList_PushFront(&m->mUnk_1c, q);
         q = q + 68;
     }
-    m->mUnk_28 = 0;
-    m->mUnk_2c = 0;
-    m->mUnk_32 = 0;
-    m->mUnk_30 = m->mUnk_32;
+    m->mResources = 0;
+    m->mTextures = 0;
+    m->mTexCount = 0;
+    m->mResCount = m->mTexCount;
     return m;
 }
 
@@ -181,13 +181,13 @@ void SPLManager_LoadResources(SPLManager *mgr, ParticleFileHeader *data) {
     ParticleTexture *g;
     ParticleTextureHeader *x;
 
-    mgr->mUnk_30 = data->mResCount;
-    mgr->mUnk_32 = data->mTexCount;
+    mgr->mResCount = data->mResCount;
+    mgr->mTexCount = data->mTexCount;
     o = 32;
-    mgr->mUnk_28 = mgr->mUnk_00(mgr->mUnk_30 << 5);
-    MI_CpuFill8(mgr->mUnk_28, 0, mgr->mUnk_30 << 5);
-    for (i = 0; i < mgr->mUnk_30; i++) {
-        e = &mgr->mUnk_28[i];
+    mgr->mResources = mgr->mUnk_00(mgr->mResCount << 5);
+    MI_CpuFill8(mgr->mResources, 0, mgr->mResCount << 5);
+    for (i = 0; i < mgr->mResCount; i++) {
+        e = &mgr->mResources[i];
         e->mUnk_00 = (Unk0204f4e0R *) ((u8 *) data + o);
         h = e->mUnk_00->mUnk_00;
         o += 96;
@@ -264,10 +264,10 @@ void SPLManager_LoadResources(SPLManager *mgr, ParticleFileHeader *data) {
             e->mUnk_18 = 0;
         }
     }
-    mgr->mUnk_2c = mgr->mUnk_00(mgr->mUnk_32 * 20);
-    MI_CpuFill8(mgr->mUnk_2c, 0, mgr->mUnk_32 * 20);
-    for (i = 0; i < mgr->mUnk_32; i++) {
-        g = &mgr->mUnk_2c[i];
+    mgr->mTextures = mgr->mUnk_00(mgr->mTexCount * 20);
+    MI_CpuFill8(mgr->mTextures, 0, mgr->mTexCount * 20);
+    for (i = 0; i < mgr->mTexCount; i++) {
+        g = &mgr->mTextures[i];
         x = (ParticleTextureHeader *) ((u8 *) data + o);
         g->mHeader = x;
         g->mWidth = 1 << (x->mImageParam.mSizeS + 3);
@@ -284,11 +284,11 @@ s32 SPLManager_UploadTexturesEx(SPLManager *mgr, s32 (*vramAlloc)(s32, s32)) {
     s32 r;
 
     GX_BeginLoadTex();
-    for (i = 0; i < mgr->mUnk_32; i++) {
-        e = &mgr->mUnk_2c[i];
+    for (i = 0; i < mgr->mTexCount; i++) {
+        e = &mgr->mTextures[i];
         p = e->mHeader;
         if (p->mImageParam.mSharesTexture != 0) {
-            e->mTextureVramAddr = mgr->mUnk_2c[p->mImageParam.mSharedTextureIndex].mTextureVramAddr;
+            e->mTextureVramAddr = mgr->mTextures[p->mImageParam.mSharedTextureIndex].mTextureVramAddr;
         } else {
             r = vramAlloc(p->mTextureSize, p->mImageParam.mFormat == 5);
             GX_LoadTex(e->mHeader + 1, r, p->mTextureSize);
@@ -306,8 +306,8 @@ s32 SPLManager_UploadPalettesEx(SPLManager *mgr, s32 (*vramAlloc)(s32, s32)) {
     s32 r;
 
     GX_BeginLoadTexPltt();
-    for (i = 0; i < mgr->mUnk_32; i++) {
-        e = &mgr->mUnk_2c[i];
+    for (i = 0; i < mgr->mTexCount; i++) {
+        e = &mgr->mTextures[i];
         p = e->mHeader;
         r = 0;
         if (p->mPaletteSize != 0) {
@@ -345,7 +345,7 @@ void SPLManager_Update(SPLManager *mgr) {
                 }
             }
             if (n->mUnk_24_c == 0) {
-                if (n->mUnk_84_b == 0 || mgr->mUnk_48 == n->mUnk_84_b - 1) {
+                if (n->mUnk_84_b == 0 || mgr->mCurrentCycle == n->mUnk_84_b - 1) {
                     SPLEmitter_Update(mgr, (Unk0204ff64N *) n);
                 }
             }
@@ -360,8 +360,8 @@ void SPLManager_Update(SPLManager *mgr) {
             n = m;
         } while (m != 0);
     }
-    mgr->mUnk_48 += 1;
-    if (mgr->mUnk_48 > 1) {
-        mgr->mUnk_48 = 0;
+    mgr->mCurrentCycle += 1;
+    if (mgr->mCurrentCycle > 1) {
+        mgr->mCurrentCycle = 0;
     }
 }

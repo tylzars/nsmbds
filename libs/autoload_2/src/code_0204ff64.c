@@ -40,7 +40,7 @@ void SPLEmitter_Update(SPLManager *mgr, Unk0204ff64N *emtr) {
     if (r->mUnk_40 == 0 || emtr->mUnk_4c < r->mUnk_40) {
         if (emtr->mUnk_4c % emtr->mUnk_84 == 0 && emtr->mUnk_24_0 == 0 && emtr->mUnk_24_1 == 0 &&
             emtr->mUnk_24_4 != 0) {
-            SPLEmitter_EmitParticles((Unk020539c4 *) emtr, &mgr->mUnk_1c, mgr->mUnk_44);
+            SPLEmitter_EmitParticles((Unk020539c4 *) emtr, &mgr->mUnk_1c, mgr->mRenderStateViewMatrix);
         }
     }
     if (h.mUnk_b8 != 0) {

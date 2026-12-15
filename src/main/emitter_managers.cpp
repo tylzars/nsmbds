@@ -132,7 +132,7 @@ void EmitterManagerHolder::InitEmitterManagers(s32 resourceFileIndex) {
     mFirstEmitterManager =
         SPLManager_Create((void *(*) (u32)) AllocEmitterPoolBytes, gFirstMaxEmitters, gFirstMaxParticles, 15, 16, 62);
     if (GetMainFunctionIndex() == 0) {
-        mFirstEmitterManager->mUnk_3c = 0;
+        mFirstEmitterManager->mMiscPolygonAttr = 0;
         hasLinkSessionKind = 0;
         if (gLinkSessionKind != 0) {
             hasLinkSessionKind = 1;
@@ -143,7 +143,7 @@ void EmitterManagerHolder::InitEmitterManagers(s32 resourceFileIndex) {
             mFirstResourceFile = AcquireHeapFileInActiveSlots(gFirstResourceFileIds[resourceFileIndex], 0);
         }
     } else {
-        mFirstEmitterManager->mUnk_3c = 0x8000;
+        mFirstEmitterManager->mMiscPolygonAttr = 0x8000;
         mFirstResourceFile = GetMgvsEmitterResourceFile();
     }
     SPLManager_LoadResources(mFirstEmitterManager, (struct ParticleFileHeader *) mFirstResourceFile);
@@ -198,7 +198,7 @@ void EmitterManagerHolder::InitSecondEmitterManager() {
 
     mSecondEmitterManager =
         SPLManager_Create((void *(*) (u32)) AllocEmitterPoolBytes, gSecondMaxEmitters, gSecondMaxParticles, 15, 16, 62);
-    mSecondEmitterManager->mUnk_3c = 0;
+    mSecondEmitterManager->mMiscPolygonAttr = 0;
     mSecondResourceFile = AcquireHeapFileInActiveSlots(LookupSecondResourceFileId(), 0);
     SPLManager_LoadResources(mSecondEmitterManager, (struct ParticleFileHeader *) mSecondResourceFile);
     SPLManager_UploadTextures(mSecondEmitterManager);
@@ -676,7 +676,7 @@ void SetSecondManagerPolygonAttrBits(s32 a) {
         return;
     }
     if (emitterManagers->mSecondEmitterManager != NULL) {
-        emitterManagers->mSecondEmitterManager->mUnk_3c = a;
+        emitterManagers->mSecondEmitterManager->mMiscPolygonAttr = a;
     }
 }
 
@@ -687,7 +687,7 @@ void ClearSecondManagerPolygonAttrBits(void) {
         return;
     }
     if (emitterManagers->mSecondEmitterManager != NULL) {
-        emitterManagers->mSecondEmitterManager->mUnk_3c = 0;
+        emitterManagers->mSecondEmitterManager->mMiscPolygonAttr = 0;
     }
 }
 
@@ -780,7 +780,7 @@ s32 CreateEmitterEntry(EmitterEntry *emitterEntry, u32 handle, u32 emitterIndex,
                        const s16 *optionalHalfwords, const s32 *optionalWord, const s16 *optionalHalfword,
                        EmitterKeeper *emitterKeeper) {
     SPLManager *activeEmitterManager = gActiveEmitterManager;
-    Unk0204f4e0R *emitterBlock = activeEmitterManager->mUnk_28[emitterIndex].mUnk_00;
+    Unk0204f4e0R *emitterBlock = activeEmitterManager->mResources[emitterIndex].mUnk_00;
     emitterBlock->mUnk_00.mUnk_b14 = 0;
     emitterEntry->mEmitter = SPLManager_CreateEmitter(activeEmitterManager, emitterIndex, position);
     if (emitterEntry->mEmitter == NULL) {

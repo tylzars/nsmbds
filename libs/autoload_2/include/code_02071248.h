@@ -10,7 +10,7 @@ extern "C" {
 
 typedef struct PortSendCallbackMessage {
     /* 00 */ u8 mUnk_00[2];
-    /* 02 */ u16 mUnk_02;
+    /* 02 */ u16 mResultCode;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u8 mUnk_06[4];
     /* 0a */ u16 mUnk_0a;
@@ -18,9 +18,9 @@ typedef struct PortSendCallbackMessage {
     /* 10 */ u16 mUnk_10;
     /* 12 */ u16 mUnk_12;
     /* 14 */ u8 mUnk_14[6];
-    /* 1a */ u16 mUnk_1a;
+    /* 1a */ u16 mSeqNo;
     /* 1c */ WMDataSharingInfo *mUnk_1c;
-    /* 20 */ WMDataSharingInfo *mUnk_20;
+    /* 20 */ WMDataSharingInfo *mDataSharingInfo;
 } PortSendCallbackMessage;
 
 s32 WM_EndKeySharing(WMDataSharingInfo *buf);

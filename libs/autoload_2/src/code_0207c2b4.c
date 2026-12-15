@@ -72,7 +72,7 @@ void MBi_ClearParentPieceBuffer(s32 child) {
         return;
     }
     MI_CpuFill8(&req_buf->mUnk_000[child - 1], 0, 30);
-    req_buf->mUnk_1e0[child - 1] = 0;
+    req_buf->mDataBmp[child - 1] = 0;
 }
 
 u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *message, u8 *output) {
@@ -144,7 +144,7 @@ void *MBi_ReceiveRequestDataPiece(Unk0207c474 *message, s32 child) {
         return 0;
     }
     MI_CpuCopy8(message->mUnk_03, (u8 *) &t->mUnk_000[child - 1] + c * gPieceSizes.mPieceSize, gPieceSizes.mPieceSize);
-    req_buf->mUnk_1e0[child - 1] |= 1 << c;
+    req_buf->mDataBmp[child - 1] |= 1 << c;
     if (IsGetAllRequestData(child) != 0) {
         return &req_buf->mUnk_000[child - 1];
     }
@@ -155,7 +155,7 @@ s32 IsGetAllRequestData(s32 child) {
     u16 i;
 
     for (i = 0; i < gPieceSizes.mPieceCount; i++) {
-        if ((req_buf->mUnk_1e0[child - 1] & (1 << i)) == 0) {
+        if ((req_buf->mDataBmp[child - 1] & (1 << i)) == 0) {
             return 0;
         }
     }

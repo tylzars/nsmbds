@@ -152,7 +152,7 @@ u16 GetGlyphIndex(NNSG2dFontCodeMap *pMap, u32 code) {
 
 void NNS_G2dFontInitUTF16(NNSG2dFont *pFont, void *pNftrFile) {
     pFont->mUnk_08 = NNSi_G2dGetUnpackedFont(pNftrFile, pFont) - 1;
-    pFont->mUnk_0a = pFont->mUnk_08 != 0 ? 2 : 3;
+    pFont->mWidthEntrySize = pFont->mUnk_08 != 0 ? 2 : 3;
     pFont->mUnk_04 = NNSi_G2dSplitCharUTF16;
 }
 
@@ -177,7 +177,7 @@ void *NNS_G2dFontGetCharWidthsFromIndex(NNSG2dFont *pFont, u32 idx) {
     d = c->mUnk_0c;
     while (d != 0) {
         if (d->mUnk_00 <= idx && idx <= d->mUnk_02) {
-            return (u8 *) (d + 1) + pFont->mUnk_0a * (idx - d->mUnk_00);
+            return (u8 *) (d + 1) + pFont->mWidthEntrySize * (idx - d->mUnk_00);
         }
         d = d->mUnk_04;
     }

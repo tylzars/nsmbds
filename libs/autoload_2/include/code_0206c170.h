@@ -7,13 +7,13 @@ extern "C" {
 #endif
 
 typedef struct MICWork {
-    /* 00 */ vu32 mUnk_00;
-    /* 04 */ void (*mUnk_04)(u32, u32);
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ void (*mUnk_10)(u32, u32);
-    /* 14 */ u32 mUnk_14;
-    /* 18 */ u16 *mUnk_18;
+    /* 00 */ vu32 mLock;
+    /* 04 */ void (*mCallback)(u32, u32);
+    /* 08 */ u32 mCallbackArg;
+    /* 0c */ u32 mCommonResult;
+    /* 10 */ void (*mFull)(u32, u32);
+    /* 14 */ u32 mFullArg;
+    /* 18 */ u16 *mDstBuf;
 } MICWork;
 
 typedef union Unk0206c200 {

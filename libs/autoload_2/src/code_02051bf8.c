@@ -11,7 +11,7 @@
 #include "code_020533dc.h"
 #include "code_02066e98.h"
 
-#define RES (mgr->mUnk_40->mUnk_20->mUnk_00)
+#define RES (mgr->mRenderStateEmitter->mUnk_20->mUnk_00)
 
 void SPLDraw_Child_DirectionalBillboard(SPLManager *mgr, ParticleInstance *ptcl) {
     Vec3 u;
@@ -29,10 +29,10 @@ void SPLDraw_Child_DirectionalBillboard(SPLManager *mgr, ParticleInstance *ptcl)
     s32 y;
     s32 z;
 
-    m = mgr->mUnk_44;
+    m = mgr->mRenderStateViewMatrix;
     j = ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1);
     factor = RES->mUnk_34;
-    WriteG3PolygonAttr(mgr->mUnk_3c, 0, 3, ptcl->mPolygonId, j >> 5, 0);
+    WriteG3PolygonAttr(mgr->mMiscPolygonAttr, 0, 3, ptcl->mPolygonId, j >> 5, 0);
     reg_G3_POLYGON_ATTR;
     if ((j >> 5) == 0) {
         return;
@@ -60,7 +60,7 @@ void SPLDraw_Child_DirectionalBillboard(SPLManager *mgr, ParticleInstance *ptcl)
         f.x = ptcl->mOffset.x + ptcl->mEmitterPosition.x;
         f.y = ptcl->mOffset.y + ptcl->mEmitterPosition.y;
         f.z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
-        if (mgr->mUnk_40->mUnk_20->mUnk_14->mUnk_10_e == 0) {
+        if (mgr->mRenderStateEmitter->mUnk_20->mUnk_14->mUnk_10_e == 0) {
             VEC_Normalize(&ptcl->mVelocity, &g);
         } else {
             VEC_Normalize(&ptcl->mOffset, &g);
@@ -144,8 +144,8 @@ void SPLDraw_Child_DirectionalBillboard(SPLManager *mgr, ParticleInstance *ptcl)
         G3_MultMtx43(&e);
     }
     y = ptcl->mColor;
-    z = mgr->mUnk_40->mUnk_76;
+    z = mgr->mRenderStateEmitter->mUnk_76;
     reg_G3_COLOR = (u16) ((((y & 31) * (z & 31)) >> 5) | ((((y & 0x3e0) * (z & 0x3e0)) >> 15) << 5)
                           | ((((y & 0x7c00) * (z & 0x7c00)) >> 25) << 10));
-    SPLUtil_DrawXYPlane(mgr->mUnk_40->mUnk_80, mgr->mUnk_40->mUnk_82, 0, 0);
+    SPLUtil_DrawXYPlane(mgr->mRenderStateEmitter->mUnk_80, mgr->mRenderStateEmitter->mUnk_82, 0, 0);
 }

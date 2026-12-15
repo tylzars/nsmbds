@@ -17,14 +17,14 @@ void SPLManager_Draw(SPLManager *mgr, MtxFx43 *viewMatrix) {
     ParticleEmitter *n;
 
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
-    mgr->mUnk_44 = viewMatrix;
+    mgr->mRenderStateViewMatrix = viewMatrix;
     if (mgr->mUnk_0e == 0) {
         n = mgr->mUnk_04.mUnk_00;
         if (n == 0) {
             return;
         }
         do {
-            mgr->mUnk_40 = n;
+            mgr->mRenderStateEmitter = n;
             if (n->mUnk_24_d == 0) {
                 SPLManager_DoDraw(mgr);
             }
@@ -36,7 +36,7 @@ void SPLManager_Draw(SPLManager *mgr, MtxFx43 *viewMatrix) {
             return;
         }
         do {
-            mgr->mUnk_40 = n;
+            mgr->mRenderStateEmitter = n;
             if (n->mUnk_24_d == 0) {
                 SPLManager_DoDraw(mgr);
             }
@@ -50,7 +50,7 @@ ParticleEmitter *SPLManager_CreateEmitter(SPLManager *mgr, s32 resourceId, Vec3 
 
     if (mgr->mUnk_10.mUnk_00 != 0) {
         n = (ParticleEmitter *) SPLList_PopFront((ParticleList *) &mgr->mUnk_10);
-        SPLEmitter_Init(n, mgr->mUnk_28 + resourceId, pos);
+        SPLEmitter_Init(n, mgr->mResources + resourceId, pos);
         SPLList_PushFront((ParticleList *) &mgr->mUnk_04, (ParticleInstance *) n);
         if (n->mUnk_20->mUnk_00->mUnk_00.mUnk_b14 != 0) {
             n = 0;
@@ -65,7 +65,7 @@ ParticleEmitter *SPLManager_CreateEmitterWithCallback(SPLManager *mgr, s32 resou
 
     if (mgr->mUnk_10.mUnk_00 != 0) {
         n = (ParticleEmitter *) SPLList_PopFront((ParticleList *) &mgr->mUnk_10);
-        SPLEmitter_Init(n, mgr->mUnk_28 + resourceId, pos);
+        SPLEmitter_Init(n, mgr->mResources + resourceId, pos);
         if (initCallback != 0) {
             initCallback(n, param);
         }

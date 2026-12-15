@@ -377,23 +377,23 @@ void MBi_MakeGameInfo(GameInfoEntry *entry, MBGameRegistry *params, void *record
     u32 e;
 
     MIi_CpuClear16(0, entry, 0x4c0);
-    entry->mUnk_4b2 = 0;
+    entry->mDataAttr = 0;
     d = MBi_ReadIconInfo(params->mIconCharPathp, entry, 1) == 0;
     e = MBi_ReadIconInfo(params->mIconPalettePathp, entry, 0) == 0;
     if (d | e) {
-        entry->mUnk_4b2 = 1;
+        entry->mDataAttr = 1;
         MIi_CpuClearFast(0, entry, 0x220);
     }
-    entry->mUnk_4b8 = params->mGgid;
+    entry->mGgid = params->mGgid;
     if (record != 0) {
-        MIi_CpuCopy16(record, entry->mUnk_220, 22);
+        MIi_CpuCopy16(record, entry->mParent, 22);
     }
-    entry->mUnk_236 = params->mMaxPlayerNum;
-    MIi_CpuCopy16(params->mGameNamep, entry->mUnk_238, (u16) (mystrlen(params->mGameNamep) << 1));
-    MIi_CpuCopy16(params->mGameIntroductionp, entry->mUnk_298, 0xc0);
-    entry->mUnk_358 = 1;
-    entry->mUnk_35a = 1;
-    entry->mUnk_4b0 = 1;
+    entry->mMaxPlayerNum = params->mMaxPlayerNum;
+    MIi_CpuCopy16(params->mGameNamep, entry->mGameName, (u16) (mystrlen(params->mGameNamep) << 1));
+    MIi_CpuCopy16(params->mGameIntroductionp, entry->mGameIntroduction, 0xc0);
+    entry->mNowPlayerNum = 1;
+    entry->mNowPlayerFlag = 1;
+    entry->mBroadcastedPlayerFlag = 1;
 }
 
 u32 MBi_ReadIconInfo(const u8 *path, void *buffer, s32 isLarge) {
@@ -425,16 +425,16 @@ void MB_UpdateGameInfoMember(GameInfoEntry *entry, const void *records, u32 reco
     u8 e;
 
     e = 1;
-    MIi_CpuCopy16(records, entry->mUnk_35e, 0x14a);
+    MIi_CpuCopy16(records, entry->mMember, 0x14a);
     for (i = 0; i < 15; i++) {
         if (recordMask & (2 << i)) {
             e++;
         }
     }
-    entry->mUnk_358 = e;
-    entry->mUnk_35a = recordMask | 1;
-    entry->mUnk_35c = value;
-    entry->mUnk_4b4++;
+    entry->mNowPlayerNum = e;
+    entry->mNowPlayerFlag = recordMask | 1;
+    entry->mChangePlayerFlag = value;
+    entry->mSeqNoVolat++;
 }
 
 s32 mystrlen(const u16 *string) {
@@ -454,12 +454,12 @@ void MB_AddGameInfo(GameInfoEntry *a) {
     if (b == 0) {
         mbss.mUnk_00 = a;
     } else {
-        while (b->mUnk_4bc != 0) {
-            b = b->mUnk_4bc;
+        while (b->mNext != 0) {
+            b = b->mNext;
         }
-        b->mUnk_4bc = a;
+        b->mNext = a;
     }
-    a->mUnk_4bc = 0;
+    a->mNext = 0;
 }
 
 void MB_InitSendGameInfoStatus(void) {
@@ -519,14 +519,14 @@ u32 MBi_ReadyBeaconSendStatus(void) {
         return 0;
     }
     b = mbss.mUnk_04;
-    if (b == 0 || b->mUnk_4bc == 0) {
+    if (b == 0 || b->mNext == 0) {
         b = a;
     } else {
-        b = b->mUnk_4bc;
+        b = b->mNext;
     }
     mbss.mUnk_04 = b;
     MBi_ClearSendStatus();
-    mbss.mUnk_0e = mbss.mUnk_04->mUnk_4b4;
+    mbss.mUnk_0e = mbss.mUnk_04->mSeqNoVolat;
     mbss.mUnk_0c = 2;
     return 1;
 }
@@ -538,12 +538,12 @@ void MBi_InitSendFixedBeacon(void) {
         return;
     }
     a = mbss.mUnk_04;
-    if (a->mUnk_4b2 == 0) {
+    if (a->mDataAttr == 0) {
         mbss.mUnk_10 = 9;
         mbss.mUnk_08 = (u8 *) a;
     } else {
         mbss.mUnk_10 = 4;
-        mbss.mUnk_08 = a->mUnk_220;
+        mbss.mUnk_08 = a->mParent;
     }
     mbss.mUnk_0c = 3;
 }
@@ -552,7 +552,7 @@ void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u32 attr) {
     u8 *d;
     u8 *e;
 
-    d = &mbss.mUnk_04->mUnk_358;
+    d = &mbss.mUnk_04->mNowPlayerNum;
     e = mbss.mUnk_08;
     if (e + 0x62 <= d) {
         gGameInfoBlock.mUnk_0c.mB = 0x62;
@@ -563,11 +563,11 @@ void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u32 attr) {
     MIi_CpuCopy16(mbss.mUnk_08, &gGameInfoBlock.mUnk_0e, gGameInfoBlock.mUnk_0c.mB);
     gGameInfoBlock.mUnk_0a = mbss.mUnk_0f;
     gGameInfoBlock.mUnk_0b = mbss.mUnk_10;
-    gGameInfoBlock.mUnk_04a = mbss.mUnk_04->mUnk_4b2;
-    gGameInfoBlock.mUnk_05 = mbss.mUnk_04->mUnk_4b3;
+    gGameInfoBlock.mUnk_04a = mbss.mUnk_04->mDataAttr;
+    gGameInfoBlock.mUnk_05 = mbss.mUnk_04->mSeqNoFixed;
     gGameInfoBlock.mUnk_06 = mbss.mUnk_0e;
-    gGameInfoBlock.mUnk_00 = mbss.mUnk_04->mUnk_4b8;
-    gGameInfoBlock.mUnk_04b = mbss.mUnk_04->mUnk_4b5;
+    gGameInfoBlock.mUnk_00 = mbss.mUnk_04->mGgid;
+    gGameInfoBlock.mUnk_04b = mbss.mUnk_04->mFileNo;
     gGameInfoBlock.mUnk_07 = mbss.mUnk_11++;
     gGameInfoBlock.mUnk_08 = 0;
     gGameInfoBlock.mUnk_08 = MBi_calc_cksum(&gGameInfoBlock.mUnk_08, 0x68);
@@ -581,8 +581,8 @@ void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u32 attr) {
 }
 
 void MBi_InitSendVolatBeacon(void) {
-    mbss.mUnk_04->mUnk_4b0 = 1;
-    mbss.mUnk_0e = mbss.mUnk_04->mUnk_4b4;
+    mbss.mUnk_04->mBroadcastedPlayerFlag = 1;
+    mbss.mUnk_0e = mbss.mUnk_04->mSeqNoVolat;
     mbss.mUnk_0c = 5;
 }
 
@@ -594,37 +594,37 @@ void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr) {
     u32 f;
     s32 i;
 
-    if (mbss.mUnk_0e != mbss.mUnk_04->mUnk_4b4) {
+    if (mbss.mUnk_0e != mbss.mUnk_04->mSeqNoVolat) {
         MBi_InitSendVolatBeacon();
     }
     gGameInfoBlock.mUnk_04a = 2;
-    gGameInfoBlock.mUnk_05 = mbss.mUnk_04->mUnk_4b3;
+    gGameInfoBlock.mUnk_05 = mbss.mUnk_04->mSeqNoFixed;
     gGameInfoBlock.mUnk_06 = mbss.mUnk_0e;
-    gGameInfoBlock.mUnk_00 = mbss.mUnk_04->mUnk_4b8;
-    gGameInfoBlock.mUnk_04b = mbss.mUnk_04->mUnk_4b5;
+    gGameInfoBlock.mUnk_00 = mbss.mUnk_04->mGgid;
+    gGameInfoBlock.mUnk_04b = mbss.mUnk_04->mFileNo;
     gGameInfoBlock.mUnk_07 = mbss.mUnk_11++;
-    gGameInfoBlock.mUnk_0a = mbss.mUnk_04->mUnk_358;
-    gGameInfoBlock.mUnk_0c.mH = mbss.mUnk_04->mUnk_35a;
-    gGameInfoBlock.mUnk_0e = mbss.mUnk_04->mUnk_35c;
+    gGameInfoBlock.mUnk_0a = mbss.mUnk_04->mNowPlayerNum;
+    gGameInfoBlock.mUnk_0c.mH = mbss.mUnk_04->mNowPlayerFlag;
+    gGameInfoBlock.mUnk_0e = mbss.mUnk_04->mChangePlayerFlag;
     if (sSendVolatCallbackTimming == 0 && sSendVolatCallback != 0) {
-        sSendVolatCallback(mbss.mUnk_04->mUnk_4b8);
+        sSendVolatCallback(mbss.mUnk_04->mGgid);
     }
     for (i = 0; i < 8; i++) {
-        gGameInfoBlock.mUnk_68[i] = mbss.mUnk_04->mUnk_4a8[i];
+        gGameInfoBlock.mUnk_68[i] = mbss.mUnk_04->mUserVolatData[i];
     }
     MIi_CpuClear16(0, gGameInfoBlock.mUnk_10, 0x58);
     d = 0;
     h = (Unk02097f10 *) gGameInfoBlock.mUnk_10;
-    e = (u16) (mbss.mUnk_04->mUnk_4b0 ^ mbss.mUnk_04->mUnk_35a);
+    e = (u16) (mbss.mUnk_04->mBroadcastedPlayerFlag ^ mbss.mUnk_04->mNowPlayerFlag);
     i = 0;
     g = 0;
     for (; i < 15; i++) {
         f = 2 << i;
         if (e & f) {
-            MIi_CpuCopy16(&mbss.mUnk_04->mUnk_35e[g], h, 22);
+            MIi_CpuCopy16(&mbss.mUnk_04->mMember[g], h, 22);
             h++;
             d++;
-            mbss.mUnk_04->mUnk_4b0 |= f;
+            mbss.mUnk_04->mBroadcastedPlayerFlag |= f;
             if (d == 4) {
                 break;
             }
@@ -636,12 +636,12 @@ void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr) {
     }
     gGameInfoBlock.mUnk_08 = 0;
     gGameInfoBlock.mUnk_08 = MBi_calc_cksum(&gGameInfoBlock.mUnk_08, 0x68);
-    if (mbss.mUnk_04->mUnk_4b0 == mbss.mUnk_04->mUnk_35a) {
+    if (mbss.mUnk_04->mBroadcastedPlayerFlag == mbss.mUnk_04->mNowPlayerFlag) {
         mbss.mUnk_0c = 1;
     }
     WM_SetGameInfo(0, &gGameInfoBlock, 0x70, ggid, tgid, attr | 3);
     if (sSendVolatCallbackTimming == 1 && sSendVolatCallback != 0) {
-        sSendVolatCallback(mbss.mUnk_04->mUnk_4b8);
+        sSendVolatCallback(mbss.mUnk_04->mGgid);
     }
 }
 
@@ -697,10 +697,10 @@ s32 MBi_GetStoreElement(WMBssDesc *a, void (*b)(s32, void *, s32)) {
     e = c->mUnk_00;
     f = c->mUnk_10;
     for (i = 0; i < 16; f++, i++) {
-        if (e & 1 << i && f->mUnk_4b8 == brecvBuffp->mUnk_00 && f->mUnk_4c0.mBssid[0] == a->mBssid[0] &&
+        if (e & 1 << i && f->mGgid == brecvBuffp->mUnk_00 && f->mUnk_4c0.mBssid[0] == a->mBssid[0] &&
             f->mUnk_4c0.mBssid[1] == a->mBssid[1] && f->mUnk_4c0.mBssid[2] == a->mBssid[2] &&
             f->mUnk_4c0.mBssid[3] == a->mBssid[3] && f->mUnk_4c0.mBssid[4] == a->mBssid[4] &&
-            f->mUnk_4c0.mBssid[5] == a->mBssid[5] && c->mUnk_10[i].mUnk_4b5 == d->mUnk_04b) {
+            f->mUnk_4c0.mBssid[5] == a->mBssid[5] && c->mUnk_10[i].mFileNo == d->mUnk_04b) {
             if ((c->mUnk_04 & 1 << i) == 0) {
                 MBi_LockScanTarget(i);
             }
@@ -712,7 +712,7 @@ s32 MBi_GetStoreElement(WMBssDesc *a, void (*b)(s32, void *, s32)) {
     for (i = 0; i < 16; i++) {
         if ((e & 1 << i) == 0) {
             MIi_CpuCopy16(a, &c->mUnk_10[i].mUnk_4c0, 0xc0);
-            mbrsp->mUnk_10[i].mUnk_4b3 = brecvBuffp->mUnk_05;
+            mbrsp->mUnk_10[i].mSeqNoFixed = brecvBuffp->mUnk_05;
             mbrsp->mUnk_00 |= (u16) (1 << i);
             MBi_LockScanTarget(i);
             return i;
@@ -732,7 +732,7 @@ void MBi_CheckCompleteGameInfoFlagments(s32 a, void (*b)(s32, void *, s32)) {
 
     c = mbrsp;
     d = &c->mUnk_10[a];
-    if (d->mUnk_580 == d->mUnk_584 && d->mUnk_580 != 0 && d->mUnk_35a != 0 && d->mUnk_588 == d->mUnk_35a) {
+    if (d->mUnk_580 == d->mUnk_584 && d->mUnk_580 != 0 && d->mNowPlayerFlag != 0 && d->mUnk_588 == d->mNowPlayerFlag) {
         e = 1 << a;
         if (c->mUnk_04 & e) {
             return;
@@ -819,10 +819,10 @@ void MBi_AnalyzeBeacon(WMBssDesc *scanBlock, s32 entryIndex, u16 value) {
     }
     d->mUnk_58e = brecvBuffp->mUnk_07;
     d->mUnk_58a = 0x1771;
-    d->mUnk_4b8 = brecvBuffp->mUnk_00;
-    d->mUnk_4b5 = brecvBuffp->mUnk_04b;
+    d->mGgid = brecvBuffp->mUnk_00;
+    d->mFileNo = brecvBuffp->mUnk_04b;
     d->mUnk_58c = value;
-    MBi_SetSSIDToBssDesc(&d->mUnk_4c0, d->mUnk_4b8);
+    MBi_SetSSIDToBssDesc(&d->mUnk_4c0, d->mGgid);
     if (brecvBuffp->mUnk_04a == 2) {
         MBi_RecvVolatBeacon(entryIndex);
     } else {

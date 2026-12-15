@@ -72,7 +72,7 @@ typedef struct NNSG2dFont {
     /* 00 */ Unk02057268B *mUnk_00;
     /* 04 */ u16 (*mUnk_04)(u16 **);
     /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
+    /* 0a */ u16 mWidthEntrySize;
 } NNSG2dFont;
 
 typedef struct Unk02057430A {

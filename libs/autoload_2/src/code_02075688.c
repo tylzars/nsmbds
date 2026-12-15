@@ -308,15 +308,15 @@ s32 MB_ReadSegment(FSFile *a, SegmentBuffer *b, u32 c) {
             p += 16;
             rem -= 16;
         }
-        if (rem >= b->mUnk_028[1] + b->mUnk_038[1]) {
+        if (rem >= b->mMainRamRange[1] + b->mSubRamRange[1]) {
             base = a->mProp.w.mUnk_04;
             FS_SeekFile(a, x->mUnk_04 - base, 0);
-            FS_ReadFile(a, p, b->mUnk_028[1]);
-            MBi_AttachCacheBuffer((struct MBiCacheList *) q, x->mUnk_04, b->mUnk_028[1], p, 3);
-            p += b->mUnk_028[1];
+            FS_ReadFile(a, p, b->mMainRamRange[1]);
+            MBi_AttachCacheBuffer((struct MBiCacheList *) q, x->mUnk_04, b->mMainRamRange[1], p, 3);
+            p += b->mMainRamRange[1];
             FS_SeekFile(a, x->mUnk_08 - base, 0);
-            FS_ReadFile(a, p, b->mUnk_038[1]);
-            MBi_AttachCacheBuffer((struct MBiCacheList *) q, x->mUnk_08, b->mUnk_038[1], p, 3);
+            FS_ReadFile(a, p, b->mSubRamRange[1]);
+            MBi_AttachCacheBuffer((struct MBiCacheList *) q, x->mUnk_08, b->mSubRamRange[1], p, 3);
             ok = 1;
         } else if (rem >= 52224) {
             base = a->mProp.w.mUnk_04;
@@ -337,7 +337,7 @@ s32 MB_ReadSegment(FSFile *a, SegmentBuffer *b, u32 c) {
             FS_CloseFile(&file);
             if (ok != 0) {
                 r.mRomSrc = b->mUnk_020;
-                r.mMemSrc = (u8 *) (b->mUnk_028[0] - b->mUnk_020);
+                r.mMemSrc = (u8 *) (b->mMainRamRange[0] - b->mUnk_020);
                 l = mbi_seg_header;
                 r.mMemDst = q->mUnk_48 - b->mUnk_020;
                 r.mLen = c;
@@ -346,7 +346,7 @@ s32 MB_ReadSegment(FSFile *a, SegmentBuffer *b, u32 c) {
                     MBi_ReadSegmentHeader(&r, l->mUnk_00, l->mUnk_00 + l->mUnk_04, 0);
                 }
                 {
-                    u32 v = b->mUnk_028[0];
+                    u32 v = b->mMainRamRange[0];
                     u32 c = (u32) AutoloadCallback;
                     u8 *z = q->mUnk_48;
                     z += c - v;
@@ -432,8 +432,8 @@ s32 MB_RegisterFile(u8 *rangeTable, SegmentBuffer *source) {
     mbc->mUnk_1788[idx].mUnk_597 = gNextSeqNoFixed++;
     mbc->mUnk_1788[idx].mUnk_5c6 = 1;
     mbc->mUnk_1788[idx].mUnk_5a4.mUnk_18 = source;
-    mbc->mUnk_1788[idx].mUnk_5cc = &source->mUnk_1e8;
-    mbc->mUnk_1788[idx].mUnk_5d0 = source->mUnk_258;
+    mbc->mUnk_1788[idx].mUnk_5cc = &source->mCacheList;
+    mbc->mUnk_1788[idx].mUnk_5d0 = source->mCardMapping;
     if (mbc->mUnk_1788[idx].mUnk_5cc->mUnk_30[3].mState != 0) {
         if (MBi_IsTaskAvailable() == 0) {
             MBi_InitTaskInfo(&mbc->mUnk_7ce0);
@@ -454,9 +454,9 @@ void MBi_MakeDownloadFileInfo(Unk02074b6cE *record, SegmentBuffer *source) {
     u8 *src;
 
     limit = 0x022c0000;
-    record->mUnk_000 = source->mUnk_024;
-    src = source->mUnk_160;
-    record->mUnk_004 = source->mUnk_034;
+    record->mUnk_000 = source->mMainEntryAddress;
+    src = source->mAuthCode;
+    record->mUnk_004 = source->mSubEntryAddress;
     t = MBi_defaultLoadSegList;
     s = record->mUnk_00c;
     for (i = 0; i < 3; i++) {
@@ -477,7 +477,7 @@ void MBi_SetSegmentInfo(SegmentBuffer *source, u32 *kindWord, MbSegmentInfo *ran
 
     switch (*kindWord) {
         case 0:
-            q = source->mUnk_028;
+            q = source->mMainRamRange;
             if (q[0] >= 0x02000000 && q[0] < 0x022c0000 && q[0] + q[1] <= 0x022c0000) {
                 range->mUnk_08 = q[1];
                 range->mUnk_04 = q[0];
@@ -488,7 +488,7 @@ void MBi_SetSegmentInfo(SegmentBuffer *source, u32 *kindWord, MbSegmentInfo *ran
             HaltWithRegisters();
             return;
         case 1:
-            q = source->mUnk_038;
+            q = source->mSubRamRange;
             x = q[0];
             n = q[1];
             f1 = 0;

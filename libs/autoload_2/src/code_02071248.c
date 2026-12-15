@@ -226,17 +226,17 @@ void WmDataSharingSetDataCallback(PortSendCallbackMessage *a) {
     if (d == NULL) {
         return;
     }
-    if (d != a->mUnk_20) {
+    if (d != a->mDataSharingInfo) {
         return;
     }
     t = WM_GetAID();
-    if (a->mUnk_02 == 0) {
+    if (a->mResultCode == 0) {
         if (t != 0) {
             return;
         }
-        d->mSeqNum[d->mSendIndex] = a->mUnk_1a >> 1;
+        d->mSeqNum[d->mSendIndex] = a->mSeqNo >> 1;
         d->mSendIndex = (d->mSendIndex + 1) & 3;
-    } else if (a->mUnk_02 == 10) {
+    } else if (a->mResultCode == 10) {
         if (t != 0) {
             d->mSendIndex = (d->mSendIndex + 3) & 3;
         }
@@ -256,7 +256,7 @@ void WmDataSharingReceiveCallback_Parent(PortSendCallbackMessage *portMessage) {
     if (d == 0) {
         return;
     }
-    switch (portMessage->mUnk_02) {
+    switch (portMessage->mResultCode) {
         case 0:
             switch (portMessage->mUnk_04) {
                 case 21:
@@ -311,7 +311,7 @@ void WmDataSharingReceiveCallback_Child(PortSendCallbackMessage *a) {
     if (d == NULL) {
         return;
     }
-    if (a->mUnk_02 == 0) {
+    if (a->mResultCode == 0) {
         switch (a->mUnk_04) {
         case 7:
         case 9:
@@ -335,7 +335,7 @@ void WmDataSharingReceiveCallback_Child(PortSendCallbackMessage *a) {
                 return;
             }
             MIi_CpuCopy16(p, &d->mDs[d->mWriteIndex], len);
-            d->mSeqNum[d->mWriteIndex] = a->mUnk_1a >> 1;
+            d->mSeqNum[d->mWriteIndex] = a->mSeqNo >> 1;
             d->mWriteIndex = (d->mWriteIndex + 1) & 3;
             break;
         }

@@ -50,19 +50,19 @@ typedef struct Unk02097edc {
 typedef struct SegmentBuffer {
     /* 000 */ u8 mUnk_000[32];
     /* 020 */ u32 mUnk_020;
-    /* 024 */ u32 mUnk_024;
-    /* 028 */ u32 mUnk_028[2];
+    /* 024 */ u32 mMainEntryAddress;
+    /* 028 */ u32 mMainRamRange[2];
     /* 030 */ u32 mUnk_030;
-    /* 034 */ u32 mUnk_034;
-    /* 038 */ u32 mUnk_038[2];
+    /* 034 */ u32 mSubEntryAddress;
+    /* 038 */ u32 mSubRamRange[2];
     /* 040 */ u8 mUnk_040[32];
     /* 060 */ u32 mUnk_060;
     /* 064 */ u8 mUnk_064[28];
     /* 080 */ u32 mUnk_080;
     /* 084 */ u8 mUnk_084[220];
-    /* 160 */ u8 mUnk_160[136];
-    /* 1e8 */ Unk02074b6cP mUnk_1e8;
-    /* 258 */ u32 mUnk_258[1];
+    /* 160 */ u8 mAuthCode[136];
+    /* 1e8 */ Unk02074b6cP mCacheList;
+    /* 258 */ u32 mCardMapping[1];
 } SegmentBuffer;
 
 typedef struct Unk02076b84H {

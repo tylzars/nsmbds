@@ -34,8 +34,8 @@ void MIC_Init(void) {
         return;
     }
     micInitialized = 1;
-    micWork.mUnk_00 = 0;
-    micWork.mUnk_04 = 0;
+    micWork.mLock = 0;
+    micWork.mCallback = 0;
     PXI_Init();
     while (PXI_IsCallbackReady(9, 1) == 0) {
     }
@@ -86,16 +86,16 @@ u32 MIC_StartAutoSamplingAsync(MICAutoParam *param, void (*callback)(u32, u32), 
     g = (param->mLoopEnable != 0) ? (u8) (e | 0x10) : (u8) e;
     f = g;
     d = OS_DisableInterrupts();
-    if (micWork.mUnk_00 != 0) {
+    if (micWork.mLock != 0) {
         OS_RestoreInterrupts(d);
         return 1;
     }
-    micWork.mUnk_00 = 1;
+    micWork.mLock = 1;
     OS_RestoreInterrupts(d);
-    micWork.mUnk_04 = callback;
-    micWork.mUnk_08 = arg;
-    micWork.mUnk_10 = param->mFullCallback;
-    micWork.mUnk_14 = param->mFullArg;
+    micWork.mCallback = callback;
+    micWork.mCallbackArg = arg;
+    micWork.mFull = param->mFullCallback;
+    micWork.mFullArg = param->mFullArg;
     if (MicStartAutoSampling(param->mBuffer, param->mSize, param->mRate, f) != 0) {
         return 0;
     }
@@ -106,25 +106,25 @@ u32 MIC_StartAutoSampling(MICAutoParam *param) {
     u32 b;
 
     b = MIC_StartAutoSamplingAsync(param, MicGetResultCallback, 0);
-    micWork.mUnk_0c = b;
+    micWork.mCommonResult = b;
     if (b == 0) {
         MicWaitBusy();
     }
-    return micWork.mUnk_0c;
+    return micWork.mCommonResult;
 }
 
 u32 MIC_StopAutoSamplingAsync(void (*callback)(u32, u32), u32 arg) {
     OSIntrMode c;
 
     c = OS_DisableInterrupts();
-    if (micWork.mUnk_00 != 0) {
+    if (micWork.mLock != 0) {
         OS_RestoreInterrupts(c);
         return 1;
     }
-    micWork.mUnk_00 = 1;
+    micWork.mLock = 1;
     OS_RestoreInterrupts(c);
-    micWork.mUnk_04 = callback;
-    micWork.mUnk_08 = arg;
+    micWork.mCallback = callback;
+    micWork.mCallbackArg = arg;
     if (MicStopAutoSampling() != 0) {
         return 0;
     }
@@ -135,11 +135,11 @@ u32 MIC_StopAutoSampling(void) {
     u32 a;
 
     a = MIC_StopAutoSamplingAsync(MicGetResultCallback, 0);
-    micWork.mUnk_0c = a;
+    micWork.mCommonResult = a;
     if (a == 0) {
         MicWaitBusy();
     }
-    return micWork.mUnk_0c;
+    return micWork.mCommonResult;
 }
 
 u32 MIC_GetLastSamplingAddress(void) {
@@ -152,13 +152,13 @@ void MicCommonCallback(u32 tag, u32 data, u32 err) {
     u32 g;
     void (*f)(u32, u32);
     if (err != 0) {
-        if (micWork.mUnk_00 != 0) {
-            micWork.mUnk_00 = 0;
+        if (micWork.mLock != 0) {
+            micWork.mLock = 0;
         }
-        f = micWork.mUnk_04;
+        f = micWork.mCallback;
         if (f != 0) {
-            micWork.mUnk_04 = 0;
-            f(6, micWork.mUnk_08);
+            micWork.mCallback = 0;
+            f(6, micWork.mCallbackArg);
         }
     }
     d = (u16) (data & 0xff);
@@ -190,22 +190,22 @@ void MicCommonCallback(u32 tag, u32 data, u32 err) {
     }
 
     if (e == 0x51) {
-        if (micWork.mUnk_10 != 0) {
-            micWork.mUnk_10(g, micWork.mUnk_14);
+        if (micWork.mFull != 0) {
+            micWork.mFull(g, micWork.mFullArg);
         }
         return;
     }
     if (e == 0x40) {
-        if (micWork.mUnk_18 != 0) {
-            *micWork.mUnk_18 = ((OSSystemWork *) 0x027ffc00)->mMicSamplingData;
+        if (micWork.mDstBuf != 0) {
+            *micWork.mDstBuf = ((OSSystemWork *) 0x027ffc00)->mMicSamplingData;
         }
     }
-    if (micWork.mUnk_00 != 0) {
-        micWork.mUnk_00 = 0;
+    if (micWork.mLock != 0) {
+        micWork.mLock = 0;
     }
-    f = micWork.mUnk_04;
+    f = micWork.mCallback;
     if (f != 0) {
-        micWork.mUnk_04 = 0;
-        f(g, micWork.mUnk_08);
+        micWork.mCallback = 0;
+        f(g, micWork.mCallbackArg);
     }
 }

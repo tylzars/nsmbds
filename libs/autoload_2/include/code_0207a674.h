@@ -141,7 +141,7 @@ typedef struct Unk0207c414E {
 
 typedef struct MbRequestPieceBuf {
     /* 000 */ Unk0207c414E mUnk_000[15];
-    /* 1e0 */ u32 mUnk_1e0[15];
+    /* 1e0 */ u32 mDataBmp[15];
 } MbRequestPieceBuf;
 
 typedef struct PieceSizes {
