@@ -22,38 +22,10 @@
 
 #include "autoload_3/data_0208fae0.h"
 #include "autoload_3/data_0208fb98.h"
+
+extern s32 gNextProcessId;
 // Heap.mStart bit 0x10: when set, 16 bytes are allocated before the create call, otherwise after it.
 #define START_ALLOC_BEFORE_CREATE_BIT 0x10
-
-void (*gReleaseKindOverlaysHook)(u16 kindNumber);
-u8 gCreatingObjectStep;
-u32 gPendingCreationParam;
-u8 gPendingCategory;
-u16 gCreatingObjectId;
-ObjectLinks *gPendingParentLinks;
-s32 (*gLoadKindOverlaysHook)(u16 kindNumber);
-u16 gPendingKindNumber;
-s32 gNextProcessId = 1;
-
-inline ProcessVoidS32ArgFn Process::ProcessCreateResultFunc() {
-    return &Process::ProcessCreateResult;
-}
-enum {
-    HANDLER_RELEASE,
-    HANDLER_TRY_INIT_ON_CREATE,
-    HANDLER_TRY_PASS_DELETE_GATE,
-    HANDLER_TRY_PASS_CREATE_GATE,
-};
-
-inline ProcessS32NoArgFn Process::HandlerFor(s32 use) {
-    return use == HANDLER_TRY_PASS_CREATE_GATE ? &Process::TryPassCreateGate
-           : use == HANDLER_TRY_PASS_DELETE_GATE ? &Process::TryPassDeleteGate
-           : use == HANDLER_RELEASE ? &Process::Release
-           : &Process::TryInitOnCreate;
-}
-inline ProcessVoidS32ArgFn Process::ProcessDeleteResultFunc() {
-    return &Process::ProcessDeleteResult;
-}
 
 static inline s32 TryCreateModelsOrLocateTextureInHeap(Process *process, Heap *heap) {
     BOOL createResult;
@@ -80,6 +52,9 @@ static inline void SetListAndNextPriority(ObjectPriorityLink *priorityLink, u16 
     link->mNextPriority = priority;
 }
 
+u8 gCreatingObjectStep;
+u32 gPendingCreationParam;
+s32 (*gLoadKindOverlaysHook)(u16 kindNumber);
 Process::Process() : mLinks(this) {
     Process *parent;
     KindTableRecord *kindRecord;
@@ -344,20 +319,27 @@ void Process::RunCreateOrQueue() {
 }
 
 s32 Process::RunCreatePass() {
-    return RunGatedPass(Process::HandlerFor(HANDLER_TRY_INIT_ON_CREATE), Process::HandlerFor(HANDLER_TRY_PASS_CREATE_GATE),
-                        Process::ProcessCreateResultFunc());
+    return RunGatedPass(TryInitOnCreateFunc(), &Process::TryPassCreateGate, &Process::ProcessCreateResult);
 }
 
+ObjectLinks *gPendingParentLinks;
+s32 gNextProcessId = 1;
+void (*gReleaseKindOverlaysHook)(u16 kindNumber);
+u8 gPendingCategory;
+u16 gCreatingObjectId;
 s32 Process::RunDeletePass() {
     u16 kindNumber = mKindNumber;
-    s32 result = RunGatedPass(Process::HandlerFor(HANDLER_RELEASE), Process::HandlerFor(HANDLER_TRY_PASS_DELETE_GATE),
-                              Process::ProcessDeleteResultFunc());
+    s32 result = RunGatedPass(&Process::Release, &Process::TryPassDeleteGate, &Process::ProcessDeleteResult);
     if (result == 1) {
         RunReleaseKindOverlaysHook(kindNumber);
     }
     return result;
 }
 
+inline ProcessS32NoArgFn Process::TryInitOnCreateFunc() {
+    return &Process::TryInitOnCreate;
+}
+u16 gPendingKindNumber;
 BOOL Process::IsAnyChildCreating() {
     TreeLink *headLinks = &mLinks;
     TreeLink *endLinks = headLinks->ComputeNextLinkAfterSubtree();

@@ -35,10 +35,10 @@ gQuadOffsetsHorizontal kind:data(any) addr:0x0217eb30
 gQuadLengths kind:data(word[2]) addr:0x0217eb38
 gSandTornadoColliderParams kind:data(any) addr:0x0217eb40
 gWheelLiftRecord kind:data(any) addr:0x0217eb60 ambiguous
-@3477 kind:data(any) addr:0x0217ec80 local
+@3471 kind:data(any) addr:0x0217ec80 local
 gSandTornadoRecord kind:data(any) addr:0x0217ec88 ambiguous
-_ZGVmodelScale$3518 kind:bss addr:0x0217edc0 local
-@3521 kind:bss addr:0x0217edc4 local
-modelScale$3518 kind:bss addr:0x0217edd0 local
+_ZGVmodelScale$3512 kind:bss addr:0x0217edc0 local
+@3515 kind:bss addr:0x0217edc4 local
+modelScale$3512 kind:bss addr:0x0217edd0 local
 _ZTV9WheelLift kind:data(word[69]) addr:0x0217eb6c
 _ZTV11SandTornado kind:data(word[69]) addr:0x0217ec94

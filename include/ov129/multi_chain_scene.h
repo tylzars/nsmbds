@@ -40,12 +40,10 @@ public:
     void AdvanceHeadAngleToTargetAngle();
     void InitAtAlternatingSide(s32 chainIndex);
     void InitForMoveKind(s32 chainIndex, s32 latestValue);
-    const MultiChainFn &HandlerForGroup1(s32 use);
-    static const MultiChainFn &GetAdvanceHeadAngleToTargetAngleFromTryTargetChainTouchByPlayer();
-    const MultiChainFn &GetAdvanceHeadAngleAndBlinkFromStartShrinkOrHeadBlinkAfterMiss();
-    const MultiChainFn &GetAdvanceHeadAngleAndBlinkFromStartShrinkOrHeadBlink();
-    const MultiChainFn &HandlerForGroup2(s32 use);
-    const MultiChainFn &HandlerForGroup3(s32 use);
+    static const MultiChainFn &AdvanceReactionStartTimerThenShrinkFunc();
+    static const MultiChainFn &AdvanceReactionStartTimerThenShrinkFunc2();
+    static const MultiChainFn &AdvanceHeadAngleAndBlinkFunc();
+    static const MultiChainFn &WrapRowAtEdgesFunc();
 
     /* 00 */ MultiChainFn mHandlerFunc;
     /* 08 */ MultiChainFn mMoveHandlerFunc;
@@ -133,11 +131,7 @@ public:
     void AdvanceStartTimerThenEnterTouch();
     void InitChainsAndTarget();
     void LoadMainAndSubBg3();
-    const MultiChainSceneFn &GetNopTargetUntouchedHandlerFromEnterNopTargetUntouchedHandler();
-    const MultiChainSceneFn &HandlerForGroup1(s32 use);
-    const MultiChainSceneFn &HandlerForGroup2(s32 use);
-    const MultiChainSceneFn &GetAdvanceStartTimerThenEnterTouchFromDrawObject();
-    const MultiChainSceneFn &GetNopTargetUntouchedHandlerFromDrawObject();
+    static const MultiChainSceneFn &AdvanceTouchOrCountdownFunc();
 
     /* c0 */ MultiChainSceneFn mHandlerFunc;
     /* c8 */ s32 mStartTimer;

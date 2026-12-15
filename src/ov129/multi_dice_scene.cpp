@@ -28,38 +28,7 @@ static inline u8 *GetSubObjVramU8() {
     return SUB_OBJ_VRAM_U8;
 }
 
-s32 gMultiValueWeights[6] = {5, 5, 5, 5, 5, 5};
-const YByPlayerCountTable gGroupSpacingYByPlayerCount = {0, 0x40000, 0x40000};
-s32 gPlayerOrderIndex;
-const IsTopByPlayer gInitialTopAmountFlags = {1, 1, 1, 1};
-
-s32 gMultiReplacedValueCounts[6];
-
-const YByPlayerCountTable gGroupStartPosYByPlayerCount = {0, -0x40000, -0x80000};
-void *gMultiDieImages[15] = {gImageEntryLists.mFirstFrameEntries,
-                             gImageEntryLists.mSecondFrameEntries,
-                             gImageEntryLists.mThirdFrameEntries,
-                             gImageEntryLists.mUnk_14,
-                             gImageEntryLists.mUnk_18,
-                             gImageEntryLists.mUnk_34,
-                             gImageEntryLists.mUnk_38,
-                             gImageEntryLists.mUnk_2c,
-                             gImageEntryLists.mUnk_30,
-                             gImageEntryLists.mUnk_1c,
-                             gImageEntryLists.mUnk_20,
-                             gImageEntryLists.mUnk_24,
-                             gImageEntryLists.mUnk_28,
-                             gImageEntryLists.mUnk_0c,
-                             gImageEntryLists.mUnk_10};
-const IsTopByPlayer gInitialRankMessageFlags = {1, 1, 1, 1};
-const DieOrder gInitialDieOrder = {0, 1, 2, 3, 4};
-u16 gMultiDieImageIndices[36] = {0, 0, 0, 0, 0, 0,   1, 2, 4, 3, 0,   1,   2, 6, 5, 0,   1,   2,
-                                 8, 7, 0, 1, 2, 0xa, 9, 0, 1, 2, 0xc, 0xb, 0, 1, 2, 0xe, 0xd, 0};
-s32 data_ov129_02121d98;
-const s16 gMultiAmountByRepeatKind[8] = {0, 2, 3, 4, 8, 0xa, 0x10, 0};
-KindTableRecord gMultiDiceSceneRecord = {{CreateMultiDiceScene, 0x174, 0x174}, 2, 6, gMultiDiceSceneArchiveSlots};
-const YByPlayerCount gPayoutStartPosYByPlayerCount = {0, -0x40, -0x80};
-
+s32 gMultiDiceSceneArchiveSlots[4] = {0x12, 0xe, 0xd, 0x2f};
 LiveToken::LiveToken() {}
 
 MultiDie::MultiDie() {}
@@ -215,6 +184,7 @@ BOOL MultiDiceScene::TryAllowSceneFinish(s32 requestCode) {
     return FALSE;
 }
 
+const IsTopByPlayer gInitialTopAmountFlags = {1, 1, 1, 1};
 void MultiDiceScene::NotifyDealCycleReached() {}
 
 s32 MultiDiceScene::AdvanceOnExecute() {
@@ -230,18 +200,6 @@ s32 MultiDiceScene::AdvanceOnExecute() {
     return 1;
 }
 
-enum {
-    HANDLER_ADVANCE_GROUPS_AT_TARGETS_AFTER_CONFIRMS,
-    HANDLER_ADVANCE_CONFIRM_TOUCH_BY_PLAYER_ORDER_FROM_START_PLAYER_BANNER,
-    HANDLER_ADVANCE_REVEAL_TIMER_FROM_START_REVEAL_OTHER_PLAYERS_DICE,
-};
-
-inline MultiDiceSceneFn MultiDiceScene::HandlerForGroup1(s32 use) {
-    return use == HANDLER_ADVANCE_REVEAL_TIMER_FROM_START_REVEAL_OTHER_PLAYERS_DICE ? &MultiDiceScene::AdvanceRevealTimer
-           : use == HANDLER_ADVANCE_GROUPS_AT_TARGETS_AFTER_CONFIRMS ? &MultiDiceScene::AdvanceGroupsAtTargetsAfterConfirms
-           : &MultiDiceScene::AdvanceConfirmTouchByPlayerOrder;
-}
-
 BOOL MultiDiceScene::IsConfirmHandlerAndGroupsAtTargets() {
     if (mHandlerFunc != &MultiDiceScene::AdvanceConfirmTouchByPlayerOrder) {
         return FALSE;
@@ -255,32 +213,6 @@ BOOL MultiDiceScene::IsConfirmHandlerAndGroupsAtTargets() {
         currentGroup++;
     }
     return TRUE;
-}
-
-enum {
-    HANDLER_ADVANCE_UNTIL_DICE_AT_COLUMNS_FROM_START_SORT_DICE_BY_REPEATS,
-    HANDLER_ADVANCE_DICE_REROLLS_FROM_START_DICE_REROLLS,
-    HANDLER_ADVANCE_TIMER_THEN_START_PAYOUT_FROM_START_REPEAT_KIND_ENTRIES,
-    HANDLER_ADVANCE_DICE_ARRIVAL_FROM_START_DICE_ARRIVAL,
-    HANDLER_ADVANCE_FIRST_PLAYER_CYCLE_FROM_START_FIRST_PLAYER_CYCLE,
-    HANDLER_ADVANCE_PAYOUT_AND_SEND_DICE_OFF_LEFT_FROM_START_PAYOUT_TIMERS,
-    HANDLER_ADVANCE_TIMER_THEN_START_RANK_MESSAGE,
-    HANDLER_ADVANCE_GROUPS_AT_TARGETS_BEFORE_SORT,
-    HANDLER_NOP_HANDLER_FROM_START_NOP_HANDLER,
-    HANDLER_ADVANCE_COUNTERS_TO_FINAL_POSITIONS,
-};
-
-inline MultiDiceSceneFn MultiDiceScene::HandlerForGroup2(s32 use) {
-    return use == HANDLER_ADVANCE_COUNTERS_TO_FINAL_POSITIONS ? &MultiDiceScene::AdvanceCountersToFinalPositions
-           : use == HANDLER_NOP_HANDLER_FROM_START_NOP_HANDLER ? &MultiDiceScene::NopHandler
-           : use == HANDLER_ADVANCE_GROUPS_AT_TARGETS_BEFORE_SORT ? &MultiDiceScene::AdvanceGroupsAtTargetsBeforeSort
-           : use == HANDLER_ADVANCE_TIMER_THEN_START_RANK_MESSAGE ? &MultiDiceScene::AdvanceTimerThenStartRankMessage
-           : use == HANDLER_ADVANCE_PAYOUT_AND_SEND_DICE_OFF_LEFT_FROM_START_PAYOUT_TIMERS ? &MultiDiceScene::AdvancePayoutAndSendDiceOffLeft
-           : use == HANDLER_ADVANCE_FIRST_PLAYER_CYCLE_FROM_START_FIRST_PLAYER_CYCLE ? &MultiDiceScene::AdvanceFirstPlayerCycle
-           : use == HANDLER_ADVANCE_DICE_ARRIVAL_FROM_START_DICE_ARRIVAL ? &MultiDiceScene::AdvanceDiceArrival
-           : use == HANDLER_ADVANCE_TIMER_THEN_START_PAYOUT_FROM_START_REPEAT_KIND_ENTRIES ? &MultiDiceScene::AdvanceTimerThenStartPayout
-           : use == HANDLER_ADVANCE_UNTIL_DICE_AT_COLUMNS_FROM_START_SORT_DICE_BY_REPEATS ? &MultiDiceScene::AdvanceUntilDiceAtColumns
-           : &MultiDiceScene::AdvanceDiceRerolls;
 }
 
 void LoadChangeIconsToSubObjVram(void) {
@@ -312,7 +244,7 @@ void MultiDiceScene::StartFirstPlayerCycle() {
     mUnk_1f10 = 0;
     mBlinkingValueMask = 0;
     mTimer = 1;
-    mHandlerFunc = HandlerForGroup2(HANDLER_ADVANCE_FIRST_PLAYER_CYCLE_FROM_START_FIRST_PLAYER_CYCLE);
+    mHandlerFunc = &MultiDiceScene::AdvanceFirstPlayerCycle;
 }
 
 void MultiDiceScene::AdvanceFirstPlayerCycle() {
@@ -340,9 +272,13 @@ void MultiDiceScene::StartDiceArrival() {
     mTimer = 120;
     mUnk_1f10 = 0;
     mBlinkingValueMask = 0;
-    mHandlerFunc = HandlerForGroup2(HANDLER_ADVANCE_DICE_ARRIVAL_FROM_START_DICE_ARRIVAL);
+    mHandlerFunc = &MultiDiceScene::AdvanceDiceArrival;
 }
 
+s32 gPlayerOrderIndex;
+s32 data_ov129_02121d98;
+u16 gMultiDieImageIndices[36] = {0, 0, 0, 0, 0, 0,   1, 2, 4, 3, 0,   1,   2, 6, 5, 0,   1,   2,
+                                 8, 7, 0, 1, 2, 0xa, 9, 0, 1, 2, 0xc, 0xb, 0, 1, 2, 0xe, 0xd, 0};
 void MultiDiceScene::AdvanceDiceArrival() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         if (mTimer == 1) {
@@ -382,9 +318,12 @@ void MultiDiceScene::StartPlayerBanner() {
         }
         OpenButton(currentPlayer + TOUCH_BUTTON_KIND_PARTICIPANT_FIRST, 128, 96, 0, -1, 4);
     }
-    mHandlerFunc = HandlerForGroup1(HANDLER_ADVANCE_CONFIRM_TOUCH_BY_PLAYER_ORDER_FROM_START_PLAYER_BANNER);
+    mHandlerFunc = &MultiDiceScene::AdvanceConfirmTouchByPlayerOrder;
 }
 
+s32 gMultiReplacedValueCounts[6];
+const u32 gChangeIconFileIds[4] = {0xcd0a, 0xcd0b, 0xcd0c, 0xcd0d};
+s32 gMultiValueWeights[6] = {5, 5, 5, 5, 5, 5};
 void MultiDiceScene::AdvanceConfirmTouchByPlayerOrder() {
     if (IsConfirmHandlerAndGroupsAtTargets() == 0) {
         return;
@@ -429,18 +368,10 @@ void MultiDiceScene::AdvanceConfirmTouchByPlayerOrder() {
 }
 
 void MultiDiceScene::StartDiceRerolls() {
-    mHandlerFunc = HandlerForGroup2(HANDLER_ADVANCE_DICE_REROLLS_FROM_START_DICE_REROLLS);
+    mHandlerFunc = &MultiDiceScene::AdvanceDiceRerolls;
 }
 
-const YByPlayerCount gPayoutSpacingYByPlayerCount = {0, 0x40, 0x40};
-void **gMultiValueImageLists[6] = {gValueImageList0, gValueImageList1, gValueImageList2,
-                                   gValueImageList3, gValueImageList4, gValueImageList5};
-const IsTopByPlayer gInitialWinnerFlags = {1, 1, 1, 1};
-s32 gFinalCounterPosXByPlayer[4] = {0x16000, 0x56000, 0x96000, 0xd6000};
-const u32 gChangeIconFileIds[4] = {0xcd0a, 0xcd0b, 0xcd0c, 0xcd0d};
-const u32 gKonomamaIconFileIds[4] = {0xcd0e, 0xcd0f, 0xcd10, 0xcd11};
-s32 gMultiDiceSceneArchiveSlots[4] = {0x12, 0xe, 0xd, 0x2f};
-
+const YByPlayerCount gPayoutStartPosYByPlayerCount = {0, -0x40, -0x80};
 void MultiDiceScene::AdvanceDiceRerolls() {
     u8 currentPlayer;
     s32 i = 0;
@@ -464,9 +395,13 @@ void MultiDiceScene::AdvanceDiceRerolls() {
 void MultiDiceScene::StartGroupsAtTargetsAfterConfirms() {
     mUnk_1f10 = 0;
     gMainDispcntFlags &= ~4;
-    mHandlerFunc = HandlerForGroup1(HANDLER_ADVANCE_GROUPS_AT_TARGETS_AFTER_CONFIRMS);
+    mHandlerFunc = &MultiDiceScene::AdvanceGroupsAtTargetsAfterConfirms;
 }
 
+const YByPlayerCount gPayoutSpacingYByPlayerCount = {0, 0x40, 0x40};
+void **gMultiValueImageLists[6] = {gValueImageList0, gValueImageList1, gValueImageList2,
+                                   gValueImageList3, gValueImageList4, gValueImageList5};
+const DieOrder gInitialDieOrder = {0, 1, 2, 3, 4};
 void MultiDiceScene::AdvanceGroupsAtTargetsAfterConfirms() {
     s32 i = 0;
     PlayerDice *currentGroup = mPlayerDice;
@@ -484,7 +419,7 @@ void MultiDiceScene::AdvanceGroupsAtTargetsAfterConfirms() {
 
 void MultiDiceScene::CountRoundAndStartGroupsAtTargets() {
     mRoundIndex++;
-    mHandlerFunc = HandlerForGroup2(HANDLER_ADVANCE_GROUPS_AT_TARGETS_BEFORE_SORT);
+    mHandlerFunc = &MultiDiceScene::AdvanceGroupsAtTargetsBeforeSort;
 }
 
 void MultiDiceScene::AdvanceGroupsAtTargetsBeforeSort() {
@@ -511,9 +446,11 @@ void MultiDiceScene::StartSortDiceByRepeats() {
     if (isOrderChanged != 0) {
         StartSound2(NCS_SE_MGM_C_SORT);
     }
-    mHandlerFunc = HandlerForGroup2(HANDLER_ADVANCE_UNTIL_DICE_AT_COLUMNS_FROM_START_SORT_DICE_BY_REPEATS);
+    mHandlerFunc = &MultiDiceScene::AdvanceUntilDiceAtColumns;
 }
 
+const YByPlayerCountTable gGroupSpacingYByPlayerCount = {0, 0x40000, 0x40000};
+const IsTopByPlayer gInitialWinnerFlags = {1, 1, 1, 1};
 void MultiDiceScene::AdvanceUntilDiceAtColumns() {
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
@@ -533,9 +470,10 @@ void MultiDiceScene::StartRevealOtherPlayersDice() {
     }
     StartSound2(NCS_SE_MGM_C_TURN_POKER);
     mTimer = 60;
-    mHandlerFunc = HandlerForGroup1(HANDLER_ADVANCE_REVEAL_TIMER_FROM_START_REVEAL_OTHER_PLAYERS_DICE);
+    mHandlerFunc = &MultiDiceScene::AdvanceRevealTimer;
 }
 
+const s16 gMultiAmountByRepeatKind[8] = {0, 2, 3, 4, 8, 0xa, 0x10, 0};
 void MultiDiceScene::AdvanceRevealTimer() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
@@ -567,9 +505,14 @@ void MultiDiceScene::StartRepeatKindEntries() {
         currentGroup++;
     }
     mTimer = 120;
-    mHandlerFunc = HandlerForGroup2(HANDLER_ADVANCE_TIMER_THEN_START_PAYOUT_FROM_START_REPEAT_KIND_ENTRIES);
+    mHandlerFunc = &MultiDiceScene::AdvanceTimerThenStartPayout;
 }
 
+s32 gFinalCounterPosXByPlayer[4] = {0x16000, 0x56000, 0x96000, 0xd6000};
+const u32 gKonomamaIconFileIds[4] = {0xcd0e, 0xcd0f, 0xcd10, 0xcd11};
+const YByPlayerCountTable gGroupStartPosYByPlayerCount = {0, -0x40000, -0x80000};
+KindTableRecord gMultiDiceSceneRecord = {{CreateMultiDiceScene, 0x174, 0x174}, 2, 6, gMultiDiceSceneArchiveSlots};
+const IsTopByPlayer gInitialRankMessageFlags = {1, 1, 1, 1};
 void MultiDiceScene::AdvanceTimerThenStartPayout() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         return;
@@ -672,9 +615,24 @@ void MultiDiceScene::StartPayoutTimers() {
     mTimer = 120;
     mPayoutStartTimer = 30;
     mPayoutTimer = 60;
-    mHandlerFunc = HandlerForGroup2(HANDLER_ADVANCE_PAYOUT_AND_SEND_DICE_OFF_LEFT_FROM_START_PAYOUT_TIMERS);
+    mHandlerFunc = &MultiDiceScene::AdvancePayoutAndSendDiceOffLeft;
 }
 
+void *gMultiDieImages[15] = {gImageEntryLists.mFirstFrameEntries,
+                             gImageEntryLists.mSecondFrameEntries,
+                             gImageEntryLists.mThirdFrameEntries,
+                             gImageEntryLists.mUnk_14,
+                             gImageEntryLists.mUnk_18,
+                             gImageEntryLists.mUnk_34,
+                             gImageEntryLists.mUnk_38,
+                             gImageEntryLists.mUnk_2c,
+                             gImageEntryLists.mUnk_30,
+                             gImageEntryLists.mUnk_1c,
+                             gImageEntryLists.mUnk_20,
+                             gImageEntryLists.mUnk_24,
+                             gImageEntryLists.mUnk_28,
+                             gImageEntryLists.mUnk_0c,
+                             gImageEntryLists.mUnk_10};
 void MultiDiceScene::AdvancePayoutAndSendDiceOffLeft() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
         if (mPlayerCounters->AdvanceTokenPayoutAndIsDone(&mPayoutStartTimer, &mPayoutTimer) != 0) {
@@ -693,7 +651,7 @@ void MultiDiceScene::AdvancePayoutAndSendDiceOffLeft() {
 }
 
 void MultiDiceScene::StartNopHandler() {
-    mHandlerFunc = HandlerForGroup2(HANDLER_NOP_HANDLER_FROM_START_NOP_HANDLER);
+    mHandlerFunc = &MultiDiceScene::NopHandler;
 }
 
 void MultiDiceScene::NopHandler() {}
@@ -709,7 +667,7 @@ void MultiDiceScene::StartCountersToFinalPositions() {
         }
     }
     SetLowMusicTargetBigStepFlagOn();
-    mHandlerFunc = HandlerForGroup2(HANDLER_ADVANCE_COUNTERS_TO_FINAL_POSITIONS);
+    mHandlerFunc = &MultiDiceScene::AdvanceCountersToFinalPositions;
 }
 
 void MultiDiceScene::AdvanceCountersToFinalPositions() {
@@ -758,7 +716,7 @@ void MultiDiceScene::FlagTopAmountAndStartRankTimer() {
         mPayoutAmountByPlayer[i] = 0;
     }
     mTimer = 64;
-    mHandlerFunc = HandlerForGroup2(HANDLER_ADVANCE_TIMER_THEN_START_RANK_MESSAGE);
+    mHandlerFunc = &MultiDiceScene::AdvanceTimerThenStartRankMessage;
 }
 
 void MultiDiceScene::AdvanceTimerThenStartRankMessage() {

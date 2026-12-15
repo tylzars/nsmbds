@@ -24,23 +24,9 @@
 #include "code_02044cc8.h"
 #include "timing.h"
 
-const s32 gMorayOffsetXByFacing[2] = {0x40000, 0x40000};
-const s32 gMorayFarVelocitySpeedKindOther[2] = {0x1600, -0x1600};
-const s32 gMorayTileBoundsThirdByFacing[2] = {0x90000, 0x90000};
-
-const s32 gMorayKnockBackSpeed[2] = {0x2000, -0x2000};
-
-ProcessKindRecord gMorayBigRecord = {{CreateMorayBig, 0x4c, 0x58}, LoadMorayFiles};
-
-const s32 gMorayStartOffsetX[2] = {-0x100000, 0x100000};
-
 Process *CreateMoray() {
     return new Moray;
 }
-
-const s32 gMorayMoveVelocity[2] = {0x800, -0x800};
-
-const s32 gMorayChaseVelocitySpeedKindOther[2] = {0xc00, -0xc00};
 
 Process *CreateMorayBig() {
     return new MorayBig;
@@ -71,21 +57,16 @@ BOOL Moray::SetCurrentFunc(MorayFn newFunc) {
     return TRUE;
 }
 
-inline MorayFn Moray::NearFromStrike() {
-    return &Moray::AdvanceUntilPlayerNear;
-}
-
 void Moray::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFunc == 0) {
-        SetCurrentFunc(MoveAcrossFromDefault());
+        SetCurrentFunc(&Moray::AdvanceMoveAcross);
     }
     (this->*mCurrentFunc)();
 }
 
-const s32 gMorayChaseVelocitySpeedKindZero[2] = {0x1000, -0x1000};
-
-const s32 gMorayNearVelocitySpeedKindOther[2] = {0x400, -0x400};
-
+const s32 gMorayOffsetXByFacing[2] = {0x40000, 0x40000};
+const s32 gMorayKnockBackSpeed[2] = {0x2000, -0x2000};
+ProcessKindRecord gMorayRecord = {{CreateMoray, 0x4b, 0x57}, LoadMorayFiles};
 void Moray::StartDefeatedFlight() {
     if (mKind != 0) {
         return;
@@ -97,8 +78,6 @@ void Moray::StartDefeatedFlight() {
     mVelocity.x = gMorayDefeatVelocityX[mFacing ^ 1];
     mCollider.RemoveFromColliderList();
 }
-
-ProcessKindRecord gMorayRecord = {{CreateMoray, 0x4b, 0x57}, LoadMorayFiles};
 
 void Moray::KnockBackCurrentPlayer() {
     u8 nearestHorizontalSignBit = GetNearestHorizontalSignBit(this, &mPos);
@@ -154,10 +133,6 @@ void Moray::ReactToProjectile() {}
 
 s32 Moray::ReactToHazard() {}
 
-inline MorayFn Moray::MoveAcrossFromDefault() {
-    return &Moray::AdvanceMoveAcross;
-}
-
 void Moray::ReactToPlayerAttack() {
     if (mHasPartColliders != 0) {
         return;
@@ -185,8 +160,6 @@ void Moray::RefreshColliderBounds() {
     mCollider.mParams.mHalfWidth = mColliderHalfWidth;
     mCollider.mParams.mHalfHeight = mColliderHalfHeight;
 }
-
-const s32 gMorayNearVelocitySpeedKindZero[2] = {0x600, -0x600};
 
 void Moray::RefreshSegmentBounds(Vector *firstNode, Vector *secondNode, s32 firstNodeMarginPlus,
                                  s32 firstNodeMarginMinus, s32 secondNodeMarginPlus, s32 secondNodeMarginMinus) {
@@ -233,8 +206,6 @@ void Moray::RefreshSegmentBounds(Vector *firstNode, Vector *secondNode, s32 firs
     }
     mSegmentHalfHeight = halfSpanVertical;
 }
-
-const s16 gMorayRotationByFacing[2] = {0x4000, -0x4000};
 
 void Moray::RefreshBodyColliders() {
     mFirstPartOffsetX = mFirstPartPos.x - mPos.x;
@@ -394,9 +365,6 @@ BOOL Moray::TryWrapToHomePos() {
     return FALSE;
 }
 
-const ColliderParams gMorayColliderParams = {0x2000, 0x2000, 0x5c000, 0x8000, 4,
-                                             0,      0xd3,   0xfffc,  0,      ResolveEnemyOrPlayerContact};
-
 BOOL Moray::IsObjectInRectBounds(WorldObject *object, u8 rectId) {
     s32 zoneRect[9];
     if (IsObjectInRect(object, rectId) != 0) {
@@ -448,8 +416,6 @@ BOOL Moray::AdvanceMoveAcross() {
     return TRUE;
 }
 
-const s32 gMorayDefeatVelocityX[2] = {0x800, -0x800};
-
 BOOL Moray::AdvanceUntilPlayerInRect() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
@@ -481,6 +447,12 @@ BOOL Moray::AdvanceUntilPlayerInRect() {
     return TRUE;
 }
 
+const s32 gMorayStartOffsetX[2] = {-0x100000, 0x100000};
+const ColliderParams gMorayColliderParams = {0x2000, 0x2000, 0x5c000, 0x8000, 4,
+                                             0,      0xd3,   0xfffc,  0,      ResolveEnemyOrPlayerContact};
+const s32 gMorayMoveVelocity[2] = {0x800, -0x800};
+const s32 gMorayChaseVelocitySpeedKindOther[2] = {0xc00, -0xc00};
+const s32 gMorayChaseVelocitySpeedKindZero[2] = {0x1000, -0x1000};
 BOOL Moray::AdvanceChasePlayer() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
@@ -588,6 +560,11 @@ BOOL Moray::AdvanceUntilPlayerNear() {
     return TRUE;
 }
 
+const s32 gMorayNearVelocitySpeedKindOther[2] = {0x400, -0x400};
+const s32 gMorayNearVelocitySpeedKindZero[2] = {0x600, -0x600};
+const s16 gMorayRotationByFacing[2] = {0x4000, -0x4000};
+const s32 gMorayFarVelocitySpeedKindOther[2] = {0x1600, -0x1600};
+ProcessKindRecord gMorayBigRecord = {{CreateMorayBig, 0x4c, 0x58}, LoadMorayFiles};
 BOOL Moray::AdvanceStrike() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
@@ -604,7 +581,7 @@ BOOL Moray::AdvanceStrike() {
         mPos.x = homePosX + (strikeNodeOffsetX >> 2);
         mColliderOffsetX = (mStrikeNodePos.x - mPos.x) + (strikeNodeOffsetX >> 2);
         if (mModel.mFrameIndexCounter.IsAtEnd() == 1) {
-            SetCurrentFunc(NearFromStrike());
+            SetCurrentFunc(&Moray::AdvanceUntilPlayerNear);
             mNearestPlayerTimer = 0x80;
         }
         mCollider.mParams.mOffsetX = mColliderOffsetX;
@@ -616,6 +593,10 @@ BOOL Moray::AdvanceStrike() {
     return TRUE;
 }
 
+const s32 gMorayFarVelocitySpeedKindZero[2] = {0x2200, -0x2200};
+const s32 gMorayDefeatVelocityX[2] = {0x800, -0x800};
+const s32 gMorayColliderOffsetXByFacing[2] = {0x2000, -0x2000};
+const s32 gMorayTileBoundsThirdByFacing[2] = {0x90000, 0x90000};
 BOOL Moray::AdvanceDefeatedFlightState() {
     ApproachTargetAngle(&mRotation.mAngleZ, -0x8000, 0x400);
     if (mVelocity.y < 0) {
@@ -740,7 +721,7 @@ s32 Moray::TryInitOnCreate() {
         mRotation.mAngleY = gMorayRotationByFacing[mFacing];
         if (mKind == 2) {
             if (mBoundToRect != 0) {
-                SetCurrentFunc(InRectFromInit());
+                SetCurrentFunc(&Moray::AdvanceUntilPlayerInRect);
             } else {
                 SetCurrentFunc(&Moray::AdvanceChasePlayer);
             }
@@ -908,12 +889,6 @@ s32 Moray::TryInitOnCreate() {
     return TRUE;
 }
 
-const s32 gMorayColliderOffsetXByFacing[2] = {0x2000, -0x2000};
-
-inline MorayFn Moray::InRectFromInit() {
-    return &Moray::AdvanceUntilPlayerInRect;
-}
-
 BOOL Moray::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     if (mKind == 2) {
@@ -1012,5 +987,3 @@ BOOL Moray::IsOutsideView() {
     }
     return ReactiveObject::IsOutsideView();
 }
-
-const s32 gMorayFarVelocitySpeedKindZero[2] = {0x2200, -0x2200};

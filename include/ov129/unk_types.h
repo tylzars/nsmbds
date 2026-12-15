@@ -418,18 +418,7 @@ public:
     void AdvanceFollowerBurst(s32 playerIndex, s32 followerIndex);
     void AdvanceFollowers(s32 playerIndex);
     void SetupFollowersAndFlyImageSequence();
-    static MultiClimbSceneVoidS32S32ArgFn AdvanceMicStateStepsFunc();
-    static MultiClimbSceneVoidNoArgFn StartCountdownAndLocalMarkerFunc();
-    static MultiClimbSceneIndexFn AdvanceTimerFlippingDirectionFunc();
-    static MultiClimbSceneVoidNoArgFn EnterEndStateOrAdvanceRunFunc();
-    static MultiClimbSceneIndexFn HandlerForGroup5(s32 use);
-    static MultiClimbSceneVoidS32S32ArgFn EnterMicStateOrAdvanceOffsetsFunc();
-    static MultiClimbSceneIndexFn EnterFlyStateAfterCountdownFunc();
     static MultiClimbSceneVoidS32S32ArgFn EnterFollowStateAtPlayerFunc();
-    static MultiClimbSceneVoidNoArgFn HandlerForGroup6(s32 use);
-    static MultiClimbSceneIndexFn HandlerForGroup7(s32 use);
-    static MultiClimbSceneIndexFn HandlerForGroup8(s32 use);
-    static MultiClimbSceneIndexFn AdvanceOrbitFunc();
     s32 ComputeFollowerTargetOffsetY(s32 playerIndex, s32 followerIndex);
     s32 ComputeFollowerTargetOffsetX(s32 playerIndex, s32 followerIndex);
     void StartFallIfOneFollowerLive(s32 playerIndex);
@@ -821,14 +810,6 @@ public:
     void EnterMainState();
     void SetPlayerSides();
     void ResetAll();
-    static PaddleBallSceneVoidNoArgFn EnterMainStateFunc();
-    static PaddleBallSceneIndexFn HandlerForGroup9(s32 use);
-    static PaddleBallSceneIndexFn AdvanceTimerThenStartRemovalFunc();
-    static PaddleBallSceneIndexFn AdvanceMoveAndLandFunc();
-    static PaddleBallSceneIndexFn AdvanceStartDragIfDownFunc();
-    static PaddleBallSceneIndexFn HandlerForGroup10(s32 use);
-    static PaddleBallSceneVoidNoArgFn HandlerForGroup11(s32 use);
-    static PaddleBallSceneIndexFn AdvanceReflectedMoveAndLandFunc();
 
     /* c0 */ PaddleBall mBalls[16];
     /* 4c0 */ Paddle mPaddles[2];

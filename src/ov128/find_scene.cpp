@@ -31,34 +31,6 @@
 #include "ov128/oam_source_entries.h"
 #include "fixed12.h"
 
-enum {
-    HANDLER_ADVANCE_MOVE_HORIZONTAL,
-    HANDLER_ADVANCE_MOVE_AT_RANDOM_ANGLE,
-    HANDLER_ADVANCE_MOVE_SIDE_TO_SIDE,
-    HANDLER_ADVANCE_MOVE_AND_REFLECT,
-};
-
-enum {
-    HANDLER_ADVANCE_CURTAIN_TO_EDGE,
-    HANDLER_GROW_CIRCLE_WINDOW,
-};
-
-enum {
-    HANDLER_CLEAR_PIECE_VELOCITY,
-    HANDLER_ADVANCE_MOVE_AT_KIND_ANGLE,
-};
-
-enum {
-    HANDLER_DISABLE_CIRCLE_WINDOW,
-    HANDLER_ADVANCE_PIECE_BLINK,
-    HANDLER_ENABLE_CIRCLE_WINDOW,
-};
-
-enum {
-    HANDLER_ENTER_MOVEMENT_BY_PATTERN,
-    HANDLER_ADVANCE_CURTAIN_BACK_TO_CENTER,
-    HANDLER_START_CURTAIN_SLIDE,
-};
 // FindRound.mState: start the curtains and refresh the target kind.
 #define FIND_STATE_START_CURTAINS 0
 // FindRound.mState: place the pieces while the curtains move.
@@ -74,43 +46,57 @@ enum {
 // FindRound.mPieceState: the piece blinks after a wrong touch.
 #define FIND_PIECE_STATE_BLINK 9
 
-inline FindSceneVoidNoArgFn FindScene::StartCurtainsAndRefreshTargetFunc() {
-    return &FindScene::StartCurtainsAndRefreshTarget;
-}
-
-inline FindSceneIndexFn FindScene::AdvanceMoveAtFixedAngleFunc() {
-    return &FindScene::AdvanceMoveAtFixedAngle;
-}
-
-// Sound id base per round tier (mRoundIndex under 5, 5 to 9, 10 and up); the id is the base plus mTargetKind * 8.
-const u16 gCorrectSoundIdsByTier[4] = {0x4b, 0x4c, 0x4d, 0x0};
-// Per pattern index, random-cell patterns only: 1 puts the target piece at piece 0, 0 at the last piece of the pattern.
-u8 gTargetFirstFlags[20] = {0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-const s32 gReflectSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
-// Per pattern index: the piece state value EnterMovementByPattern adds 1 to.
-u8 gPatternPieceStates[20] = {0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 6, 0, 7, 0, 2, 0, 0, 6, 0};
-const s32 gKindAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
-const s32 gVerticalSpeeds[4] = {0xe00, 0xe00, 0xe00, 0xe00};
-// Rows of 10: the row starts at 0, 10 or 20 by mSecondsRemaining; the entry is a random 0 to 9.
-u8 gTargetKindTable[32] = {0, 3, 1, 2, 0, 3, 1, 2, 3, 0, 2, 0, 3, 1, 2, 0,
-                           1, 3, 2, 1, 3, 1, 2, 1, 0, 1, 2, 1, 1, 0, 0, 0};
-const s32 gHorizontalSpeeds[4] = {0xe00, 0xe00, 0xe00, 0xe00};
-const s32 gRandomAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
-const s32 gSideVelocityLimits[4] = {0x1000, 0xc00, 0x800, 0xe00};
-const s32 gFixedAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
-// Per pattern index: 0 places the pieces on random cells; 1 to 4 pick one fixed layout of PlacePiecesInFixedLayout.
-u8 gLayoutStyles[20] = {1, 2, 3, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-const s32 gSideStartVelocitiesY[4] = {-0xe00, 0xa00, 0x800, 0xc00};
-const s32 gSideVelocityChanges[4] = {0xc0, 0x80, 0x40, 0xa0};
-KindTableRecord gFindSceneRecord = {{CreateFindScene, 341, 341}, 1, 10, gFindSceneArchiveSlotList};
-const s32 gCurtainStartXs[2] = {-0x40, 0x140};
-// Per pattern index: the piece count PlaceNextPiece reads for the patterns it places on random cells.
-u16 gPatternPieceCounts[20] = {4, 16, 48, 80, 100, 48, 80, 100, 100, 8, 80, 80, 100, 80, 100, 90, 100, 110, 90, 110};
-
 static inline BOOL IsConnectionStateNotEightOrStepZero() {
     return gConnectionState != CONNECTION_STATE_NOP_HANDLER || gConnectionStep == 0;
 }
 
+s32 gFindSceneArchiveSlotList[2] = {0x17, 0x2f};
+FindSceneVoidNoArgFn gFindStateAdvanceFuncs[4] = {
+    &FindScene::StartCurtainsAndRefreshTarget, &FindScene::PlacePiecesAndAdvanceCurtains,
+    &FindScene::AdvanceSecondsPiecesTouchAndPopups, &FindScene::AdvanceResultState};
+const s32 gKindAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
+inline FindSceneIndexFn FindScene::EnterMovementByPatternFunc() {
+    return &FindScene::EnterMovementByPattern;
+}
+const s32 gVerticalSpeeds[4] = {0xe00, 0xe00, 0xe00, 0xe00};
+u16 gTargetKindTileIndices[4] = {0x308, 0x300, 0x318, 0x310};
+// Sound id base per round tier (mRoundIndex under 5, 5 to 9, 10 and up); the id is the base plus mTargetKind * 8.
+const u16 gCorrectSoundIdsByTier[4] = {0x4b, 0x4c, 0x4d, 0x0};
+inline FindSceneIndexFn FindScene::AdvanceMoveVerticalFunc() {
+    return &FindScene::AdvanceMoveVertical;
+}
+// Per pattern index: the piece count PlaceNextPiece reads for the patterns it places on random cells.
+u16 gPatternPieceCounts[20] = {4, 16, 48, 80, 100, 48, 80, 100, 100, 8, 80, 80, 100, 80, 100, 90, 100, 110, 90, 110};
+KindTableRecord gFindSceneRecord = {{CreateFindScene, 341, 341}, 1, 10, gFindSceneArchiveSlotList};
+const s32 gFixedAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
+const s32 gSideStartVelocitiesY[4] = {-0xe00, 0xa00, 0x800, 0xc00};
+FindSceneIndexFn gFindPieceStateAdvanceFuncs[10] = {
+    FindScene::EnterMovementByPatternFunc(), &FindScene::ClearPieceVelocity,
+    &FindScene::AdvanceMoveAtFixedAngle,     &FindScene::AdvanceMoveAtKindAngle,
+    FindScene::AdvanceMoveVerticalFunc(),    &FindScene::AdvanceMoveHorizontal,
+    &FindScene::AdvanceMoveAtRandomAngle,    &FindScene::AdvanceMoveSideToSide,
+    &FindScene::AdvanceMoveAndReflect,       &FindScene::AdvancePieceBlink};
+const s32 gCurtainStartXs[2] = {-0x40, 0x140};
+const s32 gReflectSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
+// Per pattern index: the piece state value EnterMovementByPattern adds 1 to.
+u8 gPatternPieceStates[20] = {0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 6, 0, 7, 0, 2, 0, 0, 6, 0};
+const s32 gHorizontalSpeeds[4] = {0xe00, 0xe00, 0xe00, 0xe00};
+const s32 gRandomAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
+// Per pattern index: 0 places the pieces on random cells; 1 to 4 pick one fixed layout of PlacePiecesInFixedLayout.
+u8 gLayoutStyles[20] = {1, 2, 3, 0, 0, 3, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+const s32 gSideVelocityLimits[4] = {0x1000, 0xc00, 0x800, 0xe00};
+const s32 gSideVelocityChanges[4] = {0xc0, 0x80, 0x40, 0xa0};
+// Per pattern index, random-cell patterns only: 1 puts the target piece at piece 0, 0 at the last piece of the pattern.
+u8 gTargetFirstFlags[20] = {0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+FindSceneIndexFn gFindCurtainStateAdvanceFuncs[3] = {&FindScene::StartCurtainSlide, &FindScene::AdvanceCurtainMoveStep,
+                                                     &FindScene::AdvanceCurtainToCenterTimed};
+// Rows of 10: the row starts at 0, 10 or 20 by mSecondsRemaining; the entry is a random 0 to 9.
+u8 gTargetKindTable[32] = {0, 3, 1, 2, 0, 3, 1, 2, 3, 0, 2, 0, 3, 1, 2, 0,
+                           1, 3, 2, 1, 3, 1, 2, 1, 0, 1, 2, 1, 1, 0, 0, 0};
+FindSceneIndexFn gFindCurtainMoveStepAdvanceFuncs[3] = {
+    &FindScene::AdvanceCurtainToEdge, &FindScene::AdvanceCurtainBackToCenter, &FindScene::AdvanceCurtainToCenter};
+FindSceneIndexFn gFindWindowStateAdvanceFuncs[3] = {&FindScene::EnableCircleWindow, &FindScene::GrowCircleWindow,
+                                                    &FindScene::DisableCircleWindow};
 Process *CreateFindScene(void) {
     return new FindScene();
 }
@@ -1513,87 +1499,3 @@ void FindScene::ProcessDeleteResult(s32 deleteResult) {
     ValueTableScene::ProcessDeleteResult(deleteResult);
     gUnreadIsWindowActive = 0;
 }
-
-inline FindSceneIndexFn FindScene::HandlerForGroup1(s32 use) {
-    return use == HANDLER_ADVANCE_MOVE_AND_REFLECT    ? &FindScene::AdvanceMoveAndReflect
-           : use == HANDLER_ADVANCE_MOVE_SIDE_TO_SIDE ? &FindScene::AdvanceMoveSideToSide
-           : use == HANDLER_ADVANCE_MOVE_HORIZONTAL   ? &FindScene::AdvanceMoveHorizontal
-                                                      : &FindScene::AdvanceMoveAtRandomAngle;
-}
-
-FindSceneVoidNoArgFn gFindStateAdvanceFuncs[4] = {
-    FindScene::StartCurtainsAndRefreshTargetFunc(), FindScene::PlacePiecesAndAdvanceCurtainsFunc(),
-    FindScene::AdvanceSecondsPiecesTouchAndPopupsFunc(), FindScene::AdvanceResultStateFunc()};
-
-inline FindSceneIndexFn FindScene::AdvanceCurtainToCenterTimedFunc() {
-    return &FindScene::AdvanceCurtainToCenterTimed;
-}
-
-inline FindSceneVoidNoArgFn FindScene::PlacePiecesAndAdvanceCurtainsFunc() {
-    return &FindScene::PlacePiecesAndAdvanceCurtains;
-}
-
-s32 gFindSceneArchiveSlotList[2] = {0x17, 0x2f};
-inline FindSceneIndexFn FindScene::AdvanceCurtainToCenterFunc() {
-    return &FindScene::AdvanceCurtainToCenter;
-}
-
-inline FindSceneVoidNoArgFn FindScene::AdvanceSecondsPiecesTouchAndPopupsFunc() {
-    return &FindScene::AdvanceSecondsPiecesTouchAndPopups;
-}
-
-inline FindSceneIndexFn FindScene::HandlerForGroup2(s32 use) {
-    return use == HANDLER_ADVANCE_CURTAIN_TO_EDGE ? &FindScene::AdvanceCurtainToEdge : &FindScene::GrowCircleWindow;
-}
-
-u16 gTargetKindTileIndices[4] = {0x308, 0x300, 0x318, 0x310};
-inline FindSceneIndexFn FindScene::HandlerForGroup3(s32 use) {
-    return use == HANDLER_CLEAR_PIECE_VELOCITY ? &FindScene::ClearPieceVelocity : &FindScene::AdvanceMoveAtKindAngle;
-}
-
-FindSceneIndexFn gFindPieceStateAdvanceFuncs[10] = {FindScene::HandlerForGroup5(HANDLER_ENTER_MOVEMENT_BY_PATTERN),
-                                                    FindScene::HandlerForGroup3(HANDLER_CLEAR_PIECE_VELOCITY),
-                                                    FindScene::AdvanceMoveAtFixedAngleFunc(),
-                                                    FindScene::HandlerForGroup3(HANDLER_ADVANCE_MOVE_AT_KIND_ANGLE),
-                                                    FindScene::AdvanceMoveVerticalFunc(),
-                                                    FindScene::HandlerForGroup1(HANDLER_ADVANCE_MOVE_HORIZONTAL),
-                                                    FindScene::HandlerForGroup1(HANDLER_ADVANCE_MOVE_AT_RANDOM_ANGLE),
-                                                    FindScene::HandlerForGroup1(HANDLER_ADVANCE_MOVE_SIDE_TO_SIDE),
-                                                    FindScene::HandlerForGroup1(HANDLER_ADVANCE_MOVE_AND_REFLECT),
-                                                    FindScene::HandlerForGroup4(HANDLER_ADVANCE_PIECE_BLINK)};
-
-inline FindSceneIndexFn FindScene::HandlerForGroup4(s32 use) {
-    return use == HANDLER_ENABLE_CIRCLE_WINDOW    ? &FindScene::EnableCircleWindow
-           : use == HANDLER_DISABLE_CIRCLE_WINDOW ? &FindScene::DisableCircleWindow
-                                                  : &FindScene::AdvancePieceBlink;
-}
-
-FindSceneIndexFn gFindCurtainStateAdvanceFuncs[3] = {FindScene::HandlerForGroup5(HANDLER_START_CURTAIN_SLIDE),
-                                                     FindScene::AdvanceCurtainMoveStepFunc(),
-                                                     FindScene::AdvanceCurtainToCenterTimedFunc()};
-
-inline FindSceneIndexFn FindScene::AdvanceMoveVerticalFunc() {
-    return &FindScene::AdvanceMoveVertical;
-}
-
-inline FindSceneVoidNoArgFn FindScene::AdvanceResultStateFunc() {
-    return &FindScene::AdvanceResultState;
-}
-
-inline FindSceneIndexFn FindScene::AdvanceCurtainMoveStepFunc() {
-    return &FindScene::AdvanceCurtainMoveStep;
-}
-
-FindSceneIndexFn gFindCurtainMoveStepAdvanceFuncs[3] = {
-    FindScene::HandlerForGroup2(HANDLER_ADVANCE_CURTAIN_TO_EDGE),
-    FindScene::HandlerForGroup5(HANDLER_ADVANCE_CURTAIN_BACK_TO_CENTER), FindScene::AdvanceCurtainToCenterFunc()};
-
-inline FindSceneIndexFn FindScene::HandlerForGroup5(s32 use) {
-    return use == HANDLER_START_CURTAIN_SLIDE         ? &FindScene::StartCurtainSlide
-           : use == HANDLER_ENTER_MOVEMENT_BY_PATTERN ? &FindScene::EnterMovementByPattern
-                                                      : &FindScene::AdvanceCurtainBackToCenter;
-}
-
-FindSceneIndexFn gFindWindowStateAdvanceFuncs[3] = {FindScene::HandlerForGroup4(HANDLER_ENABLE_CIRCLE_WINDOW),
-                                                    FindScene::HandlerForGroup2(HANDLER_GROW_CIRCLE_WINDOW),
-                                                    FindScene::HandlerForGroup4(HANDLER_DISABLE_CIRCLE_WINDOW)};

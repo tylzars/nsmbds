@@ -238,20 +238,8 @@ public:
     void AdvanceSecondsPiecesTouchAndPopups();
     void PlacePiecesAndAdvanceCurtains();
     void StartCurtainsAndRefreshTarget();
-    static FindSceneVoidNoArgFn StartCurtainsAndRefreshTargetFunc();
-    static FindSceneIndexFn AdvanceMoveAtFixedAngleFunc();
-    static FindSceneIndexFn HandlerForGroup1(s32 use);
-    static FindSceneIndexFn AdvanceCurtainToCenterTimedFunc();
-    static FindSceneVoidNoArgFn PlacePiecesAndAdvanceCurtainsFunc();
-    static FindSceneIndexFn AdvanceCurtainToCenterFunc();
-    static FindSceneVoidNoArgFn AdvanceSecondsPiecesTouchAndPopupsFunc();
-    static FindSceneIndexFn HandlerForGroup2(s32 use);
-    static FindSceneIndexFn HandlerForGroup3(s32 use);
-    static FindSceneIndexFn HandlerForGroup4(s32 use);
     static FindSceneIndexFn AdvanceMoveVerticalFunc();
-    static FindSceneVoidNoArgFn AdvanceResultStateFunc();
-    static FindSceneIndexFn AdvanceCurtainMoveStepFunc();
-    static FindSceneIndexFn HandlerForGroup5(s32 use);
+    static FindSceneIndexFn EnterMovementByPatternFunc();
 
     /* 2520 */ FindPenaltyPopup mPenaltyPopups[16];
     /* 2660 */ FindCurtain mCurtains[2];

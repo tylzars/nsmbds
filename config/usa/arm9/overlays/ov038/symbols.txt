@@ -37,13 +37,13 @@ gCrowDiveSpeedY kind:data(any) addr:0x021432e8
 gCrowDiveAnglePerCall kind:data(any) addr:0x021432f8
 gCrowDiveVelocityYAnglePerCall kind:data(any) addr:0x02143308
 gCrowColliderParams kind:data(any) addr:0x02143318
-@3584 kind:data(any) addr:0x02143340 local
-@3588 kind:data(any) addr:0x02143348 local
-@3625 kind:data(any) addr:0x02143350 local
-@3674 kind:data(any) addr:0x02143358 local
-@3566 kind:data(any) addr:0x02143360 local
+@3578 kind:data(any) addr:0x02143340 local
+@3582 kind:data(any) addr:0x02143348 local
+@3619 kind:data(any) addr:0x02143350 local
+@3668 kind:data(any) addr:0x02143358 local
+@3560 kind:data(any) addr:0x02143360 local
 gCrowRecord kind:data(any) addr:0x02143368
-@3258 kind:data(any) addr:0x02143488 local
+@3252 kind:data(any) addr:0x02143488 local
 gCrowCreatorRecord kind:data(any) addr:0x02143490
 _ZTV4Crow kind:data(word[69]) addr:0x02143374
 _ZTV11CrowCreator kind:data(word[69]) addr:0x0214349c

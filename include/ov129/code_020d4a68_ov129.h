@@ -108,8 +108,6 @@ public:
     void AdvanceFirstPlayerCycle();
     void StartFirstPlayerCycle();
     BOOL IsConfirmHandlerAndGroupsAtTargets();
-    MultiDiceSceneFn HandlerForGroup1(s32 use);
-    MultiDiceSceneFn HandlerForGroup2(s32 use);
 
     /* 97c */ MultiDiceSceneFn mHandlerFunc;
     /* 984 */ u8 pad_984[0x8];

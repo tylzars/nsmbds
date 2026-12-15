@@ -18,26 +18,84 @@
 #include "ov127/data_ov127.h"
 #include "fixed12.h"
 
-enum {
-    HANDLER_ADVANCE_SHOW_THEN_MOVE,
-    HANDLER_ADVANCE_BY_STEP,
-};
-
-enum {
-    HANDLER_NOP_STATE_HANDLER,
-    HANDLER_ADVANCE_DRAG_UNTIL_RELEASE,
-    HANDLER_ADVANCE_MOVE_THEN_NEXT_STEP,
-};
-
-enum {
-    HANDLER_ADVANCE_MAIN_STATE,
-    HANDLER_ADVANCE_ENDED_STATE,
-};
-
-const u16 gBallStartAngles[4] = {0xf000, 0x3000, 0x7000, 0xb000};
+PaddleBallSceneVoidNoArgFn gBallGameStateFuncs[3] = {
+    &PaddleBallScene::EnterMainState, &PaddleBallScene::AdvanceMainState, &PaddleBallScene::AdvanceEndedState};
+const u16 *gTileCycleChars[4] = {gFirstTileCycleChars, gSecondTileCycleChars, gThirdTileCycleChars,
+                                 gFourthTileCycleChars};
+const u16 gFirstTileCycleChars[6] = {0x60a0, 0x60c0, 0x60e0, 0x6100, 0x60a0, 0};
+const u8 gPaletteCycleOrder[8] = {3, 2, 1, 0, 1, 2, 0, 0};
+s32 gPaddleBallSceneArchiveSlots[2] = {0xc, 0x2f};
+const s32 gThirdPalette[8] = {0x11df55be, 0x2e5f0e9f, 0xe9f0e9f, 0xebf0ebf,
+                              0xedf0edf,  0xeff0eff,  0xf3f0f1f, 0x4f9f0f5f};
+u8 gSecondSetMissedImageIndices[32] = {0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1b, 0x1c, 0x1b, 0x1c, 0x1d, 0x1e,
+                                       0x1f, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x25, 0x27, 0x28,
+                                       0x29, 0x2a, 0x2b, 0x2c, 0x2d, 0x2e, 0x2f, 0x28, 0,    0};
+const u16 gFirstTileCycleFrameCounts[6] = {4, 4, 4, 2, 4, 0};
+u8 gFirstSetRemovalImageIndices[8] = {0x10, 0x13, 0x14, 0x15, 0x16, 0x17, 0, 0};
+const s32 gFourthPalette[8] = {0x99f55be, 0x2a3f025f, 0x27f027f, 0x29f029f,
+                               0x2bf02bf, 0x2df02df,  0x31f02ff, 0x4f9f033f};
+KindTableRecord gPaddleBallSceneRecord = {{CreatePaddleBallScene, 0x170, 0x170}, 1, 8, gPaddleBallSceneArchiveSlots};
+u8 *gFirstSetImageIndices[5] = {gFirstSetMovingImageIndices, gFirstSetImageIndicesOfGroup1,
+                                gFirstSetImageIndicesOfGroup2, gFirstSetRemovalImageIndices,
+                                gFirstSetMissedImageIndices};
+const u16 gSecondTileCycleFrameCounts[6] = {0xa, 0xa, 8, 8, 4, 0};
+u8 gSecondSetImageIndicesOfGroup1[4] = {6, 7, 6, 7};
+u8 gBallMovingImageFrameCounts[4] = {8, 8, 0, 0};
+const u16 gThirdTileCycleChars[6] = {0x68a0, 0x68c0, 0x68e0, 0x6900, 0x60a0, 0};
+u8 gBallImageCountByGroup[8] = {2, 4, 4, 6, 0x1d, 0, 0, 0};
+u8 *gSecondSetImageIndices[5] = {gSecondSetMovingImageIndices, gSecondSetImageIndicesOfGroup1,
+                                 gSecondSetImageIndicesOfGroup2, gSecondSetRemovalImageIndices,
+                                 gSecondSetMissedImageIndices};
+u8 gFirstSetMovingImageIndices[4] = {0, 1, 0, 0};
+void *gBallImageTable[48] = {
+    gBallImage0,          gBallImage1,          gBallImage2,          gBallImage3,          gPieceEntry4,
+    gPieceEntry5,         gPieceEntry6,         gPieceEntry7,         gPieceEntry8,         gPieceEntry9,
+    gPieceEntry10,        gPieceEntry11,        gPieceEntry12,        gPieceEntry13,        gPieceEntry14,
+    gPieceEntry15,        gPieceEntry16,        gPieceEntry17,        gPieceEntry18,        gPieceEntry19,
+    gPieceImage20Entries, gPieceImage21Entries, gPieceImage22Entries, gPieceImage23Entries, gBallImage24,
+    gBallImage25,         gBallImage26,         gBallImage27,         gBallImage28,         gBallImage29,
+    gBallImage30,         gBallImage31,         gBallImage32,         gBallImage33,         gBallImage34,
+    gBallImage35,         gBallImage36,         gBallImage37,         gBallImage38,         gBallImage39,
+    gBallImage40,         gBallImage41,         gBallImage42,         gBallImage43,         gBallImage44,
+    gBallImage45,         gBallImage46,         gBallImage47};
+const u16 gFourthTileCycleFrameCounts[6] = {0xc, 0xa, 8, 4, 4, 0};
+const u16 gFourthTileCycleChars[6] = {0x6ca0, 0x6cc0, 0x6ce0, 0x6d00, 0x60a0, 0};
+u8 *gBallImageFrameCountsByGroup[5] = {gBallMovingImageFrameCounts, gBallImageFrameCountsOfGroup1,
+                                       gBallImageFrameCountsOfGroup2, gBallRemovalImageFrameCounts,
+                                       gBallMissedImageFrameCounts};
+const u16 gPaletteCycleFrameCounts[6] = {0x78, 0xc, 8, 0xc, 8, 0xc};
+u8 gFirstSetImageIndicesOfGroup1[4] = {4, 5, 4, 5};
+const u16 *gTileCycleFrameCounts[4] = {gFirstTileCycleFrameCounts, gSecondTileCycleFrameCounts,
+                                       gThirdTileCycleFrameCounts, gFourthTileCycleFrameCounts};
+const s32 gFirstPalette[8] = {0x265d55be, 0x369d22dd, 0x22dd22dd, 0x22fd22fd,
+                              0x231d231d, 0x233d233d, 0x235d235d, 0x4b7d235d};
+u8 gBallImageFrameCountsOfGroup2[4] = {3, 3, 3, 3};
+const void *gPaletteTable[4] = {gFirstPalette, gSecondPalette, gThirdPalette, gFourthPalette};
+const u16 gSecondTileCycleChars[6] = {0x64a0, 0x64c0, 0x64e0, 0x6500, 0x60a0, 0};
+u8 gSecondSetRemovalImageIndices[8] = {0x11, 0x13, 0x14, 0x15, 0x16, 0x17, 0, 0};
+u8 gBallRemovalImageFrameCounts[8] = {0xc, 6, 6, 6, 6, 6, 0, 0};
+PaddleBallSceneIndexFn gBallStateFuncs[5] = {
+    &PaddleBallScene::AdvanceShowThenMove, &PaddleBallScene::AdvanceMoveAndLand,
+    &PaddleBallScene::AdvanceTimerThenStartRemoval, &PaddleBallScene::NopStateHandler, &PaddleBallScene::AdvanceByStep};
+const u16 gThirdTileCycleFrameCounts[6] = {8, 6, 4, 3, 4, 0};
 const s32 gEdgePointPosX[4] = {-0x10, 0x80, 0x110, 0x80};
+u8 gBallMissedImageFrameCounts[32] = {4, 4, 8, 0xb, 4,   4,   4, 4, 4, 3, 3, 3, 3, 3,    3, 4,
+                                      4, 4, 3, 3,   0xa, 0xc, 7, 6, 7, 5, 6, 4, 5, 0x50, 0, 0};
 const s32 gEdgePointPosY[4] = {0x60, -0x10, 0x60, 0xd0};
-
+const u16 gBallStartAngles[4] = {0xf000, 0x3000, 0x7000, 0xb000};
+u8 gBallImageFrameCountsOfGroup1[4] = {5, 5, 5, 5};
+u8 gFirstSetMissedImageIndices[20] = {0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21,
+                                      0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x22, 0};
+u8 gSecondSetMovingImageIndices[4] = {2, 3, 0, 0};
+u8 gSecondSetImageIndicesOfGroup2[4] = {0xc, 0xd, 0xe, 0xf};
+PaddleBallSceneIndexFn gBallStepFuncs[2] = {&PaddleBallScene::AdvanceMoveThenNextStep,
+                                            &PaddleBallScene::AdvanceReflectedMoveAndLand};
+const s32 gSecondPalette[8] = {0x1e1e55be, 0x327e16be, 0x16be16be, 0x16de16de,
+                               0x16fe16fe, 0x171e171e, 0x175e173e, 0x4b9e175e};
+u8 gFirstSetImageIndicesOfGroup2[4] = {0xa, 0xb, 0xe, 0xf};
+const u16 gTileCycleCharOffsets[4] = {0x7800, 0x7820, 0x7c00, 0x7c20};
+PaddleBallSceneIndexFn gPaddleStateFuncs[2] = {&PaddleBallScene::AdvanceStartDragIfDown,
+                                               &PaddleBallScene::AdvanceDragUntilRelease};
 Process *CreatePaddleBallScene(void) {
     return new PaddleBallScene();
 }
@@ -257,41 +315,6 @@ void PaddleBallScene::AddBall() {
     }
     mAddTimer = 768;
 }
-
-u8 gFirstSetImageIndicesOfGroup2[4] = {0xa, 0xb, 0xe, 0xf};
-u8 gBallImageFrameCountsOfGroup1[4] = {5, 5, 5, 5};
-u8 gSecondSetMovingImageIndices[4] = {2, 3, 0, 0};
-u8 gBallImageFrameCountsOfGroup2[4] = {3, 3, 3, 3};
-u8 gBallMovingImageFrameCounts[4] = {8, 8, 0, 0};
-u8 gFirstSetImageIndicesOfGroup1[4] = {4, 5, 4, 5};
-u8 gSecondSetImageIndicesOfGroup2[4] = {0xc, 0xd, 0xe, 0xf};
-u8 gSecondSetImageIndicesOfGroup1[4] = {6, 7, 6, 7};
-u8 gFirstSetMovingImageIndices[4] = {0, 1, 0, 0};
-u8 gSecondSetRemovalImageIndices[8] = {0x11, 0x13, 0x14, 0x15, 0x16, 0x17, 0, 0};
-
-inline PaddleBallSceneVoidNoArgFn PaddleBallScene::EnterMainStateFunc() {
-    return &PaddleBallScene::EnterMainState;
-}
-
-inline PaddleBallSceneIndexFn PaddleBallScene::HandlerForGroup9(s32 use) {
-    return use == HANDLER_ADVANCE_SHOW_THEN_MOVE ? &PaddleBallScene::AdvanceShowThenMove
-                                                 : &PaddleBallScene::AdvanceByStep;
-}
-
-u8 gFirstSetMissedImageIndices[20] = {0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21,
-                                      0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x22, 0};
-KindTableRecord gPaddleBallSceneRecord = {{CreatePaddleBallScene, 0x170, 0x170}, 1, 8, gPaddleBallSceneArchiveSlots};
-u8 *gFirstSetImageIndices[5] = {gFirstSetMovingImageIndices, gFirstSetImageIndicesOfGroup1,
-                                gFirstSetImageIndicesOfGroup2, gFirstSetRemovalImageIndices,
-                                gFirstSetMissedImageIndices};
-u8 *gSecondSetImageIndices[5] = {gSecondSetMovingImageIndices, gSecondSetImageIndicesOfGroup1,
-                                 gSecondSetImageIndicesOfGroup2, gSecondSetRemovalImageIndices,
-                                 gSecondSetMissedImageIndices};
-u8 gSecondSetMissedImageIndices[32] = {0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1b, 0x1c, 0x1b, 0x1c, 0x1d, 0x1e,
-                                       0x1f, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x25, 0x27, 0x28,
-                                       0x29, 0x2a, 0x2b, 0x2c, 0x2d, 0x2e, 0x2f, 0x28, 0,    0};
-u8 gBallMissedImageFrameCounts[32] = {4, 4, 8, 0xb, 4,   4,   4, 4, 4, 3, 3, 3, 3, 3,    3, 4,
-                                      4, 4, 3, 3,   0xa, 0xc, 7, 6, 7, 5, 6, 4, 5, 0x50, 0, 0};
 
 static inline s32 func_ov129_020d3638_inline1(u32 touchIndex) {
     return gTouchRecords[touchIndex].mX;
@@ -884,94 +907,6 @@ void PaddleBallScene::AdvanceDragUntilRelease(s32 paddleIndex) {
     mPaddles[paddleIndex].mLastMoveX = column;
     mPaddles[paddleIndex].mLastMoveY = line;
 }
-
-const u16 gTileCycleCharOffsets[4] = {0x7800, 0x7820, 0x7c00, 0x7c20};
-const u8 gPaletteCycleOrder[8] = {3, 2, 1, 0, 1, 2, 0, 0};
-const u16 gThirdTileCycleChars[6] = {0x68a0, 0x68c0, 0x68e0, 0x6900, 0x60a0, 0};
-const u16 gThirdTileCycleFrameCounts[6] = {8, 6, 4, 3, 4, 0};
-const u16 gFourthTileCycleFrameCounts[6] = {0xc, 0xa, 8, 4, 4, 0};
-const u16 gFourthTileCycleChars[6] = {0x6ca0, 0x6cc0, 0x6ce0, 0x6d00, 0x60a0, 0};
-const u16 gPaletteCycleFrameCounts[6] = {0x78, 0xc, 8, 0xc, 8, 0xc};
-const u16 gFirstTileCycleChars[6] = {0x60a0, 0x60c0, 0x60e0, 0x6100, 0x60a0, 0};
-const u16 gSecondTileCycleChars[6] = {0x64a0, 0x64c0, 0x64e0, 0x6500, 0x60a0, 0};
-const u16 gFirstTileCycleFrameCounts[6] = {4, 4, 4, 2, 4, 0};
-const u16 gSecondTileCycleFrameCounts[6] = {0xa, 0xa, 8, 8, 4, 0};
-const s32 gFirstPalette[8] = {0x265d55be, 0x369d22dd, 0x22dd22dd, 0x22fd22fd,
-                              0x231d231d, 0x233d233d, 0x235d235d, 0x4b7d235d};
-const s32 gSecondPalette[8] = {0x1e1e55be, 0x327e16be, 0x16be16be, 0x16de16de,
-                               0x16fe16fe, 0x171e171e, 0x175e173e, 0x4b9e175e};
-const s32 gThirdPalette[8] = {0x11df55be, 0x2e5f0e9f, 0xe9f0e9f, 0xebf0ebf,
-                              0xedf0edf,  0xeff0eff,  0xf3f0f1f, 0x4f9f0f5f};
-const s32 gFourthPalette[8] = {0x99f55be, 0x2a3f025f, 0x27f027f, 0x29f029f,
-                               0x2bf02bf, 0x2df02df,  0x31f02ff, 0x4f9f033f};
-
-inline PaddleBallSceneIndexFn PaddleBallScene::AdvanceTimerThenStartRemovalFunc() {
-    return &PaddleBallScene::AdvanceTimerThenStartRemoval;
-}
-
-const void *gPaletteTable[4] = {gFirstPalette, gSecondPalette, gThirdPalette, gFourthPalette};
-const u16 *gTileCycleChars[4] = {gFirstTileCycleChars, gSecondTileCycleChars, gThirdTileCycleChars,
-                                 gFourthTileCycleChars};
-const u16 *gTileCycleFrameCounts[4] = {gFirstTileCycleFrameCounts, gSecondTileCycleFrameCounts,
-                                       gThirdTileCycleFrameCounts, gFourthTileCycleFrameCounts};
-u8 *gBallImageFrameCountsByGroup[5] = {gBallMovingImageFrameCounts, gBallImageFrameCountsOfGroup1,
-                                       gBallImageFrameCountsOfGroup2, gBallRemovalImageFrameCounts,
-                                       gBallMissedImageFrameCounts};
-void *gBallImageTable[48] = {
-    gBallImage0,          gBallImage1,          gBallImage2,          gBallImage3,          gPieceEntry4,
-    gPieceEntry5,         gPieceEntry6,         gPieceEntry7,         gPieceEntry8,         gPieceEntry9,
-    gPieceEntry10,        gPieceEntry11,        gPieceEntry12,        gPieceEntry13,        gPieceEntry14,
-    gPieceEntry15,        gPieceEntry16,        gPieceEntry17,        gPieceEntry18,        gPieceEntry19,
-    gPieceImage20Entries, gPieceImage21Entries, gPieceImage22Entries, gPieceImage23Entries, gBallImage24,
-    gBallImage25,         gBallImage26,         gBallImage27,         gBallImage28,         gBallImage29,
-    gBallImage30,         gBallImage31,         gBallImage32,         gBallImage33,         gBallImage34,
-    gBallImage35,         gBallImage36,         gBallImage37,         gBallImage38,         gBallImage39,
-    gBallImage40,         gBallImage41,         gBallImage42,         gBallImage43,         gBallImage44,
-    gBallImage45,         gBallImage46,         gBallImage47};
-
-inline PaddleBallSceneIndexFn PaddleBallScene::AdvanceMoveAndLandFunc() {
-    return &PaddleBallScene::AdvanceMoveAndLand;
-}
-
-s32 gPaddleBallSceneArchiveSlots[2] = {0xc, 0x2f};
-u8 gBallImageCountByGroup[8] = {2, 4, 4, 6, 0x1d, 0, 0, 0};
-
-inline PaddleBallSceneIndexFn PaddleBallScene::AdvanceStartDragIfDownFunc() {
-    return &PaddleBallScene::AdvanceStartDragIfDown;
-}
-
-u8 gBallRemovalImageFrameCounts[8] = {0xc, 6, 6, 6, 6, 6, 0, 0};
-
-inline PaddleBallSceneIndexFn PaddleBallScene::HandlerForGroup10(s32 use) {
-    return use == HANDLER_ADVANCE_MOVE_THEN_NEXT_STEP ? &PaddleBallScene::AdvanceMoveThenNextStep
-           : use == HANDLER_NOP_STATE_HANDLER         ? &PaddleBallScene::NopStateHandler
-                                                      : &PaddleBallScene::AdvanceDragUntilRelease;
-}
-
-inline PaddleBallSceneVoidNoArgFn PaddleBallScene::HandlerForGroup11(s32 use) {
-    return use == HANDLER_ADVANCE_MAIN_STATE ? &PaddleBallScene::AdvanceMainState : &PaddleBallScene::AdvanceEndedState;
-}
-
-inline PaddleBallSceneIndexFn PaddleBallScene::AdvanceReflectedMoveAndLandFunc() {
-    return &PaddleBallScene::AdvanceReflectedMoveAndLand;
-}
-
-u8 gFirstSetRemovalImageIndices[8] = {0x10, 0x13, 0x14, 0x15, 0x16, 0x17, 0, 0};
-
-PaddleBallSceneVoidNoArgFn gBallGameStateFuncs[3] = {PaddleBallScene::EnterMainStateFunc(),
-                                                     PaddleBallScene::HandlerForGroup11(HANDLER_ADVANCE_MAIN_STATE),
-                                                     PaddleBallScene::HandlerForGroup11(HANDLER_ADVANCE_ENDED_STATE)};
-
-PaddleBallSceneIndexFn gBallStateFuncs[5] = {
-    PaddleBallScene::HandlerForGroup9(HANDLER_ADVANCE_SHOW_THEN_MOVE), PaddleBallScene::AdvanceMoveAndLandFunc(),
-    PaddleBallScene::AdvanceTimerThenStartRemovalFunc(), PaddleBallScene::HandlerForGroup10(HANDLER_NOP_STATE_HANDLER),
-    PaddleBallScene::HandlerForGroup9(HANDLER_ADVANCE_BY_STEP)};
-
-PaddleBallSceneIndexFn gBallStepFuncs[2] = {PaddleBallScene::HandlerForGroup10(HANDLER_ADVANCE_MOVE_THEN_NEXT_STEP),
-                                            PaddleBallScene::AdvanceReflectedMoveAndLandFunc()};
-
-PaddleBallSceneIndexFn gPaddleStateFuncs[2] = {PaddleBallScene::AdvanceStartDragIfDownFunc(),
-                                               PaddleBallScene::HandlerForGroup10(HANDLER_ADVANCE_DRAG_UNTIL_RELEASE)};
 
 void PaddleBallScene::AdvancePaddleScale(s32 paddleIndex) {
     if (mPaddles[paddleIndex].mScaleState == 0) {

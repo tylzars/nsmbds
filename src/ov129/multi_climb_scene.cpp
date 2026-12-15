@@ -26,6 +26,65 @@
 #include "ov129/code_020b9e04_ov129.h"
 #include "code_02066e64.h"
 
+u8 gMultiFallImages[4] = {6, 7, 9, 0xa};
+const s32 gMultiFollowerTargetYTriple[3] = {-0x1c, -0x1e, -0x1c};
+const s32 gMultiFollowerTargetYPair[2] = {-0x1c, -0x1c};
+u8 gMultiStartImages[4] = {0, 1, 2, 1};
+u8 gMultiHurtImages[12] = {6, 7, 8, 7, 8, 7, 8, 7, 6, 0, 0, 0};
+s32 gKindRecord381ArchiveSlots[2] = {0x23, 0x2f};
+const u16 gMultiObstacleOrbitStartAngles[4] = {0, 0x4000, 0x8000, 0xc000};
+const s32 gMultiFollowerTargetXPair[2] = {-8, 8};
+u8 gMultiCrashEndImageFrameCounts[4] = {0xc8, 8, 0xa, 8};
+u8 gMultiHurtImageFrameCounts[12] = {4, 3, 3, 3, 3, 3, 3, 3, 4, 0, 0, 0};
+const s32 gMultiStartXAndSpacingByCount[10] = {0, 0, 0, 0, 0x50, 0x60, 0x30, 0x50, 0x20, 0x40};
+const s32 gMultiDecorPosX[3] = {0x30, 0x70, 0xb0};
+const s32 *gMultiFollowerTargetYByCount[4] = {&gMultiFollowerTargetYSingle, &gMultiFollowerTargetYSingle,
+                                              gMultiFollowerTargetYPair, gMultiFollowerTargetYTriple};
+const u8 gMultiObstacleOrbitStartDirections[4] = {0, 0, 1, 1};
+const u16 gMultiLayerMapOffsets[4] = {0x7000, 0x5800, 0x4000, 0};
+u8 gMultiCrashImageFrameCounts[8] = {2, 4, 6, 6, 4, 4, 0x78, 0};
+u8 gMultiTopNotFirstImages[4] = {0x1a, 0x1b, 0x1c, 0xf};
+u8 gMultiTopNotFirstImageFrameCounts[4] = {9, 6, 4, 0x78};
+u8 gMultiFlyImageFrameCounts[4] = {0x78, 4, 4, 0};
+const s32 gMultiFollowerTargetXSingle = 0;
+u8 *gMultiPlayerSequenceFrameCounts[8] = {gMultiStartImageFrameCounts,       gMultiFlyImageFrameCounts,
+                                          gMultiHurtImageFrameCounts,        gMultiFallImageFrameCounts,
+                                          gMultiTopNotFirstImageFrameCounts, gMultiTopFirstImageFrameCounts,
+                                          gMultiCrashEndImageFrameCounts,    gMultiCrashImageFrameCounts};
+u8 gMultiPlayerSequenceImageCounts[8] = {4, 3, 9, 4, 4, 8, 4, 7};
+MultiClimbSceneVoidNoArgFn gMultiClimbStateAdvanceFuncs[4] = {
+    &MultiClimbScene::StartCountdownAndLocalMarker, &MultiClimbScene::AdvanceCountdownThenStartRun,
+    &MultiClimbScene::EnterEndStateOrAdvanceRun, &MultiClimbScene::AdvanceCounterThenShowRankMessage};
+const s32 *gMultiFollowerTargetXByCount[4] = {&gMultiFollowerTargetXSingle, &gMultiFollowerTargetXSingle,
+                                              gMultiFollowerTargetXPair, gMultiFollowerTargetXTriple};
+const s32 gMultiObstacleOrbitStartOffsetX[4] = {0x70, 0, -0x70, 0};
+const s32 gMultiFollowerTargetXTriple[3] = {-0xc, 0, 0xc};
+u8 gMultiTopFirstImages[8] = {0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19};
+MultiClimbSceneIndexFn gMultiPlayerStateAdvanceFuncs[6] = {
+    &MultiClimbScene::EnterFlyStateAfterCountdown, &MultiClimbScene::AdvanceMicFlyUntilTop,
+    &MultiClimbScene::AdvanceRiseThenStandAtTop,   &MultiClimbScene::EnterFlyStateWhenHurtImagesEnd,
+    &MultiClimbScene::AdvanceFallUntilGround,      &MultiClimbScene::AdvanceTimerThenSetCrashEndImages};
+inline MultiClimbSceneVoidS32S32ArgFn MultiClimbScene::EnterFollowStateAtPlayerFunc() {
+    return &MultiClimbScene::EnterFollowStateAtPlayer;
+}
+u8 gMultiFallImageFrameCounts[4] = {4, 4, 5, 5};
+u8 gMultiStartImageFrameCounts[4] = {0xc, 0xc, 0xc, 0xc};
+KindTableRecord gKindRecord381 = {{CreateMultiClimbScene, 0x17d, 0x17d}, 1, 0xc, gKindRecord381ArchiveSlots};
+u8 gMultiFlyImages[4] = {3, 4, 5, 0};
+MultiClimbSceneVoidS32S32ArgFn gMultiFollowerStateAdvanceFuncs[3] = {MultiClimbScene::EnterFollowStateAtPlayerFunc(),
+                                                                     &MultiClimbScene::EnterMicStateOrAdvanceOffsets,
+                                                                     &MultiClimbScene::AdvanceMicStateSteps};
+const s32 gMultiObstacleOrbitStartOffsetY[4] = {0, 0x54, 0, -0x54};
+MultiClimbSceneIndexFn gMultiObstacleStateAdvanceFuncs[4] = {
+    &MultiClimbScene::AdvanceTimerThenEnterMoveState, &MultiClimbScene::AdvanceMoveToSideEdge,
+    &MultiClimbScene::AdvanceTimerFlippingDirection, &MultiClimbScene::AdvanceOrbit};
+u8 *gMultiPlayerSequenceImages[8] = {gMultiStartImages,    gMultiFlyImages,         gMultiHurtImages,
+                                     gMultiFallImages,     gMultiTopNotFirstImages, gMultiTopFirstImages,
+                                     gMultiCrashEndImages, gMultiCrashImages};
+u8 gMultiTopFirstImageFrameCounts[8] = {6, 1, 2, 5, 0xd, 2, 4, 8};
+u8 gMultiCrashEndImages[4] = {0x11, 0xf, 0x11, 0xf};
+u8 gMultiCrashImages[8] = {0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0xf, 0};
+const s32 gMultiFollowerTargetYSingle = -0x1c;
 s32 MultiClimbScene::TryInitOnCreate() {
     gMainDispcntFlags |= 8;
     reg_G2_BG3CNT &= ~0x40;
@@ -161,44 +220,6 @@ s32 MultiClimbScene::TryInitOnCreate() {
 // MultiPlayer.mFollowerAmplitudeY: upper limit.
 #define MULTI_CLIMB_FOLLOWER_MAX_AMPLITUDE_Y 65536
 #include "registers.h"
-
-enum {
-    HANDLER_ADVANCE_MOVE_TO_SIDE_EDGE,
-    HANDLER_ADVANCE_MIC_FLY_UNTIL_TOP,
-    HANDLER_ADVANCE_TIMER_THEN_SET_CRASH_END_IMAGES,
-};
-
-enum {
-    HANDLER_ADVANCE_COUNTDOWN_THEN_START_RUN,
-    HANDLER_ADVANCE_COUNTER_THEN_SHOW_RANK_MESSAGE,
-};
-
-enum {
-    HANDLER_ADVANCE_TIMER_THEN_ENTER_MOVE_STATE,
-    HANDLER_ADVANCE_RISE_THEN_STAND_AT_TOP,
-};
-
-enum {
-    HANDLER_ENTER_FLY_STATE_WHEN_HURT_IMAGES_END,
-    HANDLER_ADVANCE_FALL_UNTIL_GROUND,
-};
-
-const u16 gMultiObstacleOrbitStartAngles[4] = {0, 0x4000, 0x8000, 0xc000};
-const s32 gMultiStartXAndSpacingByCount[10] = {0, 0, 0, 0, 0x50, 0x60, 0x30, 0x50, 0x20, 0x40};
-u8 gMultiTopNotFirstImageFrameCounts[4] = {9, 6, 4, 0x78};
-u8 gMultiFlyImages[4] = {3, 4, 5, 0};
-u8 gMultiTopNotFirstImages[4] = {0x1a, 0x1b, 0x1c, 0xf};
-u8 gMultiCrashEndImageFrameCounts[4] = {0xc8, 8, 0xa, 8};
-u8 gMultiCrashEndImages[4] = {0x11, 0xf, 0x11, 0xf};
-s32 gKindRecord381ArchiveSlots[2] = {0x23, 0x2f};
-inline MultiClimbSceneVoidS32S32ArgFn MultiClimbScene::AdvanceMicStateStepsFunc() {
-    return &MultiClimbScene::AdvanceMicStateSteps;
-}
-
-u8 gMultiHurtImages[12] = {6, 7, 8, 7, 8, 7, 8, 7, 6, 0, 0, 0};
-u8 *gMultiPlayerSequenceImages[8] = {gMultiStartImages,    gMultiFlyImages,         gMultiHurtImages,
-                                     gMultiFallImages,     gMultiTopNotFirstImages, gMultiTopFirstImages,
-                                     gMultiCrashEndImages, gMultiCrashImages};
 
 s32 MultiClimbScene::AdvanceOnExecute() {
     (this->*gMultiClimbStateAdvanceFuncs[mState])();
@@ -703,37 +724,6 @@ void MultiClimbScene::AdvanceFallUntilGround(s32 playerIndex) {
     mPlayers[playerIndex].mImageShownFrames = 0;
     mPlayers[playerIndex].mImageSequence = 7;
 }
-
-const s32 gMultiFollowerTargetXSingle = 0;
-const u8 gMultiObstacleOrbitStartDirections[4] = {0, 0, 1, 1};
-const s32 gMultiFollowerTargetXPair[2] = {-8, 8};
-const s32 gMultiFollowerTargetYPair[2] = {-0x1c, -0x1c};
-const s32 gMultiFollowerTargetYTriple[3] = {-0x1c, -0x1e, -0x1c};
-const s32 gMultiDecorPosX[3] = {0x30, 0x70, 0xb0};
-u8 gMultiStartImageFrameCounts[4] = {0xc, 0xc, 0xc, 0xc};
-u8 gMultiFallImages[4] = {6, 7, 9, 0xa};
-u8 gMultiFallImageFrameCounts[4] = {4, 4, 5, 5};
-u8 gMultiFlyImageFrameCounts[4] = {0x78, 4, 4, 0};
-u8 gMultiStartImages[4] = {0, 1, 2, 1};
-inline MultiClimbSceneVoidNoArgFn MultiClimbScene::StartCountdownAndLocalMarkerFunc() {
-    return &MultiClimbScene::StartCountdownAndLocalMarker;
-}
-
-inline MultiClimbSceneIndexFn MultiClimbScene::AdvanceTimerFlippingDirectionFunc() {
-    return &MultiClimbScene::AdvanceTimerFlippingDirection;
-}
-
-u8 gMultiPlayerSequenceImageCounts[8] = {4, 3, 9, 4, 4, 8, 4, 7};
-inline MultiClimbSceneVoidNoArgFn MultiClimbScene::EnterEndStateOrAdvanceRunFunc() {
-    return &MultiClimbScene::EnterEndStateOrAdvanceRun;
-}
-
-u8 gMultiHurtImageFrameCounts[12] = {4, 3, 3, 3, 3, 3, 3, 3, 4, 0, 0, 0};
-const s32 *gMultiFollowerTargetXByCount[4] = {&gMultiFollowerTargetXSingle, &gMultiFollowerTargetXSingle,
-                                              gMultiFollowerTargetXPair, gMultiFollowerTargetXTriple};
-const s32 *gMultiFollowerTargetYByCount[4] = {&gMultiFollowerTargetYSingle, &gMultiFollowerTargetYSingle,
-                                              gMultiFollowerTargetYPair, gMultiFollowerTargetYTriple};
-KindTableRecord gKindRecord381 = {{CreateMultiClimbScene, 0x17d, 0x17d}, 1, 0xc, gKindRecord381ArchiveSlots};
 
 void MultiClimbScene::AdvanceTimerThenSetCrashEndImages(s32 playerIndex) {
     if (mPlayers[playerIndex].mCrashEndTimer == 0) {
@@ -1365,12 +1355,6 @@ void MultiClimbScene::AdvanceMarkersThenClearOnMicInput() {
     }
 }
 
-const s32 gMultiFollowerTargetYSingle = -0x1c;
-const u16 gMultiLayerMapOffsets[4] = {0x7000, 0x5800, 0x4000, 0};
-const s32 gMultiFollowerTargetXTriple[3] = {-0xc, 0, 0xc};
-const s32 gMultiObstacleOrbitStartOffsetX[4] = {0x70, 0, -0x70, 0};
-const s32 gMultiObstacleOrbitStartOffsetY[4] = {0, 0x54, 0, -0x54};
-
 void MultiClimbScene::DrawMarkers() {
     for (s32 i = 0; i < 4; i++) {
         if (mMarkers[i].mIsShown != 0) {
@@ -1804,76 +1788,3 @@ void MultiClimbScene::AdvanceMicPrompt() {
         ClearMicPrompt();
     }
 }
-
-inline MultiClimbSceneIndexFn MultiClimbScene::HandlerForGroup5(s32 use) {
-    return use == HANDLER_ADVANCE_TIMER_THEN_SET_CRASH_END_IMAGES ? &MultiClimbScene::AdvanceTimerThenSetCrashEndImages
-           : use == HANDLER_ADVANCE_MOVE_TO_SIDE_EDGE             ? &MultiClimbScene::AdvanceMoveToSideEdge
-                                                                  : &MultiClimbScene::AdvanceMicFlyUntilTop;
-}
-
-inline MultiClimbSceneVoidS32S32ArgFn MultiClimbScene::EnterMicStateOrAdvanceOffsetsFunc() {
-    return &MultiClimbScene::EnterMicStateOrAdvanceOffsets;
-}
-
-inline MultiClimbSceneIndexFn MultiClimbScene::EnterFlyStateAfterCountdownFunc() {
-    return &MultiClimbScene::EnterFlyStateAfterCountdown;
-}
-
-inline MultiClimbSceneVoidS32S32ArgFn MultiClimbScene::EnterFollowStateAtPlayerFunc() {
-    return &MultiClimbScene::EnterFollowStateAtPlayer;
-}
-
-inline MultiClimbSceneVoidNoArgFn MultiClimbScene::HandlerForGroup6(s32 use) {
-    return use == HANDLER_ADVANCE_COUNTDOWN_THEN_START_RUN ? &MultiClimbScene::AdvanceCountdownThenStartRun
-                                                           : &MultiClimbScene::AdvanceCounterThenShowRankMessage;
-}
-
-u8 gMultiCrashImages[8] = {0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0xf, 0};
-
-inline MultiClimbSceneIndexFn MultiClimbScene::HandlerForGroup7(s32 use) {
-    return use == HANDLER_ADVANCE_TIMER_THEN_ENTER_MOVE_STATE ? &MultiClimbScene::AdvanceTimerThenEnterMoveState
-                                                              : &MultiClimbScene::AdvanceRiseThenStandAtTop;
-}
-
-u8 gMultiTopFirstImages[8] = {0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19};
-
-inline MultiClimbSceneIndexFn MultiClimbScene::HandlerForGroup8(s32 use) {
-    return use == HANDLER_ENTER_FLY_STATE_WHEN_HURT_IMAGES_END ? &MultiClimbScene::EnterFlyStateWhenHurtImagesEnd
-                                                               : &MultiClimbScene::AdvanceFallUntilGround;
-}
-
-u8 gMultiTopFirstImageFrameCounts[8] = {6, 1, 2, 5, 0xd, 2, 4, 8};
-
-inline MultiClimbSceneIndexFn MultiClimbScene::AdvanceOrbitFunc() {
-    return &MultiClimbScene::AdvanceOrbit;
-}
-
-u8 gMultiCrashImageFrameCounts[8] = {2, 4, 6, 6, 4, 4, 0x78, 0};
-
-MultiClimbSceneVoidNoArgFn gMultiClimbStateAdvanceFuncs[4] = {
-    MultiClimbScene::StartCountdownAndLocalMarkerFunc(),
-    MultiClimbScene::HandlerForGroup6(HANDLER_ADVANCE_COUNTDOWN_THEN_START_RUN),
-    MultiClimbScene::EnterEndStateOrAdvanceRunFunc(),
-    MultiClimbScene::HandlerForGroup6(HANDLER_ADVANCE_COUNTER_THEN_SHOW_RANK_MESSAGE)};
-
-MultiClimbSceneIndexFn gMultiPlayerStateAdvanceFuncs[6] = {
-    MultiClimbScene::EnterFlyStateAfterCountdownFunc(),
-    MultiClimbScene::HandlerForGroup5(HANDLER_ADVANCE_MIC_FLY_UNTIL_TOP),
-    MultiClimbScene::HandlerForGroup7(HANDLER_ADVANCE_RISE_THEN_STAND_AT_TOP),
-    MultiClimbScene::HandlerForGroup8(HANDLER_ENTER_FLY_STATE_WHEN_HURT_IMAGES_END),
-    MultiClimbScene::HandlerForGroup8(HANDLER_ADVANCE_FALL_UNTIL_GROUND),
-    MultiClimbScene::HandlerForGroup5(HANDLER_ADVANCE_TIMER_THEN_SET_CRASH_END_IMAGES)};
-
-MultiClimbSceneVoidS32S32ArgFn gMultiFollowerStateAdvanceFuncs[3] = {
-    MultiClimbScene::EnterFollowStateAtPlayerFunc(), MultiClimbScene::EnterMicStateOrAdvanceOffsetsFunc(),
-    MultiClimbScene::AdvanceMicStateStepsFunc()};
-
-MultiClimbSceneIndexFn gMultiObstacleStateAdvanceFuncs[4] = {
-    MultiClimbScene::HandlerForGroup7(HANDLER_ADVANCE_TIMER_THEN_ENTER_MOVE_STATE),
-    MultiClimbScene::HandlerForGroup5(HANDLER_ADVANCE_MOVE_TO_SIDE_EDGE),
-    MultiClimbScene::AdvanceTimerFlippingDirectionFunc(), MultiClimbScene::AdvanceOrbitFunc()};
-
-u8 *gMultiPlayerSequenceFrameCounts[8] = {gMultiStartImageFrameCounts,       gMultiFlyImageFrameCounts,
-                                          gMultiHurtImageFrameCounts,        gMultiFallImageFrameCounts,
-                                          gMultiTopNotFirstImageFrameCounts, gMultiTopFirstImageFrameCounts,
-                                          gMultiCrashEndImageFrameCounts,    gMultiCrashImageFrameCounts};

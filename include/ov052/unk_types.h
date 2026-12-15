@@ -190,13 +190,8 @@ public:
     void AdvanceButtonInput();
     void AdvanceSlideInButtons();
     void EnterSlideInState();
-    RoundResultScreenFn HandlerForGroup1(s32 use);
-    RoundResultScreenFn GetDrawButtonOffsetShrinkFunc();
-    RoundResultScreenFn HandlerForGroup2(s32 use);
-    RoundResultScreenFn HandlerForGroup3(s32 use);
-    RoundResultScreenFn HandlerForGroup4(s32 use);
-    RoundResultScreenFn GetDrawButtonOffsetGrowFunc();
-    RoundResultScreenFn GetNopDrawFunc();
+    static RoundResultScreenFn DrawWinsAndButtonsWrapperHoldFunc();
+    static RoundResultScreenFn DrawWinsAndButtonsWrapperOffsetGrowFunc();
 
     /* 64 */ RoundResultScreenFn mStartupFunc;
     /* 6c */ s32 mIsReady;

@@ -33,102 +33,21 @@
 #include "code_02061ac4.h"
 #include "code_02066e98.h"
 
-enum {
-    HANDLER_UNTIL_SEQ_SLOT_EMPTY,
-    HANDLER_BUTTON_INPUT,
-    HANDLER_HOLD_THEN_REQUEST_SCENE,
-    HANDLER_BUTTON_OFFSET_GROW,
-    HANDLER_ENTER_SLIDE_IN_STATE,
-};
+extern OamSourceEntry gOwnWinsOamEntriesKindZero0[1];
+extern OamSourceEntry gOwnWinsOamEntriesKindOne0[1];
+extern OamSourceEntry gOtherWinsOamEntriesKindOne2[3];
+extern OamSourceEntry gOtherWinsOamEntriesKindOne1[2];
+extern OamSourceEntry gOwnWinsOamEntriesKindZero2[3];
+extern OamSourceEntry gOtherWinsOamEntriesKindZero2[3];
+extern OamSourceEntry gOtherWinsOamEntriesKindZero0[1];
 
-inline RoundResultScreenFn RoundResultScreen::HandlerForGroup1(s32 use) {
-    return use == HANDLER_ENTER_SLIDE_IN_STATE ? &RoundResultScreen::EnterSlideInState
-           : use == HANDLER_BUTTON_OFFSET_GROW ? &RoundResultScreen::AdvanceButtonOffsetGrow
-           : use == HANDLER_HOLD_THEN_REQUEST_SCENE ? &RoundResultScreen::AdvanceHoldThenRequestScene
-           : use == HANDLER_UNTIL_SEQ_SLOT_EMPTY ? &RoundResultScreen::AdvanceUntilSeqSlotEmpty
-           : &RoundResultScreen::AdvanceButtonInput;
-}
-
-s32 gOtherWinsOamIndexIfLastWinner[2] = {3, 4};
-OamSourceEntry gSecondButtonOamEntries[12] = {{0x81b040f8, 0x5c}, {0x81d040f8, 0x64}, {0x81f040f8, 0x6c},
-                                              {0x801040f8, 0x74}, {0x803040f8, 0x7c}, {0x406080f0, 0x28},
-                                              {0x804000f0, 0x2c}, {0x802000f0, 0x3c}, {0x800000f0, 0x3c},
-                                              {0x81e000f0, 0x3c}, {0x81c000f0, 0x3c}, {0x81a000f0, 0xffff004c}};
-inline RoundResultScreenFn RoundResultScreen::GetDrawButtonOffsetShrinkFunc() {
-    return &RoundResultScreen::DrawWinsAndButtonsWrapperOffsetShrink;
-}
-
+OamSourceEntry gOwnWinsOamEntriesKindZero1[2] = {{0x800000f0, 0x1342}, {0x81e000f0, 0xffff1342}};
 OamSourceEntry gOtherWinsOamEntriesKindOne0[1] = {{0x41f800f8, 0xffff1340}};
-enum {
-    HANDLER_ROUND_RESULT_SCREEN_UNTIL_PARTICIPANTS_READY,
-    HANDLER_SLIDE_IN_BUTTONS,
-};
-
-inline RoundResultScreenFn RoundResultScreen::HandlerForGroup2(s32 use) {
-    return use == HANDLER_ROUND_RESULT_SCREEN_UNTIL_PARTICIPANTS_READY ? &RoundResultScreen::AdvanceUntilParticipantsReady
-           : &RoundResultScreen::AdvanceSlideInButtons;
-}
-
-s32 gOwnWinsOamIndexIfNotLastWinner[2] = {3, 4};
-enum {
-    HANDLER_DRAW_HOLD_THEN_REQUEST_SCENE,
-    HANDLER_BUTTON_OFFSET_SHRINK,
-};
-
-inline RoundResultScreenFn RoundResultScreen::HandlerForGroup3(s32 use) {
-    return use == HANDLER_DRAW_HOLD_THEN_REQUEST_SCENE ? &RoundResultScreen::DrawWinsAndButtonsWrapperHold
-           : &RoundResultScreen::AdvanceButtonOffsetShrink;
-}
-
-ProcessKind gKindRecord10 = {CreateRoundResultScreen, 0xa, 0x11};
-enum {
-    HANDLER_DRAW_WINS_AND_BUTTONS,
-    HANDLER_DRAW_WINS_AND_BUTTONS_WRAPPER,
-};
-
-inline RoundResultScreenFn RoundResultScreen::HandlerForGroup4(s32 use) {
-    return use == HANDLER_DRAW_WINS_AND_BUTTONS ? &RoundResultScreen::DrawWinsAndButtons
-           : &RoundResultScreen::DrawWinsAndButtonsWrapper;
-}
-
-OamSourceEntry gOtherWinsOamEntriesKindZero0[1] = {{0x41f800f8, 0xffff1346}};
-inline RoundResultScreenFn RoundResultScreen::GetDrawButtonOffsetGrowFunc() {
-    return &RoundResultScreen::DrawWinsAndButtonsWrapperOffsetGrow;
-}
-
-OamSourceEntry gOwnWinsOamEntriesKindOne0[1] = {{0x81f000f0, 0xffff1347}};
-OamSourceEntry gOwnWinsOamEntriesKindZero0[1] = {{0x81f000f0, 0xffff1342}};
-inline RoundResultScreenFn RoundResultScreen::GetNopDrawFunc() {
-    return &RoundResultScreen::NopDraw;
-}
-
+OamSourceEntry gOtherWinsOamEntriesKindZero1[2] = {{0x400200f8, 0x1346}, {0x41ee00f8, 0xffff1346}};
 OamSourceEntry gFirstButtonOamEntries[12] = {{0x81b040f8, 0},    {0x81d040f8, 8},    {0x81f040f8, 0x10},
                                              {0x801040f8, 0x18}, {0x803040f8, 0x20}, {0x406080f0, 0x28},
                                              {0x804000f0, 0x2c}, {0x802000f0, 0x3c}, {0x800000f0, 0x3c},
                                              {0x81e000f0, 0x3c}, {0x81c000f0, 0x3c}, {0x81a000f0, 0xffff004c}};
-OamSourceEntry gOtherWinsOamEntriesKindOne2[3] = {{0x400c00f8, 0x1340}, {0x41f800f8, 0x1340}, {0x41e400f8, 0xffff1340}};
-OamSourceEntry gOwnWinsOamEntriesKindZero2[3] = {{0x801000f0, 0x1342}, {0x81f000f0, 0x1342}, {0x81d000f0, 0xffff1342}};
-OamSourceEntry gOtherWinsOamEntriesKindZero2[3] = {
-    {0x400c00f8, 0x1346}, {0x41f800f8, 0x1346}, {0x41e400f8, 0xffff1346}};
-OamSourceEntry gOwnWinsOamEntriesKindOne2[3] = {{0x801000f0, 0x1347}, {0x81f000f0, 0x1347}, {0x81d000f0, 0xffff1347}};
-OamSourceEntry gOwnWinsOamEntriesKindZero1[2] = {{0x800000f0, 0x1342}, {0x81e000f0, 0xffff1342}};
-OamSourceEntry gOtherWinsOamEntriesKindZero1[2] = {{0x400200f8, 0x1346}, {0x41ee00f8, 0xffff1346}};
-OamSourceEntry gOwnWinsOamEntriesKindOne1[2] = {{0x800000f0, 0x1347}, {0x81e000f0, 0xffff1347}};
-OamSourceEntry gOtherWinsOamEntriesKindOne1[2] = {{0x400200f8, 0x1340}, {0x41ee00f8, 0xffff1340}};
-OamSourceEntry *gOtherWinsOamEntriesKindOne[3] = {gOtherWinsOamEntriesKindOne0, gOtherWinsOamEntriesKindOne1,
-                                                  gOtherWinsOamEntriesKindOne2};
-OamSourceEntry *gOwnWinsOamEntriesKindOne[3] = {gOwnWinsOamEntriesKindOne0, gOwnWinsOamEntriesKindOne1,
-                                                gOwnWinsOamEntriesKindOne2};
-s32 gOwnWinsOamIndexIfLastWinner[3] = {0x0, 0x1, 0x2};
-OamSourceEntry *gOtherWinsOamEntriesKindZero[3] = {gOtherWinsOamEntriesKindZero0, gOtherWinsOamEntriesKindZero1,
-                                                   gOtherWinsOamEntriesKindZero2};
-s32 gOtherWinsOamIndexIfNotLastWinner[3] = {0x0, 0x1, 0x2};
-OamSourceEntry *gOwnWinsOamEntriesKindZero[3] = {gOwnWinsOamEntriesKindZero0, gOwnWinsOamEntriesKindZero1,
-                                                 gOwnWinsOamEntriesKindZero2};
-
-extern "C" const u8 gSelectionPaletteOffsets[4] = {0xa0, 0x40, 0x20, 0x60};
-extern "C" const u8 gBg1BitsByIndex[8] = {0x6, 0x7, 0x8, 0x9, 0x8, 0x7, 0x0, 0x0};
-
 Process *CreateRoundResultScreen(void) {
     return new RoundResultScreen();
 }
@@ -136,8 +55,6 @@ Process *CreateRoundResultScreen(void) {
 RoundResultScreen::RoundResultScreen() {}
 
 RoundResultScreen::~RoundResultScreen() {}
-
-s32 gLastWinnerSlot = 0;
 
 s32 RoundResultScreen::TryInitOnCreate() {
     u8 ownSlot = gOwnParticipantIndex;
@@ -262,11 +179,40 @@ s32 RoundResultScreen::TryInitOnCreate() {
         mTextPanel.SetupTwoMainCanvases(0x5a, 0x54, 0x5a, 0x14);
         StartSeqUnlessCurrent(BGM_VS_LOSE, 0);
     }
-    mStartupFunc = HandlerForGroup1(HANDLER_UNTIL_SEQ_SLOT_EMPTY);
+    mStartupFunc = &RoundResultScreen::AdvanceUntilSeqSlotEmpty;
     mIsReady = 0;
     return TRUE;
 }
 
+OamSourceEntry gOwnWinsOamEntriesKindOne2[3] = {{0x801000f0, 0x1347}, {0x81f000f0, 0x1347}, {0x81d000f0, 0xffff1347}};
+OamSourceEntry gSecondButtonOamEntries[12] = {{0x81b040f8, 0x5c}, {0x81d040f8, 0x64}, {0x81f040f8, 0x6c},
+                                              {0x801040f8, 0x74}, {0x803040f8, 0x7c}, {0x406080f0, 0x28},
+                                              {0x804000f0, 0x2c}, {0x802000f0, 0x3c}, {0x800000f0, 0x3c},
+                                              {0x81e000f0, 0x3c}, {0x81c000f0, 0x3c}, {0x81a000f0, 0xffff004c}};
+OamSourceEntry *gOtherWinsOamEntriesKindZero[3] = {gOtherWinsOamEntriesKindZero0, gOtherWinsOamEntriesKindZero1,
+                                                   gOtherWinsOamEntriesKindZero2};
+s32 gOtherWinsOamIndexIfLastWinner[2] = {3, 4};
+inline RoundResultScreenFn RoundResultScreen::DrawWinsAndButtonsWrapperHoldFunc() {
+    return &RoundResultScreen::DrawWinsAndButtonsWrapperHold;
+}
+s32 gOtherWinsOamIndexIfNotLastWinner[3] = {0x0, 0x1, 0x2};
+OamSourceEntry *gOwnWinsOamEntriesKindZero[3] = {gOwnWinsOamEntriesKindZero0, gOwnWinsOamEntriesKindZero1,
+                                                 gOwnWinsOamEntriesKindZero2};
+OamSourceEntry gOwnWinsOamEntriesKindOne1[2] = {{0x800000f0, 0x1347}, {0x81e000f0, 0xffff1347}};
+ProcessKind gKindRecord10 = {CreateRoundResultScreen, 0xa, 0x11};
+OamSourceEntry gOwnWinsOamEntriesKindZero0[1] = {{0x81f000f0, 0xffff1342}};
+OamSourceEntry *gOtherWinsOamEntriesKindOne[3] = {gOtherWinsOamEntriesKindOne0, gOtherWinsOamEntriesKindOne1,
+                                                  gOtherWinsOamEntriesKindOne2};
+s32 gLastWinnerSlot = 0;
+OamSourceEntry *gOwnWinsOamEntriesKindOne[3] = {gOwnWinsOamEntriesKindOne0, gOwnWinsOamEntriesKindOne1,
+                                                gOwnWinsOamEntriesKindOne2};
+inline RoundResultScreenFn RoundResultScreen::DrawWinsAndButtonsWrapperOffsetGrowFunc() {
+    return &RoundResultScreen::DrawWinsAndButtonsWrapperOffsetGrow;
+}
+OamSourceEntry gOwnWinsOamEntriesKindOne0[1] = {{0x81f000f0, 0xffff1347}};
+extern "C" const u8 gSelectionPaletteOffsets[4] = {0xa0, 0x40, 0x20, 0x60};
+OamSourceEntry gOtherWinsOamEntriesKindOne2[3] = {{0x400c00f8, 0x1340}, {0x41f800f8, 0x1340}, {0x41e400f8, 0xffff1340}};
+OamSourceEntry gOtherWinsOamEntriesKindOne1[2] = {{0x400200f8, 0x1340}, {0x41ee00f8, 0xffff1340}};
 s32 RoundResultScreen::Release() {
     mTextPanel.ReleaseMessages();
     ClearOwnSyncBitWrapper(0);
@@ -285,8 +231,9 @@ void RoundResultScreen::NotifyEndRequested() {}
 
 s32 RoundResultScreen::AdvanceOnExecute() {
     static RoundResultScreenFn advanceHandlersByState[6] = {
-        HandlerForGroup1(HANDLER_ENTER_SLIDE_IN_STATE), HandlerForGroup2(HANDLER_SLIDE_IN_BUTTONS),     HandlerForGroup1(HANDLER_BUTTON_INPUT),
-        HandlerForGroup1(HANDLER_BUTTON_OFFSET_GROW),  HandlerForGroup3(HANDLER_BUTTON_OFFSET_SHRINK), HandlerForGroup1(HANDLER_HOLD_THEN_REQUEST_SCENE),
+        &RoundResultScreen::EnterSlideInState,         &RoundResultScreen::AdvanceSlideInButtons,
+        &RoundResultScreen::AdvanceButtonInput,        &RoundResultScreen::AdvanceButtonOffsetGrow,
+        &RoundResultScreen::AdvanceButtonOffsetShrink, &RoundResultScreen::AdvanceHoldThenRequestScene,
     };
     RefreshTouchState();
     if (gLastWinnerSlot == mOwnSlot) {
@@ -301,6 +248,13 @@ s32 RoundResultScreen::AdvanceOnExecute() {
     return TRUE;
 }
 
+extern "C" const u8 gBg1BitsByIndex[8] = {0x6, 0x7, 0x8, 0x9, 0x8, 0x7, 0x0, 0x0};
+s32 gOwnWinsOamIndexIfNotLastWinner[2] = {3, 4};
+s32 gOwnWinsOamIndexIfLastWinner[3] = {0x0, 0x1, 0x2};
+OamSourceEntry gOwnWinsOamEntriesKindZero2[3] = {{0x801000f0, 0x1342}, {0x81f000f0, 0x1342}, {0x81d000f0, 0xffff1342}};
+OamSourceEntry gOtherWinsOamEntriesKindZero2[3] = {
+    {0x400c00f8, 0x1346}, {0x41f800f8, 0x1346}, {0x41e400f8, 0xffff1346}};
+OamSourceEntry gOtherWinsOamEntriesKindZero0[1] = {{0x41f800f8, 0xffff1346}};
 void RoundResultScreen::EnterSlideInState() {
     mTimer = 60;
     mState = ROUND_RESULT_SCREEN_STATE_SLIDE_IN_BUTTONS;
@@ -414,12 +368,12 @@ void RoundResultScreen::AdvanceHoldThenRequestScene() {
 
 s32 RoundResultScreen::DrawObject() {
     static RoundResultScreenFn drawHandlersByState[6] = {
-        GetNopDrawFunc(),
-        HandlerForGroup4(HANDLER_DRAW_WINS_AND_BUTTONS_WRAPPER),
-        HandlerForGroup4(HANDLER_DRAW_WINS_AND_BUTTONS),
-        GetDrawButtonOffsetGrowFunc(),
-        GetDrawButtonOffsetShrinkFunc(),
-        HandlerForGroup3(HANDLER_DRAW_HOLD_THEN_REQUEST_SCENE),
+        &RoundResultScreen::NopDraw,
+        &RoundResultScreen::DrawWinsAndButtonsWrapper,
+        &RoundResultScreen::DrawWinsAndButtons,
+        DrawWinsAndButtonsWrapperOffsetGrowFunc(),
+        &RoundResultScreen::DrawWinsAndButtonsWrapperOffsetShrink,
+        DrawWinsAndButtonsWrapperHoldFunc(),
     };
     RefreshTouchState();
     (this->*drawHandlersByState[mState])();
@@ -567,7 +521,7 @@ void RoundResultScreen::AdvanceUntilSeqSlotEmpty() {
         return;
     }
     SetOwnSyncBitWrapper(0);
-    mStartupFunc = HandlerForGroup2(HANDLER_ROUND_RESULT_SCREEN_UNTIL_PARTICIPANTS_READY);
+    mStartupFunc = &RoundResultScreen::AdvanceUntilParticipantsReady;
 }
 
 void RoundResultScreen::AdvanceUntilParticipantsReady() {

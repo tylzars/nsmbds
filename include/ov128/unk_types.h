@@ -1060,20 +1060,9 @@ public:
     void AdvanceFinishAfterTimerOrTouch();
     void AdvanceTimerThenBlankBinTiles();
     void AdvanceDropsBinsThenSetLatestValue();
-    static DropBinSceneIndexFn AdvanceBinImageAndHandleTouchFunc();
-    static DropBinSceneIndexFn HandlerForGroup1(s32 use);
-    static DropBinSceneIndexFn HandlerForGroup2(s32 use);
-    static DropBinSceneVoidNoArgFn AdvanceDropsBinsUntilAllTouchedFunc();
-    static DropBinSceneIndexFn ClearActorImageIndexFunc();
     static DropBinSceneVoidNoArgFn AdvanceFinishAfterTimerOrTouchFunc();
-    static DropBinSceneIndexFn HandlerForGroup3(s32 use);
-    static DropBinSceneIndexFn HandlerForGroup4(s32 use);
-    static DropBinSceneVoidNoArgFn AdvanceDropsBinsThenSetLatestValueFunc();
-    static DropBinSceneIndexFn NopSpinnerStateHandlerFunc();
-    static DropBinSceneVoidNoArgFn AdvanceDropsAndBinsBeforeTouchFunc();
-    static DropBinSceneIndexFn HandlerForGroup5(s32 use);
-    static DropBinSceneVoidNoArgFn HandlerForGroup6(s32 use);
-    static DropBinSceneIndexFn HandlerForGroup7(s32 use);
+    static DropBinSceneIndexFn AdvanceDropTimerThenFallFunc();
+    static DropBinSceneIndexFn ClearBinActiveFunc();
 
     /* 2520 */ Drop mDrops[40];
     /* 2980 */ Bin mBins[24];

@@ -98,9 +98,7 @@ public:
     s32 RunDrawPass();
     s32 RunCreatePass();
     void RunCreateOrQueue();
-    static ProcessVoidS32ArgFn ProcessCreateResultFunc();
-    static ProcessS32NoArgFn HandlerFor(s32 use);
-    static ProcessVoidS32ArgFn ProcessDeleteResultFunc();
+    static ProcessS32NoArgFn TryInitOnCreateFunc();
     Process *GetParent();
     void RequestEnd();
     s32 AdvanceListMembership();
