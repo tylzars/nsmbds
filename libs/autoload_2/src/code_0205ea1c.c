@@ -355,10 +355,10 @@ void NNS_SndArcInitOnMemory(NNSSndArc *arc, u8 *data) {
 }
 
 NNSSndArc *NNS_SndArcSetCurrent(NNSSndArc *arc) {
-    NNSSndArc *p = sCurrent;
+    NNSSndArc *previousArc = sCurrent;
 
     sCurrent = arc;
-    return p;
+    return previousArc;
 }
 
 void *NNS_SndArcGetCurrent(void) {
@@ -506,12 +506,12 @@ void *NNS_SndArcGetGroupInfo(s32 groupNo) {
 }
 
 s32 NNS_SndArcGetFileSize(u32 fileId) {
-    NNSSndArcFat *f = sCurrent->mFat;
+    NNSSndArcFat *fat = sCurrent->mFat;
 
-    if (fileId >= f->mCount) {
+    if (fileId >= fat->mCount) {
         return 0;
     }
-    return f->mFiles[fileId].mSize;
+    return fat->mFiles[fileId].mSize;
 }
 
 s32 NNS_SndArcReadFile(u32 fileId, void *buffer, u32 size, s32 offset) {
@@ -535,12 +535,12 @@ s32 NNS_SndArcReadFile(u32 fileId, void *buffer, u32 size, s32 offset) {
 }
 
 void *NNS_SndArcGetFileAddress(u32 fileId) {
-    NNSSndArcFat *f = sCurrent->mFat;
+    NNSSndArcFat *fat = sCurrent->mFat;
 
-    if (fileId >= f->mCount) {
+    if (fileId >= fat->mCount) {
         return 0;
     }
-    return f->mFiles[fileId].mMem;
+    return fat->mFiles[fileId].mMem;
 }
 
 void NNS_SndArcSetFileAddress(u32 fileId, void *address) {

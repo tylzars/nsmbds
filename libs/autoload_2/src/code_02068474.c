@@ -31,6 +31,7 @@ u32 SND_GetPlayerStatus(void) {
     return SNDi_SharedWork->mPlayerStatus;
 }
 
+// Reads variable varNo of player playerNo from the shared work area after invalidating its cache line.
 s32 SND_GetPlayerLocalVariable(s32 playerNo, s32 varNo) {
     DC_InvalidateRange(&SNDi_SharedWork->mPlayer[playerNo].mVariable[varNo], 2);
     return SNDi_SharedWork->mPlayer[playerNo].mVariable[varNo];

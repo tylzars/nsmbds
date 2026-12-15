@@ -4,17 +4,19 @@
 #include "autoload_3/touch_panel_state.h"
 #include "code_0206b208.h"
 
+// Selects the block routine DGT_Hash2SetSource and DGT_Hash2GetDigest call: the overlay-table one when flag is
+// nonzero. Returns the previous flag.
 u32 DGT_SetOverlayTableMode(u32 flag) {
-    u32 b;
+    u32 prev;
 
-    b = DGTi_OverlayTableMode;
+    prev = DGTi_OverlayTableMode;
     DGTi_OverlayTableMode = flag;
     if (flag != 0) {
         DGTi_Hash2ProcessMessageBlockFunc = DGTi_Hash2ProcessMessageBlock;
     } else {
         DGTi_Hash2ProcessMessageBlockFunc = DGTi_hash2_arm4_small;
     }
-    return b;
+    return prev;
 }
 
 u32 DGTi_OverlayTableMode;

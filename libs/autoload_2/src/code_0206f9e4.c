@@ -34,14 +34,15 @@ u16 WM_GetNextTgid(void) {
     return c;
 }
 
+// Sets up the system buffer for the DMA channel dmaNo and clears WMArm9Buf.mScanOnlyFlag.
 s32 WM_Init(void *wmSysBuf, u16 dmaNo) {
-    s32 r;
+    s32 result;
 
-    r = WmInitCore(wmSysBuf, dmaNo, 0xf00);
-    if (r == 0) {
+    result = WmInitCore(wmSysBuf, dmaNo, 0xf00);
+    if (result == 0) {
         wm9buf->mScanOnlyFlag = 0;
     }
-    return r;
+    return result;
 }
 
 s32 WmInitCore(void *wmSysBuf, u16 dmaNo, u32 bufSize) {
@@ -184,12 +185,13 @@ s32 WMi_CheckInitialized(void) {
     return 3;
 }
 
+// Returns 3 when the library is not set up or the state is 0 or 1, otherwise 0.
 s32 WMi_CheckIdle(void) {
-    s32 r;
+    s32 result;
 
-    r = WMi_CheckInitialized();
-    if (r != 0) {
-        return r;
+    result = WMi_CheckInitialized();
+    if (result != 0) {
+        return result;
     }
     DC_InvalidateRange(wm9buf->mStatusArea, 2);
     if (wm9buf->mStatusArea->mState <= 1) {

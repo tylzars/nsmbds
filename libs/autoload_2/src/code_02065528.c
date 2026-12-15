@@ -4,6 +4,7 @@
 #include "autoload_3/thread_and_vram_state.h"
 #include "code_02064dd8.h"
 
+// Adds 1 to the thread id counter and returns the new value.
 u32 OSi_GetUnusedThreadId(void) {
     OSi_ThreadIdCount = OSi_ThreadIdCount + 1;
     return OSi_ThreadIdCount;

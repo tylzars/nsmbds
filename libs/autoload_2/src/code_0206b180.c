@@ -4,10 +4,11 @@
 #include "code_0206b1a8.h"
 #include "code_02060510.h"
 
+// Gives the archive and file number of an overlay.
 void FS_GetOverlayFileID(FSFileID *fileID, FSOverlayInfo *info) {
-    FSFileID c;
+    FSFileID id;
 
-    c.mArc = &fsi_arc_rom;
-    c.mFileId = info->mFileId;
-    *fileID = c;
+    id.mArc = &fsi_arc_rom;
+    id.mFileId = info->mFileId;
+    *fileID = id;
 }

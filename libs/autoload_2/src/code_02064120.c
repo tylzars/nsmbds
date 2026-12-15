@@ -52,15 +52,15 @@ s32 OS_LockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void)) {
 }
 
 s32 OSi_DoUnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), s32 disableFiq) {
-    u32 e;
+    u32 savedIrqState;
 
     if (lockID != lockp->mOwnerID) {
         return -2;
     }
     if (disableFiq != 0) {
-        e = OS_DisableInterrupts_IrqAndFiq();
+        savedIrqState = OS_DisableInterrupts_IrqAndFiq();
     } else {
-        e = OS_DisableInterrupts();
+        savedIrqState = OS_DisableInterrupts();
     }
     lockp->mOwnerID = 0;
     if (ctrlFuncp != 0) {
@@ -68,9 +68,9 @@ s32 OSi_DoUnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), s
     }
     lockp->mLockFlag = 0;
     if (disableFiq != 0) {
-        OS_RestoreInterrupts_IrqAndFiq(e);
+        OS_RestoreInterrupts_IrqAndFiq(savedIrqState);
     } else {
-        OS_RestoreInterrupts(e);
+        OS_RestoreInterrupts(savedIrqState);
     }
     return 0;
 }

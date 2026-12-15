@@ -54,22 +54,23 @@ void OSi_RescheduleThread(void) {
     OS_LoadContext((u8 *) b);
 }
 
+// Takes the first thread out of queue and returns it, or returns 0 when the queue is empty.
 OSThread *OSi_RemoveLinkFromQueue(OSThreadQueue *queue) {
-    OSThread *b;
-    OSThread *c;
+    OSThread *thread;
+    OSThread *next;
 
-    b = queue->mHead;
-    if (b != 0) {
-        c = b->mLinkNext;
-        queue->mHead = c;
-        if (c != 0) {
-            c->mLinkPrev = 0;
+    thread = queue->mHead;
+    if (thread != 0) {
+        next = thread->mLinkNext;
+        queue->mHead = next;
+        if (next != 0) {
+            next->mLinkPrev = 0;
         } else {
             queue->mTail = 0;
-            b->mQueue = 0;
+            thread->mQueue = 0;
         }
     }
-    return b;
+    return thread;
 }
 
 void OS_WakeupThread(OSThreadQueue *queue) {

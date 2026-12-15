@@ -126,16 +126,17 @@ u32 PMi_ReadRegisterAsync(u32 registerAddr, u16 *buffer, PMCallback callback, vo
     return 0;
 }
 
+// PMi_ReadRegisterAsync, then waits; returns the result.
 u32 PMi_ReadRegister(u16 registerAddr, u16 *buffer) {
-    u32 r;
-    u32 c;
+    u32 replyCode;
+    u32 sendStatus;
 
-    c = PMi_ReadRegisterAsync(registerAddr, buffer, PMi_DummyCallback, &r);
-    if (c != 0) {
-        return c;
+    sendStatus = PMi_ReadRegisterAsync(registerAddr, buffer, PMi_DummyCallback, &replyCode);
+    if (sendStatus != 0) {
+        return sendStatus;
     }
     PMi_WaitBusy();
-    return r;
+    return replyCode;
 }
 
 u32 PMi_WriteRegisterAsync(u32 registerAddr, u32 data, PMCallback callback, void *arg) {
@@ -149,14 +150,15 @@ u32 PMi_WriteRegisterAsync(u32 registerAddr, u32 data, PMCallback callback, void
     return 0;
 }
 
+// PMi_WriteRegisterAsync, then waits; returns the result.
 u32 PMi_WriteRegister(u16 registerAddr, u16 data) {
-    u32 r;
-    u32 c;
+    u32 replyCode;
+    u32 sendStatus;
 
-    c = PMi_WriteRegisterAsync(registerAddr, data, PMi_DummyCallback, &r);
-    if (c != 0) {
-        return c;
+    sendStatus = PMi_WriteRegisterAsync(registerAddr, data, PMi_DummyCallback, &replyCode);
+    if (sendStatus != 0) {
+        return sendStatus;
     }
     PMi_WaitBusy();
-    return r;
+    return replyCode;
 }

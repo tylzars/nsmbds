@@ -13,18 +13,22 @@
 #include "autoload_3/power_manager_state.h"
 #include "code_020689f0.h"
 
+// Puts info first in the list PM_GoSleepMode runs before the sleep sequence.
 void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info) {
     PMi_PrependList(&PMi_PreSleepCallbackList, info);
 }
 
+// Appends info to the list PM_GoSleepMode runs after the wake.
 void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info) {
     PMi_AppendList(&PMi_PostSleepCallbackList, info);
 }
 
+// Removes info from the pre-sleep list.
 void PM_DeletePreSleepCallback(PMSleepCallbackInfo *info) {
     PMi_DeleteList(&PMi_PreSleepCallbackList, info);
 }
 
+// Removes info from the post-sleep list.
 void PM_DeletePostSleepCallback(PMSleepCallbackInfo *info) {
     PMi_DeleteList(&PMi_PostSleepCallbackList, info);
 }

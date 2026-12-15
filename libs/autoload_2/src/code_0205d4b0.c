@@ -25,10 +25,12 @@
 #include "code_020679ac.h"
 #include "autoload_2/texture_vram_bank_and_sound_volume_tables.h"
 
+// Sets NNSSndPlayer.mPlayableSeqCount.
 void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount) {
     sPlayer[index].mPlayableSeqCount = (u16) seqCount;
 }
 
+// Sets NNSSndPlayer.mAllocChBitFlag.
 void NNS_SndPlayerSetAllocatableChannel(s32 index, s32 channels) {
     sPlayer[index].mAllocChBitFlag = channels;
 }

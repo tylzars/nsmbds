@@ -4,12 +4,13 @@
 #include "autoload_3/reset_and_vram_lock_state.h"
 #include "code_0206689c.h"
 
+// Sets the locked-bank mask and the nine bank lock ids to 0.
 void OSi_InitVramExclusive(void) {
-    s32 i;
+    s32 bankIndex;
 
     OSi_vramExclusive = 0;
-    for (i = 0; i < 9; i++) {
-        OSi_vramLockId[i] = 0;
+    for (bankIndex = 0; bankIndex < 9; bankIndex++) {
+        OSi_vramLockId[bankIndex] = 0;
     }
 }
 
