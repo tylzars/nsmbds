@@ -43,4 +43,4 @@ extern "C" {
 void ClearFourWordTable(void);
 }
 
-void SetNextAndLoadedObjectId181(void);
+void ResetNextAndLoadedObjectIdToNone(void);

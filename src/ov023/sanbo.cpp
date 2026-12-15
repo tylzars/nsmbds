@@ -56,7 +56,7 @@ static inline BOOL IsInvincibleTimerSet(s32 value) {
     return FALSE;
 }
 
-static inline BOOL IsSlotPlayerSpinJumpBit2000Set(SlotPlayer *slotPlayer) {
+static inline BOOL IsSlotPlayerSpinJumpInSpinTwoStep(SlotPlayer *slotPlayer) {
     if ((slotPlayer->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) && (slotPlayer->mUnk_77c & 0x2000)) {
         return TRUE;
     }
@@ -595,7 +595,7 @@ void ResolveSegmentContact(Collider *ownCollider, Collider *otherCollider) {
             }
             return;
         }
-        if (IsSlotPlayerSpinJumpBit2000Set(player)) {
+        if (IsSlotPlayerSpinJumpInSpinTwoStep(player)) {
             if (sanbo->TryRequestSpinJumpContact(player) != 0) {
                 sanbo->TrySetContactSegment(ownCollider);
                 return;

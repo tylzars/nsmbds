@@ -480,7 +480,7 @@ s32 LobbyScreen::Release() {
         }
     } else if (gRequestedObjectId == 0x14a) {
         ClearFourWordTable();
-        SetNextAndLoadedObjectId181();
+        ResetNextAndLoadedObjectIdToNone();
     }
     UnloadArchiveSlot(21);
     return 1;

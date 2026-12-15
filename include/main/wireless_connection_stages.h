@@ -115,7 +115,7 @@ TouchData GetParticipantTouch(u32 participantIndex);
 void SetOwnSyncBitWrapper(u32 bit);
 void ClearOwnSyncBitWrapper(u32 bit);
 s32 DoesAllHaveSyncBitWrapper(u32 bit);
-void ClearOwnPayloadByte42(void);
+void ClearOwnUnreadPayloadByte(void);
 void InitByteExchangeRandomState(void);
 BOOL AdvanceRandomSeedSyncWrapper(void);
 

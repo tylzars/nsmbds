@@ -196,7 +196,7 @@ BOOL GoalFlag::TryStartGrabAndAward() {
                     AddScore(mGrabSlot, gGoalFlagScores[bandIndex]);
                 }
             }
-            SetRevealPathRowIndexFromBit28(mCreationParam);
+            SetRevealPathRowFromFlagWord(mCreationParam);
             return TRUE;
         }
     }

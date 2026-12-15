@@ -696,7 +696,7 @@ s32 TallyScreen::DrawObject() {
 
 s32 TallyScreen::Release() {
     gSceneHooks = NULL;
-    ClearOwnPayloadByte42();
+    ClearOwnUnreadPayloadByte();
     return 1;
 }
 

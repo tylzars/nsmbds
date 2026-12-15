@@ -94,7 +94,7 @@ void ClearUnreadByteArray(void) {
     }
 }
 
-void SetRevealPathRowIndexFromBit28(u32 flagWord) {
+void SetRevealPathRowFromFlagWord(u32 flagWord) {
     gRevealSetIndices[0] = (flagWord >> 28) & 1;
     gRevealSetIndices[1] = 0;
     gRevealSetIndices[2] = 0;

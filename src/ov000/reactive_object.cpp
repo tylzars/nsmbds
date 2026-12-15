@@ -4274,7 +4274,7 @@ static inline BOOL IsGiantPower(s8 power) {
     return power == 3;
 }
 
-static inline BOOL IsSpinJumpAndBit2000Set(SlotPlayer *player) {
+static inline BOOL IsSpinJumpInSpinTwoStep(SlotPlayer *player) {
     return (player->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) && (player->mUnk_77c & 0x2000);
 }
 
@@ -4309,7 +4309,7 @@ BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *ownCollider, Collider *
             return TRUE;
         }
     }
-    if (IsSpinJumpAndBit2000Set(otherObject)) {
+    if (IsSpinJumpInSpinTwoStep(otherObject)) {
         if (TryRequestSpinJumpContact(otherObject)) {
             return TRUE;
         }

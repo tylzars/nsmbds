@@ -831,7 +831,7 @@ s32 DoesAllHaveSyncBitWrapper(u32 bit) {
     return DoesEveryParticipantHaveSyncBit(bit);
 }
 
-void ClearOwnPayloadByte42(void) {
+void ClearOwnUnreadPayloadByte(void) {
     SetOwnPayloadByte(42, 0);
 }
 

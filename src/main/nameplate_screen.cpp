@@ -239,7 +239,7 @@ s32 NameplateScreen::Release() {
         mElements = NULL;
     }
     ClearFourWordTable();
-    SetNextAndLoadedObjectId181();
+    ResetNextAndLoadedObjectIdToNone();
     SetCaptureOutputFromLevel(0);
     return 1;
 }

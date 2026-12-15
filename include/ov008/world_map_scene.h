@@ -531,10 +531,10 @@ typedef struct ButtonComboStep {
     /* 04 */ s32 *mUnk_04;
 } ButtonComboStep;
 
-s32 GetButtonComboPressedBit9(void);
-s32 GetButtonComboPressedBit8(void);
-s32 GetButtonComboPressedBit11(void);
-s32 GetButtonComboPressedBit10(void);
+s32 GetButtonComboPressedL(void);
+s32 GetButtonComboPressedR(void);
+s32 GetButtonComboPressedY(void);
+s32 GetButtonComboPressedX(void);
 
 WorldMapScene *CreateWorldMapScene(void);
 

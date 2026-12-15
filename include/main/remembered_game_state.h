@@ -76,7 +76,7 @@ void WrapPositionXAddPeriodBelowLimit(Vector *position, BOOL applyLimit);
 void WrapPositionX(Vector *position);
 void NopWrapPositionFunc(void);
 s32 AddBitPendingOrRememberedAndCount(u32 coinIndex);
-void SetRevealPathRowIndexFromBit28(u32 flagWord);
+void SetRevealPathRowFromFlagWord(u32 flagWord);
 void ClearUnreadByteArray(void);
 void SetupCourseAndRequestObject(u32 objectId, s32 linkSessionKind, u8 groupIndex, u8 subgroupIndex, u8 itemIndex,
                                  u8 slotIndex, u8 slotMask, u8 firstSlotCharacter, u8 secondSlotCharacter, u8 slotPower,

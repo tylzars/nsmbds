@@ -422,10 +422,10 @@ WorldMapNodeExit gWorld7Node11Exits[2] = {{0x1, 0xa, 0x40}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit gWorld3Node9Exits[4] = {{0x8, 0x8, 0x42}, {0xa, 0x9, 0x1}, {0xf, 0x12, 0x40}, {0xff}};
 u8 *gWorld1ScriptPairs[3] = {gWorld1ScriptPair0, gWorld1ScriptPair1, gWorld1ScriptPair2};
 const ButtonComboStep gButtonComboSteps[8] = {
-    {GetButtonComboPressedBit9, &gButtonComboLetterL},  {GetButtonComboPressedBit8, &gButtonComboLetterR},
-    {GetButtonComboPressedBit9, &gButtonComboLetterL},  {GetButtonComboPressedBit8, &gButtonComboLetterR},
-    {GetButtonComboPressedBit10, &gButtonComboLetterX}, {GetButtonComboPressedBit10, &gButtonComboLetterX},
-    {GetButtonComboPressedBit11, &gButtonComboLetterY}, {GetButtonComboPressedBit11, &gButtonComboLetterY}};
+    {GetButtonComboPressedL, &gButtonComboLetterL}, {GetButtonComboPressedR, &gButtonComboLetterR},
+    {GetButtonComboPressedL, &gButtonComboLetterL}, {GetButtonComboPressedR, &gButtonComboLetterR},
+    {GetButtonComboPressedX, &gButtonComboLetterX}, {GetButtonComboPressedX, &gButtonComboLetterX},
+    {GetButtonComboPressedY, &gButtonComboLetterY}, {GetButtonComboPressedY, &gButtonComboLetterY}};
 WorldMapNodeExit gWorld3Node13Exits[3] = {{0x4, 0xd, 0x43}, {0xf, 0x10, 0x1}, {0xff}};
 u8 gWorldFirstNodesLowSetMask __attribute__((aligned(4)));
 WorldMapNodeExit gWorld5Node22Exits[2] = {{0xa, 0x17, 0x41}, {0xff, 0x0, 0x0}};
@@ -1335,19 +1335,19 @@ void WorldMapScene::UploadShowBgsStartShrinkWrapper() {
     UploadShowBgsStartShrink();
 }
 
-s32 GetButtonComboPressedBit11(void) {
+s32 GetButtonComboPressedY(void) {
     return gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_Y;
 }
 
-s32 GetButtonComboPressedBit10(void) {
+s32 GetButtonComboPressedX(void) {
     return gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_X;
 }
 
-s32 GetButtonComboPressedBit8(void) {
+s32 GetButtonComboPressedR(void) {
     return gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_R;
 }
 
-s32 GetButtonComboPressedBit9(void) {
+s32 GetButtonComboPressedL(void) {
     return gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_L;
 }
 

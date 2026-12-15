@@ -1006,7 +1006,7 @@ void ResetSlotsAndRememberedState(void) {
 }
 
 void ResetRevealPathAndFlagWord(void) {
-    SetRevealPathRowIndexFromBit28(0);
+    SetRevealPathRowFromFlagWord(0);
     gSceneStateFlags = 0;
 }
 
