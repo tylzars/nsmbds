@@ -135,9 +135,9 @@ void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternat
         oamSourceEntry.mUnk_00 = sourceRecord->mUnk_00;
         oamSourceEntry.mUnk_04 = sourceRecord->mUnk_04;
         if (alternateEntry == NULL) {
-            oamSourceEntry.mUnk_04 = oamSourceEntry.mUnk_04 & ~0x3ff | sourceRecord->mUnk_08 & 0x3ff;
+            oamSourceEntry.mUnk_04 = oamSourceEntry.mUnk_04 & ~0x3ff | sourceRecord->mTileIndex & 0x3ff;
         } else {
-            oamSourceEntry.mUnk_04 = oamSourceEntry.mUnk_04 & ~0x3ff | alternateRecord->mUnk_08 & 0x3ff;
+            oamSourceEntry.mUnk_04 = oamSourceEntry.mUnk_04 & ~0x3ff | alternateRecord->mTileIndex & 0x3ff;
         }
         if (useSubScreen == 0) {
             AddMainOamEntriesWithScale(&oamSourceEntry, x, y, flags, addend, mainListRecordIndex, scale, angle,

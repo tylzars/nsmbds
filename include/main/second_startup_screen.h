@@ -59,8 +59,8 @@ public:
     /* 0x08 */ PointLine *mPrev;
     /* 0x0c */ PointLine *mNext;
     /* 0x10 */ LineAttachment *mFirstRider;
-    /* 0x14 */ PlaneVector mUnk_14;
-    /* 0x20 */ PlaneVector mUnk_20;
+    /* 0x14 */ PlaneVector mEndPoint;
+    /* 0x20 */ PlaneVector mStartPoint;
     /* 0x2c */ PlaneVector mPointDifference;
     /* 0x38 */ PlaneVector mUnk_38;
     /* 0x44 */ s32 mLength;

@@ -191,41 +191,41 @@ void SetTrackMuteByFlag(s32 flag) {
 }
 
 void EntrySequence::RunV3OnEntriesInReverse() {
-    if (mUnk_08 == NULL) {
+    if (mEntries == NULL) {
         return;
     }
-    if (mUnk_04 == 0) {
+    if (mState == 0) {
         return;
     }
-    mUnk_06--;
-    while (mUnk_06 >= 0) {
-        func_v3(mUnk_08[mUnk_06]);
-        mUnk_06--;
+    mEntryIndex--;
+    while (mEntryIndex >= 0) {
+        func_v3(mEntries[mEntryIndex]);
+        mEntryIndex--;
     }
 }
 
 s16 EntrySequence::AdvanceEntries(s32 advanceAll) {
-    if (mUnk_08 == NULL || mUnk_04 == 2) {
+    if (mEntries == NULL || mState == 2) {
         return 2;
     }
-    if (mUnk_08[mUnk_06] != 0) {
+    if (mEntries[mEntryIndex] != 0) {
         do {
-            mUnk_04 = func_v2(mUnk_08[mUnk_06]);
-            if (mUnk_04 != 2) {
+            mState = func_v2(mEntries[mEntryIndex]);
+            if (mState != 2) {
                 break;
             }
-            mUnk_06++;
+            mEntryIndex++;
             mUnreadClearedAfterEntry = 0;
-        } while (advanceAll != 0 && mUnk_08[(s64) mUnk_06] != 0);
+        } while (advanceAll != 0 && mEntries[(s64) mEntryIndex] != 0);
     }
-    return mUnk_04;
+    return mState;
 }
 
 BOOL EntrySequence::AdvanceIfState1ThenIsNotState1() {
-    if (mUnk_04 == 1) {
-        mUnk_04 = AdvanceEntries(0);
+    if (mState == 1) {
+        mState = AdvanceEntries(0);
     }
-    if (mUnk_04 == 1) {
+    if (mState == 1) {
         return FALSE;
     }
     return TRUE;

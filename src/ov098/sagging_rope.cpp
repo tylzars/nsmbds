@@ -98,14 +98,14 @@ void SaggingRope::NotifyEndRequested() {}
 
 s32 SaggingRope::DrawObject() {
     Vector drawPos;
-    drawPos.x = mCurve.mUnk_20.mX;
-    drawPos.y = mCurve.mUnk_20.mY - 0x5000;
+    drawPos.x = mCurve.mStartPoint.mX;
+    drawPos.y = mCurve.mStartPoint.mY - 0x5000;
     drawPos.z = mPos.z + 0x10000;
     WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
     mRopeEndNsbmd.mDrawMatrix = gScratchMatrix;
     mRopeEndNsbmd.DrawWithScale(&mScale);
-    drawPos.x = mCurve.mUnk_14.mX;
-    drawPos.y = mCurve.mUnk_14.mY - 0x5000;
+    drawPos.x = mCurve.mEndPoint.mX;
+    drawPos.y = mCurve.mEndPoint.mY - 0x5000;
     WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
     mRopeEndNsbmd.mDrawMatrix = gScratchMatrix;
     mRopeEndNsbmd.DrawWithScale(&mScale);
@@ -237,7 +237,7 @@ PlaneVector SaggingRope::ComputeInnerPointOffset(s32 pointIndex) {
         innerPoint = &mCurve.mSecondInnerPoint;
         offset = *innerPoint;
     }
-    s32 *originPtr = &mCurve.mUnk_20.mX;
+    s32 *originPtr = &mCurve.mStartPoint.mX;
     offset.mX = offset.mX - originPtr[0];
     offset.mY = offset.mY - originPtr[1];
     return offset;

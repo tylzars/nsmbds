@@ -239,13 +239,13 @@ BOOL LineAttachment::TrySnapToSlopedLine(PointLine *line, BOOL topResult, u32 li
     }
     Vector wrappedPosition = *position;
     wrappedPosition.x &= gWrapMask;
-    leftEnd = wrapOffset + line->mUnk_20.mX;
-    rightEnd = wrapOffset + line->mUnk_14.mX;
+    leftEnd = wrapOffset + line->mStartPoint.mX;
+    rightEnd = wrapOffset + line->mEndPoint.mX;
     depthLimit = 0x8000;
     if (lineBits & POINT_LINE_FLAG_DEEP_SNAP) {
         depthLimit = 0x10000;
     }
-    lineHeight = line->mUnk_20.mY;
+    lineHeight = line->mStartPoint.mY;
     if (extendEnds != 0) {
         sineIndex = (u16) line->mAngle >> 4;
         endShiftHorizontal = data_02080304[sineIndex * 2 + 1];
@@ -340,10 +340,10 @@ BOOL LineAttachment::TrySnapToRotatedLine(PointLine *line, BOOL topResult, u32 l
     }
     Vector wrappedPosition = *position;
     wrappedPosition.x &= gWrapMask;
-    leftEnd = wrapOffset + line->mUnk_20.mX;
-    rightEnd = wrapOffset + line->mUnk_14.mX;
+    leftEnd = wrapOffset + line->mStartPoint.mX;
+    rightEnd = wrapOffset + line->mEndPoint.mX;
     depthLimit = 0x8000;
-    leftHeight = line->mUnk_20.mY;
+    leftHeight = line->mStartPoint.mY;
     if (lineBits & POINT_LINE_FLAG_DEEP_SNAP) {
         depthLimit = 0x10000;
     }
@@ -365,7 +365,7 @@ BOOL LineAttachment::TrySnapToRotatedLine(PointLine *line, BOOL topResult, u32 l
         }
     }
     negatedAngle = -lineAngle;
-    PlaneVector rotatedSpan = ComputeRotatedPair(rightEnd - leftEnd, line->mUnk_14.mY - leftHeight, negatedAngle);
+    PlaneVector rotatedSpan = ComputeRotatedPair(rightEnd - leftEnd, line->mEndPoint.mY - leftHeight, negatedAngle);
     PlaneVector rotatedPosition =
         ComputeRotatedPair(wrappedPosition.x - leftEnd, wrappedPosition.y - leftHeight, negatedAngle);
     if ((mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == POINT_LINE_LAYER_ANY) &&
@@ -459,14 +459,14 @@ BOOL LineAttachment::TrySnapToThreePartLine(ThreePartLine *line, s32 topResult, 
 
     wrappedPosition.x &= gWrapMask;
     if (mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == POINT_LINE_LAYER_ANY) {
-        if ((lineFlags & 1) == 0 && mOwner != line->mOwner && wrappedPosition.x > line->mUnk_20.mX &&
-            wrappedPosition.x < line->mUnk_14.mX) {
+        if ((lineFlags & 1) == 0 && mOwner != line->mOwner && wrappedPosition.x > line->mStartPoint.mX &&
+            wrappedPosition.x < line->mEndPoint.mX) {
             if (wrappedPosition.x < line->mFirstInnerPoint.mX) {
-                offsetFromPart.mX = wrappedPosition.x - line->mUnk_20.mX;
-                partSpan.mX = line->mFirstInnerPoint.mX - line->mUnk_20.mX;
-                partSpan.mY = line->mFirstInnerPoint.mY - line->mUnk_20.mY;
+                offsetFromPart.mX = wrappedPosition.x - line->mStartPoint.mX;
+                partSpan.mX = line->mFirstInnerPoint.mX - line->mStartPoint.mX;
+                partSpan.mY = line->mFirstInnerPoint.mY - line->mStartPoint.mY;
                 offsetFromPart.mY = FX_Div((((s64) offsetFromPart.mX * partSpan.mY + 0x800) >> 12), partSpan.mX);
-                lineHeight = offsetFromPart.mY + line->mUnk_20.mY;
+                lineHeight = offsetFromPart.mY + line->mStartPoint.mY;
             } else if (wrappedPosition.x < line->mSecondInnerPoint.mX) {
                 offsetFromPart.mX = wrappedPosition.x - line->mFirstInnerPoint.mX;
                 partSpan.mX = line->mSecondInnerPoint.mX - line->mFirstInnerPoint.mX;
@@ -475,8 +475,8 @@ BOOL LineAttachment::TrySnapToThreePartLine(ThreePartLine *line, s32 topResult, 
                 lineHeight = offsetFromPart.mY + line->mFirstInnerPoint.mY;
             } else {
                 offsetFromPart.mX = wrappedPosition.x - line->mSecondInnerPoint.mX;
-                partSpan.mX = line->mUnk_14.mX - line->mSecondInnerPoint.mX;
-                partSpan.mY = line->mUnk_14.mY - line->mSecondInnerPoint.mY;
+                partSpan.mX = line->mEndPoint.mX - line->mSecondInnerPoint.mX;
+                partSpan.mY = line->mEndPoint.mY - line->mSecondInnerPoint.mY;
                 offsetFromPart.mY = FX_Div((((s64) offsetFromPart.mX * partSpan.mY + 0x800) >> 12), partSpan.mX);
                 lineHeight = offsetFromPart.mY + line->mSecondInnerPoint.mY;
             }
@@ -484,13 +484,13 @@ BOOL LineAttachment::TrySnapToThreePartLine(ThreePartLine *line, s32 topResult, 
                 (topResult == 0 || wrappedPosition.y < lineHeight)) {
                 position->y = lineHeight;
                 mAngle = line->mAngle;
-                mLineDistance = wrappedPosition.x - line->mUnk_20.mX;
+                mLineDistance = wrappedPosition.x - line->mStartPoint.mX;
                 if (mLineDistance < 0x8000) {
                     mLineDistance = 0x8000;
-                    position->x = line->mUnk_20.mX + 0x8000;
-                } else if (mLineDistance > line->mUnk_14.mX - line->mUnk_20.mX - 0x8000) {
-                    mLineDistance = line->mUnk_14.mX - line->mUnk_20.mX - 0x8000;
-                    position->x = line->mUnk_14.mX - 0x8000;
+                    position->x = line->mStartPoint.mX + 0x8000;
+                } else if (mLineDistance > line->mEndPoint.mX - line->mStartPoint.mX - 0x8000) {
+                    mLineDistance = line->mEndPoint.mX - line->mStartPoint.mX - 0x8000;
+                    position->x = line->mEndPoint.mX - 0x8000;
                 }
                 return TRUE;
             }
@@ -684,12 +684,12 @@ BOOL LineAttachment::TrySnapToFlatLineWithBounds(PointLine *line, s32 topResult,
     position = mPosition;
     Vector wrappedPosition(*position);
     wrappedPosition.x &= gWrapMask;
-    leftEnd = wrapOffset + line->mUnk_20.mX;
-    rightEnd = wrapOffset + line->mUnk_14.mX;
+    leftEnd = wrapOffset + line->mStartPoint.mX;
+    rightEnd = wrapOffset + line->mEndPoint.mX;
     if (mLayer == line->mLayer || mLayer == LINE_ATTACHMENT_LAYER_ANY || line->mLayer == POINT_LINE_LAYER_ANY) {
         if (mOwner != line->mOwner && wrappedPosition.x + bounds.y > leftEnd &&
             wrappedPosition.x + bounds.x < rightEnd) {
-            lineHeight = line->mUnk_20.mY - bounds.z;
+            lineHeight = line->mStartPoint.mY - bounds.z;
             if (wrappedPosition.y <= lineHeight + 0x1000 && wrappedPosition.y >= lineHeight - 0x8000 &&
                 (topResult == 0 || wrappedPosition.y < lineHeight)) {
                 position->y = lineHeight;
@@ -791,7 +791,7 @@ void PointLine::CarryRidersAlongLine() {
     attachment = mFirstRider;
     sineValue = data_02080304[sineIndex];
     cosineValue = data_02080304[sineIndex + 1];
-    Vector movement(mUnk_20.mX - mUnk_38.mX, mUnk_20.mY - mUnk_38.mY, 0);
+    Vector movement(mStartPoint.mX - mUnk_38.mX, mStartPoint.mY - mUnk_38.mY, 0);
     if (attachment == NULL) {
         return;
     }
@@ -812,11 +812,11 @@ void PointLine::CarryRidersAlongLine() {
                 x = (((s64) attachment->mLineDistance * cosineValue + 0x800) >> 12);
                 y = (((s64) attachment->mLineDistance * sineValue + 0x800) >> 12);
                 if (!(u8) (attachment->mAttachFlags & LINE_ATTACHMENT_FLAG_X_NOT_CARRIED)) {
-                    s32 targetX = mUnk_20.mX + x;
+                    s32 targetX = mStartPoint.mX + x;
                     position->x = (position->x & ~gWrapMask) + (targetX & gWrapMask);
                 }
                 if (!(mLineFlags & POINT_LINE_FLAG_Y_NOT_CARRIED)) {
-                    position->y = mUnk_20.mY + y;
+                    position->y = mStartPoint.mY + y;
                 }
             }
         }
@@ -902,25 +902,25 @@ void AngleLine::RefreshPointsFromOwner() {
 
     i = ((u16) mAngle >> 4) * 2;
     position = &mOwner->mPos;
-    mUnk_38.mX = mUnk_20.mX;
-    mUnk_38.mY = mUnk_20.mY;
+    mUnk_38.mX = mStartPoint.mX;
+    mUnk_38.mY = mStartPoint.mY;
     sineValue = data_02080304[i];
     cosineValue = data_02080304[i + 1];
     wrappedX = position->x & gWrapMask;
-    mUnk_14.mX = wrappedX + (mOffset.mX + ((s32) (((s64) mEndDistance * cosineValue + 0x800) >> 12) -
+    mEndPoint.mX = wrappedX + (mOffset.mX + ((s32) (((s64) mEndDistance * cosineValue + 0x800) >> 12) -
                                            (s32) (((s64) mSideOffset * sineValue + 0x800) >> 12)));
-    mUnk_14.mY = position->y + (mOffset.mY + ((s32) (((s64) mEndDistance * sineValue + 0x800) >> 12) +
+    mEndPoint.mY = position->y + (mOffset.mY + ((s32) (((s64) mEndDistance * sineValue + 0x800) >> 12) +
                                               (s32) (((s64) mSideOffset * cosineValue + 0x800) >> 12)));
-    mUnk_20.mX = wrappedX + (mOffset.mX + ((s32) (((s64) mStartDistance * cosineValue + 0x800) >> 12) -
+    mStartPoint.mX = wrappedX + (mOffset.mX + ((s32) (((s64) mStartDistance * cosineValue + 0x800) >> 12) -
                                            (s32) (((s64) mSideOffset * sineValue + 0x800) >> 12)));
-    mUnk_20.mY = position->y + (mOffset.mY + ((s32) (((s64) mStartDistance * sineValue + 0x800) >> 12) +
+    mStartPoint.mY = position->y + (mOffset.mY + ((s32) (((s64) mStartDistance * sineValue + 0x800) >> 12) +
                                               (s32) (((s64) mSideOffset * cosineValue + 0x800) >> 12)));
-    mPointDifference.mX = mUnk_14.mX - mUnk_20.mX;
-    mPointDifference.mY = mUnk_14.mY - mUnk_20.mY;
+    mPointDifference.mX = mEndPoint.mX - mStartPoint.mX;
+    mPointDifference.mY = mEndPoint.mY - mStartPoint.mY;
     CarryRidersAlongLine();
     mFirstRider = NULL;
     mGroundPoundDiveFlags = 0;
-    mPointYMovement = mUnk_20.mY - mUnk_38.mY;
+    mPointYMovement = mStartPoint.mY - mUnk_38.mY;
 }
 
 TwoPointLine::TwoPointLine() {
@@ -972,20 +972,20 @@ void TwoPointLine::RefreshPointsFromOwner() {
     Vector *position;
 
     position = &mOwner->mPos;
-    mUnk_38.mX = mUnk_20.mX;
-    mUnk_38.mY = mUnk_20.mY;
+    mUnk_38.mX = mStartPoint.mX;
+    mUnk_38.mY = mStartPoint.mY;
     wrappedX = position->x & gWrapMask;
-    mUnk_20.mX = mLeftOffset.mX + wrappedX;
-    mUnk_20.mY = mLeftOffset.mY + position->y;
-    mUnk_14.mX = mRightOffset.mX + wrappedX;
-    mUnk_14.mY = mRightOffset.mY + position->y;
-    mPointDifference.mX = mUnk_14.mX - mUnk_20.mX;
-    mPointDifference.mY = mUnk_14.mY - mUnk_20.mY;
+    mStartPoint.mX = mLeftOffset.mX + wrappedX;
+    mStartPoint.mY = mLeftOffset.mY + position->y;
+    mEndPoint.mX = mRightOffset.mX + wrappedX;
+    mEndPoint.mY = mRightOffset.mY + position->y;
+    mPointDifference.mX = mEndPoint.mX - mStartPoint.mX;
+    mPointDifference.mY = mEndPoint.mY - mStartPoint.mY;
     mAngle = FX_Atan2Idx(mPointDifference.mY, mPointDifference.mX);
     CarryRidersAlongLine();
     mFirstRider = NULL;
     mGroundPoundDiveFlags = 0;
-    mPointYMovement = mUnk_20.mY - mUnk_38.mY;
+    mPointYMovement = mStartPoint.mY - mUnk_38.mY;
 }
 
 ThreePartLine::ThreePartLine() {
@@ -1019,18 +1019,18 @@ void ThreePartLine::RefreshPointsFromOwner() {
     s32 innerSpanX;
 
     position = &mOwner->mPos;
-    mUnk_38.mX = mUnk_20.mX;
-    mUnk_38.mY = mUnk_20.mY;
-    mUnk_20.mX = mLeftOffset.mX + position->x;
-    mUnk_20.mY = mLeftOffset.mY + position->y;
-    mUnk_14.mX = mRightOffset.mX + position->x;
-    mUnk_14.mY = mRightOffset.mY + position->y;
-    mPointDifference.mX = mUnk_14.mX - mUnk_20.mX;
-    mPointDifference.mY = mUnk_14.mY - mUnk_20.mY;
+    mUnk_38.mX = mStartPoint.mX;
+    mUnk_38.mY = mStartPoint.mY;
+    mStartPoint.mX = mLeftOffset.mX + position->x;
+    mStartPoint.mY = mLeftOffset.mY + position->y;
+    mEndPoint.mX = mRightOffset.mX + position->x;
+    mEndPoint.mY = mRightOffset.mY + position->y;
+    mPointDifference.mX = mEndPoint.mX - mStartPoint.mX;
+    mPointDifference.mY = mEndPoint.mY - mStartPoint.mY;
     mAngle = FX_Atan2Idx(mPointDifference.mY, mPointDifference.mX);
-    mFirstInnerPoint.mX = mUnk_20.mX + mFirstInnerOffset.mX;
+    mFirstInnerPoint.mX = mStartPoint.mX + mFirstInnerOffset.mX;
     mFirstInnerPoint.mY =
-        mUnk_20.mY + mFirstInnerOffset.mY +
+        mStartPoint.mY + mFirstInnerOffset.mY +
         FX_Div((((s64) mFirstInnerOffset.mX * mPointDifference.mY + 0x800) >> 12), mPointDifference.mX);
     mSecondInnerPoint.mX = mFirstInnerPoint.mX + mSecondInnerOffset.mX - mFirstInnerOffset.mX;
     innerSpanX = mSecondInnerOffset.mX - mFirstInnerOffset.mX;
@@ -1038,7 +1038,7 @@ void ThreePartLine::RefreshPointsFromOwner() {
                            FX_Div((((s64) innerSpanX * mPointDifference.mY + 0x800) >> 12), mPointDifference.mX);
     mFirstRider = NULL;
     mGroundPoundDiveFlags = 0;
-    mPointYMovement = mUnk_20.mY - mUnk_38.mY;
+    mPointYMovement = mStartPoint.mY - mUnk_38.mY;
 }
 
 void ThreePartLine::func_v4() {}
@@ -1099,11 +1099,11 @@ void CircleLine::RefreshPointsFromOwner() {
                                               (s32) (((s64) mRotatingOffset.mY * cosineValue + 0x800) >> 12)));
     startAngle = mAngle - mStartAngleOffset;
     j = startAngle >> 4;
-    mUnk_14.mX = mCenter.mX + (s32) (((s64) mRadius * sineCosineTable[j * 2 + 1] + 0x800) >> 12);
-    mUnk_14.mY = mCenter.mY + (s32) (((s64) mRadius * sineCosineTable[j * 2] + 0x800) >> 12);
+    mEndPoint.mX = mCenter.mX + (s32) (((s64) mRadius * sineCosineTable[j * 2 + 1] + 0x800) >> 12);
+    mEndPoint.mY = mCenter.mY + (s32) (((s64) mRadius * sineCosineTable[j * 2] + 0x800) >> 12);
     k = (u16) (mAngleSpan + startAngle) >> 4;
-    mUnk_20.mX = mCenter.mX + (s32) (((s64) mRadius * sineCosineTable[k * 2 + 1] + 0x800) >> 12);
-    mUnk_20.mY = mCenter.mY + (s32) (((s64) mRadius * sineCosineTable[k * 2] + 0x800) >> 12);
+    mStartPoint.mX = mCenter.mX + (s32) (((s64) mRadius * sineCosineTable[k * 2 + 1] + 0x800) >> 12);
+    mStartPoint.mY = mCenter.mY + (s32) (((s64) mRadius * sineCosineTable[k * 2] + 0x800) >> 12);
     CarryRidersAlongLine();
     mFirstRider = NULL;
     mGroundPoundDiveFlags = 0;

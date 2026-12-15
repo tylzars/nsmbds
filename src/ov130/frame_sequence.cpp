@@ -453,8 +453,8 @@ s32 FindOrAddMatrix(OamRecord *records, s32 *usedCountPointer, s32 *matrix) {
     s32 usedCount = *usedCountPointer;
     for (s32 i = 0; i < usedCount; i = i + 4U) {
         OamRecord *groupRecords = &records[i];
-        if (firstValue == groupRecords[0].mUnk_06 && secondValue == groupRecords[1].mUnk_06 &&
-            thirdValue == groupRecords[2].mUnk_06 && fourthValue == groupRecords[3].mUnk_06) {
+        if (firstValue == groupRecords[0].mMatrixValue && secondValue == groupRecords[1].mMatrixValue &&
+            thirdValue == groupRecords[2].mMatrixValue && fourthValue == groupRecords[3].mMatrixValue) {
             return i >> 2;
         }
     }
@@ -463,10 +463,10 @@ s32 FindOrAddMatrix(OamRecord *records, s32 *usedCountPointer, s32 *matrix) {
         return -1;
     }
     OamRecord *newRecords = &records[usedCount];
-    newRecords[0].mUnk_06 = matrix[0] >> 4;
-    newRecords[1].mUnk_06 = matrix[1] >> 4;
-    newRecords[2].mUnk_06 = matrix[2] >> 4;
-    newRecords[3].mUnk_06 = matrix[3] >> 4;
+    newRecords[0].mMatrixValue = matrix[0] >> 4;
+    newRecords[1].mMatrixValue = matrix[1] >> 4;
+    newRecords[2].mMatrixValue = matrix[2] >> 4;
+    newRecords[3].mMatrixValue = matrix[3] >> 4;
     s32 oldUsedCount = *usedCountPointer;
     *usedCountPointer = oldUsedCount + 4;
     return oldUsedCount >> 2;

@@ -12,7 +12,7 @@ struct ReferenceCountedFile;
 
 struct LoadedFile {
     /* 00 */ u8 pad_00[0x18];
-    /* 18 */ s32 mUnk_18;
+    /* 18 */ s32 mBlockSize;
 };
 
 extern const s32 gStartupArchiveSlotList[3];

@@ -104,7 +104,7 @@ public:
     /* 12 */ u8 mCategory;
     /* 13 */ u8 mGateBlockFlags;
     /* 14 */ ObjectLinks mLinks;
-    /* 54 */ EntrySequence *mUnk_54;
+    /* 54 */ EntrySequence *mEntrySequence;
     /* 58 */ Heap *mHeap;
 };
 

@@ -92,9 +92,9 @@ public:
     BOOL AdvanceIfState1ThenIsNotState1();
     s16 AdvanceEntries(s32 advanceAll);
     void RunV3OnEntriesInReverse();
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 *mUnk_08;
+    /* 04 */ s16 mState;
+    /* 06 */ s16 mEntryIndex;
+    /* 08 */ s32 *mEntries;
     /* 0c */ u8 mUnk_0c[6];
     /* 12 */ s16 mUnreadClearedAfterEntry;
 };

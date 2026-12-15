@@ -157,7 +157,7 @@ void EmitterManagerHolder::InitEmitterManagers(s32 resourceFileIndex) {
     }
     if (GetMainFunctionIndex() == 0 && !IsLinkSessionActive()) {
         u32 currentHeap = (u32) gCurrentHeap;
-        s32 blockSize = mFirstResourceFile->mUnk_18;
+        s32 blockSize = mFirstResourceFile->mBlockSize;
         GetHeapBlockSizeWrapper((Heap *) currentHeap);
         ResizeHeapBlock((struct Heap *) currentHeap, (s32) mFirstResourceFile, blockSize);
     }
@@ -204,7 +204,7 @@ void EmitterManagerHolder::InitSecondEmitterManager() {
     SPLManager_LoadResources(mSecondEmitterManager, (struct ParticleFileHeader *) mSecondResourceFile);
     SPLManager_UploadTextures(mSecondEmitterManager);
     SPLManager_UploadPalettes(mSecondEmitterManager);
-    blockSize = mSecondResourceFile->mUnk_18;
+    blockSize = mSecondResourceFile->mBlockSize;
     currentHeap = (u32) gCurrentHeap;
     GetHeapBlockSizeWrapper((Heap *) currentHeap);
     ResizeHeapBlock((struct Heap *) currentHeap, (s32) mSecondResourceFile, blockSize);

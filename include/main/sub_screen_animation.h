@@ -69,7 +69,7 @@ struct LayoutFile {
 struct LayoutOamRecord {
     /* 0 */ u32 mUnk_00;
     /* 4 */ u32 mUnk_04;
-    /* 8 */ u16 mUnk_08;
+    /* 8 */ u16 mTileIndex;
 };
 
 extern OamSourceEntry *gSubScreenEntryLists[7];

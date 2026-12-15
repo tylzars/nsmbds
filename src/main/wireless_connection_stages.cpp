@@ -172,7 +172,7 @@ u32 ExchangeAndReadParticipantRecords(u8 payloadCode) {
                     break;
                 case SHARED_RECORD_PAYLOAD_CODE_PARTICIPANT_INFO: {
                     ParticipantInfo *info = &gParticipantInfos[j];
-                    info->mFavoriteColorAndParticipantIndex = record->mUnk_08;
+                    info->mFavoriteColorAndParticipantIndex = record->mFavoriteColorAndParticipantIndex;
                     info->mNickNameLength = record->mNickNameLength;
                     info->mNickName = record->mNickName;
                     MI_CpuCopy8(record->mMacAddress, gParticipantInfos[j].mMacAddress,

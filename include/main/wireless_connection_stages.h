@@ -127,7 +127,7 @@ struct SharedRecordView {
     /* 00 */ u8 pad_00[4];
     /* 04 */ u8 mPayloadCode;
     /* 05 */ u8 pad_05[3];
-    /* 08 */ u8 mUnk_08;
+    /* 08 */ u8 mFavoriteColorAndParticipantIndex;
     /* 09 */ u8 mNickNameLength;
     /* 0a */ NickName mNickName;
     /* 1e */ u8 mMacAddress[6];

@@ -376,10 +376,10 @@ void Dossy::UpdatePointLinesFromAngleLines() {
     PlaneVector secondPoint;
     PlaneVector delta;
     if (mFacing != FACING_RIGHT) {
-        firstPoint.mX = mAngleLines[1].mUnk_14.mX - mPos.x - 0x1000;
-        firstPoint.mY = mAngleLines[1].mUnk_14.mY - mPos.y;
-        secondPoint.mX = mAngleLines[0].mUnk_20.mX - mPos.x;
-        secondPoint.mY = mAngleLines[0].mUnk_20.mY - mPos.y;
+        firstPoint.mX = mAngleLines[1].mEndPoint.mX - mPos.x - 0x1000;
+        firstPoint.mY = mAngleLines[1].mEndPoint.mY - mPos.y;
+        secondPoint.mX = mAngleLines[0].mStartPoint.mX - mPos.x;
+        secondPoint.mY = mAngleLines[0].mStartPoint.mY - mPos.y;
         delta.mX = secondPoint.mX - firstPoint.mX;
         delta.mY = secondPoint.mY - firstPoint.mY;
         delta.mX = MUL_FIXED12_ROUNDED(delta.mX, 0x1200);
@@ -387,10 +387,10 @@ void Dossy::UpdatePointLinesFromAngleLines() {
         secondPoint.mX = firstPoint.mX + delta.mX;
         secondPoint.mY = firstPoint.mY + delta.mY;
     } else {
-        firstPoint.mX = mAngleLines[0].mUnk_14.mX - mPos.x;
-        firstPoint.mY = mAngleLines[0].mUnk_14.mY - mPos.y;
-        secondPoint.mX = mAngleLines[1].mUnk_20.mX - mPos.x + 0x1000;
-        secondPoint.mY = mAngleLines[1].mUnk_20.mY - mPos.y;
+        firstPoint.mX = mAngleLines[0].mEndPoint.mX - mPos.x;
+        firstPoint.mY = mAngleLines[0].mEndPoint.mY - mPos.y;
+        secondPoint.mX = mAngleLines[1].mStartPoint.mX - mPos.x + 0x1000;
+        secondPoint.mY = mAngleLines[1].mStartPoint.mY - mPos.y;
         delta.mX = firstPoint.mX - secondPoint.mX;
         delta.mY = firstPoint.mY - secondPoint.mY;
         delta.mX = MUL_FIXED12_ROUNDED(delta.mX, 0x1200);
@@ -400,14 +400,14 @@ void Dossy::UpdatePointLinesFromAngleLines() {
     }
     mTwoPointLines[0].SortPointsLeftToRight(firstPoint, secondPoint);
     if (mFacing != FACING_RIGHT) {
-        firstPoint.mX = mAngleLines[0].mUnk_14.mX - mPos.x;
-        firstPoint.mY = mAngleLines[0].mUnk_14.mY - mPos.y;
+        firstPoint.mX = mAngleLines[0].mEndPoint.mX - mPos.x;
+        firstPoint.mY = mAngleLines[0].mEndPoint.mY - mPos.y;
         secondPoint = ComputeRotatedPair(MUL_FIXED12_ROUNDED(mScale.x, 0x40000), 0, -0x1800);
         secondPoint.mX = secondPoint.mX + firstPoint.mX;
         secondPoint.mY = secondPoint.mY + firstPoint.mY;
     } else {
-        secondPoint.mX = mAngleLines[0].mUnk_20.mX - mPos.x;
-        secondPoint.mY = mAngleLines[0].mUnk_20.mY - mPos.y;
+        secondPoint.mX = mAngleLines[0].mStartPoint.mX - mPos.x;
+        secondPoint.mY = mAngleLines[0].mStartPoint.mY - mPos.y;
         firstPoint = ComputeRotatedPair(MUL_FIXED12_ROUNDED(mScale.x, -0x40000), 0, 0x1800);
         firstPoint.mX = firstPoint.mX + secondPoint.mX;
         firstPoint.mY = firstPoint.mY + secondPoint.mY;
