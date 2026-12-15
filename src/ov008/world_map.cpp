@@ -2645,11 +2645,11 @@ void WorldMap::AdvanceRemoveDragon() {
             mCameraDepth = current.z;
             if (cameraRemaining == 0) {
                 StartSoundId(SE_OBJ_BOARD_OFF, NULL);
-                mStep = WORLD_MAP_REMOVE_DRAGON_STEP_PLAY_DRAGON_ANIMATION;
+                mStep = WORLD_MAP_REMOVE_DRAGON_STEP_PLAY_ANIMATION;
             }
             break;
         }
-        case WORLD_MAP_REMOVE_DRAGON_STEP_PLAY_DRAGON_ANIMATION:
+        case WORLD_MAP_REMOVE_DRAGON_STEP_PLAY_ANIMATION:
             mMapDragonNsbca[mDragonIndex].AdvanceAnimationFrame();
             if (mMapDragonNsbca[mDragonIndex].mFrameCounter.IsAtEnd() != 0) {
                 CreateEmitterAt(0, &mDragonPos[mDragonIndex]);

@@ -905,13 +905,13 @@ BOOL MultiBall::IsPointSolid(PlaneVector *pointPtr) {
         case MULTI_TILE_KIND_FINISH_ROW_SOLID_LEFT_HALF:
             return (fixedColumn >> 12 & 8) == 0;
 
-        case MULTI_TILE_KIND_SOLID_ALL_BUT_BOTTOM_RIGHT_TRIANGLE:
+        case MULTI_TILE_KIND_SOLID_ALL_BUT_BOTTOM_RIGHT:
             return inTileTotal < 24;
 
         case MULTI_TILE_KIND_SOLID_TOP_LEFT_TRIANGLE:
             return inTileTotal < 8;
 
-        case MULTI_TILE_KIND_SOLID_ALL_BUT_TOP_RIGHT_TRIANGLE:
+        case MULTI_TILE_KIND_SOLID_ALL_BUT_TOP_RIGHT:
             return inTileDifference < 8;
 
         case MULTI_TILE_KIND_SOLID_BOTTOM_LEFT_TRIANGLE:
@@ -925,13 +925,13 @@ BOOL MultiBall::IsPointSolid(PlaneVector *pointPtr) {
         case MULTI_TILE_KIND_SOLID_TOP_RIGHT_TRIANGLE:
             return inTileDifference >= 8;
 
-        case MULTI_TILE_KIND_SOLID_ALL_BUT_BOTTOM_LEFT_TRIANGLE:
+        case MULTI_TILE_KIND_SOLID_ALL_BUT_BOTTOM_LEFT:
             return inTileDifference >= -8;
 
         case MULTI_TILE_KIND_SOLID_BOTTOM_RIGHT_TRIANGLE:
             return inTileTotal >= 24;
 
-        case MULTI_TILE_KIND_SOLID_ALL_BUT_TOP_LEFT_TRIANGLE:
+        case MULTI_TILE_KIND_SOLID_ALL_BUT_TOP_LEFT:
             return inTileTotal >= 8;
 
         case MULTI_TILE_KIND_PIECE_SPOT:
@@ -1008,11 +1008,11 @@ BOOL MultiBall::IsPointBlocked(PlaneVector *pointPtr) {
         case MULTI_TILE_KIND_BLOCKED_LEFT_HALF:
         case MULTI_TILE_KIND_FINISH_ROW_BLOCKED_LEFT_HALF:
             return (pixelColumn & 8) == 0;
-        case MULTI_TILE_KIND_BLOCKED_ALL_BUT_BOTTOM_RIGHT_TRIANGLE:
+        case MULTI_TILE_KIND_BLOCKED_ALL_BUT_BOTTOM_RIGHT:
             return inTileTotal < 24;
         case MULTI_TILE_KIND_BLOCKED_TOP_LEFT_TRIANGLE:
             return inTileTotal < 8;
-        case MULTI_TILE_KIND_BLOCKED_ALL_BUT_TOP_RIGHT_TRIANGLE:
+        case MULTI_TILE_KIND_BLOCKED_ALL_BUT_TOP_RIGHT:
             return inTileDifference < 8;
         case MULTI_TILE_KIND_BLOCKED_BOTTOM_LEFT_TRIANGLE:
             return inTileDifference < -8;
@@ -1021,11 +1021,11 @@ BOOL MultiBall::IsPointBlocked(PlaneVector *pointPtr) {
             return (pixelColumn & 8) != 0;
         case MULTI_TILE_KIND_BLOCKED_TOP_RIGHT_TRIANGLE:
             return inTileDifference >= 8;
-        case MULTI_TILE_KIND_BLOCKED_ALL_BUT_BOTTOM_LEFT_TRIANGLE:
+        case MULTI_TILE_KIND_BLOCKED_ALL_BUT_BOTTOM_LEFT:
             return inTileDifference >= -8;
         case MULTI_TILE_KIND_BLOCKED_BOTTOM_RIGHT_TRIANGLE:
             return inTileTotal >= 24;
-        case MULTI_TILE_KIND_BLOCKED_ALL_BUT_TOP_LEFT_TRIANGLE:
+        case MULTI_TILE_KIND_BLOCKED_ALL_BUT_TOP_LEFT:
             return inTileTotal >= 8;
         case MULTI_TILE_KIND_PIECE_SPOT:
             return FALSE;
@@ -1796,11 +1796,11 @@ void MultiBallScene::ResetMapPiecesAndDecor() {
                 mTileKinds[leftWall + 1][row] = MULTI_TILE_KIND_EMPTY;
                 break;
             case MULTI_BALL_SCENE_WALL_SLOPE_NARROWS:
-                mTileKinds[leftWall][row] = MULTI_TILE_KIND_SOLID_ALL_BUT_BOTTOM_RIGHT_TRIANGLE;
+                mTileKinds[leftWall][row] = MULTI_TILE_KIND_SOLID_ALL_BUT_BOTTOM_RIGHT;
                 mTileKinds[leftWall + 1][row] = MULTI_TILE_KIND_SOLID_TOP_LEFT_TRIANGLE;
                 break;
             case MULTI_BALL_SCENE_WALL_SLOPE_WIDENS:
-                mTileKinds[leftWall][row] = MULTI_TILE_KIND_SOLID_ALL_BUT_TOP_RIGHT_TRIANGLE;
+                mTileKinds[leftWall][row] = MULTI_TILE_KIND_SOLID_ALL_BUT_TOP_RIGHT;
                 mTileKinds[leftWall + 1][row] = MULTI_TILE_KIND_SOLID_BOTTOM_LEFT_TRIANGLE;
                 break;
         }
@@ -1814,11 +1814,11 @@ void MultiBallScene::ResetMapPiecesAndDecor() {
                 break;
             case MULTI_BALL_SCENE_WALL_SLOPE_NARROWS:
                 mTileKinds[rightWall - 1][row] = MULTI_TILE_KIND_SOLID_TOP_RIGHT_TRIANGLE;
-                mTileKinds[rightWall][row] = MULTI_TILE_KIND_SOLID_ALL_BUT_BOTTOM_LEFT_TRIANGLE;
+                mTileKinds[rightWall][row] = MULTI_TILE_KIND_SOLID_ALL_BUT_BOTTOM_LEFT;
                 break;
             case MULTI_BALL_SCENE_WALL_SLOPE_WIDENS:
                 mTileKinds[rightWall - 1][row] = MULTI_TILE_KIND_SOLID_BOTTOM_RIGHT_TRIANGLE;
-                mTileKinds[rightWall][row] = MULTI_TILE_KIND_SOLID_ALL_BUT_TOP_LEFT_TRIANGLE;
+                mTileKinds[rightWall][row] = MULTI_TILE_KIND_SOLID_ALL_BUT_TOP_LEFT;
                 break;
         }
         for (s32 i = rightWall + 1; i < 16; i++) {

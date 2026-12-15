@@ -453,7 +453,7 @@ class TitleCharacter;
 
 typedef void (TitleCharacter::*TitleCharacterFn)();
 
-#define TITLE_CHARACTER_PARAM_MOVE_ON_CREATOR_STATE 2
+#define TITLE_CHARACTER_PARAM_MOVE_ON_CREATOR 2
 
 #define TITLE_CHARACTER_PARAM_LARGEST_OSCILLATION 4
 

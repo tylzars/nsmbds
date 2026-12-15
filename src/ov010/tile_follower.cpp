@@ -942,7 +942,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case TILE_FOLLOWER_TILE_CORNER_BOTTOM_AND_RIGHT_EDGE: {
+                case TILE_FOLLOWER_TILE_CORNER_BOTTOM_RIGHT: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -1111,7 +1111,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_LEFT_SHIFT_MINUS_X_PLUS_Y: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_LEFT_MINUS_X_PLUS_Y: {
                     shiftedCell.mX = cell.mX;
                     shiftedCell.mX -= 0x10000;
                     shiftedCell.mY = cell.mY;
@@ -1125,7 +1125,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_LEFT_SHIFT_MINUS_X: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_LEFT_MINUS_X: {
                     shiftedCell.mX = cell.mX;
                     shiftedCell.mY = cell.mY;
                     shiftedCell.mX -= 0x10000;
@@ -1138,7 +1138,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_LEFT_NO_SHIFT: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_LEFT: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -1148,7 +1148,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_RIGHT_SHIFT_MINUS_X: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_RIGHT_MINUS_X: {
                     shiftedCell.mX = cell.mX;
                     shiftedCell.mY = cell.mY;
                     shiftedCell.mX -= 0x10000;
@@ -1161,7 +1161,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_RIGHT_NO_SHIFT: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_RIGHT: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -1171,7 +1171,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_RIGHT_SHIFT_PLUS_Y: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_RIGHT_PLUS_Y: {
                     shiftedCell.mY = cell.mY;
                     shiftedCell.mX = cell.mX;
                     shiftedCell.mY += 0x10000;
@@ -1184,7 +1184,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_RIGHT_NO_SHIFT: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_RIGHT: {
                     PlaneVector tilePosCopy(cell.mX, cell.mY);
                     PlaneVector prevPosCopy(prevPosRounded.mX, prevPosRounded.mY);
                     PlaneVector posCopy(posRounded.mX, posRounded.mY);
@@ -1194,7 +1194,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_RIGHT_SHIFT_PLUS_Y: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_RIGHT_PLUS_Y: {
                     shiftedCell.mY = cell.mY;
                     shiftedCell.mX = cell.mX;
                     shiftedCell.mY += 0x10000;
@@ -1207,7 +1207,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_RIGHT_SHIFT_MINUS_X_PLUS_Y: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_RIGHT_MINUS_X_PLUS_Y: {
                     shiftedCell.mX = cell.mX;
                     shiftedCell.mX -= 0x10000;
                     shiftedCell.mY = cell.mY;
@@ -1221,7 +1221,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_LEFT_SHIFT_PLUS_Y: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_LEFT_PLUS_Y: {
                     shiftedCell.mX = cell.mX;
                     shiftedCell.mY = cell.mY;
                     shiftedCell.mY += 0x10000;
@@ -1234,7 +1234,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_LEFT_SHIFT_MINUS_X_PLUS_Y: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_LEFT_MINUS_X_PLUS_Y: {
                     shiftedCell.mX = cell.mX;
                     shiftedCell.mX -= 0x10000;
                     shiftedCell.mY = cell.mY;
@@ -1248,7 +1248,7 @@ void TileFollower::StartOnCrossedTile() {
                         return;
                     }
                     break;
-                case TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_LEFT_SHIFT_MINUS_X: {
+                case TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_LEFT_MINUS_X: {
                     shiftedCell.mX = cell.mX;
                     shiftedCell.mY = cell.mY;
                     shiftedCell.mX -= 0x10000;
@@ -2027,14 +2027,14 @@ void TileFollower::AdvanceOrbitBottomLeft(s32 radius, s32 angleFactor) {
                 mAngle = 0x7fff;
                 mAngle = mAngle - signedAngle;
                 StartSmallOrbitTopRight();
-            } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_LEFT_NO_SHIFT) {
+            } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_LEFT) {
                 exitPos.mY -= 0x20000;
                 mPos.mX = exitPos.mX;
                 mPos.mY = exitPos.mY;
                 mAngle = ANGLE_QUARTER_TURN;
                 mAngle = mAngle + signedAngle;
                 StartLargeOrbitBottomLeft();
-            } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_RIGHT_NO_SHIFT) {
+            } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_RIGHT) {
                 exitPos.mY -= 0x20000;
                 mPos.mX = exitPos.mX;
                 mPos.mY = exitPos.mY;
@@ -2051,7 +2051,7 @@ void TileFollower::AdvanceOrbitBottomLeft(s32 radius, s32 angleFactor) {
                     mPos.mX = exitPos.mX;
                     mPos.mY = exitPos.mY;
                     StartDiagonalRise();
-                } else if (exitTile == TILE_FOLLOWER_TILE_CORNER_BOTTOM_AND_RIGHT_EDGE) {
+                } else if (exitTile == TILE_FOLLOWER_TILE_CORNER_BOTTOM_RIGHT) {
                     exitPos.mX += 0x10000;
                     exitPos.mY -= 1;
                     mPos.mX = exitPos.mX;
@@ -2088,7 +2088,7 @@ void TileFollower::AdvanceOrbitBottomLeft(s32 radius, s32 angleFactor) {
                     mPos.mX = exitPos.mX;
                     mPos.mY = exitPos.mY;
                     StartSmallOrbitTopLeft();
-                } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_RIGHT_SHIFT_MINUS_X) {
+                } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_RIGHT_MINUS_X) {
                     exitPos.mX -= 0x10000;
                     exitPos.mY -= 0x20000;
                     mPos.mX = exitPos.mX;
@@ -2097,7 +2097,7 @@ void TileFollower::AdvanceOrbitBottomLeft(s32 radius, s32 angleFactor) {
                     mAngle = 0x3fff;
                     mAngle = mAngle - signedAngle;
                     StartLargeOrbitBottomRight();
-                } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_LEFT_SHIFT_MINUS_X) {
+                } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_LEFT_MINUS_X) {
                     exitPos.mX -= 0x10000;
                     exitPos.mY -= 0x20000;
                     mPos.mX = exitPos.mX;
@@ -2113,7 +2113,7 @@ void TileFollower::AdvanceOrbitBottomLeft(s32 radius, s32 angleFactor) {
                         mPos.mY = exitPos.mY;
                         ReverseSpeed();
                         StartDiagonalRise();
-                    } else if (exitTile == TILE_FOLLOWER_TILE_CORNER_BOTTOM_AND_RIGHT_EDGE) {
+                    } else if (exitTile == TILE_FOLLOWER_TILE_CORNER_BOTTOM_RIGHT) {
                         exitPos.mY -= 0x10000;
                         mPos.mX = exitPos.mX;
                         mPos.mY = exitPos.mY;
@@ -2145,7 +2145,7 @@ void TileFollower::AdvanceOrbitBottomLeft(s32 radius, s32 angleFactor) {
                         mAngle = 0xbfff;
                         mAngle = mAngle - signedAngle;
                         StartSmallOrbitTopLeft();
-                    } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_LEFT_SHIFT_PLUS_Y) {
+                    } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_LEFT_PLUS_Y) {
                         exitPos.mY -= 0x10000;
                         mPos.mX = exitPos.mX;
                         mPos.mY = exitPos.mY;
@@ -2411,12 +2411,12 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                 mAngle = 0x7fff;
                 mAngle = mAngle - (s16) (signedAngle - 0x4000);
                 StartSmallOrbitTopRight();
-            } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_LEFT_NO_SHIFT) {
+            } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_LEFT) {
                 exitPos.mY -= 0x20000;
                 mPos.mX = exitPos.mX;
                 mPos.mY = exitPos.mY;
                 StartLargeOrbitBottomLeft();
-            } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_RIGHT_NO_SHIFT) {
+            } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_RIGHT) {
                 exitPos.mY -= 0x20000;
                 mPos.mX = exitPos.mX;
                 mPos.mY = exitPos.mY;
@@ -2433,7 +2433,7 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                     mPos.mY = exitPos.mY;
                     ReverseSpeed();
                     StartDiagonalRise();
-                } else if (exitTile == TILE_FOLLOWER_TILE_CORNER_BOTTOM_AND_RIGHT_EDGE) {
+                } else if (exitTile == TILE_FOLLOWER_TILE_CORNER_BOTTOM_RIGHT) {
                     exitPos.mY -= 0x10000;
                     mPos.mX = exitPos.mX;
                     mPos.mY = exitPos.mY;
@@ -2472,14 +2472,14 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                     mAngle = 0xbfff;
                     mAngle = mAngle - (s16) (signedAngle - 0x4000);
                     StartSmallOrbitTopLeft();
-                } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_RIGHT_SHIFT_PLUS_Y) {
+                } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_RIGHT_PLUS_Y) {
                     exitPos.mY -= 0x10000;
                     mPos.mX = exitPos.mX;
                     mPos.mY = exitPos.mY;
                     mAngle = ANGLE_HALF_TURN;
                     mAngle = mAngle + (s16) (signedAngle - 0x4000);
                     StartLargeOrbitBottomRight();
-                } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_LEFT_SHIFT_PLUS_Y) {
+                } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_LEFT_PLUS_Y) {
                     exitPos.mY -= 0x10000;
                     mPos.mX = exitPos.mX;
                     mPos.mY = exitPos.mY;
@@ -2521,7 +2521,7 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                         mAngle = 0xffff;
                         mAngle = mAngle - (s16) (signedAngle - 0x4000);
                         StartSmallOrbitBottomLeft();
-                    } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_LEFT_SHIFT_MINUS_X_PLUS_Y) {
+                    } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_LEFT_MINUS_X_PLUS_Y) {
                         exitPos.mX -= 0x10000;
                         exitPos.mY -= 0x10000;
                         mPos.mX = exitPos.mX;
@@ -2756,7 +2756,7 @@ void TileFollower::AdvanceOrbitTopRight(s32 radius, s32 angleFactor) {
                 mPos.mY = exitPos.mY;
                 ReverseSpeed();
                 StartDiagonalRise();
-            } else if (exitTile == TILE_FOLLOWER_TILE_CORNER_BOTTOM_AND_RIGHT_EDGE) {
+            } else if (exitTile == TILE_FOLLOWER_TILE_CORNER_BOTTOM_RIGHT) {
                 exitPos.mY -= 0x10000;
                 mPos.mX = exitPos.mX;
                 mPos.mY = exitPos.mY;
@@ -2793,12 +2793,12 @@ void TileFollower::AdvanceOrbitTopRight(s32 radius, s32 angleFactor) {
                 mAngle = 0xbfff;
                 mAngle = mAngle - (s16) (signedAngle - 0x8000);
                 StartSmallOrbitTopLeft();
-            } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_RIGHT_SHIFT_PLUS_Y) {
+            } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_RIGHT_PLUS_Y) {
                 exitPos.mY -= 0x10000;
                 mPos.mX = exitPos.mX;
                 mPos.mY = exitPos.mY;
                 StartLargeOrbitBottomRight();
-            } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_LEFT_SHIFT_PLUS_Y) {
+            } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_LEFT_PLUS_Y) {
                 exitPos.mY -= 0x10000;
                 mPos.mX = exitPos.mX;
                 mPos.mY = exitPos.mY;
@@ -2855,7 +2855,7 @@ void TileFollower::AdvanceOrbitTopRight(s32 radius, s32 angleFactor) {
                     mAngle = ANGLE_THREE_QUARTER_TURN;
                     mAngle = mAngle + (s16) (signedAngle - 0x8000);
                     StartSmallOrbitTopRight();
-                } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_LEFT_SHIFT_MINUS_X_PLUS_Y) {
+                } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_LEFT_MINUS_X_PLUS_Y) {
                     exitPos.mX -= 0x10000;
                     exitPos.mY -= 0x10000;
                     mPos.mX = exitPos.mX;
@@ -2864,7 +2864,7 @@ void TileFollower::AdvanceOrbitTopRight(s32 radius, s32 angleFactor) {
                     mAngle = 0xffff;
                     mAngle = mAngle - (s16) (signedAngle - 0x8000);
                     StartLargeOrbitBottomLeft();
-                } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_RIGHT_SHIFT_MINUS_X_PLUS_Y) {
+                } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_RIGHT_MINUS_X_PLUS_Y) {
                     exitPos.mX -= 0x10000;
                     exitPos.mY -= 0x10000;
                     mPos.mX = exitPos.mX;
@@ -2901,7 +2901,7 @@ void TileFollower::AdvanceOrbitTopRight(s32 radius, s32 angleFactor) {
                         mAngle = 0x3fff;
                         mAngle = mAngle - (s16) (signedAngle - 0x8000);
                         StartSmallOrbitBottomRight();
-                    } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_RIGHT_SHIFT_MINUS_X) {
+                    } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_RIGHT_MINUS_X) {
                         exitPos.mX -= 0x10000;
                         exitPos.mY -= 0x20000;
                         mPos.mX = exitPos.mX;
@@ -3171,7 +3171,7 @@ void TileFollower::AdvanceOrbitTopLeft(s32 radius, s32 angleFactor) {
                 mPos.mX = exitPos.mX;
                 mPos.mY = exitPos.mY;
                 StartSmallOrbitTopRight();
-            } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_LEFT_SHIFT_MINUS_X_PLUS_Y) {
+            } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_LEFT_MINUS_X_PLUS_Y) {
                 exitPos.mX -= 0x10000;
                 exitPos.mY -= 0x10000;
                 mPos.mX = exitPos.mX;
@@ -3180,7 +3180,7 @@ void TileFollower::AdvanceOrbitTopLeft(s32 radius, s32 angleFactor) {
                 mAngle = 0xffff;
                 mAngle = mAngle - (s16) (signedAngle - 0xc000);
                 StartLargeOrbitBottomLeft();
-            } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_RIGHT_SHIFT_MINUS_X_PLUS_Y) {
+            } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_RIGHT_MINUS_X_PLUS_Y) {
                 exitPos.mX -= 0x10000;
                 exitPos.mY -= 0x10000;
                 mPos.mX = exitPos.mX;
@@ -3195,7 +3195,7 @@ void TileFollower::AdvanceOrbitTopLeft(s32 radius, s32 angleFactor) {
                     mPos.mX = exitPos.mX;
                     mPos.mY = exitPos.mY;
                     StartDiagonalRise();
-                } else if (exitTile == TILE_FOLLOWER_TILE_CORNER_BOTTOM_AND_RIGHT_EDGE) {
+                } else if (exitTile == TILE_FOLLOWER_TILE_CORNER_BOTTOM_RIGHT) {
                     exitPos.mX += 0x10000;
                     exitPos.mY -= 1;
                     mPos.mX = exitPos.mX;
@@ -3233,7 +3233,7 @@ void TileFollower::AdvanceOrbitTopLeft(s32 radius, s32 angleFactor) {
                     mPos.mY = exitPos.mY;
                     mAngle = signedAngle - 0xc000;
                     StartSmallOrbitTopLeft();
-                } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_RIGHT_SHIFT_MINUS_X) {
+                } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_RIGHT_MINUS_X) {
                     exitPos.mX -= 0x10000;
                     exitPos.mY -= 0x20000;
                     mPos.mX = exitPos.mX;
@@ -3242,7 +3242,7 @@ void TileFollower::AdvanceOrbitTopLeft(s32 radius, s32 angleFactor) {
                     mAngle = 0x3fff;
                     mAngle = mAngle - (s16) (signedAngle - 0xc000);
                     StartLargeOrbitBottomRight();
-                } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_LEFT_SHIFT_MINUS_X) {
+                } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_LEFT_MINUS_X) {
                     exitPos.mX -= 0x10000;
                     exitPos.mY -= 0x20000;
                     mPos.mX = exitPos.mX;
@@ -3278,7 +3278,7 @@ void TileFollower::AdvanceOrbitTopLeft(s32 radius, s32 angleFactor) {
                         mAngle = 0x7fff;
                         mAngle = mAngle - (s16) (signedAngle - 0xc000);
                         StartSmallOrbitTopRight();
-                    } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_RIGHT_NO_SHIFT) {
+                    } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_RIGHT) {
                         exitPos.mY -= 0x20000;
                         mPos.mX = exitPos.mX;
                         mPos.mY = exitPos.mY;

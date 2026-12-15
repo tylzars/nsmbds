@@ -104,7 +104,7 @@ void SettingsScreen::LoadBgScreenFiles() {
 
 void SettingsScreen::LoadSettingFilesByState() {
     if (mState == SETTINGS_SCREEN_STATE_SLIDE_IN_UNTIL_READY ||
-        mState == SETTINGS_SCREEN_STATE_EASE_OFFSET_AND_RESTORE_SUB_BG1) {
+        mState == SETTINGS_SCREEN_STATE_EASE_AND_RESTORE_SUB_BG1) {
         void *firstFileData = AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING01_D_BNBL, 0);
         SetSecondLayoutSet(
             NULL, (LayoutFile *) AcquireHeapFileInActiveSlots(FILE_MENU_TITLE_USA_UI_O_2P_GAME_SETTING01_D_BNCL, 0),
@@ -299,7 +299,7 @@ void SettingsScreen::AdvanceSlideInUntilReady() {
         return;
     }
     SetOwnSyncBitWrapper(1);
-    mState = SETTINGS_SCREEN_STATE_UNTIL_PARTICIPANTS_READY;
+    mState = SETTINGS_SCREEN_STATE_WAIT_PARTICIPANTS;
 }
 
 void SettingsScreen::AdvanceUntilParticipantsReady() {
@@ -325,7 +325,7 @@ void SettingsScreen::AdvanceSlideInToRows() {
 }
 
 void SettingsScreen::EnterRowsState() {
-    mState = SETTINGS_SCREEN_STATE_ROW_LEVELS_AND_SELECTED_ROW;
+    mState = SETTINGS_SCREEN_STATE_ROW_LEVELS_SELECTION;
     mDrawOffset.mX = mSlideOffset.mX;
     mDrawOffset.mY = mSlideOffset.mY;
 }
@@ -533,7 +533,7 @@ void SettingsScreen::AdvanceConfirmShiftBack() {
     mDrawOffset.mX = shiftOffset;
     mDrawOffset.mY = shiftOffset;
     if (mTimer == 0) {
-        mState = SETTINGS_SCREEN_STATE_HOLD_THEN_MANUAL_OR_RANDOM_ENTRY;
+        mState = SETTINGS_SCREEN_STATE_HOLD_THEN_MANUAL_OR_RANDOM;
         mHoldTimer = 30;
     }
 }
@@ -555,7 +555,7 @@ void SettingsScreen::AdvanceHoldThenManualOrRandomEntry() {
 
 void SettingsScreen::AdvanceSlideOutToEntries() {
     if (ApproachTargetValueByFraction(&mSlideOffset.mY, -0xa000, 0x300, 0x28000, 0x3000) == 0) {
-        mState = SETTINGS_SCREEN_STATE_EASE_OFFSET_THEN_RESET;
+        mState = SETTINGS_SCREEN_STATE_EASE_THEN_RESET;
     }
     mDrawOffset.mX = mSlideOffset.mX;
     mDrawOffset.mY = mSlideOffset.mY;
@@ -600,7 +600,7 @@ void SettingsScreen::AdvanceSlideInToEntries() {
 
 void SettingsScreen::EnterEntryInputState() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1e00;
-    mState = SETTINGS_SCREEN_STATE_SELECTED_ENTRY_BY_INPUT;
+    mState = SETTINGS_SCREEN_STATE_ENTRY_BY_INPUT;
     RefreshDrawOffsetFromEntry();
 }
 
@@ -715,8 +715,8 @@ void SettingsScreen::AdvanceUntilTransitionDone() {
     if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingOut() == 0) {
         return;
     }
-    if (mState == SETTINGS_SCREEN_STATE_UNTIL_TRANSITION_DONE) {
-        mState = SETTINGS_SCREEN_STATE_START_GAME_WITH_LIVES;
+    if (mState == SETTINGS_SCREEN_STATE_WAIT_TRANSITION) {
+        mState = SETTINGS_SCREEN_STATE_START_GAME;
     } else {
         mState = SETTINGS_SCREEN_STATE_SLIDE_IN_UNTIL_READY;
     }
@@ -738,7 +738,7 @@ void SettingsScreen::StartGameWithLives() {
 
 void SettingsScreen::AdvanceSlideOutToRows() {
     if (ApproachTargetValueByFraction(&mSlideOffset.mY, -0xa000, 0x400, 0x28000, 0x1000) == 0) {
-        mState = SETTINGS_SCREEN_STATE_EASE_OFFSET_AND_RESTORE_SUB_BG1;
+        mState = SETTINGS_SCREEN_STATE_EASE_AND_RESTORE_SUB_BG1;
     }
     mDrawOffset.mX = mSlideOffset.mX;
     mDrawOffset.mY = mSlideOffset.mY;
@@ -911,7 +911,7 @@ void SettingsScreen::DrawRowsAndButtons() {
         }
         u8 lastRowValue;
         if (mSelectedRow == 4) {
-            if (mState == SETTINGS_SCREEN_STATE_HOLD_THEN_MANUAL_OR_RANDOM_ENTRY ||
+            if (mState == SETTINGS_SCREEN_STATE_HOLD_THEN_MANUAL_OR_RANDOM ||
                 mState == SETTINGS_SCREEN_STATE_CONFIRM_SHIFT_BACK ||
                 mState == SETTINGS_SCREEN_STATE_CONFIRM_SHIFT_AWAY || (u8) (mState + 0xf4) <= 1) {
                 lastRowValue = 1;
@@ -1031,7 +1031,7 @@ u8 GetGoalWinCount(void) {
 
 void SettingsScreen::ConfirmSelectedEntry() {
     gUsedEntryMask = gUsedEntryMask | (1 << gSelectedEntry);
-    mState = SETTINGS_SCREEN_STATE_UNTIL_TRANSITION_DONE;
+    mState = SETTINGS_SCREEN_STATE_WAIT_TRANSITION;
     gScreenTransitionHolder.mScreenTransition.RequestFadeInBothSlots();
 }
 

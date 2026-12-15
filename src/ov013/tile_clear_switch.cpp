@@ -103,7 +103,7 @@ BOOL TileClearSwitch::AdvanceReadKindUntilContact(s32 handlerArg) {
             mBounds.RemoveFromList();
             SetCurrentFunc(&TileClearSwitch::AdvanceContactThenEnterClear, 0);
             if (mKind == 0x3ffff) {
-                mKind = TILE_CLEAR_SWITCH_KIND_CLEAR_ROW_RIGHT;
+                mKind = TILE_CLEAR_SWITCH_KIND_ROW_RIGHT;
             }
         }
     }
@@ -205,7 +205,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
         mUnk_494 = mClearPos.x + 0x20000;
         mClearPos.x = mClearPos.x + 0x10000;
         mClearPos.y = mClearPos.y + 0x40000;
-        if (mKind == TILE_CLEAR_SWITCH_KIND_CLEAR_ROW_RIGHT) {
+        if (mKind == TILE_CLEAR_SWITCH_KIND_ROW_RIGHT) {
             ((PeachAndSign *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, NULL))->mAdvanceRequested = 1;
         }
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -221,7 +221,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                     mTimer = 5;
                     mLeftwardClearPos.x = mLeftwardClearPos.x - 0x10000;
                     mTimerEndCount = mTimerEndCount + 1;
-                    if (mKind != TILE_CLEAR_SWITCH_KIND_CLEAR_ROW_RIGHT) {
+                    if (mKind != TILE_CLEAR_SWITCH_KIND_ROW_RIGHT) {
                         if (mTimerEndCount >= 14) {
                             mTimer = 2 * FRAMES_PER_SECOND;
                             mStep = TILE_CLEAR_SWITCH_STEP_ZOOM_AT_DEFEAT_PROGRESS;
@@ -236,7 +236,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                 break;
             case TILE_CLEAR_SWITCH_STEP_ZOOM_AT_DEFEAT_PROGRESS:
                 if (GetDefeatProgress() == 2) {
-                    if (mKind == TILE_CLEAR_SWITCH_KIND_CLEAR_ROW_RIGHT) {
+                    if (mKind == TILE_CLEAR_SWITCH_KIND_ROW_RIGHT) {
                         Vector *firstFocusPlayerPosPtr = &GetObjectBySlot(0)->mPos;
                         Vector firstFocusPos;
                         firstFocusPos.x = firstFocusPlayerPosPtr->x;
@@ -253,13 +253,13 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                     }
                     GetObjectBySlot(0)->mUnk_780 |= 0x800000;
                     mTimer = 80;
-                    mStep = TILE_CLEAR_SWITCH_STEP_BRANCH_ON_COURSE_END_FLAG;
+                    mStep = TILE_CLEAR_SWITCH_STEP_BRANCH_ON_END_FLAG;
                 }
                 break;
-            case TILE_CLEAR_SWITCH_STEP_BRANCH_ON_COURSE_END_FLAG: {
+            case TILE_CLEAR_SWITCH_STEP_BRANCH_ON_END_FLAG: {
                 if ((gCourseEndFlags & 0x80000) != 0) {
                     gCourseEndFlags = gCourseEndFlags | 0x20000;
-                    if (mKind == TILE_CLEAR_SWITCH_KIND_CLEAR_ROW_RIGHT) {
+                    if (mKind == TILE_CLEAR_SWITCH_KIND_ROW_RIGHT) {
                         Vector zeroPos(0, 0, 0);
                         mTilesCleared = zeroPos.x;
                         mStep = TILE_CLEAR_SWITCH_STEP_COUNT_DOWN_THEN_START_CLEARING;
@@ -277,7 +277,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
             case TILE_CLEAR_SWITCH_STEP_COUNT_DOWN_THEN_START_CLEARING:
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
-                    if (mKind != TILE_CLEAR_SWITCH_KIND_CLEAR_ROW_RIGHT) {
+                    if (mKind != TILE_CLEAR_SWITCH_KIND_ROW_RIGHT) {
                         mCameraGoalX = (gViewLeft[0] + 0xc0000) & 0xfff000;
                         mStepTimer = 68;
                         mTilesCleared = 0;
@@ -311,13 +311,13 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                     mStepTimer = 8;
                     u32 columnDone = 0;
                     switch (mKind) {
-                        case TILE_CLEAR_SWITCH_KIND_CLEAR_COLUMN_DOWN_FIRST:
+                        case TILE_CLEAR_SWITCH_KIND_COLUMN_DOWN_FIRST:
                             columnDone = ClearNextTileDown(4);
                             break;
-                        case TILE_CLEAR_SWITCH_KIND_CLEAR_COLUMN_DOWN_SECOND:
+                        case TILE_CLEAR_SWITCH_KIND_COLUMN_DOWN_SECOND:
                             columnDone = ClearNextTileDown(4);
                             break;
-                        case TILE_CLEAR_SWITCH_KIND_CLEAR_ROW_RIGHT: {
+                        case TILE_CLEAR_SWITCH_KIND_ROW_RIGHT: {
                             Vector *objectPosPtr =
                                 &((PeachAndSign *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, NULL))->mPos;
                             mClearPos.x = objectPosPtr->x;
@@ -389,10 +389,10 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
             case TILE_CLEAR_SWITCH_STEP_UNTIL_END_FLAG_CLEARED:
                 if ((gCourseEndFlags & 0x20000) == 0) {
                     mStepTimer = 90;
-                    mStep = TILE_CLEAR_SWITCH_STEP_COUNT_DOWN_THEN_SET_PLACEMENT_KIND;
+                    mStep = TILE_CLEAR_SWITCH_STEP_COUNT_DOWN_THEN_SET_PLACEMENT;
                 }
                 break;
-            case TILE_CLEAR_SWITCH_STEP_COUNT_DOWN_THEN_SET_PLACEMENT_KIND:
+            case TILE_CLEAR_SWITCH_STEP_COUNT_DOWN_THEN_SET_PLACEMENT:
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
                     gScreenTransitionHolder.mScreenTransition.mPlacementKind =
@@ -416,9 +416,9 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                 break;
             case TILE_CLEAR_SWITCH_STEP_REQUEST_PEACH_ADVANCE:
                 ((PeachAndSign *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, 0))->mAdvanceRequested = 1;
-                mStep = TILE_CLEAR_SWITCH_STEP_IDLE_AFTER_PEACH_ADVANCE_REQUEST;
+                mStep = TILE_CLEAR_SWITCH_STEP_IDLE_AFTER_PEACH_REQUEST;
                 break;
-            case TILE_CLEAR_SWITCH_STEP_IDLE_AFTER_PEACH_ADVANCE_REQUEST:
+            case TILE_CLEAR_SWITCH_STEP_IDLE_AFTER_PEACH_REQUEST:
                 break;
         }
     }
