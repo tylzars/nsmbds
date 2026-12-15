@@ -95,7 +95,7 @@ s32 MultiDiceScene::TryInitOnCreate() {
     FreeBlockIfNotNull(objCharsFile);
     FreeBlockIfNotNull(objPaletteFile);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    mUnk_c0.ResetView();
+    mCamera.ResetView();
     if (mDealer.LoadModelsAndStart() == 0) {
         return FALSE;
     }
@@ -808,7 +808,7 @@ s32 MultiDiceScene::DrawObject() {
     if (mIsRoundNumberShown != 0) {
         DrawNumberPlusOneAndEntry(mShownRoundIndex, 237, 17, -1, -1);
     }
-    mUnk_c0.ResetView();
+    mCamera.ResetView();
     YByPlayerCount startPosYTable = gPayoutStartPosYByPlayerCount;
     YByPlayerCount spacingYTable = gPayoutSpacingYByPlayerCount;
     s32 spacingY = spacingYTable.mYByPlayerCount[gPresentParticipantCount - 2];

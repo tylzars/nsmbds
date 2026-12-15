@@ -133,7 +133,7 @@ s32 MultiPairScene::TryInitOnCreate() {
     ResetCardsAndCounters();
     mEntriesAndCounters.ResetAll();
     mPenMarkers.ResetMarkers();
-    mUnk_c0.ResetView();
+    mCamera.ResetView();
     if (!mDealer.LoadModelsAndStart()) {
         return 0;
     }
@@ -154,7 +154,7 @@ s32 MultiPairScene::AdvanceOnExecute() {
 
 s32 MultiPairScene::DrawObject() {
     mPlayerCycle.DrawCurrentPlayer();
-    mUnk_c0.ResetView();
+    mCamera.ResetView();
     mEntriesAndCounters.DrawEntriesAndCounters();
     mPenMarkers.DrawMarkers();
     DrawCards();

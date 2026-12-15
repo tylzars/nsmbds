@@ -140,7 +140,7 @@ public:
     virtual s32 GetScreenMode();
     virtual void SetupBanksAndLoadObjFiles();
 
-    /* c0 */ Camera mUnk_c0;
+    /* c0 */ Camera mCamera;
     /* 188 */ EmitterManagerHolder mEmitterManagers;
 };
 

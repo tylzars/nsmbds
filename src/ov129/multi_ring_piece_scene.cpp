@@ -128,7 +128,7 @@ s32 MultiRingPieceScene::TryInitOnCreate() {
     gMainDispcntFlags |= 1;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     mPartDropper.InitModelAndFallingParts();
-    mUnk_c0.ResetFallingPartsView();
+    mCamera.ResetFallingPartsView();
     gThirdKindX = 128;
     gThirdKindY = 160;
     return TRUE;
@@ -248,7 +248,7 @@ s32 MultiRingPieceScene::DrawObject() {
             }
         }
     }
-    mUnk_c0.ResetFallingPartsView();
+    mCamera.ResetFallingPartsView();
     mPartDropper.DrawModelAndFallingParts();
     return 1;
 }

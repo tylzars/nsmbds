@@ -60,7 +60,7 @@ LiveScene::LiveScene() {
     mUnk_b8 = 0;
     gLiveScene = this;
     mRoundIndex = 0;
-    mUnk_7c = 0;
+    mEntryAlternateTimer = 0;
 }
 
 LiveScene::~LiveScene() {
@@ -158,9 +158,9 @@ BOOL LiveScene::TryPassExecuteGate() {
             return FALSE;
         }
     }
-    mUnk_7c++;
-    if (mUnk_7c >= 40) {
-        mUnk_7c = 0;
+    mEntryAlternateTimer++;
+    if (mEntryAlternateTimer >= 40) {
+        mEntryAlternateTimer = 0;
     }
     for (i = 0; i < 4; i++) {
         if (gParticipantFlags[i] & 2) {
@@ -250,7 +250,7 @@ void DrawCenteredTimerAndEntry(s32 value) {
 
 void LiveScene::DrawAlternatingEntry(s32 drawX, s32 drawY) {
     s32 entryIndex;
-    if (mUnk_7c < 20) {
+    if (mEntryAlternateTimer < 20) {
         entryIndex = 20;
     } else {
         entryIndex = 21;

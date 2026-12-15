@@ -224,7 +224,7 @@ public:
     /* 5c2c */ PlaneVector mTouchPos;
     /* 5c38 */ Rotation mRotation;
     /* 5c44 */ Rotation mPrevRotation;
-    /* 5c50 */ Vector mUnk_5c50;
+    /* 5c50 */ Vector mUnitVectorY;
     /* 5c60 */ Quaternion mOrientation;
     /* 5c70 */ s32 mRadius;
     /* 5c74 */ ModelFile mSnowmanHeadModelFile;

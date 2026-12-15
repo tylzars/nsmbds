@@ -216,7 +216,7 @@ s32 MultiDraggableCardScene::TryInitOnCreate() {
         recordPtr++;
     } while (endMarker != 0xffff);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    mUnk_c0.ResetView();
+    mCamera.ResetView();
     if (mDealer.LoadModelsAndStart() == 0) {
         return 0;
     }
@@ -322,7 +322,7 @@ void MultiDraggableCardScene::AdvanceCards() {
 }
 
 s32 MultiDraggableCardScene::DrawObject() {
-    mUnk_c0.ResetView();
+    mCamera.ResetView();
     mDealer.DrawModelsWithLights();
     mRankRows.DrawRows();
     DrawPlayableCardHints();

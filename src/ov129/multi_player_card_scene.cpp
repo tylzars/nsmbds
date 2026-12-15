@@ -96,7 +96,7 @@ s32 MultiPlayerCardScene::TryInitOnCreate() {
     FreeBlockIfNotNull(objCharFile);
     FreeBlockIfNotNull(objPaletteFile);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    mUnk_c0.ResetView();
+    mCamera.ResetView();
     if (mDealer.LoadModelsAndStart() == 0) {
         return FALSE;
     }
@@ -666,7 +666,7 @@ s32 MultiPlayerCardScene::DrawObject() {
     if (mIsRoundNumberShown != 0) {
         DrawNumberPlusOneAndEntry(mShownRoundIndex, 237, 39, -1, -1);
     }
-    mUnk_c0.ResetView();
+    mCamera.ResetView();
     if ((gMainDispcntFlags & 4) != 0) {
         DrawNumberByDivision(192, 184, gHighestTally, 1, -1, NUMBER_ALIGNMENT_FIRST_DIGIT_AT_X, 0);
         DrawMultiEntryList2(176, 184, 1, -1);

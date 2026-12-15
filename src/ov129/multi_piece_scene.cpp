@@ -134,7 +134,7 @@ s32 MultiPieceScene::TryInitOnCreate() {
     gSubDispcntFlags = 24;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
     reg_G2S_DB_BG1CNT &= ~3;
-    mUnk_c0.ResetView();
+    mCamera.ResetView();
     if (!mDealer.LoadModelsAndStart()) {
         return 0;
     }
@@ -405,7 +405,7 @@ s32 MultiPieceScene::AdvanceOnExecute() {
 }
 
 s32 MultiPieceScene::DrawObject() {
-    mUnk_c0.ResetView();
+    mCamera.ResetView();
     if (IsValueBetweenInclusive(mCountdownSecondsRemaining, 1, 3) != 0) {
         DrawFourDigitNumberWithMatrix(128, 96, mCountdownSecondsRemaining, 1, -1, 2048, 0, 60);
     }

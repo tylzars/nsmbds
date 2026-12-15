@@ -45,7 +45,7 @@ static inline void FillHalfwords(void *destination, u16 fillValue, u32 size) {
 
 Scene::Scene() {
     gActiveScene = this;
-    mUnk_7c = 0;
+    mEntryAlternateTimer = 0;
     KindTableRecord *kindRecord = gKindRecordsByNumber[mKindNumber];
     mMusicId = kindRecord->mMusicId;
     mMusicKind = kindRecord->mMusicKind;

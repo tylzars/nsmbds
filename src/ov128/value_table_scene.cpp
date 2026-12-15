@@ -525,9 +525,9 @@ BOOL ValueTableScene::TryPassExecuteGate() {
         }
     }
     ApproachTargetValue(&mShownAmount, mTargetAmount, gIrqsPerFrame);
-    mUnk_7c++;
-    if (mUnk_7c >= 40) {
-        mUnk_7c = 0;
+    mEntryAlternateTimer++;
+    if (mEntryAlternateTimer >= 40) {
+        mEntryAlternateTimer = 0;
     }
     return TRUE;
 }
@@ -979,7 +979,7 @@ void DrawCenteredNumberAndEntry(s32 value) {
 
 void ValueTableScene::DrawAlternatingEntry(s32 drawX, s32 drawY) {
     s32 i;
-    if (mUnk_7c < 20) {
+    if (mEntryAlternateTimer < 20) {
         i = 14;
     } else {
         i = 15;

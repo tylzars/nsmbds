@@ -935,12 +935,12 @@ void BallScene::ResetGame() {
     mPrevRotation.mAngleY = 0;
     mPrevRotation.mAngleZ = 0;
     static Vector unitVectorY(0, 0x1000, 0);
-    mUnk_5c50.x = unitVectorY.x;
-    mUnk_5c50.y = unitVectorY.y;
-    mUnk_5c50.z = unitVectorY.z;
-    { Vector unitVector = mUnk_5c50.Normalize(); }
+    mUnitVectorY.x = unitVectorY.x;
+    mUnitVectorY.y = unitVectorY.y;
+    mUnitVectorY.z = unitVectorY.z;
+    { Vector unitVector = mUnitVectorY.Normalize(); }
     mOrientation = gInitialQuaternion;
-    WriteQuaternionBetweenVectors(&mOrientation, &unitVectorY, &mUnk_5c50);
+    WriteQuaternionBetweenVectors(&mOrientation, &unitVectorY, &mUnitVectorY);
     mOrientation.Normalize();
     RefreshCameraAndModelMatrix();
     for (s32 i = 0; i < 32; i++) {

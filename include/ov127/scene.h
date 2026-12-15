@@ -88,7 +88,7 @@ public:
     /* 70 */ s32 mDrawingBgIndex;
     /* 74 */ s32 mMusicId;
     /* 78 */ s32 mMusicKind;
-    /* 7c */ s32 mUnk_7c;
+    /* 7c */ s32 mEntryAlternateTimer;
 };
 
 extern Scene *gActiveScene;

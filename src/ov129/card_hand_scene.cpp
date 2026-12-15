@@ -142,7 +142,7 @@ s32 CardHandScene::TryInitOnCreate() {
     FreeBlockIfNotNull(subObjChars);
     FreeBlockIfNotNull(subObjPalette);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    mUnk_c0.ResetView();
+    mCamera.ResetView();
     if (mDealer.LoadModelsAndStart() == 0) {
         return 0;
     }
@@ -346,7 +346,7 @@ void CardHandScene::AdvanceTransferImage() {
 }
 
 s32 CardHandScene::DrawObject() {
-    mUnk_c0.ResetView();
+    mCamera.ResetView();
     mDealer.DrawModelsWithLights();
     DrawTransferImage();
     mPlayerCycle.DrawCurrentPlayer();
