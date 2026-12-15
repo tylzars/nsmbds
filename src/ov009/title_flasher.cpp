@@ -96,7 +96,7 @@ s32 TitleFlasher::AdvanceOnExecute() {
 }
 
 void TitleFlasher::AdvanceUntilApproach() {
-    if (mCreator->mState != TITLE_SEQUENCE_STATE_LEAVE_HALT_AFTER_FRAMES) {
+    if (mCreator->mState != TITLE_SEQUENCE_LEAVE_HALT_AFTER_FRAMES) {
         return;
     }
     mState = TITLE_FLASHER_STATE_APPROACH;
@@ -111,7 +111,7 @@ void TitleFlasher::AdvanceApproach() {
     ApproachTargetValue2(&mPos.y, -0x28000, 0xf6);
     AdvanceSway(0x222, 2);
     ApproachTargetValueHalfword(&mEmitterParameter, 0x2000, 0x31);
-    if (mCreator->mState == TITLE_SEQUENCE_STATE_KOOPAJR_AFTER_FRAMES) {
+    if (mCreator->mState == TITLE_SEQUENCE_KOOPAJR_AFTER_FRAMES) {
         mState = TITLE_FLASHER_STATE_FLASHES;
         mFlashStep = TITLE_FLASHER_FLASH_STEP_LIT_BIT;
         mStateFrames = 0;
@@ -150,7 +150,7 @@ void TitleFlasher::AdvanceFlashes() {
             StartSoundId(SE_AMB_OPDM_THUNDER, &mPos);
         }
     }
-    if (mCreator->mState != TITLE_SEQUENCE_STATE_KOOPAJR_STATE) {
+    if (mCreator->mState != TITLE_SEQUENCE_KOOPAJR_FIRST_ANIMATION) {
         mStateFrames++;
         return;
     }
@@ -170,7 +170,7 @@ void TitleFlasher::AdvanceDeparture() {
     }
     mPos.x += mStateFrames * MUL_FIXED12_ROUNDED(FX_SinIdx((u16) mSwayAngle), 0x7b);
     mPos.y += 0x400;
-    if (mCreator->mState != TITLE_SEQUENCE_STATE_WINDOW_DISABLED) {
+    if (mCreator->mState != TITLE_SEQUENCE_WINDOW_DISABLED) {
         mStateFrames++;
         return;
     }

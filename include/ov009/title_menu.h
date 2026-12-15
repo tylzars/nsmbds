@@ -66,11 +66,12 @@ typedef void (TitleMenu::*TitleMenuFn)();
 
 #define TITLE_MENU_ENTRY_INDEX_SECOND_BUTTON 8
 
-#define TITLE_MENU_SINGLE_SLOT_ENTRY_INDEX_BACK_BUTTON 3
+// Values of TitleMenu::mSingleSlotEntryIndex.
+#define TITLE_MENU_SINGLE_SLOT_BACK_BUTTON 3
 
-#define TITLE_MENU_SINGLE_SLOT_ENTRY_INDEX_FIRST_BUTTON 4
+#define TITLE_MENU_SINGLE_SLOT_FIRST_BUTTON 4
 
-#define TITLE_MENU_SINGLE_SLOT_ENTRY_INDEX_SECOND_BUTTON 5
+#define TITLE_MENU_SINGLE_SLOT_SECOND_BUTTON 5
 
 class TitleMenu : public ScreenTransitionProcess {
 public:

@@ -95,7 +95,7 @@ s32 TitleKoopajr::AdvanceOnExecute() {
 }
 
 void TitleKoopajr::AdvanceHoldThenStartFirstAnimation() {
-    if (mCreator->mState != TITLE_SEQUENCE_STATE_KOOPAJR_STATE) {
+    if (mCreator->mState != TITLE_SEQUENCE_KOOPAJR_FIRST_ANIMATION) {
         return;
     }
     mPos.x = 0x40000;
@@ -119,7 +119,7 @@ void TitleKoopajr::AdvanceFirstAnimation() {
     StartSHanaAnimationForObject(mCreator->mFirstHana, this, 2);
     mKoopajrDemoNsbmdAndKoopajrTtlNsbca.StartAnimation(1, 0x40000000, 0x1000, 0);
     SetState(TITLE_KOOPAJR_STATE_SECOND_ANIMATION);
-    mCreator->SetState(TITLE_SEQUENCE_STATE_KOOPAJR_SECOND_ANIMATION);
+    mCreator->SetState(TITLE_SEQUENCE_KOOPAJR_CATCH);
     mFrameTableIndex = 0;
 }
 
@@ -150,7 +150,7 @@ void TitleKoopajr::StopAtLeftLimit() {
 }
 
 void TitleKoopajr::AdvanceHoldThenMoveRight() {
-    if (mCreator->mState != TITLE_SEQUENCE_STATE_WINDOW_DISABLED) {
+    if (mCreator->mState != TITLE_SEQUENCE_WINDOW_DISABLED) {
         return;
     }
     mMoveSpeed = 0x2600;
@@ -182,7 +182,7 @@ ProcessKindRecord gTitleKoopajrRecord = {{CreateTitleKoopajr, PROCESS_KIND_TITLE
                                          LoadTitleKoopajrFiles};
 
 void TitleKoopajr::AdvanceHoldThenStartOrbit() {
-    if (mCreator->mState != TITLE_SEQUENCE_STATE_BACKGROUND_TWO_IN_FRONT) {
+    if (mCreator->mState != TITLE_SEQUENCE_BACKGROUND_TWO_IN_FRONT) {
         return;
     }
     mAngle = 0x7400;

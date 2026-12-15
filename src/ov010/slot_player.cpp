@@ -1894,7 +1894,7 @@ BOOL SlotPlayer::AdvanceEnterPipeDownAlongPath(s32 kind) {
         StartSoundStacked(0x16a, &mPos);
         BlockActions();
         RequestPauseOtherSlotObjects();
-        gCourseSceneFlags |= COURSE_SCENE_FLAG_EXECUTE_UNBLOCK_PENDING;
+        gCourseSceneFlags |= COURSE_SCENE_FLAG_UNBLOCK_PENDING;
         switch (kind) {
             case 1:
                 mTargetHeightOffset = -0x12000;
@@ -3382,7 +3382,7 @@ BOOL SlotPlayer::AdvanceBlockedThenStoreShapeIndex(s32 funcArgument) {
                     gScreenTransitionHolder.mScreenTransition.mShapeIndex[slot] =
                         GetShapeIndexForCharacter(GetSlotCharacter(slot));
                     *flagsPtr |=
-                        SCREEN_TRANSITION_FLAG_FADE_IN_BUSY | SCREEN_TRANSITION_FLAG_FADE_IN_REQUESTED;
+                        SCREEN_TRANSITION_FLAG_FADE_IN_BUSY | SCREEN_TRANSITION_FLAG_FADE_IN_REQUEST;
                 }
             }
             break;
@@ -4775,10 +4775,10 @@ const PowerBoundsSet gPowerBoundsSetRow0 = {{
 }};
 void SlotPlayer::StartAnimationByEntranceType(s32 entranceType) {
     switch (entranceType) {
-        case COURSE_ENTRY_ENTRANCE_TYPE_EXIT_PIPE_LEFT:
-        case COURSE_ENTRY_ENTRANCE_TYPE_EXIT_PIPE_RIGHT:
-        case COURSE_ENTRY_ENTRANCE_TYPE_EXIT_PIPE_LEFT_SHORT:
-        case COURSE_ENTRY_ENTRANCE_TYPE_EXIT_PIPE_RIGHT_SHORT: {
+        case COURSE_ENTRY_TYPE_EXIT_PIPE_LEFT:
+        case COURSE_ENTRY_TYPE_EXIT_PIPE_RIGHT:
+        case COURSE_ENTRY_TYPE_EXIT_PIPE_LEFT_SHORT:
+        case COURSE_ENTRY_TYPE_EXIT_PIPE_RIGHT_SHORT: {
             BOOL hasBlueShell = mPower == SLOT_PLAYER_STATE_POWER_BLUE_SHELL;
             if (hasBlueShell) {
                 StartAnm(PLAYER_ANIMATION_SHELL_IN, 0, 0, 0x1000, 0);
@@ -4789,8 +4789,8 @@ void SlotPlayer::StartAnimationByEntranceType(s32 entranceType) {
             break;
         }
         case 2:
-        case COURSE_ENTRY_ENTRANCE_TYPE_EXIT_WITHOUT_DOOR:
-        case COURSE_ENTRY_ENTRANCE_TYPE_EXIT_SECOND_DOOR:
+        case COURSE_ENTRY_TYPE_EXIT_WITHOUT_DOOR:
+        case COURSE_ENTRY_TYPE_EXIT_SECOND_DOOR:
             StartAnm(PLAYER_ANIMATION_DOOR_WALK, 0, 0, 0x1000, 0);
             mDiffuseColor.mChannels[0] = 0;
             mDiffuseColor.mChannels[1] = 0;
@@ -4956,7 +4956,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
             }
             gSlotFlags[slot] &= ~6;
             gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot] |=
-                SCREEN_TRANSITION_FLAG_FADE_OUT_BUSY | SCREEN_TRANSITION_FLAG_FADE_OUT_REQUESTED;
+                SCREEN_TRANSITION_FLAG_FADE_OUT_BUSY | SCREEN_TRANSITION_FLAG_FADE_OUT_REQUEST;
             gFadeOutRequestedSlotBits |= (u8) (1 << slot);
             {
                 slotValue = GetSlotSeqId(slot);
@@ -5007,8 +5007,8 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                         mPos.x = position.x;
                         mPos.y = position.y;
                         entranceType = gSlotEntries[slot]->mEntranceType;
-                        if (entranceType != 2 && entranceType != COURSE_ENTRY_ENTRANCE_TYPE_EXIT_WITHOUT_DOOR &&
-                            entranceType != COURSE_ENTRY_ENTRANCE_TYPE_EXIT_SECOND_DOOR) {
+                        if (entranceType != 2 && entranceType != COURSE_ENTRY_TYPE_EXIT_WITHOUT_DOOR &&
+                            entranceType != COURSE_ENTRY_TYPE_EXIT_SECOND_DOOR) {
                             mUnk_77c &= ~PLAYER_FLAG_HIDDEN;
                             mIsVisible = 1;
                         }
@@ -5063,7 +5063,7 @@ BOOL SlotPlayer::AdvancePlaceAtEntrance(s32 flag) {
                         *flagsPtr &= ~1;
                     }
                     gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot] |=
-                        SCREEN_TRANSITION_FLAG_FADE_IN_BUSY | SCREEN_TRANSITION_FLAG_FADE_IN_REQUESTED;
+                        SCREEN_TRANSITION_FLAG_FADE_IN_BUSY | SCREEN_TRANSITION_FLAG_FADE_IN_REQUEST;
                     slotBit = 1 << slot;
                     *flagsPtr &= ~8;
                     gFadeOutRequestedSlotBits &= ~slotBit;
@@ -5146,7 +5146,7 @@ BOOL SlotPlayer::AdvanceEntranceSetupAndStart(s32 funcArgument) {
             gScreenTransitionHolder.mScreenTransition.mScreenFlags[slot] &= ~SCREEN_TRANSITION_FLAG_MAIN_SCREEN;
             gScreenTransitionHolder.mScreenTransition.mScreenFlags[slot] |= SCREEN_TRANSITION_FLAG_SUB_SCREEN;
             gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot] |=
-                SCREEN_TRANSITION_FLAG_FADE_OUT_BUSY | SCREEN_TRANSITION_FLAG_FADE_OUT_REQUESTED;
+                SCREEN_TRANSITION_FLAG_FADE_OUT_BUSY | SCREEN_TRANSITION_FLAG_FADE_OUT_REQUEST;
         } else {
             switch (mActionFuncStep) {
                 case SLOT_PLAYER_ENTRANCE_SETUP_FADE_OUT:
@@ -5164,7 +5164,7 @@ BOOL SlotPlayer::AdvanceEntranceSetupAndStart(s32 funcArgument) {
                         (gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & 0x2000) != 0) {
                         mActionFuncStep++;
                         gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot] |=
-                            SCREEN_TRANSITION_FLAG_FADE_IN_BUSY | SCREEN_TRANSITION_FLAG_FADE_IN_REQUESTED;
+                            SCREEN_TRANSITION_FLAG_FADE_IN_BUSY | SCREEN_TRANSITION_FLAG_FADE_IN_REQUEST;
                     }
                     break;
                 case SLOT_PLAYER_ENTRANCE_SETUP_START_ACTION:
@@ -9703,7 +9703,7 @@ BOOL SlotPlayer::AdvanceCarryThrow(s32 unusedArgument) {
                 if (IsObjectNotNullForCarryThrow(linkedObject)) {
                     if (IsReactiveGroupForCarryThrow(linkedObject)) {
                         ReactiveObject *thrownObject = (ReactiveObject *) linkedObject;
-                        thrownObject->mThrowRequestBits |= 1 | REACTIVE_OBJECT_THROW_REQUEST_SLIDE_AFTER;
+                        thrownObject->mThrowRequestBits |= 1 | REACTIVE_THROW_REQUEST_SLIDE_AFTER;
                         thrownObject->mUnk_32c = 0x3900;
                         thrownObject->mThrowVelocityY = 0;
                         thrownObject->mThrowFacing = mUnk_b52;

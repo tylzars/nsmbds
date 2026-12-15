@@ -788,7 +788,7 @@ void ResolveExplosionContact(Collider *ownCollider, Collider *otherCollider) {
         }
         other->mContactSide = side ^ 1;
         other->SetOwnerSlot(bomb->mLastPlayerSlot);
-        other->mPendingReactions = other->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+        other->mPendingReactions = other->mPendingReactions | PENDING_REACTION_ENEMY_CONTACT;
         ownCollider->mDisabledBits = ownCollider->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
         if (other->mScoreKind == REACTIVE_OBJECT_SCORE_KIND_NO_SCORE) {
             return;
@@ -861,7 +861,7 @@ void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
         }
         reactiveObject->mContactSide = side ^ 1;
         reactiveObject->SetOwnerSlot(bomb->mLastPlayerSlot);
-        reactiveObject->mPendingReactions = reactiveObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+        reactiveObject->mPendingReactions = reactiveObject->mPendingReactions | PENDING_REACTION_ENEMY_CONTACT;
         if (reactiveObject->mScoreKind != REACTIVE_OBJECT_SCORE_KIND_NO_SCORE) {
             if (reactiveObject->mScoreKind == 0) {
                 reactiveObject->AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, bomb->mLastPlayerSlot);
@@ -940,11 +940,11 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
         u16 colliderBits = ownCollider->mContactSecondCategoryBits & COLLIDER_NONZERO_SECOND_CATEGORY_BITS;
         if (colliderBits != 0) {
             bomb->mContactSide = side;
-            bomb->mPendingReactions = bomb->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+            bomb->mPendingReactions = bomb->mPendingReactions | PENDING_REACTION_ENEMY_CONTACT;
         }
         reactiveObject->mContactSide = side ^ 1;
         reactiveObject->SetOwnerSlot(bomb->mOwnerSlot);
-        reactiveObject->mPendingReactions = reactiveObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+        reactiveObject->mPendingReactions = reactiveObject->mPendingReactions | PENDING_REACTION_ENEMY_CONTACT;
         ownCollider->mDisabledBits = ownCollider->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
         if (reactiveObject->mScoreKind == REACTIVE_OBJECT_SCORE_KIND_NO_SCORE) {
             return;

@@ -138,7 +138,7 @@ void Met::StartSlideFromStriker(SlotPlayer *striker) {
     mTargetVelocity.x = 0;
     mTargetVelocity.y = -0x4800;
     mTargetVelocity.z = 0;
-    mBehaviorState = REACTIVE_OBJECT_STATE_SLIDE;
+    mBehaviorState = BEHAVIOR_STATE_SLIDE;
 }
 
 BOOL Met::AdvanceSlideState() {

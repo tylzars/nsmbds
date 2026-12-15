@@ -69,7 +69,7 @@ void Bakudan::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveO
         return;
     }
     reactiveObject->TryTakeDamage(this, 0, 0x4000, 0);
-    mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
+    mPendingReactions = mPendingReactions | PENDING_REACTION_STOMP;
 }
 
 const TileBoundsRecord gBakudanBoundsRecord = {0x86002001, -0x8000, 0x7000, {0}};
@@ -99,7 +99,7 @@ BOOL Bakudan::AdvanceDefeatedFlightState() {
     AdvanceVelocityY();
     AdvancePosByVelocity();
     AdvanceVisualsAfterMove();
-    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_BOUNDS_END) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_FLAG_NO_BOUNDS_END) << 15) >> 16);
     return TRUE;
 }
 

@@ -128,7 +128,7 @@ void CourseScene::DrawCounters() {
     }
     s32 entryIndex;
     OamSourceEntry *entries;
-    if (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) {
+    if (gSaveCache.mProgressFlags & PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) {
         entryIndex = 6;
         entries = gCourseValueSkipCountEntries;
     } else if (mDisplayedValue < 100) {
@@ -173,7 +173,7 @@ void CourseScene::RefreshCounterDigits() {
     if (gNodeKind != 23) {
         return;
     }
-    if (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) {
+    if (gSaveCache.mProgressFlags & PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) {
         return;
     }
     s32 targetValue = ComputeTotalsDifference();
@@ -737,7 +737,7 @@ void CourseScene::AdvancePauseMenuState() {
                                 gSubScreenStateBySlot[0] = 1;
                                 StartScrollGrow();
                             } else if (gMenuCursorRow == 3) {
-                                gMenuPage = COURSE_MENU_PAGE_FADE_OUT_AND_SUB_SCREEN_CHOICE;
+                                gMenuPage = COURSE_MENU_PAGE_FADE_OUT_SUB_SCREEN;
                                 gMenuChoiceIndex = 1;
                             }
                         }
@@ -747,7 +747,7 @@ void CourseScene::AdvancePauseMenuState() {
                     break;
                 }
                 case 1:
-                case COURSE_MENU_PAGE_FADE_OUT_AND_SUB_SCREEN_CHOICE: {
+                case COURSE_MENU_PAGE_FADE_OUT_SUB_SCREEN: {
                     u16 repeatBits = gRepeatBits[0];
                     if (((repeatBits & 0x10) && gMenuChoiceIndex == 0) ||
                         ((repeatBits & 0x20) && gMenuChoiceIndex == 1)) {
@@ -762,7 +762,7 @@ void CourseScene::AdvancePauseMenuState() {
                                 RequestFadeOutByFlags(4);
                                 mMenuInputEnabled = 0;
                                 return;
-                            } else if (gMenuPage == COURSE_MENU_PAGE_FADE_OUT_AND_SUB_SCREEN_CHOICE) {
+                            } else if (gMenuPage == COURSE_MENU_PAGE_FADE_OUT_SUB_SCREEN) {
                                 RequestFadeOutAndEnableSubScreen(4, 0);
                                 mMenuInputEnabled = 0;
                                 return;
@@ -1061,11 +1061,11 @@ void CreateLinesCanvasForMenuPage(void) {
 
 void DrawChoicePanelByKind(void *courseScene, s32 panelKind, s32 cursorRow) {
     switch (panelKind) {
-        case COURSE_CHOICE_PANEL_KIND_SELECTED_EDGES:
-        case COURSE_CHOICE_PANEL_KIND_SELECTED_EDGES_SECOND:
+        case COURSE_PANEL_KIND_SELECTED_EDGES:
+        case COURSE_PANEL_KIND_SELECTED_EDGES_SECOND:
             gChoicePanel.DrawSelectedEdges(cursorRow, 0, 0);
             break;
-        case COURSE_CHOICE_PANEL_KIND_SHIFTED_OAM:
+        case COURSE_PANEL_KIND_SHIFTED_OAM:
             AddShiftedOamEntry(0, 0);
             break;
     }
@@ -1096,8 +1096,8 @@ void UnblockExecuteAndSetUnblockedFlag(void) {
     }
     u32 flagBits = gCourseSceneFlags;
 
-    if (flagBits & COURSE_SCENE_FLAG_EXECUTE_UNBLOCK_PENDING) {
-        gCourseSceneFlags = flagBits & ~COURSE_SCENE_FLAG_EXECUTE_UNBLOCK_PENDING;
+    if (flagBits & COURSE_SCENE_FLAG_UNBLOCK_PENDING) {
+        gCourseSceneFlags = flagBits & ~COURSE_SCENE_FLAG_UNBLOCK_PENDING;
         gExecuteBlockedMask = 0;
     }
     gCourseSceneFlags |= COURSE_SCENE_FLAG_EXECUTE_UNBLOCKED;

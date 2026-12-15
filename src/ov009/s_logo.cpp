@@ -44,7 +44,7 @@ void ResetTitleSLogo(SLogo *logo) {
     logo->mScale.x = 0x800;
     logo->mScale.y = 0x800;
     logo->mScale.z = 0x800;
-    logo->SetState(S_LOGO_STATE_START_BLEND_ON_CREATOR_STATE);
+    logo->SetState(S_LOGO_STATE_START_BLEND_ON_CREATOR);
 }
 
 BOOL SLogo::TryCreateModelsOrLocateTexture() {
@@ -62,7 +62,7 @@ s32 SLogo::DrawObject() {
     if (mCreator->mChildrenHidden != 0) {
         return TRUE;
     }
-    if (mStateNumber != S_LOGO_STATE_FADE_IN_THEN_SET_CREATOR_STATE) {
+    if (mStateNumber != S_LOGO_STATE_FADE_IN_THEN_SET_CREATOR) {
         return TRUE;
     }
     WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
@@ -80,13 +80,13 @@ s32 SLogo::AdvanceOnExecute() {
 }
 
 void SLogo::StartBlendAlphaOnCreatorState() {
-    if (mCreator->mState != TITLE_SEQUENCE_STATE_WAIT_AFTER_LOGO_FIRST_SLIDE) {
+    if (mCreator->mState != TITLE_SEQUENCE_AFTER_LOGO_FIRST_SLIDE) {
         return;
     }
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 0xe, 0, 0x1f);
     mFadeAlpha = 0;
     NNS_G3dMdlSetMdlAlphaAll(mSLogoNsbmd.mModelResource, 0);
-    SetState(S_LOGO_STATE_FADE_IN_THEN_SET_CREATOR_STATE);
+    SetState(S_LOGO_STATE_FADE_IN_THEN_SET_CREATOR);
 }
 
 void SLogo::AdvanceFadeInThenSetCreatorState() {
@@ -94,9 +94,9 @@ void SLogo::AdvanceFadeInThenSetCreatorState() {
     if (mFadeAlpha >= 0x2000) {
         mFadeAlpha = 0x1fff;
         if (mCreator->mAlternateSequence == 0) {
-            mCreator->SetState(TITLE_SEQUENCE_STATE_BACKGROUND_TWO_AFTER_FRAMES);
+            mCreator->SetState(TITLE_SEQUENCE_PUT_BACKGROUND_TWO);
         } else {
-            mCreator->SetState(TITLE_SEQUENCE_STATE_LUIGI_RIGHT_AFTER_FRAMES);
+            mCreator->SetState(TITLE_SEQUENCE_START_LUIGI_RIGHT);
         }
         mCreator->mLogo.mExtraLayersShown = 1;
         SetState(2);

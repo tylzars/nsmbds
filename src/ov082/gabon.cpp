@@ -274,7 +274,7 @@ void Gabon::ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject
         case 1:
             mOwnerSlot = otherObject->mOwnerSlot;
             mContactSide = contactSide;
-            mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
+            mPendingReactions = mPendingReactions | PENDING_REACTION_STOMP;
             return;
         case 0:
             if (GetBlueShellSlideKind(otherObject) == 1) {

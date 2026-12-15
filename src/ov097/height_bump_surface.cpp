@@ -177,7 +177,7 @@ void HeightBumpSurface::UpdateContactsAndStartBump() {
                             ReactiveObject *hazardObject = (ReactiveObject *) chain0Owner;
                             s32 hazardDeltaX = hazardObject->mPos.x - bumpWorldX;
                             if (hazardDeltaX >= -0x10000 && hazardDeltaX < 0x10000 &&
-                                hazardObject->mBehaviorState != REACTIVE_OBJECT_STATE_BEING_CARRIED &&
+                                hazardObject->mBehaviorState != BEHAVIOR_STATE_BEING_CARRIED &&
                                 hazardObject->mKindNumber != PROCESS_KIND_COIN && hazardObject->mHazardTimer == 0) {
                                 if ((hazardObject->mFlags & 1) != 0) {
                                     hazardObject->mFlags = hazardObject->mFlags & ~1;
@@ -185,7 +185,7 @@ void HeightBumpSurface::UpdateContactsAndStartBump() {
                                 hazardObject->mHazardTimer = 8;
                                 hazardObject->SetOwnerSlot(bump->mOwnerSlot);
                                 hazardObject->mPendingReactions =
-                                    hazardObject->mPendingReactions | REACTIVE_OBJECT_REACTION_HAZARD;
+                                    hazardObject->mPendingReactions | PENDING_REACTION_HAZARD;
                                 hazardObject->mHazardSide = (hazardDeltaX & 0x80000000) >> 31;
                                 break;
                             }

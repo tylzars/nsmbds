@@ -142,11 +142,11 @@ BOOL ScreenTransitionProcess::TryPassExecuteGate() {
         return FALSE;
     }
     for (i = 0; i < 2; i++) {
-        if (gScreenTransitionHolder.mScreenTransition.mLevelFlags[i] & SCREEN_TRANSITION_FLAG_FADE_IN_REQUESTED) {
+        if (gScreenTransitionHolder.mScreenTransition.mLevelFlags[i] & SCREEN_TRANSITION_FLAG_FADE_IN_REQUEST) {
             gScreenTransitionHolder.mScreenTransition.StartFadeIn(32, i);
         }
         if (gScreenTransitionHolder.mScreenTransition.mLevelFlags[i] &
-            SCREEN_TRANSITION_FLAG_FADE_OUT_REQUESTED) {
+            SCREEN_TRANSITION_FLAG_FADE_OUT_REQUEST) {
             gScreenTransitionHolder.mScreenTransition.StartFadeOut(32, i);
         }
     }

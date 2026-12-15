@@ -222,7 +222,7 @@ void RoundBanner::AdvanceStart() {
             gExecuteBlockedMask = 0;
         } else {
             gExecuteBlockedMask &= ~2;
-            gCourseSceneFlags |= COURSE_SCENE_FLAG_EXECUTE_UNBLOCK_PENDING;
+            gCourseSceneFlags |= COURSE_SCENE_FLAG_UNBLOCK_PENDING;
         }
         gTimeRemainingGateFlags &= ~1;
         mStep = ROUND_BANNER_START_STEP_SCROLL_THEN_END;

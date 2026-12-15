@@ -36,14 +36,14 @@ void AdvanceParentSessionByStep(void) {
                 gStatusBits = 0x1000;
             }
             break;
-        case CONNECTION_PARENT_SESSION_STEP_RESET_WHEN_DONE:
+        case PARENT_SESSION_RESET_WHEN_DONE:
             if (AdvanceMultiBootParentSession(6) == 0) {
                 ResetConnectionStateAndParentId();
             }
             break;
     }
     if (gConnectionState == CONNECTION_STATE_PARENT_SESSION_STEP &&
-        (gConnectionStep == 1 || gConnectionStep == CONNECTION_PARENT_SESSION_STEP_RESET_WHEN_DONE)) {
+        (gConnectionStep == 1 || gConnectionStep == PARENT_SESSION_RESET_WHEN_DONE)) {
         if (--gConnectionTimeoutCounter == 0) {
             gStatusBits = 0x1000;
         }
@@ -67,7 +67,7 @@ void AdvanceParticipantConnection(void) {
     s32 participantBitCount;
     s32 participantIndex;
 
-    if ((ExchangeAndReadParticipantRecords(SHARED_RECORD_PAYLOAD_CODE_PARTICIPANT_INFO) & 0x10) == 0) {
+    if ((ExchangeAndReadParticipantRecords(RECORD_PAYLOAD_PARTICIPANT_INFO) & 0x10) == 0) {
         UpdateParticipantFlagsAndCount();
         if (gIsMultiBootOrFakeScan != 0 && gPresentParticipantCount >= gParticipantCountThreshold) {
             ClearEntryResetStagesStartState5();

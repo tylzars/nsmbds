@@ -1296,19 +1296,19 @@ void WorldMapScene::RecordTouchedEntry() {
 
 void WorldMapScene::AdvanceBySelectionScreenState() {
     switch (gSelectionScreenState) {
-        case SELECTION_SCREEN_STATE_SCROLL_GROW:
+        case SELECTION_STATE_SCROLL_GROW:
             AdvanceScrollGrowHideBgsSetOffsets();
             break;
-        case SELECTION_SCREEN_STATE_THIRD_ROW_OFFSET_GROW:
+        case SELECTION_STATE_THIRD_ROW_OFFSET_GROW:
             AdvanceThirdRowOffsetGrow();
             break;
-        case SELECTION_SCREEN_STATE_THIRD_ROW_OFFSET_SHRINK:
+        case SELECTION_STATE_THIRD_ROW_OFFSET_SHRINK:
             AdvanceThirdRowOffsetShrink();
             break;
-        case SELECTION_SCREEN_STATE_TIMER_THEN_ZERO_PROGRESS_OFFSETS:
+        case SELECTION_STATE_TIMER_THEN_ZERO_PROGRESS:
             AdvanceTimerThenZeroProgressOffsets();
             break;
-        case SELECTION_SCREEN_STATE_ROW_OFFSETS_GROW_THEN_WRITE:
+        case SELECTION_STATE_ROW_OFFSETS_GROW_WRITE:
             AdvanceRowOffsetsGrowThenWrite();
             break;
     }
@@ -1319,7 +1319,7 @@ void WorldMapScene::InitSelectionRowsWrapper() {
 }
 
 void WorldMapScene::AdvanceRowOffsetsOrScrollShrink() {
-    if (gSelectionScreenState == SELECTION_SCREEN_STATE_ROW_OFFSETS_TO_ZERO) {
+    if (gSelectionScreenState == SELECTION_STATE_ROW_OFFSETS_TO_ZERO) {
         AdvanceRowOffsetsToZero();
     } else {
         AdvanceScrollShrinkUntilZero();
@@ -1382,7 +1382,7 @@ void WorldMapScene::ClearMatchedCountWrapper() {
 }
 
 BOOL WorldMapScene::AdvanceButtonCombo() {
-    if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHOICE_STARTED) == 0) {
+    if ((gSaveCache.mProgressFlags & PROGRESS_FLAG_CHOICE_STARTED) == 0) {
         return FALSE;
     }
     return gButtonCombo.AdvanceMatch();
@@ -1631,7 +1631,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     u32 progressFlags = gSaveCache.mProgressFlags;
     gCanvasMessageIndex = -1;
     gIsChoicePanelStarted = 0;
-    if ((progressFlags & SLOT_SAVE_PROGRESS_FLAG_CHOICE_STARTED) != 0) {
+    if ((progressFlags & PROGRESS_FLAG_CHOICE_STARTED) != 0) {
         gIsChoicePanelStarted = 1;
     }
     mMaxSelectedIndex = gMaxSelectedIndexByPanel[gIsChoicePanelStarted];
@@ -1709,7 +1709,7 @@ s32 WorldMapScene::DrawObject() {
                 }
                 v1 = 1;
                 break;
-            case WINDOW_DRAW_MODE_SHIFTED_ENTRY_LINES_AND_OPTIONS:
+            case WINDOW_DRAW_MODE_SHIFTED_LINES_OPTIONS:
                 if (gWindowScale == 0x1000) {
                     DrawLinesAndOptionsByMode(3, v1);
                 }
@@ -1753,7 +1753,7 @@ s32 WorldMapScene::DrawObject() {
     if (gDisplayedValueDrawMode != 0) {
         s32 valueEntryIdx;
         OamSourceEntry *valueEntries;
-        if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) != 0) {
+        if ((gSaveCache.mProgressFlags & PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) != 0) {
             valueEntryIdx = 12;
             valueEntries = gWorldMapValueSkipCountEntries;
         } else if (mDisplayedValue < 100) {
@@ -1819,7 +1819,7 @@ s32 WorldMapScene::AdvanceOnExecute() {
     UpdateSlotInputBits();
     mEmitterManagers.AdvanceEmitterManagers();
     (this->*gStateHandlerTable[gState])();
-    if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) == 0) {
+    if ((gSaveCache.mProgressFlags & PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) == 0) {
         s32 targetValue = ComputeTotalsDifference();
         if (mDisplayedValue > targetValue) {
             if (mDecrementTimer == 0) {
@@ -1917,24 +1917,24 @@ void WorldMapScene::AdvanceMenuState() {
         gIsEnterPending = 0;
         mSelectedIndex = 0;
         gMenuSubState = 0;
-        mSaveStep = WORLD_MAP_SCENE_MENU_SAVE_STEP_SELECT_ANSWER;
-        mMenuStep = WORLD_MAP_SCENE_MENU_STEP_GROW_WINDOW;
+        mSaveStep = MENU_SAVE_STEP_SELECT_ANSWER;
+        mMenuStep = MENU_STEP_GROW_WINDOW;
         ClearMatchedCountWrapper();
     }
     switch (mMenuStep) {
-        case WORLD_MAP_SCENE_MENU_STEP_GROW_WINDOW:
+        case MENU_STEP_GROW_WINDOW:
             gWindowScale = gWindowScale + 0x200;
             if (gWindowScale >= 0x1000) {
                 gWindowScale = 0x1000;
-                mMenuStep = WORLD_MAP_SCENE_MENU_STEP_RUN_SUB_STATE;
+                mMenuStep = MENU_STEP_RUN_SUB_STATE;
             }
             break;
-        case WORLD_MAP_SCENE_MENU_STEP_RUN_SUB_STATE:
+        case MENU_STEP_RUN_SUB_STATE:
             if (gMenuSubState == 0) {
                 if (AdvanceButtonCombo() != 0) {
                     if (SetStuckWatchMode(gCurrentNodes[gSaveCache.mCourseIndex].mFlatItemIndex) != 0) {
                         if (gStuckWatchEnabled != 0) {
-                            gWindowDrawMode = WINDOW_DRAW_MODE_SHIFTED_ENTRY_LINES_AND_OPTIONS;
+                            gWindowDrawMode = WINDOW_DRAW_MODE_SHIFTED_LINES_OPTIONS;
                             CreateWorldMapCanvasIfLayoutChanged(0xf, 0, gWorldMapMessageFile);
                             gMenuSubState = MENU_SUB_STATE_UNTIL_CONFIRMED;
                         }
@@ -1942,10 +1942,10 @@ void WorldMapScene::AdvanceMenuState() {
                 }
             }
             break;
-        case WORLD_MAP_SCENE_MENU_STEP_START_CLOSE:
+        case MENU_STEP_START_CLOSE:
             StartSoundId(SE_SYS_PAUSE, 0);
-            mMenuStep = WORLD_MAP_SCENE_MENU_STEP_SHRINK_WINDOW;
-        case WORLD_MAP_SCENE_MENU_STEP_SHRINK_WINDOW:
+            mMenuStep = MENU_STEP_SHRINK_WINDOW;
+        case MENU_STEP_SHRINK_WINDOW:
             gWindowScale = gWindowScale - 0x200;
             if (gWindowScale > 0) {
                 break;
@@ -1987,7 +1987,7 @@ void WorldMapScene::AdvanceMenuState() {
                     if (mSelectedIndex == GetMenuEntryIndex(1)) {
                         gMenuSubState = 1;
                         gSelectedChoiceIndex = 1;
-                        mSaveStep = WORLD_MAP_SCENE_MENU_SAVE_STEP_SELECT_ANSWER;
+                        mSaveStep = MENU_SAVE_STEP_SELECT_ANSWER;
                         mUnk_874 = 1;
                     } else if (mSelectedIndex == GetMenuEntryIndex(2)) {
                         gMenuSubState = MENU_SUB_STATE_SELECTION_SCREEN;
@@ -2005,7 +2005,7 @@ void WorldMapScene::AdvanceMenuState() {
         }
         case 1:
             switch (mSaveStep) {
-                case WORLD_MAP_SCENE_MENU_SAVE_STEP_SELECT_ANSWER: {
+                case MENU_SAVE_STEP_SELECT_ANSWER: {
                     u16 repeatBits = gRepeatBits[0];
                     if (((repeatBits & 0x10) != 0 && gSelectedChoiceIndex == 0) ||
                         ((repeatBits & 0x20) != 0 && gSelectedChoiceIndex == 1)) {
@@ -2021,7 +2021,7 @@ void WorldMapScene::AdvanceMenuState() {
                             gWindowDrawMode = WINDOW_DRAW_MODE_LINES_AND_OPTIONS_ONLY;
                             CreateWorldMapCanvasIfLayoutChanged(0xb, 0, gWorldMapMessageFile);
                             gIsEndFadeBitsActionEnabled = 0;
-                            mSaveStep = WORLD_MAP_SCENE_MENU_SAVE_STEP_UNTIL_WRITE_TIMER;
+                            mSaveStep = MENU_SAVE_STEP_UNTIL_WRITE_TIMER;
                             mSaveWriteTimer = 0x78;
                             gSleepFlags |= 0x10;
                         }
@@ -2031,25 +2031,25 @@ void WorldMapScene::AdvanceMenuState() {
                     }
                     break;
                 }
-                case WORLD_MAP_SCENE_MENU_SAVE_STEP_UNTIL_WRITE_TIMER:
+                case MENU_SAVE_STEP_UNTIL_WRITE_TIMER:
                     mSaveWriteTimer = mSaveWriteTimer - 1;
                     if (mSaveWriteTimer == 0) {
                         if (TryWriteMarkedSlotSaveBlockWrapper(gSaveCache.mSlotIndexBlock.mSlotIndex, &gSaveCache) !=
                             0) {
-                            gWindowDrawMode = WINDOW_DRAW_MODE_SHIFTED_ENTRY_LINES_AND_OPTIONS;
+                            gWindowDrawMode = WINDOW_DRAW_MODE_SHIFTED_LINES_OPTIONS;
                             CreateWorldMapCanvasIfLayoutChanged(0xc, 0, gWorldMapMessageFile);
                             gIsEndFadeBitsActionEnabled = 1;
-                            mSaveStep = WORLD_MAP_SCENE_MENU_SAVE_STEP_UNTIL_CONFIRMED;
+                            mSaveStep = MENU_SAVE_STEP_UNTIL_CONFIRMED;
                         } else {
                             RequestSaveResetSceneAndClearFlag(0xf);
                         }
                         gSleepFlags &= ~0x10;
                     }
                     break;
-                case WORLD_MAP_SCENE_MENU_SAVE_STEP_UNTIL_CONFIRMED:
+                case MENU_SAVE_STEP_UNTIL_CONFIRMED:
                     if ((gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & 1) != 0) {
                         StartSoundId(SE_SYS_DECIDE, 0);
-                        mMenuStep = WORLD_MAP_SCENE_MENU_STEP_SHRINK_WINDOW;
+                        mMenuStep = MENU_STEP_SHRINK_WINDOW;
                     }
                     break;
             }
@@ -2094,7 +2094,7 @@ void WorldMapScene::AdvanceMenuState() {
     }
     if (mClosePending != 0) {
         mClosePending = 0;
-        mMenuStep = WORLD_MAP_SCENE_MENU_STEP_START_CLOSE;
+        mMenuStep = MENU_STEP_START_CLOSE;
     }
 }
 
@@ -2113,19 +2113,19 @@ void WorldMapScene::AdvanceSaveChoiceState() {
     if (gIsEnterPending != 0) {
         gIsEnterPending = 0;
         gSelectedChoiceIndex = 0;
-        mSaveStep = WORLD_MAP_SCENE_SAVE_CHOICE_STEP_GROW_WINDOW;
+        mSaveStep = SAVE_CHOICE_STEP_GROW_WINDOW;
         mUnk_874 = 1;
     }
     switch (mSaveStep) {
-        case WORLD_MAP_SCENE_SAVE_CHOICE_STEP_GROW_WINDOW:
+        case SAVE_CHOICE_STEP_GROW_WINDOW:
             gWindowScale = gWindowScale + 0x200;
             if (gWindowScale >= 0x1000) {
                 gWindowScale = 0x1000;
-                mSaveStep = WORLD_MAP_SCENE_SAVE_CHOICE_STEP_SELECT_ANSWER;
+                mSaveStep = SAVE_CHOICE_STEP_SELECT_ANSWER;
             }
             break;
 
-        case WORLD_MAP_SCENE_SAVE_CHOICE_STEP_SELECT_ANSWER: {
+        case SAVE_CHOICE_STEP_SELECT_ANSWER: {
             u16 repeatBits = gRepeatBits[0];
             if ((repeatBits & 0x10) != 0 && gSelectedChoiceIndex == 0 ||
                 (repeatBits & 0x20) != 0 && gSelectedChoiceIndex == 1) {
@@ -2138,40 +2138,40 @@ void WorldMapScene::AdvanceSaveChoiceState() {
                     gWindowDrawMode = WINDOW_DRAW_MODE_LINES_AND_OPTIONS_ONLY;
                     CreateWorldMapCanvasIfLayoutChanged(0xb, 0, gWorldMapMessageFile);
                     gIsEndFadeBitsActionEnabled = 0;
-                    mSaveStep = WORLD_MAP_SCENE_SAVE_CHOICE_STEP_UNTIL_WRITE_TIMER;
+                    mSaveStep = SAVE_CHOICE_STEP_UNTIL_WRITE_TIMER;
                     mSaveWriteTimer = 0x78;
                     gSleepFlags |= 0x10;
                 } else {
                     StartSoundId(SE_SYS_WINDOW_CLOSE, 0);
-                    mSaveStep = WORLD_MAP_SCENE_SAVE_CHOICE_STEP_SHRINK_WINDOW;
+                    mSaveStep = SAVE_CHOICE_STEP_SHRINK_WINDOW;
                 }
             }
         }
 
-        case WORLD_MAP_SCENE_SAVE_CHOICE_STEP_UNTIL_WRITE_TIMER:
+        case SAVE_CHOICE_STEP_UNTIL_WRITE_TIMER:
             mSaveWriteTimer = mSaveWriteTimer - 1;
             if (mSaveWriteTimer != 0) {
                 break;
             }
             if (TryWriteMarkedSlotSaveBlockWrapper(gSaveCache.mSlotIndexBlock.mSlotIndex, &gSaveCache) != 0) {
-                gWindowDrawMode = WINDOW_DRAW_MODE_SHIFTED_ENTRY_LINES_AND_OPTIONS;
+                gWindowDrawMode = WINDOW_DRAW_MODE_SHIFTED_LINES_OPTIONS;
                 CreateWorldMapCanvasIfLayoutChanged(0xc, 0, gWorldMapMessageFile);
                 gIsEndFadeBitsActionEnabled = 1;
-                mSaveStep = WORLD_MAP_SCENE_SAVE_CHOICE_STEP_UNTIL_CONFIRMED;
+                mSaveStep = SAVE_CHOICE_STEP_UNTIL_CONFIRMED;
             } else {
                 RequestSaveResetSceneAndClearFlag(0xf);
             }
             gSleepFlags &= ~0x10;
             break;
 
-        case WORLD_MAP_SCENE_SAVE_CHOICE_STEP_UNTIL_CONFIRMED:
+        case SAVE_CHOICE_STEP_UNTIL_CONFIRMED:
             if ((gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & 1) != 0) {
                 StartSoundId(SE_SYS_DECIDE, 0);
-                mSaveStep = WORLD_MAP_SCENE_SAVE_CHOICE_STEP_SHRINK_WINDOW;
+                mSaveStep = SAVE_CHOICE_STEP_SHRINK_WINDOW;
             }
             break;
 
-        case WORLD_MAP_SCENE_SAVE_CHOICE_STEP_SHRINK_WINDOW:
+        case SAVE_CHOICE_STEP_SHRINK_WINDOW:
             gWindowScale = gWindowScale - 0x200;
             if (gWindowScale > 0) {
                 break;
@@ -2335,7 +2335,7 @@ u32 CountFirstLowBitsAndCombineFlags(void) {
         }
     }
     if (totalSetCount == totalCount) {
-        gSaveCache.mProgressFlags |= SLOT_SAVE_PROGRESS_FLAG_FIRST_NODES_LOW_SET;
+        gSaveCache.mProgressFlags |= PROGRESS_FLAG_FIRST_NODES_LOW_SET;
     }
     return totalSetCount;
 }
@@ -2360,20 +2360,20 @@ u32 ComputeSecondTotalAndCombineFlags(void) {
         }
     }
     u32 progressFlags = gSaveCache.mProgressFlags;
-    if ((progressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FIRST) != 0) {
+    if ((progressFlags & PROGRESS_FLAG_CHILD_BLOCK_FIRST) != 0) {
         secondTotal += 20;
     }
-    if ((progressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_SECOND) != 0) {
+    if ((progressFlags & PROGRESS_FLAG_CHILD_BLOCK_SECOND) != 0) {
         secondTotal += 20;
     }
-    if ((progressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_THIRD) != 0) {
+    if ((progressFlags & PROGRESS_FLAG_CHILD_BLOCK_THIRD) != 0) {
         secondTotal += 20;
     }
-    if ((progressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FOURTH) != 0) {
+    if ((progressFlags & PROGRESS_FLAG_CHILD_BLOCK_FOURTH) != 0) {
         secondTotal += 20;
     }
     if (secondTotal == requiredTotal + 0x50) {
-        gSaveCache.mProgressFlags |= SLOT_SAVE_PROGRESS_FLAG_SECOND_TOTAL_REACHED;
+        gSaveCache.mProgressFlags |= PROGRESS_FLAG_SECOND_TOTAL_REACHED;
     }
     return secondTotal;
 }
@@ -2396,7 +2396,7 @@ u32 CountFirstHighBitsAndCombineFlags(void) {
                     bit0HighSetCount++;
                 }
             }
-            if (entry->mKind == WORLD_MAP_NODE_KIND_FIRST_KIND_HIGH_SET_GROUP) {
+            if (entry->mKind == WORLD_MAP_NODE_KIND_FIRST_KIND_HIGH_SET) {
                 kind16Count++;
                 if ((u8) (gSaveCache.mFirstEntryFlags.mFlagsByEntry[worldIndex][entryIndex] & 0x80) != 0) {
                     kind16HighSetCount++;
@@ -2408,9 +2408,9 @@ u32 CountFirstHighBitsAndCombineFlags(void) {
     if (bit0HighSetCount != bit0Count) {
         return bit0HighSetCount;
     }
-    gSaveCache.mProgressFlags |= SLOT_SAVE_PROGRESS_FLAG_FIRST_NODES_HIGH_SET;
+    gSaveCache.mProgressFlags |= PROGRESS_FLAG_FIRST_NODES_HIGH_SET;
     if (kind16HighSetCount == kind16Count) {
-        gSaveCache.mProgressFlags |= SLOT_SAVE_PROGRESS_FLAG_FIRST_KIND_HIGH_SET;
+        gSaveCache.mProgressFlags |= PROGRESS_FLAG_FIRST_KIND_HIGH_SET;
     }
     return bit0HighSetCount;
 }
@@ -2443,10 +2443,10 @@ u32 CountSecondHighBitsAndCombineFlags(void) {
         }
     }
     if (topClearHighSetCount == topClearCount) {
-        gSaveCache.mProgressFlags |= SLOT_SAVE_PROGRESS_FLAG_SECOND_PATHS_HIGH_SET;
+        gSaveCache.mProgressFlags |= PROGRESS_FLAG_SECOND_PATHS_HIGH_SET;
     }
     if (bit1HighSetCount == bit1Count) {
-        gSaveCache.mProgressFlags |= SLOT_SAVE_PROGRESS_FLAG_SECOND_REQUIRED_HIGH_SET;
+        gSaveCache.mProgressFlags |= PROGRESS_FLAG_SECOND_REQUIRED_HIGH_SET;
     }
     return topClearHighSetCount;
 }

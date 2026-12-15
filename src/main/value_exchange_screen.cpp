@@ -106,7 +106,7 @@ s32 ValueExchangeScreen::TryInitOnCreate() {
     SetupMainAndSubScreens();
     RegisterMessageScreenCallbacks();
     SetGgidAndTryStartParentEntry();
-    mState = VALUE_EXCHANGE_SCREEN_STATE_START_STARTUP_CALLBACK;
+    mState = VALUE_EXCHANGE_STATE_START_CALLBACK;
     SetIrqsPerFrame(1);
     mElapsedFrames = 0;
     gScreenTransitionHolder.mScreenTransition.mLevel[0] = 0x1000;
@@ -128,10 +128,10 @@ s32 ValueExchangeScreen::AdvanceOnExecute() {
         mSubScreenAnimation.UpdateSubScreen();
     }
     switch (mState) {
-        case VALUE_EXCHANGE_SCREEN_STATE_START_STARTUP_CALLBACK:
+        case VALUE_EXCHANGE_STATE_START_CALLBACK:
             if (func_020032c8_inline(gConnectionLevel)) {
                 RunOrQueueCallbackWithStage(RunStartupThenLoadOverlays, 0, 90, 2);
-                mState = VALUE_EXCHANGE_SCREEN_STATE_UNTIL_CALLBACK_DONE;
+                mState = VALUE_EXCHANGE_STATE_UNTIL_CALLBACK_DONE;
                 mElapsedFrames = 0;
             } else {
                 mElapsedFrames = mElapsedFrames + 1;
@@ -140,17 +140,17 @@ s32 ValueExchangeScreen::AdvanceOnExecute() {
                 }
             }
             break;
-        case VALUE_EXCHANGE_SCREEN_STATE_UNTIL_CALLBACK_DONE:
+        case VALUE_EXCHANGE_STATE_UNTIL_CALLBACK_DONE:
             if (IsQueuedCallbackDone(-1) == 0) {
                 break;
             }
-            mState = VALUE_EXCHANGE_SCREEN_STATE_SEND_VALUE;
-        case VALUE_EXCHANGE_SCREEN_STATE_SEND_VALUE:
+            mState = VALUE_EXCHANGE_STATE_SEND_VALUE;
+        case VALUE_EXCHANGE_STATE_SEND_VALUE:
             if (mValueExchange.TrySendValue(&value) != 0) {
-                mState = VALUE_EXCHANGE_SCREEN_STATE_UNTIL_ALL_RECEIVED;
+                mState = VALUE_EXCHANGE_STATE_UNTIL_ALL_RECEIVED;
             }
             break;
-        case VALUE_EXCHANGE_SCREEN_STATE_UNTIL_ALL_RECEIVED:
+        case VALUE_EXCHANGE_STATE_UNTIL_ALL_RECEIVED:
             allReceived = 1;
             for (i = 0; i < 2; i++) {
                 if ((mReceivedMask & (1 << i)) == 0) {
@@ -160,10 +160,10 @@ s32 ValueExchangeScreen::AdvanceOnExecute() {
             }
             if (allReceived != 0) {
                 SetOwnSyncBitWrapper(0);
-                mState = VALUE_EXCHANGE_SCREEN_STATE_UNTIL_ALL_SYNCED;
+                mState = VALUE_EXCHANGE_STATE_UNTIL_ALL_SYNCED;
             }
             break;
-        case VALUE_EXCHANGE_SCREEN_STATE_UNTIL_ALL_SYNCED:
+        case VALUE_EXCHANGE_STATE_UNTIL_ALL_SYNCED:
             if (DoesAllHaveSyncBitWrapper(0) != 0) {
                 ClearOwnSyncBitWrapper(0);
                 InitByteExchangeRandomState();
@@ -176,12 +176,12 @@ s32 ValueExchangeScreen::AdvanceOnExecute() {
                 gScreenTransitionHolder.mScreenTransition.mUnk_5c4 = 0;
                 gScreenTransitionHolder.mScreenTransition.mFullLevelBrightness = -16;
                 RequestObjectAndFadeOut(5, 0);
-                mState = VALUE_EXCHANGE_SCREEN_STATE_FADE_OUT_REQUESTED;
+                mState = VALUE_EXCHANGE_STATE_FADE_OUT_REQUESTED;
             }
             break;
     }
-    if (mState >= VALUE_EXCHANGE_SCREEN_STATE_UNTIL_CALLBACK_DONE &&
-        mState < VALUE_EXCHANGE_SCREEN_STATE_FADE_OUT_REQUESTED) {
+    if (mState >= VALUE_EXCHANGE_STATE_UNTIL_CALLBACK_DONE &&
+        mState < VALUE_EXCHANGE_STATE_FADE_OUT_REQUESTED) {
         mElapsedFrames = mElapsedFrames + 1;
         if (mElapsedFrames >= 0x1518) {
             gStatusBits |= 0x8000;

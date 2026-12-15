@@ -337,7 +337,7 @@ void BombMenbo::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiv
     if (stompResult != 0) {
         if (stompResult == 1) {
             SetOwnerSlot(reactiveObject->mOwnerSlot);
-            mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
+            mPendingReactions = mPendingReactions | PENDING_REACTION_STOMP;
         }
     } else {
         reactiveObject->TryTakeDamage(this, 0, 0x4000, 0);

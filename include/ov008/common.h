@@ -71,21 +71,21 @@ typedef struct WorldMapNodeExit {
 #define WORLD_MAP_NODE_BIT_COUNTS_OPEN_EXITS 0x100
 
 // Values of WorldMapNode.mKind for which the world map files select a tower or a castle building by building index.
-#define WORLD_MAP_NODE_KIND_TOWER_FIRST_BUILDING 13
+#define WORLD_MAP_NODE_KIND_TOWER_FIRST 13
 
-#define WORLD_MAP_NODE_KIND_CASTLE_FIRST_BUILDING 14
+#define WORLD_MAP_NODE_KIND_CASTLE_FIRST 14
 
-#define WORLD_MAP_NODE_KIND_TOWER_SECOND_BUILDING 21
+#define WORLD_MAP_NODE_KIND_TOWER_SECOND 21
 
-#define WORLD_MAP_NODE_KIND_CASTLE_SECOND_BUILDING 22
+#define WORLD_MAP_NODE_KIND_CASTLE_SECOND 22
 
 // Value of WorldMapNode.mKind whose entries have the 0x80 flag bit counted by CountFirstHighBitsAndCombineFlags to
-// decide SLOT_SAVE_PROGRESS_FLAG_FIRST_KIND_HIGH_SET.
-#define WORLD_MAP_NODE_KIND_FIRST_KIND_HIGH_SET_GROUP 0x10
+// decide PROGRESS_FLAG_FIRST_KIND_HIGH_SET.
+#define WORLD_MAP_NODE_KIND_FIRST_KIND_HIGH_SET 0x10
 
 // Value of WorldMapNode.mKind of a kinoko position node whose kinoko flags are set only once
-// SLOT_SAVE_PROGRESS_FLAG_CHOICE_STARTED is set.
-#define WORLD_MAP_NODE_KIND_CHOICE_PANEL_GATED_KINOKO 23
+// PROGRESS_FLAG_CHOICE_STARTED is set.
+#define WORLD_MAP_NODE_KIND_CHOICE_GATED_KINOKO 23
 
 typedef struct WorldMapNode {
     /* 00 */ WorldMapNodeExit *mRecords;

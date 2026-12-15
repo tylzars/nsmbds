@@ -264,7 +264,7 @@ void Crow::ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject)
         if (stompResult == 1) {
             mOwnerSlot = otherObject->mOwnerSlot;
             mContactSide = contactSide;
-            mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
+            mPendingReactions = mPendingReactions | PENDING_REACTION_STOMP;
         }
         return;
     }

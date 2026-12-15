@@ -344,7 +344,7 @@ void NetNokonoko::ResolveContactWithPlayer(Collider *collider, SlotPlayer *react
         if (stompResult == 1) {
             SetOwnerSlot(reactiveObject->mOwnerSlot);
             mContactSide = (firstHalfOverlapColumn & 0x80000000) >> 31;
-            mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
+            mPendingReactions = mPendingReactions | PENDING_REACTION_STOMP;
         }
     } else {
         reactiveObject->TryTakeDamage(this, 0, 0x4000, 0);

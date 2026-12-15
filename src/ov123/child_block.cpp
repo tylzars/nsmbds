@@ -440,16 +440,16 @@ void ChildBlock::ProcessPendingChoiceAndCode() {
     }
     if (mPendingChoice != 0 && gMenuChoiceAccepted != 0) {
         if (mPendingChoice == 1) {
-            gSaveCache.mProgressFlags |= SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FIRST;
+            gSaveCache.mProgressFlags |= PROGRESS_FLAG_CHILD_BLOCK_FIRST;
             gSaveCache.mFirstLowBitTotal -= 20;
         } else if (mPendingChoice == 2) {
-            gSaveCache.mProgressFlags |= SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_SECOND;
+            gSaveCache.mProgressFlags |= PROGRESS_FLAG_CHILD_BLOCK_SECOND;
             gSaveCache.mFirstLowBitTotal -= 20;
         } else if (mPendingChoice == 3) {
-            gSaveCache.mProgressFlags |= SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_THIRD;
+            gSaveCache.mProgressFlags |= PROGRESS_FLAG_CHILD_BLOCK_THIRD;
             gSaveCache.mFirstLowBitTotal -= 20;
         } else {
-            gSaveCache.mProgressFlags |= SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FOURTH;
+            gSaveCache.mProgressFlags |= PROGRESS_FLAG_CHILD_BLOCK_FOURTH;
             gSaveCache.mFirstLowBitTotal -= 20;
         }
         mPendingChoice = 0;
@@ -623,22 +623,22 @@ s32 ChildBlock::TryInitOnCreate() {
             mIsAlternateImage = TRUE;
         }
         if (mChildIndex == 1) {
-            if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FIRST) == 0) {
+            if ((gSaveCache.mProgressFlags & PROGRESS_FLAG_CHILD_BLOCK_FIRST) == 0) {
                 mAboveImageHandle = 1;
             }
         } else if (mChildIndex == 2) {
-            if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_SECOND) == 0) {
+            if ((gSaveCache.mProgressFlags & PROGRESS_FLAG_CHILD_BLOCK_SECOND) == 0) {
                 mAboveImageHandle = 2;
             }
         } else if (mChildIndex == 3) {
-            if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_THIRD) == 0) {
+            if ((gSaveCache.mProgressFlags & PROGRESS_FLAG_CHILD_BLOCK_THIRD) == 0) {
                 mAboveImageHandle = 3;
             }
         } else if (mChildIndex == 4) {
             u32 flagsCopy = gSaveCache.mProgressFlags;
-            if ((flagsCopy & SLOT_SAVE_PROGRESS_FLAG_SECOND_REQUIRED_HIGH_SET) == 0) {
+            if ((flagsCopy & PROGRESS_FLAG_SECOND_REQUIRED_HIGH_SET) == 0) {
                 mHasCollider = FALSE;
-            } else if ((flagsCopy & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FOURTH) == 0) {
+            } else if ((flagsCopy & PROGRESS_FLAG_CHILD_BLOCK_FOURTH) == 0) {
                 mAboveImageHandle = 4;
             }
         }

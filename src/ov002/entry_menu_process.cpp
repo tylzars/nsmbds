@@ -385,12 +385,12 @@ void EntryMenuProcess::AdvanceRowMenu() {
             if ((rowRepeatBits & 0x10) != 0) {
                 mRoamingEntriesSetting++;
                 if (mRoamingEntriesSetting >= 3) {
-                    mRoamingEntriesSetting = ENTRY_MENU_PROCESS_ROAMING_ENTRIES_CLEARED;
+                    mRoamingEntriesSetting = ENTRY_MENU_PROCESS_ROAMING_CLEARED;
                 }
             } else if ((rowRepeatBits & 0x20) != 0) {
                 mRoamingEntriesSetting--;
                 if (mRoamingEntriesSetting < 0) {
-                    mRoamingEntriesSetting = ENTRY_MENU_PROCESS_ROAMING_ENTRIES_SECOND_SET;
+                    mRoamingEntriesSetting = ENTRY_MENU_PROCESS_ROAMING_SECOND_SET;
                 }
             }
             break;
@@ -430,18 +430,18 @@ void EntryMenuProcess::AdvanceRowMenu() {
                                 secondSlotCharacter, gSlotPowerSetting, mSubitemIndex, gChoiceBits[mChoiceIndex],
                                 (u8) mUnk_1f0, (u8) mButtonLayout, (u8) mUnk_210, (u8) mStuckWatchSetting, -1);
     switch (mRoamingEntriesSetting) {
-        case ENTRY_MENU_PROCESS_ROAMING_ENTRIES_CLEARED:
+        case ENTRY_MENU_PROCESS_ROAMING_CLEARED:
             gSaveCache.mRoamingEntries.mEntries[0][0][0] = 0xff;
             gSaveCache.mRoamingEntries.mEntries[0][1][0] = 0xff;
             break;
-        case ENTRY_MENU_PROCESS_ROAMING_ENTRIES_FIRST_SET:
+        case ENTRY_MENU_PROCESS_ROAMING_FIRST_SET:
             gSaveCache.mWorldIndex = 0;
             gSaveCache.mCourseIndex = 0;
             gSaveCache.mRoamingEntries.mEntries[0][0][0] = 0;
             gSaveCache.mRoamingEntries.mEntries[0][1][0] = 0xff;
             gSaveCache.mRoamingEntries.mEntries[0][0][1] = 0;
             break;
-        case ENTRY_MENU_PROCESS_ROAMING_ENTRIES_SECOND_SET:
+        case ENTRY_MENU_PROCESS_ROAMING_SECOND_SET:
             gSaveCache.mWorldIndex = 0;
             gSaveCache.mCourseIndex = 0;
             gSaveCache.mRoamingEntries.mEntries[0][0][0] = 0xff;

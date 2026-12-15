@@ -396,7 +396,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
                     gScreenTransitionHolder.mScreenTransition.mPlacementKind =
-                        SCREEN_TRANSITION_PLACEMENT_KIND_SLOT_TILE_ALIGNED_BY_POWER;
+                        TRANSITION_PLACEMENT_SLOT_TILE_BY_POWER;
                     gCourseEndFlags = gCourseEndFlags | 0x10;
                     mStep = TILE_CLEAR_SWITCH_DONE;
                 }

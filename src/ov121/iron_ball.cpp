@@ -196,7 +196,7 @@ BOOL ResolveIronBallContact(Collider *selfCollider, Collider *otherCollider) {
             } else {
                 otherObject->mContactSide = rightOfOther;
                 otherObject->mPendingReactions =
-                    otherObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+                    otherObject->mPendingReactions | PENDING_REACTION_ENEMY_CONTACT;
                 StartSoundId(SE_EMY_KAME_KERU, &ball->mPos);
             }
         }

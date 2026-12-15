@@ -184,7 +184,7 @@ s32 WorldMapCamera::TryInitOnCreate() {
     NNS_G3dGlbPolygonAttr(0, 0, 2, 0, 0x1c, 0x800);
     gSwapBuffersBit0 = 1;
     gSwapBuffersBit1 = 1;
-    SetState(WORLD_MAP_CAMERA_STATE_FOLLOW_SCROLL_TARGET);
+    SetState(WORLD_MAP_CAMERA_STATE_FOLLOW_SCROLL);
     AdvanceOnExecute();
     return 1;
 }
@@ -329,7 +329,7 @@ void WorldMapCamera::AdvanceEaseToView() {
     mEaseFrames = mEaseFrames + 1;
     if (offsetRemaining == 0 && angleRemaining == 0 && targetRemaining == 0) {
         gIsMapHandlersEnabled = 1;
-        SetState(WORLD_MAP_CAMERA_STATE_FOLLOW_SCROLL_TARGET);
+        SetState(WORLD_MAP_CAMERA_STATE_FOLLOW_SCROLL);
     }
 }
 

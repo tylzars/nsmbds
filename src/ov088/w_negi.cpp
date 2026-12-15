@@ -124,7 +124,7 @@ void ResolveWNegiTopContact(WNegi *owner, ColliderObject *reactiveObject) {
     }
     if (IsReactiveGroupObject(reactiveObject)) {
         reactiveObject->mPushedSideBits =
-            reactiveObject->mPushedSideBits | COLLIDER_OBJECT_PUSHED_SIDE_UNDERSIDE_CONTACT;
+            reactiveObject->mPushedSideBits | COLLIDER_PUSHED_SIDE_UNDERSIDE_CONTACT;
         return;
     }
     if (owner->mMoveDelta.y > 0) {
@@ -140,7 +140,7 @@ void ResolveWNegiUndersideContact(WNegi *owner, ColliderObject *reactiveObject) 
         return;
     }
     if (IsReactiveGroupObject(reactiveObject)) {
-        reactiveObject->mPushedSideBits = reactiveObject->mPushedSideBits | COLLIDER_OBJECT_PUSHED_SIDE_TOP_CONTACT;
+        reactiveObject->mPushedSideBits = reactiveObject->mPushedSideBits | COLLIDER_PUSHED_SIDE_TOP_CONTACT;
         return;
     }
     if (owner->mMoveDelta.y < 0) {
@@ -159,10 +159,10 @@ void WNegi::ResolveSideContact(ColliderObject *reactiveObject, Bounds *bounds) {
         centerX += localXSum >> 1;
         if (reactiveObject->mPos.x < centerX) {
             reactiveObject->mPushedSideBits =
-                reactiveObject->mPushedSideBits | COLLIDER_OBJECT_PUSHED_SIDE_LEFT_OF_CENTER;
+                reactiveObject->mPushedSideBits | COLLIDER_PUSHED_SIDE_LEFT_OF_CENTER;
         } else {
             reactiveObject->mPushedSideBits =
-                reactiveObject->mPushedSideBits | COLLIDER_OBJECT_PUSHED_SIDE_RIGHT_OF_CENTER;
+                reactiveObject->mPushedSideBits | COLLIDER_PUSHED_SIDE_RIGHT_OF_CENTER;
         }
         return;
     }

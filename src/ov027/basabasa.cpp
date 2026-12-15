@@ -75,7 +75,7 @@ void Basabasa::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactive
     if (stompResult != 0) {
         if (stompResult == 1) {
             mOwnerSlot = reactiveObject->mOwnerSlot;
-            mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
+            mPendingReactions = mPendingReactions | PENDING_REACTION_STOMP;
         }
     } else {
         if (GetBlueShellSlideKind(reactiveObject) != 1) {

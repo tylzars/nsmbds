@@ -157,7 +157,7 @@ void Pukupuku::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveO
 void Pukupuku::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {
     BOOL isHopping = mCurrentFuncEntry == &gPukupukuHopFuncEntry;
     if (isHopping) {
-        if (mBehaviorState == REACTIVE_OBJECT_STATE_DEFEATED_FLIGHT) {
+        if (mBehaviorState == BEHAVIOR_STATE_DEFEATED_FLIGHT) {
             return;
         }
         s32 stompResult = ResolveStompContact(collider, 0x480, 1, 0);

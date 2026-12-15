@@ -144,7 +144,7 @@ void KinojiEntry::AdvanceState() {
 }
 
 void KinojiEntry::StartJumpAfterFrames() {
-    if (gKinoji->mCreator->mState != TITLE_SEQUENCE_STATE_KOOPAJR_AFTER_FRAMES) {
+    if (gKinoji->mCreator->mState != TITLE_SEQUENCE_KOOPAJR_AFTER_FRAMES) {
         return;
     }
     mWaitFrames = mWaitFrames + 1;
@@ -205,7 +205,7 @@ void KinojiEntry::AdvanceRandomMotion() {
             break;
     }
     ClampPosX();
-    if (gKinoji->mCreator->mState >= TITLE_SEQUENCE_STATE_WINDOW_DISABLED) {
+    if (gKinoji->mCreator->mState >= TITLE_SEQUENCE_WINDOW_DISABLED) {
         if (mWaitFrames > mWaitLimit && mMotionFrames == 0) {
             mWaitFrames = 0;
             mState = KINOJI_ENTRY_STATE_TOWARD_POINT;

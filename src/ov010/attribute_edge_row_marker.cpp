@@ -95,8 +95,8 @@ s32 AttributeEdgeRowMarker::TryInitOnCreate() {
     } else {
         record.mFillTop = rect->mTop;
         record.mTop = record.mFillTop;
-        if (mKindNumber == PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER_LEFT ||
-            mKindNumber == PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER_RIGHT) {
+        if (mKindNumber == PROCESS_KIND_EDGE_ROW_MARKER_LEFT ||
+            mKindNumber == PROCESS_KIND_EDGE_ROW_MARKER_RIGHT) {
             record.mBottom = record.mFillBottom + (s16) (initWord & 0xff);
         } else {
             record.mBottom = record.mFillBottom;
@@ -107,7 +107,7 @@ s32 AttributeEdgeRowMarker::TryInitOnCreate() {
             record.mFlags |= ATTRIBUTE_RECT_FLAG_ROWS_BELOW;
         }
     }
-    if (mKindNumber == PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER_LEFT || mKindNumber == 0x11b) {
+    if (mKindNumber == PROCESS_KIND_EDGE_ROW_MARKER_LEFT || mKindNumber == 0x11b) {
         if (mKindNumber == 0x11b) {
             record.mFlags |= ATTRIBUTE_RECT_FLAG_BOUND_GATED;
         }
@@ -115,9 +115,9 @@ s32 AttributeEdgeRowMarker::TryInitOnCreate() {
         record.mRight = 0;
         gTileMapView->AddAttributeRect(&record, mContainingRectId, 1, (u8) ((initWord >> 8) & 0xf));
     }
-    if (mKindNumber == PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER_RIGHT ||
-        mKindNumber == PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER_RIGHT_WITH_CELL_BIT) {
-        if (mKindNumber == PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER_RIGHT_WITH_CELL_BIT) {
+    if (mKindNumber == PROCESS_KIND_EDGE_ROW_MARKER_RIGHT ||
+        mKindNumber == PROCESS_KIND_EDGE_ROW_MARKER_RIGHT_GATED) {
+        if (mKindNumber == PROCESS_KIND_EDGE_ROW_MARKER_RIGHT_GATED) {
             record.mFlags |= ATTRIBUTE_RECT_FLAG_BOUND_GATED;
         }
         record.mLeft = 0;

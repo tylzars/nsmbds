@@ -243,7 +243,7 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
-    mFlags = REACTIVE_OBJECT_FLAG_BLOCK_END_ON_EVENT;
+    mFlags = REACTIVE_FLAG_BLOCK_END_ON_EVENT;
     TiledPartQuadBarCreationView recordBits;
     recordBits.mWord = mCreationParam;
     mHalfTileBit = 0;

@@ -422,19 +422,19 @@ void UploadSubObjGraphicsAndPalette(void) {
 
 void SubScreen::AdvanceBySelectionStateAndCopyState(s32 slot) {
     switch (gSelectionScreenState) {
-        case SELECTION_SCREEN_STATE_SCROLL_GROW:
+        case SELECTION_STATE_SCROLL_GROW:
             AdvanceScrollGrowHideBgsSetOffsets();
             break;
-        case SELECTION_SCREEN_STATE_THIRD_ROW_OFFSET_GROW:
+        case SELECTION_STATE_THIRD_ROW_OFFSET_GROW:
             AdvanceThirdRowOffsetGrow();
             break;
-        case SELECTION_SCREEN_STATE_THIRD_ROW_OFFSET_SHRINK:
+        case SELECTION_STATE_THIRD_ROW_OFFSET_SHRINK:
             AdvanceThirdRowOffsetShrink();
             break;
-        case SELECTION_SCREEN_STATE_TIMER_THEN_ZERO_PROGRESS_OFFSETS:
+        case SELECTION_STATE_TIMER_THEN_ZERO_PROGRESS:
             AdvanceTimerThenZeroProgressOffsets();
             break;
-        case SELECTION_SCREEN_STATE_ROW_OFFSETS_GROW_THEN_WRITE:
+        case SELECTION_STATE_ROW_OFFSETS_GROW_WRITE:
             AdvanceRowOffsetsGrowThenWrite();
             break;
     }
@@ -442,7 +442,7 @@ void SubScreen::AdvanceBySelectionStateAndCopyState(s32 slot) {
 }
 
 void SubScreen::AdvanceRowsOrScrollAndCopyState(s32 slot) {
-    if (gSelectionScreenState == SELECTION_SCREEN_STATE_ROW_OFFSETS_TO_ZERO) {
+    if (gSelectionScreenState == SELECTION_STATE_ROW_OFFSETS_TO_ZERO) {
         AdvanceRowOffsetsToZero();
     } else {
         AdvanceScrollShrinkUntilZero();

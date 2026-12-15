@@ -93,7 +93,7 @@ s32 ShellGreenB::AdvanceOnExecute() {
 }
 
 void ShellGreenB::MoveLeftOnCreatorState() {
-    if (mCreator->mState != TITLE_SEQUENCE_STATE_CHARACTER_MOVING_LEFT) {
+    if (mCreator->mState != TITLE_SEQUENCE_MOVE_LEFT_RUN) {
         return;
     }
     mMoveSpeed = 0x3100;
@@ -118,7 +118,7 @@ void ShellGreenB::RequestViewOscillationAfterFrames() {
         return;
     }
     mCreator->mViewOscillation.RequestLargest();
-    mCreator->SetState(TITLE_SEQUENCE_STATE_FIRST_CHARACTER_RIGHT_AFTER_FRAMES);
+    mCreator->SetState(TITLE_SEQUENCE_FIRST_CHARACTER_RIGHT);
     StartSoundId(SE_AMB_OPDM_BABEL, NULL);
     SetState(SHELL_GREEN_B_STATE_HANA_ANIMATIONS);
 }

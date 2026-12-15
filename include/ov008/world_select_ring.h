@@ -14,7 +14,7 @@ Process *CreateWorldSelectRing(void);
 
 #define WORLD_SELECT_RING_STATE_SELECTION 0
 
-#define WORLD_SELECT_RING_STATE_SLIDE_OFFSET_AND_SELECTED_INDEX 1
+#define WORLD_SELECT_RING_STATE_SLIDE_OFFSET 1
 
 class WorldSelectRing : public WorldObject {
 public:

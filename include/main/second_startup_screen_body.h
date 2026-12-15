@@ -52,10 +52,10 @@ s32 SecondStartupScreen::AdvanceOnExecute() {
                         break;
                 }
                 break;
-            case SECOND_STARTUP_SCREEN_STATE_AFTER_VALUE_TABLE_READ:
+            case SECOND_STARTUP_SCREEN_STATE_READ_DONE:
                 break;
         }
-        mState = SECOND_STARTUP_SCREEN_STATE_AFTER_VALUE_TABLE_READ;
+        mState = SECOND_STARTUP_SCREEN_STATE_READ_DONE;
         if (DecrementHalfwordUnlessZero(&mTimer) == 0) {
             RequestObjectIfChangedWithValue(0x148, 0, 0);
         }

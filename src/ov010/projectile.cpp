@@ -424,14 +424,14 @@ void SlotColliderCallback(Collider *self, Collider *other) {
     ReactiveObject *otherOwner = (ReactiveObject *) other->mOwner;
     self->mDisabledBits = self->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
     if (otherOwner->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
-        if ((otherOwner->mPendingReactions & REACTIVE_OBJECT_REACTION_PROJECTILE) != 0) {
+        if ((otherOwner->mPendingReactions & PENDING_REACTION_PROJECTILE) != 0) {
             return;
         }
         otherOwner->mContactSide = (selfOwner->mVelocity.x & 0x80000000) >> 31;
-        if (otherOwner->mBehaviorState != REACTIVE_OBJECT_STATE_BEING_CARRIED) {
+        if (otherOwner->mBehaviorState != BEHAVIOR_STATE_BEING_CARRIED) {
             otherOwner->SetOwnerSlot(selfOwner->mOwnerSlot);
         }
-        otherOwner->mPendingReactions = otherOwner->mPendingReactions | REACTIVE_OBJECT_REACTION_PROJECTILE;
+        otherOwner->mPendingReactions = otherOwner->mPendingReactions | PENDING_REACTION_PROJECTILE;
     } else if (otherOwner->mGroup == 1) {
         s8 otherSlot = otherOwner->mOwnerSlot;
         if (IsColliderOffViewTop(selfOwner->mPos.y, self, otherSlot) != 0) {

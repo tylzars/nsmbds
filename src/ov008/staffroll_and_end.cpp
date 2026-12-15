@@ -338,7 +338,7 @@ void Staffroll::AdvanceTextureState() {
             u32 otherSlotIndex = (slotIndex + 1) & 1;
             u8 *textureData = GetFileBuffer();
             u8 *palette = GetFileBuffer() + 0x10000;
-            if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHOICE_STARTED) != 0 &&
+            if ((gSaveCache.mProgressFlags & PROGRESS_FLAG_CHOICE_STARTED) != 0 &&
                 ((gSaveCache.mStaffrollEntryFlags.mWords[rowIndex >> 5] >> (rowIndex & 31)) & 1) == 0) {
                 CopyNewEnpgIntoFileBuffer();
             }
@@ -529,7 +529,7 @@ void EndKp::AdvanceFollowPosAndTransition() {
         mTransition.mScreenTransition.mScreenFlags[0] &= ~SCREEN_TRANSITION_FLAG_SUB_SCREEN;
         mTransition.mScreenTransition.StartFadeOut(0x4b, 0);
         mTransitionStarted = 1;
-        mTransition.mScreenTransition.mPlacementKind = SCREEN_TRANSITION_PLACEMENT_KIND_END_POSITION;
+        mTransition.mScreenTransition.mPlacementKind = TRANSITION_PLACEMENT_END_POSITION;
         u32 entryIndex = ComputeFirstFlaggedTextureEntry();
         while (entryIndex != -1) {
             u32 bitIndex = entryIndex % 105;

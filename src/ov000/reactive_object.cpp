@@ -296,8 +296,8 @@ const u16 gProcessKindsByKindIndex[326] = {PROCESS_KIND_SLOT_PLAYER,
                                            PROCESS_KIND_ATTRIBUTE_EDGE_MARKER_LEFT,
                                            PROCESS_KIND_ATTRIBUTE_EDGE_MARKER_RIGHT,
                                            0xce,
-                                           PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER_LEFT,
-                                           PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER_RIGHT,
+                                           PROCESS_KIND_EDGE_ROW_MARKER_LEFT,
+                                           PROCESS_KIND_EDGE_ROW_MARKER_RIGHT,
                                            0x145,
                                            0x145,
                                            0x145,
@@ -392,7 +392,7 @@ const u16 gProcessKindsByKindIndex[326] = {PROCESS_KIND_SLOT_PLAYER,
                                            0xf3,
                                            0x107,
                                            0x11b,
-                                           PROCESS_KIND_ATTRIBUTE_EDGE_ROW_MARKER_RIGHT_WITH_CELL_BIT,
+                                           PROCESS_KIND_EDGE_ROW_MARKER_RIGHT_GATED,
                                            0x80,
                                            0xa3,
                                            0xa7,
@@ -833,7 +833,7 @@ BOOL ReactiveObject::AdvanceDefeatedFlightState() {
     AdvancePositionByAngle();
     RefreshFallSlowdownAndAddRipple(-0x300);
     AdvanceVisualsAfterMove();
-    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_BOUNDS_END) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_FLAG_NO_BOUNDS_END) << 15) >> 16);
     return TRUE;
 }
 
@@ -847,7 +847,7 @@ BOOL ReactiveObject::AdvanceSoundStartedFlightState() {
     AdvancePosByVelocity();
     AdvanceVelocityY();
     AdvanceVisualsAfterMove();
-    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_BOUNDS_END) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_FLAG_NO_BOUNDS_END) << 15) >> 16);
     return TRUE;
 }
 
@@ -862,15 +862,15 @@ void ReactiveObject::FlipFacingAndRestoreContactHandler() {
 }
 
 void ReactiveObject::EnterState4AndClearContactHandler() {
-    if (mBehaviorState != REACTIVE_OBJECT_STATE_NORMAL) {
+    if (mBehaviorState != BEHAVIOR_STATE_NORMAL) {
         return;
     }
-    mBehaviorState = REACTIVE_OBJECT_STATE_FLIP_CARRIED;
+    mBehaviorState = BEHAVIOR_STATE_FLIP_CARRIED;
     ClearContactHandler();
 }
 
 void ReactiveObject::EnterNormalStateAndFlipDepthFacing() {
-    mBehaviorState = REACTIVE_OBJECT_STATE_NORMAL;
+    mBehaviorState = BEHAVIOR_STATE_NORMAL;
     mDepthIndex ^= 1;
     mCollider.mDepthFilter = gFlipDepthFilterByIndex[mDepthIndex];
     mPos.z = gFlipDepthPosZByIndex[mDepthIndex];
@@ -915,7 +915,7 @@ BOOL ReactiveObject::TryStartBeingCarriedBy(SlotPlayer *player) {
         return FALSE;
     }
     mOwnerSlot = player->mOwnerSlot;
-    mBehaviorState = REACTIVE_OBJECT_STATE_BEING_CARRIED;
+    mBehaviorState = BEHAVIOR_STATE_BEING_CARRIED;
     StartBeingCarried();
     return TRUE;
 }
@@ -923,7 +923,7 @@ BOOL ReactiveObject::TryStartBeingCarriedBy(SlotPlayer *player) {
 BOOL ReactiveObject::RefreshSideContactAndIsCenterSolid() {
     s32 facingSign = gSignByDirection[mFacing];
     mMainTileContact.RefreshSideContactFlags(&facingSign, 0);
-    if (mFlags & REACTIVE_OBJECT_FLAG_CHECK_CENTER_SOLID) {
+    if (mFlags & REACTIVE_FLAG_CHECK_CENTER_SOLID) {
         Vector centerPos(mPos);
         Vec3 *centerPtr = (Vec3 *) ((s32 *) &centerPos + 1);
         VEC_Add(centerPtr, &mCenterOffset, centerPtr);
@@ -943,7 +943,7 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
     if (mThrowRequestBits & 1) {
         StopBeingCarried();
         Vector *ownerVelocity = &owner->mVelocity;
-        if (mThrowRequestBits & REACTIVE_OBJECT_THROW_REQUEST_SLIDE_AFTER) {
+        if (mThrowRequestBits & REACTIVE_THROW_REQUEST_SLIDE_AFTER) {
             mFacing = mThrowFacing;
             mRotation.mAngleY = gFacingAngleY[mFacing];
             s32 x;
@@ -1019,14 +1019,14 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
         mTargetVelocity.x = gSignByDirection[mFacing] * 0x6000;
         mTargetVelocity.y = -0x4000;
         mTargetVelocity.z = 0;
-        mThrowRequestBits &= ~REACTIVE_OBJECT_THROW_REQUEST_SLIDE_AFTER;
+        mThrowRequestBits &= ~REACTIVE_THROW_REQUEST_SLIDE_AFTER;
         mThrowRequestBits &= ~1;
         if (mThrowKind == REACTIVE_OBJECT_THROW_KIND_IN_PLACE) {
-            mBehaviorState = REACTIVE_OBJECT_STATE_THROWN_IN_PLACE;
+            mBehaviorState = BEHAVIOR_STATE_THROWN_IN_PLACE;
         } else if (mThrowKind == REACTIVE_OBJECT_THROW_KIND_KEEP_SPEED) {
-            mBehaviorState = REACTIVE_OBJECT_STATE_THROWN_REVERSE_KEEP_SPEED;
+            mBehaviorState = BEHAVIOR_STATE_THROWN_REVERSE_KEEP_SPEED;
         } else {
-            mBehaviorState = REACTIVE_OBJECT_STATE_THROWN_REVERSE_HALF_SPEED;
+            mBehaviorState = BEHAVIOR_STATE_THROWN_REVERSE_HALF_SPEED;
         }
         mOwnerSlot = owner->mOwnerSlot;
         StartBeingThrown();
@@ -1080,8 +1080,8 @@ BOOL ReactiveObject::AdvanceThrownReverseKeepSpeedState() {
     }
     u32 contactFlags = mMainTileContact.mContactFlags;
     if (contactFlags & TILE_CONTACT_TOP_MASK) {
-        if (mSlidesAfterThrow == 1 && (mFlags & REACTIVE_OBJECT_FLAG_CHECK_CENTER_SOLID)) {
-            mBehaviorState = REACTIVE_OBJECT_STATE_SLIDE;
+        if (mSlidesAfterThrow == 1 && (mFlags & REACTIVE_FLAG_CHECK_CENTER_SOLID)) {
+            mBehaviorState = BEHAVIOR_STATE_SLIDE;
             AdvanceVisualsAfterMove();
             StopBeingThrown();
             StartSlide();
@@ -1089,7 +1089,7 @@ BOOL ReactiveObject::AdvanceThrownReverseKeepSpeedState() {
         }
         DecayVelocityOnGround(0x300, 0x800, 0x800);
         if (mVelocity.y == 0) {
-            mBehaviorState = REACTIVE_OBJECT_STATE_NORMAL;
+            mBehaviorState = BEHAVIOR_STATE_NORMAL;
             mVelocity.x = 0;
             StopBeingThrown();
             mOwnerSlot = -1;
@@ -1108,7 +1108,7 @@ BOOL ReactiveObject::AdvanceThrownReverseKeepSpeedState() {
     }
     RefreshFallSlowdownAndAddRipple(-0x300);
     AdvanceVisualsAfterMove();
-    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_BOUNDS_END) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_FLAG_NO_BOUNDS_END) << 15) >> 16);
     return TRUE;
 }
 
@@ -1127,7 +1127,7 @@ BOOL ReactiveObject::AdvanceThrownReverseHalfSpeedState() {
     if (contactFlags & TILE_CONTACT_TOP_MASK) {
         DecayVelocityOnGround(0x300, 0x800, 0x800);
         if (mVelocity.y == 0) {
-            mBehaviorState = REACTIVE_OBJECT_STATE_NORMAL;
+            mBehaviorState = BEHAVIOR_STATE_NORMAL;
             mVelocity.x = 0;
             StopBeingThrown();
             mOwnerSlot = -1;
@@ -1185,7 +1185,7 @@ void ReactiveObject::StartSlideFromStriker(SlotPlayer *striker) {
     mVelocity.x = slideVelocityX;
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
     StartSlide();
-    mBehaviorState = REACTIVE_OBJECT_STATE_SLIDE;
+    mBehaviorState = BEHAVIOR_STATE_SLIDE;
 }
 
 void ReactiveObject::StartSlide() {
@@ -1244,7 +1244,7 @@ void ReactiveObject::StopSlide() {
     mTargetVelocity.y = -0x4000;
     mTargetVelocity.z = 0;
     mFlags &= 0xfffe;
-    mBehaviorState = REACTIVE_OBJECT_STATE_NORMAL;
+    mBehaviorState = BEHAVIOR_STATE_NORMAL;
 }
 
 BOOL ReactiveObject::AdvanceSlideState() {
@@ -1300,34 +1300,34 @@ BOOL ReactiveObject::AdvanceSlideState() {
     AdvanceVelocityY();
     mRotation.mAngleY += gRotateYawPerCallByFacing[mFacing];
     AdvanceVisualsAfterMove();
-    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_BOUNDS_END) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_FLAG_NO_BOUNDS_END) << 15) >> 16);
     return TRUE;
 }
 
 s32 ReactiveObject::AdvanceOnExecute() {
     UpdateScalePulse();
-    if (mBehaviorState == REACTIVE_OBJECT_STATE_NORMAL) {
+    if (mBehaviorState == BEHAVIOR_STATE_NORMAL) {
         AdvanceNormalState();
-    } else if (mBehaviorState == REACTIVE_OBJECT_STATE_UNUSED) {
+    } else if (mBehaviorState == BEHAVIOR_STATE_UNUSED) {
         AdvanceUnusedState();
-    } else if (mBehaviorState == REACTIVE_OBJECT_STATE_DEFEATED_FLIGHT) {
+    } else if (mBehaviorState == BEHAVIOR_STATE_DEFEATED_FLIGHT) {
         AdvanceDefeatedFlightState();
-    } else if (mBehaviorState == REACTIVE_OBJECT_STATE_SOUND_STARTED_FLIGHT) {
+    } else if (mBehaviorState == BEHAVIOR_STATE_SOUND_STARTED_FLIGHT) {
         AdvanceSoundStartedFlightState();
-    } else if (mBehaviorState == REACTIVE_OBJECT_STATE_FLIP_CARRIED) {
+    } else if (mBehaviorState == BEHAVIOR_STATE_FLIP_CARRIED) {
         AdvanceFlipCarriedState();
-    } else if (mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
+    } else if (mBehaviorState == BEHAVIOR_STATE_BEING_CARRIED) {
         AdvanceBeingCarriedState();
-    } else if (mBehaviorState == REACTIVE_OBJECT_STATE_THROWN_IN_PLACE) {
+    } else if (mBehaviorState == BEHAVIOR_STATE_THROWN_IN_PLACE) {
         AdvanceThrownInPlaceState();
-    } else if (mBehaviorState == REACTIVE_OBJECT_STATE_THROWN_REVERSE_KEEP_SPEED) {
+    } else if (mBehaviorState == BEHAVIOR_STATE_THROWN_REVERSE_KEEP_SPEED) {
         AdvanceThrownReverseKeepSpeedState();
-    } else if (mBehaviorState == REACTIVE_OBJECT_STATE_THROWN_REVERSE_HALF_SPEED) {
+    } else if (mBehaviorState == BEHAVIOR_STATE_THROWN_REVERSE_HALF_SPEED) {
         AdvanceThrownReverseHalfSpeedState();
-    } else if (mBehaviorState == REACTIVE_OBJECT_STATE_SLIDE) {
+    } else if (mBehaviorState == BEHAVIOR_STATE_SLIDE) {
         AdvanceSlideState();
     } else {
-        mBehaviorState = REACTIVE_OBJECT_STATE_NORMAL;
+        mBehaviorState = BEHAVIOR_STATE_NORMAL;
         AdvanceNormalState();
     }
 }
@@ -1800,14 +1800,14 @@ BOOL ReactiveObject::TryPassExecuteGate() {
         firstKnockUpBits &= ~6;
     }
     secondKnockUpBits = pendingReactions & 20;
-    endOnEventBit = pendingReactions & REACTIVE_OBJECT_REACTION_END_ON_EVENT;
+    endOnEventBit = pendingReactions & PENDING_REACTION_END_ON_EVENT;
     globalReactionFlags = gGlobalReactionFlags;
     if (((globalReactionFlags & firstKnockUpBits) && ((1 << mContainingRectId) & gKnockUpRectMasks[0])) ||
         ((globalReactionFlags & secondKnockUpBits) && ((1 << mContainingRectId) & gKnockUpRectMasks[1]))) {
         StartKnockedUpward();
     } else if ((globalReactionFlags & 0x100) && mDefeated == 0) {
         if (globalReactionFlags & endOnEventBit) {
-            mPendingReactions &= ~REACTIVE_OBJECT_REACTION_END_ON_EVENT;
+            mPendingReactions &= ~PENDING_REACTION_END_ON_EVENT;
             RequestEndOnEvent(GetObjectBySlot(gSharedSlotIndex));
         } else {
             if (mHazardTimer != 0) {
@@ -1830,38 +1830,38 @@ BOOL ReactiveObject::TryPassExecuteGate() {
             }
             mIsExecuteHoldLatched = 1;
         }
-    } else if (pendingReactions & REACTIVE_OBJECT_REACTION_ENEMY_CONTACT) {
-        mPendingReactions &= ~REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+    } else if (pendingReactions & PENDING_REACTION_ENEMY_CONTACT) {
+        mPendingReactions &= ~PENDING_REACTION_ENEMY_CONTACT;
         ReactToEnemyContact();
-    } else if (pendingReactions & REACTIVE_OBJECT_REACTION_PROJECTILE) {
-        mPendingReactions &= ~REACTIVE_OBJECT_REACTION_PROJECTILE;
+    } else if (pendingReactions & PENDING_REACTION_PROJECTILE) {
+        mPendingReactions &= ~PENDING_REACTION_PROJECTILE;
         ReactToProjectile();
-    } else if (pendingReactions & REACTIVE_OBJECT_REACTION_HAZARD) {
-        mPendingReactions &= ~REACTIVE_OBJECT_REACTION_HAZARD;
+    } else if (pendingReactions & PENDING_REACTION_HAZARD) {
+        mPendingReactions &= ~PENDING_REACTION_HAZARD;
         ReactToHazard();
-    } else if (pendingReactions & REACTIVE_OBJECT_REACTION_PLAYER_ATTACK) {
-        mPendingReactions &= ~REACTIVE_OBJECT_REACTION_PLAYER_ATTACK;
+    } else if (pendingReactions & PENDING_REACTION_PLAYER_ATTACK) {
+        mPendingReactions &= ~PENDING_REACTION_PLAYER_ATTACK;
         ReactToPlayerAttack();
-    } else if (pendingReactions & REACTIVE_OBJECT_REACTION_MOVING_PLAYER) {
-        mPendingReactions &= ~REACTIVE_OBJECT_REACTION_MOVING_PLAYER;
+    } else if (pendingReactions & PENDING_REACTION_MOVING_PLAYER) {
+        mPendingReactions &= ~PENDING_REACTION_MOVING_PLAYER;
         ReactToMovingPlayer();
-    } else if (pendingReactions & REACTIVE_OBJECT_REACTION_POWER_THREE_CONTACT) {
-        mPendingReactions &= ~REACTIVE_OBJECT_REACTION_POWER_THREE_CONTACT;
+    } else if (pendingReactions & PENDING_REACTION_POWER_THREE_CONTACT) {
+        mPendingReactions &= ~PENDING_REACTION_POWER_THREE_CONTACT;
         ReactToPowerThreeContact();
-    } else if (pendingReactions & REACTIVE_OBJECT_REACTION_STOMP) {
-        mPendingReactions &= ~REACTIVE_OBJECT_REACTION_STOMP;
+    } else if (pendingReactions & PENDING_REACTION_STOMP) {
+        mPendingReactions &= ~PENDING_REACTION_STOMP;
         ReactToStomp();
-    } else if (pendingReactions & REACTIVE_OBJECT_REACTION_GROUND_POUND_DIVE) {
-        mPendingReactions &= ~REACTIVE_OBJECT_REACTION_GROUND_POUND_DIVE;
+    } else if (pendingReactions & PENDING_REACTION_GROUND_POUND_DIVE) {
+        mPendingReactions &= ~PENDING_REACTION_GROUND_POUND_DIVE;
         ReactToGroundPoundDive();
-    } else if (pendingReactions & REACTIVE_OBJECT_REACTION_BLUE_SHELL_SLIDE) {
-        mPendingReactions &= ~REACTIVE_OBJECT_REACTION_BLUE_SHELL_SLIDE;
+    } else if (pendingReactions & PENDING_REACTION_BLUE_SHELL_SLIDE) {
+        mPendingReactions &= ~PENDING_REACTION_BLUE_SHELL_SLIDE;
         ReactToBlueShellSlide();
-    } else if (pendingReactions & REACTIVE_OBJECT_REACTION_SPIN_JUMP_CONTACT) {
-        mPendingReactions &= ~REACTIVE_OBJECT_REACTION_SPIN_JUMP_CONTACT;
+    } else if (pendingReactions & PENDING_REACTION_SPIN_JUMP_CONTACT) {
+        mPendingReactions &= ~PENDING_REACTION_SPIN_JUMP_CONTACT;
         ReactToSpinJumpContact();
-    } else if (pendingReactions & REACTIVE_OBJECT_REACTION_NET_ATTACK_CONTACT) {
-        mPendingReactions &= ~REACTIVE_OBJECT_REACTION_NET_ATTACK_CONTACT;
+    } else if (pendingReactions & PENDING_REACTION_NET_ATTACK_CONTACT) {
+        mPendingReactions &= ~PENDING_REACTION_NET_ATTACK_CONTACT;
         ReactToNetAttackContact();
     } else {
         if (topContact != 0 && (gNudgeRectMask & (1 << mContainingRectId))) {
@@ -1950,24 +1950,24 @@ void ReactiveObject::ReactToProjectile() {
 }
 
 BOOL ReactiveObject::TryRequestPlayerAttack(WorldObject *other) {
-    if (mFlags & REACTIVE_OBJECT_FLAG_BLOCK_PLAYER_ATTACK) {
+    if (mFlags & REACTIVE_FLAG_BLOCK_PLAYER_ATTACK) {
         return FALSE;
     }
     s32 difference = (mPos.x + mCenterOffset.x) - (other->mPos.x + other->mCenterOffset.x);
     mOwnerSlot = other->mOwnerSlot;
     mContactSide = (u32) (difference & 0x80000000) >> 31;
-    mPendingReactions |= REACTIVE_OBJECT_REACTION_PLAYER_ATTACK;
+    mPendingReactions |= PENDING_REACTION_PLAYER_ATTACK;
     return TRUE;
 }
 
 BOOL ReactiveObject::TryRequestMovingPlayer(SlotPlayer *other) {
-    if (mFlags & REACTIVE_OBJECT_FLAG_BLOCK_MOVING_PLAYER) {
+    if (mFlags & REACTIVE_FLAG_BLOCK_MOVING_PLAYER) {
         return FALSE;
     }
     s32 difference = (mPos.x + mCenterOffset.x) - (other->mPos.x + other->mCenterOffset.x);
     mOwnerSlot = other->mOwnerSlot;
     mContactSide = (u32) (difference & 0x80000000) >> 31;
-    mPendingReactions |= REACTIVE_OBJECT_REACTION_MOVING_PLAYER;
+    mPendingReactions |= PENDING_REACTION_MOVING_PLAYER;
     return TRUE;
 }
 
@@ -1978,7 +1978,7 @@ BOOL ReactiveObject::TryRequestNetAttackContact(SlotPlayer *other) {
     s32 difference = (mPos.x + mCenterOffset.x) - (other->mPos.x + other->mCenterOffset.x);
     mOwnerSlot = other->mOwnerSlot;
     mContactSide = (u32) (difference & 0x80000000) >> 31;
-    mPendingReactions |= REACTIVE_OBJECT_REACTION_NET_ATTACK_CONTACT;
+    mPendingReactions |= PENDING_REACTION_NET_ATTACK_CONTACT;
     return TRUE;
 }
 
@@ -2042,13 +2042,13 @@ void ReactiveObject::ReactToMovingPlayer() {
 }
 
 BOOL ReactiveObject::TryRequestPowerThreeContact(WorldObject *other) {
-    if (mFlags & REACTIVE_OBJECT_FLAG_BLOCK_POWER_THREE_CONTACT) {
+    if (mFlags & REACTIVE_FLAG_BLOCK_POWER_THREE_CONTACT) {
         return FALSE;
     }
     s32 difference = (mPos.x + mCenterOffset.x) - (other->mPos.x + other->mCenterOffset.x);
     mOwnerSlot = other->mOwnerSlot;
     mContactSide = (u32) (difference & 0x80000000) >> 31;
-    mPendingReactions |= REACTIVE_OBJECT_REACTION_POWER_THREE_CONTACT;
+    mPendingReactions |= PENDING_REACTION_POWER_THREE_CONTACT;
     return TRUE;
 }
 
@@ -2118,7 +2118,7 @@ BOOL ReactiveObject::TryRequestSpinJumpContact(WorldObject *other) {
     s32 difference = (mPos.x + mCenterOffset.x) - (other->mPos.x + other->mCenterOffset.x);
     mOwnerSlot = other->mOwnerSlot;
     mContactSide = (u32) (difference & 0x80000000) >> 31;
-    mPendingReactions |= REACTIVE_OBJECT_REACTION_SPIN_JUMP_CONTACT;
+    mPendingReactions |= PENDING_REACTION_SPIN_JUMP_CONTACT;
     return TRUE;
 }
 
@@ -2140,7 +2140,7 @@ void ReactiveObject::RequestStomp(ColliderObject *other) {
     s32 difference = (mPos.x + mCenterOffset.x) - (other->mPos.x + other->mCenterOffset.x);
     mOwnerSlot = other->mOwnerSlot;
     mContactSide = (u32) (difference & 0x80000000) >> 31;
-    mPendingReactions |= REACTIVE_OBJECT_REACTION_STOMP;
+    mPendingReactions |= PENDING_REACTION_STOMP;
 }
 
 void ReactiveObject::ReactToStomp() {}
@@ -2209,13 +2209,13 @@ void ReactiveObject::BurstAndRequestEnd() {
 }
 
 BOOL ReactiveObject::TryRequestBlueShellSlide(WorldObject *other) {
-    if (mFlags & REACTIVE_OBJECT_FLAG_BLOCK_BLUE_SHELL_SLIDE) {
+    if (mFlags & REACTIVE_FLAG_BLOCK_BLUE_SHELL_SLIDE) {
         return FALSE;
     }
     s32 difference = (mPos.x + mCenterOffset.x) - (other->mPos.x + other->mCenterOffset.x);
     mOwnerSlot = other->mOwnerSlot;
     mContactSide = (u32) (difference & 0x80000000) >> 31;
-    mPendingReactions |= REACTIVE_OBJECT_REACTION_BLUE_SHELL_SLIDE;
+    mPendingReactions |= PENDING_REACTION_BLUE_SHELL_SLIDE;
     return TRUE;
 }
 
@@ -2288,12 +2288,12 @@ void ReactiveObject::StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verti
     mVelocity.z = 0;
     mTargetVelocity.y = -0x4000;
     mMainTileContact.mContactFlags = 0;
-    mBehaviorState = REACTIVE_OBJECT_STATE_DEFEATED_FLIGHT;
+    mBehaviorState = BEHAVIOR_STATE_DEFEATED_FLIGHT;
 }
 
 void ReactiveObject::StartDefeatedFlightWithSound(s32 velocityX, s32 velocityY, s32 verticalAcceleration) {
     StartDefeatedFlight(velocityX, velocityY, verticalAcceleration, 0);
-    mBehaviorState = REACTIVE_OBJECT_STATE_SOUND_STARTED_FLIGHT;
+    mBehaviorState = BEHAVIOR_STATE_SOUND_STARTED_FLIGHT;
     StartSoundId(SE_PLY_STAR_ATTACK, &mPos);
 }
 
@@ -2333,7 +2333,7 @@ void ReactiveObject::AdvancePositionByAngle() {
 
 void ReactiveObject::RefreshFallSlowdownAndAddRipple(s32 normalAcceleration) {
     RefreshFallSlowdownOrEnd(&mPos, normalAcceleration);
-    if (mFlags & REACTIVE_OBJECT_FLAG_ADD_RIPPLE) {
+    if (mFlags & REACTIVE_FLAG_ADD_RIPPLE) {
         AddCrossingRippleAndEmitters(mPos, &mPrevPos, mRippleAmplitudeIndex, TRUE);
     }
 }
@@ -2581,7 +2581,7 @@ ReactiveObject *CreateObjectFromEntry(ObjectEntry *entry, ObjectKindRow *kindRow
                 createdObject->mViewBoundsSize.mX = createdObject->mEndBoundsSize.mX;
                 createdObject->mViewBoundsSize.mY = createdObject->mEndBoundsSize.mY;
             }
-            createdObject->mBehaviorState = REACTIVE_OBJECT_STATE_NORMAL;
+            createdObject->mBehaviorState = BEHAVIOR_STATE_NORMAL;
             createdObject->mUnk_348 = slot;
         }
         *entryFlags |= 1;
@@ -3001,7 +3001,7 @@ void CreateEntryObjectsByRectId(s32 slot) {
                             }
                         }
                     }
-                    if (kindRow->mExtraFlags & OBJECT_KIND_ROW_EXTRA_FLAG_COUNTS_AS_HIT) {
+                    if (kindRow->mExtraFlags & ROW_EXTRA_FLAG_COUNTS_AS_HIT) {
                         hitCount++;
                     } else {
                         entryCenterX = (entryCursor->mTileX + kindRow->mRectOffsetX << 4) +
@@ -3120,7 +3120,7 @@ void CreateEntryObjectsFromRectTable(s32 slot) {
                     }
                 }
             }
-            if (kindRow->mExtraFlags & OBJECT_KIND_ROW_EXTRA_FLAG_COUNTS_AS_HIT) {
+            if (kindRow->mExtraFlags & ROW_EXTRA_FLAG_COUNTS_AS_HIT) {
                 hitCount++;
             } else {
                 entryCenterX = (entryCursor->mTileX + kindRow->mRectOffsetX << 4) +
@@ -3226,7 +3226,7 @@ BOOL ReactiveObject::IsOutsideView() {
     if (mAlwaysInView != 0) {
         return FALSE;
     }
-    if (mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
+    if (mBehaviorState == BEHAVIOR_STATE_BEING_CARRIED) {
         return FALSE;
     }
     viewBounds.mOffsetX = mBoundsOffset.mX << 12;
@@ -3588,7 +3588,7 @@ void ReactiveObject::PlaceAtCarrier(s32 depth, s32 vertical, s32 horizontal) {
 }
 
 u32 ReactiveObject::TryFollowCarrier(s32 depth, s32 vertical, s32 horizontal) {
-    if (mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED && mOwnerSlot != -1 &&
+    if (mBehaviorState == BEHAVIOR_STATE_BEING_CARRIED && mOwnerSlot != -1 &&
         !(mThrowRequestBits & 1)) {
         PlaceAtCarrier(depth, vertical, horizontal);
         return 2;
@@ -3703,11 +3703,11 @@ void ResolveSlideOrThrownContact(Collider *ownCollider, Collider *otherCollider)
         }
         if ((u16) (ownCollider->mContactSecondCategoryBits & COLLIDER_NONZERO_SECOND_CATEGORY_BITS) != 0) {
             ownObject->mContactSide = leftOfOtherFlag;
-            ownObject->mPendingReactions |= REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+            ownObject->mPendingReactions |= PENDING_REACTION_ENEMY_CONTACT;
         }
         viewOfS->mContactSide = leftOfOtherFlag ^ 1;
         otherObject->SetOwnerSlot(ownObject->mOwnerSlot);
-        viewOfS->mPendingReactions |= REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+        viewOfS->mPendingReactions |= PENDING_REACTION_ENEMY_CONTACT;
         ownCollider->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
         if (viewOfS->mScoreKind == REACTIVE_OBJECT_SCORE_KIND_NO_SCORE) {
             return;
@@ -3824,10 +3824,10 @@ void ResolveCarriedContact(Collider *ownCollider, Collider *otherCollider) {
         }
         StartSoundId(SE_EMY_KAME_KERU, &ownObject->mPos);
         ownObject->mContactSide = contactSide;
-        ownObject->mPendingReactions |= REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+        ownObject->mPendingReactions |= PENDING_REACTION_ENEMY_CONTACT;
         otherObject->mContactSide = contactSide ^ 1;
         otherObject->SetOwnerSlot(ownObject->mOwnerSlot);
-        otherObject->mPendingReactions |= REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+        otherObject->mPendingReactions |= PENDING_REACTION_ENEMY_CONTACT;
         ownCollider->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
         return;
     }
@@ -3954,7 +3954,7 @@ u16 GetProcessKindByKindIndex(u32 index) {
 }
 
 void ReactiveObject::UpdateScalePulse() {
-    if (mFlags & REACTIVE_OBJECT_FLAG_NO_SCALE_PULSE) {
+    if (mFlags & REACTIVE_FLAG_NO_SCALE_PULSE) {
         return;
     }
     if ((u16) (mCollider.mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SCALE_PULSE)) {
@@ -3977,7 +3977,7 @@ void ReactiveObject::UpdateScalePulse() {
 }
 
 void ReactiveObject::RefreshDrawScale() {
-    if (mFlags & REACTIVE_OBJECT_FLAG_NO_SCALE_PULSE) {
+    if (mFlags & REACTIVE_FLAG_NO_SCALE_PULSE) {
         mDrawScale.x = mScale.x;
         mDrawScale.y = mScale.y;
         mDrawScale.z = mScale.z;
@@ -4150,7 +4150,7 @@ s32 ReactiveObject::RefreshSideContactsByMove() {
     s32 contactResult = mMainTileContact.RefreshSideContactFlagsAndStorePrev(&directionSign, 0);
     directionSign = gSignByDirection[(u8) (moveDirection ^ 1)];
     mMainTileContact.RefreshSideContactFlagsAndStorePrev(&directionSign, 0x40000000);
-    if (mPushedSideBits & (COLLIDER_OBJECT_PUSHED_SIDE_RIGHT_OF_CENTER | COLLIDER_OBJECT_PUSHED_SIDE_LEFT_OF_CENTER)) {
+    if (mPushedSideBits & (COLLIDER_PUSHED_SIDE_RIGHT_OF_CENTER | COLLIDER_PUSHED_SIDE_LEFT_OF_CENTER)) {
         mMainTileContact.RefreshSideContactFlagsAndStorePrev(&directionSign, 0);
     }
     return contactResult;
@@ -4159,22 +4159,22 @@ s32 ReactiveObject::RefreshSideContactsByMove() {
 BOOL ReactiveObject::IsPushedIntoSurface() {
     u8 pushedSides = mPushedSideBits;
     if (pushedSides != 0) {
-        if ((u8) (pushedSides & COLLIDER_OBJECT_PUSHED_SIDE_RIGHT_OF_CENTER)) {
+        if ((u8) (pushedSides & COLLIDER_PUSHED_SIDE_RIGHT_OF_CENTER)) {
             if (mMainTileContact.mContactFlags & TILE_CONTACT_SIDE_RIGHT_MASK) {
                 return TRUE;
             }
         }
-        if ((u8) (pushedSides & COLLIDER_OBJECT_PUSHED_SIDE_LEFT_OF_CENTER)) {
+        if ((u8) (pushedSides & COLLIDER_PUSHED_SIDE_LEFT_OF_CENTER)) {
             if (mMainTileContact.mContactFlags & TILE_CONTACT_SIDE_LEFT_MASK) {
                 return TRUE;
             }
         }
-        if ((u8) (pushedSides & COLLIDER_OBJECT_PUSHED_SIDE_TOP_CONTACT)) {
+        if ((u8) (pushedSides & COLLIDER_PUSHED_SIDE_TOP_CONTACT)) {
             if (mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) {
                 return TRUE;
             }
         }
-        if ((u8) (pushedSides & COLLIDER_OBJECT_PUSHED_SIDE_UNDERSIDE_CONTACT)) {
+        if ((u8) (pushedSides & COLLIDER_PUSHED_SIDE_UNDERSIDE_CONTACT)) {
             if (mMainTileContact.mContactFlags & TILE_CONTACT_UNDERSIDE_MASK) {
                 return TRUE;
             }
@@ -4196,7 +4196,7 @@ void ReactiveObject::RequestEndOnEvent(SlotPlayer *other) {
     Vector posCopy = mPos;
     Vector &centerOffset = mCenterOffset;
     SlotPlayer *aView = other;
-    if (!(mFlags & REACTIVE_OBJECT_FLAG_BLOCK_END_ON_EVENT)) {
+    if (!(mFlags & REACTIVE_FLAG_BLOCK_END_ON_EVENT)) {
         if (aView->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_LIMIT) {
             aView->mStompChainCount = aView->mStompChainCount + 1;
         }
@@ -4216,7 +4216,7 @@ void ReactiveObject::RequestEndOnEvent(SlotPlayer *other) {
 
 BOOL ReactiveObject::TryRequestGroundPoundDive(SlotPlayer *other) {
     s32 difference = (mPos.x + mCenterOffset.x) - (other->mPos.x + other->mCenterOffset.x);
-    if (mFlags & REACTIVE_OBJECT_FLAG_BLOCK_GROUND_POUND_DIVE) {
+    if (mFlags & REACTIVE_FLAG_BLOCK_GROUND_POUND_DIVE) {
         return FALSE;
     }
     if (other->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
@@ -4224,7 +4224,7 @@ BOOL ReactiveObject::TryRequestGroundPoundDive(SlotPlayer *other) {
     }
     mOwnerSlot = other->mOwnerSlot;
     mContactSide = (u32) (difference & 0x80000000) >> 31;
-    mPendingReactions |= REACTIVE_OBJECT_REACTION_GROUND_POUND_DIVE;
+    mPendingReactions |= PENDING_REACTION_GROUND_POUND_DIVE;
     return TRUE;
 }
 

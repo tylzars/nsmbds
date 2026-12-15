@@ -125,12 +125,12 @@ BOOL IYukidama::AdvanceRollAndGrow(s32 funcArgument) {
             StartSoundIdUnlessRunning(SE_OBJ_YUKIDAMA_ROLL, &mPos);
         }
         if (mMainTileContact.RefreshContactFlags(topContactResult) != 0) {
-            mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+            mPendingReactions = mPendingReactions | PENDING_REACTION_ENEMY_CONTACT;
             return TRUE;
         }
         mMainTileContact.RefreshSideContactFlags(NULL, 0);
         if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
-            mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+            mPendingReactions = mPendingReactions | PENDING_REACTION_ENEMY_CONTACT;
             return TRUE;
         }
         if (mVelocity.x > 0) {
@@ -157,7 +157,7 @@ BOOL ResolveIYukidamaContact(Collider *ownerCollider, Collider *otherCollider) {
             IsInvincibleTimerSet(gInvincibleTimers[otherObject->mOwnerSlot]) != 0 ||
             (slotPlayer->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
             ownerObject->mContactSide = isRightOfOther ^ 1;
-            ownerObject->mPendingReactions = ownerObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+            ownerObject->mPendingReactions = ownerObject->mPendingReactions | PENDING_REACTION_ENEMY_CONTACT;
         } else {
             slotPlayer->TryTakeDamage(ownerObject, 0, 0x4000, 0);
         }
@@ -166,7 +166,7 @@ BOOL ResolveIYukidamaContact(Collider *ownerCollider, Collider *otherCollider) {
         if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_SLIDING) != 0 ||
             reactiveObject->mKindNumber == PROCESS_KIND_I_YUKIDAMA) {
             reactiveObject->mContactSide = isRightOfOther;
-            reactiveObject->mPendingReactions = reactiveObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+            reactiveObject->mPendingReactions = reactiveObject->mPendingReactions | PENDING_REACTION_ENEMY_CONTACT;
             StartSoundId(SE_EMY_KAME_KERU, &ownerObject->mPos);
         }
     }
@@ -275,14 +275,14 @@ BOOL IYukidama::AdvanceDefeatedFlightState() {
     AdvanceVelocityY();
     AdvancePositionByAngle();
     RefreshFallSlowdownAndAddRipple(-0x300);
-    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_BOUNDS_END) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_FLAG_NO_BOUNDS_END) << 15) >> 16);
     return TRUE;
 }
 
 BOOL IYukidama::AdvanceSoundStartedFlightState() {
     AdvancePosByVelocity();
     AdvanceVelocityY();
-    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_BOUNDS_END) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_FLAG_NO_BOUNDS_END) << 15) >> 16);
     return TRUE;
 }
 

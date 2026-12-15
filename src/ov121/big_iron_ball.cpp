@@ -183,7 +183,7 @@ BOOL ResolveBigIronBallContact(Collider *selfCollider, Collider *otherCollider) 
             } else {
                 otherObject->mContactSide = rightOfOther;
                 otherObject->mPendingReactions =
-                    otherObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+                    otherObject->mPendingReactions | PENDING_REACTION_ENEMY_CONTACT;
                 if (otherObject->mKindNumber == PROCESS_KIND_IRON_BALL) {
                     StartSoundId(SE_OBJ_BIG_ROCK_CRASH, &ball->mPos);
                 } else {

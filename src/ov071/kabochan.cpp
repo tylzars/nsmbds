@@ -136,7 +136,7 @@ void Kabochan::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactive
         mKabochanNsbtp.mAnimationObject->mFrame = 0x1000;
         if (mStompsRemaining == 0) {
             StartSoundId(SE_EMY_KABO_BREAK, &mPos);
-            mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
+            mPendingReactions = mPendingReactions | PENDING_REACTION_STOMP;
             return;
         }
         StartSoundId(SE_EMY_KABO_HIBI, &mPos);

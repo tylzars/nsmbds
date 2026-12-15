@@ -413,7 +413,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
                 if (mStepTimer == 0) {
                     u32 courseEndFlags = gCourseEndFlags;
                     gScreenTransitionHolder.mScreenTransition.mPlacementKind =
-                        SCREEN_TRANSITION_PLACEMENT_KIND_SLOT_TILE_ALIGNED_BY_POWER;
+                        TRANSITION_PLACEMENT_SLOT_TILE_BY_POWER;
                     gCourseEndFlags = courseEndFlags | 0x10;
                     mCarriedState = KOOPA_KEY_CARRIED_DONE;
                 }

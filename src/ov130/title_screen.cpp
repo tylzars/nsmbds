@@ -132,10 +132,10 @@ s32 TitleScreen::TryInitOnCreate() {
         } else {
             gHasReadBlocks = 1;
             if ((gSaveCache.mValueTableBlock.mDefaultsPackedFlags &
-                 VALUE_TABLE_BLOCK_FLAG_DEFAULTS_PACKED_AFTER_READ) == 0) {
+                 VALUE_TABLE_BLOCK_FLAG_PACKED_AFTER_READ) == 0) {
                 PackRecordDefaultValues();
                 gSaveCache.mValueTableBlock.mDefaultsPackedFlags = gSaveCache.mValueTableBlock.mDefaultsPackedFlags |
-                                                                   VALUE_TABLE_BLOCK_FLAG_DEFAULTS_PACKED_AFTER_READ;
+                                                                   VALUE_TABLE_BLOCK_FLAG_PACKED_AFTER_READ;
             }
         }
     }

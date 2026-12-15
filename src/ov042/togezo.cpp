@@ -596,7 +596,7 @@ void Togezo::StartSlideFromStriker(SlotPlayer *striker) {
         mMainTileContact.SetBoundsFromObject(this, &gCeilingSlideTopBounds, &mUndersideBounds, &mSideBounds, NULL);
     }
     mMainTileContact.mOwnerSlot = mOwnerSlot;
-    mBehaviorState = REACTIVE_OBJECT_STATE_SLIDE;
+    mBehaviorState = BEHAVIOR_STATE_SLIDE;
 }
 
 BOOL Togezo::AdvanceThrownReverseKeepSpeedState() {

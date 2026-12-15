@@ -393,7 +393,7 @@ void Hanabi::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveOb
         if (stompResult == 1) {
             mOwnerSlot = reactiveObject->mOwnerSlot;
             mContactSide = mFacing;
-            mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
+            mPendingReactions = mPendingReactions | PENDING_REACTION_STOMP;
         }
     } else {
         if (GetBlueShellSlideKind(reactiveObject) == 1) {
@@ -467,7 +467,7 @@ BOOL Hanabi::AdvanceDefeatedFlightState() {
     AdvanceVelocityY();
     AdvancePosByVelocity();
     AdvanceVisualsAfterMove();
-    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_BOUNDS_END) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_FLAG_NO_BOUNDS_END) << 15) >> 16);
     return TRUE;
 }
 
@@ -530,7 +530,7 @@ void ResolveHanabiContact(Collider *ownCollider, Collider *otherCollider) {
         }
         otherObject->mContactSide = isLeftOfOther ^ 1;
         otherObject->SetOwnerSlot(hanabi->mTargetSlot);
-        otherObject->mPendingReactions = otherObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+        otherObject->mPendingReactions = otherObject->mPendingReactions | PENDING_REACTION_ENEMY_CONTACT;
         ownCollider->mDisabledBits = ownCollider->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
         if (otherObject->mScoreKind == REACTIVE_OBJECT_SCORE_KIND_NO_SCORE) {
             return;

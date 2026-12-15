@@ -2278,7 +2278,7 @@ void ExplodeBombheiOnContact(Chorotank *chorotank, ReactiveObject *other) {
     if (other->mKindNumber != PROCESS_KIND_BOMBHEI) {
         return;
     }
-    if (other->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
+    if (other->mBehaviorState == BEHAVIOR_STATE_BEING_CARRIED) {
         return;
     }
     Bombhei *bomb = (Bombhei *) other;
@@ -2315,7 +2315,7 @@ void ResolveTireContact(Chorotank *chorotank, ColliderObject *contactObject) {
         if (object->mKindNumber != PROCESS_KIND_BOMBHEI) {
             return;
         }
-        if (object->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
+        if (object->mBehaviorState == BEHAVIOR_STATE_BEING_CARRIED) {
             return;
         }
         if ((object->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
@@ -2501,7 +2501,7 @@ void ResolveFirstShotColliderContact(Chorotank *chorotank, ColliderObject *conta
         if (object->mKindNumber != PROCESS_KIND_BOMBHEI) {
             return;
         }
-        if (object->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
+        if (object->mBehaviorState == BEHAVIOR_STATE_BEING_CARRIED) {
             return;
         }
         if ((object->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {

@@ -775,7 +775,7 @@ void Jugem::ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject
             return;
         }
         mOwnerSlot = player->mOwnerSlot;
-        mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
+        mPendingReactions = mPendingReactions | PENDING_REACTION_STOMP;
         return;
     }
     if (IsJugemFuncEqual(&mCurrentFunc, &Jugem::AdvanceCarryRider)) {
@@ -790,7 +790,7 @@ void Jugem::ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject
             return;
         }
         mOwnerSlot = player->mOwnerSlot;
-        mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
+        mPendingReactions = mPendingReactions | PENDING_REACTION_STOMP;
     } else {
         if (GetBlueShellSlideKind(otherObject) == 1) {
             return;

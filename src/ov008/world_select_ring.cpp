@@ -153,12 +153,12 @@ void WorldSelectRing::AdvanceSelection() {
     }
     if ((pressedBits & 0x10) != 0) {
         mIsSlideReversed = 0;
-        SetState(WORLD_SELECT_RING_STATE_SLIDE_OFFSET_AND_SELECTED_INDEX);
+        SetState(WORLD_SELECT_RING_STATE_SLIDE_OFFSET);
         return;
     }
     if ((pressedBits & 0x20) != 0) {
         mIsSlideReversed = 1;
-        SetState(WORLD_SELECT_RING_STATE_SLIDE_OFFSET_AND_SELECTED_INDEX);
+        SetState(WORLD_SELECT_RING_STATE_SLIDE_OFFSET);
     }
 }
 

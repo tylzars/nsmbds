@@ -74,7 +74,7 @@ void BumpingBlock::RecordContactSlotAndStrikeObject(BumpingBlock *block, Collide
         return;
     }
     ReactiveObject *reactiveObject = (ReactiveObject *) touchingObject;
-    if (reactiveObject->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
+    if (reactiveObject->mBehaviorState == BEHAVIOR_STATE_BEING_CARRIED) {
         return;
     }
     if (block->mBumpDisabled != 0) {
@@ -100,7 +100,7 @@ void BumpingBlock::RecordContactSlotAndStrikeObject(BumpingBlock *block, Collide
         block->mChainCount = chainCount;
     }
     reactiveObject->SetOwnerSlot(block->mOwnerSlot);
-    reactiveObject->mPendingReactions = reactiveObject->mPendingReactions | REACTIVE_OBJECT_REACTION_HAZARD;
+    reactiveObject->mPendingReactions = reactiveObject->mPendingReactions | PENDING_REACTION_HAZARD;
     reactiveObject->mHazardSide = block->IsRightOfOther(reactiveObject);
     if (reactiveObject->mKindNumber != PROCESS_KIND_CONTENT_OBJECT) {
         return;
@@ -137,7 +137,7 @@ void BumpingBlock::RecordContactSlotAndMarkContent(BumpingBlock *block, Collider
         return;
     }
     ReactiveObject *reactiveObject = (ReactiveObject *) touchingObject;
-    if (reactiveObject->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
+    if (reactiveObject->mBehaviorState == BEHAVIOR_STATE_BEING_CARRIED) {
         return;
     }
     if (block->mBumpDisabled != 0) {

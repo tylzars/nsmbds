@@ -1,4 +1,5 @@
 #pragma once
 #include "types.h"
 
-#define SECOND_STARTUP_SCREEN_STATE_AFTER_VALUE_TABLE_READ 7
+// Set once the value table block has been read.
+#define SECOND_STARTUP_SCREEN_STATE_READ_DONE 7

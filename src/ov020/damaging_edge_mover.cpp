@@ -236,7 +236,7 @@ void ResolveEdgeTopContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher) {
         return;
     }
     if (IsGroupEqual(toucher->mGroup, 2)) {
-        (toucher)->mPushedSideBits |= COLLIDER_OBJECT_PUSHED_SIDE_UNDERSIDE_CONTACT;
+        (toucher)->mPushedSideBits |= COLLIDER_PUSHED_SIDE_UNDERSIDE_CONTACT;
         return;
     }
     if (!IsGroupEqual(toucher->mGroup, 1)) {
@@ -260,7 +260,7 @@ void ResolveEdgeUndersideContact(DamagingEdgeMover *edgeMover, SlotPlayer *touch
         return;
     }
     if (IsGroupEqual(toucher->mGroup, 2)) {
-        (toucher)->mPushedSideBits |= COLLIDER_OBJECT_PUSHED_SIDE_TOP_CONTACT;
+        (toucher)->mPushedSideBits |= COLLIDER_PUSHED_SIDE_TOP_CONTACT;
         return;
     }
     if (!IsGroupEqual(toucher->mGroup, 1)) {
@@ -293,9 +293,9 @@ void ResolveEdgeSideContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher) {
             pushCenter += edgeMover->mAxisOffset;
         }
         if (pushedHorizontal < pushCenter) {
-            (toucher)->mPushedSideBits |= COLLIDER_OBJECT_PUSHED_SIDE_LEFT_OF_CENTER;
+            (toucher)->mPushedSideBits |= COLLIDER_PUSHED_SIDE_LEFT_OF_CENTER;
         } else {
-            (toucher)->mPushedSideBits |= COLLIDER_OBJECT_PUSHED_SIDE_RIGHT_OF_CENTER;
+            (toucher)->mPushedSideBits |= COLLIDER_PUSHED_SIDE_RIGHT_OF_CENTER;
         }
         return;
     }
@@ -812,7 +812,7 @@ BOOL DamagingEdgeMover::IsOutsideView() {
     if (mAlwaysInView != 0) {
         return FALSE;
     }
-    if (mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
+    if (mBehaviorState == BEHAVIOR_STATE_BEING_CARRIED) {
         return FALSE;
     }
     Vector viewPos(mPos);

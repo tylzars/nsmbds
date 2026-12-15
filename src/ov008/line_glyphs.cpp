@@ -1312,7 +1312,7 @@ void StartGroupLines(s32 groupIndex) {
 BOOL AdvanceToNextGroup(void) {
     gGroupIndex = gGroupIndex + 1;
     if (gGroupIndex >= gGroupCount) {
-        gSubScreenState = SUB_SCREEN_STATE_UNTIL_BLEND_FADE_REQUEST;
+        gSubScreenState = SUB_SCREEN_STATE_UNTIL_BLEND_REQUEST;
         return FALSE;
     }
     gGlyphCount = 0;
@@ -1600,13 +1600,13 @@ void AdvanceSubScreenState(void) {
             break;
         case SUB_SCREEN_STATE_UNTIL_LINES_AT_HOME:
             if (AdvanceLinesToHome() != 0) {
-                gSubScreenState = SUB_SCREEN_STATE_UNTIL_TIMER_START_FLY_OFF;
+                gSubScreenState = SUB_SCREEN_STATE_UNTIL_TIMER_FLY_OFF;
             }
             if (gStateTimer > 0) {
                 gStateTimer--;
             }
             break;
-        case SUB_SCREEN_STATE_UNTIL_TIMER_START_FLY_OFF:
+        case SUB_SCREEN_STATE_UNTIL_TIMER_FLY_OFF:
             if (gStateTimer > 0) {
                 gStateTimer--;
                 break;
@@ -1638,7 +1638,7 @@ void AdvanceSubScreenState(void) {
                 AdvanceLinesToHome();
             }
             break;
-        case SUB_SCREEN_STATE_UNTIL_BLEND_FADE_REQUEST:
+        case SUB_SCREEN_STATE_UNTIL_BLEND_REQUEST:
             if (gIsSubBlendFadeRequested != 0) {
                 StartSubBlendFade();
             }

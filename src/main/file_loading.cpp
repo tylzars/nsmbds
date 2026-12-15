@@ -282,7 +282,7 @@ void ScreenTransition::SetupTransition(u8 mode, s32 isPositiveBrightness, s32 se
     mDisplayRestoreTimer = 4;
     gTransitionFrameCountOverride = 0;
     mSkipLevelStep = 0;
-    mPlacementKind = SCREEN_TRANSITION_PLACEMENT_KIND_CAMERA_CENTERED;
+    mPlacementKind = TRANSITION_PLACEMENT_CAMERA_CENTERED;
     screenFlagsPtr = &mScreenFlags[currentSlot];
     if ((u8) (*screenFlagsPtr & 1) != 0) {
         switch (mMode) {

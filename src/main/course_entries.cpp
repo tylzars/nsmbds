@@ -87,27 +87,27 @@ u32 ResolveEntryAtPositionForSlot(s32 positionX, s32 positionY, s32 slot) {
                 height = 0x10000;
                 break;
 
-            case COURSE_ENTRY_ENTRANCE_TYPE_EXIT_WITHOUT_DOOR:
+            case COURSE_ENTRY_TYPE_EXIT_WITHOUT_DOOR:
 
-            case COURSE_ENTRY_ENTRANCE_TYPE_EXIT_PIPE_UP_SHORT:
+            case COURSE_ENTRY_TYPE_EXIT_PIPE_UP_SHORT:
 
-            case COURSE_ENTRY_ENTRANCE_TYPE_EXIT_PIPE_DOWN_SHORT:
+            case COURSE_ENTRY_TYPE_EXIT_PIPE_DOWN_SHORT:
 
-            case COURSE_ENTRY_ENTRANCE_TYPE_EXIT_PIPE_LEFT_SHORT:
+            case COURSE_ENTRY_TYPE_EXIT_PIPE_LEFT_SHORT:
 
-            case COURSE_ENTRY_ENTRANCE_TYPE_EXIT_PIPE_RIGHT_SHORT:
+            case COURSE_ENTRY_TYPE_EXIT_PIPE_RIGHT_SHORT:
                 width = 0x10000;
                 height = 0x10000;
                 break;
 
-            case COURSE_ENTRY_ENTRANCE_TYPE_EXIT_SECOND_DOOR:
+            case COURSE_ENTRY_TYPE_EXIT_SECOND_DOOR:
                 width = 0x30000;
                 height = 0x10000;
                 break;
 
-            case COURSE_ENTRY_ENTRANCE_TYPE_EXIT_PIPE_LEFT:
+            case COURSE_ENTRY_TYPE_EXIT_PIPE_LEFT:
 
-            case COURSE_ENTRY_ENTRANCE_TYPE_EXIT_PIPE_RIGHT:
+            case COURSE_ENTRY_TYPE_EXIT_PIPE_RIGHT:
                 width = 0x10000;
                 height = 0x20000;
                 break;

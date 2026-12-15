@@ -28,7 +28,7 @@ BOOL LoadWorldMapFiles(void);
 
 void SetNodeKindFromNode(WorldMap *unusedArgument, s32 nodeIndex);
 
-#define WORLD_MAP_CAMERA_STATE_FOLLOW_SCROLL_TARGET 0
+#define WORLD_MAP_CAMERA_STATE_FOLLOW_SCROLL 0
 
 class WorldMapCamera : public CameraPose {
 public:

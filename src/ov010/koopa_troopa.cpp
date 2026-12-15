@@ -744,7 +744,7 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, SlotPlayer *other
         if (IsKoopaTroopaFuncEqual(&mCurrentFunc, HandlerFor(HANDLER_UNTIL_COUNTER_ENDS_BLUE_SHELL_ON_RESTING)) != 0) {
             mContactSide = contactSide;
             mOwnerSlot = other->mOwnerSlot;
-            mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_BLUE_SHELL_SLIDE;
+            mPendingReactions = mPendingReactions | PENDING_REACTION_BLUE_SHELL_SLIDE;
             return;
         }
         if (this->ResolveStompContact(collider, 0x480, 1, 0) == 1) {
@@ -760,7 +760,7 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, SlotPlayer *other
             }
             if ((mCreationParam & 3) > 1) {
                 mOwnerSlot = other->mOwnerSlot;
-                mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
+                mPendingReactions = mPendingReactions | PENDING_REACTION_STOMP;
                 return;
             }
             SetCurrentFunc(HandlerFor(HANDLER_UNTIL_COUNTER_ENDS_BLUE_SHELL_STOMP));
@@ -805,7 +805,7 @@ void KoopaTroopa::ResolveContactWithPlayer(Collider *collider, SlotPlayer *other
         }
         if ((mCreationParam & 3) > 1) {
             mOwnerSlot = other->mOwnerSlot;
-            mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
+            mPendingReactions = mPendingReactions | PENDING_REACTION_STOMP;
             return;
         }
         SetCurrentFunc(HandlerFor(HANDLER_UNTIL_COUNTER_ENDS_PLAYER_STOMP));
@@ -897,11 +897,11 @@ s32 KoopaTroopa::DrawObject() {
 s32 KoopaTroopa::ReactToHazard() {
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
     if (mBehaviorState != 0) {
-        if (mBehaviorState == REACTIVE_OBJECT_STATE_SLIDE) {
+        if (mBehaviorState == BEHAVIOR_STATE_SLIDE) {
             StopSlide();
-        } else if (mBehaviorState == REACTIVE_OBJECT_STATE_THROWN_REVERSE_KEEP_SPEED) {
+        } else if (mBehaviorState == BEHAVIOR_STATE_THROWN_REVERSE_KEEP_SPEED) {
             StopBeingThrown();
-        } else if (mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
+        } else if (mBehaviorState == BEHAVIOR_STATE_BEING_CARRIED) {
             StopBeingCarried();
         }
         mBehaviorState = 0;
@@ -999,7 +999,7 @@ void KoopaTroopa::SetupDirectionAndKind(s32 direction, u32 kind) {
     KoopaTroopa::StartSlide();
     mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask & ~0x10;
     mFlags = 0x8000;
-    mBehaviorState = REACTIVE_OBJECT_STATE_SLIDE;
+    mBehaviorState = BEHAVIOR_STATE_SLIDE;
 }
 
 void KoopaTroopa::SetColliderFlag() {

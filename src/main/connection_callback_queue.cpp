@@ -441,20 +441,20 @@ void AdvanceConnection(void) {
         case CONNECTION_STATE_PARENT_ENTRY:
             AdvanceConnectionParentEntry();
             break;
-        case CONNECTION_STATE_EXCHANGE_RECORDS_UNTIL_LEVEL:
-            ExchangeAndReadParticipantRecords(SHARED_RECORD_PAYLOAD_CODE_EXCHANGE_UNTIL_LEVEL);
+        case CONNECTION_STATE_EXCHANGE_UNTIL_LEVEL:
+            ExchangeAndReadParticipantRecords(RECORD_PAYLOAD_EXCHANGE_UNTIL_LEVEL);
             CheckParticipantsAndSeeds();
             if (IsValueTwo(gConnectionLevel)) {
                 ClearOwnPayloadAndStartState6();
             }
             break;
-        case CONNECTION_STATE_EXCHANGE_RECORDS_BY_STAGE:
+        case CONNECTION_STATE_EXCHANGE_BY_REQUEST:
             if (gRequestedStage == 1) {
-                payloadCode = SHARED_RECORD_PAYLOAD_CODE_REQUEST_FIRST_STAGE;
+                payloadCode = RECORD_PAYLOAD_REQUEST_FIRST_STAGE;
             } else if (gRequestedStage == 2) {
-                payloadCode = SHARED_RECORD_PAYLOAD_CODE_REQUEST_SECOND_STAGE;
+                payloadCode = RECORD_PAYLOAD_REQUEST_SECOND_STAGE;
             } else {
-                payloadCode = SHARED_RECORD_PAYLOAD_CODE_EXCHANGE_BY_STAGE_NO_REQUEST;
+                payloadCode = RECORD_PAYLOAD_EXCHANGE_NO_REQUEST;
             }
             exchangeResult = ExchangeAndReadParticipantRecords(payloadCode);
             CheckParticipantsAndSeeds();

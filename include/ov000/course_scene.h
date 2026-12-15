@@ -38,7 +38,7 @@ extern u32 gCourseEndFlags;
 // gMenuPage values handled by the course menu input switch.
 #define COURSE_MENU_PAGE_WAIT_SUB_SCREEN 2
 
-#define COURSE_MENU_PAGE_FADE_OUT_AND_SUB_SCREEN_CHOICE 3
+#define COURSE_MENU_PAGE_FADE_OUT_SUB_SCREEN 3
 
 #define COURSE_MENU_PAGE_TWO_CHOICE_FIRST 4
 
@@ -53,11 +53,11 @@ extern u32 gCourseEndFlags;
 #define COURSE_MENU_PAGE_CONFIRM_ONLY_SECOND 9
 
 // DrawChoicePanelByKind panel kinds.
-#define COURSE_CHOICE_PANEL_KIND_SELECTED_EDGES 1
+#define COURSE_PANEL_KIND_SELECTED_EDGES 1
 
-#define COURSE_CHOICE_PANEL_KIND_SELECTED_EDGES_SECOND 2
+#define COURSE_PANEL_KIND_SELECTED_EDGES_SECOND 2
 
-#define COURSE_CHOICE_PANEL_KIND_SHIFTED_OAM 3
+#define COURSE_PANEL_KIND_SHIFTED_OAM 3
 
 extern u32 gCourseSceneFlags;
 extern LayoutFile *gAcquiredLayoutFile;
@@ -89,7 +89,7 @@ class SlotPlayer;
 
 // gCourseSceneFlags bit set by SlotPlayer and RoundBanner; UnblockExecuteAndSetUnblockedFlag clears it and then zeroes
 // gExecuteBlockedMask.
-#define COURSE_SCENE_FLAG_EXECUTE_UNBLOCK_PENDING 0x2000
+#define COURSE_SCENE_FLAG_UNBLOCK_PENDING 0x2000
 
 extern SlotPlayer *(*gNearestFinder)(s32 goalColumn, s32 goalRow, void *outColumn, void *outRow);
 

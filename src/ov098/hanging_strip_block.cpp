@@ -90,7 +90,7 @@ void HangingStripBlock::RecordContactAndScoreChain(HangingStripBlock *self, Coll
         return;
     }
     ReactiveObject *reactiveObject = (ReactiveObject *) contactObject;
-    if (reactiveObject->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
+    if (reactiveObject->mBehaviorState == BEHAVIOR_STATE_BEING_CARRIED) {
         return;
     }
     if (reactiveObject->mKindNumber == 250) {
@@ -115,7 +115,7 @@ void HangingStripBlock::RecordContactAndScoreChain(HangingStripBlock *self, Coll
         }
         self->mChainCount = chainCount;
     }
-    reactiveObject->mPendingReactions |= REACTIVE_OBJECT_REACTION_HAZARD;
+    reactiveObject->mPendingReactions |= PENDING_REACTION_HAZARD;
     reactiveObject->mHazardSide = ((reactiveObject->mPos.x - self->mPos.x) & 0x80000000) >> 31;
 }
 

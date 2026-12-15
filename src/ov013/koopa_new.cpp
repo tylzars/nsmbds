@@ -520,7 +520,7 @@ void KoopaNew::ResolveEnemyContact(Collider *collider, ReactiveObject *otherObje
     } else {
         otherObject->mContactSide = 0;
     }
-    otherObject->mPendingReactions = otherObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+    otherObject->mPendingReactions = otherObject->mPendingReactions | PENDING_REACTION_ENEMY_CONTACT;
 }
 
 void KoopaNew::ReactToProjectile() {

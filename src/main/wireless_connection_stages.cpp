@@ -35,7 +35,7 @@ void AdvanceConnectionParentEntry(void) {
             break;
         case 1:
             if (func_02046f9c()) {
-                gConnectionStep = CONNECTION_PARENT_ENTRY_STEP_EXCHANGE_PARTICIPANT_INFO;
+                gConnectionStep = PARENT_ENTRY_EXCHANGE_PARTICIPANT_INFO;
                 gOwnParticipantIndex = GetOwnParticipantIndex();
                 ResetStages();
             } else {
@@ -45,8 +45,8 @@ void AdvanceConnectionParentEntry(void) {
                 }
             }
             break;
-        case CONNECTION_PARENT_ENTRY_STEP_EXCHANGE_PARTICIPANT_INFO:
-            exchangeResult = ExchangeAndReadParticipantRecords(SHARED_RECORD_PAYLOAD_CODE_PARTICIPANT_INFO);
+        case PARENT_ENTRY_EXCHANGE_PARTICIPANT_INFO:
+            exchangeResult = ExchangeAndReadParticipantRecords(RECORD_PAYLOAD_PARTICIPANT_INFO);
             if (!(exchangeResult & 16)) {
                 UpdateParticipantFlagsAndCount();
                 if (exchangeResult & 1) {
@@ -84,18 +84,18 @@ void AdvanceConnectionStageExchange(void) {
                 gConnectionStep = 1;
             } else {
                 if (requestedStage == 1) {
-                    payloadCode = SHARED_RECORD_PAYLOAD_CODE_REQUEST_FIRST_STAGE;
+                    payloadCode = RECORD_PAYLOAD_REQUEST_FIRST_STAGE;
                 } else if (requestedStage == 2) {
-                    payloadCode = SHARED_RECORD_PAYLOAD_CODE_REQUEST_SECOND_STAGE;
+                    payloadCode = RECORD_PAYLOAD_REQUEST_SECOND_STAGE;
                 } else {
-                    payloadCode = SHARED_RECORD_PAYLOAD_CODE_REQUEST_OTHER_STAGE;
+                    payloadCode = RECORD_PAYLOAD_REQUEST_OTHER_STAGE;
                 }
                 exchangeResult = ExchangeAndReadParticipantRecords(payloadCode);
                 CheckParticipantsAndSeeds();
                 break;
             }
         case 1:
-            exchangeResult = ExchangeAndReadParticipantRecords(SHARED_RECORD_PAYLOAD_CODE_REQUEST_OTHER_STAGE);
+            exchangeResult = ExchangeAndReadParticipantRecords(RECORD_PAYLOAD_REQUEST_OTHER_STAGE);
             CheckParticipantsAndSeeds();
             break;
     }
@@ -161,16 +161,16 @@ u32 ExchangeAndReadParticipantRecords(u8 payloadCode) {
         record = (SharedRecord *) FindParticipantRecord(j);
         if (record != NULL) {
             switch (record->mPayloadCode) {
-                case SHARED_RECORD_PAYLOAD_CODE_EXCHANGE_UNTIL_LEVEL:
+                case RECORD_PAYLOAD_EXCHANGE_UNTIL_LEVEL:
                     if (j == 0) {
                         if (gConnectionState == CONNECTION_STATE_PARENT_ENTRY) {
-                            if (gConnectionStep == CONNECTION_PARENT_ENTRY_STEP_EXCHANGE_PARTICIPANT_INFO) {
+                            if (gConnectionStep == PARENT_ENTRY_EXCHANGE_PARTICIPANT_INFO) {
                                 resultBits |= 1;
                             }
                         }
                     }
                     break;
-                case SHARED_RECORD_PAYLOAD_CODE_PARTICIPANT_INFO: {
+                case RECORD_PAYLOAD_PARTICIPANT_INFO: {
                     ParticipantInfo *info = &gParticipantInfos[j];
                     info->mFavoriteColorAndParticipantIndex = record->mPayload.mInfo.mFavoriteColorAndParticipantIndex;
                     info->mNickNameLength = record->mPayload.mInfo.mNickNameLength;
@@ -181,15 +181,15 @@ u32 ExchangeAndReadParticipantRecords(u8 payloadCode) {
                     gParticipantInfos[j].mIsFilled = 1;
                     break;
                 }
-                case SHARED_RECORD_PAYLOAD_CODE_EXCHANGE_BY_STAGE_NO_REQUEST:
+                case RECORD_PAYLOAD_EXCHANGE_NO_REQUEST:
                     break;
-                case SHARED_RECORD_PAYLOAD_CODE_REQUEST_FIRST_STAGE:
+                case RECORD_PAYLOAD_REQUEST_FIRST_STAGE:
                     resultBits |= 2;
                     break;
-                case SHARED_RECORD_PAYLOAD_CODE_REQUEST_SECOND_STAGE:
+                case RECORD_PAYLOAD_REQUEST_SECOND_STAGE:
                     resultBits |= 4;
                     break;
-                case SHARED_RECORD_PAYLOAD_CODE_REQUEST_OTHER_STAGE:
+                case RECORD_PAYLOAD_REQUEST_OTHER_STAGE:
                     payloadCode51Count++;
                     break;
             }
@@ -400,7 +400,7 @@ void ShutDownConnection(void) {
         return;
     }
     if (connectionState == CONNECTION_STATE_PARENT_SESSION_STEP) {
-        gConnectionStep = CONNECTION_PARENT_SESSION_STEP_RESET_WHEN_DONE;
+        gConnectionStep = PARENT_SESSION_RESET_WHEN_DONE;
         gConnectionTimeoutCounter = 300;
         return;
     }
@@ -512,12 +512,12 @@ void SetOwnIndexLevelAndStartState5(void) {
     gOwnParticipantIndex = GetOwnParticipantIndex();
     gConnectionLevel = 1;
     gIsRecordExchangeStarted = 1;
-    StartConnectionState(CONNECTION_STATE_EXCHANGE_RECORDS_UNTIL_LEVEL);
+    StartConnectionState(CONNECTION_STATE_EXCHANGE_UNTIL_LEVEL);
 }
 
 void ClearOwnPayloadAndStartState6(void) {
     MI_CpuFill8(gOwnParticipantRecord.mPayload.mBytes, 0, sizeof(gOwnParticipantRecord.mPayload));
-    StartConnectionState(CONNECTION_STATE_EXCHANGE_RECORDS_BY_STAGE);
+    StartConnectionState(CONNECTION_STATE_EXCHANGE_BY_REQUEST);
 }
 
 void RunMessageThread(u32 entryArgument) {

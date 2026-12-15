@@ -1740,7 +1740,7 @@ BOOL ContentObject::TryInitOnCreate() {
     mCollisionSlotIndex = -1;
     mUnk_5bf = 0;
     mShakeTimer = 0;
-    mFlags = REACTIVE_OBJECT_FLAG_ADD_RIPPLE;
+    mFlags = REACTIVE_FLAG_ADD_RIPPLE;
     mPulseStep = CONTENT_PULSE_STEP_WAIT;
     mPulseTimer = CONTENT_PULSE_DELAY_FRAMES;
     mHeightLimited = 0;

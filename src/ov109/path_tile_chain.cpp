@@ -493,7 +493,7 @@ void PathTileChain::WriteEndTiles() {
     endPos = *secondEndPosPtr;
     gTileMapView->WriteTileValueFromTable(endPos.x >> 12 & 0xffff, -endPos.y >> 12 & 0xffff, 13, 0);
     mClearTilesPending = 0;
-    mPendingReactions |= REACTIVE_OBJECT_REACTION_STOMP;
+    mPendingReactions |= PENDING_REACTION_STOMP;
 }
 
 void PathTileChain::EnterReverseXThenVelocity() {
@@ -681,7 +681,7 @@ BOOL PathTileChain::AdvanceElementsByVelocity(s32 funcArgument) {
     } else if (mCurrentFuncStep != -1) {
         mTimer = mTimer - 1;
         if (mTimer < 0) {
-            mPendingReactions |= REACTIVE_OBJECT_REACTION_STOMP;
+            mPendingReactions |= PENDING_REACTION_STOMP;
             return TRUE;
         }
         AdvanceVelocityY();
@@ -790,7 +790,7 @@ BOOL PathTileChain::AdvanceFallOneByOneOnPath(s32 funcArgument) {
         lastIndex = mInnerCount + 1;
         BOOL isLastExpired = mElements[lastIndex].mTimer < 0;
         if (isLastExpired) {
-            mPendingReactions |= REACTIVE_OBJECT_REACTION_STOMP;
+            mPendingReactions |= PENDING_REACTION_STOMP;
             return TRUE;
         }
         if (mLastFallingIndex < lastIndex) {
@@ -856,7 +856,7 @@ BOOL PathTileChain::AdvanceFallOneByOne(s32 funcArgument) {
     } else if (mCurrentFuncStep != -1) {
         BOOL isLastExpired = mElements[mInnerCount + 1].mTimer < 0;
         if (isLastExpired) {
-            mPendingReactions |= REACTIVE_OBJECT_REACTION_STOMP;
+            mPendingReactions |= PENDING_REACTION_STOMP;
             return TRUE;
         }
         mFramesSinceFallStart = mFramesSinceFallStart + 1;

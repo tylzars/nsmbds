@@ -103,7 +103,7 @@ s32 Peach::AdvanceOnExecute() {
 }
 
 void Peach::StartOnCreatorHalt() {
-    if (mCreator->mState != TITLE_SEQUENCE_STATE_LEAVE_HALT_AFTER_FRAMES) {
+    if (mCreator->mState != TITLE_SEQUENCE_LEAVE_HALT_AFTER_FRAMES) {
         return;
     }
     SetState(PEACH_STATE_NOTICE_AFTER_FRAMES);
@@ -128,7 +128,7 @@ void Peach::StartNoticeWaitAfterNoticeEnd() {
 }
 
 void Peach::StartAnimationOnCreatorSurprise() {
-    if (mCreator->mState != TITLE_SEQUENCE_STATE_KOOPAJR_AFTER_FRAMES) {
+    if (mCreator->mState != TITLE_SEQUENCE_KOOPAJR_AFTER_FRAMES) {
         return;
     }
     mRotation.mAngleX = 0;
@@ -148,7 +148,7 @@ void Peach::StartPersonAfterSurpriseEnd() {
 }
 
 void Peach::StartAnimationOnCreatorCatch() {
-    if (mCreator->mState != TITLE_SEQUENCE_STATE_KOOPAJR_SECOND_ANIMATION) {
+    if (mCreator->mState != TITLE_SEQUENCE_KOOPAJR_CATCH) {
         return;
     }
     mRotation.mAngleX = 0;
@@ -166,7 +166,7 @@ void Peach::MoveAfterAnimationEnd() {
         mMoveRotation.mAngleY = -ANGLE_QUARTER_TURN;
         mMoveRotation.mAngleZ = 0;
     }
-    if (mCreator->mState != TITLE_SEQUENCE_STATE_WINDOW_DISABLED) {
+    if (mCreator->mState != TITLE_SEQUENCE_WINDOW_DISABLED) {
         return;
     }
     mRotation.mAngleX = 0;
@@ -184,7 +184,7 @@ void Peach::FollowKoopajrAndStartSound() {
         Vector unusedVector;
         StartSoundId(SE_VOC_OPDM_PEACH_HELP, &mPos);
     }
-    if (mCreator->mState != TITLE_SEQUENCE_STATE_BACKGROUND_TWO_IN_FRONT) {
+    if (mCreator->mState != TITLE_SEQUENCE_BACKGROUND_TWO_IN_FRONT) {
         return;
     }
     mScale.x = 0x400;

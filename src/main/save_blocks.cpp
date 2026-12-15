@@ -136,20 +136,20 @@ void RefreshSlotSummaries(SlotSummary *summaries) {
             if (gSaveCache.mWrittenBits & 1) {
                 summaries->mStatusBits |= SLOT_SUMMARY_FLAG_WRITTEN;
             }
-            if (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHOICE_STARTED) {
+            if (gSaveCache.mProgressFlags & PROGRESS_FLAG_CHOICE_STARTED) {
                 summaries->mStatusBits |= SLOT_SUMMARY_FLAG_CHOICE_STARTED;
             }
-            if (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_FIRST_NODES_HIGH_SET) {
+            if (gSaveCache.mProgressFlags & PROGRESS_FLAG_FIRST_NODES_HIGH_SET) {
                 summaries->mStatusBits |= SLOT_SUMMARY_FLAG_FIRST_NODES_HIGH_SET;
             }
-            if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SECOND_TOTAL_REACHED) &&
-                (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SECOND_PATHS_HIGH_SET) &&
-                (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_FIRST_KIND_HIGH_SET) &&
-                (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FIRST) &&
-                (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_SECOND) &&
-                (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_THIRD) &&
-                (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHILD_BLOCK_FOURTH)) {
-                summaries->mStatusBits |= SLOT_SUMMARY_FLAG_SECOND_TOTAL_PATHS_KIND_CHILD_BLOCKS_SET;
+            if ((gSaveCache.mProgressFlags & PROGRESS_FLAG_SECOND_TOTAL_REACHED) &&
+                (gSaveCache.mProgressFlags & PROGRESS_FLAG_SECOND_PATHS_HIGH_SET) &&
+                (gSaveCache.mProgressFlags & PROGRESS_FLAG_FIRST_KIND_HIGH_SET) &&
+                (gSaveCache.mProgressFlags & PROGRESS_FLAG_CHILD_BLOCK_FIRST) &&
+                (gSaveCache.mProgressFlags & PROGRESS_FLAG_CHILD_BLOCK_SECOND) &&
+                (gSaveCache.mProgressFlags & PROGRESS_FLAG_CHILD_BLOCK_THIRD) &&
+                (gSaveCache.mProgressFlags & PROGRESS_FLAG_CHILD_BLOCK_FOURTH)) {
+                summaries->mStatusBits |= SLOT_SUMMARY_FLAG_TOTAL_PATHS_BLOCKS_SET;
             }
             summaries->mLivesRemaining = gSaveCache.mLivesRemaining;
             summaries->mCoinCount = gSaveCache.mCoinCount;

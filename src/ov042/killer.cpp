@@ -138,7 +138,7 @@ void Killer::RequestEndOnEvent(SlotPlayer *touchingObject) {
     Vector &centerOffset = mCenterOffset;
     burstPosition.z = mPos.z;
     SlotPlayer *playerPtr = touchingObject;
-    if ((mFlags & REACTIVE_OBJECT_FLAG_BLOCK_END_ON_EVENT) == 0) {
+    if ((mFlags & REACTIVE_FLAG_BLOCK_END_ON_EVENT) == 0) {
         if (playerPtr->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_LIMIT) {
             playerPtr->mStompChainCount = playerPtr->mStompChainCount + 1;
         }

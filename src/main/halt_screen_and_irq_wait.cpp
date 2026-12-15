@@ -115,7 +115,7 @@ void UpdateHaltScreen(void) {
                 state++;
             }
             break;
-        case HALT_SCREEN_STATE_UNTIL_SECOND_BUTTON_COMBO:
+        case HALT_SCREEN_STATE_UNTIL_SECOND_COMBO:
             if (inputBits & ~0x82) {
                 state = 0;
             } else if (inputBits == 0x82) {
@@ -127,7 +127,7 @@ void UpdateHaltScreen(void) {
                 state++;
             }
             break;
-        case HALT_SCREEN_STATE_UNTIL_THIRD_BUTTON_COMBO:
+        case HALT_SCREEN_STATE_UNTIL_THIRD_COMBO:
             if (inputBits & ~0xc) {
                 state = 0;
             } else if (inputBits == 0xc) {

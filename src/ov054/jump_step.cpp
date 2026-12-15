@@ -342,7 +342,7 @@ BOOL JumpStep::AdvanceThrownReverseKeepSpeedState() {
         StartSoundId(SE_OBJ_KOURA, &mPos);
     }
     RefreshFallSlowdownAndAddRipple(-0x300);
-    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_BOUNDS_END) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_FLAG_NO_BOUNDS_END) << 15) >> 16);
     return TRUE;
 }
 

@@ -145,7 +145,7 @@ void ResolveBlockTopContact(Block *block, ColliderObject *other) {
         return;
     }
     ReactiveObject *enemy = (ReactiveObject *) other;
-    if (enemy->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
+    if (enemy->mBehaviorState == BEHAVIOR_STATE_BEING_CARRIED) {
         return;
     }
     if (block->mHasBottomContact == 0) {
@@ -168,7 +168,7 @@ void ResolveBlockTopContact(Block *block, ColliderObject *other) {
         }
         block->mChainCount = chainCount;
     }
-    enemy->mPendingReactions |= REACTIVE_OBJECT_REACTION_HAZARD;
+    enemy->mPendingReactions |= PENDING_REACTION_HAZARD;
     enemy->mHazardSide = ((enemy->mPos.x - block->mPos.x) & 0x80000000) >> 31;
 }
 

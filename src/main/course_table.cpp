@@ -329,7 +329,7 @@ void LoadAndSetupCourseTables(s32 flatIndex, s32 doEntryAndPathWork) {
                 continue;
             }
             if (gKindIndexRows[objectCursor->mKindIndex].mExtraFlags &
-                OBJECT_KIND_ROW_EXTRA_FLAG_SKIP_IN_LINK_SESSION) {
+                ROW_EXTRA_FLAG_SKIP_IN_LINK_SESSION) {
                 if (IsLinkSessionActive() != 0) {
                     *keyCursor = 0xff;
                     objectCursor->mKindIndex = OBJECT_ENTRY_KIND_INDEX_LIST_END;
@@ -337,7 +337,7 @@ void LoadAndSetupCourseTables(s32 flatIndex, s32 doEntryAndPathWork) {
                 }
             }
             if (gKindIndexRows[objectCursor->mKindIndex].mExtraFlags &
-                OBJECT_KIND_ROW_EXTRA_FLAG_SKIP_OUTSIDE_LINK_SESSION) {
+                ROW_EXTRA_FLAG_SKIP_OUTSIDE_LINK_SESSION) {
                 if (IsLinkSessionActive() == 0) {
                     *keyCursor = 0xff;
                     objectCursor->mKindIndex = OBJECT_ENTRY_KIND_INDEX_LIST_END;
@@ -368,7 +368,7 @@ void LoadAndSetupCourseTables(s32 flatIndex, s32 doEntryAndPathWork) {
                 objectCursor->mKindIndex = OBJECT_ENTRY_KIND_INDEX_LIST_END;
                 continue;
             }
-            if (gKindIndexRows[objectCursor->mKindIndex].mExtraFlags & OBJECT_KIND_ROW_EXTRA_FLAG_SKIP_RECT_LOOKUP) {
+            if (gKindIndexRows[objectCursor->mKindIndex].mExtraFlags & ROW_EXTRA_FLAG_SKIP_RECT_LOOKUP) {
                 *keyCursor = 31;
             } else {
                 entryPos.x = objectCursor->mTileX << 16;

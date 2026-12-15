@@ -249,7 +249,7 @@ void TogeMetBody::ResolveEnemyContact(Collider *collider, ReactiveObject *otherO
         mContactSide = (collider->mHalfOverlapColumns[4] & 0x80000000) >> 31;
         AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, 0);
         StartSoundId(SE_EMY_KAME_KERU, &mPos);
-        mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+        mPendingReactions = mPendingReactions | PENDING_REACTION_ENEMY_CONTACT;
         return;
     }
     if ((mCrawlSideIndex & 1) != 0) {
@@ -290,7 +290,7 @@ BOOL TogeMetBody::AdvanceDefeatedFlightState() {
     AdvanceVelocityY();
     AdvancePositionByAngle();
     RefreshFallSlowdownAndAddRipple(-0x300);
-    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_BOUNDS_END) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_FLAG_NO_BOUNDS_END) << 15) >> 16);
     return TRUE;
 }
 
@@ -302,7 +302,7 @@ BOOL TogeMetBody::AdvanceSoundStartedFlightState() {
     }
     AdvancePosByVelocity();
     AdvanceVelocityY();
-    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_BOUNDS_END) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_FLAG_NO_BOUNDS_END) << 15) >> 16);
     return TRUE;
 }
 

@@ -1874,7 +1874,7 @@ BOOL KoopaJr::AdvanceEndAfterTimer() {
             gSharedSlotIndex = GetObjectBySlot(gCurrentSlot)->mOwnerSlot;
             RequestEnd();
             gScreenTransitionHolder.mScreenTransition.mPlacementKind =
-                SCREEN_TRANSITION_PLACEMENT_KIND_SLOT_TILE_ALIGNED;
+                TRANSITION_PLACEMENT_SLOT_TILE_ALIGNED;
             RequestFadeOutByFlags(1);
         }
     }
