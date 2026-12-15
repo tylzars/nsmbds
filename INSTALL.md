@@ -2,7 +2,7 @@
 
 ## Requirements
 - Linux (the build runs the Windows compiler through wibo)
-- Python 3 with `pyelftools`
+- Python 3 with `pyelftools` and `pip` (`tools/build_wibo.sh` installs the `libclang` bindings with it)
 - Ninja and Git
 - CMake, clang, lld and libclang (LLVM 17+) for building `wibo`
 - ARM binutils (`arm-none-eabi-objdump`, `arm-none-eabi-objcopy`, `arm-none-eabi-c++filt`; Debian/Ubuntu
