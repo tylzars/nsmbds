@@ -57,8 +57,17 @@
 #include "code_01ffa438.h"
 
 enum {
-    HANDLER_ADVANCE_MOVE_AT_KIND_ANGLE,
+    HANDLER_ADVANCE_PIECE_BLINK,
+    HANDLER_ADVANCE_CURTAIN_MOVE_STEP,
+    HANDLER_ADVANCE_MOVE_AT_RANDOM_ANGLE,
+    HANDLER_DISABLE_CIRCLE_WINDOW,
+    HANDLER_ADVANCE_CURTAIN_BACK_TO_CENTER,
+    HANDLER_ADVANCE_MOVE_AND_REFLECT,
     HANDLER_CLEAR_PIECE_VELOCITY,
+    HANDLER_ADVANCE_MOVE_VERTICAL,
+    HANDLER_START_CURTAIN_SLIDE,
+    HANDLER_ADVANCE_MOVE_HORIZONTAL,
+    HANDLER_ADVANCE_MOVE_SIDE_TO_SIDE,
 };
 
 extern u8 gMultiLayoutStylesLevelTwo[12];
@@ -75,71 +84,76 @@ static inline void func_ov129_020e933c_inlineB(LivePool *livePool, PlaneVector *
     livePool->StartFirstFreeSlotAtPos(&startPosCopy, playerIndex);
 }
 
-MultiFindSceneVoidNoArgFn gMultiFindStateAdvanceFuncs[4] = {
-    &MultiFindScene::AdvanceStartTimerThenStartCurtains, MultiFindScene::PlacePiecesAndAdvanceCurtainsFunc(),
-    MultiFindScene::AdvanceSecondsPiecesTouchAndPopupsFunc(), &MultiFindScene::AdvanceResultState};
-MultiFindSceneIndexFn gMultiFindPieceStateAdvanceFuncs[10] = {
-    &MultiFindScene::EnterMovementByPattern,   MultiFindScene::HandlerFor(HANDLER_CLEAR_PIECE_VELOCITY),
-    &MultiFindScene::AdvanceMoveAtFixedAngle,  MultiFindScene::HandlerFor(HANDLER_ADVANCE_MOVE_AT_KIND_ANGLE),
-    &MultiFindScene::AdvanceMoveVertical,      &MultiFindScene::AdvanceMoveHorizontal,
-    &MultiFindScene::AdvanceMoveAtRandomAngle, MultiFindScene::AdvanceMoveSideToSideFunc(),
-    &MultiFindScene::AdvanceMoveAndReflect,    &MultiFindScene::AdvancePieceBlink};
-u8 gMultiTargetFirstFlagsLevelZero[8] = {0, 0, 0, 0, 0, 1, 0, 0};
-u8 gMultiPatternPieceStatesLevelOne[12] = {0, 0, 0, 3, 0, 2, 0, 2, 0, 0, 0, 0};
-const s32 gMultiHorizontalSpeeds[4] = {0xe00, 0xe00, 0xe00, 0xe00};
-u16 gMultiTargetKindTileIndices[4] = {0x308, 0x300, 0x318, 0x310};
-inline MultiFindSceneIndexFn MultiFindScene::AdvanceMoveSideToSideFunc() {
-    return &MultiFindScene::AdvanceMoveSideToSide;
-}
+u16 gMultiPatternPieceCountsLevelOne[10] = {0x19, 0x30, 0x50, 0x30, 0x64, 0x3c, 0x50, 0x50, 0x64, 0x64};
 u16 gMultiPatternPieceCountsLevelTwo[10] = {0x50, 0x64, 0x50, 0x50, 0x64, 0x50, 0x6e, 0x50, 0x6e, 0x5a};
-inline MultiFindSceneVoidNoArgFn MultiFindScene::AdvanceSecondsPiecesTouchAndPopupsFunc() {
-    return &MultiFindScene::AdvanceSecondsPiecesTouchAndPopups;
-}
-u8 *gMultiLayoutStylesByLevel[3] = {gMultiLayoutStylesLevelZero, gMultiLayoutStylesLevelOne,
-                                    gMultiLayoutStylesLevelTwo};
-MultiFindSceneIndexFn gMultiFindCurtainStateAdvanceFuncs[3] = {&MultiFindScene::StartCurtainSlide,
-                                                               &MultiFindScene::AdvanceCurtainMoveStep,
-                                                               MultiFindScene::AdvanceCurtainToCenterTimedFunc()};
-u8 gMultiPatternPieceStatesLevelZero[8] = {0, 0, 0, 0, 3, 0, 4, 0};
-inline MultiFindSceneVoidNoArgFn MultiFindScene::PlacePiecesAndAdvanceCurtainsFunc() {
-    return &MultiFindScene::PlacePiecesAndAdvanceCurtains;
-}
-const s32 gMultiSideStartVelocitiesY[4] = {-0xe00, 0xa00, 0x800, 0xc00};
-u16 *gMultiPatternPieceCountsByLevel[3] = {gMultiPatternPieceCountsLevelZero, gMultiPatternPieceCountsLevelOne,
-                                           gMultiPatternPieceCountsLevelTwo};
-const u16 gMultiCorrectSoundIdsByTier[4] = {0x4b, 0x4c, 0x4d, 0};
-const s32 gMultiSideVelocityChanges[4] = {0xc0, 0x80, 0x40, 0xa0};
-inline MultiFindSceneIndexFn MultiFindScene::HandlerFor(s32 use) {
-    return use == HANDLER_ADVANCE_MOVE_AT_KIND_ANGLE ? &MultiFindScene::AdvanceMoveAtKindAngle
-                                                     : &MultiFindScene::ClearPieceVelocity;
-}
-u8 gMultiLayoutStylesLevelZero[8] = {1, 2, 4, 3, 3, 0, 3, 0};
-u8 gMultiTargetFirstFlagsLevelOne[12] = {0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0};
-const s32 gMultiCurtainStartXs[2] = {-0x40, 0x140};
+MultiFindSceneVoidNoArgFn gMultiFindStateAdvanceFuncs[4] = {
+    &MultiFindScene::AdvanceStartTimerThenStartCurtains, &MultiFindScene::PlacePiecesAndAdvanceCurtains,
+    &MultiFindScene::AdvanceSecondsPiecesTouchAndPopups, MultiFindScene::AdvanceResultStateFunc()};
+u8 gMultiLayoutStylesLevelTwo[12];
+const s32 gMultiFixedAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
+u8 gMultiTargetFirstFlagsLevelTwo[12] = {1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 const s32 gMultiKindAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
 u8 gMultiLayoutStylesLevelOne[12] = {4, 3, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0};
 const s32 gMultiVerticalSpeeds[4] = {0xe00, 0xe00, 0xe00, 0xe00};
-inline MultiFindSceneIndexFn MultiFindScene::AdvanceCurtainToCenterTimedFunc() {
-    return &MultiFindScene::AdvanceCurtainToCenterTimed;
-}
+s32 gMultiFindSceneArchiveSlotList[2] = {0x17, 0x2f};
+u8 gMultiPatternPieceStatesLevelOne[12] = {0, 0, 0, 3, 0, 2, 0, 2, 0, 0, 0, 0};
 u8 gMultiPatternPieceStatesLevelTwo[12] = {0, 0, 0, 2, 0, 6, 0, 7, 0, 7, 0, 0};
-const s32 gMultiRandomAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
-u16 gMultiPatternPieceCountsLevelZero[8] = {4, 0x10, 0x19, 0x30, 0x30, 0x3c, 0x30, 0};
 const s32 gMultiSideVelocityLimits[4] = {0x1000, 0xc00, 0x800, 0xe00};
+const s32 gMultiSideVelocityChanges[4] = {0xc0, 0x80, 0x40, 0xa0};
 KindTableRecord gMultiFindSceneRecord = {{CreateMultiFindScene, 0x180, 0x180}, 1, 0xa, gMultiFindSceneArchiveSlotList};
-MultiFindSceneIndexFn gMultiCurtainMoveStepAdvanceFuncs[2] = {&MultiFindScene::AdvanceCurtainToEdge,
-                                                              &MultiFindScene::AdvanceCurtainBackToCenter};
-u8 gMultiLayoutStylesLevelTwo[12];
-u8 gMultiTargetFirstFlagsLevelTwo[12] = {1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-const s32 gMultiFixedAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
-u16 gMultiPatternPieceCountsLevelOne[10] = {0x19, 0x30, 0x50, 0x30, 0x64, 0x3c, 0x50, 0x50, 0x64, 0x64};
-MultiFindSceneIndexFn gMultiFindWindowStateAdvanceFuncs[3] = {&MultiFindScene::ResetCircleWindowStartValue,
-                                                              &MultiFindScene::GrowCircleWindow,
-                                                              &MultiFindScene::DisableCircleWindow};
-const s32 gMultiReflectSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
 u8 gMultiTargetKindTable[32] = {0, 3, 1, 2, 0, 3, 1, 2, 3, 0, 2, 0, 3, 1, 2, 0,
                                 1, 3, 2, 1, 3, 1, 2, 1, 0, 1, 2, 1, 1, 0, 0, 0};
-s32 gMultiFindSceneArchiveSlotList[2] = {0x17, 0x2f};
+u8 *gMultiLayoutStylesByLevel[3] = {gMultiLayoutStylesLevelZero, gMultiLayoutStylesLevelOne,
+                                    gMultiLayoutStylesLevelTwo};
+u16 gMultiTargetKindTileIndices[4] = {0x308, 0x300, 0x318, 0x310};
+u8 gMultiPatternPieceStatesLevelZero[8] = {0, 0, 0, 0, 3, 0, 4, 0};
+const s32 gMultiReflectSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
+u16 *gMultiPatternPieceCountsByLevel[3] = {gMultiPatternPieceCountsLevelZero, gMultiPatternPieceCountsLevelOne,
+                                           gMultiPatternPieceCountsLevelTwo};
+u16 gMultiPatternPieceCountsLevelZero[8] = {4, 0x10, 0x19, 0x30, 0x30, 0x3c, 0x30, 0};
+u8 gMultiTargetFirstFlagsLevelZero[8] = {0, 0, 0, 0, 0, 1, 0, 0};
+MultiFindSceneIndexFn gMultiFindPieceStateAdvanceFuncs[10] = {
+    &MultiFindScene::EnterMovementByPattern,
+    MultiFindScene::HandlerFor(HANDLER_CLEAR_PIECE_VELOCITY),
+    &MultiFindScene::AdvanceMoveAtFixedAngle,
+    &MultiFindScene::AdvanceMoveAtKindAngle,
+    MultiFindScene::HandlerFor(HANDLER_ADVANCE_MOVE_VERTICAL),
+    MultiFindScene::HandlerFor(HANDLER_ADVANCE_MOVE_HORIZONTAL),
+    MultiFindScene::HandlerFor(HANDLER_ADVANCE_MOVE_AT_RANDOM_ANGLE),
+    MultiFindScene::HandlerFor(HANDLER_ADVANCE_MOVE_SIDE_TO_SIDE),
+    MultiFindScene::HandlerFor(HANDLER_ADVANCE_MOVE_AND_REFLECT),
+    MultiFindScene::HandlerFor(HANDLER_ADVANCE_PIECE_BLINK)};
+u8 gMultiLayoutStylesLevelZero[8] = {1, 2, 4, 3, 3, 0, 3, 0};
+MultiFindSceneIndexFn gMultiFindCurtainStateAdvanceFuncs[3] = {
+    MultiFindScene::HandlerFor(HANDLER_START_CURTAIN_SLIDE),
+    MultiFindScene::HandlerFor(HANDLER_ADVANCE_CURTAIN_MOVE_STEP), &MultiFindScene::AdvanceCurtainToCenterTimed};
+u8 gMultiTargetFirstFlagsLevelOne[12] = {0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0};
+MultiFindSceneIndexFn gMultiCurtainMoveStepAdvanceFuncs[2] = {
+    &MultiFindScene::AdvanceCurtainToEdge, MultiFindScene::HandlerFor(HANDLER_ADVANCE_CURTAIN_BACK_TO_CENTER)};
+const s32 gMultiHorizontalSpeeds[4] = {0xe00, 0xe00, 0xe00, 0xe00};
+const s32 gMultiRandomAngleSpeeds[4] = {0xe00, 0xa00, 0x600, 0xc00};
+const s32 gMultiSideStartVelocitiesY[4] = {-0xe00, 0xa00, 0x800, 0xc00};
+inline MultiFindSceneIndexFn MultiFindScene::HandlerFor(s32 use) {
+    return use == HANDLER_ADVANCE_MOVE_SIDE_TO_SIDE        ? &MultiFindScene::AdvanceMoveSideToSide
+           : use == HANDLER_ADVANCE_MOVE_HORIZONTAL        ? &MultiFindScene::AdvanceMoveHorizontal
+           : use == HANDLER_START_CURTAIN_SLIDE            ? &MultiFindScene::StartCurtainSlide
+           : use == HANDLER_ADVANCE_MOVE_VERTICAL          ? &MultiFindScene::AdvanceMoveVertical
+           : use == HANDLER_CLEAR_PIECE_VELOCITY           ? &MultiFindScene::ClearPieceVelocity
+           : use == HANDLER_ADVANCE_MOVE_AND_REFLECT       ? &MultiFindScene::AdvanceMoveAndReflect
+           : use == HANDLER_ADVANCE_CURTAIN_BACK_TO_CENTER ? &MultiFindScene::AdvanceCurtainBackToCenter
+           : use == HANDLER_DISABLE_CIRCLE_WINDOW          ? &MultiFindScene::DisableCircleWindow
+           : use == HANDLER_ADVANCE_MOVE_AT_RANDOM_ANGLE   ? &MultiFindScene::AdvanceMoveAtRandomAngle
+           : use == HANDLER_ADVANCE_PIECE_BLINK            ? &MultiFindScene::AdvancePieceBlink
+                                                           : &MultiFindScene::AdvanceCurtainMoveStep;
+}
+const s32 gMultiCurtainStartXs[2] = {-0x40, 0x140};
+MultiFindSceneIndexFn gMultiFindWindowStateAdvanceFuncs[3] = {
+    &MultiFindScene::ResetCircleWindowStartValue, &MultiFindScene::GrowCircleWindow,
+    MultiFindScene::HandlerFor(HANDLER_DISABLE_CIRCLE_WINDOW)};
+inline MultiFindSceneVoidNoArgFn MultiFindScene::AdvanceResultStateFunc() {
+    return &MultiFindScene::AdvanceResultState;
+}
+const u16 gMultiCorrectSoundIdsByTier[4] = {0x4b, 0x4c, 0x4d, 0};
 u8 *gMultiPatternPieceStatesByLevel[3] = {gMultiPatternPieceStatesLevelZero, gMultiPatternPieceStatesLevelOne,
                                           gMultiPatternPieceStatesLevelTwo};
 u8 *gMultiTargetFirstFlagsByLevel[3] = {gMultiTargetFirstFlagsLevelZero, gMultiTargetFirstFlagsLevelOne,

@@ -213,12 +213,7 @@ public:
     BOOL TryAddScrambleToHistory();
     void ResetScrambleHistory();
     void ResetRoundState();
-    static MultiGridSceneVoidNoArgFn AdvanceSyncThenMessageOrScrollFunc();
-    static MultiGridSceneVoidNoArgFn AdvanceSolvedBlinkStateFunc();
-    static MultiGridSceneVoidNoArgFn AdvanceTouchStateFunc();
-    static MultiGridSceneVoidNoArgFn AdvanceShowCellsStateFunc();
-    static MultiGridSceneVoidNoArgFn EnterShowCellsStateFunc();
-    static MultiGridSceneVoidNoArgFn NopTouchCounterStepHandlerFunc();
+    static MultiGridSceneVoidNoArgFn HandlerFor(s32 use);
 
     /* c0 */ ReservedByte mSolvedByte;
     /* c8 */ ReservedByte mReleaseByte;

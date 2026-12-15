@@ -139,9 +139,8 @@ public:
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL AdvanceDefeatFog(s32 funcArgument);
     BOOL SetCurrentFunc(BossPackunFn newFunc, s32 funcArgument);
-    BossPackunFn HandlerForGroup1(s32 use);
-    BossPackunFn HandlerForGroup2(s32 use);
-    BossPackunFn HandlerForGroup3(s32 use);
+    static BossPackunFn AdvanceFallThenSlamFunc();
+    static BossPackunFn HandlerFor(s32 use);
     BOOL AdvanceDefeatScaleUpThenDown(s32 funcArgument);
     BOOL AdvanceFallThenSlam(s32 funcArgument);
     BOOL AdvanceJumpAndLand(s32 startKind);

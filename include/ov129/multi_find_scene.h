@@ -155,11 +155,8 @@ public:
     void AdvanceSecondsPiecesTouchAndPopups();
     void PlacePiecesAndAdvanceCurtains();
     void AdvanceStartTimerThenStartCurtains();
-    static MultiFindSceneVoidNoArgFn AdvanceSecondsPiecesTouchAndPopupsFunc();
-    static MultiFindSceneVoidNoArgFn PlacePiecesAndAdvanceCurtainsFunc();
-    static MultiFindSceneIndexFn AdvanceMoveSideToSideFunc();
+    static MultiFindSceneVoidNoArgFn AdvanceResultStateFunc();
     static MultiFindSceneIndexFn HandlerFor(s32 use);
-    static MultiFindSceneIndexFn AdvanceCurtainToCenterTimedFunc();
 
     /* c0 */ EntriesAndCounters mEntriesAndCounters;
     /* 1bc */ MultiFindPenaltyPopup mPenaltyPopups[16];

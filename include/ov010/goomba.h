@@ -48,8 +48,7 @@ public:
     BOOL TrySetVelocityY(s32 velocityVertical);
     void AdvanceCurrentFuncOrDefault(s32 funcArgument);
     BOOL SetCurrentFunc(GoombaFn newFunc, s32 funcArgument);
-    static GoombaFn HandlerForGroup1(s32 use);
-    static GoombaFn HandlerForGroup2(s32 use);
+    static GoombaFn HandlerFor(s32 use);
     virtual BOOL AdvanceDefeatedFlightState();
     virtual void ReactToStomp();
     virtual void NudgeUpLight();

@@ -129,9 +129,7 @@ public:
     void SetCurrentFunc(ChorotankVoidNoArgFn newFunc);
     void SetChoropuCurrentFunc(ChorotankVoidNoArgFn newFunc);
     static ChorotankVoidNoArgFn HandlerForGroup1(s32 use);
-    static ChorotankVoidNoArgFn HandlerForGroup2(s32 use);
-    static ChorotankIndexFn HandlerForGroup3(s32 use);
-    static ChorotankIndexFn AdvanceBodyReadyFunc();
+    static ChorotankIndexFn HandlerForGroup2(s32 use);
 
     /* 3f4 */ ScrollLimitTracker mScrollLimitTracker;
     /* 414 */ ModelRender mTireModel;
