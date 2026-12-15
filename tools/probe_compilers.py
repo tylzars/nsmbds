@@ -150,6 +150,19 @@ def elf_functions(obj: Path) -> dict[str, tuple[bytes, set[int], bool]]:
 _TABLES: dict | None = None
 
 
+def private_names(source: Path) -> dict[str, str]:
+    """{symbol: the name it carries in this unit's object after the link step} from the `as` rows of
+    config/*/arm9/keep_multidef.txt (an overlay's own copy of a shared inline function or vtable)."""
+    out: dict[str, str] = {}
+    unit = Path(source).with_suffix(".o").as_posix()
+    for listing in ROOT.glob("config/*/arm9/keep_multidef.txt"):
+        for line in listing.read_text().splitlines():
+            words = line.split("#", 1)[0].split()
+            if len(words) == 4 and words[2] == "as" and unit.endswith(words[0]):
+                out[words[1]] = words[3]
+    return out
+
+
 def pool_entries(obj: Path) -> dict[str, list[tuple[int, str, int]]]:
     """{function symbol: [(offset in function, target symbol, addend)]} for every pointer word (R_ARM_ABS32) the
     object has inside that function, in offset order. Section symbols and `@`/`$` names are file-local data."""
@@ -367,6 +380,11 @@ def main() -> None:
             funcs = elf_functions(obj)
             pools = pool_entries(obj)
             calls = call_entries(obj)
+            priv = private_names(Path(a.unit) if a.unit else a.source)
+            if priv:
+                funcs = {priv.get(k, k): v for k, v in funcs.items()}
+                pools = {priv.get(k, k): [(o, priv.get(n, n), ad) for o, n, ad in v] for k, v in pools.items()}
+                calls = {priv.get(k, k): [(o, priv.get(n, n)) for o, n in v] for k, v in calls.items()}
             results = []
             for sym, mod, addr in probes:
                 if sym not in funcs:  # allow a bare or mis-mangled name: match on the identifier

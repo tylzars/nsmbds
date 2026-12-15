@@ -27,6 +27,13 @@ name from the other module. Local, the references inside the object bind to its 
 where the object places it, and the global name stays with the other module. Only references from inside the object
 see the copy: a relocation from another unit to that address cannot name it.
 
+`<object path suffix> <symbol> as <name of the same length>` gives the symbol another name in that object, definition
+and references alike. Overlays that share a base class each hold their own copy of its inline destructor and of its
+vtable, used by several of their units; one link keeps one copy of a name, so the units of one overlay cannot share a
+copy of their own under the class's real name while another overlay holds one too. With the same private name in every
+unit of the overlay that uses the class, those units share one weak copy and the real name stays with the other
+module. The name has the same length so that the string table is changed in place.
+
 Usage: demote_multidef.py <object.o>...
 """
 import sys
@@ -44,26 +51,37 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def kept(path):
-    """(symbols that stay multidef, made local, made weak, made global) for the object at PATH."""
+    """(symbols that stay multidef, made local, made weak, made global, given another name) for the object at PATH."""
     names, local, weak, glob = set(), set(), set(), set()
+    renames = {}
     for listing in ROOT.glob("config/*/arm9/keep_multidef.txt"):
         for line in listing.read_text().splitlines():
             words = line.split("#", 1)[0].split()
+            if len(words) == 4 and words[2] == "as" and path.as_posix().endswith(words[0]):
+                if len(words[3]) != len(words[1]):
+                    sys.exit(f"keep_multidef: {words[3]} is not as long as {words[1]}")
+                renames[words[1]] = words[3]
+                continue
             if len(words) in (2, 3) and path.as_posix().endswith(words[0]):
                 target = {"local": local, "weak": weak, "global": glob}.get(words[2] if len(words) == 3 else "", names)
                 target.add(words[1])
-    return names, local, weak, glob
+    return names, local, weak, glob, renames
 
 
 def demote(path):
-    keep, local, weak, glob = kept(path)
+    keep, local, weak, glob, renames = kept(path)
     data = bytearray(path.read_bytes())
     elf = Elf(data)
     symtab = elf.section(".symtab")
     if symtab is None:
         return
+    strtab = elf.sections[symtab.link]
     for i, name, _, _, shndx in elf.symbols(symtab):
         p = symtab.offset + i * symtab.entsize + 12  # st_info
+        if name in renames:
+            at = strtab.offset + int.from_bytes(data[symtab.offset + i * symtab.entsize:][:4], "little")
+            if bytes(data[at:at + len(name)]) == name.encode("latin-1"):
+                data[at:at + len(name)] = renames[name].encode("latin-1")
         if name in local and shndx != SHN_UNDEF:
             data[p] = (STB_LOCAL << 4) | (data[p] & 0xF)
             continue
