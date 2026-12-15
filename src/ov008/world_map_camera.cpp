@@ -178,17 +178,17 @@ s32 WorldMapCamera::TryInitOnCreate() {
     return 1;
 }
 
-static inline Vec3 *func_ov008_020d1bf8_inline(Vector *vector) {
+static inline Vec3 *GetVectorAsVec3(Vector *vector) {
     return vector;
 }
 
 s32 WorldMapCamera::DrawObject() {
     NNS_G3dGeFlushBuffer();
-    G3i_LookAt_(func_ov008_020d1bf8_inline(&mCamPos), func_ov008_020d1bf8_inline(&mCamUp),
-                func_ov008_020d1bf8_inline(&mCamTarget), 1, &mViewMatrix);
-    Vec3 *targetVec = func_ov008_020d1bf8_inline(&mCamTarget);
-    Vec3 *upVec = func_ov008_020d1bf8_inline(&mCamUp);
-    Vec3 *posVec = func_ov008_020d1bf8_inline(&mCamPos);
+    G3i_LookAt_(GetVectorAsVec3(&mCamPos), GetVectorAsVec3(&mCamUp),
+                GetVectorAsVec3(&mCamTarget), 1, &mViewMatrix);
+    Vec3 *targetVec = GetVectorAsVec3(&mCamTarget);
+    Vec3 *upVec = GetVectorAsVec3(&mCamUp);
+    Vec3 *posVec = GetVectorAsVec3(&mCamPos);
     NNS_G3dGlb.mCamPos = *posVec;
     NNS_G3dGlb.mCamUp = *upVec;
     NNS_G3dGlb.mCamTarget = *targetVec;

@@ -28,7 +28,7 @@
 #include "code_0205a340.h"
 #include "code_0205a094.h"
 
-static inline Vec3 *func_ov010_020e8168_inline(Vector *vector) {
+static inline Vec3 *GetVectorAsVec3(Vector *vector) {
     return vector;
 }
 
@@ -73,7 +73,7 @@ void FourthKindModel::DrawProjectileModel(ModelProjectile *projectile) {
     ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     ConcatTranslationMatrix(&gScratchMatrix, 0, 0, 0);
     mModelRender.mDrawMatrix = gScratchMatrix;
-    mModelRender.DrawWithScale(func_ov010_020e8168_inline(&projectile->mScale));
+    mModelRender.DrawWithScale(GetVectorAsVec3(&projectile->mScale));
 }
 
 BOOL ModelProjectile::SetupFourthKind() {

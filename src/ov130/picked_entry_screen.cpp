@@ -59,7 +59,7 @@ static inline BOOL func_ov130_02133578_inlineB(s32 recordIndex) {
     return isDownAndChanged;
 }
 
-static inline BOOL func_ov130_02133578_inlineC(void) {
+static inline BOOL IsConnectionLevelTwo(void) {
     return gConnectionLevel == 2;
 }
 
@@ -253,7 +253,7 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
             if (!mIsQueuedCallbackDone) {
                 mIsQueuedCallbackDone = IsQueuedCallbackDone(-1);
             }
-            if (!mIsQueuedCallbackDone || !func_ov130_02133578_inlineC()) {
+            if (!mIsQueuedCallbackDone || !IsConnectionLevelTwo()) {
                 mTimeoutTimer--;
                 if (mTimeoutTimer <= 0) {
                     gStatusBits |= 0x8000;

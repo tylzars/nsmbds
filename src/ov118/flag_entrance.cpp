@@ -32,7 +32,7 @@ ProcessKindRecord gFlagEntranceRecord = {{CreateFlagEntrance, 0x107, 0x106}, Fla
 const ColliderParams gFlagEntranceColliderParams = {0, 0x14000, 0xa000, 0x14000, 4,
                                                     0, 3,       0xfffe, 0,       ResolveFlagEntranceContact};
 
-static inline BOOL func_ov118_0218cdb4_inline(SlotPlayer *slotPlayer) {
+static inline BOOL IsPlayerGiant(SlotPlayer *slotPlayer) {
     return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
@@ -50,7 +50,7 @@ void ResolveFlagEntranceContact(Collider *collider, Collider *otherCollider) {
     }
     if (GetSlotCount() == 1) {
         SlotPlayer *slotPlayer = GetCurrentSlotObject();
-        if (func_ov118_0218cdb4_inline(slotPlayer)) {
+        if (IsPlayerGiant(slotPlayer)) {
             return;
         }
         if (slotPlayer->IsUpKeyDownInGroundMove() == 0) {
@@ -62,13 +62,13 @@ void ResolveFlagEntranceContact(Collider *collider, Collider *otherCollider) {
     }
     SlotPlayer *firstPlayer = GetObjectBySlot(0);
     SlotPlayer *secondPlayer = GetObjectBySlot(1);
-    if (!func_ov118_0218cdb4_inline(firstPlayer)) {
+    if (!IsPlayerGiant(firstPlayer)) {
         if (firstPlayer->IsUpKeyDownInGroundMove() != 0) {
             firstPlayer->TryEnterInertAction(1);
             owner->StartEntranceFromContact();
         }
     }
-    if (func_ov118_0218cdb4_inline(secondPlayer)) {
+    if (IsPlayerGiant(secondPlayer)) {
         return;
     }
     if (secondPlayer->IsUpKeyDownInGroundMove() == 0) {

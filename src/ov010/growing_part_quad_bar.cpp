@@ -11,7 +11,7 @@
 
 ProcessKindRecord gKindRecord267 = {{CreateGrowingPartQuadBar, 0x10b, 0x110}, LoadPartQuadBarFilesWrapper};
 
-static inline BOOL func_ov010_021213a0_inline(ReactiveObject *reactiveObject) {
+static inline BOOL IsSlotPlayerGroupObject(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
@@ -23,7 +23,7 @@ void GrowingPartQuadBar::FlagSameSlotContact(GrowingPartQuadBar *owner, Reactive
     if (other == NULL) {
         return;
     }
-    if (func_ov010_021213a0_inline(other) == 0) {
+    if (IsSlotPlayerGroupObject(other) == 0) {
         return;
     }
     if (other->mOwnerSlot == owner->mOwnerSlot) {

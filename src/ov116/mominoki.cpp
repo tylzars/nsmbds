@@ -69,7 +69,7 @@ static inline BOOL func_ov116_0218ec28_inline(SlotPlayer *slotPlayer) {
     return gInvincibleTimers[slotPlayer->mOwnerSlot] != 0;
 }
 
-static inline BOOL func_ov116_0218ec28_inlineB(SlotPlayer *slotPlayer) {
+static inline BOOL IsPlayerGiant(SlotPlayer *slotPlayer) {
     return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
@@ -90,7 +90,7 @@ BOOL Mominoki::TryCreateModelsOrLocateTexture() {
 
 void Mominoki::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     mContactPlayer = (SlotPlayer *) reactiveObject;
-    if (!func_ov116_0218ec28_inline(mContactPlayer) && !func_ov116_0218ec28_inlineB(mContactPlayer)) {
+    if (!func_ov116_0218ec28_inline(mContactPlayer) && !IsPlayerGiant(mContactPlayer)) {
         mContactPlayer->TryEnterStruggleState();
         mCollider.RemoveFromColliderList();
         mYukiPos.z = 0x200000;

@@ -42,7 +42,7 @@ inline void *KindModel::operator new(unsigned long size) {
     return func_0204c0d0(size);
 }
 
-static inline Vec3 *func_ov010_020e6f0c_inline(Vector *vector) {
+static inline Vec3 *GetVectorAsVec3(Vector *vector) {
     return vector;
 }
 
@@ -319,7 +319,7 @@ void ModelProjectile::UpdateVelocityY() {
 }
 
 void ModelProjectile::UpdatePos() {
-    VEC_Add(func_ov010_020e6f0c_inline(&mPos), &mVelocity, func_ov010_020e6f0c_inline(&mPos));
+    VEC_Add(GetVectorAsVec3(&mPos), &mVelocity, GetVectorAsVec3(&mPos));
 }
 
 KindModel::KindModel() {}

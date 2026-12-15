@@ -54,7 +54,7 @@ static inline BOOL func_ov054_02162c44_inline(WYouganFn *handlerPtr, WYouganFn h
     return *handlerPtr == handler;
 }
 
-static inline BOOL func_ov054_021634f4_inline(SlotPlayer *slotPlayer) {
+static inline BOOL IsPlayerGiant(SlotPlayer *slotPlayer) {
     return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
@@ -366,7 +366,7 @@ BOOL ResolveWYouganContact(Collider *slotCollider, Collider *otherCollider) {
         if (IsColliderOffViewTop(wYougan->mPos.y, slotCollider, otherObject->mOwnerSlot) != 0) {
             return TRUE;
         }
-        if (func_ov054_021634f4_inline(otherObject) || func_ov054_021634f4_inline2(otherObject)) {
+        if (IsPlayerGiant(otherObject) || func_ov054_021634f4_inline2(otherObject)) {
             s32 contactSlot = wYougan->GetColliderSlotIndex(slotCollider);
             if (contactSlot != -1) {
                 PlaneVector *slotPositionPtr = &wYougan->mSlotPositions[contactSlot];

@@ -24,7 +24,7 @@
 #include "ov000/tile_map_view_ov000.h"
 #include "timing.h"
 
-static inline BOOL func_ov048_02148524_inline(SlotPlayer *slotPlayer) {
+static inline BOOL IsEitherInvulnerableTimerSet(SlotPlayer *slotPlayer) {
     return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
 }
 
@@ -60,7 +60,7 @@ void SurfaceRebounder::AdvanceCurrentFuncOrDefault() {
 }
 
 void SurfaceRebounder::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
-    if (func_ov048_02148524_inline((SlotPlayer *) reactiveObject)) {
+    if (IsEitherInvulnerableTimerSet((SlotPlayer *) reactiveObject)) {
         return;
     }
     if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) == 0) {

@@ -152,7 +152,7 @@ s32 Dossy::Release() {
 
 void Dossy::NotifyEndRequested() {}
 
-static inline BOOL func_ov047_02147840_inline(ReactiveObject *reactiveObject) {
+static inline BOOL IsSlotPlayerGroupObject(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
@@ -231,7 +231,7 @@ void Dossy::AdvanceUntilRiderOn() {
     for (i = 0; i < 4; i++) {
         LineAttachment *rider = mAllLines[i]->mFirstRider;
         while (rider != NULL) {
-            if (func_ov047_02147840_inline(rider->mOwner)) {
+            if (IsSlotPlayerGroupObject(rider->mOwner)) {
                 mState = 3;
             }
             rider = rider->mNextObject;

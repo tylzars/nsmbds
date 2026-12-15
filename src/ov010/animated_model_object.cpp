@@ -34,11 +34,11 @@
 #include "code_02059220.h"
 #include "main/display_and_geometry_init.h"
 
-static inline BOOL func_ov010_020cf040_inline() {
+static inline BOOL IsLinkSessionActive() {
     return gLinkSessionKind != 0;
 }
 
-static inline BOOL func_ov010_020cf0f0_inline(ReactiveObject *reactiveObject) {
+static inline BOOL IsSlotPlayerGroupObject(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 

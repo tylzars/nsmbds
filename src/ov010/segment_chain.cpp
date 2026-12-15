@@ -56,7 +56,7 @@ const u8 gPartQuadBarTextureSourceIndices[56] = {
     0x6f, 0x70, 0x72, 0x73, 0x75, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x2c, 0x2d,
     0x2e, 0x2f, 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x3a, 0x3b, 0x40, 0x41, 0x42, 0x43};
 
-static inline BOOL func_ov010_020f6640_inline() {
+static inline BOOL IsLinkSessionActive() {
     return gLinkSessionKind != 0;
 }
 
@@ -120,7 +120,7 @@ static inline void SetTextureParamRegisters(TextureParams *textureParams) {
     reg_G3_TEXPLTT_BASE = textureParams->mTexPlttBase;
 }
 
-static inline BOOL func_ov010_020f8200_inline(ReactiveObject *reactiveObject) {
+static inline BOOL IsSlotPlayerGroupObject(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
@@ -144,7 +144,7 @@ BOOL SegmentChain::TryFindCarried() {
     for (; boundsEntry != NULL; boundsEntry = boundsEntry->mNextAttached[0]) {
         owner = boundsEntry->mOwner;
         if (owner != NULL) {
-            kindMatches = func_ov010_020f8200_inline(owner);
+            kindMatches = IsSlotPlayerGroupObject(owner);
             if (kindMatches != 0) {
                 slot = boundsEntry->mOwnerSlot;
                 if ((u32) slot < 2) {
@@ -789,7 +789,7 @@ BOOL TryFillPartQuadBarTextureParams(TextureParams *textureParams) {
     const u8 *indexCursor = gPartQuadBarTextureSourceIndices;
     NNSG3dResTex *texture;
     const TextureSource *row;
-    u32 rowLimit = func_ov010_020f6640_inline() ? 0x44 : 0x8e;
+    u32 rowLimit = IsLinkSessionActive() ? 0x44 : 0x8e;
     do {
         if (*indexCursor < rowLimit) {
             row = &gTextureSourceTable[*indexCursor];

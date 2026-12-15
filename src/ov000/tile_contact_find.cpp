@@ -21,7 +21,7 @@
 #include "ov011/data_ov011.h"
 #include "autoload_2/vector_arithmetic.h"
 
-static inline BOOL func_ov000_020ac7bc_inline1(ReactiveObject *object) {
+static inline BOOL IsSlotPlayerGroupObject(ReactiveObject *object) {
     return object->mGroup == 1;
 }
 
@@ -157,7 +157,7 @@ u32 TileContact::FindTopContacts(u32 requestFlags, s32 xShift) {
                     }
                 }
                 if ((requestFlags & TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS) == 0) {
-                    if ((boundsValue & 0x1000000) && mOwner != NULL && func_ov000_020ac7bc_inline1(mOwner)) {
+                    if ((boundsValue & 0x1000000) && mOwner != NULL && IsSlotPlayerGroupObject(mOwner)) {
                         verticalOverlap = topSpan.z - boundsTop;
                         bounds->mOwner->mPos.y += verticalOverlap;
                         if (((SlotPlayerState *) mOwner)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {

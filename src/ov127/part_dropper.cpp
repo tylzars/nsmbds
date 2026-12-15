@@ -174,7 +174,7 @@ void FallingPart::StartFall(Vector startPos, Vector startVelocity) {
     mIsActive = 1;
 }
 
-static inline void func_ov127_0209f240_inline(Vector *vector, Vec3 *addend) {
+static inline void AddVectorInPlace(Vector *vector, Vec3 *addend) {
     VEC_Add(vector, addend, vector);
 }
 
@@ -182,7 +182,7 @@ static inline void func_ov127_0209f240_inlineB(Vector *vector, Vec3 *subtrahend)
     VEC_Subtract(vector, subtrahend, vector);
 }
 
-static inline s32 func_ov127_0209f240_inlineC(Vector *vector, Vec3 *other) {
+static inline s32 DotProductWith(Vector *vector, Vec3 *other) {
     return VEC_DotProduct(vector, other);
 }
 
@@ -193,14 +193,14 @@ void FallingPart::AdvanceFallAndTumble() {
         mIsActive = 0;
         return;
     }
-    func_ov127_0209f240_inline(&mPos, &mVelocity);
+    AddVectorInPlace(&mPos, &mVelocity);
     mGravity.y = -0x40;
-    func_ov127_0209f240_inline(&mVelocity, &mGravity);
+    AddVectorInPlace(&mVelocity, &mGravity);
     windStrength = data_02080304[(((u16) (mPos.y >> 1)) >> 4) * 2];
     Vector windVector(windStrength, 0, windStrength);
     windVector.MultiplyInPlace(0x400);
     Vector velocityWithWind = ComputeVectorSum(mVelocity, windVector);
-    facingDot = func_ov127_0209f240_inlineC(&mUpAxis, &velocityWithWind);
+    facingDot = DotProductWith(&mUpAxis, &velocityWithWind);
     Vector dragVector = mUpAxis.ComputeMultiplied(facingDot);
     dragVector.MultiplyInPlace(0x300);
     func_ov127_0209f240_inlineB(&mVelocity, &dragVector);

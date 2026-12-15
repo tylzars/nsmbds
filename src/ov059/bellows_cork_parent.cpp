@@ -34,7 +34,7 @@ static inline void SetCurrentFuncMoveSpinAndEmit(ObjCork *cork) {
     cork->SetCurrentFunc(&ObjCork::AdvanceMoveSpinAndEmit, 0);
 }
 
-static inline BOOL func_ov059_02173568_inline(ReactiveObject *reactiveObject) {
+static inline BOOL IsSlotPlayerGroupObject(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
@@ -77,7 +77,7 @@ BOOL BellowsCorkParent::TryClaimAttachedPlayer() {
     while (contact != NULL) {
         s32 ownerHorizontal;
         ReactiveObject *owner = contact->mOwner;
-        if (owner != NULL && func_ov059_02173568_inline(owner)) {
+        if (owner != NULL && IsSlotPlayerGroupObject(owner)) {
             s8 ownerSlot = contact->mOwnerSlot;
             if ((u32) ownerSlot < 2) {
                 ownerHorizontal = owner->mPos.x;

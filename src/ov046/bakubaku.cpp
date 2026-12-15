@@ -32,7 +32,7 @@
 #include "code_02044cc8.h"
 #include "timing.h"
 
-static inline BOOL func_ov046_02148178_inline(SlotPlayer *slotPlayer) {
+static inline BOOL IsEitherInvulnerableTimerSet(SlotPlayer *slotPlayer) {
     return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
 }
 
@@ -101,7 +101,7 @@ void Bakubaku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *othe
     if (mIsPlayerContactIgnored != 0) {
         return;
     }
-    if (func_ov046_02148178_inline((SlotPlayer *) otherObject)) {
+    if (IsEitherInvulnerableTimerSet((SlotPlayer *) otherObject)) {
         return;
     }
     if (GetBlueShellSlideKind(otherObject) == 1) {

@@ -48,7 +48,7 @@ static inline BOOL func_ov130_02128fb8_inline_b(void) {
     return gConnectionState == CONNECTION_STATE_PARENT_SESSION_STEP;
 }
 
-static inline BOOL func_ov130_02128fb8_inline_c(void) {
+static inline BOOL IsConnectionLevelTwo(void) {
     return gConnectionLevel == 2;
 }
 
@@ -333,7 +333,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             break;
         case LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_CONNECTION_LEVEL_2:
             RenewPlayingSound();
-            if (func_ov130_02128fb8_inline_c() != 0) {
+            if (IsConnectionLevelTwo() != 0) {
                 if (IsMultiBootParentActive() != 0) {
                     TryClearEntryFlag();
                 }
@@ -353,7 +353,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
         case LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_START_FRAMES:
             RenewPlayingSound();
             if (mStartFrames >= 5 * FRAMES_PER_SECOND) {
-                if (func_ov130_02128fb8_inline_c() != 0) {
+                if (IsConnectionLevelTwo() != 0) {
                     StopMusic(30);
                     gIsSoundGroupSetUp = 0;
                     mState = LOBBY_SCREEN_STATE_COUNT_DOWN_THEN_STOP_AND_START_OUTPUT_EFFECT;

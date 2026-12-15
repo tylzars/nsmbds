@@ -1651,7 +1651,7 @@ void ReactiveObject::AddTransientAtOffsetToPool(s32 offsetX, s32 offsetY, u32 tr
     AddTransientForSlotToPool(gOffsetTransientIds[transientIndex], &transientPos, -1);
 }
 
-static inline BOOL func_0209e13c_inline(void) {
+static inline BOOL IsLinkSessionActive(void) {
     return gLinkSessionKind != 0;
 }
 
@@ -1661,7 +1661,7 @@ void SlotPlayerState::RemoveCoinsCreateSecondPickupCoin(BOOL a, BOOL removesUpTo
     s32 collectedCoinCount;
     s32 remainingCoinCount;
     s32 facingBit;
-    if (!func_0209e13c_inline()) {
+    if (!IsLinkSessionActive()) {
         return;
     }
     ownerSlot = mOwnerSlot;
@@ -1700,7 +1700,7 @@ void CreateRandomViewTopObjectCreator(void) {
     u8 randomIndex;
     u16 courseTableValue;
 
-    if (func_0209e13c_inline()) {
+    if (IsLinkSessionActive()) {
         return;
     }
     courseTableValue = gCourseTables[0].mRecord->mViewTopObjectCreatorMode;
@@ -4318,12 +4318,12 @@ BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *ownCollider, Collider *
 
 void ReactiveObject::ResolveEnemyContact(Collider *unusedOwnCollider, ReactiveObject *unusedOtherObject) {}
 
-static inline BOOL IsEitherInvulnerableTimerSet(ReactiveObject *object) {
+static inline BOOL func_0209e13c_inline(ReactiveObject *object) {
     return ((SlotPlayer *) object)->mInvulnerableTimer != 0 || ((SlotPlayer *) object)->mSecondInvulnerableTimer != 0;
 }
 
 void ReactiveObject::ResolveContactWithPlayer(Collider *unusedOwnCollider, ReactiveObject *otherObject) {
-    if (IsEitherInvulnerableTimerSet(otherObject)) {
+    if (func_0209e13c_inline(otherObject)) {
         return;
     }
     if (GetBlueShellSlideKind(otherObject) == 1) {

@@ -21,7 +21,7 @@
 #include "code_0205a340.h"
 #include "code_0205a094.h"
 
-static inline Vec3 *func_ov010_020e6f0c_inline(Vector *vector) {
+static inline Vec3 *GetVectorAsVec3(Vector *vector) {
     return vector;
 }
 
@@ -56,7 +56,7 @@ void BoomerangKindModel::DrawProjectileModel(ModelProjectile *projectile) {
     ConcatTranslationMatrix(&gScratchMatrix, 0, -0x8000, 0);
     ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     mModelRender.mDrawMatrix = gScratchMatrix;
-    mModelRender.DrawWithScale(func_ov010_020e6f0c_inline(&projectile->mScale));
+    mModelRender.DrawWithScale(GetVectorAsVec3(&projectile->mScale));
 }
 
 BOOL ModelProjectile::SetupFirstKind() {

@@ -28,7 +28,7 @@
 #include "main/view_bounds_checks.h"
 #include "code_0205a340.h"
 
-static inline Vec3 *func_ov010_020e8168_inline(Vector *vector) {
+static inline Vec3 *GetVectorAsVec3(Vector *vector) {
     return vector;
 }
 
@@ -70,7 +70,7 @@ void ThirdKindModel::DrawProjectileModel(ModelProjectile *projectile) {
     ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     ConcatTranslationMatrix(&gScratchMatrix, 0, -0x10000, 0);
     mModelRender.mDrawMatrix = gScratchMatrix;
-    mModelRender.DrawWithScale(func_ov010_020e8168_inline(&projectile->mScale));
+    mModelRender.DrawWithScale(GetVectorAsVec3(&projectile->mScale));
 }
 
 BOOL ModelProjectile::SetupThirdKind() {

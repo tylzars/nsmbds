@@ -47,7 +47,7 @@ u8 gRoundBannerDrawArgumentsByVariant0[12] = {14, 14, 14, 14, 15, 15, 15, 15, 1,
 s32 gPulseScales[11] = {4096, 4352, 4608, 4864, 4915, 4915, 4864, 4608, 4352, 4096, 0};
 OamSourceEntry *gDropInOamSourceEntryByVariant[2] = {gDropInOamSourceEntries, gDropInOamSourceEntries};
 
-static inline BOOL func_ov010_020fc2b4_inline(void) {
+static inline BOOL IsLinkSessionActive(void) {
     return gLinkSessionKind != 0;
 }
 
@@ -74,7 +74,7 @@ s32 RoundBanner::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     if (argument == 0) {
-        if (func_ov010_020fc2b4_inline() == 0) {
+        if (IsLinkSessionActive() == 0) {
             gIsSeqResumeAllowed = 0;
         }
     }
@@ -86,7 +86,7 @@ s32 RoundBanner::TryInitOnCreate() {
 }
 
 s32 RoundBanner::Release() {
-    if (func_ov010_020fc2b4_inline() != 0) {
+    if (IsLinkSessionActive() != 0) {
         HideAllWinMarks();
     }
     return 1;
@@ -135,7 +135,7 @@ void RoundBanner::AdvanceStart() {
         if (mTimer != 0) {
             return;
         }
-        if (func_ov010_020fc2b4_inline() == 0) {
+        if (IsLinkSessionActive() == 0) {
             mStep = 1;
             mTimer = 10;
         } else {
@@ -157,7 +157,7 @@ void RoundBanner::AdvanceStart() {
         return;
     }
     if (mStep == 3) {
-        if (func_ov010_020fc2b4_inline() == 0) {
+        if (IsLinkSessionActive() == 0) {
             gIsSeqResumeAllowed = 1;
             StartSeqRememberingId(GetSlotSeqId(gCurrentSlot));
             SlotPlayer *player = GetObjectBySlot(gCurrentSlot);
@@ -171,7 +171,7 @@ void RoundBanner::AdvanceStart() {
         return;
     }
     if (mStep == 4) {
-        if ((gCourseSceneFlags & COURSE_SCENE_FLAG_EXECUTE_UNBLOCKED) != 0 || func_ov010_020fc2b4_inline() != 0) {
+        if ((gCourseSceneFlags & COURSE_SCENE_FLAG_EXECUTE_UNBLOCKED) != 0 || IsLinkSessionActive() != 0) {
             gExecuteBlockedMask = 0;
         } else {
             gExecuteBlockedMask &= ~2;

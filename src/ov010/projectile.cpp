@@ -34,15 +34,15 @@
 #include "ov000/code_020a6d3c.h"
 #include "timing.h"
 
-static inline Vec3 *func_ov010_020e2a3c_inline3(Vector *vector) {
+static inline Vec3 *GetVectorAsVec3(Vector *vector) {
     return vector;
 }
 
-static inline BOOL func_ov010_020e2a3c_inline2(SlotPlayer *slotObject) {
+static inline BOOL IsPlayerGiant(SlotPlayer *slotObject) {
     return slotObject->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
-static inline BOOL func_ov010_020e2a3c_inline(SlotPlayer *slotObject) {
+static inline BOOL IsEitherInvulnerableTimerSet(SlotPlayer *slotObject) {
     return slotObject->mInvulnerableTimer != 0 || slotObject->mSecondInvulnerableTimer != 0;
 }
 
@@ -292,7 +292,7 @@ BOOL Projectile::AdvanceSlotKind(s32 funcArgument) {
         }
         TileContact *contact = &gProjectileContacts[mPoolIndex];
         LineAttachment *placement = &gProjectilePlacements[mPoolIndex];
-        VEC_Add(func_ov010_020e2a3c_inline3(&mPos), &mVelocity, func_ov010_020e2a3c_inline3(&mPos));
+        VEC_Add(GetVectorAsVec3(&mPos), &mVelocity, GetVectorAsVec3(&mPos));
         UpdateVelocityY();
         contact->ResetResult();
         gProjectilePlacements[mPoolIndex].SetLine(NULL);
@@ -338,7 +338,7 @@ BOOL Projectile::AdvanceSlotKind(s32 funcArgument) {
                 SlotPlayer *hitObject = GetContactSlotPlayer(collider);
                 SlotPlayer *hitObjectForSlot = GetContactSlotPlayer(collider);
                 if (IsColliderOffViewTop(mPos.y, collider, hitObjectForSlot->mOwnerSlot) == 0) {
-                    if (func_ov010_020e2a3c_inline2(hitObject) ||
+                    if (IsPlayerGiant(hitObject) ||
                         (hitObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
                         StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                     }
@@ -427,7 +427,7 @@ void SlotColliderCallback(Collider *self, Collider *other) {
             return;
         }
         SlotPlayer *slotObject = GetObjectBySlot(otherSlot);
-        if (func_ov010_020e2a3c_inline(slotObject)) {
+        if (IsEitherInvulnerableTimerSet(slotObject)) {
             self->mContactCategoryBits = self->mContactCategoryBits & ~1;
             return;
         }
@@ -438,7 +438,7 @@ void SlotColliderCallback(Collider *self, Collider *other) {
         if ((slotObject->mUnk_77c & PLAYER_FLAG_HEAVY_KNOCK_BACK) != 0) {
             return;
         }
-        if (func_ov010_020e2a3c_inline2(slotObject)) {
+        if (IsPlayerGiant(slotObject)) {
             return;
         }
         if (func_ov010_020e3198_inline2(slotObject)) {
@@ -506,7 +506,7 @@ BOOL Projectile::AdvanceDiagonal(s32 funcArgument) {
             RemoveFromPool();
             return TRUE;
         }
-        VEC_Add(func_ov010_020e2a3c_inline3(&mPos), &mVelocity, func_ov010_020e2a3c_inline3(&mPos));
+        VEC_Add(GetVectorAsVec3(&mPos), &mVelocity, GetVectorAsVec3(&mPos));
         if (AddCrossingRippleAndEmitters(mPos, &mPrevPos, 1, 1) == 2) {
             StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
             CreateEmittersAndRemove();
@@ -517,9 +517,9 @@ BOOL Projectile::AdvanceDiagonal(s32 funcArgument) {
             SlotPlayer *hitObject = GetContactSlotPlayer(collider);
             SlotPlayer *hitObjectForSlot = GetContactSlotPlayer(collider);
             s32 hitSlot = hitObjectForSlot->mOwnerSlot;
-            if (!func_ov010_020e2a3c_inline(hitObject)) {
+            if (!IsEitherInvulnerableTimerSet(hitObject)) {
                 if (IsColliderOffViewTop(mPos.y, collider, hitSlot) == 0) {
-                    if (func_ov010_020e2a3c_inline2(hitObject) ||
+                    if (IsPlayerGiant(hitObject) ||
                         (hitObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
                         StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                         CreateEmittersAndRemove();
@@ -570,7 +570,7 @@ BOOL Projectile::AdvanceKindThree(s32 funcArgument) {
             return TRUE;
         }
         TileContact *contact = &gProjectileContacts[mPoolIndex];
-        VEC_Add(func_ov010_020e2a3c_inline3(&mPos), &mVelocity, func_ov010_020e2a3c_inline3(&mPos));
+        VEC_Add(GetVectorAsVec3(&mPos), &mVelocity, GetVectorAsVec3(&mPos));
         UpdateVelocityY();
         contact->ResetResult();
         gProjectilePlacements[mPoolIndex].SetLine(NULL);
@@ -606,9 +606,9 @@ BOOL Projectile::AdvanceKindThree(s32 funcArgument) {
             SlotPlayer *hitObject = GetContactSlotPlayer(collider);
             SlotPlayer *hitObjectForSlot = GetContactSlotPlayer(collider);
             s32 hitSlot = hitObjectForSlot->mOwnerSlot;
-            if (!func_ov010_020e2a3c_inline(hitObject)) {
+            if (!IsEitherInvulnerableTimerSet(hitObject)) {
                 if (IsColliderOffViewTop(mPos.y, collider, hitSlot) == 0) {
-                    if (func_ov010_020e2a3c_inline2(hitObject) ||
+                    if (IsPlayerGiant(hitObject) ||
                         (hitObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
                         StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                     } else {

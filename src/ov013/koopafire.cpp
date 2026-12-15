@@ -58,7 +58,7 @@ static inline BOOL func_ov013_02139c88_inline_s8(s8 power) {
     return power == 3;
 }
 
-static inline BOOL func_ov013_02139c88_inline_79c(SlotPlayer *slotPlayer) {
+static inline BOOL IsEitherInvulnerableTimerSet(SlotPlayer *slotPlayer) {
     return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
 }
 
@@ -140,7 +140,7 @@ s32 Koopafire::ResolvePlayerContact() {
                 StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                 return 1;
             }
-            if (func_ov013_02139c88_inline_79c(touchedObject) == 0) {
+            if (IsEitherInvulnerableTimerSet(touchedObject) == 0) {
                 if (IsColliderOffViewTop(mPos.y, &mCollider, touchedObject->mOwnerSlot) != 0) {
                     return 2;
                 }

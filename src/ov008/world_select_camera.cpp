@@ -65,17 +65,17 @@ s32 WorldSelectCamera::TryInitOnCreate() {
     return 1;
 }
 
-static inline Vec3 *func_ov008_020ccf6c_inline(Vector *vector) {
+static inline Vec3 *GetVectorAsVec3(Vector *vector) {
     return vector;
 }
 
 s32 WorldSelectCamera::DrawObject() {
     NNS_G3dGeFlushBuffer();
-    G3i_LookAt_(func_ov008_020ccf6c_inline(&mCamPos), func_ov008_020ccf6c_inline(&mCamUp),
-                func_ov008_020ccf6c_inline(&mCamTarget), 1, &mViewMatrix);
-    Vec3 *camTarget = func_ov008_020ccf6c_inline(&mCamTarget);
-    Vec3 *camUp = func_ov008_020ccf6c_inline(&mCamUp);
-    Vec3 *camPos = func_ov008_020ccf6c_inline(&mCamPos);
+    G3i_LookAt_(GetVectorAsVec3(&mCamPos), GetVectorAsVec3(&mCamUp),
+                GetVectorAsVec3(&mCamTarget), 1, &mViewMatrix);
+    Vec3 *camTarget = GetVectorAsVec3(&mCamTarget);
+    Vec3 *camUp = GetVectorAsVec3(&mCamUp);
+    Vec3 *camPos = GetVectorAsVec3(&mCamPos);
     NNS_G3dGlb.mCamPos = *camPos;
     NNS_G3dGlb.mCamUp = *camUp;
     NNS_G3dGlb.mCamTarget = *camTarget;

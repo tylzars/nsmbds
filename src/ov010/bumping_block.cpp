@@ -25,11 +25,11 @@
 #include "main/display_and_geometry_init.h"
 #include "ov000/world_object.h"
 
-static inline BOOL func_ov010_020cf040_inline() {
+static inline BOOL IsLinkSessionActive() {
     return gLinkSessionKind != 0;
 }
 
-static inline BOOL func_ov010_020cf0f0_inline(ReactiveObject *reactiveObject) {
+static inline BOOL IsSlotPlayerGroupObject(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
@@ -38,7 +38,7 @@ static inline BOOL IsInReactiveObjectGroup(ReactiveObject *reactiveObject) {
 }
 
 void BumpingBlock::RecordContactSlotAndStrikeObject(BumpingBlock *block, ReactiveObject *touchingObject) {
-    if (func_ov010_020cf0f0_inline(touchingObject)) {
+    if (IsSlotPlayerGroupObject(touchingObject)) {
         s8 power = ((SlotPlayer *) touchingObject)->mPower;
         s8 slot = touchingObject->mOwnerSlot;
         if (power == 3) {
@@ -98,7 +98,7 @@ void BumpingBlock::RecordContactSlotAndStrikeObject(BumpingBlock *block, Reactiv
 }
 
 void BumpingBlock::RecordContactSlotAndMarkContent(BumpingBlock *block, ReactiveObject *touchingObject) {
-    if (func_ov010_020cf0f0_inline(touchingObject)) {
+    if (IsSlotPlayerGroupObject(touchingObject)) {
         s8 power = ((SlotPlayer *) touchingObject)->mPower;
         s8 slot = touchingObject->mOwnerSlot;
         if (power == 3) {
@@ -139,7 +139,7 @@ void BumpingBlock::RecordContactSlotAndMarkContent(BumpingBlock *block, Reactive
 }
 
 void BumpingBlock::RecordStrikerSlotAndStartBump(BumpingBlock *block, ReactiveObject *touchingObject) {
-    if (!func_ov010_020cf0f0_inline(touchingObject)) {
+    if (!IsSlotPlayerGroupObject(touchingObject)) {
         return;
     }
     s8 power = ((SlotPlayer *) touchingObject)->mPower;
@@ -160,7 +160,7 @@ void BumpingBlock::RecordStrikerSlotAndStartBump(BumpingBlock *block, ReactiveOb
 }
 
 void BumpingBlock::RecordStrikerSlot(BumpingBlock *block, ReactiveObject *touchingObject) {
-    if (!func_ov010_020cf0f0_inline(touchingObject)) {
+    if (!IsSlotPlayerGroupObject(touchingObject)) {
         return;
     }
     s8 power = ((SlotPlayer *) touchingObject)->mPower;
@@ -180,7 +180,7 @@ void BumpingBlock::RecordStrikerSlot(BumpingBlock *block, ReactiveObject *touchi
 }
 
 void BumpingBlock::RecordSideContact(BumpingBlock *block, ReactiveObject *touchingObject) {
-    if (!func_ov010_020cf0f0_inline(touchingObject)) {
+    if (!IsSlotPlayerGroupObject(touchingObject)) {
         return;
     }
     s32 horizontalGap = touchingObject->mPos.x - block->mPos.x;
@@ -201,7 +201,7 @@ void BumpingBlock::RecordSideContact(BumpingBlock *block, ReactiveObject *touchi
 }
 
 void BumpingBlock::KnockBackSlotPlayer(u32 slot) {
-    if (!func_ov010_020cf040_inline()) {
+    if (!IsLinkSessionActive()) {
         return;
     }
     SlotPlayer *slotPlayer = GetObjectBySlot(slot);
