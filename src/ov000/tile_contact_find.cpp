@@ -167,7 +167,8 @@ u32 TileContact::FindTopContacts(u32 requestFlags, s32 xShift) {
                     if ((boundsValue & 0x1000000) && mOwner != NULL && IsSlotPlayerGroupObject(mOwner)) {
                         verticalOverlap = topSpan.z - boundsTop;
                         bounds->mOwner->mPos.y += verticalOverlap;
-                        if (((SlotPlayerState *) mOwner)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+                        SlotPlayerState *player = (SlotPlayerState *) mOwner;
+                        if (player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
                             contactFlags = 0;
                         }
                     } else {
@@ -907,10 +908,11 @@ void Bounds::OffsetMembersByOwnerDelta() {
         } else {
             owner = attachedContact->mOwner;
             if (owner != NULL && HasSlotPlayerGroup(owner) && deltaX != 0 && (deltaX < 0 ? -deltaX : deltaX) <= 0x800) {
-                if (((SlotPlayerState *) owner)->IsRightKeyDown() != 0 &&
+                SlotPlayerState *player = (SlotPlayerState *) owner;
+                if (player->IsRightKeyDown() != 0 &&
                     (owner->mMainTileContact.mContactFlags & TILE_CONTACT_SIDE_RIGHT_MASK) && deltaX < 0) {
                     shiftsX = FALSE;
-                } else if (((SlotPlayerState *) owner)->IsLeftKeyDown() != 0 &&
+                } else if (player->IsLeftKeyDown() != 0 &&
                            (owner->mMainTileContact.mContactFlags & TILE_CONTACT_SIDE_LEFT_MASK) && deltaX > 0) {
                     shiftsX = FALSE;
                 }

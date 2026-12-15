@@ -94,13 +94,13 @@ gStripRecord kind:data(any) addr:0x021895d4 ambiguous
 gStripBoundsRecord kind:data(any) addr:0x021895e0
 _ZTV17HangingStripBlock kind:data(word[71]) addr:0x021895fc
 gSaggingRopeRecord kind:data(any) addr:0x02189718 ambiguous
-@2691 kind:data(any) addr:0x02189838 local
-@2767 kind:data(any) addr:0x02189840 local
-@2774 kind:data(any) addr:0x02189848 local
-@2783 kind:data(any) addr:0x02189850 local
-@2738 kind:data(any) addr:0x02189858 local
-@2731 kind:data(any) addr:0x02189860 local
-@2701 kind:data(any) addr:0x02189868 local
+@2692 kind:data(any) addr:0x02189838 local
+@2768 kind:data(any) addr:0x02189840 local
+@2775 kind:data(any) addr:0x02189848 local
+@2784 kind:data(any) addr:0x02189850 local
+@2739 kind:data(any) addr:0x02189858 local
+@2732 kind:data(any) addr:0x02189860 local
+@2702 kind:data(any) addr:0x02189868 local
 gMHoleRecord kind:data(any) addr:0x02189870 ambiguous
 gCurveBrokenFuncEntry kind:bss addr:0x021899a0
 gCurveDefaultFuncEntry kind:bss addr:0x021899a8

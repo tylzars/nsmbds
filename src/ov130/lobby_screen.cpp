@@ -247,9 +247,9 @@ s32 LobbyScreen::AdvanceOnExecute() {
             }
             s32 presentCount = 0;
             for (s32 slotIndex = 0; slotIndex < 4; slotIndex++) {
-                u8 *slotRecord = GetParentEntryInfo(slotIndex);
+                ParticipantInfo *slotRecord = (ParticipantInfo *) GetParentEntryInfo(slotIndex);
                 if (slotRecord != NULL) {
-                    ((ParticipantInfo *) slotRecord)->RenderTextToObjVram(1, slotIndex, 0, 0);
+                    slotRecord->RenderTextToObjVram(1, slotIndex, 0, 0);
                     presentCount++;
                 }
             }

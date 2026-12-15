@@ -169,7 +169,8 @@ void HeightBumpSurface::UpdateContactsAndStartBump() {
                                 knockVector.mX = 0xc00;
                             }
                             knockVector.mY = 0x3000;
-                            ((SlotPlayer *) chain0Owner)->TryKnockBackHeavy(&knockVector, 0);
+                            SlotPlayer *player = (SlotPlayer *) chain0Owner;
+                            player->TryKnockBackHeavy(&knockVector, 0);
                             break;
                         }
                     } else {

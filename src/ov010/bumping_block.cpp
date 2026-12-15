@@ -106,7 +106,8 @@ void BumpingBlock::RecordContactSlotAndStrikeObject(BumpingBlock *block, Collide
     if (reactiveObject->mKindNumber != PROCESS_KIND_CONTENT_OBJECT) {
         return;
     }
-    u16 contentKind = ((ContentObject *) reactiveObject)->mKind;
+    ContentObject *contentObject = (ContentObject *) reactiveObject;
+    u16 contentKind = contentObject->mKind;
     if (contentKind == 8 || contentKind == 1) {
         block->mContentStruck = 1;
     }
@@ -149,7 +150,8 @@ void BumpingBlock::RecordContactSlotAndMarkContent(BumpingBlock *block, Collider
     if (reactiveObject->mKindNumber != PROCESS_KIND_CONTENT_OBJECT) {
         return;
     }
-    u16 contentKind = ((ContentObject *) reactiveObject)->mKind;
+    ContentObject *contentObject = (ContentObject *) reactiveObject;
+    u16 contentKind = contentObject->mKind;
     if (contentKind == 8 || contentKind == 1) {
         block->mContentStruck = 1;
     }
@@ -159,7 +161,8 @@ void BumpingBlock::RecordStrikerSlotAndStartBump(BumpingBlock *block, ColliderOb
     if (!IsSlotPlayerGroupObject(touchingObject)) {
         return;
     }
-    s8 power = ((SlotPlayer *) touchingObject)->mPower;
+    SlotPlayer *player = (SlotPlayer *) touchingObject;
+    s8 power = player->mPower;
     s8 slot = touchingObject->mOwnerSlot;
     if (power == 3) {
         u8 groupBits = gExecuteBlockedMask & 0x24;
@@ -180,7 +183,8 @@ void BumpingBlock::RecordStrikerSlot(BumpingBlock *block, ColliderObject *touchi
     if (!IsSlotPlayerGroupObject(touchingObject)) {
         return;
     }
-    s8 power = ((SlotPlayer *) touchingObject)->mPower;
+    SlotPlayer *player = (SlotPlayer *) touchingObject;
+    s8 power = player->mPower;
     s8 slot = touchingObject->mOwnerSlot;
     if (power == 3) {
         u8 groupBits = gExecuteBlockedMask & 0x24;
@@ -205,7 +209,8 @@ void BumpingBlock::RecordSideContact(BumpingBlock *block, ColliderObject *touchi
     u32 leftSide = (horizontalGap & 0x80000000) >> 31;
     block->mUnk_414[slot] = leftSide + 1;
     block->mUnk_409[slot] = slot;
-    if (((SlotPlayer *) touchingObject)->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
+    SlotPlayer *player = (SlotPlayer *) touchingObject;
+    if (player->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
         if (!(u8) (gExecuteBlockedMask & 0x24)) {
             block->mGiantSlots[slot] = slot;
             block->mGiantVariants[slot] = leftSide ^ 1;

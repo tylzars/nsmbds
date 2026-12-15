@@ -771,15 +771,16 @@ void Bombhei::ReactToGroundPoundDive() {
 
 void ResolveExplosionContact(Collider *ownCollider, Collider *otherCollider) {
     Bombhei *bomb = (Bombhei *) ownCollider->mOwner;
-    ReactiveObject *other = (ReactiveObject *) otherCollider->mOwner;
-    u8 side = bomb->IsLeftOfOther(other);
+    WorldObject *otherOwner = otherCollider->mOwner;
+    u8 side = bomb->IsLeftOfOther(otherOwner);
     PlaneVector *ownPointPtr = &ownCollider->mBoxCenter;
     PlaneVector *otherPointPtr = &otherCollider->mBoxCenter;
     bomb->mOwnContactPoint.mX = ownPointPtr->mX;
     bomb->mOwnContactPoint.mY = ownPointPtr->mY;
     bomb->mOtherContactPoint.mX = otherPointPtr->mX;
     bomb->mOtherContactPoint.mY = otherPointPtr->mY;
-    if (other->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
+    if (otherOwner->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
+        ReactiveObject *other = (ReactiveObject *) otherOwner;
         if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_SLIDING) == 0) {
             return;
         }
@@ -811,11 +812,12 @@ void ResolveExplosionContact(Collider *ownCollider, Collider *otherCollider) {
         } else {
             StartSoundId(SE_EMY_KAME_HIT_7, &other->mPos);
         }
-    } else if (other->mGroup == 1) {
-        if (IsColliderOffViewTop(bomb->mPos.y, ownCollider, other->mOwnerSlot) != 0) {
+    } else if (otherOwner->mGroup == 1) {
+        SlotPlayer *player = (SlotPlayer *) otherOwner;
+        if (IsColliderOffViewTop(bomb->mPos.y, ownCollider, player->mOwnerSlot) != 0) {
             return;
         }
-        ((SlotPlayer *) other)->TryTakeDamage(bomb, 0, 0x4000, 0);
+        player->TryTakeDamage(bomb, 0, 0x4000, 0);
     }
 }
 

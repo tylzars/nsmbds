@@ -126,7 +126,8 @@ void HangingStripBlock::RecordVerticalStrikeAndBreak(HangingStripBlock *self, Co
         return;
     }
     s8 contactSlot = contactObject->mOwnerSlot;
-    if (((SlotPlayerState *) contactObject)->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
+    SlotPlayerState *player = (SlotPlayerState *) contactObject;
+    if (player->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
         self->mBreakSlots[contactSlot] = contactSlot;
         self->mBreakCodes[contactSlot] = BLOCK_BREAK_CODE_VERTICAL_STRIKE;
         self->mIsBreakPending = 1;
@@ -145,7 +146,8 @@ void HangingStripBlock::RecordSideAndBreakOnGiant(HangingStripBlock *self, Colli
     u32 sideBit = ((contactObject->mPos.x - self->mPos.x) & 0x80000000) >> 31;
     self->mSideContactCode = sideBit + 1;
     self->mSideContactSlots[contactSlot] = contactSlot;
-    if (((SlotPlayerState *) contactObject)->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
+    SlotPlayerState *player = (SlotPlayerState *) contactObject;
+    if (player->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
         self->mBreakSlots[contactSlot] = contactSlot;
         self->mBreakCodes[contactSlot] = sideBit ^ 1;
         self->mIsBreakPending = 1;

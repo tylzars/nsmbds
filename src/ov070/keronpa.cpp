@@ -192,10 +192,10 @@ BOOL Keronpa::AdvanceShootSegment(s32 funcArgument) {
             s32 tableIndex = mAimAngle >> 4;
             Vector shotPos(mPos.x + (data_02080304[tableIndex * 2 + 1] << 2),
                            mPos.y + (data_02080304[tableIndex * 2] << 2), mPos.z + 0x20000);
-            Process *shotObject = CreateWithStartValues(PROCESS_KIND_KERONPA_BODY, 0, &shotPos, NULL, NULL, NULL);
+            KeronpaBody *shotObject = (KeronpaBody *) CreateWithStartValues(PROCESS_KIND_KERONPA_BODY, 0, &shotPos, NULL, NULL, NULL);
             if (shotObject != NULL) {
                 StartSoundId(SE_EMY_BUBBLE, &mPos);
-                ((KeronpaBody *) shotObject)->SetVelocityFactorsFromAngle(mAimAngle);
+                shotObject->SetVelocityFactorsFromAngle(mAimAngle);
             }
         } else if (mTimer == 0) {
             mSegmentsRemaining = mSegmentsRemaining - 1;

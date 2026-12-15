@@ -438,7 +438,8 @@ void Hanabi::ResolveEnemyContact(Collider *collider, ReactiveObject *reactiveObj
         return;
     }
     if (reactiveObject->mKindNumber == PROCESS_KIND_HANABI) {
-        if (((Hanabi *) reactiveObject)->mIsIgnited != 0) {
+        Hanabi *otherHanabi = (Hanabi *) reactiveObject;
+        if (otherHanabi->mIsIgnited != 0) {
             return;
         }
     }
@@ -515,15 +516,16 @@ s32 Hanabi::Release() {
 
 void ResolveHanabiContact(Collider *ownCollider, Collider *otherCollider) {
     Hanabi *hanabi = (Hanabi *) ownCollider->mOwner;
-    ReactiveObject *otherObject = (ReactiveObject *) otherCollider->mOwner;
-    u8 isLeftOfOther = hanabi->IsLeftOfOther(otherObject);
+    WorldObject *other = otherCollider->mOwner;
+    u8 isLeftOfOther = hanabi->IsLeftOfOther(other);
     PlaneVector *ownBoxCenter = &ownCollider->mBoxCenter;
     PlaneVector *otherBoxCenter = &otherCollider->mBoxCenter;
     hanabi->mOwnContactPoint.mX = ownBoxCenter->mX;
     hanabi->mOwnContactPoint.mY = ownBoxCenter->mY;
     hanabi->mOtherContactPoint.mX = otherBoxCenter->mX;
     hanabi->mOtherContactPoint.mY = otherBoxCenter->mY;
-    if (otherObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
+    if (other->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
+        ReactiveObject *otherObject = (ReactiveObject *) other;
         if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_SLIDING) == 0) {
             return;
         }
@@ -549,11 +551,12 @@ void ResolveHanabiContact(Collider *ownCollider, Collider *otherCollider) {
         } else {
             StartSoundId(SE_EMY_KAME_HIT_7, &otherObject->mPos);
         }
-    } else if (otherObject->mGroup == 1) {
-        if (IsColliderOffViewTop(hanabi->mPos.y, ownCollider, otherObject->mOwnerSlot) != 0) {
+    } else if (other->mGroup == 1) {
+        SlotPlayer *player = (SlotPlayer *) other;
+        if (IsColliderOffViewTop(hanabi->mPos.y, ownCollider, player->mOwnerSlot) != 0) {
             return;
         }
-        ((SlotPlayer *) otherObject)->TryTakeDamage(hanabi, 0, 0x4000, 0);
+        player->TryTakeDamage(hanabi, 0, 0x4000, 0);
     }
 }
 

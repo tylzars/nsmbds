@@ -216,7 +216,8 @@ void PulsingMushroom::RefreshLines() {
 BOOL PulsingMushroom::IsOwnerReactiveObjectInSlideState(LineAttachment *lineAttachment) {
     ColliderObject *owner = lineAttachment->mOwner;
     if (AreValuesEqual(owner->mGroup, 2)) {
-        return AreValuesEqual(((ReactiveObject *) owner)->mBehaviorState, 9);
+        ReactiveObject *reactiveObject = (ReactiveObject *) owner;
+        return AreValuesEqual(reactiveObject->mBehaviorState, 9);
     }
     return FALSE;
 }

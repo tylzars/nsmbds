@@ -272,7 +272,7 @@ gObjRotCannonRecord kind:data(any) addr:0x02152238
 @4478 kind:data(any) addr:0x021523b8 local
 @4366 kind:data(any) addr:0x021523c0 local
 @4461 kind:data(any) addr:0x021523c8 local
-@4745 kind:data(any) addr:0x021523d0 local
+@4747 kind:data(any) addr:0x021523d0 local
 @4315 kind:data(any) addr:0x021523d8 local
 @4172 kind:data(any) addr:0x021523e0 local
 @4289 kind:data(any) addr:0x021523e8 local

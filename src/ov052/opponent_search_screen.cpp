@@ -77,7 +77,8 @@ Process *CreateOpponentSearchScreen(void) {
 }
 
 void ReceiveSlotValueCallback(s32 slotIndex, ValueExchangeScreen *screen) {
-    ((OpponentSearchScreen *) screen)->ReceiveSlotValue(slotIndex);
+    OpponentSearchScreen *searchScreen = (OpponentSearchScreen *) screen;
+    searchScreen->ReceiveSlotValue(slotIndex);
 }
 
 void InitMainScreenThreadEntry(u32 unusedZero) {

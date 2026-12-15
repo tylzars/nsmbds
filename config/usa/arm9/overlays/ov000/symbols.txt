@@ -865,19 +865,19 @@ gRowTailTilePairs kind:data(any) addr:0x020c70e0
 gColumnPairTailTilePairs kind:data(any) addr:0x020c7100
 gColumnTailTilePairs kind:data(any) addr:0x020c7134
 gTileRunResultByKindAndSetIndex kind:data(word[25]) addr:0x020c7168
-@3384 kind:data(any) addr:0x020c71cc local
-@3374 kind:data(any) addr:0x020c71d4 local
-@3370 kind:data(any) addr:0x020c71dc local
-@3378 kind:data(any) addr:0x020c71e4 local
-@3382 kind:data(any) addr:0x020c71ec local
-@3364 kind:data(any) addr:0x020c71f4 local
-@3372 kind:data(any) addr:0x020c71fc local
-@3376 kind:data(any) addr:0x020c7204 local
-@3380 kind:data(any) addr:0x020c720c local
-@3368 kind:data(any) addr:0x020c7214 local
-@3366 kind:data(any) addr:0x020c721c local
-@3386 kind:data(word[2]) addr:0x020c7224 local
-@3362 kind:data(any) addr:0x020c722c local
+@3386 kind:data(any) addr:0x020c71cc local
+@3376 kind:data(any) addr:0x020c71d4 local
+@3372 kind:data(any) addr:0x020c71dc local
+@3380 kind:data(any) addr:0x020c71e4 local
+@3384 kind:data(any) addr:0x020c71ec local
+@3366 kind:data(any) addr:0x020c71f4 local
+@3374 kind:data(any) addr:0x020c71fc local
+@3378 kind:data(any) addr:0x020c7204 local
+@3382 kind:data(any) addr:0x020c720c local
+@3370 kind:data(any) addr:0x020c7214 local
+@3368 kind:data(any) addr:0x020c721c local
+@3388 kind:data(word[2]) addr:0x020c7224 local
+@3364 kind:data(any) addr:0x020c722c local
 gQuadGridValuesTilePairs kind:data(any) addr:0x020c7234
 gFlagFadeMasks kind:data(any) addr:0x020c7238
 gQuadGridTileListValues kind:data(any) addr:0x020c723c

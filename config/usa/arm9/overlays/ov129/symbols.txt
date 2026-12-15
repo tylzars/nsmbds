@@ -2964,10 +2964,10 @@ gMultiRoamerTrapSceneRecord kind:data(any) addr:0x0211b988
 gMultiStampMask kind:data(any) addr:0x0211b99c
 _ZTV20MultiRoamerTrapScene kind:data(word[35]) addr:0x0211b9bc
 gIsFrameStartBlockedByFade kind:data(any) addr:0x0211ba48
-@2885 kind:data(any) addr:0x0211ba4c local
-@2838 kind:data(any) addr:0x0211ba54 local
-@2866 kind:data(any) addr:0x0211ba5c local
-@2850 kind:data(any) addr:0x0211ba64 local
+@2887 kind:data(any) addr:0x0211ba4c local
+@2840 kind:data(any) addr:0x0211ba54 local
+@2868 kind:data(any) addr:0x0211ba5c local
+@2852 kind:data(any) addr:0x0211ba64 local
 gMultiFallOutSceneArchiveSlots kind:data(any) addr:0x0211ba6c
 gMultiFallOutSceneRecord kind:data(any) addr:0x0211ba78
 _ZTV13FallOutMarker kind:data(any) addr:0x0211ba8c
@@ -3813,7 +3813,7 @@ gMultiDrifterFastStepAdvanceFuncs kind:bss(size=0x20) addr:0x021224d0
 gPlayers kind:bss addr:0x021224f0
 gMissileCount kind:bss addr:0x021224f4
 gSupplies kind:bss addr:0x021224f8
-_ZGVdepthAxis$3574 kind:bss addr:0x021224fc local
+_ZGVdepthAxis$3576 kind:bss addr:0x021224fc local
 gModelTexPltt kind:bss(size=0x4) addr:0x02122500
 gMissiles kind:bss addr:0x02122504
 gPlayerCount kind:bss addr:0x02122508
@@ -3833,20 +3833,20 @@ gHeadAnmFile kind:bss addr:0x0212255c
 gStandAnmFile kind:bss addr:0x02122564
 gHeadModelFile kind:bss addr:0x0212256c
 gThrowAnmFile kind:bss addr:0x02122574
-@3591 kind:bss addr:0x0212257c local
-@3592 kind:bss addr:0x02122588 local
-@3593 kind:bss addr:0x02122594 local
-@3577 kind:bss addr:0x021225a0 local
-@3594 kind:bss addr:0x021225ac local
-@3595 kind:bss addr:0x021225b8 local
-@3596 kind:bss addr:0x021225c4 local
-@3563 kind:bss addr:0x021225d0 local
-@3564 kind:bss addr:0x021225dc local
-@3565 kind:bss addr:0x021225e8 local
-@3566 kind:bss addr:0x021225f4 local
-@3590 kind:bss addr:0x02122600 local
-@3597 kind:bss addr:0x0212260c local
-depthAxis$3574 kind:bss addr:0x02122618 local
+@3593 kind:bss addr:0x0212257c local
+@3594 kind:bss addr:0x02122588 local
+@3595 kind:bss addr:0x02122594 local
+@3579 kind:bss addr:0x021225a0 local
+@3596 kind:bss addr:0x021225ac local
+@3597 kind:bss addr:0x021225b8 local
+@3598 kind:bss addr:0x021225c4 local
+@3565 kind:bss addr:0x021225d0 local
+@3566 kind:bss addr:0x021225dc local
+@3567 kind:bss addr:0x021225e8 local
+@3568 kind:bss addr:0x021225f4 local
+@3592 kind:bss addr:0x02122600 local
+@3599 kind:bss addr:0x0212260c local
+depthAxis$3576 kind:bss addr:0x02122618 local
 gReflectingImageStateAdvanceFuncs kind:bss addr:0x02122628
 gMultiRoundStateAdvanceFuncs kind:bss addr:0x02122640
 gMultiIntroActorStateAdvanceFuncs kind:bss addr:0x02122668

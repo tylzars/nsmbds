@@ -62,9 +62,9 @@ s32 TogepukuCreator::CreateChildAtViewEdge(SlotPlayer *slotObject) {
     createPos.x = viewCenter + gSignByDirection[signBit] * ((viewWidth >> 1) + 0x20000);
     createPos.y = mPos.y;
     createPos.z = 0x80000;
-    ReactiveObject *createdObject = CreateObjectByKind(0x102, 0x10, &createPos);
+    Togepuku *createdObject = (Togepuku *) CreateObjectByKind(0x102, 0x10, &createPos);
     if (createdObject != NULL) {
-        ((Togepuku *) createdObject)->mCreatorId = mId;
+        createdObject->mCreatorId = mId;
         return createdObject->mId;
     }
     return 0;

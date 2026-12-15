@@ -248,10 +248,10 @@ void ContentBlock::UpdateContentCreation() {
         return;
     }
     Vector position(mCreationPos);
-    Process *createdObject =
-        CreateWithStartValues(PROCESS_KIND_COIN, ((mContentRemaining - 1) << 4) | 7, &position, NULL, NULL, NULL);
+    Coin *createdObject = (Coin *) CreateWithStartValues(PROCESS_KIND_COIN, ((mContentRemaining - 1) << 4) | 7,
+                                                         &position, NULL, NULL, NULL);
     if (createdObject != NULL) {
-        ((Coin *) createdObject)->SetCreatorId(mId);
+        createdObject->SetCreatorId(mId);
     }
     mContentRemaining--;
 }

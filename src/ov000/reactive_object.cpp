@@ -1374,10 +1374,10 @@ u32 AddStrikeAtTile(s32 strikeX, s32 strikeY) {
     for (i = 0; i < 10; i++) {
         if (gTileStrikeEntries[i].mObjectId != 0 && strikeX == gTileStrikeEntries[i].mPosX &&
             strikeY == gTileStrikeEntries[i].mPosY) {
-            Process *timerObject = FindObjectById(gTileStrikeEntries[i].mObjectId);
+            CountdownTimer *timerObject = (CountdownTimer *) FindObjectById(gTileStrikeEntries[i].mObjectId);
             result = 0;
             if (timerObject != NULL) {
-                if (((CountdownTimer *) timerObject)->mTimer == 0) {
+                if (timerObject->mTimer == 0) {
                     result = (gTileStrikeEntries[i].mCallCount & 0xff) | 0x8000;
                     timerObject->RequestEnd();
                 }

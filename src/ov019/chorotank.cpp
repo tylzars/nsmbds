@@ -2022,9 +2022,9 @@ void Chorotank::NotifyEndRequested() {}
 
 s32 Chorotank::Release() {
     if (mCarriedBombheiId != 0) {
-        Process *carriedBombhei = FindObjectById(mCarriedBombheiId);
+        ReactiveObject *carriedBombhei = (ReactiveObject *) FindObjectById(mCarriedBombheiId);
         if (carriedBombhei != NULL) {
-            ((ReactiveObject *) carriedBombhei)->RequestEndAndAdjustEntry(0);
+            carriedBombhei->RequestEndAndAdjustEntry(0);
         }
     }
     mTireCollider.RemoveFromList();
@@ -2282,7 +2282,8 @@ void ExplodeBombheiOnContact(Chorotank *chorotank, ReactiveObject *other) {
     if (other->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
         return;
     }
-    ((Bombhei *) other)->ResetStateValueAndStartExplode();
+    Bombhei *bomb = (Bombhei *) other;
+    bomb->ResetStateValueAndStartExplode();
 }
 
 void ResolveTireContact(Chorotank *chorotank, ColliderObject *contactObject) {
@@ -2321,7 +2322,8 @@ void ResolveTireContact(Chorotank *chorotank, ColliderObject *contactObject) {
         if ((object->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
             return;
         }
-        ((Bombhei *) object)->ResetStateValueAndStartExplode();
+        Bombhei *bomb = (Bombhei *) object;
+        bomb->ResetStateValueAndStartExplode();
     }
 }
 
@@ -2506,7 +2508,8 @@ void ResolveFirstShotColliderContact(Chorotank *chorotank, ColliderObject *conta
         if ((object->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
             return;
         }
-        ((Bombhei *) object)->ResetStateValueAndStartExplode();
+        Bombhei *bomb = (Bombhei *) object;
+        bomb->ResetStateValueAndStartExplode();
     }
 }
 

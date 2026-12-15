@@ -81,9 +81,9 @@ ReactiveObject *JugemCreator::CreateChildAtRightEdge(SlotPlayer *player) {
         param = param | slotIndex << 12;
     }
     createPos.x = gViewLeft[slotIndex] + gViewWidth[slotIndex] + 0x8000;
-    ReactiveObject *createdObject = CreateObjectByKind(0x28, param, &createPos);
+    Jugem *createdObject = (Jugem *) CreateObjectByKind(0x28, param, &createPos);
     if (createdObject != NULL) {
-        ((Jugem *) createdObject)->mCreatorObjectId = mId;
+        createdObject->mCreatorObjectId = mId;
     }
     return createdObject;
 }

@@ -132,12 +132,14 @@ s32 MultiFallOutScene::TryInitOnCreate() {
             if ((u8) i == 255) {
                 firstCamera = gFirstCamera;
             } else {
-                firstCamera = &((MultiCameraScene *) gLiveScene)->mCameras[(u8) i * 2];
+                MultiCameraScene *scene = (MultiCameraScene *) gLiveScene;
+                firstCamera = &scene->mCameras[(u8) i * 2];
             }
             if ((u8) i == 255) {
                 secondCamera = gSecondCamera;
             } else {
-                secondCamera = &((MultiCameraScene *) gLiveScene)->mCameras[(u8) i * 2 + 1];
+                MultiCameraScene *scene = (MultiCameraScene *) gLiveScene;
+                secondCamera = &scene->mCameras[(u8) i * 2 + 1];
             }
             if (GetPlayerSide(i) == 0) {
                 firstCamera->mCamTarget.x = firstCameraZero;
@@ -635,7 +637,8 @@ void StartFallOutMarker(PlaneVector &startPos, s16 markerIndex) {
     PlaneVector posCopy;
     posCopy.mX = startPos.mX;
     posCopy.mY = startPos.mY;
-    ((LivePool *) ((MultiFallOutScene *) gLiveScene)->mMarkerPool)->StartFirstFreeSlotAtPos(&posCopy, markerIndex);
+    MultiFallOutScene *scene = (MultiFallOutScene *) gLiveScene;
+    ((LivePool *) scene->mMarkerPool)->StartFirstFreeSlotAtPos(&posCopy, markerIndex);
 }
 
 FallOutMarker::~FallOutMarker() {}

@@ -381,15 +381,17 @@ s32 LineRider::GetLineAngle() {
         switch (line->mIsSegmented) {
             case 0:
                 return line->GetAngle();
-            case 1:
+            case 1: {
+                SegmentedLine *segmentedLine = (SegmentedLine *) line;
                 segmentIndex = mSegmentIndex;
-                while (((SegmentedLine *) line)->mLengths[segmentIndex] == 0) {
+                while (segmentedLine->mLengths[segmentIndex] == 0) {
                     if (segmentIndex == 0) {
                         break;
                     }
                     segmentIndex--;
                 }
-                return ((SegmentedLine *) line)->GetAngleAtIndex(segmentIndex);
+                return segmentedLine->GetAngleAtIndex(segmentIndex);
+            }
         }
     }
     return 0;

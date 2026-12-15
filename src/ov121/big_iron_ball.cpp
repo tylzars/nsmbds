@@ -156,20 +156,22 @@ BOOL BigIronBall::AdvanceMoveAlongSlope() {
 
 BOOL ResolveBigIronBallContact(Collider *selfCollider, Collider *otherCollider) {
     BigIronBall *ball;
-    ReactiveObject *otherObject = (ReactiveObject *) otherCollider->mOwner;
+    WorldObject *other = otherCollider->mOwner;
     ball = (BigIronBall *) selfCollider->mOwner;
-    if (otherObject->mGroup == 1) {
-        if (IsColliderOffViewTop(ball->mPos.y, selfCollider, otherObject->mOwnerSlot) != 0) {
+    if (other->mGroup == 1) {
+        SlotPlayer *player = (SlotPlayer *) other;
+        if (IsColliderOffViewTop(ball->mPos.y, selfCollider, player->mOwnerSlot) != 0) {
             return TRUE;
         }
         if (ball->TryClaimContactFromPlayer(selfCollider, otherCollider) != 0) {
             selfCollider->mDisabledBits = selfCollider->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
             return TRUE;
         }
-        ((SlotPlayer *) otherObject)->TryTakeDamage(ball, 0, 0x4000, 0);
+        player->TryTakeDamage(ball, 0, 0x4000, 0);
         return TRUE;
     }
-    if (otherObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
+    if (other->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
+        ReactiveObject *otherObject = (ReactiveObject *) other;
         u8 rightOfOther = ball->IsRightOfOther(otherObject);
         if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_SLIDING) != 0 ||
             otherObject->mKindNumber == PROCESS_KIND_BIG_IRON_BALL ||

@@ -52,7 +52,8 @@ s32 ObjBellows::UpdateContactLevel() {
         ColliderObject *owner = contact->mOwner;
         if (owner != NULL && owner->mGroup == 1) {
             if (owner != NULL) {
-                if ((((SlotPlayerState *) owner)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+                SlotPlayerState *player = (SlotPlayerState *) owner;
+                if ((player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                     mContactLevel = OBJ_BELLOWS_CONTACT_LEVEL_GROUND_POUND_DIVE;
                     return OBJ_BELLOWS_CONTACT_LEVEL_GROUND_POUND_DIVE;
                 }

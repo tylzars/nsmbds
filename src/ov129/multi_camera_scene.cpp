@@ -57,7 +57,8 @@ void MultiCameraScene::SetupBanksAndLoadObjFiles() {
     if (localPlayerForFirst == 255) {
         firstCamera = gFirstCamera;
     } else {
-        firstCamera = &((MultiCameraScene *) gLiveScene)->mCameras[localPlayerForFirst * 2];
+        MultiCameraScene *scene = (MultiCameraScene *) gLiveScene;
+        firstCamera = &scene->mCameras[localPlayerForFirst * 2];
     }
     gFirstCamera = firstCamera;
     Camera *secondCamera;
@@ -65,7 +66,8 @@ void MultiCameraScene::SetupBanksAndLoadObjFiles() {
     if (localPlayerForSecond == 255) {
         secondCamera = gSecondCamera;
     } else {
-        secondCamera = &((MultiCameraScene *) gLiveScene)->mCameras[localPlayerForSecond * 2 + 1];
+        MultiCameraScene *scene = (MultiCameraScene *) gLiveScene;
+        secondCamera = &scene->mCameras[localPlayerForSecond * 2 + 1];
     }
     gSecondCamera = secondCamera;
     gCurrentCamera = firstCamera;

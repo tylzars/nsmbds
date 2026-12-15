@@ -168,12 +168,14 @@ s32 MultiMissileScene::TryInitOnCreate() {
             if ((u8) i == 255) {
                 firstCameraPtr = gFirstCamera;
             } else {
-                firstCameraPtr = &((MultiCameraScene *) gLiveScene)->mCameras[(u8) i * 2];
+                MultiCameraScene *scene = (MultiCameraScene *) gLiveScene;
+                firstCameraPtr = &scene->mCameras[(u8) i * 2];
             }
             if ((u8) i == 255) {
                 secondCameraPtr = gSecondCamera;
             } else {
-                secondCameraPtr = &((MultiCameraScene *) gLiveScene)->mCameras[(u8) i * 2 + 1];
+                MultiCameraScene *scene = (MultiCameraScene *) gLiveScene;
+                secondCameraPtr = &scene->mCameras[(u8) i * 2 + 1];
             }
             if (GetTeamOfPlayer(i) == 0) {
                 s32 firstCameraOffset = (gScreenOffset >> 1) + 97 << 12;

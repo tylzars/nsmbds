@@ -34,7 +34,7 @@ gHanabiSideBounds kind:data(any) addr:0x0213d794
 gHanabiColliderParams kind:data(any) addr:0x0213d7a0
 @3495 kind:data(any) addr:0x0213d7c0 local
 @3639 kind:data(any) addr:0x0213d7c8 local
-@3675 kind:data(any) addr:0x0213d7d0 local
+@3676 kind:data(any) addr:0x0213d7d0 local
 @3479 kind:data(any) addr:0x0213d7d8 local
 @3542 kind:data(any) addr:0x0213d7e0 local
 @3450 kind:data(any) addr:0x0213d7e8 local
@@ -54,6 +54,6 @@ gHanabiColliderParams kind:data(any) addr:0x0213d7a0
 @3397 kind:data(any) addr:0x0213d858 local
 @3392 kind:data(any) addr:0x0213d860 local
 @3660 kind:data(any) addr:0x0213d868 local
-@3704 kind:data(any) addr:0x0213d870 local
+@3705 kind:data(any) addr:0x0213d870 local
 gHanabiRecord kind:data(any) addr:0x0213d878
 _ZTV6Hanabi kind:data(word[69]) addr:0x0213d884

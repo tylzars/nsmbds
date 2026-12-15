@@ -240,10 +240,10 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 funcArgument) {
                 }
                 if (canDive != 0) {
                     if (mBosspukuId != 0) {
-                        Process *boss = FindObjectById(mBosspukuId);
+                        Bosspuku *boss = (Bosspuku *) FindObjectById(mBosspukuId);
                         s32 actionOrderResult = canDive;
                         if (boss != NULL) {
-                            actionOrderResult = ((Bosspuku *) boss)->AdvanceActionOrder(mActorIndex);
+                            actionOrderResult = boss->AdvanceActionOrder(mActorIndex);
                         }
                         if (actionOrderResult == 0) {
                             mUnk_4c2 = 1;
@@ -307,9 +307,9 @@ BOOL SurfaceJumper::AdvanceDiveThenRise(s32 funcArgument) {
     if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         if (mIsBosspukuChild == 1) {
             if (mBosspukuId != 0) {
-                Process *boss = FindObjectById(mBosspukuId);
+                Bosspuku *boss = (Bosspuku *) FindObjectById(mBosspukuId);
                 if (boss != NULL) {
-                    mLevel = ((Bosspuku *) boss)->mDamage / 30;
+                    mLevel = boss->mDamage / 30;
                 }
             }
             mVerticalAcceleration = gSurfaceJumperDiveAccelerations[mLevel];
@@ -416,9 +416,9 @@ BOOL SurfaceJumper::AdvanceJumpArc(s32 funcArgument) {
             if (mUnk_4c2 != 0) {
                 if (mPos.y - 0x20000 < gSurfaceHeights[gCurrentSlot] && mIsBosspukuChild == 1) {
                     if (mBosspukuId != 0) {
-                        Process *boss = FindObjectById(mBosspukuId);
+                        Bosspuku *boss = (Bosspuku *) FindObjectById(mBosspukuId);
                         if (boss != NULL) {
-                            ((Bosspuku *) boss)->FinishActorAction(mActorIndex);
+                            boss->FinishActorAction(mActorIndex);
                             mUnk_4c2 = 0;
                         }
                     }
@@ -461,9 +461,9 @@ BOOL SurfaceJumper::AdvanceDefeatedFall(s32 defeatKind) {
             mCollider.RemoveFromColliderList();
         }
         if (mBosspukuId != 0) {
-            Process *boss = FindObjectById(mBosspukuId);
+            Bosspuku *boss = (Bosspuku *) FindObjectById(mBosspukuId);
             if (boss != NULL) {
-                ((Bosspuku *) boss)->FinishActorAction(mActorIndex);
+                boss->FinishActorAction(mActorIndex);
             }
         }
         mUnk_4c2 = 0;
@@ -512,9 +512,9 @@ BOOL SurfaceJumper::AdvanceDefeatedFall(s32 defeatKind) {
 BOOL SurfaceJumper::AdvanceClearChildAndEnd(s32 funcArgument) {
     if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         if (mBosspukuId != 0) {
-            Process *boss = FindObjectById(mBosspukuId);
+            Bosspuku *boss = (Bosspuku *) FindObjectById(mBosspukuId);
             if (boss != NULL) {
-                ((Bosspuku *) boss)->ClearChild(mActorIndex);
+                boss->ClearChild(mActorIndex);
             }
         }
         RequestEndAndAdjustEntry(mDefeated);

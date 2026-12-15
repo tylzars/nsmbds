@@ -140,9 +140,9 @@ void Pukupuku::StartDropTrailCoins() {
     }
     for (s32 i = 0; i < 5; i++) {
         if (mTrailCoinIds[i] != 0) {
-            Process *createdObject = FindObjectById(mTrailCoinIds[i]);
+            Coin *createdObject = (Coin *) FindObjectById(mTrailCoinIds[i]);
             if (createdObject != NULL) {
-                ((Coin *) createdObject)->StartDropFall(mFacing, i);
+                createdObject->StartDropFall(mFacing, i);
             }
         }
     }

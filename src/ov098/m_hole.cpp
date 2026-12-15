@@ -60,7 +60,8 @@ s32 MHole::ComputeContactKind() {
     while (contactNode != NULL) {
         ColliderObject *touching = contactNode->mOwner;
         if (touching->mGroup == 1) {
-            if ((((SlotPlayerState *) touching)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+            SlotPlayerState *player = (SlotPlayerState *) touching;
+            if ((player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                 return MHOLE_CONTACT_KIND_GROUND_POUND_DIVE;
             }
             result = 1;
@@ -300,7 +301,8 @@ void FlagContact(Collider *ownerCollider, Collider *otherCollider) {
     if (touching->mGroup != 1) {
         return;
     }
-    if ((((SlotPlayerState *) touching)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+    SlotPlayerState *player = (SlotPlayerState *) touching;
+    if ((player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
         owner->mHasFlaggedContact = 1;
         return;
     }

@@ -547,7 +547,7 @@ void ResolveGessoContact(Collider *gessoCollider, Collider *otherCollider) {
             gesso->mContactSegmentIndex = segmentIndex;
             return;
         }
-        ((SlotPlayer *) other)->TryTakeDamage(gesso, 0, 0x4000, 0);
+        other->TryTakeDamage(gesso, 0, 0x4000, 0);
     } else if (other->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if (otherCollider->mParams.mSecondCategory == COLLIDER_SECOND_CATEGORY_CARRIED_SLIDING) {
             gesso->mContactSegmentIndex = segmentIndex;
