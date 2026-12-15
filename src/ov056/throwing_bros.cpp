@@ -78,7 +78,7 @@ void ThrowingBros::AdvanceCurrentFuncOrDefault() {
 void ThrowingBros::ResolveEnemyContact(Collider *collider, ReactiveObject *otherObject) {}
 
 void ThrowingBros::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
-    if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_DEFEATED_FLIGHT) {
+    if (mBehaviorState == REACTIVE_OBJECT_STATE_DEFEATED_FLIGHT) {
         return;
     }
     s32 stompResult = ResolveStompContact(collider, 0x480, 1, 0);

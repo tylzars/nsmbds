@@ -602,13 +602,13 @@ BOOL TryAddPosXAndFlagDirection(SlotPlayer *slotPlayer, s32 delta) {
 BOOL SlotPlayerState::TryAddPosX(s32 delta, ...) {
     if (!IsKindEqual(mKind, SLOT_PLAYER_KIND_TREE_CLIMB)) {
         if (delta < 0) {
-            if (!(mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED)) {
+            if (!(mContactFlags & SLOT_PLAYER_CONTACT_NEGATIVE_X_BLOCKED)) {
                 mPos.x += delta;
                 mMainTileContact.RefreshSideContactFlags((u32 *) &delta, 0);
                 return TRUE;
             }
         } else if (delta > 0) {
-            if (!(mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED)) {
+            if (!(mContactFlags & SLOT_PLAYER_CONTACT_POSITIVE_X_BLOCKED)) {
                 mPos.x += delta;
                 mMainTileContact.RefreshSideContactFlags((u32 *) &delta, 0);
                 return TRUE;
@@ -620,12 +620,12 @@ BOOL SlotPlayerState::TryAddPosX(s32 delta, ...) {
 
 BOOL SlotPlayerState::TryAddPosY(s32 delta) {
     if (delta < 0) {
-        if (!(mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_Y_BLOCKED)) {
+        if (!(mContactFlags & SLOT_PLAYER_CONTACT_NEGATIVE_Y_BLOCKED)) {
             mPos.y += delta;
             return TRUE;
         }
     } else if (delta > 0) {
-        if (!(mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED)) {
+        if (!(mContactFlags & SLOT_PLAYER_CONTACT_POSITIVE_Y_BLOCKED)) {
             mPos.y += delta;
             return TRUE;
         }

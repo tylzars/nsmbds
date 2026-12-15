@@ -518,7 +518,7 @@ void RibbonCharacter::AdvanceFallingMove() {
         StartImpulseMove();
         return;
     }
-    if (mRibbonContactKind == RIBBON_TARGET_CONTACT_KIND_CROSSED_SMALL_OFFSET) {
+    if (mRibbonContactKind == RIBBON_TARGET_CONTACT_KIND_SMALL_OFFSET) {
         StartImpulseMoveWithEmitters();
         return;
     }

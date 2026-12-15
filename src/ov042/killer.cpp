@@ -132,13 +132,13 @@ void Killer::RequestEndOnEvent(ReactiveObject *touchingObject) {
     burstPosition.z = mPos.z;
     SlotPlayer *playerPtr = (SlotPlayer *) touchingObject;
     if ((mFlags & REACTIVE_OBJECT_FLAG_BLOCK_END_ON_EVENT) == 0) {
-        if (playerPtr->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
+        if (playerPtr->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_LIMIT) {
             playerPtr->mStompChainCount = playerPtr->mStompChainCount + 1;
         }
         playerPtr->mStompJumpKind = playerPtr->mStompJumpKind + 1;
         playerPtr->mStompJumpKind = playerPtr->mStompJumpKind % 4;
-        if (playerPtr->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
-            playerPtr->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
+        if (playerPtr->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_CLAMP) {
+            playerPtr->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_CLAMP;
         }
         AddStompChainScoreAtOffset(playerPtr->mStompChainCount, 0, 0x18000, playerPtr->mOwnerSlot);
         burstPosition += centerOffset;
@@ -239,13 +239,13 @@ void Killer::ReactToGroundPoundDive() {
         }
     }
 
-    if (slotObject->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
+    if (slotObject->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_LIMIT) {
         slotObject->mStompChainCount = slotObject->mStompChainCount + 1;
     }
     slotObject->mStompJumpKind = slotObject->mStompJumpKind + 1;
     slotObject->mStompJumpKind = slotObject->mStompJumpKind % 4;
-    if (slotObject->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
-        slotObject->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
+    if (slotObject->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_CLAMP) {
+        slotObject->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_CLAMP;
     }
     if (mScoreKind == 0) {
         AddScoreAtOffsetUnlessTwoSlots(slotObject->mStompChainCount, 0, 0x18000, mOwnerSlot);

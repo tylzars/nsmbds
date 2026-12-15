@@ -1448,7 +1448,7 @@ BOOL KoopaJr::AdvanceKnockedUp() {
     if (mCurrentFuncStep == 0) {
         mModel.StartAnimation(0xa, 0x40000000, 0x800, 0);
         mCollider.mParams.mSecondCategoryMask =
-            mCollider.mParams.mSecondCategoryMask & ~COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING;
+            mCollider.mParams.mSecondCategoryMask & ~COLLIDER_SECOND_BIT_CARRIED_SLIDING;
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mThrowEntryActive = 0;
         mVelocity.x = 0;
@@ -1495,7 +1495,7 @@ BOOL KoopaJr::AdvanceStunned() {
         StartSoundIdUnlessRunning(SE_EMY_KPJR_JITABATA, &mPos);
         if (mStunTimer == 0) {
             mCollider.mParams.mSecondCategoryMask =
-                mCollider.mParams.mSecondCategoryMask | COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING;
+                mCollider.mParams.mSecondCategoryMask | COLLIDER_SECOND_BIT_CARRIED_SLIDING;
             s32 scaledAngleY = MUL_FIXED12_ROUNDED(mRotation.mAngleY, 0x800);
             mColliderOffsetX = MUL_FIXED12_ROUNDED(scaledAngleY, mScale.y);
             mColliderOffsetY = MUL_FIXED12_ROUNDED(mScale.y, 0xd000);
@@ -1575,7 +1575,7 @@ BOOL KoopaJr::AdvanceHurtAfterStomp() {
             } else {
                 mRotation.mAngleX = 0;
                 mCollider.mParams.mSecondCategoryMask =
-                    mCollider.mParams.mSecondCategoryMask | COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING;
+                    mCollider.mParams.mSecondCategoryMask | COLLIDER_SECOND_BIT_CARRIED_SLIDING;
                 mCollider.AddToColliderList();
                 SetCurrentFunc(&gKoopaJrGuardEntry);
             }
@@ -1597,7 +1597,7 @@ BOOL KoopaJr::AdvanceAnimationThenReady() {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mCollider.mParams.mSecondCategoryMask =
-            mCollider.mParams.mSecondCategoryMask | COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING;
+            mCollider.mParams.mSecondCategoryMask | COLLIDER_SECOND_BIT_CARRIED_SLIDING;
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();

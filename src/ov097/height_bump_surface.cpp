@@ -176,7 +176,7 @@ void HeightBumpSurface::UpdateContactsAndStartBump() {
                         if (IsObjectInReactiveObjectGroup(chain0Owner)) {
                             s32 hazardDeltaX = chain0Owner->mPos.x - bumpWorldX;
                             if (hazardDeltaX >= -0x10000 && hazardDeltaX < 0x10000 &&
-                                chain0Owner->mBehaviorState != REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED &&
+                                chain0Owner->mBehaviorState != REACTIVE_OBJECT_STATE_BEING_CARRIED &&
                                 chain0Owner->mKindNumber != PROCESS_KIND_COIN && chain0Owner->mHazardTimer == 0) {
                                 if ((chain0Owner->mFlags & 1) != 0) {
                                     chain0Owner->mFlags = chain0Owner->mFlags & ~1;

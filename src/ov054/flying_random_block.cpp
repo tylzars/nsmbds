@@ -393,7 +393,7 @@ void ResolveFlyingRandomBottomContact(FlyingRandomBlock *flyingRandomBlock, Slot
         flyingRandomBlock->TryStartStrike(0x80000);
         return;
     }
-    if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) != 0) {
+    if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_CONTACT_POSITIVE_Y_BLOCKED) != 0) {
         flyingRandomBlock->mRemovesBoundsOnPause = 1;
         flyingRandomBlock->mCallbackTimer = 1;
     }
@@ -413,7 +413,7 @@ void ResolveFlyingRandomTopContact(FlyingRandomBlock *flyingRandomBlock, SlotPla
                     return;
                 }
             }
-            if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) == 0) {
+            if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_CONTACT_POSITIVE_Y_BLOCKED) == 0) {
                 return;
             }
             BOOL isGiant = slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
@@ -472,7 +472,7 @@ void ResolveFlyingRandomSideContact(FlyingRandomBlock *flyingRandomBlock, SlotPl
                 if (slotPlayerPosX + 0x4000 >= blockPosX + 0x8000) {
                     return;
                 }
-                if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED) == 0) {
+                if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_CONTACT_NEGATIVE_X_BLOCKED) == 0) {
                     return;
                 }
                 if (flyingRandomBlock->mRemovesBoundsOnPause == 0) {
@@ -488,7 +488,7 @@ void ResolveFlyingRandomSideContact(FlyingRandomBlock *flyingRandomBlock, SlotPl
                 if (slotPlayerPosX - 0x4000 <= blockPosX - 0x8000) {
                     return;
                 }
-                if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED) == 0) {
+                if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_CONTACT_POSITIVE_X_BLOCKED) == 0) {
                     return;
                 }
                 if (flyingRandomBlock->mRemovesBoundsOnPause != 0) {

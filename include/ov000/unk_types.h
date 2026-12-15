@@ -59,11 +59,11 @@ typedef struct ColliderParams {
 
 #define COLLIDER_DEPTH_FILTER_ANY 0xff
 
-#define COLLIDER_SECOND_CATEGORY_CARRIED_OR_SLIDING 10
+#define COLLIDER_SECOND_CATEGORY_CARRIED_SLIDING 10
 
 #define COLLIDER_SECOND_CATEGORY_NET_ATTACK 9
 
-#define COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING 0x400
+#define COLLIDER_SECOND_BIT_CARRIED_SLIDING 0x400
 
 #define COLLIDER_CATEGORY_MASK_CARRIED 0x100
 
@@ -73,7 +73,7 @@ typedef struct ColliderParams {
 
 #define COLLIDER_SECOND_MISMATCH_SECOND_BIT 2
 
-#define COLLIDER_FLAG_IGNORED_BY_REACTIVE_OBJECTS 0x8000
+#define COLLIDER_FLAG_IGNORED_BY_REACTIVE 0x8000
 
 // Value of ColliderParams.mSecondCategory that SlotPlayer::AdvanceSlip gives mSecondCollider; TryClaimContactFromPlayer
 // skips TryRequestPlayerAttack for it.
@@ -85,7 +85,7 @@ typedef struct ColliderParams {
 
 // Collider.mContactCategoryBits: bit n is set while a collider of mCategory n overlaps; category 1 is the SlotPlayer
 // second collider.
-#define COLLIDER_CONTACT_CATEGORY_SLOT_PLAYER_SECOND 2
+#define COLLIDER_CONTACT_CATEGORY_PLAYER_SECOND 2
 
 #define COLLIDER_CONTACT_CATEGORY_SCALE_PULSE 0x80
 

@@ -82,7 +82,7 @@ void StrikeObjectTouchingBlock(Collider *blockCollider, Collider *touchingCollid
     if (touchingObject->mGroup != WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         return;
     }
-    if (touchingObject->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
+    if (touchingObject->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
         return;
     }
     if (touchingObject->mKindNumber == PROCESS_KIND_CONTENT_BLOCK) {

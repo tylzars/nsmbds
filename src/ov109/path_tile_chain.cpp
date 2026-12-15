@@ -415,7 +415,7 @@ void PathTileChain::ResolveEndTopContact(PathTileChain *chain, SlotPlayer *playe
     if (!isGiant) {
         return;
     }
-    if ((player->mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) == 0) {
+    if ((player->mPrevContactFlags & SLOT_PLAYER_CONTACT_POSITIVE_Y_BLOCKED) == 0) {
         return;
     }
     player->TryResistCrush();

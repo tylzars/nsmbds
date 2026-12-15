@@ -811,7 +811,7 @@ BOOL DamagingEdgeMover::IsOutsideView() {
     if (mAlwaysInView != 0) {
         return FALSE;
     }
-    if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
+    if (mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
         return FALSE;
     }
     Vector viewPos(mPos);

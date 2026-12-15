@@ -66,8 +66,8 @@ ScreenTransitionProcess::~ScreenTransitionProcess() {
             ReleaseMainScreenOverlaysAndFiles();
             gAreMainScreenOverlaysLoaded = FALSE;
         }
-        gScreenTransitionHolder.mScreenTransition.mScreenFlags[0] |= SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN;
-        gScreenTransitionHolder.mScreenTransition.mScreenFlags[1] |= SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN;
+        gScreenTransitionHolder.mScreenTransition.mScreenFlags[0] |= SCREEN_TRANSITION_FLAG_SUB_SCREEN;
+        gScreenTransitionHolder.mScreenTransition.mScreenFlags[1] |= SCREEN_TRANSITION_FLAG_SUB_SCREEN;
         gScreenTransitionHolder.mScreenTransition.mLevel[0] = SCREEN_TRANSITION_LEVEL_FADE_OUT_END;
         gScreenTransitionHolder.mScreenTransition.mLevel[1] = SCREEN_TRANSITION_LEVEL_FADE_OUT_END;
     }
@@ -142,11 +142,11 @@ BOOL ScreenTransitionProcess::TryPassExecuteGate() {
         return FALSE;
     }
     for (i = 0; i < 2; i++) {
-        if (gScreenTransitionHolder.mScreenTransition.mLevelFlags[i] & SCREEN_TRANSITION_LEVEL_FLAG_FADE_IN_REQUESTED) {
+        if (gScreenTransitionHolder.mScreenTransition.mLevelFlags[i] & SCREEN_TRANSITION_FLAG_FADE_IN_REQUESTED) {
             gScreenTransitionHolder.mScreenTransition.StartFadeIn(32, i);
         }
         if (gScreenTransitionHolder.mScreenTransition.mLevelFlags[i] &
-            SCREEN_TRANSITION_LEVEL_FLAG_FADE_OUT_REQUESTED) {
+            SCREEN_TRANSITION_FLAG_FADE_OUT_REQUESTED) {
             gScreenTransitionHolder.mScreenTransition.StartFadeOut(32, i);
         }
     }

@@ -86,7 +86,7 @@ void HangingStripBlock::RecordContactAndScoreChain(HangingStripBlock *self, Reac
     if (!isKindTwo) {
         return;
     }
-    if (contactObject->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
+    if (contactObject->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
         return;
     }
     if (contactObject->mKindNumber == 250) {

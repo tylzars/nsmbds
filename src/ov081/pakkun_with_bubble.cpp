@@ -294,11 +294,11 @@ void PakkunWithBubble::ReactToEnemyContact() {
 
 void PakkunWithBubble::ReactToPlayerAttack() {
     SlotPlayer *ownerSlotObject = GetObjectBySlot(mOwnerSlot);
-    if (ownerSlotObject->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
+    if (ownerSlotObject->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_LIMIT) {
         ownerSlotObject->mAttackChainCount = ownerSlotObject->mAttackChainCount + 1;
     }
-    if (ownerSlotObject->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
-        ownerSlotObject->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
+    if (ownerSlotObject->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_CLAMP) {
+        ownerSlotObject->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_CLAMP;
     }
     AddScoreAtOffsetUnlessTwoSlots(ownerSlotObject->mAttackChainCount, 0, 0x18000, mOwnerSlot);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &mPos);

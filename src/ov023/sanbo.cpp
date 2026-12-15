@@ -255,7 +255,7 @@ s32 Sanbo::TryInitOnCreate() {
 void Sanbo::StartDefeatedFlight() {
     mDefeated = 1;
     mPos.z = 0x180000;
-    mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_DEFEATED_FLIGHT;
+    mBehaviorState = REACTIVE_OBJECT_STATE_DEFEATED_FLIGHT;
     mVelocity.x = gSideVelocityX[mFacing] / 2;
     mVelocity.y = 0x3000;
     mVelocity.z = 0;
@@ -286,7 +286,7 @@ void Sanbo::StartSoundStartedFlight() {
         }
     }
     mMainTileContact.mContactFlags = 0;
-    mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_SOUND_STARTED_FLIGHT;
+    mBehaviorState = REACTIVE_OBJECT_STATE_SOUND_STARTED_FLIGHT;
     StartSoundId(SE_PLY_STAR_ATTACK, &mPos);
     mPos.z = 0x180000;
 }
@@ -479,11 +479,11 @@ void Sanbo::ReactToSpinJumpContact() {
 void Sanbo::ReactToPlayerAttack() {
     SlotPlayer *slotPlayer = GetObjectBySlot(mOwnerSlot);
     mFacing = mContactSide;
-    if (slotPlayer->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
+    if (slotPlayer->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_LIMIT) {
         slotPlayer->mAttackChainCount = slotPlayer->mAttackChainCount + 1;
     }
-    if (slotPlayer->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
-        slotPlayer->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
+    if (slotPlayer->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_CLAMP) {
+        slotPlayer->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_CLAMP;
     }
     AddScoreAtOffsetUnlessTwoSlots(slotPlayer->mAttackChainCount, 0, 0x18000, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
@@ -606,7 +606,7 @@ void ResolveSegmentContact(Collider *ownCollider, Collider *otherCollider) {
         }
         ((ReactiveObject *) otherObject)->TryTakeDamage(sanbo, 0, 0x4000, 0);
     } else if (otherObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
-        if (otherCollider->mParams.mSecondCategory == COLLIDER_SECOND_CATEGORY_CARRIED_OR_SLIDING) {
+        if (otherCollider->mParams.mSecondCategory == COLLIDER_SECOND_CATEGORY_CARRIED_SLIDING) {
             sanbo->TrySetContactSegment(ownCollider);
             return;
         }

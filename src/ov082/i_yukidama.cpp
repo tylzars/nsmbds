@@ -161,7 +161,7 @@ BOOL ResolveIYukidamaContact(Collider *ownerCollider, Collider *otherCollider) {
             otherObject->TryTakeDamage(ownerObject, 0, 0x4000, 0);
         }
     } else if (otherObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
-        if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING) != 0 ||
+        if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_SLIDING) != 0 ||
             otherObject->mKindNumber == PROCESS_KIND_I_YUKIDAMA) {
             otherObject->mContactSide = isRightOfOther;
             otherObject->mPendingReactions = otherObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
@@ -273,14 +273,14 @@ BOOL IYukidama::AdvanceDefeatedFlightState() {
     AdvanceVelocityY();
     AdvancePositionByAngle();
     RefreshFallSlowdownAndAddRipple(-0x300);
-    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_END_OUT_OF_BOUNDS) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_BOUNDS_END) << 15) >> 16);
     return TRUE;
 }
 
 BOOL IYukidama::AdvanceSoundStartedFlightState() {
     AdvancePosByVelocity();
     AdvanceVelocityY();
-    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_END_OUT_OF_BOUNDS) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_BOUNDS_END) << 15) >> 16);
     return TRUE;
 }
 

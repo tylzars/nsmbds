@@ -136,8 +136,8 @@ void RefreshSlotSummaries(SlotSummary *summaries) {
             if (gSaveCache.mWrittenBits & 1) {
                 summaries->mStatusBits |= SLOT_SUMMARY_FLAG_WRITTEN;
             }
-            if (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHOICE_PANEL_STARTED) {
-                summaries->mStatusBits |= SLOT_SUMMARY_FLAG_CHOICE_PANEL_STARTED;
+            if (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHOICE_STARTED) {
+                summaries->mStatusBits |= SLOT_SUMMARY_FLAG_CHOICE_STARTED;
             }
             if (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_FIRST_NODES_HIGH_SET) {
                 summaries->mStatusBits |= SLOT_SUMMARY_FLAG_FIRST_NODES_HIGH_SET;

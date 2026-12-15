@@ -384,11 +384,11 @@ void BombMenbo::ReactToPlayerAttack() {
     centerPos.x = centerPos.x + centerOffset->x;
     centerPos.y = centerPos.y + centerOffset->y;
     mCollider.RemoveFromColliderList();
-    if (slotPlayer->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
+    if (slotPlayer->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_LIMIT) {
         slotPlayer->mAttackChainCount = slotPlayer->mAttackChainCount + 1;
     }
-    if (slotPlayer->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
-        slotPlayer->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
+    if (slotPlayer->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_CLAMP) {
+        slotPlayer->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_CLAMP;
     }
     AddScoreAtOffsetUnlessTwoSlots(slotPlayer->mAttackChainCount, centerOffset->x, centerOffset->y, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &centerPos);
@@ -422,11 +422,11 @@ void BombMenbo::ReactToBlueShellSlide() {
     centerPos.x = centerPos.x + centerOffset->x;
     centerPos.y = centerPos.y + centerOffset->y;
     mCollider.RemoveFromColliderList();
-    if (slotPlayer->mBlueShellChainCount < SLOT_PLAYER_STATE_BLUE_SHELL_CHAIN_COUNT_INCREMENT_LIMIT) {
+    if (slotPlayer->mBlueShellChainCount < SLOT_PLAYER_STATE_BLUE_SHELL_CHAIN_LIMIT) {
         slotPlayer->mBlueShellChainCount = slotPlayer->mBlueShellChainCount + 1;
     }
-    if (slotPlayer->mBlueShellChainCount > SLOT_PLAYER_STATE_BLUE_SHELL_CHAIN_COUNT_CLAMP) {
-        slotPlayer->mBlueShellChainCount = SLOT_PLAYER_STATE_BLUE_SHELL_CHAIN_COUNT_CLAMP;
+    if (slotPlayer->mBlueShellChainCount > SLOT_PLAYER_STATE_BLUE_SHELL_CHAIN_CLAMP) {
+        slotPlayer->mBlueShellChainCount = SLOT_PLAYER_STATE_BLUE_SHELL_CHAIN_CLAMP;
     }
     AddScoreAtOffsetUnlessTwoSlots(slotPlayer->mBlueShellChainCount, centerOffset->x, centerOffset->y, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &centerPos);

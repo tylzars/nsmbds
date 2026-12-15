@@ -380,7 +380,7 @@ void MultiRibbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoin
         mCrossedVelocity.z = bestTargetVelocity.z;
         s32 lengthRatio = FX_Div(AbsoluteValue(bestAlongOffset), mHalfLength);
         if (func_ov129_020c4ea8_inline3(AbsoluteValue(bestAlongOffset), mHalfLength) < 0x400000) {
-            crossedTarget->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_CROSSED_SMALL_OFFSET;
+            crossedTarget->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_SMALL_OFFSET;
             StartSoundWithPitchAndPanFromX(NCS_SE_MGS_TRP_SUPER, mCenter.x,
                                            (gMultiRibbonSetupSmallPitchEnd * lengthRatio +
                                             gMultiRibbonSetupSmallPitchCenter * (4096 - lengthRatio)) >>
@@ -474,7 +474,7 @@ BOOL MultiRibbon::ApplyCrossedTargets() {
                 mCrossedVelocity.z = movement.z;
                 s32 lengthRatio = FX_Div(AbsoluteValue(alongOffset), mHalfLength);
                 if (func_ov129_020c4ea8_inline3(AbsoluteValue(alongOffset), mHalfLength) < 0x400000) {
-                    gMultiRibbonTargets[i]->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_CROSSED_SMALL_OFFSET;
+                    gMultiRibbonTargets[i]->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_SMALL_OFFSET;
                     StartSoundWithPitchAndPanFromX(NCS_SE_MGS_TRP_SUPER, mCenter.x,
                                                    (gMultiRibbonApplySmallPitchEnd * lengthRatio +
                                                     gMultiRibbonApplySmallPitchCenter * (4096 - lengthRatio)) >>

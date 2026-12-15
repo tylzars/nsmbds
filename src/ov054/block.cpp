@@ -134,7 +134,7 @@ void ResolveBlockTopContact(Block *block, ReactiveObject *other) {
     if (!isEnemy) {
         return;
     }
-    if (other->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
+    if (other->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
         return;
     }
     if (block->mHasBottomContact == 0) {

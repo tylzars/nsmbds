@@ -1391,7 +1391,7 @@ void WorldMapScene::ClearMatchedCountWrapper() {
 }
 
 BOOL WorldMapScene::AdvanceButtonCombo() {
-    if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHOICE_PANEL_STARTED) == 0) {
+    if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHOICE_STARTED) == 0) {
         return FALSE;
     }
     return gButtonCombo.AdvanceMatch();
@@ -1640,7 +1640,7 @@ s32 WorldMapScene::TryInitOnCreate() {
     u32 progressFlags = gSaveCache.mProgressFlags;
     gCanvasMessageIndex = -1;
     gIsChoicePanelStarted = 0;
-    if ((progressFlags & SLOT_SAVE_PROGRESS_FLAG_CHOICE_PANEL_STARTED) != 0) {
+    if ((progressFlags & SLOT_SAVE_PROGRESS_FLAG_CHOICE_STARTED) != 0) {
         gIsChoicePanelStarted = 1;
     }
     mMaxSelectedIndex = gMaxSelectedIndexByPanel[gIsChoicePanelStarted];

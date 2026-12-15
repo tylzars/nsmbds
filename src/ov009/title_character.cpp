@@ -215,7 +215,7 @@ void TitleCharacter::StartSoundAfterAnimationEnd() {
 }
 
 void TitleCharacter::StartSoundOnCreatorSurprise() {
-    if (mCreator->mState != TITLE_SEQUENCE_STATE_ENTER_KOOPAJR_STATE_AFTER_FRAMES) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_KOOPAJR_AFTER_FRAMES) {
         return;
     }
     if ((mCreationParam & 1) == 0) {

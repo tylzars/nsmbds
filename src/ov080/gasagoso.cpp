@@ -104,7 +104,7 @@ void Gasagoso::AdvanceCurrentFuncOrDefault() {
 }
 
 void Gasagoso::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
-    if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_DEFEATED_FLIGHT) {
+    if (mBehaviorState == REACTIVE_OBJECT_STATE_DEFEATED_FLIGHT) {
         return;
     }
     s32 stompResult = ResolveStompContact(collider, 0x480, 1, 0);
@@ -788,7 +788,7 @@ BOOL Gasagoso::AdvanceDefeatedFlightState() {
     if (mCurveLengthDownProgress == 2) {
         mCurve.mTargetLength = mCurveLength;
         if (mCurve.mFinished != 0) {
-            RequestEndIfOutOfBounds(((u32) (mFlags & REACTIVE_OBJECT_FLAG_NO_END_OUT_OF_BOUNDS) << 15) >> 16);
+            RequestEndIfOutOfBounds(((u32) (mFlags & REACTIVE_OBJECT_FLAG_NO_BOUNDS_END) << 15) >> 16);
         }
     }
     return TRUE;
@@ -806,7 +806,7 @@ BOOL Gasagoso::AdvanceSoundStartedFlightState() {
     if (mCurveLengthDownProgress == 2) {
         mCurve.mTargetLength = mCurveLength;
         if (mCurve.mFinished != 0) {
-            RequestEndIfOutOfBounds(((u32) (mFlags & REACTIVE_OBJECT_FLAG_NO_END_OUT_OF_BOUNDS) << 15) >> 16);
+            RequestEndIfOutOfBounds(((u32) (mFlags & REACTIVE_OBJECT_FLAG_NO_BOUNDS_END) << 15) >> 16);
         }
     }
     return TRUE;

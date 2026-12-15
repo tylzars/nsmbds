@@ -831,7 +831,7 @@ BOOL ReactiveObject::AdvanceDefeatedFlightState() {
     AdvancePositionByAngle();
     RefreshFallSlowdownAndAddRipple(-0x300);
     AdvanceVisualsAfterMove();
-    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_END_OUT_OF_BOUNDS) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_BOUNDS_END) << 15) >> 16);
     return TRUE;
 }
 
@@ -845,7 +845,7 @@ BOOL ReactiveObject::AdvanceSoundStartedFlightState() {
     AdvancePosByVelocity();
     AdvanceVelocityY();
     AdvanceVisualsAfterMove();
-    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_END_OUT_OF_BOUNDS) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_BOUNDS_END) << 15) >> 16);
     return TRUE;
 }
 
@@ -863,7 +863,7 @@ void ReactiveObject::EnterState4AndClearContactHandler() {
     if (mBehaviorState != 0) {
         return;
     }
-    mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_FLIP_CARRIED;
+    mBehaviorState = REACTIVE_OBJECT_STATE_FLIP_CARRIED;
     ClearContactHandler();
 }
 
@@ -890,7 +890,7 @@ void ReactiveObject::StartBeingCarried() {
     mCollider.mDepthFilter = gDepthFilterByIndex[mDepthIndex];
     mMainTileContact.mDepthFilter = gDepthFilterByIndex[mDepthIndex];
     mCollider.mParams.mCategoryMask |= COLLIDER_CATEGORY_MASK_CARRIED;
-    mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_OR_SLIDING;
+    mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_SLIDING;
     mCollider.mParams.mContactCallback = ResolveCarriedContact;
 }
 
@@ -913,7 +913,7 @@ BOOL ReactiveObject::TryStartBeingCarriedBy(SlotPlayer *player) {
         return FALSE;
     }
     mOwnerSlot = player->mOwnerSlot;
-    mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED;
+    mBehaviorState = REACTIVE_OBJECT_STATE_BEING_CARRIED;
     StartBeingCarried();
     return TRUE;
 }
@@ -1020,11 +1020,11 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
         mThrowRequestBits &= ~REACTIVE_OBJECT_THROW_REQUEST_SLIDE_AFTER;
         mThrowRequestBits &= ~1;
         if (mThrowKind == 0) {
-            mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_THROWN_IN_PLACE;
+            mBehaviorState = REACTIVE_OBJECT_STATE_THROWN_IN_PLACE;
         } else if (mThrowKind == 1) {
-            mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_THROWN_REVERSE_KEEP_SPEED;
+            mBehaviorState = REACTIVE_OBJECT_STATE_THROWN_REVERSE_KEEP_SPEED;
         } else {
-            mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_THROWN_REVERSE_HALF_SPEED;
+            mBehaviorState = REACTIVE_OBJECT_STATE_THROWN_REVERSE_HALF_SPEED;
         }
         mOwnerSlot = owner->mOwnerSlot;
         StartBeingThrown();
@@ -1038,7 +1038,7 @@ void ReactiveObject::StartBeingThrown() {
     mSlotContactBlockRemaining[mOwnerSlot] = 12;
     mCollider.mParams.mCategoryMask |= COLLIDER_CATEGORY_MASK_THROWN_OR_SLIDING;
     if (mSlidesAfterThrow != 0) {
-        mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_OR_SLIDING;
+        mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_SLIDING;
         mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveSlideOrThrownContact;
     }
 }
@@ -1079,7 +1079,7 @@ BOOL ReactiveObject::AdvanceThrownReverseKeepSpeedState() {
     u32 contactFlags = mMainTileContact.mContactFlags;
     if (contactFlags & TILE_CONTACT_TOP_MASK) {
         if (mSlidesAfterThrow == 1 && (mFlags & REACTIVE_OBJECT_FLAG_CHECK_CENTER_SOLID)) {
-            mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_SLIDE;
+            mBehaviorState = REACTIVE_OBJECT_STATE_SLIDE;
             AdvanceVisualsAfterMove();
             StopBeingThrown();
             StartSlide();
@@ -1106,7 +1106,7 @@ BOOL ReactiveObject::AdvanceThrownReverseKeepSpeedState() {
     }
     RefreshFallSlowdownAndAddRipple(-0x300);
     AdvanceVisualsAfterMove();
-    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_END_OUT_OF_BOUNDS) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_BOUNDS_END) << 15) >> 16);
     return TRUE;
 }
 
@@ -1155,13 +1155,13 @@ BOOL ReactiveObject::AdvanceThrownReverseHalfSpeedState() {
 void ReactiveObject::StartSlideFromStriker(ReactiveObject *striker) {
     SlotPlayer *strikerPlayer = (SlotPlayer *) striker;
     mOwnerSlot = striker->mOwnerSlot;
-    if (strikerPlayer->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
+    if (strikerPlayer->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_LIMIT) {
         strikerPlayer->mStompChainCount++;
     }
     strikerPlayer->mStompJumpKind++;
     strikerPlayer->mStompJumpKind = strikerPlayer->mStompJumpKind % 4;
-    if (strikerPlayer->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
-        strikerPlayer->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
+    if (strikerPlayer->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_CLAMP) {
+        strikerPlayer->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_CLAMP;
     }
     AddScoreAtOffsetUnlessTwoSlots(strikerPlayer->mStompChainCount, 0, 0x18000, mOwnerSlot);
     {
@@ -1183,7 +1183,7 @@ void ReactiveObject::StartSlideFromStriker(ReactiveObject *striker) {
     mVelocity.x = slideVelocityX;
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
     StartSlide();
-    mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_SLIDE;
+    mBehaviorState = REACTIVE_OBJECT_STATE_SLIDE;
 }
 
 void ReactiveObject::StartSlide() {
@@ -1218,7 +1218,7 @@ void ReactiveObject::StartSlide() {
         mSlotContactBlockRemaining[mOwnerSlot] = 16;
     }
     mCollider.mParams.mCategoryMask |= COLLIDER_CATEGORY_MASK_THROWN_OR_SLIDING;
-    mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_OR_SLIDING;
+    mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_SLIDING;
     mCollider.mParams.mContactCallback = (ColliderContactFn) ResolveSlideOrThrownContact;
     mSpeedPerCall = 0x100;
     mVerticalAcceleration = -0x300;
@@ -1298,7 +1298,7 @@ BOOL ReactiveObject::AdvanceSlideState() {
     AdvanceVelocityY();
     mRotation.mAngleY += gRotateYawPerCallByFacing[mFacing];
     AdvanceVisualsAfterMove();
-    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_END_OUT_OF_BOUNDS) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_BOUNDS_END) << 15) >> 16);
     return TRUE;
 }
 
@@ -1308,21 +1308,21 @@ s32 ReactiveObject::AdvanceOnExecute() {
         AdvanceNormalState();
     } else if (mBehaviorState == 1) {
         AdvanceUnusedState();
-    } else if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_DEFEATED_FLIGHT) {
+    } else if (mBehaviorState == REACTIVE_OBJECT_STATE_DEFEATED_FLIGHT) {
         AdvanceDefeatedFlightState();
-    } else if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_SOUND_STARTED_FLIGHT) {
+    } else if (mBehaviorState == REACTIVE_OBJECT_STATE_SOUND_STARTED_FLIGHT) {
         AdvanceSoundStartedFlightState();
-    } else if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_FLIP_CARRIED) {
+    } else if (mBehaviorState == REACTIVE_OBJECT_STATE_FLIP_CARRIED) {
         ((ReactiveObjectView *) this)->func_v25();
-    } else if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
+    } else if (mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
         AdvanceBeingCarriedState();
-    } else if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_THROWN_IN_PLACE) {
+    } else if (mBehaviorState == REACTIVE_OBJECT_STATE_THROWN_IN_PLACE) {
         AdvanceThrownInPlaceState();
-    } else if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_THROWN_REVERSE_KEEP_SPEED) {
+    } else if (mBehaviorState == REACTIVE_OBJECT_STATE_THROWN_REVERSE_KEEP_SPEED) {
         AdvanceThrownReverseKeepSpeedState();
-    } else if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_THROWN_REVERSE_HALF_SPEED) {
+    } else if (mBehaviorState == REACTIVE_OBJECT_STATE_THROWN_REVERSE_HALF_SPEED) {
         AdvanceThrownReverseHalfSpeedState();
-    } else if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_SLIDE) {
+    } else if (mBehaviorState == REACTIVE_OBJECT_STATE_SLIDE) {
         AdvanceSlideState();
     } else {
         mBehaviorState = 0;
@@ -1991,11 +1991,11 @@ void ReactiveObject::CreateCoinAtCenter() {
 
 void ReactiveObject::ReactToPlayerAttack() {
     SlotPlayer *owner = GetObjectBySlot(mOwnerSlot);
-    if (owner->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
+    if (owner->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_LIMIT) {
         owner->mAttackChainCount++;
     }
-    if (owner->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
-        owner->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
+    if (owner->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_CLAMP) {
+        owner->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_CLAMP;
     }
     s32 attackChainCount = owner->mAttackChainCount;
     if (mScoreKind == 0) {
@@ -2005,7 +2005,7 @@ void ReactiveObject::ReactToPlayerAttack() {
     }
     mFacing = mContactSide;
     mCollider.RemoveFromColliderList();
-    if (owner->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
+    if (owner->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_CLAMP) {
         StartSoundId(attackChainCount + 0x70, &mPos);
     } else {
         StartSoundId(SE_EMY_KAME_HIT_7, &mPos);
@@ -2016,11 +2016,11 @@ void ReactiveObject::ReactToPlayerAttack() {
 
 void ReactiveObject::ReactToMovingPlayer() {
     SlotPlayer *owner = GetObjectBySlot(mOwnerSlot);
-    if (owner->mSlipChainCount < SLOT_PLAYER_STATE_SLIP_CHAIN_COUNT_INCREMENT_LIMIT) {
+    if (owner->mSlipChainCount < SLOT_PLAYER_STATE_SLIP_CHAIN_LIMIT) {
         owner->mSlipChainCount++;
     }
-    if (owner->mSlipChainCount > SLOT_PLAYER_STATE_SLIP_CHAIN_COUNT_CLAMP) {
-        owner->mSlipChainCount = SLOT_PLAYER_STATE_SLIP_CHAIN_COUNT_CLAMP;
+    if (owner->mSlipChainCount > SLOT_PLAYER_STATE_SLIP_CHAIN_CLAMP) {
+        owner->mSlipChainCount = SLOT_PLAYER_STATE_SLIP_CHAIN_CLAMP;
     }
     s32 slipChainCount = owner->mSlipChainCount;
     if (mScoreKind == 0) {
@@ -2030,7 +2030,7 @@ void ReactiveObject::ReactToMovingPlayer() {
     }
     mFacing = mContactSide;
     mCollider.RemoveFromColliderList();
-    if (owner->mSlipChainCount < SLOT_PLAYER_STATE_SLIP_CHAIN_COUNT_CLAMP) {
+    if (owner->mSlipChainCount < SLOT_PLAYER_STATE_SLIP_CHAIN_CLAMP) {
         StartSoundId(slipChainCount + 0x70, &mPos);
     } else {
         StartSoundId(SE_EMY_KAME_HIT_7, &mPos);
@@ -2156,13 +2156,13 @@ void ReactiveObject::ReactToGroundPoundDive() {
         }
     }
 
-    if (owner->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
+    if (owner->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_LIMIT) {
         owner->mStompChainCount++;
     }
     owner->mStompJumpKind++;
     owner->mStompJumpKind = owner->mStompJumpKind % 4;
-    if (owner->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
-        owner->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
+    if (owner->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_CLAMP) {
+        owner->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_CLAMP;
     }
     if (mScoreKind == 0) {
         AddScoreAtOffsetUnlessTwoSlots(owner->mStompChainCount, 0, 0x18000, mOwnerSlot);
@@ -2235,11 +2235,11 @@ void ReactiveObject::ReactToNetAttackContact() {
     SlotPlayer *owner = GetObjectBySlot(mOwnerSlot);
     mCollider.RemoveFromColliderList();
     mFacing = mContactSide;
-    if (owner->mNetAttackChainCount < SLOT_PLAYER_STATE_NET_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
+    if (owner->mNetAttackChainCount < SLOT_PLAYER_STATE_NET_ATTACK_CHAIN_LIMIT) {
         owner->mNetAttackChainCount++;
     }
-    if (owner->mNetAttackChainCount > SLOT_PLAYER_STATE_NET_ATTACK_CHAIN_COUNT_CLAMP) {
-        owner->mNetAttackChainCount = SLOT_PLAYER_STATE_NET_ATTACK_CHAIN_COUNT_CLAMP;
+    if (owner->mNetAttackChainCount > SLOT_PLAYER_STATE_NET_ATTACK_CHAIN_CLAMP) {
+        owner->mNetAttackChainCount = SLOT_PLAYER_STATE_NET_ATTACK_CHAIN_CLAMP;
     }
     u32 netAttackChainCount = owner->mNetAttackChainCount;
     if (mScoreKind == 0) {
@@ -2286,17 +2286,17 @@ void ReactiveObject::StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verti
     mVelocity.z = 0;
     mTargetVelocity.y = -0x4000;
     mMainTileContact.mContactFlags = 0;
-    mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_DEFEATED_FLIGHT;
+    mBehaviorState = REACTIVE_OBJECT_STATE_DEFEATED_FLIGHT;
 }
 
 void ReactiveObject::StartDefeatedFlightWithSound(s32 velocityX, s32 velocityY, s32 verticalAcceleration) {
     StartDefeatedFlight(velocityX, velocityY, verticalAcceleration, 0);
-    mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_SOUND_STARTED_FLIGHT;
+    mBehaviorState = REACTIVE_OBJECT_STATE_SOUND_STARTED_FLIGHT;
     StartSoundId(SE_PLY_STAR_ATTACK, &mPos);
 }
 
 BOOL ReactiveObject::func_v34() {
-    mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_OR_SLIDING;
+    mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_SLIDING;
     mCollider.mParams.mCategoryMask = COLLIDER_CATEGORY_MASK_CARRIED | 0x13;
     return FALSE;
 }
@@ -3137,7 +3137,7 @@ void CreateEntryObjectsFromRectTable(s32 slot) {
                 if (hitCount != 0) {
                     if (GetSlotCount() == 2) {
                         if (!((u8) (gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot ^ 1] &
-                                    SCREEN_TRANSITION_LEVEL_FLAGS_BUSY_OR_ENDED))) {
+                                    SCREEN_TRANSITION_FLAGS_BUSY_OR_ENDED))) {
                             if (IsEntryInSlotView(entryCursor, kindRow, slot ^ 1)) {
                                 hitCount = 0;
                             }
@@ -3224,7 +3224,7 @@ BOOL ReactiveObject::IsOutsideView() {
     if (mAlwaysInView != 0) {
         return FALSE;
     }
-    if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
+    if (mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
         return FALSE;
     }
     viewBounds.mOffsetX = mBoundsOffset.mX << 12;
@@ -3410,13 +3410,13 @@ void ReactiveObject::ResolvePlayerStomp(SlotPlayer *player, s32 extraJumpSpeed, 
         return;
     }
     if (skipChainAndScore == 0) {
-        if (player->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
+        if (player->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_LIMIT) {
             player->mStompChainCount = player->mStompChainCount + 1;
         }
         player->mStompJumpKind = player->mStompJumpKind + 1;
         player->mStompJumpKind = player->mStompJumpKind % 4;
-        if (player->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
-            player->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
+        if (player->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_CLAMP) {
+            player->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_CLAMP;
         }
         if (mScoreKind == 0) {
             AddScoreAtOffsetUnlessTwoSlots(player->mStompChainCount, 0, 0x18000, mCollider.mContactSlot);
@@ -3586,7 +3586,7 @@ void ReactiveObject::PlaceAtCarrier(s32 depth, s32 vertical, s32 horizontal) {
 }
 
 u32 ReactiveObject::TryFollowCarrier(s32 depth, s32 vertical, s32 horizontal) {
-    if (mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED && mOwnerSlot != -1 &&
+    if (mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED && mOwnerSlot != -1 &&
         !(mThrowRequestBits & 1)) {
         PlaceAtCarrier(depth, vertical, horizontal);
         return 2;
@@ -3661,14 +3661,14 @@ void ResolveSlideOrThrownContact(Collider *ownCollider, Collider *otherCollider)
     ownObject->mOtherContactPoint.mX = otherBoxCenter->mX;
     ownObject->mOtherContactPoint.mY = otherBoxCenter->mY;
     if (otherObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
-        if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING) == 0) {
+        if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_SLIDING) == 0) {
             if ((u16) (ownCollider->mContactSecondCategoryBits & COLLIDER_NONZERO_SECOND_CATEGORY_BITS) != 0) {
                 return;
             }
             if ((u8) (ownCollider->mSecondMismatchBits & COLLIDER_SECOND_MISMATCH_FIRST_BIT) == 0) {
                 return;
             }
-            if ((u16) (otherCollider->mParams.mFlags & COLLIDER_FLAG_IGNORED_BY_REACTIVE_OBJECTS) != 0) {
+            if ((u16) (otherCollider->mParams.mFlags & COLLIDER_FLAG_IGNORED_BY_REACTIVE) != 0) {
                 return;
             }
             if (otherCollider->mParams.mSecondCategory != 0) {
@@ -3746,7 +3746,7 @@ void ResolveSlideOrThrownContact(Collider *ownCollider, Collider *otherCollider)
         ownCollider->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
         return;
     }
-    if ((u16) (otherCollider->mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SLOT_PLAYER_SECOND) != 0) {
+    if ((u16) (otherCollider->mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_PLAYER_SECOND) != 0) {
         return;
     }
     if (otherObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) {
@@ -3795,7 +3795,7 @@ void ResolveCarriedContact(Collider *ownCollider, Collider *otherCollider) {
     contactSide = ownObject->IsLeftOfOther(otherObject);
     contactSide = contactSide;
     contactSide = contactSide;
-    if (!(otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING)) {
+    if (!(otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_SLIDING)) {
         return;
     }
     PlaneVector *ownBoxCenter = &ownCollider->mBoxCenter;
@@ -3845,7 +3845,7 @@ void ResolveCarriedContact(Collider *ownCollider, Collider *otherCollider) {
         ownCollider->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
         return;
     }
-    if ((u16) (otherCollider->mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SLOT_PLAYER_SECOND)) {
+    if ((u16) (otherCollider->mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_PLAYER_SECOND)) {
         return;
     }
 }
@@ -4195,13 +4195,13 @@ void ReactiveObject::RequestEndOnEvent(ReactiveObject *other) {
     Vector &centerOffset = mCenterOffset;
     SlotPlayer *aView = (SlotPlayer *) other;
     if (!(mFlags & REACTIVE_OBJECT_FLAG_BLOCK_END_ON_EVENT)) {
-        if (aView->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
+        if (aView->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_LIMIT) {
             aView->mStompChainCount = aView->mStompChainCount + 1;
         }
         aView->mStompJumpKind = aView->mStompJumpKind + 1;
         aView->mStompJumpKind = aView->mStompJumpKind % 4;
-        if (aView->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
-            aView->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
+        if (aView->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_CLAMP) {
+            aView->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_CLAMP;
         }
         AddStompChainScoreAtOffset(aView->mStompChainCount, 0, 0x18000, other->mOwnerSlot);
         AddVectorToPointerInPlace(&posCopy, centerOffset);
@@ -4262,7 +4262,7 @@ void ResolveEnemyOrPlayerContact(Collider *ownCollider, Collider *otherCollider)
         ownCollider->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
         return;
     }
-    if ((u16) (otherCollider->mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SLOT_PLAYER_SECOND)) {
+    if ((u16) (otherCollider->mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_PLAYER_SECOND)) {
         return;
     }
     owner->ResolveContactWithPlayer(ownCollider, otherOwner);

@@ -111,7 +111,7 @@ void TitleFlasher::AdvanceApproach() {
     ApproachTargetValue2(&mPos.y, -0x28000, 0xf6);
     AdvanceSway(0x222, 2);
     ApproachTargetValueHalfword(&mEmitterParameter, 0x2000, 0x31);
-    if (mCreator->mState == TITLE_SEQUENCE_STATE_ENTER_KOOPAJR_STATE_AFTER_FRAMES) {
+    if (mCreator->mState == TITLE_SEQUENCE_STATE_KOOPAJR_AFTER_FRAMES) {
         mState = TITLE_FLASHER_STATE_FLASHES;
         mFlashStep = 1;
         mStateFrames = 0;

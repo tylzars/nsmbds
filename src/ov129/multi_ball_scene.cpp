@@ -130,7 +130,7 @@ void MultiBallScene::ResetDrifters() {
         mDrifters[i].mVerticalRemaining = 0;
         mDrifters[i].mIsActive = FALSE;
         mDrifters[i].mState = MULTI_DRIFTER_STATE_TO_RANDOM_STATE;
-        mDrifters[i].mHorizontalStep = MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE_THEN_RANDOM_STEP;
+        mDrifters[i].mHorizontalStep = MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE;
         mDrifters[i].mVerticalStep = MULTI_DRIFTER_VERTICAL_STEP_TO_RANDOM_TARGET;
         mDrifters[i].mIsVisible = FALSE;
         mDrifters[i].mFirstImage = 0;
@@ -143,7 +143,7 @@ void MultiBallScene::ResetDrifters() {
         mDrifters[i].mIsActive = TRUE;
         mDrifters[i].mIsVisible = TRUE;
         mDrifters[i].mState = MULTI_DRIFTER_STATE_TO_RANDOM_STATE;
-        mDrifters[i].mHorizontalStep = MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE_THEN_RANDOM_STEP;
+        mDrifters[i].mHorizontalStep = MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE;
         mDrifters[i].mFirstImage = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 5 >> 15;
         u8 secondImage = mDrifters[i].mFirstImage +
                          ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15) + 1;
@@ -163,7 +163,7 @@ void MultiBallScene::AdvanceDrifters() {
                 mDrifters[i].mPosX =
                     (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15 << 15;
                 mDrifters[i].mPosY = mScrollPosByPlayer[gOwnParticipantIndex].mY - 0x8000;
-                mDrifters[i].mHorizontalStep = MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE_THEN_RANDOM_STEP;
+                mDrifters[i].mHorizontalStep = MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE;
                 mDrifters[i].mState = MULTI_DRIFTER_STATE_TO_RANDOM_STATE;
                 mDrifters[i].mVerticalStep = MULTI_DRIFTER_VERTICAL_STEP_TO_RANDOM_TARGET;
             }
@@ -178,7 +178,7 @@ void MultiBallScene::AdvanceToRandomState(s32 drifterIndex) {
         tableIndex = 1;
     }
     mDrifters[drifterIndex].mState = gMultiDrifterNextState[tableIndex];
-    mDrifters[drifterIndex].mHorizontalStep = MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE_THEN_RANDOM_STEP;
+    mDrifters[drifterIndex].mHorizontalStep = MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE;
 }
 
 void MultiBallScene::AdvanceFastSteps(s32 drifterIndex) {
@@ -274,7 +274,7 @@ void MultiBallScene::AdvanceFastBrake(s32 drifterIndex) {
         }
         return;
     }
-    mDrifters[drifterIndex].mHorizontalStep = MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE_THEN_RANDOM_STEP;
+    mDrifters[drifterIndex].mHorizontalStep = MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE;
 }
 
 void MultiBallScene::AdvanceSlowAndVerticalSteps(s32 drifterIndex) {
@@ -380,7 +380,7 @@ void MultiBallScene::AdvanceSlowBrake(s32 drifterIndex) {
         }
         return;
     }
-    mDrifters[drifterIndex].mHorizontalStep = MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE_THEN_RANDOM_STEP;
+    mDrifters[drifterIndex].mHorizontalStep = MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE;
 }
 
 void MultiBallScene::AdvanceVerticalToRandomTarget(s32 drifterIndex) {

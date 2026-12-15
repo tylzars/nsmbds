@@ -49,7 +49,7 @@ BOOL ScreenTransition::StartFadeIn(s32 frames, s32 slot) {
         } else {
             mLevelPerFrame[slot] = FX_Div(-0x1000, frames << 12);
         }
-        if (slot == currentSlot && (u8) (mScreenFlags[slot] & SCREEN_TRANSITION_SCREEN_FLAG_MAIN_SCREEN) != 0) {
+        if (slot == currentSlot && (u8) (mScreenFlags[slot] & SCREEN_TRANSITION_FLAG_MAIN_SCREEN) != 0) {
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (gDispcntLayerBits << 8);
             switch (mMode) {
                 case SCREEN_TRANSITION_MODE_WINDOW_INSETS:
@@ -97,7 +97,7 @@ BOOL ScreenTransition::StartFadeOut(s32 frames, s32 slot) {
         } else {
             mLevelPerFrame[slot] = FX_Div(0x1000, frames << 12);
         }
-        if (slot == currentSlot && (u8) (mScreenFlags[slot] & SCREEN_TRANSITION_SCREEN_FLAG_MAIN_SCREEN) != 0) {
+        if (slot == currentSlot && (u8) (mScreenFlags[slot] & SCREEN_TRANSITION_FLAG_MAIN_SCREEN) != 0) {
             switch (mMode) {
                 case SCREEN_TRANSITION_MODE_WINDOW_INSETS:
                     SetupHBlankWindows(8, slot);
@@ -117,7 +117,7 @@ u32 ScreenTransition::IsAnySlotNotFadingIn() {
 
     anyNotBusy = 0;
     for (i = 0; i < 2; i++) {
-        anyNotBusy |= (mLevelFlags[i] & SCREEN_TRANSITION_LEVEL_FLAG_FADE_IN_BUSY) == 0;
+        anyNotBusy |= (mLevelFlags[i] & SCREEN_TRANSITION_FLAG_FADE_IN_BUSY) == 0;
     }
     return anyNotBusy;
 }
@@ -128,7 +128,7 @@ u32 ScreenTransition::IsAnySlotNotFadingOut() {
 
     anyNotBusy = 0;
     for (i = 0; i < 2; i++) {
-        anyNotBusy |= (mLevelFlags[i] & SCREEN_TRANSITION_LEVEL_FLAG_FADE_OUT_BUSY) == 0;
+        anyNotBusy |= (mLevelFlags[i] & SCREEN_TRANSITION_FLAG_FADE_OUT_BUSY) == 0;
     }
     return anyNotBusy;
 }
@@ -137,7 +137,7 @@ void ScreenTransition::EnableMainScreenBothSlots() {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        mScreenFlags[i] |= SCREEN_TRANSITION_SCREEN_FLAG_MAIN_SCREEN;
+        mScreenFlags[i] |= SCREEN_TRANSITION_FLAG_MAIN_SCREEN;
     }
 }
 
@@ -145,7 +145,7 @@ void ScreenTransition::DisableMainScreenBothSlots() {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        mScreenFlags[i] &= ~SCREEN_TRANSITION_SCREEN_FLAG_MAIN_SCREEN;
+        mScreenFlags[i] &= ~SCREEN_TRANSITION_FLAG_MAIN_SCREEN;
     }
 }
 
@@ -153,7 +153,7 @@ void ScreenTransition::EnableSubScreenBothSlots() {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        mScreenFlags[i] |= SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN;
+        mScreenFlags[i] |= SCREEN_TRANSITION_FLAG_SUB_SCREEN;
     }
 }
 
@@ -161,7 +161,7 @@ void ScreenTransition::DisableSubScreenBothSlots() {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        mScreenFlags[i] &= ~SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN;
+        mScreenFlags[i] &= ~SCREEN_TRANSITION_FLAG_SUB_SCREEN;
     }
 }
 

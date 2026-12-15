@@ -1300,7 +1300,7 @@ void MultiDie::AdvanceState() {
             if (mOwner->mPlayerIndex == gOwnParticipantIndex) {
                 StartSound2(NCS_SE_MGM_C_TURN_ONLY);
             }
-            mState = MULTI_DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED;
+            mState = MULTI_DIE_STATE_SETTLE_UNTIL_TAPPED;
             mIsRevealed = 1;
         }
     }
@@ -1315,10 +1315,10 @@ void MultiDie::AdvanceState() {
         BOOL isRowReachedAgain = ApproachTargetValue(&mPos.mY, mHomePos.mY, mSpeedPerCall.mY);
         if (ApproachTargetValue(&mPos.mX, mHomePos.mX, mSpeedPerCall.mX) != 0 && isRowReachedAgain != 0) {
             StartSound2(NCS_SE_MGM_C_TURN_ONLY);
-            mState = MULTI_DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED;
+            mState = MULTI_DIE_STATE_SETTLE_UNTIL_TAPPED;
             mIsRevealed = 1;
         }
-    } else if (mState == MULTI_DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) {
+    } else if (mState == MULTI_DIE_STATE_SETTLE_UNTIL_TAPPED) {
         ApproachTargetValue(&mPos.mY, mHomePos.mY, 16384);
     } else if (mState == MULTI_DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE && mImageIndexFixed == 0) {
         if (ApproachTargetValue(&mPos.mY, GetOffscreenPosY(), 32768) != 0) {
@@ -1371,12 +1371,12 @@ void MultiDie::AdvanceState() {
     s32 penLeft = gTouchRecords[mOwner->mPlayerIndex].mX - (mPos.mX >> 12);
     s32 penTop = gTouchRecords[mOwner->mPlayerIndex].mY - (mPos.mY >> 12);
     if (penLeft > 7 && penLeft < 41 && penTop > -1 && penTop < 49) {
-        if (oldState == MULTI_DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) {
+        if (oldState == MULTI_DIE_STATE_SETTLE_UNTIL_TAPPED) {
             StartSound(NCS_SE_MGM_C_UP);
             mState = MULTI_DIE_STATE_RAISED_UNTIL_CONFIRMED;
         } else {
             StartSound(NCS_SE_MGM_C_DOWN);
-            mState = MULTI_DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED;
+            mState = MULTI_DIE_STATE_SETTLE_UNTIL_TAPPED;
         }
     }
 }
@@ -1447,7 +1447,7 @@ void MultiDiceScene::DrawValueColumnAndConfirmButton() {
     if (IsConfirmHandlerAndGroupsAtTargets() == 0) {
         return;
     }
-    if (mPlayerDice[gOwnParticipantIndex].DoesEveryDieHaveState(MULTI_DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) == 0) {
+    if (mPlayerDice[gOwnParticipantIndex].DoesEveryDieHaveState(MULTI_DIE_STATE_SETTLE_UNTIL_TAPPED) == 0) {
         DrawEntriesOnLower(gConfirmButtonEntries.mNotAllDiceHomeEntries, 128, 48, -1, -1);
     } else {
         DrawEntriesOnLower(gConfirmButtonEntries.mAllDiceHomeEntries, 128, 48, -1, -1);
@@ -1549,7 +1549,7 @@ BOOL PlayerDice::TryConfirmByTouch() {
         if (isPressed != 0) {
             s32 penLeft = gTouchRecords[playerIndex].mX;
             s32 penTop = gTouchRecords[playerIndex].mY;
-            if (DoesEveryDieHaveState(MULTI_DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) != 0) {
+            if (DoesEveryDieHaveState(MULTI_DIE_STATE_SETTLE_UNTIL_TAPPED) != 0) {
                 s32 distLeft = penLeft - 128;
                 if (distLeft < 0) {
                     distLeft = -distLeft;
@@ -1604,7 +1604,7 @@ BOOL PlayerDice::TryConfirmByTouch() {
 
 BOOL PlayerDice::AdvanceDiceRerollsAndIsDone(Dealer *rerollSource) {
     if (mUnk_20 != 0) {
-        if (DoesEveryDieHaveState(MULTI_DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED) != 0) {
+        if (DoesEveryDieHaveState(MULTI_DIE_STATE_SETTLE_UNTIL_TAPPED) != 0) {
             if (DoesEveryDieShowFinalImageAtZeroX() != 0) {
                 return TRUE;
             }

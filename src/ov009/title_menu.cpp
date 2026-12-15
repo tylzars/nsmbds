@@ -590,13 +590,13 @@ void TitleMenu::AdvanceSlotListSelectionInput() {
                     return;
                 case 3:
                     if (IsAnySlotInUse() == 1) {
-                        mSlotListSelected = TITLE_MENU_SLOT_LIST_SELECTED_FIRST_EXTRA_BUTTON;
+                        mSlotListSelected = TITLE_MENU_SLOT_LIST_FIRST_EXTRA_BUTTON;
                         mStep = 3;
                     }
                     break;
                 case 4:
                     if (IsAnySlotInUse() == 1) {
-                        mSlotListSelected = TITLE_MENU_SLOT_LIST_SELECTED_SECOND_EXTRA_BUTTON;
+                        mSlotListSelected = TITLE_MENU_SLOT_LIST_SECOND_EXTRA_BUTTON;
                         mStep = 3;
                     }
                     break;
@@ -638,14 +638,14 @@ void TitleMenu::AdvanceSlotListSelectionInput() {
                 }
             }
             mSlotListSelected++;
-        } else if ((pressedBits & 0x10) != 0 && selectedBefore == TITLE_MENU_SLOT_LIST_SELECTED_FIRST_EXTRA_BUTTON) {
-            mSlotListSelected = TITLE_MENU_SLOT_LIST_SELECTED_SECOND_EXTRA_BUTTON;
-        } else if ((pressedBits & 0x20) != 0 && selectedBefore == TITLE_MENU_SLOT_LIST_SELECTED_SECOND_EXTRA_BUTTON) {
-            mSlotListSelected = TITLE_MENU_SLOT_LIST_SELECTED_FIRST_EXTRA_BUTTON;
+        } else if ((pressedBits & 0x10) != 0 && selectedBefore == TITLE_MENU_SLOT_LIST_FIRST_EXTRA_BUTTON) {
+            mSlotListSelected = TITLE_MENU_SLOT_LIST_SECOND_EXTRA_BUTTON;
+        } else if ((pressedBits & 0x20) != 0 && selectedBefore == TITLE_MENU_SLOT_LIST_SECOND_EXTRA_BUTTON) {
+            mSlotListSelected = TITLE_MENU_SLOT_LIST_FIRST_EXTRA_BUTTON;
         } else if ((pressedBits & 0x80) != 0 && selectedBefore < 2) {
             mSlotListSelected++;
         } else if ((pressedBits & 0x40) != 0 && selectedBefore != 0) {
-            if (selectedBefore == TITLE_MENU_SLOT_LIST_SELECTED_SECOND_EXTRA_BUTTON) {
+            if (selectedBefore == TITLE_MENU_SLOT_LIST_SECOND_EXTRA_BUTTON) {
                 mSlotListSelected = 2;
             } else {
                 mSlotListSelected--;
@@ -735,11 +735,11 @@ void TitleMenu::AdvanceSlotListOpenSelected() {
                 gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
                 gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
                 break;
-            case TITLE_MENU_SLOT_LIST_SELECTED_FIRST_EXTRA_BUTTON:
+            case TITLE_MENU_SLOT_LIST_FIRST_EXTRA_BUTTON:
                 mStep = 7;
                 mSlideCounter = 0;
                 break;
-            case TITLE_MENU_SLOT_LIST_SELECTED_SECOND_EXTRA_BUTTON:
+            case TITLE_MENU_SLOT_LIST_SECOND_EXTRA_BUTTON:
                 mStep = 7;
                 mSlideCounter = 0;
                 break;
@@ -784,12 +784,12 @@ void TitleMenu::AdvanceSlotListSlideOutToExtra() {
         return;
     }
     switch (mSlotListSelected) {
-        case TITLE_MENU_SLOT_LIST_SELECTED_FIRST_EXTRA_BUTTON:
+        case TITLE_MENU_SLOT_LIST_FIRST_EXTRA_BUTTON:
             mState = TITLE_MENU_STATE_SLOT_PAIR;
             mStep = 0;
             ResetSlotPair();
             break;
-        case TITLE_MENU_SLOT_LIST_SELECTED_SECOND_EXTRA_BUTTON:
+        case TITLE_MENU_SLOT_LIST_SECOND_EXTRA_BUTTON:
             mState = TITLE_MENU_STATE_SINGLE_SLOT;
             mStep = 0;
             ResetSingleSlot();
@@ -2602,7 +2602,7 @@ u8 TitleMenu::ComputeFirstExtraButtonImage() {
             if (IsAnySlotInUse() == 0) {
                 return 4;
             }
-            if (mSlotListSelected == TITLE_MENU_SLOT_LIST_SELECTED_FIRST_EXTRA_BUTTON) {
+            if (mSlotListSelected == TITLE_MENU_SLOT_LIST_FIRST_EXTRA_BUTTON) {
                 if (mStep == 6 && mIsBackEntry == 0) {
                     return 1;
                 }
@@ -2622,7 +2622,7 @@ u8 TitleMenu::ComputeSecondExtraButtonImage() {
             if (IsAnySlotInUse() == 0) {
                 return 8;
             }
-            if (mSlotListSelected == TITLE_MENU_SLOT_LIST_SELECTED_SECOND_EXTRA_BUTTON) {
+            if (mSlotListSelected == TITLE_MENU_SLOT_LIST_SECOND_EXTRA_BUTTON) {
                 if (mStep == 6 && mIsBackEntry == 0) {
                     return 1;
                 }
@@ -3109,7 +3109,7 @@ void TitleSequence::EnableWindowAfterFrames() {
         return;
     }
     mWindowSwitch.Request(1);
-    SetState(TITLE_SEQUENCE_STATE_ENTER_KOOPAJR_STATE_AFTER_FRAMES);
+    SetState(TITLE_SEQUENCE_STATE_KOOPAJR_AFTER_FRAMES);
 }
 
 void TitleSequence::EnterKoopajrStateAfterFrames() {
@@ -3610,9 +3610,9 @@ void TransitionRequest::ApplyRequest() {
         return;
     }
     if (mRequestedFlag == 0) {
-        gScreenTransitionHolder.mScreenTransition.mScreenFlags[0] &= ~SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN;
+        gScreenTransitionHolder.mScreenTransition.mScreenFlags[0] &= ~SCREEN_TRANSITION_FLAG_SUB_SCREEN;
     } else {
-        gScreenTransitionHolder.mScreenTransition.mScreenFlags[0] |= SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN;
+        gScreenTransitionHolder.mScreenTransition.mScreenFlags[0] |= SCREEN_TRANSITION_FLAG_SUB_SCREEN;
     }
     switch (mRequestedKind) {
         case TRANSITION_REQUEST_KIND_FADE_IN:

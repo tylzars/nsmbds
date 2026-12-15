@@ -221,13 +221,13 @@ void Goomba::ResolveContactWithPlayer(Collider *collider, ReactiveObject *other)
             }
             RequestStomp(other);
             SlotPlayer *slotPlayer = (SlotPlayer *) other;
-            if (slotPlayer->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
+            if (slotPlayer->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_LIMIT) {
                 slotPlayer->mStompChainCount = slotPlayer->mStompChainCount + 1;
             }
             slotPlayer->mStompJumpKind = slotPlayer->mStompJumpKind + 1;
             slotPlayer->mStompJumpKind = slotPlayer->mStompJumpKind % 4;
-            if (slotPlayer->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
-                slotPlayer->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
+            if (slotPlayer->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_CLAMP) {
+                slotPlayer->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_CLAMP;
             }
             AddScoreAtOffsetUnlessTwoSlots(slotPlayer->mStompChainCount, 0, 0x18000, slotPlayer->mOwnerSlot);
             return;
@@ -290,7 +290,7 @@ extern "C" const ColliderParams gGoombaColliderParams = {0, 0x8000, 0x7000, 0x80
 void Goomba::ReactToStomp() {
     mFlags = mFlags | 0xff0;
     mCollider.mParams.mSecondCategoryMask = mCollider.mParams.mSecondCategoryMask & 0xfffffbfd;
-    mCollider.mParams.mFlags = mCollider.mParams.mFlags | COLLIDER_FLAG_IGNORED_BY_REACTIVE_OBJECTS;
+    mCollider.mParams.mFlags = mCollider.mParams.mFlags | COLLIDER_FLAG_IGNORED_BY_REACTIVE;
 }
 
 void Goomba::NudgeUpLight() {

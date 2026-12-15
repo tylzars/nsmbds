@@ -332,7 +332,7 @@ void Staffroll::AdvanceTextureState() {
             u32 otherSlotIndex = (slotIndex + 1) & 1;
             u8 *textureData = GetFileBuffer();
             u8 *palette = GetFileBuffer() + 0x10000;
-            if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHOICE_PANEL_STARTED) != 0 &&
+            if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHOICE_STARTED) != 0 &&
                 ((gSaveCache.mStaffrollEntryFlags.mWords[rowIndex >> 5] >> (rowIndex & 31)) & 1) == 0) {
                 CopyNewEnpgIntoFileBuffer();
             }
@@ -512,11 +512,11 @@ void EndKp::AdvanceFollowPosAndTransition() {
         return;
     }
     if (mTransitionStarted == 0) {
-        mTransition.mScreenTransition.mScreenFlags[gCurrentSlot] |= SCREEN_TRANSITION_SCREEN_FLAG_MAIN_SCREEN;
-        mTransition.mScreenTransition.mScreenFlags[gCurrentSlot] &= ~SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN;
+        mTransition.mScreenTransition.mScreenFlags[gCurrentSlot] |= SCREEN_TRANSITION_FLAG_MAIN_SCREEN;
+        mTransition.mScreenTransition.mScreenFlags[gCurrentSlot] &= ~SCREEN_TRANSITION_FLAG_SUB_SCREEN;
         mTransition.mScreenTransition.SetupTransition(SCREEN_TRANSITION_MODE_DRAWN_MODEL, 0, 0);
-        mTransition.mScreenTransition.mScreenFlags[0] |= SCREEN_TRANSITION_SCREEN_FLAG_MAIN_SCREEN;
-        mTransition.mScreenTransition.mScreenFlags[0] &= ~SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN;
+        mTransition.mScreenTransition.mScreenFlags[0] |= SCREEN_TRANSITION_FLAG_MAIN_SCREEN;
+        mTransition.mScreenTransition.mScreenFlags[0] &= ~SCREEN_TRANSITION_FLAG_SUB_SCREEN;
         mTransition.mScreenTransition.StartFadeOut(0x4b, 0);
         mTransitionStarted = 1;
         mTransition.mScreenTransition.mPlacementKind = SCREEN_TRANSITION_PLACEMENT_KIND_END_POSITION;
@@ -534,7 +534,7 @@ void EndKp::AdvanceFollowPosAndTransition() {
     if (mTransitionStarted == 0) {
         return;
     }
-    BOOL isBitClear = (mTransition.mScreenTransition.mLevelFlags[0] & SCREEN_TRANSITION_LEVEL_FLAG_FADE_OUT_BUSY) == 0;
+    BOOL isBitClear = (mTransition.mScreenTransition.mLevelFlags[0] & SCREEN_TRANSITION_FLAG_FADE_OUT_BUSY) == 0;
     if (isBitClear == 0) {
         return;
     }

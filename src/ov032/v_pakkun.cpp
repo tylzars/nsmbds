@@ -555,11 +555,11 @@ void VPakkun::ReactToPlayerAttack() {
     Vector centerPos(mPos);
     centerPos.x = centerPos.x + centerOffset->x;
     centerPos.y = centerPos.y + centerOffset->y;
-    if (slotPlayer->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
+    if (slotPlayer->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_LIMIT) {
         slotPlayer->mAttackChainCount = slotPlayer->mAttackChainCount + 1;
     }
-    if (slotPlayer->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
-        slotPlayer->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
+    if (slotPlayer->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_CLAMP) {
+        slotPlayer->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_CLAMP;
     }
     AddScoreAtOffsetUnlessTwoSlots(slotPlayer->mAttackChainCount, centerOffset->x, centerOffset->y, mOwnerSlot);
     StartSoundId(SE_EMY_PAKKUN_DOWN, &centerPos);

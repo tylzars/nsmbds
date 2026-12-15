@@ -114,7 +114,7 @@ void Peach::StartNoticeWaitAfterNoticeEnd() {
 }
 
 void Peach::StartAnimationOnCreatorSurprise() {
-    if (mCreator->mState != TITLE_SEQUENCE_STATE_ENTER_KOOPAJR_STATE_AFTER_FRAMES) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_KOOPAJR_AFTER_FRAMES) {
         return;
     }
     mRotation.mAngleX = 0;

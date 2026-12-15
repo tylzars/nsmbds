@@ -1254,7 +1254,7 @@ void Floater::StartSquashOrPushOnContact() {
         offsetAndVelocityLength = VEC_Mag(&ComputeVectorSum(offset, relativeVelocity));
         if (offsetAndVelocityLength <= contactRadius) {
             if (!offset.TryNormalize()) {
-                gContactTargets[targetIndex]->mRequestCode = CONTACT_TARGET_REQUEST_CODE_RISE_WITH_SOUND;
+                gContactTargets[targetIndex]->mRequestCode = CONTACT_TARGET_REQUEST_RISE_WITH_SOUND;
                 contactTarget = gContactTargets[targetIndex];
                 contactTarget->mContactPos.x = mPos.x;
                 contactTarget->mContactPos.y = mPos.y;
@@ -1265,7 +1265,7 @@ void Floater::StartSquashOrPushOnContact() {
             }
             Vector upDirection(0, 0x1000, 0);
             if (upDirection.ComputeDotProduct(offset) > 0) {
-                gContactTargets[targetIndex]->mRequestCode = CONTACT_TARGET_REQUEST_CODE_RISE_WITH_SOUND;
+                gContactTargets[targetIndex]->mRequestCode = CONTACT_TARGET_REQUEST_RISE_WITH_SOUND;
                 contactTarget = gContactTargets[targetIndex];
                 contactTarget->mContactPos.x = mPos.x;
                 contactTarget->mContactPos.y = mPos.y;
@@ -1274,7 +1274,7 @@ void Floater::StartSquashOrPushOnContact() {
                 StartSquash();
                 return;
             }
-            gContactTargets[targetIndex]->mRequestCode = CONTACT_TARGET_REQUEST_CODE_HURT_WITH_PUSH;
+            gContactTargets[targetIndex]->mRequestCode = CONTACT_TARGET_REQUEST_HURT_WITH_PUSH;
             contactTarget = gContactTargets[targetIndex];
             contactTarget->mContactPos.x = mPos.x;
             contactTarget->mContactPos.y = mPos.y;
@@ -1312,7 +1312,7 @@ void Floater::StartSquashOnLandingFromAbove() {
         offsetAndVelocityLength = VEC_Mag(&ComputeVectorSum(offset, relativeVelocity));
         if (offsetAndVelocityLength <= contactRadius) {
             if (!offset.TryNormalize()) {
-                gContactTargets[i]->mRequestCode = CONTACT_TARGET_REQUEST_CODE_RISE_WITH_SOUND;
+                gContactTargets[i]->mRequestCode = CONTACT_TARGET_REQUEST_RISE_WITH_SOUND;
                 contactTarget = gContactTargets[i];
                 contactTarget->mContactPos.x = mPos.x;
                 contactTarget->mContactPos.y = mPos.y;
@@ -1322,7 +1322,7 @@ void Floater::StartSquashOnLandingFromAbove() {
             }
             Vector upDirection(0, 0x1000, 0);
             if (upDirection.ComputeDotProduct(offset) > 0 && relativeVelocity.y < 0) {
-                gContactTargets[i]->mRequestCode = CONTACT_TARGET_REQUEST_CODE_RISE_WITH_SOUND;
+                gContactTargets[i]->mRequestCode = CONTACT_TARGET_REQUEST_RISE_WITH_SOUND;
                 contactTarget = gContactTargets[i];
                 contactTarget->mContactPos.x = mPos.x;
                 contactTarget->mContactPos.y = mPos.y;

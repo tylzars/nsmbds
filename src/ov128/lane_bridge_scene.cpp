@@ -753,125 +753,125 @@ void LaneBridgeScene::AdvanceTokens() {
         }
         if (mTokenInkIds[tokenIndex] <= 1) {
             mTokens[tokenIndex].mY = tokenY + 1;
-            if (!TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X)) {
-                TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X);
+            if (!TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_MINUS_X)) {
+                TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_PLUS_X);
             }
             continue;
         }
         s32 depthScaled = (tokenY + 212) * 500 / (mBottomY + 212);
         switch (mTokenDirections[tokenIndex]) {
-            case LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X_MINUS_Y:
+            case LANE_BRIDGE_DIRECTION_MINUS_X_MINUS_Y:
                 if (mTokens[tokenIndex].mX == 33 || mTokens[tokenIndex].mX == 97 || mTokens[tokenIndex].mX == 161 ||
                     mTokens[tokenIndex].mX == 225) {
                     mTokens[tokenIndex].mX--;
-                    mTokenDirections[tokenIndex] = LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_Y;
+                    mTokenDirections[tokenIndex] = LANE_BRIDGE_DIRECTION_PLUS_Y;
                     mTokenInkIds[tokenIndex] = 1;
                     StartSoundAndSetupTracks(NCS_SE_MGS_TURN2, 6, 0, depthScaled,
                                              ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
-                } else if (!TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X_MINUS_Y) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_Y) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X_PLUS_Y) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X_MINUS_Y)) {
-                    mTokenDirections[tokenIndex] = LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X_PLUS_Y;
+                } else if (!TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_MINUS_X_MINUS_Y) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_MINUS_Y) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_MINUS_X) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_MINUS_X_PLUS_Y) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_PLUS_X_MINUS_Y)) {
+                    mTokenDirections[tokenIndex] = LANE_BRIDGE_DIRECTION_PLUS_X_PLUS_Y;
                 }
                 break;
-            case LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_Y:
-                if (!TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_Y) &&
-                    !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X_MINUS_Y) &&
-                    !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X_MINUS_Y) &&
-                    !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X) &&
-                    !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X)) {
-                    mTokenDirections[tokenIndex] = LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_Y;
+            case LANE_BRIDGE_DIRECTION_MINUS_Y:
+                if (!TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_MINUS_Y) &&
+                    !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_MINUS_X_MINUS_Y) &&
+                    !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_PLUS_X_MINUS_Y) &&
+                    !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_MINUS_X) &&
+                    !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_PLUS_X)) {
+                    mTokenDirections[tokenIndex] = LANE_BRIDGE_DIRECTION_PLUS_Y;
                 }
                 break;
-            case LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X_MINUS_Y:
+            case LANE_BRIDGE_DIRECTION_PLUS_X_MINUS_Y:
                 if (mTokens[tokenIndex].mX == 31 || mTokens[tokenIndex].mX == 95 || mTokens[tokenIndex].mX == 159 ||
                     mTokens[tokenIndex].mX == 223) {
                     mTokens[tokenIndex].mX++;
-                    mTokenDirections[tokenIndex] = LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_Y;
+                    mTokenDirections[tokenIndex] = LANE_BRIDGE_DIRECTION_PLUS_Y;
                     mTokenInkIds[tokenIndex] = 1;
                     StartSoundAndSetupTracks(NCS_SE_MGS_TURN2, 6, 0, depthScaled,
                                              ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
-                } else if (!TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X_MINUS_Y) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_Y) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X_MINUS_Y) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X_PLUS_Y)) {
-                    mTokenDirections[tokenIndex] = LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X_PLUS_Y;
+                } else if (!TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_PLUS_X_MINUS_Y) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_MINUS_Y) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_PLUS_X) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_MINUS_X_MINUS_Y) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_PLUS_X_PLUS_Y)) {
+                    mTokenDirections[tokenIndex] = LANE_BRIDGE_DIRECTION_MINUS_X_PLUS_Y;
                 }
                 break;
-            case LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X:
+            case LANE_BRIDGE_DIRECTION_MINUS_X:
                 if (mTokens[tokenIndex].mX == 33 || mTokens[tokenIndex].mX == 97 || mTokens[tokenIndex].mX == 161 ||
                     mTokens[tokenIndex].mX == 225) {
                     mTokens[tokenIndex].mX--;
-                    mTokenDirections[tokenIndex] = LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_Y;
+                    mTokenDirections[tokenIndex] = LANE_BRIDGE_DIRECTION_PLUS_Y;
                     mTokenInkIds[tokenIndex] = 1;
                     StartSoundAndSetupTracks(NCS_SE_MGS_TURN2, 6, 0, depthScaled,
                                              ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
-                } else if (!TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X_MINUS_Y) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X_PLUS_Y) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_Y) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_Y)) {
-                    mTokenDirections[tokenIndex] = LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X;
+                } else if (!TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_MINUS_X) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_MINUS_X_MINUS_Y) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_MINUS_X_PLUS_Y) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_MINUS_Y) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_PLUS_Y)) {
+                    mTokenDirections[tokenIndex] = LANE_BRIDGE_DIRECTION_PLUS_X;
                 }
                 break;
-            case LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X:
+            case LANE_BRIDGE_DIRECTION_PLUS_X:
                 if (mTokens[tokenIndex].mX == 31 || mTokens[tokenIndex].mX == 95 || mTokens[tokenIndex].mX == 159 ||
                     mTokens[tokenIndex].mX == 223) {
                     mTokens[tokenIndex].mX++;
-                    mTokenDirections[tokenIndex] = LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_Y;
+                    mTokenDirections[tokenIndex] = LANE_BRIDGE_DIRECTION_PLUS_Y;
                     mTokenInkIds[tokenIndex] = 1;
                     StartSoundAndSetupTracks(NCS_SE_MGS_TURN2, 6, 0, depthScaled,
                                              ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
-                } else if (!TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X_MINUS_Y) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X_PLUS_Y) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_Y) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_Y)) {
-                    mTokenDirections[tokenIndex] = LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X;
+                } else if (!TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_PLUS_X) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_PLUS_X_MINUS_Y) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_PLUS_X_PLUS_Y) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_MINUS_Y) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_PLUS_Y)) {
+                    mTokenDirections[tokenIndex] = LANE_BRIDGE_DIRECTION_MINUS_X;
                 }
                 break;
-            case LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X_PLUS_Y:
+            case LANE_BRIDGE_DIRECTION_MINUS_X_PLUS_Y:
                 if (mTokens[tokenIndex].mX == 33 || mTokens[tokenIndex].mX == 97 || mTokens[tokenIndex].mX == 161 ||
                     mTokens[tokenIndex].mX == 225) {
                     mTokens[tokenIndex].mX--;
-                    mTokenDirections[tokenIndex] = LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_Y;
+                    mTokenDirections[tokenIndex] = LANE_BRIDGE_DIRECTION_PLUS_Y;
                     mTokenInkIds[tokenIndex] = 1;
                     StartSoundAndSetupTracks(NCS_SE_MGS_TURN2, 6, 0, depthScaled,
                                              ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
-                } else if (!TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X_PLUS_Y) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_Y) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X_MINUS_Y) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X_PLUS_Y)) {
-                    mTokenDirections[tokenIndex] = LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X_MINUS_Y;
+                } else if (!TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_MINUS_X_PLUS_Y) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_PLUS_Y) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_MINUS_X) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_MINUS_X_MINUS_Y) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_PLUS_X_PLUS_Y)) {
+                    mTokenDirections[tokenIndex] = LANE_BRIDGE_DIRECTION_PLUS_X_MINUS_Y;
                 }
                 break;
-            case LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_Y:
-                if (!TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_Y) &&
-                    !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X_PLUS_Y) &&
-                    !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X_PLUS_Y) &&
-                    !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X) &&
-                    !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X)) {
-                    mTokenDirections[tokenIndex] = LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_Y;
+            case LANE_BRIDGE_DIRECTION_PLUS_Y:
+                if (!TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_PLUS_Y) &&
+                    !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_MINUS_X_PLUS_Y) &&
+                    !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_PLUS_X_PLUS_Y) &&
+                    !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_MINUS_X) &&
+                    !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_PLUS_X)) {
+                    mTokenDirections[tokenIndex] = LANE_BRIDGE_DIRECTION_MINUS_Y;
                 }
                 break;
-            case LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X_PLUS_Y:
+            case LANE_BRIDGE_DIRECTION_PLUS_X_PLUS_Y:
                 if (mTokens[tokenIndex].mX == 31 || mTokens[tokenIndex].mX == 95 || mTokens[tokenIndex].mX == 159 ||
                     mTokens[tokenIndex].mX == 223) {
                     mTokens[tokenIndex].mX++;
-                    mTokenDirections[tokenIndex] = LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_Y;
+                    mTokenDirections[tokenIndex] = LANE_BRIDGE_DIRECTION_PLUS_Y;
                     mTokenInkIds[tokenIndex] = 1;
                     StartSoundAndSetupTracks(NCS_SE_MGS_TURN2, 6, 0, depthScaled,
                                              ComputeSoundPanFromFixedX(mTokens[tokenIndex].mX << 12));
-                } else if (!TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X_PLUS_Y) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_Y) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X_PLUS_Y) &&
-                           !TryStepToken(tokenIndex, LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X_MINUS_Y)) {
-                    mTokenDirections[tokenIndex] = LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X_MINUS_Y;
+                } else if (!TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_PLUS_X_PLUS_Y) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_PLUS_Y) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_PLUS_X) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_MINUS_X_PLUS_Y) &&
+                           !TryStepToken(tokenIndex, LANE_BRIDGE_DIRECTION_PLUS_X_MINUS_Y)) {
+                    mTokenDirections[tokenIndex] = LANE_BRIDGE_DIRECTION_MINUS_X_MINUS_Y;
                 }
                 break;
         }
@@ -882,31 +882,31 @@ BOOL LaneBridgeScene::TryStepToken(s32 tokenIndex, s32 direction) {
     s32 cellX = mTokens[tokenIndex].mX;
     s32 cellY = mTokens[tokenIndex].mY + 192;
     switch (direction) {
-        case LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X_MINUS_Y:
+        case LANE_BRIDGE_DIRECTION_MINUS_X_MINUS_Y:
             cellX--;
             cellY--;
             break;
-        case LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_Y:
+        case LANE_BRIDGE_DIRECTION_MINUS_Y:
             cellY--;
             break;
-        case LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X_MINUS_Y:
+        case LANE_BRIDGE_DIRECTION_PLUS_X_MINUS_Y:
             cellX++;
             cellY--;
             break;
-        case LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X:
+        case LANE_BRIDGE_DIRECTION_MINUS_X:
             cellX--;
             break;
-        case LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X:
+        case LANE_BRIDGE_DIRECTION_PLUS_X:
             cellX++;
             break;
-        case LANE_BRIDGE_SCENE_TOKEN_DIRECTION_MINUS_X_PLUS_Y:
+        case LANE_BRIDGE_DIRECTION_MINUS_X_PLUS_Y:
             cellX--;
             cellY++;
             break;
-        case LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_Y:
+        case LANE_BRIDGE_DIRECTION_PLUS_Y:
             cellY++;
             break;
-        case LANE_BRIDGE_SCENE_TOKEN_DIRECTION_PLUS_X_PLUS_Y:
+        case LANE_BRIDGE_DIRECTION_PLUS_X_PLUS_Y:
             cellX++;
             cellY++;
             break;

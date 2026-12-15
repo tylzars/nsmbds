@@ -66,13 +66,13 @@ void BumpingBlock::RecordContactSlotAndStrikeObject(BumpingBlock *block, Reactiv
         block->mContactSlots[slot] = slot;
         block->mUnk_416[slot] = 1;
         if (((SlotPlayer *) touchingObject)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
-            block->mContactKind = BUMPING_BLOCK_CONTACT_KIND_GROUND_POUND_DIVE;
+            block->mContactKind = BUMPING_BLOCK_CONTACT_GROUND_POUND_DIVE;
         }
     }
     if (!IsInReactiveObjectGroup(touchingObject)) {
         return;
     }
-    if (touchingObject->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
+    if (touchingObject->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
         return;
     }
     if (block->mBumpDisabled != 0) {
@@ -126,13 +126,13 @@ void BumpingBlock::RecordContactSlotAndMarkContent(BumpingBlock *block, Reactive
         block->mContactSlots[slot] = slot;
         block->mUnk_416[slot] = 1;
         if (((SlotPlayer *) touchingObject)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
-            block->mContactKind = BUMPING_BLOCK_CONTACT_KIND_GROUND_POUND_DIVE;
+            block->mContactKind = BUMPING_BLOCK_CONTACT_GROUND_POUND_DIVE;
         }
     }
     if (!IsInReactiveObjectGroup(touchingObject)) {
         return;
     }
-    if (touchingObject->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
+    if (touchingObject->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
         return;
     }
     if (block->mBumpDisabled != 0) {

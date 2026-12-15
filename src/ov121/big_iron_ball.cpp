@@ -169,7 +169,7 @@ BOOL ResolveBigIronBallContact(Collider *selfCollider, Collider *otherCollider) 
     }
     if (otherObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         u8 rightOfOther = ball->IsRightOfOther(otherObject);
-        if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING) != 0 ||
+        if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_SLIDING) != 0 ||
             otherObject->mKindNumber == PROCESS_KIND_BIG_IRON_BALL ||
             otherObject->mKindNumber == PROCESS_KIND_IRON_BALL) {
             if (otherObject->mKindNumber == PROCESS_KIND_BIG_IRON_BALL) {

@@ -151,13 +151,13 @@ void Karon::ReactToGroundPoundDive() {
     SlotPlayer *slotPlayer = GetObjectBySlot(mOwnerSlot);
     Vector centerPos = mPos;
     Vector &centerOffset = mCenterOffset;
-    if (slotPlayer->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
+    if (slotPlayer->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_LIMIT) {
         slotPlayer->mStompChainCount = slotPlayer->mStompChainCount + 1;
     }
     slotPlayer->mStompJumpKind = slotPlayer->mStompJumpKind + 1;
     slotPlayer->mStompJumpKind = slotPlayer->mStompJumpKind % 4;
-    if (slotPlayer->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
-        slotPlayer->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
+    if (slotPlayer->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_CLAMP) {
+        slotPlayer->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_CLAMP;
     }
     AddScoreAtOffsetUnlessTwoSlots(slotPlayer->mStompChainCount, 0, 0x18000, slotPlayer->mOwnerSlot);
     centerPos += centerOffset;
@@ -370,8 +370,8 @@ BOOL Karon::AdvanceDetachAnimation() {
         mAlwaysInView = 1;
         mHasStartedDetach = 1;
         mCollider.mParams.mSecondCategoryMask =
-            mCollider.mParams.mSecondCategoryMask & ~COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING;
-        mCollider.mParams.mFlags = mCollider.mParams.mFlags | COLLIDER_FLAG_IGNORED_BY_REACTIVE_OBJECTS;
+            mCollider.mParams.mSecondCategoryMask & ~COLLIDER_SECOND_BIT_CARRIED_SLIDING;
+        mCollider.mParams.mFlags = mCollider.mParams.mFlags | COLLIDER_FLAG_IGNORED_BY_REACTIVE;
     } else if (step != -1) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
@@ -422,8 +422,8 @@ BOOL Karon::AdvanceHeadReattach() {
     } else if (step == -1) {
         mHoldTimerSelector = 0;
         mCollider.mParams.mSecondCategoryMask =
-            mCollider.mParams.mSecondCategoryMask | COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING;
-        mCollider.mParams.mFlags = mCollider.mParams.mFlags & ~COLLIDER_FLAG_IGNORED_BY_REACTIVE_OBJECTS;
+            mCollider.mParams.mSecondCategoryMask | COLLIDER_SECOND_BIT_CARRIED_SLIDING;
+        mCollider.mParams.mFlags = mCollider.mParams.mFlags & ~COLLIDER_FLAG_IGNORED_BY_REACTIVE;
     } else {
         AdvanceVelocityY();
         AdvancePositionByAngle();

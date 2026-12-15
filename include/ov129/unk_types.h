@@ -895,7 +895,7 @@ void SetButtonShownByKind(s32 kind, u8 shownValue);
 
 class PlayerDice;
 
-#define MULTI_DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED 2
+#define MULTI_DIE_STATE_SETTLE_UNTIL_TAPPED 2
 
 #define MULTI_DIE_STATE_RAISED_UNTIL_CONFIRMED 3
 

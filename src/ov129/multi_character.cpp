@@ -206,19 +206,19 @@ void MultiCharacter::AdvanceRisingMove() {
             mModelAndAnimation.StartAnm(*gCharacterAnmTable[mAnimationIndex], 0, 0x40000000, 2048, 0);
             mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
         }
-    } else if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_RISE_WITH_SOUND) {
+    } else if (mRequestCode == CONTACT_TARGET_REQUEST_RISE_WITH_SOUND) {
         mRequestCode = 0;
         mVelocity.y = gCharacterRequestLaunchVelocityY;
         StartRisingMoveWithSound();
         return;
-    } else if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_HURT_WITH_PUSH) {
+    } else if (mRequestCode == CONTACT_TARGET_REQUEST_HURT_WITH_PUSH) {
         mRequestCode = 0;
         StartHurtWithPush();
         return;
-    } else if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_REQUESTED_LAUNCH) {
+    } else if (mRequestCode == CONTACT_TARGET_REQUEST_LAUNCH) {
         StartRequestedLaunch();
         return;
-    } else if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_HURT_IN_PLACE) {
+    } else if (mRequestCode == CONTACT_TARGET_REQUEST_HURT_IN_PLACE) {
         StartHurtInPlace();
         return;
     }
@@ -307,7 +307,7 @@ void MultiCharacter::StartFallingMove() {
 
 AnimationFile gCharacter2jmp1AnmFile(0xd300);
 void MultiCharacter::AdvanceFallingMove() {
-    if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_RISE_WITH_SOUND) {
+    if (mRequestCode == CONTACT_TARGET_REQUEST_RISE_WITH_SOUND) {
         mRequestCode = 0;
         mVelocity.y = gCharacterRequestLaunchVelocityY;
         if (mAnimationIndex != 0) {
@@ -318,16 +318,16 @@ void MultiCharacter::AdvanceFallingMove() {
         StartRisingMoveWithSound();
         return;
     }
-    if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_HURT_WITH_PUSH) {
+    if (mRequestCode == CONTACT_TARGET_REQUEST_HURT_WITH_PUSH) {
         mRequestCode = 0;
         StartHurtWithPush();
         return;
     }
-    if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_REQUESTED_LAUNCH) {
+    if (mRequestCode == CONTACT_TARGET_REQUEST_LAUNCH) {
         StartRequestedLaunch();
         return;
     }
-    if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_HURT_IN_PLACE) {
+    if (mRequestCode == CONTACT_TARGET_REQUEST_HURT_IN_PLACE) {
         StartHurtInPlace();
         return;
     }
@@ -450,7 +450,7 @@ void MultiCharacter::AdvanceHurtTimer() {
         clamped = 442368;
     }
     mPos.x = clamped;
-    if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_RISE_WITH_SOUND) {
+    if (mRequestCode == CONTACT_TARGET_REQUEST_RISE_WITH_SOUND) {
         mRequestCode = 0;
         mVelocity.y = gCharacterRequestLaunchVelocityY;
         StartRisingMoveWithSound();
@@ -761,8 +761,8 @@ void AdvanceCharactersAndContacts(void) {
                                     upperCharacter->mContactPos.x = lowerPos->x;
                                     upperCharacter->mContactPos.y = lowerPos->y;
                                     upperCharacter->mContactPos.z = lowerPos->z;
-                                    gCharacters[i].mRequestCode = CONTACT_TARGET_REQUEST_CODE_REQUESTED_LAUNCH;
-                                    gCharacters[j].mRequestCode = CONTACT_TARGET_REQUEST_CODE_HURT_IN_PLACE;
+                                    gCharacters[i].mRequestCode = CONTACT_TARGET_REQUEST_LAUNCH;
+                                    gCharacters[j].mRequestCode = CONTACT_TARGET_REQUEST_HURT_IN_PLACE;
                                     if (gContactCallback != NULL) {
                                         gContactCallback(&gCharacters[i], &gCharacters[j]);
                                     }
@@ -782,8 +782,8 @@ void AdvanceCharactersAndContacts(void) {
                                     upperCharacter->mContactPos.x = lowerPos->x;
                                     upperCharacter->mContactPos.y = lowerPos->y;
                                     upperCharacter->mContactPos.z = lowerPos->z;
-                                    gCharacters[j].mRequestCode = CONTACT_TARGET_REQUEST_CODE_REQUESTED_LAUNCH;
-                                    gCharacters[i].mRequestCode = CONTACT_TARGET_REQUEST_CODE_HURT_IN_PLACE;
+                                    gCharacters[j].mRequestCode = CONTACT_TARGET_REQUEST_LAUNCH;
+                                    gCharacters[i].mRequestCode = CONTACT_TARGET_REQUEST_HURT_IN_PLACE;
                                     if (gContactCallback != NULL) {
                                         gContactCallback(&gCharacters[j], &gCharacters[i]);
                                     }

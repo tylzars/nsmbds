@@ -146,7 +146,7 @@ BOOL RotatingBlock::ResolveContacts() {
             }
         }
     }
-    if (mContactKind == BUMPING_BLOCK_CONTACT_KIND_GROUND_POUND_DIVE) {
+    if (mContactKind == BUMPING_BLOCK_CONTACT_GROUND_POUND_DIVE) {
         u32 rotationAngle = mRotationAngle;
         if (rotationAngle >= 0x6000 && rotationAngle < 0xa000) {
             mStrikeKind = 3;

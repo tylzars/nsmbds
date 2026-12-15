@@ -156,7 +156,7 @@ void Ribbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
         if (func_ov128_020c39d8_inline3((z < 0 ? -z : z), mHalfLength) < 0x400000) {
             s32 soundPitch =
                 (gSetupSmallOffsetPitchEnd * alongRatio + gSetupSmallOffsetPitchCenter * (4096 - alongRatio)) >> 12;
-            crossedTarget->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_CROSSED_SMALL_OFFSET;
+            crossedTarget->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_SMALL_OFFSET;
             StartSoundAndSetupTracks(NCS_SE_MGS_TRP_SUPER, 6, 0, soundPitch,
                                      ComputeSoundPanFromFixedX(mCenter.x + 0x80000));
         } else {
@@ -267,7 +267,7 @@ BOOL Ribbon::ApplyCrossedTargets() {
                 0x400000) {
                 s32 soundPitch =
                     (gApplySmallOffsetPitchEnd * alongRatio + gApplySmallOffsetPitchCenter * (4096 - alongRatio)) >> 12;
-                gRibbonTargets[j]->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_CROSSED_SMALL_OFFSET;
+                gRibbonTargets[j]->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_SMALL_OFFSET;
                 StartSoundAndSetupTracks(NCS_SE_MGS_TRP_SUPER, 6, 0, soundPitch,
                                          ComputeSoundPanFromFixedX(mCenter.x + 0x80000));
             } else {

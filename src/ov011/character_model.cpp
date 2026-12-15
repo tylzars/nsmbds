@@ -236,15 +236,15 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
     currentAnimationObject = mBodyAnimationObjects[mCurrentAnimationIndex];
     otherAnimationObject = mBodyAnimationObjects[mCurrentAnimationIndex ^ 1];
     bodyModel = modelSet->mBodyModel;
-    if ((u8) (mDrawFlags & CHARACTER_MODEL_DRAW_FLAG_PART_INDEX_LOW) != 0 ||
+    if ((u8) (mDrawFlags & CHARACTER_MODEL_DRAW_FLAG_PART_LOW) != 0 ||
         (u8) (mDrawFlags & CHARACTER_MODEL_DRAW_FLAG_CAP) != 0) {
-        if ((u8) (mDrawFlags & CHARACTER_MODEL_DRAW_FLAG_PART_INDEX_HIGH) != 0) {
+        if ((u8) (mDrawFlags & CHARACTER_MODEL_DRAW_FLAG_PART_HIGH) != 0) {
             mPartIndex = CHARACTER_MODEL_PART_INDEX_LOW_OR_CAP_AND_HIGH;
         } else {
             mPartIndex = CHARACTER_MODEL_PART_INDEX_LOW_OR_CAP;
         }
     } else {
-        if ((u8) (mDrawFlags & CHARACTER_MODEL_DRAW_FLAG_PART_INDEX_HIGH) != 0) {
+        if ((u8) (mDrawFlags & CHARACTER_MODEL_DRAW_FLAG_PART_HIGH) != 0) {
             mPartIndex = CHARACTER_MODEL_PART_INDEX_HIGH;
         } else {
             mPartIndex = CHARACTER_MODEL_PART_INDEX_NO_FLAGS;

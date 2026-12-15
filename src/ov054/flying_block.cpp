@@ -411,7 +411,7 @@ void ResolveFlyingBlockBottomContact(FlyingBlock *flyingBlock, SlotPlayer *slotP
         flyingBlock->TryStartStrike(0x80000);
         return;
     }
-    if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) != 0) {
+    if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_CONTACT_POSITIVE_Y_BLOCKED) != 0) {
         flyingBlock->mRemovesBoundsOnPause = 1;
         flyingBlock->mCallbackTimer = 1;
     }
@@ -428,7 +428,7 @@ void ResolveFlyingBlockTopContact(FlyingBlock *flyingBlock, SlotPlayer *slotPlay
                 flyingBlock->TryStartStrike(0xc0000);
                 return;
             }
-            if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) == 0) {
+            if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_CONTACT_POSITIVE_Y_BLOCKED) == 0) {
                 return;
             }
             if (IsGiantPowerValue(slotPlayer->mPower)) {
@@ -483,7 +483,7 @@ void ResolveFlyingBlockSideContact(FlyingBlock *flyingBlock, SlotPlayer *slotPla
                 if (playerHorizontalPos + 0x4000 >= blockHorizontalPos + 0x8000) {
                     return;
                 }
-                if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_NEGATIVE_X_BLOCKED) == 0) {
+                if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_CONTACT_NEGATIVE_X_BLOCKED) == 0) {
                     return;
                 }
                 if (flyingBlock->mRemovesBoundsOnPause == 0) {
@@ -496,7 +496,7 @@ void ResolveFlyingBlockSideContact(FlyingBlock *flyingBlock, SlotPlayer *slotPla
                 if (playerHorizontalPos - 0x4000 <= blockHorizontalPos - 0x8000) {
                     return;
                 }
-                if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_X_BLOCKED) == 0) {
+                if ((slotPlayer->mPrevContactFlags & SLOT_PLAYER_CONTACT_POSITIVE_X_BLOCKED) == 0) {
                     return;
                 }
                 if (flyingBlock->mRemovesBoundsOnPause != 0) {

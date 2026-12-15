@@ -82,7 +82,7 @@ void AdvanceFadeAndSelectionState(void) {
             gFadeTimer = remaining;
             if (remaining <= 0) {
                 G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x3f, 0);
-                gChoicePanelState = CHOICE_PANEL_STATE_OPTIONS_STARTED_WITH_FIRST_SELECTED;
+                gChoicePanelState = CHOICE_PANEL_STATE_OPTIONS_STARTED_FIRST;
                 return;
             }
             brightness = (remaining << 4) / 30;
@@ -94,8 +94,8 @@ void AdvanceFadeAndSelectionState(void) {
             G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x3f, -brightness);
             break;
         }
-        case CHOICE_PANEL_STATE_OPTIONS_STARTED_WITH_FIRST_SELECTED:
-        case CHOICE_PANEL_STATE_OPTIONS_STARTED_WITH_SECOND_SELECTED: {
+        case CHOICE_PANEL_STATE_OPTIONS_STARTED_FIRST:
+        case CHOICE_PANEL_STATE_OPTIONS_STARTED_SECOND: {
             u16 pressedBits = gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits;
             if ((pressedBits & 0x20) != 0) {
                 if (gSelectedOptionIndex == 0) {
@@ -112,14 +112,14 @@ void AdvanceFadeAndSelectionState(void) {
             } else if ((pressedBits & 1) != 0) {
                 StartSoundId(SE_SYS_DECIDE, NULL);
                 switch (gChoicePanelState) {
-                    case CHOICE_PANEL_STATE_OPTIONS_STARTED_WITH_FIRST_SELECTED:
+                    case CHOICE_PANEL_STATE_OPTIONS_STARTED_FIRST:
                         if (gSelectedOptionIndex != 0) {
                             StartOptionsWithSecondSelected();
                         } else {
                             StartLinesWithTimerAndFlag();
                         }
                         break;
-                    case CHOICE_PANEL_STATE_OPTIONS_STARTED_WITH_SECOND_SELECTED:
+                    case CHOICE_PANEL_STATE_OPTIONS_STARTED_SECOND:
                         if (gSelectedOptionIndex != 0) {
                             StartOptionsWithFirstSelected();
                         } else {
@@ -131,10 +131,10 @@ void AdvanceFadeAndSelectionState(void) {
             } else if ((pressedBits & 2) != 0) {
                 StartSoundId(SE_SYS_DECIDE, NULL);
                 switch (gChoicePanelState) {
-                    case CHOICE_PANEL_STATE_OPTIONS_STARTED_WITH_FIRST_SELECTED:
+                    case CHOICE_PANEL_STATE_OPTIONS_STARTED_FIRST:
                         StartOptionsWithSecondSelected();
                         break;
-                    case CHOICE_PANEL_STATE_OPTIONS_STARTED_WITH_SECOND_SELECTED:
+                    case CHOICE_PANEL_STATE_OPTIONS_STARTED_SECOND:
                         StartOptionsWithFirstSelected();
                         break;
                 }
@@ -174,8 +174,8 @@ void DrawChoicePanelByState(void) {
     }
     switch (gChoicePanelState) {
         case CHOICE_PANEL_STATE_FADE_IN_UNTIL_TIMER:
-        case CHOICE_PANEL_STATE_OPTIONS_STARTED_WITH_FIRST_SELECTED:
-        case CHOICE_PANEL_STATE_OPTIONS_STARTED_WITH_SECOND_SELECTED:
+        case CHOICE_PANEL_STATE_OPTIONS_STARTED_FIRST:
+        case CHOICE_PANEL_STATE_OPTIONS_STARTED_SECOND:
             gOptionChoicePanel.DrawSelectedEdges(gSelectedOptionIndex, 0, 0);
             break;
         case CHOICE_PANEL_STATE_LINES_UNTIL_TIMER_AND_PRESS:
@@ -193,18 +193,18 @@ void StartChoicePanelAndSetProgressFlag(void) {
         return;
     }
     gChoicePanelState = 1;
-    gSaveCache.mProgressFlags = gSaveCache.mProgressFlags | SLOT_SAVE_PROGRESS_FLAG_CHOICE_PANEL_STARTED;
+    gSaveCache.mProgressFlags = gSaveCache.mProgressFlags | SLOT_SAVE_PROGRESS_FLAG_CHOICE_STARTED;
 }
 
 void StartOptionsWithFirstSelected(void) {
     CreateLinesCanvasWithLayout(7, 1);
-    gChoicePanelState = CHOICE_PANEL_STATE_OPTIONS_STARTED_WITH_FIRST_SELECTED;
+    gChoicePanelState = CHOICE_PANEL_STATE_OPTIONS_STARTED_FIRST;
     gSelectedOptionIndex = 0;
 }
 
 void StartOptionsWithSecondSelected(void) {
     CreateLinesCanvasWithLayout(9, 1);
-    gChoicePanelState = CHOICE_PANEL_STATE_OPTIONS_STARTED_WITH_SECOND_SELECTED;
+    gChoicePanelState = CHOICE_PANEL_STATE_OPTIONS_STARTED_SECOND;
     gSelectedOptionIndex = 1;
 }
 

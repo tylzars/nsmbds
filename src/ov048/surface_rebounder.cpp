@@ -115,7 +115,7 @@ BOOL SurfaceRebounder::AdvanceDefeatedFlightState() {
     AdvanceVelocityY();
     AdvancePosByVelocity();
     UpdateTrail();
-    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_END_OUT_OF_BOUNDS) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_BOUNDS_END) << 15) >> 16);
     return TRUE;
 }
 
@@ -123,7 +123,7 @@ BOOL SurfaceRebounder::AdvanceSoundStartedFlightState() {
     AdvancePosByVelocity();
     AdvanceVelocityY();
     UpdateTrail();
-    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_END_OUT_OF_BOUNDS) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_BOUNDS_END) << 15) >> 16);
     return TRUE;
 }
 

@@ -261,7 +261,7 @@ ScreenTransitionHolder::ScreenTransitionHolder() {
 
     for (i = 0; i < 2; i++) {
         mScreenTransition.mScreenFlags[i] =
-            SCREEN_TRANSITION_SCREEN_FLAG_MAIN_SCREEN | SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN;
+            SCREEN_TRANSITION_FLAG_MAIN_SCREEN | SCREEN_TRANSITION_FLAG_SUB_SCREEN;
     }
 }
 
@@ -345,7 +345,7 @@ void ScreenTransition::UpdateTransition() {
                 continue;
             }
             isCurrentSlotActive = 0;
-            if ((u8) (mScreenFlags[i] & SCREEN_TRANSITION_SCREEN_FLAG_MAIN_SCREEN) == 0) {
+            if ((u8) (mScreenFlags[i] & SCREEN_TRANSITION_FLAG_MAIN_SCREEN) == 0) {
                 continue;
             }
             if (mMode == SCREEN_TRANSITION_MODE_WINDOW_INSETS) {
@@ -371,7 +371,7 @@ void ScreenTransition::UpdateTransition() {
                 continue;
             }
             isCurrentSlotActive = 0;
-            if ((u8) (mScreenFlags[i] & SCREEN_TRANSITION_SCREEN_FLAG_MAIN_SCREEN) != 0) {
+            if ((u8) (mScreenFlags[i] & SCREEN_TRANSITION_FLAG_MAIN_SCREEN) != 0) {
                 reg_GX_DISPCNT &= ~0x1f00;
                 if (mMode == SCREEN_TRANSITION_MODE_WINDOW_INSETS) {
                     reg_G2_WIN0H = 0;
@@ -388,13 +388,13 @@ void ScreenTransition::UpdateTransition() {
                     G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 63, mFullLevelBrightness);
                 }
             }
-            if ((u8) (mScreenFlags[i] & SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN) != 0) {
+            if ((u8) (mScreenFlags[i] & SCREEN_TRANSITION_FLAG_SUB_SCREEN) != 0) {
                 G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, mFullLevelBrightness);
             }
         }
     }
     if (isCurrentSlotActive != 0) {
-        if ((u8) (mScreenFlags[currentSlot] & SCREEN_TRANSITION_SCREEN_FLAG_MAIN_SCREEN) != 0) {
+        if ((u8) (mScreenFlags[currentSlot] & SCREEN_TRANSITION_FLAG_MAIN_SCREEN) != 0) {
             switch (mMode) {
                 case SCREEN_TRANSITION_MODE_WINDOW_INSETS:
                     UpdateWindowShape(currentSlot);
@@ -433,7 +433,7 @@ void ScreenTransition::UpdateTransition() {
                     break;
             }
         }
-        if ((u8) (mScreenFlags[currentSlot] & SCREEN_TRANSITION_SCREEN_FLAG_SUB_SCREEN) != 0) {
+        if ((u8) (mScreenFlags[currentSlot] & SCREEN_TRANSITION_FLAG_SUB_SCREEN) != 0) {
             G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 63, (mFullLevelBrightness * mLevel[currentSlot]) >> 12);
         }
     }

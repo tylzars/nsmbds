@@ -202,7 +202,7 @@ void RoundBanner::AdvanceStart() {
 
 static inline BOOL IsEndBitClear(void) {
     return (gScreenTransitionHolder.mScreenTransition.mLevelFlags[gCurrentSlot] &
-            SCREEN_TRANSITION_LEVEL_FLAG_FADE_OUT_BUSY) == 0;
+            SCREEN_TRANSITION_FLAG_FADE_OUT_BUSY) == 0;
 }
 
 static inline BOOL IsLinkSessionForSlideIn(void) {

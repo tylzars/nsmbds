@@ -587,7 +587,7 @@ void Togezo::StartSlideFromStriker(ReactiveObject *striker) {
     mTargetVelocity.y = -0x4800;
     mTargetVelocity.z = 0;
     mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | COLLIDER_CATEGORY_MASK_THROWN_OR_SLIDING;
-    mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_OR_SLIDING;
+    mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_SLIDING;
     mCollider.mParams.mContactCallback = ResolveSlideOrThrownContact;
     mUndersideBounds.mFlags = mUndersideBounds.mFlags | 0x2400000;
     mSideBounds.mFlags = mSideBounds.mFlags | 0x2400000;
@@ -597,7 +597,7 @@ void Togezo::StartSlideFromStriker(ReactiveObject *striker) {
         mMainTileContact.SetBoundsFromObject(this, &gCeilingSlideTopBounds, &mUndersideBounds, &mSideBounds, NULL);
     }
     mMainTileContact.mOwnerSlot = mOwnerSlot;
-    mBehaviorState = REACTIVE_OBJECT_BEHAVIOR_STATE_SLIDE;
+    mBehaviorState = REACTIVE_OBJECT_STATE_SLIDE;
 }
 
 BOOL Togezo::AdvanceThrownReverseKeepSpeedState() {

@@ -2263,7 +2263,7 @@ void ExplodeBombheiOnContact(Chorotank *chorotank, ReactiveObject *other) {
     if (other->mKindNumber != PROCESS_KIND_BOMBHEI) {
         return;
     }
-    if (other->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
+    if (other->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
         return;
     }
     ((Bombhei *) other)->ResetStateValueAndStartExplode();
@@ -2297,7 +2297,7 @@ void ResolveTireContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
         if (slotPlayer->mKindNumber != PROCESS_KIND_BOMBHEI) {
             return;
         }
-        if (((ReactiveObject *) slotPlayer)->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
+        if (((ReactiveObject *) slotPlayer)->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
             return;
         }
         if ((slotPlayer->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
@@ -2477,7 +2477,7 @@ void ResolveFirstShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlaye
         if (slotPlayer->mKindNumber != PROCESS_KIND_BOMBHEI) {
             return;
         }
-        if (((ReactiveObject *) slotPlayer)->mBehaviorState == REACTIVE_OBJECT_BEHAVIOR_STATE_BEING_CARRIED) {
+        if (((ReactiveObject *) slotPlayer)->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
             return;
         }
         if ((slotPlayer->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {

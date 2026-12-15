@@ -220,7 +220,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
         mTargetVelocity.x = 0;
         mRotation.mAngleY = gFacingAngleY[mFacing];
         mSlotContactBlockRemaining[mOwnerSlot] = 10;
-        mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_OR_SLIDING;
+        mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_SLIDING;
         mCollider.mParams.mContactCallback = ResolveSlidingContact;
         StartSoundId(SE_EMY_KAME_KERU, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -265,7 +265,7 @@ BOOL Bombhei::AdvanceSlideAndHalveAtWalls(s32 handlerArg) {
 void Bombhei::StartBeingCarried() {
     mBombheiNsbmdAndNsbca.StartAnimation(0, 0, 0x800, 0);
     mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | COLLIDER_CATEGORY_MASK_CARRIED;
-    mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_OR_SLIDING;
+    mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_SLIDING;
     mCollider.mParams.mContactCallback = ResolveCarriedContact;
 }
 
@@ -392,7 +392,7 @@ BOOL Bombhei::AdvanceExplodeAndBreakTiles(s32 funcArgument) {
             if (mColliderStartTimer != 0) {
                 return TRUE;
             }
-            mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_OR_SLIDING;
+            mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_SLIDING;
             mCollider.mParams.mCategoryMask = mCollider.mParams.mCategoryMask | 0x1b3;
             mCollider.mParams.mSecondCategoryMask = 0;
             mCollider.mParams.mOffsetX = 0;
@@ -775,7 +775,7 @@ void ResolveExplosionContact(Collider *ownCollider, Collider *otherCollider) {
     bomb->mOtherContactPoint.mX = otherPointPtr->mX;
     bomb->mOtherContactPoint.mY = otherPointPtr->mY;
     if (other->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
-        if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING) == 0) {
+        if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_SLIDING) == 0) {
             return;
         }
         if (bomb->mChainCount < other->mChainCount) {
@@ -826,12 +826,12 @@ void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
     bomb->mOtherContactPoint.mX = otherPointPtr->mX;
     bomb->mOtherContactPoint.mY = otherPointPtr->mY;
     if (other->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
-        if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING) == 0) {
+        if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_SLIDING) == 0) {
             u8 colliderBit = ownCollider->mSecondMismatchBits & COLLIDER_SECOND_MISMATCH_FIRST_BIT;
             if (colliderBit == 0) {
                 return;
             }
-            u16 otherFlagBit = otherCollider->mParams.mFlags & COLLIDER_FLAG_IGNORED_BY_REACTIVE_OBJECTS;
+            u16 otherFlagBit = otherCollider->mParams.mFlags & COLLIDER_FLAG_IGNORED_BY_REACTIVE;
             if (otherFlagBit != 0) {
                 return;
             }
@@ -876,7 +876,7 @@ void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
             ownCollider->mDisabledBits = ownCollider->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
             return;
         }
-        u16 otherWordBit = otherCollider->mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SLOT_PLAYER_SECOND;
+        u16 otherWordBit = otherCollider->mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_PLAYER_SECOND;
         if (otherWordBit != 0) {
             return;
         }
@@ -903,12 +903,12 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
     bomb->mOtherContactPoint.mX = otherPointPtr->mX;
     bomb->mOtherContactPoint.mY = otherPointPtr->mY;
     if (other->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
-        if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING) == 0) {
+        if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_SLIDING) == 0) {
             u8 colliderBit = ownCollider->mSecondMismatchBits & COLLIDER_SECOND_MISMATCH_FIRST_BIT;
             if (colliderBit == 0) {
                 return;
             }
-            u16 otherFlagBit = otherCollider->mParams.mFlags & COLLIDER_FLAG_IGNORED_BY_REACTIVE_OBJECTS;
+            u16 otherFlagBit = otherCollider->mParams.mFlags & COLLIDER_FLAG_IGNORED_BY_REACTIVE;
             if (otherFlagBit != 0) {
                 return;
             }
@@ -967,7 +967,7 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
             ownCollider->mDisabledBits = ownCollider->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
             return;
         }
-        u16 otherWordBit = otherCollider->mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SLOT_PLAYER_SECOND;
+        u16 otherWordBit = otherCollider->mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_PLAYER_SECOND;
         if (otherWordBit != 0) {
             return;
         }

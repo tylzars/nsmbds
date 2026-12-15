@@ -804,11 +804,11 @@ void Wiggler::ReactToPlayerAttack() {
     Vector scorePos(mPos);
     scorePos.x = scorePos.x + centerOffset->x;
     scorePos.y = scorePos.y + centerOffset->y;
-    if (player->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
+    if (player->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_LIMIT) {
         player->mAttackChainCount = player->mAttackChainCount + 1;
     }
-    if (player->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
-        player->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
+    if (player->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_CLAMP) {
+        player->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_CLAMP;
     }
     AddScoreAtOffsetUnlessTwoSlots(player->mAttackChainCount, centerOffset->x, centerOffset->y, mOwnerSlot);
     StartSoundId(SE_EMY_KAME_KERU, &scorePos);

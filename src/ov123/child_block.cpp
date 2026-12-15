@@ -108,7 +108,7 @@ BOOL ChildBlock::TryStartBump() {
         }
         isStarted = TRUE;
     }
-    if (mContactKind == BUMPING_BLOCK_CONTACT_KIND_GROUND_POUND_DIVE) {
+    if (mContactKind == BUMPING_BLOCK_CONTACT_GROUND_POUND_DIVE) {
         SetCurrentFunc(&gChildBlockBumpDownFuncEntry);
         if (mContactSlots[1] != -1) {
             slotIndex = 1;

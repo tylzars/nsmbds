@@ -140,13 +140,13 @@ void Gamaguchi::ReactToGroundPoundDive() {
     mCollider.RemoveFromColliderList();
     SlotPlayer *slotPlayer = GetObjectBySlot(mOwnerSlot);
     Vector centerPos = ComputeVectorSum(mPos, mCenterOffset);
-    if (slotPlayer->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_INCREMENT_LIMIT) {
+    if (slotPlayer->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_LIMIT) {
         slotPlayer->mStompChainCount = slotPlayer->mStompChainCount + 1;
     }
     slotPlayer->mStompJumpKind = slotPlayer->mStompJumpKind + 1;
     slotPlayer->mStompJumpKind = slotPlayer->mStompJumpKind % 4;
-    if (slotPlayer->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP) {
-        slotPlayer->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_COUNT_CLAMP;
+    if (slotPlayer->mStompChainCount > SLOT_PLAYER_STATE_STOMP_CHAIN_CLAMP) {
+        slotPlayer->mStompChainCount = SLOT_PLAYER_STATE_STOMP_CHAIN_CLAMP;
     }
     if (mScoreKind == 0) {
         AddScoreAtOffsetUnlessTwoSlots(slotPlayer->mStompChainCount, 0, 0x18000, mOwnerSlot);

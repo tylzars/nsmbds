@@ -328,7 +328,7 @@ void MultiDropBinScene::AdvanceTimerThenBlankBinTiles() {
         return;
     }
     mTimer = 1;
-    mState = MULTI_DROP_BIN_SCENE_STATE_TIMER_SHOWING_RANK_MESSAGE;
+    mState = MULTI_DROP_BIN_SCENE_STATE_RANK_MESSAGE;
     for (s32 i = 0; i < 24; i++) {
         if (mBins[i].mIsActive != 0) {
             mBins[i].mImageIndex = 9;
@@ -659,7 +659,7 @@ void MultiDropBinScene::AdvanceDropRiseThenStartMove(s32 dropIndex) {
 }
 
 void MultiDropBinScene::DrawDrops() {
-    if (mState == MULTI_DROP_BIN_SCENE_STATE_TIMER_SHOWING_RANK_MESSAGE && mTimer == 0) {
+    if (mState == MULTI_DROP_BIN_SCENE_STATE_RANK_MESSAGE && mTimer == 0) {
         return;
     }
     for (s32 i = 0; i < 40; i++) {
@@ -859,17 +859,17 @@ void MultiDropBinScene::ClearBinActive(s32 binIndex) {
 }
 
 void MultiDropBinScene::DrawBinsAndCounts() {
-    if (mState == MULTI_DROP_BIN_SCENE_STATE_TIMER_SHOWING_RANK_MESSAGE && mTimer == 0) {
+    if (mState == MULTI_DROP_BIN_SCENE_STATE_RANK_MESSAGE && mTimer == 0) {
         return;
     }
     for (s32 i = 0; i < 24; i++) {
         s32 drawLeft = mBins[i].mPosX >> 12;
         s32 drawTop = mBins[i].mPosY >> 12;
-        s32 drawArg = (mState == MULTI_DROP_BIN_SCENE_STATE_TIMER_SHOWING_RANK_MESSAGE) ? (1) : (0);
+        s32 drawArg = (mState == MULTI_DROP_BIN_SCENE_STATE_RANK_MESSAGE) ? (1) : (0);
         if (mBins[i].mState == MULTI_BIN_STATE_CLEAR_ACTIVE) {
             drawArg = 1;
         }
-        if (mState != MULTI_DROP_BIN_SCENE_STATE_TIMER_SHOWING_RANK_MESSAGE) {
+        if (mState != MULTI_DROP_BIN_SCENE_STATE_RANK_MESSAGE) {
             if (mBins[i].mIsShown != 0) {
                 DrawEntriesOnBoth(gDropBinClearEntryTable[0], drawLeft, drawTop, -1, drawArg);
             }
@@ -939,7 +939,7 @@ void MultiDropBinScene::AdvanceCountNumbers() {
 }
 
 void MultiDropBinScene::DrawCountNumbers() {
-    if (mState == MULTI_DROP_BIN_SCENE_STATE_TIMER_SHOWING_RANK_MESSAGE && mTimer == 0) {
+    if (mState == MULTI_DROP_BIN_SCENE_STATE_RANK_MESSAGE && mTimer == 0) {
         return;
     }
     for (s32 i = 0; i < 24; i++) {
@@ -951,7 +951,7 @@ void MultiDropBinScene::DrawCountNumbers() {
 }
 
 void MultiDropBinScene::DrawAlternatingEntryNearEnd() {
-    if (mState != MULTI_DROP_BIN_SCENE_STATE_TIMER_SHOWING_RANK_MESSAGE) {
+    if (mState != MULTI_DROP_BIN_SCENE_STATE_RANK_MESSAGE) {
         return;
     }
     if (mTimer > 128) {
@@ -1061,7 +1061,7 @@ void MultiDropBinScene::AdvanceActorSequenceAndUnblock(s32 actorIndex) {
     mActors[actorIndex].mImageShownFrames = 0;
     mActors[actorIndex].mSequenceIndex++;
     if (mActors[actorIndex].mSequenceIndex >= MULTI_ACTOR_UNBLOCK_SEQUENCE_LENGTH) {
-        if (mState == MULTI_DROP_BIN_SCENE_STATE_TIMER_SHOWING_RANK_MESSAGE) {
+        if (mState == MULTI_DROP_BIN_SCENE_STATE_RANK_MESSAGE) {
             mActors[actorIndex].mSequenceIndex = MULTI_ACTOR_UNBLOCK_SEQUENCE_LOOP_START;
             return;
         }

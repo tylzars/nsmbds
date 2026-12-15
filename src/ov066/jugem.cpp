@@ -608,11 +608,11 @@ BOOL Jugem::AdvanceCarryRider(s32 funcArgument) {
                 }
             }
         }
-        if (rider->mContactFlags & SLOT_PLAYER_STATE_CONTACT_X_BLOCKED_MASK) {
+        if (rider->mContactFlags & SLOT_PLAYER_CONTACT_X_BLOCKED_MASK) {
             mVelocity.x = 0;
             mPos.x = rider->mPos.x;
         }
-        if (rider->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) {
+        if (rider->mContactFlags & SLOT_PLAYER_CONTACT_POSITIVE_Y_BLOCKED) {
             mVelocity.y = 0;
             mPos.y = rider->mPos.y;
         }
@@ -936,11 +936,11 @@ void Jugem::ReactToProjectile() {
 
 void Jugem::ReactToPlayerAttack() {
     SlotPlayer *player = GetObjectBySlot(mOwnerSlot);
-    if (player->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_INCREMENT_LIMIT) {
+    if (player->mAttackChainCount < SLOT_PLAYER_STATE_ATTACK_CHAIN_LIMIT) {
         player->mAttackChainCount = player->mAttackChainCount + 1;
     }
-    if (player->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP) {
-        player->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_COUNT_CLAMP;
+    if (player->mAttackChainCount > SLOT_PLAYER_STATE_ATTACK_CHAIN_CLAMP) {
+        player->mAttackChainCount = SLOT_PLAYER_STATE_ATTACK_CHAIN_CLAMP;
     }
     u32 chainCount = player->mAttackChainCount;
     AddScoreAtOffset(chainCount, 0, 0x18000, mOwnerSlot);

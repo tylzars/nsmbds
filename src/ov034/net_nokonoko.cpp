@@ -461,7 +461,7 @@ void ResolveNetNokonokoContact(Collider *ownCollider, Collider *otherCollider) {
         ownCollider->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
         return;
     }
-    if ((u16) (otherCollider->mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_SLOT_PLAYER_SECOND)) {
+    if ((u16) (otherCollider->mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_PLAYER_SECOND)) {
         return;
     }
     ownObject->ResolveContactWithPlayer(ownCollider, otherObject);

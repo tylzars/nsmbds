@@ -30,7 +30,7 @@
 // TITLE_SEQUENCE_STATE_LEAVE_HALT_STATE_AFTER_FRAMES, then enters state 2.
 #define TTL_BIRD_ENTRY_STATE_UNTIL_HALT 1
 // TtlBirdEntry.mState: approaches 0x333 with mAmplitudeX and adds random amounts to mAngleY until the creator state is
-// TITLE_SEQUENCE_STATE_ENTER_KOOPAJR_STATE_AFTER_FRAMES, then enters state 3.
+// TITLE_SEQUENCE_STATE_KOOPAJR_AFTER_FRAMES, then enters state 3.
 #define TTL_BIRD_ENTRY_STATE_UNTIL_SURPRISE 2
 // TtlBirdEntry.mState: turns mAngleX toward the row's mTargetAngleX and approaches 0 with mScale until mPos.x is above
 // 0x120000 or below -0x20000, then enters state 0.
@@ -154,7 +154,7 @@ void TtlBirdEntry::AdvanceUntilHalt() {
 
 void TtlBirdEntry::AdvanceUntilSurprise() {
     TtlBird *birdObject = gTtlBird;
-    if (birdObject->mCreator->mState == TITLE_SEQUENCE_STATE_ENTER_KOOPAJR_STATE_AFTER_FRAMES) {
+    if (birdObject->mCreator->mState == TITLE_SEQUENCE_STATE_KOOPAJR_AFTER_FRAMES) {
         birdObject->mTtlBirdNsbmdAndNsbca.mFrameIndexCounter.mSpeedPerCall = 0x800;
         mState = TTL_BIRD_ENTRY_STATE_SHRINK_OFF_SCREEN;
         mAmplitudeX = 0x14cd;

@@ -707,7 +707,7 @@ s32 WorldMap::TryInitOnCreate() {
         if (v6 != 0) {
             u8 kinokoNodeIndex = v6;
             if (gCurrentNodes[v6].mKind == WORLD_MAP_NODE_KIND_CHOICE_PANEL_GATED_KINOKO) {
-                if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHOICE_PANEL_STARTED) != 0) {
+                if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_CHOICE_STARTED) != 0) {
                     mKinokoFlags[i] = 34;
                     gSaveCache.mFirstEntryFlags.mFlagsByEntry[0][17] |= 0xc0;
                     gSaveCache.mSecondEntryFlags.mFlagsByEntry[0][21] |= 0xc0;

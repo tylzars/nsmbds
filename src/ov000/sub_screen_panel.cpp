@@ -389,9 +389,9 @@ void SubScreenPanel::MoveButtonAfterTimer(s32 slot) {
     s16 *timerPtr;
 
     if ((u8) (gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot] &
-              SCREEN_TRANSITION_LEVEL_FLAGS_BUSY_OR_ENDED) == 0 &&
+              SCREEN_TRANSITION_FLAGS_BUSY_OR_ENDED) == 0 &&
         (u8) (gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot ^ 1] &
-              SCREEN_TRANSITION_LEVEL_FLAGS_BUSY_OR_ENDED) == 0) {
+              SCREEN_TRANSITION_FLAGS_BUSY_OR_ENDED) == 0) {
         timerPtr = &mButtonOffset[1].mUnk_08H[slot];
         if (*timerPtr > 0) {
             *timerPtr = *timerPtr - 1;

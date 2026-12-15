@@ -94,7 +94,7 @@ typedef struct WorldMapNodeExit {
 #define WORLD_MAP_NODE_KIND_FIRST_KIND_HIGH_SET_GROUP 0x10
 
 // Value of WorldMapNode.mKind of a kinoko position node whose kinoko flags are set only once
-// SLOT_SAVE_PROGRESS_FLAG_CHOICE_PANEL_STARTED is set.
+// SLOT_SAVE_PROGRESS_FLAG_CHOICE_STARTED is set.
 #define WORLD_MAP_NODE_KIND_CHOICE_PANEL_GATED_KINOKO 23
 
 typedef struct WorldMapNode {

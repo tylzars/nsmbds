@@ -176,7 +176,7 @@ s32 SeesawMushroom::ComputeRiderAccelerationOrHold() {
         while (attachment != NULL) {
             SlotPlayer *player = (SlotPlayer *) attachment->mOwner;
             if (player->mGroup == 1) {
-                if (player->mContactFlags & SLOT_PLAYER_STATE_CONTACT_X_BLOCKED_MASK) {
+                if (player->mContactFlags & SLOT_PLAYER_CONTACT_X_BLOCKED_MASK) {
                     mTimer = 4;
                     return 0;
                 }

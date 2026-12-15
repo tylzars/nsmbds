@@ -294,7 +294,7 @@ BOOL Hanabi::AdvanceBurstEnlargeColliderThenEnd() {
         }
         StartSoundId(SE_OBJ_HANABI_DON, &mPos);
         mUnk_4f1 = 0;
-        mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_OR_SLIDING;
+        mCollider.mParams.mSecondCategory = COLLIDER_SECOND_CATEGORY_CARRIED_SLIDING;
         mCollider.mParams.mCategoryMask = 0x13;
         mCollider.mParams.mSecondCategoryMask = 0;
         mCollider.mParams.mHalfWidth = 0x12000;
@@ -465,7 +465,7 @@ BOOL Hanabi::AdvanceDefeatedFlightState() {
     AdvanceVelocityY();
     AdvancePosByVelocity();
     AdvanceVisualsAfterMove();
-    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_END_OUT_OF_BOUNDS) << 15) >> 16);
+    RequestEndIfOutOfBounds((u32) ((mFlags & REACTIVE_OBJECT_FLAG_NO_BOUNDS_END) << 15) >> 16);
     return TRUE;
 }
 
@@ -522,7 +522,7 @@ void ResolveHanabiContact(Collider *ownCollider, Collider *otherCollider) {
     hanabi->mOtherContactPoint.mX = otherBoxCenter->mX;
     hanabi->mOtherContactPoint.mY = otherBoxCenter->mY;
     if (otherObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
-        if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_OR_SLIDING) == 0) {
+        if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_SLIDING) == 0) {
             return;
         }
         otherObject->mContactSide = isLeftOfOther ^ 1;
