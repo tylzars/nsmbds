@@ -212,7 +212,7 @@ extern s32 gSecondSequenceTableFrame1Image[];
 
 // code_0211e738_ov129
 extern s32 gPieceSequence0Frame0Image[];
-extern s32 data_ov129_0211e744[];
+extern s32 gPieceSequence0Frame0ImageTail[];
 extern s32 gPieceSequence0Frame1Image[];
 extern s32 gPieceSequence1Frame2Image[];
 extern s32 gPieceSequence0Frame2Image[];

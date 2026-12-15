@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-extern u32 data_02085cf8;
+extern u32 gExitThreadFunctionName;

@@ -690,10 +690,10 @@ gWorldNsbmdFileIds kind:data(any) addr:0x020e59b4
 _ZTV15WorldSelectRing kind:data(word[22]) addr:0x020e59d4
 gTouchedWorldIndex kind:data(byte[1]) addr:0x020e5a2c
 gMaxSelectedIndexByPanel kind:data(any) addr:0x020e5a30
-data_ov008_020e5a34 kind:data(any) addr:0x020e5a34
-data_ov008_020e5a38 kind:data(any) addr:0x020e5a38
-data_ov008_020e5a3c kind:data(any) addr:0x020e5a3c
-data_ov008_020e5a40 kind:data(any) addr:0x020e5a40
+gButtonComboLetterX kind:data(any) addr:0x020e5a34
+gButtonComboLetterL kind:data(any) addr:0x020e5a38
+gButtonComboLetterY kind:data(any) addr:0x020e5a3c
+gButtonComboLetterR kind:data(any) addr:0x020e5a40
 gWorld5RoamingEntries kind:data(any) addr:0x020e5a44
 gWorld6RoamingEntries kind:data(any) addr:0x020e5a48
 gWorld8RoamingEntries kind:data(any) addr:0x020e5a4c

@@ -25,13 +25,13 @@ struct WorldMapNodeExit;
 
 extern ProcessKind gWorldMapSceneRecord;
 
-extern s32 data_ov008_020e5a34;
+extern s32 gButtonComboLetterX;
 
-extern s32 data_ov008_020e5a38;
+extern s32 gButtonComboLetterL;
 
-extern s32 data_ov008_020e5a3c;
+extern s32 gButtonComboLetterY;
 
-extern s32 data_ov008_020e5a40;
+extern s32 gButtonComboLetterR;
 
 extern u8 gWorld5RoamingEntries[2][2];
 

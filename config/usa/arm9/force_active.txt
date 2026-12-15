@@ -19,7 +19,7 @@ func_0207e534
 _ZTV24EndOnFailedCreateProcess
 NopWithArgument
 gKindRecord304
-data_ov129_0211e744
+gPieceSequence0Frame0ImageTail
 gUnusedZeroTextBytes
 func_0207daac
 func_0207dc54

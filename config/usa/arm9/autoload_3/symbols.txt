@@ -112,7 +112,7 @@ gFadeInBlendEv2 kind:bss addr:0x02085c2c
 gFadeInBlendEv1 kind:bss addr:0x02085c30
 gFadeInBlendPlane2 kind:bss addr:0x02085c34
 gWindowLineInsets kind:bss(size=0xc0) addr:0x02085c38
-data_02085cf8 kind:bss(size=0x4) addr:0x02085cf8
+gExitThreadFunctionName kind:bss(size=0x4) addr:0x02085cf8
 gFileLoadLevel kind:bss(size=0x1) addr:0x02085cfc
 gFileIdCount kind:bss(size=0x2) addr:0x02085d00
 gFileIdOffset kind:bss(size=0x2) addr:0x02085d04

@@ -360,7 +360,7 @@ u8 gWorld8ScriptPair2[16] = {0x13, 0x1a, 6, 0x20, 7, 0, 8, 0, 9, 0, 10, 0, 0x14,
 WorldMapNodeExit gWorld2Node6Exits[4] = {{0x5, 0x5, 0x43}, {0x7, 0x6, 0x1}, {0x11, 0x11, 0x2}, {0xff}};
 const s32 gEntryOffsetYByStep[7] = {0, -1, -1, -1, -1, 0, 1};
 WorldMapNodeExit gWorld3Node6Exits[1] = {{0xff, 0x0, 0x0}};
-s32 data_ov008_020e5a3c = 0x59;
+s32 gButtonComboLetterY = 0x59;
 WorldMapNodeExit gWorld2Node8Exits[4] = {{0x7, 0x7, 0x43}, {0x9, 0x8, 0x1}, {0x12, 0x12, 0x2}, {0xff}};
 WorldMapNodeExit gWorld2Node9Exits[4] = {{0x8, 0x8, 0x43}, {0xa, 0x9, 0x1}, {0x10, 0x10, 0x40}, {0xff}};
 WorldMapNodeExit gWorld6Node10Exits[3] = {{0x9, 0x9, 0x40}, {0xb, 0xa, 0x1}, {0xff}};
@@ -473,12 +473,12 @@ WorldMapNodeExit gWorld7Node10Exits[2] = {{0x9, 0x9, 0x43}, {0xff, 0x0, 0x0}};
 u8 *gWorld1ScriptPairs[3] = {gWorld1ScriptPair0, gWorld1ScriptPair1, gWorld1ScriptPair2};
 WorldMapNodeExit gWorld3Node9Exits[4] = {{0x8, 0x8, 0x42}, {0xa, 0x9, 0x1}, {0xf, 0x12, 0x40}, {0xff}};
 const ButtonComboStep gButtonComboSteps[8] = {
-    {GetButtonComboPressedBit9, &data_ov008_020e5a38},  {GetButtonComboPressedBit8, &data_ov008_020e5a40},
-    {GetButtonComboPressedBit9, &data_ov008_020e5a38},  {GetButtonComboPressedBit8, &data_ov008_020e5a40},
-    {GetButtonComboPressedBit10, &data_ov008_020e5a34}, {GetButtonComboPressedBit10, &data_ov008_020e5a34},
-    {GetButtonComboPressedBit11, &data_ov008_020e5a3c}, {GetButtonComboPressedBit11, &data_ov008_020e5a3c}};
+    {GetButtonComboPressedBit9, &gButtonComboLetterL},  {GetButtonComboPressedBit8, &gButtonComboLetterR},
+    {GetButtonComboPressedBit9, &gButtonComboLetterL},  {GetButtonComboPressedBit8, &gButtonComboLetterR},
+    {GetButtonComboPressedBit10, &gButtonComboLetterX}, {GetButtonComboPressedBit10, &gButtonComboLetterX},
+    {GetButtonComboPressedBit11, &gButtonComboLetterY}, {GetButtonComboPressedBit11, &gButtonComboLetterY}};
 WorldMapNodeExit gWorld1Node11Exits[2] = {{0xc, 0xe, 0x41}, {0xff, 0x0, 0x0}};
-s32 data_ov008_020e5a34 = 0x58;
+s32 gButtonComboLetterX = 0x58;
 u8 gIsEnterPending __attribute__((aligned(4)));
 WorldMapNodeExit gWorld3Node11Exits[4] = {{0x1, 0xa, 0x43}, {0xc, 0xb, 0x2}, {0x3, 0xc, 0x1}, {0xff}};
 WorldMapNodeExit gWorld7Node15Exits[3] = {{0x6, 0xf, 0x43}, {0x9, 0x10, 0x1}, {0xff}};
@@ -855,7 +855,7 @@ WorldMapNodeRevealPosition gWorld6NodePositionsAndReveals[21] = {
     {{{0x14, 0x15, 0x0, 0x0}, {0x14, 0x15, 0x0, 0x0}}, {11, 11}, 0x1a0, 0, 0x40},
     {{{0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}}, {0, 0}, 0x1a0}};
 WorldMapNodeExit gWorld6Node0Exits[2] = {{0x1, 0x0, 0x1}, {0xff, 0x0, 0x0}};
-s32 data_ov008_020e5a40 = 0x52;
+s32 gButtonComboLetterR = 0x52;
 inline const WorldMapSceneFn &WorldMapScene::GetInitSelectionRowsWrapperFunc() {
     return &WorldMapScene::InitSelectionRowsWrapper;
 }
@@ -934,7 +934,7 @@ WorldMapNodePosition gWorld5KinokoPositions[5] = {{0, -0x120000, 0, -0x1f000},
 WorldMapNodeExit gWorld4Node12Exits[2] = {{0x2, 0xb, 0x40}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit gWorld3Node3Exits[4] = {{0x2, 0x2, 0x42}, {0x4, 0x3, 0x1}, {0xb, 0xc, 0x40}, {0xff}};
 WorldMapNodeExit gWorld7Node6Exits[5] = {{0x5, 0x5, 0x43}, {0x7, 0x6, 0x1}, {0xf, 0xf, 0x2}, {0x10, 0x11}, {0xff}};
-s32 data_ov008_020e5a38 = 0x4c;
+s32 gButtonComboLetterL = 0x4c;
 WorldMapNodeExit gWorld8Node14Exits[2] = {{0x7, 0xd, 0x40}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit gWorld1Node18Exits[3] = {{0x2, 0xa, 0x43}, {0xe, 0x16, 0x1}, {0xff}};
 inline const WorldMapSceneFn &WorldMapScene::GetAdvanceSelectionInputWrapperFunc() {

@@ -1150,7 +1150,7 @@ extern s32 gSavedHeapState;
 
 extern NNSSndHandle gJingleHandle;
 
-extern s32 data_ov130_0213966c;
+extern s32 gLaterGroupHeapState;
 
 extern NNSSndArc gSoundArc;
 

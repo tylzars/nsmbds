@@ -194,7 +194,7 @@ void ExitThreadWithFunctionName(const char *functionName) {
     if (SetStatusBitsIfZero(0) == 0) {
         return;
     }
-    data_02085cf8 = (u32) functionName;
+    gExitThreadFunctionName = (u32) functionName;
     OS_ExitThread();
 }
 
@@ -437,4 +437,4 @@ void ScreenTransition::UpdateTransition() {
     }
 }
 
-u32 data_02085cf8;
+u32 gExitThreadFunctionName;

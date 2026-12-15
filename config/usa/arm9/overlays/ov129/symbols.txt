@@ -3196,7 +3196,7 @@ gFirstSequenceTableFrame3Image kind:data(any) addr:0x0211e6d0
 gSecondSequenceTableFrame0Image kind:data(any) addr:0x0211e6e8
 gSecondSequenceTableFrame1Image kind:data(word[10]) addr:0x0211e710
 gPieceSequence0Frame0Image kind:data(any) addr:0x0211e738
-data_ov129_0211e744 kind:data(any) addr:0x0211e744
+gPieceSequence0Frame0ImageTail kind:data(any) addr:0x0211e744
 gPieceSequence0Frame1Image kind:data(any) addr:0x0211e760
 gPieceSequence1Frame2Image kind:data(any) addr:0x0211e788
 gPieceSequence0Frame2Image kind:data(any) addr:0x0211e7b8

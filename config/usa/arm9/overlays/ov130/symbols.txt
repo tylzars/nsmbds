@@ -722,7 +722,7 @@ gSoundHandle kind:bss addr:0x0213965c
 gSavedHeapState kind:bss addr:0x02139660
 gUnreadLowMusicStepFlag kind:bss addr:0x02139664
 gJingleHandle kind:bss addr:0x02139668
-data_ov130_0213966c kind:bss addr:0x0213966c
+gLaterGroupHeapState kind:bss addr:0x0213966c
 gSoundArc kind:bss addr:0x02139670
 gSoundEntryPool kind:bss(size=0x560) addr:0x02139700
 gCaptureBuffer kind:bss(size=0x1000) addr:0x02139c60

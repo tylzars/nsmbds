@@ -81,7 +81,7 @@ s32 data_ov130_02139644;
 NNSSndHandle gMusicHandle;
 NNSSndHandle gSoundHandle;
 s32 gUnreadLowMusicStepFlag;
-s32 data_ov130_0213966c;
+s32 gLaterGroupHeapState;
 s32 gMusicId;
 s32 gMusicVolume;
 s32 gSavedHeapState;
@@ -356,7 +356,7 @@ void SetupSoundGroup(s32 groupId, u8 b) {
     } else if (gLoadedGroupId != groupId) {
         NNS_SndHeapLoadState(gSoundHeap, gSavedHeapState);
         LoadArcGroup(groupId, gSoundHeap);
-        data_ov130_0213966c = NNS_SndHeapSaveState(gSoundHeap);
+        gLaterGroupHeapState = NNS_SndHeapSaveState(gSoundHeap);
     }
     data_ov130_02138598 = b;
     gLoadedGroupId = groupId;
