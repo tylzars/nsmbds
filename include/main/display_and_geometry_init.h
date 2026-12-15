@@ -104,7 +104,7 @@ struct SavedGameState;
 
 extern RandomState gCountedRandomState;
 
-extern u32 data_02085ad0;
+extern u32 gUnusedWord;
 
 extern u8 gRevealSetIndices[4];
 

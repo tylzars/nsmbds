@@ -1041,7 +1041,7 @@ void ResetFlagsSlotsAndRandom(void) {
 }
 
 u32 gSwapBuffersBit0;
-u32 data_02085ad0;
+u32 gUnusedWord;
 u32 gSceneStateFlags;
 u8 gRevealSetIndices[4];
 s32 gWorldMapCreationValue;

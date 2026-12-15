@@ -86,7 +86,7 @@ gRandomSeed kind:bss addr:0x02085ac0
 gWorldMapCreationValue kind:bss addr:0x02085ac4
 gRevealSetIndices kind:bss addr:0x02085ac8
 gSceneStateFlags kind:bss addr:0x02085acc
-data_02085ad0 kind:bss addr:0x02085ad0
+gUnusedWord kind:bss addr:0x02085ad0
 gButtonLayouts kind:bss addr:0x02085ad4
 gUnreadBytes kind:bss addr:0x02085adc
 @11824 kind:bss addr:0x02085ae4 local
