@@ -52,6 +52,9 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+// mYukiModelKind: the landed yuki is drawn with mModels[3] and mLandedYukiScale.
+#define MOMINOKI_YUKI_MODEL_KIND_LANDED 4
+
 ProcessKindRecord gMominokiRecord = {{CreateMominoki, 0xd4, 0x102}, LoadMominokiFiles};
 const ColliderParams gMominokiColliderParams = {0, 0, 0xc000, 0x6000, 4, 0, 3, 0, 0, ResolveEnemyOrPlayerContact};
 
@@ -364,7 +367,7 @@ BOOL Mominoki::AdvanceShrinkYukiState(s32 funcArgument) {
         mCollider.RemoveFromColliderList();
         mYukiPos.z = 0x200000;
         StartSoundId(SE_OBJ_YUKIDAMA_BREAK, &mYukiPos);
-        mYukiModelKind = 4;
+        mYukiModelKind = MOMINOKI_YUKI_MODEL_KIND_LANDED;
         if (mContactPlayer != NULL) {
             mYukiPos.y -= 0x4000;
         }
@@ -526,7 +529,7 @@ s32 Mominoki::DrawObject() {
     if (mCurrentFunc != &Mominoki::AdvanceNoYukiState) {
         WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
         ConcatRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
-        if (mYukiModelKind == 4) {
+        if (mYukiModelKind == MOMINOKI_YUKI_MODEL_KIND_LANDED) {
             if (mLandedYukiScale.y > 0) {
                 mModels[3].mDrawMatrix = gScratchMatrix;
                 mModels[3].DrawWithScale(&mLandedYukiScale);

@@ -40,6 +40,11 @@
 #include "angle.h"
 #include "main/sound_ids.h"
 
+// mKind: the delay and hold frame counts take twelve bits of the creation parameter (full) or one byte each
+// with a scaled offset.
+#define I_TEST_KUI_KIND_FULL_FRAME_COUNTS 0
+#define I_TEST_KUI_KIND_BYTE_FRAME_COUNTS_OFFSET 1
+
 const s16 gShortEaseTable[28] = {0x8,  0xf,  0x17, 0x20, 0x28, 0x31, 0x3a, 0x43, 0x4d, 0x56, 0x60,  0x6b,  0x75,  0x80,
                                  0x8b, 0x96, 0xa2, 0xad, 0xb9, 0xc6, 0xd2, 0xdf, 0xec, 0xf9, 0x100, 0x100, 0x100, 0x0};
 u8 gIsSoundStarted;
@@ -247,7 +252,7 @@ void ITestKui::AdvanceMotion() {
     if (holdStart != 0) {
         StartShakeAndSoundOncePerUpdate();
     }
-    if (mKind != 0) {
+    if (mKind != I_TEST_KUI_KIND_FULL_FRAME_COUNTS) {
         switch ((mCreationParam >> 20) & 0xf) {
             case 1:
                 offset = (offset * 7) / 16;
@@ -383,35 +388,35 @@ s32 ITestKui::TryInitOnCreate() {
     }
     switch (mKindNumber) {
         case 0xd8:
-            mKind = 0;
+            mKind = I_TEST_KUI_KIND_FULL_FRAME_COUNTS;
             mUnk_3f3 = 0;
             break;
         case 0xd9:
-            mKind = 0;
+            mKind = I_TEST_KUI_KIND_FULL_FRAME_COUNTS;
             mUnk_3f3 = 1;
             break;
         case 0xda:
-            mKind = 0;
+            mKind = I_TEST_KUI_KIND_FULL_FRAME_COUNTS;
             mUnk_3f3 = 2;
             break;
         case 0xdb:
-            mKind = 0;
+            mKind = I_TEST_KUI_KIND_FULL_FRAME_COUNTS;
             mUnk_3f3 = 3;
             break;
         case 0xdc:
-            mKind = 1;
+            mKind = I_TEST_KUI_KIND_BYTE_FRAME_COUNTS_OFFSET;
             mUnk_3f3 = 0;
             break;
         case 0xdd:
-            mKind = 1;
+            mKind = I_TEST_KUI_KIND_BYTE_FRAME_COUNTS_OFFSET;
             mUnk_3f3 = 1;
             break;
         case 0xde:
-            mKind = 1;
+            mKind = I_TEST_KUI_KIND_BYTE_FRAME_COUNTS_OFFSET;
             mUnk_3f3 = 2;
             break;
         case 0xdf:
-            mKind = 1;
+            mKind = I_TEST_KUI_KIND_BYTE_FRAME_COUNTS_OFFSET;
             mUnk_3f3 = 3;
             break;
     }
@@ -429,11 +434,11 @@ s32 ITestKui::TryInitOnCreate() {
     }
     mPos.z = mPos.z + (GetTotalMemberCount() << 8);
     mDelayFrameCount = 0xfff & (mCreationParam >> 12);
-    if (mKind != 0) {
+    if (mKind != I_TEST_KUI_KIND_FULL_FRAME_COUNTS) {
         mDelayFrameCount = mDelayFrameCount & 0xff;
     }
     mHoldFrameCount = mCreationParam & 0xfff;
-    if (mKind != 0) {
+    if (mKind != I_TEST_KUI_KIND_FULL_FRAME_COUNTS) {
         mHoldFrameCount = mHoldFrameCount & 0xff;
     }
     InitCurves();

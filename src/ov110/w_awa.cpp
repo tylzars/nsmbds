@@ -39,6 +39,12 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+// mScaleCycleStep: the four steps of the scale cycle, which stretch and relax the scale along y and then x.
+#define W_AWA_SCALE_CYCLE_STEP_GROW_Y 0
+#define W_AWA_SCALE_CYCLE_STEP_SHRINK_Y 1
+#define W_AWA_SCALE_CYCLE_STEP_GROW_X 2
+#define W_AWA_SCALE_CYCLE_STEP_SHRINK_X 3
+
 typedef Vector (*ComputeVectorFn)(const Vector &, const Vec3 &);
 
 inline ModelObject::~ModelObject() {}
@@ -164,7 +170,7 @@ void WAwa::AdvanceScaleCycle(s32 isTimerRunning) {
         }
         scaleLimit = mScaleLimit;
     }
-    if (mScaleCycleStep == 0) {
+    if (mScaleCycleStep == W_AWA_SCALE_CYCLE_STEP_GROW_Y) {
         mScale.y = mScale.y + mScalePerCall;
         mScale.x = mScale.x - (mScalePerCall >> 1);
         if (mScale.y >= scaleLimit) {
@@ -172,7 +178,7 @@ void WAwa::AdvanceScaleCycle(s32 isTimerRunning) {
         }
         return;
     }
-    if (mScaleCycleStep == 1) {
+    if (mScaleCycleStep == W_AWA_SCALE_CYCLE_STEP_SHRINK_Y) {
         mScale.y = mScale.y - mScalePerCall;
         mScale.x = mScale.x + (mScalePerCall >> 1);
         if (mScale.y <= 0x1000) {
@@ -180,7 +186,7 @@ void WAwa::AdvanceScaleCycle(s32 isTimerRunning) {
         }
         return;
     }
-    if (mScaleCycleStep == 2) {
+    if (mScaleCycleStep == W_AWA_SCALE_CYCLE_STEP_GROW_X) {
         mScale.x = mScale.x + mScalePerCall;
         mScale.y = mScale.y - (mScalePerCall >> 1);
         if (mScale.x >= scaleLimit) {
@@ -209,11 +215,11 @@ BOOL WAwa::AdvanceScaleCycleThenShrink() {
         mPushTimer[0] = 0;
         mPushTimer[1] = 0;
         mScaleCycleStep = ((AdvanceRandomAndSetCaller() & 0x7fff) << 2) >> 15;
-        if (mScaleCycleStep == 1) {
+        if (mScaleCycleStep == W_AWA_SCALE_CYCLE_STEP_SHRINK_Y) {
             mScale.y = 0x1100;
             mScale.x = 0xf80;
         }
-        if (mScaleCycleStep == 3) {
+        if (mScaleCycleStep == W_AWA_SCALE_CYCLE_STEP_SHRINK_X) {
             mScale.y = 0xf80;
             mScale.x = 0x1100;
         }

@@ -44,6 +44,12 @@
 #include "main/view_bounds_checks.h"
 #include "code_0204430c.h"
 
+// mWaveKind and mKindHistory: the index into the wave tables, named by wave amplitude.
+#define PATH_WIGGLER_WAVE_KIND_SMALL 0
+#define PATH_WIGGLER_WAVE_KIND_MEDIUM 1
+#define PATH_WIGGLER_WAVE_KIND_LARGE 2
+#define PATH_WIGGLER_WAVE_KIND_FLAT 3
+
 Process *CreatePathWiggler(void) {
     return new PathWiggler;
 }
@@ -99,7 +105,7 @@ s32 PathWiggler::TryInitOnCreate() {
     mScale.y = 0x1000;
     mScale.z = 0x1000;
     mRotation.mAngleY = gFacingAngleY[0];
-    mWaveKind = 3;
+    mWaveKind = PATH_WIGGLER_WAVE_KIND_FLAT;
     mWaveCount = 0;
     mWaveAnglePerFrame = 0;
     mSecondTimer = 0;
@@ -114,7 +120,7 @@ s32 PathWiggler::TryInitOnCreate() {
     }
     for (i = 0; i < 232; i++) {
         mHeightHistory[i] = 0;
-        mKindHistory[i] = 3;
+        mKindHistory[i] = PATH_WIGGLER_WAVE_KIND_FLAT;
     }
     for (i = 0; i < 29; i++) {
         mSegmentOutOfBounds[i] = 1;
@@ -167,12 +173,12 @@ BOOL PathWiggler::AdvanceNormalState() {
         if (mWaveCount > 2) {
             mWaveCount = 0;
             if (mUnk_43e == 0) {
-                mWaveKind = 1;
+                mWaveKind = PATH_WIGGLER_WAVE_KIND_MEDIUM;
             } else {
-                mWaveKind = 0;
+                mWaveKind = PATH_WIGGLER_WAVE_KIND_SMALL;
             }
         } else {
-            mWaveKind = 0;
+            mWaveKind = PATH_WIGGLER_WAVE_KIND_SMALL;
         }
         mSecondTimer = gWaveTimerStart[mWaveKind];
         mWaveAnglePerFrame = gWaveAnglePerFrame[mWaveKind];
@@ -198,7 +204,7 @@ BOOL PathWiggler::AdvanceNormalState() {
         mKindHistory[mHistoryIndex] = mWaveKind;
     } else {
         mHeightHistory[mHistoryIndex] = 0;
-        mKindHistory[mHistoryIndex] = 3;
+        mKindHistory[mHistoryIndex] = PATH_WIGGLER_WAVE_KIND_FLAT;
     }
     for (i = 0; i < 29; i++) {
         s16 historyIndexForSegment;
@@ -269,7 +275,7 @@ BOOL PathWiggler::AdvanceNormalState() {
                     }
                     BOOL isGroupOne = riderOwner->mGroup == 1 ? TRUE : FALSE;
                     if (isGroupOne) {
-                        if (waveKindAtSegment == 2) {
+                        if (waveKindAtSegment == PATH_WIGGLER_WAVE_KIND_LARGE) {
                             s16 earlierHeight = mHeightHistory[earlierHistoryIndex];
                             s16 currentHeight = mHeightHistory[historyIndexForSegment];
                             if (currentHeight > earlierHeight) {
@@ -283,7 +289,7 @@ BOOL PathWiggler::AdvanceNormalState() {
                             mRiderCarryLines[i].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
                         }
                     } else {
-                        if (waveKindAtSegment == 2) {
+                        if (waveKindAtSegment == PATH_WIGGLER_WAVE_KIND_LARGE) {
                             s16 earlierHeight = mHeightHistory[earlierHistoryIndex];
                             s16 currentHeight = mHeightHistory[historyIndexForSegment];
                             if (currentHeight > earlierHeight) {
@@ -315,7 +321,7 @@ BOOL PathWiggler::AdvanceNormalState() {
                         }
                         BOOL isGroupOne = riderOwner->mGroup == 1 ? TRUE : FALSE;
                         if (isGroupOne) {
-                            if (waveKindAtSegment == 2) {
+                            if (waveKindAtSegment == PATH_WIGGLER_WAVE_KIND_LARGE) {
                                 s16 earlierHeight = mHeightHistory[earlierHistoryIndex];
                                 s16 currentHeight = mHeightHistory[historyIndexForSegment];
                                 if (currentHeight > earlierHeight) {
@@ -329,7 +335,7 @@ BOOL PathWiggler::AdvanceNormalState() {
                                 mRiderCarryLines[29].mLineFlags |= POINT_LINE_FLAG_Y_NOT_CARRIED;
                             }
                         } else {
-                            if (waveKindAtSegment == 2) {
+                            if (waveKindAtSegment == PATH_WIGGLER_WAVE_KIND_LARGE) {
                                 s16 earlierHeight = mHeightHistory[earlierHistoryIndex];
                                 s16 currentHeight = mHeightHistory[historyIndexForSegment];
                                 if (currentHeight > earlierHeight) {

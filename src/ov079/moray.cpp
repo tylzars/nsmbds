@@ -39,6 +39,9 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+// mKind: the big moray is the one created as PROCESS_KIND_MORAY_BIG.
+#define MORAY_KIND_BIG 2
+
 Process *CreateMoray() {
     return new Moray;
 }
@@ -697,11 +700,11 @@ s32 Moray::TryInitOnCreate() {
     u32 boundToRect = (params >> 16) & 0xf;
     mBoundToRect = boundToRect;
     if (mKindNumber == PROCESS_KIND_MORAY_BIG) {
-        mKind = 2;
+        mKind = MORAY_KIND_BIG;
     } else {
         mKind = params & 0xf;
     }
-    if (mKind == 0 || mKind == 2) {
+    if (mKind == 0 || mKind == MORAY_KIND_BIG) {
         if (mBoundToRect == 0) {
             if (mFacing == FACING_RIGHT) {
                 return FALSE;
@@ -714,7 +717,7 @@ s32 Moray::TryInitOnCreate() {
     if (mFacing != FACING_RIGHT) {
         mPos.z = 0x40000;
     }
-    if (mKind == 2) {
+    if (mKind == MORAY_KIND_BIG) {
         InitBigMorayLayout(params, boundToRect);
     } else {
         if (mKind == 0) {
@@ -732,9 +735,9 @@ s32 Moray::TryInitOnCreate() {
         mViewBoundsSize.mY = 0;
     }
     InitColliderOffsetsAndStartValues();
-    if (mKind == 0 || mKind == 2) {
+    if (mKind == 0 || mKind == MORAY_KIND_BIG) {
         mRotation.mAngleY = gMorayRotationByFacing[mFacing];
-        if (mKind == 2) {
+        if (mKind == MORAY_KIND_BIG) {
             if (mBoundToRect != 0) {
                 SetCurrentFunc(&Moray::AdvanceUntilPlayerInRect);
             } else {
@@ -906,7 +909,7 @@ s32 Moray::TryInitOnCreate() {
 
 BOOL Moray::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
-    if (mKind == 2) {
+    if (mKind == MORAY_KIND_BIG) {
         if (mBoundToRect == 0) {
             RequestEndIfOutOfBounds(0);
         } else {
@@ -939,7 +942,7 @@ BOOL Moray::AdvanceNormalState() {
 }
 
 void Moray::NotifyBeforeDraw() {
-    if (mKind != 2) {
+    if (mKind != MORAY_KIND_BIG) {
         return;
     }
     if ((mOutsideEndBounds & 1) != 0) {
@@ -950,7 +953,7 @@ void Moray::NotifyBeforeDraw() {
 }
 
 void Moray::RefreshNodePositionsAfterDraw() {
-    if (mKind == 2) {
+    if (mKind == MORAY_KIND_BIG) {
         mModel.TryGetNodePosition(2, &mSecondChainPos);
         mModel.TryGetNodePosition(3, &mThirdChainPos);
         mModel.TryGetNodePosition(4, &mFourthChainPos);
@@ -971,7 +974,7 @@ void Moray::RefreshNodePositionsAfterDraw() {
 void Moray::NotifyEndRequested() {}
 
 s32 Moray::Release() {
-    if (mKind == 2) {
+    if (mKind == MORAY_KIND_BIG) {
         mFirstPartCollider.RemoveFromColliderList();
         mSecondPartCollider.RemoveFromColliderList();
         mThirdPartCollider.RemoveFromColliderList();
@@ -988,7 +991,7 @@ s32 Moray::Release() {
 }
 
 BOOL Moray::IsOutsideView() {
-    if (mKind == 2) {
+    if (mKind == MORAY_KIND_BIG) {
         mOutsideEndBounds = 0;
         BoundsRect boundsRect;
         boundsRect.mOffsetX = mBoundsOffset.mX << 12;

@@ -13,6 +13,22 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+// mEntryKind: the direction Wakaba moves in while it enters.
+#define WAKABA_ENTRY_KIND_UP 0
+#define WAKABA_ENTRY_KIND_DOWN 1
+#define WAKABA_ENTRY_KIND_RIGHT 2
+
+// mLookStep: the look-around steps after the entry and after the landing.
+#define WAKABA_LOOK_STEP_LOOK_FIRST_SIDE 0
+#define WAKABA_LOOK_STEP_LOOK_SECOND_SIDE 2
+#define WAKABA_LOOK_STEP_TURN_TO_FINAL_FACING 4
+#define WAKABA_LOOK_STEP_HOLD 5
+
+// mStep during AdvanceLanding.
+#define WAKABA_LANDING_STEP_FALL_AND_BOUNCE 0
+#define WAKABA_LANDING_STEP_TAIL_CATCH_UP 1
+#define WAKABA_LANDING_STEP_HOLD_CRAWL_OR_LOOK 2
+
 inline ModelObject::~ModelObject() {}
 
 s16 gLookAngleZByFacing[2] = {0x1000, -0x1000};
@@ -194,7 +210,7 @@ BOOL Wakaba::AdvanceEntryMove() {
         AdvancePositionByAngle();
         u8 reachedTarget = 0;
         if (mEntryKind < 2) {
-            if (mEntryKind == 0) {
+            if (mEntryKind == WAKABA_ENTRY_KIND_UP) {
                 if (mEntryTarget <= mPos.y) {
                     mPos.y = mEntryTarget;
                     reachedTarget++;
@@ -203,7 +219,7 @@ BOOL Wakaba::AdvanceEntryMove() {
                 mPos.y = mEntryTarget;
                 reachedTarget++;
             }
-        } else if (mEntryKind == 2) {
+        } else if (mEntryKind == WAKABA_ENTRY_KIND_RIGHT) {
             if (mEntryTarget <= mPos.x) {
                 mPos.x = mEntryTarget;
                 reachedTarget++;
@@ -237,51 +253,51 @@ BOOL Wakaba::AdvanceLookAroundAfterEntry() {
     } else {
         if (mEntryKind < 2) {
             s32 facingAngle = gFacingAngleY[mFacing];
-            if (mEntryKind == 1) {
+            if (mEntryKind == WAKABA_ENTRY_KIND_DOWN) {
                 facingAngle = (s16) (0x8000 - facingAngle);
             }
-            if (mLookStep == 0) {
+            if (mLookStep == WAKABA_LOOK_STEP_LOOK_FIRST_SIDE) {
                 if (mTimer == 0) {
                     if (ApproachTargetAngleByDivisor(&mRotation.mAngleY, facingAngle, 3, 0x7000, 0x200) == 0) {
                         mTimer = 8;
-                        mLookStep = 2;
+                        mLookStep = WAKABA_LOOK_STEP_LOOK_SECOND_SIDE;
                         mFacing = mFacing ^ 1;
                     }
                 } else {
                     mTimer = mTimer - 1;
                 }
-            } else if (mLookStep == 2) {
+            } else if (mLookStep == WAKABA_LOOK_STEP_LOOK_SECOND_SIDE) {
                 if (mTimer == 0) {
                     if (ApproachTargetAngleByDivisor(&mRotation.mAngleY, facingAngle, 3, 0x7000, 0x200) == 0) {
                         mStateCounter = mStateCounter + 1;
                         if (mStateCounter >= 2) {
                             if (mFacing == GetNearestHorizontalSignBit(this, &mPos)) {
                                 mTimer = 8;
-                                mLookStep = 5;
+                                mLookStep = WAKABA_LOOK_STEP_HOLD;
                             } else {
                                 mFacing = GetNearestHorizontalSignBit(this, &mPos);
                                 mTimer = 8;
-                                mLookStep = 4;
+                                mLookStep = WAKABA_LOOK_STEP_TURN_TO_FINAL_FACING;
                             }
                         } else {
                             mTimer = 8;
-                            mLookStep = 0;
+                            mLookStep = WAKABA_LOOK_STEP_LOOK_FIRST_SIDE;
                             mFacing = mFacing ^ 1;
                         }
                     }
                 } else {
                     mTimer = mTimer - 1;
                 }
-            } else if (mLookStep == 4) {
+            } else if (mLookStep == WAKABA_LOOK_STEP_TURN_TO_FINAL_FACING) {
                 if (mTimer == 0) {
                     if (ApproachTargetAngleByDivisor(&mRotation.mAngleY, facingAngle, 3, 0x7000, 0x200) == 0) {
                         mTimer = 8;
-                        mLookStep = 5;
+                        mLookStep = WAKABA_LOOK_STEP_HOLD;
                     }
                 } else {
                     mTimer = mTimer - 1;
                 }
-            } else if (mLookStep == 5) {
+            } else if (mLookStep == WAKABA_LOOK_STEP_HOLD) {
                 if (mTimer == 0) {
                     if (mMainTileContact.RefreshTopContactWithLine() == 0) {
                         SetCurrentFunc(&gFallFuncEntry);
@@ -293,18 +309,18 @@ BOOL Wakaba::AdvanceLookAroundAfterEntry() {
                 }
             }
         } else {
-            if (mLookStep == 0) {
+            if (mLookStep == WAKABA_LOOK_STEP_LOOK_FIRST_SIDE) {
                 if (mTimer == 0) {
                     if (ApproachTargetAngleByDivisor(&mRotation.mAngleZ, gLookAngleZByFacing[mFacing], 4, 0x4000,
                                                      0x200) == 0) {
                         mTimer = 8;
-                        mLookStep = 2;
+                        mLookStep = WAKABA_LOOK_STEP_LOOK_SECOND_SIDE;
                         mFacing = mFacing ^ 1;
                     }
                 } else {
                     mTimer = mTimer - 1;
                 }
-            } else if (mLookStep == 2) {
+            } else if (mLookStep == WAKABA_LOOK_STEP_LOOK_SECOND_SIDE) {
                 if (mTimer == 0) {
                     if (ApproachTargetAngleByDivisor(&mRotation.mAngleZ, gLookAngleZByFacing[mFacing], 4, 0x4000,
                                                      0x200) == 0) {
@@ -312,26 +328,26 @@ BOOL Wakaba::AdvanceLookAroundAfterEntry() {
                         if (mStateCounter >= 2) {
                             mFacing = mEntryKind & 1;
                             mTimer = 8;
-                            mLookStep = 4;
+                            mLookStep = WAKABA_LOOK_STEP_TURN_TO_FINAL_FACING;
                         } else {
                             mTimer = 8;
-                            mLookStep = 0;
+                            mLookStep = WAKABA_LOOK_STEP_LOOK_FIRST_SIDE;
                             mFacing = mFacing ^ 1;
                         }
                     }
                 } else {
                     mTimer = mTimer - 1;
                 }
-            } else if (mLookStep == 4) {
+            } else if (mLookStep == WAKABA_LOOK_STEP_TURN_TO_FINAL_FACING) {
                 if (mTimer == 0) {
                     if (ApproachTargetAngleByDivisor(&mRotation.mAngleZ, 0, 4, 0x4000, 0x200) == 0) {
                         mTimer = 8;
-                        mLookStep = 5;
+                        mLookStep = WAKABA_LOOK_STEP_HOLD;
                     }
                 } else {
                     mTimer = mTimer - 1;
                 }
-            } else if (mLookStep == 5) {
+            } else if (mLookStep == WAKABA_LOOK_STEP_HOLD) {
                 if (mTimer == 0) {
                     mPos.x = mPos.x + gAfterLookShiftX[mEntryKind];
                     mTailPos.x = mPos.x;
@@ -388,7 +404,7 @@ BOOL Wakaba::AdvanceFall() {
             mTimer = mTimer - 1;
         }
         s32 isUpright = 1;
-        if (mEntryKind == 1) {
+        if (mEntryKind == WAKABA_ENTRY_KIND_DOWN) {
             isUpright = 0;
             ApproachTargetAngle(&mRotation.mAngleY, gFacingAngleY[mFacing], 0x400);
             if (ApproachTargetAngle(&mRotation.mAngleX, isUpright, 0x800) != 0) {
@@ -407,18 +423,18 @@ BOOL Wakaba::AdvanceLanding() {
         mVerticalAcceleration = -0x200;
         mTargetVelocity.y = -0x2000;
         mVelocity.y = 0x1000;
-        mStep = 0;
+        mStep = WAKABA_LANDING_STEP_FALL_AND_BOUNCE;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
-        if (mStep < 2) {
-            if (mStep == 0) {
+        if (mStep < WAKABA_LANDING_STEP_HOLD_CRAWL_OR_LOOK) {
+            if (mStep == WAKABA_LANDING_STEP_FALL_AND_BOUNCE) {
                 AdvanceVelocityY();
                 AdvancePositionByAngle();
                 if (mMainTileContact.RefreshTopContactWithLine() != 0) {
                     mVelocity.y = mVelocity.y >> 1;
                     if (mVelocity.y < 0x400) {
                         mVelocity.y = 0;
-                        mStep = 1;
+                        mStep = WAKABA_LANDING_STEP_TAIL_CATCH_UP;
                     }
                 }
             }
@@ -427,9 +443,9 @@ BOOL Wakaba::AdvanceLanding() {
             if (mHistoryReadIndex >= 64) {
                 mHistoryReadIndex = 0;
             }
-            if (mStep != 0) {
+            if (mStep != WAKABA_LANDING_STEP_FALL_AND_BOUNCE) {
                 if (mTailPos.y >= mPos.y) {
-                    mStep = 2;
+                    mStep = WAKABA_LANDING_STEP_HOLD_CRAWL_OR_LOOK;
                     mTimer = 4;
                 }
             }
@@ -449,21 +465,21 @@ BOOL Wakaba::AdvanceLanding() {
 BOOL Wakaba::AdvanceLookAroundAfterLanding() {
     if (mCurrentFuncStep == 0) {
         mTimer = 1;
-        mLookStep = 0;
+        mLookStep = WAKABA_LOOK_STEP_LOOK_FIRST_SIDE;
         mStateCounter = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         if (mEntryKind < 2) {
-            if (mLookStep == 0) {
+            if (mLookStep == WAKABA_LOOK_STEP_LOOK_FIRST_SIDE) {
                 if (mTimer == 0) {
                     if (ApproachTargetAngle(&mRotation.mAngleY, gFacingAngleY[mFacing ^ 1], 0x200) != 0) {
                         mTimer = 8;
-                        mLookStep = 2;
+                        mLookStep = WAKABA_LOOK_STEP_LOOK_SECOND_SIDE;
                     }
                 } else {
                     mTimer = mTimer - 1;
                 }
-            } else if (mLookStep == 2) {
+            } else if (mLookStep == WAKABA_LOOK_STEP_LOOK_SECOND_SIDE) {
                 if (mTimer == 0) {
                     if (ApproachTargetAngle(&mRotation.mAngleY, gFacingAngleY[mFacing], 0x200) != 0) {
                         mStateCounter = mStateCounter + 1;
@@ -471,54 +487,54 @@ BOOL Wakaba::AdvanceLookAroundAfterLanding() {
                             mFacing = GetNearestHorizontalSignBit(this, &mPos);
                             if (IsFacingEqualEntryKind(mFacing, mEntryKind)) {
                                 mTimer = 8;
-                                mLookStep = 5;
+                                mLookStep = WAKABA_LOOK_STEP_HOLD;
                             } else {
                                 mTimer = 8;
-                                mLookStep = 4;
+                                mLookStep = WAKABA_LOOK_STEP_TURN_TO_FINAL_FACING;
                             }
                         } else {
                             mTimer = 8;
-                            mLookStep = 0;
+                            mLookStep = WAKABA_LOOK_STEP_LOOK_FIRST_SIDE;
                         }
                     }
                 } else {
                     mTimer = mTimer - 1;
                 }
-            } else if (mLookStep == 4) {
+            } else if (mLookStep == WAKABA_LOOK_STEP_TURN_TO_FINAL_FACING) {
                 if (mTimer == 0) {
                     if (ApproachTargetAngle(&mRotation.mAngleY, gFacingAngleY[mFacing], 0x200) != 0) {
                         mTimer = 8;
-                        mLookStep = 5;
+                        mLookStep = WAKABA_LOOK_STEP_HOLD;
                     }
                 } else {
                     mTimer = mTimer - 1;
                 }
-            } else if (mLookStep == 5) {
+            } else if (mLookStep == WAKABA_LOOK_STEP_HOLD) {
                 mTimer = mTimer - 1;
                 if (mTimer == 0) {
                     SetCurrentFunc(&gCrawlFuncEntry);
                 }
             }
         } else {
-            if (mLookStep == 0) {
+            if (mLookStep == WAKABA_LOOK_STEP_LOOK_FIRST_SIDE) {
                 if (mTimer == 0) {
                     s16 firstLookAngle;
-                    if (mEntryKind == 2) {
+                    if (mEntryKind == WAKABA_ENTRY_KIND_RIGHT) {
                         firstLookAngle = 0x5000;
                     } else {
                         firstLookAngle = -0x5000;
                     }
                     if (ApproachTargetAngle(&mRotation.mAngleY, firstLookAngle, 0x200) != 0) {
                         mTimer = 8;
-                        mLookStep = 2;
+                        mLookStep = WAKABA_LOOK_STEP_LOOK_SECOND_SIDE;
                     }
                 } else {
                     mTimer = mTimer - 1;
                 }
-            } else if (mLookStep == 2) {
+            } else if (mLookStep == WAKABA_LOOK_STEP_LOOK_SECOND_SIDE) {
                 if (mTimer == 0) {
                     s16 secondLookAngle;
-                    if (mEntryKind == 2) {
+                    if (mEntryKind == WAKABA_ENTRY_KIND_RIGHT) {
                         secondLookAngle = 0xc00;
                     } else {
                         secondLookAngle = -0xc00;
@@ -529,29 +545,29 @@ BOOL Wakaba::AdvanceLookAroundAfterLanding() {
                             mFacing = GetNearestHorizontalSignBit(this, &mPos);
                             if (IsFacingEqualEntryKind(mFacing, mEntryKind)) {
                                 mTimer = 8;
-                                mLookStep = 5;
+                                mLookStep = WAKABA_LOOK_STEP_HOLD;
                             } else {
                                 mTimer = 8;
-                                mLookStep = 4;
+                                mLookStep = WAKABA_LOOK_STEP_TURN_TO_FINAL_FACING;
                             }
                         } else {
                             mTimer = 8;
-                            mLookStep = 0;
+                            mLookStep = WAKABA_LOOK_STEP_LOOK_FIRST_SIDE;
                         }
                     }
                 } else {
                     mTimer = mTimer - 1;
                 }
-            } else if (mLookStep == 4) {
+            } else if (mLookStep == WAKABA_LOOK_STEP_TURN_TO_FINAL_FACING) {
                 if (mTimer == 0) {
                     if (ApproachTargetAngle(&mRotation.mAngleY, gFacingAngleY[mFacing], 0x200) != 0) {
                         mTimer = 8;
-                        mLookStep = 5;
+                        mLookStep = WAKABA_LOOK_STEP_HOLD;
                     }
                 } else {
                     mTimer = mTimer - 1;
                 }
-            } else if (mLookStep == 5) {
+            } else if (mLookStep == WAKABA_LOOK_STEP_HOLD) {
                 mTimer = mTimer - 1;
                 if (mTimer == 0) {
                     SetCurrentFunc(&gCrawlFuncEntry);
@@ -985,7 +1001,7 @@ s32 Wakaba::TryInitOnCreate() {
     mTailPos.z = mPos.z;
     mRotation.mAngleX = gEntryAngleX[mEntryKind];
     mRotation.mAngleY = gEntryAngleY[mEntryKind];
-    mLookStep = 0;
+    mLookStep = WAKABA_LOOK_STEP_LOOK_FIRST_SIDE;
     mStateCounter = 0;
     mSegmentDepthFollowsPos = 0;
     mUnk_17c4 = 0;

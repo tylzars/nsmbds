@@ -42,6 +42,11 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+// mHopStep: the phases of one hop.
+#define GAMAGUCHI_HOP_STEP_IN_AIR 0
+#define GAMAGUCHI_HOP_STEP_ANIMATION_END 1
+#define GAMAGUCHI_HOP_STEP_WAIT_FOR_JUMP_FRAME 2
+
 Process *CreateGamaguchi() {
     return new Gamaguchi();
 }
@@ -183,7 +188,7 @@ void Gamaguchi::ReactToProjectile() {
             SetCurrentFunc(&gGamaguchiHopWithSoundFuncEntry);
         }
         if (IsGamaguchiFuncEntryEqual(mCurrentFuncEntry, &gGamaguchiHopWithSoundFuncEntry)) {
-            if (mHopStep == 2) {
+            if (mHopStep == GAMAGUCHI_HOP_STEP_WAIT_FOR_JUMP_FRAME) {
                 mIsHopInPlace = 0;
             }
             mFaceNearestTimer = 0x5a;
@@ -264,7 +269,7 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
         mVelocity.y = 0x4000;
         mVelocity.z = 0;
         StartSoundId(SE_EMY_GAMA_JUMP, &mPos);
-        mHopStep = 0;
+        mHopStep = GAMAGUCHI_HOP_STEP_IN_AIR;
         mIsHopInPlace = 0;
         Vector firstStepEmitterPos(mPos.x + gGamaguchiEmitterOffsetXByFacing[mFacing], mPos.y, mPos.z);
         CreateEmitterAt(0x6e, &firstStepEmitterPos);
@@ -277,13 +282,13 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
         AdvancePositionByAngle();
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {
             mVelocity.y = 0;
-            if (mHopStep == 0) {
-                mHopStep = 1;
+            if (mHopStep == GAMAGUCHI_HOP_STEP_IN_AIR) {
+                mHopStep = GAMAGUCHI_HOP_STEP_ANIMATION_END;
                 mVelocity.x = 0;
             }
-            if (mHopStep == 1 && mModel.mFrameIndexCounter.IsAtEnd() == 1) {
+            if (mHopStep == GAMAGUCHI_HOP_STEP_ANIMATION_END && mModel.mFrameIndexCounter.IsAtEnd() == 1) {
                 mModel.mFrameIndexCounter.mFramePosition = 0;
-                mHopStep = 2;
+                mHopStep = GAMAGUCHI_HOP_STEP_WAIT_FOR_JUMP_FRAME;
                 if (mFaceNearestTimer != 0) {
                     mFacing = GetNearestHorizontalSignBit(this, &mPos);
                     mModel.mFrameIndexCounter.mSpeedPerCall = 0x1000;
@@ -300,7 +305,8 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
                     mIsHopInPlace = 0;
                 }
             }
-            if (mHopStep == 2 && ((mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000) == 0x8000) {
+            if (mHopStep == GAMAGUCHI_HOP_STEP_WAIT_FOR_JUMP_FRAME &&
+                ((mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000) == 0x8000) {
                 if (mIsHopInPlace != 0) {
                     mVelocity.x = 0;
                     mVelocity.y = 0x3000;
@@ -313,7 +319,7 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
                     mVelocity.z = 0;
                     hopStarted = 1;
                 }
-                mHopStep = 0;
+                mHopStep = GAMAGUCHI_HOP_STEP_IN_AIR;
             }
         }
         if (mMainTileContact.RefreshContactFlags(0) != 0) {
@@ -329,7 +335,8 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
             CreateEmitterAt(0x6e, &hopEmitterPos);
         }
         AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing);
-        if (((mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000) != 0x8000 || mHopStep != 0) {
+        if (((mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000) != 0x8000 ||
+            mHopStep != GAMAGUCHI_HOP_STEP_IN_AIR) {
             if (!IsGamaguchiFuncEntryEqual(mCurrentFuncEntry, &gGamaguchiAnimationUntilWithinFuncEntry)) {
                 mModel.mFrameIndexCounter.AdvanceFrame();
             }

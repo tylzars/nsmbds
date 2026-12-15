@@ -11,6 +11,15 @@ typedef BOOL (Lift::*LiftFn)(s32);
 
 #define LIFT_KIND_BALANCE 2
 
+// mScaleState: hidden has an mScaleFactor of zero, wave and shrink are the scale animations, full is a scale of one.
+#define LIFT_SCALE_STATE_HIDDEN 0
+
+#define LIFT_SCALE_STATE_WAVE 1
+
+#define LIFT_SCALE_STATE_FULL 2
+
+#define LIFT_SCALE_STATE_SHRINK 3
+
 class Lift : public LiftLineSet {
 public:
     virtual ~Lift() {}

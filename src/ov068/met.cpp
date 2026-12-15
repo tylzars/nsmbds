@@ -39,6 +39,11 @@
 #include "angle.h"
 #include "main/sound_ids.h"
 
+// mModelKind: which model is drawn; the creation parameter sets the ceiling bit (1) and the shell bit (2).
+#define MET_MODEL_KIND_BODY 0
+#define MET_MODEL_KIND_CEILING_BODY 1
+#define MET_MODEL_KIND_SHELL 2
+
 const TileBoundsRecord gMetUndersideBounds = {0x0, 0x0, 0xc000};
 const TileBoundsRecord gMetTopBounds = {0x0, 0x0, 0x0};
 const TileBoundsRecord gMetSideBounds = {0x0, 0x6000, 0x6000};
@@ -86,7 +91,7 @@ void Met::AdvanceUpsideDownPitchAndFunc(s32 funcArgument) {
 BOOL Met::AdvanceMoveOnGround(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
-        mModelKind = 0;
+        mModelKind = MET_MODEL_KIND_BODY;
         mMetBodyNsbmdAndMetNsbca.StartAnimation(0, 0, 0x1c00, 0);
         mVelocity.x = gMetMoveVelocityXByFacing[mFacing];
         mRotation.mAngleY = gFacingAngleY[mFacing];
@@ -123,7 +128,7 @@ void Met::StartSlideFromStriker(ReactiveObject *striker) {
     mPos.y = mPos.y - 0x1000;
     mIsUpsideDown = 1;
     mOwnerSlot = striker->mOwnerSlot;
-    mModelKind = 2;
+    mModelKind = MET_MODEL_KIND_SHELL;
     mFacing = ((striker->mPos.x - mPos.x) & 0x80000000) >> 31;
     StartSlide();
     mSlotContactBlockRemaining[mOwnerSlot] = 0;
@@ -148,7 +153,7 @@ BOOL Met::AdvanceSlideState() {
 BOOL Met::AdvanceMoveAlongCeiling(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
-        mModelKind = 1;
+        mModelKind = MET_MODEL_KIND_CEILING_BODY;
         mMetBodyNsbmdAndMetNsbca.StartAnimation(0, 0, 0x1c00, 0);
         mVelocity.x = gMetMoveVelocityXByFacing[mFacing];
         mRotation.mAngleY = gMetCeilingYawByFacing[mFacing];
@@ -237,7 +242,7 @@ void Met::StartBeingCarried() {
     if (mUnk_57e > 0x60) {
         mRecoveryHoldRemaining = mUnk_57e;
     }
-    mModelKind = 2;
+    mModelKind = MET_MODEL_KIND_SHELL;
 }
 
 void Met::StopBeingCarried() {
@@ -314,7 +319,7 @@ const u16 gMetRecoveryPitchOffsets[2] = {0xa00, 0xf600};
 BOOL Met::AdvanceUpsideDownUntilRecovered(s32 funcArgument) {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
-        mModelKind = 2;
+        mModelKind = MET_MODEL_KIND_SHELL;
         mFlags = mFlags & 0xfffe;
         mUnk_57e = 0x1ff;
         mVerticalAcceleration = -0x300;
@@ -365,7 +370,7 @@ BOOL Met::AdvanceFlipFacingAndRotateYaw(s32 funcArgument) {
         RefreshSurfaceVelocity();
         mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
         RefreshSideContactsByMove();
-        if (mModelKind == 0) {
+        if (mModelKind == MET_MODEL_KIND_BODY) {
             if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                 mVelocity.y = 0;
             }
@@ -416,7 +421,7 @@ s32 Met::TryInitOnCreate() {
     mCenterOffset.z = 0;
     mStompSoundId = 0x6f;
     mModelKind = mCreationParam & 3;
-    if ((mModelKind & 1) != 0) {
+    if ((mModelKind & MET_MODEL_KIND_CEILING_BODY) != 0) {
         mIsUpsideDown = 1;
         mRotation.mAngleX = -ANGLE_HALF_TURN;
         mRotation.mAngleY = gMetCeilingYawByFacing[mFacing];
@@ -431,11 +436,11 @@ s32 Met::TryInitOnCreate() {
     mColliderParams = gMetColliderParams;
     mCollider.SetupCollider(this, &mColliderParams, 0);
     mCollider.AddToColliderList();
-    if ((mModelKind & 2) != 0) {
-        mModelKind = 2;
+    if ((mModelKind & MET_MODEL_KIND_SHELL) != 0) {
+        mModelKind = MET_MODEL_KIND_SHELL;
         mVelocity.y = 0;
         SetCurrentFunc(&Met::AdvanceUpsideDownUntilRecovered, 0);
-    } else if (mModelKind == 0) {
+    } else if (mModelKind == MET_MODEL_KIND_BODY) {
         SetCurrentFunc(&Met::AdvanceMoveOnGround, 0);
     } else {
         mPos.y = mPos.y + 0x4000;
@@ -521,10 +526,10 @@ miss: {
 BOOL Met::TryResolveContactAndSetFacing(ReactiveObject *otherObject) {
     if (otherObject->TryTakeDamage(this, 0, 0x4000, 0) != 0) {
         u8 isRightOfOther = IsRightOfOther(otherObject);
-        u32 ceilingBit = mModelKind & 1;
+        u32 ceilingBit = mModelKind & MET_MODEL_KIND_CEILING_BODY;
         if ((ceilingBit == 0 && mFacing != isRightOfOther) || (ceilingBit != 0 && mFacing == isRightOfOther)) {
             mFacing ^= 1;
-            if ((mModelKind & 1) != 0) {
+            if ((mModelKind & MET_MODEL_KIND_CEILING_BODY) != 0) {
                 mRotation.mAngleY = gMetCeilingYawByFacing[mFacing];
             } else {
                 mRotation.mAngleY = gFacingAngleY[mFacing];
@@ -565,7 +570,7 @@ s32 Met::DrawObject() {
     ConcatTranslationMatrix(&gScratchMatrix, 0, -0x6000, 0);
     ConcatRotationMatrixZ(&gScratchMatrix, drawRotation.mAngleZ);
     RefreshDrawScale();
-    if (mModelKind == 2) {
+    if (mModelKind == MET_MODEL_KIND_SHELL) {
         mMetShellNsbmd.mDrawMatrix = gScratchMatrix;
         mMetShellNsbmd.DrawWithScale(&mDrawScale);
     } else {
@@ -617,7 +622,7 @@ void Met::AdvanceVisualsAfterMove() {
 
 void Met::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d) {
     ReactiveObject::StartDefeatedFlight(horizontalVelocity, verticalVelocity, verticalAcceleration, d);
-    mModelKind = 2;
+    mModelKind = MET_MODEL_KIND_SHELL;
 }
 
 void Met::ReactToGroundPoundDive() {

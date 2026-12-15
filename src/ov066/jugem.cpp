@@ -43,6 +43,18 @@
 #include "angle.h"
 #include "main/sound_ids.h"
 
+// mDefeatFlags: bit 1 makes mPos follow mBodyPos, bit 2 is set while the body falls.
+#define JUGEM_DEFEAT_FLAG_POS_FOLLOWS_BODY 1
+#define JUGEM_DEFEAT_FLAG_BODY_FALLING 2
+
+// mHiddenPartFlags: parts that are no longer drawn.
+#define JUGEM_HIDDEN_PART_FLAG_CLOUD 1
+#define JUGEM_HIDDEN_PART_FLAG_BODY 2
+
+// mOutsideViewFlags: parts that are outside the view.
+#define JUGEM_OUTSIDE_VIEW_FLAG_CLOUD 1
+#define JUGEM_OUTSIDE_VIEW_FLAG_BODY 2
+
 ProcessKindRecord gJugemRecord = {{CreateJugem, 0x27, 0x35}, LoadJugemAndTogezoFiles};
 const ColliderParams gJugemColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
                                              0, 0x93,   0xffde, 0,      ResolveEnemyOrPlayerContact};
@@ -115,7 +127,7 @@ void Jugem::AdvanceCurrentFunc(s32 funcArgument) {
 
 BOOL Jugem::AdvanceFlyOff(s32 funcArgument) {
     s32 offsetToPlayer[2];
-    if (mDefeatFlags & 2) {
+    if (mDefeatFlags & JUGEM_DEFEAT_FLAG_BODY_FALLING) {
         return TRUE;
     }
     s8 step = mCurrentFuncStep;
@@ -250,7 +262,7 @@ void Jugem::RefreshTargetVelocity(s32 slot) {
 
 BOOL Jugem::AdvanceFollowPlayer(s32 funcArgument) {
     s32 offsetToPlayer[2];
-    if (mDefeatFlags & 2) {
+    if (mDefeatFlags & JUGEM_DEFEAT_FLAG_BODY_FALLING) {
         return TRUE;
     }
     SlotPlayer *player = FindFollowedPlayer(mFollowMode, &offsetToPlayer[0], &offsetToPlayer[1]);
@@ -335,7 +347,7 @@ void Jugem::SetThrownVelocity(ReactiveObject *togezo) {
 
 BOOL Jugem::AdvanceCreateAndThrow(s32 funcArgument) {
     s32 offsetToPlayer[2];
-    if (mDefeatFlags & 2) {
+    if (mDefeatFlags & JUGEM_DEFEAT_FLAG_BODY_FALLING) {
         return TRUE;
     }
     s8 step = mCurrentFuncStep;
@@ -387,7 +399,7 @@ BOOL Jugem::AdvanceCreateAndThrow(s32 funcArgument) {
 
 void Jugem::StartBodyFall() {
     mJugemCloudAndBodyNsbmdAndNsbca[1].StartAnimation(2, 0x40000000, 0x800, 0);
-    mDefeatFlags = mDefeatFlags | 2;
+    mDefeatFlags = mDefeatFlags | JUGEM_DEFEAT_FLAG_BODY_FALLING;
     mBodyPos.x = mPos.x;
     mBodyPos.y = mPos.y;
     mBodyPos.z = mPos.z;
@@ -688,14 +700,14 @@ s32 Jugem::TryInitOnCreate() {
 
 BOOL Jugem::AdvanceNormalState() {
     AdvanceCurrentFunc(0);
-    if (mDefeatFlags & 2) {
+    if (mDefeatFlags & JUGEM_DEFEAT_FLAG_BODY_FALLING) {
         mBodyVelocityY = mBodyVelocityY - 0x300;
         if (mBodyVelocityY < -0x4000) {
             mBodyVelocityY = -0x4000;
         }
         mBodyPos.y = mBodyPos.y + mBodyVelocityY;
         mJugemCloudAndBodyNsbmdAndNsbca[1].mFrameIndexCounter.AdvanceFrame();
-        if (mDefeatFlags & 1) {
+        if (mDefeatFlags & JUGEM_DEFEAT_FLAG_POS_FOLLOWS_BODY) {
             mPos.x = mBodyPos.x;
             mPos.y = mBodyPos.y;
             mPos.z = mBodyPos.z;
@@ -759,7 +771,7 @@ void Jugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherOb
         if (contactKind != 1) {
             return;
         }
-        if (mDefeatFlags & 2) {
+        if (mDefeatFlags & JUGEM_DEFEAT_FLAG_BODY_FALLING) {
             return;
         }
         mOwnerSlot = player->mOwnerSlot;
@@ -774,7 +786,7 @@ void Jugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherOb
         if (contactKind != 1) {
             return;
         }
-        if (mDefeatFlags & 2) {
+        if (mDefeatFlags & JUGEM_DEFEAT_FLAG_BODY_FALLING) {
             return;
         }
         mOwnerSlot = player->mOwnerSlot;
@@ -791,7 +803,7 @@ s32 Jugem::DrawObject() {
     Vector drawPos;
     Rotation drawAngles;
     RefreshDrawScale();
-    if ((mHiddenPartFlags & 1) == 0) {
+    if ((mHiddenPartFlags & JUGEM_HIDDEN_PART_FLAG_CLOUD) == 0) {
         drawPos.x = mPos.x;
         drawPos.y = mPos.y;
         drawPos.z = mPos.z;
@@ -803,7 +815,7 @@ s32 Jugem::DrawObject() {
         ConcatRotationMatrixY(&gScratchMatrix, drawAngles.mAngleY);
         ConcatRotationMatrixX(&gScratchMatrix, drawAngles.mAngleX);
         mJugemCloudAndBodyNsbmdAndNsbca[0].mDrawMatrix = gScratchMatrix;
-        if (mOutsideViewFlags & 1) {
+        if (mOutsideViewFlags & JUGEM_OUTSIDE_VIEW_FLAG_CLOUD) {
             mJugemCloudAndBodyNsbmdAndNsbca[0].mRenderObject.mFlag =
                 mJugemCloudAndBodyNsbmdAndNsbca[0].mRenderObject.mFlag | 4;
         } else {
@@ -812,8 +824,8 @@ s32 Jugem::DrawObject() {
         }
         mJugemCloudAndBodyNsbmdAndNsbca[0].DrawWithScale(&mDrawScale);
     }
-    if ((mHiddenPartFlags & 2) == 0) {
-        if (mDefeatFlags & 2) {
+    if ((mHiddenPartFlags & JUGEM_HIDDEN_PART_FLAG_BODY) == 0) {
+        if (mDefeatFlags & JUGEM_DEFEAT_FLAG_BODY_FALLING) {
             drawPos.x = mBodyPos.x;
             drawPos.y = mBodyPos.y;
             drawPos.z = mBodyPos.z;
@@ -830,7 +842,7 @@ s32 Jugem::DrawObject() {
         ConcatRotationMatrixY(&gScratchMatrix, drawAngles.mAngleY);
         ConcatRotationMatrixX(&gScratchMatrix, drawAngles.mAngleX);
         mJugemCloudAndBodyNsbmdAndNsbca[1].mDrawMatrix = gScratchMatrix;
-        if (mOutsideViewFlags & 2) {
+        if (mOutsideViewFlags & JUGEM_OUTSIDE_VIEW_FLAG_BODY) {
             mJugemCloudAndBodyNsbmdAndNsbca[1].mRenderObject.mFlag =
                 mJugemCloudAndBodyNsbmdAndNsbca[1].mRenderObject.mFlag | 4;
         } else {
@@ -896,16 +908,16 @@ s32 Jugem::ReactToHazard() {
     mFacing = mHazardSide;
     StartBodyFall();
     mDefeated = 1;
-    mHiddenPartFlags = mHiddenPartFlags | 1;
-    mDefeatFlags = mDefeatFlags | 1;
+    mHiddenPartFlags = mHiddenPartFlags | JUGEM_HIDDEN_PART_FLAG_CLOUD;
+    mDefeatFlags = mDefeatFlags | JUGEM_DEFEAT_FLAG_POS_FOLLOWS_BODY;
     CreateEmitterAt(0xca, &mPos);
 }
 
 void Jugem::ReactToStomp() {
     StartBodyFall();
     mDefeated = 1;
-    mHiddenPartFlags = mHiddenPartFlags | 1;
-    mDefeatFlags = mDefeatFlags | 1;
+    mHiddenPartFlags = mHiddenPartFlags | JUGEM_HIDDEN_PART_FLAG_CLOUD;
+    mDefeatFlags = mDefeatFlags | JUGEM_DEFEAT_FLAG_POS_FOLLOWS_BODY;
     CreateEmitterAt(0xca, &mPos);
 }
 
@@ -979,21 +991,21 @@ BOOL Jugem::IsOutsideView() {
     BoundsRect partBounds;
     Vector bodyPos;
     mOutsideViewFlags = 0;
-    if ((mHiddenPartFlags & 1) == 0) {
+    if ((mHiddenPartFlags & JUGEM_HIDDEN_PART_FLAG_CLOUD) == 0) {
         partBounds.mOffsetX = gJugemPartBounds[0].mOffsetX;
         partBounds.mOffsetY = gJugemPartBounds[0].mOffsetY;
         partBounds.mHalfWidth = gJugemPartBounds[0].mHalfWidth;
         partBounds.mHalfHeight = gJugemPartBounds[0].mHalfHeight;
         if (IsBoundsOutsideView(&mPos, &partBounds, gCurrentSlot) != 0) {
-            mOutsideViewFlags = mOutsideViewFlags | 1;
+            mOutsideViewFlags = mOutsideViewFlags | JUGEM_OUTSIDE_VIEW_FLAG_CLOUD;
         }
     }
-    if ((mHiddenPartFlags & 2) == 0) {
+    if ((mHiddenPartFlags & JUGEM_HIDDEN_PART_FLAG_BODY) == 0) {
         partBounds.mOffsetX = gJugemPartBounds[1].mOffsetX;
         partBounds.mOffsetY = gJugemPartBounds[1].mOffsetY;
         partBounds.mHalfWidth = gJugemPartBounds[1].mHalfWidth;
         partBounds.mHalfHeight = gJugemPartBounds[1].mHalfHeight;
-        if (mDefeatFlags & 2) {
+        if (mDefeatFlags & JUGEM_DEFEAT_FLAG_BODY_FALLING) {
             bodyPos.x = mBodyPos.x;
             bodyPos.y = mBodyPos.y;
             bodyPos.z = mBodyPos.z;
@@ -1003,7 +1015,7 @@ BOOL Jugem::IsOutsideView() {
             bodyPos.z = mPos.z;
         }
         if (IsBoundsOutsideView(&bodyPos, &partBounds, gCurrentSlot) != 0) {
-            mOutsideViewFlags = mOutsideViewFlags | 2;
+            mOutsideViewFlags = mOutsideViewFlags | JUGEM_OUTSIDE_VIEW_FLAG_BODY;
         }
     }
     return FALSE;
@@ -1028,7 +1040,7 @@ BOOL Jugem::HideBodyAndIsEveryPartOutside() {
     partBounds.mOffsetY = gJugemPartBounds[1].mOffsetY;
     partBounds.mHalfWidth = gJugemPartBounds[1].mHalfWidth;
     partBounds.mHalfHeight = gJugemPartBounds[1].mHalfHeight;
-    if (mDefeatFlags & 2) {
+    if (mDefeatFlags & JUGEM_DEFEAT_FLAG_BODY_FALLING) {
         bodyPos.x = mBodyPos.x;
         bodyPos.y = mBodyPos.y;
         bodyPos.z = mBodyPos.z;
@@ -1039,8 +1051,8 @@ BOOL Jugem::HideBodyAndIsEveryPartOutside() {
     }
     if (IsBoundsOutsideEverySlotView(&bodyPos, &partBounds, mContainingRectId) != 0 ||
         IsBoundsOutsideRectById(&bodyPos, &partBounds, mContainingRectId) != 0) {
-        if (mDefeatFlags & 2) {
-            mHiddenPartFlags = mHiddenPartFlags | 2;
+        if (mDefeatFlags & JUGEM_DEFEAT_FLAG_BODY_FALLING) {
+            mHiddenPartFlags = mHiddenPartFlags | JUGEM_HIDDEN_PART_FLAG_BODY;
         }
         outsideCount = outsideCount + 1;
     }

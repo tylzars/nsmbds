@@ -31,6 +31,13 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+// mStep during AdvanceOscillateThenJumpOrFlip.
+#define CRASHER_OSCILLATE_STEP_ALIGN_ANGLE_Y 0
+#define CRASHER_OSCILLATE_STEP_POSITIVE 1
+#define CRASHER_OSCILLATE_STEP_NEGATIVE 2
+#define CRASHER_OSCILLATE_STEP_JUMP 3
+#define CRASHER_OSCILLATE_STEP_FLIP 4
+
 inline BOOL Crasher::IsCurrentFuncEntry(PendulumChainFn *funcEntry) {
     return mCurrentFuncEntry == funcEntry;
 }
@@ -291,7 +298,7 @@ BOOL Crasher::AdvanceOscillateThenJumpOrFlip() {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mModel.StartAnimation(1, 0, 0x800, 0);
-        mStep = 0;
+        mStep = CRASHER_OSCILLATE_STEP_ALIGN_ANGLE_Y;
         mStepTimer = 0;
     } else if (step != -1) {
         AdvanceVelocityY();
@@ -302,24 +309,24 @@ BOOL Crasher::AdvanceOscillateThenJumpOrFlip() {
         mMainTileContact.RefreshSideContactFlags(NULL, 0);
         if (mStepTimer != 0) {
             mStepTimer--;
-        } else if (mStep == 0) {
+        } else if (mStep == CRASHER_OSCILLATE_STEP_ALIGN_ANGLE_Y) {
             if (ApproachTargetAngle(&mRotation.mAngleY, 0, 0x400) != 0) {
-                mStep = 1;
+                mStep = CRASHER_OSCILLATE_STEP_POSITIVE;
                 mUnk_50a = 0;
                 mStepTimer = 8;
                 mUnk_528 = 1;
             }
-        } else if (mStep == 1) {
+        } else if (mStep == CRASHER_OSCILLATE_STEP_POSITIVE) {
             mUnk_50a += 0x400;
             if (mUnk_50a >= 0x8000) {
                 mUnk_508 = 0;
                 mUnk_50a = 0;
                 mStepTimer = 0x10;
-                mStep = 2;
+                mStep = CRASHER_OSCILLATE_STEP_NEGATIVE;
             } else if (mUnk_50a > 0x4000) {
                 if (IsPlayerWithinXYDistance(0x80000, 0xa0000) != 0) {
                     if (GetNearestHorizontalSignBit(this, &mPos) == 0) {
-                        mStep = 3;
+                        mStep = CRASHER_OSCILLATE_STEP_JUMP;
                         mStepTimer = 0x20;
                     }
                 }
@@ -327,16 +334,16 @@ BOOL Crasher::AdvanceOscillateThenJumpOrFlip() {
             } else {
                 mUnk_508 = mUnk_50a;
             }
-        } else if (mStep == 2) {
+        } else if (mStep == CRASHER_OSCILLATE_STEP_NEGATIVE) {
             mUnk_50a += 0x400;
             if (mUnk_50a >= 0x8000) {
                 mUnk_508 = 0;
                 mStepTimer = 0x10;
-                mStep = 4;
+                mStep = CRASHER_OSCILLATE_STEP_FLIP;
             } else if (mUnk_50a > 0x4000) {
                 if (IsPlayerWithinXYDistance(0x80000, 0xa0000) != 0) {
                     if (GetNearestHorizontalSignBit(this, &mPos) != 0) {
-                        mStep = 3;
+                        mStep = CRASHER_OSCILLATE_STEP_JUMP;
                         mStepTimer = 0x20;
                     }
                 }
@@ -344,7 +351,7 @@ BOOL Crasher::AdvanceOscillateThenJumpOrFlip() {
             } else {
                 mUnk_508 = -mUnk_50a;
             }
-        } else if (mStep == 3) {
+        } else if (mStep == CRASHER_OSCILLATE_STEP_JUMP) {
             mIsRotationPending = 1;
             mUnk_528 = 0;
             mUnk_508 = 0;

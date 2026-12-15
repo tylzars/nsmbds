@@ -57,7 +57,7 @@ s32 RectLift::TryInitOnCreate() {
 }
 
 s32 RectLift::DrawObject() {
-    if (mScaleState != 0) {
+    if (mScaleState != LIFT_SCALE_STATE_HIDDEN) {
         WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
         ConcatRotationMatrixZ(&gScratchMatrix, mRotation.mAngleZ);
         mRectLiftNsbmd.mDrawMatrix = gScratchMatrix;

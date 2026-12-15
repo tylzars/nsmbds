@@ -42,6 +42,13 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+// mRotationDoneFlags: the finishing motions after the drop that have completed.
+#define GASAGOSO_ROTATION_DONE_ANGLE_X 1
+#define GASAGOSO_ROTATION_DONE_ANGLE_Y 2
+#define GASAGOSO_ROTATION_DONE_DRAW_OFFSET_Y 4
+#define GASAGOSO_ROTATION_DONE_NODE_ROTATION_X 8
+#define GASAGOSO_ROTATION_DONE_ALL 0xf
+
 enum {
     HANDLER_ADVANCE_UNTIL_SLOT_OBJECT_CLOSE,
     HANDLER_ADVANCE_SPIN_WITH_OSCILLATION,
@@ -207,34 +214,34 @@ BOOL Gasagoso::TryStartCurveLengthDown() {
 }
 
 BOOL Gasagoso::TryFinishRotationsAfterDrop() {
-    if (mRotationDoneFlags == 0xf) {
+    if (mRotationDoneFlags == GASAGOSO_ROTATION_DONE_ALL) {
         return TRUE;
     }
-    if ((mRotationDoneFlags & 1) == 0) {
+    if ((mRotationDoneFlags & GASAGOSO_ROTATION_DONE_ANGLE_X) == 0) {
         if (ApproachTargetAngle(&mRotation.mAngleX, mTargetRotationX, 0x400) != 0) {
-            mRotationDoneFlags = mRotationDoneFlags | 1;
+            mRotationDoneFlags = mRotationDoneFlags | GASAGOSO_ROTATION_DONE_ANGLE_X;
         }
     }
-    if ((mRotationDoneFlags & 2) == 0) {
+    if ((mRotationDoneFlags & GASAGOSO_ROTATION_DONE_ANGLE_Y) == 0) {
         if (ApproachTargetAngle(&mRotation.mAngleY, mTargetRotationY, 0x400) != 0) {
-            mRotationDoneFlags = mRotationDoneFlags | 2;
+            mRotationDoneFlags = mRotationDoneFlags | GASAGOSO_ROTATION_DONE_ANGLE_Y;
         }
     }
     u8 doneFlags = mRotationDoneFlags;
-    if ((doneFlags & 4) == 0) {
+    if ((doneFlags & GASAGOSO_ROTATION_DONE_DRAW_OFFSET_Y) == 0) {
         s32 newDrawOffsetY = mDrawOffset.mY + 0x2000;
         if (newDrawOffsetY >= 0) {
-            mRotationDoneFlags = doneFlags | 4;
+            mRotationDoneFlags = doneFlags | GASAGOSO_ROTATION_DONE_DRAW_OFFSET_Y;
             newDrawOffsetY = 0;
         }
         mDrawOffset.mY = newDrawOffsetY;
     }
-    if ((mRotationDoneFlags & 8) == 0) {
+    if ((mRotationDoneFlags & GASAGOSO_ROTATION_DONE_NODE_ROTATION_X) == 0) {
         mNodeRotationX = mNodeRotationX + 0x800;
         if (mNodeRotationX >= 0) {
             mNodeRotationX = 0;
             SetRenderObjectCallback(NULL);
-            mRotationDoneFlags = mRotationDoneFlags | 8;
+            mRotationDoneFlags = mRotationDoneFlags | GASAGOSO_ROTATION_DONE_NODE_ROTATION_X;
         }
     }
     return FALSE;

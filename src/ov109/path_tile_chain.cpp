@@ -40,6 +40,11 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+// mNextFuncKind: which function AdvanceReverseXThenPick starts after its timer.
+#define PATH_TILE_CHAIN_ELEMENTS_BY_VELOCITY 0
+#define PATH_TILE_CHAIN_FALL_ONE_BY_ONE_ON_PATH 1
+#define PATH_TILE_CHAIN_FALL_ONE_BY_ONE 2
+
 BoundsRecord gPathTileChainEndBoundsRecord = {0,
                                               0,
                                               0x10000,
@@ -497,7 +502,7 @@ void PathTileChain::EnterReverseXThenVelocity() {
     InitElements();
     mEnds[0].RemoveFromListAtPos();
     mEnds[1].RemoveFromListAtPos();
-    mNextFuncKind = 0;
+    mNextFuncKind = PATH_TILE_CHAIN_ELEMENTS_BY_VELOCITY;
     mDrawFunc = &PathTileChain::DrawElementsWrapper;
     SetCurrentFunc(&PathTileChain::AdvanceReverseXThenPick, 1);
 }
@@ -560,9 +565,9 @@ void PathTileChain::EnterReverseXFromParam() {
     mEnds[1].RemoveFromListAtPos();
     s32 handlerIndex = (mCreationParam >> 28) & 7;
     if (handlerIndex == 1) {
-        mNextFuncKind = 1;
+        mNextFuncKind = PATH_TILE_CHAIN_FALL_ONE_BY_ONE_ON_PATH;
     } else if (handlerIndex == 4) {
-        mNextFuncKind = 2;
+        mNextFuncKind = PATH_TILE_CHAIN_FALL_ONE_BY_ONE;
     }
     mDrawFunc = &PathTileChain::DrawElementsWrapper;
     SetCurrentFunc(&PathTileChain::AdvanceReverseXThenPick, 1);
@@ -625,15 +630,15 @@ BOOL PathTileChain::AdvanceReverseXThenPick(s32 funcArgument) {
         s32 i;
         mTimer = mTimer - 1;
         if (mTimer < 0) {
-            BOOL isFallOnPath = mNextFuncKind == 1;
+            BOOL isFallOnPath = mNextFuncKind == PATH_TILE_CHAIN_FALL_ONE_BY_ONE_ON_PATH;
             if (isFallOnPath) {
                 SetCurrentFunc(&PathTileChain::AdvanceFallOneByOneOnPath, 1);
             } else {
-                BOOL isFall = mNextFuncKind == 2;
+                BOOL isFall = mNextFuncKind == PATH_TILE_CHAIN_FALL_ONE_BY_ONE;
                 if (isFall) {
                     SetCurrentFunc(&PathTileChain::AdvanceFallOneByOne, 1);
                 } else {
-                    BOOL isByVelocity = mNextFuncKind == 0;
+                    BOOL isByVelocity = mNextFuncKind == PATH_TILE_CHAIN_ELEMENTS_BY_VELOCITY;
                     if (isByVelocity) {
                         SetCurrentFunc(&PathTileChain::AdvanceElementsByVelocity, 1);
                     }

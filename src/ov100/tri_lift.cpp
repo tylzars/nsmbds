@@ -58,7 +58,7 @@ s32 TriLift::TryInitOnCreate() {
 }
 
 s32 TriLift::DrawObject() {
-    if (mScaleState != 0) {
+    if (mScaleState != LIFT_SCALE_STATE_HIDDEN) {
         WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
         ConcatRotationMatrixZ(&gScratchMatrix, mRotation.mAngleZ + 0x8000);
         mTriLiftNsbmd.mDrawMatrix = gScratchMatrix;

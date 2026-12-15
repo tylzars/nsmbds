@@ -52,6 +52,11 @@
 #include "angle.h"
 #include "timing.h"
 
+// mAmplitudeStep: how the wave amplitude is chosen each time the wave wraps.
+#define TRAVEL_AMPLITUDE_STEP_GROW 0
+#define TRAVEL_AMPLITUDE_STEP_HALF_HEIGHT 1
+#define TRAVEL_AMPLITUDE_STEP_RANDOM 2
+
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
 Process *CreateTravelingRockingMushroom(void) {
@@ -111,7 +116,7 @@ BOOL TravelingRockingMushroom::AdvanceTravel() {
         mGrowingHeightAmplitudeInteger = 8;
         mAngleAmplitude = mGrowingAngleAmplitude;
         mHeightAmplitude = mGrowingHeightAmplitudeInteger << 12;
-        mAmplitudeStep = 0;
+        mAmplitudeStep = TRAVEL_AMPLITUDE_STEP_GROW;
     } else if (funcStep != -1) {
         if (mFollowsTiles != 0) {
             mTileFollower.AdvanceUnlessStopped();
@@ -146,9 +151,9 @@ BOOL TravelingRockingMushroom::AdvanceTravel() {
             mIsPositiveHalf = (randomValue >> 4) & 1;
             nextWaveAngle = mIsPositiveHalf != 0 ? 0 : 0x8000;
             u16 nextAmplitude;
-            if (mAmplitudeStep == 0) {
+            if (mAmplitudeStep == TRAVEL_AMPLITUDE_STEP_GROW) {
                 if (mFirstTimer == 0) {
-                    mAmplitudeStep = 1;
+                    mAmplitudeStep = TRAVEL_AMPLITUDE_STEP_HALF_HEIGHT;
                     mFirstTimer = 16;
                 }
                 mGrowingAngleAmplitude = mGrowingAngleAmplitude + 0x40;
@@ -158,9 +163,9 @@ BOOL TravelingRockingMushroom::AdvanceTravel() {
                 }
                 nextAmplitude = mGrowingAngleAmplitude;
                 mHeightAmplitude = mGrowingHeightAmplitudeInteger << 12;
-            } else if (mAmplitudeStep == 1) {
+            } else if (mAmplitudeStep == TRAVEL_AMPLITUDE_STEP_HALF_HEIGHT) {
                 if (mFirstTimer == 0) {
-                    mAmplitudeStep = 2;
+                    mAmplitudeStep = TRAVEL_AMPLITUDE_STEP_RANDOM;
                 }
                 nextAmplitude = mInitialAngleAmplitude;
                 mHeightAmplitude = (u8) (mInitialHeightAmplitudeInteger >> 1) << 12;

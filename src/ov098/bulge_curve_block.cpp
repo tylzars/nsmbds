@@ -170,13 +170,13 @@ void BulgeCurveBlock::CreateContent() {
     Vector createPos(mPos.x, mPos.y, 0);
     s32 strikeCode = mStrikeKind == BLOCK_STRIKE_KIND_VERTICAL_CONTACT ? 2 : 3;
     u32 contentFlags = 0x20000000;
-    if (mContentKind == 0) {
+    if (mContentKind == CONTENT_MUSHROOM) {
         contentFlags = 0;
     }
     mContentObjectId =
         CreateContentObjectBySlotSide(&createPos, mContentKind, mStrikerSlot, contentFlags | (strikeCode << 18), 0, 0)
             ->mId;
-    if (mContentKind == 3) {
+    if (mContentKind == CONTENT_TRANSIENT_ONLY) {
         gTileMapView->MarkTileChanged(mTilePos.mX, mTilePos.mY);
     }
 }
@@ -191,7 +191,7 @@ void BulgeCurveBlock::UpdateContentOffsetAndPos() {
         mContentDirection = 0;
         return;
     }
-    if (mContentDirection == 1) {
+    if (mContentDirection == BLOCK_STRIKE_KIND_VERTICAL_CONTACT) {
         mContentOffsetY = mContentOffsetY + 0x500;
         if (mContentOffsetY >= 0x10000) {
             mContentOffsetY = 0x10000;
@@ -266,7 +266,7 @@ BOOL BulgeCurveBlock::ResolveStrikeAndBreak() {
             CreateContent();
             mIsUsed = 1;
             *mEntryFlagsPointer |= 2;
-            if (mContentKind == 0) {
+            if (mContentKind == CONTENT_MUSHROOM) {
                 mContentDirection = 0;
             }
         }

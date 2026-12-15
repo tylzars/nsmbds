@@ -43,6 +43,22 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+// mKind: how this Balloon Teresa is drawn and which condition it follows.
+#define BALLOON_TERESA_KIND_IMAGE 0
+#define BALLOON_TERESA_KIND_MODEL 1
+#define BALLOON_TERESA_KIND_MODEL_SHRINK_ON_FLAG 2
+#define BALLOON_TERESA_KIND_MODEL_SMALL 3
+
+// mSequenceKind: which image sequence AdvanceImageSequence plays.
+#define BALLOON_TERESA_SEQUENCE_KIND_NORMAL 0
+#define BALLOON_TERESA_SEQUENCE_KIND_ROTATE 1
+#define BALLOON_TERESA_SEQUENCE_KIND_FIXED_IMAGE 2
+
+// mStopKind: why the approach stopped moving.
+#define BALLOON_TERESA_STOP_KIND_NONE 0
+#define BALLOON_TERESA_STOP_KIND_STOPPED 1
+#define BALLOON_TERESA_STOP_KIND_TARGET_OFF_RECT 2
+
 const s16 gRotationPerCallSlow[] = {0x100, -0x100};
 const s16 gRotationLimitSlow[] = {0x2000, -0x2000};
 const s16 gRotationPerCallFast[] = {0x400, -0x400};
@@ -124,7 +140,7 @@ void BalloonTeresa::ResolveContactWithPlayer(Collider *collider, ReactiveObject 
 }
 
 void BalloonTeresa::AdvanceImageSequence() {
-    if (mSequenceKind == 0) {
+    if (mSequenceKind == BALLOON_TERESA_SEQUENCE_KIND_NORMAL) {
         mImageShownFrames = mImageShownFrames + 1;
         if (mImageShownFrames >= 8) {
             mImageShownFrames = 0;
@@ -134,7 +150,7 @@ void BalloonTeresa::AdvanceImageSequence() {
             }
         }
         mImageIndex = gImageSequenceNormal[mSequenceIndex];
-    } else if (mSequenceKind == 1) {
+    } else if (mSequenceKind == BALLOON_TERESA_SEQUENCE_KIND_ROTATE) {
         if (mRotateTimer != 0) {
             return;
         }
@@ -147,7 +163,7 @@ void BalloonTeresa::AdvanceImageSequence() {
                 mIsRotating = 0;
                 mFacing = mFacing ^ 1;
                 mImageIndex = gImageSequenceNormal[mSequenceIndex];
-                mSequenceKind = 0;
+                mSequenceKind = BALLOON_TERESA_SEQUENCE_KIND_NORMAL;
                 return;
             }
         }
@@ -176,7 +192,7 @@ BOOL BalloonTeresa::IsInsideViewBounds() {
 
 BOOL BalloonTeresa::TryFinishRotation() {
     if (mIsRotating != 0) {
-        if (mKind == 1) {
+        if (mKind == BALLOON_TERESA_KIND_MODEL) {
             if (AdvanceRotationToLimit(gRotationLimitFast, gRotationPerCallFast) != 0) {
                 mIsRotating = 0;
                 return TRUE;
@@ -344,7 +360,7 @@ BOOL BalloonTeresa::AdvanceTowardSlotObject() {
             horizontalTableIndex = targetFacing + mSpeedTableIndex * 2;
             shouldAccelerateX = 0;
             usesDiagonalTables = 0;
-            if (mKind == 1 && mVelocity.y != 0) {
+            if (mKind == BALLOON_TERESA_KIND_MODEL && mVelocity.y != 0) {
                 usesDiagonalTables = 1;
                 if (targetFacing != 0) {
                     s32 diagonalMaxSpeedXLeft = gMaxSpeedHorizontalDiagonal[horizontalTableIndex];
@@ -426,7 +442,7 @@ BOOL BalloonTeresa::AdvanceTowardSlotObject() {
 void BalloonTeresa::UpdateScaleAndCollider(s32 scaleRequest) {
     if (mUsesModel != 0) {
         TryFinishRotation();
-        if (mKind == 1) {
+        if (mKind == BALLOON_TERESA_KIND_MODEL) {
             s32 scaleAction = 0;
             s32 noScaleAction = 0;
             if (scaleRequest == 0) {
@@ -471,7 +487,7 @@ void BalloonTeresa::UpdateScaleAndCollider(s32 scaleRequest) {
                     mModel.StartAnimation(0, 0, 0x800, 0);
                     mBalloonTeresaNsbtp.StartAnimation(0, 0, 0x800, 0);
                 }
-                if (mStopKind != 2) {
+                if (mStopKind != BALLOON_TERESA_STOP_KIND_TARGET_OFF_RECT) {
                     if (mUniformScale == 0xc00) {
                         UpdateShrinkSound();
                     }
@@ -490,7 +506,7 @@ void BalloonTeresa::UpdateScaleAndCollider(s32 scaleRequest) {
 }
 
 void BalloonTeresa::UpdateApproachSlotObject() {
-    u32 stopKind = 0;
+    u32 stopKind = BALLOON_TERESA_STOP_KIND_NONE;
     u32 scaleRequest = 0;
     SlotPlayer *nearestSlotObject = FindNearestSlotObject(NULL, NULL);
     Vector *slotObjectPosPtr = &nearestSlotObject->mPos;
@@ -503,11 +519,11 @@ void BalloonTeresa::UpdateApproachSlotObject() {
             if (mUsesModel == 0) {
                 if (mIsRotating != 0) {
                     if (mRotateTimer == 0) {
-                        mSequenceKind = 1;
+                        mSequenceKind = BALLOON_TERESA_SEQUENCE_KIND_ROTATE;
                     }
                 } else {
                     if (mStopTimer != 0) {
-                        mSequenceKind = 2;
+                        mSequenceKind = BALLOON_TERESA_SEQUENCE_KIND_FIXED_IMAGE;
                     } else {
                         mSequenceKind = stopKind;
                     }
@@ -516,23 +532,23 @@ void BalloonTeresa::UpdateApproachSlotObject() {
                     StartSoundIdStacked(SE_EMY_TERESA, &mPos);
                 }
             } else {
-                if (mStopKind != 0) {
+                if (mStopKind != BALLOON_TERESA_STOP_KIND_NONE) {
                     StartSoundIdStacked(SE_EMY_TERESA, &mPos);
                 }
             }
         } else {
             mStopTimer = 16;
-            stopKind = 1;
+            stopKind = BALLOON_TERESA_STOP_KIND_STOPPED;
         }
     } else {
         mStopTimer = 16;
-        stopKind = 1;
+        stopKind = BALLOON_TERESA_STOP_KIND_STOPPED;
     }
-    if (stopKind != 0) {
+    if (stopKind != BALLOON_TERESA_STOP_KIND_NONE) {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mFirstTimer = 4;
-        mSequenceKind = 2;
+        mSequenceKind = BALLOON_TERESA_SEQUENCE_KIND_FIXED_IMAGE;
         scaleRequest = 1;
     }
     mStopKind = stopKind;
@@ -540,7 +556,7 @@ void BalloonTeresa::UpdateApproachSlotObject() {
 }
 
 void BalloonTeresa::UpdateApproachInsideRect() {
-    u32 stopKind = 0;
+    u32 stopKind = BALLOON_TERESA_STOP_KIND_NONE;
     u32 scaleRequest = 0;
     SlotPlayer *nearestSlotObject = FindNearestSlotObject(NULL, NULL);
     Vector *slotObjectPosPtr = &nearestSlotObject->mPos;
@@ -550,15 +566,15 @@ void BalloonTeresa::UpdateApproachInsideRect() {
     slotObjectPos.z = slotObjectPosPtr->z;
     s32 slotObjectDeltaX = (slotObjectPos.x - mPos.x) >> 12;
     if (IsObjectInConfineRect(nearestSlotObject) == 0) {
-        stopKind = 2;
+        stopKind = BALLOON_TERESA_STOP_KIND_TARGET_OFF_RECT;
     } else if (slotObjectDeltaX == 0) {
-        stopKind = 1;
+        stopKind = BALLOON_TERESA_STOP_KIND_STOPPED;
     } else if (AdvanceTowardSlotObject() != 0) {
-        stopKind = 1;
+        stopKind = BALLOON_TERESA_STOP_KIND_STOPPED;
     } else {
         TryClampPosIntoConfineRect();
     }
-    if (stopKind != 0) {
+    if (stopKind != BALLOON_TERESA_STOP_KIND_NONE) {
         mVelocity.x = 0;
         mVelocity.y = 0;
         mFirstTimer = 4;
@@ -573,14 +589,14 @@ BOOL BalloonTeresa::AdvanceApproachSlotObject() {
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
         if (mUsesModel == 0) {
-            mSequenceKind = 0;
+            mSequenceKind = BALLOON_TERESA_SEQUENCE_KIND_NORMAL;
             mIsRotating = 0;
         } else {
             mModel.StartAnimation(0, 0, 0x800, 0);
             mBalloonTeresaNsbtp.StartAnimation(0, 0, 0x800, 0);
         }
     } else if (funcStep != -1) {
-        if (mKind == 1) {
+        if (mKind == BALLOON_TERESA_KIND_MODEL) {
             if (IsInsideViewBounds() != 0) {
                 mSpeedTableIndex = 3;
             } else {
@@ -588,7 +604,7 @@ BOOL BalloonTeresa::AdvanceApproachSlotObject() {
             }
         }
         if (mIsConfinedToRect == 0) {
-            if (mKind == 0) {
+            if (mKind == BALLOON_TERESA_KIND_IMAGE) {
                 if (mIsApproachSkipped == 0) {
                     UpdateApproachSlotObject();
                 }
@@ -598,7 +614,7 @@ BOOL BalloonTeresa::AdvanceApproachSlotObject() {
         } else {
             UpdateApproachInsideRect();
         }
-        if (mKind == 2) {
+        if (mKind == BALLOON_TERESA_KIND_MODEL_SHRINK_ON_FLAG) {
             if ((mFlagMask & gFlags) != 0) {
                 SetCurrentFunc(&gBalloonTeresaShrinkFuncEntry);
             }
@@ -683,12 +699,12 @@ BOOL BalloonTeresa::TryCreateModelsOrLocateTexture() {
 
 s32 BalloonTeresa::TryInitOnCreate() {
     if (mKindNumber == PROCESS_KIND_BALLOON_TERESA) {
-        mKind = 0;
+        mKind = BALLOON_TERESA_KIND_IMAGE;
         mUsesModel = 0;
     } else {
-        mKind = 1;
+        mKind = BALLOON_TERESA_KIND_MODEL;
         if (gCreationFlagHandles.mUnk_00b[0] != 0 || gCreationFlagHandles.mUnk_00b[1] != 0) {
-            mKind = 2;
+            mKind = BALLOON_TERESA_KIND_MODEL_SHRINK_ON_FLAG;
         }
         mUsesModel = 1;
         if (TryCreateFittedHeap(0xa0, gProcessHeap) == 0) {
@@ -704,17 +720,17 @@ s32 BalloonTeresa::TryInitOnCreate() {
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mConfineRectId = 0;
     mIsConfinedToRect = 0;
-    if (mKind == 1 || mKind == 2) {
+    if (mKind == BALLOON_TERESA_KIND_MODEL || mKind == BALLOON_TERESA_KIND_MODEL_SHRINK_ON_FLAG) {
         mCreationParamNibble = (creationParam >> 4) & 0xf;
         if (mCreationParamNibble != 0) {
-            mKind = 3;
+            mKind = BALLOON_TERESA_KIND_MODEL_SMALL;
             mSpeedTableIndex = 4;
             mUniformScale = 0x2000;
             mScale.x = 0x2000;
             mScale.y = 0x2000;
             mScale.z = 0x2000;
         } else {
-            if (mKind == 1) {
+            if (mKind == BALLOON_TERESA_KIND_MODEL) {
                 mConfineRectId = creationParam >> 8;
                 mIsConfinedToRect = (creationParam >> 16) & 0xf;
             }
@@ -733,7 +749,7 @@ s32 BalloonTeresa::TryInitOnCreate() {
         mColliderSizeVertical = MUL_FIXED12_ROUNDED(mScale.y, 0x12000);
         mCollider.mShapeKind = COLLIDER_SHAPE_KIND_CENTER_DISTANCE;
         mRotation.mAngleY = gFacingAngleY[mFacing];
-        if (mKind == 1) {
+        if (mKind == BALLOON_TERESA_KIND_MODEL) {
             mAlwaysInView = 1;
         }
     } else {
@@ -763,7 +779,7 @@ s32 BalloonTeresa::TryInitOnCreate() {
     mAlpha = 0xff;
     mIsFogEnabled = 0;
     mUnk_49c = -1;
-    mSequenceKind = 0;
+    mSequenceKind = BALLOON_TERESA_SEQUENCE_KIND_NORMAL;
     mSequenceIndex = 0;
     mImageIndex = 0;
     mImageShownFrames = 0;
@@ -810,7 +826,7 @@ BOOL BalloonTeresa::TryRequestEndOutOfEndBounds() {
 }
 
 BOOL BalloonTeresa::AdvanceNormalState() {
-    if (mKind != 0) {
+    if (mKind != BALLOON_TERESA_KIND_IMAGE) {
         AdvanceCurrentFuncOrDefault();
     } else {
         SkipApproachIfSeqVariablePositive();
@@ -824,7 +840,7 @@ BOOL BalloonTeresa::AdvanceNormalState() {
     }
     BOOL isDefaultFunc = mCurrentFuncEntry == &gBalloonTeresaDefaultFuncEntry;
     if (isDefaultFunc) {
-        if (mKind == 1) {
+        if (mKind == BALLOON_TERESA_KIND_MODEL) {
             TryRequestEndOutOfEndBounds();
         } else {
             RequestEndIfOutOfBounds(0);
@@ -851,7 +867,7 @@ s32 BalloonTeresa::DrawObject() {
         drawPos.y = drawPos.y + mSineOffset;
         CallWrapPositionFunc(&drawPos, &drawRotation, 1);
         u8 oamFlags = 0;
-        if (mSequenceKind != 1) {
+        if (mSequenceKind != BALLOON_TERESA_SEQUENCE_KIND_ROTATE) {
             oamFlags = mFacing != FACING_RIGHT;
         }
         u8 extraOamFlags = ComputeStateDrawFlags(0);

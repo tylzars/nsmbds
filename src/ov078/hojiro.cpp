@@ -32,6 +32,16 @@
 #include "angle.h"
 #include "timing.h"
 
+// mMoveKind: how the body turns around its z axis while it moves.
+#define HOJIRO_MOVE_KIND_ANGLE_Z_SWING 0
+#define HOJIRO_MOVE_KIND_ANGLE_Z_UNCHANGED 1
+#define HOJIRO_MOVE_KIND_TILT 2
+
+// mStep during AdvanceStopThenAccelerate.
+#define HOJIRO_STOP_STEP_SLOW_DOWN 0
+#define HOJIRO_STOP_STEP_HOLD 1
+#define HOJIRO_STOP_STEP_ACCELERATE 2
+
 Process *CreateHojiro() {
     return new Hojiro;
 }
@@ -222,9 +232,9 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        if (mMoveKind == 0) {
+        if (mMoveKind == HOJIRO_MOVE_KIND_ANGLE_Z_SWING) {
             mVelocity.x = gHojiroStartVelocityXKind0ByFacing[mFacing];
-        } else if (mMoveKind == 1) {
+        } else if (mMoveKind == HOJIRO_MOVE_KIND_ANGLE_Z_UNCHANGED) {
             mVelocity.x = gHojiroStartVelocityXKind1ByFacing[mFacing];
         } else {
             mVelocity.x = gHojiroStartVelocityXKind2ByFacing[mFacing];
@@ -232,28 +242,28 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
         mIsAngleZDecreasing = 0;
         mTargetVelocity.x = 0;
         mSpeedPerCall = gHojiroSpeedPerCallByMoveKind[mMoveKind];
-        mStep = 0;
+        mStep = HOJIRO_STOP_STEP_SLOW_DOWN;
         mUnk_5b2 = 0;
     } else if (step != -1) {
         ApproachTargetVelocityX();
         AdvancePosByVelocity();
-        if (mStep == 0) {
+        if (mStep == HOJIRO_STOP_STEP_SLOW_DOWN) {
             if (mTargetVelocity.x == mVelocity.x) {
-                mStep = 1;
+                mStep = HOJIRO_STOP_STEP_HOLD;
                 mStopTimer = 16;
                 mVelocity.x = 0;
                 mSpeedPerCall = 0;
                 mIsTilting = 0;
                 mTiltDelayTimer = 0;
-                if (mMoveKind == 2) {
+                if (mMoveKind == HOJIRO_MOVE_KIND_TILT) {
                     mIsTilting = 1;
                     mTiltAngleZ = 0;
                     mTiltDelayTimer = FRAMES_PER_SECOND;
-                } else if (mMoveKind == 0 || mMoveKind == 2) {
+                } else if (mMoveKind == HOJIRO_MOVE_KIND_ANGLE_Z_SWING || mMoveKind == HOJIRO_MOVE_KIND_TILT) {
                     mStopTimer = 24;
                 }
             }
-        } else if (mStep == 1) {
+        } else if (mStep == HOJIRO_STOP_STEP_HOLD) {
             if (mStopTimer != 0) {
                 mStopTimer--;
             }
@@ -263,11 +273,11 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
             }
             if (mStopTimer == 0) {
                 mRotation.mAngleZ = 0;
-                mStep = 2;
+                mStep = HOJIRO_STOP_STEP_ACCELERATE;
                 mSpeedPerCall = gAccelerateSpeedPerCallByKind[mMoveKind];
-                if (mMoveKind == 0) {
+                if (mMoveKind == HOJIRO_MOVE_KIND_ANGLE_Z_SWING) {
                     mVelocity.x = gAccelerateStartVelocityXKind0[mFacing];
-                } else if (mMoveKind == 1) {
+                } else if (mMoveKind == HOJIRO_MOVE_KIND_ANGLE_Z_UNCHANGED) {
                     mVelocity.x = gAccelerateStartVelocityXKind1[mFacing];
                 } else {
                     mVelocity.x = gAccelerateStartVelocityXOtherKind[mFacing];
@@ -290,7 +300,7 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
                     mRotation.mAngleZ = mTiltAngleZ;
                 }
                 UpdateCollidersFromAngleZ();
-            } else if (mMoveKind == 0) {
+            } else if (mMoveKind == HOJIRO_MOVE_KIND_ANGLE_Z_SWING) {
                 if (mIsAngleZDecreasing == 0) {
                     mRotation.mAngleZ += gAngleZPerCallByMoveKind[mMoveKind];
                     if (mRotation.mAngleZ >= gAngleZLimitByMoveKind[mMoveKind]) {
@@ -304,7 +314,7 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
                         mIsAngleZDecreasing = 0;
                     }
                 }
-            } else if (mMoveKind == 2) {
+            } else if (mMoveKind == HOJIRO_MOVE_KIND_TILT) {
                 if (mIsAngleZDecreasing == 0) {
                     mRotation.mAngleZ += gAngleZPerCallByMoveKind[mMoveKind];
                     if (mRotation.mAngleZ >= 0x5800) {
@@ -326,7 +336,7 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
                     isAtAngleCap++;
                 }
                 mTargetVelocity.x += mSpeedPerCall;
-                if (mMoveKind == 0) {
+                if (mMoveKind == HOJIRO_MOVE_KIND_ANGLE_Z_SWING) {
                     if (isAtAngleCap != 0) {
                         if (mTargetVelocity.x >= gHojiroStartVelocityXKind1ByFacing[mFacing]) {
                             mTargetVelocity.x = gHojiroStartVelocityXKind1ByFacing[mFacing];
@@ -334,7 +344,7 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
                     } else if (mTargetVelocity.x >= gHojiroStartVelocityXKind0ByFacing[mFacing]) {
                         mTargetVelocity.x = gHojiroStartVelocityXKind0ByFacing[mFacing];
                     }
-                } else if (mMoveKind == 1) {
+                } else if (mMoveKind == HOJIRO_MOVE_KIND_ANGLE_Z_UNCHANGED) {
                     if (isAtAngleCap != 0) {
                         if (mTargetVelocity.x >= gHojiroAngleCapVelocityXKind1ByFacing[mFacing]) {
                             mTargetVelocity.x = gHojiroAngleCapVelocityXKind1ByFacing[mFacing];
@@ -482,7 +492,7 @@ s32 Hojiro::TryInitOnCreate() {
         SetCurrentFunc(&gMoveBackAndForthFuncEntry);
     } else {
         if (mKind == 3) {
-            mMoveKind = 0;
+            mMoveKind = HOJIRO_MOVE_KIND_ANGLE_Z_SWING;
             SetCurrentFunc(&gStopThenAccelerateFuncEntry);
         } else {
             SetCurrentFunc(&gStopThenAccelerateFuncEntry);

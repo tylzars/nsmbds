@@ -43,6 +43,19 @@
 #include "ov000/course_scene.h"
 #include "main/sound_ids.h"
 
+// mState and the index of gStateEnterFuncs and gStateAdvanceFuncs.
+#define WTURNTABLE_STATE_FIND_OBJECT 0
+#define WTURNTABLE_STATE_ROTATE_AFTER_FIND 1
+#define WTURNTABLE_STATE_FIND_AFTER_GONE 2
+#define WTURNTABLE_STATE_ROTATE_AFTER_GONE 3
+
+// mStep during AdvanceRotateNodesAndFlip.
+#define WTURNTABLE_FLIP_STEP_STOP_RIDER 0
+#define WTURNTABLE_FLIP_STEP_ROTATE_NODES 1
+#define WTURNTABLE_FLIP_STEP_HOLD_NODES 2
+#define WTURNTABLE_FLIP_STEP_ROTATE_NO_RIDER 10
+#define WTURNTABLE_FLIP_STEP_FLIP 30
+
 void SetVertexCoord(u16 *outCoord, s32 value) {
     *outCoord = value >> 6;
 }
@@ -102,7 +115,7 @@ BOOL WTurntable::AdvanceNormalState() {
     AdvanceState();
     s32 horizontalOffset = mJointPos.x - mPos.x;
     s32 verticalOffset = mJointPos.y - mPos.y;
-    if (mState != 3) {
+    if (mState != WTURNTABLE_STATE_ROTATE_AFTER_GONE) {
         mLine.SetupFromArgs(this, horizontalOffset, verticalOffset, -0x1000, 0x10000, -0x10000, 0, 0, NULL);
         mLine.AddToList();
         mLine.RefreshPointsFromOwner();
@@ -126,7 +139,7 @@ void WTurntable::AdvanceFindObject() {
             mRider = rider;
             gCourseSceneFlags = gCourseSceneFlags | 1;
             mGroupMask = mGroupMask & ~4;
-            SetState(1);
+            SetState(WTURNTABLE_STATE_ROTATE_AFTER_FIND);
             if (mUnk_5db == 0) {
                 if ((mFacing & 1) == 0) {
                     mRiderDistance = riderDistance;
@@ -165,10 +178,10 @@ static inline BOOL IsNotSlotPlayerGroup(SlotPlayer *object) {
 
 void WTurntable::EnterRotateNodesAndFlip() {
     if (mRiderCarry >= 0) {
-        mStep = 0;
+        mStep = WTURNTABLE_FLIP_STEP_STOP_RIDER;
     } else {
         mLine.RemoveFromList();
-        mStep = 10;
+        mStep = WTURNTABLE_FLIP_STEP_ROTATE_NO_RIDER;
     }
     mFlipTimer = 0x40;
 }
@@ -176,23 +189,23 @@ void WTurntable::EnterRotateNodesAndFlip() {
 void WTurntable::AdvanceRotateNodesAndFlip() {
     BOOL isFlipDone = FALSE;
     u16 step = mStep;
-    if (step == 0) {
+    if (step == WTURNTABLE_FLIP_STEP_STOP_RIDER) {
         SlotPlayer *rider = mRider;
         if (FindMatchingObject(NULL) == rider) {
             if (rider->RequestStop() != 1) {
                 return;
             }
-            mStep = 1;
+            mStep = WTURNTABLE_FLIP_STEP_ROTATE_NODES;
             mLine.RemoveFromList();
             return;
         }
         if (mRiderCarry < 0) {
             return;
         }
-        SetState(0);
+        SetState(WTURNTABLE_STATE_FIND_OBJECT);
         return;
     }
-    if (step == 1) {
+    if (step == WTURNTABLE_FLIP_STEP_ROTATE_NODES) {
         mTargetPos.y = mJointPos.y;
         s16 *secondNodeAngleZPtr = &mSecondNodeAngle.mAngleZ;
         mFirstNodeAngle.mAngleZ = mFirstNodeAngle.mAngleZ + 0x100;
@@ -202,20 +215,20 @@ void WTurntable::AdvanceRotateNodesAndFlip() {
         }
         mSecondNodeAngle.mAngleZ += 0x100;
         mStepTimer = 2;
-        mStep = 2;
+        mStep = WTURNTABLE_FLIP_STEP_HOLD_NODES;
         return;
     }
-    if (step == 2) {
+    if (step == WTURNTABLE_FLIP_STEP_HOLD_NODES) {
         mTargetPos.y = mJointPos.y;
         mStepTimer = mStepTimer - 1;
         if (mStepTimer != 0) {
             return;
         }
         StartSoundId(SE_OBJ_TURN_LIFT, &mPos);
-        mStep = 30;
+        mStep = WTURNTABLE_FLIP_STEP_FLIP;
         return;
     }
-    if (step == 10) {
+    if (step == WTURNTABLE_FLIP_STEP_ROTATE_NO_RIDER) {
         mFirstNodeAngle.mAngleZ = mFirstNodeAngle.mAngleZ - 0x200;
         mSecondNodeAngle.mAngleZ = mSecondNodeAngle.mAngleZ + 0x200;
         if ((u16) mSecondNodeAngle.mAngleZ != 0x100) {
@@ -224,7 +237,7 @@ void WTurntable::AdvanceRotateNodesAndFlip() {
         mFirstNodeAngle.mAngleZ = -0x4000;
         mSecondNodeAngle.mAngleZ = 0;
         StartSoundId(SE_OBJ_TURN_LIFT, &mPos);
-        mStep = 30;
+        mStep = WTURNTABLE_FLIP_STEP_FLIP;
         return;
     }
     if (mRiderCarry >= 0) {
@@ -245,13 +258,13 @@ void WTurntable::AdvanceRotateNodesAndFlip() {
         if (mRiderCarry == 0) {
             gCourseSceneFlags = gCourseSceneFlags | 4;
             mGroupMask = mGroupMask | 4;
-            SetState(2);
+            SetState(WTURNTABLE_STATE_FIND_AFTER_GONE);
         } else {
-            SetState(0);
+            SetState(WTURNTABLE_STATE_FIND_OBJECT);
             mLine.AddToList();
         }
     }
-    if (mStep == 0) {
+    if (mStep == WTURNTABLE_FLIP_STEP_STOP_RIDER) {
         return;
     }
     if (mRiderCarry < 0) {
@@ -274,7 +287,7 @@ void WTurntable::AdvanceFindAfterObjectGone() {
     BOOL isRiderFound = FALSE;
     if (mStep == 0) {
         SlotPlayer *rider = FindMatchingObject(&riderDistance);
-        SetState(3);
+        SetState(WTURNTABLE_STATE_ROTATE_AFTER_GONE);
         mLine.RemoveFromList();
         if (rider != NULL) {
             if (mWasRiderAbsent != 0) {
@@ -437,7 +450,7 @@ s32 WTurntable::TryInitOnCreate() {
     WTurntableCreationView creationView;
     creationView.mWord = mCreationParam;
     mWasRiderAbsent = 1;
-    SetState(0);
+    SetState(WTURNTABLE_STATE_FIND_OBJECT);
     mPos.x = mPos.x + 0x8000;
     mFacing = (u8) creationView.mFields.mFacingBits & 1;
     mRotation.mAngleY = gAngleBySide[mFacing];
@@ -465,14 +478,14 @@ struct Init {
         const WTurntableFn &advanceFindObject = &WTurntable::AdvanceFindObject;
         const WTurntableFn &enterRotateNodesAndFlipAfterObjectGone = &WTurntable::EnterRotateNodesAndFlip;
         const WTurntableFn &enterFindObject = &WTurntable::EnterFindObject;
-        gStateEnterFuncs[0] = enterFindObject;
-        gStateEnterFuncs[1] = enterRotateNodesAndFlipAfterFindObject;
-        gStateEnterFuncs[2] = enterFindAfterObjectGone;
-        gStateEnterFuncs[3] = enterRotateNodesAndFlipAfterObjectGone;
-        gStateAdvanceFuncs[0] = advanceFindObject;
-        gStateAdvanceFuncs[1] = advanceRotateNodesAndFlipAfterFindObject;
-        gStateAdvanceFuncs[2] = advanceFindAfterObjectGone;
-        gStateAdvanceFuncs[3] = advanceRotateNodesAndFlipAfterObjectGone;
+        gStateEnterFuncs[WTURNTABLE_STATE_FIND_OBJECT] = enterFindObject;
+        gStateEnterFuncs[WTURNTABLE_STATE_ROTATE_AFTER_FIND] = enterRotateNodesAndFlipAfterFindObject;
+        gStateEnterFuncs[WTURNTABLE_STATE_FIND_AFTER_GONE] = enterFindAfterObjectGone;
+        gStateEnterFuncs[WTURNTABLE_STATE_ROTATE_AFTER_GONE] = enterRotateNodesAndFlipAfterObjectGone;
+        gStateAdvanceFuncs[WTURNTABLE_STATE_FIND_OBJECT] = advanceFindObject;
+        gStateAdvanceFuncs[WTURNTABLE_STATE_ROTATE_AFTER_FIND] = advanceRotateNodesAndFlipAfterFindObject;
+        gStateAdvanceFuncs[WTURNTABLE_STATE_FIND_AFTER_GONE] = advanceFindAfterObjectGone;
+        gStateAdvanceFuncs[WTURNTABLE_STATE_ROTATE_AFTER_GONE] = advanceRotateNodesAndFlipAfterObjectGone;
     }
 };
 

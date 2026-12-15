@@ -52,6 +52,10 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+// mClaimStep during AdvanceUntilPlayerCarried.
+#define W_CANNON_CLAIM_STEP_TRY_CLAIM 0
+#define W_CANNON_CLAIM_STEP_WAIT_FOR_APPROACH 1
+
 enum {
     HANDLER_ADVANCE_NODE_ANGLE_TO_LIMIT_STATE,
     HANDLER_ADVANCE_LAUNCH_PLAYER_STATE,
@@ -129,13 +133,13 @@ void RecordWCannonNearbyPlayer(WCannon *cannon, SlotPlayer *player) {
 BOOL WCannon::AdvanceUntilPlayerCarried() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mClaimStep = 0;
+        mClaimStep = W_CANNON_CLAIM_STEP_TRY_CLAIM;
     } else if (mCurrentFuncStep != -1) {
-        if (mClaimStep == 0) {
+        if (mClaimStep == W_CANNON_CLAIM_STEP_TRY_CLAIM) {
             if (mHasNearbyPlayer != 0) {
                 SlotPlayer *player = GetObjectBySlot(mNearbySlot);
                 if (player->TryClaimForApproach() != 0) {
-                    mClaimStep = 1;
+                    mClaimStep = W_CANNON_CLAIM_STEP_WAIT_FOR_APPROACH;
                     Vector *playerPos = &player->mPos;
                     Vector playerPosAtClaim = *playerPos;
                     Vector approachTarget = playerPosAtClaim;
@@ -146,7 +150,7 @@ BOOL WCannon::AdvanceUntilPlayerCarried() {
                     gCourseGateFlags = gCourseGateFlags | 0x10;
                 }
             }
-        } else if (mClaimStep == 1) {
+        } else if (mClaimStep == W_CANNON_CLAIM_STEP_WAIT_FOR_APPROACH) {
             SlotPlayer *nearbyPlayer = GetObjectBySlot(mNearbySlot);
             if ((nearbyPlayer->mUnk_77c & PLAYER_FLAG_APPROACH_DONE) != 0) {
                 mCarriedSlot = mNearbySlot;

@@ -34,11 +34,11 @@ void Lift::InitScale() {
     mScaleFactor = 0;
     mScaleAmplitude = 0x1000;
     mScaleAngle = 0;
-    mScaleState = 0;
+    mScaleState = LIFT_SCALE_STATE_HIDDEN;
 }
 
 void Lift::AdvanceScale() {
-    if (mScaleState == 1) {
+    if (mScaleState == LIFT_SCALE_STATE_WAVE) {
         s16 amplitude = mScaleAmplitude;
         s32 nextAmplitude = amplitude - ((amplitude >> 4) + 0x80);
         if (nextAmplitude < 0) {
@@ -46,7 +46,7 @@ void Lift::AdvanceScale() {
         }
         s32 scaleValue;
         if (nextAmplitude == 0) {
-            mScaleState = 2;
+            mScaleState = LIFT_SCALE_STATE_FULL;
             scaleValue = 0x1000;
         } else {
             u16 nextAngle = mScaleAngle + 0x1000;
@@ -60,11 +60,11 @@ void Lift::AdvanceScale() {
         mScale.x = scaleValue;
         mScale.y = scaleValue;
         mScale.z = scaleValue;
-    } else if (mScaleState == 3) {
+    } else if (mScaleState == LIFT_SCALE_STATE_SHRINK) {
         s32 shrunkScale = mScaleFactor - 0x1c0;
         if (shrunkScale <= 0x200) {
             shrunkScale = 0;
-            mScaleState = 0;
+            mScaleState = LIFT_SCALE_STATE_HIDDEN;
         }
         mScaleFactor = shrunkScale;
         mScale.x = shrunkScale;
@@ -77,14 +77,14 @@ void Lift::StartScaleWave() {
     mScaleFactor = 0;
     mScaleAmplitude = 0x1000;
     mScaleAngle = ANGLE_EIGHTH_TURN;
-    mScaleState = 1;
+    mScaleState = LIFT_SCALE_STATE_WAVE;
 }
 
 void Lift::StartScaleShrink() {
     if (mScaleFactor != 0) {
-        mScaleState = 3;
+        mScaleState = LIFT_SCALE_STATE_SHRINK;
     } else {
-        mScaleState = 0;
+        mScaleState = LIFT_SCALE_STATE_HIDDEN;
     }
 }
 
@@ -93,7 +93,7 @@ void Lift::SetFullScale() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mScaleState = 2;
+    mScaleState = LIFT_SCALE_STATE_FULL;
 }
 
 void Lift::UpdateFollowerSpeed() {

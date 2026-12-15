@@ -58,7 +58,7 @@ s32 SquareLift::TryInitOnCreate() {
 }
 
 s32 SquareLift::DrawObject() {
-    if (mScaleState != 0) {
+    if (mScaleState != LIFT_SCALE_STATE_HIDDEN) {
         WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
         ConcatRotationMatrixZ(&gScratchMatrix, mRotation.mAngleZ);
         mSquareLiftNsbmd.mDrawMatrix = gScratchMatrix;
