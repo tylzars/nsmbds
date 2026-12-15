@@ -1,4 +1,5 @@
 #include "ov070/keronpa_body.h"
+#include "fixed12.h"
 #include "ov070/keronpa_creator.h"
 #include "main/sound_requests.h"
 #include "ov000/reactive_object.h"

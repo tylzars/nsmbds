@@ -1,4 +1,5 @@
 #include "ov129/multi_dice_scene.h"
+#include "main/course_table.h"
 #include "main/unk_types.h"
 #include "ov129/data_ov129.h"
 #include "ov129/multi_player_card_scene.h"

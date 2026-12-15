@@ -8,6 +8,7 @@
 #include "main/file_slot.h"
 #include "main/file_slot_loading.h"
 #include "main/unk_types.h"
+#include "main/save_blocks.h"
 #include "ov000/tile_map_view_display_layers.h"
 #include "ov008/unk_types.h"
 #include "ov008/world_map_scene.h"

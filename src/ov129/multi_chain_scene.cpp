@@ -1,4 +1,5 @@
 #include "ov129/multi_chain_scene.h"
+#include "main/course_table.h"
 #include "ov130/frame_sequence.h"
 #include "ov130/model_render_default_scale.h"
 #include "types.h"

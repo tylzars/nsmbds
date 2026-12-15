@@ -1,5 +1,6 @@
 #include "main/sub_oam_entries.h"
 #include "main/view_bounds_checks.h"
+#include "main/file_slot.h"
 #include "main/kind_overlays.h"
 #include "main/main_oam_entries.h"
 #include "types.h"

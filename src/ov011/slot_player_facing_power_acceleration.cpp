@@ -1,4 +1,5 @@
 #include "ov011/data_ov011.h"
+#include "main/text_reader_and_canvas.h"
 #include "ov011/slot_player_facing_power_acceleration.h"
 
 const s16 gBlueShellFacingAngles[2] = {0x4000, -0x4000};

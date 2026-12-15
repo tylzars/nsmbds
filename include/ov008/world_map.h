@@ -1,17 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/model_render.h"
-#include "code_0205339c.h"
-#include "main/frame_counter.h"
-#include "code_0205a390.h"
-#include "code_02057b94.h"
-#include "ov011/unk_types.h"
 #include "ov011/character_model.h"
-#include "ov008/unk_types.h"
 #include "ov008/scripted_cursor.h"
 #include "ov008/world_select_camera.h"
-#include "code_0206f3bc.h"
 
 class WorldMap;
 

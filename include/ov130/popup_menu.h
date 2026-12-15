@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "ov130/menu_widgets.h"
-#include "code_0206f3bc.h"
 
 class MenuButton : public MovingWidget {
 public:

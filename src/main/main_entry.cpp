@@ -1,5 +1,6 @@
 #pragma dont_inline on
 
+#include "main/file_slot.h"
 #include "main/second_startup_screen.h"
 #include "main/system_init_and_sleep.h"
 #include "ov001/unk_types.h"

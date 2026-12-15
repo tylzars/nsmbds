@@ -1,4 +1,5 @@
 #include "ov010/course_camera.h"
+#include "fixed12.h"
 #include "ov010/model_object.h"
 #include "ov010/animated_model_object.h"
 #include "ov010/bulge_curve_strip.h"

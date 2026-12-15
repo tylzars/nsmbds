@@ -1,4 +1,6 @@
 #include "ov025/pukupuku.h"
+#include "main/save_blocks.h"
+#include "fixed12.h"
 #include "ov025/unk_types.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov010/slot_player.h"

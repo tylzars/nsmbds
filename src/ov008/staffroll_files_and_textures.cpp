@@ -1,4 +1,5 @@
 #include "ov008/staffroll_files_and_textures.h"
+#include "main/save_blocks.h"
 #include "ov008/staffroll_queued_uploads.h"
 #include "types.h"
 #include "registers.h"

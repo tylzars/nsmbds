@@ -1,22 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov127/unk_types.h"
 #include "ov129/multi_ribbon_character.h"
-#include "main/end_fade_process.h"
-#include "main/sub_oam_entries.h"
-#include "main/plane_vector.h"
-#include "autoload_2/object_lists.h"
-#include "autoload_2/approach_target_values.h"
-#include "autoload_2/process_create_delete.h"
-#include "autoload_2/process_kinds.h"
-#include "itcm/irq_wake.h"
-#include "code_0204430c.h"
-#include "main/scene_hooks.h"
-#include "code_0206c648.h"
-#include "main/screen_oam.h"
-#include "ov130/mgvs_sound_ids.h"
-#include "ov127/data_ov127.h"
 
 class AnimationFile;
 class ModelFile;

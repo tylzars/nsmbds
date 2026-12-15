@@ -1,6 +1,7 @@
 #include "ov000/tile_contact_find.h"
 #include "autoload_3/course_tables_rect_entries.h"
 #include "ov011/slot_player_state.h"
+#include "fixed12.h"
 #include "itcm/tile_contact_itcm.h"
 #include "ov000/tile_contact.h"
 #include "types.h"

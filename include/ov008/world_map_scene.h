@@ -2,20 +2,6 @@
 
 #include "types.h"
 #include "main/emitter_managers.h"
-#include "main/textured_strip.h"
-#include "code_0204f4e0.h"
-#include "code_0204e924.h"
-#include "code_0206b7b8.h"
-#include "ov000/unk_types.h"
-#include "main/second_startup_screen.h"
-#include "main/file_slot.h"
-#include "main/slot_players.h"
-#include "main/model_render.h"
-#include "code_0205339c.h"
-#include "main/frame_counter.h"
-#include "code_0205a390.h"
-#include "code_02057b94.h"
-#include "ov008/world_select_ring.h"
 
 class Vector;
 

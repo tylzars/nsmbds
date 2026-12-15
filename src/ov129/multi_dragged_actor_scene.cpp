@@ -1,5 +1,6 @@
 #include "autoload_2/sine_table.h"
 #include "ov129/supply_sequence_images.h"
+#include "main/course_table.h"
 #include "ov129/multi_missile_scene.h"
 #include "types.h"
 #include "ov129/unk_types.h"

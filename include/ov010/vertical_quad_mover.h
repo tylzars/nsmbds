@@ -1,9 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "main/second_startup_screen.h"
-#include "ov010/unk_types.h"
-#include "ov010/tile_follower_platform_scale.h"
 #include "ov010/horizontal_quad_mover.h"
 
 struct ProcessKindRecord;

@@ -1,10 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "autoload_2/process_create_delete.h"
 #include "ov010/unk_types.h"
-#include "code_0206f53c.h"
-#include "code_0206b7b8.h"
+#include "ov000/reactive_object.h"
 
 struct TilePointRecord;
 

@@ -6,6 +6,8 @@
 #include "autoload_3/data_02085a04.h"
 #include "autoload_3/data_02087630.h"
 #include "ov000/course_scene.h"
+#include "fixed12.h"
+#include "main/smoothed_value.h"
 #include "main/screen_transition_process.h"
 #include "main/frame_counter.h"
 #include "registers.h"

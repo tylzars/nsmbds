@@ -1,4 +1,5 @@
 #include "ov130/entry_pick_screen.h"
+#include "ov127/unk_types.h"
 #include "types.h"
 #include "ov130/frame_sequence.h"
 #include "ov130/model_render_default_scale.h"

@@ -1,4 +1,5 @@
 #include "ov043/pot_koopa_jr.h"
+#include "fixed12.h"
 #include "ov040/peach_and_sign.h"
 #include "main/sound_requests.h"
 #include "ov043/unk_types.h"

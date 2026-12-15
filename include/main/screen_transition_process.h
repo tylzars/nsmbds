@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "main/second_startup_screen.h"
 
 class ScreenTransition;
 

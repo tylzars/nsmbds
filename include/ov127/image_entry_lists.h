@@ -1,8 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_02097ed8.h"
-#include "code_02072498.h"
 
 typedef struct ImageEntryLists {
     /* 00 */ void *mFirstFrameEntries;

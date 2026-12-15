@@ -1,4 +1,5 @@
 #include "ov020/damaging_edge_mover.h"
+#include "main/save_blocks.h"
 #include "ov020/unk_types.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov011/slot_player_state.h"

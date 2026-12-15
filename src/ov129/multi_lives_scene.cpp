@@ -1,4 +1,6 @@
 #include "ov129/multi_lives_scene.h"
+#include "main/course_table.h"
+#include "ov130/mgvs_sound_ids.h"
 #include "registers.h"
 #include "main/textured_strip.h"
 #include "main/nameplate_screen.h"

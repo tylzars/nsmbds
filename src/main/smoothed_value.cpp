@@ -1,4 +1,6 @@
 #include "main/smoothed_value.h"
+#include "main/file_slot.h"
+#include "autoload_2/object_lists.h"
 #include "main/sound_requests.h"
 #include "autoload_3/data_02088b4c.h"
 #include "types.h"

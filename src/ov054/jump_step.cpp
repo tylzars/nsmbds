@@ -1,4 +1,5 @@
 #include "ov054/jump_step.h"
+#include "fixed12.h"
 #include "main/sound_requests.h"
 #include "ov054/star_coin.h"
 #include "main/file_slot.h"

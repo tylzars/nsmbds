@@ -1,4 +1,5 @@
 #include "ov089/seesaw.h"
+#include "main/smoothed_value.h"
 #include "ov000/reactive_object.h"
 #include "main/sub_screen_animation.h"
 #include "types.h"

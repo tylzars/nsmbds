@@ -1,4 +1,7 @@
 #include "ov129/multi_missile_scene.h"
+#include "main/slot_players.h"
+#include "main/course_table.h"
+#include "code_0204f4e0.h"
 #include "ov129/multi_missile_scene_entries.h"
 #include "types.h"
 #include "ov129/unk_types.h"

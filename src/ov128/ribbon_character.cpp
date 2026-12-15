@@ -6,6 +6,8 @@
 #include "main/file_slot.h"
 #include "autoload_2/vector.h"
 #include "ov128/roamer_trap_scene.h"
+#include "main/slot_players.h"
+#include "ov130/mgvs_sound_ids.h"
 #include "ov128/roamer_start_kind_by_pattern.h"
 #include "ov128/ribbon_scene.h"
 #include "ov128/ribbon_scene_side_blink_oam_entries.h"

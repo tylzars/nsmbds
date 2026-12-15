@@ -1,4 +1,6 @@
 #include "ov020/pickup_coin.h"
+#include "main/smoothed_value.h"
+#include "main/unk_types.h"
 #include "ov020/unk_types.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov011/slot_player_state.h"

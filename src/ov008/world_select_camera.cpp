@@ -1,4 +1,5 @@
 #include "ov008/world_select_camera.h"
+#include "main/slot_players.h"
 #include "ov008/save_slot_scene.h"
 #include "autoload_2/process_create_delete.h"
 #include "autoload_3/scratch_matrix.h"

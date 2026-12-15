@@ -1,4 +1,5 @@
 #include "ov129/multi_pair_scene.h"
+#include "main/course_table.h"
 #include "ov129/data_ov129.h"
 #include "ov129/multi_rising_target_scene.h"
 #include "types.h"

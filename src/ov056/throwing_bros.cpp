@@ -1,4 +1,5 @@
 #include "ov056/throwing_bros.h"
+#include "autoload_2/process_kinds.h"
 #include "main/sound_requests.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov056/unk_types.h"

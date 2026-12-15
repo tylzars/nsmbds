@@ -1,4 +1,6 @@
 #include "ov054/flag_toggle_block.h"
+#include "main/smoothed_value.h"
+#include "ov011/data_ov011.h"
 #include "ov054/unk_types.h"
 #include "ov000/reactive_object.h"
 #include "types.h"

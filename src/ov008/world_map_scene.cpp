@@ -3,6 +3,7 @@
 #include "autoload_3/course_node_bits.h"
 #include "ov008/world_map_camera.h"
 #include "ov008/world_map.h"
+#include "ov008/unk_types.h"
 #include "types.h"
 #include "main/sub_oam_entries.h"
 #include "ov008/world_select_camera.h"

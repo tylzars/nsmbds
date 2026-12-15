@@ -1,6 +1,7 @@
 #include "ov057/wanwan_chain.h"
 #include "main/sound_requests.h"
 #include "ov057/unk_types.h"
+#include "fixed12.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"
 #include "ov010/path_progress_tracker.h"

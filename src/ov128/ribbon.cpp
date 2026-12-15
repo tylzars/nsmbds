@@ -15,6 +15,7 @@
 #include "itcm/irq_wake.h"
 #include "main/line_rider.h"
 #include "ov128/unk_types.h"
+#include "ov130/mgvs_sound_ids.h"
 #include "registers.h"
 #include "code_01ffbcac.h"
 #include "code_02061d7c.h"

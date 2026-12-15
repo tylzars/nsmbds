@@ -1,4 +1,5 @@
 #include "ov054/flying_block.h"
+#include "fixed12.h"
 #include "ov054/unk_types.h"
 #include "types.h"
 #include "main/sound_requests.h"

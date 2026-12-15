@@ -1,4 +1,5 @@
 #include "ov101/burner_1_x_6.h"
+#include "fixed12.h"
 #include "main/sound_requests.h"
 #include "ov000/reactive_object.h"
 #include "ov000/course_scene.h"

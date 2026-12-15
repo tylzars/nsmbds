@@ -1,4 +1,5 @@
 #include "ov088/lift_drawer.h"
+#include "fixed12.h"
 #include "registers.h"
 #include "ov000/reactive_object.h"
 #include "ov000/collider.h"

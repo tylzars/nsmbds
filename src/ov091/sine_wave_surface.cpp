@@ -1,4 +1,5 @@
 #include "ov091/wave_surface.h"
+#include "fixed12.h"
 #include "registers.h"
 #include "ov000/reactive_object.h"
 #include "main/display_and_geometry_init.h"

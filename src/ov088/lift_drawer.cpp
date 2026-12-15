@@ -1,4 +1,5 @@
 #include "ov088/lift_drawer.h"
+#include "ov010/unk_types.h"
 #include "registers.h"
 #include "ov010/rotating_platform.h"
 #include "ov010/three_part_quad.h"

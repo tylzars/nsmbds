@@ -1,4 +1,5 @@
 #include "ov008/fixed_orthographic_camera.h"
+#include "main/save_blocks.h"
 #include "ov008/staffroll_scene.h"
 #include "ov008/line_glyphs.h"
 #include "ov008/staffroll_files_and_textures.h"

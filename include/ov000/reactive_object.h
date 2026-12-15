@@ -1,23 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "autoload_2/process_kinds.h"
 #include "ov000/tile_contact.h"
-#include "ov000/tile_contact_find.h"
 #include "main/line_attachment.h"
-#include "main/plane_vector.h"
-#include "main/file_slot.h"
-#include "autoload_2/object_lists.h"
-#include "autoload_2/approach_target_values.h"
-#include "autoload_2/process_create_delete.h"
-#include "itcm/irq_wake.h"
-#include "code_0204baf0.h"
-#include "itcm/tile_contact_itcm.h"
 #include "ov000/unk_types.h"
 #include "main/slot_players.h"
-#include "main/second_startup_screen.h"
-#include "main/textured_strip.h"
-#include "fixed12.h"
 
 struct ObjectEntry;
 struct ObjectKindRow;

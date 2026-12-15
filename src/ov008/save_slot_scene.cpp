@@ -1,4 +1,5 @@
 #include "ov008/save_slot_scene.h"
+#include "main/save_blocks.h"
 #include "autoload_2/process_create_delete.h"
 #include "autoload_3/data_02087630.h"
 #include "autoload_3/data_02087650.h"

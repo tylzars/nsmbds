@@ -1,4 +1,6 @@
 #include "ov128/roamer_trap_scene.h"
+#include "main/course_table.h"
+#include "ov130/mgvs_sound_ids.h"
 #include "ov128/ribbon_scene.h"
 #include "types.h"
 #include "ov128/unk_types.h"

@@ -1,4 +1,5 @@
 #include "ov129/data_ov129.h"
+#include "ov130/model_render_default_scale.h"
 #include "ov129/board_third_tile_sequence_rows.h"
 
 s32 gThirdTileSequenceFrame1Image[2] = {0x401000e8, -0x4e65};

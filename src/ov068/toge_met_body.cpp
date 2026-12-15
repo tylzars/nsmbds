@@ -1,4 +1,5 @@
 #include "ov068/toge_met_body.h"
+#include "fixed12.h"
 #include "main/sound_requests.h"
 #include "ov000/reactive_object.h"
 #include "ov000/collider.h"

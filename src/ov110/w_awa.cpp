@@ -1,4 +1,5 @@
 #include "ov110/w_awa.h"
+#include "main/smoothed_value.h"
 #include "main/sound_requests.h"
 #include "ov000/reactive_object.h"
 #include "ov000/collider.h"

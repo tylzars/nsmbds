@@ -1,6 +1,7 @@
 #include "ov008/world_map_character_model.h"
 #include "main/file_slot_loading.h"
 #include "ov008/world_map.h"
+#include "ov011/unk_types.h"
 #include "ov011/character_model.h"
 #include "ov011/slot_player_facing_power_acceleration.h"
 #include "ov011/cap_model.h"

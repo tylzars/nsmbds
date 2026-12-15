@@ -1,9 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "autoload_2/process_create_delete.h"
 #include "main/end_fade_process.h"
-#include "ov130/menu_widgets.h"
 
 class SlidingPlayerNameplate;
 

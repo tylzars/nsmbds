@@ -1,4 +1,5 @@
 #include "ov087/w_maruta.h"
+#include "fixed12.h"
 #include "ov000/reactive_object.h"
 #include "ov000/collider.h"
 #include "types.h"

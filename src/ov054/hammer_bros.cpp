@@ -1,4 +1,5 @@
 #include "ov054/hammer_bros.h"
+#include "main/save_blocks.h"
 #include "main/sound_requests.h"
 #include "ov054/unk_types.h"
 #include "ov000/reactive_object.h"

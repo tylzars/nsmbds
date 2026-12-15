@@ -1,4 +1,5 @@
 #include "ov009/title_menu.h"
+#include "code_0204baf0.h"
 #include "main/sound_requests.h"
 #include "ov009/s_logo.h"
 #include "ov009/s_hana.h"

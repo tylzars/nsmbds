@@ -1,4 +1,5 @@
 #include "ov129/multi_ribbon.h"
+#include "main/course_table.h"
 #include "ov129/multi_token_scene.h"
 #include "types.h"
 #include "ov129/unk_types.h"

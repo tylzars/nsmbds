@@ -1,4 +1,5 @@
 #include "ov099/puyo_lift.h"
+#include "fixed12.h"
 #include "ov011/slot_player_state.h"
 #include "main/halt_screen_and_irq_wait.h"
 #include "main/display_and_geometry_init.h"

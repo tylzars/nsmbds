@@ -1,4 +1,5 @@
 #include "ov054/flag_gate.h"
+#include "main/smoothed_value.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"
 #include "ov010/path_progress_tracker.h"

@@ -1,4 +1,6 @@
 #include "ov028/koopa_jr.h"
+#include "fixed12.h"
+#include "main/smoothed_value.h"
 #include "main/sound_requests.h"
 #include "ov000/reactive_object.h"
 #include "ov010/slot_player.h"

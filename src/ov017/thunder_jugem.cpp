@@ -1,4 +1,6 @@
 #include "ov017/thunder_jugem.h"
+#include "fixed12.h"
+#include "main/smoothed_value.h"
 #include "types.h"
 #include "main/sound_requests.h"
 #include "ov000/reactive_object.h"

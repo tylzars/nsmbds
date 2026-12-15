@@ -1,4 +1,5 @@
 #include "ov010/quad_grid.h"
+#include "fixed12.h"
 #include "autoload_3/data_02085b10.h"
 #include "main/display_and_geometry_init.h"
 #include "types.h"

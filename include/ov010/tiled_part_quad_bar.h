@@ -3,7 +3,6 @@
 #include "types.h"
 #include "main/model_render.h"
 #include "ov000/reactive_object.h"
-#include "ov010/unk_types.h"
 #include "ov010/rotated_strip.h"
 
 class Vector;

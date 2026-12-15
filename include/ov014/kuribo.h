@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "ov010/animated_model_object.h"
+#include "main/second_startup_screen.h"
 
 struct TileBoundsRecord;
 

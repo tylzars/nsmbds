@@ -2,10 +2,6 @@
 
 #include "types.h"
 #include "main/model_render.h"
-#include "code_0205339c.h"
-#include "main/frame_counter.h"
-#include "code_0205a390.h"
-#include "code_02057b94.h"
 
 extern u8 gWordBase[];
 extern u32 gCircleEdgeTable[192];

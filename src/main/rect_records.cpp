@@ -1,4 +1,5 @@
 #include "main/view_bounds_checks.h"
+#include "main/file_slot.h"
 #include "main/rect_records.h"
 #include "main/course_table.h"
 #include "types.h"
@@ -7,6 +8,7 @@
 #include "autoload_3/course_tables_rect_entries.h"
 #include "autoload_3/data_02085a04.h"
 #include "main/display_and_geometry_init.h"
+#include "main/save_blocks.h"
 #include "main/sound_requests.h"
 #include "main/screen_transition.h"
 #include "main/file_loading.h"

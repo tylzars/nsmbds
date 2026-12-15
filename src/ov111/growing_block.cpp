@@ -11,6 +11,7 @@
 #include "ov000/reactive_object.h"
 #include "ov000/tile_contact_find.h"
 #include "main/main_oam_entries.h"
+#include "ov011/data_ov011.h"
 #include "main/unk_types.h"
 #include "ov000/tile_map_view_ov000.h"
 #include "ov010/unk_types.h"

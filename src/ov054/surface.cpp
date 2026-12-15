@@ -1,4 +1,7 @@
 #include "ov054/surface.h"
+#include "autoload_2/process_kinds.h"
+#include "fixed12.h"
+#include "main/smoothed_value.h"
 #include "types.h"
 #include "ov054/unk_types.h"
 #include "ov000/reactive_object.h"

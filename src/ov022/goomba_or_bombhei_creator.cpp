@@ -1,4 +1,5 @@
 #include "ov022/goomba_or_bombhei_creator.h"
+#include "autoload_2/process_kinds.h"
 #include "types.h"
 #include "ov000/reactive_object.h"
 #include "autoload_2/process_create_delete.h"

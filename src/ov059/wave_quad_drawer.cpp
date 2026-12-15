@@ -1,4 +1,6 @@
 #include "ov059/wave_quad_drawer.h"
+#include "ov000/reactive_object.h"
+#include "fixed12.h"
 #include "autoload_2/sine_table.h"
 #include "ov059/unk_types.h"
 #include "registers.h"

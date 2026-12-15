@@ -1,4 +1,5 @@
 #include "ov129/card_hand_scene.h"
+#include "main/course_table.h"
 #include "types.h"
 #include "ov129/data_ov129.h"
 #include "main/connection_callback_queue.h"

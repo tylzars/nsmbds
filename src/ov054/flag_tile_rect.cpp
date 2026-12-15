@@ -1,4 +1,5 @@
 #include "ov054/flag_tile_rect.h"
+#include "main/smoothed_value.h"
 #include "main/sound_requests.h"
 #include "ov054/unk_types.h"
 #include "ov000/reactive_object.h"

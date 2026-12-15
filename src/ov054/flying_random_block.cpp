@@ -1,4 +1,6 @@
 #include "ov054/flying_random_block.h"
+#include "main/save_blocks.h"
+#include "fixed12.h"
 #include "main/sound_requests.h"
 #include "ov054/unk_types.h"
 #include "ov010/slot_player.h"

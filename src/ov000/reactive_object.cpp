@@ -1,4 +1,5 @@
 #include "ov000/reactive_object.h"
+#include "fixed12.h"
 #include "main/sound_requests.h"
 #include "main/slot_players.h"
 #include "types.h"
@@ -7,6 +8,7 @@
 #include "code_020625d8.h"
 #include "registers.h"
 #include "ov011/slot_player_state.h"
+#include "main/smoothed_value.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"
 #include "ov010/path_progress_tracker.h"

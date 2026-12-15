@@ -1,4 +1,5 @@
 #include "ov130/hub_screen.h"
+#include "main/scene_hooks.h"
 #include "ov130/picked_entry_screen.h"
 #include "types.h"
 #include "ov130/sound_engine.h"

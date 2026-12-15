@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "ov000/camera_process.h"
 
 typedef struct AnimationRecord {
     /* 00 */ u32 mFileId;

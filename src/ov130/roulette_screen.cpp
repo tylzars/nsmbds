@@ -1,4 +1,5 @@
 #include "ov130/entry_screen.h"
+#include "main/scene_hooks.h"
 #include "ov130/roulette_screen.h"
 #include "types.h"
 #include "ov130/frame_sequence.h"

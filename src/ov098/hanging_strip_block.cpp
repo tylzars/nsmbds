@@ -1,4 +1,6 @@
 #include "ov098/hanging_strip_block.h"
+#include "main/smoothed_value.h"
+#include "ov010/content_object.h"
 #include "main/sound_requests.h"
 #include "ov000/reactive_object.h"
 #include "ov000/tile_map_view_ov000.h"

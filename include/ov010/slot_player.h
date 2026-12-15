@@ -2,14 +2,10 @@
 
 #include "types.h"
 #include "ov011/unk_types.h"
-#include "ov000/unk_types.h"
-#include "ov000/reactive_object.h"
 #include "main/line_rider.h"
-#include "main/plane_vector.h"
 #include "ov010/path_progress_tracker.h"
+#include "main/text_reader_and_canvas.h"
 #include "ov011/slot_player_state.h"
-#include "code_02072498.h"
-#include "code_02060510.h"
 
 struct PowerRow;
 struct ShootLaunch;

@@ -1,4 +1,5 @@
 #include "ov086/sand_tornado.h"
+#include "fixed12.h"
 #include "ov000/collider.h"
 #include "types.h"
 #include "ov000/tile_map_view_ov000.h"

@@ -2,18 +2,10 @@
 
 #include "types.h"
 #include "ov000/unk_types.h"
-#include "main/second_startup_screen.h"
-#include "main/file_slot.h"
-#include "main/slot_players.h"
-#include "main/model_render.h"
-#include "code_0205339c.h"
-#include "main/frame_counter.h"
-#include "code_0205a390.h"
-#include "code_02057b94.h"
-#include "ov008/world_map_camera.h"
-#include "ov008/fixed_orthographic_camera.h"
-#include "code_0206f3bc.h"
-#include "ov008/scripted_cursor.h"
+
+class FixedOrthographicCamera;
+
+class WorldMapCamera;
 
 struct ProcessKind;
 

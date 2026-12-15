@@ -8,6 +8,7 @@
 #include "main/parent_session_connection.h"
 #include "main/halt_snapshot.h"
 #include "main/system_init_and_sleep.h"
+#include "main/file_slot.h"
 #include "main/halt_screen_and_irq_wait.h"
 #include "main/file_loading.h"
 #include "main/wireless_connection_stages.h"

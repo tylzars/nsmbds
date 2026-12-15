@@ -1,7 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "autoload_2/object_lists.h"
+
+struct ObjectPassList;
+
+struct ObjectTree;
 
 class ObjectIdList;
 

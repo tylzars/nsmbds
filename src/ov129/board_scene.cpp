@@ -1,5 +1,7 @@
 #include "ov129/board_cell_switch_images.h"
+#include "main/course_table.h"
 #include "ov129/board_scene.h"
+#include "ov130/mgvs_sound_ids.h"
 #include "types.h"
 #include "ov129/board_scene_sequence_images.h"
 #include "ov129/board_elimination_drop_queue_images.h"

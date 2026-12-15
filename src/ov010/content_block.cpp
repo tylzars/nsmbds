@@ -1,4 +1,5 @@
 #include "ov010/content_object.h"
+#include "fixed12.h"
 #include "ov010/content_block.h"
 #include "ov010/content_object_value_tables.h"
 #include "ov000/reactive_object.h"
@@ -22,6 +23,7 @@
 #include "itcm/tile_contact_itcm.h"
 #include "main/sound_requests.h"
 #include "ov010/slot_player.h"
+#include "main/unk_types.h"
 #include "ov010/slot_zoom.h"
 #include "ov010/path_progress_tracker.h"
 #include "ov010/slot_shakes.h"

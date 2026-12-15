@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "main/sub_oam_entries.h"
+#include "main/view_bounds_checks.h"
 
 extern OamSourceEntry gSlotValueFixedPos0Entries[4];
 extern OamSourceEntry gSlotValueFixedPos1Entries[4];

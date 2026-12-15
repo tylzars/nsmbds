@@ -1,8 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "ov000/reactive_object.h"
-#include "main/second_startup_screen.h"
 #include "ov091/wave_surface.h"
 
 struct ProcessKindRecord;

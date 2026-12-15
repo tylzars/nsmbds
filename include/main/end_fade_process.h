@@ -3,9 +3,6 @@
 #include "main/brightness_fade.h"
 #include "main/kind_overlays.h"
 #include "autoload_2/process_create_delete.h"
-#include "main/text_reader_and_canvas.h"
-#include "ov011/data_ov011.h"
-#include "ov127/data_ov127.h"
 
 class Process;
 

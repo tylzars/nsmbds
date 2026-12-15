@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "main/sub_oam_entries.h"
 #include "ov127/touch_button_kind_entries.h"
 #include "ov127/touch_button_participant_kind_entry_lists.h"
 

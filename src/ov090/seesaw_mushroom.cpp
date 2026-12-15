@@ -1,4 +1,5 @@
 #include "ov090/seesaw_mushroom.h"
+#include "fixed12.h"
 #include "ov090/mushroom_drawers.h"
 #include "types.h"
 #include "registers.h"

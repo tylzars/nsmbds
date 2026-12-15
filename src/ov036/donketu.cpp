@@ -1,4 +1,5 @@
 #include "ov036/donketu.h"
+#include "fixed12.h"
 #include "ov000/reactive_object.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"

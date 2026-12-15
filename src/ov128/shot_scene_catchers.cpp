@@ -1,4 +1,6 @@
 #include "ov128/shot_scene_catchers.h"
+#include "main/course_table.h"
+#include "ov130/mgvs_sound_ids.h"
 #include "ov128/grid_scene.h"
 #include "types.h"
 #include "ov128/digit_glyph_entries.h"

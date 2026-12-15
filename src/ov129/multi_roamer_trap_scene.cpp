@@ -1,4 +1,6 @@
 #include "ov129/multi_roamer_trap_scene.h"
+#include "main/course_table.h"
+#include "ov130/mgvs_sound_ids.h"
 #include "ov129/reflecting_image_entries.h"
 #include "ov129/extra_entries_by_image_index.h"
 #include "ov129/multi_dragged_actor_scene.h"

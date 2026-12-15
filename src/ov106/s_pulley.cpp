@@ -1,4 +1,6 @@
 #include "ov106/n_lift_line_quad.h"
+#include "autoload_2/process_kinds.h"
+#include "ov010/load_three_part_quad_texture_file.h"
 #include "autoload_2/process_create_delete.h"
 #include "registers.h"
 #include "ov000/reactive_object.h"

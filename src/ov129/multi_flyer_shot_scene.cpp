@@ -1,4 +1,6 @@
 #include "ov129/multi_flyer_shot_scene.h"
+#include "main/course_table.h"
+#include "ov130/mgvs_sound_ids.h"
 #include "ov129/bonus_spark_images.h"
 #include "ov129/roamer_burst_contact_spark_images.h"
 #include "ov129/bonus_puff_images.h"

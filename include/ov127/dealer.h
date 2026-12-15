@@ -2,6 +2,8 @@
 
 #include "types.h"
 #include "ov130/model_render_default_scale.h"
+#include "main/file_slot.h"
+#include "code_0205803c.h"
 #include "ov130/animation_file.h"
 #include "ov127/unk_types.h"
 

@@ -23,6 +23,8 @@
 #include "ov000/selection_rows.h"
 #include "ov000/tile_map_view_display_layers.h"
 #include "ov054/course_intro_screen.h"
+#include "ov010/course_camera.h"
+#include "main/unk_types.h"
 #include "ov000/collider.h"
 #include "ov000/reactive_object.h"
 #include "ov010/slot_player.h"

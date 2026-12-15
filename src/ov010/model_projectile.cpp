@@ -1,4 +1,5 @@
 #include "ov010/model_projectile.h"
+#include "main/smoothed_value.h"
 #include "ov010/transient.h"
 #include "types.h"
 #include "ov010/unk_types.h"

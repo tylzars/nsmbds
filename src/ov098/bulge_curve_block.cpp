@@ -1,4 +1,6 @@
 #include "ov098/bulge_curve_block.h"
+#include "main/smoothed_value.h"
+#include "ov010/content_object.h"
 #include "ov000/reactive_object.h"
 #include "ov000/tile_map_view_ov000.h"
 #include "types.h"

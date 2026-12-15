@@ -6,6 +6,7 @@
 #include "ov000/tile_contact.h"
 #include "main/save_blocks.h"
 #include "ov010/slot_player.h"
+#include "main/unk_types.h"
 #include "ov010/slot_zoom.h"
 #include "ov010/path_progress_tracker.h"
 #include "ov010/slot_shakes.h"

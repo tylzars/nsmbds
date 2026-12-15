@@ -3,7 +3,6 @@
 #include "types.h"
 #include "main/model_render.h"
 #include "main/slot_players.h"
-#include "code_0206f3bc.h"
 
 class Vector;
 

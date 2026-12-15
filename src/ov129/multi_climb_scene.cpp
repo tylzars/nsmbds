@@ -1,5 +1,6 @@
 #include "types.h"
 #include "main/sub_screen_animation.h"
+#include "main/course_table.h"
 #include "main/file_slot.h"
 #include "main/nameplate_screen.h"
 #include "code_02060f04.h"

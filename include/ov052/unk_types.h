@@ -1,23 +1,9 @@
 #pragma once
 #include "types.h"
 #include "main/second_startup_screen.h"
-#include "main/sub_screen_animation.h"
-#include "main/file_slot.h"
-#include "main/s16_point_xy.h"
-#include "main/text_reader_and_canvas.h"
 #include "main/text_panel.h"
-#include "main/system_init_and_sleep.h"
-#include "main/connection_callback_queue.h"
-#include "main/sound_requests.h"
-#include "main/display_and_geometry_init.h"
-#include "code_02056c7c.h"
-#include "main/sub_oam_entries.h"
-#include "main/plane_vector.h"
-#include "autoload_2/object_lists.h"
-#include "autoload_2/approach_target_values.h"
-#include "autoload_2/process_create_delete.h"
-#include "autoload_2/process_kinds.h"
-#include "itcm/irq_wake.h"
+
+struct LayoutEntry;
 
 class SettingsScreen;
 

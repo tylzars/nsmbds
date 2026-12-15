@@ -1,8 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_02046644.h"
-#include "code_02048890.h"
 
 struct OamSourceEntry;
 

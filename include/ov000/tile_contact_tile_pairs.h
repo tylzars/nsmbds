@@ -2,7 +2,6 @@
 
 #include "types.h"
 #include "code_01ffe8e0.h"
-#include "code_02046644.h"
 
 class WorldObject;
 

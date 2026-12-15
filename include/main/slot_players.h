@@ -3,7 +3,6 @@
 #include "types.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/file_slot.h"
-#include "code_0205a050.h"
 
 struct BoundsRect;
 

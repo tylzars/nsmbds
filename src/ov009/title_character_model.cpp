@@ -1,4 +1,5 @@
 #include "ov009/title_character_model.h"
+#include "ov011/unk_types.h"
 #include "ov009/title_flasher.h"
 #include "ov009/title_koopajr.h"
 #include "ov009/shell_green_b.h"

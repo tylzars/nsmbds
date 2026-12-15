@@ -1,8 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_02048890.h"
-#include "code_02047f30.h"
 
 extern const s32 gRankRowLayoutYByCount[];
 

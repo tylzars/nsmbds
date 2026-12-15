@@ -1,6 +1,7 @@
 #include "types.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov000/reactive_object.h"
+#include "main/second_startup_screen.h"
 #include "main/sub_screen_animation.h"
 #include "main/file_slot.h"
 #include "main/line_attachment.h"

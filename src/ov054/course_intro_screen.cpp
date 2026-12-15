@@ -1,4 +1,6 @@
 #include "ov054/course_intro_screen.h"
+#include "main/save_blocks.h"
+#include "code_0204baf0.h"
 #include "main/sound_requests.h"
 #include "ov000/reactive_object.h"
 #include "ov010/slot_player.h"

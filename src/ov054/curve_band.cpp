@@ -1,4 +1,5 @@
 #include "ov054/curve_band.h"
+#include "fixed12.h"
 #include "types.h"
 #include "main/sound_requests.h"
 #include "ov010/slot_player.h"

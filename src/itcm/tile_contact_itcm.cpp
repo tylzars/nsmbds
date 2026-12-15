@@ -13,6 +13,7 @@
 #include "code_0204baf0.h"
 #include "ov000/unk_types.h"
 #include "ov000/tile_map_view_ov000.h"
+#include "main/frame_counter.h"
 #include "ov010/unk_types.h"
 #include "main/second_startup_screen.h"
 #include "main/unk_types.h"

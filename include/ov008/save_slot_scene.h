@@ -1,18 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "ov000/unk_types.h"
 #include "main/second_startup_screen.h"
-#include "main/file_slot.h"
-#include "main/slot_players.h"
-#include "main/model_render.h"
-#include "code_0205339c.h"
-#include "main/frame_counter.h"
-#include "code_0205a390.h"
-#include "code_02057b94.h"
-#include "ov008/world_select_camera.h"
-#include "ov008/world_select_ring.h"
-#include "ov008/world_select_scene.h"
 
 class Process;
 

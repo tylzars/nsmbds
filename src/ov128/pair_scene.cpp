@@ -1,4 +1,6 @@
 #include "ov128/pair_scene.h"
+#include "main/course_table.h"
+#include "ov130/mgvs_sound_ids.h"
 #include "types.h"
 #include "ov128/unk_types.h"
 #include "autoload_3/data_0208b4c4.h"

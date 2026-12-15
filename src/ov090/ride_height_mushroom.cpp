@@ -1,4 +1,5 @@
 #include "ov090/ride_height_mushroom.h"
+#include "main/smoothed_value.h"
 #include "ov090/mushroom_drawers.h"
 #include "types.h"
 #include "registers.h"

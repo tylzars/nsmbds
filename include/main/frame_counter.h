@@ -2,8 +2,6 @@
 
 #include "types.h"
 #include "code_02057ec0.h"
-#include "main/second_startup_screen.h"
-#include "main/save_blocks.h"
 
 class Vector;
 

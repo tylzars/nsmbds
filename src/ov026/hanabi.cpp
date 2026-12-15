@@ -1,4 +1,5 @@
 #include "ov026/hanabi.h"
+#include "main/save_blocks.h"
 #include "main/sound_requests.h"
 #include "ov000/reactive_object.h"
 #include "ov011/slot_player_state.h"

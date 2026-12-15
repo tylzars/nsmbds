@@ -1,4 +1,6 @@
 #include "ov040/koopa_key.h"
+#include "main/save_blocks.h"
+#include "ov049/plain_ride_height_mushroom.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/sound_requests.h"
 #include "ov000/reactive_object.h"

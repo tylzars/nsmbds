@@ -1,4 +1,6 @@
 #include "ov047/dossy.h"
+#include "fixed12.h"
+#include "main/smoothed_value.h"
 #include "types.h"
 #include "ov000/reactive_object.h"
 #include "ov010/unk_types.h"

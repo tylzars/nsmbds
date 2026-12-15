@@ -15,6 +15,7 @@
 #include "main/file_slot.h"
 #include "main/unk_types.h"
 #include "ov127/scene.h"
+#include "ov130/mgvs_sound_ids.h"
 #include "ov127/matrix_entry.h"
 #include "ov128/value_table_scene.h"
 #include "ov128/unk_types.h"

@@ -1,5 +1,6 @@
 #include "types.h"
 #include "ov034/battan.h"
+#include "fixed12.h"
 #include "ov034/unk_types.h"
 #include "ov000/reactive_object.h"
 #include "main/sound_requests.h"

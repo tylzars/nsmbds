@@ -1,4 +1,6 @@
 #include "ov129/multi_drop_bin_scene.h"
+#include "main/course_table.h"
+#include "ov130/mgvs_sound_ids.h"
 #include "autoload_2/sine_table.h"
 #include "ov129/data_ov129.h"
 #include "ov129/multi_ring_piece_scene.h"

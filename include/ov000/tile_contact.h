@@ -1,11 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "main/line_attachment.h"
 #include "ov000/tile_contact_find.h"
 #include "main/file_slot.h"
-#include "code_020685a8.h"
-#include "code_01ffe8e0.h"
+
+class LineAttachment;
 
 class QuadGrid;
 

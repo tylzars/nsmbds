@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "ov000/unk_types.h"
+#include "main/second_startup_screen.h"
 #include "ov042/killer_cannon.h"
 
 class Vector;

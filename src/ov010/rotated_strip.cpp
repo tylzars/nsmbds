@@ -1,4 +1,5 @@
 #include "ov010/tiled_part_quad_bar.h"
+#include "fixed12.h"
 #include "main/sound_requests.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"

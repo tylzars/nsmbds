@@ -1,4 +1,5 @@
 #include "ov082/i_yukidama.h"
+#include "fixed12.h"
 #include "main/sound_requests.h"
 #include "ov000/reactive_object.h"
 #include "ov000/collider.h"

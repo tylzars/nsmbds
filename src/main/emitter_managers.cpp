@@ -12,6 +12,7 @@
 #include "code_0204f4e0.h"
 #include "code_0204e924.h"
 #include "ov000/reactive_object.h"
+#include "code_0204baf0.h"
 #include "code_02044cc8.h"
 #include "main/file_ids.h"
 

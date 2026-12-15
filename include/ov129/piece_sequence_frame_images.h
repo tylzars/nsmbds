@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "ov130/model_render_default_scale.h"
+
+struct FrameSequenceRow;
 
 // code_0211e738_ov129
 extern s32 gPieceSequence0Frame0Image[];

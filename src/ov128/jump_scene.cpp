@@ -1,4 +1,6 @@
 #include "ov128/jump_scene.h"
+#include "main/course_table.h"
+#include "code_0204f4e0.h"
 #include "autoload_2/sine_table.h"
 #include "ov128/unk_types.h"
 #include "ov128/ribbon_scene.h"

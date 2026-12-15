@@ -1,5 +1,6 @@
 #include "autoload_2/sine_table.h"
 #include "ov129/multi_find_scene.h"
+#include "main/course_table.h"
 #include "ov129/multi_jump_scene.h"
 #include "types.h"
 #include "ov129/unk_types.h"

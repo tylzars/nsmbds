@@ -1,5 +1,6 @@
 #include "main/file_ids.h"
 #include "ov127/part_dropper.h"
+#include "main/slot_players.h"
 #include "autoload_3/scratch_matrix.h"
 #include "autoload_2/vector_arithmetic.h"
 #include "types.h"

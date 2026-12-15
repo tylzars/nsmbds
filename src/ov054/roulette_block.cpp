@@ -1,4 +1,6 @@
 #include "ov054/roulette_block.h"
+#include "fixed12.h"
+#include "ov010/bulge_curve_strip.h"
 #include "main/sound_requests.h"
 #include "ov054/unk_types.h"
 #include "ov000/reactive_object.h"

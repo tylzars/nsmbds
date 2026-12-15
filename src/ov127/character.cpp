@@ -1,6 +1,8 @@
 #include "main/file_ids.h"
 #include "fixed12.h"
 #include "ov127/character.h"
+#include "main/slot_players.h"
+#include "ov130/mgvs_sound_ids.h"
 #include "ov127/floater.h"
 #include "types.h"
 #include "autoload_3/data_0208b4c4.h"

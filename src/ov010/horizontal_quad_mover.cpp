@@ -1,4 +1,5 @@
 #include "ov010/horizontal_quad_mover.h"
+#include "main/smoothed_value.h"
 #include "ov010/vertical_quad_mover.h"
 #include "ov010/nine_part_quad_object.h"
 #include "ov010/bounded_nine_part_quad_object.h"

@@ -1,4 +1,5 @@
 #include "ov040/koopa_jr_demo.h"
+#include "main/save_blocks.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov040/peach_and_sign.h"
 #include "main/sound_requests.h"

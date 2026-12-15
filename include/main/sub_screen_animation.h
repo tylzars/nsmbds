@@ -1,12 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_02072498.h"
-#include "code_02048890.h"
-#include "code_0206b7b8.h"
-#include "code_01ffe0e4.h"
-#include "main/second_startup_screen.h"
-#include "main/sub_oam_entries.h"
 
 struct EntryTable;
 struct EntryTableRow;

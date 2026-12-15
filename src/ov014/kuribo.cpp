@@ -6,6 +6,7 @@
 #include "ov000/reactive_object.h"
 #include "main/file_slot.h"
 #include "ov010/course_camera.h"
+#include "main/smoothed_value.h"
 #include "ov010/model_object.h"
 #include "ov010/animated_model_object.h"
 #include "ov010/bulge_curve_strip.h"

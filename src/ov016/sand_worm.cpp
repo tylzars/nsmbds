@@ -2,6 +2,7 @@
 #include "main/sound_requests.h"
 #include "ov000/reactive_object.h"
 #include "ov010/slot_player.h"
+#include "main/smoothed_value.h"
 #include "ov010/slot_zoom.h"
 #include "ov010/path_progress_tracker.h"
 #include "ov010/slot_shakes.h"

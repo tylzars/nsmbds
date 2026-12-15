@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_02046644.h"
 
 struct OamRecord {
     /* 00 */ u32 mUnk_00;

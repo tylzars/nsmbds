@@ -1,4 +1,5 @@
 #include "ov057/w_pile_quad.h"
+#include "autoload_2/process_kinds.h"
 #include "ov057/unk_types.h"
 #include "ov057/wanwan_anchor.h"
 #include "autoload_2/process_create_delete.h"

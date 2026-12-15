@@ -1,4 +1,6 @@
 #include "ov090/pulsing_mushroom.h"
+#include "fixed12.h"
+#include "main/save_blocks.h"
 #include "ov090/mushroom_drawers.h"
 #include "types.h"
 #include "registers.h"

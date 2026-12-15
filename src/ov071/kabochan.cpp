@@ -1,4 +1,5 @@
 #include "ov071/kabochan.h"
+#include "fixed12.h"
 #include "main/sound_requests.h"
 #include "ov000/collider.h"
 #include "types.h"

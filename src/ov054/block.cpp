@@ -1,4 +1,7 @@
 #include "ov054/block.h"
+#include "main/smoothed_value.h"
+#include "ov010/bulge_curve_strip.h"
+#include "main/unk_types.h"
 #include "main/sound_requests.h"
 #include "ov054/unk_types.h"
 #include "ov000/reactive_object.h"

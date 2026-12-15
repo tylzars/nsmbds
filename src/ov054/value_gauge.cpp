@@ -1,5 +1,6 @@
 #include "ov054/value_gauge.h"
 #include "ov010/slot_player.h"
+#include "fixed12.h"
 #include "ov010/slot_zoom.h"
 #include "ov010/path_progress_tracker.h"
 #include "ov010/slot_shakes.h"

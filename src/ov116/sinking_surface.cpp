@@ -1,4 +1,5 @@
 #include "ov116/surface_drawer.h"
+#include "fixed12.h"
 #include "ov116/mominoki.h"
 #include "registers.h"
 #include "ov000/reactive_object.h"

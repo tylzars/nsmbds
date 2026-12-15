@@ -1,4 +1,6 @@
 #include "ov098/sagging_rope.h"
+#include "ov054/unk_types.h"
+#include "ov011/slot_player_state.h"
 #include "main/file_slot_loading.h"
 #include "main/text_reader_and_canvas.h"
 #include "main/sub_oam_entries.h"

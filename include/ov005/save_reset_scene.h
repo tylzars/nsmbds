@@ -3,8 +3,6 @@
 #include "types.h"
 #include "main/second_startup_screen.h"
 #include "main/text_reader_and_canvas.h"
-#include "main/screen_transition_shape_model.h"
-#include "main/sub_oam_entries.h"
 
 struct ProcessKind;
 

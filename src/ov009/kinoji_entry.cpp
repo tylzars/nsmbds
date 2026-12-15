@@ -1,4 +1,5 @@
 #include "ov009/kinoji_entry.h"
+#include "autoload_2/process_kinds.h"
 #include "main/sound_requests.h"
 #include "ov009/unk_types.h"
 #include "autoload_3/scratch_matrix.h"

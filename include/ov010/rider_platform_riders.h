@@ -4,7 +4,6 @@
 #include "main/second_startup_screen.h"
 #include "ov000/reactive_object.h"
 #include "ov010/three_part_quad.h"
-#include "code_02070158.h"
 
 class Vector;
 

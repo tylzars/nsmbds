@@ -1,5 +1,6 @@
 #include "main/file_ids.h"
 #include "ov127/dealer.h"
+#include "ov130/mgvs_sound_ids.h"
 #include "types.h"
 #include "ov127/unk_types.h"
 #include "ov127/scene.h"

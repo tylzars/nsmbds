@@ -1,4 +1,5 @@
 #include "ov128/dragged_actor_scene.h"
+#include "main/course_table.h"
 #include "ov128/rising_target_scene.h"
 #include "types.h"
 #include "ov128/unk_types.h"

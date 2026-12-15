@@ -1,13 +1,7 @@
 #pragma once
 #include "types.h"
-#include "autoload_2/process_create_delete.h"
 #include "main/second_startup_screen.h"
-#include "code_0206f3bc.h"
-#include "main/screen_oam.h"
-#include "main/brightness_fade.h"
 #include "main/end_fade_process.h"
-#include "main/kind_overlays.h"
-#include "main/main_oam_entries.h"
 #include "ov001/no_level_fade.h"
 
 struct ProcessKind;

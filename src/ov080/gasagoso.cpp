@@ -1,4 +1,5 @@
 #include "ov080/gasagoso.h"
+#include "fixed12.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/sound_requests.h"
 #include "ov000/reactive_object.h"

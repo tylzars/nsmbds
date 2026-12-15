@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_0206b7b8.h"
 
 class ZeroVector {
 public:

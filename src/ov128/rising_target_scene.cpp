@@ -1,4 +1,6 @@
 #include "ov128/rising_target_scene.h"
+#include "main/course_table.h"
+#include "ov130/mgvs_sound_ids.h"
 #include "ov128/unk_types.h"
 #include "ov128/ball_scene.h"
 #include "types.h"

@@ -3,9 +3,6 @@
 #include "types.h"
 #include "code_02056c7c.h"
 #include "main/sub_oam_entries.h"
-#include "code_02072498.h"
-#include "main/wireless_connection_stages.h"
-#include "code_02048890.h"
 
 struct OamSourceEntry;
 

@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "ov011/data_ov011.h"
+#include "main/second_startup_screen.h"
 #include "main/sub_oam_entries.h"
 #include "main/view_bounds_checks.h"
 

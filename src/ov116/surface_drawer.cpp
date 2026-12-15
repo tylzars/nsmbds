@@ -1,4 +1,5 @@
 #include "ov116/surface_drawer.h"
+#include "ov011/slot_player_state.h"
 #include "registers.h"
 #include "ov010/hanging_strip.h"
 #include "ov010/rotating_platform.h"

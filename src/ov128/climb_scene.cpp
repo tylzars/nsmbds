@@ -1,4 +1,5 @@
 #include "ov128/climb_scene.h"
+#include "main/course_table.h"
 #include "types.h"
 #include "ov128/unk_types.h"
 #include "ov128/value_table_scene.h"

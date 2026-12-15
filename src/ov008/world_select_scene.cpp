@@ -1,4 +1,5 @@
 #include "ov008/world_select_scene.h"
+#include "main/save_blocks.h"
 #include "ov008/save_slot_scene.h"
 #include "ov000/reactive_object.h"
 #include "autoload_2/process_create_delete.h"

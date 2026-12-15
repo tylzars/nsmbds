@@ -1,5 +1,7 @@
 #include "ov128/chain.h"
 #include "ov128/jump_scene.h"
+#include "main/course_table.h"
+#include "ov130/mgvs_sound_ids.h"
 #include "ov128/ribbon_scene.h"
 #include "ov128/find_scene.h"
 #include "types.h"

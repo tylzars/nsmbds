@@ -1,4 +1,6 @@
 #include "ov107/pendulum_chain.h"
+#include "main/save_blocks.h"
+#include "fixed12.h"
 #include "main/slot_players.h"
 #include "types.h"
 #include "main/file_slot.h"

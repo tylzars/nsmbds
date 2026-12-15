@@ -1,15 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "ov011/unk_types.h"
 #include "ov011/character_model.h"
-#include "ov011/data_ov011.h"
 #include "ov010/unk_types.h"
 #include "ov010/color_approach.h"
 #include "ov000/reactive_object.h"
-#include "main/file_slot.h"
-#include "code_0205339c.h"
-#include "ov054/tobira.h"
 
 struct PowerRecord;
 

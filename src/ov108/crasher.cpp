@@ -1,4 +1,5 @@
 #include "ov108/crasher.h"
+#include "fixed12.h"
 #include "main/sound_requests.h"
 #include "ov108/unk_types.h"
 #include "ov000/reactive_object.h"

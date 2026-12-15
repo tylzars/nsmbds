@@ -1,5 +1,8 @@
 #include "autoload_2/sine_table.h"
 #include "ov129/multi_jump_scene.h"
+#include "main/course_table.h"
+#include "ov130/mgvs_sound_ids.h"
+#include "code_0204f4e0.h"
 #include "ov129/multi_lives_indicator_icon_entries.h"
 #include "ov129/multi_lives_scene.h"
 #include "types.h"

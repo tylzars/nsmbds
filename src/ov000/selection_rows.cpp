@@ -14,6 +14,7 @@
 #include "main/sound_requests.h"
 #include "main/unk_types.h"
 #include "ov000/tile_map_view_display_layers.h"
+#include "main/textured_strip.h"
 #include "registers.h"
 #include "code_0205582c.h"
 #include "main/input_repeat.h"

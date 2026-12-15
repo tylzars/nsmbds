@@ -1,4 +1,6 @@
 #include "ov129/multi_player_card_scene.h"
+#include "main/course_table.h"
+#include "ov130/mgvs_sound_ids.h"
 #include "ov129/multi_dice_scene.h"
 #include "ov129/suit_order_by_suit.h"
 #include "types.h"

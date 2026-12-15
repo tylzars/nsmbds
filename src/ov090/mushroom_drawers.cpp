@@ -1,4 +1,5 @@
 #include "ov090/mushroom_drawers.h"
+#include "fixed12.h"
 #include "types.h"
 #include "ov090/rocking_mushroom_drawer.h"
 #include "registers.h"

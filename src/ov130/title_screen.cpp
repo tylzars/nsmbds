@@ -1,4 +1,6 @@
 #include "ov130/title_screen.h"
+#include "main/scene_hooks.h"
+#include "ov127/unk_types.h"
 #include "ov130/sound_engine.h"
 #include "ov130/object_archive_loading.h"
 #include "types.h"

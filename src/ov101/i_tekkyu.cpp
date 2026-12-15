@@ -1,4 +1,5 @@
 #include "ov101/i_tekkyu.h"
+#include "fixed12.h"
 #include "ov000/reactive_object.h"
 #include "ov000/course_scene.h"
 #include "types.h"

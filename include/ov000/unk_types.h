@@ -1,20 +1,8 @@
 #pragma once
-#include "code_0204baf0.h"
 #include "types.h"
-#include "main/second_startup_screen.h"
 #include "main/file_slot.h"
-#include "code_01ffc378.h"
-#include "code_01ffbbe0.h"
 #include "main/plane_vector.h"
-#include "autoload_2/object_lists.h"
-#include "autoload_2/approach_target_values.h"
-#include "autoload_2/process_create_delete.h"
-#include "autoload_2/process_kinds.h"
-#include "itcm/irq_wake.h"
-#include "code_0205803c.h"
-#include "code_0205339c.h"
 #include "ov000/sub_screen_panel.h"
-#include "ov000/sub_screen_panel_entries.h"
 #include "ov000/camera_process.h"
 
 class ReservedByte;

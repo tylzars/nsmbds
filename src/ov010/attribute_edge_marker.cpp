@@ -1,4 +1,5 @@
 #include "ov010/content_object.h"
+#include "main/smoothed_value.h"
 #include "ov010/content_block.h"
 #include "ov010/content_object_value_tables.h"
 #include "ov000/reactive_object.h"

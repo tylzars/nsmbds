@@ -1,4 +1,5 @@
 #include "ov038/crow.h"
+#include "fixed12.h"
 #include "ov038/unk_types.h"
 #include "ov000/reactive_object.h"
 #include "ov011/slot_player_state.h"

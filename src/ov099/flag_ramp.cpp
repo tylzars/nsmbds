@@ -2,6 +2,7 @@
 #include "types.h"
 #include "main/file_slot.h"
 #include "ov000/tile_map_view_ov000.h"
+#include "main/smoothed_value.h"
 #include "ov099/puyo_lift.h"
 #include "ov000/reactive_object.h"
 #include "ov000/tile_contact_find.h"

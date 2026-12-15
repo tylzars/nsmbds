@@ -1,4 +1,6 @@
 #include "ov071/balloon_teresa.h"
+#include "fixed12.h"
+#include "main/smoothed_value.h"
 #include "ov000/collider.h"
 #include "types.h"
 #include "ov000/reactive_object.h"

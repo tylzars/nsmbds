@@ -1,4 +1,5 @@
 #include "ov129/multi_draggable_card_scene.h"
+#include "main/course_table.h"
 #include "types.h"
 #include "ov129/unk_types.h"
 #include "ov129/card.h"

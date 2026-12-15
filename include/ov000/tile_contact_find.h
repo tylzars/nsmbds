@@ -2,8 +2,6 @@
 
 #include "types.h"
 #include "main/plane_vector.h"
-#include "code_02067510.h"
-#include "code_02068e38.h"
 
 struct Bounds;
 

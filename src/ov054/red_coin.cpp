@@ -1,4 +1,6 @@
 #include "ov054/course_intro_screen.h"
+#include "main/smoothed_value.h"
+#include "main/unk_types.h"
 #include "main/sound_requests.h"
 #include "ov000/reactive_object.h"
 #include "ov010/slot_player.h"

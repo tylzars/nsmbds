@@ -1,5 +1,6 @@
 #include "ov000/world_object.h"
 #include "ov000/course_scene.h"
+#include "fixed12.h"
 #include "types.h"
 #include "main/sound_requests.h"
 #include "code_020625d8.h"

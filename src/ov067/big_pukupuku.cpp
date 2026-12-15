@@ -1,4 +1,5 @@
 #include "ov067/big_pukupuku.h"
+#include "main/save_blocks.h"
 #include "main/sound_requests.h"
 #include "ov000/collider.h"
 #include "types.h"

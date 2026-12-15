@@ -81,26 +81,26 @@ __sinit_bulge_curve_block.cpp kind:function(arm,size=0x68) addr:0x02189374 local
 __sinit_hanging_strip_block.cpp kind:function(arm,size=0x68) addr:0x021893dc local
 .p__sinit_bulge_curve_block.cpp kind:data(word) addr:0x02189444 local
 .p__sinit_hanging_strip_block.cpp kind:data(word) addr:0x02189448 local
-@4273 kind:data(any) addr:0x02189460 local
-@4288 kind:data(any) addr:0x02189468 local
-@4275 kind:data(any) addr:0x02189470 local
+@3354 kind:data(any) addr:0x02189460 local
+@3369 kind:data(any) addr:0x02189468 local
+@3356 kind:data(any) addr:0x02189470 local
 gCurveRecord kind:data(any) addr:0x02189478 ambiguous
 gCurveBoundsRecord kind:data(any) addr:0x02189484
 _ZTV15BulgeCurveBlock kind:data(word[71]) addr:0x021894a0
-@4312 kind:data(any) addr:0x021895bc local
-@4327 kind:data(any) addr:0x021895c4 local
-@4314 kind:data(any) addr:0x021895cc local
+@3393 kind:data(any) addr:0x021895bc local
+@3408 kind:data(any) addr:0x021895c4 local
+@3395 kind:data(any) addr:0x021895cc local
 gStripRecord kind:data(any) addr:0x021895d4 ambiguous
 gStripBoundsRecord kind:data(any) addr:0x021895e0
 _ZTV17HangingStripBlock kind:data(word[71]) addr:0x021895fc
 gSaggingRopeRecord kind:data(any) addr:0x02189718 ambiguous
-@3722 kind:data(any) addr:0x02189838 local
-@3798 kind:data(any) addr:0x02189840 local
-@3805 kind:data(any) addr:0x02189848 local
-@3814 kind:data(any) addr:0x02189850 local
-@3769 kind:data(any) addr:0x02189858 local
-@3762 kind:data(any) addr:0x02189860 local
-@3732 kind:data(any) addr:0x02189868 local
+@2697 kind:data(any) addr:0x02189838 local
+@2773 kind:data(any) addr:0x02189840 local
+@2780 kind:data(any) addr:0x02189848 local
+@2789 kind:data(any) addr:0x02189850 local
+@2744 kind:data(any) addr:0x02189858 local
+@2737 kind:data(any) addr:0x02189860 local
+@2707 kind:data(any) addr:0x02189868 local
 gMHoleRecord kind:data(any) addr:0x02189870 ambiguous
 gCurveBrokenFuncEntry kind:bss addr:0x021899a0
 gCurveDefaultFuncEntry kind:bss addr:0x021899a8

@@ -1,4 +1,5 @@
 #include "ov129/multi_grid_scene.h"
+#include "main/course_table.h"
 #include "ov129/live_scene.h"
 #include "ov129/multi_find_scene.h"
 #include "types.h"

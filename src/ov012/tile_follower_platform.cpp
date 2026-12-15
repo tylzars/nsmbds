@@ -1,5 +1,6 @@
 #include "ov012/goal_flag.h"
 #include "ov012/yajirusi.h"
+#include "main/smoothed_value.h"
 #include "types.h"
 #include "ov010/course_camera.h"
 #include "ov010/model_object.h"

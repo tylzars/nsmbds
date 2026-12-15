@@ -1,5 +1,6 @@
 #include "main/file_ids.h"
 #include "ov127/floater.h"
+#include "ov130/mgvs_sound_ids.h"
 #include "types.h"
 #include "main/slot_players.h"
 #include "main/file_slot.h"

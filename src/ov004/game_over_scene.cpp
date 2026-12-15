@@ -1,4 +1,5 @@
 #include "ov004/game_over_scene.h"
+#include "autoload_2/process_kinds.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/display_and_geometry_init.h"
 #include "types.h"

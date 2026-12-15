@@ -5,6 +5,7 @@
 #include "main/frame_counter.h"
 #include "ov052/settings_screen.h"
 #include "ov011/slot_player_state.h"
+#include "main/unk_types.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"
 #include "ov010/path_progress_tracker.h"

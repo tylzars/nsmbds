@@ -1,4 +1,5 @@
 #include "ov010/model_projectile_fourth_kind_model.h"
+#include "fixed12.h"
 #include "ov010/model_projectile_bone_0_kind_model.h"
 #include "ov010/model_projectile.h"
 #include "ov010/countdown_timer.h"

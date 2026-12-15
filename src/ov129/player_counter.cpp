@@ -1,4 +1,5 @@
 #include "ov129/player_counter_tally.h"
+#include "ov130/mgvs_sound_ids.h"
 #include "main/connection_callback_queue.h"
 #include "ov127/scene.h"
 #include "ov129/unk_types.h"

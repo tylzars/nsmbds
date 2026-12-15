@@ -2,9 +2,6 @@
 
 #include "types.h"
 #include "main/plane_vector.h"
-#include "code_02070158.h"
-#include "code_02067510.h"
-#include "code_0206f53c.h"
 
 class PlaneVector;
 

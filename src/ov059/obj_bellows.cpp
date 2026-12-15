@@ -1,4 +1,5 @@
 #include "ov059/obj_bellows.h"
+#include "fixed12.h"
 #include "main/sound_requests.h"
 #include "ov059/unk_types.h"
 #include "autoload_3/scratch_matrix.h"

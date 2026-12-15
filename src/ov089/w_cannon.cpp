@@ -1,4 +1,5 @@
 #include "ov089/w_cannon.h"
+#include "main/save_blocks.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"
 #include "ov010/path_progress_tracker.h"

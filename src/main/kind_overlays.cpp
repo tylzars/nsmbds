@@ -1,5 +1,6 @@
 #include "main/kind_overlays.h"
 #include "main/main_oam_entries.h"
+#include "autoload_2/process_kinds.h"
 #include "types.h"
 #include "main/sub_oam_entries.h"
 #include "main/display_and_geometry_init.h"

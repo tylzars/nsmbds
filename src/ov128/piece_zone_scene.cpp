@@ -1,4 +1,6 @@
 #include "ov128/unk_types.h"
+#include "main/course_table.h"
+#include "ov130/mgvs_sound_ids.h"
 #include "registers.h"
 #include "ov128/piece_zone_scene.h"
 #include "types.h"

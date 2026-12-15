@@ -1,4 +1,5 @@
 #include "ov129/multi_catcher_scene.h"
+#include "main/course_table.h"
 #include "ov129/thrown_shot_rotated_entries.h"
 #include "ov129/multi_flyer_shot_scene.h"
 #include "types.h"

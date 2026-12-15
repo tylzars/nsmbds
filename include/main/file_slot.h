@@ -2,10 +2,6 @@
 
 #include "types.h"
 
-#include "autoload_2/object_lists.h"
-#include "autoload_2/approach_target_values.h"
-#include "autoload_2/process_create_delete.h"
-#include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
 #include "code_01ffc9dc.h"
 
@@ -148,8 +144,6 @@ public:
     Rotation();
     virtual ~Rotation() {}
 };
-
-#include "main/plane_vector.h"
 
 s32 AddCrossingRippleAndEmitters(Vector &pos, Vector *prevPos, s32 rippleAmplitudeIndex, BOOL startSpraySound);
 BOOL TryFindTileTopBelow(Vector &pos, Vector *out);

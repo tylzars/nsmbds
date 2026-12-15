@@ -2,18 +2,7 @@
 
 #include "types.h"
 #include "main/model_render.h"
-#include "code_0205339c.h"
-#include "main/frame_counter.h"
-#include "code_0205a390.h"
-#include "code_02057b94.h"
-#include "ov010/unk_types.h"
 #include "ov010/rotated_strip.h"
-#include "ov010/horizontal_quad_mover.h"
-#include "ov010/rider_platform.h"
-#include "ov010/platform_ref.h"
-#include "ov010/load_three_part_quad_texture_file.h"
-#include "autoload_2/process_create_delete.h"
-#include "main/file_slot.h"
 
 class Process;
 

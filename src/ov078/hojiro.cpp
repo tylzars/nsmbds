@@ -1,4 +1,5 @@
 #include "ov078/hojiro.h"
+#include "fixed12.h"
 #include "ov000/collider.h"
 #include "types.h"
 #include "ov000/reactive_object.h"

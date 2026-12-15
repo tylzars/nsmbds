@@ -1,4 +1,5 @@
 #include "ov008/world_map.h"
+#include "main/save_blocks.h"
 #include "ov008/unk_types.h"
 #include "ov008/world_map_scene.h"
 #include "ov008/scripted_cursor.h"

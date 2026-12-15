@@ -1,4 +1,5 @@
 #include "ov130/unk_types.h"
+#include "main/scene_hooks.h"
 #include "ov130/menu_widgets.h"
 #include "ov130/title_screen.h"
 #include "ov130/lobby_screen.h"
