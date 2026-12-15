@@ -17,18 +17,6 @@ public:
     /* 0xec */ u8 pad_ec[0x10];
 };
 
-struct RememberedMarkerOffsetMotion {
-    s32 AdvanceRememberedMarkerOffsetY();
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ s32 mRememberedMarkerPrevOffsetYFixed;
-// Incremented in each call of AdvanceRememberedMarkerOffsetY that returns 0; zero when the marker motion starts and
-// at each step of the coefficient index (zeroed before that call's increment).
-    /* 08 */ s32 mRememberedMarkerFrames;
-    /* 0c */ s32 mRememberedMarkerOffsetY;
-    /* 10 */ u8 pad_10[0x74 - 0x10];
-    /* 74 */ u8 mRememberedMarkerCoefficientIndex;
-};
-
 extern const s32 gRememberedMarkerLinearCoefficients[3];
 extern const u16 gSubBg1CycleTiles[4];
 extern const u8 gSubBg1PaletteOffsets[28];

@@ -84,6 +84,7 @@ class SubScreenPanel;
 typedef void (SubScreenPanel::*SubScreenPanelIndexFn)(s32);
 typedef void (SubScreenPanel::*SubScreenPanelVoidNoArgFn)();
 struct SubScreenPanel {
+    s32 AdvanceRememberedMarkerOffsetY();
     void AdvanceMarkerPulse();
     void ResetMarkerPulse();
     void CycleSubBg1ScreenAndPalette();
