@@ -16,6 +16,17 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+#define SHELL_GREEN_B_STATE_MOVE_LEFT_ON_CREATOR 0
+#define SHELL_GREEN_B_STATE_STOP_AT_LEFT_LIMIT 1
+#define SHELL_GREEN_B_STATE_VIEW_OSCILLATION 2
+#define SHELL_GREEN_B_STATE_HANA_ANIMATIONS 3
+
+// Frames in the oscillation state before the view oscillates, and the frames of the last state that start the animation
+// of the first and of the second hana.
+#define SHELL_GREEN_B_OSCILLATION_DELAY_FRAMES 0x1e
+#define SHELL_GREEN_B_FIRST_HANA_FRAME 4
+#define SHELL_GREEN_B_SECOND_HANA_FRAME 8
+
 ProcessKindRecord gShellGreenBRecord = {{CreateShellGreenB, 0x133, 0x12a}, LoadShellGreenBNsbmd};
 
 ShellGreenBFn gShellGreenBStateHandlerTable[4] = {
@@ -44,7 +55,7 @@ void ResetTitleShellGreenB(ShellGreenB *shellGreenB) {
     shellGreenB->mScale.y = 0x1932;
     shellGreenB->mScale.z = 0x1932;
     shellGreenB->mMoveSpeed = 0;
-    shellGreenB->SetState(0);
+    shellGreenB->SetState(SHELL_GREEN_B_STATE_MOVE_LEFT_ON_CREATOR);
 }
 
 BOOL ShellGreenB::TryCreateModelsOrLocateTexture() {
@@ -89,7 +100,7 @@ void ShellGreenB::MoveLeftOnCreatorState() {
     mMoveRotation.mAngleX = 0;
     mMoveRotation.mAngleY = -ANGLE_QUARTER_TURN;
     mMoveRotation.mAngleZ = 0;
-    SetState(1);
+    SetState(SHELL_GREEN_B_STATE_STOP_AT_LEFT_LIMIT);
 }
 
 void ShellGreenB::StopAtLeftLimit() {
@@ -99,25 +110,25 @@ void ShellGreenB::StopAtLeftLimit() {
     }
     mPos.x = -0x20000;
     mMoveSpeed = 0;
-    SetState(2);
+    SetState(SHELL_GREEN_B_STATE_VIEW_OSCILLATION);
 }
 
 void ShellGreenB::RequestViewOscillationAfterFrames() {
-    if (mStateFrames < 0x1e) {
+    if (mStateFrames < SHELL_GREEN_B_OSCILLATION_DELAY_FRAMES) {
         return;
     }
     mCreator->mViewOscillation.RequestLargest();
     mCreator->SetState(TITLE_SEQUENCE_STATE_FIRST_CHARACTER_RIGHT_AFTER_FRAMES);
     StartSoundId(SE_AMB_OPDM_BABEL, NULL);
-    SetState(3);
+    SetState(SHELL_GREEN_B_STATE_HANA_ANIMATIONS);
 }
 
 void ShellGreenB::StartHanaAnimationsAtFrames() {
-    if (mStateFrames == 4) {
+    if (mStateFrames == SHELL_GREEN_B_FIRST_HANA_FRAME) {
         StartSHanaAnimationForObject(mCreator->mFirstHana, this, 1);
         return;
     }
-    if (mStateFrames != 8) {
+    if (mStateFrames != SHELL_GREEN_B_SECOND_HANA_FRAME) {
         return;
     }
     StartSHanaAnimationForObject(mCreator->mSecondHana, this, 1);

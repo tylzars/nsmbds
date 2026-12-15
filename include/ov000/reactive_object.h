@@ -119,9 +119,17 @@ enum FlagTimerSound { UNK_020986e0_A_0, UNK_020986e0_A_1 };
 #define REACTIVE_OBJECT_FLAG_BLOCK_BLUE_SHELL_SLIDE 0x400
 #define REACTIVE_OBJECT_FLAG_NO_SCALE_PULSE 0x4000
 // ReactiveObject.mBehaviorState: set when a KaitenWaku flip starts carrying the object; the flip end sets it back to 0.
+#define REACTIVE_OBJECT_STATE_NORMAL 0
+#define REACTIVE_OBJECT_STATE_UNUSED 1
 #define REACTIVE_OBJECT_STATE_FLIP_CARRIED 4
 #define REACTIVE_OBJECT_FLAG_CHECK_CENTER_SOLID 0x8000
 #define REACTIVE_OBJECT_THROW_REQUEST_SLIDE_AFTER 2
+// ReactiveObject.mThrowKind values, the indices of gThrowSpeedByKind; each picks the state a thrown object enters.
+#define REACTIVE_OBJECT_THROW_KIND_IN_PLACE 0
+#define REACTIVE_OBJECT_THROW_KIND_KEEP_SPEED 1
+// gNudgeKindBits bits: NudgeUpLight and NudgeUpHeavy.
+#define REACTIVE_OBJECT_NUDGE_KIND_LIGHT 1
+#define REACTIVE_OBJECT_NUDGE_KIND_HEAVY 2
 #define REACTIVE_OBJECT_STATE_DEFEATED_FLIGHT 2
 #define REACTIVE_OBJECT_STATE_SOUND_STARTED_FLIGHT 3
 #define REACTIVE_OBJECT_STATE_BEING_CARRIED 5

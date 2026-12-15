@@ -30,6 +30,17 @@
 #include "angle.h"
 #include "main/sound_ids.h"
 
+// Frames of mStateFrames that the states of the title characters wait before they act: the angle of the shrink starts,
+// the sound and animation start, the growth stops, the jump starts, the voice plays and the movement starts, and the
+// sound and animation start after the stop.
+#define TITLE_CHARACTER_ANGLE_DELAY_FRAMES 0x3c
+#define TITLE_CHARACTER_SOUND_DELAY_FRAMES 0x4c
+#define TITLE_CHARACTER_GROW_STOP_DELAY_FRAMES 0x28
+#define TITLE_CHARACTER_JUMP_DELAY_FRAMES 0x32
+#define TITLE_CHARACTER_YES_VOICE_FRAME 0x3c
+#define TITLE_CHARACTER_MOVE_DELAY_FRAMES 0x50
+#define TITLE_CHARACTER_STOP_SOUND_DELAY_FRAMES 0x78
+
 template <class T> struct TitleCharacterEmitterHalfwords {
     static const s16 sValues[2];
 };
@@ -250,7 +261,7 @@ void TitleCharacter::AdvanceShrinkAndIncreaseAngle() {
     mScale.x = shrunkScale;
     mScale.y = shrunkScale;
     mScale.z = shrunkScale;
-    if (mStateFrames > 0x3c) {
+    if (mStateFrames > TITLE_CHARACTER_ANGLE_DELAY_FRAMES) {
         mAngle += 0x180;
         mPos.y = -0xa0000 - data_02080304[((u16) (s16) mAngle >> 4) * 2] * 0x14;
     }
@@ -282,7 +293,7 @@ void TitleCharacter::AdvanceShrinkAndDecreaseAngle() {
 }
 
 void TitleCharacter::StartSoundAndAnimationAfterFrames() {
-    if (mStateFrames <= 0x4c) {
+    if (mStateFrames <= TITLE_CHARACTER_SOUND_DELAY_FRAMES) {
         return;
     }
     if ((mCreationParam & 1) == 0) {
@@ -370,7 +381,7 @@ void TitleCharacter::GrowAndStopAfterFrames() {
     mScale.x = grownScale;
     mScale.y = grownScale;
     mScale.z = grownScale;
-    if (mStateFrames <= 0x28) {
+    if (mStateFrames <= TITLE_CHARACTER_GROW_STOP_DELAY_FRAMES) {
         return;
     }
     mMoveSpeed = 0;
@@ -581,7 +592,7 @@ void TitleCharacter::FaceLeftAfterAnimationEnd() {
 }
 
 void TitleCharacter::StartJumpAfterFrames() {
-    if (mStateFrames < 0x32) {
+    if (mStateFrames < TITLE_CHARACTER_JUMP_DELAY_FRAMES) {
         return;
     }
     StartSoundId(SE_PLY_OPDM_MA_JUMP, &mPos);
@@ -653,10 +664,10 @@ void TitleCharacter::FaceRightWhenStopped() {
 }
 
 void TitleCharacter::StartMovingAfterFrames() {
-    if (mStateFrames == 0x3c) {
+    if (mStateFrames == TITLE_CHARACTER_YES_VOICE_FRAME) {
         StartSoundId(SE_VOC_OPDM_YES, &mPos);
     }
-    if (mStateFrames < 0x50) {
+    if (mStateFrames < TITLE_CHARACTER_MOVE_DELAY_FRAMES) {
         return;
     }
     mTargetSpeed = 0x2300;
@@ -727,7 +738,7 @@ void TitleCharacter::StopAtPositionAndStartSound() {
 }
 
 void TitleCharacter::StartSoundAndAnimationAfterStop() {
-    if (mStateFrames <= 0x78) {
+    if (mStateFrames <= TITLE_CHARACTER_STOP_SOUND_DELAY_FRAMES) {
         return;
     }
     StartSoundId(SE_VOC_OPDM_AWAWA_01_L, &mPos);

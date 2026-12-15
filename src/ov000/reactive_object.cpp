@@ -862,7 +862,7 @@ void ReactiveObject::FlipFacingAndRestoreContactHandler() {
 }
 
 void ReactiveObject::EnterState4AndClearContactHandler() {
-    if (mBehaviorState != 0) {
+    if (mBehaviorState != REACTIVE_OBJECT_STATE_NORMAL) {
         return;
     }
     mBehaviorState = REACTIVE_OBJECT_STATE_FLIP_CARRIED;
@@ -870,7 +870,7 @@ void ReactiveObject::EnterState4AndClearContactHandler() {
 }
 
 void ReactiveObject::EnterNormalStateAndFlipDepthFacing() {
-    mBehaviorState = 0;
+    mBehaviorState = REACTIVE_OBJECT_STATE_NORMAL;
     mDepthIndex ^= 1;
     mCollider.mDepthFilter = gFlipDepthFilterByIndex[mDepthIndex];
     mPos.z = gFlipDepthPosZByIndex[mDepthIndex];
@@ -1021,9 +1021,9 @@ BOOL ReactiveObject::AdvanceBeingCarriedState() {
         mTargetVelocity.z = 0;
         mThrowRequestBits &= ~REACTIVE_OBJECT_THROW_REQUEST_SLIDE_AFTER;
         mThrowRequestBits &= ~1;
-        if (mThrowKind == 0) {
+        if (mThrowKind == REACTIVE_OBJECT_THROW_KIND_IN_PLACE) {
             mBehaviorState = REACTIVE_OBJECT_STATE_THROWN_IN_PLACE;
-        } else if (mThrowKind == 1) {
+        } else if (mThrowKind == REACTIVE_OBJECT_THROW_KIND_KEEP_SPEED) {
             mBehaviorState = REACTIVE_OBJECT_STATE_THROWN_REVERSE_KEEP_SPEED;
         } else {
             mBehaviorState = REACTIVE_OBJECT_STATE_THROWN_REVERSE_HALF_SPEED;
@@ -1089,7 +1089,7 @@ BOOL ReactiveObject::AdvanceThrownReverseKeepSpeedState() {
         }
         DecayVelocityOnGround(0x300, 0x800, 0x800);
         if (mVelocity.y == 0) {
-            mBehaviorState = 0;
+            mBehaviorState = REACTIVE_OBJECT_STATE_NORMAL;
             mVelocity.x = 0;
             StopBeingThrown();
             mOwnerSlot = -1;
@@ -1127,7 +1127,7 @@ BOOL ReactiveObject::AdvanceThrownReverseHalfSpeedState() {
     if (contactFlags & TILE_CONTACT_TOP_MASK) {
         DecayVelocityOnGround(0x300, 0x800, 0x800);
         if (mVelocity.y == 0) {
-            mBehaviorState = 0;
+            mBehaviorState = REACTIVE_OBJECT_STATE_NORMAL;
             mVelocity.x = 0;
             StopBeingThrown();
             mOwnerSlot = -1;
@@ -1244,7 +1244,7 @@ void ReactiveObject::StopSlide() {
     mTargetVelocity.y = -0x4000;
     mTargetVelocity.z = 0;
     mFlags &= 0xfffe;
-    mBehaviorState = 0;
+    mBehaviorState = REACTIVE_OBJECT_STATE_NORMAL;
 }
 
 BOOL ReactiveObject::AdvanceSlideState() {
@@ -1306,9 +1306,9 @@ BOOL ReactiveObject::AdvanceSlideState() {
 
 s32 ReactiveObject::AdvanceOnExecute() {
     UpdateScalePulse();
-    if (mBehaviorState == 0) {
+    if (mBehaviorState == REACTIVE_OBJECT_STATE_NORMAL) {
         AdvanceNormalState();
-    } else if (mBehaviorState == 1) {
+    } else if (mBehaviorState == REACTIVE_OBJECT_STATE_UNUSED) {
         AdvanceUnusedState();
     } else if (mBehaviorState == REACTIVE_OBJECT_STATE_DEFEATED_FLIGHT) {
         AdvanceDefeatedFlightState();
@@ -1327,7 +1327,7 @@ s32 ReactiveObject::AdvanceOnExecute() {
     } else if (mBehaviorState == REACTIVE_OBJECT_STATE_SLIDE) {
         AdvanceSlideState();
     } else {
-        mBehaviorState = 0;
+        mBehaviorState = REACTIVE_OBJECT_STATE_NORMAL;
         AdvanceNormalState();
     }
 }
@@ -1866,9 +1866,9 @@ BOOL ReactiveObject::TryPassExecuteGate() {
     } else {
         if (topContact != 0 && (gNudgeRectMask & (1 << mContainingRectId))) {
             nudgeKindBits = gNudgeKindBits;
-            if ((u8) (nudgeKindBits & 1)) {
+            if ((u8) (nudgeKindBits & REACTIVE_OBJECT_NUDGE_KIND_LIGHT)) {
                 NudgeUpLight();
-            } else if ((u8) (nudgeKindBits & 2)) {
+            } else if ((u8) (nudgeKindBits & REACTIVE_OBJECT_NUDGE_KIND_HEAVY)) {
                 NudgeUpHeavy();
             }
         }
@@ -2581,7 +2581,7 @@ ReactiveObject *CreateObjectFromEntry(ObjectEntry *entry, ObjectKindRow *kindRow
                 createdObject->mViewBoundsSize.mX = createdObject->mEndBoundsSize.mX;
                 createdObject->mViewBoundsSize.mY = createdObject->mEndBoundsSize.mY;
             }
-            createdObject->mBehaviorState = 0;
+            createdObject->mBehaviorState = REACTIVE_OBJECT_STATE_NORMAL;
             createdObject->mUnk_348 = slot;
         }
         *entryFlags |= 1;

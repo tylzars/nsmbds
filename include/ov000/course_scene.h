@@ -125,6 +125,27 @@ u32 ComputeCreateArgument(u32 state, u32 variantFlag, u32 highFlag);
 
 class Vector;
 
+// CourseScene.mState values, the indices of gCourseSceneAdvanceHandlers.
+#define COURSE_SCENE_STATE_START 0
+
+#define COURSE_SCENE_STATE_ACTIVE 1
+
+#define COURSE_SCENE_STATE_PAUSE_MENU 2
+
+#define COURSE_SCENE_STATE_COURSE_END 3
+
+// Frames of the zoom that AdvanceCourseEndState starts, which mStep then counts down.
+#define COURSE_SCENE_END_ZOOM_FRAMES 0x25
+
+// gCourseSceneFlags bits that StartShake sets: a knock-up for the first or second slot, a light or a heavy nudge.
+#define COURSE_SCENE_FLAG_KNOCK_UP_FIRST_SLOT 0x10
+
+#define COURSE_SCENE_FLAG_KNOCK_UP_SECOND_SLOT 0x20
+
+#define COURSE_SCENE_FLAG_NUDGE_LIGHT 0x40
+
+#define COURSE_SCENE_FLAG_NUDGE_HEAVY 0x80
+
 #define COURSE_SCENE_STEP_GROW_MENU 0
 
 #define COURSE_SCENE_STEP_MENU_FULL_SIZE 1

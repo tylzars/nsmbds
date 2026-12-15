@@ -216,7 +216,7 @@ s32 CourseScene::TryInitOnCreate() {
         } else {
             InitCourseSetup();
         }
-        mState = 0;
+        mState = COURSE_SCENE_STATE_START;
         if (!TryCreateFittedHeap(0x60, gProcessHeap)) {
             return 0;
         }
@@ -426,7 +426,7 @@ void CourseScene::AdvanceStartState() {
     if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() != 0) {
         gScreenTransitionHolder.mScreenTransition.mShapeIndex[0] = GetShapeIndexForCharacter(GetSlotCharacter(0));
         gScreenTransitionHolder.mScreenTransition.mShapeIndex[1] = GetShapeIndexForCharacter(GetSlotCharacter(1));
-        mState = 1;
+        mState = COURSE_SCENE_STATE_ACTIVE;
     }
     AdvanceActiveState();
 }
@@ -460,7 +460,7 @@ void CourseScene::AdvanceActiveState() {
             gTimeRemainingRoundedUp = (gTimeRemaining + 0xfff) >> 12;
             gGlobalReactionFlags |= 0x100;
             mStep = COURSE_SCENE_STEP_GROW_MENU;
-            mState = 3;
+            mState = COURSE_SCENE_STATE_COURSE_END;
         } else {
             {
                 BOOL usesUpperFileIds = gLinkSessionKind != 0;
@@ -547,7 +547,7 @@ void CourseScene::AdvanceActiveState() {
                 }
                 gMenuCursorRow = 0;
                 mCloseRequested = 0;
-                mState = 2;
+                mState = COURSE_SCENE_STATE_PAUSE_MENU;
             }
             if (gCourseSceneFlags & COURSE_SCENE_FLAG_MIRROR_START) {
                 gCourseSceneFlags &= ~COURSE_SCENE_FLAG_MIRROR_START;
@@ -576,26 +576,26 @@ void CourseScene::AdvanceActiveState() {
             gGlobalReactionFlags &= ~0x1e;
             gKnockUpRectMasks[0] = 0;
             gKnockUpRectMasks[1] = 0;
-            if (gCourseSceneFlags & 0x10) {
-                gCourseSceneFlags &= ~0x10;
+            if (gCourseSceneFlags & COURSE_SCENE_FLAG_KNOCK_UP_FIRST_SLOT) {
+                gCourseSceneFlags &= ~COURSE_SCENE_FLAG_KNOCK_UP_FIRST_SLOT;
                 gGlobalReactionFlags |= 0xa;
                 gKnockUpRectMasks[0] = gShakeKnockUpRectMasks[0];
             }
-            if (gCourseSceneFlags & 0x20) {
-                gCourseSceneFlags &= ~0x20;
+            if (gCourseSceneFlags & COURSE_SCENE_FLAG_KNOCK_UP_SECOND_SLOT) {
+                gCourseSceneFlags &= ~COURSE_SCENE_FLAG_KNOCK_UP_SECOND_SLOT;
                 gGlobalReactionFlags |= 0x14;
                 gKnockUpRectMasks[1] = gShakeKnockUpRectMasks[1];
             }
             gNudgeKindBits = 0;
             gNudgeRectMask = 0;
-            if (gCourseSceneFlags & 0x40) {
-                gCourseSceneFlags &= ~0x40;
-                gNudgeKindBits |= 1;
+            if (gCourseSceneFlags & COURSE_SCENE_FLAG_NUDGE_LIGHT) {
+                gCourseSceneFlags &= ~COURSE_SCENE_FLAG_NUDGE_LIGHT;
+                gNudgeKindBits |= REACTIVE_OBJECT_NUDGE_KIND_LIGHT;
                 gNudgeRectMask = gShakeNudgeRectMask;
             }
-            if (gCourseSceneFlags & 0x80) {
-                gCourseSceneFlags &= ~0x80;
-                gNudgeKindBits |= 2;
+            if (gCourseSceneFlags & COURSE_SCENE_FLAG_NUDGE_HEAVY) {
+                gCourseSceneFlags &= ~COURSE_SCENE_FLAG_NUDGE_HEAVY;
+                gNudgeKindBits |= REACTIVE_OBJECT_NUDGE_KIND_HEAVY;
                 gNudgeRectMask = gShakeNudgeRectMask;
             }
         }
@@ -622,7 +622,7 @@ void CourseScene::AdvancePauseMenuState() {
                 gMenuOpen = 0;
                 gSoundRequestBlockFlags &= ~2;
                 gExecuteBlockedMask &= ~0x80;
-                mState = 1;
+                mState = COURSE_SCENE_STATE_ACTIVE;
                 gCurrentLayoutId = -1;
             }
             break;
@@ -859,8 +859,8 @@ void CourseScene::AdvanceCourseEndState() {
     if (gCourseEndFlags & 0x20) {
         gCourseEndFlags &= ~0x20;
         gCourseEndFlags |= 0x8000;
-        mStep = 0x25;
-        StartZoomChange(zoomTarget, 0x25, gSharedSlotIndex, 0);
+        mStep = COURSE_SCENE_END_ZOOM_FRAMES;
+        StartZoomChange(zoomTarget, COURSE_SCENE_END_ZOOM_FRAMES, gSharedSlotIndex, 0);
     }
     if (gCourseEndFlags & 0x8000) {
         scrollStep = MUL_FIXED12_ROUNDED(scrollStep, 0x800);
@@ -1100,11 +1100,11 @@ void UnblockExecuteAndSetUnblockedFlag(void) {
     }
     u32 flagBits = gCourseSceneFlags;
 
-    if (flagBits & 0x2000) {
-        gCourseSceneFlags = flagBits & ~0x2000;
+    if (flagBits & COURSE_SCENE_FLAG_EXECUTE_UNBLOCK_PENDING) {
+        gCourseSceneFlags = flagBits & ~COURSE_SCENE_FLAG_EXECUTE_UNBLOCK_PENDING;
         gExecuteBlockedMask = 0;
     }
-    gCourseSceneFlags |= 0x4000;
+    gCourseSceneFlags |= COURSE_SCENE_FLAG_EXECUTE_UNBLOCKED;
     gCourseSceneFlags &= ~4;
 }
 

@@ -36,7 +36,7 @@ Process *CreateTitleFlasher(void) {
 }
 
 TitleFlasher::TitleFlasher() {
-    mState = 0;
+    mState = TITLE_FLASHER_STATE_UNTIL_APPROACH;
 }
 
 TitleFlasher::~TitleFlasher() {}
@@ -54,7 +54,7 @@ s32 TitleFlasher::DrawObject() {
     if (mCreator->mChildrenHidden != 0) {
         return TRUE;
     }
-    if (mState == TITLE_FLASHER_STATE_FLASHES && (mFlashStep & 1) != 0) {
+    if (mState == TITLE_FLASHER_STATE_FLASHES && (mFlashStep & TITLE_FLASHER_FLASH_STEP_LIT_BIT) != 0) {
         MtxFx43 modelMatrix;
         NNS_G3dGeFlushBuffer();
         reg_G3_TEXIMAGE_PARAM = 0;
@@ -113,7 +113,7 @@ void TitleFlasher::AdvanceApproach() {
     ApproachTargetValueHalfword(&mEmitterParameter, 0x2000, 0x31);
     if (mCreator->mState == TITLE_SEQUENCE_STATE_KOOPAJR_AFTER_FRAMES) {
         mState = TITLE_FLASHER_STATE_FLASHES;
-        mFlashStep = 1;
+        mFlashStep = TITLE_FLASHER_FLASH_STEP_LIT_BIT;
         mStateFrames = 0;
         mSwayAngle = 0;
         mSwayAmplitude = 0x16000;
@@ -129,13 +129,13 @@ void TitleFlasher::AdvanceFlashes() {
     }
     KeepFollowingEmitters();
     AdvanceSway(0x1e1, 1);
-    if (mFlashStep == 0xf0) {
+    if (mFlashStep == TITLE_FLASHER_FLASH_STEP_NONE) {
         SetLightLevel(0x1f);
-    } else if ((mFlashStep & 1) != 0) {
+    } else if ((mFlashStep & TITLE_FLASHER_FLASH_STEP_LIT_BIT) != 0) {
         SetLightLevel(10);
         KeepFlashEmitters(mFlashStep >> 4);
         mCreator->mViewOscillation.RequestLarge();
-        if (mStateFrames >= 8) {
+        if (mStateFrames >= TITLE_FLASHER_FLASH_LIT_FRAMES) {
             mStateFrames = 0;
             mFlashStep = mFlashStep + 16;
             mFlashStep = mFlashStep & 0xf0;
@@ -143,10 +143,10 @@ void TitleFlasher::AdvanceFlashes() {
     } else {
         SetLightLevel(0x1f);
         if ((mFlashStep >> 4) == 3) {
-            mFlashStep = 0xf0;
-        } else if (mStateFrames >= 0x28) {
+            mFlashStep = TITLE_FLASHER_FLASH_STEP_NONE;
+        } else if (mStateFrames >= TITLE_FLASHER_FLASH_GAP_FRAMES) {
             mStateFrames = 0;
-            mFlashStep = mFlashStep | 1;
+            mFlashStep = mFlashStep | TITLE_FLASHER_FLASH_STEP_LIT_BIT;
             StartSoundId(SE_AMB_OPDM_THUNDER, &mPos);
         }
     }
@@ -157,7 +157,7 @@ void TitleFlasher::AdvanceFlashes() {
     mState = TITLE_FLASHER_STATE_DEPARTURE;
     mStateFrames = 0;
     mSwayAngle = 0x4500;
-    mFlashStep = 0xf0;
+    mFlashStep = TITLE_FLASHER_FLASH_STEP_NONE;
 }
 
 void TitleFlasher::AdvanceDeparture() {
@@ -189,13 +189,13 @@ void TitleFlasher::AdvanceSway(s32 angleStep, s32 amplitudeShift) {
 }
 
 void ResetTitleFlasher(TitleFlasher *flasher) {
-    flasher->mState = 0;
+    flasher->mState = TITLE_FLASHER_STATE_UNTIL_APPROACH;
     flasher->mPos.x = gFlashPositionsX[0];
     flasher->mPos.y = -0x1e000;
     flasher->mPos.z = 0;
     flasher->mStateFrames = 0;
     flasher->mSwayAngle = 0;
-    flasher->mFlashStep = 0xf0;
+    flasher->mFlashStep = TITLE_FLASHER_FLASH_STEP_NONE;
     flasher->mEmitterParameter = 0x99a;
     flasher->mFirstFollowingEmitterHandle = 0;
     flasher->mSecondFollowingEmitterHandle = 0;

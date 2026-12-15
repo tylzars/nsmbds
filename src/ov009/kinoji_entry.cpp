@@ -18,6 +18,12 @@
 #include "code_02044cc8.h"
 #include "angle.h"
 
+// Frames each random motion kind runs at least before the next starts; the first two kinds also wait for landing.
+#define KINOJI_ENTRY_VERTICAL_ONLY_FRAMES 0x1e
+#define KINOJI_ENTRY_COSINE_X_FRAMES 0x3c
+#define KINOJI_ENTRY_SINE_X_COSINE_Y_FRAMES 0x19
+#define KINOJI_ENTRY_SINE_X_FRAMES 0x19
+
 // KinojiEntry.mState: not drawn; the handler waits for the creator state and the entry's frame count, then starts the
 // jump.
 #define KINOJI_ENTRY_STATE_INACTIVE 0
@@ -170,13 +176,13 @@ void KinojiEntry::AdvanceJumpToTarget() {
 void KinojiEntry::AdvanceRandomMotion() {
     switch (mMotionKind) {
         case KINOJI_ENTRY_MOTION_KIND_VERTICAL_ONLY:
-            if (AdvanceVerticalMotion() && mMotionFrames > 0x1e) {
+            if (AdvanceVerticalMotion() && mMotionFrames > KINOJI_ENTRY_VERTICAL_ONLY_FRAMES) {
                 StartRandomMotion(KINOJI_ENTRY_MOTION_KIND_SINE_X_COSINE_Y, KINOJI_ENTRY_MOTION_KIND_SINE_X, 0, 1);
             }
             break;
         case KINOJI_ENTRY_MOTION_KIND_COSINE_X:
             AddCosineScaledToValue(&mPos.x, 0x4cd, mAngle);
-            if (AdvanceVerticalMotion() && mMotionFrames > 0x3c) {
+            if (AdvanceVerticalMotion() && mMotionFrames > KINOJI_ENTRY_COSINE_X_FRAMES) {
                 StartRandomMotion(KINOJI_ENTRY_MOTION_KIND_SINE_X_COSINE_Y, KINOJI_ENTRY_MOTION_KIND_SINE_X, 0, 1);
             }
             break;
@@ -185,7 +191,7 @@ void KinojiEntry::AdvanceRandomMotion() {
             AddSineScaledToValue(&mPos.x, distancePerCall, mAngle);
             AddCosineScaledToValue(&mPos.y, distancePerCall, mAngle);
             ClampPosYToArea();
-            if (mMotionFrames > 0x19) {
+            if (mMotionFrames > KINOJI_ENTRY_SINE_X_COSINE_Y_FRAMES) {
                 StartRandomMotion(KINOJI_ENTRY_MOTION_KIND_VERTICAL_ONLY, KINOJI_ENTRY_MOTION_KIND_COSINE_X, 0x11f, 0);
             }
             break;
@@ -193,7 +199,7 @@ void KinojiEntry::AdvanceRandomMotion() {
         case KINOJI_ENTRY_MOTION_KIND_SINE_X:
             AddSineScaledToValue(&mPos.x, mDirectionSign << 11, mAngle);
             ClampPosYToArea();
-            if (mMotionFrames > 0x19) {
+            if (mMotionFrames > KINOJI_ENTRY_SINE_X_FRAMES) {
                 StartRandomMotion(KINOJI_ENTRY_MOTION_KIND_VERTICAL_ONLY, KINOJI_ENTRY_MOTION_KIND_COSINE_X, 0x171, 0);
             }
             break;

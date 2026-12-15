@@ -62,7 +62,7 @@ static inline BOOL IsInExecuteList(u8 lifecycleState) {
     BOOL result;
 
     result = 0;
-    if (lifecycleState == 1) {
+    if (lifecycleState == PROCESS_LIFECYCLE_STATE_IN_EXECUTE_LIST) {
         result = 1;
     }
     return result;
@@ -71,7 +71,7 @@ static inline BOOL IsInExecuteList(u8 lifecycleState) {
 static inline BOOL IsInDeleteList(u8 lifecycleState) {
     BOOL result;
 
-    if (lifecycleState == 2) {
+    if (lifecycleState == PROCESS_LIFECYCLE_STATE_IN_DELETE_LIST) {
         result = 1;
     } else {
         result = 0;
@@ -103,7 +103,7 @@ s32 Process::AdvanceListMembership() {
                 gCreateList.Remove(&mLinks.mFirstPriorityLink);
             }
             gDeleteList.AddToFront(&mLinks.mFirstPriorityLink);
-            mLifecycleState = 2;
+            mLifecycleState = PROCESS_LIFECYCLE_STATE_IN_DELETE_LIST;
             childLinks = (ObjectLinks *) mLinks.mFirstChild;
             while (childLinks != NULL) {
                 childLinks->mOwner->RequestEnd();
@@ -128,7 +128,7 @@ s32 Process::AdvanceListMembership() {
                     mGateBlockFlags = i & ~PROCESS_FLAG_BLOCK_DRAW;
                 }
             }
-            if (mLifecycleState == 1 ? TRUE : FALSE) {
+            if (mLifecycleState == PROCESS_LIFECYCLE_STATE_IN_EXECUTE_LIST ? TRUE : FALSE) {
                 changedA = HasPriorityChanged(&mLinks.mFirstPriorityLink);
                 if (changedA) {
                     gExecuteList.Remove(&mLinks.mFirstPriorityLink);
@@ -151,7 +151,7 @@ s32 Process::AdvanceListMembership() {
                     mJoinPending = 0;
                     gExecuteList.InsertByPriority(&mLinks.mFirstPriorityLink);
                     gDrawList.InsertByPriority(&mLinks.mSecondPriorityLink);
-                    mLifecycleState = 1;
+                    mLifecycleState = PROCESS_LIFECYCLE_STATE_IN_EXECUTE_LIST;
                 }
             }
             break;

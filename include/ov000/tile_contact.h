@@ -78,6 +78,9 @@ struct TileStrikeRecord;
 // Result of GetSlopeClassForAngle for an angle at or above the highest angle limit; the lowest band is 0.
 #define SLOPE_CLASS_STEEPEST 4
 
+// TileBoundsRecord.mFlags bit: set for a span record (mThirdValues holds its extent), clear for a point record.
+#define TILE_BOUNDS_RECORD_FLAG_SPAN 1
+
 #define TILE_BOUNDS_RECORD_FLAG_NO_SINK_DRIFT 0x20000
 
 #define TILE_BOUNDS_RECORD_FLAG_NO_SIDE_DRIFT 0x10000
@@ -286,6 +289,25 @@ public:
 // Bit of TileContact.mDamageFlags set by the tile tests when a tile is not a damage hit but has bits in the tested tile
 // mask; the tests that find it clear the damage bits of their direction with it.
 #define TILE_CONTACT_DAMAGE_FLAG_CLEARS_DAMAGE 0x80
+
+// Bits of TileContact.mDamageFlags that a damaging tile sets; the two side bits follow the wallSide argument of
+// ProbeSideTile; the crawl steps of the same direction clear them.
+#define TILE_CONTACT_DAMAGE_FLAG_TOP 1
+
+#define TILE_CONTACT_DAMAGE_FLAG_UNDERSIDE 2
+
+#define TILE_CONTACT_DAMAGE_FLAG_SIDE_NONZERO 4
+
+#define TILE_CONTACT_DAMAGE_FLAG_SIDE_ZERO 8
+
+// mUphillKind and LookupShapeUphill values: 1 uphill in the direction of x velocity, 0 downhill, 2 no slope or flat.
+#define TILE_CONTACT_UPHILL_KIND_UPHILL 1
+
+#define TILE_CONTACT_UPHILL_KIND_NO_SLOPE 2
+
+// Index of the zero-angle entry of gSlopeAnglesByShape; mSlopeIndex and mUndersideSlopeIndex hold it while no slope was
+// found.
+#define TILE_CONTACT_SLOPE_INDEX_FLAT 10
 
 // Bits of TileContact.mContactFlags that RefreshContactFlags keeps before it ORs in the freshly read underside bits.
 #define TILE_CONTACT_REFRESH_KEEP_MASK 0x7fef1fff

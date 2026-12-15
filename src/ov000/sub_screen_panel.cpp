@@ -58,6 +58,34 @@
 #include "code_02055adc.h"
 #include "main/sound_ids.h"
 
+// Values of gBoxStates (the handler numbers of AdvanceBoxState) that the states of the box animation after a power
+// use or the stored-power change enter.
+#define SUB_SCREEN_PANEL_BOX_SHRINK_FROM_NORMAL 4
+#define SUB_SCREEN_PANEL_BOX_GROW_TO_NORMAL 5
+#define SUB_SCREEN_PANEL_BOX_RESET_SCALE 6
+#define SUB_SCREEN_PANEL_BOX_FALL 7
+#define SUB_SCREEN_PANEL_BOX_GROW_FROM_ZERO 8
+#define SUB_SCREEN_PANEL_BOX_SHRINK_TO_NORMAL 9
+
+// Values of mMosaicState; the handler of a nonzero value is mosaicHandlers[value - 1].
+#define SUB_SCREEN_PANEL_MOSAIC_STATE_NONE 0
+#define SUB_SCREEN_PANEL_MOSAIC_STATE_GROW 1
+#define SUB_SCREEN_PANEL_MOSAIC_STATE_RELOAD_BG3 2
+#define SUB_SCREEN_PANEL_MOSAIC_STATE_SHRINK 3
+
+// Frames between two mosaic steps.
+#define SUB_SCREEN_PANEL_MOSAIC_STEP_FRAMES 1
+
+// Frames each tile frame of the ghost house course map shows, and the frames the palette cycle holds a step, the step at
+// index 14 and the wrap at index 28.
+#define SUB_SCREEN_PANEL_TILE_FRAME_STEP_FRAMES 6
+#define SUB_SCREEN_PANEL_PALETTE_STEP_FRAMES 4
+#define SUB_SCREEN_PANEL_PALETTE_HALF_FRAMES 50
+#define SUB_SCREEN_PANEL_PALETTE_END_FRAMES 120
+
+// Frames mHintTimer counts after a hint starts.
+#define SUB_SCREEN_PANEL_HINT_FRAMES 60
+
 enum {
     HANDLER_SHRINK_MOSAIC,
     HANDLER_RELOAD_BG3_SCREEN_AT_FULL_MOSAIC,
@@ -179,9 +207,9 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 slot) {
             } else if (nodeKind == 12) {
                 LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_1P_COURSEMAP_OBAKE_D_NSC_BIN, G2S_GetBG1ScrPtr());
                 mTileFrameIndex = 0;
-                mTileFrameTimer = 6;
+                mTileFrameTimer = SUB_SCREEN_PANEL_TILE_FRAME_STEP_FRAMES;
                 mPaletteIndex = 0;
-                mPaletteTimer = 4;
+                mPaletteTimer = SUB_SCREEN_PANEL_PALETTE_STEP_FRAMES;
             } else {
                 LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_1P_COURSEMAP_D_NSC_BIN, G2S_GetBG1ScrPtr());
             }
@@ -242,7 +270,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 slot) {
     if (IsRememberedCourseCurrent() != 0) {
         mRememberedMarkerState = SUB_SCREEN_PANEL_REMEMBERED_MARKER_STATE_FIXED_OFFSET_Y;
     } else {
-        mRememberedMarkerState = 0;
+        mRememberedMarkerState = SUB_SCREEN_PANEL_REMEMBERED_UNTIL_FLAG;
     }
     gIsCheckpointFlagDefeated = 0;
     mButtonState[slot] = 0;
@@ -378,7 +406,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 slot) {
         mCreateX[slot] = slotPos.x;
         mCreateY[slot] = -0x20000 - gViewTop[slot];
         currentSlot = gCurrentSlot;
-        gBoxStates[slot] = 4;
+        gBoxStates[slot] = SUB_SCREEN_PANEL_BOX_SHRINK_FROM_NORMAL;
         gBoxStateTimers[slot] = 5;
         if (slot == currentSlot) {
             StartSoundId(SE_SYS_STOCK_ITEM_USE, NULL);
@@ -486,7 +514,7 @@ void SubScreenPanel::AdvanceCurrentSlotFadeOutAfterTimer(s32 slot) {
 void SetSlotPowerAndStartBoxState(s32 slot, u32 storedPower) {
     SetSlotStoredPower(slot, storedPower);
     gBoxStateTimers[slot] = 15;
-    gBoxStates[slot] = 8;
+    gBoxStates[slot] = SUB_SCREEN_PANEL_BOX_GROW_FROM_ZERO;
     gBoxScales[slot].SetXY(0x1333 - gBoxStateTimers[slot] * 0x133, 0x1333 - gBoxStateTimers[slot] * 0x133);
     gBoxAngles[slot] = 0;
     gBoxYOffsets[slot] = 0;
@@ -730,7 +758,7 @@ void SubScreenPanel::EnterNextBoxState(s32 slot) {
 
 void SubScreenPanel::StartHintAndEnterNextBoxState(s32 slot) {
     if (slot == gCurrentSlot) {
-        mHintTimer[slot] = 60;
+        mHintTimer[slot] = SUB_SCREEN_PANEL_HINT_FRAMES;
     }
     EnterNextBoxState(slot);
 }
@@ -745,18 +773,18 @@ void SubScreenPanel::ResetBoxState(s32 slot) {
 
 void SubScreenPanel::EnterBoxGrowToNormalState(s32 slot) {
     gBoxStateTimers[slot] = 5;
-    gBoxStates[slot] = 5;
+    gBoxStates[slot] = SUB_SCREEN_PANEL_BOX_GROW_TO_NORMAL;
 }
 
 void SubScreenPanel::EnterBoxResetScaleState(s32 slot) {
     gBoxStateTimers[slot] = 0;
-    gBoxStates[slot] = 6;
+    gBoxStates[slot] = SUB_SCREEN_PANEL_BOX_RESET_SCALE;
 }
 
 void SubScreenPanel::EnterBoxFallState(s32 slot) {
     gBoxStateTimers[slot] = 21;
     mFallRate[slot] = -1;
-    gBoxStates[slot] = 7;
+    gBoxStates[slot] = SUB_SCREEN_PANEL_BOX_FALL;
 }
 
 void SubScreenPanel::CreateObjectAndResetBox(s32 slot) {
@@ -778,7 +806,7 @@ void SubScreenPanel::CreateObjectAndResetBox(s32 slot) {
 
 void SubScreenPanel::EnterBoxShrinkToNormalState(s32 slot) {
     gBoxStateTimers[slot] = 5;
-    gBoxStates[slot] = 9;
+    gBoxStates[slot] = SUB_SCREEN_PANEL_BOX_SHRINK_TO_NORMAL;
 }
 
 void SubScreenPanel::RefreshDigitsAndCollectibleScales(s32 slot) {
@@ -977,7 +1005,7 @@ void SubScreenPanel::DrawAndAdvanceProgressMarkers() {
             AddSubOamEntriesAtEntryPos(8, &gRememberedMarkerEntry, 0, 0, 0, 0, 0, NULL, 0,
                                        savedMarkerX - gSubBgScrollHorizontal, 4);
             break;
-        case 0:
+        case SUB_SCREEN_PANEL_REMEMBERED_UNTIL_FLAG:
             if (gIsCheckpointFlagDefeated == 0) {
                 return;
             }
@@ -1179,13 +1207,13 @@ void SubScreenPanel::AdvanceMosaicTransition() {
     if (gSubBg3ScreenIndex & 0x80) {
         gSubBg3ScreenIndex &= 0x7f;
         gSaveCache.mUnk_38 = gSubBg3ScreenIndex;
-        mMosaicState = 1;
-        mMosaicTimer = 1;
+        mMosaicState = SUB_SCREEN_PANEL_MOSAIC_STATE_GROW;
+        mMosaicTimer = SUB_SCREEN_PANEL_MOSAIC_STEP_FRAMES;
         mMosaicLevel = 0;
         ((vu8 *) &reg_G2S_DB_MOSAIC)[0] = 0;
         reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT | 0x40;
     }
-    if (mMosaicState == 0) {
+    if (mMosaicState == SUB_SCREEN_PANEL_MOSAIC_STATE_NONE) {
         return;
     }
     (this->*mosaicHandlers[mMosaicState - 1])();
@@ -1222,10 +1250,10 @@ void SubScreenPanel::GrowMosaic() {
     }
     mMosaicLevel++;
     if (mMosaicLevel == 15) {
-        mMosaicState = 2;
-        mMosaicTimer = 1;
+        mMosaicState = SUB_SCREEN_PANEL_MOSAIC_STATE_RELOAD_BG3;
+        mMosaicTimer = SUB_SCREEN_PANEL_MOSAIC_STEP_FRAMES;
     } else {
-        mMosaicTimer = 1;
+        mMosaicTimer = SUB_SCREEN_PANEL_MOSAIC_STEP_FRAMES;
     }
     ((vu8 *) &reg_G2S_DB_MOSAIC)[0] = mMosaicLevel | (mMosaicLevel << 4);
 }
@@ -1236,8 +1264,8 @@ void SubScreenPanel::ReloadBg3ScreenAtFullMosaic() {
         return;
     }
     LoadSubBg3Screen();
-    mMosaicState = 3;
-    mMosaicTimer = 1;
+    mMosaicState = SUB_SCREEN_PANEL_MOSAIC_STATE_SHRINK;
+    mMosaicTimer = SUB_SCREEN_PANEL_MOSAIC_STEP_FRAMES;
     StartSoundId(SE_SYS_KABE_CHG, NULL);
 }
 
@@ -1248,10 +1276,10 @@ void SubScreenPanel::ShrinkMosaic() {
     }
     mMosaicLevel--;
     if (mMosaicLevel == 0) {
-        mMosaicState = 0;
+        mMosaicState = SUB_SCREEN_PANEL_MOSAIC_STATE_NONE;
         reg_G2S_DB_BG3CNT &= ~0x40;
     } else {
-        mMosaicTimer = 1;
+        mMosaicTimer = SUB_SCREEN_PANEL_MOSAIC_STEP_FRAMES;
     }
     ((vu8 *) &reg_G2S_DB_MOSAIC)[0] = mMosaicLevel | mMosaicLevel << 4;
 }
@@ -1303,7 +1331,7 @@ void SubScreenPanel::CycleSubBg1ScreenAndPalette() {
             j = 0;
             i = 0;
             tileTable = gSubBg1CycleTiles;
-            mTileFrameTimer = 6;
+            mTileFrameTimer = SUB_SCREEN_PANEL_TILE_FRAME_STEP_FRAMES;
             tileTopLeft = tileTable[0];
             tileTopRight = tileTable[1];
             tileBottomLeft = tileTable[2];
@@ -1328,12 +1356,12 @@ void SubScreenPanel::CycleSubBg1ScreenAndPalette() {
         }
         mPaletteIndex++;
         if (mPaletteIndex == 14) {
-            mPaletteTimer = 50;
+            mPaletteTimer = SUB_SCREEN_PANEL_PALETTE_HALF_FRAMES;
         } else if (mPaletteIndex == 28) {
-            mPaletteTimer = 120;
+            mPaletteTimer = SUB_SCREEN_PANEL_PALETTE_END_FRAMES;
             mPaletteIndex = 0;
         } else {
-            mPaletteTimer = 4;
+            mPaletteTimer = SUB_SCREEN_PANEL_PALETTE_STEP_FRAMES;
         }
         MI_CpuCopy8((void *) (gSubBg1PaletteOffsets[mPaletteIndex] + 0x05000500), (void *) (0x05000400 + 0x102), 2);
     }

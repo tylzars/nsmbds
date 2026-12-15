@@ -54,6 +54,12 @@ class Process;
 
 class Heap;
 
+// Process.mLifecycleState values: before the process joins the execute list, while it is in the execute and draw
+// lists, and once its end was processed and it waits in the delete list.
+#define PROCESS_LIFECYCLE_STATE_CREATING 0
+#define PROCESS_LIFECYCLE_STATE_IN_EXECUTE_LIST 1
+#define PROCESS_LIFECYCLE_STATE_IN_DELETE_LIST 2
+
 class Process {
 public:
     static void *operator new(unsigned long size);

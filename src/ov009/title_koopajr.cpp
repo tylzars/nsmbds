@@ -88,7 +88,7 @@ s32 TitleKoopajr::AdvanceOnExecute() {
     AdvancePosFromSpeed(0);
     mKoopajrDemoNsbmdAndKoopajrTtlNsbca.mFrameIndexCounter.AdvanceFrame();
     (this->*mStateHandler)();
-    if (mStateNumber < 6) {
+    if (mStateNumber < TITLE_KOOPAJR_STATE_HOLD_ORBIT) {
         mCreator->StartHanaAnimationOnPass(this);
     }
     return TRUE;

@@ -193,14 +193,14 @@ u32 TileContact::RefreshTopContactFlags(u32 canRetryNeighbors) {
             }
         }
         if (!(contactFlags & 0x08000300)) {
-            mSlopeIndex = 10;
-            mUphillKind = 2;
+            mSlopeIndex = TILE_CONTACT_SLOPE_INDEX_FLAT;
+            mUphillKind = TILE_CONTACT_UPHILL_KIND_NO_SLOPE;
             deferCode &= ~2;
-            switch (mTopBounds->mFlags & 1) {
+            switch (mTopBounds->mFlags & TILE_BOUNDS_RECORD_FLAG_SPAN) {
                 case 0:
                     contactFlags = ProbeTopTilePoint(mTopBounds, probeFlags);
                     break;
-                case 1:
+                case TILE_BOUNDS_RECORD_FLAG_SPAN:
                     contactFlags = ProbeTopTileSpan(mTopBounds, probeFlags);
                     break;
             }
@@ -213,7 +213,7 @@ u32 TileContact::RefreshTopContactFlags(u32 canRetryNeighbors) {
         }
     }
     if (mDamageFlags & TILE_CONTACT_DAMAGE_FLAG_CLEARS_DAMAGE) {
-        mDamageFlags &= ~0x81;
+        mDamageFlags &= ~(TILE_CONTACT_DAMAGE_FLAG_CLEARS_DAMAGE | TILE_CONTACT_DAMAGE_FLAG_TOP);
     }
     if (!(contactFlags & 0x40000000)) {
         if (mVelocity->y <= 0) {
@@ -389,12 +389,12 @@ u32 TileContact::ProbeTopTile(s32 offsetX, s32 offsetY, u32 requestFlags) {
                CreateTileRun(tileValue, tileX, tileY, 2, mOwnerSlot) != -1) {
     } else {
         if ((tileValue & 0x10000000) && ((tileValue & 4) || (tileValue & 3) == 2)) {
-            mDamageFlags |= 1;
+            mDamageFlags |= TILE_CONTACT_DAMAGE_FLAG_TOP;
             if (mDamageKind < (s8) (tileValue & 0xff)) {
                 mDamageKind = tileValue & 0xff;
             }
         } else if (tileValue & tileTestMask) {
-            mDamageFlags |= 0x80;
+            mDamageFlags |= TILE_CONTACT_DAMAGE_FLAG_CLEARS_DAMAGE;
         }
         if ((tileValue & (tileTestMask & 0x7ffffbff)) != 0 ||
             ((tileValue & tileTestMask) != 0 && (tileValue & 0x200000) == 0)) {
@@ -666,17 +666,17 @@ u32 TileContact::SnapToTopSlope(u32 requestFlags, s32 canRetryNeighbors) {
                         }
                         mPosition->y = -surfaceY;
                         mSlopeIndex = slopeShape;
-                        if (slopeShape == 10) {
-                            mUphillKind = 2;
+                        if (slopeShape == TILE_CONTACT_SLOPE_INDEX_FLAT) {
+                            mUphillKind = TILE_CONTACT_UPHILL_KIND_NO_SLOPE;
                         } else {
                             mUphillKind = IsUphillToward(isVelocityXNegative);
                         }
                     } else {
-                        mSlopeIndex = 10;
-                        mUphillKind = 2;
+                        mSlopeIndex = TILE_CONTACT_SLOPE_INDEX_FLAT;
+                        mUphillKind = TILE_CONTACT_UPHILL_KIND_NO_SLOPE;
                     }
                     TryStoreBestTile(tileValue);
-                    if (slopeIndexBefore != 10) {
+                    if (slopeIndexBefore != TILE_CONTACT_SLOPE_INDEX_FLAT) {
                         if (GetSlopeSide() != slopeSideBefore) {
                             mSlopeSideChangeFlags |= 1;
                         }
@@ -1026,15 +1026,15 @@ u32 TileContact::ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags
         }
         if (isDamaging != 0) {
             if (wallSide != 0) {
-                mDamageFlags |= 4;
+                mDamageFlags |= TILE_CONTACT_DAMAGE_FLAG_SIDE_NONZERO;
             } else {
-                mDamageFlags |= 8;
+                mDamageFlags |= TILE_CONTACT_DAMAGE_FLAG_SIDE_ZERO;
             }
             if (mDamageKind < (s8) (u8) tileValue) {
                 mDamageKind = (u8) tileValue;
             }
         } else if (tileValue & 0x08990000) {
-            mDamageFlags |= 0x80;
+            mDamageFlags |= TILE_CONTACT_DAMAGE_FLAG_CLEARS_DAMAGE;
         }
     }
     return resultBits;

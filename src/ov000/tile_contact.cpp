@@ -237,9 +237,9 @@ void TileContact::ResetBounds() {
 void TileContact::ResetResult() {
     mContactFlags = 0;
     mDeferredContactFlags = 0;
-    mSlopeIndex = 10;
-    mUndersideSlopeIndex = 10;
-    mUphillKind = 2;
+    mSlopeIndex = TILE_CONTACT_SLOPE_INDEX_FLAT;
+    mUndersideSlopeIndex = TILE_CONTACT_SLOPE_INDEX_FLAT;
+    mUphillKind = TILE_CONTACT_UPHILL_KIND_NO_SLOPE;
     mBestTileRank = 3;
     mUndersideTileRank = 3;
     mSideTileRanks[0] = 3;
@@ -285,13 +285,13 @@ BOOL TryGetTopBounds(TileContact *tileContactPtr, Vector *out) {
     TileContact *tileContact = tileContactPtr;
     const TileBoundsRecord *topBounds = tileContact->mTopBounds;
     if (topBounds != NULL) {
-        switch (topBounds->mFlags & 1) {
+        switch (topBounds->mFlags & TILE_BOUNDS_RECORD_FLAG_SPAN) {
             case 0:
                 out->x = topBounds->mFirst;
                 out->y = tileContact->mTopBounds->mFirst;
                 out->z = tileContact->mTopBounds->mSecond;
                 break;
-            case 1:
+            case TILE_BOUNDS_RECORD_FLAG_SPAN:
                 if (topBounds->mFirst < topBounds->mSecond) {
                     out->x = topBounds->mFirst;
                     out->y = tileContact->mTopBounds->mSecond;
@@ -310,13 +310,13 @@ BOOL TryGetTopBounds(TileContact *tileContactPtr, Vector *out) {
 BOOL TileContact::TryGetUndersideBounds(Vector *out) {
     const TileBoundsRecord *undersideBounds = mUndersideBounds;
     if (undersideBounds != NULL) {
-        switch (undersideBounds->mFlags & 1) {
+        switch (undersideBounds->mFlags & TILE_BOUNDS_RECORD_FLAG_SPAN) {
             case 0:
                 out->x = undersideBounds->mFirst;
                 out->y = mUndersideBounds->mFirst;
                 out->z = mUndersideBounds->mSecond;
                 break;
-            case 1:
+            case TILE_BOUNDS_RECORD_FLAG_SPAN:
                 if (undersideBounds->mFirst < undersideBounds->mSecond) {
                     out->x = undersideBounds->mFirst;
                     out->y = mUndersideBounds->mSecond;
@@ -335,13 +335,13 @@ BOOL TileContact::TryGetUndersideBounds(Vector *out) {
 BOOL TileContact::TryGetSideBounds(Vector *out, u32 mirrorX) {
     const TileBoundsRecord *sideBounds = mSideBounds;
     if (sideBounds != NULL) {
-        switch (sideBounds->mFlags & 1) {
+        switch (sideBounds->mFlags & TILE_BOUNDS_RECORD_FLAG_SPAN) {
             case 0:
                 out->x = sideBounds->mFirst;
                 out->y = mSideBounds->mSecond;
                 out->z = mSideBounds->mSecond;
                 break;
-            case 1:
+            case TILE_BOUNDS_RECORD_FLAG_SPAN:
                 out->x = sideBounds->mThirdValues[0];
                 if (mSideBounds->mFirst < mSideBounds->mSecond) {
                     out->y = mSideBounds->mFirst;
@@ -391,11 +391,12 @@ u32 TileContact::GetSlopeSnapSkipBits(u32 tileValue, u32 requestFlags) {
         movesLeft = 1;
     }
     if (mContactFlags & TILE_CONTACT_FLAG_SLOPE) {
-        if ((requestFlags & 0x8000) && mUphillKind == 1 && movesLeft == mMoveDirectionIndex) {
+        if ((requestFlags & 0x8000) && mUphillKind == TILE_CONTACT_UPHILL_KIND_UPHILL &&
+            movesLeft == mMoveDirectionIndex) {
             if (mPrevBestTileRank == 7) {
                 return 0x8000000;
             }
-            if (LookupShapeUphill(movesLeft, slopeShape) != 1) {
+            if (LookupShapeUphill(movesLeft, slopeShape) != TILE_CONTACT_UPHILL_KIND_UPHILL) {
                 return 0x100;
             }
         }
@@ -492,7 +493,7 @@ u32 TileContact::RefreshContactFlags(u32 requestFlags) {
     mUndersideTileRank = 16;
     contactBits = 0;
     mUndersideTileValue = 0;
-    mDamageFlags &= ~2;
+    mDamageFlags &= ~TILE_CONTACT_DAMAGE_FLAG_UNDERSIDE;
     mAttachedTo[1] = NULL;
     if (mUndersideBounds != NULL) {
         probeFlags = mUndersideBounds->mFlags;
@@ -504,12 +505,12 @@ u32 TileContact::RefreshContactFlags(u32 requestFlags) {
         }
         contactBits = SnapToUndersideSlope(probeFlags);
         if (contactBits == 0) {
-            mUndersideSlopeIndex = 10;
-            switch (probeFlags & 1) {
+            mUndersideSlopeIndex = TILE_CONTACT_SLOPE_INDEX_FLAT;
+            switch (probeFlags & TILE_BOUNDS_RECORD_FLAG_SPAN) {
                 case 0:
                     contactBits = ProbeTilePoint(mUndersideBounds, probeFlags);
                     break;
-                case 1:
+                case TILE_BOUNDS_RECORD_FLAG_SPAN:
                     contactBits = ProbeTileSpan(mUndersideBounds, probeFlags);
                     break;
             }
@@ -521,8 +522,8 @@ u32 TileContact::RefreshContactFlags(u32 requestFlags) {
             }
         }
     }
-    if (mDamageFlags & 0x80) {
-        mDamageFlags &= ~0x82;
+    if (mDamageFlags & TILE_CONTACT_DAMAGE_FLAG_CLEARS_DAMAGE) {
+        mDamageFlags &= ~(TILE_CONTACT_DAMAGE_FLAG_CLEARS_DAMAGE | TILE_CONTACT_DAMAGE_FLAG_UNDERSIDE);
     }
     mContactFlags &= TILE_CONTACT_REFRESH_KEEP_MASK;
     mContactFlags |= contactBits;
@@ -652,12 +653,12 @@ u32 TileContact::ProbeUndersideTile(s32 offsetX, s32 offsetY, u32 flags) {
             }
         } else {
             if ((tileValue & 0x10000000) && ((tileValue & 4) || (tileValue & 3) == 3)) {
-                mDamageFlags |= 2;
+                mDamageFlags |= TILE_CONTACT_DAMAGE_FLAG_UNDERSIDE;
                 if (mDamageKind < (s8) (u8) tileValue) {
                     mDamageKind = (u8) tileValue;
                 }
             } else if (tileValue & 0x48990000) {
-                mDamageFlags |= 0x80;
+                mDamageFlags |= TILE_CONTACT_DAMAGE_FLAG_CLEARS_DAMAGE;
             }
             if ((flags & 0x2000) && (tileValue & 0x1c0000) && (!(tileValue & 0x20000000) || mVelocity->y > 0)) {
                 s32 tableKind = 1;
@@ -814,12 +815,12 @@ u32 TileContact::SnapToUndersideSlope(u32 flags) {
     probeY = -y;
     x = mPosition->x;
     contactBits = 0;
-    switch (mUndersideBounds->mFlags & 1) {
+    switch (mUndersideBounds->mFlags & TILE_BOUNDS_RECORD_FLAG_SPAN) {
         case 0:
             probeY -= mUndersideBounds->mSecond;
             break;
 
-        case 1:
+        case TILE_BOUNDS_RECORD_FLAG_SPAN:
             probeY -= mUndersideBounds->mThirdValues[0];
             break;
     }
@@ -872,12 +873,12 @@ u32 TileContact::ForceSnapToUndersideSlope(u32) {
     probeY = -y;
     x = mPosition->x;
     r = 0;
-    switch (mUndersideBounds->mFlags & 1) {
+    switch (mUndersideBounds->mFlags & TILE_BOUNDS_RECORD_FLAG_SPAN) {
         case 0:
             probeY -= mUndersideBounds->mSecond;
             break;
 
-        case 1:
+        case TILE_BOUNDS_RECORD_FLAG_SPAN:
             probeY -= mUndersideBounds->mThirdValues[0];
             break;
     }
@@ -1179,8 +1180,8 @@ u32 TileContact::RefreshPlayerSideContacts(SlotPlayer *player) {
     if (probeResult != 0) {
         sideContacts = probeResult;
     }
-    if (mDamageFlags & 0x80) {
-        mDamageFlags &= ~(i | 0x80);
+    if (mDamageFlags & TILE_CONTACT_DAMAGE_FLAG_CLEARS_DAMAGE) {
+        mDamageFlags &= ~(i | TILE_CONTACT_DAMAGE_FLAG_CLEARS_DAMAGE);
     }
     if (mDamageFlags & i) {
         sideContacts = 0;
@@ -1212,8 +1213,8 @@ u32 TileContact::RefreshPlayerSideContacts(SlotPlayer *player) {
     if (probeResult != 0) {
         mirroredSideContacts = probeResult;
     }
-    if (mDamageFlags & 0x80) {
-        mDamageFlags &= ~(((i ^ 12) & 0xff) | 0x80);
+    if (mDamageFlags & TILE_CONTACT_DAMAGE_FLAG_CLEARS_DAMAGE) {
+        mDamageFlags &= ~(((i ^ 12) & 0xff) | TILE_CONTACT_DAMAGE_FLAG_CLEARS_DAMAGE);
     }
     if (mDamageFlags & ((i ^ 12) & 0xff)) {
         mirroredSideContacts = 0;
@@ -1545,11 +1546,11 @@ u32 TileContact::AdvanceCrawlTop() {
     u32 requestFlags;
     u32 result;
 
-    mDamageFlags &= ~1;
+    mDamageFlags &= ~TILE_CONTACT_DAMAGE_FLAG_TOP;
     requestFlags = mTopBounds->mFlags & ~0x7c00000;
     result = SnapToTopSlope(requestFlags, 0);
     if (result == 0) {
-        mSlopeIndex = 10;
+        mSlopeIndex = TILE_CONTACT_SLOPE_INDEX_FLAT;
         result = ProbeTopTile(0, 0, requestFlags);
     }
     mContactFlags &= 0x6fffe0bf;
@@ -1630,12 +1631,12 @@ u32 TileContact::AdvanceCrawlUnderside() {
 
     gLastTileBlockRow = 0xffff;
     gLastTileBlockColumn = 0xffff;
-    mDamageFlags &= ~2;
+    mDamageFlags &= ~TILE_CONTACT_DAMAGE_FLAG_UNDERSIDE;
     requestFlags = mUndersideBounds->mFlags;
     result = ForceSnapToUndersideSlope(requestFlags & ~0x7c00000);
     if (result == 0) {
         requestFlags &= ~0x7c00000;
-        mUndersideSlopeIndex = 10;
+        mUndersideSlopeIndex = TILE_CONTACT_SLOPE_INDEX_FLAT;
         result = ProbeUndersideTile(0, 0, requestFlags);
         SnapBelowUndersideTile(result, 0, requestFlags);
     }
@@ -1715,7 +1716,7 @@ u32 TileContact::AdvanceCornerUnderside() {
 u32 TileContact::AdvanceCrawlRight() {
     u32 result;
 
-    mDamageFlags &= ~8;
+    mDamageFlags &= ~TILE_CONTACT_DAMAGE_FLAG_SIDE_ZERO;
     mPosition->x += 0x1000;
     result = ProbeSideTile(0, 0, mSideBounds->mFlags & ~0x7c00000, 0, 0);
     mContactFlags &= ~0x80000003;
@@ -1794,7 +1795,7 @@ u32 TileContact::AdvanceCornerRight() {
 u32 TileContact::AdvanceCrawlLeft() {
     u32 result;
 
-    mDamageFlags &= ~4;
+    mDamageFlags &= ~TILE_CONTACT_DAMAGE_FLAG_SIDE_NONZERO;
     mPosition->x -= 0x1000;
     result = ProbeSideTile(0, 0, mSideBounds->mFlags & ~0x7c00000, 1, 1);
     mContactFlags &= ~0x80000003;
@@ -1966,10 +1967,10 @@ u8 TileContact::LookupShapeUphill(u32 facingIndex, u32 slopeShape) {
     s16 angle = gSlopeAnglesByShape[slopeShape].mAngle;
     u8 result = 0;
     if (angle == 0) {
-        return 2;
+        return TILE_CONTACT_UPHILL_KIND_NO_SLOPE;
     }
     if (angle > 0) {
-        result = 1;
+        result = TILE_CONTACT_UPHILL_KIND_UPHILL;
     }
     if (facingIndex) {
         result ^= 1;

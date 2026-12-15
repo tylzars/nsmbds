@@ -99,7 +99,7 @@ s32 StartupScreen::TryInitOnCreate() {
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x400;
     }
     if (GetStartupScreenValue() == 0) {
-        mTimer = 0x78;
+        mTimer = STARTUP_SCREEN_FIRST_CHECK_DELAY_FRAMES;
     } else {
         mTimer = 0;
     }
@@ -186,7 +186,7 @@ s32 StartupScreen::AdvanceOnExecute() {
                     gScreenTransitionHolder.mScreenTransition.mFullLevelBrightness = -16;
                 }
                 break;
-            case 1:
+            case STARTUP_SCREEN_STATE_UNTIL_SELECTION:
             case STARTUP_SCREEN_STATE_UNTIL_SELECTION_AFTER_SECOND_INDEX: {
                 s32 isTouchActive = IsTouchRecordDownChanged(gTouchRecordIndex);
                 if (isTouchActive == 0 && (pressedBits & 0x39) == 0) {
@@ -197,15 +197,15 @@ s32 StartupScreen::AdvanceOnExecute() {
                      (u8) (gTouchRecords[gTouchRecordIndex].mY - 0x98) < 0x20) ||
                     (pressedBits & 0x20) != 0) {
                     if (mSelectedIndex == 0) {
-                        mSelectionOffTimer = 16;
+                        mSelectionOffTimer = STARTUP_SCREEN_SELECTION_OFF_FRAMES;
                     }
                     mSelectedIndex = 0;
                     RefreshSelectionTiles();
                     StartSoundId(SE_SYS_CURSOR, NULL);
                     if ((u8) (gTouchRecords[gTouchRecordIndex].mX - 0x28) < 0x50 &&
                         (u8) (gTouchRecords[gTouchRecordIndex].mY - 0x98) < 0x20) {
-                        mStateHoldTimer = 32;
-                        if (mState == 1) {
+                        mStateHoldTimer = STARTUP_SCREEN_HOLD_DELAY_FRAMES;
+                        if (mState == STARTUP_SCREEN_STATE_UNTIL_SELECTION) {
                             mState = STARTUP_SCREEN_STATE_SELECT_SECOND_INDEX;
                         } else {
                             mState = STARTUP_SCREEN_STATE_START_BACKGROUND_CONTROL_WRITE;
@@ -216,23 +216,23 @@ s32 StartupScreen::AdvanceOnExecute() {
                             (u8) (gTouchRecords[gTouchRecordIndex].mY - 0x98) < 0x20) ||
                            (pressedBits & 0x10) != 0) {
                     if (mSelectedIndex == 1) {
-                        mSelectionOffTimer = 16;
+                        mSelectionOffTimer = STARTUP_SCREEN_SELECTION_OFF_FRAMES;
                     }
                     mSelectedIndex = 1;
                     RefreshSelectionTiles();
                     StartSoundId(SE_SYS_CURSOR, NULL);
                     if ((u8) (gTouchRecords[gTouchRecordIndex].mX - 0x88) < 0x50 &&
                         (u8) (gTouchRecords[gTouchRecordIndex].mY - 0x98) < 0x20) {
-                        mStateHoldTimer = 32;
+                        mStateHoldTimer = STARTUP_SCREEN_HOLD_DELAY_FRAMES;
                         mState = STARTUP_SCREEN_STATE_SET_LAYER_BITS_THEN_CHECK_RESULTS;
                     }
                 } else if ((pressedBits & 9) != 0) {
-                    mSelectionOffTimer = 16;
-                    mStateHoldTimer = 32;
+                    mSelectionOffTimer = STARTUP_SCREEN_SELECTION_OFF_FRAMES;
+                    mStateHoldTimer = STARTUP_SCREEN_HOLD_DELAY_FRAMES;
                     RefreshSelectionTiles();
                     StartSoundId(SE_SYS_CURSOR, NULL);
                     if (mSelectedIndex == 0) {
-                        if (mState == 1) {
+                        if (mState == STARTUP_SCREEN_STATE_UNTIL_SELECTION) {
                             mState = STARTUP_SCREEN_STATE_SELECT_SECOND_INDEX;
                         } else {
                             mState = STARTUP_SCREEN_STATE_START_BACKGROUND_CONTROL_WRITE;

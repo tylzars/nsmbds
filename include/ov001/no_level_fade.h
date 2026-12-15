@@ -10,6 +10,10 @@ extern ProcessKind gSecondStartupScreenRecord;
 
 Process *CreateSecondStartupScreen(void);
 
+#define NO_LEVEL_FADE_STATE_CLEAR 1
+
+#define NO_LEVEL_FADE_STATE_FADED 2
+
 class NoLevelFade : public VirtualRoot {
 public:
     NoLevelFade();

@@ -13,6 +13,20 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+#define PEACH_STATE_START_ON_CREATOR_HALT 0
+#define PEACH_STATE_NOTICE_AFTER_FRAMES 1
+#define PEACH_STATE_AFTER_NOTICE_END 2
+#define PEACH_STATE_SURPRISE_ON_CREATOR 3
+#define PEACH_STATE_PERSON_AFTER_SURPRISE_END 4
+#define PEACH_STATE_CATCH_ON_CREATOR 5
+#define PEACH_STATE_MOVE_AFTER_ANIMATION_END 6
+#define PEACH_STATE_FOLLOW_KOOPAJR_AND_SOUND 7
+#define PEACH_STATE_FOLLOW_KOOPAJR 8
+
+// Frames the notice state waits before it acts, and the frame of the follow state that starts her voice.
+#define PEACH_NOTICE_DELAY_FRAMES 0x1e
+#define PEACH_HELP_VOICE_FRAME 4
+
 ProcessKindRecord gPeachRecord = {{CreatePeach, 0x135, 0x12c}, LoadPeachFiles};
 
 PeachFn gPeachStateHandlerTable[9] = {
@@ -50,7 +64,7 @@ void ResetTitlePeach(Peach *peach) {
     peach->mScale.z = 0x1200;
     peach->mMoveSpeed = 0x800;
     peach->mPeachNsbmdAndPeachTtlNsbca.StartAnimation(0, 0, 0x1000, 0);
-    peach->SetState(0);
+    peach->SetState(PEACH_STATE_START_ON_CREATOR_HALT);
 }
 
 BOOL Peach::TryCreateModelsOrLocateTexture() {
@@ -92,17 +106,17 @@ void Peach::StartOnCreatorHalt() {
     if (mCreator->mState != TITLE_SEQUENCE_STATE_LEAVE_HALT_AFTER_FRAMES) {
         return;
     }
-    SetState(1);
+    SetState(PEACH_STATE_NOTICE_AFTER_FRAMES);
 }
 
 void Peach::StopAndStartNoticeAfterFrames() {
-    if (mStateFrames < 0x1e) {
+    if (mStateFrames < PEACH_NOTICE_DELAY_FRAMES) {
         return;
     }
     mMoveSpeed = 0;
     mTargetSpeed = 0;
     mPeachNsbmdAndPeachTtlNsbca.StartAnimation(1, 0x40000000, 0x1000, 0);
-    SetState(2);
+    SetState(PEACH_STATE_AFTER_NOTICE_END);
 }
 
 void Peach::StartNoticeWaitAfterNoticeEnd() {
@@ -110,7 +124,7 @@ void Peach::StartNoticeWaitAfterNoticeEnd() {
         return;
     }
     mPeachNsbmdAndPeachTtlNsbca.StartAnimation(2, 0, 0x1000, 0);
-    SetState(3);
+    SetState(PEACH_STATE_SURPRISE_ON_CREATOR);
 }
 
 void Peach::StartAnimationOnCreatorSurprise() {
@@ -122,7 +136,7 @@ void Peach::StartAnimationOnCreatorSurprise() {
     mRotation.mAngleZ = 0;
     mPeachNsbmdAndPeachTtlNsbca.StartAnimation(4, 0x40000000, 0x1000, 0);
     StartSoundId(SE_VOC_OPDM_PEACH_OH, &mPos);
-    SetState(4);
+    SetState(PEACH_STATE_PERSON_AFTER_SURPRISE_END);
 }
 
 void Peach::StartPersonAfterSurpriseEnd() {
@@ -130,7 +144,7 @@ void Peach::StartPersonAfterSurpriseEnd() {
         return;
     }
     mPeachNsbmdAndPeachTtlNsbca.StartAnimation(3, 0, 0x1000, 0);
-    SetState(5);
+    SetState(PEACH_STATE_CATCH_ON_CREATOR);
 }
 
 void Peach::StartAnimationOnCreatorCatch() {
@@ -142,7 +156,7 @@ void Peach::StartAnimationOnCreatorCatch() {
     mRotation.mAngleZ = 0;
     mPeachNsbmdAndPeachTtlNsbca.StartAnimation(5, 0x40000000, 0x1000, 0);
     StartSoundId(SE_VOC_OPDM_PEACH_CRY, &mPos);
-    SetState(6);
+    SetState(PEACH_STATE_MOVE_AFTER_ANIMATION_END);
 }
 
 void Peach::MoveAfterAnimationEnd() {
@@ -161,12 +175,12 @@ void Peach::MoveAfterAnimationEnd() {
     mPeachNsbmdAndPeachTtlNsbca.StartAnimation(6, 0, 0x1000, 0);
     mMoveSpeed = 0;
     mSpeedPerCall = 0;
-    SetState(7);
+    SetState(PEACH_STATE_FOLLOW_KOOPAJR_AND_SOUND);
 }
 
 void Peach::FollowKoopajrAndStartSound() {
     mPos.x = mCreator->mKoopajr->mPos.x;
-    if (mStateFrames == 4) {
+    if (mStateFrames == PEACH_HELP_VOICE_FRAME) {
         Vector unusedVector;
         StartSoundId(SE_VOC_OPDM_PEACH_HELP, &mPos);
     }
@@ -179,7 +193,7 @@ void Peach::FollowKoopajrAndStartSound() {
     mRotation.mAngleX = 0;
     mRotation.mAngleY = -ANGLE_QUARTER_TURN;
     mRotation.mAngleZ = 0;
-    SetState(8);
+    SetState(PEACH_STATE_FOLLOW_KOOPAJR);
 }
 
 void Peach::FollowKoopajr() {

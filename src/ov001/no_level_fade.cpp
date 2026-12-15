@@ -18,31 +18,31 @@ NoLevelFade::NoLevelFade() {
 void NoLevelFade::NopUpdateFade() {}
 
 s32 NoLevelFade::StartFadeIn(s32 stepDivisor, s32 b) {
-    mState = 1;
+    mState = NO_LEVEL_FADE_STATE_CLEAR;
     return 1;
 }
 
 s32 NoLevelFade::StartFadeOut() {
-    mState = 2;
+    mState = NO_LEVEL_FADE_STATE_FADED;
     return 1;
 }
 
 BOOL NoLevelFade::IsFadeClear() {
-    if (mState == 1) {
+    if (mState == NO_LEVEL_FADE_STATE_CLEAR) {
         return TRUE;
     }
     return FALSE;
 }
 
 BOOL NoLevelFade::IsFaded() {
-    if (mState == 2) {
+    if (mState == NO_LEVEL_FADE_STATE_FADED) {
         return TRUE;
     }
     return FALSE;
 }
 
 s32 NoLevelFade::IsNotFadeClear() {
-    if (mState != 1) {
+    if (mState != NO_LEVEL_FADE_STATE_CLEAR) {
         return 1;
     }
     return 0;
