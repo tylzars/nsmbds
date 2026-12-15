@@ -68,13 +68,10 @@ class SlotPlayer;
 
 class Vector;
 
-struct CreatedObjectView;
-
 struct TileBoundsRecord;
 
 class ReactiveObject;
 class SlotPlayer;
-class ReactiveObjectView;
 
 class ColliderObject : public WorldObject {
 public:
@@ -155,7 +152,7 @@ public:
     virtual BOOL AdvanceUnusedState();
     virtual BOOL AdvanceDefeatedFlightState();
     virtual BOOL AdvanceSoundStartedFlightState();
-    virtual BOOL TryTakeDamage(ReactiveObject *a, s32 b, s32 c, s32 d);
+    virtual BOOL AdvanceFlipCarriedState();
     virtual BOOL AdvanceBeingCarriedState();
     virtual BOOL AdvanceThrownInPlaceState();
     virtual BOOL AdvanceThrownReverseKeepSpeedState();
@@ -358,13 +355,6 @@ void ClearCoinPositionsWrapper(void);
 
 class Process;
 
-struct CreatedObjectView {
-    /* 000 */ u8 pad_000[4];
-    /* 004 */ s32 mId;
-    /* 008 */ u8 pad_008[0x412];
-    /* 41a */ u16 mStrikeTileValue;
-};
-
 struct TileStrikeEntry {
     /* 00 */ s32 mObjectId;
     /* 04 */ s32 mPosX;
@@ -403,38 +393,6 @@ struct EntryScanRange {
     /* 1c */ s32 mDirectionY;
 };
 
-struct ReactiveObjectCreationView {
-    /* 000 */ u8 pad_000[4];
-    /* 004 */ s32 mId;
-    /* 008 */ u8 pad_008[0x2b6];
-    /* 2be */ u8 mContainingRectId;
-    /* 2bf */ u8 pad_2bf[7];
-    /* 2c6 */ u16 mFlags;
-    /* 2c8 */ u16 mUnk_2c8;
-    /* 2ca */ u8 pad_2ca[0x6a];
-    /* 334 */ u64 mFlagMask;
-    /* 33c */ u16 mFlagHandles;
-    /* 33e */ u8 pad_33e[2];
-    /* 340 */ s32 mUnk_340;
-    /* 344 */ u8 pad_344[4];
-    /* 348 */ s32 mUnk_348;
-    /* 34c */ u8 pad_34c[0x24];
-    /* 370 */ s32 mEndBoundsSizeX;
-    /* 374 */ s32 mEndBoundsSizeY;
-    /* 378 */ u8 pad_378[4];
-    /* 37c */ s32 mViewBoundsSizeX;
-    /* 380 */ s32 mViewBoundsSizeY;
-    /* 384 */ u8 pad_384[4];
-    /* 388 */ s32 mBoundsOffsetX;
-    /* 38c */ s32 mBoundsOffsetY;
-    /* 390 */ u8 pad_390[0x3c];
-    /* 3cc */ u16 *mEntryTimerPointer;
-    /* 3d0 */ u8 pad_3d0[8];
-    /* 3d8 */ u8 *mEntryFlagsPointer;
-    /* 3dc */ u8 pad_3dc[4];
-    /* 3e0 */ u8 mUnk_3e0;
-};
-
 union CreationFlagHandles {
     u16 mFlagHandles;
     u8 mFlagHandleBytes[2];
@@ -460,44 +418,6 @@ extern u8 gEntryFlagTable[];
 extern u16 gEntryTimerTable[];
 extern ScreenTransitionHolder gScreenTransitionHolder;
 
-class ReactiveObjectView {
-public:
-    virtual void func_v0();
-    virtual void func_v1();
-    virtual void func_v2();
-    virtual void func_v3();
-    virtual void func_v4();
-    virtual void func_v5();
-    virtual void func_v6();
-    virtual void func_v7();
-    virtual void func_v8();
-    virtual void func_v9();
-    virtual void func_v10();
-    virtual void func_v11();
-    virtual void func_v12();
-    virtual void func_v13();
-    virtual void func_v14();
-    virtual void func_v15();
-    virtual void func_v16();
-    virtual void func_v17();
-    virtual void func_v18();
-    virtual void func_v19();
-    virtual void func_v20();
-    virtual void func_v21();
-    virtual void func_v22();
-    virtual void func_v23();
-    virtual void func_v24();
-    virtual void func_v25();
-    virtual void func_v26();
-    virtual void func_v27();
-    virtual void func_v28();
-    virtual void func_v29();
-    virtual void func_v30();
-    virtual BOOL func_v31(ReactiveObject *a);
-
-    /* 04 */ u8 pad_04[0x11e - 0x04];
-    /* 11e */ s8 mUnk_11e;
-};
 
 class SlotPlayer;
 extern SlotPlayer *(*gNearestFinderTable[])(s32 goalColumn, s32 goalRow, void *outColumn, void *outRow);

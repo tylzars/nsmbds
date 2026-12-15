@@ -30,6 +30,7 @@
 #include "main/sound_requests.h"
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
+#include "ov010/slot_player.h"
 #include "func_step.h"
 
 const s16 gBurner1x3FireCannonAngleZ[4] = {0, 0, 0x4000, 0x4000};
@@ -56,7 +57,7 @@ BOOL LoadBurner1x3Files(void) {
 
 void Burner1x3ContactCallback(Collider *firstCollider, Collider *secondCollider) {
     ReactiveObject *firstOwner = (ReactiveObject *) firstCollider->mOwner;
-    ReactiveObject *secondOwner = (ReactiveObject *) secondCollider->mOwner;
+    SlotPlayer *secondOwner = (SlotPlayer *) secondCollider->mOwner;
     BOOL isGroupOne = secondOwner->mGroup == 1;
     if (isGroupOne != 0) {
         secondOwner->TryTakeDamage(firstOwner, 0, 0x4000, 0);

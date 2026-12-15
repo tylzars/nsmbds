@@ -4,8 +4,13 @@
 
 struct OamRecord {
     /* 00 */ u32 mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mMatrixValue;
+    union {
+        /* 04 */ u32 mUnk_04;
+        struct {
+            u16 mUnk_04h;
+            u16 mMatrixValue;
+        };
+    };
 };
 
 extern const u8 gOamWidthTable[12];

@@ -8,7 +8,7 @@ struct ParticleEmitter;
 class Vector;
 
 u32 KeepOrAddEmitterEntryEx(u32 handle, u32 emitterIndex, Vector &position, s16 *optionalHalfwords, s32 *optionalWord,
-                            s16 *optionalHalfword, s16 *secondOptionalHalfword, s32 *keeper);
+                            s16 *optionalHalfword, s16 *secondOptionalHalfword, EmitterKeeper *keeper);
 
 BOOL TryStopEmitInSecondManager(u32 handle);
 
@@ -25,10 +25,10 @@ u32 KeepEmitterWithStopEmitExpireKeeper(u32 handle, u32 emitterIndex, s32 positi
                                         s16 *optionalHalfwords);
 
 u32 KeepOrCreateSecondEmitterEntry(u32 handle, u32 emitterIndex, Vector &position, const s16 *optionalHalfwords,
-                                   const s32 *optionalWord, const s16 *optionalHalfword, s32 *keeper);
+                                   const s32 *optionalWord, const s16 *optionalHalfword, EmitterKeeper *keeper);
 
 u32 KeepOrAddEmitterEntry(u32 handle, u32 emitterIndex, const Vector &position, const s16 *optionalHalfwords,
-                          const s32 *optionalWord, const s16 *optionalHalfword, s32 *keeper);
+                          const s32 *optionalWord, const s16 *optionalHalfword, EmitterKeeper *keeper);
 
 ParticleEmitter *GetEmitterByHandleUnchecked(u32 handle);
 
@@ -116,8 +116,8 @@ public:
 };
 
 struct KeptEmitterSlot {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ EmitOnStartKeeper mUnk_04;
+    /* 00 */ u32 mHandle;
+    /* 04 */ EmitOnStartKeeper mKeeper;
 };
 
 class EmitterManagerHolder {
@@ -133,21 +133,21 @@ public:
     /* 0c */ SPLManager *mFirstEmitterManager;
     /* 10 */ SPLManager *mSecondEmitterManager;
     /* 14 */ EmitterEntryTable mEntryTable;
-    /* 75c */ KeptEmitterSlot mUnk_75c;
-    /* 768 */ u32 mUnk_768;
+    /* 75c */ KeptEmitterSlot mEmitter227Slot;
+    /* 768 */ u32 mEmitOnStartHandle;
     /* 76c */ EmitOnStartExpireKeeper mEmitOnStartExpireKeeper;
     /* 774 */ StopEmitExpireKeeper mStopEmitExpireKeeper;
     /* 778 */ ExpireAllKeeper mExpireAllKeeper;
-    /* 77c */ KeptEmitterSlot mUnk_77c;
-    /* 788 */ KeptEmitterSlot mUnk_788;
-    /* 794 */ KeptEmitterSlot mUnk_794;
-    /* 7a0 */ KeptEmitterSlot mUnk_7a0;
-    /* 7ac */ KeptEmitterSlot mUnk_7ac;
-    /* 7b8 */ KeptEmitterSlot mUnk_7b8;
-    /* 7c4 */ KeptEmitterSlot mUnk_7c4;
-    /* 7d0 */ KeptEmitterSlot mUnk_7d0;
+    /* 77c */ KeptEmitterSlot mEmitter213Slot;
+    /* 788 */ KeptEmitterSlot mEmitter212Slot;
+    /* 794 */ KeptEmitterSlot mEmitter113Slot;
+    /* 7a0 */ KeptEmitterSlot mEmitter114Slot;
+    /* 7ac */ KeptEmitterSlot mEmitter111Slot;
+    /* 7b8 */ KeptEmitterSlot mEmitter112Slot;
+    /* 7c4 */ KeptEmitterSlot mEmitter235Slot;
+    /* 7d0 */ KeptEmitterSlot mEmitter207Slot;
     /* 7dc */ KeptEmitterSlot mUnk_7dc;
-    /* 7e8 */ KeptEmitterSlot mUnk_7e8;
+    /* 7e8 */ KeptEmitterSlot mEmitter156Slot;
 };
 
 extern u8 gEmitterAdvanceAllowed;

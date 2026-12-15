@@ -1277,14 +1277,13 @@ void FindScene::DrawCurtains() {
         if (mCurtains[curtainIndex].mIsVisible != 0) {
             s32 drawX = mCurtains[curtainIndex].mPosX >> 12;
             s32 drawY = mCurtains[curtainIndex].mPosY >> 12;
-            OamSourceEntryView *entry = *(OamSourceEntryView **) &gCurtainEntriesPointer;
+            OamSourceEntry *entry = gCurtainEntriesPointer;
             for (;;) {
-                OamRecordView *drawnEntry =
-                    (OamRecordView *) DrawScaledEntryOnUpper(entry, drawX, drawY, -1, 1, 0x1000, 0);
+                OamRecord *drawnEntry = DrawScaledEntryOnUpper(entry, drawX, drawY, -1, 1, 0x1000, 0);
                 if (drawnEntry != NULL) {
                     u32 highNibble = (drawnEntry->mUnk_04 << 16) >> 28;
                     drawnEntry->mUnk_00 = (drawnEntry->mUnk_00 & ~0xc00) | 0x800;
-                    *(u16 *) &drawnEntry->mUnk_04 = (*(u16 *) &drawnEntry->mUnk_04 & ~0xf000) | (highNibble << 12);
+                    drawnEntry->mUnk_04h = (drawnEntry->mUnk_04h & ~0xf000) | (highNibble << 12);
                 }
                 if (entry->mUnk_06 == 0xffff) {
                     break;

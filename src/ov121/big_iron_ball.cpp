@@ -25,6 +25,7 @@
 #include "code_02044cc8.h"
 #include "angle.h"
 #include "main/sound_ids.h"
+#include "ov010/slot_player.h"
 #include "func_step.h"
 
 Process *CreateBigIronBall(void) {
@@ -165,7 +166,7 @@ BOOL ResolveBigIronBallContact(Collider *selfCollider, Collider *otherCollider) 
             selfCollider->mDisabledBits = selfCollider->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
             return TRUE;
         }
-        otherObject->TryTakeDamage(ball, 0, 0x4000, 0);
+        ((SlotPlayer *) otherObject)->TryTakeDamage(ball, 0, 0x4000, 0);
         return TRUE;
     }
     if (otherObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {

@@ -1113,7 +1113,7 @@ void Togezo::ResolveContactWithPlayer(Collider *ownCollider, SlotPlayer *otherOb
             mSlotContactBlockRemaining[otherObject->mOwnerSlot] = 0;
             return;
         }
-        TryResolveContactAndSetFacing((ReactiveObject *) otherObject);
+        TryResolveContactAndSetFacing(otherObject);
     }
 }
 
@@ -1307,11 +1307,11 @@ void Togezo::ReactToGroundPoundDive() {
         mTargetVelocity.x = gStrikerSlideVelocityXByFacing[side];
         mVelocity.x = mTargetVelocity.x;
     } else {
-        TryResolveContactAndSetFacing((ReactiveObject *) slotObject);
+        TryResolveContactAndSetFacing(slotObject);
     }
 }
 
-BOOL Togezo::TryResolveContactAndSetFacing(ReactiveObject *otherObject) {
+BOOL Togezo::TryResolveContactAndSetFacing(SlotPlayer *otherObject) {
     if (otherObject->TryTakeDamage(this, 0, 0x4000, 0) != 0) {
         u8 facing = IsRightOfOther(otherObject);
         if (mFacing != facing) {

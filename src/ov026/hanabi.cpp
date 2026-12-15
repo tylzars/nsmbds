@@ -553,7 +553,7 @@ void ResolveHanabiContact(Collider *ownCollider, Collider *otherCollider) {
         if (IsColliderOffViewTop(hanabi->mPos.y, ownCollider, otherObject->mOwnerSlot) != 0) {
             return;
         }
-        otherObject->TryTakeDamage(hanabi, 0, 0x4000, 0);
+        ((SlotPlayer *) otherObject)->TryTakeDamage(hanabi, 0, 0x4000, 0);
     }
 }
 

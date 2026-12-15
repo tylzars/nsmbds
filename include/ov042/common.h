@@ -63,7 +63,7 @@ public:
     virtual void ResolveEnemyContact(Collider *ownCollider, ReactiveObject *otherObject);
     virtual void ResolveContactWithPlayer(Collider *ownCollider, SlotPlayer *otherObject);
     virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
-    BOOL TryResolveContactAndSetFacing(ReactiveObject *otherObject);
+    BOOL TryResolveContactAndSetFacing(SlotPlayer *otherObject);
     BOOL SetCurrentFunc(TogezoFn newFunc);
     void ResetToKindZero();
     BOOL AdvanceRotatePitchUp();

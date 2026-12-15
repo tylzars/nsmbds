@@ -2,5 +2,7 @@
 
 #include "types.h"
 
-extern void *gCurtainEntriesPointer;
-extern s32 gCurtainEntries[];
+#include "main/sub_oam_entries.h"
+
+extern OamSourceEntry *gCurtainEntriesPointer;
+extern OamSourceEntry gCurtainEntries[];

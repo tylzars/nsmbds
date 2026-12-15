@@ -49,6 +49,7 @@
 #include "itcm/tile_contact_itcm.h"
 #include "ov010/model_projectile.h"
 #include "ov010/transient.h"
+#include "ov010/bumping_block.h"
 #include "code_0204430c.h"
 #include "code_02066e98.h"
 #include "ov000/world_object.h"
@@ -877,7 +878,7 @@ void ReactiveObject::EnterNormalStateAndFlipDepthFacing() {
     FlipFacingAndRestoreContactHandler();
 }
 
-BOOL ReactiveObject::TryTakeDamage(ReactiveObject *a, s32 b, s32 c, s32 d) {
+BOOL ReactiveObject::AdvanceFlipCarriedState() {
     return TRUE;
 }
 
@@ -1315,7 +1316,7 @@ s32 ReactiveObject::AdvanceOnExecute() {
     } else if (mBehaviorState == REACTIVE_OBJECT_STATE_SOUND_STARTED_FLIGHT) {
         AdvanceSoundStartedFlightState();
     } else if (mBehaviorState == REACTIVE_OBJECT_STATE_FLIP_CARRIED) {
-        ((ReactiveObjectView *) this)->func_v25();
+        AdvanceFlipCarriedState();
     } else if (mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
         AdvanceBeingCarriedState();
     } else if (mBehaviorState == REACTIVE_OBJECT_STATE_THROWN_IN_PLACE) {
@@ -1453,7 +1454,7 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 tileCode, s32 tableKind, u8 value
     u32 originalTileCode;
     SlotPlayer *slotObject;
     Vector *slotObjectPos;
-    CreatedObjectView *createdObject;
+    BumpingBlock *createdObject;
     u16 tileValue;
     posX &= gWrapMask;
     if (slot == -1) {
@@ -1528,8 +1529,8 @@ BOOL ResolveTileStrike(u32 posX, s32 posY, u32 tileCode, s32 tableKind, u8 value
     tilePos.x = posX;
     tilePos.y = posY;
     tilePos.z = 0;
-    createdObject = (CreatedObjectView *) CreateWithStartValues(
-        0xf0,
+    createdObject = CreateWithStartValuesAs<BumpingBlock>(
+        PROCESS_KIND_CONTENT_BLOCK,
         ((originalTileCode >= 0x30) ? 0x800000 : 0) | ((tileCode & 31) | strikeSideFlag << 31 | (tableKind & 7) << 5 |
                                                        k2 | strikeResultBits | slot << 16 | bitsAt24 | bitsAt18),
         &tilePos, NULL, NULL, NULL);

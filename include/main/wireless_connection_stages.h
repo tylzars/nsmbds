@@ -17,7 +17,6 @@ struct ParentEntry;
 struct CallbackQueue;
 class MutexHolder;
 class InitializedCallbackQueue;
-struct SharedRecordView;
 
 struct NickName {
     /* 00 */ u16 mGlyphCodes[10];
@@ -121,18 +120,6 @@ BOOL AdvanceRandomSeedSyncWrapper(void);
 
 struct OSMutex;
 struct ParticipantRecord;
-
-// The received record of a participant: its payload code and the participant info that code 1 carries.
-struct SharedRecordView {
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ u8 mPayloadCode;
-    /* 05 */ u8 pad_05[3];
-    /* 08 */ u8 mFavoriteColorAndParticipantIndex;
-    /* 09 */ u8 mNickNameLength;
-    /* 0a */ NickName mNickName;
-    /* 1e */ u8 mMacAddress[6];
-    /* 24 */ u8 mIsMultiBootChild;
-};
 
 extern void (*gWaitLoopCallback)(void);
 extern s32 gSeedMatchCount;

@@ -44,5 +44,5 @@ static inline void WriteOamRecordWords(OamRecord *record, s32 column, s32 row, s
                                                 ((column & 0x1ff) << 16));
         }
     }
-    record->mUnk_04 = j | (lowerField << 10) | (k << 12);
+    record->mUnk_04h = j | (lowerField << 10) | (k << 12);
 }

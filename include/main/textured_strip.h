@@ -66,37 +66,6 @@ struct EmitterEntryTable {
     /* 708 */ EmitterEntry *mChainHeads[16];
 };
 
-struct EmitterManagers {
-    /* 000 */ u8 pad_000[0xc];
-    /* 00c */ SPLManager *mFirstEmitterManager;
-    /* 010 */ SPLManager *mSecondEmitterManager;
-    /* 014 */ EmitterEntryTable mEntryTable;
-    /* 75c */ u32 mEmitter227Handle;
-    /* 760 */ s32 mEmitter227ExpireKeeper[2];
-    /* 768 */ u32 mEmitOnStartHandle;
-    /* 76c */ s32 mEmitOnStartExpireKeeper[2];
-    /* 774 */ s32 mStopEmitExpireKeeper;
-    /* 778 */ s32 mExpireAllKeeper;
-    /* 77c */ u32 mEmitter213Handle;
-    /* 780 */ s32 mEmitter213ExpireKeeper[2];
-    /* 788 */ u32 mEmitter212Handle;
-    /* 78c */ s32 mEmitter212ExpireKeeper[2];
-    /* 794 */ u32 mEmitter113Handle;
-    /* 798 */ s32 mEmitter113ExpireKeeper[2];
-    /* 7a0 */ u32 mEmitter114Handle;
-    /* 7a4 */ s32 mEmitter114ExpireKeeper[2];
-    /* 7ac */ u32 mEmitter111Handle;
-    /* 7b0 */ s32 mEmitter111ExpireKeeper[2];
-    /* 7b8 */ u32 mEmitter112Handle;
-    /* 7bc */ s32 mEmitter112ExpireKeeper[2];
-    /* 7c4 */ u32 mEmitter235Handle;
-    /* 7c8 */ s32 mEmitter235ExpireKeeper[2];
-    /* 7d0 */ u32 mEmitter207Handle;
-    /* 7d4 */ s32 mEmitter207ExpireKeeper[5];
-    /* 7e8 */ u32 mEmitter156Handle;
-    /* 7ec */ s32 mEmitter156ExpireKeeper;
-};
-
 extern u16 *gStripPoints;
 extern u32 *gStripTextureCoords;
 extern u32 gStripTextureImageParam;
@@ -131,4 +100,4 @@ void FreeEmitterEntry(EmitterEntry *entry);
 s32 CreateEmitterEntry(EmitterEntry *emitterEntry, u32 handle, u32 emitterIndex, s32 *position,
                        const s16 *optionalHalfwords, const s32 *optionalWord, const s16 *optionalHalfword,
                        EmitterKeeper *emitterKeeper);
-s32 *GetEmitterKeeper(void);
+EmitterKeeper *GetEmitterKeeper(void);

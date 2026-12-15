@@ -815,7 +815,7 @@ void ResolveExplosionContact(Collider *ownCollider, Collider *otherCollider) {
         if (IsColliderOffViewTop(bomb->mPos.y, ownCollider, other->mOwnerSlot) != 0) {
             return;
         }
-        other->TryTakeDamage(bomb, 0, 0x4000, 0);
+        ((SlotPlayer *) other)->TryTakeDamage(bomb, 0, 0x4000, 0);
     }
 }
 

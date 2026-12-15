@@ -4,6 +4,7 @@
 #include "main/textured_strip.h"
 
 struct LoadedFile;
+class EmitterManagerHolder;
 
 extern u16 gFirstMaxEmitters;
 extern u16 gSecondMaxEmitters;
@@ -15,5 +16,5 @@ extern u32 gEmitterPoolCursor;
 extern LoadedFile *gMgvsEmitterResourceFile;
 extern SPLManager *gActiveEmitterManager;
 extern u32 gEmitterPoolEnd;
-extern EmitterManagers *gEmitterManagers;
+extern EmitterManagerHolder *gEmitterManagers;
 extern LoadedFile *gEmitterResourceFile;

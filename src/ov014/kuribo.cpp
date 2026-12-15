@@ -35,7 +35,6 @@
 #include "ov011/common.h"
 #include "ov011/data_ov011.h"
 #include "registers.h"
-#include "ov014/rider_node.h"
 #include "main/display_and_geometry_init.h"
 #include "main/file_slot_loading.h"
 #include "main/emitter_managers.h"
@@ -286,9 +285,9 @@ void Kuribo::ResolveBoundsContacts() {
     BOOL hasGroupOneRider = FALSE;
     BOOL hasGroupZeroRider = FALSE;
     SlotPlayer *groupOneRider;
-    RiderNode *riderNode = (RiderNode *) mMiddleBounds.mFirstRider;
+    LineAttachment *riderNode = mMiddleBounds.mFirstRider;
     while (riderNode != NULL) {
-        SlotPlayer *rider = riderNode->mOwner;
+        SlotPlayer *rider = (SlotPlayer *) riderNode->mOwner;
         if (rider->mGroup == 1) {
             hasGroupOneRider = 1;
             groupOneRider = rider;
@@ -297,9 +296,9 @@ void Kuribo::ResolveBoundsContacts() {
         }
         riderNode = riderNode->mNextObject;
     }
-    riderNode = (RiderNode *) mRightBounds.mFirstRider;
+    riderNode = mRightBounds.mFirstRider;
     while (riderNode != NULL) {
-        SlotPlayer *rider = riderNode->mOwner;
+        SlotPlayer *rider = (SlotPlayer *) riderNode->mOwner;
         if (rider->mGroup == 1) {
             hasGroupOneRider = 1;
             groupOneRider = rider;
@@ -308,9 +307,9 @@ void Kuribo::ResolveBoundsContacts() {
         }
         riderNode = riderNode->mNextObject;
     }
-    riderNode = (RiderNode *) mLeftBounds.mFirstRider;
+    riderNode = mLeftBounds.mFirstRider;
     while (riderNode != NULL) {
-        SlotPlayer *rider = riderNode->mOwner;
+        SlotPlayer *rider = (SlotPlayer *) riderNode->mOwner;
         if (rider->mGroup == 1) {
             hasGroupOneRider = 1;
             groupOneRider = rider;

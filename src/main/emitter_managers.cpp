@@ -69,20 +69,20 @@ void RefreshRectIdAtWrapper(ReactiveObject *reactiveObject, Vector *position) {
 }
 
 EmitterManagerHolder::EmitterManagerHolder() {
-    gEmitterManagers = (EmitterManagers *) this;
+    gEmitterManagers = this;
     mFirstEmitterManager = NULL;
     mSecondEmitterManager = NULL;
-    mUnk_75c.mUnk_00 = 0;
-    mUnk_768 = 0;
-    mUnk_77c.mUnk_00 = 0;
-    mUnk_788.mUnk_00 = 0;
-    mUnk_794.mUnk_00 = 0;
-    mUnk_7a0.mUnk_00 = 0;
-    mUnk_7ac.mUnk_00 = 0;
-    mUnk_7b8.mUnk_00 = 0;
-    mUnk_7c4.mUnk_00 = 0;
-    mUnk_7d0.mUnk_00 = 0;
-    mUnk_7dc.mUnk_00 = 0;
+    mEmitter227Slot.mHandle = 0;
+    mEmitOnStartHandle = 0;
+    mEmitter213Slot.mHandle = 0;
+    mEmitter212Slot.mHandle = 0;
+    mEmitter113Slot.mHandle = 0;
+    mEmitter114Slot.mHandle = 0;
+    mEmitter111Slot.mHandle = 0;
+    mEmitter112Slot.mHandle = 0;
+    mEmitter235Slot.mHandle = 0;
+    mEmitter207Slot.mHandle = 0;
+    mUnk_7dc.mHandle = 0;
 }
 
 EmitterManagerHolder::~EmitterManagerHolder() {
@@ -296,7 +296,7 @@ ParticleEmitter *GetEmitterByHandleUnchecked(u32 handle) {
 }
 
 u32 KeepOrAddEmitterEntry(u32 handle, u32 emitterIndex, const Vector &position, const s16 *optionalHalfwords,
-                          const s32 *optionalWord, const s16 *optionalHalfword, s32 *keeper) {
+                          const s32 *optionalWord, const s16 *optionalHalfword, EmitterKeeper *keeper) {
     Vector wrappedPosition = position;
     EmitterEntryTable *table;
     EmitterEntry *entry;
@@ -332,11 +332,11 @@ u32 KeepOrAddEmitterEntry(u32 handle, u32 emitterIndex, const Vector &position, 
         return entry->mHandle;
     }
     return AddEmitterEntry(table, emitterIndex, &wrappedPosition.x, optionalHalfwords, optionalWord, optionalHalfword,
-                           (EmitterKeeper *) keeper);
+                           keeper);
 }
 
 u32 KeepOrCreateSecondEmitterEntry(u32 handle, u32 emitterIndex, Vector &position, const s16 *optionalHalfwords,
-                                   const s32 *optionalWord, const s16 *optionalHalfword, s32 *keeper) {
+                                   const s32 *optionalWord, const s16 *optionalHalfword, EmitterKeeper *keeper) {
     SPLManager *secondEmitterManager = gEmitterManagers->mSecondEmitterManager;
     u32 newHandle;
 
@@ -373,9 +373,9 @@ u32 KeepEmitterWithExpireAllKeeper(u32 handle, u32 emitterIndex, s32 positionX, 
 }
 
 void KeepEmitter227At(s32 positionX, s32 positionY, s32 positionZ) {
-    EmitterManagers *emitterManagers = gEmitterManagers;
-    u32 handle = emitterManagers->mEmitter227Handle;
-    s32 *keeper = emitterManagers->mEmitter227ExpireKeeper;
+    EmitterManagerHolder *emitterManagers = gEmitterManagers;
+    u32 handle = emitterManagers->mEmitter227Slot.mHandle;
+    EmitterKeeper *keeper = &emitterManagers->mEmitter227Slot.mKeeper;
     u32 newHandle;
 
     {
@@ -386,13 +386,13 @@ void KeepEmitter227At(s32 positionX, s32 positionY, s32 positionZ) {
         position.z = positionZ;
         newHandle = KeepOrAddEmitterEntry(handle, 227, position, NULL, NULL, NULL, keeper);
     }
-    gEmitterManagers->mEmitter227Handle = newHandle;
+    gEmitterManagers->mEmitter227Slot.mHandle = newHandle;
 }
 
 void KeepEmitter213At(s32 positionX, s32 positionY, s32 positionZ) {
-    EmitterManagers *emitterManagers = gEmitterManagers;
-    u32 handle = emitterManagers->mEmitter213Handle;
-    s32 *keeper = emitterManagers->mEmitter213ExpireKeeper;
+    EmitterManagerHolder *emitterManagers = gEmitterManagers;
+    u32 handle = emitterManagers->mEmitter213Slot.mHandle;
+    EmitterKeeper *keeper = &emitterManagers->mEmitter213Slot.mKeeper;
     u32 newHandle;
 
     {
@@ -403,13 +403,13 @@ void KeepEmitter213At(s32 positionX, s32 positionY, s32 positionZ) {
         position.z = positionZ;
         newHandle = KeepOrAddEmitterEntry(handle, 213, position, NULL, NULL, NULL, keeper);
     }
-    gEmitterManagers->mEmitter213Handle = newHandle;
+    gEmitterManagers->mEmitter213Slot.mHandle = newHandle;
 }
 
 void KeepEmitter212At(s32 positionX, s32 positionY, s32 positionZ) {
-    EmitterManagers *emitterManagers = gEmitterManagers;
-    u32 handle = emitterManagers->mEmitter212Handle;
-    s32 *keeper = emitterManagers->mEmitter212ExpireKeeper;
+    EmitterManagerHolder *emitterManagers = gEmitterManagers;
+    u32 handle = emitterManagers->mEmitter212Slot.mHandle;
+    EmitterKeeper *keeper = &emitterManagers->mEmitter212Slot.mKeeper;
     u32 newHandle;
 
     {
@@ -420,13 +420,13 @@ void KeepEmitter212At(s32 positionX, s32 positionY, s32 positionZ) {
         position.z = positionZ;
         newHandle = KeepOrAddEmitterEntry(handle, 212, position, NULL, NULL, NULL, keeper);
     }
-    gEmitterManagers->mEmitter212Handle = newHandle;
+    gEmitterManagers->mEmitter212Slot.mHandle = newHandle;
 }
 
 void KeepEmitters113And114At(s32 positionX, s32 positionY, s32 positionZ) {
-    EmitterManagers *emitterManagers = gEmitterManagers;
-    u32 handle = emitterManagers->mEmitter113Handle;
-    s32 *keeper = emitterManagers->mEmitter113ExpireKeeper;
+    EmitterManagerHolder *emitterManagers = gEmitterManagers;
+    u32 handle = emitterManagers->mEmitter113Slot.mHandle;
+    EmitterKeeper *keeper = &emitterManagers->mEmitter113Slot.mKeeper;
     u32 newHandle;
 
     {
@@ -437,10 +437,10 @@ void KeepEmitters113And114At(s32 positionX, s32 positionY, s32 positionZ) {
         position.z = positionZ;
         newHandle = KeepOrAddEmitterEntry(handle, 113, position, NULL, NULL, NULL, keeper);
     }
-    gEmitterManagers->mEmitter113Handle = newHandle;
+    gEmitterManagers->mEmitter113Slot.mHandle = newHandle;
     emitterManagers = gEmitterManagers;
-    handle = emitterManagers->mEmitter114Handle;
-    keeper = emitterManagers->mEmitter114ExpireKeeper;
+    handle = emitterManagers->mEmitter114Slot.mHandle;
+    keeper = &emitterManagers->mEmitter114Slot.mKeeper;
     {
         Vector position;
 
@@ -449,13 +449,13 @@ void KeepEmitters113And114At(s32 positionX, s32 positionY, s32 positionZ) {
         position.z = positionZ;
         newHandle = KeepOrAddEmitterEntry(handle, 114, position, NULL, NULL, NULL, keeper);
     }
-    gEmitterManagers->mEmitter114Handle = newHandle;
+    gEmitterManagers->mEmitter114Slot.mHandle = newHandle;
 }
 
 void KeepEmitters111And112At(s32 positionX, s32 positionY, s32 positionZ) {
-    EmitterManagers *emitterManagers = gEmitterManagers;
-    u32 handle = emitterManagers->mEmitter111Handle;
-    s32 *keeper = emitterManagers->mEmitter111ExpireKeeper;
+    EmitterManagerHolder *emitterManagers = gEmitterManagers;
+    u32 handle = emitterManagers->mEmitter111Slot.mHandle;
+    EmitterKeeper *keeper = &emitterManagers->mEmitter111Slot.mKeeper;
     u32 newHandle;
 
     {
@@ -466,10 +466,10 @@ void KeepEmitters111And112At(s32 positionX, s32 positionY, s32 positionZ) {
         position.z = positionZ;
         newHandle = KeepOrAddEmitterEntry(handle, 111, position, NULL, NULL, NULL, keeper);
     }
-    gEmitterManagers->mEmitter111Handle = newHandle;
+    gEmitterManagers->mEmitter111Slot.mHandle = newHandle;
     emitterManagers = gEmitterManagers;
-    handle = emitterManagers->mEmitter112Handle;
-    keeper = emitterManagers->mEmitter112ExpireKeeper;
+    handle = emitterManagers->mEmitter112Slot.mHandle;
+    keeper = &emitterManagers->mEmitter112Slot.mKeeper;
     {
         Vector position;
 
@@ -478,13 +478,13 @@ void KeepEmitters111And112At(s32 positionX, s32 positionY, s32 positionZ) {
         position.z = positionZ;
         newHandle = KeepOrAddEmitterEntry(handle, 112, position, NULL, NULL, NULL, keeper);
     }
-    gEmitterManagers->mEmitter112Handle = newHandle;
+    gEmitterManagers->mEmitter112Slot.mHandle = newHandle;
 }
 
 void KeepEmitter235At(s32 positionX, s32 positionY, s32 positionZ) {
-    EmitterManagers *emitterManagers = gEmitterManagers;
-    u32 handle = emitterManagers->mEmitter235Handle;
-    s32 *keeper = emitterManagers->mEmitter235ExpireKeeper;
+    EmitterManagerHolder *emitterManagers = gEmitterManagers;
+    u32 handle = emitterManagers->mEmitter235Slot.mHandle;
+    EmitterKeeper *keeper = &emitterManagers->mEmitter235Slot.mKeeper;
     u32 newHandle;
 
     {
@@ -495,13 +495,13 @@ void KeepEmitter235At(s32 positionX, s32 positionY, s32 positionZ) {
         position.z = positionZ;
         newHandle = KeepOrAddEmitterEntry(handle, 235, position, NULL, NULL, NULL, keeper);
     }
-    gEmitterManagers->mEmitter235Handle = newHandle;
+    gEmitterManagers->mEmitter235Slot.mHandle = newHandle;
 }
 
 u32 KeepEmitter207At(s32 positionX, s32 positionY, s32 positionZ) {
-    EmitterManagers *emitterManagers = gEmitterManagers;
-    u32 handle = emitterManagers->mEmitter207Handle;
-    s32 *keeper = emitterManagers->mEmitter207ExpireKeeper;
+    EmitterManagerHolder *emitterManagers = gEmitterManagers;
+    u32 handle = emitterManagers->mEmitter207Slot.mHandle;
+    EmitterKeeper *keeper = &emitterManagers->mEmitter207Slot.mKeeper;
     u32 newHandle;
 
     {
@@ -512,14 +512,14 @@ u32 KeepEmitter207At(s32 positionX, s32 positionY, s32 positionZ) {
         position.z = positionZ;
         newHandle = KeepOrAddEmitterEntry(handle, 207, position, NULL, NULL, NULL, keeper);
     }
-    gEmitterManagers->mEmitter207Handle = newHandle;
-    return gEmitterManagers->mEmitter207Handle;
+    gEmitterManagers->mEmitter207Slot.mHandle = newHandle;
+    return gEmitterManagers->mEmitter207Slot.mHandle;
 }
 
 void KeepEmitter156At(s32 positionX, s32 positionY, s32 positionZ) {
-    EmitterManagers *emitterManagers = gEmitterManagers;
-    u32 handle = emitterManagers->mEmitter156Handle;
-    s32 *keeper = &emitterManagers->mEmitter156ExpireKeeper;
+    EmitterManagerHolder *emitterManagers = gEmitterManagers;
+    u32 handle = emitterManagers->mEmitter156Slot.mHandle;
+    EmitterKeeper *keeper = &emitterManagers->mEmitter156Slot.mKeeper;
     u32 newHandle;
 
     {
@@ -530,13 +530,13 @@ void KeepEmitter156At(s32 positionX, s32 positionY, s32 positionZ) {
         position.z = positionZ;
         newHandle = KeepOrAddEmitterEntry(handle, 156, position, NULL, NULL, NULL, keeper);
     }
-    gEmitterManagers->mEmitter156Handle = newHandle;
+    gEmitterManagers->mEmitter156Slot.mHandle = newHandle;
 }
 
 void KeepEmitter218At(s32 positionX, s32 positionY, s32 positionZ) {
-    EmitterManagers *emitterManagers = gEmitterManagers;
+    EmitterManagerHolder *emitterManagers = gEmitterManagers;
     u32 handle = emitterManagers->mEmitOnStartHandle;
-    s32 *keeper = emitterManagers->mEmitOnStartExpireKeeper;
+    EmitterKeeper *keeper = &emitterManagers->mEmitOnStartExpireKeeper;
     u32 newHandle;
 
     {
@@ -655,7 +655,7 @@ void SetEmitterHalfwordByHandle(u32 handle, u16 b) {
 }
 
 u32 KeepOrAddEmitterEntryEx(u32 handle, u32 emitterIndex, Vector &position, s16 *optionalHalfwords, s32 *optionalWord,
-                            s16 *optionalHalfword, s16 *secondOptionalHalfword, s32 *keeper) {
+                            s16 *optionalHalfword, s16 *secondOptionalHalfword, EmitterKeeper *keeper) {
     u32 newHandle = KeepOrAddEmitterEntry(handle, emitterIndex, position, optionalHalfwords, optionalWord,
                                           optionalHalfword, keeper);
     EmitterEntry *emitterEntry = FindEmitterEntry(&gEmitterManagers->mEntryTable, handle);
@@ -671,7 +671,7 @@ u32 KeepOrAddEmitterEntryEx(u32 handle, u32 emitterIndex, Vector &position, s16 
 }
 
 void SetSecondManagerPolygonAttrBits(s32 a) {
-    EmitterManagers *emitterManagers = gEmitterManagers;
+    EmitterManagerHolder *emitterManagers = gEmitterManagers;
 
     if (emitterManagers == NULL) {
         return;
@@ -682,7 +682,7 @@ void SetSecondManagerPolygonAttrBits(s32 a) {
 }
 
 void ClearSecondManagerPolygonAttrBits(void) {
-    EmitterManagers *emitterManagers = gEmitterManagers;
+    EmitterManagerHolder *emitterManagers = gEmitterManagers;
 
     if (emitterManagers == NULL) {
         return;
@@ -770,7 +770,7 @@ BOOL ExpireAllKeeper::TryKeepRecord(ParticleEmitter *particleEmitter, s32 isKept
     return TRUE;
 }
 
-s32 *GetEmitterKeeper(void) {
+EmitterKeeper *GetEmitterKeeper(void) {
     if (gEmitterManagers != NULL) {
         return &gEmitterManagers->mExpireAllKeeper;
     }
@@ -938,6 +938,6 @@ u32 gEmitterPoolCursor;
 u32 gEmitterPoolEnd;
 LoadedFile *gMgvsEmitterResourceFile;
 SPLManager *gActiveEmitterManager;
-EmitterManagers *gEmitterManagers;
+EmitterManagerHolder *gEmitterManagers;
 LoadedFile *gEmitterResourceFile;
 u32 *gEmitterPool;

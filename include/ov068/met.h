@@ -65,7 +65,7 @@ public:
     virtual void ResolveEnemyContact(Collider *collider, ReactiveObject *otherObject);
     virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject);
     virtual void StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration, u8 d);
-    BOOL TryResolveContactAndSetFacing(ReactiveObject *otherObject);
+    BOOL TryResolveContactAndSetFacing(SlotPlayer *otherObject);
     BOOL AdvanceFlipFacingAndRotateYaw(s32 funcArgument);
     BOOL AdvanceUpsideDownUntilRecovered(s32 funcArgument);
     BOOL AdvanceRecoveryCountdown();

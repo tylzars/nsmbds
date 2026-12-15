@@ -160,7 +160,7 @@ BOOL ResolveIYukidamaContact(Collider *ownerCollider, Collider *otherCollider) {
             ownerObject->mContactSide = isRightOfOther ^ 1;
             ownerObject->mPendingReactions = ownerObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
         } else {
-            otherObject->TryTakeDamage(ownerObject, 0, 0x4000, 0);
+            slotPlayer->TryTakeDamage(ownerObject, 0, 0x4000, 0);
         }
     } else if (otherObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_SLIDING) != 0 ||

@@ -120,7 +120,7 @@ void AdvanceConnectionStageExchange(void) {
 u32 ExchangeAndReadParticipantRecords(u8 payloadCode) {
     u32 resultBits;
     u8 i;
-    SharedRecordView *record;
+    SharedRecord *record;
     u8 payloadCode51Count;
     u8 j;
 
@@ -158,7 +158,7 @@ u32 ExchangeAndReadParticipantRecords(u8 payloadCode) {
     }
     payloadCode51Count = 0;
     for (j = 0; j < gMaxParticipantCount; j++) {
-        record = (SharedRecordView *) FindParticipantRecord(j);
+        record = (SharedRecord *) FindParticipantRecord(j);
         if (record != NULL) {
             switch (record->mPayloadCode) {
                 case SHARED_RECORD_PAYLOAD_CODE_EXCHANGE_UNTIL_LEVEL:
@@ -172,12 +172,12 @@ u32 ExchangeAndReadParticipantRecords(u8 payloadCode) {
                     break;
                 case SHARED_RECORD_PAYLOAD_CODE_PARTICIPANT_INFO: {
                     ParticipantInfo *info = &gParticipantInfos[j];
-                    info->mFavoriteColorAndParticipantIndex = record->mFavoriteColorAndParticipantIndex;
-                    info->mNickNameLength = record->mNickNameLength;
-                    info->mNickName = record->mNickName;
-                    MI_CpuCopy8(record->mMacAddress, gParticipantInfos[j].mMacAddress,
+                    info->mFavoriteColorAndParticipantIndex = record->mPayload.mInfo.mFavoriteColorAndParticipantIndex;
+                    info->mNickNameLength = record->mPayload.mInfo.mNickNameLength;
+                    info->mNickName = record->mPayload.mInfo.mNickName;
+                    MI_CpuCopy8(record->mPayload.mInfo.mMacAddress, gParticipantInfos[j].mMacAddress,
                                 sizeof(gParticipantInfos[j].mMacAddress));
-                    gParticipantInfos[j].mIsMultiBootChild = record->mIsMultiBootChild;
+                    gParticipantInfos[j].mIsMultiBootChild = record->mPayload.mInfo.mIsMultiBootChild;
                     gParticipantInfos[j].mIsFilled = 1;
                     break;
                 }

@@ -33,16 +33,16 @@ gDonketuSideBounds kind:data(any) addr:0x02143584
 gDonketuColliderParams kind:data(any) addr:0x02143590
 __sinit_donketu.cpp kind:function(arm,size=0x150) addr:0x021435ac local
 .p__sinit_donketu.cpp kind:data(word) addr:0x021436fc local
-@3229 kind:data(any) addr:0x02143720 local
-@3231 kind:data(any) addr:0x02143728 local
-@3251 kind:data(any) addr:0x02143730 local
-@3245 kind:data(any) addr:0x02143738 local
-@3243 kind:data(any) addr:0x02143740 local
-@3241 kind:data(any) addr:0x02143748 local
-@3239 kind:data(any) addr:0x02143750 local
-@3237 kind:data(any) addr:0x02143758 local
-@3235 kind:data(any) addr:0x02143760 local
-@3233 kind:data(any) addr:0x02143768 local
+@3224 kind:data(any) addr:0x02143720 local
+@3226 kind:data(any) addr:0x02143728 local
+@3246 kind:data(any) addr:0x02143730 local
+@3240 kind:data(any) addr:0x02143738 local
+@3238 kind:data(any) addr:0x02143740 local
+@3236 kind:data(any) addr:0x02143748 local
+@3234 kind:data(any) addr:0x02143750 local
+@3232 kind:data(any) addr:0x02143758 local
+@3230 kind:data(any) addr:0x02143760 local
+@3228 kind:data(any) addr:0x02143768 local
 gDonketuRecord kind:data(any) addr:0x02143770
 _ZTV7Donketu kind:data(word[71]) addr:0x0214377c
 gDonketuInitialFuncEntry kind:bss addr:0x021438a0

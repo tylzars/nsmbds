@@ -35,6 +35,7 @@
 #include "autoload_3/course_tables_rect_entries.h"
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
+#include "ov010/slot_player.h"
 #include "func_step.h"
 
 const s16 gBurner1x6AngleZByDirection[4] = {0, -0x8000, 0x4000, -0x4000};
@@ -63,7 +64,7 @@ BOOL LoadBurner1x6Files(void) {
 
 void Burner1x6ContactCallback(Collider *ownCollider, Collider *otherCollider) {
     ReactiveObject *ownOwner = (ReactiveObject *) ownCollider->mOwner;
-    ReactiveObject *otherOwner = (ReactiveObject *) otherCollider->mOwner;
+    SlotPlayer *otherOwner = (SlotPlayer *) otherCollider->mOwner;
     BOOL isGroupOne = otherOwner->mGroup == 1;
     if (isGroupOne != 0) {
         otherOwner->TryTakeDamage(ownOwner, 0, 0x4000, 0);

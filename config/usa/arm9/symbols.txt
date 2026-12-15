@@ -1192,7 +1192,7 @@ _ZN13EmitterKeeper17InitStartedRecordEP15ParticleEmitter kind:function(arm,size=
 _Z22SkipNextEmitterAdvancev kind:function(arm,size=0x24) addr:0x02021f0c
 _Z33ClearSecondManagerPolygonAttrBitsv kind:function(arm,size=0x28) addr:0x02021f30
 _Z31SetSecondManagerPolygonAttrBitsi kind:function(arm,size=0x24) addr:0x02021f58
-_Z23KeepOrAddEmitterEntryExjjR6VectorPsPiS1_S1_S2_ kind:function(arm,size=0x74) addr:0x02021f7c
+_Z23KeepOrAddEmitterEntryExjjR6VectorPsPiS1_S1_P13EmitterKeeper kind:function(arm,size=0x74) addr:0x02021f7c
 _Z26SetEmitterHalfwordByHandlejt kind:function(arm,size=0x18) addr:0x02021ff0
 _Z22SetEmitterWordByHandleji kind:function(arm,size=0x18) addr:0x02022008
 _Z26TryStopEmitInSecondManagerj kind:function(arm,size=0x54) addr:0x02022020
@@ -1216,8 +1216,8 @@ _Z16KeepEmitter213Atiii kind:function(arm,size=0x70) addr:0x02022674
 _Z16KeepEmitter227Atiii kind:function(arm,size=0x70) addr:0x020226e4
 _Z30KeepEmitterWithExpireAllKeeperjjiiiPs kind:function(arm,size=0x68) addr:0x02022754
 _Z35KeepEmitterWithStopEmitExpireKeeperjjiiiPs kind:function(arm,size=0x68) addr:0x020227bc
-_Z30KeepOrCreateSecondEmitterEntryjjR6VectorPKsPKiS2_Pi kind:function(arm,size=0x6c) addr:0x02022824
-_Z21KeepOrAddEmitterEntryjjRK6VectorPKsPKiS3_Pi kind:function(arm,size=0x174) addr:0x02022890
+_Z30KeepOrCreateSecondEmitterEntryjjR6VectorPKsPKiS2_P13EmitterKeeper kind:function(arm,size=0x6c) addr:0x02022824
+_Z21KeepOrAddEmitterEntryjjRK6VectorPKsPKiS3_P13EmitterKeeper kind:function(arm,size=0x174) addr:0x02022890
 _Z27GetEmitterByHandleUncheckedj kind:function(arm,size=0x2c) addr:0x02022a04
 _Z27CreateEmitterAtWithHalfwordjR6VectorPv kind:function(arm,size=0x14) addr:0x02022a30
 _Z20StoreEmitterHalfwordP15ParticleEmitterPv kind:function(arm,size=0xc) addr:0x02022a44
@@ -1739,24 +1739,24 @@ _ZTV11ModelRender kind:data(word[8]) addr:0x0203c514
 _ZTV13SegmentedLine kind:data(any) addr:0x0203c554
 _ZTV12StraightLine kind:data(any) addr:0x0203c568
 _ZTV4Line kind:data(word[5]) addr:0x0203c57c
-@2052 kind:data(any) addr:0x0203c590 local
-@2054 kind:data(any) addr:0x0203c598 local
-@2064 kind:data(any) addr:0x0203c5a0 local
-@2084 kind:data(any) addr:0x0203c5a8 local
-@2082 kind:data(any) addr:0x0203c5b0 local
-@2080 kind:data(any) addr:0x0203c5b8 local
-@2078 kind:data(any) addr:0x0203c5c0 local
-@2076 kind:data(any) addr:0x0203c5c8 local
-@2074 kind:data(any) addr:0x0203c5d0 local
-@2068 kind:data(any) addr:0x0203c5d8 local
-@2086 kind:data(any) addr:0x0203c5e0 local
-@2070 kind:data(any) addr:0x0203c5e8 local
-@2066 kind:data(any) addr:0x0203c5f0 local
-@2072 kind:data(any) addr:0x0203c5f8 local
-@2062 kind:data(any) addr:0x0203c600 local
-@2060 kind:data(any) addr:0x0203c608 local
-@2058 kind:data(any) addr:0x0203c610 local
-@2056 kind:data(any) addr:0x0203c618 local
+@2047 kind:data(any) addr:0x0203c590 local
+@2049 kind:data(any) addr:0x0203c598 local
+@2059 kind:data(any) addr:0x0203c5a0 local
+@2079 kind:data(any) addr:0x0203c5a8 local
+@2077 kind:data(any) addr:0x0203c5b0 local
+@2075 kind:data(any) addr:0x0203c5b8 local
+@2073 kind:data(any) addr:0x0203c5c0 local
+@2071 kind:data(any) addr:0x0203c5c8 local
+@2069 kind:data(any) addr:0x0203c5d0 local
+@2063 kind:data(any) addr:0x0203c5d8 local
+@2081 kind:data(any) addr:0x0203c5e0 local
+@2065 kind:data(any) addr:0x0203c5e8 local
+@2061 kind:data(any) addr:0x0203c5f0 local
+@2067 kind:data(any) addr:0x0203c5f8 local
+@2057 kind:data(any) addr:0x0203c600 local
+@2055 kind:data(any) addr:0x0203c608 local
+@2053 kind:data(any) addr:0x0203c610 local
+@2051 kind:data(any) addr:0x0203c618 local
 _ZTV14LineAttachment kind:data(any) addr:0x0203c620
 _ZTV10CircleLine kind:data(any) addr:0x0203c630
 _ZTV9AngleLine kind:data(any) addr:0x0203c64c

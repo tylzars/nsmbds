@@ -9,6 +9,7 @@
 #include "ov015/boss_packun.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "ov010/slot_player.h"
 #include "func_step.h"
 
 #define THUNDER_LIGHTNING_ACTIVE_FRAMES 16
@@ -207,21 +208,21 @@ void ThunderJugemLightning::SetOwner(ThunderJugem *owner) {
 
 void ThunderJugemLightning::RecordContactByIndex(Collider *ownCollider, Collider *otherCollider) {
     ThunderJugemLightning *lightning = (ThunderJugemLightning *) ownCollider->mOwner;
-    ReactiveObject *reactiveObject = (ReactiveObject *) otherCollider->mOwner;
-    if (reactiveObject->mGroup != 1) {
+    SlotPlayer *slotPlayer = (SlotPlayer *) otherCollider->mOwner;
+    if (slotPlayer->mGroup != 1) {
         return;
     }
-    s8 ownerSlot = reactiveObject->mOwnerSlot;
-    if (reactiveObject->TryTakeDamage(lightning, 0, 0x4000, 0) == 0) {
+    s8 ownerSlot = slotPlayer->mOwnerSlot;
+    if (slotPlayer->TryTakeDamage(lightning, 0, 0x4000, 0) == 0) {
         return;
     }
     if (lightning->mContactedSlots[ownerSlot] != 0) {
         return;
     }
     lightning->mContactedSlots[ownerSlot] = 1;
-    Vector *reactivePosition = &reactiveObject->mPos;
-    lightning->mContactPositions[ownerSlot].x = reactivePosition->x;
-    lightning->mContactPositions[ownerSlot].y = reactivePosition->y;
+    Vector *playerPosition = &slotPlayer->mPos;
+    lightning->mContactPositions[ownerSlot].x = playerPosition->x;
+    lightning->mContactPositions[ownerSlot].y = playerPosition->y;
     lightning->mContactPositions[ownerSlot].z = 0x200000;
     lightning->mOwner->mLightningContact = 1;
     StartSoundId(gLightningContactSoundIdBySlot[ownerSlot], &lightning->mContactPositions[ownerSlot]);

@@ -507,7 +507,7 @@ hit: {
         }
         SetCurrentFunc(&Met::AdvanceFlipFacingAndRotateYaw, 0);
     } else {
-        TryResolveContactAndSetFacing((ReactiveObject *) otherObject);
+        TryResolveContactAndSetFacing(otherObject);
     }
     return;
 }
@@ -524,7 +524,7 @@ miss: {
 }
 }
 
-BOOL Met::TryResolveContactAndSetFacing(ReactiveObject *otherObject) {
+BOOL Met::TryResolveContactAndSetFacing(SlotPlayer *otherObject) {
     if (otherObject->TryTakeDamage(this, 0, 0x4000, 0) != 0) {
         u8 isRightOfOther = IsRightOfOther(otherObject);
         u32 ceilingBit = mModelKind & MET_MODEL_KIND_CEILING_BODY;
