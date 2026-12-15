@@ -1678,7 +1678,7 @@ s32 WorldMapScene::DrawObject() {
     u32 worldIndex = gSaveCache.mWorldIndex;
     s32 currentSlot = gCurrentSlot;
     DrawEmitterManagers();
-    s32 v1 = 0;
+    s32 shouldDrawWindow = 0;
     if (mIsWindowVisible != 0) {
         switch (gWindowDrawMode) {
             case 1: {
@@ -1695,30 +1695,30 @@ s32 WorldMapScene::DrawObject() {
                 if (gWindowScale == 0x1000) {
                     DrawLinesAndOptionsByMode(drawMode, selectedIndex);
                 }
-                v1 = 1;
+                shouldDrawWindow = 1;
                 break;
             }
             case WINDOW_DRAW_MODE_CHOICE_EDGES:
                 if (gWindowScale == 0x1000) {
                     DrawLinesAndOptionsByMode(2, gSelectedChoiceIndex);
                 }
-                v1 = 1;
+                shouldDrawWindow = 1;
                 break;
             case WINDOW_DRAW_MODE_LINES_AND_OPTIONS_ONLY:
                 if (gWindowScale == 0x1000) {
-                    DrawLinesAndOptionsByMode(v1, v1);
+                    DrawLinesAndOptionsByMode(shouldDrawWindow, shouldDrawWindow);
                 }
-                v1 = 1;
+                shouldDrawWindow = 1;
                 break;
             case WINDOW_DRAW_MODE_SHIFTED_LINES_OPTIONS:
                 if (gWindowScale == 0x1000) {
-                    DrawLinesAndOptionsByMode(3, v1);
+                    DrawLinesAndOptionsByMode(3, shouldDrawWindow);
                 }
-                v1 = 1;
+                shouldDrawWindow = 1;
                 break;
         }
     }
-    if (v1 != 0) {
+    if (shouldDrawWindow != 0) {
         gWorldMap->DrawWindow(gWindowScale);
     }
     AddMainOamEntriesAtEntryPos(1, (gWorldMapOamEntries + 1)[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, NULL, 0, 0, 0);

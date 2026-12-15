@@ -200,7 +200,7 @@ void ApplyWindowInsetsOnHBlank(void) {
 }
 
 void ScreenTransition::SetupHBlankWindows(u32 flags, s32 slot) {
-    u16 t;
+    u16 masterEnableValue;
     u32 winInValue;
     s32 i;
     s32 lineIndex;
@@ -234,12 +234,12 @@ void ScreenTransition::SetupHBlankWindows(u32 flags, s32 slot) {
         case SCREEN_TRANSITION_WINDOW_SHAPE_LINEAR:
 
         case SCREEN_TRANSITION_WINDOW_SHAPE_CIRCLE:
-            t = reg_OS_IME;
+            masterEnableValue = reg_OS_IME;
             reg_OS_IME = 0;
             OS_SetIrqFunction(2, (void (*)(u32)) ApplyWindowInsetsOnHBlank);
             OS_EnableIrqMask(2);
             GX_HBlankIntr(1);
-            t = reg_OS_IME;
+            masterEnableValue = reg_OS_IME;
             reg_OS_IME = 1;
             UpdateWindowShape(slot);
             break;

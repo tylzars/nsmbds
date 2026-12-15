@@ -1342,9 +1342,9 @@ void LaneBridgeScene::SetupCorrectLanes(s32 correctCount) {
     }
     for (s32 i = 0; i < 4; i++) {
         s32 swapIndex = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15;
-        s32 temp = mCorrectLanes[i];
+        s32 laneValue = mCorrectLanes[i];
         mCorrectLanes[i] = mCorrectLanes[swapIndex];
-        mCorrectLanes[swapIndex] = temp;
+        mCorrectLanes[swapIndex] = laneValue;
     }
 }
 

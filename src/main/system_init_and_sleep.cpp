@@ -44,10 +44,10 @@ const s32 gIdentityAffineMatrix[4] = {0x1000, 0x0, 0x0, 0x1000};
 u8 gMario2dBackupString[8] = {'M', 'a', 'r', 'i', 'o', '2', 'd', '\0'};
 
 void EnableLcdPowerAndRestoreBacklight(void) {
-    s32 a;
+    s32 lcdPowerOn;
 
-    a = 1;
-    while (PM_GetLCDPower() != 1 && PM_SetLCDPower(a) != 1) {
+    lcdPowerOn = 1;
+    while (PM_GetLCDPower() != 1 && PM_SetLCDPower(lcdPowerOn) != 1) {
         SuspendUntilNextIrq();
     }
     RestoreBacklightOrHalt();
@@ -123,12 +123,12 @@ BOOL StopAllDma(void) {
 
 void InitSystem(void) {
     u32 isMultiBootChild;
-    u16 b;
+    u16 masterEnableValue;
 
     OS_InitIrqTable();
     ResetIrqQueuesAndSetWakeHandler();
     OS_EnableIrqMask(1);
-    b = reg_OS_IME;
+    masterEnableValue = reg_OS_IME;
     reg_OS_IME = 1;
     ((void (*)(u32)) OS_EnableInterrupts)(1);
     GX_VBlankIntr(1);

@@ -520,7 +520,7 @@ s32 WorldMap::TryInitOnCreate() {
     s32 prevWorldIndex;
     u8 nodeIndex;
     s32 roamingRowIndex;
-    s32 v6;
+    s32 kinokoNodeOrCounter;
     u8 nameBuffer[16];
     worldIndex = gSaveCache.mWorldIndex;
     if (TryCreateFittedHeap(0, gProcessHeap) == 0) {
@@ -700,13 +700,13 @@ s32 WorldMap::TryInitOnCreate() {
     mCurveScale.y = 0x1000;
     mCurveScale.z = 0x1000;
     for (i = 0; i < 8; i++) {
-        v6 = gCurrentKinokoPositions[i].mNodeIndex;
-        if (v6 == -1) {
+        kinokoNodeOrCounter = gCurrentKinokoPositions[i].mNodeIndex;
+        if (kinokoNodeOrCounter == -1) {
             break;
         }
-        if (v6 != 0) {
-            u8 kinokoNodeIndex = v6;
-            if (gCurrentNodes[v6].mKind == WORLD_MAP_NODE_KIND_CHOICE_GATED_KINOKO) {
+        if (kinokoNodeOrCounter != 0) {
+            u8 kinokoNodeIndex = kinokoNodeOrCounter;
+            if (gCurrentNodes[kinokoNodeOrCounter].mKind == WORLD_MAP_NODE_KIND_CHOICE_GATED_KINOKO) {
                 if ((gSaveCache.mProgressFlags & PROGRESS_FLAG_CHOICE_STARTED) != 0) {
                     mKinokoFlags[i] = 34;
                     gSaveCache.mFirstEntryFlags.mFlagsByEntry[0][17] |= 0xc0;
@@ -727,7 +727,7 @@ s32 WorldMap::TryInitOnCreate() {
                 }
             }
         } else {
-            mKinokoIndex = v6;
+            mKinokoIndex = kinokoNodeOrCounter;
             u16 kinokoSetFlag = gSaveCache.mWorldFlags.mWords[worldIndex] & WORLD_FLAG_KINOKO_SET;
             if (kinokoSetFlag != 0) {
                 if ((gWorldMapFlags & 0x100) != 0 && courseIndex == 0) {
@@ -741,12 +741,12 @@ s32 WorldMap::TryInitOnCreate() {
                 u16 hasCourseBits = gCurrentNodes[gSaveCache.mCourseIndex].mBits & WORLD_MAP_NODE_BIT_HAS_COURSE_BITS;
                 if (hasCourseBits != 0) {
                     s32 valueMod100 = gTimeRemainingRoundedUp % 100;
-                    for (v6 = 1; v6 < 10; v6++) {
-                        if (v6 * 11 == valueMod100) {
+                    for (kinokoNodeOrCounter = 1; kinokoNodeOrCounter < 10; kinokoNodeOrCounter++) {
+                        if (kinokoNodeOrCounter * 11 == valueMod100) {
                             u8 kinokoModelIndex;
-                            if (v6 < 4) {
+                            if (kinokoNodeOrCounter < 4) {
                                 kinokoModelIndex = 0;
-                            } else if (v6 < 7) {
+                            } else if (kinokoNodeOrCounter < 7) {
                                 kinokoModelIndex = 1;
                             } else {
                                 kinokoModelIndex = 2;
@@ -902,8 +902,8 @@ s32 WorldMap::TryInitOnCreate() {
     for (i = 0; i < 2; i++) {
         mPathMaterialIndices[i] = -1;
         for (j = 0; j < 2; j++) {
-            for (v6 = 0; v6 < 16; v6++) {
-                nameBuffer[v6] = 0;
+            for (kinokoNodeOrCounter = 0; kinokoNodeOrCounter < 16; kinokoNodeOrCounter++) {
+                nameBuffer[kinokoNodeOrCounter] = 0;
             }
             strcpy(nameBuffer, gMaterialNames[i][j]);
             s32 materialIndex = mMapNsbmdPtr->GetMatIndexByName(nameBuffer);

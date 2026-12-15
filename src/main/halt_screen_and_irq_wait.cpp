@@ -90,7 +90,7 @@ void BusyLoopUntilVBlankStart(void) {
 void UpdateHaltScreen(void) {
     u16 rawInputBits;
     u32 newInputBits;
-    u32 c;
+    u32 isSelectHeld;
     u8 state;
     u32 inputBits;
     u32 prevInputBits;
@@ -141,8 +141,8 @@ void UpdateHaltScreen(void) {
         case HALT_SCREEN_STATE_SHOW_INFO:
             PrintHaltScreenInfo();
             PrintStackDumpToSubMap();
-            c = inputBits & 4;
-            if (c && (newInputBits & 1) && c) {
+            isSelectHeld = inputBits & 4;
+            if (isSelectHeld && (newInputBits & 1) && isSelectHeld) {
                 if (OS_GetProcMode() == 31) {
                     Heap *mainHeap = gMainHeap;
                     Heap *currentHeap = gCurrentHeap;

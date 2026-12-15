@@ -215,16 +215,16 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
     ModelRender *partModel;
     NNSG3dAnmObj *currentAnimationObject;
     NNSG3dAnmObj *otherAnimationObject;
-    u32 v0;
-    u32 v1;
-    u32 v2;
-    u32 v3;
-    u32 v4;
-    u32 v5;
-    u32 v6;
-    u32 v7;
-    u32 v8;
-    u32 v9;
+    u32 untexturedFirstRestoreSlot;
+    u32 untexturedFirstStoreSlot;
+    u32 untexturedSecondRestoreSlot;
+    u32 untexturedSecondStoreSlot;
+    u32 texturedFirstRestoreSlot;
+    u32 texturedFirstStoreSlot;
+    u32 texturedSecondRestoreSlot;
+    u32 texturedSecondStoreSlot;
+    u32 capRestoreSlot;
+    u32 shellRestoreSlot;
 
     if (drawUntexturedPass != 0) {
         paletteRow = 3;
@@ -286,14 +286,14 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
         SetBodyPolygonModeTwo(bodyModel);
         bodyModel->DrawWithScale(scale);
         SetBodyPolygonModeZero(bodyModel);
-        v0 = 8;
-        NNS_G3dGeBufferOP_N(20, &v0, 1);
-        v1 = 30;
-        NNS_G3dGeBufferOP_N(19, &v1, 1);
-        v2 = 0;
-        NNS_G3dGeBufferOP_N(20, &v2, 1);
-        v3 = 29;
-        NNS_G3dGeBufferOP_N(19, &v3, 1);
+        untexturedFirstRestoreSlot = 8;
+        NNS_G3dGeBufferOP_N(20, &untexturedFirstRestoreSlot, 1);
+        untexturedFirstStoreSlot = 30;
+        NNS_G3dGeBufferOP_N(19, &untexturedFirstStoreSlot, 1);
+        untexturedSecondRestoreSlot = 0;
+        NNS_G3dGeBufferOP_N(20, &untexturedSecondRestoreSlot, 1);
+        untexturedSecondStoreSlot = 29;
+        NNS_G3dGeBufferOP_N(19, &untexturedSecondStoreSlot, 1);
         RefreshNodeMatrices();
         bodyModel->TryRestoreNodeMatrix(15);
         SetPartPolygonModeTwo(partModel);
@@ -301,14 +301,14 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
         SetPartPolygonModeZero(partModel);
     } else {
         bodyModel->DrawWithScale(scale);
-        v4 = 8;
-        NNS_G3dGeBufferOP_N(20, &v4, 1);
-        v5 = 30;
-        NNS_G3dGeBufferOP_N(19, &v5, 1);
-        v6 = 0;
-        NNS_G3dGeBufferOP_N(20, &v6, 1);
-        v7 = 29;
-        NNS_G3dGeBufferOP_N(19, &v7, 1);
+        texturedFirstRestoreSlot = 8;
+        NNS_G3dGeBufferOP_N(20, &texturedFirstRestoreSlot, 1);
+        texturedFirstStoreSlot = 30;
+        NNS_G3dGeBufferOP_N(19, &texturedFirstStoreSlot, 1);
+        texturedSecondRestoreSlot = 0;
+        NNS_G3dGeBufferOP_N(20, &texturedSecondRestoreSlot, 1);
+        texturedSecondStoreSlot = 29;
+        NNS_G3dGeBufferOP_N(19, &texturedSecondStoreSlot, 1);
         RefreshNodeMatrices();
         bodyModel->TryRestoreNodeMatrix(15);
         if (mPartIndex < 2) {
@@ -321,14 +321,14 @@ void CharacterModel::Draw(MtxFx43 *matrix, Vector *scale, u32 paletteRow, BOOL d
         }
     }
     if ((u8) (mDrawFlags & CHARACTER_MODEL_DRAW_FLAG_CAP) != 0) {
-        v8 = 29;
-        NNS_G3dGeBufferOP_N(20, &v8, 1);
+        capRestoreSlot = 29;
+        NNS_G3dGeBufferOP_N(20, &capRestoreSlot, 1);
         mCapModel.Draw(drawFlag, GetAnimationFrameIndexFixed(), paletteRow, diffuseColor, ambientColor,
                        drawUntexturedPass);
     }
     if ((u8) (mDrawFlags & CHARACTER_MODEL_DRAW_FLAG_SHELL) != 0) {
-        v9 = 30;
-        NNS_G3dGeBufferOP_N(20, &v9, 1);
+        shellRestoreSlot = 30;
+        NNS_G3dGeBufferOP_N(20, &shellRestoreSlot, 1);
         mShellModel.Draw(drawFlag, paletteRow, diffuseColor, ambientColor, drawUntexturedPass);
     }
 }

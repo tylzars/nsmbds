@@ -298,19 +298,19 @@ void EntryParser::SetupFileData(void *fileData, s32 *entryIndexPtr) {
 }
 
 bool EntryParser::TryReadHeader() {
-    BOOL isSecondTagMatch, b, c;
+    BOOL isSecondTagMatch, isHeaderFirstWordNonzero, isPartCountExpected;
 
     MI_CpuCopy8(mFileData, &mHeaderTag, 0x20);
     mHeaderTag = ReadWordReversed(&mHeaderTag);
     mHeaderSecondTag = ReadWordReversed(&mHeaderSecondTag);
     mUnk_1c = ReadWord(&mUnk_1c);
-    mUnk_20 = ReadWord(&mUnk_20);
+    mPartCount = ReadWord(&mPartCount);
     mUnk_24 = ReadByte(&mUnk_24);
     mUnk_30 = ReadWord(&mUnk_30);
     isSecondTagMatch = mHeaderSecondTag == 0x626d6731;
-    b = mUnk_1c != 0;
-    c = mUnk_20 == 2;
-    if (mHeaderTag == 0x4d455347 && isSecondTagMatch && b && c) {
+    isHeaderFirstWordNonzero = mUnk_1c != 0;
+    isPartCountExpected = mPartCount == 2;
+    if (mHeaderTag == 0x4d455347 && isSecondTagMatch && isHeaderFirstWordNonzero && isPartCountExpected) {
         return true;
     }
     return false;
@@ -318,19 +318,20 @@ bool EntryParser::TryReadHeader() {
 
 BOOL EntryParser::TryReadEntryTable() {
     u32 isEntryIndexInRange;
-    u32 b;
-    u32 c;
+    u32 isEntryTableRowSizeSupported;
+    u32 isEntryTableSecondFieldValid;
     MI_CpuCopy8(mFileData + 32, &mEntryTableTag, 20);
     mEntryTableTag = ReadWordReversed(&mEntryTableTag);
     mEntryTableSize = ReadWord(&mEntryTableSize);
     mEntryCount = ReadHalfword(&mEntryCount);
-    mUnk_3e = ReadHalfword(&mUnk_3e);
+    mEntryTableRowSize = ReadHalfword(&mEntryTableRowSize);
     mUnk_40 = ReadHalfword(&mUnk_40);
     mUnk_42 = ReadByte(&mUnk_42);
     isEntryIndexInRange = mEntryIndex < mEntryCount;
-    b = mUnk_3e == 4;
-    c = mUnk_40 == 0;
-    if (mEntryTableTag == 0x494e4631 && isEntryIndexInRange && b && c) {
+    isEntryTableRowSizeSupported = mEntryTableRowSize == 4;
+    isEntryTableSecondFieldValid = mUnk_40 == 0;
+    if (mEntryTableTag == 0x494e4631 && isEntryIndexInRange && isEntryTableRowSizeSupported &&
+        isEntryTableSecondFieldValid) {
         return TRUE;
     }
     return FALSE;

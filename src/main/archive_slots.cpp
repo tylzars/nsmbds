@@ -507,7 +507,7 @@ void *LoadOpenFileStreamed(FSFile *file, s32 shouldStoreCache) {
     Heap *destHeap;
     void *tempBuffer;
     Heap *mainHeap;
-    u32 n;
+    u32 dataSize;
     u32 headerWords[2];
     s32 uncompressedSize;
     s32 savedHeapBits;
@@ -521,11 +521,11 @@ void *LoadOpenFileStreamed(FSFile *file, s32 shouldStoreCache) {
     if (result == NULL) {
         destHeap = gCurrentHeap;
     }
-    n = file->mProp.w.mUnk_08 - file->mProp.w.mUnk_04;
-    if (n < 8) {
-        result = AllocFromHeapExWrapper(destHeap, n, 4);
+    dataSize = file->mProp.w.mUnk_08 - file->mProp.w.mUnk_04;
+    if (dataSize < 8) {
+        result = AllocFromHeapExWrapper(destHeap, dataSize, 4);
         if (result != NULL) {
-            ReadFileOrHalt(file, result, n);
+            ReadFileOrHalt(file, result, dataSize);
         }
     } else if (ReadFileOrHalt(file, headerWords, 8) != -1) {
         if (headerWords[0] == 0x37375a4c || headerWords[0] == 0x4c5a3737) {
@@ -534,12 +534,12 @@ void *LoadOpenFileStreamed(FSFile *file, s32 shouldStoreCache) {
             if (result != NULL) {
                 savedHeapBits = ExchangeHeapBits(mainHeap, 0);
                 ExchangeHeapBits(mainHeap, savedHeapBits & ~HEAP_FLAG_HALT_ON_ZERO_RESULT);
-                tempBuffer = AllocFromHeapExWrapper(mainHeap, n - 4, -4);
+                tempBuffer = AllocFromHeapExWrapper(mainHeap, dataSize - 4, -4);
                 if (tempBuffer != NULL) {
                     MI_CpuCopy8(&headerWords[1], tempBuffer, 4);
                     DC_StoreAll();
                     DC_FlushAll();
-                    if (ReadFileOrHalt(file, (u8 *) tempBuffer + 4, n - 8) != -1) {
+                    if (ReadFileOrHalt(file, (u8 *) tempBuffer + 4, dataSize - 8) != -1) {
                         MI_UncompressLZ8(tempBuffer, result);
                     }
                 } else {
@@ -558,13 +558,13 @@ void *LoadOpenFileStreamed(FSFile *file, s32 shouldStoreCache) {
                     FreeToHeapWrapper(mainHeap, tempBuffer);
                 }
                 ExchangeHeapBits(mainHeap, savedHeapBits);
-                n = uncompressedSize;
+                dataSize = uncompressedSize;
             }
         } else {
-            result = AllocFromHeapExWrapper(destHeap, n, 4);
+            result = AllocFromHeapExWrapper(destHeap, dataSize, 4);
             if (result != NULL) {
                 MI_CpuCopy8(headerWords, result, 8);
-                ReadFileOrHalt(file, (u8 *) result + 8, n - 8);
+                ReadFileOrHalt(file, (u8 *) result + 8, dataSize - 8);
             }
         }
     }
@@ -575,7 +575,7 @@ void *LoadOpenFileStreamed(FSFile *file, s32 shouldStoreCache) {
     FS_CloseFile(file);
     UnloadLookupLoadedArchive();
     if (shouldStoreCache != 0) {
-        StoreCacheRangeOrAll(result, n);
+        StoreCacheRangeOrAll(result, dataSize);
     }
     return result;
 }

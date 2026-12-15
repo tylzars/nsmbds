@@ -278,14 +278,14 @@ public:
     /* 14 */ u32 mHeaderTag;
     /* 18 */ u32 mHeaderSecondTag;
     /* 1c */ u32 mUnk_1c;
-    /* 20 */ u32 mUnk_20;
+    /* 20 */ u32 mPartCount;
     /* 24 */ u8 mUnk_24;
     /* 25 */ u8 pad_25[0xb];
     /* 30 */ u32 mUnk_30;
     /* 34 */ u32 mEntryTableTag;
     /* 38 */ u32 mEntryTableSize;
     /* 3c */ u16 mEntryCount;
-    /* 3e */ u16 mUnk_3e;
+    /* 3e */ u16 mEntryTableRowSize;
     /* 40 */ u16 mUnk_40;
     /* 42 */ u8 mUnk_42;
     /* 43 */ u8 mUnk_43[5];
