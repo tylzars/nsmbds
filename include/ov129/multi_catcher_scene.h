@@ -107,7 +107,7 @@ extern const s32 gMultiRunnerRightLimitsX[];
 
 extern const s32 gMultiRunnerLeftLimitsX[];
 
-struct Unk020f53e4A {
+struct MultiValuePopup {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mVelocityY;
@@ -200,7 +200,7 @@ struct MultiCatcher {
     /* 3f */ u8 mIsMarkerHidden;
 };
 
-struct Unk020f53e4E {
+struct MultiCatchBurst {
     /* 00 */ s32 mPosX;
     /* 04 */ s32 mPosY;
     /* 08 */ s32 mUnk_08;
@@ -312,8 +312,8 @@ public:
     /* c0 */ EntriesAndCounters mEntriesAndCounters;
     /* 1bc */ MultiThrownShot mShots[48];
     /* e7c */ MultiCatcher mCatchers[4];
-    /* f7c */ Unk020f53e4E mCatchBursts[16];
-    /* 10fc */ Unk020f53e4A mValuePopups[32];
+    /* f7c */ MultiCatchBurst mCatchBursts[16];
+    /* 10fc */ MultiValuePopup mValuePopups[32];
     /* 147c */ MultiRunner mRunners[2];
     /* 14bc */ u16 mIntroFrames;
     /* 14be */ u16 mIntroNumber;

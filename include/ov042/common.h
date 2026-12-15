@@ -18,10 +18,10 @@ extern const TileBoundsValues gPaipoSideBounds;
 
 extern const ColliderParams gColliderParams;
 extern const s16 gSlideVelocityXByFacing[2];
-struct Unk02151a7c {
+struct YawByFacing {
     s16 mYawByFacing[2];
 };
-extern const Unk02151a7c gEndYawByFacing;
+extern const YawByFacing gEndYawByFacing;
 extern const s16 gYawPerCallByParamBitAndFacing[2][2];
 extern const s16 gVelocityXByParamBitAndFacing[2][2];
 

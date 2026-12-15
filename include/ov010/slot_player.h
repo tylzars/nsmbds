@@ -78,7 +78,7 @@ extern const PowerBoundsSet gPowerBoundsSetRows1256;
 
 extern const PowerBoundsSet gPowerBoundsSetRow3;
 
-struct Unk0210c640A;
+struct ShootFlightLaunchArgs;
 
 class SpinJumpStartParams;
 

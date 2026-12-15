@@ -10536,7 +10536,7 @@ static inline BOOL IsInvincibleForShootFlight(SlotPlayer *slotPlayer) {
 }
 
 BOOL SlotPlayer::AdvanceShootFlight(s32 actionArgument) {
-    Unk0210c640A *record = (Unk0210c640A *) actionArgument;
+    ShootFlightLaunchArgs *record = (ShootFlightLaunchArgs *) actionArgument;
     switch (mCurrentFuncStep) {
         case 0: {
             mCurrentFuncStep++;

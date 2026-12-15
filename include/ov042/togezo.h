@@ -6,7 +6,7 @@
 
 class Vector;
 struct TileBoundsRecord;
-struct Unk02151a7c;
+struct YawByFacing;
 
 struct ProcessKindRecord;
 
@@ -20,7 +20,7 @@ extern ProcessKindRecord gCeilingTogezoRecord;
 
 extern const TileBoundsRecord gCeilingSlideTopBounds;
 
-extern const Unk02151a7c gStartYawByFacing;
+extern const YawByFacing gStartYawByFacing;
 
 extern const u16 gRecoveryPitchOffsets[2];
 

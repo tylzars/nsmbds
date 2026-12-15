@@ -1018,7 +1018,7 @@ void SubScreenPanel::DrawAndAdvanceProgressMarkers() {
         case SUB_SCREEN_PANEL_REMEMBERED_MARKER_STATE_ADVANCING_OFFSET_Y:
             AddSubOamEntriesAtEntryPos(8, &gRememberedMarkerEntry, 0, 0, 0, 0, 0, NULL, 0,
                                        savedMarkerX - gSubBgScrollHorizontal, mRememberedMarkerOffsetY);
-            if (((Unk020bde4cA *) this)->AdvanceRememberedMarkerOffsetY() != 0) {
+            if (((RememberedMarkerOffsetMotion *) this)->AdvanceRememberedMarkerOffsetY() != 0) {
                 mRememberedMarkerState = SUB_SCREEN_PANEL_REMEMBERED_MARKER_STATE_FIXED_OFFSET_Y;
                 gIsCheckpointFlagDefeated = 0;
             }
@@ -1367,7 +1367,7 @@ void SubScreenPanel::CycleSubBg1ScreenAndPalette() {
     }
 }
 
-s32 Unk020bde4cA::AdvanceRememberedMarkerOffsetY() {
+s32 RememberedMarkerOffsetMotion::AdvanceRememberedMarkerOffsetY() {
     s32 stepSquared;
     s32 newValue;
     s32 stepIndex;

@@ -2,9 +2,9 @@
 
 #include "types.h"
 
-struct Unk0210c640A;
+struct ShootFlightLaunchArgs;
 
-struct Unk0210c640A {
+struct ShootFlightLaunchArgs {
     /* 00 */ s32 mSpeed;
     /* 04 */ s32 mUseVerticalHold;
     /* 08 */ u16 mAngleX;

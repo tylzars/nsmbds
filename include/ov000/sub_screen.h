@@ -17,7 +17,7 @@ public:
     /* 0xec */ u8 pad_ec[0x10];
 };
 
-struct Unk020bde4cA {
+struct RememberedMarkerOffsetMotion {
     s32 AdvanceRememberedMarkerOffsetY();
     /* 00 */ u8 pad_00[4];
     /* 04 */ s32 mRememberedMarkerPrevOffsetYFixed;

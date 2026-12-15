@@ -132,9 +132,9 @@ inline TogezoFn Togezo::HandlerFor(s32 use) {
 }
 
 const s16 gSlideVelocityXByFacing[2] = {0x1800, -0x1800};
-const Unk02151a7c gEndYawByFacing = {{-0x6000, 0x6000}};
+const YawByFacing gEndYawByFacing = {{-0x6000, 0x6000}};
 const u16 gRecoveryPitchOffsets[2] = {0xa00, 0xf600};
-const Unk02151a7c gStartYawByFacing = {{-0x6000, 0x6000}};
+const YawByFacing gStartYawByFacing = {{-0x6000, 0x6000}};
 const s16 gLandedVelocityXByFacing[2] = {0xc00, -0xc00};
 const s16 gVelocityXByParamBitAndFacing[2][2] = {{0x800, -0x800}, {0x1110, -0x1110}};
 const s32 gReflectFactorByParamBit[2] = {0x800, 0xc00};
@@ -496,7 +496,7 @@ BOOL Togezo::AdvanceMoveAlongCeiling() {
         mScale.y = 0x1b00;
         mScale.z = 0x1b00;
         mTogezoNsbmdAndNsbca.StartAnimation(0, 0, 0x1800, 0);
-        Unk02151a7c startYaws = gStartYawByFacing;
+        YawByFacing startYaws = gStartYawByFacing;
         mRotation.mAngleY = startYaws.mYawByFacing[mFacing];
         mRotation.mAngleX = -0x8000;
         if (mHasEnteredMoveAlongCeiling == 0) {
@@ -745,7 +745,7 @@ BOOL Togezo::AdvanceFlipFacingAndRotateYaw() {
                 SetCurrentFunc(HandlerFor(HANDLER_ROTATE_PITCH_DOWN_FROM_FLIP_FACING_AND_ROTATE_YAW_MODEL_KIND4));
                 return TRUE;
             }
-            Unk02151a7c endYaws = gEndYawByFacing;
+            YawByFacing endYaws = gEndYawByFacing;
             mRotation.mAngleY =
                 mRotation.mAngleY + gYawPerCallByParamBitAndFacing[(mCreationParam & 0x100) >> 8][mFacing];
             if (mRotation.mAngleY == endYaws.mYawByFacing[mFacing]) {
