@@ -14,7 +14,7 @@
 extern Unk0206ac14 *data_020986cc;
 extern Unk0206ae18 SDK_OVERLAY_DIGEST_END;
 
-u8 *fsi_digest_key_ptr = data_02084870;
+u8 *fsi_digest_key_ptr = gDigestKeyBytes;
 u32 fsi_digest_key_len = 0x40;
 
 u32 FSi_CompareDigest(const Unk0206ae18 *expected, const u8 *data, u32 size) {

@@ -497,12 +497,12 @@ void MBFi_StateInStartScan(void) {
     } else {
         u8 *d = r4->mUnk_0588.mUnk_00;
 
-        r4->mUnk_0588.mUnk_00[0] = data_020848d4.mUnk_00[0];
-        d[1] = data_020848d4.mUnk_00[1];
-        d[2] = data_020848d4.mUnk_00[2];
-        d[3] = data_020848d4.mUnk_00[3];
-        d[4] = data_020848d4.mUnk_00[4];
-        d[5] = data_020848d4.mUnk_00[5];
+        r4->mUnk_0588.mUnk_00[0] = gScanDefaultBytes.mUnk_00[0];
+        d[1] = gScanDefaultBytes.mUnk_00[1];
+        d[2] = gScanDefaultBytes.mUnk_00[2];
+        d[3] = gScanDefaultBytes.mUnk_00[3];
+        d[4] = gScanDefaultBytes.mUnk_00[4];
+        d[5] = gScanDefaultBytes.mUnk_00[5];
         mbf_work->mUnk_0586 = 10;
         if (RotateChannel() == 0) {
             MBFi_ScanErrorCallback(30, 0);

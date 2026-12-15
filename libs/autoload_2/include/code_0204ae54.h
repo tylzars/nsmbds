@@ -61,7 +61,7 @@ BOOL TryEndParent(void);
 void ProcessEndParentMpMessage(WirelessMessage *m);
 BOOL TryEndParentMp(void);
 
-extern WMDataSharingInfo data_0208d0c0;
+extern WMDataSharingInfo gKeySharingInfo;
 
 #ifdef __cplusplus
 }

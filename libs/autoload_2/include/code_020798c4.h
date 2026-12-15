@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-extern u16 data_0208576c[];
+extern u16 gMultibootGameNameText[];
 
 void MBi_ParentCallback(WirelessMessage *a);
 

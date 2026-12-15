@@ -2,7 +2,7 @@
 #include "code_0205e9f8.h"
 #include "code_0205ea1c.h"
 
-s32 data_0208fbfc;
+s32 gSeqArcSlotCursor;
 s32 gCurrentSeqPlayerIndex;
 s32 gPlayerVolume;
 s32 gTempoRaised;
@@ -10,9 +10,9 @@ s32 data_0208fbec;
 s32 data_0208fbe8;
 s32 data_0208fbe4;
 s32 data_0208fbe0;
-s32 data_0208fbdc;
+s32 gSeqArcStartVolume;
 s32 gCurrentSeqNo;
-s32 data_0208fbd4;
+s32 gBaseSoundHeapState;
 s32 gCurrentSoundHeapState;
 s32 gSeqStartDelayCount;
 s32 gCaptureOutputEffect;
@@ -20,12 +20,12 @@ s32 gSoundCharacterIndex;
 s32 gTrackMuteFlag;
 s32 gFileSoundInitDone;
 NNSSndHeap *gSndHeap;
-s32 data_0208fbb4;
+s32 gUnreadSetByFileSoundInit;
 NNSSndArc *gCurrentSoundArchive;
-s32 data_0208fbac;
+s32 gPreviousPositionOffset;
 s32 gSoundSetupDone;
-s32 data_0208fba4;
-s32 data_0208fba0;
-s32 data_0208fb9c;
+s32 gSoundUpdateEnabled;
+s32 gSeqStartBlockFlag;
+s32 gLoadedSoundGroup;
 s16 gSeqVariableValues[4];
 KindTableRecord **gKindRecordsByNumber;

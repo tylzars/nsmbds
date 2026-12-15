@@ -9,7 +9,7 @@ u32 OSi_ThreadIdCount;
 u32 OSi_RescheduleCount;
 u8 *OSi_StackForDestructor;
 u32 gLockInitialized;
-s32 data_02094294;
+s32 gIrqStackCheckOffset;
 u32 sTexLCDCBlk2;
 u32 sTex;
 u32 gTextureLoadBankMask;

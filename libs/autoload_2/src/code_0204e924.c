@@ -84,7 +84,7 @@ void EmitParticlesFromManagerList(SPLManager *a, ParticleEmitter *b) {
 void InitSoundAndCreateHeap(void *a, s32 b) {
     NNS_SndInit();
     gSndHeap = NNS_SndHeapCreate(a, b);
-    data_0208fba4 = 1;
+    gSoundUpdateEnabled = 1;
 }
 
 void InitSoundFromFileArchive(void) {
@@ -98,9 +98,9 @@ void InitSoundArcOnMemoryAndSlots(u8 *a) {
     if (gSoundSetupDone != 0) {
         return;
     }
-    data_0208fb9c = -1;
-    data_0208fbfc = 0;
-    data_0208fbdc = 0x7f;
+    gLoadedSoundGroup = -1;
+    gSeqArcSlotCursor = 0;
+    gSeqArcStartVolume = 0x7f;
     NNS_SndInit();
     NNS_SndArcInitOnMemory(&gOnMemorySndArc, a);
     NNS_SndArcPlayerSetup(0);
@@ -109,7 +109,7 @@ void InitSoundArcOnMemoryAndSlots(u8 *a) {
         MIi_CpuClear32(0, p, 20);
         NNS_SndHandleInit(&p->mUnk_00);
     }
-    data_0208fba4 = 1;
+    gSoundUpdateEnabled = 1;
     gSoundSetupDone = 1;
 }
 
@@ -139,25 +139,25 @@ void func_0204ef5c(void) {
     if (gFileSoundInitDone != 0) {
         return;
     }
-    data_0208fb9c = -1;
-    data_0208fbfc = 0;
+    gLoadedSoundGroup = -1;
+    gSeqArcSlotCursor = 0;
     gCurrentSeqPlayerIndex = 0;
     gCurrentSeqNo = -1;
     gPlayerVolume = 0x7f;
-    data_0208fbb4 = -1;
+    gUnreadSetByFileSoundInit = -1;
     gTempoRaised = 0;
-    data_0208530c = 0x100;
-    data_02085308 = 0x100;
+    gCurrentSeqTempoRatio = 0x100;
+    gSecondSeqTempoRatio = 0x100;
     data_0208fbec = 0;
     data_0208fbe8 = 0;
     data_0208fbe4 = 0;
     data_0208fbe0 = 0;
-    data_0208fbac = -0x100;
-    data_0208fbdc = 0x7f;
+    gPreviousPositionOffset = -0x100;
+    gSeqArcStartVolume = 0x7f;
     gSeqStartDelayCount = -1;
     gSoundCharacterIndex = 0;
     gTrackMuteFlag = 0;
-    func_0205f0c0(&gFileSndArc, data_02085304, gSndHeap, 1);
+    func_0205f0c0(&gFileSndArc, gSoundDataPathPtr, gSndHeap, 1);
     NNS_SndArcPlayerSetup(gSndHeap);
     if (gSoundSetupDone != 0) {
         gCurrentSoundArchive = NNS_SndArcSetCurrent(&gOnMemorySndArc);
@@ -165,7 +165,7 @@ void func_0204ef5c(void) {
     if (gSndHeap != 0) {
         NNS_SndArcLoadGroup(4, gSndHeap);
     }
-    data_0208fbd4 = NNS_SndHeapSaveState(gSndHeap);
+    gBaseSoundHeapState = NNS_SndHeapSaveState(gSndHeap);
     handles = (u32 *) gSeqPlayerSlots;
     MIi_CpuClear32(0, handles, 16);
     NNS_SndHandleInit((NNSSndHandle *) handles);
@@ -183,10 +183,10 @@ void func_0204ef5c(void) {
 
 void RestoreSoundHeapBaseState(void) {
     if (gSndHeap != 0) {
-        NNS_SndHeapLoadState(gSndHeap, data_0208fbd4);
+        NNS_SndHeapLoadState(gSndHeap, gBaseSoundHeapState);
     }
-    gCurrentSoundHeapState = data_0208fbd4;
-    data_0208fb9c = -1;
+    gCurrentSoundHeapState = gBaseSoundHeapState;
+    gLoadedSoundGroup = -1;
 }
 
 void RestoreSoundHeapStateBy(s32 a) {
@@ -195,25 +195,25 @@ void RestoreSoundHeapStateBy(s32 a) {
     if (h != 0) {
         gCurrentSoundHeapState -= a;
         if (gCurrentSoundHeapState < 1) {
-            NNS_SndHeapLoadState(h, data_0208fbd4);
-            gCurrentSoundHeapState = data_0208fbd4;
+            NNS_SndHeapLoadState(h, gBaseSoundHeapState);
+            gCurrentSoundHeapState = gBaseSoundHeapState;
         } else {
             NNS_SndHeapLoadState(h, gCurrentSoundHeapState);
         }
     }
-    data_0208fb9c = -1;
+    gLoadedSoundGroup = -1;
 }
 
 void RestoreSoundHeapState(void) {
     if (gSndHeap != 0) {
         if (gCurrentSoundHeapState < 1) {
-            NNS_SndHeapLoadState(gSndHeap, data_0208fbd4);
-            gCurrentSoundHeapState = data_0208fbd4;
+            NNS_SndHeapLoadState(gSndHeap, gBaseSoundHeapState);
+            gCurrentSoundHeapState = gBaseSoundHeapState;
         } else {
             NNS_SndHeapLoadState(gSndHeap, gCurrentSoundHeapState);
         }
     }
-    data_0208fb9c = -1;
+    gLoadedSoundGroup = -1;
 }
 
 s32 LoadSoundGroupUnlessCurrent(s32 a) {
@@ -222,7 +222,7 @@ s32 LoadSoundGroupUnlessCurrent(s32 a) {
     if (gFileSoundInitDone == 0) {
         return 0;
     }
-    if (a == data_0208fb9c) {
+    if (a == gLoadedSoundGroup) {
         return 1;
     }
     r = 1;
@@ -230,7 +230,7 @@ s32 LoadSoundGroupUnlessCurrent(s32 a) {
         r = func_0204ecbc(a);
     }
     if (r != 0) {
-        data_0208fb9c = a;
+        gLoadedSoundGroup = a;
     }
     return r;
 }
@@ -258,7 +258,7 @@ void UpdateSoundPlayers(void) {
     s16 *h;
     u32 a;
     s32 b;
-    if (data_0208fba4 == 0) {
+    if (gSoundUpdateEnabled == 0) {
         return;
     }
     if (gSeqStartDelayCount > 0) {
@@ -274,8 +274,8 @@ void UpdateSoundPlayers(void) {
         gSeqStartDelayCount = -1;
         gCurrentSeqNo = -1;
         gTempoRaised = 0;
-        data_0208530c = 0x100;
-    } else if (gTempoRaised != 0 && data_0208530c != 0x166) {
+        gCurrentSeqTempoRatio = 0x100;
+    } else if (gTempoRaised != 0 && gCurrentSeqTempoRatio != 0x166) {
         SetSeqTempoRatio(0x166);
     }
     p = gSeqArcSlots;
@@ -286,7 +286,7 @@ void UpdateSoundPlayers(void) {
                     NNS_SndPlayerStopSeq(&p->mUnk_00, 0);
                     p->mUnk_04 = -1;
                     p->mUnk_08 = -1;
-                    data_0208fbac = -0x100;
+                    gPreviousPositionOffset = -0x100;
                 }
             } else {
                 p->mUnk_10 = 0;

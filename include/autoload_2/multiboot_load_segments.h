@@ -4,4 +4,4 @@
 #include "code_02075688.h"
 
 extern u32 MBi_defaultLoadSegList[];
-extern Unk02076718L data_020848bc[];
+extern Unk02076718L gSegmentReadRangeTable[];

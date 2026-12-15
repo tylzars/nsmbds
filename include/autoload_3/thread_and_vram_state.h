@@ -13,7 +13,7 @@ extern u32 OSi_ThreadIdCount;
 extern u32 OSi_RescheduleCount;
 extern u8 *OSi_StackForDestructor;
 extern u32 gLockInitialized;
-extern s32 data_02094294;
+extern s32 gIrqStackCheckOffset;
 extern u32 sTexLCDCBlk2;
 extern u32 sTex;
 extern u32 gTextureLoadBankMask;

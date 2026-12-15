@@ -68,12 +68,12 @@ extern "C" u16 gRepeatedD7Text[62] = L"\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\xd7\
 extern "C" u16 gGrabAndStealBigStarsText[66] = L"Grab and steal as many Big Stars as you\ncan from your bro to win!";
 extern "C" OamSourceEntry gLinkLevelOamEntry = {0x40000000, 0xffff0000};
 
-u8 data_02088838;
+u8 gUnreadClearedByConnectionInitFirst;
 u8 gConnectionInitBits;
 u8 gRequestedStage;
 u8 gLanguage;
 u8 gIsMultiBootOrFakeScan;
-u8 data_02088824;
+u8 gUnreadClearedByConnectionInitSecond;
 u8 gConnectionLevel;
 u8 gUnreadIsWindowActive;
 u8 gMaxParticipantCount;
@@ -362,11 +362,11 @@ void InitConnectionState(u32 startArgumentPlusOne) {
     gIsRecordExchangeStarted = 0;
     gCurrentStage = 0;
     gRequestedStage = 0;
-    data_02088838 = 0;
+    gUnreadClearedByConnectionInitFirst = 0;
     gUnreadIsWindowActive = 0;
     gUnreadConnectionInitOne = 1;
     gUnreadConnection = 0;
-    data_02088824 = 0;
+    gUnreadClearedByConnectionInitSecond = 0;
     gParticipantInfos = (ParticipantInfo *) AllocFromCurrentHeapEx(gMaxParticipantCount * 30, 32);
     MI_CpuFill8(gParticipantInfos, 0, gMaxParticipantCount * 30);
     gParticipantFlags = (u8 *) AllocFromCurrentHeapEx(gMaxParticipantCount, 4);

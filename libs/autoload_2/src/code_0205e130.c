@@ -48,11 +48,11 @@ void NNS_SndCaptureCreateThread(s32 a) {
         return;
     }
     data_027e0390 = 0;
-    OS_InitMessageQueue(&sMesgQ, data_02093570, 8);
-    OS_CreateThread(&data_02093684, (void (*)(u32)) func_0205e130, 0, data_027e0434 + sizeof(data_027e0434),
-                    sizeof(data_027e0434), a);
+    OS_InitMessageQueue(&sMesgQ, gCaptureMessageSlots, 8);
+    OS_CreateThread(&gCaptureThread, (void (*)(u32)) func_0205e130, 0, gCaptureThreadStack + sizeof(gCaptureThreadStack),
+                    sizeof(gCaptureThreadStack), a);
     sIsThreadCreated = 1;
-    OS_WakeupThreadDirect(&data_02093684);
+    OS_WakeupThreadDirect(&gCaptureThread);
 }
 
 void NNSi_SndCaptureInit(void) {
@@ -286,8 +286,8 @@ void func_0205e130(void) {
     }
 }
 
-OSMessage data_02093570[8];
+OSMessage gCaptureMessageSlots[8];
 OSMessageQueue sMesgQ;
 Unk0205e464 sCapParam;
 Unk0205e19c sEffectInfoBuffer[8];
-OSThread data_02093684;
+OSThread gCaptureThread;

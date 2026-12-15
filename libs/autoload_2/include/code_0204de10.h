@@ -16,10 +16,10 @@ typedef struct SeqArcSlot {
 } SeqArcSlot;
 
 extern SeqArcSlot gSeqArcSlots[16];
-extern char *data_02085304;
-extern s32 data_02085308;
-extern s32 data_0208530c;
-extern char data_02085310[];
+extern char *gSoundDataPathPtr;
+extern s32 gSecondSeqTempoRatio;
+extern s32 gCurrentSeqTempoRatio;
+extern char gSoundDataPath[];
 
 s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c);
 s32 StartSeqArcWithPositionAndLevel(s32 a, s32 b, s32 *p, s32 c);

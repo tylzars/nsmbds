@@ -1,11 +1,11 @@
 #include "code_0207fcd4.h"
 #include "code_0207ff00.h"
 
-void (*data_02085864)(void) = func_0207ff00;
+void (*gAbortFunc)(void) = func_0207ff00;
 Unk0207fec0 *data_020986cc;
 
 void CTRDG_EraseAgbFlashChip(void) {
-    data_02085864();
+    gAbortFunc();
 }
 
 void __register_global_object(u32 a, u32 b, Unk0207fec0 *c) {

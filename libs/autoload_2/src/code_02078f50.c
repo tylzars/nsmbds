@@ -22,7 +22,7 @@ u16 mbi_life_table_no __attribute__((aligned(4))) = 0xffff;
 u16 mbi_life_mp __attribute__((aligned(4))) = 0x28;
 u16 mbi_life_cam __attribute__((aligned(4))) = 0x28;
 u16 mbi_life_frame __attribute__((aligned(4))) = 0xffff;
-u16 *gMultibootGameNameCursor = data_0208576c;
+u16 *gMultibootGameNameCursor = gMultibootGameNameText;
 
 void MBi_ChildCallback(WirelessMessage *result) {
     Unk02078f50 *b;

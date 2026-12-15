@@ -197,11 +197,11 @@ extern u8 gMessageThreadBusy;
 
 extern u8 gMessageThreadCreated;
 
-extern u8 data_02088838;
+extern u8 gUnreadClearedByConnectionInitFirst;
 
 extern u8 gUnreadIsWindowActive;
 
-extern u8 data_02088824;
+extern u8 gUnreadClearedByConnectionInitSecond;
 
 extern u8 gUnreadConnectionInitOne;
 

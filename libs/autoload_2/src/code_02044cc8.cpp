@@ -127,7 +127,7 @@ void *CreateMainHeapInBlock(void *block, s32 size) {
         gMainHeap = heap;
         gCurrentHeap = heap;
     }
-    data_0208b718 = 1;
+    gUnreadSetByCreateMainHeapInBlock = 1;
     return heap;
 }
 
@@ -541,7 +541,7 @@ u32 GetHeapBlockSize(Heap *self, void *block) {
     return size;
 }
 
-u8 data_0208b718;
+u8 gUnreadSetByCreateMainHeapInBlock;
 void (*gFreeHook)(Heap *a, void *b);
 Heap *gCurrentHeap;
 Heap *gMainHeap;

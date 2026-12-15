@@ -51,7 +51,7 @@ BOOL TryEndFakeScanAndFreeBuffer(void);
 Unk0208e7e0 *GetFakeParentGameInfoTable(void);
 ParentEntry *RefreshFakeParentTables(void);
 
-extern ParentEntry data_0208c0c0[4];
+extern ParentEntry gScannedParentEntries[4];
 
 #ifdef __cplusplus
 }

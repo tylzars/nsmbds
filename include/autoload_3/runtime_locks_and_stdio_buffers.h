@@ -11,6 +11,6 @@ extern u32 data_020982d4;
 extern u8 data_020982d8[168];
 
 extern u8 data_02098380[48];
-extern u8 data_020983b0[256];
-extern u8 data_020984b0[256];
-extern u8 data_020985b0[256];
+extern u8 gStdioFile2Buffer[256];
+extern u8 gStdioFile1Buffer[256];
+extern u8 gStdioFile0Buffer[256];

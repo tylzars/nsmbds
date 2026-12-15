@@ -44,7 +44,7 @@ void func_02060410(Unk0205f7fcP *a) {
     }
     FreeChannel(a);
     a->mUnk_164(a);
-    RemoveCommandByPlayer(data_02093c74, (s32) a);
+    RemoveCommandByPlayer(gPlayerCommandList, (s32) a);
     if (sPrepareThread != 0) {
         RemoveCommandByPlayer(sPrepareThread + 0x4e0, (s32) a);
     }

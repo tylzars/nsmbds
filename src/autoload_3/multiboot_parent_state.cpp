@@ -3,4 +3,4 @@
 
 Unk0208b838 gMultiBootParentState;
 u32 gParticipantPresent[4];
-u8 data_0208b860[32] __attribute__((aligned(32)));
+u8 gWepKeyBuffer[32] __attribute__((aligned(32)));

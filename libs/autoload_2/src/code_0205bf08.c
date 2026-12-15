@@ -7,9 +7,9 @@
 
 #include "autoload_3/model_render_scale_cache_and_state_records.h"
 
-void (*data_020855f8[8])(s32 *a, NNSG3dMatAnmResult *b) = {func_0205c9fc, func_0205c908, func_0205c884, func_0205c83c,
+void (*gTexMatrixFillTableNoReset[8])(s32 *a, NNSG3dMatAnmResult *b) = {func_0205c9fc, func_0205c908, func_0205c884, func_0205c83c,
                                                            func_0205c73c, func_0205c65c, func_0205c60c, func_0205c5e8};
-void (*data_02085618[8])(s32 *a, NNSG3dMatAnmResult *b) = {func_0205d048, func_0205cf60, func_0205cedc, func_0205ce80,
+void (*gTexMatrixFillTableAfterReset[8])(s32 *a, NNSG3dMatAnmResult *b) = {func_0205d048, func_0205cf60, func_0205cedc, func_0205ce80,
                                                            func_0205cdac, func_0205cd00, func_0205ccc0, func_0205cc9c};
 static inline s32 func_0205d048_inline(s32 a, s32 b) {
     return (s64) a * b >> 12;
@@ -189,7 +189,7 @@ void NNSi_G3dSendTexSRTXsi(NNSG3dMatAnmResult *a) {
         a->mTransST[1] = 0;
         a->mTransST[0] = a->mTransST[1];
     }
-    data_02085618[a->mFlag & 7](&v[2], a);
+    gTexMatrixFillTableAfterReset[a->mFlag & 7](&v[2], a);
     if (a->mMagW != 0x1000) {
         v[2] = (s64) a->mMagW * v[2] >> 12;
         v[3] = (s64) a->mMagW * v[3] >> 12;
@@ -371,7 +371,7 @@ void NNSi_G3dSendTexSRT3dsMax(NNSG3dMatAnmResult *a) {
     v[5] = z;
     v[4] = z;
     v[17] = 0x1000;
-    data_020855f8[a->mFlag & 7](&v[2], a);
+    gTexMatrixFillTableNoReset[a->mFlag & 7](&v[2], a);
     if (a->mMagW != 0x1000) {
         v[2] = ((s64) a->mMagW * v[2]) >> 12;
         v[3] = ((s64) a->mMagW * v[3]) >> 12;

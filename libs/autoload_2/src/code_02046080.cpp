@@ -17,7 +17,7 @@
 static inline BOOL func_02046090_inline(u64 a) {
     BOOL b;
 
-    if (OS_GetTick() - a > data_0208b830) {
+    if (OS_GetTick() - a > gWirelessTimeoutTicks) {
         b = 1;
     } else {
         b = 0;
@@ -34,24 +34,24 @@ ParentEntry *RefreshFakeParentTables(void) {
         if (i < 4) {
             do {
                 if (MB_FakeGetParentBssDesc(i, &a)) {
-                    data_0208c0c0[i] = a;
+                    gScannedParentEntries[i] = a;
                 } else {
-                    MI_CpuFill8(&data_0208c0c0[i], 0, sizeof(ParentEntry));
+                    MI_CpuFill8(&gScannedParentEntries[i], 0, sizeof(ParentEntry));
                 }
                 if (MB_FakeGetParentGameInfo(i, &b)) {
-                    data_0208e7e0[i] = b;
+                    gFakeParentGameInfos[i] = b;
                 } else {
-                    MI_CpuFill8(&data_0208e7e0[i], 0, sizeof(Unk0208e7e0));
+                    MI_CpuFill8(&gFakeParentGameInfos[i], 0, sizeof(Unk0208e7e0));
                 }
                 i++;
             } while (i < 4);
         }
     }
-    return data_0208c0c0;
+    return gScannedParentEntries;
 }
 
 Unk0208e7e0 *GetFakeParentGameInfoTable(void) {
-    return data_0208e7e0;
+    return gFakeParentGameInfos;
 }
 
 BOOL TryEndFakeScanAndFreeBuffer(void) {
@@ -74,8 +74,8 @@ BOOL TryEndFakeScanAndFreeBuffer(void) {
     if (TryShutDownWireless() == 0) {
         return 0;
     }
-    FreeToCurrentHeap(data_0208b7d8);
-    data_0208b7d8 = 0;
+    FreeToCurrentHeap(gFakeChildWorkBuffer);
+    gFakeChildWorkBuffer = 0;
     return 1;
 }
 
@@ -113,11 +113,11 @@ BOOL IsFakeChildStateOneOfFour(void) {
 }
 
 void func_020461ac(WirelessMessage *) {
-    data_0208b7c8 = 1;
+    gWirelessEnabledFlag = 1;
 }
 
 BOOL TryInitAndEnableWireless(void) {
-    if (WM_Init(data_0208d8e0, 1) == 0) {
+    if (WM_Init(gWirelessInitWork, 1) == 0) {
         if (WM_Enable(func_020461ac) == 2) {
             return 1;
         }
@@ -127,18 +127,18 @@ BOOL TryInitAndEnableWireless(void) {
 }
 
 void func_0204614c(WirelessMessage *) {
-    data_0208b7c8 = 0;
+    gWirelessEnabledFlag = 0;
 }
 
 BOOL TryDisableAndFinishWireless(void) {
     u64 a;
 
-    if (data_0208b7c8 != 0) {
+    if (gWirelessEnabledFlag != 0) {
         if (WM_Disable(func_0204614c) != 2) {
             return 0;
         }
         a = OS_GetTick();
-        while (data_0208b7c8 != 0) {
+        while (gWirelessEnabledFlag != 0) {
             if (func_02046090_inline(a)) {
                 return 0;
             }
@@ -148,7 +148,7 @@ BOOL TryDisableAndFinishWireless(void) {
 }
 
 s32 IsWirelessEnabled(void) {
-    return data_0208b7c8;
+    return gWirelessEnabledFlag;
 }
 
 inline ZeroRotation::ZeroRotation() {

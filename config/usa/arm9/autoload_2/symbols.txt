@@ -1743,9 +1743,9 @@ func_0207ffb4 kind:function(arm,size=0x9c) addr:0x0207ffb4
 __cxa_vec_ctor kind:function(arm,size=0xb4) addr:0x02080050
 __cxa_vec_new kind:function(arm,size=0xc0) addr:0x02080104
 func_020801c4 kind:function(arm,size=0x60) addr:0x020801c4
-data_02080224 kind:data(any) addr:0x02080224
+gTouchFoldDefaultSample kind:data(any) addr:0x02080224
 gNoRotationMatrix kind:data(any) addr:0x0208022c
-data_0208025c kind:data(any) addr:0x0208025c
+gBlockRegisterZeroBytes kind:data(any) addr:0x0208025c
 gLoopProcNames kind:data(any) addr:0x0208027c
 gSplEmitterUpAxis kind:data(byte[6]) addr:0x02080294
 matColorMask_ kind:data(any) addr:0x0208029c
@@ -1764,19 +1764,19 @@ gTextureBlockTable kind:data(any) addr:0x02084418
 sStrmPlayer kind:data(any) addr:0x02084478
 VolumeTable kind:data(word[181]) addr:0x02084578
 fsi_default_command kind:data(any) addr:0x0208484c
-data_02084870 kind:data(word[16]) addr:0x02084870
+gDigestKeyBytes kind:data(word[16]) addr:0x02084870
 MBi_defaultLoadSegList kind:data(any) addr:0x020848b0
-data_020848bc kind:data(word[6]) addr:0x020848bc
-data_020848d4 kind:data(byte[6]) addr:0x020848d4
+gSegmentReadRangeTable kind:data(word[6]) addr:0x020848bc
+gScanDefaultBytes kind:data(byte[6]) addr:0x020848d4
 __ptmf_null kind:data(word[2]) addr:0x020848dc
 gAngleByRatioTable kind:data(word[513]) addr:0x020848e4
 gHeapOptionFlags kind:data(byte[2]) addr:0x020850e8
-data_020851f4 kind:data(byte[1]) addr:0x020851f4
-data_020851f8 kind:data(byte[2]) addr:0x020851f8
+gParentMaxEntry kind:data(byte[1]) addr:0x020851f4
+gParentChannelValue kind:data(byte[2]) addr:0x020851f8
 gFakeScanState kind:data(byte[2]) addr:0x020851fc
 gParticipantCount kind:data(byte[2]) addr:0x02085200
 gFakeChildState kind:data(any) addr:0x02085204
-data_02085208 kind:data(word[6]) addr:0x02085208
+gParentStateFieldPtrTable kind:data(word[6]) addr:0x02085208
 @4501 kind:data(any) addr:0x02085220 local
 gNextProcessId kind:data(any) addr:0x02085224
 @1416 kind:data(any) addr:0x02085228 local
@@ -1798,10 +1798,10 @@ gLoopProcNameCreate kind:data(byte[7]) addr:0x020852c4
 gLoopProcNameConnect kind:data(byte[8]) addr:0x020852ec
 gLoopProcNameExecute kind:data(byte[8]) addr:0x020852f4
 @1562 kind:data(any) addr:0x020852fc local
-data_02085304 kind:data(any) addr:0x02085304
-data_02085308 kind:data(any) addr:0x02085308
-data_0208530c kind:data(any) addr:0x0208530c
-data_02085310 kind:data(byte[17]) addr:0x02085310
+gSoundDataPathPtr kind:data(any) addr:0x02085304
+gSecondSeqTempoRatio kind:data(any) addr:0x02085308
+gCurrentSeqTempoRatio kind:data(any) addr:0x0208530c
+gSoundDataPath kind:data(byte[17]) addr:0x02085310
 gSplPlaneDrawFunctions kind:data(any) addr:0x02085324
 data_0208532c kind:data(word[3]) addr:0x0208532c
 gAllocTextureVramKeyFunc kind:data(any) addr:0x02085338
@@ -1832,8 +1832,8 @@ gPrjMapTextureMtx kind:data(any) addr:0x020854a8
 data_020854e8 kind:data(any) addr:0x020854e8
 data_02085530 kind:data(any) addr:0x02085530
 NNS_G3dFuncSbcTable kind:data(word[32]) addr:0x02085578
-data_020855f8 kind:data(any) addr:0x020855f8
-data_02085618 kind:data(word[8]) addr:0x02085618
+gTexMatrixFillTableNoReset kind:data(any) addr:0x020855f8
+gTexMatrixFillTableAfterReset kind:data(word[8]) addr:0x02085618
 sCallbackInfo kind:data(word[54]) addr:0x02085638
 gDispOn kind:data(byte[2]) addr:0x02085710
 GXi_DmaId kind:data(word) addr:0x02085714
@@ -1858,9 +1858,9 @@ mbi_life_mp kind:data(byte[2]) addr:0x0208575c
 mbi_life_table_no kind:data(byte[2]) addr:0x02085760
 gMultibootGameNameCursor kind:data(word) addr:0x02085764
 mbi_power_save_mode kind:data(any) addr:0x02085768
-data_0208576c kind:data(word[5]) addr:0x0208576c
+gMultibootGameNameText kind:data(word[5]) addr:0x0208576c
 gStdioFiles kind:data(word[57]) addr:0x02085780
-data_02085864 kind:data(word) addr:0x02085864
+gAbortFunc kind:data(word) addr:0x02085864
 gExpHeapSlotTable kind:data(any) addr:0x020850ec
 gFrameHeapSlotTable kind:data(any) addr:0x02085144
 gDefaultHeapSlotTable kind:data(word[22]) addr:0x0208519c

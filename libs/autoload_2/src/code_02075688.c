@@ -26,7 +26,7 @@ extern Unk02097edc *mbrsp;
 #include "code_0207e138.h"
 #include "autoload_2/multiboot_load_segments.h"
 
-Unk02076718L *mbi_seg_header = data_020848bc;
+Unk02076718L *mbi_seg_header = gSegmentReadRangeTable;
 u8 gSegmentRomArchiveName[4] = {'r', 'o', 'm', 0};
 
 void MBi_CheckSeqNoFixed(s32 entryIndex) {

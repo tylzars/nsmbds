@@ -112,11 +112,11 @@ extern u32 gRandomSeed;
 
 extern u32 gRememberedProgress;
 
-extern u32 data_02085aac;
+extern u32 gUnreadClearedByGlobalDefaultsFourth;
 
 extern s32 gTimeRemainingRoundedUp;
 
-extern s32 data_02085a8c;
+extern s32 gUnreadSetByTwoPlayerIntro;
 
 extern s32 gCurrentSlot;
 

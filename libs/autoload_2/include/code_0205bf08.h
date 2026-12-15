@@ -7,8 +7,8 @@
 extern "C" {
 #endif
 
-extern void (*data_020855f8[8])(s32 *a, NNSG3dMatAnmResult *b);
-extern void (*data_02085618[8])(s32 *a, NNSG3dMatAnmResult *b);
+extern void (*gTexMatrixFillTableNoReset[8])(s32 *a, NNSG3dMatAnmResult *b);
+extern void (*gTexMatrixFillTableAfterReset[8])(s32 *a, NNSG3dMatAnmResult *b);
 
 void NNSi_G3dSendJointSRTBasic(NNSG3dJntAnmResult *result);
 void NNSi_G3dSendTexSRTSi3d(NNSG3dMatAnmResult *a);

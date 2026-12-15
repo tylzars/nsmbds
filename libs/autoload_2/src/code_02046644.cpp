@@ -56,13 +56,13 @@
 #include "code_02071f88.h"
 #include "code_0206ff3c.h"
 #include "code_0207012c.h"
-extern const u8 data_0208025c[0x20] = {0};
-u8 data_020851f4 = 3;
+extern const u8 gBlockRegisterZeroBytes[0x20] = {0};
+u8 gParentMaxEntry = 3;
 u16 gParticipantCount = 1;
 u16 gFakeScanState = 2;
-u16 data_020851f8 = 0xffff;
+u16 gParentChannelValue = 0xffff;
 u32 gFakeChildState = 20;
-u16 *data_02085208[6] = {&gMultiBootParentState.mUnk_02, &gMultiBootParentState.mUnk_04,
+u16 *gParentStateFieldPtrTable[6] = {&gMultiBootParentState.mUnk_02, &gMultiBootParentState.mUnk_04,
                          &gMultiBootParentState.mUnk_06, &gMultiBootParentState.mUnk_08,
                          &gMultiBootParentState.mUnk_0a, &gMultiBootParentState.mUnk_0c};
 
@@ -75,7 +75,7 @@ u16 *data_02085208[6] = {&gMultiBootParentState.mUnk_02, &gMultiBootParentState.
 
 
 static inline u32 func_02046644_inline(u64 t) {
-    if (OS_GetTick() - t > data_0208b830) {
+    if (OS_GetTick() - t > gWirelessTimeoutTicks) {
         return 1;
     }
     return 0;
@@ -236,7 +236,7 @@ u32 TrySetParentParameter(void) {
     s32 a;
 
     SetWirelessState(3);
-    a = WM_SetParentParameter(ProcessSetParentParameterMessage, &data_0208b8e0);
+    a = WM_SetParentParameter(ProcessSetParentParameterMessage, &gParentParameter);
     if (a == 2) {
         return 1;
     }
@@ -251,7 +251,7 @@ void ProcessSetParentParameterMessage(WirelessMessage *a) {
         SetWirelessState(9);
         return;
     }
-    if (data_0208b804 != 0) {
+    if (gParentWepKeyCallback != 0) {
         if (TrySetParentWepKey() != 0) {
             return;
         }
@@ -268,7 +268,7 @@ u32 TrySetParentWepKey(void) {
     s32 a;
 
     SetWirelessState(3);
-    a = WM_SetWEPKey(ProcessSetParentWepKeyMessage, data_0208b804(data_0208b860, &data_0208b8e0), data_0208b860);
+    a = WM_SetWEPKey(ProcessSetParentWepKeyMessage, gParentWepKeyCallback(gWepKeyBuffer, &gParentParameter), gWepKeyBuffer);
     if (a == 2) {
         return 1;
     }
@@ -300,8 +300,8 @@ u32 TryStartParent(void) {
         RecordFirstWirelessResult(a);
         return 0;
     }
-    data_0208b788 = 0;
-    data_0208b7ac = 1;
+    gConnectMessageValue = 0;
+    gIndexBitMask = 1;
     return 1;
 }
 
@@ -319,19 +319,19 @@ void ProcessStartParentMessage(Unk0204baf0 *a) {
     }
     switch (a->mUnk_08) {
     case 7:
-        if (data_0208b7e0 != 0 && data_0208b7e0(a) == 0) {
+        if (gConnectMessageCallback != 0 && gConnectMessageCallback(a) == 0) {
             c = WM_Disconnect(NULL, a->mUnk_10);
             if (c != 2) {
                 RecordFirstWirelessResult(c);
                 SetWirelessState(9);
             }
         } else {
-            data_0208b7ac |= b;
+            gIndexBitMask |= b;
         }
         break;
     case 9:
-        data_0208b7a0 = a->mUnk_12;
-        data_0208b7ac = data_0208b7ac & (~b);
+        gUnreadStoredMessageField = a->mUnk_12;
+        gIndexBitMask = gIndexBitMask & (~b);
         break;
     case 0:
         if (TryStartParentMp() == 0) {
@@ -351,8 +351,8 @@ u32 TryStartParentMp(void) {
         return 1;
     }
     SetWirelessState(4);
-    a = StartMpWithDefaultOptions((void (*)(void *)) ProcessParentSharingMessage, data_0208be40, data_0208b828,
-                                  (u32) data_0208bb40, data_0208b7bc, 1);
+    a = StartMpWithDefaultOptions((void (*)(void *)) ProcessParentSharingMessage, gReceiveBuffer, gReceiveBufferSize,
+                                  (u32) gSendBuffer, gSendBufferSize, 1);
     if (a == 2) {
         return 1;
     }
@@ -370,7 +370,7 @@ void ProcessParentSharingMessage(WirelessMessage *a) {
     }
     switch (a->mState) {
     case 10:
-        if (data_0208b7cc == 2) {
+        if (gConnectionKind == 2) {
             if (gWirelessState == 4) {
                 if (TryStartParentKeySharing() != 0) {
                     return;
@@ -381,8 +381,8 @@ void ProcessParentSharingMessage(WirelessMessage *a) {
             if (gWirelessState == 6) {
                 return;
             }
-        } else if (data_0208b7cc == 4) {
-            b = WM_StartDataSharing(&data_0208c8a0, 13, 15, 62, 1);
+        } else if (gConnectionKind == 4) {
+            b = WM_StartDataSharing(&gDataSharingInfo, 13, 15, 62, 1);
             if (b != 0) {
                 RecordFirstWirelessResult(b);
                 SetWirelessState(9);
@@ -404,7 +404,7 @@ u32 TryStartParentKeySharing(void) {
     s32 a;
 
     SetWirelessState(6);
-    a = WM_StartKeySharing(&data_0208d0c0, 13);
+    a = WM_StartKeySharing(&gKeySharingInfo, 13);
     if (a == 0) {
         return 1;
     }
@@ -415,7 +415,7 @@ u32 TryStartParentKeySharing(void) {
 u32 TryEndParentKeySharingAndMp(void) {
     s32 a;
 
-    a = WM_EndKeySharing(&data_0208d0c0);
+    a = WM_EndKeySharing(&gKeySharingInfo);
     if (a != 0) {
         RecordFirstWirelessResult(a);
         return 0;
@@ -471,18 +471,18 @@ void ProcessEndParentMessage(WirelessMessage *m) {
 }
 
 void func_0204b9fc(void) {
-    data_0208b7b4 = 1;
+    gScanGameInfoCheckFlag = 1;
 }
 
 BOOL TryStartScanForParent(void (*messageHandler)(void *), u16 *b, u16 c) {
     SetWirelessState(2);
-    data_0208b7f8 = messageHandler;
-    data_0208b7a4 = c;
-    data_0208b880.mUnk_04 = 0;
-    data_0208b790 = 0;
-    data_0208b880.mUnk_0c = b[2];
-    data_0208b880.mUnk_0a = b[1];
-    data_0208b880.mUnk_08 = b[0];
+    gScanMatchCallback = messageHandler;
+    gScanFixedChannel = c;
+    gScanParameterBlock.mUnk_04 = 0;
+    gEndScanOnMatchFlag = 0;
+    gScanParameterBlock.mUnk_0c = b[2];
+    gScanParameterBlock.mUnk_0a = b[1];
+    gScanParameterBlock.mUnk_08 = b[0];
     if (TryStartScanOnNextChannel() != 0) {
         return 1;
     }
@@ -502,20 +502,20 @@ BOOL TryStartScanOnNextChannel(void) {
         RecordFirstWirelessResult(0x16);
         return 0;
     }
-    t = data_0208b7a4;
+    t = gScanFixedChannel;
     if (t == 0) {
         do {
-            (&data_0208b880)->mUnk_04 = ((Unk0204ae54C *) (&data_0208b880))->mUnk_04 + 1;
-            if (data_0208b880.mUnk_04 > 16) {
-                data_0208b880.mUnk_04 = 1;
+            (&gScanParameterBlock)->mUnk_04 = ((Unk0204ae54C *) (&gScanParameterBlock))->mUnk_04 + 1;
+            if (gScanParameterBlock.mUnk_04 > 16) {
+                gScanParameterBlock.mUnk_04 = 1;
             }
-        } while ((c & 1 << data_0208b880.mUnk_04 - 1) == 0);
+        } while ((c & 1 << gScanParameterBlock.mUnk_04 - 1) == 0);
     } else {
-        data_0208b880.mUnk_04 = t;
+        gScanParameterBlock.mUnk_04 = t;
     }
-    data_0208b880.mUnk_06 = WM_GetDispersionScanPeriod();
-    data_0208b880.mUnk_00 = data_0208b980;
-    r = WM_StartScan((void (*)(void *)) ProcessStartScanMessage, (struct Unk0207077c *) &data_0208b880);
+    gScanParameterBlock.mUnk_06 = WM_GetDispersionScanPeriod();
+    gScanParameterBlock.mUnk_00 = gParentDescriptionBuffer;
+    r = WM_StartScan((void (*)(void *)) ProcessStartScanMessage, (struct Unk0207077c *) &gScanParameterBlock);
     if (r == 2) {
         return 1;
     }
@@ -540,16 +540,16 @@ void ProcessStartScanMessage(Unk0204ae54 *m) {
         return;
     }
     if (m->mUnk_08 != 4 && m->mUnk_08 == 5) {
-        DC_InvalidateRange(data_0208b980, 0xc0);
-        if (data_0208b7b4 != 0 && IsScanGameInfoMatch((Unk0207ce20 *) data_0208b980) != 0) {
-            if (data_0208b7f8 != 0) {
-                data_0208b7f8(data_0208b980);
+        DC_InvalidateRange(gParentDescriptionBuffer, 0xc0);
+        if (gScanGameInfoCheckFlag != 0 && IsScanGameInfoMatch((Unk0207ce20 *) gParentDescriptionBuffer) != 0) {
+            if (gScanMatchCallback != 0) {
+                gScanMatchCallback(gParentDescriptionBuffer);
             }
-        } else if (m->mUnk_36 >= 8 && m->mUnk_3c == data_0208b8e0.mGgid && (m->mUnk_43 & 3) == 1) {
-            if (data_0208b7f8 != 0) {
-                data_0208b7f8(data_0208b980);
+        } else if (m->mUnk_36 >= 8 && m->mUnk_3c == gParentParameter.mGgid && (m->mUnk_43 & 3) == 1) {
+            if (gScanMatchCallback != 0) {
+                gScanMatchCallback(gParentDescriptionBuffer);
             }
-            if (data_0208b790 != 0) {
+            if (gEndScanOnMatchFlag != 0) {
                 if (TryEndScan() != 0) {
                     return;
                 }
@@ -567,7 +567,7 @@ void ProcessStartScanMessage(Unk0204ae54 *m) {
 static inline BOOL func_020473bc_inline(u64 t) {
     BOOL r;
 
-    if (OS_GetTick() - t > data_0208b830) {
+    if (OS_GetTick() - t > gWirelessTimeoutTicks) {
         r = 1;
     } else {
         r = 0;
@@ -623,10 +623,10 @@ void ProcessEndScanMessage(WirelessMessage *m) {
         return;
     }
     SetWirelessState(1);
-    if (data_0208b790 == 0) {
+    if (gEndScanOnMatchFlag == 0) {
         return;
     }
-    if (data_0208b7f0 != 0) {
+    if (gChildWepKeyCallback != 0) {
         if (TrySetChildWepKey() != 0) {
             return;
         }
@@ -643,7 +643,7 @@ BOOL TrySetChildWepKey(void) {
     s32 r;
 
     SetWirelessState(3);
-    r = WM_SetWEPKey(ProcessSetChildWepKeyMessage, (u32) data_0208b7f0(data_0208b860, data_0208b980), data_0208b860);
+    r = WM_SetWEPKey(ProcessSetChildWepKeyMessage, (u32) gChildWepKeyCallback(gWepKeyBuffer, gParentDescriptionBuffer), gWepKeyBuffer);
     if (r == 2) {
         return 1;
     }
@@ -672,8 +672,8 @@ BOOL TryStartConnect(void) {
         return 1;
     }
     SetWirelessState(3);
-    f = data_0208b7f0 != 0 ? 1 : 0;
-    r = WM_StartConnectEx((void (*)(void *)) ProcessStartConnectMessage, (u16 *) data_0208b980, NULL, 1, f);
+    f = gChildWepKeyCallback != 0 ? 1 : 0;
+    r = WM_StartConnectEx((void (*)(void *)) ProcessStartConnectMessage, (u16 *) gParentDescriptionBuffer, NULL, 1, f);
     if (r == 2) {
         return 1;
     }
@@ -705,7 +705,7 @@ void ProcessStartConnectMessage(Unk0204ae54 *m) {
     if (m->mUnk_08 == 7) {
         SetWirelessState(4);
         if (func_0204b39c() != 0) {
-            data_0208b788 = m->mUnk_0a;
+            gConnectMessageValue = m->mUnk_0a;
             return;
         }
         SetWirelessState(3);
@@ -715,7 +715,7 @@ void ProcessStartConnectMessage(Unk0204ae54 *m) {
         return;
     }
     if (m->mUnk_08 == 9) {
-        data_0208b7a0 = m->mUnk_0c;
+        gUnreadStoredMessageField = m->mUnk_0c;
         RecordFirstWirelessResult(20);
         SetWirelessState(9);
         return;
@@ -729,8 +729,8 @@ void ProcessStartConnectMessage(Unk0204ae54 *m) {
 BOOL func_0204b39c(void) {
     s32 r;
 
-    r = StartMpWithDefaultOptions((void (*)(void *)) ProcessChildSharingMessage, data_0208be40, data_0208b828,
-                                  (u32) data_0208bb40, data_0208b7bc, 1);
+    r = StartMpWithDefaultOptions((void (*)(void *)) ProcessChildSharingMessage, gReceiveBuffer, gReceiveBufferSize,
+                                  (u32) gSendBuffer, gSendBufferSize, 1);
     if (r == 2) {
         return 1;
     }
@@ -758,7 +758,7 @@ void ProcessChildSharingMessage(WirelessMessage *m) {
     }
     switch (m->mState - 10) {
     case 0:
-        if (data_0208b7cc == 3) {
+        if (gConnectionKind == 3) {
             if (gWirelessState == 6) {
                 return;
             }
@@ -769,8 +769,8 @@ void ProcessChildSharingMessage(WirelessMessage *m) {
                 func_0204a7bc();
                 return;
             }
-        } else if (data_0208b7cc == 5) {
-            r = WM_StartDataSharing(&data_0208c8a0, 13, 15, 62, 1);
+        } else if (gConnectionKind == 5) {
+            r = WM_StartDataSharing(&gDataSharingInfo, 13, 15, 62, 1);
             if (r != 0) {
                 RecordFirstWirelessResult(r);
                 func_0204a7bc();
@@ -799,7 +799,7 @@ BOOL TryStartChildKeySharing(void) {
         return 0;
     }
     SetWirelessState(6);
-    r = WM_StartKeySharing(&data_0208d0c0, 13);
+    r = WM_StartKeySharing(&gKeySharingInfo, 13);
     if (r == 0) {
         return 1;
     }
@@ -814,7 +814,7 @@ BOOL TryEndChildKeySharingAndMp(void) {
         return 0;
     }
     SetWirelessState(3);
-    r = WM_EndKeySharing(&data_0208d0c0);
+    r = WM_EndKeySharing(&gKeySharingInfo);
     if (r != 0) {
         RecordFirstWirelessResult(r);
         return 0;
@@ -897,16 +897,16 @@ void ProcessEndWirelessMessage(WirelessMessage *m) {
 }
 
 void SetParentGgid(u32 ggid) {
-    data_0208b8e0.mGgid = ggid;
+    gParentParameter.mGgid = ggid;
 }
 
 void SetParentUserGameInfo(u32 userGameInfo, u16 length) {
-    data_0208b8e0.mUserGameInfo = (struct UserGameInfo *) userGameInfo;
-    data_0208b8e0.mUserGameInfoLength = length;
+    gParentParameter.mUserGameInfo = (struct UserGameInfo *) userGameInfo;
+    gParentParameter.mUserGameInfoLength = length;
 }
 
 u16 func_0204afdc(void) {
-    return data_0208b7ac;
+    return gIndexBitMask;
 }
 
 static inline void func_02047f30_inline(void *a) {
@@ -927,10 +927,10 @@ BOOL TryStartMeasureWithMacSeed(void) {
     u32 a;
     OS_GetMacAddress(mac);
     a = ((OSSystemWork *) 0x027ffc00)->mVblankCount;
-    data_0208b810 = mac[0] + a + mac[1] + mac[2];
-    data_0208b810 = data_0208b810 * 0x10dcd + 0x3039;
-    data_0208b7a8 = 0;
-    data_0208b78c = 101;
+    gChannelPickSeed = mac[0] + a + mac[1] + mac[2];
+    gChannelPickSeed = gChannelPickSeed * 0x10dcd + 0x3039;
+    gPickedChannel = 0;
+    gLowestMeasuredValue = 101;
     SetWirelessState(3);
     r = MeasureNextAllowedChannel(1);
     if (r == 24) {
@@ -983,11 +983,11 @@ void ProcessMeasureChannelMessage(Unk0204a1ccE *a) {
     }
     c = a->mUnk_08;
     d = a->mUnk_0a;
-    if (data_0208b78c > d) {
-        data_0208b78c = d;
-        data_0208b79c = 1 << (c - 1);
-    } else if (data_0208b78c == d) {
-        data_0208b79c |= 1 << (c - 1);
+    if (gLowestMeasuredValue > d) {
+        gLowestMeasuredValue = d;
+        gLowestMeasuredChannelMask = 1 << (c - 1);
+    } else if (gLowestMeasuredValue == d) {
+        gLowestMeasuredChannelMask |= 1 << (c - 1);
     }
     r = MeasureNextAllowedChannel(c + 1);
     if (r == 24) {
@@ -1006,8 +1006,8 @@ s32 StartChannelMeasurement(void (*messageHandler)(void *), s32 channel) {
 
 u16 func_0204ad28(void) {
     SetWirelessState(1);
-    data_0208b7a8 = func_0204ac4c(data_0208b79c);
-    return data_0208b7a8;
+    gPickedChannel = func_0204ac4c(gLowestMeasuredChannelMask);
+    return gPickedChannel;
 }
 
 s16 func_0204ac4c(u16 a) {
@@ -1026,8 +1026,8 @@ s16 func_0204ac4c(u16 a) {
     if (n <= 1) {
         return r;
     }
-    s = data_0208b810 * 0x10dcd + 0x3039;
-    data_0208b810 = s;
+    s = gChannelPickSeed * 0x10dcd + 0x3039;
+    gChannelPickSeed = s;
     k = n * (s & 0xff) >> 8;
     for (i = 0; i < 16; i++) {
         if (a & 1) {
@@ -1044,15 +1044,15 @@ s16 func_0204ac4c(u16 a) {
 
 
 BOOL func_0204abc0(void) {
-    data_0208b828 = 0;
-    data_0208b7bc = 0;
-    data_0208b814 = 0;
-    data_0208b788 = 0;
-    data_0208b7ac = 1;
+    gReceiveBufferSize = 0;
+    gSendBufferSize = 0;
+    gUnreadClearedWithSendBufferSize = 0;
+    gConnectMessageValue = 0;
+    gIndexBitMask = 1;
     gWirelessResult = 0;
-    data_0208b8e0.mUserGameInfo = 0;
-    data_0208b8e0.mUserGameInfoLength = 0;
-    data_0208b7e0 = 0;
+    gParentParameter.mUserGameInfo = 0;
+    gParentParameter.mUserGameInfoLength = 0;
+    gConnectMessageCallback = 0;
     if (TryInitializeWireless() != 0) {
         return 1;
     }
@@ -1071,7 +1071,7 @@ BOOL TryInitializeWireless(void) {
     s32 r;
 
     SetWirelessState(3);
-    r = WM_Initialize(data_0208d8e0, ProcessInitializeMessage, 1);
+    r = WM_Initialize(gWirelessInitWork, ProcessInitializeMessage, 1);
     if (r == 2) {
         return 1;
     }
@@ -1098,20 +1098,20 @@ void ProcessInitializeMessage(WirelessMessage *a) {
 }
 
 BOOL TrySetupParentParameter(s32 kind, u16 groupId, u16 channel) {
-    data_0208b828 = 0x200;
-    data_0208b7bc = 0x100;
-    data_0208b7cc = kind;
+    gReceiveBufferSize = 0x200;
+    gSendBufferSize = 0x100;
+    gConnectionKind = kind;
     SetWirelessState(3);
-    data_0208b8e0.mTgid = groupId;
-    data_0208b8e0.mChannel = channel;
-    data_0208b8e0.mBeaconPeriod = WM_GetDispersionBeaconPeriod();
-    data_0208b8e0.mEntryFlag = 1;
-    data_0208b8e0.mParentMaxSize = 0xfc;
-    data_0208b8e0.mChildMaxSize = 0x3e;
-    data_0208b8e0.mMaxEntry = data_020851f4;
-    data_0208b8e0.mCsFlag = 0;
-    data_0208b8e0.mMultiBootFlag = 0;
-    data_0208b8e0.mKsFlag = (kind == 2);
+    gParentParameter.mTgid = groupId;
+    gParentParameter.mChannel = channel;
+    gParentParameter.mBeaconPeriod = WM_GetDispersionBeaconPeriod();
+    gParentParameter.mEntryFlag = 1;
+    gParentParameter.mParentMaxSize = 0xfc;
+    gParentParameter.mChildMaxSize = 0x3e;
+    gParentParameter.mMaxEntry = gParentMaxEntry;
+    gParentParameter.mCsFlag = 0;
+    gParentParameter.mMultiBootFlag = 0;
+    gParentParameter.mKsFlag = (kind == 2);
     if (kind == 0 || kind == 2 || kind == 4) {
         return TrySetParentParameter();
     }
@@ -1119,15 +1119,15 @@ BOOL TrySetupParentParameter(s32 kind, u16 groupId, u16 channel) {
 }
 
 BOOL TryConnectToParent(s32 kind, void *parentDescription) {
-    data_0208b828 = 0x280;
-    data_0208b7bc = 0x40;
-    data_0208b7cc = kind;
+    gReceiveBufferSize = 0x280;
+    gSendBufferSize = 0x40;
+    gConnectionKind = kind;
     SetWirelessState(3);
     if (kind == 1 || kind == 3 || kind == 5) {
-        MI_CpuCopy8(parentDescription, data_0208b980, 0xc0);
-        DC_FlushRange(data_0208b980, 0xc0);
+        MI_CpuCopy8(parentDescription, gParentDescriptionBuffer, 0xc0);
+        DC_FlushRange(gParentDescriptionBuffer, 0xc0);
         DC_WaitWriteBufferEmpty();
-        if (data_0208b7f0 != 0) {
+        if (gChildWepKeyCallback != 0) {
             return TrySetChildWepKey();
         }
         return TryStartConnect();
@@ -1136,15 +1136,15 @@ BOOL TryConnectToParent(s32 kind, void *parentDescription) {
 }
 
 void func_0204a960(s32 a) {
-    data_0208b7e0 = (s32 (*)(Unk0204baf0 *)) a;
+    gConnectMessageCallback = (s32 (*)(Unk0204baf0 *)) a;
 }
 
 s32 GetSharedDataAddress(s32 a) {
-    return (s32)WM_GetSharedDataAddress(&data_0208c8a0, (WMDataSet *)data_0208bc40, a);
+    return (s32)WM_GetSharedDataAddress(&gDataSharingInfo, (WMDataSet *)gDataSharingDataSet, a);
 }
 
 BOOL TryStepDataSharing(u8 *a) {
-    s32 r = WM_StepDataSharing(&data_0208c8a0, a, data_0208bc40);
+    s32 r = WM_StepDataSharing(&gDataSharingInfo, a, gDataSharingDataSet);
 
     if (r == 7) {
         return 1;
@@ -1179,7 +1179,7 @@ void func_0204a7bc(void) {
         return;
     }
     SetWirelessState(3);
-    switch (data_0208b7cc) {
+    switch (gConnectionKind) {
     case 3:
         if (TryEndChildKeySharingAndMp() != 0) {
             return;
@@ -1219,7 +1219,7 @@ BOOL TryEndWireless(void) {
 }
 
 u16 func_0204a76c(void) {
-    return data_0208b788;
+    return gConnectMessageValue;
 }
 
 void SetupMultiBootParent(s32 a, s32 b) {
@@ -1246,8 +1246,8 @@ void SetupMultiBootParent(s32 a, s32 b) {
     gMultiBootParentState.mUnk_08 = x.mUnk_16[4];
     gMultiBootParentState.mUnk_0a = x.mUnk_16[5];
     gMultiBootParentState.mUnk_0c = x.mUnk_16[6];
-    data_0208b7b0 = AllocFromHeapEx(data_0208b7fc, 0xc000, 32);
-    if (MB_Init((u32) data_0208b7b0, (MBUserInfo *) &x, a, b, 1) != 0) {
+    gMultiBootInitBuffer = AllocFromHeapEx(gSavedCurrentHeap, 0xc000, 32);
+    if (MB_Init((u32) gMultiBootInitBuffer, (MBUserInfo *) &x, a, b, 1) != 0) {
         HaltWithRegisters();
     }
     MB_SetParentCommParam(0x100, 3);
@@ -1286,15 +1286,15 @@ BOOL TryRegisterMultiBootFile(const u8 **a) {
     }
     n = MB_GetSegmentLength(h);
     if (n != 0) {
-        data_0208b82c = AllocFromHeapEx(data_0208b7fc, n, 32);
-        if (data_0208b82c != 0) {
-            if (MB_ReadSegment(h, (Unk02076170B *) data_0208b82c, n) != 0) {
-                if (MB_RegisterFile((u8 *) a, (Unk02076170B *) data_0208b82c) != 0) {
+        gMultiBootSegmentBuffer = AllocFromHeapEx(gSavedCurrentHeap, n, 32);
+        if (gMultiBootSegmentBuffer != 0) {
+            if (MB_ReadSegment(h, (Unk02076170B *) gMultiBootSegmentBuffer, n) != 0) {
+                if (MB_RegisterFile((u8 *) a, (Unk02076170B *) gMultiBootSegmentBuffer) != 0) {
                     r = 1;
                 }
             }
             if (r == 0) {
-                FreeToHeap(data_0208b7fc, data_0208b82c);
+                FreeToHeap(gSavedCurrentHeap, gMultiBootSegmentBuffer);
             }
         }
     }
@@ -1468,13 +1468,13 @@ void ProcessMultiBootParentState(u32 a, u32 b, Unk02049db4 *c) {
         intr = OS_DisableInterrupts();
         gMultiBootParentState.mUnk_02 |= 1 << a;
         OS_RestoreInterrupts(intr);
-        data_0208b920[a - 1].mUnk_16[0] = c->mUnk_0a[0];
-        data_0208b920[a - 1].mUnk_16[1] = c->mUnk_0a[1];
-        data_0208b920[a - 1].mUnk_16[2] = c->mUnk_0a[2];
-        data_0208b920[a - 1].mUnk_16[3] = c->mUnk_0a[3];
-        data_0208b920[a - 1].mUnk_16[4] = c->mUnk_0a[4];
-        data_0208b920[a - 1].mUnk_16[5] = c->mUnk_0a[5];
-        data_0208b920[a - 1].mUnk_1c = a;
+        gChildRecords[a - 1].mUnk_16[0] = c->mUnk_0a[0];
+        gChildRecords[a - 1].mUnk_16[1] = c->mUnk_0a[1];
+        gChildRecords[a - 1].mUnk_16[2] = c->mUnk_0a[2];
+        gChildRecords[a - 1].mUnk_16[3] = c->mUnk_0a[3];
+        gChildRecords[a - 1].mUnk_16[4] = c->mUnk_0a[4];
+        gChildRecords[a - 1].mUnk_16[5] = c->mUnk_0a[5];
+        gChildRecords[a - 1].mUnk_1c = a;
         break;
     case 3:
         if (GetChildStage(a) == 6) {
@@ -1500,7 +1500,7 @@ void ProcessMultiBootParentState(u32 a, u32 b, Unk02049db4 *c) {
         func_0204a46c(a);
         p = MB_CommGetChildUser(a);
         if (p != 0) {
-            MI_CpuCopy8(p, &data_0208b920[a - 1], 22);
+            MI_CpuCopy8(p, &gChildRecords[a - 1], 22);
         }
         break;
     case 14:
@@ -1523,7 +1523,7 @@ void ProcessMultiBootParentState(u32 a, u32 b, Unk02049db4 *c) {
         } else {
             SetMultiBootParentState(0);
         }
-        data_0208b824 = 1;
+        gFreeMultiBootBuffersFlag = 1;
         break;
     case 13:
         switch (c->mUnk_00) {
@@ -1558,7 +1558,7 @@ u16 GetMultiBootParentState(void) {
 }
 
 u16 func_02049d80(u32 a) {
-    return *data_02085208[a];
+    return *gParentStateFieldPtrTable[a];
 }
 
 s32 GetChildStage(u32 childIndex) {
@@ -1594,7 +1594,7 @@ s32 GetChildStage(u32 childIndex) {
 
 u8 *FindChildRecord(u32 childIndex) {
     if (gMultiBootParentState.mUnk_02 & (1 << childIndex)) {
-        return (u8 *) &data_0208b920[childIndex - 1];
+        return (u8 *) &gChildRecords[childIndex - 1];
     }
     return 0;
 }
@@ -1614,33 +1614,33 @@ u16 func_02049b5c(u8 *a) {
             sameFirstFour = 0;
             sameFirstThree = 0;
             sameFirstTwo = 0;
-            if (a[0] == data_0208b920[i - 1].mUnk_16[0]) {
-                if (a[1] == data_0208b920[i - 1].mUnk_16[1]) {
+            if (a[0] == gChildRecords[i - 1].mUnk_16[0]) {
+                if (a[1] == gChildRecords[i - 1].mUnk_16[1]) {
                     sameFirstTwo = 1;
                 }
             }
             if (sameFirstTwo) {
-                if (a[2] == data_0208b920[i - 1].mUnk_16[2]) {
+                if (a[2] == gChildRecords[i - 1].mUnk_16[2]) {
                     sameFirstThree = 1;
                 }
             }
             if (sameFirstThree) {
-                if (a[3] == data_0208b920[i - 1].mUnk_16[3]) {
+                if (a[3] == gChildRecords[i - 1].mUnk_16[3]) {
                     sameFirstFour = 1;
                 }
             }
             if (sameFirstFour) {
-                if (a[4] == data_0208b920[i - 1].mUnk_16[4]) {
+                if (a[4] == gChildRecords[i - 1].mUnk_16[4]) {
                     sameFirstFive = 1;
                 }
             }
             if (sameFirstFive) {
-                if (a[5] == data_0208b920[i - 1].mUnk_16[5]) {
+                if (a[5] == gChildRecords[i - 1].mUnk_16[5]) {
                     sameAll = 1;
                 }
             }
             if (sameAll) {
-                return data_0208b920[i - 1].mUnk_1c;
+                return gChildRecords[i - 1].mUnk_1c;
             }
         }
     }
@@ -1652,7 +1652,7 @@ u8 *func_02049b20(u32 a) {
     if (!(gMultiBootParentState.mUnk_02 & 1 << a)) {
         return 0;
     }
-    return data_0208b920[a - 1].mUnk_16;
+    return gChildRecords[a - 1].mUnk_16;
 }
 
 s32 FSi_ReadMemoryCore(FSArchive *archive, void *dst, u32 pos, u32 size) {
@@ -1971,7 +1971,7 @@ void RegisterBlockForNode(BlockRequestState *h, Unk02048890N *n, u32 k) {
                 buf = n->mUnk_c0[0];
             }
             a = c;
-            WBT_RegisterBlock((WBTBlockInfoList *) &n->mUnk_04, a, (void *) data_0208025c, buf, len, 0);
+            WBT_RegisterBlock((WBTBlockInfoList *) &n->mUnk_04, a, (void *) gBlockRegisterZeroBytes, buf, len, 0);
             func_02048fbc(h, n);
         }
         p = &n->mUnk_84;
@@ -2472,7 +2472,7 @@ void InitBlockSession(u32 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), 
     e->mUnk_20 = 0;
     e->mUnk_28 = 0;
     e->mUnk_2c = 14;
-    data_0208b80c = 0;
+    gUnreadClearedByBlockSessionInit = 0;
     if (WM_SetPortCallback(f, (void (*)(void *)) ProcessPortMessage, NULL) != 0) {
         HaltWithRegisters();
     }
@@ -2487,8 +2487,8 @@ void StartParentBlockSession(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, vo
     Unk020487c0 *m;
 
     h = OS_DisableInterrupts();
-    if (data_0208b7ec == 0) {
-        data_0208b7ec = 1;
+    if (gBlockSessionActive == 0) {
+        gBlockSessionActive = 1;
         InitBlockSession(a, b, c, d);
         OS_RestoreInterrupts(h);
         i = *(Unk0208b7c4 *volatile *) &gBlockSession;
@@ -2534,7 +2534,7 @@ void StartParentBlockSession(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, vo
         j->mUnk_3544 = l;
         l->mUnk_084 = 1;
         MI_CpuFill8(l, 0, sizeof(*l));
-        WBT_RegisterBlock((WBTBlockInfoList *) l->mUnk_004, 0x20000, (void *) data_0208025c, i->mUnk_20,
+        WBT_RegisterBlock((WBTBlockInfoList *) l->mUnk_004, 0x20000, (void *) gBlockRegisterZeroBytes, i->mUnk_20,
                           gBlockSession->mUnk_24, 0);
         i->mUnk_0c = 1;
         func_02047cf0();
@@ -2552,8 +2552,8 @@ void func_02048120(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
     Unk02048404 *j;
 
     e = OS_DisableInterrupts();
-    if (data_0208b7ec == 0) {
-        data_0208b7ec = 1;
+    if (gBlockSessionActive == 0) {
+        gBlockSessionActive = 1;
         InitBlockSession(a, b, c, d);
         OS_RestoreInterrupts(e);
         f = gBlockSession;
@@ -2613,7 +2613,7 @@ void StopBlockSession(void) {
 
     a = gBlockSession;
     b = OS_DisableInterrupts();
-    if (data_0208b7ec != 0) {
+    if (gBlockSessionActive != 0) {
         c = a->mUnk_20;
         if (c != 0) {
             func_02047f30_inline(c);
@@ -2638,7 +2638,7 @@ void StopBlockSession(void) {
         d = gBlockSession;
         func_02047f30_inline(d);
         gBlockSession = 0;
-        data_0208b7ec = 0;
+        gBlockSessionActive = 0;
     }
     OS_RestoreInterrupts(b);
 }
@@ -2651,7 +2651,7 @@ u32 func_02047f14(void) {
 }
 
 u32 func_02047ed4(void) {
-    if (data_0208b7ec == 0 || gBlockSession->mUnk_00 == 0) {
+    if (gBlockSessionActive == 0 || gBlockSession->mUnk_00 == 0) {
         return 0;
     }
     return gBlockSession->mUnk_440.mUnk_3558;
@@ -2665,7 +2665,7 @@ void func_02047ea8(u32 a) {
 }
 
 void func_02047e94(void) {
-    OS_WakeupThreadDirect(&data_0208c3c0.mUnk_400);
+    OS_WakeupThreadDirect(&gBlockReadThreadWork.mUnk_400);
 }
 
 void WorkerBlockReadLoop(void *a) {
@@ -2708,7 +2708,7 @@ void WorkerBlockReadLoop(void *a) {
 }
 
 void func_02047cf0(void) {
-    Unk0208c3c0 *const p = &data_0208c3c0;
+    Unk0208c3c0 *const p = &gBlockReadThreadWork;
     p->mUnk_4c4 = 0;
     p->mUnk_4c0 = p->mUnk_4c4;
     OS_CreateThread(&p->mUnk_400, (void (*)(u32)) WorkerBlockReadLoop, (u32) p, p->mUnk_000 + sizeof(p->mUnk_000),
@@ -2717,7 +2717,7 @@ void func_02047cf0(void) {
 }
 
 void func_02047cac(void) {
-    u8 *p = (u8 *)&data_0208c3c0;
+    u8 *p = (u8 *)&gBlockReadThreadWork;
 
     if (OS_IsThreadTerminated((OSThread *) (p + 0x400)) == 0) {
         p += 0x400;
@@ -2730,22 +2730,22 @@ void func_02047cac(void) {
 
 void ProcessIndicationMessage(u16 *a) {
     if (a[2] == 0x10) {
-        data_0208b7e8 = 2;
+        gUnreadSetByIndicationMessage = 2;
     }
 }
 
 void *func_02047c0c(void *a, s32 b, void *c) {
     u32 s;
 
-    s = ExchangeHeapBits(data_0208b7fc, 0x8000);
-    ExchangeHeapBits(data_0208b7fc, s | HEAP_FLAG_LOCK_ANY_PROC_MODE);
+    s = ExchangeHeapBits(gSavedCurrentHeap, 0x8000);
+    ExchangeHeapBits(gSavedCurrentHeap, s | HEAP_FLAG_LOCK_ANY_PROC_MODE);
     if (c == 0) {
-        c = AllocFromHeapEx(data_0208b7fc, b, 0x20);
+        c = AllocFromHeapEx(gSavedCurrentHeap, b, 0x20);
     } else {
-        FreeToHeap(data_0208b7fc, c);
+        FreeToHeap(gSavedCurrentHeap, c);
         c = 0;
     }
-    ExchangeHeapBits(data_0208b7fc, s);
+    ExchangeHeapBits(gSavedCurrentHeap, s);
     return c;
 }
 
@@ -2759,15 +2759,15 @@ u32 func_02047bdc(u8 *a) {
 
 u32 TryInitWirelessWithTimeout(s32 a) {
     u64 t;
-    data_0208b7dc = 1;
+    gWirelessSessionActive = 1;
     MI_CpuFill8(gParticipantPresent, 0, 16);
-    MI_CpuFill8(data_0208c0c0, 0, sizeof(data_0208c0c0));
-    data_0208b7b8 = 0;
-    data_0208b798 = 0;
-    data_0208b7e8 = 0;
+    MI_CpuFill8(gScannedParentEntries, 0, sizeof(gScannedParentEntries));
+    gUnreadSetByScanGameInfoMatch = 0;
+    gScannedParentCount = 0;
+    gUnreadSetByIndicationMessage = 0;
     gParticipantCount = 1;
-    data_0208b7e4 = 0;
-    data_0208b7a0 = 0;
+    gUnreadClearedByWirelessInit = 0;
+    gUnreadStoredMessageField = 0;
     if (func_0204abc0() == 0) {
         return 0;
     }
@@ -2809,7 +2809,7 @@ u32 TryMeasureChannelAndShutDown(void) {
             goto L_done;
         }
     }
-    data_020851f8 = func_0204ad28();
+    gParentChannelValue = func_0204ad28();
     r = 1;
 L_done:
     func_0204a7bc();
@@ -2844,33 +2844,33 @@ L_done:
 void InitParentSessionState(u64 a) {
     Heap *p = gCurrentHeap;
 
-    data_0208b7fc = p;
-    data_0208b820 = 0;
-    data_0208b794 = 0;
-    data_020851f8 = 0xffff;
+    gSavedCurrentHeap = p;
+    gLinkLevelAvailable = 0;
+    gTickSeededValue = 0;
+    gParentChannelValue = 0xffff;
     gMultiBootParentActive = 0;
     gFakeScanActive = 0;
-    data_0208b7f4 = 0;
-    data_0208b81c = 0;
+    gMpParameterFlag = 0;
+    gMultiBootFileArgument = 0;
     if (ConnectionMB_IsMultiBootChild() != 0) {
-        data_0208b800 = 1;
+        gUsesBlockSession = 1;
     } else {
-        data_0208b800 = 0;
+        gUsesBlockSession = 0;
     }
-    data_0208b830 = a;
-    data_020851f4 = 3;
-    data_0208b7dc = 0;
-    data_0208b7c8 = 0;
+    gWirelessTimeoutTicks = a;
+    gParentMaxEntry = 3;
+    gWirelessSessionActive = 0;
+    gWirelessEnabledFlag = 0;
 }
 
 void func_02047750(u16 *a) {
     if (a[1] == 0) {
-        data_0208b7f4 = 0;
+        gMpParameterFlag = 0;
     }
 }
 
 u32 TrySetMpParameterClearingFlag(void) {
-    if (data_0208b800 != 0) {
+    if (gUsesBlockSession != 0) {
         func_02047ea8(0);
     }
     if (SetMpParameterWithFrequency((void (*)(void *)) func_02047750, 1) != 2) {
@@ -2882,12 +2882,12 @@ u32 TrySetMpParameterClearingFlag(void) {
 
 void func_020476ec(u16 *a) {
     if (a[1] == 0) {
-        data_0208b7f4 = 1;
+        gMpParameterFlag = 1;
     }
 }
 
 u32 TrySetMpParameterRaisingFlag(void) {
-    if (data_0208b800 != 0) {
+    if (gUsesBlockSession != 0) {
         func_02047ea8(func_02047ed4());
     }
     if (SetMpParameterWithFrequency((void (*)(void *)) func_020476ec, 0) != 2) {
@@ -2898,38 +2898,38 @@ u32 TrySetMpParameterRaisingFlag(void) {
 }
 
 u32 GetMpParameterFlag(void) {
-    return data_0208b7f4;
+    return gMpParameterFlag;
 }
 
 u32 TryStartParentWithUserGameInfo(u32 a, u8 b, u32 c, u16 d) {
     u64 t;
 
-    if (data_0208b7dc != 0) {
+    if (gWirelessSessionActive != 0) {
         return 0;
     }
     gMultiBootParentActive = 1;
     gFakeScanActive = 0;
-    data_0208b7d4 = a;
-    data_020851f4 = b;
+    gStartFirstArgument = a;
+    gParentMaxEntry = b;
     SetParentGgid(a);
-    if (data_0208b800 == 0) {
+    if (gUsesBlockSession == 0) {
         if (TryMeasureChannelAndShutDown() == 0) {
             return 0;
         }
     }
-    if (TryInitWirelessWithTimeout(data_0208b800) == 0) {
+    if (TryInitWirelessWithTimeout(gUsesBlockSession) == 0) {
         return 0;
     }
-    if (data_0208b800 == 0) {
-        data_0208b794 = OS_GetTickLo();
+    if (gUsesBlockSession == 0) {
+        gTickSeededValue = OS_GetTickLo();
     }
     SetParentUserGameInfo(c, d);
-    data_0208b794++;
-    if (TrySetupParentParameter(4, data_0208b794, data_020851f8) == 0) {
+    gTickSeededValue++;
+    if (TrySetupParentParameter(4, gTickSeededValue, gParentChannelValue) == 0) {
         TryShutDownWireless();
         return 0;
     }
-    if (data_0208b800 != 0) {
+    if (gUsesBlockSession != 0) {
         t = OS_GetTick();
         while (SetMpParameterWithFrequency((void (*)(void *)) func_020476ec, 0) != 2) {
             if (func_020473bc_inline(t)) {
@@ -2955,7 +2955,7 @@ u32 TryStartParentWithUserGameInfo(u32 a, u8 b, u32 c, u16 d) {
             }
         }
     }
-    data_0208b820 = 1;
+    gLinkLevelAvailable = 1;
     return 1;
 }
 
@@ -2963,29 +2963,29 @@ void AddScannedParentDescription(ParentEntry *a) {
     u32 i;
 
     if (IsScanGameInfoMatch((struct Unk0207ce20 *) a) != 0) {
-        data_0208b7b8 = 1;
+        gUnreadSetByScanGameInfoMatch = 1;
         return;
     }
-    for (i = 0; i < data_0208b798; i++) {
-        if (func_020472a8_inline(&data_0208c0c0[i], a)) {
-            MI_CpuCopy8(a, &data_0208c0c0[i], sizeof(ParentEntry));
+    for (i = 0; i < gScannedParentCount; i++) {
+        if (func_020472a8_inline(&gScannedParentEntries[i], a)) {
+            MI_CpuCopy8(a, &gScannedParentEntries[i], sizeof(ParentEntry));
             return;
         }
     }
-    if (data_0208b798 < 4) {
-        MI_CpuCopy8(a, &data_0208c0c0[data_0208b798], sizeof(ParentEntry));
-        data_0208b798++;
+    if (gScannedParentCount < 4) {
+        MI_CpuCopy8(a, &gScannedParentEntries[gScannedParentCount], sizeof(ParentEntry));
+        gScannedParentCount++;
     }
 }
 
 u32 TryStartParentScan(u32 a, u8 *b) {
     u64 t;
 
-    if (data_0208b7dc != 0) {
+    if (gWirelessSessionActive != 0) {
         return 0;
     }
     gMultiBootParentActive = 0;
-    data_0208b7d4 = a;
+    gStartFirstArgument = a;
     SetParentGgid(a);
     if (TryInitWirelessWithTimeout(0) == 0) {
         return 0;
@@ -3008,7 +3008,7 @@ u32 TryStartParentScan(u32 a, u8 *b) {
 }
 
 ParentEntry *GetParentEntries(void) {
-    return data_0208c0c0;
+    return gScannedParentEntries;
 }
 
 u32 TryConnectToParentEntryOrShutDown(u32 a) {
@@ -3034,8 +3034,8 @@ u32 TryConnectToParentEntryOrShutDown(u32 a) {
             return 0;
         }
     }
-    if (a < data_0208b798) {
-        if (TryConnectToParent(5, &data_0208c0c0[a]) != 0) {
+    if (a < gScannedParentCount) {
+        if (TryConnectToParent(5, &gScannedParentEntries[a]) != 0) {
             t = OS_GetTick();
             if (GetWirelessState() != 5) {
                 do {
@@ -3045,8 +3045,8 @@ u32 TryConnectToParentEntryOrShutDown(u32 a) {
                     }
                 } while (GetWirelessState() != 5);
             }
-            data_0208b820 = 1;
-            if (data_0208b800 != 0) {
+            gLinkLevelAvailable = 1;
+            if (gUsesBlockSession != 0) {
                 func_02048120(1, (void (*)(s32 a))func_02047c00, (void * (*)(void *, s32, void *))func_02047c0c, NULL);
                 func_020480a4();
             }
@@ -3060,7 +3060,7 @@ u32 TryConnectToParentEntryOrShutDown(u32 a) {
 }
 
 u32 func_02046f9c(void) {
-    if (data_0208b800 == 0 || func_02047f14() == 2) {
+    if (gUsesBlockSession == 0 || func_02047f14() == 2) {
         return 1;
     }
     return 0;
@@ -3070,9 +3070,9 @@ u32 TryShareParticipantRecords(void *a) {
     u16 i;
     void *r;
 
-    MI_CpuCopy8(a, data_0208b8a0, sizeof(data_0208b8a0));
+    MI_CpuCopy8(a, gDataSharingSendBuffer, sizeof(gDataSharingSendBuffer));
     MI_CpuFill8(gParticipantPresent, 0, 16);
-    if (GetWirelessState() == 5 && TryStepDataSharing(data_0208b8a0) != 0) {
+    if (GetWirelessState() == 5 && TryStepDataSharing(gDataSharingSendBuffer) != 0) {
         gParticipantCount = 0;
         for (i = 0; i < 4; i++) {
             r = (void *) GetSharedDataAddress(i);
@@ -3099,7 +3099,7 @@ u32 TryShutDownWireless(void) {
     u64 t;
     u32 n;
 
-    if (data_0208b7dc != 0) {
+    if (gWirelessSessionActive != 0) {
         func_0204a7bc();
         n = 1;
         t = OS_GetTick();
@@ -3116,7 +3116,7 @@ u32 TryShutDownWireless(void) {
                 }
             } while (GetWirelessState() != 1);
         }
-        if (data_0208b800 != 0) {
+        if (gUsesBlockSession != 0) {
             StopBlockSession();
         }
         t = OS_GetTick();
@@ -3136,13 +3136,13 @@ u32 TryShutDownWireless(void) {
             } while (GetWirelessState() != 0);
         }
     }
-    data_0208b820 = 0;
+    gLinkLevelAvailable = 0;
     MI_CpuFill8(gParticipantPresent, 0, 16);
-    data_0208b800 = 0;
+    gUsesBlockSession = 0;
     gFakeScanActive = 0;
-    data_0208b7f4 = 0;
-    data_0208b7b8 = 0;
-    data_0208b7dc = 0;
+    gMpParameterFlag = 0;
+    gUnreadSetByScanGameInfoMatch = 0;
+    gWirelessSessionActive = 0;
     return 1;
 }
 
@@ -3175,7 +3175,7 @@ u16 GetOwnParticipantIndex(void) {
 }
 
 u32 GetLinkLevel(void) {
-    if (data_0208b820 == 0) {
+    if (gLinkLevelAvailable == 0) {
         return 0;
     }
     return WM_GetLinkLevel();
@@ -3199,31 +3199,31 @@ u32 TryClearEntryFlag(void) {
 u32 TryStartMultiBootParentSession(u32 a, u32 b) {
     gMultiBootParentActive = 1;
     gFakeScanActive = 0;
-    data_0208b824 = 0;
-    data_0208b7d4 = a;
+    gFreeMultiBootBuffersFlag = 0;
+    gStartFirstArgument = a;
     SetParentGgid(a);
     if (TryMeasureChannelAndShutDown() == 0) {
         return 0;
     }
-    data_0208b800 = 1;
-    data_0208b81c = b;
-    data_0208b794 = OS_GetTickLo();
-    data_0208b794 = data_0208b794 + 1;
-    SetupMultiBootParent(data_0208b7d4, data_0208b794);
+    gUsesBlockSession = 1;
+    gMultiBootFileArgument = b;
+    gTickSeededValue = OS_GetTickLo();
+    gTickSeededValue = gTickSeededValue + 1;
+    SetupMultiBootParent(gStartFirstArgument, gTickSeededValue);
     return 1;
 }
 
 u32 AdvanceMultiBootParentSession(u32 a) {
-    data_0208b820 = 0;
+    gLinkLevelAvailable = 0;
     switch (GetMultiBootParentState()) {
         case 1:
-            StartMultiBootParentAndRegisterFile((const u8 **) data_0208b81c, data_020851f8);
+            StartMultiBootParentAndRegisterFile((const u8 **) gMultiBootFileArgument, gParentChannelValue);
             break;
         case 2:
-            data_0208b820 = 1;
+            gLinkLevelAvailable = 1;
             if (a == 6) {
                 EndMultiBootToIdle();
-                data_0208b800 = 0;
+                gUsesBlockSession = 0;
             }
             if (func_02049d80(2) != 0 || func_02049d80(3) != 0 || func_02049d80(4) != 0) {
                 if (a == 3) {
@@ -3232,39 +3232,39 @@ u32 AdvanceMultiBootParentSession(u32 a) {
             }
             break;
         case 3:
-            data_0208b820 = 1;
+            gLinkLevelAvailable = 1;
             if (AreMultiBootChildrenBootable() != 0) {
                 func_0204a0ec();
             } else if (func_02049d80(2) == 0 && func_02049d80(3) == 0 && func_02049d80(4) == 0) {
                 EndMultiBootToIdle();
-                data_0208b800 = 0;
+                gUsesBlockSession = 0;
             }
             break;
         case 4:
-            data_0208b820 = 1;
+            gLinkLevelAvailable = 1;
             if (func_02049d80(5) == 0 && func_02049d80(4) == 0) {
                 EndMultiBootToIdle();
-                data_0208b800 = 0;
+                gUsesBlockSession = 0;
             }
             break;
         case 5:
-            data_0208b820 = 1;
+            gLinkLevelAvailable = 1;
             break;
         case 7:
             EndMultiBootToIdle();
-            data_0208b800 = 0;
+            gUsesBlockSession = 0;
             break;
     }
-    if (data_0208b824 != 0) {
-        if (data_0208b82c != 0) {
-            FreeToHeap(data_0208b7fc, data_0208b82c);
-            data_0208b82c = 0;
+    if (gFreeMultiBootBuffersFlag != 0) {
+        if (gMultiBootSegmentBuffer != 0) {
+            FreeToHeap(gSavedCurrentHeap, gMultiBootSegmentBuffer);
+            gMultiBootSegmentBuffer = 0;
         }
-        if (data_0208b7b0 != 0) {
-            FreeToHeap(data_0208b7fc, data_0208b7b0);
-            data_0208b7b0 = 0;
+        if (gMultiBootInitBuffer != 0) {
+            FreeToHeap(gSavedCurrentHeap, gMultiBootInitBuffer);
+            gMultiBootInitBuffer = 0;
         }
-        data_0208b824 = 0;
+        gFreeMultiBootBuffersFlag = 0;
     }
     return GetMultiBootParentState();
 }
@@ -3324,15 +3324,15 @@ u32 TryStartFakeScan(u32 a) {
     Unk02046644 b;
     u64 t;
 
-    if (data_0208b7dc != 0) {
+    if (gWirelessSessionActive != 0) {
         return 0;
     }
     gMultiBootParentActive = 0;
     gFakeScanActive = 1;
     gFakeScanState = 2;
     gFakeChildState = 20;
-    MI_CpuFill8(data_0208e7e0, 0, sizeof(data_0208e7e0));
-    data_0208b7d4 = a;
+    MI_CpuFill8(gFakeParentGameInfos, 0, sizeof(gFakeParentGameInfos));
+    gStartFirstArgument = a;
     SetParentGgid(a);
     if (TryInitWirelessWithTimeout(0) == 0) {
         return 0;
@@ -3342,10 +3342,10 @@ u32 TryStartFakeScan(u32 a) {
     b.mUnk_01 = b.mUnk_16.mNickNameLength;
     MI_CpuCopy8(b.mUnk_16.mNickName, b.mUnk_02, b.mUnk_01 * 2);
     b.mUnk_00 = (b.mUnk_00 & ~0xf0) | 0x70;
-    data_0208b7d8 = AllocFromCurrentHeapEx(MB_FakeGetWorkSize(), 32);
-    SetupFakeChild((Unk0207b6e4 *) data_0208b7d8, &b);
+    gFakeChildWorkBuffer = AllocFromCurrentHeapEx(MB_FakeGetWorkSize(), 32);
+    SetupFakeChild((Unk0207b6e4 *) gFakeChildWorkBuffer, &b);
     MB_FakeSetCStateCallback((void (*)(u32)) SetFakeChildState);
-    StartFakeScan((void (*)(u16)) SetFakeScanState, data_0208b7d4);
+    StartFakeScan((void (*)(u16)) SetFakeScanState, gStartFirstArgument);
     t = OS_GetTick();
     while (GetFakeScanState() != 2) {
         if (func_02046644_inline(t)) {

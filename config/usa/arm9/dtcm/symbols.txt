@@ -23,6 +23,6 @@ sIsThreadCreated kind:data(any) addr:0x027e038c
 data_027e0390 kind:data(any) addr:0x027e0390
 FifoRecvCallbackTable kind:data(any) addr:0x027e0394
 data_027e0414 kind:data(any) addr:0x027e0414
-data_027e0434 kind:data(any) addr:0x027e0434
+gCaptureThreadStack kind:data(any) addr:0x027e0434
 OSi_IrqThreadQueue kind:data(any) addr:0x027e0834
 data_027e083c kind:data(any) addr:0x027e083c

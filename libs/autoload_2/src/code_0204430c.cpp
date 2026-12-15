@@ -18,7 +18,7 @@ extern "C" {
 
 #include "main/halt_screen_and_irq_wait.h"
 
-extern const Unk02044444 data_02080224 = {0xff, 0xff, 0, 0};
+extern const Unk02044444 gTouchFoldDefaultSample = {0xff, 0xff, 0, 0};
 
 }
 
@@ -317,7 +317,7 @@ void ComputeTouch(Unk02044444 *a) {
     u32 g;
 
     if (((s32) (*HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK)) >> 15 != 0) {
-        *(Unk02044444A *) a = *(Unk02044444A *) &data_02080224;
+        *(Unk02044444A *) a = *(Unk02044444A *) &gTouchFoldDefaultSample;
         return;
     }
     g = TP_GetLatestIndexInAuto();
@@ -354,7 +354,7 @@ void ComputeTouch(Unk02044444 *a) {
 }
 
 ReferenceCountedFile *SetFileIdGlobal(ReferenceCountedFile *a) {
-    data_0208b694 = a->mId;
+    gUnreadLastFileId = a->mId;
     return a;
 }
 
@@ -366,7 +366,7 @@ void InitReferenceCountedFile(ReferenceCountedFile *a, u16 b) {
 }
 
 void *func_020443d4(ReferenceCountedFile *a) {
-    data_0208b694 = a->mId;
+    gUnreadLastFileId = a->mId;
     if (gFileLoadCallback == 0) {
         return 0;
     }
@@ -375,13 +375,13 @@ void *func_020443d4(ReferenceCountedFile *a) {
 }
 
 void func_020443a8(ReferenceCountedFile *a) {
-    data_0208b694 = a->mId;
+    gUnreadLastFileId = a->mId;
     FreeToCurrentHeap(a->mData);
     a->mData = 0;
 }
 
 void *AcquireFileReference(ReferenceCountedFile *a) {
-    data_0208b694 = a->mId;
+    gUnreadLastFileId = a->mId;
     if (a->mReferenceCount == 0) {
         if (func_020443d4(a) == 0) {
             return 0;
@@ -395,7 +395,7 @@ void *AcquireFileReference(ReferenceCountedFile *a) {
 }
 
 void ReleaseFileReference(ReferenceCountedFile *a) {
-    data_0208b694 = a->mId;
+    gUnreadLastFileId = a->mId;
     if (a->mReferenceCount == 0) {
         return;
     }
@@ -407,7 +407,7 @@ void ReleaseFileReference(ReferenceCountedFile *a) {
 }
 
 void *(*gFileLoadCallback)(u32);
-u32 data_0208b694;
+u32 gUnreadLastFileId;
 Unk02044444 gTouch;
 Unk02044444 gTouchHistory[9];
 extern const MtxFx43 gNoRotationMatrix = {{{{0x1000, 0, 0}, {0, 0x1000, 0}, {0, 0, 0x1000}, {0, 0, 0}}}};

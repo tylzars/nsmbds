@@ -15,7 +15,7 @@ extern Unk02078f50 *p_mbi_param;
 #include "main/halt_with_registers.h"
 
 u32 mbi_power_save_mode = 1;
-u16 data_0208576c[10] = {'m', 'u', 'l', 't', 'i', 'b', 'o', 'o', 't', 0};
+u16 gMultibootGameNameText[10] = {'m', 'u', 'l', 't', 'i', 'b', 'o', 'o', 't', 0};
 
 void MBi_ParentCallback(WirelessMessage *a) {
     u32 c;

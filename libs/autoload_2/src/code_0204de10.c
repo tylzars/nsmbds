@@ -3,10 +3,10 @@
 #include "autoload_2/value_helpers_player_volume_and_loop_names.h"
 #include "autoload_3/sound_player_state_and_kind_records.h"
 
-s32 data_0208530c = 0x100;
-s32 data_02085308 = 0x100;
-char *data_02085304 = data_02085310;
-char data_02085310[] = "/sound_data.sdat";
+s32 gCurrentSeqTempoRatio = 0x100;
+s32 gSecondSeqTempoRatio = 0x100;
+char *gSoundDataPathPtr = gSoundDataPath;
+char gSoundDataPath[] = "/sound_data.sdat";
 
 s32 ResumeCurrentSeqAndStopSecondSeq(s32 a, s32 b) {
     s32 i;
@@ -32,7 +32,7 @@ s32 StartSeqInPlayerSlot(s32 a) {
     if (gFileSoundInitDone == 0) {
         return 0;
     }
-    if (data_0208fba0 != 0) {
+    if (gSeqStartBlockFlag != 0) {
         return 1;
     }
     i = gCurrentSeqPlayerIndex;
@@ -84,7 +84,7 @@ s32 StartSeqInPlayerSlot(s32 a) {
 s32 SetSeqTempoRatio(s32 a) {
     Unk0208fc08 *p;
     if (data_0208fc18.mUnk_00.mPlayer != 0) {
-        data_02085308 = a;
+        gSecondSeqTempoRatio = a;
         p = &data_0208fc18;
     } else {
         if (!IsCurrentSeqHandleSet()) {
@@ -94,7 +94,7 @@ s32 SetSeqTempoRatio(s32 a) {
             return 0;
         }
         p = &gSeqPlayerSlots[gCurrentSeqPlayerIndex];
-        data_0208530c = a;
+        gCurrentSeqTempoRatio = a;
     }
     return func_0204e4d0(p, a);
 }
@@ -141,16 +141,16 @@ SeqArcSlot *func_0204e358(s32 a) {
     s32 i;
     s32 r;
 
-    data_0208fbfc = WrapValueOnceIntoRange(data_0208fbfc + 1, 0, 16);
+    gSeqArcSlotCursor = WrapValueOnceIntoRange(gSeqArcSlotCursor + 1, 0, 16);
     for (i = 0; i < 16; i++) {
-        r = WrapValueOnceIntoRange(data_0208fbfc + i, 0, 16);
+        r = WrapValueOnceIntoRange(gSeqArcSlotCursor + i, 0, 16);
         if (gSeqArcSlots[r].mUnk_00.mPlayer == 0) {
-            data_0208fbfc = r;
+            gSeqArcSlotCursor = r;
             return &gSeqArcSlots[r];
         }
     }
     if (a != 0) {
-        return &gSeqArcSlots[data_0208fbfc];
+        return &gSeqArcSlots[gSeqArcSlotCursor];
     }
     return 0;
 }
@@ -201,13 +201,13 @@ s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c) {
         if ((b == 8 && a == 1) || (b == 14 && a == 7) || (b == 15 && a == 10) || (b == 15 && a == 11)
             || (b == 23 && a == 15)) {
             g = ComputeAbsoluteValue(p[0] - 128);
-            h = ComputeAbsoluteValue(data_0208fbac);
+            h = ComputeAbsoluteValue(gPreviousPositionOffset);
             if (ComputeAbsoluteValue(g - h) <= 256) {
                 f = 1;
             } else {
                 e = func_0204e358(1);
             }
-            data_0208fbac = p[0] - 128;
+            gPreviousPositionOffset = p[0] - 128;
         } else {
             f = 1;
         }
@@ -261,7 +261,7 @@ s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c) {
         }
     }
     e->mUnk_10 = 1;
-    v = data_0208fbdc;
+    v = gSeqArcStartVolume;
     f = 64;
     if (p != 0) {
         if (IsValueInRange(p[0], 0, 256)) {

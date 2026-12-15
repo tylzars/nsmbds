@@ -84,7 +84,7 @@ s32 TwoPlayerCourseIntroScreen::TryInitOnCreate() {
     GXS_SetGraphicsMode(0);
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & 0xffcfffef;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1000;
-    data_02085a8c = 0x10;
+    gUnreadSetByTwoPlayerIntro = 0x10;
     gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
     mShownFrames = 0;
     gTransitionFrameCountOverride = 0x10;

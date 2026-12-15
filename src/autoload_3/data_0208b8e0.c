@@ -5,15 +5,15 @@
 #include "autoload_3/multiboot_wireless_work_buffers.h"
 #include "code_0204ae54.h"
 
-ParentParameter data_0208b8e0;
-ChildRecord data_0208b920[3] __attribute__((aligned(32)));
-u8 data_0208b980[0xc0] __attribute__((aligned(32)));
+ParentParameter gParentParameter;
+ChildRecord gChildRecords[3] __attribute__((aligned(32)));
+u8 gParentDescriptionBuffer[0xc0] __attribute__((aligned(32)));
 ParticipantRecord gParticipantRecords[4];
-u8 data_0208bb40[0x100] __attribute__((aligned(32)));
-u8 data_0208bc40[0x200];
-u8 data_0208be40[0x280];
-ParentEntry data_0208c0c0[4];
-Unk0208c3c0 data_0208c3c0;
-WMDataSharingInfo data_0208d0c0;
-WMDataSharingInfo data_0208c8a0 __attribute__((aligned(32)));
-u8 data_0208d8e0[0xf00];
+u8 gSendBuffer[0x100] __attribute__((aligned(32)));
+u8 gDataSharingDataSet[0x200];
+u8 gReceiveBuffer[0x280];
+ParentEntry gScannedParentEntries[4];
+Unk0208c3c0 gBlockReadThreadWork;
+WMDataSharingInfo gKeySharingInfo;
+WMDataSharingInfo gDataSharingInfo __attribute__((aligned(32)));
+u8 gWirelessInitWork[0xf00];

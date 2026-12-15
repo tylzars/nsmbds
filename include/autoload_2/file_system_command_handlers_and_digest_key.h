@@ -5,4 +5,4 @@
 typedef struct FSFile FSFile;
 
 extern s32 (*fsi_default_command[])(FSFile *a);
-extern u8 data_02084870[];
+extern u8 gDigestKeyBytes[];

@@ -34,7 +34,7 @@ s32 GetIrqStackErrorNumber(void) {
     if (*p != 0x7bf9dd5b) {
         return 1;
     }
-    if (data_02094294 != 0 && *(u32 *) (data_02094294 + (u32) p) != 0x597dfbd9) {
+    if (gIrqStackCheckOffset != 0 && *(u32 *) (gIrqStackCheckOffset + (u32) p) != 0x597dfbd9) {
         return 2;
     }
     if (*(u32 *) ((u32) gWordBase + 0x3000 + 0xf7c) != 0xfddb597d) {
