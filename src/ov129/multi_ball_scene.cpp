@@ -78,9 +78,12 @@
 #include "code_01ffc968.h"
 #include "fixed12.h"
 
-inline const MultiBallSceneFn &MultiBallScene::AdvanceFastPauseThenRandomStepFunc() {
-    return &MultiBallScene::AdvanceFastPauseThenRandomStep;
-}
+enum {
+    HANDLER_ADVANCE_FAST_PAUSE_THEN_RANDOM_STEP,
+    HANDLER_ADVANCE_FAST_RIGHT_THEN_BRAKE,
+};
+
+const s32 gMultiDrifterNextState[2] = {MULTI_DRIFTER_STATE_FAST_STEPS, MULTI_DRIFTER_STATE_SLOW_AND_VERTICAL_STEPS};
 s32 gMultiBallSceneArchiveSlots[3] = {0x1f, 0x29, 0x2f};
 u8 gIsSwitchSoundStarted;
 const u16 gMultiTileEntries[33][4] = {
@@ -99,11 +102,11 @@ MultiBallSceneFn gMultiDrifterStateAdvanceFuncs[3] = {&MultiBallScene::AdvanceTo
                                                       &MultiBallScene::AdvanceSlowAndVerticalSteps};
 const u8 gMultiDrifterSlowNextStep[4] = {1, 2, 0, 0};
 MultiBallSceneFn gMultiDrifterFastStepAdvanceFuncs[4] = {
-    MultiBallScene::AdvanceFastPauseThenRandomStepFunc(), MultiBallScene::AdvanceFastRightThenBrakeFunc(),
+    MultiBallScene::HandlerFor(HANDLER_ADVANCE_FAST_PAUSE_THEN_RANDOM_STEP), MultiBallScene::HandlerFor(HANDLER_ADVANCE_FAST_RIGHT_THEN_BRAKE),
     &MultiBallScene::AdvanceFastLeftThenBrake, &MultiBallScene::AdvanceFastBrake};
-const s32 gMultiDrifterNextState[2] = {MULTI_DRIFTER_STATE_FAST_STEPS, MULTI_DRIFTER_STATE_SLOW_AND_VERTICAL_STEPS};
-inline const MultiBallSceneFn &MultiBallScene::AdvanceFastRightThenBrakeFunc() {
-    return &MultiBallScene::AdvanceFastRightThenBrake;
+inline const MultiBallSceneFn & MultiBallScene::HandlerFor(s32 use) {
+    return use == HANDLER_ADVANCE_FAST_PAUSE_THEN_RANDOM_STEP ? &MultiBallScene::AdvanceFastPauseThenRandomStep
+           : &MultiBallScene::AdvanceFastRightThenBrake;
 }
 MultiBallSceneFn gMultiDrifterSlowStepAdvanceFuncs[4] = {
     &MultiBallScene::AdvanceSlowPauseThenRandomStep, &MultiBallScene::AdvanceSlowRightThenBrake,
@@ -113,7 +116,7 @@ MultiBallSceneFn gMultiDrifterVerticalAdvanceFuncs[3] = {&MultiBallScene::Advanc
                                                          &MultiBallScene::AdvanceVerticalToTarget,
                                                          &MultiBallScene::AdvanceVerticalRemainingThenLower};
 ModelFile gBallModelFile(FILE_SNOWBALL_SNOWMAN_HEAD_NSBMD);
-inline const MultiBallSceneFn &MultiBallScene::AdvanceSlowLeftThenBrakeFunc() {
+inline const MultiBallSceneFn & MultiBallScene::AdvanceSlowLeftThenBrakeFunc() {
     return &MultiBallScene::AdvanceSlowLeftThenBrake;
 }
 const u8 gMultiDrifterFastNextStep[4] = {1, 2, 0, 0};

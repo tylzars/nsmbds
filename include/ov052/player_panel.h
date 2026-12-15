@@ -115,13 +115,10 @@ class WinMarks {
 public:
     WinMarks();
     ~WinMarks();
-    static WinMarksVoidPlayerPanelArgFn AdvanceNewMarkHiddenFunc();
-    static WinMarksVoidPlayerPanelArgFn AdvanceShrinkNewMarkFunc();
+    static WinMarksVoidPlayerPanelArgFn HandlerForGroup1(s32 use);
+    static WinMarksBoolPlayerPanelArgFn HandlerForGroup2(s32 use);
     static WinMarksVoidPlayerPanelArgFn AdvanceNewMarkShownFunc();
-    static WinMarksBoolPlayerPanelArgFn HandlerForGroup6(s32 use);
-    static WinMarksVoidPlayerPanelArgFn AdvanceShowWinsFunc();
     static WinMarksBoolPlayerPanelArgFn EnterShrinkNewMarkStateFunc();
-    static WinMarksBoolPlayerPanelArgFn HandlerForGroup7(s32 use);
 
     void HideMarks(PlayerPanel *panel);
     void StartShowingWins(PlayerPanel *panel);
@@ -154,15 +151,11 @@ class LifeIcons {
 public:
     LifeIcons();
     ~LifeIcons();
-    static LifeIconsStateFn HandlerForGroup6(s32 use);
-    static LifeIconsEnterFn EnterBlinkShownStateFunc();
-    static LifeIconsStateFn AdvanceLastLifeHiddenFunc();
-    static LifeIconsEnterFn EnterLastLifeHiddenStateFunc();
-    static LifeIconsEnterFn EnterLastLifeShownStateFunc();
-    static LifeIconsStateFn AdvanceLastLifeShownFunc();
-    static LifeIconsEnterFn EnterBlinkHiddenStateFunc();
-    static LifeIconsStateFn HandlerForGroup7(s32 use);
-    static LifeIconsEnterFn EnterRemoveLifeStateFunc();
+    static LifeIconsEnterFn HandlerForGroup1(s32 use);
+    static LifeIconsStateFn HandlerForGroup3(s32 use);
+    static LifeIconsEnterFn HandlerForGroup2(s32 use);
+    static LifeIconsStateFn AdvanceWhilePlayerDyingFunc();
+    static LifeIconsStateFn AdvanceBlinkShownFunc();
 
     void DrawIcons(PlayerPanel *panel);
     void Update(PlayerPanel *panel);
@@ -209,16 +202,8 @@ class CoinIcons {
 public:
     CoinIcons();
     ~CoinIcons();
-    static CoinIconsBoolNoArgFn EnterBlinkHiddenStateFunc();
-    static CoinIconsVoidPlayerPanelS32ArgFn AdvanceBlinkHiddenFunc();
-    static CoinIconsBoolNoArgFn EnterBlinkShownStateFunc();
-    static CoinIconsVoidPlayerPanelS32ArgFn AdvanceBlinkShownFunc();
-    static CoinIconsBoolNoArgFn EnterSlideIconsTogetherStateFunc();
-    static CoinIconsVoidPlayerPanelS32ArgFn AdvanceSlideIconsTogetherFunc();
-    static CoinIconsBoolNoArgFn EnterSlideIconsApartStateFunc();
-    static CoinIconsVoidPlayerPanelS32ArgFn AdvanceSlideIconsApartFunc();
-    static CoinIconsBoolNoArgFn EnterFollowCoinCountStateFunc();
     static CoinIconsVoidPlayerPanelS32ArgFn AdvanceFollowCoinCountFunc();
+    static CoinIconsBoolNoArgFn EnterFollowCoinCountStateFunc();
 
     void DrawIcons(PlayerPanel *panel);
     void Update(PlayerPanel *panel, s32 winnerSlot);

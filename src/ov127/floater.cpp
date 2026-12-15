@@ -43,48 +43,15 @@
 #include "timing.h"
 
 enum {
-    HANDLER_NOP_HANDLER_FROM_START_PARKED_FLOATER_FROM_EARLY_RECORDS,
-    HANDLER_NOP_HANDLER_FROM_DRAW_MODEL_UNLESS_PARKED,
-};
-
-enum {
-    HANDLER_ADVANCE_WAVE_ACROSS,
-    HANDLER_ADVANCE_REFLECT_IN_FIXED_BOX,
-};
-
-enum {
     HANDLER_ADVANCE_APPROACH_DURING_PLAY,
-    HANDLER_ADVANCE_DODGE_FROM_START_DODGE,
-};
-
-enum {
-    HANDLER_NOP_HANDLER_FROM_IS_EVERY_FLOATER_PARKED,
-    HANDLER_ADVANCE_WAVE_IN_PLACE,
-};
-
-enum {
-    HANDLER_ADVANCE_REFLECT_IN_BOUNDS,
-    HANDLER_ADVANCE_APPROACH_AT_GAME_START,
-};
-
-enum {
-    HANDLER_ADVANCE_EDGES_COUNTERCLOCKWISE,
-    HANDLER_NOP_HANDLER_FROM_ENTER_PARKED_STATE,
-};
-
-enum {
-    HANDLER_ADVANCE_FLY_AWAY_THEN_PARK,
-    HANDLER_ADVANCE_SQUASH_FROM_START_FLY_AWAY,
-};
-
-enum {
-    HANDLER_ADVANCE_DIAGONAL_SHUTTLE_FALLING,
+    HANDLER_ADVANCE_DODGE,
+    HANDLER_ADVANCE_V_SHAPE_SHUTTLE,
     HANDLER_ADVANCE_DIAGONAL_SHUTTLE_RISING,
 };
 
 enum {
-    HANDLER_ADVANCE_SQUASH_FROM_START_SQUASH,
-    HANDLER_ADVANCE_DODGE_FROM_IS_BUMPABLE,
+    HANDLER_ADVANCE_FLY_AWAY_THEN_PARK,
+    HANDLER_ADVANCE_APPROACH_AT_GAME_START,
 };
 
 static inline BOOL IsKindNumberEqual(u16 kindNumber, s32 comparedKind) {
@@ -99,6 +66,27 @@ static inline void AddVec3ToVector(Vector *position, Vec3 *delta) {
     VEC_Add(position, delta, position);
 }
 
+const FloaterParams gEarlyAppearRecords[9][2] = {
+    {{0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, 0x78000, 0}, 1},
+     {0x1998, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {0x68000, 0x78000, 0}, 2}},
+    {{0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, 0x78000, 0}, 1},
+     {0x1998, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {-0x68000, 0x78000, 0}, 2}},
+    {{0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, 0x18000, 0}, 1},
+     {0x1998, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {0x68000, 0x18000, 0}, 2}},
+    {{0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, 0x18000, 0}, 1},
+     {0x1998, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {-0x68000, 0x18000, 0}, 2}},
+    {{0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, -0x18000, 0}, 1},
+     {0x1998, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {0x68000, -0x18000, 0}, 2}},
+    {{0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, -0x18000, 0}, 1},
+     {0x1998, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {-0x68000, -0x18000, 0}, 2}},
+    {{0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, -0xc0000, 0}, 1},
+     {0x1998, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x8000, 0x60000}, {0x68000, -0xc0000, 0}, 2}},
+    {{0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, -0xc0000, 0}, 1},
+     {0x1998, {0x1000, 0x1000, 0}, {-0xc0000, 0xc0000, -0x8000, 0x60000}, {-0x68000, -0xc0000, 0}, 2}},
+    {{0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0xc0000, 0}, 1},
+     {0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x90000, 0}, 1}}};
+ModelFile gFloaterModelFile(FILE_P_HEYHO_P_HEYHO_MINI_NSBMD);
+s32 gFloaterCount;
 void AdvanceCharactersAndFallMarkers() {
     s32 i;
     gIndicatorAngle = gIndicatorAngle + 0x800;
@@ -155,15 +143,6 @@ BOOL Floater::TryInitModelAndAnimation() {
     EnterParkedState();
     return TRUE;
 }
-inline const FloaterFn &Floater::GetAdvanceEdgesClockwiseFunc() {
-    return &Floater::AdvanceEdgesClockwise;
-}
-
-ModelFile gFloaterModelFile(FILE_P_HEYHO_P_HEYHO_MINI_NSBMD);
-inline const FloaterFn &Floater::GetNopHandlerFromStartFlyAway() {
-    return &Floater::NopHandler;
-}
-
 void Floater::StartFromSideAtGameStart(const FloaterParams *params) {
     static Vector leftOffset(-0x100000, 0, 0);
     static Vector rightOffset(0x100000, 0, 0);
@@ -186,9 +165,15 @@ void Floater::StartFromSideAtGameStart(const FloaterParams *params) {
     mRotation.mAngleY = 0;
     mTimer = 8;
     mIsBumped = 0;
-    mHandlerFunc = HandlerForGroup3(HANDLER_ADVANCE_APPROACH_AT_GAME_START);
+    mHandlerFunc = HandlerForGroup2(HANDLER_ADVANCE_APPROACH_AT_GAME_START);
 }
 
+inline const FloaterFn & Floater::HandlerForGroup1(s32 use) {
+    return use == HANDLER_ADVANCE_DIAGONAL_SHUTTLE_RISING ? &Floater::AdvanceDiagonalShuttleRising
+           : use == HANDLER_ADVANCE_V_SHAPE_SHUTTLE ? &Floater::AdvanceVShapeShuttle
+           : use == HANDLER_ADVANCE_APPROACH_DURING_PLAY ? &Floater::AdvanceApproachDuringPlay
+           : &Floater::AdvanceDodge;
+}
 void Floater::AdvanceApproachAtGameStart() {
     mSineAngle = mSineAngle + 0x200;
     mVelocity.x = MUL_FIXED12_ROUNDED(mHomePos.x - mPos.x, 0x100);
@@ -243,75 +228,6 @@ void Floater::AdvanceApproachAtGameStart() {
         StartSoundWithPanFromFixedX(NCS_SE_MGS_HEIHOFLY, mPos.x + 0x80000);
     }
 }
-inline const FloaterFn &Floater::HandlerForGroup1(s32 use) {
-    return use == HANDLER_ADVANCE_APPROACH_DURING_PLAY ? &Floater::AdvanceApproachDuringPlay
-           : &Floater::AdvanceDodge;
-}
-const FloaterParams gStartLayouts[15][3] = {
-    {{0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x40000, -0xcb000, 0}, 0},
-     {0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0xcb000, 0}, 0},
-     {0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x40000, -0xcb000, 0}, 0}},
-    {{0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x60000, -0xcb000, 0}, 0},
-     {0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x40000, -0xcb000, 0}, 0},
-     {0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x60000, -0xcb000, 0}, 0}},
-    {{0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x40000, -0xcb000, 0}, 0},
-     {0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x90000, 0}, 1},
-     {0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x40000, -0xcb000, 0}, 0}},
-    {{0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x40000, -0xcb000, 0}, 1},
-     {0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x20000, -0x9b000, 0}, 1},
-     {0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x6b000, 0}, 1}},
-    {{0x1998, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {-0x60000, -0x70000, 0}, 2},
-     {0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0xcb000, 0}, 1},
-     {0x1998, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {0x60000, -0x70000, 0}, 2}},
-    {{0x1000, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x40000, -0xcb000, 0}, 0},
-     {0x1000, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0xcb000, 0}, 0},
-     {0x1000, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x40000, -0xcb000, 0}, 0}},
-    {{0x1000, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x60000, -0xcb000, 0}, 0},
-     {0x1000, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x40000, -0xcb000, 0}, 0},
-     {0x1000, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x60000, -0xcb000, 0}, 0}},
-    {{0x1000, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x40000, -0xcb000, 0}, 0},
-     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x90000, 0}, 1},
-     {0x1000, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x40000, -0xcb000, 0}, 0}},
-    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x40000, -0xcb000, 0}, 1},
-     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x20000, -0x9b000, 0}, 1},
-     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x6b000, 0}, 1}},
-    {{0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {-0x60000, -0x70000, 0}, 2},
-     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0xcb000, 0}, 1},
-     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {0x60000, -0x70000, 0}, 2}},
-    {{0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x60000, 0x68000, 0}, 0},
-     {0x1000, {0x800, 0x400, 0}, {-0x20000, 0x20000, 0, 0x80000}, {0, -0xcb000, 0}, 5},
-     {0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x60000, 0x68000, 0}, 0}},
-    {{0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x60000, -0xd0000, 0}, 0},
-     {0x1000, {0x1000, 0x1000, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x20000, 0}, 3},
-     {0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x60000, -0xd0000, 0}, 0}},
-    {{0x1000, {0x1000, -0x1000, 0}, {-0x60000, 0x60000, -0xc0000, -0x18000}, {-0x60000, -0x18000, 0}, 6},
-     {0x1000, {0, 0x1000, 0}, {0xc0000, 0xc0000, -0x60000, 0x60000}, {0x60000, 0x68000, 0}, 2},
-     {0x1000, {-0x1000, -0x1000, 0}, {-0x60000, 0x60000, -0xc0000, -0x18000}, {0x60000, -0x18000, 0}, 7}},
-    {{0x1000, {0x1000, 0x800, 0}, {-0x20000, 0x20000, 0, 0x100000}, {-0x40000, -0xcb000, 0}, 5},
-     {0x1000, {0x1000, 0x800, 0}, {-0x20000, 0x20000, 0, 0x100000}, {0, -0xcb000, 0}, 5},
-     {0x1000, {0x1000, 0x800, 0}, {-0x20000, 0x20000, 0, 0x100000}, {0x40000, -0xcb000, 0}, 5}},
-    {{0x1000, {0, 0x1400, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, 0x78000, 0}, 8},
-     {0x1000, {0, -0x1400, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, -0x68000, 0}, 9},
-     {0x1000, {0, 0x1400, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, -0x68000, 0}, 9}}};
-const FloaterParams gEarlyAppearRecords[9][2] = {
-    {{0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, 0x78000, 0}, 1},
-     {0x1998, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {0x68000, 0x78000, 0}, 2}},
-    {{0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, 0x78000, 0}, 1},
-     {0x1998, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {-0x68000, 0x78000, 0}, 2}},
-    {{0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, 0x18000, 0}, 1},
-     {0x1998, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {0x68000, 0x18000, 0}, 2}},
-    {{0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, 0x18000, 0}, 1},
-     {0x1998, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {-0x68000, 0x18000, 0}, 2}},
-    {{0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, -0x18000, 0}, 1},
-     {0x1998, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {0x68000, -0x18000, 0}, 2}},
-    {{0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, -0x18000, 0}, 1},
-     {0x1998, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {-0x68000, -0x18000, 0}, 2}},
-    {{0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, -0xc0000, 0}, 1},
-     {0x1998, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x8000, 0x60000}, {0x68000, -0xc0000, 0}, 2}},
-    {{0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, -0xc0000, 0}, 1},
-     {0x1998, {0x1000, 0x1000, 0}, {-0xc0000, 0xc0000, -0x8000, 0x60000}, {-0x68000, -0xc0000, 0}, 2}},
-    {{0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0xc0000, 0}, 1},
-     {0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x90000, 0}, 1}}};
 
 void Floater::StartFromSideDuringPlay(const FloaterParams *params) {
     static Vector leftOffset(-0x100000, 0, 0);
@@ -400,10 +316,10 @@ void Floater::AdvanceApproachDuringPlay() {
 }
 
 void Floater::StartFlyAway() {
-    if (mHandlerFunc == GetNopHandlerFromStartFlyAway()) {
+    if (mHandlerFunc == NopHandler2Func()) {
         return;
     }
-    if (mHandlerFunc == HandlerForGroup5(HANDLER_ADVANCE_SQUASH_FROM_START_FLY_AWAY)) {
+    if (mHandlerFunc == AdvanceSquashFunc()) {
         return;
     }
     static Vector leftOffset(-0x100000, 0, 0);
@@ -423,9 +339,12 @@ void Floater::StartFlyAway() {
     mScaleFactors.x = 0x1400;
     mScaleFactors.y = 0x1400;
     mScaleFactors.z = 0x1400;
-    mHandlerFunc = HandlerForGroup5(HANDLER_ADVANCE_FLY_AWAY_THEN_PARK);
+    mHandlerFunc = HandlerForGroup2(HANDLER_ADVANCE_FLY_AWAY_THEN_PARK);
 }
 
+inline const FloaterFn & Floater::NopHandlerFunc() {
+    return &Floater::NopHandler;
+}
 void Floater::AdvanceFlyAwayThenPark() {
     mSineAngle = mSineAngle + 0x200;
     {
@@ -442,14 +361,9 @@ void Floater::AdvanceFlyAwayThenPark() {
         EnterParkedState();
     }
 }
-inline const FloaterFn &Floater::HandlerForGroup2(s32 use) {
-    return use == HANDLER_NOP_HANDLER_FROM_IS_EVERY_FLOATER_PARKED ? &Floater::NopHandler
-           : &Floater::AdvanceWaveInPlace;
-}
-
 void Floater::StartWaveInPlace() {
     mRotation.mAngleY = 0;
-    mHandlerFunc = HandlerForGroup2(HANDLER_ADVANCE_WAVE_IN_PLACE);
+    mHandlerFunc = &Floater::AdvanceWaveInPlace;
 }
 
 void Floater::AdvanceWaveInPlace() {
@@ -464,7 +378,7 @@ void Floater::StartWaveAcross() {
     mVelocity.x = 0x800;
     mVelocity.y = 0;
     mVelocity.z = 0;
-    mHandlerFunc = HandlerForGroup9(HANDLER_ADVANCE_WAVE_ACROSS);
+    mHandlerFunc = &Floater::AdvanceWaveAcross;
 }
 
 void Floater::AdvanceWaveAcross() {
@@ -488,7 +402,7 @@ void Floater::StartReflectVertically() {
     mVelocity.x = 0;
     mVelocity.y = 0x800;
     mVelocity.z = 0;
-    mHandlerFunc = GetAdvanceReflectVerticallyFunc();
+    mHandlerFunc = AdvanceReflectVerticallyFunc();
     mRotation.mAngleY = 0;
 }
 
@@ -503,14 +417,13 @@ void Floater::AdvanceReflectVertically() {
     AddVec3ToVector(&mPos, &mVelocity);
     StartSquashOrPushOnContact();
 }
-s32 gScore;
 
 void Floater::StartReflectInFixedBox() {
     mRotation.mAngleY = 0;
     mVelocity.x = mStartVelocity.x;
     mVelocity.y = mStartVelocity.y;
     mVelocity.z = mStartVelocity.z;
-    mHandlerFunc = HandlerForGroup9(HANDLER_ADVANCE_REFLECT_IN_FIXED_BOX);
+    mHandlerFunc = &Floater::AdvanceReflectInFixedBox;
 }
 
 void Floater::AdvanceReflectInFixedBox() {
@@ -536,7 +449,6 @@ void Floater::AdvanceReflectInFixedBox() {
     }
     StartSquashOrPushOnContact();
 }
-s32 gStartLayoutIndex;
 
 void Floater::StartVShapeShuttle() {
     s32 distanceToLeft;
@@ -588,7 +500,7 @@ void Floater::StartVShapeShuttle() {
     } else {
         mVelocity.MultiplyInPlace(mSpeed);
     }
-    mHandlerFunc = GetAdvanceVShapeShuttleFunc();
+    mHandlerFunc = HandlerForGroup1(HANDLER_ADVANCE_V_SHAPE_SHUTTLE);
 }
 
 static inline void AddVelocityToPosition(Vector *position, Vec3 *delta) {
@@ -642,16 +554,11 @@ void Floater::AdvanceVShapeShuttle() {
     }
     StartSquashOrPushOnContact();
 }
-inline const FloaterFn &Floater::HandlerForGroup3(s32 use) {
-    return use == HANDLER_ADVANCE_REFLECT_IN_BOUNDS ? &Floater::AdvanceReflectInBounds
-           : &Floater::AdvanceApproachAtGameStart;
-}
-
 void Floater::StartReflectInBounds() {
     mVelocity.x = mStartVelocity.x;
     mVelocity.y = mStartVelocity.y;
     mVelocity.z = mStartVelocity.z;
-    mHandlerFunc = HandlerForGroup3(HANDLER_ADVANCE_REFLECT_IN_BOUNDS);
+    mHandlerFunc = &Floater::AdvanceReflectInBounds;
 }
 
 void Floater::AdvanceReflectInBounds() {
@@ -683,12 +590,6 @@ static inline void CopyVec3ToVector(Vector *dest, const Vec3 &source) {
     dest->y = source.y;
     dest->z = source.z;
 }
-s32 gFloaterCount;
-inline const FloaterFn &Floater::HandlerForGroup4(s32 use) {
-    return use == HANDLER_ADVANCE_EDGES_COUNTERCLOCKWISE ? &Floater::AdvanceEdgesCounterclockwise
-           : &Floater::NopHandler;
-}
-
 void Floater::StartDiagonalShuttleFalling() {
     s32 distanceToFirstCorner;
     s32 distanceToSecondCorner;
@@ -729,9 +630,55 @@ void Floater::StartDiagonalShuttleFalling() {
     } else {
         mVelocity.MultiplyInPlace(mSpeed);
     }
-    mHandlerFunc = HandlerForGroup6(HANDLER_ADVANCE_DIAGONAL_SHUTTLE_FALLING);
+    mHandlerFunc = &Floater::AdvanceDiagonalShuttleFalling;
 }
 
+const FloaterParams gStartLayouts[15][3] = {
+    {{0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x40000, -0xcb000, 0}, 0},
+     {0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0xcb000, 0}, 0},
+     {0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x40000, -0xcb000, 0}, 0}},
+    {{0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x60000, -0xcb000, 0}, 0},
+     {0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x40000, -0xcb000, 0}, 0},
+     {0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x60000, -0xcb000, 0}, 0}},
+    {{0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x40000, -0xcb000, 0}, 0},
+     {0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x90000, 0}, 1},
+     {0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x40000, -0xcb000, 0}, 0}},
+    {{0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x40000, -0xcb000, 0}, 1},
+     {0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x20000, -0x9b000, 0}, 1},
+     {0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x6b000, 0}, 1}},
+    {{0x1998, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {-0x60000, -0x70000, 0}, 2},
+     {0x1998, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0xcb000, 0}, 1},
+     {0x1998, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {0x60000, -0x70000, 0}, 2}},
+    {{0x1000, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x40000, -0xcb000, 0}, 0},
+     {0x1000, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0xcb000, 0}, 0},
+     {0x1000, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x40000, -0xcb000, 0}, 0}},
+    {{0x1000, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x60000, -0xcb000, 0}, 0},
+     {0x1000, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x40000, -0xcb000, 0}, 0},
+     {0x1000, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x60000, -0xcb000, 0}, 0}},
+    {{0x1000, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x40000, -0xcb000, 0}, 0},
+     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x90000, 0}, 1},
+     {0x1000, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x40000, -0xcb000, 0}, 0}},
+    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x40000, -0xcb000, 0}, 1},
+     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x20000, -0x9b000, 0}, 1},
+     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x6b000, 0}, 1}},
+    {{0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {-0x60000, -0x70000, 0}, 2},
+     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0xcb000, 0}, 1},
+     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {0x60000, -0x70000, 0}, 2}},
+    {{0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x60000, 0x68000, 0}, 0},
+     {0x1000, {0x800, 0x400, 0}, {-0x20000, 0x20000, 0, 0x80000}, {0, -0xcb000, 0}, 5},
+     {0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x60000, 0x68000, 0}, 0}},
+    {{0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x60000, -0xd0000, 0}, 0},
+     {0x1000, {0x1000, 0x1000, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x20000, 0}, 3},
+     {0x1998, {0, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x60000, -0xd0000, 0}, 0}},
+    {{0x1000, {0x1000, -0x1000, 0}, {-0x60000, 0x60000, -0xc0000, -0x18000}, {-0x60000, -0x18000, 0}, 6},
+     {0x1000, {0, 0x1000, 0}, {0xc0000, 0xc0000, -0x60000, 0x60000}, {0x60000, 0x68000, 0}, 2},
+     {0x1000, {-0x1000, -0x1000, 0}, {-0x60000, 0x60000, -0xc0000, -0x18000}, {0x60000, -0x18000, 0}, 7}},
+    {{0x1000, {0x1000, 0x800, 0}, {-0x20000, 0x20000, 0, 0x100000}, {-0x40000, -0xcb000, 0}, 5},
+     {0x1000, {0x1000, 0x800, 0}, {-0x20000, 0x20000, 0, 0x100000}, {0, -0xcb000, 0}, 5},
+     {0x1000, {0x1000, 0x800, 0}, {-0x20000, 0x20000, 0, 0x100000}, {0x40000, -0xcb000, 0}, 5}},
+    {{0x1000, {0, 0x1400, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, 0x78000, 0}, 8},
+     {0x1000, {0, -0x1400, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, -0x68000, 0}, 9},
+     {0x1000, {0, 0x1400, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, -0x68000, 0}, 9}}};
 void Floater::AdvanceDiagonalShuttleFalling() {
     BOOL hasReachedTargetHorizontal;
     BOOL hasReachedTargetVertical;
@@ -770,17 +717,6 @@ void Floater::AdvanceDiagonalShuttleFalling() {
     }
     StartSquashOrPushOnContact();
 }
-void *gUnreadFloaterStartArgument;
-s32 gIsScorePopupEnabled;
-inline const FloaterFn &Floater::GetAdvanceVShapeShuttleFunc() {
-    return &Floater::AdvanceVShapeShuttle;
-}
-s32 gActiveFloaterCount;
-inline const FloaterFn &Floater::HandlerForGroup8(s32 use) {
-    return use == HANDLER_NOP_HANDLER_FROM_START_PARKED_FLOATER_FROM_EARLY_RECORDS ? &Floater::NopHandler
-                                                                                   : &Floater::NopHandler;
-}
-
 void Floater::StartDiagonalShuttleRising() {
     s32 distanceToMaxCorner;
     s32 distanceToMinCorner;
@@ -821,7 +757,7 @@ void Floater::StartDiagonalShuttleRising() {
     } else {
         mVelocity.MultiplyInPlace(mSpeed);
     }
-    mHandlerFunc = HandlerForGroup6(HANDLER_ADVANCE_DIAGONAL_SHUTTLE_RISING);
+    mHandlerFunc = HandlerForGroup1(HANDLER_ADVANCE_DIAGONAL_SHUTTLE_RISING);
 }
 
 void Floater::AdvanceDiagonalShuttleRising() {
@@ -867,7 +803,7 @@ void Floater::StartEdgesClockwise() {
     mVelocity.x = mStartVelocity.x;
     mVelocity.y = mStartVelocity.y;
     mVelocity.z = mStartVelocity.z;
-    mHandlerFunc = GetAdvanceEdgesClockwiseFunc();
+    mHandlerFunc = AdvanceEdgesClockwiseFunc();
 }
 
 void Floater::AdvanceEdgesClockwise() {
@@ -898,66 +834,17 @@ void Floater::AdvanceEdgesClockwise() {
     StartSquashOrPushOnContact();
 }
 
-const FloaterParams gLateAppearRecords[9][5] = {
-    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, 0x78000, 0}, 1},
-     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {0x68000, 0x78000, 0}, 2},
-     {0x1000, {0x1000, 0x1000, 0}, {-0x68000, 0x68000, 0x18000, 0x78000}, {0x68000, 0x78000, 0}, 4},
-     {0x1000, {0, -0x1000, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, 0x78000, 0}, 8},
-     {0x1000, {-0x1000, -0x1000, 0}, {-0x68000, 0x68000, 0x30000, 0x78000}, {0x68000, 0x78000, 0}, 7}},
-    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, 0x78000, 0}, 1},
-     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {-0x68000, 0x78000, 0}, 2},
-     {0x1000, {0x1000, 0x1000, 0}, {-0x68000, 0x68000, 0x18000, 0x78000}, {-0x68000, 0x78000, 0}, 4},
-     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, 0x78000, 0}, 8},
-     {0x1000, {-0x1000, -0x1000, 0}, {-0x68000, 0x68000, 0x30000, 0x78000}, {-0x68000, 0x78000, 0}, 6}},
-    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, 0x18000, 0}, 1},
-     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {0x68000, 0x18000, 0}, 2},
-     {0x1000, {0x1000, 0x1000, 0}, {-0x68000, 0x68000, -0x18000, 0x18000}, {0x68000, 0x18000, 0}, 4},
-     {0x1000, {-0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, 0x18000, 0}, 8},
-     {0x1000, {-0x1000, -0x1000, 0}, {-0x68000, 0x68000, 0x18000, 0x90000}, {0x68000, 0x18000, 0}, 6}},
-    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, 0x18000, 0}, 1},
-     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {-0x68000, 0x18000, 0}, 2},
-     {0x1000, {0x1000, 0x1000, 0}, {-0x68000, 0x68000, -0x18000, 0x18000}, {-0x68000, 0x18000, 0}, 4},
-     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, 0x18000, 0}, 8},
-     {0x1000, {-0x1000, -0x1000, 0}, {-0x68000, 0x68000, 0x18000, 0x90000}, {-0x68000, 0x18000, 0}, 7}},
-    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, -0x18000, 0}, 1},
-     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {0x68000, -0x18000, 0}, 2},
-     {0x1000, {0x1000, 0x1000, 0}, {-0x68000, 0x68000, -0x48000, -0x18000}, {0x68000, -0x18000, 0}, 4},
-     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, -0x18000, 0}, 9},
-     {0x1000, {-0x1000, -0x1000, 0}, {-0x68000, 0x68000, -0xc0000, -0x18000}, {0x68000, -0x18000, 0}, 7}},
-    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, -0x18000, 0}, 1},
-     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {-0x68000, -0x18000, 0}, 2},
-     {0x1000, {0x1000, 0x1000, 0}, {-0x68000, 0x68000, -0x48000, -0x18000}, {-0x68000, -0x18000, 0}, 4},
-     {0x1000, {-0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, -0x18000, 0}, 9},
-     {0x1000, {-0x1000, -0x1000, 0}, {-0x68000, 0x68000, -0xc0000, -0x18000}, {-0x68000, -0x18000, 0}, 6}},
-    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, -0xc0000, 0}, 1},
-     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x8000, 0x60000}, {0x68000, -0xc0000, 0}, 2},
-     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, -0xc0000, 0}, 1},
-     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, -0xc0000, 0}, 9},
-     {0x1000, {-0x1000, -0x1000, 0}, {-0x68000, 0x68000, -0xc0000, -0x18000}, {0x68000, -0xc0000, 0}, 6}},
-    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, -0xc0000, 0}, 1},
-     {0x1000, {0x1000, 0x1000, 0}, {-0xc0000, 0xc0000, -0x8000, 0x60000}, {-0x68000, -0xc0000, 0}, 2},
-     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, -0xc0000, 0}, 1},
-     {0x1000, {-0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, -0xc0000, 0}, 9},
-     {0x1000, {-0x1000, -0x1000, 0}, {-0x68000, 0x68000, -0xc0000, -0x18000}, {-0x68000, -0xc0000, 0}, 7}},
-    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0xc0000, 0}, 1},
-     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x90000, 0}, 1},
-     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x60000, 0}, 1},
-     {0x1000, {0x2000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x60000, 0}, 0xa},
-     {0x1000, {0x2000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x30000, 0}, 0xa}}};
-inline const FloaterFn &Floater::GetAdvanceReflectVerticallyFunc() {
-    return &Floater::AdvanceReflectVertically;
-}
-
-s32 gUsedStartRowIndices[3];
-
 void Floater::StartEdgesCounterclockwise() {
     mRotation.mAngleY = 0;
     mVelocity.x = mStartVelocity.x;
     mVelocity.y = mStartVelocity.y;
     mVelocity.z = mStartVelocity.z;
-    mHandlerFunc = HandlerForGroup4(HANDLER_ADVANCE_EDGES_COUNTERCLOCKWISE);
+    mHandlerFunc = &Floater::AdvanceEdgesCounterclockwise;
 }
 
+s32 gIsScorePopupEnabled;
+void *gUnreadFloaterStartArgument;
+s32 gScore;
 void Floater::AdvanceEdgesCounterclockwise() {
     s32 horizontalVelocity;
     s32 verticalVelocity;
@@ -985,10 +872,6 @@ void Floater::AdvanceEdgesCounterclockwise() {
     }
     StartSquashOrPushOnContact();
 }
-inline const FloaterFn &Floater::HandlerForGroup9(s32 use) {
-    return use == HANDLER_ADVANCE_WAVE_ACROSS ? &Floater::AdvanceWaveAcross : &Floater::AdvanceReflectInFixedBox;
-}
-
 void Floater::StartDodge() {
     mRotation.mAngleY = 0;
     mTimer = ((AdvanceRandomAndSetCallerShifted() * 45) >> 12) + 15;
@@ -998,7 +881,7 @@ void Floater::StartDodge() {
     mVelocity.x = mStartVelocity.x;
     mVelocity.y = mStartVelocity.y;
     mVelocity.z = mStartVelocity.z;
-    mHandlerFunc = HandlerForGroup1(HANDLER_ADVANCE_DODGE_FROM_START_DODGE);
+    mHandlerFunc = HandlerForGroup1(HANDLER_ADVANCE_DODGE);
 }
 
 void Floater::AdvanceDodge() {
@@ -1117,7 +1000,7 @@ void Floater::StartSquash() {
         PlaneVector screenPos(screenColumn << 12, screenRow << 12);
         StartCounterAddToken(screenPos, mContactPlayerIndex, 1);
     }
-    mHandlerFunc = HandlerForGroup7(HANDLER_ADVANCE_SQUASH_FROM_START_SQUASH);
+    mHandlerFunc = &Floater::AdvanceSquash;
 }
 
 void Floater::AdvanceSquash() {
@@ -1181,9 +1064,10 @@ void Floater::AddScoreAndPark() {
     EnterParkedState();
 }
 void Floater::EnterParkedState() {
-    mHandlerFunc = HandlerForGroup4(HANDLER_NOP_HANDLER_FROM_ENTER_PARKED_STATE);
+    mHandlerFunc = &Floater::NopHandler;
 }
 
+ContactTarget *gContactTargets[4];
 void Floater::NopHandler() {}
 
 void Floater::AdvanceHandlerAnimationAndMatrix() {
@@ -1191,15 +1075,9 @@ void Floater::AdvanceHandlerAnimationAndMatrix() {
     mModel.mFrameIndexCounter.AdvanceFrame();
     RefreshModelMatrix();
 }
-AnimationFile gFloaterAnimationFile(0xdc01);
-
-Floater *gFloaters;
-
-s32 gContactTargetCount;
-ContactTarget *gContactTargets[4];
 
 void Floater::DrawModelUnlessParked() {
-    if (mHandlerFunc == HandlerForGroup8(HANDLER_NOP_HANDLER_FROM_DRAW_MODEL_UNLESS_PARKED)) {
+    if (mHandlerFunc == &Floater::NopHandler) {
         return;
     }
     Vector scale = mScaleFactors.ComputeMultiplied(mScale);
@@ -1341,7 +1219,7 @@ BOOL Floater::IsBumpable() {
     BOOL isNotFlyingAway = mHandlerFunc != &Floater::AdvanceFlyAwayThenPark;
     if (isNotFlyingAway) {
         BOOL isNotDodgeTilted = TRUE;
-        BOOL isNotDodging = mHandlerFunc != HandlerForGroup7(HANDLER_ADVANCE_DODGE_FROM_IS_BUMPABLE);
+        BOOL isNotDodging = mHandlerFunc != AdvanceDodge2Func();
         if (!isNotDodging) {
             if (mRotation.mAngleY != 0) {
                 isNotDodgeTilted = FALSE;
@@ -1354,6 +1232,75 @@ BOOL Floater::IsBumpable() {
     return isBumpable;
 }
 
+const FloaterParams gRandomStartRecords[4][4] = {
+    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, 0x78000, 0}, 1},
+     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {0x68000, 0x78000, 0}, 2},
+     {0x1000, {0x1000, 0x1000, 0}, {-0x68000, 0x68000, 0x18000, 0x78000}, {0x68000, 0x78000, 0}, 4},
+     {0x1000, {0, -0x1000, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, 0x78000, 0}, 8}},
+    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, 0x78000, 0}, 1},
+     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {-0x68000, 0x78000, 0}, 2},
+     {0x1000, {0x1000, 0x1000, 0}, {-0x68000, 0x68000, 0x18000, 0x78000}, {-0x68000, 0x78000, 0}, 4},
+     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, 0x78000, 0}, 8}},
+    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, 0x18000, 0}, 1},
+     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {0x68000, 0x18000, 0}, 2},
+     {0x1000, {0x1000, 0x1000, 0}, {-0x68000, 0x68000, -0x18000, 0x18000}, {0x68000, 0x18000, 0}, 4},
+     {0x1000, {-0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, 0x18000, 0}, 8}},
+    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, 0x18000, 0}, 1},
+     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {-0x68000, 0x18000, 0}, 2},
+     {0x1000, {0x1000, 0x1000, 0}, {-0x68000, 0x68000, -0x18000, 0x18000}, {-0x68000, 0x18000, 0}, 4},
+     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, 0x18000, 0}, 8}}};
+s32 gUsedStartRowIndices[3];
+s32 gActiveFloaterCount;
+s32 gStartLayoutIndex;
+AnimationFile gFloaterAnimationFile(0xdc01);
+Floater *gFloaters;
+s32 gContactTargetCount;
+const FloaterParams gLateAppearRecords[9][5] = {
+    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, 0x78000, 0}, 1},
+     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {0x68000, 0x78000, 0}, 2},
+     {0x1000, {0x1000, 0x1000, 0}, {-0x68000, 0x68000, 0x18000, 0x78000}, {0x68000, 0x78000, 0}, 4},
+     {0x1000, {0, -0x1000, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, 0x78000, 0}, 8},
+     {0x1000, {-0x1000, -0x1000, 0}, {-0x68000, 0x68000, 0x30000, 0x78000}, {0x68000, 0x78000, 0}, 7}},
+    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, 0x78000, 0}, 1},
+     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {-0x68000, 0x78000, 0}, 2},
+     {0x1000, {0x1000, 0x1000, 0}, {-0x68000, 0x68000, 0x18000, 0x78000}, {-0x68000, 0x78000, 0}, 4},
+     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, 0x78000, 0}, 8},
+     {0x1000, {-0x1000, -0x1000, 0}, {-0x68000, 0x68000, 0x30000, 0x78000}, {-0x68000, 0x78000, 0}, 6}},
+    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, 0x18000, 0}, 1},
+     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {0x68000, 0x18000, 0}, 2},
+     {0x1000, {0x1000, 0x1000, 0}, {-0x68000, 0x68000, -0x18000, 0x18000}, {0x68000, 0x18000, 0}, 4},
+     {0x1000, {-0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, 0x18000, 0}, 8},
+     {0x1000, {-0x1000, -0x1000, 0}, {-0x68000, 0x68000, 0x18000, 0x90000}, {0x68000, 0x18000, 0}, 6}},
+    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, 0x18000, 0}, 1},
+     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {-0x68000, 0x18000, 0}, 2},
+     {0x1000, {0x1000, 0x1000, 0}, {-0x68000, 0x68000, -0x18000, 0x18000}, {-0x68000, 0x18000, 0}, 4},
+     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, 0x18000, 0}, 8},
+     {0x1000, {-0x1000, -0x1000, 0}, {-0x68000, 0x68000, 0x18000, 0x90000}, {-0x68000, 0x18000, 0}, 7}},
+    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, -0x18000, 0}, 1},
+     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {0x68000, -0x18000, 0}, 2},
+     {0x1000, {0x1000, 0x1000, 0}, {-0x68000, 0x68000, -0x48000, -0x18000}, {0x68000, -0x18000, 0}, 4},
+     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, -0x18000, 0}, 9},
+     {0x1000, {-0x1000, -0x1000, 0}, {-0x68000, 0x68000, -0xc0000, -0x18000}, {0x68000, -0x18000, 0}, 7}},
+    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, -0x18000, 0}, 1},
+     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {-0x68000, -0x18000, 0}, 2},
+     {0x1000, {0x1000, 0x1000, 0}, {-0x68000, 0x68000, -0x48000, -0x18000}, {-0x68000, -0x18000, 0}, 4},
+     {0x1000, {-0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, -0x18000, 0}, 9},
+     {0x1000, {-0x1000, -0x1000, 0}, {-0x68000, 0x68000, -0xc0000, -0x18000}, {-0x68000, -0x18000, 0}, 6}},
+    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, -0xc0000, 0}, 1},
+     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x8000, 0x60000}, {0x68000, -0xc0000, 0}, 2},
+     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, -0xc0000, 0}, 1},
+     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, -0xc0000, 0}, 9},
+     {0x1000, {-0x1000, -0x1000, 0}, {-0x68000, 0x68000, -0xc0000, -0x18000}, {0x68000, -0xc0000, 0}, 6}},
+    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, -0xc0000, 0}, 1},
+     {0x1000, {0x1000, 0x1000, 0}, {-0xc0000, 0xc0000, -0x8000, 0x60000}, {-0x68000, -0xc0000, 0}, 2},
+     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, -0xc0000, 0}, 1},
+     {0x1000, {-0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, -0xc0000, 0}, 9},
+     {0x1000, {-0x1000, -0x1000, 0}, {-0x68000, 0x68000, -0xc0000, -0x18000}, {-0x68000, -0xc0000, 0}, 7}},
+    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0xc0000, 0}, 1},
+     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x90000, 0}, 1},
+     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x60000, 0}, 1},
+     {0x1000, {0x2000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x60000, 0}, 0xa},
+     {0x1000, {0x2000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0, -0x30000, 0}, 0xa}}};
 BOOL Floater::TryInitFloaters(s32 floaterCount) {
     s32 i;
     gIsScorePopupEnabled = 0;
@@ -1448,17 +1395,12 @@ void DrawFloaters() {
         gFloaters[i].DrawModelUnlessParked();
     }
 }
-inline const FloaterFn &Floater::HandlerForGroup5(s32 use) {
-    return use == HANDLER_ADVANCE_FLY_AWAY_THEN_PARK ? &Floater::AdvanceFlyAwayThenPark
-           : &Floater::AdvanceSquash;
-}
-
 void StartParkedFloaterFromLateRecords() {
     s32 i;
     s32 row;
     s32 column;
     for (i = 0; i < gFloaterCount; i++) {
-        if (gFloaters[i].mHandlerFunc == Floater::GetNopHandlerFromStartParkedFloaterFromLateRecords()) {
+        if (gFloaters[i].mHandlerFunc == &Floater::NopHandler) {
             row = (AdvanceRandomAndSetCallerShifted() * 9) >> 12;
             column = (AdvanceRandomAndSetCallerShifted() * 5) >> 12;
             gFloaters[i].StartFromSideDuringPlay(&gLateAppearRecords[row][column]);
@@ -1467,18 +1409,25 @@ void StartParkedFloaterFromLateRecords() {
         }
     }
 }
-inline const FloaterFn &Floater::HandlerForGroup6(s32 use) {
-    return use == HANDLER_ADVANCE_DIAGONAL_SHUTTLE_FALLING ? &Floater::AdvanceDiagonalShuttleFalling
-           : &Floater::AdvanceDiagonalShuttleRising;
+inline const FloaterFn & Floater::AdvanceReflectVerticallyFunc() {
+    return &Floater::AdvanceReflectVertically;
 }
-
+inline const FloaterFn & Floater::AdvanceSquashFunc() {
+    return &Floater::AdvanceSquash;
+}
+inline const FloaterFn & Floater::NopHandler2Func() {
+    return &Floater::NopHandler;
+}
+inline const FloaterFn & Floater::AdvanceEdgesClockwiseFunc() {
+    return &Floater::AdvanceEdgesClockwise;
+}
 void StartParkedFloaterFromEarlyRecords() {
     s32 i;
     s32 row;
     s32 column;
     for (i = 0; i < gFloaterCount; i++) {
         if (gFloaters[i].mHandlerFunc ==
-            Floater::HandlerForGroup8(HANDLER_NOP_HANDLER_FROM_START_PARKED_FLOATER_FROM_EARLY_RECORDS)) {
+            &Floater::NopHandler) {
             row = (AdvanceRandomAndSetCallerShifted() * 9) >> 12;
             column = (AdvanceRandomAndSetCallerShifted() << 1) >> 12;
             gFloaters[i].StartFromSideDuringPlay(&gEarlyAppearRecords[row][column]);
@@ -1488,48 +1437,29 @@ void StartParkedFloaterFromEarlyRecords() {
     }
 }
 
+inline const FloaterFn & Floater::HandlerForGroup2(s32 use) {
+    return use == HANDLER_ADVANCE_FLY_AWAY_THEN_PARK ? &Floater::AdvanceFlyAwayThenPark
+           : &Floater::AdvanceApproachAtGameStart;
+}
+inline const FloaterFn & Floater::AdvanceDodge2Func() {
+    return &Floater::AdvanceDodge;
+}
 void StartAllFloatersFlyAway() {
     s32 i;
     for (i = 0; i < gFloaterCount; i++) {
         gFloaters[i].StartFlyAway();
     }
 }
-inline const FloaterFn &Floater::GetNopHandlerFromStartParkedFloaterFromLateRecords() {
-    return &Floater::NopHandler;
-}
-
-const FloaterParams gRandomStartRecords[4][4] = {
-    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, 0x78000, 0}, 1},
-     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {0x68000, 0x78000, 0}, 2},
-     {0x1000, {0x1000, 0x1000, 0}, {-0x68000, 0x68000, 0x18000, 0x78000}, {0x68000, 0x78000, 0}, 4},
-     {0x1000, {0, -0x1000, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, 0x78000, 0}, 8}},
-    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, 0x78000, 0}, 1},
-     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {-0x68000, 0x78000, 0}, 2},
-     {0x1000, {0x1000, 0x1000, 0}, {-0x68000, 0x68000, 0x18000, 0x78000}, {-0x68000, 0x78000, 0}, 4},
-     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, 0x78000, 0}, 8}},
-    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, 0x18000, 0}, 1},
-     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {0x68000, 0x18000, 0}, 2},
-     {0x1000, {0x1000, 0x1000, 0}, {-0x68000, 0x68000, -0x18000, 0x18000}, {0x68000, 0x18000, 0}, 4},
-     {0x1000, {-0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {0x68000, 0x18000, 0}, 8}},
-    {{0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, 0x18000, 0}, 1},
-     {0x1000, {0, 0x1000, 0}, {-0xc0000, 0xc0000, -0x60000, 0x60000}, {-0x68000, 0x18000, 0}, 2},
-     {0x1000, {0x1000, 0x1000, 0}, {-0x68000, 0x68000, -0x18000, 0x18000}, {-0x68000, 0x18000, 0}, 4},
-     {0x1000, {0x1000, 0, 0}, {-0xc0000, 0xc0000, -0xc0000, 0xc0000}, {-0x68000, 0x18000, 0}, 8}}};
 
 BOOL IsEveryFloaterParked() {
     s32 i;
     for (i = 0; i < gFloaterCount; i++) {
-        if (!(gFloaters[i].mHandlerFunc == Floater::HandlerForGroup2(HANDLER_NOP_HANDLER_FROM_IS_EVERY_FLOATER_PARKED))) {
+        if (!(gFloaters[i].mHandlerFunc == Floater::NopHandlerFunc())) {
             return FALSE;
         }
     }
     return TRUE;
 }
-inline const FloaterFn &Floater::HandlerForGroup7(s32 use) {
-    return use == HANDLER_ADVANCE_SQUASH_FROM_START_SQUASH ? &Floater::AdvanceSquash
-           : &Floater::AdvanceDodge;
-}
-
 ContactTarget::ContactTarget() {
     mRequestCode = 0;
 }

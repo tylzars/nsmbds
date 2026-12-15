@@ -204,9 +204,8 @@ public:
     void ResetGame();
     void ResetDrifters();
     void RefreshRanks();
-    static const MultiBallSceneFn &AdvanceFastRightThenBrakeFunc();
-    static const MultiBallSceneFn &AdvanceFastPauseThenRandomStepFunc();
-    static const MultiBallSceneFn &AdvanceSlowLeftThenBrakeFunc();
+    static const MultiBallSceneFn & HandlerFor(s32 use);
+    static const MultiBallSceneFn & AdvanceSlowLeftThenBrakeFunc();
     s32 GetRank(s32 playerIndex);
     BOOL IsAllTied();
     void DrawDrifters();

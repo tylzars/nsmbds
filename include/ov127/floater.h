@@ -126,20 +126,14 @@ public:
     void StartFromSideAtGameStart(const FloaterParams *params);
     BOOL TryInitModelAndAnimation();
     BOOL TryInitFloaters(s32 floaterCount);
-    const FloaterFn &HandlerForGroup1(s32 use);
-    const FloaterFn &GetNopHandlerFromStartFlyAway();
-    const FloaterFn &HandlerForGroup5(s32 use);
-    static const FloaterFn &HandlerForGroup9(s32 use);
-    const FloaterFn &GetAdvanceReflectVerticallyFunc();
-    const FloaterFn &GetAdvanceVShapeShuttleFunc();
-    const FloaterFn &HandlerForGroup3(s32 use);
-    const FloaterFn &HandlerForGroup6(s32 use);
-    const FloaterFn &GetAdvanceEdgesClockwiseFunc();
-    const FloaterFn &HandlerForGroup4(s32 use);
-    const FloaterFn &HandlerForGroup7(s32 use);
-    static const FloaterFn &GetNopHandlerFromStartParkedFloaterFromLateRecords();
-    static const FloaterFn &HandlerForGroup8(s32 use);
-    static const FloaterFn &HandlerForGroup2(s32 use);
+    static const FloaterFn & HandlerForGroup1(s32 use);
+    static const FloaterFn & NopHandlerFunc();
+    static const FloaterFn & AdvanceReflectVerticallyFunc();
+    static const FloaterFn & AdvanceSquashFunc();
+    static const FloaterFn & NopHandler2Func();
+    static const FloaterFn & AdvanceEdgesClockwiseFunc();
+    static const FloaterFn & HandlerForGroup2(s32 use);
+    static const FloaterFn & AdvanceDodge2Func();
 
     /* 30 */ FloaterFn mHandlerFunc;
     /* 38 */ ModelRenderDefaultScaleAnimation mModel;

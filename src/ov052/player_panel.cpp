@@ -36,25 +36,45 @@
 #include "timing.h"
 
 enum {
-    HANDLER_ADVANCE_BLINK_SHOWN,
+    HANDLER_ENTER_LAST_LIFE_SHOWN_STATE,
+    HANDLER_ENTER_REMOVE_LIFE_STATE,
+};
+
+enum {
+    HANDLER_ENTER_LAST_LIFE_HIDDEN_STATE,
+    HANDLER_ENTER_LAST_LIFE_HIDDEN_STATE2,
+};
+
+enum {
+    HANDLER_ADVANCE_NEW_MARK_HIDDEN,
+    HANDLER_ADVANCE_SHOW_WINS,
+};
+
+enum {
+    HANDLER_ADVANCE_LAST_LIFE_HIDDEN,
+    HANDLER_ADVANCE_LAST_LIFE_SHOWN,
     HANDLER_ADVANCE_BLINK_HIDDEN,
+    HANDLER_ADVANCE_UNTIL_PLAYER_DYING,
 };
 
 enum {
     HANDLER_ENTER_NEW_MARK_HIDDEN_STATE,
+    HANDLER_ENTER_SHOW_WINS_STATE,
+    HANDLER_ENTER_NEW_MARK_SHOWN_STATE,
     HANDLER_ENTER_HIDDEN_STATE,
 };
 
-enum {
-    HANDLER_ENTER_SHOW_WINS_STATE,
-    HANDLER_ENTER_NEW_MARK_SHOWN_STATE,
-};
+static inline BOOL IsSlotPlayerKindDeath(SlotPlayer *slotPlayer) {
+    return slotPlayer->mKind == SLOT_PLAYER_KIND_DEATH;
+}
 
-enum {
-    HANDLER_ADVANCE_UNTIL_PLAYER_DYING,
-    HANDLER_ADVANCE_WHILE_PLAYER_DYING,
-};
-
+inline CoinIconsVoidPlayerPanelS32ArgFn CoinIcons::AdvanceFollowCoinCountFunc() {
+    return &CoinIcons::AdvanceFollowCoinCount;
+}
+inline LifeIconsEnterFn LifeIcons::HandlerForGroup1(s32 use) {
+    return use == HANDLER_ENTER_LAST_LIFE_SHOWN_STATE ? &LifeIcons::EnterLastLifeShownState
+           : &LifeIcons::EnterRemoveLifeState;
+}
 WinMarksLayout gWinMarksLayoutByCharacter[2] = {{0x21,
                                                  gFileTableSlot8Tables0Entry21,
                                                  0x22,
@@ -67,13 +87,73 @@ WinMarksLayout gWinMarksLayoutByCharacter[2] = {{0x21,
                                                  gFileTableSlot8Tables0Entry14,
                                                  {{0x2b, 0x2b, 0x2b}, {0x2d, 0x2e, 0x2e}, {0x2a, 0x2b, 0x2c}},
                                                  gFileTableSlot8Tables0Entry24}};
+RoundScoreboard *gRoundScoreboard;
+OamSourceEntry *gCoinIconsOamEntries[2] = {gFileTableSlot8Tables0Entry11, gFileTableSlot8Tables0Entry20};
+CoinIconsStateEntry gCoinIconsStateFuncs[5] = {
+    {CoinIcons::EnterFollowCoinCountStateFunc(), CoinIcons::AdvanceFollowCoinCountFunc()},
+    {&CoinIcons::EnterBlinkHiddenState, &CoinIcons::AdvanceBlinkHidden},
+    {&CoinIcons::EnterBlinkShownState, &CoinIcons::AdvanceBlinkShown},
+    {&CoinIcons::EnterSlideIconsTogetherState, &CoinIcons::AdvanceSlideIconsTogether},
+    {&CoinIcons::EnterSlideIconsApartState, &CoinIcons::AdvanceSlideIconsApart},
+};
+LifeIconsStateEntry gLifeIconsStateFuncs[6] = {
+    {0, LifeIcons::HandlerForGroup3(HANDLER_ADVANCE_UNTIL_PLAYER_DYING)},
+    {LifeIcons::HandlerForGroup2(HANDLER_ENTER_LAST_LIFE_HIDDEN_STATE2), LifeIcons::HandlerForGroup3(HANDLER_ADVANCE_BLINK_HIDDEN)},
+    {&LifeIcons::EnterBlinkShownState, LifeIcons::AdvanceBlinkShownFunc()},
+    {LifeIcons::HandlerForGroup1(HANDLER_ENTER_REMOVE_LIFE_STATE), LifeIcons::AdvanceWhilePlayerDyingFunc()},
+    {LifeIcons::HandlerForGroup2(HANDLER_ENTER_LAST_LIFE_HIDDEN_STATE), LifeIcons::HandlerForGroup3(HANDLER_ADVANCE_LAST_LIFE_HIDDEN)},
+    {LifeIcons::HandlerForGroup1(HANDLER_ENTER_LAST_LIFE_SHOWN_STATE), LifeIcons::HandlerForGroup3(HANDLER_ADVANCE_LAST_LIFE_SHOWN)},
+};
+WinMarksStateEntry gWinMarksStateFuncs[6] = {
+    {0, 0},
+    {WinMarks::HandlerForGroup2(HANDLER_ENTER_SHOW_WINS_STATE), WinMarks::HandlerForGroup1(HANDLER_ADVANCE_SHOW_WINS)},
+    {WinMarks::EnterShrinkNewMarkStateFunc(), &WinMarks::AdvanceShrinkNewMark},
+    {WinMarks::HandlerForGroup2(HANDLER_ENTER_NEW_MARK_SHOWN_STATE), WinMarks::AdvanceNewMarkShownFunc()},
+    {WinMarks::HandlerForGroup2(HANDLER_ENTER_NEW_MARK_HIDDEN_STATE), WinMarks::HandlerForGroup1(HANDLER_ADVANCE_NEW_MARK_HIDDEN)},
+    {WinMarks::HandlerForGroup2(HANDLER_ENTER_HIDDEN_STATE), 0},
+};
+inline WinMarksVoidPlayerPanelArgFn WinMarks::AdvanceNewMarkShownFunc() {
+    return &WinMarks::AdvanceNewMarkShown;
+}
+inline LifeIconsEnterFn LifeIcons::HandlerForGroup2(s32 use) {
+    return use == HANDLER_ENTER_LAST_LIFE_HIDDEN_STATE ? &LifeIcons::EnterLastLifeHiddenState
+           : &LifeIcons::EnterLastLifeHiddenState2;
+}
+inline WinMarksVoidPlayerPanelArgFn WinMarks::HandlerForGroup1(s32 use) {
+    return use == HANDLER_ADVANCE_NEW_MARK_HIDDEN ? &WinMarks::AdvanceNewMarkHidden
+           : &WinMarks::AdvanceShowWins;
+}
+inline CoinIconsBoolNoArgFn CoinIcons::EnterFollowCoinCountStateFunc() {
+    return &CoinIcons::EnterFollowCoinCountState;
+}
+inline WinMarksBoolPlayerPanelArgFn WinMarks::EnterShrinkNewMarkStateFunc() {
+    return &WinMarks::EnterShrinkNewMarkState;
+}
+inline LifeIconsStateFn LifeIcons::AdvanceWhilePlayerDyingFunc() {
+    return &LifeIcons::AdvanceWhilePlayerDying;
+}
 LifeIconsLayout gLifeIconLayoutByCharacter[2] = {{gFileTableSlot8Tables0Entry15, {0x2f, 0x30, 0x31, 0x32, 0x33}},
                                                  {gFileTableSlot8Tables0Entry16, {0x34, 0x35, 0x36, 0x37, 0x38}}};
-
-static inline BOOL IsSlotPlayerKindDeath(SlotPlayer *slotPlayer) {
-    return slotPlayer->mKind == SLOT_PLAYER_KIND_DEATH;
+ProcessKind gKindRecord304 = {CreateRoundScoreboard, 0x130, 5};
+inline LifeIconsStateFn LifeIcons::HandlerForGroup3(s32 use) {
+    return use == HANDLER_ADVANCE_UNTIL_PLAYER_DYING ? &LifeIcons::AdvanceUntilPlayerDying
+           : use == HANDLER_ADVANCE_BLINK_HIDDEN ? &LifeIcons::AdvanceBlinkHidden
+           : use == HANDLER_ADVANCE_LAST_LIFE_HIDDEN ? &LifeIcons::AdvanceLastLifeHidden
+           : &LifeIcons::AdvanceLastLifeShown;
 }
-
+inline WinMarksBoolPlayerPanelArgFn WinMarks::HandlerForGroup2(s32 use) {
+    return use == HANDLER_ENTER_HIDDEN_STATE ? &WinMarks::EnterHiddenState
+           : use == HANDLER_ENTER_NEW_MARK_SHOWN_STATE ? &WinMarks::EnterNewMarkShownState
+           : use == HANDLER_ENTER_NEW_MARK_HIDDEN_STATE ? &WinMarks::EnterNewMarkHiddenState
+           : &WinMarks::EnterShowWinsState;
+}
+extern "C" const CoinIconsLayout gCoinIconsLayoutByCharacter[2] = {
+    {0x10, {0xb, 0xc, 0xd, 0xe, 0xf, 0x11, 0x12, 0x13, 0x14, 0x15}},
+    {0x1b, {0x16, 0x17, 0x18, 0x19, 0x1a, 0x1c, 0x1d, 0x1e, 0x1f, 0x20}},
+};
+inline LifeIconsStateFn LifeIcons::AdvanceBlinkShownFunc() {
+    return &LifeIcons::AdvanceBlinkShown;
+}
 Process *CreateRoundScoreboard(void) {
     return new RoundScoreboard();
 }
@@ -840,149 +920,6 @@ void WinMarks::StartShowingWins(PlayerPanel *panel) {
 void WinMarks::HideMarks(PlayerPanel *panel) {
     EnterStateByIndex(5, panel);
 }
-
-OamSourceEntry *gCoinIconsOamEntries[2] = {gFileTableSlot8Tables0Entry11, gFileTableSlot8Tables0Entry20};
-
-inline LifeIconsStateFn LifeIcons::HandlerForGroup6(s32 use) {
-    return use == HANDLER_ADVANCE_BLINK_SHOWN ? &LifeIcons::AdvanceBlinkShown : &LifeIcons::AdvanceBlinkHidden;
-}
-
-inline WinMarksVoidPlayerPanelArgFn WinMarks::AdvanceNewMarkHiddenFunc() {
-    return &WinMarks::AdvanceNewMarkHidden;
-}
-
-inline CoinIconsBoolNoArgFn CoinIcons::EnterBlinkHiddenStateFunc() {
-    return &CoinIcons::EnterBlinkHiddenState;
-}
-
-inline CoinIconsVoidPlayerPanelS32ArgFn CoinIcons::AdvanceBlinkHiddenFunc() {
-    return &CoinIcons::AdvanceBlinkHidden;
-}
-
-inline CoinIconsBoolNoArgFn CoinIcons::EnterBlinkShownStateFunc() {
-    return &CoinIcons::EnterBlinkShownState;
-}
-
-inline CoinIconsVoidPlayerPanelS32ArgFn CoinIcons::AdvanceBlinkShownFunc() {
-    return &CoinIcons::AdvanceBlinkShown;
-}
-
-inline CoinIconsBoolNoArgFn CoinIcons::EnterSlideIconsTogetherStateFunc() {
-    return &CoinIcons::EnterSlideIconsTogetherState;
-}
-
-inline CoinIconsVoidPlayerPanelS32ArgFn CoinIcons::AdvanceSlideIconsTogetherFunc() {
-    return &CoinIcons::AdvanceSlideIconsTogether;
-}
-
-inline CoinIconsBoolNoArgFn CoinIcons::EnterSlideIconsApartStateFunc() {
-    return &CoinIcons::EnterSlideIconsApartState;
-}
-
-inline CoinIconsVoidPlayerPanelS32ArgFn CoinIcons::AdvanceSlideIconsApartFunc() {
-    return &CoinIcons::AdvanceSlideIconsApart;
-}
-
-CoinIconsStateEntry gCoinIconsStateFuncs[5] = {
-    {CoinIcons::EnterFollowCoinCountStateFunc(), CoinIcons::AdvanceFollowCoinCountFunc()},
-    {CoinIcons::EnterBlinkHiddenStateFunc(), CoinIcons::AdvanceBlinkHiddenFunc()},
-    {CoinIcons::EnterBlinkShownStateFunc(), CoinIcons::AdvanceBlinkShownFunc()},
-    {CoinIcons::EnterSlideIconsTogetherStateFunc(), CoinIcons::AdvanceSlideIconsTogetherFunc()},
-    {CoinIcons::EnterSlideIconsApartStateFunc(), CoinIcons::AdvanceSlideIconsApartFunc()},
-};
-
-inline LifeIconsEnterFn LifeIcons::EnterBlinkShownStateFunc() {
-    return &LifeIcons::EnterBlinkShownState;
-}
-
-ProcessKind gKindRecord304 = {CreateRoundScoreboard, 0x130, 5};
-
-inline WinMarksVoidPlayerPanelArgFn WinMarks::AdvanceShrinkNewMarkFunc() {
-    return &WinMarks::AdvanceShrinkNewMark;
-}
-
-inline LifeIconsStateFn LifeIcons::AdvanceLastLifeHiddenFunc() {
-    return &LifeIcons::AdvanceLastLifeHidden;
-}
-
-inline WinMarksVoidPlayerPanelArgFn WinMarks::AdvanceNewMarkShownFunc() {
-    return &WinMarks::AdvanceNewMarkShown;
-}
-
-inline LifeIconsEnterFn LifeIcons::EnterLastLifeHiddenStateFunc() {
-    return &LifeIcons::EnterLastLifeHiddenState;
-}
-
-inline WinMarksBoolPlayerPanelArgFn WinMarks::HandlerForGroup6(s32 use) {
-    return use == HANDLER_ENTER_NEW_MARK_HIDDEN_STATE ? &WinMarks::EnterNewMarkHiddenState
-                                                      : &WinMarks::EnterHiddenState;
-}
-
-inline WinMarksVoidPlayerPanelArgFn WinMarks::AdvanceShowWinsFunc() {
-    return &WinMarks::AdvanceShowWins;
-}
-
-inline CoinIconsBoolNoArgFn CoinIcons::EnterFollowCoinCountStateFunc() {
-    return &CoinIcons::EnterFollowCoinCountState;
-}
-
-inline WinMarksBoolPlayerPanelArgFn WinMarks::EnterShrinkNewMarkStateFunc() {
-    return &WinMarks::EnterShrinkNewMarkState;
-}
-
-LifeIconsStateEntry gLifeIconsStateFuncs[6] = {
-    {0, LifeIcons::HandlerForGroup7(HANDLER_ADVANCE_UNTIL_PLAYER_DYING)},
-    {LifeIcons::EnterBlinkHiddenStateFunc(), LifeIcons::HandlerForGroup6(HANDLER_ADVANCE_BLINK_HIDDEN)},
-    {LifeIcons::EnterBlinkShownStateFunc(), LifeIcons::HandlerForGroup6(HANDLER_ADVANCE_BLINK_SHOWN)},
-    {LifeIcons::EnterRemoveLifeStateFunc(), LifeIcons::HandlerForGroup7(HANDLER_ADVANCE_WHILE_PLAYER_DYING)},
-    {LifeIcons::EnterLastLifeHiddenStateFunc(), LifeIcons::AdvanceLastLifeHiddenFunc()},
-    {LifeIcons::EnterLastLifeShownStateFunc(), LifeIcons::AdvanceLastLifeShownFunc()},
-};
-
-inline LifeIconsEnterFn LifeIcons::EnterLastLifeShownStateFunc() {
-    return &LifeIcons::EnterLastLifeShownState;
-}
-
-inline WinMarksBoolPlayerPanelArgFn WinMarks::HandlerForGroup7(s32 use) {
-    return use == HANDLER_ENTER_SHOW_WINS_STATE ? &WinMarks::EnterShowWinsState : &WinMarks::EnterNewMarkShownState;
-}
-
-inline LifeIconsStateFn LifeIcons::AdvanceLastLifeShownFunc() {
-    return &LifeIcons::AdvanceLastLifeShown;
-}
-
-inline LifeIconsEnterFn LifeIcons::EnterBlinkHiddenStateFunc() {
-    return &LifeIcons::EnterLastLifeHiddenState2;
-}
-
-inline LifeIconsStateFn LifeIcons::HandlerForGroup7(s32 use) {
-    return use == HANDLER_ADVANCE_UNTIL_PLAYER_DYING ? &LifeIcons::AdvanceUntilPlayerDying
-                                                     : &LifeIcons::AdvanceWhilePlayerDying;
-}
-
-inline LifeIconsEnterFn LifeIcons::EnterRemoveLifeStateFunc() {
-    return &LifeIcons::EnterRemoveLifeState;
-}
-
-inline CoinIconsVoidPlayerPanelS32ArgFn CoinIcons::AdvanceFollowCoinCountFunc() {
-    return &CoinIcons::AdvanceFollowCoinCount;
-}
-
-WinMarksStateEntry gWinMarksStateFuncs[6] = {
-    {0, 0},
-    {WinMarks::HandlerForGroup7(HANDLER_ENTER_SHOW_WINS_STATE), WinMarks::AdvanceShowWinsFunc()},
-    {WinMarks::EnterShrinkNewMarkStateFunc(), WinMarks::AdvanceShrinkNewMarkFunc()},
-    {WinMarks::HandlerForGroup7(HANDLER_ENTER_NEW_MARK_SHOWN_STATE), WinMarks::AdvanceNewMarkShownFunc()},
-    {WinMarks::HandlerForGroup6(HANDLER_ENTER_NEW_MARK_HIDDEN_STATE), WinMarks::AdvanceNewMarkHiddenFunc()},
-    {WinMarks::HandlerForGroup6(HANDLER_ENTER_HIDDEN_STATE), 0},
-};
-
-extern "C" const CoinIconsLayout gCoinIconsLayoutByCharacter[2] = {
-    {0x10, {0xb, 0xc, 0xd, 0xe, 0xf, 0x11, 0x12, 0x13, 0x14, 0x15}},
-    {0x1b, {0x16, 0x17, 0x18, 0x19, 0x1a, 0x1c, 0x1d, 0x1e, 0x1f, 0x20}},
-};
-
-RoundScoreboard *gRoundScoreboard;
 
 PlayerPanel::PlayerPanel() {}
 

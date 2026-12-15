@@ -1518,28 +1518,28 @@ gSignedNumberEnabled kind:data(any) addr:0x020fe5c0
 @2495 kind:data(any) addr:0x020fe604 local
 @2522 kind:data(word[2]) addr:0x020fe60c local
 gFallOutsRemaining kind:data(any) addr:0x020fe614
-@2537 kind:data(any) addr:0x020fe618 local
-@2639 kind:data(any) addr:0x020fe620 local
-@2542 kind:data(any) addr:0x020fe628 local
-@2677 kind:data(any) addr:0x020fe630 local
-@2644 kind:data(any) addr:0x020fe638 local
-@2561 kind:data(any) addr:0x020fe640 local
-@2579 kind:data(any) addr:0x020fe648 local
-@2584 kind:data(any) addr:0x020fe650 local
-@2663 kind:data(any) addr:0x020fe658 local
-@2620 kind:data(any) addr:0x020fe660 local
-@2682 kind:data(any) addr:0x020fe668 local
-@2670 kind:data(any) addr:0x020fe670 local
-@2695 kind:data(any) addr:0x020fe678 local
-@2595 kind:data(any) addr:0x020fe680 local
-@2524 kind:data(any) addr:0x020fe688 local
-@2530 kind:data(any) addr:0x020fe690 local
-@2702 kind:data(any) addr:0x020fe698 local
-@2707 kind:data(any) addr:0x020fe6a0 local
-@2512 kind:data(any) addr:0x020fe6a8 local
-@2613 kind:data(any) addr:0x020fe6b0 local
-@2628 kind:data(any) addr:0x020fe6b8 local
-@2629 kind:data(any) addr:0x020fe6c0 local
+@2530 kind:data(any) addr:0x020fe618 local
+@2632 kind:data(any) addr:0x020fe620 local
+@2535 kind:data(any) addr:0x020fe628 local
+@2670 kind:data(any) addr:0x020fe630 local
+@2637 kind:data(any) addr:0x020fe638 local
+@2554 kind:data(any) addr:0x020fe640 local
+@2572 kind:data(any) addr:0x020fe648 local
+@2577 kind:data(any) addr:0x020fe650 local
+@2656 kind:data(any) addr:0x020fe658 local
+@2613 kind:data(any) addr:0x020fe660 local
+@2675 kind:data(any) addr:0x020fe668 local
+@2663 kind:data(any) addr:0x020fe670 local
+@2688 kind:data(any) addr:0x020fe678 local
+@2588 kind:data(any) addr:0x020fe680 local
+@2517 kind:data(any) addr:0x020fe688 local
+@2523 kind:data(any) addr:0x020fe690 local
+@2695 kind:data(any) addr:0x020fe698 local
+@2700 kind:data(any) addr:0x020fe6a0 local
+@2505 kind:data(any) addr:0x020fe6a8 local
+@2606 kind:data(any) addr:0x020fe6b0 local
+@2621 kind:data(any) addr:0x020fe6b8 local
+@2622 kind:data(any) addr:0x020fe6c0 local
 gRibbonAnimationTable kind:data(any) addr:0x020fe6c8
 _ZTV15RibbonCharacter kind:data(any) addr:0x020fe6d4
 gSetupSmallOffsetPitchCenter kind:data(any) addr:0x020fe6f0
@@ -1647,76 +1647,76 @@ gDropBinSceneRecord kind:data(any) addr:0x020ff0e0
 _ZTV12DropBinScene kind:data(word[40]) addr:0x020ff0f4
 gChainCount kind:data(any) addr:0x020ff194
 gInitialTargetAmount kind:data(any) addr:0x020ff198
-@3478 kind:data(any) addr:0x020ff19c local
+@3471 kind:data(any) addr:0x020ff19c local
 gChainSceneArchiveSlots kind:data(any) addr:0x020ff1a4
-@3504 kind:data(any) addr:0x020ff1ac local
-@3376 kind:data(any) addr:0x020ff1b4 local
-@3366 kind:data(any) addr:0x020ff1bc local
-@3353 kind:data(any) addr:0x020ff1c4 local
-@2984 kind:data(any) addr:0x020ff1cc local
-@3301 kind:data(any) addr:0x020ff1d4 local
-@3544 kind:data(any) addr:0x020ff1dc local
-@3332 kind:data(any) addr:0x020ff1e4 local
-@3343 kind:data(any) addr:0x020ff1ec local
-@3397 kind:data(any) addr:0x020ff1f4 local
-@3081 kind:data(any) addr:0x020ff1fc local
-@3387 kind:data(any) addr:0x020ff204 local
-@3020 kind:data(any) addr:0x020ff20c local
-@3378 kind:data(any) addr:0x020ff214 local
-@2952 kind:data(any) addr:0x020ff21c local
-@2880 kind:data(any) addr:0x020ff224 local
-@2870 kind:data(any) addr:0x020ff22c local
-@2867 kind:data(any) addr:0x020ff234 local
-@2847 kind:data(any) addr:0x020ff23c local
-@2833 kind:data(any) addr:0x020ff244 local
-@3398 kind:data(any) addr:0x020ff24c local
-@2751 kind:data(any) addr:0x020ff254 local
-@2774 kind:data(any) addr:0x020ff25c local
-@3346 kind:data(any) addr:0x020ff264 local
-@2695 kind:data(any) addr:0x020ff26c local
-@2672 kind:data(any) addr:0x020ff274 local
-@2654 kind:data(any) addr:0x020ff27c local
-@2640 kind:data(any) addr:0x020ff284 local
-@2784 kind:data(any) addr:0x020ff28c local
-@2802 kind:data(any) addr:0x020ff294 local
-@3298 kind:data(any) addr:0x020ff29c local
-@3350 kind:data(any) addr:0x020ff2a4 local
-@3406 kind:data(any) addr:0x020ff2ac local
-@3642 kind:data(any) addr:0x020ff2b4 local
+@3497 kind:data(any) addr:0x020ff1ac local
+@3369 kind:data(any) addr:0x020ff1b4 local
+@3359 kind:data(any) addr:0x020ff1bc local
+@3346 kind:data(any) addr:0x020ff1c4 local
+@2977 kind:data(any) addr:0x020ff1cc local
+@3294 kind:data(any) addr:0x020ff1d4 local
+@3537 kind:data(any) addr:0x020ff1dc local
+@3325 kind:data(any) addr:0x020ff1e4 local
+@3336 kind:data(any) addr:0x020ff1ec local
+@3390 kind:data(any) addr:0x020ff1f4 local
+@3074 kind:data(any) addr:0x020ff1fc local
+@3380 kind:data(any) addr:0x020ff204 local
+@3013 kind:data(any) addr:0x020ff20c local
+@3371 kind:data(any) addr:0x020ff214 local
+@2945 kind:data(any) addr:0x020ff21c local
+@2873 kind:data(any) addr:0x020ff224 local
+@2863 kind:data(any) addr:0x020ff22c local
+@2860 kind:data(any) addr:0x020ff234 local
+@2840 kind:data(any) addr:0x020ff23c local
+@2826 kind:data(any) addr:0x020ff244 local
+@3391 kind:data(any) addr:0x020ff24c local
+@2744 kind:data(any) addr:0x020ff254 local
+@2767 kind:data(any) addr:0x020ff25c local
+@3339 kind:data(any) addr:0x020ff264 local
+@2688 kind:data(any) addr:0x020ff26c local
+@2665 kind:data(any) addr:0x020ff274 local
+@2647 kind:data(any) addr:0x020ff27c local
+@2633 kind:data(any) addr:0x020ff284 local
+@2777 kind:data(any) addr:0x020ff28c local
+@2795 kind:data(any) addr:0x020ff294 local
+@3291 kind:data(any) addr:0x020ff29c local
+@3343 kind:data(any) addr:0x020ff2a4 local
+@3399 kind:data(any) addr:0x020ff2ac local
+@3635 kind:data(any) addr:0x020ff2b4 local
 gChainSceneRecord kind:data(any) addr:0x020ff2bc
 _ZTV10ChainScene kind:data(word[40]) addr:0x020ff2d0
-@2756 kind:data(any) addr:0x020ff370 local
-@2747 kind:data(any) addr:0x020ff378 local
-@2685 kind:data(any) addr:0x020ff380 local
-@2699 kind:data(any) addr:0x020ff388 local
-@2739 kind:data(any) addr:0x020ff390 local
+@2749 kind:data(any) addr:0x020ff370 local
+@2740 kind:data(any) addr:0x020ff378 local
+@2678 kind:data(any) addr:0x020ff380 local
+@2692 kind:data(any) addr:0x020ff388 local
+@2732 kind:data(any) addr:0x020ff390 local
 gJumpSceneArchiveSlots kind:data(any) addr:0x020ff398
 gKindRecord346 kind:data(any) addr:0x020ff3a8
-@2947 kind:data(any) addr:0x020ff45c local
-@2973 kind:data(any) addr:0x020ff464 local
-@2945 kind:data(any) addr:0x020ff46c local
+@2940 kind:data(any) addr:0x020ff45c local
+@2966 kind:data(any) addr:0x020ff464 local
+@2938 kind:data(any) addr:0x020ff46c local
 gFindSceneArchiveSlotList kind:data(any) addr:0x020ff474
-@2933 kind:data(any) addr:0x020ff47c local
-@2971 kind:data(any) addr:0x020ff484 local
+@2926 kind:data(any) addr:0x020ff47c local
+@2964 kind:data(any) addr:0x020ff484 local
 gTargetKindTileIndices kind:data(any) addr:0x020ff48c
-@2941 kind:data(any) addr:0x020ff494 local
-@2943 kind:data(any) addr:0x020ff49c local
-@2979 kind:data(any) addr:0x020ff4a4 local
-@2967 kind:data(any) addr:0x020ff4ac local
-@2965 kind:data(any) addr:0x020ff4b4 local
-@2975 kind:data(any) addr:0x020ff4bc local
-@2961 kind:data(any) addr:0x020ff4c4 local
-@2962 kind:data(any) addr:0x020ff4cc local
-@2963 kind:data(any) addr:0x020ff4d4 local
-@2977 kind:data(any) addr:0x020ff4dc local
-@2939 kind:data(any) addr:0x020ff4e4 local
-@2937 kind:data(any) addr:0x020ff4ec local
-@2935 kind:data(any) addr:0x020ff4f4 local
-@2969 kind:data(any) addr:0x020ff4fc local
-@2955 kind:data(any) addr:0x020ff504 local
-@2953 kind:data(any) addr:0x020ff50c local
-@2951 kind:data(any) addr:0x020ff514 local
-@2949 kind:data(any) addr:0x020ff51c local
+@2934 kind:data(any) addr:0x020ff494 local
+@2936 kind:data(any) addr:0x020ff49c local
+@2972 kind:data(any) addr:0x020ff4a4 local
+@2960 kind:data(any) addr:0x020ff4ac local
+@2958 kind:data(any) addr:0x020ff4b4 local
+@2968 kind:data(any) addr:0x020ff4bc local
+@2954 kind:data(any) addr:0x020ff4c4 local
+@2955 kind:data(any) addr:0x020ff4cc local
+@2956 kind:data(any) addr:0x020ff4d4 local
+@2970 kind:data(any) addr:0x020ff4dc local
+@2932 kind:data(any) addr:0x020ff4e4 local
+@2930 kind:data(any) addr:0x020ff4ec local
+@2928 kind:data(any) addr:0x020ff4f4 local
+@2962 kind:data(any) addr:0x020ff4fc local
+@2948 kind:data(any) addr:0x020ff504 local
+@2946 kind:data(any) addr:0x020ff50c local
+@2944 kind:data(any) addr:0x020ff514 local
+@2942 kind:data(any) addr:0x020ff51c local
 gTargetFirstFlags kind:data(any) addr:0x020ff524
 gPatternPieceStates kind:data(any) addr:0x020ff538
 gLayoutStyles kind:data(any) addr:0x020ff54c
@@ -1835,35 +1835,35 @@ gCatcherSceneRecord kind:data(any) addr:0x020ffda8
 gCatcherSpeedLimitsX kind:data(any) addr:0x020ffdbc
 gCatcherEndRowsY kind:data(any) addr:0x020ffdd4
 gCatcherDescentRowsY kind:data(any) addr:0x020ffdec
-@2781 kind:data(any) addr:0x020ffea4 local
-@2751 kind:data(any) addr:0x020ffeac local
-@2745 kind:data(any) addr:0x020ffeb4 local
+@2774 kind:data(any) addr:0x020ffea4 local
+@2744 kind:data(any) addr:0x020ffeac local
+@2738 kind:data(any) addr:0x020ffeb4 local
 gGridParticleEntry7 kind:data(any) addr:0x020ffebc
-@2743 kind:data(any) addr:0x020ffec4 local
-@2755 kind:data(any) addr:0x020ffecc local
-@2785 kind:data(any) addr:0x020ffed4 local
-@2769 kind:data(any) addr:0x020ffedc local
-@2741 kind:data(any) addr:0x020ffee4 local
-@2760 kind:data(any) addr:0x020ffeec local
-@2779 kind:data(any) addr:0x020ffef4 local
-@2787 kind:data(any) addr:0x020ffefc local
-@2758 kind:data(any) addr:0x020fff04 local
-@2757 kind:data(any) addr:0x020fff0c local
-@2773 kind:data(any) addr:0x020fff14 local
-@2759 kind:data(any) addr:0x020fff1c local
-@2767 kind:data(any) addr:0x020fff24 local
-@2761 kind:data(any) addr:0x020fff2c local
-@2754 kind:data(any) addr:0x020fff34 local
-@2775 kind:data(any) addr:0x020fff3c local
-@2763 kind:data(any) addr:0x020fff44 local
-@2777 kind:data(any) addr:0x020fff4c local
-@2771 kind:data(any) addr:0x020fff54 local
-@2783 kind:data(any) addr:0x020fff5c local
-@2765 kind:data(any) addr:0x020fff64 local
+@2736 kind:data(any) addr:0x020ffec4 local
+@2748 kind:data(any) addr:0x020ffecc local
+@2778 kind:data(any) addr:0x020ffed4 local
+@2762 kind:data(any) addr:0x020ffedc local
+@2734 kind:data(any) addr:0x020ffee4 local
+@2753 kind:data(any) addr:0x020ffeec local
+@2772 kind:data(any) addr:0x020ffef4 local
+@2780 kind:data(any) addr:0x020ffefc local
+@2751 kind:data(any) addr:0x020fff04 local
+@2750 kind:data(any) addr:0x020fff0c local
+@2766 kind:data(any) addr:0x020fff14 local
+@2752 kind:data(any) addr:0x020fff1c local
+@2760 kind:data(any) addr:0x020fff24 local
+@2754 kind:data(any) addr:0x020fff2c local
+@2747 kind:data(any) addr:0x020fff34 local
+@2768 kind:data(any) addr:0x020fff3c local
+@2756 kind:data(any) addr:0x020fff44 local
+@2770 kind:data(any) addr:0x020fff4c local
+@2764 kind:data(any) addr:0x020fff54 local
+@2776 kind:data(any) addr:0x020fff5c local
+@2758 kind:data(any) addr:0x020fff64 local
 gGridSceneArchiveSlots kind:data(any) addr:0x020fff6c
-@2753 kind:data(any) addr:0x020fff74 local
-@2752 kind:data(any) addr:0x020fff7c local
-@2756 kind:data(any) addr:0x020fff84 local
+@2746 kind:data(any) addr:0x020fff74 local
+@2745 kind:data(any) addr:0x020fff7c local
+@2749 kind:data(any) addr:0x020fff84 local
 gCellFlipEntryIndices kind:data(any) addr:0x020fff8c
 gCellPosYTables kind:data(any) addr:0x020fff98
 gCellPosXTables kind:data(any) addr:0x020fffa4
@@ -1902,41 +1902,41 @@ gPatternCells kind:data(any) addr:0x0210039c
 gCellPosXGridSix kind:data(any) addr:0x021003e0
 gCellPosYGridSix kind:data(any) addr:0x02100428
 gRoamerTrapSceneArchiveSlots kind:data(any) addr:0x02100510
-@3065 kind:data(any) addr:0x02100518 local
-@3437 kind:data(any) addr:0x02100520 local
-@3429 kind:data(any) addr:0x02100528 local
-@2703 kind:data(any) addr:0x02100530 local
-@3059 kind:data(any) addr:0x02100538 local
-@2709 kind:data(any) addr:0x02100540 local
-@3439 kind:data(any) addr:0x02100548 local
-@3425 kind:data(any) addr:0x02100550 local
-@3423 kind:data(any) addr:0x02100558 local
-@3435 kind:data(any) addr:0x02100560 local
-@2739 kind:data(any) addr:0x02100568 local
-@3433 kind:data(any) addr:0x02100570 local
-@3431 kind:data(any) addr:0x02100578 local
-@3063 kind:data(any) addr:0x02100580 local
-@3061 kind:data(any) addr:0x02100588 local
-@2707 kind:data(any) addr:0x02100590 local
-@3057 kind:data(any) addr:0x02100598 local
-@3427 kind:data(any) addr:0x021005a0 local
-@2701 kind:data(any) addr:0x021005a8 local
-@2753 kind:data(any) addr:0x021005b0 local
-@2751 kind:data(any) addr:0x021005b8 local
-@2749 kind:data(any) addr:0x021005c0 local
-@2747 kind:data(any) addr:0x021005c8 local
-@2745 kind:data(any) addr:0x021005d0 local
-@2743 kind:data(any) addr:0x021005d8 local
-@2741 kind:data(any) addr:0x021005e0 local
-@2705 kind:data(any) addr:0x021005e8 local
+@3058 kind:data(any) addr:0x02100518 local
+@3430 kind:data(any) addr:0x02100520 local
+@3422 kind:data(any) addr:0x02100528 local
+@2696 kind:data(any) addr:0x02100530 local
+@3052 kind:data(any) addr:0x02100538 local
+@2702 kind:data(any) addr:0x02100540 local
+@3432 kind:data(any) addr:0x02100548 local
+@3418 kind:data(any) addr:0x02100550 local
+@3416 kind:data(any) addr:0x02100558 local
+@3428 kind:data(any) addr:0x02100560 local
+@2732 kind:data(any) addr:0x02100568 local
+@3426 kind:data(any) addr:0x02100570 local
+@3424 kind:data(any) addr:0x02100578 local
+@3056 kind:data(any) addr:0x02100580 local
+@3054 kind:data(any) addr:0x02100588 local
+@2700 kind:data(any) addr:0x02100590 local
+@3050 kind:data(any) addr:0x02100598 local
+@3420 kind:data(any) addr:0x021005a0 local
+@2694 kind:data(any) addr:0x021005a8 local
+@2746 kind:data(any) addr:0x021005b0 local
+@2744 kind:data(any) addr:0x021005b8 local
+@2742 kind:data(any) addr:0x021005c0 local
+@2740 kind:data(any) addr:0x021005c8 local
+@2738 kind:data(any) addr:0x021005d0 local
+@2736 kind:data(any) addr:0x021005d8 local
+@2734 kind:data(any) addr:0x021005e0 local
+@2698 kind:data(any) addr:0x021005e8 local
 gRoamerTrapSceneRecord kind:data(any) addr:0x021005f0
 gStampMask kind:data(any) addr:0x02100604
 gObjectFadeLatch kind:data(any) addr:0x021006c4
-@2812 kind:data(any) addr:0x021006c8 local
-@2831 kind:data(any) addr:0x021006d0 local
-@2898 kind:data(any) addr:0x021006d8 local
-@2908 kind:data(any) addr:0x021006e0 local
-@2925 kind:data(any) addr:0x021006e8 local
+@2805 kind:data(any) addr:0x021006c8 local
+@2824 kind:data(any) addr:0x021006d0 local
+@2891 kind:data(any) addr:0x021006d8 local
+@2901 kind:data(any) addr:0x021006e0 local
+@2918 kind:data(any) addr:0x021006e8 local
 gRibbonSceneArchiveSlots kind:data(any) addr:0x021006f0
 gRibbonSceneRecord kind:data(any) addr:0x021006fc
 @2617 kind:data(any) addr:0x021007b0 local
@@ -2305,20 +2305,20 @@ gRibbonSdownAnimationFile kind:bss addr:0x02104d0c
 gRibbonTrnedAnimationFile kind:bss addr:0x02104d14
 gRibbonModelFile kind:bss addr:0x02104d1c
 gRibbonJmpedAnimationFile kind:bss addr:0x02104d24
-@2497 kind:bss addr:0x02104d2c local
-@2498 kind:bss addr:0x02104d38 local
-@2499 kind:bss addr:0x02104d44 local
-@2500 kind:bss addr:0x02104d50 local
-@2501 kind:bss addr:0x02104d5c local
-@2502 kind:bss addr:0x02104d68 local
-@2503 kind:bss addr:0x02104d74 local
-@2504 kind:bss addr:0x02104d80 local
-@2505 kind:bss addr:0x02104d8c local
-@2506 kind:bss addr:0x02104d98 local
-@2507 kind:bss addr:0x02104da4 local
-@2630 kind:bss addr:0x02104db0 local
-@2631 kind:bss addr:0x02104dbc local
-@2632 kind:bss addr:0x02104dc8 local
+@2490 kind:bss addr:0x02104d2c local
+@2491 kind:bss addr:0x02104d38 local
+@2492 kind:bss addr:0x02104d44 local
+@2493 kind:bss addr:0x02104d50 local
+@2494 kind:bss addr:0x02104d5c local
+@2495 kind:bss addr:0x02104d68 local
+@2496 kind:bss addr:0x02104d74 local
+@2497 kind:bss addr:0x02104d80 local
+@2498 kind:bss addr:0x02104d8c local
+@2499 kind:bss addr:0x02104d98 local
+@2500 kind:bss addr:0x02104da4 local
+@2623 kind:bss addr:0x02104db0 local
+@2624 kind:bss addr:0x02104dbc local
+@2625 kind:bss addr:0x02104dc8 local
 gRibbonTextureOffset kind:bss addr:0x02104dd4
 gRibbonTexPlttOffset kind:bss addr:0x02104dd8
 @2061 kind:bss addr:0x02104ddc local
