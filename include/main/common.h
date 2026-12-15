@@ -1,27 +1,15 @@
 #pragma once
 #include "types.h"
+#include "main/zero_vector.h"
+#include "main/zero_rotation.h"
 
 class BrightnessFade;
 
 class Process;
 
-typedef struct Unk0208b748 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mX;
-    /* 08 */ s32 mY;
-    /* 0c */ s32 mZ;
-} Unk0208b748;
+extern ZeroVector gZeroVector;
 
-extern Unk0208b748 gZeroVector;
-
-typedef struct Unk0208b77c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s16 mAngleX;
-    /* 06 */ s16 mAngleY;
-    /* 08 */ s16 mAngleZ;
-} Unk0208b77c;
-
-extern Unk0208b77c gZeroRotation;
+extern ZeroRotation gZeroRotation;
 
 class WorldObject;
 

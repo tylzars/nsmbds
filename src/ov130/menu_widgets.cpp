@@ -10,6 +10,7 @@
 #include "main/second_startup_screen.h"
 #include "main/connection_callback_queue.h"
 #include "main/save_blocks.h"
+#include "main/sub_screen_animation.h"
 #include "main/screen_transition_process.h"
 #include "main/course_table.h"
 #include "main/g3x_init.h"
@@ -385,7 +386,7 @@ void PlayerNameplate::DrawItem() {
     } else {
         upperField = -1;
     }
-    Unk02124000A drawPosition;
+    CopyableS16Point drawPosition;
     drawPosition.x = mPosX;
     drawPosition.y = mPosY;
     if (mOamListKind != 1) {

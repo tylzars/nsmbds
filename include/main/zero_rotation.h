@@ -7,7 +7,7 @@ public:
     ZeroRotation();
     virtual ~ZeroRotation();
 
-    /* 04 */ u16 mAngleX;
-    /* 06 */ u16 mAngleY;
-    /* 08 */ u16 mAngleZ;
+    /* 04 */ s16 mAngleX;
+    /* 06 */ s16 mAngleY;
+    /* 08 */ s16 mAngleZ;
 };

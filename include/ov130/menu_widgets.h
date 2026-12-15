@@ -7,18 +7,6 @@ struct NNSG3dResFileHeader;
 
 struct ReferenceCountedFile;
 
-struct Unk02124000A {
-    /* 00 */ s16 x;
-    /* 02 */ s16 y;
-
-    Unk02124000A() {}
-    Unk02124000A(const Unk02124000A &a) {
-        x = a.x;
-        y = a.y;
-    }
-    ~Unk02124000A() {}
-};
-
 extern u8 gSlideRowByPlayerCountAndPlayer[][4];
 
 NNSG3dResFileHeader *AcquireFileHeader(ReferenceCountedFile *referenceCountedFile);
