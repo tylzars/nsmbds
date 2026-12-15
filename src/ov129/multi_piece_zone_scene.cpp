@@ -951,7 +951,7 @@ void MultiPieceZoneScene::AdvanceEntranceFrameUp(s32 recordIndex) {
         StartCycleActor(recordIndex, mEntranceActors[recordIndex].mPlayerSide);
     }
     if (mEntranceActors[recordIndex].mImageIndex >= 4) {
-        mEntranceActors[recordIndex].mState = MULTI_ZONE_ENTRANCE_ACTOR_STATE_FRAME_UP_HELD;
+        mEntranceActors[recordIndex].mState = MULTI_ZONE_ENTRANCE_STATE_FRAME_UP_HELD;
     }
 }
 

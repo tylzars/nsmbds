@@ -526,7 +526,7 @@ void OpponentSearchScreen::EnterFourthPage() {
     mButtons[1].StartSlideTo(0, 0);
     mActiveButtons[1] = &mButtons[1];
     RefreshButtonPaletteOffsets(mSelectedAnswer);
-    mStep = OPPONENT_SEARCH_FOURTH_PAGE_STEP_BUTTONS_ARRIVE;
+    mStep = OPPONENT_SEARCH_FOURTH_STEP_ARRIVE;
 }
 
 void OpponentSearchScreen::AdvanceFourthPage() {
@@ -534,21 +534,21 @@ void OpponentSearchScreen::AdvanceFourthPage() {
     s32 pressedIndex;
     u16 pressedBits;
     switch (mStep) {
-        case OPPONENT_SEARCH_FOURTH_PAGE_STEP_BUTTONS_ARRIVE: {
+        case OPPONENT_SEARCH_FOURTH_STEP_ARRIVE: {
             BOOL hasFirstArrived = mButtons[0].mState == SLIDING_BUTTON_STATE_IDLE;
             if (!hasFirstArrived) {
                 return;
             }
             BOOL hasSecondArrived = mButtons[1].mState == SLIDING_BUTTON_STATE_IDLE;
             if (hasSecondArrived) {
-                mStep = OPPONENT_SEARCH_FOURTH_PAGE_STEP_ANSWER_INPUT;
+                mStep = OPPONENT_SEARCH_FOURTH_STEP_ANSWER_INPUT;
             }
             return;
         }
-        case OPPONENT_SEARCH_FOURTH_PAGE_STEP_ANSWER_INPUT:
+        case OPPONENT_SEARCH_FOURTH_STEP_ANSWER_INPUT:
             if (IsMultiBootParentActive() != 0 && gPresentParticipantCount < 2) {
                 StartSoundId(SE_SYS_DECIDE, 0);
-                mStep = OPPONENT_SEARCH_FOURTH_PAGE_STEP_SHUT_DOWN_TO_OPPONENT_LEFT_PAGE;
+                mStep = OPPONENT_SEARCH_FOURTH_STEP_TO_LEFT_PAGE;
                 return;
             }
             previousSelection = mSelectedAnswer;
@@ -577,7 +577,7 @@ void OpponentSearchScreen::AdvanceFourthPage() {
                     if (mSearchKind == OPPONENT_SEARCH_KIND_PARENT_SESSION) {
                         StartParentSessionStepTimer();
                         mCounter = 30;
-                        mStep = OPPONENT_SEARCH_FOURTH_PAGE_STEP_COUNT_DOWN_THEN_CONNECT;
+                        mStep = OPPONENT_SEARCH_FOURTH_STEP_COUNT_DOWN;
                         StartSoundId(SE_SYS_DECIDE, 0);
                     } else if (mSearchKind == OPPONENT_SEARCH_KIND_MESSAGE_THREAD) {
                         ClearEntryResetStagesStartState5();
@@ -592,7 +592,7 @@ void OpponentSearchScreen::AdvanceFourthPage() {
                     mButtons[mSelectedAnswer].StartNudge();
                     mButtons[mSelectedAnswer ^ 1].mPaletteOffset = 2;
                     StartSoundId(SE_SYS_DECIDE, 0);
-                    mStep = OPPONENT_SEARCH_FOURTH_PAGE_STEP_SHUT_DOWN_TO_THIRD_PAGE;
+                    mStep = OPPONENT_SEARCH_FOURTH_STEP_TO_THIRD;
                     return;
                 default:
                     if (mSelectedAnswer == 0) {
@@ -613,7 +613,7 @@ void OpponentSearchScreen::AdvanceFourthPage() {
                     break;
             }
             break;
-        case OPPONENT_SEARCH_FOURTH_PAGE_STEP_COUNT_DOWN_THEN_CONNECT:
+        case OPPONENT_SEARCH_FOURTH_STEP_COUNT_DOWN:
             mCounter--;
             if (mCounter > 0) {
                 return;
@@ -623,11 +623,11 @@ void OpponentSearchScreen::AdvanceFourthPage() {
             StopSeqAndClearRequest(FRAMES_PER_SECOND / 2);
             RequestPageAndStartTimer(&gConnectPage, 33, 0);
             break;
-        case OPPONENT_SEARCH_FOURTH_PAGE_STEP_SHUT_DOWN_TO_THIRD_PAGE:
+        case OPPONENT_SEARCH_FOURTH_STEP_TO_THIRD:
             ShutDownConnection();
             RequestPageAndStartTimer(&gThirdPage, 30, 0);
             break;
-        case OPPONENT_SEARCH_FOURTH_PAGE_STEP_SHUT_DOWN_TO_OPPONENT_LEFT_PAGE:
+        case OPPONENT_SEARCH_FOURTH_STEP_TO_LEFT_PAGE:
             ShutDownConnection();
             RequestPageAndStartTimer(&gOpponentLeftPage, 30, 0);
             break;

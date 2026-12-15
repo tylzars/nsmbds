@@ -690,7 +690,7 @@ s32 MultiDraggedActorScene::DrawObject() {
     mTrailEntry.mPriorityOverride = 1;
     mDropperEntry.mPriorityOverride = 1;
     if (mTrailState >= 0) {
-        if (mTrailState < MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_NEGATIVE_X_START) {
+        if (mTrailState < MULTI_DRAGGED_ACTOR_TRAIL_LEFT_START) {
             mTrailEntry.DrawImage(mDropperPosX / 4096 - 32, 116);
         } else {
             mTrailEntry.DrawImage(mDropperPosX / 4096 + 32, 116);
@@ -1081,15 +1081,15 @@ void MultiDraggedActorScene::AdvanceTrailState() {
                 return;
             }
             if (mDropperVelocityX > 0) {
-                mTrailState = MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_POSITIVE_X_START;
+                mTrailState = MULTI_DRAGGED_ACTOR_TRAIL_RIGHT_START;
             } else {
-                mTrailState = MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_NEGATIVE_X_START;
+                mTrailState = MULTI_DRAGGED_ACTOR_TRAIL_LEFT_START;
             }
             mTrailEntry.SetupFromTable(&gTrailSequenceTables[mTrailState], 0, 1, 1, 1);
             mTrailEntry.mIsRunning = 1;
             break;
-        case MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_POSITIVE_X_START:
-        case MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_NEGATIVE_X_START:
+        case MULTI_DRAGGED_ACTOR_TRAIL_RIGHT_START:
+        case MULTI_DRAGGED_ACTOR_TRAIL_LEFT_START:
             if (mTrailEntry.mIsRunning != 0) {
                 return;
             }
@@ -1097,8 +1097,8 @@ void MultiDraggedActorScene::AdvanceTrailState() {
             mTrailEntry.SetupFromTable(&gTrailSequenceTables[mTrailState], 0, 0, 1, 1);
             mTrailEntry.mIsRunning = 1;
             break;
-        case MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_POSITIVE_X_UNTIL_STOPPED:
-        case MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_NEGATIVE_X_UNTIL_STOPPED:
+        case MULTI_DRAGGED_ACTOR_TRAIL_RIGHT_MOVING:
+        case MULTI_DRAGGED_ACTOR_TRAIL_LEFT_MOVING:
             if (mDropperVelocityX != 0) {
                 return;
             }
@@ -1106,8 +1106,8 @@ void MultiDraggedActorScene::AdvanceTrailState() {
             mTrailEntry.SetupFromTable(&gTrailSequenceTables[mTrailState], 0, 1, 1, 1);
             mTrailEntry.mIsRunning = 1;
             break;
-        case MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_POSITIVE_X_UNTIL_ENTRY_ENDS:
-        case MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_NEGATIVE_X_UNTIL_ENTRY_ENDS:
+        case MULTI_DRAGGED_ACTOR_TRAIL_RIGHT_ENDING:
+        case MULTI_DRAGGED_ACTOR_TRAIL_LEFT_ENDING:
             if (mTrailEntry.mIsRunning == 0) {
                 mTrailState = MULTI_DRAGGED_ACTOR_TRAIL_NONE;
             }

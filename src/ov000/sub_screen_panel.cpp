@@ -268,7 +268,7 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 slot) {
     }
     gStarCoinPulseFlags = 0;
     if (IsRememberedCourseCurrent() != 0) {
-        mRememberedMarkerState = SUB_SCREEN_PANEL_REMEMBERED_MARKER_STATE_FIXED_OFFSET_Y;
+        mRememberedMarkerState = SUB_SCREEN_PANEL_REMEMBERED_FIXED_Y;
     } else {
         mRememberedMarkerState = SUB_SCREEN_PANEL_REMEMBERED_UNTIL_FLAG;
     }
@@ -336,7 +336,7 @@ void SubScreenPanel::RefreshSlotPanel(s32 slot) {
         if (slotWins != mInitialWins[slot] || otherSlotWins != mInitialWins[slot ^ 1]) {
             goalWinCount = GetGoalWinCount();
             if (slotWins == goalWinCount || otherSlotWins == goalWinCount) {
-                mButtonState[slot] = SUB_SCREEN_PANEL_BUTTON_STATE_CURRENT_SLOT_FADE_OUT_AFTER_TIMER;
+                mButtonState[slot] = SUB_SCREEN_PANEL_BUTTON_CURRENT_FADE_OUT;
                 mButtonOffset[1].mUnk_08H[slot] = 300;
                 return;
             }
@@ -436,7 +436,7 @@ void SubScreenPanel::MoveButtonAfterTimer(s32 slot) {
 
 void SubScreenPanel::MoveButtonIn(s32 slot) {
     if (ApproachTargetValueByFraction(&mButtonOffset[slot].mOffsetX, 0, 0x400, 0x28000, 0x5000) == 0) {
-        mButtonState[slot] = SUB_SCREEN_PANEL_BUTTON_STATE_START_IF_TOUCHED_OR_PRESSED;
+        mButtonState[slot] = SUB_SCREEN_PANEL_BUTTON_WAIT_INPUT;
     }
 }
 
@@ -483,7 +483,7 @@ void SubScreenPanel::ShrinkButtonScale(s32 slot) {
     mButtonOffset[slot].mUnk_04 = offset;
     mButtonOffset[1].mUnk_08H[slot]--;
     if (mButtonOffset[1].mUnk_08H[slot] == 0) {
-        mButtonState[slot] = SUB_SCREEN_PANEL_BUTTON_STATE_FADE_OUT_AFTER_TIMER;
+        mButtonState[slot] = SUB_SCREEN_PANEL_BUTTON_FADE_OUT;
         mButtonOffset[1].mUnk_08H[slot] = 30;
     }
 }
@@ -1001,7 +1001,7 @@ void SubScreenPanel::DrawAndAdvanceProgressMarkers() {
     }
     savedMarkerX = (s32) (gRememberedProgress * 212) / 4096;
     switch (mRememberedMarkerState) {
-        case SUB_SCREEN_PANEL_REMEMBERED_MARKER_STATE_FIXED_OFFSET_Y:
+        case SUB_SCREEN_PANEL_REMEMBERED_FIXED_Y:
             AddSubOamEntriesAtEntryPos(8, &gRememberedMarkerEntry, 0, 0, 0, 0, 0, NULL, 0,
                                        savedMarkerX - gSubBgScrollHorizontal, 4);
             break;
@@ -1009,17 +1009,17 @@ void SubScreenPanel::DrawAndAdvanceProgressMarkers() {
             if (gIsCheckpointFlagDefeated == 0) {
                 return;
             }
-            mRememberedMarkerState = SUB_SCREEN_PANEL_REMEMBERED_MARKER_STATE_ADVANCING_OFFSET_Y;
+            mRememberedMarkerState = SUB_SCREEN_PANEL_REMEMBERED_ADVANCING_Y;
             mRememberedMarkerPrevOffsetYFixed = -0x52000;
             mRememberedMarkerOffsetY = -0x52;
             mRememberedMarkerFrames = 0;
             mRememberedMarkerCoefficientIndex = 0;
             break;
-        case SUB_SCREEN_PANEL_REMEMBERED_MARKER_STATE_ADVANCING_OFFSET_Y:
+        case SUB_SCREEN_PANEL_REMEMBERED_ADVANCING_Y:
             AddSubOamEntriesAtEntryPos(8, &gRememberedMarkerEntry, 0, 0, 0, 0, 0, NULL, 0,
                                        savedMarkerX - gSubBgScrollHorizontal, mRememberedMarkerOffsetY);
             if (AdvanceRememberedMarkerOffsetY() != 0) {
-                mRememberedMarkerState = SUB_SCREEN_PANEL_REMEMBERED_MARKER_STATE_FIXED_OFFSET_Y;
+                mRememberedMarkerState = SUB_SCREEN_PANEL_REMEMBERED_FIXED_Y;
                 gIsCheckpointFlagDefeated = 0;
             }
             break;
