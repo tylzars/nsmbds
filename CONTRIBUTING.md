@@ -1,10 +1,18 @@
 # Contributing
 
 ## Layout
-- src/: game code, C++. src/ov<NNN>/ holds overlay NNN; main-module code goes in src/main/.
-- libs/: library code, C, one folder per library and module, each with its own src/ and include/.
-- include/: shared headers (types.h, registers.h) and the headers of the game code, mirroring src/.
-- config/usa/: the dsd configuration: symbols.txt, delinks.txt and relocs.txt per module.
+| Path | Contents |
+| --- | --- |
+| `config/usa/` | `dsd` configuration per module: symbols, relocations and file boundaries (`delinks.txt`) |
+| `src/main/` | Game code from the main ARM9 binary, C++ |
+| `src/itcm/`, `src/autoload_2/`, `src/autoload_3/` | Game code and data of the blocks the start code copies into place |
+| `src/ovNNN/` | Game code from overlay `NNN` |
+| `include/` | Shared headers (`types.h`, `registers.h`) and the game headers, mirroring `src/` |
+| `libs/<name>/` | Library code, C, each with `src/` and `include/` (an SDK has one folder per module); library code that runs from a copied block is in `libs/itcm/` and `libs/autoload_2/` |
+| `tools/` | Build scripts and analysis tools; `tools/project.py` has the game's settings |
+| `docs/` | Notes on the codebase, the compiler and decompiling |
+| `progress/` | The progress graph and its history |
+| `extract/`, `build/` | Your ROM, its extracted files and the build output (never committed) |
 
 ## Headers
 - Each file's header declares what that file defines and the types it uses; a .c or .cpp includes its own header
@@ -12,8 +20,7 @@
 - A declaration enters a header only when the code uses it.
 
 ## Naming
-- Placeholders until a name is known: func_<addr> (func_ov<NNN>_<addr> in overlays), data_<addr>, UnkStruct_<addr>
-  classes and mUnk_<offset> members.
+- Placeholders until a name is known: `Unk<addr>` types and `mUnk_<offset>` members, mostly in library code.
 - Game code is written as C++ classes where the code shows one; symbols.txt holds the mangled names.
 - Members start with m and a capital letter.
 
