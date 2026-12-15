@@ -46,94 +46,115 @@ enum {
 };
 
 enum {
-    HANDLER_ADVANCE_PRESSED_PROGRESS,
-    HANDLER_START_SLIDE_FROM_TOP,
-    HANDLER_START_SLIDE_FROM_BOTTOM,
-    HANDLER_START_SLIDE_FROM_LEFT,
+    HANDLER_ADVANCE_SLIDE_THEN_ENABLE,
     HANDLER_START_SLIDE_FROM_RIGHT,
-    HANDLER_START_GROW_THEN_PULSE_WITH_BURST_FOR_ENTRANCE_STYLE5,
-    HANDLER_DRAW_ENTRIES_SHRINK_IN_THEN_ROCK_FOR_ENTRANCE_STYLE7,
+    HANDLER_ADVANCE_SLIDE_HORIZONTAL,
 };
 
 enum {
-    HANDLER_START_GROW_THEN_PULSE_WITH_BURST_FOR_ENTRANCE_STYLE9,
-    HANDLER_START_SHRINK_IN_THEN_ROCK_FOR_ENTRANCE_STYLE10,
-};
-
-enum {
-    HANDLER_START_SLIDE_FROM_ABOVE_SCREEN,
-    HANDLER_ADVANCE_GROW_THEN_PULSE_FOR_ENTRANCE_STYLE8,
+    HANDLER_DRAW_ENTRIES_BIG_GROW_THEN_PULSE,
+    HANDLER_START_GROW_THEN_PULSE_WITH_BURST3,
+    HANDLER_START_GROW_THEN_PULSE_WITH_BURST2,
+    HANDLER_START_SHRINK_IN_THEN_ROCK2,
+    HANDLER_START_GROW_THEN_PULSE,
+    HANDLER_START_GROW_THEN_PULSE_WITH_BURST,
+    HANDLER_START_SHRINK_IN_THEN_ROCK,
+    HANDLER_START_GROW_AND_SLIDE,
+    HANDLER_DRAW_ENTRIES_SHRINK_IN_THEN_ROCK,
+    HANDLER_ADVANCE_GROW_THEN_PULSE,
     HANDLER_DRAW_PRESSED_ENTRY,
     HANDLER_START_SLIDE_DOWN_AND_BOB,
-    HANDLER_ADVANCE_SLIDE_DOWN_THEN_BOB_FOR_ENTRANCE_STYLE15,
-    HANDLER_ADVANCE_SLIDE_VERTICAL_FOR_ENTRANCE_STYLE1,
+    HANDLER_ADVANCE_SLIDE_DOWN_THEN_BOB2,
+    HANDLER_ADVANCE_SLIDE_VERTICAL2,
     HANDLER_ADVANCE_SLIDE_VERTICAL,
-    HANDLER_ADVANCE_SLIDE_THEN_ENABLE_FOR_ENTRANCE_STYLE3,
-    HANDLER_ADVANCE_SLIDE_DOWN_THEN_BOB_FROM_START_SLIDE_DOWN_AND_BOB,
-    HANDLER_ADVANCE_GROW_THEN_PULSE_FOR_ENTRANCE_STYLE5,
-};
-
-enum {
-    HANDLER_ADVANCE_SHRINK_IN_THEN_ROCK_FOR_ENTRANCE_STYLE7,
-    HANDLER_ADVANCE_GROW_THEN_PULSE_FOR_ENTRANCE_STYLE9,
-};
-
-enum {
-    HANDLER_START_GROW_AND_SLIDE,
-    HANDLER_START_GROW_THEN_PULSE,
-};
-
-enum {
-    HANDLER_DRAW_ENTRIES_AND_PLAYER_MARKER,
-    HANDLER_DRAW_ENTRIES_GROW_THEN_PULSE_FOR_ENTRANCE_STYLE5,
-    HANDLER_DRAW_ENTRIES_BIG_GROW_THEN_PULSE,
-};
-
-enum {
+    HANDLER_ADVANCE_SLIDE_THEN_ENABLE2,
+    HANDLER_ADVANCE_SLIDE_DOWN_THEN_BOB,
+    HANDLER_ADVANCE_GROW_THEN_PULSE3,
+    HANDLER_ADVANCE_FRAMES_THEN_SLIDE_AND_ROCK,
+    HANDLER_DRAW_ENTRIES_AND_PLAYER_ENTRIES,
+    HANDLER_DRAW_ENTRIES_ROCKING,
+    HANDLER_DRAW_UNPRESSED_ENTRY,
+    HANDLER_ADVANCE_SHRINK_IN_THEN_ROCK2,
+    HANDLER_START_SLIDE_FROM_ABOVE_SCREEN,
+    HANDLER_START_SLIDE_FROM_LEFT,
+    HANDLER_ADVANCE_SHRINK_IN_THEN_ROCK,
+    HANDLER_ADVANCE_PRESSED_PROGRESS,
+    HANDLER_DRAW_ENTRIES_GROW_THEN_PULSE22,
+    HANDLER_ADVANCE_PROGRESS_CYCLE2,
+    HANDLER_DRAW_ENTRIES_SHRINK_IN_THEN_ROCK2,
+    HANDLER_DRAW_ENTRIES_GROW_THEN_PULSE2,
     HANDLER_DRAW_ENTRIES_GROW_THEN_PULSE,
-    HANDLER_DRAW_ENTRIES_SHRINK_IN_THEN_ROCK,
+    HANDLER_START_SLIDE_FROM_RIGHT_AND_PROGRESS,
     HANDLER_NOP_HANDLER,
     HANDLER_DRAW_ENTRIES_AND_NUMBER,
     HANDLER_DRAW_ENTRIES_BOBBING,
 };
 
 enum {
-    HANDLER_DRAW_ENTRY_BY_TIMER,
-    HANDLER_ADVANCE_WITH_DRAG_AND_GRAVITY,
-};
-
-enum {
-    HANDLER_START_GROW_THEN_PULSE_WITH_BURST_FOR_ENTRANCE_STYLE6,
-    HANDLER_ADVANCE_SHRINK_IN_THEN_ROCK_FOR_ENTRANCE_STYLE10,
-    HANDLER_ADVANCE_PROGRESS_CYCLE2,
-    HANDLER_START_SHRINK_IN_THEN_ROCK_FOR_ENTRANCE_STYLE7,
-    HANDLER_START_SLIDE_FROM_RIGHT_AND_PROGRESS,
-    HANDLER_ADVANCE_GROW_THEN_PULSE_FOR_ENTRANCE_STYLE6,
-};
-
-enum {
+    HANDLER_ADVANCE_GROW_AND_SLIDE_THEN_BURST,
     HANDLER_ADVANCE_PROGRESS_CYCLE,
-    HANDLER_DRAW_ENTRIES_GROW_THEN_PULSE_FOR_ENTRANCE_STYLE8,
-    HANDLER_DRAW_ENTRIES_ROCKING,
+    HANDLER_START_SLIDE_FROM_BOTTOM,
+    HANDLER_DRAW_ENTRIES_AND_PLAYER_MARKER,
+    HANDLER_START_SLIDE_FROM_TOP,
+    HANDLER_DRAW_ENTRIES_PULSE,
     HANDLER_DRAW_ENTRIES_GROW_AND_SPREAD,
+    HANDLER_ADVANCE_GROW_THEN_PULSE2,
 };
 
-inline TouchButtonFn TouchButton::GetAdvanceFramesThenSlideAndRockFunc() {
-    return &TouchButton::AdvanceFramesThenSlideAndRock;
-}
+inline Particle::Particle() {}
 
-const FirstTileTable gSlotFirstTiles = {{0x380, 0x300, 0x340}};
-
-inline TouchButtonFn TouchButton::GetDrawUnpressedEntryFunc() {
-    return &TouchButton::DrawUnpressedEntry;
-}
-
+u8 gTileSlotInUse[2][3];
+s16 gSlideSpeedPerCall = 0x10;
+s32 gShownPlayerMask;
 TouchButton gButtons[6];
-
-inline TouchButtonFn TouchButton::GetDrawEntriesPulseFunc() {
-    return &TouchButton::DrawEntriesPulse;
-}
-
+const u8 *gKindChars[47] = {gKindChars0,
+                            NULL,
+                            NULL,
+                            gKind3Chars,
+                            gKind4Chars,
+                            gKind5Chars,
+                            gKind6Chars,
+                            gKind7Chars,
+                            gKind8Chars,
+                            gKind9Chars,
+                            gKind10Chars,
+                            gKind11Chars,
+                            gKind12Chars,
+                            gKind13Chars,
+                            gKind14Chars,
+                            gKind15Chars,
+                            gKind16Chars,
+                            gKind17Chars,
+                            gKind18Chars,
+                            gKind19Chars,
+                            gKind20Chars,
+                            gKind21Chars,
+                            gKind22Chars,
+                            gKind23Chars,
+                            gKind24Chars,
+                            gKind25Chars,
+                            gKind26Chars,
+                            gKind27Chars,
+                            gParticipantKindChars,
+                            gParticipantKindChars,
+                            gParticipantKindChars,
+                            gParticipantKindChars,
+                            gKindsAfterParticipantChars,
+                            gKindsAfterParticipantChars,
+                            gKindsAfterParticipantChars,
+                            gKindsAfterParticipantChars,
+                            gKindsAfterParticipantChars,
+                            gKindsAfterParticipantChars,
+                            gKindsAfterParticipantChars,
+                            gKind39Chars,
+                            gKind40Chars,
+                            gKind41Chars,
+                            gKind42Chars,
+                            gKind43Chars,
+                            gKind44Chars,
+                            gKind45Chars,
+                            gPlayerEntriesChars};
+s32 gWasKindOneOrTwoPressed;
 OamSourceEntry *gKindEntryLists[47] = {
     gButtonEntryLists[0],
     gButtonEntryLists[2],
@@ -183,83 +204,18 @@ OamSourceEntry *gKindEntryLists[47] = {
     gKindEntryList45,
     gPlayerEntryLists[0],
 };
-
-const u8 *gKindChars[47] = {gKindChars0,
-                            NULL,
-                            NULL,
-                            gKind3Chars,
-                            gKind4Chars,
-                            gKind5Chars,
-                            gKind6Chars,
-                            gKind7Chars,
-                            gKind8Chars,
-                            gKind9Chars,
-                            gKind10Chars,
-                            gKind11Chars,
-                            gKind12Chars,
-                            gKind13Chars,
-                            gKind14Chars,
-                            gKind15Chars,
-                            gKind16Chars,
-                            gKind17Chars,
-                            gKind18Chars,
-                            gKind19Chars,
-                            gKind20Chars,
-                            gKind21Chars,
-                            gKind22Chars,
-                            gKind23Chars,
-                            gKind24Chars,
-                            gKind25Chars,
-                            gKind26Chars,
-                            gKind27Chars,
-                            gParticipantKindChars,
-                            gParticipantKindChars,
-                            gParticipantKindChars,
-                            gParticipantKindChars,
-                            gKindsAfterParticipantChars,
-                            gKindsAfterParticipantChars,
-                            gKindsAfterParticipantChars,
-                            gKindsAfterParticipantChars,
-                            gKindsAfterParticipantChars,
-                            gKindsAfterParticipantChars,
-                            gKindsAfterParticipantChars,
-                            gKind39Chars,
-                            gKind40Chars,
-                            gKind41Chars,
-                            gKind42Chars,
-                            gKind43Chars,
-                            gKind44Chars,
-                            gKind45Chars,
-                            gPlayerEntriesChars};
-
-inline Particle::Particle() {}
-
+const FirstTileTable gSlotFirstTiles = {{0x380, 0x300, 0x340}};
 Particle gParticles[64];
-
-inline TouchButtonFn TouchButton::GetAdvanceGrowAndSlideThenBurstFunc() {
-    return &TouchButton::AdvanceGrowAndSlideThenBurst;
-}
-
-inline ParticleFn Particle::HandlerForGroup1(s32 use) {
+inline ParticleFn Particle::HandlerFor(s32 use) {
     return use == HANDLER_ADVANCE_BETWEEN_POINTS ? &Particle::AdvanceBetweenPoints
            : &Particle::DrawFixedEntry;
 }
-
-inline TouchButtonFn TouchButton::GetAdvanceSlideThenEnableFunc() {
-    return &TouchButton::AdvanceSlideThenEnable;
+inline TouchButtonFn TouchButton::HandlerForGroup1(s32 use) {
+    return use == HANDLER_ADVANCE_SLIDE_HORIZONTAL ? &TouchButton::AdvanceSlideHorizontal
+           : use == HANDLER_ADVANCE_SLIDE_THEN_ENABLE ? &TouchButton::AdvanceSlideThenEnable
+           : &TouchButton::StartSlideFromRight;
 }
-
-u8 gTileSlotInUse[2][3];
-
-inline TouchButtonFn TouchButton::GetAdvanceSlideHorizontalFunc() {
-    return &TouchButton::AdvanceSlideHorizontal;
-}
-
-ParticleFn gParticleAdvanceFuncs[2] = {
-    Particle::HandlerForGroup2(HANDLER_ADVANCE_WITH_DRAG_AND_GRAVITY),
-    Particle::HandlerForGroup1(HANDLER_ADVANCE_BETWEEN_POINTS),
-};
-
+s32 gIsPressEnabled = 1;
 static inline BOOL IsPressedProgressAtEnd(TouchButton *touchButton) {
     if (touchButton->mHandlerFunc == &TouchButton::AdvancePressedProgress) {
         if (touchButton->mProgress == touchButton->mProgressEnd) {
@@ -268,17 +224,10 @@ static inline BOOL IsPressedProgressAtEnd(TouchButton *touchButton) {
     }
     return FALSE;
 }
-
-inline TouchButtonFn TouchButton::HandlerForGroup1(s32 use) {
-    return use == HANDLER_DRAW_ENTRIES_SHRINK_IN_THEN_ROCK_FOR_ENTRANCE_STYLE7 ? &TouchButton::DrawEntriesShrinkInThenRock2
-           : use == HANDLER_START_GROW_THEN_PULSE_WITH_BURST_FOR_ENTRANCE_STYLE5 ? &TouchButton::StartGrowThenPulseWithBurst
-           : use == HANDLER_START_SLIDE_FROM_RIGHT ? &TouchButton::StartSlideFromRight
-           : use == HANDLER_START_SLIDE_FROM_LEFT ? &TouchButton::StartSlideFromLeft
-           : use == HANDLER_START_SLIDE_FROM_BOTTOM ? &TouchButton::StartSlideFromBottom
-           : use == HANDLER_ADVANCE_PRESSED_PROGRESS ? &TouchButton::AdvancePressedProgress
-           : &TouchButton::StartSlideFromTop;
-}
-
+ParticleFn gParticleAdvanceFuncs[2] = {
+    &Particle::AdvanceWithDragAndGravity,
+    Particle::HandlerFor(HANDLER_ADVANCE_BETWEEN_POINTS),
+};
 void AddToParticlePool(s32 kind, s16 frames, PlaneVector *position, PlaneVector *velocityOrStartPos,
                        PlaneVector *gravityOrEndPos, void (*arrivalFunc)()) {
     s32 i;
@@ -354,135 +303,57 @@ void Particle::DrawEntryByTimer() {
 }
 
 inline TouchButtonFn TouchButton::HandlerForGroup2(s32 use) {
-    return use == HANDLER_START_GROW_THEN_PULSE_WITH_BURST_FOR_ENTRANCE_STYLE9 ? &TouchButton::StartGrowThenPulseWithBurst
-           : &TouchButton::StartShrinkInThenRock;
-}
-
-s32 gShownPlayerMask;
-
-inline TouchButtonFn TouchButton::HandlerForGroup3(s32 use) {
-    return use == HANDLER_ADVANCE_GROW_THEN_PULSE_FOR_ENTRANCE_STYLE5 ? &TouchButton::AdvanceGrowThenPulse
-           : use == HANDLER_ADVANCE_SLIDE_DOWN_THEN_BOB_FROM_START_SLIDE_DOWN_AND_BOB ? &TouchButton::AdvanceSlideDownThenBob
-           : use == HANDLER_ADVANCE_SLIDE_THEN_ENABLE_FOR_ENTRANCE_STYLE3 ? &TouchButton::AdvanceSlideThenEnable2
-           : use == HANDLER_ADVANCE_SLIDE_VERTICAL ? &TouchButton::AdvanceSlideVertical
-           : use == HANDLER_ADVANCE_SLIDE_VERTICAL_FOR_ENTRANCE_STYLE1 ? &TouchButton::AdvanceSlideVertical2
-           : use == HANDLER_ADVANCE_SLIDE_DOWN_THEN_BOB_FOR_ENTRANCE_STYLE15 ? &TouchButton::AdvanceSlideDownThenBob
-           : use == HANDLER_START_SLIDE_DOWN_AND_BOB ? &TouchButton::StartSlideDownAndBob
-           : use == HANDLER_DRAW_PRESSED_ENTRY ? &TouchButton::DrawPressedEntry
-           : use == HANDLER_START_SLIDE_FROM_ABOVE_SCREEN ? &TouchButton::StartSlideFromAboveScreen
-           : &TouchButton::AdvanceGrowThenPulse;
-}
-
-ParticleFn gParticleDrawFuncs[2] = {
-    Particle::HandlerForGroup2(HANDLER_DRAW_ENTRY_BY_TIMER),
-    Particle::HandlerForGroup1(HANDLER_DRAW_FIXED_ENTRY),
-};
-
-inline TouchButtonFn TouchButton::HandlerForGroup4(s32 use) {
-    return use == HANDLER_ADVANCE_SHRINK_IN_THEN_ROCK_FOR_ENTRANCE_STYLE7 ? &TouchButton::AdvanceShrinkInThenRock
-           : &TouchButton::AdvanceGrowThenPulse;
-}
-
-TouchButtonFn gStyleStartFuncs[16] = {
-    0,
-    TouchButton::HandlerForGroup1(HANDLER_START_SLIDE_FROM_TOP),
-    TouchButton::HandlerForGroup1(HANDLER_START_SLIDE_FROM_BOTTOM),
-    TouchButton::HandlerForGroup1(HANDLER_START_SLIDE_FROM_LEFT),
-    TouchButton::HandlerForGroup1(HANDLER_START_SLIDE_FROM_RIGHT),
-    TouchButton::HandlerForGroup1(HANDLER_START_GROW_THEN_PULSE_WITH_BURST_FOR_ENTRANCE_STYLE5),
-    TouchButton::HandlerForGroup8(HANDLER_START_GROW_THEN_PULSE_WITH_BURST_FOR_ENTRANCE_STYLE6),
-    TouchButton::HandlerForGroup8(HANDLER_START_SHRINK_IN_THEN_ROCK_FOR_ENTRANCE_STYLE7),
-    TouchButton::HandlerForGroup5(HANDLER_START_GROW_THEN_PULSE),
-    TouchButton::HandlerForGroup2(HANDLER_START_GROW_THEN_PULSE_WITH_BURST_FOR_ENTRANCE_STYLE9),
-    TouchButton::HandlerForGroup2(HANDLER_START_SHRINK_IN_THEN_ROCK_FOR_ENTRANCE_STYLE10),
-    TouchButton::HandlerForGroup5(HANDLER_START_GROW_AND_SLIDE),
-    TouchButton::HandlerForGroup3(HANDLER_START_SLIDE_FROM_ABOVE_SCREEN),
-    TouchButton::HandlerForGroup7(HANDLER_NOP_HANDLER),
-    TouchButton::HandlerForGroup8(HANDLER_START_SLIDE_FROM_RIGHT_AND_PROGRESS),
-    TouchButton::HandlerForGroup3(HANDLER_START_SLIDE_DOWN_AND_BOB),
-};
-
-s16 gSlideSpeedPerCall = 0x10;
-
-inline TouchButtonFn TouchButton::HandlerForGroup5(s32 use) {
-    return use == HANDLER_START_GROW_AND_SLIDE ? &TouchButton::StartGrowAndSlide
-           : &TouchButton::StartGrowThenPulse;
-}
-
-s32 gWasKindOneOrTwoPressed;
-
-inline TouchButtonFn TouchButton::HandlerForGroup6(s32 use) {
-    return use == HANDLER_DRAW_ENTRIES_BIG_GROW_THEN_PULSE ? &TouchButton::DrawEntriesBigGrowThenPulse
-           : use == HANDLER_DRAW_ENTRIES_AND_PLAYER_MARKER ? &TouchButton::DrawEntriesAndPlayerMarker
-           : &TouchButton::DrawEntriesGrowThenPulse2;
-}
-
-s32 gIsPressEnabled = 1;
-
-TouchButtonFn gStyleAdvanceFuncs[16] = {
-    0,
-    TouchButton::HandlerForGroup3(HANDLER_ADVANCE_SLIDE_VERTICAL_FOR_ENTRANCE_STYLE1),
-    TouchButton::HandlerForGroup3(HANDLER_ADVANCE_SLIDE_VERTICAL),
-    TouchButton::HandlerForGroup3(HANDLER_ADVANCE_SLIDE_THEN_ENABLE_FOR_ENTRANCE_STYLE3),
-    TouchButton::GetAdvanceSlideThenEnableFunc(),
-    TouchButton::HandlerForGroup3(HANDLER_ADVANCE_GROW_THEN_PULSE_FOR_ENTRANCE_STYLE5),
-    TouchButton::HandlerForGroup8(HANDLER_ADVANCE_GROW_THEN_PULSE_FOR_ENTRANCE_STYLE6),
-    TouchButton::HandlerForGroup4(HANDLER_ADVANCE_SHRINK_IN_THEN_ROCK_FOR_ENTRANCE_STYLE7),
-    TouchButton::HandlerForGroup3(HANDLER_ADVANCE_GROW_THEN_PULSE_FOR_ENTRANCE_STYLE8),
-    TouchButton::HandlerForGroup4(HANDLER_ADVANCE_GROW_THEN_PULSE_FOR_ENTRANCE_STYLE9),
-    TouchButton::HandlerForGroup8(HANDLER_ADVANCE_SHRINK_IN_THEN_ROCK_FOR_ENTRANCE_STYLE10),
-    TouchButton::GetAdvanceGrowAndSlideThenBurstFunc(),
-    TouchButton::GetAdvanceFramesThenSlideAndRockFunc(),
-    0,
-    TouchButton::GetAdvanceSlideHorizontalFunc(),
-    TouchButton::HandlerForGroup3(HANDLER_ADVANCE_SLIDE_DOWN_THEN_BOB_FOR_ENTRANCE_STYLE15),
-};
-
-inline TouchButtonFn TouchButton::HandlerForGroup7(s32 use) {
     return use == HANDLER_DRAW_ENTRIES_BOBBING ? &TouchButton::DrawEntriesBobbing
            : use == HANDLER_DRAW_ENTRIES_AND_NUMBER ? &TouchButton::DrawEntriesAndNumber
            : use == HANDLER_NOP_HANDLER ? &TouchButton::NopHandler
-           : use == HANDLER_DRAW_ENTRIES_GROW_THEN_PULSE ? &TouchButton::DrawEntriesGrowThenPulse
-           : &TouchButton::DrawEntriesShrinkInThenRock;
-}
-
-inline ParticleFn Particle::HandlerForGroup2(s32 use) {
-    return use == HANDLER_DRAW_ENTRY_BY_TIMER ? &Particle::DrawEntryByTimer
-           : &Particle::AdvanceWithDragAndGravity;
-}
-
-inline TouchButtonFn TouchButton::GetDrawEntriesAndPlayerEntriesFunc() {
-    return &TouchButton::DrawEntriesAndPlayerEntries;
-}
-
-TouchButtonFn gStyleDrawFuncs[16] = {
-    0,
-    0,
-    0,
-    0,
-    0,
-    TouchButton::HandlerForGroup6(HANDLER_DRAW_ENTRIES_GROW_THEN_PULSE_FOR_ENTRANCE_STYLE5),
-    TouchButton::HandlerForGroup6(HANDLER_DRAW_ENTRIES_BIG_GROW_THEN_PULSE),
-    TouchButton::HandlerForGroup1(HANDLER_DRAW_ENTRIES_SHRINK_IN_THEN_ROCK_FOR_ENTRANCE_STYLE7),
-    TouchButton::HandlerForGroup9(HANDLER_DRAW_ENTRIES_GROW_THEN_PULSE_FOR_ENTRANCE_STYLE8),
-    TouchButton::HandlerForGroup7(HANDLER_DRAW_ENTRIES_GROW_THEN_PULSE),
-    TouchButton::HandlerForGroup7(HANDLER_DRAW_ENTRIES_SHRINK_IN_THEN_ROCK),
-    TouchButton::HandlerForGroup9(HANDLER_DRAW_ENTRIES_GROW_AND_SPREAD),
-    0,
-    TouchButton::HandlerForGroup7(HANDLER_DRAW_ENTRIES_AND_NUMBER),
-    0,
-    TouchButton::HandlerForGroup7(HANDLER_DRAW_ENTRIES_BOBBING),
-};
-
-inline TouchButtonFn TouchButton::HandlerForGroup8(s32 use) {
-    return use == HANDLER_ADVANCE_GROW_THEN_PULSE_FOR_ENTRANCE_STYLE6 ? &TouchButton::AdvanceGrowThenPulse
            : use == HANDLER_START_SLIDE_FROM_RIGHT_AND_PROGRESS ? &TouchButton::StartSlideFromRightAndProgress
-           : use == HANDLER_START_SHRINK_IN_THEN_ROCK_FOR_ENTRANCE_STYLE7 ? &TouchButton::StartShrinkInThenRock
+           : use == HANDLER_DRAW_ENTRIES_GROW_THEN_PULSE ? &TouchButton::DrawEntriesGrowThenPulse
+           : use == HANDLER_DRAW_ENTRIES_GROW_THEN_PULSE2 ? &TouchButton::DrawEntriesGrowThenPulse2
+           : use == HANDLER_DRAW_ENTRIES_SHRINK_IN_THEN_ROCK2 ? &TouchButton::DrawEntriesShrinkInThenRock2
            : use == HANDLER_ADVANCE_PROGRESS_CYCLE2 ? &TouchButton::AdvanceProgressCycle2
-           : use == HANDLER_START_GROW_THEN_PULSE_WITH_BURST_FOR_ENTRANCE_STYLE6 ? &TouchButton::StartGrowThenPulseWithBurst
-           : &TouchButton::AdvanceShrinkInThenRock;
+           : use == HANDLER_DRAW_ENTRIES_GROW_THEN_PULSE22 ? &TouchButton::DrawEntriesGrowThenPulse2
+           : use == HANDLER_ADVANCE_PRESSED_PROGRESS ? &TouchButton::AdvancePressedProgress
+           : use == HANDLER_ADVANCE_SHRINK_IN_THEN_ROCK ? &TouchButton::AdvanceShrinkInThenRock
+           : use == HANDLER_START_SLIDE_FROM_LEFT ? &TouchButton::StartSlideFromLeft
+           : use == HANDLER_START_SLIDE_FROM_ABOVE_SCREEN ? &TouchButton::StartSlideFromAboveScreen
+           : use == HANDLER_ADVANCE_SHRINK_IN_THEN_ROCK2 ? &TouchButton::AdvanceShrinkInThenRock
+           : use == HANDLER_DRAW_UNPRESSED_ENTRY ? &TouchButton::DrawUnpressedEntry
+           : use == HANDLER_DRAW_ENTRIES_ROCKING ? &TouchButton::DrawEntriesRocking
+           : use == HANDLER_DRAW_ENTRIES_AND_PLAYER_ENTRIES ? &TouchButton::DrawEntriesAndPlayerEntries
+           : use == HANDLER_ADVANCE_FRAMES_THEN_SLIDE_AND_ROCK ? &TouchButton::AdvanceFramesThenSlideAndRock
+           : use == HANDLER_ADVANCE_GROW_THEN_PULSE3 ? &TouchButton::AdvanceGrowThenPulse
+           : use == HANDLER_ADVANCE_SLIDE_DOWN_THEN_BOB ? &TouchButton::AdvanceSlideDownThenBob
+           : use == HANDLER_ADVANCE_SLIDE_THEN_ENABLE2 ? &TouchButton::AdvanceSlideThenEnable2
+           : use == HANDLER_ADVANCE_SLIDE_VERTICAL ? &TouchButton::AdvanceSlideVertical
+           : use == HANDLER_ADVANCE_SLIDE_VERTICAL2 ? &TouchButton::AdvanceSlideVertical2
+           : use == HANDLER_ADVANCE_SLIDE_DOWN_THEN_BOB2 ? &TouchButton::AdvanceSlideDownThenBob
+           : use == HANDLER_START_SLIDE_DOWN_AND_BOB ? &TouchButton::StartSlideDownAndBob
+           : use == HANDLER_DRAW_PRESSED_ENTRY ? &TouchButton::DrawPressedEntry
+           : use == HANDLER_ADVANCE_GROW_THEN_PULSE ? &TouchButton::AdvanceGrowThenPulse
+           : use == HANDLER_DRAW_ENTRIES_SHRINK_IN_THEN_ROCK ? &TouchButton::DrawEntriesShrinkInThenRock
+           : use == HANDLER_START_GROW_AND_SLIDE ? &TouchButton::StartGrowAndSlide
+           : use == HANDLER_START_SHRINK_IN_THEN_ROCK ? &TouchButton::StartShrinkInThenRock
+           : use == HANDLER_START_GROW_THEN_PULSE_WITH_BURST ? &TouchButton::StartGrowThenPulseWithBurst
+           : use == HANDLER_START_GROW_THEN_PULSE ? &TouchButton::StartGrowThenPulse
+           : use == HANDLER_START_SHRINK_IN_THEN_ROCK2 ? &TouchButton::StartShrinkInThenRock
+           : use == HANDLER_START_GROW_THEN_PULSE_WITH_BURST2 ? &TouchButton::StartGrowThenPulseWithBurst
+           : use == HANDLER_DRAW_ENTRIES_BIG_GROW_THEN_PULSE ? &TouchButton::DrawEntriesBigGrowThenPulse
+           : &TouchButton::StartGrowThenPulseWithBurst;
 }
-
+ParticleFn gParticleDrawFuncs[2] = {
+    &Particle::DrawEntryByTimer,
+    Particle::HandlerFor(HANDLER_DRAW_FIXED_ENTRY),
+};
+inline TouchButtonFn TouchButton::HandlerForGroup3(s32 use) {
+    return use == HANDLER_ADVANCE_GROW_THEN_PULSE2 ? &TouchButton::AdvanceGrowThenPulse
+           : use == HANDLER_DRAW_ENTRIES_GROW_AND_SPREAD ? &TouchButton::DrawEntriesGrowAndSpread
+           : use == HANDLER_DRAW_ENTRIES_PULSE ? &TouchButton::DrawEntriesPulse
+           : use == HANDLER_START_SLIDE_FROM_TOP ? &TouchButton::StartSlideFromTop
+           : use == HANDLER_DRAW_ENTRIES_AND_PLAYER_MARKER ? &TouchButton::DrawEntriesAndPlayerMarker
+           : use == HANDLER_START_SLIDE_FROM_BOTTOM ? &TouchButton::StartSlideFromBottom
+           : use == HANDLER_ADVANCE_GROW_AND_SLIDE_THEN_BURST ? &TouchButton::AdvanceGrowAndSlideThenBurst
+           : &TouchButton::AdvanceProgressCycle;
+}
 void Particle::DrawFixedEntry() {
     s32 column = mPos.mX >> 12;
     s32 row = mPos.mY >> 12;
@@ -766,8 +637,8 @@ void TouchButton::StartPressed() {
     }
     mProgress = 0;
     mProgressEnd = 0x10000;
-    mHandlerFunc = HandlerForGroup1(HANDLER_ADVANCE_PRESSED_PROGRESS);
-    mDrawFunc = HandlerForGroup3(HANDLER_DRAW_PRESSED_ENTRY);
+    mHandlerFunc = HandlerForGroup2(HANDLER_ADVANCE_PRESSED_PROGRESS);
+    mDrawFunc = HandlerForGroup2(HANDLER_DRAW_PRESSED_ENTRY);
 }
 
 void TouchButton::AdvancePressedProgress() {
@@ -926,8 +797,8 @@ void TouchButton::StartPulseWithBurst() {
     s32 i;
     mProgress = 0;
     mProgressEnd = (mEntryCount + 1) << 14;
-    mHandlerFunc = HandlerForGroup8(HANDLER_ADVANCE_PROGRESS_CYCLE2);
-    mDrawFunc = GetDrawEntriesPulseFunc();
+    mHandlerFunc = HandlerForGroup2(HANDLER_ADVANCE_PROGRESS_CYCLE2);
+    mDrawFunc = HandlerForGroup3(HANDLER_DRAW_ENTRIES_PULSE);
     PlaneVector rotatingVelocity;
     rotatingVelocity.mX = 0;
     rotatingVelocity.mY = -0x2000;
@@ -949,13 +820,60 @@ void TouchButton::StartPulseWithBurst() {
     }
 }
 
-inline TouchButtonFn TouchButton::HandlerForGroup9(s32 use) {
-    return use == HANDLER_DRAW_ENTRIES_GROW_AND_SPREAD ? &TouchButton::DrawEntriesGrowAndSpread
-           : use == HANDLER_DRAW_ENTRIES_ROCKING ? &TouchButton::DrawEntriesRocking
-           : use == HANDLER_ADVANCE_PROGRESS_CYCLE ? &TouchButton::AdvanceProgressCycle
-           : &TouchButton::DrawEntriesGrowThenPulse2;
-}
-
+TouchButtonFn gStyleStartFuncs[16] = {
+    0,
+    TouchButton::HandlerForGroup3(HANDLER_START_SLIDE_FROM_TOP),
+    TouchButton::HandlerForGroup3(HANDLER_START_SLIDE_FROM_BOTTOM),
+    TouchButton::HandlerForGroup2(HANDLER_START_SLIDE_FROM_LEFT),
+    TouchButton::HandlerForGroup1(HANDLER_START_SLIDE_FROM_RIGHT),
+    TouchButton::HandlerForGroup2(HANDLER_START_GROW_THEN_PULSE_WITH_BURST3),
+    TouchButton::HandlerForGroup2(HANDLER_START_GROW_THEN_PULSE_WITH_BURST2),
+    TouchButton::HandlerForGroup2(HANDLER_START_SHRINK_IN_THEN_ROCK2),
+    TouchButton::HandlerForGroup2(HANDLER_START_GROW_THEN_PULSE),
+    TouchButton::HandlerForGroup2(HANDLER_START_GROW_THEN_PULSE_WITH_BURST),
+    TouchButton::HandlerForGroup2(HANDLER_START_SHRINK_IN_THEN_ROCK),
+    TouchButton::HandlerForGroup2(HANDLER_START_GROW_AND_SLIDE),
+    TouchButton::HandlerForGroup2(HANDLER_START_SLIDE_FROM_ABOVE_SCREEN),
+    TouchButton::HandlerForGroup2(HANDLER_NOP_HANDLER),
+    TouchButton::HandlerForGroup2(HANDLER_START_SLIDE_FROM_RIGHT_AND_PROGRESS),
+    TouchButton::HandlerForGroup2(HANDLER_START_SLIDE_DOWN_AND_BOB),
+};
+TouchButtonFn gStyleAdvanceFuncs[16] = {
+    0,
+    TouchButton::HandlerForGroup2(HANDLER_ADVANCE_SLIDE_VERTICAL2),
+    TouchButton::HandlerForGroup2(HANDLER_ADVANCE_SLIDE_VERTICAL),
+    TouchButton::HandlerForGroup2(HANDLER_ADVANCE_SLIDE_THEN_ENABLE2),
+    TouchButton::HandlerForGroup1(HANDLER_ADVANCE_SLIDE_THEN_ENABLE),
+    TouchButton::HandlerForGroup2(HANDLER_ADVANCE_GROW_THEN_PULSE3),
+    TouchButton::HandlerForGroup3(HANDLER_ADVANCE_GROW_THEN_PULSE2),
+    TouchButton::HandlerForGroup2(HANDLER_ADVANCE_SHRINK_IN_THEN_ROCK2),
+    TouchButton::HandlerForGroup2(HANDLER_ADVANCE_GROW_THEN_PULSE),
+    &TouchButton::AdvanceGrowThenPulse,
+    TouchButton::HandlerForGroup2(HANDLER_ADVANCE_SHRINK_IN_THEN_ROCK),
+    TouchButton::HandlerForGroup3(HANDLER_ADVANCE_GROW_AND_SLIDE_THEN_BURST),
+    TouchButton::HandlerForGroup2(HANDLER_ADVANCE_FRAMES_THEN_SLIDE_AND_ROCK),
+    0,
+    TouchButton::HandlerForGroup1(HANDLER_ADVANCE_SLIDE_HORIZONTAL),
+    TouchButton::HandlerForGroup2(HANDLER_ADVANCE_SLIDE_DOWN_THEN_BOB2),
+};
+TouchButtonFn gStyleDrawFuncs[16] = {
+    0,
+    0,
+    0,
+    0,
+    0,
+    TouchButton::HandlerForGroup2(HANDLER_DRAW_ENTRIES_GROW_THEN_PULSE22),
+    TouchButton::HandlerForGroup2(HANDLER_DRAW_ENTRIES_BIG_GROW_THEN_PULSE),
+    TouchButton::HandlerForGroup2(HANDLER_DRAW_ENTRIES_SHRINK_IN_THEN_ROCK2),
+    TouchButton::HandlerForGroup2(HANDLER_DRAW_ENTRIES_GROW_THEN_PULSE2),
+    TouchButton::HandlerForGroup2(HANDLER_DRAW_ENTRIES_GROW_THEN_PULSE),
+    TouchButton::HandlerForGroup2(HANDLER_DRAW_ENTRIES_SHRINK_IN_THEN_ROCK),
+    TouchButton::HandlerForGroup3(HANDLER_DRAW_ENTRIES_GROW_AND_SPREAD),
+    0,
+    TouchButton::HandlerForGroup2(HANDLER_DRAW_ENTRIES_AND_NUMBER),
+    0,
+    TouchButton::HandlerForGroup2(HANDLER_DRAW_ENTRIES_BOBBING),
+};
 void TouchButton::AdvanceProgressCycle2() {
     if (ApproachTargetValue(&mProgress, mProgressEnd, 0x1000)) {
         mProgress = 0;
@@ -1004,8 +922,8 @@ void TouchButton::AdvanceFramesThenSlideAndRock() {
 void TouchButton::EnterRockingState() {
     mProgress = 0;
     mProgressEnd = 0x27000;
-    mHandlerFunc = HandlerForGroup9(HANDLER_ADVANCE_PROGRESS_CYCLE);
-    mDrawFunc = HandlerForGroup9(HANDLER_DRAW_ENTRIES_ROCKING);
+    mHandlerFunc = HandlerForGroup3(HANDLER_ADVANCE_PROGRESS_CYCLE);
+    mDrawFunc = HandlerForGroup2(HANDLER_DRAW_ENTRIES_ROCKING);
 }
 
 void TouchButton::AdvanceProgressCycle() {
@@ -1153,7 +1071,7 @@ void TouchButton::StartSlideDownAndBob() {
     if (mScreen == -1) {
         mScreen = 0;
     }
-    mHandlerFunc = HandlerForGroup3(HANDLER_ADVANCE_SLIDE_DOWN_THEN_BOB_FROM_START_SLIDE_DOWN_AND_BOB);
+    mHandlerFunc = HandlerForGroup2(HANDLER_ADVANCE_SLIDE_DOWN_THEN_BOB);
 }
 
 void TouchButton::AdvanceSlideDownThenBob() {
@@ -1373,11 +1291,11 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
         if (mKind - TOUCH_BUTTON_KIND_PARTICIPANT_FIRST == gOwnParticipantIndex) {
             return;
         }
-        mDrawFunc = HandlerForGroup6(HANDLER_DRAW_ENTRIES_AND_PLAYER_MARKER);
+        mDrawFunc = HandlerForGroup3(HANDLER_DRAW_ENTRIES_AND_PLAYER_MARKER);
         return;
     }
     if ((u32) mKind <= 2) {
-        mDrawFunc = GetDrawUnpressedEntryFunc();
+        mDrawFunc = HandlerForGroup2(HANDLER_DRAW_UNPRESSED_ENTRY);
         return;
     }
     if (mKind != TOUCH_BUTTON_KIND_PLAYER_ENTRIES) {
@@ -1392,7 +1310,7 @@ void TouchButton::Open(s32 kind, s32 column, s32 row, s32 screen, s32 priority, 
         s16 entryOffset;
         OamSourceEntry **playerLists = gPlayerEntryLists;
 
-        mDrawFunc = GetDrawEntriesAndPlayerEntriesFunc();
+        mDrawFunc = HandlerForGroup2(HANDLER_DRAW_ENTRIES_AND_PLAYER_ENTRIES);
         for (i = 0; i < 4; i++) {
             if ((playerMask & (1 << i)) != 0) {
                 playerCount++;

@@ -116,22 +116,9 @@ public:
     void AdvanceProgressCycle2();
     void StartPulseWithBurst();
 
-    static TouchButtonFn GetAdvanceFramesThenSlideAndRockFunc();
-    TouchButtonFn GetDrawUnpressedEntryFunc();
-    TouchButtonFn GetDrawEntriesPulseFunc();
-    static TouchButtonFn GetAdvanceGrowAndSlideThenBurstFunc();
-    static TouchButtonFn GetAdvanceSlideThenEnableFunc();
-    static TouchButtonFn GetAdvanceSlideHorizontalFunc();
+    static TouchButtonFn HandlerForGroup3(s32 use);
     static TouchButtonFn HandlerForGroup1(s32 use);
     static TouchButtonFn HandlerForGroup2(s32 use);
-    static TouchButtonFn HandlerForGroup3(s32 use);
-    static TouchButtonFn HandlerForGroup4(s32 use);
-    static TouchButtonFn HandlerForGroup5(s32 use);
-    static TouchButtonFn HandlerForGroup6(s32 use);
-    static TouchButtonFn HandlerForGroup7(s32 use);
-    TouchButtonFn GetDrawEntriesAndPlayerEntriesFunc();
-    static TouchButtonFn HandlerForGroup8(s32 use);
-    static TouchButtonFn HandlerForGroup9(s32 use);
 
     /* 00 */ TouchButtonFn mHandlerFunc;
     /* 08 */ TouchButtonFn mDrawFunc;
@@ -199,8 +186,7 @@ public:
     void Start(s32 kind, s16 frames, PlaneVector *position, PlaneVector *velocityOrStartPos,
                PlaneVector *gravityOrEndPos, void (*arrivalFunc)());
 
-    static ParticleFn HandlerForGroup1(s32 use);
-    static ParticleFn HandlerForGroup2(s32 use);
+    static ParticleFn HandlerFor(s32 use);
 
     /* 00 */ void (*mArrivalFunc)();
     /* 04 */ PlaneVector mPos;

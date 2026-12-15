@@ -564,7 +564,7 @@ gTitleButtonHalfSizes kind:data(any) addr:0x02137c18
 gTitleButtonImageIndices kind:data(any) addr:0x02137c1c
 gTitleButtonStartPositions kind:data(word[2]) addr:0x02137c20
 gLobbyKindButtonImageIndices kind:data(word) addr:0x02137c28
-@3231 kind:data(word) addr:0x02137c2c local
+@3224 kind:data(word) addr:0x02137c2c local
 gRankSoundIds kind:data(any) addr:0x02137c30
 gTiedRowPositions kind:data(any) addr:0x02137c40
 gLowerRowPositions kind:data(word[8]) addr:0x02137c60
@@ -599,7 +599,7 @@ gJingleId kind:data(any) addr:0x021385a4
 gLastStartedMusicId kind:data(any) addr:0x021385a8
 data_ov130_021385ac kind:data(any) addr:0x021385ac
 gPlayableSeqCounts kind:data(any) addr:0x021385b0
-@4185 kind:data(byte[22]) addr:0x02138660 local
+@4184 kind:data(byte[22]) addr:0x02138660 local
 gRowSpacingByPlayerCount kind:data(any) addr:0x02138678
 gFirstRowByPlayerCount kind:data(any) addr:0x0213867c
 gSlideRowByPlayerCountAndPlayer kind:data(any) addr:0x02138680

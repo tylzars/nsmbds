@@ -18,10 +18,10 @@ _Z11CreateDossyv kind:function(arm,size=0xd0) addr:0x02148114
 __sinit_dossy.cpp kind:function(arm,size=0x70) addr:0x021481e4 local
 .p__sinit_dossy.cpp kind:data(word) addr:0x02148254 local
 gDossyAngleYByFacing kind:data(any) addr:0x02148260
-@3617 kind:data(any) addr:0x02148264 local
-@3615 kind:data(any) addr:0x0214826c local
-@3621 kind:data(any) addr:0x02148274 local
-@3619 kind:data(any) addr:0x0214827c local
+@3616 kind:data(any) addr:0x02148264 local
+@3614 kind:data(any) addr:0x0214826c local
+@3620 kind:data(any) addr:0x02148274 local
+@3618 kind:data(any) addr:0x0214827c local
 gDossyRecord kind:data(any) addr:0x02148284
 _ZTV23SpeedScaledPathFollower kind:data(word[3]) addr:0x02148290
 data_ov047_02148298 kind:data(word[1]) addr:0x02148298

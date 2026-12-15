@@ -663,6 +663,8 @@ class TileMapView;
 
 typedef void (TileMapView::*Bg3ScreenFn)(u32);
 
+typedef void (TileMapView::*RandomTileValueFn)(TileRectWriter *);
+typedef void (TileMapView::*TileMapViewIndexFn)(s32);
 class TileMapView : public EndOnFailedCreateProcess {
 public:
     TileMapView();
@@ -777,14 +779,12 @@ public:
     static TileMapViewIndexFn HandlerForGroup5(s32 use);
     static TileMapViewIndexFn HandlerForGroup10(s32 use);
     static TileMapViewIndexFn HandlerForGroup3(s32 use);
-    static TileMapViewVoidNoArgFn HandlerForGroup14(s32 use);
-    static TileMapViewVoidNoArgFn CycleBg1SixTileImageSetFunc();
+    static TileMapViewVoidNoArgFn HandlerForGroup11(s32 use);
+    static TileMapViewVoidNoArgFn HandlerForGroup13(s32 use);
     static TileMapViewVoidNoArgFn HandlerForGroup6(s32 use);
     static TileMapViewVoidNoArgFn HandlerForGroup4(s32 use);
-    static TileMapViewVoidNoArgFn HandlerForGroup11(s32 use);
-    static RandomTileValueFn HandlerForGroup2(s32 use);
     static RandomTileValueFn HandlerForGroup12(s32 use);
-    static RandomTileValueFn HandlerForGroup13(s32 use);
+    static RandomTileValueFn HandlerForGroup2(s32 use);
     static RandomTileValueFn HandlerForGroup8(s32 use);
     static RandomTileValueFn HandlerForGroup7(s32 use);
     static TileMapViewIndexFn HandlerForGroup9(s32 use);

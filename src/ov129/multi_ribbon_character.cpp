@@ -25,8 +25,8 @@
 #include "fixed12.h"
 
 enum {
-    HANDLER_CLEAR_POS_Y_FROM_ADD_OBJECT_AND_START_TIMER,
-    HANDLER_ADVANCE_RISING_MOVE_FROM_START_IMPULSE_MOVE,
+    HANDLER_ADVANCE_RISING_MOVE,
+    HANDLER_ADVANCE_RISING_MOVE_WITH_FRAME_SOUNDS,
 };
 
 enum {
@@ -125,7 +125,7 @@ void AddObjectAndStartTimer() {
     ApproachTargetValue(&gObjectCount, gObjectCountLimit, 1);
     for (s32 i = 0; i < gObjectCount; i++) {
         if (gObjectArray[i].mHandlerFunc ==
-            MultiRibbonCharacter::HandlerForGroup1(HANDLER_CLEAR_POS_Y_FROM_ADD_OBJECT_AND_START_TIMER)) {
+            MultiRibbonCharacter::ClearPosY3Func()) {
             gObjectArray[i].StartTimerBeforeShowAndLaunch(i * 20);
             gObjectArray[i].mPos.x = 0;
             s32 launchSpeedX = gObjectArray[i].mLaunchSpeedX;
@@ -148,7 +148,7 @@ void StartEachObjectLaunchUp() {
 BOOL DoesEveryObjectHaveClearPosYHandler() {
     for (s32 i = 0; i < gObjectCount; i++) {
         if (gObjectArray[i].mHandlerFunc !=
-            MultiRibbonCharacter::GetClearPosYFromDoesEveryObjectHaveClearPosYHandler()) {
+            MultiRibbonCharacter::ClearPosY2Func()) {
             return FALSE;
         }
     }
@@ -210,7 +210,7 @@ void MultiRibbonCharacter::ResetToStart() {
     mGravity = 0;
     mEdgeContactCount = 0;
     mModelAndAnimation.StartAnm(gObjectJumpAnmHeader, 0, 0, 2048, 0);
-    mHandlerFunc = GetClearPosYFromResetToStart();
+    mHandlerFunc = ClearPosYFunc();
 }
 
 void MultiRibbonCharacter::ClearPosY() {
@@ -258,9 +258,15 @@ void MultiRibbonCharacter::StartIdOffsetSoundForLocalPlayer(s32 soundId, s32 cen
 void MultiRibbonCharacter::StartTimerBeforeShowAndLaunch(s16 frameCount) {
     mTimer = frameCount;
     RefreshSpeedsFromSquared(4096);
-    mHandlerFunc = GetAdvanceTimerThenShowAndLaunchFromStartTimerBeforeShowAndLaunch();
+    mHandlerFunc = &MultiRibbonCharacter::AdvanceTimerThenShowAndLaunch;
 }
 
+ModelFile gObjectModelFile(FILE_MARIO_MODEL_MG_MARIO_MODEL_MG_NSBMD);
+AnimationFile gObjectJumpAnmFile(0xd305);
+s32 gNextLaunchSide;
+s32 gFallOutsRemainingBySide[2] = {3, 3};
+s32 gObjectCount;
+NNSG3dResFileHeader *gObject2jmp1AnmHeader;
 void MultiRibbonCharacter::AdvanceTimerThenShowAndLaunch() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) == 0) {
         mPos.y = 0;
@@ -275,7 +281,7 @@ void MultiRibbonCharacter::AdvanceTimerThenShowAndLaunch() {
 }
 
 void MultiRibbonCharacter::StartFallingMove() {
-    mHandlerFunc = GetAdvanceFallingMoveFromStartFallingMove();
+    mHandlerFunc = &MultiRibbonCharacter::AdvanceFallingMove;
     AdvanceFallingMove();
 }
 
@@ -311,7 +317,7 @@ void MultiRibbonCharacter::AdvanceFallingMove() {
                 mModelAndAnimation.StartAnm(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
                 mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
                 StartIdOffsetSoundForLocalPlayer(mAnimationIndex, mPos.x);
-                mHandlerFunc = GetAdvanceRisingMoveFromAdvanceFallingMove();
+                mHandlerFunc = &MultiRibbonCharacter::AdvanceRisingMove;
                 return;
             }
         }
@@ -341,9 +347,17 @@ void MultiRibbonCharacter::StartFallOut() {
     }
     mModelAndAnimation.StartAnm(gObjectFallOutAnmHeader, 0, 0, 2048, 0);
     mTimer = 40;
-    mHandlerFunc = GetAdvanceFallOutFunc();
+    mHandlerFunc = &MultiRibbonCharacter::AdvanceFallOut;
 }
 
+NNSG3dResFileHeader *gObjectWjmpAnmHeader;
+s32 gUnreadFallOutCounter;
+NNSG3dResFileHeader *gMultiRibbonUnreadJmpedAnimation;
+static s32 data_ov129_unused_05[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_01[2] = {1, 1}; // no code reads it; the link drops it
+MultiRibbonCharacter *gObjectArray;
+static s32 data_ov129_unused_02[2] = {1, 1}; // no code reads it; the link drops it
+NNSG3dResFileHeader *gObjectJumpAnmHeader;
 void MultiRibbonCharacter::AdvanceFallOut() {
     mTimer--;
     if (mTimer == 0) {
@@ -486,7 +500,7 @@ void MultiRibbonCharacter::StartImpulseMove() {
     mModelAndAnimation.StartAnm(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     StartIdOffsetSoundForLocalPlayer(mAnimationIndex, mPos.x);
-    mHandlerFunc = HandlerForGroup1(HANDLER_ADVANCE_RISING_MOVE_FROM_START_IMPULSE_MOVE);
+    mHandlerFunc = HandlerForGroup1(HANDLER_ADVANCE_RISING_MOVE);
     AdvanceRisingMove();
 }
 
@@ -592,7 +606,7 @@ void MultiRibbonCharacter::StartImpulseMoveWithEmitters() {
     contactVectorShorts[0] = contactVector.x;
     contactVectorShorts[1] = contactVector.y;
     contactVectorShorts[2] = contactVector.z;
-    if (mHandlerFunc != GetAdvanceTimerThenShowAndLaunchFromStartImpulseMoveWithEmitters()) {
+    if (mHandlerFunc != &MultiRibbonCharacter::AdvanceTimerThenShowAndLaunch) {
         {
             Vector emitterPos(mPos.x, mPos.y, mPos.z);
             KeepOrAddEmitterEntry(0, 6, emitterPos, contactVectorShorts, NULL, NULL, NULL);
@@ -610,10 +624,24 @@ void MultiRibbonCharacter::StartImpulseMoveWithEmitters() {
     StartIdOffsetSoundForLocalPlayer(4, mPos.x);
     StartSoundForLocalPlayer(NCS_SE_MGS_MJUMP1, mPos.x);
     mUnk_8c = 0;
-    mHandlerFunc = GetAdvanceRisingMoveWithFrameSoundsFunc();
+    mHandlerFunc = HandlerForGroup1(HANDLER_ADVANCE_RISING_MOVE_WITH_FRAME_SOUNDS);
     AdvanceRisingMoveWithFrameSounds();
 }
 
+inline const MultiRibbonCharacterFn & MultiRibbonCharacter::ClearPosYFunc() {
+    return &MultiRibbonCharacter::ClearPosY;
+}
+inline const MultiRibbonCharacterFn & MultiRibbonCharacter::ClearPosY2Func() {
+    return &MultiRibbonCharacter::ClearPosY;
+}
+static s32 data_ov129_unused_06[2] = {1, 1}; // no code reads it; the link drops it
+NNSG3dResFileHeader **gObjectAnimationRefs[3] = {&gObjectJumpAnmHeader, &gObject2jmp1AnmHeader, &gObjectWjmpAnmHeader};
+s32 gUnreadIsLaunchStarted;
+static s32 data_ov129_unused_13[2] = {1, 1}; // no code reads it; the link drops it
+const Vec3 gObjectDrawScale = {0x2000, 0x2000, 0x2000};
+inline const MultiRibbonCharacterFn & MultiRibbonCharacter::ClearPosY3Func() {
+    return &MultiRibbonCharacter::ClearPosY;
+}
 void MultiRibbonCharacter::AdvanceRisingMoveWithFrameSounds() {
     s32 velocityY = mVelocity.y;
     if ((velocityY <= 0 && mPos.y < 0) || (velocityY > 0 && mPos.y >= 0)) {
@@ -678,72 +706,28 @@ void MultiRibbonCharacter::AdvanceRisingMoveWithFrameSounds() {
     }
 }
 
-NNSG3dResFileHeader *gMultiRibbonUnreadJmpedAnimation;
-ModelFile gObjectModelFile(FILE_MARIO_MODEL_MG_MARIO_MODEL_MG_NSBMD);
-AnimationFile gObjectJumpAnmFile(0xd305);
-s32 gUnreadIsLaunchStarted;
-static s32 data_ov129_unused_05[2] = {1, 1}; // no code reads it; the link drops it
-static s32 data_ov129_unused_01[2] = {1, 1}; // no code reads it; the link drops it
-NNSG3dResFileHeader *gObject2jmp1AnmHeader;
-s32 gObjectCount;
-inline const MultiRibbonCharacterFn &MultiRibbonCharacter::GetAdvanceFallingMoveFromStartFallingMove() {
-    return &MultiRibbonCharacter::AdvanceFallingMove;
-}
-NNSG3dResFileHeader *gMultiRibbonUnreadAnimation;
-s32 gUnreadFallOutCounter;
-static s32 data_ov129_unused_02[2] = {1, 1}; // no code reads it; the link drops it
-static s32 data_ov129_unused_06[2] = {1, 1}; // no code reads it; the link drops it
-NNSG3dResFileHeader *gObjectWjmpAnmHeader;
-NNSG3dResFileHeader *gObjectFallOutAnmHeader;
-static s32 data_ov129_unused_13[2] = {1, 1}; // no code reads it; the link drops it
-MultiRibbonCharacter *gObjectArray;
-NNSG3dResFileHeader *gObjectJumpAnmHeader;
-inline const MultiRibbonCharacterFn &MultiRibbonCharacter::GetAdvanceRisingMoveWithFrameSoundsFunc() {
-    return &MultiRibbonCharacter::AdvanceRisingMoveWithFrameSounds;
-}
-static s32 data_ov129_unused_09[2] = {1, 1}; // no code reads it; the link drops it
-inline const MultiRibbonCharacterFn &MultiRibbonCharacter::GetAdvanceRisingMoveFromAdvanceFallingMove() {
-    return &MultiRibbonCharacter::AdvanceRisingMove;
-}
-s32 gNextLaunchSide;
-NNSG3dResFileHeader **gObjectAnimationRefs[3] = {&gObjectJumpAnmHeader, &gObject2jmp1AnmHeader, &gObjectWjmpAnmHeader};
-inline const MultiRibbonCharacterFn &MultiRibbonCharacter::GetClearPosYFromDoesEveryObjectHaveClearPosYHandler() {
-    return &MultiRibbonCharacter::ClearPosY;
-}
-const Vec3 gObjectDrawScale = {0x2000, 0x2000, 0x2000};
-inline const MultiRibbonCharacterFn &MultiRibbonCharacter::HandlerForGroup1(s32 use) {
-    return use == HANDLER_CLEAR_POS_Y_FROM_ADD_OBJECT_AND_START_TIMER ? &MultiRibbonCharacter::ClearPosY
-                                                                      : &MultiRibbonCharacter::AdvanceRisingMove;
-}
-static s32 data_ov129_unused_00[2] = {1, 1}; inline const MultiRibbonCharacterFn &MultiRibbonCharacter::HandlerFor(s32 use) {
+ inline const MultiRibbonCharacterFn &MultiRibbonCharacter::HandlerFor(s32 use) {
     return use == HANDLER_ADVANCE_TIMER_THEN_LAUNCH_AT_RANDOM_X ? &MultiRibbonCharacter::AdvanceTimerThenLaunchAtRandomX
            : &MultiRibbonCharacter::AdvanceFallingMove;
 }
-inline const MultiRibbonCharacterFn &
-MultiRibbonCharacter::GetAdvanceTimerThenShowAndLaunchFromStartImpulseMoveWithEmitters() {
-    return &MultiRibbonCharacter::AdvanceTimerThenShowAndLaunch;
+inline const MultiRibbonCharacterFn & MultiRibbonCharacter::HandlerForGroup1(s32 use) {
+    return use == HANDLER_ADVANCE_RISING_MOVE ? &MultiRibbonCharacter::AdvanceRisingMove
+           : &MultiRibbonCharacter::AdvanceRisingMoveWithFrameSounds;
 }
-inline const MultiRibbonCharacterFn &
-MultiRibbonCharacter::GetAdvanceTimerThenShowAndLaunchFromStartTimerBeforeShowAndLaunch() {
-    return &MultiRibbonCharacter::AdvanceTimerThenShowAndLaunch;
-}
+static s32 data_ov129_unused_09[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_00[2] = {1, 1};AnimationFile gObject2jmp1AnmFile(0xd300);
 static s32 data_ov129_unused_07[2] = {1, 1}; // no code reads it; the link drops it
-AnimationFile gObject2jmp1AnmFile(0xd300);
 AnimationFile gObjectWjmpAnmFile(0xd30f);
-s32 gObjectCountLimit;
+NNSG3dResFileHeader *gMultiRibbonUnreadLastAnimation;
 AnimationFile gObject2jmp2AnmFile(0xd301);
-NNSG3dResFileHeader *gObjectRisingAnmHeader;
 AnimationFile gObjectJmpedAnmFile(0xd304);
 AnimationFile gObjectRisingAnmFile(0xd308);
 AnimationFile gObjectFallOutAnmFile(0xd30b);
 static s32 data_ov129_unused_12[2] = {1, 1}; // no code reads it; the link drops it
 AnimationFile gObjectSdownAnmFile(0xd30a);
-s32 gFallOutsRemainingBySide[2] = {3, 3};
-NNSG3dResFileHeader *gMultiRibbonUnreadLastAnimation;
-inline const MultiRibbonCharacterFn &MultiRibbonCharacter::GetAdvanceFallOutFunc() {
-    return &MultiRibbonCharacter::AdvanceFallOut;
-}
-
+static s32 data_ov129_unused_03[2] = {1, 1}; // no code reads it; the link drops it
+static s32 data_ov129_unused_08[2] = {1, 1}; // no code reads it; the link drops it
+NNSG3dResFileHeader *gObjectRisingAnmHeader;
 void MultiRibbonCharacter::StartLaunchUpThenReset() {
     if (mHandlerFunc == &MultiRibbonCharacter::ClearPosY) {
         return;
@@ -762,6 +746,10 @@ void MultiRibbonCharacter::StartLaunchUpThenReset() {
     mHandlerFunc = &MultiRibbonCharacter::ResetIfPastYLimits;
 }
 
+static s32 data_ov129_unused_04[2] = {1, 1};
+static s32 data_ov129_unused_10[2] = {1, 1}; // no code reads it; the link drops it
+NNSG3dResFileHeader *gMultiRibbonUnreadAnimation;
+NNSG3dResFileHeader *gObjectFallOutAnmHeader;
 void MultiRibbonCharacter::ResetIfPastYLimits() {
     s32 posY = mPos.y;
     if (posY < -1376256 || posY > 1376256) {
@@ -825,13 +813,6 @@ Vector *MultiRibbonCharacter::GetPrevPosition() {
     return &mPrevPos;
 }
 
-inline const MultiRibbonCharacterFn &MultiRibbonCharacter::GetClearPosYFromResetToStart() {
-    return &MultiRibbonCharacter::ClearPosY;
-}
-static s32 data_ov129_unused_03[2] = {1, 1}; // no code reads it; the link drops it
-static s32 data_ov129_unused_08[2] = {1, 1}; // no code reads it; the link drops it
-static s32 data_ov129_unused_04[2] = {1, 1};
-
 BOOL MultiRibbonCharacter::IsCrossable() {
     BOOL result = FALSE;
     BOOL isNotFallOutHandler = mHandlerFunc != &MultiRibbonCharacter::AdvanceFallOut;
@@ -844,9 +825,8 @@ BOOL MultiRibbonCharacter::IsCrossable() {
     return result;
 }
 
-static s32 data_ov129_unused_10[2] = {1, 1}; // no code reads it; the link drops it
+s32 gObjectCountLimit;
 static s32 data_ov129_unused_11[2] = {1, 1}; // no code reads it; the link drops it
-
 Vector *MultiRibbonCharacter::GetVelocity() {
     return &mVelocity;
 }

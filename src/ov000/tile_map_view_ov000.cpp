@@ -61,9 +61,8 @@
 #include "main/sound_ids.h"
 
 enum {
-    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM,
-    HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM6,
-    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM4,
+    HANDLER_REPLACE_FOUR_TILE_VALUES_AT_RANDOM2,
+    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM2,
 };
 
 enum {
@@ -72,18 +71,19 @@ enum {
 };
 
 enum {
-    HANDLER_ADVANCE_BG3_IMAGE_SEQUENCE2,
     HANDLER_ADVANCE_BG3_IMAGE_SEQUENCE,
     HANDLER_CYCLE_BG3_FIVE_TILE_IMAGE_SET,
+    HANDLER_ADVANCE_BG3_IMAGE_SEQUENCE2,
+    HANDLER_CYCLE_BG3_FOUR_TILE_IMAGES,
 };
 
 enum {
     HANDLER_REFRESH_BG1_FROM_BOTTOM,
     HANDLER_REFRESH_BG1_FROM_BOTTOM_AND_BG1_CONTROL,
-    HANDLER_START_MIRROR_TRANSITION_IF_CHANGED,
 };
 
 enum {
+    HANDLER_CYCLE_INDEX_EVERY_EIGHT_CALLS4,
     HANDLER_CYCLE_INDEX_EVERY_EIGHT_CALLS,
     HANDLER_CYCLE_BG1_FOUR_TILE_IMAGES,
     HANDLER_CYCLE_BG1_THREE_TILE_IMAGE_SET_HIGH2,
@@ -97,25 +97,25 @@ enum {
 
 enum {
     HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM4,
-    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM26,
+    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM25,
 };
 
 enum {
     HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM12,
-    HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM2,
-    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM9,
+    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM4,
+    HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM3,
     HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM14,
-    HANDLER_REPLACE_FOUR_HIGH_TILE_VALUES_AT_RANDOM2,
-    HANDLER_REPLACE_FOUR_HIGH_TILE_VALUES_AT_RANDOM,
-    HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM,
-    HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM3,
-    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM27,
+    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM10,
     HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM,
+    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM3,
+    HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM3,
+    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM26,
+    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM24,
     HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM4,
     HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM5,
-    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM2,
-    HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM4,
-    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM24,
+    HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM,
+    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM23,
+    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM,
 };
 
 enum {
@@ -125,7 +125,7 @@ enum {
 };
 
 enum {
-    HANDLER_REFRESH_BG3_FROM_BOTTOM_COPY_HALVES,
+    HANDLER_REFRESH_BG3_FROM_TOP_COPY_HALVES,
     HANDLER_REFRESH_BG3_FROM_TOP,
     HANDLER_REFRESH_BG3_FROM_BOTTOM,
     HANDLER_TILE_MAP_VIEW_REFRESH_BG3_FROM_BOTTOM,
@@ -134,41 +134,39 @@ enum {
 };
 
 enum {
-    HANDLER_CYCLE_FOUR_BG_PALETTES,
+    HANDLER_CYCLE_BG1_THREE_TILE_IMAGE_SET_LOW,
     HANDLER_CYCLE_BG2_SIX_TILE_IMAGES,
-    HANDLER_CYCLE_BG3_THREE_TILE_IMAGE_SET,
-    HANDLER_ADVANCE_BG3_IMAGE_SEQUENCE3,
 };
 
 enum {
-    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM5,
+    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM6,
     HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM11,
-    HANDLER_REPLACE_FOUR_TILE_VALUES_AT_RANDOM,
-    HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM3,
-    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM3,
-    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM16,
-    HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM,
+    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM13,
+    HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM2,
+    HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM,
     HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM17,
+    HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM4,
+    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM18,
     HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM2,
-};
-
-enum {
-    HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM3,
     HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM15,
+    HANDLER_REPLACE_FOUR_HIGH_TILE_VALUES_AT_RANDOM,
+    HANDLER_REPLACE_FOUR_HIGH_TILE_VALUES_AT_RANDOM2,
+    HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM3,
+    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM16,
     HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM2,
     HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM7,
-    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM6,
-    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM13,
-    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM23,
+    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM5,
+    HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM6,
+    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM9,
     HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM22,
     HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM8,
-    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM25,
-    HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM10,
+    HANDLER_REPLACE_FOUR_TILE_VALUES_AT_RANDOM,
 };
 
 enum {
-    HANDLER_CYCLE_BG1_THREE_TILE_IMAGE_SET_LOW,
-    HANDLER_CYCLE_INDEX_EVERY_EIGHT_CALLS4,
+    HANDLER_CYCLE_BG1_SIX_TILE_IMAGE_SET,
+    HANDLER_CYCLE_BG3_THREE_TILE_IMAGE_SET,
+    HANDLER_CYCLE_TWO_BG_PALETTES,
 };
 
 // Amount added to or taken off the key scroll ramp in a call that moves it.
@@ -230,7 +228,7 @@ static inline Bg1ControlWord ReadBg1Control() {
     return *(volatile Bg1ControlWord *) &reg_G2_BG1CNT;
 }
 
-s32 gSurfaceAlpha;
+s32 gSlotLeftBounds[2];
 Vector gSlotViewCenterPos[2];
 u32 gTileFlagFileIds[76] = {
     0x4d, 0xc3040064, 0x53,       0x34,       0x49, 0x5d,       0x53, 0x66, 0x4d, 0x3c,       0x3c,       0x39, 0x4d,
@@ -240,49 +238,37 @@ u32 gTileFlagFileIds[76] = {
     0x53, 0x53,       0x39,       0x45,       0x3f, 0x5d,       0x65, 0x48, 0x3a, 0x63,       0x62,       0x52, 0x3b,
     0x53, 0x3b,       0x4b,       0x4b,       0x4b, 0x4b,       0x4b, 0x4b, 0x33, 0x4a,       0xc204004d,
 };
-s32 gSlotRightBounds[2];
-u8 gQuadGridValuesTile70[144] = {
-    0xc,  0xe,  0x11, 0x13, 0xb,  0x14, 0x8,  0xa,  0x4,  0x6,  0x17, 0x18, 0x57, 0x59, 0x73, 0x76, 0x1,  0x2,
-    0x10, 0x12, 0xd,  0xf,  0x7,  0x9,  0x3,  0x5,  0x15, 0x16, 0x56, 0x58, 0x74, 0x6d, 0x0,  0x6b, 0x6c, 0x0,
-    0x0,  0x77, 0x74, 0x6d, 0x70, 0x71, 0x72, 0x75, 0x73, 0x76, 0xb,  0xd,  0x70, 0x71, 0x0,  0x0,  0x0,  0x0,
-    0x0,  0x0,  0x0,  0x0,  0x0,  0x11, 0x14, 0x13, 0xc,  0xe,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,
-    0x0,  0x0,  0x0,  0x10, 0xf,  0x12, 0x1,  0x2,  0x39, 0x3c, 0x3b, 0x25, 0x28, 0x27, 0x2b, 0x2c, 0x20, 0x22,
-    0x3f, 0x40, 0x34, 0x36, 0x33, 0x35, 0x38, 0x37, 0x3a, 0x24, 0x23, 0x26, 0x29, 0x2a, 0x1d, 0x1e, 0x3d, 0x3e,
-    0x31, 0x32, 0x1f, 0x21, 0x0,  0x0,  0x0,  0x0,  0x20, 0x22, 0x1f, 0x25, 0x28, 0x27, 0x34, 0x36, 0x35, 0x39,
-    0x3c, 0x3b, 0x0,  0x0,  0x0,  0x0,  0x1d, 0x1e, 0x21, 0x24, 0x23, 0x26, 0x31, 0x32, 0x33, 0x38, 0x37, 0x3a,
-};
-LineScrollRow gBg3LineScrollRowsKind6[3] = {
-    {0x130, {}, 0x600, 0x2, {}},
-    {0x140, {}, 0x500, 0x3, {}},
-    {0x7fff, {}, 0x1000, 0x0, {}},
-};
+u16 gFlagFadeStepFrames[4] = {0x10, 0x4, 0x4, 0x10};
 u16 gFlaggedTileValues[16] = {
     0x24, 0x26, 0x22, 0x20, 0x43, 0x53, 0xb2, 0x40, 0x51, 0x68, 0x69, 0x6a, 0x45, 0x4d, 0x30, 0xffff,
 };
-u8 gUnreadFlagRampMask;
-u16 *gBg2ScreenEntryTable;
-u16 gSixAndFourRandomTileValues[8] = {
-    0x100, 0x101, 0x102, 0x103, 0x104, 0x105, 0x100, 0x101,
+u16 gBg3SequenceFrameTable1[2] = {0xa, 0xa};
+s32 gSlotRightBounds[2];
+u8 gSurfaceInitValueBySlot[2];
+BgScrolls gHorizontalScrolls[2];
+u16 gQuadGridTileList[4] = {0x93, 0x94, 0x29, 0xffff};
+u32 gTileImageFileIds[76] = {
+    0x7a5, 0xc30e00d9, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xd4,  0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xdd,
+    0xdf,  0x7a5,      0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xdb,  0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5,
+    0xd7,  0x7a5,      0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xd7,  0x7a5, 0xd1,  0x7a5, 0x7a5, 0x7a5, 0xd1,  0x7a5, 0xd6,
+    0x7a5, 0xd8,       0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xd0,  0xdd,  0x7a5, 0xda,  0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xd5,
+    0x7a5, 0x7a5,      0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5,
 };
-u16 gSixAndHighRandomTileValues[8] = {
-    0x100, 0x101, 0x102, 0x103, 0x104, 0x105, 0x100, 0x101,
+LineScrollRow gBg1LineScrollRowsKind4[2] = {
+    {0x180, {}, 0x200, 0x2, {}},
+    {0x7fff, {}, 0x1000, 0x0, {}},
 };
-u8 gQuadGridTileListValues[4] = {0x78, 0x79, 0x79, 0x0};
-u16 gBg3LineScrollKinds[2];
-s32 gSurfaceHeights[2];
+u16 gBg3SequenceImageTable1[2] = {0x2, 0x3};
+s32 gInverseZoomSquared[2];
+u8 gIsKeyScrollDisabled[2];
+s32 gLeftBoundOverrides[2];
 LineScrollRow gBg3LineScrollRowsKind17[2] = {
     {0x147, {}, 0x400, 0x2, {}},
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
-u8 *gFirstPaletteTable;
-Unk020cad48 *gNeverAssignedBuffer;
-LineScrollRow gBg1LineScrollRowsKind7[1] = {
-    {0x7fff, {}, 0x200, 0x2, {}},
+u16 gSixAndHighRandomTileValues[8] = {
+    0x100, 0x101, 0x102, 0x103, 0x104, 0x105, 0x100, 0x101,
 };
-LineScrollRow gBg3LineScrollRowsKind7[1] = {
-    {0x7fff, {}, 0x400, 0x2, {}},
-};
-u16 gBg3SequenceImageTable1[2] = {0x2, 0x3};
 u32 gTileFlagsBelow100[256] = {
     0x0,        0x2a,       0x0,        0x0,        0x0,       0x0,        0x0,        0x23,       0x10000,
     0x0,        0x0,        0x0,        0x0,        0x0,       0x0,        0x0,        0x0,        0x0,
@@ -314,33 +300,40 @@ u32 gTileFlagsBelow100[256] = {
     0x0,        0x1010062,  0x1010063,  0x1010065,  0x1010069, 0x101006d,  0x101006b,  0x10100a2,  0x10100a3,
     0x10100a4,  0x10100a9,  0x10100ad,  0x10100ab,
 };
-LineScrollRow gBg1LineScrollRowsKind17[3] = {
-    {0x15f, {}, 0x200, 0x2, {}},
-    {0x187, {}, 0x100, 0x3, {}},
-    {0x7fff, {}, 0x1000, 0x0, {}},
-};
-u16 gBg3SequenceLengths[4] = {0x16, 0x10, 0x2, 0x0};
-s32 gSlotRectTopBottomNegatedFixed[2][2];
-s32 gRightScrollBounds[2];
-s32 gViewLeft[2];
+u8 gQuadGridFlags[2];
+s32 gHorizontalScrollOffset;
+u8 gLineScrollBufferIndex;
+u8 gAttributePageIndicesByTileValue[8] = {0x0, 0xf0, 0xf1, 0xf2, 0xf3, 0xf4, 0x0, 0x0};
+u8 gQuadGridTileListValues[4] = {0x78, 0x79, 0x79, 0x0};
 u16 gBg2TenImageIndices[10] = {
     0x0, 0x2, 0x4, 0x6, 0x8, 0xa, 0x8, 0x6, 0x4, 0x2,
 };
-u8 gRegionTransitionRecordNumber[2];
+LineScrollRow gBg3LineScrollRowsKind7[1] = {
+    {0x7fff, {}, 0x400, 0x2, {}},
+};
+u16 gImageSetOffsets[8] = {
+    0x28, 0x2c, 0x30, 0x34, 0xa0, 0xa4, 0xa8, 0xac,
+};
 s32 gDisplayLayerMask;
-u16 gBg1LineScrollKinds[2];
+u8 *gSavedBg3ScreenBySlot[2];
+u16 gQuadGridCreateCount;
+u8 gTileMapViewEnabled;
+u16 gBg3SequenceLengths[4] = {0x16, 0x10, 0x2, 0x0};
+u16 gBg3SequenceImageTable2[2] = {0x4, 0x5};
+u16 gFlagFadeCharOffsets[4] = {0x9680, 0x8680, 0x7680, 0x0};
+u16 gBg3FourTileImageOffsets[4] = {0x0, 0x6, 0x20, 0x26};
+inline RandomTileValueFn TileMapView::HandlerForGroup2(s32 use) {
+    return use == HANDLER_REPLACE_FOUR_TILE_VALUES_AT_RANDOM2 ? &TileMapView::ReplaceFourTileValuesAtRandom
+           : &TileMapView::ReplaceSixTileValuesAtRandom2;
+}
+u16 gPaletteCycleStepOffsets[6] = {
+    0x0, 0x1, 0x2, 0x3, 0x2, 0x1,
+};
 LineScrollRow gBg3LineScrollRowsKind8[3] = {
     {0x138, {}, 0x400, 0x2, {}},
     {0x158, {}, 0x200, 0x3, {}},
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
-s32 gViewShakeDirections[8][2] = {
-    {0x0, 0x1}, {0x1, 0x1}, {0x1, 0x0}, {0x1, -0x1}, {0x0, -0x1}, {-0x1, -0x1}, {-0x1, 0x0}, {-0x1, 0x1},
-};
-LineScrollRow gBg1LineScrollRowsKind20[1] = {
-    {0x7fff, {}, -0x800, 0x2, {}},
-};
-u16 gBg3SequenceImageTable2[2] = {0x4, 0x5};
 u16 gTileShapeRowMasks[1088] = {
     0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,
     0x0,    0x0,    0xffff, 0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,
@@ -421,222 +414,208 @@ u16 gTileShapeRowMasks[1088] = {
     0xff80, 0xffc0, 0xffe0, 0xfff0, 0xfff8, 0xfffc, 0xfffe, 0xffff, 0xffff, 0xfffe, 0xfffc, 0xfff8, 0xfff0, 0xffe0,
     0xffc0, 0xff80, 0xff00, 0xfe00, 0xfc00, 0xf800, 0xf000, 0xe000, 0xc000, 0x8000,
 };
-u8 gRegionEntryPassCount[2];
-inline RandomTileValueFn TileMapView::HandlerForGroup2(s32 use) {
-    return use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM4  ? &TileMapView::ReplaceSixTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM ? &TileMapView::ReplaceSixTileValuesAtRandom
-                                                              : &TileMapView::ReplaceTileFromViewTableAtRandom;
-}
-u8 *gFileLoadBuffer = (u8 *) 0x06000000;
-u16 gListedTileValues[24] = {
-    0x1a5, 0x1b4, 0x1b5, 0x1ae, 0x1be, 0x1bf, 0x0,   0x0,   0x1a7, 0x1b6, 0x1b7,  0x1ac,
-    0x1bc, 0x1bd, 0x0,   0x0,   0x1a9, 0x1b8, 0x1b9, 0x1aa, 0x1ba, 0x1bb, 0xffff, 0x0,
-};
 LineScrollRow gBg3LineScrollRowsKind5[2] = {
     {0x1b8, {}, 0x200, 0x2, {}},
     {0x7fff, {}, 0x500, 0x3, {}},
 };
+s32 gScrollEdgeY[2];
 inline TileMapViewIndexFn TileMapView::HandlerForGroup3(s32 use) {
     return use == HANDLER_TILE_MAP_VIEW_REFRESH_BG3_FROM_TOP ? &TileMapView::TileMapViewRefreshBg3FromTop
-                                                             : &TileMapView::RefreshBg1FromTop;
+           : &TileMapView::RefreshBg1FromTop;
 }
-u16 gBg3SequenceFrameTable1[2] = {0xa, 0xa};
-s32 gScrollTargetX;
-u16 gPaletteCycleStepOffsets[6] = {
-    0x0, 0x1, 0x2, 0x3, 0x2, 0x1,
-};
-u16 gFlaggedTileValueIndices[16] = {
-    0x0, 0x0, 0x0, 0x0, 0x1, 0x1, 0x1, 0xa, 0xb, 0x0, 0x0, 0x0, 0xa, 0xa, 0xa, 0x0,
-};
-u8 gScrollEdgeKind[2];
-s32 gScrollLockBits;
-u16 gBg1SixTileImageOffsets[8] = {
-    0x0, 0x4, 0x8, 0xc, 0x60, 0x64, 0x68, 0x6c,
-};
-s32 gPrevSurfaceHeights[2];
+u8 gTileMapViewVisible;
+u8 gUnreadSlotExecuteBlocked[2];
 u8 gQuadGridValuesTile5b0[12] = {
     0x83, 0x84, 0x85, 0x86, 0x87, 0x88, 0x89, 0x8a, 0x8b, 0x8c, 0x8d, 0x8e,
 };
-LineScrollRow gBg1LineScrollRowsKind2[1] = {
-    {0x7fff, {}, 0x1000, 0x1, {}},
-};
-u8 gSurfaceInitValueBySlot[2];
-u16 gFiveTileImageOffsets[8] = {
-    0x0, 0x4, 0x8, 0xc, 0x50, 0x54, 0x58, 0x5c,
-};
-u8 gIsKeyScrollDisabled[2];
-u8 *gTileImageFileBuffer;
 LineScrollRow gBg3LineScrollRowsKind18[2] = {
     {0x167, {}, 0x400, 0x2, {}},
     {0x7fff, {}, 0x700, 0x3, {}},
 };
+u8 gScrollEdgeKind[2];
+u16 gFileAndHandlerTableIndex;
+u16 gBg3EntryScreenIndices[16];
+u16 gBg3SequenceFrameTable0[2] = {0xa, 0xa};
+s32 gFocusCenterX;
+LineScrollRow gBg1LineScrollRowsKind2[1] = {
+    {0x7fff, {}, 0x1000, 0x1, {}},
+};
+s32 gSlotRectLeftRightFixed[2][2];
+u8 gPhaseRampState;
+u16 gFiveTileImageOffsets[8] = {
+    0x0, 0x4, 0x8, 0xc, 0x50, 0x54, 0x58, 0x5c,
+};
+s32 gFocusCenterY;
 LineScrollRow gBg1LineScrollRowsKind9[2] = {
     {0x168, {}, 0x200, 0x2, {}},
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
+s32 gLeftScrollBounds[2];
 LineScrollRow gBg1LineScrollRowsKind11[3] = {
     {0x147, {}, 0x200, 0x4, {}},
     {0x18f, {}, 0x100, 0x5, {}},
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
-LineScrollRow gBg3LineScrollRowsKind11[3] = {
-    {0xff, {}, 0x400, 0x2, {}},
-    {0x14f, {}, 0x300, 0x3, {}},
-    {0x7fff, {}, 0x1000, 0x0, {}},
-};
-u16 gBg3SequenceFrameTable2[2] = {0x14, 0x30};
-u16 gBg1LineScrollRowListIndices[76] = {
-    0x3,  0x0, 0x0,  0x0, 0x7, 0x2, 0x0, 0x0, 0x13, 0x0,  0x0,  0x0,  0xf,  0x4,  0x0,  0x6,  0x1, 0xa, 0x10,
-    0x0,  0x0, 0x14, 0x0, 0x0, 0x9, 0x9, 0xb, 0x0,  0x10, 0x0,  0x0,  0x0,  0x0,  0x0,  0x15, 0x0, 0x0, 0xb,
-    0x11, 0x0, 0xc,  0x0, 0xd, 0xd, 0xd, 0x0, 0xd,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0, 0x0, 0x6,
-    0x0,  0x0, 0x0,  0x0, 0x0, 0x0, 0x0, 0x0, 0x0,  0x0,  0x14, 0x14, 0x14, 0x14, 0x14, 0x14, 0x0, 0x0, 0x0,
-};
-s32 gVerticalScrollOffsets[2];
-s32 gZoomFactorMax[2];
-u16 gTileColumnBitMasks[16] = {
-    0x8000, 0x4000, 0x2000, 0x1000, 0x800, 0x400, 0x200, 0x100, 0x80, 0x40, 0x20, 0x10, 0x8, 0x4, 0x2, 0x1,
-};
-LineScrollRow gBg3LineScrollRowsKind9[2] = {
-    {0x148, {}, 0x400, 0x2, {}},
-    {0x7fff, {}, 0x1000, 0x0, {}},
-};
-u32 *gTileFlagTable;
-u8 *gSecondPaletteTable;
-u8 gIsAlternateTileMode;
-u16 *gSecondBg1LineScrollBuffer;
-LineScrollRow gBg1LineScrollRowsKind12[3] = {
-    {0x147, {}, 0x400, 0x2, {}},
-    {0x167, {}, 0x200, 0x3, {}},
-    {0x7fff, {}, 0x1000, 0x0, {}},
-};
-u8 gTileMapViewEnabled;
-u16 gQuadGridCreateCount;
-u8 gIsAutoScrollActive[2];
-u8 gPathScrollResetFlags[2];
-LineScrollRow gBg3LineScrollRowsKind14[3] = {
-    {0x27, {}, 0x400, 0x2, {}},
-    {0x37, {}, 0x200, 0x3, {}},
-    {0x7fff, {}, 0x1000, 0x0, {}},
-};
-u8 gUnreadSlotExecuteBlocked[2];
-s32 gHorizontalScrollOffset;
-LineScrollRow gBg1LineScrollRowsKind16[5] = {
-    {0x87, {}, 0x100, 0x2, {}},  {0xf7, {}, 0x200, 0x3, {}},    {0x13f, {}, 0x300, 0x4, {}},
-    {0x157, {}, 0x500, 0x5, {}}, {0x7fff, {}, 0x1000, 0x0, {}},
-};
+u8 gRegionTransitionRecordNumber[2];
+s32 gSlotTopBounds[2];
 LineScrollRow gBg1LineScrollRowsKind19[4] = {
     {0x127, {}, 0x600, 0x2, {}},
     {0x156, {}, 0x400, 0x3, {}},
     {0x177, {}, 0x200, 0x4, {}},
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
-u8 gGlobalTimerId;
+u8 gUnreadFlagRampMask;
+s32 gViewShakeDirections[8][2] = {
+    {0x0, 0x1}, {0x1, 0x1}, {0x1, 0x0}, {0x1, -0x1}, {0x0, -0x1}, {-0x1, -0x1}, {-0x1, 0x0}, {-0x1, 0x1},
+};
+s32 gVerticalScrollOffsets[2];
+TileMapView *gTileMapView;
+u16 gBg3SequenceFrameTable2[2] = {0x14, 0x30};
+u8 gDeathStartedForScroll[2];
+u16 gBg1LineScrollKinds[2];
+s32 gSlotRectTopBottomNegatedFixed[2][2];
+u8 gHorizontalToTargetActive;
+LineScrollRow gBg3LineScrollRowsKind11[3] = {
+    {0xff, {}, 0x400, 0x2, {}},
+    {0x14f, {}, 0x300, 0x3, {}},
+    {0x7fff, {}, 0x1000, 0x0, {}},
+};
+s32 gScrollTargetX;
+u8 gViewScrollMode;
+u8 gRegionMovePending[2];
+u8 gScrollCatchUpRequested[2];
+s32 gZoom[2];
+s32 gViewLeft[2];
 LineScrollRow gBg3LineScrollRowsKind2[1] = {
     {0x7fff, {}, 0x1000, 0x1, {}},
 };
-u8 gNegativeYBlockedLatch[2];
-u8 gPhaseRampState;
-LineScrollRow gBg1LineScrollRowsKind21[4] = {
-    {0xd7, {}, 0x200, 0x2, {}},
-    {0x13f, {}, 0x400, 0x3, {}},
-    {0x157, {}, 0x600, 0x4, {}},
+LineScrollRow gBg1LineScrollRowsKind12[3] = {
+    {0x147, {}, 0x400, 0x2, {}},
+    {0x167, {}, 0x200, 0x3, {}},
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
-s32 gFocusCenterY;
-s32 gSFlagPosY;
-u16 gThreeRandomTileValues[4] = {0x100, 0x101, 0x102, 0x100};
-u16 gBg3EntryScreenIndices[16];
-inline TileMapViewVoidNoArgFn TileMapView::HandlerForGroup4(s32 use) {
-    return use == HANDLER_CYCLE_BG3_FIVE_TILE_IMAGE_SET ? &TileMapView::CycleBg3FiveTileImageSet
-           : use == HANDLER_ADVANCE_BG3_IMAGE_SEQUENCE2 ? &TileMapView::AdvanceBg3ImageSequence
-                                                        : &TileMapView::AdvanceBg3ImageSequence;
-}
+LineScrollRow gBg3LineScrollRowsKind9[2] = {
+    {0x148, {}, 0x400, 0x2, {}},
+    {0x7fff, {}, 0x1000, 0x0, {}},
+};
 LineScrollRow gBg3LineScrollRowsKind12[2] = {
     {0x13f, {}, 0x400, 0x2, {}},
     {0x7fff, {}, 0x1000, 0x0, {}},
 };
-s32 gScrollEdgeY[2];
+u8 gQuadGridValuesTile300[13] = {
+    0x46, 0x47, 0x48, 0x4a, 0x4b, 0x4d, 0x4e, 0x50, 0x51, 0x52, 0x53, 0x55, 0x45,
+};
+u8 gPendingScreenWriteCount;
+LineScrollRow gBg1LineScrollRowsKind6[5] = {
+    {0x14f, {}, 0x400, 0x2, {}}, {0x15f, {}, 0x300, 0x3, {}},   {0x16f, {}, 0x200, 0x4, {}},
+    {0x177, {}, 0x100, 0x5, {}}, {0x7fff, {}, 0x1000, 0x0, {}},
+};
+s32 *gFirstBg3LineScrollBuffer;
+u16 gBg3SequenceImageTable0[2] = {0x0, 0x1};
+LineScrollRow gBg1LineScrollRowsKind16[5] = {
+    {0x87, {}, 0x100, 0x2, {}},  {0xf7, {}, 0x200, 0x3, {}},    {0x13f, {}, 0x300, 0x4, {}},
+    {0x157, {}, 0x500, 0x5, {}}, {0x7fff, {}, 0x1000, 0x0, {}},
+};
+u32 gEntryOffsetsFileIds[76] = {
+    0x274, 0xc301028c, 0x27c,      0x260, 0x26c, 0x2ae, 0x27c, 0x2b0,      0x274,      0x29e,      0x29e,
+    0x298, 0x273,      0x262,      0x262, 0x2a0, 0x2a4, 0x280, 0xc401027f, 0x298,      0x29d,      0x270,
+    0x2a4, 0x292,      0x2a3,      0x2a3, 0x280, 0x28c, 0x280, 0xc6040296, 0x294,      0x2b2,      0x28c,
+    0x262, 0x274,      0xc102025d, 0x25b, 0x266, 0x268, 0x284, 0x276,      0xc301028c, 0x2a6,      0x2a8,
+    0x2aa, 0x287,      0x2ac,      0x283, 0x29e, 0x289, 0x262, 0x298,      0x27c,      0x27c,      0x298,
+    0x264, 0x2a0,      0x2ae,      0x28e, 0x26b, 0x29b, 0x28b, 0x289,      0x27b,      0x29d,      0x279,
+    0x29d, 0x270,      0x270,      0x270, 0x270, 0x270, 0x270, 0x25f,      0x26f,      0xc2010274,
+};
+Unk020cad48 *gNeverAssignedBuffer;
+inline TileMapViewVoidNoArgFn TileMapView::HandlerForGroup4(s32 use) {
+    return use == HANDLER_CYCLE_BG3_FOUR_TILE_IMAGES ? &TileMapView::CycleBg3FourTileImages
+           : use == HANDLER_ADVANCE_BG3_IMAGE_SEQUENCE2 ? &TileMapView::AdvanceBg3ImageSequence
+           : use == HANDLER_ADVANCE_BG3_IMAGE_SEQUENCE ? &TileMapView::AdvanceBg3ImageSequence
+           : &TileMapView::CycleBg3FiveTileImageSet;
+}
 inline TileMapViewIndexFn TileMapView::HandlerForGroup5(s32 use) {
-    return use == HANDLER_START_MIRROR_TRANSITION_IF_CHANGED ? &TileMapView::StartMirrorTransitionIfChanged
-           : use == HANDLER_REFRESH_BG1_FROM_BOTTOM          ? &TileMapView::RefreshBg1FromBottom
-                                                             : &TileMapView::RefreshBg1FromBottomAndBg1Control;
+    return use == HANDLER_REFRESH_BG1_FROM_BOTTOM ? &TileMapView::RefreshBg1FromBottom
+           : &TileMapView::RefreshBg1FromBottomAndBg1Control;
 }
-u16 *gPaletteCycleTable;
-u8 gRegionMovePending[2];
 u16 *gTilePages[128];
+u16 gTileColumnBitMasks[16] = {
+    0x8000, 0x4000, 0x2000, 0x1000, 0x800, 0x400, 0x200, 0x100, 0x80, 0x40, 0x20, 0x10, 0x8, 0x4, 0x2, 0x1,
+};
+LineScrollRow gBg3LineScrollRowsKind15[3] = {
+    {0xf7, {}, 0x600, 0x2, {}},
+    {0x137, {}, 0x800, 0x2, {}},
+    {0x7fff, {}, 0x1000, 0x0, {}},
+};
 inline TileMapViewVoidNoArgFn TileMapView::HandlerForGroup6(s32 use) {
-    return use == HANDLER_CYCLE_BG1_FOUR_TILE_IMAGE_SET          ? &TileMapView::CycleBg1FourTileImageSet
-           : use == HANDLER_ADVANCE_BG2_IMAGE_PHASES             ? &TileMapView::AdvanceBg2ImagePhases
-           : use == HANDLER_CYCLE_INDEX_EVERY_EIGHT_CALLS3       ? &TileMapView::CycleIndexEveryEightCalls
-           : use == HANDLER_CYCLE_BG1_THREE_TILE_IMAGE_SET_LOW2  ? &TileMapView::CycleBg1ThreeTileImageSetLow
-           : use == HANDLER_CYCLE_INDEX_EVERY_EIGHT_CALLS2       ? &TileMapView::CycleIndexEveryEightCalls
-           : use == HANDLER_CYCLE_BG1_THREE_TILE_IMAGE_SET_HIGH  ? &TileMapView::CycleBg1ThreeTileImageSetHigh
+    return use == HANDLER_CYCLE_BG1_FOUR_TILE_IMAGE_SET ? &TileMapView::CycleBg1FourTileImageSet
+           : use == HANDLER_ADVANCE_BG2_IMAGE_PHASES ? &TileMapView::AdvanceBg2ImagePhases
+           : use == HANDLER_CYCLE_INDEX_EVERY_EIGHT_CALLS3 ? &TileMapView::CycleIndexEveryEightCalls
+           : use == HANDLER_CYCLE_BG1_THREE_TILE_IMAGE_SET_LOW2 ? &TileMapView::CycleBg1ThreeTileImageSetLow
+           : use == HANDLER_CYCLE_INDEX_EVERY_EIGHT_CALLS2 ? &TileMapView::CycleIndexEveryEightCalls
+           : use == HANDLER_CYCLE_BG1_THREE_TILE_IMAGE_SET_HIGH ? &TileMapView::CycleBg1ThreeTileImageSetHigh
            : use == HANDLER_CYCLE_BG1_THREE_TILE_IMAGE_SET_HIGH2 ? &TileMapView::CycleBg1ThreeTileImageSetHigh
-           : use == HANDLER_CYCLE_INDEX_EVERY_EIGHT_CALLS        ? &TileMapView::CycleIndexEveryEightCalls
-                                                                 : &TileMapView::CycleBg1FourTileImages;
+           : use == HANDLER_CYCLE_BG1_FOUR_TILE_IMAGES ? &TileMapView::CycleBg1FourTileImages
+           : use == HANDLER_CYCLE_INDEX_EVERY_EIGHT_CALLS4 ? &TileMapView::CycleIndexEveryEightCalls
+           : &TileMapView::CycleIndexEveryEightCalls;
 }
-u32 gAttributePageFileIds[6] = {
-    0xc5170057, 0xc5140054, 0xc5160056, 0xc5150055, 0xc5190059, 0xc5180058,
-};
 Vector gSlotViewVelocity[2];
-s32 gUnreadNegatedVerticalScroll[2];
-u32 gListedTileFlagValues[6] = {
-    0x10000, 0x800000a, 0x10000, 0x10000, 0x10000, 0x8000005,
-};
-u8 gMirrorTransitionState;
-s32 gSlotLeftBounds[2];
-s32 gUnreadFixedOne;
 BoundsRect gSlotZoomBoundsRect[2];
+s32 gUnreadNegatedVerticalScroll[2];
+s32 gViewTopBeforeShake[2];
+u8 *gFirstPaletteTable;
+LineScrollRow gBg1LineScrollRowsKind1[2] = {
+    {0x180, {}, 0x1000, 0x1, {}},
+    {0x7fff, {}, 0x1a00, 0x0, {}},
+};
+s32 gParallaxFactors[16] = {
+    0x1000, 0x800,  0x400,  0x200,  0x1333, 0xc00,  0x100,  0x180,
+    0x340,  0x1000, 0x1000, 0x1000, 0x1000, 0x2000, 0x4000, 0x8000,
+};
+LineScrollRow gBg1LineScrollRowsKind3[2] = {
+    {0x158, {}, 0x200, 0x2, {}},
+    {0x7fff, {}, 0x1000, 0x0, {}},
+};
 u16 gBg3LineScrollRowListIndices[76] = {
     0x3,  0x0, 0x0, 0x0, 0x7,  0x2, 0x0, 0x0, 0x0, 0x8, 0x8, 0x0, 0xf, 0x0, 0x0, 0x6, 0x0, 0x0, 0x0,
     0x0,  0x0, 0x0, 0x0, 0x0,  0x9, 0x9, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x5, 0x0, 0x0, 0x0, 0xb,
     0x11, 0x0, 0xc, 0x0, 0x0,  0x0, 0x0, 0x0, 0x0, 0x0, 0xe, 0x0, 0x5, 0x0, 0x0, 0x0, 0x0, 0x0, 0x6,
     0x0,  0x0, 0x0, 0x0, 0x12, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
 };
-u16 gBg3SequenceFrameTable0[2] = {0xa, 0xa};
-s32 gViewWidth[2];
+LineScrollRow gBg1LineScrollRowsKind15[4] = {
+    {0x117, {}, 0x100, 0x2, {}},
+    {0x14f, {}, 0x200, 0x3, {}},
+    {0x16c, {}, 0x400, 0x3, {}},
+    {0x7fff, {}, 0x1000, 0x0, {}},
+};
 s32 gScrollEdgeX[2];
-u16 *gBg3SequenceFrameTables[4] = {
-    gBg3SequenceFrameTable0,
-    gBg3SequenceFrameTable1,
-    gBg3SequenceFrameTable2,
-    gBg3SequenceFrameTable0,
+u8 gPathScrollNextPointIndex[2];
+u16 gBg3CycleImageOffsets[8] = {
+    0x30, 0x34, 0x38, 0x3c, 0x70, 0x74, 0x78, 0x7c,
 };
-LineScrollRow gBg1LineScrollRowsKind3[2] = {
-    {0x158, {}, 0x200, 0x2, {}},
-    {0x7fff, {}, 0x1000, 0x0, {}},
-};
-u8 gQuadGridValuesTilePairs[4] = {0x5e, 0x5a, 0x0, 0x0};
-LineScrollRow gBg3LineScrollRowsKind3[2] = {
-    {0x158, {}, 0x400, 0x2, {}},
-    {0x7fff, {}, 0x1000, 0x0, {}},
-};
-u8 gQuadGridFlags[2];
-u32 gEntryDataFileIds[76] = {
-    0x271, 0xc3000285, 0x277,      0x259, 0x269, 0x2ad, 0x277, 0x2af,      0x271,      0x299,      0x299,
-    0x297, 0x272,      0x261,      0x261, 0x29f, 0x2a1, 0x27d, 0xc400027e, 0x297,      0x29c,      0x26d,
-    0x2a1, 0x291,      0x2a2,      0x2a2, 0x27d, 0x285, 0x27d, 0xc6030295, 0x293,      0x2b1,      0x285,
-    0x261, 0x271,      0xc101025c, 0x25a, 0x265, 0x267, 0x281, 0x275,      0xc3000285, 0x2a5,      0x2a7,
-    0x2a9, 0x286,      0x2ab,      0x282, 0x299, 0x288, 0x261, 0x297,      0x277,      0x277,      0x297,
-    0x263, 0x29f,      0x2ad,      0x28d, 0x269, 0x29a, 0x28a, 0x288,      0x27a,      0x29c,      0x278,
-    0x29c, 0x26d,      0x26d,      0x26d, 0x26d, 0x26d, 0x26d, 0x25e,      0x26e,      0xc2000271,
-};
-u8 gDeathStartedForScroll[2];
-u16 gGlobalTimerRemaining;
-inline RandomTileValueFn TileMapView::HandlerForGroup7(s32 use) {
-    return use == HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM4 ? &TileMapView::ReplaceThreeTileValuesAtRandom
-                                                               : &TileMapView::ReplaceSixTileValuesAtRandom2;
-}
-ReservedByte gTileMapViewReservedByte;
-u8 gFlagFadeMasks[4] = {0x1, 0x2, 0x4, 0x0};
+s32 gViewHeight[2];
 u16 *gAttributePages[128];
+u16 gBg1ScreenIndexBySlot[2];
+u8 gIsAlternateTileMode;
+u32 *gTileFlagTable;
+u8 gIsAutoScrollActive[2];
 u16 gColumnBitMasks[16] = {
     0x8000, 0x4000, 0x2000, 0x1000, 0x800, 0x400, 0x200, 0x100, 0x80, 0x40, 0x20, 0x10, 0x8, 0x4, 0x2, 0x1,
 };
+inline RandomTileValueFn TileMapView::HandlerForGroup7(s32 use) {
+    return use == HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM4 ? &TileMapView::ReplaceThreeTileValuesAtRandom
+           : &TileMapView::ReplaceSixTileValuesAtRandom2;
+}
+ReservedByte gTileMapViewReservedByte;
+s32 gViewTop[2];
+s32 gViewWidth[2];
+u8 gIsAlternateFollowActive[2];
+u8 gPaletteCycleMode;
+s32 gSurfaceAlpha;
+LineScrollRow gBg3LineScrollRowsKind6[3] = {
+    {0x130, {}, 0x600, 0x2, {}},
+    {0x140, {}, 0x500, 0x3, {}},
+    {0x7fff, {}, 0x1000, 0x0, {}},
+};
 s32 gViewLeftBeforeShake[2];
-s32 gUnreadRightScrollBoundCopy[2];
-BgScrolls gVerticalScrolls[2];
-s32 *gSecondBg3LineScrollBuffer;
 TileMapViewIndexFn gBg1VerticalModeHandlers[6] = {
     &TileMapView::TileMapViewRefreshBg1FromBottom,
     TileMapView::HandlerForGroup10(HANDLER_TILE_MAP_VIEW_REFRESH_BG1_FROM_TOP),
@@ -650,30 +629,61 @@ TileMapViewIndexFn gBg3VerticalModeHandlers[6] = {
     TileMapView::HandlerForGroup3(HANDLER_TILE_MAP_VIEW_REFRESH_BG3_FROM_TOP),
     TileMapView::HandlerForGroup10(HANDLER_REFRESH_BG3_FROM_BOTTOM),
     TileMapView::HandlerForGroup10(HANDLER_REFRESH_BG3_FROM_TOP),
-    TileMapView::HandlerForGroup10(HANDLER_REFRESH_BG3_FROM_BOTTOM_COPY_HALVES),
-    &TileMapView::RefreshBg3FromTopCopyHalves,
+    &TileMapView::RefreshBg3FromBottomCopyHalves,
+    TileMapView::HandlerForGroup10(HANDLER_REFRESH_BG3_FROM_TOP_COPY_HALVES),
 };
-u8 gPathScrollNextPointIndex[2];
-u8 gQuadGridValuesTile300[13] = {
-    0x46, 0x47, 0x48, 0x4a, 0x4b, 0x4d, 0x4e, 0x50, 0x51, 0x52, 0x53, 0x55, 0x45,
+u16 *gSecondBg1LineScrollBuffer;
+s32 gSurfaceHeights[2];
+u8 *gFileLoadBuffer = (u8 *) 0x06000000;
+u8 gRegionEntryPassCount[2];
+u8 *gQuadGridCellValues;
+LineScrollRow gBg1LineScrollRowsKind17[3] = {
+    {0x15f, {}, 0x200, 0x2, {}},
+    {0x187, {}, 0x100, 0x3, {}},
+    {0x7fff, {}, 0x1000, 0x0, {}},
 };
-u32 gTileImageFileIds[76] = {
-    0x7a5, 0xc30e00d9, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xd4,  0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xdd,
-    0xdf,  0x7a5,      0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xdb,  0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5,
-    0xd7,  0x7a5,      0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xd7,  0x7a5, 0xd1,  0x7a5, 0x7a5, 0x7a5, 0xd1,  0x7a5, 0xd6,
-    0x7a5, 0xd8,       0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xd0,  0xdd,  0x7a5, 0xda,  0x7a5, 0x7a5, 0x7a5, 0x7a5, 0xd5,
-    0x7a5, 0x7a5,      0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5, 0x7a5,
-};
-u8 *gSavedBg3ScreenBySlot[2];
-s32 gSlotTopBounds[2];
-u16 gTileMapViewTileValueTable[8] = {
-    0x100, 0x101, 0x102, 0x103, 0x104, 0x105, 0x100, 0x101,
-};
-u16 gBg3SequenceImageTable0[2] = {0x0, 0x1};
+s32 gUnreadFixedOne;
+u8 gPathScrollResetFlags[2];
 LineScrollRow gBg1LineScrollRowsKind10[5] = {
     {0xe7, {}, 0x400, 0x2, {}},  {0x107, {}, 0x300, 0x3, {}},   {0x14f, {}, 0x200, 0x4, {}},
     {0x15f, {}, 0x100, 0x5, {}}, {0x7fff, {}, 0x1000, 0x0, {}},
 };
+u16 gListedTileValues[24] = {
+    0x1a5, 0x1b4, 0x1b5, 0x1ae, 0x1be, 0x1bf, 0x0,   0x0,   0x1a7, 0x1b6, 0x1b7,  0x1ac,
+    0x1bc, 0x1bd, 0x0,   0x0,   0x1a9, 0x1b8, 0x1b9, 0x1aa, 0x1ba, 0x1bb, 0xffff, 0x0,
+};
+LineScrollRow gBg1LineScrollRowsKind20[1] = {
+    {0x7fff, {}, -0x800, 0x2, {}},
+};
+u16 gListedScreenIndices[14] = {
+    0x1, 0x2d, 0x27, 0x29, 0x2d, 0x2f, 0x31, 0x37, 0x3a, 0x3d, 0x3e, 0x3f, 0x41, 0x4c,
+};
+s32 gBottomBoundOverrides[2];
+u16 *gTileChangeFlagTables[4];
+LineScrollRow gBg1LineScrollRowsKind13[5] = {
+    {0x17f, {}, 0x400, 0x2, {}}, {0x187, {}, 0x300, 0x3, {}},   {0x18f, {}, 0x200, 0x4, {}},
+    {0x197, {}, 0x100, 0x5, {}}, {0x7fff, {}, 0x1000, 0x0, {}},
+};
+u16 gBg1SixTileImageOffsets[8] = {
+    0x0, 0x4, 0x8, 0xc, 0x60, 0x64, 0x68, 0x6c,
+};
+inline RandomTileValueFn TileMapView::HandlerForGroup8(s32 use) {
+    return use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM23 ? &TileMapView::ReplaceSixTileValuesAtRandom2
+           : use == HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM ? &TileMapView::ReplaceSixAndHighTileValuesAtRandom
+           : use == HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM5 ? &TileMapView::ReplaceTileFromViewTableAtRandom
+           : use == HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM4 ? &TileMapView::ReplaceTileFromViewTableAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM24 ? &TileMapView::ReplaceSixTileValuesAtRandom2
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM26 ? &TileMapView::ReplaceSixTileValuesAtRandom2
+           : use == HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM3 ? &TileMapView::ReplaceSixAndHighTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM3 ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM ? &TileMapView::ReplaceThreeTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM10 ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM14 ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM3 ? &TileMapView::ReplaceTileFromViewTableAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM12 ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : &TileMapView::ReplaceSixTileValuesAtRandom;
+}
 u16 gTileValueTable[140] = {
     0x0,  0x18, 0x50, 0x55, 0x94, 0x22, 0x29, 0x16, 0x17, 0x1c, 0x47, 0x54, 0x5f, 0x28, 0x1,  0xb3, 0x2d, 0x1d,
     0x3c, 0x8,  0x19, 0x70, 0x71, 0x80, 0x81, 0x72, 0x82, 0x73, 0x83, 0x8a, 0x8b, 0x74, 0x84, 0x75, 0x85, 0x7a,
@@ -684,81 +694,71 @@ u16 gTileValueTable[140] = {
     0xd0, 0xc1, 0xd1, 0xc2, 0xd2, 0x96, 0x97, 0x98, 0x99, 0x9c, 0x9d, 0x91, 0x92, 0x7e, 0x7f, 0x8e, 0x8f, 0xa0,
     0xa1, 0x9a, 0x9b, 0x1b, 0x30, 0x31, 0x2b, 0x2a, 0x2e, 0x2f, 0x66, 0x68, 0x69, 0x6a,
 };
-s32 gViewTopBeforeShake[2];
-s32 *gFirstBg3LineScrollBuffer;
-u16 gBg3FourTileImageOffsets[4] = {0x0, 0x6, 0x20, 0x26};
-u8 gAttributePageIndicesByTileValue[8] = {0x0, 0xf0, 0xf1, 0xf2, 0xf3, 0xf4, 0x0, 0x0};
-u16 gBg1FourTileImageOffsets[8] = {
-    0x0, 0x4, 0x8, 0xc, 0x40, 0x44, 0x48, 0x4c,
+u8 gQuadGridValuesTile70[144] = {
+    0xc,  0xe,  0x11, 0x13, 0xb,  0x14, 0x8,  0xa,  0x4,  0x6,  0x17, 0x18, 0x57, 0x59, 0x73, 0x76, 0x1,  0x2,
+    0x10, 0x12, 0xd,  0xf,  0x7,  0x9,  0x3,  0x5,  0x15, 0x16, 0x56, 0x58, 0x74, 0x6d, 0x0,  0x6b, 0x6c, 0x0,
+    0x0,  0x77, 0x74, 0x6d, 0x70, 0x71, 0x72, 0x75, 0x73, 0x76, 0xb,  0xd,  0x70, 0x71, 0x0,  0x0,  0x0,  0x0,
+    0x0,  0x0,  0x0,  0x0,  0x0,  0x11, 0x14, 0x13, 0xc,  0xe,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,
+    0x0,  0x0,  0x0,  0x10, 0xf,  0x12, 0x1,  0x2,  0x39, 0x3c, 0x3b, 0x25, 0x28, 0x27, 0x2b, 0x2c, 0x20, 0x22,
+    0x3f, 0x40, 0x34, 0x36, 0x33, 0x35, 0x38, 0x37, 0x3a, 0x24, 0x23, 0x26, 0x29, 0x2a, 0x1d, 0x1e, 0x3d, 0x3e,
+    0x31, 0x32, 0x1f, 0x21, 0x0,  0x0,  0x0,  0x0,  0x20, 0x22, 0x1f, 0x25, 0x28, 0x27, 0x34, 0x36, 0x35, 0x39,
+    0x3c, 0x3b, 0x0,  0x0,  0x0,  0x0,  0x1d, 0x1e, 0x21, 0x24, 0x23, 0x26, 0x31, 0x32, 0x33, 0x38, 0x37, 0x3a,
 };
-LineScrollRow gBg1LineScrollRowsKind13[5] = {
-    {0x17f, {}, 0x400, 0x2, {}}, {0x187, {}, 0x300, 0x3, {}},   {0x18f, {}, 0x200, 0x4, {}},
-    {0x197, {}, 0x100, 0x5, {}}, {0x7fff, {}, 0x1000, 0x0, {}},
+u16 gThreeRandomTileValues[4] = {0x100, 0x101, 0x102, 0x100};
+LineScrollRow gBg3LineScrollRowsKind14[3] = {
+    {0x27, {}, 0x400, 0x2, {}},
+    {0x37, {}, 0x200, 0x3, {}},
+    {0x7fff, {}, 0x1000, 0x0, {}},
 };
-u8 gPaletteCycleMode;
-inline RandomTileValueFn TileMapView::HandlerForGroup8(s32 use) {
-    return use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM24 ? &TileMapView::ReplaceSixTileValuesAtRandom2
-           : use == HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM4
-               ? &TileMapView::ReplaceSixAndHighTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM2      ? &TileMapView::ReplaceSixTileValuesAtRandom2
-           : use == HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM5 ? &TileMapView::ReplaceTileFromViewTableAtRandom
-           : use == HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM4 ? &TileMapView::ReplaceTileFromViewTableAtRandom
-           : use == HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM     ? &TileMapView::ReplaceThreeTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM27     ? &TileMapView::ReplaceSixTileValuesAtRandom2
-           : use == HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM3
-               ? &TileMapView::ReplaceSixAndHighTileValuesAtRandom
-           : use == HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM   ? &TileMapView::ReplaceTileFromViewTableAtRandom
-           : use == HANDLER_REPLACE_FOUR_HIGH_TILE_VALUES_AT_RANDOM  ? &TileMapView::ReplaceFourHighTileValuesAtRandom
-           : use == HANDLER_REPLACE_FOUR_HIGH_TILE_VALUES_AT_RANDOM2 ? &TileMapView::ReplaceFourHighTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM14      ? &TileMapView::ReplaceSixTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM9       ? &TileMapView::ReplaceSixTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM12      ? &TileMapView::ReplaceSixTileValuesAtRandom
-                                                                     : &TileMapView::ReplaceThreeTileValuesAtRandom;
-}
-u8 gIsAlternateFollowActive[2];
-s32 gParallaxFactors[16] = {
-    0x1000, 0x800,  0x400,  0x200,  0x1333, 0xc00,  0x100,  0x180,
-    0x340,  0x1000, 0x1000, 0x1000, 0x1000, 0x2000, 0x4000, 0x8000,
-};
-u8 gViewScrollMode;
-s32 gZoom[2];
-s32 gFocusCenterX;
+s32 gSFlagPosX;
 inline TileMapViewIndexFn TileMapView::HandlerForGroup9(s32 use) {
     return use == HANDLER_ADVANCE_ROTATION_AND_START_SOUND ? &TileMapView::AdvanceRotationAndStartSound
-           : use == HANDLER_APPROACH_ZERO_OFFSETS          ? &TileMapView::ApproachZeroOffsets
-                                                           : &TileMapView::ToggleMirrorAndBuildScreen;
+           : use == HANDLER_APPROACH_ZERO_OFFSETS ? &TileMapView::ApproachZeroOffsets
+           : &TileMapView::ToggleMirrorAndBuildScreen;
 }
-TileMapView *gTileMapView;
-u8 gTileMapViewVisible;
-u8 gIsTilePageRestoreRequested;
-u32 gEntryOffsetsFileIds[76] = {
-    0x274, 0xc301028c, 0x27c,      0x260, 0x26c, 0x2ae, 0x27c, 0x2b0,      0x274,      0x29e,      0x29e,
-    0x298, 0x273,      0x262,      0x262, 0x2a0, 0x2a4, 0x280, 0xc401027f, 0x298,      0x29d,      0x270,
-    0x2a4, 0x292,      0x2a3,      0x2a3, 0x280, 0x28c, 0x280, 0xc6040296, 0x294,      0x2b2,      0x28c,
-    0x262, 0x274,      0xc102025d, 0x25b, 0x266, 0x268, 0x284, 0x276,      0xc301028c, 0x2a6,      0x2a8,
-    0x2aa, 0x287,      0x2ac,      0x283, 0x29e, 0x289, 0x262, 0x298,      0x27c,      0x27c,      0x298,
-    0x264, 0x2a0,      0x2ae,      0x28e, 0x26b, 0x29b, 0x28b, 0x289,      0x27b,      0x29d,      0x279,
-    0x29d, 0x270,      0x270,      0x270, 0x270, 0x270, 0x270, 0x25f,      0x26f,      0xc2010274,
+s32 gZoomFactorMax[2];
+u16 gBg3LineScrollKinds[2];
+u32 gAttributePageFileIds[6] = {
+    0xc5170057, 0xc5140054, 0xc5160056, 0xc5150055, 0xc5190059, 0xc5180058,
 };
-u16 *gTileChangeFlagTables[4];
-u8 gScrollCatchUpRequested[2];
-u16 gFileAndHandlerTableIndex;
+LineScrollRow gBg1LineScrollRowsKind21[4] = {
+    {0xd7, {}, 0x200, 0x2, {}},
+    {0x13f, {}, 0x400, 0x3, {}},
+    {0x157, {}, 0x600, 0x4, {}},
+    {0x7fff, {}, 0x1000, 0x0, {}},
+};
+u16 *gBg3SequenceFrameTables[4] = {
+    gBg3SequenceFrameTable0,
+    gBg3SequenceFrameTable1,
+    gBg3SequenceFrameTable2,
+    gBg3SequenceFrameTable0,
+};
 u8 gQuadGridValuesTile315[9] = {
     0x62, 0x63, 0x64, 0x65, 0x66, 0x67, 0x68, 0x69, 0x6a,
 };
-u8 gRegionPartNumber[2];
-s32 gSlotRectLeftRightFixed[2][2];
 u16 gGlobalTimerCycle;
+u8 *gSecondPaletteTable;
+u16 gBg1LineScrollRowListIndices[76] = {
+    0x3,  0x0, 0x0,  0x0, 0x7, 0x2, 0x0, 0x0, 0x13, 0x0,  0x0,  0x0,  0xf,  0x4,  0x0,  0x6,  0x1, 0xa, 0x10,
+    0x0,  0x0, 0x14, 0x0, 0x0, 0x9, 0x9, 0xb, 0x0,  0x10, 0x0,  0x0,  0x0,  0x0,  0x0,  0x15, 0x0, 0x0, 0xb,
+    0x11, 0x0, 0xc,  0x0, 0xd, 0xd, 0xd, 0x0, 0xd,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0,  0x0, 0x0, 0x6,
+    0x0,  0x0, 0x0,  0x0, 0x0, 0x0, 0x0, 0x0, 0x0,  0x0,  0x14, 0x14, 0x14, 0x14, 0x14, 0x14, 0x0, 0x0, 0x0,
+};
+s32 gInverseZoom[2];
+u32 gListedTileFlagValues[6] = {
+    0x10000, 0x800000a, 0x10000, 0x10000, 0x10000, 0x8000005,
+};
 inline TileMapViewIndexFn TileMapView::HandlerForGroup10(s32 use) {
-    return use == HANDLER_TILE_MAP_VIEW_REFRESH_BG1_FROM_TOP      ? &TileMapView::TileMapViewRefreshBg1FromTop
-           : use == HANDLER_REFRESH_BG1_FROM_TOP_AND_BG1_CONTROL  ? &TileMapView::RefreshBg1FromTopAndBg1Control
+    return use == HANDLER_TILE_MAP_VIEW_REFRESH_BG1_FROM_TOP ? &TileMapView::TileMapViewRefreshBg1FromTop
+           : use == HANDLER_REFRESH_BG1_FROM_TOP_AND_BG1_CONTROL ? &TileMapView::RefreshBg1FromTopAndBg1Control
            : use == HANDLER_TILE_MAP_VIEW_REFRESH_BG3_FROM_BOTTOM ? &TileMapView::TileMapViewRefreshBg3FromBottom
-           : use == HANDLER_REFRESH_BG3_FROM_BOTTOM               ? &TileMapView::RefreshBg3FromBottom
-           : use == HANDLER_REFRESH_BG3_FROM_BOTTOM_COPY_HALVES   ? &TileMapView::RefreshBg3FromBottomCopyHalves
-                                                                  : &TileMapView::RefreshBg3FromTop;
+           : use == HANDLER_REFRESH_BG3_FROM_BOTTOM ? &TileMapView::RefreshBg3FromBottom
+           : use == HANDLER_REFRESH_BG3_FROM_TOP_COPY_HALVES ? &TileMapView::RefreshBg3FromTopCopyHalves
+           : &TileMapView::RefreshBg3FromTop;
 }
-u8 gQuadGridValuesTile5f0[9] = {
-    0x7a, 0x7b, 0x7c, 0x7d, 0x7e, 0x7f, 0x80, 0x81, 0x82,
+LineScrollRow gBg3LineScrollRowsKind3[2] = {
+    {0x158, {}, 0x400, 0x2, {}},
+    {0x7fff, {}, 0x1000, 0x0, {}},
 };
 TileMapViewVoidNoArgFn gBg1ScreenHandlers[76] = {
     0,
@@ -808,7 +808,7 @@ TileMapViewVoidNoArgFn gBg1ScreenHandlers[76] = {
     0,
     0,
     0,
-    TileMapView::CycleBg1SixTileImageSetFunc(),
+    TileMapView::HandlerForGroup13(HANDLER_CYCLE_BG1_SIX_TILE_IMAGE_SET),
     0,
     TileMapView::HandlerForGroup6(HANDLER_CYCLE_BG1_FOUR_TILE_IMAGE_SET),
     0,
@@ -819,7 +819,7 @@ TileMapViewVoidNoArgFn gBg1ScreenHandlers[76] = {
     &TileMapView::CycleBg1FiveTileImageSet,
     0,
     0,
-    TileMapView::HandlerForGroup14(HANDLER_CYCLE_BG1_THREE_TILE_IMAGE_SET_LOW),
+    TileMapView::HandlerForGroup11(HANDLER_CYCLE_BG1_THREE_TILE_IMAGE_SET_LOW),
     0,
     0,
     0,
@@ -841,7 +841,7 @@ TileMapViewVoidNoArgFn gBg1ScreenHandlers[76] = {
 TileMapViewVoidNoArgFn gFileAndHandlerTableHandlers[76] = {
     0,
     TileMapView::HandlerForGroup11(HANDLER_CYCLE_BG2_SIX_TILE_IMAGES),
-    TileMapView::HandlerForGroup14(HANDLER_CYCLE_INDEX_EVERY_EIGHT_CALLS4),
+    TileMapView::HandlerForGroup6(HANDLER_CYCLE_INDEX_EVERY_EIGHT_CALLS4),
     0,
     0,
     0,
@@ -916,39 +916,49 @@ TileMapViewVoidNoArgFn gFileAndHandlerTableHandlers[76] = {
     0,
     0,
 };
-u8 gQuadGridValuesByTileValueIndex[108] = {
-    0xc,  0xe,  0x1,  0x2,  0x11, 0x10, 0x13, 0x12, 0x15, 0x16, 0xb,  0xd,  0x14, 0xf,  0x17, 0x18, 0xb,  0xd,
-    0x1,  0x2,  0xc,  0xe,  0x11, 0x10, 0x14, 0xf,  0x13, 0x12, 0x8,  0xa,  0x7,  0x9,  0x4,  0x6,  0x3,  0x5,
-    0x20, 0x22, 0x1d, 0x1e, 0x25, 0x24, 0x27, 0x26, 0x29, 0x2a, 0x1f, 0x21, 0x28, 0x23, 0x2b, 0x2c, 0x1f, 0x21,
-    0x1d, 0x1e, 0x20, 0x22, 0x25, 0x24, 0x28, 0x23, 0x27, 0x26, 0x34, 0x36, 0x31, 0x32, 0x39, 0x38, 0x3b, 0x3a,
-    0x3d, 0x3e, 0x33, 0x35, 0x3c, 0x37, 0x3f, 0x40, 0x33, 0x35, 0x31, 0x32, 0x34, 0x36, 0x39, 0x38, 0x3c, 0x37,
-    0x3b, 0x3a, 0x74, 0x6d, 0x70, 0x71, 0x73, 0x76, 0x6b, 0x6c, 0x73, 0x76, 0x74, 0x6d, 0x70, 0x71, 0x72, 0x75,
+u8 gQuadGridValuesTile5f0[9] = {
+    0x7a, 0x7b, 0x7c, 0x7d, 0x7e, 0x7f, 0x80, 0x81, 0x82,
 };
-LineScrollRow gBg3LineScrollRowsKind15[3] = {
-    {0xf7, {}, 0x600, 0x2, {}},
-    {0x137, {}, 0x800, 0x2, {}},
-    {0x7fff, {}, 0x1000, 0x0, {}},
+LineScrollRow *gBg3LineScrollRowLists[21] = {
+    0,
+    gBg3LineScrollRowsKind2,
+    gBg3LineScrollRowsKind3,
+    0,
+    gBg3LineScrollRowsKind5,
+    gBg3LineScrollRowsKind6,
+    gBg3LineScrollRowsKind7,
+    gBg3LineScrollRowsKind8,
+    gBg3LineScrollRowsKind9,
+    0,
+    gBg3LineScrollRowsKind11,
+    gBg3LineScrollRowsKind12,
+    0,
+    gBg3LineScrollRowsKind14,
+    gBg3LineScrollRowsKind15,
+    0,
+    gBg3LineScrollRowsKind17,
+    gBg3LineScrollRowsKind18,
+    0,
+    0,
+    0,
 };
-u16 *gFirstBg1LineScrollBuffer;
-LineScrollRow gBg1LineScrollRowsKind4[2] = {
-    {0x180, {}, 0x200, 0x2, {}},
-    {0x7fff, {}, 0x1000, 0x0, {}},
-};
+s32 gUnreadRightScrollBoundCopy[2];
+u8 gGlobalTimerId;
 inline TileMapViewVoidNoArgFn TileMapView::HandlerForGroup11(s32 use) {
-    return use == HANDLER_ADVANCE_BG3_IMAGE_SEQUENCE3      ? &TileMapView::AdvanceBg3ImageSequence
-           : use == HANDLER_CYCLE_BG3_THREE_TILE_IMAGE_SET ? &TileMapView::CycleBg3ThreeTileImageSet
-           : use == HANDLER_CYCLE_FOUR_BG_PALETTES         ? &TileMapView::CycleFourBgPalettes
-                                                           : &TileMapView::CycleBg2SixTileImages;
+    return use == HANDLER_CYCLE_BG1_THREE_TILE_IMAGE_SET_LOW ? &TileMapView::CycleBg1ThreeTileImageSetLow
+           : &TileMapView::CycleBg2SixTileImages;
 }
-u8 *gBg2CharSourceBlock;
-s32 gLeftScrollBounds[2];
-u16 gImageSetOffsets[8] = {
-    0x28, 0x2c, 0x30, 0x34, 0xa0, 0xa4, 0xa8, 0xac,
+u16 gTileMapViewTileValueTable[8] = {
+    0x100, 0x101, 0x102, 0x103, 0x104, 0x105, 0x100, 0x101,
 };
-u16 gListedScreenIndices[14] = {
-    0x1, 0x2d, 0x27, 0x29, 0x2d, 0x2f, 0x31, 0x37, 0x3a, 0x3d, 0x3e, 0x3f, 0x41, 0x4c,
+BgScrolls gVerticalScrolls[2];
+s32 gScrollLockBits;
+u8 *gTileImageFileBuffer;
+u8 gIsTilePageRestoreRequested;
+u16 gBg1FourTileImageOffsets[8] = {
+    0x0, 0x4, 0x8, 0xc, 0x40, 0x44, 0x48, 0x4c,
 };
-s32 gBottomBoundOverrides[2];
+u8 gNegativeYBlockedLatch[2];
 TileMapViewVoidNoArgFn gBg3ScreenHandlers[76] = {
     0,
     0,
@@ -958,15 +968,15 @@ TileMapViewVoidNoArgFn gBg3ScreenHandlers[76] = {
     0,
     0,
     0,
-    &TileMapView::CycleBg3FourTileImages,
+    TileMapView::HandlerForGroup4(HANDLER_CYCLE_BG3_FOUR_TILE_IMAGES),
     0,
     0,
     0,
     0,
     0,
     0,
-    TileMapView::HandlerForGroup11(HANDLER_ADVANCE_BG3_IMAGE_SEQUENCE3),
     TileMapView::HandlerForGroup4(HANDLER_ADVANCE_BG3_IMAGE_SEQUENCE2),
+    &TileMapView::AdvanceBg3ImageSequence,
     0,
     0,
     0,
@@ -1013,7 +1023,7 @@ TileMapViewVoidNoArgFn gBg3ScreenHandlers[76] = {
     0,
     0,
     0,
-    TileMapView::HandlerForGroup11(HANDLER_CYCLE_BG3_THREE_TILE_IMAGE_SET),
+    TileMapView::HandlerForGroup13(HANDLER_CYCLE_BG3_THREE_TILE_IMAGE_SET),
     0,
     0,
     0,
@@ -1027,59 +1037,61 @@ TileMapViewVoidNoArgFn gBg3ScreenHandlers[76] = {
     0,
     0,
 };
-u8 gLineScrollBufferIndex;
-LineScrollRow gBg1LineScrollRowsKind6[5] = {
-    {0x14f, {}, 0x400, 0x2, {}}, {0x15f, {}, 0x300, 0x3, {}},   {0x16f, {}, 0x200, 0x4, {}},
-    {0x177, {}, 0x100, 0x5, {}}, {0x7fff, {}, 0x1000, 0x0, {}},
+u16 gFlaggedTileValueIndices[16] = {
+    0x0, 0x0, 0x0, 0x0, 0x1, 0x1, 0x1, 0xa, 0xb, 0x0, 0x0, 0x0, 0xa, 0xa, 0xa, 0x0,
 };
-u8 gPendingScreenWriteCount;
-u16 gFlagFadeStepFrames[4] = {0x10, 0x4, 0x4, 0x10};
-u8 *gQuadGridCellValues;
+u8 gRegionPartNumber[2];
+u8 gFlagFadeMasks[4] = {0x1, 0x2, 0x4, 0x0};
+u8 *gBg2CharSourceBlock;
+u8 gQuadGridValuesTilePairs[4] = {0x5e, 0x5a, 0x0, 0x0};
 TileMapViewVoidNoArgFn gTileMapViewHandlers[3] = {
-    &TileMapView::CycleTwoBgPalettes,
-    TileMapView::HandlerForGroup11(HANDLER_CYCLE_FOUR_BG_PALETTES),
+    TileMapView::HandlerForGroup13(HANDLER_CYCLE_TWO_BG_PALETTES),
+    &TileMapView::CycleFourBgPalettes,
     &TileMapView::CycleFourBgPalettes,
 };
+LineScrollRow gBg1LineScrollRowsKind7[1] = {
+    {0x7fff, {}, 0x200, 0x2, {}},
+};
 RandomTileValueFn gRandomTileValueHandlers[76] = {
-    TileMapView::HandlerForGroup12(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM17),
+    TileMapView::HandlerForGroup12(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM18),
     0,
-    TileMapView::HandlerForGroup2(HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM6),
-    TileMapView::HandlerForGroup8(HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM4),
+    TileMapView::HandlerForGroup12(HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM6),
+    TileMapView::HandlerForGroup12(HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM4),
     0,
     TileMapView::HandlerForGroup8(HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM5),
     TileMapView::HandlerForGroup8(HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM4),
     0,
-    TileMapView::HandlerForGroup12(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM16),
-    TileMapView::HandlerForGroup8(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM27),
-    TileMapView::HandlerForGroup7(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM26),
+    TileMapView::HandlerForGroup12(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM17),
+    TileMapView::HandlerForGroup8(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM26),
+    TileMapView::HandlerForGroup7(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM25),
     TileMapView::HandlerForGroup7(HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM4),
-    TileMapView::HandlerForGroup13(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM15),
-    &TileMapView::ReplaceSixTileValuesAtRandom,
+    TileMapView::HandlerForGroup12(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM16),
+    TileMapView::HandlerForGroup12(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM15),
     TileMapView::HandlerForGroup8(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM14),
-    TileMapView::HandlerForGroup13(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM13),
+    TileMapView::HandlerForGroup12(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM13),
     TileMapView::HandlerForGroup8(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM12),
     &TileMapView::ReplaceFourHighTileValuesAtRandom,
     0,
-    TileMapView::HandlerForGroup13(HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM3),
-    TileMapView::HandlerForGroup13(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM25),
+    TileMapView::HandlerForGroup12(HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM3),
+    &TileMapView::ReplaceSixTileValuesAtRandom2,
     0,
     0,
     0,
+    TileMapView::HandlerForGroup2(HANDLER_REPLACE_FOUR_TILE_VALUES_AT_RANDOM2),
     TileMapView::HandlerForGroup12(HANDLER_REPLACE_FOUR_TILE_VALUES_AT_RANDOM),
-    &TileMapView::ReplaceFourTileValuesAtRandom,
-    TileMapView::HandlerForGroup8(HANDLER_REPLACE_FOUR_HIGH_TILE_VALUES_AT_RANDOM2),
+    TileMapView::HandlerForGroup12(HANDLER_REPLACE_FOUR_HIGH_TILE_VALUES_AT_RANDOM2),
     TileMapView::HandlerForGroup12(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM11),
-    TileMapView::HandlerForGroup8(HANDLER_REPLACE_FOUR_HIGH_TILE_VALUES_AT_RANDOM),
+    TileMapView::HandlerForGroup12(HANDLER_REPLACE_FOUR_HIGH_TILE_VALUES_AT_RANDOM),
     0,
     0,
-    TileMapView::HandlerForGroup13(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM10),
+    TileMapView::HandlerForGroup8(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM10),
     0,
-    TileMapView::HandlerForGroup8(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM9),
-    TileMapView::HandlerForGroup13(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM8),
+    TileMapView::HandlerForGroup12(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM9),
+    TileMapView::HandlerForGroup12(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM8),
     TileMapView::HandlerForGroup8(HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM3),
-    TileMapView::HandlerForGroup13(HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM2),
-    TileMapView::HandlerForGroup13(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM7),
-    TileMapView::HandlerForGroup13(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM6),
+    TileMapView::HandlerForGroup12(HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM2),
+    TileMapView::HandlerForGroup12(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM7),
+    TileMapView::HandlerForGroup12(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM6),
     0,
     TileMapView::HandlerForGroup12(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM5),
     0,
@@ -1091,95 +1103,91 @@ RandomTileValueFn gRandomTileValueHandlers[76] = {
     0,
     TileMapView::HandlerForGroup8(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM24),
     0,
-    TileMapView::HandlerForGroup2(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM4),
-    TileMapView::HandlerForGroup8(HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM2),
-    TileMapView::HandlerForGroup12(HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM3),
+    TileMapView::HandlerForGroup8(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM4),
+    TileMapView::HandlerForGroup12(HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM2),
+    TileMapView::HandlerForGroup8(HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM3),
     TileMapView::HandlerForGroup12(HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM2),
     TileMapView::HandlerForGroup8(HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM),
     0,
-    TileMapView::HandlerForGroup12(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM3),
-    TileMapView::HandlerForGroup8(HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM),
+    TileMapView::HandlerForGroup8(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM3),
+    TileMapView::HandlerForGroup12(HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM),
     0,
     0,
-    TileMapView::HandlerForGroup13(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM23),
-    0,
-    0,
-    0,
-    TileMapView::HandlerForGroup13(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM22),
-    0,
-    TileMapView::HandlerForGroup8(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM2),
+    TileMapView::HandlerForGroup8(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM23),
     0,
     0,
     0,
+    TileMapView::HandlerForGroup12(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM22),
+    0,
+    TileMapView::HandlerForGroup2(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM2),
     0,
     0,
     0,
-    TileMapView::HandlerForGroup12(HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM),
     0,
-    TileMapView::HandlerForGroup2(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM),
+    0,
+    0,
+    TileMapView::HandlerForGroup8(HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM),
+    0,
+    TileMapView::HandlerForGroup8(HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM),
 };
-LineScrollRow *gBg3LineScrollRowLists[21] = {
-    0,
-    gBg3LineScrollRowsKind2,
-    gBg3LineScrollRowsKind3,
-    0,
-    gBg3LineScrollRowsKind5,
-    gBg3LineScrollRowsKind6,
-    gBg3LineScrollRowsKind7,
-    gBg3LineScrollRowsKind8,
-    gBg3LineScrollRowsKind9,
-    0,
-    gBg3LineScrollRowsKind11,
-    gBg3LineScrollRowsKind12,
-    0,
-    gBg3LineScrollRowsKind14,
-    gBg3LineScrollRowsKind15,
-    0,
-    gBg3LineScrollRowsKind17,
-    gBg3LineScrollRowsKind18,
-    0,
-    0,
-    0,
-};
-LineScrollRow gBg1LineScrollRowsKind15[4] = {
-    {0x117, {}, 0x100, 0x2, {}},
-    {0x14f, {}, 0x200, 0x3, {}},
-    {0x16c, {}, 0x400, 0x3, {}},
-    {0x7fff, {}, 0x1000, 0x0, {}},
-};
-LineScrollRow gBg1LineScrollRowsKind1[2] = {
-    {0x180, {}, 0x1000, 0x1, {}},
-    {0x7fff, {}, 0x1a00, 0x0, {}},
-};
-inline TileMapViewVoidNoArgFn TileMapView::CycleBg1SixTileImageSetFunc() {
-    return &TileMapView::CycleBg1SixTileImageSet;
-}
+u16 *gPaletteCycleTable;
+u16 *gFirstBg1LineScrollBuffer;
 u16 *gBg3SequenceImageTables[4] = {
     gBg3SequenceImageTable0,
     gBg3SequenceImageTable1,
     gBg3SequenceImageTable2,
     gBg3SequenceImageTable0,
 };
-BgScrolls gHorizontalScrolls[2];
-u16 gBg3CycleImageOffsets[8] = {
-    0x30, 0x34, 0x38, 0x3c, 0x70, 0x74, 0x78, 0x7c,
+u8 gMirrorTransitionState;
+s32 gSFlagPosY;
+u8 gQuadGridValuesByTileValueIndex[108] = {
+    0xc,  0xe,  0x1,  0x2,  0x11, 0x10, 0x13, 0x12, 0x15, 0x16, 0xb,  0xd,  0x14, 0xf,  0x17, 0x18, 0xb,  0xd,
+    0x1,  0x2,  0xc,  0xe,  0x11, 0x10, 0x14, 0xf,  0x13, 0x12, 0x8,  0xa,  0x7,  0x9,  0x4,  0x6,  0x3,  0x5,
+    0x20, 0x22, 0x1d, 0x1e, 0x25, 0x24, 0x27, 0x26, 0x29, 0x2a, 0x1f, 0x21, 0x28, 0x23, 0x2b, 0x2c, 0x1f, 0x21,
+    0x1d, 0x1e, 0x20, 0x22, 0x25, 0x24, 0x28, 0x23, 0x27, 0x26, 0x34, 0x36, 0x31, 0x32, 0x39, 0x38, 0x3b, 0x3a,
+    0x3d, 0x3e, 0x33, 0x35, 0x3c, 0x37, 0x3f, 0x40, 0x33, 0x35, 0x31, 0x32, 0x34, 0x36, 0x39, 0x38, 0x3c, 0x37,
+    0x3b, 0x3a, 0x74, 0x6d, 0x70, 0x71, 0x73, 0x76, 0x6b, 0x6c, 0x73, 0x76, 0x74, 0x6d, 0x70, 0x71, 0x72, 0x75,
 };
-s32 gViewTop[2];
-s32 gLeftBoundOverrides[2];
-u16 gQuadGridTileList[4] = {0x93, 0x94, 0x29, 0xffff};
-u8 gHorizontalToTargetActive;
+s32 *gSecondBg3LineScrollBuffer;
+s32 gPrevSurfaceHeights[2];
+u32 gEntryDataFileIds[76] = {
+    0x271, 0xc3000285, 0x277,      0x259, 0x269, 0x2ad, 0x277, 0x2af,      0x271,      0x299,      0x299,
+    0x297, 0x272,      0x261,      0x261, 0x29f, 0x2a1, 0x27d, 0xc400027e, 0x297,      0x29c,      0x26d,
+    0x2a1, 0x291,      0x2a2,      0x2a2, 0x27d, 0x285, 0x27d, 0xc6030295, 0x293,      0x2b1,      0x285,
+    0x261, 0x271,      0xc101025c, 0x25a, 0x265, 0x267, 0x281, 0x275,      0xc3000285, 0x2a5,      0x2a7,
+    0x2a9, 0x286,      0x2ab,      0x282, 0x299, 0x288, 0x261, 0x297,      0x277,      0x277,      0x297,
+    0x263, 0x29f,      0x2ad,      0x28d, 0x269, 0x29a, 0x28a, 0x288,      0x27a,      0x29c,      0x278,
+    0x29c, 0x26d,      0x26d,      0x26d, 0x26d, 0x26d, 0x26d, 0x25e,      0x26e,      0xc2000271,
+};
+s32 gRightScrollBounds[2];
+u16 gSixAndFourRandomTileValues[8] = {
+    0x100, 0x101, 0x102, 0x103, 0x104, 0x105, 0x100, 0x101,
+};
 inline RandomTileValueFn TileMapView::HandlerForGroup12(s32 use) {
-    return use == HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM2 ? &TileMapView::ReplaceTileFromViewTableAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM17   ? &TileMapView::ReplaceSixTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM
-               ? &TileMapView::ReplaceSixAndHighTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM16     ? &TileMapView::ReplaceSixTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM3      ? &TileMapView::ReplaceSixTileValuesAtRandom
-           : use == HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM3 ? &TileMapView::ReplaceTileFromViewTableAtRandom
-           : use == HANDLER_REPLACE_FOUR_TILE_VALUES_AT_RANDOM      ? &TileMapView::ReplaceFourTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM5      ? &TileMapView::ReplaceSixTileValuesAtRandom
-                                                                    : &TileMapView::ReplaceSixTileValuesAtRandom;
+    return use == HANDLER_REPLACE_FOUR_TILE_VALUES_AT_RANDOM ? &TileMapView::ReplaceFourTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM8 ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM22 ? &TileMapView::ReplaceSixTileValuesAtRandom2
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM9 ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM6 ? &TileMapView::ReplaceTileFromViewTableAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM5 ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM7 ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM2 ? &TileMapView::ReplaceSixAndHighTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM16 ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM3 ? &TileMapView::ReplaceThreeTileValuesAtRandom
+           : use == HANDLER_REPLACE_FOUR_HIGH_TILE_VALUES_AT_RANDOM2 ? &TileMapView::ReplaceFourHighTileValuesAtRandom
+           : use == HANDLER_REPLACE_FOUR_HIGH_TILE_VALUES_AT_RANDOM ? &TileMapView::ReplaceFourHighTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM15 ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM2 ? &TileMapView::ReplaceTileFromViewTableAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM18 ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM4 ? &TileMapView::ReplaceSixAndHighTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM17 ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_TILE_FROM_VIEW_TABLE_AT_RANDOM ? &TileMapView::ReplaceTileFromViewTableAtRandom
+           : use == HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM2 ? &TileMapView::ReplaceThreeTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM13 ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM6 ? &TileMapView::ReplaceSixTileValuesAtRandom
+           : &TileMapView::ReplaceSixTileValuesAtRandom;
 }
+u16 *gBg2ScreenEntryTable;
 LineScrollRow *gBg1LineScrollRowLists[21] = {
     gBg1LineScrollRowsKind1,
     gBg1LineScrollRowsKind2,
@@ -1203,37 +1211,19 @@ LineScrollRow *gBg1LineScrollRowLists[21] = {
     gBg1LineScrollRowsKind20,
     gBg1LineScrollRowsKind21,
 };
-s32 gSFlagPosX;
-s32 gInverseZoom[2];
-inline RandomTileValueFn TileMapView::HandlerForGroup13(s32 use) {
-    return use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM10   ? &TileMapView::ReplaceSixTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM25 ? &TileMapView::ReplaceSixTileValuesAtRandom2
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM8  ? &TileMapView::ReplaceSixTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM22 ? &TileMapView::ReplaceSixTileValuesAtRandom2
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM23 ? &TileMapView::ReplaceSixTileValuesAtRandom2
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM13 ? &TileMapView::ReplaceSixTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM6  ? &TileMapView::ReplaceSixTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_TILE_VALUES_AT_RANDOM7  ? &TileMapView::ReplaceSixTileValuesAtRandom
-           : use == HANDLER_REPLACE_SIX_AND_HIGH_TILE_VALUES_AT_RANDOM2
-               ? &TileMapView::ReplaceSixAndHighTileValuesAtRandom
-           : use == HANDLER_REPLACE_THREE_TILE_VALUES_AT_RANDOM3 ? &TileMapView::ReplaceThreeTileValuesAtRandom
-                                                                 : &TileMapView::ReplaceSixTileValuesAtRandom;
-}
-s32 gViewHeight[2];
-s32 gInverseZoomSquared[2];
-u16 gFlagFadeCharOffsets[4] = {0x9680, 0x8680, 0x7680, 0x0};
-inline TileMapViewVoidNoArgFn TileMapView::HandlerForGroup14(s32 use) {
-    return use == HANDLER_CYCLE_BG1_THREE_TILE_IMAGE_SET_LOW ? &TileMapView::CycleBg1ThreeTileImageSetLow
-                                                             : &TileMapView::CycleIndexEveryEightCalls;
+inline TileMapViewVoidNoArgFn TileMapView::HandlerForGroup13(s32 use) {
+    return use == HANDLER_CYCLE_TWO_BG_PALETTES ? &TileMapView::CycleTwoBgPalettes
+           : use == HANDLER_CYCLE_BG1_SIX_TILE_IMAGE_SET ? &TileMapView::CycleBg1SixTileImageSet
+           : &TileMapView::CycleBg3ThreeTileImageSet;
 }
 TileMapViewIndexFn gMirrorTransitionStateHandlers[5] = {
-    TileMapView::HandlerForGroup5(HANDLER_START_MIRROR_TRANSITION_IF_CHANGED),
+    &TileMapView::StartMirrorTransitionIfChanged,
     TileMapView::HandlerForGroup9(HANDLER_APPROACH_ZERO_OFFSETS),
     &TileMapView::EnterRotationState,
     TileMapView::HandlerForGroup9(HANDLER_ADVANCE_ROTATION_AND_START_SOUND),
     TileMapView::HandlerForGroup9(HANDLER_TOGGLE_MIRROR_AND_BUILD_SCREEN),
 };
-u16 gBg1ScreenIndexBySlot[2];
+u16 gGlobalTimerRemaining;
 void TileMapView::RefreshBg1HorizontalParallax(s32 slotIndex) {
     s32 parallaxScroll;
     s32 parallaxFactor;
