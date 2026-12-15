@@ -431,7 +431,6 @@ typedef struct CursorFilePair {
     /* 04 */ u32 mAnimationFileId;
 } CursorFilePair;
 
-extern const u16 gTexturePaletteOffsetByKind[2];
 
 extern ProcessKindRecord gScriptedCursorRecord;
 

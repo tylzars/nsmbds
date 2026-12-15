@@ -428,7 +428,7 @@ gTitleAnimationRecords kind:data(word[108]) addr:0x020d9718
 gFlashPositionsX kind:data(word[3]) addr:0x020d98c8
 gTitleKoopajrSecondSoundFrames kind:data(any) addr:0x020d98d4
 gTitleKoopajrFirstSoundFrames kind:data(word[4]) addr:0x020d98e0
-gTitleCharacterEmitterHalfwords kind:data(word) addr:0x020d98f0
+_ZN30TitleCharacterEmitterHalfwordsIiE7sValuesE kind:data(word) addr:0x020d98f0 weak
 gKinojiEntryTable kind:data(byte[50]) addr:0x020d98f4
 gSHanaStartPosXs kind:data(word[2]) addr:0x020d9928
 gTtlBirdEntryTable kind:data(any) addr:0x020d9930

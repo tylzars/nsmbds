@@ -23,6 +23,11 @@
 #include "code_02044cc8.h"
 #include "timing.h"
 
+template <class T> struct KindPaletteOffsets {
+    static const u16 sOffsets[2];
+};
+template <class T> const u16 KindPaletteOffsets<T>::sOffsets[2] = {0, 0xffff};
+
 ProcessKindRecord gScriptedCursorRecord = {{CreateScriptedCursor, 0x140, 0x127}, AcquireScriptedCursorFiles};
 CursorFilePair gCursorFilePairs[2] = {{0x61c, 0x61b}, {0x61e, 0x61d}};
 
@@ -35,9 +40,9 @@ void (ScriptedCursor::*gScriptedCursorStateFuncs[])() = {
     &ScriptedCursor::AdvanceHideTimer, &ScriptedCursor::AdvanceEndTimer};
 
 void RoamingModel::DrawModelsWithTexPlttBase(MtxFx43 *drawMatrix, Vector *scale, Vector *roamingOffset) {
-    if (gTexturePaletteOffsetByKind[mKind] != 0xffff) {
+    if (KindPaletteOffsets<int>::sOffsets[mKind] != 0xffff) {
         NNSG3dResMatData *material = mBodyNsbmdAndNsbca.GetMatData(0);
-        u16 texturePaletteOffsetByKind = gTexturePaletteOffsetByKind[mKind];
+        u16 texturePaletteOffsetByKind = KindPaletteOffsets<int>::sOffsets[mKind];
         material->mTexPlttBase = texturePaletteOffsetByKind + gTexPlttBase;
     }
     mBodyNsbmdAndNsbca.mDrawMatrix = *drawMatrix;

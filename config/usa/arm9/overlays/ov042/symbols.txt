@@ -248,9 +248,9 @@ gMagKillerRecord kind:data(any) addr:0x02151fbc
 _ZTV6Killer kind:data(any) addr:0x02151fc8
 _ZTV9MagKiller kind:data(word[69]) addr:0x021520dc weak
 @3631 kind:data(any) addr:0x021521f0 local
-@3806 kind:data(any) addr:0x021521f8 local
-@3758 kind:data(any) addr:0x02152200 local
-@3782 kind:data(any) addr:0x02152208 local
+@3805 kind:data(any) addr:0x021521f8 local
+@3757 kind:data(any) addr:0x02152200 local
+@3781 kind:data(any) addr:0x02152208 local
 @3623 kind:data(any) addr:0x02152210 local
 @3642 kind:data(any) addr:0x02152218 local
 @3699 kind:data(any) addr:0x02152220 local

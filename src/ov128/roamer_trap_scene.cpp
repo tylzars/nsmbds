@@ -38,6 +38,11 @@
 #include "ov128/oam_source_entries.h"
 #include "timing.h"
 
+template <class T> struct RoamerStartKindByPattern {
+    static const s32 sValues[15];
+};
+template <class T> const s32 RoamerStartKindByPattern<T>::sValues[15] = {0, 0, 2, 0, 0, 2, 0, 2, 0, 0, 2, 0, 2, 0, 0};
+
 u32 gStampMask[8] = {0x00111100, 0x01111110, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x01111110, 0x00111100};
 const u16 gBlinkStepFrameCounts[8] = {24, 24, 8, 8, 4, 4, 4, 4};
 RoamerTrapSceneVoidNoArgFn gRoundStateAdvanceFuncs[5] = {
@@ -445,7 +450,7 @@ void RoamerTrapScene::SetupRoamersForRound() {
                        << 12;
     s32 roamerIndex = 0;
     if (roamerIndex < roamerCount) {
-        startKind = gRoamerStartKindByPattern[patternIndex];
+        startKind = RoamerStartKindByPattern<int>::sValues[patternIndex];
         s32 speedKind = gRoamerSpeedKindByPattern[patternIndex];
         s32 fullTurn = 0x10000;
         do {

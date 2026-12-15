@@ -158,10 +158,10 @@ gSwingRecord kind:data(any) addr:0x02182050 ambiguous
 @3974 kind:data(any) addr:0x02182190 local
 @4021 kind:data(any) addr:0x02182198 local
 gAJikuRecord kind:data(any) addr:0x021821a0 ambiguous
-@4202 kind:data(any) addr:0x021822c0 local
-@4206 kind:data(any) addr:0x021822c8 local
-@4161 kind:data(any) addr:0x021822d0 local
-@4096 kind:data(any) addr:0x021822d8 local
+@4201 kind:data(any) addr:0x021822c0 local
+@4205 kind:data(any) addr:0x021822c8 local
+@4160 kind:data(any) addr:0x021822d0 local
+@4095 kind:data(any) addr:0x021822d8 local
 gShiftingLiftRecord kind:data(any) addr:0x021822e0 ambiguous
 @3894 kind:data(any) addr:0x02182400 local
 @3984 kind:data(any) addr:0x02182408 local

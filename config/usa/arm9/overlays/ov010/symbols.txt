@@ -2244,8 +2244,8 @@ gCountdownTimerRecord kind:data(any) addr:0x02126b7c
 _ZTV14CountdownTimer kind:data(word[22]) addr:0x02126b88
 gKindRecord22 kind:data(any) addr:0x02126be0
 _ZTV18BareReactiveObject kind:data(word[69]) addr:0x02126bec weak
-@3381 kind:data(any) addr:0x02126d00 local
-@3364 kind:data(any) addr:0x02126d08 local
+@3380 kind:data(any) addr:0x02126d00 local
+@3363 kind:data(any) addr:0x02126d08 local
 _ZTV13RiderPlatform kind:data(word[69]) addr:0x02126d10
 @3316 kind:data(any) addr:0x02126e24 local
 gWavePlatformRecord kind:data(any) addr:0x02126e2c
@@ -2349,28 +2349,28 @@ _ZTV11RoundBanner kind:data(word[22]) addr:0x02127838
 @5157 kind:data(any) addr:0x021278b8 local
 @5183 kind:data(any) addr:0x021278c0 local
 @5150 kind:data(any) addr:0x021278c8 local
-@8050 kind:data(any) addr:0x021278d0 local
+@8049 kind:data(any) addr:0x021278d0 local
 @5757 kind:data(any) addr:0x021278d8 local
 @5181 kind:data(any) addr:0x021278e0 local
 @5156 kind:data(any) addr:0x021278e8 local
 @5184 kind:data(any) addr:0x021278f0 local
 @5175 kind:data(any) addr:0x021278f8 local
-@8033 kind:data(any) addr:0x02127900 local
+@8032 kind:data(any) addr:0x02127900 local
 @5151 kind:data(any) addr:0x02127908 local
 @5168 kind:data(any) addr:0x02127910 local
 @5154 kind:data(any) addr:0x02127918 local
-@8029 kind:data(any) addr:0x02127920 local
+@8028 kind:data(any) addr:0x02127920 local
 @5182 kind:data(any) addr:0x02127928 local
-@8027 kind:data(any) addr:0x02127930 local
-@8026 kind:data(any) addr:0x02127938 local
+@8026 kind:data(any) addr:0x02127930 local
+@8025 kind:data(any) addr:0x02127938 local
 @5120 kind:data(any) addr:0x02127940 local
-@8020 kind:data(any) addr:0x02127948 local
-@8019 kind:data(any) addr:0x02127950 local
-@8015 kind:data(any) addr:0x02127958 local
-@17426 kind:data(any) addr:0x02127960 local
+@8019 kind:data(any) addr:0x02127948 local
+@8018 kind:data(any) addr:0x02127950 local
+@8014 kind:data(any) addr:0x02127958 local
+@17422 kind:data(any) addr:0x02127960 local
 @5134 kind:data(any) addr:0x02127968 local
-@8049 kind:data(any) addr:0x02127970 local
-@8047 kind:data(any) addr:0x02127978 local
+@8048 kind:data(any) addr:0x02127970 local
+@8046 kind:data(any) addr:0x02127978 local
 @5143 kind:data(any) addr:0x02127980 local
 @5158 kind:data(any) addr:0x02127988 local
 @5166 kind:data(any) addr:0x02127990 local
@@ -2378,7 +2378,7 @@ _ZTV11RoundBanner kind:data(word[22]) addr:0x02127838
 @5843 kind:data(any) addr:0x021279a0 local
 @5842 kind:data(any) addr:0x021279a8 local
 @5841 kind:data(any) addr:0x021279b0 local
-@8115 kind:data(any) addr:0x021279b8 local
+@8114 kind:data(any) addr:0x021279b8 local
 @5135 kind:data(any) addr:0x021279c0 local
 @5838 kind:data(any) addr:0x021279c8 local
 @5167 kind:data(any) addr:0x021279d0 local
@@ -2402,11 +2402,11 @@ _ZTV11RoundBanner kind:data(word[22]) addr:0x02127838
 @5116 kind:data(any) addr:0x02127a60 local
 @5710 kind:data(any) addr:0x02127a68 local
 @5711 kind:data(any) addr:0x02127a70 local
-@8048 kind:data(any) addr:0x02127a78 local
-@8016 kind:data(any) addr:0x02127a80 local
+@8047 kind:data(any) addr:0x02127a78 local
+@8015 kind:data(any) addr:0x02127a80 local
 @5799 kind:data(any) addr:0x02127a88 local
 @5798 kind:data(any) addr:0x02127a90 local
-@8014 kind:data(any) addr:0x02127a98 local
+@8013 kind:data(any) addr:0x02127a98 local
 @5691 kind:data(any) addr:0x02127aa0 local
 @5689 kind:data(any) addr:0x02127aa8 local
 @5792 kind:data(any) addr:0x02127ab0 local
@@ -2414,7 +2414,7 @@ _ZTV11RoundBanner kind:data(word[22]) addr:0x02127838
 @5790 kind:data(any) addr:0x02127ac0 local
 @5131 kind:data(any) addr:0x02127ac8 local
 @5582 kind:data(any) addr:0x02127ad0 local
-@17429 kind:data(any) addr:0x02127ad8 local
+@17425 kind:data(any) addr:0x02127ad8 local
 @5776 kind:data(any) addr:0x02127ae0 local
 @5775 kind:data(any) addr:0x02127ae8 local
 @5774 kind:data(any) addr:0x02127af0 local
@@ -2423,24 +2423,24 @@ _ZTV11RoundBanner kind:data(word[22]) addr:0x02127838
 @5771 kind:data(any) addr:0x02127b08 local
 @5770 kind:data(any) addr:0x02127b10 local
 @5840 kind:data(any) addr:0x02127b18 local
-@8032 kind:data(any) addr:0x02127b20 local
+@8031 kind:data(any) addr:0x02127b20 local
 @5133 kind:data(any) addr:0x02127b28 local
 @5839 kind:data(any) addr:0x02127b30 local
 @5765 kind:data(any) addr:0x02127b38 local
 @5764 kind:data(any) addr:0x02127b40 local
 @5152 kind:data(any) addr:0x02127b48 local
-@8031 kind:data(any) addr:0x02127b50 local
+@8030 kind:data(any) addr:0x02127b50 local
 @5149 kind:data(any) addr:0x02127b58 local
-@17428 kind:data(any) addr:0x02127b60 local
+@17424 kind:data(any) addr:0x02127b60 local
 @5118 kind:data(any) addr:0x02127b68 local
-@8114 kind:data(any) addr:0x02127b70 local
+@8113 kind:data(any) addr:0x02127b70 local
 @5749 kind:data(any) addr:0x02127b78 local
 @5748 kind:data(any) addr:0x02127b80 local
 @5747 kind:data(any) addr:0x02127b88 local
 @5746 kind:data(any) addr:0x02127b90 local
 @5832 kind:data(any) addr:0x02127b98 local
 @5126 kind:data(any) addr:0x02127ba0 local
-@8028 kind:data(any) addr:0x02127ba8 local
+@8027 kind:data(any) addr:0x02127ba8 local
 @5738 kind:data(any) addr:0x02127bb0 local
 @5737 kind:data(any) addr:0x02127bb8 local
 @5736 kind:data(any) addr:0x02127bc0 local
@@ -2451,7 +2451,7 @@ _ZTV11RoundBanner kind:data(word[22]) addr:0x02127838
 @5731 kind:data(any) addr:0x02127be8 local
 @5730 kind:data(any) addr:0x02127bf0 local
 @5826 kind:data(any) addr:0x02127bf8 local
-@17427 kind:data(any) addr:0x02127c00 local
+@17423 kind:data(any) addr:0x02127c00 local
 @5825 kind:data(any) addr:0x02127c08 local
 @5722 kind:data(any) addr:0x02127c10 local
 @5721 kind:data(any) addr:0x02127c18 local
@@ -2469,7 +2469,7 @@ _ZTV11RoundBanner kind:data(word[22]) addr:0x02127838
 @5709 kind:data(any) addr:0x02127c78 local
 @5708 kind:data(any) addr:0x02127c80 local
 @5807 kind:data(any) addr:0x02127c88 local
-@8017 kind:data(any) addr:0x02127c90 local
+@8016 kind:data(any) addr:0x02127c90 local
 @5705 kind:data(any) addr:0x02127c98 local
 @5704 kind:data(any) addr:0x02127ca0 local
 @5800 kind:data(any) addr:0x02127ca8 local
@@ -2491,11 +2491,11 @@ _ZTV11RoundBanner kind:data(word[22]) addr:0x02127838
 @5679 kind:data(any) addr:0x02127d28 local
 @5673 kind:data(any) addr:0x02127d30 local
 @5784 kind:data(any) addr:0x02127d38 local
-@8041 kind:data(any) addr:0x02127d40 local
+@8040 kind:data(any) addr:0x02127d40 local
 @5127 kind:data(any) addr:0x02127d48 local
 @5132 kind:data(any) addr:0x02127d50 local
 @5652 kind:data(any) addr:0x02127d58 local
-@8034 kind:data(any) addr:0x02127d60 local
+@8033 kind:data(any) addr:0x02127d60 local
 @5638 kind:data(any) addr:0x02127d68 local
 @5637 kind:data(any) addr:0x02127d70 local
 @5636 kind:data(any) addr:0x02127d78 local
@@ -2527,7 +2527,7 @@ _ZTV11RoundBanner kind:data(word[22]) addr:0x02127838
 @5603 kind:data(any) addr:0x02127e48 local
 @5602 kind:data(any) addr:0x02127e50 local
 @5836 kind:data(any) addr:0x02127e58 local
-@8030 kind:data(any) addr:0x02127e60 local
+@8029 kind:data(any) addr:0x02127e60 local
 @5596 kind:data(any) addr:0x02127e68 local
 @5756 kind:data(any) addr:0x02127e70 local
 @5589 kind:data(any) addr:0x02127e78 local
@@ -2606,7 +2606,7 @@ _ZTV11RoundBanner kind:data(word[22]) addr:0x02127838
 @5707 kind:data(any) addr:0x021280c0 local
 @5706 kind:data(any) addr:0x021280c8 local
 @5457 kind:data(any) addr:0x021280d0 local
-@8018 kind:data(any) addr:0x021280d8 local
+@8017 kind:data(any) addr:0x021280d8 local
 @5136 kind:data(any) addr:0x021280e0 local
 @5450 kind:data(any) addr:0x021280e8 local
 @5443 kind:data(any) addr:0x021280f0 local
@@ -2828,8 +2828,8 @@ _ZGVhandlers$3791 kind:bss(size=0x4) addr:0x0212aeac local
 handlers$3791 kind:bss(size=0x38) addr:0x0212aeb0 local
 handlers$3855 kind:bss(size=0x38) addr:0x0212aee8 local
 handlers$3828 kind:bss(size=0x38) addr:0x0212af20 local
-_ZGVstartFuncs$8056 kind:bss addr:0x0212af58 local
-_ZGVsetupFuncs$8123 kind:bss addr:0x0212af5c local
+_ZGVstartFuncs$8055 kind:bss addr:0x0212af58 local
+_ZGVsetupFuncs$8122 kind:bss addr:0x0212af5c local
 gContactHalfOverlapRow kind:bss addr:0x0212af60
 gContactSide kind:bss addr:0x0212af64
 gContactHalfOverlapRowLimit kind:bss addr:0x0212af68
@@ -2843,8 +2843,8 @@ gSlopeFollowHalfExtents kind:bss addr:0x0212afa8
 gDrawPosition kind:bss addr:0x0212afc0
 gDrawModelScale kind:bss addr:0x0212afd0
 gContactPosition kind:bss addr:0x0212afe0
-startFuncs$8056 kind:bss addr:0x0212aff0 local
-setupFuncs$8123 kind:bss(size=0xb0) addr:0x0212b0a0 local
+startFuncs$8055 kind:bss addr:0x0212aff0 local
+setupFuncs$8122 kind:bss(size=0xb0) addr:0x0212b0a0 local
 _ZTV12CourseCamera kind:data(any) addr:0x02123cb8
 _ZTV11SceneDriver kind:data(any) addr:0x02123d64
 _ZTV11ModelObject kind:data(word[71]) addr:0x02123dbc

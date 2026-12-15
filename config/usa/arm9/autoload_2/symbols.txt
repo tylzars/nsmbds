@@ -1792,13 +1792,13 @@ gLoopProcNameDraw kind:data(byte[5]) addr:0x020852ac
 gLoopProcNameNull kind:data(byte[5]) addr:0x020852b4
 gLoopProcNameDelete kind:data(byte[7]) addr:0x020852bc
 gLoopProcNameCreate kind:data(byte[7]) addr:0x020852c4
-@1821 kind:data(any) addr:0x020852cc local
-@1809 kind:data(any) addr:0x020852d4 local
-@1813 kind:data(any) addr:0x020852dc local
-@1825 kind:data(any) addr:0x020852e4 local
+@1818 kind:data(any) addr:0x020852cc local
+@1806 kind:data(any) addr:0x020852d4 local
+@1810 kind:data(any) addr:0x020852dc local
+@1822 kind:data(any) addr:0x020852e4 local
 gLoopProcNameConnect kind:data(byte[8]) addr:0x020852ec
 gLoopProcNameExecute kind:data(byte[8]) addr:0x020852f4
-@1817 kind:data(any) addr:0x020852fc local
+@1814 kind:data(any) addr:0x020852fc local
 data_02085304 kind:data(any) addr:0x02085304
 data_02085308 kind:data(any) addr:0x02085308
 data_0208530c kind:data(any) addr:0x0208530c

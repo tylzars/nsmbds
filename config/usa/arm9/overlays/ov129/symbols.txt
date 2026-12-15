@@ -2928,14 +2928,14 @@ data_ov129_0211b764 kind:data(any) addr:0x0211b764
 _ZTV13MissileTarget kind:data(word[3]) addr:0x0211b7e4 weak
 data_ov129_0211b7ec kind:data(word) addr:0x0211b7ec
 gMultiDraggedActorSceneArchiveSlots kind:data(any) addr:0x0211b7f0
-@3774 kind:data(any) addr:0x0211b7f8 local
-@3766 kind:data(any) addr:0x0211b800 local
-@3786 kind:data(any) addr:0x0211b808 local
+@3773 kind:data(any) addr:0x0211b7f8 local
+@3765 kind:data(any) addr:0x0211b800 local
+@3785 kind:data(any) addr:0x0211b808 local
 @3613 kind:data(any) addr:0x0211b810 local
 @3601 kind:data(any) addr:0x0211b818 local
 @3585 kind:data(any) addr:0x0211b820 local
 @3574 kind:data(word[2]) addr:0x0211b828 local
-@3713 kind:data(word[2]) addr:0x0211b830 local
+@3712 kind:data(word[2]) addr:0x0211b830 local
 gMultiDraggedActorSceneRecord kind:data(any) addr:0x0211b838
 _ZTV22MultiDraggedActorScene kind:data(word[34]) addr:0x0211b84c
 @2779 kind:data(any) addr:0x0211b8d4 local

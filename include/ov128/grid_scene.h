@@ -73,6 +73,7 @@ class Process;
 
 extern void *gParticleEntries[];
 
+typedef void (GridScene::*GridSceneVoidNoArgFn)();
 class GridScene : public ValueTableScene {
 public:
     virtual ~GridScene() {}
@@ -145,8 +146,7 @@ public:
     virtual s32 AdvanceOnExecute();
     virtual s32 DrawObject();
     virtual void ResetForStartCode(s32 isReset);
-    static GridSceneIndexFn HandlerForGroup2(s32 use);
-    static GridSceneVoidNoArgFn HandlerForGroup1(s32 use);
+    static GridSceneVoidNoArgFn HandlerFor(s32 use);
 
     /* 2520 */ s32 mTouchCounterPosX;
     /* 2524 */ s32 mTouchCounterPosY;
