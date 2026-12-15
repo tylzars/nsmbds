@@ -487,7 +487,7 @@ void OpponentSearchScreen::AdvanceThirdPage() {
         RequestPageAndStartTimer(&gStartFailedPage, 1, 1);
         return;
     }
-    if (mFoundIdTimer >= 540) {
+    if (mFoundIdTimer >= 9 * FRAMES_PER_SECOND) {
         return;
     }
     foundEntry = FindEntry();
@@ -937,7 +937,7 @@ u8 *OpponentSearchScreen::FindEntry() {
                     mFoundIndex = i;
                     MI_CpuCopy8(candidateId, mLastFoundId, sizeof(mLastFoundId));
                     mHasLastFoundId = 1;
-                    mFoundIdTimer = 600;
+                    mFoundIdTimer = 10 * FRAMES_PER_SECOND;
                     return candidateEntry;
                 }
             }

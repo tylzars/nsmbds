@@ -16,6 +16,7 @@
 #include "main/minigames_text_screen.h"
 #include "main/unk_types.h"
 #include "ov127/matrix_entry.h"
+#include "timing.h"
 
 s32 gCardHandSceneArchiveSlots[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
 KindTableRecord gCardHandSceneRecord = {{CreateCardHandScene, 0x176, 0x176}, 2, 6, gCardHandSceneArchiveSlots};
@@ -597,7 +598,7 @@ void CardHandScene::StartInitialHandOut() {
     mDealer.mUnk_2ea = 1;
     mDealer.mMode = DEALER_MODE_DEAL_END_SECOND;
     mHandlerFunc = &CardHandScene::AdvanceInitialHandOut;
-    mHandOutIntroTimer = 120;
+    mHandOutIntroTimer = 2 * FRAMES_PER_SECOND;
     mPlacedCardCount = 0;
     gMainDispcntFlags |= 1;
     gMainDispcntFlags &= ~8;
@@ -690,7 +691,7 @@ void CardHandScene::AdvanceCardRequestOrDone() {
         if (ComputeHandTotal(mCurrentPlayer) >= 21) {
             mAutoDoneTimers[mCurrentPlayer] = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 20 >> 15) + 50;
         }
-        mAfterActionTimer = 60;
+        mAfterActionTimer = FRAMES_PER_SECOND;
         return;
     }
     if (!mDealer.IsReady()) {
@@ -712,7 +713,7 @@ void CardHandScene::AdvanceCardRequestOrDone() {
         mAutoDoneTimers[mCurrentPlayer] = 0;
         mIsDoneByPlayer[mCurrentPlayer] = 1;
         StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
-        mAfterActionTimer = 60;
+        mAfterActionTimer = FRAMES_PER_SECOND;
         return;
     }
     if (IsPressedOnCardButton(mCurrentPlayer)) {
@@ -724,7 +725,7 @@ void CardHandScene::AdvanceCardRequestOrDone() {
     if (IsPressedOnDoneButton(mCurrentPlayer)) {
         mIsDoneByPlayer[mCurrentPlayer] = 1;
         StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
-        mAfterActionTimer = 60;
+        mAfterActionTimer = FRAMES_PER_SECOND;
     }
 }
 
@@ -745,7 +746,7 @@ void CardHandScene::StartRevealHands() {
 void CardHandScene::AdvanceTimerThenShowTotals() {
     if (mRevealTimer > 0) {
         mRevealTimer--;
-        if (mRevealTimer != 60) {
+        if (mRevealTimer != FRAMES_PER_SECOND) {
             return;
         }
         for (s32 i = 0; i < 4; i++) {
@@ -872,7 +873,7 @@ void CardHandScene::StartLocalResultSound() {
 }
 
 void CardHandScene::StartWinnerHandBlink() {
-    mBlinkTimer = 180;
+    mBlinkTimer = 3 * FRAMES_PER_SECOND;
     mHandlerFunc = &CardHandScene::AdvanceWinnerHandBlink;
 }
 
@@ -909,7 +910,7 @@ void CardHandScene::StartResultFrames() {
 
 void CardHandScene::AdvanceResultFramesThenStartPayout() {
     mResultFrames++;
-    if (mResultFrames < 180) {
+    if (mResultFrames < 3 * FRAMES_PER_SECOND) {
         return;
     }
     for (s32 i = 0; i < 4; i++) {
@@ -943,7 +944,7 @@ void CardHandScene::StartAmountTransfers() {
     mHandlerFunc = &CardHandScene::AdvanceAmountTransfers;
     mPendingLoser = -1;
     mPendingWinner = -1;
-    mTimer = 30;
+    mTimer = FRAMES_PER_SECOND / 2;
 }
 
 void CardHandScene::AdvanceAmountTransfers() {
@@ -979,7 +980,7 @@ void CardHandScene::AdvanceAmountTransfers() {
 
 void CardHandScene::StartEntriesBackTimer() {
     mHandlerFunc = &CardHandScene::AdvanceTimerThenWinnerEntriesLeft;
-    mTimer = 60;
+    mTimer = FRAMES_PER_SECOND;
 }
 
 void CardHandScene::AdvanceTimerThenWinnerEntriesLeft() {
@@ -1001,9 +1002,9 @@ void CardHandScene::AdvanceTimerThenWinnerEntriesLeft() {
 void CardHandScene::StartNextRoundTimers() {
     mResultFrames = 0;
     gSubDispcntFlags &= ~4;
-    mNextRoundTimer = 60;
+    mNextRoundTimer = FRAMES_PER_SECOND;
     mHandlerFunc = &CardHandScene::AdvanceTimersThenNextRoundOrEnd;
-    mTimer = 30;
+    mTimer = FRAMES_PER_SECOND / 2;
 }
 
 void CardHandScene::AdvanceTimersThenNextRoundOrEnd() {

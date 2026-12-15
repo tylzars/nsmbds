@@ -13,6 +13,7 @@
 #include "ov000/tile_contact_find.h"
 #include "ov000/code_020b2408.h"
 #include "ov010/content_block.h"
+#include "timing.h"
 
 const s32 gContentBlockTripleObjectY[2] = {0x10000, -0x10000};
 const s32 gContentBlockObjectSideXByFacing[2] = {0, -0xc000};

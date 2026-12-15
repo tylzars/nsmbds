@@ -7,6 +7,7 @@
 #include "main/code_0200c7d4.h"
 #include "main/code_02015590.h"
 #include "code_02066e98.h"
+#include "timing.h"
 
 TextPanel *gMessageScreenPanel;
 

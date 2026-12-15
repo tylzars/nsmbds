@@ -27,6 +27,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "ov090/unk_types.h"
 #include "angle.h"
+#include "timing.h"
 
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 

@@ -22,6 +22,7 @@
 #include "code_02063894.h"
 #include "code_02066e64.h"
 #include "fixed12.h"
+#include "timing.h"
 
 static inline s32 func_ov128_020ca088_inline(s32 multiplicand, s32 multiplier) {
     return ((s64) multiplicand * multiplier + 0x800) >> 12;
@@ -180,12 +181,12 @@ s32 LaneBridgeScene::AdvanceOnExecute() {
                 mUnk_36e4--;
                 if (mUnk_36e4 == 0) {
                     if (mFailed == 1) {
-                        mEndTimer = 60;
+                        mEndTimer = FRAMES_PER_SECOND;
                         mState = LANE_BRIDGE_STATE_END_TIMER;
                     } else if (mSolvedCount < 5) {
                         mState = 0;
                     } else {
-                        mEndTimer = 60;
+                        mEndTimer = FRAMES_PER_SECOND;
                         mState = LANE_BRIDGE_STATE_END_TIMER;
                         mAllSolved = 1;
                     }
@@ -228,7 +229,7 @@ s32 LaneBridgeScene::AdvanceOnExecute() {
                 } else {
                     mState = LANE_BRIDGE_STATE_RESULT_TIMER;
                     StartStateAndClearRevealIfLive(18);
-                    mResultTimer = 180;
+                    mResultTimer = 3 * FRAMES_PER_SECOND;
                     mUnk_2668 = 0;
                 }
             }
@@ -238,7 +239,7 @@ s32 LaneBridgeScene::AdvanceOnExecute() {
             if (mResultTimer > 0) {
                 mResultTimer--;
             }
-            if (mResultTimer < 120) {
+            if (mResultTimer < 2 * FRAMES_PER_SECOND) {
                 BOOL isNewTouch = FALSE;
                 if (gTouchRecords[gTouchRecordIndex].mDown != 0) {
                     if (gTouchRecords[gTouchRecordIndex].mDownChanged != 0) {
@@ -542,7 +543,7 @@ void LaneBridgeScene::SetupLayout() {
     reg_G2_BLDCNT = 0;
     reg_G2S_DB_BLDCNT = 0;
     OpenButton(14, 128, 96, 1, -1, 16);
-    mStartTimer = 60;
+    mStartTimer = FRAMES_PER_SECOND;
     mState = 1;
     s32 perLaneIndex;
     for (perLaneIndex = 0; perLaneIndex < 4; perLaneIndex++) {
@@ -730,7 +731,7 @@ void LaneBridgeScene::AdvanceTokens() {
                         mSpeedPerFrame = 100;
                     }
                     if (mSolvedCount >= 5) {
-                        mEndTimer = 60;
+                        mEndTimer = FRAMES_PER_SECOND;
                         mState = LANE_BRIDGE_STATE_END_TIMER;
                         mAllSolved = 1;
                         return;
@@ -739,7 +740,7 @@ void LaneBridgeScene::AdvanceTokens() {
                     break;
                 default:
                     StartSoundWithPanFromFixedX(NCS_SE_MGT_AMIDA_NG, mTokens[tokenIndex].mX << 12);
-                    mEndTimer = 60;
+                    mEndTimer = FRAMES_PER_SECOND;
                     mState = LANE_BRIDGE_STATE_END_TIMER;
                     mFailed = 1;
                     break;

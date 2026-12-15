@@ -14,6 +14,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "angle.h"
+#include "timing.h"
 
 Process *CreateHojiro() {
     return new Hojiro;
@@ -231,7 +232,7 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
                 if (mMoveKind == 2) {
                     mIsTilting = 1;
                     mTiltAngleZ = 0;
-                    mTiltDelayTimer = 60;
+                    mTiltDelayTimer = FRAMES_PER_SECOND;
                 } else if (mMoveKind == 0 || mMoveKind == 2) {
                     mStopTimer = 24;
                 }

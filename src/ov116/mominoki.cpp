@@ -25,6 +25,7 @@
 #include "autoload_3/scratch_matrix.h"
 #include "autoload_3/data_0208b320.h"
 #include "code_02044cc8.h"
+#include "timing.h"
 
 ProcessKindRecord gMominokiRecord = {{CreateMominoki, 0xd4, 0x102}, LoadMominokiFiles};
 const ColliderParams gMominokiColliderParams = {0, 0, 0xc000, 0x6000, 4, 0, 3, 0, 0, ResolveEnemyOrPlayerContact};

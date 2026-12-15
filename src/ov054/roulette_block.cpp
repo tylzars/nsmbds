@@ -8,6 +8,7 @@
 #include "ov000/code_020b2408.h"
 #include "ov010/code_020ced44.h"
 #include "ov010/code_020d0da4.h"
+#include "timing.h"
 
 RouletteBlockFn gRouletteBlockCycleIconFuncEntry = &RouletteBlock::AdvanceCycleIcon;
 RouletteBlockFn gRouletteBlockBumpUpFuncEntry = &RouletteBlock::AdvanceBumpUp;

@@ -19,6 +19,7 @@
 #include "ov046/unk_types.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "timing.h"
 
 static inline BOOL func_ov046_02148178_inline(SlotPlayer *slotPlayer) {
     return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;

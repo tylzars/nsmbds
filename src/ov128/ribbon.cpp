@@ -13,6 +13,7 @@
 #include "code_02061d7c.h"
 #include "code_01ffc968.h"
 #include "fixed12.h"
+#include "timing.h"
 
 s32 gApplyCrossedPitchCenter = 280;
 s32 gSetupSmallOffsetPitchCenter = 280;
@@ -168,7 +169,7 @@ void Ribbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
         SetAlphaFadeHandlerFunc();
         return;
     } else {
-        mTimer = 600;
+        mTimer = 10 * FRAMES_PER_SECOND;
         mStatus = 1;
         SetApplyTargetsAndMoveHandlerFunc();
     }

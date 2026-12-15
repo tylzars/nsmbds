@@ -16,6 +16,7 @@
 #include "code_02061d7c.h"
 #include "code_02063894.h"
 #include "code_02067258.h"
+#include "timing.h"
 
 static inline u8 GetTouchRecordDown(const TouchRecord *touchRecord) {
     return touchRecord->mDown;
@@ -549,14 +550,15 @@ void MultiDraggableCardScene::StartRevealCountdown() {
 
 void MultiDraggableCardScene::AdvanceRevealCountdownThenReveal() {
     mRevealTimer--;
-    if (mRevealTimer == 60) {
+    if (mRevealTimer == FRAMES_PER_SECOND) {
         if (mIsFinishedByPlayer[gOwnParticipantIndex] == 0) {
             OpenButton(13, 128, 96, 0, -1, 16);
         }
         StartSound(NCS_SE_SYS_START_COUNT_0);
         return;
     }
-    if (mRevealTimer == 120 || mRevealTimer == 180 || mRevealTimer == 240) {
+    if (mRevealTimer == 2 * FRAMES_PER_SECOND || mRevealTimer == 3 * FRAMES_PER_SECOND ||
+        mRevealTimer == 4 * FRAMES_PER_SECOND) {
         StartSound(NCS_SE_SYS_START_COUNT_1);
         return;
     }
@@ -736,14 +738,14 @@ void MultiDraggableCardScene::AdvanceCardDragsAndFinishes() {
     }
     if (mHandlerFunc == &MultiDraggableCardScene::AdvanceCardDragsAndFinishes && IsAnyHandCardPlayable() == 0) {
         mUnplayableFrames++;
-        if (mUnplayableFrames == 30) {
+        if (mUnplayableFrames == FRAMES_PER_SECOND / 2) {
             if (mIsFinishedByPlayer[gOwnParticipantIndex] != 0) {
                 return;
             }
             OpenButton(23, 128, 72, 0, -1, 16);
             return;
         }
-        if (mUnplayableFrames != 180) {
+        if (mUnplayableFrames != 3 * FRAMES_PER_SECOND) {
             return;
         }
         mHandlerFunc = &MultiDraggableCardScene::SetupRevealCards;
@@ -774,7 +776,7 @@ void MultiDraggableCardScene::AdvanceCardDragsAndFinishes() {
 }
 
 void MultiDraggableCardScene::StartEndTimer() {
-    mEndTimer = 120;
+    mEndTimer = 2 * FRAMES_PER_SECOND;
     RemoveButtonsOfKind(23);
     mHandlerFunc = &MultiDraggableCardScene::AdvanceEndTimerThenStartRanking;
 }

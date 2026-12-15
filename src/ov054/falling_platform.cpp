@@ -3,6 +3,7 @@
 #include "ov054/file_table_slot_image_oam_entries.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/code_0200c7d4.h"
+#include "timing.h"
 
 BoundsRecord gFallingPlatformBoundsRecord = {-0x10000, 0x10000, 0x10000, 0x8000, NULL, NULL, NULL};
 

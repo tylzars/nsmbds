@@ -9,6 +9,7 @@
 #include "ov010/code_020d5358.h"
 #include "main/code_0201ff20.h"
 #include "ov010/code_020e6320.h"
+#include "timing.h"
 
 const TileBoundsRecord gTimedBumpBounds = {0x10080000, 0, 0x11000};
 

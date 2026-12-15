@@ -137,7 +137,7 @@ BOOL ChildBlockParent::AdvanceCreateItemsThenShuffle() {
                 mModel.StartAnimation(0, 0, 0x1000, 0);
                 mStep = 2;
                 mItemIndex = 0;
-                mWaitTimer = 60;
+                mWaitTimer = FRAMES_PER_SECOND;
             }
         } else if (mStep == 2) {
             if (mWaitTimer == 0) {
@@ -222,7 +222,7 @@ BOOL ChildBlockParent::AdvanceUntilWaitTimerEnds() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
-        mWaitTimer = 120;
+        mWaitTimer = 2 * FRAMES_PER_SECOND;
     } else if (funcStep != -1) {
         if (mWaitTimer != 0) {
             mWaitTimer = mWaitTimer - 1;
@@ -240,7 +240,7 @@ BOOL ChildBlockParent::AdvanceUntilRegisteredIdOrTimeout() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
-        mFirstTimer = 180;
+        mFirstTimer = 3 * FRAMES_PER_SECOND;
         mTimeoutLatch = 0;
         if ((u8) (mKind + 254) <= 1) {
             GetObjectBySlot(gCurrentSlot)->mUnk_780 &= ~0x20000000;
@@ -348,7 +348,7 @@ BOOL ChildBlockParent::AdvanceRequestEndAfterFirstTimer() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
-        mFirstTimer = 180;
+        mFirstTimer = 3 * FRAMES_PER_SECOND;
     } else if (funcStep != -1) {
         if (mFirstTimer == 0) {
             RequestEnd();

@@ -9,6 +9,7 @@
 #include "main/code_0201ff20.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "timing.h"
 
 inline BOOL Crasher::IsCurrentFuncEntry(PendulumChainFn *funcEntry) {
     return mCurrentFuncEntry == funcEntry;

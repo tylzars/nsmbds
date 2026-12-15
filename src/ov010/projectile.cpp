@@ -14,6 +14,7 @@
 #include "main/code_0201ff20.h"
 #include "main/code_02022a50.h"
 #include "ov000/code_020a6d3c.h"
+#include "timing.h"
 
 static inline Vec3 *func_ov010_020e2a3c_inline3(Vector *vector) {
     return vector;

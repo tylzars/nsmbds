@@ -17,6 +17,7 @@
 #include "code_02063894.h"
 #include "code_0206320c.h"
 #include "code_02067258.h"
+#include "timing.h"
 
 const IsTopByPlayerFlags gRankTimerTopFlagsInitial = {1, 1, 1, 1};
 s32 gMultiPlayerCardSceneArchiveSlots[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
@@ -241,7 +242,7 @@ void MultiPlayerCardScene::StartArrival() {
     mDealer.StartShuffleThenDeal(4, 1, &mCardStartsRemaining);
     mDealer.mUnk_2ea = 1;
     mDealer.mMode = DEALER_MODE_DEAL_END_SECOND;
-    mTimer = 120;
+    mTimer = 2 * FRAMES_PER_SECOND;
     if ((gMainDispcntFlags & 8) != 0) {
         gMainDispcntFlags &= ~12;
         gMainDispcntFlags |= 1;
@@ -389,7 +390,7 @@ void MultiPlayerCardScene::AdvanceStartOwnReveal() {
 }
 
 void MultiPlayerCardScene::StartOwnReveal() {
-    mTimer = 60;
+    mTimer = FRAMES_PER_SECOND;
     mPlayerCards[gOwnParticipantIndex].mIsFaceUp = 1;
     PlayerCard *ownCard = &mPlayerCards[gOwnParticipantIndex];
     ownCard->mImageIndexFixed = 0;
@@ -407,7 +408,7 @@ void MultiPlayerCardScene::AdvanceTimerThenStartWinnerTimer() {
 }
 
 void MultiPlayerCardScene::StartWinnerTimer() {
-    mTimer = 120;
+    mTimer = 2 * FRAMES_PER_SECOND;
     mHandlerFunc = &MultiPlayerCardScene::AdvanceTimerThenFlagWinners;
 }
 
@@ -465,8 +466,8 @@ void MultiPlayerCardScene::AdvanceTimerThenFlagWinners() {
 }
 
 void MultiPlayerCardScene::StartPayoutTimers() {
-    mTimer = 120;
-    mPayoutTimer = 60;
+    mTimer = 2 * FRAMES_PER_SECOND;
+    mPayoutTimer = FRAMES_PER_SECOND;
     mUnk_1a1e = 0;
     mHandlerFunc = &MultiPlayerCardScene::AdvanceTimerAndTallyPayout;
 }
@@ -546,7 +547,7 @@ void MultiPlayerCardScene::FlagTopAmountAndStartRankTimer() {
             }
         }
     }
-    mTimer = 60;
+    mTimer = FRAMES_PER_SECOND;
     mIsPayoutShown = 0;
     mHandlerFunc = &MultiPlayerCardScene::AdvanceTimerThenStartRankMessage;
 }

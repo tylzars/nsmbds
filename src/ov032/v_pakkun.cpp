@@ -11,6 +11,7 @@
 #include "code_01ffbcac.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "timing.h"
 
 const s32 gVPakkunMoveVelocities[2] = {0x1000, -0x1000};
 const s16 gVPakkunTimerFrameCounts[2] = {0x30, 0x60};

@@ -17,6 +17,7 @@
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
 #include "ov000/world_object.h"
+#include "timing.h"
 
 extern "C" const TileBoundsRecord gFlyingRandomTopBounds = {TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS, 0, -65536};
 extern "C" const s32 gFlyingRandomHoldTimerStartValues[3] = {0, 0x180, 0x199};

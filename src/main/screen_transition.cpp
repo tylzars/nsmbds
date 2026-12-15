@@ -8,6 +8,7 @@
 #include "code_02060e68.h"
 #include "code_01ffa438.h"
 #include "code_01ffc968.h"
+#include "timing.h"
 
 static inline BOOL IsFadeInNotBusy(u8 levelFlags) {
     return (levelFlags & 1) == 0;

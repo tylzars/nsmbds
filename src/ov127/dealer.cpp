@@ -24,6 +24,7 @@
 #include "code_01ff9010.h"
 #include "code_01ffc968.h"
 #include "code_02055adc.h"
+#include "timing.h"
 
 static inline BOOL IsNopHandlerWithWaitAnimation(Dealer *dealer);
 
@@ -711,7 +712,7 @@ void PathModel::AdvanceAlongPath() {
 
 void PathModel::StartPause() {
     mModel.StartAnimationBlend(mKinoWaitFile.mData, 0, 8, 0, 0x800, 0);
-    mTimer = 120;
+    mTimer = 2 * FRAMES_PER_SECOND;
     mIsFacingPoint = 1;
     mHandlerFunc = &PathModel::AdvanceTimerThenStartPath;
 }

@@ -8,6 +8,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "angle.h"
+#include "timing.h"
 
 ProcessKindRecord gPeachRecord = {{CreatePeach, 0x135, 0x12c}, LoadPeachFiles};
 

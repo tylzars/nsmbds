@@ -6,6 +6,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "main/code_02021d78.h"
 #include "ov015/code_021316b4.h"
+#include "timing.h"
 
 Process *CreateThunderJugemLightning(void) {
     return new ThunderJugemLightning();

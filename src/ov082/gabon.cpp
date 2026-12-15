@@ -19,6 +19,7 @@
 #include "main/code_02006b64.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "timing.h"
 
 Process *CreateGabon(void) {
     return new Gabon;

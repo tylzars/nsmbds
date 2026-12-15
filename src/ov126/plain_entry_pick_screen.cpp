@@ -40,6 +40,7 @@
 #include "main/code_02025f18.h"
 #include "main/oam_source_entry_tables.h"
 #include "main/input_repeat.h"
+#include "timing.h"
 
 Process *CreatePlainEntryPickScreen(void) {
     return new PlainEntryPickScreen();
@@ -577,7 +578,7 @@ void PlainEntryPickScreen::UpdateEntrySelection() {
             gCurrentEntryIndex = mSelectedIndex;
             RefreshEntryScrollAndPalettes();
             ClearTimerAndPrintEntryMessage(gCurrentEntryIndex);
-            mSelectedTimer = 30;
+            mSelectedTimer = FRAMES_PER_SECOND / 2;
         }
     }
     if (IsTouchRecordDownChangedForSelection(0) || (mSelectedTimer <= 0 && gTouchRecords[0].mDown != 0)) {
@@ -589,7 +590,7 @@ void PlainEntryPickScreen::UpdateEntrySelection() {
                 StartSound(NCS_SE_SYS_CURSOR);
                 RefreshEntryScrollAndPalettes();
                 ClearTimerAndPrintEntryMessage(gCurrentEntryIndex);
-                mSelectedTimer = 30;
+                mSelectedTimer = FRAMES_PER_SECOND / 2;
             }
         }
     } else if (mSelectedTimer > 0 && gTouchRecords[0].mDown != 0) {
@@ -598,7 +599,7 @@ void PlainEntryPickScreen::UpdateEntrySelection() {
                 gTouchRecords[0].mY >= 2 + entryIndex * 48 && gTouchRecords[0].mY <= 46 + entryIndex * 48) {
                 mSelectedIndex = entryIndex;
                 StartSound(NCS_SE_SYS_CURSOR);
-                mSelectedTimer = 30;
+                mSelectedTimer = FRAMES_PER_SECOND / 2;
             }
         }
     }
@@ -688,7 +689,7 @@ BOOL PlainEntryPickScreen::TryWriteRequestedValueTable() {
         BOOL isWritten = TryWriteValueTableBlock(&gSaveCache.mValueTableBlock);
         gIsValueTableWriteRequested = 0;
         if (isWritten != 0) {
-            mWriteMessageTimer = 60;
+            mWriteMessageTimer = FRAMES_PER_SECOND;
         } else {
             ShowTextScreenAndRestoreLcd(164, 4, 0);
         }

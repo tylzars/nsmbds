@@ -29,6 +29,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "ov090/unk_types.h"
 #include "code_02044cc8.h"
+#include "timing.h"
 
 // Not read. An 8-byte object defined before every other object of this file gives its member-pointer
 // constants their order; the values are made up.

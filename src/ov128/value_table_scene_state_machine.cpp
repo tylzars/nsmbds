@@ -150,7 +150,7 @@ void ValueTableSceneStateMachine::DrawByDrawFunc() {
 void ValueTableSceneStateMachine::EnterOverridableKindThenFadeOut() {
     s32 kind = 3;
     s32 overrideKind;
-    mTimer = 180;
+    mTimer = 3 * FRAMES_PER_SECOND;
     overrideKind = gOverrideKind;
     if (overrideKind != 47) {
         gOverrideKind = 47;
@@ -224,7 +224,7 @@ void ValueTableSceneStateMachine::AdvanceFadeOutThenFinishNoMusic() {
 }
 
 void ValueTableSceneStateMachine::EnterKindThenFadeOut() {
-    mTimer = 180;
+    mTimer = 3 * FRAMES_PER_SECOND;
     OpenButton(5, gKind5ButtonColumn, gKind5ButtonRow, -1, -1, 16);
     StartJingle(1);
     mHandlerFunc = &ValueTableSceneStateMachine::AdvanceFadeOutThenFinishIfAllowed;
@@ -263,7 +263,7 @@ void ValueTableSceneStateMachine::AdvanceFadeOutThenFinishIfAllowed() {
 void ValueTableSceneStateMachine::EnterOverridableKindThenShowButtons() {
     s32 kind = 8;
     s32 overrideKind;
-    mTimer = 60;
+    mTimer = FRAMES_PER_SECOND;
     overrideKind = gOverrideKind;
     if (overrideKind != 47) {
         gOverrideKind = 47;
@@ -324,7 +324,7 @@ void ValueTableSceneStateMachine::AdvanceFinishWhenFadedOut() {
 void ValueTableSceneStateMachine::EnterOverridableKindWithSound() {
     s32 kind = 9;
     s32 overrideKind;
-    mTimer = 120;
+    mTimer = 2 * FRAMES_PER_SECOND;
     overrideKind = gOverrideKind;
     if (overrideKind != 47) {
         gOverrideKind = 47;
@@ -360,7 +360,7 @@ void ValueTableSceneStateMachine::AdvanceFinishMusicAfterGuardedTimer() {
 }
 
 void ValueTableSceneStateMachine::EnterKindWithSoundByAmount() {
-    mTimer = 120;
+    mTimer = 2 * FRAMES_PER_SECOND;
     OpenButton(11, gSoundKindX, gSoundKindY, -1, -1, 16);
     StartSound2(NCS_SE_MGM_CASINO_BAD);
     mHandlerFunc = &ValueTableSceneStateMachine::AdvanceByTargetAmount;
@@ -387,7 +387,7 @@ void ValueTableSceneStateMachine::AdvanceByTargetAmount() {
         gSignedNumberVisible = 0;
         EndJingleAndStartSceneMusic();
         RemoveButtonsOfKind(47);
-        mTimer = 180;
+        mTimer = 3 * FRAMES_PER_SECOND;
         mHandlerFunc = &ValueTableSceneStateMachine::AdvanceShowKindThenSwitchFade;
     } else {
         if (mTimer != 0) {
@@ -430,7 +430,7 @@ void ValueTableSceneStateMachine::AdvanceShowKindThenSwitchFade() {
 }
 
 void ValueTableSceneStateMachine::EnterKindWithSoundThenStop() {
-    mTimer = 120;
+    mTimer = 2 * FRAMES_PER_SECOND;
     OpenButton(11, gSoundKindX, gSoundKindY, -1, -1, 16);
     StartSound2(NCS_SE_MGM_CASINO_BAD);
     mHandlerFunc = &ValueTableSceneStateMachine::AdvanceStopAfterTimer;
@@ -462,7 +462,7 @@ void ValueTableSceneStateMachine::AdvanceByTargetAmountWithoutTimer() {
             return;
         }
         EndJingleAndStartSceneMusic();
-        mTimer = 180;
+        mTimer = 3 * FRAMES_PER_SECOND;
         mHandlerFunc = &ValueTableSceneStateMachine::AdvanceShowKindThenSwitchFade;
     } else {
         liveObjectAtNonZero = gLiveObject;
@@ -483,7 +483,7 @@ void ValueTableSceneStateMachine::AdvanceByTargetAmountWithoutTimer() {
 }
 
 void ValueTableSceneStateMachine::EnterKindThenFinishAfterTimer() {
-    mTimer = 120;
+    mTimer = 2 * FRAMES_PER_SECOND;
     OpenButton(12, gFinishKindX, gFinishKindY, -1, -1, 16);
     mHandlerFunc = &ValueTableSceneStateMachine::AdvanceFinishAfterTimer;
 }
@@ -515,7 +515,7 @@ void ValueTableSceneStateMachine::AdvanceFinishAfterTimer() {
 void ValueTableSceneStateMachine::EnterOverridableKindAtOffsetY() {
     s32 kind;
     s32 overrideKind;
-    mTimer = 180;
+    mTimer = 3 * FRAMES_PER_SECOND;
     StartJingle(3);
     kind = 3;
     overrideKind = gOverrideKind;
@@ -549,7 +549,7 @@ void ValueTableSceneStateMachine::AdvanceFinishWithMusicAfterTimer() {
 }
 
 void ValueTableSceneStateMachine::EnterKindThenShowButtons() {
-    mTimer = 180;
+    mTimer = 3 * FRAMES_PER_SECOND;
     StartJingle(2);
     OpenButton(8, gButtonsKindX, gButtonsKindY, -1, -1, 12);
     mHandlerFunc = &ValueTableSceneStateMachine::AdvanceShowButtonsKindZeroOne;
@@ -583,7 +583,7 @@ void ValueTableSceneStateMachine::AdvanceButtonsFadeOutOrNextScene() {
 }
 
 void ValueTableSceneStateMachine::EnterLatestValueCentered() {
-    mTimer = 180;
+    mTimer = 3 * FRAMES_PER_SECOND;
     StartJingle(1);
     mHandlerFunc = &ValueTableSceneStateMachine::AdvanceCenteredThenFinishIfAllowed;
     mDrawFunc = &ValueTableSceneStateMachine::DrawLatestValueCentered;
@@ -653,7 +653,7 @@ void ValueTableSceneStateMachine::AdvanceShowButtonsThenChoice() {
 }
 
 void ValueTableSceneStateMachine::EnterKindThenLatestValueDigits() {
-    mTimer = 180;
+    mTimer = 3 * FRAMES_PER_SECOND;
     OpenButton(5, gKind5ButtonColumn, gKind5ButtonRow, -1, -1, 16);
     StartJingle(1);
     mHandlerFunc = &ValueTableSceneStateMachine::AdvanceFadeOutThenResetIfAllowed;
@@ -691,7 +691,7 @@ void ValueTableSceneStateMachine::AdvanceFadeOutThenResetIfAllowed() {
 }
 
 void ValueTableSceneStateMachine::EnterKindOneSecondThenFadeOut() {
-    mTimer = 60;
+    mTimer = FRAMES_PER_SECOND;
     OpenButton(15, gButtonColumn, gButtonRow, -1, -1, 16);
     StartJingle(2);
     mHandlerFunc = &ValueTableSceneStateMachine::AdvanceFadeOutThenResetIfAllowed;
@@ -703,7 +703,7 @@ void ValueTableSceneStateMachine::EnterValueTableByTopValueBeaten() {
         return;
     }
     OpenButton(7, 128, 20, -1, -1, 16);
-    mTimer = 120;
+    mTimer = 2 * FRAMES_PER_SECOND;
     mHandlerFunc = &ValueTableSceneStateMachine::AdvanceValueTableUntilTouch;
     mDrawFunc = &ValueTableSceneStateMachine::DrawValueTableAndEntry;
     AddToTableIfLive();
@@ -724,7 +724,7 @@ void ValueTableSceneStateMachine::AdvanceValueTableUntilTouch() {
 
 void ValueTableSceneStateMachine::EnterValueTable() {
     OpenButton(7, 128, 20, -1, -1, 16);
-    mTimer = 300;
+    mTimer = 5 * FRAMES_PER_SECOND;
     mHandlerFunc = &ValueTableSceneStateMachine::AdvanceValueTableShowKindThenTouch;
     mDrawFunc = &ValueTableSceneStateMachine::DrawValueTableAndEntry;
     AddToTableIfLive();
@@ -741,7 +741,7 @@ void ValueTableSceneStateMachine::AdvanceValueTableShowKindThenTouch() {
             EnterButtonsWrapper();
         }
     }
-    if (mTimer != 180) {
+    if (mTimer != 3 * FRAMES_PER_SECOND) {
         return;
     }
     if (gLiveObject != NULL) {
@@ -762,7 +762,7 @@ void ValueTableSceneStateMachine::AdvanceValueTableShowKindThenTouch() {
 }
 
 void ValueTableSceneStateMachine::EnterKindThenTouch() {
-    mTimer = 180;
+    mTimer = 3 * FRAMES_PER_SECOND;
     OpenButton(8, gButtonColumn, gButtonRow, -1, -1, 16);
     StartJingle(2);
     mHandlerFunc = &ValueTableSceneStateMachine::AdvanceTouchThenValueTable2;
@@ -770,7 +770,7 @@ void ValueTableSceneStateMachine::EnterKindThenTouch() {
 
 void ValueTableSceneStateMachine::AdvanceTouchThenValueTable2() {
     ValueTableScene *liveObject = gLiveObject;
-    if (mTimer >= 120) {
+    if (mTimer >= 2 * FRAMES_PER_SECOND) {
         return;
     }
     if (mTimer != 0) {
@@ -793,7 +793,7 @@ void ValueTableSceneStateMachine::AdvanceTouchThenValueTable2() {
 void ValueTableSceneStateMachine::EnterOverridableKindThenTouch() {
     s32 kind = 3;
     s32 overrideKind;
-    mTimer = 180;
+    mTimer = 3 * FRAMES_PER_SECOND;
     overrideKind = gOverrideKind;
     if (overrideKind != 47) {
         gOverrideKind = 47;
@@ -806,7 +806,7 @@ void ValueTableSceneStateMachine::EnterOverridableKindThenTouch() {
 
 void ValueTableSceneStateMachine::AdvanceTouchThenValueTable() {
     ValueTableScene *liveObject = gLiveObject;
-    if (mTimer >= 120) {
+    if (mTimer >= 2 * FRAMES_PER_SECOND) {
         return;
     }
     if (mTimer != 0) {

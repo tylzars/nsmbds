@@ -19,6 +19,7 @@
 #include "main/code_0201cd7c.h"
 #include "ov000/code_020b2408.h"
 #include "code_02044cc8.h"
+#include "timing.h"
 
 BoundsRecord gPathTileChainEndBoundsRecord = {0,
                                               0,
@@ -651,7 +652,7 @@ BOOL PathTileChain::AdvanceElementsByVelocity(s32 funcArgument) {
         mTargetVelocity.y = -0x2000;
         mTargetVelocity.z = 0;
         mVerticalAcceleration = -0x300;
-        mTimer = 360;
+        mTimer = 6 * FRAMES_PER_SECOND;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != -1) {
         mTimer = mTimer - 1;
@@ -704,7 +705,7 @@ void PathTileChain::InitElements() {
     element = mElements;
     element->mVelocity.mX = 0;
     element->mVelocity.mY = 0;
-    mElements->mTimer = 240;
+    mElements->mTimer = 4 * FRAMES_PER_SECOND;
     if (mElements->mOwner == NULL) {
         mElements->mOwner = this;
     }
@@ -722,7 +723,7 @@ void PathTileChain::InitElements() {
     element = &mElements[mInnerCount + 1];
     element->mVelocity.mX = 0;
     element->mVelocity.mY = 0;
-    mElements[mInnerCount + 1].mTimer = 240;
+    mElements[mInnerCount + 1].mTimer = 4 * FRAMES_PER_SECOND;
     element = &mElements[mInnerCount + 1];
     if (element->mOwner == NULL) {
         element->mOwner = this;
@@ -741,7 +742,7 @@ void PathTileChain::InitElements() {
         element = &mElements[i + 1];
         element->mVelocity.mX = 0;
         element->mVelocity.mY = 0;
-        mElements[i + 1].mTimer = 240;
+        mElements[i + 1].mTimer = 4 * FRAMES_PER_SECOND;
         element = &mElements[i + 1];
         if (element->mOwner == NULL) {
             element->mOwner = this;

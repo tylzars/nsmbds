@@ -17,6 +17,7 @@
 #include "registers.h"
 #include "code_02063894.h"
 #include "code_02067258.h"
+#include "timing.h"
 
 static inline BOOL IsPlayerCycleTimerNegative(PlayerCycle *playerCycle) {
     if (playerCycle->mTimer < 0) {

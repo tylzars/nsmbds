@@ -13,6 +13,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
+#include "timing.h"
 
 const TileBoundsRecord gHanabiTopBounds = {0, 0, 0};
 const TileBoundsRecord gHanabiSideBounds = {0, 0x6000, 0x6000};

@@ -186,7 +186,7 @@ void MultiSceneStateMachine::EnterSetAllBitsByteThenMaskKind() {
 }
 
 void MultiSceneStateMachine::EnterKindThenFinishAfterTimer() {
-    mTimer = 120;
+    mTimer = 2 * FRAMES_PER_SECOND;
     OpenButton(12, gTimerKindX, gTimerKindY, gKindLayer, -1, 0);
     mHandlerFunc = &MultiSceneStateMachine::AdvanceFinishAfterTimer;
 }
@@ -296,7 +296,7 @@ void MultiSceneStateMachine::EnterSetAllBitsByteThenMaskKinds() {
 }
 
 void MultiSceneStateMachine::EnterKindWithSoundThenStoreBytes() {
-    mTimer = 120;
+    mTimer = 2 * FRAMES_PER_SECOND;
     OpenButton(12, gTimerKindX, gTimerKindY, gKindLayer, -1, 0);
     gSeqStartedLatch = 1;
     StartJingle(24);
@@ -413,7 +413,7 @@ void MultiSceneStateMachine::AdvanceTimerToStoreBytes() {
     if (mTimer != 0) {
         return;
     }
-    mTimer = 120;
+    mTimer = 2 * FRAMES_PER_SECOND;
     mHandlerFunc = &MultiSceneStateMachine::AdvanceStoreBytesThenFinish;
 }
 
@@ -446,7 +446,7 @@ void MultiSceneStateMachine::AdvanceTimerToFinishAndClearByte() {
     if (mTimer != 0) {
         return;
     }
-    mTimer = 120;
+    mTimer = 2 * FRAMES_PER_SECOND;
     mHandlerFunc = &MultiSceneStateMachine::AdvanceFinishAfterTimerClearByte;
 }
 

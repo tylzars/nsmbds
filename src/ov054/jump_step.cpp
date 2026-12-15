@@ -9,6 +9,7 @@
 #include "ov054/code_021550b8_ov054.h"
 #include "code_02044cc8.h"
 #include "code_01ffc968.h"
+#include "timing.h"
 
 const s32 gJumpStepPlayerOffsets[2] = {0x4000, 0x8000};
 const s32 gJumpStepLaunchSpeeds[2] = {0x4400, 0x6800};

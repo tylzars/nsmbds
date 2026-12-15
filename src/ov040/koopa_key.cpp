@@ -17,6 +17,7 @@
 #include "ov040/peach_and_sign.h"
 #include "code_02044cc8.h"
 #include "ov000/course_scene.h"
+#include "timing.h"
 
 const TileBoundsRecord gKoopaKeySideBounds = {0, 0xc000, 0x8000};
 KoopaKeyFn gKoopaKeyDefaultFuncEntry = &KoopaKey::AdvancePathToMarkerThenDrop;
@@ -288,7 +289,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
                     gScrollTargetX = mScrollTargetX;
                     gHorizontalToTargetActive = 1;
                     if (mParamIndex != 5) {
-                        mStepTimer = 30;
+                        mStepTimer = FRAMES_PER_SECOND / 2;
                     } else {
                         mStepTimer = 10;
                     }
@@ -316,7 +317,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
                     if (IsNodeKindWorldFlagSet() == 0) {
                         mCarriedState = KOOPA_KEY_CARRIED_STEP_UNTIL_VIEW_CLOSER_TO_SCROLL_TARGET;
                     } else {
-                        mStepTimer = 30;
+                        mStepTimer = FRAMES_PER_SECOND / 2;
                         mCarriedState = KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_ADVANCE_PEACH;
                     }
                 }
@@ -334,7 +335,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
                     gViewScrollMode = 1;
                     StartZoomChange(0xc00, 20, 0, 0);
                     mCarriedState = KOOPA_KEY_CARRIED_STEP_UNTIL_COURSE_END_FLAG_SET;
-                    mStepTimer = 300;
+                    mStepTimer = 5 * FRAMES_PER_SECOND;
                 }
                 break;
             case KOOPA_KEY_CARRIED_STEP_UNTIL_COURSE_END_FLAG_SET:
@@ -352,7 +353,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
                     Vector soundPos(GetObjectBySlot(0)->mPos);
                     StartSoundId(SE_VOC_JRDM_UN_02, &soundPos);
                     ((PeachAndSign *) FindNextObjectOfKind(PROCESS_KIND_PEACH_AND_SIGN, NULL))->mAdvanceRequested = 1;
-                    mStepTimer = 60;
+                    mStepTimer = FRAMES_PER_SECOND;
                     mCarriedState = KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_SET_FLAG_AND_COUNT_DOWN;
                 }
                 break;
@@ -360,7 +361,7 @@ BOOL KoopaKey::AdvanceCarriedState() {
                 mStepTimer = mStepTimer - 1;
                 if (mStepTimer == 0) {
                     gCourseEndFlags |= 0x40000;
-                    mStepTimer = 120;
+                    mStepTimer = 2 * FRAMES_PER_SECOND;
                     mCarriedState = KOOPA_KEY_CARRIED_STEP_COUNT_DOWN_THEN_SET_COURSE_END_FLAG_AND_DONE;
                 }
                 break;

@@ -14,6 +14,7 @@
 #include "ov004/unk_types.h"
 #include "ov004/code_020cc5e4_ov004.h"
 #include "main/input_repeat.h"
+#include "timing.h"
 
 void (DropSlot::*gDropSlotHandlers[3])() = {&DropSlot::StartFall, &DropSlot::AdvanceFallAndCountCrossings,
                                             &DropSlot::NopStateHandler};
@@ -53,7 +54,7 @@ s32 GameOverScreen::TryInitOnCreate() {
     }
     mMusicStartTimer = 20;
     mState = GAME_OVER_SCREEN_STATE_DROP_SLOTS;
-    mStateTimer = 300;
+    mStateTimer = 5 * FRAMES_PER_SECOND;
     mSelectedIndex = 0;
     mChoicePanel.HidePanel();
     mChoicePanel.CreateOptionTexts();

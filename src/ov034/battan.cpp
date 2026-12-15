@@ -12,6 +12,7 @@
 #include "main/code_02022a50.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "timing.h"
 
 struct BattanStartup {
     BattanStartup();

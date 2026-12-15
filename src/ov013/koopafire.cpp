@@ -14,6 +14,7 @@
 #include "code_02044cc8.h"
 #include "code_02059220.h"
 #include "angle.h"
+#include "timing.h"
 
 s8 gLastPolygonIdOffset = -1;
 const s32 gVerticalOffsetsAndVelocities[4] = {-0xd0000, 0xd0000, 0x1400, -0x1400};

@@ -24,6 +24,7 @@
 #include "code_02066e98.h"
 #include "code_02067258.h"
 #include "ov128/oam_source_entries.h"
+#include "timing.h"
 
 u32 gStampMask[8] = {0x00111100, 0x01111110, 0x11111111, 0x11111111, 0x11111111, 0x11111111, 0x01111110, 0x00111100};
 const u16 gBlinkStepFrameCounts[8] = {24, 24, 8, 8, 4, 4, 4, 4};
@@ -974,7 +975,7 @@ void RoamerTrapScene::AdvanceCountdown() {
         return;
     }
     mSecondFrames++;
-    if (mSecondFrames >= 60) {
+    if (mSecondFrames >= FRAMES_PER_SECOND) {
         mSecondFrames = 0;
         mSecondsRemaining--;
         if ((s16) mSecondsRemaining < 0) {

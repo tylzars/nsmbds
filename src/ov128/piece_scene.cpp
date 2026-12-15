@@ -24,6 +24,7 @@
 #include "registers.h"
 #include "code_02063894.h"
 #include "code_02067258.h"
+#include "timing.h"
 
 s32 gPiecesRemaining = 0x50;
 
@@ -210,7 +211,7 @@ BOOL PieceScene::TryAllowSceneFinish(s32 callerState) {
                 return TRUE;
             }
             StartAllPiecesMoveOffLeft();
-            mTimer = 30;
+            mTimer = FRAMES_PER_SECOND / 2;
             mState++;
             break;
         case PIECE_SCENE_STATE_TIMER_THEN_FINISH:

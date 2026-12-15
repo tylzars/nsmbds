@@ -25,6 +25,7 @@
 #include "code_02061ac4.h"
 #include "code_02067258.h"
 #include "main/input_repeat.h"
+#include "timing.h"
 
 u8 gStartupThreadDone;
 
@@ -242,19 +243,19 @@ s32 StartupScreen::AdvanceOnExecute() {
             case STARTUP_SCREEN_STATE_START_BACKGROUND_CONTROL_WRITE: {
                 u16 backgroundControl = reg_G2S_DB_BG1CNT;
                 reg_G2S_DB_BG1CNT = (backgroundControl & 0x43) | 0x218;
-                mDispcntTimer = 120;
+                mDispcntTimer = 2 * FRAMES_PER_SECOND;
                 mState = STARTUP_SCREEN_STATE_UNTIL_DISPCNT_TIMER;
                 break;
             }
             case STARTUP_SCREEN_STATE_UNTIL_DISPCNT_TIMER:
                 if (mDispcntTimer != 0) {
                     mDispcntTimer -= timerStep;
-                    if (mDispcntTimer != 60 && mDispcntTimer == 0) {
+                    if (mDispcntTimer != FRAMES_PER_SECOND && mDispcntTimer == 0) {
                         u32 layerBits = (reg_GXS_DB_DISPCNT & 0x1f00) >> 8;
                         layerBits &= ~3;
                         layerBits |= 4;
                         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (layerBits << 8);
-                        mTimer = 60;
+                        mTimer = FRAMES_PER_SECOND;
                         mState = STARTUP_SCREEN_STATE_UNTIL_TIMER_CHECK_RESULTS;
                     }
                 }
@@ -264,7 +265,7 @@ s32 StartupScreen::AdvanceOnExecute() {
                 layerBitsAgain &= ~3;
                 layerBitsAgain |= 4;
                 reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (layerBitsAgain << 8);
-                mTimer = 60;
+                mTimer = FRAMES_PER_SECOND;
                 mState = 0;
                 break;
             }

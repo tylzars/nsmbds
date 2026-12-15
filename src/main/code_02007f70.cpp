@@ -22,6 +22,7 @@
 #include "code_0206a2f0.h"
 #include "code_0206af5c.h"
 #include "main/code_020a0edc.h"
+#include "timing.h"
 
 char gOpenFileFunctionName[] = "dFS_OpenFile";
 char gReadFileFunctionName[] = "dFS_ReadFile";

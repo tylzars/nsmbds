@@ -36,6 +36,7 @@
 #include "ov127/matrix_entry.h"
 #include "ov129/live_scene.h"
 #include "ov129/code_020e7774_ov129.h"
+#include "timing.h"
 // MultiDraggedActor.mPos: clamped to these limits in AdvanceMoveToTouch.
 #define MULTI_DRAGGED_ACTOR_MIN_POS_X 0x10000
 // MultiDraggedActor.mPos: clamped to these limits in AdvanceMoveToTouch.
@@ -884,7 +885,7 @@ void MultiDraggedActorScene::StartEndTimer() {
     SetLowMusicTargetBigStepFlagOn();
     mHandlerFunc = &MultiDraggedActorScene::AdvanceEndTimer;
     mEntriesAndCounters.StartOffsetMove(0x28000);
-    mEndTimer = 60;
+    mEndTimer = FRAMES_PER_SECOND;
     mIsOwnEntryShown = 0;
 }
 
@@ -985,12 +986,12 @@ void MultiDraggedActorScene::AdvanceDropper() {
         }
     } else {
         mAtTargetFrames++;
-        if (mAtTargetFrames >= 900) {
+        if (mAtTargetFrames >= 15 * FRAMES_PER_SECOND) {
             mAtTargetFrames = 0;
             do {
                 mDropperTargetPosX = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 224 >> 15) + 16 << 12;
             } while (mDropperTargetPosX > mDropperPosX - 0x20000 && mDropperTargetPosX < mDropperPosX + 0x20000);
-        } else if (mAtTargetFrames >= 180 && mAtTargetFrames < 480) {
+        } else if (mAtTargetFrames >= 3 * FRAMES_PER_SECOND && mAtTargetFrames < 8 * FRAMES_PER_SECOND) {
             mPlayingFallerSoundId = StartOrRenewEntryId(mPlayingFallerSoundId, 1, 191, 0);
             if (mAtTargetFrames % 10 == 0) {
                 {
@@ -1012,13 +1013,13 @@ void MultiDraggedActorScene::AdvanceDropper() {
 }
 
 void MultiDraggedActorScene::AdvanceDropperSequence() {
-    if (mAtTargetFrames == 60) {
+    if (mAtTargetFrames == FRAMES_PER_SECOND) {
         mDropperSequenceIndex = 1;
         mDropperEntry.SetupFromTable(&gDropperSequenceTable[mDropperSequenceIndex], 0, 1, 1, 1);
         mDropperEntry.mIsRunning = 1;
         return;
     }
-    if (mAtTargetFrames == 480) {
+    if (mAtTargetFrames == 8 * FRAMES_PER_SECOND) {
         mDropperSequenceIndex = 3;
         mDropperEntry.SetupFromTable(&gDropperSequenceTable[mDropperSequenceIndex], 0, 1, 1, 1);
         mDropperEntry.mIsRunning = 1;

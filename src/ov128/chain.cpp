@@ -23,6 +23,7 @@
 #include "main/unk_types.h"
 #include "ov128/oam_source_entries.h"
 #include "fixed12.h"
+#include "timing.h"
 
 extern const s32 gChainCountByLatestValue[10];
 
@@ -195,9 +196,9 @@ void ChainScene::InitChainsAndTarget() {
     roundIndex = randomValue * roundIndex >> 12;
     mTargetChain = &mChains[roundIndex];
     mTargetChain->mIsSilent = 0;
-    mStartTimer = 60;
+    mStartTimer = FRAMES_PER_SECOND;
     OpenButton(14, 128, 80, 1, -1, 16);
-    mSecondTimer = 60;
+    mSecondTimer = FRAMES_PER_SECOND;
     mIsTargetTouched = 0;
     mHandlerFunc = &ChainScene::AdvanceStartTimerThenEnterTouch;
 }
@@ -216,7 +217,7 @@ void ChainScene::AdvanceStartTimerThenEnterTouch() {
 }
 
 void ChainScene::EnterTouch() {
-    mTimer = 1200;
+    mTimer = 20 * FRAMES_PER_SECOND;
     mHandlerFunc = &ChainScene::AdvanceTouchOrCountdown;
 }
 
@@ -287,7 +288,7 @@ void ChainScene::AdvanceTouchOrCountdown() {
     if (!ApproachTargetValue(&mSecondTimer, 0, 1)) {
         return;
     }
-    mSecondTimer = 60;
+    mSecondTimer = FRAMES_PER_SECOND;
     if (ApproachTargetValue(&mSecondsRemaining, 0, 1)) {
         StartSound(NCS_SE_SYS_BUZZER);
         EnterReveal();
@@ -304,7 +305,7 @@ void ChainScene::EnterReveal() {
         mChains[i].mEnabled = 0;
     }
     if (mIsTargetTouched != 0) {
-        mTimer = 180;
+        mTimer = 3 * FRAMES_PER_SECOND;
     } else {
         mTimer = 228;
     }
@@ -339,13 +340,13 @@ void ChainScene::EnterNopHandler() {
 void ChainScene::NopHandlerFromRevealTouched() {}
 
 void ChainScene::EnterUntilTimerOrTouch() {
-    mTimer = 180;
+    mTimer = 3 * FRAMES_PER_SECOND;
     mHandlerFunc = &ChainScene::AdvanceUntilTimerOrTouch;
 }
 
 void ChainScene::AdvanceUntilTimerOrTouch() {
     ApproachTargetValue(&mTimer, 0, 1);
-    if (mTimer >= 120) {
+    if (mTimer >= 2 * FRAMES_PER_SECOND) {
         return;
     }
     if (mTimer != 0) {
@@ -548,7 +549,7 @@ void Chain::InitRandomPositions(s32 chainIndex) {
     mTargetAngle = (mSegmentAngle[0] + mSegmentAngle[1]) >> 1;
     ClampAnchorPosAndGetEdges();
     RefreshSegmentsFromAnchor();
-    mTimer = 30;
+    mTimer = FRAMES_PER_SECOND / 2;
     mPlayingSoundId = 0;
     mSoundId = 367;
     mHandlerFunc = &Chain::AdvanceTargetAngleToRandomPoint;
@@ -1044,7 +1045,7 @@ void Chain::AdvanceReactionStartTimerThenReact() {
         mTargetSpeed = 4096;
         mWaveAnglePerCall = 2304;
         mHeadImageIndex = 4;
-        mReactionTimer = 120;
+        mReactionTimer = 2 * FRAMES_PER_SECOND;
         mHandlerFunc = mResumeHandlerFunc;
         return;
     }

@@ -19,6 +19,7 @@
 #include "ov129/multi_grid_scene.h"
 #include "ov129/live_scene.h"
 #include "ov129/code_020b9e04_ov129.h"
+#include "timing.h"
 
 s32 gBoardSceneArchiveSlots[2] = {0x28, 0x2f};
 KindTableRecord gBoardSceneRecord = {{CreateBoardScene, 0x17c, 0x17c}, 2, 0x1d, gBoardSceneArchiveSlots};
@@ -299,7 +300,7 @@ s32 BoardScene::DrawObject() {
             mCells[i][j].DrawSwitchImageIfShown();
             s32 kind = mCells[i][j].mKind;
             if (IsPlacementAllowed(i, j, mPieceKindByPlayer[mCurrentPlayer]) == 1) {
-                if (mPlacementFrames >= 180 && mCurrentPlayer == gOwnParticipantIndex) {
+                if (mPlacementFrames >= 3 * FRAMES_PER_SECOND && mCurrentPlayer == gOwnParticipantIndex) {
                     mHintMarker.DrawImage(mCells[i][j].mPos.mX >> 12, mCells[i][j].mPos.mY >> 12);
                 }
             } else if (kind >= 0) {
@@ -926,13 +927,13 @@ void BoardScene::StartNextPlayer() {
         mCurrentPlayer = 0;
     }
     if (IsBoardFull()) {
-        mNextPlayerTimer = 60;
+        mNextPlayerTimer = FRAMES_PER_SECOND;
     } else if (IsAtMostOnePlayerWithPieces()) {
-        mNextPlayerTimer = 60;
+        mNextPlayerTimer = FRAMES_PER_SECOND;
     } else if (IsPlayerWithoutPlacement(mCurrentPlayer)) {
         ShowPassPrompt(mCurrentPlayer);
         mConsecutivePassCount++;
-        mNextPlayerTimer = 60;
+        mNextPlayerTimer = FRAMES_PER_SECOND;
     } else {
         ShowPlayerPrompt(mCurrentPlayer);
         mConsecutivePassCount = 0;
@@ -982,7 +983,7 @@ void BoardScene::StartPlacement() {
 void BoardScene::AdvancePlacement() {
     s32 yCopy;
     s32 y;
-    if (mPlacementFrames < 180) {
+    if (mPlacementFrames < 3 * FRAMES_PER_SECOND) {
         mPlacementFrames++;
     }
     BOOL isPressed = FALSE;
@@ -1204,7 +1205,7 @@ void BoardScene::StartSortPieces() {
     }
     startIndexByKind[4] = startIndexByKind[playerCount - 1] + mPieceCountByPlayer[playerCount - 1];
     mEndTimer = 90;
-    mBlinkTimer = 120;
+    mBlinkTimer = 2 * FRAMES_PER_SECOND;
     mUnk_fc = 0;
     mUnk_184 = 0;
     for (s32 i = 0; i < 11; i++) {

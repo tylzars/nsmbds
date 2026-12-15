@@ -13,6 +13,7 @@
 #include "ov000/code_020a6d3c.h"
 #include "ov000/code_020bec0c.h"
 #include "ov052/slot_value_digit_oam_entries.h"
+#include "timing.h"
 
 static inline BOOL IsLinkSessionKindDifferent(s32 value, s32 comparedValue) {
     if (value != comparedValue) {
@@ -244,7 +245,7 @@ void PickupCoin::CreatePlacedCoin(s32 withSound) {
 BOOL PickupCoin::AdvanceCreatePlacedCoinsState() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        mTimer = 600;
+        mTimer = 10 * FRAMES_PER_SECOND;
     } else if (mCurrentFuncStep != -1) {
         if (mTimer != 0) {
             mTimer--;
@@ -254,7 +255,7 @@ BOOL PickupCoin::AdvanceCreatePlacedCoinsState() {
         }
         if (mPlacedCoinObjectIds[0] != 0) {
             if (FindObjectById(mPlacedCoinObjectIds[0]) == NULL) {
-                mTimer = 600;
+                mTimer = 10 * FRAMES_PER_SECOND;
                 mPlacedCoinObjectIds[0] = 0;
             }
         }
@@ -305,7 +306,7 @@ BOOL PickupCoin::AdvanceDroppedCoinState() {
             mVelocity.y = 0x7000;
         }
         mColliderTimer = 0x28;
-        mTimer = 600;
+        mTimer = 10 * FRAMES_PER_SECOND;
         mNoTileContactSeen = 0;
         mSolidProbeTimer = 0;
         mTopBounds.mFlags = TILE_BOUNDS_RECORD_FLAGS_BOTH_HIGH_BITS;

@@ -17,6 +17,7 @@
 #include "code_02059220.h"
 #include "code_0205a094.h"
 #include "ov000/world_object.h"
+#include "timing.h"
 
 ProcessKindRecord gFlyingBlockRecord = {{CreateFlyingBlock, 0x104, 0x104}, LoadFlyingBlockFiles};
 

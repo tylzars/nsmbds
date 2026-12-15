@@ -23,6 +23,7 @@
 #include "ov106/unk_types.h"
 #include "code_02044cc8.h"
 #include "ov106/s_pulley.h"
+#include "timing.h"
 
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 

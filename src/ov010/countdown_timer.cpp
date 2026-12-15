@@ -2,6 +2,7 @@
 #include "main/code_020119e8.h"
 #include "ov010/code_02108bec.h"
 #include "ov010/countdown_timer.h"
+#include "timing.h"
 
 ProcessKindRecord gCountdownTimerRecord = {{CreateCountdownTimer, 0x13, 0x1a}, 0};
 

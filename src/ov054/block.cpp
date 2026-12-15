@@ -16,6 +16,7 @@
 #include "ov000/code_020b2408.h"
 #include "ov010/code_020e6320.h"
 #include "angle.h"
+#include "timing.h"
 
 struct BlockStartup {
     BlockStartup();

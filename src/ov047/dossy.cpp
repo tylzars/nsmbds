@@ -18,6 +18,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "ov000/tile_map_view_ov000.h"
+#include "timing.h"
 
 s32 gDossyEmitterKindBySize[4] = {0x1b, 0x1a, 0x1a, 0x1a};
 s32 gDossyScaleBySize[4] = {0xa00, 0x1000, 0x1200, 0x1800};
@@ -252,7 +253,7 @@ void Dossy::AdvanceFollowPath() {
                 mUnk_722 = 0x8000;
                 mAnimationRequestBits |= 8;
                 mSpeedScale = 0x2000;
-                mSpeedScaleTimer = 300;
+                mSpeedScaleTimer = 5 * FRAMES_PER_SECOND;
                 break;
             }
         }

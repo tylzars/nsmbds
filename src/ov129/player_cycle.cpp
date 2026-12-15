@@ -4,6 +4,7 @@
 #include "main/minigames_text_screen.h"
 #include "ov127/scene.h"
 #include "ov129/live_scene.h"
+#include "timing.h"
 
 PlayerCycle::PlayerCycle() {
     mTimer = -1;
@@ -16,7 +17,7 @@ void PlayerCycle::StartCycleToTargetPlayer(u8 targetPlayer) {
     mCurrentPlayer = 0;
     mNextPlayerTimer = 5;
     mDrawMode = 1;
-    mTimer = 180;
+    mTimer = 3 * FRAMES_PER_SECOND;
     OpenButton(25, mPosX, mPosY - 8, mDrawMode, -1, 0);
 }
 

@@ -26,6 +26,7 @@
 #include "code_02059220.h"
 #include "ov042/bombhei.h"
 #include "main/sound_ids.h"
+#include "timing.h"
 
 const TileBoundsRecord gBombheiUndersideBounds = {0, 0, 0x10000};
 const TileBoundsRecord gBombheiTopBounds = {0, 0, 0};

@@ -18,6 +18,7 @@
 #include "code_02059220.h"
 #include "code_0205a70c.h"
 #include "code_01ffc968.h"
+#include "timing.h"
 
 static inline BOOL IsEqual(u16 value, s32 expected) {
     return value == expected;
@@ -125,7 +126,7 @@ NNSG3dResFileHeader *gAlternateJumpAnimation;
 u32 gStartCount;
 
 void Character::StartHiddenTimer() {
-    mTimer = 60;
+    mTimer = FRAMES_PER_SECOND;
     mPos.y = 0x100000;
     mVelocity.y = 0;
     mModelAndAnimation.StartAnm(gWjmpAnimation, 0, 0x40000000, 0x800, 0);

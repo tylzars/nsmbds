@@ -27,6 +27,7 @@
 #include "code_02055adc.h"
 #include "code_01ffc968.h"
 #include "fixed12.h"
+#include "timing.h"
 
 const u16 gMultiDrawingBgColors[16] = {0, 0, 0x7fff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
@@ -208,7 +209,7 @@ void MultiFallOutScene::AdvanceIntroTimer() {
 }
 
 void MultiFallOutScene::EnterLaunchObjects() {
-    mTimer = 600;
+    mTimer = 10 * FRAMES_PER_SECOND;
     mTouchEnabled = 1;
     StartSpreadLaunchTimers();
     mHandlerFunc = &MultiFallOutScene::AdvanceObjectsUntilFallOutsUsedUp;
@@ -219,7 +220,7 @@ void MultiFallOutScene::AdvanceObjectsUntilFallOutsUsedUp() {
     AdvanceEachObject();
     if (ApproachTargetValue(&mTimer, 0, 1) != 0 && gObjectCount < 3) {
         AddObjectAndStartTimer();
-        mTimer = 600;
+        mTimer = 10 * FRAMES_PER_SECOND;
     }
     if (gFallOutsRemainingBySide[1] != 0 && gFallOutsRemainingBySide[0] != 0) {
         return;

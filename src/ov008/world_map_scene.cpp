@@ -86,7 +86,7 @@ void ScaleWave::StartWave(s32 mode) {
     mAmplitude = 0x333;
     mScaleFactor = 0x1000;
     mWaveAngle = 0;
-    mTimer = 30;
+    mTimer = FRAMES_PER_SECOND / 2;
     mMode = mode;
     switch (mMode) {
         case 2:

@@ -31,6 +31,7 @@
 #include "main/code_02013c00.h"
 #include "main/minigames_text_screen.h"
 #include "ov127/matrix_entry.h"
+#include "timing.h"
 
 void *gMultiPieceImages[38] = {gImageEntryLists.mFirstFrameEntries,
                                gImageEntryLists.mSecondFrameEntries,
@@ -144,7 +145,7 @@ void MultiPieceScene::ResetTimersAndEnterDealState() {
     mSecondsUntilRefill = 6;
     mSecondTimer = 20;
     mCountdownSecondsRemaining = 4;
-    mTimer = 30;
+    mTimer = FRAMES_PER_SECOND / 2;
     mCountPos.mX = 458752;
     mCountPos.mY = -196608;
     mHandlerFunc = &MultiPieceScene::AdvanceDealThenCountdown;
@@ -179,7 +180,7 @@ void MultiPieceScene::AdvanceDealThenCountdown() {
     if (ApproachTargetValue(&mSecondTimer, 0, 1) == 0) {
         return;
     }
-    mSecondTimer = 60;
+    mSecondTimer = FRAMES_PER_SECOND;
     if (ApproachTargetValue(&mCountdownSecondsRemaining, 0, 1) != 0) {
         StartSound(NCS_SE_SYS_START_COUNT_0);
         mPlayerPieces[0].mActivePieceCountPerCall = 4096;
@@ -198,7 +199,7 @@ void MultiPieceScene::EnterRoundState() {
 
 void MultiPieceScene::AdvanceSecondsAndPieces() {
     if (ApproachTargetValue(&mSecondTimer, 0, 1) != 0) {
-        mSecondTimer = 60;
+        mSecondTimer = FRAMES_PER_SECOND;
         if (ApproachTargetValue(&mSecondsRemaining, 0, 1) != 0) {
             StartSound2(NCS_SE_VS_TIMEUP_A);
             EndRound();
@@ -330,7 +331,7 @@ void MultiPieceScene::AdvanceClearingPieces() {
 }
 
 void MultiPieceScene::EnterResultState() {
-    mTimer = 60;
+    mTimer = FRAMES_PER_SECOND;
     mHandlerFunc = &MultiPieceScene::AdvanceTimerThenShowResult;
 }
 

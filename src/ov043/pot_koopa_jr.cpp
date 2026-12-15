@@ -154,7 +154,7 @@ BOOL PotKoopaJr::AdvanceTiltBonesUntilPlayerNear(s32 funcArgument) {
             if (mTiltCount == 99) {
                 if (mStep == 0) {
                     mTiltCount = 0;
-                    mTimer = 60;
+                    mTimer = FRAMES_PER_SECOND;
                     mTiltIndex = AdvanceRandomAndSetCaller() & 3;
                     if ((mTiltIndex == 0 || mTiltIndex == 2) && mTiltIndex == mPrevTiltIndex) {
                         mTiltIndex = AdvanceRandomAndSetCaller() & 3;

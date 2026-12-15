@@ -7,6 +7,7 @@
 #include "ov129/live_scene.h"
 #include "ov129/unk_types.h"
 #include "code_01ffc968.h"
+#include "timing.h"
 
 s32 gHighestTally;
 LivePool *gLivePool;

@@ -791,7 +791,7 @@ void Bosspuku::ClearChild(s32 childIndex) {
         mThirdChild = NULL;
     }
     if (mUnk_57a >= 4) {
-        mChildCreateTimer = 120;
+        mChildCreateTimer = 2 * FRAMES_PER_SECOND;
     }
 }
 
@@ -884,7 +884,7 @@ void Bosspuku::UpdateChildCreation() {
             mUnk_57a++;
             mChildCreateTimer = 80;
         } else {
-            mChildCreateTimer = 120;
+            mChildCreateTimer = 2 * FRAMES_PER_SECOND;
         }
     } else {
         mChildCreateTimer--;
@@ -943,7 +943,7 @@ s32 Bosspuku::TryInitOnCreate() {
     mSecondChildId = 0;
     mThirdChildId = 0;
     mUnk_57a = 0;
-    mChildCreateTimer = 60;
+    mChildCreateTimer = FRAMES_PER_SECOND;
     mActionOrderTimer = 20;
     mActionOrderIndex = 0;
     for (s32 i = 0; i < 4; i++) {

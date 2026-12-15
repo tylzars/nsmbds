@@ -16,6 +16,7 @@
 #include "main/code_02022a50.h"
 #include "ov010/code_020e4ef8.h"
 #include "main/code_02006b64.h"
+#include "timing.h"
 
 RedCoinFn gRedCoinUntilFlagSetFuncEntry = &RedCoin::AdvanceUntilFlagSet;
 RedCoinFn gRedCoinDefaultFuncEntry = &RedCoin::AdvanceCollectUntilFlagClear;

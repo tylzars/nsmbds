@@ -18,6 +18,7 @@
 #include "code_01ffc968.h"
 #include "ov130/mgvs_sound_ids.h"
 #include "fixed12.h"
+#include "timing.h"
 
 static inline s32 ComputeAbsoluteShortFromPtr(s16 *valuePtr) {
     s16 magnitude = *valuePtr;
@@ -394,7 +395,7 @@ void MultiRibbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoin
         SetAlphaFadeHandlerFunc();
         return;
     } else {
-        mTimer = 600;
+        mTimer = 10 * FRAMES_PER_SECOND;
         mStatus = MULTI_RIBBON_STATUS_NO_CROSSING;
         SetApplyTargetsAndMoveHandlerFunc();
     }

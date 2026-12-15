@@ -31,6 +31,7 @@
 #include "ov127/matrix_entry.h"
 #include "code_02063894.h"
 #include "code_01ffc968.h"
+#include "timing.h"
 
 EdgeShot::EdgeShot() {}
 
@@ -646,7 +647,7 @@ void DraggedActorScene::AdvanceRound() {
 void DraggedActorScene::StartEndTimer() {
     mIsEntryEnabled = 0;
     mHandlerFunc = &DraggedActorScene::AdvanceEndTimer;
-    mEndTimer = 60;
+    mEndTimer = FRAMES_PER_SECOND;
 }
 
 void DraggedActorScene::AdvanceEndTimer() {
@@ -728,12 +729,12 @@ void DraggedActorScene::AdvanceDropper() {
         }
     } else {
         mAtTargetFrames++;
-        if (mAtTargetFrames >= 900) {
+        if (mAtTargetFrames >= 15 * FRAMES_PER_SECOND) {
             mAtTargetFrames = 0;
             do {
                 mDropperTargetPosX = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 224 >> 15) + 16 << 12;
             } while (mDropperTargetPosX > mDropperPosX - 0x20000 && mDropperTargetPosX < mDropperPosX + 0x20000);
-        } else if (mAtTargetFrames >= 180 && mAtTargetFrames < 480) {
+        } else if (mAtTargetFrames >= 3 * FRAMES_PER_SECOND && mAtTargetFrames < 8 * FRAMES_PER_SECOND) {
             mPlayingFallerSoundId = StartOrRenewEntryId(mPlayingFallerSoundId, 1, 191, 0);
             if (mAtTargetFrames % 10 == 0) {
                 {

@@ -16,6 +16,7 @@
 #include "ov000/tile_contact_find.h"
 #include "code_02044cc8.h"
 #include "main/code_02006b64.h"
+#include "timing.h"
 
 ProcessKindRecord gObjE3RingRecord = {{CreateObjE3Ring, 0x97, 0xaf}, LoadObjE3RingFiles};
 

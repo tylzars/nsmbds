@@ -39,6 +39,7 @@
 #include "ov130/unk_types.h"
 #include "ov130/entry_pick_screen.h"
 #include "main/oam_source_entry_tables.h"
+#include "timing.h"
 
 static inline BOOL func_ov130_02131120_inline(s32 touchIndex) {
     BOOL isDownChanged;
@@ -169,7 +170,7 @@ s32 EntryPickScreen::TryInitOnCreate() {
         gCommandRecordIndex = GetChoiceIndex();
         RenderTextToScreenMap(134, 0, 0, 1, 0);
     }
-    mTimer = 480;
+    mTimer = 8 * FRAMES_PER_SECOND;
     RefreshEntryScrollAndPalettes();
     for (s32 entryIndex = 0; entryIndex < 4; entryIndex++) {
         mEntryTabs[entryIndex].InitEntryTab(entryIndex, 1);
@@ -541,7 +542,7 @@ void EntryPickScreen::UpdateEntrySelection() {
             RefreshEntryScrollAndPalettes();
             ClearTimerAndPrintEntryMessage(gSelectedEntryGroup);
             mIsSelectionHandled = 1;
-            mSelectedTimer = 30;
+            mSelectedTimer = FRAMES_PER_SECOND / 2;
         }
     }
     if (func_ov130_02130680_inline(GetChoiceIndex()) ||
@@ -553,7 +554,7 @@ void EntryPickScreen::UpdateEntrySelection() {
                 if (entryIndex == 3 && gPresentParticipantCount >= 3) {
                     if (func_ov130_02130680_inline(GetChoiceIndex())) {
                         ClearTimerAndPrintEntryMessage(entryIndex);
-                        mTimer = 240;
+                        mTimer = 4 * FRAMES_PER_SECOND;
                         StartSound(NCS_SE_SYS_BUZZER);
                     }
                 } else if (gSelectedEntryGroup == entryIndex) {
@@ -566,7 +567,7 @@ void EntryPickScreen::UpdateEntrySelection() {
                     RefreshEntryScrollAndPalettes();
                     ClearTimerAndPrintEntryMessage(gSelectedEntryGroup);
                     mIsSelectionHandled = 1;
-                    mSelectedTimer = 30;
+                    mSelectedTimer = FRAMES_PER_SECOND / 2;
                 }
             }
         }
@@ -581,7 +582,7 @@ void EntryPickScreen::UpdateEntrySelection() {
                 if (mSelectedIndex != entryIndex) {
                     mSelectedIndex = entryIndex;
                     StartSound(NCS_SE_SYS_CURSOR);
-                    mSelectedTimer = 30;
+                    mSelectedTimer = FRAMES_PER_SECOND / 2;
                 }
             }
         }

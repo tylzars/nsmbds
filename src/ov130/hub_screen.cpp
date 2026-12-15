@@ -28,6 +28,7 @@
 #include "code_02061ac4.h"
 #include "ov130/hub_screen.h"
 #include "main/oam_source_entry_tables.h"
+#include "timing.h"
 
 inline EntryMenuScreen::~EntryMenuScreen() {}
 

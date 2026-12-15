@@ -28,6 +28,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "ov090/unk_types.h"
 #include "code_02044cc8.h"
+#include "timing.h"
 
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 

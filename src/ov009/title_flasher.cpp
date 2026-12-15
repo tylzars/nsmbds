@@ -13,6 +13,7 @@
 #include "code_02061d7c.h"
 #include "code_0204430c.h"
 #include "code_01ff9010.h"
+#include "timing.h"
 
 ProcessKindRecord gTitleFlasherRecord = {{CreateTitleFlasher, 0x131, 0xb}, NopLoadTitleFlasherFiles};
 

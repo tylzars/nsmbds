@@ -18,6 +18,7 @@
 #include "code_01ff9010.h"
 #include "code_01ffc968.h"
 #include "ov010/code_020f5898.h"
+#include "timing.h"
 
 static inline void WriteVtx16(s16 x, s16 y, s16 z) {
     reg_G3_VTX_16 = (u16) x | ((u16) y << 16);

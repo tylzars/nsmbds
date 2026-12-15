@@ -20,6 +20,7 @@
 #include "code_0205a340.h"
 #include "code_02059220.h"
 #include "code_0205a70c.h"
+#include "timing.h"
 
 enum {
     HANDLER_NOP_HANDLER_FROM_START_PARKED_FLOATER_FROM_EARLY_RECORDS,

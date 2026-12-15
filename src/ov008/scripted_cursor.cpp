@@ -12,6 +12,7 @@
 #include "code_0205a050.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "timing.h"
 
 ProcessKindRecord gScriptedCursorRecord = {{CreateScriptedCursor, 0x140, 0x127}, AcquireScriptedCursorFiles};
 CursorFilePair gCursorFilePairs[2] = {{0x61c, 0x61b}, {0x61e, 0x61d}};
@@ -317,7 +318,7 @@ void ScriptedCursor::AdvanceFollowPath() {
 }
 
 void ScriptedCursor::EnterHideTimer() {
-    mTimer = 60;
+    mTimer = FRAMES_PER_SECOND;
 }
 
 void ScriptedCursor::AdvanceHideTimer() {

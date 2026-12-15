@@ -16,6 +16,7 @@
 #include "ov000/world_object.h"
 #include "ov000/course_scene.h"
 #include "ov052/slot_value_digit_oam_entries.h"
+#include "timing.h"
 
 extern u32 gDropInFileIdByVariant[2];
 
@@ -104,7 +105,7 @@ void RoundBanner::InitStart() {
     mStep = 0;
     mScaleTableIndex = 0;
     mUnk_138 = 3;
-    mTimer = 30;
+    mTimer = FRAMES_PER_SECOND / 2;
     mScale.x = 0;
     mScale.y = 0;
     mScale.z = 0;

@@ -2,6 +2,7 @@
 #include "main/code_02010094.h"
 #include "ov127/scene.h"
 #include "ov129/unk_types.h"
+#include "timing.h"
 
 void PlayerCounter::InitForPlayerWithAmount(s32 amount, s32 playerIndex) {
     gPlayerCounters[playerIndex] = this;

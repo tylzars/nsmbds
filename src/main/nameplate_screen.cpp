@@ -23,6 +23,7 @@
 #include "code_02066e98.h"
 #include "code_02067258.h"
 #include "main/code_02023f04.h"
+#include "timing.h"
 
 static inline BOOL IsConnectionLevelTwo(void) {
     return gConnectionLevel == 2;
@@ -114,7 +115,7 @@ s32 NameplateScreen::TryInitOnCreate() {
     InitTextRendering();
     SetupTextTargetsAndClearMap(BG0_CHAR_U8(), 0, 15, BG0_SCR_U16(), 0x264, 24, 4);
     RenderTextToScreenMap(0x97, 0, 0, 1, 0);
-    mTimer = 180;
+    mTimer = 3 * FRAMES_PER_SECOND;
     mStateCounter = 0;
     mElements = NULL;
     mScrollPosX = 0;
@@ -141,7 +142,7 @@ s32 NameplateScreen::AdvanceOnExecute() {
                     PlaneVector a(0x80000, 0x60000);
                     PlaneVector targetPos(0x80000, 0x60000);
                     mElements[gOwnParticipantIndex].StartEasedMove(&targetPos, 0x20000);
-                } else if (mElementSetupFrames == 180) {
+                } else if (mElementSetupFrames == 3 * FRAMES_PER_SECOND) {
                     s32 j;
                     mSetupElementCount = gPresentParticipantCount;
                     for (j = 0; j < mSetupElementCount; j++) {

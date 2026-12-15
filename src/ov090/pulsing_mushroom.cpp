@@ -29,6 +29,7 @@
 #include "ov090/unk_types.h"
 #include "code_02044cc8.h"
 #include "angle.h"
+#include "timing.h"
 
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 

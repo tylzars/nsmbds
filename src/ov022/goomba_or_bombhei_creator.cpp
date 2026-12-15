@@ -6,6 +6,7 @@
 #include "ov000/code_020a0500.h"
 #include "ov000/tile_contact_find.h"
 #include "ov000/tile_map_view_ov000.h"
+#include "timing.h"
 
 GoombaOrBombheiCreatorFn gGoombaOrBombheiCreatorHandler = &GoombaOrBombheiCreator::AdvanceCreateOnTimerOrEnd;
 
@@ -68,7 +69,7 @@ void GoombaOrBombheiCreator::CreateBombheiUnlessAtLimit() {
 BOOL GoombaOrBombheiCreator::AdvanceCreateOnTimerOrEnd() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mTimer = 60;
+        mTimer = FRAMES_PER_SECOND;
         mTimerTableIndex = 0;
     } else if (mCurrentFuncStep != -1) {
         if (GetTileValueAtFixedPos(mPos.x + 0x8000, mPos.y - 0x8000) == 0) {

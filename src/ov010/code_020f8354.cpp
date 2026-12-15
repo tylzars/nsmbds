@@ -12,6 +12,7 @@
 #include "registers.h"
 #include "ov010/code_020f8354.h"
 #include "angle.h"
+#include "timing.h"
 
 PlaneVector gZeroTextureOffset(0, 0);
 const ChainParams gChainParams[4] = {{0x8500, 0x2600, 0x4000, 6, 0},

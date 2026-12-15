@@ -18,6 +18,7 @@
 #include "main/code_0201ff20.h"
 #include "ov000/code_020b2408.h"
 #include "code_02044cc8.h"
+#include "timing.h"
 
 ProcessKindRecord gStripRecord = {{CreateHangingStripBlock, 0x102, 0xab}, LoadHangingStripBlockFiles};
 HangingStripBlockFn gStripDefaultFuncEntry = &HangingStripBlock::AdvanceResolveStrikeBreakAndSide;

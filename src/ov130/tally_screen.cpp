@@ -40,6 +40,7 @@
 #include "ov130/tally_screen.h"
 #include "main/oam_source_entry_tables.h"
 #include "fixed12.h"
+#include "timing.h"
 
 static inline BOOL func_ov130_0212bf6c_inline(s32 recordIndex) {
     BOOL isPressed = FALSE;
@@ -251,7 +252,7 @@ s32 TallyScreen::AdvanceOnExecute() {
         case TALLY_SCREEN_STATE_WAIT_FADE_CLEAR:
             if (gLastSetObjectFade->IsFadeClear() != 0) {
                 GetPressedEntry();
-                mTimer = 30;
+                mTimer = FRAMES_PER_SECOND / 2;
                 mIndex = mCount - 1;
                 mTallyRows[mIndices[mIndex]].StartSlideToCenter();
                 mState = TALLY_SCREEN_STATE_SLIDE_TO_CENTER;
@@ -275,7 +276,7 @@ s32 TallyScreen::AdvanceOnExecute() {
             }
             mIndex = mIndex - 1;
             if (mIndex == 255) {
-                mTimer = 30;
+                mTimer = FRAMES_PER_SECOND / 2;
                 mState = TALLY_SCREEN_STATE_COUNT_DOWN_THEN_SHOW_REMAINING;
             } else {
                 mTallyRows[mIndices[mIndex]].StartSlideToCenter();
@@ -287,7 +288,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                 for (i = 0; i < mCount; i++) {
                     mTallyRows[i].mIsRemainingShown = 1;
                 }
-                mTimer = 120;
+                mTimer = 2 * FRAMES_PER_SECOND;
                 StartSound(NCS_SE_VS_RES_DISPLAYPOINT);
                 mState = TALLY_SCREEN_STATE_COUNT_DOWN_THEN_ADD_REMAINING;
             }
@@ -311,7 +312,7 @@ s32 TallyScreen::AdvanceOnExecute() {
             for (i = 0; i < mCount; i++) {
                 mTallyRows[i].mIsRemainingShown = 0;
             }
-            mTimer = 30;
+            mTimer = FRAMES_PER_SECOND / 2;
             mState = TALLY_SCREEN_STATE_SLIDE_OUT_LEFT;
             break;
         case TALLY_SCREEN_STATE_SLIDE_OUT_LEFT:
@@ -319,7 +320,7 @@ s32 TallyScreen::AdvanceOnExecute() {
             if (mTimer == 0) {
                 roundsLeft = GetRoundCount() - GetRoundIndex();
                 if (GetPressedEntry() == 1 && roundsLeft == 0) {
-                    mTimer = 60;
+                    mTimer = FRAMES_PER_SECOND;
                 } else {
                     mStep = TALLY_SCREEN_STEP_SLIDE_OUT_LEFT;
                     for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
@@ -480,7 +481,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                 StartSound(gRankSoundIds[gPlayerRanks[mIndices[mIndex]]]);
                 mIndex = mIndex - 1;
                 if (mIndex == mTopTieCount) {
-                    mTimer = 60;
+                    mTimer = FRAMES_PER_SECOND;
                 } else {
                     mTimer = 50;
                 }
@@ -883,7 +884,7 @@ BOOL TallyScreen::AdvanceReorder() {
                 mTallyRows[rowIndex].mIsRankShown = 1;
                 mTallyRows[rowIndex].RefreshRank(mIndices);
             }
-            mStepTimer = 30;
+            mStepTimer = FRAMES_PER_SECOND / 2;
             mStep = TALLY_SCREEN_STEP_COUNT_DOWN_THEN_MOVE_BANNER;
             break;
         case TALLY_SCREEN_STEP_COUNT_DOWN_THEN_MOVE_BANNER:
@@ -902,7 +903,7 @@ BOOL TallyScreen::AdvanceReorder() {
                 mBannerPosY = mBannerPosY + 3;
                 if (mBannerPosY >= 16) {
                     mBannerPosY = 16;
-                    mStepTimer = 30;
+                    mStepTimer = FRAMES_PER_SECOND / 2;
                     mStep = TALLY_SCREEN_STEP_COUNT_DOWN_THEN_SLIDE_IN_FROM_RIGHT;
                 }
             }

@@ -15,6 +15,7 @@
 #include "code_01ff9010.h"
 #include "ov010/code_02108bec.h"
 #include "ov059/bellows_cork_parent.h"
+#include "timing.h"
 
 static inline void SetCurrentFuncMoveSpinAndEmit(ObjCork *cork) {
     cork->SetCurrentFunc(&ObjCork::AdvanceMoveSpinAndEmit, 0);

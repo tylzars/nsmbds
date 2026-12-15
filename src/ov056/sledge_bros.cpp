@@ -14,6 +14,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "angle.h"
+#include "timing.h"
 
 struct SledgeBrosStartup {
     SledgeBrosStartup();

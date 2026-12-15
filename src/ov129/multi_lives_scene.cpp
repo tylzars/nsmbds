@@ -25,6 +25,7 @@
 #include "ov129/multi_character.h"
 #include "code_01ffc968.h"
 #include "fixed12.h"
+#include "timing.h"
 
 RiseSwayMarker::RiseSwayMarker() {}
 
@@ -167,10 +168,10 @@ s32 gMultiLivesSceneArchiveSlots[4] = {0x13, 0x1c, 0x2a, 0x2f};
 KindTableRecord gMultiLivesSceneRecord = {{CreateMultiLivesScene, 0x167, 0x167}, 1, 0xc, gMultiLivesSceneArchiveSlots};
 
 void MultiLivesScene::ResetScrollAndTimers() {
-    mTimer = 120;
+    mTimer = 2 * FRAMES_PER_SECOND;
     mUnk_1716 = 60;
     mLaunchScaleFrames = 0;
-    mBottomRaiseTimer = 1200;
+    mBottomRaiseTimer = 20 * FRAMES_PER_SECOND;
     mScrollY = 1048576;
     mUnk_16fc = 16384;
     mUnk_1700 = 0;
@@ -203,7 +204,7 @@ void MultiLivesScene::AdvanceBottomRaiseThenStartLaunch() {
 }
 
 void MultiLivesScene::EnterUntilAtMostOneHasLives() {
-    mTimer = 240;
+    mTimer = 4 * FRAMES_PER_SECOND;
     mPenMarkers.ShowMarkers(-1);
     mHandlerFunc = &MultiLivesScene::AdvanceUntilAtMostOneHasLives;
 }
@@ -218,7 +219,7 @@ void MultiLivesScene::AdvanceUntilAtMostOneHasLives() {
     if (ApproachTargetValueHalfword(&mBottomRaiseTimer, 0, 1)) {
         StartSound2(NCS_SE_MGS_TGRNDUP);
         ApproachTargetValue(&mBottomRaiseTarget, 507904, 32768);
-        mBottomRaiseTimer = 480;
+        mBottomRaiseTimer = 8 * FRAMES_PER_SECOND;
     }
     if (ApproachTargetValueHalfword(&mLaunchScaleFrames, 270, 1)) {
         mLaunchScaleFrames = 0;

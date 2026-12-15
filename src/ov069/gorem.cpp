@@ -23,6 +23,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
+#include "timing.h"
 
 struct GoremStartup {
     GoremStartup();

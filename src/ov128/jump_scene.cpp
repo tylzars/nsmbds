@@ -22,6 +22,7 @@
 #include "code_02067258.h"
 #include "code_01ffc968.h"
 #include "ov128/oam_source_entries.h"
+#include "timing.h"
 
 static inline BOOL IsConnectionStateNotEightOrStepZero() {
     return gConnectionState != CONNECTION_STATE_NOP_HANDLER || gConnectionStep == 0;
@@ -111,7 +112,7 @@ s32 JumpScene::TryInitOnCreate() {
 }
 
 void JumpScene::EnterStartTimer() {
-    mTimer = 120;
+    mTimer = 2 * FRAMES_PER_SECOND;
     mScrollY = 0;
     mScrollYPerCall = -2048;
     ShowIndicator();
@@ -133,7 +134,7 @@ void JumpScene::AdvanceStartTimerThenEnterScroll() {
 }
 
 void JumpScene::EnterScroll() {
-    mTimer = 240;
+    mTimer = 4 * FRAMES_PER_SECOND;
     mHandlerFunc = &JumpScene::AdvanceScrollAndLatestValue;
 }
 

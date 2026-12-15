@@ -28,6 +28,7 @@
 #include "ov127/matrix_entry.h"
 #include "fixed12.h"
 #include "angle.h"
+#include "timing.h"
 
 static inline s32 func_ov129_020f4128_inline1(s32 touchRecordIndex) {
     return gTouchRecords[touchRecordIndex].mX;
@@ -1500,7 +1501,7 @@ void MultiFlyerShotScene::AdvanceSecondsRemaining() {
         return;
     }
     mSecondFrames++;
-    if (mSecondFrames < 60) {
+    if (mSecondFrames < FRAMES_PER_SECOND) {
         return;
     }
     mSecondFrames = 0;

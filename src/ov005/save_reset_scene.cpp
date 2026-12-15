@@ -20,6 +20,7 @@
 #include "code_02061ac4.h"
 #include "main/input_repeat.h"
 #include "main/screen_transition_process.h"
+#include "timing.h"
 
 const s32 gEntryValues[4] = {1, 2, 3, 4};
 const u32 gEntryMaskBits[4] = {SAVE_RESET_SCENE_ENTRY_SLOT_SAVE_FIRST, 0x200, 0x400,
@@ -90,7 +91,7 @@ s32 SaveResetScene::TryInitOnCreate() {
             break;
         case 5:
             mState = SAVE_RESET_SCENE_STATE_TIMER_BEFORE_PRESS;
-            mTimer = 120;
+            mTimer = 2 * FRAMES_PER_SECOND;
             if (mEntryMask != SAVE_RESET_SCENE_ENTRY_SLOTS_AND_VALUE_TABLE) {
                 messageIndex = 0;
                 ReadArgumentTextsForCheckMask();
@@ -98,12 +99,12 @@ s32 SaveResetScene::TryInitOnCreate() {
             break;
         case 0:
             mState = SAVE_RESET_SCENE_STATE_TIMER_BEFORE_PRESS;
-            mTimer = 120;
+            mTimer = 2 * FRAMES_PER_SECOND;
             ReadArgumentTextsForCheckMask();
             break;
         case 7:
             mState = SAVE_RESET_SCENE_STATE_TIMER_BEFORE_PRESS;
-            mTimer = 120;
+            mTimer = 2 * FRAMES_PER_SECOND;
             mEntryMask = SAVE_RESET_SCENE_ENTRY_SLOT_INDEX;
             break;
         case 11:
@@ -206,7 +207,7 @@ void SaveResetScene::AdvanceUntilPressed() {
         case SAVE_RESET_SCENE_STATE_UNTIL_PRESSED:
             SetupMessage(9);
             mState = SAVE_RESET_SCENE_STATE_TIMER_BEFORE_RESET;
-            mTimer = 120;
+            mTimer = 2 * FRAMES_PER_SECOND;
             gSleepFlags = gSleepFlags | 0x10;
             break;
         case SAVE_RESET_SCENE_STATE_UNTIL_PRESSED_AFTER_RESET:
@@ -222,7 +223,7 @@ void SaveResetScene::AdvanceUntilPressed() {
                 RefreshLineOffsetForBitCount();
             }
             mState = SAVE_RESET_SCENE_STATE_TIMER_BEFORE_PRESS;
-            mTimer = 120;
+            mTimer = 2 * FRAMES_PER_SECOND;
             break;
         default:
             mState = mState + 1;
@@ -240,7 +241,7 @@ void SaveResetScene::AdvanceResetState() {
             mState = SAVE_RESET_SCENE_STATE_TIMER_AFTER_RESET;
         }
         SetupMessage(10);
-        mTimer = 120;
+        mTimer = 2 * FRAMES_PER_SECOND;
         gButtonLayouts[0] = gSaveCache.mSlotIndexBlock.mButtonLayout;
         SetCaptureOutputLevel(gSaveCache.mSlotIndexBlock.mCaptureOutputLevel);
     } else {
@@ -276,7 +277,7 @@ void SaveResetScene::AdvanceChoiceState() {
                 case SAVE_RESET_SCENE_STATE_CHOICE_SECOND:
                     SetupMessage(9);
                     mState = SAVE_RESET_SCENE_STATE_TIMER_BEFORE_RESET;
-                    mTimer = 120;
+                    mTimer = 2 * FRAMES_PER_SECOND;
                     gSleepFlags = gSleepFlags | 0x10;
                     break;
             }

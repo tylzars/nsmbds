@@ -20,6 +20,7 @@
 #include "code_02044cc8.h"
 #include "ov000/tile_map_view_ov000.h"
 #include "angle.h"
+#include "timing.h"
 
 static const s32 data_ov096_unused[2] = {0, 0};
 

@@ -9,6 +9,7 @@
 #include "ov009/code_020d48d8.h"
 #include "code_02044cc8.h"
 #include "angle.h"
+#include "timing.h"
 
 ProcessKindRecord gShellGreenBRecord = {{CreateShellGreenB, 0x133, 0x12a}, LoadShellGreenBNsbmd};
 

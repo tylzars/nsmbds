@@ -15,6 +15,7 @@
 #include "code_02044cc8.h"
 #include "code_01ffc968.h"
 #include "main/geometry_write.h"
+#include "timing.h"
 
 Process *CreatePuyoLift() {
     return new PuyoLift();
@@ -159,7 +160,7 @@ void PuyoLift::AdvanceLaunchPulseState() {
     if (mFacing != FACING_RIGHT) {
         mHoldTimer = 10;
     } else {
-        mHoldTimer = 30;
+        mHoldTimer = FRAMES_PER_SECOND / 2;
     }
     mFacing = mFacing ^ 1;
 }

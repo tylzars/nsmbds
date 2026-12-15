@@ -26,6 +26,7 @@
 #include "main/textured_strip.h"
 #include "ov127/code_0209c96c_ov127.h"
 #include "code_02066e64.h"
+#include "timing.h"
 
 enum {
     HANDLER_START_NEXT_PLAYER_AFTER_NEXT_PLAYER_BOX_PRESSED,
@@ -122,7 +123,7 @@ s32 MultiRingPieceScene::AdvanceOnExecute() {
                 }
             }
         } else {
-            mCenterImageTimer = 60;
+            mCenterImageTimer = FRAMES_PER_SECOND;
         }
     }
     if (mHandlerFunc != 0) {
@@ -535,7 +536,7 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
                     }
                 } else if (mPiecesTakenCount >= 3) {
                     mIsNextPlayerBoxOn = 0;
-                    mNextPlayerTimer = 30;
+                    mNextPlayerTimer = FRAMES_PER_SECOND / 2;
                 }
             } else {
                 SetLowMusicTargetBigStepFlagOn();
@@ -564,7 +565,7 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
                     mPieceSequenceIndex = 0;
                 }
             }
-            mCenterImageTimer = 60;
+            mCenterImageTimer = FRAMES_PER_SECOND;
         }
     }
     if (mPiecesRemaining <= 0 && mAreAllPiecesGone == 1) {
@@ -587,7 +588,7 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
                 StartSound2(NCS_SE_MGH_HANA_KIRAI2);
                 mUnk_2430 = 3;
             }
-            mResultTimer = 60;
+            mResultTimer = FRAMES_PER_SECOND;
         }
     }
     AdvanceFallingPieces();
@@ -597,7 +598,7 @@ KindTableRecord gMultiRingPieceSceneRecord = {
     {CreateMultiRingPieceScene, 0x16c, 0x16c}, 2, 0xf, gMultiRingPieceSceneArchiveSlots};
 
 void MultiRingPieceScene::StartResultTimerAndAdjustCounters() {
-    mResultTimer = 120;
+    mResultTimer = 2 * FRAMES_PER_SECOND;
     mIsCurrentPlayerStarted = 0;
     mIsResultShown = 1;
     mHandlerFunc = &MultiRingPieceScene::AdvanceTimerThenNextRoundOrEnd;

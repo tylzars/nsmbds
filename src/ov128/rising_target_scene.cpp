@@ -23,6 +23,7 @@
 #include "code_02067258.h"
 #include "ov128/oam_source_entries.h"
 #include "fixed12.h"
+#include "timing.h"
 
 static inline void func_ov128_020efb20_inline(void *dest, u16 value, u32 size) {
     MIi_CpuClear16(value, dest, size);
@@ -719,7 +720,7 @@ void RisingTargetScene::AdvanceRound() {
 void RisingTargetScene::StartEndTimer() {
     mIsEntryEnabled = 0;
     mHandlerFunc = &RisingTargetScene::AdvanceEndTimer;
-    mEndTimer = 60;
+    mEndTimer = FRAMES_PER_SECOND;
 }
 
 void RisingTargetScene::AdvanceEndTimer() {

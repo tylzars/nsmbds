@@ -20,6 +20,7 @@
 #include "code_02060d78.h"
 #include "code_02060f04.h"
 #include "main/screen_transition_process.h"
+#include "timing.h"
 
 BOOL gIsSubScreenUpdateEnabled = TRUE;
 ProcessKind gValueExchangeScreenRecord = {CreateValueExchangeScreen, 1, 8};
@@ -131,7 +132,7 @@ s32 ValueExchangeScreen::AdvanceOnExecute() {
                 mElapsedFrames = 0;
             } else {
                 mElapsedFrames = mElapsedFrames + 1;
-                if (mElapsedFrames >= 900) {
+                if (mElapsedFrames >= 15 * FRAMES_PER_SECOND) {
                     gStatusBits |= 0x8000;
                 }
             }

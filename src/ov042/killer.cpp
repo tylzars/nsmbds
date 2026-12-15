@@ -15,6 +15,7 @@
 #include "code_02044cc8.h"
 #include "ov042/killer.h"
 #include "angle.h"
+#include "timing.h"
 
 KillerFn gAdvanceFlyAndCreateEmitterFunc = &Killer::AdvanceFlyAndCreateEmitter;
 

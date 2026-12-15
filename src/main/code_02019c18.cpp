@@ -5,6 +5,7 @@
 #include "main/code_0201b518.h"
 #include "main/code_0200a6e4.h"
 #include "main/code_02006b64.h"
+#include "timing.h"
 
 u8 gParticipantCharacterIndices[2];
 BOOL gAreMainScreenOverlaysLoaded;
@@ -30,7 +31,7 @@ BOOL LineRider::TryAttachToListedLine() {
             if (mLastLine != line && TryAttachToLine((SegmentedLine *) line) != 0) {
                 mLastLine = line;
                 mLine = mLastLine;
-                mLastLineTimer = 30;
+                mLastLineTimer = FRAMES_PER_SECOND / 2;
                 line->mRiderMoveSpeed = mObject->mMoveSpeed;
                 return TRUE;
             }
@@ -245,7 +246,7 @@ u32 LineRider::AdvanceAlongLine(s32 distance) {
     }
     static LineRiderU32S32ArgFn advanceFuncs[2] = {&LineRider::AdvanceAlongStraightLine,
                                                    LineRider::AdvanceAlongSegmentedLineFunc()};
-    mLastLineTimer = 30;
+    mLastLineTimer = FRAMES_PER_SECOND / 2;
     return (this->*advanceFuncs[mLine->mIsSegmented])(distance);
 }
 

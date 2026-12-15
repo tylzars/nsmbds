@@ -197,11 +197,11 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                     mTimerEndCount = mTimerEndCount + 1;
                     if (mKind != TILE_CLEAR_SWITCH_KIND_CLEAR_ROW_RIGHTWARD_AT_PEACH_AND_SIGN) {
                         if (mTimerEndCount >= 14) {
-                            mTimer = 120;
+                            mTimer = 2 * FRAMES_PER_SECOND;
                             mStep = TILE_CLEAR_SWITCH_STEP_ZOOM_AT_DEFEAT_PROGRESS;
                         }
                     } else if (mTimerEndCount >= 20) {
-                        mTimer = 120;
+                        mTimer = 2 * FRAMES_PER_SECOND;
                         mStep = TILE_CLEAR_SWITCH_STEP_ZOOM_AT_DEFEAT_PROGRESS;
                     }
                 } else if (mTimerEndCount == 0 && mTimer == 9) {
@@ -237,7 +237,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                         Vector zeroPos(0, 0, 0);
                         mTilesCleared = zeroPos.x;
                         mStep = TILE_CLEAR_SWITCH_STEP_COUNT_DOWN_THEN_START_CLEARING;
-                        mStepTimer = 60;
+                        mStepTimer = FRAMES_PER_SECOND;
                     } else if (IsNodeKindWorldFlagSet() != 0) {
                         mStep = TILE_CLEAR_SWITCH_STEP_UNTIL_END_FLAG_CLEARED;
                     } else {
@@ -269,7 +269,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                         gViewScrollMode = 2;
                         StartZoomChange(0x1000, 40, 0, 0);
                         gCourseSceneFlags = gCourseSceneFlags | COURSE_SCENE_FLAG_COUNTER_OFFSET;
-                        mStepTimer = 60;
+                        mStepTimer = FRAMES_PER_SECOND;
                         mTilesCleared = 0;
                         mStep = TILE_CLEAR_SWITCH_STEP_COUNT_DOWN_THEN_CLEAR_ROW;
                     }
@@ -318,7 +318,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                     StartZoomChange(0x1000, 20, 0, 0);
                     gScrollTargetX = mCameraGoalX;
                     gHorizontalToTargetActive = 1;
-                    mStepTimer = 30;
+                    mStepTimer = FRAMES_PER_SECOND / 2;
                     mStep = TILE_CLEAR_SWITCH_STEP_COUNT_DOWN_THEN_SET_END_FLAG;
                 }
                 break;
@@ -348,7 +348,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                     gViewScrollMode = 1;
                     StartZoomChange(0xc00, 20, 0, 0);
                     mStep = TILE_CLEAR_SWITCH_STEP_UNTIL_END_FLAG_SET;
-                    mStepTimer = 300;
+                    mStepTimer = 5 * FRAMES_PER_SECOND;
                 }
                 break;
             case TILE_CLEAR_SWITCH_STEP_UNTIL_END_FLAG_SET: {

@@ -27,6 +27,7 @@
 #include "ov129/multi_character.h"
 #include "code_01ffc968.h"
 #include "fixed12.h"
+#include "timing.h"
 // Not read. The data order of this file needs this object here; what it held is not known.
 static const s16 sUnreadPair[2] = {1, 2};
 // gScore at which gFloaterCount becomes 4
@@ -175,7 +176,7 @@ s32 MultiJumpScene::TryInitOnCreate() {
 }
 
 void MultiJumpScene::StartCountdown() {
-    mTimer = 120;
+    mTimer = 2 * FRAMES_PER_SECOND;
     mSecondsRemaining = 60;
     mSecondFrames = 0;
     mScrollY = 0;
@@ -193,7 +194,7 @@ void MultiJumpScene::AdvanceCountdownThenStartRun() {
 }
 
 void MultiJumpScene::StartRun() {
-    mTimer = 240;
+    mTimer = 4 * FRAMES_PER_SECOND;
     mPenMarkers.ShowMarkers(-1);
     mHandlerFunc = &MultiJumpScene::AdvanceRun;
 }

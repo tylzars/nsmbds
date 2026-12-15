@@ -18,6 +18,7 @@
 #include "code_0205a050.h"
 #include "code_02044cc8.h"
 #include "ov000/tile_map_view_ov000.h"
+#include "timing.h"
 
 BigPukupukuFn gVelocityYFromTablesFuncEntry = &BigPukupuku::AdvanceVelocityYFromTablesAndMove;
 

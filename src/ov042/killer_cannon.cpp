@@ -20,6 +20,7 @@
 #include "ov042/killer_cannon.h"
 #include "ov000/world_object.h"
 #include "ov000/course_scene.h"
+#include "timing.h"
 
 const s32 gHeapSizeByKind[2] = {0x60, 0x40};
 const s32 gCreateVerticalOffsetByKind[2] = {0x30000, 0x18000};
@@ -312,7 +313,7 @@ BOOL KillerCannon::AdvanceDefeatedFlightState() {
         mVelocityXPerCall = gVelocityXPerCallBySide[mIsRightOfPlayer];
         StartSoundId(SE_OBJ_DOKAN_BREAK, &partPos);
         mIsBrokenApart = 1;
-        mEndTimer = 600;
+        mEndTimer = 10 * FRAMES_PER_SECOND;
         mBounds.RemoveFromList();
         mDefeated = 1;
     } else if (mCurrentFuncStep != -1) {

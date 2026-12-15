@@ -38,6 +38,7 @@
 #include "code_02060d78.h"
 #include "ov130/picked_entry_screen.h"
 #include "main/oam_source_entry_tables.h"
+#include "timing.h"
 
 static inline BOOL func_ov130_02133578_inline(s32 moveState) {
     return moveState != 0;
@@ -173,7 +174,7 @@ s32 PickedEntryScreen::TryInitOnCreate() {
         }
         mSelectedIndex = 1;
         if (GetMenuLevel() == 2) {
-            mTimer = 120;
+            mTimer = 2 * FRAMES_PER_SECOND;
         } else {
             mTimer = 1;
         }

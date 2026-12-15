@@ -9,6 +9,7 @@
 #include "main/code_0200a6e4.h"
 #include "ov000/sub_screen.h"
 #include "code_01ffc968.h"
+#include "timing.h"
 
 PathFollower::PathFollower() {}
 

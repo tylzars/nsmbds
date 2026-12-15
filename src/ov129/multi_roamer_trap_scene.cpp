@@ -20,6 +20,7 @@
 #include "ov129/live_scene.h"
 #include "registers.h"
 #include "fixed12.h"
+#include "timing.h"
 
 static inline const s16 *GetSineTableEntryPtr(s32 i) {
     return &data_02080304[i];
@@ -1332,7 +1333,7 @@ void MultiRoamerTrapScene::AdvanceCountdown() {
         return;
     }
     mSecondFrames++;
-    if (mSecondFrames < 60) {
+    if (mSecondFrames < FRAMES_PER_SECOND) {
         return;
     }
     mSecondFrames = 0;

@@ -31,6 +31,7 @@
 #include "code_01ffc968.h"
 #include "ov128/oam_source_entries.h"
 #include "fixed12.h"
+#include "timing.h"
 
 static inline s32 MultiplyFx32Rounded(s32 multiplicand, s32 multiplier) {
     return ((s64) multiplicand * multiplier + 0x800) >> 12;
@@ -184,7 +185,7 @@ void RibbonScene::AdvanceScriptedSwipe() {
 }
 
 void RibbonScene::EnterSlotsSideSwapAndEnd() {
-    mTimer = 30;
+    mTimer = FRAMES_PER_SECOND / 2;
     mTouchEnabled = 1;
     mSideBlink.StartBlink(mSide);
     mPlayingSoundId = 0;
@@ -246,7 +247,7 @@ void RibbonScene::AdvanceSlotsSideSwapAndEnd() {
                 }
             }
         }
-        mTimer = 360;
+        mTimer = 6 * FRAMES_PER_SECOND;
         s32 timerReduction = gOffscreenCount * 2;
         if (timerReduction > 180) {
             timerReduction = 180;
@@ -299,13 +300,13 @@ void RibbonScene::AdvanceEndTimerThenTimerOrTouch() {
     }
     StartStateAndClearRevealIfLive(18);
     mIsEntryEnabled = 0;
-    mTimer = 180;
+    mTimer = 3 * FRAMES_PER_SECOND;
     mHandlerFunc = &RibbonScene::AdvanceUntilTimerOrTouch;
 }
 
 void RibbonScene::AdvanceUntilTimerOrTouch() {
     ApproachTargetValue(&mTimer, 0, 1);
-    if (mTimer >= 120) {
+    if (mTimer >= 2 * FRAMES_PER_SECOND) {
         return;
     }
     if (mTimer != 0) {

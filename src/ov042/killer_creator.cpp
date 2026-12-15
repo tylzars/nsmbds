@@ -8,6 +8,7 @@
 #include "main/code_0201e64c.h"
 #include "main/code_0201ff20.h"
 #include "ov042/code_02147af0_ov042.h"
+#include "timing.h"
 
 struct KillerCreatorStartup {
     KillerCreatorStartup();
@@ -123,7 +124,7 @@ BOOL KillerCreator::AdvanceCreateWhilePlayerInRect() {
             if (mTimer != 0) {
                 mTimer = mTimer - 1;
             }
-            if (mTimer == 30) {
+            if (mTimer == FRAMES_PER_SECOND / 2) {
                 s8 slotIndex = player->mOwnerSlot;
                 Vector soundPos;
                 soundPos.x = gViewLeft[slotIndex] + gViewWidth[slotIndex] + 0x40000;

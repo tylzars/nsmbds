@@ -29,6 +29,7 @@
 #include "code_01ffc968.h"
 #include "ov128/oam_source_entries.h"
 #include "fixed12.h"
+#include "timing.h"
 
 static inline void func_ov128_020efb20_inline(void *dest, u16 value, u32 size) {
     MIi_CpuClear16(value, dest, size);
@@ -646,7 +647,7 @@ s32 BallScene::AdvanceOnExecute() {
         }
         case BALL_SCENE_STATE_GOAL_REACHED:
             mEndFrames++;
-            if (mEndFrames >= 60) {
+            if (mEndFrames >= FRAMES_PER_SECOND) {
                 SetOverrideKind(4);
                 StartStateAndClearRevealIfLive(19);
                 mResultRemaining = 180;
@@ -704,7 +705,7 @@ s32 BallScene::AdvanceOnExecute() {
             break;
         }
         case BALL_SCENE_STATE_FAIL_END_FRAMES:
-            if (mEndFrames < 60) {
+            if (mEndFrames < FRAMES_PER_SECOND) {
                 if (mVelocity.mX != 0 || mVelocity.mY != 0) {
                     s32 speed = mVelocity.ComputeLength() + 256;
                     if (speed >= 0x8000) {
@@ -715,7 +716,7 @@ s32 BallScene::AdvanceOnExecute() {
                     }
                 }
                 mEndFrames++;
-            } else if (mEndFrames == 60) {
+            } else if (mEndFrames == FRAMES_PER_SECOND) {
                 if (mRadius > 0) {
                     mRadius -= 0x1000;
                     if (mRadius <= 0) {
@@ -846,7 +847,7 @@ s32 BallScene::DrawObject() {
         s32 state = mState;
         if (state == 1 || state == BALL_SCENE_STATE_GOAL_REACHED ||
             (state == BALL_SCENE_STATE_RESULT_REMAINING && mResultRemaining > 0) ||
-            (state == BALL_SCENE_STATE_FAIL_END_FRAMES && mEndFrames <= 60)) {
+            (state == BALL_SCENE_STATE_FAIL_END_FRAMES && mEndFrames <= FRAMES_PER_SECOND)) {
             s32 framesRemaining = mFramesRemaining;
             s32 seconds = framesRemaining / 60;
             s32 remainderFrames = framesRemaining % 60;

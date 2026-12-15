@@ -5,6 +5,7 @@
 #include "fixed12.h"
 #include "ov127/unk_types.h"
 #include "main/code_020a0edc.h"
+#include "timing.h"
 
 s32 gFallOutCount;
 void **gFallMarkerImages;

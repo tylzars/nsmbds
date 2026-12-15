@@ -4,6 +4,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "types.h"
 #include "ov000/tile_contact_find.h"
+#include "timing.h"
 
 ProcessKindRecord gFlagRampRecord = {{CreateFlagRamp, 0xe5, 0xc0}, NopLoadFlagRampFiles};
 

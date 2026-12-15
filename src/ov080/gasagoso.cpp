@@ -21,6 +21,7 @@
 #include "main/code_02025a44.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "timing.h"
 
 struct GasagosoStartup {
     GasagosoStartup();
@@ -741,7 +742,7 @@ BOOL Gasagoso::AdvanceSquashThenEnd() {
         s32 scaleZ = mScale.z;
         mScale.y = 0xe66;
         mScale.z = scaleZ;
-        mSquashTimer = 30;
+        mSquashTimer = FRAMES_PER_SECOND / 2;
         TryStartCurveLengthDown();
     } else if (funcStep != -1) {
         if (mMainTileContact.RefreshTopContactWithLine() != 0) {

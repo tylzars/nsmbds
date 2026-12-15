@@ -16,6 +16,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "ov052/player_panel.h"
 #include "ov000/course_scene.h"
+#include "timing.h"
 
 enum {
     HANDLER_ADVANCE_BLINK_SHOWN,

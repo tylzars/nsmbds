@@ -13,6 +13,7 @@
 #include "ov008/line_glyphs.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "timing.h"
 
 enum {
     HANDLER_START_SECOND_ANIMATION,
@@ -525,17 +526,17 @@ void EndKp::AdvanceFollowPosAndTransition() {
     if (isBitClear == 0) {
         return;
     }
-    if (mTransitionFrames == 60) {
+    if (mTransitionFrames == FRAMES_PER_SECOND) {
         return;
     }
     if (mTransitionFrames == 0) {
         gTransitionFramesStarted = 1;
     }
-    if (mTransitionFrames >= 60) {
+    if (mTransitionFrames >= FRAMES_PER_SECOND) {
         return;
     }
     mTransitionFrames = mTransitionFrames + 1;
-    if (mTransitionFrames != 60) {
+    if (mTransitionFrames != FRAMES_PER_SECOND) {
         return;
     }
     StartChoicePanelAndSetProgressFlag();

@@ -22,6 +22,7 @@
 #include "main/code_02025a44.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "timing.h"
 
 const s32 gMorayOffsetXByFacing[2] = {0x40000, 0x40000};
 const s32 gMorayFarVelocitySpeedKindOther[2] = {0x1600, -0x1600};
@@ -121,11 +122,11 @@ void Moray::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiv
             return;
         }
         if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) != 0) {
-            mFirstTimer = 120;
+            mFirstTimer = 2 * FRAMES_PER_SECOND;
         }
     } else {
         if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) != 0) {
-            mFirstTimer = 120;
+            mFirstTimer = 2 * FRAMES_PER_SECOND;
         }
     }
 }
@@ -145,7 +146,7 @@ void Moray::ReactToPowerThreeContact() {
         AddGaugeValueClamped(mOwnerSlot, 10);
     } else if (mUnk_358 == 0) {
         KnockBackCurrentPlayer();
-        mFirstTimer = 120;
+        mFirstTimer = 2 * FRAMES_PER_SECOND;
     }
 }
 

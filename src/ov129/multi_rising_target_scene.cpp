@@ -19,6 +19,7 @@
 #include "code_02063894.h"
 #include "code_02067258.h"
 #include "fixed12.h"
+#include "timing.h"
 
 s32 gMultiRisingTargetSceneArchiveSlots[3] = {0x26, 0x2e, 0x2f};
 KindTableRecord gMultiRisingTargetSceneRecord = {
@@ -815,7 +816,7 @@ void MultiRisingTargetScene::AdvanceRound() {
 void MultiRisingTargetScene::StartEndTimer() {
     SetLowMusicTargetBigStepFlagOn();
     mHandlerFunc = &MultiRisingTargetScene::AdvanceEndTimer;
-    mEndTimer = 60;
+    mEndTimer = FRAMES_PER_SECOND;
 }
 
 void MultiRisingTargetScene::AdvanceEndTimer() {

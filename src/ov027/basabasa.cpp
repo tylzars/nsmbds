@@ -12,6 +12,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "angle.h"
+#include "timing.h"
 
 static inline BOOL func_ov027_0213bff8_inline(BasabasaFn *funcPtr, BasabasaFn otherFunc) {
     return *funcPtr == otherFunc;

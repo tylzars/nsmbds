@@ -16,6 +16,7 @@
 #include "code_02044cc8.h"
 #include "autoload_3/scratch_matrix.h"
 #include "angle.h"
+#include "timing.h"
 
 struct WCannonStartup {
     WCannonStartup();

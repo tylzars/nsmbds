@@ -22,6 +22,7 @@
 #include "main/code_0201e64c.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "timing.h"
 
 const s16 gRotationPerCallSlow[] = {0x100, -0x100};
 const s16 gRotationLimitSlow[] = {0x2000, -0x2000};

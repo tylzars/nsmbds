@@ -11,6 +11,7 @@
 #include "code_02044cc8.h"
 #include "code_01ffcedc.h"
 #include "autoload_3/scratch_matrix.h"
+#include "timing.h"
 
 inline const KeronpaFn &Keronpa::GetAdvanceShootSegmentFromDrawObject() {
     return &Keronpa::AdvanceShootSegment;

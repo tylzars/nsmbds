@@ -21,6 +21,7 @@
 #include "code_02066e64.h"
 #include "code_02067258.h"
 #include "ov127/data_ov127.h"
+#include "timing.h"
 
 s32 gRerollsRemaining = 1;
 s32 gDiceSceneArchiveSlots[3] = {13, 18, 47};
@@ -168,7 +169,7 @@ BOOL DiceScene::TryAllowSceneFinish(s32 callerState) {
                     mTimer = 0;
                 } else {
                     StartAddAllToAmount();
-                    mTimer = 30;
+                    mTimer = FRAMES_PER_SECOND / 2;
                 }
                 mState++;
             }
@@ -196,7 +197,7 @@ BOOL DiceScene::TryAllowSceneFinish(s32 callerState) {
                 mTouchDice[dieIndex].StartMoveOffLeft();
                 mNoTouchDice[dieIndex].StartMoveOffLeft();
             }
-            mTimer = 60;
+            mTimer = FRAMES_PER_SECOND;
             mState++;
             break;
         }
@@ -448,7 +449,7 @@ void DiceScene::AdvanceStateAndDice() {
                 mTouchDice->StartMoveAllToRowY();
                 mNoTouchDice->StartMoveAllToRowY();
                 StartSound2(NCS_SE_MGM_C_TURN_POKER);
-                mTimer = 60;
+                mTimer = FRAMES_PER_SECOND;
                 mState++;
             }
             break;
@@ -484,7 +485,7 @@ void DiceScene::AdvanceStateAndDice() {
                 s32 newTargetAmount =
                     gSlotCountMultiplierByRepeatKind[touchRepeatKind] * GetUsedSlotCount() + targetAmount;
                 SetTableFirstTwoIfLive(newTargetAmount, ((gLiveObject != NULL) ? (gLiveObject->mTallyCount) : (0)) + 1);
-                mTimer = 30;
+                mTimer = FRAMES_PER_SECOND / 2;
             } else {
                 s32 targetAmount = (gLiveObject != NULL) ? (gLiveObject->mTargetAmount) : (0);
                 s32 newTargetAmount = targetAmount + gUsedSlotCount;

@@ -9,6 +9,7 @@
 #include "code_0205a094.h"
 #include "code_01ffcedc.h"
 #include "angle.h"
+#include "timing.h"
 
 struct WakabaStartup {
     WakabaStartup();

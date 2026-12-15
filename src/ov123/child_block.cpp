@@ -19,6 +19,7 @@
 #include "main/code_02025a44.h"
 #include "main/code_02006b64.h"
 #include "main/code_0201ff20.h"
+#include "timing.h"
 
 struct ChildBlockStartup {
     ChildBlockStartup();
@@ -292,7 +293,7 @@ BOOL ChildBlock::AdvanceHopAndSignal() {
                 mParent = (ChildBlockParent *) parentProcess;
                 mStep = 4;
                 if (mKind == 1) {
-                    mWaitTimer = 60;
+                    mWaitTimer = FRAMES_PER_SECOND;
                 } else {
                     mWaitTimer = 10;
                 }

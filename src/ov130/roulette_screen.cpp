@@ -32,6 +32,7 @@
 #include "code_02061ac4.h"
 #include "ov130/roulette_screen.h"
 #include "main/oam_source_entry_tables.h"
+#include "timing.h"
 
 Process *CreateRouletteScreen(void) {
     return new RouletteScreen();
@@ -205,7 +206,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
                 RefreshSubScreenScroll();
                 StartSound(NCS_SE_VS_MENU_GAMEDECISION);
                 StartMusicOrStopIfNegative(32);
-                mTimer = 120;
+                mTimer = 2 * FRAMES_PER_SECOND;
                 mCycleFrames = 0;
                 mCycleIndex = 0;
                 NopOnCycleStep();
@@ -345,7 +346,7 @@ s32 RouletteScreen::AdvanceOnExecute() {
                 StartSound(NCS_SE_VS_MENU_STARDECISION);
                 RenderTextToScreenMap(130, 0, 0, 1, 0);
                 StartMusicOrStopIfNegative(20);
-                mTimer = 120;
+                mTimer = 2 * FRAMES_PER_SECOND;
                 mState = ROULETTE_SCREEN_STATE_TIMER_THEN_SET_ROUND_INDEX;
             }
             break;

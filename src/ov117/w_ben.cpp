@@ -16,6 +16,7 @@
 #include "main/code_0201ff20.h"
 #include "code_02044cc8.h"
 #include "angle.h"
+#include "timing.h"
 
 // Not read. The data order of this file needs this object here; what it held is not known.
 static const s32 sUnreadTriple[3] = {1, 2, 3};

@@ -18,6 +18,7 @@
 #include "code_02061d7c.h"
 #include "code_02063894.h"
 #include "code_02066e64.h"
+#include "timing.h"
 
 static inline void SetPlaneVector(PlaneVector *planeVector, s32 x, s32 y) {
     planeVector->mX = x;
@@ -168,7 +169,7 @@ s32 MultiTokenScene::AdvanceOnExecute() {
             RefreshSpeedUpFromTouch();
             AdvanceBridgeDrawing();
             if (mFailed == 1) {
-                mEndTimer = 60;
+                mEndTimer = FRAMES_PER_SECOND;
                 mState = TOKEN_SCENE_STATE_END_TIMER;
             }
             for (s32 i = 0; i < mTokenCount; i++) {
@@ -403,7 +404,7 @@ void MultiTokenScene::SetupLayout() {
     mUnk_2c4 = 1;
     reg_G2_BLDCNT = 0;
     reg_G2S_DB_BLDCNT = 0;
-    mStartTimer = 60;
+    mStartTimer = FRAMES_PER_SECOND;
     mState = TOKEN_SCENE_STATE_MOVE_TOKENS_AND_DRAW_BRIDGES;
     for (s32 i = 0; i < 2; i++) {
         for (s32 j = 0; j < 4; j++) {
@@ -550,7 +551,7 @@ void MultiTokenScene::AdvanceToken(s32 tokenIndex) {
         }
         SetLowMusicTargetBigStepFlagOn();
         StartSoundWithPanFromFixedX(NCS_SE_MGT_AMIDA_NG, mTokens[tokenIndex].mX << 12);
-        mEndTimer = 60;
+        mEndTimer = FRAMES_PER_SECOND;
         mState = TOKEN_SCENE_STATE_END_TIMER;
         mFailed = 1;
         if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {
@@ -584,7 +585,7 @@ void MultiTokenScene::AdvanceToken(s32 tokenIndex) {
         }
         SetLowMusicTargetBigStepFlagOn();
         StartSoundWithPanFromFixedX(NCS_SE_MGT_AMIDA_NG, mTokens[tokenIndex].mX << 12);
-        mEndTimer = 60;
+        mEndTimer = FRAMES_PER_SECOND;
         mState = TOKEN_SCENE_STATE_END_TIMER;
         mFailed = 1;
         if (mIsMirroredByPlayer[gOwnParticipantIndex] == 1) {

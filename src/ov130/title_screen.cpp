@@ -32,6 +32,7 @@
 #include "code_0206320c.h"
 #include "main/oam_source_entry_tables.h"
 #include "main/input_repeat.h"
+#include "timing.h"
 
 static inline BOOL func_ov130_02127794_inline(s32 moveState) {
     return moveState != 0;

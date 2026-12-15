@@ -34,6 +34,7 @@
 #include "code_02061ac4.h"
 #include "ov130/lobby_screen.h"
 #include "main/oam_source_entry_tables.h"
+#include "timing.h"
 
 static inline BOOL func_ov130_02128fb8_inline_a(void) {
     return gConnectionState == CONNECTION_STATE_FAKE_SCAN;
@@ -159,7 +160,7 @@ s32 LobbyScreen::TryInitOnCreate() {
     mTouchedSlotIndex = 0;
     mScrollFixedX = 0;
     mIsMessageTimerActive = 0;
-    mMessageTimer = 180;
+    mMessageTimer = 3 * FRAMES_PER_SECOND;
     mStartFrames = 0;
     mSlideInEntryCount = 0;
     mIsStartCounting = 0;
@@ -347,7 +348,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             break;
         case LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_START_FRAMES:
             RenewPlayingSound();
-            if (mStartFrames >= 300) {
+            if (mStartFrames >= 5 * FRAMES_PER_SECOND) {
                 if (func_ov130_02128fb8_inline_c() != 0) {
                     StopMusic(30);
                     gIsSoundGroupSetUp = 0;
@@ -435,7 +436,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                     ownParticipantInfo = NULL;
                 }
                 ownParticipantInfo->RenderTextToObjVram(1, gOwnParticipantIndex, 0, 0);
-            } else if (mStartFrames == 180) {
+            } else if (mStartFrames == 3 * FRAMES_PER_SECOND) {
                 mSlideInEntryCount = gPresentParticipantCount;
                 for (s32 entryIndex = 0; entryIndex < mSlideInEntryCount; entryIndex++) {
                     mEntries[entryIndex].StartSlideIn();

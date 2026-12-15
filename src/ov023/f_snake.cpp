@@ -12,6 +12,7 @@
 #include "code_02044cc8.h"
 #include "code_01ffcedc.h"
 #include "ov023/f_snake.h"
+#include "timing.h"
 
 Process *CreateSecondFSnake() {
     return new FSnake;

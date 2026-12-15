@@ -31,6 +31,7 @@
 #include "code_02060d78.h"
 #include "ov130/entry_screen.h"
 #include "main/oam_source_entry_tables.h"
+#include "timing.h"
 
 static inline BOOL IsWidgetMoveStateNonzero(MovingWidget *movingWidget) {
     return movingWidget->mMoveState != 0;
@@ -149,7 +150,7 @@ s32 EntryScreen::AdvanceOnExecute() {
     switch (mState) {
         case ENTRY_SCREEN_STATE_WAIT_FADE_CLEAR:
             if (gLastSetObjectFade->IsFadeClear() != 0) {
-                mTimer = 30;
+                mTimer = FRAMES_PER_SECOND / 2;
                 mState = ENTRY_SCREEN_STATE_SLIDE_IN_ENTRY_BUTTONS;
             }
             break;
@@ -183,7 +184,7 @@ s32 EntryScreen::AdvanceOnExecute() {
             SetSubBg2Scroll(gSubBg2ScrollX + 16, 0);
             if (gSubBg2ScrollX >= 256) {
                 SetSubBg2Scroll(256, 0);
-                mTimer = 30;
+                mTimer = FRAMES_PER_SECOND / 2;
                 mState = ENTRY_SCREEN_STATE_WAIT_BACK_BUTTON_MOVE_STATE_ZERO;
             }
             break;
@@ -214,7 +215,7 @@ s32 EntryScreen::AdvanceOnExecute() {
                     StartMessageCycle(118, 5);
                     if (IsMultiBootParentActive() != 0) {
                         RenderTextToScreenMap(123, 0, 0, 1, 0);
-                        mMessageTimer = 240;
+                        mMessageTimer = 4 * FRAMES_PER_SECOND;
                         StartSound(NCS_SE_SYS_BUZZER);
                     }
                 } else {

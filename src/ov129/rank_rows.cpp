@@ -18,6 +18,7 @@
 #include "code_02059220.h"
 #include "code_0205a70c.h"
 #include "code_01ffc968.h"
+#include "timing.h"
 
 void RankRows::ResetAll() {
     ClearRowsAndHandler();
