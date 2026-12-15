@@ -86,7 +86,7 @@ s32 WorldSelectCamera::DrawObject() {
     return CameraProcess::DrawObject();
 }
 
-static inline void func_ov008_020ccd7c_inline(Vector *vector, s32 xValue, s32 yValue, s32 zValue) {
+static inline void SetVectorXyz(Vector *vector, s32 xValue, s32 yValue, s32 zValue) {
     vector->x = xValue;
     vector->y = yValue;
     vector->z = zValue;
@@ -129,7 +129,7 @@ s32 WorldSelectCamera::AdvanceOnExecute() {
     WriteRotationsYXZ(&gScratchMatrix, mRotation.mAngleX, mRotation.mAngleY, mRotation.mAngleZ);
     MTX_MultVec43(&rotatedDistance, &gScratchMatrix, &rotatedDistance);
     rotatedDistance += zeroTarget;
-    func_ov008_020ccd7c_inline(&mCamPos, rotatedDistance.x, rotatedDistance.y, rotatedDistance.z);
+    SetVectorXyz(&mCamPos, rotatedDistance.x, rotatedDistance.y, rotatedDistance.z);
     LoadOrWriteMatrix44(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 1, NULL);
     LoadOrWriteMatrix44(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 0, &gProjectionMatrix);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;

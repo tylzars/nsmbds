@@ -70,7 +70,7 @@ u32 gMenuOptionGraphicsSize;
 u32 gMenuOptionPaletteSize;
 u32 gTenPaletteSize;
 
-static inline BOOL func_020bd6b4_inline1(void) {
+static inline BOOL IsLinkSessionActive(void) {
     return gLinkSessionKind ? 1 : 0;
 }
 
@@ -79,7 +79,7 @@ static inline BOOL IsCourseBannerFlagsClear(void) {
 }
 
 static inline s32 GetLoopSlotCount(void) {
-    return func_020bd6b4_inline1() ? 2 : 1;
+    return IsLinkSessionActive() ? 2 : 1;
 }
 
 UnkStruct_020bdcc8::UnkStruct_020bdcc8() {}

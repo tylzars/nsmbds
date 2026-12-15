@@ -129,13 +129,13 @@ void WaveQuadDrawer::DrawWaveQuads(s32 amplitude) {
     reg_G3_END_VTXS = 0;
 }
 
-static inline void func_ov059_021726c0_inline(s32 translationX, s32 translationY, s32 translationZ) {
+static inline void WriteTranslationXYZ(s32 translationX, s32 translationY, s32 translationZ) {
     reg_G3_MTX_TRANS = translationX;
     reg_G3_MTX_TRANS = translationY;
     reg_G3_MTX_TRANS = translationZ;
 }
 
-static inline void func_ov059_021726c0_inline_b(s32 scaleX, s32 scaleY, s32 scaleZ) {
+static inline void WriteScaleXYZ(s32 scaleX, s32 scaleY, s32 scaleZ) {
     reg_G3_MTX_SCALE = scaleX;
     reg_G3_MTX_SCALE = scaleY;
     reg_G3_MTX_SCALE = scaleZ;
@@ -149,8 +149,8 @@ s32 WaveQuadDrawer::SetHeightAndComputeScaledHeight(s32 height) {
 }
 
 void WaveQuadDrawer::DrawAtPosition(Vector *position) {
-    func_ov059_021726c0_inline(position->x, position->y, position->z);
-    func_ov059_021726c0_inline_b(0x10000, 0x10000, 0x10000);
+    WriteTranslationXYZ(position->x, position->y, position->z);
+    WriteScaleXYZ(0x10000, 0x10000, 0x10000);
     s32 height = mHeight;
     reg_G3_DIF_AMB = ComputeWhiteToRedColor(height) | 0x8000;
     reg_G3_SPE_EMI = 0;

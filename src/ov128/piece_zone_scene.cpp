@@ -41,7 +41,7 @@
 #define PIECE_ZONE_PIECE_LIFE_FRAMES 512
 #define PIECE_ZONE_SCENE_END_DELAY_FRAMES 96
 
-static inline s32 func_ov128_020ca088_inline(s32 multiplicand, s32 multiplier) {
+static inline s32 MultiplyFixed12Rounded(s32 multiplicand, s32 multiplier) {
     return ((s64) multiplicand * multiplier + 0x800) >> 12;
 }
 
@@ -647,10 +647,10 @@ void PieceZoneScene::AdvanceLifeTimerAndMove(s32 pieceIndex) {
     if (mIsPiecesFrozen != 0) {
         return;
     }
-    mPieces[pieceIndex].mPosX += func_ov128_020ca088_inline(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2 + 1],
+    mPieces[pieceIndex].mPosX += MultiplyFixed12Rounded(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2 + 1],
                                                             mPieces[pieceIndex].mSpeed);
     mPieces[pieceIndex].mPosY +=
-        func_ov128_020ca088_inline(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2], mPieces[pieceIndex].mSpeed);
+        MultiplyFixed12Rounded(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2], mPieces[pieceIndex].mSpeed);
     ReflectAtWalls(pieceIndex);
     PickPieceAtTouch(pieceIndex);
     mPieces[pieceIndex].mLastPosX = mPieces[pieceIndex].mPosX;
@@ -726,10 +726,10 @@ void PieceZoneScene::AdvanceHoldStateOnRemoval(s32 pieceIndex) {
 }
 
 void PieceZoneScene::AdvanceMoveInZone(s32 pieceIndex) {
-    mPieces[pieceIndex].mPosX += func_ov128_020ca088_inline(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2 + 1],
+    mPieces[pieceIndex].mPosX += MultiplyFixed12Rounded(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2 + 1],
                                                             mPieces[pieceIndex].mSpeed);
     mPieces[pieceIndex].mPosY +=
-        func_ov128_020ca088_inline(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2], mPieces[pieceIndex].mSpeed);
+        MultiplyFixed12Rounded(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2], mPieces[pieceIndex].mSpeed);
     s32 pixelX = mPieces[pieceIndex].mPosX >> 12;
     s32 pixelY = mPieces[pieceIndex].mPosY >> 12;
     if (mPieces[pieceIndex].mSide != 0) {
@@ -778,10 +778,10 @@ void PieceZoneScene::AdvanceMoveToSideEdge(s32 pieceIndex) {
     deltaX = targetX;
     deltaX -= mPieces[pieceIndex].mPosX >> 12;
     mPieces[pieceIndex].mAngle = ComputeAngleFromComponents(deltaY -= mPieces[pieceIndex].mPosY >> 12, deltaX);
-    mPieces[pieceIndex].mPosX += func_ov128_020ca088_inline(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2 + 1],
+    mPieces[pieceIndex].mPosX += MultiplyFixed12Rounded(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2 + 1],
                                                             mPieces[pieceIndex].mSpeed);
     mPieces[pieceIndex].mPosY +=
-        func_ov128_020ca088_inline(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2], mPieces[pieceIndex].mSpeed);
+        MultiplyFixed12Rounded(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2], mPieces[pieceIndex].mSpeed);
     s32 edgeX = 0;
     s32 pixelX = mPieces[pieceIndex].mPosX >> 12;
     s32 pixelY = mPieces[pieceIndex].mPosY >> 12;
@@ -800,10 +800,10 @@ void PieceZoneScene::AdvanceMoveToSideEdge(s32 pieceIndex) {
 }
 
 void PieceZoneScene::AdvanceMoveOffscreen(s32 pieceIndex) {
-    mPieces[pieceIndex].mPosX += func_ov128_020ca088_inline(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2 + 1],
+    mPieces[pieceIndex].mPosX += MultiplyFixed12Rounded(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2 + 1],
                                                             mPieces[pieceIndex].mSpeed);
     mPieces[pieceIndex].mPosY +=
-        func_ov128_020ca088_inline(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2], mPieces[pieceIndex].mSpeed);
+        MultiplyFixed12Rounded(data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2], mPieces[pieceIndex].mSpeed);
     s32 pixelX = mPieces[pieceIndex].mPosX >> 12;
     if (mPieces[pieceIndex].mSide != 0) {
         if (pixelX >= 272) {

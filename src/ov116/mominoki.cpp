@@ -79,7 +79,7 @@ BOOL LoadMominokiFiles(void) {
     return TRUE;
 }
 
-static inline BOOL func_ov116_0218ec28_inline(SlotPlayer *slotPlayer) {
+static inline BOOL IsInvincibleTimerRunning(SlotPlayer *slotPlayer) {
     return gInvincibleTimers[slotPlayer->mOwnerSlot] != 0;
 }
 
@@ -104,7 +104,7 @@ BOOL Mominoki::TryCreateModelsOrLocateTexture() {
 
 void Mominoki::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     mContactPlayer = (SlotPlayer *) reactiveObject;
-    if (!func_ov116_0218ec28_inline(mContactPlayer) && !IsPlayerGiant(mContactPlayer)) {
+    if (!IsInvincibleTimerRunning(mContactPlayer) && !IsPlayerGiant(mContactPlayer)) {
         mContactPlayer->TryEnterStruggleState();
         mCollider.RemoveFromColliderList();
         mYukiPos.z = 0x200000;

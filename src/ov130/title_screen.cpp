@@ -53,11 +53,11 @@
 #define TITLE_SCREEN_STATE_UNTIL_BUTTONS_ARRIVE 1
 #define TITLE_SCREEN_STATE_TAKE_PRESSES 2
 
-static inline BOOL func_ov130_02127794_inline(s32 moveState) {
+static inline BOOL IsMoveStateNonzero(s32 moveState) {
     return moveState != 0;
 }
 
-static inline BOOL func_ov130_02127794_inlineB(void) {
+static inline BOOL IsConnectionActive(void) {
     BOOL result = FALSE;
     if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
         result = TRUE;
@@ -175,8 +175,8 @@ s32 TitleScreen::AdvanceOnExecute() {
         }
         mState = TITLE_SCREEN_STATE_UNTIL_BUTTONS_ARRIVE;
     } else if (mState == TITLE_SCREEN_STATE_UNTIL_BUTTONS_ARRIVE) {
-        if (!func_ov130_02127794_inline(mFirstTitleButton.mMoveState)) {
-            if (!func_ov130_02127794_inline(mSecondTitleButton.mMoveState)) {
+        if (!IsMoveStateNonzero(mFirstTitleButton.mMoveState)) {
+            if (!IsMoveStateNonzero(mSecondTitleButton.mMoveState)) {
                 mBackButton.mIsShown = 1;
                 mState = TITLE_SCREEN_STATE_TAKE_PRESSES;
                 return 1;
@@ -184,14 +184,14 @@ s32 TitleScreen::AdvanceOnExecute() {
         }
     }
     if (mState == TITLE_SCREEN_STATE_TAKE_PRESSES) {
-        BOOL isMoveStateNegated = !func_ov130_02127794_inline(mBackButton.mMoveState);
+        BOOL isMoveStateNegated = !IsMoveStateNonzero(mBackButton.mMoveState);
         if (isMoveStateNegated != 0) {
             mBottomMarkers.mIsShown = 1;
             if (mFirstTitleButton.TryTakeTitlePress() != 0) {
                 RequestObjectIfChangedWithValue(0x14d, 0, 0x7fff);
                 SetMenuLevel(2);
                 SetMusicVolumeTargetAndIsReached(70, -0x3ccc);
-                if (func_ov130_02127794_inlineB() != 0) {
+                if (IsConnectionActive() != 0) {
                     ShutDownConnection();
                 }
             } else if (mSecondTitleButton.TryTakeTitlePress() != 0) {

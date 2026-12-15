@@ -215,7 +215,7 @@ static inline TileMapViewSlotView *GetSlotViewForWaves(TileMapView *tileMapView,
     return (TileMapViewSlotView *) ((u8 *) tileMapView + slot * 16 + 0x600);
 }
 
-static inline BOOL func_020b0c48_inline(void) {
+static inline BOOL IsLinkSessionActive(void) {
     return gLinkSessionKind != 0;
 }
 
@@ -5704,7 +5704,7 @@ u16 TileMapView::ReplaceTileValue(u16 pixelX, u16 pixelY, u16 tileValue, s32 slo
                  (u16) (-gSlotRectTopBottomNegatedFixed[slotIndex][0] >> 12);
     }
     tilePtr = gTilePages[GetTilePageIndex(pixelX, pixelY)] + ((pixelX & 0xf0) >> 4) + (pixelY & 0xf0);
-    if (!func_020b0c48_inline()) {
+    if (!IsLinkSessionActive()) {
         listIndex = 0;
         foundCount = 0;
         while (gFlaggedTileValues[listIndex] != 0xffff) {

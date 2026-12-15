@@ -8,10 +8,10 @@
 #include "main/course_entries.h"
 #include "main/smoothed_value.h"
 
-static inline BOOL func_ov054_02156274_inline1(SlotPlayer *slotPlayer, SlotPlayerFn expectedFunc) {
+static inline BOOL IsSlotPlayerCurrentFunc(SlotPlayer *slotPlayer, SlotPlayerFn expectedFunc) {
     return slotPlayer->mCurrentFunc == expectedFunc;
 }
 
 static inline BOOL IsShootFlightCurrent(SlotPlayer *slotPlayer) {
-    return func_ov054_02156274_inline1(slotPlayer, &SlotPlayer::AdvanceShootFlight);
+    return IsSlotPlayerCurrentFunc(slotPlayer, &SlotPlayer::AdvanceShootFlight);
 }

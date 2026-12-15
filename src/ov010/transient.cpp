@@ -119,7 +119,7 @@ static inline s32 GetViewLeftForSlot(s32 slot) {
     return gViewLeft[slot];
 }
 
-static inline Vec3 *func_ov010_020e5920_inline(Vector *vector) {
+static inline Vec3 *GetVectorAsVec3(Vector *vector) {
     return vector;
 }
 
@@ -413,11 +413,11 @@ void Transient::AdvanceCurrentFunc() {
 }
 
 void Transient::UpdatePos() {
-    VEC_Add(func_ov010_020e5920_inline(&mPos), &mVelocity, func_ov010_020e5920_inline(&mPos));
+    VEC_Add(GetVectorAsVec3(&mPos), &mVelocity, GetVectorAsVec3(&mPos));
 }
 
 void Transient::AddOffsetToPos(Vector *offset) {
-    VEC_Add(func_ov010_020e5920_inline(&mPos), (Vec3 *) &offset->x, func_ov010_020e5920_inline(&mPos));
+    VEC_Add(GetVectorAsVec3(&mPos), (Vec3 *) &offset->x, GetVectorAsVec3(&mPos));
 }
 
 void Transient::UpdateVelocityY() {

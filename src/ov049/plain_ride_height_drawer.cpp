@@ -11,16 +11,16 @@
 #include "autoload_2/process_create_delete.h"
 #include "registers.h"
 
-static inline void func_ov049_02146c60_inline1(s16 coordS, s16 coordT) {
+static inline void WriteTexCoordSignExtended(s16 coordS, s16 coordT) {
     reg_G3_TEXCOORD = coordS | (coordT << 16);
 }
 
-static inline void func_ov049_02146c60_inline2(s16 x, s16 y, s16 z) {
+static inline void WriteVertexXYZ(s16 x, s16 y, s16 z) {
     reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
     reg_G3_VTX_16 = z;
 }
 
-static inline void func_ov049_02146c60_inline3(s16 x, s16 y) {
+static inline void WriteVertexXY(s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
 
@@ -143,34 +143,34 @@ void PlainRideHeightDrawer::DrawCapAtPosition(Vector *drawPos) {
     s16 top = mTopVertexY;
     s16 bottom = mBottomVertexY;
     s16 columnX = leftEdge + 0x400;
-    func_ov049_02146c60_inline1(0, 0);
-    func_ov049_02146c60_inline2(leftEdge, top, 0);
-    func_ov049_02146c60_inline1(0, 0x180);
-    func_ov049_02146c60_inline3(leftEdge, bottom);
-    func_ov049_02146c60_inline1(0x100, 0x180);
-    func_ov049_02146c60_inline3(columnX, bottom);
-    func_ov049_02146c60_inline1(0x100, 0);
-    func_ov049_02146c60_inline3(columnX, top);
+    WriteTexCoordSignExtended(0, 0);
+    WriteVertexXYZ(leftEdge, top, 0);
+    WriteTexCoordSignExtended(0, 0x180);
+    WriteVertexXY(leftEdge, bottom);
+    WriteTexCoordSignExtended(0x100, 0x180);
+    WriteVertexXY(columnX, bottom);
+    WriteTexCoordSignExtended(0x100, 0);
+    WriteVertexXY(columnX, top);
     s16 middleEndX = mMiddleEndVertexX;
     while (columnX < middleEndX) {
-        func_ov049_02146c60_inline1(0x100, 0);
-        func_ov049_02146c60_inline3(columnX, top);
-        func_ov049_02146c60_inline1(0x100, 0x180);
-        func_ov049_02146c60_inline3(columnX, bottom);
+        WriteTexCoordSignExtended(0x100, 0);
+        WriteVertexXY(columnX, top);
+        WriteTexCoordSignExtended(0x100, 0x180);
+        WriteVertexXY(columnX, bottom);
         columnX += 0x400;
-        func_ov049_02146c60_inline1(0x200, 0x180);
-        func_ov049_02146c60_inline3(columnX, bottom);
-        func_ov049_02146c60_inline1(0x200, 0);
-        func_ov049_02146c60_inline3(columnX, top);
+        WriteTexCoordSignExtended(0x200, 0x180);
+        WriteVertexXY(columnX, bottom);
+        WriteTexCoordSignExtended(0x200, 0);
+        WriteVertexXY(columnX, top);
     }
-    func_ov049_02146c60_inline1(0x700, 0);
-    func_ov049_02146c60_inline3(columnX, top);
-    func_ov049_02146c60_inline1(0x700, 0x180);
-    func_ov049_02146c60_inline3(columnX, bottom);
+    WriteTexCoordSignExtended(0x700, 0);
+    WriteVertexXY(columnX, top);
+    WriteTexCoordSignExtended(0x700, 0x180);
+    WriteVertexXY(columnX, bottom);
     columnX += 0x400;
-    func_ov049_02146c60_inline1(0x800, 0x180);
-    func_ov049_02146c60_inline3(columnX, bottom);
-    func_ov049_02146c60_inline1(0x800, 0);
-    func_ov049_02146c60_inline3(columnX, top);
+    WriteTexCoordSignExtended(0x800, 0x180);
+    WriteVertexXY(columnX, bottom);
+    WriteTexCoordSignExtended(0x800, 0);
+    WriteVertexXY(columnX, top);
     reg_G3_END_VTXS = 0;
 }

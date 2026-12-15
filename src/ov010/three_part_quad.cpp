@@ -55,16 +55,16 @@ static inline BOOL IsGroupValueEqual(s32 value, s32 expected) {
     return value == expected;
 }
 
-static inline void func_ov010_020daf10_inline1(s16 horizontalTextureCoord, s16 verticalTextureCoord) {
+static inline void WriteTexCoord(s16 horizontalTextureCoord, s16 verticalTextureCoord) {
     reg_G3_TEXCOORD = (u16) horizontalTextureCoord | (verticalTextureCoord << 16);
 }
 
-static inline void func_ov010_020daf10_inline2(s16 horizontal, s16 vertical, s16 depth) {
+static inline void WriteVertexXYZ(s16 horizontal, s16 vertical, s16 depth) {
     reg_G3_VTX_16 = (u16) horizontal | ((u16) vertical << 16);
     reg_G3_VTX_16 = depth;
 }
 
-static inline void func_ov010_020daf10_inline3(s16 horizontal, s16 vertical) {
+static inline void WriteVertexXY(s16 horizontal, s16 vertical) {
     reg_G3_VTX_XY = (u16) horizontal | ((u16) vertical << 16);
 }
 
@@ -99,16 +99,16 @@ void ThreePartQuad::DrawQuadsOfLength(Vector *drawPos, Vector *origin, s32 lengt
     SetTexImageParamAndPlttBase(&mFirstTextureParams);
     s16 leftVertexX = currentX >> 6;
     reg_G3_BEGIN_VTXS = 1;
-    func_ov010_020daf10_inline1(0, 0);
-    func_ov010_020daf10_inline2(leftVertexX, topVertexY, 0);
-    func_ov010_020daf10_inline1(0, 0x100);
-    func_ov010_020daf10_inline3(leftVertexX, bottomVertexY);
+    WriteTexCoord(0, 0);
+    WriteVertexXYZ(leftVertexX, topVertexY, 0);
+    WriteTexCoord(0, 0x100);
+    WriteVertexXY(leftVertexX, bottomVertexY);
     currentX += 0x10000;
     s16 edgeVertexX = currentX >> 6;
-    func_ov010_020daf10_inline1(0x100, 0x100);
-    func_ov010_020daf10_inline3(edgeVertexX, bottomVertexY);
-    func_ov010_020daf10_inline1(0x100, 0);
-    func_ov010_020daf10_inline3(edgeVertexX, topVertexY);
+    WriteTexCoord(0x100, 0x100);
+    WriteVertexXY(edgeVertexX, bottomVertexY);
+    WriteTexCoord(0x100, 0);
+    WriteVertexXY(edgeVertexX, topVertexY);
     reg_G3_END_VTXS = 0;
     if (length - 0x20000 > 0) {
         SetTexImageParamAndPlttBase(&mMiddleTextureParams);
@@ -117,28 +117,28 @@ void ThreePartQuad::DrawQuadsOfLength(Vector *drawPos, Vector *origin, s32 lengt
         currentX += middleLength;
         s16 middleEndVertexX = currentX >> 6;
         reg_G3_BEGIN_VTXS = 1;
-        func_ov010_020daf10_inline1(0, 0);
-        func_ov010_020daf10_inline3(edgeVertexX, topVertexY);
-        func_ov010_020daf10_inline1(0, 0x100);
-        func_ov010_020daf10_inline3(edgeVertexX, bottomVertexY);
-        func_ov010_020daf10_inline1(middleTextureCoordEnd, 0x100);
-        func_ov010_020daf10_inline3(middleEndVertexX, bottomVertexY);
-        func_ov010_020daf10_inline1(middleTextureCoordEnd, 0);
-        func_ov010_020daf10_inline3(middleEndVertexX, topVertexY);
+        WriteTexCoord(0, 0);
+        WriteVertexXY(edgeVertexX, topVertexY);
+        WriteTexCoord(0, 0x100);
+        WriteVertexXY(edgeVertexX, bottomVertexY);
+        WriteTexCoord(middleTextureCoordEnd, 0x100);
+        WriteVertexXY(middleEndVertexX, bottomVertexY);
+        WriteTexCoord(middleTextureCoordEnd, 0);
+        WriteVertexXY(middleEndVertexX, topVertexY);
         reg_G3_END_VTXS = 0;
         edgeVertexX = middleEndVertexX;
     }
     SetTexImageParamAndPlttBase(&mLastTextureParams);
     s16 rightEndVertexX = (currentX + 0x10000) >> 6;
     reg_G3_BEGIN_VTXS = 1;
-    func_ov010_020daf10_inline1(0, 0);
-    func_ov010_020daf10_inline3(edgeVertexX, topVertexY);
-    func_ov010_020daf10_inline1(0, 0x100);
-    func_ov010_020daf10_inline3(edgeVertexX, bottomVertexY);
-    func_ov010_020daf10_inline1(0x100, 0x100);
-    func_ov010_020daf10_inline3(rightEndVertexX, bottomVertexY);
-    func_ov010_020daf10_inline1(0x100, 0);
-    func_ov010_020daf10_inline3(rightEndVertexX, topVertexY);
+    WriteTexCoord(0, 0);
+    WriteVertexXY(edgeVertexX, topVertexY);
+    WriteTexCoord(0, 0x100);
+    WriteVertexXY(edgeVertexX, bottomVertexY);
+    WriteTexCoord(0x100, 0x100);
+    WriteVertexXY(rightEndVertexX, bottomVertexY);
+    WriteTexCoord(0x100, 0);
+    WriteVertexXY(rightEndVertexX, topVertexY);
     reg_G3_END_VTXS = 0;
 }
 

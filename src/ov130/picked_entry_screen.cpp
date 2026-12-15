@@ -53,7 +53,7 @@
 #include "main/oam_source_entry_tables.h"
 #include "timing.h"
 
-static inline BOOL func_ov130_02133578_inline(s32 moveState) {
+static inline BOOL IsMoveStateNonzero(s32 moveState) {
     return moveState != 0;
 }
 
@@ -347,11 +347,11 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
                 StartSound(NCS_SE_SYS_CURSOR);
             }
         }
-        if (!(func_ov130_02133578_inline(mIncreaseLevelButton.mMoveState) ||
-              func_ov130_02133578_inline(mDecreaseLevelButton.mMoveState) ||
-              func_ov130_02133578_inline(mCycleLevelButton.mMoveState) ||
-              func_ov130_02133578_inline(mProceedButton.mMoveState) ||
-              func_ov130_02133578_inline(mBackButton.mMoveState))) {
+        if (!(IsMoveStateNonzero(mIncreaseLevelButton.mMoveState) ||
+              IsMoveStateNonzero(mDecreaseLevelButton.mMoveState) ||
+              IsMoveStateNonzero(mCycleLevelButton.mMoveState) ||
+              IsMoveStateNonzero(mProceedButton.mMoveState) ||
+              IsMoveStateNonzero(mBackButton.mMoveState))) {
             if (mProceedButton.TryTakeProceedPress(slotIndex) != 0) {
                 if (GetPressedEntry() == 2) {
                     gRouletteNumberIndex = mNumber;
@@ -377,7 +377,7 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
             mBackButtonLatch = 1;
             return 1;
         }
-        BOOL isBackButtonNotMoving = !func_ov130_02133578_inline(mBackButton.mMoveState);
+        BOOL isBackButtonNotMoving = !IsMoveStateNonzero(mBackButton.mMoveState);
         if (isBackButtonNotMoving != 0) {
             mIsControlsShown = 1;
             mCycle++;

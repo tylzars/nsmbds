@@ -17295,7 +17295,7 @@ void SlotPlayer::UpdateAimAngle() {
     }
 }
 
-static inline BOOL func_ov010_020fc2b4_inline(void) {
+static inline BOOL IsLinkSessionActive(void) {
     return gLinkSessionKind != 0;
 }
 
@@ -17406,7 +17406,7 @@ BOOL SlotPlayer::AdvanceOnExecute() {
             }
         }
     }
-    if (!func_ov010_020fc2b4_inline()) {
+    if (!IsLinkSessionActive()) {
         UpdateAimAngle();
     }
     RefreshCarryAnimationBlend();

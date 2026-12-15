@@ -206,11 +206,11 @@ static inline BOOL HasSlotPlayerGroupForOwnerPlayer(SlotPlayer *slotPlayer) {
     return slotPlayer->mGroup == 1;
 }
 
-static inline BOOL func_ov000_020ac288_inline2(SlotPlayer *slotPlayer, SlotPlayerFn compareFunc) {
+static inline BOOL IsSlotPlayerCurrentFunc(SlotPlayer *slotPlayer, SlotPlayerFn compareFunc) {
     return slotPlayer->mCurrentFunc == compareFunc;
 }
 
-static inline BOOL func_ov000_020ac288_inline3(SlotPlayer *slotPlayer);
+static inline BOOL IsCurrentFuncAdvanceShootFlight(SlotPlayer *slotPlayer);
 
 static inline BOOL HasSlotPlayerGroup(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
@@ -250,7 +250,7 @@ u32 TileContact::FindUndersideContacts(u32 requestFlags, s32 wrapOffset) {
     }
     SlotPlayer *ownerPlayer = (SlotPlayer *) mOwner;
     if (ownerPlayer != NULL && HasSlotPlayerGroupForOwnerPlayer(ownerPlayer)) {
-        if (func_ov000_020ac288_inline3(ownerPlayer)) {
+        if (IsCurrentFuncAdvanceShootFlight(ownerPlayer)) {
             Vector sideOffset;
             if (TryGetSideBounds(&sideOffset, 0)) {
                 j = sideOffset.x - 0x1000;
@@ -926,8 +926,8 @@ void Bounds::OffsetMembersByOwnerDelta() {
 }
 
 Bounds *gBoundsListTail;
-static inline BOOL func_ov000_020ac288_inline3(SlotPlayer *slotPlayer) {
-    return func_ov000_020ac288_inline2(slotPlayer, &SlotPlayer::AdvanceShootFlight);
+static inline BOOL IsCurrentFuncAdvanceShootFlight(SlotPlayer *slotPlayer) {
+    return IsSlotPlayerCurrentFunc(slotPlayer, &SlotPlayer::AdvanceShootFlight);
 }
 Bounds *gBoundsListHead;
 TileContactFindContactsFn gFindTopContactsFunc;

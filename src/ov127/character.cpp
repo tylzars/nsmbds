@@ -50,7 +50,7 @@ static inline s32 GetAbsoluteValue(s32 value) {
     return value;
 }
 
-static inline s32 func_ov127_020a3f0c_inline(s32 value) {
+static inline s32 ComputeAbsoluteInt(s32 value) {
     return value < 0 ? -value : value;
 }
 
@@ -325,7 +325,7 @@ void Character::AdvanceFallingMove() {
         horizontalOffset -= b;
         c = touchRow;
         adjustedRow = screenRow - 32;
-        if (func_ov127_020a3f0c_inline(horizontalOffset) < 24 && GetAbsoluteValue(adjustedRow - c) < 38 &&
+        if (ComputeAbsoluteInt(horizontalOffset) < 24 && GetAbsoluteValue(adjustedRow - c) < 38 &&
             screenRow < 188) {
             HideIndicator();
             Vector penPos(b - 128 << 12, -c << 12, 0);

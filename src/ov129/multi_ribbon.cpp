@@ -47,11 +47,11 @@ static inline s32 AbsoluteValue(s32 value) {
     return value < 0 ? -value : value;
 }
 
-static inline s32 func_ov129_020c4ea8_inline3(s32 firstFactor, s32 secondFactor) {
+static inline s32 MultiplyFixed12Rounded(s32 firstFactor, s32 secondFactor) {
     return ((s64) firstFactor * secondFactor + 0x800) >> 12;
 }
 
-static inline void func_ov129_020c3d84_inline(s16 x, s16 y, s16 z) {
+static inline void WriteVertexXYZUnsigned(s16 x, s16 y, s16 z) {
     reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
     reg_G3_VTX_16 = (u16) z;
 }
@@ -379,7 +379,7 @@ void MultiRibbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoin
         mCrossedVelocity.y = bestTargetVelocity.y;
         mCrossedVelocity.z = bestTargetVelocity.z;
         s32 lengthRatio = FX_Div(AbsoluteValue(bestAlongOffset), mHalfLength);
-        if (func_ov129_020c4ea8_inline3(AbsoluteValue(bestAlongOffset), mHalfLength) < 0x400000) {
+        if (MultiplyFixed12Rounded(AbsoluteValue(bestAlongOffset), mHalfLength) < 0x400000) {
             crossedTarget->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_SMALL_OFFSET;
             StartSoundWithPitchAndPanFromX(NCS_SE_MGS_TRP_SUPER, mCenter.x,
                                            (gMultiRibbonSetupSmallPitchEnd * lengthRatio +
@@ -473,7 +473,7 @@ BOOL MultiRibbon::ApplyCrossedTargets() {
                 mCrossedVelocity.y = movement.y;
                 mCrossedVelocity.z = movement.z;
                 s32 lengthRatio = FX_Div(AbsoluteValue(alongOffset), mHalfLength);
-                if (func_ov129_020c4ea8_inline3(AbsoluteValue(alongOffset), mHalfLength) < 0x400000) {
+                if (MultiplyFixed12Rounded(AbsoluteValue(alongOffset), mHalfLength) < 0x400000) {
                     gMultiRibbonTargets[i]->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_SMALL_OFFSET;
                     StartSoundWithPitchAndPanFromX(NCS_SE_MGS_TRP_SUPER, mCenter.x,
                                                    (gMultiRibbonApplySmallPitchEnd * lengthRatio +
@@ -673,12 +673,12 @@ void MultiRibbon::DrawVertexGrid() {
             reg_G3_TEXCOORD = gMultiRibbonTextureCoords[i * 4 + j];
             reg_G3_NORMAL = -*nCur & 0x3fffffff;
             nCur++;
-            func_ov129_020c3d84_inline(vCur->x >> 8, vCur->y >> 8, vCur->z >> 8);
+            WriteVertexXYZUnsigned(vCur->x >> 8, vCur->y >> 8, vCur->z >> 8);
             vCur++;
             reg_G3_TEXCOORD = gMultiRibbonTextureCoords[(i + 1) * 4 + j];
             reg_G3_NORMAL = -*nNext & 0x3fffffff;
             nNext++;
-            func_ov129_020c3d84_inline(vNext->x >> 8, vNext->y >> 8, vNext->z >> 8);
+            WriteVertexXYZUnsigned(vNext->x >> 8, vNext->y >> 8, vNext->z >> 8);
             vNext++;
         }
         reg_G3_END_VTXS = 0;
@@ -693,12 +693,12 @@ void MultiRibbon::DrawVertexGrid() {
             reg_G3_TEXCOORD = gMultiRibbonTextureCoords[(i + 1) * 4 + j];
             reg_G3_NORMAL = *nNext;
             nNext++;
-            func_ov129_020c3d84_inline(vNext->x >> 8, vNext->y >> 8, vNext->z >> 8);
+            WriteVertexXYZUnsigned(vNext->x >> 8, vNext->y >> 8, vNext->z >> 8);
             vNext++;
             reg_G3_TEXCOORD = gMultiRibbonTextureCoords[i * 4 + j];
             reg_G3_NORMAL = *nCur;
             nCur++;
-            func_ov129_020c3d84_inline(vCur->x >> 8, vCur->y >> 8, vCur->z >> 8);
+            WriteVertexXYZUnsigned(vCur->x >> 8, vCur->y >> 8, vCur->z >> 8);
             vCur++;
         }
         reg_G3_END_VTXS = 0;

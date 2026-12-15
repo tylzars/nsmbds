@@ -64,7 +64,7 @@ static inline BOOL IsTimerSet(s16 invincibleTimer) {
     return invincibleTimer != 0;
 }
 
-static inline BOOL func_ov013_02139c88_inline_s8(s8 power) {
+static inline BOOL IsPowerGiant(s8 power) {
     return power == 3;
 }
 
@@ -146,7 +146,7 @@ s32 Koopafire::ResolvePlayerContact() {
                 StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                 return 1;
             }
-            if (func_ov013_02139c88_inline_s8(touchedObject->mPower) != 0) {
+            if (IsPowerGiant(touchedObject->mPower) != 0) {
                 StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                 return 1;
             }

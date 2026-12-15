@@ -33,7 +33,7 @@
 #include "code_02080050.h"
 #include "ov000/course_scene.h"
 
-static inline BOOL func_ov054_0215f7e4_inline(SlotPlayer *slotPlayer) {
+static inline BOOL IsSlotPlayerKindDeath(SlotPlayer *slotPlayer) {
     return slotPlayer->mKind == SLOT_PLAYER_KIND_DEATH;
 }
 
@@ -194,7 +194,7 @@ void ValueGauge::AdvanceSlideInOnColorTimer() {
     if (GetColorTimer(gCurrentSlot) <= 0) {
         return;
     }
-    if (func_ov054_0215f7e4_inline(GetCurrentSlotObject())) {
+    if (IsSlotPlayerKindDeath(GetCurrentSlotObject())) {
         return;
     }
     if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
@@ -219,7 +219,7 @@ void ValueGauge::AdvanceSlideIn() {
 }
 
 void ValueGauge::AdvanceRiseToSlotValue() {
-    if (!func_ov054_0215f7e4_inline(GetCurrentSlotObject())) {
+    if (!IsSlotPlayerKindDeath(GetCurrentSlotObject())) {
         s32 slotValue = GetGaugeValue((s8) gCurrentSlot);
         s32 fastRise = 0;
         if (!((gCourseEndFlags & COURSE_END_SLOT_BITS) == 0 ||

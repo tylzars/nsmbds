@@ -55,7 +55,7 @@ BakubakuFn gBakubakuTowardOffsetFuncEntry = &Bakubaku::AdvanceTowardOffsetUntilT
 
 const s16 gBakubakuRotateYawPerCallByFacing[2] = {0x200, -0x200};
 
-static inline BOOL func_ov046_02147278_inline(s32 a) {
+static inline BOOL IsInvincibleTimerSet(s32 a) {
     return a != 0;
 }
 
@@ -460,7 +460,7 @@ BOOL Bakubaku::AdvanceSuckThenBite() {
         if (mHasSecondColliderContact != 0) {
             if ((u16) (mCollider.mContactCategoryBits & 1) != 0 && mHasCaughtPlayer == 0) {
                 contactPlayer = GetObjectBySlot(mContactSlot);
-                if (!func_ov046_02147278_inline(gInvincibleTimers[contactPlayer->mOwnerSlot]) &&
+                if (!IsInvincibleTimerSet(gInvincibleTimers[contactPlayer->mOwnerSlot]) &&
                     contactPlayer->TryEnterInertAction(1)) {
                     mHasCaughtPlayer = 1;
                 }

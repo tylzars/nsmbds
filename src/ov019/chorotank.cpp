@@ -101,7 +101,7 @@ enum {
     HANDLER_ADVANCE_BODY_REQUEST_NEXT,
 };
 
-static inline BOOL func_ov019_0212f99c_inline(s32 firstValue, s32 secondValue) {
+static inline BOOL IsValueEqual(s32 firstValue, s32 secondValue) {
     if (firstValue == secondValue) {
         return TRUE;
     }
@@ -128,7 +128,7 @@ static inline BOOL func_ov019_02135ff4_inline(s32 firstValue, s32 secondValue) {
     return FALSE;
 }
 
-static inline s32 func_ov019_02135bf4_inline(s32 value) {
+static inline s32 ComputeAbsoluteInt(s32 value) {
     if (value < 0) {
         value = -value;
     }
@@ -433,7 +433,7 @@ void Chorotank::AdvanceAttack() {
         if (mLastBodyIndex != 0) {
             if (mReadyBodyBits == gChorotankAllReadyBits[mLastBodyIndex]) {
                 FindNearestSlotObject(&mPlayerOffsetX, NULL);
-                if (mSecondTimer != 0 || func_ov019_02135bf4_inline(mPlayerOffsetX) < 0x48) {
+                if (mSecondTimer != 0 || ComputeAbsoluteInt(mPlayerOffsetX) < 0x48) {
                     mPlayerFar = 0;
                 } else {
                     mPlayerFar = 1;
@@ -466,7 +466,7 @@ void Chorotank::AdvanceAttack() {
             }
             if (mReadyBodyBits == gChorotankAllReadyBits[mLastBodyIndex]) {
                 FindNearestSlotObject(&mPlayerOffsetX, NULL);
-                if (mSecondTimer != 0 || func_ov019_02135bf4_inline(mPlayerOffsetX) < 0x48) {
+                if (mSecondTimer != 0 || ComputeAbsoluteInt(mPlayerOffsetX) < 0x48) {
                     mPlayerFar = 0;
                 } else {
                     mPlayerFar = 1;
@@ -481,7 +481,7 @@ void Chorotank::AdvanceAttack() {
                 }
             }
         }
-        if (func_ov019_02135bf4_inline(mPlayerOffsetX) > 0x30) {
+        if (ComputeAbsoluteInt(mPlayerOffsetX) > 0x30) {
             mSecondTimer = 0;
         }
         if (mPendingActivations != 0 || mPlayerOnTopTooLong != 0) {
@@ -2148,7 +2148,7 @@ void Chorotank::ReactToGroundPoundDive() {
                                        mOwnerSlot);
     }
     s8 power = slotPlayer->mPower;
-    if (func_ov019_0212f99c_inline(power, 4) || func_ov019_0212f99c_inline(power, 0)) {
+    if (IsValueEqual(power, 4) || IsValueEqual(power, 0)) {
         CreateEmitterAt(0xe2, &mPos);
     } else {
         CreateEmitterAt(0xe1, &mPos);
@@ -2237,10 +2237,10 @@ void ResolveBodyTopContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (!func_ov019_0212f99c_inline(slotPlayer->mGroup, 1)) {
+    if (!IsValueEqual(slotPlayer->mGroup, 1)) {
         return;
     }
-    if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+    if (IsValueEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         if (slotPlayer->mVelocity.y >= 0) {
             return;
         }
@@ -2272,7 +2272,7 @@ void ExplodeBombheiOnContact(Chorotank *chorotank, ReactiveObject *other) {
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (!func_ov019_0212f99c_inline(other->mGroup, 2)) {
+    if (!IsValueEqual(other->mGroup, 2)) {
         return;
     }
     if (other->mKindNumber != PROCESS_KIND_BOMBHEI) {
@@ -2291,10 +2291,10 @@ void ResolveTireContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (func_ov019_0212f99c_inline(slotPlayer->mGroup, 1)) {
+    if (IsValueEqual(slotPlayer->mGroup, 1)) {
         PlaneVector speedVector;
         u8 deltaXSignBit = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
-        if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
+        if (IsValueEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
             GetBlueShellSlideKind(slotPlayer) == 1) {
             speedVector.mX = gChorotankMoveSpeedBySide[deltaXSignBit];
             if (deltaXSignBit != slotPlayer->mFacing) {
@@ -2308,7 +2308,7 @@ void ResolveTireContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
                 slotPlayer->mMoveSpeed = speedVector.mX;
             }
         }
-    } else if (func_ov019_0212f99c_inline(slotPlayer->mGroup, 2)) {
+    } else if (IsValueEqual(slotPlayer->mGroup, 2)) {
         if (slotPlayer->mKindNumber != PROCESS_KIND_BOMBHEI) {
             return;
         }
@@ -2329,12 +2329,12 @@ void ResolveFirstBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (!func_ov019_0212f99c_inline(slotPlayer->mGroup, 1)) {
+    if (!IsValueEqual(slotPlayer->mGroup, 1)) {
         return;
     }
     PlaneVector speedVector;
     u8 deltaXSignBit = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
-    if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
+    if (IsValueEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
         GetBlueShellSlideKind(slotPlayer) == 1) {
         Vector effectPosition;
         speedVector.mX = gChorotankMoveSpeedBySide[deltaXSignBit];
@@ -2350,7 +2350,7 @@ void ResolveFirstBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
         }
         effectPosition.y = chorotank->mPos.y + chorotank->mBodyPos[0].y;
         effectPosition.z = 0x200000;
-        if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        if (IsValueEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             CreateSecondEmitterAt(0x13, effectPosition);
         }
         CreateSecondEmitterAt(0x14, effectPosition);
@@ -2371,12 +2371,12 @@ void ResolveSecondBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (!func_ov019_0212f99c_inline(slotPlayer->mGroup, 1)) {
+    if (!IsValueEqual(slotPlayer->mGroup, 1)) {
         return;
     }
     PlaneVector speedVector;
     u8 deltaXSignBit = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
-    if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
+    if (IsValueEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
         GetBlueShellSlideKind(slotPlayer) == 1) {
         Vector effectPosition;
         speedVector.mX = gChorotankMoveSpeedBySide[deltaXSignBit];
@@ -2392,7 +2392,7 @@ void ResolveSecondBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
         }
         effectPosition.y = chorotank->mPos.y + chorotank->mBodyPos[1].y;
         effectPosition.z = 0x200000;
-        if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        if (IsValueEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             CreateSecondEmitterAt(0x13, effectPosition);
         }
         CreateSecondEmitterAt(0x14, effectPosition);
@@ -2413,12 +2413,12 @@ void ResolveThirdBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (!func_ov019_0212f99c_inline(slotPlayer->mGroup, 1)) {
+    if (!IsValueEqual(slotPlayer->mGroup, 1)) {
         return;
     }
     PlaneVector speedVector;
     u8 deltaXSignBit = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
-    if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
+    if (IsValueEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
         GetBlueShellSlideKind(slotPlayer) == 1) {
         Vector effectPosition;
         speedVector.mX = gChorotankMoveSpeedBySide[deltaXSignBit];
@@ -2434,7 +2434,7 @@ void ResolveThirdBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
         }
         effectPosition.y = chorotank->mPos.y + chorotank->mBodyPos[2].y;
         effectPosition.z = 0x200000;
-        if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        if (IsValueEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             CreateSecondEmitterAt(0x13, effectPosition);
         }
         CreateSecondEmitterAt(0x14, effectPosition);
@@ -2455,10 +2455,10 @@ void ResolveFirstShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlaye
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (func_ov019_0212f99c_inline(slotPlayer->mGroup, 1)) {
+    if (IsValueEqual(slotPlayer->mGroup, 1)) {
         PlaneVector speedVector;
         u8 deltaXSignBit = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
-        if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
+        if (IsValueEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
             GetBlueShellSlideKind(slotPlayer) == 1) {
             Vector effectPosition;
             speedVector.mX = gChorotankMoveSpeedBySide[deltaXSignBit];
@@ -2476,7 +2476,7 @@ void ResolveFirstShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlaye
             }
             effectPosition.y = chorotank->mPos.y + chorotank->mShotNodeOffsets[0].y;
             effectPosition.z = 0x200000;
-            if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+            if (IsValueEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                 CreateSecondEmitterAt(0x13, effectPosition);
             }
             CreateSecondEmitterAt(0x14, effectPosition);
@@ -2488,7 +2488,7 @@ void ResolveFirstShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlaye
                 slotPlayer->mMoveSpeed = speedVector.mX;
             }
         }
-    } else if (func_ov019_0212f99c_inline(slotPlayer->mGroup, 2)) {
+    } else if (IsValueEqual(slotPlayer->mGroup, 2)) {
         if (slotPlayer->mKindNumber != PROCESS_KIND_BOMBHEI) {
             return;
         }
@@ -2509,12 +2509,12 @@ void ResolveSecondShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlay
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (!func_ov019_0212f99c_inline(slotPlayer->mGroup, 1)) {
+    if (!IsValueEqual(slotPlayer->mGroup, 1)) {
         return;
     }
     PlaneVector speedVector;
     u8 deltaXSignBit = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
-    if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
+    if (IsValueEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
         GetBlueShellSlideKind(slotPlayer) == 1) {
         Vector effectPosition;
         speedVector.mX = gChorotankMoveSpeedBySide[deltaXSignBit];
@@ -2532,7 +2532,7 @@ void ResolveSecondShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlay
         }
         effectPosition.y = chorotank->mPos.y + chorotank->mShotNodeOffsets[1].y;
         effectPosition.z = 0x200000;
-        if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        if (IsValueEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             CreateSecondEmitterAt(0x13, effectPosition);
         }
         CreateSecondEmitterAt(0x14, effectPosition);
@@ -2553,12 +2553,12 @@ void ResolveThirdShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlaye
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (!func_ov019_0212f99c_inline(slotPlayer->mGroup, 1)) {
+    if (!IsValueEqual(slotPlayer->mGroup, 1)) {
         return;
     }
     PlaneVector speedVector;
     u8 deltaXSignBit = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
-    if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
+    if (IsValueEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
         GetBlueShellSlideKind(slotPlayer) == 1) {
         Vector effectPosition;
         speedVector.mX = gChorotankMoveSpeedBySide[deltaXSignBit];
@@ -2576,7 +2576,7 @@ void ResolveThirdShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlaye
         }
         effectPosition.y = chorotank->mPos.y + chorotank->mShotNodeOffsets[2].y;
         effectPosition.z = 0x200000;
-        if (func_ov019_0212f99c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        if (IsValueEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             CreateSecondEmitterAt(0x13, effectPosition);
         }
         CreateSecondEmitterAt(0x14, effectPosition);

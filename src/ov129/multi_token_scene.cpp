@@ -42,7 +42,7 @@ static inline s32 AbsoluteValue(s32 value) {
     return value < 0 ? -value : value;
 }
 
-static inline s32 func_ov129_020c6b74_inline2(MultiTokenScene *multiTokenScene, PlaneVector *firstPoint,
+static inline s32 IsLineNotTouchingInk(MultiTokenScene *multiTokenScene, PlaneVector *firstPoint,
                                               PlaneVector *secondPoint) {
     PlaneVector firstCopy;
     firstCopy.mX = firstPoint->mX;
@@ -1011,7 +1011,7 @@ void MultiTokenScene::AdvanceBridgeDrawing() {
                             }
                         }
                         if (mBridgeFirstPoints[i].mX >= 0 && mBridgeSecondPoints[i].mX >= 0) {
-                            if (func_ov129_020c6b74_inline2(this, &mBridgeFirstPoints[i], &mBridgeSecondPoints[i]) !=
+                            if (IsLineNotTouchingInk(this, &mBridgeFirstPoints[i], &mBridgeSecondPoints[i]) !=
                                 0) {
                                 mHasBridgeFirstByPlayer[i] = 1;
                                 mHasBridgeSecondByPlayer[i] = 1;
@@ -1043,7 +1043,7 @@ void MultiTokenScene::AdvanceBridgeDrawing() {
                         }
                     }
                     if (mBridgeFirstPoints[i].mX >= 0 && mBridgeSecondPoints[i].mX >= 0) {
-                        if (func_ov129_020c6b74_inline2(this, &mBridgeFirstPoints[i], &mBridgeSecondPoints[i]) != 0) {
+                        if (IsLineNotTouchingInk(this, &mBridgeFirstPoints[i], &mBridgeSecondPoints[i]) != 0) {
                             mHasBridgeSecondByPlayer[i] = 1;
                         }
                     }

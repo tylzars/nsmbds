@@ -33,11 +33,11 @@ static inline void SubtractVec3FromVector(Vector *firstVec, const Vec3 &secondVe
     VEC_Subtract(firstVec, &secondVec, firstVec);
 }
 
-static inline s32 func_ov128_020c39d8_inlineB(Vector *firstVec, const Vec3 &secondVec) {
+static inline s32 ComputeVectorDotProduct(Vector *firstVec, const Vec3 &secondVec) {
     return VEC_DotProduct(firstVec, &secondVec);
 }
 
-static inline s32 func_ov128_020c39d8_inline3(s32 firstFactor, s32 secondFactor) {
+static inline s32 MultiplyFixed12Rounded(s32 firstFactor, s32 secondFactor) {
     return ((s64) firstFactor * secondFactor + 0x800) >> 12;
 }
 
@@ -93,7 +93,7 @@ void Ribbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
             s32 complement = 4096 - secondWeight;
             s32 columnFactor = 4096 - (384 - (columnOffset < 0 ? -columnOffset : columnOffset));
             s32 rowFactor = 4096 - (384 - (rowOffset < 0 ? -rowOffset : rowOffset));
-            s32 combinedFactor = func_ov128_020c39d8_inline3(columnFactor, rowFactor);
+            s32 combinedFactor = MultiplyFixed12Rounded(columnFactor, rowFactor);
             s32 x = (((s64) secondWeight * combinedFactor + 0x800) >> 12);
             gridPoint->x = (((s64) secondVec.x * x + 0x800) >> 12);
             gridPoint->x +=
@@ -129,10 +129,10 @@ void Ribbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
         Vector targetOffsetFromCenter(*gRibbonTargets[targetIndex]->GetPosition());
         Vector targetVelocity(*gRibbonTargets[targetIndex]->GetVelocity());
         SubtractVec3FromVector(&targetOffsetFromCenter, mCenter);
-        s32 alongPosition = func_ov128_020c39d8_inlineB(&mDirection, targetOffsetFromCenter);
-        s32 crossPosition = func_ov128_020c39d8_inlineB(&mCrossDirection, targetOffsetFromCenter);
-        s32 crossSpeed = func_ov128_020c39d8_inlineB(&mCrossDirection, targetVelocity);
-        func_ov128_020c39d8_inlineB(&mDirection, targetVelocity);
+        s32 alongPosition = ComputeVectorDotProduct(&mDirection, targetOffsetFromCenter);
+        s32 crossPosition = ComputeVectorDotProduct(&mCrossDirection, targetOffsetFromCenter);
+        s32 crossSpeed = ComputeVectorDotProduct(&mCrossDirection, targetVelocity);
+        ComputeVectorDotProduct(&mDirection, targetVelocity);
         if (crossSpeed < 256 && crossPosition <= bestCrossPosition && crossPosition > -147456 &&
             alongPosition > -mHalfLength && alongPosition < mHalfLength) {
             bestTargetOffset.x = targetOffsetFromCenter.x;
@@ -154,7 +154,7 @@ void Ribbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
         mCrossedVelocity.y = bestTargetVelocity.y;
         mCrossedVelocity.z = bestTargetVelocity.z;
         s32 alongRatio = FX_Div((z < 0 ? -z : z), mHalfLength);
-        if (func_ov128_020c39d8_inline3((z < 0 ? -z : z), mHalfLength) < 0x400000) {
+        if (MultiplyFixed12Rounded((z < 0 ? -z : z), mHalfLength) < 0x400000) {
             s32 soundPitch =
                 (gSetupSmallOffsetPitchEnd * alongRatio + gSetupSmallOffsetPitchCenter * (4096 - alongRatio)) >> 12;
             crossedTarget->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_SMALL_OFFSET;
@@ -400,7 +400,7 @@ void Ribbon::AdvanceHandlerFunc() {
     (this->*mHandlerFunc)();
 }
 
-static inline void func_ov128_020c2a14_inline(s16 x, s16 y, s16 z) {
+static inline void WriteVertexXYZUnsigned(s16 x, s16 y, s16 z) {
     reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
     reg_G3_VTX_16 = (u16) z;
 }
@@ -436,12 +436,12 @@ void Ribbon::DrawVertexGrid() {
             reg_G3_TEXCOORD = gRibbonTextureCoords[rowIndex * 4 + column];
             reg_G3_NORMAL = -*currentRowNormal & 0x3fffffff;
             currentRowNormal++;
-            func_ov128_020c2a14_inline(currentRowPoint->x >> 8, currentRowPoint->y >> 8, currentRowPoint->z >> 8);
+            WriteVertexXYZUnsigned(currentRowPoint->x >> 8, currentRowPoint->y >> 8, currentRowPoint->z >> 8);
             currentRowPoint++;
             reg_G3_TEXCOORD = gRibbonTextureCoords[(rowIndex + 1) * 4 + column];
             reg_G3_NORMAL = -*nextRowNormal & 0x3fffffff;
             nextRowNormal++;
-            func_ov128_020c2a14_inline(nextRowPoint->x >> 8, nextRowPoint->y >> 8, nextRowPoint->z >> 8);
+            WriteVertexXYZUnsigned(nextRowPoint->x >> 8, nextRowPoint->y >> 8, nextRowPoint->z >> 8);
             nextRowPoint++;
         }
         reg_G3_END_VTXS = 0;
@@ -456,12 +456,12 @@ void Ribbon::DrawVertexGrid() {
             reg_G3_TEXCOORD = gRibbonTextureCoords[(rowIndex + 1) * 4 + column];
             reg_G3_NORMAL = *nextRowNormal;
             nextRowNormal++;
-            func_ov128_020c2a14_inline(nextRowPoint->x >> 8, nextRowPoint->y >> 8, nextRowPoint->z >> 8);
+            WriteVertexXYZUnsigned(nextRowPoint->x >> 8, nextRowPoint->y >> 8, nextRowPoint->z >> 8);
             nextRowPoint++;
             reg_G3_TEXCOORD = gRibbonTextureCoords[rowIndex * 4 + column];
             reg_G3_NORMAL = *currentRowNormal;
             currentRowNormal++;
-            func_ov128_020c2a14_inline(currentRowPoint->x >> 8, currentRowPoint->y >> 8, currentRowPoint->z >> 8);
+            WriteVertexXYZUnsigned(currentRowPoint->x >> 8, currentRowPoint->y >> 8, currentRowPoint->z >> 8);
             currentRowPoint++;
         }
         reg_G3_END_VTXS = 0;

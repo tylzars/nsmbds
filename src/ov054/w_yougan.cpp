@@ -65,7 +65,7 @@ static inline BOOL IsPlayerGiant(SlotPlayer *slotPlayer) {
     return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
-static inline BOOL func_ov054_021634f4_inline2(SlotPlayer *slotPlayer) {
+static inline BOOL IsInvincibleTimerRunning(SlotPlayer *slotPlayer) {
     return gInvincibleTimers[slotPlayer->mOwnerSlot] != 0;
 }
 
@@ -373,7 +373,7 @@ BOOL ResolveWYouganContact(Collider *slotCollider, Collider *otherCollider) {
         if (IsColliderOffViewTop(wYougan->mPos.y, slotCollider, otherObject->mOwnerSlot) != 0) {
             return TRUE;
         }
-        if (IsPlayerGiant(otherObject) || func_ov054_021634f4_inline2(otherObject)) {
+        if (IsPlayerGiant(otherObject) || IsInvincibleTimerRunning(otherObject)) {
             s32 contactSlot = wYougan->GetColliderSlotIndex(slotCollider);
             if (contactSlot != -1) {
                 PlaneVector *slotPositionPtr = &wYougan->mSlotPositions[contactSlot];

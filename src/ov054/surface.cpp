@@ -35,11 +35,11 @@ ProcessKindRecord gLavaSurfaceRecord = {{CreateLavaSurface, 0x117, 0x136}, LoadL
 SurfaceWaves gSurfaceWaves;
 ProcessKindRecord gQuadSurfaceRecord = {{CreateQuadSurface, 0x118, 0x134}, LoadQuadSurfaceFiles};
 
-static inline void func_ov054_02165cb8_inline2(s16 lowHalf, s16 highHalf) {
+static inline void WriteTexCoord(s16 lowHalf, s16 highHalf) {
     reg_G3_TEXCOORD = (u16) lowHalf | highHalf << 16;
 }
 
-static inline void func_ov054_02165cb8_inline(s32 x, s32 y, s32 z) {
+static inline void WriteTranslationXYZ(s32 x, s32 y, s32 z) {
     reg_G3_MTX_TRANS = x;
     reg_G3_MTX_TRANS = y;
     reg_G3_MTX_TRANS = z;
@@ -97,7 +97,7 @@ void Surface::DrawQuadIfInRange() {
     leftEdge = mViewLeft - 0x1000;
     scrolledPosition = (leftEdge + mTextureScroll) & 0x1ff000;
     G3_LoadMtx43(viewMatrix);
-    func_ov054_02165cb8_inline(leftEdge, mOffsetPosition.y, mOffsetPosition.z);
+    WriteTranslationXYZ(leftEdge, mOffsetPosition.y, mOffsetPosition.z);
     reg_G3_MTX_SCALE = 0x80000;
     reg_G3_MTX_SCALE = 0x80000;
     reg_G3_MTX_SCALE = 0x1000;
@@ -109,13 +109,13 @@ void Surface::DrawQuadIfInRange() {
     texCoordFirst = scrolledPosition >> 8;
     texCoordSecond = (scrolledPosition + 0x181000) >> 8;
     reg_G3_BEGIN_VTXS = 1;
-    func_ov054_02165cb8_inline2(texCoordFirst, 0);
+    WriteTexCoord(texCoordFirst, 0);
     reg_G3_VTX_10 = 0;
-    func_ov054_02165cb8_inline2(texCoordFirst, 0x400);
+    WriteTexCoord(texCoordFirst, 0x400);
     reg_G3_VTX_XY = 0xf8000000;
-    func_ov054_02165cb8_inline2(texCoordSecond, 0x400);
+    WriteTexCoord(texCoordSecond, 0x400);
     reg_G3_VTX_XY = 0xf8003020;
-    func_ov054_02165cb8_inline2(texCoordSecond, 0);
+    WriteTexCoord(texCoordSecond, 0);
     reg_G3_VTX_XY = 0x3020;
     reg_G3_END_VTXS = 0;
 }

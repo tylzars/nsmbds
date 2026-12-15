@@ -243,7 +243,7 @@ static inline s32 ComputeDotProduct(Vector *firstVec, const Vec3 &secondVec) {
     return VEC_DotProduct(firstVec, &secondVec);
 }
 
-static inline u32 func_ov129_020c1ed0_inline1(u32 handle, s32 x, s32 y, s32 z) {
+static inline u32 KeepOrAddEmitterAtPosition(u32 handle, s32 x, s32 y, s32 z) {
     Vector v(x, y, z);
     return KeepOrAddEmitterEntry(handle, 8, v, NULL, NULL, NULL, NULL);
 }
@@ -615,7 +615,7 @@ void MultiRibbonCharacter::StartImpulseMoveWithEmitters() {
             Vector emitterPos(mPos.x, mPos.y, mPos.z);
             KeepOrAddEmitterEntry(0, 7, emitterPos, contactVectorShorts, NULL, NULL, NULL);
         }
-        mObjectId = func_ov129_020c1ed0_inline1(mObjectId, mPos.x, mPos.y, mPos.z);
+        mObjectId = KeepOrAddEmitterAtPosition(mObjectId, mPos.x, mPos.y, mPos.z);
     }
     ClearRibbonContactKind();
     mEdgeContactCount = 0;

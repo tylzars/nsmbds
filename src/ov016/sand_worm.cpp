@@ -91,7 +91,7 @@ const s32 gSandWormScoreByDamageLevel[3] = {4, 5, 6};
 const Vec3 gSandWormThirdPartNodeOffset = {0xa000, 0x2000, 0};
 const ColliderParams gSandWormColliderParams = {0, 0, 0, 0, 4, 0, 0x93, 0xfffe, 0, ResolveEnemyOrPlayerContact};
 
-static inline BOOL func_ov016_02132960_inline(s32 firstValue, s32 secondValue) {
+static inline BOOL IsValueEqual(s32 firstValue, s32 secondValue) {
     return firstValue == secondValue;
 }
 
@@ -210,7 +210,7 @@ void SandWorm::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
             mStompSoundId = -1;
         }
         s8 playerPower = ((SlotPlayer *) reactiveObject)->mPower;
-        if (func_ov016_02132960_inline(playerPower, 3)) {
+        if (IsValueEqual(playerPower, 3)) {
             mOwnerSlot = reactiveObject->mOwnerSlot;
             RequestStomp(reactiveObject);
             if (ResolveStompContact(collider, 0x480, 1, 1) != 0) {
@@ -221,7 +221,7 @@ void SandWorm::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
             return;
         }
         u32 isPowerFourGroundPoundDive = 0;
-        if (func_ov016_02132960_inline(playerPower, 4)) {
+        if (IsValueEqual(playerPower, 4)) {
             if ((((SlotPlayer *) reactiveObject)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                 isPowerFourGroundPoundDive = 1;
             }
@@ -254,7 +254,7 @@ void SandWorm::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
             DamageOrKnockBackPlayer((SlotPlayer *) reactiveObject);
         }
     } else {
-        if (func_ov016_02132960_inline(((SlotPlayer *) reactiveObject)->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        if (IsValueEqual(((SlotPlayer *) reactiveObject)->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             RequestStomp(reactiveObject);
             mGiantContactResult = 2;
         } else {
@@ -304,7 +304,7 @@ void SandWorm::ReactToStomp() {
         Vector *pos = &slotPlayer->mPos;
         Vector playerPosition((const Vec3 *) &pos->x);
         playerPosition = playerPosition;
-        if (func_ov016_02132960_inline((s32) mCurrentFuncEntry, (s32) &gSandWormRisePartialFuncEntry) &&
+        if (IsValueEqual((s32) mCurrentFuncEntry, (s32) &gSandWormRisePartialFuncEntry) &&
             mRiseTimer != 0) {
             slotPlayer->EnterDefaultAction();
             slotPlayer->TryJumpWithSpeed(slotPlayer->mPowerRecord->mJumpSpeed + 0x580, 0, 1, 1, 0);
@@ -351,7 +351,7 @@ void SandWorm::ReactToPowerThreeContact() {}
 
 void SandWorm::ReactToGroundPoundDive() {
     u32 emitterY;
-    if (func_ov016_02132960_inline((s32) mCurrentFuncEntry, (s32) (&gSandWormCarryPlayerDownFuncEntry))) {
+    if (IsValueEqual((s32) mCurrentFuncEntry, (s32) (&gSandWormCarryPlayerDownFuncEntry))) {
         return;
     }
     SlotPlayer *slotPlayer = GetObjectBySlot(gCurrentSlot);
@@ -361,7 +361,7 @@ void SandWorm::ReactToGroundPoundDive() {
     playerPosition.y = pos->y;
     playerPosition.z = pos->z;
     s8 power = slotPlayer->mPower;
-    if (func_ov016_02132960_inline(power, 3)) {
+    if (IsValueEqual(power, 3)) {
         StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
         StartSoundId(SE_PLY_HIP_ATTACK, &playerPosition);
         Vector emitterPosition(mPos);
@@ -387,7 +387,7 @@ void SandWorm::ReactToGroundPoundDive() {
         SetCurrentFunc(&gSandWormSquashFuncEntry);
         return;
     }
-    if (func_ov016_02132960_inline(power, 4) || func_ov016_02132960_inline(power, 0)) {
+    if (IsValueEqual(power, 4) || IsValueEqual(power, 0)) {
         {
             Vector emitterPosition;
             emitterPosition.x = playerPosition.x;

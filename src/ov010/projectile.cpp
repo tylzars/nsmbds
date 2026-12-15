@@ -65,7 +65,7 @@ static inline BOOL IsPlayerTiny(SlotPlayer *slotPlayer) {
     return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_TINY;
 }
 
-static inline BOOL func_ov010_020e3198_inline2(SlotPlayer *slotPlayer) {
+static inline BOOL IsInvincibleTimerRunning(SlotPlayer *slotPlayer) {
     return gInvincibleTimers[slotPlayer->mOwnerSlot] != 0;
 }
 
@@ -456,7 +456,7 @@ void SlotColliderCallback(Collider *self, Collider *other) {
         if (IsPlayerGiant(slotObject)) {
             return;
         }
-        if (func_ov010_020e3198_inline2(slotObject)) {
+        if (IsInvincibleTimerRunning(slotObject)) {
             return;
         }
         if ((slotObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {

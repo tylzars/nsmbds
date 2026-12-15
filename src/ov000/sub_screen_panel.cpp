@@ -128,7 +128,7 @@ enum {
     HANDLER_ENTER_NEXT_BOX_STATE2,
 };
 
-static inline BOOL func_020bd6b4_inline1(void) {
+static inline BOOL IsLinkSessionActive(void) {
     return gLinkSessionKind ? TRUE : FALSE;
 }
 
@@ -137,7 +137,7 @@ static inline BOOL IsCourseBannerFlagsClear(void) {
 }
 
 static inline s32 GetLoopSlotCount(void) {
-    return func_020bd6b4_inline1() ? 2 : 1;
+    return IsLinkSessionActive() ? 2 : 1;
 }
 
 static inline BOOL IsLinkSessionForPanelDraw(void) {
@@ -1090,7 +1090,7 @@ void SubScreenPanel::DrawBoxAndContent(s32 slot) {
     if (IsBoxActive(slot) == 1) {
         if (mHintTimer[slot] != 0) {
             if ((s32) gBoxStates[slot] <= 3) {
-                if (!func_020bd6b4_inline1()) {
+                if (!IsLinkSessionActive()) {
                     AddSubOamEntriesAtEntryPos(16, gBoxHintEntries, 0, 0, 0, 0, 0, NULL, 0, screenX, screenY);
                 } else {
                     AddSubOamEntriesAtEntryPos(10, gBoxHintAlternateEntries, 0, 0, 0, 0, 0, NULL, 0, screenX, screenY);
@@ -1099,7 +1099,7 @@ void SubScreenPanel::DrawBoxAndContent(s32 slot) {
         }
     }
     entryAddend = 0;
-    if (!func_020bd6b4_inline1()) {
+    if (!IsLinkSessionActive()) {
         contentIndex = GetSlotStoredPower(slot);
         if (contentIndex == 0) {
             if (((reg_GX_POWCNT & 0x8000) >> 15) == 0) {
@@ -1114,7 +1114,7 @@ void SubScreenPanel::DrawBoxAndContent(s32 slot) {
                                    entryAddend, 0, (s32) ((u8 *) gBoxScales + slotByteOffset), gBoxAngles[slot], NULL,
                                    0, screenX, screenY + gBoxYOffsets[slot]);
     }
-    isLinkSession = func_020bd6b4_inline1();
+    isLinkSession = IsLinkSessionActive();
     AddSubOamEntriesAtEntryPos(gBoxFrameEntryIndices[isLinkSession != 0], gBoxFrameEntries[isLinkSession != 0], 0, 0, 0,
                                0, 0, NULL, 0, screenX, screenY);
     if (gStuckWatchMode == 0) {
@@ -1290,7 +1290,7 @@ void SubScreenPanel::LoadSubBg3Screen() {
 
 u32 SubScreenPanel::IsBoxActive(s32 slot) {
     if (gCurrentKind == 3 && (u8) (gSlotFlags[slot] & 1) != 0 || (reg_GX_POWCNT & 0x8000) >> 15 == 0 ||
-        !func_020bd6b4_inline1() && !IsCourseBannerFlagsClear() || (gCourseEndFlags & COURSE_END_SLOT0_BIT) != 0 ||
+        !IsLinkSessionActive() && !IsCourseBannerFlagsClear() || (gCourseEndFlags & COURSE_END_SLOT0_BIT) != 0 ||
         (gSceneStateFlags & 0x20) != 0 || gIsChorotankIntroActive != 0 || GetSlotStoredPower(slot) == 0) {
         return 0;
     }
@@ -1298,7 +1298,7 @@ u32 SubScreenPanel::IsBoxActive(s32 slot) {
 }
 
 void UploadSubObjPalettes(void *panel) {
-    if (func_020bd6b4_inline1()) {
+    if (IsLinkSessionActive()) {
         return;
     }
     if (((reg_GX_POWCNT & 0x8000) >> 15) == 0) {
@@ -1406,7 +1406,7 @@ void SubScreenPanel::AdvanceMarkerPulse() {
     u16 angle;
     s32 scale;
     s32 amplitude;
-    if (!func_020bd6b4_inline1()) {
+    if (!IsLinkSessionActive()) {
         return;
     }
     pulse = &mMarkerPulse;

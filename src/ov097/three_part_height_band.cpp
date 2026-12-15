@@ -11,16 +11,16 @@
 #include "ov097/three_part_height_band.h"
 #include "main/file_ids.h"
 
-static inline void func_ov097_021863d8_inline1(s16 horizontalTextureCoord, s16 verticalTextureCoord) {
+static inline void WriteTexCoord(s16 horizontalTextureCoord, s16 verticalTextureCoord) {
     reg_G3_TEXCOORD = (u16) horizontalTextureCoord | (verticalTextureCoord << 16);
 }
 
-static inline void func_ov097_021863d8_inline2(s16 x, s16 y, s16 z) {
+static inline void WriteVertexXYZ(s16 x, s16 y, s16 z) {
     reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
     reg_G3_VTX_16 = z;
 }
 
-static inline void func_ov097_021863d8_inline3(s16 x, s16 y) {
+static inline void WriteVertexXY(s16 x, s16 y) {
     reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
 }
 
@@ -67,42 +67,42 @@ void ThreePartHeightBand::DrawWithHeights(Vector *drawPos, s16 *heights, s32 col
         SetTranslateScaleAndAttr(*drawPos, &gDrawScale);
         SetTexImageParamAndPlttBase(&mTextureParams[1]);
         reg_G3_BEGIN_VTXS = 1;
-        func_ov097_021863d8_inline1(0, 0);
-        func_ov097_021863d8_inline2(quadX, highY, 0);
-        func_ov097_021863d8_inline1(0, 0x100);
-        func_ov097_021863d8_inline3(quadX, lowY);
+        WriteTexCoord(0, 0);
+        WriteVertexXYZ(quadX, highY, 0);
+        WriteTexCoord(0, 0x100);
+        WriteVertexXY(quadX, lowY);
         quadX += columnCount < 5 ? (columnCount - 1) << 8 : 0x400;
         s32 endTexCoordSShifted = columnCount < 5 ? (columnCount - 1) << 14 : 0x10000;
-        func_ov097_021863d8_inline1(endTexCoordSShifted >> 8, 0x100);
-        func_ov097_021863d8_inline3(quadX, lowY);
-        func_ov097_021863d8_inline1(endTexCoordSShifted >> 8, 0);
-        func_ov097_021863d8_inline3(quadX, highY);
+        WriteTexCoord(endTexCoordSShifted >> 8, 0x100);
+        WriteVertexXY(quadX, lowY);
+        WriteTexCoord(endTexCoordSShifted >> 8, 0);
+        WriteVertexXY(quadX, highY);
         reg_G3_END_VTXS = 0;
         SetTexImageParamAndPlttBase(&mTextureParams[0]);
         reg_G3_BEGIN_VTXS = 1;
-        func_ov097_021863d8_inline1(0, 0);
-        func_ov097_021863d8_inline3(quadX, highY);
-        func_ov097_021863d8_inline1(0, 0x100);
-        func_ov097_021863d8_inline3(quadX, lowY);
+        WriteTexCoord(0, 0);
+        WriteVertexXY(quadX, highY);
+        WriteTexCoord(0, 0x100);
+        WriteVertexXY(quadX, lowY);
         s32 stepCount = columnCount - 1;
         quadX += (stepCount << 8) - 0x800;
         s32 middleEndTexCoordSShifted = (stepCount << 14) - 0x20000;
-        func_ov097_021863d8_inline1(middleEndTexCoordSShifted >> 8, 0x100);
-        func_ov097_021863d8_inline3(quadX, lowY);
-        func_ov097_021863d8_inline1(middleEndTexCoordSShifted >> 8, 0);
-        func_ov097_021863d8_inline3(quadX, highY);
+        WriteTexCoord(middleEndTexCoordSShifted >> 8, 0x100);
+        WriteVertexXY(quadX, lowY);
+        WriteTexCoord(middleEndTexCoordSShifted >> 8, 0);
+        WriteVertexXY(quadX, highY);
         reg_G3_END_VTXS = 0;
         SetTexImageParamAndPlttBase(&mTextureParams[2]);
         reg_G3_BEGIN_VTXS = 1;
-        func_ov097_021863d8_inline1(0, 0);
-        func_ov097_021863d8_inline3(quadX, highY);
-        func_ov097_021863d8_inline1(0, 0x100);
-        func_ov097_021863d8_inline3(quadX, lowY);
+        WriteTexCoord(0, 0);
+        WriteVertexXY(quadX, highY);
+        WriteTexCoord(0, 0x100);
+        WriteVertexXY(quadX, lowY);
         quadX += 0x400;
-        func_ov097_021863d8_inline1(0x100, 0x100);
-        func_ov097_021863d8_inline3(quadX, lowY);
-        func_ov097_021863d8_inline1(0x100, 0);
-        func_ov097_021863d8_inline3(quadX, highY);
+        WriteTexCoord(0x100, 0x100);
+        WriteVertexXY(quadX, lowY);
+        WriteTexCoord(0x100, 0);
+        WriteVertexXY(quadX, highY);
         reg_G3_END_VTXS = 0;
         return;
     }
@@ -117,10 +117,10 @@ void ThreePartHeightBand::DrawWithHeights(Vector *drawPos, s16 *heights, s32 col
         SetTexImageParamAndPlttBase(&mTextureParams[1]);
         reg_G3_BEGIN_VTXS = 3;
         s32 lastHeight = *heights;
-        func_ov097_021863d8_inline1(0, 0);
-        func_ov097_021863d8_inline2(vertexX, lastHeight + 320, 0);
-        func_ov097_021863d8_inline1(0, 0x100);
-        func_ov097_021863d8_inline3(vertexX, lastHeight - 704);
+        WriteTexCoord(0, 0);
+        WriteVertexXYZ(vertexX, lastHeight + 320, 0);
+        WriteTexCoord(0, 0x100);
+        WriteVertexXY(vertexX, lastHeight - 704);
         heights++;
         vertexX += 0x100;
         s32 texCoordSShifted = 0x4000;
@@ -128,10 +128,10 @@ void ThreePartHeightBand::DrawWithHeights(Vector *drawPos, s16 *heights, s32 col
             s32 height = heights[0];
             s32 nextHeight = heights[1];
             if (height != lastHeight || height != nextHeight) {
-                func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0);
-                func_ov097_021863d8_inline3(vertexX, height + 320);
-                func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0x100);
-                func_ov097_021863d8_inline3(vertexX, height - 704);
+                WriteTexCoord(texCoordSShifted >> 8, 0);
+                WriteVertexXY(vertexX, height + 320);
+                WriteTexCoord(texCoordSShifted >> 8, 0x100);
+                WriteVertexXY(vertexX, height - 704);
             }
             heights++;
             lastHeight = height;
@@ -139,10 +139,10 @@ void ThreePartHeightBand::DrawWithHeights(Vector *drawPos, s16 *heights, s32 col
             vertexX += 0x100;
         }
         lastHeight = *heights;
-        func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0);
-        func_ov097_021863d8_inline3(vertexX, lastHeight + 320);
-        func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0x100);
-        func_ov097_021863d8_inline3(vertexX, lastHeight - 704);
+        WriteTexCoord(texCoordSShifted >> 8, 0);
+        WriteVertexXY(vertexX, lastHeight + 320);
+        WriteTexCoord(texCoordSShifted >> 8, 0x100);
+        WriteVertexXY(vertexX, lastHeight - 704);
         reg_G3_END_VTXS = 0;
     }
     segmentEnd = heightsEnd - 5;
@@ -150,10 +150,10 @@ void ThreePartHeightBand::DrawWithHeights(Vector *drawPos, s16 *heights, s32 col
         SetTexImageParamAndPlttBase(&mTextureParams[0]);
         reg_G3_BEGIN_VTXS = 3;
         s32 lastHeight = *heights;
-        func_ov097_021863d8_inline1(0, 0);
-        func_ov097_021863d8_inline3(vertexX, lastHeight + 320);
-        func_ov097_021863d8_inline1(0, 0x100);
-        func_ov097_021863d8_inline3(vertexX, lastHeight - 704);
+        WriteTexCoord(0, 0);
+        WriteVertexXY(vertexX, lastHeight + 320);
+        WriteTexCoord(0, 0x100);
+        WriteVertexXY(vertexX, lastHeight - 704);
         heights++;
         vertexX += 0x100;
         s32 texCoordSShifted = 0x4000;
@@ -161,10 +161,10 @@ void ThreePartHeightBand::DrawWithHeights(Vector *drawPos, s16 *heights, s32 col
             s32 height = heights[0];
             s32 nextHeight = heights[1];
             if (height != lastHeight || height != nextHeight) {
-                func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0);
-                func_ov097_021863d8_inline3(vertexX, height + 320);
-                func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0x100);
-                func_ov097_021863d8_inline3(vertexX, height - 704);
+                WriteTexCoord(texCoordSShifted >> 8, 0);
+                WriteVertexXY(vertexX, height + 320);
+                WriteTexCoord(texCoordSShifted >> 8, 0x100);
+                WriteVertexXY(vertexX, height - 704);
             }
             heights++;
             lastHeight = height;
@@ -172,10 +172,10 @@ void ThreePartHeightBand::DrawWithHeights(Vector *drawPos, s16 *heights, s32 col
             vertexX += 0x100;
         }
         lastHeight = *heights;
-        func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0);
-        func_ov097_021863d8_inline3(vertexX, lastHeight + 320);
-        func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0x100);
-        func_ov097_021863d8_inline3(vertexX, lastHeight - 704);
+        WriteTexCoord(texCoordSShifted >> 8, 0);
+        WriteVertexXY(vertexX, lastHeight + 320);
+        WriteTexCoord(texCoordSShifted >> 8, 0x100);
+        WriteVertexXY(vertexX, lastHeight - 704);
         reg_G3_END_VTXS = 0;
     }
     segmentEnd = heightsEnd - 1;
@@ -183,10 +183,10 @@ void ThreePartHeightBand::DrawWithHeights(Vector *drawPos, s16 *heights, s32 col
         SetTexImageParamAndPlttBase(&mTextureParams[2]);
         reg_G3_BEGIN_VTXS = 3;
         s32 lastHeight = *heights;
-        func_ov097_021863d8_inline1(0, 0);
-        func_ov097_021863d8_inline3(vertexX, lastHeight + 320);
-        func_ov097_021863d8_inline1(0, 0x100);
-        func_ov097_021863d8_inline3(vertexX, lastHeight - 704);
+        WriteTexCoord(0, 0);
+        WriteVertexXY(vertexX, lastHeight + 320);
+        WriteTexCoord(0, 0x100);
+        WriteVertexXY(vertexX, lastHeight - 704);
         heights++;
         vertexX += 0x100;
         s32 texCoordSShifted = 0x4000;
@@ -194,10 +194,10 @@ void ThreePartHeightBand::DrawWithHeights(Vector *drawPos, s16 *heights, s32 col
             s32 height = heights[0];
             s32 nextHeight = heights[1];
             if (height != lastHeight || height != nextHeight) {
-                func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0);
-                func_ov097_021863d8_inline3(vertexX, height + 320);
-                func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0x100);
-                func_ov097_021863d8_inline3(vertexX, height - 704);
+                WriteTexCoord(texCoordSShifted >> 8, 0);
+                WriteVertexXY(vertexX, height + 320);
+                WriteTexCoord(texCoordSShifted >> 8, 0x100);
+                WriteVertexXY(vertexX, height - 704);
             }
             heights++;
             lastHeight = height;
@@ -205,10 +205,10 @@ void ThreePartHeightBand::DrawWithHeights(Vector *drawPos, s16 *heights, s32 col
             vertexX += 0x100;
         }
         lastHeight = *heights;
-        func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0);
-        func_ov097_021863d8_inline3(vertexX, lastHeight + 320);
-        func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0x100);
-        func_ov097_021863d8_inline3(vertexX, lastHeight - 704);
+        WriteTexCoord(texCoordSShifted >> 8, 0);
+        WriteVertexXY(vertexX, lastHeight + 320);
+        WriteTexCoord(texCoordSShifted >> 8, 0x100);
+        WriteVertexXY(vertexX, lastHeight - 704);
         reg_G3_END_VTXS = 0;
     }
 }

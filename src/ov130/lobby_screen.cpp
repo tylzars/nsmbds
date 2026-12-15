@@ -47,11 +47,11 @@
 #include "main/oam_source_entry_tables.h"
 #include "timing.h"
 
-static inline BOOL func_ov130_02128fb8_inline_a(void) {
+static inline BOOL IsConnectionStateFakeScan(void) {
     return gConnectionState == CONNECTION_STATE_FAKE_SCAN;
 }
 
-static inline BOOL func_ov130_02128fb8_inline_b(void) {
+static inline BOOL IsConnectionStateParentSessionStep(void) {
     return gConnectionState == CONNECTION_STATE_PARENT_SESSION_STEP;
 }
 
@@ -300,7 +300,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 mState = LOBBY_SCREEN_STATE_COUNT_DOWN_THEN_SLOT_PRESS;
                 break;
             }
-            if (func_ov130_02128fb8_inline_a() == 0) {
+            if (IsConnectionStateFakeScan() == 0) {
                 mState = LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_CONNECTION_LEVEL_2;
                 mStateCounter = 0;
                 PrintMainScreenMessage(151);
@@ -326,7 +326,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             break;
         case LOBBY_SCREEN_STATE_START_PRESS_RENEW_SOUND:
             RenewPlayingSound();
-            if (func_ov130_02128fb8_inline_b() == 0) {
+            if (IsConnectionStateParentSessionStep() == 0) {
                 mState = LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_CONNECTION_LEVEL_2;
                 mStateCounter = 0;
                 TryLoadUnloadableArchiveSlotList();

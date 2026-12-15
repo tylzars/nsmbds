@@ -17,7 +17,7 @@
 #include "timing.h"
 #include "ov052/two_player_course_intro_screen.h"
 
-static inline BOOL func_020137b8_inline5();
+static inline BOOL IsConnectionActiveNotNopHandler();
 
 static inline BOOL IsLinkSessionKindNonZero(s32 linkSessionKind);
 
@@ -53,7 +53,7 @@ ScreenTransitionProcess::ScreenTransitionProcess() {
 
 ScreenTransitionProcess::~ScreenTransitionProcess() {
     if (gIsObjectRequestLocked != 0) {
-        if (func_020137b8_inline5()) {
+        if (IsConnectionActiveNotNopHandler()) {
             if (IsMultiBootParentInactive() != 0) {
                 if (ConnectionMB_IsMultiBootChild() == 0) {
                     gButtonLayouts[0] = gSaveCache.mSlotIndexBlock.mButtonLayout;
@@ -116,7 +116,7 @@ static inline BOOL IsConnectionActive() {
     return gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN;
 }
 
-static inline BOOL func_020137b8_inline5() {
+static inline BOOL IsConnectionActiveNotNopHandler() {
     return IsConnectionActive() && gConnectionState != CONNECTION_STATE_NOP_HANDLER;
 }
 

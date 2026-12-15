@@ -61,16 +61,16 @@ static inline BOOL IsGroupValueEqual(s32 value, s32 expected) {
     return value == expected;
 }
 
-static inline void func_ov010_020daf10_inline1(s16 horizontalTextureCoord, s16 verticalTextureCoord) {
+static inline void WriteTexCoordSignExtended(s16 horizontalTextureCoord, s16 verticalTextureCoord) {
     reg_G3_TEXCOORD = horizontalTextureCoord | (verticalTextureCoord << 16);
 }
 
-static inline void func_ov010_020daf10_inline2(s16 horizontal, s16 vertical, s16 depth) {
+static inline void WriteVertexXYZSignExtended(s16 horizontal, s16 vertical, s16 depth) {
     reg_G3_VTX_16 = horizontal | (vertical << 16);
     reg_G3_VTX_16 = depth;
 }
 
-static inline void func_ov010_020daf10_inline3(s16 horizontal, s16 vertical) {
+static inline void WriteVertexXYSignExtended(s16 horizontal, s16 vertical) {
     reg_G3_VTX_XY = horizontal | (vertical << 16);
 }
 

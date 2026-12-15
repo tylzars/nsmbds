@@ -102,7 +102,7 @@ static inline BOOL func_ov129_020e933c_inline(s32 participantIndex) {
     return FALSE;
 }
 
-static inline void func_ov129_020e933c_inlineB(LivePool *livePool, PlaneVector *startPos, s16 playerIndex) {
+static inline void StartFirstFreeSlotAtPosCopy(LivePool *livePool, PlaneVector *startPos, s16 playerIndex) {
     PlaneVector startPosCopy = *startPos;
     livePool->StartFirstFreeSlotAtPos(&startPosCopy, playerIndex);
 }
@@ -727,7 +727,7 @@ void MultiFindScene::AdvancePieceTouch() {
             }
             StartSound(gMultiCorrectSoundIdsByTier[soundTier] + mTargetKind * 8);
             PlaneVector targetPos(mPosX[mTargetNumberOrPlacedCount - 1], mPosY[mTargetNumberOrPlacedCount - 1]);
-            func_ov129_020e933c_inlineB(PTR_AT(LivePool, this, 0x504), &targetPos, playerIndex);
+            StartFirstFreeSlotAtPosCopy(PTR_AT(LivePool, this, 0x504), &targetPos, playerIndex);
             return;
         }
         for (s32 j = 0; j < 120; j++) {
@@ -756,7 +756,7 @@ void MultiFindScene::AdvancePieceTouch() {
             StartSound(NCS_SE_SYS_BUZZER);
             StartTouchLockout(gTouchRecords[playerIndex].mX, gTouchRecords[playerIndex].mY, playerIndex);
             PlaneVector piecePos(mPosX[j], mPosY[j]);
-            func_ov129_020e933c_inlineB(PTR_AT(LivePool, this, 0x610), &piecePos, playerIndex);
+            StartFirstFreeSlotAtPosCopy(PTR_AT(LivePool, this, 0x610), &piecePos, playerIndex);
             break;
         }
     }

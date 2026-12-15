@@ -59,7 +59,7 @@ static inline BOOL IsGroupEqual(s32 value, s32 expected) {
     return FALSE;
 }
 
-static inline BOOL func_ov020_02130a54_inline_b(SlotPlayer *slotPlayer) {
+static inline BOOL IsEitherInvulnerableTimerSet(SlotPlayer *slotPlayer) {
     if (slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0) {
         return TRUE;
     }
@@ -244,7 +244,7 @@ void ResolveEdgeTopContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher) {
         return;
     }
     if (edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_TOP || edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_TOP_UNDERSIDE) {
-        if (!func_ov020_02130a54_inline_b(toucher) && GetBlueShellSlideKind(toucher) != 1) {
+        if (!IsEitherInvulnerableTimerSet(toucher) && GetBlueShellSlideKind(toucher) != 1) {
             toucher->TryTakeDamage(edgeMover, 0, 0x4000, 0);
         }
     }
@@ -269,7 +269,7 @@ void ResolveEdgeUndersideContact(DamagingEdgeMover *edgeMover, SlotPlayer *touch
     }
     if (edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_UNDERSIDE ||
         edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_TOP_UNDERSIDE) {
-        if (!func_ov020_02130a54_inline_b(toucher) && GetBlueShellSlideKind(toucher) != 1) {
+        if (!IsEitherInvulnerableTimerSet(toucher) && GetBlueShellSlideKind(toucher) != 1) {
             toucher->TryTakeDamage(edgeMover, 0, 0x4000, 0);
         }
     }
@@ -313,13 +313,13 @@ void ResolveEdgeSideContact(DamagingEdgeMover *edgeMover, SlotPlayer *toucher) {
     }
     if (toucherHorizontal < bodyCenter) {
         if (edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_LEFT || edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_BOTH_SIDES) {
-            if (!func_ov020_02130a54_inline_b(toucher) && GetBlueShellSlideKind(toucher) != 1) {
+            if (!IsEitherInvulnerableTimerSet(toucher) && GetBlueShellSlideKind(toucher) != 1) {
                 toucher->TryTakeDamage(edgeMover, 0, 0x4000, 0);
             }
         }
     } else {
         if (edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_RIGHT || edgeMover->mEdgeKind == DAMAGING_EDGE_KIND_BOTH_SIDES) {
-            if (!func_ov020_02130a54_inline_b(toucher) && GetBlueShellSlideKind(toucher) != 1) {
+            if (!IsEitherInvulnerableTimerSet(toucher) && GetBlueShellSlideKind(toucher) != 1) {
                 toucher->TryTakeDamage(edgeMover, 0, 0x4000, 0);
             }
         }

@@ -26,7 +26,7 @@
 #include "ov127/lane_edge_entries.h"
 #include "ov127/token_entries.h"
 
-static inline s32 func_ov128_020ca088_inline(s32 multiplicand, s32 multiplier) {
+static inline s32 MultiplyFixed12Rounded(s32 multiplicand, s32 multiplier) {
     return ((s64) multiplicand * multiplier + 0x800) >> 12;
 }
 
@@ -34,7 +34,7 @@ static inline s32 ComputeAbsoluteInt(s32 value) {
     return value < 0 ? -value : value;
 }
 
-static inline BOOL func_ov128_020c51b4_inlineB(TouchRecord *touchRecord) {
+static inline BOOL IsTouchRecordUpAndChanged(TouchRecord *touchRecord) {
     if (touchRecord->mDown == 0 && touchRecord->mDownChanged != 0) {
         return TRUE;
     }
@@ -997,7 +997,7 @@ void LaneBridgeScene::AdvanceBridgeDrawing() {
                                                                 ComputeSoundPanFromFixedX(mLastTouchPoint.mX << 12), 0);
         }
         return;
-    } else if (func_ov128_020c51b4_inlineB(&gTouchRecords[touchIndex])) {
+    } else if (IsTouchRecordUpAndChanged(&gTouchRecords[touchIndex])) {
         if (mStrokeStart.mX != -1 && mStrokeStart.mY != -1 && lastX != -1 && lastY != -1) {
             if (mHasBridgeFirst == 0) {
                 if (ComputeAbsoluteInt(lastX - mStrokeStart.mX) >= 16 ||

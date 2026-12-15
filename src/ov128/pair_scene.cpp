@@ -769,7 +769,7 @@ void PairScene::AdvanceUntilTouchThenEnd() {
     mState = PAIR_STATE_CARDS_AND_TIMER;
 }
 
-static inline s32 func_ov128_020d9dec_inline(s32 multiplicand, s32 multiplier) {
+static inline s32 MultiplyFixed12Rounded(s32 multiplicand, s32 multiplier) {
     return ((s64) multiplicand * multiplier + 0x800) >> 12;
 }
 
@@ -779,10 +779,10 @@ void PairScene::AdvanceCardToSlot(s32 cardIndex) {
     s32 offsetHorizontal = slotX - (mCards[cardIndex].mPosX >> 12);
     s32 offsetVertical = slotY - (mCards[cardIndex].mPosY >> 12);
     mCards[cardIndex].mAngle = ComputeAngleFromComponents(offsetVertical, offsetHorizontal);
-    mCards[cardIndex].mPosX += func_ov128_020d9dec_inline(data_02080304[(mCards[cardIndex].mAngle >> 4) * 2 + 1],
+    mCards[cardIndex].mPosX += MultiplyFixed12Rounded(data_02080304[(mCards[cardIndex].mAngle >> 4) * 2 + 1],
                                                           mCards[cardIndex].mSpeedPerCall);
     mCards[cardIndex].mPosY +=
-        func_ov128_020d9dec_inline(data_02080304[(mCards[cardIndex].mAngle >> 4) * 2], mCards[cardIndex].mSpeedPerCall);
+        MultiplyFixed12Rounded(data_02080304[(mCards[cardIndex].mAngle >> 4) * 2], mCards[cardIndex].mSpeedPerCall);
     if (offsetHorizontal < -6 || offsetHorizontal > 6 || offsetVertical < -6 || offsetVertical > 6) {
         return;
     }

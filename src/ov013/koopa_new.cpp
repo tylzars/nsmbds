@@ -133,7 +133,7 @@ static inline BOOL func_ov013_02137bec_inline_u16(u16 value) {
     return value != 0;
 }
 
-static inline BOOL func_ov013_02137bec_inline_s8(s8 value) {
+static inline BOOL IsHealthDepleted(s8 value) {
     return value <= 0;
 }
 
@@ -147,7 +147,7 @@ static inline BOOL IsTimerZeroForFlash(u16 value) {
     return value == 0;
 }
 
-static inline BOOL func_ov013_02137e38_inline(SlotPlayer *slotPlayer) {
+static inline BOOL IsEitherInvulnerableTimerSet(SlotPlayer *slotPlayer) {
     return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
 }
 
@@ -488,7 +488,7 @@ void KoopaNew::DamageSlotObjectIfVulnerable(SlotPlayer *slotObject) {
     if (func_ov013_02137bec_inline_u16(mFlashTimer)) {
         return;
     }
-    if (func_ov013_02137e38_inline(slotObject)) {
+    if (IsEitherInvulnerableTimerSet(slotObject)) {
         return;
     }
     slotObject->TryTakeDamage(this, 0, 0x4000, 0);
@@ -537,7 +537,7 @@ void KoopaNew::ReactToProjectile() {
     mPulseTimer = 24;
     StartSoundId(SE_EMY_OLKP_DAMAGE, &mPos);
     mHealth = mHealth - 1;
-    if (func_ov013_02137bec_inline_s8(mHealth) != 0) {
+    if (IsHealthDepleted(mHealth) != 0) {
         mMainCollider.RemoveFromColliderList();
         mHeadCollider.RemoveFromColliderList();
         AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x18000, gCurrentSlot);

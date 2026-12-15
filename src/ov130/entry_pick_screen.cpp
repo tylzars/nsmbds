@@ -65,7 +65,7 @@ static inline BOOL func_ov130_02131120_inline(s32 touchIndex) {
     return isDownChanged;
 }
 
-static inline BOOL func_ov130_02131120_inline_b(s32 moveState) {
+static inline BOOL IsMoveStateNonzero(s32 moveState) {
     return moveState != 0;
 }
 
@@ -319,8 +319,8 @@ s32 EntryPickScreen::AdvanceOnExecute() {
             mBackButton.UpdateItem();
             mCornerBadge.UpdateItem();
             mScrollFixedPos.ApproachTarget(&mScrollTargetFixedPos, 0x400, 0x20000, 0x800);
-            if ((!func_ov130_02131120_inline_b(mBackButton.mMoveState)) == 1 &&
-                (!func_ov130_02131120_inline_b(mCornerBadge.mMoveState)) == 1 &&
+            if ((!IsMoveStateNonzero(mBackButton.mMoveState)) == 1 &&
+                (!IsMoveStateNonzero(mCornerBadge.mMoveState)) == 1 &&
                 mScrollFixedPos.mX == mScrollTargetFixedPos.mX) {
                 mState = ENTRY_PICK_STATE_REMOVE_HOOK;
                 SetSubBg0Scroll(mScrollX, mScrollY);

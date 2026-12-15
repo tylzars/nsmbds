@@ -12,7 +12,7 @@ const s32 gShakeOffsetX[15] = {0,      0,      0,      0,      0,      0x4000, 0
 const s32 gShakeOffsetY[15] = {0,      0x8000, -32768, 0x4000, -16384, 0,      0x8000, -32768,
                                0x4000, -16384, 0,      0x8000, -32768, 0x4000, -16384};
 
-static inline BOOL func_ov010_020cf040_inline() {
+static inline BOOL IsLinkSessionActive() {
     return gLinkSessionKind != 0;
 }
 
