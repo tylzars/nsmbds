@@ -50,8 +50,7 @@ public:
     BOOL TryInitArray(s32 objectCount);
     const MultiRibbonCharacterFn &GetAdvanceRisingMoveFromAdvanceFallingMove();
     const MultiRibbonCharacterFn &GetAdvanceTimerThenShowAndLaunchFromStartImpulseMoveWithEmitters();
-    static const MultiRibbonCharacterFn &GetClearPosYFromAddObjectAndStartTimer();
-    const MultiRibbonCharacterFn &GetAdvanceRisingMoveFromStartImpulseMove();
+    static const MultiRibbonCharacterFn &HandlerForGroup1(s32 use);
     static const MultiRibbonCharacterFn &GetClearPosYFromDoesEveryObjectHaveClearPosYHandler();
     const MultiRibbonCharacterFn &GetClearPosYFromResetToStart();
     const MultiRibbonCharacterFn &GetAdvanceFallingMoveFromStartFallingMove();

@@ -129,15 +129,11 @@ public:
     void SetCurrentFunc(ChorotankVoidNoArgFn newFunc);
     void SetChoropuCurrentFunc(ChorotankVoidNoArgFn newFunc);
     ChorotankVoidNoArgFn HandlerForGroup1(s32 use);
-    static ChorotankIndexFn GetBodyFlipSideForBodyStateTable();
-    static ChorotankIndexFn GetBodyFireForBodyStateTable();
-    static ChorotankIndexFn GetBodySweepFireForBodyStateTable();
-    static ChorotankIndexFn GetBodyRequestNextForBodyStateTable();
+    static ChorotankIndexFn HandlerForGroup6(s32 use);
     ChorotankVoidNoArgFn HandlerForGroup2(s32 use);
     static ChorotankIndexFn GetBodyActivateForBodyStateTable();
     ChorotankVoidNoArgFn HandlerForGroup3(s32 use);
-    static ChorotankIndexFn GetBodyFallAwayForBodyStateTable();
-    static ChorotankIndexFn GetBodyUntilActivatedForBodyStateTable();
+    static ChorotankIndexFn HandlerForGroup7(s32 use);
     ChorotankVoidNoArgFn HandlerForGroup4(s32 use);
     static ChorotankIndexFn GetBodyReadyForBodyStateTable();
     ChorotankVoidNoArgFn HandlerForGroup5(s32 use);

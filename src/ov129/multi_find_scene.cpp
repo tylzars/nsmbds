@@ -41,6 +41,25 @@
 #include "code_02066e98.h"
 #include "code_01ffa438.h"
 
+enum {
+    HANDLER_ADVANCE_CURTAIN_BACK_TO_CENTER,
+    HANDLER_ADVANCE_MOVE_AT_RANDOM_ANGLE,
+    HANDLER_ADVANCE_MOVE_SIDE_TO_SIDE,
+};
+
+enum {
+    HANDLER_ADVANCE_MOVE_AND_REFLECT,
+    HANDLER_ADVANCE_PIECE_BLINK,
+    HANDLER_RESET_CIRCLE_WINDOW_START_VALUE,
+    HANDLER_DISABLE_CIRCLE_WINDOW,
+    HANDLER_ADVANCE_MOVE_HORIZONTAL,
+};
+
+enum {
+    HANDLER_ADVANCE_MOVE_AT_KIND_ANGLE,
+    HANDLER_START_CURTAIN_SLIDE,
+};
+
 static inline BOOL func_ov129_020e933c_inline(s32 participantIndex) {
     if (gTouchRecords[participantIndex].mDown != 0 && gTouchRecords[participantIndex].mDownChanged != 0) {
         return TRUE;
@@ -72,39 +91,21 @@ inline MultiFindSceneVoidNoArgFn MultiFindScene::AdvanceSecondsPiecesTouchAndPop
     return &MultiFindScene::AdvanceSecondsPiecesTouchAndPopups;
 }
 
-inline MultiFindSceneIndexFn MultiFindScene::AdvanceCurtainBackToCenterFunc() {
-    return &MultiFindScene::AdvanceCurtainBackToCenter;
-}
-
-inline MultiFindSceneIndexFn MultiFindScene::AdvanceMoveAtRandomAngleFunc() {
-    return &MultiFindScene::AdvanceMoveAtRandomAngle;
-}
-
-inline MultiFindSceneIndexFn MultiFindScene::AdvanceMoveSideToSideFunc() {
-    return &MultiFindScene::AdvanceMoveSideToSide;
+inline MultiFindSceneIndexFn MultiFindScene::HandlerForGroup1(s32 use) {
+    return use == HANDLER_ADVANCE_MOVE_SIDE_TO_SIDE        ? &MultiFindScene::AdvanceMoveSideToSide
+           : use == HANDLER_ADVANCE_CURTAIN_BACK_TO_CENTER ? &MultiFindScene::AdvanceCurtainBackToCenter
+                                                           : &MultiFindScene::AdvanceMoveAtRandomAngle;
 }
 MultiFindSceneVoidNoArgFn gMultiFindStateAdvanceFuncs[4] = {
     MultiFindScene::AdvanceStartTimerThenStartCurtainsFunc(), MultiFindScene::PlacePiecesAndAdvanceCurtainsFunc(),
     MultiFindScene::AdvanceSecondsPiecesTouchAndPopupsFunc(), MultiFindScene::AdvanceResultStateFunc()};
 
-inline MultiFindSceneIndexFn MultiFindScene::AdvanceMoveAndReflectFunc() {
-    return &MultiFindScene::AdvanceMoveAndReflect;
-}
-
-inline MultiFindSceneIndexFn MultiFindScene::AdvancePieceBlinkFunc() {
-    return &MultiFindScene::AdvancePieceBlink;
-}
-
-inline MultiFindSceneIndexFn MultiFindScene::ResetCircleWindowStartValueFunc() {
-    return &MultiFindScene::ResetCircleWindowStartValue;
-}
-
-inline MultiFindSceneIndexFn MultiFindScene::DisableCircleWindowFunc() {
-    return &MultiFindScene::DisableCircleWindow;
-}
-
-inline MultiFindSceneIndexFn MultiFindScene::AdvanceMoveHorizontalFunc() {
-    return &MultiFindScene::AdvanceMoveHorizontal;
+inline MultiFindSceneIndexFn MultiFindScene::HandlerForGroup2(s32 use) {
+    return use == HANDLER_ADVANCE_MOVE_HORIZONTAL           ? &MultiFindScene::AdvanceMoveHorizontal
+           : use == HANDLER_DISABLE_CIRCLE_WINDOW           ? &MultiFindScene::DisableCircleWindow
+           : use == HANDLER_RESET_CIRCLE_WINDOW_START_VALUE ? &MultiFindScene::ResetCircleWindowStartValue
+           : use == HANDLER_ADVANCE_MOVE_AND_REFLECT        ? &MultiFindScene::AdvanceMoveAndReflect
+                                                            : &MultiFindScene::AdvancePieceBlink;
 }
 
 inline MultiFindSceneVoidNoArgFn MultiFindScene::PlacePiecesAndAdvanceCurtainsFunc() {
@@ -121,11 +122,16 @@ inline MultiFindSceneIndexFn MultiFindScene::AdvanceMoveVerticalFunc() {
 u16 gMultiTargetKindTileIndices[4] = {0x308, 0x300, 0x318, 0x310};
 
 MultiFindSceneIndexFn gMultiFindPieceStateAdvanceFuncs[10] = {
-    MultiFindScene::EnterMovementByPatternFunc(),   MultiFindScene::ClearPieceVelocityFunc(),
-    MultiFindScene::AdvanceMoveAtFixedAngleFunc(),  MultiFindScene::AdvanceMoveAtKindAngleFunc(),
-    MultiFindScene::AdvanceMoveVerticalFunc(),      MultiFindScene::AdvanceMoveHorizontalFunc(),
-    MultiFindScene::AdvanceMoveAtRandomAngleFunc(), MultiFindScene::AdvanceMoveSideToSideFunc(),
-    MultiFindScene::AdvanceMoveAndReflectFunc(),    MultiFindScene::AdvancePieceBlinkFunc()};
+    MultiFindScene::EnterMovementByPatternFunc(),
+    MultiFindScene::ClearPieceVelocityFunc(),
+    MultiFindScene::AdvanceMoveAtFixedAngleFunc(),
+    MultiFindScene::HandlerForGroup3(HANDLER_ADVANCE_MOVE_AT_KIND_ANGLE),
+    MultiFindScene::AdvanceMoveVerticalFunc(),
+    MultiFindScene::HandlerForGroup2(HANDLER_ADVANCE_MOVE_HORIZONTAL),
+    MultiFindScene::HandlerForGroup1(HANDLER_ADVANCE_MOVE_AT_RANDOM_ANGLE),
+    MultiFindScene::HandlerForGroup1(HANDLER_ADVANCE_MOVE_SIDE_TO_SIDE),
+    MultiFindScene::HandlerForGroup2(HANDLER_ADVANCE_MOVE_AND_REFLECT),
+    MultiFindScene::HandlerForGroup2(HANDLER_ADVANCE_PIECE_BLINK)};
 
 inline MultiFindSceneIndexFn MultiFindScene::AdvanceCurtainMoveStepFunc() {
     return &MultiFindScene::AdvanceCurtainMoveStep;
@@ -137,9 +143,9 @@ inline MultiFindSceneVoidNoArgFn MultiFindScene::AdvanceStartTimerThenStartCurta
 inline MultiFindSceneIndexFn MultiFindScene::AdvanceMoveAtFixedAngleFunc() {
     return &MultiFindScene::AdvanceMoveAtFixedAngle;
 }
-MultiFindSceneIndexFn gMultiFindCurtainStateAdvanceFuncs[3] = {MultiFindScene::StartCurtainSlideFunc(),
-                                                               MultiFindScene::AdvanceCurtainMoveStepFunc(),
-                                                               MultiFindScene::AdvanceCurtainToCenterTimedFunc()};
+MultiFindSceneIndexFn gMultiFindCurtainStateAdvanceFuncs[3] = {
+    MultiFindScene::HandlerForGroup3(HANDLER_START_CURTAIN_SLIDE), MultiFindScene::AdvanceCurtainMoveStepFunc(),
+    MultiFindScene::AdvanceCurtainToCenterTimedFunc()};
 
 u8 gMultiTargetFirstFlagsLevelZero[8] = {0, 0, 0, 0, 0, 1, 0, 0};
 
@@ -147,22 +153,20 @@ inline MultiFindSceneIndexFn MultiFindScene::EnterMovementByPatternFunc() {
     return &MultiFindScene::EnterMovementByPattern;
 }
 
-MultiFindSceneIndexFn gMultiCurtainMoveStepAdvanceFuncs[2] = {MultiFindScene::AdvanceCurtainToEdgeFunc(),
-                                                              MultiFindScene::AdvanceCurtainBackToCenterFunc()};
+MultiFindSceneIndexFn gMultiCurtainMoveStepAdvanceFuncs[2] = {
+    MultiFindScene::AdvanceCurtainToEdgeFunc(),
+    MultiFindScene::HandlerForGroup1(HANDLER_ADVANCE_CURTAIN_BACK_TO_CENTER)};
 
-inline MultiFindSceneIndexFn MultiFindScene::AdvanceMoveAtKindAngleFunc() {
-    return &MultiFindScene::AdvanceMoveAtKindAngle;
-}
-
-inline MultiFindSceneIndexFn MultiFindScene::StartCurtainSlideFunc() {
-    return &MultiFindScene::StartCurtainSlide;
+inline MultiFindSceneIndexFn MultiFindScene::HandlerForGroup3(s32 use) {
+    return use == HANDLER_ADVANCE_MOVE_AT_KIND_ANGLE ? &MultiFindScene::AdvanceMoveAtKindAngle
+                                                     : &MultiFindScene::StartCurtainSlide;
 }
 
 u8 gMultiLayoutStylesLevelZero[8] = {1, 2, 4, 3, 3, 0, 3, 0};
 
-MultiFindSceneIndexFn gMultiFindWindowStateAdvanceFuncs[3] = {MultiFindScene::ResetCircleWindowStartValueFunc(),
-                                                              MultiFindScene::GrowCircleWindowFunc(),
-                                                              MultiFindScene::DisableCircleWindowFunc()};
+MultiFindSceneIndexFn gMultiFindWindowStateAdvanceFuncs[3] = {
+    MultiFindScene::HandlerForGroup2(HANDLER_RESET_CIRCLE_WINDOW_START_VALUE), MultiFindScene::GrowCircleWindowFunc(),
+    MultiFindScene::HandlerForGroup2(HANDLER_DISABLE_CIRCLE_WINDOW)};
 
 s32 MultiFindScene::TryInitOnCreate() {
     void *bg3Chars = LoadFileToHeapAndStoreCache(FILE_MG_LUIGI_D_2D_MG_BG_LUIGI1_NCG_BIN);

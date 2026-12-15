@@ -18,6 +18,22 @@
 #include "ov127/data_ov127.h"
 #include "fixed12.h"
 
+enum {
+    HANDLER_ADVANCE_SHOW_THEN_MOVE,
+    HANDLER_ADVANCE_BY_STEP,
+};
+
+enum {
+    HANDLER_NOP_STATE_HANDLER,
+    HANDLER_ADVANCE_DRAG_UNTIL_RELEASE,
+    HANDLER_ADVANCE_MOVE_THEN_NEXT_STEP,
+};
+
+enum {
+    HANDLER_ADVANCE_MAIN_STATE,
+    HANDLER_ADVANCE_ENDED_STATE,
+};
+
 const u16 gBallStartAngles[4] = {0xf000, 0x3000, 0x7000, 0xb000};
 const s32 gEdgePointPosX[4] = {-0x10, 0x80, 0x110, 0x80};
 const s32 gEdgePointPosY[4] = {0x60, -0x10, 0x60, 0xd0};
@@ -257,12 +273,9 @@ inline PaddleBallSceneVoidNoArgFn PaddleBallScene::EnterMainStateFunc() {
     return &PaddleBallScene::EnterMainState;
 }
 
-inline PaddleBallSceneIndexFn PaddleBallScene::AdvanceShowThenMoveFunc() {
-    return &PaddleBallScene::AdvanceShowThenMove;
-}
-
-inline PaddleBallSceneIndexFn PaddleBallScene::AdvanceByStepFunc() {
-    return &PaddleBallScene::AdvanceByStep;
+inline PaddleBallSceneIndexFn PaddleBallScene::HandlerForGroup9(s32 use) {
+    return use == HANDLER_ADVANCE_SHOW_THEN_MOVE ? &PaddleBallScene::AdvanceShowThenMove
+                                                 : &PaddleBallScene::AdvanceByStep;
 }
 
 u8 gFirstSetMissedImageIndices[20] = {0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f, 0x20, 0x21,
@@ -929,24 +942,14 @@ inline PaddleBallSceneIndexFn PaddleBallScene::AdvanceStartDragIfDownFunc() {
 
 u8 gBallRemovalImageFrameCounts[8] = {0xc, 6, 6, 6, 6, 6, 0, 0};
 
-inline PaddleBallSceneIndexFn PaddleBallScene::NopStateHandlerFunc() {
-    return &PaddleBallScene::NopStateHandler;
+inline PaddleBallSceneIndexFn PaddleBallScene::HandlerForGroup10(s32 use) {
+    return use == HANDLER_ADVANCE_MOVE_THEN_NEXT_STEP ? &PaddleBallScene::AdvanceMoveThenNextStep
+           : use == HANDLER_NOP_STATE_HANDLER         ? &PaddleBallScene::NopStateHandler
+                                                      : &PaddleBallScene::AdvanceDragUntilRelease;
 }
 
-inline PaddleBallSceneIndexFn PaddleBallScene::AdvanceDragUntilReleaseFunc() {
-    return &PaddleBallScene::AdvanceDragUntilRelease;
-}
-
-inline PaddleBallSceneIndexFn PaddleBallScene::AdvanceMoveThenNextStepFunc() {
-    return &PaddleBallScene::AdvanceMoveThenNextStep;
-}
-
-inline PaddleBallSceneVoidNoArgFn PaddleBallScene::AdvanceMainStateFunc() {
-    return &PaddleBallScene::AdvanceMainState;
-}
-
-inline PaddleBallSceneVoidNoArgFn PaddleBallScene::AdvanceEndedStateFunc() {
-    return &PaddleBallScene::AdvanceEndedState;
+inline PaddleBallSceneVoidNoArgFn PaddleBallScene::HandlerForGroup11(s32 use) {
+    return use == HANDLER_ADVANCE_MAIN_STATE ? &PaddleBallScene::AdvanceMainState : &PaddleBallScene::AdvanceEndedState;
 }
 
 inline PaddleBallSceneIndexFn PaddleBallScene::AdvanceReflectedMoveAndLandFunc() {
@@ -956,19 +959,19 @@ inline PaddleBallSceneIndexFn PaddleBallScene::AdvanceReflectedMoveAndLandFunc()
 u8 gFirstSetRemovalImageIndices[8] = {0x10, 0x13, 0x14, 0x15, 0x16, 0x17, 0, 0};
 
 PaddleBallSceneVoidNoArgFn gBallGameStateFuncs[3] = {PaddleBallScene::EnterMainStateFunc(),
-                                                     PaddleBallScene::AdvanceMainStateFunc(),
-                                                     PaddleBallScene::AdvanceEndedStateFunc()};
+                                                     PaddleBallScene::HandlerForGroup11(HANDLER_ADVANCE_MAIN_STATE),
+                                                     PaddleBallScene::HandlerForGroup11(HANDLER_ADVANCE_ENDED_STATE)};
 
 PaddleBallSceneIndexFn gBallStateFuncs[5] = {
-    PaddleBallScene::AdvanceShowThenMoveFunc(), PaddleBallScene::AdvanceMoveAndLandFunc(),
-    PaddleBallScene::AdvanceTimerThenStartRemovalFunc(), PaddleBallScene::NopStateHandlerFunc(),
-    PaddleBallScene::AdvanceByStepFunc()};
+    PaddleBallScene::HandlerForGroup9(HANDLER_ADVANCE_SHOW_THEN_MOVE), PaddleBallScene::AdvanceMoveAndLandFunc(),
+    PaddleBallScene::AdvanceTimerThenStartRemovalFunc(), PaddleBallScene::HandlerForGroup10(HANDLER_NOP_STATE_HANDLER),
+    PaddleBallScene::HandlerForGroup9(HANDLER_ADVANCE_BY_STEP)};
 
-PaddleBallSceneIndexFn gBallStepFuncs[2] = {PaddleBallScene::AdvanceMoveThenNextStepFunc(),
+PaddleBallSceneIndexFn gBallStepFuncs[2] = {PaddleBallScene::HandlerForGroup10(HANDLER_ADVANCE_MOVE_THEN_NEXT_STEP),
                                             PaddleBallScene::AdvanceReflectedMoveAndLandFunc()};
 
 PaddleBallSceneIndexFn gPaddleStateFuncs[2] = {PaddleBallScene::AdvanceStartDragIfDownFunc(),
-                                               PaddleBallScene::AdvanceDragUntilReleaseFunc()};
+                                               PaddleBallScene::HandlerForGroup10(HANDLER_ADVANCE_DRAG_UNTIL_RELEASE)};
 
 void PaddleBallScene::AdvancePaddleScale(s32 paddleIndex) {
     if (mPaddles[paddleIndex].mScaleState == 0) {

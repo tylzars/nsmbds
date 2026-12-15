@@ -112,8 +112,7 @@ public:
     static ThunderJugemFn AdvanceFlyThenThrowFunc();
     static ThunderJugemFn HandlerForGroup3(s32 use);
     static ThunderJugemFn AdvanceDefeatFunc();
-    static ThunderJugemFn AdvanceSquashFunc();
-    static ThunderJugemFn AdvanceIntroEndFunc();
+    static ThunderJugemFn HandlerForGroup4(s32 use);
     static ThunderJugemFn AdvanceUntilFlagFunc();
     static ThunderJugemFn AdvanceSpinToHomeHeightFunc();
     virtual void ReactToEnemyContact();

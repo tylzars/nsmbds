@@ -16,6 +16,17 @@
 #include "code_02044cc8.h"
 #include "ov000/course_scene.h"
 
+enum {
+    HANDLER_ADVANCE_ANIMATION_ONCE,
+    HANDLER_ADVANCE_ROTATE_TO_FACING,
+    HANDLER_ADVANCE_JUMP_SEQUENCE,
+    HANDLER_ADVANCE_JUMP_FORWARD,
+    HANDLER_ADVANCE_REPLACE_TILES,
+    HANDLER_ADVANCE_FLAG_SEQUENCE,
+    HANDLER_ADVANCE_FALL,
+    HANDLER_ADVANCE_UNTIL_PLAYER_NEAR,
+};
+
 Process *CreateKind114(void) {
     return new KoopaJrDemo();
 }
@@ -766,39 +777,25 @@ s32 KoopaJrDemo::Release() {
     return TRUE;
 }
 
-KoopaJrDemoFn gDemoUntilPlayerNearFuncEntry = KoopaJrDemo::AdvanceUntilPlayerNearFunc();
-KoopaJrDemoFn gDemoFallFuncEntry = KoopaJrDemo::AdvanceFallFunc();
+KoopaJrDemoFn gDemoUntilPlayerNearFuncEntry = KoopaJrDemo::HandlerFor(HANDLER_ADVANCE_UNTIL_PLAYER_NEAR);
+KoopaJrDemoFn gDemoFallFuncEntry = KoopaJrDemo::HandlerFor(HANDLER_ADVANCE_FALL);
 const s32 gFormHeapSizes[2] = {0xc0, 0xc0};
-inline KoopaJrDemoFn KoopaJrDemo::AdvanceAnimationOnceFunc() {
-    return &KoopaJrDemo::AdvanceAnimationOnce;
+inline KoopaJrDemoFn KoopaJrDemo::HandlerFor(s32 use) {
+    return use == HANDLER_ADVANCE_UNTIL_PLAYER_NEAR ? &KoopaJrDemo::AdvanceUntilPlayerNear
+           : use == HANDLER_ADVANCE_FALL            ? &KoopaJrDemo::AdvanceFall
+           : use == HANDLER_ADVANCE_FLAG_SEQUENCE   ? &KoopaJrDemo::AdvanceFlagSequence
+           : use == HANDLER_ADVANCE_REPLACE_TILES   ? &KoopaJrDemo::AdvanceReplaceTiles
+           : use == HANDLER_ADVANCE_JUMP_FORWARD    ? &KoopaJrDemo::AdvanceJumpForward
+           : use == HANDLER_ADVANCE_JUMP_SEQUENCE   ? &KoopaJrDemo::AdvanceJumpSequence
+           : use == HANDLER_ADVANCE_ANIMATION_ONCE  ? &KoopaJrDemo::AdvanceAnimationOnce
+                                                    : &KoopaJrDemo::AdvanceRotateToFacing;
 }
-inline KoopaJrDemoFn KoopaJrDemo::AdvanceRotateToFacingFunc() {
-    return &KoopaJrDemo::AdvanceRotateToFacing;
-}
-inline KoopaJrDemoFn KoopaJrDemo::AdvanceJumpSequenceFunc() {
-    return &KoopaJrDemo::AdvanceJumpSequence;
-}
-inline KoopaJrDemoFn KoopaJrDemo::AdvanceJumpForwardFunc() {
-    return &KoopaJrDemo::AdvanceJumpForward;
-}
-inline KoopaJrDemoFn KoopaJrDemo::AdvanceReplaceTilesFunc() {
-    return &KoopaJrDemo::AdvanceReplaceTiles;
-}
-inline KoopaJrDemoFn KoopaJrDemo::AdvanceFlagSequenceFunc() {
-    return &KoopaJrDemo::AdvanceFlagSequence;
-}
-inline KoopaJrDemoFn KoopaJrDemo::AdvanceFallFunc() {
-    return &KoopaJrDemo::AdvanceFall;
-}
-inline KoopaJrDemoFn KoopaJrDemo::AdvanceUntilPlayerNearFunc() {
-    return &KoopaJrDemo::AdvanceUntilPlayerNear;
-}
-KoopaJrDemoFn gAnimationOnceFuncEntry = KoopaJrDemo::AdvanceAnimationOnceFunc();
-KoopaJrDemoFn gRotateToFacingFuncEntry = KoopaJrDemo::AdvanceRotateToFacingFunc();
-KoopaJrDemoFn gJumpSequenceFuncEntry = KoopaJrDemo::AdvanceJumpSequenceFunc();
-KoopaJrDemoFn gJumpForwardFuncEntry = KoopaJrDemo::AdvanceJumpForwardFunc();
-KoopaJrDemoFn gReplaceTilesFuncEntry = KoopaJrDemo::AdvanceReplaceTilesFunc();
-KoopaJrDemoFn gFlagSequenceFuncEntry = KoopaJrDemo::AdvanceFlagSequenceFunc();
+KoopaJrDemoFn gAnimationOnceFuncEntry = KoopaJrDemo::HandlerFor(HANDLER_ADVANCE_ANIMATION_ONCE);
+KoopaJrDemoFn gRotateToFacingFuncEntry = KoopaJrDemo::HandlerFor(HANDLER_ADVANCE_ROTATE_TO_FACING);
+KoopaJrDemoFn gJumpSequenceFuncEntry = KoopaJrDemo::HandlerFor(HANDLER_ADVANCE_JUMP_SEQUENCE);
+KoopaJrDemoFn gJumpForwardFuncEntry = KoopaJrDemo::HandlerFor(HANDLER_ADVANCE_JUMP_FORWARD);
+KoopaJrDemoFn gReplaceTilesFuncEntry = KoopaJrDemo::HandlerFor(HANDLER_ADVANCE_REPLACE_TILES);
+KoopaJrDemoFn gFlagSequenceFuncEntry = KoopaJrDemo::HandlerFor(HANDLER_ADVANCE_FLAG_SEQUENCE);
 const TileBoundsRecord gZeroTileBoundsRecord = {0, 0, 0};
 const s32 gTriggerDistances[] = {0x80, 0x80, 0x60, 0x90, 0x70, 0x80, 0x80, 0x80, 0x60};
 ProcessKindRecord gKindRecord114 = {{CreateKind114, 0x72, 0x84}, LoadKoopaJrDemoAndPeachFiles};

@@ -22,6 +22,16 @@
 #include "code_0205a70c.h"
 
 enum {
+    HANDLER_NOP_HANDLER_FROM_START_PARKED_FLOATER_FROM_EARLY_RECORDS,
+    HANDLER_NOP_HANDLER_FROM_DRAW_MODEL_UNLESS_PARKED,
+};
+
+enum {
+    HANDLER_ADVANCE_WAVE_ACROSS,
+    HANDLER_ADVANCE_REFLECT_IN_FIXED_BOX,
+};
+
+enum {
     HANDLER_ADVANCE_APPROACH_DURING_PLAY,
     HANDLER_ADVANCE_DODGE_FROM_START_DODGE,
 };
@@ -433,7 +443,7 @@ void Floater::StartWaveAcross() {
     mVelocity.x = 0x800;
     mVelocity.y = 0;
     mVelocity.z = 0;
-    mHandlerFunc = GetAdvanceWaveAcrossFunc();
+    mHandlerFunc = HandlerForGroup9(HANDLER_ADVANCE_WAVE_ACROSS);
 }
 
 void Floater::AdvanceWaveAcross() {
@@ -479,7 +489,7 @@ void Floater::StartReflectInFixedBox() {
     mVelocity.x = mStartVelocity.x;
     mVelocity.y = mStartVelocity.y;
     mVelocity.z = mStartVelocity.z;
-    mHandlerFunc = GetAdvanceReflectInFixedBoxFunc();
+    mHandlerFunc = HandlerForGroup9(HANDLER_ADVANCE_REFLECT_IN_FIXED_BOX);
 }
 
 void Floater::AdvanceReflectInFixedBox() {
@@ -745,8 +755,9 @@ inline const FloaterFn &Floater::GetAdvanceVShapeShuttleFunc() {
     return &Floater::AdvanceVShapeShuttle;
 }
 s32 gActiveFloaterCount;
-inline const FloaterFn &Floater::GetNopHandlerFromStartParkedFloaterFromEarlyRecords() {
-    return &Floater::NopHandler;
+inline const FloaterFn &Floater::HandlerForGroup8(s32 use) {
+    return use == HANDLER_NOP_HANDLER_FROM_START_PARKED_FLOATER_FROM_EARLY_RECORDS ? &Floater::NopHandler
+                                                                                   : &Floater::NopHandler;
 }
 
 void Floater::StartDiagonalShuttleRising() {
@@ -830,10 +841,6 @@ void Floater::AdvanceDiagonalShuttleRising() {
     }
     StartSquashOrPushOnContact();
 }
-inline const FloaterFn &Floater::GetNopHandlerFromDrawModelUnlessParked() {
-    return &Floater::NopHandler;
-}
-
 void Floater::StartEdgesClockwise() {
     mRotation.mAngleY = 0;
     mVelocity.x = mStartVelocity.x;
@@ -957,8 +964,8 @@ void Floater::AdvanceEdgesCounterclockwise() {
     }
     StartSquashOrPushOnContact();
 }
-inline const FloaterFn &Floater::GetAdvanceWaveAcrossFunc() {
-    return &Floater::AdvanceWaveAcross;
+inline const FloaterFn &Floater::HandlerForGroup9(s32 use) {
+    return use == HANDLER_ADVANCE_WAVE_ACROSS ? &Floater::AdvanceWaveAcross : &Floater::AdvanceReflectInFixedBox;
 }
 
 void Floater::StartDodge() {
@@ -1152,10 +1159,6 @@ void Floater::AddScoreAndPark() {
     }
     EnterParkedState();
 }
-inline const FloaterFn &Floater::GetAdvanceReflectInFixedBoxFunc() {
-    return &Floater::AdvanceReflectInFixedBox;
-}
-
 void Floater::EnterParkedState() {
     mHandlerFunc = HandlerForGroup4(HANDLER_NOP_HANDLER_FROM_ENTER_PARKED_STATE);
 }
@@ -1175,7 +1178,7 @@ s32 gContactTargetCount;
 ContactTarget *gContactTargets[4];
 
 void Floater::DrawModelUnlessParked() {
-    if (mHandlerFunc == GetNopHandlerFromDrawModelUnlessParked()) {
+    if (mHandlerFunc == HandlerForGroup8(HANDLER_NOP_HANDLER_FROM_DRAW_MODEL_UNLESS_PARKED)) {
         return;
     }
     Vector scale = mScaleFactors.ComputeMultiplied(mScale);
@@ -1453,7 +1456,8 @@ void StartParkedFloaterFromEarlyRecords() {
     s32 row;
     s32 column;
     for (i = 0; i < gFloaterCount; i++) {
-        if (gFloaters[i].mHandlerFunc == Floater::GetNopHandlerFromStartParkedFloaterFromEarlyRecords()) {
+        if (gFloaters[i].mHandlerFunc ==
+            Floater::HandlerForGroup8(HANDLER_NOP_HANDLER_FROM_START_PARKED_FLOATER_FROM_EARLY_RECORDS)) {
             row = (AdvanceRandomAndSetCallerShifted() * 9) >> 12;
             column = (AdvanceRandomAndSetCallerShifted() << 1) >> 12;
             gFloaters[i].StartFromSideDuringPlay(&gEarlyAppearRecords[row][column]);

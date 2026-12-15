@@ -13,6 +13,17 @@
 #include "code_02080050.h"
 #include "ov000/course_scene.h"
 
+enum {
+    HANDLER_ADVANCE_SLIDE_IN,
+    HANDLER_ADVANCE_SLIDE_OUT,
+};
+
+enum {
+    HANDLER_ADVANCE_RISE_TO_SLOT_VALUE,
+    HANDLER_ADVANCE_SLIDE_IN_ON_COLOR_TIMER,
+    HANDLER_ADVANCE_BLINK_ANCHOR,
+};
+
 OamSourceEntry *gGaugeIconEntriesPtr = &gFileTableSlot9Tables7Entry14;
 OamSourceEntry *gGaugeCellEntriesPtr = gGaugeCellEntries;
 OamSourceEntry *gGaugeAnchorEntriesPtr = gGaugeAnchorEntries;
@@ -29,12 +40,8 @@ OamSourceEntry *gCellTileEntries[21] = {&gCellTileEmptyEntry,     &gCellTilePart
                                         &gCellTilePartial15Entry, &gCellTilePartial16Entry, &gCellTilePartial17Entry,
                                         &gCellTilePartial18Entry, &gCellTilePartial19Entry, &gCellTileFullEntry};
 
-inline ValueGaugeVoidNoArgFn ValueGauge::AdvanceSlideInFunc() {
-    return &ValueGauge::AdvanceSlideIn;
-}
-
-inline ValueGaugeVoidNoArgFn ValueGauge::AdvanceSlideOutFunc() {
-    return &ValueGauge::AdvanceSlideOut;
+inline ValueGaugeVoidNoArgFn ValueGauge::HandlerForGroup1(s32 use) {
+    return use == HANDLER_ADVANCE_SLIDE_IN ? &ValueGauge::AdvanceSlideIn : &ValueGauge::AdvanceSlideOut;
 }
 
 inline ValueGaugeEnterFn ValueGauge::EnterHiddenStateFunc() {
@@ -49,24 +56,18 @@ inline ValueGaugeEnterFn ValueGauge::EnterBlinkAnchorStateFunc() {
     return &ValueGauge::EnterBlinkAnchorState;
 }
 
-inline ValueGaugeVoidNoArgFn ValueGauge::AdvanceRiseToSlotValueFunc() {
-    return &ValueGauge::AdvanceRiseToSlotValue;
-}
-
-inline ValueGaugeVoidNoArgFn ValueGauge::AdvanceSlideInOnColorTimerFunc() {
-    return &ValueGauge::AdvanceSlideInOnColorTimer;
-}
-
-inline ValueGaugeVoidNoArgFn ValueGauge::AdvanceBlinkAnchorFunc() {
-    return &ValueGauge::AdvanceBlinkAnchor;
+inline ValueGaugeVoidNoArgFn ValueGauge::HandlerForGroup2(s32 use) {
+    return use == HANDLER_ADVANCE_BLINK_ANCHOR         ? &ValueGauge::AdvanceBlinkAnchor
+           : use == HANDLER_ADVANCE_RISE_TO_SLOT_VALUE ? &ValueGauge::AdvanceRiseToSlotValue
+                                                       : &ValueGauge::AdvanceSlideInOnColorTimer;
 }
 
 GaugeStateEntry gGaugeStateFuncs[5] = {
-    {ValueGauge::EnterHiddenStateFunc(), ValueGauge::AdvanceSlideInOnColorTimerFunc()},
-    {ValueGauge::EnterSlideInStateFunc(), ValueGauge::AdvanceSlideInFunc()},
-    {0, ValueGauge::AdvanceRiseToSlotValueFunc()},
-    {0, ValueGauge::AdvanceSlideOutFunc()},
-    {ValueGauge::EnterBlinkAnchorStateFunc(), ValueGauge::AdvanceBlinkAnchorFunc()}};
+    {ValueGauge::EnterHiddenStateFunc(), ValueGauge::HandlerForGroup2(HANDLER_ADVANCE_SLIDE_IN_ON_COLOR_TIMER)},
+    {ValueGauge::EnterSlideInStateFunc(), ValueGauge::HandlerForGroup1(HANDLER_ADVANCE_SLIDE_IN)},
+    {0, ValueGauge::HandlerForGroup2(HANDLER_ADVANCE_RISE_TO_SLOT_VALUE)},
+    {0, ValueGauge::HandlerForGroup1(HANDLER_ADVANCE_SLIDE_OUT)},
+    {ValueGauge::EnterBlinkAnchorStateFunc(), ValueGauge::HandlerForGroup2(HANDLER_ADVANCE_BLINK_ANCHOR)}};
 ValueGauge *gValueGauge;
 
 inline ValueGaugeCreateFn ValueGauge::CreateContentWithVelocityAtIconFunc() {

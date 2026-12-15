@@ -35,6 +35,18 @@
 #include "ov000/course_scene.h"
 
 enum {
+    HANDLER_BODY_FLIP_SIDE_FOR_BODY_STATE_TABLE,
+    HANDLER_BODY_FIRE_FOR_BODY_STATE_TABLE,
+    HANDLER_BODY_SWEEP_FIRE_FOR_BODY_STATE_TABLE,
+    HANDLER_BODY_REQUEST_NEXT_FOR_BODY_STATE_TABLE,
+};
+
+enum {
+    HANDLER_BODY_FALL_AWAY_FOR_BODY_STATE_TABLE,
+    HANDLER_BODY_UNTIL_ACTIVATED_FOR_BODY_STATE_TABLE,
+};
+
+enum {
     HANDLER_UNTIL_FLAG_FROM_TRY_INIT_ON_CREATE,
     HANDLER_CHOROPU_DUCK_AFTER_CONTACT_FROM_CHOROPU_AIM,
     HANDLER_UNTIL_FLAG_FROM_UPDATE_CHOROPU,
@@ -2573,20 +2585,11 @@ inline ChorotankVoidNoArgFn Chorotank::HandlerForGroup1(s32 use) {
            : &Chorotank::AdvanceChoropuDuckAfterContact;
 }
 
-inline ChorotankIndexFn Chorotank::GetBodyFlipSideForBodyStateTable() {
-    return &Chorotank::AdvanceBodyFlipSide;
-}
-
-inline ChorotankIndexFn Chorotank::GetBodyFireForBodyStateTable() {
-    return &Chorotank::AdvanceBodyFire;
-}
-
-inline ChorotankIndexFn Chorotank::GetBodySweepFireForBodyStateTable() {
-    return &Chorotank::AdvanceBodySweepFire;
-}
-
-inline ChorotankIndexFn Chorotank::GetBodyRequestNextForBodyStateTable() {
-    return &Chorotank::AdvanceBodyRequestNext;
+inline ChorotankIndexFn Chorotank::HandlerForGroup6(s32 use) {
+    return use == HANDLER_BODY_REQUEST_NEXT_FOR_BODY_STATE_TABLE ? &Chorotank::AdvanceBodyRequestNext
+           : use == HANDLER_BODY_SWEEP_FIRE_FOR_BODY_STATE_TABLE ? &Chorotank::AdvanceBodySweepFire
+           : use == HANDLER_BODY_FLIP_SIDE_FOR_BODY_STATE_TABLE  ? &Chorotank::AdvanceBodyFlipSide
+                                                                 : &Chorotank::AdvanceBodyFire;
 }
 
 inline ChorotankVoidNoArgFn Chorotank::HandlerForGroup2(s32 use) {
@@ -2614,12 +2617,9 @@ inline ChorotankVoidNoArgFn Chorotank::HandlerForGroup3(s32 use) {
            : &Chorotank::AdvanceDefeatFog;
 }
 
-inline ChorotankIndexFn Chorotank::GetBodyFallAwayForBodyStateTable() {
-    return &Chorotank::AdvanceBodyFallAway;
-}
-
-inline ChorotankIndexFn Chorotank::GetBodyUntilActivatedForBodyStateTable() {
-    return &Chorotank::AdvanceBodyUntilActivated;
+inline ChorotankIndexFn Chorotank::HandlerForGroup7(s32 use) {
+    return use == HANDLER_BODY_FALL_AWAY_FOR_BODY_STATE_TABLE ? &Chorotank::AdvanceBodyFallAway
+                                                              : &Chorotank::AdvanceBodyUntilActivated;
 }
 
 inline ChorotankVoidNoArgFn Chorotank::HandlerForGroup4(s32 use) {
@@ -2648,8 +2648,12 @@ inline ChorotankVoidNoArgFn Chorotank::HandlerForGroup5(s32 use) {
 }
 
 ChorotankIndexFn gChorotankBodyStateFuncs[8] = {
-    Chorotank::GetBodyReadyForBodyStateTable(),     Chorotank::GetBodyUntilActivatedForBodyStateTable(),
-    Chorotank::GetBodyFlipSideForBodyStateTable(),  Chorotank::GetBodyFireForBodyStateTable(),
-    Chorotank::GetBodySweepFireForBodyStateTable(), Chorotank::GetBodyRequestNextForBodyStateTable(),
-    Chorotank::GetBodyActivateForBodyStateTable(),  Chorotank::GetBodyFallAwayForBodyStateTable(),
+    Chorotank::GetBodyReadyForBodyStateTable(),
+    Chorotank::HandlerForGroup7(HANDLER_BODY_UNTIL_ACTIVATED_FOR_BODY_STATE_TABLE),
+    Chorotank::HandlerForGroup6(HANDLER_BODY_FLIP_SIDE_FOR_BODY_STATE_TABLE),
+    Chorotank::HandlerForGroup6(HANDLER_BODY_FIRE_FOR_BODY_STATE_TABLE),
+    Chorotank::HandlerForGroup6(HANDLER_BODY_SWEEP_FIRE_FOR_BODY_STATE_TABLE),
+    Chorotank::HandlerForGroup6(HANDLER_BODY_REQUEST_NEXT_FOR_BODY_STATE_TABLE),
+    Chorotank::GetBodyActivateForBodyStateTable(),
+    Chorotank::HandlerForGroup7(HANDLER_BODY_FALL_AWAY_FOR_BODY_STATE_TABLE),
 };

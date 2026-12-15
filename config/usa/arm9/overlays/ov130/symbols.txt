@@ -599,7 +599,7 @@ gJingleId kind:data(any) addr:0x021385a4
 gLastStartedMusicId kind:data(any) addr:0x021385a8
 data_ov130_021385ac kind:data(any) addr:0x021385ac
 gPlayableSeqCounts kind:data(any) addr:0x021385b0
-@4428 kind:data(byte[22]) addr:0x02138660 local
+@4429 kind:data(byte[22]) addr:0x02138660 local
 gRowSpacingByPlayerCount kind:data(any) addr:0x02138678
 gFirstRowByPlayerCount kind:data(any) addr:0x0213867c
 gSlideRowByPlayerCountAndPlayer kind:data(any) addr:0x02138680

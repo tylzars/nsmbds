@@ -21,6 +21,11 @@
 #include "fixed12.h"
 
 enum {
+    HANDLER_CLEAR_POS_Y_FROM_ADD_OBJECT_AND_START_TIMER,
+    HANDLER_ADVANCE_RISING_MOVE_FROM_START_IMPULSE_MOVE,
+};
+
+enum {
     HANDLER_ADVANCE_TIMER_THEN_LAUNCH_AT_RANDOM_X,
     HANDLER_ADVANCE_FALLING_MOVE_FROM_START_LAUNCH_ALTERNATING_SIDE,
 };
@@ -115,7 +120,8 @@ void StartSpreadLaunchTimers() {
 void AddObjectAndStartTimer() {
     ApproachTargetValue(&gObjectCount, gObjectCountLimit, 1);
     for (s32 i = 0; i < gObjectCount; i++) {
-        if (gObjectArray[i].mHandlerFunc == MultiRibbonCharacter::GetClearPosYFromAddObjectAndStartTimer()) {
+        if (gObjectArray[i].mHandlerFunc ==
+            MultiRibbonCharacter::HandlerForGroup1(HANDLER_CLEAR_POS_Y_FROM_ADD_OBJECT_AND_START_TIMER)) {
             gObjectArray[i].StartTimerBeforeShowAndLaunch(i * 20);
             gObjectArray[i].mPos.x = 0;
             s32 launchSpeedX = gObjectArray[i].mLaunchSpeedX;
@@ -476,7 +482,7 @@ void MultiRibbonCharacter::StartImpulseMove() {
     mModelAndAnimation.StartAnm(*gObjectAnimationRefs[mAnimationIndex], 0, 1073741824, 2048, 0);
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     StartIdOffsetSoundForLocalPlayer(mAnimationIndex, mPos.x);
-    mHandlerFunc = GetAdvanceRisingMoveFromStartImpulseMove();
+    mHandlerFunc = HandlerForGroup1(HANDLER_ADVANCE_RISING_MOVE_FROM_START_IMPULSE_MOVE);
     AdvanceRisingMove();
 }
 
@@ -701,11 +707,9 @@ inline const MultiRibbonCharacterFn &MultiRibbonCharacter::GetClearPosYFromDoesE
     return &MultiRibbonCharacter::ClearPosY;
 }
 const Vec3 gObjectDrawScale = {0x2000, 0x2000, 0x2000};
-inline const MultiRibbonCharacterFn &MultiRibbonCharacter::GetClearPosYFromAddObjectAndStartTimer() {
-    return &MultiRibbonCharacter::ClearPosY;
-}
-inline const MultiRibbonCharacterFn &MultiRibbonCharacter::GetAdvanceRisingMoveFromStartImpulseMove() {
-    return &MultiRibbonCharacter::AdvanceRisingMove;
+inline const MultiRibbonCharacterFn &MultiRibbonCharacter::HandlerForGroup1(s32 use) {
+    return use == HANDLER_CLEAR_POS_Y_FROM_ADD_OBJECT_AND_START_TIMER ? &MultiRibbonCharacter::ClearPosY
+                                                                      : &MultiRibbonCharacter::AdvanceRisingMove;
 }
 static s32 data_ov129_unused_00[2] = {1, 1}; inline const MultiRibbonCharacterFn &MultiRibbonCharacter::HandlerFor(s32 use) {
     return use == HANDLER_ADVANCE_TIMER_THEN_LAUNCH_AT_RANDOM_X ? &MultiRibbonCharacter::AdvanceTimerThenLaunchAtRandomX

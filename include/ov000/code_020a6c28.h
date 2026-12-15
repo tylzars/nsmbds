@@ -171,8 +171,7 @@ public:
     static TileContactU32NoArgFn AdvanceCornerLeftFunc();
     static TileContactVoidNoArgFn NopHandlerForTileRank2Func();
     static TileContactVoidNoArgFn HandlerForGroup3(s32 use);
-    static TileContactVoidNoArgFn NopHandlerForTileRank16Func();
-    static TileContactVoidNoArgFn NopHandlerForTileRank9Func();
+    static TileContactVoidNoArgFn HandlerForGroup5(s32 use);
     static TileContactVoidNoArgFn ApplyLeftDriftFunc();
     static TileContactVoidNoArgFn NopHandlerForTileRank3Func();
     static TileContactU32NoArgFn AdvanceCornerUndersideFunc();

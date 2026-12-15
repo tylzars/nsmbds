@@ -51,23 +51,23 @@ gDrawTargetsPowerGiant kind:data(word[7]) addr:0x0218ef70
 gMominokiTopBounds kind:data(any) addr:0x0218ef8c
 gMominokiColliderParams kind:data(any) addr:0x0218ef98
 gSinkingSurfaceRecord kind:data(any) addr:0x0218efc0
-@3862 kind:data(any) addr:0x0218f0e0 local
-@4026 kind:data(any) addr:0x0218f0e8 local
-@3983 kind:data(any) addr:0x0218f0f0 local
-@3855 kind:data(any) addr:0x0218f0f8 local
-@3937 kind:data(any) addr:0x0218f100 local
-@3933 kind:data(any) addr:0x0218f108 local
-@3877 kind:data(any) addr:0x0218f110 local
-@4001 kind:data(any) addr:0x0218f118 local
-@4066 kind:data(any) addr:0x0218f120 local
-@3847 kind:data(any) addr:0x0218f128 local
-@3792 kind:data(any) addr:0x0218f130 local
-@3762 kind:data(any) addr:0x0218f138 local
-@3744 kind:data(any) addr:0x0218f140 local
-@3693 kind:data(any) addr:0x0218f148 local
-@3685 kind:data(any) addr:0x0218f150 local
-@3640 kind:data(any) addr:0x0218f158 local
-@3631 kind:data(any) addr:0x0218f160 local
+@3863 kind:data(any) addr:0x0218f0e0 local
+@4027 kind:data(any) addr:0x0218f0e8 local
+@3984 kind:data(any) addr:0x0218f0f0 local
+@3856 kind:data(any) addr:0x0218f0f8 local
+@3938 kind:data(any) addr:0x0218f100 local
+@3934 kind:data(any) addr:0x0218f108 local
+@3878 kind:data(any) addr:0x0218f110 local
+@4002 kind:data(any) addr:0x0218f118 local
+@4067 kind:data(any) addr:0x0218f120 local
+@3848 kind:data(any) addr:0x0218f128 local
+@3793 kind:data(any) addr:0x0218f130 local
+@3763 kind:data(any) addr:0x0218f138 local
+@3745 kind:data(any) addr:0x0218f140 local
+@3694 kind:data(any) addr:0x0218f148 local
+@3686 kind:data(any) addr:0x0218f150 local
+@3641 kind:data(any) addr:0x0218f158 local
+@3632 kind:data(any) addr:0x0218f160 local
 gMominokiRecord kind:data(any) addr:0x0218f168
 _ZTV14SinkingSurface kind:data(word[69]) addr:0x0218efcc
 _ZTV8Mominoki kind:data(word[69]) addr:0x0218f174

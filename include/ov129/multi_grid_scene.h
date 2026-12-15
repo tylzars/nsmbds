@@ -175,20 +175,12 @@ public:
     static MultiGridSceneIndexFn AdvanceLargeOffsetStepFunc();
     static MultiGridSceneVoidNoArgFn AdvanceTouchCounterSlideInFunc();
     static MultiGridSceneIndexFn AdvanceCellNoneStateFunc();
-    static MultiGridSceneVoidNoArgFn NopTouchCounterStepHandlerFunc();
-    static MultiGridSceneVoidNoArgFn AdvanceUndoStateFunc();
-    static MultiGridSceneVoidNoArgFn AdvanceSyncThenMessageOrScrollFunc();
-    static MultiGridSceneVoidNoArgFn AdvanceMismatchThenEnterUndoStateFunc();
-    static MultiGridSceneVoidNoArgFn AdvanceTouchCounterSlideOutFunc();
+    static MultiGridSceneVoidNoArgFn HandlerForGroup3(s32 use);
     static MultiGridSceneIndexFn NopOffsetStepHandlerFunc();
     static MultiGridSceneVoidNoArgFn StartTouchCounterSlideInFunc();
-    static MultiGridSceneVoidNoArgFn AdvanceTouchStateFunc();
-    static MultiGridSceneVoidNoArgFn AdvanceHintStateFunc();
-    static MultiGridSceneIndexFn AdvanceCellFlipFunc();
-    static MultiGridSceneIndexFn AdvanceCellSlideFunc();
-    static MultiGridSceneIndexFn AdvanceSmallOffsetStepThenFinishFunc();
-    static MultiGridSceneVoidNoArgFn AdvanceShowCellsStateFunc();
-    static MultiGridSceneVoidNoArgFn AdvanceTouchCounterHoldFunc();
+    static MultiGridSceneVoidNoArgFn HandlerForGroup4(s32 use);
+    static MultiGridSceneIndexFn HandlerForGroup5(s32 use);
+    static MultiGridSceneVoidNoArgFn HandlerForGroup6(s32 use);
 
     /* c0 */ ReservedByte mSolvedByte;
     /* c8 */ ReservedByte mReleaseByte;

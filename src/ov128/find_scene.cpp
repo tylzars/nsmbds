@@ -30,6 +30,35 @@
 #include "code_01ffa438.h"
 #include "ov128/oam_source_entries.h"
 #include "fixed12.h"
+
+enum {
+    HANDLER_ADVANCE_MOVE_HORIZONTAL,
+    HANDLER_ADVANCE_MOVE_AT_RANDOM_ANGLE,
+    HANDLER_ADVANCE_MOVE_SIDE_TO_SIDE,
+    HANDLER_ADVANCE_MOVE_AND_REFLECT,
+};
+
+enum {
+    HANDLER_ADVANCE_CURTAIN_TO_EDGE,
+    HANDLER_GROW_CIRCLE_WINDOW,
+};
+
+enum {
+    HANDLER_CLEAR_PIECE_VELOCITY,
+    HANDLER_ADVANCE_MOVE_AT_KIND_ANGLE,
+};
+
+enum {
+    HANDLER_DISABLE_CIRCLE_WINDOW,
+    HANDLER_ADVANCE_PIECE_BLINK,
+    HANDLER_ENABLE_CIRCLE_WINDOW,
+};
+
+enum {
+    HANDLER_ENTER_MOVEMENT_BY_PATTERN,
+    HANDLER_ADVANCE_CURTAIN_BACK_TO_CENTER,
+    HANDLER_START_CURTAIN_SLIDE,
+};
 // FindRound.mState: start the curtains and refresh the target kind.
 #define FIND_STATE_START_CURTAINS 0
 // FindRound.mState: place the pieces while the curtains move.
@@ -1485,20 +1514,11 @@ void FindScene::ProcessDeleteResult(s32 deleteResult) {
     gUnreadIsWindowActive = 0;
 }
 
-inline FindSceneIndexFn FindScene::AdvanceMoveHorizontalFunc() {
-    return &FindScene::AdvanceMoveHorizontal;
-}
-
-inline FindSceneIndexFn FindScene::AdvanceMoveAtRandomAngleFunc() {
-    return &FindScene::AdvanceMoveAtRandomAngle;
-}
-
-inline FindSceneIndexFn FindScene::AdvanceMoveSideToSideFunc() {
-    return &FindScene::AdvanceMoveSideToSide;
-}
-
-inline FindSceneIndexFn FindScene::AdvanceMoveAndReflectFunc() {
-    return &FindScene::AdvanceMoveAndReflect;
+inline FindSceneIndexFn FindScene::HandlerForGroup1(s32 use) {
+    return use == HANDLER_ADVANCE_MOVE_AND_REFLECT    ? &FindScene::AdvanceMoveAndReflect
+           : use == HANDLER_ADVANCE_MOVE_SIDE_TO_SIDE ? &FindScene::AdvanceMoveSideToSide
+           : use == HANDLER_ADVANCE_MOVE_HORIZONTAL   ? &FindScene::AdvanceMoveHorizontal
+                                                      : &FindScene::AdvanceMoveAtRandomAngle;
 }
 
 FindSceneVoidNoArgFn gFindStateAdvanceFuncs[4] = {
@@ -1522,43 +1542,33 @@ inline FindSceneVoidNoArgFn FindScene::AdvanceSecondsPiecesTouchAndPopupsFunc() 
     return &FindScene::AdvanceSecondsPiecesTouchAndPopups;
 }
 
-inline FindSceneIndexFn FindScene::AdvanceCurtainToEdgeFunc() {
-    return &FindScene::AdvanceCurtainToEdge;
-}
-
-inline FindSceneIndexFn FindScene::GrowCircleWindowFunc() {
-    return &FindScene::GrowCircleWindow;
+inline FindSceneIndexFn FindScene::HandlerForGroup2(s32 use) {
+    return use == HANDLER_ADVANCE_CURTAIN_TO_EDGE ? &FindScene::AdvanceCurtainToEdge : &FindScene::GrowCircleWindow;
 }
 
 u16 gTargetKindTileIndices[4] = {0x308, 0x300, 0x318, 0x310};
-inline FindSceneIndexFn FindScene::ClearPieceVelocityFunc() {
-    return &FindScene::ClearPieceVelocity;
+inline FindSceneIndexFn FindScene::HandlerForGroup3(s32 use) {
+    return use == HANDLER_CLEAR_PIECE_VELOCITY ? &FindScene::ClearPieceVelocity : &FindScene::AdvanceMoveAtKindAngle;
 }
 
-inline FindSceneIndexFn FindScene::AdvanceMoveAtKindAngleFunc() {
-    return &FindScene::AdvanceMoveAtKindAngle;
+FindSceneIndexFn gFindPieceStateAdvanceFuncs[10] = {FindScene::HandlerForGroup5(HANDLER_ENTER_MOVEMENT_BY_PATTERN),
+                                                    FindScene::HandlerForGroup3(HANDLER_CLEAR_PIECE_VELOCITY),
+                                                    FindScene::AdvanceMoveAtFixedAngleFunc(),
+                                                    FindScene::HandlerForGroup3(HANDLER_ADVANCE_MOVE_AT_KIND_ANGLE),
+                                                    FindScene::AdvanceMoveVerticalFunc(),
+                                                    FindScene::HandlerForGroup1(HANDLER_ADVANCE_MOVE_HORIZONTAL),
+                                                    FindScene::HandlerForGroup1(HANDLER_ADVANCE_MOVE_AT_RANDOM_ANGLE),
+                                                    FindScene::HandlerForGroup1(HANDLER_ADVANCE_MOVE_SIDE_TO_SIDE),
+                                                    FindScene::HandlerForGroup1(HANDLER_ADVANCE_MOVE_AND_REFLECT),
+                                                    FindScene::HandlerForGroup4(HANDLER_ADVANCE_PIECE_BLINK)};
+
+inline FindSceneIndexFn FindScene::HandlerForGroup4(s32 use) {
+    return use == HANDLER_ENABLE_CIRCLE_WINDOW    ? &FindScene::EnableCircleWindow
+           : use == HANDLER_DISABLE_CIRCLE_WINDOW ? &FindScene::DisableCircleWindow
+                                                  : &FindScene::AdvancePieceBlink;
 }
 
-FindSceneIndexFn gFindPieceStateAdvanceFuncs[10] = {
-    FindScene::EnterMovementByPatternFunc(),   FindScene::ClearPieceVelocityFunc(),
-    FindScene::AdvanceMoveAtFixedAngleFunc(),  FindScene::AdvanceMoveAtKindAngleFunc(),
-    FindScene::AdvanceMoveVerticalFunc(),      FindScene::AdvanceMoveHorizontalFunc(),
-    FindScene::AdvanceMoveAtRandomAngleFunc(), FindScene::AdvanceMoveSideToSideFunc(),
-    FindScene::AdvanceMoveAndReflectFunc(),    FindScene::AdvancePieceBlinkFunc()};
-
-inline FindSceneIndexFn FindScene::DisableCircleWindowFunc() {
-    return &FindScene::DisableCircleWindow;
-}
-
-inline FindSceneIndexFn FindScene::AdvancePieceBlinkFunc() {
-    return &FindScene::AdvancePieceBlink;
-}
-
-inline FindSceneIndexFn FindScene::EnableCircleWindowFunc() {
-    return &FindScene::EnableCircleWindow;
-}
-
-FindSceneIndexFn gFindCurtainStateAdvanceFuncs[3] = {FindScene::StartCurtainSlideFunc(),
+FindSceneIndexFn gFindCurtainStateAdvanceFuncs[3] = {FindScene::HandlerForGroup5(HANDLER_START_CURTAIN_SLIDE),
                                                      FindScene::AdvanceCurtainMoveStepFunc(),
                                                      FindScene::AdvanceCurtainToCenterTimedFunc()};
 
@@ -1574,21 +1584,16 @@ inline FindSceneIndexFn FindScene::AdvanceCurtainMoveStepFunc() {
     return &FindScene::AdvanceCurtainMoveStep;
 }
 
-FindSceneIndexFn gFindCurtainMoveStepAdvanceFuncs[3] = {FindScene::AdvanceCurtainToEdgeFunc(),
-                                                        FindScene::AdvanceCurtainBackToCenterFunc(),
-                                                        FindScene::AdvanceCurtainToCenterFunc()};
+FindSceneIndexFn gFindCurtainMoveStepAdvanceFuncs[3] = {
+    FindScene::HandlerForGroup2(HANDLER_ADVANCE_CURTAIN_TO_EDGE),
+    FindScene::HandlerForGroup5(HANDLER_ADVANCE_CURTAIN_BACK_TO_CENTER), FindScene::AdvanceCurtainToCenterFunc()};
 
-inline FindSceneIndexFn FindScene::EnterMovementByPatternFunc() {
-    return &FindScene::EnterMovementByPattern;
+inline FindSceneIndexFn FindScene::HandlerForGroup5(s32 use) {
+    return use == HANDLER_START_CURTAIN_SLIDE         ? &FindScene::StartCurtainSlide
+           : use == HANDLER_ENTER_MOVEMENT_BY_PATTERN ? &FindScene::EnterMovementByPattern
+                                                      : &FindScene::AdvanceCurtainBackToCenter;
 }
 
-inline FindSceneIndexFn FindScene::AdvanceCurtainBackToCenterFunc() {
-    return &FindScene::AdvanceCurtainBackToCenter;
-}
-
-inline FindSceneIndexFn FindScene::StartCurtainSlideFunc() {
-    return &FindScene::StartCurtainSlide;
-}
-
-FindSceneIndexFn gFindWindowStateAdvanceFuncs[3] = {
-    FindScene::EnableCircleWindowFunc(), FindScene::GrowCircleWindowFunc(), FindScene::DisableCircleWindowFunc()};
+FindSceneIndexFn gFindWindowStateAdvanceFuncs[3] = {FindScene::HandlerForGroup4(HANDLER_ENABLE_CIRCLE_WINDOW),
+                                                    FindScene::HandlerForGroup2(HANDLER_GROW_CIRCLE_WINDOW),
+                                                    FindScene::HandlerForGroup4(HANDLER_DISABLE_CIRCLE_WINDOW)};

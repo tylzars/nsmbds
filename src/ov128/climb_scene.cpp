@@ -34,6 +34,28 @@
 #include "ov127/matrix_entry.h"
 #include "ov128/oam_source_entries.h"
 
+enum {
+    HANDLER_ADVANCE_COUNTDOWN_THEN_START_RUN,
+    HANDLER_ENTER_END_STATE_OR_ADVANCE_RUN,
+};
+
+enum {
+    HANDLER_ENTER_FOLLOW_STATE_AT_PLAYER,
+    HANDLER_ADVANCE_MIC_STATE_STEPS,
+};
+
+enum {
+    HANDLER_ADVANCE_TIMER_THEN_ENTER_MOVE_STATE,
+    HANDLER_ENTER_FLY_STATE_AFTER_COUNTDOWN,
+    HANDLER_ADVANCE_MOVE_TO_SIDE_EDGE,
+};
+
+enum {
+    HANDLER_ADVANCE_TIMER_THEN_SET_CRASH_END_IMAGES,
+    HANDLER_ADVANCE_MIC_FLY_UNTIL_TOP,
+    HANDLER_ADVANCE_TIMER_FLIPPING_DIRECTION,
+};
+
 Process *CreateClimbScene() {
     return new ClimbScene;
 }
@@ -1571,17 +1593,15 @@ inline ClimbSceneIndexFn ClimbScene::AdvanceRiseThenStandAtTopFunc() {
 }
 
 u8 gPlayerSequenceImageCounts[8] = {4, 3, 9, 4, 4, 8, 4, 7};
-inline ClimbSceneVoidNoArgFn ClimbScene::AdvanceCountdownThenStartRunFunc() {
-    return &ClimbScene::AdvanceCountdownThenStartRun;
-}
-
-inline ClimbSceneVoidNoArgFn ClimbScene::EnterEndStateOrAdvanceRunFunc() {
-    return &ClimbScene::EnterEndStateOrAdvanceRun;
+inline ClimbSceneVoidNoArgFn ClimbScene::HandlerForGroup1(s32 use) {
+    return use == HANDLER_ADVANCE_COUNTDOWN_THEN_START_RUN ? &ClimbScene::AdvanceCountdownThenStartRun
+                                                           : &ClimbScene::EnterEndStateOrAdvanceRun;
 }
 
 ClimbSceneVoidNoArgFn gClimbStateAdvanceFuncs[4] = {
-    ClimbScene::StartCountdownAndMarkerFunc(), ClimbScene::AdvanceCountdownThenStartRunFunc(),
-    ClimbScene::EnterEndStateOrAdvanceRunFunc(), ClimbScene::AdvanceCounterThenFinishRunFunc()};
+    ClimbScene::StartCountdownAndMarkerFunc(), ClimbScene::HandlerForGroup1(HANDLER_ADVANCE_COUNTDOWN_THEN_START_RUN),
+    ClimbScene::HandlerForGroup1(HANDLER_ENTER_END_STATE_OR_ADVANCE_RUN),
+    ClimbScene::AdvanceCounterThenFinishRunFunc()};
 
 inline ClimbSceneIndexFn ClimbScene::AdvanceOrbitFunc() {
     return &ClimbScene::AdvanceOrbit;
@@ -1590,45 +1610,33 @@ inline ClimbSceneIndexFn ClimbScene::AdvanceOrbitFunc() {
 u8 gTopImageFrameCounts[8] = {6, 1, 2, 5, 13, 2, 4, 8};
 u8 gCrashImages[8] = {11, 12, 13, 14, 15, 16, 15, 0};
 u8 gCrashImageFrameCounts[8] = {2, 4, 6, 6, 4, 4, 120, 0};
-inline ClimbSceneVoidS32S32ArgFn ClimbScene::EnterFollowStateAtPlayerFunc() {
-    return &ClimbScene::EnterFollowStateAtPlayer;
-}
-
-inline ClimbSceneVoidS32S32ArgFn ClimbScene::AdvanceMicStateStepsFunc() {
-    return &ClimbScene::AdvanceMicStateSteps;
+inline ClimbSceneVoidS32S32ArgFn ClimbScene::HandlerForGroup2(s32 use) {
+    return use == HANDLER_ENTER_FOLLOW_STATE_AT_PLAYER ? &ClimbScene::EnterFollowStateAtPlayer
+                                                       : &ClimbScene::AdvanceMicStateSteps;
 }
 
 ClimbSceneIndexFn gPlayerStateAdvanceFuncs[6] = {
-    ClimbScene::EnterFlyStateAfterCountdownFunc(), ClimbScene::AdvanceMicFlyUntilTopFunc(),
-    ClimbScene::AdvanceRiseThenStandAtTopFunc(),   ClimbScene::EnterFlyStateWhenHurtImagesEndFunc(),
-    ClimbScene::AdvanceFallUntilGroundFunc(),      ClimbScene::AdvanceTimerThenSetCrashEndImagesFunc()};
+    ClimbScene::HandlerForGroup3(HANDLER_ENTER_FLY_STATE_AFTER_COUNTDOWN),
+    ClimbScene::HandlerForGroup4(HANDLER_ADVANCE_MIC_FLY_UNTIL_TOP),
+    ClimbScene::AdvanceRiseThenStandAtTopFunc(),
+    ClimbScene::EnterFlyStateWhenHurtImagesEndFunc(),
+    ClimbScene::AdvanceFallUntilGroundFunc(),
+    ClimbScene::HandlerForGroup4(HANDLER_ADVANCE_TIMER_THEN_SET_CRASH_END_IMAGES)};
 
-inline ClimbSceneIndexFn ClimbScene::AdvanceTimerThenEnterMoveStateFunc() {
-    return &ClimbScene::AdvanceTimerThenEnterMoveState;
+inline ClimbSceneIndexFn ClimbScene::HandlerForGroup3(s32 use) {
+    return use == HANDLER_ADVANCE_MOVE_TO_SIDE_EDGE             ? &ClimbScene::AdvanceMoveToSideEdge
+           : use == HANDLER_ADVANCE_TIMER_THEN_ENTER_MOVE_STATE ? &ClimbScene::AdvanceTimerThenEnterMoveState
+                                                                : &ClimbScene::EnterFlyStateAfterCountdown;
 }
 
-inline ClimbSceneIndexFn ClimbScene::EnterFlyStateAfterCountdownFunc() {
-    return &ClimbScene::EnterFlyStateAfterCountdown;
-}
+ClimbSceneVoidS32S32ArgFn gFollowerStateAdvanceFuncs[3] = {
+    ClimbScene::HandlerForGroup2(HANDLER_ENTER_FOLLOW_STATE_AT_PLAYER), ClimbScene::EnterMicStateOrAdvanceOffsetsFunc(),
+    ClimbScene::HandlerForGroup2(HANDLER_ADVANCE_MIC_STATE_STEPS)};
 
-inline ClimbSceneIndexFn ClimbScene::AdvanceMoveToSideEdgeFunc() {
-    return &ClimbScene::AdvanceMoveToSideEdge;
-}
-
-ClimbSceneVoidS32S32ArgFn gFollowerStateAdvanceFuncs[3] = {ClimbScene::EnterFollowStateAtPlayerFunc(),
-                                                           ClimbScene::EnterMicStateOrAdvanceOffsetsFunc(),
-                                                           ClimbScene::AdvanceMicStateStepsFunc()};
-
-inline ClimbSceneIndexFn ClimbScene::AdvanceTimerThenSetCrashEndImagesFunc() {
-    return &ClimbScene::AdvanceTimerThenSetCrashEndImages;
-}
-
-inline ClimbSceneIndexFn ClimbScene::AdvanceMicFlyUntilTopFunc() {
-    return &ClimbScene::AdvanceMicFlyUntilTop;
-}
-
-inline ClimbSceneIndexFn ClimbScene::AdvanceTimerFlippingDirectionFunc() {
-    return &ClimbScene::AdvanceTimerFlippingDirection;
+inline ClimbSceneIndexFn ClimbScene::HandlerForGroup4(s32 use) {
+    return use == HANDLER_ADVANCE_TIMER_FLIPPING_DIRECTION          ? &ClimbScene::AdvanceTimerFlippingDirection
+           : use == HANDLER_ADVANCE_TIMER_THEN_SET_CRASH_END_IMAGES ? &ClimbScene::AdvanceTimerThenSetCrashEndImages
+                                                                    : &ClimbScene::AdvanceMicFlyUntilTop;
 }
 
 inline ClimbSceneVoidNoArgFn ClimbScene::StartCountdownAndMarkerFunc() {
@@ -1636,8 +1644,9 @@ inline ClimbSceneVoidNoArgFn ClimbScene::StartCountdownAndMarkerFunc() {
 }
 
 ClimbSceneIndexFn gObstacleStateAdvanceFuncs[4] = {
-    ClimbScene::AdvanceTimerThenEnterMoveStateFunc(), ClimbScene::AdvanceMoveToSideEdgeFunc(),
-    ClimbScene::AdvanceTimerFlippingDirectionFunc(), ClimbScene::AdvanceOrbitFunc()};
+    ClimbScene::HandlerForGroup3(HANDLER_ADVANCE_TIMER_THEN_ENTER_MOVE_STATE),
+    ClimbScene::HandlerForGroup3(HANDLER_ADVANCE_MOVE_TO_SIDE_EDGE),
+    ClimbScene::HandlerForGroup4(HANDLER_ADVANCE_TIMER_FLIPPING_DIRECTION), ClimbScene::AdvanceOrbitFunc()};
 
 u8 gFallImageFrameCounts[4] = {4, 4, 5, 5};
 u8 gNeverSelectedSequenceFrameCounts[4] = {9, 6, 4, 120};

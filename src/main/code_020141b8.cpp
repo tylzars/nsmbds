@@ -26,6 +26,27 @@
 #include "main/file_ids.h"
 #include "main/input_repeat.h"
 
+enum {
+    HANDLER_TEXT_RENDERER_INSERT_NICKNAME_TEXT,
+    HANDLER_TEXT_RENDERER_INSERT_THIRD_ARGUMENT_TEXT,
+    HANDLER_TEXT_RENDERER_INSERT_NUMBER_TEXT,
+};
+
+enum {
+    HANDLER_INSERT_NICKNAME_TEXT,
+    HANDLER_INSERT_FOURTH_ARGUMENT_TEXT,
+};
+
+enum {
+    HANDLER_INSERT_THIRD_ARGUMENT_TEXT,
+    HANDLER_INSERT_SECOND_ARGUMENT_TEXT,
+};
+
+enum {
+    HANDLER_INSERT_NUMBER_TEXT,
+    HANDLER_INSERT_FIRST_ARGUMENT_TEXT,
+};
+
 u8 ComputeFirstLineRow(s32 areaHeight, s32 lineCount, s32 lineSpacing) {
     u8 row;
     s32 freeHalf = (areaHeight - (lineCount << 4) - lineSpacing * (lineCount - 1)) / 2;
@@ -821,24 +842,15 @@ void TextMeasurer::ProcessCharacter(DecodedCharacter *decodedCharacter) {
     }
 }
 
-inline TextRendererFn TextRenderer::InsertNicknameTextFunc() {
-    return &TextRenderer::InsertNicknameText;
+inline TextRendererFn TextRenderer::HandlerFor(s32 use) {
+    return use == HANDLER_TEXT_RENDERER_INSERT_NUMBER_TEXT     ? &TextRenderer::InsertNumberText
+           : use == HANDLER_TEXT_RENDERER_INSERT_NICKNAME_TEXT ? &TextRenderer::InsertNicknameText
+                                                               : &TextRenderer::InsertThirdArgumentText;
 }
 
-inline TextRendererFn TextRenderer::InsertThirdArgumentTextFunc() {
-    return &TextRenderer::InsertThirdArgumentText;
-}
-
-inline TextRendererFn TextRenderer::InsertNumberTextFunc() {
-    return &TextRenderer::InsertNumberText;
-}
-
-inline TextMeasurerFn TextMeasurer::InsertNicknameTextFunc() {
-    return &TextMeasurer::InsertNicknameText;
-}
-
-inline TextMeasurerFn TextMeasurer::InsertFourthArgumentTextFunc() {
-    return &TextMeasurer::InsertFourthArgumentText;
+inline TextMeasurerFn TextMeasurer::HandlerForGroup1(s32 use) {
+    return use == HANDLER_INSERT_NICKNAME_TEXT ? &TextMeasurer::InsertNicknameText
+                                               : &TextMeasurer::InsertFourthArgumentText;
 }
 
 inline TextRendererFn TextRenderer::InsertFourthArgumentTextFunc() {
@@ -847,9 +859,12 @@ inline TextRendererFn TextRenderer::InsertFourthArgumentTextFunc() {
 
 void TextMeasurer::ProcessCommand(TextCommand *command) {
     static MeasurerCommandEntry handlerTable[6] = {
-        {1, 0, TextMeasurer::InsertNicknameTextFunc()},      {1, 1, TextMeasurer::InsertNumberTextFunc()},
-        {1, 2, TextMeasurer::InsertFirstArgumentTextFunc()}, {1, 3, TextMeasurer::InsertSecondArgumentTextFunc()},
-        {1, 4, TextMeasurer::InsertThirdArgumentTextFunc()}, {1, 5, TextMeasurer::InsertFourthArgumentTextFunc()},
+        {1, 0, TextMeasurer::HandlerForGroup1(HANDLER_INSERT_NICKNAME_TEXT)},
+        {1, 1, TextMeasurer::HandlerForGroup3(HANDLER_INSERT_NUMBER_TEXT)},
+        {1, 2, TextMeasurer::HandlerForGroup3(HANDLER_INSERT_FIRST_ARGUMENT_TEXT)},
+        {1, 3, TextMeasurer::HandlerForGroup2(HANDLER_INSERT_SECOND_ARGUMENT_TEXT)},
+        {1, 4, TextMeasurer::HandlerForGroup2(HANDLER_INSERT_THIRD_ARGUMENT_TEXT)},
+        {1, 5, TextMeasurer::HandlerForGroup1(HANDLER_INSERT_FOURTH_ARGUMENT_TEXT)},
     };
     u32 commandType = command->mCommandType;
     u32 commandId = command->mCommandId;
@@ -1018,9 +1033,12 @@ void TextRenderer::ProcessCharacter(DecodedCharacter *decodedCharacter) {
 
 void TextRenderer::ProcessCommand(TextCommand *command) {
     static RendererCommandEntry handlerTable[7] = {
-        {1, 0, TextRenderer::InsertNicknameTextFunc()},      {1, 1, TextRenderer::InsertNumberTextFunc()},
-        {1, 2, TextRenderer::InsertFirstArgumentTextFunc()}, {1, 3, TextRenderer::InsertSecondArgumentTextFunc()},
-        {1, 4, TextRenderer::InsertThirdArgumentTextFunc()}, {1, 5, TextRenderer::InsertFourthArgumentTextFunc()},
+        {1, 0, TextRenderer::HandlerFor(HANDLER_TEXT_RENDERER_INSERT_NICKNAME_TEXT)},
+        {1, 1, TextRenderer::HandlerFor(HANDLER_TEXT_RENDERER_INSERT_NUMBER_TEXT)},
+        {1, 2, TextRenderer::InsertFirstArgumentTextFunc()},
+        {1, 3, TextRenderer::InsertSecondArgumentTextFunc()},
+        {1, 4, TextRenderer::HandlerFor(HANDLER_TEXT_RENDERER_INSERT_THIRD_ARGUMENT_TEXT)},
+        {1, 5, TextRenderer::InsertFourthArgumentTextFunc()},
         {0xff, 0, TextRenderer::SetColorIndexFunc()},
     };
     u32 commandType = command->mCommandType;
@@ -1564,24 +1582,17 @@ inline TextRendererFn TextRenderer::InsertFirstArgumentTextFunc() {
     return &TextRenderer::InsertFirstArgumentText;
 }
 
-inline TextMeasurerFn TextMeasurer::InsertThirdArgumentTextFunc() {
-    return &TextMeasurer::InsertThirdArgumentText;
-}
-
-inline TextMeasurerFn TextMeasurer::InsertSecondArgumentTextFunc() {
-    return &TextMeasurer::InsertSecondArgumentText;
+inline TextMeasurerFn TextMeasurer::HandlerForGroup2(s32 use) {
+    return use == HANDLER_INSERT_THIRD_ARGUMENT_TEXT ? &TextMeasurer::InsertThirdArgumentText
+                                                     : &TextMeasurer::InsertSecondArgumentText;
 }
 
 inline TextRendererFn TextRenderer::SetColorIndexFunc() {
     return &TextRenderer::SetColorIndex;
 }
 
-inline TextMeasurerFn TextMeasurer::InsertNumberTextFunc() {
-    return &TextMeasurer::InsertNumberText;
-}
-
-inline TextMeasurerFn TextMeasurer::InsertFirstArgumentTextFunc() {
-    return &TextMeasurer::InsertFirstArgumentText;
+inline TextMeasurerFn TextMeasurer::HandlerForGroup3(s32 use) {
+    return use == HANDLER_INSERT_NUMBER_TEXT ? &TextMeasurer::InsertNumberText : &TextMeasurer::InsertFirstArgumentText;
 }
 
 TileRecord gLineTileRecords[8] = {

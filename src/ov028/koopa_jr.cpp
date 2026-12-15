@@ -2144,144 +2144,63 @@ KoopaJrFn gKoopaJrJumpAirborneEntry;
 KoopaJrFn gKoopaJrProjectileHoldEntry;
 KoopaJrFn gKoopaJrSlowToStopEntry;
 
-inline KoopaJrFn KoopaJr::GetAdvanceJumpStartFunc() {
-    return &KoopaJr::AdvanceJumpStart;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceJumpLandingFunc() {
-    return &KoopaJr::AdvanceJumpLanding;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceGuardFunc() {
-    return &KoopaJr::AdvanceGuard;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceProjectileHoldFunc() {
-    return &KoopaJr::AdvanceProjectileHold;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceSlowToStopFunc() {
-    return &KoopaJr::AdvanceSlowToStop;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceRotateToFaceRightFunc() {
-    return &KoopaJr::AdvanceRotateToFaceRight;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceExitJumpStartFunc() {
-    return &KoopaJr::AdvanceExitJumpStart;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceRunTowardPlayerFunc() {
-    return &KoopaJr::AdvanceRunTowardPlayer;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceJumpThenRunFunc() {
-    return &KoopaJr::AdvanceJumpThenRun;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceKnockedUpFunc() {
-    return &KoopaJr::AdvanceKnockedUp;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceAnimationThenReadyFunc() {
-    return &KoopaJr::AdvanceAnimationThenReady;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceHurtAfterStompFunc() {
-    return &KoopaJr::AdvanceHurtAfterStomp;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceUntilPlayerSignalFunc() {
-    return &KoopaJr::AdvanceUntilPlayerSignal;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceProjectileBeginFunc() {
-    return &KoopaJr::AdvanceProjectileBegin;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceAnimationAfterSignalFunc() {
-    return &KoopaJr::AdvanceAnimationAfterSignal;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceEndAfterTimerFunc() {
-    return &KoopaJr::AdvanceEndAfterTimer;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceIntroFunc() {
-    return &KoopaJr::AdvanceIntro;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceRunOffAndEndFunc() {
-    return &KoopaJr::AdvanceRunOffAndEnd;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceRunAtFixedSpeedFunc() {
-    return &KoopaJr::AdvanceRunAtFixedSpeed;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceStunnedFunc() {
-    return &KoopaJr::AdvanceStunned;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceGuardEndFunc() {
-    return &KoopaJr::AdvanceGuardEnd;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceJumpAirborneFunc() {
-    return &KoopaJr::AdvanceJumpAirborne;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceDefeatGroundContactsFunc() {
-    return &KoopaJr::AdvanceDefeatGroundContacts;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceJumpOutOfViewFunc() {
-    return &KoopaJr::AdvanceJumpOutOfView;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceReadyFunc() {
-    return &KoopaJr::AdvanceReady;
-}
-
-inline KoopaJrFn KoopaJr::GetAdvanceProjectileThrowFunc() {
-    return &KoopaJr::AdvanceProjectileThrow;
-}
-
 struct Init {
     Init() {
-        gKoopaJrIntroEntry = KoopaJr::GetAdvanceIntroFunc();
-        gKoopaJrReadyEntry = KoopaJr::GetAdvanceReadyFunc();
-        gKoopaJrJumpThenRunEntry = KoopaJr::GetAdvanceJumpThenRunFunc();
-        gKoopaJrRunAtFixedSpeedEntry = KoopaJr::GetAdvanceRunAtFixedSpeedFunc();
-        gKoopaJrRunTowardPlayerEntry = KoopaJr::GetAdvanceRunTowardPlayerFunc();
-        gKoopaJrSlowToStopEntry = KoopaJr::GetAdvanceSlowToStopFunc();
-        gKoopaJrJumpStartEntry = KoopaJr::GetAdvanceJumpStartFunc();
-        gKoopaJrJumpAirborneEntry = KoopaJr::GetAdvanceJumpAirborneFunc();
-        gKoopaJrJumpLandingEntry = KoopaJr::GetAdvanceJumpLandingFunc();
-        gKoopaJrProjectileBeginEntry = KoopaJr::GetAdvanceProjectileBeginFunc();
-        gKoopaJrProjectileHoldEntry = KoopaJr::GetAdvanceProjectileHoldFunc();
-        gKoopaJrProjectileThrowEntry = KoopaJr::GetAdvanceProjectileThrowFunc();
-        gKoopaJrGuardEntry = KoopaJr::GetAdvanceGuardFunc();
+        const KoopaJrFn &advanceJumpStart = &KoopaJr::AdvanceJumpStart;
+        const KoopaJrFn &advanceJumpLanding = &KoopaJr::AdvanceJumpLanding;
+        const KoopaJrFn &advanceGuard = &KoopaJr::AdvanceGuard;
+        const KoopaJrFn &advanceProjectileHold = &KoopaJr::AdvanceProjectileHold;
+        const KoopaJrFn &advanceSlowToStop = &KoopaJr::AdvanceSlowToStop;
+        const KoopaJrFn &advanceRotateToFaceRight = &KoopaJr::AdvanceRotateToFaceRight;
+        const KoopaJrFn &advanceExitJumpStart = &KoopaJr::AdvanceExitJumpStart;
+        const KoopaJrFn &advanceRunTowardPlayer = &KoopaJr::AdvanceRunTowardPlayer;
+        const KoopaJrFn &advanceJumpThenRun = &KoopaJr::AdvanceJumpThenRun;
+        const KoopaJrFn &advanceKnockedUp = &KoopaJr::AdvanceKnockedUp;
+        const KoopaJrFn &advanceAnimationThenReady = &KoopaJr::AdvanceAnimationThenReady;
+        const KoopaJrFn &advanceHurtAfterStomp = &KoopaJr::AdvanceHurtAfterStomp;
+        const KoopaJrFn &advanceUntilPlayerSignal = &KoopaJr::AdvanceUntilPlayerSignal;
+        const KoopaJrFn &advanceProjectileBegin = &KoopaJr::AdvanceProjectileBegin;
+        const KoopaJrFn &advanceAnimationAfterSignal = &KoopaJr::AdvanceAnimationAfterSignal;
+        const KoopaJrFn &advanceEndAfterTimer = &KoopaJr::AdvanceEndAfterTimer;
+        const KoopaJrFn &advanceIntro = &KoopaJr::AdvanceIntro;
+        const KoopaJrFn &advanceRunOffAndEnd = &KoopaJr::AdvanceRunOffAndEnd;
+        const KoopaJrFn &advanceRunAtFixedSpeed = &KoopaJr::AdvanceRunAtFixedSpeed;
+        const KoopaJrFn &advanceStunned = &KoopaJr::AdvanceStunned;
+        const KoopaJrFn &advanceGuardEnd = &KoopaJr::AdvanceGuardEnd;
+        const KoopaJrFn &advanceJumpAirborne = &KoopaJr::AdvanceJumpAirborne;
+        const KoopaJrFn &advanceDefeatGroundContacts = &KoopaJr::AdvanceDefeatGroundContacts;
+        const KoopaJrFn &advanceJumpOutOfView = &KoopaJr::AdvanceJumpOutOfView;
+        const KoopaJrFn &advanceReady = &KoopaJr::AdvanceReady;
+        const KoopaJrFn &advanceProjectileThrow = &KoopaJr::AdvanceProjectileThrow;
+        gKoopaJrIntroEntry = advanceIntro;
+        gKoopaJrReadyEntry = advanceReady;
+        gKoopaJrJumpThenRunEntry = advanceJumpThenRun;
+        gKoopaJrRunAtFixedSpeedEntry = advanceRunAtFixedSpeed;
+        gKoopaJrRunTowardPlayerEntry = advanceRunTowardPlayer;
+        gKoopaJrSlowToStopEntry = advanceSlowToStop;
+        gKoopaJrJumpStartEntry = advanceJumpStart;
+        gKoopaJrJumpAirborneEntry = advanceJumpAirborne;
+        gKoopaJrJumpLandingEntry = advanceJumpLanding;
+        gKoopaJrProjectileBeginEntry = advanceProjectileBegin;
+        gKoopaJrProjectileHoldEntry = advanceProjectileHold;
+        gKoopaJrProjectileThrowEntry = advanceProjectileThrow;
+        gKoopaJrGuardEntry = advanceGuard;
+        gKoopaJrGuardEndEntry = advanceGuardEnd;
+        gKoopaJrKnockedUpEntry = advanceKnockedUp;
+        gKoopaJrStunnedEntry = advanceStunned;
+        gKoopaJrHurtAfterStompEntry = advanceHurtAfterStomp;
+        gKoopaJrAnimationThenReadyEntry = advanceAnimationThenReady;
+        gKoopaJrDefeatGroundContactsEntry = advanceDefeatGroundContacts;
+        gKoopaJrAnimationAfterSignalEntry = advanceAnimationAfterSignal;
+        gKoopaJrUntilPlayerSignalEntry = advanceUntilPlayerSignal;
+        gKoopaJrRotateToFaceRightEntry = advanceRotateToFaceRight;
+        gKoopaJrExitJumpStartEntry = advanceExitJumpStart;
+        gKoopaJrJumpOutOfViewEntry = advanceJumpOutOfView;
+        gKoopaJrEndAfterTimerEntry = advanceEndAfterTimer;
+        gKoopaJrRunOffAndEndEntry = advanceRunOffAndEnd;
     }
 };
+
 static Init sInit;
 
-struct EntryInit {
-    EntryInit() {
-        gKoopaJrGuardEndEntry = KoopaJr::GetAdvanceGuardEndFunc();
-        gKoopaJrKnockedUpEntry = KoopaJr::GetAdvanceKnockedUpFunc();
-        gKoopaJrStunnedEntry = KoopaJr::GetAdvanceStunnedFunc();
-        gKoopaJrHurtAfterStompEntry = KoopaJr::GetAdvanceHurtAfterStompFunc();
-        gKoopaJrAnimationThenReadyEntry = KoopaJr::GetAdvanceAnimationThenReadyFunc();
-        gKoopaJrDefeatGroundContactsEntry = KoopaJr::GetAdvanceDefeatGroundContactsFunc();
-        gKoopaJrAnimationAfterSignalEntry = KoopaJr::GetAdvanceAnimationAfterSignalFunc();
-        gKoopaJrUntilPlayerSignalEntry = KoopaJr::GetAdvanceUntilPlayerSignalFunc();
-        gKoopaJrRotateToFaceRightEntry = KoopaJr::GetAdvanceRotateToFaceRightFunc();
-        gKoopaJrExitJumpStartEntry = KoopaJr::GetAdvanceExitJumpStartFunc();
-        gKoopaJrJumpOutOfViewEntry = KoopaJr::GetAdvanceJumpOutOfViewFunc();
-        gKoopaJrEndAfterTimerEntry = KoopaJr::GetAdvanceEndAfterTimerFunc();
-        gKoopaJrRunOffAndEndEntry = KoopaJr::GetAdvanceRunOffAndEndFunc();
-    }
-};
-static EntryInit sEntryInit;
+static u8 sUnreadByte;

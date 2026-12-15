@@ -1691,19 +1691,19 @@ gLinkLevel1Tiles0 kind:data(any) addr:0x0203bedc
 gLinkLevel0Tiles0 kind:data(any) addr:0x0203bf1c
 gLinkLevel3Tiles1 kind:data(word[16]) addr:0x0203bf5c
 gConnectionObjPalette kind:data(word[8]) addr:0x0203bf9c
-@2193 kind:data(any) addr:0x0203bfbc local
-@2938 kind:data(any) addr:0x0203bfc4 local
-@2968 kind:data(any) addr:0x0203bfcc local
-@2217 kind:data(any) addr:0x0203bfd4 local
-@2187 kind:data(any) addr:0x0203bfdc local
-@2211 kind:data(any) addr:0x0203bfe4 local
-@2205 kind:data(any) addr:0x0203bfec local
-@2944 kind:data(any) addr:0x0203bff4 local
-@2199 kind:data(any) addr:0x0203bffc local
-@2956 kind:data(any) addr:0x0203c004 local
-@2950 kind:data(any) addr:0x0203c00c local
-@2962 kind:data(any) addr:0x0203c014 local
-@2974 kind:data(any) addr:0x0203c01c local
+@2196 kind:data(any) addr:0x0203bfbc local
+@2931 kind:data(any) addr:0x0203bfc4 local
+@2951 kind:data(any) addr:0x0203bfcc local
+@2210 kind:data(any) addr:0x0203bfd4 local
+@2195 kind:data(any) addr:0x0203bfdc local
+@2204 kind:data(any) addr:0x0203bfe4 local
+@2203 kind:data(any) addr:0x0203bfec local
+@2937 kind:data(any) addr:0x0203bff4 local
+@2197 kind:data(any) addr:0x0203bffc local
+@2944 kind:data(any) addr:0x0203c004 local
+@2938 kind:data(any) addr:0x0203c00c local
+@2950 kind:data(any) addr:0x0203c014 local
+@2957 kind:data(any) addr:0x0203c01c local
 _ZTV11EntryParser kind:data(any) addr:0x0203c024
 _ZTV16TextRenderCanvas kind:data(any) addr:0x0203c034
 gOptionTileRecords kind:data(any) addr:0x0203c044
@@ -1715,13 +1715,13 @@ _ZTV12ArgumentText kind:data(any) addr:0x0203c0e4
 _ZTV10TextBuffer kind:data(any) addr:0x0203c10c
 _ZTV12NicknameText kind:data(any) addr:0x0203c134
 _ZTV10CanvasText kind:data(any) addr:0x0203c15c
-handlerTable$2223 kind:data(any) addr:0x0203c184 local
+handlerTable$2216 kind:data(any) addr:0x0203c184 local
 gLineTileRecords kind:data(any) addr:0x0203c1e4
-handlerTable$2439 kind:data(word[28]) addr:0x0203c244 local
-@1024 kind:data(any) addr:0x0203c2b4 local
-@992 kind:data(any) addr:0x0203c2bc local
-@1080 kind:data(any) addr:0x0203c2c4 local
-@1038 kind:data(any) addr:0x0203c2cc local
+handlerTable$2432 kind:data(word[28]) addr:0x0203c244 local
+@1028 kind:data(any) addr:0x0203c2b4 local
+@996 kind:data(any) addr:0x0203c2bc local
+@1084 kind:data(any) addr:0x0203c2c4 local
+@1042 kind:data(any) addr:0x0203c2cc local
 _ZTV9TextPanel kind:data(any) addr:0x0203c2d4
 gRenderedTextIndex kind:data(byte[2]) addr:0x0203c30c
 gGlyphWidthTable kind:data(word[97]) addr:0x0203c310
@@ -1739,24 +1739,24 @@ _ZTV11ModelRender kind:data(word[8]) addr:0x0203c514
 _ZTV13SegmentedLine kind:data(any) addr:0x0203c554
 _ZTV12StraightLine kind:data(any) addr:0x0203c568
 _ZTV4Line kind:data(word[5]) addr:0x0203c57c
-@2430 kind:data(any) addr:0x0203c590 local
-@2432 kind:data(any) addr:0x0203c598 local
-@2442 kind:data(any) addr:0x0203c5a0 local
-@2462 kind:data(any) addr:0x0203c5a8 local
-@2460 kind:data(any) addr:0x0203c5b0 local
-@2458 kind:data(any) addr:0x0203c5b8 local
-@2456 kind:data(any) addr:0x0203c5c0 local
-@2454 kind:data(any) addr:0x0203c5c8 local
-@2452 kind:data(any) addr:0x0203c5d0 local
-@2446 kind:data(any) addr:0x0203c5d8 local
-@2464 kind:data(any) addr:0x0203c5e0 local
-@2448 kind:data(any) addr:0x0203c5e8 local
-@2444 kind:data(any) addr:0x0203c5f0 local
-@2450 kind:data(any) addr:0x0203c5f8 local
-@2440 kind:data(any) addr:0x0203c600 local
-@2438 kind:data(any) addr:0x0203c608 local
-@2436 kind:data(any) addr:0x0203c610 local
-@2434 kind:data(any) addr:0x0203c618 local
+@2431 kind:data(any) addr:0x0203c590 local
+@2433 kind:data(any) addr:0x0203c598 local
+@2443 kind:data(any) addr:0x0203c5a0 local
+@2463 kind:data(any) addr:0x0203c5a8 local
+@2461 kind:data(any) addr:0x0203c5b0 local
+@2459 kind:data(any) addr:0x0203c5b8 local
+@2457 kind:data(any) addr:0x0203c5c0 local
+@2455 kind:data(any) addr:0x0203c5c8 local
+@2453 kind:data(any) addr:0x0203c5d0 local
+@2447 kind:data(any) addr:0x0203c5d8 local
+@2465 kind:data(any) addr:0x0203c5e0 local
+@2449 kind:data(any) addr:0x0203c5e8 local
+@2445 kind:data(any) addr:0x0203c5f0 local
+@2451 kind:data(any) addr:0x0203c5f8 local
+@2441 kind:data(any) addr:0x0203c600 local
+@2439 kind:data(any) addr:0x0203c608 local
+@2437 kind:data(any) addr:0x0203c610 local
+@2435 kind:data(any) addr:0x0203c618 local
 _ZTV14LineAttachment kind:data(any) addr:0x0203c620
 _ZTV10CircleLine kind:data(any) addr:0x0203c630
 _ZTV9AngleLine kind:data(any) addr:0x0203c64c

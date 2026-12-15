@@ -227,8 +227,7 @@ public:
     static CatcherSceneFn AdvanceTimerThenEnterFromSideFunc();
     static CatcherSceneFn HandlerForGroup1(s32 use);
     static CatcherSceneFn HandlerForGroup2(s32 use);
-    static CatcherSceneFn AdvanceOrbitFunc();
-    static CatcherSceneFn AdvanceLowerThenEnterRiseFunc();
+    static CatcherSceneFn HandlerForGroup4(s32 use);
     static CatcherSceneFn HandlerForGroup3(s32 use);
     static CatcherSceneFn AdvanceFallUntilGroundFunc();
 

@@ -24,6 +24,11 @@
 #include "ov000/course_scene.h"
 
 enum {
+    HANDLER_ADVANCE_SQUASH,
+    HANDLER_ADVANCE_INTRO_END,
+};
+
+enum {
     HANDLER_ADVANCE_CIRCLE_AND_SWOOP,
     HANDLER_ADVANCE_INTRO_LIGHTNING,
 };
@@ -1610,7 +1615,7 @@ inline ThunderJugemFn ThunderJugem::HandlerForGroup2(s32 use) {
 }
 
 const s32 gKnockBackVelocityXBySignBit[2] = {0x2000, -0x2000};
-ThunderJugemFn gIntroEndFuncEntry = ThunderJugem::AdvanceIntroEndFunc();
+ThunderJugemFn gIntroEndFuncEntry = ThunderJugem::HandlerForGroup4(HANDLER_ADVANCE_INTRO_END);
 inline ThunderJugemFn ThunderJugem::AdvanceFlyThenThrowFunc() {
     return &ThunderJugem::AdvanceFlyThenThrow;
 }
@@ -1644,17 +1649,13 @@ const u8 gDefeatBounceVolumeByCount[4] = {0x7f, 0x46, 0x28, 0};
 const TileBoundsRecord gThunderJugemSideBounds = {1, 0x8000, 0, {0x10000}};
 const u8 gAttackKindByTableIndex[12] = {0, 0, 2, 0, 0, 1, 0, 1, 0, 2, 0, 1};
 const s32 gSwoopKind2TargetVelocityX[2] = {0x3c00, -0x3c00};
-inline ThunderJugemFn ThunderJugem::AdvanceSquashFunc() {
-    return &ThunderJugem::AdvanceSquash;
+inline ThunderJugemFn ThunderJugem::HandlerForGroup4(s32 use) {
+    return use == HANDLER_ADVANCE_SQUASH ? &ThunderJugem::AdvanceSquash : &ThunderJugem::AdvanceIntroEnd;
 }
 
 ThunderJugemFn gKnockBackSpinFuncEntry = ThunderJugem::HandlerForGroup3(HANDLER_ADVANCE_KNOCK_BACK_SPIN);
 const s32 gSpinTargetVelocityXByFacing[2] = {0x1800, -0x1800};
-inline ThunderJugemFn ThunderJugem::AdvanceIntroEndFunc() {
-    return &ThunderJugem::AdvanceIntroEnd;
-}
-
-ThunderJugemFn gSquashFuncEntry = ThunderJugem::AdvanceSquashFunc();
+ThunderJugemFn gSquashFuncEntry = ThunderJugem::HandlerForGroup4(HANDLER_ADVANCE_SQUASH);
 const s32 gThrowEndTargetVelocityX[2] = {0x3000, -0x3000};
 const s32 gEmitterOffsetXBySignBit[2] = {0xe000, -0xe000};
 const s16 gAngleYBySide[2] = {0x4000, -0x4000};

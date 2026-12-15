@@ -162,6 +162,27 @@ s32 MultiClimbScene::TryInitOnCreate() {
 #define MULTI_CLIMB_FOLLOWER_MAX_AMPLITUDE_Y 65536
 #include "registers.h"
 
+enum {
+    HANDLER_ADVANCE_MOVE_TO_SIDE_EDGE,
+    HANDLER_ADVANCE_MIC_FLY_UNTIL_TOP,
+    HANDLER_ADVANCE_TIMER_THEN_SET_CRASH_END_IMAGES,
+};
+
+enum {
+    HANDLER_ADVANCE_COUNTDOWN_THEN_START_RUN,
+    HANDLER_ADVANCE_COUNTER_THEN_SHOW_RANK_MESSAGE,
+};
+
+enum {
+    HANDLER_ADVANCE_TIMER_THEN_ENTER_MOVE_STATE,
+    HANDLER_ADVANCE_RISE_THEN_STAND_AT_TOP,
+};
+
+enum {
+    HANDLER_ENTER_FLY_STATE_WHEN_HURT_IMAGES_END,
+    HANDLER_ADVANCE_FALL_UNTIL_GROUND,
+};
+
 const u16 gMultiObstacleOrbitStartAngles[4] = {0, 0x4000, 0x8000, 0xc000};
 const s32 gMultiStartXAndSpacingByCount[10] = {0, 0, 0, 0, 0x50, 0x60, 0x30, 0x50, 0x20, 0x40};
 u8 gMultiTopNotFirstImageFrameCounts[4] = {9, 6, 4, 0x78};
@@ -1784,16 +1805,10 @@ void MultiClimbScene::AdvanceMicPrompt() {
     }
 }
 
-inline MultiClimbSceneIndexFn MultiClimbScene::AdvanceMoveToSideEdgeFunc() {
-    return &MultiClimbScene::AdvanceMoveToSideEdge;
-}
-
-inline MultiClimbSceneIndexFn MultiClimbScene::AdvanceMicFlyUntilTopFunc() {
-    return &MultiClimbScene::AdvanceMicFlyUntilTop;
-}
-
-inline MultiClimbSceneIndexFn MultiClimbScene::AdvanceTimerThenSetCrashEndImagesFunc() {
-    return &MultiClimbScene::AdvanceTimerThenSetCrashEndImages;
+inline MultiClimbSceneIndexFn MultiClimbScene::HandlerForGroup5(s32 use) {
+    return use == HANDLER_ADVANCE_TIMER_THEN_SET_CRASH_END_IMAGES ? &MultiClimbScene::AdvanceTimerThenSetCrashEndImages
+           : use == HANDLER_ADVANCE_MOVE_TO_SIDE_EDGE             ? &MultiClimbScene::AdvanceMoveToSideEdge
+                                                                  : &MultiClimbScene::AdvanceMicFlyUntilTop;
 }
 
 inline MultiClimbSceneVoidS32S32ArgFn MultiClimbScene::EnterMicStateOrAdvanceOffsetsFunc() {
@@ -1808,32 +1823,23 @@ inline MultiClimbSceneVoidS32S32ArgFn MultiClimbScene::EnterFollowStateAtPlayerF
     return &MultiClimbScene::EnterFollowStateAtPlayer;
 }
 
-inline MultiClimbSceneVoidNoArgFn MultiClimbScene::AdvanceCountdownThenStartRunFunc() {
-    return &MultiClimbScene::AdvanceCountdownThenStartRun;
-}
-
-inline MultiClimbSceneVoidNoArgFn MultiClimbScene::AdvanceCounterThenShowRankMessageFunc() {
-    return &MultiClimbScene::AdvanceCounterThenShowRankMessage;
+inline MultiClimbSceneVoidNoArgFn MultiClimbScene::HandlerForGroup6(s32 use) {
+    return use == HANDLER_ADVANCE_COUNTDOWN_THEN_START_RUN ? &MultiClimbScene::AdvanceCountdownThenStartRun
+                                                           : &MultiClimbScene::AdvanceCounterThenShowRankMessage;
 }
 
 u8 gMultiCrashImages[8] = {0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0xf, 0};
 
-inline MultiClimbSceneIndexFn MultiClimbScene::AdvanceTimerThenEnterMoveStateFunc() {
-    return &MultiClimbScene::AdvanceTimerThenEnterMoveState;
-}
-
-inline MultiClimbSceneIndexFn MultiClimbScene::AdvanceRiseThenStandAtTopFunc() {
-    return &MultiClimbScene::AdvanceRiseThenStandAtTop;
+inline MultiClimbSceneIndexFn MultiClimbScene::HandlerForGroup7(s32 use) {
+    return use == HANDLER_ADVANCE_TIMER_THEN_ENTER_MOVE_STATE ? &MultiClimbScene::AdvanceTimerThenEnterMoveState
+                                                              : &MultiClimbScene::AdvanceRiseThenStandAtTop;
 }
 
 u8 gMultiTopFirstImages[8] = {0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19};
 
-inline MultiClimbSceneIndexFn MultiClimbScene::EnterFlyStateWhenHurtImagesEndFunc() {
-    return &MultiClimbScene::EnterFlyStateWhenHurtImagesEnd;
-}
-
-inline MultiClimbSceneIndexFn MultiClimbScene::AdvanceFallUntilGroundFunc() {
-    return &MultiClimbScene::AdvanceFallUntilGround;
+inline MultiClimbSceneIndexFn MultiClimbScene::HandlerForGroup8(s32 use) {
+    return use == HANDLER_ENTER_FLY_STATE_WHEN_HURT_IMAGES_END ? &MultiClimbScene::EnterFlyStateWhenHurtImagesEnd
+                                                               : &MultiClimbScene::AdvanceFallUntilGround;
 }
 
 u8 gMultiTopFirstImageFrameCounts[8] = {6, 1, 2, 5, 0xd, 2, 4, 8};
@@ -1845,20 +1851,26 @@ inline MultiClimbSceneIndexFn MultiClimbScene::AdvanceOrbitFunc() {
 u8 gMultiCrashImageFrameCounts[8] = {2, 4, 6, 6, 4, 4, 0x78, 0};
 
 MultiClimbSceneVoidNoArgFn gMultiClimbStateAdvanceFuncs[4] = {
-    MultiClimbScene::StartCountdownAndLocalMarkerFunc(), MultiClimbScene::AdvanceCountdownThenStartRunFunc(),
-    MultiClimbScene::EnterEndStateOrAdvanceRunFunc(), MultiClimbScene::AdvanceCounterThenShowRankMessageFunc()};
+    MultiClimbScene::StartCountdownAndLocalMarkerFunc(),
+    MultiClimbScene::HandlerForGroup6(HANDLER_ADVANCE_COUNTDOWN_THEN_START_RUN),
+    MultiClimbScene::EnterEndStateOrAdvanceRunFunc(),
+    MultiClimbScene::HandlerForGroup6(HANDLER_ADVANCE_COUNTER_THEN_SHOW_RANK_MESSAGE)};
 
 MultiClimbSceneIndexFn gMultiPlayerStateAdvanceFuncs[6] = {
-    MultiClimbScene::EnterFlyStateAfterCountdownFunc(), MultiClimbScene::AdvanceMicFlyUntilTopFunc(),
-    MultiClimbScene::AdvanceRiseThenStandAtTopFunc(),   MultiClimbScene::EnterFlyStateWhenHurtImagesEndFunc(),
-    MultiClimbScene::AdvanceFallUntilGroundFunc(),      MultiClimbScene::AdvanceTimerThenSetCrashEndImagesFunc()};
+    MultiClimbScene::EnterFlyStateAfterCountdownFunc(),
+    MultiClimbScene::HandlerForGroup5(HANDLER_ADVANCE_MIC_FLY_UNTIL_TOP),
+    MultiClimbScene::HandlerForGroup7(HANDLER_ADVANCE_RISE_THEN_STAND_AT_TOP),
+    MultiClimbScene::HandlerForGroup8(HANDLER_ENTER_FLY_STATE_WHEN_HURT_IMAGES_END),
+    MultiClimbScene::HandlerForGroup8(HANDLER_ADVANCE_FALL_UNTIL_GROUND),
+    MultiClimbScene::HandlerForGroup5(HANDLER_ADVANCE_TIMER_THEN_SET_CRASH_END_IMAGES)};
 
 MultiClimbSceneVoidS32S32ArgFn gMultiFollowerStateAdvanceFuncs[3] = {
     MultiClimbScene::EnterFollowStateAtPlayerFunc(), MultiClimbScene::EnterMicStateOrAdvanceOffsetsFunc(),
     MultiClimbScene::AdvanceMicStateStepsFunc()};
 
 MultiClimbSceneIndexFn gMultiObstacleStateAdvanceFuncs[4] = {
-    MultiClimbScene::AdvanceTimerThenEnterMoveStateFunc(), MultiClimbScene::AdvanceMoveToSideEdgeFunc(),
+    MultiClimbScene::HandlerForGroup7(HANDLER_ADVANCE_TIMER_THEN_ENTER_MOVE_STATE),
+    MultiClimbScene::HandlerForGroup5(HANDLER_ADVANCE_MOVE_TO_SIDE_EDGE),
     MultiClimbScene::AdvanceTimerFlippingDirectionFunc(), MultiClimbScene::AdvanceOrbitFunc()};
 
 u8 *gMultiPlayerSequenceFrameCounts[8] = {gMultiStartImageFrameCounts,       gMultiFlyImageFrameCounts,

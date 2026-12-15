@@ -1094,14 +1094,11 @@ public:
     void RefreshCellTiles();
     void ResetCellTiles();
     static ValueGaugeVoidNoArgFn AdvanceLaunchIconsFunc();
-    static ValueGaugeVoidNoArgFn AdvanceSlideInFunc();
-    static ValueGaugeVoidNoArgFn AdvanceSlideOutFunc();
+    static ValueGaugeVoidNoArgFn HandlerForGroup1(s32 use);
     static ValueGaugeEnterFn EnterHiddenStateFunc();
     static ValueGaugeCreateFn CreateContentAtIconFunc();
     static ValueGaugeEnterFn EnterBlinkAnchorStateFunc();
-    static ValueGaugeVoidNoArgFn AdvanceRiseToSlotValueFunc();
-    static ValueGaugeVoidNoArgFn AdvanceSlideInOnColorTimerFunc();
-    static ValueGaugeVoidNoArgFn AdvanceBlinkAnchorFunc();
+    static ValueGaugeVoidNoArgFn HandlerForGroup2(s32 use);
     static ValueGaugeCreateFn CreateContentWithVelocityAtIconFunc();
     static ValueGaugeEnterFn EnterSlideInStateFunc();
     static ValueGaugeVoidNoArgFn AdvanceFollowAnchorOffsetFunc();

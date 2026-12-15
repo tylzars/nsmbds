@@ -68,18 +68,16 @@ public:
     const FloaterFn &HandlerForGroup1(s32 use);
     const FloaterFn &GetNopHandlerFromStartFlyAway();
     const FloaterFn &HandlerForGroup5(s32 use);
-    const FloaterFn &GetAdvanceWaveAcrossFunc();
+    static const FloaterFn &HandlerForGroup9(s32 use);
     const FloaterFn &GetAdvanceReflectVerticallyFunc();
-    const FloaterFn &GetAdvanceReflectInFixedBoxFunc();
     const FloaterFn &GetAdvanceVShapeShuttleFunc();
     const FloaterFn &HandlerForGroup3(s32 use);
     const FloaterFn &HandlerForGroup6(s32 use);
     const FloaterFn &GetAdvanceEdgesClockwiseFunc();
     const FloaterFn &HandlerForGroup4(s32 use);
     const FloaterFn &HandlerForGroup7(s32 use);
-    const FloaterFn &GetNopHandlerFromDrawModelUnlessParked();
     static const FloaterFn &GetNopHandlerFromStartParkedFloaterFromLateRecords();
-    static const FloaterFn &GetNopHandlerFromStartParkedFloaterFromEarlyRecords();
+    static const FloaterFn &HandlerForGroup8(s32 use);
     static const FloaterFn &HandlerForGroup2(s32 use);
 
     /* 30 */ FloaterFn mHandlerFunc;

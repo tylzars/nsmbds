@@ -448,162 +448,76 @@ MultiCatcherSceneFn gEllipseStepAdvanceFuncs[3];
 
 MultiCatcherSceneFn gMultiRunnerStateAdvanceFuncs[5];
 
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceRunLeftFunc() {
-    return &MultiCatcherScene::AdvanceRunLeft;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceRectangleMoveAndSoundFunc() {
-    return &MultiCatcherScene::AdvanceRectangleMoveAndSound;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceTwoAngleMoveAndSoundFunc() {
-    return &MultiCatcherScene::AdvanceTwoAngleMoveAndSound;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetStartFallIntoRectangleFunc() {
-    return &MultiCatcherScene::StartFallIntoRectangle;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetRemoveShotFunc() {
-    return &MultiCatcherScene::RemoveShot;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetEnterRandomEndMoveFunc() {
-    return &MultiCatcherScene::EnterRandomEndMove;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceLandedThenEnterGroundMoveFunc() {
-    return &MultiCatcherScene::AdvanceLandedThenEnterGroundMove;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceUntilGrabbedThenEnterDragFunc() {
-    return &MultiCatcherScene::AdvanceUntilGrabbedThenEnterDrag;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceFallIntoTwoAngleOrbitFunc() {
-    return &MultiCatcherScene::AdvanceFallIntoTwoAngleOrbit;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetShowAndEnterStandFunc() {
-    return &MultiCatcherScene::ShowAndEnterStand;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceFallIntoEllipseFunc() {
-    return &MultiCatcherScene::AdvanceFallIntoEllipse;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceRunRightFunc() {
-    return &MultiCatcherScene::AdvanceRunRight;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceTimerThenFlyUpAndOutFunc() {
-    return &MultiCatcherScene::AdvanceTimerThenFlyUpAndOut;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetStartFallIntoEllipseFunc() {
-    return &MultiCatcherScene::StartFallIntoEllipse;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceEllipseMoveAndSoundFunc() {
-    return &MultiCatcherScene::AdvanceEllipseMoveAndSound;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetStartFallIntoTwoAngleOrbitFunc() {
-    return &MultiCatcherScene::StartFallIntoTwoAngleOrbit;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceRectangleCycleFunc() {
-    return &MultiCatcherScene::AdvanceRectangleCycle;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceDragThenLaunchOnReleaseFunc() {
-    return &MultiCatcherScene::AdvanceDragThenLaunchOnRelease;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceEllipseOrbitFunc() {
-    return &MultiCatcherScene::AdvanceEllipseOrbit;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceDropCaughtShotsFunc() {
-    return &MultiCatcherScene::AdvanceDropCaughtShots;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceFallIntoRectangleFunc() {
-    return &MultiCatcherScene::AdvanceFallIntoRectangle;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceFallUntilGroundFunc() {
-    return &MultiCatcherScene::AdvanceFallUntilGround;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceFlightThenEnterFallFunc() {
-    return &MultiCatcherScene::AdvanceFlightThenEnterFall;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceFallAndAddValueFunc() {
-    return &MultiCatcherScene::AdvanceFallAndAddValue;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceTimerThenEnterLayoutMoveFunc() {
-    return &MultiCatcherScene::AdvanceTimerThenEnterLayoutMove;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceGroundMoveThenEnterRemoveFunc() {
-    return &MultiCatcherScene::AdvanceGroundMoveThenEnterRemove;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceTimerThenFlyToTargetFunc() {
-    return &MultiCatcherScene::AdvanceTimerThenFlyToTarget;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceStandOrEndPoseImagesFunc() {
-    return &MultiCatcherScene::AdvanceStandOrEndPoseImages;
-}
-
-inline MultiCatcherSceneFn MultiCatcherScene::GetAdvanceTwoAngleOrbitFunc() {
-    return &MultiCatcherScene::AdvanceTwoAngleOrbit;
-}
-
 struct Init {
     Init() {
-        gMultiThrownShotStateAdvanceFuncs[0] = MultiCatcherScene::GetAdvanceUntilGrabbedThenEnterDragFunc();
-        gMultiThrownShotStateAdvanceFuncs[1] = MultiCatcherScene::GetAdvanceDragThenLaunchOnReleaseFunc();
-        gMultiThrownShotStateAdvanceFuncs[2] = MultiCatcherScene::GetAdvanceFlightThenEnterFallFunc();
-        gMultiThrownShotStateAdvanceFuncs[3] = MultiCatcherScene::GetAdvanceFallUntilGroundFunc();
-        gMultiThrownShotStateAdvanceFuncs[4] = MultiCatcherScene::GetAdvanceLandedThenEnterGroundMoveFunc();
-        gMultiThrownShotStateAdvanceFuncs[5] = MultiCatcherScene::GetAdvanceGroundMoveThenEnterRemoveFunc();
-        gMultiThrownShotStateAdvanceFuncs[6] = MultiCatcherScene::GetRemoveShotFunc();
-        gMultiThrownShotStateAdvanceFuncs[7] = MultiCatcherScene::GetAdvanceFallAndAddValueFunc();
-        gMultiCatcherStateAdvanceFuncs[0] = MultiCatcherScene::GetAdvanceTimerThenEnterLayoutMoveFunc();
-        gMultiCatcherStateAdvanceFuncs[1] = MultiCatcherScene::GetAdvanceEllipseMoveAndSoundFunc();
-        gMultiCatcherStateAdvanceFuncs[2] = MultiCatcherScene::GetAdvanceRectangleMoveAndSoundFunc();
-        gMultiCatcherStateAdvanceFuncs[3] = MultiCatcherScene::GetAdvanceTwoAngleMoveAndSoundFunc();
-        gMultiCatcherStateAdvanceFuncs[4] = MultiCatcherScene::GetAdvanceTimerThenFlyToTargetFunc();
-        gMultiCatcherStateAdvanceFuncs[5] = MultiCatcherScene::GetAdvanceDropCaughtShotsFunc();
-        gMultiCatcherStateAdvanceFuncs[6] = MultiCatcherScene::GetAdvanceTimerThenFlyUpAndOutFunc();
+        const MultiCatcherSceneFn &advanceRunLeft = &MultiCatcherScene::AdvanceRunLeft;
+        const MultiCatcherSceneFn &advanceRectangleMoveAndSound = &MultiCatcherScene::AdvanceRectangleMoveAndSound;
+        const MultiCatcherSceneFn &advanceTwoAngleMoveAndSound = &MultiCatcherScene::AdvanceTwoAngleMoveAndSound;
+        const MultiCatcherSceneFn &startFallIntoRectangle = &MultiCatcherScene::StartFallIntoRectangle;
+        const MultiCatcherSceneFn &removeShot = &MultiCatcherScene::RemoveShot;
+        const MultiCatcherSceneFn &enterRandomEndMove = &MultiCatcherScene::EnterRandomEndMove;
+        const MultiCatcherSceneFn &advanceLandedThenEnterGroundMove =
+            &MultiCatcherScene::AdvanceLandedThenEnterGroundMove;
+        const MultiCatcherSceneFn &advanceUntilGrabbedThenEnterDrag =
+            &MultiCatcherScene::AdvanceUntilGrabbedThenEnterDrag;
+        const MultiCatcherSceneFn &advanceFallIntoTwoAngleOrbit = &MultiCatcherScene::AdvanceFallIntoTwoAngleOrbit;
+        const MultiCatcherSceneFn &showAndEnterStand = &MultiCatcherScene::ShowAndEnterStand;
+        const MultiCatcherSceneFn &advanceFallIntoEllipse = &MultiCatcherScene::AdvanceFallIntoEllipse;
+        const MultiCatcherSceneFn &advanceRunRight = &MultiCatcherScene::AdvanceRunRight;
+        const MultiCatcherSceneFn &advanceTimerThenFlyUpAndOut = &MultiCatcherScene::AdvanceTimerThenFlyUpAndOut;
+        const MultiCatcherSceneFn &startFallIntoEllipse = &MultiCatcherScene::StartFallIntoEllipse;
+        const MultiCatcherSceneFn &advanceEllipseMoveAndSound = &MultiCatcherScene::AdvanceEllipseMoveAndSound;
+        const MultiCatcherSceneFn &startFallIntoTwoAngleOrbit = &MultiCatcherScene::StartFallIntoTwoAngleOrbit;
+        const MultiCatcherSceneFn &advanceRectangleCycle = &MultiCatcherScene::AdvanceRectangleCycle;
+        const MultiCatcherSceneFn &advanceDragThenLaunchOnRelease = &MultiCatcherScene::AdvanceDragThenLaunchOnRelease;
+        const MultiCatcherSceneFn &advanceEllipseOrbit = &MultiCatcherScene::AdvanceEllipseOrbit;
+        const MultiCatcherSceneFn &advanceDropCaughtShots = &MultiCatcherScene::AdvanceDropCaughtShots;
+        const MultiCatcherSceneFn &advanceFallIntoRectangle = &MultiCatcherScene::AdvanceFallIntoRectangle;
+        const MultiCatcherSceneFn &advanceFallUntilGround = &MultiCatcherScene::AdvanceFallUntilGround;
+        const MultiCatcherSceneFn &advanceFlightThenEnterFall = &MultiCatcherScene::AdvanceFlightThenEnterFall;
+        const MultiCatcherSceneFn &advanceFallAndAddValue = &MultiCatcherScene::AdvanceFallAndAddValue;
+        const MultiCatcherSceneFn &advanceTimerThenEnterLayoutMove =
+            &MultiCatcherScene::AdvanceTimerThenEnterLayoutMove;
+        const MultiCatcherSceneFn &advanceGroundMoveThenEnterRemove =
+            &MultiCatcherScene::AdvanceGroundMoveThenEnterRemove;
+        const MultiCatcherSceneFn &advanceTimerThenFlyToTarget = &MultiCatcherScene::AdvanceTimerThenFlyToTarget;
+        const MultiCatcherSceneFn &advanceStandOrEndPoseImages = &MultiCatcherScene::AdvanceStandOrEndPoseImages;
+        const MultiCatcherSceneFn &advanceTwoAngleOrbit = &MultiCatcherScene::AdvanceTwoAngleOrbit;
+        gMultiThrownShotStateAdvanceFuncs[0] = advanceUntilGrabbedThenEnterDrag;
+        gMultiThrownShotStateAdvanceFuncs[1] = advanceDragThenLaunchOnRelease;
+        gMultiThrownShotStateAdvanceFuncs[2] = advanceFlightThenEnterFall;
+        gMultiThrownShotStateAdvanceFuncs[3] = advanceFallUntilGround;
+        gMultiThrownShotStateAdvanceFuncs[4] = advanceLandedThenEnterGroundMove;
+        gMultiThrownShotStateAdvanceFuncs[5] = advanceGroundMoveThenEnterRemove;
+        gMultiThrownShotStateAdvanceFuncs[6] = removeShot;
+        gMultiThrownShotStateAdvanceFuncs[7] = advanceFallAndAddValue;
+        gMultiCatcherStateAdvanceFuncs[0] = advanceTimerThenEnterLayoutMove;
+        gMultiCatcherStateAdvanceFuncs[1] = advanceEllipseMoveAndSound;
+        gMultiCatcherStateAdvanceFuncs[2] = advanceRectangleMoveAndSound;
+        gMultiCatcherStateAdvanceFuncs[3] = advanceTwoAngleMoveAndSound;
+        gMultiCatcherStateAdvanceFuncs[4] = advanceTimerThenFlyToTarget;
+        gMultiCatcherStateAdvanceFuncs[5] = advanceDropCaughtShots;
+        gMultiCatcherStateAdvanceFuncs[6] = advanceTimerThenFlyUpAndOut;
+        gEllipseStepAdvanceFuncs[0] = startFallIntoEllipse;
+        gEllipseStepAdvanceFuncs[1] = advanceFallIntoEllipse;
+        gEllipseStepAdvanceFuncs[2] = advanceEllipseOrbit;
+        gRectangleStepAdvanceFuncs[0] = startFallIntoRectangle;
+        gRectangleStepAdvanceFuncs[1] = advanceFallIntoRectangle;
+        gRectangleStepAdvanceFuncs[2] = advanceRectangleCycle;
+        gTwoAngleStepAdvanceFuncs[0] = startFallIntoTwoAngleOrbit;
+        gTwoAngleStepAdvanceFuncs[1] = advanceFallIntoTwoAngleOrbit;
+        gTwoAngleStepAdvanceFuncs[2] = advanceTwoAngleOrbit;
+        gMultiRunnerStateAdvanceFuncs[0] = showAndEnterStand;
+        gMultiRunnerStateAdvanceFuncs[1] = advanceStandOrEndPoseImages;
+        gMultiRunnerStateAdvanceFuncs[2] = advanceRunLeft;
+        gMultiRunnerStateAdvanceFuncs[3] = advanceRunRight;
+        gMultiRunnerStateAdvanceFuncs[4] = enterRandomEndMove;
     }
 };
+
 static Init sInit;
 
-struct EntryInit {
-    EntryInit() {
-        gEllipseStepAdvanceFuncs[0] = MultiCatcherScene::GetStartFallIntoEllipseFunc();
-        gEllipseStepAdvanceFuncs[1] = MultiCatcherScene::GetAdvanceFallIntoEllipseFunc();
-        gEllipseStepAdvanceFuncs[2] = MultiCatcherScene::GetAdvanceEllipseOrbitFunc();
-        gRectangleStepAdvanceFuncs[0] = MultiCatcherScene::GetStartFallIntoRectangleFunc();
-        gRectangleStepAdvanceFuncs[1] = MultiCatcherScene::GetAdvanceFallIntoRectangleFunc();
-        gRectangleStepAdvanceFuncs[2] = MultiCatcherScene::GetAdvanceRectangleCycleFunc();
-        gTwoAngleStepAdvanceFuncs[0] = MultiCatcherScene::GetStartFallIntoTwoAngleOrbitFunc();
-        gTwoAngleStepAdvanceFuncs[1] = MultiCatcherScene::GetAdvanceFallIntoTwoAngleOrbitFunc();
-        gTwoAngleStepAdvanceFuncs[2] = MultiCatcherScene::GetAdvanceTwoAngleOrbitFunc();
-        gMultiRunnerStateAdvanceFuncs[0] = MultiCatcherScene::GetShowAndEnterStandFunc();
-        gMultiRunnerStateAdvanceFuncs[1] = MultiCatcherScene::GetAdvanceStandOrEndPoseImagesFunc();
-        gMultiRunnerStateAdvanceFuncs[2] = MultiCatcherScene::GetAdvanceRunLeftFunc();
-        gMultiRunnerStateAdvanceFuncs[3] = MultiCatcherScene::GetAdvanceRunRightFunc();
-        gMultiRunnerStateAdvanceFuncs[4] = MultiCatcherScene::GetEnterRandomEndMoveFunc();
-    }
-};
-static EntryInit sEntryInit;
+static u8 sUnreadByte;
 
 void MultiCatcherScene::AdvanceGroundMoveThenEnterRemove(s32 shotIndex) {
     mShots[shotIndex].mCounter++;

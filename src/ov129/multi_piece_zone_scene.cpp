@@ -17,86 +17,73 @@
 #include "ov127/data_ov127.h"
 #include "fixed12.h"
 
+enum {
+    HANDLER_ADVANCE_ENTRANCE_FRAME_UP,
+    HANDLER_ADVANCE_TIMER_THEN_SHOW,
+    HANDLER_CLEAR_ENTRANCE_ACTOR_COUNTER,
+    HANDLER_NOP_ZONE_TILE_BLOCK_STATE_HANDLER,
+};
+
+enum {
+    HANDLER_ADVANCE_PIECES_AND_ENTRANCE_ACTORS,
+    HANDLER_SETUP_ENTRANCE_ACTORS_THEN_ENTER_STATE,
+};
+
+enum {
+    HANDLER_SET_RISE_SPEED_AND_NEXT_STEP,
+    HANDLER_ADVANCE_ENTRANCE_FRAME_DOWN,
+    HANDLER_STOP_ZONE_TILE_BLOCK_AND_WRITE,
+    HANDLER_ADVANCE_DRAG_UNTIL_RELEASE,
+    HANDLER_ADVANCE_TIMER_THEN_START_REMOVAL,
+    HANDLER_NOP_STATE_HANDLER,
+    HANDLER_ADVANCE_MOVE_IN_ZONE,
+    HANDLER_ADVANCE_FALL_TO_TARGET_Y,
+    HANDLER_ADVANCE_ZONE_TILE_BLOCK_IMAGE,
+};
+
+enum {
+    HANDLER_ADVANCE_RISE_OFFSCREEN_THEN_RELOCATE,
+    HANDLER_NOP_ENTRANCE_ACTOR_STATE_HANDLER,
+    HANDLER_ADVANCE_RESTART_PIECE,
+    HANDLER_ADVANCE_BY_STEP,
+};
+
 s32 gMultiPieceZoneSceneArchiveSlots[2] = {0xc, 0x2f};
 
-inline MultiPieceZoneSceneIndexFn MultiPieceZoneScene::AdvanceEntranceFrameUpFunc() {
-    return &MultiPieceZoneScene::AdvanceEntranceFrameUp;
+inline MultiPieceZoneSceneIndexFn MultiPieceZoneScene::HandlerForGroup1(s32 use) {
+    return use == HANDLER_NOP_ZONE_TILE_BLOCK_STATE_HANDLER ? &MultiPieceZoneScene::NopZoneTileBlockStateHandler
+           : use == HANDLER_CLEAR_ENTRANCE_ACTOR_COUNTER    ? &MultiPieceZoneScene::ClearEntranceActorCounter
+           : use == HANDLER_ADVANCE_ENTRANCE_FRAME_UP       ? &MultiPieceZoneScene::AdvanceEntranceFrameUp
+                                                            : &MultiPieceZoneScene::AdvanceTimerThenShow;
 }
 
-inline MultiPieceZoneSceneIndexFn MultiPieceZoneScene::AdvanceTimerThenShowFunc() {
-    return &MultiPieceZoneScene::AdvanceTimerThenShow;
+inline MultiPieceZoneSceneVoidNoArgFn MultiPieceZoneScene::HandlerForGroup2(s32 use) {
+    return use == HANDLER_ADVANCE_PIECES_AND_ENTRANCE_ACTORS ? &MultiPieceZoneScene::AdvancePiecesAndEntranceActors
+                                                             : &MultiPieceZoneScene::SetupEntranceActorsThenEnterState;
 }
 
-inline MultiPieceZoneSceneIndexFn MultiPieceZoneScene::ClearEntranceActorCounterFunc() {
-    return &MultiPieceZoneScene::ClearEntranceActorCounter;
-}
-
-inline MultiPieceZoneSceneIndexFn MultiPieceZoneScene::NopZoneTileBlockStateHandlerFunc() {
-    return &MultiPieceZoneScene::NopZoneTileBlockStateHandler;
-}
-
-inline MultiPieceZoneSceneVoidNoArgFn MultiPieceZoneScene::AdvancePiecesAndEntranceActorsFunc() {
-    return &MultiPieceZoneScene::AdvancePiecesAndEntranceActors;
-}
-
-inline MultiPieceZoneSceneVoidNoArgFn MultiPieceZoneScene::SetupEntranceActorsThenEnterStateFunc() {
-    return &MultiPieceZoneScene::SetupEntranceActorsThenEnterState;
-}
-
-inline MultiPieceZoneSceneIndexFn MultiPieceZoneScene::SetRiseSpeedAndNextStepFunc() {
-    return &MultiPieceZoneScene::SetRiseSpeedAndNextStep;
-}
-
-inline MultiPieceZoneSceneIndexFn MultiPieceZoneScene::AdvanceEntranceFrameDownFunc() {
-    return &MultiPieceZoneScene::AdvanceEntranceFrameDown;
-}
-
-inline MultiPieceZoneSceneIndexFn MultiPieceZoneScene::StopZoneTileBlockAndWriteFunc() {
-    return &MultiPieceZoneScene::StopZoneTileBlockAndWrite;
-}
-
-inline MultiPieceZoneSceneIndexFn MultiPieceZoneScene::AdvanceDragUntilReleaseFunc() {
-    return &MultiPieceZoneScene::AdvanceDragUntilRelease;
-}
-
-inline MultiPieceZoneSceneIndexFn MultiPieceZoneScene::AdvanceTimerThenStartRemovalFunc() {
-    return &MultiPieceZoneScene::AdvanceTimerThenStartRemoval;
-}
-
-inline MultiPieceZoneSceneIndexFn MultiPieceZoneScene::NopStateHandlerFunc() {
-    return &MultiPieceZoneScene::NopStateHandler;
-}
-
-inline MultiPieceZoneSceneIndexFn MultiPieceZoneScene::AdvanceMoveInZoneFunc() {
-    return &MultiPieceZoneScene::AdvanceMoveInZone;
-}
-
-inline MultiPieceZoneSceneIndexFn MultiPieceZoneScene::AdvanceFallToTargetYFunc() {
-    return &MultiPieceZoneScene::AdvanceFallToTargetY;
-}
-
-inline MultiPieceZoneSceneIndexFn MultiPieceZoneScene::AdvanceZoneTileBlockImageFunc() {
-    return &MultiPieceZoneScene::AdvanceZoneTileBlockImage;
+inline MultiPieceZoneSceneIndexFn MultiPieceZoneScene::HandlerForGroup3(s32 use) {
+    return use == HANDLER_ADVANCE_ZONE_TILE_BLOCK_IMAGE      ? &MultiPieceZoneScene::AdvanceZoneTileBlockImage
+           : use == HANDLER_ADVANCE_FALL_TO_TARGET_Y         ? &MultiPieceZoneScene::AdvanceFallToTargetY
+           : use == HANDLER_ADVANCE_MOVE_IN_ZONE             ? &MultiPieceZoneScene::AdvanceMoveInZone
+           : use == HANDLER_NOP_STATE_HANDLER                ? &MultiPieceZoneScene::NopStateHandler
+           : use == HANDLER_ADVANCE_TIMER_THEN_START_REMOVAL ? &MultiPieceZoneScene::AdvanceTimerThenStartRemoval
+           : use == HANDLER_ADVANCE_DRAG_UNTIL_RELEASE       ? &MultiPieceZoneScene::AdvanceDragUntilRelease
+           : use == HANDLER_STOP_ZONE_TILE_BLOCK_AND_WRITE   ? &MultiPieceZoneScene::StopZoneTileBlockAndWrite
+           : use == HANDLER_SET_RISE_SPEED_AND_NEXT_STEP     ? &MultiPieceZoneScene::SetRiseSpeedAndNextStep
+                                                             : &MultiPieceZoneScene::AdvanceEntranceFrameDown;
 }
 
 inline MultiPieceZoneSceneVoidNoArgFn MultiPieceZoneScene::AdvanceMainStateFunc() {
     return &MultiPieceZoneScene::AdvanceMainState;
 }
 
-inline MultiPieceZoneSceneIndexFn MultiPieceZoneScene::AdvanceRiseOffscreenThenRelocateFunc() {
-    return &MultiPieceZoneScene::AdvanceRiseOffscreenThenRelocate;
-}
-
-inline MultiPieceZoneSceneIndexFn MultiPieceZoneScene::NopEntranceActorStateHandlerFunc() {
-    return &MultiPieceZoneScene::NopEntranceActorStateHandler;
-}
-
-inline MultiPieceZoneSceneIndexFn MultiPieceZoneScene::AdvanceRestartPieceFunc() {
-    return &MultiPieceZoneScene::AdvanceRestartPiece;
-}
-
-inline MultiPieceZoneSceneIndexFn MultiPieceZoneScene::AdvanceByStepFunc() {
-    return &MultiPieceZoneScene::AdvanceByStep;
+inline MultiPieceZoneSceneIndexFn MultiPieceZoneScene::HandlerForGroup4(s32 use) {
+    return use == HANDLER_ADVANCE_BY_STEP         ? &MultiPieceZoneScene::AdvanceByStep
+           : use == HANDLER_ADVANCE_RESTART_PIECE ? &MultiPieceZoneScene::AdvanceRestartPiece
+           : use == HANDLER_ADVANCE_RISE_OFFSCREEN_THEN_RELOCATE
+               ? &MultiPieceZoneScene::AdvanceRiseOffscreenThenRelocate
+               : &MultiPieceZoneScene::NopEntranceActorStateHandler;
 }
 
 u8 gSideZeroZoneImageIndices[2] = {0, 1};
@@ -1137,29 +1124,36 @@ const u16 gSideZeroTopTiles[72] = {
     0xd260, 0xd220, 0xd260, 0xd220, 0xd260, 0xd220, 0xe267, 0xe267, 0xe267, 0xe267, 0xe267, 0xe267,
     0xe32d, 0xe32e, 0xe32f, 0xe330, 0xe331, 0xe332, 0xe34d, 0xe34e, 0xe34f, 0xe350, 0xe351, 0xe352};
 
-MultiPieceZoneSceneVoidNoArgFn gPieceGameStateFuncs[3] = {MultiPieceZoneScene::SetupEntranceActorsThenEnterStateFunc(),
-                                                          MultiPieceZoneScene::AdvanceMainStateFunc(),
-                                                          MultiPieceZoneScene::AdvancePiecesAndEntranceActorsFunc()};
+MultiPieceZoneSceneVoidNoArgFn gPieceGameStateFuncs[3] = {
+    MultiPieceZoneScene::HandlerForGroup2(HANDLER_SETUP_ENTRANCE_ACTORS_THEN_ENTER_STATE),
+    MultiPieceZoneScene::AdvanceMainStateFunc(),
+    MultiPieceZoneScene::HandlerForGroup2(HANDLER_ADVANCE_PIECES_AND_ENTRANCE_ACTORS)};
 
-MultiPieceZoneSceneIndexFn gPieceStateFuncs[7] = {MultiPieceZoneScene::AdvanceTimerThenShowFunc(),
-                                                  MultiPieceZoneScene::AdvanceLifeTimerAndMoveFunc(),
-                                                  MultiPieceZoneScene::AdvanceDragUntilReleaseFunc(),
-                                                  MultiPieceZoneScene::AdvanceTimerThenStartRemovalFunc(),
-                                                  MultiPieceZoneScene::NopStateHandlerFunc(),
-                                                  MultiPieceZoneScene::AdvanceMoveInZoneFunc(),
-                                                  MultiPieceZoneScene::AdvanceByStepFunc()};
+MultiPieceZoneSceneIndexFn gPieceStateFuncs[7] = {
+    MultiPieceZoneScene::HandlerForGroup1(HANDLER_ADVANCE_TIMER_THEN_SHOW),
+    MultiPieceZoneScene::AdvanceLifeTimerAndMoveFunc(),
+    MultiPieceZoneScene::HandlerForGroup3(HANDLER_ADVANCE_DRAG_UNTIL_RELEASE),
+    MultiPieceZoneScene::HandlerForGroup3(HANDLER_ADVANCE_TIMER_THEN_START_REMOVAL),
+    MultiPieceZoneScene::HandlerForGroup3(HANDLER_NOP_STATE_HANDLER),
+    MultiPieceZoneScene::HandlerForGroup3(HANDLER_ADVANCE_MOVE_IN_ZONE),
+    MultiPieceZoneScene::HandlerForGroup4(HANDLER_ADVANCE_BY_STEP)};
 
 MultiPieceZoneSceneIndexFn gPieceStepFuncs[4] = {
-    MultiPieceZoneScene::SetRiseSpeedAndNextStepFunc(), MultiPieceZoneScene::AdvanceRiseOffscreenThenRelocateFunc(),
-    MultiPieceZoneScene::AdvanceFallToTargetYFunc(), MultiPieceZoneScene::AdvanceRestartPieceFunc()};
+    MultiPieceZoneScene::HandlerForGroup3(HANDLER_SET_RISE_SPEED_AND_NEXT_STEP),
+    MultiPieceZoneScene::HandlerForGroup4(HANDLER_ADVANCE_RISE_OFFSCREEN_THEN_RELOCATE),
+    MultiPieceZoneScene::HandlerForGroup3(HANDLER_ADVANCE_FALL_TO_TARGET_Y),
+    MultiPieceZoneScene::HandlerForGroup4(HANDLER_ADVANCE_RESTART_PIECE)};
 
 MultiPieceZoneSceneIndexFn gEntranceActorStateFuncs[4] = {
-    MultiPieceZoneScene::ClearEntranceActorCounterFunc(), MultiPieceZoneScene::AdvanceEntranceFrameUpFunc(),
-    MultiPieceZoneScene::NopEntranceActorStateHandlerFunc(), MultiPieceZoneScene::AdvanceEntranceFrameDownFunc()};
+    MultiPieceZoneScene::HandlerForGroup1(HANDLER_CLEAR_ENTRANCE_ACTOR_COUNTER),
+    MultiPieceZoneScene::HandlerForGroup1(HANDLER_ADVANCE_ENTRANCE_FRAME_UP),
+    MultiPieceZoneScene::HandlerForGroup4(HANDLER_NOP_ENTRANCE_ACTOR_STATE_HANDLER),
+    MultiPieceZoneScene::HandlerForGroup3(HANDLER_ADVANCE_ENTRANCE_FRAME_DOWN)};
 
-MultiPieceZoneSceneIndexFn gZoneTileBlockStateFuncs[3] = {MultiPieceZoneScene::NopZoneTileBlockStateHandlerFunc(),
-                                                          MultiPieceZoneScene::AdvanceZoneTileBlockImageFunc(),
-                                                          MultiPieceZoneScene::StopZoneTileBlockAndWriteFunc()};
+MultiPieceZoneSceneIndexFn gZoneTileBlockStateFuncs[3] = {
+    MultiPieceZoneScene::HandlerForGroup1(HANDLER_NOP_ZONE_TILE_BLOCK_STATE_HANDLER),
+    MultiPieceZoneScene::HandlerForGroup3(HANDLER_ADVANCE_ZONE_TILE_BLOCK_IMAGE),
+    MultiPieceZoneScene::HandlerForGroup3(HANDLER_STOP_ZONE_TILE_BLOCK_AND_WRITE)};
 
 u8 *gPieceImageFrameCountsByGroup[4] = {gPieceZoneImageFrameCounts, gPieceMovingImageFrameCounts,
                                         gPieceExpiringImageFrameCounts, gPieceRemovalImageFrameCounts};

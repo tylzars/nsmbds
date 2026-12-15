@@ -36,8 +36,7 @@ public:
     static EndKpBoolFn StartFirstAnimationOnceFunc();
     static EndKpVoidFn AdvanceAnimationUntilFlagSetFunc();
     static EndKpBoolFn StartSecondAnimationBlendFunc();
-    static EndKpBoolFn StartSecondAnimationFunc();
-    static EndKpBoolFn NopTryEnterStateFunc();
+    static EndKpBoolFn HandlerFor(s32 use);
     static EndKpVoidFn AdvanceFollowPosUntilFlagClearFunc();
 
     /* 00 */ ModelRenderAnimationBlend mModelAndAnimation;

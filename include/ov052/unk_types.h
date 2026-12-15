@@ -357,12 +357,10 @@ public:
     static WinMarksVoidPlayerPanelArgFn AdvanceNewMarkHiddenFunc();
     static WinMarksVoidPlayerPanelArgFn AdvanceShrinkNewMarkFunc();
     static WinMarksVoidPlayerPanelArgFn AdvanceNewMarkShownFunc();
-    static WinMarksBoolPlayerPanelArgFn EnterNewMarkHiddenStateFunc();
-    static WinMarksBoolPlayerPanelArgFn EnterHiddenStateFunc();
+    static WinMarksBoolPlayerPanelArgFn HandlerForGroup6(s32 use);
     static WinMarksVoidPlayerPanelArgFn AdvanceShowWinsFunc();
     static WinMarksBoolPlayerPanelArgFn EnterShrinkNewMarkStateFunc();
-    static WinMarksBoolPlayerPanelArgFn EnterShowWinsStateFunc();
-    static WinMarksBoolPlayerPanelArgFn EnterNewMarkShownStateFunc();
+    static WinMarksBoolPlayerPanelArgFn HandlerForGroup7(s32 use);
 
     void HideMarks(PlayerPanel *panel);
     void StartShowingWins(PlayerPanel *panel);
@@ -412,16 +410,14 @@ class LifeIcons {
 public:
     LifeIcons();
     ~LifeIcons();
-    static LifeIconsStateFn AdvanceBlinkShownFunc();
-    static LifeIconsStateFn AdvanceBlinkHiddenFunc();
+    static LifeIconsStateFn HandlerForGroup6(s32 use);
     static LifeIconsEnterFn EnterBlinkShownStateFunc();
     static LifeIconsStateFn AdvanceLastLifeHiddenFunc();
     static LifeIconsEnterFn EnterLastLifeHiddenStateFunc();
     static LifeIconsEnterFn EnterLastLifeShownStateFunc();
     static LifeIconsStateFn AdvanceLastLifeShownFunc();
     static LifeIconsEnterFn EnterBlinkHiddenStateFunc();
-    static LifeIconsStateFn AdvanceUntilPlayerDyingFunc();
-    static LifeIconsStateFn AdvanceWhilePlayerDyingFunc();
+    static LifeIconsStateFn HandlerForGroup7(s32 use);
     static LifeIconsEnterFn EnterRemoveLifeStateFunc();
 
     void DrawIcons(PlayerPanel *panel);

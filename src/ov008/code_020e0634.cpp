@@ -14,6 +14,11 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
+enum {
+    HANDLER_START_SECOND_ANIMATION,
+    HANDLER_NOP_TRY_ENTER_STATE,
+};
+
 BOOL StaffrollAndEnd::TryCreateModelsOrLocateTexture() {
     if (mStaffroll.TryInitModelsAndAnimations() == 0) {
         return FALSE;
@@ -406,8 +411,9 @@ inline EndKpVoidFn EndKp::AdvanceAnimationUntilFlagSetFunc() {
 }
 
 BOOL EndKp::TryEnterState(s32 state) {
-    static EndKpBoolFn enterHandlers[4] = {EndKp::NopTryEnterStateFunc(), EndKp::StartSecondAnimationFunc(),
-                                EndKp::StartFirstAnimationOnceFunc(), EndKp::StartSecondAnimationBlendFunc()};
+    static EndKpBoolFn enterHandlers[4] = {
+        EndKp::HandlerFor(HANDLER_NOP_TRY_ENTER_STATE), EndKp::HandlerFor(HANDLER_START_SECOND_ANIMATION),
+        EndKp::StartFirstAnimationOnceFunc(), EndKp::StartSecondAnimationBlendFunc()};
     if (state < 4) {
         if ((this->*enterHandlers[state])() != 0) {
             mState = state;
@@ -423,14 +429,10 @@ inline EndKpBoolFn EndKp::StartSecondAnimationBlendFunc() {
 inline EndKpjrVoidFn EndKpjr::AdvanceInitialStateFunc() {
     return &EndKpjr::AdvanceInitialState;
 }
-inline EndKpBoolFn EndKp::StartSecondAnimationFunc() {
-    return &EndKp::StartSecondAnimation;
+inline EndKpBoolFn EndKp::HandlerFor(s32 use) {
+    return use == HANDLER_START_SECOND_ANIMATION ? &EndKp::StartSecondAnimation : &EndKp::NopTryEnterState;
 }
 const u32 gTextureOffsets[2] = {0, 0x10000};
-inline EndKpBoolFn EndKp::NopTryEnterStateFunc() {
-    return &EndKp::NopTryEnterState;
-}
-
 void EndKp::AdvanceState() {
     static EndKpVoidFn stateHandlers[4] = {EndKp::AdvanceInitialStateFunc(), EndKp::AdvanceFollowPosUntilFlagClearFunc(),
                                 EndKp::AdvanceAnimationUntilFlagSetFunc(), EndKp::AdvanceFollowPosAndTransitionFunc()};

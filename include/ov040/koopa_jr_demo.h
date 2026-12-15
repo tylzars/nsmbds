@@ -38,14 +38,7 @@ public:
     BOOL AdvanceUntilPlayerNear();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(KoopaJrDemoFn *newFuncEntry);
-    static KoopaJrDemoFn AdvanceAnimationOnceFunc();
-    static KoopaJrDemoFn AdvanceRotateToFacingFunc();
-    static KoopaJrDemoFn AdvanceJumpSequenceFunc();
-    static KoopaJrDemoFn AdvanceJumpForwardFunc();
-    static KoopaJrDemoFn AdvanceReplaceTilesFunc();
-    static KoopaJrDemoFn AdvanceFlagSequenceFunc();
-    static KoopaJrDemoFn AdvanceFallFunc();
-    static KoopaJrDemoFn AdvanceUntilPlayerNearFunc();
+    static KoopaJrDemoFn HandlerFor(s32 use);
 
     /* 4bc */ AnimationHolderBase mVisibilityAnimation;
     /* 4d4 */ u8 pad_4d4[8];
