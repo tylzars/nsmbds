@@ -1349,7 +1349,7 @@ void AddSineToLineGlyphOffsetY(s32 lineIndex, s32 isDistanceLimited) {
                       << 16) /
                      gGlyphWavePeriods[glyphIndex]) &
                     0xffff;
-                s32 sineOffset = (data_02080304[((wavePhase >> 4) << 1) + 1] + 0x1000) * sineScale >> 9;
+                s32 sineOffset = (FX_SinCosTable_[((wavePhase >> 4) << 1) + 1] + 0x1000) * sineScale >> 9;
                 sineOffset -= sineScale << 3;
                 gGlyphOffsetY[glyphIndex] += sineOffset;
             }
@@ -1360,8 +1360,8 @@ void AddSineToLineGlyphOffsetY(s32 lineIndex, s32 isDistanceLimited) {
 
 void UpdateGlyphOffsetsAndLevel(s32 glyphIndex) {
     s32 tableIndex = gGlyphAngles[glyphIndex] >> 4 << 1;
-    s32 xFactor = data_02080304[tableIndex + 1];
-    s32 yFactor = data_02080304[tableIndex];
+    s32 xFactor = FX_SinCosTable_[tableIndex + 1];
+    s32 yFactor = FX_SinCosTable_[tableIndex];
     s32 distance = gGlyphDistances[glyphIndex];
     s32 scaledX = distance * xFactor;
     gGlyphOffsetX[glyphIndex] = scaledX >> 12;
@@ -1389,7 +1389,7 @@ BOOL AdvanceLineGlyphsToHome(s32 lineIndex) {
                 s32 tableIndex =
                     (((gGlyphWavePhaseOrSpeed[glyphIndex] + gGlyphLines[lineIndex].mWaveFrames) & 31) << 11) >> 4;
                 s32 stepDistance = 80;
-                stepDistance -= ((data_02080304[(tableIndex << 1) + 1] + 0x1000) >> 9);
+                stepDistance -= ((FX_SinCosTable_[(tableIndex << 1) + 1] + 0x1000) >> 9);
                 if (stepDistance < 16) {
                     stepDistance = 16;
                 }

@@ -91,8 +91,8 @@ BOOL Firebar1::AdvanceBarRotation() {
         for (; i < mBarSegmentCount; i++) {
             mSegmentColliders[i].mContactCategoryBits = 0;
             s32 tableIndex = (mBarAngle >> 4) * 2;
-            mSegmentOffsets[i].x = multiplier * data_02080304[tableIndex + 1];
-            mSegmentOffsets[i].y = multiplier * data_02080304[tableIndex];
+            mSegmentOffsets[i].x = multiplier * FX_SinCosTable_[tableIndex + 1];
+            mSegmentOffsets[i].y = multiplier * FX_SinCosTable_[tableIndex];
             s32 x = mSegmentOffsets[i].x;
             s32 y = mSegmentOffsets[i].y + 0x8000;
             mSegmentColliders[i].mParams.mOffsetX = x;
@@ -101,8 +101,8 @@ BOOL Firebar1::AdvanceBarRotation() {
                 mSegmentColliders[i + mBarSegmentCount].mContactCategoryBits = 0;
                 s32 halfTurnTableIndex = (u16) (s16) ((s16) mBarAngle + 0x8000) >> 4;
                 halfTurnTableIndex = halfTurnTableIndex * 2;
-                mSegmentOffsets[i + mBarSegmentCount].x = multiplier * data_02080304[halfTurnTableIndex + 1];
-                mSegmentOffsets[i + mBarSegmentCount].y = multiplier * data_02080304[halfTurnTableIndex];
+                mSegmentOffsets[i + mBarSegmentCount].x = multiplier * FX_SinCosTable_[halfTurnTableIndex + 1];
+                mSegmentOffsets[i + mBarSegmentCount].y = multiplier * FX_SinCosTable_[halfTurnTableIndex];
                 s32 k = i + mBarSegmentCount;
                 s32 oppositeX = mSegmentOffsets[k].x;
                 s32 oppositeY = mSegmentOffsets[k].y + 0x8000;
@@ -164,13 +164,13 @@ s32 Firebar1::TryInitOnCreate() {
     s32 multiplier = 12;
     for (u8 i = 0; i < mBarSegmentCount; i++) {
         s32 tableIndex = (mBarAngle >> 4) * 2;
-        mSegmentOffsets[i].x = multiplier * data_02080304[tableIndex + 1];
-        mSegmentOffsets[i].y = multiplier * data_02080304[tableIndex];
+        mSegmentOffsets[i].x = multiplier * FX_SinCosTable_[tableIndex + 1];
+        mSegmentOffsets[i].y = multiplier * FX_SinCosTable_[tableIndex];
         if (mHasOppositeBar == 1) {
             s32 halfTurnTableIndex = (u16) ((s16) ((s16) mBarAngle + 0x8000)) >> 4;
             halfTurnTableIndex = halfTurnTableIndex * 2;
-            mSegmentOffsets[i + mBarSegmentCount].x = multiplier * data_02080304[halfTurnTableIndex + 1];
-            mSegmentOffsets[i + mBarSegmentCount].y = multiplier * data_02080304[halfTurnTableIndex];
+            mSegmentOffsets[i + mBarSegmentCount].x = multiplier * FX_SinCosTable_[halfTurnTableIndex + 1];
+            mSegmentOffsets[i + mBarSegmentCount].y = multiplier * FX_SinCosTable_[halfTurnTableIndex];
         }
         multiplier += 12;
     }

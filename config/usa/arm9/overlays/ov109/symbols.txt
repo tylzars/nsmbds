@@ -60,24 +60,24 @@ _ZN16PathTileChainEnd7InitEndEP13PathTileChainP6VectortPiS4_ kind:function(arm,s
 _ZN16PathTileChainEndD1Ev kind:function(arm,size=0x44) addr:0x0218c4d0
 _ZN16PathTileChainEndC1Ev kind:function(arm,size=0x44) addr:0x0218c514
 _Z19CreatePathTileChainv kind:function(arm,size=0x2c) addr:0x0218c558
-@3839 kind:data(any) addr:0x0218c584 local
+@3866 kind:data(any) addr:0x0218c584 local
 gDirectionOffsetX kind:data(any) addr:0x0218c58c
 gDirectionOffsetY kind:data(any) addr:0x0218c5a0
-@3852 kind:data(any) addr:0x0218c5c0 local
-@3540 kind:data(any) addr:0x0218c5c8 local
-@3659 kind:data(any) addr:0x0218c5d0 local
-@3846 kind:data(any) addr:0x0218c5d8 local
-@3831 kind:data(any) addr:0x0218c5e0 local
-@3854 kind:data(any) addr:0x0218c5e8 local
-@3652 kind:data(any) addr:0x0218c5f0 local
-@3848 kind:data(any) addr:0x0218c5f8 local
-@3608 kind:data(any) addr:0x0218c600 local
-@3592 kind:data(any) addr:0x0218c608 local
-@3589 kind:data(any) addr:0x0218c610 local
-@3543 kind:data(any) addr:0x0218c618 local
-@3213 kind:data(any) addr:0x0218c620 local
-@3850 kind:data(any) addr:0x0218c628 local
-@3666 kind:data(any) addr:0x0218c630 local
+@3879 kind:data(any) addr:0x0218c5c0 local
+@3567 kind:data(any) addr:0x0218c5c8 local
+@3686 kind:data(any) addr:0x0218c5d0 local
+@3873 kind:data(any) addr:0x0218c5d8 local
+@3858 kind:data(any) addr:0x0218c5e0 local
+@3881 kind:data(any) addr:0x0218c5e8 local
+@3679 kind:data(any) addr:0x0218c5f0 local
+@3875 kind:data(any) addr:0x0218c5f8 local
+@3635 kind:data(any) addr:0x0218c600 local
+@3619 kind:data(any) addr:0x0218c608 local
+@3616 kind:data(any) addr:0x0218c610 local
+@3570 kind:data(any) addr:0x0218c618 local
+@3240 kind:data(any) addr:0x0218c620 local
+@3877 kind:data(any) addr:0x0218c628 local
+@3693 kind:data(any) addr:0x0218c630 local
 gPathTileChainRecord kind:data(any) addr:0x0218c638
 gPathTileChainEndBoundsRecord kind:data(any) addr:0x0218c644
 gPathTileChainElementBoundsRecord kind:data(any) addr:0x0218c660

@@ -1757,7 +1757,7 @@ data_020802e0 kind:data(any) addr:0x020802e0
 data_020802e1 kind:data(any) addr:0x020802e1
 data_020802e2 kind:data(any) addr:0x020802e2
 data_020802e3 kind:data(any) addr:0x020802e3
-data_02080304 kind:data(word[4096]) addr:0x02080304
+FX_SinCosTable_ kind:data(word[4096]) addr:0x02080304
 data_02084304 kind:data(word[65]) addr:0x02084304
 data_02084408 kind:data(any) addr:0x02084408
 data_02084418 kind:data(any) addr:0x02084418

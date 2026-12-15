@@ -140,7 +140,7 @@ BOOL SavageLift::AdvanceVelocityToZeroThenSineWave(s32 funcArgument) {
                 mCurrentFuncStep = mCurrentFuncStep + 1;
             }
         } else if (step == 2) {
-            mPos.y = mHomeY + MUL_FIXED12_ROUNDED(mAmplitude, data_02080304[(mSineAngle >> 4) * 2]);
+            mPos.y = mHomeY + MUL_FIXED12_ROUNDED(mAmplitude, FX_SinIdx(mSineAngle));
             mSineAngle = (mSineAngle + mSineAnglePerFrame) & 0xffff;
             mAmplitude = mAmplitude - mAmplitudePerFrame;
             if ((mAmplitude >> 12) < 2) {
@@ -148,7 +148,7 @@ BOOL SavageLift::AdvanceVelocityToZeroThenSineWave(s32 funcArgument) {
                 mCurrentFuncStep = mCurrentFuncStep + 1;
             }
         } else if (step == 3) {
-            mPos.y = mHomeY + MUL_FIXED12_ROUNDED(mAmplitude, data_02080304[(mSineAngle >> 4) * 2]);
+            mPos.y = mHomeY + MUL_FIXED12_ROUNDED(mAmplitude, FX_SinIdx(mSineAngle));
             mSineAngle = (mSineAngle + mSineAnglePerFrame) & 0xffff;
             mWaitTimer = mWaitTimer - 1;
             if (mWaitTimer < 0) {
@@ -205,7 +205,7 @@ BOOL SavageLift::AdvanceTiltWithSineHeight(s32 argument) {
     } else if (step == FUNC_STEP_EXIT) {
         mPos.y = mHomeY;
     } else {
-        s32 sineValue = data_02080304[(mSineAngle >> 4) * 2];
+        s32 sineValue = FX_SinIdx(mSineAngle);
         if (sineValue >= 0) {
             sineValue = -sineValue;
         }

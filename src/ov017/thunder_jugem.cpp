@@ -734,8 +734,8 @@ void ThunderJugem::AdvanceCirclePosition() {
     }
     mAngleProgress += 0x800;
     s32 i = ((u16) mCircleAngle) >> 4;
-    mPos.x = mCircleCenter.x + MUL_FIXED12_ROUNDED(data_02080304[i * 2 + 1], 0x10000);
-    mPos.y = mCircleCenter.y + MUL_FIXED12_ROUNDED(data_02080304[i * 2], 0x10000);
+    mPos.x = mCircleCenter.x + MUL_FIXED12_ROUNDED(FX_SinCosTable_[i * 2 + 1], 0x10000);
+    mPos.y = mCircleCenter.y + MUL_FIXED12_ROUNDED(FX_SinCosTable_[i * 2], 0x10000);
 }
 
 BOOL ThunderJugem::AdvanceUntilFlag() {
@@ -781,7 +781,7 @@ BOOL ThunderJugem::AdvanceIntroGrow() {
             mIntroSwayAmplitude = 0;
         }
         mPos.x = mIntroSwayCenter +
-                 MUL_FIXED12_ROUNDED(mIntroSwayAmplitude, data_02080304[(((u16) mAngleProgress) >> 4) * 2 + 1]);
+                 MUL_FIXED12_ROUNDED(mIntroSwayAmplitude, FX_CosIdx((u16) mAngleProgress));
         s32 newScale = mScale.x + 24;
         if (newScale >= 0x1000) {
             newScale = 0x1000;

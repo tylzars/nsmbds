@@ -123,8 +123,8 @@ BOOL PlaneVector::TryNormalize() {
 
 void PlaneVector::Rotate(s16 angle) {
     s32 tableIndex = ((u16) angle >> 4) * 2;
-    s32 sine = data_02080304[tableIndex];
-    s32 cosine = data_02080304[tableIndex + 1];
+    s32 sine = FX_SinCosTable_[tableIndex];
+    s32 cosine = FX_SinCosTable_[tableIndex + 1];
     s32 originalY = mY;
     s32 originalX = mX;
 
@@ -205,8 +205,8 @@ void Vector::RotateYZ(s32 angle) {
     s32 z;
 
     i = (u16) angle >> 4;
-    sn = data_02080304[i * 2];
-    cs = data_02080304[i * 2 + 1];
+    sn = FX_SinCosTable_[i * 2];
+    cs = FX_SinCosTable_[i * 2 + 1];
     y = this->y;
     z = this->z;
     this->y = MUL_FIXED12_ROUNDED(cs, y) - MUL_FIXED12_ROUNDED(sn, z);
@@ -221,8 +221,8 @@ void Vector::RotateXZ(s32 angle) {
     s32 z;
 
     i = (u16) angle >> 4;
-    sn = data_02080304[i * 2];
-    cs = data_02080304[i * 2 + 1];
+    sn = FX_SinCosTable_[i * 2];
+    cs = FX_SinCosTable_[i * 2 + 1];
     x = this->x;
     z = this->z;
     this->x = MUL_FIXED12_ROUNDED(cs, x) + MUL_FIXED12_ROUNDED(sn, z);

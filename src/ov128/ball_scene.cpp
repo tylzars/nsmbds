@@ -1275,7 +1275,7 @@ void BallScene::WriteVisibleTileRows() {
 }
 
 void BallScene::RefreshCameraAndModelMatrix() {
-    s32 cameraDistance = FX_Div(0xc0000, data_02080304[0x80]);
+    s32 cameraDistance = FX_Div(0xc0000, FX_SinCosTable_[0x80]);
     if (mMainOnBottom == 0) {
         mCamera.mCamTarget.x = 0;
         mCamera.mCamTarget.y = 0xd0000;
@@ -1455,7 +1455,7 @@ void BallScene::ResolveContacts() {
             mVelocity.mX -= MUL_FIXED12_ROUNDED(pieceRemovedSpeed, negatedContactDirection.mX);
             mVelocity.mY -= MUL_FIXED12_ROUNDED(pieceRemovedSpeed, negatedContactDirection.mY);
             u16 velocityAngle = ComputeAngleFromComponents(mVelocity.mY, mVelocity.mX);
-            s32 angleFactor = data_02080304[(velocityAngle >> 4) * 2];
+            s32 angleFactor = FX_SinIdx(velocityAngle);
             mVelocity.mX = mVelocity.mX / 8 + MUL_FIXED12_ROUNDED(mVelocity.mX, angleFactor) / 4;
             mVelocity.mY = mVelocity.mY / 8 + MUL_FIXED12_ROUNDED(mVelocity.mY, angleFactor) / 4;
         } else {

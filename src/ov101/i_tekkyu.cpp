@@ -153,8 +153,8 @@ BOOL ITekkyu::AdvanceRotationState(s32 funcArgument) {
 
 void ITekkyu::UpdateColliderAndPointsFromAngle() {
     u16 angle = mRotation.mAngleZ;
-    s16 tableSecond = data_02080304[(angle >> 4) * 2 + 1];
-    s16 tableFirst = data_02080304[(angle >> 4) * 2];
+    s16 tableSecond = FX_CosIdx(angle);
+    s16 tableFirst = FX_SinIdx(angle);
     s32 offsetX = MUL_FIXED12_ROUNDED(gITekkyuPointDistances[0], tableSecond);
     s32 offsetY = MUL_FIXED12_ROUNDED(gITekkyuPointDistances[0], tableFirst);
     mCollider.mParams.mOffsetX = offsetX;

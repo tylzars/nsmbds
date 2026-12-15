@@ -3102,8 +3102,8 @@ void SlotPlayer::CreateTimerDigitScoreBurst() {
     s32 rowRadius = row->mRadius;
     u32 scaledRadius = (rowRadius * (AdvanceRandomAndSetCaller() & 0x7fff)) >> 15;
     s32 angleIndex = (u16) (s16) AdvanceRandomAndSetCaller() >> 4;
-    s32 sine = data_02080304[angleIndex * 2];
-    s32 cosine = data_02080304[angleIndex * 2 + 1];
+    s32 sine = FX_SinCosTable_[angleIndex * 2];
+    s32 cosine = FX_SinCosTable_[angleIndex * 2 + 1];
     s32 fixedRadius = scaledRadius << 12;
     Vector position(row->mViewLeftOffset + gViewLeft[slot] + (s32) (((s64) cosine * fixedRadius + 0x800) >> 12),
                     row->mViewTopOffset - gViewTop[slot] + (s32) (((s64) sine * fixedRadius + 0x800) >> 12), 0);
@@ -3969,13 +3969,13 @@ BOOL SlotPlayer::AdvanceShootFlightAction(s32 funcArgument) {
                 object->mMoveRotation.mAngleX = record->mAngleX;
                 object->mMoveRotation.mAngleY = record->mAngleY;
                 object->mVelocity.y =
-                    MUL_FIXED12_ROUNDED(record->mSpeed, data_02080304[((u16) object->mMoveRotation.mAngleX >> 4) * 2]);
+                    MUL_FIXED12_ROUNDED(record->mSpeed, FX_SinIdx((u16) object->mMoveRotation.mAngleX));
                 object->mMoveSpeed = MUL_FIXED12_ROUNDED(
-                    record->mSpeed, data_02080304[((u16) object->mMoveRotation.mAngleX >> 4) * 2 + 1]);
+                    record->mSpeed, FX_CosIdx((u16) object->mMoveRotation.mAngleX));
                 object->mVelocity.x = MUL_FIXED12_ROUNDED(
-                    object->mMoveSpeed, data_02080304[((u16) object->mMoveRotation.mAngleY >> 4) * 2]);
+                    object->mMoveSpeed, FX_SinIdx((u16) object->mMoveRotation.mAngleY));
                 object->mVelocity.z = MUL_FIXED12_ROUNDED(
-                    object->mMoveSpeed, data_02080304[((u16) object->mMoveRotation.mAngleY >> 4) * 2 + 1]);
+                    object->mMoveSpeed, FX_CosIdx((u16) object->mMoveRotation.mAngleY));
             }
             object->mRotation.mAngleX = object->mMoveRotation.mAngleX;
             object->mRotation.mAngleY = object->mMoveRotation.mAngleY;
@@ -9444,7 +9444,7 @@ BOOL SlotPlayer::AdvanceSlip(s32 funcArgument) {
                                     mVelocity.y *= -1;
                                 }
                             } else {
-                                const s16 *sineTable = data_02080304;
+                                const s16 *sineTable = FX_SinCosTable_;
                                 mMoveSpeed = ComputeFixed12ProductForSlip(
                                     savedMoveSpeed, sineTable[((u16) mContactSlopeAngle >> 4) * 2 + 1]);
                                 mTargetSpeed = mMoveSpeed;
@@ -10095,8 +10095,8 @@ static inline s32 ComputeFixed12ProductForRotation(s32 firstFactor, s32 secondFa
 }
 
 void SlotPlayer::PlaceRotatedAroundCenter(s32 angleOffset, s32 drawScaleFactor, s32 modelVerticalOffset) {
-    s32 firstFactor = data_02080304[((u16) angleOffset >> 4) * 2];
-    s32 secondFactor = data_02080304[((u16) angleOffset >> 4) * 2 + 1];
+    s32 firstFactor = FX_SinIdx((u16) angleOffset);
+    s32 secondFactor = FX_CosIdx((u16) angleOffset);
     mRotation.mAngleY = mRotationAngle + angleOffset;
     s32 rotatedHorizontal = ComputeFixed12ProductForRotation(secondFactor, mCenterOffsetX) +
                             ComputeFixed12ProductForRotation(firstFactor, mCenterOffsetZ);
@@ -10552,8 +10552,8 @@ BOOL SlotPlayer::AdvanceShootFlight(s32 actionArgument) {
             s32 launchVerticalSpeed;
             if (record != NULL) {
                 s32 angleIndex = (record->mAngleX >> 4) * 2;
-                launchSpeed = MUL_FIXED12_ROUNDED(record->mSpeed, data_02080304[angleIndex + 1]);
-                launchVerticalSpeed = MUL_FIXED12_ROUNDED(record->mSpeed, data_02080304[angleIndex]);
+                launchSpeed = MUL_FIXED12_ROUNDED(record->mSpeed, FX_SinCosTable_[angleIndex + 1]);
+                launchVerticalSpeed = MUL_FIXED12_ROUNDED(record->mSpeed, FX_SinCosTable_[angleIndex]);
                 if (record->mAngleY < 0) {
                     launchSpeed *= -1;
                 }
@@ -10567,8 +10567,8 @@ BOOL SlotPlayer::AdvanceShootFlight(s32 actionArgument) {
                     mUnk_b50 = 0;
                 }
             } else {
-                launchSpeed = MUL_FIXED12_ROUNDED(data_02080304[0x401], 0x4000);
-                launchVerticalSpeed = MUL_FIXED12_ROUNDED(data_02080304[0x400], 0x4000);
+                launchSpeed = MUL_FIXED12_ROUNDED(FX_SinCosTable_[0x401], 0x4000);
+                launchVerticalSpeed = MUL_FIXED12_ROUNDED(FX_SinCosTable_[0x400], 0x4000);
                 mUnk_b56 = 1;
                 mUnk_b50 = 0x3c;
             }
@@ -12143,8 +12143,8 @@ void SlotPlayer::AdvanceVelocity() {
         mVelocity.x = mMoveSpeed;
         s32 slopeAngleIndex = (u16) mMainTileContact.mSlopeAngle >> 4;
         s32 velocityX = mVelocity.x;
-        s32 slopeStepX = MUL_FIXED12_ROUNDED(velocityX, data_02080304[slopeAngleIndex * 2 + 1]);
-        s32 slopeStepY = MUL_FIXED12_ROUNDED(velocityX, data_02080304[slopeAngleIndex * 2]);
+        s32 slopeStepX = MUL_FIXED12_ROUNDED(velocityX, FX_SinCosTable_[slopeAngleIndex * 2 + 1]);
+        s32 slopeStepY = MUL_FIXED12_ROUNDED(velocityX, FX_SinCosTable_[slopeAngleIndex * 2]);
         Vector slopeStep(slopeStepX, slopeStepY, mVelocity.z);
         AddPosVector(&slopeStep);
         return;
@@ -12848,9 +12848,9 @@ void SlotPlayer::AdvanceVelocityAlongAngle() {
     u16 cappedAngleBits = cappedAngle;
     s32 cappedAngleTableIndex = (cappedAngleBits >> 4) * 2;
     u16 angleYBits = mMoveRotation.mAngleY;
-    mVelocity.x = MUL_FIXED12_ROUNDED(MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[cappedAngleTableIndex + 1]),
-                                      data_02080304[(angleYBits >> 4) * 2]);
-    mVelocity.y = MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[cappedAngleTableIndex]);
+    mVelocity.x = MUL_FIXED12_ROUNDED(MUL_FIXED12_ROUNDED(mMoveSpeed, FX_SinCosTable_[cappedAngleTableIndex + 1]),
+                                      FX_SinIdx(angleYBits));
+    mVelocity.y = MUL_FIXED12_ROUNDED(mMoveSpeed, FX_SinCosTable_[cappedAngleTableIndex]);
 }
 
 void SlotPlayer::UpdateAccelerationBySpeed() {
@@ -14007,12 +14007,12 @@ void SlotPlayer::PlaceAtOffsetFromPointWithAngles(Vector *anchorPoint, s32 first
     s32 distance = 0x8000;
     u16 angleXBits = mRotation.mAngleX;
     u16 angleYBits = mRotation.mAngleY;
-    s32 sineX = data_02080304[(angleXBits >> 4) * 2];
-    s32 cosineX = data_02080304[(angleXBits >> 4) * 2 + 1];
+    s32 sineX = FX_SinIdx(angleXBits);
+    s32 cosineX = FX_CosIdx(angleXBits);
     s32 offsetY = MUL_FIXED12_ROUNDED(cosineX, -distance);
     s32 reach = MUL_FIXED12_ROUNDED(sineX, distance);
-    s32 sineY = data_02080304[(angleYBits >> 4) * 2];
-    s32 cosineY = data_02080304[(angleYBits >> 4) * 2 + 1];
+    s32 sineY = FX_SinIdx(angleYBits);
+    s32 cosineY = FX_CosIdx(angleYBits);
     s32 offsetZ = MUL_FIXED12_ROUNDED(reach, cosineY);
     s32 offsetX = MUL_FIXED12_ROUNDED(reach, sineY);
     mPos.SetComponents(anchorPoint->x + offsetX, anchorPoint->y + offsetY, anchorPoint->z + offsetZ);

@@ -1100,7 +1100,7 @@ void MultiChain::DrawSegments() {
         waveOffset.Rotate(segmentAngle);
         if (mIsStiff == 0) {
             if (i == 0) {
-                segmentAngle += (s16) (data_02080304[((u16) waveAngle >> 4) * 2] >> 1);
+                segmentAngle += (s16) (FX_SinIdx((u16) waveAngle) >> 1);
             } else {
                 segmentAngle += (s16) ComputeFixed12ProductForSineTable(LookupSine(waveAngle), 6144 - i * 512);
             }
@@ -1109,7 +1109,7 @@ void MultiChain::DrawSegments() {
             segmentAngle = (segmentAngle & 0xfc00);
         }
         AddPlaneVectorInPlace(&segmentPos,
-                                   waveOffset.ComputeMultiplied(data_02080304[((u16) (waveAngle << 1) >> 4) * 2]));
+                                   waveOffset.ComputeMultiplied(FX_SinIdx((u16) (waveAngle << 1))));
         s32 drawArg = ComputeSegmentDrawArg(i);
         s32 screenVertical = segmentPos.mY >> 12;
         s32 screenHorizontal = segmentPos.mX >> 12;
@@ -1124,7 +1124,7 @@ void MultiChain::DrawSegments() {
                 puffPos.mX += segmentPos.mX;
                 puffPos.mY += segmentPos.mY;
                 s32 puffScale =
-                    puffImageIndex != 0 ? 4096 : FX_Inv((data_02080304[((u16) waveAngle >> 4) * 2] >> 2) + 3072);
+                    puffImageIndex != 0 ? 4096 : FX_Inv((FX_SinIdx((u16) waveAngle) >> 2) + 3072);
                 AddOamEntryWithScaleAndAngle(1, gOamEntriesByImageIndex[puffImageIndex], puffPos.mX >> 12,
                                              puffPos.mY >> 12, -1, -1, puffScale, (u16) segmentAngle);
             } else if (mHandlerFunc == &MultiChain::AdvanceReactionStartTimerThenReact) {
@@ -1166,13 +1166,13 @@ void MultiChain::DrawSegmentsInRow() {
         waveOffset.Rotate(segmentAngle);
         if (mIsStiff == 0) {
             if (i == 0) {
-                segmentAngle += (s16) (data_02080304[((u16) waveAngle >> 4) * 2] >> 1);
+                segmentAngle += (s16) (FX_SinIdx((u16) waveAngle) >> 1);
             } else {
                 segmentAngle += (s16) ComputeFixed12ProductForSineTable(LookupSine(waveAngle), 6144 - i * 512);
             }
         }
         AddPlaneVectorInPlace(&segmentPos,
-                                   waveOffset.ComputeMultiplied(data_02080304[((u16) (waveAngle << 1) >> 4) * 2]));
+                                   waveOffset.ComputeMultiplied(FX_SinIdx((u16) (waveAngle << 1))));
         s32 drawArg = ComputeSegmentDrawArg(i);
         s32 screenVertical = segmentPos.mY >> 12;
         s32 screenHorizontal = segmentPos.mX >> 12;
@@ -1184,7 +1184,7 @@ void MultiChain::DrawSegmentsInRow() {
             puffPos.Rotate(segmentAngle);
             puffPos.mX += segmentPos.mX;
             puffPos.mY += segmentPos.mY;
-            s32 puffScale = FX_Inv((data_02080304[((u16) waveAngle >> 4) * 2] >> 2) + 3072);
+            s32 puffScale = FX_Inv((FX_SinIdx((u16) waveAngle) >> 2) + 3072);
             AddOamEntryWithScaleAndAngle(0, gOamEntriesByImageIndex[0], puffPos.mX >> 12, puffPos.mY >> 12, -1, -1,
                                          puffScale, (u16) segmentAngle);
         }

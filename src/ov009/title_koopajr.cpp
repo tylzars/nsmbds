@@ -200,8 +200,8 @@ void TitleKoopajr::AdvanceOrbit() {
     if (mAngle >= 0xc000) {
         mAngle = 0xc000;
     }
-    mPos.x = data_02080304[((u16) (s16) mAngle >> 4) * 2] * 0xf6 + 0xbb000;
-    mPos.y = -(data_02080304[((u16) (s16) mAngle >> 4) * 2 + 1] * 0xf6 + 0x181000);
+    mPos.x = FX_SinIdx((u16) (s16) mAngle) * 0xf6 + 0xbb000;
+    mPos.y = -(FX_CosIdx((u16) (s16) mAngle) * 0xf6 + 0x181000);
 }
 
 void TitleKoopajr::SetState(s32 state) {

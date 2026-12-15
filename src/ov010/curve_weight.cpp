@@ -24,7 +24,7 @@ s32 ComputeAngleFromSineRatio(s32 numerator, s32 denominator) {
         low = 0;
         do {
             boundsSum = high + low;
-            sine = data_02080304[(boundsSum >> 5) * 2];
+            sine = FX_SinCosTable_[(boundsSum >> 5) * 2];
             sine = (s32) sine;
             if (scaledNumerator < sine * denominator) {
                 high = boundsSum >> 1;

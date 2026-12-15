@@ -204,7 +204,7 @@ void FallingPart::AdvanceFallAndTumble() {
     AddVectorInPlace(&mPos, &mVelocity);
     mGravity.y = -0x40;
     AddVectorInPlace(&mVelocity, &mGravity);
-    windStrength = data_02080304[(((u16) (mPos.y >> 1)) >> 4) * 2];
+    windStrength = FX_SinIdx((u16) (mPos.y >> 1));
     Vector windVector(windStrength, 0, windStrength);
     windVector.MultiplyInPlace(0x400);
     Vector velocityWithWind = ComputeVectorSum(mVelocity, windVector);

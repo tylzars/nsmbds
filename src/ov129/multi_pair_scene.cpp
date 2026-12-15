@@ -438,10 +438,10 @@ void MultiPairScene::AdvanceCardToSlot(s32 cardIndex) {
     s32 verticalDelta = targetVertical - (mCards[cardIndex].mPosY >> 12);
     mCards[cardIndex].mAngle = ComputeAngleFromComponents(verticalDelta, horizontalDelta);
     s32 horizontalIndex = mCards[cardIndex].mAngle >> 4;
-    s64 horizontalMove = (s64) data_02080304[(horizontalIndex << 1) + 1] * mCards[cardIndex].mSpeedPerCall;
+    s64 horizontalMove = (s64) FX_SinCosTable_[(horizontalIndex << 1) + 1] * mCards[cardIndex].mSpeedPerCall;
     mCards[cardIndex].mPosX += (s32) (horizontalMove + 0x800 >> 12);
     s32 verticalIndex = mCards[cardIndex].mAngle >> 4;
-    s32 verticalMove = (s32) ((s64) data_02080304[verticalIndex << 1] * mCards[cardIndex].mSpeedPerCall + 0x800 >> 12);
+    s32 verticalMove = (s32) ((s64) FX_SinCosTable_[verticalIndex << 1] * mCards[cardIndex].mSpeedPerCall + 0x800 >> 12);
     mCards[cardIndex].mPosY += verticalMove;
     if (horizontalDelta < -6) {
         return;

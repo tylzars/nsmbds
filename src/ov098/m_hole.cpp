@@ -118,7 +118,7 @@ BOOL MHole::AdvanceWaveOnContact(s32 funcArgument) {
                 mWaveAmplitude = newAmplitude;
                 u16 waveAngle = mWaveAngle + 0x1000;
                 mWaveAngle = waveAngle;
-                mPitchOffset = MUL_FIXED12_ROUNDED(newAmplitude, data_02080304[(waveAngle >> 4) << 1]);
+                mPitchOffset = MUL_FIXED12_ROUNDED(newAmplitude, FX_SinCosTable_[(waveAngle >> 4) << 1]);
             }
         }
         mRotation.mAngleX = mPitchOffset + 0xc000;

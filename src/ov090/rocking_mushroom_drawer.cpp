@@ -111,8 +111,8 @@ BOOL StalkBand::TryLocateTextureByIdWrapper(u32 textureId) {
 void StalkBand::RefreshControlPoints(s32 angle) {
     s32 tableIndex = (u16) (angle + 0x4000) >> 4;
     s32 length = mLength;
-    mControlPoints[0].mX = MUL_FIXED12_ROUNDED(length, data_02080304[tableIndex * 2 + 1]);
-    mControlPoints[0].mY = MUL_FIXED12_ROUNDED(length, data_02080304[tableIndex * 2]);
+    mControlPoints[0].mX = MUL_FIXED12_ROUNDED(length, FX_SinCosTable_[tableIndex * 2 + 1]);
+    mControlPoints[0].mY = MUL_FIXED12_ROUNDED(length, FX_SinCosTable_[tableIndex * 2]);
     s32 lowerOffset = -length;
     if (gZoom[gCurrentSlot] == 0x1000) {
         lowerOffset = lowerOffset - 0x2000;

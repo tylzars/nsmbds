@@ -72,7 +72,7 @@ s32 Swing::TryInitOnCreate() {
     mAngleAmplitude = parameterFields.mFields.mUnk_18 << 10;
     mWaveAnglePerCall = parameterFields.mFields.mUnk_14 << 6;
     mWaveAngle = (u16) (parameterFields.mFields.mUnk_10 << 12) + mWaveAnglePerCall * gCourseFrames;
-    mRotation.mAngleZ = MUL_FIXED12_ROUNDED(mAngleAmplitude, data_02080304[(mWaveAngle >> 4) * 2]);
+    mRotation.mAngleZ = MUL_FIXED12_ROUNDED(mAngleAmplitude, FX_SinIdx(mWaveAngle));
     mLine.SetupFromArgs(this, 0, 0, -0x70000, 0x40000, -0x40000, mRotation.mAngleZ, 0, &mScale);
     mLine.AddToList();
     mPendingReactions = 1;
@@ -105,7 +105,7 @@ s32 Swing::DrawObject() {
 
 BOOL Swing::AdvanceNormalState() {
     mWaveAngle = mWaveAngle + mWaveAnglePerCall;
-    mRotation.mAngleZ = MUL_FIXED12_ROUNDED(mAngleAmplitude, data_02080304[(mWaveAngle >> 4) * 2]);
+    mRotation.mAngleZ = MUL_FIXED12_ROUNDED(mAngleAmplitude, FX_SinIdx(mWaveAngle));
     mLine.mAngle = mRotation.mAngleZ;
     mLine.RefreshPointsFromOwner();
     RequestEndIfOutOfBounds(0);

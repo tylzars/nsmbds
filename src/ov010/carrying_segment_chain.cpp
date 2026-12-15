@@ -389,8 +389,8 @@ BOOL SegmentChain::AdvanceSquashGrowth(s32 funcArgument) {
             {
                 Vector tipPos(mPos.x + mTipOffset.mX, mPos.y + mTipOffset.mY, mPos.z + 0x1000);
                 s16 angleSineCosine[3];
-                angleSineCosine[0] = data_02080304[((u16) mAngle >> 4) * 2 + 1];
-                angleSineCosine[1] = data_02080304[((u16) mAngle >> 4) * 2];
+                angleSineCosine[0] = FX_CosIdx((u16) mAngle);
+                angleSineCosine[1] = FX_SinIdx((u16) mAngle);
                 angleSineCosine[2] = 0;
                 CreateEmitterAtWithThreeHalfwords(0x98, &tipPos, angleSineCosine);
                 CreateEmitterAtWithThreeHalfwords(0x99, &tipPos, angleSineCosine);

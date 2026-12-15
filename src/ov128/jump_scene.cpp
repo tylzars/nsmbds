@@ -103,7 +103,7 @@ s32 JumpScene::TryInitOnCreate() {
     gMainDispcntFlags = 21;
     G3X_SetFog(0, 0, 2, 4096);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    s32 cameraZ = FX_Div(786432, data_02080304[0x200]);
+    s32 cameraZ = FX_Div(786432, FX_SinCosTable_[0x200]);
     mCameras[0].mCamTarget.x = 0;
     mCameras[0].mCamTarget.y = -409600;
     mCameras[0].mCamTarget.z = 0;

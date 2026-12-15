@@ -447,8 +447,8 @@ void ShotScene::AdvanceShotAlongAngleThenClear(s32 shotIndex) {
     mShots[shotIndex].mSpeed += mShots[shotIndex].mAcceleration;
     mShots[shotIndex].mAcceleration += 16;
     mShots[shotIndex].mPosX +=
-        (s32) ((s64) data_02080304[(mShots[shotIndex].mAngle >> 4) * 2 + 1] * 0x800 + 0x800 >> 12);
-    sineValue = data_02080304[(mShots[shotIndex].mAngle >> 4) * 2];
+        (s32) ((s64) FX_CosIdx(mShots[shotIndex].mAngle) * 0x800 + 0x800 >> 12);
+    sineValue = FX_SinIdx(mShots[shotIndex].mAngle);
     mShots[shotIndex].mPosY += MUL_FIXED12_ROUNDED(mShots[shotIndex].mSpeed, sineValue);
     if (mShots[shotIndex].mTimer != 0) {
         mShots[shotIndex].mTimer--;
@@ -703,9 +703,9 @@ void ShotScene::AdvanceFallerTimerAndAddFaller() {
                     mFallers[fallerIndex].mAngle = mFallers[fallerIndex].mMoveAngle - 0x4000;
                     mFallers[fallerIndex].mPosY = -0x60000;
                     mFallers[fallerIndex].mVelocityX =
-                        ((s64) data_02080304[(mFallers[fallerIndex].mMoveAngle >> 4) * 2 + 1] * 0xe80 + 0x800 >> 12);
+                        ((s64) FX_CosIdx(mFallers[fallerIndex].mMoveAngle) * 0xe80 + 0x800 >> 12);
                     mFallers[fallerIndex].mVelocityY =
-                        ((s64) data_02080304[(mFallers[fallerIndex].mMoveAngle >> 4) * 2] * 0xe80 + 0x800 >> 12);
+                        ((s64) FX_SinIdx(mFallers[fallerIndex].mMoveAngle) * 0xe80 + 0x800 >> 12);
                     mFallers[fallerIndex].mState = FALLER_ENTRY_STATE_ACCELERATING_FALL;
                     mFallers[fallerIndex].mIsShown = 1;
                     mFallers[fallerIndex].mImageIndex = 0;
@@ -756,14 +756,14 @@ void ShotScene::SendFallerAwayIfNearShot(s32 fallerIndex) {
                 mFallers[fallerIndex].mState = FALLER_ENTRY_STATE_SPINNING_AWAY;
                 mFallers[fallerIndex].mAngle = mShots[shotIndex].mAngle;
                 mFallers[fallerIndex].mVelocityX =
-                    ((s64) data_02080304[(mFallers[fallerIndex].mAngle >> 4) * 2 + 1] * 0x2000 + 0x800 >> 12);
+                    ((s64) FX_CosIdx(mFallers[fallerIndex].mAngle) * 0x2000 + 0x800 >> 12);
                 mFallers[fallerIndex].mVelocityY =
-                    ((s64) data_02080304[(mFallers[fallerIndex].mAngle >> 4) * 2] * 0x2000 + 0x800 >> 12);
+                    ((s64) FX_SinIdx(mFallers[fallerIndex].mAngle) * 0x2000 + 0x800 >> 12);
                 mFallers[fallerIndex].mDrawOffsetLength = 0;
-                cosineValue = data_02080304[(mFallers[fallerIndex].mAngle >> 4) * 2 + 1];
+                cosineValue = FX_CosIdx(mFallers[fallerIndex].mAngle);
                 mFallers[fallerIndex].mDrawOffsetX =
                     ((s64) mFallers[fallerIndex].mDrawOffsetLength * cosineValue + 0x800 >> 12);
-                sineValue = data_02080304[(mFallers[fallerIndex].mAngle >> 4) * 2];
+                sineValue = FX_SinIdx(mFallers[fallerIndex].mAngle);
                 mFallers[fallerIndex].mDrawOffsetY =
                     ((s64) mFallers[fallerIndex].mDrawOffsetLength * sineValue + 0x800 >> 12);
                 sentAwayIndex = mShots[shotIndex].mSentAwayCount;
@@ -1018,9 +1018,9 @@ void ShotScene::AdvanceFallerSpinningAway(s32 fallerIndex) {
     }
     cosineIndex = (mFallers[fallerIndex].mAngle >> 4) * 2;
     cosineIndex += 1;
-    offsetValue = ((s64) data_02080304[cosineIndex] * mFallers[fallerIndex].mDrawOffsetLength + 0x800 >> 12);
+    offsetValue = ((s64) FX_SinCosTable_[cosineIndex] * mFallers[fallerIndex].mDrawOffsetLength + 0x800 >> 12);
     mFallers[fallerIndex].mDrawOffsetX = offsetValue;
-    sineValue = data_02080304[(mFallers[fallerIndex].mAngle >> 4) * 2];
+    sineValue = FX_SinIdx(mFallers[fallerIndex].mAngle);
     offsetValue = ((s64) sineValue * mFallers[fallerIndex].mDrawOffsetLength + 0x800 >> 12);
     mFallers[fallerIndex].mDrawOffsetY = offsetValue;
     drawColumn = mFallers[fallerIndex].mPosX + mFallers[fallerIndex].mDrawOffsetX >> 12;
@@ -1100,9 +1100,9 @@ void ShotScene::AimFallerAtRandomTarget(s32 fallerIndex) {
     mFallers[fallerIndex].mMoveAngle =
         ComputeAngleFromComponents(mTargets[targetIndex].mPosY - mFallers[fallerIndex].mPosY >> 12,
                                    mTargets[targetIndex].mPosX - mFallers[fallerIndex].mPosX >> 12);
-    tableValue = data_02080304[(mFallers[fallerIndex].mMoveAngle >> 4) * 2 + 1];
+    tableValue = FX_CosIdx(mFallers[fallerIndex].mMoveAngle);
     mFallers[fallerIndex].mVelocityX = MUL_FIXED12_ROUNDED(tableValue, reducedSpeed);
-    tableValue = data_02080304[(mFallers[fallerIndex].mMoveAngle >> 4) * 2];
+    tableValue = FX_SinIdx(mFallers[fallerIndex].mMoveAngle);
     mFallers[fallerIndex].mVelocityY = MUL_FIXED12_ROUNDED(tableValue, reducedSpeed);
     scaledLevel = mFallers[fallerIndex].mLevel * 384 / 40;
     soundPan = ComputeSoundPanFromFixedX(mFallers[fallerIndex].mPosX);

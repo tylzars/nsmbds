@@ -94,16 +94,16 @@ void StalkStrip::RefreshStripPoints(Vector *tipPosition, s32 tiltAngle) {
     pathVertical = -0x32000;
     segmentNumber = 1;
     do {
-        s32 sineBend = data_02080304[((u16) (bendAngle + 0x4000) >> 4) * 2];
-        s32 cosineBend = data_02080304[((u16) (bendAngle + 0x4000) >> 4) * 2 + 1];
+        s32 sineBend = FX_SinIdx((u16) (bendAngle + 0x4000));
+        s32 cosineBend = FX_CosIdx((u16) (bendAngle + 0x4000));
         PlaneVector forwardStep(MUL_FIXED12_ROUNDED(cosineBend, 0xc800), MUL_FIXED12_ROUNDED(sineBend, 0xc800));
         pathHorizontal += forwardStep.mX;
         pathVertical += forwardStep.mY;
         if (segmentNumber == 7) {
             *tipPosition = Vector(pathHorizontal, pathVertical, tipDepth);
         }
-        s32 sineSide = data_02080304[((u16) bendAngle >> 4) * 2];
-        s32 cosineSide = data_02080304[((u16) bendAngle >> 4) * 2 + 1];
+        s32 sineSide = FX_SinIdx((u16) bendAngle);
+        s32 cosineSide = FX_CosIdx((u16) bendAngle);
         PlaneVector sideStep(MUL_FIXED12_ROUNDED(cosineSide, 0xc000), MUL_FIXED12_ROUNDED(sineSide, 0xc000));
         mStripPoints[pointIndex][0] = (pathHorizontal - sideStep.mX) >> 8;
         mStripPoints[pointIndex][1] = (pathVertical - sideStep.mY) >> 8;
@@ -199,8 +199,8 @@ void MushroomCap::RefreshLinePoints(TiltingMushroom *owner) {
 
 void MushroomCap::RotateOutlinePoints(PlaneVector *rotatedPoints, s32 angle) {
     u32 pointIndex;
-    s32 sineValue = data_02080304[((u16) angle >> 4) * 2];
-    s32 cosineValue = data_02080304[((u16) angle >> 4) * 2 + 1];
+    s32 sineValue = FX_SinIdx((u16) angle);
+    s32 cosineValue = FX_CosIdx((u16) angle);
     for (pointIndex = 0; pointIndex < 4; pointIndex++) {
         rotatedPoints[pointIndex].mX =
             (cosineValue * mOutlinePoints[pointIndex].mX - sineValue * mOutlinePoints[pointIndex].mY) >> 12;

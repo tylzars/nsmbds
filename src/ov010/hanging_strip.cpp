@@ -109,7 +109,7 @@ void HangingStrip::UpdateOffsetsAndVelocities() {
         sideEnd = velocityPtr + 22;
         tableAngle = 0;
         while (sideCursor > sideEnd) {
-            s32 tableValue = data_02080304[(tableAngle >> 4) * 2 + 1];
+            s32 tableValue = FX_CosIdx(tableAngle);
             sideCursor--;
             s32 velocity = *sideCursor;
             s32 velocityStep = MUL_FIXED12_ROUNDED(scaledSideOffset, tableValue);
@@ -167,7 +167,7 @@ void HangingStrip::UpdateOffsetsAndVelocities() {
         curvatureCursor++;
     } while (clampVelocityCursor < clampEnd);
     u16 angleIndex = FX_Atan2Idx(totalOffsetDelta, mPointSpacing * 30);
-    mSpacingFactor = data_02080304[(angleIndex >> 4) * 2 + 1];
+    mSpacingFactor = FX_CosIdx(angleIndex);
 }
 
 void HangingStrip::UpdateStripPointPairs() {
@@ -260,8 +260,8 @@ void HangingStrip::GetPointPastEndAndAngle(s32 *outX, s32 *outY, u16 *outAngle, 
     s32 pastEndY;
     *outAngle = angle;
     s32 tableIndex = angle >> 4;
-    s32 xFactor = data_02080304[tableIndex * 2];
-    s32 yFactor = data_02080304[tableIndex * (u32) 2 + 1];
+    s32 xFactor = FX_SinCosTable_[tableIndex * 2];
+    s32 yFactor = FX_SinCosTable_[tableIndex * (u32) 2 + 1];
     pastEndX = (stripPoints[61].mX + stripPoints[60].mX >> 1) + ((s32) ((s64) distance * xFactor + 0x800 >> 12) << 3);
     *outX = pastEndX + mTranslation.x;
     s32 neg14 = -stripPoints[61].mY;

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "autoload_2/sine_table.h"
 #include "types.h"
 #include "ov017/common.h"
 
@@ -43,7 +44,6 @@ extern ThunderJugemFn gFlyThenThrowFuncEntry;
 
 extern ThunderJugemFn gFlipFacingFuncEntry;
 
-extern const s16 data_02080304[];
 
 extern s32 gCurrentSlot;
 

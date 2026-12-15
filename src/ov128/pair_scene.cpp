@@ -779,10 +779,10 @@ void PairScene::AdvanceCardToSlot(s32 cardIndex) {
     s32 offsetHorizontal = slotX - (mCards[cardIndex].mPosX >> 12);
     s32 offsetVertical = slotY - (mCards[cardIndex].mPosY >> 12);
     mCards[cardIndex].mAngle = ComputeAngleFromComponents(offsetVertical, offsetHorizontal);
-    mCards[cardIndex].mPosX += MultiplyFixed12Rounded(data_02080304[(mCards[cardIndex].mAngle >> 4) * 2 + 1],
+    mCards[cardIndex].mPosX += MultiplyFixed12Rounded(FX_CosIdx(mCards[cardIndex].mAngle),
                                                           mCards[cardIndex].mSpeedPerCall);
     mCards[cardIndex].mPosY +=
-        MultiplyFixed12Rounded(data_02080304[(mCards[cardIndex].mAngle >> 4) * 2], mCards[cardIndex].mSpeedPerCall);
+        MultiplyFixed12Rounded(FX_SinIdx(mCards[cardIndex].mAngle), mCards[cardIndex].mSpeedPerCall);
     if (offsetHorizontal < -6 || offsetHorizontal > 6 || offsetVertical < -6 || offsetVertical > 6) {
         return;
     }
@@ -1005,11 +1005,11 @@ void PairScene::AdvanceMistakeIconFly(s32 iconIndex) {
     mMistakeIcons[iconIndex].mAngle =
         ComputeAngleFromComponents(-44 - (mMistakeIcons[iconIndex].mPosY >> 12), offsetHorizontal);
     mMistakeIcons[iconIndex].mSpeedPerCall += 512;
-    directionX = data_02080304[(mMistakeIcons[iconIndex].mAngle >> 4) * 2 + 1];
+    directionX = FX_CosIdx(mMistakeIcons[iconIndex].mAngle);
     mMistakeIcons[iconIndex].mPosX += MUL_FIXED12_ROUNDED(directionX, mMistakeIcons[iconIndex].mSpeedPerCall);
     directionYIndex = (mMistakeIcons[iconIndex].mAngle >> 4) * 2;
     mMistakeIcons[iconIndex].mPosY +=
-        MUL_FIXED12_ROUNDED(data_02080304[directionYIndex], mMistakeIcons[iconIndex].mSpeedPerCall);
+        MUL_FIXED12_ROUNDED(FX_SinCosTable_[directionYIndex], mMistakeIcons[iconIndex].mSpeedPerCall);
     s32 newOffsetHorizontal = iconIndex * 16 + 12 - (mMistakeIcons[iconIndex].mPosX >> 12);
     s32 newOffsetVertical = -44 - (mMistakeIcons[iconIndex].mPosY >> 12);
     if (newOffsetHorizontal < -3 || newOffsetHorizontal > 3 || newOffsetVertical < -3 || newOffsetVertical > 3) {

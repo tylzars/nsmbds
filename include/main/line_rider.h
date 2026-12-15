@@ -1,5 +1,6 @@
 #pragma once
 
+#include "autoload_2/sine_table.h"
 #include "types.h"
 #include "main/plane_vector.h"
 
@@ -120,6 +121,5 @@ extern Line *gLineHead;
 
 extern Line *gLineTail;
 
-extern const s16 data_02080304[];
 
 extern u8 gParticipantCharacterIndices[2];

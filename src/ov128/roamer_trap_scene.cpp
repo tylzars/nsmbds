@@ -492,7 +492,7 @@ void RoamerTrapScene::SetupRoamersForRound() {
             mRoamers[roamerIndex].mPriority = 0;
             mRoamers[roamerIndex].mIsTrapped = 0;
             mRoamers[roamerIndex].mImageIndex = 0;
-            if (data_02080304[(mRoamers[roamerIndex].mAngle >> 4) * 2 + 1] >= 0) {
+            if (FX_CosIdx(mRoamers[roamerIndex].mAngle) >= 0) {
                 mRoamers[roamerIndex].mIsMovingRight = 1;
             } else {
                 mRoamers[roamerIndex].mIsMovingRight = 0;
@@ -545,7 +545,7 @@ void RoamerTrapScene::AdvanceMoveUntilIntroEnds(s32 roamerIndex) {
     mRoamers[roamerIndex].mCounter = 0;
     MoveAlongAngle(roamerIndex);
     ReflectAtWalls(roamerIndex);
-    if (data_02080304[(mRoamers[roamerIndex].mAngle >> 4) * 2 + 1] >= 0) {
+    if (FX_CosIdx(mRoamers[roamerIndex].mAngle) >= 0) {
         mRoamers[roamerIndex].mIsMovingRight = 1;
     } else {
         mRoamers[roamerIndex].mIsMovingRight = 0;
@@ -566,9 +566,9 @@ void RoamerTrapScene::MoveAlongAngle(s32 roamerIndex) {
     s32 tableOffset;
     tableOffset = (mRoamers[roamerIndex].mAngle >> 4) * 2;
     tableOffset += 1;
-    mRoamers[roamerIndex].mPosX += MultiplyFx32Rounded(*(data_02080304 + tableOffset), mRoamers[roamerIndex].mSpeed);
+    mRoamers[roamerIndex].mPosX += MultiplyFx32Rounded(*(FX_SinCosTable_ + tableOffset), mRoamers[roamerIndex].mSpeed);
     mRoamers[roamerIndex].mPosY +=
-        MultiplyFx32Rounded(data_02080304[(mRoamers[roamerIndex].mAngle >> 4) * 2], mRoamers[roamerIndex].mSpeed);
+        MultiplyFx32Rounded(FX_SinIdx(mRoamers[roamerIndex].mAngle), mRoamers[roamerIndex].mSpeed);
 }
 
 void RoamerTrapScene::ReflectAtWalls(s32 roamerIndex) {
@@ -593,7 +593,7 @@ void RoamerTrapScene::ReflectAtWalls(s32 roamerIndex) {
 void RoamerTrapScene::AdvanceFadeThenEnterMoveAndTrap(s32 roamerIndex) {
     MoveAlongAngle(roamerIndex);
     ReflectAtWalls(roamerIndex);
-    if (data_02080304[(mRoamers[roamerIndex].mAngle >> 4) * 2 + 1] >= 0) {
+    if (FX_CosIdx(mRoamers[roamerIndex].mAngle) >= 0) {
         mRoamers[roamerIndex].mIsMovingRight = 1;
     } else {
         mRoamers[roamerIndex].mIsMovingRight = 0;
@@ -619,7 +619,7 @@ void RoamerTrapScene::AdvanceMoveReverseAndTrap(s32 roamerIndex) {
     MoveAndReflectIfSpeedKindNonZero(roamerIndex);
     ReverseAngleIfStrokeNear(roamerIndex);
     TrapIfStrokeAtPoints(roamerIndex);
-    if (data_02080304[(mRoamers[roamerIndex].mAngle >> 4) * 2 + 1] >= 0) {
+    if (FX_CosIdx(mRoamers[roamerIndex].mAngle) >= 0) {
         mRoamers[roamerIndex].mIsMovingRight = 1;
     } else {
         mRoamers[roamerIndex].mIsMovingRight = 0;
@@ -642,7 +642,7 @@ void RoamerTrapScene::AdvanceMoveAndTrapUntilTimer(s32 roamerIndex) {
     }
     MoveAlongAngle(roamerIndex);
     ReflectAtWalls(roamerIndex);
-    if (data_02080304[(mRoamers[roamerIndex].mAngle >> 4) * 2 + 1] >= 0) {
+    if (FX_CosIdx(mRoamers[roamerIndex].mAngle) >= 0) {
         mRoamers[roamerIndex].mIsMovingRight = 1;
     } else {
         mRoamers[roamerIndex].mIsMovingRight = 0;
@@ -683,7 +683,7 @@ void RoamerTrapScene::AdvanceFadeThenEnterReverseTimer(s32 roamerIndex) {
     }
     MoveAlongAngle(roamerIndex);
     ReflectAtWalls(roamerIndex);
-    if (data_02080304[(mRoamers[roamerIndex].mAngle >> 4) * 2 + 1] >= 0) {
+    if (FX_CosIdx(mRoamers[roamerIndex].mAngle) >= 0) {
         mRoamers[roamerIndex].mIsMovingRight = 1;
     } else {
         mRoamers[roamerIndex].mIsMovingRight = 0;
@@ -729,7 +729,7 @@ void RoamerTrapScene::AdvanceTimerThenReverseAndFade(s32 roamerIndex) {
     }
     MoveAlongAngle(roamerIndex);
     ReflectAtWalls(roamerIndex);
-    if (data_02080304[(mRoamers[roamerIndex].mAngle >> 4) * 2 + 1] >= 0) {
+    if (FX_CosIdx(mRoamers[roamerIndex].mAngle) >= 0) {
         mRoamers[roamerIndex].mIsMovingRight = 1;
     } else {
         mRoamers[roamerIndex].mIsMovingRight = 0;

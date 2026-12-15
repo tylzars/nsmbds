@@ -55,8 +55,8 @@ void SPLDraw_Billboard(Unk02052a8c *mgr, ParticleInstance *ptcl) {
         f.z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
         MTX_MultVec43(&f, w, &f);
         l = (ptcl->mAngle >> 4) * 2;
-        j = data_02080304[l];
-        k = data_02080304[l + 1];
+        j = FX_SinCosTable_[l];
+        k = FX_SinCosTable_[l + 1];
         e.mRows[0].x = MUL_FIXED12_ROUNDED(k, i);
         e.mRows[0].y = MUL_FIXED12_ROUNDED(j, i);
         e.mRows[0].z = 0;
@@ -77,8 +77,8 @@ void SPLDraw_Billboard(Unk02052a8c *mgr, ParticleInstance *ptcl) {
         f.z = ptcl->mOffset.z + ptcl->mEmitterPosition.z - mgr->mUnk_40->mUnk_20[0]->mUnk_0c;
         MTX_MultVec43(&f, w, &f);
         l = (ptcl->mAngle >> 4) * 2;
-        j = data_02080304[l];
-        k = data_02080304[l + 1];
+        j = FX_SinCosTable_[l];
+        k = FX_SinCosTable_[l + 1];
         e.mRows[0].x = MUL_FIXED12_ROUNDED(k, i);
         e.mRows[0].y = MUL_FIXED12_ROUNDED(j, i);
         e.mRows[0].z = 0;
@@ -148,8 +148,8 @@ void SPLDraw_Child_Billboard(Unk02052a8c *mgr, ParticleInstance *ptcl) {
         f.z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
         MTX_MultVec43(&f, w, &f);
         l = (ptcl->mAngle >> 4) * 2;
-        j = data_02080304[l];
-        k = data_02080304[l + 1];
+        j = FX_SinCosTable_[l];
+        k = FX_SinCosTable_[l + 1];
         e.mRows[0].x = MUL_FIXED12_ROUNDED(k, i);
         e.mRows[0].y = MUL_FIXED12_ROUNDED(j, i);
         e.mRows[0].z = 0;
@@ -170,8 +170,8 @@ void SPLDraw_Child_Billboard(Unk02052a8c *mgr, ParticleInstance *ptcl) {
         f.z = ptcl->mOffset.z + ptcl->mEmitterPosition.z - mgr->mUnk_40->mUnk_20[0]->mUnk_0c;
         MTX_MultVec43(&f, w, &f);
         l = (ptcl->mAngle >> 4) * 2;
-        j = data_02080304[l];
-        k = data_02080304[l + 1];
+        j = FX_SinCosTable_[l];
+        k = FX_SinCosTable_[l + 1];
         e.mRows[0].x = MUL_FIXED12_ROUNDED(k, i);
         e.mRows[0].y = MUL_FIXED12_ROUNDED(j, i);
         e.mRows[0].z = 0;

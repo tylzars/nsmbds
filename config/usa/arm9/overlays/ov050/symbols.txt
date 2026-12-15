@@ -29,19 +29,19 @@ gSurfaceJumperJumpVelocities kind:data(any) addr:0x021482d4
 gSurfaceJumperNonChildVelocities kind:data(any) addr:0x021482e4
 gSurfaceJumperMoveVelocitiesByLevel kind:data(any) addr:0x021482f4
 gSurfaceJumperColliderParams kind:data(any) addr:0x0214830c
-@3621 kind:data(any) addr:0x02148340 local
-@3673 kind:data(any) addr:0x02148348 local
-@3816 kind:data(any) addr:0x02148350 local
-@3611 kind:data(any) addr:0x02148358 local
-@3861 kind:data(any) addr:0x02148360 local
-@3923 kind:data(any) addr:0x02148368 local
-@3822 kind:data(any) addr:0x02148370 local
-@4013 kind:data(any) addr:0x02148378 local
-@3972 kind:data(any) addr:0x02148380 local
-@3786 kind:data(any) addr:0x02148388 local
-@3782 kind:data(any) addr:0x02148390 local
-@3666 kind:data(any) addr:0x02148398 local
-@3650 kind:data(any) addr:0x021483a0 local
-@3643 kind:data(any) addr:0x021483a8 local
+@3648 kind:data(any) addr:0x02148340 local
+@3700 kind:data(any) addr:0x02148348 local
+@3843 kind:data(any) addr:0x02148350 local
+@3638 kind:data(any) addr:0x02148358 local
+@3888 kind:data(any) addr:0x02148360 local
+@3950 kind:data(any) addr:0x02148368 local
+@3849 kind:data(any) addr:0x02148370 local
+@4040 kind:data(any) addr:0x02148378 local
+@3999 kind:data(any) addr:0x02148380 local
+@3813 kind:data(any) addr:0x02148388 local
+@3809 kind:data(any) addr:0x02148390 local
+@3693 kind:data(any) addr:0x02148398 local
+@3677 kind:data(any) addr:0x021483a0 local
+@3670 kind:data(any) addr:0x021483a8 local
 gSurfaceJumperRecord kind:data(any) addr:0x021483b0 ambiguous
 _ZTV13SurfaceJumper kind:data(word[69]) addr:0x021483bc

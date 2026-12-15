@@ -93,7 +93,7 @@ s32 RibbonScene::TryInitOnCreate() {
     G3X_SetFog(0, 0, 2, 4096);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    s32 cameraZ = FX_Div(0xc0000, data_02080304[0x100]);
+    s32 cameraZ = FX_Div(0xc0000, FX_SinCosTable_[0x100]);
     mCameras[0].mCamTarget.x = 0;
     mCameras[0].mCamTarget.y = -0x64000;
     mCameras[0].mCamTarget.z = 0;

@@ -261,7 +261,7 @@ void HeightBumpSurface::UpdateColumnHeights() {
                 wrappedPos &= wrapMask;
                 s32 k = wrappedPos / 0x4000;
                 if (k < columnCount) {
-                    s32 heightScale = data_02080304[((u16) tableAngle >> 4) * 2] + 0x1000;
+                    s32 heightScale = FX_SinIdx((u16) tableAngle) + 0x1000;
                     s32 columnHeight = (s32) (((s64) heightScale * bumpHeight + 0x800) >> 12) >> 6;
                     if (columnHeights[k] < columnHeight) {
                         columnHeights[k] = columnHeight;
@@ -276,7 +276,7 @@ void HeightBumpSurface::UpdateColumnHeights() {
             s32 tableAngle = -0x3000;
             for (; j < endColumn; j++) {
                 if (j < columnCount) {
-                    s32 heightScale = data_02080304[((u16) tableAngle >> 4) * 2] + 0x1000;
+                    s32 heightScale = FX_SinIdx((u16) tableAngle) + 0x1000;
                     s32 columnHeight = (s32) (((s64) heightScale * bumpHeight + 0x800) >> 12) >> 6;
                     if (columnHeights[j] < columnHeight) {
                         columnHeights[j] = columnHeight;

@@ -89,7 +89,7 @@ gSceneStateFlags kind:bss addr:0x02085acc
 data_02085ad0 kind:bss addr:0x02085ad0
 gButtonLayouts kind:bss addr:0x02085ad4
 gUnreadBytes kind:bss addr:0x02085adc
-@11797 kind:bss addr:0x02085ae4 local
+@11824 kind:bss addr:0x02085ae4 local
 gSavedGameState kind:bss(size=0x20) addr:0x02085af0
 gActiveWindowSwitch kind:bss addr:0x02085b10
 gScreenTransition kind:bss addr:0x02085b14
@@ -159,7 +159,7 @@ gMainMatrixRecordCount kind:bss(size=0x4) addr:0x02087704
 gMainPrevMatrixRecordCount kind:bss(size=0x4) addr:0x02087708
 gInverseZoomX kind:bss(size=0x4) addr:0x0208770c
 gSavedObjVramLoadOffset kind:bss(size=0x4) addr:0x02087710
-@1241 kind:bss(size=0xc) addr:0x02087714 local
+@1268 kind:bss(size=0xc) addr:0x02087714 local
 gMatrixInverseScales kind:bss(size=0x30) addr:0x02087720
 gMainEntryLists kind:bss(size=0x40) addr:0x02087760
 gSubEntryLists kind:bss(size=0x40) addr:0x020877a0
@@ -205,7 +205,7 @@ gLinkLevelOamCallback kind:bss(size=0x4) addr:0x02088868
 gMessageThreadHeap kind:bss(size=0x4) addr:0x0208886c
 gMessageThreadStack kind:bss(size=0x4) addr:0x02088870
 gSeedMatchCount kind:bss(size=0x4) addr:0x02088874
-@1739 kind:bss(size=0xc) addr:0x02088878 local
+@1766 kind:bss(size=0xc) addr:0x02088878 local
 gMessageThreadQueueBuffer kind:bss(size=0x14) addr:0x02088884
 gMutexHolder kind:bss(size=0x18) addr:0x02088898
 gMessageThreadQueue kind:bss(size=0x20) addr:0x020888b0
@@ -256,12 +256,12 @@ gIsObjectRequestLocked kind:bss(size=0x1) addr:0x02088f34
 gRequestedKindParam kind:bss(size=0x4) addr:0x02088f38
 @1394 kind:bss(size=0xc) addr:0x02088f3c local
 gScreenTransitionHolder kind:bss(size=0x5c8) addr:0x02088f48
-@2541 kind:bss addr:0x02089518 local
-_ZGVhandlerTable$2488 kind:bss addr:0x02089510 local
-_ZGVhandlerTable$2264 kind:bss addr:0x02089514 local
+@2568 kind:bss addr:0x02089518 local
+_ZGVhandlerTable$2515 kind:bss addr:0x02089510 local
+_ZGVhandlerTable$2291 kind:bss addr:0x02089514 local
 gTextSystem kind:bss(size=0x1898) addr:0x02089524
 gMessageScreenPanel kind:bss addr:0x0208adbc
-@801 kind:bss addr:0x0208adc0 local
+@828 kind:bss addr:0x0208adc0 local
 gArgumentSourceText kind:bss(size=0x3c) addr:0x0208adcc
 gGlyphMaskSelect kind:bss(size=0x1) addr:0x0208ae08
 gCommandRecordIndex kind:bss(size=0x1) addr:0x0208ae0c
@@ -284,12 +284,12 @@ gFontData kind:bss addr:0x0208ae4c
 gTopLineBuffer kind:bss(size=0x4) addr:0x0208ae50
 gParticipantCharacterIndices kind:bss(size=0x2) addr:0x0208ae54
 gAreMainScreenOverlaysLoaded kind:bss addr:0x0208ae58
-_ZGVattachFuncs$1155 kind:bss addr:0x0208ae5c local
+_ZGVattachFuncs$1182 kind:bss addr:0x0208ae5c local
 gLineHead kind:bss addr:0x0208ae60
 gLineTail kind:bss addr:0x0208ae64
-_ZGVadvanceFuncs$1312 kind:bss addr:0x0208ae68 local
-advanceFuncs$1312 kind:bss(size=0x10) addr:0x0208ae6c local
-attachFuncs$1155 kind:bss(size=0x10) addr:0x0208ae7c local
+_ZGVadvanceFuncs$1339 kind:bss addr:0x0208ae68 local
+advanceFuncs$1339 kind:bss(size=0x10) addr:0x0208ae6c local
+attachFuncs$1182 kind:bss(size=0x10) addr:0x0208ae7c local
 gLineAttachmentPointLine kind:bss addr:0x0208ae8c
 gListHead kind:bss addr:0x0208ae90
 gListTail kind:bss addr:0x0208ae94
@@ -308,7 +308,7 @@ gSlotEntryIds kind:bss addr:0x0208b094
 gSlotFlags kind:bss addr:0x0208b098
 gFlatItemIndex kind:bss addr:0x0208b09c
 gSlotEntries kind:bss addr:0x0208b0a0
-@2124 kind:bss addr:0x0208b0a8 local
+@2151 kind:bss addr:0x0208b0a8 local
 gSlotPositions kind:bss addr:0x0208b0b4
 gSlotPositionEntries kind:bss(size=0x28) addr:0x0208b0cc
 gItemSeqIds kind:bss addr:0x0208b0f4
@@ -352,7 +352,7 @@ gStripTextureCoords kind:bss addr:0x0208b498
 gStripTextureImageParam kind:bss addr:0x0208b49c
 gStripPointCount kind:bss addr:0x0208b4a0
 gStripTexturePaletteBase kind:bss addr:0x0208b4a4
-@2963 kind:bss addr:0x0208b4a8 local
+@2990 kind:bss addr:0x0208b4a8 local
 gStripScale kind:bss(size=0x10) addr:0x0208b4b4
 gTouchRecordIndex kind:bss(size=0x1) addr:0x0208b4c4
 gTouchRecords kind:bss addr:0x0208b4c8
@@ -419,10 +419,10 @@ gLastSetObjectFade kind:bss addr:0x0208b614
 gRequestedObjectArgument kind:bss addr:0x0208b618
 gEndFadeProcess kind:bss addr:0x0208b61c
 gEndResetHook kind:bss addr:0x0208b620
-@1049 kind:bss addr:0x0208b628 local
-@1050 kind:bss addr:0x0208b634 local
+@1076 kind:bss addr:0x0208b628 local
+@1077 kind:bss addr:0x0208b634 local
 gEndFade kind:bss addr:0x0208b640
-@1051 kind:bss addr:0x0208b64c local
+@1078 kind:bss addr:0x0208b64c local
 gObjectFade kind:bss(size=0x10) addr:0x0208b658
 gElapsedFrames kind:bss addr:0x0208b668
 gUnreadClearedWithElapsedFrames kind:bss addr:0x0208b66c
@@ -446,7 +446,7 @@ gFreeHook kind:bss addr:0x0208b734
 gAllocHook kind:bss addr:0x0208b738
 @816 kind:bss addr:0x0208b73c local
 gZeroVector kind:bss(size=0x10) addr:0x0208b748
-@1099 kind:bss addr:0x0208b758 local
+@1107 kind:bss addr:0x0208b758 local
 gUnusedZeroPlaneVector kind:bss(size=0xc) addr:0x0208b764
 @444 kind:bss addr:0x0208b770 local
 gZeroRotation kind:bss addr:0x0208b77c

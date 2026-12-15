@@ -25,7 +25,7 @@ void WaveSurface::ComputeWaveValues() {
     s32 *fillCursor = &mWaveValues[1];
     s32 *fillEnd = fillCursor + 32;
     do {
-        *fillCursor++ = (data_02080304[(sampleAngle >> 4) * 2] << 4) + 0x20000;
+        *fillCursor++ = (FX_SinIdx(sampleAngle) << 4) + 0x20000;
         sampleAngle += 0x2000;
     } while (fillCursor < fillEnd);
     s32 *headCursor = &mWaveValues[0];

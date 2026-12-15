@@ -1031,8 +1031,8 @@ void TallyScreen::LoadBackground() {
         mMaxSpeed = 0x8000;
         mBackgroundPosY = mBackgroundPosY + 160;
     }
-    mBackgroundMatrix.mElements[0] = MUL_FIXED12_ROUNDED(data_02080304[1], matrixScale);
-    mBackgroundMatrix.mElements[1] = MUL_FIXED12_ROUNDED(data_02080304[0], matrixScale);
+    mBackgroundMatrix.mElements[0] = MUL_FIXED12_ROUNDED(FX_SinCosTable_[1], matrixScale);
+    mBackgroundMatrix.mElements[1] = MUL_FIXED12_ROUNDED(FX_SinCosTable_[0], matrixScale);
     mBackgroundMatrix.mElements[2] = -mBackgroundMatrix.mElements[1];
     mBackgroundMatrix.mElements[3] = mBackgroundMatrix.mElements[0];
     gBackgroundAffineWriter.ResetBackgroundAffine(&mBackgroundMatrix, 128, 152, 0, mBackgroundPosY, isSubScreen);
@@ -1373,8 +1373,8 @@ void BackgroundAffineWriter::UpdateScalePulse() {
             mDirection = 0;
         }
     }
-    mMatrix.mElements[0] = MUL_FIXED12_ROUNDED(data_02080304[1], mAmplitude);
-    mMatrix.mElements[1] = MUL_FIXED12_ROUNDED(data_02080304[0], mAmplitude);
+    mMatrix.mElements[0] = MUL_FIXED12_ROUNDED(FX_SinCosTable_[1], mAmplitude);
+    mMatrix.mElements[1] = MUL_FIXED12_ROUNDED(FX_SinCosTable_[0], mAmplitude);
     mMatrix.mElements[2] = -mMatrix.mElements[1];
     mMatrix.mElements[3] = mMatrix.mElements[0];
 }

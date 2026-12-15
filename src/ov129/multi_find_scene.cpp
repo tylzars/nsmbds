@@ -827,12 +827,12 @@ void MultiFindScene::AdvanceMoveAtFixedAngle(s32 pieceIndex) {
     }
     s32 horizontalIndex = mAngleOrStep[pieceIndex] >> 4;
     s32 horizontalMove =
-        (s32) (((s64) data_02080304[horizontalIndex * 2 + 1] * gMultiFixedAngleSpeeds[mKind[pieceIndex]] + 0x800) >>
+        (s32) (((s64) FX_SinCosTable_[horizontalIndex * 2 + 1] * gMultiFixedAngleSpeeds[mKind[pieceIndex]] + 0x800) >>
                12);
     mPosX[pieceIndex] += horizontalMove;
     s32 verticalIndex = mAngleOrStep[pieceIndex] >> 4;
     s32 verticalMove =
-        (s32) (((s64) data_02080304[verticalIndex * 2] * gMultiFixedAngleSpeeds[mKind[pieceIndex]] + 0x800) >> 12);
+        (s32) (((s64) FX_SinCosTable_[verticalIndex * 2] * gMultiFixedAngleSpeeds[mKind[pieceIndex]] + 0x800) >> 12);
     mPosY[pieceIndex] += verticalMove;
     WrapPiecePosition(pieceIndex);
 }
@@ -845,11 +845,11 @@ void MultiFindScene::AdvanceMoveAtKindAngle(s32 pieceIndex) {
     }
     s32 horizontalIndex = mAngleOrStep[pieceIndex] >> 4;
     s32 horizontalMove =
-        (s32) (((s64) data_02080304[horizontalIndex * 2 + 1] * gMultiKindAngleSpeeds[mKind[pieceIndex]] + 0x800) >> 12);
+        (s32) (((s64) FX_SinCosTable_[horizontalIndex * 2 + 1] * gMultiKindAngleSpeeds[mKind[pieceIndex]] + 0x800) >> 12);
     mPosX[pieceIndex] += horizontalMove;
     s32 verticalIndex = mAngleOrStep[pieceIndex] >> 4;
     s32 verticalMove =
-        (s32) (((s64) data_02080304[verticalIndex * 2] * gMultiKindAngleSpeeds[mKind[pieceIndex]] + 0x800) >> 12);
+        (s32) (((s64) FX_SinCosTable_[verticalIndex * 2] * gMultiKindAngleSpeeds[mKind[pieceIndex]] + 0x800) >> 12);
     mPosY[pieceIndex] += verticalMove;
     WrapPiecePosition(pieceIndex);
 }
@@ -866,11 +866,11 @@ void MultiFindScene::AdvanceMoveVertical(s32 pieceIndex) {
     }
     s32 horizontalIndex = mAngleOrStep[pieceIndex] >> 4;
     s32 horizontalMove =
-        (s32) (((s64) data_02080304[horizontalIndex * 2 + 1] * gMultiVerticalSpeeds[mKind[pieceIndex]] + 0x800) >> 12);
+        (s32) (((s64) FX_SinCosTable_[horizontalIndex * 2 + 1] * gMultiVerticalSpeeds[mKind[pieceIndex]] + 0x800) >> 12);
     mPosX[pieceIndex] += horizontalMove;
     s32 verticalIndex = mAngleOrStep[pieceIndex] >> 4;
     s32 verticalMove =
-        (s32) (((s64) data_02080304[verticalIndex * 2] * gMultiVerticalSpeeds[mKind[pieceIndex]] + 0x800) >> 12);
+        (s32) (((s64) FX_SinCosTable_[verticalIndex * 2] * gMultiVerticalSpeeds[mKind[pieceIndex]] + 0x800) >> 12);
     mPosY[pieceIndex] += verticalMove;
     WrapPiecePosition(pieceIndex);
 }
@@ -893,12 +893,12 @@ void MultiFindScene::AdvanceMoveHorizontal(s32 pieceIndex) {
     }
     s32 horizontalIndex = mAngleOrStep[pieceIndex] >> 4;
     s32 horizontalMove =
-        (s32) (((s64) data_02080304[horizontalIndex * 2 + 1] * gMultiHorizontalSpeeds[mKind[pieceIndex]] + 0x800) >>
+        (s32) (((s64) FX_SinCosTable_[horizontalIndex * 2 + 1] * gMultiHorizontalSpeeds[mKind[pieceIndex]] + 0x800) >>
                12);
     mPosX[pieceIndex] += horizontalMove;
     s32 verticalIndex = mAngleOrStep[pieceIndex] >> 4;
     s32 verticalMove =
-        (s32) (((s64) data_02080304[verticalIndex * 2] * gMultiHorizontalSpeeds[mKind[pieceIndex]] + 0x800) >> 12);
+        (s32) (((s64) FX_SinCosTable_[verticalIndex * 2] * gMultiHorizontalSpeeds[mKind[pieceIndex]] + 0x800) >> 12);
     mPosY[pieceIndex] += verticalMove;
     WrapPiecePosition(pieceIndex);
 }
@@ -911,12 +911,12 @@ void MultiFindScene::AdvanceMoveAtRandomAngle(s32 pieceIndex) {
     }
     s32 horizontalIndex = mAngleOrStep[pieceIndex] >> 4;
     s32 horizontalMove =
-        (s32) (((s64) data_02080304[horizontalIndex * 2 + 1] * gMultiRandomAngleSpeeds[mKind[pieceIndex]] + 0x800) >>
+        (s32) (((s64) FX_SinCosTable_[horizontalIndex * 2 + 1] * gMultiRandomAngleSpeeds[mKind[pieceIndex]] + 0x800) >>
                12);
     mPosX[pieceIndex] += horizontalMove;
     s32 verticalIndex = mAngleOrStep[pieceIndex] >> 4;
     s32 verticalMove =
-        (s32) (((s64) data_02080304[verticalIndex * 2] * gMultiRandomAngleSpeeds[mKind[pieceIndex]] + 0x800) >> 12);
+        (s32) (((s64) FX_SinCosTable_[verticalIndex * 2] * gMultiRandomAngleSpeeds[mKind[pieceIndex]] + 0x800) >> 12);
     mPosY[pieceIndex] += verticalMove;
     WrapPiecePosition(pieceIndex);
 }
@@ -971,11 +971,11 @@ void MultiFindScene::AdvanceMoveAndReflect(s32 pieceIndex) {
     }
     s32 horizontalIndex = mAngleOrStep[pieceIndex] >> 4;
     s32 horizontalMove =
-        (s32) (((s64) data_02080304[horizontalIndex * 2 + 1] * gMultiReflectSpeeds[mKind[pieceIndex]] + 0x800) >> 12);
+        (s32) (((s64) FX_SinCosTable_[horizontalIndex * 2 + 1] * gMultiReflectSpeeds[mKind[pieceIndex]] + 0x800) >> 12);
     mPosX[pieceIndex] += horizontalMove;
     s32 verticalIndex = mAngleOrStep[pieceIndex] >> 4;
     s32 verticalMove =
-        (s32) (((s64) data_02080304[verticalIndex * 2] * gMultiReflectSpeeds[mKind[pieceIndex]] + 0x800) >> 12);
+        (s32) (((s64) FX_SinCosTable_[verticalIndex * 2] * gMultiReflectSpeeds[mKind[pieceIndex]] + 0x800) >> 12);
     mPosY[pieceIndex] += verticalMove;
     s32 pieceHorizontal = mPosX[pieceIndex] >> 12;
     s32 pieceVertical = mPosY[pieceIndex] >> 12;

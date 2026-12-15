@@ -207,7 +207,7 @@ s32 PendulumChain::AdvanceFixedAmplitude() {
 void PendulumChain::RefreshAmplitudeFromRider() {
     s32 angle = mRotation.mAngleZ;
     s32 impulse = MUL_FIXED12_ROUNDED(
-        MUL_FIXED12_ROUNDED(mSegmentChain.mRiderMoveSpeed, data_02080304[((u16) angle >> 4) * 2 + 1]), 0x500);
+        MUL_FIXED12_ROUNDED(mSegmentChain.mRiderMoveSpeed, FX_CosIdx((u16) angle)), 0x500);
     s32 remainingRange = 0x2000;
     remainingRange -= mAmplitude;
     if (remainingRange < 0) {
@@ -291,14 +291,14 @@ s32 PendulumChain::AdvanceRiderDriven() {
 }
 
 void PendulumChain::RefreshAngle() {
-    u32 sineValue = data_02080304[((u16) mPhase >> 4) * 2];
+    u32 sineValue = FX_SinIdx((u16) mPhase);
     s32 scaledValue = sineValue * mAmplitude;
     mRotation.mAngleZ = scaledValue >> 12;
 }
 
 void PendulumChain::UpdateAmplitude(s32 direction) {
     s32 phase = mPhase;
-    s32 sineGap = 0x1000 - data_02080304[((phase & 0x7fff) >> 4) * 2];
+    s32 sineGap = 0x1000 - FX_SinIdx(phase & 0x7fff);
     s32 change;
     if (direction != 0) {
         if ((((s16) (phase + 0x4000)) ^ direction) < 0) {

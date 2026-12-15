@@ -532,9 +532,9 @@ void PaddleBallScene::AdvancePosAndHeight(s32 ballIndex) {
     s16 lineFactor;
     s16 columnFactor;
     mBalls[ballIndex].mHeightVelocity += mBalls[ballIndex].mHeightVelocityPerCall;
-    columnFactor = data_02080304[(mBalls[ballIndex].mAngle >> 4) * 2 + 1];
+    columnFactor = FX_CosIdx(mBalls[ballIndex].mAngle);
     mBalls[ballIndex].mPosX += MUL_FIXED12_ROUNDED(mBalls[ballIndex].mSpeed, columnFactor);
-    lineFactor = data_02080304[(mBalls[ballIndex].mAngle >> 4) * 2];
+    lineFactor = FX_SinIdx(mBalls[ballIndex].mAngle);
     mBalls[ballIndex].mPosY += MUL_FIXED12_ROUNDED(mBalls[ballIndex].mSpeed, lineFactor);
     s32 line = mBalls[ballIndex].mPosY >> 12;
     if (line > 8 || line < -40 || mBalls[ballIndex].mIsBeforeFirstReflect != 0 ||
@@ -553,7 +553,7 @@ void PaddleBallScene::AdvancePosAndHeight(s32 ballIndex) {
     if (absHeightVelocity < 0) {
         absHeightVelocity = -absHeightVelocity;
     }
-    if (data_02080304[(mBalls[ballIndex].mAngle >> 4) * 2 + 1] >= 0) {
+    if (FX_CosIdx(mBalls[ballIndex].mAngle) >= 0) {
         mBalls[ballIndex].mSignedHeightVelocityTotal += absHeightVelocity >> 3;
     } else {
         mBalls[ballIndex].mSignedHeightVelocityTotal -= absHeightVelocity >> 3;
@@ -686,8 +686,8 @@ BOOL PaddleBallScene::ReflectOrMissAtPaddles(s32 ballIndex) {
     }
     if (overlapCount != 0) {
         s32 tableIndex = (mBalls[ballIndex].mAngle >> 4) * 2;
-        s32 columnMove = (s32) (((s64) data_02080304[tableIndex + 1] * mBalls[ballIndex].mSpeed + 0x800) >> 12);
-        s32 lineMove = MUL_FIXED12_ROUNDED(data_02080304[tableIndex], mBalls[ballIndex].mSpeed);
+        s32 columnMove = (s32) (((s64) FX_SinCosTable_[tableIndex + 1] * mBalls[ballIndex].mSpeed + 0x800) >> 12);
+        s32 lineMove = MUL_FIXED12_ROUNDED(FX_SinCosTable_[tableIndex], mBalls[ballIndex].mSpeed);
         mPaddles[paddleIndex].mScaleState = 1;
         if (columnDistance < -8) {
             columnMove -= mBalls[ballIndex].mSpeed * 3;

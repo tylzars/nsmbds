@@ -209,9 +209,9 @@ void Wanwan::RefreshColliderOffset() {
     s32 pitchIndex = (u16) -mRotation.mAngleX >> 4;
     s32 yawIndex = (u16) mRotation.mAngleY >> 4;
     s32 distance = mColliderDistance;
-    s32 horizontalReach = MUL_FIXED12_ROUNDED(distance, data_02080304[pitchIndex * 2 + 1]);
-    mCollider.mParams.mOffsetX = MUL_FIXED12_ROUNDED(horizontalReach, data_02080304[yawIndex * 2]);
-    mCollider.mParams.mOffsetY = MUL_FIXED12_ROUNDED(distance, data_02080304[pitchIndex * 2]);
+    s32 horizontalReach = MUL_FIXED12_ROUNDED(distance, FX_SinCosTable_[pitchIndex * 2 + 1]);
+    mCollider.mParams.mOffsetX = MUL_FIXED12_ROUNDED(horizontalReach, FX_SinCosTable_[yawIndex * 2]);
+    mCollider.mParams.mOffsetY = MUL_FIXED12_ROUNDED(distance, FX_SinCosTable_[pitchIndex * 2]);
 }
 
 BOOL Wanwan::IsOutOfBounds(Vector *point, BoundsRect *bounds) {
@@ -416,8 +416,8 @@ BOOL Wanwan::AdvanceLunge(s32 argument) {
         mChain.mHandlerFunc = GetStretchToAnchorFunc();
         mWanwanNsbmdAndNsbca.StartAnimation(1, 0, 0x800, 0);
         s32 angleIndex = mAngleToSlotObject >> 4;
-        s32 lungeStepHorizontal = data_02080304[angleIndex * 2 + 1] << 3;
-        s32 lungeStepVertical = data_02080304[angleIndex * 2] << 3;
+        s32 lungeStepHorizontal = FX_SinCosTable_[angleIndex * 2 + 1] << 3;
+        s32 lungeStepVertical = FX_SinCosTable_[angleIndex * 2] << 3;
         mVelocity.x = lungeStepHorizontal;
         mVelocity.y = lungeStepVertical;
         mVelocity.z = 0;

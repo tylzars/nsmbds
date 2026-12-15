@@ -93,9 +93,9 @@ void RisingTarget::StartParticlesAndScorePopup(s32 touchIndex, s32 scoreChange) 
     for (s32 i = 0; i < 3; i++) {
         u16 angle = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 1;
         s32 speedAngle = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 15 >> 16;
-        s32 columnDirection = data_02080304[(angle >> 4) * 2 + 1];
-        s32 speedFactor = data_02080304[(speedAngle >> 4) * 2 + 1];
-        s32 rowDirection = data_02080304[(angle >> 4) * 2];
+        s32 columnDirection = FX_CosIdx(angle);
+        s32 speedFactor = FX_CosIdx(speedAngle);
+        s32 rowDirection = FX_SinIdx(angle);
         s32 columnReach = MUL_FIXED12_ROUNDED(columnDirection, 0x8000);
         mParticlePositions[i].mX = MUL_FIXED12_ROUNDED(speedFactor, columnReach);
         s32 rowReach = MUL_FIXED12_ROUNDED(rowDirection, 0x8000);
@@ -472,11 +472,11 @@ void ParticlePool::AddBurst(PlaneVector *burstPos) {
             mPositions[j].mY = burstPos->mY;
             u16 angle = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 1;
             u16 speedAngle = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 1;
-            s32 speedFactor = data_02080304[(speedAngle >> 4) * 2 + 1];
-            s32 columnDirection = data_02080304[(angle >> 4) * 2 + 1];
+            s32 speedFactor = FX_CosIdx(speedAngle);
+            s32 columnDirection = FX_CosIdx(angle);
             s32 columnVelocityBase = MUL_FIXED12_ROUNDED(columnDirection, 0x4000);
             mVelocities[j].mX = MUL_FIXED12_ROUNDED(speedFactor, columnVelocityBase);
-            s32 rowDirection = data_02080304[(angle >> 4) * 2];
+            s32 rowDirection = FX_SinIdx(angle);
             s32 rowVelocityBase = MUL_FIXED12_ROUNDED(rowDirection, 0x2000);
             mVelocities[j].mY = MUL_FIXED12_ROUNDED(speedFactor, rowVelocityBase);
             mActiveFlags[j] = 1;

@@ -1068,7 +1068,7 @@ void ScaleWave::AdvanceWave() {
     if (gTouchedWorldIndex == -1) {
         return;
     }
-    mScaleFactor = (MUL_FIXED12_ROUNDED(mAmplitude, data_02080304[((u16) (s16) mWaveAngle >> 4) * 2]) & ~0xff) + 0x1000;
+    mScaleFactor = (MUL_FIXED12_ROUNDED(mAmplitude, FX_SinIdx((u16) (s16) mWaveAngle)) & ~0xff) + 0x1000;
     mWaveAngle = mWaveAngle + 0x1000;
     switch (mMode) {
         case 2:
@@ -1785,7 +1785,7 @@ s32 WorldMapScene::DrawObject() {
             } else {
                 mScaleAngle = 0xe434;
             }
-            s32 pulseScale = MUL_FIXED12_ROUNDED(data_02080304[(mScaleAngle >> 4) * 2], 0x260) + 0x1180;
+            s32 pulseScale = MUL_FIXED12_ROUNDED(FX_SinIdx(mScaleAngle), 0x260) + 0x1180;
             mDrawScale.mX = pulseScale;
             mDrawScale.mY = pulseScale;
             AddMainOamEntriesAtEntryPos(10, &gWorldMapPulseOamEntry, 0, 0, 0, &mDrawScale, 0, NULL, 0, 0, 0);

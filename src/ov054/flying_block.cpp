@@ -189,7 +189,7 @@ BOOL FlyingBlock::AdvanceWavePosition() {
     if (((mCreationParam >> 28) & 0xf) != 0) {
         waveHeight = 0;
     } else {
-        waveHeight = MUL_FIXED12_ROUNDED(data_02080304[(mWaveAngle >> 4) * 2], 0x10000);
+        waveHeight = MUL_FIXED12_ROUNDED(FX_SinIdx(mWaveAngle), 0x10000);
     }
     mPosBeforeWave += *&mVelocity;
     mPos.x = mPosBeforeWave.x;

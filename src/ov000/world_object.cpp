@@ -227,8 +227,8 @@ void WorldObject::AdvancePosAlongAngle(u32 angle) {
     if (horizontalMagnitude < 0) {
         horizontalMagnitude = -horizontalMagnitude;
     }
-    velocity.x = MUL_FIXED12_ROUNDED(horizontalMagnitude, data_02080304[tableIndex * 2 + 1]);
-    velocity.y = mVelocity.y + MUL_FIXED12_ROUNDED(horizontalMagnitude, data_02080304[tableIndex * 2]);
+    velocity.x = MUL_FIXED12_ROUNDED(horizontalMagnitude, FX_SinCosTable_[tableIndex * 2 + 1]);
+    velocity.y = mVelocity.y + MUL_FIXED12_ROUNDED(horizontalMagnitude, FX_SinCosTable_[tableIndex * 2]);
     velocity.z = mVelocity.z;
     Vector movement = ComputeClampedMovement(&velocity);
     AddPosVector(&movement);
@@ -240,12 +240,12 @@ void WorldObject::RefreshVelocityFromSpeed() {
     s32 verticalSum;
     s32 depthValue;
     s32 angleIndex = ((u16) mMoveRotation.mAngleY >> 4) * 2;
-    depthValue = ((s64) speed * data_02080304[angleIndex + 1] + 0x800 >> 12);
+    depthValue = ((s64) speed * FX_SinCosTable_[angleIndex + 1] + 0x800 >> 12);
     verticalSum = mVelocity.y + mVerticalAcceleration;
     if (verticalSum >= verticalFloor) {
         verticalFloor = verticalSum;
     }
-    mVelocity.x = ((s64) speed * data_02080304[angleIndex] + 0x800 >> 12);
+    mVelocity.x = ((s64) speed * FX_SinCosTable_[angleIndex] + 0x800 >> 12);
     mVelocity.y = verticalFloor;
     mVelocity.z = depthValue;
 }

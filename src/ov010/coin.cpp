@@ -521,8 +521,8 @@ BOOL Coin::AdvanceAngledMoveWithTrail() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep = funcStep + 1;
-        mVelocity.x = MUL_FIXED12_ROUNDED(data_02080304[((gMoveAngleByIndex[mAngleIndex] >> 4) * 2) + 1], 0x800);
-        mVelocity.y = -MUL_FIXED12_ROUNDED(data_02080304[(gMoveAngleByIndex[mAngleIndex] >> 4) * 2], 0x800);
+        mVelocity.x = MUL_FIXED12_ROUNDED(FX_SinCosTable_[((gMoveAngleByIndex[mAngleIndex] >> 4) * 2) + 1], 0x800);
+        mVelocity.y = -MUL_FIXED12_ROUNDED(FX_SinIdx(gMoveAngleByIndex[mAngleIndex]), 0x800);
         if (mFacing != FACING_RIGHT) {
             mVelocity.x = -mVelocity.x;
         }

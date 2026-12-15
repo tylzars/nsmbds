@@ -124,10 +124,10 @@ void AdvanceLineGlyphRipples(s32 lineIndex) {
             speeds[glyphIndex] = speeds[glyphIndex] - (displacements[glyphIndex] >> 5);
             gGlyphRippleOffsetX[glyphIndex] =
                 gGlyphRippleOffsetX[glyphIndex] +
-                (displacements[glyphIndex] * data_02080304[(angles[glyphIndex] >> 4 << 1) + 1] >> 12);
+                (displacements[glyphIndex] * FX_SinCosTable_[(angles[glyphIndex] >> 4 << 1) + 1] >> 12);
             gGlyphRippleOffsetY[glyphIndex] =
                 gGlyphRippleOffsetY[glyphIndex] +
-                (displacements[glyphIndex] * data_02080304[angles[glyphIndex] >> 4 << 1] >> 12);
+                (displacements[glyphIndex] * FX_SinCosTable_[angles[glyphIndex] >> 4 << 1] >> 12);
         }
 
         glyphIndex++;

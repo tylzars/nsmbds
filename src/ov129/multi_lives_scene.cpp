@@ -133,7 +133,7 @@ s32 MultiLivesScene::TryInitOnCreate() {
     gMainDispcntFlags = 31;
     G3X_SetFog(0, 0, 2, 4096);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    s32 cameraDepth = FX_Div(0xc0000, data_02080304[0x200]);
+    s32 cameraDepth = FX_Div(0xc0000, FX_SinCosTable_[0x200]);
     Camera *secondCamera = gSecondCamera;
     Camera *firstCamera = gFirstCamera;
     firstCamera->mCamTarget.x = 0;
@@ -448,7 +448,7 @@ void RiseSwayMarker::UpdateLiveItem() {
 
 void RiseSwayMarker::DrawLiveItem() {
     s32 noValue = -1;
-    s32 swayOffset = (s32) (((s64) mSwayAmplitude * data_02080304[(u16) mSwayAngle >> 4 << 1] + 0x800) >> 12);
+    s32 swayOffset = (s32) (((s64) mSwayAmplitude * FX_SinCosTable_[(u16) mSwayAngle >> 4 << 1] + 0x800) >> 12);
     DrawEntriesOnLower(gRiseSwayMarkerEntries[3], (mPos.mX + swayOffset) >> 12, mPos.mY >> 12, noValue, noValue);
 }
 

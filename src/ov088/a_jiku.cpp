@@ -154,9 +154,9 @@ void AJiku::UpdateLineOffsets() {
     do {
         s32 tableIndex = (u16) angle >> 4;
         s32 horizontalOffset;
-        horizontalOffset = data_02080304[tableIndex * 2 + 1];
+        horizontalOffset = FX_SinCosTable_[tableIndex * 2 + 1];
         horizontalOffset = horizontalOffset * 0x60U;
-        line->mOffset = PlaneVector(horizontalOffset, data_02080304[tableIndex * 2] * 0x60);
+        line->mOffset = PlaneVector(horizontalOffset, FX_SinCosTable_[tableIndex * 2] * 0x60);
         angle += 0x4000;
         line++;
     } while (line < linesEnd);

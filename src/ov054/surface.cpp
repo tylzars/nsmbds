@@ -530,7 +530,7 @@ void Surface::AdvanceWave() {
         gSurfaceHeights[gCurrentSlot] = mOffsetPosition.y;
     } else if (mStep == SURFACE_WAVE_STEP_DAMP_AMPLITUDE) {
         s32 angleIndex = ((u16) (mWaveCycleIndex << 9)) >> 4;
-        s32 dampedOffset = MUL_FIXED12_ROUNDED(mAmplitude, data_02080304[angleIndex * 2]);
+        s32 dampedOffset = MUL_FIXED12_ROUNDED(mAmplitude, FX_SinCosTable_[angleIndex * 2]);
         mOffsetPosition.y = dampedOffset + (mPos.y + mOffsetY);
         gPrevSurfaceHeights[gCurrentSlot] = gSurfaceHeights[gCurrentSlot];
         gSurfaceHeights[gCurrentSlot] = mOffsetPosition.y;
@@ -555,7 +555,7 @@ void Surface::AdvanceWave() {
             return;
         }
         s32 holdAngleIndex = ((u16) (mWaveCycleIndex << 9)) >> 4;
-        s32 holdOffset = MUL_FIXED12_ROUNDED(data_02080304[holdAngleIndex * 2], 0x3000);
+        s32 holdOffset = MUL_FIXED12_ROUNDED(FX_SinCosTable_[holdAngleIndex * 2], 0x3000);
         mOffsetPosition.y = holdOffset + (mPos.y + mOffsetY);
         gPrevSurfaceHeights[gCurrentSlot] = gSurfaceHeights[gCurrentSlot];
         gSurfaceHeights[gCurrentSlot] = mOffsetPosition.y;

@@ -96,8 +96,8 @@ void RockingMushroom::RefreshLines(PlaneVector *centerPos, s32 angle) {
     lines[0].mAngle = angle;
     s32 halfWidth = mHalfWidth;
     s32 tableIndex = (angle >> 4) * 2;
-    s32 cosine = data_02080304[tableIndex + 1];
-    s32 sine = data_02080304[tableIndex];
+    s32 cosine = FX_SinCosTable_[tableIndex + 1];
+    s32 sine = FX_SinCosTable_[tableIndex];
     s32 rightHorizontal = MUL_FIXED12_ROUNDED(halfWidth, cosine);
     s32 topSineProduct = MUL_FIXED12_ROUNDED(topOffset, sine);
     rightHorizontal -= topSineProduct;
@@ -216,7 +216,7 @@ s32 RockingMushroom::TryInitOnCreate() {
     if (isHeightOscillating != 0) {
         s32 heightAmplitude = mHeightAmplitude;
         s32 tableIndex = (u16) ((u16) (mWaveAngle * 2) + 0x8000) >> 4;
-        height = MUL_FIXED12_ROUNDED(heightAmplitude, data_02080304[tableIndex * 2 + 1]);
+        height = MUL_FIXED12_ROUNDED(heightAmplitude, FX_SinCosTable_[tableIndex * 2 + 1]);
         height += heightAmplitude;
         height += mMinHeight;
         mDrawPos.y = mPos.y + (height >> 1);
@@ -246,14 +246,14 @@ BOOL RockingMushroom::AdvanceNormalState() {
         u16 angle = waveAngle * 2;
         angle += 0x8000;
         s32 tableIndex = angle >> 4;
-        s32 height = MUL_FIXED12_ROUNDED(heightAmplitude, data_02080304[tableIndex * 2 + 1]);
+        s32 height = MUL_FIXED12_ROUNDED(heightAmplitude, FX_SinCosTable_[tableIndex * 2 + 1]);
         height += heightAmplitude;
         height += mMinHeight;
         mDrawer.SetHeight(height);
         mDrawPos.y = mPos.y + (height >> 1);
         mTopLineOffset = mTopLineRise + (height >> 1);
     }
-    u32 angle = (u16) ((mAngleAmplitude * data_02080304[(waveAngle >> 4) * 2]) >> 12);
+    u32 angle = (u16) ((mAngleAmplitude * FX_SinIdx(waveAngle)) >> 12);
     mAngle = angle;
     {
         PlaneVector centerOffset;
@@ -292,14 +292,14 @@ void RockingMushroom::RefreshFromWaveAngle() {
     heightAngle += 0x8000;
     s32 tableIndex = heightAngle >> 4;
     s32 heightAmplitude = mHeightAmplitude;
-    s32 height = MUL_FIXED12_ROUNDED(heightAmplitude, data_02080304[tableIndex * 2 + 1]);
+    s32 height = MUL_FIXED12_ROUNDED(heightAmplitude, FX_SinCosTable_[tableIndex * 2 + 1]);
     height += heightAmplitude;
     height += mMinHeight;
     height = (u32) height;
     mDrawer.SetHeight(height);
     mDrawPos.y = mPos.y + (height >> 1);
     mTopLineOffset = mTopLineRise + (height >> 1);
-    u16 angle = mAngleAmplitude * data_02080304[(waveAngle >> 4) * 2] >> 12;
+    u16 angle = mAngleAmplitude * FX_SinIdx(waveAngle) >> 12;
     mAngle = angle;
     PlaneVector centerOffset;
     centerOffset.mX = mDrawPos.x - mPos.x;

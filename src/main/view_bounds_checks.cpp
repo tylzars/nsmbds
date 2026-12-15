@@ -22,8 +22,8 @@
 PlaneVector ComputeRotatedPair(s32 vectorX, s32 vectorY, s16 angle) {
     PlaneVector rotated;
     s32 angleIndex = (u16) angle >> 4;
-    s32 firstFactor = data_02080304[angleIndex * 2];
-    s32 secondFactor = data_02080304[angleIndex * 2 + 1];
+    s32 firstFactor = FX_SinCosTable_[angleIndex * 2];
+    s32 secondFactor = FX_SinCosTable_[angleIndex * 2 + 1];
 
     rotated.mX = MUL_FIXED12_ROUNDED(vectorX, secondFactor) - MUL_FIXED12_ROUNDED(vectorY, firstFactor);
     rotated.mY = MUL_FIXED12_ROUNDED(vectorX, firstFactor) + MUL_FIXED12_ROUNDED(vectorY, secondFactor);

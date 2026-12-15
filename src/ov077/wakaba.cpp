@@ -723,8 +723,8 @@ BOOL Wakaba::AdvanceCrawl() {
             case WAKABA_CRAWL_STEP_CRAWL_ALONG_SURFACE: {
                 Vector movement;
                 u16 slopeAngle = mCrawlContact.mSlopeAngle;
-                movement.x = MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[(slopeAngle >> 4) * 2 + 1]);
-                movement.y = MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[(slopeAngle >> 4) * 2]);
+                movement.x = MUL_FIXED12_ROUNDED(mMoveSpeed, FX_CosIdx(slopeAngle));
+                movement.y = MUL_FIXED12_ROUNDED(mMoveSpeed, FX_SinIdx(slopeAngle));
                 movement.z = 0;
                 mCrawlPos += movement;
                 if (mCrawlContact.AdvanceCrawl() == 0) {
@@ -847,8 +847,8 @@ BOOL Wakaba::AdvanceCrawl() {
             case WAKABA_CRAWL_STEP_CORNER_MOVE: {
                 Vector cornerMovement;
                 u16 cornerSlopeAngle = mCrawlContact.mSlopeAngle;
-                cornerMovement.x = MUL_FIXED12_ROUNDED(mSlowMoveSpeed, data_02080304[(cornerSlopeAngle >> 4) * 2 + 1]);
-                cornerMovement.y = MUL_FIXED12_ROUNDED(mSlowMoveSpeed, data_02080304[(cornerSlopeAngle >> 4) * 2]);
+                cornerMovement.x = MUL_FIXED12_ROUNDED(mSlowMoveSpeed, FX_CosIdx(cornerSlopeAngle));
+                cornerMovement.y = MUL_FIXED12_ROUNDED(mSlowMoveSpeed, FX_SinIdx(cornerSlopeAngle));
                 cornerMovement.z = 0;
                 mCrawlPos += cornerMovement;
                 if (mCrawlContact.AdvanceCrawl() == 0) {

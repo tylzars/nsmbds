@@ -549,7 +549,7 @@ void MultiRibbon::AdvanceApplyTargetsAndMoveGrid() {
     ApproachTargetValue(&mScale.z, 4096, 256);
     ApplyCrossedTargets();
     mAngle = mAngle + mAngleStep;
-    s32 sineFactor = -data_02080304[(mAngle >> 4) * 2];
+    s32 sineFactor = -FX_SinIdx(mAngle);
     s32 crossSineX = (s32) (((s64) mCrossDirection.x * sineFactor + 0x800) >> 12);
     s32 crossSineY = (s32) (((s64) mCrossDirection.y * sineFactor + 0x800) >> 12);
     Vec3 *initialPoint = mInitialGridPoints;
@@ -589,7 +589,7 @@ void MultiRibbon::AdvanceAlphaFadeAndMoveGrid() {
         mStatus = MULTI_RIBBON_STATUS_FREE;
     }
     mAngle = mAngle + mAngleStep;
-    s32 sineFactor = -data_02080304[(mAngle >> 4) * 2];
+    s32 sineFactor = -FX_SinIdx(mAngle);
     s32 crossSineX = (s32) (((s64) mCrossDirection.x * sineFactor + 0x800) >> 12);
     s32 crossSineY = (s32) (((s64) mCrossDirection.y * sineFactor + 0x800) >> 12);
     Vec3 *initialPoint = mInitialGridPoints;

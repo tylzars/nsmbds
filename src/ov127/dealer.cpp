@@ -570,7 +570,7 @@ void PathModel::ApplyJointTilt(NNSG3dRS *renderState) {
         return;
     }
     jointResult = renderState->mJntAnmResult;
-    MTX_RotX33_(&tiltMatrix, data_02080304[(mTiltAngle >> 4) * 2], data_02080304[(mTiltAngle >> 4) * 2 + 1]);
+    MTX_RotX33_(&tiltMatrix, FX_SinIdx(mTiltAngle), FX_CosIdx(mTiltAngle));
     MTX_Concat33(&tiltMatrix, &jointResult->mRot, &jointResult->mRot);
 }
 
@@ -771,10 +771,10 @@ void Camera::RefreshMatrices() {
         }
     }
     NNS_G3dGeFlushBuffer();
-    LoadOrWriteMatrix44(data_02080304[(mFovAngle >> 4) * 2], data_02080304[(mFovAngle >> 4) * 2 + 1], 0x1555, 0x1000,
+    LoadOrWriteMatrix44(FX_SinIdx(mFovAngle), FX_CosIdx(mFovAngle), 0x1555, 0x1000,
                         0x1388000, 0x1000, 1, &mProjectionMatrix);
     G3i_LookAt_(&mCamPos, &upDirection, &mCamTarget, 1, &mViewMatrix);
-    LoadOrWriteMatrix44(data_02080304[(mFovAngle >> 4) * 2], data_02080304[(mFovAngle >> 4) * 2 + 1], 0x1555, 0x1000,
+    LoadOrWriteMatrix44(FX_SinIdx(mFovAngle), FX_CosIdx(mFovAngle), 0x1555, 0x1000,
                         0x1388000, 0x1000, 0, &gProjectionMatrix);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
     NNS_G3dGlb.mCamPos = mCamPos;
@@ -792,7 +792,7 @@ void Camera::ProjectToScreenInts(Vec3 *worldPos, s32 *screenColumn, s32 *screenR
     s32 verticalRatio;
     s32 horizontalRatio;
     MTX_MultVec43(worldPos, &mViewMatrix, &viewPos);
-    tanFov = FX_Div(data_02080304[(mFovAngle >> 4) * 2], data_02080304[(mFovAngle >> 4) * 2 + 1]);
+    tanFov = FX_Div(FX_SinIdx(mFovAngle), FX_CosIdx(mFovAngle));
     depthScale = MUL_FIXED12_ROUNDED(tanFov, -viewPos.z);
     verticalRatio = FX_Div(viewPos.y, depthScale);
     *screenRow = -((MUL_FIXED12_ROUNDED(verticalRatio, 0x5f800) - 0x5f800) >> 12);
@@ -807,7 +807,7 @@ void Camera::ProjectToScreen(Vec3 *worldPos, s16 *screenPos) {
     s32 verticalRatio;
     s32 horizontalRatio;
     MTX_MultVec43(worldPos, &mViewMatrix, &viewPos);
-    tanFov = FX_Div(data_02080304[(mFovAngle >> 4) * 2], data_02080304[(mFovAngle >> 4) * 2 + 1]);
+    tanFov = FX_Div(FX_SinIdx(mFovAngle), FX_CosIdx(mFovAngle));
     depthScale = MUL_FIXED12_ROUNDED(tanFov, -viewPos.z);
     verticalRatio = FX_Div(viewPos.y, depthScale);
     screenPos[1] = -((MUL_FIXED12_ROUNDED(verticalRatio, 0x5f800) - 0x5f800) >> 12);

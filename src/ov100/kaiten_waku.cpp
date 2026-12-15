@@ -184,7 +184,7 @@ void KaitenWaku::StartFlip() {
 }
 
 s32 KaitenWaku::GetPerspectiveScale(s32 offset, s16 angle) {
-    s32 sineProduct = MUL_FIXED12_ROUNDED(offset, data_02080304[((u16) (s16) -angle >> 4) * 2]);
+    s32 sineProduct = MUL_FIXED12_ROUNDED(offset, FX_SinIdx((u16) (s16) -angle));
     s32 scale = (sineProduct >> 8) + 0x1000;
     if (scale > 0x1000) {
         scale = (sineProduct >> 7) + 0x1000;
@@ -224,8 +224,8 @@ void KaitenWaku::UpdateCarriedObject(s32 angle, s32 carriedIndex) {
         carriedObject->mScale.z = scale;
     } else {
         s32 tableIndex = (u16) angle >> 4;
-        s32 sineValue = data_02080304[tableIndex * 2];
-        s32 cosineValue = data_02080304[tableIndex * 2 + 1];
+        s32 sineValue = FX_SinCosTable_[tableIndex * 2];
+        s32 cosineValue = FX_SinCosTable_[tableIndex * 2 + 1];
         s32 offsetHorizontal = mCarriedOffsetX[carriedIndex];
         s32 offsetDepth = mCarriedOffsetZ[carriedIndex];
         s32 sineHorizontal = ((s64) sineValue * offsetHorizontal + 0x800) >> 12;

@@ -481,8 +481,8 @@ BOOL AddMainOamEntriesRotatedScaled(OamSourceEntry *sourceEntry, s32 offsetX, s3
     k = (flags & 0x30) >> 4;
     entryMBits = (flags & 0xc0) >> 6;
     PlaneVector inverseScale;
-    sine = data_02080304[(angle >> 4) * 2];
-    cosine = data_02080304[(angle >> 4) * 2 + 1];
+    sine = FX_SinIdx(angle);
+    cosine = FX_CosIdx(angle);
     if (matrixIndex < 0) {
         if (gMainMatrixRecordCount >= 128) {
             return FALSE;

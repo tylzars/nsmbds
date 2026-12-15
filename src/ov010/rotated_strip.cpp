@@ -121,8 +121,8 @@ void RotatedStrip::UpdateStripVertices() {
     s32 projectedVertical;
     vertices = mStripVertices;
     tableIndex = (mAngle >> 4) * 2;
-    cosine = data_02080304[tableIndex + 1];
-    sine = data_02080304[tableIndex];
+    cosine = FX_SinCosTable_[tableIndex + 1];
+    sine = FX_SinCosTable_[tableIndex];
     horizontal = cosine * -96;
     depth = sine * -96;
     depthPerRow = sine * 96;
@@ -201,8 +201,8 @@ void RotatedStrip::FlushAndDrawStrip(Vector *pos) {
 }
 
 void RotatedStrip::ProjectRotatedPoint(Vector *point, Vector *projected) {
-    s16 cosine = data_02080304[(mAngle >> 4) * 2 + 1];
-    s16 sine = data_02080304[(mAngle >> 4) * 2];
+    s16 cosine = FX_CosIdx(mAngle);
+    s16 sine = FX_SinIdx(mAngle);
     s32 rotatedX = MUL_FIXED12_ROUNDED(point->x, cosine);
     rotatedX += MUL_FIXED12_ROUNDED(point->z, sine);
     s32 rotatedZ = MUL_FIXED12_ROUNDED(point->x, sine);
@@ -242,7 +242,7 @@ TextureParams *TextureHolder::WriteTextureParamsForRange(TextureParams *records,
 
 void ApplyRotZByAngle(s32 angle) {
     s32 tableIndex = (angle >> 4) * 2;
-    G3_RotZ(data_02080304[tableIndex], data_02080304[tableIndex + 1]);
+    G3_RotZ(FX_SinCosTable_[tableIndex], FX_SinCosTable_[tableIndex + 1]);
 }
 
 void SetDifAmbAndSpeEmi(void) {

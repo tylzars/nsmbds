@@ -1,5 +1,6 @@
 #pragma once
 
+#include "autoload_2/sine_table.h"
 #include "types.h"
 #include "ov000/tile_contact.h"
 #include "main/line_attachment.h"
@@ -347,7 +348,6 @@ void CreateEmitters161And162At(Vector &position);
 
 extern s32 gCurrentSlot;
 
-extern const s16 data_02080304[];
 
 void AddSurfaceRipple(s32 ripplePosition, s32 amplitudeIndex);
 

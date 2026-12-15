@@ -3298,14 +3298,14 @@ void TileMapView::AdvanceToNextPathPoint(Vector *position, s32 slot) {
     mPathScroll[slot].mTargetX = nextPoint->mX << 12;
     mPathScroll[slot].mTargetY = nextPoint->mY << 12;
     angleIndex = FX_Atan2Idx(nextPoint->mY - currentPoint->mY << 12, nextPoint->mX - currentPoint->mX << 12) >> 4;
-    horizontalFactor = data_02080304[angleIndex * 2 + 1];
+    horizontalFactor = FX_SinCosTable_[angleIndex * 2 + 1];
     horizontalTargetSpeed = (s32) ((s64) horizontalFactor * currentPoint->mTargetSpeed + 0x800 >> 12);
     mPathScroll[slot].mHorizontalTargetSpeed = horizontalTargetSpeed;
     if (horizontalTargetSpeed != 0) {
         mPathScroll[slot].mHorizontalSpeedPerCall =
             (s32) ((s64) horizontalFactor * currentPoint->mSpeedPerCall + 0x800 >> 12);
     }
-    verticalFactor = data_02080304[angleIndex * 2];
+    verticalFactor = FX_SinCosTable_[angleIndex * 2];
     verticalTargetSpeed = (s32) ((s64) verticalFactor * currentPoint->mTargetSpeed + 0x800 >> 12);
     mPathScroll[slot].mVerticalTargetSpeed = verticalTargetSpeed;
     if (verticalTargetSpeed != 0) {
@@ -5354,7 +5354,7 @@ void TileMapView::RefreshLineScrollBuffers(s32 slot) {
                     if (bg1WaveStartLine <= y && mBg1Wave[slot].mEndLine > y) {
                         *bg1LineCursor =
                             bg1HorizontalPixels +
-                            (u16) (MUL_FIXED12_ROUNDED(mBg1Wave[slot].mAmplitude, data_02080304[(bg1Angle >> 4) * 2]) >>
+                            (u16) (MUL_FIXED12_ROUNDED(mBg1Wave[slot].mAmplitude, FX_SinIdx(bg1Angle)) >>
                                    12);
                     } else {
                         *bg1LineCursor = bg1HorizontalPixels;
@@ -5395,7 +5395,7 @@ void TileMapView::RefreshLineScrollBuffers(s32 slot) {
                     if (bg3WaveStartLine <= y && mBg3Wave[slot].mEndLine > y) {
                         *bg3LineCursor =
                             bg3Horizontal +
-                            (MUL_FIXED12_ROUNDED(mBg3Wave[slot].mAmplitude, data_02080304[(bg3Angle >> 4) * 2]) >> 4);
+                            (MUL_FIXED12_ROUNDED(mBg3Wave[slot].mAmplitude, FX_SinIdx(bg3Angle)) >> 4);
                     } else {
                         *bg3LineCursor = bg3Horizontal;
                     }
@@ -7122,8 +7122,8 @@ void TileMapView::RefreshViewMatrix(s32 slotIndex) {
 
     view = mSlotViews[slotIndex].mViews;
     if (mRotationAngle != 0) {
-        view[0].mMatrixTopLeft = data_02080304[((mRotationAngle >> 4) << 1) + 1];
-        view[0].mMatrixTopRight = data_02080304[(mRotationAngle >> 4) << 1];
+        view[0].mMatrixTopLeft = FX_SinCosTable_[((mRotationAngle >> 4) << 1) + 1];
+        view[0].mMatrixTopRight = FX_SinCosTable_[(mRotationAngle >> 4) << 1];
         view[0].mMatrixBottomLeft = -view[0].mMatrixTopRight;
         view[0].mMatrixBottomRight = view[0].mMatrixTopLeft;
     } else {

@@ -1,10 +1,10 @@
 #pragma once
 
+#include "autoload_2/sine_table.h"
 #include "types.h"
 
 class PlaneVector;
 
-extern const s16 data_02080304[];
 
 struct OamSourceEntry {
     void DrawOnLowerWithMatrix(s32 column, s32 row, s32 *matrix);

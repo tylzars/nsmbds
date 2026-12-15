@@ -497,10 +497,10 @@ void CatcherScene::AdvanceFlightThenEnterFall(s32 shotIndex) {
     s32 nextVelocityX;
     s16 sineValue;
     s32 tableIndex;
-    if (data_02080304[(mThrownShots[shotIndex].mAimAngle >> 4) * 2] <= 0) {
+    if (FX_SinCosTable_[(mThrownShots[shotIndex].mAimAngle >> 4) * 2] <= 0) {
         tableIndex = (mThrownShots[shotIndex].mAimAngle >> 4) * 2 + 1;
-        mThrownShots[shotIndex].mPosX += MUL_FIXED12_ROUNDED(data_02080304[tableIndex], mThrownShots[shotIndex].mSpeed);
-        sineValue = data_02080304[(mThrownShots[shotIndex].mAimAngle >> 4) * 2];
+        mThrownShots[shotIndex].mPosX += MUL_FIXED12_ROUNDED(FX_SinCosTable_[tableIndex], mThrownShots[shotIndex].mSpeed);
+        sineValue = FX_SinIdx(mThrownShots[shotIndex].mAimAngle);
         mThrownShots[shotIndex].mPosY += MUL_FIXED12_ROUNDED(sineValue, mThrownShots[shotIndex].mSpeed);
         mThrownShots[shotIndex].mAcceleration += 16;
         mThrownShots[shotIndex].mSpeed -= mThrownShots[shotIndex].mAcceleration;
@@ -731,9 +731,9 @@ void CatcherScene::AddDroppedShot(s32 startColumn, s32 startRow, s32 isOddCount)
             mThrownShots[shotIndex].mPosX = startColumn << 12;
             mThrownShots[shotIndex].mPosY = (startRow - 18) << 12;
             mThrownShots[shotIndex].mVelocityX =
-                (((s64) data_02080304[(mThrownShots[shotIndex].mAimAngle >> 4) * 2 + 1] * 0x2000 + 0x800) >> 12);
+                (((s64) FX_CosIdx(mThrownShots[shotIndex].mAimAngle) * 0x2000 + 0x800) >> 12);
             mThrownShots[shotIndex].mVelocityY =
-                (((s64) data_02080304[(mThrownShots[shotIndex].mAimAngle >> 4) * 2] * 0x2000 + 0x800) >> 12);
+                (((s64) FX_SinIdx(mThrownShots[shotIndex].mAimAngle) * 0x2000 + 0x800) >> 12);
             mThrownShots[shotIndex].mAcceleration = 0;
             StartSound2(NCS_SE_MGM_BALL_COUNT);
             return;
@@ -1251,9 +1251,9 @@ void CatcherScene::AdvanceRectangleCycle(s32 catcherIndex) {
 
 void CatcherScene::AdvanceOrbit(s32 catcherIndex) {
     mCatchers[catcherIndex].mPosX =
-        (s32) (((s64) data_02080304[(mCatchers[catcherIndex].mAngle >> 4) * 2 + 1] * 0x50000 + 0x800) >> 12) + 0x80000;
+        (s32) (((s64) FX_CosIdx(mCatchers[catcherIndex].mAngle) * 0x50000 + 0x800) >> 12) + 0x80000;
     mCatchers[catcherIndex].mPosY =
-        (s32) (((s64) data_02080304[(mCatchers[catcherIndex].mAngle >> 4) * 2] * 0x50000 + 0x800) >> 12) - 0x80000;
+        (s32) (((s64) FX_SinIdx(mCatchers[catcherIndex].mAngle) * 0x50000 + 0x800) >> 12) - 0x80000;
     if (mCatchers[catcherIndex].mStepOrDirection != 0) {
         mCatchers[catcherIndex].mAngle -= 64;
     } else {
@@ -1580,8 +1580,8 @@ void CatcherScene::AdvanceTimerThenFlyToCenter(s32 catcherIndex) {
         ComputeAngleFromComponents(endRow - (mCatchers[catcherIndex].mPosY >> 12), columnDelta);
     tableIndex = (mCatchers[catcherIndex].mAngle >> 4) * 2;
     mCatchers[catcherIndex].mPosX +=
-        (s32) ((s64) data_02080304[tableIndex + 1] * mCatchers[catcherIndex].mApproachSpeed + 0x800 >> 12);
-    sineValue = data_02080304[(mCatchers[catcherIndex].mAngle >> 4) * 2];
+        (s32) ((s64) FX_SinCosTable_[tableIndex + 1] * mCatchers[catcherIndex].mApproachSpeed + 0x800 >> 12);
+    sineValue = FX_SinIdx(mCatchers[catcherIndex].mAngle);
     mCatchers[catcherIndex].mPosY += MUL_FIXED12_ROUNDED(sineValue, mCatchers[catcherIndex].mApproachSpeed);
     mCatchers[catcherIndex].mApproachSpeed += 256;
     columnDelta = (mCatchers[catcherIndex].mPosX >> 12) - 128;

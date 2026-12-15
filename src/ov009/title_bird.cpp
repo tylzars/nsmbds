@@ -131,9 +131,9 @@ void TtlBirdEntry::AdvanceState() {
     if (mState == TTL_BIRD_ENTRY_STATE_INACTIVE) {
         return;
     }
-    s32 sineOfAngleY = data_02080304[((u16) mAngleY >> 4) * 2];
+    s32 sineOfAngleY = FX_SinIdx((u16) mAngleY);
     mPos.y = mPos.y + MUL_FIXED12_ROUNDED(sineOfAngleY, mAmplitudeY);
-    s32 sineOfAngleX = data_02080304[((u16) mAngleX >> 4) * 2];
+    s32 sineOfAngleX = FX_SinIdx((u16) mAngleX);
     mPos.x = mPos.x + MUL_FIXED12_ROUNDED(sineOfAngleX, mAmplitudeX);
 }
 

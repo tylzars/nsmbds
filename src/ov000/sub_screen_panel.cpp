@@ -1424,7 +1424,7 @@ void SubScreenPanel::AdvanceMarkerPulse() {
             }
             if (pulse->mPulsesRemaining != 0) {
                 angle = pulse->mAngle;
-                scale = data_02080304[(u16) ((s16) angle) >> 4 << 1];
+                scale = FX_SinCosTable_[(u16) ((s16) angle) >> 4 << 1];
                 amplitude = (angle < 0x8000) ? (0x1000) : (0x19a);
                 scale = (s32) ((s64) amplitude * scale + 0x800 >> 12) + 0x1000;
                 pulse->mScale.mX = scale;

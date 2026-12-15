@@ -79,8 +79,8 @@ void SPLEmitter_EmitParticles(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                 d = k / j;
                 k += 0x10000;
                 d = (d >> 4) * 2;
-                e = data_02080304[d];
-                g = data_02080304[d + 1];
+                e = FX_SinCosTable_[d];
+                g = FX_SinCosTable_[d + 1];
                 v.x = MUL_FIXED12_ROUNDED(e, a->mUnk_5c);
                 v.y = MUL_FIXED12_ROUNDED(g, a->mUnk_5c);
                 v.z = 0;

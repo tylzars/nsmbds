@@ -115,8 +115,8 @@ s32 WorldSelectRing::DrawObject() {
             scale.z = 0x1000;
         }
         elementAngle = i * 0x2000 - mAngle;
-        position.x = MUL_FIXED12_ROUNDED(mRadius, data_02080304[(elementAngle >> 4) * 2]);
-        position.z = MUL_FIXED12_ROUNDED(mRadius, data_02080304[(elementAngle >> 4) * 2 + 1]);
+        position.x = MUL_FIXED12_ROUNDED(mRadius, FX_SinIdx(elementAngle));
+        position.z = MUL_FIXED12_ROUNDED(mRadius, FX_CosIdx(elementAngle));
         WriteTranslationMatrix(&gScratchMatrix, position.x, position.y, position.z);
         ConcatRotationMatrixX(&gScratchMatrix, rotationAngleX);
         mWorldNsbmd[i].mDrawMatrix = gScratchMatrix;

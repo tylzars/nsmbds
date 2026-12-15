@@ -121,9 +121,9 @@ void WheelLift::UpdateLineOffsets() {
     linesEnd = line + 3;
     do {
         s32 tableIndex = (u16) angle >> 4;
-        s32 horizontalOffset = data_02080304[tableIndex * 2 + 1];
+        s32 horizontalOffset = FX_SinCosTable_[tableIndex * 2 + 1];
         horizontalOffset *= radius;
-        s32 verticalOffset = data_02080304[tableIndex * 2];
+        s32 verticalOffset = FX_SinCosTable_[tableIndex * 2];
         verticalOffset *= radius;
         line->mOffset = PlaneVector(horizontalOffset, verticalOffset);
         line++;

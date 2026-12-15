@@ -109,8 +109,8 @@ void Kuruma4::UpdateLineOffsetsAndPositions() {
     do {
         s32 newAngle = (u16) angle;
         s32 tableIndex = newAngle >> 4;
-        entry->mPos.mX = data_02080304[tableIndex * 2 + 1] << 5;
-        entry->mPos.mY = data_02080304[tableIndex * 2] << 5;
+        entry->mPos.mX = FX_SinCosTable_[tableIndex * 2 + 1] << 5;
+        entry->mPos.mY = FX_SinCosTable_[tableIndex * 2] << 5;
         angle += 0x4000;
         entry->mLine.mOffset.mX = entry->mPos.mX;
         entry->mLine.mOffset.mY = entry->mPos.mY;

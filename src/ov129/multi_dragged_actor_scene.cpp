@@ -86,7 +86,7 @@
 #include "fixed12.h"
 
 static inline const s16 *GetSineTableEntryPtr(s32 i) {
-    return &data_02080304[i];
+    return &FX_SinCosTable_[i];
 }
 
 static inline PlaneVector *GetPosPtr(MultiDraggedActor *multiDraggedActor) {

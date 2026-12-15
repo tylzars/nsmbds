@@ -34,7 +34,7 @@ void WaveQuadDrawer::DrawWaveQuads(s32 amplitude) {
     scaledCoord = MUL_FIXED12_ROUNDED(coordFactor, coordMultiple) << 12 >> 16;
     s32 coord = scaledCoord;
     s16 waveValue = -0x1000;
-    waveValue -= MUL_FIXED12_ROUNDED(amplitude, data_02080304[waveAngle >> 4 << 1]) >> 4;
+    waveValue -= MUL_FIXED12_ROUNDED(amplitude, FX_SinCosTable_[waveAngle >> 4 << 1]) >> 4;
     nextTexCoord -= 0x8000;
     WriteTexImageAndPlttRegs(&mTextureParams[0]);
     coordMultiple += 0x4000;
@@ -67,7 +67,7 @@ void WaveQuadDrawer::DrawWaveQuads(s32 amplitude) {
     scaledCoord = MUL_FIXED12_ROUNDED(coordMultiple, coordFactor) << 12 >> 16;
     waveAngle += 0x1000;
     nextWaveValue = -0x1000;
-    nextWaveValue -= MUL_FIXED12_ROUNDED(amplitude, data_02080304[waveAngle >> 4 << 1]) >> 4;
+    nextWaveValue -= MUL_FIXED12_ROUNDED(amplitude, FX_SinCosTable_[waveAngle >> 4 << 1]) >> 4;
     for (s32 segmentIndex = 1; segmentIndex < 8; segmentIndex++) {
         WriteTexImageAndPlttRegs(&mTextureParams[0]);
         u32 packedTexCoord = (u16) (texCoord << 8 >> 16) << 16;
@@ -102,7 +102,7 @@ void WaveQuadDrawer::DrawWaveQuads(s32 amplitude) {
         scaledCoord = MUL_FIXED12_ROUNDED(coordMultiple, coordFactor) << 12 >> 16;
         waveAngle += 0x1000;
         nextWaveValue = -0x1000;
-        nextWaveValue -= MUL_FIXED12_ROUNDED(amplitude, data_02080304[waveAngle >> 4 << 1]) >> 4;
+        nextWaveValue -= MUL_FIXED12_ROUNDED(amplitude, FX_SinCosTable_[waveAngle >> 4 << 1]) >> 4;
     }
     WriteTexImageAndPlttRegs(&mTextureParams[1]);
     u16 coordPlusOne = (s16) (coord + 0x1000);

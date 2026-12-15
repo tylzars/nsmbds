@@ -183,7 +183,7 @@ BOOL FlyingRandomBlock::AdvanceUsedBlock(s32 funcArg) {
 }
 
 BOOL FlyingRandomBlock::AdvanceWavePosition() {
-    s32 waveOffsetY = MUL_FIXED12_ROUNDED(data_02080304[(mWaveAngle >> 4) * 2], 0x10000);
+    s32 waveOffsetY = MUL_FIXED12_ROUNDED(FX_SinIdx(mWaveAngle), 0x10000);
     mPosBeforeWave += *&mVelocity;
     mPos.x = mPosBeforeWave.x;
     mPos.y = mPosBeforeWave.y + waveOffsetY;

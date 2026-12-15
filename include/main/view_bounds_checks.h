@@ -1,5 +1,6 @@
 #pragma once
 
+#include "autoload_2/sine_table.h"
 #include "types.h"
 #include "autoload_2/approach_target_values.h"
 
@@ -30,7 +31,6 @@ extern s32 gViewTop[];
 extern s32 gViewLeft[];
 extern s32 gViewWidth[];
 extern u32 gObjVramLoadOffset;
-extern const s16 data_02080304[];
 
 BOOL IsBoundsOutsideEverySlotView(Vector *position, const BoundsRect *boundsRect, s32 rectId);
 BOOL IsBoundsOutsideViewPadded(Vector *position, const BoundsRect *boundsRect, s8 slotIndex, s32 rectId);

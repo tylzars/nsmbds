@@ -600,12 +600,12 @@ void MultiCharacter::DrawModelAndIndicator() {
         s16 indicatorScreenPos[2];
         gCurrentCamera->ProjectToScreen(&mPos, indicatorScreenPos);
         indicatorScreenPos[1] =
-            indicatorScreenPos[1] - (((data_02080304[(gCharacterIndicatorAngle >> 4) * 2] << 2) + 0x30000) >> 12);
+            indicatorScreenPos[1] - (((FX_SinIdx(gCharacterIndicatorAngle) << 2) + 0x30000) >> 12);
         if (gCurrentCameraIndex == 1) {
             indicatorScreenPos[1] = indicatorScreenPos[1] - (GetScreenGap() + 192);
         }
-        s32 inverseFromEvenEntry = FX_Inv((data_02080304[(gCharacterIndicatorAngle >> 4) * 2] >> 2) + 4096);
-        s32 inverseFromOddEntry = FX_Inv((data_02080304[(gCharacterIndicatorAngle >> 4) * 2 + 1] >> 2) + 4096);
+        s32 inverseFromEvenEntry = FX_Inv((FX_SinIdx(gCharacterIndicatorAngle) >> 2) + 4096);
+        s32 inverseFromOddEntry = FX_Inv((FX_CosIdx(gCharacterIndicatorAngle) >> 2) + 4096);
         s32 indicatorMatrix[4] = {0, 0, 0, 0};
         indicatorMatrix[3] = -inverseFromOddEntry;
         indicatorMatrix[0] = inverseFromEvenEntry;

@@ -195,8 +195,8 @@ BOOL Koopafire::AdvanceReduceSpeedThenCoast(s32 handlerArg) {
         mSpeed = 0x3000;
         s32 startAngleIndex = (u16) mAngle >> 4;
         s32 startSpeed = mSpeed;
-        mVelocity.x = (s32) (((s64) startSpeed * data_02080304[startAngleIndex * 2 + 1] + 0x800) >> 12);
-        mVelocity.y = (s32) (((s64) startSpeed * data_02080304[startAngleIndex * 2] + 0x800) >> 12);
+        mVelocity.x = (s32) (((s64) startSpeed * FX_SinCosTable_[startAngleIndex * 2 + 1] + 0x800) >> 12);
+        mVelocity.y = (s32) (((s64) startSpeed * FX_SinCosTable_[startAngleIndex * 2] + 0x800) >> 12);
         mVelocity.z = 0;
         mTimer = 0x17c;
         mNsbtaAnimationObject.StartAnimation(0, 0, 0x800, 0);
@@ -205,8 +205,8 @@ BOOL Koopafire::AdvanceReduceSpeedThenCoast(s32 handlerArg) {
         if (mTimer >= 0x170) {
             s32 angleIndex = (u16) mAngle >> 4;
             s32 speed = mSpeed;
-            mVelocity.x = (s32) (((s64) speed * data_02080304[angleIndex * 2 + 1] + 0x800) >> 12);
-            mVelocity.y = (s32) (((s64) speed * data_02080304[angleIndex * 2] + 0x800) >> 12);
+            mVelocity.x = (s32) (((s64) speed * FX_SinCosTable_[angleIndex * 2 + 1] + 0x800) >> 12);
+            mVelocity.y = (s32) (((s64) speed * FX_SinCosTable_[angleIndex * 2] + 0x800) >> 12);
             mVelocity.z = 0;
             mSpeed -= 0x32a;
         }
@@ -271,8 +271,8 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
                 ApproachTargetAngle(&mAngle, mTargetAngle, 0x100);
                 mRotation.mAngleZ = mAngle + 0x8000;
                 s32 angleIndex = (u16) mAngle >> 4;
-                mVelocity.x = (s32) (((s64) data_02080304[angleIndex * 2 + 1] * 0xa00 + 0x800) >> 12);
-                mVelocity.y = (s32) (((s64) data_02080304[angleIndex * 2] * 0xa00 + 0x800) >> 12);
+                mVelocity.x = (s32) (((s64) FX_SinCosTable_[angleIndex * 2 + 1] * 0xa00 + 0x800) >> 12);
+                mVelocity.y = (s32) (((s64) FX_SinCosTable_[angleIndex * 2] * 0xa00 + 0x800) >> 12);
                 mVelocity.z = 0;
                 mApproachCallsRemaining = mApproachCallsRemaining - 1;
             }
@@ -319,8 +319,8 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
                 mRotation.mAngleZ = mAngle + 0x8000;
                 s32 angleIndex = (u16) mAngle >> 4;
                 s32 speed = mSpeed;
-                mVelocity.x = (s32) (((s64) speed * data_02080304[angleIndex * 2 + 1] + 0x800) >> 12);
-                mVelocity.y = (s32) (((s64) speed * data_02080304[angleIndex * 2] + 0x800) >> 12);
+                mVelocity.x = (s32) (((s64) speed * FX_SinCosTable_[angleIndex * 2 + 1] + 0x800) >> 12);
+                mVelocity.y = (s32) (((s64) speed * FX_SinCosTable_[angleIndex * 2] + 0x800) >> 12);
                 mVelocity.z = 0;
                 mApproachCallsRemaining = mApproachCallsRemaining - 1;
             }
@@ -345,8 +345,8 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
                 ApproachTargetAngle(&mAngle, mTargetAngle, 0x100);
                 mRotation.mAngleZ = mAngle + 0x8000;
                 s32 playerAngleIndex = (u16) mAngle >> 4;
-                mVelocity.x = (s32) (((s64) data_02080304[playerAngleIndex * 2 + 1] * 0xa00 + 0x800) >> 12);
-                mVelocity.y = (s32) (((s64) data_02080304[playerAngleIndex * 2] * 0xa00 + 0x800) >> 12);
+                mVelocity.x = (s32) (((s64) FX_SinCosTable_[playerAngleIndex * 2 + 1] * 0xa00 + 0x800) >> 12);
+                mVelocity.y = (s32) (((s64) FX_SinCosTable_[playerAngleIndex * 2] * 0xa00 + 0x800) >> 12);
                 mVelocity.z = 0;
                 mApproachCallsRemaining = mApproachCallsRemaining - 1;
             }

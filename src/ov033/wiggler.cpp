@@ -482,7 +482,7 @@ void Wiggler::UpdateSegmentPositions() {
             if (i == 0) {
                 s32 headColliderOffset =
                     MUL_FIXED12_ROUNDED(gSegmentColliderRows[i].mOffsetX,
-                                        data_02080304[(((u16) (mSegmentAnglesY[0] - 0x4000)) >> 4) * 2 + 1]);
+                                        FX_CosIdx((u16) (mSegmentAnglesY[0] - 0x4000)));
                 mSegmentColliders[i].mParams.mOffsetX = headColliderOffset << sizeFlag;
                 mSegmentColliders[i].mParams.mOffsetY = gSegmentColliderRows[i].mOffsetY << sizeFlag;
             } else {
@@ -512,7 +512,7 @@ void Wiggler::UpdateSegmentHeights() {
         }
         mSegmentPositions[i].y = mHeightRing[ringIndex];
         if (i == 0) {
-            s32 sineValue = data_02080304[((u16) (mSegmentAnglesY[0] - 0x4000) >> 4) * 2 + 1];
+            s32 sineValue = FX_CosIdx((u16) (mSegmentAnglesY[0] - 0x4000));
             row = &gSegmentColliderRows[i];
             s32 headColliderOffset = ((s64) row->mOffsetX * sineValue + 0x800 >> 12);
             mSegmentColliders[i].mParams.mOffsetX = headColliderOffset << sizeFlag;

@@ -162,8 +162,8 @@ BOOL BellowsCorkParent::AdvanceLaunchCorkThenReduceHeight(s32 funcArgument) {
         mCork = NULL;
         Vector emitterPos(mPos.x, mPos.y + mBounds.mLocalTopLeft.mY, mPos.z + 0x1000);
         s16 angleSineCosine[3];
-        angleSineCosine[0] = data_02080304[0x801];
-        angleSineCosine[1] = data_02080304[0x800];
+        angleSineCosine[0] = FX_SinCosTable_[0x801];
+        angleSineCosine[1] = FX_SinCosTable_[0x800];
         angleSineCosine[2] = 0;
         CreateEmitterAtWithThreeHalfwords(0x98, &emitterPos, angleSineCosine);
         CreateEmitterAtWithThreeHalfwords(0x99, &emitterPos, angleSineCosine);

@@ -168,7 +168,7 @@ void TitleFlasher::AdvanceDeparture() {
     if (ComputeAbsoluteAngleDifference(mSwayAngle, 0x5000) >= 0x100) {
         mSwayAngle = mSwayAngle - 0x350;
     }
-    mPos.x += mStateFrames * MUL_FIXED12_ROUNDED(data_02080304[((u16) mSwayAngle >> 4) * 2], 0x7b);
+    mPos.x += mStateFrames * MUL_FIXED12_ROUNDED(FX_SinIdx((u16) mSwayAngle), 0x7b);
     mPos.y += 0x400;
     if (mCreator->mState != TITLE_SEQUENCE_STATE_WINDOW_DISABLED) {
         mStateFrames++;
@@ -180,7 +180,7 @@ void TitleFlasher::AdvanceDeparture() {
 void TitleFlasher::AdvanceSway(s32 angleStep, s32 amplitudeShift) {
     if (ComputeAbsoluteAngleDifference(mSwayAngle, (s16) (angleStep + 1)) > angleStep) {
         mSwayAngle = mSwayAngle - angleStep;
-        s32 sineValue = data_02080304[((u16) mSwayAngle >> 4) * 2];
+        s32 sineValue = FX_SinIdx((u16) mSwayAngle);
         mPos.x = gFlashPositionsX[0] + MUL_FIXED12_ROUNDED(sineValue, mSwayAmplitude);
         return;
     }

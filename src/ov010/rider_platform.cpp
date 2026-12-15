@@ -66,7 +66,7 @@ void RiderPlatform::UpdateAngleFromWave() {
     s32 sineValue;
     s16 waveAngle = mWaveAngle;
     s16 amplitude = mWaveAmplitude;
-    sineValue = data_02080304[((u16) waveAngle >> 4) * 2];
+    sineValue = FX_SinIdx((u16) waveAngle);
     sineValue = (s32) sineValue;
     mRotation.mAngleZ = sineValue * amplitude >> 12;
     mWaveAngle = waveAngle + 0x1200;

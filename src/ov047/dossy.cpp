@@ -192,12 +192,12 @@ s32 Dossy::DrawObject() {
 }
 
 BOOL Dossy::AdvanceNormalState() {
-    mBobOffset.y = MUL_FIXED12_ROUNDED(data_02080304[(mBobAngle >> 4) * 2], 0x2000);
+    mBobOffset.y = MUL_FIXED12_ROUNDED(FX_SinIdx(mBobAngle), 0x2000);
     mBobAngle = mBobAngle + 0x200;
     if ((mSwayAngle & 0x7fff) != 0 ||
         (mState == DOSSY_STATE_FOLLOW_PATH && (u16) (mPathFollower.mFlags & PATH_FOLLOWER_FLAG_DELAYING) == 0)) {
         mRotation.mAngleY =
-            gDossyAngleYByFacing[mFacing] + MUL_FIXED12_ROUNDED(data_02080304[(mSwayAngle >> 4) * 2], 0x800);
+            gDossyAngleYByFacing[mFacing] + MUL_FIXED12_ROUNDED(FX_SinIdx(mSwayAngle), 0x800);
         mSwayAngle = mSwayAngle + 0x200;
     }
     (this->*gDossyStateAdvanceFuncs[mState])();
@@ -457,7 +457,7 @@ void SpeedScaledPathFollower::UpdateSpeedAndVelocity(s32 *argument) {
             *mSpeed = scaledSpeed;
         }
     }
-    mVelocity->x = MUL_FIXED12_ROUNDED(*mSpeed, data_02080304[(mTargetAngle >> 4) * 2 + 1]);
-    mVelocity->y = MUL_FIXED12_ROUNDED(*mSpeed, data_02080304[(mTargetAngle >> 4) * 2]);
+    mVelocity->x = MUL_FIXED12_ROUNDED(*mSpeed, FX_CosIdx(mTargetAngle));
+    mVelocity->y = MUL_FIXED12_ROUNDED(*mSpeed, FX_SinIdx(mTargetAngle));
     mVelocity->z = 0;
 }

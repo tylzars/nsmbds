@@ -161,7 +161,7 @@ s32 MultiJumpScene::TryInitOnCreate() {
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 46, 16, 16);
     gMainDispcntFlags = 21;
     G3X_SetFog(0, 0, 2, 4096);
-    s32 cameraDepth = FX_Div(786432, data_02080304[0x200]);
+    s32 cameraDepth = FX_Div(786432, FX_SinCosTable_[0x200]);
     Camera *secondCamera = gSecondCamera;
     Camera *firstCamera = gFirstCamera;
     firstCamera->mCamTarget.x = 0;
@@ -590,7 +590,7 @@ void MultiJumpFallOutRemoveToken::DrawLiveItem() {
     }
     s32 swayedHorizontal;
     u32 positionVertical = mPos.mY >> 12;
-    s32 swayOffset = (s32) ((s64) mSwayAmplitude * data_02080304[(u16) mSwayAngle >> 4 << 1] + 0x800 >> 12);
+    s32 swayOffset = (s32) ((s64) mSwayAmplitude * FX_SinCosTable_[(u16) mSwayAngle >> 4 << 1] + 0x800 >> 12);
     swayedHorizontal = mPos.mX + swayOffset >> 12;
     DrawMatrixEntryOnBothAsIs(gMultiEntryLists[mPlayerIndex + 14], swayedHorizontal, positionVertical, NULL);
     s32 glyphBase;

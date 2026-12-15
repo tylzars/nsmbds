@@ -369,7 +369,7 @@ void Floater::StartWaveInPlace() {
 void Floater::AdvanceWaveInPlace() {
     mSineAngle = mSineAngle + 0x200;
     mVelocity.x = 0;
-    mVelocity.y = data_02080304[((u16) mSineAngle >> 4) * 2] >> 3;
+    mVelocity.y = FX_SinIdx((u16) mSineAngle) >> 3;
     mPos.y = mPos.y + mVelocity.y;
     StartSquashOrPushOnContact();
 }
@@ -383,7 +383,7 @@ void Floater::StartWaveAcross() {
 
 void Floater::AdvanceWaveAcross() {
     mSineAngle = mSineAngle + 0x200;
-    mVelocity.y = data_02080304[((u16) mSineAngle >> 4) * 2] >> 3;
+    mVelocity.y = FX_SinIdx((u16) mSineAngle) >> 3;
     AddVec3ToVector(&mPos, &mVelocity);
     if (mVelocity.x < 0 && mPos.x < -0x68000) {
         mVelocity.x = -mVelocity.x;
@@ -1010,9 +1010,9 @@ void Floater::AdvanceSquash() {
     if (mSineAngle < 0x4000) {
         mSineAngle = mSineAngle + 0x400;
         tableIndex = (u16) mSineAngle >> 4;
-        squashWidth = MUL_FIXED12_ROUNDED((data_02080304[tableIndex * 2] >> 1) + 0x1000, 0x1400);
+        squashWidth = MUL_FIXED12_ROUNDED((FX_SinCosTable_[tableIndex * 2] >> 1) + 0x1000, 0x1400);
         mScaleFactors.x = squashWidth;
-        squashHeight = MUL_FIXED12_ROUNDED((data_02080304[tableIndex * 2 + 1] >> 1) + 0x800, 0x1400);
+        squashHeight = MUL_FIXED12_ROUNDED((FX_SinCosTable_[tableIndex * 2 + 1] >> 1) + 0x800, 0x1400);
         mScaleFactors.y = squashHeight;
         mScaleFactors.z = squashWidth;
     } else {

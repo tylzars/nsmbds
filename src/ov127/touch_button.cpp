@@ -694,10 +694,10 @@ void TouchButton::DrawEntriesShrinkInThenRock2() {
         u16 angle = mProgress - 0x18000;
         do {
             s32 rockMatrix[4];
-            s32 tableValue = MUL_FIXED12_ROUNDED(data_02080304[(angle >> 4) * 2], 0x800);
+            s32 tableValue = MUL_FIXED12_ROUNDED(FX_SinIdx(angle), 0x800);
             s32 tableIndex = ((u16) tableValue >> 4) * 2;
-            s32 rockCosine = MUL_FIXED12_ROUNDED(data_02080304[tableIndex + 1], 0x1000);
-            tableValue = MUL_FIXED12_ROUNDED(data_02080304[tableIndex], 0x1000);
+            s32 rockCosine = MUL_FIXED12_ROUNDED(FX_SinCosTable_[tableIndex + 1], 0x1000);
+            tableValue = MUL_FIXED12_ROUNDED(FX_SinCosTable_[tableIndex], 0x1000);
             rockMatrix[0] = rockCosine;
             rockMatrix[3] = rockCosine;
             rockMatrix[1] = tableValue;
@@ -732,10 +732,10 @@ void TouchButton::DrawEntriesShrinkInThenRock() {
         u16 angle = mProgress - 0x18000;
         do {
             s32 rockMatrix[4];
-            s32 tableValue = MUL_FIXED12_ROUNDED(data_02080304[(angle >> 4) * 2], 0x800);
+            s32 tableValue = MUL_FIXED12_ROUNDED(FX_SinIdx(angle), 0x800);
             s32 tableIndex = ((u16) tableValue >> 4) * 2;
-            s32 rockCosine = MUL_FIXED12_ROUNDED(data_02080304[tableIndex + 1], 0x1000);
-            tableValue = MUL_FIXED12_ROUNDED(data_02080304[tableIndex], 0x1000);
+            s32 rockCosine = MUL_FIXED12_ROUNDED(FX_SinCosTable_[tableIndex + 1], 0x1000);
+            tableValue = MUL_FIXED12_ROUNDED(FX_SinCosTable_[tableIndex], 0x1000);
             rockMatrix[0] = rockCosine;
             rockMatrix[3] = rockCosine;
             rockMatrix[1] = tableValue;
@@ -939,10 +939,10 @@ void TouchButton::DrawEntriesRocking() {
     s32 rockAngle;
     s32 rockSine;
     do {
-        s32 tableValue = data_02080304[(angle >> 4) * 2];
+        s32 tableValue = FX_SinIdx(angle);
         rockAngle = ((s64) tableValue * 0x800 + 0x800) >> 12;
-        tableValue = data_02080304[((u16) rockAngle >> 4) * 2 + 1];
-        rockSine = data_02080304[((u16) rockAngle >> 4) * 2];
+        tableValue = FX_CosIdx((u16) rockAngle);
+        rockSine = FX_SinIdx((u16) rockAngle);
         matrix[0] = ((s64) tableValue * 0x1000 + 0x800) >> 12;
         matrix[3] = matrix[0];
         matrix[1] = ((s64) rockSine * 0x1000 + 0x800) >> 12;
@@ -1087,10 +1087,10 @@ void TouchButton::DrawEntriesBobbing() {
     positions[1].mColumn = mPos.mColumn;
     positions[1].mRow = mPos.mRow;
     if (mProgress != mProgressEnd && mProgress != 0) {
-        positions[0].mRow -= data_02080304[((u16) mProgress >> 4) * 2] >> 11;
-        positions[1].mRow -= data_02080304[((u16) (mProgress - 0x4000) >> 4) * 2] >> 11;
+        positions[0].mRow -= FX_SinIdx((u16) mProgress) >> 11;
+        positions[1].mRow -= FX_SinIdx((u16) (mProgress - 0x4000)) >> 11;
     } else if (mProgress == 0) {
-        positions[1].mRow -= data_02080304[0x1800] >> 11;
+        positions[1].mRow -= FX_SinCosTable_[0x1800] >> 11;
     }
     DrawEntriesOnScreen(mEntries, positions[0].mColumn, positions[0].mRow, mScreen, mPriority);
 }

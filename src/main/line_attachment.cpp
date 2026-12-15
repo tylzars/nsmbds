@@ -248,8 +248,8 @@ BOOL LineAttachment::TrySnapToSlopedLine(PointLine *line, BOOL topResult, u32 li
     lineHeight = line->mStartPoint.mY;
     if (extendEnds != 0) {
         sineIndex = (u16) line->mAngle >> 4;
-        endShiftHorizontal = data_02080304[sineIndex * 2 + 1];
-        endShiftVertical = data_02080304[sineIndex * 2];
+        endShiftHorizontal = FX_SinCosTable_[sineIndex * 2 + 1];
+        endShiftVertical = FX_SinCosTable_[sineIndex * 2];
         endShiftHorizontal = ((s64) endShiftHorizontal * 0x8000 + 0x800 >> 12);
         endShiftVertical = ((s64) endShiftVertical * 0x8000 + 0x800 >> 12);
         if (!(lineBits & POINT_LINE_FLAG_NO_START_EXTENSION)) {
@@ -350,8 +350,8 @@ BOOL LineAttachment::TrySnapToRotatedLine(PointLine *line, BOOL topResult, u32 l
     lineAngle = line->mAngle;
     if (extendEnds != 0) {
         sineIndex = (u16) lineAngle >> 4;
-        endShiftHorizontal = data_02080304[sineIndex * 2 + 1];
-        endShiftVertical = data_02080304[sineIndex * 2];
+        endShiftHorizontal = FX_SinCosTable_[sineIndex * 2 + 1];
+        endShiftVertical = FX_SinCosTable_[sineIndex * 2];
         endShiftHorizontal = ((s64) endShiftHorizontal * 0x8000 + 0x800 >> 12);
         endShiftVertical = ((s64) endShiftVertical * 0x8000 + 0x800 >> 12);
         if (!(lineBits & POINT_LINE_FLAG_NO_START_EXTENSION)) {
@@ -416,8 +416,8 @@ BOOL LineAttachment::TrySnapToRotatedLine(PointLine *line, BOOL topResult, u32 l
                 mLineDistance -= 0x8000;
             }
             sineIndex = (u16) lineAngle >> 4;
-            position->x = leftEnd + (s32) ((s64) mLineDistance * data_02080304[sineIndex * 2 + 1] + 0x800 >> 12);
-            position->y = leftHeight + (s32) ((s64) mLineDistance * data_02080304[sineIndex * 2] + 0x800 >> 12);
+            position->x = leftEnd + (s32) ((s64) mLineDistance * FX_SinCosTable_[sineIndex * 2 + 1] + 0x800 >> 12);
+            position->y = leftHeight + (s32) ((s64) mLineDistance * FX_SinCosTable_[sineIndex * 2] + 0x800 >> 12);
             return TRUE;
         }
     }
@@ -566,8 +566,8 @@ BOOL LineAttachment::TrySnapToCircleUpperHalf(CircleLine *line, s32 topResult, s
                                      lineBits);
                     } else {
                         sineIndex = ((u16) angleFromCenter >> 4) << 1;
-                        circleOffsetHorizontal = (((s64) radius * data_02080304[sineIndex + 1] + 0x800) >> 12);
-                        circleOffsetVertical = (((s64) radius * data_02080304[sineIndex] + 0x800) >> 12);
+                        circleOffsetHorizontal = (((s64) radius * FX_SinCosTable_[sineIndex + 1] + 0x800) >> 12);
+                        circleOffsetVertical = (((s64) radius * FX_SinCosTable_[sineIndex] + 0x800) >> 12);
                         if (gMaxLineAttachY >= circleOffsetVertical + line->mCenter.mY) {
                             return FALSE;
                         }
@@ -635,8 +635,8 @@ BOOL LineAttachment::TrySnapToCircleLowerHalf(CircleLine *line, s32 topResult, s
                     (u16) (angleFromCenter - (line->mAngle - line->mStartAngleOffset)) < line->mAngleSpan) {
                     if (gLineAttachmentPointLine != line || angleFromCenter > -0x1000 || angleFromCenter < -0x7000) {
                         sineIndex = ((u16) angleFromCenter >> 4) << 1;
-                        circleOffsetHorizontal = (((s64) radius * data_02080304[sineIndex + 1] + 0x800) >> 12);
-                        circleOffsetVertical = (((s64) radius * data_02080304[sineIndex] + 0x800) >> 12);
+                        circleOffsetHorizontal = (((s64) radius * FX_SinCosTable_[sineIndex + 1] + 0x800) >> 12);
+                        circleOffsetVertical = (((s64) radius * FX_SinCosTable_[sineIndex] + 0x800) >> 12);
                         if (gMaxLineAttachY >= circleOffsetVertical + line->mCenter.mY) {
                             return FALSE;
                         }
@@ -789,8 +789,8 @@ void PointLine::CarryRidersAlongLine() {
 
     sineIndex = ((u16) mAngle >> 4) * 2;
     attachment = mFirstRider;
-    sineValue = data_02080304[sineIndex];
-    cosineValue = data_02080304[sineIndex + 1];
+    sineValue = FX_SinCosTable_[sineIndex];
+    cosineValue = FX_SinCosTable_[sineIndex + 1];
     Vector movement(mStartPoint.mX - mUnk_38.mX, mStartPoint.mY - mUnk_38.mY, 0);
     if (attachment == NULL) {
         return;
@@ -904,8 +904,8 @@ void AngleLine::RefreshPointsFromOwner() {
     position = &mOwner->mPos;
     mUnk_38.mX = mStartPoint.mX;
     mUnk_38.mY = mStartPoint.mY;
-    sineValue = data_02080304[i];
-    cosineValue = data_02080304[i + 1];
+    sineValue = FX_SinCosTable_[i];
+    cosineValue = FX_SinCosTable_[i + 1];
     wrappedX = position->x & gWrapMask;
     mEndPoint.mX = wrappedX + (mOffset.mX + ((s32) (((s64) mEndDistance * cosineValue + 0x800) >> 12) -
                                            (s32) (((s64) mSideOffset * sineValue + 0x800) >> 12)));
@@ -1089,7 +1089,7 @@ void CircleLine::RefreshPointsFromOwner() {
     mUnk_38.mX = mCenter.mX;
     mUnk_38.mY = mCenter.mY;
     position = &owner->mPos;
-    sineCosineTable = data_02080304;
+    sineCosineTable = FX_SinCosTable_;
     i = (u16) mAngle >> 4;
     sineValue = sineCosineTable[i * 2];
     cosineValue = sineCosineTable[i * 2 + 1];

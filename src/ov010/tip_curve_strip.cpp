@@ -43,8 +43,8 @@ void BulgeCurveStrip::RefreshControlPoints() {
     s32 i = mEndAngle >> 4;
     s32 endDistance = mEndDistance;
     s32 cosine;
-    s64 sine = data_02080304[(i * 2)];
-    cosine = (s64) data_02080304[i * 2 + 1];
+    s64 sine = FX_SinCosTable_[(i * 2)];
+    cosine = (s64) FX_SinCosTable_[i * 2 + 1];
     mEndOffset.mX = (s32) ((s64) ((s64) endDistance) * cosine + 0x800 >> 12);
     mEndOffset.mY = (endDistance * sine + 0x800 >> 12);
     s32 halfCurveLength = mCurveLength >> 1;
@@ -167,21 +167,21 @@ void TipCurveStrip::AdvanceLengthToTarget() {
     mLength = newLength;
     mLengthVelocity = velocity;
     s32 i = (u16) (mDirectionAngle - 0x4000) >> 4;
-    mOffset.x = MUL_FIXED12_ROUNDED(newLength, data_02080304[i * 2 + 1]);
-    mOffset.y = MUL_FIXED12_ROUNDED(newLength, data_02080304[i * 2]);
+    mOffset.x = MUL_FIXED12_ROUNDED(newLength, FX_SinCosTable_[i * 2 + 1]);
+    mOffset.y = MUL_FIXED12_ROUNDED(newLength, FX_SinCosTable_[i * 2]);
 }
 
 void TipCurveStrip::AdvanceWaveDirection() {
     u16 phase = mWaveAngle + 0x400;
     s32 i = phase >> 4;
     mWaveAngle = phase;
-    u32 angle = (u32) (data_02080304[i * 2] << 13) >> 16;
+    u32 angle = (u32) (FX_SinCosTable_[i * 2] << 13) >> 16;
     s32 j = (u16) (angle - 0x4000) >> 4;
     mDirectionAngle = angle;
     mLength = mTargetLength;
     s32 length = mLength;
-    mOffset.x = MUL_FIXED12_ROUNDED(length, data_02080304[j * 2 + 1]);
-    mOffset.y = MUL_FIXED12_ROUNDED(length, data_02080304[j * 2]);
+    mOffset.x = MUL_FIXED12_ROUNDED(length, FX_SinCosTable_[j * 2 + 1]);
+    mOffset.y = MUL_FIXED12_ROUNDED(length, FX_SinCosTable_[j * 2]);
 }
 
 void TipCurveStrip::AdvanceZigzag() {
@@ -199,8 +199,8 @@ void TipCurveStrip::AdvanceZigzag() {
     }
     s32 i = (u16) (newAngle - 0x4000) >> 4;
     mZigzagAngle = newAngle;
-    PlaneVector amplitudeVector(MUL_FIXED12_ROUNDED(mAmplitude, data_02080304[i * 2 + 1]),
-                                MUL_FIXED12_ROUNDED(mAmplitude, data_02080304[i * 2]));
+    PlaneVector amplitudeVector(MUL_FIXED12_ROUNDED(mAmplitude, FX_SinCosTable_[i * 2 + 1]),
+                                MUL_FIXED12_ROUNDED(mAmplitude, FX_SinCosTable_[i * 2]));
     mControlPoints[0].mX = -amplitudeVector.mX >> 1;
     mControlPoints[0].mY = -amplitudeVector.mY >> 1;
     PlaneVector *pointPtr = mControlPoints;
@@ -214,8 +214,8 @@ void TipCurveStrip::AdvanceZigzag() {
         pointPtr++;
     } while (pointPtr < pointsEnd);
     s32 j = mDirectionAngle >> 4;
-    s32 cosine = data_02080304[j * 2 + 1];
-    s32 sine = data_02080304[j * 2];
+    s32 cosine = FX_SinCosTable_[j * 2 + 1];
+    s32 sine = FX_SinCosTable_[j * 2];
     PlaneVector *rotatedPtr = mControlPoints;
     PlaneVector *rotatedEnd = &mControlPoints[4];
     do {

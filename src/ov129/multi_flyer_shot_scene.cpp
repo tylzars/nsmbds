@@ -363,18 +363,18 @@ void MultiFlyerShotScene::ReflectOffOtherFlyingShots(s32 shotIndex) {
                                                            mShots[i].mPosX - mShots[shotIndex].mPosX);
                 u16 relativeAngle = mShots[shotIndex].mAimAngle - lineAngle;
                 s32 shotSpeed = mShots[shotIndex].mSpeed;
-                s32 shotAlongLine = data_02080304[(relativeAngle >> 4) * 2 + 1];
-                s32 shotAcrossLine = data_02080304[(relativeAngle >> 4) * 2];
+                s32 shotAlongLine = FX_CosIdx(relativeAngle);
+                s32 shotAcrossLine = FX_SinIdx(relativeAngle);
                 shotAlongLine = MUL_FIXED12_ROUNDED(shotAlongLine, shotSpeed);
                 relativeAngle = mShots[i].mAimAngle - lineAngle;
-                s32 otherAlongLine = data_02080304[(relativeAngle >> 4) * 2 + 1];
+                s32 otherAlongLine = FX_CosIdx(relativeAngle);
                 shotAcrossLine = MUL_FIXED12_ROUNDED(shotAcrossLine, shotSpeed);
                 shotSpeed = mShots[i].mSpeed;
-                s32 otherAcrossLine = data_02080304[(relativeAngle >> 4) * 2];
+                s32 otherAcrossLine = FX_SinIdx(relativeAngle);
                 otherAlongLine = MUL_FIXED12_ROUNDED(otherAlongLine, shotSpeed);
                 otherAcrossLine = MUL_FIXED12_ROUNDED(otherAcrossLine, shotSpeed);
-                s32 lineCosine = data_02080304[(lineAngle >> 4) * 2 + 1];
-                s32 lineSine = data_02080304[(lineAngle >> 4) * 2];
+                s32 lineCosine = FX_CosIdx(lineAngle);
+                s32 lineSine = FX_SinIdx(lineAngle);
                 s32 shotNewVelocityX =
                     MUL_FIXED12_ROUNDED(lineCosine, otherAlongLine) - MUL_FIXED12_ROUNDED(lineSine, shotAcrossLine);
                 s32 shotNewVelocityY =
@@ -414,8 +414,8 @@ void MultiFlyerShotScene::RemoveShot(s32 shotIndex) {
 
 void MultiFlyerShotScene::AdvanceFlightThenEnterRemove(s32 shotIndex) {
     mShots[shotIndex].mPosX += ComputeFixed12ProductForSineTable(
-        data_02080304[(mShots[shotIndex].mAimAngle >> 4) * 2 + 1], mShots[shotIndex].mSpeed);
-    mShots[shotIndex].mPosY += ComputeFixed12ProductForSineTable(data_02080304[(mShots[shotIndex].mAimAngle >> 4) * 2],
+        FX_CosIdx(mShots[shotIndex].mAimAngle), mShots[shotIndex].mSpeed);
+    mShots[shotIndex].mPosY += ComputeFixed12ProductForSineTable(FX_SinIdx(mShots[shotIndex].mAimAngle),
                                                                  mShots[shotIndex].mSpeed);
     if (mShots[shotIndex].mSpeed >= 0x3000) {
         mShots[shotIndex].mAcceleration += 16;
@@ -1402,9 +1402,9 @@ void MultiFlyerShotScene::AdvanceOrbitUntilRepeatsEnd(s32 flyerIndex) {
     mFlyers[flyerIndex].mAngle += mFlyers[flyerIndex].mAngleStep;
     cosineIndex = (mFlyers[flyerIndex].mAngle >> 4) * 2 + 1;
     mFlyers[flyerIndex].mPosX =
-        MUL_FIXED12_ROUNDED(data_02080304[cosineIndex], mFlyers[flyerIndex].mAmplitude) + 0x80000;
+        MUL_FIXED12_ROUNDED(FX_SinCosTable_[cosineIndex], mFlyers[flyerIndex].mAmplitude) + 0x80000;
     sineIndex = (mFlyers[flyerIndex].mAngle >> 4) * 2;
-    verticalOffset = MUL_FIXED12_ROUNDED((*((&data_02080304[sineIndex]))), mFlyers[flyerIndex].mAmplitude) * 3;
+    verticalOffset = MUL_FIXED12_ROUNDED((*((&FX_SinCosTable_[sineIndex]))), mFlyers[flyerIndex].mAmplitude) * 3;
     mFlyers[flyerIndex].mPosY = mFlyers[flyerIndex].mCenterPosY + (verticalOffset >> 2);
     u32 completionAngle = 0;
     if ((s16) mFlyers[flyerIndex].mAngleStep < 0) {
@@ -1432,8 +1432,8 @@ void MultiFlyerShotScene::AdvanceOrbitUntilOffscreen(s32 flyerIndex) {
     mFlyers[flyerIndex].mAngle += mFlyers[flyerIndex].mAngleStep;
     cosineIndex = (mFlyers[flyerIndex].mAngle >> 4) * 2 + 1;
     mFlyers[flyerIndex].mPosX =
-        MUL_FIXED12_ROUNDED(data_02080304[cosineIndex], mFlyers[flyerIndex].mAmplitude) + 0x80000;
-    sineValue = data_02080304[(mFlyers[flyerIndex].mAngle >> 4) * 2];
+        MUL_FIXED12_ROUNDED(FX_SinCosTable_[cosineIndex], mFlyers[flyerIndex].mAmplitude) + 0x80000;
+    sineValue = FX_SinIdx(mFlyers[flyerIndex].mAngle);
     verticalOffset = MUL_FIXED12_ROUNDED(sineValue, mFlyers[flyerIndex].mAmplitude) * 3 >> 2;
     mFlyers[flyerIndex].mPosY = mFlyers[flyerIndex].mCenterPosY + verticalOffset;
     s32 horizontalPos = mFlyers[flyerIndex].mPosX >> 12;
@@ -1492,7 +1492,7 @@ void MultiFlyerShotScene::AdvanceWaveUntilOffscreen(s32 flyerIndex) {
     s32 sineValue;
     *anglePtr += mFlyers[flyerIndex].mAngleStep;
     mFlyers[flyerIndex].mPosX += mFlyers[flyerIndex].mVelocityX;
-    sineValue = data_02080304[(*anglePtr >> 4) * 2];
+    sineValue = FX_SinIdx(*anglePtr);
     mFlyers[flyerIndex].mPosY = MUL_FIXED12_ROUNDED(mFlyers[flyerIndex].mAmplitude, sineValue) - 0x10000;
     s32 horizontalPos = mFlyers[flyerIndex].mPosX >> 12;
     if (mFlyers[flyerIndex].mDirection) {
@@ -2012,9 +2012,9 @@ void MultiFlyerShotScene::AdvanceContactSparks() {
     s16 cosineValue;
     for (i = 0; i < 64; i++) {
         if (mContactSparks[i].mIsActive != 0) {
-            cosineValue = data_02080304[(mContactSparks[i].mAngle >> 4 << 1) + 1];
+            cosineValue = FX_SinCosTable_[(mContactSparks[i].mAngle >> 4 << 1) + 1];
             mContactSparks[i].mPosX += MUL_FIXED12_ROUNDED(cosineValue, mContactSparks[i].mSpeed);
-            sineValue = data_02080304[mContactSparks[i].mAngle >> 4 << 1];
+            sineValue = FX_SinCosTable_[mContactSparks[i].mAngle >> 4 << 1];
             mContactSparks[i].mPosY += MUL_FIXED12_ROUNDED(sineValue, mContactSparks[i].mSpeed);
             mContactSparks[i].mImageShownFrames++;
             if (mContactSparks[i].mImageShownFrames >=

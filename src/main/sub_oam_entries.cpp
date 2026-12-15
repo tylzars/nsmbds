@@ -253,8 +253,8 @@ BOOL AddSubOamEntriesWithScaleAndAngle(OamSourceEntry *entries, s32 anchorColumn
     if (gSubMatrixRecordCount >= 128) {
         return FALSE;
     }
-    sine = data_02080304[(angle >> 4) * 2];
-    cosine = data_02080304[(angle >> 4) * 2 + 1];
+    sine = FX_SinIdx(angle);
+    cosine = FX_CosIdx(angle);
     flagBitsShifted = (s32) (flags & 0x30) >> 4;
     cosTimesScaleColumn = (((s64) cosine * matrix[0]) + 0x800) >> 12;
     sinTimesScaleColumn = (((s64) sine * matrix[0]) + 0x800) >> 12;

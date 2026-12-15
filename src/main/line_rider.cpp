@@ -90,8 +90,8 @@ BOOL LineRider::TryAttachToStraightLine(SegmentedLine *line) {
     needsInsert = 1;
     if (mLayer == line->mLayer) {
         angle = line->GetAngle();
-        sine = data_02080304[(angle >> 4) * 2];
-        cosine = data_02080304[(angle >> 4) * 2 + 1];
+        sine = FX_SinIdx(angle);
+        cosine = FX_CosIdx(angle);
         objectBottom = mObject->mPos.y;
         centerOffsetVertical = mObject->mCenterOffset.y;
         centerOffsetHorizontal = mObject->mCenterOffset.x;
@@ -183,16 +183,16 @@ BOOL LineRider::TryAttachToSegmentedLine(SegmentedLine *line) {
         for (totalSample = 0x4000, segmentIndex = 0; totalSample <= sampleLimit;
              totalSample += 0x8000, segmentSample += 0x8000) {
             angle = line->mAngles[segmentIndex];
-            sine = data_02080304[(angle >> 4) * 2];
-            cosine = data_02080304[(angle >> 4) * 2 + 1];
+            sine = FX_SinIdx(angle);
+            cosine = FX_CosIdx(angle);
             segmentLength = line->mLengths[segmentIndex];
             if (segmentSample >= segmentLength) {
                 segmentIndex++;
                 segmentSample -= segmentLength;
                 passedLength += segmentLength;
                 angle += line->mAngles[segmentIndex];
-                sine = data_02080304[(angle >> 4) * 2];
-                cosine = data_02080304[(angle >> 4) * 2 + 1];
+                sine = FX_SinIdx(angle);
+                cosine = FX_CosIdx(angle);
             }
             s32 tTimesC = ((s64) segmentSample * cosine + 0x800) >> 12;
             s32 tTimesS = ((s64) segmentSample * sine + 0x800) >> 12;
@@ -472,11 +472,11 @@ void StraightLine::SetupLine(WorldObject *owner, s32 offsetHorizontal, s32 offse
 void StraightLine::UpdateLine() {
     Vector *position;
     u32 tableIndex = ((u16) mAngle >> 4) * 2;
-    s32 sine = data_02080304[tableIndex];
+    s32 sine = FX_SinCosTable_[tableIndex];
     s32 cosine;
     position = &mOwner->mPos;
     mEndPos.mX = mOffset.mX + position->x - (s32) ((s64) mEndDistance * sine + 0x800 >> 12);
-    cosine = data_02080304[tableIndex + 1];
+    cosine = FX_SinCosTable_[tableIndex + 1];
     mEndPos.mY = mOffset.mY + position->y + (s32) ((s64) mEndDistance * cosine + 0x800 >> 12);
     mStartPos.mX = mOffset.mX + position->x - (s32) ((s64) mStartDistance * sine + 0x800 >> 12);
     mStartPos.mY = mOffset.mY + position->y + (s32) ((s64) mStartDistance * cosine + 0x800 >> 12);
@@ -486,8 +486,8 @@ void StraightLine::UpdateLine() {
 
 void StraightLine::CarryRiders() {
     u32 tableIndex = (u16) mAngle >> 4;
-    s32 sine = data_02080304[tableIndex * 2];
-    s32 cosine = data_02080304[tableIndex * 2 + 1];
+    s32 sine = FX_SinCosTable_[tableIndex * 2];
+    s32 cosine = FX_SinCosTable_[tableIndex * 2 + 1];
     LineRider *rider = mFirstRider;
     Vector *position;
     u32 mask;
@@ -516,13 +516,13 @@ void StraightLine::CarryRider(LineRider *rider) {
     u32 mask;
     Vector *position;
     u32 newX;
-    y = -((s32) ((s64) distance * data_02080304[tableIndex * 2] + 0x800 >> 12));
+    y = -((s32) ((s64) distance * FX_SinCosTable_[tableIndex * 2] + 0x800 >> 12));
     mask = gWrapMask;
     position = &riderObject->mPos;
     newX = mStartPos.mX + y;
     position->x = (position->x & ~mask) + (newX & mask);
     position->x = mStartPos.mX + y;
-    position->y = mStartPos.mY + (s32) ((s64) distance * data_02080304[tableIndex * 2 + 1] + 0x800 >> 12);
+    position->y = mStartPos.mY + (s32) ((s64) distance * FX_SinCosTable_[tableIndex * 2 + 1] + 0x800 >> 12);
 }
 
 void StraightLine::SetAngleAndStoreChange(s16 newAngle) {
@@ -578,8 +578,8 @@ void SegmentedLine::UpdateLine() {
     mPoints[0].mY = position->y;
     for (segmentIndex = 0; segmentIndex < 3; segmentIndex++) {
         u32 tableIndex = (u16) mAngles[segmentIndex] >> 4;
-        s32 sine = data_02080304[tableIndex * 2];
-        s32 cosine = data_02080304[tableIndex * 2 + 1];
+        s32 sine = FX_SinCosTable_[tableIndex * 2];
+        s32 cosine = FX_SinCosTable_[tableIndex * 2 + 1];
         mPoints[segmentIndex + 1].mX =
             mPoints[segmentIndex].mX + (s32) (((s64) sine * mLengths[segmentIndex] + 0x800) >> 12);
         mPoints[segmentIndex + 1].mY =
@@ -611,10 +611,10 @@ void SegmentedLine::CarryRiders() {
         }
         tableIndex = (u16) GetAngleAtIndex(segmentIndex) >> 4;
         position = &rider->mObject->mPos;
-        offsetX = (s64) riderDistance * data_02080304[tableIndex * 2] + 0x800 >> 12;
+        offsetX = (s64) riderDistance * FX_SinCosTable_[tableIndex * 2] + 0x800 >> 12;
         position->x = mPoints[segmentIndex].mX + offsetX;
         position->y =
-            mPoints[segmentIndex].mY - (s32) ((s64) riderDistance * data_02080304[tableIndex * 2 + 1] + 0x800 >> 12);
+            mPoints[segmentIndex].mY - (s32) ((s64) riderDistance * FX_SinCosTable_[tableIndex * 2 + 1] + 0x800 >> 12);
         rider = rider->mNext;
     } while (rider != NULL);
 }

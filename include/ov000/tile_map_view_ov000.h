@@ -1,5 +1,6 @@
 #pragma once
 
+#include "autoload_2/sine_table.h"
 #include "types.h"
 #include "ov010/common.h"
 #include "ov000/reactive_object.h"
@@ -89,7 +90,6 @@ extern u16 gBg3LineScrollRowListIndices[];
 
 #define LINE_SCROLL_ROW_MODE_ACCUMULATED_OFFSET_FOURTH 5
 
-extern const s16 data_02080304[];
 
 struct ScrollZone {
     /* 0x00 */ s16 mTop;

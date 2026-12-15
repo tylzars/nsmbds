@@ -225,8 +225,8 @@ void PathFollower::UpdateSpeedAndVelocity(s32 *argument) {
         mAngleTimer = 8;
         mTargetAngle = ComputeAngleFromComponents(mTargetPos.mY - mPos->y, mTargetPos.mX - mPos->x);
     }
-    mVelocity->x = (s32) (((s64) *mSpeed * data_02080304[(mTargetAngle >> 4) * 2 + 1] + 0x800) >> 12);
-    mVelocity->y = (s32) (((s64) *mSpeed * data_02080304[(mTargetAngle >> 4) * 2] + 0x800) >> 12);
+    mVelocity->x = (s32) (((s64) *mSpeed * FX_CosIdx(mTargetAngle) + 0x800) >> 12);
+    mVelocity->y = (s32) (((s64) *mSpeed * FX_SinIdx(mTargetAngle) + 0x800) >> 12);
     mVelocity->z = 0;
 }
 

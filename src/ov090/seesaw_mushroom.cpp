@@ -96,8 +96,8 @@ void SeesawMushroom::RefreshLinesAtAngle(u16 angle) {
         }
     }
     s32 tableIndex = (angle >> 4) * 2;
-    s32 cosine = data_02080304[tableIndex + 1];
-    s32 sine = data_02080304[tableIndex];
+    s32 cosine = FX_SinCosTable_[tableIndex + 1];
+    s32 sine = FX_SinCosTable_[tableIndex];
     s32 halfWidth = mHalfWidth;
     s32 topOffset = 0x3e000;
     PlaneVector rightPoint;

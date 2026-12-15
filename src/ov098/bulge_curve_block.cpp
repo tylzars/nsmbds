@@ -438,7 +438,7 @@ s32 BulgeCurveBlock::DrawObject() {
         Vector drawPos = mPos;
         Rotation drawAngles = mRotation;
         if (mIsUsed == 0) {
-            drawPos.y += 0x8000 - (data_02080304[(((u16) mRotation.mAngleX >> 4) << 1) + 1] << 3);
+            drawPos.y += 0x8000 - (FX_SinCosTable_[(((u16) mRotation.mAngleX >> 4) << 1) + 1] << 3);
             WriteTranslationMatrix(&gScratchMatrix, drawPos.x, drawPos.y, drawPos.z);
             ConcatRotationsYXZ(&gScratchMatrix, drawAngles.mAngleX, drawAngles.mAngleY, drawAngles.mAngleZ);
             mModel.mDrawMatrix = gScratchMatrix;

@@ -133,8 +133,8 @@ void WanwanChain::AdvanceStretchToAnchor(Vector *headPos) {
     s32 dy = mAnchorPos.y;
     dy -= headPos->y;
     s32 angleIndex = FX_Atan2Idx(dy, dx) >> 4;
-    s32 cosine = data_02080304[angleIndex * 2 + 1];
-    s32 sine = data_02080304[angleIndex * 2];
+    s32 cosine = FX_SinCosTable_[angleIndex * 2 + 1];
+    s32 sine = FX_SinCosTable_[angleIndex * 2];
     stepVector.z = 0;
     stepVector.x = MUL_FIXED12_ROUNDED(cosine, 0x8000);
     stepVector.y = MUL_FIXED12_ROUNDED(sine, 0x8000);
@@ -169,13 +169,13 @@ void WanwanChain::AdvanceStretchToAnchor(Vector *headPos) {
 }
 
 void WanwanChain::AdvanceWave(Vector *headPos) {
-    s16 waveSine = data_02080304[(mWaveAngle >> 4) * 2];
+    s16 waveSine = FX_SinIdx(mWaveAngle);
     s32 linkAngle = 0x924;
     ChainLink *link = mLinks;
     ChainLink *linksEnd = link + 7;
     s32 waveScale = waveSine * mWaveAmplitude;
     for (; link < linksEnd; link++) {
-        link->mDrawOffsetY = MUL_FIXED12_ROUNDED(waveScale >> 12, data_02080304[(linkAngle >> 4) * 2]);
+        link->mDrawOffsetY = MUL_FIXED12_ROUNDED(waveScale >> 12, FX_SinIdx(linkAngle));
         linkAngle += 0x1249;
     }
     mWaveAngle = mWaveAngle + 0x2000;

@@ -51,12 +51,12 @@ KinojiEntryFn gKinojiEntryStateHandlers[4] = {
 };
 
 void AddSineScaledToValue(s32 *value, s32 factor, s16 angle) {
-    s32 sineValue = data_02080304[((u16) angle >> 4) * 2];
+    s32 sineValue = FX_SinIdx((u16) angle);
     *value = *value + MUL_FIXED12_ROUNDED(sineValue, factor);
 }
 
 void AddCosineScaledToValue(s32 *value, s32 factor, s16 angle) {
-    s32 cosineValue = data_02080304[((u16) angle >> 4) * 2 + 1];
+    s32 cosineValue = FX_CosIdx((u16) angle);
     *value = *value + MUL_FIXED12_ROUNDED(cosineValue, factor);
 }
 

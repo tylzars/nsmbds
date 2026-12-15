@@ -53,7 +53,7 @@
 #include "timing.h"
 
 static inline const s16 *GetSineTableEntryPtr(s32 i) {
-    return &data_02080304[i];
+    return &FX_SinCosTable_[i];
 }
 
 s32 gMultiRoamerTrapSceneArchiveSlots[3] = {0x19, 0x2c, 0x2f};
@@ -496,7 +496,7 @@ void MultiRoamerTrapScene::SetupRoamersForRound() {
         mRoamers[roamerIndex].mPriority = 0;
         mRoamers[roamerIndex].mIsTrapped = 0;
         mRoamers[roamerIndex].mImageIndex = 0;
-        if (data_02080304[(mRoamers[roamerIndex].mAngle >> 4) * 2 + 1] >= 0) {
+        if (FX_CosIdx(mRoamers[roamerIndex].mAngle) >= 0) {
             mRoamers[roamerIndex].mIsMovingRight = 1;
         } else {
             mRoamers[roamerIndex].mIsMovingRight = 0;
@@ -549,7 +549,7 @@ void MultiRoamerTrapScene::AdvanceMoveUntilIntroEnds(s32 roamerIndex) {
     mRoamers[roamerIndex].mCounter = 0;
     MoveAlongAngle(roamerIndex);
     ReflectAtWalls(roamerIndex);
-    if (data_02080304[(mRoamers[roamerIndex].mAngle >> 4) * 2 + 1] >= 0) {
+    if (FX_CosIdx(mRoamers[roamerIndex].mAngle) >= 0) {
         mRoamers[roamerIndex].mIsMovingRight = 1;
     } else {
         mRoamers[roamerIndex].mIsMovingRight = 0;
@@ -567,7 +567,7 @@ void MultiRoamerTrapScene::EnterFadeForMovingRoamers() {
 void MultiRoamerTrapScene::MoveAlongAngle(s32 roamerIndex) {
     s16 cosine = *GetSineTableEntryPtr((mRoamers[roamerIndex].mAngle >> 4) * 2 + 1);
     mRoamers[roamerIndex].mPosX += MUL_FIXED12_ROUNDED(cosine, mRoamers[roamerIndex].mSpeed);
-    s16 sine = data_02080304[(mRoamers[roamerIndex].mAngle >> 4) * 2];
+    s16 sine = FX_SinIdx(mRoamers[roamerIndex].mAngle);
     mRoamers[roamerIndex].mPosY += MUL_FIXED12_ROUNDED(sine, mRoamers[roamerIndex].mSpeed);
 }
 
@@ -593,7 +593,7 @@ void MultiRoamerTrapScene::ReflectAtWalls(s32 roamerIndex) {
 void MultiRoamerTrapScene::AdvanceFadeThenEnterMoveAndTrap(s32 roamerIndex) {
     MoveAlongAngle(roamerIndex);
     ReflectAtWalls(roamerIndex);
-    if (data_02080304[((mRoamers[roamerIndex].mAngle >> 4) << 1) + 1] >= 0) {
+    if (FX_SinCosTable_[((mRoamers[roamerIndex].mAngle >> 4) << 1) + 1] >= 0) {
         mRoamers[roamerIndex].mIsMovingRight = 1;
     } else {
         mRoamers[roamerIndex].mIsMovingRight = 0;
@@ -619,7 +619,7 @@ void MultiRoamerTrapScene::AdvanceMoveStopAndTrap(s32 roamerIndex) {
     MoveAndReflectIfSpeedKindNonZero(roamerIndex);
     ClearSpeedIfStrokeNear(roamerIndex);
     TrapIfSharedOrStrokeAtPoints(roamerIndex);
-    if (data_02080304[((mRoamers[roamerIndex].mAngle >> 4) << 1) + 1] >= 0) {
+    if (FX_SinCosTable_[((mRoamers[roamerIndex].mAngle >> 4) << 1) + 1] >= 0) {
         mRoamers[roamerIndex].mIsMovingRight = 1;
     } else {
         mRoamers[roamerIndex].mIsMovingRight = 0;
@@ -637,7 +637,7 @@ void MultiRoamerTrapScene::AdvanceMoveAndTrapUntilTimer(s32 roamerIndex) {
     }
     MoveAlongAngle(roamerIndex);
     ReflectAtWalls(roamerIndex);
-    if (data_02080304[((mRoamers[roamerIndex].mAngle >> 4) << 1) + 1] >= 0) {
+    if (FX_SinCosTable_[((mRoamers[roamerIndex].mAngle >> 4) << 1) + 1] >= 0) {
         mRoamers[roamerIndex].mIsMovingRight = 1;
     } else {
         mRoamers[roamerIndex].mIsMovingRight = 0;
@@ -678,7 +678,7 @@ void MultiRoamerTrapScene::AdvanceFadeThenEnterReverseTimer(s32 roamerIndex) {
     }
     MoveAlongAngle(roamerIndex);
     ReflectAtWalls(roamerIndex);
-    if (data_02080304[((mRoamers[roamerIndex].mAngle >> 4) << 1) + 1] >= 0) {
+    if (FX_SinCosTable_[((mRoamers[roamerIndex].mAngle >> 4) << 1) + 1] >= 0) {
         mRoamers[roamerIndex].mIsMovingRight = 1;
     } else {
         mRoamers[roamerIndex].mIsMovingRight = 0;
@@ -724,7 +724,7 @@ void MultiRoamerTrapScene::AdvanceTimerThenReverseAndFade(s32 roamerIndex) {
     }
     MoveAlongAngle(roamerIndex);
     ReflectAtWalls(roamerIndex);
-    if (data_02080304[((mRoamers[roamerIndex].mAngle >> 4) << 1) + 1] >= 0) {
+    if (FX_SinCosTable_[((mRoamers[roamerIndex].mAngle >> 4) << 1) + 1] >= 0) {
         mRoamers[roamerIndex].mIsMovingRight = 1;
     } else {
         mRoamers[roamerIndex].mIsMovingRight = 0;
@@ -1475,10 +1475,10 @@ void MultiRoamerTrapScene::AdvanceStartThenEnterMove(s32 reflectingImageIndex) {
 void MultiRoamerTrapScene::AdvanceMoveAndReflect(s32 reflectingImageIndex) {
     s16 sine;
     s16 cosine;
-    cosine = data_02080304[(mReflectingImages[reflectingImageIndex].mAngle >> 4) * 2 + 1];
+    cosine = FX_CosIdx(mReflectingImages[reflectingImageIndex].mAngle);
     mReflectingImages[reflectingImageIndex].mPosX +=
         MUL_FIXED12_ROUNDED(mReflectingImages[reflectingImageIndex].mSpeed, cosine);
-    sine = data_02080304[(mReflectingImages[reflectingImageIndex].mAngle >> 4) * 2];
+    sine = FX_SinIdx(mReflectingImages[reflectingImageIndex].mAngle);
     mReflectingImages[reflectingImageIndex].mPosY +=
         MUL_FIXED12_ROUNDED(mReflectingImages[reflectingImageIndex].mSpeed, sine);
     s32 pixelColumn = mReflectingImages[reflectingImageIndex].mPosX >> 12;

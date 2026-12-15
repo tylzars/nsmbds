@@ -110,7 +110,7 @@ BOOL WMaruta::AdvanceNormalState() {
         }
     }
     mRotation.mAngleX = mRotation.mAngleX + (s16) mMoveSpeed;
-    mRiderLine.SetScaledSideOffset(MUL_FIXED12_ROUNDED(data_02080304[(mSpeedSum >> 4) * 2 + 1], 0x20000), mScale.y);
+    mRiderLine.SetScaledSideOffset(MUL_FIXED12_ROUNDED(FX_CosIdx(mSpeedSum), 0x20000), mScale.y);
     mRiderLine.RefreshPointsFromOwner();
     RequestEndIfOutOfBounds(0);
     return TRUE;

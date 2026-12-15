@@ -87,8 +87,8 @@ BOOL Crow::AdvanceArcThenPickDiveOrArcCapped() {
     } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         mMoveAngle = mMoveAngle + 0x100000;
         ApproachTargetValue(&mMoveSpeed, gMoveSpeedOrTargetByFacing[mFacing], 0x20);
-        mVelocity.x = MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[((s32) (mMoveAngle >> 12) >> 4) * 2 + 1]);
-        mVelocity.y = MUL_FIXED12_ROUNDED(0x600, data_02080304[((s32) (mMoveAngle >> 12) >> 4) * 2]);
+        mVelocity.x = MUL_FIXED12_ROUNDED(mMoveSpeed, FX_CosIdx((s32) (mMoveAngle >> 12)));
+        mVelocity.y = MUL_FIXED12_ROUNDED(0x600, FX_SinIdx((s32) (mMoveAngle >> 12)));
         AdvancePosByVelocity();
         Vector *slotViewVelocity = &gSlotViewVelocity[mTargetSlot];
         mPos.x = mPos.x + slotViewVelocity->x;
@@ -142,9 +142,9 @@ BOOL Crow::AdvanceDiveState() {
             mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
         }
         mVelocity.x =
-            MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[((s32) ((mMoveAngle & 0xffff000) >> 12) >> 4) * 2 + 1]);
+            MUL_FIXED12_ROUNDED(mMoveSpeed, FX_CosIdx((s32) ((mMoveAngle & 0xffff000) >> 12)));
         mVelocity.y = MUL_FIXED12_ROUNDED(-gCrowDiveSpeedY[mDiveTableIndex],
-                                          data_02080304[((s32) ((mDiveVelocityYAngle & 0xffff000) >> 12) >> 4) * 2]);
+                                          FX_SinIdx((s32) ((mDiveVelocityYAngle & 0xffff000) >> 12)));
         Vector *slotViewVelocity = &gSlotViewVelocity[mTargetSlot];
         mPos.x = mPos.x + slotViewVelocity->x;
         AdvancePosByVelocity();
@@ -202,8 +202,8 @@ BOOL Crow::AdvanceArcCapped() {
             mMoveAngle = 0x10000000;
         }
         mVelocity.x =
-            MUL_FIXED12_ROUNDED(mMoveSpeed, data_02080304[((s32) ((mMoveAngle & 0xffff000) >> 12) >> 4) * 2 + 1]);
-        mVelocity.y = MUL_FIXED12_ROUNDED(0x600, data_02080304[((s32) ((mMoveAngle & 0xffff000) >> 12) >> 4) * 2]);
+            MUL_FIXED12_ROUNDED(mMoveSpeed, FX_CosIdx((s32) ((mMoveAngle & 0xffff000) >> 12)));
+        mVelocity.y = MUL_FIXED12_ROUNDED(0x600, FX_SinIdx((s32) ((mMoveAngle & 0xffff000) >> 12)));
         AdvancePosByVelocity();
         Vector *slotViewVelocity = &gSlotViewVelocity[mTargetSlot];
         mPos.x = mPos.x + slotViewVelocity->x;

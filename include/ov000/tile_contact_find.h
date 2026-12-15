@@ -1,5 +1,6 @@
 #pragma once
 
+#include "autoload_2/sine_table.h"
 #include "types.h"
 #include "main/plane_vector.h"
 
@@ -40,7 +41,6 @@ extern u16 *gFirstBg1LineScrollBuffer;
 
 extern u16 *gSecondBg1LineScrollBuffer;
 
-extern const s16 data_02080304[];
 
 extern u16 gTileColumnBitMasks[16];
 

@@ -54,19 +54,19 @@ gVPakkunCenterOffsetsX kind:data(any) addr:0x021438fc
 gVPakkunCoinVelocityYByKind kind:data(any) addr:0x0214390c
 gVPakkunColliderParams kind:data(any) addr:0x0214391c
 gVPakkunNodeAngleXTargets kind:data(any) addr:0x02143938
-@3227 kind:data(any) addr:0x02143960 local
-@3107 kind:data(any) addr:0x02143968 local
-@3405 kind:data(any) addr:0x02143970 local
-@3264 kind:data(any) addr:0x02143978 local
-@3305 kind:data(any) addr:0x02143980 local
-@3268 kind:data(any) addr:0x02143988 local
-@3392 kind:data(any) addr:0x02143990 local
-@3371 kind:data(any) addr:0x02143998 local
-@3150 kind:data(any) addr:0x021439a0 local
-@3378 kind:data(any) addr:0x021439a8 local
-@3362 kind:data(any) addr:0x021439b0 local
-@3414 kind:data(any) addr:0x021439b8 local
-@3028 kind:data(any) addr:0x021439c0 local
+@3254 kind:data(any) addr:0x02143960 local
+@3134 kind:data(any) addr:0x02143968 local
+@3432 kind:data(any) addr:0x02143970 local
+@3291 kind:data(any) addr:0x02143978 local
+@3332 kind:data(any) addr:0x02143980 local
+@3295 kind:data(any) addr:0x02143988 local
+@3419 kind:data(any) addr:0x02143990 local
+@3398 kind:data(any) addr:0x02143998 local
+@3177 kind:data(any) addr:0x021439a0 local
+@3405 kind:data(any) addr:0x021439a8 local
+@3389 kind:data(any) addr:0x021439b0 local
+@3441 kind:data(any) addr:0x021439b8 local
+@3055 kind:data(any) addr:0x021439c0 local
 gKindRecord23 kind:data(any) addr:0x021439c8
 gKindRecord24 kind:data(any) addr:0x021439d4
 gKindRecord25 kind:data(any) addr:0x021439e0

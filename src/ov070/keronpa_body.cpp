@@ -127,8 +127,8 @@ s32 KeronpaBody::DrawObject() {
 
 void KeronpaBody::SetVelocityFactorsFromAngle(s32 angle) {
     s32 pairIndex = angle >> 4;
-    mVelocityFactorX = data_02080304[pairIndex * 2 + 1];
-    mVelocityFactorY = data_02080304[pairIndex * 2];
+    mVelocityFactorX = FX_SinCosTable_[pairIndex * 2 + 1];
+    mVelocityFactorY = FX_SinCosTable_[pairIndex * 2];
 }
 
 void KeronpaBody::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject) {

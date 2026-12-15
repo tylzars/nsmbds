@@ -491,9 +491,9 @@ void Character::DrawModelAndIndicator() {
     }
     if (gIsIndicatorShown != 0) {
         gSceneCurrentCamera->ProjectToScreen(&mPos, screenPos);
-        screenPos[1] = screenPos[1] - ((data_02080304[(gIndicatorAngle >> 4) * 2] * 4 + 0x30000) >> 12);
-        horizontalScale = FX_Inv((data_02080304[(gIndicatorAngle >> 4) * 2] >> 2) + 0x1000);
-        verticalScale = -FX_Inv((data_02080304[(gIndicatorAngle >> 4) * 2 + 1] >> 2) + 0x1000);
+        screenPos[1] = screenPos[1] - ((FX_SinIdx(gIndicatorAngle) * 4 + 0x30000) >> 12);
+        horizontalScale = FX_Inv((FX_SinIdx(gIndicatorAngle) >> 2) + 0x1000);
+        verticalScale = -FX_Inv((FX_CosIdx(gIndicatorAngle) >> 2) + 0x1000);
         if (gCurrentCameraIndex == 1) {
             screenPos[1] = screenPos[1] - (GetScreenGap() + 192);
         }

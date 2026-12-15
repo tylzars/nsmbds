@@ -231,8 +231,8 @@ void SegmentChain::UpdateSegmentsAndOffsets() {
         segment->mLength = 0x8000;
         segment->mAngle = recordAngle;
         s32 tableIndex = (recordAngle >> 4) * 2;
-        mCarryOffset.x += MUL_FIXED12_ROUNDED(0x8000, data_02080304[tableIndex + 1]);
-        mCarryOffset.y += MUL_FIXED12_ROUNDED(0x8000, data_02080304[tableIndex]);
+        mCarryOffset.x += MUL_FIXED12_ROUNDED(0x8000, FX_SinCosTable_[tableIndex + 1]);
+        mCarryOffset.y += MUL_FIXED12_ROUNDED(0x8000, FX_SinCosTable_[tableIndex]);
         segment++;
         runningAngle += anglePerRecord;
     } while (segment < segmentsEnd);
@@ -241,8 +241,8 @@ void SegmentChain::UpdateSegmentsAndOffsets() {
     segment->mAngle = lastAngle;
     mTipOffset.SetXY(mCarryOffset.x, mCarryOffset.y);
     s32 lastTableIndex = (lastAngle >> 4) * 2;
-    s16 cosine = data_02080304[lastTableIndex + 1];
-    s16 sine = data_02080304[lastTableIndex];
+    s16 cosine = FX_SinCosTable_[lastTableIndex + 1];
+    s16 sine = FX_SinCosTable_[lastTableIndex];
     mTipOffset.mX += MUL_FIXED12_ROUNDED(0x10000, cosine);
     mTipOffset.mY += MUL_FIXED12_ROUNDED(0x10000, sine);
     mCarryOffset.x += MUL_FIXED12_ROUNDED(0x8000, cosine);
@@ -342,14 +342,14 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
     s32 segmentLength = segment->mLength;
     segment++;
     {
-        S32PointXY pointVector(data_02080304[(((u16) (segmentAngle + 0x4000) >> 4) << 1) + 1],
-                               data_02080304[((u16) (segmentAngle + 0x4000) >> 4) << 1]);
+        S32PointXY pointVector(FX_SinCosTable_[(((u16) (segmentAngle + 0x4000) >> 4) << 1) + 1],
+                               FX_SinCosTable_[((u16) (segmentAngle + 0x4000) >> 4) << 1]);
         S32PointXY scaledVector(pointVector.mX << 4, pointVector.mY << 4);
         WriteChainPointFromXYPair(&plusEdgePoint, scaledVector);
     }
     {
-        S32PointXY pointVector(data_02080304[(((u16) (segmentAngle - 0x4000) >> 4) << 1) + 1],
-                               data_02080304[((u16) (segmentAngle - 0x4000) >> 4) << 1]);
+        S32PointXY pointVector(FX_SinCosTable_[(((u16) (segmentAngle - 0x4000) >> 4) << 1) + 1],
+                               FX_SinCosTable_[((u16) (segmentAngle - 0x4000) >> 4) << 1]);
         S32PointXY scaledVector(pointVector.mX << 4, pointVector.mY << 4);
         WriteChainPointFromXYPair(&minusEdgePoint, scaledVector);
     }
@@ -362,8 +362,8 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
         nextRemainingLength = remainingLength - segmentLength;
         {
             S32PointXY pointVector(
-                ComputeFixed12ProductForChain(data_02080304[((segmentAngle >> 4) << 1) + 1], segmentLength),
-                ComputeFixed12ProductForChain(data_02080304[(segmentAngle >> 4) << 1], segmentLength));
+                ComputeFixed12ProductForChain(FX_SinCosTable_[((segmentAngle >> 4) << 1) + 1], segmentLength),
+                ComputeFixed12ProductForChain(FX_SinCosTable_[(segmentAngle >> 4) << 1], segmentLength));
             AddToXYPair(pointVector, positionX, positionY);
             positionX = pointVector.mX;
             positionY = pointVector.mY;
@@ -375,14 +375,14 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
         nextSegmentAngle = segment->mAngle;
         u16 midAngle = segmentAngle + ((u32) (((u16) (nextSegmentAngle - segmentAngle) << 16) >> 1) >> 16);
         {
-            S32PointXY pointVector(data_02080304[(((u16) (midAngle + 0x4000) >> 4) << 1) + 1],
-                                   data_02080304[((u16) (midAngle + 0x4000) >> 4) << 1]);
+            S32PointXY pointVector(FX_SinCosTable_[(((u16) (midAngle + 0x4000) >> 4) << 1) + 1],
+                                   FX_SinCosTable_[((u16) (midAngle + 0x4000) >> 4) << 1]);
             WriteChainPointFromXYPair(&nextPlusEdgePoint,
                                       AddToXYPair(ShiftXYPairLeft(pointVector, 4), positionX, positionY));
         }
         {
-            S32PointXY pointVector(data_02080304[(((u16) (midAngle - 0x4000) >> 4) << 1) + 1],
-                                   data_02080304[((u16) (midAngle - 0x4000) >> 4) << 1]);
+            S32PointXY pointVector(FX_SinCosTable_[(((u16) (midAngle - 0x4000) >> 4) << 1) + 1],
+                                   FX_SinCosTable_[((u16) (midAngle - 0x4000) >> 4) << 1]);
             WriteChainPointFromXYPair(&nextMinusEdgePoint,
                                       AddToXYPair(ShiftXYPairLeft(pointVector, 4), positionX, positionY));
         }
@@ -406,16 +406,16 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
     s32 arcLength = segmentLength - squashAmount;
     u16 arcAngle = 0x6000;
     s32 arcStepCount = 0;
-    s16 lastSine = data_02080304[(nextSegmentAngle >> 4) << 1];
-    s16 lastCosine = data_02080304[((nextSegmentAngle >> 4) << 1) + 1];
-    s16 plusSine = data_02080304[((u16) (segmentAngle + 0x4000) >> 4) << 1];
-    s16 plusCosine = data_02080304[(((u16) (segmentAngle + 0x4000) >> 4) << 1) + 1];
-    s16 minusSine = data_02080304[((u16) (segmentAngle - 0x4000) >> 4) << 1];
-    s16 minusCosine = data_02080304[(((u16) (segmentAngle - 0x4000) >> 4) << 1) + 1];
+    s16 lastSine = FX_SinCosTable_[(nextSegmentAngle >> 4) << 1];
+    s16 lastCosine = FX_SinCosTable_[((nextSegmentAngle >> 4) << 1) + 1];
+    s16 plusSine = FX_SinCosTable_[((u16) (segmentAngle + 0x4000) >> 4) << 1];
+    s16 plusCosine = FX_SinCosTable_[(((u16) (segmentAngle + 0x4000) >> 4) << 1) + 1];
+    s16 minusSine = FX_SinCosTable_[((u16) (segmentAngle - 0x4000) >> 4) << 1];
+    s16 minusCosine = FX_SinCosTable_[(((u16) (segmentAngle - 0x4000) >> 4) << 1) + 1];
     S32Point arcPosition;
     do {
-        s32 arcSine = data_02080304[(arcAngle >> 4) << 1];
-        s32 arcCosine = data_02080304[((arcAngle >> 4) << 1) + 1];
+        s32 arcSine = FX_SinCosTable_[(arcAngle >> 4) << 1];
+        s32 arcCosine = FX_SinCosTable_[((arcAngle >> 4) << 1) + 1];
         s32 arcDistance;
         {
             S32PointXY arcProjection(ComputeFixed12ProductWide(arcCosine, arcLength >> 1), 0);
@@ -475,13 +475,13 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
         WriteChainPointFromXYPair(&endCenterPoint, pointVector);
     }
     {
-        S32PointXY pointVector(data_02080304[(((u16) (nextSegmentAngle + 0x4000) >> 4) << 1) + 1],
-                               data_02080304[((u16) (nextSegmentAngle + 0x4000) >> 4) << 1]);
+        S32PointXY pointVector(FX_SinCosTable_[(((u16) (nextSegmentAngle + 0x4000) >> 4) << 1) + 1],
+                               FX_SinCosTable_[((u16) (nextSegmentAngle + 0x4000) >> 4) << 1]);
         WriteChainPointFromXYPair(&endPlusEdgePoint, AddToXYPair(ShiftXYPairLeft(pointVector, 4), endPosition));
     }
     {
-        S32PointXY pointVector(data_02080304[(((u16) (nextSegmentAngle - 0x4000) >> 4) << 1) + 1],
-                               data_02080304[((u16) (nextSegmentAngle - 0x4000) >> 4) << 1]);
+        S32PointXY pointVector(FX_SinCosTable_[(((u16) (nextSegmentAngle - 0x4000) >> 4) << 1) + 1],
+                               FX_SinCosTable_[((u16) (nextSegmentAngle - 0x4000) >> 4) << 1]);
         WriteChainPointFromXYPair(&endMinusEdgePoint, AddToXYPair(ShiftXYPairLeft(pointVector, 4), endPosition));
     }
     DrawQuadFromPoints(textureParams, (QuadPoint *) &plusEdgePoint, (QuadPoint *) &centerPoint,

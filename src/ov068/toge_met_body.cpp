@@ -130,8 +130,8 @@ BOOL TogeMetBody::AdvanceCrawl(s32 funcArgument) {
     } else if (step != FUNC_STEP_EXIT && mMoveSpeed != 0) {
         Vector unusedVector;
         s32 slopeTableIndex = (u16) mMainTileContact.mSlopeAngle >> 4;
-        mVelocity.x = (((s64) mMoveSpeed * data_02080304[slopeTableIndex * 2 + 1] + 0x800) >> 12);
-        mVelocity.y = (((s64) mMoveSpeed * data_02080304[slopeTableIndex * 2] + 0x800) >> 12);
+        mVelocity.x = (((s64) mMoveSpeed * FX_SinCosTable_[slopeTableIndex * 2 + 1] + 0x800) >> 12);
+        mVelocity.y = (((s64) mMoveSpeed * FX_SinCosTable_[slopeTableIndex * 2] + 0x800) >> 12);
         mVelocity.z = 0;
         mCrawlPos += *&mVelocity;
         if (mMainTileContact.AdvanceCrawl() == 0) {

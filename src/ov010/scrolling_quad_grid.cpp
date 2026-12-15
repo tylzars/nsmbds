@@ -544,7 +544,7 @@ void ScrollingQuadGrid::ComputePosY() {
 void ScrollingQuadGrid::NopScrollingQuadGrid() {}
 
 void ScrollingQuadGrid::AdvanceWaveOffset() {
-    mWaveOffset = MUL_FIXED12_ROUNDED(mWaveAmplitude, data_02080304[(mWaveAngle >> 4) * 2]);
+    mWaveOffset = MUL_FIXED12_ROUNDED(mWaveAmplitude, FX_SinIdx(mWaveAngle));
     mWaveAngle = mWaveAngle + mWaveAnglePerCall;
 }
 

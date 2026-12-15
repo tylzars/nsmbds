@@ -68,7 +68,7 @@ static inline BOOL IsTouchDownAndChangedByUnsignedIndex(u32 touchIndex) {
 }
 
 static inline const s16 *GetSineTableEntryPtr(s32 i) {
-    return &data_02080304[i];
+    return &FX_SinCosTable_[i];
 }
 
 MultiRibbon::MultiRibbon() {
@@ -115,7 +115,7 @@ s32 MultiFallOutScene::TryInitOnCreate() {
     G3X_SetFog(0, 0, 2, 0x1000);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~0x3000) | 8;
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;
-    s32 cameraDepth = FX_Div(0xc0000, data_02080304[0x100]);
+    s32 cameraDepth = FX_Div(0xc0000, FX_SinCosTable_[0x100]);
     s32 firstCameraUpZero = 0;
     s32 secondCameraUpZero = 0;
     s32 firstCameraZero = 0;
@@ -628,7 +628,7 @@ void FallOutMarker::UpdateLiveItem() {
 
 void FallOutMarker::DrawLiveItem() {
     s32 swayedColumn =
-        mPos.mX + (s32) (((s64) mSwayAmplitude * data_02080304[((u16) mSwayAngle >> 4) * 2] + 0x800) >> 12);
+        mPos.mX + (s32) (((s64) mSwayAmplitude * FX_SinIdx((u16) mSwayAngle) + 0x800) >> 12);
     DrawEntriesOnBoth(gFallOutMarkerImages[mImageIndex], (swayedColumn >> 12) + 23, mPos.mY >> 12, -1, -1);
 }
 

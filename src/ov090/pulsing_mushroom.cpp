@@ -186,7 +186,7 @@ void PulsingMushroom::AdvanceCurrentFunc(s32 funcArg) {
 }
 
 s32 PulsingMushroom::ComputeExtraWidthAndSetCapThickness(u16 widthAngle) {
-    s16 cosine = data_02080304[(widthAngle >> 4) * 2 + 1];
+    s16 cosine = FX_CosIdx(widthAngle);
     s32 extraWidthAmplitude = mExtraWidthAmplitude;
     s32 extraWidth = MUL_FIXED12_ROUNDED(extraWidthAmplitude, -cosine);
     extraWidth += extraWidthAmplitude;
@@ -283,7 +283,7 @@ BOOL PulsingMushroom::AdvanceQuiverWidened() {
         if (mTimer == 0) {
             SetCurrentFunc(&PulsingMushroom::AdvanceHoldAfterQuiverWidened, 0);
         } else {
-            s32 quiverSine = data_02080304[(mQuiverAngle >> 4) * 2];
+            s32 quiverSine = FX_SinIdx(mQuiverAngle);
             mQuiverAngle += 0x800;
             mDrawExtraWidth = ComputeExtraWidthAndSetCapThickness((u16) (quiverSine + (quiverSine >> 2)) + 0x8000);
         }
@@ -359,7 +359,7 @@ BOOL PulsingMushroom::AdvanceQuiverNarrowed() {
         if (mTimer == 0) {
             SetCurrentFunc(&PulsingMushroom::AdvanceHoldAfterQuiverNarrowed, 0);
         } else {
-            s32 quiverSine = data_02080304[(mQuiverAngle >> 4) * 2];
+            s32 quiverSine = FX_SinIdx(mQuiverAngle);
             mQuiverAngle += 0x800;
             mDrawExtraWidth = ComputeExtraWidthAndSetCapThickness(quiverSine + (quiverSine >> 2));
         }
@@ -400,7 +400,7 @@ void PulsingMushroom::EnterStateByCyclePosition() {
     if (cyclePosition < 112) {
         mWidthAngle = 0;
         mQuiverAngle = (cyclePosition - 80) << 11;
-        quiverSine = data_02080304[(mQuiverAngle >> 4) * 2];
+        quiverSine = FX_SinIdx(mQuiverAngle);
         quiverSine += quiverSine >> 2;
         mTimer = 112 - cyclePosition;
         SetCurrentFunc(&PulsingMushroom::AdvanceQuiverNarrowed, 0);
@@ -435,7 +435,7 @@ void PulsingMushroom::EnterStateByCyclePosition() {
     if (cyclePosition < 286) {
         mWidthAngle = -ANGLE_HALF_TURN;
         mQuiverAngle = (cyclePosition - 254) << 11;
-        quiverSine = data_02080304[(mQuiverAngle >> 4) * 2];
+        quiverSine = FX_SinIdx(mQuiverAngle);
         mTimer = 286 - cyclePosition;
         quiverSine += quiverSine >> 2;
         SetCurrentFunc(&PulsingMushroom::AdvanceQuiverWidened, 0);

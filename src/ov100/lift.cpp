@@ -53,7 +53,7 @@ void Lift::AdvanceScale() {
         } else {
             u16 nextAngle = mScaleAngle + 0x1000;
             mScaleAngle = nextAngle;
-            s32 swingOffset = MUL_FIXED12_ROUNDED(nextAmplitude, data_02080304[(nextAngle >> 4) * 2 + 1]);
+            s32 swingOffset = MUL_FIXED12_ROUNDED(nextAmplitude, FX_CosIdx(nextAngle));
             scaleValue = 0x1000;
             scaleValue -= swingOffset;
         }

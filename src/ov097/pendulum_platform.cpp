@@ -126,13 +126,13 @@ s32 PendulumPlatform::ComputeRiderInputs(s32 *direction, s32 *directionInputCoun
 void PendulumPlatform::UpdateAngleFromPhase() {
     u16 phase = mPhase;
     s32 amplitude = mAmplitude;
-    s32 sineValue = data_02080304[(phase >> 4) * 2];
+    s32 sineValue = FX_SinIdx(phase);
     mRotation.mAngleZ = (s32) ((u32) sineValue * amplitude) >> 12;
 }
 
 void PendulumPlatform::UpdateAmplitude(s32 inputValue, s32 otherInputCount) {
     s32 phase = mPhase;
-    s32 sineValue = data_02080304[((phase & 0x7fff) >> 4) * 2];
+    s32 sineValue = FX_SinIdx(phase & 0x7fff);
     s32 amplitudeStep = 0x1000 - sineValue;
     if (otherInputCount != 0) {
         inputValue = 2;
@@ -184,7 +184,7 @@ BOOL PendulumPlatform::AdvanceRiderDriven(s32 funcArgument) {
         s32 riderCount = ComputeRiderInputs(&direction, &directionInputCount, &otherInputCount);
         if (riderCount != 0 && mRiderCount == 0) {
             s32 angleZ = mRotation.mAngleZ;
-            s32 riderSpeedProduct = mLine.mRiderMoveSpeed * data_02080304[((u16) angleZ >> 4) * 2 + 1];
+            s32 riderSpeedProduct = mLine.mRiderMoveSpeed * FX_CosIdx((u16) angleZ);
             if (angleZ < 0) {
                 s32 amplitudeAdjust = riderSpeedProduct >> 14;
                 if (amplitudeAdjust < 0) {

@@ -94,9 +94,9 @@ void ThreePartCurveBand::Draw(Vector *pos, ThreePartBandPoint *point, ThreePartB
     {
         s32 firstTableIndex = (u16) (s16) ((s16) segmentAngle + 0x4000) >> 4;
         PlaneVector firstSideOffset;
-        firstSideOffset.mX = data_02080304[firstTableIndex * 2 + 1];
+        firstSideOffset.mX = FX_SinCosTable_[firstTableIndex * 2 + 1];
         firstSideOffset.mX <<= 4;
-        firstSideOffset.mY = data_02080304[firstTableIndex * 2];
+        firstSideOffset.mY = FX_SinCosTable_[firstTableIndex * 2];
         firstSideOffset.mY <<= 4;
         u16 firstDistanceTexCoord;
         {
@@ -129,9 +129,9 @@ void ThreePartCurveBand::Draw(Vector *pos, ThreePartBandPoint *point, ThreePartB
         s32 interiorTableIndex =
             (u16) (s16) (segmentAngle + (s16) ((((s16) ((s16) nextSegmentAngle - segmentAngle)) >> 1) + 0x4000)) >> 4;
         PlaneVector interiorSideOffset;
-        interiorSideOffset.mX = data_02080304[interiorTableIndex * 2 + 1];
+        interiorSideOffset.mX = FX_SinCosTable_[interiorTableIndex * 2 + 1];
         interiorSideOffset.mX <<= 4;
-        interiorSideOffset.mY = data_02080304[interiorTableIndex * 2];
+        interiorSideOffset.mY = FX_SinCosTable_[interiorTableIndex * 2];
         interiorSideOffset.mY <<= 4;
         s16 interiorPlusVertexX;
         s16 interiorPlusVertexY;
@@ -175,9 +175,9 @@ void ThreePartCurveBand::Draw(Vector *pos, ThreePartBandPoint *point, ThreePartB
         s32 lastDistanceInPart = point->mDistance - partStartDistance;
         s32 lastTableIndex = (u16) (s16) ((s16) segmentAngle + 0x4000) >> 4;
         PlaneVector lastSideOffset;
-        lastSideOffset.mX = data_02080304[lastTableIndex * 2 + 1];
+        lastSideOffset.mX = FX_SinCosTable_[lastTableIndex * 2 + 1];
         lastSideOffset.mX <<= 4;
-        lastSideOffset.mY = data_02080304[lastTableIndex * 2];
+        lastSideOffset.mY = FX_SinCosTable_[lastTableIndex * 2];
         lastSideOffset.mY <<= 4;
         u16 lastDistanceTexCoord;
         {
@@ -607,7 +607,7 @@ void CurveBand::Draw(Vector *pos, BandPoint *point, BandPoint *bandPointsEnd) {
     u32 heightTexCoordBits;
     {
         s32 firstTableIndex = (u16) (s16) ((s16) segmentAngle + 0x4000) >> 4;
-        PlaneVector firstSideOffset(data_02080304[firstTableIndex * 2 + 1], data_02080304[firstTableIndex * 2]);
+        PlaneVector firstSideOffset(FX_SinCosTable_[firstTableIndex * 2 + 1], FX_SinCosTable_[firstTableIndex * 2]);
         firstSideOffset.mX *= halfWidth;
         firstSideOffset.mY *= halfWidth;
         {
@@ -637,8 +637,8 @@ void CurveBand::Draw(Vector *pos, BandPoint *point, BandPoint *bandPointsEnd) {
             s32 interiorTableIndex =
                 (u16) (s16) (segmentAngle + (s16) ((((s16) ((s16) nextSegmentAngle - segmentAngle)) >> 1) + 0x4000)) >>
                 4;
-            PlaneVector interiorSideOffset(data_02080304[interiorTableIndex * 2 + 1],
-                                           data_02080304[interiorTableIndex * 2]);
+            PlaneVector interiorSideOffset(FX_SinCosTable_[interiorTableIndex * 2 + 1],
+                                           FX_SinCosTable_[interiorTableIndex * 2]);
             interiorSideOffset.mX *= halfWidth;
             interiorSideOffset.mY *= halfWidth;
             {
@@ -663,7 +663,7 @@ void CurveBand::Draw(Vector *pos, BandPoint *point, BandPoint *bandPointsEnd) {
     }
     {
         s32 lastTableIndex = (u16) (s16) ((s16) segmentAngle + 0x4000) >> 4;
-        PlaneVector lastSideOffset(data_02080304[lastTableIndex * 2 + 1], data_02080304[lastTableIndex * 2]);
+        PlaneVector lastSideOffset(FX_SinCosTable_[lastTableIndex * 2 + 1], FX_SinCosTable_[lastTableIndex * 2]);
         lastSideOffset.mX *= halfWidth;
         lastSideOffset.mY *= halfWidth;
         {

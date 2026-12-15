@@ -1419,9 +1419,9 @@ s32 WorldMap::AdvanceOnExecute() {
                     s32 tableIndex = ((u16) mUnk_2298[index] >> 4) * 2;
                     s32 roamingExtraAmplitude = GetRoamingExtraAmplitude(1);
                     mRoamingExtraOffset[index].x =
-                        MUL_FIXED12_ROUNDED(roamingExtraAmplitude, data_02080304[tableIndex + 1]);
+                        MUL_FIXED12_ROUNDED(roamingExtraAmplitude, FX_SinCosTable_[tableIndex + 1]);
                     mRoamingExtraOffset[index].z =
-                        MUL_FIXED12_ROUNDED(roamingExtraAmplitude / 2, data_02080304[tableIndex]);
+                        MUL_FIXED12_ROUNDED(roamingExtraAmplitude / 2, FX_SinCosTable_[tableIndex]);
                 } else if (mUnk_2298[index] != 0) {
                     if (mRoamingFacingAngle[index] == 0 && mUnk_2294[index] != 0) {
                         mUnk_2294[index]--;
@@ -2518,7 +2518,7 @@ void WorldMap::AdvanceScrollView() {
         SetState(WORLD_MAP_STATE_APPROACH_CURSOR);
     }
     mScrollIndicatorAngle = mScrollIndicatorAngle + 0xccc;
-    s32 indicatorOffset = MUL_FIXED12_ROUNDED(data_02080304[(mScrollIndicatorAngle >> 4) * 2], 4);
+    s32 indicatorOffset = MUL_FIXED12_ROUNDED(FX_SinIdx(mScrollIndicatorAngle), 4);
     mScrollIndicatorOffset.mX = indicatorOffset;
     mScrollIndicatorOffset.mY = indicatorOffset;
 }
@@ -2999,14 +2999,14 @@ void WorldMap::AdvanceBlinkFanfareAndPulseScale() {
             }
             break;
         case WORLD_MAP_BLINK_FANFARE_STEP_GROW_VALUE_SCALE:
-            gDisplayedValueScale = MUL_FIXED12_ROUNDED(data_02080304[(mUnk_2220 >> 4) * 2], 0x14c0);
+            gDisplayedValueScale = MUL_FIXED12_ROUNDED(FX_SinIdx(mUnk_2220), 0x14c0);
             mUnk_2220 = mUnk_2220 + 0x19a;
             if (mUnk_2220 >= 0x4000) {
                 mStep = WORLD_MAP_BLINK_FANFARE_STEP_SHRINK_VALUE_SCALE;
             }
             break;
         case WORLD_MAP_BLINK_FANFARE_STEP_SHRINK_VALUE_SCALE: {
-            s32 scale = MUL_FIXED12_ROUNDED(data_02080304[(mUnk_2220 >> 4) * 2], 0x14c0);
+            s32 scale = MUL_FIXED12_ROUNDED(FX_SinIdx(mUnk_2220), 0x14c0);
             gDisplayedValueScale = scale;
             mUnk_2220 = mUnk_2220 + 0x19a;
             if (scale <= 0x1000) {

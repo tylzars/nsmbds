@@ -106,8 +106,8 @@ BOOL ModelProjectile::AdvanceFourthKind() {
         mUnk_90 = 0;
         mUnk_7c = 1;
         s32 angleTableOffset = ((u16) mInitValue >> 4) << 1;
-        Vector launchVelocity(MUL_FIXED12_ROUNDED(data_02080304[angleTableOffset + 1], 0x2800),
-                              MUL_FIXED12_ROUNDED(data_02080304[angleTableOffset], 0x2800), 0);
+        Vector launchVelocity(MUL_FIXED12_ROUNDED(FX_SinCosTable_[angleTableOffset + 1], 0x2800),
+                              MUL_FIXED12_ROUNDED(FX_SinCosTable_[angleTableOffset], 0x2800), 0);
         mVelocity = launchVelocity;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {

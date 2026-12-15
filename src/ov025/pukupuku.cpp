@@ -468,8 +468,8 @@ BOOL Pukupuku::AdvanceCrawl() {
     } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mUnk_d3a == 0) {
             u16 slopeAngle = mMainTileContact.mSlopeAngle;
-            mVelocity.x = MUL_FIXED12_ROUNDED(mCrawlSpeed, data_02080304[(slopeAngle >> 4) * 2 + 1]);
-            mVelocity.y = MUL_FIXED12_ROUNDED(mCrawlSpeed, data_02080304[(slopeAngle >> 4) * 2]);
+            mVelocity.x = MUL_FIXED12_ROUNDED(mCrawlSpeed, FX_CosIdx(slopeAngle));
+            mVelocity.y = MUL_FIXED12_ROUNDED(mCrawlSpeed, FX_SinIdx(slopeAngle));
             mVelocity.z = 0;
             AdvancePosByVelocity();
             mRotationQuadrant = (((u16) mRotation.mAngleX + 0x2000) & 0xc000) >> 14;

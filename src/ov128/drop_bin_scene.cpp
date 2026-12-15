@@ -831,8 +831,8 @@ void DropBinScene::AddFragmentsAtBin(s32 binIndex) {
             mFragments[fragmentIndex].mPosY = mBins[binIndex].mPosY + (gFragmentOffsets[fragmentIndex * 2 + 1] << 12);
             s32 angleTableIndex = (gFragmentAngles[fragmentIndex] >> 4) * 2;
             mFragments[fragmentIndex].mVelocityX =
-                (s32) (((s64) data_02080304[angleTableIndex + 1] * 0x2000 + 0x800) >> 12);
-            mFragments[fragmentIndex].mVelocityY = MUL_FIXED12_ROUNDED(data_02080304[angleTableIndex], 0x2000);
+                (s32) (((s64) FX_SinCosTable_[angleTableIndex + 1] * 0x2000 + 0x800) >> 12);
+            mFragments[fragmentIndex].mVelocityY = MUL_FIXED12_ROUNDED(FX_SinCosTable_[angleTableIndex], 0x2000);
             mFragments[fragmentIndex].mTimer = 24;
         }
     }

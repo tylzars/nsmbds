@@ -237,7 +237,7 @@ s32 WRift::Release() {
 }
 
 void WRift::WriteLeftAndRightX(s32 *leftX, s32 *rightX) {
-    s32 halfWidth = MUL_FIXED12_ROUNDED(data_02080304[(((u16) mTiltAngle >> 4) << 1) + 1], 0x60000);
+    s32 halfWidth = MUL_FIXED12_ROUNDED(FX_SinCosTable_[(((u16) mTiltAngle >> 4) << 1) + 1], 0x60000);
     *rightX = mPos.x + halfWidth;
     *leftX = mPos.x - halfWidth;
 }

@@ -199,7 +199,7 @@ BOOL PathWiggler::AdvanceNormalState() {
     }
     if (mWaveAngle != 0) {
         mHeightHistory[mHistoryIndex] =
-            MUL_FIXED12_ROUNDED(gWaveAmplitude[mWaveKind], data_02080304[(mWaveAngle >> 4) * 2]) >> 12;
+            MUL_FIXED12_ROUNDED(gWaveAmplitude[mWaveKind], FX_SinIdx(mWaveAngle)) >> 12;
         mKindHistory[mHistoryIndex] = mWaveKind;
     } else {
         mHeightHistory[mHistoryIndex] = 0;

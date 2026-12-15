@@ -100,7 +100,7 @@ s32 PuyoLift::DrawObject() {
     s32 tCoordPos;
     for (i = 0, tablePos = 0, tCoordPos = 0; i < 9; i++) {
         WriteTexCoordFromWide(0, tCoordPos << 8 >> 16);
-        s32 tableValue = data_02080304[(u16) tablePos >> 4 << 1];
+        s32 tableValue = FX_SinCosTable_[(u16) tablePos >> 4 << 1];
         s32 edgeOffset = MUL_FIXED12_ROUNDED(edgeOffsetScale, tableValue);
         WriteVertexXYZFromWideX(-edgeOffset << 8 >> 16, mSegmentHeight * i, 0);
         WriteTexCoordFromWide(0x600, tCoordPos << 8 >> 16);

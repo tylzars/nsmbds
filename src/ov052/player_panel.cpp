@@ -399,7 +399,7 @@ void CoinIcons::AdvanceFollowCoinCount(PlayerPanel *panel, s32 winnerSlot) {
         if (mShownCoinCount == GetGoalCount() - 1 && scalePtr != scaleEndPtr) {
             do {
                 if ((mPulseBits >> i) & 1) {
-                    s32 sineValue = data_02080304[((u16) (s16) *anglePtr >> 4) * 2];
+                    s32 sineValue = FX_SinIdx((u16) (s16) *anglePtr);
                     s32 pulseStrength;
                     if (*anglePtr < 0x8000) {
                         pulseStrength = i == strongPulseIcon ? 0xc00 : 0x4cd;

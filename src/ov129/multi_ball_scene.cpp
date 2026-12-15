@@ -776,7 +776,7 @@ void MultiBall::ResolveContacts() {
             mVelocity.mX -= MUL_FIXED12_ROUNDED(pieceReflectSpeed, normal.mX);
             mVelocity.mY -= MUL_FIXED12_ROUNDED(pieceReflectSpeed, normal.mY);
             u16 velocityAngle = ComputeAngleFromComponents(mVelocity.mY, mVelocity.mX);
-            s32 angleTableValue = data_02080304[(velocityAngle >> 4) * 2];
+            s32 angleTableValue = FX_SinIdx(velocityAngle);
             mVelocity.mX = mVelocity.mX / 8 + MUL_FIXED12_ROUNDED(mVelocity.mX, angleTableValue) / 4;
             mVelocity.mY = mVelocity.mY / 8 + MUL_FIXED12_ROUNDED(mVelocity.mY, angleTableValue) / 4;
         } else {
@@ -2095,7 +2095,7 @@ void MultiBallScene::ResolvePlayerContacts() {
 }
 
 void MultiBallScene::RefreshCamerasAndModelMatrices() {
-    s32 cameraDepth = FX_Div(0xc0000, data_02080304[0x80]);
+    s32 cameraDepth = FX_Div(0xc0000, FX_SinCosTable_[0x80]);
     SetCameraTargetXyz(gFirstCamera, 0, -0x60000, 0);
     SetCameraPosXyz(gFirstCamera, 0, 0, cameraDepth);
     gFirstCamera->mFovAngle = MULTI_BALL_SCENE_CAMERA_FOV_ANGLE;

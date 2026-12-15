@@ -135,7 +135,7 @@ void Keronpa::UpdateChaseVelocity() {
     mPos.y = prevPos->y;
     mPos.z = prevPos->z;
     s32 tableIndex = angle >> 4;
-    s32 nextVelocityHorizontal = mVelocity.x + (data_02080304[tableIndex * 2 + 1] >> 5);
+    s32 nextVelocityHorizontal = mVelocity.x + (FX_SinCosTable_[tableIndex * 2 + 1] >> 5);
     if (nextVelocityHorizontal < -0x1100) {
         nextVelocityHorizontal = -0x1100;
     } else if (nextVelocityHorizontal > 0x1100) {
@@ -143,7 +143,7 @@ void Keronpa::UpdateChaseVelocity() {
     }
     mVelocity.x = nextVelocityHorizontal;
     mTargetVelocity.x = nextVelocityHorizontal;
-    s32 nextVelocityVertical = mVelocity.y + (data_02080304[tableIndex * 2] >> 5);
+    s32 nextVelocityVertical = mVelocity.y + (FX_SinCosTable_[tableIndex * 2] >> 5);
     if (nextVelocityVertical < -0x1100) {
         nextVelocityVertical = -0x1100;
     } else if (nextVelocityVertical > 0x1100) {
@@ -189,8 +189,8 @@ BOOL Keronpa::AdvanceShootSegment(s32 funcArgument) {
         mTimer = mTimer - 1;
         if (mTimer == 1) {
             s32 tableIndex = mAimAngle >> 4;
-            Vector shotPos(mPos.x + (data_02080304[tableIndex * 2 + 1] << 2),
-                           mPos.y + (data_02080304[tableIndex * 2] << 2), mPos.z + 0x20000);
+            Vector shotPos(mPos.x + (FX_SinCosTable_[tableIndex * 2 + 1] << 2),
+                           mPos.y + (FX_SinCosTable_[tableIndex * 2] << 2), mPos.z + 0x20000);
             KeronpaBody *shotObject = (KeronpaBody *) CreateWithStartValues(PROCESS_KIND_KERONPA_BODY, 0, &shotPos, NULL, NULL, NULL);
             if (shotObject != NULL) {
                 StartSoundId(SE_EMY_BUBBLE, &mPos);
@@ -327,8 +327,8 @@ s32 Keronpa::DrawObject() {
         return TRUE;
     }
     WriteTranslationMatrix(&gScratchMatrix, mPos.x, mPos.y, mPos.z);
-    ConcatRotationMatrixX(&gScratchMatrix, -data_02080304[(mAimAngle >> 4) * 2]);
-    ConcatRotationMatrixY(&gScratchMatrix, data_02080304[(mAimAngle >> 4) * 2 + 1]);
+    ConcatRotationMatrixX(&gScratchMatrix, -FX_SinIdx(mAimAngle));
+    ConcatRotationMatrixY(&gScratchMatrix, FX_CosIdx(mAimAngle));
     mKeronpaNsbmdAndNsbca.mDrawMatrix = gScratchMatrix;
     mKeronpaNsbmdAndNsbca.DrawWithScale(&mDrawScale);
     s32 segmentCount = mSegmentsRemaining;
@@ -349,7 +349,7 @@ s32 Keronpa::DrawObject() {
         s32 framesUntilShot = mTimer - 1;
         s32 growScale = 0x1000;
         growScale -= (framesUntilShot << 7);
-        Vector shotPos(mPos.x + (data_02080304[tableIndex * 2 + 1] << 2), mPos.y + (data_02080304[tableIndex * 2] << 2),
+        Vector shotPos(mPos.x + (FX_SinCosTable_[tableIndex * 2 + 1] << 2), mPos.y + (FX_SinCosTable_[tableIndex * 2] << 2),
                        mPos.z + 0x1f000);
         Vector growScaleVector(growScale, growScale, growScale);
         WriteTranslationMatrix(&gScratchMatrix, shotPos.x, shotPos.y, shotPos.z);

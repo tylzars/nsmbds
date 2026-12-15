@@ -79,7 +79,7 @@ void FallMarker::DrawImage() {
         image = gFallMarkerImageByImageIndex[mImageIndex];
     }
     DrawEntriesOnLower(
-        image, (mPos.mX + MUL_FIXED12_ROUNDED(mSwayAmplitude, data_02080304[((u16) mSwayAngle >> 4) * 2])) >> 12,
+        image, (mPos.mX + MUL_FIXED12_ROUNDED(mSwayAmplitude, FX_SinIdx((u16) mSwayAngle))) >> 12,
         mPos.mY >> 12, -1, -1);
 }
 

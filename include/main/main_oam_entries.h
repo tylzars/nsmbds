@@ -1,11 +1,11 @@
 #pragma once
+#include "autoload_2/sine_table.h"
 #include "types.h"
 
 class PlaneVector;
 
 struct OamMatrixRecord;
 
-extern const s16 data_02080304[];
 
 struct OamSourceEntry;
 

@@ -96,7 +96,7 @@ void ThreePartQuadObject::AdvanceScale() {
             u16 newAngle = mWaveAngle + 0x1000;
             mWaveAngle = newAngle;
             scaleValue = 0x1000;
-            scaleValue -= (s32) ((s64) amplitude * data_02080304[(newAngle >> 4 << 1) + 1] + 0x800 >> 12);
+            scaleValue -= (s32) ((s64) amplitude * FX_SinCosTable_[(newAngle >> 4 << 1) + 1] + 0x800 >> 12);
         }
         mAmplitude = amplitude;
         mScaleValue = scaleValue;

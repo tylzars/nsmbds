@@ -1168,7 +1168,7 @@ void Chain::DrawSegments() {
         offsetDirection.Rotate(drawAngle);
         if (mIsStiff == 0) {
             if (i == 0) {
-                drawAngle += (data_02080304[((u16) segmentWaveAngle >> 4) * 2] >> 1);
+                drawAngle += (FX_SinIdx((u16) segmentWaveAngle) >> 1);
             } else {
                 drawAngle += (s16) ComputeFixed12ProductForSineTable(LookupSine(segmentWaveAngle), 6144 - i * 512);
             }
@@ -1177,7 +1177,7 @@ void Chain::DrawSegments() {
             drawAngle = (drawAngle & 0xfc00);
         }
         AddPlaneVectorInPlace(
-            &drawPos, offsetDirection.ComputeMultiplied(data_02080304[((u16) (segmentWaveAngle << 1) >> 4) * 2]));
+            &drawPos, offsetDirection.ComputeMultiplied(FX_SinIdx((u16) (segmentWaveAngle << 1))));
         s32 drawArg = ComputeSegmentDrawArg(i);
         s32 x = drawPos.mY >> 12;
         s32 y = drawPos.mX >> 12;
@@ -1192,7 +1192,7 @@ void Chain::DrawSegments() {
                 headExtraImagePos.mY += drawPos.mY;
                 s32 extraImageScale = extraImageIndex != 0
                                           ? 4096
-                                          : FX_Inv((data_02080304[((u16) segmentWaveAngle >> 4) * 2] >> 2) + 3072);
+                                          : FX_Inv((FX_SinIdx((u16) segmentWaveAngle) >> 2) + 3072);
                 AddOamEntryWithScaleAndAngle(1, gOamEntriesByImageIndex[extraImageIndex], headExtraImagePos.mX >> 12,
                                              headExtraImagePos.mY >> 12, -1, -1, extraImageScale, (u16) drawAngle);
             } else if (mHandlerFunc == &Chain::AdvanceReactionStartTimerThenReact) {
@@ -1237,13 +1237,13 @@ void Chain::DrawSegmentsInRow() {
         offsetDirection.Rotate(drawAngle);
         if (mIsStiff == 0) {
             if (i == 0) {
-                drawAngle += (data_02080304[((u16) segmentWaveAngle >> 4) * 2] >> 1);
+                drawAngle += (FX_SinIdx((u16) segmentWaveAngle) >> 1);
             } else {
                 drawAngle += (s16) ComputeFixed12ProductForSineTable(LookupSine(segmentWaveAngle), 6144 - i * 512);
             }
         }
         AddPlaneVectorInPlace(
-            &drawPos, offsetDirection.ComputeMultiplied(data_02080304[((u16) (segmentWaveAngle << 1) >> 4) * 2]));
+            &drawPos, offsetDirection.ComputeMultiplied(FX_SinIdx((u16) (segmentWaveAngle << 1))));
         s32 drawArg = ComputeSegmentDrawArg(i);
         s32 x = drawPos.mY >> 12;
         s32 y = drawPos.mX >> 12;
@@ -1254,7 +1254,7 @@ void Chain::DrawSegmentsInRow() {
             headExtraImagePos.Rotate(drawAngle);
             headExtraImagePos.mX += drawPos.mX;
             headExtraImagePos.mY += drawPos.mY;
-            s32 extraImageScale = FX_Inv((data_02080304[((u16) segmentWaveAngle >> 4) * 2] >> 2) + 3072);
+            s32 extraImageScale = FX_Inv((FX_SinIdx((u16) segmentWaveAngle) >> 2) + 3072);
             AddOamEntryWithScaleAndAngle(0, gOamEntriesByImageIndex[0], headExtraImagePos.mX >> 12,
                                          headExtraImagePos.mY >> 12, -1, -1, extraImageScale, (u16) drawAngle);
         }

@@ -96,7 +96,7 @@ void ResolveSandTornadoContact(Collider *ownerCollider, Collider *otherCollider)
         ApproachTargetValueByFraction(&guidedState->mHorizontalOffset, 0, 0x800, 0x100, 0x2000);
     }
     s32 horizontalOffset = guidedState->mHorizontalOffset;
-    s32 angleTableEntry = data_02080304[((u16) guidedState->mAngle >> 4) * 2 + 1];
+    s32 angleTableEntry = FX_CosIdx((u16) guidedState->mAngle);
     s32 objectX = objectPos->x;
     s32 previousX = slotPlayerPos->x;
     slotPlayerPos->x = objectX + MUL_FIXED12_ROUNDED(horizontalOffset, angleTableEntry);

@@ -104,7 +104,7 @@ s32 BulgeCurveStrip::UpdateExtentAmplitude() {
 
 void BulgeCurveStrip::RefreshExtent() {
     s32 amplitude = UpdateExtentAmplitude();
-    s32 term = MUL_FIXED12_ROUNDED(amplitude, data_02080304[((u16) (mExtentAngle - 0x4000) >> 4) * 2]);
+    s32 term = MUL_FIXED12_ROUNDED(amplitude, FX_SinIdx((u16) (mExtentAngle - 0x4000)));
     if (term > 0) {
         term = -term;
     }
@@ -112,7 +112,7 @@ void BulgeCurveStrip::RefreshExtent() {
 }
 
 void BulgeCurveStrip::RefreshWaveEndAngle() {
-    s32 sine = data_02080304[(mWaveAngle >> 4) * 2];
+    s32 sine = FX_SinIdx(mWaveAngle);
     mWaveEndAngle = (((u32) (sine * mWaveAmplitude) << 4) >> 16) - 0x4000;
 }
 

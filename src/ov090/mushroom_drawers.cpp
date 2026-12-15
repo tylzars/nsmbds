@@ -441,7 +441,7 @@ void SpringCapDrawer::DrawWithDisplacement(Vector *drawPos, s32 displacement) {
     angle = 0x2000;
     texCoordS = 0x180;
     for (i = 0; i < 4; i++) {
-        sineValue = data_02080304[(angle >> 4) * 2];
+        sineValue = FX_SinIdx(angle);
         vertexYOffset = MUL_FIXED12_ROUNDED(displacement, sineValue) >> 6;
         WriteTexCoord(texCoordS, 0);
         WriteVertexXY(vertexX, top + vertexYOffset);

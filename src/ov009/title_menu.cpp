@@ -3758,7 +3758,7 @@ void ViewOscillation::Advance() {
     }
     s16 angle = mAngle;
     u16 angleBits = angle;
-    mHeightOffset = (mAmplitude * data_02080304[(angleBits >> 4) * 2 + 1]) >> 12;
+    mHeightOffset = (mAmplitude * FX_CosIdx(angleBits)) >> 12;
     cameraObject->mCamTarget =
         Vector(gViewLeft[0] & -0x1000, -((gViewTop[0] & -0x1000) + gViewHeight[0] + mHeightOffset), 0);
 }

@@ -2318,8 +2318,8 @@ void ReactiveObject::AdvancePositionByAngle() {
         step.z = 0;
     } else {
         s32 tableIndex = (slopeDirectionAngle >> 4) << 1;
-        s32 nextTableValue = data_02080304[tableIndex + 1];
-        s32 tableValue = data_02080304[tableIndex];
+        s32 nextTableValue = FX_SinCosTable_[tableIndex + 1];
+        s32 tableValue = FX_SinCosTable_[tableIndex];
         step.x = MUL_FIXED12_ROUNDED(absVelocityX, nextTableValue);
         step.y = mVelocity.y + MUL_FIXED12_ROUNDED(absVelocityX, tableValue);
         step.z = mVelocity.z;

@@ -214,8 +214,8 @@ void FSnake::UpdateRotationToNearest() {
         direction.mY = verticalOffset << 12;
     }
     s32 angleIndex = FX_Atan2Idx(direction.mY, direction.mX) >> 4;
-    mRotation.mAngleX = -data_02080304[angleIndex * 2];
-    mRotation.mAngleY = data_02080304[angleIndex * 2 + 1];
+    mRotation.mAngleX = -FX_SinCosTable_[angleIndex * 2];
+    mRotation.mAngleY = FX_SinCosTable_[angleIndex * 2 + 1];
 }
 
 BOOL FSnake::AdvanceHop(s32 funcArgument) {

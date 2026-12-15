@@ -159,7 +159,7 @@ BOOL RotatingPlatform::PlaceEachSlotObject() {
             }
             firstSlotObject->SetDrivenPosXAndAnglePerCall(
                 firstPlatformHorizontal +
-                    MUL_FIXED12_ROUNDED(firstHorizontalOffset, data_02080304[(((u16) firstSineAngle >> 4) << 1) + 1]),
+                    MUL_FIXED12_ROUNDED(firstHorizontalOffset, FX_SinCosTable_[(((u16) firstSineAngle >> 4) << 1) + 1]),
                 firstAnglePerCall + 0x600);
         }
     }
@@ -192,7 +192,7 @@ BOOL RotatingPlatform::PlaceEachSlotObject() {
             }
             secondSlotObject->SetDrivenPosXAndAnglePerCall(
                 secondPlatformHorizontal +
-                    MUL_FIXED12_ROUNDED(secondHorizontalOffset, data_02080304[(((u16) secondSineAngle >> 4) << 1) + 1]),
+                    MUL_FIXED12_ROUNDED(secondHorizontalOffset, FX_SinCosTable_[(((u16) secondSineAngle >> 4) << 1) + 1]),
                 secondAnglePerCall + 0x600);
         }
     }

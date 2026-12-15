@@ -469,12 +469,12 @@ void MultiPieceZoneScene::AdvanceLifeTimerAndMove(s32 pieceIndex) {
         StartRemovalOfPiecesOnSide(pieceIndex);
         return;
     }
-    tableValue = data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2 + 1];
+    tableValue = FX_CosIdx(mPieces[pieceIndex].mAngle);
     columnFactor = tableValue;
     columnFactor = (s64) columnFactor;
     mPieces[pieceIndex].mPosX += (s32) (columnFactor * mPieces[pieceIndex].mSpeed + 0x800 >> 12);
     tableIndex = (mPieces[pieceIndex].mAngle >> 4) * 2;
-    mPieces[pieceIndex].mPosY += MUL_FIXED12_ROUNDED(data_02080304[tableIndex], mPieces[pieceIndex].mSpeed);
+    mPieces[pieceIndex].mPosY += MUL_FIXED12_ROUNDED(FX_SinCosTable_[tableIndex], mPieces[pieceIndex].mSpeed);
     ReflectAtWallsAndCorners(pieceIndex);
     StartDragIfPressed(pieceIndex);
     mPieces[pieceIndex].mLastPosX = mPieces[pieceIndex].mPosX;
@@ -530,9 +530,9 @@ void MultiPieceZoneScene::NopStateHandler(s32 pieceIndex) {}
 void MultiPieceZoneScene::AdvanceMoveInZone(s32 pieceIndex) {
     s16 lineFactor;
     s16 columnFactor;
-    columnFactor = data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2 + 1];
+    columnFactor = FX_CosIdx(mPieces[pieceIndex].mAngle);
     mPieces[pieceIndex].mPosX += MUL_FIXED12_ROUNDED(columnFactor, mPieces[pieceIndex].mSpeed);
-    lineFactor = data_02080304[(mPieces[pieceIndex].mAngle >> 4) * 2];
+    lineFactor = FX_SinIdx(mPieces[pieceIndex].mAngle);
     mPieces[pieceIndex].mPosY += MUL_FIXED12_ROUNDED(lineFactor, mPieces[pieceIndex].mSpeed);
     s32 column = mPieces[pieceIndex].mPosX >> 12;
     s32 line = mPieces[pieceIndex].mPosY >> 12;

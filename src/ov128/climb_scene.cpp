@@ -1388,13 +1388,13 @@ void ClimbScene::AdvanceTimerFlippingDirection(s32 obstacleIndex) {
 void ClimbScene::AdvanceOrbit(s32 obstacleIndex) {
     mObstacles[obstacleIndex].mPosX =
         mObstacles[obstacleIndex].mOrbitCenterX +
-        (s32) (((s64) data_02080304[(mObstacles[obstacleIndex].mOrbitAngle >> 4) * 2 + 1] * 458752 + 2048) >> 12);
+        (s32) (((s64) FX_CosIdx(mObstacles[obstacleIndex].mOrbitAngle) * 458752 + 2048) >> 12);
     mObstacles[obstacleIndex].mPosY =
         mObstacles[obstacleIndex].mOrbitCenterY +
-        ((s32) (((s64) data_02080304[(mObstacles[obstacleIndex].mOrbitAngle >> 4) * 2] * 458752 + 2048) >> 12) * 3 >>
+        ((s32) (((s64) FX_SinIdx(mObstacles[obstacleIndex].mOrbitAngle) * 458752 + 2048) >> 12) * 3 >>
          2);
     mObstacles[obstacleIndex].mOrbitAngle += 64;
-    if (data_02080304[(mObstacles[obstacleIndex].mOrbitAngle >> 4) * 2 + 1] >= 0) {
+    if (FX_CosIdx(mObstacles[obstacleIndex].mOrbitAngle) >= 0) {
         mObstacles[obstacleIndex].mDirection = 0;
     } else {
         mObstacles[obstacleIndex].mDirection = 1;

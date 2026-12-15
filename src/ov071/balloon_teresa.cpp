@@ -496,7 +496,7 @@ void BalloonTeresa::UpdateScaleAndCollider(s32 scaleRequest) {
         }
     } else {
         mSineAngle = mSineAngle + 0x400;
-        mSineOffset = MUL_FIXED12_ROUNDED(data_02080304[((u16) mSineAngle >> 4) * 2], 0x3000);
+        mSineOffset = MUL_FIXED12_ROUNDED(FX_SinIdx((u16) mSineAngle), 0x3000);
         mColliderOffsetVertical = MUL_FIXED12_ROUNDED(mSineOffset, mScale.y);
     }
     mCollider.mParams.mOffsetX = mColliderOffsetHorizontal;

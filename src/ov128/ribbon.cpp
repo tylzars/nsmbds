@@ -319,7 +319,7 @@ void Ribbon::SetApplyTargetsAndMoveHandlerFunc() {
 void Ribbon::AdvanceApplyTargetsAndMoveGrid() {
     ApplyCrossedTargets();
     mAngle = mAngle + mAngleStep;
-    s32 sineValue = data_02080304[(mAngle >> 4) * 2];
+    s32 sineValue = FX_SinIdx(mAngle);
     s32 scaledCrossX = (((s64) mCrossDirection.x * -sineValue + 0x800) >> 12);
     s32 scaledCrossY = (((s64) mCrossDirection.y * -sineValue + 0x800) >> 12);
     Vec3 *initialPoint = mInitialGridPoints;
@@ -357,7 +357,7 @@ void Ribbon::AdvanceAlphaFadeAndMoveGrid() {
         }
     }
     mAngle = mAngle + mAngleStep;
-    s32 sineValue = data_02080304[(mAngle >> 4) * 2];
+    s32 sineValue = FX_SinIdx(mAngle);
     s32 scaledCrossX = (((s64) mCrossDirection.x * -sineValue + 0x800) >> 12);
     s32 scaledCrossY = (((s64) mCrossDirection.y * -sineValue + 0x800) >> 12);
     Vec3 *initialPoint = mInitialGridPoints;

@@ -188,8 +188,8 @@ OamRecord *AddOamEntryWithScaleAndAngle(s32 listIndex, OamSourceEntry *entries, 
     oamWidth = GetOamWidth((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
     oamHeight = GetOamHeight((v1->mUnk_00 << 16) >> 30, v1->mUnk_00 >> 30);
     if (angle != 0) {
-        s32 evenEntry = data_02080304[((u16) (s16) angle >> 4) * 2];
-        s32 oddEntry = data_02080304[((u16) (s16) angle >> 4) * 2 + 1];
+        s32 evenEntry = FX_SinIdx((u16) (s16) angle);
+        s32 oddEntry = FX_CosIdx((u16) (s16) angle);
         s32 centerRow = row + (oamHeight >> 1);
         s32 centerColumn = column + (oamWidth >> 1);
         s32 rotatedColumn = centerColumn * oddEntry - centerRow * evenEntry;
@@ -232,8 +232,8 @@ OamRecord *AddOamEntryWithScaleAndAngle(s32 listIndex, OamSourceEntry *entries, 
         lowerField = (v1->mUnk_04 << 20) >> 30;
     }
     if (scale != 0x1000 || angle != 0) {
-        s32 matrixOddEntry = data_02080304[(angle >> 4) * 2 + 1];
-        s32 matrixEvenEntry = data_02080304[(angle >> 4) * 2];
+        s32 matrixOddEntry = FX_CosIdx(angle);
+        s32 matrixEvenEntry = FX_SinIdx(angle);
         s32 scaledOddEntry = (matrixOddEntry * scale + 0x800) >> 12;
         matrix[0] = scaledOddEntry;
         matrix[1] = ((matrixEvenEntry * scale + 0x800) >> 12);
@@ -326,8 +326,8 @@ void AddOamEntriesWithScaleAndAngle(s32 listIndex, OamSourceEntry *entries, s32 
                 centerY = FX_Div(centerY, verticalScale);
             }
             if (angle != 0) {
-                s32 sineValue = data_02080304[rotationTableIndex];
-                s32 cosineValue = data_02080304[rotationTableIndex + 1];
+                s32 sineValue = FX_SinCosTable_[rotationTableIndex];
+                s32 cosineValue = FX_SinCosTable_[rotationTableIndex + 1];
                 s64 sineTimesY = (s64) sineValue * centerY;
                 s64 cosineTimesY = (s64) cosineValue * centerY;
                 s64 cosineTimesX = (s64) cosineValue * centerX;
@@ -402,8 +402,8 @@ void AddOamEntriesWithScaleAndAngle(s32 listIndex, OamSourceEntry *entries, s32 
         }
         if (horizontalScale != 0x1000 || verticalScale != 0x1000 || angle != 0) {
             s32 matrixTableIndex = (angle >> 4) * 2;
-            s16 cosineForMatrix = data_02080304[matrixTableIndex + 1];
-            s16 sineForMatrix = data_02080304[matrixTableIndex];
+            s16 cosineForMatrix = FX_SinCosTable_[matrixTableIndex + 1];
+            s16 sineForMatrix = FX_SinCosTable_[matrixTableIndex];
             matrix[0] = (cosineForMatrix * horizontalScale + 0x800) >> 12;
             matrix[1] = (sineForMatrix * horizontalScale + 0x800) >> 12;
             matrix[2] = -((sineForMatrix * verticalScale + 0x800) >> 12);

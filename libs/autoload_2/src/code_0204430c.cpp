@@ -262,19 +262,19 @@ void WriteRotationsYXZ(MtxFx43 *a, s16 b, s16 c, s16 d) {
 void WriteRotationMatrixX(MtxFx43 *matrix, s16 angle) {
     s32 tableIndex = (u16) angle >> 4;
 
-    MTX_RotX43_(matrix, data_02080304[tableIndex * 2], data_02080304[tableIndex * 2 + 1]);
+    MTX_RotX43_(matrix, FX_SinCosTable_[tableIndex * 2], FX_SinCosTable_[tableIndex * 2 + 1]);
 }
 
 void WriteRotationMatrixY(MtxFx43 *a, s16 b) {
     s32 c = (u16) b >> 4;
 
-    MTX_RotY43_(a, data_02080304[c * 2], data_02080304[c * 2 + 1]);
+    MTX_RotY43_(a, FX_SinCosTable_[c * 2], FX_SinCosTable_[c * 2 + 1]);
 }
 
 void WriteRotationMatrixZ(MtxFx43 *a, s16 b) {
     s32 c = (u16) b >> 4;
 
-    MTX_RotZ43_(a, data_02080304[c * 2], data_02080304[c * 2 + 1]);
+    MTX_RotZ43_(a, FX_SinCosTable_[c * 2], FX_SinCosTable_[c * 2 + 1]);
 }
 
 void NopInitDisplay(void) {}

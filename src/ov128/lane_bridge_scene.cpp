@@ -286,10 +286,10 @@ s32 LaneBridgeScene::AdvanceOnExecute() {
                                 u32 firstRandom = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
                                 u32 secondRandom = AdvanceRandomState(&gTickSeededRandomState.mStateWord);
                                 s32 tableScale =
-                                    data_02080304[((s32) ((secondRandom >> 16 & 0x7fff) << 15 >> 16) >> 4) * 2 + 1];
+                                    FX_CosIdx((s32) ((secondRandom >> 16 & 0x7fff) << 15 >> 16));
                                 s32 tableIndex = ((u16) ((firstRandom >> 16 & 0x7fff) * 2) >> 4) * 2;
-                                s32 tableValueX = data_02080304[tableIndex + 1];
-                                s32 tableValueY = data_02080304[tableIndex];
+                                s32 tableValueX = FX_SinCosTable_[tableIndex + 1];
+                                s32 tableValueY = FX_SinCosTable_[tableIndex];
                                 mParticles[particleSlot].mPos.mX =
                                     ((s64) tableScale * MUL_FIXED12_ROUNDED(tableValueX, 0x8000) + 0x800 >> 12);
                                 mParticles[particleSlot].mPos.mY =

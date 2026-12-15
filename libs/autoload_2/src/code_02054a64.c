@@ -39,15 +39,15 @@ void SPLBehavior_ApplySpin(Unk020554c8 *a, ParticleInstance *b) {
     switch (a->mUnk_02) {
     case 0:
         d = a->mUnk_00 >> 4;
-        MTX_RotX33_((Unk01ffb74c *)&c, data_02080304[d * 2], data_02080304[d * 2 + 1]);
+        MTX_RotX33_((Unk01ffb74c *)&c, FX_SinCosTable_[d * 2], FX_SinCosTable_[d * 2 + 1]);
         break;
     case 1:
         d = a->mUnk_00 >> 4;
-        MTX_RotY33_((Unk01ffb74c *)&c, data_02080304[d * 2], data_02080304[d * 2 + 1]);
+        MTX_RotY33_((Unk01ffb74c *)&c, FX_SinCosTable_[d * 2], FX_SinCosTable_[d * 2 + 1]);
         break;
     case 2:
         d = a->mUnk_00 >> 4;
-        MTX_RotZ33_(&c, data_02080304[d * 2], data_02080304[d * 2 + 1]);
+        MTX_RotZ33_(&c, FX_SinCosTable_[d * 2], FX_SinCosTable_[d * 2 + 1]);
         break;
     }
     MTX_MultVec33(&b->mOffset, &c, &b->mOffset);
@@ -281,8 +281,8 @@ void func_02054a64(s32 a, Vec3 *b, Vec3 *c) {
     s64 f;
     s32 d;
     d = (a >> 4) * 2;
-    f = data_02080304[d + 1];
-    e = data_02080304[d];
+    f = FX_SinCosTable_[d + 1];
+    e = FX_SinCosTable_[d];
     b->x = (s32) ((s64) c->z * -e + 0x800 >> 12) + (s32) ((s64) c->x * f + 0x800 >> 12);
     b->y = (s64) c->y * 0x1000 + 0x800 >> 12;
     b->z = (s32) ((s64) c->z * f + 0x800 >> 12) + (s32) ((s64) c->x * e + 0x800 >> 12);

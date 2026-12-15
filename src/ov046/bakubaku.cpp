@@ -162,9 +162,9 @@ BOOL Bakubaku::IsSecondColliderInContact() {
 void Bakubaku::UpdateSecondColliderOffset() {
     s32 angleXTableIndex = (u16) mRotation.mAngleX >> 4;
     s32 angleYTableIndex = (u16) mRotation.mAngleY >> 4;
-    s32 angleXCosineScaled = MUL_FIXED12_ROUNDED(data_02080304[angleXTableIndex * 2 + 1], 0x10000);
-    mSecondCollider.mParams.mOffsetX = MUL_FIXED12_ROUNDED(angleXCosineScaled, data_02080304[angleYTableIndex * 2]);
-    s32 angleXSineScaled = MUL_FIXED12_ROUNDED(data_02080304[angleXTableIndex * 2], 0x10000);
+    s32 angleXCosineScaled = MUL_FIXED12_ROUNDED(FX_SinCosTable_[angleXTableIndex * 2 + 1], 0x10000);
+    mSecondCollider.mParams.mOffsetX = MUL_FIXED12_ROUNDED(angleXCosineScaled, FX_SinCosTable_[angleYTableIndex * 2]);
+    s32 angleXSineScaled = MUL_FIXED12_ROUNDED(FX_SinCosTable_[angleXTableIndex * 2], 0x10000);
     mSecondCollider.mParams.mOffsetY = -angleXSineScaled;
 }
 

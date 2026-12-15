@@ -1,4 +1,5 @@
 #pragma once
+#include "autoload_2/sine_table.h"
 #include "types.h"
 #include "main/emitter_managers.h"
 #include "ov010/common.h"
@@ -91,7 +92,6 @@ class SlotPlayer;
 #define COURSE_SCENE_FLAG_EXECUTE_UNBLOCK_PENDING 0x2000
 
 extern SlotPlayer *(*gNearestFinder)(s32 goalColumn, s32 goalRow, void *outColumn, void *outRow);
-extern const s16 data_02080304[];
 
 BOOL NopAlwaysTrueBeforeLoadShape(void);
 

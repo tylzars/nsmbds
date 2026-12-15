@@ -1261,8 +1261,8 @@ BOOL KoopaNew::AdvanceBarrage(s32 funcArgument) {
         if (framePos >= 0x1a000 && framePos <= 0x4e000) {
             s32 angleIndex = (u16) gBarrageAngles[barrageIndex] >> 4;
             Vector emitterDir;
-            emitterDir.x = (s32) (((s64) data_02080304[angleIndex * 2 + 1] * 0xa000 + 0x800) >> 12);
-            emitterDir.y = (s32) (((s64) data_02080304[angleIndex * 2] * 0xa000 + 0x800) >> 12);
+            emitterDir.x = (s32) (((s64) FX_SinCosTable_[angleIndex * 2 + 1] * 0xa000 + 0x800) >> 12);
+            emitterDir.y = (s32) (((s64) FX_SinCosTable_[angleIndex * 2] * 0xa000 + 0x800) >> 12);
             emitterDir.z = 0;
             emitterDir.TryNormalize();
             emitterAngles[0] = emitterDir.x;
@@ -3643,14 +3643,14 @@ void RotateJointByHeadAngle(NNSG3dRS *callbackInfo) {
     headAngle = (u16) boss->mHeadAngle;
     renderData->mFlag &= ~2;
     MTX_Copy33To43_(&renderData->mRot, &jointMatrix);
-    s16 sine = data_02080304[1];
-    s16 cosine = data_02080304[0];
+    s16 sine = FX_SinCosTable_[1];
+    s16 cosine = FX_SinCosTable_[0];
     MTX_RotX43_(&rotationMatrix, cosine, sine);
     MTX_Concat43(&jointMatrix, &rotationMatrix, &jointMatrix);
     MTX_RotY43_(&rotationMatrix, cosine, sine);
     MTX_Concat43(&jointMatrix, &rotationMatrix, &jointMatrix);
     s32 tableIndex = (headAngle >> 4) * 2;
-    MTX_RotZ43_(&rotationMatrix, data_02080304[tableIndex], data_02080304[tableIndex + 1]);
+    MTX_RotZ43_(&rotationMatrix, FX_SinCosTable_[tableIndex], FX_SinCosTable_[tableIndex + 1]);
     MTX_Concat43(&jointMatrix, &rotationMatrix, &jointMatrix);
     CopyMatrix(jointMatrix.mAxes.mElements, renderData->mRot.mElements);
 }

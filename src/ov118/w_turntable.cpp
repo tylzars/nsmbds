@@ -272,7 +272,7 @@ void WTurntable::AdvanceRotateNodesAndFlip() {
     mTargetPos.y = mJointPos.y;
     mTargetPos.x = mJointPos.x;
     mTargetPos.z =
-        MUL_FIXED12_ROUNDED(mRiderDistance, data_02080304[((u16) mRotation.mAngleY >> 4) * 2 + 1]) + 0x100000;
+        MUL_FIXED12_ROUNDED(mRiderDistance, FX_CosIdx((u16) mRotation.mAngleY)) + 0x100000;
     mRider->SetFactorAnglesAndPosition(ComputeSineFactor(0x20000, mRotation.mAngleY), &mTargetAngle, &mTargetPos);
 }
 
@@ -348,11 +348,11 @@ void WTurntable::AdvanceState() {
 s32 WTurntable::ComputeSineFactor(s32 amplitude, s32 angle) {
     s16 shiftedAngle = angle - 0x4000;
     if (shiftedAngle >= -0x4000 && shiftedAngle <= 0x4000) {
-        return (MUL_FIXED12_ROUNDED(amplitude, data_02080304[(((u16) shiftedAngle) >> 4) * 2 + 1]) >> 7) + 0x1000;
+        return (MUL_FIXED12_ROUNDED(amplitude, FX_CosIdx((u16) shiftedAngle)) >> 7) + 0x1000;
     }
     s16 shiftedAngleOutsideRange = angle - 0x4000;
     s32 factor =
-        (MUL_FIXED12_ROUNDED(amplitude, data_02080304[(((u16) shiftedAngleOutsideRange) >> 4) * 2 + 1]) >> 8) + 0x1000;
+        (MUL_FIXED12_ROUNDED(amplitude, FX_CosIdx((u16) shiftedAngleOutsideRange)) >> 8) + 0x1000;
     if (factor < 0x800) {
         factor = 0x800;
     }

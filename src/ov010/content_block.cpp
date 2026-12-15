@@ -461,8 +461,8 @@ void ContentBlock::RefreshOrbitAngleAndPos() {
         mDrawRotation = mOrbitSweep;
     }
     s32 tableIndex = mOrbitAngle >> 4;
-    mPos.x = mOrbitCenter.mX + MUL_FIXED12_ROUNDED(data_02080304[tableIndex * 2 + 1], 0x20000);
-    mPos.y = mOrbitCenter.mY + MUL_FIXED12_ROUNDED(data_02080304[tableIndex * 2], 0x20000);
+    mPos.x = mOrbitCenter.mX + MUL_FIXED12_ROUNDED(FX_SinCosTable_[tableIndex * 2 + 1], 0x20000);
+    mPos.y = mOrbitCenter.mY + MUL_FIXED12_ROUNDED(FX_SinCosTable_[tableIndex * 2], 0x20000);
 }
 
 BOOL ContentBlock::AdvanceOrbit() {

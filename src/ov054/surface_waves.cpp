@@ -31,7 +31,7 @@ void Ripple::DecayHeights() {
 }
 
 void Ripple::PushSampleAndDecayHeights() {
-    s32 sine = data_02080304[(mAngle >> 4) * 2];
+    s32 sine = FX_SinIdx(mAngle);
     s32 headIndex = mHeadIndex & 0x3f;
     mHeights[headIndex] = MUL_FIXED12_ROUNDED(sine, mAmplitude);
     mHeadIndex = (headIndex + 1) & 0x3f;
@@ -80,7 +80,7 @@ void SurfaceWaves::AddSineWaves(s32 positionX) {
     s32 *firstColumnCursor = &mStrip.mColumnHeights[0];
     s32 *firstColumnEnd = firstColumnCursor + 0xe0;
     do {
-        s32 firstSine = data_02080304[(firstAngle >> 4) * 2];
+        s32 firstSine = FX_SinIdx(firstAngle);
         *firstColumnCursor += (s32) ((s64) firstSine * parameters->mFirstAmplitude + 0x800 >> 12);
         firstAngle += parameters->mFirstAnglePerColumn;
         firstColumnCursor++;
@@ -89,7 +89,7 @@ void SurfaceWaves::AddSineWaves(s32 positionX) {
     s32 *secondColumnCursor = &mStrip.mColumnHeights[0];
     s32 *secondColumnEnd = secondColumnCursor + 0xe0;
     do {
-        s32 secondSine = data_02080304[(secondAngle >> 4) * 2];
+        s32 secondSine = FX_SinIdx(secondAngle);
         *secondColumnCursor += (s32) ((s64) secondSine * parameters->mSecondAmplitude + 0x800 >> 12);
         secondAngle += parameters->mSecondAnglePerColumn;
         secondColumnCursor++;

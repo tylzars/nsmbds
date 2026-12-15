@@ -1,5 +1,6 @@
 #pragma once
 
+#include "autoload_2/sine_table.h"
 #include "types.h"
 #include "main/plane_vector.h"
 
@@ -7,7 +8,6 @@ class PlaneVector;
 
 class PointLine;
 
-extern const s16 data_02080304[];
 
 extern PointLine *gListHead;
 
@@ -102,7 +102,6 @@ extern LineSnapHandlers gLineSnapHandlers;
 
 void SetHandler(s32 handlerIndex);
 
-extern const s16 data_02080304[];
 
 extern PointLine *gLineAttachmentPointLine;
 

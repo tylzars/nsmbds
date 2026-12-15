@@ -1370,8 +1370,8 @@ void TileFollower::StartTileCenterOrbit() {
     mOrbitCenter.mY = cellBottom + 0x8000;
     mPos.mX = mOrbitCenter.mX;
     mPos.mY = mOrbitCenter.mY;
-    mPos.mX += data_02080304[(mAngle >> 4) * 2 + 1] << 3;
-    mPos.mY += data_02080304[(mAngle >> 4) * 2] << 3;
+    mPos.mX += FX_CosIdx(mAngle) << 3;
+    mPos.mY += FX_SinIdx(mAngle) << 3;
     mHandlerKind = 16;
     mHandlerFunc = &TileFollower::AdvanceTileCenterOrbit;
 }
@@ -1387,8 +1387,8 @@ void TileFollower::StartSmallOrbitBottomRight() {
     mOrbitCenter.mY = cellBottom;
     mPos.mX = mOrbitCenter.mX;
     mPos.mY = mOrbitCenter.mY;
-    mPos.mX += data_02080304[(mAngle >> 4) * 2 + 1] << 4;
-    mPos.mY += data_02080304[(mAngle >> 4) * 2] << 4;
+    mPos.mX += FX_CosIdx(mAngle) << 4;
+    mPos.mY += FX_SinIdx(mAngle) << 4;
     mHandlerKind = 17;
     mHandlerFunc = &TileFollower::AdvanceSmallOrbitBottomRight;
 }
@@ -1400,8 +1400,8 @@ void TileFollower::StartSmallOrbitBottomLeft() {
     mOrbitTilePos.mY = mPos.mY;
     mOrbitCenter.mX = mPos.mX;
     mOrbitCenter.mY = mPos.mY;
-    mPos.mX += data_02080304[(mAngle >> 4) * 2 + 1] << 4;
-    mPos.mY += data_02080304[(mAngle >> 4) * 2] << 4;
+    mPos.mX += FX_CosIdx(mAngle) << 4;
+    mPos.mY += FX_SinIdx(mAngle) << 4;
     mHandlerKind = 18;
     mHandlerFunc = &TileFollower::AdvanceSmallOrbitBottomLeft;
 }
@@ -1417,8 +1417,8 @@ void TileFollower::StartSmallOrbitTopRight() {
     mOrbitCenter.mY = cellBottom + 0x10000;
     mPos.mX = mOrbitCenter.mX;
     mPos.mY = mOrbitCenter.mY;
-    mPos.mX += data_02080304[(mAngle >> 4) * 2 + 1] << 4;
-    mPos.mY += data_02080304[(mAngle >> 4) * 2] << 4;
+    mPos.mX += FX_CosIdx(mAngle) << 4;
+    mPos.mY += FX_SinIdx(mAngle) << 4;
     mHandlerKind = 19;
     mHandlerFunc = &TileFollower::AdvanceSmallOrbitTopRight;
 }
@@ -1434,8 +1434,8 @@ void TileFollower::StartSmallOrbitTopLeft() {
     mOrbitCenter.mY = centerY;
     mPos.mX = mOrbitCenter.mX;
     mPos.mY = mOrbitCenter.mY;
-    mPos.mX += data_02080304[(mAngle >> 4) * 2 + 1] << 4;
-    mPos.mY += data_02080304[(mAngle >> 4) * 2] << 4;
+    mPos.mX += FX_CosIdx(mAngle) << 4;
+    mPos.mY += FX_SinIdx(mAngle) << 4;
     mHandlerKind = 20;
     mHandlerFunc = &TileFollower::AdvanceSmallOrbitTopLeft;
 }
@@ -1447,8 +1447,8 @@ void TileFollower::StartLargeOrbitBottomLeft() {
     mOrbitTilePos.mY = mPos.mY;
     mOrbitCenter.mX = mPos.mX;
     mOrbitCenter.mY = mPos.mY;
-    mPos.mX += data_02080304[(mAngle >> 4) * 2 + 1] << 5;
-    mPos.mY += data_02080304[(mAngle >> 4) * 2] << 5;
+    mPos.mX += FX_CosIdx(mAngle) << 5;
+    mPos.mY += FX_SinIdx(mAngle) << 5;
     mHandlerKind = 21;
     mHandlerFunc = &TileFollower::AdvanceLargeOrbitBottomLeft;
 }
@@ -1464,8 +1464,8 @@ void TileFollower::StartLargeOrbitBottomRight() {
     mOrbitCenter.mY = cellBottom;
     mPos.mX = mOrbitCenter.mX;
     mPos.mY = mOrbitCenter.mY;
-    mPos.mX += data_02080304[(mAngle >> 4) * 2 + 1] << 5;
-    mPos.mY += data_02080304[(mAngle >> 4) * 2] << 5;
+    mPos.mX += FX_CosIdx(mAngle) << 5;
+    mPos.mY += FX_SinIdx(mAngle) << 5;
     mHandlerKind = 22;
     mHandlerFunc = &TileFollower::AdvanceLargeOrbitBottomRight;
 }
@@ -1481,8 +1481,8 @@ void TileFollower::StartLargeOrbitTopRight() {
     mOrbitCenter.mY = cellBottom + 0x20000;
     mPos.mX = mOrbitCenter.mX;
     mPos.mY = mOrbitCenter.mY;
-    mPos.mX += data_02080304[(mAngle >> 4) * 2 + 1] << 5;
-    mPos.mY += data_02080304[(mAngle >> 4) * 2] << 5;
+    mPos.mX += FX_CosIdx(mAngle) << 5;
+    mPos.mY += FX_SinIdx(mAngle) << 5;
     mHandlerKind = 23;
     mHandlerFunc = &TileFollower::AdvanceLargeOrbitTopRight;
 }
@@ -1498,8 +1498,8 @@ void TileFollower::StartLargeOrbitTopLeft() {
     mOrbitCenter.mY = centerY;
     mPos.mX = mOrbitCenter.mX;
     mPos.mY = mOrbitCenter.mY;
-    mPos.mX += data_02080304[(mAngle >> 4) * 2 + 1] << 5;
-    mPos.mY += data_02080304[(mAngle >> 4) * 2] << 5;
+    mPos.mX += FX_CosIdx(mAngle) << 5;
+    mPos.mY += FX_SinIdx(mAngle) << 5;
     mHandlerKind = 24;
     mHandlerFunc = &TileFollower::AdvanceLargeOrbitTopLeft;
 }
@@ -1969,15 +1969,15 @@ void TileFollower::AdvanceOrbitBottomLeft(s32 radius, s32 angleFactor) {
     prevPos.mY = mPos.mY;
     u16 prevAngle = mAngle;
     mAngle = prevAngle + MUL_FIXED12_ROUNDED(mSpeed, angleFactor);
-    s32 negatedSine = -data_02080304[(mAngle >> 4) * 2];
+    s32 negatedSine = -FX_SinIdx(mAngle);
     mVelocity.mX = MUL_FIXED12_ROUNDED(negatedSine, mSpeed);
-    s32 velocityCosine = data_02080304[(mAngle >> 4) * 2 + 1];
+    s32 velocityCosine = FX_CosIdx(mAngle);
     mVelocity.mY = MUL_FIXED12_ROUNDED(velocityCosine, mSpeed);
     mPos.mX = mOrbitCenter.mX;
     mPos.mY = mOrbitCenter.mY;
-    s32 posCosine = data_02080304[(mAngle >> 4) * 2 + 1];
+    s32 posCosine = FX_CosIdx(mAngle);
     mPos.mX += MUL_FIXED12_ROUNDED(posCosine, radius);
-    s32 posSine = data_02080304[(mAngle >> 4) * 2];
+    s32 posSine = FX_SinIdx(mAngle);
     mPos.mY += MUL_FIXED12_ROUNDED(posSine, radius);
     if (TryReverseOnBlock()) {
         mPos.mX = prevPos.mX;
@@ -2354,15 +2354,15 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
     prevPos.mY = mPos.mY;
     u16 prevAngle = mAngle;
     mAngle = prevAngle + MUL_FIXED12_ROUNDED(mSpeed, angleFactor);
-    s32 negatedSine = -data_02080304[(mAngle >> 4) * 2];
+    s32 negatedSine = -FX_SinIdx(mAngle);
     mVelocity.mX = MUL_FIXED12_ROUNDED(negatedSine, mSpeed);
-    s32 velocityCosine = data_02080304[(mAngle >> 4) * 2 + 1];
+    s32 velocityCosine = FX_CosIdx(mAngle);
     mVelocity.mY = MUL_FIXED12_ROUNDED(velocityCosine, mSpeed);
     mPos.mX = mOrbitCenter.mX;
     mPos.mY = mOrbitCenter.mY;
-    s32 posCosine = data_02080304[(mAngle >> 4) * 2 + 1];
+    s32 posCosine = FX_CosIdx(mAngle);
     mPos.mX += MUL_FIXED12_ROUNDED(posCosine, radius);
-    s32 posSine = data_02080304[(mAngle >> 4) * 2];
+    s32 posSine = FX_SinIdx(mAngle);
     mPos.mY += MUL_FIXED12_ROUNDED(posSine, radius);
     if (TryReverseOnBlock()) {
         mPos.mX = prevPos.mX;
@@ -2725,15 +2725,15 @@ void TileFollower::AdvanceOrbitTopRight(s32 radius, s32 angleFactor) {
     prevPos.mY = mPos.mY;
     u16 prevAngle = mAngle;
     mAngle = prevAngle + MUL_FIXED12_ROUNDED(mSpeed, angleFactor);
-    s32 negatedSine = -data_02080304[(mAngle >> 4) * 2];
+    s32 negatedSine = -FX_SinIdx(mAngle);
     mVelocity.mX = MUL_FIXED12_ROUNDED(negatedSine, mSpeed);
-    s32 velocityCosine = data_02080304[(mAngle >> 4) * 2 + 1];
+    s32 velocityCosine = FX_CosIdx(mAngle);
     mVelocity.mY = MUL_FIXED12_ROUNDED(velocityCosine, mSpeed);
     mPos.mX = mOrbitCenter.mX;
     mPos.mY = mOrbitCenter.mY;
-    s32 posCosine = data_02080304[(mAngle >> 4) * 2 + 1];
+    s32 posCosine = FX_CosIdx(mAngle);
     mPos.mX += MUL_FIXED12_ROUNDED(posCosine, radius);
-    s32 posSine = data_02080304[(mAngle >> 4) * 2];
+    s32 posSine = FX_SinIdx(mAngle);
     mPos.mY += MUL_FIXED12_ROUNDED(posSine, radius);
     if (TryReverseOnBlock()) {
         mPos.mX = prevPos.mX;
@@ -3101,15 +3101,15 @@ void TileFollower::AdvanceOrbitTopLeft(s32 radius, s32 angleFactor) {
     prevPos.mY = mPos.mY;
     u16 prevAngle = mAngle;
     mAngle = prevAngle + MUL_FIXED12_ROUNDED(mSpeed, angleFactor);
-    s32 negatedSine = -data_02080304[(mAngle >> 4) * 2];
+    s32 negatedSine = -FX_SinIdx(mAngle);
     mVelocity.mX = MUL_FIXED12_ROUNDED(negatedSine, mSpeed);
-    s32 velocityCosine = data_02080304[(mAngle >> 4) * 2 + 1];
+    s32 velocityCosine = FX_CosIdx(mAngle);
     mVelocity.mY = MUL_FIXED12_ROUNDED(velocityCosine, mSpeed);
     mPos.mX = mOrbitCenter.mX;
     mPos.mY = mOrbitCenter.mY;
-    s32 posCosine = data_02080304[(mAngle >> 4) * 2 + 1];
+    s32 posCosine = FX_CosIdx(mAngle);
     mPos.mX += MUL_FIXED12_ROUNDED(posCosine, radius);
-    s32 posSine = data_02080304[(mAngle >> 4) * 2];
+    s32 posSine = FX_SinIdx(mAngle);
     mPos.mY += MUL_FIXED12_ROUNDED(posSine, radius);
     if (TryReverseOnBlock()) {
         mPos.mX = prevPos.mX;
@@ -4192,14 +4192,14 @@ void TileFollower::AdvanceTileCenterOrbit() {
     prevPos.mY = mPos.mY;
     u16 prevAngle = mAngle;
     mAngle = prevAngle + MUL_FIXED12_ROUNDED(mSpeed, 0x517);
-    s32 negatedSine = -data_02080304[(mAngle >> 4) * 2];
+    s32 negatedSine = -FX_SinIdx(mAngle);
     mVelocity.mX = MUL_FIXED12_ROUNDED(negatedSine, mSpeed);
-    s32 cosine = data_02080304[(mAngle >> 4) * 2 + 1];
+    s32 cosine = FX_CosIdx(mAngle);
     mVelocity.mY = MUL_FIXED12_ROUNDED(cosine, mSpeed);
     mPos.mX = mOrbitCenter.mX;
     mPos.mY = mOrbitCenter.mY;
-    mPos.mX += data_02080304[(mAngle >> 4) * 2 + 1] << 3;
-    mPos.mY += data_02080304[(mAngle >> 4) * 2] << 3;
+    mPos.mX += FX_CosIdx(mAngle) << 3;
+    mPos.mY += FX_SinIdx(mAngle) << 3;
     if (TryReverseOnBlock()) {
         mPos.mX = prevPos.mX;
         mPos.mY = prevPos.mY;

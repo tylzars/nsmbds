@@ -263,7 +263,7 @@ void TitleCharacter::AdvanceShrinkAndIncreaseAngle() {
     mScale.z = shrunkScale;
     if (mStateFrames > TITLE_CHARACTER_ANGLE_DELAY_FRAMES) {
         mAngle += 0x180;
-        mPos.y = -0xa0000 - data_02080304[((u16) (s16) mAngle >> 4) * 2] * 0x14;
+        mPos.y = -0xa0000 - FX_SinIdx((u16) (s16) mAngle) * 0x14;
     }
     if (mAngle <= 0x5000) {
         return;
@@ -279,7 +279,7 @@ void TitleCharacter::AdvanceShrinkAndDecreaseAngle() {
     mScale.y = shrunkScale;
     mScale.z = shrunkScale;
     mAngle -= 0x140;
-    mPos.y = -0xa0000 - data_02080304[((u16) (s16) mAngle >> 4) * 2] * 0x14;
+    mPos.y = -0xa0000 - FX_SinIdx((u16) (s16) mAngle) * 0x14;
     if (mAngle >= -0x600) {
         return;
     }
@@ -343,7 +343,7 @@ void TitleCharacter::AdvanceGrowAndIncreaseAngle() {
     mScale.y = grownScale;
     mScale.z = grownScale;
     mAngle += 0x140;
-    mPos.y = -0xa0000 - data_02080304[((u16) (s16) mAngle >> 4) * 2] * 0x14;
+    mPos.y = -0xa0000 - FX_SinIdx((u16) (s16) mAngle) * 0x14;
     if (mAngle < 0x5000) {
         return;
     }
@@ -363,7 +363,7 @@ void TitleCharacter::AdvanceGrowAndDecreaseAngle() {
     if (mAngle < 0) {
         mAngle = 0;
     }
-    mPos.y = -0xa0000 - data_02080304[((u16) (s16) mAngle >> 4) * 2] * 0x14;
+    mPos.y = -0xa0000 - FX_SinIdx((u16) (s16) mAngle) * 0x14;
     if (mAngle > 0) {
         return;
     }
@@ -706,8 +706,8 @@ void TitleCharacter::AdvanceAroundCircleAndNotifyCreator() {
             mCreator->SetState(TITLE_SEQUENCE_STATE_TRANSITION_AFTER_FRAMES);
         }
     }
-    mPos.x = data_02080304[((u16) (s16) mAngle >> 4) * 2] * 0xf6 + 0xbb000;
-    mPos.y = -(data_02080304[((u16) (s16) mAngle >> 4) * 2 + 1] * 0xf6 + 0x181000);
+    mPos.x = FX_SinIdx((u16) (s16) mAngle) * 0xf6 + 0xbb000;
+    mPos.y = -(FX_CosIdx((u16) (s16) mAngle) * 0xf6 + 0x181000);
 }
 
 void TitleCharacter::StartMovingOnCreatorState() {
@@ -832,8 +832,8 @@ void TitleCharacter::AdvanceAroundCircle() {
     if (mAngle >= 0xc000) {
         mAngle = ANGLE_THREE_QUARTER_TURN;
     }
-    mPos.x = data_02080304[((u16) (s16) mAngle >> 4) * 2] * 0xf6 + 0xbb000;
-    mPos.y = -(data_02080304[((u16) (s16) mAngle >> 4) * 2 + 1] * 0xf6 + 0x181000);
+    mPos.x = FX_SinIdx((u16) (s16) mAngle) * 0xf6 + 0xbb000;
+    mPos.y = -(FX_CosIdx((u16) (s16) mAngle) * 0xf6 + 0x181000);
 }
 
 void TitleCharacter::SetState(s32 stateNumber) {

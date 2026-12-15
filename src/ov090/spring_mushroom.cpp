@@ -69,7 +69,7 @@ BOOL SpringMushroom::TryCreateModelsOrLocateTexture() {
 }
 
 void SpringMushroom::RefreshDisplacement() {
-    mDisplacement = MUL_FIXED12_ROUNDED(mSpringAmplitude, -data_02080304[(mSpringAngle >> 4) * 2]);
+    mDisplacement = MUL_FIXED12_ROUNDED(mSpringAmplitude, -FX_SinIdx(mSpringAngle));
 }
 
 void SpringMushroom::LaunchPlayersAndStartSpring() {
