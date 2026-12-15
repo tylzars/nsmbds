@@ -4,20 +4,20 @@
 
 extern u32 data_02097ec8;
 
-typedef struct Unk02097ed8 Unk02097ed8;
+typedef struct GameInfoBlock GameInfoBlock;
 typedef struct Unk02097ee8 Unk02097ee8;
 
 extern u8 gNextSeqNoFixed;
 extern void (*sSendVolatCallback)(u32);
 extern void (*sUnlockFunc)(void);
 extern void (*sLockFunc)(void *a);
-extern Unk02097ed8 *brecvBuffp;
+extern GameInfoBlock *brecvBuffp;
 extern u32 sSendVolatCallbackTimming;
 extern Unk02097ee8 mbss;
 
-extern Unk02097ed8 gGameInfoBlock;
+extern GameInfoBlock gGameInfoBlock;
 
-typedef struct Unk02077768 Unk02077768;
+typedef struct WMBssDesc WMBssDesc;
 
-extern Unk02077768 bssDescbuf;
-extern Unk02097ed8 data_02097fd0;
+extern WMBssDesc bssDescbuf;
+extern GameInfoBlock data_02097fd0;

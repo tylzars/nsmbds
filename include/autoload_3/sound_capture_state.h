@@ -6,6 +6,6 @@
 
 extern OSMessageQueue sMesgQ;
 extern OSMessage gCaptureMessageSlots[8];
-extern Unk0205e464 sCapParam;
-extern Unk0205e19c sEffectInfoBuffer[8];
+extern CaptureParam sCapParam;
+extern EffectInfo sEffectInfoBuffer[8];
 extern OSThread gCaptureThread;

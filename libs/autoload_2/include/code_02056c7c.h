@@ -22,11 +22,11 @@ extern s32 (*NNS_GfdDefaultFuncFreeTexVram)(void);
 extern Unk02056c7cA gFrmTexVramRanges[5];
 extern s32 (*NNS_GfdDefaultFuncFreePlttVram)(void);
 
-typedef struct Unk02057030A {
+typedef struct NNSGfdFrmPlttVramManager {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u32 mUnk_04;
     /* 08 */ u32 mUnk_08;
-} Unk02057030A;
+} NNSGfdFrmPlttVramManager;
 
 typedef struct Unk02057210A {
     /* 00 */ u32 mUnk_00;

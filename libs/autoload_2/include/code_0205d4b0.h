@@ -68,7 +68,7 @@ typedef struct Unk0205d6e4B {
 typedef enum { UNK_0205E464_A_0, UNK_0205E464_A_1 } Unk0205e464A;
 typedef enum { UNK_0205E464_B_0, UNK_0205E464_B_1 } Unk0205e464B;
 
-typedef struct Unk0205e464 {
+typedef struct CaptureParam {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -87,15 +87,15 @@ typedef struct Unk0205e464 {
     /* 3c */ NNSSndFader mUnk_3c;
     /* 4c */ s32 mUnk_4c;
     /* 50 */ s32 mUnk_50;
-} Unk0205e464;
+} CaptureParam;
 
-typedef struct Unk0205e19c {
-    /* 00 */ Unk0205e464 *mUnk_00;
+typedef struct EffectInfo {
+    /* 00 */ CaptureParam *mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ void *mUnk_0c;
     /* 10 */ void *mUnk_10;
-} Unk0205e19c;
+} EffectInfo;
 
 NNSSndSeqPlayer *AllocSeqPlayer(s32 priority);
 void ShutdownPlayer(NNSSndSeqPlayer *seq);

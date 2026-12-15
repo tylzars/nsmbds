@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-typedef struct Unk02077768 {
+typedef struct WMBssDesc {
     /* 00 */ u8 mUnk_00[4];
     /* 04 */ u8 mUnk_04[6];
     /* 0a */ u16 mUnk_0a;
@@ -21,7 +21,7 @@ typedef struct Unk02077768 {
     /* 4a */ u8 mUnk_4a;
     /* 4b */ u8 mUnk_4b;
     /* 4c */ u8 mUnk_4c[0x74];
-} Unk02077768;
+} WMBssDesc;
 
 typedef struct GameInfoEntry {
     /* 000 */ u8 mUnk_000[0x220];
@@ -44,7 +44,7 @@ typedef struct GameInfoEntry {
     /* 4b6 */ u8 mUnk_4b6[2];
     /* 4b8 */ u32 mUnk_4b8;
     /* 4bc */ struct GameInfoEntry *mUnk_4bc;
-    /* 4c0 */ Unk02077768 mUnk_4c0;
+    /* 4c0 */ WMBssDesc mUnk_4c0;
     /* 580 */ u32 mUnk_580;
     /* 584 */ u32 mUnk_584;
     /* 588 */ u16 mUnk_588;
@@ -175,13 +175,13 @@ void MBi_InitSendVolatBeacon(void);
 void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr);
 void MB_InitRecvGameInfoStatus(void);
 u32 MB_RecvGameInfoBeacon(u32 a, u16 b, void *c);
-u32 MBi_CheckMBParent(Unk02077768 *scanBlock);
-void MBi_SetSSIDToBssDesc(Unk02077768 *a, u32 b);
-s32 MBi_GetStoreElement(Unk02077768 *a, void (*b)(s32, void *, s32));
+u32 MBi_CheckMBParent(WMBssDesc *scanBlock);
+void MBi_SetSSIDToBssDesc(WMBssDesc *a, u32 b);
+s32 MBi_GetStoreElement(WMBssDesc *a, void (*b)(s32, void *, s32));
 void MBi_CheckCompleteGameInfoFlagments(s32 a, void (*b)(s32, void *, s32));
 void MB_CountGameInfoLifetime(void (*a)(s32, s32, s32), s32 b);
-void MBi_AnalyzeBeacon(Unk02077768 *scanBlock, s32 entryIndex, u16 value);
-void MBi_CheckTGID(Unk02077768 *newBlock, s32 entryIndex);
+void MBi_AnalyzeBeacon(WMBssDesc *scanBlock, s32 entryIndex, u16 value);
+void MBi_CheckTGID(WMBssDesc *newBlock, s32 entryIndex);
 
 #ifdef __cplusplus
 }

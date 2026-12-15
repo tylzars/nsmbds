@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-typedef struct Unk02057030A Unk02057030A;
+typedef struct NNSGfdFrmPlttVramManager NNSGfdFrmPlttVramManager;
 
 extern u16 frmExVramMan_;
-extern Unk02057030A s_managerState_;
+extern NNSGfdFrmPlttVramManager s_managerState_;

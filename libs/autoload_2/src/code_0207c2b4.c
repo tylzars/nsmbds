@@ -207,4 +207,4 @@ u8 MBi_SendRequestDataPiece(void *output, void *pieces) {
 
 u8 gLastPieceIndex;
 Unk0207c414 *req_buf;
-Unk0207c2b4 gPieceSizes;
+PieceSizes gPieceSizes;

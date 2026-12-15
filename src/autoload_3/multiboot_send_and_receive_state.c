@@ -4,12 +4,12 @@
 #include "code_02097ed8.h"
 
 u8 gNextSeqNoFixed;
-Unk02097ed8 *brecvBuffp;
+GameInfoBlock *brecvBuffp;
 void (*sUnlockFunc)(void);
 void (*sSendVolatCallback)(u32);
 void (*sLockFunc)(void *a);
 Unk02097edc *mbrsp;
 u32 sSendVolatCallbackTimming;
 Unk02097ee8 mbss;
-Unk02097ed8 gGameInfoBlock __attribute__((aligned(32)));
-Unk02077768 bssDescbuf __attribute__((aligned(32)));
+GameInfoBlock gGameInfoBlock __attribute__((aligned(32)));
+WMBssDesc bssDescbuf __attribute__((aligned(32)));

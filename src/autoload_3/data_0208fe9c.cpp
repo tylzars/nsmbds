@@ -2,4 +2,4 @@
 #include "code_02056c7c.h"
 
 u16 frmExVramMan_;
-Unk02057030A s_managerState_;
+NNSGfdFrmPlttVramManager s_managerState_;

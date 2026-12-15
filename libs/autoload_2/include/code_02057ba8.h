@@ -10,11 +10,11 @@ typedef struct NNSG3dResAnmHeader NNSG3dResAnmHeader;
 extern "C" {
 #endif
 
-typedef struct Unk02057e20A {
+typedef struct NNSG3dAnmObjInitFunc {
     /* 00 */ u8 mUnk_00;
     /* 02 */ u16 mUnk_02;
     /* 04 */ void (*mUnk_04)(NNSG3dAnmObj *, const NNSG3dResAnmHeader *, const NNSG3dResMdl *);
-} Unk02057e20A;
+} NNSG3dAnmObjInitFunc;
 
 extern NNSG3dFuncAnm NNS_G3dFuncAnmJntNsBcaDefault;
 extern NNSG3dFuncAnm NNS_G3dFuncAnmMatNsBmaDefault;

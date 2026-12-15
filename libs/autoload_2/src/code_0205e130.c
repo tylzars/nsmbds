@@ -61,7 +61,7 @@ void NNSi_SndCaptureInit(void) {
 }
 
 void NNSi_SndCaptureMain(void) {
-    Unk0205e464 *g = &sCapParam;
+    CaptureParam *g = &sCapParam;
     NNSSndFader *f;
     s32 t;
 
@@ -98,7 +98,7 @@ s32 NNSi_SndCaptureStart(s32 type, void *left, void *right, s32 length, s32 form
     s32 r7;
     s32 r6 = -1;
     u32 r5;
-    Unk0205e464 *t = &sCapParam;
+    CaptureParam *t = &sCapParam;
 
     DC_FlushRange(left, length);
     DC_FlushRange(right, length);
@@ -177,7 +177,7 @@ s32 NNSi_SndCaptureStart(s32 type, void *left, void *right, s32 length, s32 form
 }
 
 void NNSi_SndCaptureStop(void) {
-    Unk0205e464 *g = &sCapParam;
+    CaptureParam *g = &sCapParam;
     s32 f;
     s32 r;
 
@@ -209,7 +209,7 @@ void NNSi_SndCaptureStop(void) {
 }
 
 void NNSi_SndCaptureBeginSleep(void) {
-    Unk0205e464 *g = &sCapParam;
+    CaptureParam *g = &sCapParam;
     s32 r;
 
     if (g->mUnk_00 == 0) {
@@ -222,7 +222,7 @@ void NNSi_SndCaptureBeginSleep(void) {
 }
 
 void NNSi_SndCaptureEndSleep(void) {
-    Unk0205e464 *g = &sCapParam;
+    CaptureParam *g = &sCapParam;
 
     if (g->mUnk_00 == 0) {
         return;
@@ -236,12 +236,12 @@ void NNSi_SndCaptureEndSleep(void) {
 }
 
 void AlarmCallback(void *alarmArg) {
-    Unk0205e464 *arg = alarmArg;
+    CaptureParam *arg = alarmArg;
     u8 *p;
     u8 *q;
     s32 n;
     s32 off;
-    Unk0205e19c *e;
+    EffectInfo *e;
 
     n = arg->mUnk_18;
     off = n * arg->mUnk_1c;
@@ -272,9 +272,9 @@ void AlarmCallback(void *alarmArg) {
 }
 
 void func_0205e130(void) {
-    Unk0205e19c *m;
-    Unk0205e19c *q;
-    Unk0205e464 *g;
+    EffectInfo *m;
+    EffectInfo *q;
+    CaptureParam *g;
 
     while (1) {
         OS_ReceiveMessage(&sMesgQ, (OSMessage *) &m, 1);
@@ -288,6 +288,6 @@ void func_0205e130(void) {
 
 OSMessage gCaptureMessageSlots[8];
 OSMessageQueue sMesgQ;
-Unk0205e464 sCapParam;
-Unk0205e19c sEffectInfoBuffer[8];
+CaptureParam sCapParam;
+EffectInfo sEffectInfoBuffer[8];
 OSThread gCaptureThread;

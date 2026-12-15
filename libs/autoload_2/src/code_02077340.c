@@ -652,12 +652,12 @@ void MB_InitRecvGameInfoStatus(void) {
 
 u32 MB_RecvGameInfoBeacon(u32 a, u16 b, void *c) {
     s32 d;
-    Unk02097ed8 *e;
+    GameInfoBlock *e;
     if (MBi_CheckMBParent(c) == 0) {
         return 0;
     }
     MIi_CpuCopy16(c, &bssDescbuf, 0xc0);
-    e = (Unk02097ed8 *) (&data_02097fd0);
+    e = (GameInfoBlock *) (&data_02097fd0);
     c = &bssDescbuf;
     brecvBuffp = &data_02097fd0;
     if (MBi_calc_cksum(&e->mUnk_08, 0x68) != 0) {
@@ -672,25 +672,25 @@ u32 MB_RecvGameInfoBeacon(u32 a, u16 b, void *c) {
     return 1;
 }
 
-u32 MBi_CheckMBParent(Unk02077768 *scanBlock) {
+u32 MBi_CheckMBParent(WMBssDesc *scanBlock) {
     if ((scanBlock->mUnk_4b & 2) == 0 || scanBlock->mUnk_40 != 1) {
         return 0;
     }
     return 1;
 }
 
-void MBi_SetSSIDToBssDesc(Unk02077768 *a, u32 b) {
+void MBi_SetSSIDToBssDesc(WMBssDesc *a, u32 b) {
     a->mUnk_0a = 0x20;
     a->mUnk_0c = b;
     a->mUnk_0e = (b & -0x10000) >> 16;
     a->mUnk_10 = a->mUnk_48;
 }
 
-s32 MBi_GetStoreElement(Unk02077768 *a, void (*b)(s32, void *, s32)) {
+s32 MBi_GetStoreElement(WMBssDesc *a, void (*b)(s32, void *, s32)) {
     s32 i;
     GameInfoEntry *f;
     u16 e;
-    Unk02097ed8 *d;
+    GameInfoBlock *d;
     Unk02077340G *c;
     c = mbrsp;
     d = brecvBuffp;
@@ -800,7 +800,7 @@ void MB_CountGameInfoLifetime(void (*a)(s32, s32, s32), s32 b) {
     }
 }
 
-void MBi_AnalyzeBeacon(Unk02077768 *scanBlock, s32 entryIndex, u16 value) {
+void MBi_AnalyzeBeacon(WMBssDesc *scanBlock, s32 entryIndex, u16 value) {
     GameInfoEntry *d;
 
     MBi_CheckTGID(scanBlock, entryIndex);
@@ -830,7 +830,7 @@ void MBi_AnalyzeBeacon(Unk02077768 *scanBlock, s32 entryIndex, u16 value) {
     }
 }
 
-void MBi_CheckTGID(Unk02077768 *newBlock, s32 entryIndex) {
+void MBi_CheckTGID(WMBssDesc *newBlock, s32 entryIndex) {
     if (newBlock->mUnk_48 == mbrsp->mUnk_10[entryIndex].mUnk_4c0.mUnk_48) {
         return;
     }

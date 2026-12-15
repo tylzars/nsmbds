@@ -74,8 +74,8 @@ void OSi_EnterDmaCallback(u32 dmaNo, void (*callback)(u32), u32 arg) {
     u32 d;
     u32 e;
     s32 f;
-    Unk027e0058 *g;
-    Unk027e0058 *h;
+    OSIrqCallbackInfo *g;
+    OSIrqCallbackInfo *h;
     h = OSi_IrqCallbackInfo;
     h += dmaNo;
     g = &OSi_IrqCallbackInfo[dmaNo];

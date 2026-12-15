@@ -11,7 +11,7 @@ typedef struct Unk0206054cE {
     /* 04 */ s32 mUnk_04;
 } Unk0206054cE;
 
-typedef struct Unk02085638 {
+typedef struct CallbackInfo {
     /* 00 */ s32 mUnk_00;
     /* 04 */ void (*mUnk_04)();
     /* 08 */ void (*mUnk_08)();
@@ -22,14 +22,14 @@ typedef struct Unk02085638 {
         /* 18 */ Unk0206054cE mUnk_18[24];
         /* 18 */ s32 mUnk_18_w[48];
     };
-} Unk02085638;
+} CallbackInfo;
 
 void NNSi_SndArcStrmMain(void);
 void MonoProc(s16 *a, s16 *b, u32 c);
-void HeadphoneProc(s16 *bufferL, s16 *bufferR, u32 len, Unk02085638 *info);
-void SurroundProc(s16 *bufferL, s16 *bufferR, u32 len, Unk02085638 *info);
+void HeadphoneProc(s16 *bufferL, s16 *bufferR, u32 len, CallbackInfo *info);
+void SurroundProc(s16 *bufferL, s16 *bufferR, u32 len, CallbackInfo *info);
 void NothingProc(void);
-void EffectCallback(void *bufferL, void *bufferR, s32 len, s32 format, Unk02085638 *arg);
+void EffectCallback(void *bufferL, void *bufferR, s32 len, s32 format, CallbackInfo *arg);
 void NNS_SndCaptureChangeOutputEffect(s32 type);
 void NNS_SndCaptureStopOutputEffect(void);
 s32 NNS_SndCaptureStartOutputEffect(void *buffer, void *bufSize, s32 type);

@@ -44,7 +44,7 @@ typedef struct Unk02078f50 {
     /* 600 */ Unk02078f50E mUnk_600[16];
 } Unk02078f50;
 
-typedef struct Unk02098060 {
+typedef struct ScanParam {
     /* 00 */ u8 *mUnk_00;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
@@ -55,7 +55,7 @@ typedef struct Unk02098060 {
     /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 mUnk_0d;
     /* 0e */ u8 mUnk_0e[18];
-} Unk02098060;
+} ScanParam;
 
 extern u16 mbi_life_table_no;
 extern u16 mbi_life_cam;

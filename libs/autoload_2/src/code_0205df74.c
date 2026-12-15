@@ -78,4 +78,4 @@ void ShutdownStrm(NNSSndStrm *stream) {
 }
 
 NNSFndList sStrmList;
-Unk020934d0 sStrmChannel[16];
+NNSSndStrmChannel sStrmChannel[16];

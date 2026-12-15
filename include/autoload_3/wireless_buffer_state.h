@@ -6,5 +6,5 @@
 
 extern u16 gDmaNo;
 extern void *wmBuf;
-extern Unk02098060 gScanParams;
+extern ScanParam gScanParams;
 extern Unk0209804c *mbc;

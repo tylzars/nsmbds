@@ -12,7 +12,7 @@ typedef struct Unk02097ed8R {
     /* 01 */ u8 mUnk_01[21];
 } Unk02097ed8R;
 
-typedef struct Unk02097ed8 {
+typedef struct GameInfoBlock {
     /* 00 */ u32 mUnk_00;
     /* 04 */ u8 mUnk_04a : 2;
     /* 04 */ u8 mUnk_04b : 6;
@@ -29,7 +29,7 @@ typedef struct Unk02097ed8 {
     /* 0e */ u16 mUnk_0e;
     /* 10 */ Unk02097ed8R mUnk_10[4];
     /* 68 */ u8 mUnk_68[8];
-} Unk02097ed8;
+} GameInfoBlock;
 
 #ifdef __cplusplus
 }

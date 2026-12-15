@@ -144,11 +144,11 @@ typedef struct Unk0207c414 {
     /* 1e0 */ u32 mUnk_1e0[15];
 } Unk0207c414;
 
-typedef struct Unk0207c2b4 {
+typedef struct PieceSizes {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-} Unk0207c2b4;
+} PieceSizes;
 
 typedef struct Unk0207c81c {
     /* 00 */ u32 mUnk_00;

@@ -11,7 +11,7 @@
 #include "code_0205d4b0.h"
 #include "code_02067510.h"
 #include "code_02066e98.h"
-Unk02085638 sCallbackInfo = {-1};
+CallbackInfo sCallbackInfo = {-1};
 
 extern s32 NNS_SndCaptureStartEffect(void *buffer, s32 bufSize, s32 format, s32 rate, s32 interval,
                                      void (*callback)(void *buffer, void *bufSize, s32 format, s32 rate,
@@ -67,7 +67,7 @@ void NNS_SndCaptureChangeOutputEffect(s32 type) {
     SNDi_SetSurroundDecay(0x3000);
 }
 
-void EffectCallback(void *bufferL, void *bufferR, s32 len, s32 format, Unk02085638 *arg) {
+void EffectCallback(void *bufferL, void *bufferR, s32 len, s32 format, CallbackInfo *arg) {
     if (arg->mUnk_08 != 0) {
         arg->mUnk_08(bufferL, bufferR, len, format, arg->mUnk_0c);
     }
@@ -81,7 +81,7 @@ void EffectCallback(void *bufferL, void *bufferR, s32 len, s32 format, Unk020856
 
 void NothingProc(void) {}
 
-void SurroundProc(s16 *bufferL, s16 *bufferR, u32 len, Unk02085638 *info) {
+void SurroundProc(s16 *bufferL, s16 *bufferR, u32 len, CallbackInfo *info) {
     s16 t[2];
     s32 n;
     s32 i;
@@ -152,7 +152,7 @@ void SurroundProc(s16 *bufferL, s16 *bufferR, u32 len, Unk02085638 *info) {
     }
 }
 
-void HeadphoneProc(s16 *bufferL, s16 *bufferR, u32 len, Unk02085638 *info) {
+void HeadphoneProc(s16 *bufferL, s16 *bufferR, u32 len, CallbackInfo *info) {
     u32 n;
     u32 m;
     s32 j;

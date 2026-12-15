@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-typedef struct Unk027e0414 {
+typedef struct MIiGXDmaParams {
     /* 00 */ vu32 mUnk_00;
     /* 04 */ u32 mUnk_04;
     /* 08 */ u8 *mUnk_08;
@@ -15,9 +15,9 @@ typedef struct Unk027e0414 {
     /* 14 */ u32 mUnk_14;
     /* 18 */ u32 mUnk_18;
     /* 1c */ void (*mUnk_1c)(u32 a);
-} Unk027e0414;
+} MIiGXDmaParams;
 
-extern Unk027e0414 MIi_GXDmaParams;
+extern MIiGXDmaParams MIi_GXDmaParams;
 extern u8 gCaptureThreadStack[1024];
 extern s32 sCurEffectInfo;
 extern s32 sIsThreadCreated;

@@ -7,7 +7,7 @@
 
 void OS_SetIrqFunction(u32 intrBit, void (*function)(u32)) {
     s32 i;
-    Unk027e0058 *p;
+    OSIrqCallbackInfo *p;
 
     for (i = 0; i < 22; i++, intrBit >>= 1) {
         if ((intrBit & 1) != 0) {
