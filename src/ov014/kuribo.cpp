@@ -363,7 +363,7 @@ void Kuribo::ResolveBoundsContacts() {
             if (!IsCurrentFuncEqualForBoundsContacts(&mCurrentFunc, &throwFunc)) {
                 KuriboFn carryFunc = HandlerFor(HANDLER_HURT_CARRY_PLAYER_FROM_RESOLVE_BOUNDS_CONTACTS_POWER_TINY);
                 if (!IsCurrentFuncEqualForBoundsContacts(&mCurrentFunc, &carryFunc)) {
-                    if ((groupOneRider->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+                    if ((groupOneRider->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                         Vector *pos = &groupOneRider->mPos;
                         riderPosition.x = pos->x;
                         riderPosition.y = pos->y;
@@ -381,7 +381,7 @@ void Kuribo::ResolveBoundsContacts() {
                     StartSquashAndRepelPlayerUp(groupOneRider, 1);
                 }
             }
-        } else if ((groupOneRider->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+        } else if ((groupOneRider->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
             KuriboFn groundPoundThrowFunc =
                 HandlerFor(HANDLER_HURT_THROW_PLAYER_AWAY_FROM_RESOLVE_BOUNDS_CONTACTS_GROUND_POUND_DIVE);
             if (!IsCurrentFuncEqualForBoundsContacts(&mCurrentFunc, &groundPoundThrowFunc)) {
@@ -412,7 +412,7 @@ void Kuribo::ResolveBoundsContacts() {
                 if (groupOneRider->mVelocity.y < 0) {
                     groupOneRider->TryJumpWithSpeed(0x4000, 0, 1, 1, 0);
                 }
-                if ((groupOneRider->mUnk_77c & 0x80000000) == 0) {
+                if ((groupOneRider->mActionFlags & PLAYER_FLAG_THROWN_AWAY) == 0) {
                     groupOneRider->TryJumpWithSpeed(0x4000, 0, 1, 1, 0);
                 }
                 return;
@@ -1137,13 +1137,13 @@ BOOL Kuribo::AdvanceHurtThrowPlayerAway(s32 funcArgument) {
         slotPlayer->mPos.x = slotPlayerX;
         slotPlayer->mPos.y = newPosY;
         slotPlayer->mPos.z = slotPlayerZ;
-        slotPlayer->mUnk_77c |= 0x80000000;
+        slotPlayer->mActionFlags |= PLAYER_FLAG_THROWN_AWAY;
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mModel.StartAnimation(2, 0x40000000, 0x800, 0);
         mKuriboNsbtp.StartAnimation(4, 0x40000000, 0x800, 0);
         mResumeFunc = HandlerFor(HANDLER_FLIP_FACING_AND_ROTATE_FROM_HURT_THROW_PLAYER_AWAY_RESUME);
     } else if (step == -1) {
-        GetObjectBySlot(mThrownPlayerSlot)->mUnk_778 &= ~PLAYER_FLAG_FAST_RISE;
+        GetObjectBySlot(mThrownPlayerSlot)->mMotionFlags &= ~PLAYER_FLAG_FAST_RISE;
     } else {
         AdvanceVelocityY();
         AdvancePositionByAngle();

@@ -73,7 +73,7 @@ void BulgeCurveBlock::RecordContactAndScoreChain(BulgeCurveBlock *self, Collider
             self->mBreakCodes[contactSlot] = BLOCK_BREAK_CODE_CONTACT_BY_GIANT;
             self->mIsBreakPending = 1;
         }
-        if ((player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+        if ((player->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
             self->mStrikeKind = BLOCK_STRIKE_KIND_GROUND_POUND_DIVE;
         }
     }

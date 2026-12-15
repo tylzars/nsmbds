@@ -1804,7 +1804,7 @@ BOOL Chorotank::AdvanceNormalState() {
     mScrollLimitTracker.Update();
     if (mIntroTimer != 0) {
         SlotPlayer *slotPlayer = GetObjectBySlot(0);
-        slotPlayer->mUnk_77c |= 0x80;
+        slotPlayer->mActionFlags |= PLAYER_FLAG_INPUT_CLEARED;
         mIntroTimer--;
         if (mIntroTimer == 0) {
             gIsChorotankIntroActive = 0;
@@ -2130,7 +2130,7 @@ void Chorotank::ReactToPlayerAttack() {
 void Chorotank::ReactToGroundPoundDive() {
     SlotPlayer *slotPlayer = GetObjectBySlot(mOwnerSlot);
     PlaneVector scoreOffset;
-    if (slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+    if (slotPlayer->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) {
         StartSoundId(SE_EMY_BOSS_HIP, &mPos);
     }
     slotPlayer->mMoveSpeed = gChorotankMoveSpeedBySide[mContactSide ^ 1];
@@ -2184,7 +2184,7 @@ void Chorotank::StartDefeatByGiant() {
     SetCurrentFunc(&Chorotank::AdvanceDefeatFinish);
     SetChoropuCurrentFunc(HandlerForGroup1(HANDLER_ADVANCE_CHOROPU_BLOWN_OFF));
     StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
-    if (slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+    if (slotPlayer->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) {
         StartSoundId(SE_EMY_BOSS_HIP, &mPos);
     }
 }
@@ -2244,7 +2244,7 @@ void ResolveBodyTopContact(Chorotank *chorotank, ColliderObject *contactObject) 
         if (slotPlayer->mVelocity.y >= 0) {
             return;
         }
-        if (slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+        if (slotPlayer->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) {
             Vector effectPosition;
             s32 chorotankY = chorotank->mPos.y;
             s32 chorotankX = chorotank->mPos.x;

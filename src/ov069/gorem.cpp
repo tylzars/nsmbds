@@ -121,7 +121,7 @@ void Gorem::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObj
             absDoubledOverlapRow = -absDoubledOverlapRow;
         }
         if (absDoubledOverlapRow < 0x8000) {
-            if (reactiveObject->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+            if (reactiveObject->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) {
                 RequestStomp(reactiveObject);
             }
             return;
@@ -242,7 +242,7 @@ void RequestRemoveHeadOnContact(Gorem *gorem, SlotPlayer *slotPlayer) {
     if (power == 4) {
         return;
     }
-    if ((slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+    if ((slotPlayer->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
         if (power == 0) {
             gorem->mRemoveHeadRequest = 0x10;
         } else {
@@ -341,7 +341,7 @@ void Gorem::EndIfPlayerCrushes() {
             mPlayerContactTimer = 8;
             s8 power = player->mPower;
             if (power != 4) {
-                if ((player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+                if ((player->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                     if (mRemoveHeadTimer == 0) {
                         crusherCount++;
                         mOwnerSlot = player->mOwnerSlot;

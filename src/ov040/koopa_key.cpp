@@ -114,7 +114,7 @@ BOOL KoopaKey::EnterCarriedStateOnContact() {
             slotPlayer = GetObjectBySlot(gSharedSlotIndex);
         }
         StartSoundId(SE_OBJ_KEY_APP, &mPos);
-        slotPlayer->mUnk_780 = slotPlayer->mUnk_780 | 0x800000;
+        slotPlayer->mStatusFlags = slotPlayer->mStatusFlags | PLAYER_FLAG_START_BOSS_KEY_GET;
         Vector moveTargetPos(mPos);
         SetMoveTargetPosFromVector(&moveTargetPos);
     }

@@ -221,7 +221,7 @@ void SandWorm::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactive
         }
         u32 isPowerFourGroundPoundDive = 0;
         if (IsValueEqual(playerPower, 4)) {
-            if ((reactiveObject->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+            if ((reactiveObject->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                 isPowerFourGroundPoundDive = 1;
             }
             mStompSoundId = -1;
@@ -1224,12 +1224,12 @@ BOOL SandWorm::AdvanceThrowPlayerAway() {
         slotPlayer->mPos.x = playerX;
         slotPlayer->mPos.y = y;
         slotPlayer->mPos.z = z;
-        slotPlayer->mUnk_77c |= 0x80000000;
+        slotPlayer->mActionFlags |= PLAYER_FLAG_THROWN_AWAY;
         mVelocity.x = 0;
         mVelocity.y = 0x3000;
     } else if (currentFuncStep == FUNC_STEP_EXIT) {
         SlotPlayer *slotPlayer = GetObjectBySlot(mThrownSlot);
-        slotPlayer->mUnk_778 &= ~PLAYER_FLAG_FAST_RISE;
+        slotPlayer->mMotionFlags &= ~PLAYER_FLAG_FAST_RISE;
         AddPartColliders();
     } else {
         u32 reachedStartY = 0;

@@ -117,7 +117,7 @@ void Killer::StartPlayerStompJump(SlotPlayer *player, s32 inputAmount) {
     } else if (IsSpeedTableIndexOne(player)) {
         scaledAmount = ((s64) scaledAmount * 0xd80 + 0x800) >> 12;
     }
-    if (player->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) {
+    if (player->mMotionFlags & PLAYER_FLAG_SPIN_JUMP) {
         Vector burstPosition(player->mPos.x, player->mPos.y, 0x200000);
         CreateEmitterAt(0xf5, &burstPosition);
         CreateEmitterAt(0xf6, &burstPosition);
@@ -292,7 +292,7 @@ BOOL Killer::TryResolveSlopeLineContacts() {
     }
     if ((u32) (seen - 1) <= 1) {
         if (seen == 1) {
-            if (kindOneObject->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+            if (kindOneObject->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) {
                 if (kindOneObject->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                     ResolvePlayerStomp(kindOneObject, 0x480, 0);
                     Killer::ReactToStomp();
@@ -309,7 +309,7 @@ BOOL Killer::TryResolveSlopeLineContacts() {
                 } else if (IsSpeedTableIndexOne(kindOneObject)) {
                     scaledAmount = ((s64) scaledAmount * 0xd80 + 0x800) >> 12;
                 }
-                if (kindOneObject->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) {
+                if (kindOneObject->mMotionFlags & PLAYER_FLAG_SPIN_JUMP) {
                     Vector burstPosition(kindOneObject->mPos.x, kindOneObject->mPos.y, 0x200000);
                     CreateEmitterAt(0xf5, &burstPosition);
                     CreateEmitterAt(0xf6, &burstPosition);

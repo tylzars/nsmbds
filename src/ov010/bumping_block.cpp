@@ -66,7 +66,7 @@ void BumpingBlock::RecordContactSlotAndStrikeObject(BumpingBlock *block, Collide
         }
         block->mContactSlots[slot] = slot;
         block->mUnk_416[slot] = 1;
-        if (player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+        if (player->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) {
             block->mContactKind = BUMPING_BLOCK_CONTACT_GROUND_POUND_DIVE;
         }
     }
@@ -129,7 +129,7 @@ void BumpingBlock::RecordContactSlotAndMarkContent(BumpingBlock *block, Collider
         }
         block->mContactSlots[slot] = slot;
         block->mUnk_416[slot] = 1;
-        if (player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+        if (player->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) {
             block->mContactKind = BUMPING_BLOCK_CONTACT_GROUND_POUND_DIVE;
         }
     }

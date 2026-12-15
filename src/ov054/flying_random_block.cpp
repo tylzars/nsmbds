@@ -407,7 +407,7 @@ void ResolveFlyingRandomTopContact(FlyingRandomBlock *flyingRandomBlock, SlotPla
     switch (slotPlayer->mKindNumber) {
         case PROCESS_KIND_SLOT_PLAYER: {
             flyingRandomBlock->mStrikerSlot = slotPlayer->mOwnerSlot;
-            if ((slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+            if ((slotPlayer->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                 BOOL isGiant = slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
                 if (isGiant == 0) {
                     flyingRandomBlock->TryStartStrike(0xc0000);

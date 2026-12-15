@@ -139,10 +139,10 @@ BOOL PotKoopaJr::AdvanceTiltBonesUntilPlayerNear(s32 funcArgument) {
                 horizontalDistance = -horizontalDistance;
             }
             if (horizontalDistance <= 160) {
-                nearestPlayerPtr->mUnk_77c = nearestPlayerPtr->mUnk_77c | 0x80;
+                nearestPlayerPtr->mActionFlags = nearestPlayerPtr->mActionFlags | PLAYER_FLAG_INPUT_CLEARED;
                 nearestPlayerPtr->mMoveSpeed = 0;
                 if ((nearestPlayerPtr->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
-                    nearestPlayerPtr->mUnk_784 = nearestPlayerPtr->mUnk_784 | 1;
+                    nearestPlayerPtr->mExtraFlags = nearestPlayerPtr->mExtraFlags | PLAYER_FLAG_FROM_POT_KOOPA_JR;
                     nearestPlayerPtr->StartGoalJumpSurpriseOrFacingZero(1);
                     gCourseGateFlags = gCourseGateFlags | 1;
                     StopSeqAndClearRequest(FRAMES_PER_SECOND / 2);

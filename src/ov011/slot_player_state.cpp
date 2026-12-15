@@ -269,7 +269,7 @@ SlotPlayerState::~SlotPlayerState() {}
 s16 SlotPlayerState::ComputeFacingAngle(s32 facingIndex) {
     switch (mPower) {
         case SLOT_PLAYER_STATE_POWER_BLUE_SHELL:
-            if (mUnk_77c & PLAYER_FLAG_CARRYING) {
+            if (mActionFlags & PLAYER_FLAG_CARRYING) {
                 return gDefaultFacingAngles[facingIndex];
             }
             return gBlueShellFacingAngles[facingIndex];
@@ -542,7 +542,7 @@ void SlotPlayerState::CreateEmitterPair() {
 BOOL SlotPlayerState::TryJumpWithSpeedIgnoreJumpKey(s32 jumpSpeed, s16 noGravityFrames, u8 soundFlag, u8 refreshChain,
                                                     s8 jumpKind) {
     if (TryJumpWithSpeed(jumpSpeed, noGravityFrames, soundFlag, refreshChain, jumpKind)) {
-        mUnk_780 |= 0x2000;
+        mStatusFlags |= PLAYER_FLAG_IGNORE_JUMP_KEY;
         return TRUE;
     }
     return FALSE;
@@ -551,7 +551,7 @@ BOOL SlotPlayerState::TryJumpWithSpeedIgnoreJumpKey(s32 jumpSpeed, s16 noGravity
 BOOL SlotPlayer::TryJumpWithSpeedAlwaysRiseBands(s32 jumpSpeed, s16 noGravityFrames, u8 soundFlag, u8 refreshChain,
                                                  s8 jumpKind) {
     if (TryJumpWithSpeed(jumpSpeed, noGravityFrames, soundFlag, refreshChain, jumpKind)) {
-        mUnk_780 |= 0x40000;
+        mStatusFlags |= PLAYER_FLAG_ALWAYS_RISE_BANDS;
         return TRUE;
     }
     return FALSE;
@@ -560,14 +560,14 @@ BOOL SlotPlayer::TryJumpWithSpeedAlwaysRiseBands(s32 jumpSpeed, s16 noGravityFra
 BOOL SlotPlayerState::TryJumpWithSpeedAndFlagFastRise(s32 jumpSpeed, s16 noGravityFrames, u8 soundFlag, u8 refreshChain,
                                                       s8 jumpKind) {
     if (TryJumpWithSpeed(jumpSpeed, noGravityFrames, soundFlag, refreshChain, jumpKind)) {
-        mUnk_778 |= PLAYER_FLAG_FAST_RISE;
+        mMotionFlags |= PLAYER_FLAG_FAST_RISE;
         return TRUE;
     }
     return FALSE;
 }
 
 BOOL TryUnlinkObject(SlotPlayer *slotPlayer, ColliderObject *reactiveObject) {
-    slotPlayer->mUnk_77c &= ~PLAYER_FLAG_CARRYING;
+    slotPlayer->mActionFlags &= ~PLAYER_FLAG_CARRYING;
     if (IsSameReactiveObject(slotPlayer->mLinkedObject, reactiveObject)) {
         slotPlayer->LinkObject(NULL);
         return TRUE;
@@ -586,12 +586,12 @@ void TryAddClampedPosX(SlotPlayer *slotPlayer, s32 delta) {
 
 BOOL TryAddPosXAndFlagDirection(SlotPlayer *slotPlayer, s32 delta) {
     if (delta < 0) {
-        slotPlayer->mUnk_778 |= PLAYER_FLAG_ADDED_X_NEGATIVE;
+        slotPlayer->mMotionFlags |= PLAYER_FLAG_ADDED_X_NEGATIVE;
         if (delta < -0xf000) {
             delta = -0xf000;
         }
     } else if (delta > 0) {
-        slotPlayer->mUnk_778 |= PLAYER_FLAG_ADDED_X_POSITIVE;
+        slotPlayer->mMotionFlags |= PLAYER_FLAG_ADDED_X_POSITIVE;
         if (delta > 0xf000) {
             delta = 0xf000;
         }
@@ -644,11 +644,11 @@ Vector GetSlotPlayerNodePosRaised(SlotPlayer *slotPlayer) {
 }
 
 void SlotPlayerState::ClearEShockFlag() {
-    mUnk_780 &= ~0x200;
+    mStatusFlags &= ~PLAYER_FLAG_E_SHOCK;
 }
 
 s32 GetBlueShellSlideKind(SlotPlayer *collider) {
-    if (collider->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) {
+    if (collider->mMotionFlags & PLAYER_FLAG_IN_BLUE_SHELL) {
         if (collider->mTargetSpeed != 0) {
             return 2;
         }
@@ -728,18 +728,18 @@ BOOL SlotPlayerState::TryRequestPower(s32 power) {
 void SlotPlayerState::NopAfterTryRequestAllowedPower() {}
 
 void SlotPlayerState::SetInvincibleDrawFlag() {
-    mUnk_780 |= 0x20;
+    mStatusFlags |= PLAYER_FLAG_INVINCIBLE_DRAW;
 }
 
 void SlotPlayerState::ClearInvincibleDrawFlag() {
-    if (mUnk_780 & 0x20) {
-        mUnk_780 &= ~0x20;
+    if (mStatusFlags & PLAYER_FLAG_INVINCIBLE_DRAW) {
+        mStatusFlags &= ~PLAYER_FLAG_INVINCIBLE_DRAW;
     }
 }
 
 void SlotPlayerState::ApplyMaterialTextureIdsIfFlagSet() {
-    if (mUnk_780 & 0x40) {
-        mUnk_780 &= ~0x40;
+    if (mStatusFlags & PLAYER_FLAG_APPLY_MATERIAL_TEXTURE_IDS) {
+        mStatusFlags &= ~PLAYER_FLAG_APPLY_MATERIAL_TEXTURE_IDS;
         mCharacterModel.ApplyMaterialTextureIds();
     }
 }
@@ -806,14 +806,14 @@ void SlotPlayerState::RequestSoundForCurrentSlot(s32 request) {
     if (IsLinkSessionKindSet() && request == 3) {
         return;
     }
-    mUnk_77c |= PLAYER_FLAG_SOUND_REQUESTED;
+    mActionFlags |= PLAYER_FLAG_SOUND_REQUESTED;
     SetSoundRequest(request);
     mSoundRequest = request;
 }
 
 void SlotPlayerState::ClearOwnSoundRequest() {
-    if (mUnk_77c & PLAYER_FLAG_SOUND_REQUESTED) {
-        mUnk_77c &= ~PLAYER_FLAG_SOUND_REQUESTED;
+    if (mActionFlags & PLAYER_FLAG_SOUND_REQUESTED) {
+        mActionFlags &= ~PLAYER_FLAG_SOUND_REQUESTED;
         RequestSoundEndIfLastRequest(mSoundRequest);
     }
 }

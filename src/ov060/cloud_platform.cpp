@@ -79,7 +79,7 @@ void CloudPlatform::UpdateSinkTargets() {
             SlotPlayerState *player = (SlotPlayerState *) riderObject;
             if (player->mGroup == 1) {
                 s8 power = player->mPower;
-                u32 playerFlags = player->mUnk_778;
+                u32 playerFlags = player->mMotionFlags;
                 BOOL isTiny = power == 4;
                 u32 diveFlag = playerFlags & PLAYER_FLAG_GROUND_POUND_DIVE;
                 if (isTiny == 0 || diveFlag != 0) {

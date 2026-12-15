@@ -239,11 +239,11 @@ BOOL WAwa::AdvanceScaleCycleThenShrink() {
                 if (mTimer >= 16) {
                     if (mPushedSlotsDuringTimer[0] >= 0) {
                         SlotPlayer *firstSlotPlayer = GetObjectBySlot(0);
-                        firstSlotPlayer->mUnk_77c |= 0x80;
+                        firstSlotPlayer->mActionFlags |= PLAYER_FLAG_INPUT_CLEARED;
                     }
                     if (mPushedSlotsDuringTimer[1] >= 0) {
                         SlotPlayer *secondSlotPlayer = GetObjectBySlot(1);
-                        secondSlotPlayer->mUnk_77c |= 0x80;
+                        secondSlotPlayer->mActionFlags |= PLAYER_FLAG_INPUT_CLEARED;
                     }
                 }
             }

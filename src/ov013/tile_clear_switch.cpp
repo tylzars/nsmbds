@@ -251,7 +251,7 @@ BOOL TileClearSwitch::AdvanceClearTilesAndCameraByStep(s32 handlerArg) {
                     } else {
                         StartZoomChange(0xc00, 30, 0, 0);
                     }
-                    GetObjectBySlot(0)->mUnk_780 |= 0x800000;
+                    GetObjectBySlot(0)->mStatusFlags |= PLAYER_FLAG_START_BOSS_KEY_GET;
                     mTimer = 80;
                     mStep = TILE_CLEAR_SWITCH_BRANCH_ON_END_FLAG;
                 }

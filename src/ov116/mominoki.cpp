@@ -319,7 +319,7 @@ BOOL Mominoki::AdvanceFallState(s32 funcArgument) {
         } else if (mContactPlayer != NULL) {
             if ((mContactPlayer->mContactFlags & 1) != 0) {
                 SetCurrentFunc(&Mominoki::AdvanceShrinkYukiState, 0);
-            } else if ((mContactPlayer->mUnk_780 & 0x10000) == 0) {
+            } else if ((mContactPlayer->mStatusFlags & PLAYER_FLAG_BURIED) == 0) {
                 {
                     Vector emitterPos(mYukiPos.x, mYukiPos.y, 0x200000);
                     CreateEmitterAt(150, &emitterPos);
@@ -478,7 +478,7 @@ BOOL Mominoki::AdvanceHoldThenNoYuki(s32 funcArgument) {
             }
         }
         if (mContactPlayer != NULL) {
-            if ((mContactPlayer->mUnk_780 & 0x10000) == 0) {
+            if ((mContactPlayer->mStatusFlags & PLAYER_FLAG_BURIED) == 0) {
                 Vector emitterPos(mYukiPos.x, mYukiPos.y, 0x200000);
                 CreateEmitterAt(150, &emitterPos);
                 CreateEmitterAt(151, &emitterPos);

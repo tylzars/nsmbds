@@ -212,8 +212,8 @@ BOOL Battan::ResolveTiltedContactWithSlot(s32 slot) {
             BurstAddScoreAndHideForSlot(slot);
             AddGaugeValueClamped((s8) slot, 10);
         } else if ((resultBits & 8) != 0) {
-            if ((slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) == 0) {
-                slotPlayer->mUnk_778 = slotPlayer->mUnk_778 | 0x40;
+            if ((slotPlayer->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) == 0) {
+                slotPlayer->mMotionFlags = slotPlayer->mMotionFlags | PLAYER_FLAG_CAUGHT_ON_TOP;
                 return FALSE;
             }
             BurstAddScoreAndHideForSlot(slot);

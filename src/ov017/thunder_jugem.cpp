@@ -207,7 +207,7 @@ void ThunderJugem::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reac
     }
     s32 isGroundPoundDive = 0;
     if (func_ov017_021325a4_inline(power, 4)) {
-        if ((reactiveObject->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+        if ((reactiveObject->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
             isGroundPoundDive = 1;
         }
     }

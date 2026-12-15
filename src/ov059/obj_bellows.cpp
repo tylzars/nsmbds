@@ -53,7 +53,7 @@ s32 ObjBellows::UpdateContactLevel() {
         if (owner != NULL && owner->mGroup == 1) {
             if (owner != NULL) {
                 SlotPlayerState *player = (SlotPlayerState *) owner;
-                if ((player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+                if ((player->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                     mContactLevel = OBJ_BELLOWS_CONTACT_GROUND_POUND_DIVE;
                     return OBJ_BELLOWS_CONTACT_GROUND_POUND_DIVE;
                 }

@@ -12,62 +12,217 @@ class Vector;
 class SlotPlayer;
 class Tobira;
 
-// Bit of SlotPlayerState.mUnk_778, set by StartGroundPoundDive, cleared when the dive stops or the state exits.
-#define PLAYER_FLAG_GROUND_POUND_DIVE 0x800000
-// Bit of SlotPlayerState.mUnk_778, set while the player is inside the blue shell (slide and ground pound).
-#define PLAYER_FLAG_IN_BLUE_SHELL 0x400000
-// Bit of SlotPlayerState.mUnk_778, set when AdvanceSpinJump starts and cleared when it ends.
-#define PLAYER_FLAG_SPIN_JUMP 0x80000000
-// Bit of SlotPlayerState.mUnk_778, set when AdvanceNetOrPeaPlantMove, AdvanceNetOrPeaPlantWaitAnimation or
-// AdvanceNetAttack starts and cleared when it ends.
-#define PLAYER_FLAG_ON_NET_OR_PEA_PLANT 0x10000
-// Bit of SlotPlayerState.mUnk_778, set by TryJumpWithSpeedAndFlagFastRise after a successful TryJumpWithSpeed;
-// UpdateGravityByFastRise while it is set (after its earlier checks).
-#define PLAYER_FLAG_FAST_RISE 0x80000
-// Bit of SlotPlayerState.mUnk_778, set by TryAddPosXAndFlagDirection when the added x is positive.
-#define PLAYER_FLAG_ADDED_X_POSITIVE 0x20000
-// Bit of SlotPlayerState.mUnk_778, set by TryAddPosXAndFlagDirection when the added x is negative.
-#define PLAYER_FLAG_ADDED_X_NEGATIVE 0x40000
-// Bit of SlotPlayerState.mUnk_77c, set when the vertical approach step of AdvanceApproachTargetPosAndFlag finishes.
-#define PLAYER_FLAG_APPROACH_DONE 0x80000
-// Bit of SlotPlayerState.mUnk_77c, set by RequestSoundForCurrentSlot (owner slot is the current slot, not request 3 in
-// a link session); ClearOwnSoundRequest clears it and calls RequestSoundEndIfLastRequest with mSoundRequest.
-#define PLAYER_FLAG_SOUND_REQUESTED 0x800000
-// Bit of SlotPlayerState.mUnk_77c, set when AdvanceKnockBackHeavy starts and cleared when it ends.
-#define PLAYER_FLAG_HEAVY_KNOCK_BACK 0x4000000
-// Bit of SlotPlayerState.mUnk_780, set by StartEnterDoor and SetupExitFirstDoor; DrawObject draws mFirstTobira while it
-// is set.
-#define PLAYER_FLAG_DRAW_FIRST_TOBIRA 0x2000000
-// Bit of SlotPlayerState.mUnk_780, set by StartEnterDoor and SetupExitSecondDoor; DrawObject draws mSecondTobira while
-// it is set.
-#define PLAYER_FLAG_DRAW_SECOND_TOBIRA 0x4000000
-// Bit of SlotPlayerState.mUnk_778, set when StartJumpWithParams or StartFallWithJumpParams runs while the owner slot's
-// gInvincibleTimers entry is non-zero, cleared otherwise.
+// Bits of SlotPlayerState::mMotionFlags.
+// Set when TryStartDamageReaction starts a reaction; cleared every frame by AdvanceOnExecute.
+#define PLAYER_FLAG_DAMAGE_REACTION_STARTED 1
+// Set when StartJumpWithParams or StartFallWithJumpParams runs while the owner slot's gInvincibleTimers entry is
+// non-zero, cleared otherwise.
 #define PLAYER_FLAG_INVINCIBLE_JUMP 2
-// Bit of SlotPlayerState.mUnk_77c, set by LinkObjectAndStartCarry and cleared when the carry ends.
-// Bit of SlotPlayerState.mUnk_77c, set and cleared by SlotPlayer::AdvanceSlip; other SlotPlayer functions and
-// TryClaimContactFromPlayer test it.
-#define PLAYER_FLAG_SLIPPING 0x10
-#define PLAYER_FLAG_CARRYING 1
-// Bit of SlotPlayerState.mUnk_77c, set while an action hides the model; the per-frame updates set mIsVisible to 0 while
-// it is set.
-#define PLAYER_FLAG_HIDDEN 8
-// Bit of SlotPlayerState.mUnk_778, set by SetTargetPosAndFlag (from GoalFlag::TryStartGrabAndAward);
-// AdvanceDefaultAction starts AdvanceGoalPole while it is set, after its earlier checks.
+// Set while AdvanceWallSlide or AdvanceWallJump runs; UpdateTargetVerticalSpeed uses the wall vertical target while it
+// is set.
+#define PLAYER_FLAG_WALL_SLIDE_OR_JUMP 4
+// Set when AdvanceWallJump launches the jump, cleared once mVelocity.y is below 0xc00; UpdateTargetSpeed and
+// UpdateFacingAndAdvanceCurrentFunc skip their work while it is set.
+#define PLAYER_FLAG_WALL_JUMP_RISING 0x20
+// Set by Battan::ResolveTiltedContactWithSlot and JumpStep::TryCatchPlayerOnTop, cleared every frame;
+// RefreshContactFlags sets the blocked-below contact bits for a falling player while it is set.
+#define PLAYER_FLAG_CAUGHT_ON_TOP 0x40
+// Set by TryStartCarryThrow when its throw check passes and by LinkObjectAndStartCarry with a non-zero carryMode;
+// cleared by LinkObjectAndStartCarry with carryMode 0, by the carry start animation step and by the throw actions.
+#define PLAYER_FLAG_CARRY_THROW_TRIGGERED 0x80
+// Set by SetTargetPosAndFlag (from GoalFlag::TryStartGrabAndAward); AdvanceDefaultAction starts AdvanceGoalPole while
+// it is set, after its earlier checks.
 #define PLAYER_FLAG_GOAL_POLE_GRABBED 0x2000
-// Bit of SlotPlayerState.mUnk_778, set by AdvanceGoalPole when its animation ends, with StartTreePose;
-// GoalFlag::AdvanceLowerFlag lowers the flag only while it is set.
+// Set by AdvanceGoalPole when its animation ends, with StartTreePose; GoalFlag::AdvanceLowerFlag lowers the flag only
+// while it is set.
 #define PLAYER_FLAG_GOAL_POLE_TREE_POSE_STARTED 0x4000
-// Bit of SlotPlayerState.mUnk_778, set by GoalFlag::AdvanceLowerFlag when the flag reaches its bottom;
-// AdvanceTreeWaitFacingAngle turns the player only while it is set.
+// Set by GoalFlag::AdvanceLowerFlag when the flag reaches its bottom; AdvanceTreeWaitFacingAngle turns the player only
+// while it is set.
 #define PLAYER_FLAG_GOAL_FLAG_AT_BOTTOM 0x8000
-// Bit of SlotPlayerState.mUnk_77c; AdvanceMovement calls mLineRider.TryAttachToListedLine only while it is set.
+// Set when AdvanceNetOrPeaPlantMove, AdvanceNetOrPeaPlantWaitAnimation or AdvanceNetAttack starts and cleared when it
+// ends.
+#define PLAYER_FLAG_ON_NET_OR_PEA_PLANT 0x10000
+// Set by TryAddPosXAndFlagDirection when the added x is positive.
+#define PLAYER_FLAG_ADDED_X_POSITIVE 0x20000
+// Set by TryAddPosXAndFlagDirection when the added x is negative.
+#define PLAYER_FLAG_ADDED_X_NEGATIVE 0x40000
+// Set by TryJumpWithSpeedAndFlagFastRise after a successful TryJumpWithSpeed; UpdateGravityByFastRise while it is set
+// (after its earlier checks).
+#define PLAYER_FLAG_FAST_RISE 0x80000
+// Set by RefreshContactFlags when the player is not blocked below, not on a net or pea plant and not in AdvanceMonkey
+// (so also while swimming); nothing reads it; cleared every frame.
+#define PLAYER_FLAG_NOT_ON_GROUND_NET_OR_MONKEY 0x100000
+// Set while the player is inside the blue shell (slide and ground pound).
+#define PLAYER_FLAG_IN_BLUE_SHELL 0x400000
+// Set by StartGroundPoundDive, cleared when the dive stops or the state exits.
+#define PLAYER_FLAG_GROUND_POUND_DIVE 0x800000
+// Set by KoopaJr::AdvanceUntilPlayerSignal; AdvanceDefaultAction starts AdvanceJrCrearPowerChangeSurprise while it is
+// set and the player is blocked below.
+#define PLAYER_FLAG_POWER_CHANGE_SURPRISE 0x1000000
+// Set when AdvanceKnockBack starts and cleared when it ends.
+#define PLAYER_FLAG_IN_KNOCK_BACK 0x10000000
+// Set when AdvanceSpinJump starts and cleared when it ends.
+#define PLAYER_FLAG_SPIN_JUMP 0x80000000
+// Bits of SlotPlayerState::mActionFlags.
+// Set by LinkObjectAndStartCarry and cleared when the carry ends.
+#define PLAYER_FLAG_CARRYING 1
+// Set while knock back, e-shock, guided, shoot, monkey, tree climb and similar actions run; the target speed updates
+// and StartFirstApplicableHandler do nothing while it is set.
+#define PLAYER_FLAG_CONTROL_LOCKED 2
+// Set while an action hides the model; the per-frame updates set mIsVisible to 0 while it is set.
+#define PLAYER_FLAG_HIDDEN 8
+// Set and cleared by SlotPlayer::AdvanceSlip; other SlotPlayer functions and TryClaimContactFromPlayer test it.
+#define PLAYER_FLAG_SLIPPING 0x10
+// Set while AdvanceBlueShellSlide or AdvanceSlip runs; UpdateGravity sets mVerticalAcceleration to 0 while it is set.
+#define PLAYER_FLAG_ZERO_VERTICAL_ACCELERATION 0x20
+// AdvanceMovement calls mLineRider.TryAttachToListedLine only while it is set.
 #define PLAYER_FLAG_TRY_LINE_ATTACH 0x40
-// Bit of SlotPlayerState.mUnk_780, set while SpinJump, GroundPound, Squat, BlueShellSlide, Swim or ShootFlight runs;
-// TryStartWallSlideOrJump starts no wall slide or wall jump while it is set.
+// AdvanceOnExecute calls ClearInputBits instead of RefreshInputBits while it is set; set by RequestStop, intro actions
+// and similar.
+#define PLAYER_FLAG_INPUT_CLEARED 0x80
+// Set by RequestStop and RequestStopAndFaceToward, cleared by EnterDefaultActionUnlessAlready and every frame.
+#define PLAYER_FLAG_STOP_REQUESTED 0x100
+// Set by AdvanceGroundStopped once mMoveSpeed is 0 after PLAYER_FLAG_STOP_REQUESTED; RequestStop tests it.
+#define PLAYER_FLAG_STOP_REACHED 0x200
+// Set while wall slide, wall jump, shoot, approach and tree climb actions run; UpdateFacingAndAdvanceCurrentFunc skips
+// the facing change while it is set.
+#define PLAYER_FLAG_FACING_LOCKED 0x400
+// Set by RefreshMoveAnimation when the absolute speed is above mNoRunSpeed of the power record; cleared every frame.
+#define PLAYER_FLAG_ABOVE_NO_RUN_SPEED 0x800
+// DrawObject sets CHARACTER_MODEL_DRAW_FLAG_PART_LOW while it is set.
+#define PLAYER_FLAG_DRAW_PART_LOW 0x1000
+// Set by AdvanceSpinJump when the down key switches to the second spin animation, cleared when the spin jump ends; with
+// PLAYER_FLAG_SPIN_JUMP it makes IsDiveState true.
+#define PLAYER_FLAG_SPIN_JUMP_DIVING 0x2000
+// Set by SetDrivenPosXAndAnglePerCall; cleared every frame.
+#define PLAYER_FLAG_DRIVEN_POS_X_AND_ANGLE 0x4000
+// UpdateGravity does nothing while it is set; set while wall slide, ground pound, knock back, e-shock, shoot, net,
+// monkey and tree actions run.
+#define PLAYER_FLAG_SKIP_GRAVITY 0x20000
+// UpdatePosZUnlessFlagged leaves mPos.z unchanged while it is set.
+#define PLAYER_FLAG_KEEP_POS_Z 0x40000
+// Set when the vertical approach step of AdvanceApproachTargetPosAndFlag finishes.
+#define PLAYER_FLAG_APPROACH_DONE 0x80000
+// Set by TryClaimForApproach, cleared every frame; TryStartSquatSlipOrBlueShellSlide starts nothing while it is set.
+#define PLAYER_FLAG_CLAIMED_FOR_APPROACH 0x100000
+// RefreshDepthFiltersAndAddCollider adds no collider while it is set.
+#define PLAYER_FLAG_SKIP_COLLIDER 0x200000
+// Set while AdvanceMonkey runs; the power change code and RefreshCollidersByAnimation test it.
+#define PLAYER_FLAG_IN_MONKEY 0x400000
+// Set by RequestSoundForCurrentSlot (owner slot is the current slot, not request 3 in a link session);
+// ClearOwnSoundRequest clears it and calls RequestSoundEndIfLastRequest with mSoundRequest.
+#define PLAYER_FLAG_SOUND_REQUESTED 0x800000
+// UpdateTargetVerticalSpeed does nothing while it is set; set by AdvanceBuried and AdvanceTreeClimb.
+#define PLAYER_FLAG_SKIP_VERTICAL_TARGET 0x1000000
+// Set by AdvanceShootFlight and cleared once mVelocity.y is not above 0; StartDeathAtFixedDepthBelowView does nothing
+// while it is set.
+#define PLAYER_FLAG_NO_DEATH_BELOW_VIEW 0x2000000
+// Set when AdvanceKnockBackHeavy starts and cleared when it ends.
+#define PLAYER_FLAG_HEAVY_KNOCK_BACK 0x4000000
+// Set by AdvanceEShockThenTiny; it sets mRotation.mAngleY from mFacing only while the flag is clear.
+#define PLAYER_FLAG_KEEP_ANGLE_Y 0x8000000
+// Set by AdvanceShootFlight; AdvanceMovement starts the landing sounds only while it is clear.
+#define PLAYER_FLAG_NO_LANDING_SOUND 0x20000000
+// Set by RefreshJumpVelocityY and AdvanceFall for a giant player; cleared on landing; the vertical target and gravity
+// bands use it.
+#define PLAYER_FLAG_GIANT_IN_AIR 0x40000000
+// Set by Kuribo::AdvanceHurtThrowPlayerAway and SandWorm::AdvanceThrowPlayerAway; TryStartMonkeyOrGroundPound starts
+// nothing while it is set.
+#define PLAYER_FLAG_THROWN_AWAY 0x80000000
+// Bits of SlotPlayerState::mStatusFlags.
+// Set while pipe, door and entrance actions run, cleared when the collider has no contact category and
+// mInvulnerableTimer is 0; ResolveSlotObjectContact does nothing while it is set.
+#define PLAYER_FLAG_NO_SLOT_CONTACT 1
+// Set while AdvanceGroundMove or AdvanceFall runs; TryStartNetPeaPlantTreeClimbOrJump needs it.
+#define PLAYER_FLAG_ALLOW_NET_OR_PEA_PLANT_GRAB 2
+// Set while SpinJump, GroundPound, Squat, BlueShellSlide, Swim or ShootFlight runs; TryStartWallSlideOrJump starts no
+// wall slide or wall jump while it is set.
 #define PLAYER_FLAG_NO_WALL_SLIDE_OR_JUMP 4
-// Bit of SlotPlayerState.mUnk_780; TryStartSwim starts nothing while it is set.
+// Set while AdvanceHang or AdvanceShootFlight runs; TryStartHandlerAfterWallContact starts nothing while it is set.
+#define PLAYER_FLAG_NO_WALL_CONTACT_HANDLER 8
+// Set while AdvanceAnimationZeroAndSkipMovement or AdvanceMonkeyStartAndWaitRight runs; AdvanceMovement returns at once
+// while it is set.
+#define PLAYER_FLAG_SKIP_MOVEMENT 0x10
+// Set by SetInvincibleDrawFlag and cleared by ClearInvincibleDrawFlag; DrawModel passes it to the model draw.
+#define PLAYER_FLAG_INVINCIBLE_DRAW 0x20
+// ApplyMaterialTextureIdsIfFlagSet clears it and applies the material texture ids.
+#define PLAYER_FLAG_APPLY_MATERIAL_TEXTURE_IDS 0x40
+// TryStartSwim starts nothing while it is set.
 #define PLAYER_FLAG_NO_SWIM_START 0x80
+// Set by FlagSelfAndOtherSlotObject on the round winner; TryStartBlockedThenRoundBanner and AdvancePlaceAtEntrance test
+// it and TryStartDamageReaction starts no reaction while it is set.
+#define PLAYER_FLAG_ROUND_WON 0x100
+// Set by AdvanceEShockUntilFlagClear, cleared by ClearEShockFlag.
+#define PLAYER_FLAG_E_SHOCK 0x200
+// Set while AdvanceKnockBackLight or AdvanceKnockBackHeavy runs; UpdateGravityInAir uses UpdateGravityByFallBand while
+// it is set.
+#define PLAYER_FLAG_ALWAYS_FALL_BAND 0x400
+// Set by RefreshContactFlags when undersideBits is not 0.
+#define PLAYER_FLAG_UNDERSIDE_CONTACTED 0x800
+// Set by TryJumpWithSpeedIgnoreJumpKey; UpdateGravityInAir does not use the jump key for the rise bands while it is
+// set.
+#define PLAYER_FLAG_IGNORE_JUMP_KEY 0x2000
+// Set by IsNetOrPeaPlantWaitElseSetFlag; AdvanceNetAttack switches to the net or pea plant wait animation while it is
+// set; cleared every frame.
+#define PLAYER_FLAG_REQUEST_NET_WAIT 0x4000
+// Set by RefreshNotTinyFlag when the player is not tiny, and while the net or pea plant wait animation and
+// AdvanceMonkey run; TryJumpWithSpeed, TryJumpWithSpeedKeepingShell and TryForceSwim fail while it is set.
+#define PLAYER_FLAG_NO_JUMP_OR_SWIM 0x8000
+// Set while AdvanceBuried runs; Mominoki::AdvanceFallState and AdvanceHoldThenNoYuki test it.
+#define PLAYER_FLAG_BURIED 0x10000
+// Set by AdvanceSwim when the player jumps out of the water, cleared once mVelocity.y is not above 0x2000;
+// TryStartWallSlideOrJump starts nothing while it is set.
+#define PLAYER_FLAG_SWIM_EXIT_RISE 0x20000
+// Set by TryJumpWithSpeedAlwaysRiseBands and AdvanceSwim; UpdateGravityInAir uses UpdateGravityByRiseBands while it is
+// set; cleared on contact.
+#define PLAYER_FLAG_ALWAYS_RISE_BANDS 0x40000
+// Set by Jugem::ResolveContactWithPlayer; AdvanceOnExecute calls ClearHorizontalInputBits while it is set.
+#define PLAYER_FLAG_HORIZONTAL_INPUT_CLEARED 0x100000
+// Set by Jugem::AdvanceCarryRider; RefreshContactFlags, RefreshCollidersByAnimation, AdvanceSquat and TryJumpWithSpeed
+// test it.
+#define PLAYER_FLAG_CARRIED_BY_JUGEM 0x200000
+// Set by FlagTinyOutsideWater for a tiny player whose center is not under the surface; RefreshSurfaceFlags lets the
+// player stand on the surface while it is set.
+#define PLAYER_FLAG_TINY_OUTSIDE_WATER 0x400000
+// Set by TileClearSwitch::AdvanceClearTilesAndCameraByStep and KoopaKey::EnterCarriedStateOnContact;
+// AdvanceDefaultAction starts AdvanceBossKeyGetEscortShyKiss while it is set.
+#define PLAYER_FLAG_START_BOSS_KEY_GET 0x800000
+// Set by RefreshGroundPoundFallFlag when mPower is not 0 or 4 and mVelocity.y < 0; cleared when AdvanceGroundPound
+// exits.
+#define PLAYER_FLAG_GROUND_POUND_FALL 0x1000000
+// Set by StartEnterDoor and SetupExitFirstDoor; DrawObject draws mFirstTobira while it is set.
+#define PLAYER_FLAG_DRAW_FIRST_TOBIRA 0x2000000
+// Set by StartEnterDoor and SetupExitSecondDoor; DrawObject draws mSecondTobira while it is set.
+#define PLAYER_FLAG_DRAW_SECOND_TOBIRA 0x4000000
+// Set by RefreshMoveAnimation when the player stands on ice with no left or right key;
+// CreateEmittersByContactAndSurface creates no ice emitters while it is set; cleared every frame.
+#define PLAYER_FLAG_NO_ICE_EMITTERS 0x10000000
+// Set by ChildBlock::AdvanceCycleUntilBump and cleared by ChildBlockParent::AdvanceUntilRegisteredIdOrTimeout;
+// AdvanceDefaultAction starts no door entry while it is set.
+#define PLAYER_FLAG_NO_DOOR_ENTRY 0x20000000
+// Set by AdvanceEShockThenDamage when the power is reduced, cleared by FinishPowerChange;
+// SkipEmitterAdvanceUnlessPowerChange tests it.
+#define PLAYER_FLAG_DAMAGE_POWER_CHANGE 0x40000000
+// Set while AdvanceGuidedThenSpinJump runs; TryTakeDamage starts no reaction while it is set.
+#define PLAYER_FLAG_NO_DAMAGE 0x80000000
+// Bits of SlotPlayerState::mExtraFlags.
+// Set by PotKoopaJr::AdvanceTiltBonesUntilPlayerNear; AdvanceGoalJumpFacingAim and AdvanceBossKeyGetEscortShyKiss take
+// their other branches while it is set.
+#define PLAYER_FLAG_FROM_POT_KOOPA_JR 1
+// Set by the exit pipe and door actions, cleared when mInvulnerableTimer reaches 0; AdvanceSlotTimersAndBlink does not
+// blink the model while it is set.
+#define PLAYER_FLAG_NO_INVULNERABLE_BLINK 2
+// Set by FlagSelfAndOtherSlotObject on the other slot object; TryStartBlockedWithoutAnimation,
+// AdvanceEntranceBehindLayer, AdvancePlaceAtEntrance and RemoveLifeAndStartAction test it.
+#define PLAYER_FLAG_ROUND_LOST 4
+// Set by AdvanceJrCrearPowerChangeSurprise; UpdateAimAngle does not approach 0 for mAimAngle while it is set.
+#define PLAYER_FLAG_HOLD_AIM_ANGLE 8
+// Set by SinkingSurface::UpdateTargetsFromRiders for a tiny rider that is not ground pounding, cleared every frame;
+// RefreshContactFlags sets a surface bit while it is set.
+#define PLAYER_FLAG_TINY_ON_SINKING_SURFACE 0x10
+// Set by StartPowerScale and StartPowerRevert, cleared by FinishPowerScale and FinishPowerChange;
+// TileContact::RefreshPlayerSideContacts skips the side push while it is set.
+#define PLAYER_FLAG_POWER_SCALING 0x40
 // Value of SlotPlayerState.mKind set by StartDeath.
 #define SLOT_PLAYER_KIND_DEATH 5
 // Value of SlotPlayerState.mKind set by AdvancePush.
@@ -301,11 +456,10 @@ public:
     /* 76c */ s32 mAnimationIndex;
     /* 770 */ s32 mJumpKeyHistoryIndex;
     /* 774 */ s32 mUnk_774;
-    /* 778 */ u32 mUnk_778;
-    /* 77c */ u32 mUnk_77c;
-    // Bit 0x1000000: RefreshGroundPoundFallFlag sets it when mPower is not 0 or 4 and mVelocity.y < 0; exit clears it.
-    /* 780 */ u32 mUnk_780;
-    /* 784 */ u32 mUnk_784;
+    /* 778 */ u32 mMotionFlags;
+    /* 77c */ u32 mActionFlags;
+    /* 780 */ u32 mStatusFlags;
+    /* 784 */ u32 mExtraFlags;
     /* 788 */ u32 mContactFlags;
     /* 78c */ u32 mPrevContactFlags;
     /* 790 */ u32 mSurfaceFlags;

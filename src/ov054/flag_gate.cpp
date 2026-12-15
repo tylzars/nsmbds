@@ -453,7 +453,7 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
                                 conditionBits |= 8;
                             }
                         } else if (contactCondition == 3) {
-                            if ((slotPlayer->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
+                            if ((slotPlayer->mMotionFlags & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
                                 conditionBits |= 8;
                             }
                         }
@@ -472,7 +472,7 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
                                 conditionBits |= 8;
                             }
                         } else if (contactCondition == 3) {
-                            if ((slotPlayer->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
+                            if ((slotPlayer->mMotionFlags & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
                                 conditionBits |= 8;
                             }
                         }
@@ -498,10 +498,10 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
                             conditionBits |= 8;
                         }
                     } else if (contactCondition == 3) {
-                        if ((slotPlayer->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
+                        if ((slotPlayer->mMotionFlags & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
                             conditionBits |= 8;
                         }
-                        if ((secondSlotPlayer->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
+                        if ((secondSlotPlayer->mMotionFlags & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
                             conditionBits |= 8;
                         }
                     }
@@ -518,7 +518,7 @@ BOOL FlagGate::AdvanceWriteOnPlayerConditions() {
                             conditionBits |= 8;
                         }
                     } else if (contactCondition == 3) {
-                        if ((slotPlayer->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
+                        if ((slotPlayer->mMotionFlags & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) != 0) {
                             conditionBits |= 8;
                         }
                     }

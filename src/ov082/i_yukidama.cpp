@@ -155,7 +155,7 @@ BOOL ResolveIYukidamaContact(Collider *ownerCollider, Collider *otherCollider) {
         SlotPlayer *slotPlayer = (SlotPlayer *) otherObject;
         if (AreIntegersEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) != 0 ||
             IsInvincibleTimerSet(gInvincibleTimers[otherObject->mOwnerSlot]) != 0 ||
-            (slotPlayer->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
+            (slotPlayer->mMotionFlags & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
             ownerObject->mContactSide = isRightOfOther ^ 1;
             ownerObject->mPendingReactions = ownerObject->mPendingReactions | PENDING_REACTION_ENEMY_CONTACT;
         } else {

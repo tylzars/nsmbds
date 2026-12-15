@@ -136,7 +136,7 @@ void ResolveBlockTopContact(Block *block, ColliderObject *other) {
         SlotPlayer *player = (SlotPlayer *) other;
         s8 slot = other->mOwnerSlot;
         (&block->mTopContactSlotPlayerOne)[slot] = slot;
-        if ((player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+        if ((player->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
             block->mUnk_5e1 = 2;
         }
     }

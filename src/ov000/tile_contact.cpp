@@ -974,7 +974,7 @@ u32 TileContact::RefreshPlayerTopContacts(SlotPlayer *player) {
     topResult = RefreshTopContactFlags(useNeighbor);
     result |= topResult;
     if (mAttachedTo[0] != NULL) {
-        if (player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+        if (player->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) {
             mAttachedTo[0]->mScanFlags |= 1;
         }
     }
@@ -997,7 +997,7 @@ u32 TileContact::RefreshPlayerTopContacts(SlotPlayer *player) {
                 }
                 lineRecord = mLineAttachment->GetLineOrFoundLine();
                 if (lineRecord != NULL) {
-                    if (player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+                    if (player->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) {
                         lineRecord->mGroundPoundDiveFlags |= 1;
                     }
                     lineTileType = lineRecord->mTileType;
@@ -1134,7 +1134,7 @@ u32 TileContact::RefreshPlayerSideContacts(SlotPlayer *player) {
     solidSides = solidBits & 3;
     if (solidSides == 3 || (mContactFlags & TILE_CONTACT_FLAG_BOTH_SIDES_SOLID)) {
         if (!IsPowerGiant(player->mPower)) {
-            if (!(player->mUnk_784 & 0x40)) {
+            if (!(player->mExtraFlags & PLAYER_FLAG_POWER_SCALING)) {
                 probeFlags |= 0x80000000;
                 player->mPos.x += 0x1000;
             }
@@ -1218,7 +1218,7 @@ u32 TileContact::RefreshPlayerSideContacts(SlotPlayer *player) {
     if (mDamageFlags & ((i ^ 12) & 0xff)) {
         mirroredSideContacts = 0;
     }
-    if (solidSides == 3 && !IsPowerGiant(player->mPower) && !(player->mUnk_784 & 0x40)) {
+    if (solidSides == 3 && !IsPowerGiant(player->mPower) && !(player->mExtraFlags & PLAYER_FLAG_POWER_SCALING)) {
         mContactFlags |= TILE_CONTACT_FLAG_BOTH_SIDES_SOLID;
     } else if (solidBits == 0) {
         mContactFlags &= ~TILE_CONTACT_FLAG_BOTH_SIDES_SOLID;

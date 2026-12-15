@@ -206,7 +206,7 @@ BOOL KoopaJrDemo::AdvanceUntilPlayerNear() {
             distance = -distance;
         }
         if (distance < gTriggerDistances[mKind]) {
-            nearestPlayer->mUnk_77c |= 0x80;
+            nearestPlayer->mActionFlags |= PLAYER_FLAG_INPUT_CLEARED;
             nearestPlayer->mMoveSpeed = 0;
             if ((nearestPlayer->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                 nearestPlayer->StartGoalJumpSurpriseOrFacingZero(1);

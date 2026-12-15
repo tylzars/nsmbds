@@ -425,7 +425,8 @@ void ResolveFlyingBlockTopContact(FlyingBlock *flyingBlock, SlotPlayer *slotPlay
     switch (slotPlayer->mKindNumber) {
         case PROCESS_KIND_SLOT_PLAYER: {
             flyingBlock->mStrikerSlot = slotPlayer->mOwnerSlot;
-            if ((slotPlayer->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0 && !IsGiantPowerValue(slotPlayer->mPower)) {
+            if ((slotPlayer->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) != 0 &&
+                !IsGiantPowerValue(slotPlayer->mPower)) {
                 flyingBlock->TryStartStrike(0xc0000);
                 return;
             }

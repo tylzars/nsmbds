@@ -85,7 +85,7 @@ void SpringMushroom::LaunchPlayersAndStartSpring() {
             s8 slot = player->mOwnerSlot;
             if ((u32) slot < 2) {
                 u8 *boostWindow = mBoostWindowBySlot[slot];
-                if (player->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) {
+                if (player->mMotionFlags & PLAYER_FLAG_SPIN_JUMP) {
                     boostWindow[0] = 0;
                     StartSoundId(SE_OBJ_TRAMPOLINE_JUMP2, &mPos);
                 } else {

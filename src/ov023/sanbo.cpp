@@ -57,7 +57,8 @@ static inline BOOL IsInvincibleTimerSet(s32 value) {
 }
 
 static inline BOOL IsSlotPlayerSpinJumpInSpinTwoStep(SlotPlayer *slotPlayer) {
-    if ((slotPlayer->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) && (slotPlayer->mUnk_77c & 0x2000)) {
+    if ((slotPlayer->mMotionFlags & PLAYER_FLAG_SPIN_JUMP) &&
+        (slotPlayer->mActionFlags & PLAYER_FLAG_SPIN_JUMP_DIVING)) {
         return TRUE;
     }
     return FALSE;

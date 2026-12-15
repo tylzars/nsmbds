@@ -86,7 +86,7 @@ void PickupCoin::AdvanceCurrentFuncOrDefault() {
 
 void PickupCoin::AddCoinAndRequestEnd(SlotPlayer *player, s32 slotIndex) {
     if (mKind == PICKUP_COIN_KIND_DROPPED || mKind == PICKUP_COIN_KIND_DROPPED_EXTRA) {
-        if (player->mUnk_77c & PLAYER_FLAG_HEAVY_KNOCK_BACK) {
+        if (player->mActionFlags & PLAYER_FLAG_HEAVY_KNOCK_BACK) {
             return;
         }
     }

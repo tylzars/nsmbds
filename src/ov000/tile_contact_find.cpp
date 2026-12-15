@@ -167,7 +167,7 @@ u32 TileContact::FindTopContacts(u32 requestFlags, s32 xShift) {
                         verticalOverlap = topSpan.z - boundsTop;
                         bounds->mOwner->mPos.y += verticalOverlap;
                         SlotPlayerState *player = (SlotPlayerState *) mOwner;
-                        if (player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+                        if (player->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) {
                             contactFlags = 0;
                         }
                     } else {

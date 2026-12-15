@@ -112,9 +112,9 @@ void SinkingSurface::UpdateTargetsFromRiders() {
                 continue;
             }
             s32 powerBefore = rider->mPower;
-            u32 groundPoundDive = rider->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE;
+            u32 groundPoundDive = rider->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE;
             if ((powerBefore == 4 ? 1 : 0) && groundPoundDive == 0) {
-                rider->mUnk_784 |= 0x10;
+                rider->mExtraFlags |= PLAYER_FLAG_TINY_ON_SINKING_SURFACE;
                 continue;
             }
             s32 ownerSlot = rider->mOwnerSlot;

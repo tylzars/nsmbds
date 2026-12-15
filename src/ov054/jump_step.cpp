@@ -81,7 +81,7 @@ BOOL JumpStep::TryCatchPlayerOnTop(Collider *collider, SlotPlayer *slotPlayer) {
         s32 height = collider->mParams.mHalfHeight << 1;
         s32 objectVertical = mPos.y;
         if (height - (playerY - objectVertical) < 0xa000) {
-            slotPlayer->mUnk_778 = slotPlayer->mUnk_778 | 0x40;
+            slotPlayer->mMotionFlags = slotPlayer->mMotionFlags | PLAYER_FLAG_CAUGHT_ON_TOP;
             slotPlayer->mPos.x = playerX;
             slotPlayer->mPos.y = objectVertical + height;
             slotPlayer->mPos.z = playerZ;
@@ -217,7 +217,7 @@ void JumpStep::AdvancePlayerLaunch(s32 slot) {
         mIsPlayerOn[slot] = 0;
         mWasJumpHeld[slot] = 0;
     } else {
-        player->mUnk_77c = player->mUnk_77c | 0x80;
+        player->mActionFlags = player->mActionFlags | PLAYER_FLAG_INPUT_CLEARED;
     }
 }
 

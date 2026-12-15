@@ -553,7 +553,7 @@ BOOL Jugem::AdvanceCarryRider(s32 funcArgument) {
     s32 verticalScale;
     SlotPlayer *rider = GetObjectBySlot(mRiderSlot);
     TileContact *riderContact = &rider->mMainTileContact;
-    rider->mUnk_780 = rider->mUnk_780 | 0x200000;
+    rider->mStatusFlags = rider->mStatusFlags | PLAYER_FLAG_CARRIED_BY_JUGEM;
     s8 step = mCurrentFuncStep;
     if (step == FUNC_STEP_ENTER) {
         CreateEmitterAt(0xcb, &mPos);
@@ -573,7 +573,7 @@ BOOL Jugem::AdvanceCarryRider(s32 funcArgument) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step == FUNC_STEP_EXIT) {
         mRiderSlot = -1;
-        rider->mUnk_780 = rider->mUnk_780 & ~0x100000;
+        rider->mStatusFlags = rider->mStatusFlags & ~PLAYER_FLAG_HORIZONTAL_INPUT_CLEARED;
         rider->mRideId = 0;
         gIsAlternateFollowActive[rider->mOwnerSlot] = 0;
         mPos.z = 0x80000;
@@ -581,7 +581,7 @@ BOOL Jugem::AdvanceCarryRider(s32 funcArgument) {
     } else {
         if (UpdateCloudLifetime() != 0) {
             mRiderSlot = -1;
-            rider->mUnk_780 = rider->mUnk_780 & ~0x100000;
+            rider->mStatusFlags = rider->mStatusFlags & ~PLAYER_FLAG_HORIZONTAL_INPUT_CLEARED;
             rider->mRideId = 0;
             RequestEndAndAdjustEntry(mDefeated);
             return TRUE;
@@ -752,7 +752,7 @@ void Jugem::ResolveContactWithPlayer(Collider *collider, SlotPlayer *otherObject
             return;
         }
         player->mRideId = mId;
-        player->mUnk_780 = player->mUnk_780 | 0x100000;
+        player->mStatusFlags = player->mStatusFlags | PLAYER_FLAG_HORIZONTAL_INPUT_CLEARED;
         mRiderSlot = player->mOwnerSlot;
         SetCurrentFunc(&Jugem::AdvanceCarryRider, 0);
         return;
@@ -896,7 +896,7 @@ s32 Jugem::Release() {
     if (mRiderSlot != -1) {
         SlotPlayer *rider = GetObjectBySlot(mRiderSlot);
         mRiderSlot = -1;
-        rider->mUnk_780 = rider->mUnk_780 & ~0x100000;
+        rider->mStatusFlags = rider->mStatusFlags & ~PLAYER_FLAG_HORIZONTAL_INPUT_CLEARED;
         rider->mRideId = 0;
         gIsAlternateFollowActive[rider->mOwnerSlot] = 0;
     }

@@ -267,14 +267,14 @@ BOOL GoalFlag::AdvanceLowerFlag() {
         mAlwaysInView = 1;
     } else if (step != FUNC_STEP_EXIT) {
         SlotPlayer *player = GetObjectBySlot(mGrabSlot);
-        if ((player->mUnk_778 & PLAYER_FLAG_GOAL_POLE_TREE_POSE_STARTED) != 0) {
+        if ((player->mMotionFlags & PLAYER_FLAG_GOAL_POLE_TREE_POSE_STARTED) != 0) {
             mFlagPos.y -= 0x1800;
             mScoreIconPosY += 0x1800;
             StartSoundIdUnlessRunning(SE_SYS_GOAL_FLAG, &mFlagPos);
             if (mFlagPos.y <= mFlagBottomPosY) {
                 mFlagPos.y = mFlagBottomPosY;
                 SetCurrentFunc(&gGoalFlagAtBottomFuncEntry);
-                player->mUnk_778 |= PLAYER_FLAG_GOAL_FLAG_AT_BOTTOM;
+                player->mMotionFlags |= PLAYER_FLAG_GOAL_FLAG_AT_BOTTOM;
             }
         }
         mModel.mFrameIndexCounter.AdvanceFrame();

@@ -264,7 +264,7 @@ BOOL ChildBlockParent::AdvanceUntilRegisteredIdOrTimeout() {
         mFirstTimer = 3 * FRAMES_PER_SECOND;
         mTimeoutLatch = 0;
         if ((u8) (mKind + 254) <= 1) {
-            GetObjectBySlot(gCurrentSlot)->mUnk_780 &= ~0x20000000;
+            GetObjectBySlot(gCurrentSlot)->mStatusFlags &= ~PLAYER_FLAG_NO_DOOR_ENTRY;
         }
     } else if (funcStep != FUNC_STEP_EXIT) {
         if (mTimeoutLatch == 0) {

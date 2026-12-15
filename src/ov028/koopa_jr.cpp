@@ -811,7 +811,7 @@ BOOL KoopaJr::AdvanceIntro() {
             mIntroSoundStarted = 1;
         }
         if (mIntroStep == 0) {
-            nearestObject->mUnk_77c = nearestObject->mUnk_77c | 0x80;
+            nearestObject->mActionFlags = nearestObject->mActionFlags | PLAYER_FLAG_INPUT_CLEARED;
             nearestObject->mMoveSpeed = 0;
             if ((nearestObject->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                 nearestObject->StartGoalJumpSurpriseOrFacingZero(0);
@@ -1724,7 +1724,7 @@ BOOL KoopaJr::AdvanceUntilPlayerSignal() {
         gIsExecuteHoldActive = 1;
         if (mScripted == 0) {
             SlotPlayer *currentSlotObject = GetCurrentSlotObject();
-            currentSlotObject->mUnk_778 = currentSlotObject->mUnk_778 | 0x1000000;
+            currentSlotObject->mMotionFlags = currentSlotObject->mMotionFlags | PLAYER_FLAG_POWER_CHANGE_SURPRISE;
             gCourseEndFlags = gCourseEndFlags | COURSE_END_SLOT_BITS;
         }
     } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {

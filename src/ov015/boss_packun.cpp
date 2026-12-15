@@ -459,7 +459,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
     if (result != 3) {
         SlotPlayer *player = GetObjectBySlot(0);
         if ((GetObjectBySlot(0))->mPower == SLOT_PLAYER_STATE_POWER_TINY &&
-            (player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) == 0) {
+            (player->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) == 0) {
             player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
             return 1;
         }
@@ -470,7 +470,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
         playerPos.z = playerPosPtr->z;
         s32 damageAmount;
         if ((GetObjectBySlot(0))->mPower != SLOT_PLAYER_STATE_POWER_TINY) {
-            if ((player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+            if ((player->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                 playerPos.z += 0x40000;
                 if (IsPowerEqual(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                     StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
@@ -623,7 +623,7 @@ BOOL BossPackun::AdvanceIntro(s32 funcArgument) {
         mZoneLeft = zoneRect[0];
         mZoneRight = zoneRect[0] + zoneRect[2];
         gCourseGateFlags |= 1;
-        GetObjectBySlot(0)->mUnk_77c |= 0x80;
+        GetObjectBySlot(0)->mActionFlags |= PLAYER_FLAG_INPUT_CLEARED;
         mCounter = 0;
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
@@ -654,7 +654,7 @@ BOOL BossPackun::AdvanceIntroWithPrelude(s32 funcArgument) {
         mZoneLeft = zoneRect[0];
         mZoneRight = zoneRect[0] + zoneRect[2];
         gCourseGateFlags |= 1;
-        GetObjectBySlot(0)->mUnk_77c |= 0x80;
+        GetObjectBySlot(0)->mActionFlags |= PLAYER_FLAG_INPUT_CLEARED;
         mJointOverrideKind = BOSS_PACKUN_OVERRIDE_NONE;
         mYawKind = BOSS_PACKUN_YAW_KIND_NONE;
         mStep = BOSS_PACKUN_INTRO_UNTIL_PRELUDE_END;

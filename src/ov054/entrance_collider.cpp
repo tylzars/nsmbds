@@ -72,7 +72,7 @@ BOOL EntranceCollider::TryStartOnPlayerContact() {
             }
         }
         if (mConditionKind == ENTRANCE_COLLIDER_ON_NET_OR_PEA_PLANT) {
-            if ((contactSlotPlayer->mUnk_778 & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) == 0) {
+            if ((contactSlotPlayer->mMotionFlags & PLAYER_FLAG_ON_NET_OR_PEA_PLANT) == 0) {
                 return FALSE;
             }
         }

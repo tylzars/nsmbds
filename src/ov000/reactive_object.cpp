@@ -3355,7 +3355,7 @@ s32 ReactiveObject::ResolveStompContact(Collider *collider, s32 jumpSpeed, s32 a
     }
     player = GetContactSlotPlayer(collider);
     if (player->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
-        if (player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+        if (player->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) {
             if (jumpSpeed != 0) {
                 ResolvePlayerStomp(player, jumpSpeed, skipChainAndScore);
                 if (mStompSoundId != -1) {
@@ -3389,7 +3389,7 @@ void ReactiveObject::StartPlayerStompJump(SlotPlayer *player, s32 extraJumpSpeed
     } else if (IsSpeedTableIndexOne(player)) {
         jumpSpeed = (s32) (((s64) jumpSpeed * 0xd80 + 0x800) >> 12);
     }
-    if (player->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) {
+    if (player->mMotionFlags & PLAYER_FLAG_SPIN_JUMP) {
         s32 y = player->mPos.y;
         s32 x = player->mPos.x;
         Vector emitterPos;
@@ -3751,7 +3751,7 @@ void ResolveSlideOrThrownContact(Collider *ownCollider, Collider *otherCollider)
     if ((u16) (otherCollider->mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_PLAYER_SECOND) != 0) {
         return;
     }
-    if (otherObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) {
+    if (otherObject->mMotionFlags & PLAYER_FLAG_IN_BLUE_SHELL) {
         if (ownObject->TryRequestBlueShellSlide(viewOfS)) {
             return;
         }
@@ -4275,7 +4275,7 @@ static inline BOOL IsGiantPower(s8 power) {
 }
 
 static inline BOOL IsSpinJumpInSpinTwoStep(SlotPlayer *player) {
-    return (player->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) && (player->mUnk_77c & 0x2000);
+    return (player->mMotionFlags & PLAYER_FLAG_SPIN_JUMP) && (player->mActionFlags & PLAYER_FLAG_SPIN_JUMP_DIVING);
 }
 
 BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *ownCollider, Collider *otherCollider) {
@@ -4294,7 +4294,7 @@ BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *ownCollider, Collider *
             return TRUE;
         }
     }
-    if (otherObject->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+    if (otherObject->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) {
         if (TryRequestGroundPoundDive(otherObject)) {
             return TRUE;
         }
@@ -4304,7 +4304,8 @@ BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *ownCollider, Collider *
             return TRUE;
         }
     }
-    if ((otherObject->mUnk_77c & 0x10) && (u16) (ownCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_SLIP)) {
+    if ((otherObject->mActionFlags & PLAYER_FLAG_SLIPPING) &&
+        (u16) (ownCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_SLIP)) {
         if (TryRequestMovingPlayer(otherObject)) {
             return TRUE;
         }

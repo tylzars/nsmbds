@@ -112,7 +112,7 @@ s32 ShiftingLift::ScanRidersAndDefeatGroupTwo(s32 *offsetSum, s32 *diveFlag, s32
                 *contactFlags = *contactFlags | 2;
             }
             if (diveTimer == 0) {
-                if ((player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+                if ((player->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                     diveTimer = 30;
                     *diveFlag = 1;
                 }

@@ -351,7 +351,7 @@ BOOL ChildBlock::AdvanceCycleUntilBump() {
         if (TryStartBump()) {
             mUnk_4d3 = 8;
             SetCurrentCourseFirstEntryFlags();
-            GetObjectBySlot(gCurrentSlot)->mUnk_780 |= 0x20000000;
+            GetObjectBySlot(gCurrentSlot)->mStatusFlags |= PLAYER_FLAG_NO_DOOR_ENTRY;
         }
         if (mWaitTimer != 0) {
             mWaitTimer--;

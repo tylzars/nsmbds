@@ -386,7 +386,7 @@ BOOL KoopaNew::IsStompContact(Collider *collider, s32 allowRising) {
 
 void KoopaNew::StartDefeatFromContact(SlotPlayer *slotObject) {
     AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x18000, gCurrentSlot);
-    if (slotObject->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+    if (slotObject->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) {
         StartSoundId(SE_PLY_HIP_ATTACK_H, &mPos);
     }
     StartSoundId(SE_EMY_OLKP_FUMARE, &mPos);

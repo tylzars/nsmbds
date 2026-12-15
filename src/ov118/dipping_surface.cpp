@@ -197,7 +197,7 @@ void DippingSurface::UpdateContactsAndStartDips() {
             if (owner != NULL && owner->mGroup == 1) {
                 Vector *position = &owner->mPos;
                 position->y = segment->mBounds.mLocalTopLeft.mY + mPos.y;
-                if (owner->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+                if (owner->mMotionFlags & PLAYER_FLAG_GROUND_POUND_DIVE) {
                     s8 slot = owner->mOwnerSlot;
                     if ((u32) slot < 2) {
                         PlaneVector dipPos;

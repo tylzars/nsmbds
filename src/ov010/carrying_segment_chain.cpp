@@ -296,7 +296,7 @@ BOOL SegmentChain::AdvanceUntilCarriedBitSet(s32 funcArgument) {
         carriedPos.z = -0x80000;
         carried->StartApproachTargetPosAndFlag(&carriedPos);
     } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
-        if ((mCarried->mUnk_77c & PLAYER_FLAG_APPROACH_DONE) != 0) {
+        if ((mCarried->mActionFlags & PLAYER_FLAG_APPROACH_DONE) != 0) {
             SetCurrentFunc(&SegmentChain::AdvanceCarryUntilTimer, 0);
         }
     }

@@ -468,7 +468,7 @@ BOOL Bakubaku::AdvanceSuckThenBite() {
                 mPos.z = 0x80000;
                 SlotPlayer *caughtPlayer = GetObjectBySlot(mContactSlot);
                 if (mHasCaughtPlayer != 0) {
-                    caughtPlayer->mUnk_77c |= PLAYER_FLAG_HIDDEN;
+                    caughtPlayer->mActionFlags |= PLAYER_FLAG_HIDDEN;
                     SetCurrentFunc(&gBakubakuEatenFuncEntry);
                 }
             } else {
@@ -491,7 +491,7 @@ BOOL Bakubaku::AdvanceSuckThenBite() {
                             verticalDistance = -verticalDistance;
                         }
                         if (verticalDistance <= 0xc000) {
-                            contactPlayer->mUnk_77c |= PLAYER_FLAG_HIDDEN;
+                            contactPlayer->mActionFlags |= PLAYER_FLAG_HIDDEN;
                             mIsPlayerAtNode = 1;
                         }
                     }

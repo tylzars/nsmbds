@@ -353,8 +353,7 @@ BOOL Projectile::AdvanceSlotKind(s32 funcArgument) {
                 SlotPlayer *hitObject = GetContactSlotPlayer(collider);
                 SlotPlayer *hitObjectForSlot = GetContactSlotPlayer(collider);
                 if (IsColliderOffViewTop(mPos.y, collider, hitObjectForSlot->mOwnerSlot) == 0) {
-                    if (IsPlayerGiant(hitObject) ||
-                        (hitObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
+                    if (IsPlayerGiant(hitObject) || (hitObject->mMotionFlags & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
                         StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                     }
                     CreateEmittersAndRemove();
@@ -450,7 +449,7 @@ void SlotColliderCallback(Collider *self, Collider *other) {
             slotObject->TryTakeDamage(NULL, 0, 0x4000, 0);
             return;
         }
-        if ((slotObject->mUnk_77c & PLAYER_FLAG_HEAVY_KNOCK_BACK) != 0) {
+        if ((slotObject->mActionFlags & PLAYER_FLAG_HEAVY_KNOCK_BACK) != 0) {
             return;
         }
         if (IsPlayerGiant(slotObject)) {
@@ -459,7 +458,7 @@ void SlotColliderCallback(Collider *self, Collider *other) {
         if (IsInvincibleTimerRunning(slotObject)) {
             return;
         }
-        if ((slotObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
+        if ((slotObject->mMotionFlags & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
             return;
         }
         PlaneVector horizontalVector;
@@ -534,8 +533,7 @@ BOOL Projectile::AdvanceDiagonal(s32 funcArgument) {
             s32 hitSlot = hitObjectForSlot->mOwnerSlot;
             if (!IsEitherInvulnerableTimerSet(hitObject)) {
                 if (IsColliderOffViewTop(mPos.y, collider, hitSlot) == 0) {
-                    if (IsPlayerGiant(hitObject) ||
-                        (hitObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
+                    if (IsPlayerGiant(hitObject) || (hitObject->mMotionFlags & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
                         StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                         CreateEmittersAndRemove();
                     } else {
@@ -623,8 +621,7 @@ BOOL Projectile::AdvanceKindThree(s32 funcArgument) {
             s32 hitSlot = hitObjectForSlot->mOwnerSlot;
             if (!IsEitherInvulnerableTimerSet(hitObject)) {
                 if (IsColliderOffViewTop(mPos.y, collider, hitSlot) == 0) {
-                    if (IsPlayerGiant(hitObject) ||
-                        (hitObject->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
+                    if (IsPlayerGiant(hitObject) || (hitObject->mMotionFlags & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
                         StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                     } else {
                         hitObject->TryTakeDamage(NULL, 0, 0x4000, 0);
