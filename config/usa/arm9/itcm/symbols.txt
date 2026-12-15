@@ -36,7 +36,7 @@ texmtxCalc_flag_ kind:function(arm,size=0x114) addr:0x01ff8acc
 updateHintVec_ kind:function(arm,size=0x70) addr:0x01ff8be0
 G3dDrawInternal_ kind:function(arm,size=0x188) addr:0x01ff8c50
 G3dDrawInternal_Loop_ kind:function(arm,size=0x4c) addr:0x01ff8dd8
-data_01ff8e24 kind:data(any) addr:0x01ff8e24
+calcTexMtx_ kind:data(any) addr:0x01ff8e24
 NNS_G3dDraw kind:function(arm,size=0xdc) addr:0x01ff8e44
 NNS_G3dGeBufferOP_N kind:function(arm,size=0xf0) addr:0x01ff8f20
 NNS_G3dGeFlushBuffer kind:function(arm,size=0x74) addr:0x01ff9010

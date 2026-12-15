@@ -12,7 +12,7 @@ typedef struct Unk0207fec0 {
     /* 08 */ u32 mUnk_08;
 } Unk0207fec0;
 
-extern Unk0207fec0 *data_020986cc;
+extern Unk0207fec0 *gGlobalDestructorChain;
 extern void (*gAbortFunc)(void);
 
 BOOL func_0207fcd4(const u8 *a, const u8 *b, u32 *c);

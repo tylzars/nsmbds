@@ -226,12 +226,12 @@ void NNSi_SndPlayerInit(void) {
     NNSSndPlayer *g;
 
     NNS_FndInitList(&sPrioList, 20);
-    NNS_FndInitList(&data_02092bec, 20);
+    NNS_FndInitList(&gFreeSeqPlayerList, 20);
     p = sSeqPlayer;
     for (i = 0; i < 16; i++, p++) {
         p->mStatus = 0;
         p->mPlayerNo = i;
-        NNS_FndAppendListObject(&data_02092bec, p);
+        NNS_FndAppendListObject(&gFreeSeqPlayerList, p);
     }
     g = sPlayer;
     for (i = 0; i < 32; i++, g++) {
@@ -423,7 +423,7 @@ void ForceStopSeq(NNSSndSeqPlayer *seq) {
 }
 
 NNSSndSeqPlayer *AllocSeqPlayer(s32 priority) {
-    NNSSndSeqPlayer *p = NNS_FndGetNextListObject(&data_02092bec, 0);
+    NNSSndSeqPlayer *p = NNS_FndGetNextListObject(&gFreeSeqPlayerList, 0);
 
     if (p == 0) {
         p = NNS_FndGetNextListObject(&sPrioList, 0);
@@ -432,7 +432,7 @@ NNSSndSeqPlayer *AllocSeqPlayer(s32 priority) {
         }
         ForceStopSeq(p);
     }
-    NNS_FndRemoveListObject(&data_02092bec, p);
+    NNS_FndRemoveListObject(&gFreeSeqPlayerList, p);
     p->mPrio = priority;
     InsertPrioList(p);
     return p;
@@ -455,13 +455,13 @@ void ShutdownPlayer(NNSSndSeqPlayer *seq) {
         seq->mHeap = 0;
     }
     NNS_FndRemoveListObject(&sPrioList, seq);
-    NNS_FndAppendListObject(&data_02092bec, seq);
+    NNS_FndAppendListObject(&gFreeSeqPlayerList, seq);
     seq->mStatus = 0;
 }
 
 u32 sCaptureLock;
 u32 sAlarmLock;
-NNSFndList data_02092bec;
+NNSFndList gFreeSeqPlayerList;
 u32 sChannelLock;
 NNSFndList sPrioList;
 NNSSndSeqPlayer sSeqPlayer[16];

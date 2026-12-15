@@ -18,7 +18,7 @@ typedef enum {
 extern "C" {
 #endif
 
-extern void (*data_0208532c[])(s32 a, s32 b, MtxFx43 *c);
+extern void (*gSplRotateFunctions[])(s32 a, s32 b, MtxFx43 *c);
 extern void (*gSplPlaneDrawFunctions[])(s32 a, s32 b, s32 c, s32 d);
 
 void SPLEmitter_Init(ParticleEmitter *emtr, Unk0204f4e0F *res, Vec3 *pos);

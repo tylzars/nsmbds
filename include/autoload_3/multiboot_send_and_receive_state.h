@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-extern u32 data_02097ec8;
+extern u32 gNextSendBlockSetMask;
 
 typedef struct GameInfoBlock GameInfoBlock;
 typedef struct Unk02097ee8 Unk02097ee8;

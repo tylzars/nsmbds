@@ -11,7 +11,7 @@
 #include "main/uncompress_backward.h"
 #include "autoload_2/file_system_command_handlers_and_digest_key.h"
 
-extern Unk0206ac14 *data_020986cc;
+extern Unk0206ac14 *gGlobalDestructorChain;
 extern Unk0206ae18 SDK_OVERLAY_DIGEST_END;
 
 u8 *fsi_digest_key_ptr = gDigestKeyBytes;
@@ -87,7 +87,7 @@ void FS_EndOverlay(FSOverlayInfo *info) {
         g = 0;
         h = 0;
         k = OS_DisableInterrupts();
-        e = data_020986cc;
+        e = gGlobalDestructorChain;
         d = 0;
         for (f = e; f != 0; f = c) {
             c = f->mUnk_00;
@@ -99,7 +99,7 @@ void FS_EndOverlay(FSOverlayInfo *info) {
                     g = f;
                 }
                 if (e == f) {
-                    data_020986cc = c;
+                    gGlobalDestructorChain = c;
                     e = c;
                 }
                 f->mUnk_00 = 0;

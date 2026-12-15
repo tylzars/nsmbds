@@ -6,7 +6,7 @@
 #include "code_020696d0.h"
 #include "code_02068ad8.h"
 
-u8 data_0208571c[2] = {0x3a, 0x2f};
+u8 gColonSlashAfterArchiveName[2] = {0x3a, 0x2f};
 
 static inline s32 func_02068edc_inline(FSFile *a) {
     if (a->mStat & FILE_STATUS_BIT_IS_DIRECTORY) {
@@ -120,7 +120,7 @@ s32 FSi_GetPathCommand(FSFile *file) {
         }
         MI_CpuCopy8(arc, p + n, m);
         n += m;
-        MI_CpuCopy8(data_0208571c, p + n, 2);
+        MI_CpuCopy8(gColonSlashAfterArchiveName, p + n, 2);
     }
     FSi_SeekDirDirect(&f, b);
     if (c != 0x10000) {

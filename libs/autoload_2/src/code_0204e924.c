@@ -148,10 +148,10 @@ void func_0204ef5c(void) {
     gTempoRaised = 0;
     gCurrentSeqTempoRatio = 0x100;
     gSecondSeqTempoRatio = 0x100;
-    data_0208fbec = 0;
-    data_0208fbe8 = 0;
-    data_0208fbe4 = 0;
-    data_0208fbe0 = 0;
+    gArc29Seq40StartedFlag = 0;
+    gArc25Seq10StartedFlagStartAndUpdate = 0;
+    gArc25Seq10StartedFlagUpdateOnly = 0;
+    gArc25Seq11StartedFlag = 0;
     gPreviousPositionOffset = -0x100;
     gSeqArcStartVolume = 0x7f;
     gSeqStartDelayCount = -1;
@@ -294,30 +294,30 @@ void UpdateSoundPlayers(void) {
         }
     }
 
-    if (data_0208fbec != 0) {
+    if (gArc29Seq40StartedFlag != 0) {
         if (func_0204e304(29, 40) == 0) {
             SetAndMovePlayerVolume(0x7f, 30);
-            data_0208fbec = 0;
+            gArc29Seq40StartedFlag = 0;
         }
     }
-    if (data_0208fbe4 != 0) {
+    if (gArc25Seq10StartedFlagUpdateOnly != 0) {
         if (func_0204e304(25, 11) == 0) {
-            data_0208fbe4 = 0;
+            gArc25Seq10StartedFlagUpdateOnly = 0;
         }
-    } else if (data_0208fbe0 != 0) {
+    } else if (gArc25Seq11StartedFlag != 0) {
         if (func_0204e304(25, 11) == 0) {
             SetAndMovePlayerVolume(0x7f, 30);
-            data_0208fbe8 = 0;
-            data_0208fbe0 = 0;
+            gArc25Seq10StartedFlagStartAndUpdate = 0;
+            gArc25Seq11StartedFlag = 0;
         }
     }
-    if (IsCurrentSeqHandleSet() != 0 && gCurrentSeqNo == 0x65 && data_0208fbe8 == 0) {
+    if (IsCurrentSeqHandleSet() != 0 && gCurrentSeqNo == 0x65 && gArc25Seq10StartedFlagStartAndUpdate == 0) {
         StartSeqArcWithPositionAndLevel(24, 1, 0, 1);
     }
-    if (IsCurrentSeqHandleSet() != 0 && gCurrentSeqNo == 0x66 && data_0208fbe8 == 0) {
+    if (IsCurrentSeqHandleSet() != 0 && gCurrentSeqNo == 0x66 && gArc25Seq10StartedFlagStartAndUpdate == 0) {
         StartSeqArcWithPositionAndLevel(23, 1, 0, 1);
     }
-    if (IsCurrentSeqHandleSet() != 0 && gCurrentSeqNo == 0x6b && gTrackMuteFlag != 0 && data_0208fbe8 == 0) {
+    if (IsCurrentSeqHandleSet() != 0 && gCurrentSeqNo == 0x6b && gTrackMuteFlag != 0 && gArc25Seq10StartedFlagStartAndUpdate == 0) {
         StartSeqArcWithPositionAndLevel(25, 1, 0, 1);
     }
     if (IsCurrentSeqHandleSet() != 0) {

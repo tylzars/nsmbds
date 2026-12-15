@@ -1244,7 +1244,6 @@ DGT_Hash2GetDigest kind:function(arm,size=0x1fc) addr:0x0206b410
 DGT_Hash2SetSource kind:function(arm,size=0x15c) addr:0x0206b60c
 DGT_Hash2Reset kind:function(arm,size=0x50) addr:0x0206b768
 DGT_SetOverlayTableMode kind:function(arm,size=0x40) addr:0x0206b7b8
-data_0206b7f8 kind:data(word[5]) addr:0x0206b7f8
 DGTi_hash2_arm4_small kind:function(arm,size=0x280) addr:0x0206b80c
 TP_CheckError kind:function(arm,size=0x14) addr:0x0206ba8c
 TP_WaitBusy kind:function(arm,size=0x18) addr:0x0206baa0
@@ -1797,7 +1796,7 @@ gSecondSeqTempoRatio kind:data(any) addr:0x02085308
 gCurrentSeqTempoRatio kind:data(any) addr:0x0208530c
 gSoundDataPath kind:data(byte[17]) addr:0x02085310
 gSplPlaneDrawFunctions kind:data(any) addr:0x02085324
-data_0208532c kind:data(word[3]) addr:0x0208532c
+gSplRotateFunctions kind:data(word[3]) addr:0x0208532c
 gAllocTextureVramKeyFunc kind:data(any) addr:0x02085338
 NNS_GfdDefaultFuncFreeTexVram kind:data(any) addr:0x0208533c
 gAllocPaletteVramKeyFunc kind:data(any) addr:0x02085340
@@ -1840,7 +1839,7 @@ sCallbackInfo kind:data(word[54]) addr:0x02085638
 gDispOn kind:data(byte[2]) addr:0x02085710
 GXi_DmaId kind:data(word) addr:0x02085714
 OSi_ConsoleTypeCache kind:data(word) addr:0x02085718
-data_0208571c kind:data(byte[2]) addr:0x0208571c
+gColonSlashAfterArchiveName kind:data(byte[2]) addr:0x0208571c
 gRomArchiveLabel kind:data(word) addr:0x02085720
 fsi_digest_key_ptr kind:data(any) addr:0x02085724
 fsi_digest_key_len kind:data(word) addr:0x02085728

@@ -354,8 +354,6 @@ gKind42Chars kind:data(any) addr:0x020aa6e0
 gKind7Chars kind:data(any) addr:0x020aa95c
 gKind44Chars kind:data(any) addr:0x020aabe0
 gKind20Chars kind:data(any) addr:0x020aae68
-data_ov127_020ab110 kind:data(any) addr:0x020ab110 ambiguous
-data_ov127_020ab13c kind:data(any) addr:0x020ab13c ambiguous
 gKindsAfterParticipantChars kind:data(any) addr:0x020ab14c
 gKind26Chars kind:data(any) addr:0x020ab490
 gKind4Chars kind:data(any) addr:0x020ab874

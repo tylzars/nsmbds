@@ -298,7 +298,7 @@ void NNSi_G3dFuncSbc_MAT_InternalDefault(NNSG3dRS *renderState, u32 option, NNSG
                     if (k) {
                         r = k + materialIndex;
                     } else {
-                        r = data_0208feb0 + materialIndex;
+                        r = NNS_G3dRSOnGlb.mMatCache + materialIndex;
                     }
                     goto done;
                 }
@@ -308,7 +308,7 @@ void NNSi_G3dFuncSbc_MAT_InternalDefault(NNSG3dRS *renderState, u32 option, NNSG
                 r = renderState->mRenderObj->mRecMatAnm + materialIndex;
             } else if (option == 0x40) {
                 renderState->mIsMatCached[materialIndex >> 5] |= 1 << (materialIndex & 31);
-                r = data_0208feb0 + materialIndex;
+                r = NNS_G3dRSOnGlb.mMatCache + materialIndex;
             } else {
                 r = &renderState->mTmpMatAnmResult;
             }

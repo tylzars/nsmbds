@@ -158,13 +158,13 @@ void exit(s32 status) {
 }
 
 void ExitTail(s32 status) {
-    if (OS_TryLockMutex((OSMutex *)data_020982d8) == 0) {
+    if (OS_TryLockMutex(&gLockMutexes[0]) == 0) {
         gLockOwnerThreadIds[0] = gThreadInfo.mUnk_04->mId;
         gLockHoldCounts[0] = 1;
     } else if (gLockOwnerThreadIds[0] == gThreadInfo.mUnk_04->mId) {
         gLockHoldCounts[0] = gLockHoldCounts[0] + 1;
     } else {
-        OS_LockMutex((OSMutex *)data_020982d8);
+        OS_LockMutex(&gLockMutexes[0]);
         gLockOwnerThreadIds[0] = gThreadInfo.mUnk_04->mId;
         gLockHoldCounts[0] = 1;
     }
@@ -172,7 +172,7 @@ void ExitTail(s32 status) {
         gExitFunctions[--gExitFunctionCount]();
     }
     if (--gLockHoldCounts[0] == 0) {
-        OS_UnlockMutex((OSMutex *)data_020982d8);
+        OS_UnlockMutex(&gLockMutexes[0]);
     }
     if (gExitTailCallback != 0) {
         ((void (*)(void)) gExitTailCallback)();

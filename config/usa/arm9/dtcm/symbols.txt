@@ -1,16 +1,11 @@
 gWordBase kind:data(any) addr:0x027e0000
-data_027e0021 kind:data(any) addr:0x027e0021
 OSi_IrqCallbackInfo kind:data(any) addr:0x027e0058
 OSi_IrqCallbackInfoIndex kind:data(word[4]) addr:0x027e00b8
 NNS_G3dGlb kind:data(any) addr:0x027e00c8
-data_027e01c8 kind:data(any) addr:0x027e01c8
-data_027e01f8 kind:data(any) addr:0x027e01f8
-data_027e0228 kind:data(any) addr:0x027e0228
 sCallbackTable kind:data(any) addr:0x027e032c
 sIsThreadCreated kind:data(any) addr:0x027e038c
 sCurEffectInfo kind:data(any) addr:0x027e0390
 FifoRecvCallbackTable kind:data(any) addr:0x027e0394
 MIi_GXDmaParams kind:data(any) addr:0x027e0414
 gCaptureThreadStack kind:data(any) addr:0x027e0434
-OSi_IrqThreadQueue kind:data(any) addr:0x027e0834
-data_027e083c kind:data(any) addr:0x027e083c
+OSi_IrqThreadQueue kind:data(word[2]) addr:0x027e0834

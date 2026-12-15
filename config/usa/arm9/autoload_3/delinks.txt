@@ -86,9 +86,9 @@ src/autoload_3/microphone_state.cpp:
     .bss        start:0x020961b0 end:0x020961d0
 
 // provisional: file name and boundaries
-src/autoload_3/data_02098380.cpp:
+src/autoload_3/data_020983b0.cpp:
     complete
-    .bss        start:0x02098380 end:0x020986b0
+    .bss        start:0x020983b0 end:0x020986b0
 
 // provisional: file name and boundaries
 src/autoload_3/transition_view_and_toon_state.cpp:
@@ -198,7 +198,7 @@ src/autoload_3/data_020982b0.cpp:
 // provisional: file name and boundaries
 src/autoload_3/data_020982d4.cpp:
     complete
-    .bss        start:0x020982d8 end:0x02098380
+    .bss        start:0x020982d8 end:0x020983b0
 
 // provisional: file name and boundaries
 src/autoload_3/sound_command_queue_and_shared_work_buffer.c:
@@ -228,12 +228,12 @@ src/autoload_3/bg_scroll_dispcnt_fades_scene_hooks.cpp:
 // provisional: file name and boundaries
 src/autoload_3/model_render_state.c:
     complete
-    .bss        start:0x0208feac end:0x02090cb0
+    .bss        start:0x0208feac end:0x0208feb0
 
 // provisional: file name and boundaries
 src/autoload_3/model_render_scale_cache_and_state_records.c:
     complete
-    .bss        start:0x02090cb0 end:0x02092bb0
+    .bss        start:0x0208feb0 end:0x02092bb0
 
 // provisional: file name and boundaries
 src/autoload_3/data_0208b8e0.c:

@@ -198,5 +198,5 @@ s32 WMi_CheckIdle(void) {
     return 0;
 }
 
-u32 data_02096bdc;
+u32 gUnusedWordBeforeFifoBuf;
 Unk0206fae4 fifoBuf[10];

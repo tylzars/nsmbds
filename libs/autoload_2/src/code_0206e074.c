@@ -533,9 +533,9 @@ void CARDi_InitCommon(void) {
     p->mLockOwner = -3;
     p->mLockRef = 0;
     p->mLockTarget = 0;
-    p->mCmd = (Unk0206e084B *) data_02096280;
-    MIi_CpuClearFast(0, data_02096280, 0x60);
-    DC_FlushRange(data_02096280, 0x60);
+    p->mCmd = (Unk0206e084B *) gRequestBlock;
+    MIi_CpuClearFast(0, gRequestBlock, 0x60);
+    DC_FlushRange(gRequestBlock, 0x60);
     if (((OSSystemWork *) 0x027ffc00)->mWmBootBuf.mBootType != 2) {
         MI_CpuCopy8(&((OSSystemWork *) 0x027ffc00)->mRomHeader, (void *) 0x027ffa80, 0x160);
     }

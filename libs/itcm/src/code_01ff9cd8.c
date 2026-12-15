@@ -26,7 +26,7 @@ extern void (*NNS_G3dFuncSbcShpTable[])(UnkStruct_01ff9cd8 *a, u32 b, u8 *c, u32
 #include "autoload_3/model_render_scale_cache_and_state_records.h"
 #include "code_02055adc.h"
 #include "autoload_3/model_render_state.h"
-extern void (*data_01ff8e24[])(void *a, NNSG3dMatAnmResult *b);
+extern void (*calcTexMtx_[])(void *a, NNSG3dMatAnmResult *b);
 
 void NNSi_G3dSendTexSRTMaya(NNSG3dMatAnmResult *matAnmResult) {
     Unk01ffa0fcLocal x;
@@ -49,7 +49,7 @@ void NNSi_G3dSendTexSRTMaya(NNSG3dMatAnmResult *matAnmResult) {
     x.mUnk_20[0] = z;
     x.mUnk_10[1] = z;
     x.mUnk_10[0] = z;
-    data_01ff8e24[matAnmResult->mFlag & 7](x.mUnk_08, matAnmResult);
+    calcTexMtx_[matAnmResult->mFlag & 7](x.mUnk_08, matAnmResult);
     if (matAnmResult->mMagW != 0x1000) {
         x.mUnk_08[0] = (s64) matAnmResult->mMagW * x.mUnk_08[0] >> 12;
         x.mUnk_08[1] = (s64) matAnmResult->mMagW * x.mUnk_08[1] >> 12;
@@ -117,9 +117,9 @@ void NNSi_G3dGetJointScaleMaya(NNSG3dJntAnmResult *jntAnmResult, Unk01ff9eec *sc
             f = command->mNodeDescIndex;
             h = NNS_G3dRS->mIsScaleCacheOne;
             h[f >> 5] &= ~(1 << (f & 31));
-            ((Unk02090cbc *) &gScaleCache[0][3])[f].mUnk_00.x = scaleValues->mUnk_0c;
-            ((u32(*)[6]) & gScaleCache[0][4])[f][0] = scaleValues->mUnk_10;
-            ((u32(*)[6]) & gScaleCache[0][5])[f][0] = scaleValues->mUnk_14;
+            ((Unk02090cbc *) &NNS_G3dRSOnGlb.mScaleCache[0][3])[f].mUnk_00.x = scaleValues->mUnk_0c;
+            ((u32(*)[6]) & NNS_G3dRSOnGlb.mScaleCache[0][4])[f][0] = scaleValues->mUnk_10;
+            ((u32(*)[6]) & NNS_G3dRSOnGlb.mScaleCache[0][5])[f][0] = scaleValues->mUnk_14;
         }
     }
     if ((e & 1) != 0) {
@@ -129,7 +129,7 @@ void NNSi_G3dGetJointScaleMaya(NNSG3dJntAnmResult *jntAnmResult, Unk01ff9eec *sc
         if (((1 << (f & 31)) & g) != 0) {
             jntAnmResult->mFlag |= 8;
         } else {
-            jntAnmResult->mScaleEx0 = ((Unk02090cbc *) &gScaleCache[0][3])[f].mUnk_00;
+            jntAnmResult->mScaleEx0 = ((Unk02090cbc *) &NNS_G3dRSOnGlb.mScaleCache[0][3])[f].mUnk_00;
         }
     }
     jntAnmResult->mFlag |= 0x10;

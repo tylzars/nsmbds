@@ -69,7 +69,7 @@ void MBi_calc_sendblock(u32 a) {
     u16 s;
     Unk0207495cE *e;
 
-    if (!(data_02097ec8 & (1 << a))) {
+    if (!(gNextSendBlockSetMask & (1 << a))) {
         return;
     }
     e = (Unk0207495cE *) ((u8 *) mbc + a * 0x5d4);
@@ -155,7 +155,7 @@ s32 TrySetNextRequest(Unk02072498E *a) {
     Unk02072498E *p;
 
     s = OS_DisableInterrupts();
-    if (data_02097660 != 1) {
+    if (gBlockTransferSetupFlag != 1) {
         OS_RestoreInterrupts(s);
         return 0;
     }
@@ -368,7 +368,7 @@ s32 CancelRequestForAids(u16 targetBitmap) {
 
     r = 0;
     s = OS_DisableInterrupts();
-    if (data_02097660 == 1) {
+    if (gBlockTransferSetupFlag == 1) {
         c = GetBlockTransfer();
         if (c->mUnk_00.mUnk_00 != 0) {
             for (i = 0; i < 16; i++) {
@@ -512,11 +512,11 @@ void SetupBlockTransferParent(s32 sendPacketSize, s32 receivePacketSize, u32 mes
     s32 i;
 
     s = OS_DisableInterrupts();
-    if (data_02097660 == 1) {
+    if (gBlockTransferSetupFlag == 1) {
         OS_RestoreInterrupts(s);
         return;
     }
-    data_02097660 = 1;
+    gBlockTransferSetupFlag = 1;
     WBT_SetOwnAid(0);
     SetBlockListHead(0);
     p = GetBlockTransfer();
@@ -547,11 +547,11 @@ void SetupBlockTransferChild(u32 messageHandler) {
     u8 j;
     s32 b;
     s = OS_DisableInterrupts();
-    if (data_02097660 == 1) {
+    if (gBlockTransferSetupFlag == 1) {
         OS_RestoreInterrupts(s);
         return;
     }
-    data_02097660 = 1;
+    gBlockTransferSetupFlag = 1;
     WBT_SetOwnAid(-1);
     SetBlockListHead(0);
     p = GetBlockTransfer();
@@ -589,11 +589,11 @@ void WBT_End(void) {
     u8 j;
     s32 a;
     s = OS_DisableInterrupts();
-    if (data_02097660 == 0) {
+    if (gBlockTransferSetupFlag == 0) {
         OS_RestoreInterrupts(s);
         return;
     }
-    data_02097660 = 0;
+    gBlockTransferSetupFlag = 0;
     WBT_SetOwnAid(-1);
     SetBlockListHead(0);
     p = GetBlockTransfer();

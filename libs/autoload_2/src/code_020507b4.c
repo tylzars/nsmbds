@@ -13,7 +13,7 @@
 #include "autoload_2/sine_table.h"
 
 void (*gSplPlaneDrawFunctions[2])(s32 a, s32 b, s32 c, s32 d) = {SPLUtil_DrawXYPlane, SPLUtil_DrawXZPlane};
-void (*data_0208532c[3])(s32 a, s32 b, MtxFx43 *c) = {SPLUtil_RotateY, SPLUtil_RotateXYZ,
+void (*gSplRotateFunctions[3])(s32 a, s32 b, MtxFx43 *c) = {SPLUtil_RotateY, SPLUtil_RotateXYZ,
                                                       (void (*)(s32, s32, MtxFx43 *)) func_02053484};
 
 static inline void func_02050aa4_inline3(s32 x, s32 y, s32 z) {
@@ -53,7 +53,7 @@ void SPLDraw_Polygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
     }
     i = (ptcl->mUnk_20 >> 4) * 2;
     m1.mRows[0].x = ptcl->mUnk_22;
-    data_0208532c[mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_g](FX_SinCosTable_[i], FX_SinCosTable_[i + 1], &m1);
+    gSplRotateFunctions[mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_g](FX_SinCosTable_[i], FX_SinCosTable_[i + 1], &m1);
     x = ((s64) ptcl->mUnk_30 * t + 0x800) >> 12;
     y = ptcl->mUnk_30;
     switch (mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_4c.mUnk_0f) {
@@ -120,7 +120,7 @@ void SPLDraw_Child_Polygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
     }
     i = (ptcl->mUnk_20 >> 4) * 2;
     m1.mRows[0].x = ptcl->mUnk_22;
-    data_0208532c[mgr->mUnk_40->mUnk_20->mUnk_14->mUnk_0c](FX_SinCosTable_[i], FX_SinCosTable_[i + 1], &m1);
+    gSplRotateFunctions[mgr->mUnk_40->mUnk_20->mUnk_14->mUnk_0c](FX_SinCosTable_[i], FX_SinCosTable_[i + 1], &m1);
     x = ((s64) ptcl->mUnk_30 * t + 0x800) >> 12;
     y = ptcl->mUnk_30;
     switch (mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_4c.mUnk_0f) {
@@ -189,7 +189,7 @@ void SPLDraw_DirectionalPolygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
         return;
     }
     i = (ptcl->mUnk_20 >> 4) * 2;
-    data_0208532c[mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_g](FX_SinCosTable_[i], FX_SinCosTable_[i + 1], &m1);
+    gSplRotateFunctions[mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_g](FX_SinCosTable_[i], FX_SinCosTable_[i + 1], &m1);
     MTX_Identity43_(&m3);
     if (mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_4c.mUnk_0c == 0) {
         VEC_Normalize(&ptcl->mUnk_14, &v0);
@@ -290,7 +290,7 @@ void SPLDraw_Child_DirectionalPolygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
         return;
     }
     i = (ptcl->mUnk_20 >> 4) * 2;
-    data_0208532c[mgr->mUnk_40->mUnk_20->mUnk_14->mUnk_0c](FX_SinCosTable_[i], FX_SinCosTable_[i + 1], &m1);
+    gSplRotateFunctions[mgr->mUnk_40->mUnk_20->mUnk_14->mUnk_0c](FX_SinCosTable_[i], FX_SinCosTable_[i + 1], &m1);
     MTX_Identity43_(&m3);
     if (mgr->mUnk_40->mUnk_20->mUnk_14->mUnk_10_e == 0) {
         VEC_Normalize(&ptcl->mUnk_14, &v0);

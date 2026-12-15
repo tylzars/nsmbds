@@ -358,11 +358,6 @@ inner ov018:@4509 8
 alias _ZN30WigglerTexturePatternAnimationC1Ev _ZN19AnimationHolderBaseC1Ev 0
 alias _ZN30WigglerTexturePatternAnimationD1Ev _ZN19AnimationHolderBaseD1Ev 0
 inner kindFuncs$3280 0x258
-alias data_027e0021 gWordBase 33
-alias data_027e01c8 NNS_G3dGlb 256
-alias data_027e01f8 NNS_G3dGlb 304
-alias data_027e0228 NNS_G3dGlb 352
-alias data_027e083c OSi_IrqThreadQueue 8
 
 alias _ZN13AnimationFileC1Ej _Z26InitAnimationFileAndReturnPvj 0
 alias _ZN13AnimationFileD1Ev _Z29SetFileIdGlobalAndReturnFile2P20ReferenceCountedFile 0

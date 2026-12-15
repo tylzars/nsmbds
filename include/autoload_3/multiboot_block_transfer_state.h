@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-extern u32 data_02097660;
+extern u32 gBlockTransferSetupFlag;
 
 typedef struct Unk02072498 Unk02072498;
 typedef struct WBTBlockInfoList WBTBlockInfoList;

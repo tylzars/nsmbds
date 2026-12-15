@@ -244,7 +244,7 @@ void NNSi_SndArcStrmMain(void) {
     s32 r;
     Unk0205f7fcP *p;
     u32 a;
-    for (p = data_02093c80, i = 0, t = sStrmPlayer; i < 4; i++, p++) {
+    for (p = gStreamPlayers, i = 0, t = sStrmPlayer; i < 4; i++, p++) {
         if (!p->mUnk_000.mActiveFlag) {
             continue;
         }

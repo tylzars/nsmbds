@@ -548,7 +548,7 @@ void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *state) {
         u32 j;
         j = h[1];
         m = (1 << (j & 31)) & *((volatile u32 *) (&state->mUnk_cc[j >> 5]));
-        n = PTR_AT(Unk02058bb4N, NNS_G3dRSOnGlb, (j * 100));
+        n = PTR_AT(Unk02058bb4N, NNS_G3dRSOnGlb.mEvpCache, (j * 100));
         if (m == 0) {
             state->mUnk_cc[j >> 5] |= (1 << (j & 31));
             reg_G3_MTX_RESTORE = h[0];
@@ -573,7 +573,7 @@ void NNSi_G3dFuncSbc_NODEMIX(Unk02058bb4A *state) {
             reg_G3_MTX_MODE = 2;
             G3_MultMtx33(&e[j].mUnk_30);
         }
-        o = PTR_AT(s32, (&NNS_G3dRSOnGlb[0].mUnk_40), (j * 100));
+        o = PTR_AT(s32, (&NNS_G3dRSOnGlb.mEvpCache[0].mUnk_40), (j * 100));
         p = h[2] << 4;
         g.mUnk_00[0] = g.mUnk_00[0] + ((s64) p * n->mUnk_00[0] >> 12);
         g.mUnk_00[1] = g.mUnk_00[1] + ((s64) p * n->mUnk_00[1] >> 12);

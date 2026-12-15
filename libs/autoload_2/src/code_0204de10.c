@@ -63,7 +63,7 @@ s32 StartSeqInPlayerSlot(s32 a) {
         }
     }
     gSeqPlayerSlots[i].mUnk_04 = 0;
-    if (data_0208fbe8 != 0) {
+    if (gArc25Seq10StartedFlagStartAndUpdate != 0) {
         SetAndMovePlayerVolume(0, 0);
     }
     gCurrentSeqPlayerIndex = i;
@@ -240,17 +240,17 @@ s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c) {
         NNS_SndArcPlayerStartSeqArc(e, b, a);
         if (b == 29 && a == 40) {
             SetAndMovePlayerVolume(0, 1);
-            data_0208fbec = 1;
+            gArc29Seq40StartedFlag = 1;
         }
         if (b == 25 && a == 10) {
             SetAndMovePlayerVolume(0, 1);
-            data_0208fbe8 = 1;
-            data_0208fbe4 = 1;
-            data_0208fbe0 = 0;
+            gArc25Seq10StartedFlagStartAndUpdate = 1;
+            gArc25Seq10StartedFlagUpdateOnly = 1;
+            gArc25Seq11StartedFlag = 0;
         }
         if (b == 25 && a == 11) {
             SetAndMovePlayerVolume(0, 0);
-            data_0208fbe0 = 1;
+            gArc25Seq11StartedFlag = 1;
         }
         e->mUnk_04 = a;
         e->mUnk_08 = b;

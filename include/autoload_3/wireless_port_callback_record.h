@@ -4,4 +4,4 @@
 
 typedef struct Unk0206f558P Unk0206f558P;
 
-extern Unk0206f558P data_02096b98;
+extern Unk0206f558P gPortCallbackEvent;

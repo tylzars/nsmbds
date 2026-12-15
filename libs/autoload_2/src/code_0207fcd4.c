@@ -2,17 +2,17 @@
 #include "code_0207ff00.h"
 
 void (*gAbortFunc)(void) = func_0207ff00;
-Unk0207fec0 *data_020986cc;
+Unk0207fec0 *gGlobalDestructorChain;
 
 void CTRDG_EraseAgbFlashChip(void) {
     gAbortFunc();
 }
 
 void __register_global_object(u32 a, u32 b, Unk0207fec0 *c) {
-    c->mUnk_00 = data_020986cc;
+    c->mUnk_00 = gGlobalDestructorChain;
     c->mUnk_04 = b;
     c->mUnk_08 = a;
-    data_020986cc = c;
+    gGlobalDestructorChain = c;
 }
 
 BOOL func_0207fcd4(const u8 *a, const u8 *b, u32 *c) {

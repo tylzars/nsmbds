@@ -1,7 +1,13 @@
 #pragma once
 
 #include "types.h"
+#include "code_01ff9010.h"
 #include "code_02058bb4.h"
-extern s32 gScaleCache[][6];
 
-extern Unk02058bb4N NNS_G3dRSOnGlb[];
+typedef struct NNSG3dRSOnGlb {
+    /* 0000 */ NNSG3dMatAnmResult mMatCache[64];
+    /* 0e00 */ s32 mScaleCache[64][6];
+    /* 1400 */ Unk02058bb4N mEvpCache[64];
+} NNSG3dRSOnGlb;
+
+extern NNSG3dRSOnGlb NNS_G3dRSOnGlb;

@@ -27,7 +27,7 @@ void MBi_CommParentRecvData(void *header) {
             mbc->mUnk_1788[i].mUnk_5c2 = 0;
         }
     }
-    data_02097ec8 = 0;
+    gNextSendBlockSetMask = 0;
     for (i = 1; i <= 15; i++) {
         p = (u16 *) WM_ReadMPData(header, i);
         if (p != 0 && *p != 0xffff && *p != 0) {

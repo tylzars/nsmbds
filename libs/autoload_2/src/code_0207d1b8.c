@@ -70,13 +70,13 @@ s32 raise(s32 signalNumber) {
     if (signalNumber < 1 || signalNumber > 7) {
         return -1;
     }
-    if (OS_TryLockMutex((OSMutex *)data_02098380) == 0) {
+    if (OS_TryLockMutex(&gLockMutexes[7]) == 0) {
         gLockOwnerThreadIds[7] = gThreadInfo.mUnk_04->mId;
         gLockHoldCounts[7] = 1;
     } else if (gLockOwnerThreadIds[7] == gThreadInfo.mUnk_04->mId) {
         gLockHoldCounts[7] = gLockHoldCounts[7] + 1;
     } else {
-        OS_LockMutex((OSMutex *)data_02098380);
+        OS_LockMutex(&gLockMutexes[7]);
         gLockOwnerThreadIds[7] = gThreadInfo.mUnk_04->mId;
         gLockHoldCounts[7] = 1;
     }
@@ -85,7 +85,7 @@ s32 raise(s32 signalNumber) {
         gRaiseHandlers[signalNumber - 1] = 0;
     }
     if (--gLockHoldCounts[7] == 0) {
-        OS_UnlockMutex((OSMutex *)data_02098380);
+        OS_UnlockMutex(&gLockMutexes[7]);
     }
     if ((u32) f == 1 || (f == 0 && signalNumber == 1)) {
         return 0;

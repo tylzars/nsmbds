@@ -1,6 +1,5 @@
     .text
     .extern gWordBase
-    .extern data_027e0021
     .arm
 
 // CP15 setup at start: turns the protection unit, caches and TCMs off, invalidates both caches, sets the 8 protection
@@ -87,7 +86,7 @@ init_cp15_region1_main_ram:
     .word 0x0200002d
 init_cp15_region2:
     // data TCM block base, size field 0x10 (128 KB), enabled
-    .word data_027e0021
+    .word gWordBase + 0x21
 init_cp15_region3:
     // size field 0x1a (128 MB), enabled
     .word 0x08000035

@@ -11,7 +11,7 @@ typedef struct Unk0207fc54 {
     /* 08 */ void *mUnk_08;
 } Unk0207fc54;
 
-extern Unk0207fc54 *data_020986cc;
+extern Unk0207fc54 *gGlobalDestructorChain;
 extern void (*__sinit__[])(void);
 
 void __call_static_initializers(void) {
@@ -25,8 +25,8 @@ void __call_static_initializers(void) {
 void RunListNodeCallbacks(void) {
     Unk0207fc54 *p;
 
-    while ((p = data_020986cc) != 0) {
-        data_020986cc = p->mUnk_00;
+    while ((p = gGlobalDestructorChain) != 0) {
+        gGlobalDestructorChain = p->mUnk_00;
         p->mUnk_04(p->mUnk_08, -1);
     }
 }

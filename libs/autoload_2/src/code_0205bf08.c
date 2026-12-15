@@ -438,8 +438,8 @@ void NNSi_G3dGetJointScaleSi3d(NNSG3dJntAnmResult *a, void *b, u8 *c, u32 d) {
             a->mFlag |= 0x18;
             return;
         }
-        MIi_CpuCopy32(gScaleCache[m], gScaleCache[n], 24);
-        MIi_CpuCopy32(gScaleCache[m], &a->mScaleEx0, 24);
+        MIi_CpuCopy32(NNS_G3dRSOnGlb.mScaleCache[m], NNS_G3dRSOnGlb.mScaleCache[n], 24);
+        MIi_CpuCopy32(NNS_G3dRSOnGlb.mScaleCache[m], &a->mScaleEx0, 24);
         return;
     }
     a->mScale.x = p[0];
@@ -447,20 +447,20 @@ void NNSi_G3dGetJointScaleSi3d(NNSG3dJntAnmResult *a, void *b, u8 *c, u32 d) {
     a->mScale.z = p[2];
     rs = NNS_G3dRS;
     if (rs->mIsScaleCacheOne[m >> 5] & 1 << (m & 31)) {
-        MIi_CpuCopy32(p, gScaleCache[n], 24);
+        MIi_CpuCopy32(p, NNS_G3dRSOnGlb.mScaleCache[n], 24);
         rs = NNS_G3dRS;
         rs->mIsScaleCacheOne[n >> 5] &= ~(1 << (n & 31));
         a->mFlag |= 0x18;
         return;
     }
     rs->mIsScaleCacheOne[n >> 5] &= ~(1 << (n & 31));
-    gScaleCache[n][0] = (s64) p[0] * gScaleCache[m][0] >> 12;
-    gScaleCache[n][1] = (s64) p[1] * gScaleCache[m][1] >> 12;
-    gScaleCache[n][2] = (s64) p[2] * gScaleCache[m][2] >> 12;
-    gScaleCache[n][3] = (s64) p[3] * gScaleCache[m][3] >> 12;
-    gScaleCache[n][4] = (s64) p[4] * gScaleCache[m][4] >> 12;
-    gScaleCache[n][5] = (s64) p[5] * gScaleCache[m][5] >> 12;
-    MIi_CpuCopy32(gScaleCache[m], &a->mScaleEx0, 24);
+    NNS_G3dRSOnGlb.mScaleCache[n][0] = (s64) p[0] * NNS_G3dRSOnGlb.mScaleCache[m][0] >> 12;
+    NNS_G3dRSOnGlb.mScaleCache[n][1] = (s64) p[1] * NNS_G3dRSOnGlb.mScaleCache[m][1] >> 12;
+    NNS_G3dRSOnGlb.mScaleCache[n][2] = (s64) p[2] * NNS_G3dRSOnGlb.mScaleCache[m][2] >> 12;
+    NNS_G3dRSOnGlb.mScaleCache[n][3] = (s64) p[3] * NNS_G3dRSOnGlb.mScaleCache[m][3] >> 12;
+    NNS_G3dRSOnGlb.mScaleCache[n][4] = (s64) p[4] * NNS_G3dRSOnGlb.mScaleCache[m][4] >> 12;
+    NNS_G3dRSOnGlb.mScaleCache[n][5] = (s64) p[5] * NNS_G3dRSOnGlb.mScaleCache[m][5] >> 12;
+    MIi_CpuCopy32(NNS_G3dRSOnGlb.mScaleCache[m], &a->mScaleEx0, 24);
 }
 
 void NNSi_G3dSendTexSRTSi3d(NNSG3dMatAnmResult *a) {

@@ -6,7 +6,7 @@ gFileTableSlot25Table
 gFileTableSlot12Table
 gFileTableSlot13Table
 gFileTableSlot10Table
-data_02096bdc
+gUnusedWordBeforeFifoBuf
 gUnusedWord
 gArchiveHeap
 gUnusedZeroBytes

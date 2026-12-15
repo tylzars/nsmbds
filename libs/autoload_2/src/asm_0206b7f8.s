@@ -1,8 +1,5 @@
     .text
 // The constants of the routine below: a mask of the even bytes and the added word of each group of 20 rounds.
-    .global data_0206b7f8
-    .type data_0206b7f8, @object
-data_0206b7f8:
 DGTi_hash2_arm4_small_swap_mask:
     .word 0x00ff00ff
 DGTi_hash2_arm4_small_round_word_1:
@@ -13,7 +10,6 @@ DGTi_hash2_arm4_small_round_word_3:
     .word 0x8f1bbcdc
 DGTi_hash2_arm4_small_round_word_4:
     .word 0xca62c1d6
-    .size data_0206b7f8, . - data_0206b7f8
 
     .arm
 

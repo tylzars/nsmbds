@@ -139,32 +139,32 @@ void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
                     p->mUnk_14c &= ~(1 << j);
                 }
                 p->mUnk_150 = m;
-                MI_CpuFill8(&data_02096b98, 0, sizeof(data_02096b98));
-                data_02096b98.mUnk_00 = 0x82;
-                data_02096b98.mUnk_04 = i;
-                data_02096b98.mUnk_12 = j;
-                data_02096b98.mUnk_20 = m;
-                data_02096b98.mUnk_02 = 0;
-                data_02096b98.mUnk_08 = 0;
-                data_02096b98.mUnk_0c = 0;
-                data_02096b98.mUnk_10 = 0;
-                data_02096b98.mUnk_22 = p->mUnk_14c;
-                data_02096b98.mUnk_1a = 0xffff;
-                data_02096b98.mUnk_3c = k;
-                MI_CpuCopy8(g, data_02096b98.mUnk_14, 6);
+                MI_CpuFill8(&gPortCallbackEvent, 0, sizeof(gPortCallbackEvent));
+                gPortCallbackEvent.mUnk_00 = 0x82;
+                gPortCallbackEvent.mUnk_04 = i;
+                gPortCallbackEvent.mUnk_12 = j;
+                gPortCallbackEvent.mUnk_20 = m;
+                gPortCallbackEvent.mUnk_02 = 0;
+                gPortCallbackEvent.mUnk_08 = 0;
+                gPortCallbackEvent.mUnk_0c = 0;
+                gPortCallbackEvent.mUnk_10 = 0;
+                gPortCallbackEvent.mUnk_22 = p->mUnk_14c;
+                gPortCallbackEvent.mUnk_1a = 0xffff;
+                gPortCallbackEvent.mUnk_3c = k;
+                MI_CpuCopy8(g, gPortCallbackEvent.mUnk_14, 6);
                 if (f != 0) {
-                    MIi_CpuCopy16(f, data_02096b98.mUnk_24, 24);
+                    MIi_CpuCopy16(f, gPortCallbackEvent.mUnk_24, 24);
                 } else {
-                    MIi_CpuClear16(0, data_02096b98.mUnk_24, 24);
+                    MIi_CpuClear16(0, gPortCallbackEvent.mUnk_24, 24);
                 }
-                data_02096b98.mUnk_40 = m == 0 ? h : l;
-                data_02096b98.mUnk_42 = m == 0 ? l : h;
-                n = &data_02096b98;
+                gPortCallbackEvent.mUnk_40 = m == 0 ? h : l;
+                gPortCallbackEvent.mUnk_42 = m == 0 ? l : h;
+                n = &gPortCallbackEvent;
                 for (d = 0; d < 16; d++) {
                     n->mUnk_06 = d;
                     if (p->mPortCallbacks[d] != 0) {
                         n->mUnk_1c = p->mPortCallbackArgs[d];
-                        p->mPortCallbacks[d](&data_02096b98);
+                        p->mPortCallbacks[d](&gPortCallbackEvent);
                     }
                 }
             }
@@ -183,4 +183,4 @@ u16 wmInitialized;
 WMArm9Buf *wm9buf;
 OSMessageQueue bufMsgQ;
 OSMessage bufMsg[10];
-Unk0206f558P data_02096b98;
+Unk0206f558P gPortCallbackEvent;

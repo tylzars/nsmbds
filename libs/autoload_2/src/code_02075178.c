@@ -112,7 +112,7 @@ void MBi_CommParentRecvDataPerChild(u8 *childData, u32 child) {
             return;
         }
         UNK_ENTRY(g).mUnk_5c2 = MBi_calc_nextsendblock(UNK_ENTRY(g).mUnk_5c2, c.mUnk_02);
-        data_02097ec8 |= 1 << g;
+        gNextSendBlockSetMask |= 1 << g;
         break;
     case 10:
         if (f == 6) {
