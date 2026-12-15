@@ -15,6 +15,7 @@ class Collider;
 
 class Donketu : public AnimatedModelObject {
 public:
+    static DonketuFn AdvanceUntilFirstTimerEndsFunc();
     Donketu() {}
     virtual ~Donketu() {}
     virtual s32 TryInitOnCreate();

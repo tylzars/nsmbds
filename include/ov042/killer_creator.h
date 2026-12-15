@@ -10,6 +10,7 @@ typedef BOOL (KillerCreator::*KillerCreatorFn)();
 
 class KillerCreator : public ReactiveObject {
 public:
+    static KillerCreatorFn AdvanceCreateAtHeadOffsetsFunc();
     KillerCreator() {}
     virtual ~KillerCreator() {}
     virtual s32 TryInitOnCreate();

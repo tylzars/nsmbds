@@ -151,12 +151,12 @@ __sinit_pukupuku.cpp kind:function(arm,size=0xd0) addr:0x021415bc local
 @4052 kind:data(any) addr:0x021416a0 local
 @4054 kind:data(any) addr:0x021416a8 local
 gPukupukuCreatorRecord kind:data(any) addr:0x021416b0
-@4216 kind:data(any) addr:0x021417d0 local
-@4222 kind:data(any) addr:0x021417d8 local
-@4220 kind:data(any) addr:0x021417e0 local
-@4226 kind:data(any) addr:0x021417e8 local
-@4218 kind:data(any) addr:0x021417f0 local
-@4224 kind:data(any) addr:0x021417f8 local
+@4212 kind:data(any) addr:0x021417d0 local
+@4218 kind:data(any) addr:0x021417d8 local
+@4216 kind:data(any) addr:0x021417e0 local
+@4222 kind:data(any) addr:0x021417e8 local
+@4214 kind:data(any) addr:0x021417f0 local
+@4220 kind:data(any) addr:0x021417f8 local
 gPukupukuRecord kind:data(any) addr:0x02141800
 gCoinTrailPukupukuRecord kind:data(any) addr:0x0214180c
 _ZTV8Pukupuku kind:data(word[71]) addr:0x02141818

@@ -35,18 +35,6 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
-struct BattanStartup {
-    BattanStartup();
-};
-
-BattanFn gPatrolFlipOrMoveFastFuncEntry = &Battan::AdvancePatrolFlipOrMoveFast;
-BattanFn gFlipFacingAndRotateYawFuncEntry = &Battan::AdvanceFlipFacingAndRotateYaw;
-BattanFn gMoveFastUntilPlayerNearFuncEntry = &Battan::AdvanceMoveFastUntilPlayerNear;
-BattanFn gJumpThenTiltToLimitFuncEntry = &Battan::AdvanceJumpThenTiltToLimit;
-BattanFn gTiltToLimitAndCreateEmittersFuncEntry = &Battan::AdvanceTiltToLimitAndCreateEmitters;
-BattanFn gTiltedTimerAlternateDrawYawFuncEntry = &Battan::AdvanceTiltedTimerAlternateDrawYaw;
-BattanFn gTiltBackToZeroFuncEntry = &Battan::AdvanceTiltBackToZero;
-
 static inline BOOL func_ov034_02144a6c_inline(BattanFn *firstEntry, BattanFn *secondEntry) {
     if (firstEntry == secondEntry) {
         return TRUE;
@@ -54,6 +42,32 @@ static inline BOOL func_ov034_02144a6c_inline(BattanFn *firstEntry, BattanFn *se
     return FALSE;
 }
 
+BattanFn gPatrolFlipOrMoveFastFuncEntry = &Battan::AdvancePatrolFlipOrMoveFast;
+BattanFn gFlipFacingAndRotateYawFuncEntry = &Battan::AdvanceFlipFacingAndRotateYaw;
+BattanFn gMoveFastUntilPlayerNearFuncEntry = &Battan::AdvanceMoveFastUntilPlayerNear;
+BattanFn gJumpThenTiltToLimitFuncEntry = &Battan::AdvanceJumpThenTiltToLimit;
+const s32 gBattanPlayerDistanceByIndex[2] = {0x28000, 0x40000};
+BattanFn gTiltToLimitAndCreateEmittersFuncEntry = &Battan::AdvanceTiltToLimitAndCreateEmitters;
+BattanFn gTiltedTimerAlternateDrawYawFuncEntry = &Battan::AdvanceTiltedTimerAlternateDrawYaw;
+BattanFn gTiltBackToZeroFuncEntry = &Battan::AdvanceTiltBackToZero;
+BattanFn gBattanUntilPlayerNearFuncEntry = &Battan::AdvanceUntilPlayerNear;
+BattanFn gJumpThenTiltAndShakeFuncEntry = Battan::AdvanceJumpThenTiltAndShakeFunc();
+BattanFn gTiltToLimitAndShakeSlotsFuncEntry = &Battan::AdvanceTiltToLimitAndShakeSlots;
+BattanFn gTiltedTimerAlternateYawFuncEntry = &Battan::AdvanceTiltedTimerAlternateYaw;
+BattanFn gResetYawAndTiltBackToZeroFuncEntry = &Battan::AdvanceResetYawAndTiltBackToZero;
+const ColliderParams gBattanColliderParams = {0, 0, 0, 0, 4, 0, 0x93, 0, 0, RecordPlayerContact};
+inline BattanFn Battan::AdvanceJumpThenTiltAndShakeFunc() {
+    return &Battan::AdvanceJumpThenTiltAndShake;
+}
+BattanFn gCreateCoinsThenRequestEndFuncEntry = &Battan::AdvanceCreateCoinsThenRequestEnd;
+const s32 gBattanTileOffsetXByFacing[2] = {0x10000, -0x10000};
+const s32 gBattanVelocityByFacing[2] = {0x400, -0x400};
+ProcessKindRecord gBattanRecord = {{CreateBattan, 0x49, 0x55}, LoadBattanFiles};
+const s16 gBattanAlternateYawStep[2] = {0x200, -0x200};
+const s32 gBattanFastVelocityByFacing[2] = {0x1000, -0x1000};
+const s32 gBattanCoinOffsetXByFacing[2] = {0x18000, -0x18000};
+const TileBoundsRecord gBattanTopBounds = {0, 0, 0};
+const TileBoundsRecord gBattanSideBounds = {0, 0x10000, 0x18000};
 Process *CreateBattan(void) {
     return new Battan;
 }
@@ -63,10 +77,6 @@ BOOL LoadBattanFiles(void) {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_BATTAN_NSBCA, 0);
     return TRUE;
 }
-
-const TileBoundsRecord gBattanTopBounds = {0, 0, 0};
-
-BattanFn gBattanUntilPlayerNearFuncEntry = &Battan::AdvanceUntilPlayerNear;
 
 BOOL Battan::SetCurrentFunc(BattanFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
@@ -81,16 +91,12 @@ BOOL Battan::SetCurrentFunc(BattanFn *newFuncEntry) {
     return TRUE;
 }
 
-const TileBoundsRecord gBattanSideBounds = {0, 0x10000, 0x18000};
-
 void Battan::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gPatrolFlipOrMoveFastFuncEntry);
     }
     (this->*(*mCurrentFuncEntry))();
 }
-
-const s32 gBattanVelocityByFacing[2] = {0x400, -0x400};
 
 void Battan::CreateEmittersAtOffsetPosition() {
     Vector emitterPos(mPos);
@@ -106,10 +112,6 @@ void Battan::CreateEmittersAtOffsetPosition() {
         CreateEmitterAt(0x20, &emitterPos);
     }
 }
-
-const ColliderParams gBattanColliderParams = {0, 0, 0, 0, 4, 0, 0x93, 0, 0, RecordPlayerContact};
-
-const s32 gBattanCoinOffsetXByFacing[2] = {0x18000, -0x18000};
 
 void Battan::BurstAddScoreAndHideForSlot(s32 slot) {
     Vector emitterPos(mPos);
@@ -139,10 +141,6 @@ void Battan::BurstAddScoreAndHideForSlot(s32 slot) {
     mVisible = 0;
     mCollider.RemoveFromColliderList();
 }
-
-BattanFn gTiltedTimerAlternateYawFuncEntry;
-
-const s32 gBattanTileOffsetXByFacing[2] = {0x10000, -0x10000};
 
 BOOL Battan::ResolveContactWithSlot(s32 slot) {
     SlotPlayer *slotPlayer = (SlotPlayer *) mPlayerContactRecords[slot].mObject;
@@ -202,8 +200,6 @@ BOOL Battan::ResolveSlotContacts() {
     }
     return FALSE;
 }
-
-BattanFn gTiltToLimitAndShakeSlotsFuncEntry;
 
 void Battan::NudgeUpLight() {}
 
@@ -411,12 +407,6 @@ BOOL Battan::AdvanceJumpThenTiltToLimit() {
     return TRUE;
 }
 
-const s16 gBattanAlternateYawStep[2] = {0x200, -0x200};
-
-BattanFn gResetYawAndTiltBackToZeroFuncEntry;
-
-const s32 gBattanPlayerDistanceByIndex[2] = {0x28000, 0x40000};
-
 BOOL Battan::AdvanceTiltToLimitAndCreateEmitters() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -555,14 +545,6 @@ BOOL Battan::AdvanceUntilPlayerNear() {
     return TRUE;
 }
 
-inline BattanStartup::BattanStartup() {
-    gJumpThenTiltAndShakeFuncEntry = &Battan::AdvanceJumpThenTiltAndShake;
-    gTiltToLimitAndShakeSlotsFuncEntry = &Battan::AdvanceTiltToLimitAndShakeSlots;
-    gTiltedTimerAlternateYawFuncEntry = &Battan::AdvanceTiltedTimerAlternateYaw;
-    gResetYawAndTiltBackToZeroFuncEntry = &Battan::AdvanceResetYawAndTiltBackToZero;
-    gCreateCoinsThenRequestEndFuncEntry = &Battan::AdvanceCreateCoinsThenRequestEnd;
-}
-
 BOOL Battan::AdvanceJumpThenTiltAndShake() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -626,8 +608,6 @@ BOOL Battan::AdvanceTiltToLimitAndShakeSlots() {
     return TRUE;
 }
 
-ProcessKindRecord gBattanRecord = {{CreateBattan, 0x49, 0x55}, LoadBattanFiles};
-
 BOOL Battan::AdvanceTiltedTimerAlternateYaw() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -662,10 +642,6 @@ BOOL Battan::AdvanceTiltedTimerAlternateYaw() {
     }
     return TRUE;
 }
-
-static BattanStartup sBattanStartup;
-
-const s32 gBattanFastVelocityByFacing[2] = {0x1000, -0x1000};
 
 BOOL Battan::AdvanceResetYawAndTiltBackToZero() {
     if (mCurrentFuncStep == 0) {
@@ -713,8 +689,6 @@ BOOL Battan::AdvanceCreateCoinsThenRequestEnd() {
     return TRUE;
 }
 
-BattanFn gCreateCoinsThenRequestEndFuncEntry;
-
 BOOL Battan::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_BATTAN_NSBMD);
     NNSG3dResFileHeader *animationFileData = FindSlotFileData(FILE_ENEMY_BATTAN_NSBCA);
@@ -723,8 +697,6 @@ BOOL Battan::TryCreateModelsOrLocateTexture() {
     }
     return FALSE;
 }
-
-BattanFn gJumpThenTiltAndShakeFuncEntry;
 
 s32 Battan::TryInitOnCreate() {
     if (!TryCreateFittedHeap(0x80, gProcessHeap)) {

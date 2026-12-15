@@ -40,29 +40,32 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
-struct BlockStartup {
-    BlockStartup();
-};
-
-ProcessKindRecord gRedTileSwitchRecord = {{CreateRedTileSwitch, 0xf7, 0x65}, NULL};
 BlockFn gBlockFallUntilContactFuncEntry = &Block::AdvanceFallUntilContact;
-BlockFn gBlockContactResponseFuncEntry;
-BlockFn gBlockActivateFuncEntry;
-inline BlockStartup::BlockStartup() {
-    gBlockActivateFuncEntry = &Block::AdvanceActivate;
-    gBlockEndOrHideFuncEntry = &Block::AdvanceEndOrHide;
-    gBlockUntilTimerEndsFuncEntry = &Block::AdvanceUntilTimerEnds;
-    gBlockHoldThenResetFuncEntry = &Block::AdvanceHoldThenReset;
-    gBlockHideUntilFlagClearFuncEntry = &Block::AdvanceHideUntilFlagClear;
-    gBlockContactResponseFuncEntry = &Block::AdvanceContactResponse;
-    gBlockBumpUpFuncEntry = &Block::AdvanceBumpUp;
-    gBlockBumpDownFuncEntry = &Block::AdvanceBumpDown;
-    gBlockFallUntilGroundedFuncEntry = &Block::AdvanceFallUntilGrounded;
-}
-BlockFn gBlockHideUntilFlagClearFuncEntry;
+BlockFn gBlockActivateFuncEntry = Block::AdvanceActivateFunc();
+BlockFn gBlockEndOrHideFuncEntry = &Block::AdvanceEndOrHide;
+BlockFn gBlockUntilTimerEndsFuncEntry = &Block::AdvanceUntilTimerEnds;
+BlockFn gBlockHoldThenResetFuncEntry = &Block::AdvanceHoldThenReset;
+BlockFn gBlockHideUntilFlagClearFuncEntry = &Block::AdvanceHideUntilFlagClear;
+BlockFn gBlockContactResponseFuncEntry = &Block::AdvanceContactResponse;
+BlockFn gBlockBumpUpFuncEntry = &Block::AdvanceBumpUp;
+BlockFn gBlockBumpDownFuncEntry = &Block::AdvanceBumpDown;
+BlockFn gBlockFallUntilGroundedFuncEntry = &Block::AdvanceFallUntilGrounded;
+ProcessKindRecord gBlockRecord = {{CreateBlock, 0xf2, 0x60}, NULL};
 ProcessKindRecord gTileBlockRecord = {{CreateTileBlock, 0xf3, 0x61}, NULL};
+ProcessKindRecord gBlueTileSwitchRecord = {{CreateBlueTileSwitch, 0xf5, 0x63}, NULL};
+const ColliderParams gBlockColliderParams = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0xd3, 0, 0, ResolveBlockColliderContact};
+const BoundsContactFn gBlockTopCallbackByOrientation[2] = {(BoundsContactFn) ResolveBlockPlayerContact, NULL};
+inline BlockFn Block::AdvanceActivateFunc() {
+    return &Block::AdvanceActivate;
+}
+ProcessKindRecord gRedTileSwitchRecord = {{CreateRedTileSwitch, 0xf7, 0x65}, NULL};
+extern "C" const TileBoundsRecord gBlockZeroBoundsRecord = {0, 0, 0};
 ProcessKindRecord gBlueSwitchRecord = {{CreateBlueSwitch, 0xf4, 0x62}, NULL};
-
+extern "C" const u16 gBlockTileImageIndices[4] = {0xa, 0xb, 0xc, 0xd};
+extern "C" const u16 gHoldTimerStartValues[10] = {0, 0x165, 0x56, 0xab, 0x50, 0x64, 0x78, 0x8c, 0xb4, 0};
+extern "C" const u16 gBlockSequenceImageIndices[12] = {0, 1, 2, 0, 3, 4, 5, 0, 6, 7, 8, 0};
+ProcessKindRecord gRedSwitchRecord = {{CreateRedSwitch, 0xf6, 0x64}, NULL};
+const BoundsContactFn gBlockBottomCallbackByOrientation[2] = {NULL, (BoundsContactFn) ResolveBlockPlayerContact};
 Process *CreateBlock(void) {
     return new Block;
 }
@@ -75,10 +78,6 @@ Process *CreateBlueSwitch(void) {
     return new BlueSwitch;
 }
 
-ProcessKindRecord gBlueTileSwitchRecord = {{CreateBlueTileSwitch, 0xf5, 0x63}, NULL};
-
-BlockFn gBlockHoldThenResetFuncEntry;
-
 Process *CreateBlueTileSwitch(void) {
     return new BlueTileSwitch;
 }
@@ -86,8 +85,6 @@ Process *CreateBlueTileSwitch(void) {
 Process *CreateRedSwitch(void) {
     return new RedSwitch;
 }
-
-BlockFn gBlockEndOrHideFuncEntry;
 
 Process *CreateRedTileSwitch(void) {
     return new RedTileSwitch;
@@ -161,8 +158,6 @@ void ResolveBlockTopContact(Block *block, ReactiveObject *other) {
     other->mHazardSide = ((other->mPos.x - block->mPos.x) & 0x80000000) >> 31;
 }
 
-extern "C" const u16 gHoldTimerStartValues[10] = {0, 0x165, 0x56, 0xab, 0x50, 0x64, 0x78, 0x8c, 0xb4, 0};
-
 void ResolveBlockBottomContact(Block *block, ReactiveObject *other) {
     BOOL isPlayer = other->mGroup == 1;
     if (isPlayer) {
@@ -220,8 +215,6 @@ void Block::StartTopPlayersJump() {
         (GetObjectBySlot(mTopContactSlotPlayerTwo))->TryJumpWithSpeedIgnoreJumpKey(0x6000, 0, 1, 1, 0);
     }
 }
-
-const BoundsContactFn gBlockBottomCallbackByOrientation[2] = {NULL, (BoundsContactFn) ResolveBlockPlayerContact};
 
 void Block::StartBumpOrFlip() {
     s32 bumpKind = 0;
@@ -326,8 +319,6 @@ BOOL Block::SetCurrentFunc(BlockFn *newFuncEntry) {
     return TRUE;
 }
 
-const BoundsContactFn gBlockTopCallbackByOrientation[2] = {(BoundsContactFn) ResolveBlockPlayerContact, NULL};
-
 void Block::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == NULL) {
         SetCurrentFunc(&gBlockFallUntilContactFuncEntry);
@@ -375,10 +366,6 @@ void Block::AdvanceFall() {
         mVelocity.y = 0;
     }
 }
-
-ProcessKindRecord gBlockRecord = {{CreateBlock, 0xf2, 0x60}, NULL};
-
-BlockFn gBlockFallUntilGroundedFuncEntry;
 
 BOOL Block::AdvanceFallUntilContact() {
     s8 step = mCurrentFuncStep;
@@ -485,8 +472,6 @@ BOOL Block::AdvanceActivate() {
     }
     return TRUE;
 }
-
-const ColliderParams gBlockColliderParams = {0, 0x8000, 0x8000, 0x8000, 4, 0, 0xd3, 0, 0, ResolveBlockColliderContact};
 
 BOOL Block::AdvanceEndOrHide() {
     s8 step = mCurrentFuncStep;
@@ -605,8 +590,6 @@ BOOL Block::AdvanceHoldThenReset() {
     return TRUE;
 }
 
-extern "C" const u16 gBlockSequenceImageIndices[12] = {0, 1, 2, 0, 3, 4, 5, 0, 6, 7, 8, 0};
-
 BOOL Block::AdvanceContactResponse() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
@@ -649,8 +632,6 @@ BOOL Block::FinishBump() {
     mIsUpsideDown = 0;
     return SetCurrentFunc(&gBlockFallUntilGroundedFuncEntry);
 }
-
-extern "C" const u16 gBlockTileImageIndices[4] = {0xa, 0xb, 0xc, 0xd};
 
 BOOL Block::AdvanceBumpUp() {
     s8 step = mCurrentFuncStep;
@@ -743,8 +724,6 @@ BOOL Block::AdvanceFallUntilGrounded() {
     return TRUE;
 }
 
-BlockFn gBlockBumpUpFuncEntry;
-
 void Block::SetupObjectForm() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
@@ -770,8 +749,6 @@ void Block::SetupObjectForm() {
     mBoundsRecord.mSideContactFunc = NULL;
     SetupBounds();
 }
-
-BlockFn gBlockBumpDownFuncEntry;
 
 void Block::SetupTileForm() {
     mScale.x = 0x1000;
@@ -820,8 +797,6 @@ BOOL Block::TryEnterStartState() {
     }
     return TRUE;
 }
-
-extern "C" const TileBoundsRecord gBlockZeroBoundsRecord = {0, 0, 0};
 
 BOOL Block::StartContactResponse() {
     gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12), 0, 0);
@@ -970,10 +945,6 @@ s32 Block::TryInitOnCreate() {
     return TRUE;
 }
 
-ProcessKindRecord gRedSwitchRecord = {{CreateRedSwitch, 0xf6, 0x64}, NULL};
-
-static BlockStartup sBlockStartup;
-
 BOOL Block::AdvanceNormalState() {
     if (mCallbackTimer != 0) {
         mCallbackTimer -= 1;
@@ -1030,8 +1001,6 @@ s32 Block::DrawObject() {
     }
     return TRUE;
 }
-
-BlockFn gBlockUntilTimerEndsFuncEntry;
 
 s32 Block::Release() {
     mBounds.RemoveFromList();

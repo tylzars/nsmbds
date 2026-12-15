@@ -31,33 +31,6 @@
 #include "angle.h"
 #include "timing.h"
 
-struct DonketuStartup {
-    DonketuStartup();
-};
-
-const s32 gDonketuAccelTargetXByFacing[2] = {0x2000, -0x2000};
-inline DonketuStartup::DonketuStartup() {
-    gDonketuInitialFuncEntry = &Donketu::AdvanceUntilFirstTimerEnds;
-    gDonketuDefaultFuncEntry = &Donketu::AdvanceMoveUntilEdgeOrWall;
-    gDonketuHandler = &Donketu::AdvanceFlipFacingAndRotateYaw;
-    gDonketuJumpUntilGroundFuncEntry = &Donketu::AdvanceJumpUntilGround;
-    gDonketuAccelerateInFacingFuncEntry = &Donketu::AdvanceAccelerateInFacing;
-    gDonketuApproachZeroVelocityXFuncEntry = &Donketu::AdvanceApproachZeroVelocityX;
-    gDonketuFlipFacingAndBoxFuncEntry = &Donketu::AdvanceFlipFacingAndSetColliderBox;
-    gDonketuSlideUntilZeroFuncEntry = &Donketu::AdvanceSlideUntilVelocityZero;
-    gDonketuTimerThenEnterFuncEntry = &Donketu::AdvanceTimerThenEnterByPlayer;
-    gUnreadRemoveColliderRotateXThenEnd = &Donketu::AdvanceRemoveColliderRotateXThenEnd;
-}
-const s32 gDonketuSpeedPerCallBySurfaceFlag[2] = {0x200, 0x100};
-DonketuFn gDonketuHandler;
-DonketuFn gDonketuInitialFuncEntry;
-DonketuFn gDonketuJumpUntilGroundFuncEntry;
-DonketuFn gDonketuAccelerateInFacingFuncEntry;
-static DonketuStartup sDonketuStartup;
-DonketuFn gDonketuApproachZeroVelocityXFuncEntry;
-DonketuFn gDonketuFlipFacingAndBoxFuncEntry;
-DonketuFn gDonketuSlideUntilZeroFuncEntry;
-
 static inline BOOL IsSameFuncEntryForEnemyContact(DonketuFn *funcEntry, DonketuFn *otherFuncEntry) {
     return funcEntry == otherFuncEntry;
 }
@@ -66,6 +39,27 @@ static inline BOOL IsDonketuFuncEntryEqual(DonketuFn *funcEntry, DonketuFn *othe
     return funcEntry == otherFuncEntry;
 }
 
+DonketuFn gDonketuInitialFuncEntry = Donketu::AdvanceUntilFirstTimerEndsFunc();
+DonketuFn gDonketuDefaultFuncEntry = &Donketu::AdvanceMoveUntilEdgeOrWall;
+DonketuFn gDonketuHandler = &Donketu::AdvanceFlipFacingAndRotateYaw;
+DonketuFn gDonketuJumpUntilGroundFuncEntry = &Donketu::AdvanceJumpUntilGround;
+DonketuFn gDonketuAccelerateInFacingFuncEntry = &Donketu::AdvanceAccelerateInFacing;
+DonketuFn gDonketuApproachZeroVelocityXFuncEntry = &Donketu::AdvanceApproachZeroVelocityX;
+DonketuFn gDonketuFlipFacingAndBoxFuncEntry = &Donketu::AdvanceFlipFacingAndSetColliderBox;
+const TileBoundsRecord gDonketuTopBounds = {0, 0, 0};
+DonketuFn gDonketuSlideUntilZeroFuncEntry = &Donketu::AdvanceSlideUntilVelocityZero;
+ProcessKindRecord gDonketuRecord = {{CreateDonketu, 0x5b, 0x7f}, LoadDonketuFiles};
+DonketuFn gDonketuTimerThenEnterFuncEntry = &Donketu::AdvanceTimerThenEnterByPlayer;
+DonketuFn gUnreadRemoveColliderRotateXThenEnd = &Donketu::AdvanceRemoveColliderRotateXThenEnd;
+const ColliderParams gDonketuColliderParams = {0, 0xc000, 0xd000, 0xc000, 4,
+                                               0, 0x93,   0x5f8,  0,      ResolveEnemyOrPlayerContact};
+const s32 gDonketuMoveVelocityXByFacing[2] = {0xa00, -0xa00};
+inline DonketuFn Donketu::AdvanceUntilFirstTimerEndsFunc() {
+    return &Donketu::AdvanceUntilFirstTimerEnds;
+}
+const s32 gDonketuAccelTargetXByFacing[2] = {0x2000, -0x2000};
+const s32 gDonketuSpeedPerCallBySurfaceFlag[2] = {0x200, 0x100};
+const TileBoundsRecord gDonketuSideBounds = {0, 0x8000, 0x8000};
 Process *CreateDonketu() {
     return new Donketu();
 }
@@ -230,15 +224,11 @@ void Donketu::ResolveContactWithPlayer(Collider *collider, ReactiveObject *react
     }
 }
 
-const s32 gDonketuMoveVelocityXByFacing[2] = {0xa00, -0xa00};
-
 void Donketu::ReactToRecordedContact() {}
 
 void Donketu::ReactToGroundPoundDive() {}
 
 void Donketu::ReactToMovingPlayer() {}
-
-const TileBoundsRecord gDonketuTopBounds = {0, 0, 0};
 
 void Donketu::NopDonketu() {}
 
@@ -358,8 +348,6 @@ BOOL Donketu::AdvanceFlipFacingAndRotateYaw() {
     }
     return TRUE;
 }
-
-DonketuFn gUnreadRemoveColliderRotateXThenEnd;
 
 BOOL Donketu::AdvanceJumpUntilGround() {
     if (mCurrentFuncStep == 0) {
@@ -539,11 +527,6 @@ BOOL Donketu::AdvanceFlipFacingAndSetColliderBox() {
     return TRUE;
 }
 
-const ColliderParams gDonketuColliderParams = {0, 0xc000, 0xd000, 0xc000, 4,
-                                               0, 0x93,   0x5f8,  0,      ResolveEnemyOrPlayerContact};
-
-ProcessKindRecord gDonketuRecord = {{CreateDonketu, 0x5b, 0x7f}, LoadDonketuFiles};
-
 BOOL Donketu::AdvanceSlideUntilVelocityZero() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -589,8 +572,6 @@ BOOL Donketu::AdvanceSlideUntilVelocityZero() {
     return TRUE;
 }
 
-DonketuFn gDonketuTimerThenEnterFuncEntry;
-
 BOOL Donketu::AdvanceTimerThenEnterByPlayer() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -624,8 +605,6 @@ BOOL Donketu::AdvanceTimerThenEnterByPlayer() {
     return TRUE;
 }
 
-DonketuFn gDonketuDefaultFuncEntry;
-
 BOOL Donketu::AdvanceRemoveColliderRotateXThenEnd() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -648,8 +627,6 @@ BOOL Donketu::AdvanceRemoveColliderRotateXThenEnd() {
     }
     return TRUE;
 }
-
-const TileBoundsRecord gDonketuSideBounds = {0, 0x8000, 0x8000};
 
 BOOL Donketu::TryCreateModelsOrLocateTexture() {
     NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_DONKETU_NSBMD);

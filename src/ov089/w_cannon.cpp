@@ -51,28 +51,28 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
-struct WCannonStartup {
-    WCannonStartup();
-};
-
-WCannonFn gWCannonAfterLaunchFuncEntry;
+WCannonFn gWCannonDefaultFuncEntry = &WCannon::AdvanceUntilPlayerCarried;
 ProcessKindRecord gWCannonRecord = {{CreateWCannon, 0x10d, 0x67}, LoadWCannonFiles};
-const ColliderParams gWCannonColliderParams = {0, -0x18000, 0x18000, 0x16000, 4, 0, 3, 0xfffe, 0, 0};
-inline WCannonStartup::WCannonStartup() {
-    gWCannonDefaultFuncEntry = &WCannon::AdvanceUntilPlayerCarried;
-    gWCannonNodeTranslateFuncEntry = &WCannon::AdvanceNodeTranslateState;
-    gWCannonRotateNodesFuncEntry = &WCannon::AdvanceRotateNodesState;
-    gWCannonNodeAngleToLimitFuncEntry = &WCannon::AdvanceNodeAngleToLimitState;
-    gWCannonLaunchPlayerFuncEntry = &WCannon::AdvanceLaunchPlayerState;
-    gWCannonAfterLaunchFuncEntry = &WCannon::AdvanceAfterLaunchState;
+WCannonFn gWCannonNodeTranslateFuncEntry = WCannon::AdvanceNodeTranslateStateFunc();
+WCannonFn gWCannonRotateNodesFuncEntry = &WCannon::AdvanceRotateNodesState;
+inline WCannonFn WCannon::AdvanceNodeAngleToLimitStateFunc() {
+    return &WCannon::AdvanceNodeAngleToLimitState;
 }
-WCannonFn gWCannonNodeTranslateFuncEntry;
-static WCannonStartup sWCannonStartup;
+inline WCannonFn WCannon::AdvanceLaunchPlayerStateFunc() {
+    return &WCannon::AdvanceLaunchPlayerState;
+}
+inline WCannonFn WCannon::AdvanceAfterLaunchStateFunc() {
+    return &WCannon::AdvanceAfterLaunchState;
+}
 const s16 gWCannonFinalNodeAngleXTable[2] = {-0x1c00, 0x1c00};
-WCannonFn gWCannonLaunchPlayerFuncEntry;
-WCannonFn gWCannonDefaultFuncEntry;
-WCannonFn gWCannonRotateNodesFuncEntry;
-
+WCannonFn gWCannonNodeAngleToLimitFuncEntry = WCannon::AdvanceNodeAngleToLimitStateFunc();
+inline WCannonFn WCannon::AdvanceNodeTranslateStateFunc() {
+    return &WCannon::AdvanceNodeTranslateState;
+}
+WCannonFn gWCannonLaunchPlayerFuncEntry = WCannon::AdvanceLaunchPlayerStateFunc();
+const ColliderParams gWCannonColliderParams = {0, -0x18000, 0x18000, 0x16000, 4, 0, 3, 0xfffe, 0, 0};
+BoundsRecord gWCannonBoundsRecord = {-0xc000, 0x18000, 0xc000, -0x10000, RecordWCannonNearbyPlayer, 0, 0};
+WCannonFn gWCannonAfterLaunchFuncEntry = WCannon::AdvanceAfterLaunchStateFunc();
 Process *CreateWCannon(void) {
     return new WCannon;
 }
@@ -103,8 +103,6 @@ void WCannon::AdvanceCurrentFuncOrDefault() {
     }
     (this->*(*mCurrentFuncEntry))();
 }
-
-WCannonFn gWCannonNodeAngleToLimitFuncEntry;
 
 void RecordWCannonNearbyPlayer(WCannon *cannon, SlotPlayer *player) {
     if (!player->IsGroupOne()) {
@@ -420,8 +418,6 @@ BOOL WCannon::AdvanceNormalState() {
     RequestEndIfOutOfBounds(0);
     return TRUE;
 }
-
-BoundsRecord gWCannonBoundsRecord = {-0xc000, 0x18000, 0xc000, -0x10000, RecordWCannonNearbyPlayer, 0, 0};
 
 s32 WCannon::DrawObject() {
     Vector position = mPos;

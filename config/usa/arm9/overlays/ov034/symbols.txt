@@ -84,19 +84,19 @@ __sinit_battan.cpp kind:function(arm,size=0x1b8) addr:0x02144ffc local
 @4099 kind:data(any) addr:0x021451f0 local
 @4036 kind:data(any) addr:0x021451f8 local
 gNetNokonokoRecord kind:data(any) addr:0x02145200
-@4029 kind:data(any) addr:0x02145320 local
-@4031 kind:data(any) addr:0x02145328 local
-@4406 kind:data(any) addr:0x02145330 local
-@4398 kind:data(any) addr:0x02145338 local
-@4039 kind:data(any) addr:0x02145340 local
-@4404 kind:data(any) addr:0x02145348 local
-@4402 kind:data(any) addr:0x02145350 local
-@4400 kind:data(any) addr:0x02145358 local
-@4058 kind:data(any) addr:0x02145360 local
-@4041 kind:data(any) addr:0x02145368 local
-@4037 kind:data(any) addr:0x02145370 local
-@4035 kind:data(any) addr:0x02145378 local
-@4033 kind:data(any) addr:0x02145380 local
+@4036 kind:data(any) addr:0x02145320 local
+@4038 kind:data(any) addr:0x02145328 local
+@4064 kind:data(any) addr:0x02145330 local
+@4062 kind:data(any) addr:0x02145338 local
+@4046 kind:data(any) addr:0x02145340 local
+@4056 kind:data(any) addr:0x02145348 local
+@4054 kind:data(any) addr:0x02145350 local
+@4052 kind:data(any) addr:0x02145358 local
+@4050 kind:data(any) addr:0x02145360 local
+@4048 kind:data(any) addr:0x02145368 local
+@4044 kind:data(any) addr:0x02145370 local
+@4042 kind:data(any) addr:0x02145378 local
+@4040 kind:data(any) addr:0x02145380 local
 gBattanRecord kind:data(any) addr:0x02145388
 gNetNokonokoTexPlttBase kind:bss(size=0x2) addr:0x021454c0
 gFlipFacingAndRotateYawFuncEntry kind:bss addr:0x021454c4

@@ -59,6 +59,7 @@ typedef BOOL (Wakaba::*WakabaFn)();
 // Wakaba: wakaba is Japanese for young leaves; yoko in wakaba_yoko.nsbmd means side (third file: I_wakaba.nsbmd).
 class Wakaba : public ModelObject {
 public:
+    static WakabaFn AdvanceLookAroundAfterEntryFunc();
     Wakaba() {}
     virtual ~Wakaba() {}
     virtual s32 TryInitOnCreate();

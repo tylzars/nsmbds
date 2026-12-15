@@ -46,29 +46,22 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
-struct SledgeBrosStartup {
-    SledgeBrosStartup();
-};
-
+ProcessKindRecord gSledgeBrosRecord = {{CreateSledgeBros, 0x46, 0x52}, LoadSledgeBrosFiles};
+SledgeBrosFn gBackAndForthFuncEntry = SledgeBros::AdvanceBackAndForthFunc();
+SledgeBrosFn gThrowThenJumpFuncEntry = SledgeBros::AdvanceThrowThenJumpFunc();
 const ColliderParams gMainColliderParams = {0, 0x14000, 0x8000, 0x4000, 4,
                                             0, 0x93,    0xfffe, 0,      ResolveEnemyOrPlayerContact};
+SledgeBrosFn gAnimationThenJumpFuncEntry = &SledgeBros::AdvanceAnimationThenJump;
+SledgeBrosFn gSledgeBrosJumpFuncEntry = &SledgeBros::AdvanceJump;
+inline SledgeBrosFn SledgeBros::AdvanceThrowThenJumpFunc() {
+    return &SledgeBros::AdvanceThrowThenJump;
+}
+inline SledgeBrosFn SledgeBros::AdvanceBackAndForthFunc() {
+    return &SledgeBros::AdvanceBackAndForth;
+}
 const ColliderParams gSecondColliderParams = {0, 0x8000, 0xc000, 0x8000, 4,
                                               0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
-inline SledgeBrosStartup::SledgeBrosStartup() {
-    gBackAndForthFuncEntry = &SledgeBros::AdvanceBackAndForth;
-    gThrowThenJumpFuncEntry = &SledgeBros::AdvanceThrowThenJump;
-    gAnimationThenJumpFuncEntry = &SledgeBros::AdvanceAnimationThenJump;
-    gSledgeBrosJumpFuncEntry = &SledgeBros::AdvanceJump;
-    gLandingAnimationFuncEntry = &SledgeBros::AdvanceLandingAnimation;
-}
-ProcessKindRecord gSledgeBrosRecord = {{CreateSledgeBros, 0x46, 0x52}, LoadSledgeBrosFiles};
-SledgeBrosFn gSledgeBrosJumpFuncEntry;
-SledgeBrosFn gBackAndForthFuncEntry;
-SledgeBrosFn gLandingAnimationFuncEntry;
-SledgeBrosFn gThrowThenJumpFuncEntry;
-static SledgeBrosStartup sSledgeBrosStartup;
-SledgeBrosFn gAnimationThenJumpFuncEntry;
-
+SledgeBrosFn gLandingAnimationFuncEntry = &SledgeBros::AdvanceLandingAnimation;
 Process *CreateSledgeBros(void) {
     return new SledgeBros;
 }

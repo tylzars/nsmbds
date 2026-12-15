@@ -41,20 +41,6 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
-struct GasagosoStartup {
-    GasagosoStartup();
-};
-
-const s32 gMaxLengthSpeed[2] = {0x2000, 0x1000};
-GasagosoFn gUntilSlotObjectCloseFuncEntry = &Gasagoso::AdvanceUntilSlotObjectClose;
-const s32 gNearRangeByIndex[2] = {0x100, 0x100};
-GasagosoFn gUntilSlotObjectNearFuncEntry = &Gasagoso::AdvanceUntilSlotObjectNear;
-GasagosoFn gNearOrLengthDownFuncEntry = &Gasagoso::AdvanceNearOrLengthDown;
-GasagosoFn gCountdownThenCurveFuncEntry = &Gasagoso::AdvanceCountdownThenCurve;
-GasagosoFn gSpinWithOscillationFuncEntry = &Gasagoso::AdvanceSpinWithOscillation;
-GasagosoFn gLengthDownToStartFuncEntry = &Gasagoso::AdvanceLengthDownToStart;
-GasagosoFn gDropToGroundFuncEntry = &Gasagoso::AdvanceDropToGround;
-
 static inline BOOL IsGasagosoFuncEntryEqual(GasagosoFn *funcEntry, GasagosoFn *otherEntry) {
     if (funcEntry == otherEntry) {
         return TRUE;
@@ -69,13 +55,11 @@ static inline BOOL IsSameFuncEntryForMovement(GasagosoFn *funcEntry, GasagosoFn 
     return FALSE;
 }
 
+const s32 gFastTargetSpeedByFacing[2] = {0x1000, -0x1000};
+GasagosoFn gUntilSlotObjectCloseFuncEntry = Gasagoso::AdvanceUntilSlotObjectCloseFunc();
 Process *CreateGasagoso() {
     return new Gasagoso();
 }
-
-GasagosoFn gMoveOnGroundFuncEntry = &Gasagoso::AdvanceMoveOnGround;
-
-GasagosoFn gReverseFacingToJumpFuncEntry = &Gasagoso::AdvanceReverseFacingToJump;
 
 BOOL LoadGasagosoFiles() {
     AcquireHeapFileInActiveSlots(FILE_ENEMY_GASAGOSO_NSBMD, 0);
@@ -150,8 +134,6 @@ void Gasagoso::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
     reactiveObject->TryTakeDamage(this, 0, 0x4000, 0);
 }
 
-GasagosoFn gJumpFuncEntry = &Gasagoso::AdvanceJump;
-
 void Gasagoso::ReactToStomp() {
     mCollider.RemoveFromColliderList();
     if (mKind == 1 && mCurveLengthDownProgress != 0 && mRotationDoneFlags != 0) {
@@ -168,15 +150,10 @@ void Gasagoso::ReactToEnemyContact() {
     TryStartCurveLengthDown();
 }
 
-GasagosoFn gMoveFastFuncEntry = &Gasagoso::AdvanceMoveFast;
-
 void Gasagoso::ReactToProjectile() {
     ReactiveObject::ReactToProjectile();
     TryStartCurveLengthDown();
 }
-
-const ColliderParams gGasagosoColliderParams = {0, 0x1000, 0x6000, 0x7000, 4,
-                                                0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
 
 void Gasagoso::ReactToPlayerAttack() {
     ReactiveObject::ReactToPlayerAttack();
@@ -192,10 +169,6 @@ void Gasagoso::ReactToBlueShellSlide() {
     ReactiveObject::ReactToBlueShellSlide();
     TryStartCurveLengthDown();
 }
-
-const s32 gLengthAccelPerCall[2] = {0x200, 0x100};
-
-const s32 gFastTargetSpeedByFacing[2] = {0x1000, -0x1000};
 
 s32 Gasagoso::ReactToHazard() {
     ReactiveObject::ReactToHazard();
@@ -215,14 +188,6 @@ void Gasagoso::UpdateColliderByHeight() {
         }
     }
 }
-
-GasagosoFn gSlowToStopFuncEntry = &Gasagoso::AdvanceSlowToStop;
-
-const s32 gCurveLengthDownPerCall[2] = {0x4000, 0x8000};
-
-const s32 gMoveTargetSpeedByFacing[2] = {0x800, -0x800};
-
-GasagosoFn gReverseFacingToMoveFuncEntry;
 
 BOOL Gasagoso::TryStartCurveLengthDown() {
     if (mCurveLengthDownProgress != 0) {
@@ -268,19 +233,12 @@ BOOL Gasagoso::TryFinishRotationsAfterDrop() {
     return FALSE;
 }
 
-const TileBoundsRecord gGasagosoSideBounds = {0, 0x10000, 0x7000};
-
 void Gasagoso::AdvanceCurveLengthDown() {
     mCurveLength = mCurveLength - gCurveLengthDownPerCall[mCurveLengthDownIndex];
     if (mCurveLength <= 0) {
         mCurveLength = 0;
         mCurveLengthDownProgress = 2;
     }
-}
-
-inline GasagosoStartup::GasagosoStartup() {
-    gReverseFacingToMoveFuncEntry = &Gasagoso::AdvanceReverseFacingToMove;
-    gSquashThenEndFuncEntry = &Gasagoso::AdvanceSquashThenEnd;
 }
 
 BOOL Gasagoso::IsSlotObjectNear() {
@@ -318,8 +276,6 @@ BOOL Gasagoso::AdvanceUntilSlotObjectClose() {
     }
     return TRUE;
 }
-
-const TileBoundsRecord gGasagosoTopBounds = {0, 0, 0};
 
 BOOL Gasagoso::AdvanceUntilSlotObjectNear() {
     s8 funcStep = mCurrentFuncStep;
@@ -377,8 +333,12 @@ BOOL Gasagoso::AdvanceCountdownThenCurve() {
     return TRUE;
 }
 
-GasagosoFn gSquashThenEndFuncEntry;
-
+const s32 gNearRangeByIndex[2] = {0x100, 0x100};
+GasagosoFn gUntilSlotObjectNearFuncEntry = &Gasagoso::AdvanceUntilSlotObjectNear;
+const TileBoundsRecord gGasagosoSideBounds = {0, 0x10000, 0x7000};
+GasagosoFn gNearOrLengthDownFuncEntry = Gasagoso::AdvanceNearOrLengthDownFunc();
+GasagosoFn gCountdownThenCurveFuncEntry = &Gasagoso::AdvanceCountdownThenCurve;
+GasagosoFn gSpinWithOscillationFuncEntry = Gasagoso::AdvanceSpinWithOscillationFunc();
 BOOL Gasagoso::TryAdvanceLengthOscillation(s32 tableIndex) {
     if (mIsLengthIncreasing == 0) {
         mCurveLength = mCurveLength - mCurveLengthSpeed;
@@ -750,8 +710,6 @@ BOOL Gasagoso::AdvanceReverseFacingToMove() {
     return TRUE;
 }
 
-static GasagosoStartup sGasagosoStartup;
-
 BOOL Gasagoso::AdvanceSquashThenEnd() {
     s8 funcStep = mCurrentFuncStep;
     if (funcStep == 0) {
@@ -841,8 +799,6 @@ void WriteGasagosoNodeRotationX(NNSG3dRS *nodeCallbackState) {
 void Gasagoso::SetRenderObjectCallback(NNSG3dSbcCallBackFunc callback) {
     mModel.SetRenderObjectCallback(callback, NULL, 6, 2);
 }
-
-ProcessKindRecord gGasagosoRecord = {{CreateGasagoso, 0x75, 0x87}, LoadGasagosoFiles};
 
 s32 Gasagoso::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
@@ -940,6 +896,32 @@ s32 Gasagoso::TryInitOnCreate() {
     return TRUE;
 }
 
+GasagosoFn gLengthDownToStartFuncEntry = &Gasagoso::AdvanceLengthDownToStart;
+GasagosoFn gDropToGroundFuncEntry = &Gasagoso::AdvanceDropToGround;
+GasagosoFn gMoveOnGroundFuncEntry = &Gasagoso::AdvanceMoveOnGround;
+GasagosoFn gReverseFacingToJumpFuncEntry = &Gasagoso::AdvanceReverseFacingToJump;
+GasagosoFn gJumpFuncEntry = &Gasagoso::AdvanceJump;
+GasagosoFn gMoveFastFuncEntry = &Gasagoso::AdvanceMoveFast;
+ProcessKindRecord gGasagosoRecord = {{CreateGasagoso, 0x75, 0x87}, LoadGasagosoFiles};
+const ColliderParams gGasagosoColliderParams = {0, 0x1000, 0x6000, 0x7000, 4,
+                                                0, 0x93,   0xfffe, 0,      ResolveEnemyOrPlayerContact};
+const s32 gLengthAccelPerCall[2] = {0x200, 0x100};
+const s32 gCurveLengthDownPerCall[2] = {0x4000, 0x8000};
+GasagosoFn gSlowToStopFuncEntry = &Gasagoso::AdvanceSlowToStop;
+const TileBoundsRecord gGasagosoTopBounds = {0, 0, 0};
+GasagosoFn gReverseFacingToMoveFuncEntry = &Gasagoso::AdvanceReverseFacingToMove;
+GasagosoFn gSquashThenEndFuncEntry = &Gasagoso::AdvanceSquashThenEnd;
+const s32 gMaxLengthSpeed[2] = {0x2000, 0x1000};
+const s32 gMoveTargetSpeedByFacing[2] = {0x800, -0x800};
+inline GasagosoFn Gasagoso::AdvanceUntilSlotObjectCloseFunc() {
+    return &Gasagoso::AdvanceUntilSlotObjectClose;
+}
+inline GasagosoFn Gasagoso::AdvanceSpinWithOscillationFunc() {
+    return &Gasagoso::AdvanceSpinWithOscillation;
+}
+inline GasagosoFn Gasagoso::AdvanceNearOrLengthDownFunc() {
+    return &Gasagoso::AdvanceNearOrLengthDown;
+}
 BOOL Gasagoso::AdvanceNormalState() {
     if (mIsInactive == 0) {
         mCurve.Update();

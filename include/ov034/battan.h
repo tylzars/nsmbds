@@ -54,6 +54,7 @@ typedef BOOL (Battan::*BattanFn)();
 // Battan is a Japanese word for the sound of something dropping or slamming flat.
 class Battan : public AnimatedModelObject {
 public:
+    static BattanFn AdvanceJumpThenTiltAndShakeFunc();
     Battan() {}
     virtual ~Battan() {}
     virtual s32 TryInitOnCreate();

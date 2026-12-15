@@ -44,30 +44,36 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
-struct GoremStartup {
-    GoremStartup();
-};
-
-GoremFn gRotateToZeroFuncEntry;
-inline GoremStartup::GoremStartup() {
-    gUntilPlayerNearFuncEntry = &Gorem::AdvanceUntilPlayerNear;
-    gWhilePlayerNearFuncEntry = &Gorem::AdvanceWhilePlayerNear;
-    gCrouchThenLeapFuncEntry = &Gorem::AdvanceCrouchThenLeap;
-    gLeapFuncEntry = &Gorem::AdvanceLeap;
-    gLandAnimationFuncEntry = &Gorem::AdvanceLandAnimation;
-    gHoldThenMatchFacingFuncEntry = &Gorem::AdvanceHoldThenMatchFacing;
-    gStrideFuncEntry = &Gorem::AdvanceStride;
-    gFlipFacingAndRotateFuncEntry = &Gorem::AdvanceFlipFacingAndRotate;
-    gRotateToZeroFuncEntry = &Gorem::AdvanceRotateToZero;
-    gReverseAnimationFuncEntry = &Gorem::AdvanceReverseAnimation;
-    gHoldAfterHeadRemovedFuncEntry = &Gorem::AdvanceHoldAfterHeadRemoved;
-}
-static GoremStartup sGoremStartup;
-GoremFn gLandAnimationFuncEntry;
+GoremFn gUntilPlayerNearFuncEntry = Gorem::AdvanceUntilPlayerNearFunc();
+GoremFn gWhilePlayerNearFuncEntry = Gorem::AdvanceWhilePlayerNearFunc();
+GoremFn gCrouchThenLeapFuncEntry = Gorem::AdvanceCrouchThenLeapFunc();
+GoremFn gLeapFuncEntry = &Gorem::AdvanceLeap;
+GoremFn gLandAnimationFuncEntry = &Gorem::AdvanceLandAnimation;
+GoremFn gHoldThenMatchFacingFuncEntry = &Gorem::AdvanceHoldThenMatchFacing;
+const s32 gDropKindByIndex[5] = {0, 0, 1, 3, 0};
+GoremFn gStrideFuncEntry = &Gorem::AdvanceStride;
+GoremFn gFlipFacingAndRotateFuncEntry = &Gorem::AdvanceFlipFacingAndRotate;
+GoremFn gRotateToZeroFuncEntry = &Gorem::AdvanceRotateToZero;
+const s32 gMoveAwayRangeX[2] = {0x9000, 0xb000};
+GoremFn gReverseAnimationFuncEntry = &Gorem::AdvanceReverseAnimation;
+GoremFn gHoldAfterHeadRemovedFuncEntry = &Gorem::AdvanceHoldAfterHeadRemoved;
+const s32 gGoremNodeHeadBoundsOffsetsY[5] = {0x6000, 0x14000, 0x24000, 0x34000, 0x44000};
+const s32 gStrideSpeedX[2] = {0x1000, -0x1000};
+const s32 gGoremFixedHeadBoundsOffsetsY[5] = {0x3000, 0x14000, 0x24000, 0x34000, 0x44000};
+ProcessKindRecord gGoremRecord = {{CreateGorem, 0x103, 0x90}, LoadGoremFiles};
+AngleLineRecord gGoremAngleLineRecord = {0, 0, 0x18000, 0xc000, -0xc000, 0, 0};
+const ColliderParams gGoremColliderParams = {0, 0, 0, 0, 4, 0, 0x93, 0xfffe, 0, ResolveEnemyOrPlayerContact};
 const s32 gGoremTopBounds[2] = {0, 0};
-GoremFn gHoldThenMatchFacingFuncEntry;
-GoremFn gStrideFuncEntry;
-
+inline GoremFn Gorem::AdvanceUntilPlayerNearFunc() {
+    return &Gorem::AdvanceUntilPlayerNear;
+}
+inline GoremFn Gorem::AdvanceWhilePlayerNearFunc() {
+    return &Gorem::AdvanceWhilePlayerNear;
+}
+inline GoremFn Gorem::AdvanceCrouchThenLeapFunc() {
+    return &Gorem::AdvanceCrouchThenLeap;
+}
+const s32 gLeapSpeedX[2] = {0x1200, -0x1200};
 Process *CreateGorem() {
     return new Gorem;
 }
@@ -93,8 +99,6 @@ BOOL Gorem::SetCurrentFunc(GoremFn *newFuncEntry) {
     }
     return TRUE;
 }
-
-GoremFn gFlipFacingAndRotateFuncEntry;
 
 void Gorem::AdvanceCurrentFuncOrDefault() {
     if (mCurrentFuncEntry == NULL) {
@@ -169,8 +173,6 @@ void Gorem::ReactToStomp() {
     RequestEndAndAdjustEntry(1);
 }
 
-const ColliderParams gGoremColliderParams = {0, 0, 0, 0, 4, 0, 0x93, 0xfffe, 0, ResolveEnemyOrPlayerContact};
-
 void Gorem::ReactToPowerThreeContact() {
     RemoveAllHeads();
     if (mHeadsRemaining == 0) {
@@ -201,10 +203,6 @@ void Gorem::StartDefeatedFlight(s32 velocityX, s32 velocityY, s32 verticalAccele
     ReactiveObject::StartDefeatedFlight(velocityX, velocityY, verticalAcceleration, d);
 }
 
-const s32 gMoveAwayRangeX[2] = {0x9000, 0xb000};
-
-const s32 gStrideSpeedX[2] = {0x1000, -0x1000};
-
 void Gorem::RemoveAllHeads() {
     u16 headCount = mHeadsRemaining;
     if (headCount == 0) {
@@ -224,8 +222,6 @@ void Gorem::RemoveAllHeads() {
     mAngleLine.AddToList();
     mHeadBounds.RemoveFromList();
 }
-
-const s32 gGoremNodeHeadBoundsOffsetsY[5] = {0x6000, 0x14000, 0x24000, 0x34000, 0x44000};
 
 void Gorem::CreateDropFromIndex() {
     if (mDropIndex == 0) {
@@ -262,8 +258,6 @@ void RequestRemoveHeadOnContact(Gorem *gorem, SlotPlayer *slotPlayer) {
         gorem->mOwnerSlot = slotPlayer->mOwnerSlot;
     }
 }
-
-const s32 gGoremFixedHeadBoundsOffsetsY[5] = {0x3000, 0x14000, 0x24000, 0x34000, 0x44000};
 
 void RequestRemoveAllHeadsOnContact(Gorem *gorem, SlotPlayer *slotPlayer) {
     BOOL isGroupOne = slotPlayer->mGroup == 1;
@@ -375,8 +369,6 @@ void Gorem::EndIfPlayerCrushes() {
     RequestEndAndAdjustEntry(1);
 }
 
-GoremFn gHoldAfterHeadRemovedFuncEntry;
-
 void Gorem::RefreshHeadBoundsFixed() {
     u16 headCount = mHeadsRemaining;
     if (headCount != 0) {
@@ -436,13 +428,9 @@ BOOL Gorem::IsPlayerNear(s32 rangeHorizontal, s32 rangeVertical) {
     return FALSE;
 }
 
-GoremFn gUntilPlayerNearFuncEntry;
-
 BOOL Gorem::IsPlayerContactRecent() {
     return mPlayerContactTimer != 0;
 }
-
-GoremFn gWhilePlayerNearFuncEntry;
 
 BOOL Gorem::TryBoostOnContact(s32 applyBoost) {
     if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
@@ -530,8 +518,6 @@ void Gorem::StartMoveAwayFromPlayerOnContact() {
     mTargetVelocity.x = 0;
 }
 
-GoremFn gLeapFuncEntry;
-
 BOOL Gorem::AdvanceUntilPlayerNear() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
@@ -563,8 +549,6 @@ BOOL Gorem::AdvanceUntilPlayerNear() {
     }
     return TRUE;
 }
-
-const s32 gDropKindByIndex[5] = {0, 0, 1, 3, 0};
 
 BOOL Gorem::AdvanceWhilePlayerNear() {
     s8 step = mCurrentFuncStep;
@@ -726,8 +710,6 @@ BOOL Gorem::AdvanceLandAnimation() {
     return TRUE;
 }
 
-ProcessKindRecord gGoremRecord = {{CreateGorem, 0x103, 0x90}, LoadGoremFiles};
-
 BOOL Gorem::AdvanceHoldThenMatchFacing() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
@@ -820,8 +802,6 @@ BOOL Gorem::AdvanceStride() {
     return TRUE;
 }
 
-const s32 gLeapSpeedX[2] = {0x1200, -0x1200};
-
 BOOL Gorem::AdvanceFlipFacingAndRotate() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
@@ -847,8 +827,6 @@ BOOL Gorem::AdvanceFlipFacingAndRotate() {
     return TRUE;
 }
 
-GoremFn gCrouchThenLeapFuncEntry;
-
 BOOL Gorem::AdvanceRotateToZero() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
@@ -870,8 +848,6 @@ BOOL Gorem::AdvanceRotateToZero() {
     }
     return TRUE;
 }
-
-GoremFn gReverseAnimationFuncEntry;
 
 BOOL Gorem::AdvanceReverseAnimation() {
     s8 step = mCurrentFuncStep;
@@ -980,8 +956,6 @@ BOOL Gorem::TryCreateModelsOrLocateTexture() {
                                                          FindSlotFileData(FILE_ENEMY_GOREM_HEAD_NSBTP), 0,
                                                          mGoremHead1Nsbmd.mTextureResource) != 0;
 }
-
-AngleLineRecord gGoremAngleLineRecord = {0, 0, 0x18000, 0xc000, -0xc000, 0, 0};
 
 s32 Gorem::TryInitOnCreate() {
     if (TryCreateFittedHeap(0xc0, gProcessHeap) == 0) {

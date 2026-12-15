@@ -48,6 +48,9 @@ typedef BOOL (Gorem::*GoremFn)();
 // Gorem: gorem is the Japanese spelling of golem (gooremu), the stem of the /enemy/gorem*.nsb* files.
 class Gorem : public AnimatedModelObject {
 public:
+    static GoremFn AdvanceUntilPlayerNearFunc();
+    static GoremFn AdvanceWhilePlayerNearFunc();
+    static GoremFn AdvanceCrouchThenLeapFunc();
     virtual ~Gorem() {}
     virtual s32 TryInitOnCreate();
     virtual s32 Release();

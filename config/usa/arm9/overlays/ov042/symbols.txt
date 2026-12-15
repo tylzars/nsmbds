@@ -231,9 +231,9 @@ __sinit_killer.cpp kind:function(arm,size=0x24) addr:0x02151bd0 local
 .p__sinit_killer_creator.cpp kind:data(word) addr:0x02151bf4 local
 .p__sinit_killer_cannon.cpp kind:data(word) addr:0x02151bf8 local
 .p__sinit_killer.cpp kind:data(word) addr:0x02151bfc local
-@3683 kind:data(any) addr:0x02151c20 local
-@3681 kind:data(any) addr:0x02151c28 local
-@3685 kind:data(any) addr:0x02151c30 local
+@3685 kind:data(any) addr:0x02151c20 local
+@3677 kind:data(any) addr:0x02151c28 local
+@3679 kind:data(any) addr:0x02151c30 local
 gKillerCreatorRecord kind:data(any) addr:0x02151c38
 _ZTV13KillerCreator kind:data(word[69]) addr:0x02151c44
 @4518 kind:data(any) addr:0x02151d58 local

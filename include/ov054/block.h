@@ -77,6 +77,7 @@ typedef BOOL (Block::*BlockFn)();
 
 class Block : public AnimatedModelObject {
 public:
+    static BlockFn AdvanceActivateFunc();
     Block() {}
     virtual ~Block() {}
     virtual s32 Release();

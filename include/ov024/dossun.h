@@ -35,6 +35,7 @@ typedef BOOL (Dossun::*DossunFn)();
 // Dossun is a Japanese word for the sound of a heavy thud.
 class Dossun : public ModelObject {
 public:
+    static DossunFn AdvanceDrawOffsetStateFunc();
     Dossun() {}
     virtual ~Dossun() {}
     virtual s32 TryInitOnCreate();

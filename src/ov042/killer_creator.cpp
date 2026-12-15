@@ -37,23 +37,15 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
-struct KillerCreatorStartup {
-    KillerCreatorStartup();
-};
-
-KillerCreatorFn gAdvanceCreateWhilePlayerInRectFunc;
-inline KillerCreatorStartup::KillerCreatorStartup() {
-    gAdvanceCreateWhilePlayerInRectFunc = &KillerCreator::AdvanceCreateWhilePlayerInRect;
-    gAdvanceCreateAtHeadOffsetsFunc = &KillerCreator::AdvanceCreateAtHeadOffsets;
-    gAdvanceCreateAtTailOffsetsFunc = &KillerCreator::AdvanceCreateAtTailOffsets;
+KillerCreatorFn gAdvanceCreateWhilePlayerInRectFunc = &KillerCreator::AdvanceCreateWhilePlayerInRect;
+KillerCreatorFn gAdvanceCreateAtHeadOffsetsFunc = KillerCreator::AdvanceCreateAtHeadOffsetsFunc();
+KillerCreatorFn gAdvanceCreateAtTailOffsetsFunc = &KillerCreator::AdvanceCreateAtTailOffsets;
+const s32 gViewOffsetYByIndex[8] = {131072, 524288, -65536, 884736, 327680, -65536, 622592, 622592};
+inline KillerCreatorFn KillerCreator::AdvanceCreateAtHeadOffsetsFunc() {
+    return &KillerCreator::AdvanceCreateAtHeadOffsets;
 }
 const s32 gViewOffsetXByIndex[8] = {-65536, 1048576, 262144, 786432, 1048576, -65536, -65536, 1048576};
 ProcessKindRecord gKillerCreatorRecord = {{CreateKillerCreator, 0x3a, 0x48}, LoadKillerNsbmdWrapper};
-const s32 gViewOffsetYByIndex[8] = {131072, 524288, -65536, 884736, 327680, -65536, 622592, 622592};
-KillerCreatorFn gAdvanceCreateAtHeadOffsetsFunc;
-KillerCreatorFn gAdvanceCreateAtTailOffsetsFunc;
-static KillerCreatorStartup sKillerCreatorStartup;
-
 Process *CreateKillerCreator(void) {
     return new KillerCreator();
 }

@@ -86,11 +86,11 @@ gFireBrosRecord kind:data(any) addr:0x02175484 ambiguous
 gBoomerangBrosRecord kind:data(any) addr:0x02175490 ambiguous
 _ZTV13BoomerangBros kind:data(any) addr:0x021755b8 weak
 _ZTV8FireBros kind:data(word[71]) addr:0x021756d4 weak
-@4161 kind:data(any) addr:0x021757f0 local
-@4167 kind:data(any) addr:0x021757f8 local
-@4165 kind:data(any) addr:0x02175800 local
-@4163 kind:data(any) addr:0x02175808 local
-@4159 kind:data(any) addr:0x02175810 local
+@4163 kind:data(any) addr:0x021757f0 local
+@4171 kind:data(any) addr:0x021757f8 local
+@4157 kind:data(any) addr:0x02175800 local
+@4155 kind:data(any) addr:0x02175808 local
+@4169 kind:data(any) addr:0x02175810 local
 gSledgeBrosRecord kind:data(any) addr:0x02175818 ambiguous
 _ZTV10SledgeBros kind:data(any) addr:0x02175824
 gAllKindsPaletteBase kind:bss(size=0x2) addr:0x02175940
