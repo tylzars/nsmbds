@@ -39,20 +39,16 @@
 #include "angle.h"
 #include "main/sound_ids.h"
 
+Process *CreateSurfaceJumper();
+
 const s32 gSurfaceJumperSpeedPerCallByLevel[3] = {0x100, 0x200, 0x400};
-const s32 gSurfaceJumperAngleYStepByLevel[3] = {0x400, 0x800, 0xc00};
-const TileBoundsRecord gSurfaceJumperTileBounds = {0, 0, -0x10000};
-// Not read. The data order of this file needs this object here; what it held is not known.
-static const s32 sUnreadTriple[3] = {1, 2, 3};
-
-const s32 gSurfaceJumperMoveVelocityByFacing[2] = {0x1000, -0x1000};
-
+const u16 gSurfaceJumperJumpVelocities[4][2] = {{0x6000, 0x2000}, {0x6400, 0x1c00}, {0x6200, 0x1e00}, {0x5e00, 0x1c00}};
+ProcessKindRecord gSurfaceJumperRecord = {{CreateSurfaceJumper, 0x88, 0x9a}, LoadPukupukuFiles};
 const u16 gSurfaceJumperNonChildVelocities[8] = {0x7000, 0x2000, 0x5400, 0x1c00, 0x5200, 0x1e00, 0x4e00, 0x1c00};
-
-const s16 gSurfaceJumperJumpAngleYByFacing[2] = {0x3000, -0x3000};
-// Not read. The data order of this file needs this object here; what it held is not known.
-static const s16 sUnreadPair2[2] = {1, 2};
-
+const s32 gSurfaceJumperMoveVelocityByFacing[2] = {0x1000, -0x1000};
+const ColliderParams gSurfaceJumperColliderParams = {0, 0,    0x4000, 0x4000, 4,
+                                                     0, 0x93, -2,     0,      ResolveEnemyOrPlayerContact};
+const s32 gSurfaceJumperAngleYStepByLevel[3] = {0x400, 0x800, 0xc00};
 Process *CreateSurfaceJumper() {
     return new SurfaceJumper();
 }
@@ -146,8 +142,7 @@ void SurfaceJumper::ReactToGroundPoundDive() {
     SetCurrentFunc(&SurfaceJumper::AdvanceDefeatedFall, 1);
 }
 
-const u16 gSurfaceJumperJumpVelocities[4][2] = {{0x6000, 0x2000}, {0x6400, 0x1c00}, {0x6200, 0x1e00}, {0x5e00, 0x1c00}};
-
+const s16 gSurfaceJumperJumpAngleYByFacing[2] = {0x3000, -0x3000};
 void SurfaceJumper::ReactToPowerThreeContact() {
     SetCurrentFunc(&SurfaceJumper::AdvanceDefeatedFall, 2);
     ReactiveObject::ReactToPowerThreeContact();
@@ -305,6 +300,7 @@ BOOL SurfaceJumper::AdvanceMoveBelowSurface(s32 funcArgument) {
     return TRUE;
 }
 
+const s32 gSurfaceJumperMoveVelocitiesByLevel[3][2] = {{0x2000, -0x2000}, {0x3000, -0x3000}, {0x4000, -0x4000}};
 BOOL SurfaceJumper::AdvanceDiveThenRise(s32 funcArgument) {
     FindNearestSlotObject(NULL, NULL);
     if (mCurrentFuncStep == 0) {
@@ -444,8 +440,8 @@ BOOL SurfaceJumper::AdvanceJumpArc(s32 funcArgument) {
     return TRUE;
 }
 
-ProcessKindRecord gSurfaceJumperRecord = {{CreateSurfaceJumper, 0x88, 0x9a}, LoadPukupukuFiles};
-
+const TileBoundsRecord gSurfaceJumperTileBounds = {0, 0, -0x10000};
+const s32 gSurfaceJumperDiveAccelerations[3] = {-0x400, -0x600, -0x800};
 BOOL SurfaceJumper::AdvanceDefeatedFall(s32 defeatKind) {
     if (mCurrentFuncStep == 0) {
         mDefeatKind = defeatKind;
@@ -525,9 +521,6 @@ BOOL SurfaceJumper::AdvanceClearChildAndEnd(s32 funcArgument) {
     return TRUE;
 }
 
-const ColliderParams gSurfaceJumperColliderParams = {0, 0,    0x4000, 0x4000, 4,
-                                                     0, 0x93, -2,     0,      ResolveEnemyOrPlayerContact};
-
 void SurfaceJumper::AdvanceCurrentFunc(s32 funcArg) {
     (this->*mCurrentFunc)(funcArg);
 }
@@ -539,10 +532,6 @@ BOOL SurfaceJumper::AdvanceNormalState() {
     }
     return TRUE;
 }
-
-const s32 gSurfaceJumperDiveAccelerations[3] = {-0x400, -0x600, -0x800};
-
-const s32 gSurfaceJumperMoveVelocitiesByLevel[3][2] = {{0x2000, -0x2000}, {0x3000, -0x3000}, {0x4000, -0x4000}};
 
 s32 SurfaceJumper::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {

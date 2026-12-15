@@ -40,41 +40,12 @@
 #include "fixed12.h"
 
 enum {
-    HANDLER_ADVANCE_ORBIT,
-    HANDLER_ADVANCE_LOWER_THEN_ENTER_RISE,
-};
-
-enum {
-    HANDLER_ADVANCE_UNTIL_GRABBED_THEN_ENTER_DRAG,
-    HANDLER_ADVANCE_TIMER_THEN_FLY_TO_CENTER,
-    HANDLER_ADVANCE_DROP_CAUGHT_SHOTS,
     HANDLER_ADVANCE_RUN_RIGHT,
-    HANDLER_ADVANCE_STAND_OR_END_POSE_IMAGES,
-    HANDLER_ADVANCE_RUN_LEFT,
-    HANDLER_ADVANCE_FLIGHT_THEN_ENTER_FALL,
-    HANDLER_ENTER_RANDOM_END_MOVE,
-};
-
-enum {
-    HANDLER_ADVANCE_RECTANGLE_CYCLE,
-    HANDLER_ADVANCE_SIDE_TO_SIDE_UNTIL_AT_SAVED_X,
-    HANDLER_ADVANCE_SWEEP_BETWEEN_LIMITS,
-    HANDLER_ADVANCE_ZIGZAG_SWEEP,
-    HANDLER_ADVANCE_SWEEP_AND_MOVE_TO_ROW,
-    HANDLER_ADVANCE_FALL_THEN_ENTER_SIDE_TO_SIDE,
     HANDLER_ADVANCE_DRAG_THEN_LAUNCH_ON_RELEASE,
-    HANDLER_ADVANCE_TIMER_THEN_RESUME_MOVE,
-    HANDLER_SHOW_AND_ENTER_STAND,
-    HANDLER_ADVANCE_GROUND_MOVE_THEN_ENTER_REMOVE,
-    HANDLER_ADVANCE_LANDED_THEN_ENTER_GROUND_MOVE,
-    HANDLER_ADVANCE_TIMER_THEN_RISE_TO_SAVED_Y,
-    HANDLER_ADVANCE_DESCENT_THEN_ENTER_LAYOUT_MOVE,
-};
-
-enum {
-    HANDLER_ADVANCE_FALL_AND_ADD_VALUE,
     HANDLER_ADVANCE_TIMER_THEN_FLY_UP_AND_OUT,
-    HANDLER_REMOVE_SHOT,
+    HANDLER_ADVANCE_GROUND_MOVE_THEN_ENTER_REMOVE,
+    HANDLER_ADVANCE_FLIGHT_THEN_ENTER_FALL,
+    HANDLER_ADVANCE_TIMER_THEN_ENTER_FROM_SIDE,
 };
 
 static inline s32 GetTouchRecordXForThrownShot(s32 k) {
@@ -102,57 +73,14 @@ static inline BOOL IsTouchJustPressed(u8 recordIndex) {
     return isPressed;
 }
 
+const s32 gCatcherSpeedLimitsX1[2] = {0xc00, 0xc00};
+const s32 gCatcherEndRowsY1[2] = {-0x50, -0x90};
+const u8 gRunnerReverseImagesFromLeft[4] = {0x4, 0x5, 0x6, 0x0};
+const u16 gRunnerStandImages1[8] = {0x10, 0x11, 0x12, 0x11, 0x12, 0x11, 0x10, 0x0};
+const u16 gRunnerStandImageShownFrames[8] = {0x5, 0x5, 0x50, 0x8, 0x50, 0x5, 0x4b, 0x0};
 Process *CreateCatcherScene(void) {
     return new CatcherScene();
 }
-
-const u8 gShotGroundImages[4] = {0x1, 0x2, 0x3, 0x4};
-const u8 gRunnerReverseImagesFromRight[4] = {0x6, 0x5, 0x4, 0x0};
-const u8 gRunnerReverseImagesFromLeft[4] = {0x4, 0x5, 0x6, 0x0};
-const s32 gCatcherSpeedLimitsX1[2] = {0xc00, 0xc00};
-const s32 gCatcherEndRowsY0[2] = {-0x50, -0x90};
-const s32 gCatcherEndRowsY5[2] = {-0x50, -0x90};
-const s32 gRunnerStartX[2] = {0x40, 0xc0};
-const u8 gRunnerRunRightImages[8] = {0x7, 0x8, 0x9, 0xa, 0x9, 0x8, 0x0, 0x0};
-const u8 gRunnerRunLeftImages[8] = {0x0, 0x1, 0x2, 0x3, 0x2, 0x1, 0x0, 0x0};
-const s32 gCatcherDescentRowsY3[2] = {-0x80, -0x80};
-const s32 gCatcherEndRowsY4[2] = {-0x50, -0x90};
-const s32 gCatcherEndRowsY3[2] = {-0x50, -0x90};
-const u8 gCatcherCountByLayout[8] = {0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x0, 0x0};
-const s32 gCatcherSweepRowsY[2] = {-0x68, -0x98};
-const s32 gCatcherSpeedLimitsX4[2] = {0xc00, 0xc00};
-const s32 gCatcherDescentRowsY0[2] = {-0x48, -0xa8};
-const s32 gCatcherDescentRowsY1[2] = {-0x80, -0x80};
-const s32 gCatcherDescentRowsY2[2] = {-0x48, -0xa8};
-const s32 gCatcherSpeedLimitsX3[2] = {0xc00, 0xc00};
-const s32 gCatcherDescentRowsY4[2] = {-0x68, -0x98};
-const s32 gCatcherDescentRowsY5[2] = {-0x68, -0x98};
-const u8 gRunnerEndPoseImages[8] = {0xb, 0xc, 0xd, 0xe, 0xf, 0xe, 0xd, 0xc};
-const u8 gRunnerEndPoseImageShownFrames[8] = {0x4, 0x2, 0x3, 0x2, 0x4, 0x2, 0x3, 0x2};
-const s32 gCatcherSpeedLimitsX2[2] = {0x2000, 0x800};
-const s32 gCatcherSpeedLimitsX5[2] = {0xc00, 0xc00};
-const s32 gCatcherSpeedLimitsX0[2] = {0xc00, 0xc00};
-const s32 gCatcherEndRowsY1[2] = {-0x50, -0x90};
-const s32 gCatcherEndRowsY2[2] = {-0x50, -0x90};
-const s32 gCatcherExitVelocityX[3] = {0x400, -0x400, 0x0};
-const u16 gRunnerStandImages0[8] = {0x10, 0x13, 0x14, 0x13, 0x14, 0x13, 0x10, 0x0};
-const u16 gRunnerStandImages1[8] = {0x10, 0x11, 0x12, 0x11, 0x12, 0x11, 0x10, 0x0};
-
-inline CatcherSceneFn CatcherScene::AdvanceTimerThenEnterFromSideFunc() {
-    return &CatcherScene::AdvanceTimerThenEnterFromSide;
-}
-
-const u16 gRunnerStandImageShownFrames[8] = {0x5, 0x5, 0x50, 0x8, 0x50, 0x5, 0x4b, 0x0};
-const s32 gRunnerLeftLimitsX[6] = {0x20, 0xa0, 0x28, 0xa8, 0x40, 0xc0};
-const s32 gRunnerRightLimitsX[6] = {0x60, 0xe0, 0x58, 0xd8, 0x40, 0xc0};
-s32 gCatcherSceneArchiveSlots[3] = {29, 43, 47};
-KindTableRecord gCatcherSceneRecord = {{CreateCatcherScene, 343, 343}, 1, 7, gCatcherSceneArchiveSlots};
-const s32 *gCatcherSpeedLimitsX[6] = {gCatcherSpeedLimitsX0, gCatcherSpeedLimitsX1, gCatcherSpeedLimitsX2,
-                                      gCatcherSpeedLimitsX3, gCatcherSpeedLimitsX4, gCatcherSpeedLimitsX5};
-const s32 *gCatcherEndRowsY[6] = {gCatcherEndRowsY0, gCatcherEndRowsY1, gCatcherEndRowsY2,
-                                  gCatcherEndRowsY3, gCatcherEndRowsY4, gCatcherEndRowsY5};
-const s32 *gCatcherDescentRowsY[6] = {gCatcherDescentRowsY0, gCatcherDescentRowsY1, gCatcherDescentRowsY2,
-                                      gCatcherDescentRowsY3, gCatcherDescentRowsY4, gCatcherDescentRowsY5};
 
 s32 CatcherScene::TryInitOnCreate() {
     void *fileData;
@@ -231,6 +159,79 @@ s32 CatcherScene::TryInitOnCreate() {
     return 1;
 }
 
+CatcherSceneFn gThrownShotStateAdvanceFuncs[8] = {&CatcherScene::AdvanceUntilGrabbedThenEnterDrag,
+                                                  CatcherScene::HandlerFor(HANDLER_ADVANCE_DRAG_THEN_LAUNCH_ON_RELEASE),
+                                                  CatcherScene::HandlerFor(HANDLER_ADVANCE_FLIGHT_THEN_ENTER_FALL),
+                                                  &CatcherScene::AdvanceFallUntilGround,
+                                                  &CatcherScene::AdvanceLandedThenEnterGroundMove,
+                                                  CatcherScene::HandlerFor(HANDLER_ADVANCE_GROUND_MOVE_THEN_ENTER_REMOVE),
+                                                  &CatcherScene::RemoveShot,
+                                                  &CatcherScene::AdvanceFallAndAddValue};
+s32 gCatcherSceneArchiveSlots[3] = {29, 43, 47};
+const s32 gCatcherSweepRowsY[2] = {-0x68, -0x98};
+const s32 gCatcherSpeedLimitsX4[2] = {0xc00, 0xc00};
+CatcherSceneFn gCatcherStateAdvanceFuncs[15] = {
+    CatcherScene::HandlerFor(HANDLER_ADVANCE_TIMER_THEN_ENTER_FROM_SIDE),
+    &CatcherScene::AdvanceDescentThenEnterLayoutMove,
+    &CatcherScene::AdvanceSweepBetweenLimits,
+    &CatcherScene::AdvanceRectangleCycle,
+    &CatcherScene::AdvanceOrbit,
+    &CatcherScene::AdvanceZigzagSweep,
+    &CatcherScene::AdvanceSweepAndMoveToRow,
+    &CatcherScene::AdvanceTimerThenResumeMove,
+    &CatcherScene::AdvanceLowerThenEnterRise,
+    &CatcherScene::AdvanceFallThenEnterSideToSide,
+    &CatcherScene::AdvanceSideToSideUntilAtSavedX,
+    &CatcherScene::AdvanceTimerThenRiseToSavedY,
+    &CatcherScene::AdvanceTimerThenFlyToCenter,
+    &CatcherScene::AdvanceDropCaughtShots,
+    CatcherScene::HandlerFor(HANDLER_ADVANCE_TIMER_THEN_FLY_UP_AND_OUT)};
+const s32 gCatcherDescentRowsY1[2] = {-0x80, -0x80};
+const u16 gRunnerStandImages0[8] = {0x10, 0x13, 0x14, 0x13, 0x14, 0x13, 0x10, 0x0};
+const s32 gCatcherSpeedLimitsX3[2] = {0xc00, 0xc00};
+const s32 gCatcherDescentRowsY4[2] = {-0x68, -0x98};
+const s32 gCatcherDescentRowsY5[2] = {-0x68, -0x98};
+const u8 gRunnerEndPoseImages[8] = {0xb, 0xc, 0xd, 0xe, 0xf, 0xe, 0xd, 0xc};
+const u8 gRunnerEndPoseImageShownFrames[8] = {0x4, 0x2, 0x3, 0x2, 0x4, 0x2, 0x3, 0x2};
+const s32 gCatcherSpeedLimitsX2[2] = {0x2000, 0x800};
+inline CatcherSceneFn CatcherScene::HandlerFor(s32 use) {
+    return use == HANDLER_ADVANCE_TIMER_THEN_ENTER_FROM_SIDE ? &CatcherScene::AdvanceTimerThenEnterFromSide
+           : use == HANDLER_ADVANCE_FLIGHT_THEN_ENTER_FALL ? &CatcherScene::AdvanceFlightThenEnterFall
+           : use == HANDLER_ADVANCE_GROUND_MOVE_THEN_ENTER_REMOVE ? &CatcherScene::AdvanceGroundMoveThenEnterRemove
+           : use == HANDLER_ADVANCE_TIMER_THEN_FLY_UP_AND_OUT ? &CatcherScene::AdvanceTimerThenFlyUpAndOut
+           : use == HANDLER_ADVANCE_RUN_RIGHT ? &CatcherScene::AdvanceRunRight
+           : &CatcherScene::AdvanceDragThenLaunchOnRelease;
+}
+KindTableRecord gCatcherSceneRecord = {{CreateCatcherScene, 343, 343}, 1, 7, gCatcherSceneArchiveSlots};
+const s32 gCatcherExitVelocityX[3] = {0x400, -0x400, 0x0};
+const s32 gCatcherEndRowsY0[2] = {-0x50, -0x90};
+const s32 gCatcherEndRowsY2[2] = {-0x50, -0x90};
+const s32 gCatcherEndRowsY3[2] = {-0x50, -0x90};
+const s32 gCatcherEndRowsY5[2] = {-0x50, -0x90};
+const u8 gRunnerRunRightImages[8] = {0x7, 0x8, 0x9, 0xa, 0x9, 0x8, 0x0, 0x0};
+const s32 gCatcherDescentRowsY3[2] = {-0x80, -0x80};
+const s32 gCatcherDescentRowsY0[2] = {-0x48, -0xa8};
+const s32 gCatcherDescentRowsY2[2] = {-0x48, -0xa8};
+const s32 gRunnerLeftLimitsX[6] = {0x20, 0xa0, 0x28, 0xa8, 0x40, 0xc0};
+const s32 gRunnerStartX[2] = {0x40, 0xc0};
+CatcherSceneFn gRunnerStateAdvanceFuncs[5] = {
+    &CatcherScene::ShowAndEnterStand, &CatcherScene::AdvanceStandOrEndPoseImages,
+    &CatcherScene::AdvanceRunLeft, CatcherScene::HandlerFor(HANDLER_ADVANCE_RUN_RIGHT), &CatcherScene::EnterRandomEndMove};
+const s32 gCatcherEndRowsY4[2] = {-0x50, -0x90};
+const u8 gShotGroundImages[4] = {0x1, 0x2, 0x3, 0x4};
+const s32 gCatcherSpeedLimitsX0[2] = {0xc00, 0xc00};
+const s32 gRunnerRightLimitsX[6] = {0x60, 0xe0, 0x58, 0xd8, 0x40, 0xc0};
+const u8 gRunnerRunLeftImages[8] = {0x0, 0x1, 0x2, 0x3, 0x2, 0x1, 0x0, 0x0};
+const s32 gCatcherSpeedLimitsX5[2] = {0xc00, 0xc00};
+const u8 gRunnerReverseImagesFromRight[4] = {0x6, 0x5, 0x4, 0x0};
+const u8 gCatcherCountByLayout[8] = {0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x0, 0x0};
+const u16 *gRunnerStandImages[2] = {gRunnerStandImages0, gRunnerStandImages1};
+const s32 *gCatcherDescentRowsY[6] = {gCatcherDescentRowsY0, gCatcherDescentRowsY1, gCatcherDescentRowsY2,
+                                      gCatcherDescentRowsY3, gCatcherDescentRowsY4, gCatcherDescentRowsY5};
+const s32 *gCatcherSpeedLimitsX[6] = {gCatcherSpeedLimitsX0, gCatcherSpeedLimitsX1, gCatcherSpeedLimitsX2,
+                                      gCatcherSpeedLimitsX3, gCatcherSpeedLimitsX4, gCatcherSpeedLimitsX5};
+const s32 *gCatcherEndRowsY[6] = {gCatcherEndRowsY0, gCatcherEndRowsY1, gCatcherEndRowsY2,
+                                  gCatcherEndRowsY3, gCatcherEndRowsY4, gCatcherEndRowsY5};
 s32 CatcherScene::AdvanceOnExecute() {
     switch (mStep) {
         case 0:
@@ -2197,74 +2198,3 @@ void CatcherScene::DrawRunners() {
     }
 }
 
-inline CatcherSceneFn CatcherScene::HandlerForGroup1(s32 use) {
-    return use == HANDLER_ENTER_RANDOM_END_MOVE ? &CatcherScene::EnterRandomEndMove
-           : use == HANDLER_ADVANCE_FLIGHT_THEN_ENTER_FALL ? &CatcherScene::AdvanceFlightThenEnterFall
-           : use == HANDLER_ADVANCE_RUN_LEFT ? &CatcherScene::AdvanceRunLeft
-           : use == HANDLER_ADVANCE_STAND_OR_END_POSE_IMAGES ? &CatcherScene::AdvanceStandOrEndPoseImages
-           : use == HANDLER_ADVANCE_RUN_RIGHT ? &CatcherScene::AdvanceRunRight
-           : use == HANDLER_ADVANCE_DROP_CAUGHT_SHOTS ? &CatcherScene::AdvanceDropCaughtShots
-           : use == HANDLER_ADVANCE_UNTIL_GRABBED_THEN_ENTER_DRAG ? &CatcherScene::AdvanceUntilGrabbedThenEnterDrag
-           : &CatcherScene::AdvanceTimerThenFlyToCenter;
-}
-
-CatcherSceneFn gThrownShotStateAdvanceFuncs[8] = {CatcherScene::HandlerForGroup1(HANDLER_ADVANCE_UNTIL_GRABBED_THEN_ENTER_DRAG),
-                                                  CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_DRAG_THEN_LAUNCH_ON_RELEASE),
-                                                  CatcherScene::HandlerForGroup1(HANDLER_ADVANCE_FLIGHT_THEN_ENTER_FALL),
-                                                  CatcherScene::AdvanceFallUntilGroundFunc(),
-                                                  CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_LANDED_THEN_ENTER_GROUND_MOVE),
-                                                  CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_GROUND_MOVE_THEN_ENTER_REMOVE),
-                                                  CatcherScene::HandlerForGroup3(HANDLER_REMOVE_SHOT),
-                                                  CatcherScene::HandlerForGroup3(HANDLER_ADVANCE_FALL_AND_ADD_VALUE)};
-
-inline CatcherSceneFn CatcherScene::HandlerForGroup2(s32 use) {
-    return use == HANDLER_ADVANCE_DESCENT_THEN_ENTER_LAYOUT_MOVE ? &CatcherScene::AdvanceDescentThenEnterLayoutMove
-           : use == HANDLER_ADVANCE_TIMER_THEN_RISE_TO_SAVED_Y ? &CatcherScene::AdvanceTimerThenRiseToSavedY
-           : use == HANDLER_ADVANCE_LANDED_THEN_ENTER_GROUND_MOVE ? &CatcherScene::AdvanceLandedThenEnterGroundMove
-           : use == HANDLER_ADVANCE_GROUND_MOVE_THEN_ENTER_REMOVE ? &CatcherScene::AdvanceGroundMoveThenEnterRemove
-           : use == HANDLER_SHOW_AND_ENTER_STAND ? &CatcherScene::ShowAndEnterStand
-           : use == HANDLER_ADVANCE_TIMER_THEN_RESUME_MOVE ? &CatcherScene::AdvanceTimerThenResumeMove
-           : use == HANDLER_ADVANCE_DRAG_THEN_LAUNCH_ON_RELEASE ? &CatcherScene::AdvanceDragThenLaunchOnRelease
-           : use == HANDLER_ADVANCE_FALL_THEN_ENTER_SIDE_TO_SIDE ? &CatcherScene::AdvanceFallThenEnterSideToSide
-           : use == HANDLER_ADVANCE_SWEEP_AND_MOVE_TO_ROW ? &CatcherScene::AdvanceSweepAndMoveToRow
-           : use == HANDLER_ADVANCE_ZIGZAG_SWEEP ? &CatcherScene::AdvanceZigzagSweep
-           : use == HANDLER_ADVANCE_SWEEP_BETWEEN_LIMITS ? &CatcherScene::AdvanceSweepBetweenLimits
-           : use == HANDLER_ADVANCE_RECTANGLE_CYCLE ? &CatcherScene::AdvanceRectangleCycle
-           : &CatcherScene::AdvanceSideToSideUntilAtSavedX;
-}
-
-inline CatcherSceneFn CatcherScene::HandlerForGroup4(s32 use) {
-    return use == HANDLER_ADVANCE_ORBIT ? &CatcherScene::AdvanceOrbit : &CatcherScene::AdvanceLowerThenEnterRise;
-}
-
-CatcherSceneFn gCatcherStateAdvanceFuncs[15] = {
-    CatcherScene::AdvanceTimerThenEnterFromSideFunc(),
-    CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_DESCENT_THEN_ENTER_LAYOUT_MOVE),
-    CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_SWEEP_BETWEEN_LIMITS),
-    CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_RECTANGLE_CYCLE),
-    CatcherScene::HandlerForGroup4(HANDLER_ADVANCE_ORBIT),
-    CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_ZIGZAG_SWEEP),
-    CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_SWEEP_AND_MOVE_TO_ROW),
-    CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_TIMER_THEN_RESUME_MOVE),
-    CatcherScene::HandlerForGroup4(HANDLER_ADVANCE_LOWER_THEN_ENTER_RISE),
-    CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_FALL_THEN_ENTER_SIDE_TO_SIDE),
-    CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_SIDE_TO_SIDE_UNTIL_AT_SAVED_X),
-    CatcherScene::HandlerForGroup2(HANDLER_ADVANCE_TIMER_THEN_RISE_TO_SAVED_Y),
-    CatcherScene::HandlerForGroup1(HANDLER_ADVANCE_TIMER_THEN_FLY_TO_CENTER),
-    CatcherScene::HandlerForGroup1(HANDLER_ADVANCE_DROP_CAUGHT_SHOTS),
-    CatcherScene::HandlerForGroup3(HANDLER_ADVANCE_TIMER_THEN_FLY_UP_AND_OUT)};
-
-const u16 *gRunnerStandImages[2] = {gRunnerStandImages0, gRunnerStandImages1};
-inline CatcherSceneFn CatcherScene::HandlerForGroup3(s32 use) {
-    return use == HANDLER_REMOVE_SHOT ? &CatcherScene::RemoveShot
-           : use == HANDLER_ADVANCE_FALL_AND_ADD_VALUE ? &CatcherScene::AdvanceFallAndAddValue
-           : &CatcherScene::AdvanceTimerThenFlyUpAndOut;
-}
-
-inline CatcherSceneFn CatcherScene::AdvanceFallUntilGroundFunc() {
-    return &CatcherScene::AdvanceFallUntilGround;
-}
-
-CatcherSceneFn gRunnerStateAdvanceFuncs[5] = {
-    CatcherScene::HandlerForGroup2(HANDLER_SHOW_AND_ENTER_STAND), CatcherScene::HandlerForGroup1(HANDLER_ADVANCE_STAND_OR_END_POSE_IMAGES),
-    CatcherScene::HandlerForGroup1(HANDLER_ADVANCE_RUN_LEFT), CatcherScene::HandlerForGroup1(HANDLER_ADVANCE_RUN_RIGHT), CatcherScene::HandlerForGroup1(HANDLER_ENTER_RANDOM_END_MOVE)};

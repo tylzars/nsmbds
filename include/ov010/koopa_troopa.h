@@ -85,9 +85,7 @@ public:
     BOOL AdvanceVerticalSpeedCycle();
     void AdvanceAngleThenCurrentFunc();
     BOOL SetCurrentFunc(KoopaTroopaFn newFunc);
-    KoopaTroopaFn HandlerForGroup1(s32 use);
-    KoopaTroopaFn GetAdvanceGroundMoveFromTryInitOnCreate();
-    KoopaTroopaFn HandlerForGroup2(s32 use);
+    static KoopaTroopaFn HandlerFor(s32 use);
 
     /* 3f4 */ EntryTableAnimation mEntryTable;
     /* 40c */ KoopaTroopaFn mCurrentFunc;

@@ -104,26 +104,26 @@ __sinit_firebar_1.cpp kind:function(arm,size=0x24) addr:0x0213f3ec local
 .p__sinit_karon.cpp kind:data(word) addr:0x0213f410 local
 .p__sinit_dossun.cpp kind:data(word) addr:0x0213f414 local
 .p__sinit_firebar_1.cpp kind:data(word) addr:0x0213f418 local
-@4410 kind:data(any) addr:0x0213f420 local
-@4404 kind:data(any) addr:0x0213f428 local
-@4406 kind:data(any) addr:0x0213f430 local
-@4402 kind:data(any) addr:0x0213f438 local
-@4400 kind:data(any) addr:0x0213f440 local
-@4408 kind:data(any) addr:0x0213f448 local
+@4377 kind:data(any) addr:0x0213f420 local
+@4371 kind:data(any) addr:0x0213f428 local
+@4373 kind:data(any) addr:0x0213f430 local
+@4369 kind:data(any) addr:0x0213f438 local
+@4367 kind:data(any) addr:0x0213f440 local
+@4375 kind:data(any) addr:0x0213f448 local
 gKaronRecord kind:data(any) addr:0x0213f450
 gLargeKaronRecord kind:data(any) addr:0x0213f45c
 _ZTV10LargeKaron kind:data(word[71]) addr:0x0213f584 weak
-@4120 kind:data(any) addr:0x0213f6a0 local
-@4124 kind:data(any) addr:0x0213f6a8 local
-@4122 kind:data(any) addr:0x0213f6b0 local
-@4118 kind:data(any) addr:0x0213f6b8 local
-@4128 kind:data(any) addr:0x0213f6c0 local
-@4126 kind:data(any) addr:0x0213f6c8 local
+@4087 kind:data(any) addr:0x0213f6a0 local
+@4091 kind:data(any) addr:0x0213f6a8 local
+@4089 kind:data(any) addr:0x0213f6b0 local
+@4085 kind:data(any) addr:0x0213f6b8 local
+@4095 kind:data(any) addr:0x0213f6c0 local
+@4093 kind:data(any) addr:0x0213f6c8 local
 gDossunRecord kind:data(any) addr:0x0213f6d0
 gDossunBigRecord kind:data(any) addr:0x0213f6dc
 _ZTV6Dossun kind:data(word[71]) addr:0x0213f6e8
 _ZTV9DossunBig kind:data(word[71]) addr:0x0213f804 weak
-@4405 kind:data(any) addr:0x0213f920 local
+@4372 kind:data(any) addr:0x0213f920 local
 gFirebar1Record kind:data(any) addr:0x0213f928
 gKaronHoldDetachedFuncEntry kind:bss addr:0x0213fa60
 gKaronHeadReattachFuncEntry kind:bss addr:0x0213fa68

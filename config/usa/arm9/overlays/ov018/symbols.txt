@@ -38,21 +38,21 @@ gBosspukuMoveVelocityByLevel kind:data(any) addr:0x021323e4
 gBosspukuColliderParams kind:data(any) addr:0x021323fc
 gBosspukuActionOrders kind:data(any) addr:0x02132418
 gBosspukuFogStartAdjustments kind:data(any) addr:0x02132438
-@4891 kind:data(any) addr:0x02132480 local
-@4644 kind:data(any) addr:0x02132488 local
-@5242 kind:data(word[2]) addr:0x02132490 local
+@4858 kind:data(any) addr:0x02132480 local
+@4611 kind:data(any) addr:0x02132488 local
+@5209 kind:data(word[2]) addr:0x02132490 local
 data_ov018_02132494 kind:data(any) addr:0x02132494 ambiguous
-@5227 kind:data(any) addr:0x02132498 local
-@4969 kind:data(any) addr:0x021324a0 local
-@4939 kind:data(any) addr:0x021324a8 local
-@5207 kind:data(any) addr:0x021324b0 local
-@4870 kind:data(any) addr:0x021324b8 local
-@4805 kind:data(any) addr:0x021324c0 local
-@4758 kind:data(any) addr:0x021324c8 local
-@4754 kind:data(any) addr:0x021324d0 local
-@4728 kind:data(any) addr:0x021324d8 local
-@4712 kind:data(any) addr:0x021324e0 local
-@4673 kind:data(any) addr:0x021324e8 local
-@4669 kind:data(any) addr:0x021324f0 local
+@5194 kind:data(any) addr:0x02132498 local
+@4936 kind:data(any) addr:0x021324a0 local
+@4906 kind:data(any) addr:0x021324a8 local
+@5174 kind:data(any) addr:0x021324b0 local
+@4837 kind:data(any) addr:0x021324b8 local
+@4772 kind:data(any) addr:0x021324c0 local
+@4725 kind:data(any) addr:0x021324c8 local
+@4721 kind:data(any) addr:0x021324d0 local
+@4695 kind:data(any) addr:0x021324d8 local
+@4679 kind:data(any) addr:0x021324e0 local
+@4640 kind:data(any) addr:0x021324e8 local
+@4636 kind:data(any) addr:0x021324f0 local
 gBosspukuRecord kind:data(any) addr:0x021324f8 ambiguous
 _ZTV8Bosspuku kind:data(word[69]) addr:0x02132504

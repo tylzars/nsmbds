@@ -89,7 +89,7 @@ gSceneStateFlags kind:bss addr:0x02085acc
 data_02085ad0 kind:bss addr:0x02085ad0
 gButtonLayouts kind:bss addr:0x02085ad4
 gUnreadBytes kind:bss addr:0x02085adc
-@12140 kind:bss addr:0x02085ae4 local
+@12103 kind:bss addr:0x02085ae4 local
 gSavedGameState kind:bss(size=0x20) addr:0x02085af0
 gActiveWindowSwitch kind:bss addr:0x02085b10
 gScreenTransition kind:bss addr:0x02085b14
@@ -308,7 +308,7 @@ gSlotEntryIds kind:bss addr:0x0208b094
 gSlotFlags kind:bss addr:0x0208b098
 gFlatItemIndex kind:bss addr:0x0208b09c
 gSlotEntries kind:bss addr:0x0208b0a0
-@3360 kind:bss addr:0x0208b0a8 local
+@3359 kind:bss addr:0x0208b0a8 local
 gSlotPositions kind:bss addr:0x0208b0b4
 gSlotPositionEntries kind:bss(size=0x28) addr:0x0208b0cc
 gItemSeqIds kind:bss addr:0x0208b0f4

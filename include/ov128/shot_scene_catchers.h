@@ -323,12 +323,7 @@ public:
     void AdvanceFallAndAddValue(s32 shotIndex);
     void AddShotWhenTimerEnds();
     void ClearShotsBurstsAndLatestValue();
-    static CatcherSceneFn AdvanceTimerThenEnterFromSideFunc();
-    static CatcherSceneFn HandlerForGroup1(s32 use);
-    static CatcherSceneFn HandlerForGroup2(s32 use);
-    static CatcherSceneFn HandlerForGroup4(s32 use);
-    static CatcherSceneFn HandlerForGroup3(s32 use);
-    static CatcherSceneFn AdvanceFallUntilGroundFunc();
+    static CatcherSceneFn HandlerFor(s32 use);
 
     /* 2520 */ Shot mThrownShots[48];
     /* 3120 */ Catcher mCatchers[3];

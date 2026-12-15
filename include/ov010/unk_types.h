@@ -98,8 +98,7 @@ public:
     void Draw();
     void ClearPresent();
     void SetCurrentFunc(TransientFn func);
-    static TransientFn HandlerForGroup1(s32 use);
-    static TransientFn HandlerForGroup2(s32 use);
+    static TransientFn HandlerFor(s32 use);
     BOOL SetupAtPosition(s32 kind, Vector *pos, u32 unreadValue, s16 direction, s8 slotIndex, u32 initValue);
     void AdvanceScatteredParts();
     void DrawScatteredParts();
