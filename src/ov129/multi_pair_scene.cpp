@@ -220,18 +220,18 @@ void MultiPairScene::ResetCardsAndCounters() {
         mCards[i].mIsPushed = 0;
     }
     for (s32 j = 0; j < 3; j++) {
-        mUnk_101c[j].mUnk_00 = 0;
-        mUnk_101c[j].mUnk_04 = 0;
-        mUnk_101c[j].mUnk_08 = 0;
-        mUnk_101c[j].mUnk_0e = 0;
-        mUnk_101c[j].mUnk_0c = 0;
-        mUnk_101c[j].mUnk_10 = 0;
-        mUnk_101c[j].mUnk_11 = 0;
-        mUnk_101c[j].mUnk_12 = 0;
+        mMistakeIcons[j].mPosX = 0;
+        mMistakeIcons[j].mPosY = 0;
+        mMistakeIcons[j].mSpeedPerCall = 0;
+        mMistakeIcons[j].mTimer = 0;
+        mMistakeIcons[j].mAngle = 0;
+        mMistakeIcons[j].mIsWithinMistakeLimit = 0;
+        mMistakeIcons[j].mHasStartedFlying = 0;
+        mMistakeIcons[j].mState = 0;
     }
-    mUnk_1064 = 0;
-    mUnk_1066 = 0;
-    mUnk_1065 = 0;
+    mIsPromptBlinking = 0;
+    mIsPromptShown = 0;
+    mPromptBlinkPhase = 0;
     mState = MULTI_PAIR_STATE_SETUP_CARDS;
     mStep = 0;
     mUnk_1074 = 0;

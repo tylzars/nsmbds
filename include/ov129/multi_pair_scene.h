@@ -63,15 +63,15 @@ struct MultiPairCard {
     /* 17 */ u8 mOpenedByPlayer;
 };
 
-struct Unk020ead90B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
-    /* 12 */ u8 mUnk_12;
+struct MultiMistakeIcon {
+    /* 00 */ s32 mPosX;
+    /* 04 */ s32 mPosY;
+    /* 08 */ s32 mSpeedPerCall;
+    /* 0c */ u16 mAngle;
+    /* 0e */ u16 mTimer;
+    /* 10 */ u8 mIsWithinMistakeLimit;
+    /* 11 */ u8 mHasStartedFlying;
+    /* 12 */ u8 mState;
     /* 13 */ u8 pad_13[0x1];
 };
 
@@ -132,11 +132,11 @@ public:
     /* 0de8 */ PenMarkers mPenMarkers;
     /* 0e28 */ PlayerCycle mPlayerCycle;
     /* 0e3c */ MultiPairCard mCards[20];
-    /* 101c */ Unk020ead90B mUnk_101c[3];
+    /* 101c */ MultiMistakeIcon mMistakeIcons[3];
     /* 1058 */ u8 pad_1058[0xc];
-    /* 1064 */ u8 mUnk_1064;
-    /* 1065 */ u8 mUnk_1065;
-    /* 1066 */ u8 mUnk_1066;
+    /* 1064 */ u8 mIsPromptBlinking;
+    /* 1065 */ u8 mPromptBlinkPhase;
+    /* 1066 */ u8 mIsPromptShown;
     /* 1067 */ u8 pad_1067[0x1];
     /* 1068 */ s32 mState;
     /* 106c */ s32 mStep;
