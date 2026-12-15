@@ -45,7 +45,7 @@ public:
     /* 4c4 */ s32 mBobKind;
     /* 4c8 */ s32 mIndexBitIndex;
     /* 4cc */ u16 mPaletteIndex;
-    /* 4ce */ u8 mUnk_4ce;
+    /* 4ce */ u8 mChaseState;
     /* 4cf */ u8 mBobTableIndex;
     /* 4d0 */ u8 mTimer;
     /* 4d1 */ s8 mCurrentFuncStep;

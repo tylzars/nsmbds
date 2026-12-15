@@ -249,7 +249,7 @@ BOOL ChildBlockParent::AdvanceUntilWaitTimerEnds() {
             mWaitTimer = mWaitTimer - 1;
         }
         if (mWaitTimer == 0) {
-            mUnk_515 = 1;
+            mIsReleaseRequested = 1;
             SetCurrentFunc(&gRegisteredIdOrTimeoutFuncEntry);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -417,7 +417,7 @@ s32 ChildBlockParent::TryInitOnCreate() {
         mIsThirdRepickRequested = 0;
         mIsSecondRepickRequested = 0;
         mChildArrivedMask = 0;
-        mUnk_515 = 0;
+        mIsReleaseRequested = 0;
         SetCurrentFunc(&gCreateItemsThenShuffleFuncEntry);
         mEndBoundsSize.mX = 32;
         mEndBoundsSize.mY = 32;

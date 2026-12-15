@@ -1345,9 +1345,9 @@ BOOL ContentObject::AdvanceRiseIntoPlace() {
             mParent = parent;
             mStep = CONTENT_RISE_STEP_RISE;
             if (mKind != CONTENT_CHILD_KIND_END_ON_PARENT_FLAG) {
-                mParentFlagLatch = mParent->mUnk_519;
+                mParentFlagLatch = mParent->mHasEndOnParentFlagChild;
             } else {
-                mParent->mUnk_519 = 1;
+                mParent->mHasEndOnParentFlagChild = 1;
             }
         }
     } else {
@@ -1373,7 +1373,7 @@ BOOL ContentObject::AdvanceUntilParentFlag() {
         mStep = CONTENT_PARENT_FLAG_STEP_WAIT;
     } else if (mStep == CONTENT_PARENT_FLAG_STEP_WAIT) {
         if (mKind == CONTENT_CHILD_KIND_END_ON_PARENT_FLAG) {
-            if (mParent->mUnk_515 != 0) {
+            if (mParent->mIsReleaseRequested != 0) {
                 this->RequestEnd();
             }
         } else if (mKind == CONTENT_CHILD_KIND_LAUGH) {
@@ -1384,12 +1384,12 @@ BOOL ContentObject::AdvanceUntilParentFlag() {
                 StartSoundId(SE_EMY_KOOPA_LAUGH, &mPos);
             }
         } else {
-            if (mParentFlagLatch == 0 && mParent->mUnk_519 != 0) {
+            if (mParentFlagLatch == 0 && mParent->mHasEndOnParentFlagChild != 0) {
                 mParentFlagLatch = 1;
                 mParent->mChildArrivedMask &= (u8) ((1 << mChildIndex) ^ 0xff);
                 CreateWithStartValuesAtOffsetY();
             }
-            if (mParent->mUnk_515 != 0) {
+            if (mParent->mIsReleaseRequested != 0) {
                 if (mKind == CONTENT_CHILD_KIND_FLING) {
                     mFacing = ((AdvanceRandomAndSetCaller() & 0x7fff) << 1) >> 15;
                     StartFlungKind();
@@ -1424,7 +1424,7 @@ BOOL ContentObject::AdvanceUntilParentFlag() {
             mStepTimer--;
         }
         if (mStepTimer == 0) {
-            mParent->mUnk_515 = 1;
+            mParent->mIsReleaseRequested = 1;
             this->RequestEnd();
         }
         mScale.y = mScale.x;

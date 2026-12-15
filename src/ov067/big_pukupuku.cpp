@@ -172,7 +172,7 @@ BOOL BigPukupuku::AdvanceVelocityYFromTablesAndMove() {
                 }
             }
         }
-        if (mUnk_4ce == 0) {
+        if (mChaseState == 0) {
             Vector velocityDirection(mVelocity);
             velocityDirection.z = 0;
             velocityDirection = NormalizeUnlessZero(velocityDirection);
@@ -197,12 +197,12 @@ BOOL BigPukupuku::AdvanceUntilNearestInBoxThenChase() {
         mTimer = 0;
     } else if (step != FUNC_STEP_EXIT) {
         SlotPlayer *nearestSlotObject = FindNearestSlotObject(NULL, NULL);
-        u8 stateAtEntry = mUnk_4ce;
+        u8 stateAtEntry = mChaseState;
         if (stateAtEntry == 0 || stateAtEntry == 2) {
             if (mTimer != 0) {
                 mTimer--;
             }
-            if (mUnk_4ce == 2) {
+            if (mChaseState == 2) {
                 Vector velocityDirection(mVelocity);
                 velocityDirection.z = 0;
                 velocityDirection = NormalizeUnlessZero(velocityDirection);
@@ -213,7 +213,7 @@ BOOL BigPukupuku::AdvanceUntilNearestInBoxThenChase() {
                     targetAngle = ComputeAngleFromComponents(velocityDirection.x, velocityDirection.y) - 0x4000;
                 }
                 if (ApproachTargetAngle(&mRotation.mAngleX, targetAngle, 0x100) != 0) {
-                    mUnk_4ce = 0;
+                    mChaseState = 0;
                 }
             }
             Vector maxXMinYCorner(0, mPos.y - 0x60000, 0);
@@ -228,7 +228,7 @@ BOOL BigPukupuku::AdvanceUntilNearestInBoxThenChase() {
             }
             if (maxXMinYCorner.x >= nearestPosPtr->x && minXMaxYCorner.x <= nearestPosPtr->x &&
                 maxXMinYCorner.y <= nearestPosPtr->y && minXMaxYCorner.y >= nearestPosPtr->y && mTimer == 0) {
-                mUnk_4ce = 1;
+                mChaseState = 1;
                 mModel.StartAnimation(0, 0, 0x2000, 0);
             }
             AdvanceVelocityYFromTablesAndMove();
@@ -268,25 +268,25 @@ BOOL BigPukupuku::AdvanceUntilNearestInBoxThenChase() {
             absDelta.mY = absDeltaY;
             if (absDelta.mX < 0x2000 && absDelta.mY < 0x2000) {
                 mTimer = 8;
-                mUnk_4ce = 2;
+                mChaseState = 2;
             }
             ClampHeightToLimit();
             if (mFacing == FACING_RIGHT) {
                 if (mPos.x >= nearestPosCopy.x) {
-                    mUnk_4ce = 2;
+                    mChaseState = 2;
                 }
                 if (mPos.x + 0x60000 < nearestPosCopy.x) {
-                    mUnk_4ce = 2;
+                    mChaseState = 2;
                 }
             } else {
                 if (mPos.x < nearestPosCopy.x) {
-                    mUnk_4ce = 2;
+                    mChaseState = 2;
                 }
                 if (mPos.x - 0x60000 >= nearestPosCopy.x) {
-                    mUnk_4ce = 2;
+                    mChaseState = 2;
                 }
             }
-            if (mUnk_4ce == 2) {
+            if (mChaseState == 2) {
                 mVelocity.x = gBigPukupukuHorizontalVelocities[mFacing];
                 mVelocity.y = 0;
                 mVelocity.z = 0;
@@ -347,7 +347,7 @@ s32 BigPukupuku::TryInitOnCreate() {
         mVelocity.z = 0;
     }
     mBobTableIndex = 0;
-    mUnk_4ce = 0;
+    mChaseState = 0;
     mPaletteIndex = 0;
     if (mVariant == 0) {
         SetCurrentFunc(&gVelocityYFromTablesFuncEntry);

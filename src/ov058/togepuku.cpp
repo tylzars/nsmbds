@@ -59,7 +59,7 @@ void Togepuku::AdvanceCurrentFunc() {
 BOOL Togepuku::AdvanceFollowSurfaceThenDive() {
     s8 step = mCurrentFuncStep;
     if (step == FUNC_STEP_ENTER) {
-        if (mUnk_4b5 != 0) {
+        if (mIsReturningFromJump != 0) {
             mSpeedPerCall = 0x140;
         } else {
             mSpeedPerCall = 0x100;
@@ -80,7 +80,7 @@ BOOL Togepuku::AdvanceFollowSurfaceThenDive() {
         } else {
             mPos.y = gSurfaceHeights[gCurrentSlot] - 0x10000;
             mVelocity.y = 0;
-            mUnk_4b5 = 0;
+            mIsReturningFromJump = 0;
             mSpeedPerCall = 0x100;
         }
         if (mUnk_2ca == 0) {
@@ -173,7 +173,7 @@ BOOL Togepuku::AdvanceJumpUntilBelowSurface() {
                             ComputeAngleFromComponents(-mVelocity.y, mVelocity.x * gSignByDirection[mFacing]), 0x200);
         if (mVelocity.y < 0 && mPos.y + 0x10000 < gSurfaceHeights[gCurrentSlot]) {
             mVelocity.y = -0x1800;
-            mUnk_4b5 = 1;
+            mIsReturningFromJump = 1;
             SetCurrentFunc(&Togepuku::AdvanceFollowSurfaceThenDive);
             return TRUE;
         }
@@ -210,7 +210,7 @@ s32 Togepuku::TryInitOnCreate() {
     mCollider.SetupCollider(this, &gTogepukuColliderParams, 0);
     mCollider.AddToColliderList();
     mTurnCount = 0;
-    mUnk_4b5 = 0;
+    mIsReturningFromJump = 0;
     mVelocity.x = gTogepukuVelocityXByFacing[mFacing];
     mTargetVelocity.x = mVelocity.x;
     SetCurrentFunc(&Togepuku::AdvanceFollowSurfaceThenDive);

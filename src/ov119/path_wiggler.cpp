@@ -111,11 +111,11 @@ s32 PathWiggler::TryInitOnCreate() {
     mHistoryIndex = 0;
     gTileMapView->StoreScrollLimit(((gViewLeft[0] + gViewWidth[0]) << 4) >> 16, 0);
     if ((u16) (mPathFollower.mPointBits & 0x100)) {
-        mUnk_43e = 1;
+        mPathPointKind = 1;
     } else if ((u16) (mPathFollower.mPointBits & 0x200)) {
-        mUnk_43e = 2;
+        mPathPointKind = 2;
     } else {
-        mUnk_43e = 0;
+        mPathPointKind = 0;
     }
     for (i = 0; i < 232; i++) {
         mHeightHistory[i] = 0;
@@ -171,7 +171,7 @@ BOOL PathWiggler::AdvanceNormalState() {
         mWaveCount++;
         if (mWaveCount > 2) {
             mWaveCount = 0;
-            if (mUnk_43e == 0) {
+            if (mPathPointKind == 0) {
                 mWaveKind = PATH_WIGGLER_WAVE_KIND_MEDIUM;
             } else {
                 mWaveKind = PATH_WIGGLER_WAVE_KIND_SMALL;
@@ -184,9 +184,9 @@ BOOL PathWiggler::AdvanceNormalState() {
     }
     if (mPathFollower.AdvanceAlongPath(NULL)) {
         if ((u16) (mPathFollower.mPointBits & 0x400)) {
-            mUnk_43e = 3;
+            mPathPointKind = 3;
         } else {
-            mUnk_43e = 0;
+            mPathPointKind = 0;
         }
     }
     mPos.x = mPathPos.x;

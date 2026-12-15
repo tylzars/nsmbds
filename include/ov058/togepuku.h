@@ -42,7 +42,7 @@ public:
     /* 4ac */ s32 mCreatorId;
     /* 4b0 */ s32 mSavedVelocityX;
     /* 4b4 */ u8 mTimer;
-    /* 4b5 */ u8 mUnk_4b5;
+    /* 4b5 */ u8 mIsReturningFromJump;
     /* 4b6 */ u8 mTurnCount;
     /* 4b7 */ s8 mCurrentFuncStep;
 };

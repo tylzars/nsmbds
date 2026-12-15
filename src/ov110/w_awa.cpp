@@ -134,7 +134,7 @@ void WAwa::AdvanceSlotPush(s32 slot) {
         SlotPlayer *slotPlayer = GetObjectBySlot(mPushedSlot[slot]);
         slotPlayer->mMoveSpeed = mPushVelocity[slot].mX;
         slotPlayer->mVelocity.y = mPushVelocity[slot].mY;
-        mUnk_4ce[slot] = slot;
+        mPushedSlotsDuringTimer[slot] = slot;
         StartSoundId(SE_OBJ_TRAMPOLINE_JUMP2, &mPos);
     } else {
         mPushedSlot[slot] = -1;
@@ -231,17 +231,17 @@ BOOL WAwa::AdvanceScaleCycleThenShrink() {
             }
             if (mTimer == 0) {
                 mIsTimerRunning = 0;
-                mUnk_4ce[0] = -1;
-                mUnk_4ce[1] = -1;
+                mPushedSlotsDuringTimer[0] = -1;
+                mPushedSlotsDuringTimer[1] = -1;
                 AdvanceScaleCycle(0);
             } else {
                 AdvanceScaleCycle(1);
                 if (mTimer >= 16) {
-                    if (mUnk_4ce[0] >= 0) {
+                    if (mPushedSlotsDuringTimer[0] >= 0) {
                         SlotPlayer *firstSlotPlayer = GetObjectBySlot(0);
                         firstSlotPlayer->mUnk_77c |= 0x80;
                     }
-                    if (mUnk_4ce[1] >= 0) {
+                    if (mPushedSlotsDuringTimer[1] >= 0) {
                         SlotPlayer *secondSlotPlayer = GetObjectBySlot(1);
                         secondSlotPlayer->mUnk_77c |= 0x80;
                     }
@@ -346,8 +346,8 @@ s32 WAwa::TryInitOnCreate() {
     mCenterOffset.x = 0;
     mCenterOffset.y = 0;
     mCenterOffset.z = 0;
-    mUnk_4ce[0] = -1;
-    mUnk_4ce[1] = -1;
+    mPushedSlotsDuringTimer[0] = -1;
+    mPushedSlotsDuringTimer[1] = -1;
     if (gCreationFlagHandles.mFlagHandles != 0 && (gCreationFlagMask & gFlags) != 0) {
         SetCurrentFunc(&gWAwaHiddenFuncEntry);
         return 1;

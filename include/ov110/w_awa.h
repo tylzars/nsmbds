@@ -51,7 +51,7 @@ public:
     /* 4c4 */ s32 mUnk_4c4;
     /* 4c8 */ u16 mTimer;
     /* 4ca */ u16 mPushTimer[2];
-    /* 4ce */ s8 mUnk_4ce[2];
+    /* 4ce */ s8 mPushedSlotsDuringTimer[2];
     /* 4d0 */ u8 mUnk_4d0;
     /* 4d1 */ u8 mIsTimerRunning;
     /* 4d2 */ u8 mScaleCycleStep;

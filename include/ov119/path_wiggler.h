@@ -51,7 +51,7 @@ public:
     /* 43a */ u8 pad_43a[2];
     /* 43c */ u8 mWaveKind;
     /* 43d */ u8 mWaveCount;
-    /* 43e */ u8 mUnk_43e;
+    /* 43e */ u8 mPathPointKind;
     /* 43f */ u8 mWaitTimer;
     /* 440 */ ModelRenderAnimation mTHeadNsbmdAndTHanachanHeadNsbca;
     /* 4e8 */ ModelRender mSegmentModels[4];

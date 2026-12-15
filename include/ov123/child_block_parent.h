@@ -66,11 +66,11 @@ public:
     /* 512 */ u8 mSoundPending;
     /* 513 */ u8 mTimeoutLatch;
     /* 514 */ u8 mChildArrivedMask;
-    /* 515 */ u8 mUnk_515;
+    /* 515 */ u8 mIsReleaseRequested;
     /* 516 */ u8 mIsFinished;
     /* 517 */ u8 mIsSecondRepickRequested;
     /* 518 */ u8 mIsThirdRepickRequested;
-    /* 519 */ u8 mUnk_519;
+    /* 519 */ u8 mHasEndOnParentFlagChild;
     /* 51a */ u8 mFirstSpecialIndex;
     /* 51b */ u8 mSecondSpecialIndex;
     /* 51c */ u8 mThirdSpecialIndex;
