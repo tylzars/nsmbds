@@ -41,146 +41,22 @@
 #include "main/input_repeat.h"
 #include "ov000/course_scene.h"
 
-enum {
-    HANDLER_UNTIL_PARTICIPANTS_READY,
-    HANDLER_RESET_BG_SCREENS_AND_STATE,
-};
-
-inline SettingsScreenFn SettingsScreen::HandlerForGroup1(s32 use) {
-    return use == HANDLER_UNTIL_PARTICIPANTS_READY ? &SettingsScreen::AdvanceUntilParticipantsReady
-           : &SettingsScreen::ResetBgScreensAndState;
-}
-
-s32 gManualSelectionOamIndex[2] = {0x10, 0x11};
-
-enum {
-    HANDLER_DRAW_ENTRIES_FOR_ENTER_ENTRY_INPUT_STATE,
-    HANDLER_UNTIL_TRANSITION_DONE,
-    HANDLER_HOLD_THEN_MANUAL_OR_RANDOM_ENTRY,
-    HANDLER_DRAW_ENTRIES_FOR_HOLD_THEN_CONFIRM_OR_BACK,
-    HANDLER_DRAW_ROWS_FOR_SLIDE_IN_UNTIL_READY,
-    HANDLER_EASE_OFFSET_AND_RESTORE_SUB_BG1,
-    HANDLER_ROW_LEVELS_AND_SELECTED_ROW,
-    HANDLER_ENTER_ROWS_STATE,
-};
-
-inline SettingsScreenFn SettingsScreen::HandlerForGroup2(s32 use) {
-    return use == HANDLER_ENTER_ROWS_STATE ? &SettingsScreen::EnterRowsState
-           : use == HANDLER_ROW_LEVELS_AND_SELECTED_ROW ? &SettingsScreen::AdvanceRowLevelsAndSelectedRow
-           : use == HANDLER_EASE_OFFSET_AND_RESTORE_SUB_BG1 ? &SettingsScreen::AdvanceEaseOffsetAndRestoreSubBg1
-           : use == HANDLER_DRAW_ROWS_FOR_SLIDE_IN_UNTIL_READY ? &SettingsScreen::DrawRowsForSlideInUntilReady
-           : use == HANDLER_DRAW_ENTRIES_FOR_HOLD_THEN_CONFIRM_OR_BACK ? &SettingsScreen::DrawEntriesForHoldThenConfirmOrBack
-           : use == HANDLER_HOLD_THEN_MANUAL_OR_RANDOM_ENTRY ? &SettingsScreen::AdvanceHoldThenManualOrRandomEntry
-           : use == HANDLER_DRAW_ENTRIES_FOR_ENTER_ENTRY_INPUT_STATE ? &SettingsScreen::DrawEntriesForEnterEntryInputState
-           : &SettingsScreen::AdvanceUntilTransitionDone;
-}
-
-s32 gOwnTableAnchorIndices[2] = {10, 11};
-
-void *gOwnTableOamEntries[2] = {gOwnTableOamEntry0, gOwnTableOamEntry1};
-
-u8 gFirstRowLevel;
-u8 gSelectedEntry;
-u8 gSecondRowLevel;
-u8 gUsedEntryMask;
-u8 gDecidedRoundCount;
-u8 gLivesLevel;
-u8 gManualSelection;
-u8 gWinsBySlot[2];
-enum {
-    HANDLER_START_GAME_WITH_LIVES,
-    HANDLER_UNTIL_TRANSITION_DONE_AT_STATE10,
-    HANDLER_DRAW_ROWS_FOR_EASE_OFFSET_THEN_RESET,
-    HANDLER_EASE_OFFSET_THEN_RESET,
-};
-
-inline SettingsScreenFn SettingsScreen::HandlerForGroup3(s32 use) {
-    return use == HANDLER_EASE_OFFSET_THEN_RESET ? &SettingsScreen::AdvanceEaseOffsetThenReset
-           : use == HANDLER_DRAW_ROWS_FOR_EASE_OFFSET_THEN_RESET ? &SettingsScreen::DrawRowsForEaseOffsetThenReset
-           : use == HANDLER_START_GAME_WITH_LIVES ? &SettingsScreen::StartGameWithLives
-           : &SettingsScreen::AdvanceUntilTransitionDone;
-}
-
-void *gButtonOamEntries[2] = {gButtonOamEntry0, gButtonOamEntry1};
-
-enum {
-    HANDLER_DRAW_ENTRIES_FOR_SLIDE_OUT_TO_ROWS,
-    HANDLER_SLIDE_OUT_TO_ROWS,
-    HANDLER_CONFIRM_SHIFT_AWAY,
-    HANDLER_CONFIRM_SHIFT_BACK,
-    HANDLER_ENTER_ENTRY_INPUT_STATE,
-    HANDLER_DRAW_ROWS_FOR_CONFIRM_SHIFT_BACK,
-    HANDLER_DRAW_ENTRIES_AND_BACK_BUTTON,
-    HANDLER_DRAW_ENTRIES_FOR_RESET_BG_SCREENS,
-    HANDLER_DRAW_ROWS_AND_BUTTONS_WRAPPER,
-    HANDLER_DRAW_ROWS_AND_BUTTONS,
-    HANDLER_DRAW_ROWS_FOR_ENTER_ROWS_STATE,
-};
-
-inline SettingsScreenFn SettingsScreen::HandlerForGroup4(s32 use) {
-    return use == HANDLER_DRAW_ROWS_FOR_ENTER_ROWS_STATE ? &SettingsScreen::DrawRowsForEnterRowsState
-           : use == HANDLER_DRAW_ROWS_AND_BUTTONS ? &SettingsScreen::DrawRowsAndButtons
-           : use == HANDLER_DRAW_ROWS_AND_BUTTONS_WRAPPER ? &SettingsScreen::DrawRowsAndButtonsWrapper
-           : use == HANDLER_DRAW_ENTRIES_FOR_RESET_BG_SCREENS ? &SettingsScreen::DrawEntriesForResetBgScreens
-           : use == HANDLER_DRAW_ENTRIES_AND_BACK_BUTTON ? &SettingsScreen::DrawEntriesAndBackButton
-           : use == HANDLER_DRAW_ROWS_FOR_CONFIRM_SHIFT_BACK ? &SettingsScreen::DrawRowsForConfirmShiftBack
-           : use == HANDLER_ENTER_ENTRY_INPUT_STATE ? &SettingsScreen::EnterEntryInputState
-           : use == HANDLER_CONFIRM_SHIFT_BACK ? &SettingsScreen::AdvanceConfirmShiftBack
-           : use == HANDLER_CONFIRM_SHIFT_AWAY ? &SettingsScreen::AdvanceConfirmShiftAway
-           : use == HANDLER_DRAW_ENTRIES_FOR_SLIDE_OUT_TO_ROWS ? &SettingsScreen::DrawEntriesForSlideOutToRows
-           : &SettingsScreen::AdvanceSlideOutToRows;
-}
-
 void *gManualSelectionOamEntries[2] = {gManualSelectionOamEntry0, gManualSelectionOamEntry1};
-
-ProcessKind gKindRecord5 = {CreateSettingsScreen, 5, 0xd};
-
-enum {
-    HANDLER_DRAW_ROWS_FOR_UNTIL_PARTICIPANTS_READY,
-    HANDLER_DRAW_BY_MANUAL_FOR_UNTIL_TRANSITION_DONE,
-    HANDLER_SLIDE_OUT_TO_ENTRIES,
-    HANDLER_SLIDE_IN_UNTIL_READY,
-    HANDLER_SELECTED_ENTRY_BY_INPUT,
-    HANDLER_DRAW_BY_MANUAL_SELECTION,
-    HANDLER_DRAW_BY_MANUAL_FOR_UNTIL_TRANSITION_DONE_AT_STATE10,
-    HANDLER_DRAW_ROWS_FOR_SLIDE_IN_TO_ROWS,
-    HANDLER_DRAW_ROWS_FOR_SLIDE_OUT_TO_ENTRIES,
-    HANDLER_HOLD_THEN_CONFIRM_OR_BACK,
-    HANDLER_DRAW_ENTRIES_FOR_SLIDE_IN_TO_ENTRIES,
-    HANDLER_SLIDE_IN_TO_ROWS,
-    HANDLER_DRAW_ENTRIES_AND_BACK_BUTTON_WRAPPER,
-    HANDLER_DRAW_ROWS_FOR_CONFIRM_SHIFT_AWAY,
-    HANDLER_SLIDE_IN_TO_ENTRIES,
-};
-
-inline SettingsScreenFn SettingsScreen::HandlerForGroup5(s32 use) {
-    return use == HANDLER_SLIDE_IN_TO_ENTRIES ? &SettingsScreen::AdvanceSlideInToEntries
-           : use == HANDLER_DRAW_ROWS_FOR_CONFIRM_SHIFT_AWAY ? &SettingsScreen::DrawRowsForConfirmShiftAway
-           : use == HANDLER_DRAW_ENTRIES_AND_BACK_BUTTON_WRAPPER ? &SettingsScreen::DrawEntriesAndBackButtonWrapper
-           : use == HANDLER_SLIDE_IN_TO_ROWS ? &SettingsScreen::AdvanceSlideInToRows
-           : use == HANDLER_DRAW_ENTRIES_FOR_SLIDE_IN_TO_ENTRIES ? &SettingsScreen::DrawEntriesForSlideInToEntries
-           : use == HANDLER_HOLD_THEN_CONFIRM_OR_BACK ? &SettingsScreen::AdvanceHoldThenConfirmOrBack
-           : use == HANDLER_DRAW_ROWS_FOR_SLIDE_OUT_TO_ENTRIES ? &SettingsScreen::DrawRowsForSlideOutToEntries
-           : use == HANDLER_DRAW_ROWS_FOR_SLIDE_IN_TO_ROWS ? &SettingsScreen::DrawRowsForSlideInToRows
-           : use == HANDLER_DRAW_BY_MANUAL_FOR_UNTIL_TRANSITION_DONE_AT_STATE10 ? &SettingsScreen::DrawByManualForUntilTransitionDone
-           : use == HANDLER_DRAW_BY_MANUAL_SELECTION ? &SettingsScreen::DrawByManualSelection
-           : use == HANDLER_SELECTED_ENTRY_BY_INPUT ? &SettingsScreen::AdvanceSelectedEntryByInput
-           : use == HANDLER_SLIDE_IN_UNTIL_READY ? &SettingsScreen::AdvanceSlideInUntilReady
-           : use == HANDLER_SLIDE_OUT_TO_ENTRIES ? &SettingsScreen::AdvanceSlideOutToEntries
-           : use == HANDLER_DRAW_ROWS_FOR_UNTIL_PARTICIPANTS_READY ? &SettingsScreen::DrawRowsForUntilParticipantsReady
-           : &SettingsScreen::DrawByManualForUntilTransitionDone;
-}
-
-void *gDecidedRoundCountOamEntries[5] = {gDecidedRoundCountOamEntry0, gDecidedRoundCountOamEntry1,
-                                         gDecidedRoundCountOamEntry2, gDecidedRoundCountOamEntry3,
-                                         gDecidedRoundCountOamEntry4};
-void *gEntryOamEntries[5] = {gEntryOamEntry0, gEntryOamEntry1, gEntryOamEntry2, gEntryOamEntry3, gEntryOamEntry4};
+u8 gFirstRowLevel;
+u8 gWinsBySlot[2];
 void *gLivesLevelOamEntries[3] = {gLivesLevelOamEntry0, gLivesLevelOamEntry1, gLivesLevelOamEntry2};
-void *gFirstRowLevelOamEntries[3] = {gFirstRowLevelOamEntry0, gFirstRowLevelOamEntry1, gFirstRowLevelOamEntry2};
+inline SettingsScreenFn SettingsScreen::DrawEntriesForResetBgScreensFunc() {
+    return &SettingsScreen::DrawEntriesForResetBgScreens;
+}
+u8 gManualSelection;
+const u8 gEntryArchiveIndexByEntry[8] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x0, 0x0, 0x0};
+const u16 gEntryOffsetY[6] = {0x28, 0x28, 0x28, 0x70, 0x70, 0x0};
 s32 gSecondRowLevelOamIndex[3] = {0x7, 0x8, 0x9};
+u8 gUsedEntryMask;
+inline SettingsScreenFn SettingsScreen::DrawEntriesForHoldThenConfirmOrBackFunc() {
+    return &SettingsScreen::DrawEntriesForHoldThenConfirmOrBack;
+}
 void *gSecondRowLevelOamEntries[3] = {gSecondRowLevelOamEntry0, gSecondRowLevelOamEntry1, gSecondRowLevelOamEntry2};
-s32 gLivesLevelOamIndex[3] = {0xc, 0xd, 0xe};
-
 Process *CreateSettingsScreen(void) {
     return new SettingsScreen();
 }
@@ -367,13 +243,26 @@ void SettingsScreen::AdvanceSlideTowardZero() {
 
 s32 SettingsScreen::AdvanceOnExecute() {
     static SettingsScreenFn advanceHandlersByState[20] = {
-        HandlerForGroup5(HANDLER_SLIDE_IN_UNTIL_READY),       HandlerForGroup1(HANDLER_UNTIL_PARTICIPANTS_READY),       HandlerForGroup2(HANDLER_ENTER_ROWS_STATE),
-        HandlerForGroup2(HANDLER_ROW_LEVELS_AND_SELECTED_ROW), HandlerForGroup2(HANDLER_HOLD_THEN_MANUAL_OR_RANDOM_ENTRY),  HandlerForGroup1(HANDLER_RESET_BG_SCREENS_AND_STATE),
-        HandlerForGroup5(HANDLER_SELECTED_ENTRY_BY_INPUT),    HandlerForGroup5(HANDLER_HOLD_THEN_CONFIRM_OR_BACK),        HandlerForGroup2(HANDLER_UNTIL_TRANSITION_DONE),
-        HandlerForGroup3(HANDLER_START_GAME_WITH_LIVES),      HandlerForGroup3(HANDLER_UNTIL_TRANSITION_DONE_AT_STATE10), HandlerForGroup5(HANDLER_SLIDE_IN_TO_ROWS),
-        HandlerForGroup5(HANDLER_SLIDE_OUT_TO_ENTRIES),       HandlerForGroup3(HANDLER_EASE_OFFSET_THEN_RESET),          HandlerForGroup5(HANDLER_SLIDE_IN_TO_ENTRIES),
-        HandlerForGroup4(HANDLER_SLIDE_OUT_TO_ROWS),          HandlerForGroup2(HANDLER_EASE_OFFSET_AND_RESTORE_SUB_BG1),   HandlerForGroup4(HANDLER_CONFIRM_SHIFT_AWAY),
-        HandlerForGroup4(HANDLER_CONFIRM_SHIFT_BACK),        HandlerForGroup4(HANDLER_ENTER_ENTRY_INPUT_STATE),
+        &SettingsScreen::AdvanceSlideInUntilReady,
+        &SettingsScreen::AdvanceUntilParticipantsReady,
+        &SettingsScreen::EnterRowsState,
+        &SettingsScreen::AdvanceRowLevelsAndSelectedRow,
+        &SettingsScreen::AdvanceHoldThenManualOrRandomEntry,
+        &SettingsScreen::ResetBgScreensAndState,
+        &SettingsScreen::AdvanceSelectedEntryByInput,
+        &SettingsScreen::AdvanceHoldThenConfirmOrBack,
+        &SettingsScreen::AdvanceUntilTransitionDone,
+        &SettingsScreen::StartGameWithLives,
+        &SettingsScreen::AdvanceUntilTransitionDone,
+        &SettingsScreen::AdvanceSlideInToRows,
+        &SettingsScreen::AdvanceSlideOutToEntries,
+        &SettingsScreen::AdvanceEaseOffsetThenReset,
+        &SettingsScreen::AdvanceSlideInToEntries,
+        &SettingsScreen::AdvanceSlideOutToRows,
+        &SettingsScreen::AdvanceEaseOffsetAndRestoreSubBg1,
+        &SettingsScreen::AdvanceConfirmShiftAway,
+        &SettingsScreen::AdvanceConfirmShiftBack,
+        &SettingsScreen::EnterEntryInputState,
     };
     RefreshTouchState();
     if (mTimer > 0) {
@@ -383,6 +272,11 @@ s32 SettingsScreen::AdvanceOnExecute() {
     return TRUE;
 }
 
+inline SettingsScreenFn SettingsScreen::DrawEntriesForEnterEntryInputStateFunc() {
+    return &SettingsScreen::DrawEntriesForEnterEntryInputState;
+}
+s32 gLivesLevelOamIndex[3] = {0xc, 0xd, 0xe};
+u8 gDecidedRoundCount;
 void SettingsScreen::AdvanceSlideInUntilReady() {
     AdvanceSlideTowardZero();
     mDrawOffset.mX = mSlideOffset.mX;
@@ -856,41 +750,42 @@ void SettingsScreen::AdvanceEaseOffsetAndRestoreSubBg1() {
     mDrawOffset.mY = mSlideOffset.mY;
 }
 
-const u8 gGoalWinCountByLevel[4] = {0x1, 0x2, 0x3, 0x0};
-const u8 gGoalCountByLevel[4] = {0x3, 0x5, 0xa, 0x0};
-const u8 gEntryArchiveIndexByEntry[8] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x0, 0x0, 0x0};
-const u16 gEntryOffsetY[6] = {0x28, 0x28, 0x28, 0x70, 0x70, 0x0};
-const u32 gLivesByLevel[3] = {0x3, 0x5, 0x63};
-const u16 gEntryOffsetX[6] = {0x14, 0x60, 0xac, 0x38, 0x88, 0x0};
-ReservedByte data_ov052_0215c8ac;
-
 s32 SettingsScreen::DrawObject() {
     static SettingsScreenFn drawHandlersByState[20] = {
-        HandlerForGroup2(HANDLER_DRAW_ROWS_FOR_SLIDE_IN_UNTIL_READY),
-        HandlerForGroup5(HANDLER_DRAW_ROWS_FOR_UNTIL_PARTICIPANTS_READY),
-        HandlerForGroup4(HANDLER_DRAW_ROWS_FOR_ENTER_ROWS_STATE),
-        HandlerForGroup4(HANDLER_DRAW_ROWS_AND_BUTTONS),
-        HandlerForGroup4(HANDLER_DRAW_ROWS_AND_BUTTONS_WRAPPER),
-        HandlerForGroup4(HANDLER_DRAW_ENTRIES_FOR_RESET_BG_SCREENS),
-        HandlerForGroup4(HANDLER_DRAW_ENTRIES_AND_BACK_BUTTON),
-        HandlerForGroup2(HANDLER_DRAW_ENTRIES_FOR_HOLD_THEN_CONFIRM_OR_BACK),
-        HandlerForGroup5(HANDLER_DRAW_BY_MANUAL_FOR_UNTIL_TRANSITION_DONE),
-        HandlerForGroup5(HANDLER_DRAW_BY_MANUAL_SELECTION),
-        HandlerForGroup5(HANDLER_DRAW_BY_MANUAL_FOR_UNTIL_TRANSITION_DONE_AT_STATE10),
-        HandlerForGroup5(HANDLER_DRAW_ROWS_FOR_SLIDE_IN_TO_ROWS),
-        HandlerForGroup5(HANDLER_DRAW_ROWS_FOR_SLIDE_OUT_TO_ENTRIES),
-        HandlerForGroup3(HANDLER_DRAW_ROWS_FOR_EASE_OFFSET_THEN_RESET),
-        HandlerForGroup5(HANDLER_DRAW_ENTRIES_FOR_SLIDE_IN_TO_ENTRIES),
-        HandlerForGroup4(HANDLER_DRAW_ENTRIES_FOR_SLIDE_OUT_TO_ROWS),
-        HandlerForGroup5(HANDLER_DRAW_ENTRIES_AND_BACK_BUTTON_WRAPPER),
-        HandlerForGroup5(HANDLER_DRAW_ROWS_FOR_CONFIRM_SHIFT_AWAY),
-        HandlerForGroup4(HANDLER_DRAW_ROWS_FOR_CONFIRM_SHIFT_BACK),
-        HandlerForGroup2(HANDLER_DRAW_ENTRIES_FOR_ENTER_ENTRY_INPUT_STATE),
+        &SettingsScreen::DrawRowsForSlideInUntilReady,       &SettingsScreen::DrawRowsForUntilParticipantsReady,
+        &SettingsScreen::DrawRowsForEnterRowsState,          &SettingsScreen::DrawRowsAndButtons,
+        &SettingsScreen::DrawRowsAndButtonsWrapper,          DrawEntriesForResetBgScreensFunc(),
+        &SettingsScreen::DrawEntriesAndBackButton,           DrawEntriesForHoldThenConfirmOrBackFunc(),
+        &SettingsScreen::DrawByManualForUntilTransitionDone, &SettingsScreen::DrawByManualSelection,
+        &SettingsScreen::DrawByManualForUntilTransitionDone, &SettingsScreen::DrawRowsForSlideInToRows,
+        &SettingsScreen::DrawRowsForSlideOutToEntries,       &SettingsScreen::DrawRowsForEaseOffsetThenReset,
+        &SettingsScreen::DrawEntriesForSlideInToEntries,     &SettingsScreen::DrawEntriesForSlideOutToRows,
+        &SettingsScreen::DrawEntriesAndBackButtonWrapper,    &SettingsScreen::DrawRowsForConfirmShiftAway,
+        &SettingsScreen::DrawRowsForConfirmShiftBack,        DrawEntriesForEnterEntryInputStateFunc(),
     };
     (this->*drawHandlersByState[mState])();
     return TRUE;
 }
 
+ProcessKind gKindRecord5 = {CreateSettingsScreen, 5, 0xd};
+void *gFirstRowLevelOamEntries[3] = {gFirstRowLevelOamEntry0, gFirstRowLevelOamEntry1, gFirstRowLevelOamEntry2};
+void *gEntryOamEntries[5] = {gEntryOamEntry0, gEntryOamEntry1, gEntryOamEntry2, gEntryOamEntry3, gEntryOamEntry4};
+void *gButtonOamEntries[2] = {gButtonOamEntry0, gButtonOamEntry1};
+s32 gOwnTableAnchorIndices[2] = {10, 11};
+s32 gButtonAnchorIndices[8] = {0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19};
+u8 gSecondRowLevel;
+ReservedByte data_ov052_0215c8ac;
+void *gDecidedRoundCountOamEntries[5] = {gDecidedRoundCountOamEntry0, gDecidedRoundCountOamEntry1,
+                                         gDecidedRoundCountOamEntry2, gDecidedRoundCountOamEntry3,
+                                         gDecidedRoundCountOamEntry4};
+const u8 gGoalWinCountByLevel[4] = {0x1, 0x2, 0x3, 0x0};
+const u32 gLivesByLevel[3] = {0x3, 0x5, 0x63};
+u8 gSelectedEntry;
+u8 gLivesLevel;
+s32 gManualSelectionOamIndex[2] = {0x10, 0x11};
+const u8 gGoalCountByLevel[4] = {0x3, 0x5, 0xa, 0x0};
+void *gOwnTableOamEntries[2] = {gOwnTableOamEntry0, gOwnTableOamEntry1};
+const u16 gEntryOffsetX[6] = {0x14, 0x60, 0xac, 0x38, 0x88, 0x0};
 void SettingsScreen::DrawRowsForSlideInUntilReady() {
     DrawRowsAndButtons();
 }
@@ -1229,5 +1124,3 @@ void InitMainScreenLoadOverlaysAndFiles(void) {
     gAcquiredLayoutFile = (LayoutFile *) AcquireHeapFileInActiveSlots(0xc00e0797, 0);
     gMessageFile = AcquireHeapFileInActiveSlots(GetMessageFileId(4), 0);
 }
-
-s32 gButtonAnchorIndices[8] = {0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19};

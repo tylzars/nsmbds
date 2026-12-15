@@ -155,8 +155,7 @@ public:
     static MultiFindSceneVoidNoArgFn AdvanceSecondsPiecesTouchAndPopupsFunc();
     static MultiFindSceneVoidNoArgFn PlacePiecesAndAdvanceCurtainsFunc();
     static MultiFindSceneIndexFn AdvanceMoveSideToSideFunc();
-    static MultiFindSceneIndexFn AdvanceMoveAtKindAngleFunc();
-    static MultiFindSceneIndexFn ClearPieceVelocityFunc();
+    static MultiFindSceneIndexFn HandlerFor(s32 use);
     static MultiFindSceneIndexFn AdvanceCurtainToCenterTimedFunc();
 
     /* c0 */ EntriesAndCounters mEntriesAndCounters;

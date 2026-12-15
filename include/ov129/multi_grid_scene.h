@@ -169,18 +169,12 @@ public:
     BOOL TryAddScrambleToHistory();
     void ResetScrambleHistory();
     void ResetRoundState();
-    static MultiGridSceneVoidNoArgFn HandlerForGroup1(s32 use);
-    static MultiGridSceneIndexFn AdvanceCellBlinkFunc();
-    static MultiGridSceneVoidNoArgFn HandlerForGroup2(s32 use);
-    static MultiGridSceneIndexFn AdvanceLargeOffsetStepFunc();
-    static MultiGridSceneVoidNoArgFn AdvanceTouchCounterSlideInFunc();
-    static MultiGridSceneIndexFn AdvanceCellNoneStateFunc();
-    static MultiGridSceneVoidNoArgFn HandlerForGroup3(s32 use);
-    static MultiGridSceneIndexFn NopOffsetStepHandlerFunc();
-    static MultiGridSceneVoidNoArgFn StartTouchCounterSlideInFunc();
-    static MultiGridSceneVoidNoArgFn HandlerForGroup4(s32 use);
-    static MultiGridSceneIndexFn HandlerForGroup5(s32 use);
-    static MultiGridSceneVoidNoArgFn HandlerForGroup6(s32 use);
+    static MultiGridSceneVoidNoArgFn AdvanceSyncThenMessageOrScrollFunc();
+    static MultiGridSceneVoidNoArgFn AdvanceSolvedBlinkStateFunc();
+    static MultiGridSceneVoidNoArgFn AdvanceTouchStateFunc();
+    static MultiGridSceneVoidNoArgFn AdvanceShowCellsStateFunc();
+    static MultiGridSceneVoidNoArgFn EnterShowCellsStateFunc();
+    static MultiGridSceneVoidNoArgFn NopTouchCounterStepHandlerFunc();
 
     /* c0 */ ReservedByte mSolvedByte;
     /* c8 */ ReservedByte mReleaseByte;

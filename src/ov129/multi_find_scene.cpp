@@ -41,6 +41,11 @@
 #include "code_02066e98.h"
 #include "code_01ffa438.h"
 
+enum {
+    HANDLER_ADVANCE_MOVE_AT_KIND_ANGLE,
+    HANDLER_CLEAR_PIECE_VELOCITY,
+};
+
 extern u8 gMultiLayoutStylesLevelTwo[12];
 
 static inline BOOL func_ov129_020e933c_inline(s32 participantIndex) {
@@ -59,8 +64,8 @@ MultiFindSceneVoidNoArgFn gMultiFindStateAdvanceFuncs[4] = {
     &MultiFindScene::AdvanceStartTimerThenStartCurtains, MultiFindScene::PlacePiecesAndAdvanceCurtainsFunc(),
     MultiFindScene::AdvanceSecondsPiecesTouchAndPopupsFunc(), &MultiFindScene::AdvanceResultState};
 MultiFindSceneIndexFn gMultiFindPieceStateAdvanceFuncs[10] = {
-    &MultiFindScene::EnterMovementByPattern,   MultiFindScene::ClearPieceVelocityFunc(),
-    &MultiFindScene::AdvanceMoveAtFixedAngle,  MultiFindScene::AdvanceMoveAtKindAngleFunc(),
+    &MultiFindScene::EnterMovementByPattern,   MultiFindScene::HandlerFor(HANDLER_CLEAR_PIECE_VELOCITY),
+    &MultiFindScene::AdvanceMoveAtFixedAngle,  MultiFindScene::HandlerFor(HANDLER_ADVANCE_MOVE_AT_KIND_ANGLE),
     &MultiFindScene::AdvanceMoveVertical,      &MultiFindScene::AdvanceMoveHorizontal,
     &MultiFindScene::AdvanceMoveAtRandomAngle, MultiFindScene::AdvanceMoveSideToSideFunc(),
     &MultiFindScene::AdvanceMoveAndReflect,    &MultiFindScene::AdvancePieceBlink};
@@ -89,11 +94,9 @@ u16 *gMultiPatternPieceCountsByLevel[3] = {gMultiPatternPieceCountsLevelZero, gM
                                            gMultiPatternPieceCountsLevelTwo};
 const u16 gMultiCorrectSoundIdsByTier[4] = {0x4b, 0x4c, 0x4d, 0};
 const s32 gMultiSideVelocityChanges[4] = {0xc0, 0x80, 0x40, 0xa0};
-inline MultiFindSceneIndexFn MultiFindScene::AdvanceMoveAtKindAngleFunc() {
-    return &MultiFindScene::AdvanceMoveAtKindAngle;
-}
-inline MultiFindSceneIndexFn MultiFindScene::ClearPieceVelocityFunc() {
-    return &MultiFindScene::ClearPieceVelocity;
+inline MultiFindSceneIndexFn MultiFindScene::HandlerFor(s32 use) {
+    return use == HANDLER_ADVANCE_MOVE_AT_KIND_ANGLE ? &MultiFindScene::AdvanceMoveAtKindAngle
+                                                     : &MultiFindScene::ClearPieceVelocity;
 }
 u8 gMultiLayoutStylesLevelZero[8] = {1, 2, 4, 3, 3, 0, 3, 0};
 u8 gMultiTargetFirstFlagsLevelOne[12] = {0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0};

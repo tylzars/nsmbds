@@ -13,25 +13,19 @@
 #include "code_02080050.h"
 #include "ov000/course_scene.h"
 
-enum {
-    HANDLER_ADVANCE_SLIDE_IN,
-    HANDLER_ADVANCE_SLIDE_OUT,
-};
-
-enum {
-    HANDLER_ADVANCE_RISE_TO_SLOT_VALUE,
-    HANDLER_ADVANCE_SLIDE_IN_ON_COLOR_TIMER,
-    HANDLER_ADVANCE_BLINK_ANCHOR,
-};
-
-OamSourceEntry *gGaugeIconEntriesPtr = &gFileTableSlot9Tables7Entry14;
-OamSourceEntry *gGaugeCellEntriesPtr = gGaugeCellEntries;
-OamSourceEntry *gGaugeAnchorEntriesPtr = gGaugeAnchorEntries;
-
-inline ValueGaugeVoidNoArgFn ValueGauge::AdvanceLaunchIconsFunc() {
-    return &ValueGauge::AdvanceLaunchIcons;
+static inline BOOL func_ov054_0215f7e4_inline(SlotPlayer *slotPlayer) {
+    return slotPlayer->mKind == SLOT_PLAYER_KIND_DEATH;
 }
 
+ValueGauge *gValueGauge;
+inline ValueGaugeEnterFn ValueGauge::EnterSlideInStateFunc() {
+    return &ValueGauge::EnterSlideInState;
+}
+GaugeStateEntry gGaugeStateFuncs[5] = {{&ValueGauge::EnterHiddenState, &ValueGauge::AdvanceSlideInOnColorTimer},
+                                       {ValueGauge::EnterSlideInStateFunc(), &ValueGauge::AdvanceSlideIn},
+                                       {0, ValueGauge::AdvanceRiseToSlotValueFunc()},
+                                       {0, ValueGauge::AdvanceSlideOutFunc()},
+                                       {ValueGauge::EnterBlinkAnchorStateFunc(), &ValueGauge::AdvanceBlinkAnchor}};
 OamSourceEntry *gCellTileEntries[21] = {&gCellTileEmptyEntry,     &gCellTilePartial1Entry,  &gCellTilePartial2Entry,
                                         &gCellTilePartial3Entry,  &gCellTilePartial4Entry,  &gCellTilePartial5Entry,
                                         &gCellTilePartial6Entry,  &gCellTilePartial7Entry,  &gCellTilePartial8Entry,
@@ -39,58 +33,21 @@ OamSourceEntry *gCellTileEntries[21] = {&gCellTileEmptyEntry,     &gCellTilePart
                                         &gCellTilePartial12Entry, &gCellTilePartial13Entry, &gCellTilePartial14Entry,
                                         &gCellTilePartial15Entry, &gCellTilePartial16Entry, &gCellTilePartial17Entry,
                                         &gCellTilePartial18Entry, &gCellTilePartial19Entry, &gCellTileFullEntry};
-
-inline ValueGaugeVoidNoArgFn ValueGauge::HandlerForGroup1(s32 use) {
-    return use == HANDLER_ADVANCE_SLIDE_IN ? &ValueGauge::AdvanceSlideIn : &ValueGauge::AdvanceSlideOut;
-}
-
-inline ValueGaugeEnterFn ValueGauge::EnterHiddenStateFunc() {
-    return &ValueGauge::EnterHiddenState;
-}
-
 inline ValueGaugeCreateFn ValueGauge::CreateContentAtIconFunc() {
     return &ValueGauge::CreateContentAtIcon;
 }
-
 inline ValueGaugeEnterFn ValueGauge::EnterBlinkAnchorStateFunc() {
     return &ValueGauge::EnterBlinkAnchorState;
 }
-
-inline ValueGaugeVoidNoArgFn ValueGauge::HandlerForGroup2(s32 use) {
-    return use == HANDLER_ADVANCE_BLINK_ANCHOR         ? &ValueGauge::AdvanceBlinkAnchor
-           : use == HANDLER_ADVANCE_RISE_TO_SLOT_VALUE ? &ValueGauge::AdvanceRiseToSlotValue
-                                                       : &ValueGauge::AdvanceSlideInOnColorTimer;
+inline ValueGaugeVoidNoArgFn ValueGauge::AdvanceRiseToSlotValueFunc() {
+    return &ValueGauge::AdvanceRiseToSlotValue;
 }
-
-GaugeStateEntry gGaugeStateFuncs[5] = {
-    {ValueGauge::EnterHiddenStateFunc(), ValueGauge::HandlerForGroup2(HANDLER_ADVANCE_SLIDE_IN_ON_COLOR_TIMER)},
-    {ValueGauge::EnterSlideInStateFunc(), ValueGauge::HandlerForGroup1(HANDLER_ADVANCE_SLIDE_IN)},
-    {0, ValueGauge::HandlerForGroup2(HANDLER_ADVANCE_RISE_TO_SLOT_VALUE)},
-    {0, ValueGauge::HandlerForGroup1(HANDLER_ADVANCE_SLIDE_OUT)},
-    {ValueGauge::EnterBlinkAnchorStateFunc(), ValueGauge::HandlerForGroup2(HANDLER_ADVANCE_BLINK_ANCHOR)}};
-ValueGauge *gValueGauge;
-
-inline ValueGaugeCreateFn ValueGauge::CreateContentWithVelocityAtIconFunc() {
-    return &ValueGauge::CreateContentWithVelocityAtIcon;
-}
-
-inline ValueGaugeEnterFn ValueGauge::EnterSlideInStateFunc() {
-    return &ValueGauge::EnterSlideInState;
-}
-
-ValueGaugeVoidNoArgFn gGaugeLaunchStateFuncs[2] = {ValueGauge::AdvanceFollowAnchorOffsetFunc(),
-                                                   ValueGauge::AdvanceLaunchIconsFunc()};
-
 ProcessKind gValueGaugeRecord = {CreateValueGauge, 0xa0, 0x6};
-
-inline ValueGaugeVoidNoArgFn ValueGauge::AdvanceFollowAnchorOffsetFunc() {
-    return &ValueGauge::AdvanceFollowAnchorOffset;
+OamSourceEntry *gGaugeCellEntriesPtr = gGaugeCellEntries;
+inline ValueGaugeVoidNoArgFn ValueGauge::AdvanceSlideOutFunc() {
+    return &ValueGauge::AdvanceSlideOut;
 }
-
-static inline BOOL func_ov054_0215f7e4_inline(SlotPlayer *slotPlayer) {
-    return slotPlayer->mKind == SLOT_PLAYER_KIND_DEATH;
-}
-
+OamSourceEntry *gGaugeIconEntriesPtr = &gFileTableSlot9Tables7Entry14;
 Process *CreateValueGauge(void) {
     return new ValueGauge;
 }
@@ -301,13 +258,19 @@ void ValueGauge::AdvanceSlideOut() {
 
 BOOL ValueGauge::EnterBlinkAnchorState() {
     if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
-        mCreateFunc = ValueGauge::CreateContentWithVelocityAtIconFunc();
+        mCreateFunc = &ValueGauge::CreateContentWithVelocityAtIcon;
     } else {
-        mCreateFunc = ValueGauge::CreateContentAtIconFunc();
+        mCreateFunc = CreateContentAtIconFunc();
     }
     return TRUE;
 }
 
+OamSourceEntry *gGaugeAnchorEntriesPtr = gGaugeAnchorEntries;
+ValueGaugeVoidNoArgFn gGaugeLaunchStateFuncs[2] = {&ValueGauge::AdvanceFollowAnchorOffset,
+                                                   ValueGauge::AdvanceLaunchIconsFunc()};
+inline ValueGaugeVoidNoArgFn ValueGauge::AdvanceLaunchIconsFunc() {
+    return &ValueGauge::AdvanceLaunchIcons;
+}
 void ValueGauge::AdvanceBlinkAnchor() {
     if (mTimer > 0) {
         mAnchorVisible = (mAnchorVisible + 1) & 1;

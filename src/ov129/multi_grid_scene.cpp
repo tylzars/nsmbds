@@ -21,45 +21,121 @@
 #include "code_0206320c.h"
 #include "code_02067258.h"
 
-enum {
-    HANDLER_NOP_TOUCH_COUNTER_STEP_HANDLER,
-    HANDLER_ADVANCE_UNDO_STATE,
-    HANDLER_ADVANCE_SYNC_THEN_MESSAGE_OR_SCROLL,
-    HANDLER_ADVANCE_MISMATCH_THEN_ENTER_UNDO_STATE,
-    HANDLER_ADVANCE_TOUCH_COUNTER_SLIDE_OUT,
-};
-
-enum {
-    HANDLER_ADVANCE_TOUCH_STATE,
-    HANDLER_ADVANCE_HINT_STATE,
-};
-
-enum {
-    HANDLER_ADVANCE_CELL_FLIP,
-    HANDLER_ADVANCE_CELL_SLIDE,
-    HANDLER_ADVANCE_SMALL_OFFSET_STEP_THEN_FINISH,
-};
-
-enum {
-    HANDLER_ADVANCE_SHOW_CELLS_STATE,
-    HANDLER_ADVANCE_TOUCH_COUNTER_HOLD,
-};
-
-enum {
-    HANDLER_ENTER_SHOW_CELLS_STATE,
-    HANDLER_ADVANCE_SOLVED_BLINK_STATE,
-};
-
-enum {
-    HANDLER_ADVANCE_ROUND_END_STATE,
-    HANDLER_ADVANCE_SCROLL_THEN_SHOW_RANK,
-};
-
 static inline void StartFirstFreeSlotAtPosCopy(LivePool *livePool, PlaneVector *startPos, s16 playerIndex) {
     PlaneVector startPosCopy = *startPos;
     livePool->StartFirstFreeSlotAtPos(&startPosCopy, playerIndex);
 }
 
+u8 gMultiPatternCellsOfIndex0[16] = {0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0};
+inline MultiGridSceneVoidNoArgFn MultiGridScene::NopTouchCounterStepHandlerFunc() {
+    return &MultiGridScene::NopTouchCounterStepHandler;
+}
+s32 gMultiGridSceneArchiveSlots[2] = {0x1e, 0x2f};
+s32 gMultiParticleEntry5[6] = {0x500f5, 0x2079, 0x41f800f8, 0x207a, 0x1f500f5, -0xdf67};
+u8 gMultiGridSideByLevel[28] = {4, 4, 5, 5, 4, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 4, 4, 5, 5, 5, 0, 0, 0};
+void *gMultiCellEntries[6] = {gCellZeroEntries.mStillEntries,      gCellZeroEntries.mSecondFrameEntries,
+                              gCellZeroEntries.mThirdFrameEntries, gCellOneEntries.mStillEntries,
+                              gCellOneEntries.mSecondFrameEntries, gCellOneEntries.mThirdFrameEntries};
+u8 gMultiPatternCellsOfIndex10[28];
+s32 gMultiParticleEntry6[4] = {0x41f800f8, 0x20ba, 0x600f3, -0xdf67};
+u16 gMultiCellPosYGridFive[26] = {0x20, 0x20, 0x20, 0x20, 0x20, 0x40, 0x40, 0x40, 0x40, 0x40, 0x60, 0x60, 0x60,
+                                  0x60, 0x60, 0x80, 0x80, 0x80, 0x80, 0x80, 0xa0, 0xa0, 0xa0, 0xa0, 0xa0, 0};
+u8 gMultiPatternCellsOfIndex8[28] = {0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1,
+                                     0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+inline MultiGridSceneVoidNoArgFn MultiGridScene::EnterShowCellsStateFunc() {
+    return &MultiGridScene::EnterShowCellsState;
+}
+const s32 gMultiSmallStepOffsets[5] = {1, -1, 1, -1, 1};
+u8 gMultiPatternCellsOfIndex9[28] = {1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0,
+                                     1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0};
+u16 gMultiCellPosXGridSix[36] = {0x30, 0x50, 0x70, 0x90, 0xb0, 0xd0, 0x30, 0x50, 0x70, 0x90, 0xb0, 0xd0,
+                                 0x30, 0x50, 0x70, 0x90, 0xb0, 0xd0, 0x30, 0x50, 0x70, 0x90, 0xb0, 0xd0,
+                                 0x30, 0x50, 0x70, 0x90, 0xb0, 0xd0, 0x30, 0x50, 0x70, 0x90, 0xb0, 0xd0};
+s32 gMultiParticleEntry0[16] = {0x500f5, 0x2079, 0x41f400f4, 0x2019, 0x480f4,    0x201b, 0x1f44004,  0x2059,
+                                0x40004, 0x205b, 0x41ed00ef, 0x207a, 0x41ee0003, 0x20ba, 0x40020001, -0xdf46};
+u16 gMultiParticleEntry7[4] = {252, 508, 8345, 65535};
+s32 gMultiParticleEntry3[4] = {0x1f000ee, 0x20b9, 0x1fc00fc, -0xdf87};
+u8 gMultiPatternCellsOfIndex5[16] = {1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1};
+u8 gMultiPatternCellsOfIndex7[16] = {1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1};
+inline MultiGridSceneVoidNoArgFn MultiGridScene::AdvanceTouchStateFunc() {
+    return &MultiGridScene::AdvanceTouchState;
+}
+u16 gMultiCellPosXGridFour[16] = {0x50, 0x70, 0x90, 0xb0, 0x50, 0x70, 0x90, 0xb0,
+                                  0x50, 0x70, 0x90, 0xb0, 0x50, 0x70, 0x90, 0xb0};
+u8 gMultiCellFlipEntryIndices[12] = {3, 4, 5, 1, 0, 0, 1, 2, 4, 3, 0, 0};
+u16 gMultiCellPosYGridFour[16] = {0x30, 0x30, 0x30, 0x30, 0x50, 0x50, 0x50, 0x50,
+                                  0x70, 0x70, 0x70, 0x70, 0x90, 0x90, 0x90, 0x90};
+u8 gMultiPatternCellsOfIndex4[16] = {1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1};
+u8 gMultiPatternCellsOfIndex14[28] = {0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1,
+                                      1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0};
+u16 gMultiCellPosXGridFive[26] = {0x40, 0x60, 0x80, 0xa0, 0xc0, 0x40, 0x60, 0x80, 0xa0, 0xc0, 0x40, 0x60, 0x80,
+                                  0xa0, 0xc0, 0x40, 0x60, 0x80, 0xa0, 0xc0, 0x40, 0x60, 0x80, 0xa0, 0xc0, 0};
+u8 gMultiPatternCellsOfIndex15[28] = {0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1,
+                                      1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0};
+u8 gMultiLevelNewPatternValues[28] = {1, 1, 1, 1, 1, 2, 0, 2, 0, 2, 1, 0, 0, 1,
+                                      0, 2, 0, 0, 2, 0, 1, 0, 2, 0, 0, 0, 0, 0};
+MultiGridSceneVoidNoArgFn gMultiGridStateAdvanceFuncs[10] = {MultiGridScene::EnterShowCellsStateFunc(),
+                                                             MultiGridScene::AdvanceShowCellsStateFunc(),
+                                                             MultiGridScene::AdvanceTouchStateFunc(),
+                                                             &MultiGridScene::AdvanceMismatchThenEnterUndoState,
+                                                             &MultiGridScene::AdvanceUndoState,
+                                                             &MultiGridScene::AdvanceRoundEndState,
+                                                             &MultiGridScene::AdvanceHintState,
+                                                             MultiGridScene::AdvanceSolvedBlinkStateFunc(),
+                                                             MultiGridScene::AdvanceSyncThenMessageOrScrollFunc(),
+                                                             &MultiGridScene::AdvanceScrollThenShowRank};
+KindTableRecord gMultiGridSceneRecord = {{CreateMultiGridScene, 0x177, 0x177}, 2, 5, gMultiGridSceneArchiveSlots};
+s32 gMultiParticleEntry4[10] = {0x41f100f2, 0x20ba,    0x41f500f3, 0x2019,  0x580f3,
+                                0x201b,     0x1f54003, 0x2059,     0x50003, -0xdfa5};
+u16 gMultiCellPosYGridSix[36] = {0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30,
+                                 0x50, 0x50, 0x50, 0x50, 0x50, 0x50, 0x70, 0x70, 0x70, 0x70, 0x70, 0x70,
+                                 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0xb0, 0xb0, 0xb0, 0xb0, 0xb0, 0xb0};
+inline MultiGridSceneVoidNoArgFn MultiGridScene::AdvanceShowCellsStateFunc() {
+    return &MultiGridScene::AdvanceShowCellsState;
+}
+inline MultiGridSceneVoidNoArgFn MultiGridScene::AdvanceSyncThenMessageOrScrollFunc() {
+    return &MultiGridScene::AdvanceSyncThenMessageOrScroll;
+}
+MultiGridSceneIndexFn gMultiGridCellStateAdvanceFuncs[4] = {
+    &MultiGridScene::AdvanceCellNoneState, &MultiGridScene::AdvanceCellFlip, &MultiGridScene::AdvanceCellBlink,
+    &MultiGridScene::AdvanceCellSlide};
+u8 gMultiPatternCellsOfIndex2[16] = {0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1};
+u8 gMultiPatternCellsOfIndex1[16];
+s32 gMultiParticleEntry2[10] = {0x900ef, 0x20b9,  0x1ed00fc, 0x20b9,     0x1f400f1,
+                                0x2079,  0x800ff, 0x20b9,    0x41f800f8, -0xdf46};
+u8 gMultiPatternCellsOfIndex3[16] = {0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0};
+MultiGridSceneVoidNoArgFn gMultiTouchCounterStepAdvanceFuncs[5] = {
+    &MultiGridScene::StartTouchCounterSlideIn, &MultiGridScene::AdvanceTouchCounterSlideIn,
+    &MultiGridScene::AdvanceTouchCounterHold, &MultiGridScene::AdvanceTouchCounterSlideOut,
+    MultiGridScene::NopTouchCounterStepHandlerFunc()};
+MultiGridSceneIndexFn gMultiGridOffsetStepAdvanceFuncs[3] = {&MultiGridScene::NopOffsetStepHandler,
+                                                             &MultiGridScene::AdvanceLargeOffsetStep,
+                                                             &MultiGridScene::AdvanceSmallOffsetStepThenFinish};
+const s32 gMultiLargeStepOffsets[5] = {2, -2, 2, -2, 2};
+s32 gMultiParticleEntry1[10] = {0x41ed00ee, 0x20ba,     0x1f00003, 0x2079,     0x90001,
+                                0x2099,     0x41f800f8, 0x207a,    0x700500ee, -0xdf46};
+u8 gMultiPatternCellsOfIndex12[28] = {0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1,
+                                      0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0};
+u8 gMultiPatternCellsOfIndex13[28] = {1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1,
+                                      1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0};
+void *gMultiParticleEntries[8] = {gMultiParticleEntry0, gMultiParticleEntry1, gMultiParticleEntry2,
+                                  gMultiParticleEntry3, gMultiParticleEntry4, gMultiParticleEntry5,
+                                  gMultiParticleEntry6, gMultiParticleEntry7};
+u16 *gMultiCellPosXTables[3] = {gMultiCellPosXGridFour, gMultiCellPosXGridFive, gMultiCellPosXGridSix};
+u16 *gMultiCellPosYTables[3] = {gMultiCellPosYGridFour, gMultiCellPosYGridFive, gMultiCellPosYGridSix};
+u8 gMultiPatternCellsOfIndex6[16] = {0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1};
+u8 gMultiPatternCellsOfIndex11[28] = {1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0,
+                                      1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0};
+u8 *gMultiPatternCells[16] = {
+    gMultiPatternCellsOfIndex0,  gMultiPatternCellsOfIndex1,  gMultiPatternCellsOfIndex2,  gMultiPatternCellsOfIndex3,
+    gMultiPatternCellsOfIndex4,  gMultiPatternCellsOfIndex5,  gMultiPatternCellsOfIndex6,  gMultiPatternCellsOfIndex7,
+    gMultiPatternCellsOfIndex8,  gMultiPatternCellsOfIndex9,  gMultiPatternCellsOfIndex10, gMultiPatternCellsOfIndex11,
+    gMultiPatternCellsOfIndex12, gMultiPatternCellsOfIndex13, gMultiPatternCellsOfIndex14, gMultiPatternCellsOfIndex15};
+inline MultiGridSceneVoidNoArgFn MultiGridScene::AdvanceSolvedBlinkStateFunc() {
+    return &MultiGridScene::AdvanceSolvedBlinkState;
+}
+u8 gMultiScrambleTouchCountByLevel[28] = {1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 3,
+                                          3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 0, 0, 0};
 RisingToken::RisingToken() {}
 
 SinkingToken::SinkingToken() {}
@@ -477,90 +553,6 @@ void MultiGridScene::StartHintFlipThenSlideIfTimeUp() {
         StartSound2(NCS_SE_MGS_PNLTURN);
     }
 }
-
-u8 gMultiPatternCellsOfIndex1[16];
-u8 gMultiPatternCellsOfIndex10[28];
-
-const s32 gMultiSmallStepOffsets[5] = {1, -1, 1, -1, 1};
-const s32 gMultiLargeStepOffsets[5] = {2, -2, 2, -2, 2};
-u8 gMultiCellFlipEntryIndices[12] = {3, 4, 5, 1, 0, 0, 1, 2, 4, 3, 0, 0};
-u16 *gMultiCellPosXTables[3] = {gMultiCellPosXGridFour, gMultiCellPosXGridFive, gMultiCellPosXGridSix};
-u16 *gMultiCellPosYTables[3] = {gMultiCellPosYGridFour, gMultiCellPosYGridFive, gMultiCellPosYGridSix};
-u8 gMultiPatternCellsOfIndex7[16] = {1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1};
-s32 gMultiParticleEntry6[4] = {0x41f800f8, 0x20ba, 0x600f3, -0xdf67};
-u8 gMultiPatternCellsOfIndex0[16] = {0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0};
-u8 gMultiPatternCellsOfIndex2[16] = {0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1};
-u8 gMultiPatternCellsOfIndex3[16] = {0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0};
-u8 gMultiPatternCellsOfIndex4[16] = {1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1};
-s32 gMultiParticleEntry3[4] = {0x1f000ee, 0x20b9, 0x1fc00fc, -0xdf87};
-u8 gMultiPatternCellsOfIndex8[28] = {0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1,
-                                     0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-u8 gMultiPatternCellsOfIndex9[28] = {1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0,
-                                     1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0};
-u8 gMultiPatternCellsOfIndex11[28] = {1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0,
-                                      1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0};
-u8 gMultiScrambleTouchCountByLevel[28] = {1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 3,
-                                          3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 0, 0, 0};
-u8 gMultiPatternCellsOfIndex12[28] = {0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1,
-                                      0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0};
-u8 gMultiPatternCellsOfIndex13[28] = {1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1,
-                                      1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0};
-u8 gMultiPatternCellsOfIndex14[28] = {0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1,
-                                      1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0};
-u8 gMultiPatternCellsOfIndex15[28] = {0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1,
-                                      1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0};
-u8 gMultiLevelNewPatternValues[28] = {1, 1, 1, 1, 1, 2, 0, 2, 0, 2, 1, 0, 0, 1,
-                                      0, 2, 0, 0, 2, 0, 1, 0, 2, 0, 0, 0, 0, 0};
-u8 gMultiGridSideByLevel[28] = {4, 4, 5, 5, 4, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 4, 4, 5, 5, 5, 0, 0, 0};
-u16 gMultiCellPosXGridFour[16] = {0x50, 0x70, 0x90, 0xb0, 0x50, 0x70, 0x90, 0xb0,
-                                  0x50, 0x70, 0x90, 0xb0, 0x50, 0x70, 0x90, 0xb0};
-u16 gMultiCellPosYGridFour[16] = {0x30, 0x30, 0x30, 0x30, 0x50, 0x50, 0x50, 0x50,
-                                  0x70, 0x70, 0x70, 0x70, 0x90, 0x90, 0x90, 0x90};
-u16 gMultiCellPosXGridFive[26] = {0x40, 0x60, 0x80, 0xa0, 0xc0, 0x40, 0x60, 0x80, 0xa0, 0xc0, 0x40, 0x60, 0x80,
-                                  0xa0, 0xc0, 0x40, 0x60, 0x80, 0xa0, 0xc0, 0x40, 0x60, 0x80, 0xa0, 0xc0, 0};
-u16 gMultiCellPosYGridFive[26] = {0x20, 0x20, 0x20, 0x20, 0x20, 0x40, 0x40, 0x40, 0x40, 0x40, 0x60, 0x60, 0x60,
-                                  0x60, 0x60, 0x80, 0x80, 0x80, 0x80, 0x80, 0xa0, 0xa0, 0xa0, 0xa0, 0xa0, 0};
-u8 *gMultiPatternCells[16] = {
-    gMultiPatternCellsOfIndex0,  gMultiPatternCellsOfIndex1,  gMultiPatternCellsOfIndex2,  gMultiPatternCellsOfIndex3,
-    gMultiPatternCellsOfIndex4,  gMultiPatternCellsOfIndex5,  gMultiPatternCellsOfIndex6,  gMultiPatternCellsOfIndex7,
-    gMultiPatternCellsOfIndex8,  gMultiPatternCellsOfIndex9,  gMultiPatternCellsOfIndex10, gMultiPatternCellsOfIndex11,
-    gMultiPatternCellsOfIndex12, gMultiPatternCellsOfIndex13, gMultiPatternCellsOfIndex14, gMultiPatternCellsOfIndex15};
-u16 gMultiCellPosXGridSix[36] = {0x30, 0x50, 0x70, 0x90, 0xb0, 0xd0, 0x30, 0x50, 0x70, 0x90, 0xb0, 0xd0,
-                                 0x30, 0x50, 0x70, 0x90, 0xb0, 0xd0, 0x30, 0x50, 0x70, 0x90, 0xb0, 0xd0,
-                                 0x30, 0x50, 0x70, 0x90, 0xb0, 0xd0, 0x30, 0x50, 0x70, 0x90, 0xb0, 0xd0};
-u16 gMultiCellPosYGridSix[36] = {0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30,
-                                 0x50, 0x50, 0x50, 0x50, 0x50, 0x50, 0x70, 0x70, 0x70, 0x70, 0x70, 0x70,
-                                 0x90, 0x90, 0x90, 0x90, 0x90, 0x90, 0xb0, 0xb0, 0xb0, 0xb0, 0xb0, 0xb0};
-
-void *gMultiCellEntries[6] = {gCellZeroEntries.mStillEntries,      gCellZeroEntries.mSecondFrameEntries,
-                              gCellZeroEntries.mThirdFrameEntries, gCellOneEntries.mStillEntries,
-                              gCellOneEntries.mSecondFrameEntries, gCellOneEntries.mThirdFrameEntries};
-
-MultiGridSceneVoidNoArgFn gMultiGridStateAdvanceFuncs[10] = {
-    MultiGridScene::HandlerForGroup1(HANDLER_ENTER_SHOW_CELLS_STATE),
-    MultiGridScene::HandlerForGroup6(HANDLER_ADVANCE_SHOW_CELLS_STATE),
-    MultiGridScene::HandlerForGroup4(HANDLER_ADVANCE_TOUCH_STATE),
-    MultiGridScene::HandlerForGroup3(HANDLER_ADVANCE_MISMATCH_THEN_ENTER_UNDO_STATE),
-    MultiGridScene::HandlerForGroup3(HANDLER_ADVANCE_UNDO_STATE),
-    MultiGridScene::HandlerForGroup2(HANDLER_ADVANCE_ROUND_END_STATE),
-    MultiGridScene::HandlerForGroup4(HANDLER_ADVANCE_HINT_STATE),
-    MultiGridScene::HandlerForGroup1(HANDLER_ADVANCE_SOLVED_BLINK_STATE),
-    MultiGridScene::HandlerForGroup3(HANDLER_ADVANCE_SYNC_THEN_MESSAGE_OR_SCROLL),
-    MultiGridScene::HandlerForGroup2(HANDLER_ADVANCE_SCROLL_THEN_SHOW_RANK)};
-
-MultiGridSceneIndexFn gMultiGridCellStateAdvanceFuncs[4] = {
-    MultiGridScene::AdvanceCellNoneStateFunc(), MultiGridScene::HandlerForGroup5(HANDLER_ADVANCE_CELL_FLIP),
-    MultiGridScene::AdvanceCellBlinkFunc(), MultiGridScene::HandlerForGroup5(HANDLER_ADVANCE_CELL_SLIDE)};
-
-MultiGridSceneVoidNoArgFn gMultiTouchCounterStepAdvanceFuncs[5] = {
-    MultiGridScene::StartTouchCounterSlideInFunc(), MultiGridScene::AdvanceTouchCounterSlideInFunc(),
-    MultiGridScene::HandlerForGroup6(HANDLER_ADVANCE_TOUCH_COUNTER_HOLD),
-    MultiGridScene::HandlerForGroup3(HANDLER_ADVANCE_TOUCH_COUNTER_SLIDE_OUT),
-    MultiGridScene::HandlerForGroup3(HANDLER_NOP_TOUCH_COUNTER_STEP_HANDLER)};
-
-MultiGridSceneIndexFn gMultiGridOffsetStepAdvanceFuncs[3] = {
-    MultiGridScene::NopOffsetStepHandlerFunc(), MultiGridScene::AdvanceLargeOffsetStepFunc(),
-    MultiGridScene::HandlerForGroup5(HANDLER_ADVANCE_SMALL_OFFSET_STEP_THEN_FINISH)};
 
 void MultiGridScene::ResetRoundState() {
     for (s32 i = 0; i < 36; i++) {
@@ -1217,22 +1209,6 @@ void MultiGridScene::AdvanceAlternatingOffsetThenScroll() {
     SetSubBg2Scroll(scrollHorizontal, scrollVertical);
 }
 
-u8 gMultiPatternCellsOfIndex6[16] = {0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1};
-u8 gMultiPatternCellsOfIndex5[16] = {1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1};
-KindTableRecord gMultiGridSceneRecord = {{CreateMultiGridScene, 0x177, 0x177}, 2, 5, gMultiGridSceneArchiveSlots};
-s32 gMultiParticleEntry5[6] = {0x500f5, 0x2079, 0x41f800f8, 0x207a, 0x1f500f5, -0xdf67};
-void *gMultiParticleEntries[8] = {gMultiParticleEntry0, gMultiParticleEntry1, gMultiParticleEntry2,
-                                  gMultiParticleEntry3, gMultiParticleEntry4, gMultiParticleEntry5,
-                                  gMultiParticleEntry6, gMultiParticleEntry7};
-s32 gMultiParticleEntry1[10] = {0x41ed00ee, 0x20ba,     0x1f00003, 0x2079,     0x90001,
-                                0x2099,     0x41f800f8, 0x207a,    0x700500ee, -0xdf46};
-s32 gMultiParticleEntry2[10] = {0x900ef, 0x20b9,  0x1ed00fc, 0x20b9,     0x1f400f1,
-                                0x2079,  0x800ff, 0x20b9,    0x41f800f8, -0xdf46};
-s32 gMultiParticleEntry4[10] = {0x41f100f2, 0x20ba,    0x41f500f3, 0x2019,  0x580f3,
-                                0x201b,     0x1f54003, 0x2059,     0x50003, -0xdfa5};
-s32 gMultiParticleEntry0[16] = {0x500f5, 0x2079, 0x41f400f4, 0x2019, 0x480f4,    0x201b, 0x1f44004,  0x2059,
-                                0x40004, 0x205b, 0x41ed00ef, 0x207a, 0x41ee0003, 0x20ba, 0x40020001, -0xdf46};
-
 void MultiGridScene::ClearParticles() {
     for (s32 particleIndex = 0; particleIndex < MULTI_GRID_PARTICLE_COUNT; particleIndex++) {
         mParticles[particleIndex].mIsActive = FALSE;
@@ -1572,62 +1548,3 @@ void SinkingToken::DrawLiveItem() {
 SinkingToken::~SinkingToken() {}
 
 RisingToken::~RisingToken() {}
-
-inline MultiGridSceneVoidNoArgFn MultiGridScene::HandlerForGroup1(s32 use) {
-    return use == HANDLER_ENTER_SHOW_CELLS_STATE ? &MultiGridScene::EnterShowCellsState
-           : &MultiGridScene::AdvanceSolvedBlinkState;
-}
-
-inline MultiGridSceneIndexFn MultiGridScene::AdvanceCellBlinkFunc() {
-    return &MultiGridScene::AdvanceCellBlink;
-}
-
-inline MultiGridSceneVoidNoArgFn MultiGridScene::HandlerForGroup2(s32 use) {
-    return use == HANDLER_ADVANCE_ROUND_END_STATE ? &MultiGridScene::AdvanceRoundEndState
-           : &MultiGridScene::AdvanceScrollThenShowRank;
-}
-
-inline MultiGridSceneIndexFn MultiGridScene::AdvanceLargeOffsetStepFunc() {
-    return &MultiGridScene::AdvanceLargeOffsetStep;
-}
-
-inline MultiGridSceneVoidNoArgFn MultiGridScene::AdvanceTouchCounterSlideInFunc() {
-    return &MultiGridScene::AdvanceTouchCounterSlideIn;
-}
-
-inline MultiGridSceneIndexFn MultiGridScene::AdvanceCellNoneStateFunc() {
-    return &MultiGridScene::AdvanceCellNoneState;
-}
-
-inline MultiGridSceneVoidNoArgFn MultiGridScene::HandlerForGroup3(s32 use) {
-    return use == HANDLER_ADVANCE_TOUCH_COUNTER_SLIDE_OUT          ? &MultiGridScene::AdvanceTouchCounterSlideOut
-           : use == HANDLER_ADVANCE_MISMATCH_THEN_ENTER_UNDO_STATE ? &MultiGridScene::AdvanceMismatchThenEnterUndoState
-           : use == HANDLER_ADVANCE_SYNC_THEN_MESSAGE_OR_SCROLL    ? &MultiGridScene::AdvanceSyncThenMessageOrScroll
-           : use == HANDLER_NOP_TOUCH_COUNTER_STEP_HANDLER         ? &MultiGridScene::NopTouchCounterStepHandler
-                                                                   : &MultiGridScene::AdvanceUndoState;
-}
-
-inline MultiGridSceneIndexFn MultiGridScene::NopOffsetStepHandlerFunc() {
-    return &MultiGridScene::NopOffsetStepHandler;
-}
-
-s32 gMultiGridSceneArchiveSlots[2] = {0x1e, 0x2f};
-inline MultiGridSceneVoidNoArgFn MultiGridScene::StartTouchCounterSlideInFunc() {
-    return &MultiGridScene::StartTouchCounterSlideIn;
-}
-
-u16 gMultiParticleEntry7[4] = {252, 508, 8345, 65535};
-inline MultiGridSceneVoidNoArgFn MultiGridScene::HandlerForGroup4(s32 use) {
-    return use == HANDLER_ADVANCE_TOUCH_STATE ? &MultiGridScene::AdvanceTouchState : &MultiGridScene::AdvanceHintState;
-}
-
-inline MultiGridSceneIndexFn MultiGridScene::HandlerForGroup5(s32 use) {
-    return use == HANDLER_ADVANCE_SMALL_OFFSET_STEP_THEN_FINISH ? &MultiGridScene::AdvanceSmallOffsetStepThenFinish
-           : use == HANDLER_ADVANCE_CELL_FLIP                   ? &MultiGridScene::AdvanceCellFlip
-                                                                : &MultiGridScene::AdvanceCellSlide;
-}
-
-inline MultiGridSceneVoidNoArgFn MultiGridScene::HandlerForGroup6(s32 use) {
-    return use == HANDLER_ADVANCE_SHOW_CELLS_STATE ? &MultiGridScene::AdvanceShowCellsState
-                                                   : &MultiGridScene::AdvanceTouchCounterHold;
-}

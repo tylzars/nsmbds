@@ -47,36 +47,45 @@
 #include "code_01ffc968.h"
 #include "fixed12.h"
 
-enum {
-    HANDLER_ADVANCE_VERTICAL_REMAINING_THEN_LOWER,
-    HANDLER_ADVANCE_FAST_STEPS,
-    HANDLER_ADVANCE_SLOW_PAUSE_THEN_RANDOM_STEP,
-};
-
-enum {
-    HANDLER_ADVANCE_SLOW_AND_VERTICAL_STEPS,
-    HANDLER_ADVANCE_SLOW_RIGHT_THEN_BRAKE,
-    HANDLER_ADVANCE_FAST_LEFT_THEN_BRAKE,
-    HANDLER_ADVANCE_FAST_BRAKE,
-};
-
-enum {
-    HANDLER_ADVANCE_FAST_PAUSE_THEN_RANDOM_STEP,
-    HANDLER_ADVANCE_SLOW_BRAKE,
-    HANDLER_ADVANCE_FAST_RIGHT_THEN_BRAKE,
-    HANDLER_ADVANCE_TO_RANDOM_STATE,
-};
-
-enum {
-    HANDLER_ADVANCE_SLOW_LEFT_THEN_BRAKE,
-    HANDLER_ADVANCE_VERTICAL_TO_RANDOM_TARGET,
-    HANDLER_ADVANCE_VERTICAL_TO_TARGET,
-};
-
-u8 gIsSwitchSoundStarted;
+inline const MultiBallSceneFn &MultiBallScene::AdvanceFastPauseThenRandomStepFunc() {
+    return &MultiBallScene::AdvanceFastPauseThenRandomStep;
+}
 s32 gMultiBallSceneArchiveSlots[3] = {0x1f, 0x29, 0x2f};
+u8 gIsSwitchSoundStarted;
+const u16 gMultiTileEntries[33][4] = {
+    0xf200, 0xf200, 0xf200, 0xf200, 0xf3c0, 0xf3c1, 0xf3e0, 0xf3e1, 0xf3c3, 0xf3c4, 0xf3e3, 0xf3e4, 0xf363, 0xf364,
+    0xf383, 0xf384, 0xf366, 0xf367, 0xf386, 0xf387, 0xf303, 0xf304, 0xf323, 0xf324, 0xf306, 0xf307, 0xf326, 0xf327,
+    0xf3cc, 0xf3cd, 0xf3ec, 0xf3ed, 0xf369, 0xf36a, 0xf389, 0xf38a, 0xf36c, 0xf36d, 0xf38c, 0xf38d, 0xf309, 0xf30a,
+    0xf329, 0xf32a, 0xf30c, 0xf30d, 0xf32c, 0xf32d, 0xf3c6, 0xf3c7, 0xf3e6, 0xf3e7, 0xf38e, 0xf38f, 0xf3ae, 0xf3af,
+    0xf30f, 0xf310, 0xf32f, 0xf330, 0xf312, 0xf313, 0xf332, 0xf333, 0xf3d2, 0xf3d3, 0xf3f2, 0xf3f3, 0xf3d5, 0xf3d6,
+    0xf3f5, 0xf3f6, 0xf375, 0xf376, 0xf395, 0xf396, 0xf378, 0xf379, 0xf398, 0xf399, 0xf315, 0xf316, 0xf335, 0xf336,
+    0xf318, 0xf319, 0xf338, 0xf339, 0xf3de, 0xf3df, 0xf3fe, 0xf3ff, 0xf37b, 0xf37c, 0xf39b, 0xf39c, 0xf37e, 0xf37f,
+    0xf39e, 0xf39f, 0xf31b, 0xf31c, 0xf33b, 0xf33c, 0xf31e, 0xf31f, 0xf33e, 0xf33f, 0xf3d5, 0xf38f, 0xf3f5, 0xf3af,
+    0xf38e, 0xf3df, 0xf3ae, 0xf3ff, 0xf240, 0xf241, 0xf260, 0xf261, 0xf243, 0xf244, 0xf263, 0xf264, 0xf2a0, 0xf2a1,
+    0xf2c0, 0xf2c1, 0xf2a3, 0xf2a4, 0xf2c3, 0xf2c4};
+MultiBallSceneFn gMultiDrifterStateAdvanceFuncs[3] = {&MultiBallScene::AdvanceToRandomState,
+                                                      &MultiBallScene::AdvanceFastSteps,
+                                                      &MultiBallScene::AdvanceSlowAndVerticalSteps};
+const u8 gMultiDrifterSlowNextStep[4] = {1, 2, 0, 0};
+MultiBallSceneFn gMultiDrifterFastStepAdvanceFuncs[4] = {
+    MultiBallScene::AdvanceFastPauseThenRandomStepFunc(), MultiBallScene::AdvanceFastRightThenBrakeFunc(),
+    &MultiBallScene::AdvanceFastLeftThenBrake, &MultiBallScene::AdvanceFastBrake};
+const s32 gMultiDrifterNextState[2] = {MULTI_DRIFTER_STATE_FAST_STEPS, MULTI_DRIFTER_STATE_SLOW_AND_VERTICAL_STEPS};
+inline const MultiBallSceneFn &MultiBallScene::AdvanceFastRightThenBrakeFunc() {
+    return &MultiBallScene::AdvanceFastRightThenBrake;
+}
+MultiBallSceneFn gMultiDrifterSlowStepAdvanceFuncs[4] = {
+    &MultiBallScene::AdvanceSlowPauseThenRandomStep, &MultiBallScene::AdvanceSlowRightThenBrake,
+    MultiBallScene::AdvanceSlowLeftThenBrakeFunc(), &MultiBallScene::AdvanceSlowBrake};
 KindTableRecord gMultiBallSceneRecord = {{CreateMultiBallScene, 0x169, 0x169}, 1, 9, gMultiBallSceneArchiveSlots};
-
+MultiBallSceneFn gMultiDrifterVerticalAdvanceFuncs[3] = {&MultiBallScene::AdvanceVerticalToRandomTarget,
+                                                         &MultiBallScene::AdvanceVerticalToTarget,
+                                                         &MultiBallScene::AdvanceVerticalRemainingThenLower};
+ModelFile gBallModelFile(FILE_SNOWBALL_SNOWMAN_HEAD_NSBMD);
+inline const MultiBallSceneFn &MultiBallScene::AdvanceSlowLeftThenBrakeFunc() {
+    return &MultiBallScene::AdvanceSlowLeftThenBrake;
+}
+const u8 gMultiDrifterFastNextStep[4] = {1, 2, 0, 0};
 Process *CreateMultiBallScene() {
     return new MultiBallScene();
 }
@@ -117,16 +126,6 @@ void MultiBallScene::ResetDrifters() {
     }
 }
 
-inline const MultiBallSceneFn &MultiBallScene::HandlerForGroup1(s32 use) {
-    return use == HANDLER_ADVANCE_SLOW_PAUSE_THEN_RANDOM_STEP ? &MultiBallScene::AdvanceSlowPauseThenRandomStep
-           : use == HANDLER_ADVANCE_VERTICAL_REMAINING_THEN_LOWER ? &MultiBallScene::AdvanceVerticalRemainingThenLower
-           : &MultiBallScene::AdvanceFastSteps;
-}
-
-MultiBallSceneFn gMultiDrifterStateAdvanceFuncs[3] = {MultiBallScene::HandlerForGroup3(HANDLER_ADVANCE_TO_RANDOM_STATE),
-                                                      MultiBallScene::HandlerForGroup1(HANDLER_ADVANCE_FAST_STEPS),
-                                                      MultiBallScene::HandlerForGroup2(HANDLER_ADVANCE_SLOW_AND_VERTICAL_STEPS)};
-
 void MultiBallScene::AdvanceDrifters() {
     for (s32 i = 0; i < 50; i++) {
         if (mDrifters[i].mIsActive != FALSE) {
@@ -143,8 +142,6 @@ void MultiBallScene::AdvanceDrifters() {
     }
 }
 
-const s32 gMultiDrifterNextState[2] = {MULTI_DRIFTER_STATE_FAST_STEPS, MULTI_DRIFTER_STATE_SLOW_AND_VERTICAL_STEPS};
-
 void MultiBallScene::AdvanceToRandomState(s32 drifterIndex) {
     s32 randomValue = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15;
     s32 tableIndex = 0;
@@ -155,22 +152,9 @@ void MultiBallScene::AdvanceToRandomState(s32 drifterIndex) {
     mDrifters[drifterIndex].mHorizontalStep = MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE_THEN_RANDOM_STEP;
 }
 
-inline const MultiBallSceneFn &MultiBallScene::HandlerForGroup2(s32 use) {
-    return use == HANDLER_ADVANCE_FAST_BRAKE ? &MultiBallScene::AdvanceFastBrake
-           : use == HANDLER_ADVANCE_FAST_LEFT_THEN_BRAKE ? &MultiBallScene::AdvanceFastLeftThenBrake
-           : use == HANDLER_ADVANCE_SLOW_AND_VERTICAL_STEPS ? &MultiBallScene::AdvanceSlowAndVerticalSteps
-           : &MultiBallScene::AdvanceSlowRightThenBrake;
-}
-
-MultiBallSceneFn gMultiDrifterFastStepAdvanceFuncs[4] = {
-    MultiBallScene::HandlerForGroup3(HANDLER_ADVANCE_FAST_PAUSE_THEN_RANDOM_STEP), MultiBallScene::HandlerForGroup3(HANDLER_ADVANCE_FAST_RIGHT_THEN_BRAKE),
-    MultiBallScene::HandlerForGroup2(HANDLER_ADVANCE_FAST_LEFT_THEN_BRAKE), MultiBallScene::HandlerForGroup2(HANDLER_ADVANCE_FAST_BRAKE)};
-
 void MultiBallScene::AdvanceFastSteps(s32 drifterIndex) {
     (this->*gMultiDrifterFastStepAdvanceFuncs[mDrifters[drifterIndex].mHorizontalStep])(drifterIndex);
 }
-
-const u8 gMultiDrifterSlowNextStep[4] = {1, 2, 0, 0};
 
 void MultiBallScene::AdvanceFastPauseThenRandomStep(s32 drifterIndex) {
     if (mDrifters[drifterIndex].mPauseRemaining != 0) {
@@ -264,33 +248,10 @@ void MultiBallScene::AdvanceFastBrake(s32 drifterIndex) {
     mDrifters[drifterIndex].mHorizontalStep = MULTI_DRIFTER_HORIZONTAL_STEP_PAUSE_THEN_RANDOM_STEP;
 }
 
-inline const MultiBallSceneFn &MultiBallScene::HandlerForGroup3(s32 use) {
-    return use == HANDLER_ADVANCE_TO_RANDOM_STATE ? &MultiBallScene::AdvanceToRandomState
-           : use == HANDLER_ADVANCE_FAST_RIGHT_THEN_BRAKE ? &MultiBallScene::AdvanceFastRightThenBrake
-           : use == HANDLER_ADVANCE_FAST_PAUSE_THEN_RANDOM_STEP ? &MultiBallScene::AdvanceFastPauseThenRandomStep
-           : &MultiBallScene::AdvanceSlowBrake;
-}
-
-MultiBallSceneFn gMultiDrifterSlowStepAdvanceFuncs[4] = {
-    MultiBallScene::HandlerForGroup1(HANDLER_ADVANCE_SLOW_PAUSE_THEN_RANDOM_STEP), MultiBallScene::HandlerForGroup2(HANDLER_ADVANCE_SLOW_RIGHT_THEN_BRAKE),
-    MultiBallScene::HandlerForGroup4(HANDLER_ADVANCE_SLOW_LEFT_THEN_BRAKE), MultiBallScene::HandlerForGroup3(HANDLER_ADVANCE_SLOW_BRAKE)};
-
-inline const MultiBallSceneFn &MultiBallScene::HandlerForGroup4(s32 use) {
-    return use == HANDLER_ADVANCE_VERTICAL_TO_TARGET ? &MultiBallScene::AdvanceVerticalToTarget
-           : use == HANDLER_ADVANCE_SLOW_LEFT_THEN_BRAKE ? &MultiBallScene::AdvanceSlowLeftThenBrake
-           : &MultiBallScene::AdvanceVerticalToRandomTarget;
-}
-
-MultiBallSceneFn gMultiDrifterVerticalAdvanceFuncs[3] = {MultiBallScene::HandlerForGroup4(HANDLER_ADVANCE_VERTICAL_TO_RANDOM_TARGET),
-                                                         MultiBallScene::HandlerForGroup4(HANDLER_ADVANCE_VERTICAL_TO_TARGET),
-                                                         MultiBallScene::HandlerForGroup1(HANDLER_ADVANCE_VERTICAL_REMAINING_THEN_LOWER)};
-
 void MultiBallScene::AdvanceSlowAndVerticalSteps(s32 drifterIndex) {
     (this->*gMultiDrifterSlowStepAdvanceFuncs[mDrifters[drifterIndex].mHorizontalStep])(drifterIndex);
     (this->*gMultiDrifterVerticalAdvanceFuncs[mDrifters[drifterIndex].mVerticalStep])(drifterIndex);
 }
-
-const u8 gMultiDrifterFastNextStep[4] = {1, 2, 0, 0};
 
 void MultiBallScene::AdvanceSlowPauseThenRandomStep(s32 drifterIndex) {
     if (mDrifters[drifterIndex].mPauseRemaining != 0) {
@@ -449,8 +410,6 @@ void MultiBallScene::DrawDrifters() {
         }
     }
 }
-
-ModelFile gBallModelFile(FILE_SNOWBALL_SNOWMAN_HEAD_NSBMD);
 
 static inline BOOL func_ov129_021071e0_inline(s32 touchIndex) {
     BOOL result = FALSE;
@@ -1931,18 +1890,6 @@ void MultiBallScene::ResetMapPiecesAndDecor() {
         }
     }
 }
-
-const u16 gMultiTileEntries[33][4] = {
-    0xf200, 0xf200, 0xf200, 0xf200, 0xf3c0, 0xf3c1, 0xf3e0, 0xf3e1, 0xf3c3, 0xf3c4, 0xf3e3, 0xf3e4, 0xf363, 0xf364,
-    0xf383, 0xf384, 0xf366, 0xf367, 0xf386, 0xf387, 0xf303, 0xf304, 0xf323, 0xf324, 0xf306, 0xf307, 0xf326, 0xf327,
-    0xf3cc, 0xf3cd, 0xf3ec, 0xf3ed, 0xf369, 0xf36a, 0xf389, 0xf38a, 0xf36c, 0xf36d, 0xf38c, 0xf38d, 0xf309, 0xf30a,
-    0xf329, 0xf32a, 0xf30c, 0xf30d, 0xf32c, 0xf32d, 0xf3c6, 0xf3c7, 0xf3e6, 0xf3e7, 0xf38e, 0xf38f, 0xf3ae, 0xf3af,
-    0xf30f, 0xf310, 0xf32f, 0xf330, 0xf312, 0xf313, 0xf332, 0xf333, 0xf3d2, 0xf3d3, 0xf3f2, 0xf3f3, 0xf3d5, 0xf3d6,
-    0xf3f5, 0xf3f6, 0xf375, 0xf376, 0xf395, 0xf396, 0xf378, 0xf379, 0xf398, 0xf399, 0xf315, 0xf316, 0xf335, 0xf336,
-    0xf318, 0xf319, 0xf338, 0xf339, 0xf3de, 0xf3df, 0xf3fe, 0xf3ff, 0xf37b, 0xf37c, 0xf39b, 0xf39c, 0xf37e, 0xf37f,
-    0xf39e, 0xf39f, 0xf31b, 0xf31c, 0xf33b, 0xf33c, 0xf31e, 0xf31f, 0xf33e, 0xf33f, 0xf3d5, 0xf38f, 0xf3f5, 0xf3af,
-    0xf38e, 0xf3df, 0xf3ae, 0xf3ff, 0xf240, 0xf241, 0xf260, 0xf261, 0xf243, 0xf244, 0xf263, 0xf264, 0xf2a0, 0xf2a1,
-    0xf2c0, 0xf2c1, 0xf2a3, 0xf2a4, 0xf2c3, 0xf2c4};
 
 static inline void SetCameraTargetXyz(Camera *camera, s32 targetX, s32 targetY, s32 targetZ) {
     camera->mCamTarget.x = targetX;

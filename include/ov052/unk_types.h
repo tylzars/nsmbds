@@ -130,11 +130,9 @@ public:
     void AdvanceEaseOffsetAndRestoreSubBg1();
     void AdvanceSlideOutToRows();
     void LoadSettingFilesByState();
-    SettingsScreenFn HandlerForGroup1(s32 use);
-    SettingsScreenFn HandlerForGroup2(s32 use);
-    SettingsScreenFn HandlerForGroup3(s32 use);
-    SettingsScreenFn HandlerForGroup4(s32 use);
-    SettingsScreenFn HandlerForGroup5(s32 use);
+    static SettingsScreenFn DrawEntriesForResetBgScreensFunc();
+    static SettingsScreenFn DrawEntriesForHoldThenConfirmOrBackFunc();
+    static SettingsScreenFn DrawEntriesForEnterEntryInputStateFunc();
 
     /* 064 */ u8 mState;
     /* 065 */ u8 mSelectedRow;

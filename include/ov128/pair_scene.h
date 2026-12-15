@@ -138,26 +138,8 @@ public:
     void AdvanceTimerThenEnterMatchState();
     void EnterMatchStateWhenCardsAtSlot();
     void AdvanceCardsBackToSlot();
-    static PairSceneIndexFn NopIconStateHandlerFunc();
-    static PairSceneVoidNoArgFn HandlerForGroup1(s32 use);
-    static PairSceneVoidNoArgFn AdvanceCardsBackToSlotFunc();
-    static PairSceneIndexFn AdvanceCardToSlotFunc();
+    static PairSceneVoidNoArgFn AdvanceTimerThenEnterMatchStateFunc();
     static PairSceneVoidNoArgFn EnterMatchStateWhenCardsAtSlotFunc();
-    static PairSceneIndexFn AdvanceMistakeIconFlyFunc();
-    static PairSceneVoidNoArgFn HandlerForGroup2(s32 use);
-    static PairSceneIndexFn AdvanceMistakeIconWaitFunc();
-    static PairSceneVoidNoArgFn HandlerForGroup3(s32 use);
-    static PairSceneIndexFn NopOpenedIdleCardStateHandlerFunc();
-    static PairSceneVoidNoArgFn AdvanceCardsAndTimerFunc();
-    static PairSceneIndexFn AdvanceCardSlideOffFunc();
-    static PairSceneVoidNoArgFn HandlerForGroup4(s32 use);
-    static PairSceneVoidNoArgFn AdvanceTimerThenStartAddAmountFunc();
-    static PairSceneIndexFn AdvanceCardOpenFunc();
-    static PairSceneVoidNoArgFn HandlerForGroup5(s32 use);
-    static PairSceneIndexFn AdvanceCardCloseFunc();
-    static PairSceneVoidNoArgFn SetupCardsAndEnterDealStateFunc();
-    static PairSceneIndexFn NopCardStateHandlerFunc();
-    static PairSceneVoidNoArgFn HandlerForGroup6(s32 use);
     static PairSceneIndexFn AdvanceCardUntilPressedFunc();
 
     /* 2ddc */ Dealer mDealer;

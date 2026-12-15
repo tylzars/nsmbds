@@ -49,11 +49,7 @@ public:
     void StartHiddenTimer();
     BOOL TryInitModelAndAnimation(s32 playerIndex);
     BOOL TryInitCharacters(s32 playerCount);
-    static const MultiCharacterFn &HandlerForGroup1(s32 use);
-    const MultiCharacterFn &GetAdvanceRisingMoveFromStartRisingMove();
-    static const MultiCharacterFn &HandlerForGroup2(s32 use);
-    const MultiCharacterFn &GetAdvanceFallingMoveFunc();
-    static const MultiCharacterFn &HandlerForGroup3(s32 use);
+    static const MultiCharacterFn &AdvanceLowerOffscreenFunc();
 
     /* 18 */ Vector mPos;
     /* 28 */ Vector mVelocity;

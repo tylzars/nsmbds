@@ -722,9 +722,8 @@ public:
     BOOL AdvanceFlying(s32 funcArg);
     void AdvanceCurrentFunc(s32 funcArg);
     void SetCurrentFunc(FlyingRandomBlockCurrentFn newFunc, s32 funcArg);
-    FlyingRandomBlockEndTestFn FarFromSlotObjectEndTestFromInit();
-    FlyingRandomBlockCurrentFn FlyingFromInit();
-    FlyingRandomBlockCurrentFn BumpUpFromStrike();
+    static FlyingRandomBlockEndTestFn IsFarFromSlotObjectFunc();
+    static FlyingRandomBlockCurrentFn AdvanceBumpUpFunc();
 
     /* 3f4 */ ModelRenderAnimation mPataBlockNsbmdAndNsbca;
     /* 49c */ ModelRender mIHatenaPataNsbmd;
@@ -1093,15 +1092,12 @@ public:
     BOOL TryMarkFullIcons();
     void RefreshCellTiles();
     void ResetCellTiles();
-    static ValueGaugeVoidNoArgFn AdvanceLaunchIconsFunc();
-    static ValueGaugeVoidNoArgFn HandlerForGroup1(s32 use);
-    static ValueGaugeEnterFn EnterHiddenStateFunc();
-    static ValueGaugeCreateFn CreateContentAtIconFunc();
     static ValueGaugeEnterFn EnterBlinkAnchorStateFunc();
-    static ValueGaugeVoidNoArgFn HandlerForGroup2(s32 use);
-    static ValueGaugeCreateFn CreateContentWithVelocityAtIconFunc();
+    static ValueGaugeVoidNoArgFn AdvanceSlideOutFunc();
+    static ValueGaugeVoidNoArgFn AdvanceRiseToSlotValueFunc();
     static ValueGaugeEnterFn EnterSlideInStateFunc();
-    static ValueGaugeVoidNoArgFn AdvanceFollowAnchorOffsetFunc();
+    static ValueGaugeCreateFn CreateContentAtIconFunc();
+    static ValueGaugeVoidNoArgFn AdvanceLaunchIconsFunc();
 
     /* 5c */ s16 mAnchorPosX;
     /* 5e */ s16 mAnchorPosY;

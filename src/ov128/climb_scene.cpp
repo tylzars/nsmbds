@@ -34,56 +34,65 @@
 #include "ov127/matrix_entry.h"
 #include "ov128/oam_source_entries.h"
 
-enum {
-    HANDLER_ADVANCE_COUNTDOWN_THEN_START_RUN,
-    HANDLER_ENTER_END_STATE_OR_ADVANCE_RUN,
-};
-
-enum {
-    HANDLER_ENTER_FOLLOW_STATE_AT_PLAYER,
-    HANDLER_ADVANCE_MIC_STATE_STEPS,
-};
-
-enum {
-    HANDLER_ADVANCE_TIMER_THEN_ENTER_MOVE_STATE,
-    HANDLER_ENTER_FLY_STATE_AFTER_COUNTDOWN,
-    HANDLER_ADVANCE_MOVE_TO_SIDE_EDGE,
-};
-
-enum {
-    HANDLER_ADVANCE_TIMER_THEN_SET_CRASH_END_IMAGES,
-    HANDLER_ADVANCE_MIC_FLY_UNTIL_TOP,
-    HANDLER_ADVANCE_TIMER_FLIPPING_DIRECTION,
-};
-
-Process *CreateClimbScene() {
-    return new ClimbScene;
-}
-
-const s32 gFollowerTargetYSingle[1] = {-28};
-const u8 gObstacleOrbitStartDirections[4] = {0, 0, 1, 1};
-const s32 gFollowerTargetXSingle[1] = {0};
-const s32 gFollowerTargetYPair[2] = {-28, -28};
-const u16 gObstacleOrbitStartAngles[4] = {0, 16384, 32768, 49152};
-const s32 gFollowerTargetXPair[2] = {-8, 8};
-const u16 gLayerMapOffsets[4] = {28672, 22528, 16384, 0};
-const s32 gFollowerTargetXTriple[3] = {-12, 0, 12};
-const s32 gDecorPosX[3] = {48, 112, 176};
-const s32 gFollowerTargetYTriple[3] = {-28, -30, -28};
 const s32 gObstacleOrbitStartOffsetX[4] = {112, 0, -112, 0};
-const s32 gObstacleOrbitStartOffsetY[4] = {0, 84, 0, -84};
-
+const u16 gLayerMapOffsets[4] = {28672, 22528, 16384, 0};
+u8 gStartImages[4] = {0, 1, 2, 1};
+const s32 gFollowerTargetXTriple[3] = {-12, 0, 12};
+u8 gFlyImageFrameCounts[4] = {120, 4, 4, 0};
+inline ClimbSceneIndexFn ClimbScene::EnterFlyStateWhenHurtImagesEndFunc() {
+    return &ClimbScene::EnterFlyStateWhenHurtImagesEnd;
+}
+u8 gTopImages[8] = {18, 19, 20, 21, 22, 23, 24, 25};
 s32 gClimbSceneArchiveSlots[2] = {0x23, 0x2f};
 u8 gHurtImages[12] = {6, 7, 8, 7, 8, 7, 8, 7, 6, 0, 0, 0};
-u8 gHurtImageFrameCounts[12] = {4, 3, 3, 3, 3, 3, 3, 3, 4, 0, 0, 0};
-const s32 *gFollowerTargetXByCount[4] = {gFollowerTargetXSingle, gFollowerTargetXSingle, gFollowerTargetXPair,
-                                         gFollowerTargetXTriple};
-const s32 *gFollowerTargetYByCount[4] = {gFollowerTargetYSingle, gFollowerTargetYSingle, gFollowerTargetYPair,
-                                         gFollowerTargetYTriple};
-
+u8 gFallImages[4] = {6, 7, 9, 10};
+const s32 gFollowerTargetXSingle[1] = {0};
+const s32 gFollowerTargetYTriple[3] = {-28, -30, -28};
 KindTableRecord gClimbSceneRecord = {{CreateClimbScene, 355, 355}, 1, 12, gClimbSceneArchiveSlots};
+u8 gCrashEndImageFrameCounts[4] = {200, 8, 10, 8};
+u8 gHurtImageFrameCounts[12] = {4, 3, 3, 3, 3, 3, 3, 3, 4, 0, 0, 0};
+u8 gFallImageFrameCounts[4] = {4, 4, 5, 5};
+const u8 gObstacleOrbitStartDirections[4] = {0, 0, 1, 1};
+u8 gStartImageFrameCounts[4] = {12, 12, 12, 12};
+u8 gNeverSelectedSequenceImages[4] = {26, 27, 28, 15};
+const s32 gFollowerTargetYSingle[1] = {-28};
+u8 gPlayerSequenceImageCounts[8] = {4, 3, 9, 4, 4, 8, 4, 7};
+ClimbSceneVoidNoArgFn gClimbStateAdvanceFuncs[4] = {
+    &ClimbScene::StartCountdownAndMarker, &ClimbScene::AdvanceCountdownThenStartRun,
+    &ClimbScene::EnterEndStateOrAdvanceRun, &ClimbScene::AdvanceCounterThenFinishRun};
+u8 gTopImageFrameCounts[8] = {6, 1, 2, 5, 13, 2, 4, 8};
+ClimbSceneIndexFn gPlayerStateAdvanceFuncs[6] = {
+    &ClimbScene::EnterFlyStateAfterCountdown,    &ClimbScene::AdvanceMicFlyUntilTop,
+    ClimbScene::AdvanceRiseThenStandAtTopFunc(), ClimbScene::EnterFlyStateWhenHurtImagesEndFunc(),
+    &ClimbScene::AdvanceFallUntilGround,         &ClimbScene::AdvanceTimerThenSetCrashEndImages};
+ClimbSceneVoidS32S32ArgFn gFollowerStateAdvanceFuncs[3] = {&ClimbScene::EnterFollowStateAtPlayer,
+                                                           &ClimbScene::EnterMicStateOrAdvanceOffsets,
+                                                           &ClimbScene::AdvanceMicStateSteps};
+ClimbSceneIndexFn gObstacleStateAdvanceFuncs[4] = {
+    &ClimbScene::AdvanceTimerThenEnterMoveState, &ClimbScene::AdvanceMoveToSideEdge,
+    &ClimbScene::AdvanceTimerFlippingDirection, ClimbScene::AdvanceOrbitFunc()};
+inline ClimbSceneIndexFn ClimbScene::AdvanceRiseThenStandAtTopFunc() {
+    return &ClimbScene::AdvanceRiseThenStandAtTop;
+}
+const s32 gFollowerTargetYPair[2] = {-28, -28};
+u8 gCrashImages[8] = {11, 12, 13, 14, 15, 16, 15, 0};
+u8 gCrashEndImages[4] = {17, 15, 17, 15};
+u8 gCrashImageFrameCounts[8] = {2, 4, 6, 6, 4, 4, 120, 0};
+const s32 gDecorPosX[3] = {48, 112, 176};
+u8 gFlyImages[4] = {3, 4, 5, 0};
+const u16 gObstacleOrbitStartAngles[4] = {0, 16384, 32768, 49152};
+const s32 gObstacleOrbitStartOffsetY[4] = {0, 84, 0, -84};
+u8 gNeverSelectedSequenceFrameCounts[4] = {9, 6, 4, 120};
+const s32 gFollowerTargetXPair[2] = {-8, 8};
 u8 *gPlayerSequenceImages[8] = {gStartImages, gFlyImages,      gHurtImages, gFallImages, gNeverSelectedSequenceImages,
                                 gTopImages,   gCrashEndImages, gCrashImages};
+const s32 *gFollowerTargetYByCount[4] = {gFollowerTargetYSingle, gFollowerTargetYSingle, gFollowerTargetYPair,
+                                         gFollowerTargetYTriple};
+inline ClimbSceneIndexFn ClimbScene::AdvanceOrbitFunc() {
+    return &ClimbScene::AdvanceOrbit;
+}
+const s32 *gFollowerTargetXByCount[4] = {gFollowerTargetXSingle, gFollowerTargetXSingle, gFollowerTargetXPair,
+                                         gFollowerTargetXTriple};
 u8 *gPlayerSequenceFrameCounts[8] = {gStartImageFrameCounts,
                                      gFlyImageFrameCounts,
                                      gHurtImageFrameCounts,
@@ -92,6 +101,9 @@ u8 *gPlayerSequenceFrameCounts[8] = {gStartImageFrameCounts,
                                      gTopImageFrameCounts,
                                      gCrashEndImageFrameCounts,
                                      gCrashImageFrameCounts};
+Process *CreateClimbScene() {
+    return new ClimbScene;
+}
 
 s32 ClimbScene::TryInitOnCreate() {
     gMainDispcntFlags |= 8;
@@ -1587,91 +1599,3 @@ void ClimbScene::AdvanceMicPrompt() {
         SetButtonShownByKind(27, mPromptImageIndex);
     }
 }
-
-inline ClimbSceneIndexFn ClimbScene::AdvanceRiseThenStandAtTopFunc() {
-    return &ClimbScene::AdvanceRiseThenStandAtTop;
-}
-
-u8 gPlayerSequenceImageCounts[8] = {4, 3, 9, 4, 4, 8, 4, 7};
-inline ClimbSceneVoidNoArgFn ClimbScene::HandlerForGroup1(s32 use) {
-    return use == HANDLER_ADVANCE_COUNTDOWN_THEN_START_RUN ? &ClimbScene::AdvanceCountdownThenStartRun
-                                                           : &ClimbScene::EnterEndStateOrAdvanceRun;
-}
-
-ClimbSceneVoidNoArgFn gClimbStateAdvanceFuncs[4] = {
-    ClimbScene::StartCountdownAndMarkerFunc(), ClimbScene::HandlerForGroup1(HANDLER_ADVANCE_COUNTDOWN_THEN_START_RUN),
-    ClimbScene::HandlerForGroup1(HANDLER_ENTER_END_STATE_OR_ADVANCE_RUN),
-    ClimbScene::AdvanceCounterThenFinishRunFunc()};
-
-inline ClimbSceneIndexFn ClimbScene::AdvanceOrbitFunc() {
-    return &ClimbScene::AdvanceOrbit;
-}
-
-u8 gTopImageFrameCounts[8] = {6, 1, 2, 5, 13, 2, 4, 8};
-u8 gCrashImages[8] = {11, 12, 13, 14, 15, 16, 15, 0};
-u8 gCrashImageFrameCounts[8] = {2, 4, 6, 6, 4, 4, 120, 0};
-inline ClimbSceneVoidS32S32ArgFn ClimbScene::HandlerForGroup2(s32 use) {
-    return use == HANDLER_ENTER_FOLLOW_STATE_AT_PLAYER ? &ClimbScene::EnterFollowStateAtPlayer
-                                                       : &ClimbScene::AdvanceMicStateSteps;
-}
-
-ClimbSceneIndexFn gPlayerStateAdvanceFuncs[6] = {
-    ClimbScene::HandlerForGroup3(HANDLER_ENTER_FLY_STATE_AFTER_COUNTDOWN),
-    ClimbScene::HandlerForGroup4(HANDLER_ADVANCE_MIC_FLY_UNTIL_TOP),
-    ClimbScene::AdvanceRiseThenStandAtTopFunc(),
-    ClimbScene::EnterFlyStateWhenHurtImagesEndFunc(),
-    ClimbScene::AdvanceFallUntilGroundFunc(),
-    ClimbScene::HandlerForGroup4(HANDLER_ADVANCE_TIMER_THEN_SET_CRASH_END_IMAGES)};
-
-inline ClimbSceneIndexFn ClimbScene::HandlerForGroup3(s32 use) {
-    return use == HANDLER_ADVANCE_MOVE_TO_SIDE_EDGE             ? &ClimbScene::AdvanceMoveToSideEdge
-           : use == HANDLER_ADVANCE_TIMER_THEN_ENTER_MOVE_STATE ? &ClimbScene::AdvanceTimerThenEnterMoveState
-                                                                : &ClimbScene::EnterFlyStateAfterCountdown;
-}
-
-ClimbSceneVoidS32S32ArgFn gFollowerStateAdvanceFuncs[3] = {
-    ClimbScene::HandlerForGroup2(HANDLER_ENTER_FOLLOW_STATE_AT_PLAYER), ClimbScene::EnterMicStateOrAdvanceOffsetsFunc(),
-    ClimbScene::HandlerForGroup2(HANDLER_ADVANCE_MIC_STATE_STEPS)};
-
-inline ClimbSceneIndexFn ClimbScene::HandlerForGroup4(s32 use) {
-    return use == HANDLER_ADVANCE_TIMER_FLIPPING_DIRECTION          ? &ClimbScene::AdvanceTimerFlippingDirection
-           : use == HANDLER_ADVANCE_TIMER_THEN_SET_CRASH_END_IMAGES ? &ClimbScene::AdvanceTimerThenSetCrashEndImages
-                                                                    : &ClimbScene::AdvanceMicFlyUntilTop;
-}
-
-inline ClimbSceneVoidNoArgFn ClimbScene::StartCountdownAndMarkerFunc() {
-    return &ClimbScene::StartCountdownAndMarker;
-}
-
-ClimbSceneIndexFn gObstacleStateAdvanceFuncs[4] = {
-    ClimbScene::HandlerForGroup3(HANDLER_ADVANCE_TIMER_THEN_ENTER_MOVE_STATE),
-    ClimbScene::HandlerForGroup3(HANDLER_ADVANCE_MOVE_TO_SIDE_EDGE),
-    ClimbScene::HandlerForGroup4(HANDLER_ADVANCE_TIMER_FLIPPING_DIRECTION), ClimbScene::AdvanceOrbitFunc()};
-
-u8 gFallImageFrameCounts[4] = {4, 4, 5, 5};
-u8 gNeverSelectedSequenceFrameCounts[4] = {9, 6, 4, 120};
-u8 gFlyImageFrameCounts[4] = {120, 4, 4, 0};
-u8 gNeverSelectedSequenceImages[4] = {26, 27, 28, 15};
-u8 gStartImages[4] = {0, 1, 2, 1};
-u8 gFallImages[4] = {6, 7, 9, 10};
-u8 gStartImageFrameCounts[4] = {12, 12, 12, 12};
-u8 gFlyImages[4] = {3, 4, 5, 0};
-u8 gCrashEndImages[4] = {17, 15, 17, 15};
-u8 gCrashEndImageFrameCounts[4] = {200, 8, 10, 8};
-inline ClimbSceneVoidS32S32ArgFn ClimbScene::EnterMicStateOrAdvanceOffsetsFunc() {
-    return &ClimbScene::EnterMicStateOrAdvanceOffsets;
-}
-
-inline ClimbSceneIndexFn ClimbScene::AdvanceFallUntilGroundFunc() {
-    return &ClimbScene::AdvanceFallUntilGround;
-}
-
-inline ClimbSceneVoidNoArgFn ClimbScene::AdvanceCounterThenFinishRunFunc() {
-    return &ClimbScene::AdvanceCounterThenFinishRun;
-}
-
-inline ClimbSceneIndexFn ClimbScene::EnterFlyStateWhenHurtImagesEndFunc() {
-    return &ClimbScene::EnterFlyStateWhenHurtImagesEnd;
-}
-
-u8 gTopImages[8] = {18, 19, 20, 21, 22, 23, 24, 25};

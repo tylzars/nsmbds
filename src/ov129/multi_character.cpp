@@ -22,37 +22,6 @@
 #include "code_01ffc968.h"
 #include "fixed12.h"
 
-enum {
-    HANDLER_ADVANCE_FALL_OUT_THEN_RESTART_FROM_START_FALL_OUT_LAUNCHED,
-    HANDLER_ADVANCE_LAUNCH_AFTER_TIMER_FROM_START_RISING_MOVE_WITH_SOUND,
-    HANDLER_ADVANCE_HIDDEN_FROM_IS_CONTACTABLE,
-    HANDLER_ADVANCE_HIDDEN_FROM_START_HIDDEN,
-    HANDLER_ADVANCE_LOWER_OFFSCREEN_FROM_IS_CONTACTABLE,
-    HANDLER_ADVANCE_LAUNCH_AFTER_TIMER_FROM_START_LAUNCH_AFTER_TIMER,
-};
-
-enum {
-    HANDLER_ADVANCE_LAUNCH_AFTER_TIMER_FROM_IS_CONTACTABLE,
-    HANDLER_ADVANCE_RISE_OFFSCREEN_FROM_ADVANCE_HANDLER_AND_MOVE,
-    HANDLER_ADVANCE_TIMER_THEN_RESTART_FROM_START_FALL_OUT_WITH_TIMER,
-    HANDLER_ADVANCE_HURT_TIMER_FROM_START_HURT_IN_PLACE,
-    HANDLER_ADVANCE_HIDDEN_TIMER_THEN_APPEAR_FROM_IS_CONTACTABLE,
-    HANDLER_ADVANCE_FALL_OUT_THEN_RESTART_FROM_ADVANCE_HANDLER_AND_MOVE,
-    HANDLER_ADVANCE_RISE_OFFSCREEN_FROM_START_RISE_OFFSCREEN,
-    HANDLER_ADVANCE_TIMER_THEN_RESTART_FROM_IS_CONTACTABLE,
-    HANDLER_ADVANCE_HIDDEN_FROM_DO_ALL_CHARACTERS_HIDDEN,
-    HANDLER_ADVANCE_HIDDEN_TIMER_THEN_APPEAR_FROM_START_HIDDEN_TIMER,
-    HANDLER_ADVANCE_HIDDEN_TIMER_THEN_APPEAR_FROM_START_LOWER_OFFSCREEN,
-    HANDLER_ADVANCE_LOWER_OFFSCREEN_FROM_START_LOWER_OFFSCREEN,
-    HANDLER_ADVANCE_FALL_OUT_THEN_RESTART_FROM_IS_CONTACTABLE,
-    HANDLER_ADVANCE_RISING_MOVE_FROM_START_RISING_MOVE_WITH_SOUND,
-};
-
-enum {
-    HANDLER_ADVANCE_HURT_TIMER_FROM_START_HURT_WITH_PUSH,
-    HANDLER_ADVANCE_RISE_OFFSCREEN_FROM_IS_CONTACTABLE,
-};
-
 static inline BOOL IsTouchPressed(s32 playerIndex) {
     if (gTouchRecords[playerIndex].mDown != 0 && gTouchRecords[playerIndex].mDownChanged != 0) {
         return TRUE;
@@ -64,47 +33,8 @@ static inline void SubtractVectorInPlace(Vector *minuend, const Vec3 &subtrahend
     VEC_Subtract(minuend, &subtrahend, minuend);
 }
 
-inline const MultiCharacterFn &MultiCharacter::HandlerForGroup1(s32 use) {
-    return use == HANDLER_ADVANCE_LAUNCH_AFTER_TIMER_FROM_START_LAUNCH_AFTER_TIMER ? &MultiCharacter::AdvanceLaunchAfterTimer
-           : use == HANDLER_ADVANCE_LOWER_OFFSCREEN_FROM_IS_CONTACTABLE ? &MultiCharacter::AdvanceLowerOffscreen
-           : use == HANDLER_ADVANCE_HIDDEN_FROM_START_HIDDEN ? &MultiCharacter::AdvanceHidden
-           : use == HANDLER_ADVANCE_HIDDEN_FROM_IS_CONTACTABLE ? &MultiCharacter::AdvanceHidden
-           : use == HANDLER_ADVANCE_FALL_OUT_THEN_RESTART_FROM_START_FALL_OUT_LAUNCHED ? &MultiCharacter::AdvanceFallOutThenRestart
-           : &MultiCharacter::AdvanceLaunchAfterTimer;
-}
-
-inline const MultiCharacterFn &MultiCharacter::GetAdvanceRisingMoveFromStartRisingMove() {
-    return &MultiCharacter::AdvanceRisingMove;
-}
-
-inline const MultiCharacterFn &MultiCharacter::HandlerForGroup2(s32 use) {
-    return use == HANDLER_ADVANCE_RISING_MOVE_FROM_START_RISING_MOVE_WITH_SOUND ? &MultiCharacter::AdvanceRisingMove
-           : use == HANDLER_ADVANCE_FALL_OUT_THEN_RESTART_FROM_IS_CONTACTABLE ? &MultiCharacter::AdvanceFallOutThenRestart
-           : use == HANDLER_ADVANCE_LOWER_OFFSCREEN_FROM_START_LOWER_OFFSCREEN ? &MultiCharacter::AdvanceLowerOffscreen
-           : use == HANDLER_ADVANCE_HIDDEN_TIMER_THEN_APPEAR_FROM_START_LOWER_OFFSCREEN ? &MultiCharacter::AdvanceHiddenTimerThenAppear
-           : use == HANDLER_ADVANCE_HIDDEN_TIMER_THEN_APPEAR_FROM_START_HIDDEN_TIMER ? &MultiCharacter::AdvanceHiddenTimerThenAppear
-           : use == HANDLER_ADVANCE_HIDDEN_FROM_DO_ALL_CHARACTERS_HIDDEN ? &MultiCharacter::AdvanceHidden
-           : use == HANDLER_ADVANCE_TIMER_THEN_RESTART_FROM_IS_CONTACTABLE ? &MultiCharacter::AdvanceTimerThenRestart
-           : use == HANDLER_ADVANCE_RISE_OFFSCREEN_FROM_START_RISE_OFFSCREEN ? &MultiCharacter::AdvanceRiseOffscreen
-           : use == HANDLER_ADVANCE_FALL_OUT_THEN_RESTART_FROM_ADVANCE_HANDLER_AND_MOVE ? &MultiCharacter::AdvanceFallOutThenRestart
-           : use == HANDLER_ADVANCE_HIDDEN_TIMER_THEN_APPEAR_FROM_IS_CONTACTABLE ? &MultiCharacter::AdvanceHiddenTimerThenAppear
-           : use == HANDLER_ADVANCE_HURT_TIMER_FROM_START_HURT_IN_PLACE ? &MultiCharacter::AdvanceHurtTimer
-           : use == HANDLER_ADVANCE_TIMER_THEN_RESTART_FROM_START_FALL_OUT_WITH_TIMER ? &MultiCharacter::AdvanceTimerThenRestart
-           : use == HANDLER_ADVANCE_LAUNCH_AFTER_TIMER_FROM_IS_CONTACTABLE ? &MultiCharacter::AdvanceLaunchAfterTimer
-           : &MultiCharacter::AdvanceRiseOffscreen;
-}
-
-inline const MultiCharacterFn &MultiCharacter::GetAdvanceFallingMoveFunc() {
-    return &MultiCharacter::AdvanceFallingMove;
-}
-
-inline const MultiCharacterFn &MultiCharacter::HandlerForGroup3(s32 use) {
-    return use == HANDLER_ADVANCE_HURT_TIMER_FROM_START_HURT_WITH_PUSH ? &MultiCharacter::AdvanceHurtTimer
-           : &MultiCharacter::AdvanceRiseOffscreen;
-}
-
-s32 gBottomScreenY = 0xbc;
-
+u16 gCharacterIndicatorAngle;
+s32 gCharacterMaxFallVelocityY = -0x2400;
 MultiCharacter::MultiCharacter() : mModelFile(NULL) {}
 
 MultiCharacter::~MultiCharacter() {
@@ -169,9 +99,10 @@ void MultiCharacter::StartHiddenTimer() {
     mPos.y = gAppearPosY;
     mVelocity.y = 0;
     mModelAndAnimation.StartAnm(gCharacterWjmpAnm, 0, 0x40000000, 2048, 0);
-    mHandlerFunc = HandlerForGroup2(HANDLER_ADVANCE_HIDDEN_TIMER_THEN_APPEAR_FROM_START_HIDDEN_TIMER);
+    mHandlerFunc = &MultiCharacter::AdvanceHiddenTimerThenAppear;
 }
 
+u16 gAmbientColorSecondCamera = 0x56b5;
 void MultiCharacter::AdvanceHiddenTimerThenAppear() {
     mTimer = mTimer - 1;
     if (mTimer == 0) {
@@ -194,15 +125,10 @@ void MultiCharacter::AdvanceHiddenTimerThenAppear() {
     }
 }
 
-s32 gCharacterGravityPerScale = 0xe0;
-AnimationFile gCharacterJumpAnmFile(0xd305);
-const s32 gCharacterPlayerIndicesForTwo[4] = {0, 0, 1, 1};
-u16 gAmbientColorSecondCamera = 0x56b5;
-
 void MultiCharacter::StartHidden() {
     mIsVisible = 0;
     mPos.y = 0;
-    mHandlerFunc = HandlerForGroup1(HANDLER_ADVANCE_HIDDEN_FROM_START_HIDDEN);
+    mHandlerFunc = &MultiCharacter::AdvanceHidden;
 }
 
 void MultiCharacter::AdvanceHidden() {
@@ -211,7 +137,7 @@ void MultiCharacter::AdvanceHidden() {
 
 void MultiCharacter::StartLaunchAfterTimer(s32 timer) {
     mTimer = timer;
-    mHandlerFunc = HandlerForGroup1(HANDLER_ADVANCE_LAUNCH_AFTER_TIMER_FROM_START_LAUNCH_AFTER_TIMER);
+    mHandlerFunc = &MultiCharacter::AdvanceLaunchAfterTimer;
 }
 
 void MultiCharacter::AdvanceLaunchAfterTimer() {
@@ -227,13 +153,14 @@ void MultiCharacter::AdvanceLaunchAfterTimer() {
     StartRisingMoveWithSound();
 }
 
-u16 gAmbientColorFirstCamera = 0x5ef7;
-NNSG3dResFileHeader *gCharacter2jmp1Anm;
-
 void MultiCharacter::StartRisingMove() {
-    mHandlerFunc = GetAdvanceRisingMoveFromStartRisingMove();
+    mHandlerFunc = &MultiCharacter::AdvanceRisingMove;
 }
 
+void (*gContactCallback)(MultiCharacter *upperCharacter, MultiCharacter *lowerCharacter);
+NNSG3dResFileHeader *gCharacter2jmp1Anm;
+s32 gCharacterOffscreenCount;
+NNSG3dResFileHeader *gCharacterRollJumpAnm;
 void MultiCharacter::AdvanceRisingMove() {
     if (mVelocity.y < 0) {
         StartFallingMove();
@@ -283,35 +210,19 @@ void MultiCharacter::AdvanceRisingMove() {
     }
 }
 
-AnimationFile gCharacter2jmp1AnmFile(0xd300);
-AnimationFile gCharacterRollJumpAnmFile(0xd308);
-s32 gStartPosXForSix[6] = {-0x48000, -0x2c000, -0x10000, 0x10000, 0x2c000, 0x48000};
-
 void MultiCharacter::StartRisingMoveWithSound() {
     mModelAndAnimation.StartAnm(gCharacterRollJumpAnm, 0, 0x40000000, 2048, 0);
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
-    if (mHandlerFunc == HandlerForGroup1(HANDLER_ADVANCE_LAUNCH_AFTER_TIMER_FROM_START_RISING_MOVE_WITH_SOUND)) {
+    if (mHandlerFunc == &MultiCharacter::AdvanceLaunchAfterTimer) {
         StartSoundWithPanFromFixedX(mPlayerIndex + 152, mScreenPosX << 12);
     } else {
         StartSoundWithPanFromFixedX(mPlayerIndex + 156, mScreenPosX << 12);
     }
     StartSoundWithPanFromFixedX(NCS_SE_MGS_MJUMP1, mScreenPosX << 12);
-    mHandlerFunc = HandlerForGroup2(HANDLER_ADVANCE_RISING_MOVE_FROM_START_RISING_MOVE_WITH_SOUND);
+    mHandlerFunc = &MultiCharacter::AdvanceRisingMove;
 }
 
-AnimationFile gCharacterWjmpAnmFile(0xd30f);
-AnimationFile gCharacterSdownAnmFile(0xd30a);
-s32 gCharacterMaxFallVelocityY = -0x2400;
-MultiCharacter *gCharacters;
-u16 gCharacterIndicatorAngle;
-AnimationFile gCharacterStruggleAnmFile(0xd30b);
-AnimationFile gCharacterFirejmpAnmFile(0xd302);
-const s32 gCharacterPlayerIndices[4] = {0, 1, 2, 3};
-s32 gCharacterGravity = 0xe0;
-s32 gCharacterLaunchVelocityXPerPixel = 0x200;
-s32 gCharacterRequestLaunchVelocityY = 0x5000;
-NNSG3dResFileHeader *gCharacterFirejmpAnm;
-
+s32 gCharacterGravityPerScale = 0xe0;
 void MultiCharacter::StartRiseOffscreen() {
     if (IsContactable() == 0) {
         return;
@@ -322,9 +233,11 @@ void MultiCharacter::StartRiseOffscreen() {
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     StartSound2(mPlayerIndex + 168);
     StartSoundWithPanFromFixedX(NCS_SE_MGS_MJUMP1, mScreenPosX << 12);
-    mHandlerFunc = HandlerForGroup2(HANDLER_ADVANCE_RISE_OFFSCREEN_FROM_START_RISE_OFFSCREEN);
+    mHandlerFunc = &MultiCharacter::AdvanceRiseOffscreen;
 }
 
+s32 gUnreadCharacterScaleRootProduct = 0x180;
+AnimationFile gCharacterJumpAnmFile(0xd305);
 void MultiCharacter::AdvanceRiseOffscreen() {
     if (mModelAndAnimation.mAnimationResource == GetFileEntryByIndex(gCharacterRollJumpAnmFile.mData, 0)) {
         if (mModelAndAnimation.mFrameIndexCounter.DoesStepPassFrame(12) != 0 ||
@@ -339,12 +252,8 @@ void MultiCharacter::AdvanceRiseOffscreen() {
     }
 }
 
-void (*gContactCallback)(MultiCharacter *upperCharacter, MultiCharacter *lowerCharacter);
-s32 gUnreadCharacterScaleRootProduct = 0x180;
-s32 *gIndicator = gIndicatorEntry;
-
 void MultiCharacter::StartLowerOffscreen() {
-    if (mHandlerFunc == HandlerForGroup2(HANDLER_ADVANCE_HIDDEN_TIMER_THEN_APPEAR_FROM_START_LOWER_OFFSCREEN)) {
+    if (mHandlerFunc == &MultiCharacter::AdvanceHiddenTimerThenAppear) {
         mVelocity.y = 0;
         StartHidden();
         return;
@@ -357,9 +266,15 @@ void MultiCharacter::StartLowerOffscreen() {
     StartSound2(mPlayerIndex + 164);
     mModelAndAnimation.StartAnm(gCharacterStruggleAnm, 0, 0, 2048, 0);
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
-    mHandlerFunc = HandlerForGroup2(HANDLER_ADVANCE_LOWER_OFFSCREEN_FROM_START_LOWER_OFFSCREEN);
+    mHandlerFunc = &MultiCharacter::AdvanceLowerOffscreen;
 }
 
+NNSG3dResFileHeader *gCharacterWjmpAnm;
+NNSG3dResFileHeader *gCharacterFirejmpAnm;
+u8 gIsCharacterIndicatorShown;
+s32 gBottomScreenY = 0xbc;
+NNSG3dResFileHeader *gCharacterJumpAnm;
+const Vec3 gCharacterDrawScale = {0x2000, 0x2000, 0x2000};
 void MultiCharacter::AdvanceLowerOffscreen() {
     if (mPos.y < -1179648) {
         mVelocity.y = 0;
@@ -368,9 +283,10 @@ void MultiCharacter::AdvanceLowerOffscreen() {
 }
 
 void MultiCharacter::StartFallingMove() {
-    mHandlerFunc = GetAdvanceFallingMoveFunc();
+    mHandlerFunc = &MultiCharacter::AdvanceFallingMove;
 }
 
+AnimationFile gCharacter2jmp1AnmFile(0xd300);
 void MultiCharacter::AdvanceFallingMove() {
     if (mRequestCode == CONTACT_TARGET_REQUEST_CODE_RISE_WITH_SOUND) {
         mRequestCode = 0;
@@ -487,7 +403,7 @@ void MultiCharacter::StartHurtWithPush() {
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     StartSoundWithPanFromX(mPlayerIndex + 160, mPos.x);
     mTimer = 32;
-    mHandlerFunc = HandlerForGroup3(HANDLER_ADVANCE_HURT_TIMER_FROM_START_HURT_WITH_PUSH);
+    mHandlerFunc = &MultiCharacter::AdvanceHurtTimer;
 }
 
 void MultiCharacter::AdvanceHurtTimer() {
@@ -548,34 +464,26 @@ void MultiCharacter::StartRequestedLaunch() {
     StartRisingMoveWithSound();
 }
 
-u8 gLaunchAtBottom;
-ModelFile gModelFileForFirstPlayer(FILE_MARIO_MODEL_MG_MARIO_MODEL_MG_NSBMD);
-
 void MultiCharacter::StartHurtInPlace() {
     mRequestCode = 0;
     mModelAndAnimation.StartAnm(gCharacterSdownAnm, 0, 0x40000000, 2048, 0);
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0;
     StartSoundWithPanFromX(mPlayerIndex + 160, mPos.x);
     mTimer = 32;
-    mHandlerFunc = HandlerForGroup2(HANDLER_ADVANCE_HURT_TIMER_FROM_START_HURT_IN_PLACE);
+    mHandlerFunc = &MultiCharacter::AdvanceHurtTimer;
 }
-
-s32 gStartPosXByCount[3][4] = {-0x10000, 0x10000, 0, 0, -0x20000, 0, 0x20000, 0, -0x30000, -0x10000, 0x10000, 0x30000};
-ModelFile gModelFileForOtherPlayers(FILE_MARIO_MODEL_MG_LUIGI_MODEL_MG_NSBMD);
-NNSG3dResFileHeader **gCharacterAnmTable[3] = {&gCharacterJumpAnm, &gCharacter2jmp1Anm, &gCharacterWjmpAnm};
-NNSG3dResFileHeader *gCharacterWjmpAnm;
-void (*gFallOutCallback)(MultiCharacter *character);
-s32 gCharacterLaunchVelocityY = 0x4c00;
-u8 gIsCharacterIndicatorShown;
-u8 gIsEnding;
 
 void MultiCharacter::StartFallOutWithTimer() {
     StartSound2(mPlayerIndex + 164);
     mModelAndAnimation.StartAnm(gCharacterStruggleAnm, 0, 0, 2048, 0);
     mTimer = 40;
-    mHandlerFunc = HandlerForGroup2(HANDLER_ADVANCE_TIMER_THEN_RESTART_FROM_START_FALL_OUT_WITH_TIMER);
+    mHandlerFunc = &MultiCharacter::AdvanceTimerThenRestart;
 }
 
+s32 gCharacterGravity = 0xe0;
+AnimationFile gCharacterRollJumpAnmFile(0xd308);
+s32 gStartPosXByCount[3][4] = {-0x10000, 0x10000, 0, 0, -0x20000, 0, 0x20000, 0, -0x30000, -0x10000, 0x10000, 0x30000};
+MultiCharacter *gCharacters;
 void MultiCharacter::AdvanceTimerThenRestart() {
     mTimer--;
     if (mTimer == 0) {
@@ -604,9 +512,26 @@ void MultiCharacter::StartFallOutLaunched() {
     mVelocity.x = 0;
     mVelocity.y = 12288;
     mRotation.mAngleY = 0;
-    mHandlerFunc = HandlerForGroup1(HANDLER_ADVANCE_FALL_OUT_THEN_RESTART_FROM_START_FALL_OUT_LAUNCHED);
+    mHandlerFunc = &MultiCharacter::AdvanceFallOutThenRestart;
 }
 
+AnimationFile gCharacterWjmpAnmFile(0xd30f);
+u8 gLaunchAtBottom;
+AnimationFile gCharacterSdownAnmFile(0xd30a);
+AnimationFile gCharacterStruggleAnmFile(0xd30b);
+inline const MultiCharacterFn &MultiCharacter::AdvanceLowerOffscreenFunc() {
+    return &MultiCharacter::AdvanceLowerOffscreen;
+}
+s32 gCharacterRequestLaunchVelocityY = 0x5000;
+AnimationFile gCharacterFirejmpAnmFile(0xd302);
+s32 gFallsRemaining;
+u16 gAmbientColorFirstCamera = 0x5ef7;
+const s32 *gCurrentCharacterPlayerIndices;
+s32 gAppearPosY = 0x100000;
+s32 *gIndicator = gIndicatorEntry;
+s32 gStartPosXForSix[6] = {-0x48000, -0x2c000, -0x10000, 0x10000, 0x2c000, 0x48000};
+void (*gFallOutCallback)(MultiCharacter *character);
+ModelFile gModelFileForFirstPlayer(FILE_MARIO_MODEL_MG_MARIO_MODEL_MG_NSBMD);
 void MultiCharacter::AdvanceFallOutThenRestart() {
     if (mScreenPosY > 224) {
         if (gIsEnding == 0) {
@@ -621,13 +546,9 @@ void MultiCharacter::AdvanceFallOutThenRestart() {
     ApproachTargetValue(&mVelocity.y, -16384, 512);
 }
 
-NNSG3dResFileHeader *gCharacterRollJumpAnm;
-NNSG3dResFileHeader *gCharacterJumpAnm;
-const s32 *gCurrentCharacterPlayerIndices;
-
 void MultiCharacter::AdvanceHandlerAndMove() {
-    if (mHandlerFunc != HandlerForGroup2(HANDLER_ADVANCE_RISE_OFFSCREEN_FROM_ADVANCE_HANDLER_AND_MOVE) &&
-        mHandlerFunc != HandlerForGroup2(HANDLER_ADVANCE_FALL_OUT_THEN_RESTART_FROM_ADVANCE_HANDLER_AND_MOVE)) {
+    if (mHandlerFunc != &MultiCharacter::AdvanceRiseOffscreen &&
+        mHandlerFunc != &MultiCharacter::AdvanceFallOutThenRestart) {
         ApproachTargetValue(&mVelocity.y, gCharacterMaxFallVelocityY, gCharacterGravity);
     }
     mPos += mVelocity;
@@ -637,6 +558,14 @@ void MultiCharacter::AdvanceHandlerAndMove() {
     mModelAndAnimation.mFrameIndexCounter.AdvanceFrame();
 }
 
+ModelFile gModelFileForOtherPlayers(FILE_MARIO_MODEL_MG_LUIGI_MODEL_MG_NSBMD);
+NNSG3dResFileHeader *gCharacterSdownAnm;
+NNSG3dResFileHeader **gCharacterAnmTable[3] = {&gCharacterJumpAnm, &gCharacter2jmp1Anm, &gCharacterWjmpAnm};
+s32 gCharacterLaunchVelocityXPerPixel = 0x200;
+s32 gCharacterCount;
+s32 gCharacterLaunchVelocityY = 0x4c00;
+const s32 gCharacterPlayerIndices[4] = {0, 1, 2, 3};
+const s32 gCharacterPlayerIndicesForTwo[4] = {0, 0, 1, 1};
 void MultiCharacter::DrawModelAndIndicator() {
     if (mIsVisible == 0) {
         return;
@@ -689,13 +618,11 @@ Vector *MultiCharacter::GetVelocity() {
 }
 
 BOOL MultiCharacter::IsContactable() {
-    return mHandlerFunc != HandlerForGroup1(HANDLER_ADVANCE_HIDDEN_FROM_IS_CONTACTABLE) &&
-           mHandlerFunc != HandlerForGroup2(HANDLER_ADVANCE_LAUNCH_AFTER_TIMER_FROM_IS_CONTACTABLE) &&
-           mHandlerFunc != HandlerForGroup1(HANDLER_ADVANCE_LOWER_OFFSCREEN_FROM_IS_CONTACTABLE) &&
-           mHandlerFunc != HandlerForGroup2(HANDLER_ADVANCE_TIMER_THEN_RESTART_FROM_IS_CONTACTABLE) &&
-           mHandlerFunc != HandlerForGroup2(HANDLER_ADVANCE_FALL_OUT_THEN_RESTART_FROM_IS_CONTACTABLE) &&
-           mHandlerFunc != HandlerForGroup3(HANDLER_ADVANCE_RISE_OFFSCREEN_FROM_IS_CONTACTABLE) &&
-           mHandlerFunc != HandlerForGroup2(HANDLER_ADVANCE_HIDDEN_TIMER_THEN_APPEAR_FROM_IS_CONTACTABLE);
+    return mHandlerFunc != &MultiCharacter::AdvanceHidden && mHandlerFunc != &MultiCharacter::AdvanceLaunchAfterTimer &&
+           mHandlerFunc != AdvanceLowerOffscreenFunc() && mHandlerFunc != &MultiCharacter::AdvanceTimerThenRestart &&
+           mHandlerFunc != &MultiCharacter::AdvanceFallOutThenRestart &&
+           mHandlerFunc != &MultiCharacter::AdvanceRiseOffscreen &&
+           mHandlerFunc != &MultiCharacter::AdvanceHiddenTimerThenAppear;
 }
 
 BOOL MultiCharacter::TryInitCharacters(s32 playerCount) {
@@ -757,24 +684,17 @@ void StartRiseOrLowerCharactersOffscreen(u8 *riseFlags) {
     }
 }
 
-s32 gAppearPosY = 0x100000;
-s32 gFallsRemaining;
-
 BOOL DoAllCharactersHidden(void) {
     for (s32 characterIndex = 0; characterIndex < gCharacterCount; characterIndex++) {
-        if (gCharacters[characterIndex].mHandlerFunc != MultiCharacter::HandlerForGroup2(HANDLER_ADVANCE_HIDDEN_FROM_DO_ALL_CHARACTERS_HIDDEN)) {
+        if (gCharacters[characterIndex].mHandlerFunc != &MultiCharacter::AdvanceHidden) {
             return FALSE;
         }
     }
     return TRUE;
 }
 
-s32 gCharacterCount;
-s32 gCharacterOffscreenCount;
-const Vec3 gCharacterDrawScale = {0x2000, 0x2000, 0x2000};
-NNSG3dResFileHeader *gCharacterSdownAnm;
+u8 gIsEnding;
 NNSG3dResFileHeader *gCharacterStruggleAnm;
-
 void ShowLocalCharacterIndicator(void) {
     gIsCharacterIndicatorShown = 1;
 }
