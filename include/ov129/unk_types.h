@@ -103,7 +103,7 @@ public:
     void AdvanceMaskSoundAndKindsByOwnByte2();
     void EnterSetAllBitsByteThenMaskKinds2();
     void EnterSetStateByteThenMaskSoundKind();
-    void func_ov129_020badd4();
+    void EnterSetStateByteThenMaskKinds2();
     void EnterSetStateByteThenMaskKinds();
     void EnterKindWithSoundThenStoreBytes();
     void EnterSetAllBitsByteThenMaskKinds();

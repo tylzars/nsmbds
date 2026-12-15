@@ -65,10 +65,10 @@ void MultiSceneStateMachine::StartState(s32 state) {
                                                       &MultiSceneStateMachine::EnterSetStateByteThenMaskKinds,
                                                       &MultiSceneStateMachine::EnterSetStateByteThenMaskKinds,
                                                       &MultiSceneStateMachine::EnterSetStateByteThenMaskKinds,
-                                                      &MultiSceneStateMachine::func_ov129_020badd4,
-                                                      &MultiSceneStateMachine::func_ov129_020badd4,
-                                                      &MultiSceneStateMachine::func_ov129_020badd4,
-                                                      &MultiSceneStateMachine::func_ov129_020badd4,
+                                                      &MultiSceneStateMachine::EnterSetStateByteThenMaskKinds2,
+                                                      &MultiSceneStateMachine::EnterSetStateByteThenMaskKinds2,
+                                                      &MultiSceneStateMachine::EnterSetStateByteThenMaskKinds2,
+                                                      &MultiSceneStateMachine::EnterSetStateByteThenMaskKinds2,
                                                       &MultiSceneStateMachine::EnterSetStateByteThenMaskSoundKind,
                                                       &MultiSceneStateMachine::EnterSetStateByteThenMaskSoundKind,
                                                       &MultiSceneStateMachine::EnterSetStateByteThenMaskSoundKind,
@@ -309,7 +309,7 @@ void MultiSceneStateMachine::EnterSetStateByteThenMaskKinds() {
     mHandlerFunc = &MultiSceneStateMachine::AdvanceMaskSoundAndKindsByOwnByte;
 }
 
-void MultiSceneStateMachine::func_ov129_020badd4() {
+void MultiSceneStateMachine::EnterSetStateByteThenMaskKinds2() {
     SetReservedByte(mState + 47);
     mHandlerFunc = &MultiSceneStateMachine::AdvanceMaskSoundAndKindsByOwnByte2;
 }
