@@ -96,7 +96,7 @@ s32 TitleFlasher::AdvanceOnExecute() {
 }
 
 void TitleFlasher::AdvanceUntilApproach() {
-    if (mCreator->mState != TITLE_SEQUENCE_STATE_LEAVE_HALT_STATE_AFTER_FRAMES) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_LEAVE_HALT_AFTER_FRAMES) {
         return;
     }
     mState = TITLE_FLASHER_STATE_APPROACH;

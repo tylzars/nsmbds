@@ -191,7 +191,7 @@ BOOL LoadMatTextureParamsCallback(void) {
 }
 
 void TitleCharacter::StopOnCreatorHalt() {
-    if (mCreator->mState != TITLE_SEQUENCE_STATE_LEAVE_HALT_STATE_AFTER_FRAMES) {
+    if (mCreator->mState != TITLE_SEQUENCE_STATE_LEAVE_HALT_AFTER_FRAMES) {
         return;
     }
     mMoveSpeed = 0;
@@ -439,9 +439,9 @@ void TitleCharacter::NotifyCreatorAtRightLimit() {
         return;
     }
     if (mCreator->mAlternateSequence == 0) {
-        mCreator->SetState(TITLE_SEQUENCE_STATE_FADE_OUT_OR_MOVE_FIRST_CHARACTER_LEFT_AFTER_FRAMES);
+        mCreator->SetState(TITLE_SEQUENCE_STATE_FADE_OR_MOVE_LEFT_AFTER_FRAMES);
     } else {
-        mCreator->SetState(TITLE_SEQUENCE_STATE_START_LUIGI_MOVING_AFTER_FRAMES);
+        mCreator->SetState(TITLE_SEQUENCE_STATE_LUIGI_MOVE_AFTER_FRAMES);
     }
     SetState(TITLE_CHARACTER_STATE_MOVE_LEFT_ON_CREATOR_STATE);
 }
@@ -691,8 +691,8 @@ void TitleCharacter::AdvanceAroundCircleAndNotifyCreator() {
     mAngle += 0x20;
     if (mAngle >= 0xc000) {
         mAngle = ANGLE_THREE_QUARTER_TURN;
-        if (mCreator->mState < TITLE_SEQUENCE_STATE_REQUEST_TRANSITION_AFTER_FRAMES) {
-            mCreator->SetState(TITLE_SEQUENCE_STATE_REQUEST_TRANSITION_AFTER_FRAMES);
+        if (mCreator->mState < TITLE_SEQUENCE_STATE_TRANSITION_AFTER_FRAMES) {
+            mCreator->SetState(TITLE_SEQUENCE_STATE_TRANSITION_AFTER_FRAMES);
         }
     }
     mPos.x = data_02080304[((u16) (s16) mAngle >> 4) * 2] * 0xf6 + 0xbb000;
@@ -798,7 +798,7 @@ void TitleCharacter::StopAtRightLimitAndNotifyCreator() {
     mRotation.mAngleZ = 0;
     mModel.StartAnimation(0x10, 0);
     SetState(TITLE_CHARACTER_STATE_START_CIRCLE_LUIGI_RUN_ON_CREATOR_STATE);
-    mCreator->SetState(TITLE_SEQUENCE_STATE_PUT_BACKGROUND_TWO_IN_FRONT_AFTER_FRAMES);
+    mCreator->SetState(TITLE_SEQUENCE_STATE_BACKGROUND_TWO_AFTER_FRAMES);
 }
 
 void TitleCharacter::StartCircleLuigiRunOnCreatorState() {

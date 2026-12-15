@@ -203,7 +203,7 @@ void KinojiEntry::AdvanceRandomMotion() {
         if (mWaitFrames > mWaitLimit && mMotionFrames == 0) {
             mWaitFrames = 0;
             mState = KINOJI_ENTRY_STATE_TOWARD_POINT;
-            mMotionKind = KINOJI_ENTRY_MOTION_KIND_SINE_X_THEN_SWAY;
+            mMotionKind = KINOJI_ENTRY_MOTION_KIND_SINE_X_SWAY;
             mAngle = ANGLE_QUARTER_TURN;
             mWaitLimit = (AdvanceRandomAndSetCaller() >> 16 & 0xff) + 0x3c;
             mDirectionSign = mDirectionSign == 1 ? -1 : 1;
@@ -216,7 +216,7 @@ void KinojiEntry::AdvanceRandomMotion() {
 }
 
 void KinojiEntry::AdvanceTowardPoint() {
-    if (mMotionKind == KINOJI_ENTRY_MOTION_KIND_SINE_X_THEN_SWAY) {
+    if (mMotionKind == KINOJI_ENTRY_MOTION_KIND_SINE_X_SWAY) {
         if (ApproachTargetAngle(&mAngle, 0x1000, 0x222)) {
             if (ApproachTargetAngle(&mAngleZ, mAngleZTarget, 0x500)) {
                 mAngleZTarget *= -1;

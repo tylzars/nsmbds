@@ -44,7 +44,7 @@ void ResetTitleSLogo(SLogo *logo) {
     logo->mScale.x = 0x800;
     logo->mScale.y = 0x800;
     logo->mScale.z = 0x800;
-    logo->SetState(S_LOGO_STATE_START_BLEND_ALPHA_ON_CREATOR_STATE);
+    logo->SetState(S_LOGO_STATE_START_BLEND_ON_CREATOR_STATE);
 }
 
 BOOL SLogo::TryCreateModelsOrLocateTexture() {
@@ -94,9 +94,9 @@ void SLogo::AdvanceFadeInThenSetCreatorState() {
     if (mFadeAlpha >= 0x2000) {
         mFadeAlpha = 0x1fff;
         if (mCreator->mAlternateSequence == 0) {
-            mCreator->SetState(TITLE_SEQUENCE_STATE_PUT_BACKGROUND_TWO_IN_FRONT_AFTER_FRAMES);
+            mCreator->SetState(TITLE_SEQUENCE_STATE_BACKGROUND_TWO_AFTER_FRAMES);
         } else {
-            mCreator->SetState(TITLE_SEQUENCE_STATE_MOVE_LUIGI_RIGHT_AFTER_FRAMES);
+            mCreator->SetState(TITLE_SEQUENCE_STATE_LUIGI_RIGHT_AFTER_FRAMES);
         }
         mCreator->mLogo.mExtraLayersShown = 1;
         SetState(2);

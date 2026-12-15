@@ -55,7 +55,7 @@ void ResetTitleKoopajr(TitleKoopajr *koopajr) {
     koopajr->mScale.z = 0x1200;
     koopajr->mMoveSpeed = 0;
     koopajr->mSpeedPerCall = 0;
-    koopajr->SetState(TITLE_KOOPAJR_STATE_HOLD_THEN_START_FIRST_ANIMATION);
+    koopajr->SetState(TITLE_KOOPAJR_STATE_HOLD_FIRST_ANIMATION);
 }
 
 BOOL TitleKoopajr::TryCreateModelsOrLocateTexture() {
@@ -146,7 +146,7 @@ void TitleKoopajr::StopAtLeftLimit() {
         return;
     }
     mMoveSpeed = 0;
-    SetState(TITLE_KOOPAJR_STATE_HOLD_THEN_MOVE_RIGHT);
+    SetState(TITLE_KOOPAJR_STATE_HOLD_MOVE_RIGHT);
 }
 
 void TitleKoopajr::AdvanceHoldThenMoveRight() {
@@ -175,7 +175,7 @@ void TitleKoopajr::AdvanceUntilRightLimit() {
         return;
     }
     mMoveSpeed = 0;
-    SetState(TITLE_KOOPAJR_STATE_HOLD_THEN_START_ORBIT);
+    SetState(TITLE_KOOPAJR_STATE_HOLD_ORBIT);
 }
 
 ProcessKindRecord gTitleKoopajrRecord = {{CreateTitleKoopajr, PROCESS_KIND_TITLE_KOOPAJR, 0x129},

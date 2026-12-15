@@ -27,7 +27,7 @@
 // TITLE_SEQUENCE_STATE_START_SOUND_AFTER_FRAMES.
 #define TTL_BIRD_ENTRY_STATE_INACTIVE 0
 // TtlBirdEntry.mState: adds random amounts to mAngleY until the creator state is
-// TITLE_SEQUENCE_STATE_LEAVE_HALT_STATE_AFTER_FRAMES, then enters state 2.
+// TITLE_SEQUENCE_STATE_LEAVE_HALT_AFTER_FRAMES, then enters state 2.
 #define TTL_BIRD_ENTRY_STATE_UNTIL_HALT 1
 // TtlBirdEntry.mState: approaches 0x333 with mAmplitudeX and adds random amounts to mAngleY until the creator state is
 // TITLE_SEQUENCE_STATE_KOOPAJR_AFTER_FRAMES, then enters state 3.
@@ -144,7 +144,7 @@ void TtlBirdEntry::StartWhenChildrenShown() {
 }
 
 void TtlBirdEntry::AdvanceUntilHalt() {
-    if (gTtlBird->mCreator->mState == TITLE_SEQUENCE_STATE_LEAVE_HALT_STATE_AFTER_FRAMES) {
+    if (gTtlBird->mCreator->mState == TITLE_SEQUENCE_STATE_LEAVE_HALT_AFTER_FRAMES) {
         mState = TTL_BIRD_ENTRY_STATE_UNTIL_SURPRISE;
         gTtlBird->mTtlBirdNsbmdAndNsbca.mFrameIndexCounter.mSpeedPerCall = 0x800;
         return;

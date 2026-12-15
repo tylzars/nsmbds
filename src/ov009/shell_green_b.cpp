@@ -107,7 +107,7 @@ void ShellGreenB::RequestViewOscillationAfterFrames() {
         return;
     }
     mCreator->mViewOscillation.RequestLargest();
-    mCreator->SetState(TITLE_SEQUENCE_STATE_MOVE_FIRST_CHARACTER_RIGHT_AFTER_FRAMES);
+    mCreator->SetState(TITLE_SEQUENCE_STATE_FIRST_CHARACTER_RIGHT_AFTER_FRAMES);
     StartSoundId(SE_AMB_OPDM_BABEL, NULL);
     SetState(3);
 }
