@@ -266,7 +266,7 @@ void PairScene::ResetCardsAndCounters() {
     mIsPromptBlinking = 0;
     mIsPromptShown = 0;
     mPromptBlinkPhase = 0;
-    mState = 0;
+    mState = PAIR_STATE_SETUP_CARDS_AND_ENTER_DEAL;
     mStep = 0;
     mUnk_3384 = 0;
     mTimer = 0;

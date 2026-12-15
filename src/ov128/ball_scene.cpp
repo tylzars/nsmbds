@@ -103,9 +103,9 @@ void BallScene::ResetDrifters() {
         mDrifters[i].mRunRemaining = 0;
         mDrifters[i].mVerticalRemaining = 0;
         mDrifters[i].mIsActive = 0;
-        mDrifters[i].mState = 0;
-        mDrifters[i].mHorizontalStep = 0;
-        mDrifters[i].mVerticalStep = 0;
+        mDrifters[i].mState = DRIFTER_STATE_TO_RANDOM_STATE;
+        mDrifters[i].mHorizontalStep = DRIFTER_HORIZONTAL_STEP_PAUSE;
+        mDrifters[i].mVerticalStep = DRIFTER_VERTICAL_STEP_TO_RANDOM_TARGET;
         mDrifters[i].mIsVisible = 0;
         mDrifters[i].mFirstImage = 0;
         mDrifters[i].mSecondImage = 1;
@@ -117,8 +117,8 @@ void BallScene::ResetDrifters() {
             (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 24 >> 15) << 15);
         mDrifters[i].mIsActive = 1;
         mDrifters[i].mIsVisible = 1;
-        mDrifters[i].mState = 0;
-        mDrifters[i].mHorizontalStep = 0;
+        mDrifters[i].mState = DRIFTER_STATE_TO_RANDOM_STATE;
+        mDrifters[i].mHorizontalStep = DRIFTER_HORIZONTAL_STEP_PAUSE;
         mDrifters[i].mFirstImage = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 5 >> 15;
         u8 secondImage = mDrifters[i].mFirstImage +
                          ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15) + 1;
@@ -138,9 +138,9 @@ void BallScene::AdvanceDrifters() {
                 mDrifters[i].mPosX =
                     ((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) << 15;
                 mDrifters[i].mPosY = mScrollPos.mY - 0x8000;
-                mDrifters[i].mHorizontalStep = 0;
-                mDrifters[i].mState = 0;
-                mDrifters[i].mVerticalStep = 0;
+                mDrifters[i].mHorizontalStep = DRIFTER_HORIZONTAL_STEP_PAUSE;
+                mDrifters[i].mState = DRIFTER_STATE_TO_RANDOM_STATE;
+                mDrifters[i].mVerticalStep = DRIFTER_VERTICAL_STEP_TO_RANDOM_TARGET;
             }
         }
     }
@@ -153,7 +153,7 @@ void BallScene::AdvanceToRandomState(s32 drifterIndex) {
         tableIndex = 1;
     }
     mDrifters[drifterIndex].mState = gDrifterNextState[tableIndex];
-    mDrifters[drifterIndex].mHorizontalStep = 0;
+    mDrifters[drifterIndex].mHorizontalStep = DRIFTER_HORIZONTAL_STEP_PAUSE;
 }
 
 void BallScene::AdvanceFastSteps(s32 drifterIndex) {
@@ -245,7 +245,7 @@ void BallScene::AdvanceFastBrake(s32 drifterIndex) {
             mDrifters[drifterIndex].mVelocityX = 0;
         }
     } else {
-        mDrifters[drifterIndex].mHorizontalStep = 0;
+        mDrifters[drifterIndex].mHorizontalStep = DRIFTER_HORIZONTAL_STEP_PAUSE;
     }
 }
 
@@ -346,7 +346,7 @@ void BallScene::AdvanceSlowBrake(s32 drifterIndex) {
             mDrifters[drifterIndex].mVelocityX = 0;
         }
     } else {
-        mDrifters[drifterIndex].mHorizontalStep = 0;
+        mDrifters[drifterIndex].mHorizontalStep = DRIFTER_HORIZONTAL_STEP_PAUSE;
     }
 }
 
@@ -354,7 +354,7 @@ void BallScene::AdvanceVerticalToRandomTarget(s32 drifterIndex) {
     mDrifters[drifterIndex].mVelocityY = 0;
     mDrifters[drifterIndex].mTargetVelocityY =
         (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 16 >> 15) << 4) + 768;
-    mDrifters[drifterIndex].mVerticalStep = 1;
+    mDrifters[drifterIndex].mVerticalStep = DRIFTER_VERTICAL_STEP_TO_TARGET;
     mDrifters[drifterIndex].mVerticalRemaining =
         (u8) (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 32 >> 15) + 32);
 }
@@ -390,7 +390,7 @@ void BallScene::AdvanceVerticalRemainingThenLower(s32 drifterIndex) {
             mDrifters[drifterIndex].mVelocityY = 256;
         }
     } else {
-        mDrifters[drifterIndex].mVerticalStep = 0;
+        mDrifters[drifterIndex].mVerticalStep = DRIFTER_VERTICAL_STEP_TO_RANDOM_TARGET;
     }
 }
 
@@ -528,17 +528,17 @@ s32 BallScene::AdvanceOnExecute() {
     s32 prevScrollY = mScrollPos.mY;
     s32 maxScrollY = (mRowCount << 16) - 0x1d0000;
     switch (mState) {
-        case 0:
+        case BALL_SCENE_STATE_COUNTDOWN:
             mCountdownRemaining--;
             if (mCountdownRemaining == 60) {
-                mState = 1;
+                mState = BALL_SCENE_STATE_FRAMES_REMAINING;
                 OpenButton(13, 128, 96, 0, -1, 16);
                 StartSound(NCS_SE_SYS_START_COUNT_0);
             } else if (mCountdownRemaining == 120 || mCountdownRemaining == 180 || mCountdownRemaining == 240) {
                 StartSound(NCS_SE_SYS_START_COUNT_1);
             }
             break;
-        case 1: {
+        case BALL_SCENE_STATE_FRAMES_REMAINING: {
             if (mCountdownRemaining > 0) {
                 mCountdownRemaining--;
                 if (mCountdownRemaining == 0) {
@@ -860,7 +860,7 @@ s32 BallScene::DrawObject() {
         DrawNumberWithMatrix(128, 96, countdownNumber, -1, -1, 0x800, 0);
     } else {
         s32 state = mState;
-        if (state == 1 || state == BALL_SCENE_STATE_GOAL_REACHED ||
+        if (state == BALL_SCENE_STATE_FRAMES_REMAINING || state == BALL_SCENE_STATE_GOAL_REACHED ||
             (state == BALL_SCENE_STATE_RESULT_REMAINING && mResultRemaining > 0) ||
             (state == BALL_SCENE_STATE_FAIL_END_FRAMES && mEndFrames <= FRAMES_PER_SECOND)) {
             s32 framesRemaining = mFramesRemaining;
@@ -948,7 +948,7 @@ void BallScene::ResetGame() {
     mElapsedFrames = 0;
     mPieceContact = 0;
     mAllPointsBlocked = 0;
-    mState = 0;
+    mState = BALL_SCENE_STATE_COUNTDOWN;
     mDownTravel = 0;
     mIsFailed = 0;
     ResetDrifters();
@@ -1416,7 +1416,7 @@ void BallScene::ResolveContacts() {
                 emitter->mUnk_68 = (s16) ((mRadius - 0x4000) * 62 / 10 / 60 + 0x1ccc);
                 emitter->mUnk_70 = (s16) ((mRadius - 0x4000) * 45 / 10 / 60 + 0x1800);
             }
-            if (mState == 1) {
+            if (mState == BALL_SCENE_STATE_FRAMES_REMAINING) {
                 StartSoundWithPanFromFixedX(NCS_SE_MGM_SB_CRASH, contactPoint.mX);
                 if (mUpperPieceTouched == 1) {
                     StartSoundWithPanFromFixedX(NCS_SE_MGM_SB_PENGUIN, mUpperPiecePos.mX);
@@ -1425,7 +1425,7 @@ void BallScene::ResolveContacts() {
             }
         }
     } else if (fastContact == 1) {
-        if (mState == 1) {
+        if (mState == BALL_SCENE_STATE_FRAMES_REMAINING) {
             StartSoundWithPanFromFixedX(NCS_SE_MGM_SB_COL, contactPoint.mX);
         }
     }

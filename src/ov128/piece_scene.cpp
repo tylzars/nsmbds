@@ -168,7 +168,7 @@ void PieceScene::ResetForStartCode(s32 startCode) {
     mDealer.StartShuffleThenDeal(4, 4, &mDealSequenceCount);
     mDealer.mMode = DEALER_MODE_READY_WAIT;
     mTimer = 0;
-    mState = 1;
+    mState = PIECE_SCENE_STATE_ENABLE_ENTRY;
     ResetSlots();
     gSignedNumberEnabled = 1;
 }
@@ -245,7 +245,7 @@ s32 PieceScene::AdvanceOnExecute() {
     s32 targetAmount;
     s32 tallyCount;
     switch (mState) {
-        case 1:
+        case PIECE_SCENE_STATE_ENABLE_ENTRY:
             mState++;
             if (mBlinkCycles == 0) {
                 mIsEntryEnabled = 1;
@@ -408,7 +408,7 @@ void Piece::InitWithSlotIndex(s32 slotIndex) {
     mIsShown = 1;
     mSpeedPerCall.mX = 0;
     mSpeedPerCall.mY = 0;
-    mState = 0;
+    mState = PIECE_STATE_TIMER_THEN_MOVE;
     mNextPiece = NULL;
     mPrevPiece = mNextPiece;
 }
@@ -421,7 +421,7 @@ void Piece::StartMoveToSlot(s32 slotIndex) {
         mPos.mX = (112 - ((gPiecesToStartRemaining >> 2) << 1)) << 12;
         mPos.mY = -0x30000;
         gLastVisiblePiece = this;
-        mState = 1;
+        mState = PIECE_STATE_MOVE_TO_SLOT_FROM_OUTSIDE;
     } else if (mState == PIECE_STATE_TIMER_THEN_MOVE) {
         mPos.mX = (112 - ((gPiecesToStartRemaining >> 2) << 1)) << 12;
         mPos.mY = -0x30000;
@@ -546,7 +546,7 @@ void Piece::AdvanceStateAtSlot(s32 slotIndex) {
             StartSound2(NCS_SE_MGM_C_CANCEL);
             gFirstTouchedPiece = NULL;
             return;
-        case 1:
+        case PIECE_STATE_MOVE_TO_SLOT_FROM_OUTSIDE:
         case PIECE_STATE_MOVE_TO_SLOT:
             ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
             ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
@@ -769,7 +769,7 @@ void AdvancePiecesAndRemovePair(void) {
             if (piece == NULL) {
                 return;
             }
-            if (piece->mState == 1) {
+            if (piece->mState == PIECE_STATE_MOVE_TO_SLOT_FROM_OUTSIDE) {
                 piece->AdvanceStateAtSlot(slotIndex);
             }
             slotIndex++;

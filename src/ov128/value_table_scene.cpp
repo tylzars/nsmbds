@@ -812,7 +812,7 @@ void SetLatestValueAndBeatBestIfLive(u32 value) {
     if (gLiveObject == NULL) {
         return;
     }
-    if (gPickedPlainEntryCell.mKind == 5) {
+    if (gPickedPlainEntryCell.mKind == PLAIN_ENTRY_KIND_SIXTIETHS_ROWS) {
         gLiveObject->mLatestValue = value;
         if (GetBestValueIfLive() != 0) {
             if (value >= GetBestValueIfLive()) {
@@ -847,7 +847,7 @@ void SetBestValueAndBeatTopIfLive(u32 value) {
         return;
     }
     gLiveObject->mBestValue = value;
-    if (gPickedPlainEntryCell.mKind == 5) {
+    if (gPickedPlainEntryCell.mKind == PLAIN_ENTRY_KIND_SIXTIETHS_ROWS) {
         if (value == 0) {
             return;
         }
@@ -946,7 +946,7 @@ void SetTableFirstTwoIfLive(s32 firstValue, s32 secondValue) {
 
 s32 ValueTableScene::GetInsertIndexForValue(s32 value) {
     s32 i;
-    if (gPickedPlainEntryCell.mKind == 5) {
+    if (gPickedPlainEntryCell.mKind == PLAIN_ENTRY_KIND_SIXTIETHS_ROWS) {
         if (value <= 0) {
             return -1;
         }

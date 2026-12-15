@@ -485,7 +485,7 @@ void MultiPiece::InitWithSlotIndex(s32 slotIndex) {
     mIsShown = 1;
     mSpeedPerCall.mX = 0;
     mSpeedPerCall.mY = 0;
-    mState = 0;
+    mState = MULTI_PIECE_STATE_TIMER_THEN_MOVE;
     mNextPiece = NULL;
     mPrevPiece = mNextPiece;
 }
@@ -503,8 +503,8 @@ void MultiPiece::StartMoveToSlot(s32 slotIndex) {
             mPos.mY = 294912;
         }
         mPlayerPieces->mLastVisiblePiece = this;
-        mState = 1;
-    } else if (mState == 0) {
+        mState = MULTI_PIECE_STATE_MOVE_FROM_OUTSIDE;
+    } else if (mState == MULTI_PIECE_STATE_TIMER_THEN_MOVE) {
         if (mIsOpponent == 0) {
             mPos.mX = 884736;
             mPos.mY = 294912;
@@ -658,7 +658,7 @@ void MultiPiece::LinkNextPiece(MultiPiece *nextPiece) {
 
 void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
     switch (mState) {
-        case 0:
+        case MULTI_PIECE_STATE_TIMER_THEN_MOVE:
             mTimer--;
             if (mTimer != 0) {
                 return;
@@ -714,7 +714,7 @@ void MultiPiece::AdvanceStateAtSlot(s32 slotIndex) {
                 }
             }
             break;
-        case 1:
+        case MULTI_PIECE_STATE_MOVE_FROM_OUTSIDE:
         case MULTI_PIECE_STATE_MOVE_TO_SLOT:
             ApproachTargetValue(&mPos.mX, mTargetPos.mX, mSpeedPerCall.mX);
             ApproachTargetValue(&mPos.mY, mTargetPos.mY, mSpeedPerCall.mY);
@@ -1039,7 +1039,7 @@ void PlayerPieces::AdvancePieces() {
             if (piece == NULL) {
                 break;
             }
-            if (piece->mState == 1) {
+            if (piece->mState == MULTI_PIECE_STATE_MOVE_FROM_OUTSIDE) {
                 piece->AdvanceStateAtSlot(i);
             }
         }

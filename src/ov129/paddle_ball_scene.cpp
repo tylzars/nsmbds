@@ -205,7 +205,7 @@ s32 PaddleBallScene::DrawObject() {
 
 void PaddleBallScene::ResetForStartCode(s32 startCode) {
     ResetAll();
-    mState = 0;
+    mState = PADDLE_BALL_SCENE_STATE_ENTER_MAIN_STATE;
 }
 
 void PaddleBallScene::ResetAll() {
@@ -234,7 +234,7 @@ void PaddleBallScene::SetPlayerSides() {
 }
 
 void PaddleBallScene::EnterMainState() {
-    mState = 1;
+    mState = PADDLE_BALL_SCENE_STATE_MAIN;
 }
 
 void PaddleBallScene::AdvanceMainState() {
@@ -479,7 +479,7 @@ void PaddleBallScene::AdvanceByStep(s32 ballIndex) {
 void PaddleBallScene::AdvanceMoveThenNextStep(s32 ballIndex) {
     AdvancePosAndHeight(ballIndex);
     mBalls[ballIndex].mHeightOffsetY = 0;
-    mBalls[ballIndex].mStep = 1;
+    mBalls[ballIndex].mStep = PADDLE_BALL_STEP_REFLECTED_MOVE_AND_LAND;
     mBalls[ballIndex].mTimer = 0;
 }
 
@@ -524,7 +524,7 @@ void PaddleBallScene::AdvanceReflectedMoveAndLand(s32 ballIndex) {
     }
     mBalls[ballIndex].mHeightOffsetY = 0;
     mBalls[ballIndex].mState = PADDLE_BALL_STATE_MOVE_AND_LAND;
-    mBalls[ballIndex].mStep = 0;
+    mBalls[ballIndex].mStep = PADDLE_BALL_STEP_MOVE_THEN_NEXT;
     mBalls[ballIndex].mUnk_39 = 1;
     mBalls[ballIndex].mUnk_3a = 0;
 }
@@ -726,7 +726,7 @@ BOOL PaddleBallScene::ReflectOrMissAtPaddles(s32 ballIndex) {
         mBalls[ballIndex].mHeightVelocity = -newHeightVelocity;
         mBalls[ballIndex].mState = PADDLE_BALL_STATE_BY_STEP;
         mBalls[ballIndex].mImageGroup = 0;
-        mBalls[ballIndex].mStep = 0;
+        mBalls[ballIndex].mStep = PADDLE_BALL_STEP_MOVE_THEN_NEXT;
         if (mPlayerSides[gOwnParticipantIndex] != 0) {
             StartSoundWithPanFromFixedX(NCS_SE_VS_THROW_TRP, 0x100000 - mBalls[ballIndex].mPosX);
         } else {
@@ -802,7 +802,7 @@ void PaddleBallScene::ClearPaddleStatus() {
     for (s32 i = 0; i < 2; i++) {
         mPaddles[i].mPresent = 0;
         mPaddles[i].mIsVisible = 0;
-        mPaddles[i].mState = 0;
+        mPaddles[i].mState = PADDLE_STATE_START_DRAG_IF_DOWN;
         mPaddles[i].mTimer = 0;
     }
 }
@@ -811,7 +811,7 @@ void PaddleBallScene::ResetPaddles() {
     for (s32 i = 0; i < 2; i++) {
         mPaddles[i].mPresent = 1;
         mPaddles[i].mIsVisible = 1;
-        mPaddles[i].mState = 0;
+        mPaddles[i].mState = PADDLE_STATE_START_DRAG_IF_DOWN;
         mPaddles[i].mPosX = 0x80000;
         mPaddles[i].mScale = 4096;
         mPaddles[i].mTimer = 0;
@@ -853,7 +853,7 @@ void PaddleBallScene::AdvanceStartDragIfDown(s32 paddleIndex) {
     if (gTouchRecords[paddleIndex].mDown == 0) {
         return;
     }
-    mPaddles[paddleIndex].mState = 1;
+    mPaddles[paddleIndex].mState = PADDLE_STATE_DRAG_UNTIL_RELEASE;
     s32 lineOffset;
     s32 columnOffset;
     if (paddleIndex == 0) {
@@ -880,7 +880,7 @@ void PaddleBallScene::AdvanceStartDragIfDown(s32 paddleIndex) {
 
 void PaddleBallScene::AdvanceDragUntilRelease(s32 paddleIndex) {
     if (gTouchRecords[paddleIndex].mDown == 0) {
-        mPaddles[paddleIndex].mState = 0;
+        mPaddles[paddleIndex].mState = PADDLE_STATE_START_DRAG_IF_DOWN;
         return;
     }
     s32 column;

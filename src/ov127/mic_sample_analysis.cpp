@@ -125,7 +125,7 @@ u8 ComputeMicLevelFromSamples() {
         amplitudeScanIndex = writeIndex - windowSize / 8;
         DC_InvalidateRange(buffer + amplitudeScanIndex, writeIndex);
         for (; amplitudeScanIndex < writeIndex; amplitudeScanIndex++) {
-            if (gAnalysisMicState->mAutoParam.mType == 0) {
+            if (gAnalysisMicState->mAutoParam.mType == MICROPHONE_SAMPLE_TYPE_COPY_BYTES_FIRST) {
                 sampleValue = GetMicSampleAmplitude(ClampMicSampleHalfword((u8) buffer[amplitudeScanIndex]));
             } else {
                 sampleValue = buffer[amplitudeScanIndex];
@@ -144,7 +144,7 @@ u8 ComputeMicLevelFromSamples() {
         amplitudeScanIndex = bufferSize - (windowSize / 8 - writeIndex);
         DC_InvalidateRange(buffer + amplitudeScanIndex, windowSize);
         for (; amplitudeScanIndex < bufferSize; amplitudeScanIndex++) {
-            if (gAnalysisMicState->mAutoParam.mType == 0) {
+            if (gAnalysisMicState->mAutoParam.mType == MICROPHONE_SAMPLE_TYPE_COPY_BYTES_FIRST) {
                 sampleValue = GetMicSampleAmplitude(ClampMicSample((u8) buffer[amplitudeScanIndex]));
             } else {
                 sampleValue = buffer[amplitudeScanIndex];
@@ -161,7 +161,7 @@ u8 ComputeMicLevelFromSamples() {
         }
         DC_InvalidateRange(buffer, writeIndex);
         for (amplitudeScanIndex = 0; amplitudeScanIndex < writeIndex; amplitudeScanIndex++) {
-            if (gAnalysisMicState->mAutoParam.mType == 0) {
+            if (gAnalysisMicState->mAutoParam.mType == MICROPHONE_SAMPLE_TYPE_COPY_BYTES_FIRST) {
                 sampleValue = GetMicSampleAmplitude(ClampMicSample((u8) buffer[amplitudeScanIndex]));
             } else {
                 sampleValue = buffer[amplitudeScanIndex];
@@ -186,7 +186,7 @@ u8 ComputeMicLevelFromSamples() {
         crossingScanIndex = bufferSize - (windowSize - writeIndex);
     }
     for (; crossingScanIndex < bufferSize; crossingScanIndex++) {
-        if (gAnalysisMicState->mAutoParam.mType != 0) {
+        if (gAnalysisMicState->mAutoParam.mType != MICROPHONE_SAMPLE_TYPE_COPY_BYTES_FIRST) {
             sampleValue = buffer[crossingScanIndex] + 127;
         } else {
             sampleValue = ClampMicSample((u8) buffer[crossingScanIndex]);
@@ -238,7 +238,7 @@ u8 ComputeMicLevelFromSamples() {
         tailCrossingIndex = crossingScanIndex;
     }
     for (; crossingScanIndex < writeIndex; crossingScanIndex++) {
-        if (gAnalysisMicState->mAutoParam.mType != 0) {
+        if (gAnalysisMicState->mAutoParam.mType != MICROPHONE_SAMPLE_TYPE_COPY_BYTES_FIRST) {
             sampleValue = buffer[crossingScanIndex] + 127;
         } else {
             sampleValue = ClampMicSample((u8) buffer[crossingScanIndex]);
@@ -288,7 +288,7 @@ u8 ComputeMicLevelFromSamples() {
     gMicLevel = 0;
     hasMatch = 0;
     if (crossingRate > 99) {
-        if (gAnalysisMicState->mAutoParam.mType == 0) {
+        if (gAnalysisMicState->mAutoParam.mType == MICROPHONE_SAMPLE_TYPE_COPY_BYTES_FIRST) {
             GetMicSampleAmplitude(ClampMicSample(*lastAddress));
         }
         clampedRate = crossingRate;

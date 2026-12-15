@@ -579,7 +579,7 @@ void GridScene::ResetRoundState() {
         mIsCellVisible[index] = 0;
         mUnk_2e4a[index] = 0;
     }
-    mState = 0;
+    mState = GRID_STATE_START_TOUCH_COUNTER_AND_ENTER_NEXT;
     mBusyCellCount = 0;
     mStateTimer = 0;
     mUnk_2d82 = 0;
@@ -607,7 +607,7 @@ void GridScene::ResetRoundState() {
     mMarkerTimer = 0;
     mIsMarkerActive = 0;
     mIsMarkerShown = 0;
-    mMarkerStep = 0;
+    mMarkerStep = GRID_MARKER_STEP_RISE;
     mIsSolved = 0;
     mResultScrollFrames = 0;
     DisableOffsetSteps();
@@ -1456,7 +1456,7 @@ void GridScene::AdvanceMarkerLower() {
     }
     mMarkerFrames = 0;
     mMarkerPosY += 0x4000;
-    mMarkerStep = 2;
+    mMarkerStep = GRID_MARKER_STEP_NOP;
 }
 
 void GridScene::NopMarkerStepHandler() {}
@@ -1522,7 +1522,7 @@ void GridScene::AdvanceSmallOffsetStepThenFinish(s32 offsetIndex) {
 }
 
 void GridScene::StartOffsetStepIfStopped() {
-    if (mOffsetSteps[0].mStep != 0) {
+    if (mOffsetSteps[0].mStep != GRID_OFFSET_STEP_NOP) {
         return;
     }
     mOffsetSteps[0].mStep = GRID_OFFSET_STEP_LARGE;

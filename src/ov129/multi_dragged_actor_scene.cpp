@@ -174,7 +174,7 @@ void MultiDraggedActor::Reset(s32 touchIndex, PlaneVector *startPos) {
     mPrevPos.mY = posRef->mY;
     mHomePos.mX = prevPosRef->mX;
     mHomePos.mY = prevPosRef->mY;
-    mState = 1;
+    mState = MULTI_DRAGGED_ACTOR_STATE_CYCLE_IMAGES;
     mImageShownFrames = 0;
     mImageIndex = 0;
     mIsDragging = 0;
@@ -197,7 +197,7 @@ void MultiDraggedActor::AdvanceMoveToTouch() {
         mBlinkRemaining--;
     }
     RefreshTouchPos();
-    if (mState == 1) {
+    if (mState == MULTI_DRAGGED_ACTOR_STATE_CYCLE_IMAGES) {
         if (*(volatile s32 *) &mVelocity.mX != 0 || mVelocity.mY != 0) {
             mPos.mX += mVelocity.mX;
             mPos.mY += mVelocity.mY;
@@ -372,7 +372,7 @@ void MultiDraggedActor::AdvanceState() {
     switch (mState) {
         case MULTI_DRAGGED_ACTOR_STATE_NO_LIVES:
             break;
-        case 1:
+        case MULTI_DRAGGED_ACTOR_STATE_CYCLE_IMAGES:
             mImageShownFrames++;
             if (mImageShownFrames < 8) {
                 return;
@@ -414,10 +414,10 @@ void MultiDraggedActor::AdvanceState() {
                 mState = MULTI_DRAGGED_ACTOR_STATE_NO_LIVES;
             } else {
                 mBlinkRemaining = 240;
-                mState = 0;
+                mState = MULTI_DRAGGED_ACTOR_STATE_HIDDEN_TO_HOME;
             }
             break;
-        case 0:
+        case MULTI_DRAGGED_ACTOR_STATE_HIDDEN_TO_HOME:
             if (mBlinkRemaining > 180) {
                 return;
             }
@@ -428,7 +428,7 @@ void MultiDraggedActor::AdvanceState() {
                 mPrevPos.mX = posRef->mX;
                 mPrevPos.mY = posRef->mY;
             }
-            mState = 1;
+            mState = MULTI_DRAGGED_ACTOR_STATE_CYCLE_IMAGES;
             break;
     }
 }
@@ -465,7 +465,7 @@ void MultiDraggedActor::OffsetPos(const PlaneVector &offset) {
 }
 
 void MultiDraggedActor::StartHurt() {
-    if (mState != 1) {
+    if (mState != MULTI_DRAGGED_ACTOR_STATE_CYCLE_IMAGES) {
         return;
     }
     mLivesRemaining--;
@@ -481,10 +481,10 @@ void MultiDraggedActor::Draw() {
         return;
     }
     switch (mState) {
-        case 0:
+        case MULTI_DRAGGED_ACTOR_STATE_HIDDEN_TO_HOME:
         case MULTI_DRAGGED_ACTOR_STATE_NO_LIVES:
             break;
-        case 1:
+        case MULTI_DRAGGED_ACTOR_STATE_CYCLE_IMAGES:
             DrawEntriesOnLower(gImageEntriesByTouch[mImageIndex + mTouchIndex * 2], mPos.mX / 4096, mPos.mY / 4096, -1,
                                -1);
             break;
@@ -676,7 +676,7 @@ s32 MultiDraggedActorScene::DrawObject() {
     DrawCountdown();
     for (s32 i = 0; i < gPresentParticipantCount; i++) {
         mActors[i].Draw();
-        if (i == gOwnParticipantIndex && mActors[i].mState == 1 && mIsOwnEntryShown == 1) {
+        if (i == gOwnParticipantIndex && mActors[i].mState == MULTI_DRAGGED_ACTOR_STATE_CYCLE_IMAGES && mIsOwnEntryShown == 1) {
             DrawEntryByIndex(gOwnParticipantIndex, mActors[i].mPos.mX / 4096, mActors[i].mPos.mY / 4096 - 32, -1, -1);
             DrawEntriesOnBoth(gParticipantEntries[i], mActors[i].mPos.mX / 4096, mActors[i].mPos.mY / 4096 - 24, -1, 0);
         }
@@ -754,7 +754,7 @@ void MultiDraggedActorScene::ResetForStartCode(s32 startCode) {
     mTrailEntry.mIsRunning = 0;
     mTrailEntry.mScreenGap = GetScreenGap();
     mDropperSequenceIndex = 0;
-    mTrailState = -1;
+    mTrailState = MULTI_DRAGGED_ACTOR_TRAIL_NONE;
     mPlayingDropperSoundId = 0;
 }
 
@@ -791,7 +791,7 @@ void MultiDraggedActorScene::AdvanceRound() {
     for (s32 i = 0; i < gPresentParticipantCount; i++) {
         MultiDraggedActor *actor = &mActors[i];
         actor->AdvanceMoveToTouch();
-        if (mActors[i].mState == 1 && mActors[i].mBlinkRemaining <= 0) {
+        if (mActors[i].mState == MULTI_DRAGGED_ACTOR_STATE_CYCLE_IMAGES && mActors[i].mBlinkRemaining <= 0) {
             for (s32 j = 0; j < 64; j++) {
                 if (mEdgeShots[j].mIsActive != 0 && mEdgeShots[j].IsWithinRadius(&actor->mPos)) {
                     actor->StartHurt();
@@ -802,7 +802,7 @@ void MultiDraggedActorScene::AdvanceRound() {
                     actor->StartHurt();
                 }
             }
-            if (mActors[i].mState == 1) {
+            if (mActors[i].mState == MULTI_DRAGGED_ACTOR_STATE_CYCLE_IMAGES) {
                 AddToCounterIfLive(i, 1);
             }
         }
@@ -892,9 +892,9 @@ void MultiDraggedActorScene::AdvanceRound() {
     do {
         wasSeparated = 0;
         for (s32 i = 0; i < gPresentParticipantCount - 1; i++) {
-            if (mActors[i].mState == 1) {
+            if (mActors[i].mState == MULTI_DRAGGED_ACTOR_STATE_CYCLE_IMAGES) {
                 for (s32 j = i + 1; j < gPresentParticipantCount; j++) {
-                    if (mActors[j].mState == 1) {
+                    if (mActors[j].mState == MULTI_DRAGGED_ACTOR_STATE_CYCLE_IMAGES) {
                         MultiDraggedActor *otherActor = &mActors[j];
                         PlaneVector otherPosCopy = *GetPosPtr(otherActor);
                         PlaneVector otherPosSecondCopy = *GetPosPtr(otherActor);
@@ -1076,7 +1076,7 @@ void MultiDraggedActorScene::AdvanceDropperSequence() {
 
 void MultiDraggedActorScene::AdvanceTrailState() {
     switch (mTrailState) {
-        case -1:
+        case MULTI_DRAGGED_ACTOR_TRAIL_NONE:
             if (mDropperVelocityX == 0) {
                 return;
             }
@@ -1109,7 +1109,7 @@ void MultiDraggedActorScene::AdvanceTrailState() {
         case MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_POSITIVE_X_UNTIL_ENTRY_ENDS:
         case MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_NEGATIVE_X_UNTIL_ENTRY_ENDS:
             if (mTrailEntry.mIsRunning == 0) {
-                mTrailState = -1;
+                mTrailState = MULTI_DRAGGED_ACTOR_TRAIL_NONE;
             }
             break;
     }

@@ -346,7 +346,7 @@ void RoamerTrapScene::ResetRoundState() {
         mRoamers[i].mImageShownFrames = 0;
         mRoamers[i].mReverseTimer = 0;
         mRoamers[i].mIsActive = 0;
-        mRoamers[i].mState = 0;
+        mRoamers[i].mState = ROAMER_STATE_SETUP_THEN_ENTER_MOVE;
         mRoamers[i].mIsLeaving = 0;
         mRoamers[i].mIsVisible = 0;
         mRoamers[i].mPriority = 0;
@@ -1186,7 +1186,7 @@ void RoamerTrapScene::StartIntroActor() {
     mIntroActors[0].mCounter = 0;
     mIntroActors[0].mUnk_1b = 0;
     mIntroActors[0].mSequenceIndex = 0;
-    mIntroActors[0].mStep = 0;
+    mIntroActors[0].mStep = INTRO_ACTOR_STEP_LOWER;
 }
 
 void RoamerTrapScene::AdvanceIntroActor() {
@@ -1252,7 +1252,7 @@ void RoamerTrapScene::AdvanceStandThenEnterLower(s32 actorIndex) {
 }
 
 void RoamerTrapScene::AdvanceLowerThenRise(s32 actorIndex) {
-    if (mIntroActors[actorIndex].mStep == 0) {
+    if (mIntroActors[actorIndex].mStep == INTRO_ACTOR_STEP_LOWER) {
         mIntroActors[actorIndex].mCounter++;
         mIntroActors[actorIndex].mPosY += mIntroActors[actorIndex].mVelocityY;
         mIntroImagePosY += mIntroActors[actorIndex].mVelocityY;
@@ -1265,7 +1265,7 @@ void RoamerTrapScene::AdvanceLowerThenRise(s32 actorIndex) {
         mIntroActors[actorIndex].mCounter = 0;
         mIntroActors[actorIndex].mStep++;
         mIntroActors[actorIndex].mVelocityY = 0;
-    } else if (mIntroActors[actorIndex].mStep == 1) {
+    } else if (mIntroActors[actorIndex].mStep == INTRO_ACTOR_STEP_RISE) {
         mIntroActors[actorIndex].mCounter++;
         if (mIntroActors[actorIndex].mCounter == 16) {
             mIntroActors[actorIndex].mVelocityY = -0x1000;
@@ -1279,7 +1279,7 @@ void RoamerTrapScene::AdvanceLowerThenRise(s32 actorIndex) {
             return;
         }
         mIntroActors[actorIndex].mCounter = 32;
-        mIntroActors[actorIndex].mStep = 0;
+        mIntroActors[actorIndex].mStep = INTRO_ACTOR_STEP_LOWER;
         mIntroActors[actorIndex].mState = INTRO_ACTOR_STATE_TIMER_THEN_END_INTRO;
     }
 }
@@ -1553,7 +1553,7 @@ void RoamerTrapScene::AdvanceStopAndLoadImages(s32 dasherIndex) {
     mDashers[dasherIndex].mIsVisible = 0;
     void *fileData = LoadFileToHeapAndStoreCache(FILE_MG_TERESA_D_2D_MG_TERESA_TEN_NCG_BIN);
     UncompressToHalfwords(fileData, OBJ_VRAM_PTR);
-    mDashers[dasherIndex].mState = 7;
+    mDashers[dasherIndex].mState = DASHER_STATE_NOP;
     FreeBlockIfNotNull(fileData);
 }
 

@@ -188,12 +188,12 @@ s32 MultiFlyerShotScene::AdvanceOnExecute() {
     AdvanceSecondsRemaining();
     EnterEndStateWhenSecondsRunOut();
     switch (mState) {
-        case 0:
-            mState = 1;
+        case MULTI_FLYER_SHOT_SCENE_STATE_SETUP:
+            mState = MULTI_FLYER_SHOT_SCENE_STATE_PLAY;
             G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 1, 9, 11, 5);
             G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 1, 9, 11, 5);
             break;
-        case 1:
+        case MULTI_FLYER_SHOT_SCENE_STATE_PLAY:
             AddShotWhenTimerEnds();
             AdvanceThrownShots();
             StartFlyerWhenBelowLimit();
@@ -250,7 +250,7 @@ s32 MultiFlyerShotScene::DrawObject() {
 }
 
 void MultiFlyerShotScene::ResetForStartCode(s32 startCode) {
-    mState = 0;
+    mState = MULTI_FLYER_SHOT_SCENE_STATE_SETUP;
     mRoundIndex = 0;
     if ((u32) mRoundIndex > 0x270e) {
         mRoundIndex = 0x270e;
@@ -271,7 +271,7 @@ void MultiFlyerShotScene::ResetPoolsAndTimers() {
     s32 i;
     s32 j;
     s32 k;
-    mState = 0;
+    mState = MULTI_FLYER_SHOT_SCENE_STATE_SETUP;
     for (i = 0; i < 10; i++) {
         mScorePopups[i].mPosX = 0;
         mScorePopups[i].mPosY = 0;
@@ -288,7 +288,7 @@ void MultiFlyerShotScene::ResetPoolsAndTimers() {
         mShots[j].mAimAngle = 0;
         mShots[j].mUnk_36 = 0;
         mShots[j].mIsActive = 0;
-        mShots[j].mState = 0;
+        mShots[j].mState = SHOT_STATE_UNTIL_GRABBED_THEN_ENTER_DRAG;
         mShots[j].mIsShown = 0;
     }
     for (k = 0; k < 10; k++) {
@@ -317,7 +317,7 @@ void MultiFlyerShotScene::AddShotWhenTimerEnds() {
                     if (!mShots[j].mIsActive) {
                         mShots[j].mIsActive = 1;
                         mShots[j].mIsShown = 1;
-                        mShots[j].mState = 0;
+                        mShots[j].mState = SHOT_STATE_UNTIL_GRABBED_THEN_ENTER_DRAG;
                         mShots[j].mAcceleration = 0;
                         mShots[j].mWasReflected = 0;
                         mShots[j].mPosX = 0x80000;
@@ -1026,7 +1026,7 @@ void MultiFlyerShotScene::EnterEndStateWhenSecondsRunOut() {
     if (mSecondsRemaining != 0) {
         return;
     }
-    if (mState != 1) {
+    if (mState != MULTI_FLYER_SHOT_SCENE_STATE_PLAY) {
         return;
     }
     mState = MULTI_FLYER_SHOT_SCENE_STATE_COUNT_END_TIMER;
@@ -1094,8 +1094,8 @@ void MultiFlyerShotScene::DrawBursts() {
 void MultiFlyerShotScene::ClearFlyers() {
     for (s32 i = 0; i < 10; i++) {
         mFlyers[i].mIsActive = 0;
-        mFlyers[i].mState = 0;
-        mFlyers[i].mStep = 0;
+        mFlyers[i].mState = MULTI_FLYER_STATE_ENTER_RANDOM_PATTERN;
+        mFlyers[i].mStep = MULTI_FLYER_STEP_START;
         mFlyers[i].mIsShown = 0;
     }
 }
@@ -1126,8 +1126,8 @@ void MultiFlyerShotScene::StartFlyerWhenBelowLimit() {
         if (!mFlyers[i].mIsActive) {
             mFlyers[i].mIsShown = 0;
             mFlyers[i].mIsActive = 1;
-            mFlyers[i].mState = 0;
-            mFlyers[i].mStep = 0;
+            mFlyers[i].mState = MULTI_FLYER_STATE_ENTER_RANDOM_PATTERN;
+            mFlyers[i].mStep = MULTI_FLYER_STEP_START;
             mFlyers[i].mPlayingSoundId = 0;
             mFlyerTimer = 32;
             u8 bonusIndex = MULTI_FLYER_BONUS_INDEX_NONE;
@@ -1568,7 +1568,7 @@ void MultiFlyerShotScene::ClearBonuses() {
     for (s32 i = 0; i < 8; i++) {
         mBonuses[i].mIsActive = 0;
         mBonuses[i].mIsShown = 0;
-        mBonuses[i].mState = 0;
+        mBonuses[i].mState = BONUS_STATE_SHOW_AND_ENTER_FOLLOW;
     }
 }
 
@@ -1577,7 +1577,7 @@ u8 MultiFlyerShotScene::AddBonus(s32 flyerIndex) {
         if (!mBonuses[i].mIsActive) {
             mBonuses[i].mIsActive = 1;
             mBonuses[i].mIsShown = 0;
-            mBonuses[i].mState = 0;
+            mBonuses[i].mState = BONUS_STATE_SHOW_AND_ENTER_FOLLOW;
             mBonuses[i].mFlyerIndex = flyerIndex;
             return i;
         }
@@ -1699,7 +1699,7 @@ void MultiFlyerShotScene::AdvanceFloatAwayThenAddBonus(s32 bonusIndex) {
     if (exitSide == 0) {
         return;
     }
-    if (mState != 1) {
+    if (mState != MULTI_FLYER_SHOT_SCENE_STATE_PLAY) {
         return;
     }
     if (exitSide & 1) {
@@ -1749,7 +1749,7 @@ u8 MultiFlyerShotScene::AddFlyerMarker(s32 flyerIndex) {
             mFlyerMarkers[i].mIsActive = 1;
             mFlyerMarkers[i].mFlyerIndex = flyerIndex;
             mFlyerMarkers[i].mAngle = 0x1800;
-            mFlyerMarkers[i].mState = 0;
+            mFlyerMarkers[i].mState = FLYER_MARKER_STATE_FOLLOW_FLYER_AND_REFRESH_TILT;
             mFlyerMarkers[i].mTiltEaseState = 0;
             mFlyerMarkers[i].mIsShown = 0;
             markerIndex = i;

@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+#define PLAYER_CYCLE_TIMER_IDLE -1
+
 class PlayerCycle {
 public:
     PlayerCycle();

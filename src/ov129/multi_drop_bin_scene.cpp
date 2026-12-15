@@ -53,6 +53,9 @@
 #define MULTI_DROP_BIN_DROP_MIN_POS_X 0x8000
 // MultiDropBinScene.mDrops[].mPosX: the drop reverses its mVelocityX at these side limits.
 #define MULTI_DROP_BIN_DROP_MAX_POS_X 0xf8000
+#define MULTI_DROP_BIN_STEP_WAIT_FOR_TOUCH 0
+#define MULTI_DROP_BIN_STEP_TOUCHED_UNTIL_DONE 1
+#define MULTI_DROP_BIN_STEP_NEXT_PLAYER 2
 #include "code_02067258.h"
 #include "ov127/climb_decor_marker_entries.h"
 #include "ov127/drop_bin_actor_image_clear_entries.h"
@@ -221,7 +224,7 @@ void MultiDropBinScene::ResetForStartCode(s32 startCode) {
     InitBins();
     InitActor();
     InitSpinner();
-    mState = 0;
+    mState = MULTI_DROP_BIN_SCENE_STATE_NOP;
 }
 
 void MultiDropBinScene::NopHandler() {}
@@ -369,7 +372,7 @@ void MultiDropBinScene::ResetAllRecords() {
         mDrops[i].mTimer = 0;
         mDrops[i].mImageShownFrames = 0;
         mDrops[i].mTargetRow = 0;
-        mDrops[i].mState = 0;
+        mDrops[i].mState = MULTI_DROP_STATE_TIMER_THEN_FALL;
         mDrops[i].mIsShown = 0;
         mDrops[i].mIsActive = 0;
         mDrops[i].mImageIndex = 0;
@@ -380,7 +383,7 @@ void MultiDropBinScene::ResetAllRecords() {
     for (j = 0; j < 24; j++) {
         mBins[j].mPosX = 0;
         mBins[j].mPosY = 0;
-        mBins[j].mState = 0;
+        mBins[j].mState = MULTI_BIN_STATE_IMAGE_AND_TOUCH;
         mBins[j].mIsActive = 0;
         mBins[j].mIsShown = 0;
         mBins[j].mDropCount = 0;
@@ -397,7 +400,7 @@ void MultiDropBinScene::ResetAllRecords() {
     }
     mAreDropsInitialized = 0;
     mDropKind = 0;
-    mState = 0;
+    mState = MULTI_DROP_BIN_SCENE_STATE_NOP;
     mTimer = 0;
     mIsActorCycleBlocked = 0;
     ResetActorFlags();
@@ -762,7 +765,7 @@ void MultiDropBinScene::AdvanceBinImageAndHandleTouch(s32 binIndex) {
     if (mState != MULTI_DROP_BIN_SCENE_STATE_DROPS_BINS_UNTIL_ALL_TOUCHED) {
         return;
     }
-    if (mStep != 0) {
+    if (mStep != MULTI_DROP_BIN_STEP_WAIT_FOR_TOUCH) {
         return;
     }
     u8 touchPlayer = mCurrentPlayer;
@@ -781,7 +784,7 @@ void MultiDropBinScene::AdvanceBinImageAndHandleTouch(s32 binIndex) {
         return;
     }
     mButtonTouchCount = 0;
-    mStep = 1;
+    mStep = MULTI_DROP_BIN_STEP_TOUCHED_UNTIL_DONE;
     ShowTouchMarkerAtTouch(mCurrentPlayer);
     if (mBins[binIndex].mDropCount != 0) {
         mBins[binIndex].mState = MULTI_BIN_STATE_JUMP;
@@ -828,7 +831,7 @@ void MultiDropBinScene::AdvanceBinJump(s32 binIndex) {
     if (mBins[binIndex].mDropCount == mBins[binIndex].mReleasedCount) {
         mBins[binIndex].mState = MULTI_BIN_STATE_TIMER_THEN_START_COUNT_NUMBER;
         mBins[binIndex].mTimer = 16;
-        mStep = 2;
+        mStep = MULTI_DROP_BIN_STEP_NEXT_PLAYER;
     } else {
         mBins[binIndex].mVelocityY = -0x3000;
         StartDropRiseFromBin(binIndex);
@@ -853,7 +856,7 @@ void MultiDropBinScene::AdvanceBinTimerThenFinishStep(s32 binIndex) {
     }
     mBins[binIndex].mState = MULTI_BIN_STATE_CLEAR_ACTIVE;
     mBins[binIndex].mIsShown = 0;
-    mStep = 2;
+    mStep = MULTI_DROP_BIN_STEP_NEXT_PLAYER;
 }
 
 void MultiDropBinScene::ClearBinActive(s32 binIndex) {
@@ -1038,7 +1041,7 @@ void MultiDropBinScene::AdvanceActorCycleThenTimer(s32 actorIndex) {
         mActors[actorIndex].mSequenceIndex &= MULTI_ACTOR_CYCLE_SEQUENCE_MASK;
     }
     mActors[actorIndex].mImageIndex = gMultiActorCycleImages[mActors[actorIndex].mSequenceIndex];
-    if (mState >= 4) {
+    if (mState >= MULTI_DROP_BIN_SCENE_STATE_TIMER_THEN_BLANK_BIN_TILES) {
         return;
     }
     if (mActors[actorIndex].mTimer != 0) {
@@ -1121,7 +1124,7 @@ void MultiDropBinScene::InitSpinner() {
     mSpinnerBlock.mSpinners[0].mIsActive = 1;
     mSpinnerBlock.mSpinners[0].mIsShown = 1;
     mSpinnerBlock.mSpinners[0].mImageIndex = 0;
-    mSpinnerBlock.mSpinners[0].mState = 0;
+    mSpinnerBlock.mSpinners[0].mState = MULTI_SPINNER_STATE_NOP;
     mSpinnerBlock.mSpinners[0].mAngle = 0;
     mSpinnerBlock.mSpinners[0].mPosX = 0x97000;
     mSpinnerBlock.mSpinners[0].mPosY = -0x46000;
@@ -1231,7 +1234,7 @@ void MultiDropBinScene::AddPenalty(s32 leftPos, s32 topPos, s32 playerIndex) {
             mPenalties[i].mUnk_08 = -4096;
             mPenalties[i].mPlayerIndex = playerIndex;
             mPenalties[i].mTimer = 16;
-            mPenalties[i].mState = 0;
+            mPenalties[i].mState = PENALTY_STATE_FIRST_TIMER;
             mPenalties[i].mRemovalsRemaining = PENALTY_REMOVAL_COUNT;
             mPenalties[i].mRemoveFrames = 0;
             return;
@@ -1242,13 +1245,13 @@ void MultiDropBinScene::AddPenalty(s32 leftPos, s32 topPos, s32 playerIndex) {
 void MultiDropBinScene::AdvancePenalties() {
     for (s32 i = 0; i < 16; i++) {
         if (mPenalties[i].mIsActive != 0) {
-            if (mPenalties[i].mState == 0) {
+            if (mPenalties[i].mState == PENALTY_STATE_FIRST_TIMER) {
                 mPenalties[i].mTimer--;
                 if ((s16) mPenalties[i].mTimer <= 0) {
                     mPenalties[i].mTimer = 48;
                     mPenalties[i].mState++;
                 }
-            } else if (mPenalties[i].mState == 1) {
+            } else if (mPenalties[i].mState == PENALTY_STATE_SECOND_TIMER) {
                 mPenalties[i].mTimer--;
                 if ((s16) mPenalties[i].mTimer <= 0) {
                     mPenalties[i].mTimer = 0;
@@ -1331,7 +1334,7 @@ void MultiDropBinScene::AdvanceButtons() {
         if (mButtons[i].mIsEnabled != 0) {
             if (mButtons[i].mIsTouched == 0) {
                 if (mButtons[i].mIsEnabled != 0 && mCurrentPlayer == i &&
-                    mState == MULTI_DROP_BIN_SCENE_STATE_DROPS_BINS_UNTIL_ALL_TOUCHED && mStep == 0) {
+                    mState == MULTI_DROP_BIN_SCENE_STATE_DROPS_BINS_UNTIL_ALL_TOUCHED && mStep == MULTI_DROP_BIN_STEP_WAIT_FOR_TOUCH) {
                     BOOL isPressed = FALSE;
                     if (gTouchRecords[mCurrentPlayer].mDown != 0 && gTouchRecords[mCurrentPlayer].mDownChanged != 0) {
                         isPressed = TRUE;
@@ -1351,7 +1354,7 @@ void MultiDropBinScene::AdvanceButtons() {
                             if (mButtonTouchCount < gPresentParticipantCount) {
                                 OpenButton(TOUCH_BUTTON_KIND_PLAYER_PASS, 128, 80, 0, -1, 16);
                             }
-                            mStep = 1;
+                            mStep = MULTI_DROP_BIN_STEP_TOUCHED_UNTIL_DONE;
                             mButtons[i].mIsTouched++;
                             mButtons[i].mTouchedFrames = 0;
                         }
@@ -1368,7 +1371,7 @@ void MultiDropBinScene::AdvanceButtons() {
                     if (i == gOwnParticipantIndex) {
                         gSubDispcntFlags = gSubDispcntFlags & ~1;
                     }
-                    mStep = 2;
+                    mStep = MULTI_DROP_BIN_STEP_NEXT_PLAYER;
                 }
             }
         }
@@ -1393,24 +1396,24 @@ s32 MultiDropBinScene::NopAlwaysZero() {
 
 void MultiDropBinScene::ResetCurrentPlayer() {
     mCurrentPlayer = mFirstPlayer;
-    mStep = 0;
+    mStep = MULTI_DROP_BIN_STEP_WAIT_FOR_TOUCH;
 }
 
 void MultiDropBinScene::AdvanceNextPlayerAfterStepFrames() {
     if (mState != MULTI_DROP_BIN_SCENE_STATE_DROPS_BINS_UNTIL_ALL_TOUCHED) {
         return;
     }
-    if (mStep == 1) {
+    if (mStep == MULTI_DROP_BIN_STEP_TOUCHED_UNTIL_DONE) {
         mStepFrames = 0;
     }
-    if (mStep != 2) {
+    if (mStep != MULTI_DROP_BIN_STEP_NEXT_PLAYER) {
         return;
     }
     if (mStepFrames < 32) {
         mStepFrames++;
         return;
     }
-    mStep = 0;
+    mStep = MULTI_DROP_BIN_STEP_WAIT_FOR_TOUCH;
     HideTouchMarker(mCurrentPlayer);
     do {
         mCurrentPlayer++;

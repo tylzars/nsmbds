@@ -10,6 +10,10 @@ class Process;
 
 class MultiMissileScene;
 
+#define MULTI_DRAGGED_ACTOR_STATE_HIDDEN_TO_HOME 0
+
+#define MULTI_DRAGGED_ACTOR_STATE_CYCLE_IMAGES 1
+
 #define MULTI_DRAGGED_ACTOR_STATE_HURT_TIMER_THEN_SOUND 2
 
 #define MULTI_DRAGGED_ACTOR_STATE_HURT_IMAGES 3
@@ -91,6 +95,8 @@ public:
 class MultiDraggedActorScene;
 
 typedef void (MultiDraggedActorScene::*MultiDraggedActorSceneHandlerFn)();
+
+#define MULTI_DRAGGED_ACTOR_TRAIL_NONE -1
 
 #define MULTI_DRAGGED_ACTOR_SCENE_TRAIL_STATE_POSITIVE_X_START 0
 

@@ -69,6 +69,16 @@
 #include "code_02066e98.h"
 #include "code_01ffa438.h"
 
+#define MULTI_FIND_STATE_START_CURTAINS 0
+#define MULTI_FIND_STATE_PLACE_PIECES 1
+#define MULTI_FIND_STATE_ADVANCE_PIECES 2
+#define MULTI_FIND_STATE_RESULT 3
+#define MULTI_FIND_WINDOW_STATE_RESET 0
+#define MULTI_FIND_WINDOW_STATE_GROW 1
+#define MULTI_FIND_PENALTY_POPUP_STEP_RISE 0
+#define MULTI_FIND_CORRECT_POPUP_STEP_RISE 0
+#define MULTI_FIND_CORRECT_POPUP_STEP_TIMER 1
+
 enum {
     HANDLER_ADVANCE_PIECE_BLINK,
     HANDLER_ADVANCE_CURTAIN_MOVE_STEP,
@@ -239,7 +249,7 @@ s32 MultiFindScene::TryInitOnCreate() {
     mEntriesAndCounters.mIsSigned = 1;
     mPatternIndex = 255;
     RefreshPatternIndex();
-    mState = 0;
+    mState = MULTI_FIND_STATE_START_CURTAINS;
     FreeBlockIfNotNull(bg3Chars);
     SetScreenGap(48);
     mSecondsRemaining = 30;
@@ -280,7 +290,7 @@ void MultiFindScene::ResetForStartCode(s32 startCode) {
     RemoveButtonsOfKind(47);
     ResetRoundState();
     RefreshPatternIndex();
-    mState = 0;
+    mState = MULTI_FIND_STATE_START_CURTAINS;
     mStartTimer = 2;
     gMainDispcntFlags |= 4;
     gSubDispcntFlags &= ~4;
@@ -292,7 +302,7 @@ void MultiFindScene::AdvanceStartTimerThenStartCurtains() {
         return;
     }
     StartCurtains();
-    mState = 1;
+    mState = MULTI_FIND_STATE_PLACE_PIECES;
     RefreshTargetKindAndTiles();
 }
 
@@ -302,7 +312,7 @@ void MultiFindScene::PlacePiecesAndAdvanceCurtains() {
         return;
     }
     if (mIsLayoutReady != 0) {
-        mState = 2;
+        mState = MULTI_FIND_STATE_ADVANCE_PIECES;
         mUnk_1387 = 0;
     }
 }
@@ -415,7 +425,7 @@ void MultiFindScene::ResetRoundState() {
     mCircleWindow[0].mIsActive = 0;
     mCircleCenterX = 0;
     mCircleCenterY = 0;
-    mCircleWindow[0].mState = 0;
+    mCircleWindow[0].mState = MULTI_FIND_WINDOW_STATE_RESET;
     mCircleWindow[0].mRadius = 0;
     for (s32 i = 0; i < 13; i++) {
         for (s32 j = 0; j < 9; j++) {
@@ -756,7 +766,7 @@ void MultiFindScene::StartResult(s32 isCorrect) {
     mTargetX = mPosX[mTargetNumberOrPlacedCount - 1] >> 12;
     mTargetY = mPosY[mTargetNumberOrPlacedCount - 1] >> 12;
     mIsTargetKindShown = 1;
-    mState = 3;
+    mState = MULTI_FIND_STATE_RESULT;
     mResultTimer = 128;
     s32 roundRemainder = mRoundIndex;
     while (roundRemainder >= 5) {
@@ -770,7 +780,7 @@ void MultiFindScene::StartResult(s32 isCorrect) {
     }
     mIsCorrect = isCorrect;
     StartAndEnableCircleWindow();
-    mCircleWindow[0].mState = 1;
+    mCircleWindow[0].mState = MULTI_FIND_WINDOW_STATE_GROW;
 }
 
 void MultiFindScene::AdvancePieces() {
@@ -1013,7 +1023,7 @@ void MultiFindScene::DrawTargetKind() {
 void MultiFindScene::AdvancePenaltyPopups() {
     for (s32 popupIndex = 0; popupIndex < 16; popupIndex++) {
         if (mPenaltyPopups[popupIndex].mIsActive != 0) {
-            if (mPenaltyPopups[popupIndex].mStep == 0) {
+            if (mPenaltyPopups[popupIndex].mStep == MULTI_FIND_PENALTY_POPUP_STEP_RISE) {
                 if (mPenaltyPopups[popupIndex].mTimer != 0) {
                     mPenaltyPopups[popupIndex].mTimer--;
                     if ((s16) mPenaltyPopups[popupIndex].mTimer < 0) {
@@ -1040,7 +1050,7 @@ void MultiFindScene::AdvancePenaltyPopups() {
 }
 
 void MultiFindScene::DrawPieces() {
-    if (mState == 0) {
+    if (mState == MULTI_FIND_STATE_START_CURTAINS) {
         return;
     }
     for (s32 pieceIndex = 0; pieceIndex < 120; pieceIndex++) {
@@ -1081,7 +1091,7 @@ void MultiFindScene::AdvanceSecondsRemaining() {
 }
 
 void MultiFindScene::DrawSecondsRemaining() {
-    if (mState < 2) {
+    if (mState < MULTI_FIND_STATE_ADVANCE_PIECES) {
         return;
     }
     DrawMatrixEntryOnUpperAsIs(gMultiEntryLists[3], 128, 16, NULL);
@@ -1275,7 +1285,7 @@ void MultiFindScene::AdvanceCorrectPopup() {
     if (mCorrectPopup.mIsActive == 0) {
         return;
     }
-    if (mCorrectPopup.mStep == 0) {
+    if (mCorrectPopup.mStep == MULTI_FIND_CORRECT_POPUP_STEP_RISE) {
         mCorrectPopup.mPosY += mCorrectPopup.mVelocityY;
         mCorrectPopup.mVelocityY -= 0x100;
         if (mCorrectPopup.mCounter != 0) {
@@ -1287,7 +1297,7 @@ void MultiFindScene::AdvanceCorrectPopup() {
             mCorrectPopup.mCounter = 64;
             mCorrectPopup.mStep++;
         }
-    } else if (mCorrectPopup.mStep == 1) {
+    } else if (mCorrectPopup.mStep == MULTI_FIND_CORRECT_POPUP_STEP_TIMER) {
         if (mCorrectPopup.mCounter != 0) {
             mCorrectPopup.mCounter--;
             if ((s32) mCorrectPopup.mCounter < 0) {
@@ -1318,7 +1328,7 @@ void MultiFindScene::StartAndEnableCircleWindow() {
     mCircleWindow[0].mIsActive = 1;
     mCircleCenterX = 0x80000;
     mCircleCenterY = 0x60000;
-    mCircleWindow[0].mState = 0;
+    mCircleWindow[0].mState = MULTI_FIND_WINDOW_STATE_RESET;
     mCircleWindow[0].mRadius = 0x40000;
     mCircleWindow[0].mUnk_04 = 0x1000;
     gShownWindowEdgeTableIndex = 0;

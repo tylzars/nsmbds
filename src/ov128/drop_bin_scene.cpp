@@ -182,7 +182,7 @@ void DropBinScene::ResetForStartCode(s32 startCode) {
     InitActor();
     InitSpinner();
     mTopValueAtStart = GetTopValueIfLive();
-    mState = 0;
+    mState = DROP_BIN_SCENE_STATE_NOP;
 }
 
 void DropBinScene::NopHandler() {}
@@ -343,7 +343,7 @@ void DropBinScene::ResetAllRecords() {
         mDrops[i].mTimer = 0;
         mDrops[i].mImageShownFrames = 0;
         mDrops[i].mTargetRow = 0;
-        mDrops[i].mState = 0;
+        mDrops[i].mState = DROP_STATE_TIMER_THEN_FALL;
         mDrops[i].mIsShown = 0;
         mDrops[i].mIsActive = 0;
         mDrops[i].mImageIndex = 0;
@@ -354,7 +354,7 @@ void DropBinScene::ResetAllRecords() {
     for (j = 0; j < 24; j++) {
         mBins[j].mPosX = 0;
         mBins[j].mPosY = 0;
-        mBins[j].mState = 0;
+        mBins[j].mState = BIN_STATE_IMAGE_AND_TOUCH;
         mBins[j].mIsActive = 0;
         mBins[j].mIsShown = 0;
         mBins[j].mDropCount = 0;
@@ -375,7 +375,7 @@ void DropBinScene::ResetAllRecords() {
         mCountNumbers[countNumberIndex].mIsActive = 0;
         mCountNumbers[countNumberIndex].mIsShown = 0;
     }
-    mState = 0;
+    mState = DROP_BIN_SCENE_STATE_NOP;
     mTimer = 0;
     mDoesAmountBeatTopValue = 0;
     mUnk_315e = 0;
@@ -801,7 +801,7 @@ void DropBinScene::AdvanceCatchUpCount() {
 }
 
 void DropBinScene::DrawShownAmountRow() {
-    if (mState < 2) {
+    if (mState < DROP_BIN_SCENE_STATE_DROPS_BINS_UNTIL_ALL_TOUCHED) {
         return;
     }
     DrawEntriesOnUpper(gOamSourceEntries[4], 128, 76, -1, -1);
@@ -812,7 +812,7 @@ void DropBinScene::DrawShownAmountRow() {
 }
 
 void DropBinScene::DrawTopValueRow() {
-    if (mState < 2) {
+    if (mState < DROP_BIN_SCENE_STATE_DROPS_BINS_UNTIL_ALL_TOUCHED) {
         return;
     }
     DrawEntriesOnUpper(gOamSourceEntries[8], 128, 12, -1, -1);
@@ -1069,7 +1069,7 @@ void DropBinScene::InitSpinner() {
     mSpinners[0].mIsActive = 1;
     mSpinners[0].mIsShown = 1;
     mSpinners[0].mImageIndex = 0;
-    mSpinners[0].mState = 0;
+    mSpinners[0].mState = SPINNER_STATE_NOP;
     mSpinners[0].mAngle = 0;
     mSpinners[0].mPosX = 0x97000;
     mSpinners[0].mPosY = -0x46000;

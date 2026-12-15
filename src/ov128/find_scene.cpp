@@ -68,12 +68,24 @@ enum {
 #define FIND_STATE_ADVANCE_PIECES 2
 // FindRound.mState: advance the result.
 #define FIND_STATE_RESULT 3
+// FindCurtain.mState: start the slide.
+#define FIND_CURTAIN_STATE_START_SLIDE 0
+// FindCurtain.mState: move one step.
+#define FIND_CURTAIN_STATE_MOVE_STEP 1
 // FindCurtain.mState: move to the center, counting mMoveFrames (sound at frame 26).
 #define FIND_CURTAIN_STATE_TO_CENTER_TIMED 2
 // FindRound.mPieceState: the piece enters the movement given by the pattern.
 #define FIND_PIECE_STATE_ENTER_MOVEMENT 0
 // FindRound.mPieceState: the piece blinks after a wrong touch.
 #define FIND_PIECE_STATE_BLINK 9
+// FindCircleWindow.mState: enable the circle window.
+#define FIND_WINDOW_STATE_ENABLE 0
+// FindPenaltyPopup.mStep: rise while the timer runs down.
+#define FIND_PENALTY_POPUP_STEP_RISE_THEN_TIMER 0
+// FindCorrectPopup.mStep: rise while the counter runs down.
+#define FIND_CORRECT_POPUP_STEP_RISE_THEN_TIMER 0
+// FindCorrectPopup.mStep: count down, then give the seconds.
+#define FIND_CORRECT_POPUP_STEP_TIMER_THEN_GIVE 1
 
 static inline BOOL IsConnectionStateNotEightOrStepZero() {
     return gConnectionState != CONNECTION_STATE_NOP_HANDLER || gConnectionStep == 0;
@@ -361,7 +373,7 @@ void FindScene::ResetRoundState() {
     mCircleWindow[0].mIsActive = 0;
     mCircleCenterX = 0;
     mCircleCenterY = 0;
-    mCircleWindow[0].mState = 0;
+    mCircleWindow[0].mState = FIND_WINDOW_STATE_ENABLE;
     mCircleWindow[0].mRadius = 0;
     for (cellX = 0; cellX < 13; cellX++) {
         for (cellY = 0; cellY < 9; cellY++) {
@@ -944,7 +956,7 @@ void FindScene::AddPenaltyPopup(s32 pieceIndex) {
             mPenaltyPopups[popupIndex].mPosX = mRound.mPosX[pieceIndex];
             mPenaltyPopups[popupIndex].mPosY = mRound.mPosY[pieceIndex];
             mPenaltyPopups[popupIndex].mVelocityY = 0x1100;
-            mPenaltyPopups[popupIndex].mStep = 0;
+            mPenaltyPopups[popupIndex].mStep = FIND_PENALTY_POPUP_STEP_RISE_THEN_TIMER;
             mRound.mSecondsRemaining -= 10;
             if ((s16) mRound.mSecondsRemaining < 0) {
                 mRound.mSecondsRemaining = 0;
@@ -957,7 +969,7 @@ void FindScene::AddPenaltyPopup(s32 pieceIndex) {
 void FindScene::AdvancePenaltyPopups() {
     for (s32 popupIndex = 0; popupIndex < 16; popupIndex++) {
         if (mPenaltyPopups[popupIndex].mIsActive != 0) {
-            if (mPenaltyPopups[popupIndex].mStep == 0) {
+            if (mPenaltyPopups[popupIndex].mStep == FIND_PENALTY_POPUP_STEP_RISE_THEN_TIMER) {
                 if (mPenaltyPopups[popupIndex].mTimer != 0) {
                     mPenaltyPopups[popupIndex].mTimer--;
                     if ((s16) mPenaltyPopups[popupIndex].mTimer < 0) {
@@ -1056,7 +1068,7 @@ void FindScene::DrawSecondsRemaining() {
 void FindScene::StartCurtains() {
     for (s32 curtainIndex = 0; curtainIndex < 2; curtainIndex++) {
         mCurtains[curtainIndex].mIsActive = 1;
-        mCurtains[curtainIndex].mState = 0;
+        mCurtains[curtainIndex].mState = FIND_CURTAIN_STATE_START_SLIDE;
         mCurtains[curtainIndex].mTimer = 0;
         mCurtains[curtainIndex].mMoveFrames = 0;
         mCurtains[curtainIndex].mIsVisible = 0;
@@ -1091,7 +1103,7 @@ void FindScene::StartCurtainSlide(s32 curtainIndex) {
     mCurtains[curtainIndex].mPosX = gCurtainStartXs[curtainIndex] << 12;
     mCurtains[curtainIndex].mPosY = 0x60000;
     mCurtains[curtainIndex].mIsVisible = 1;
-    mCurtains[curtainIndex].mState = 1;
+    mCurtains[curtainIndex].mState = FIND_CURTAIN_STATE_MOVE_STEP;
     if (curtainIndex != 0) {
         mCurtains[curtainIndex].mVelocityX = -0x8000;
     } else {
@@ -1288,7 +1300,7 @@ void FindScene::StartCorrectPopup(s32 pieceIndex) {
     mCorrectPopup.mPosX = mRound.mPosX[pieceIndex];
     mCorrectPopup.mPosY = mRound.mPosY[pieceIndex];
     mCorrectPopup.mCounter = 16;
-    mCorrectPopup.mStep = 0;
+    mCorrectPopup.mStep = FIND_CORRECT_POPUP_STEP_RISE_THEN_TIMER;
     mCorrectPopup.mIsVisible = 1;
     mCorrectPopup.mSecondsToGive = 5;
     mCorrectPopup.mVelocityY = -0xf00;
@@ -1298,7 +1310,7 @@ void FindScene::AdvanceCorrectPopup() {
     if (mCorrectPopup.mIsActive == 0) {
         return;
     }
-    if (mCorrectPopup.mStep == 0) {
+    if (mCorrectPopup.mStep == FIND_CORRECT_POPUP_STEP_RISE_THEN_TIMER) {
         mCorrectPopup.mPosY += mCorrectPopup.mVelocityY;
         mCorrectPopup.mVelocityY -= 0x100;
         if (mCorrectPopup.mCounter != 0) {
@@ -1310,7 +1322,7 @@ void FindScene::AdvanceCorrectPopup() {
             mCorrectPopup.mCounter = 64;
             mCorrectPopup.mStep++;
         }
-    } else if (mCorrectPopup.mStep == 1) {
+    } else if (mCorrectPopup.mStep == FIND_CORRECT_POPUP_STEP_TIMER_THEN_GIVE) {
         if (mCorrectPopup.mCounter != 0) {
             mCorrectPopup.mCounter--;
             if ((s32) mCorrectPopup.mCounter < 0) {
@@ -1373,7 +1385,7 @@ void FindScene::StartCircleWindow() {
     mCircleWindow[0].mIsActive = 1;
     mCircleCenterX = 0x80000;
     mCircleCenterY = 0x60000;
-    mCircleWindow[0].mState = 0;
+    mCircleWindow[0].mState = FIND_WINDOW_STATE_ENABLE;
     mCircleWindow[0].mRadius = 0x40000;
     mCircleWindow[0].mUnk_04 = 0x1000;
     gUnreadIsWindowActive = 1;

@@ -7,8 +7,14 @@
 #include "ov129/live_scene.h"
 #include "timing.h"
 
+#define PLAYER_CYCLE_FAST_DELAY_FRAMES 5
+#define PLAYER_CYCLE_MEDIUM_DELAY_FRAMES 12
+#define PLAYER_CYCLE_SLOW_DELAY_FRAMES 20
+#define PLAYER_CYCLE_FAST_TIMER_ABOVE 150
+#define PLAYER_CYCLE_HOLD_TIMER 90
+
 PlayerCycle::PlayerCycle() {
-    mTimer = -1;
+    mTimer = PLAYER_CYCLE_TIMER_IDLE;
 }
 
 void PlayerCycle::StartCycleToTargetPlayer(u8 targetPlayer) {
@@ -16,7 +22,7 @@ void PlayerCycle::StartCycleToTargetPlayer(u8 targetPlayer) {
     mPosY = 96;
     mTargetPlayer = targetPlayer;
     mCurrentPlayer = 0;
-    mNextPlayerTimer = 5;
+    mNextPlayerTimer = PLAYER_CYCLE_FAST_DELAY_FRAMES;
     mDrawMode = 1;
     mTimer = 3 * FRAMES_PER_SECOND;
     OpenButton(25, mPosX, mPosY - 8, mDrawMode, -1, 0);
@@ -28,7 +34,7 @@ void PlayerCycle::AdvanceCycleToTargetPlayer() {
     }
     if (ApproachTargetValue(&mTimer, 0, 1) != 0) {
         RemoveButtonsOfKind(25);
-        mTimer = -1;
+        mTimer = PLAYER_CYCLE_TIMER_IDLE;
         return;
     }
     if (mNextPlayerTimer <= 0) {
@@ -41,16 +47,16 @@ void PlayerCycle::AdvanceCycleToTargetPlayer() {
     if (mCurrentPlayer == gPresentParticipantCount) {
         mCurrentPlayer = 0;
     }
-    if (mTimer > 150) {
-        mNextPlayerTimer = 5;
-    } else if (mTimer > 90) {
-        mNextPlayerTimer = 12;
+    if (mTimer > PLAYER_CYCLE_FAST_TIMER_ABOVE) {
+        mNextPlayerTimer = PLAYER_CYCLE_FAST_DELAY_FRAMES;
+    } else if (mTimer > PLAYER_CYCLE_HOLD_TIMER) {
+        mNextPlayerTimer = PLAYER_CYCLE_MEDIUM_DELAY_FRAMES;
     } else if (mCurrentPlayer != mTargetPlayer) {
-        mNextPlayerTimer = 20;
+        mNextPlayerTimer = PLAYER_CYCLE_SLOW_DELAY_FRAMES;
     }
-    if (mTimer <= 90 && mCurrentPlayer == mTargetPlayer) {
+    if (mTimer <= PLAYER_CYCLE_HOLD_TIMER && mCurrentPlayer == mTargetPlayer) {
         StartSound(NCS_SE_VS_MENU_GAMEDECISION);
-        mTimer = 90;
+        mTimer = PLAYER_CYCLE_HOLD_TIMER;
         return;
     }
     StartSound(NCS_SE_VS_MENU_GAMESELECT);

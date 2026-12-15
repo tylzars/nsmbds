@@ -40,6 +40,10 @@
 #include "code_02067258.h"
 #include "timing.h"
 
+#define DICE_SCENE_WAIT_FOR_CONFIRM_DELAY_FRAMES 16
+#define DICE_SCENE_REVEAL_DELAY_FRAMES 20
+#define DICE_SCENE_NO_WIN_DELAY_FRAMES 90
+
 s32 gRerollsRemaining = 1;
 s32 gDiceSceneArchiveSlots[3] = {13, 18, 47};
 KindTableRecord gDiceSceneRecord = {{CreateDiceScene, 349, 349}, 2, 6, gDiceSceneArchiveSlots};
@@ -257,7 +261,7 @@ void DiceScene::AdvanceStateAndDice() {
 
         case DICE_SCENE_STATE_DEAL_UNTIL_READY:
             if (mDealer.IsReady() != 0) {
-                mTimer = 16;
+                mTimer = DICE_SCENE_WAIT_FOR_CONFIRM_DELAY_FRAMES;
                 mState++;
                 break;
             }
@@ -266,9 +270,9 @@ void DiceScene::AdvanceStateAndDice() {
                 if (diceStartCount > 0) {
                     s32 dieIndex = diceStartCount - 1;
                     if (diceStartCount != 0) {
-                        if (mTouchDice[dieIndex].mState == 0) {
-                            mTouchDice[dieIndex].mState = 1;
-                            mNoTouchDice[dieIndex].mState = 1;
+                        if (mTouchDice[dieIndex].mState == DIE_STATE_HIDDEN_UNTIL_STARTED) {
+                            mTouchDice[dieIndex].mState = DIE_STATE_TIMER_THEN_APPROACH_HOME;
+                            mNoTouchDice[dieIndex].mState = DIE_STATE_TIMER_THEN_APPROACH_HOME;
                         }
                     }
                 }
@@ -449,7 +453,7 @@ void DiceScene::AdvanceStateAndDice() {
         case DICE_SCENE_STATE_WAIT_FOR_TARGET_COLUMNS:
             if (mTouchDice->DoesEveryDieHaveState(DIE_STATE_AT_TARGET_COLUMN) != 0) {
                 if (mNoTouchDice->DoesEveryDieHaveState(DIE_STATE_AT_TARGET_COLUMN) != 0) {
-                    mTimer = 20;
+                    mTimer = DICE_SCENE_REVEAL_DELAY_FRAMES;
                     mState++;
                 }
             }
@@ -496,7 +500,7 @@ void DiceScene::AdvanceStateAndDice() {
                 s32 targetAmount = (gLiveObject != NULL) ? (gLiveObject->mTargetAmount) : (0);
                 s32 tallyCount = (gLiveObject != NULL) ? (gLiveObject->mTallyCount) : (0);
                 SetTableFirstTwoIfLive(targetAmount, tallyCount - 1);
-                mTimer = 90;
+                mTimer = DICE_SCENE_NO_WIN_DELAY_FRAMES;
             } else if (repeatComparison == 1) {
                 s32 targetAmount = (gLiveObject != NULL) ? (gLiveObject->mTargetAmount) : (0);
                 s32 newTargetAmount =
@@ -508,7 +512,7 @@ void DiceScene::AdvanceStateAndDice() {
                 s32 newTargetAmount = targetAmount + gUsedSlotCount;
                 s32 tallyCount = (gLiveObject != NULL) ? (gLiveObject->mTallyCount) : (0);
                 SetTableFirstTwoIfLive(newTargetAmount, tallyCount + 1);
-                mTimer = 90;
+                mTimer = DICE_SCENE_NO_WIN_DELAY_FRAMES;
             }
             mState++;
             break;
@@ -572,9 +576,9 @@ s32 DiceScene::AdvanceOnExecute() {
 
 s32 DiceScene::DrawObject() {
     mCamera.ResetView();
-    if (mState > 3 && mState < 17) {
+    if (mState > DICE_SCENE_STATE_TIMER_THEN_WAIT_FOR_CONFIRM && mState < DICE_SCENE_STATE_MOVE_DICE_OFF_LEFT_WHEN_AMOUNT_ZERO) {
         s32 skippedEntryIndex = -1;
-        if (mState > 14 && (mAlternatingFrames & 8) != 0) {
+        if (mState > DICE_SCENE_STATE_REMOVE_BUTTONS_BY_COMPARE_THEN_ADVANCE && (mAlternatingFrames & 8) != 0) {
             if (mTouchDice->CompareByRepeats(mNoTouchDice) == 1) {
                 skippedEntryIndex = 6 - mTouchDice->ComputeRepeatKindAndTopValues(0);
             }
@@ -985,7 +989,7 @@ void Die::ResetKeepingHomePos() {
     if (mSpeedPerCall.mX < 0) {
         mSpeedPerCall.mX = -mSpeedPerCall.mX;
     }
-    mState = 0;
+    mState = DIE_STATE_HIDDEN_UNTIL_STARTED;
     mImageIndexFixed = 0;
     mIsRevealed = 0;
     mTimer = 0;
@@ -994,10 +998,10 @@ void Die::ResetKeepingHomePos() {
 }
 
 void Die::AdvanceState() {
-    if (mState == 0) {
+    if (mState == DIE_STATE_HIDDEN_UNTIL_STARTED) {
         return;
     }
-    if (mState == 1) {
+    if (mState == DIE_STATE_TIMER_THEN_APPROACH_HOME) {
         if (mTimer != 0) {
             ApproachTargetValueHalfword(&mTimer, 0, 1);
             return;
@@ -1085,7 +1089,7 @@ void Die::AdvanceState() {
 }
 
 void Die::DrawDieImage() {
-    if (mState == 0) {
+    if (mState == DIE_STATE_HIDDEN_UNTIL_STARTED) {
         return;
     }
     DrawEntriesOnLower(gDieImages[gDieImageIndices[(mValue + 1) * 5 + (mImageIndexFixed >> 12)]], (mPos.mX >> 12) + 24,
@@ -1097,7 +1101,7 @@ s32 Die::GetOffscreenPosY() {
 }
 
 void DiceScene::DrawValueColumnAndConfirmButton() {
-    if (mState > 3 && mState < 17) {
+    if (mState > DICE_SCENE_STATE_TIMER_THEN_WAIT_FOR_CONFIRM && mState < DICE_SCENE_STATE_MOVE_DICE_OFF_LEFT_WHEN_AMOUNT_ZERO) {
         s32 drawY = 176;
         s32 valueIndex;
         for (valueIndex = 0; valueIndex < 6; valueIndex++) {
@@ -1122,7 +1126,7 @@ void DiceScene::DrawValueColumnAndConfirmButton() {
             drawY -= 16;
         }
     }
-    if (mState != 4) {
+    if (mState != DICE_SCENE_STATE_WAIT_FOR_CONFIRM) {
         return;
     }
     if (mTouchDice->DoesEveryDieShowFinalImage() == 0) {
@@ -1155,7 +1159,7 @@ s32 NoTouchDie::GetOffscreenPosY() {
 }
 
 void NoTouchDie::AdvanceState() {
-    if (mState == 0) {
+    if (mState == DIE_STATE_HIDDEN_UNTIL_STARTED) {
         return;
     }
     if (mIsRevealed != 0) {
@@ -1171,7 +1175,7 @@ void NoTouchDie::AdvanceState() {
             return;
         }
         if (reachedX != 0) {
-            mState = 1;
+            mState = DIE_STATE_TIMER_THEN_APPROACH_HOME;
         }
     } else if (currentState == DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE && mImageIndexFixed == 0) {
         if (ApproachTargetValue(&mPos.mY, GetOffscreenPosY(), 0x8000) == 0) {
@@ -1186,7 +1190,7 @@ void NoTouchDie::AdvanceState() {
         }
     } else if (currentState == DIE_STATE_MOVE_TO_ROW_Y) {
         ApproachTargetValue(&mPos.mY, 0x10000, 0x6000);
-    } else if (currentState == 1) {
+    } else if (currentState == DIE_STATE_TIMER_THEN_APPROACH_HOME) {
         if (mTimer != 0) {
             ApproachTargetValueHalfword(&mTimer, 0, 1);
         } else {
@@ -1201,7 +1205,7 @@ void NoTouchDie::AdvanceState() {
 }
 
 void NoTouchDie::DrawDieImage() {
-    if (mState == 0) {
+    if (mState == DIE_STATE_HIDDEN_UNTIL_STARTED) {
         return;
     }
     DrawEntriesOnLower(gDieImages[gDieImageIndices[(mValue + 1) * 5 + (mImageIndexFixed >> 12)]], (mPos.mX >> 12) + 24,

@@ -1419,7 +1419,7 @@ void MultiClimbScene::SetupRandomObstacles() {
         }
         mObstacles[i].mVariant = variant;
         mObstacles[i].mImageIndex = 0;
-        mObstacles[i].mState = 0;
+        mObstacles[i].mState = MULTI_OBSTACLE_STATE_TIMER_THEN_ENTER_MOVE_STATE;
         mObstacles[i].mTimer = 0;
         orbitChosen = 0;
         if (orbitKind != 0) {
@@ -1466,7 +1466,7 @@ void MultiClimbScene::SetupRandomObstacles() {
         mObstacles[i + 1].mPosY = rowFixed;
         mObstacles[i + 1].mVariant = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15;
         mObstacles[i + 1].mImageIndex = 0;
-        mObstacles[i + 1].mState = 0;
+        mObstacles[i + 1].mState = MULTI_OBSTACLE_STATE_TIMER_THEN_ENTER_MOVE_STATE;
         mObstacles[i + 1].mTimer = 0;
         mObstacles[i + 1].mVariant = variant;
         i += 2;

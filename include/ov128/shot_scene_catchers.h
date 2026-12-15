@@ -166,6 +166,10 @@ struct ValuePopup {
 
 #define RUNNER_SAME_KIND_COUNT_LIMIT 2
 
+#define RUNNER_STEP_RUN 0
+
+#define RUNNER_STEP_TURN_AROUND 1
+
 #define RUNNER_STEP_RUN_TO_FINAL_LIMIT 2
 
 struct Runner {
@@ -244,6 +248,10 @@ struct Runner {
 #define RUNNER_STATE_RUN_RIGHT 3
 
 #define RUNNER_STATE_ENTER_RANDOM_END_MOVE 4
+
+#define SHOT_STEP_SETUP_THEN_PLAY 0
+
+#define SHOT_STEP_PLAY 1
 
 #define SHOT_STEP_DROP 2
 
@@ -425,6 +433,8 @@ extern const u8 gShotGroundImages[];
 #define GRID_MARKER_STEP_RISE 0
 
 #define GRID_MARKER_STEP_LOWER 1
+
+#define GRID_MARKER_STEP_NOP 2
 
 struct GridParticle {
     /* 00 */ s32 mPosX;

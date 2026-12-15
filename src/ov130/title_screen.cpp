@@ -49,6 +49,10 @@
 #include "timing.h"
 #include "ov130/entry_cell_tables.h"
 
+#define TITLE_SCREEN_STATE_START_BUTTONS_MOVE 0
+#define TITLE_SCREEN_STATE_UNTIL_BUTTONS_ARRIVE 1
+#define TITLE_SCREEN_STATE_TAKE_PRESSES 2
+
 static inline BOOL func_ov130_02127794_inline(s32 moveState) {
     return moveState != 0;
 }
@@ -121,7 +125,7 @@ s32 TitleScreen::TryInitOnCreate() {
     mBottomMarkers.InitBottomMarkers();
     SetMenuLevel(0);
     SetIrqsPerFrame(1);
-    mState = 0;
+    mState = TITLE_SCREEN_STATE_START_BUTTONS_MOVE;
     if (gHasReadBlocks == 0) {
         s32 valueTableReadResult = ReadValueTableBlock(&gSaveCache.mValueTableBlock);
         s32 slotIndexReadResult = ReadSlotIndexBlock(&gSaveCache.mSlotIndexBlock);
@@ -157,7 +161,7 @@ s32 TitleScreen::AdvanceOnExecute() {
     if (gLastSetObjectFade->IsFadeClear() == 0) {
         return 1;
     }
-    if (mState == 0) {
+    if (mState == TITLE_SCREEN_STATE_START_BUTTONS_MOVE) {
         PlaneVector buttonPos(0x6c000, 0x34000);
         {
             PlaneVector firstButtonPosCopy(buttonPos);
@@ -169,17 +173,17 @@ s32 TitleScreen::AdvanceOnExecute() {
             PlaneVector secondButtonPosCopy(buttonPos);
             mSecondTitleButton.StartEasedMove(&secondButtonPosCopy, 0x20000);
         }
-        mState = 1;
-    } else if (mState == 1) {
+        mState = TITLE_SCREEN_STATE_UNTIL_BUTTONS_ARRIVE;
+    } else if (mState == TITLE_SCREEN_STATE_UNTIL_BUTTONS_ARRIVE) {
         if (!func_ov130_02127794_inline(mFirstTitleButton.mMoveState)) {
             if (!func_ov130_02127794_inline(mSecondTitleButton.mMoveState)) {
                 mBackButton.mIsShown = 1;
-                mState = 2;
+                mState = TITLE_SCREEN_STATE_TAKE_PRESSES;
                 return 1;
             }
         }
     }
-    if (mState == 2) {
+    if (mState == TITLE_SCREEN_STATE_TAKE_PRESSES) {
         BOOL isMoveStateNegated = !func_ov130_02127794_inline(mBackButton.mMoveState);
         if (isMoveStateNegated != 0) {
             mBottomMarkers.mIsShown = 1;

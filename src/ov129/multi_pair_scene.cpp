@@ -166,7 +166,7 @@ s32 MultiPairScene::DrawObject() {
 void MultiPairScene::ResetForStartCode(s32 startCode) {
     ResetCardsAndCounters();
     mEntriesAndCounters.ClearBlinkValuesAndOffset();
-    mState = 0;
+    mState = MULTI_PAIR_STATE_SETUP_CARDS;
 }
 
 void MultiPairScene::SetTierAndPairCount() {
@@ -179,7 +179,7 @@ void MultiPairScene::SetupCardsAndEnterDealState() {
     AssignCardKinds();
     RemoveButtonsOfKind(47);
     mDealer.EnterReadyState();
-    mState = 1;
+    mState = MULTI_PAIR_STATE_DEAL_STEP_AND_CARDS;
     mPlayerCycle.StartCycleToTargetPlayer(mFirstPlayer);
 }
 
@@ -233,7 +233,7 @@ void MultiPairScene::ResetCardsAndCounters() {
     mUnk_1064 = 0;
     mUnk_1066 = 0;
     mUnk_1065 = 0;
-    mState = 0;
+    mState = MULTI_PAIR_STATE_SETUP_CARDS;
     mStep = 0;
     mUnk_1074 = 0;
     mTimer = 0;
@@ -330,7 +330,7 @@ void MultiPairScene::StartDealSequenceAfterCycle() {
         mDealer.StartShuffleThenDeal(4, 4, &mDealSequenceCount);
     }
     mDealer.mUnk_2ea = 1;
-    mStep = 1;
+    mStep = MULTI_PAIR_DEAL_STEP_FIRST_ROW;
 }
 
 void MultiPairScene::AdvanceDealFirstRow() {
@@ -340,7 +340,7 @@ void MultiPairScene::AdvanceDealFirstRow() {
     mCards[mPairCount * 2 - 1 - mDealtCount].mIsPresent = 1;
     mDealtCount++;
     if (mDealtCount >= gMultiFirstRowEndCounts[mTier]) {
-        mStep = 2;
+        mStep = MULTI_PAIR_DEAL_STEP_SECOND_ROW;
     }
 }
 
@@ -351,7 +351,7 @@ void MultiPairScene::AdvanceDealSecondRow() {
     mCards[mPairCount * 2 - 1 - mDealtCount].mIsPresent = 1;
     mDealtCount++;
     if (mDealtCount >= gMultiSecondRowEndCounts[mTier]) {
-        mStep = 3;
+        mStep = MULTI_PAIR_DEAL_STEP_THIRD_ROW;
     }
 }
 
@@ -365,9 +365,9 @@ void MultiPairScene::AdvanceDealThirdRow() {
         return;
     }
     if (mTier == 1) {
-        mStep = 5;
+        mStep = MULTI_PAIR_DEAL_STEP_ENTER_MATCH_STATE;
     } else {
-        mStep = 4;
+        mStep = MULTI_PAIR_DEAL_STEP_FOURTH_ROW;
     }
 }
 
@@ -378,7 +378,7 @@ void MultiPairScene::AdvanceDealFourthRow() {
     mCards[mPairCount * 2 - 1 - mDealtCount].mIsPresent = 1;
     mDealtCount++;
     if (mDealtCount >= gMultiFourthRowEndCounts[mTier]) {
-        mStep = 5;
+        mStep = MULTI_PAIR_DEAL_STEP_ENTER_MATCH_STATE;
     }
 }
 
@@ -399,7 +399,7 @@ void MultiPairScene::EnterMatchStateAndBlinkEntry() {
         mCards[i].mState = MULTI_PAIR_CARD_STATE_UNTIL_PRESSED;
     }
     mStep = 0;
-    mState = 2;
+    mState = MULTI_PAIR_STATE_CARDS_AND_RESOLVE_PAIR;
     mEntriesAndCounters.StartEntryBlinking(mCurrentPlayer);
     OpenButton(mCurrentPlayer + TOUCH_BUTTON_KIND_PARTICIPANT_FIRST, 128, 176, 1, -1, 4);
 }
@@ -517,7 +517,7 @@ void MultiPairScene::AdvanceCardOpenThenHideMarkers(s32 cardIndex) {
         return;
     }
     mCards[cardIndex].mImageIndex = MULTI_PAIR_CARD_IMAGE_FULLY_OPEN;
-    if (mState == 3) {
+    if (mState == MULTI_PAIR_STATE_RESULT_STEP) {
         mCards[cardIndex].mState = MULTI_PAIR_CARD_STATE_OPEN_FINISHED;
     } else {
         mCards[cardIndex].mState = MULTI_PAIR_CARD_STATE_OPEN_FINISHED;
@@ -582,7 +582,7 @@ void MultiPairScene::DrawCards() {
     for (s32 i = 0; i < 20; i++) {
         if (mCards[i].mIsVisible != 0) {
             BOOL isNotMatchState = FALSE;
-            if (mState != 2) {
+            if (mState != MULTI_PAIR_STATE_CARDS_AND_RESOLVE_PAIR) {
                 isNotMatchState = TRUE;
             }
             *((void *volatile
@@ -643,8 +643,8 @@ void MultiPairScene::EnterResultWhenAllPairsMatched() {
         return;
     }
     mResultTimer = 64;
-    mState = 3;
-    mStep = 0;
+    mState = MULTI_PAIR_STATE_RESULT_STEP;
+    mStep = MULTI_PAIR_RESULT_STEP_SHOW_RANK;
     RemoveButtonsOfKind(47);
     mEntriesAndCounters.StopEntryBlinking(-1);
     mEntriesAndCounters.StartOffsetMove(786432);

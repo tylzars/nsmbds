@@ -484,7 +484,7 @@ const IsTopByPlayer gInitialWinnerFlags = {1, 1, 1, 1};
 void MultiDiceScene::AdvanceUntilDiceAtColumns() {
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) != 0) {
-            if (mPlayerDice[i].DoesEveryDieHaveState(8) == 0) {
+            if (mPlayerDice[i].DoesEveryDieHaveState(MULTI_DIE_STATE_AT_TARGET_COLUMN) == 0) {
                 return;
             }
         }
@@ -1278,7 +1278,7 @@ void MultiDie::ResetKeepingHomePos() {
     if (mSpeedPerCall.mX < 0) {
         mSpeedPerCall.mX = -mSpeedPerCall.mX;
     }
-    mState = 0;
+    mState = MULTI_DIE_STATE_HIDDEN_UNTIL_STARTED;
     mImageIndexFixed = 0;
     mIsRevealed = 0;
     mTimer = 0;
@@ -1288,10 +1288,10 @@ void MultiDie::ResetKeepingHomePos() {
 }
 
 void MultiDie::AdvanceState() {
-    if (mState == 0) {
+    if (mState == MULTI_DIE_STATE_HIDDEN_UNTIL_STARTED) {
         return;
     }
-    if (mState == 1) {
+    if (mState == MULTI_DIE_STATE_TIMER_THEN_MOVE_TO_HOME) {
         if (mTimer != 0) {
             ApproachTargetValueHalfword(&mTimer, 0, 1);
             return;
@@ -1330,7 +1330,7 @@ void MultiDie::AdvanceState() {
         }
     } else if (mState == MULTI_DIE_STATE_MOVE_TO_TARGET_COLUMN) {
         if (ApproachTargetValue(&mPos.mX, mTargetPos.mX, 24576) != 0) {
-            mState = 8;
+            mState = MULTI_DIE_STATE_AT_TARGET_COLUMN;
         }
     } else if (mState == MULTI_DIE_STATE_MOVE_TO_ROW_Y) {
         ApproachTargetValue(&mPos.mY, 524288, 24576);
@@ -1383,7 +1383,7 @@ void MultiDie::AdvanceState() {
 }
 
 void MultiDie::DrawDieImage(PlaneVector groupPos) {
-    if (mState == 0) {
+    if (mState == MULTI_DIE_STATE_HIDDEN_UNTIL_STARTED) {
         return;
     }
     if (mIsBlinking != 0) {
@@ -1535,8 +1535,8 @@ void PlayerDice::StartDieByCount(s32 count) {
         return;
     }
     MultiDie *die = &mDice[dieIndex];
-    if (die->mState == 0) {
-        die->mState = 1;
+    if (die->mState == MULTI_DIE_STATE_HIDDEN_UNTIL_STARTED) {
+        die->mState = MULTI_DIE_STATE_TIMER_THEN_MOVE_TO_HOME;
     }
 }
 

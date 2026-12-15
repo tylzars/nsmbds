@@ -158,7 +158,7 @@ void LaneBridgeScene::ResetForStartCode(s32 startCode) {
 
 s32 LaneBridgeScene::AdvanceOnExecute() {
     switch (mState) {
-        case 0:
+        case LANE_BRIDGE_STATE_SETUP_THEN_PLAY:
             if (mAllSolved == 1) {
                 SetupLayout();
             } else if (mFailed == 1) {
@@ -166,9 +166,9 @@ s32 LaneBridgeScene::AdvanceOnExecute() {
             } else {
                 ShuffleLanesAndResetTokens();
             }
-            mState = 1;
+            mState = LANE_BRIDGE_STATE_PLAY;
 
-        case 1: {
+        case LANE_BRIDGE_STATE_PLAY: {
             RefreshSpeedUpFromTouch();
             AdvanceBridgeDrawing();
             if (mIsSpeedUp == 1) {
@@ -186,7 +186,7 @@ s32 LaneBridgeScene::AdvanceOnExecute() {
                         mEndTimer = FRAMES_PER_SECOND;
                         mState = LANE_BRIDGE_STATE_END_TIMER;
                     } else if (mSolvedCount < 5) {
-                        mState = 0;
+                        mState = LANE_BRIDGE_STATE_SETUP_THEN_PLAY;
                     } else {
                         mEndTimer = FRAMES_PER_SECOND;
                         mState = LANE_BRIDGE_STATE_END_TIMER;
@@ -196,7 +196,7 @@ s32 LaneBridgeScene::AdvanceOnExecute() {
             }
             s32 stepIndex;
             for (stepIndex = 0; stepIndex < stepCount; stepIndex++) {
-                if (mState != 1) {
+                if (mState != LANE_BRIDGE_STATE_PLAY) {
                     break;
                 }
                 AdvanceTokens();
@@ -481,9 +481,9 @@ void LaneBridgeScene::SetupLayout() {
     }
     if (isRandomLayout == TRUE) {
         switch (gLayouts[mLayoutIndex].mUpperBridgeKind) {
-            case 0:
+            case BRIDGE_LAYOUT_UPPER_NONE:
                 break;
-            case 1:
+            case BRIDGE_LAYOUT_UPPER_FIVE_RANDOM_SKIP:
                 skipFlags[(AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 5 >> 15] = 1;
                 break;
             case BRIDGE_LAYOUT_UPPER_BRIDGE_KIND_ALL_RANDOM_SKIPS_IN_RANDOM_LAYOUT: {
@@ -497,9 +497,9 @@ void LaneBridgeScene::SetupLayout() {
         }
     }
     switch (gLayouts[mLayoutIndex].mUpperBridgeKind) {
-        case 0:
+        case BRIDGE_LAYOUT_UPPER_NONE:
             break;
-        case 1: {
+        case BRIDGE_LAYOUT_UPPER_FIVE_RANDOM_SKIP: {
             s32 bridgeIndex;
             for (bridgeIndex = 0; bridgeIndex < 5; bridgeIndex++) {
                 if (skipFlags[bridgeIndex] == 0) {
@@ -523,9 +523,9 @@ void LaneBridgeScene::SetupLayout() {
     }
     mInkId++;
     switch (gLayouts[mLayoutIndex].mLowerBridgeKind) {
-        case 0:
+        case BRIDGE_LAYOUT_LOWER_NONE:
             break;
-        case 1:
+        case BRIDGE_LAYOUT_LOWER_THREE:
             DrawLine(96, 45, 160, 45, mLineColor, 1);
             DrawLine(32, 90, 96, 90, mLineColor, 1);
             DrawLine(160, 90, 224, 90, mLineColor, 1);
@@ -546,7 +546,7 @@ void LaneBridgeScene::SetupLayout() {
     reg_G2S_DB_BLDCNT = 0;
     OpenButton(14, 128, 96, 1, -1, 16);
     mStartTimer = FRAMES_PER_SECOND;
-    mState = 1;
+    mState = LANE_BRIDGE_STATE_PLAY;
     s32 perLaneIndex;
     for (perLaneIndex = 0; perLaneIndex < 4; perLaneIndex++) {
         mWrongFigureShownFrames[perLaneIndex] = 0;
@@ -738,7 +738,7 @@ void LaneBridgeScene::AdvanceTokens() {
                         mAllSolved = 1;
                         return;
                     }
-                    mState = 0;
+                    mState = LANE_BRIDGE_STATE_SETUP_THEN_PLAY;
                     break;
                 default:
                     StartSoundWithPanFromFixedX(NCS_SE_MGT_AMIDA_NG, mTokens[tokenIndex].mX << 12);

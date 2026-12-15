@@ -53,6 +53,9 @@
 #include "fixed12.h"
 #include "timing.h"
 
+#define TALLY_SCREEN_RANK_DELAY_FRAMES 50
+#define TALLY_SCREEN_JINGLE_DELAY_FRAMES 80
+
 static inline BOOL func_ov130_0212bf6c_inline(s32 recordIndex) {
     BOOL isPressed = FALSE;
     if (gTouchRecords[recordIndex].mDown != 0) {
@@ -227,13 +230,13 @@ s32 TallyScreen::TryInitOnCreate() {
         mExitButton.ResetExitButton();
     }
     gSceneHooks = &gBackgroundAffineWriter;
-    mBannerKind = 0;
+    mBannerKind = TALLY_SCREEN_BANNER_KIND_MOVE_UP;
     mIsLeaveStarted = 0;
     mIsNextRequested = 0;
     mCornerIconCycle = 0;
     mCycle = 0;
     mBannerPosY = 0x10;
-    mSoundStage = -1;
+    mSoundStage = TALLY_SCREEN_SOUND_STAGE_NONE;
     if (GetPressedEntry() != 2) {
         mChoiceIndex = 0;
     } else {
@@ -440,7 +443,7 @@ s32 TallyScreen::AdvanceOnExecute() {
         case TALLY_SCREEN_STATE_FADE_IN:
             if (gWindowFade.IsFaded() != 0) {
                 for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
-                    mTallyRows[rowIndex].mOamListKind = 0;
+                    mTallyRows[rowIndex].mOamListKind = TALLY_ROW_OAM_LIST_KIND_HIDDEN;
                 }
                 LoadCompressedFileInto(FILE_MG_MENU_COMMON_D_2D_MGVS_BG_LAYER05_NSC_BIN, G2_GetBG1ScrPtr());
                 LoadBackground();
@@ -451,14 +454,14 @@ s32 TallyScreen::AdvanceOnExecute() {
                 SetActiveObjectFade(&gWindowFade);
                 gWindowFade.RequestFadeKind(0);
                 gWindowFade.StartFadeIn(1, 0);
-                mBannerKind = 2;
+                mBannerKind = TALLY_SCREEN_BANNER_KIND_RESTING;
                 mState = TALLY_SCREEN_STATE_UNTIL_FADE_CLEAR;
             }
             break;
         case TALLY_SCREEN_STATE_UNTIL_FADE_CLEAR:
             if (gWindowFade.IsFadeClear() != 0) {
                 mIndex = mCount - 1;
-                mTimer = 50;
+                mTimer = TALLY_SCREEN_RANK_DELAY_FRAMES;
                 mState = TALLY_SCREEN_STATE_RESET_FOR_RANK_DISPLAY;
             }
             break;
@@ -482,7 +485,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                     mTallyRows[mIndices[rowIndex]].ResetForRankDisplay(gTiedRowPositions[rowIndex + mTopTieCount * 4],
                                                                        1, firstPlaceAloneFlag);
                 }
-                mTimer = 80;
+                mTimer = TALLY_SCREEN_JINGLE_DELAY_FRAMES;
                 StartSound(gRankSoundIds[gPlayerRanks[mIndices[mIndex]]]);
                 mState = TALLY_SCREEN_STATE_COUNT_DOWN_THEN_START_JINGLE;
             } else {
@@ -494,7 +497,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                 if (mIndex == mTopTieCount) {
                     mTimer = FRAMES_PER_SECOND;
                 } else {
-                    mTimer = 50;
+                    mTimer = TALLY_SCREEN_RANK_DELAY_FRAMES;
                 }
             }
             break;
@@ -519,7 +522,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                     soundId = 28;
                 }
                 TryStartJingleAndSetVolumeTargets(soundId, 0, 127, 0x7f000, 1);
-                mSoundStage = 0;
+                mSoundStage = TALLY_SCREEN_SOUND_STAGE_JINGLE_PLAYING;
                 mState = TALLY_SCREEN_STATE_TAKE_PRESS;
                 mPromptPosY = mTopTieCount == 0 ? 181 : 176;
             }
@@ -529,9 +532,9 @@ s32 TallyScreen::AdvanceOnExecute() {
                 mFirstEmitterHandle = KeepOrAddEmitterEntryAtPosition(mFirstEmitterHandle, 11, 0, 0, 0);
                 mSecondEmitterHandle = KeepOrAddEmitterEntryAtPosition(mSecondEmitterHandle, 12, 0, 0, 0);
             }
-            if (mSoundStage == 0 && CountPlayingSeqsOfPlayerOne() == 0) {
+            if (mSoundStage == TALLY_SCREEN_SOUND_STAGE_JINGLE_PLAYING && CountPlayingSeqsOfPlayerOne() == 0) {
                 SetMusicVolumeTargetAndIsReached(127, 0x21dd);
-                mSoundStage = 1;
+                mSoundStage = TALLY_SCREEN_SOUND_STAGE_VOLUME_RESTORE;
             }
             if (GetPressedEntry() == 1) {
                 UpdateBackground();
@@ -650,7 +653,7 @@ s32 TallyScreen::DrawObject() {
     if (GetPressedEntry() == 2) {
         mContinueButton.DrawItem();
         mExitButton.DrawItem();
-        if ((mState >= 2 && mState < 7) || (mState >= 8 && mState <= 9)) {
+        if ((mState >= TALLY_SCREEN_STATE_COUNT_DOWN_THEN_SHOW_REMAINING && mState < TALLY_SCREEN_STATE_ADVANCE_REORDER) || (mState >= TALLY_SCREEN_STATE_SLIDE_TO_ORDER_COLUMN && mState <= TALLY_SCREEN_STATE_PRESS_THEN_MOVE_BUTTONS)) {
             DrawOwnRank();
             if (mState == TALLY_SCREEN_STATE_PRESS_THEN_MOVE_BUTTONS) {
                 DrawRemainingToGoal();
@@ -668,11 +671,11 @@ s32 TallyScreen::DrawObject() {
             DrawCornerIcon();
         }
     } else {
-        if ((mState >= 2 && mState < 7) || mState == TALLY_SCREEN_STATE_SLIDE_TO_ORDER_COLUMN) {
+        if ((mState >= TALLY_SCREEN_STATE_COUNT_DOWN_THEN_SHOW_REMAINING && mState < TALLY_SCREEN_STATE_ADVANCE_REORDER) || mState == TALLY_SCREEN_STATE_SLIDE_TO_ORDER_COLUMN) {
             DrawOwnRank();
         }
         if (mState == TALLY_SCREEN_STATE_TAKE_PRESS) {
-            if (mBannerKind != 2) {
+            if (mBannerKind != TALLY_SCREEN_BANNER_KIND_RESTING) {
                 DrawOwnRank();
             }
             if (mPromptPosY != 0) {
@@ -750,7 +753,7 @@ void TallyScreen::DrawBanner() {
 
 void TallyScreen::DrawOwnRank() {
     s32 rank = mTallyRows[gOwnParticipantIndex].mRank;
-    if (GetPressedEntry() == 2 && mState >= 8 && mState <= 9) {
+    if (GetPressedEntry() == 2 && mState >= TALLY_SCREEN_STATE_SLIDE_TO_ORDER_COLUMN && mState <= TALLY_SCREEN_STATE_PRESS_THEN_MOVE_BUTTONS) {
         AddOamEntriesToSecondList(gOamSourceEntryTable[rank + 152], 128, 64);
     } else {
         AddOamEntriesToSecondList(gOamSourceEntryTable[rank + 152], 128, 96);
@@ -905,10 +908,10 @@ BOOL TallyScreen::AdvanceReorder() {
             }
             break;
         case TALLY_SCREEN_STEP_MOVE_BANNER:
-            if (mBannerKind == 0) {
+            if (mBannerKind == TALLY_SCREEN_BANNER_KIND_MOVE_UP) {
                 mBannerPosY = mBannerPosY - 3;
                 if (mBannerPosY <= -24) {
-                    mBannerKind = 1;
+                    mBannerKind = TALLY_SCREEN_BANNER_KIND_MOVE_DOWN;
                 }
             } else if (mBannerPosY < 16) {
                 mBannerPosY = mBannerPosY + 3;
@@ -1105,7 +1108,7 @@ void TallyRow::DrawItem() {
     s32 upperField;
     s32 countValue = mCount;
     BOOL hasHundreds = FALSE;
-    if (mOamListKind == 0) {
+    if (mOamListKind == TALLY_ROW_OAM_LIST_KIND_HIDDEN) {
         return;
     }
     if (mIsOwnPlayer != 0) {

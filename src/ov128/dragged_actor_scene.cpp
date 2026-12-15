@@ -549,7 +549,7 @@ void DraggedActorScene::ResetForStartCode(s32 startCode) {
     mTrailEntry.mIsRunning = 0;
     mTrailEntry.mScreenGap = GetScreenGap();
     mDropperSequenceIndex = 0;
-    mTrailState = -1;
+    mTrailState = DRAGGED_ACTOR_SCENE_TRAIL_STATE_NONE;
     mPlayingDropperSoundId = 0;
 }
 
@@ -801,7 +801,7 @@ void DraggedActorScene::AdvanceDropperSequence() {
 void DraggedActorScene::AdvanceTrailState() {
     s32 trailState = mTrailState;
     switch (trailState) {
-        case -1:
+        case DRAGGED_ACTOR_SCENE_TRAIL_STATE_NONE:
             if (mDropperVelocityX == 0) {
                 return;
             }
@@ -834,7 +834,7 @@ void DraggedActorScene::AdvanceTrailState() {
         case DRAGGED_ACTOR_SCENE_TRAIL_STATE_POSITIVE_X_UNTIL_ENTRY_ENDS:
         case DRAGGED_ACTOR_SCENE_TRAIL_STATE_NEGATIVE_X_UNTIL_ENTRY_ENDS:
             if (mTrailEntry.mIsRunning == 0) {
-                mTrailState = -1;
+                mTrailState = DRAGGED_ACTOR_SCENE_TRAIL_STATE_NONE;
             }
             break;
     }

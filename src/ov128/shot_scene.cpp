@@ -347,7 +347,7 @@ void ShotScene::ResetPoolsAndCounters() {
         mMovers[moverIndex].mUnk_0c = 0;
         mMovers[moverIndex].mImageShownFrames = 0;
         mMovers[moverIndex].mImageIndex = 0;
-        mMovers[moverIndex].mState = 0;
+        mMovers[moverIndex].mState = MOVER_STATE_START_IN_RANDOM_DIRECTION;
         mMovers[moverIndex].mUnk_12 = 0;
         mMovers[moverIndex].mIsActive = 0;
         mMovers[moverIndex].mIsShown = 0;
@@ -363,14 +363,14 @@ void ShotScene::ResetPoolsAndCounters() {
         mShots[shotIndex].mAngle = 0;
         mShots[shotIndex].mTimer = 0;
         mShots[shotIndex].mIsActive = 0;
-        mShots[shotIndex].mState = 0;
+        mShots[shotIndex].mState = DRAG_SHOT_STATE_UNTIL_GRABBED;
         mShots[shotIndex].mIsShown = 0;
     }
 
     for (fallerIndex = 0; fallerIndex < 30; fallerIndex++) {
         mFallers[fallerIndex].mIsActive = 0;
         mFallers[fallerIndex].mIsShown = 0;
-        mFallers[fallerIndex].mState = 0;
+        mFallers[fallerIndex].mState = FALLER_ENTRY_STATE_TIMER_THEN_START_FALL;
     }
 
     for (burstIndex = 0; burstIndex < 30; burstIndex++) {
@@ -379,7 +379,7 @@ void ShotScene::ResetPoolsAndCounters() {
     }
 
     mFlyers[0].mIsActive = 0;
-    mFlyers[0].mState = 0;
+    mFlyers[0].mState = FLYER_STATE_TIMER_THEN_ENTER;
     mFlyers[0].mIsShown = 0;
     mStateTimer = 0;
     mUnk_3ae2 = 0;

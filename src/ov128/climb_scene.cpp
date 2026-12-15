@@ -1251,7 +1251,7 @@ void ClimbScene::SetupRandomObstacles() {
         }
         mObstacles[obstacleIndex].mVariant = firstVariant;
         mObstacles[obstacleIndex].mImageIndex = 0;
-        mObstacles[obstacleIndex].mState = 0;
+        mObstacles[obstacleIndex].mState = OBSTACLE_STATE_TIMER_THEN_ENTER_MOVE_STATE;
         mObstacles[obstacleIndex].mTimer = 0;
         mObstacles[obstacleIndex].mUnk_18 = 0;
         s32 orbitKindRandom = (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 8 >> 15;
@@ -1289,7 +1289,7 @@ void ClimbScene::SetupRandomObstacles() {
         mObstacles[obstacleIndex + 1].mVariant =
             (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 4 >> 15;
         mObstacles[obstacleIndex + 1].mImageIndex = 0;
-        mObstacles[obstacleIndex + 1].mState = 0;
+        mObstacles[obstacleIndex + 1].mState = OBSTACLE_STATE_TIMER_THEN_ENTER_MOVE_STATE;
         mObstacles[obstacleIndex + 1].mTimer = 0;
         mObstacles[obstacleIndex + 1].mUnk_18 = 0;
         if (rowTop >= 640) {

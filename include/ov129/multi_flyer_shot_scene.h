@@ -15,9 +15,17 @@ extern const u16 gContactSparkImageFrameCounts[];
 extern const u8 gContactSparkImageIndices[];
 extern const u8 gBonusPuffImageIndices[];
 
+#define MULTI_FLYER_SHOT_SCENE_STATE_SETUP 0
+
+#define MULTI_FLYER_SHOT_SCENE_STATE_PLAY 1
+
 #define MULTI_FLYER_SHOT_SCENE_STATE_COUNT_END_TIMER 2
 
 #define MULTI_FLYER_BONUS_INDEX_NONE 255
+
+#define MULTI_FLYER_STATE_ENTER_RANDOM_PATTERN 0
+
+#define MULTI_FLYER_STEP_START 0
 
 #define MULTI_FLYER_SWEEP_STEP_MOVE 1
 
@@ -48,6 +56,8 @@ extern const u8 gBonusPuffImageIndices[];
 #define SHOT_STATE_FLIGHT_THEN_ENTER_REMOVE 2
 
 #define SHOT_STATE_REMOVE_SHOT 3
+
+#define BONUS_STATE_SHOW_AND_ENTER_FOLLOW 0
 
 #define BONUS_STATE_FOLLOW_FLYER 1
 

@@ -157,7 +157,7 @@ s32 CatcherScene::TryInitOnCreate() {
     SetScreenGap(32);
     mIsFadeClearSkipped = 1;
     mNextShotTimer = 16;
-    mStep = 1;
+    mStep = SHOT_STEP_PLAY;
     return 1;
 }
 
@@ -236,14 +236,14 @@ const s32 *gCatcherEndRowsY[6] = {gCatcherEndRowsY0, gCatcherEndRowsY1, gCatcher
                                   gCatcherEndRowsY3, gCatcherEndRowsY4, gCatcherEndRowsY5};
 s32 CatcherScene::AdvanceOnExecute() {
     switch (mStep) {
-        case 0:
+        case SHOT_STEP_SETUP_THEN_PLAY:
             RefreshLayoutIndex();
             ResetCatchersByLayout();
             ResetRunners();
             mNextShotTimer = 16;
-            mStep = 1;
+            mStep = SHOT_STEP_PLAY;
             break;
-        case 1:
+        case SHOT_STEP_PLAY:
             if (mBlinkCycles == 0) {
                 mIsEntryEnabled = 1;
                 mBlinkCycles = 1;
@@ -296,7 +296,7 @@ s32 CatcherScene::DrawObject() {
 }
 
 void CatcherScene::ResetForStartCode(s32 startCode) {
-    mStep = 0;
+    mStep = SHOT_STEP_SETUP_THEN_PLAY;
     if (startCode == 16) {
         mRoundIndex++;
         if ((u32) mRoundIndex > 0x270e) {
@@ -315,7 +315,7 @@ void CatcherScene::ResetForStartCode(s32 startCode) {
 void CatcherScene::ClearShotsBurstsAndLatestValue() {
     s32 shotIndex;
     s32 burstIndex;
-    mStep = 0;
+    mStep = SHOT_STEP_SETUP_THEN_PLAY;
     for (shotIndex = 0; shotIndex < 48; shotIndex++) {
         mThrownShots[shotIndex].mPosX = 0;
         mThrownShots[shotIndex].mPosY = 0;
@@ -326,7 +326,7 @@ void CatcherScene::ClearShotsBurstsAndLatestValue() {
         mThrownShots[shotIndex].mAimAngle = 0;
         mThrownShots[shotIndex].mCounter = 0;
         mThrownShots[shotIndex].mIsActive = 0;
-        mThrownShots[shotIndex].mState = 0;
+        mThrownShots[shotIndex].mState = THROWN_SHOT_STATE_UNTIL_GRABBED_THEN_ENTER_DRAG;
         mThrownShots[shotIndex].mIsShown = 0;
     }
     for (burstIndex = 0; burstIndex < 16; burstIndex++) {
@@ -1909,7 +1909,7 @@ void CatcherScene::ResetRunners() {
         mRunners[runnerIndex].mIsActive = 1;
         mRunners[runnerIndex].mIsShown = 0;
         mRunners[runnerIndex].mState = RUNNER_STATE_SHOW_AND_ENTER_STAND;
-        mRunners[runnerIndex].mStep = 0;
+        mRunners[runnerIndex].mStep = RUNNER_STEP_RUN;
         mRunners[runnerIndex].mImageIndex = 0;
         mRunners[runnerIndex].mSequenceIndex = 0;
         mRunners[runnerIndex].mUnk_1a = 0;
@@ -1970,7 +1970,7 @@ void CatcherScene::AdvanceStandOrEndPoseImages(s32 runnerIndex) {
 
 void CatcherScene::AdvanceRunLeft(s32 runnerIndex) {
     s32 column;
-    if (mRunners[runnerIndex].mStep == 1) {
+    if (mRunners[runnerIndex].mStep == RUNNER_STEP_TURN_AROUND) {
         mRunners[runnerIndex].mImageShownFrames++;
         if (mRunners[runnerIndex].mImageShownFrames < 4) {
             return;
@@ -1981,7 +1981,7 @@ void CatcherScene::AdvanceRunLeft(s32 runnerIndex) {
             mRunners[runnerIndex].mSequenceIndex = 0;
             mRunners[runnerIndex].mState = RUNNER_STATE_RUN_RIGHT;
             if (mRunners[runnerIndex].mIsEndPose != 0 && mRunners[runnerIndex].mCyclesRemaining != 0) {
-                mRunners[runnerIndex].mStep = 0;
+                mRunners[runnerIndex].mStep = RUNNER_STEP_RUN;
                 mRunners[runnerIndex].mCyclesRemaining--;
             } else {
                 mRunners[runnerIndex].mStep = RUNNER_STEP_RUN_TO_FINAL_LIMIT;
@@ -2006,7 +2006,7 @@ void CatcherScene::AdvanceRunLeft(s32 runnerIndex) {
         if (column <= gRunnerLeftLimitsX[runnerIndex + 4]) {
             mRunners[runnerIndex].mPosX = gRunnerLeftLimitsX[runnerIndex + 4] << 12;
             mRunners[runnerIndex].mVelocityX = 0;
-            mRunners[runnerIndex].mStep = 0;
+            mRunners[runnerIndex].mStep = RUNNER_STEP_RUN;
             mRunners[runnerIndex].mState = RUNNER_STATE_SHOW_AND_ENTER_STAND;
             return;
         }
@@ -2030,7 +2030,7 @@ void CatcherScene::AdvanceRunLeft(s32 runnerIndex) {
 
 void CatcherScene::AdvanceRunRight(s32 runnerIndex) {
     s32 column;
-    if (mRunners[runnerIndex].mStep == 1) {
+    if (mRunners[runnerIndex].mStep == RUNNER_STEP_TURN_AROUND) {
         mRunners[runnerIndex].mImageShownFrames++;
         if (mRunners[runnerIndex].mImageShownFrames < 4) {
             return;
@@ -2041,7 +2041,7 @@ void CatcherScene::AdvanceRunRight(s32 runnerIndex) {
             mRunners[runnerIndex].mSequenceIndex = 0;
             mRunners[runnerIndex].mState = RUNNER_STATE_RUN_LEFT;
             if (mRunners[runnerIndex].mIsEndPose != 0 && mRunners[runnerIndex].mCyclesRemaining != 0) {
-                mRunners[runnerIndex].mStep = 0;
+                mRunners[runnerIndex].mStep = RUNNER_STEP_RUN;
                 mRunners[runnerIndex].mCyclesRemaining--;
             } else {
                 mRunners[runnerIndex].mStep = RUNNER_STEP_RUN_TO_FINAL_LIMIT;
@@ -2066,7 +2066,7 @@ void CatcherScene::AdvanceRunRight(s32 runnerIndex) {
         if (column >= gRunnerRightLimitsX[runnerIndex + 4]) {
             mRunners[runnerIndex].mPosX = gRunnerRightLimitsX[runnerIndex + 4] << 12;
             mRunners[runnerIndex].mVelocityX = 0;
-            mRunners[runnerIndex].mStep = 0;
+            mRunners[runnerIndex].mStep = RUNNER_STEP_RUN;
             mRunners[runnerIndex].mState = RUNNER_STATE_SHOW_AND_ENTER_STAND;
             return;
         }
@@ -2134,7 +2134,7 @@ void CatcherScene::EnterRandomEndMove(s32 runnerIndex) {
         }
     }
     mRunners[runnerIndex].mLastMoveKind = isRunning;
-    mRunners[runnerIndex].mStep = 0;
+    mRunners[runnerIndex].mStep = RUNNER_STEP_RUN;
     mRunners[runnerIndex].mImageIndex = 16;
     mRunners[runnerIndex].mSequenceIndex = 0;
     mRunners[runnerIndex].mImageShownFrames = 0;
@@ -2163,7 +2163,7 @@ void CatcherScene::StartRunIfShotBelow(s32 runnerIndex) {
     }
     if (((AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15) != 0) {
         mRunners[runnerIndex].mState = RUNNER_STATE_RUN_RIGHT;
-        mRunners[runnerIndex].mStep = 0;
+        mRunners[runnerIndex].mStep = RUNNER_STEP_RUN;
         mRunners[runnerIndex].mVelocityX = 0x1800;
         mRunners[runnerIndex].mImageIndex = 16;
         mRunners[runnerIndex].mSequenceIndex = 0;
@@ -2171,7 +2171,7 @@ void CatcherScene::StartRunIfShotBelow(s32 runnerIndex) {
         mRunners[runnerIndex].mUnk_1a = 1;
     } else {
         mRunners[runnerIndex].mState = RUNNER_STATE_RUN_LEFT;
-        mRunners[runnerIndex].mStep = 0;
+        mRunners[runnerIndex].mStep = RUNNER_STEP_RUN;
         mRunners[runnerIndex].mVelocityX = -0x1800;
         mRunners[runnerIndex].mImageIndex = 16;
         mRunners[runnerIndex].mSequenceIndex = 0;
