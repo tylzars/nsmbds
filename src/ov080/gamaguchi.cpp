@@ -69,7 +69,7 @@ void Gamaguchi::CreateCoinAtOffsetY() {
     CreateWithStartValues(PROCESS_KIND_COIN, 3, &position, NULL, NULL, NULL);
 }
 
-static inline BOOL func_ov080_0217c5f8_inline(GamaguchiFn *firstEntry, GamaguchiFn *secondEntry) {
+static inline BOOL IsGamaguchiFuncEntryEqual(GamaguchiFn *firstEntry, GamaguchiFn *secondEntry) {
     if (firstEntry == secondEntry) {
         return TRUE;
     }
@@ -83,7 +83,7 @@ static inline void CreateEmitterAboveSelf(Gamaguchi *gamaguchi, u32 emitterId) {
 
 void Gamaguchi::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject) {
     BOOL isPulseScaleYEntry = FALSE;
-    if (func_ov080_0217c5f8_inline(mCurrentFuncEntry, &gPulseScaleYThenHopFuncEntry)) {
+    if (IsGamaguchiFuncEntryEqual(mCurrentFuncEntry, &gPulseScaleYThenHopFuncEntry)) {
         isPulseScaleYEntry = TRUE;
     }
     s32 stompResult = ResolveStompContact(collider, 0x480, 1, isPulseScaleYEntry != 0);
@@ -106,7 +106,7 @@ void Gamaguchi::ResolveContactWithPlayer(Collider *collider, ReactiveObject *rea
 }
 
 void Gamaguchi::ReactToStomp() {
-    if (func_ov080_0217c5f8_inline(mCurrentFuncEntry, &gPulseScaleYThenHopFuncEntry)) {
+    if (IsGamaguchiFuncEntryEqual(mCurrentFuncEntry, &gPulseScaleYThenHopFuncEntry)) {
         return;
     }
     StartSoundId(SE_EMY_GAMA_FUMARE, &mPos);
@@ -151,7 +151,7 @@ void Gamaguchi::ReactToGroundPoundDive() {
 }
 
 void Gamaguchi::ReactToProjectile() {
-    if (func_ov080_0217c5f8_inline(mCurrentFuncEntry, &gGamaguchiUntilWithinFuncEntry)) {
+    if (IsGamaguchiFuncEntryEqual(mCurrentFuncEntry, &gGamaguchiUntilWithinFuncEntry)) {
         SetCurrentFunc(&gGamaguchiFallFuncEntry);
         StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
         mFaceNearestTimer = 0x5a;
@@ -168,13 +168,13 @@ void Gamaguchi::ReactToProjectile() {
         mIsFogEnabled = 1;
         mFogTimer = 0x28;
         CreateCoinAtOffsetY();
-        if (!func_ov080_0217c5f8_inline(mCurrentFuncEntry, &gGamaguchiHopWithSoundFuncEntry) &&
-            !func_ov080_0217c5f8_inline(mCurrentFuncEntry, &gPulseScaleYThenHopFuncEntry) &&
-            !func_ov080_0217c5f8_inline(mCurrentFuncEntry, &gGamaguchiHideThenEndFuncEntry)) {
+        if (!IsGamaguchiFuncEntryEqual(mCurrentFuncEntry, &gGamaguchiHopWithSoundFuncEntry) &&
+            !IsGamaguchiFuncEntryEqual(mCurrentFuncEntry, &gPulseScaleYThenHopFuncEntry) &&
+            !IsGamaguchiFuncEntryEqual(mCurrentFuncEntry, &gGamaguchiHideThenEndFuncEntry)) {
             mFaceNearestTimer = 0x5a;
             SetCurrentFunc(&gGamaguchiHopWithSoundFuncEntry);
         }
-        if (func_ov080_0217c5f8_inline(mCurrentFuncEntry, &gGamaguchiHopWithSoundFuncEntry)) {
+        if (IsGamaguchiFuncEntryEqual(mCurrentFuncEntry, &gGamaguchiHopWithSoundFuncEntry)) {
             if (mHopStep == 2) {
                 mIsHopInPlace = 0;
             }
@@ -322,7 +322,7 @@ BOOL Gamaguchi::AdvanceHopWithSoundAndEmitters() {
         }
         AdvanceRotationToLimit(gFacingAngleY, gRotateYawPerCallByFacing);
         if (((mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000) != 0x8000 || mHopStep != 0) {
-            if (!func_ov080_0217c5f8_inline(mCurrentFuncEntry, &gGamaguchiAnimationUntilWithinFuncEntry)) {
+            if (!IsGamaguchiFuncEntryEqual(mCurrentFuncEntry, &gGamaguchiAnimationUntilWithinFuncEntry)) {
                 mModel.mFrameIndexCounter.AdvanceFrame();
             }
         }

@@ -29,7 +29,7 @@
 #include "main/sound_requests.h"
 #include "ov087/water_current.h"
 
-static inline BOOL func_ov087_0217e578_inline(s8 power, s32 comparedPower) {
+static inline BOOL IsPowerEqualToComparedPower(s8 power, s32 comparedPower) {
     return power == comparedPower;
 }
 
@@ -167,7 +167,7 @@ BOOL WaterCurrent::TryPushPlayer() {
                 if ((contactFlags & 1) != 0) {
                     contactPlayer->TryForceSwim();
                 }
-                if (func_ov087_0217e578_inline(contactPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+                if (IsPowerEqualToComparedPower(contactPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                     pushVelocity = pushVelocity + 0x40;
                 }
             }

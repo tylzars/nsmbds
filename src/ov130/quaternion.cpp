@@ -28,7 +28,7 @@
 #include "ov130/unk_types.h"
 #include "code_01ffc968.h"
 
-static inline s32 func_ov130_021377e8_inline(s32 multiplicand, s32 multiplier) {
+static inline s32 MultiplyFixed12Rounded(s32 multiplicand, s32 multiplier) {
     return (multiplicand * (s64) multiplier + 0x800) >> 12;
 }
 
@@ -99,10 +99,10 @@ void Quaternion::Multiply(Quaternion *other, Quaternion *result) {
     s32 otherY = other->mY;
     s32 thisY = mY;
     result->mX = MUL_FIXED12_ROUNDED(thisY, otherZ) +
-                 (func_ov130_021377e8_inline(thisW, otherX) + func_ov130_021377e8_inline(thisX, otherW)) -
+                 (MultiplyFixed12Rounded(thisW, otherX) + MultiplyFixed12Rounded(thisX, otherW)) -
                  MUL_FIXED12_ROUNDED(thisZ, otherY);
     result->mY = MUL_FIXED12_ROUNDED(thisZ, otherX) +
-                 (MUL_FIXED12_ROUNDED(thisW, otherY) + func_ov130_021377e8_inline(thisY, otherW)) -
+                 (MUL_FIXED12_ROUNDED(thisW, otherY) + MultiplyFixed12Rounded(thisY, otherW)) -
                  MUL_FIXED12_ROUNDED(thisX, otherZ);
     result->mZ = MUL_FIXED12_ROUNDED(thisX, otherY) +
                  (MUL_FIXED12_ROUNDED(thisW, otherZ) + MUL_FIXED12_ROUNDED(thisZ, otherW)) -

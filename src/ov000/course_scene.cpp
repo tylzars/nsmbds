@@ -78,7 +78,7 @@ static inline BOOL IsConnectionActiveNotState8ForPause() {
     return IsConnectionActiveForPause() && gConnectionState != CONNECTION_STATE_NOP_HANDLER;
 }
 
-static inline BOOL func_ov000_020a1758_inline(s32 linkSessionKind) {
+static inline BOOL IsLinkSessionKindNonZero(s32 linkSessionKind) {
     return linkSessionKind != 0;
 }
 
@@ -967,7 +967,7 @@ void RunCallbacksAndSavePaletteState(void) {
                 loadEntry->mLoadFunc();
             }
         }
-        if (func_ov000_020a1758_inline(gLinkSessionKind)) {
+        if (IsLinkSessionKindNonZero(gLinkSessionKind)) {
             entryIdPtr = gLinkLoadEntryIds;
         } else {
             entryIdPtr = gNonLinkLoadEntryIds;
@@ -1024,7 +1024,7 @@ void CreateLinesCanvasForMenuPage(void) {
     s32 menuPage;
     s32 layoutId;
 
-    if (!func_ov000_020a1758_inline(gLinkSessionKind)) {
+    if (!IsLinkSessionKindNonZero(gLinkSessionKind)) {
         menuPage = gMenuPage;
         layoutId = gMenuLayoutIds[menuPage][gMenuSecondRowEnabled];
         if (menuPage == 1 || menuPage == 3) {
@@ -1078,7 +1078,7 @@ void OpenMenuPageAndWriteNumber(u32 tableIndex, u32 useOptionsLayout) {
 }
 
 void UnblockExecuteAndSetUnblockedFlag(void) {
-    if (func_ov000_020a1758_inline(gLinkSessionKind)) {
+    if (IsLinkSessionKindNonZero(gLinkSessionKind)) {
         return;
     }
     u32 flagBits = gCourseSceneFlags;

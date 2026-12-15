@@ -87,7 +87,7 @@ void NinePartQuad::RefreshVertexCoords(s32 centerWidth, s32 centerHeight) {
     mMarginBottomY = -((centerHeight << 15) + 0x18000);
 }
 
-static inline void func_ov010_020f9434_inline1(s16 horizontalTextureCoord, s16 verticalTextureCoord) {
+static inline void WriteTexCoordNarrowed(s16 horizontalTextureCoord, s16 verticalTextureCoord) {
     reg_G3_TEXCOORD = (u16) horizontalTextureCoord | ((u16) verticalTextureCoord << 16);
 }
 
@@ -102,13 +102,13 @@ void NinePartQuad::DrawTexturedQuad(TextureParams *textureParams, s32 startV, s3
     s16 endTextureV = endV >> 8;
     s16 uTexture = uExtent >> 8;
     reg_G3_BEGIN_VTXS = 1;
-    func_ov010_020f9434_inline1(0, startTextureV);
+    WriteTexCoordNarrowed(0, startTextureV);
     WriteVtxXY(leftX, upperY);
-    func_ov010_020f9434_inline1(0, endTextureV);
+    WriteTexCoordNarrowed(0, endTextureV);
     WriteVtxXY(leftX, lowerY);
-    func_ov010_020f9434_inline1(uTexture, endTextureV);
+    WriteTexCoordNarrowed(uTexture, endTextureV);
     WriteVtxXY(rightX, lowerY);
-    func_ov010_020f9434_inline1(uTexture, startTextureV);
+    WriteTexCoordNarrowed(uTexture, startTextureV);
     WriteVtxXY(rightX, upperY);
     reg_G3_END_VTXS = 0;
 }

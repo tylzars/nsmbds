@@ -36,7 +36,7 @@ static inline SlotPlayer *GetColliderOwnerAsPlayer(Collider *collider) {
     return (SlotPlayer *) collider->mOwner;
 }
 
-static inline BOOL func_ov087_0217f388_inline(s32 value, s32 comparisonValue) {
+static inline BOOL IsValueEqualToComparisonValue(s32 value, s32 comparisonValue) {
     return value == comparisonValue;
 }
 
@@ -54,10 +54,10 @@ BOOL LoadWaterlandUzuFiles(void) {
 void ResolveWaterlandUzuContact(Collider *collider, Collider *otherCollider) {
     SlotPlayer *ownerObject = (SlotPlayer *) collider->mOwner;
     SlotPlayer *slotPlayer = GetColliderOwnerAsPlayer(otherCollider);
-    if (!func_ov087_0217f388_inline(slotPlayer->mGroup, 1)) {
+    if (!IsValueEqualToComparisonValue(slotPlayer->mGroup, 1)) {
         return;
     }
-    if (func_ov087_0217f388_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+    if (IsValueEqualToComparisonValue(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         collider->mContactCategoryBits = collider->mContactCategoryBits & ~1;
         return;
     }

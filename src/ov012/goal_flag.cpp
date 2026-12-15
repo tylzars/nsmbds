@@ -49,7 +49,7 @@ const s32 gGoalFlagScores[8] = {0x1f40, 0xfa0, 0x7d0, 0x3e8, 0x320, 0x190, 0xc8,
 BoundsRecord gGoalFlagBoundsRecord = {
     -0x10000, 0, 0x10000, -0x10000, NopGoalFlagTopContact, 0, (BoundsContactFn) NopGoalFlagSideContact};
 
-static inline BOOL func_ov012_0212fcac_inline(s32 first, s32 second) {
+static inline BOOL AreIntegersEqual(s32 first, s32 second) {
     return first == second;
 }
 
@@ -83,14 +83,14 @@ void NopGoalFlagSideContact(void) {}
 void GoalFlag::FlagTopContactOnGoalFlag(Collider *ownerCollider, Collider *otherCollider) {
     SlotPlayer *player = (SlotPlayer *) otherCollider->mOwner;
     GoalFlag *goalFlag = (GoalFlag *) ownerCollider->mOwner;
-    if (!func_ov012_0212fcac_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+    if (!AreIntegersEqual(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         goalFlag->mIsTopContact = 1;
     }
 }
 
 void GoalFlag::StopPlayerAtGoalFlag(Collider *ownerCollider, Collider *otherCollider) {
     SlotPlayer *player = (SlotPlayer *) otherCollider->mOwner;
-    if (func_ov012_0212fcac_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+    if (AreIntegersEqual(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         return;
     }
     if (player->mGroup != 1) {
@@ -129,7 +129,7 @@ BOOL GoalFlag::TryStartGrabAndAward() {
         SlotPlayer *player = GetObjectBySlot(mGrabSlot);
         if (player->mActionsBlocked == 0) {
             BOOL isPowerThree = FALSE;
-            if (func_ov012_0212fcac_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+            if (AreIntegersEqual(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                 isPowerThree = 1;
                 mCollider.RemoveFromColliderList();
             }
@@ -352,11 +352,11 @@ s32 GoalFlag::AdvanceOnExecute() {
     mBounds.RemoveFromList();
     mBlockerCollider.RemoveFromColliderList();
     mTopCollider.RemoveFromColliderList();
-    if (!func_ov012_0212fcac_inline(currentPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+    if (!AreIntegersEqual(currentPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         mBounds.AddToList();
         mBlockerCollider.AddToColliderList();
         mTopCollider.AddToColliderList();
-    } else if (!func_ov012_0212fcac_inline((s32) mCurrentFuncEntry, (s32) &gGoalFlagKnockedAwayFuncEntry)) {
+    } else if (!AreIntegersEqual((s32) mCurrentFuncEntry, (s32) &gGoalFlagKnockedAwayFuncEntry)) {
         Vector *playerPos = &currentPlayer->mPos;
         s32 y = playerPos->y;
         s32 z = playerPos->z;

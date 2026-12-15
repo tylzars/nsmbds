@@ -38,20 +38,20 @@ static inline Vec3 *GetVectorAsVec3(Vector *vector) {
     return vector;
 }
 
-static inline BOOL IsPlayerGiant(SlotPlayer *slotObject) {
-    return slotObject->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
+static inline BOOL IsPlayerGiant(SlotPlayer *slotPlayer) {
+    return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
-static inline BOOL IsEitherInvulnerableTimerSet(SlotPlayer *slotObject) {
-    return slotObject->mInvulnerableTimer != 0 || slotObject->mSecondInvulnerableTimer != 0;
+static inline BOOL IsEitherInvulnerableTimerSet(SlotPlayer *slotPlayer) {
+    return slotPlayer->mInvulnerableTimer != 0 || slotPlayer->mSecondInvulnerableTimer != 0;
 }
 
-static inline BOOL IsPlayerTiny(SlotPlayer *slotObject) {
-    return slotObject->mPower == SLOT_PLAYER_STATE_POWER_TINY;
+static inline BOOL IsPlayerTiny(SlotPlayer *slotPlayer) {
+    return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_TINY;
 }
 
-static inline BOOL func_ov010_020e3198_inline2(SlotPlayer *slotObject) {
-    return gInvincibleTimers[slotObject->mOwnerSlot] != 0;
+static inline BOOL func_ov010_020e3198_inline2(SlotPlayer *slotPlayer) {
+    return gInvincibleTimers[slotPlayer->mOwnerSlot] != 0;
 }
 
 s8 gProjectileCounts[3];

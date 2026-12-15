@@ -287,7 +287,7 @@ BOOL LinkList::AddToFront(ObjectLink *link) {
     return TRUE;
 }
 
-static inline s32 func_020437f4_inline(s32 value, s32 factor) {
+static inline s32 ScaleFixed12Rounded(s32 value, s32 factor) {
     return ((s64) value * factor + 0x800) >> 12;
 }
 
@@ -297,7 +297,7 @@ s32 ApproachTargetValueByFraction(s32 *value, s32 target, s32 fraction, s32 maxS
 
     currentValue = *value;
     if (currentValue != target) {
-        step = func_020437f4_inline(target - currentValue, fraction);
+        step = ScaleFixed12Rounded(target - currentValue, fraction);
         if (step >= minStep || step <= -minStep) {
             if (step > maxStep) {
                 step = maxStep;

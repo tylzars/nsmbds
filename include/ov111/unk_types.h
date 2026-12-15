@@ -40,7 +40,7 @@ public:
     BOOL StartBumpUpIfBumped();
     void AdvanceCurrentFuncOrDefault();
     BOOL SetCurrentFunc(GrowingBlockFn *newFuncEntry);
-    BOOL func_ov111_0218a1b4_inline(GrowingBlockFn *funcEntry);
+    BOOL IsCurrentFuncEntryEqual(GrowingBlockFn *funcEntry);
 
     /* 41c */ Bounds mBounds;
     /* 488 */ BoundsRecord mBoundsRecord;

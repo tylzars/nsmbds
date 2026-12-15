@@ -28,7 +28,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov086_0217e8fc_inline(s32 first, s32 second) {
+static inline BOOL AreIntegersEqual(s32 first, s32 second) {
     return first == second;
 }
 
@@ -46,14 +46,14 @@ BOOL LoadSandTornadoFiles(void) {
 void ResolveSandTornadoContact(Collider *ownerCollider, Collider *otherCollider) {
     SlotPlayer *slotPlayer = (SlotPlayer *) otherCollider->mOwner;
     ReactiveObject *ownObject = (ReactiveObject *) ownerCollider->mOwner;
-    if (!func_ov086_0217e8fc_inline(slotPlayer->mGroup, 1)) {
+    if (!AreIntegersEqual(slotPlayer->mGroup, 1)) {
         return;
     }
-    if (func_ov086_0217e8fc_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+    if (AreIntegersEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         return;
     }
     if (slotPlayer->AreActionsOpenForKind() == 0) {
-        if (!func_ov086_0217e8fc_inline(slotPlayer->mKind, 6)) {
+        if (!AreIntegersEqual(slotPlayer->mKind, 6)) {
             return;
         }
     }
@@ -61,7 +61,7 @@ void ResolveSandTornadoContact(Collider *ownerCollider, Collider *otherCollider)
     guidedState->mContactThisCall = 1;
     Vector *objectPos = &ownObject->mPos;
     Vector *slotPlayerPos = &slotPlayer->mPos;
-    if (func_ov086_0217e8fc_inline(guidedState->mGuided, 0)) {
+    if (AreIntegersEqual(guidedState->mGuided, 0)) {
         s32 startOffsetX = slotPlayerPos->x - objectPos->x;
         guidedState->mGuided = 1;
         guidedState->mHorizontalOffset = startOffsetX;

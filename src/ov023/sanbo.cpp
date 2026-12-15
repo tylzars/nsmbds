@@ -33,21 +33,21 @@
 #include "code_02044cc8.h"
 #include "main/display_and_geometry_init.h"
 
-static inline BOOL func_ov023_0213c1bc_inline(s32 firstValue, s32 secondValue) {
+static inline BOOL AreValuesEqual(s32 firstValue, s32 secondValue) {
     if (firstValue == secondValue) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_ov023_0213c1bc_inlineB(s32 value) {
+static inline BOOL IsInvincibleTimerSet(s32 value) {
     if (value != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_ov023_0213c1bc_inlineC(SlotPlayer *slotPlayer) {
+static inline BOOL IsSlotPlayerSpinJumpBit2000Set(SlotPlayer *slotPlayer) {
     if ((slotPlayer->mUnk_778 & PLAYER_FLAG_SPIN_JUMP) && (slotPlayer->mUnk_77c & 0x2000)) {
         return TRUE;
     }
@@ -553,12 +553,12 @@ void ResolveSegmentContact(Collider *ownCollider, Collider *otherCollider) {
         if (IsColliderOffViewTop(sanbo->mPos.y, ownCollider, otherObject->mOwnerSlot) != 0) {
             return;
         }
-        if (func_ov023_0213c1bc_inline(otherObject->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        if (AreValuesEqual(otherObject->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             if (sanbo->TryRequestPowerThreeContact(otherObject) != 0) {
                 return;
             }
         }
-        if (func_ov023_0213c1bc_inlineB(gInvincibleTimers[otherObject->mOwnerSlot])) {
+        if (IsInvincibleTimerSet(gInvincibleTimers[otherObject->mOwnerSlot])) {
             if (sanbo->TryRequestPlayerAttack(otherObject) != 0) {
                 return;
             }
@@ -585,7 +585,7 @@ void ResolveSegmentContact(Collider *ownCollider, Collider *otherCollider) {
             }
             return;
         }
-        if (func_ov023_0213c1bc_inlineC(otherObject)) {
+        if (IsSlotPlayerSpinJumpBit2000Set(otherObject)) {
             if (sanbo->TryRequestSpinJumpContact(otherObject) != 0) {
                 sanbo->TrySetContactSegment(ownCollider);
                 return;

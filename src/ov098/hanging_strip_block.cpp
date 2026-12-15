@@ -37,7 +37,7 @@ ProcessKindRecord gStripRecord = {{CreateHangingStripBlock, 0x102, 0xab}, LoadHa
 HangingStripBlockFn gStripDefaultFuncEntry = &HangingStripBlock::AdvanceResolveStrikeBreakAndSide;
 HangingStripBlockFn gStripStruckFuncEntry = &HangingStripBlock::AdvanceStripOffsetThenDefault;
 
-static inline s8 *func_ov098_0218748c_inline(s16 i) {
+static inline s8 *GetSignPointerByDirection(s16 i) {
     return &gSignByDirection[i];
 }
 
@@ -220,7 +220,7 @@ void HangingStripBlock::UpdateContentOffsetAndPos() {
 void HangingStripBlock::KnockBackSlot(s32 slot) {
     SlotPlayer *slotObject = GetObjectBySlot(slot);
     PlaneVector knockVector(
-        *func_ov098_0218748c_inline((vu8) ((slotObject->mPos.x - mPos.x & 0x80000000) >> 31)) * 0xc00, 0x3000);
+        *GetSignPointerByDirection((vu8) ((slotObject->mPos.x - mPos.x & 0x80000000) >> 31)) * 0xc00, 0x3000);
     slotObject->TryKnockBackHeavy(&knockVector, 0);
 }
 

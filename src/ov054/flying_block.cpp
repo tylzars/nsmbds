@@ -38,7 +38,7 @@ static inline BOOL IsGiantPowerValue(s8 power) {
     return power == 3;
 }
 
-static inline void func_ov054_0215acd0_inline(Vector &outPosition, s32 posX, s32 posY, s32 posZ) {
+static inline void SetVectorXyzByReference(Vector &outPosition, s32 posX, s32 posY, s32 posZ) {
     outPosition.x = posX;
     outPosition.y = posY;
     outPosition.z = posZ;
@@ -238,11 +238,11 @@ BOOL FlyingBlock::TryCreateContent(s32 strikeValue) {
     Vector burstPosition;
     if (mKind >= 4) {
         if (strikeValue == 0x80000) {
-            func_ov054_0215acd0_inline(contentPosition, mPos.x, mPos.y + 0x10000, mPos.z + 0x10000);
-            func_ov054_0215acd0_inline(burstPosition, mPos.x, mPos.y + 0x18000, 0x200000);
+            SetVectorXyzByReference(contentPosition, mPos.x, mPos.y + 0x10000, mPos.z + 0x10000);
+            SetVectorXyzByReference(burstPosition, mPos.x, mPos.y + 0x18000, 0x200000);
         } else if (strikeValue == 0xc0000) {
-            func_ov054_0215acd0_inline(contentPosition, mPos.x, mPos.y - 0x10000, mPos.z + 0x10000);
-            func_ov054_0215acd0_inline(burstPosition, mPos.x, mPos.y - 0x18000, 0x200000);
+            SetVectorXyzByReference(contentPosition, mPos.x, mPos.y - 0x10000, mPos.z + 0x10000);
+            SetVectorXyzByReference(burstPosition, mPos.x, mPos.y - 0x18000, 0x200000);
         }
         u32 childCreationBits = (((mCreationParam >> 24) & 0xf) << 16) & 0xf0000;
         gCreationFlagHandles.mUnk_00 = mFlagHandles;
@@ -265,11 +265,11 @@ BOOL FlyingBlock::TryCreateContent(s32 strikeValue) {
         mChildId = childObject->mId;
     } else {
         if (strikeValue == 0x80000) {
-            func_ov054_0215acd0_inline(contentPosition, mPos.x, mPos.y + 0x3000, mPos.z + 0x10000);
-            func_ov054_0215acd0_inline(burstPosition, mPos.x, mPos.y + 0x18000, 0x200000);
+            SetVectorXyzByReference(contentPosition, mPos.x, mPos.y + 0x3000, mPos.z + 0x10000);
+            SetVectorXyzByReference(burstPosition, mPos.x, mPos.y + 0x18000, 0x200000);
         } else if (strikeValue == 0xc0000) {
-            func_ov054_0215acd0_inline(contentPosition, mPos.x, mPos.y, mPos.z + 0x10000);
-            func_ov054_0215acd0_inline(burstPosition, mPos.x, mPos.y - 0x18000, 0x200000);
+            SetVectorXyzByReference(contentPosition, mPos.x, mPos.y, mPos.z + 0x10000);
+            SetVectorXyzByReference(burstPosition, mPos.x, mPos.y - 0x18000, 0x200000);
         }
         if (mIsVisible == 0) {
             CreateEmitters118To120At(burstPosition);
@@ -448,7 +448,7 @@ void ResolveFlyingBlockTopContact(FlyingBlock *flyingBlock, SlotPlayer *slotPlay
             break;
         case PROCESS_KIND_CONTENT_OBJECT: {
             Vector *otherPos = &slotPlayer->mPos;
-            func_ov054_0215acd0_inline(slotPlayer->mPos, otherPos->x, flyingBlock->mPos.y + 0x8000, otherPos->z);
+            SetVectorXyzByReference(slotPlayer->mPos, otherPos->x, flyingBlock->mPos.y + 0x8000, otherPos->z);
             break;
         }
     }

@@ -26,7 +26,7 @@ Process *CreateGabon(void) {
     return new Gabon;
 }
 
-static inline BOOL func_ov082_0217a6ac_inline(GabonFn *currentFuncPtr, GabonFn expectedFunc) {
+static inline BOOL IsGabonFuncEqual(GabonFn *currentFuncPtr, GabonFn expectedFunc) {
     return *currentFuncPtr == expectedFunc;
 }
 
@@ -358,7 +358,7 @@ BOOL Gabon::IsOutsideView() {
 }
 
 void Gabon::AdvanceVisualsAfterMove() {
-    if (func_ov082_0217a6ac_inline(&mCurrentFunc, &Gabon::AdvanceProjectileFlightState)) {
+    if (IsGabonFuncEqual(&mCurrentFunc, &Gabon::AdvanceProjectileFlightState)) {
         if (mModel.mFrameIndexCounter.mFramePosition < 0xc000) {
             mProjectilePos.x = mThrowNodePos.x;
             mProjectilePos.y = mThrowNodePos.y;
@@ -370,13 +370,13 @@ void Gabon::AdvanceVisualsAfterMove() {
         mProjectileVelocity.mY = mProjectileVelocity.mY - 0x300;
         return;
     }
-    if (func_ov082_0217a6ac_inline(&mCurrentFunc, &Gabon::AdvanceCarryProjectileState)) {
+    if (IsGabonFuncEqual(&mCurrentFunc, &Gabon::AdvanceCarryProjectileState)) {
         mProjectilePos.x = mCarriedNodePos.x;
         mProjectilePos.y = mCarriedNodePos.y;
         mProjectilePos.z = mCarriedNodePos.z;
         return;
     }
-    if (func_ov082_0217a6ac_inline(&mCurrentFunc, &Gabon::AdvanceThrowProjectileState)) {
+    if (IsGabonFuncEqual(&mCurrentFunc, &Gabon::AdvanceThrowProjectileState)) {
         if (mModel.mFrameIndexCounter.mFramePosition < 0xc000) {
             mProjectilePos.x = mCarriedNodePos.x;
             mProjectilePos.y = mCarriedNodePos.y;
@@ -387,8 +387,8 @@ void Gabon::AdvanceVisualsAfterMove() {
 
 BOOL Gabon::RequestEndIfEveryPartOutside() {
     s32 outsideCount = 0;
-    if (func_ov082_0217a6ac_inline(&mCurrentFunc, &Gabon::AdvanceHoldThenProjectileFlight) ||
-        func_ov082_0217a6ac_inline(&mCurrentFunc, &Gabon::AdvanceTurnState)) {
+    if (IsGabonFuncEqual(&mCurrentFunc, &Gabon::AdvanceHoldThenProjectileFlight) ||
+        IsGabonFuncEqual(&mCurrentFunc, &Gabon::AdvanceTurnState)) {
         return RequestEndIfOutOfBounds(0);
     }
     if ((gCourseSetupFlags & 2) != 0) {

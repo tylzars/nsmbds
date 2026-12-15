@@ -26,7 +26,7 @@
 #include "angle.h"
 #include "timing.h"
 
-static inline BOOL func_ov027_0213bff8_inline(BasabasaFn *funcPtr, BasabasaFn otherFunc) {
+static inline BOOL IsBasabasaFuncEqual(BasabasaFn *funcPtr, BasabasaFn otherFunc) {
     return *funcPtr == otherFunc;
 }
 
@@ -286,8 +286,8 @@ BOOL Basabasa::TryResolveContactAndReflect(ReactiveObject *reactiveObject) {
         u8 isRightOfOther = IsRightOfOther(reactiveObject);
         mReflectTimer = 2;
         mReflectAngleY = mRotation.mAngleY;
-        if (func_ov027_0213bff8_inline(&mCurrentFunc, &Basabasa::AdvanceTurnAndReduceAngleXState) ||
-            func_ov027_0213bff8_inline(&mCurrentFunc, &Basabasa::AdvanceRiseState)) {
+        if (IsBasabasaFuncEqual(&mCurrentFunc, &Basabasa::AdvanceTurnAndReduceAngleXState) ||
+            IsBasabasaFuncEqual(&mCurrentFunc, &Basabasa::AdvanceRiseState)) {
             if (mFacing != isRightOfOther) {
                 mReflectAngleY = gFacingAngleY[isRightOfOther];
             }

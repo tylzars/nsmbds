@@ -33,7 +33,7 @@
 #include "fixed12.h"
 #include "timing.h"
 
-static inline void func_ov128_020efb20_inline(void *dest, u16 value, u32 size) {
+static inline void ClearHalfwords(void *dest, u16 value, u32 size) {
     MIi_CpuClear16(value, dest, size);
 }
 

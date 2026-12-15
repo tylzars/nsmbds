@@ -13,7 +13,7 @@
 #include "main/file_slot.h"
 #include "types.h"
 
-inline BOOL GrowingBlock::func_ov111_0218a1b4_inline(GrowingBlockFn *funcEntry) {
+inline BOOL GrowingBlock::IsCurrentFuncEntryEqual(GrowingBlockFn *funcEntry) {
     return mCurrentFuncEntry == funcEntry;
 }
 
@@ -56,8 +56,8 @@ BOOL GrowingBlock::StartBumpUpIfBumped() {
         if (strikerSlot != -1) {
             mUnk_4d7 = strikerSlot;
         }
-        if (func_ov111_0218a1b4_inline(&gGrowingBlockHoldFuncEntry) ||
-            func_ov111_0218a1b4_inline(&gGrowingBlockUntilBumpFuncEntry)) {
+        if (IsCurrentFuncEntryEqual(&gGrowingBlockHoldFuncEntry) ||
+            IsCurrentFuncEntryEqual(&gGrowingBlockUntilBumpFuncEntry)) {
             if (mTimer == 0) {
                 mUnk_4c0 = mScale.y & -0x1000;
             }
@@ -223,7 +223,7 @@ BOOL GrowingBlock::AdvanceNormalState() {
     mUnk_406 = -1;
     mUnk_407 = -1;
     mUnk_408 = -1;
-    if (func_ov111_0218a1b4_inline(&gGrowingBlockUntilBumpFuncEntry)) {
+    if (IsCurrentFuncEntryEqual(&gGrowingBlockUntilBumpFuncEntry)) {
         RequestEndIfOutOfBounds(0);
     }
     return TRUE;

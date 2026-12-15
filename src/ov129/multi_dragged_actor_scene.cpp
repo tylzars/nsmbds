@@ -79,8 +79,8 @@ static inline PlaneVector *GetPosPtr(MultiDraggedActor *multiDraggedActor) {
     return &multiDraggedActor->mPos;
 }
 
-static inline void SubtractVectorInPlace(Vector *vector, const Vec3 &subtrahend) {
-    VEC_Subtract(vector, &subtrahend, vector);
+static inline void SubtractVectorInPlace(Vector *minuend, const Vec3 &subtrahend) {
+    VEC_Subtract(minuend, &subtrahend, minuend);
 }
 
 static inline void WriteGeBufferOp1bTriple(s32 x, s32 y, s32 z) {

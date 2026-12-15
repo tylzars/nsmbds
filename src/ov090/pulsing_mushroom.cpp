@@ -185,7 +185,7 @@ s32 PulsingMushroom::ComputeExtraWidthAndSetCapThickness(u16 widthAngle) {
     return extraWidth;
 }
 
-static inline BOOL func_ov090_0218306c_inline(s32 firstValue, s32 secondValue) {
+static inline BOOL AreValuesEqual(s32 firstValue, s32 secondValue) {
     if (firstValue == secondValue) {
         return TRUE;
     }
@@ -205,8 +205,8 @@ void PulsingMushroom::RefreshLines() {
 
 BOOL PulsingMushroom::IsOwnerReactiveObjectInSlideState(LineAttachment *lineAttachment) {
     ReactiveObject *owner = lineAttachment->mOwner;
-    if (func_ov090_0218306c_inline(owner->mGroup, 2)) {
-        return func_ov090_0218306c_inline(owner->mBehaviorState, 9);
+    if (AreValuesEqual(owner->mGroup, 2)) {
+        return AreValuesEqual(owner->mBehaviorState, 9);
     }
     return FALSE;
 }

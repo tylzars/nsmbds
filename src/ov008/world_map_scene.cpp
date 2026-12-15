@@ -1256,7 +1256,7 @@ void WorldMapScene::AdvanceSelectionState() {
     (this->*v1[gSelectionScreenState])();
 }
 
-static inline BOOL func_ov008_020d0788_inline1(void) {
+static inline BOOL IsFirstTouchJustPressed(void) {
     return gTouchDown[0] != 0 && gTouchChanged[0] != 0;
 }
 
@@ -1267,7 +1267,7 @@ void WorldMapScene::RecordTouchedEntry() {
     if (gIsWorldTouchEnabled == 0) {
         return;
     }
-    if (!func_ov008_020d0788_inline1()) {
+    if (!IsFirstTouchJustPressed()) {
         return;
     }
     s32 touchedIndex = RectTableFindContaining(gRectTables[1], gTouchX[0], gTouchY[0]);

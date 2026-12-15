@@ -49,7 +49,7 @@ GasagosoFn gSpinWithOscillationFuncEntry = &Gasagoso::AdvanceSpinWithOscillation
 GasagosoFn gLengthDownToStartFuncEntry = &Gasagoso::AdvanceLengthDownToStart;
 GasagosoFn gDropToGroundFuncEntry = &Gasagoso::AdvanceDropToGround;
 
-static inline BOOL func_ov080_0217b068_inline(GasagosoFn *funcEntry, GasagosoFn *otherEntry) {
+static inline BOOL IsGasagosoFuncEntryEqual(GasagosoFn *funcEntry, GasagosoFn *otherEntry) {
     if (funcEntry == otherEntry) {
         return TRUE;
     }
@@ -117,7 +117,7 @@ void Gasagoso::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
             if (mFacing == overlapSideBit) {
                 return;
             }
-            if (func_ov080_0217b068_inline(mCurrentFuncEntry, &gReverseFacingToMoveFuncEntry)) {
+            if (IsGasagosoFuncEntryEqual(mCurrentFuncEntry, &gReverseFacingToMoveFuncEntry)) {
                 return;
             }
             SetCurrentFunc(&gReverseFacingToMoveFuncEntry);
@@ -126,10 +126,10 @@ void Gasagoso::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
         if (reactiveObject->TryTakeDamage(this, 0, 0x4000, 0) == 0) {
             return;
         }
-        if (func_ov080_0217b068_inline(mCurrentFuncEntry, &gReverseFacingToJumpFuncEntry)) {
+        if (IsGasagosoFuncEntryEqual(mCurrentFuncEntry, &gReverseFacingToJumpFuncEntry)) {
             SetCurrentFunc(&gJumpFuncEntry);
             mVelocity.x = 0;
-        } else if (func_ov080_0217b068_inline(mCurrentFuncEntry, &gReverseFacingToMoveFuncEntry)) {
+        } else if (IsGasagosoFuncEntryEqual(mCurrentFuncEntry, &gReverseFacingToMoveFuncEntry)) {
             SetCurrentFunc(&gMoveOnGroundFuncEntry);
             mVelocity.x = 0;
         }
@@ -340,7 +340,7 @@ BOOL Gasagoso::AdvanceNearOrLengthDown() {
         mWasNear = 1;
     } else if (funcStep != -1) {
         if (IsSlotObjectNear() == 0) {
-            if (func_ov080_0217b068_inline(mCurrentFuncEntry, &gNearOrLengthDownFuncEntry)) {
+            if (IsGasagosoFuncEntryEqual(mCurrentFuncEntry, &gNearOrLengthDownFuncEntry)) {
                 SetCurrentFunc(&gLengthDownToStartFuncEntry);
             }
         } else {

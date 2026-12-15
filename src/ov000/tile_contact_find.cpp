@@ -21,8 +21,8 @@
 #include "ov011/data_ov011.h"
 #include "autoload_2/vector_arithmetic.h"
 
-static inline BOOL IsSlotPlayerGroupObject(ReactiveObject *object) {
-    return object->mGroup == 1;
+static inline BOOL IsSlotPlayerGroupObject(ReactiveObject *reactiveObject) {
+    return reactiveObject->mGroup == 1;
 }
 
 void SetFindContactFuncsByWrapLevel(s32 wrapLevel) {

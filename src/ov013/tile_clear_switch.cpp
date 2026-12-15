@@ -39,7 +39,7 @@ static inline BOOL IsSlotPlayerGroupValue(u8 group) {
     return group == 1;
 }
 
-static inline BOOL func_ov013_0213a1f4_inline(BOOL (TileClearSwitch::**firstFuncAddress)(s32),
+static inline BOOL IsTileClearSwitchFuncEqual(BOOL (TileClearSwitch::**firstFuncAddress)(s32),
                                               BOOL (TileClearSwitch::**secondFuncAddress)(s32)) {
     return *firstFuncAddress == *secondFuncAddress;
 }
@@ -446,7 +446,7 @@ s32 TileClearSwitch::TryInitOnCreate() {
 s32 TileClearSwitch::DrawObject() {
     RotationCenter drawOffset;
     BOOL (TileClearSwitch::*clearHandler)(s32) = &TileClearSwitch::AdvanceClearTilesAndCameraByStep;
-    if (func_ov013_0213a1f4_inline(&mCurrentFunc, &clearHandler) == 0) {
+    if (IsTileClearSwitchFuncEqual(&mCurrentFunc, &clearHandler) == 0) {
         Rotation angles = mRotation;
         PlaneVector scalePair;
         scalePair.mX = 0x1000;

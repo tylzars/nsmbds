@@ -44,7 +44,7 @@ const BoundsRect gJugemPartBounds[2] = {{0, 0, 0x10000, 0x10000}, {0, 0x8000, 0x
 const TileBoundsRecord gJugemFollowTileBounds = {0x80000000, 0, 0};
 const s16 gJugemFacingAngleY[2] = {0x4000, -0x4000};
 
-static inline BOOL func_ov066_02177260_inline(s32 value, s32 comparand) {
+static inline BOOL IsPowerEqualToComparand(s32 value, s32 comparand) {
     if (value == comparand) {
         return TRUE;
     }
@@ -392,14 +392,14 @@ void Jugem::StartBodyFall() {
     mCollider.RemoveFromColliderList();
 }
 
-static inline BOOL func_ov066_02176c28_inline(s32 value, s32 comparand) {
+static inline BOOL IsValueEqualToComparand(s32 value, s32 comparand) {
     if (value == comparand) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_ov066_02176c28_inlineB(JugemFn *valuePtr, JugemFn comparand) {
+static inline BOOL IsJugemFuncEqual(JugemFn *valuePtr, JugemFn comparand) {
     return *valuePtr == comparand;
 }
 
@@ -465,7 +465,7 @@ BOOL Jugem::AdvanceEmptyCloud(s32 funcArgument) {
 
 inline void Jugem::SteerFromRiderKeys(SlotPlayer *rider) {
     if (rider->mDownBits != 0) {
-        if (func_ov066_02177260_inline(rider->mPower, SLOT_PLAYER_STATE_POWER_GIANT) != 0) {
+        if (IsPowerEqualToComparand(rider->mPower, SLOT_PLAYER_STATE_POWER_GIANT) != 0) {
             mVerticalAcceleration = -0x100;
             mVerticalTarget = -0x1300;
         } else if (rider->IsUpKeyDown() != 0) {
@@ -589,7 +589,7 @@ BOOL Jugem::AdvanceCarryRider(s32 funcArgument) {
             mCollider.mParams.mHalfHeight = ((s64) gJugemColliderParams.mHalfHeight * verticalScale + 0x800 >> 12);
         }
         if (riderContact->mContactFlags & TILE_CONTACT_TOP_MASK) {
-            if (func_ov066_02177260_inline(rider->mPower, SLOT_PLAYER_STATE_POWER_GIANT) != 0) {
+            if (IsPowerEqualToComparand(rider->mPower, SLOT_PLAYER_STATE_POWER_GIANT) != 0) {
                 SetCurrentFunc(&Jugem::AdvanceEmptyCloud, 0);
                 return TRUE;
             }
@@ -703,11 +703,11 @@ BOOL Jugem::AdvanceNormalState() {
 
 void Jugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherObject) {
     SlotPlayer *player = (SlotPlayer *) otherObject;
-    if (func_ov066_02176c28_inline(player->mKind, 6)) {
+    if (IsValueEqualToComparand(player->mKind, 6)) {
         mSlotContactBlockRemaining[player->mOwnerSlot] = 0x20;
         return;
     }
-    if (func_ov066_02176c28_inline(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+    if (IsValueEqualToComparand(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         if (mScale.x < 0x1000) {
             return;
         }
@@ -716,7 +716,7 @@ void Jugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherOb
         ReactiveObject::ReactToPowerThreeContact();
         return;
     }
-    if (func_ov066_02176c28_inlineB(&mCurrentFunc, &Jugem::AdvanceEmptyCloud)) {
+    if (IsJugemFuncEqual(&mCurrentFunc, &Jugem::AdvanceEmptyCloud)) {
         mSlotContactBlockRemaining[player->mOwnerSlot] = 0;
         if (mPos.y + 0x2000 < player->mPos.y) {
             return;
@@ -739,7 +739,7 @@ void Jugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherOb
         SetCurrentFunc(&Jugem::AdvanceCarryRider, 0);
         return;
     }
-    if (func_ov066_02176c28_inlineB(&mCurrentFunc, &Jugem::AdvanceGrowIn)) {
+    if (IsJugemFuncEqual(&mCurrentFunc, &Jugem::AdvanceGrowIn)) {
         if (player->mContactFlags & 1) {
             return;
         }
@@ -760,7 +760,7 @@ void Jugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *otherOb
         mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
         return;
     }
-    if (func_ov066_02176c28_inlineB(&mCurrentFunc, &Jugem::AdvanceCarryRider)) {
+    if (IsJugemFuncEqual(&mCurrentFunc, &Jugem::AdvanceCarryRider)) {
         return;
     }
     s32 contactKind = ResolveStompContact(collider, 0x480, 1, 0);

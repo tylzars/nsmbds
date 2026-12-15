@@ -30,12 +30,12 @@ static inline s32 ComputeAbsoluteShortFromPtr(s16 *valuePtr) {
     return magnitude;
 }
 
-static inline void SubtractVectorInPlace(Vector *vector, const Vec3 &subtrahend) {
-    VEC_Subtract(vector, &subtrahend, vector);
+static inline void SubtractVectorInPlace(Vector *minuend, const Vec3 &subtrahend) {
+    VEC_Subtract(minuend, &subtrahend, minuend);
 }
 
-static inline s32 DotProductWith(Vector *vector, const Vec3 &other) {
-    return VEC_DotProduct(vector, &other);
+static inline s32 ComputeDotProduct(Vector *firstVec, const Vec3 &secondVec) {
+    return VEC_DotProduct(firstVec, &secondVec);
 }
 
 static inline s32 AbsoluteValue(s32 value) {
@@ -349,10 +349,10 @@ void MultiRibbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoin
         Vector targetPos(*gMultiRibbonTargets[i]->GetPosition());
         Vector targetVelocity(*gMultiRibbonTargets[i]->GetVelocity());
         SubtractVectorInPlace(&targetPos, mCenter);
-        s32 alongOffset = DotProductWith(&mDirection, targetPos);
-        s32 acrossOffset = DotProductWith(&mCrossDirection, targetPos);
-        s32 acrossSpeed = DotProductWith(&mCrossDirection, targetVelocity);
-        DotProductWith(&mDirection, targetVelocity);
+        s32 alongOffset = ComputeDotProduct(&mDirection, targetPos);
+        s32 acrossOffset = ComputeDotProduct(&mCrossDirection, targetPos);
+        s32 acrossSpeed = ComputeDotProduct(&mCrossDirection, targetVelocity);
+        ComputeDotProduct(&mDirection, targetVelocity);
         if (acrossSpeed < 256 && acrossOffset <= bestAcrossOffset && acrossOffset > -0x24000 &&
             alongOffset > -mHalfLength && alongOffset < mHalfLength) {
             bestTargetPos.x = targetPos.x;
@@ -414,12 +414,12 @@ BOOL MultiRibbon::ApplyCrossedTargets() {
             SubtractVectorInPlace(&position, mCenter);
             SubtractVectorInPlace(&prevPosition, mCenter);
             BOOL didCross;
-            s32 alongOffset = DotProductWith(&mDirection, position);
-            s32 acrossOffset = DotProductWith(&mCrossDirection, position);
-            s32 prevAlongOffset = DotProductWith(&mDirection, prevPosition);
-            s32 prevAcrossOffset = DotProductWith(&mCrossDirection, prevPosition);
-            DotProductWith(&mCrossDirection, movement);
-            DotProductWith(&mDirection, movement);
+            s32 alongOffset = ComputeDotProduct(&mDirection, position);
+            s32 acrossOffset = ComputeDotProduct(&mCrossDirection, position);
+            s32 prevAlongOffset = ComputeDotProduct(&mDirection, prevPosition);
+            s32 prevAcrossOffset = ComputeDotProduct(&mCrossDirection, prevPosition);
+            ComputeDotProduct(&mCrossDirection, movement);
+            ComputeDotProduct(&mDirection, movement);
             PlaneVector prevPlanePoint(prevAlongOffset, prevAcrossOffset);
             PlaneVector planePoint(alongOffset, acrossOffset);
             PlaneVector lineStart(-mHalfLength, 0);

@@ -37,7 +37,7 @@
 #include "timing.h"
 #include "ov128/code_020f0a8c_ov128.h"
 
-static inline void func_ov128_020efb20_inline(void *dest, u16 value, u32 size) {
+static inline void ClearHalfwords(void *dest, u16 value, u32 size) {
     MIi_CpuClear16(value, dest, size);
 }
 
@@ -1204,40 +1204,40 @@ void BallScene::WriteTileRow(s32 row, s32 half) {
     if (half == 1) {
         s32 rowOffset = (row & 15) * 64;
         for (s32 i = 0; i < 16; i++) {
-            func_ov128_020efb20_inline(BG2_SCR_U16() + rowOffset + i * 2, gTileEntries[mTileKinds[i][row]].mTopLeft, 2);
-            func_ov128_020efb20_inline(BG2_SCR_U16() + rowOffset + i * 2 + 1,
+            ClearHalfwords(BG2_SCR_U16() + rowOffset + i * 2, gTileEntries[mTileKinds[i][row]].mTopLeft, 2);
+            ClearHalfwords(BG2_SCR_U16() + rowOffset + i * 2 + 1,
                                        gTileEntries[mTileKinds[i][row]].mTopRight, 2);
-            func_ov128_020efb20_inline(BG2_SCR_U16() + rowOffset + i * 2 + 32,
+            ClearHalfwords(BG2_SCR_U16() + rowOffset + i * 2 + 32,
                                        gTileEntries[mTileKinds[i][row]].mBottomLeft, 2);
-            func_ov128_020efb20_inline(BG2_SCR_U16() + rowOffset + i * 2 + 33,
+            ClearHalfwords(BG2_SCR_U16() + rowOffset + i * 2 + 33,
                                        gTileEntries[mTileKinds[i][row]].mBottomRight, 2);
-            func_ov128_020efb20_inline(SUB_BG2_SCR_U16() + rowOffset + i * 2, gTileEntries[mTileKinds[i][row]].mTopLeft,
+            ClearHalfwords(SUB_BG2_SCR_U16() + rowOffset + i * 2, gTileEntries[mTileKinds[i][row]].mTopLeft,
                                        2);
-            func_ov128_020efb20_inline(SUB_BG2_SCR_U16() + rowOffset + i * 2 + 1,
+            ClearHalfwords(SUB_BG2_SCR_U16() + rowOffset + i * 2 + 1,
                                        gTileEntries[mTileKinds[i][row]].mTopRight, 2);
-            func_ov128_020efb20_inline(SUB_BG2_SCR_U16() + rowOffset + i * 2 + 32,
+            ClearHalfwords(SUB_BG2_SCR_U16() + rowOffset + i * 2 + 32,
                                        gTileEntries[mTileKinds[i][row]].mBottomLeft, 2);
-            func_ov128_020efb20_inline(SUB_BG2_SCR_U16() + rowOffset + i * 2 + 33,
+            ClearHalfwords(SUB_BG2_SCR_U16() + rowOffset + i * 2 + 33,
                                        gTileEntries[mTileKinds[i][row]].mBottomRight, 2);
         }
     } else {
         s32 rowOffset = (row & 15) * 64;
         for (s32 i = 0; i < 16; i++) {
-            func_ov128_020efb20_inline((BG2_SCR_U16() + 1024) + rowOffset + i * 2,
+            ClearHalfwords((BG2_SCR_U16() + 1024) + rowOffset + i * 2,
                                        gTileEntries[mTileKinds[i][row]].mTopLeft, 2);
-            func_ov128_020efb20_inline((BG2_SCR_U16() + 1025) + rowOffset + i * 2,
+            ClearHalfwords((BG2_SCR_U16() + 1025) + rowOffset + i * 2,
                                        gTileEntries[mTileKinds[i][row]].mTopRight, 2);
-            func_ov128_020efb20_inline((BG2_SCR_U16() + 1056) + rowOffset + i * 2,
+            ClearHalfwords((BG2_SCR_U16() + 1056) + rowOffset + i * 2,
                                        gTileEntries[mTileKinds[i][row]].mBottomLeft, 2);
-            func_ov128_020efb20_inline((BG2_SCR_U16() + 1057) + rowOffset + i * 2,
+            ClearHalfwords((BG2_SCR_U16() + 1057) + rowOffset + i * 2,
                                        gTileEntries[mTileKinds[i][row]].mBottomRight, 2);
-            func_ov128_020efb20_inline((SUB_BG2_SCR_U16() + 1024) + rowOffset + i * 2,
+            ClearHalfwords((SUB_BG2_SCR_U16() + 1024) + rowOffset + i * 2,
                                        gTileEntries[mTileKinds[i][row]].mTopLeft, 2);
-            func_ov128_020efb20_inline((SUB_BG2_SCR_U16() + 1025) + rowOffset + i * 2,
+            ClearHalfwords((SUB_BG2_SCR_U16() + 1025) + rowOffset + i * 2,
                                        gTileEntries[mTileKinds[i][row]].mTopRight, 2);
-            func_ov128_020efb20_inline((SUB_BG2_SCR_U16() + 1056) + rowOffset + i * 2,
+            ClearHalfwords((SUB_BG2_SCR_U16() + 1056) + rowOffset + i * 2,
                                        gTileEntries[mTileKinds[i][row]].mBottomLeft, 2);
-            func_ov128_020efb20_inline((SUB_BG2_SCR_U16() + 1057) + rowOffset + i * 2,
+            ClearHalfwords((SUB_BG2_SCR_U16() + 1057) + rowOffset + i * 2,
                                        gTileEntries[mTileKinds[i][row]].mBottomRight, 2);
         }
     }

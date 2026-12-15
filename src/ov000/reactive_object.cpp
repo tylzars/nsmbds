@@ -4318,12 +4318,12 @@ BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *ownCollider, Collider *
 
 void ReactiveObject::ResolveEnemyContact(Collider *unusedOwnCollider, ReactiveObject *unusedOtherObject) {}
 
-static inline BOOL func_0209e13c_inline(ReactiveObject *object) {
+static inline BOOL HasEitherInvulnerableTimerSet(ReactiveObject *object) {
     return ((SlotPlayer *) object)->mInvulnerableTimer != 0 || ((SlotPlayer *) object)->mSecondInvulnerableTimer != 0;
 }
 
 void ReactiveObject::ResolveContactWithPlayer(Collider *unusedOwnCollider, ReactiveObject *otherObject) {
-    if (func_0209e13c_inline(otherObject)) {
+    if (HasEitherInvulnerableTimerSet(otherObject)) {
         return;
     }
     if (GetBlueShellSlideKind(otherObject) == 1) {

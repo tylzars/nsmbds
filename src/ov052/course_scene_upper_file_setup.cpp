@@ -46,8 +46,8 @@
 #include "ov000/course_scene.h"
 #include "ov000/camera_process.h"
 
-static inline BOOL func_ov052_02152cbc_inline(s32 value) {
-    return value != 0;
+static inline BOOL IsLinkSessionKindNonZero(s32 linkSessionKind) {
+    return linkSessionKind != 0;
 }
 
 inline void CourseScene::InitWrapLevel(s32 currentSlot) {
@@ -73,7 +73,7 @@ inline void CourseScene::InitWrapLevel(s32 currentSlot) {
 
 inline void CourseScene::ResetFlagsAndMenu() {
     gTimeRemainingGateFlags = 1;
-    if (func_ov052_02152cbc_inline(gLinkSessionKind)) {
+    if (IsLinkSessionKindNonZero(gLinkSessionKind)) {
         gTimeRemainingGateFlags |= 4;
     }
     gMenuOpen = 0;

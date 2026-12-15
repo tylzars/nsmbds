@@ -36,7 +36,7 @@
 #include "timing.h"
 #include "angle.h"
 
-static inline BOOL func_ov018_021318d8_inline(s32 firstValue, s32 secondValue) {
+static inline BOOL AreValuesEqual(s32 firstValue, s32 secondValue) {
     return firstValue == secondValue;
 }
 
@@ -141,12 +141,12 @@ void Bosspuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
             mStompSoundId = savedStompSoundId;
         }
         if (stompResult == 1) {
-            if (func_ov018_021318d8_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+            if (AreValuesEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                 StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
                 AddDamageAndStartHurt(90);
                 AddGaugeValueClamped(0, 10);
             } else {
-                if (func_ov018_021318d8_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_TINY)) {
+                if (AreValuesEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_TINY)) {
                     StartSoundId(SE_EMY_KURIBO_FUMU, &mPos);
                     CreateEmitterAt(0xe2, &slotPlayerPos);
                 }
@@ -159,7 +159,7 @@ void Bosspuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
                     stompResult = 1;
                 }
             } else {
-                if (func_ov018_021318d8_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+                if (AreValuesEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                     SetCurrentFunc(&Bosspuku::AdvanceDefeatSquash, 0);
                 } else {
                     SetCurrentFunc(&Bosspuku::AdvanceDefeatFog, 0);
@@ -167,7 +167,7 @@ void Bosspuku::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
             }
         } else if (stompResult == 2) {
             StartSoundId(SE_PLY_JUMP_3, &mPos);
-        } else if (func_ov018_021318d8_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        } else if (AreValuesEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             if (mGiantContactHandled == 0) {
                 stompResult = 1;
                 if (mFacing == FACING_RIGHT) {
@@ -264,7 +264,7 @@ void Bosspuku::ReactToGroundPoundDive() {
     emitterPos.x = slotPlayerPosPtr->x;
     emitterPos.y = slotPlayerPosPtr->y;
     emitterPos.z = slotPlayerPosPtr->z;
-    if (func_ov018_021318d8_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+    if (AreValuesEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
         StartSoundId(SE_PLY_HIP_ATTACK_H, &mPos);
         AddDamageAndStartHurt(90);
@@ -281,8 +281,8 @@ void Bosspuku::ReactToGroundPoundDive() {
         slotPlayer->mMoveSpeed = mFacing != FACING_RIGHT ? 0x1800 : -0x1800;
     }
     emitterPos.z += 0x40000;
-    if (func_ov018_021318d8_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_TINY) ||
-        func_ov018_021318d8_inline(slotPlayer->mPower, 0)) {
+    if (AreValuesEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_TINY) ||
+        AreValuesEqual(slotPlayer->mPower, 0)) {
         CreateEmitterAt(0xe2, &emitterPos);
     } else {
         CreateEmitterAt(0xe1, &emitterPos);
@@ -292,7 +292,7 @@ void Bosspuku::ReactToGroundPoundDive() {
         mBosspukuNsbtp.StartAnimation(0, 0x40000000, 0x800, 0);
         mPreviousAnimationKind = mAnimationKind;
         mAnimationKind = 2;
-        if (func_ov018_021318d8_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+        if (AreValuesEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             SetCurrentFunc(&Bosspuku::AdvanceDefeatSquash, 0);
         } else {
             SetCurrentFunc(&Bosspuku::AdvanceDefeatFog, 0);

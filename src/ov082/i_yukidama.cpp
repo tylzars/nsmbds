@@ -31,11 +31,11 @@
 #include "autoload_2/process_create_delete.h"
 #include "code_02044cc8.h"
 
-static inline BOOL func_ov082_02179f7c_inline(s32 first, s32 second) {
+static inline BOOL AreIntegersEqual(s32 first, s32 second) {
     return first == second;
 }
 
-static inline BOOL func_ov082_02179f7c_inline2(s32 value) {
+static inline BOOL IsInvincibleTimerSet(s32 value) {
     return value != 0;
 }
 
@@ -146,8 +146,8 @@ BOOL ResolveIYukidamaContact(Collider *ownerCollider, Collider *otherCollider) {
             return TRUE;
         }
         SlotPlayer *slotPlayer = (SlotPlayer *) otherObject;
-        if (func_ov082_02179f7c_inline(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) != 0 ||
-            func_ov082_02179f7c_inline2(gInvincibleTimers[otherObject->mOwnerSlot]) != 0 ||
+        if (AreIntegersEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) != 0 ||
+            IsInvincibleTimerSet(gInvincibleTimers[otherObject->mOwnerSlot]) != 0 ||
             (slotPlayer->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) != 0) {
             ownerObject->mContactSide = isRightOfOther ^ 1;
             ownerObject->mPendingReactions = ownerObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
