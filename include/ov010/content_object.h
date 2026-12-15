@@ -30,6 +30,41 @@ class ContentObject;
 
 typedef BOOL (ContentObject::*ContentObjectFn)();
 
+// ContentObject mMode and ContentBlock mContentKind: the content, the low five bits of the creation parameter.
+#define CONTENT_MUSHROOM 0
+
+#define CONTENT_INVINCIBLE 1
+
+#define CONTENT_COIN 2
+
+#define CONTENT_TRANSIENT_ONLY 3
+
+#define CONTENT_COIN_PER_HIT 4
+
+#define CONTENT_GIANT 5
+
+#define CONTENT_EMITTER_TIMER 7
+
+#define CONTENT_PROJECTILE 9
+
+#define CONTENT_GROW_TILE_TRAIL 10
+
+#define CONTENT_BLUE_SHELL 11
+
+#define CONTENT_TRIPLE_EMITTERS 13
+
+#define CONTENT_NONE 15
+
+#define CONTENT_ENTRY 16
+
+#define CONTENT_GROW_TILE_TRAIL_LIMITED 18
+
+#define CONTENT_TINY 25
+
+#define CONTENT_FIVE_COINS 26
+
+#define CONTENT_TRIPLE_EMITTERS_WITH_SOUND 30
+
 #define CONTENT_OBJECT_SCALE_STEP_GROW_Y 0
 
 #define CONTENT_OBJECT_SCALE_STEP_SHRINK_Y 1

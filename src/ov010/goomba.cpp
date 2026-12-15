@@ -51,6 +51,24 @@
 #include "code_0204f4e0.h"
 #include "code_0204e924.h"
 
+// mSequenceKind: which draw sequence AdvanceDrawIndex plays; each value is set by the Advance handler of the same
+// name (AdvanceFacingMove sets both facing values).
+#define GOOMBA_SEQUENCE_KIND_DEFAULT_MOVE 0
+#define GOOMBA_SEQUENCE_KIND_REMOVE_AFTER_TIMER 1
+#define GOOMBA_SEQUENCE_KIND_STOP_FLIP 2
+#define GOOMBA_SEQUENCE_KIND_FACING_MOVE 3
+#define GOOMBA_SEQUENCE_KIND_FACING_MOVE_HOP 4
+#define GOOMBA_SEQUENCE_KIND_REVERSE_FLIP 5
+
+// mStep of AdvanceStepsToLanding.
+#define GOOMBA_LANDING_STEP_WAIT_FOR_VIEW 0
+#define GOOMBA_LANDING_STEP_CHECK_START_CONTACT 1
+#define GOOMBA_LANDING_STEP_PASS_THROUGH 2
+#define GOOMBA_LANDING_STEP_LAND 3
+
+// mClearWingsTimer reloads with this many frames between wing-clearing steps.
+#define GOOMBA_CLEAR_WINGS_INTERVAL_FRAMES 4
+
 enum {
     HANDLER_ADVANCE_DEFAULT_MOVE,
     HANDLER_ADVANCE_TO_TARGET,
@@ -306,11 +324,11 @@ extern "C" const s32 gDirectionVelocityY[4] = {0x800, -0x800, 0, 0};
 ProcessKindRecord gParagoombaRecord = {{CreateParagoomba, 0x54, 0xa1}, 0};
 ProcessKindRecord gSmallGoombaRecord = {{CreateSmallGoomba, 0x55, 0xa2}, 0};
 void Goomba::AdvanceStepsToLanding() {
-    if (mStep == 0) {
+    if (mStep == GOOMBA_LANDING_STEP_WAIT_FOR_VIEW) {
         if (mPos.y - 0x10000 <= -gViewTop[GetObjectBySlot(gCurrentSlot)->mOwnerSlot]) {
-            mStep = 1;
+            mStep = GOOMBA_LANDING_STEP_CHECK_START_CONTACT;
         }
-    } else if (mStep == 1) {
+    } else if (mStep == GOOMBA_LANDING_STEP_CHECK_START_CONTACT) {
         u32 contactBits = mMainTileContact.RefreshTopContactWithLine();
         RefreshFallSlowdown(&mPos, -0x300);
         BOOL isClear;
@@ -322,12 +340,12 @@ void Goomba::AdvanceStepsToLanding() {
             isClear = TRUE;
         }
         if (isClear != 0) {
-            mStep = 3;
+            mStep = GOOMBA_LANDING_STEP_LAND;
             mFallingTopBounds.mFlags = 0;
         } else {
-            mStep = 2;
+            mStep = GOOMBA_LANDING_STEP_PASS_THROUGH;
         }
-    } else if (mStep == 2) {
+    } else if (mStep == GOOMBA_LANDING_STEP_PASS_THROUGH) {
         u32 contactBits = mMainTileContact.RefreshTopContactWithLine();
         RefreshFallSlowdown(&mPos, -0x300);
         BOOL isClear = FALSE;
@@ -335,7 +353,7 @@ void Goomba::AdvanceStepsToLanding() {
             isClear = TRUE;
         }
         if (isClear != 0) {
-            mStep = 3;
+            mStep = GOOMBA_LANDING_STEP_LAND;
             mFallingTopBounds.mFlags = 0;
         }
     } else {
@@ -354,7 +372,7 @@ BOOL Goomba::AdvanceDrawIndex() {
             mClearWingsTimer = mClearWingsTimer - 1;
         } else {
             mClearWingsCount = mClearWingsCount + 1;
-            mClearWingsTimer = 4;
+            mClearWingsTimer = GOOMBA_CLEAR_WINGS_INTERVAL_FRAMES;
             if (mClearWingsCount >= 13) {
                 mIsClearingWings = 0;
                 mSkipMove = 0;
@@ -366,7 +384,7 @@ BOOL Goomba::AdvanceDrawIndex() {
             return FALSE;
         }
     }
-    if (mSequenceKind == 0) {
+    if (mSequenceKind == GOOMBA_SEQUENCE_KIND_DEFAULT_MOVE) {
         mSequenceFrames = mSequenceFrames + 1;
         if (mSequenceFrames >= 4) {
             mSequenceFrames = 0;
@@ -376,7 +394,7 @@ BOOL Goomba::AdvanceDrawIndex() {
             }
         }
         mDrawIndex = mSequenceIndex;
-    } else if (mSequenceKind == 1) {
+    } else if (mSequenceKind == GOOMBA_SEQUENCE_KIND_REMOVE_AFTER_TIMER) {
         mSequenceFrames = mSequenceFrames + 1;
         if (mSequenceFrames >= gSequenceFrameCountsKindOne[mSequenceIndex]) {
             mSequenceFrames = 0;
@@ -387,7 +405,7 @@ BOOL Goomba::AdvanceDrawIndex() {
             }
         }
         mDrawIndex = gSequenceImagesKindOne[mSequenceIndex];
-    } else if (mSequenceKind == 2) {
+    } else if (mSequenceKind == GOOMBA_SEQUENCE_KIND_STOP_FLIP) {
         mSequenceFrames = mSequenceFrames + 1;
         if (mSequenceFrames >= 2) {
             mSequenceFrames = 0;
@@ -401,7 +419,7 @@ BOOL Goomba::AdvanceDrawIndex() {
             }
         }
         mDrawIndex = gSequenceImagesKindTwo[mSequenceIndex];
-    } else if (mSequenceKind == 3) {
+    } else if (mSequenceKind == GOOMBA_SEQUENCE_KIND_FACING_MOVE) {
         mSequenceFrames = mSequenceFrames + 1;
         if (mSequenceFrames >= 4) {
             mSequenceFrames = 0;
@@ -411,7 +429,7 @@ BOOL Goomba::AdvanceDrawIndex() {
             }
         }
         mDrawIndex = gSequenceImagesKindThree[mSequenceIndex];
-    } else if (mSequenceKind == 4) {
+    } else if (mSequenceKind == GOOMBA_SEQUENCE_KIND_FACING_MOVE_HOP) {
         mSequenceFrames = mSequenceFrames + 1;
         if (mSequenceFrames >= 2) {
             mSequenceFrames = 0;
@@ -421,7 +439,7 @@ BOOL Goomba::AdvanceDrawIndex() {
             }
         }
         mDrawIndex = mSequenceIndex;
-    } else if (mSequenceKind == 5) {
+    } else if (mSequenceKind == GOOMBA_SEQUENCE_KIND_REVERSE_FLIP) {
         mSequenceFrames = mSequenceFrames + 1;
         if (mSequenceFrames >= 4) {
             mSequenceFrames = 0;
@@ -453,7 +471,7 @@ BOOL Goomba::AdvanceDefaultMove(s32 funcArgument) {
     u8 direction = mFacing;
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mSequenceKind = 0;
+        mSequenceKind = GOOMBA_SEQUENCE_KIND_DEFAULT_MOVE;
         mSequenceFrames = 0;
         mSequenceIndex = 0;
         mVerticalAcceleration = -0x300;
@@ -489,7 +507,7 @@ BOOL Goomba::AdvanceStopFlipSequence(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0;
-        mSequenceKind = 2;
+        mSequenceKind = GOOMBA_SEQUENCE_KIND_STOP_FLIP;
         mSequenceFrames = 0;
         mSequenceIndex = 0;
     } else if (mCurrentFuncStep != -1) {
@@ -511,7 +529,7 @@ BOOL Goomba::AdvanceStopFlipSequence(s32 funcArgument) {
 
 BOOL Goomba::AdvanceRemoveAfterTimer(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
-        mSequenceKind = 1;
+        mSequenceKind = GOOMBA_SEQUENCE_KIND_REMOVE_AFTER_TIMER;
         mSequenceIndex = 0;
         mDrawIndex = gSequenceImagesKindOne[0];
         mSequenceFrames = 0;
@@ -542,7 +560,7 @@ BOOL Goomba::AdvanceSpinFall(s32 funcArgument) {
         mTargetVelocity.x = 0;
         mTargetVelocity.y = -0x8000;
         mTargetVelocity.z = 0;
-        mStep = 0;
+        mStep = GOOMBA_LANDING_STEP_WAIT_FOR_VIEW;
     } else if (mCurrentFuncStep != -1) {
         mRotation.mAngleX = mRotation.mAngleX + 0x800;
         AdvanceVelocityY();
@@ -580,7 +598,7 @@ BOOL Goomba::AdvanceFallUntilGround(s32 funcArgument) {
 BOOL Goomba::AdvanceFacingMove(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mSequenceKind = 3;
+        mSequenceKind = GOOMBA_SEQUENCE_KIND_FACING_MOVE;
         mSequenceIndex = 0;
         mDrawIndex = 0;
         mSequenceFrames = 0;
@@ -596,7 +614,7 @@ BOOL Goomba::AdvanceFacingMove(s32 funcArgument) {
         mFacingFrames = mFacingFrames + 1;
         u32 contactBits = RefreshTileContactsClearVelocityY();
         if ((contactBits & 1) != 0) {
-            mSequenceKind = 3;
+            mSequenceKind = GOOMBA_SEQUENCE_KIND_FACING_MOVE;
             if (mUnk_3ea == 0) {
                 if ((mFacingFrames & 0x3f) == 0) {
                     if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
@@ -612,7 +630,7 @@ BOOL Goomba::AdvanceFacingMove(s32 funcArgument) {
                         mGroundContactCount = 0;
                         mVelocity.y = 0x1000;
                     }
-                    mSequenceKind = 4;
+                    mSequenceKind = GOOMBA_SEQUENCE_KIND_FACING_MOVE_HOP;
                 }
             }
         }
@@ -639,7 +657,7 @@ BOOL Goomba::AdvanceReverseFlipSequence(s32 funcArgument) {
         mTargetVelocity.y = -0x8000;
         mTargetVelocity.z = 0;
         mVerticalAcceleration = -0x300;
-        mSequenceKind = 5;
+        mSequenceKind = GOOMBA_SEQUENCE_KIND_REVERSE_FLIP;
         mSequenceFrames = 0;
         mSequenceIndex = 0;
     } else if (mCurrentFuncStep != -1) {
@@ -648,7 +666,7 @@ BOOL Goomba::AdvanceReverseFlipSequence(s32 funcArgument) {
         RefreshTileContactsClearVelocityY();
         TrySetVelocityY(0x3000);
         RefreshFallSlowdownAndAddRipple(-0x300);
-        if (mSequenceKind != 5) {
+        if (mSequenceKind != GOOMBA_SEQUENCE_KIND_REVERSE_FLIP) {
             SetCurrentFunc(HandlerFor(HANDLER_ADVANCE_FACING_MOVE2), 0);
         } else if (AdvanceDrawIndex() != 0) {
             SetCurrentFunc(&Goomba::AdvanceFacingMove, 0);

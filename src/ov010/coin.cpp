@@ -42,6 +42,24 @@
 #include "itcm/tile_contact_itcm.h"
 #include "main/sound_ids.h"
 
+// mKind: how the coin was created (low nibble of the creation parameter).
+#define COIN_KIND_PLACED 0
+#define COIN_KIND_ANGLED 1
+#define COIN_KIND_ANGLED_TRAIL 2
+#define COIN_KIND_SCATTER_SLIDE 4
+#define COIN_KIND_RAISED_VERTICAL 5
+#define COIN_KIND_STRAIGHT 6
+#define COIN_KIND_FROM_CONTENT 7
+#define COIN_KIND_PLACED_WIDE 8
+#define COIN_KIND_COLLECTED 9
+#define COIN_KIND_FALL_SIDE 10
+#define COIN_KIND_SCATTER_UP 11
+
+// mLifeTimer starts at the lifetime; below the blink start the coin blinks, mBlinkTimer reloading each interval.
+#define COIN_LIFETIME_FRAMES 0x1c2
+#define COIN_BLINK_START_FRAMES 0x78
+#define COIN_BLINK_INTERVAL_FRAMES 4
+
 extern CoinFn gStationaryFuncEntry;
 extern CoinFn gScatterFuncEntry;
 extern CoinFn gScatterThenSlideFuncEntry;
@@ -155,7 +173,7 @@ void Coin::TakeOnUndersideContact(Coin *self, ReactiveObject *other) {
 
 BOOL Coin::TryEndIfCollected() {
     if (mBounds.mContactFlags & BOUNDS_CONTACT_FLAG_COIN_COLLECTED) {
-        if (mKind == 0) {
+        if (mKind == COIN_KIND_PLACED) {
             gTileMapView->MarkTileChanged(mTilePos.x >> 12, -(mTilePos.y >> 12));
         }
         this->RequestEnd();
@@ -188,7 +206,7 @@ void Coin::AdvanceLifeTimerAndBlink() {
     if (mLifeTimer != 0) {
         mLifeTimer -= 1;
     }
-    if (mLifeTimer >= 0x78) {
+    if (mLifeTimer >= COIN_BLINK_START_FRAMES) {
         return;
     }
     if (mLifeTimer == 0) {
@@ -198,7 +216,7 @@ void Coin::AdvanceLifeTimerAndBlink() {
     if (mBlinkTimer != 0) {
         mBlinkTimer -= 1;
     } else {
-        mBlinkTimer = 4;
+        mBlinkTimer = COIN_BLINK_INTERVAL_FRAMES;
         mHidden ^= 1;
     }
 }
@@ -303,7 +321,7 @@ BOOL Coin::AdvanceScatter() {
         mTargetVelocity.y = -0x8000;
         mTargetVelocity.z = 0;
         mVerticalAcceleration = -0x280;
-        if (mKind == 5) {
+        if (mKind == COIN_KIND_RAISED_VERTICAL) {
             mVelocity.x = 0;
             mVelocity.y = 0x3000;
             mVelocity.z = 0;
@@ -317,7 +335,7 @@ BOOL Coin::AdvanceScatter() {
             if (randomHigh & 1) {
                 horizontalSpeed = -horizontalSpeed;
             }
-            if (mKind == 11) {
+            if (mKind == COIN_KIND_SCATTER_UP) {
                 mVelocity.x = horizontalSpeed;
                 mVelocity.y = gScatterVelocityYByRandom[(randomHigh >> 4) & 7] + 0x2000;
                 mVelocity.z = 0;
@@ -584,7 +602,7 @@ BOOL Coin::AdvanceCollectedThenAddCoin() {
         mTargetVelocity.z = 0;
         mVerticalAcceleration = -0x300;
         mVelocity.y = 0x3000;
-        mKind = 9;
+        mKind = COIN_KIND_COLLECTED;
     } else if (funcStep != -1) {
         this->AdvanceVelocityY();
         this->AdvancePositionByAngle();
@@ -694,12 +712,12 @@ s32 Coin::TryInitOnCreate() {
     mKind = initWord & 0xf;
     mFacing = (initWord >> 28) & 0xf;
     mDepthIndex = 0;
-    if (mKind == 0) {
+    if (mKind == COIN_KIND_PLACED) {
         mDepthIndex = (initWord >> 8) & 0xf;
     }
     mAngleIndex = (initWord >> 8) & 0xf;
-    mLifeTimer = 0x1c2;
-    mBlinkTimer = 4;
+    mLifeTimer = COIN_LIFETIME_FRAMES;
+    mBlinkTimer = COIN_BLINK_INTERVAL_FRAMES;
     mHidden = 0;
     mUnk_3ea = 0;
     mDrawPulsed = 0;
@@ -719,7 +737,7 @@ s32 Coin::TryInitOnCreate() {
         mBounds.mDepthFilter = 0;
     }
     RefreshFallSlowdownAndAddRipple(-0x280);
-    if (mKind == 0) {
+    if (mKind == COIN_KIND_PLACED) {
         if ((initWord >> 20) & 0xf) {
             mPos.y = mPos.y - 0x8000;
         }
@@ -740,34 +758,34 @@ s32 Coin::TryInitOnCreate() {
         }
         SetCurrentFunc(&gStationaryFuncEntry);
         return 1;
-    } else if (mKind == 8) {
+    } else if (mKind == COIN_KIND_PLACED_WIDE) {
         SetCurrentFunc(&gStationaryFuncEntry);
         InitPulseAndExtraScale();
         mExtraScaleEnabled = 0;
-    } else if (mKind == 1) {
+    } else if (mKind == COIN_KIND_ANGLED) {
         InitPulseAndExtraScale();
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
         SetCurrentFunc(&gAngledMoveWithTrailFuncEntry);
-    } else if (mKind == 2) {
+    } else if (mKind == COIN_KIND_ANGLED_TRAIL) {
         InitPulseAndExtraScale();
         mFacing = GetNearestHorizontalSignBit(this, &mPos);
         mAngleIndex = 2;
         mTrailRemaining = 2;
         SetCurrentFunc(&gAngledMoveWithTrailFuncEntry);
-    } else if (mKind == 4) {
+    } else if (mKind == COIN_KIND_SCATTER_SLIDE) {
         u32 levelIndex = (initWord >> 4) & 0xf;
         mScatterMask = gScatterMaskByLevel[levelIndex];
         mScatterThreshold = gScatterThresholdByLevel[levelIndex];
         mScatterSubtract = gScatterSubtractByLevel[levelIndex];
         SetCurrentFunc(&gScatterThenSlideFuncEntry);
-    } else if (mKind == 6) {
+    } else if (mKind == COIN_KIND_STRAIGHT) {
         InitPulseAndExtraScale();
         mExtraScaleEnabled = 0;
         mVelocity.x = gStraightVelocityXByFacing[mFacing];
         mVelocity.y = 0;
         mVelocity.z = 0;
         SetCurrentFunc(&gStraightMoveFuncEntry);
-    } else if (mKind == 7) {
+    } else if (mKind == COIN_KIND_FROM_CONTENT) {
         InitPulseAndExtraScale();
         u32 contentIndex = (initWord >> 4) & 0xf;
         mExtraScaleEnabled = 0;
@@ -777,7 +795,7 @@ s32 Coin::TryInitOnCreate() {
         mFallSlowed = 0;
         mUnk_3ea = 1;
         SetCurrentFunc(&gUntilCreatorGoneFuncEntry);
-    } else if (mKind == 9) {
+    } else if (mKind == COIN_KIND_COLLECTED) {
         mSlotIndex = (initWord >> 12) & 0xf;
         if (mSlotIndex >= 2) {
             mSlotIndex = GetCurrentSlotObject()->mOwnerSlot;
@@ -785,17 +803,17 @@ s32 Coin::TryInitOnCreate() {
         SetCurrentFunc(&gCollectedThenAddCoinFuncEntry);
         StartSoundId(SE_OBJ_GET_COIN, &mPos);
         Coin::DrawObject();
-    } else if (mKind == 10) {
+    } else if (mKind == COIN_KIND_FALL_SIDE) {
         SetCurrentFunc(&gFallToFacingSideFuncEntry);
         Coin::DrawObject();
-    } else if (mKind == 11) {
+    } else if (mKind == COIN_KIND_SCATTER_UP) {
         mPos.y = mPos.y + 0x11000;
         mScatterMask = 0xfff;
         mScatterThreshold = 0x1000;
         mScatterSubtract = 0;
         SetCurrentFunc(&gScatterFuncEntry);
     } else {
-        if (mKind == 5) {
+        if (mKind == COIN_KIND_RAISED_VERTICAL) {
             mPos.y = mPos.y + 0x11000;
         }
         mScatterMask = 0xfff;
@@ -803,12 +821,12 @@ s32 Coin::TryInitOnCreate() {
         mScatterSubtract = 0;
         SetCurrentFunc(&gScatterFuncEntry);
     }
-    if (mKind == 6) {
+    if (mKind == COIN_KIND_STRAIGHT) {
         mEndBoundsSize.mX = 0xc0;
         mEndBoundsSize.mY = 0x40;
         mViewBoundsSize.mX = 0xc0;
         mViewBoundsSize.mY = 0x40;
-    } else if (mKind == 8) {
+    } else if (mKind == COIN_KIND_PLACED_WIDE) {
         mEndBoundsSize.mX = 0x140;
         mEndBoundsSize.mY = 0x40;
         mViewBoundsSize.mX = 0x140;
@@ -880,13 +898,13 @@ s32 Coin::DrawObject() {
         }
     } else {
         u8 frameIndex;
-        if (mKind == 0) {
+        if (mKind == COIN_KIND_PLACED) {
             frameIndex = gCycleFrameIndex;
         } else {
             frameIndex = mDrawFrameIndex;
         }
         u8 oamFlags = this->ComputeStateDrawFlags(0);
-        if (mKind == 0) {
+        if (mKind == COIN_KIND_PLACED) {
             if (mDepthIndex != 0) {
                 oamFlags = 32;
             }

@@ -53,6 +53,16 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+// mMovementKind: 1 makes the block orbit instead of bumping up.
+#define CONTENT_BLOCK_MOVEMENT_ORBIT 1
+
+// mStrikeKind: 3 starts the block in its bump-down function only when gContentKindFlags[mContentKind] is nonzero;
+// it also sets mBumpDisabled.
+#define CONTENT_BLOCK_STRIKE_KIND_BUMP_DOWN 3
+
+// mFirstTimer: frames before the block gives its next coin.
+#define CONTENT_BLOCK_HIT_INTERVAL_FRAMES 8
+
 const s32 gContentBlockTripleObjectY[2] = {0x10000, -0x10000};
 const s32 gContentBlockObjectSideXByFacing[2] = {0, -0xc000};
 const s32 gContentBlockContentSideXByFacing[2] = {0x6000, -0x6000};
@@ -148,7 +158,7 @@ void ContentBlock::AdvanceCurrentFuncOrDefault() {
 }
 
 BOOL ContentBlock::CreateContentAndJumpOrKnockSlots() {
-    if (mContactKind == 1 && mFirstTimer == 0 && mContentKind == 4 && mIsContentDeferred == 0) {
+    if (mContactKind == 1 && mFirstTimer == 0 && mContentKind == CONTENT_COIN_PER_HIT && mIsContentDeferred == 0) {
         s32 strikerSlot = 0;
         s8 candidateSlot = mStrikerSlots[0];
         if (candidateSlot != -1) {
@@ -160,7 +170,7 @@ BOOL ContentBlock::CreateContentAndJumpOrKnockSlots() {
         }
         if (!CreateContentForSlotOrDefer(strikerSlot)) {
             StartSoundId(SE_OBJ_GET_COIN, &mPos);
-            mFirstTimer = 8;
+            mFirstTimer = CONTENT_BLOCK_HIT_INTERVAL_FRAMES;
             if (mVelocity.y < 0) {
                 mVelocity.y = -mVelocity.y;
             }
@@ -179,10 +189,11 @@ BOOL ContentBlock::TryCreateContentObject() {
     Vector position(mPos);
     if (GetSlotCount() == 2 && mContentStruck != 0) {
         u32 contentKind = contentParams & 0x1f;
-        if (contentKind == 9 || contentKind == 0xb || contentKind == 0) {
-            if (contentKind == 0) {
+        if (contentKind == CONTENT_PROJECTILE || contentKind == CONTENT_BLUE_SHELL || contentKind == CONTENT_MUSHROOM) {
+            if (contentKind == CONTENT_MUSHROOM) {
                 s8 creatorPower = GetObjectBySlot((contentParams >> 16) & 3)->mPower;
-                if (creatorPower == 1 || creatorPower == 5 || creatorPower == 2) {
+                if (creatorPower == 1 || creatorPower == SLOT_PLAYER_STATE_POWER_BLUE_SHELL ||
+                    creatorPower == SLOT_PLAYER_STATE_POWER_PROJECTILE) {
                     return FALSE;
                 }
             } else {
@@ -284,23 +295,23 @@ void ContentBlock::FinishBump() {
     s32 tileIndex = mBlockKind;
     if (tileIndex == 1) {
         s32 contentKind = mContentKind;
-        if (contentKind == 15) {
+        if (contentKind == CONTENT_NONE) {
             if (mCreatedGlobalTimerId != gGlobalTimerId) {
                 tileIndex = 7;
             }
         }
-        if (contentKind == 4) {
+        if (contentKind == CONTENT_COIN_PER_HIT) {
             if (mIsContentDeferred != 0) {
                 u32 params = mCreationParam & 0xf0ffff60;
                 Vector position(mPos);
                 CreateWithStartValues(PROCESS_KIND_CONTENT_OBJECT, params | 8, &position, NULL, NULL, NULL);
             }
-            mContentKind = 15;
+            mContentKind = CONTENT_NONE;
             tileIndex = 6;
-        } else if (contentKind == 2) {
-            mContentKind = 15;
+        } else if (contentKind == CONTENT_COIN) {
+            mContentKind = CONTENT_NONE;
             tileIndex = 0;
-        } else if (contentKind != 15) {
+        } else if (contentKind != CONTENT_NONE) {
             tileIndex = 0;
         }
         if (mIsFirstTileForced != 0) {
@@ -313,36 +324,36 @@ void ContentBlock::FinishBump() {
     gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12),
                                           gContentBlockTileValueByTileIndex[tileIndex], mUnk_41a);
     s32 currentContentKind = mContentKind;
-    if (currentContentKind == 15) {
+    if (currentContentKind == CONTENT_NONE) {
         return;
     }
-    if (currentContentKind == 3) {
+    if (currentContentKind == CONTENT_TRANSIENT_ONLY) {
         this->AddTransientAtOffsetToPool(0, 0x20000, 4);
         return;
     }
-    if (currentContentKind == 16) {
+    if (currentContentKind == CONTENT_ENTRY) {
         SetCurrentSlotValuesAndFlatItem(1);
         return;
     }
-    if (currentContentKind == 13) {
+    if (currentContentKind == CONTENT_TRIPLE_EMITTERS) {
         CreateTripleEmittersAndObject();
         StartSoundId(SE_OBJ_ITEM_APPEAR, &mPos);
         return;
     }
-    if (currentContentKind == 30) {
+    if (currentContentKind == CONTENT_TRIPLE_EMITTERS_WITH_SOUND) {
         CreateTripleEmittersObjectAndSound();
         return;
     }
-    if (currentContentKind == 2) {
+    if (currentContentKind == CONTENT_COIN) {
         return;
     }
     if (!TryCreateContentObject()) {
         return;
     }
-    if (mContentKind == 10) {
+    if (mContentKind == CONTENT_GROW_TILE_TRAIL) {
         return;
     }
-    if (mContentKind == 5) {
+    if (mContentKind == CONTENT_GIANT) {
         StartSoundId(SE_OBJ_HUGE_KINO_APP, &mPos);
         return;
     }
@@ -539,29 +550,29 @@ s32 ContentBlock::TryInitOnCreate() {
     mHasTopContact = 0;
     ResetBumpState();
     mBumpActive = 1;
-    if (mContentKind == 2 || mContentKind == 4) {
+    if (mContentKind == CONTENT_COIN || mContentKind == CONTENT_COIN_PER_HIT) {
         StartSoundId(SE_OBJ_GET_COIN, &mPos);
         TryCreateContentObject();
-        if (mContentKind != 2) {
-            mFirstTimer = 8;
+        if (mContentKind != CONTENT_COIN) {
+            mFirstTimer = CONTENT_BLOCK_HIT_INTERVAL_FRAMES;
         }
     } else if (mContentKind == 17) {
         NopContentBlock();
-        mContentKind = 15;
-    } else if (mContentKind == 26) {
+        mContentKind = CONTENT_NONE;
+    } else if (mContentKind == CONTENT_FIVE_COINS) {
         mContentRemaining = 5;
-        mContentKind = 15;
+        mContentKind = CONTENT_NONE;
     }
     u8 startsBumpDown = 0;
     if (gContentKindFlags[mContentKind] != 0) {
-        if (mStrikeKind == 3) {
+        if (mStrikeKind == CONTENT_BLOCK_STRIKE_KIND_BUMP_DOWN) {
             startsBumpDown++;
         }
     }
     if (startsBumpDown != 0) {
         mMainTileContact.SetBoundsFromObject(this, &gContentBlockTopBounds, NULL, NULL, NULL);
         SetCurrentFunc(&gBumpDownFuncEntry);
-    } else if (mMovementKind == 1) {
+    } else if (mMovementKind == CONTENT_BLOCK_MOVEMENT_ORBIT) {
         SetCurrentFunc(&gOrbitFuncEntry);
     } else {
         SetCurrentFunc(&gBumpUpFuncEntry);
@@ -569,7 +580,7 @@ s32 ContentBlock::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    if (mStrikeKind == 3) {
+    if (mStrikeKind == CONTENT_BLOCK_STRIKE_KIND_BUMP_DOWN) {
         mBumpDisabled = 1;
     }
     mBoundsScale.x = mScale.x;
@@ -620,7 +631,7 @@ s32 ContentBlock::DrawObject() {
     }
     rowOffset = mBumpScale.mY << 3;
     u8 drawFlags = 16;
-    if (mMovementKind == 1) {
+    if (mMovementKind == CONTENT_BLOCK_MOVEMENT_ORBIT) {
         rowOffset = 0x8000;
         drawFlags = 0;
     }

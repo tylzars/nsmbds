@@ -65,6 +65,21 @@
 #include "code_02044cc8.h"
 #include "ov000/world_object.h"
 
+// mKind: which grid this is; also the index into the per-kind tables below.
+#define SCROLLING_QUAD_GRID_KIND_SEA_A 0
+#define SCROLLING_QUAD_GRID_KIND_SEA_B 1
+#define SCROLLING_QUAD_GRID_KIND_SNOW_A 2
+#define SCROLLING_QUAD_GRID_KIND_SNOW_B 3
+#define SCROLLING_QUAD_GRID_KIND_SNOW_C 4
+#define SCROLLING_QUAD_GRID_KIND_SPARK_A 5
+#define SCROLLING_QUAD_GRID_KIND_SPARK_B 6
+#define SCROLLING_QUAD_GRID_KIND_SPARK_C 7
+#define SCROLLING_QUAD_GRID_KIND_TREE_A 8
+#define SCROLLING_QUAD_GRID_KIND_TREE_B 9
+#define SCROLLING_QUAD_GRID_KIND_CLOUD 10
+#define SCROLLING_QUAD_GRID_KIND_HAZE 11
+#define SCROLLING_QUAD_GRID_KIND_TCLOUD 12
+
 u16 gAlphaByKind[14] = {0x16, 0x16, 0x19, 0x19, 0x19, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e, 0x1e};
 ProcessKindRecord gTcloudSecondQuadGridRecord = {{CreateQuadGrid, 0x12c, 0x145}, LoadEvfTcloud1BNsbtx};
 ProcessKindRecord gSeaFirstQuadGridRecord = {{CreateSeaFirstQuadGrid, 0x121, 0x13a}, LoadEvfSea1ANsbtx};
@@ -324,11 +339,11 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
     switch (mKindNumber) {
         case PROCESS_KIND_QUAD_GRID_HAZE:
         default:
-            mKind = 11;
+            mKind = SCROLLING_QUAD_GRID_KIND_HAZE;
             SetTextureOffsetCoarse(initWord);
             break;
         case PROCESS_KIND_QUAD_GRID_CLOUD:
-            mKind = 10;
+            mKind = SCROLLING_QUAD_GRID_KIND_CLOUD;
             SetTextureOffsetCoarse(initWord);
             break;
         case PROCESS_KIND_QUAD_GRID_SEA_A:
@@ -338,7 +353,7 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
             if (oneFlag == 0) {
                 gTileMapView->ResetBgWaves(slot);
             }
-            mKind = 0;
+            mKind = SCROLLING_QUAD_GRID_KIND_SEA_A;
             SetTextureOffsetFine(initWord);
             SetWaveParams(initWord);
             break;
@@ -348,53 +363,53 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
             SetWaveParams(initWord);
             break;
         case PROCESS_KIND_QUAD_GRID_SNOW_A:
-            mKind = 2;
+            mKind = SCROLLING_QUAD_GRID_KIND_SNOW_A;
             SetTextureOffsetFine(initWord);
             SetWaveParams(initWord);
             break;
         case PROCESS_KIND_QUAD_GRID_SNOW_B:
-            mKind = 3;
+            mKind = SCROLLING_QUAD_GRID_KIND_SNOW_B;
             SetTextureOffsetFine(initWord);
             SetWaveParams(initWord);
             break;
         case PROCESS_KIND_QUAD_GRID_SNOW_C:
-            mKind = 4;
+            mKind = SCROLLING_QUAD_GRID_KIND_SNOW_C;
             SetTextureOffsetFine(initWord);
             SetWaveParams(initWord);
             break;
         case PROCESS_KIND_QUAD_GRID_SPARK_A:
-            mKind = 5;
+            mKind = SCROLLING_QUAD_GRID_KIND_SPARK_A;
             SetTextureOffsetFine(initWord);
             SetWaveParams(initWord);
             break;
         case PROCESS_KIND_QUAD_GRID_SPARK_B:
-            mKind = 6;
+            mKind = SCROLLING_QUAD_GRID_KIND_SPARK_B;
             SetTextureOffsetFine(initWord);
             SetWaveParams(initWord);
             break;
         case PROCESS_KIND_QUAD_GRID_SPARK_C:
-            mKind = 7;
+            mKind = SCROLLING_QUAD_GRID_KIND_SPARK_C;
             SetTextureOffsetFine(initWord);
             SetWaveParams(initWord);
             break;
         case PROCESS_KIND_QUAD_GRID_TREE_A:
-            mKind = 8;
+            mKind = SCROLLING_QUAD_GRID_KIND_TREE_A;
             SetTextureOffsetCoarse(initWord);
             SetWaveParams(initWord);
             CopyTextureOffsetToDrawOffsetAndClear(this);
             break;
         case PROCESS_KIND_QUAD_GRID_TREE_B:
-            mKind = 9;
+            mKind = SCROLLING_QUAD_GRID_KIND_TREE_B;
             SetTextureOffsetCoarse(initWord);
             SetWaveParams(initWord);
             CopyTextureOffsetToDrawOffsetAndClear(this);
             break;
         case PROCESS_KIND_QUAD_GRID_TCLOUD_A:
-            mKind = 12;
+            mKind = SCROLLING_QUAD_GRID_KIND_TCLOUD;
             SetTextureOffsetCoarse(initWord);
             break;
         case PROCESS_KIND_QUAD_GRID_TCLOUD_B:
-            mKind = 12;
+            mKind = SCROLLING_QUAD_GRID_KIND_TCLOUD;
             SetTextureOffsetCoarse(initWord);
             break;
     }
@@ -434,7 +449,7 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
     mScrollPos.mY = 0;
     mTextureCoordEnd.mX = mQuadWidth << 8;
     mTextureCoordEnd.mY = mQuadHeight << 8;
-    if (mKind <= 1) {
+    if (mKind <= SCROLLING_QUAD_GRID_KIND_SEA_B) {
         s32 currentSlot = gCurrentSlot;
         gPrevSurfaceHeights[currentSlot] = 0;
         gSurfaceHeights[currentSlot] = 0;
@@ -442,7 +457,9 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
         mTextureCoordEnd.mY = mTextureCoordEnd.mY << 1;
     }
     u16 kind = mKind;
-    if (kind == 11 || kind == 8 || kind == 9 || (u16) (kind + 0xfff4) <= 1) {
+    if (kind == SCROLLING_QUAD_GRID_KIND_HAZE ||
+        kind == SCROLLING_QUAD_GRID_KIND_TREE_A || kind == SCROLLING_QUAD_GRID_KIND_TREE_B ||
+        (u16) (kind + 0xfff4) <= 1) {
         mTextureCoordEnd.mX = mTextureCoordEnd.mX >> 1;
     }
     mWaveAngle = (initWord & 0xc0000000) >> 16;
@@ -450,7 +467,7 @@ s32 ScrollingQuadGrid::TryInitOnCreate() {
     mPolygonId = gPolygonIds[createCounter & 3];
     createCounter = createCounter + 1;
     mAlpha = gAlphaByKind[mKind];
-    if (mKind >= 10) {
+    if (mKind >= SCROLLING_QUAD_GRID_KIND_CLOUD) {
         mAlpha = (initWord & 0x1f00000) >> 20;
     }
     gQuadGridCreateCount = createCounter;
@@ -520,7 +537,7 @@ void ScrollingQuadGrid::ComputePosY() {
     mPos.y = mPos.y + mQuadOffset.mY;
     mDrawPos.y = mPos.y - quadSize;
     mDrawPos.y -= 0xc0000;
-    if (mKind == 10) {
+    if (mKind == SCROLLING_QUAD_GRID_KIND_CLOUD) {
         mDrawPos.y -= 0xc0000;
     }
 }
@@ -536,10 +553,12 @@ void ScrollingQuadGrid::AdvanceScroll() {
     mScrollPos.mX = mScrollPos.mX + mScrollPerCall.mX;
     s32 scrollWrapX = mQuadWidth << 8;
     u16 kind = mKind;
-    if (kind <= 1) {
+    if (kind <= SCROLLING_QUAD_GRID_KIND_SEA_B) {
         scrollWrapX = scrollWrapX << 1;
     }
-    if (kind == 11 || kind == 8 || kind == 9 || (u16) (kind + 0xfff4) <= 1) {
+    if (kind == SCROLLING_QUAD_GRID_KIND_HAZE ||
+        kind == SCROLLING_QUAD_GRID_KIND_TREE_A || kind == SCROLLING_QUAD_GRID_KIND_TREE_B ||
+        (u16) (kind + 0xfff4) <= 1) {
         scrollWrapX = scrollWrapX >> 1;
     }
     if (mScrollPos.mX >= scrollWrapX) {
@@ -550,7 +569,7 @@ void ScrollingQuadGrid::AdvanceScroll() {
     }
     mScrollPos.mY = mScrollPos.mY - mScrollPerCall.mY;
     s32 scrollWrapY = mQuadHeight << 8;
-    if (mKind <= 1) {
+    if (mKind <= SCROLLING_QUAD_GRID_KIND_SEA_B) {
         scrollWrapY = scrollWrapY << 1;
     }
     if (mScrollPos.mY <= scrollWrapY) {
@@ -560,14 +579,14 @@ void ScrollingQuadGrid::AdvanceScroll() {
         mScrollPos.mY -= scrollWrapY;
     }
     (this->*gWaveAdvanceFuncs[mKind])();
-    if (mKind <= 1) {
+    if (mKind <= SCROLLING_QUAD_GRID_KIND_SEA_B) {
         mTextureCoordEnd.mX = mScrollPos.mX + (mQuadWidth << 9);
         mTextureCoordEnd.mY = mScrollPos.mY + (mQuadHeight << 9);
         return;
     }
     u16 kindForTextureEnd = mKind;
-    if (kindForTextureEnd == 11 || kindForTextureEnd == 8 || kindForTextureEnd == 9 ||
-        (u16) (kindForTextureEnd + 0xfff4) <= 1) {
+    if (kindForTextureEnd == SCROLLING_QUAD_GRID_KIND_HAZE || kindForTextureEnd == SCROLLING_QUAD_GRID_KIND_TREE_A ||
+        kindForTextureEnd == SCROLLING_QUAD_GRID_KIND_TREE_B || (u16) (kindForTextureEnd + 0xfff4) <= 1) {
         mTextureCoordEnd.mX = mScrollPos.mX + (mQuadWidth << 7);
     } else {
         mTextureCoordEnd.mX = mScrollPos.mX + (mQuadWidth << 8);
@@ -576,7 +595,7 @@ void ScrollingQuadGrid::AdvanceScroll() {
 }
 
 BOOL ScrollingQuadGrid::AdvanceNormalState() {
-    if (mKind <= 1) {
+    if (mKind <= SCROLLING_QUAD_GRID_KIND_SEA_B) {
         s32 currentSlot = gCurrentSlot;
         gPrevSurfaceHeights[currentSlot] = 0;
         gSurfaceHeights[currentSlot] = 0;

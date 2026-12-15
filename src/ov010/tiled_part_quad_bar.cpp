@@ -33,6 +33,18 @@ void NopPartQuadBarUndersideContact(void) {}
 
 void NopPartQuadBarSideContact(void) {}
 
+// mKind: kinds 0 to 24 are full-tile bars (0 to 16 vertical, 17 to 24 horizontal); kinds 25 to 49 are the half-tile
+// bars of the same layout (25 to 41 vertical, 42 to 49 horizontal), so kind - 25 indexes the part-kind tables.
+#define TILED_PART_QUAD_BAR_FULL_VERTICAL_LAST 16
+#define TILED_PART_QUAD_BAR_FULL_HORIZONTAL_LAST 24
+#define TILED_PART_QUAD_BAR_HALF_FIRST 25
+#define TILED_PART_QUAD_BAR_HALF_VERTICAL_LAST 41
+#define TILED_PART_QUAD_BAR_REVERSED_FULL 21
+#define TILED_PART_QUAD_BAR_REVERSED_HALF 46
+
+// AdvanceEndTimerAlternateOffset: frames the bar shakes before its tiles are written back.
+#define TILED_PART_QUAD_BAR_SHAKE_FRAMES 0xb4
+
 BOOL TiledPartQuadBar::SetCurrentFunc(TiledPartQuadBarFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
@@ -100,7 +112,7 @@ BOOL TiledPartQuadBar::AdvanceRotateAndAccelerate(s32 handlerArg) {
 BOOL TiledPartQuadBar::AdvanceEndTimerAlternateOffset(s32 handlerArg) {
     if (mCurrentFuncStep == 0) {
         mCollider.SetupCollider(this, &gTiledPartQuadBarColliderParams, 0);
-        mEndTimer = 0xb4;
+        mEndTimer = TILED_PART_QUAD_BAR_SHAKE_FRAMES;
         StartSoundId(SE_EMY_BATTAN_WALK, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep == -1) {
@@ -230,7 +242,7 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
         return 0;
     }
-    mFlags = 0x10;
+    mFlags = REACTIVE_OBJECT_FLAG_BLOCK_END_ON_EVENT;
     TiledPartQuadBarCreationView recordBits;
     recordBits.mWord = mCreationParam;
     mHalfTileBit = 0;
@@ -337,10 +349,10 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
     mRotation.mAngleZ = 0;
     u16 kindIndex = mKind;
     s32 shapeBits;
-    if (kindIndex > 16) {
-        if (kindIndex <= 24) {
+    if (kindIndex > TILED_PART_QUAD_BAR_FULL_VERTICAL_LAST) {
+        if (kindIndex <= TILED_PART_QUAD_BAR_FULL_HORIZONTAL_LAST) {
             shapeBits = 1;
-        } else if (kindIndex <= 41) {
+        } else if (kindIndex <= TILED_PART_QUAD_BAR_HALF_VERTICAL_LAST) {
             shapeBits = 2;
         } else {
             shapeBits = 3;
@@ -348,12 +360,12 @@ s32 TiledPartQuadBar::TryInitOnCreate() {
     } else {
         shapeBits = 0;
     }
-    if (kindIndex >= 25) {
-        kindIndex -= 25;
+    if (kindIndex >= TILED_PART_QUAD_BAR_HALF_FIRST) {
+        kindIndex -= TILED_PART_QUAD_BAR_HALF_FIRST;
     }
     mPartQuadBar.SetupLengthAndParts(mLengthInTiles << 16, mSetIndex, shapeBits, gPartQuadBarFirstPartKinds[kindIndex],
                                      gPartQuadBarLastPartKinds[kindIndex], 0);
-    if (mKind == 21 || mKind == 46) {
+    if (mKind == TILED_PART_QUAD_BAR_REVERSED_FULL || mKind == TILED_PART_QUAD_BAR_REVERSED_HALF) {
         mPartQuadBar.mReversed = 1;
     }
     mDrawOffsetX = 0;

@@ -1,5 +1,6 @@
 #include "ov010/content_object_pch.h"
 #include "main/sound_ids.h"
+#include "timing.h"
 
 const u16 gTexPlttBases[4] = {0, 0x20, 0x40, 0x60};
 const s32 gFlungSpeedX[6] = {0x1600, -5632, 0x1000, -4096, 0x1400, -5120};
@@ -32,6 +33,101 @@ const TileBoundsRecord gContentLargeSideBounds = {1, 0x2000, 0x16000, {0x12000}}
 u16 gMatTexPlttBaseAddend;
 ProcessKindRecord gContentChildRecord = {{CreateContentChild, 0x20, 0x2d}, LoadContentFiles};
 ProcessKindRecord gContentObjectRecord = {{CreateContentObject, 0x1f, 0x2c}, LoadContentFiles};
+
+// ContentObject mKind: how the item behaves once it is out of the block.
+#define CONTENT_KIND_MUSHROOM 0
+#define CONTENT_KIND_PROJECTILE 1
+#define CONTENT_KIND_INVINCIBLE 2
+#define CONTENT_KIND_COIN 3
+#define CONTENT_KIND_GIANT 4
+#define CONTENT_KIND_EMITTER_TIMER 6
+#define CONTENT_KIND_GROW_TILE_TRAIL 7
+#define CONTENT_KIND_BLUE_SHELL 8
+#define CONTENT_KIND_TINY 13
+
+// ContentChild mKind: the child items of a ChildBlockParent, set from the mode by InitChildKind and InitPrizeKind.
+#define CONTENT_CHILD_KIND_FLING 14
+#define CONTENT_CHILD_KIND_FLIP_THEN_FLING 15
+#define CONTENT_CHILD_KIND_END_ON_PARENT_FLAG 16
+#define CONTENT_CHILD_KIND_LAUGH 17
+#define CONTENT_CHILD_KIND_PRIZE_MUSHROOM 18
+#define CONTENT_CHILD_KIND_PRIZE_PROJECTILE 19
+#define CONTENT_CHILD_KIND_PRIZE_BLUE_SHELL 20
+#define CONTENT_CHILD_KIND_PRIZE_TINY 21
+#define CONTENT_CHILD_KIND_PRIZE_GIANT 22
+
+// ContentChild mMode: low nibble of the creation parameter.
+#define CONTENT_CHILD_MODE_FLUNG 0
+#define CONTENT_CHILD_MODE_FLING 1
+#define CONTENT_CHILD_MODE_FLIP_THEN_FLING 2
+#define CONTENT_CHILD_MODE_END_ON_PARENT_FLAG 3
+#define CONTENT_CHILD_MODE_PRIZE_MUSHROOM 5
+#define CONTENT_CHILD_MODE_PRIZE_PROJECTILE 6
+#define CONTENT_CHILD_MODE_PRIZE_BLUE_SHELL 7
+#define CONTENT_CHILD_MODE_PRIZE_TINY 8
+#define CONTENT_CHILD_MODE_PRIZE_GIANT 9
+
+// mStartKind: how the item leaves the block; the collider is added at once, when the item starts to fall, or by a flag.
+#define CONTENT_START_KIND_COLLIDER_NOW 1
+#define CONTENT_START_KIND_WAIT_FOR_FLAG 2
+#define CONTENT_START_KIND_COLLIDER_AT_APEX 3
+#define CONTENT_START_KIND_FLUNG 4
+#define CONTENT_START_KIND_LAUNCH 5
+#define CONTENT_START_KIND_FALL_PULSE 6
+#define CONTENT_STILL_START_FRAMES 9
+#define CONTENT_FLUNG_HOLD_FRAMES 6
+
+// mLandingStep: whether the item stands still until its first landing.
+#define CONTENT_LANDING_STEP_RUNS_AT_START 0
+#define CONTENT_LANDING_STEP_STILL_UNTIL_LANDING 1
+#define CONTENT_LANDING_STEP_LANDED 2
+
+// mDropStep of AdvanceDropUntilContact.
+#define CONTENT_DROP_STEP_WAIT_FOR_VIEW 0
+#define CONTENT_DROP_STEP_CHECK_START_CONTACT 1
+#define CONTENT_DROP_STEP_PASS_THROUGH 2
+#define CONTENT_DROP_STEP_LAND 3
+
+// mIntroStep of AdvanceRunAfterAnimation (also set by ResetMotionAndSetHandlerFuncByKind).
+#define CONTENT_ANIMATION_STEP_PLAY 0
+#define CONTENT_ANIMATION_STEP_HOLD 1
+#define CONTENT_ANIMATION_STEP_RUN 2
+#define CONTENT_ANIMATION_HOLD_FRAMES 20
+
+// mIntroStep of AdvanceDropInFromAbove.
+#define CONTENT_DROP_IN_STEP_SCALE 0
+#define CONTENT_DROP_IN_STEP_FALL 1
+#define CONTENT_DROP_IN_INTRO_FRAMES 0x40
+
+// mPulseStep of AdvancePulseScale: two passes of stretching tall, back, wide, back.
+#define CONTENT_PULSE_STEP_WAIT 0
+#define CONTENT_PULSE_STEP_TALL 1
+#define CONTENT_PULSE_STEP_TALL_BACK 2
+#define CONTENT_PULSE_STEP_WIDE 3
+#define CONTENT_PULSE_STEP_WIDE_BACK 4
+#define CONTENT_PULSE_STEP_TALL_AGAIN 5
+#define CONTENT_PULSE_STEP_TALL_BACK_AGAIN 6
+#define CONTENT_PULSE_STEP_WIDE_AGAIN 7
+#define CONTENT_PULSE_STEP_WIDE_BACK_AGAIN 8
+#define CONTENT_PULSE_DELAY_FRAMES 100
+
+// mStep of the child handlers.
+#define CONTENT_RISE_STEP_FIND_PARENT 0
+#define CONTENT_RISE_STEP_RISE 1
+#define CONTENT_PARENT_FLAG_STEP_WAIT 0
+#define CONTENT_PARENT_FLAG_STEP_LAUGH 1
+#define CONTENT_LAUGH_DELAY_FRAMES 0x10
+#define CONTENT_LAUGH_FRAMES 0x78
+#define CONTENT_FLIP_INTERVAL_FRAMES 8
+#define CONTENT_HOME_STEP_FIND_PARENT 0
+#define CONTENT_HOME_STEP_MOVE 1
+#define CONTENT_HOME_STEP_WAIT_LAST_CHILD 2
+#define CONTENT_HOME_STEP_DROP 3
+#define CONTENT_FLY_STEP_FIND_PARENT 0
+#define CONTENT_FLY_STEP_FLY_UP 1
+#define CONTENT_FLY_STEP_HOLD 2
+#define CONTENT_FLY_STEP_FALL_SPINNING 3
+#define CONTENT_FLY_HOLD_FRAMES 0x78
 
 enum {
     HANDLER_GROW_TILE_TRAIL_FROM_TRY_INIT_ON_CREATE_IN_MODE10,
@@ -177,10 +273,10 @@ s32 ContentObject::ReactToHazard() {
     }
     mVelocity.y = 0x2800;
     u16 kind = mKind;
-    if (kind == 0 || kind == 6 || kind == 13) {
+    if (kind == CONTENT_KIND_MUSHROOM || kind == CONTENT_KIND_EMITTER_TIMER || kind == CONTENT_KIND_TINY) {
         mVelocity.x = gContentVelocityXBySide[mHazardSide];
         mFacing = mHazardSide;
-    } else if (kind == 2) {
+    } else if (kind == CONTENT_KIND_INVINCIBLE) {
         mVelocity.x = gRunSpeedByFacing[mHazardSide];
         mFacing = mHazardSide;
     }
@@ -235,19 +331,19 @@ void ContentObject::BoostVelocityOnContact() {
 }
 
 void ContentObject::AdvancePulseScale() {
-    if (mKind != 1) {
+    if (mKind != CONTENT_KIND_PROJECTILE) {
         return;
     }
     if (mPulseTimer != 0) {
         mPulseTimer--;
     }
-    if (mPulseStep == 0) {
+    if (mPulseStep == CONTENT_PULSE_STEP_WAIT) {
         if (mPulseTimer == 0) {
             mPulseStep++;
         }
         return;
     }
-    if (mPulseStep == 1 || mPulseStep == 5) {
+    if (mPulseStep == CONTENT_PULSE_STEP_TALL || mPulseStep == CONTENT_PULSE_STEP_TALL_AGAIN) {
         mScale.x -= 164;
         mScale.y += 164;
         if (mScale.y >= 0x1333) {
@@ -255,7 +351,7 @@ void ContentObject::AdvancePulseScale() {
             mScale.y = 0x1333;
             mPulseStep++;
         }
-    } else if (mPulseStep == 2 || mPulseStep == 6) {
+    } else if (mPulseStep == CONTENT_PULSE_STEP_TALL_BACK || mPulseStep == CONTENT_PULSE_STEP_TALL_BACK_AGAIN) {
         mScale.x += 164;
         mScale.y -= 164;
         if (mScale.x >= 0x1000) {
@@ -263,7 +359,7 @@ void ContentObject::AdvancePulseScale() {
             mScale.y = 0x1000;
             mPulseStep++;
         }
-    } else if (mPulseStep == 3 || mPulseStep == 7) {
+    } else if (mPulseStep == CONTENT_PULSE_STEP_WIDE || mPulseStep == CONTENT_PULSE_STEP_WIDE_AGAIN) {
         mScale.x += 164;
         mScale.y -= 164;
         if (mScale.x >= 0x1333) {
@@ -271,15 +367,15 @@ void ContentObject::AdvancePulseScale() {
             mScale.y = 0xccc;
             mPulseStep++;
         }
-    } else if (mPulseStep == 4 || mPulseStep == 8) {
+    } else if (mPulseStep == CONTENT_PULSE_STEP_WIDE_BACK || mPulseStep == CONTENT_PULSE_STEP_WIDE_BACK_AGAIN) {
         mScale.x -= 164;
         mScale.y += 164;
         if (mScale.y >= 0x1000) {
             mScale.x = 0x1000;
             mScale.y = 0x1000;
-            if (mPulseStep == 8) {
-                mPulseStep = 0;
-                mPulseTimer = 100;
+            if (mPulseStep == CONTENT_PULSE_STEP_WIDE_BACK_AGAIN) {
+                mPulseStep = CONTENT_PULSE_STEP_WAIT;
+                mPulseTimer = CONTENT_PULSE_DELAY_FRAMES;
             } else {
                 mPulseStep++;
             }
@@ -342,46 +438,51 @@ BOOL ContentObject::TryGiveToPlayer() {
             }
             giveResult = 0;
             u32 storedPower = GetSlotStoredPower(slotIndex);
-            if (mMode == 1) {
+            if (mMode == CONTENT_INVINCIBLE) {
                 collisionObject->StartInvincibleTimer(600);
                 StartSoundId(SE_PLY_CHANGE_BIG, &mPos);
                 giveResult = 1;
-            } else if (mMode == 7) {
+            } else if (mMode == CONTENT_EMITTER_TIMER) {
                 collisionObject->StartEmitterTimer();
                 giveResult = 2;
-            } else if (mMode == 5) {
-                if (currentPower == 3) {
+            } else if (mMode == CONTENT_GIANT) {
+                if (currentPower == SLOT_PLAYER_STATE_POWER_GIANT) {
                     StorePowerIfStoredAllows(slotIndex, 5, storedPower);
                     giveResult = 3;
-                } else if (collisionObject->TryRequestAllowedPower(3) != 0) {
+                } else if (collisionObject->TryRequestAllowedPower(SLOT_PLAYER_STATE_POWER_GIANT) != 0) {
                     giveResult = 3;
                 }
-            } else if (mMode == 11) {
-                if (currentPower == 3 || currentPower == 5) {
+            } else if (mMode == CONTENT_BLUE_SHELL) {
+                if (currentPower == SLOT_PLAYER_STATE_POWER_GIANT ||
+                    currentPower == SLOT_PLAYER_STATE_POWER_BLUE_SHELL) {
                     StorePowerIfStoredAllows(slotIndex, 3, storedPower);
                     giveResult = 3;
-                } else if (collisionObject->TryRequestAllowedPower(5) != 0) {
+                } else if (collisionObject->TryRequestAllowedPower(SLOT_PLAYER_STATE_POWER_BLUE_SHELL) != 0) {
                     giveResult = 1;
                 }
-            } else if (mKind == 1) {
-                if (currentPower == 3 || currentPower == 5 || currentPower == 2) {
+            } else if (mKind == CONTENT_KIND_PROJECTILE) {
+                if (currentPower == SLOT_PLAYER_STATE_POWER_GIANT ||
+                    currentPower == SLOT_PLAYER_STATE_POWER_BLUE_SHELL ||
+                    currentPower == SLOT_PLAYER_STATE_POWER_PROJECTILE) {
                     StorePowerIfStoredAllows(slotIndex, 2, storedPower);
                     giveResult = 3;
-                } else if (collisionObject->TryRequestAllowedPower(2) != 0) {
+                } else if (collisionObject->TryRequestAllowedPower(SLOT_PLAYER_STATE_POWER_PROJECTILE) != 0) {
                     giveResult = 1;
                 }
-            } else if (mKind == 0) {
-                if (currentPower == 3 || currentPower == 2 || currentPower == 1 || currentPower == 5) {
+            } else if (mKind == CONTENT_KIND_MUSHROOM) {
+                if (currentPower == SLOT_PLAYER_STATE_POWER_GIANT ||
+                    currentPower == SLOT_PLAYER_STATE_POWER_PROJECTILE || currentPower == 1 ||
+                    currentPower == SLOT_PLAYER_STATE_POWER_BLUE_SHELL) {
                     StorePowerIfStoredAllows(slotIndex, 1, storedPower);
                     giveResult = 3;
                 } else if (collisionObject->TryRequestAllowedPower(1) != 0) {
                     giveResult = 1;
                 }
-            } else if (mMode == 25) {
-                if (currentPower == 3 || currentPower == 4) {
+            } else if (mMode == CONTENT_TINY) {
+                if (currentPower == SLOT_PLAYER_STATE_POWER_GIANT || currentPower == SLOT_PLAYER_STATE_POWER_TINY) {
                     StorePowerIfStoredAllows(slotIndex, 4, storedPower);
                     giveResult = 3;
-                } else if (collisionObject->TryRequestAllowedPower(4) != 0) {
+                } else if (collisionObject->TryRequestAllowedPower(SLOT_PLAYER_STATE_POWER_TINY) != 0) {
                     collisionObject->StartPowerTimerByPower();
                     giveResult = 1;
                 }
@@ -440,7 +541,7 @@ void ContentObject::AdvanceHoldTimer() {
 }
 
 void ContentObject::AdvanceShakeTimer() {
-    if (mKind != 8) {
+    if (mKind != CONTENT_KIND_BLUE_SHELL) {
         return;
     }
     if (mStartsStill == 0) {
@@ -484,13 +585,13 @@ void ContentObject::ResetMotionAndSetHandlerFuncByKind() {
     mDrawFlags = ComputeDrawFlags();
     StartEndTimerWhenTwoSlots();
     u16 kind = mKind;
-    if (kind == 0 || kind == 6 || kind == 13) {
+    if (kind == CONTENT_KIND_MUSHROOM || kind == CONTENT_KIND_EMITTER_TIMER || kind == CONTENT_KIND_TINY) {
         SetHandlerFunc(HandlerFor(HANDLER_RUN_FROM_RESET_MOTION_AND_SET_HANDLER_FUNC_BY_KIND));
-    } else if (kind == 2) {
+    } else if (kind == CONTENT_KIND_INVINCIBLE) {
         SetHandlerFunc(HandlerFor(HANDLER_RUN_AND_JUMP_FROM_RESET_MOTION_AND_SET_HANDLER_FUNC_BY_KIND));
-    } else if (kind == 4) {
+    } else if (kind == CONTENT_KIND_GIANT) {
         SetHandlerFunc(HandlerFor(HANDLER_RUN_AFTER_ANIMATION_FROM_RESET_MOTION_AND_SET_HANDLER_FUNC_BY_KIND));
-        mIntroStep = 2;
+        mIntroStep = CONTENT_ANIMATION_STEP_RUN;
         mModelAndAnimation.StartAnimation(1, 0, 0x1000, 0);
     } else {
         SetHandlerFunc(HandlerFor(HANDLER_FALL_AND_STAY_FROM_RESET_MOTION_AND_SET_HANDLER_FUNC_BY_KIND));
@@ -503,7 +604,7 @@ BOOL ContentObject::AdvanceRise() {
     giveHeight = mTargetPosY - 0x8000;
     giveHeight = (u32) giveHeight;
     if (mPos.y >= giveHeight) {
-        if (mStartKind != 3) {
+        if (mStartKind != CONTENT_START_KIND_COLLIDER_AT_APEX) {
             mCollider.AddToColliderList();
         }
         TryGiveToPlayer();
@@ -521,7 +622,7 @@ BOOL ContentObject::AdvanceLower() {
     if (mPos.y <= mTargetPosY) {
         mPos.y = mTargetPosY;
         ResetMotionAndSetHandlerFuncByKind();
-        if (mStartKind != 3) {
+        if (mStartKind != CONTENT_START_KIND_COLLIDER_AT_APEX) {
             mCollider.AddToColliderList();
         }
     }
@@ -530,13 +631,13 @@ BOOL ContentObject::AdvanceLower() {
 }
 
 void ContentObject::AdvanceDropUntilContact() {
-    if (mDropStep == 0) {
+    if (mDropStep == CONTENT_DROP_STEP_WAIT_FOR_VIEW) {
         if (mPos.y - 0x10000 <= -gViewTop[mSlotIndex]) {
-            mDropStep = 1;
+            mDropStep = CONTENT_DROP_STEP_CHECK_START_CONTACT;
         }
         return;
     }
-    if (mDropStep == 1) {
+    if (mDropStep == CONTENT_DROP_STEP_CHECK_START_CONTACT) {
         u32 contactBits = mMainTileContact.RefreshTopContactWithLine();
         if (this->RefreshFallSlowdown(&mPos, -0x280) == 0) {
             mTargetVelocity.y = -0x8000;
@@ -552,14 +653,14 @@ void ContentObject::AdvanceDropUntilContact() {
             }
         }
         if (isClear) {
-            mDropStep = 3;
+            mDropStep = CONTENT_DROP_STEP_LAND;
             mTopBounds.mFlags = 0;
         } else {
-            mDropStep = 2;
+            mDropStep = CONTENT_DROP_STEP_PASS_THROUGH;
         }
         return;
     }
-    if (mDropStep == 2) {
+    if (mDropStep == CONTENT_DROP_STEP_PASS_THROUGH) {
         u32 contactBits = mMainTileContact.RefreshTopContactWithLine();
         if (this->RefreshFallSlowdown(&mPos, -0x280) == 0) {
             mTargetVelocity.y = -0x8000;
@@ -572,7 +673,7 @@ void ContentObject::AdvanceDropUntilContact() {
             isClearOrFlagBit = 1;
         }
         if (isClearOrFlagBit) {
-            mDropStep = 3;
+            mDropStep = CONTENT_DROP_STEP_LAND;
             mTopBounds.mFlags = 0;
         }
         return;
@@ -582,13 +683,13 @@ void ContentObject::AdvanceDropUntilContact() {
         mVerticalAcceleration = -0x300;
         StartEndTimerWhenTwoSlots();
         u16 kind = mKind;
-        if (kind == 0 || kind == 6 || kind == 13) {
+        if (kind == CONTENT_KIND_MUSHROOM || kind == CONTENT_KIND_EMITTER_TIMER || kind == CONTENT_KIND_TINY) {
             SetHandlerFunc(HandlerFor(HANDLER_RUN_FROM_DROP_UNTIL_CONTACT));
-        } else if (kind == 2) {
+        } else if (kind == CONTENT_KIND_INVINCIBLE) {
             SetHandlerFunc(HandlerFor(HANDLER_RUN_AND_JUMP_FROM_DROP_UNTIL_CONTACT));
-        } else if (kind == 4) {
+        } else if (kind == CONTENT_KIND_GIANT) {
             SetHandlerFunc(HandlerFor(HANDLER_RUN_AFTER_ANIMATION_FROM_DROP_UNTIL_CONTACT));
-            mIntroStep = 2;
+            mIntroStep = CONTENT_ANIMATION_STEP_RUN;
             mModelAndAnimation.StartAnimation(1, 0, 0x1000, 0);
             mCollider.AddToColliderList();
         } else {
@@ -612,10 +713,10 @@ BOOL ContentObject::AdvanceDropInFromAbove() {
             Vector zeroVector(0, 0, 0);
             mVelocity.y = zeroVector.y;
         }
-        mIntroStep = 0;
-        mIntroTimer = 0x40;
+        mIntroStep = CONTENT_DROP_IN_STEP_SCALE;
+        mIntroTimer = CONTENT_DROP_IN_INTRO_FRAMES;
         mIntroScaleShrinking = 0;
-        mDropStep = 1;
+        mDropStep = CONTENT_DROP_STEP_CHECK_START_CONTACT;
         mTopBounds.mFlags = 0xc0000400;
         mTopBounds.mFirst = 0;
         mTopBounds.mSecond = 0;
@@ -623,7 +724,7 @@ BOOL ContentObject::AdvanceDropInFromAbove() {
                                              NULL);
         mMainTileContact.mPrevPos.mX = mPos.x;
     } else {
-        if (mIntroStep == 0) {
+        if (mIntroStep == CONTENT_DROP_IN_STEP_SCALE) {
             if (mViewRelative == 0) {
                 mPos.x = GetObjectBySlot(mSlotIndex)->mPos.x;
                 mPos.y = -0x20000 - gViewTop[mSlotIndex];
@@ -631,7 +732,7 @@ BOOL ContentObject::AdvanceDropInFromAbove() {
                 mPos.x = mViewRelativePosX + gViewLeft[mSlotIndex];
             }
             if (mIntroScaleShrinking == 0) {
-                if (mKind == 4) {
+                if (mKind == CONTENT_KIND_GIANT) {
                     mScale.x += 0x80;
                     if (mScale.x >= 0xa00) {
                         mScale.x = 0xa00;
@@ -645,7 +746,7 @@ BOOL ContentObject::AdvanceDropInFromAbove() {
                     }
                 }
             } else {
-                if (mKind == 4) {
+                if (mKind == CONTENT_KIND_GIANT) {
                     mScale.x -= 0x80;
                     if (mScale.x <= 0x700) {
                         mScale.x = 0x700;
@@ -663,14 +764,14 @@ BOOL ContentObject::AdvanceDropInFromAbove() {
             if (mIntroTimer != 0) {
                 mIntroTimer--;
             } else {
-                if (mKind == 4) {
+                if (mKind == CONTENT_KIND_GIANT) {
                     mScale.x = 0x700;
                     mScale.y = 0x700;
                 } else {
                     mScale.x = 0x1000;
                     mScale.y = 0x1000;
                 }
-                mIntroStep = 1;
+                mIntroStep = CONTENT_DROP_IN_STEP_FALL;
                 mCollider.AddToColliderList();
             }
         } else {
@@ -680,7 +781,7 @@ BOOL ContentObject::AdvanceDropInFromAbove() {
             AdvanceDropUntilContact();
             AdvancePulseScale();
         }
-        if (mKind == 4) {
+        if (mKind == CONTENT_KIND_GIANT) {
             mModelAndAnimation.mFrameIndexCounter.AdvanceFrame();
         }
     }
@@ -724,11 +825,11 @@ BOOL ContentObject::AdvanceFallAndStay() {
             }
         }
         mDrawFlags = ComputeDrawFlags();
-        if (mStartKind == 3) {
+        if (mStartKind == CONTENT_START_KIND_COLLIDER_AT_APEX) {
             if (mStartsStill == 0) {
                 if (mVelocity.y <= 0) {
                     mCollider.AddToColliderList();
-                    mStartKind = 1;
+                    mStartKind = CONTENT_START_KIND_COLLIDER_NOW;
                 }
             } else {
                 if (mStepTimer != 0) {
@@ -736,7 +837,7 @@ BOOL ContentObject::AdvanceFallAndStay() {
                 }
                 if (mStepTimer == 1) {
                     mCollider.AddToColliderList();
-                    mStartKind = 1;
+                    mStartKind = CONTENT_START_KIND_COLLIDER_NOW;
                 }
             }
         }
@@ -752,7 +853,7 @@ BOOL ContentObject::AdvanceFallAndStay() {
 BOOL ContentObject::AdvanceRun() {
     if (mHandlerFuncStep == 0) {
         mHandlerFuncStep++;
-        if (mLandingStep == 0) {
+        if (mLandingStep == CONTENT_LANDING_STEP_RUNS_AT_START) {
             mVelocity.x = gContentVelocityXBySide[mFacing];
         } else {
             mVelocity.x = 0;
@@ -764,12 +865,12 @@ BOOL ContentObject::AdvanceRun() {
         if (mHolding == 0) {
             u32 contactBits = this->RefreshTileContactsClearVelocityY();
             if (contactBits & 1) {
-                if (mStartKind == 4 || mStartVariant == 1) {
+                if (mStartKind == CONTENT_START_KIND_FLUNG || mStartVariant == 1) {
                     mVelocity.x = gRunSpeedByFacing[mFacing];
                 }
-                if (mLandingStep == 1) {
+                if (mLandingStep == CONTENT_LANDING_STEP_STILL_UNTIL_LANDING) {
                     mVelocity.x = gContentVelocityXBySide[mFacing];
-                    mLandingStep = 2;
+                    mLandingStep = CONTENT_LANDING_STEP_LANDED;
                 }
             }
             if (contactBits & 4) {
@@ -786,15 +887,15 @@ BOOL ContentObject::AdvanceRun() {
             }
         }
         mDrawFlags = ComputeDrawFlags();
-        if (mStartKind == 3 && mVelocity.y <= 0) {
+        if (mStartKind == CONTENT_START_KIND_COLLIDER_AT_APEX && mVelocity.y <= 0) {
             mCollider.AddToColliderList();
-            mStartKind = 1;
+            mStartKind = CONTENT_START_KIND_COLLIDER_NOW;
         }
         if (TryGiveToPlayer() == 0) {
             EndIfCenterInTile();
         }
         BoostVelocityOnContact();
-        if (mKind == 0 || mKind == 6 || mKind == 13) {
+        if (mKind == CONTENT_KIND_MUSHROOM || mKind == CONTENT_KIND_EMITTER_TIMER || mKind == CONTENT_KIND_TINY) {
             switch (mScaleStep) {
                 case CONTENT_OBJECT_SCALE_STEP_GROW_Y:
                     mScale.y += 0x80;
@@ -833,7 +934,7 @@ BOOL ContentObject::AdvanceRun() {
 
 BOOL ContentObject::AdvanceRunAndJump() {
     if (mHandlerFuncStep == 0) {
-        if (mLandingStep != 0) {
+        if (mLandingStep != CONTENT_LANDING_STEP_RUNS_AT_START) {
             mVelocity.x = 0;
             mVelocity.y = 0;
         } else {
@@ -850,9 +951,9 @@ BOOL ContentObject::AdvanceRunAndJump() {
             if (mUnk_3ea == 0) {
                 mVelocity.y = 0x4000;
             }
-            if (mLandingStep == 1) {
+            if (mLandingStep == CONTENT_LANDING_STEP_STILL_UNTIL_LANDING) {
                 mVelocity.x = gRunSpeedByFacing[mFacing];
-                mLandingStep = 2;
+                mLandingStep = CONTENT_LANDING_STEP_LANDED;
             }
         }
         if (contactBits & 2) {
@@ -884,7 +985,7 @@ BOOL ContentObject::AdvanceRunAfterAnimation() {
         mMainTileContact.SetBoundsFromObject(this, &gContentTopBounds, &gContentLargeUndersideBounds,
                                              &gContentLargeSideBounds, NULL);
         mMainTileContact.mPrevPos.mX = mPos.x;
-        if (mLandingStep != 0) {
+        if (mLandingStep != CONTENT_LANDING_STEP_RUNS_AT_START) {
             mVelocity.x = 0;
             mVelocity.y = 0;
         } else {
@@ -892,32 +993,32 @@ BOOL ContentObject::AdvanceRunAfterAnimation() {
             mVelocity.y = 0x2000;
         }
         this->RefreshFallSlowdownAndAddRipple(-0x300);
-        mIntroStep = 0;
+        mIntroStep = CONTENT_ANIMATION_STEP_PLAY;
         mHandlerFuncStep++;
         mModelAndAnimation.StartAnimation(0, 0x40000000, 0x1000, 0);
     } else {
-        if (mIntroStep == 0) {
+        if (mIntroStep == CONTENT_ANIMATION_STEP_PLAY) {
             if (((mModelAndAnimation.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000) == 0x46000) {
                 mCollider.AddToColliderList();
             }
             if (mModelAndAnimation.mFrameIndexCounter.IsAtEnd() != 0) {
                 mPos.z = 0xc0000;
                 mModelVisible = 0;
-                mIntroStep = 1;
-                mTimer = 20;
+                mIntroStep = CONTENT_ANIMATION_STEP_HOLD;
+                mTimer = CONTENT_ANIMATION_HOLD_FRAMES;
                 mModelAndAnimation.StartAnimation(1, 0, 0x1000, 0);
                 mCollider.AddToColliderList();
             }
-        } else if (mIntroStep == 1) {
+        } else if (mIntroStep == CONTENT_ANIMATION_STEP_HOLD) {
             if (mTimer == 0) {
-                mIntroStep = 2;
+                mIntroStep = CONTENT_ANIMATION_STEP_RUN;
             }
         } else {
             this->AdvanceVelocityY();
             this->AdvancePositionByAngle();
-            if (mStartKind == 3 && mVelocity.y <= 0) {
+            if (mStartKind == CONTENT_START_KIND_COLLIDER_AT_APEX && mVelocity.y <= 0) {
                 mCollider.AddToColliderList();
-                mStartKind = 1;
+                mStartKind = CONTENT_START_KIND_COLLIDER_NOW;
             }
             u32 contactBits = this->RefreshTileContactsClearVelocityY();
             if (this->IsPushedIntoSurface() != 0) {
@@ -930,9 +1031,9 @@ BOOL ContentObject::AdvanceRunAfterAnimation() {
                     mFacing = GetNearestHorizontalSignBit(this, &mPos) ^ 1;
                     mVelocity.x = gRunSpeedByFacing[mFacing];
                 }
-                if (mLandingStep == 1) {
+                if (mLandingStep == CONTENT_LANDING_STEP_STILL_UNTIL_LANDING) {
                     mVelocity.x = gRunSpeedByFacing[mFacing];
-                    mLandingStep = 2;
+                    mLandingStep = CONTENT_LANDING_STEP_LANDED;
                 }
             }
             if (contactBits & 2) {
@@ -968,7 +1069,7 @@ BOOL ContentObject::AdvanceLaunch() {
             ResetMotionAndSetHandlerFuncByKind();
             mCollider.AddToColliderList();
         }
-        if (mKind == 4) {
+        if (mKind == CONTENT_KIND_GIANT) {
             mModelAndAnimation.mFrameIndexCounter.AdvanceFrame();
         }
     }
@@ -991,7 +1092,7 @@ BOOL ContentObject::AdvanceFallPulseThenResetByKind() {
             ResetMotionAndSetHandlerFuncByKind();
             mCollider.AddToColliderList();
         }
-        if (mKind == 4) {
+        if (mKind == CONTENT_KIND_GIANT) {
             mModelAndAnimation.mFrameIndexCounter.AdvanceFrame();
         }
     }
@@ -1007,7 +1108,7 @@ BOOL ContentObject::AdvanceFallFromCreation() {
         mVerticalAcceleration = -0x300;
         mIntroStep = 0;
         mUnk_5ae = 0;
-        mDropStep = 1;
+        mDropStep = CONTENT_DROP_STEP_CHECK_START_CONTACT;
         mTopBounds.mFlags = 0xc0000400;
         mTopBounds.mFirst = 0;
         mTopBounds.mSecond = 0;
@@ -1218,11 +1319,11 @@ void ContentObject::StartFlungKind() {
     CreateEmitterAt(0x78, &emitterPos);
     mMainTileContact.SetBoundsFromObject(this, &gContentTopBounds, &gContentUndersideBounds, &gContentSideBounds, NULL);
     mMainTileContact.mPrevPos.mX = mPos.x;
-    mKind = 6;
-    mMode = 7;
+    mKind = CONTENT_KIND_EMITTER_TIMER;
+    mMode = CONTENT_EMITTER_TIMER;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
-    mStartKind = 4;
+    mStartKind = CONTENT_START_KIND_FLUNG;
     mScaleStep = 0;
     ResetMotionAndSetHandlerFuncByKind();
     mCollider.AddToColliderList();
@@ -1237,13 +1338,13 @@ BOOL ContentObject::AdvanceRiseIntoPlace() {
         mTargetVelocity.y = 0x400;
         mVerticalAcceleration = -0x100;
         mVelocity.y = 0x2000;
-        mStep = 0;
-    } else if (mStep == 0) {
+        mStep = CONTENT_RISE_STEP_FIND_PARENT;
+    } else if (mStep == CONTENT_RISE_STEP_FIND_PARENT) {
         ChildBlockParent *parent = (ChildBlockParent *) FindNextObjectOfKind(0x86, NULL);
         if (parent != NULL) {
             mParent = parent;
-            mStep = 1;
-            if (mKind != 16) {
+            mStep = CONTENT_RISE_STEP_RISE;
+            if (mKind != CONTENT_CHILD_KIND_END_ON_PARENT_FLAG) {
                 mParentFlagLatch = mParent->mUnk_519;
             } else {
                 mParent->mUnk_519 = 1;
@@ -1264,21 +1365,21 @@ BOOL ContentObject::AdvanceRiseIntoPlace() {
 BOOL ContentObject::AdvanceUntilParentFlag() {
     if (mHandlerFuncStep == 0) {
         mHandlerFuncStep++;
-        if (mKind == 16) {
+        if (mKind == CONTENT_CHILD_KIND_END_ON_PARENT_FLAG) {
             mFirstTimer = 0x50;
         } else {
-            mFirstTimer = 0x10;
+            mFirstTimer = CONTENT_LAUGH_DELAY_FRAMES;
         }
-        mStep = 0;
-    } else if (mStep == 0) {
-        if (mKind == 16) {
+        mStep = CONTENT_PARENT_FLAG_STEP_WAIT;
+    } else if (mStep == CONTENT_PARENT_FLAG_STEP_WAIT) {
+        if (mKind == CONTENT_CHILD_KIND_END_ON_PARENT_FLAG) {
             if (mParent->mUnk_515 != 0) {
                 this->RequestEnd();
             }
-        } else if (mKind == 17) {
+        } else if (mKind == CONTENT_CHILD_KIND_LAUGH) {
             if (mFirstTimer == 0) {
-                mStep = 1;
-                mStepTimer = 0x78;
+                mStep = CONTENT_PARENT_FLAG_STEP_LAUGH;
+                mStepTimer = CONTENT_LAUGH_FRAMES;
                 mScaleShrinking = 0;
                 StartSoundId(SE_EMY_KOOPA_LAUGH, &mPos);
             }
@@ -1289,11 +1390,11 @@ BOOL ContentObject::AdvanceUntilParentFlag() {
                 CreateWithStartValuesAtOffsetY();
             }
             if (mParent->mUnk_515 != 0) {
-                if (mKind == 14) {
+                if (mKind == CONTENT_CHILD_KIND_FLING) {
                     mFacing = ((AdvanceRandomAndSetCaller() & 0x7fff) << 1) >> 15;
                     StartFlungKind();
                 }
-                if (mKind == 15) {
+                if (mKind == CONTENT_CHILD_KIND_FLIP_THEN_FLING) {
                     mFlipCount = 0;
                     mFacing = (((AdvanceRandomAndSetCaller() & 0x7fff) << 1) >> 15) << 4;
                     CreateWithStartValuesAtPos();
@@ -1301,8 +1402,8 @@ BOOL ContentObject::AdvanceUntilParentFlag() {
                 }
             }
         }
-    } else if (mStep == 1) {
-        if (mStepTimer >= 60) {
+    } else if (mStep == CONTENT_PARENT_FLAG_STEP_LAUGH) {
+        if (mStepTimer >= FRAMES_PER_SECOND) {
             if (mScaleShrinking == 0) {
                 mScale.x += 0x200;
                 if (mScale.x >= 0x1400) {
@@ -1334,9 +1435,9 @@ BOOL ContentObject::AdvanceUntilParentFlag() {
 BOOL ContentObject::AdvanceFlipFacingAndCreate() {
     if (mHandlerFuncStep == 0) {
         mHandlerFuncStep++;
-        mFirstTimer = 8;
+        mFirstTimer = CONTENT_FLIP_INTERVAL_FRAMES;
     } else if (mFirstTimer == 0) {
-        mFirstTimer = 8;
+        mFirstTimer = CONTENT_FLIP_INTERVAL_FRAMES;
         mFlipCount++;
         mFacing ^= 0x10;
         if (mFlipCount >= 2) {
@@ -1353,17 +1454,17 @@ BOOL ContentObject::AdvanceFlipFacingAndCreate() {
 BOOL ContentObject::AdvanceMoveToChildHome() {
     if (mHandlerFuncStep == 0) {
         mHandlerFuncStep++;
-        mStep = 0;
+        mStep = CONTENT_HOME_STEP_FIND_PARENT;
         mDrawFlags = 0;
-    } else if (mStep == 0) {
+    } else if (mStep == CONTENT_HOME_STEP_FIND_PARENT) {
         ChildBlockParent *parent = (ChildBlockParent *) FindNextObjectOfKind(0x86, NULL);
         if (parent != NULL) {
             mParent = parent;
-            mStep = 1;
+            mStep = CONTENT_HOME_STEP_MOVE;
             mTargetPosX = mParent->mChildHomeX[mChildIndex];
             mTargetPosY = mParent->mChildHomeY[mChildIndex] + 0x20000;
         }
-    } else if (mStep == 1) {
+    } else if (mStep == CONTENT_HOME_STEP_MOVE) {
         Vector homeVector;
         homeVector.x = mTargetPosX - mPos.x;
         homeVector.y = mTargetPosY - mPos.y;
@@ -1387,18 +1488,18 @@ BOOL ContentObject::AdvanceMoveToChildHome() {
             if (deltaY <= 0x4000) {
                 mPos.x = mTargetPosX;
                 mPos.y = mTargetPosY;
-                mStep = 2;
+                mStep = CONTENT_HOME_STEP_WAIT_LAST_CHILD;
             }
         }
-    } else if (mStep == 2) {
+    } else if (mStep == CONTENT_HOME_STEP_WAIT_LAST_CHILD) {
         if (mChildIndex == (u8) (mParent->mChildCount - 1)) {
-            mStep = 3;
+            mStep = CONTENT_HOME_STEP_DROP;
             mTargetPosY = mParent->mChildHomeY[mChildIndex];
             mVelocity.x = 0;
             mVelocity.y = -0x3000;
             mDrawFlags = 0x20;
         }
-    } else if (mStep == 3) {
+    } else if (mStep == CONTENT_HOME_STEP_DROP) {
         mScale.x -= 0x200;
         if (mScale.x <= 0x400) {
             mScale.x = 0x400;
@@ -1418,14 +1519,14 @@ BOOL ContentObject::AdvanceFlyUntilPlayerContact() {
     if (mHandlerFuncStep == 0) {
         mHandlerFuncStep++;
         mVelocity.y = 0x5000;
-        mStep = 0;
-    } else if (mStep == 0) {
+        mStep = CONTENT_FLY_STEP_FIND_PARENT;
+    } else if (mStep == CONTENT_FLY_STEP_FIND_PARENT) {
         ChildBlockParent *parent = (ChildBlockParent *) FindNextObjectOfKind(0x86, NULL);
         if (parent != NULL) {
             mParent = parent;
-            mStep = 1;
+            mStep = CONTENT_FLY_STEP_FLY_UP;
         }
-    } else if (mStep == 1) {
+    } else if (mStep == CONTENT_FLY_STEP_FLY_UP) {
         this->AdvancePositionByAngle();
         if (mPos.y >= mTargetPosY - 0x10000) {
             mScale.x += 0x600;
@@ -1438,8 +1539,8 @@ BOOL ContentObject::AdvanceFlyUntilPlayerContact() {
             mPos.y = mTargetPosY;
         }
         if (mPos.y == mTargetPosY && mScale.x == 0x1000) {
-            mStep = 2;
-            mStepTimer = 0x78;
+            mStep = CONTENT_FLY_STEP_HOLD;
+            mStepTimer = CONTENT_FLY_HOLD_FRAMES;
             mScale.x = 0x1000;
             mScale.y = 0x1000;
             mVelocity.x = 0;
@@ -1447,12 +1548,12 @@ BOOL ContentObject::AdvanceFlyUntilPlayerContact() {
             mUnk_5bc = 0;
             mDrawFlags = 0;
         }
-    } else if (mStep == 2) {
+    } else if (mStep == CONTENT_FLY_STEP_HOLD) {
         if (mStepTimer != 0) {
             mStepTimer--;
         }
         if (mStepTimer == 0) {
-            mStep = 3;
+            mStep = CONTENT_FLY_STEP_FALL_SPINNING;
             mVerticalAcceleration = -0xa00;
             mTargetVelocity.y = -0xa000;
             mVelocity.y = 0x7000;
@@ -1465,7 +1566,7 @@ BOOL ContentObject::AdvanceFlyUntilPlayerContact() {
             mViewBoundsSize.mX = 0x20;
             mViewBoundsSize.mY = 0x40;
         }
-    } else if (mStep == 3) {
+    } else if (mStep == CONTENT_FLY_STEP_FALL_SPINNING) {
         this->AdvanceVelocityY();
         this->AdvancePositionByAngle();
         mSpinAngle += 0x1000;
@@ -1496,7 +1597,7 @@ BOOL ContentObject::AdvanceFlyUntilPlayerContact() {
 }
 
 BOOL ContentObject::TryCreateModelsOrLocateTexture() {
-    if (mMode == 10) {
+    if (mMode == CONTENT_GROW_TILE_TRAIL) {
         if (!mModelRender.InitModelRenderObject(FindSlotFileData(0xc50b0528), 0, 0)) {
             return FALSE;
         }
@@ -1516,18 +1617,18 @@ BOOL ContentObject::TryCreateModelsOrLocateTexture() {
 void ContentObject::InitChildKind() {
     u32 initWord = mCreationParam;
     mMode = initWord & 0xf;
-    if (mMode == 0) {
-        mKind = 6;
-    } else if (mMode == 1) {
-        mKind = 14;
-    } else if (mMode == 2) {
-        mKind = 15;
-    } else if (mMode == 3) {
-        mKind = 16;
+    if (mMode == CONTENT_CHILD_MODE_FLUNG) {
+        mKind = CONTENT_KIND_EMITTER_TIMER;
+    } else if (mMode == CONTENT_CHILD_MODE_FLING) {
+        mKind = CONTENT_CHILD_KIND_FLING;
+    } else if (mMode == CONTENT_CHILD_MODE_FLIP_THEN_FLING) {
+        mKind = CONTENT_CHILD_KIND_FLIP_THEN_FLING;
+    } else if (mMode == CONTENT_CHILD_MODE_END_ON_PARENT_FLAG) {
+        mKind = CONTENT_CHILD_KIND_END_ON_PARENT_FLAG;
     } else {
-        mKind = 17;
+        mKind = CONTENT_CHILD_KIND_LAUGH;
     }
-    if (mMode != 0) {
+    if (mMode != CONTENT_CHILD_MODE_FLUNG) {
         mChildIndex = (initWord >> 8) & 0xf;
         if (((initWord >> 4) & 0xf) == 2) {
             SetHandlerFunc(HandlerFor(HANDLER_MOVE_TO_CHILD_HOME_FROM_INIT_CHILD_KIND));
@@ -1544,12 +1645,12 @@ void ContentObject::InitChildKind() {
         return;
     }
     mScaleStep = 0;
-    mMode = 7;
+    mMode = CONTENT_EMITTER_TIMER;
     mMainTileContact.SetBoundsFromObject(this, &gContentTopBounds, &gContentUndersideBounds, &gContentSideBounds, NULL);
     mMainTileContact.mPrevPos.mX = mPos.x;
     ResetMotionAndSetHandlerFuncByKind();
     mCollider.AddToColliderList();
-    mStartKind = 4;
+    mStartKind = CONTENT_START_KIND_FLUNG;
     mFacing = (initWord >> 4) & 1;
     mVelocity.y = 0x3a00;
     u8 randomIndex = ((AdvanceRandomAndSetCaller() & 0x7fff) * 3) >> 15;
@@ -1558,16 +1659,16 @@ void ContentObject::InitChildKind() {
 
 BOOL ContentObject::InitPrizeKind() {
     mMode = mCreationParam & 0xf;
-    if (mMode == 5) {
-        mKind = 18;
-    } else if (mMode == 6) {
-        mKind = 19;
-    } else if (mMode == 7) {
-        mKind = 20;
-    } else if (mMode == 8) {
-        mKind = 21;
+    if (mMode == CONTENT_CHILD_MODE_PRIZE_MUSHROOM) {
+        mKind = CONTENT_CHILD_KIND_PRIZE_MUSHROOM;
+    } else if (mMode == CONTENT_CHILD_MODE_PRIZE_PROJECTILE) {
+        mKind = CONTENT_CHILD_KIND_PRIZE_PROJECTILE;
+    } else if (mMode == CONTENT_CHILD_MODE_PRIZE_BLUE_SHELL) {
+        mKind = CONTENT_CHILD_KIND_PRIZE_BLUE_SHELL;
+    } else if (mMode == CONTENT_CHILD_MODE_PRIZE_TINY) {
+        mKind = CONTENT_CHILD_KIND_PRIZE_TINY;
     } else {
-        mKind = 22;
+        mKind = CONTENT_CHILD_KIND_PRIZE_GIANT;
     }
     mScale.x = 0x800;
     mScale.y = 0x800;
@@ -1584,7 +1685,7 @@ BOOL ContentObject::TryInitOnCreate() {
     mFrameTableIndex = 0;
     mDrawToggleTimer = 0;
     mDrawToggle = 0;
-    mLandingStep = 0;
+    mLandingStep = CONTENT_LANDING_STEP_RUNS_AT_START;
     mDrawFlags = 0x20;
     mModelVisible = 0;
     mHoldTimer = 0;
@@ -1634,20 +1735,20 @@ BOOL ContentObject::TryInitOnCreate() {
     if (mHasFixedDepth != 0) {
         mDrawFlags = 0x10;
     }
-    mKind = 0;
+    mKind = CONTENT_KIND_MUSHROOM;
     mCollisionObject = NULL;
     mCollisionSlotIndex = -1;
     mUnk_5bf = 0;
     mShakeTimer = 0;
-    mFlags = 4;
-    mPulseStep = 0;
-    mPulseTimer = 100;
+    mFlags = REACTIVE_OBJECT_FLAG_ADD_RIPPLE;
+    mPulseStep = CONTENT_PULSE_STEP_WAIT;
+    mPulseTimer = CONTENT_PULSE_DELAY_FRAMES;
     mHeightLimited = 0;
     mUnk_5c0 = 1;
     mIsOffsetDone = 0;
     mPendingReactions &= ~6;
     initBit80 = initWord & 0x80;
-    if (mMode == 10 || mMode == 18) {
+    if (mMode == CONTENT_GROW_TILE_TRAIL || mMode == CONTENT_GROW_TILE_TRAIL_LIMITED) {
         mMainTileContact.SetBoundsFromObject(this, &gContentTopBounds, &gContentAlternateUndersideBounds,
                                              &gContentSideBounds, NULL);
     } else {
@@ -1655,25 +1756,26 @@ BOOL ContentObject::TryInitOnCreate() {
                                              NULL);
     }
     mMainTileContact.mPrevPos.mX = mPos.x;
-    if (mMode == 0) {
+    if (mMode == CONTENT_MUSHROOM) {
         s8 slotPower = GetObjectBySlot(mSlotIndex)->mPower;
-        if (slotPower == 1 || slotPower == 5 || slotPower == 2) {
-            mKind = 1;
+        if (slotPower == 1 || slotPower == SLOT_PLAYER_STATE_POWER_BLUE_SHELL ||
+            slotPower == SLOT_PLAYER_STATE_POWER_PROJECTILE) {
+            mKind = CONTENT_KIND_PROJECTILE;
         }
-    } else if (mMode == 1) {
-        mKind = 2;
-    } else if (mMode == 5) {
-        mKind = 4;
-    } else if (mMode == 11) {
-        mKind = 8;
-    } else if (mMode == 7) {
-        mKind = 6;
-    } else if (mMode == 10 || mMode == 18) {
-        mKind = 7;
-    } else if (mMode == 9) {
-        mKind = 1;
-    } else if (mMode == 25) {
-        mKind = 13;
+    } else if (mMode == CONTENT_INVINCIBLE) {
+        mKind = CONTENT_KIND_INVINCIBLE;
+    } else if (mMode == CONTENT_GIANT) {
+        mKind = CONTENT_KIND_GIANT;
+    } else if (mMode == CONTENT_BLUE_SHELL) {
+        mKind = CONTENT_KIND_BLUE_SHELL;
+    } else if (mMode == CONTENT_EMITTER_TIMER) {
+        mKind = CONTENT_KIND_EMITTER_TIMER;
+    } else if (mMode == CONTENT_GROW_TILE_TRAIL || mMode == CONTENT_GROW_TILE_TRAIL_LIMITED) {
+        mKind = CONTENT_KIND_GROW_TILE_TRAIL;
+    } else if (mMode == CONTENT_PROJECTILE) {
+        mKind = CONTENT_KIND_PROJECTILE;
+    } else if (mMode == CONTENT_TINY) {
+        mKind = CONTENT_KIND_TINY;
         mCenterOffset.x = 0x1000;
         mCenterOffset.y = 0x5000;
         mCenterOffset.z = 0;
@@ -1681,18 +1783,18 @@ BOOL ContentObject::TryInitOnCreate() {
         mCollider.mParams.mOffsetY = 0x5000;
         mCollider.mParams.mHalfWidth = 0x6000;
         mCollider.mParams.mHalfHeight = 0x5000;
-    } else if (mMode == 2 || mMode == 4 || (u32) (mMode - 19) <= 1) {
-        mKind = 3;
+    } else if (mMode == CONTENT_COIN || mMode == CONTENT_COIN_PER_HIT || (u32) (mMode - 19) <= 1) {
+        mKind = CONTENT_KIND_COIN;
         mPos.y += 0x10000;
         mTargetPosY = mPos.y + 0x10000;
         SetHandlerFunc(HandlerFor(HANDLER_RISE_AND_ADD_COIN_FROM_TRY_INIT_ON_CREATE));
         return TRUE;
     }
-    if (mKind == 0 || mKind == 6 || mKind == 13) {
+    if (mKind == CONTENT_KIND_MUSHROOM || mKind == CONTENT_KIND_EMITTER_TIMER || mKind == CONTENT_KIND_TINY) {
         mScaleStep = 0;
     }
     mTexPlttBaseIndex = GetRectPaletteIndex(mContainingRectId);
-    if (mMode == 18) {
+    if (mMode == CONTENT_GROW_TILE_TRAIL_LIMITED) {
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
@@ -1706,7 +1808,7 @@ BOOL ContentObject::TryInitOnCreate() {
         mGroupMask &= ~4;
         return TRUE;
     }
-    if (mMode == 10) {
+    if (mMode == CONTENT_GROW_TILE_TRAIL) {
         if (TryCreateFittedHeap(0x40, gProcessHeap) == 0) {
             return FALSE;
         }
@@ -1730,7 +1832,7 @@ BOOL ContentObject::TryInitOnCreate() {
         }
         return TRUE;
     }
-    if (mMode == 5) {
+    if (mMode == CONTENT_GIANT) {
         if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
             return FALSE;
         }
@@ -1762,7 +1864,7 @@ BOOL ContentObject::TryInitOnCreate() {
                                              &gContentLargeSideBounds, NULL);
         mMainTileContact.mPrevPos.mX = mPos.x;
         if (landingBits == 3) {
-            mLandingStep = 1;
+            mLandingStep = CONTENT_LANDING_STEP_STILL_UNTIL_LANDING;
         }
         if (initBit80 != 0) {
             mModelAndAnimation.StartAnimation(1, 0, 0x1000, 0);
@@ -1770,24 +1872,24 @@ BOOL ContentObject::TryInitOnCreate() {
             SetHandlerFunc(HandlerFor(HANDLER_DROP_IN_FROM_ABOVE_FROM_TRY_INIT_ON_CREATE_IN_MODE5));
             mModelVisible = 0;
         } else if (mStartVariant == 1) {
-            mStartKind = 3;
+            mStartKind = CONTENT_START_KIND_COLLIDER_AT_APEX;
             ResetMotionAndSetHandlerFuncByKind();
             mModelVisible = 0;
             mVelocity.y = 0x4000;
             mVelocity.x = 0;
             return TRUE;
-        } else if (mStartKind == 3) {
+        } else if (mStartKind == CONTENT_START_KIND_COLLIDER_AT_APEX) {
             ResetMotionAndSetHandlerFuncByKind();
             mModelVisible = 0;
             mVelocity.y = 0x4000;
             mVelocity.x = gRunSpeedByFacing[mFacing];
             return TRUE;
-        } else if (mStartKind == 5) {
+        } else if (mStartKind == CONTENT_START_KIND_LAUNCH) {
             SetHandlerFunc(HandlerFor(HANDLER_LAUNCH_FROM_TRY_INIT_ON_CREATE_IN_MODE5));
             mModelVisible = 0;
             mVelocity.y = 0x4000;
             mVelocity.x = gRunSpeedByFacing[mFacing];
-        } else if (mStartKind == 6) {
+        } else if (mStartKind == CONTENT_START_KIND_FALL_PULSE) {
             SetHandlerFunc(HandlerFor(HANDLER_FALL_PULSE_THEN_RESET_BY_KIND_FROM_TRY_INIT_ON_CREATE_IN_MODE5));
             mModelVisible = 0;
             mVelocity.y = -0x4000;
@@ -1821,7 +1923,7 @@ BOOL ContentObject::TryInitOnCreate() {
         return TRUE;
     }
     if (mStartVariant == 1) {
-        mStartKind = 3;
+        mStartKind = CONTENT_START_KIND_COLLIDER_AT_APEX;
         ResetMotionAndSetHandlerFuncByKind();
         if (mStartsStill == 0) {
             mVelocity.y = 0x4000;
@@ -1829,56 +1931,56 @@ BOOL ContentObject::TryInitOnCreate() {
         } else {
             mVelocity.y = 0;
             mVelocity.x = 0;
-            mStepTimer = 9;
+            mStepTimer = CONTENT_STILL_START_FRAMES;
         }
         return TRUE;
     }
-    if (mStartKind == 1) {
+    if (mStartKind == CONTENT_START_KIND_COLLIDER_NOW) {
         ResetMotionAndSetHandlerFuncByKind();
         mCollider.AddToColliderList();
         mVelocity.y = 0x3000;
         mVelocity.x = gRunSpeedByFacing[mFacing];
         return TRUE;
     }
-    if (mStartKind == 2) {
+    if (mStartKind == CONTENT_START_KIND_WAIT_FOR_FLAG) {
         mDrawFlags = 0x20;
-        if (mKind == 13) {
+        if (mKind == CONTENT_KIND_TINY) {
             mPos.y += 0x4000;
         }
         if (landingBits == 3) {
-            mLandingStep = 1;
+            mLandingStep = CONTENT_LANDING_STEP_STILL_UNTIL_LANDING;
         }
         SetHandlerFunc(HandlerFor(HANDLER_UNTIL_FLAG_SET_FROM_TRY_INIT_ON_CREATE));
         return TRUE;
     }
-    if (mStartKind == 3) {
+    if (mStartKind == CONTENT_START_KIND_COLLIDER_AT_APEX) {
         ResetMotionAndSetHandlerFuncByKind();
         if (mStartsStill != 0) {
             mVelocity.y = 0;
             mVelocity.x = 0;
-            mStepTimer = 9;
+            mStepTimer = CONTENT_STILL_START_FRAMES;
         } else {
             mVelocity.y = 0x4000;
             mVelocity.x = gRunSpeedByFacing[mFacing];
         }
         return TRUE;
     }
-    if (mStartKind == 4) {
+    if (mStartKind == CONTENT_START_KIND_FLUNG) {
         ResetMotionAndSetHandlerFuncByKind();
         mCollider.AddToColliderList();
         mVelocity.y = 0x3a00;
         mVelocity.x = gFastRunSpeedByFacing[mFacing];
-        mHoldTimer = 6;
+        mHoldTimer = CONTENT_FLUNG_HOLD_FRAMES;
         mHolding = 1;
         return TRUE;
     }
-    if (mStartKind == 5) {
+    if (mStartKind == CONTENT_START_KIND_LAUNCH) {
         SetHandlerFunc(HandlerFor(HANDLER_LAUNCH_FROM_TRY_INIT_ON_CREATE_AFTER_MODE_BLOCKS));
         mVelocity.y = 0x4000;
         mVelocity.x = gRunSpeedByFacing[mFacing];
         return TRUE;
     }
-    if (mStartKind == 6) {
+    if (mStartKind == CONTENT_START_KIND_FALL_PULSE) {
         SetHandlerFunc(HandlerFor(HANDLER_FALL_PULSE_THEN_RESET_BY_KIND_FROM_TRY_INIT_ON_CREATE_AFTER_MODE_BLOCKS));
         mVelocity.y = -0x4000;
         mVelocity.x = gRunSpeedByFacing[mFacing];
@@ -1892,8 +1994,8 @@ BOOL ContentObject::TryInitOnCreate() {
     if (landingBits == 3) {
         mTargetPosY = mPos.y - 0x10000;
         mVelocity.y = -0x500;
-        mLandingStep = 1;
-        if (mKind == 13) {
+        mLandingStep = CONTENT_LANDING_STEP_STILL_UNTIL_LANDING;
+        if (mKind == CONTENT_KIND_TINY) {
             mTargetPosY = mPos.y - 0xc000;
         }
         SetHandlerFunc(HandlerFor(HANDLER_LOWER_FROM_TRY_INIT_ON_CREATE));
@@ -1901,7 +2003,7 @@ BOOL ContentObject::TryInitOnCreate() {
     }
     mTargetPosY = mPos.y + 0x10000;
     mVelocity.y = 0x500;
-    if (mKind == 13) {
+    if (mKind == CONTENT_KIND_TINY) {
         mPos.y += 0x4000;
     }
     SetHandlerFunc(HandlerFor(HANDLER_RISE_FROM_TRY_INIT_ON_CREATE));
@@ -1918,9 +2020,11 @@ s32 ContentObject::AdvanceOnExecute() {
     AdvanceHandlerFuncOrDefault();
     AdvanceShakeTimer();
     AdvanceEndTimerAndToggle();
-    if (mMode != 10 && mMode != 18) {
+    if (mMode != CONTENT_GROW_TILE_TRAIL && mMode != CONTENT_GROW_TILE_TRAIL_LIMITED) {
         u16 kind = mKind;
-        if (kind != 18 && kind != 19 && kind != 20 && kind != 21 && kind != 22) {
+        if (kind != CONTENT_CHILD_KIND_PRIZE_MUSHROOM && kind != CONTENT_CHILD_KIND_PRIZE_PROJECTILE &&
+            kind != CONTENT_CHILD_KIND_PRIZE_BLUE_SHELL && kind != CONTENT_CHILD_KIND_PRIZE_TINY &&
+            kind != CONTENT_CHILD_KIND_PRIZE_GIANT) {
             this->RequestEndIfOutOfBounds(0);
         }
     }
@@ -1948,7 +2052,7 @@ s32 ContentObject::DrawObject() {
         mModelRender.mDrawMatrix = gScratchMatrix;
         mModelRender.DrawWithScale(&mModelScale);
     }
-    if (mKind == 4) {
+    if (mKind == CONTENT_KIND_GIANT) {
         drawPos.x = mPos.x;
         drawPos.y = mPos.y;
         drawPos.z = mPos.z;
@@ -1972,9 +2076,9 @@ s32 ContentObject::DrawObject() {
     drawScale.mY = mScale.y;
     u16 kind = mKind;
     s32 frameIndex;
-    if (kind == 3) {
+    if (kind == CONTENT_KIND_COIN) {
         frameIndex = gCoinFrameIndices[mFrameTableIndex];
-    } else if (kind == 7) {
+    } else if (kind == CONTENT_KIND_GROW_TILE_TRAIL) {
         frameIndex = gTileTrailFrameIndices[mFrameTableIndex];
         if (mDirection == 3) {
             extraDrawFlags = 2;
@@ -1985,7 +2089,7 @@ s32 ContentObject::DrawObject() {
     if (mUnk_3ea != 0) {
         drawFlags = 0x20;
     }
-    if (kind == 2) {
+    if (kind == CONTENT_KIND_INVINCIBLE) {
         toggleValue = gDrawToggleValues[mDrawToggle];
     }
     drawPos.x = mPos.x;
@@ -2003,14 +2107,15 @@ s32 ContentObject::DrawObject() {
                                   mSpinAngle, NULL, 0);
         return 1;
     }
-    if (mKind == 3) {
+    if (mKind == CONTENT_KIND_COIN) {
         AddMainOamEntriesScrolled(gFileTableSlot9Tables5[frameIndex], drawPos.x, drawPos.y + 0x8000,
                                   (u8) (drawFlags | extraDrawFlags), toggleValue, 3, NULL, 0, NULL, 0);
         return 1;
     }
     s32 offsetY;
-    if (mKind == 0 || mKind == 6 || mKind == 4 || mKind == 1 || mKind == 13) {
-        if (mKind == 13) {
+    if (mKind == CONTENT_KIND_MUSHROOM || mKind == CONTENT_KIND_EMITTER_TIMER || mKind == CONTENT_KIND_GIANT ||
+        mKind == CONTENT_KIND_PROJECTILE || mKind == CONTENT_KIND_TINY) {
+        if (mKind == CONTENT_KIND_TINY) {
             drawPos.y -= 0x4000;
         }
         offsetY = (s32) (((s64) drawScale.mY * 0x8000 + 0x800) >> 12);
@@ -2039,7 +2144,7 @@ s32 ContentObject::DrawObject() {
 void ContentObject::NotifyEndRequested() {}
 
 s32 ContentObject::Release() {
-    if (mMode == 5) {
+    if (mMode == CONTENT_GIANT) {
         gContentObjectMode5Exists = 0;
     }
     return 1;

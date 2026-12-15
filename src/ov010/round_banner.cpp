@@ -37,6 +37,48 @@
 #include "code_0204de10.h"
 #include "main/sound_ids.h"
 
+// mState: which banner handler set is running (the handler tables below are indexed by it).
+#define ROUND_BANNER_STATE_START 0
+#define ROUND_BANNER_STATE_SLIDE_IN 1
+#define ROUND_BANNER_STATE_DROP_IN 2
+#define ROUND_BANNER_STATE_SCALE_OR_END 3
+#define ROUND_BANNER_STATE_SCALE_IN_THEN_COMPARE 4
+#define ROUND_BANNER_STATE_HOLD_THEN_SLIDE 5
+#define ROUND_BANNER_STATE_HOLD_THEN_DROP 6
+
+// mStep of AdvanceStart.
+#define ROUND_BANNER_START_STEP_FADE_THEN_DELAY 0
+#define ROUND_BANNER_START_STEP_LOCAL_DELAY 1
+#define ROUND_BANNER_START_STEP_LINK_HANDSHAKE 2
+#define ROUND_BANNER_START_STEP_START_MUSIC 3
+#define ROUND_BANNER_START_STEP_UNBLOCK_EXECUTE 4
+#define ROUND_BANNER_START_STEP_SCROLL_THEN_END 6
+#define ROUND_BANNER_START_DELAY_FRAMES 10
+
+// mStep of AdvanceSlideInAndOut.
+#define ROUND_BANNER_SLIDE_STEP_SLIDE_IN 0
+#define ROUND_BANNER_SLIDE_STEP_HOLD 1
+#define ROUND_BANNER_SLIDE_STEP_PULSE 2
+#define ROUND_BANNER_SLIDE_STEP_WAIT_FLAG 3
+#define ROUND_BANNER_SLIDE_STEP_SLIDE_OUT 4
+#define ROUND_BANNER_SLIDE_STEP_WAIT_END 5
+#define ROUND_BANNER_SLIDE_HOLD_FRAMES 20
+
+// mStep of AdvanceDropInAndOut.
+#define ROUND_BANNER_DROP_STEP_DELAY 0
+#define ROUND_BANNER_DROP_STEP_FALL 1
+#define ROUND_BANNER_DROP_STEP_SQUASH 2
+#define ROUND_BANNER_DROP_STEP_SPRING 3
+#define ROUND_BANNER_DROP_STEP_WAIT_FLAG 6
+#define ROUND_BANNER_DROP_STEP_FALL_OUT 7
+#define ROUND_BANNER_DROP_STEP_WAIT_END 8
+#define ROUND_BANNER_DROP_DELAY_FRAMES 20
+
+// mStep of AdvanceScaleInThenCompare.
+#define ROUND_BANNER_COMPARE_STEP_SCALE_IN 0
+#define ROUND_BANNER_COMPARE_STEP_HOLD 1
+#define ROUND_BANNER_COMPARE_STEP_WAIT_END 2
+
 extern u32 gDropInFileIdByVariant[2];
 
 extern u8 *gRoundBannerDrawArgumentsByVariant[2];
@@ -121,7 +163,7 @@ s32 RoundBanner::AdvanceOnExecute() {
 }
 
 void RoundBanner::InitStart() {
-    mStep = 0;
+    mStep = ROUND_BANNER_START_STEP_FADE_THEN_DELAY;
     mScaleTableIndex = 0;
     mUnk_138 = 3;
     mTimer = FRAMES_PER_SECOND / 2;
@@ -133,7 +175,7 @@ void RoundBanner::InitStart() {
 void RoundBanner::NopDraw() {}
 
 void RoundBanner::AdvanceStart() {
-    if (mStep == 0) {
+    if (mStep == ROUND_BANNER_START_STEP_FADE_THEN_DELAY) {
         if (gScreenTransitionHolder.mScreenTransition.IsAnySlotNotFadingIn() == 0) {
             return;
         }
@@ -142,27 +184,27 @@ void RoundBanner::AdvanceStart() {
             return;
         }
         if (IsLinkSessionActive() == 0) {
-            mStep = 1;
-            mTimer = 10;
+            mStep = ROUND_BANNER_START_STEP_LOCAL_DELAY;
+            mTimer = ROUND_BANNER_START_DELAY_FRAMES;
         } else {
-            mStep = 2;
+            mStep = ROUND_BANNER_START_STEP_LINK_HANDSHAKE;
         }
         return;
     }
-    if (mStep == 1) {
+    if (mStep == ROUND_BANNER_START_STEP_LOCAL_DELAY) {
         mTimer = mTimer - 1;
         if (mTimer == 0) {
-            mStep = 3;
+            mStep = ROUND_BANNER_START_STEP_START_MUSIC;
         }
         return;
     }
-    if (mStep == 2) {
+    if (mStep == ROUND_BANNER_START_STEP_LINK_HANDSHAKE) {
         if (gTileMapView->TryCompleteHandshake() != 0) {
-            mStep = 3;
+            mStep = ROUND_BANNER_START_STEP_START_MUSIC;
         }
         return;
     }
-    if (mStep == 3) {
+    if (mStep == ROUND_BANNER_START_STEP_START_MUSIC) {
         if (IsLinkSessionActive() == 0) {
             gIsSeqResumeAllowed = 1;
             StartSeqRememberingId(GetSlotSeqId(gCurrentSlot));
@@ -173,10 +215,10 @@ void RoundBanner::AdvanceStart() {
                 player->RequestSoundForCurrentSlot(3);
             }
         }
-        mStep = 4;
+        mStep = ROUND_BANNER_START_STEP_UNBLOCK_EXECUTE;
         return;
     }
-    if (mStep == 4) {
+    if (mStep == ROUND_BANNER_START_STEP_UNBLOCK_EXECUTE) {
         if ((gCourseSceneFlags & COURSE_SCENE_FLAG_EXECUTE_UNBLOCKED) != 0 || IsLinkSessionActive() != 0) {
             gExecuteBlockedMask = 0;
         } else {
@@ -184,11 +226,11 @@ void RoundBanner::AdvanceStart() {
             gCourseSceneFlags |= COURSE_SCENE_FLAG_EXECUTE_UNBLOCK_PENDING;
         }
         gTimeRemainingGateFlags &= ~1;
-        mStep = 6;
+        mStep = ROUND_BANNER_START_STEP_SCROLL_THEN_END;
         mTimer = 1;
         return;
     }
-    if (mStep != 6) {
+    if (mStep != ROUND_BANNER_START_STEP_SCROLL_THEN_END) {
         return;
     }
     gTileMapView->StartScrollCatchUp(gCurrentSlot);
@@ -211,7 +253,7 @@ static inline BOOL IsLinkSessionForSlideIn(void) {
 
 void RoundBanner::InitSlideIn() {
     mPos.x = 0x180000;
-    mStep = 0;
+    mStep = ROUND_BANNER_SLIDE_STEP_SLIDE_IN;
     mScaleTableIndex = 0;
     if (IsLinkSessionForSlideIn() != 0) {
         mOamSourceEntry = gLinkSlideInOamSourceEntryByVariant[mVariant];
@@ -231,24 +273,24 @@ void RoundBanner::DrawAtPosition() {
 }
 
 void RoundBanner::AdvanceSlideInAndOut() {
-    if (mStep == 0) {
+    if (mStep == ROUND_BANNER_SLIDE_STEP_SLIDE_IN) {
         mPos.x = mPos.x - 0xc000;
         if (mPos.x > 0x80000) {
             return;
         }
         mPos.x = 0x80000;
-        mTimer = 20;
-        mStep = 1;
+        mTimer = ROUND_BANNER_SLIDE_HOLD_FRAMES;
+        mStep = ROUND_BANNER_SLIDE_STEP_HOLD;
         return;
     }
-    if (mStep == 1) {
+    if (mStep == ROUND_BANNER_SLIDE_STEP_HOLD) {
         mTimer = mTimer - 1;
         if (mTimer == 0) {
-            mStep = 2;
+            mStep = ROUND_BANNER_SLIDE_STEP_PULSE;
         }
         return;
     }
-    if (mStep == 2) {
+    if (mStep == ROUND_BANNER_SLIDE_STEP_PULSE) {
         if (AdvanceScaleTable(gPulseScales, gRoundBannerDrawArgumentsByVariant[mVariant]) == 0) {
             return;
         }
@@ -257,28 +299,28 @@ void RoundBanner::AdvanceSlideInAndOut() {
         } else {
             mDrawArgument = 1;
         }
-        if (mInitialState == 4) {
+        if (mInitialState == ROUND_BANNER_STATE_SCALE_IN_THEN_COMPARE) {
             mValuesVisible = 1;
-            mStep = 5;
+            mStep = ROUND_BANNER_SLIDE_STEP_WAIT_END;
         } else {
-            mStep = 3;
+            mStep = ROUND_BANNER_SLIDE_STEP_WAIT_FLAG;
         }
         return;
     }
-    if (mStep == 3) {
+    if (mStep == ROUND_BANNER_SLIDE_STEP_WAIT_FLAG) {
         if ((gCourseEndFlags & 0x4000) != 0) {
-            mStep = 4;
+            mStep = ROUND_BANNER_SLIDE_STEP_SLIDE_OUT;
         }
         return;
     }
-    if (mStep == 4) {
+    if (mStep == ROUND_BANNER_SLIDE_STEP_SLIDE_OUT) {
         mPos.x = mPos.x - 0xc000;
         if (mPos.x <= -0x80000) {
             mStep = mStep + 1;
         }
         return;
     }
-    if (mStep != 5) {
+    if (mStep != ROUND_BANNER_SLIDE_STEP_WAIT_END) {
         return;
     }
     if (IsEndBitClear() != 0) {
@@ -292,9 +334,9 @@ void RoundBanner::InitDropIn() {
     mPos.x = 0x80000;
     mPos.y = -0x14000;
     mMoveSpeed = 0;
-    mStep = 0;
+    mStep = ROUND_BANNER_DROP_STEP_DELAY;
     mScaleTableIndex = 0;
-    mTimer = 20;
+    mTimer = ROUND_BANNER_DROP_DELAY_FRAMES;
     mOamSourceEntry = gDropInOamSourceEntryByVariant[mVariant];
     UploadSlotFileToMainObjVram(gDropInFileIdByVariant[mVariant], 0);
 }
@@ -314,16 +356,16 @@ void RoundBanner::DrawWithStretch() {
 OamSourceEntry *gLinkSlideInOamSourceEntryByVariant[2] = {gLinkRoundBannerEntries, gLinkRoundBannerEntries};
 
 void RoundBanner::AdvanceDropInAndOut() {
-    if (mStep == 0) {
+    if (mStep == ROUND_BANNER_DROP_STEP_DELAY) {
         mTimer = mTimer - 1;
         if (mTimer != 0) {
             return;
         }
-        mStep = 1;
+        mStep = ROUND_BANNER_DROP_STEP_FALL;
         ResumeAndStartSeqAtNormalTempo(8);
         return;
     }
-    if (mStep == 1) {
+    if (mStep == ROUND_BANNER_DROP_STEP_FALL) {
         mMoveSpeed = mMoveSpeed + 0x900;
         if (mMoveSpeed > 0x10000) {
             mMoveSpeed = 0x10000;
@@ -334,38 +376,38 @@ void RoundBanner::AdvanceDropInAndOut() {
         }
         mPos.y = mTargetPosY;
         mTimer = 20;
-        mStep = 2;
+        mStep = ROUND_BANNER_DROP_STEP_SQUASH;
         return;
     }
-    if (mStep == 2) {
+    if (mStep == ROUND_BANNER_DROP_STEP_SQUASH) {
         if (ApproachTargetValueByFraction(&mScale.y, 0x800, 0x400, 0x800, 0x40) != 0) {
             return;
         }
         mScaleSpring.Reset(0x400, 0x180, 0x8000, 0x7fffffff);
-        mStep = 3;
+        mStep = ROUND_BANNER_DROP_STEP_SPRING;
         return;
     }
-    if (mStep == 3) {
+    if (mStep == ROUND_BANNER_DROP_STEP_SPRING) {
         mScale.y = mScaleSpring.AdvanceSpringToTarget(0x10000, 0) >> 4;
         if (mScaleSpring.mReached == 0) {
             return;
         }
-        if (mInitialState == 4) {
+        if (mInitialState == ROUND_BANNER_STATE_SCALE_IN_THEN_COMPARE) {
             mValuesVisible = 1;
-            mStep = 8;
+            mStep = ROUND_BANNER_DROP_STEP_WAIT_END;
         } else {
-            mStep = 6;
+            mStep = ROUND_BANNER_DROP_STEP_WAIT_FLAG;
         }
         return;
     }
-    if (mStep == 6) {
+    if (mStep == ROUND_BANNER_DROP_STEP_WAIT_FLAG) {
         if ((gCourseEndFlags & 0x4000) != 0) {
             mMoveSpeed = 0;
-            mStep = 7;
+            mStep = ROUND_BANNER_DROP_STEP_FALL_OUT;
         }
         return;
     }
-    if (mStep == 7) {
+    if (mStep == ROUND_BANNER_DROP_STEP_FALL_OUT) {
         mMoveSpeed = mMoveSpeed + 0x900;
         if (mMoveSpeed > 0x10000) {
             mMoveSpeed = 0x10000;
@@ -376,7 +418,7 @@ void RoundBanner::AdvanceDropInAndOut() {
         }
         return;
     }
-    if (mStep != 8) {
+    if (mStep != ROUND_BANNER_DROP_STEP_WAIT_END) {
         return;
     }
     if (IsEndBitClear() != 0) {
@@ -431,19 +473,19 @@ void RoundBanner::DrawAtCenterX() {
 u32 gSlideInFileIdByVariant[2] = {0x692, 0x68e};
 
 void RoundBanner::AdvanceScaleInThenCompare() {
-    if (mStep == 0) {
+    if (mStep == ROUND_BANNER_COMPARE_STEP_SCALE_IN) {
         if (AdvanceScaleTable(gOvershootScales, NULL) != 0) {
-            mStep = 1;
-            mTimer = 0x3c;
+            mStep = ROUND_BANNER_COMPARE_STEP_HOLD;
+            mTimer = FRAMES_PER_SECOND;
         }
         return;
     }
-    if (mStep == 1) {
+    if (mStep == ROUND_BANNER_COMPARE_STEP_HOLD) {
         mTimer = mTimer - 1;
         if (mTimer != 0) {
             return;
         }
-        mStep = 2;
+        mStep = ROUND_BANNER_COMPARE_STEP_WAIT_END;
         s32 slot = gCurrentSlot;
         s32 otherSlot = slot ^ 1;
         if (GetLifeRemovalCount(slot) == GetLifeRemovalCount(otherSlot)) {
@@ -455,12 +497,12 @@ void RoundBanner::AdvanceScaleInThenCompare() {
             mTargetPosY = 0x44;
             StartSeqUnlessCurrent(BGM_VS_LOSE_FANFARE, 0);
         } else if ((s32) GetLifeRemovalCount(slot) < (s32) GetLifeRemovalCount(otherSlot)) {
-            mState = 1;
+            mState = ROUND_BANNER_STATE_SLIDE_IN;
             InitSlideIn();
             mPos.y = 0x44;
             StartSeqUnlessCurrent(BGM_COURSE_CLEAR, 0);
         } else {
-            mState = 2;
+            mState = ROUND_BANNER_STATE_DROP_IN;
             InitDropIn();
             mTargetPosY = 0x44000;
             StartSeqUnlessCurrent(BGM_VS_LOSE_FANFARE, 0);
@@ -468,7 +510,7 @@ void RoundBanner::AdvanceScaleInThenCompare() {
         SetSeqTempoRatio(0x100);
         return;
     }
-    if (mStep != 2) {
+    if (mStep != ROUND_BANNER_COMPARE_STEP_WAIT_END) {
         return;
     }
     if (IsEndBitClear() == 0) {
@@ -486,7 +528,7 @@ void RoundBanner::AdvanceScaleInThenCompare() {
 u32 gLinkSlideInFileIdByVariant[2] = {0xc5080696, 0xc5050691};
 
 void RoundBanner::InitSlideInWithHold() {
-    mTimer = 0x3c;
+    mTimer = FRAMES_PER_SECOND;
     InitSlideIn();
     mPos.y = 0x44;
 }
@@ -494,7 +536,7 @@ void RoundBanner::InitSlideInWithHold() {
 void RoundBanner::InitDropInWithHold() {
     InitDropIn();
     mTargetPosY = 0x44000;
-    mTimer = 0x3c;
+    mTimer = FRAMES_PER_SECOND;
 }
 
 void RoundBanner::AdvanceHoldThenSlide() {
@@ -502,7 +544,7 @@ void RoundBanner::AdvanceHoldThenSlide() {
         mTimer = mTimer - 1;
         return;
     }
-    mState = 1;
+    mState = ROUND_BANNER_STATE_SLIDE_IN;
     StartSeqUnlessCurrent(BGM_COURSE_CLEAR, 0);
     SetSeqTempoRatio(0x100);
     StartShowingAllWins();
@@ -513,8 +555,8 @@ void RoundBanner::AdvanceHoldThenDrop() {
         mTimer = mTimer - 1;
         return;
     }
-    mTimer = 20;
-    mState = 2;
+    mTimer = ROUND_BANNER_DROP_DELAY_FRAMES;
+    mState = ROUND_BANNER_STATE_DROP_IN;
     StartSeqUnlessCurrent(BGM_VS_LOSE_FANFARE, 0);
     SetSeqTempoRatio(0x100);
     StartShowingAllWins();

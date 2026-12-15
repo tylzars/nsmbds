@@ -50,6 +50,12 @@
 #include "angle.h"
 #include "main/sound_ids.h"
 
+// AdvanceFirstKind: mVelocityXStage steps through the velocity limits (bit 0 picks the side) until its done bit is set.
+#define MODEL_PROJECTILE_VELOCITY_X_DONE_BIT 0x80
+#define MODEL_PROJECTILE_VELOCITY_X_STAGE_DONE 0xff
+#define MODEL_PROJECTILE_VELOCITY_X_DELAY_FRAMES 0x40
+#define MODEL_PROJECTILE_VELOCITY_X_STAGE_FRAMES 0x30
+
 inline void *KindModel::operator new(unsigned long size) {
     return func_0204c0d0(size);
 }
@@ -98,7 +104,7 @@ BOOL ModelProjectile::AdvanceFirstKind() {
         mVelocity.y = 0x1600;
         mVelocity.z = 0;
         mUnk_90 = 0;
-        mVelocityXTimer = 0x40;
+        mVelocityXTimer = MODEL_PROJECTILE_VELOCITY_X_DELAY_FRAMES;
         mUnk_8c = 0x20;
         mUnk_7c = 9;
         mUnk_88 = 0;
@@ -116,14 +122,14 @@ BOOL ModelProjectile::AdvanceFirstKind() {
             mPos.z = 0x180000;
         }
         mUnk_90 = mUnk_90 + 1;
-        if ((mVelocityXStage & 0x80) == 0 && mVelocityXTimer == 0) {
+        if ((mVelocityXStage & MODEL_PROJECTILE_VELOCITY_X_DONE_BIT) == 0 && mVelocityXTimer == 0) {
             u8 velocitySideX = mVelocityXStage & 1;
             mVelocity.x = mVelocity.x + gFirstKindVelocityXPerCall[velocitySideX];
             if (mVelocity.x == gFirstKindVelocityXs[velocitySideX]) {
-                mVelocityXTimer = 0x30;
+                mVelocityXTimer = MODEL_PROJECTILE_VELOCITY_X_STAGE_FRAMES;
                 mVelocityXStage = mVelocityXStage + 1;
                 if (mVelocityYStage != 0) {
-                    mVelocityXStage = 0xff;
+                    mVelocityXStage = MODEL_PROJECTILE_VELOCITY_X_STAGE_DONE;
                 }
             }
         }
