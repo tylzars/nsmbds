@@ -5,7 +5,7 @@
 #include "autoload_3/data_02087630.h"
 #include "autoload_3/data_02087650.h"
 #include "main/code_02025a44.h"
-#include "main/code_02006b64.h"
+#include "main/display_and_geometry_init.h"
 #include "main/code_02013c00.h"
 #include "ov008/unk_types.h"
 #include "code_01ffbcac.h"

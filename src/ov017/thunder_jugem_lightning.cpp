@@ -1,5 +1,5 @@
 #include "ov017/thunder_jugem_lightning.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "ov017/unk_types.h"
 #include "ov000/reactive_object.h"
 #include "types.h"

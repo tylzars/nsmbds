@@ -1,5 +1,5 @@
 #include "ov066/jugem_creator.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "ov066/unk_types.h"
 #include "ov011/slot_player_state.h"
 #include "ov010/slot_player.h"
@@ -19,14 +19,13 @@
 #include "autoload_2/object_lists.h"
 #include "autoload_2/approach_target_values.h"
 #include "autoload_2/process_kinds.h"
-#include "autoload_2/code_0204d428.h"
 #include "itcm/irq_wake.h"
 #include "ov000/reactive_object.h"
 #include "ov042/unk_types.h"
 #include "ov042/togezo.h"
-#include "main/code_02010094.h"
+#include "main/connection_callback_queue.h"
 #include "main/code_0201e64c.h"
-#include "main/code_0201ff20.h"
+#include "main/slot_players.h"
 Process *CreateJugemCreator(void) {
     return new JugemCreator;
 }

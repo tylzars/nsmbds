@@ -2,10 +2,10 @@
 
 #include "types.h"
 #include "main/end_fade_process.h"
-#include "main/code_0200b8c8.h"
+#include "main/sub_oam_entries.h"
 #include "main/code_020030d8.h"
 #include "code_0204430c.h"
-#include "main/code_02023acc.h"
+#include "main/scene_hooks.h"
 #include "code_0206c648.h"
 #include "main/screen_oam.h"
 #include "ov130/mgvs_sound_ids.h"

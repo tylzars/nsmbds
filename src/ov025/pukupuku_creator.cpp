@@ -15,12 +15,12 @@
 #include "ov011/unk_types.h"
 #include "types.h"
 #include "ov011/data_ov011.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "ov000/reactive_object.h"
-#include "main/code_02010094.h"
+#include "main/connection_callback_queue.h"
 #include "main/code_0200da60.h"
 #include "main/code_0201e64c.h"
-#include "main/code_0201ff20.h"
+#include "main/slot_players.h"
 #include "timing.h"
 
 const u8 gPukupukuCreatorChildKinds[] = {6, 7, 0, 0};

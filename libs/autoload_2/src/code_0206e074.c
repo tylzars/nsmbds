@@ -22,7 +22,7 @@
 #include "code_0206f3bc.h"
 #include "code_01ffd798.h"
 
-#include "main/code_02000b44.h"
+#include "main/nop_with_argument.h"
 #include "main/halt_with_registers.h"
 struct OSThreadQueue;
 #include "code_0206621c.h"

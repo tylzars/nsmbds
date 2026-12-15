@@ -1,13 +1,13 @@
 #include "ov080/gasagoso_creator.h"
 #include "autoload_2/process_create_delete.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "ov080/gasagoso.h"
 #include "ov000/reactive_object.h"
 #include "ov000/code_020a3e04.h"
 #include "ov000/code_020abcfc.h"
 #include "ov000/code_020a0500.h"
-#include "main/code_02009560.h"
-#include "main/code_0200c7d4.h"
+#include "main/file_slot_loading.h"
+#include "main/main_oam_entries.h"
 #include "main/code_02013c00.h"
 #include "main/unk_types.h"
 #include "code_01ffef50.h"
@@ -26,9 +26,9 @@
 #include "main/code_020a0edc.h"
 #include "ov011/unk_types.h"
 #include "ov011/data_ov011.h"
-#include "main/code_02010094.h"
+#include "main/connection_callback_queue.h"
 #include "main/code_0201e64c.h"
-#include "main/code_0201ff20.h"
+#include "main/slot_players.h"
 
 Process *CreateGasagosoCreator() {
     return new GasagosoCreator();

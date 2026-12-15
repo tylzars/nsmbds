@@ -133,3 +133,5 @@ void StopAllSeqArcSlots(s32 fadeSteps);
 void StopMatchingSeqArcSlots(s32 firstKey, s32 secondKey);
 
 extern ObjectLink *gCurrentObject;
+
+#include "autoload_2/code_0204d428.h"

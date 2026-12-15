@@ -6,10 +6,15 @@
     .bss        start:0x021395e0 end:0x0213b360 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov130/code_021226e0_ov130.cpp:
+src/ov130/entry_cell_tables.cpp:
     complete
-    .text       start:0x021226e0 end:0x02122a3c
+    .text       start:0x021226e0 end:0x02122770
     .data       start:0x02137de0 end:0x02138590
+
+// provisional: file name and boundaries
+src/ov130/object_archive_loading.cpp:
+    complete
+    .text       start:0x02122770 end:0x02122a3c
     .bss        start:0x021395e0 end:0x02139630
 
 // provisional: file name and boundaries
@@ -22,13 +27,13 @@ src/ov130/sound_engine.cpp:
     .bss        start:0x02139630 end:0x0213ac60
 
 // provisional: file name and boundaries
-src/ov130/code_02123944_ov130.cpp:
+src/ov130/menu_widgets.cpp:
     complete
     .text       start:0x02123944 end:0x02124a70
     .data       start:0x02138678 end:0x02138738
 
 // provisional: file name and boundaries
-src/ov130/code_02124a70_ov130.cpp:
+src/ov130/model_render_default_scale.cpp:
     complete
     .text       start:0x02124a70 end:0x02125ae8
     .rodata     start:0x02137bf0 end:0x02137c0c
@@ -61,7 +66,7 @@ src/ov130/title_screen.cpp:
     .bss        start:0x0213ac60 end:0x0213ac68
 
 // provisional: file name and boundaries
-src/ov130/code_02127ea0_ov130.cpp:
+src/ov130/mode_menu_screen.cpp:
     complete
     .text       start:0x02127ea0 end:0x02128084
     .data       start:0x0213894c end:0x02138a24
@@ -150,7 +155,7 @@ src/ov130/popup_menu.cpp:
     .data       start:0x0213951c end:0x021395cc
 
 // provisional: file name and boundaries
-src/ov130/code_02137420_ov130.cpp:
+src/ov130/quaternion.cpp:
     complete
     .text       start:0x02137420 end:0x02137bf0
     .rodata     start:0x02137d2c end:0x02137d3c

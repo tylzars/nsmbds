@@ -7,7 +7,7 @@
 #include "types.h"
 #include "main/code_020030d8.h"
 #include "main/file_slot.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "code_02044cc8.h"
 #include "code_01ffc968.h"
 

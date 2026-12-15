@@ -12,7 +12,7 @@
 #include "ov010/slot_player_value_tables.h"
 #include "ov000/code_020abcfc.h"
 #include "main/file_slot.h"
-#include "main/code_02018b1c.h"
+#include "main/model_render.h"
 #include "main/second_startup_screen.h"
 #include "ov000/reactive_object.h"
 #include "types.h"
@@ -27,7 +27,7 @@
 #include "main/code_020a0edc.h"
 #include "ov011/unk_types.h"
 #include "ov011/data_ov011.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 
 const PlatformCreationRecord gPlatformCreationRecords[] = {{0, 0}, {1, 1}, {3, 3}, {2, 2}};
 const PlatformVelocityRecord gPlatformVelocityRecords[] = {

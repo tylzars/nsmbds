@@ -1,6 +1,6 @@
 #include "ov017/thunder_jugem.h"
 #include "types.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "ov000/reactive_object.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"
@@ -18,8 +18,8 @@
 #include "ov017/unk_types.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/code_02025a44.h"
-#include "main/code_02009560.h"
-#include "main/code_0201ff20.h"
+#include "main/file_slot_loading.h"
+#include "main/slot_players.h"
 #include "main/code_02021d78.h"
 #include "main/code_02022a50.h"
 #include "ov000/code_020a25ac.h"
@@ -31,7 +31,7 @@
 #include "code_020625d8.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
-#include "main/code_02006b64.h"
+#include "main/display_and_geometry_init.h"
 #include "ov000/course_scene.h"
 
 enum {

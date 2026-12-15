@@ -2,7 +2,7 @@
 #include "types.h"
 #include "ov000/reactive_object.h"
 #include "main/code_02013c00.h"
-#include "main/code_0201ff20.h"
+#include "main/slot_players.h"
 #include "ov078/unk_types.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"
@@ -17,10 +17,10 @@
 #include "ov011/unk_types.h"
 #include "ov011/data_ov011.h"
 #include "ov078/hojiro.h"
-#include "main/code_02005230.h"
+#include "main/halt_screen_and_irq_wait.h"
 #include "main/code_0200da60.h"
 #include "autoload_2/process_create_delete.h"
-#include "main/code_02010094.h"
+#include "main/connection_callback_queue.h"
 #include "main/code_0201e64c.h"
 
 Process *CreateHojiroCreator() {

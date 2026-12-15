@@ -17,8 +17,8 @@
 #include "ov011/unk_types.h"
 #include "ov011/data_ov011.h"
 #include "autoload_3/scratch_matrix.h"
-#include "main/code_02009560.h"
-#include "main/code_0200a6e4.h"
+#include "main/file_slot_loading.h"
+#include "main/view_bounds_checks.h"
 #include "code_0205a340.h"
 #include "code_0205a094.h"
 

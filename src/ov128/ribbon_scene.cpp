@@ -21,7 +21,7 @@
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/code_02026014.h"
 #include "main/code_02025f50.h"
-#include "main/code_02007f70.h"
+#include "main/file_loading.h"
 #include "main/unk_types.h"
 #include "ov127/matrix_entry.h"
 #include "ov127/fall_marker.h"

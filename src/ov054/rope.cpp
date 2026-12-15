@@ -1,6 +1,6 @@
 #include "ov054/rope.h"
 #include "types.h"
-#include "main/code_02009560.h"
+#include "main/file_slot_loading.h"
 #include "ov000/code_020b16a0.h"
 #include "ov010/hanging_strip.h"
 #include "ov054/unk_types.h"

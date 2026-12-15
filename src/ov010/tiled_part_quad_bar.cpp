@@ -1,5 +1,5 @@
 #include "ov010/tiled_part_quad_bar.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "ov000/code_020a3e04.h"
 #include "ov010/model_projectile.h"
 #include "ov010/transient.h"

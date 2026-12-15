@@ -1,6 +1,6 @@
 #include "ov049/plain_ride_height_drawer.h"
 #include "ov049/unk_types.h"
-#include "main/code_02009560.h"
+#include "main/file_slot_loading.h"
 #include "ov010/rotating_platform.h"
 #include "ov010/three_part_quad.h"
 #include "ov010/tile_follower_platform_scale.h"

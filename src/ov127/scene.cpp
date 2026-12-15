@@ -1,7 +1,7 @@
 #include "ov127/scene.h"
 #include "autoload_3/data_0208fb98.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
-#include "main/code_02005230.h"
+#include "main/halt_screen_and_irq_wait.h"
 #include "main/course_table.h"
 #include "main/code_02022a50.h"
 #include "main/minigames_text_screen.h"

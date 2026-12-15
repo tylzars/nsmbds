@@ -16,8 +16,8 @@
 #include "types.h"
 #include "ov011/data_ov011.h"
 #include "itcm/tile_contact_itcm.h"
-#include "main/code_0200a6e4.h"
-#include "main/code_0201ff20.h"
+#include "main/view_bounds_checks.h"
+#include "main/slot_players.h"
 #include "code_01ffc968.h"
 
 BOOL(*gOverlapFuncTable[3])

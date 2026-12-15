@@ -1,5 +1,5 @@
 #include "ov054/checkpoint_flag.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"
 #include "ov010/path_progress_tracker.h"
@@ -23,15 +23,15 @@
 #include "autoload_3/data_02085a04.h"
 #include "main/code_02025a44.h"
 #include "autoload_2/process_create_delete.h"
-#include "main/code_02005eb0.h"
-#include "main/code_02009560.h"
-#include "main/code_0201ff20.h"
+#include "main/remembered_game_state.h"
+#include "main/file_slot_loading.h"
+#include "main/slot_players.h"
 #include "ov000/tile_contact_find.h"
 #include "ov000/sub_screen.h"
 #include "ov000/code_020c090c.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
-#include "main/code_02006b64.h"
+#include "main/display_and_geometry_init.h"
 
 ProcessKindRecord gCheckpointFlagOffsetXRecord = {{CreateCheckpointFlag, 0x9e, 0xba}, LoadSFlagNsbmdAndNsbca};
 ProcessKindRecord gCheckpointFlagOffsetYRecord = {{CreateCheckpointFlagOffsetY, 0x9f, 0xbb}, LoadSFlagNsbmdAndNsbca};

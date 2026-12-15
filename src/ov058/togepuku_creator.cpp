@@ -2,7 +2,7 @@
 #include "ov058/unk_types.h"
 #include "ov000/reactive_object.h"
 #include "autoload_2/process_create_delete.h"
-#include "main/code_0201ff20.h"
+#include "main/slot_players.h"
 #include "ov011/slot_player_state.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"

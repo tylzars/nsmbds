@@ -1,5 +1,5 @@
 #include "ov000/code_020a9c8c.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "ov000/code_020a6c28.h"
 #include "ov000/code_020a94c8.h"
 #include "ov000/code_020a8198.h"
@@ -26,14 +26,14 @@
 #include "ov000/code_020c3194.h"
 #include "main/code_02025a44.h"
 #include "main/code_0201e64c.h"
-#include "main/code_0201ff20.h"
+#include "main/slot_players.h"
 #include "main/code_02021d78.h"
 #include "main/code_02022a50.h"
 #include "ov000/tile_contact_find.h"
 #include "ov000/code_020abcfc.h"
 #include "ov000/code_020b2408.h"
 #include "code_01ffef50.h"
-#include "main/code_02006b64.h"
+#include "main/display_and_geometry_init.h"
 #include "ov000/tile_map_view_ov000.h"
 
 enum {

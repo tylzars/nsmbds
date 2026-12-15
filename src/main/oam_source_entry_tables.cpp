@@ -1,5 +1,5 @@
 #include "main/oam_source_entry_tables.h"
-#include "main/code_0200b8c8.h"
+#include "main/sub_oam_entries.h"
 
 OamSourceEntry gOamSourceEntry227[1] = {{0x81f040f6, 0xffff33c2}};
 OamSourceEntry gOamSourceEntry52[1] = {{0x81f000f0, 0xffff006f}};

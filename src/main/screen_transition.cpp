@@ -3,7 +3,7 @@
 #include "autoload_3/data_02085c24.h"
 #include "autoload_3/data_02085a04.h"
 #include "main/code_02025a44.h"
-#include "main/code_02006b64.h"
+#include "main/display_and_geometry_init.h"
 #include "code_01ff80e0.h"
 #include "code_02060e68.h"
 #include "code_01ffa438.h"

@@ -1,5 +1,5 @@
 #include "ov054/course_intro_screen.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "ov000/reactive_object.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"
@@ -23,12 +23,12 @@
 #include "autoload_3/data_0208596c.h"
 #include "main/code_02025a44.h"
 #include "autoload_2/process_create_delete.h"
-#include "main/code_0200c7d4.h"
-#include "main/code_0201ff20.h"
+#include "main/main_oam_entries.h"
+#include "main/slot_players.h"
 #include "main/code_02022a50.h"
 #include "ov010/transient.h"
 #include "ov010/unk_types.h"
-#include "main/code_02006b64.h"
+#include "main/display_and_geometry_init.h"
 #include "timing.h"
 
 RedCoinFn gRedCoinUntilFlagSetFuncEntry = &RedCoin::AdvanceUntilFlagSet;

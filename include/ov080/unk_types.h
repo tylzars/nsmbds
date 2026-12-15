@@ -15,7 +15,6 @@
 #include "autoload_2/object_lists.h"
 #include "autoload_2/approach_target_values.h"
 #include "autoload_2/process_kinds.h"
-#include "autoload_2/code_0204d428.h"
 #include "itcm/irq_wake.h"
 #include "main/file_slot.h"
 #include "ov010/hanging_strip.h"

@@ -6,11 +6,11 @@
 #include "autoload_3/data_02085a04.h"
 #include "main/code_02025a44.h"
 #include "ov000/reactive_object.h"
-#include "main/code_02009560.h"
+#include "main/file_slot_loading.h"
 #include "main/code_0201e64c.h"
 #include "main/frame_counter.h"
 #include "main/file_ids.h"
-#include "main/code_02006b64.h"
+#include "main/display_and_geometry_init.h"
 
 u16 gCourseTablesRoamingValues[2] = {0x45, 0x105};
 char gWorldFiveTag[8] = "E W5-";

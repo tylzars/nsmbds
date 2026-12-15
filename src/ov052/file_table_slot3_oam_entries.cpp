@@ -1,5 +1,5 @@
 #include "ov052/file_table_slot3_oam_entries.h"
-#include "main/code_0200b8c8.h"
+#include "main/sub_oam_entries.h"
 
 OamSourceEntry gFileTableSlot3Tables0Entry2[3] = {{0x81d040f8, 8}, {0x81f040f8, 0xa}, {0x801040f8, 0xffff000c}};
 OamSourceEntry gFileTableSlot3Tables0Entry0[4] = {

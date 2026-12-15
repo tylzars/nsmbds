@@ -9,7 +9,7 @@
 #include "main/file_slot.h"
 #include "types.h"
 #include "autoload_2/process_create_delete.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "ov011/slot_player_state.h"
 #include "ov010/slot_player.h"
 #include "ov010/path_progress_tracker.h"
@@ -26,12 +26,12 @@
 #include "autoload_3/data_0208b320.h"
 #include "main/code_02025a44.h"
 #include "autoload_2/vector_arithmetic.h"
-#include "main/code_02009560.h"
-#include "main/code_0200a6e4.h"
-#include "main/code_0201ff20.h"
+#include "main/file_slot_loading.h"
+#include "main/view_bounds_checks.h"
+#include "main/slot_players.h"
 #include "main/code_02021d78.h"
 #include "code_02044cc8.h"
-#include "main/code_02006b64.h"
+#include "main/display_and_geometry_init.h"
 
 static inline BOOL func_ov023_0213c1bc_inline(s32 firstValue, s32 secondValue) {
     if (firstValue == secondValue) {

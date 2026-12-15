@@ -1,8 +1,8 @@
 #include "ov117/i_dokan_yajirushi.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "ov000/code_020a3e04.h"
-#include "main/code_0200a6e4.h"
-#include "main/code_02005230.h"
+#include "main/view_bounds_checks.h"
+#include "main/halt_screen_and_irq_wait.h"
 #include "main/code_02013c00.h"
 #include "code_0204430c.h"
 #include "ov117/unk_types.h"
@@ -21,7 +21,7 @@
 #include "ov011/data_ov011.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov054/file_table_slot_image_oam_entries.h"
-#include "main/code_0200c7d4.h"
+#include "main/main_oam_entries.h"
 
 Process *CreateIDokanYajirushi(void) {
     return new IDokanYajirushi;

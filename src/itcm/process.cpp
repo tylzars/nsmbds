@@ -5,7 +5,6 @@
 #include "autoload_2/process_create_delete.h"
 #include "autoload_2/object_lists.h"
 #include "autoload_2/process_kinds.h"
-#include "autoload_2/code_0204d428.h"
 #include "main/code_0202614c.h"
 
 #pragma define_section ITCM ".text" ".bss" abs32 RWX

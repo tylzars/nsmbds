@@ -3,7 +3,7 @@
 #include "registers.h"
 #include "autoload_3/scratch_matrix.h"
 #include "autoload_3/data_02085b10.h"
-#include "main/code_0200a6e4.h"
+#include "main/view_bounds_checks.h"
 #include "code_01ffbcac.h"
 #include "code_02061d7c.h"
 #include "code_0204430c.h"

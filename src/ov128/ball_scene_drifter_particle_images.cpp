@@ -1,4 +1,4 @@
-#include "main/code_0200b8c8.h"
+#include "main/sub_oam_entries.h"
 #include "ov128/ball_scene_drifter_particle_images.h"
 
 OamSourceEntry *gDrifterParticleImages[5] = {gDrifterParticle0Entries, gDrifterParticle1Entries,

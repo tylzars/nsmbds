@@ -1,5 +1,5 @@
 #include "ov070/keronpa_creator.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "ov070/keronpa_body.h"
 #include "ov000/reactive_object.h"
 #include "ov000/code_020a3e04.h"
@@ -8,14 +8,13 @@
 #include "autoload_2/approach_target_values.h"
 #include "types.h"
 #include "autoload_2/process_kinds.h"
-#include "autoload_2/code_0204d428.h"
 #include "itcm/irq_wake.h"
 #include "code_01ffcedc.h"
 #include "code_01ffef50.h"
 #include "code_0204430c.h"
-#include "main/code_02005230.h"
+#include "main/halt_screen_and_irq_wait.h"
 #include "main/code_02003bf8.h"
-#include "main/code_02009560.h"
+#include "main/file_slot_loading.h"
 #include "main/file_slot.h"
 #include "main/code_02022a50.h"
 #include "ov070/unk_types.h"
@@ -31,7 +30,7 @@
 #include "main/code_020a0edc.h"
 #include "ov011/unk_types.h"
 #include "ov011/data_ov011.h"
-#include "main/code_0201ff20.h"
+#include "main/slot_players.h"
 
 Process *CreateKeronpaCreator(void) {
     return new KeronpaCreator;

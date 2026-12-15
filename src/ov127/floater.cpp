@@ -11,7 +11,7 @@
 #include "main/file_slot.h"
 #include "ov127/unk_types.h"
 #include "autoload_3/scratch_matrix.h"
-#include "main/code_02010094.h"
+#include "main/connection_callback_queue.h"
 #include "main/code_02025f50.h"
 #include "autoload_2/vector_arithmetic.h"
 #include "main/code_02019c88.h"

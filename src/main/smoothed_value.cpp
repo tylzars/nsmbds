@@ -1,5 +1,5 @@
 #include "main/smoothed_value.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "autoload_3/data_02088b4c.h"
 #include "types.h"
 #include "autoload_3/course_tables_rect_entries.h"

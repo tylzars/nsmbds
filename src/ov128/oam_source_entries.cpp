@@ -1,4 +1,4 @@
-#include "main/code_0200b8c8.h"
+#include "main/sub_oam_entries.h"
 #include "ov128/oam_source_entries.h"
 
 OamSourceEntry *gOamSourceEntries[22] = {

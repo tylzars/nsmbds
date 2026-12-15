@@ -8,7 +8,7 @@
 #include "ov010/coin.h"
 #include "types.h"
 #include "autoload_2/process_create_delete.h"
-#include "main/code_02009560.h"
+#include "main/file_slot_loading.h"
 #include "ov116/unk_types.h"
 
 void LoadIYukiYukaNsbtx(void) {

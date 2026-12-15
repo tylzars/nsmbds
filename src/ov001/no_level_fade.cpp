@@ -7,7 +7,7 @@
 #include "ov001/sub_bg_palette.h"
 #include "ov001/sub_bg2_scr_data.h"
 #include "types.h"
-#include "main/code_020046d8.h"
+#include "main/system_init_and_sleep.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov001/unk_types.h"
 

@@ -8,7 +8,7 @@
 #include "ov000/code_020a6c28.h"
 #include "types.h"
 #include "autoload_2/process_kinds.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"
 #include "ov010/path_progress_tracker.h"
@@ -32,7 +32,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "code_0204430c.h"
 #include "code_02059220.h"
-#include "main/code_02006b64.h"
+#include "main/display_and_geometry_init.h"
 
 static inline BOOL func_ov010_020cf040_inline() {
     return gLinkSessionKind != 0;

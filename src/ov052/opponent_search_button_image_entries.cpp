@@ -1,4 +1,4 @@
-#include "main/code_0200b8c8.h"
+#include "main/sub_oam_entries.h"
 
 OamSourceEntry gButtonImage0Entries[1] = {{0x81f000f0, 0xffff0000}};
 OamSourceEntry gAnchorEntry6[1] = {{0x41f800f8, 0xffff0098}};

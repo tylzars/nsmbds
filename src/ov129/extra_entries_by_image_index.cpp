@@ -8,7 +8,7 @@
 #include "ov129/pen_markers.h"
 #include "ov129/entries_and_counters.h"
 #include "main/unk_types.h"
-#include "main/code_02010c18.h"
+#include "main/byte_exchange.h"
 #include "ov127/data_ov127.h"
 
 void *gExtraEntriesByImageIndex[5] = {gExtraEntriesForImageIndex0, gExtraEntriesForImageIndex1,

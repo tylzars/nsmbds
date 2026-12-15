@@ -13,7 +13,7 @@
 #include "main/file_slot.h"
 #include "main/code_020a0edc.h"
 #include "ov127/mic_sampling.h"
-#include "main/code_0200b8c8.h"
+#include "main/sub_oam_entries.h"
 #include "main/course_table.h"
 #include "main/code_02022a50.h"
 #include "autoload_2/vector.h"

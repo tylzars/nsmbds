@@ -1,7 +1,7 @@
 #include "main/file_ids.h"
 #include "ov129/multi_ribbon_character.h"
 #include "types.h"
-#include "main/code_02010094.h"
+#include "main/connection_callback_queue.h"
 #include "main/unk_types.h"
 #include "ov129/live_scene.h"
 #include "ov129/multi_character.h"

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02008a6c.h"
+#include "main/archive_slots.h"
 
 extern u16 gFileIdCount;
 extern s16 gFileIdOffset;

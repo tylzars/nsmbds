@@ -1,4 +1,4 @@
-#include "main/code_0200b8c8.h"
+#include "main/sub_oam_entries.h"
 #include "ov128/value_table_scene_oam_entries.h"
 
 OamSourceEntry gValueTableScene0Entries[18] = {

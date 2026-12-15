@@ -17,11 +17,11 @@
 #include "ov000/reactive_object.h"
 #include "autoload_3/course_tables_rect_entries.h"
 #include "autoload_3/data_0208b320.h"
-#include "main/code_02010094.h"
+#include "main/connection_callback_queue.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/code_0201e64c.h"
 #include "main/code_0201f624.h"
-#include "main/code_0201ff20.h"
+#include "main/slot_players.h"
 
 FlagGateFn gFlagGateDefaultFuncEntry = &FlagGate::NopHandler;
 FlagGateFn gWriteOnAllFlagsFuncEntry = &FlagGate::AdvanceWriteOnAllFlags;

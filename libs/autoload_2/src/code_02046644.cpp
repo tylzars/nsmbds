@@ -70,7 +70,7 @@ u16 *data_02085208[6] = {&gMultiBootParentState.mUnk_02, &gMultiBootParentState.
 #include "autoload_3/data_0208fae0.h"
 #include "autoload_3/data_0208b8e0.h"
 #include "autoload_3/data_0208c7c0.h"
-#include "main/code_02005230.h"
+#include "main/halt_screen_and_irq_wait.h"
 #include "code_0207e138.h"
 
 

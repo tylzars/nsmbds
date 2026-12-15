@@ -1,4 +1,4 @@
-#include "main/code_0200b8c8.h"
+#include "main/sub_oam_entries.h"
 
 OamSourceEntry gFileTableSlot8Tables0Entry2[1] = {{0x80f8, 0xffff0002}};
 OamSourceEntry gFileTableSlot8Tables0Entry23[1] = {{0x81f000f0, 0xffff6036}};

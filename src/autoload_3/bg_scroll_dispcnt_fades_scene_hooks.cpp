@@ -1,5 +1,5 @@
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
-#include "main/code_02023acc.h"
+#include "main/scene_hooks.h"
 #include "main/code_02025f50.h"
 
 u8 gIsBufferSwappedThisVBlank;

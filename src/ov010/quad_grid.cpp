@@ -6,7 +6,7 @@
 #include "types.h"
 #include "main/code_020030d8.h"
 #include "main/file_slot.h"
-#include "main/code_02009560.h"
+#include "main/file_slot_loading.h"
 #include "ov000/code_020adc74.h"
 #include "ov000/code_020af0cc.h"
 #include "ov010/rotating_platform.h"
@@ -20,7 +20,7 @@
 #include "code_0205a340.h"
 #include "code_01ff9010.h"
 #include "code_01ffc968.h"
-#include "main/code_02006b64.h"
+#include "main/display_and_geometry_init.h"
 
 const TextureSource gTextureSourceTable[142] = {
     {0xc70406f9, 4, 0},

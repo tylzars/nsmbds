@@ -86,7 +86,7 @@ src/ov008/roaming_model.cpp:
     .data       start:0x020e9940 end:0x020e9960
 
 // provisional: file name and boundaries
-src/ov008/code_020dc1f8_ov008.cpp:
+src/ov008/node_marker.cpp:
     complete
     .text       start:0x020dc1f8 end:0x020dd21c
     .init       start:0x020e54cc end:0x020e569c
@@ -96,7 +96,7 @@ src/ov008/code_020dc1f8_ov008.cpp:
     .bss        start:0x020ee7dc end:0x020ee888
 
 // provisional: file name and boundaries
-src/ov008/code_020dd21c_ov008.cpp:
+src/ov008/load_files_and_mat_texture_params.cpp:
     complete
     .text       start:0x020dd21c end:0x020dd9f8
 
@@ -133,7 +133,7 @@ src/ov008/line_glyphs.cpp:
     .bss        start:0x020ee898 end:0x020f1464
 
 // provisional: file name and boundaries
-src/ov008/code_020e0634.cpp:
+src/ov008/staffroll_and_end.cpp:
     complete
     .text       start:0x020e0410 end:0x020e1cac
     .init       start:0x020e573c end:0x020e57ac
@@ -143,17 +143,17 @@ src/ov008/code_020e0634.cpp:
     .bss        start:0x020f1464 end:0x020f15b0
 
 // provisional: file name and boundaries
-src/ov008/code_020e1cac.cpp:
+src/ov008/staffroll_files_and_textures.cpp:
     complete
-    .text       start:0x020e1cac end:0x020e2b48
+    .text       start:0x020e1cac end:0x020e2a50
     .init       start:0x020e57ac end:0x020e57e0
     .ctor       start:0x020e580c end:0x020e5810
     .bss        start:0x020f15b0 end:0x020f1648
 
 // provisional: file name and boundaries
-src/ov008/code_020e2b48.cpp:
+src/ov008/staffroll_queued_uploads.cpp:
     complete
-    .text       start:0x020e2b48 end:0x020e2d34
+    .text       start:0x020e2a50 end:0x020e2d34
     .init       start:0x020e57e0 end:0x020e57e4
     .ctor       start:0x020e5810 end:0x020e5814
     .data       start:0x020ee32c end:0x020ee340

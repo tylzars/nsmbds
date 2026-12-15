@@ -5,7 +5,7 @@
 #include "main/code_020030d8.h"
 #include "main/end_fade_process.h"
 #include "ov130/unk_types.h"
-#include "main/code_02023acc.h"
+#include "main/scene_hooks.h"
 #include "ov130/mgvs_sound_ids.h"
 
 class PlainEntryPickScreen;

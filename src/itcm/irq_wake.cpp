@@ -5,7 +5,6 @@
 #include "autoload_2/process_create_delete.h"
 #include "autoload_2/object_lists.h"
 #include "autoload_2/process_kinds.h"
-#include "autoload_2/code_0204d428.h"
 #include "ov000/code_020b2408.h"
 #include "ov009/unk_types.h"
 #include "autoload_3/data_02085998.h"

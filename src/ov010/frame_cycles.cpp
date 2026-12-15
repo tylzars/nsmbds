@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ov010/unk_types.h"
 #include "ov011/data_ov011.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "main/frame_counter.h"
 #include "ov000/reactive_object.h"
 #include "ov010/slot_player.h"

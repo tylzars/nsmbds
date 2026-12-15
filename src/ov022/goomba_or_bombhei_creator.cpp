@@ -2,7 +2,7 @@
 #include "ov022/unk_types.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/code_02025a44.h"
-#include "main/code_02009560.h"
+#include "main/file_slot_loading.h"
 #include "ov000/code_020a0500.h"
 #include "ov000/tile_contact_find.h"
 #include "ov000/tile_map_view_ov000.h"

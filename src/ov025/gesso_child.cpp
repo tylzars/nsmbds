@@ -15,10 +15,10 @@
 #include "ov011/unk_types.h"
 #include "types.h"
 #include "ov011/data_ov011.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "ov000/reactive_object.h"
 #include "autoload_3/scratch_matrix.h"
-#include "main/code_02009560.h"
+#include "main/file_slot_loading.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 

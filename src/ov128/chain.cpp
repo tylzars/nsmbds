@@ -16,7 +16,7 @@
 #include "ov127/unk_types.h"
 #include "ov127/character.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
-#include "main/code_02007f70.h"
+#include "main/file_loading.h"
 #include "registers.h"
 #include "code_02061d7c.h"
 #include "code_02063894.h"

@@ -1,4 +1,4 @@
-#include "main/code_0200b8c8.h"
+#include "main/sub_oam_entries.h"
 #include "ov128/ball_scene_ball_progress_and_fixed_decor_entries.h"
 
 OamSourceEntry gBallFixedEntries[16] = {

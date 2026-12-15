@@ -22,7 +22,7 @@ src/ov009/orthographic_camera.cpp:
     .data       start:0x020daadc end:0x020dab84
 
 // provisional: file name and boundaries
-src/ov009/code_020d3eac_ov009.cpp:
+src/ov009/load_mat_texture_params.cpp:
     complete
     .text       start:0x020d3eac end:0x020d4688
 
@@ -112,7 +112,7 @@ src/ov009/s_hana.cpp:
     .data       start:0x020db0b0 end:0x020db114
 
 // provisional: file name and boundaries
-src/ov009/code_020d8fe8.cpp:
+src/ov009/title_bird.cpp:
     complete
     .text       start:0x020d8fe8 end:0x020d9620
     .init       start:0x020da570 end:0x020da5e0

@@ -684,8 +684,8 @@ _ZTV9ObjE3Ring kind:data(word[69]) addr:0x0216cd9c
 gRedCoinRecord kind:data(any) addr:0x0216cec8 ambiguous
 gRedCoinBoundsRecord kind:data(any) addr:0x0216ced4
 _ZTV7RedCoin kind:data(word[71]) addr:0x0216cef0
-@3639 kind:data(any) addr:0x0216d00c local
-@3637 kind:data(any) addr:0x0216d014 local
+@3618 kind:data(any) addr:0x0216d00c local
+@3616 kind:data(any) addr:0x0216d014 local
 gStarCoinRecord kind:data(word[3]) addr:0x0216d01c ambiguous
 @4172 kind:data(any) addr:0x0216d144 local
 @4170 kind:data(any) addr:0x0216d14c local

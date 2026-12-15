@@ -1,4 +1,4 @@
-#include "main/code_0200b8c8.h"
+#include "main/sub_oam_entries.h"
 #include "ov128/attempts_remaining_entries.h"
 
 OamSourceEntry gAttemptsRemaining3Entries[4] = {

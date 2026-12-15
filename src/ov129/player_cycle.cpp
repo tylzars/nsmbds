@@ -1,5 +1,5 @@
 #include "ov129/player_cycle.h"
-#include "main/code_02010094.h"
+#include "main/connection_callback_queue.h"
 #include "autoload_2/approach_target_values.h"
 #include "types.h"
 #include "main/minigames_text_screen.h"

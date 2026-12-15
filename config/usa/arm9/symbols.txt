@@ -1044,7 +1044,7 @@ _Z26SetFlatItemIndexAndEntryIdhi kind:function(arm,size=0x60) addr:0x0201e864
 _Z35SetFlatItemIndexAndEntryIdFromEntryP11CourseEntry kind:function(arm,size=0x80) addr:0x0201e8c4
 _Z29ResolveEntryAtPositionForSlotiii kind:function(arm,size=0x2ec) addr:0x0201e944
 _Z32SetFlatItemIndexAndEntryIdFromIdj kind:function(arm,size=0x34) addr:0x0201ec30
-__arraydtor$1566 kind:function(arm,size=0x24) addr:0x0201ec64 local
+__arraydtor$1545 kind:function(arm,size=0x24) addr:0x0201ec64 local
 _Z17SetStuckWatchModej kind:function(arm,size=0x84) addr:0x0201ec88
 _Z23IsFlatItemTableEntrySetj kind:function(arm,size=0x2c) addr:0x0201ed0c
 _Z27GetStuckWatchModeOfFlatItemj kind:function(arm,size=0x18) addr:0x0201ed38
@@ -1396,30 +1396,30 @@ _Z21CreateNameplateScreenv kind:function(arm,size=0x2c) addr:0x0202584c
 @EX@02080050 kind:data(word[3]) addr:0x02025a20
 @EX@02080104 kind:data(word[3]) addr:0x02025a2c
 @EX@020801c4 kind:data(word[3]) addr:0x02025a38
-__sinit_code_02006b64.cpp kind:function(arm,size=0x38) addr:0x02025a44 local
+__sinit_display_and_geometry_init.cpp kind:function(arm,size=0x38) addr:0x02025a44 local
 __sinit_file_system_loaded_overlays.cpp kind:function(arm,size=0x4) addr:0x02025a7c local
 __sinit_file_slot.cpp kind:function(arm,size=0x88) addr:0x02025a80 local
 __sinit_input_repeat.cpp kind:function(arm,size=0x4) addr:0x02025b08 local
-__sinit_code_0200c7d4.cpp kind:function(arm,size=0x50) addr:0x02025b0c local
-__sinit_code_02010094.cpp kind:function(arm,size=0x40) addr:0x02025b5c local
-__sinit_code_02010c18.cpp kind:function(arm,size=0x5c) addr:0x02025b9c local
+__sinit_main_oam_entries.cpp kind:function(arm,size=0x50) addr:0x02025b0c local
+__sinit_connection_callback_queue.cpp kind:function(arm,size=0x40) addr:0x02025b5c local
+__sinit_byte_exchange.cpp kind:function(arm,size=0x5c) addr:0x02025b9c local
 __sinit_screen_transition_process.cpp kind:function(arm,size=0x34) addr:0x02025bf8 local
-__sinit_code_020141b8.cpp kind:function(arm,size=0x44) addr:0x02025c2c local
+__sinit_text_reader_and_canvas.cpp kind:function(arm,size=0x44) addr:0x02025c2c local
 __sinit_text_panel.cpp kind:function(arm,size=0x34) addr:0x02025c70 local
 __sinit_line_attachment.cpp kind:function(arm,size=0x1d8) addr:0x02025ca4 local
-__sinit_code_0201df90.cpp kind:function(arm,size=0x50) addr:0x02025e7c local
+__sinit_course_entries.cpp kind:function(arm,size=0x50) addr:0x02025e7c local
 __sinit_textured_strip.cpp kind:function(arm,size=0x48) addr:0x02025ecc local
 __sinit_touch_record.cpp kind:function(arm,size=0x4) addr:0x02025f14 local
-__sinit_code_02023f04.cpp kind:function(arm,size=0x38) addr:0x02025f18 local
+__sinit_random_init_from_ticks.cpp kind:function(arm,size=0x38) addr:0x02025f18 local
 __sinit_end_fade_process.cpp kind:function(arm,size=0xc4) addr:0x02025f50 local
-__sinit_code_02043380.cpp kind:function(arm,size=0x5c) addr:0x02026014 local
+__sinit_approach_target_values.cpp kind:function(arm,size=0x5c) addr:0x02026014 local
 __sinit_code_0204430c.cpp kind:function(arm,size=0x4) addr:0x02026070 local
 __sinit_code_02044cc8.cpp kind:function(arm,size=0x48) addr:0x02026074 local
-__sinit_code_02045760.cpp kind:function(arm,size=0x44) addr:0x020260bc local
+__sinit_vector_arithmetic.cpp kind:function(arm,size=0x44) addr:0x020260bc local
 __sinit_code_02046080.cpp kind:function(arm,size=0x48) addr:0x02026100 local
-__sinit_code_02026148.cpp kind:function(arm,size=0x4) addr:0x02026148 local
-__sinit_code_0204d428.cpp kind:function(arm,size=0xf8) addr:0x0202614c local
-__sinit_code_02026244.cpp kind:function(arm,size=0x4) addr:0x02026244 local
+__sinit_empty_static_object_first.cpp kind:function(arm,size=0x4) addr:0x02026148 local
+__sinit_object_lists.cpp kind:function(arm,size=0xf8) addr:0x0202614c local
+__sinit_empty_static_object_second.cpp kind:function(arm,size=0x4) addr:0x02026244 local
 gIdentityAffineMatrix kind:data(word[4]) addr:0x02026248
 gRegisterNames kind:data(byte[55]) addr:0x02026258
 gDefaultToonTable kind:data(word[16]) addr:0x02026290
@@ -1459,26 +1459,26 @@ __sinit__ kind:data(word) addr:0x02039170
 .p__sinit_file_system_loaded_overlays.cpp kind:data(word) addr:0x02039174 local
 .p__sinit_file_slot.cpp kind:data(word) addr:0x02039178 local
 .p__sinit_input_repeat.cpp kind:data(word) addr:0x0203917c local
-.p__sinit_code_0200c7d4.cpp kind:data(word) addr:0x02039180 local
-.p__sinit_code_02010094.cpp kind:data(word) addr:0x02039184 local
-.p__sinit_code_02010c18.cpp kind:data(word) addr:0x02039188 local
+.p__sinit_main_oam_entries.cpp kind:data(word) addr:0x02039180 local
+.p__sinit_connection_callback_queue.cpp kind:data(word) addr:0x02039184 local
+.p__sinit_byte_exchange.cpp kind:data(word) addr:0x02039188 local
 .p__sinit_screen_transition_process.cpp kind:data(word) addr:0x0203918c local
-.p__sinit_code_020141b8.cpp kind:data(word) addr:0x02039190 local
+.p__sinit_text_reader_and_canvas.cpp kind:data(word) addr:0x02039190 local
 .p__sinit_text_panel.cpp kind:data(word) addr:0x02039194 local
 .p__sinit_line_attachment.cpp kind:data(word) addr:0x02039198 local
-.p__sinit_code_0201df90.cpp kind:data(word) addr:0x0203919c local
+.p__sinit_course_entries.cpp kind:data(word) addr:0x0203919c local
 .p__sinit_textured_strip.cpp kind:data(word) addr:0x020391a0 local
 .p__sinit_touch_record.cpp kind:data(word) addr:0x020391a4 local
-.p__sinit_code_02023f04.cpp kind:data(word) addr:0x020391a8 local
+.p__sinit_random_init_from_ticks.cpp kind:data(word) addr:0x020391a8 local
 .p__sinit_end_fade_process.cpp kind:data(word) addr:0x020391ac local
-.p__sinit_code_02043380.cpp kind:data(word) addr:0x020391b0 local
+.p__sinit_approach_target_values.cpp kind:data(word) addr:0x020391b0 local
 .p__sinit_code_0204430c.cpp kind:data(word) addr:0x020391b4 local
 .p__sinit_code_02044cc8.cpp kind:data(word) addr:0x020391b8 local
-.p__sinit_code_02045760.cpp kind:data(word) addr:0x020391bc local
+.p__sinit_vector_arithmetic.cpp kind:data(word) addr:0x020391bc local
 .p__sinit_code_02046080.cpp kind:data(word) addr:0x020391c0 local
-.p__sinit_code_02026148.cpp kind:data(word) addr:0x020391c4 local
-.p__sinit_code_0204d428.cpp kind:data(word) addr:0x020391c8 local
-.p__sinit_code_02026244.cpp kind:data(word) addr:0x020391cc local
+.p__sinit_empty_static_object_first.cpp kind:data(word) addr:0x020391c4 local
+.p__sinit_object_lists.cpp kind:data(word) addr:0x020391c8 local
+.p__sinit_empty_static_object_second.cpp kind:data(word) addr:0x020391cc local
 _ZTV11PlaneVector kind:data(any) addr:0x020391e0 weak
 _ZTV8Rotation kind:data(any) addr:0x020391f0 weak
 data_020391e8 kind:data(any) addr:0x020391e8
@@ -1491,13 +1491,13 @@ gIsSubScreenUpdateEnabled kind:data(any) addr:0x02039678
 gValueExchangeScreenRecord kind:data(any) addr:0x0203967c
 _ZTV19ValueExchangeScreen kind:data(any) addr:0x02039684
 data_0203968c kind:data(word[18]) addr:0x0203968c
-@1498 kind:data(any) addr:0x020396d4 local
-@1496 kind:data(any) addr:0x020396dc local
-@1462 kind:data(any) addr:0x020396e4 local
-@1448 kind:data(any) addr:0x020396ec local
-@1446 kind:data(any) addr:0x020396f4 local
-@1513 kind:data(any) addr:0x020396fc local
-@1535 kind:data(any) addr:0x02039704 local
+@1477 kind:data(any) addr:0x020396d4 local
+@1475 kind:data(any) addr:0x020396dc local
+@1441 kind:data(any) addr:0x020396e4 local
+@1427 kind:data(any) addr:0x020396ec local
+@1425 kind:data(any) addr:0x020396f4 local
+@1492 kind:data(any) addr:0x020396fc local
+@1514 kind:data(any) addr:0x02039704 local
 gFirstMarkerEntry kind:data(any) addr:0x0203970c
 gSecondMarkerFirstEntry kind:data(any) addr:0x02039714
 gTargetEntry kind:data(any) addr:0x0203971c
@@ -1519,21 +1519,21 @@ gAfterIrqWaitHook kind:data(any) addr:0x02039824
 gMainInitFunctions kind:data(any) addr:0x02039828
 gMainFunctions kind:data(any) addr:0x02039830
 gHaltScreenBgPalette kind:data(word[24]) addr:0x02039838
-@1620 kind:data(any) addr:0x02039898 local
-@1621 kind:data(any) addr:0x020398b0 local
-@1622 kind:data(byte[21]) addr:0x020398c0 local
-@1623 kind:data(byte[10]) addr:0x020398d8 local
-@1624 kind:data(byte[9]) addr:0x020398e4 local
-@1625 kind:data(byte[9]) addr:0x020398f0 local
-@1626 kind:data(byte[9]) addr:0x020398fc local
-@1627 kind:data(byte[9]) addr:0x02039908 local
-@1628 kind:data(byte[6]) addr:0x02039914 local
-@1629 kind:data(any) addr:0x0203991c local
-@1630 kind:data(any) addr:0x0203992c local
-@1631 kind:data(any) addr:0x02039938 local
-@1632 kind:data(byte[15]) addr:0x02039944 local
-@1647 kind:data(byte[10]) addr:0x02039954 local
-@1659 kind:data(byte[5]) addr:0x02039960 local
+@1426 kind:data(any) addr:0x02039898 local
+@1427 kind:data(any) addr:0x020398b0 local
+@1428 kind:data(byte[21]) addr:0x020398c0 local
+@1429 kind:data(byte[10]) addr:0x020398d8 local
+@1430 kind:data(byte[9]) addr:0x020398e4 local
+@1431 kind:data(byte[9]) addr:0x020398f0 local
+@1432 kind:data(byte[9]) addr:0x020398fc local
+@1433 kind:data(byte[9]) addr:0x02039908 local
+@1434 kind:data(byte[6]) addr:0x02039914 local
+@1435 kind:data(any) addr:0x0203991c local
+@1436 kind:data(any) addr:0x0203992c local
+@1437 kind:data(any) addr:0x02039938 local
+@1438 kind:data(byte[15]) addr:0x02039944 local
+@1453 kind:data(byte[10]) addr:0x02039954 local
+@1465 kind:data(byte[5]) addr:0x02039960 local
 gWrapPositionFunc kind:data(any) addr:0x02039968
 gIrqsPerFrame kind:data(any) addr:0x0203996c
 gWrapPositionFuncs kind:data(any) addr:0x02039970

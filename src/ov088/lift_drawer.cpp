@@ -7,7 +7,7 @@
 #include "ov010/coin.h"
 #include "types.h"
 #include "autoload_2/process_create_delete.h"
-#include "main/code_02009560.h"
+#include "main/file_slot_loading.h"
 #include "ov088/unk_types.h"
 
 static inline void func_ov088_0217f418_inline1(s16 horizontalTextureCoord, s16 verticalTextureCoord) {

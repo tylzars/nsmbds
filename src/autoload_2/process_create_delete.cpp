@@ -8,7 +8,6 @@
 #include "autoload_2/approach_target_values.h"
 #include "types.h"
 #include "autoload_2/process_kinds.h"
-#include "autoload_2/code_0204d428.h"
 #include "itcm/irq_wake.h"
 #include "main/code_0202614c.h"
 #include "code_02063ff8.h"
@@ -22,7 +21,7 @@
 #include "code_01ffa9a0.h"
 #include "code_020664bc.h"
 #include "code_02064050.h"
-#include "main/code_02005eb0.h"
+#include "main/remembered_game_state.h"
 
 #include "autoload_3/data_0208fae0.h"
 #include "autoload_3/data_0208fb98.h"

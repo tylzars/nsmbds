@@ -1,0 +1,206 @@
+#include "ov090/rocking_mushroom_drawer.h"
+#include "types.h"
+#include "registers.h"
+#include "ov010/rotating_platform.h"
+#include "ov010/three_part_quad.h"
+#include "ov010/tile_follower_platform_scale.h"
+#include "ov010/rotated_strip.h"
+#include "ov010/coin.h"
+#include "autoload_2/process_create_delete.h"
+#include "ov010/quad_grid.h"
+#include "ov010/tiled_part_quad_bar.h"
+#include "ov000/tile_contact_find.h"
+#include "main/file_slot_loading.h"
+#include "ov000/reactive_object.h"
+#include "main/halt_screen_and_irq_wait.h"
+#include "main/display_and_geometry_init.h"
+#include "code_01ff9010.h"
+#include "code_01ffe660.h"
+#include "code_02061d7c.h"
+#include "ov010/slot_player.h"
+#include "ov010/slot_zoom.h"
+#include "ov010/path_progress_tracker.h"
+#include "ov010/slot_shakes.h"
+#include "ov000/unk_types.h"
+#include "ov011/slot_player_state.h"
+#include "main/file_slot.h"
+#include "main/code_02013c00.h"
+#include "main/code_020030d8.h"
+#include "main/code_02019c88.h"
+#include "main/code_020a0edc.h"
+#include "ov011/unk_types.h"
+#include "ov011/data_ov011.h"
+#include "main/code_02003bf8.h"
+#include "ov000/code_020a3e04.h"
+#include "main/code_02021d78.h"
+#include "main/sound_requests.h"
+#include "code_01ffc3d8.h"
+#include "code_01ffc968.h"
+#include "code_01ffef50.h"
+#include "main/frame_counter.h"
+#include "code_02066e98.h"
+#include "main/textured_strip.h"
+#include "main/code_02025a44.h"
+#include "ov054/unk_types.h"
+#include "ov090/unk_types.h"
+#include "main/file_ids.h"
+
+const u32 gCapTextureFileIds[] = {FILE_ENEMY_I_KINOKO_ASHIBA_NSBTX, FILE_ENEMY_I_KINOKO_ASHIBA2_NSBTX,
+                                  FILE_ENEMY_I_KINOKO_ASHIB_S_NSBTX};
+
+static inline void func_ov090_0217db60_inline1(s16 horizontalTextureCoord, s16 verticalTextureCoord) {
+    reg_G3_TEXCOORD = horizontalTextureCoord | (verticalTextureCoord << 16);
+}
+
+static inline void func_ov090_0217db60_inline2(s16 x, s16 y, s16 z) {
+    reg_G3_VTX_16 = (u16) x | ((u16) y << 16);
+    reg_G3_VTX_16 = z;
+}
+
+static inline void func_ov090_0217db60_inline3(s16 x, s16 y) {
+    reg_G3_VTX_XY = (u16) x | ((u16) y << 16);
+}
+
+RockingMushroomDrawer::~RockingMushroomDrawer() {}
+
+void LoadRockingMushroomDrawerFiles(u32 tableIndex) {
+    LoadCapTextureFileByTableIndex(tableIndex);
+    LoadTextureByIdWrapper(0x53b);
+}
+
+BOOL RockingMushroomDrawer::TryLocateTextures(u32 tableIndex) {
+    if (mCapDrawer.TryLocateTextureByTableIndex(tableIndex) == 0) {
+        return FALSE;
+    }
+    return mStalkBand.TryLocateTextureByIdWrapper(0x53b);
+}
+
+void RockingMushroomDrawer::InitSizes(s32 height, s32 widthIndex, s32 unusedValue) {
+    mCapDrawer.SetupWithOffsetAndWidthIndex(height >> 1, widthIndex);
+    mStalkBand.InitBand(height, 16, 0x20000, 0);
+}
+
+void RockingMushroomDrawer::DrawAtAngle(Vector *drawPos, s32 angle) {
+    reg_G3_MTX_PUSH = 0;
+    mCapDrawer.DrawAtAngle(drawPos, angle);
+    reg_G3_MTX_POP = 1;
+    Vector bandPos = *drawPos;
+    bandPos.z = 0x20000;
+    mStalkBand.DrawAtAngle(&bandPos, angle);
+}
+
+void RockingMushroomDrawer::SetHeight(s32 height) {
+    mCapDrawer.RefreshVertexYs(height >> 1);
+    mStalkBand.mLength = height;
+}
+
+BOOL LoadTextureByIdWrapper(u32 textureId) {
+    return LoadTextureById(textureId);
+}
+
+BOOL StalkBand::TryLocateTextureByIdWrapper(u32 textureId) {
+    return ((CurveBand *) this)->TryLocateTextureById(textureId);
+}
+
+void StalkBand::RefreshControlPoints(s32 angle) {
+    s32 tableIndex = (u16) (angle + 0x4000) >> 4;
+    s32 length = mLength;
+    mControlPoints[0].mX = MUL_FIXED12_ROUNDED(length, data_02080304[tableIndex * 2 + 1]);
+    mControlPoints[0].mY = MUL_FIXED12_ROUNDED(length, data_02080304[tableIndex * 2]);
+    s32 lowerOffset = -length;
+    if (gZoom[gCurrentSlot] == 0x1000) {
+        lowerOffset = lowerOffset - 0x2000;
+    } else {
+        lowerOffset = lowerOffset - 0x4000;
+    }
+    mControlPoints[2].mX = 0;
+    mControlPoints[2].mY = lowerOffset;
+    mUnk_15c = length;
+    mUnk_160 = length;
+}
+
+void StalkBand::InitBand(s32 length, u8 halfWidth, s32 textureHeight, u16 angle) {
+    mLength = length;
+    RefreshControlPoints(angle);
+    mControlPoints[1].mX = 0;
+    mControlPoints[1].mY = 0;
+    ((CurveBand *) this)->InitDrawParams(halfWidth, textureHeight, 0, 3);
+}
+
+void StalkBand::DrawAtAngle(Vector *drawPos, s32 angle) {
+    RefreshControlPoints(angle);
+    ((CurveBand *) this)->BuildPointsAndDraw(drawPos, mControlPoints, mControlPoints + 3, &mUnk_15c, mUnk_0a8, 0);
+}
+
+void LoadCapTextureFileByTableIndex(u32 tableIndex) {
+    AcquireHeapFileInActiveSlots(gCapTextureFileIds[tableIndex], 0);
+}
+
+BOOL AngledCapDrawer::TryLocateTextureByTableIndex(u32 tableIndex) {
+    return mTextureHolder.LocateTexture(FindSlotFileData(gCapTextureFileIds[tableIndex])) != 0;
+}
+
+void AngledCapDrawer::RefreshVertexYs(s32 offset) {
+    mTopVertexY = (offset + 0xc000) >> 6;
+    mBottomVertexY = (offset - 0xc000) >> 6;
+}
+
+void AngledCapDrawer::SetupWithOffsetAndWidthIndex(s32 offset, s32 widthIndex) {
+    RefreshVertexYs(offset);
+    s32 leftEdge = ((u32) (-widthIndex << 16) >> 6) - 0x800;
+    mLeftVertexX = leftEdge;
+    mMiddleEndVertexX = leftEdge + 0x800 + (widthIndex << 11);
+    WriteTextureParams(&mTextureHolder, &mTextureParams, 0x50000, 0, 0);
+}
+
+void AngledCapDrawer::DrawAtAngle(Vector *drawPos, s32 angle) {
+    s32 posZ = drawPos->z;
+    s32 posY = drawPos->y;
+    s32 posX = drawPos->x;
+    reg_G3_MTX_TRANS = posX;
+    reg_G3_MTX_TRANS = posY;
+    reg_G3_MTX_TRANS = posZ;
+    ApplyRotZByAngle(angle);
+    reg_G3_MTX_SCALE = 0x40000;
+    reg_G3_MTX_SCALE = 0x40000;
+    reg_G3_MTX_SCALE = 0x40000;
+    SetDifAmbAndSpeEmi();
+    reg_G3_POLYGON_ATTR = 0x1f0080;
+    ResetTextureMatrix();
+    SetTexImageParamAndPlttBase(&mTextureParams);
+    reg_G3_BEGIN_VTXS = 1;
+    s16 leftEdge = mLeftVertexX;
+    s16 top = mTopVertexY;
+    s16 bottom = mBottomVertexY;
+    s16 segmentRightX = leftEdge + 0x800;
+    func_ov090_0217db60_inline1(0, 0);
+    func_ov090_0217db60_inline2(leftEdge, top, 0);
+    func_ov090_0217db60_inline1(0, 0x180);
+    func_ov090_0217db60_inline3(leftEdge, bottom);
+    func_ov090_0217db60_inline1(0x200, 0x180);
+    func_ov090_0217db60_inline3(segmentRightX, bottom);
+    func_ov090_0217db60_inline1(0x200, 0);
+    func_ov090_0217db60_inline3(segmentRightX, top);
+    s16 middleEndX = mMiddleEndVertexX;
+    while (segmentRightX < middleEndX) {
+        func_ov090_0217db60_inline1(0x200, 0);
+        func_ov090_0217db60_inline3(segmentRightX, top);
+        func_ov090_0217db60_inline1(0x200, 0x180);
+        func_ov090_0217db60_inline3(segmentRightX, bottom);
+        segmentRightX += 0x800;
+        func_ov090_0217db60_inline1(0x400, 0x180);
+        func_ov090_0217db60_inline3(segmentRightX, bottom);
+        func_ov090_0217db60_inline1(0x400, 0);
+        func_ov090_0217db60_inline3(segmentRightX, top);
+    }
+    func_ov090_0217db60_inline1(0x600, 0);
+    func_ov090_0217db60_inline3(segmentRightX, top);
+    func_ov090_0217db60_inline1(0x600, 0x180);
+    func_ov090_0217db60_inline3(segmentRightX, bottom);
+    segmentRightX += 0x800;
+    func_ov090_0217db60_inline1(0x800, 0x180);
+    func_ov090_0217db60_inline3(segmentRightX, bottom);
+    func_ov090_0217db60_inline1(0x800, 0);
+    func_ov090_0217db60_inline3(segmentRightX, top);
+    reg_G3_END_VTXS = 0;
+}

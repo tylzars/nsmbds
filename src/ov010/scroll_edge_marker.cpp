@@ -8,7 +8,7 @@
 #include "ov000/code_020a6c28.h"
 #include "types.h"
 #include "autoload_2/process_kinds.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"
 #include "ov010/path_progress_tracker.h"

@@ -27,8 +27,8 @@ _Z20CreateGameOverScreenv kind:function(arm,size=0x28) addr:0x020ccbf0
 gLinearCoefficientsByCrossing kind:data(any) addr:0x020ccc18
 gQuadraticCoefficientsByCrossing kind:data(any) addr:0x020ccc28
 gSlotStartY kind:data(any) addr:0x020ccc38
-__sinit_code_020cc5e4_ov004.cpp kind:function(arm,size=0x58) addr:0x020ccc58 local
-.p__sinit_code_020cc5e4_ov004.cpp kind:data(word) addr:0x020cccb0 local
+__sinit_game_over_screen.cpp kind:function(arm,size=0x58) addr:0x020ccc58 local
+.p__sinit_game_over_screen.cpp kind:data(word) addr:0x020cccb0 local
 gGameOverSceneRecord kind:data(any) addr:0x020cccc0
 _ZTV13GameOverScene kind:data(word[20]) addr:0x020cccc8
 @1397 kind:data(any) addr:0x020ccd18 local

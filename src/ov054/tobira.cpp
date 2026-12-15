@@ -1,8 +1,8 @@
 #include "ov054/tobira.h"
 #include "autoload_3/scratch_matrix.h"
 #include "autoload_3/course_tables_rect_entries.h"
-#include "main/code_02009560.h"
-#include "main/code_020119e8.h"
+#include "main/file_slot_loading.h"
+#include "main/sound_requests.h"
 #include "code_0205a340.h"
 
 const u32 gTobiraSecondSoundIds[4] = {0xd, 0xd, 0xf, 0x1a4};

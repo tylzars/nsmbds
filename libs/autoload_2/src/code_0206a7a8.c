@@ -17,7 +17,7 @@ extern void CARDi_ReadRom(u32 dma, u32 src, u32 dst, u32 len, void (*callback)(v
 
 #include "autoload_3/data_020960f8.h"
 #include "code_0206e074.h"
-#include "main/code_02007f70.h"
+#include "main/file_loading.h"
 extern u8 SDK_OVERLAYTABLE_DIGEST[];
 
 u8 data_02085720[4] = {'r', 'o', 'm', 0};

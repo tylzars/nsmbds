@@ -4,7 +4,7 @@
 #include "itcm/tile_contact_itcm.h"
 #include "ov000/code_020a9c8c.h"
 #include "ov000/code_020abcfc.h"
-#include "main/code_02006b64.h"
+#include "main/display_and_geometry_init.h"
 #include "types.h"
 #include "main/code_02013c00.h"
 #include "main/code_02025a44.h"

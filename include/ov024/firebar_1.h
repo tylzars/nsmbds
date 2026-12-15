@@ -5,7 +5,7 @@
 #include "ov000/unk_types.h"
 #include "main/code_02018fb8.h"
 #include "main/second_startup_screen.h"
-#include "main/code_02018b1c.h"
+#include "main/model_render.h"
 
 struct ProcessKindRecord;
 

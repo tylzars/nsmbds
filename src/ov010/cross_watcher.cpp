@@ -24,9 +24,9 @@
 #include "main/code_020a0edc.h"
 #include "ov011/unk_types.h"
 #include "ov011/data_ov011.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "ov000/reactive_object.h"
-#include "main/code_0201ff20.h"
+#include "main/slot_players.h"
 
 ProcessKindRecord gKindRecord49 = {{CreateCrossWatcher, 0x31, 0x3f}, 0};
 

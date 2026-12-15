@@ -7,7 +7,7 @@
 #include "code_0205d4b0.h"
 #include "main/end_fade_process.h"
 #include "main/code_02022a50.h"
-#include "main/code_02023acc.h"
+#include "main/scene_hooks.h"
 #include "main/code_02025f50.h"
 #include "main/code_020030d8.h"
 

@@ -1,7 +1,7 @@
 #include "ov091/wave_surface.h"
 #include "registers.h"
 #include "ov000/reactive_object.h"
-#include "main/code_02006b64.h"
+#include "main/display_and_geometry_init.h"
 #include "main/file_slot.h"
 #include "code_02066e98.h"
 #include "code_02061d7c.h"

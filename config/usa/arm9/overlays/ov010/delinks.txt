@@ -36,7 +36,7 @@ src/ov010/course_camera.cpp:
     .bss        start:0x02129320 end:0x02129348
 
 // provisional: file name and boundaries
-src/ov010/code_020ce794_ov010.cpp:
+src/ov010/model_object.cpp:
     complete
     .text       start:0x020ce794 end:0x020ceac8
     .data       start:0x02123d58 end:0x02123ed8
@@ -252,7 +252,7 @@ src/ov010/transient.cpp:
     .bss        start:0x0212a41c end:0x0212a680
 
 // provisional: file name and boundaries
-src/ov010/code_020e694c_ov010.cpp:
+src/ov010/model_projectile.cpp:
     complete
     .text       start:0x020e694c end:0x020e787c
     .init       start:0x02123918 end:0x02123a14
@@ -262,7 +262,7 @@ src/ov010/code_020e694c_ov010.cpp:
     .bss        start:0x0212a680 end:0x0212a86c
 
 // provisional: file name and boundaries
-src/ov010/code_020e787c_ov010.cpp:
+src/ov010/boomerang_kind_model.cpp:
     complete
     .text       start:0x020e787c end:0x020e7ac4
     .data       start:0x02126a94 end:0x02126abc
@@ -314,7 +314,7 @@ src/ov010/countdown_timer.cpp:
     .data       start:0x02126b7c end:0x02126be0
 
 // provisional: file name and boundaries
-src/ov010/code_020e933c_ov010.cpp:
+src/ov010/bare_reactive_object.cpp:
     complete
     .text       start:0x020e933c end:0x020e9428
     .data       start:0x02126be0 end:0x02126d00
@@ -326,7 +326,7 @@ src/ov010/rider_platform_riders.cpp:
     .data       start:0x02126d00 end:0x02126e24
 
 // provisional: file name and boundaries
-src/ov010/code_020e9a54_ov010.cpp:
+src/ov010/load_three_part_quad_texture_file.cpp:
     complete
     .text       start:0x020e9a54 end:0x020e9a74
 
@@ -370,17 +370,22 @@ src/ov010/tiled_part_quad_bar.cpp:
     .data       start:0x0212702c end:0x021271d4
 
 // provisional: file name and boundaries
-src/ov010/code_020f5898.cpp:
+src/ov010/hidden_block.cpp:
     complete
-    .text       start:0x020f5898 end:0x020f6528
-    .rodata     start:0x021225a0 end:0x021225b8
+    .text       start:0x020f5898 end:0x020f5d4c
     .init       start:0x02123a18 end:0x02123a3c
     .ctor       start:0x02123be4 end:0x02123be8
     .data       start:0x021271d4 end:0x021272fc
     .bss        start:0x0212acdc end:0x0212ace4
 
 // provisional: file name and boundaries
-src/ov010/code_020f6528.cpp:
+src/ov010/rotated_strip.cpp:
+    complete
+    .text       start:0x020f5d4c end:0x020f6528
+    .rodata     start:0x021225a0 end:0x021225b8
+
+// provisional: file name and boundaries
+src/ov010/segment_chain.cpp:
     complete
     .text       start:0x020f6528 end:0x020f833c
     .rodata     start:0x021225b8 end:0x02122630
@@ -390,12 +395,12 @@ src/ov010/code_020f6528.cpp:
     .data       start:0x021272fc end:0x02127430
 
 // provisional: file name and boundaries
-src/ov010/code_020f8464.cpp:
+src/ov010/load_idokan_nsbtx_wrapper.cpp:
     complete
     .text       start:0x020f833c end:0x020f8354
 
 // provisional: file name and boundaries
-src/ov010/code_020f8354.cpp:
+src/ov010/carrying_segment_chain.cpp:
     complete
     .text       start:0x020f8354 end:0x020f9620
     .rodata     start:0x02122630 end:0x02122658
@@ -405,7 +410,7 @@ src/ov010/code_020f8354.cpp:
     .bss        start:0x0212ad00 end:0x0212ad18
 
 // provisional: file name and boundaries
-src/ov010/code_020f9620.cpp:
+src/ov010/slot_shakes.cpp:
     complete
     .text       start:0x020f9620 end:0x020f9a44
     .rodata     start:0x02122658 end:0x0212267c
@@ -424,7 +429,7 @@ src/ov010/path_progress_tracker.cpp:
     .bss        start:0x0212ad58 end:0x0212ae3c
 
 // provisional: file name and boundaries
-src/ov010/code_020fa838.cpp:
+src/ov010/slot_zoom.cpp:
     complete
     .text       start:0x020fa838 end:0x020fb57c
     .data       start:0x021276d4 end:0x021276dc

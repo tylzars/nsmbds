@@ -6,7 +6,7 @@
 #include "ov000/unk_types.h"
 #include "main/second_startup_screen.h"
 #include "main/code_020030d8.h"
-#include "main/code_02018b1c.h"
+#include "main/model_render.h"
 #include "main/file_slot.h"
 #include "ov010/unk_types.h"
 #include "ov010/carrying_segment_chain.h"

@@ -21,8 +21,8 @@
 #include "ov011/data_ov011.h"
 #include "ov010/bumping_block.h"
 #include "ov000/code_020abcfc.h"
-#include "main/code_0201ff20.h"
-#include "main/code_02006b64.h"
+#include "main/slot_players.h"
+#include "main/display_and_geometry_init.h"
 #include "ov000/world_object.h"
 
 static inline BOOL func_ov010_020cf040_inline() {

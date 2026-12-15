@@ -1,6 +1,6 @@
 #include "ov060/cloud_surface_drawer.h"
 #include "ov060/unk_types.h"
-#include "main/code_02009560.h"
+#include "main/file_slot_loading.h"
 #include "ov010/hanging_strip.h"
 #include "ov011/slot_player_state.h"
 #include "registers.h"

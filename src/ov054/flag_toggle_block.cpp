@@ -3,7 +3,7 @@
 #include "ov000/reactive_object.h"
 #include "types.h"
 #include "autoload_2/process_create_delete.h"
-#include "main/code_0200c7d4.h"
+#include "main/main_oam_entries.h"
 #include "ov010/content_block.h"
 #include "ov010/bumping_block.h"
 #include "ov000/code_020abcfc.h"

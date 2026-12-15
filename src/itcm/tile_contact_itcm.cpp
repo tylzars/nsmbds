@@ -10,7 +10,7 @@
 #include "code_01ff8378.h"
 #include "code_01ff83fc.h"
 #include "ov000/tile_map_view_ov000.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "ov000/reactive_object.h"
 #include "ov000/code_020a3e04.h"
 #include "ov000/code_020a5b28.h"
@@ -20,11 +20,11 @@
 #include "code_01ffef50.h"
 #include "code_01ffe8e0.h"
 #include "ov000/code_020a6d3c.h"
-#include "main/code_0200a6e4.h"
+#include "main/view_bounds_checks.h"
 #include "ov000/code_020a94c8.h"
 #include "main/code_020a0edc.h"
 #include "main/code_02019c88.h"
-#include "main/code_02006b64.h"
+#include "main/display_and_geometry_init.h"
 
 static inline void RunTileRankFunction(u8 *objectBytes, const MemberFunctionPointer *entry) {
     u8 *adjustedObject;

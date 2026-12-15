@@ -1,6 +1,6 @@
 #include "main/code_02025f50.h"
-#include "main/code_020046d8.h"
-#include "main/code_02007f70.h"
+#include "main/system_init_and_sleep.h"
+#include "main/file_loading.h"
 #include "main/g3x_init.h"
 #include "main/screen_oam.h"
 #include "code_02066e98.h"
@@ -15,7 +15,7 @@
 #include "registers.h"
 #include "autoload_3/data_0208b580.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
-#include "main/code_02008a6c.h"
+#include "main/archive_slots.h"
 
 #pragma thumb on
 BrightnessFade::~BrightnessFade() {}

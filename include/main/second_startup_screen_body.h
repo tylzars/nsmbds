@@ -1,25 +1,25 @@
 // The methods of SecondStartupScreen. Two files compile this text: the main file that keeps the functions, and the
 // overlay 1 file that holds the class vtable and destructors.
 #include "main/second_startup_screen.h"
-#include "main/code_02012638.h"
+#include "main/save_blocks.h"
 #include "main/end_fade_process.h"
 #include "registers.h"
 #include "ov001/unk_types.h"
 #include "main/code_0200da60.h"
-#include "main/code_020046d8.h"
+#include "main/system_init_and_sleep.h"
 #include "code_02060d78.h"
 
 #pragma dont_inline on
 
-#include "main/code_020046d8.h"
+#include "main/system_init_and_sleep.h"
 #include "ov001/unk_types.h"
 #include "main/code_02025f50.h"
 #include "registers.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
-#include "main/code_02005230.h"
-#include "main/code_02005eb0.h"
+#include "main/halt_screen_and_irq_wait.h"
+#include "main/remembered_game_state.h"
 #include "main/screen_transition.h"
-#include "main/code_02010094.h"
+#include "main/connection_callback_queue.h"
 #include "code_02063894.h"
 #include "code_0206f53c.h"
 #include "code_02046644.h"

@@ -1,4 +1,4 @@
-#include "main/code_02009560.h"
+#include "main/file_slot_loading.h"
 #include "main/file_slot.h"
 #include "autoload_3/data_02087660.h"
 #include "autoload_3/data_02087630.h"
@@ -7,8 +7,8 @@
 #include "autoload_3/data_02087650.h"
 #include "autoload_3/data_020876b0.h"
 #include "main/code_02025a44.h"
-#include "main/code_02010094.h"
-#include "main/code_02007f70.h"
+#include "main/connection_callback_queue.h"
+#include "main/file_loading.h"
 #include "code_02044cc8.h"
 
 FileSlot::FileSlot() {

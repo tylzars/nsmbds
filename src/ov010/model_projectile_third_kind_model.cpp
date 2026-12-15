@@ -22,10 +22,10 @@
 #include "ov010/bare_reactive_object.h"
 #include "ov000/reactive_object.h"
 #include "autoload_2/process_create_delete.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "autoload_3/scratch_matrix.h"
-#include "main/code_02009560.h"
-#include "main/code_0200a6e4.h"
+#include "main/file_slot_loading.h"
+#include "main/view_bounds_checks.h"
 #include "code_0205a340.h"
 
 static inline Vec3 *func_ov010_020e8168_inline(Vector *vector) {

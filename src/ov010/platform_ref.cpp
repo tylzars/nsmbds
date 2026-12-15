@@ -6,7 +6,7 @@
 #include "ov000/reactive_object.h"
 #include "types.h"
 #include "autoload_2/process_create_delete.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"
 #include "ov010/path_progress_tracker.h"
@@ -24,7 +24,7 @@
 #include "ov010/platform_ref.h"
 #include "ov010/load_three_part_quad_texture_file.h"
 #include "ov010/unk_types.h"
-#include "main/code_02005230.h"
+#include "main/halt_screen_and_irq_wait.h"
 
 void PlatformRef::SetPlatform(WavePlatform *platform) {
     mPlatform = platform;

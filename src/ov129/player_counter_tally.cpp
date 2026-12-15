@@ -1,5 +1,5 @@
 #include "ov129/player_counter_tally.h"
-#include "main/code_02010094.h"
+#include "main/connection_callback_queue.h"
 #include "autoload_2/vector_arithmetic.h"
 #include "types.h"
 #include "main/code_020030d8.h"

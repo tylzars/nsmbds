@@ -1,4 +1,4 @@
-#include "main/code_0200b8c8.h"
+#include "main/sub_oam_entries.h"
 
 OamSourceEntry gOwnTableOamEntry1[1] = {{0xc1e040f0, 0xffff0164}};
 OamSourceEntry gButtonOamEntry1[1] = {{0x81f880f0, 0xffff0018}};

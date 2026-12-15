@@ -1,5 +1,5 @@
 #include "ov054/flag_tile_rect.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "ov054/unk_types.h"
 #include "ov000/reactive_object.h"
 #include "ov010/slot_player.h"

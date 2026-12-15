@@ -2,7 +2,7 @@
 
 #include "types.h"
 #include "main/second_startup_screen.h"
-#include "main/code_02012638.h"
+#include "main/save_blocks.h"
 #include "main/code_02016e98.h"
 #include "ov009/unk_types.h"
 #include "code_0206f3bc.h"

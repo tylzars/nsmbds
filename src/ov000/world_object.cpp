@@ -1,6 +1,6 @@
 #include "ov000/world_object.h"
 #include "ov000/code_020a0500.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "code_020625d8.h"
 #include "registers.h"
 #include "main/code_020a0edc.h"
@@ -20,9 +20,9 @@
 #include "ov011/data_ov011.h"
 #include "main/code_02025a44.h"
 #include "autoload_2/vector_arithmetic.h"
-#include "main/code_02005eb0.h"
-#include "main/code_02006b64.h"
-#include "main/code_0201ff20.h"
+#include "main/remembered_game_state.h"
+#include "main/display_and_geometry_init.h"
+#include "main/slot_players.h"
 #include "ov000/tile_contact_find.h"
 
 extern "C" SlotPlayer *(*gNearestFinderTable[3])(s32 goalColumn, s32 goalRow, void *outColumn, void *outRow) = {

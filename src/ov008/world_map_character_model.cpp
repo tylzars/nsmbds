@@ -1,5 +1,5 @@
 #include "ov008/world_map_character_model.h"
-#include "main/code_02009560.h"
+#include "main/file_slot_loading.h"
 #include "ov008/world_map.h"
 #include "ov011/character_model.h"
 #include "ov011/slot_player_facing_power_acceleration.h"

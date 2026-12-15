@@ -16,7 +16,7 @@
 #include "types.h"
 #include "ov011/data_ov011.h"
 #include "autoload_2/process_create_delete.h"
-#include "main/code_0201ff20.h"
+#include "main/slot_players.h"
 #include "ov038/crow_creator.h"
 
 ProcessKindRecord gCrowCreatorRecord = {{CreateCrowCreator, 0x9a, 0xb3}, LoadCrowFilesWrapper};

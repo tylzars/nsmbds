@@ -29,7 +29,7 @@ src/ov011/character_model.cpp:
     .bss        start:0x0212f8e0 end:0x0212f8ec
 
 // provisional: file name and boundaries
-src/ov011/code_0212dc68.cpp:
+src/ov011/cap_model.cpp:
     complete
     .text       start:0x0212dc68 end:0x0212e214
     .rodata     start:0x0212e5a4 end:0x0212e6b0

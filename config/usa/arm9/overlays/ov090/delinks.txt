@@ -6,14 +6,14 @@
     .bss        start:0x021855e0 end:0x02185600 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov090/code_0217db60_ov090.cpp:
+src/ov090/rocking_mushroom_drawer.cpp:
     complete
     .text       start:0x0217db60 end:0x0217e190
     .rodata     start:0x02184bb4 end:0x02184bc0
     .data       start:0x02184c60 end:0x02184c70
 
 // provisional: file name and boundaries
-src/ov090/code_0217e190_ov090.cpp:
+src/ov090/mushroom_drawers.cpp:
     complete
     .text       start:0x0217e190 end:0x0217ef8c
     .rodata     start:0x02184bc0 end:0x02184bc8
@@ -62,7 +62,7 @@ src/ov090/spring_mushroom.cpp:
     .data       start:0x02185350 end:0x02185470
 
 // provisional: file name and boundaries
-src/ov090/code_02183af0_ov090.cpp:
+src/ov090/tilting_mushroom.cpp:
     complete
     .text       start:0x02183af0 end:0x02184bb4
     .rodata     start:0x02184c00 end:0x02184c08

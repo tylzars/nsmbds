@@ -8,7 +8,7 @@
 #include "autoload_2/vector_arithmetic.h"
 #include "main/code_020030d8.h"
 #include "main/file_slot.h"
-#include "main/code_02007f70.h"
+#include "main/file_loading.h"
 #include "main/code_0200da60.h"
 #include "ov127/matrix_entry.h"
 #include "ov128/value_table_scene.h"

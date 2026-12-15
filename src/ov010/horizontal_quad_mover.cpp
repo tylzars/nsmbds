@@ -9,7 +9,7 @@
 #include "ov010/slot_player_value_tables.h"
 #include "ov000/code_020abcfc.h"
 #include "main/file_slot.h"
-#include "main/code_02018b1c.h"
+#include "main/model_render.h"
 #include "main/second_startup_screen.h"
 #include "ov000/reactive_object.h"
 #include "types.h"

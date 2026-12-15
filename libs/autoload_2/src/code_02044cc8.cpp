@@ -21,7 +21,7 @@ extern "C" {
 
 #include "autoload_3/data_0208b718.h"
 #include "autoload_3/data_02094264.h"
-#include "main/code_02005230.h"
+#include "main/halt_screen_and_irq_wait.h"
 }
 
 u16 gHeapOptionFlags __attribute__((aligned(4))) = 3;

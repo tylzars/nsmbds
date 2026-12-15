@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0200b8c8.h"
-#include "main/code_02006b64.h"
+#include "main/sub_oam_entries.h"
+#include "main/display_and_geometry_init.h"
 
 struct RowFifteenOverlayEntry {
     /* 00 */ s32 mSetsCourseSetupFlag;

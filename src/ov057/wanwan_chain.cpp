@@ -14,7 +14,7 @@
 #include "ov011/unk_types.h"
 #include "types.h"
 #include "ov011/data_ov011.h"
-#include "main/code_02009560.h"
+#include "main/file_slot_loading.h"
 #include "main/code_0200da60.h"
 #include "code_01ffcedc.h"
 #include "autoload_3/scratch_matrix.h"

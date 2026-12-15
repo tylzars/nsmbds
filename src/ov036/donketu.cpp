@@ -14,7 +14,7 @@
 #include "ov011/unk_types.h"
 #include "types.h"
 #include "ov011/data_ov011.h"
-#include "main/code_02009560.h"
+#include "main/file_slot_loading.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/code_02021d78.h"
 #include "main/code_02022a50.h"

@@ -16,7 +16,7 @@
 
 extern "C" {
 
-#include "main/code_02005230.h"
+#include "main/halt_screen_and_irq_wait.h"
 
 extern const Unk02044444 data_02080224 = {0xff, 0xff, 0, 0};
 

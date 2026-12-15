@@ -15,7 +15,7 @@
 #include "ov000/code_020abcfc.h"
 #include "main/file_slot.h"
 #include "autoload_3/scratch_matrix.h"
-#include "main/code_02009560.h"
+#include "main/file_slot_loading.h"
 #include "ov012/s_flag.h"
 #include "ov012/tile_follower_platform.h"
 #include "code_02044cc8.h"

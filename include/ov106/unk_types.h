@@ -1,7 +1,7 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02018b1c.h"
+#include "main/model_render.h"
 #include "main/code_02018fb8.h"
 #include "ov010/unk_types.h"
 #include "ov010/rider_platform.h"

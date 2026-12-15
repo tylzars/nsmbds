@@ -1,11 +1,11 @@
 #include "main/screen_oam.h"
-#include "main/code_02007f70.h"
+#include "main/file_loading.h"
 #include "code_02066e98.h"
 #include "code_02063894.h"
 #include "code_0204430c.h"
 #include "registers.h"
 #include "main/code_02025f50.h"
-#include "main/code_02008a6c.h"
+#include "main/archive_slots.h"
 
 #pragma thumb on
 const u8 gOamWidthTable[12] = {0x8, 0x10, 0x20, 0x40, 0x10, 0x20, 0x20, 0x40, 0x8, 0x8, 0x10, 0x20};

@@ -6,7 +6,7 @@
 #include "main/code_02018fb8.h"
 #include "main/code_020030d8.h"
 #include "main/file_slot.h"
-#include "main/code_02018b1c.h"
+#include "main/model_render.h"
 #include "ov000/code_020a6c28.h"
 
 class Met;

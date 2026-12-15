@@ -9,11 +9,11 @@
 #include "types.h"
 #include "main/code_020030d8.h"
 #include "main/file_slot.h"
-#include "main/code_0200a6e4.h"
+#include "main/view_bounds_checks.h"
 #include "main/code_02019c88.h"
 #include "code_01ffc968.h"
 #include "code_01ffcedc.h"
-#include "main/code_02006b64.h"
+#include "main/display_and_geometry_init.h"
 #include "ov000/world_object.h"
 
 LineAttachment::LineAttachment() {

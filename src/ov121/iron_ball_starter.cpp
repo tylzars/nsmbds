@@ -5,7 +5,6 @@
 #include "autoload_2/process_create_delete.h"
 #include "types.h"
 #include "autoload_2/process_kinds.h"
-#include "autoload_2/code_0204d428.h"
 #include "itcm/irq_wake.h"
 #include "ov121/unk_types.h"
 

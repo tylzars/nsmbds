@@ -2,14 +2,14 @@
 #include "ov000/reactive_object.h"
 #include "ov000/code_020a3e04.h"
 #include "main/code_02003bf8.h"
-#include "main/code_02005230.h"
-#include "main/code_02009560.h"
+#include "main/halt_screen_and_irq_wait.h"
+#include "main/file_slot_loading.h"
 #include "main/code_02013c00.h"
 #include "code_0204430c.h"
 #include "ov101/unk_types.h"
 #include "autoload_3/scratch_matrix.h"
 #include "autoload_2/process_create_delete.h"
-#include "main/code_020119e8.h"
+#include "main/sound_requests.h"
 #include "code_02044cc8.h"
 
 const s16 gBurner1x3FireCannonAngleZ[4] = {0, 0, 0x4000, 0x4000};
