@@ -773,7 +773,6 @@ gValueGaugeRecord kind:data(any) addr:0x0216e2b0 ambiguous
 @3688 kind:data(any) addr:0x0216e2f8 local
 @3911 kind:data(any) addr:0x0216e300 local
 _ZTV10ValueGauge kind:data(word[20]) addr:0x0216e308
-data_ov054_0216e310 kind:data(word[18]) addr:0x0216e310
 gCellTileEntries kind:data(word[21]) addr:0x0216e358
 gRowPairOamEntry0 kind:data(any) addr:0x0216e3ac ambiguous
 gRowPairOamEntry1 kind:data(any) addr:0x0216e3bc ambiguous
@@ -1149,7 +1148,6 @@ gPoisonSurfaceRecord kind:data(any) addr:0x0217029c ambiguous
 gWaterSurfaceRecord kind:data(any) addr:0x021702a8 ambiguous
 gLavaSurfaceRecord kind:data(any) addr:0x021702b4 ambiguous
 _ZTV7Surface kind:data(word[69]) addr:0x021702c0
-data_ov054_021702c8 kind:data(word[67]) addr:0x021702c8
 @2494 kind:data(any) addr:0x021703d4 local
 @2476 kind:data(any) addr:0x021703dc local
 @2577 kind:data(any) addr:0x021703e4 local
@@ -1204,17 +1202,11 @@ gBlueTileSwitchRecord kind:data(any) addr:0x02171044 ambiguous
 gRedSwitchRecord kind:data(any) addr:0x02171050 ambiguous
 gRedTileSwitchRecord kind:data(any) addr:0x0217105c ambiguous
 _ZTV5Block kind:data(word[71]) addr:0x02171068
-data_ov054_02171070 kind:data(word[69]) addr:0x02171070
 _ZTV13RedTileSwitch kind:data(word[71]) addr:0x02171184 weak
-data_ov054_0217118c kind:data(word[69]) addr:0x0217118c
 _ZTV9RedSwitch kind:data(word[71]) addr:0x021712a0 weak
-data_ov054_021712a8 kind:data(word[69]) addr:0x021712a8
 _ZTV14BlueTileSwitch kind:data(word[71]) addr:0x021713bc weak
-data_ov054_021713c4 kind:data(word[69]) addr:0x021713c4
 _ZTV10BlueSwitch kind:data(word[71]) addr:0x021714d8 weak
-data_ov054_021714e0 kind:data(word[69]) addr:0x021714e0
 _ZTV9TileBlock kind:data(word[71]) addr:0x021715f4 weak
-data_ov054_021715fc kind:data(word[69]) addr:0x021715fc
 gCourseIntroSubBgPalette kind:bss addr:0x02171720
 gCourseIntroMainBgPalette kind:bss(size=0x4) addr:0x02171724
 gRedCoinUntilFlagSetFuncEntry kind:bss addr:0x02171728

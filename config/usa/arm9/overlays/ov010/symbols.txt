@@ -1786,19 +1786,14 @@ gRopeWaitTwoSoundIds kind:data(any) addr:0x021226f0
 gAnimationSoundIds kind:data(any) addr:0x021226f8
 gDeathRiseSoundIds kind:data(any) addr:0x02122700
 gBodyOnNetSoundFrames kind:data(any) addr:0x02122708
-data_ov010_0212270a kind:data(any) addr:0x0212270a
 gTimerDigitBurstCircles1 kind:data(any) addr:0x02122710
 gPowerBoundsRectRow4 kind:data(any) addr:0x0212271c
 gPowerBoundsRectRows1256 kind:data(any) addr:0x0212272c
 gPowerBoundsRectRow3 kind:data(any) addr:0x0212273c
 gWaitAnimationFileEntries kind:data(any) addr:0x0212274c
-data_ov010_02122750 kind:data(any) addr:0x02122750
 gWalkAnimationFileEntries kind:data(any) addr:0x0212275c
-data_ov010_02122760 kind:data(any) addr:0x02122760
 gRunAnimationFileEntries kind:data(any) addr:0x0212276c
-data_ov010_02122770 kind:data(any) addr:0x02122770
 gJumpedAnimationFileEntries kind:data(any) addr:0x0212277c
-data_ov010_02122780 kind:data(any) addr:0x02122780
 gKnockBackSpeedSigns kind:data(any) addr:0x0212278c
 gCarryThrowSoundIds kind:data(any) addr:0x0212279c
 gNetAttackBounds kind:data(any) addr:0x021227ac
@@ -1935,9 +1930,7 @@ _ZTV12BumpingBlock kind:data(word[69]) addr:0x02124154 weak
 gContentObjectRecord kind:data(any) addr:0x02124350
 gContentChildRecord kind:data(any) addr:0x0212435c
 _ZTV13ContentObject kind:data(word[69]) addr:0x02124368
-data_ov010_02124370 kind:data(word[67]) addr:0x02124370
 _ZTV12ContentChild kind:data(word[69]) addr:0x0212447c weak
-data_ov010_02124484 kind:data(word[67]) addr:0x02124484
 @3705 kind:data(word[2]) addr:0x02124590 local
 @2976 kind:data(any) addr:0x02124598 local
 @2919 kind:data(any) addr:0x021245a0 local
@@ -2211,10 +2204,8 @@ _ZTV14ProjectilePool kind:data(word[4]) addr:0x02126794
 @3298 kind:data(any) addr:0x021269f4 local
 @3296 kind:data(any) addr:0x021269fc local
 _ZTV13TransientPool kind:data(word[4]) addr:0x02126a04
-data_ov010_02126a0c kind:data(word[2]) addr:0x02126a0c
 gThrottledPartTables kind:data(any) addr:0x02126a14
 _ZTV9Transient kind:data(word[4]) addr:0x02126a24
-data_ov010_02126a2c kind:data(word[2]) addr:0x02126a2c
 @3403 kind:data(any) addr:0x02126a34 local
 @3401 kind:data(any) addr:0x02126a3c local
 @3407 kind:data(any) addr:0x02126a44 local
@@ -2779,8 +2770,6 @@ gThrottledPartsLive kind:bss(size=0x2) addr:0x0212a41c
 gTransientPool kind:bss addr:0x0212a420
 _ZGVkindFuncs$3280 kind:bss addr:0x0212a424 local
 kindFuncs$3280 kind:bss(size=0x258) addr:0x0212a428 local
-data_ov010_0212a430 kind:bss addr:0x0212a430
-data_ov010_0212a438 kind:bss addr:0x0212a438
 gModelProjectilePool kind:bss(size=0x4) addr:0x0212a680
 @3395 kind:bss addr:0x0212a684 local
 @3397 kind:bss addr:0x0212a690 local

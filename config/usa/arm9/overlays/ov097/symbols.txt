@@ -84,7 +84,6 @@ gPointTables kind:data(any) addr:0x02188808
 @2335 kind:data(any) addr:0x02188828 local
 gSunaSurfaceRecord kind:data(any) addr:0x02188830 ambiguous
 _ZTV11SunaSurface kind:data(word[69]) addr:0x0218883c
-data_ov097_02188844 kind:data(word[67]) addr:0x02188844
 @93 kind:data(any) addr:0x02188950 local
 @67 kind:data(any) addr:0x02188958 local
 @99 kind:data(any) addr:0x02188960 local

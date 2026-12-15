@@ -336,58 +336,13 @@ alias HaltWithRegisters _Z17HaltWithRegistersv 0
 
 
 
-alias data_02039208 _ZTV6Vector 8
-alias data_020391e8 _ZTV11PlaneVector 8
-alias data_020391f8 _ZTV8Rotation 8
-alias data_0203968c _ZTV19ValueExchangeScreen 8
-alias data_0203bce0 _ZTV24EndOnFailedCreateProcess 8
-alias data_0203bd40 _ZTV23ScreenTransitionProcess 8
-alias data_ov008_020e9958 _ZTV12RoamingModel 8
-alias data_ov129_021188b4 _ZTV18EntriesAndCounters 8
-alias data_ov129_0211b508 _ZTV9MultiBall 8
 alias gMicReadPtr gMicState 0x34
-alias data_02085260 _ZTV7Process 8
 alias data_020802bd data_020802bc 1
 alias data_020802be data_020802bc 2
 alias data_020802bf data_020802bc 3
 alias data_020802e1 data_020802e0 1
 alias data_020802e2 data_020802e0 2
 alias data_020802e3 data_020802e0 3
-alias data_ov054_0216e310 _ZTV10ValueGauge 8
-alias data_ov054_021702c8 _ZTV7Surface 8
-alias data_ov054_02171070 _ZTV5Block 8
-alias data_ov000_020c9fbc _ZTV9SubScreen 8
-alias data_ov000_020ca12c _ZTV14SubScreenPanel 8
-alias data_ov008_020e9b20 _ZTV17NodeMarkerProcess 8
-alias data_ov127_020b1ca8 _ZTV9Character 8
-alias data_ov129_02118854 _ZTV14MultiCharacter 8
-alias data_ov010_02124370 _ZTV13ContentObject 8
-alias data_ov010_02124484 _ZTV12ContentChild 8
-alias data_ov047_02148298 _ZTV23SpeedScaledPathFollower 8
-alias data_ov047_021482f4 _ZTV5Dossy 8
-alias data_ov047_021483b0 _ZTV5Dossy 196
-alias data_ov118_0218ff00 _ZTV10WTurntable 8
-alias data_ov077_0217c694 gPathDirectionByFacing 4
-alias data_ov077_0217c6b8 _ZTV6Wakaba 8
-alias data_ov054_0217118c _ZTV13RedTileSwitch 8
-alias data_ov054_021712a8 _ZTV9RedSwitch 8
-alias data_ov054_021713c4 _ZTV14BlueTileSwitch 8
-alias data_ov054_021714e0 _ZTV10BlueSwitch 8
-alias data_ov054_021715fc _ZTV9TileBlock 8
-alias data_ov129_02118fec _ZTV11DrawPosCard 8
-alias data_ov129_0211b2b0 _ZTV10BoardScene 8
-alias data_ov129_0211a038 _ZTV24MultiJumpContactAddToken 8
-alias data_ov129_0211a050 _ZTV17PosAmountLiveItem 8
-alias data_ov129_0211a068 _ZTV27MultiJumpFallOutRemoveToken 8
-alias data_ov129_0211a080 _ZTV27MultiJumpContactRemoveToken 8
-alias data_ov129_0211a098 _ZTV24MultiJumpCounterAddToken 8
-alias data_ov129_0211a0b0 _ZTV14MultiJumpScene 8
-alias data_ov129_021191fc _ZTV15MultiClimbScene 8
-alias data_ov129_02119630 _ZTV15PaddleBallScene 8
-alias data_ov008_020ee2dc _ZTV15StaffrollAndEnd 8
-alias data_ov129_02119428 _ZTV19MultiPieceZoneScene 8
-alias data_ov009_020daaec _ZTV18OrthographicCamera 8
-alias data_ov009_020dab3c _ZTV19LookAtCameraProcess 8
 
 
 
@@ -405,13 +360,9 @@ alias data_ov009_020dab3c _ZTV19LookAtCameraProcess 8
 inner gCourseIntroEntriesByNodeKind 0x60
 alias data_02097fd0 bssDescbuf 0x50
 inner gSubBg2ScrData 0x2b8
-alias data_ov002_020cd2b8 _ZTV16EntryMenuProcess 8
-alias data_ov097_02188844 _ZTV11SunaSurface 8
 inner ov018:@4509 8
 alias _ZN30WigglerTexturePatternAnimationC1Ev _ZN19AnimationHolderBaseC1Ev 0
 alias _ZN30WigglerTexturePatternAnimationD1Ev _ZN19AnimationHolderBaseD1Ev 0
-alias data_ov010_02126a0c _ZTV13TransientPool 8
-alias data_ov010_02126a2c _ZTV9Transient 8
 inner kindFuncs$3280 0x258
 alias data_027e0021 gWordBase 33
 alias data_027e005c data_027e0058 4
@@ -430,15 +381,6 @@ alias data_027e01c8 NNS_G3dGlb 256
 alias data_027e01f8 NNS_G3dGlb 304
 alias data_027e0228 NNS_G3dGlb 352
 alias data_027e083c OSi_IrqThreadQueue 8
-alias data_ov127_020b6f77 gTileSlotInUse 3
-alias data_ov129_0211b6a0 _ZTV6Supply 8
-alias data_ov129_0211b6cc _ZTV7Missile 8
-alias data_ov129_0211b6ac _ZTV9TeamScore 8
-alias data_ov129_0211b704 _ZTV10ScoreToken 8
-alias data_ov129_0211b71c _ZTV14ScoreTokenBase 8
-alias data_ov129_0211b764 _ZTV17MultiMissileScene 8
-alias data_ov129_0211b7ec _ZTV13MissileTarget 8
-alias data_ov129_02119bbc _ZTV17MultiDropBinScene 8
 
 alias _ZN13AnimationFileC1Ej _Z26InitAnimationFileAndReturnPvj 0
 alias _ZN13AnimationFileD1Ev _Z29SetFileIdGlobalAndReturnFile2P20ReferenceCountedFile 0

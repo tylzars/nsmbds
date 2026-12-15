@@ -1172,7 +1172,6 @@ gBg2ScreenFileIds kind:data(word[76]) addr:0x020c9dd4
 @4093 kind:data(any) addr:0x020c9fa4 local
 @4101 kind:data(any) addr:0x020c9fac local
 _ZTV9SubScreen kind:data(word[4]) addr:0x020c9fb4
-data_ov000_020c9fbc kind:data(word[2]) addr:0x020c9fbc
 @4449 kind:data(any) addr:0x020c9fc4 local
 @4881 kind:data(any) addr:0x020c9fcc local
 @4445 kind:data(any) addr:0x020c9fd4 local
@@ -1218,7 +1217,6 @@ gProgressMarkerEntriesByCharacter kind:data(any) addr:0x020ca104
 @4454 kind:data(any) addr:0x020ca114 local
 @4259 kind:data(any) addr:0x020ca11c local
 _ZTV14SubScreenPanel kind:data(word[4]) addr:0x020ca124
-data_ov000_020ca12c kind:data(any) addr:0x020ca12c
 gDecimalPlaceValues kind:data(any) addr:0x020ca134
 gBoxContentEntries kind:data(any) addr:0x020ca150
 gBoxContentEntryIndices kind:data(any) addr:0x020ca180

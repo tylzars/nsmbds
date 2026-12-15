@@ -1481,16 +1481,12 @@ __sinit__ kind:data(word) addr:0x02039170
 .p__sinit_empty_static_object_second.cpp kind:data(word) addr:0x020391cc local
 _ZTV11PlaneVector kind:data(any) addr:0x020391e0 weak
 _ZTV8Rotation kind:data(any) addr:0x020391f0 weak
-data_020391e8 kind:data(any) addr:0x020391e8
-data_020391f8 kind:data(any) addr:0x020391f8
 _ZTV6Vector kind:data(any) addr:0x02039200 weak
-data_02039208 kind:data(word[2]) addr:0x02039208
 gEntryMenuBgPalette kind:data(any) addr:0x02039210
 gBg1CharDataCompressed kind:data(any) addr:0x02039218
 gIsSubScreenUpdateEnabled kind:data(any) addr:0x02039678
 gValueExchangeScreenRecord kind:data(any) addr:0x0203967c
 _ZTV19ValueExchangeScreen kind:data(any) addr:0x02039684
-data_0203968c kind:data(word[18]) addr:0x0203968c
 @1523 kind:data(any) addr:0x020396d4 local
 @1521 kind:data(any) addr:0x020396dc local
 @1487 kind:data(any) addr:0x020396e4 local
@@ -1673,13 +1669,11 @@ gSoundSeqArcTable kind:data(word[902]) addr:0x0203aeb0
 @1492 kind:data(byte[11]) addr:0x0203bcc8 local
 gRegionCode kind:data(byte) addr:0x0203bcd4
 _ZTV24EndOnFailedCreateProcess kind:data(word[20]) addr:0x0203bcd8
-data_0203bce0 kind:data(word[18]) addr:0x0203bce0
 gIsRequestedObjectCreated kind:data(any) addr:0x0203bd28
 gPreviousKind kind:data(any) addr:0x0203bd2c
 gRequestedKind kind:data(any) addr:0x0203bd30
 gCurrentKind kind:data(any) addr:0x0203bd34
 _ZTV23ScreenTransitionProcess kind:data(any) addr:0x0203bd38
-data_0203bd40 kind:data(any) addr:0x0203bd40
 gCharacterShapeIndices kind:data(any) addr:0x0203bd88
 _ZTV16ScreenTransition kind:data(word[4]) addr:0x0203bd8c
 gLinkLevel1Tiles1 kind:data(any) addr:0x0203bd9c

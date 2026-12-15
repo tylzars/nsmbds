@@ -2224,11 +2224,9 @@ gCharacterLaunchVelocityXPerPixel kind:data(any) addr:0x02118764
 gCharacterAnmTable kind:data(any) addr:0x02118828
 gStartPosXForSix kind:data(any) addr:0x02118834
 _ZTV14MultiCharacter kind:data(word[6]) addr:0x0211884c
-data_ov129_02118854 kind:data(any) addr:0x02118854
 gStartPosXByCount kind:data(any) addr:0x02118864
 _ZTV16PosIndexLiveItem kind:data(word[6]) addr:0x02118894
 _ZTV18EntriesAndCounters kind:data(word[4]) addr:0x021188ac
-data_ov129_021188b4 kind:data(word[2]) addr:0x021188b4
 @2858 kind:data(any) addr:0x021188bc local
 @2879 kind:data(any) addr:0x021188c4 local
 @2817 kind:data(any) addr:0x021188cc local
@@ -2307,7 +2305,6 @@ _ZTV15MultiTokenScene kind:data(word[36]) addr:0x02118e34
 gCardHandSceneArchiveSlots kind:data(any) addr:0x02118fbc
 gCardHandSceneRecord kind:data(any) addr:0x02118fd0
 _ZTV11DrawPosCard kind:data(word[7]) addr:0x02118fe4
-data_ov129_02118fec kind:data(word[5]) addr:0x02118fec
 _ZTV13CardHandScene kind:data(word[34]) addr:0x02119000
 gMultiFlyImages kind:data(any) addr:0x02119088
 gMultiFlyImageFrameCounts kind:data(word) addr:0x0211908c
@@ -2350,7 +2347,6 @@ gKindRecord381 kind:data(any) addr:0x021191a0
 gMultiPlayerSequenceImages kind:data(any) addr:0x021191b4
 gMultiPlayerSequenceFrameCounts kind:data(any) addr:0x021191d4
 _ZTV15MultiClimbScene kind:data(any) addr:0x021191f4
-data_ov129_021191fc kind:data(any) addr:0x021191fc
 gSideZeroZoneImageIndices kind:data(any) addr:0x0211927c
 gSideOneZoneImageIndices kind:data(any) addr:0x02119280
 gPieceZoneImageFrameCounts kind:data(any) addr:0x02119284
@@ -2393,7 +2389,6 @@ gZoneTileBlockTiles kind:data(any) addr:0x0211939c
 gMultiPieceZoneSceneRecord kind:data(any) addr:0x021193ac
 gPieceImageTable kind:data(any) addr:0x021193c0
 _ZTV19MultiPieceZoneScene kind:data(any) addr:0x02119420
-data_ov129_02119428 kind:data(any) addr:0x02119428
 gFirstSetMovingImageIndices kind:data(any) addr:0x021194a8
 gSecondSetMovingImageIndices kind:data(any) addr:0x021194ac
 gBallMovingImageFrameCounts kind:data(any) addr:0x021194b0
@@ -2431,7 +2426,6 @@ gBallImageFrameCountsByGroup kind:data(any) addr:0x021195d4
 gSecondSetMissedImageIndices kind:data(any) addr:0x021195e8
 gBallMissedImageFrameCounts kind:data(any) addr:0x02119608
 _ZTV15PaddleBallScene kind:data(any) addr:0x02119628
-data_ov129_02119630 kind:data(any) addr:0x02119630
 gBallImageTable kind:data(word[48]) addr:0x021196b0
 @2739 kind:data(any) addr:0x02119770 local
 @2636 kind:data(any) addr:0x02119778 local
@@ -2508,7 +2502,6 @@ gMultiDropBinSceneArchiveSlots kind:data(any) addr:0x02119b38
 @2678 kind:data(any) addr:0x02119b98 local
 gMultiDropBinSceneRecord kind:data(any) addr:0x02119ba0
 _ZTV17MultiDropBinScene kind:data(word[34]) addr:0x02119bb4
-data_ov129_02119bbc kind:data(any) addr:0x02119bbc
 @2817 kind:data(any) addr:0x02119c3c local
 @2818 kind:data(any) addr:0x02119c44 local
 @3154 kind:data(any) addr:0x02119c4c local
@@ -2574,17 +2567,11 @@ _ZTV15MultiLivesScene kind:data(word[34]) addr:0x02119f5c
 gMultiJumpSceneArchiveSlots kind:data(any) addr:0x0211a00c
 gMultiJumpSceneRecord kind:data(any) addr:0x0211a01c
 _ZTV24MultiJumpContactAddToken kind:data(word[6]) addr:0x0211a030
-data_ov129_0211a038 kind:data(word[4]) addr:0x0211a038
 _ZTV17PosAmountLiveItem kind:data(word[6]) addr:0x0211a048
-data_ov129_0211a050 kind:data(word[4]) addr:0x0211a050
 _ZTV27MultiJumpFallOutRemoveToken kind:data(word[6]) addr:0x0211a060
-data_ov129_0211a068 kind:data(word[4]) addr:0x0211a068
 _ZTV27MultiJumpContactRemoveToken kind:data(word[6]) addr:0x0211a078
-data_ov129_0211a080 kind:data(word[4]) addr:0x0211a080
 _ZTV24MultiJumpCounterAddToken kind:data(word[6]) addr:0x0211a090
-data_ov129_0211a098 kind:data(word[4]) addr:0x0211a098
 _ZTV14MultiJumpScene kind:data(word[34]) addr:0x0211a0a8
-data_ov129_0211a0b0 kind:data(word[32]) addr:0x0211a0b0
 gMultiTargetFirstFlagsLevelZero kind:data(any) addr:0x0211a130
 gMultiLayoutStylesLevelZero kind:data(any) addr:0x0211a138
 gMultiPatternPieceStatesLevelZero kind:data(any) addr:0x0211a140
@@ -2840,7 +2827,6 @@ gBoardSceneArchiveSlots kind:data(any) addr:0x0211b1dc
 @3555 kind:data(any) addr:0x0211b28c local
 gBoardSceneRecord kind:data(any) addr:0x0211b294
 _ZTV10BoardScene kind:data(word[34]) addr:0x0211b2a8
-data_ov129_0211b2b0 kind:data(word[32]) addr:0x0211b2b0
 @2509 kind:data(any) addr:0x0211b330 local
 @3104 kind:data(any) addr:0x0211b338 local
 @3098 kind:data(any) addr:0x0211b340 local
@@ -2876,7 +2862,6 @@ gMultiDraggableCardSceneRecord kind:data(any) addr:0x0211b3cc
 @2858 kind:data(any) addr:0x0211b4ec local
 gMultiBallSceneArchiveSlots kind:data(any) addr:0x0211b4f4
 _ZTV9MultiBall kind:data(word[4]) addr:0x0211b500
-data_ov129_0211b508 kind:data(word[2]) addr:0x0211b508
 gMultiBallSceneRecord kind:data(any) addr:0x0211b510
 _ZTV14MultiBallScene kind:data(word[34]) addr:0x0211b524
 gScreenOffset kind:data(any) addr:0x0211b5ac
@@ -2910,23 +2895,16 @@ gAdvanceCountdownThenEnterMainFunc kind:data(any) addr:0x0211b680
 gAdvanceSlideAndTickInDrawFunc kind:data(any) addr:0x0211b688
 gAdvanceScaleDownThenEnterReadyFunc kind:data(any) addr:0x0211b690
 _ZTV6Supply kind:data(word[3]) addr:0x0211b698
-data_ov129_0211b6a0 kind:data(any) addr:0x0211b6a0
 _ZTV9TeamScore kind:data(word[4]) addr:0x0211b6a4
-data_ov129_0211b6ac kind:data(any) addr:0x0211b6ac
 gMultiMissileSceneArchiveSlots kind:data(any) addr:0x0211b6b4
 _ZTV7Missile kind:data(word[4]) addr:0x0211b6c4
-data_ov129_0211b6cc kind:data(any) addr:0x0211b6cc
 _ZTV7Thrower kind:data(word[5]) addr:0x0211b6d4
 gMultiMissileSceneRecord kind:data(any) addr:0x0211b6e8
 _ZTV10ScoreToken kind:data(word[6]) addr:0x0211b6fc
-data_ov129_0211b704 kind:data(any) addr:0x0211b704
 _ZTV14ScoreTokenBase kind:data(word[6]) addr:0x0211b714
-data_ov129_0211b71c kind:data(any) addr:0x0211b71c
 gTeamStartPositions kind:data(any) addr:0x0211b72c
 _ZTV17MultiMissileScene kind:data(word[34]) addr:0x0211b75c
-data_ov129_0211b764 kind:data(any) addr:0x0211b764
 _ZTV13MissileTarget kind:data(word[3]) addr:0x0211b7e4 weak
-data_ov129_0211b7ec kind:data(word) addr:0x0211b7ec
 gMultiDraggedActorSceneArchiveSlots kind:data(any) addr:0x0211b7f0
 @3556 kind:data(any) addr:0x0211b7f8 local
 @3548 kind:data(any) addr:0x0211b800 local

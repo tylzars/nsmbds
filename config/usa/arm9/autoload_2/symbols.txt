@@ -1786,7 +1786,6 @@ gNextProcessId kind:data(any) addr:0x02085224
 @1432 kind:data(any) addr:0x02085248 local
 @1434 kind:data(any) addr:0x02085250 local
 _ZTV7Process kind:data(word[20]) addr:0x02085258
-data_02085260 kind:data(word[2]) addr:0x02085260
 gLoopProcNumber kind:data(any) addr:0x020852a8
 gLoopProcNameDraw kind:data(byte[5]) addr:0x020852ac
 gLoopProcNameNull kind:data(byte[5]) addr:0x020852b4

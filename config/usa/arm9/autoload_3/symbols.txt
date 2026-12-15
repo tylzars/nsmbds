@@ -740,9 +740,7 @@ gExitFunctionCount kind:bss addr:0x02098188
 gAborted kind:bss addr:0x0209818c
 gExitFunctions kind:bss(size=0x100) addr:0x02098190
 data_02098290 kind:bss(size=0x20) addr:0x02098290
-data_020982b0 kind:bss addr:0x020982b0
 data_020982b4 kind:bss(size=0x20) addr:0x020982b4
-data_020982d4 kind:bss addr:0x020982d4
 data_020982d8 kind:bss(size=0xa8) addr:0x020982d8
 data_02098380 kind:bss addr:0x02098380
 data_020983b0 kind:bss addr:0x020983b0

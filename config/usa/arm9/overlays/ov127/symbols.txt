@@ -504,7 +504,6 @@ gLaunchVelocityXPerPixel kind:data(any) addr:0x020b1c20
 @2250 kind:data(any) addr:0x020b1c8c local
 gAnimationTable kind:data(any) addr:0x020b1c94
 _ZTV9Character kind:data(word[6]) addr:0x020b1ca0
-data_ov127_020b1ca8 kind:data(word[4]) addr:0x020b1ca8
 _ZTV12RibbonTarget kind:data(any) addr:0x020b1cb8
 gParticleEntryList4 kind:data(any) addr:0x020b1cd4
 gParticleEntryList3 kind:data(any) addr:0x020b1cdc
@@ -1228,7 +1227,6 @@ _ZGVgravity$2326 kind:bss addr:0x020b6f68 local
 _ZGVentryLists$1898 kind:bss addr:0x020b6f6c local
 gWasKindOneOrTwoPressed kind:bss addr:0x020b6f70
 gTileSlotInUse kind:bss(size=0x6) addr:0x020b6f74
-data_ov127_020b6f77 kind:bss(size=0x3) addr:0x020b6f77
 @2329 kind:bss addr:0x020b6f7c local
 gravity$2326 kind:bss addr:0x020b6f88 local
 @1789 kind:bss addr:0x020b6f94 local

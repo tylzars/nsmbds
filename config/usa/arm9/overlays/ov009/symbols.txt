@@ -584,9 +584,7 @@ gSlotWorldSourceEntries kind:data(any) addr:0x020daa6c
 _ZTV9TitleMenu kind:data(any) addr:0x020daa8c
 gOrthographicCameraRecord kind:data(any) addr:0x020daadc
 _ZTV18OrthographicCamera kind:data(word[20]) addr:0x020daae4
-data_ov009_020daaec kind:data(any) addr:0x020daaec
 _ZTV19LookAtCameraProcess kind:data(word[20]) addr:0x020dab34 weak
-data_ov009_020dab3c kind:data(any) addr:0x020dab3c
 _ZTV19TitleCharacterModel kind:data(word[4]) addr:0x020dab84
 @3070 kind:data(any) addr:0x020dab94 local
 @3064 kind:data(any) addr:0x020dab9c local

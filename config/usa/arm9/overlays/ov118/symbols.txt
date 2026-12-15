@@ -122,7 +122,6 @@ gAngleBySide kind:data(any) addr:0x0218fea8
 @3838 kind:data(any) addr:0x0218fee4 local
 gWTurntableRecord kind:data(any) addr:0x0218feec
 _ZTV10WTurntable kind:data(word[69]) addr:0x0218fef8
-data_ov118_0218ff00 kind:data(word[67]) addr:0x0218ff00
 @2999 kind:data(any) addr:0x0219000c local
 @3053 kind:data(any) addr:0x02190014 local
 @3039 kind:data(any) addr:0x0219001c local

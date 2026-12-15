@@ -1069,7 +1069,6 @@ gCursorFilePairs kind:data(any) addr:0x020e98d8
 _ZTV14ScriptedCursor kind:data(word[22]) addr:0x020e98e8
 gRoamingFileIdsByKind kind:data(any) addr:0x020e9940
 _ZTV12RoamingModel kind:data(word[4]) addr:0x020e9950
-data_ov008_020e9958 kind:data(any) addr:0x020e9958
 @3162 kind:data(any) addr:0x020e9960 local
 @3154 kind:data(any) addr:0x020e9968 local
 @3158 kind:data(any) addr:0x020e9970 local
@@ -1098,7 +1097,6 @@ gNodeEntriesWorld4 kind:data(any) addr:0x020e9a90
 gNodeEntriesWorld1 kind:data(any) addr:0x020e9ab8
 gNodeEntriesWorld6 kind:data(any) addr:0x020e9ae4
 _ZTV17NodeMarkerProcess kind:data(word[20]) addr:0x020e9b18
-data_ov008_020e9b20 kind:data(any) addr:0x020e9b20
 _ZTV22WorldMapCharacterModel kind:data(word[4]) addr:0x020e9b68
 gStaffrollSceneGroupList kind:data(any) addr:0x020e9b78
 gStaffrollSceneSeqList kind:data(any) addr:0x020e9b80
@@ -1253,7 +1251,6 @@ gTextureFrameCount kind:data(any) addr:0x020ee214
 @2490 kind:data(any) addr:0x020ee2c0 local
 gStaffrollAndEndRecord kind:data(any) addr:0x020ee2c8
 _ZTV15StaffrollAndEnd kind:data(word[22]) addr:0x020ee2d4
-data_ov008_020ee2dc kind:data(word[20]) addr:0x020ee2dc
 gUploadChunkSizes kind:data(any) addr:0x020ee32c
 gSaveSlotSceneBgPaletteSource kind:bss(size=0x4) addr:0x020ee340
 gWorldSelectCameraStateFuncs kind:bss addr:0x020ee344

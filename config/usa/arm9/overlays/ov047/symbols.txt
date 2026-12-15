@@ -24,11 +24,8 @@ gDossyAngleYByFacing kind:data(any) addr:0x02148260
 @3634 kind:data(any) addr:0x0214827c local
 gDossyRecord kind:data(any) addr:0x02148284
 _ZTV23SpeedScaledPathFollower kind:data(word[3]) addr:0x02148290
-data_ov047_02148298 kind:data(word[1]) addr:0x02148298
 gDossyEmitterKindBySize kind:data(any) addr:0x0214829c
 gDossyScaleBySize kind:data(any) addr:0x021482ac
 gDossyAngleLineByFacing kind:data(any) addr:0x021482bc
 _ZTV5Dossy kind:data(word[69]) addr:0x021482ec
-data_ov047_021482f4 kind:data(word[67]) addr:0x021482f4
-data_ov047_021483b0 kind:data(word[20]) addr:0x021483b0 ambiguous
 gDossyStateAdvanceFuncs kind:bss addr:0x02148400
