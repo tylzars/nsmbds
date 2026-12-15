@@ -43,7 +43,7 @@ typedef union Unk02053484 {
 } Unk02053484;
 
 void SPLUtil_RotateXYZ(s32 sinValue, s32 cosValue, MtxFx43 *mtx);
-void func_02053484(s32 a, s32 b, Unk02053484 *c);
+void RotateAroundFlagSelectedAxis(s32 a, s32 b, Unk02053484 *c);
 void SPLUtil_DrawXZPlane(s32 texCoordU, s32 texCoordV, s32 centerX, s32 centerZ);
 void SPLUtil_DrawXYPlane(s32 texCoordU, s32 texCoordV, s32 centerX, s32 centerY);
 void SPLEmitter_EmitChildren(ParticleInstance *ptcl, Unk020536b0Owner *emtr, ParticleList *list);

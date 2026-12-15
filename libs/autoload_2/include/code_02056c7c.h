@@ -83,13 +83,13 @@ typedef struct Unk02057430A {
     /* 10 */ u32 mUnk_10;
 } Unk02057430A;
 
-s32 func_02056c7c(void);
-s32 func_02056c84(void);
-s32 func_02056c8c(void);
-s32 func_02056c94(void);
+s32 NopAlwaysMinusOneFreeTexVramKey(void);
+s32 NopAlwaysZeroAllocTexVramKey(void);
+s32 NopAlwaysMinusOneFreePlttVramKey(void);
+s32 NopAlwaysZeroAllocPlttVramKey(void);
 void RestoreFrmTexVramRanges(u32 *a);
 void SaveFrmTexVramRanges(u32 *a);
-s32 func_02056d34(void);
+s32 NopAlwaysZeroFreeTexVramKey(void);
 u32 NNS_GfdAllocFrmTexVram(u32 a, u32 b);
 void NNS_GfdResetFrmTexVramState(void);
 void NNS_GfdInitFrmTexVramManager(u32 numBanks, u32 useAsDefault);

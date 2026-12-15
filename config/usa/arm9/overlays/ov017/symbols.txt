@@ -93,24 +93,24 @@ gThunderJugemColliderParams kind:data(word[7]) addr:0x02133948
 gThunderJugemLightningColliderParams kind:data(any) addr:0x02133964
 __sinit_thunder_jugem.cpp kind:function(arm,size=0x1d8) addr:0x02133980 local
 .p__sinit_thunder_jugem.cpp kind:data(word) addr:0x02133b58 local
-@3862 kind:data(any) addr:0x02133b60 local
-@3842 kind:data(any) addr:0x02133b68 local
-@3864 kind:data(any) addr:0x02133b70 local
-@3861 kind:data(any) addr:0x02133b78 local
-@3860 kind:data(any) addr:0x02133b80 local
-@3867 kind:data(any) addr:0x02133b88 local
-@3865 kind:data(any) addr:0x02133b90 local
-@3854 kind:data(any) addr:0x02133b98 local
-@3852 kind:data(any) addr:0x02133ba0 local
-@3850 kind:data(any) addr:0x02133ba8 local
-@3848 kind:data(any) addr:0x02133bb0 local
-@3846 kind:data(any) addr:0x02133bb8 local
-@3844 kind:data(any) addr:0x02133bc0 local
-@3863 kind:data(any) addr:0x02133bc8 local
+@3877 kind:data(any) addr:0x02133b60 local
+@3857 kind:data(any) addr:0x02133b68 local
+@3879 kind:data(any) addr:0x02133b70 local
+@3876 kind:data(any) addr:0x02133b78 local
+@3875 kind:data(any) addr:0x02133b80 local
+@3882 kind:data(any) addr:0x02133b88 local
+@3880 kind:data(any) addr:0x02133b90 local
+@3869 kind:data(any) addr:0x02133b98 local
+@3867 kind:data(any) addr:0x02133ba0 local
+@3865 kind:data(any) addr:0x02133ba8 local
+@3863 kind:data(any) addr:0x02133bb0 local
+@3861 kind:data(any) addr:0x02133bb8 local
+@3859 kind:data(any) addr:0x02133bc0 local
+@3878 kind:data(any) addr:0x02133bc8 local
 gThunderJugemRecord kind:data(any) addr:0x02133bd0 ambiguous
 _ZTV12ThunderJugem kind:data(word[71]) addr:0x02133bdc
 gLightningContactSoundIdBySlot kind:data(any) addr:0x02133cf8
-@3103 kind:data(any) addr:0x02133d00 local
+@3113 kind:data(any) addr:0x02133d00 local
 gThunderJugemLightningRecord kind:data(any) addr:0x02133d08
 gThunderJugemDefaultFuncEntry kind:bss addr:0x02133e40
 gIntroLightningFuncEntry kind:bss addr:0x02133e48

@@ -256,7 +256,7 @@ SPLManager *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParti
                               u16 maxPolyId);
 s32 SPLUtil_AllocPaletteVRAM(s32 size, s32 is4Pltt);
 s32 SPLUtil_AllocTextureVRAM(s32 size, s32 is4x4);
-void func_0204fd18(SPLManager *a, ParticleEmitter *b, ParticleList *c);
+void EmitParticlesWithManagerArg(SPLManager *a, ParticleEmitter *b, ParticleList *c);
 void SPLManager_DoDraw(SPLManager *mgr);
 void SPLManager_DrawChildParticles(SPLManager *mgr);
 void SPLManager_DrawParticles(SPLManager *mgr);

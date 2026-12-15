@@ -251,7 +251,7 @@ void EraseSync(void) {
     SND_WaitForCommandProc(r);
 }
 
-void func_0205f0c0(NNSSndArc *a, char *b, void *c, s32 d) {
+void OpenAndSetupSoundArchiveFile(NNSSndArc *a, char *b, void *c, s32 d) {
     a->mInfo = 0;
     a->mFat = 0;
     a->mSymbol = 0;

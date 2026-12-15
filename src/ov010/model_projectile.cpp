@@ -57,7 +57,7 @@
 #define MODEL_PROJECTILE_VELOCITY_X_STAGE_FRAMES 0x30
 
 inline void *KindModel::operator new(unsigned long size) {
-    return func_0204c0d0(size);
+    return ForwardAllocFromCurrentHeap(size);
 }
 
 static inline Vec3 *GetVectorAsVec3(Vector *vector) {

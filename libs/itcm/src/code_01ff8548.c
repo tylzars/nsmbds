@@ -4,7 +4,7 @@
 #include "autoload_3/thread_and_vram_state.h"
 #include "code_02064dd8.h"
 
-void func_01ff8714(OSThreadQueue *a) {
+void ClearFirstWord(OSThreadQueue *a) {
     a->mHead = 0;
 }
 

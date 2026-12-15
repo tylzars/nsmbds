@@ -27,16 +27,16 @@ typedef struct Unk02044444A {
     /* 00 */ u16 mUnk_00[4];
 } Unk02044444A;
 
-s32 func_02044cb8(s32 a, s32 b);
-s32 func_02044cb0(void);
+s32 GetExpHeapBlockSize(s32 a, s32 b);
+s32 NopAlwaysMinusOneFrameBlockSize(void);
 s32 ExchangeHeapGroupId(Heap *heap, s32 groupId);
-s32 func_02044c58(void);
-u16 func_02044c60(Heap *a, u16 b);
-s32 func_02044c48(Heap *a);
-s32 func_02044c40(void);
+s32 NopAlwaysZeroFrameHeapSetGroup(void);
+u16 SetExpHeapGroupId(Heap *a, u16 b);
+s32 GetExpHeapGroupId(Heap *a);
+s32 NopAlwaysZeroFrameHeapGetGroup(void);
 s32 AdjustHeap(Heap *heap);
-s32 func_02044bec(void);
-u32 func_02044ba0(Heap *a);
+s32 NopAlwaysZeroExpHeapShrink(void);
+u32 ShrinkFrameHeapToUsed(Heap *a);
 u32 ExchangeHeapBits(Heap *a, u32 b);
 Heap *SetCurrentHeap(Heap *a);
 void *AllocFromHeapExWrapper(Heap *a, u32 b, s32 c);
@@ -69,8 +69,8 @@ void InitTouch(void);
 void ComputeTouch(Unk02044444 *a);
 ReferenceCountedFile *SetFileIdGlobal(ReferenceCountedFile *a);
 void InitReferenceCountedFile(ReferenceCountedFile *a, u16 b);
-void *func_020443d4(ReferenceCountedFile *a);
-void func_020443a8(ReferenceCountedFile *a);
+void *StoreIdAndLoadFileData(ReferenceCountedFile *a);
+void StoreIdAndFreeFileData(ReferenceCountedFile *a);
 void *AcquireFileReference(ReferenceCountedFile *a);
 void ReleaseFileReference(ReferenceCountedFile *a);
 

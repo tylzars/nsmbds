@@ -87,7 +87,7 @@ EmitterManagerHolder::EmitterManagerHolder() {
 EmitterManagerHolder::~EmitterManagerHolder() {
     if (gEmitterPool != NULL) {
         RemoveAllEmitterEntries(&mEntryTable);
-        func_0204c0ac(gEmitterPool);
+        ForwardFreeToCurrentHeap(gEmitterPool);
         gEmitterPool = NULL;
     }
     mFirstEmitterManager = NULL;

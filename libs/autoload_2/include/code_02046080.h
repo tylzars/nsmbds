@@ -40,9 +40,9 @@ typedef struct Unk0208e7e0 {
 
 s32 IsWirelessEnabled(void);
 BOOL TryDisableAndFinishWireless(void);
-void func_0204614c(WirelessMessage *);
+void ClearWirelessEnabledFlag(WirelessMessage *);
 BOOL TryInitAndEnableWireless(void);
-void func_020461ac(WirelessMessage *);
+void SetWirelessEnabledFlag(WirelessMessage *);
 BOOL IsFakeChildStateOneOfFour(void);
 s32 IsFakeScanActive(void);
 BOOL IsFakeChildState11(void);

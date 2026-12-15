@@ -19,7 +19,7 @@
 #include "code_02055adc.h"
 
 inline void *ModelRender::operator new(unsigned long size) {
-    return func_0204c0d0(size);
+    return ForwardAllocFromCurrentHeap(size);
 }
 
 const u32 gBodyModelFileIdByCharacter[2] = {0xc52c06dc, 0xc52606d6};

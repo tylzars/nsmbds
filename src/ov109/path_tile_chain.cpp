@@ -384,7 +384,7 @@ PathTileChain::PathTileChain() {
 
 PathTileChain::~PathTileChain() {
     if (mDirectionCodes != NULL) {
-        func_0204c0ac(mDirectionCodes);
+        ForwardFreeToCurrentHeap(mDirectionCodes);
         mDirectionCodes = NULL;
     }
     if (mPositions != NULL) {

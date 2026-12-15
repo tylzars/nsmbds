@@ -32,12 +32,12 @@ typedef struct Unk020484b0 {
     } mUnk_14;
 } Unk020484b0;
 
-void func_020487c0(Unk02048120 *a, s32 b);
+void ReallocBlockSessionBuffer(Unk02048120 *a, s32 b);
 void ProcessBlockReceiveMessage(Unk020484b0 *a);
 void InitBlockSession(u32 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), void *d);
 void StartParentBlockSession(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), void *d, s32 e, FSFile *f,
                              s32 g);
-void func_02048120(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), void *d);
+void StartChildBlockSession(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), void *d);
 
 #ifdef __cplusplus
 }

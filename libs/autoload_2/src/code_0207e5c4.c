@@ -1,15 +1,15 @@
 #include "code_0207e5c4.h"
 #include "code_0207e74c.h"
 
-u8 *func_0207e5c4(u8 *a) {
+u8 *SkipExceptionRecordHeader(u8 *a) {
     u32 b;
     u32 c;
 
     c = *a;
     a += 2;
-    a = func_0207e7e8(a, &b);
+    a = ReadUnsignedVariableLengthValue(a, &b);
     if ((c & 0x40) != 0) {
-        a = func_0207e7e8(a, &b);
+        a = ReadUnsignedVariableLengthValue(a, &b);
     }
     return a;
 }

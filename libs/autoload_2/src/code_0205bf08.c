@@ -7,14 +7,14 @@
 
 #include "autoload_3/model_render_scale_cache_and_state_records.h"
 
-void (*gTexMatrixFillTableNoReset[8])(s32 *a, NNSG3dMatAnmResult *b) = {func_0205c9fc, func_0205c908, func_0205c884, func_0205c83c,
-                                                           func_0205c73c, func_0205c65c, func_0205c60c, func_0205c5e8};
-void (*gTexMatrixFillTableAfterReset[8])(s32 *a, NNSG3dMatAnmResult *b) = {func_0205d048, func_0205cf60, func_0205cedc, func_0205ce80,
-                                                           func_0205cdac, func_0205cd00, func_0205ccc0, func_0205cc9c};
+void (*gTexMatrixFillTableNoReset[8])(s32 *a, NNSG3dMatAnmResult *b) = {FillTexMtxNoResetScaleRotateTranslate, FillTexMtxNoResetRotateTranslate, FillTexMtxNoResetScaleTranslate, FillTexMtxNoResetTranslate,
+                                                           FillTexMtxNoResetScaleRotate, FillTexMtxNoResetRotate, FillTexMtxNoResetScale, FillTexMtxNoResetIdentity};
+void (*gTexMatrixFillTableAfterReset[8])(s32 *a, NNSG3dMatAnmResult *b) = {FillTexMtxAfterResetScaleRotateTranslate, FillTexMtxAfterResetRotateTranslate, FillTexMtxAfterResetScaleTranslate, FillTexMtxAfterResetTranslate,
+                                                           FillTexMtxAfterResetScaleRotate, FillTexMtxAfterResetRotate, FillTexMtxAfterResetScale, FillTexMtxAfterResetIdentity};
 static inline s32 func_0205d048_inline(s32 a, s32 b) {
     return (s64) a * b >> 12;
 }
-void func_0205d048(s32 *a, NNSG3dMatAnmResult *b) {
+void FillTexMtxAfterResetScaleRotateTranslate(s32 *a, NNSG3dMatAnmResult *b) {
     s32 w = b->mOrigWidth << 12;
     s32 h = b->mOrigHeight << 12;
     s32 c;
@@ -46,7 +46,7 @@ void func_0205d048(s32 *a, NNSG3dMatAnmResult *b) {
     a[4] = -r * FX_GetDivResult() >> 12;
 }
 
-void func_0205cf60(s32 *a, NNSG3dMatAnmResult *b) {
+void FillTexMtxAfterResetRotateTranslate(s32 *a, NNSG3dMatAnmResult *b) {
     s32 w;
     s32 h;
     s32 c;
@@ -70,7 +70,7 @@ void func_0205cf60(s32 *a, NNSG3dMatAnmResult *b) {
     a[4] = (-b->mSinCosR[0] * FX_GetDivResult()) >> 12;
 }
 
-void func_0205cedc(s32 *a, NNSG3dMatAnmResult *b) {
+void FillTexMtxAfterResetScaleTranslate(s32 *a, NNSG3dMatAnmResult *b) {
     s32 x;
     s32 y;
 
@@ -84,7 +84,7 @@ void func_0205cedc(s32 *a, NNSG3dMatAnmResult *b) {
     a[4] = 0;
 }
 
-void func_0205ce80(s32 *a, NNSG3dMatAnmResult *b) {
+void FillTexMtxAfterResetTranslate(s32 *a, NNSG3dMatAnmResult *b) {
     s32 x;
     s32 y;
 
@@ -98,7 +98,7 @@ void func_0205ce80(s32 *a, NNSG3dMatAnmResult *b) {
     a[4] = 0;
 }
 
-void func_0205cdac(s32 *a, NNSG3dMatAnmResult *b) {
+void FillTexMtxAfterResetScaleRotate(s32 *a, NNSG3dMatAnmResult *b) {
     s32 w;
     s32 h;
     s32 c;
@@ -124,7 +124,7 @@ void func_0205cdac(s32 *a, NNSG3dMatAnmResult *b) {
     a[4] = -r * FX_GetDivResult() >> 12;
 }
 
-void func_0205cd00(s32 *a, NNSG3dMatAnmResult *b) {
+void FillTexMtxAfterResetRotate(s32 *a, NNSG3dMatAnmResult *b) {
     s32 w;
     s32 h;
 
@@ -140,7 +140,7 @@ void func_0205cd00(s32 *a, NNSG3dMatAnmResult *b) {
     a[4] = (-b->mSinCosR[0] * FX_GetDivResult()) >> 12;
 }
 
-void func_0205ccc0(s32 *a, NNSG3dMatAnmResult *b) {
+void FillTexMtxAfterResetScale(s32 *a, NNSG3dMatAnmResult *b) {
     a[0] = b->mScaleST[0];
     a[5] = b->mScaleST[1];
     a[1] = 0;
@@ -149,7 +149,7 @@ void func_0205ccc0(s32 *a, NNSG3dMatAnmResult *b) {
     a[4] = 0;
 }
 
-void func_0205cc9c(s32 *a, NNSG3dMatAnmResult *b) {
+void FillTexMtxAfterResetIdentity(s32 *a, NNSG3dMatAnmResult *b) {
     a[0] = 0x1000;
     a[1] = 0;
     a[4] = 0;
@@ -203,7 +203,7 @@ void NNSi_G3dSendTexSRTXsi(NNSG3dMatAnmResult *a) {
     NNS_G3dGeBufferOP_N(v[0], (u32 *) v + 1, 18);
 }
 
-void func_0205c9fc(s32 *a, NNSG3dMatAnmResult *b) {
+void FillTexMtxNoResetScaleRotateTranslate(s32 *a, NNSG3dMatAnmResult *b) {
     s32 w;
     s32 h;
     s32 c;
@@ -235,7 +235,7 @@ void func_0205c9fc(s32 *a, NNSG3dMatAnmResult *b) {
     a[4] = (-q * FX_GetDivResult()) >> 12;
 }
 
-void func_0205c908(s32 *a, NNSG3dMatAnmResult *b) {
+void FillTexMtxNoResetRotateTranslate(s32 *a, NNSG3dMatAnmResult *b) {
     s32 w;
     s32 h;
     s32 x;
@@ -255,7 +255,7 @@ void func_0205c908(s32 *a, NNSG3dMatAnmResult *b) {
     a[4] = (-b->mSinCosR[0] * FX_GetDivResult()) >> 12;
 }
 
-void func_0205c884(s32 *a, NNSG3dMatAnmResult *b) {
+void FillTexMtxNoResetScaleTranslate(s32 *a, NNSG3dMatAnmResult *b) {
     s32 w;
     s32 h;
     s32 y;
@@ -270,7 +270,7 @@ void func_0205c884(s32 *a, NNSG3dMatAnmResult *b) {
     a[4] = 0;
 }
 
-void func_0205c83c(s32 *a, NNSG3dMatAnmResult *b) {
+void FillTexMtxNoResetTranslate(s32 *a, NNSG3dMatAnmResult *b) {
     a[0] = 0x1000;
     a[5] = 0x1000;
     a[1] = 0;
@@ -279,7 +279,7 @@ void func_0205c83c(s32 *a, NNSG3dMatAnmResult *b) {
     a[4] = 0;
 }
 
-void func_0205c73c(s32 *a, NNSG3dMatAnmResult *b) {
+void FillTexMtxNoResetScaleRotate(s32 *a, NNSG3dMatAnmResult *b) {
     s32 w;
     s32 h;
     s32 c;
@@ -311,7 +311,7 @@ void func_0205c73c(s32 *a, NNSG3dMatAnmResult *b) {
     a[4] = (-q * FX_GetDivResult()) >> 12;
 }
 
-void func_0205c65c(s32 *a, NNSG3dMatAnmResult *b) {
+void FillTexMtxNoResetRotate(s32 *a, NNSG3dMatAnmResult *b) {
     s32 w;
     s32 h;
     s32 x;
@@ -331,7 +331,7 @@ void func_0205c65c(s32 *a, NNSG3dMatAnmResult *b) {
     a[4] = (-b->mSinCosR[0] * FX_GetDivResult()) >> 12;
 }
 
-void func_0205c60c(s32 *a, NNSG3dMatAnmResult *b) {
+void FillTexMtxNoResetScale(s32 *a, NNSG3dMatAnmResult *b) {
     a[0] = b->mScaleST[0];
     a[5] = b->mScaleST[1];
     a[1] = 0;
@@ -340,7 +340,7 @@ void func_0205c60c(s32 *a, NNSG3dMatAnmResult *b) {
     a[4] = 0;
 }
 
-void func_0205c5e8(s32 *a, NNSG3dMatAnmResult *b) {
+void FillTexMtxNoResetIdentity(s32 *a, NNSG3dMatAnmResult *b) {
     a[0] = 0x1000;
     a[1] = 0;
     a[4] = 0;

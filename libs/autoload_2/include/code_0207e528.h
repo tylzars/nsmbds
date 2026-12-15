@@ -6,8 +6,8 @@
 extern "C" {
 #endif
 
-u32 func_0207e534(void);
-u32 func_0207e52c(void);
+u32 NopAlwaysBitThirtyUncalled(void);
+u32 NopAlwaysZeroUncalled(void);
 void NopBeforeRunInitFunction(void);
 
 #ifdef __cplusplus

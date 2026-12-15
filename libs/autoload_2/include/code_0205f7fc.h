@@ -84,7 +84,7 @@ s32 NNS_SndArcPlayerSetup(void *heap);
 void FreeCommandBuffer(void *a);
 void RemoveCommandByPlayer(void *commandList, s32 player);
 void FreeChannel(NNSSndStrmPlayer *a);
-void func_02060410(NNSSndStrmPlayer *a);
+void ReleasePlayerAndItsCommands(NNSSndStrmPlayer *a);
 void ForceStopStrm_(NNSSndStrmPlayer *player);
 
 #ifdef __cplusplus

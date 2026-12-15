@@ -112,13 +112,13 @@ BOOL IsFakeChildStateOneOfFour(void) {
     return 0;
 }
 
-void func_020461ac(WirelessMessage *) {
+void SetWirelessEnabledFlag(WirelessMessage *) {
     gWirelessEnabledFlag = 1;
 }
 
 BOOL TryInitAndEnableWireless(void) {
     if (WM_Init(gWirelessInitWork, 1) == 0) {
-        if (WM_Enable(func_020461ac) == 2) {
+        if (WM_Enable(SetWirelessEnabledFlag) == 2) {
             return 1;
         }
         TryDisableAndFinishWireless();
@@ -126,7 +126,7 @@ BOOL TryInitAndEnableWireless(void) {
     return 0;
 }
 
-void func_0204614c(WirelessMessage *) {
+void ClearWirelessEnabledFlag(WirelessMessage *) {
     gWirelessEnabledFlag = 0;
 }
 
@@ -134,7 +134,7 @@ BOOL TryDisableAndFinishWireless(void) {
     u64 a;
 
     if (gWirelessEnabledFlag != 0) {
-        if (WM_Disable(func_0204614c) != 2) {
+        if (WM_Disable(ClearWirelessEnabledFlag) != 2) {
             return 0;
         }
         a = OS_GetTick();

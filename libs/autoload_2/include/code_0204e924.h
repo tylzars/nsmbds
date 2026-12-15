@@ -11,12 +11,12 @@ extern "C" {
 #endif
 
 void UpdateSoundPlayers(void);
-s32 func_0204ecbc(s32 a);
+s32 LoadSoundGroupWithCharacterGroups(s32 a);
 s32 LoadSoundGroupUnlessCurrent(s32 a);
 void RestoreSoundHeapState(void);
 void RestoreSoundHeapStateBy(s32 a);
 void RestoreSoundHeapBaseState(void);
-void func_0204ef5c(void);
+void InitFileSoundState(void);
 s32 LoadSeqAndSaveHeapState(s32 a);
 void CreateCaptureThreadAndStartEffect(void *a, s32 b);
 void InitSoundArcOnMemoryAndSlots(u8 *a);

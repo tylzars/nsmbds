@@ -51,7 +51,7 @@ NNSSndArc *NNS_SndArcSetCurrent(NNSSndArc *arc);
 void NNS_SndArcInitOnMemory(NNSSndArc *arc, u8 *data);
 s32 NNS_SndArcSetup(NNSSndArc *arc, void *heap, s32 symbolLoadFlag);
 s32 NNS_SndArcInit(NNSSndArc *arc, const char *filePath, void *heap, s32 symbolLoadFlag);
-void func_0205f0c0(NNSSndArc *a, char *b, void *c, s32 d);
+void OpenAndSetupSoundArchiveFile(NNSSndArc *a, char *b, void *c, s32 d);
 void EraseSync(void);
 s32 NewSection(NNSSndHeap *heap);
 s32 InitHeap(NNSSndHeap *heap, void *handle);

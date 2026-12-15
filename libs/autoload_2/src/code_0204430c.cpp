@@ -22,11 +22,11 @@ extern const Unk02044444 gTouchFoldDefaultSample = {0xff, 0xff, 0, 0};
 
 }
 
-s32 func_02044cb8(s32 a, s32 b) {
+s32 GetExpHeapBlockSize(s32 a, s32 b) {
     return NNS_FndGetSizeForMBlockExpHeap((NNSFndList *) b);
 }
 
-s32 func_02044cb0(void) {
+s32 NopAlwaysMinusOneFrameBlockSize(void) {
     return -1;
 }
 
@@ -39,19 +39,19 @@ s32 ExchangeHeapGroupId(Heap *heap, s32 groupId) {
     return c;
 }
 
-u16 func_02044c60(Heap *a, u16 b) {
+u16 SetExpHeapGroupId(Heap *a, u16 b) {
     return NNS_FndSetGroupIDForExpHeap(a->mHandle, b);
 }
 
-s32 func_02044c58(void) {
+s32 NopAlwaysZeroFrameHeapSetGroup(void) {
     return 0;
 }
 
-s32 func_02044c48(Heap *a) {
+s32 GetExpHeapGroupId(Heap *a) {
     return NNS_FndGetGroupIDForExpHeap(a->mHandle);
 }
 
-s32 func_02044c40(void) {
+s32 NopAlwaysZeroFrameHeapGetGroup(void) {
     return 0;
 }
 
@@ -67,11 +67,11 @@ s32 AdjustHeap(Heap *heap) {
     return result;
 }
 
-s32 func_02044bec(void) {
+s32 NopAlwaysZeroExpHeapShrink(void) {
     return 0;
 }
 
-u32 func_02044ba0(Heap *a) {
+u32 ShrinkFrameHeapToUsed(Heap *a) {
     u32 b;
     u32 c;
 
@@ -365,7 +365,7 @@ void InitReferenceCountedFile(ReferenceCountedFile *a, u16 b) {
     a->mId = b;
 }
 
-void *func_020443d4(ReferenceCountedFile *a) {
+void *StoreIdAndLoadFileData(ReferenceCountedFile *a) {
     gUnreadLastFileId = a->mId;
     if (gFileLoadCallback == 0) {
         return 0;
@@ -374,7 +374,7 @@ void *func_020443d4(ReferenceCountedFile *a) {
     return a->mData;
 }
 
-void func_020443a8(ReferenceCountedFile *a) {
+void StoreIdAndFreeFileData(ReferenceCountedFile *a) {
     gUnreadLastFileId = a->mId;
     FreeToCurrentHeap(a->mData);
     a->mData = 0;
@@ -383,7 +383,7 @@ void func_020443a8(ReferenceCountedFile *a) {
 void *AcquireFileReference(ReferenceCountedFile *a) {
     gUnreadLastFileId = a->mId;
     if (a->mReferenceCount == 0) {
-        if (func_020443d4(a) == 0) {
+        if (StoreIdAndLoadFileData(a) == 0) {
             return 0;
         }
     }
@@ -403,7 +403,7 @@ void ReleaseFileReference(ReferenceCountedFile *a) {
     if (a->mReferenceCount != 0) {
         return;
     }
-    func_020443a8(a);
+    StoreIdAndFreeFileData(a);
 }
 
 void *(*gFileLoadCallback)(u32);

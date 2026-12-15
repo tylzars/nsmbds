@@ -28,55 +28,55 @@ extern "C" {
 u16 gHeapOptionFlags __attribute__((aligned(4))) = 3;
 void *gExpHeapSlotTable[22] = {0,
                                0,
-                               func_020454e8,
-                               func_020454c0,
-                               func_020451bc,
-                               func_020451ac,
-                               func_0204519c,
-                               func_0204510c,
-                               func_02044fe0,
-                               func_02044d70,
-                               func_02044d1c,
-                               func_02044fa4,
-                               func_02044f70,
-                               func_02044e10,
-                               func_02044cb8,
-                               func_02044f20,
-                               func_02044ef8,
-                               func_02044e94,
-                               func_02044e74,
-                               func_02044c60,
-                               func_02044c48,
-                               func_02044bec};
+                               DestructExpHeapObject,
+                               DeleteExpHeapObject,
+                               LockExpHeapMutex,
+                               UnlockExpHeapMutex,
+                               TryLockExpHeapMutex,
+                               DestroyExpHeapHandle,
+                               AllocExpHeapBlock,
+                               FreeExpHeapBlock,
+                               FreeAllExpHeapBlocks,
+                               NopAlwaysOneExpHeapSlotNine,
+                               NopExpHeapSlotTen,
+                               ResizeExpHeapBlock,
+                               GetExpHeapBlockSize,
+                               GetExpHeapWordAlignedSize,
+                               GetExpHeapSizeFourByteAlign,
+                               GetExpHeapAllocatableSize,
+                               GetExpHeapTotalFreeSize,
+                               SetExpHeapGroupId,
+                               GetExpHeapGroupId,
+                               NopAlwaysZeroExpHeapShrink};
 void *gFrameHeapSlotTable[22] = {0,
                                  0,
-                                 func_020454a0,
-                                 func_02045478,
-                                 func_020451d8,
-                                 func_020451d4,
-                                 func_020451cc,
-                                 func_020450f0,
-                                 func_02044fac,
-                                 func_02044d50,
-                                 func_02044d08,
-                                 func_02044f9c,
-                                 func_02044f6c,
-                                 func_02044e00,
-                                 func_02044cb0,
-                                 func_02044f0c,
-                                 func_02044ee4,
-                                 func_02044e84,
-                                 func_02044e60,
-                                 func_02044c58,
-                                 func_02044c40,
-                                 func_02044ba0};
+                                 DestructFrameHeapObject,
+                                 DeleteFrameHeapObject,
+                                 NopHeapLock,
+                                 NopHeapUnlock,
+                                 NopAlwaysOneHeapTryLock,
+                                 DestroyFrameHeapHandle,
+                                 AllocFrameHeapBlock,
+                                 HaltOnFrameHeapFreeBlock,
+                                 FreeAllFrameHeapBlocks,
+                                 NopAlwaysOneFrameHeapSlotNine,
+                                 NopFrameHeapSlotTen,
+                                 ResizeFrameHeapBlock,
+                                 NopAlwaysMinusOneFrameBlockSize,
+                                 GetFrameHeapWordAlignedSize,
+                                 GetFrameHeapSizeFourByteAlign,
+                                 GetFrameHeapAllocatableSize,
+                                 GetFrameHeapAllocatableSizeAlign4,
+                                 NopAlwaysZeroFrameHeapSetGroup,
+                                 NopAlwaysZeroFrameHeapGetGroup,
+                                 ShrinkFrameHeapToUsed};
 void *gDefaultHeapSlotTable[22] = {0,
                                    0,
-                                   func_02045538,
-                                   func_02045518,
-                                   func_020451d8,
-                                   func_020451d4,
-                                   func_020451cc,
+                                   DestructDefaultHeapObject,
+                                   DeleteDefaultHeapObject,
+                                   NopHeapLock,
+                                   NopHeapUnlock,
+                                   NopAlwaysOneHeapTryLock,
                                    0,
                                    0,
                                    0,
@@ -169,42 +169,42 @@ Heap *InitFrameHeapWithoutMutex(Heap *self, void *start, s32 extent, Heap *paren
     return self;
 }
 
-void func_02045538(Heap *self) {
+void DestructDefaultHeapObject(Heap *self) {
     *(void **) self = &gDefaultHeapSlotTable[2];
 }
 
-Heap *func_02045518(Heap *self) {
+Heap *DeleteDefaultHeapObject(Heap *self) {
     *(void **) self = &gDefaultHeapSlotTable[2];
     operator delete(self);
     return self;
 }
 
-void func_02045508(Heap *self) {
+void SetDefaultHeapSlotTable(Heap *self) {
     *(void **) self = &gDefaultHeapSlotTable[2];
 }
 
-Heap *func_020454e8(Heap *self) {
+Heap *DestructExpHeapObject(Heap *self) {
     *(void **) self = &gExpHeapSlotTable[2];
-    func_02045508(self);
+    SetDefaultHeapSlotTable(self);
     return self;
 }
 
-Heap *func_020454c0(Heap *self) {
+Heap *DeleteExpHeapObject(Heap *self) {
     *(void **) self = &gExpHeapSlotTable[2];
-    func_02045508(self);
+    SetDefaultHeapSlotTable(self);
     operator delete(self);
     return self;
 }
 
-Heap *func_020454a0(Heap *self) {
+Heap *DestructFrameHeapObject(Heap *self) {
     *(void **) self = &gFrameHeapSlotTable[2];
-    func_02045508(self);
+    SetDefaultHeapSlotTable(self);
     return self;
 }
 
-Heap *func_02045478(Heap *self) {
+Heap *DeleteFrameHeapObject(Heap *self) {
     *(void **) self = &gFrameHeapSlotTable[2];
-    func_02045508(self);
+    SetDefaultHeapSlotTable(self);
     operator delete(self);
     return self;
 }
@@ -320,23 +320,23 @@ void UnlockHeap(Heap *self) {
     self->Unlock();
 }
 
-void func_020451d8(void) {}
+void NopHeapLock(void) {}
 
-void func_020451d4(void) {}
+void NopHeapUnlock(void) {}
 
-s32 func_020451cc(void) {
+s32 NopAlwaysOneHeapTryLock(void) {
     return 1;
 }
 
-void func_020451bc(Heap *self) {
+void LockExpHeapMutex(Heap *self) {
     OS_LockMutex(&self->mMutex);
 }
 
-void func_020451ac(Heap *self) {
+void UnlockExpHeapMutex(Heap *self) {
     OS_UnlockMutex(&self->mMutex);
 }
 
-void func_0204519c(Heap *self) {
+void TryLockExpHeapMutex(Heap *self) {
     OS_TryLockMutex(&self->mMutex);
 }
 
@@ -359,12 +359,12 @@ void DeleteHeapWrapper(Heap *self) {
     DeleteHeap(self);
 }
 
-void func_0204510c(Heap *self) {
+void DestroyExpHeapHandle(Heap *self) {
     NNS_FndDestroyExpHeap(self->mHandle);
     self->mHandle = NULL;
 }
 
-void func_020450f0(Heap *self) {
+void DestroyFrameHeapHandle(Heap *self) {
     NNS_FndDestroyFrmHeap(self->mHandle);
     self->mHandle = NULL;
 }
@@ -403,31 +403,31 @@ s32 ComputeRoundedAlignment(s32 alignment, u32 minimumAlignment) {
     return minimumAlignment * sign;
 }
 
-void func_02044fe0(Heap *self, void *a, s32 b) {
+void AllocExpHeapBlock(Heap *self, void *a, s32 b) {
     NNS_FndAllocFromExpHeapEx(self->mHandle, (u32) a, ComputeRoundedAlignment(b, 4));
 }
 
-void func_02044fac(Heap *self, void *a, s32 b) {
+void AllocFrameHeapBlock(Heap *self, void *a, s32 b) {
     NNS_FndAllocFromFrmHeapEx(self->mHandle, (u32) a, ComputeRoundedAlignment(b, 4));
 }
 
-s32 func_02044fa4(void) {
+s32 NopAlwaysOneExpHeapSlotNine(void) {
     return 1;
 }
 
-s32 func_02044f9c(void) {
+s32 NopAlwaysOneFrameHeapSlotNine(void) {
     return 1;
 }
 
-void func_02044f74(Heap *self) {
+void CallHeapSlotTenLocked(Heap *self) {
     LockHeap(self);
     self->func_v10();
     UnlockHeap(self);
 }
 
-void func_02044f70(void) {}
+void NopExpHeapSlotTen(void) {}
 
-void func_02044f6c(void) {}
+void NopFrameHeapSlotTen(void) {}
 
 u32 GetHeapAllocatableSizeWordAligned(Heap *self) {
     u32 r;
@@ -438,19 +438,19 @@ u32 GetHeapAllocatableSizeWordAligned(Heap *self) {
     return r;
 }
 
-u32 func_02044f20(Heap *self) {
+u32 GetExpHeapWordAlignedSize(Heap *self) {
     return NNS_FndGetAllocatableSizeForExpHeapEx(self->mHandle, 4);
 }
 
-u32 func_02044f0c(Heap *self) {
+u32 GetFrameHeapWordAlignedSize(Heap *self) {
     return NNS_FndGetAllocatableSizeForFrmHeapEx(self->mHandle, 4);
 }
 
-u32 func_02044ef8(Heap *self) {
+u32 GetExpHeapSizeFourByteAlign(Heap *self) {
     return NNS_FndGetAllocatableSizeForExpHeapEx(self->mHandle, 4);
 }
 
-u32 func_02044ee4(Heap *self) {
+u32 GetFrameHeapSizeFourByteAlign(Heap *self) {
     return NNS_FndGetAllocatableSizeForFrmHeapEx(self->mHandle, 4);
 }
 
@@ -463,19 +463,19 @@ u32 GetHeapAllocatableSize(Heap *self, s32 alignment) {
     return size;
 }
 
-u32 func_02044e94(Heap *self, s32 a) {
+u32 GetExpHeapAllocatableSize(Heap *self, s32 a) {
     return NNS_FndGetAllocatableSizeForExpHeapEx(self->mHandle, a);
 }
 
-u32 func_02044e84(Heap *self, s32 a) {
+u32 GetFrameHeapAllocatableSize(Heap *self, s32 a) {
     return NNS_FndGetAllocatableSizeForFrmHeapEx(self->mHandle, a);
 }
 
-u32 func_02044e74(Heap *self) {
+u32 GetExpHeapTotalFreeSize(Heap *self) {
     return NNS_FndGetTotalFreeSizeForExpHeap(self->mHandle);
 }
 
-u32 func_02044e60(Heap *self) {
+u32 GetFrameHeapAllocatableSizeAlign4(Heap *self) {
     return NNS_FndGetAllocatableSizeForFrmHeapEx(self->mHandle, 4);
 }
 
@@ -488,12 +488,12 @@ u32 ResizeHeapBlock(Heap *self, s32 block, s32 size) {
     return r;
 }
 
-u32 func_02044e10(Heap *self, void *a, u32 b) {
+u32 ResizeExpHeapBlock(Heap *self, void *a, u32 b) {
     return NNS_FndResizeForMBlockExpHeap(self->mHandle, a, b);
 }
 
-u32 func_02044e00(Heap *self, void *a, u32 b) {
-    return func_02056694(self->mHandle, a, b);
+u32 ResizeFrameHeapBlock(Heap *self, void *a, u32 b) {
+    return ResizeFrameHeapHeadBlock(self->mHandle, a, b);
 }
 
 void FreeToHeap(Heap *self, void *a) {
@@ -508,13 +508,13 @@ void FreeToHeap(Heap *self, void *a) {
     UnlockHeap(self);
 }
 
-void func_02044d70(Heap *self, void *a) {
+void FreeExpHeapBlock(Heap *self, void *a) {
     if (a != NULL) {
         NNS_FndFreeToExpHeap(self->mHandle, a);
     }
 }
 
-void func_02044d50(Heap *self, void *a) {
+void HaltOnFrameHeapFreeBlock(Heap *self, void *a) {
     if (a != NULL) {
         HaltWithRegisters();
     }
@@ -524,11 +524,11 @@ void FreeVisitedBlock(void *block, NNSFndHeapHandle handle) {
     NNS_FndFreeToExpHeap(handle, block);
 }
 
-void func_02044d1c(Heap *self) {
+void FreeAllExpHeapBlocks(Heap *self) {
     NNS_FndVisitAllocatedForExpHeap(self->mHandle, (void (*)(void *, NNSFndHeapHandle, u32)) FreeVisitedBlock, 0);
 }
 
-void func_02044d08(Heap *self) {
+void FreeAllFrameHeapBlocks(Heap *self) {
     NNS_FndFreeToFrmHeap(self->mHandle, 3);
 }
 

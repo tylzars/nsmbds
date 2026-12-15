@@ -30,11 +30,11 @@ void ProcessSetParentParameterMessage(WirelessMessage *a);
 u32 TrySetParentParameter(void);
 void RecordFirstWirelessResult(s32 result);
 void SetWirelessState(s32 state);
-void func_0204c0ac(void *a);
+void ForwardFreeToCurrentHeap(void *a);
 void *AllocBufferFromCurrentHeap(u32 a);
-void *func_0204c0d0(u32 a);
+void *ForwardAllocFromCurrentHeap(u32 a);
 void FreeToCurrentHeapViaWrapper(void *a);
-void *func_0204c0f8(u32 a);
+void *AllocFromCurrentHeapViaAllocFromHeap(u32 a);
 u32 ReadBackupBlockWithFallback(u8 *buffer, u32 size, u32 blockNumber);
 
 #ifdef __cplusplus

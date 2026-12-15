@@ -76,7 +76,7 @@ typedef struct Unk0205561c {
     /* 06 */ u16 mUnk_06;
 } Unk0205561c;
 
-void func_02054a64(s32 a, Vec3 *b, Vec3 *c);
+void RotateVectorAroundYAxis(s32 a, Vec3 *b, Vec3 *c);
 void SPLUtil_TiltCoordinates(Vec3 *ptclPos, Vec3 *pos, ParticleEmitter *emtr);
 void SPLEmitter_ComputeOrthogonalAxes(ParticleEmitter *emtr);
 void SPLAnim_ChildAlpha(ParticleInstance *ptcl, ParticleResource *res, s32 lifeRate);

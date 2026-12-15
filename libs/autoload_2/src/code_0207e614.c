@@ -1,7 +1,7 @@
 #include "code_0207e614.h"
 #include "code_0207e74c.h"
 
-u32 func_0207e6b4(Unk0207e614 *a, Unk0207e614F *b) {
+u32 RestoreFrameRegistersFromStack(Unk0207e614 *a, Unk0207e614F *b) {
     u32 n;
     u32 *p;
     s32 i;
@@ -17,7 +17,7 @@ u32 func_0207e6b4(Unk0207e614 *a, Unk0207e614F *b) {
     return a->mUnk_1c.mUnk_00[14];
 }
 
-void func_0207e614(Unk0207e614 *a, Unk0207e614F *b) {
+void ParseExceptionFrameRecord(Unk0207e614 *a, Unk0207e614F *b) {
     u8 *p;
     u32 c;
     u32 d;
@@ -33,9 +33,9 @@ void func_0207e614(Unk0207e614 *a, Unk0207e614F *b) {
     a->mUnk_1c.mUnk_50 = e != 0;
     a->mUnk_1c.mUnk_4c = p[1] << 4;
     a->mUnk_1c.mUnk_4c |= 0x4000;
-    q = func_0207e7e8(p + 2, &a->mUnk_1c.mUnk_44);
+    q = ReadUnsignedVariableLengthValue(p + 2, &a->mUnk_1c.mUnk_44);
     if (d != 0) {
-        func_0207e7e8(q, &a->mUnk_1c.mUnk_48);
+        ReadUnsignedVariableLengthValue(q, &a->mUnk_1c.mUnk_48);
     }
     if (d != 0) {
         if (e != 0) {

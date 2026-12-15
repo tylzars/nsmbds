@@ -253,7 +253,7 @@ ModelRenderDefaultScaleAnimation::ModelRenderDefaultScaleAnimation() {
 
 ModelRenderDefaultScaleAnimation::~ModelRenderDefaultScaleAnimation() {
     if (mAnimationObject != NULL) {
-        func_0204c0ac(mAnimationObject);
+        ForwardFreeToCurrentHeap(mAnimationObject);
         mAnimationObject = NULL;
     }
 }
@@ -337,7 +337,7 @@ ModelRenderDefaultScaleBlend::~ModelRenderDefaultScaleBlend() {
     s32 i;
     for (i = 0; i < 2; i++) {
         if (mAnimationEntries[i].mAnimationObject != NULL) {
-            func_0204c0ac(mAnimationEntries[i].mAnimationObject);
+            ForwardFreeToCurrentHeap(mAnimationEntries[i].mAnimationObject);
             mAnimationEntries[i].mAnimationObject = NULL;
         }
     }

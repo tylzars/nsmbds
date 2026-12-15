@@ -33,24 +33,24 @@ typedef struct Unk0204a1ccE {
 } Unk0204a1ccE;
 
 BOOL AreMultiBootChildrenBootable(void);
-void func_0204a2e4(s32 a);
-void func_0204a3a8(s32 a);
-void func_0204a46c(s32 a);
+void ApplyPairTwoAndMoveChildBit(s32 a);
+void ApplyPairZeroAndForgetChild(s32 a);
+void ApplyPairOneOrDropChild(s32 a);
 BOOL TryRegisterMultiBootFile(const u8 **a);
 void StartMultiBootParentAndRegisterFile(const u8 **a, u16 b);
 void SetupMultiBootParent(s32 a, s32 b);
 BOOL TryEndWireless(void);
 BOOL TryStepDataSharing(u8 *a);
 s32 GetSharedDataAddress(s32 a);
-void func_0204a960(s32 a);
+void SetConnectMessageCallback(s32 a);
 BOOL TryConnectToParent(s32 kind, void *parentDescription);
 BOOL TrySetupParentParameter(s32 kind, u16 groupId, u16 channel);
 void ProcessInitializeMessage(WirelessMessage *a);
 BOOL TryInitializeWireless(void);
 void HaltOnIndicationCode(Unk0204a1ccE *a);
-BOOL func_0204abc0(void);
-s16 func_0204ac4c(u16 a);
-u16 func_0204ad28(void);
+BOOL ClearWirelessSizesAndInitialize(void);
+s16 PickRandomChannelFromMask(u16 a);
+u16 PickChannelFromLowestMeasured(void);
 s32 StartChannelMeasurement(void (*messageHandler)(void *), s32 channel);
 void ProcessMeasureChannelMessage(Unk0204a1ccE *a);
 

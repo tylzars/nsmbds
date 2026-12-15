@@ -1,14 +1,14 @@
     .text
-    .extern func_0207dbc0
+    .extern CompareDoublesOrderedFlags
     .arm
 
-// Entry to func_0207dbc0 past its NaN tests.
-    .global func_0207dc54
-    .type func_0207dc54, @function
-func_0207dc54:
+// Entry to CompareDoublesOrderedFlags past its NaN tests.
+    .global CompareDoublesOrderedNoNanTest
+    .type CompareDoublesOrderedNoNanTest, @function
+CompareDoublesOrderedNoNanTest:
     // func_0207dbc0_compare
-    b func_0207dbc0+0x14
-    .size func_0207dc54, . - func_0207dc54
+    b CompareDoublesOrderedFlags+0x14
+    .size CompareDoublesOrderedNoNanTest, . - CompareDoublesOrderedNoNanTest
 
 // Double a > b: 1 or 0, 0 when unordered.
     .global _dgr
@@ -123,9 +123,9 @@ func_0207dce0_check_b_nan:
     .size _dgeq, . - _dgeq
 
 // Double ordered compare into the flags; unordered sets the flags with adds ip, #0.
-    .global func_0207dd68
-    .type func_0207dd68, @function
-func_0207dd68:
+    .global CompareDoublesOrderedFlagsZeroAdd
+    .type CompareDoublesOrderedFlagsZeroAdd, @function
+CompareDoublesOrderedFlagsZeroAdd:
     // ip = 0x00200000: cmn ip, hi << 1 carries when the exponent is all ones (infinity or NaN)
     mov ip, #2097152
     // a's exponent all ones?
@@ -186,4 +186,4 @@ func_0207dd68_b_low_word:
     mov ip, #0
     adds ip, ip, #0
     bx lr
-    .size func_0207dd68, . - func_0207dd68
+    .size CompareDoublesOrderedFlagsZeroAdd, . - CompareDoublesOrderedFlagsZeroAdd

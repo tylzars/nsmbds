@@ -10,8 +10,8 @@ void OSi_CountUpTick(void);
 void OS_InitTick(void);
 void OS_InitAlarm(void);
 void OS_InitVAlarm(void);
-void func_020666a8(u32 a);
-void func_02066728(u32 a);
+void StopDmaSendPxiThenWaitForReset(u32 a);
+void SendPxiWordUntilResultZero(u32 a);
 void OSi_CommonCallback(u32 tag, u32 data);
 void OS_InitReset(void);
 

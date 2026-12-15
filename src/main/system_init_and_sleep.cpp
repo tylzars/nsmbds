@@ -78,7 +78,7 @@ void UpdateSleepWhileStateThenForward(u32 startupWord) {
         SuspendUntilIrqCountThenCallback();
         gAfterIrqWaitHook();
     }
-    func_020666a8(startupWord);
+    StopDmaSendPxiThenWaitForReset(startupWord);
 }
 
 u8 IsRecentlySlept(void) {

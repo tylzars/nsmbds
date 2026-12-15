@@ -34,7 +34,7 @@ void AdvanceConnectionParentEntry(void) {
             }
             break;
         case 1:
-            if (func_02046f9c()) {
+            if (IsBlockSessionUnusedOrStateTwo()) {
                 gConnectionStep = PARENT_ENTRY_EXCHANGE_PARTICIPANT_INFO;
                 gOwnParticipantIndex = GetOwnParticipantIndex();
                 ResetStages();

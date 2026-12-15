@@ -1,7 +1,7 @@
 #include "code_0207fcd4.h"
 #include "code_0207ff00.h"
 
-void (*gAbortFunc)(void) = func_0207ff00;
+void (*gAbortFunc)(void) = ForwardToAbort;
 Unk0207fec0 *gGlobalDestructorChain;
 
 void CTRDG_EraseAgbFlashChip(void) {
@@ -15,7 +15,7 @@ void __register_global_object(u32 a, u32 b, Unk0207fec0 *c) {
     gGlobalDestructorChain = c;
 }
 
-BOOL func_0207fcd4(const u8 *a, const u8 *b, u32 *c) {
+BOOL MatchEncodedTypeStrings(const u8 *a, const u8 *b, u32 *c) {
     const u8 *p;
     u32 n;
     u32 e;

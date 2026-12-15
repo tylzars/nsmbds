@@ -277,7 +277,7 @@ void SPLUtil_TiltCoordinates(Vec3 *ptclPos, Vec3 *pos, ParticleEmitter *emtr) {
                  (MUL_FIXED12_ROUNDED(pos->x, emtr->mUnk_88.z) + MUL_FIXED12_ROUNDED(pos->y, emtr->mUnk_8e.z));
 }
 
-void func_02054a64(s32 a, Vec3 *b, Vec3 *c) {
+void RotateVectorAroundYAxis(s32 a, Vec3 *b, Vec3 *c) {
     s32 e;
     s64 f;
     s32 d;

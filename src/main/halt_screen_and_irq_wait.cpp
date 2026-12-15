@@ -148,11 +148,11 @@ void UpdateHaltScreen(void) {
                     Heap *currentHeap = gCurrentHeap;
                     Heap *processHeap = gProcessHeap;
                     if (inputBits & 0x20) {
-                        func_02044f74(mainHeap);
+                        CallHeapSlotTenLocked(mainHeap);
                     } else if (inputBits & 0x10) {
-                        func_02044f74(processHeap);
+                        CallHeapSlotTenLocked(processHeap);
                     } else if (inputBits & 0x40) {
-                        func_02044f74(currentHeap);
+                        CallHeapSlotTenLocked(currentHeap);
                     }
                 }
             }

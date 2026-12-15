@@ -96,10 +96,10 @@ s32 SetSeqTempoRatio(s32 a) {
         p = &gSeqPlayerSlots[gCurrentSeqPlayerIndex];
         gCurrentSeqTempoRatio = a;
     }
-    return func_0204e4d0(p, a);
+    return SetSeqSlotTempoRatio(p, a);
 }
 
-s32 func_0204e4d0(Unk0208fc08 *p, s32 a) {
+s32 SetSeqSlotTempoRatio(Unk0208fc08 *p, s32 a) {
     if (p == 0) {
         return 0;
     }
@@ -122,7 +122,7 @@ void SetCurrentSeqPaused(s32 a) {
     }
     NNS_SndPlayerPause(&gSeqPlayerSlots[gCurrentSeqPlayerIndex].mUnk_00, a);
     gSeqPlayerSlots[gCurrentSeqPlayerIndex].mUnk_04 = a;
-    func_0205dd5c(a);
+    SetAllPriorityListPlayersPaused(a);
 }
 
 void StopCurrentSeqAndClearState(s32 a) {
@@ -137,7 +137,7 @@ BOOL IsCurrentSeqHandleSet(void) {
     return gSeqPlayerSlots[gCurrentSeqPlayerIndex].mUnk_00.mPlayer != 0;
 }
 
-SeqArcSlot *func_0204e358(s32 a) {
+SeqArcSlot *PickFreeSeqArcSlot(s32 a) {
     s32 i;
     s32 r;
 
@@ -155,7 +155,7 @@ SeqArcSlot *func_0204e358(s32 a) {
     return 0;
 }
 
-SeqArcSlot *func_0204e304(s32 a, s32 b) {
+SeqArcSlot *FindPlayingSeqArcSlot(s32 a, s32 b) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
@@ -167,10 +167,10 @@ SeqArcSlot *func_0204e304(s32 a, s32 b) {
 }
 
 s32 StartSeqArcWithPositionAndLevel(s32 a, s32 b, s32 *p, s32 c) {
-    return func_0204de10(a, b, p, c);
+    return StartSeqArcPickingSlot(a, b, p, c);
 }
 
-s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c) {
+s32 StartSeqArcPickingSlot(s32 a, s32 b, s32 *p, s32 c) {
     SeqArcSlot *e;
     s32 f;
     s32 h;
@@ -189,13 +189,13 @@ s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c) {
             a++;
         }
     }
-    e = func_0204e304(b, a);
+    e = FindPlayingSeqArcSlot(b, a);
     f = 0;
     if (c == 2) {
-        e = func_0204e358(e == 0);
+        e = PickFreeSeqArcSlot(e == 0);
     } else if (c == 0) {
         if (e == 0) {
-            e = func_0204e358(1);
+            e = PickFreeSeqArcSlot(1);
         }
     } else if (e != 0) {
         if ((b == 8 && a == 1) || (b == 14 && a == 7) || (b == 15 && a == 10) || (b == 15 && a == 11)
@@ -205,14 +205,14 @@ s32 func_0204de10(s32 a, s32 b, s32 *p, s32 c) {
             if (ComputeAbsoluteValue(g - h) <= 256) {
                 f = 1;
             } else {
-                e = func_0204e358(1);
+                e = PickFreeSeqArcSlot(1);
             }
             gPreviousPositionOffset = p[0] - 128;
         } else {
             f = 1;
         }
     } else {
-        e = func_0204e358(1);
+        e = PickFreeSeqArcSlot(1);
     }
     if (e == 0) {
         return 0;

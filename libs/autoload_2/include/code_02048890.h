@@ -43,16 +43,16 @@ typedef struct Unk02048c50 {
 
 void ProcessBlockRequestMessage(Unk02048890M *p);
 void ProcessPortMessage(Unk02048c50 *a);
-void func_02048db4(void);
-void func_02048ed4(Unk02048ed4 *a);
-void func_02048f3c(BlockRequestState *h, Unk02048890N *n);
-void func_02048f84(BlockRequestState *h, Unk02048890N *n);
-void func_02048fbc(BlockRequestState *h, Unk02048890N *n);
-Unk02048890N *func_02048ff4(BlockRequestState *h);
-void func_02049044(Unk02048890N **a, Unk02048890N **b, Unk02048890N *c);
-Unk02048890N *func_020490bc(BlockRequestState *h, s32 a);
-Unk02048890N *func_020490f4(BlockRequestState *h, s32 a, s32 b);
-Unk02048890N *func_0204916c(BlockRequestState *h, s32 a, s32 b);
+void SendNextPendingBlockMessageAndMpData(void);
+void ReallocBufferAndSendBlockMessage(Unk02048ed4 *a);
+void MoveBlockNodeToFreeList(BlockRequestState *h, Unk02048890N *n);
+void MoveBlockNodeToStateThreeList(BlockRequestState *h, Unk02048890N *n);
+void MoveBlockNodeToStateTwoList(BlockRequestState *h, Unk02048890N *n);
+Unk02048890N *TakeFreeBlockNode(BlockRequestState *h);
+void MoveBlockNodeBetweenLists(Unk02048890N **a, Unk02048890N **b, Unk02048890N *c);
+Unk02048890N *FindStateTwoBlockNodeByWord04(BlockRequestState *h, s32 a);
+Unk02048890N *FindOrTakeStateOneBlockNode(BlockRequestState *h, s32 a, s32 b);
+Unk02048890N *FindStateTwoBlockNodeByRange(BlockRequestState *h, s32 a, s32 b);
 void RegisterBlockForNode(BlockRequestState *h, Unk02048890N *n, u32 k);
 
 extern const u8 gBlockRegisterZeroBytes[0x20];

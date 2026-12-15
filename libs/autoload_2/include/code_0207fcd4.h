@@ -15,7 +15,7 @@ typedef struct Unk0207fec0 {
 extern Unk0207fec0 *gGlobalDestructorChain;
 extern void (*gAbortFunc)(void);
 
-BOOL func_0207fcd4(const u8 *a, const u8 *b, u32 *c);
+BOOL MatchEncodedTypeStrings(const u8 *a, const u8 *b, u32 *c);
 void __register_global_object(u32 a, u32 b, Unk0207fec0 *c);
 void CTRDG_EraseAgbFlashChip(void);
 

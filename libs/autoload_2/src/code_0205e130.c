@@ -49,7 +49,7 @@ void NNS_SndCaptureCreateThread(s32 a) {
     }
     sCurEffectInfo = 0;
     OS_InitMessageQueue(&sMesgQ, gCaptureMessageSlots, 8);
-    OS_CreateThread(&gCaptureThread, (void (*)(u32)) func_0205e130, 0, gCaptureThreadStack + sizeof(gCaptureThreadStack),
+    OS_CreateThread(&gCaptureThread, (void (*)(u32)) RunCaptureCallbackLoop, 0, gCaptureThreadStack + sizeof(gCaptureThreadStack),
                     sizeof(gCaptureThreadStack), a);
     sIsThreadCreated = 1;
     OS_WakeupThreadDirect(&gCaptureThread);
@@ -271,7 +271,7 @@ void AlarmCallback(void *alarmArg) {
     }
 }
 
-void func_0205e130(void) {
+void RunCaptureCallbackLoop(void) {
     EffectInfo *m;
     EffectInfo *q;
     CaptureParam *g;

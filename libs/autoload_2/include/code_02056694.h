@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-u32 func_02056694(NNSFndHeapHandle a, void *b, u32 c);
+u32 ResizeFrameHeapHeadBlock(NNSFndHeapHandle a, void *b, u32 c);
 
 #ifdef __cplusplus
 }

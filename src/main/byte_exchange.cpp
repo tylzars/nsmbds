@@ -453,7 +453,7 @@ ValueExchange::~ValueExchange() {
     if (mIsRegistered != 0) {
         for (i = 0; i < 4; i++) {
             ClearExchangeHandlerSlot(mHandlerIndex);
-            func_0204c0ac(mParticipantBuffers[i]);
+            ForwardFreeToCurrentHeap(mParticipantBuffers[i]);
         }
     }
 }

@@ -148,7 +148,7 @@ s32 TitleScreen::TryInitOnCreate() {
         SetMusicVolumeTargetAndIsReached(127, 0x3ccc);
     }
     gEndFadeRequestBlocked = 0;
-    func_02044f74(gMainHeap);
+    CallHeapSlotTenLocked(gMainHeap);
     return 1;
 }
 

@@ -28,9 +28,9 @@ extern "C" void *__cxa_vec_new(u32 a, u32 b, u32 c, void (*d)(u8 *), void (*e)(u
             }
         } catch (...) {
             if (e != NULL) {
-                func_020801c4((u32) q, (u32) r, b, (void (*)(u32)) e);
+                CallOnRangeBackwards((u32) q, (u32) r, b, (void (*)(u32)) e);
             }
-            func_0204c0ac(p);
+            ForwardFreeToCurrentHeap(p);
             throw;
         }
     }

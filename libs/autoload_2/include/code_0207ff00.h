@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-void func_0207ff00(void);
+void ForwardToAbort(void);
 
 #ifdef __cplusplus
 }

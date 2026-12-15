@@ -2,14 +2,14 @@
     .arm
 
 // Invalidates the whole data cache (CP15 c7, c6, 0) without writing it back.
-    .global func_02065c44
-    .type func_02065c44, @function
-func_02065c44:
+    .global InvalidateEntireDataCache
+    .type InvalidateEntireDataCache, @function
+InvalidateEntireDataCache:
     // CP15 c7, c6, 0: invalidate the entire data cache (the value written is ignored)
     mov r0, #0
     mcr p15, 0, r0, c7, c6, 0
     bx lr
-    .size func_02065c44, . - func_02065c44
+    .size InvalidateEntireDataCache, . - InvalidateEntireDataCache
 
 // Writes back (cleans) the whole data cache line by line, by set and way (CP15 c7, c10, 2).
     .global DC_StoreAll

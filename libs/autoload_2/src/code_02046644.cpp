@@ -194,7 +194,7 @@ u32 ReadBackupBlockWithFallback(u8 *buffer, u32 size, u32 blockNumber) {
     return 2;
 }
 
-void *func_0204c0f8(u32 a) {
+void *AllocFromCurrentHeapViaAllocFromHeap(u32 a) {
     return AllocFromHeap(gCurrentHeap, a);
 }
 
@@ -202,12 +202,12 @@ void FreeToCurrentHeapViaWrapper(void *a) {
     FreeToHeapWrapper(gCurrentHeap, a);
 }
 
-void *func_0204c0d0(u32 a) {
-    return func_0204c0f8(a);
+void *ForwardAllocFromCurrentHeap(u32 a) {
+    return AllocFromCurrentHeapViaAllocFromHeap(a);
 }
 
 void *AllocBufferFromCurrentHeap(u32 a) {
-    return func_0204c0f8(a);
+    return AllocFromCurrentHeapViaAllocFromHeap(a);
 }
 
 void operator delete(void *a) {
@@ -218,7 +218,7 @@ static inline u32 func_02046c88_inline(void) {
     return SYSTEM_WORK_PTR->mWmBootBuf.mBootType == 2;
 }
 
-void func_0204c0ac(void *a) {
+void ForwardFreeToCurrentHeap(void *a) {
     FreeToCurrentHeapViaWrapper(a);
 }
 
@@ -423,7 +423,7 @@ u32 TryEndParentKeySharingAndMp(void) {
     if (TryEndParentMp() != 0) {
         return 1;
     }
-    func_0204a8b0();
+    ResetWirelessOrSetStateTen();
     return 0;
 }
 
@@ -442,13 +442,13 @@ BOOL TryEndParentMp(void) {
 void ProcessEndParentMpMessage(WirelessMessage *m) {
     if (m->mResultCode != 0) {
         RecordFirstWirelessResult(m->mResultCode);
-        func_0204a8b0();
+        ResetWirelessOrSetStateTen();
         return;
     }
     if (TryEndParent() != 0) {
         return;
     }
-    func_0204a8b0();
+    ResetWirelessOrSetStateTen();
 }
 
 BOOL TryEndParent(void) {
@@ -470,7 +470,7 @@ void ProcessEndParentMessage(WirelessMessage *m) {
     SetWirelessState(1);
 }
 
-void func_0204b9fc(void) {
+void SetScanGameInfoCheckFlag(void) {
     gScanGameInfoCheckFlag = 1;
 }
 
@@ -598,7 +598,7 @@ static inline BOOL func_020472a8_inline(ParentEntry *a, ParentEntry *b) {
     return r;
 }
 
-BOOL func_0204b710(void) {
+BOOL MoveWirelessStateTwoToThree(void) {
     if (gWirelessState != 2) {
         return 0;
     }
@@ -704,7 +704,7 @@ void ProcessStartConnectMessage(Unk0204ae54 *m) {
     }
     if (m->mUnk_08 == 7) {
         SetWirelessState(4);
-        if (func_0204b39c() != 0) {
+        if (TryStartChildKeySharingMp() != 0) {
             gConnectMessageValue = m->mUnk_0a;
             return;
         }
@@ -726,7 +726,7 @@ void ProcessStartConnectMessage(Unk0204ae54 *m) {
     SetWirelessState(9);
 }
 
-BOOL func_0204b39c(void) {
+BOOL TryStartChildKeySharingMp(void) {
     s32 r;
 
     r = StartMpWithDefaultOptions((void (*)(void *)) ProcessChildSharingMessage, gReceiveBuffer, gReceiveBufferSize,
@@ -753,7 +753,7 @@ void ProcessChildSharingMessage(WirelessMessage *m) {
             return;
         }
         RecordFirstWirelessResult(e);
-        func_0204a8b0();
+        ResetWirelessOrSetStateTen();
         return;
     }
     switch (m->mState - 10) {
@@ -766,14 +766,14 @@ void ProcessChildSharingMessage(WirelessMessage *m) {
                 if (TryStartChildKeySharing() != 0) {
                     return;
                 }
-                func_0204a7bc();
+                EndConnectionByConnectionKind();
                 return;
             }
         } else if (gConnectionKind == 5) {
             r = WM_StartDataSharing(&gDataSharingInfo, 13, 15, 62, 1);
             if (r != 0) {
                 RecordFirstWirelessResult(r);
-                func_0204a7bc();
+                EndConnectionByConnectionKind();
                 return;
             }
             SetWirelessState(5);
@@ -837,7 +837,7 @@ BOOL TryEndChildMp(void) {
 void ProcessEndChildMpMessage(WirelessMessage *m) {
     if (m->mResultCode != 0) {
         RecordFirstWirelessResult(m->mResultCode);
-        func_0204a7bc();
+        EndConnectionByConnectionKind();
         return;
     }
     if (TryDisconnectFromParent() != 0) {
@@ -855,7 +855,7 @@ BOOL TryDisconnectFromParent(void) {
         return 1;
     }
     RecordFirstWirelessResult(r);
-    func_0204a8b0();
+    ResetWirelessOrSetStateTen();
     return 0;
 }
 
@@ -905,7 +905,7 @@ void SetParentUserGameInfo(u32 userGameInfo, u16 length) {
     gParentParameter.mUserGameInfoLength = length;
 }
 
-u16 func_0204afdc(void) {
+u16 GetIndexBitMask(void) {
     return gIndexBitMask;
 }
 
@@ -1004,13 +1004,13 @@ s32 StartChannelMeasurement(void (*messageHandler)(void *), s32 channel) {
     return WM_MeasureChannel(messageHandler, 3, 17, channel, 30);
 }
 
-u16 func_0204ad28(void) {
+u16 PickChannelFromLowestMeasured(void) {
     SetWirelessState(1);
-    gPickedChannel = func_0204ac4c(gLowestMeasuredChannelMask);
+    gPickedChannel = PickRandomChannelFromMask(gLowestMeasuredChannelMask);
     return gPickedChannel;
 }
 
-s16 func_0204ac4c(u16 a) {
+s16 PickRandomChannelFromMask(u16 a) {
     s16 i;
     s16 r = 0;
     u16 n = 0;
@@ -1043,7 +1043,7 @@ s16 func_0204ac4c(u16 a) {
 }
 
 
-BOOL func_0204abc0(void) {
+BOOL ClearWirelessSizesAndInitialize(void) {
     gReceiveBufferSize = 0;
     gSendBufferSize = 0;
     gUnreadClearedWithSendBufferSize = 0;
@@ -1135,7 +1135,7 @@ BOOL TryConnectToParent(s32 kind, void *parentDescription) {
     return 0;
 }
 
-void func_0204a960(s32 a) {
+void SetConnectMessageCallback(s32 a) {
     gConnectMessageCallback = (s32 (*)(Unk0204baf0 *)) a;
 }
 
@@ -1160,14 +1160,14 @@ BOOL TryStepDataSharing(u8 *a) {
     return 0;
 }
 
-void func_0204a8b0(void) {
+void ResetWirelessOrSetStateTen(void) {
     if (TryResetWireless() != 0) {
         return;
     }
     SetWirelessState(10);
 }
 
-void func_0204a7bc(void) {
+void EndConnectionByConnectionKind(void) {
     u32 s = gWirelessState;
 
     if (s == 1) {
@@ -1175,7 +1175,7 @@ void func_0204a7bc(void) {
     }
     if (s != 6 && s != 5 && s != 4) {
         SetWirelessState(3);
-        func_0204a8b0();
+        ResetWirelessOrSetStateTen();
         return;
     }
     SetWirelessState(3);
@@ -1184,27 +1184,27 @@ void func_0204a7bc(void) {
         if (TryEndChildKeySharingAndMp() != 0) {
             return;
         }
-        func_0204a8b0();
+        ResetWirelessOrSetStateTen();
         break;
     case 1:
     case 5:
         if (TryEndChildMp() != 0) {
             return;
         }
-        func_0204a8b0();
+        ResetWirelessOrSetStateTen();
         break;
     case 2:
         if (TryEndParentKeySharingAndMp() != 0) {
             return;
         }
-        func_0204a8b0();
+        ResetWirelessOrSetStateTen();
         break;
     case 0:
     case 4:
         if (TryEndParentMp() != 0) {
             return;
         }
-        func_0204a8b0();
+        ResetWirelessOrSetStateTen();
         break;
     }
 }
@@ -1218,7 +1218,7 @@ BOOL TryEndWireless(void) {
     return 0;
 }
 
-u16 func_0204a76c(void) {
+u16 GetConnectMessageValue(void) {
     return gConnectMessageValue;
 }
 
@@ -1304,7 +1304,7 @@ BOOL TryRegisterMultiBootFile(const u8 **a) {
     return r;
 }
 
-void func_0204a46c(s32 a) {
+void ApplyPairOneOrDropChild(s32 a) {
     u32 i;
     u16 m;
 
@@ -1323,7 +1323,7 @@ void func_0204a46c(s32 a) {
     }
 }
 
-void func_0204a3a8(s32 a) {
+void ApplyPairZeroAndForgetChild(s32 a) {
     u16 m;
     u32 i;
 
@@ -1346,7 +1346,7 @@ void func_0204a3a8(s32 a) {
     OS_RestoreInterrupts(i);
 }
 
-void func_0204a2e4(s32 a) {
+void ApplyPairTwoAndMoveChildBit(s32 a) {
     u16 m;
     u32 i;
 
@@ -1369,7 +1369,7 @@ void func_0204a2e4(s32 a) {
     OS_RestoreInterrupts(i);
 }
 
-void func_0204a230(void) {
+void SetParentStateThreeDropStageOneChildren(void) {
     u16 i;
     u16 m;
     u32 e;
@@ -1407,7 +1407,7 @@ BOOL AreMultiBootChildrenBootable(void) {
     return 1;
 }
 
-void func_0204a0ec(void) {
+void ApplyPairThreeToMask0aChildren(void) {
     u16 i;
     u16 r = 0;
     u32 m;
@@ -1445,7 +1445,7 @@ void EndMultiBootToIdle(void) {
     MB_EndToIdle();
 }
 
-void func_0204a090(void) {
+void EndMultiBootIfStateFourMasksMatch(void) {
     if (gMultiBootParentState.mUnk_00 != 4) {
         return;
     }
@@ -1489,15 +1489,15 @@ void ProcessMultiBootParentState(u32 a, u32 b, Unk02049db4 *c) {
         gMultiBootParentState.mUnk_0a &= m;
         gMultiBootParentState.mUnk_0c &= m;
         OS_RestoreInterrupts(intr);
-        func_0204a090();
+        EndMultiBootIfStateFourMasksMatch();
         break;
     case 10:
         if (GetMultiBootParentState() != 2) {
-            func_0204a3a8(a);
+            ApplyPairZeroAndForgetChild(a);
             return;
         }
         gMultiBootParentState.mUnk_04 |= 1 << a;
-        func_0204a46c(a);
+        ApplyPairOneOrDropChild(a);
         p = MB_CommGetChildUser(a);
         if (p != 0) {
             MI_CpuCopy8(p, &gChildRecords[a - 1], 22);
@@ -1506,7 +1506,7 @@ void ProcessMultiBootParentState(u32 a, u32 b, Unk02049db4 *c) {
     case 14:
         gMultiBootParentState.mUnk_04 &= ~(1 << a);
         gMultiBootParentState.mUnk_06 |= 1 << a;
-        func_0204a2e4(a);
+        ApplyPairTwoAndMoveChildBit(a);
         break;
     case 7:
         gMultiBootParentState.mUnk_08 &= ~(1 << a);
@@ -1515,7 +1515,7 @@ void ProcessMultiBootParentState(u32 a, u32 b, Unk02049db4 *c) {
     case 9:
         gMultiBootParentState.mUnk_0a &= ~(1 << a);
         gMultiBootParentState.mUnk_0c |= 1 << a;
-        func_0204a090();
+        EndMultiBootIfStateFourMasksMatch();
         break;
     case 12:
         if (GetMultiBootParentState() == 4) {
@@ -1557,7 +1557,7 @@ u16 GetMultiBootParentState(void) {
     return gMultiBootParentState.mUnk_00;
 }
 
-u16 func_02049d80(u32 a) {
+u16 GetParentStateFieldByIndex(u32 a) {
     return *gParentStateFieldPtrTable[a];
 }
 
@@ -1599,7 +1599,7 @@ u8 *FindChildRecord(u32 childIndex) {
     return 0;
 }
 
-u16 func_02049b5c(u8 *a) {
+u16 FindChildIndexByMacAddress(u8 *a) {
     u16 i;
     u16 mask = gMultiBootParentState.mUnk_02;
     s32 sameAll;
@@ -1648,7 +1648,7 @@ u16 func_02049b5c(u8 *a) {
     return 0;
 }
 
-u8 *func_02049b20(u32 a) {
+u8 *GetChildMacAddress(u32 a) {
     if (!(gMultiBootParentState.mUnk_02 & 1 << a)) {
         return 0;
     }
@@ -1673,7 +1673,7 @@ s32 ProcessRomArchiveCommand(FSFile *a, u32 b) {
         if (a->mArg.w.mUnk_08 == 0) {
             return 0;
         }
-        func_02048ed4((Unk02048ed4 *)a);
+        ReallocBufferAndSendBlockMessage((Unk02048ed4 *)a);
         return 6;
     case 1:
         return 4;
@@ -1838,10 +1838,10 @@ void ProcessSendBytesMessage(Unk02049578 *a) {
         return;
     }
     g->mUnk_440.mUnk_3554 = 0;
-    func_020492a0();
+    SendNextPendingBlockMessage();
 }
 
-BOOL func_020494f8(u8 a, u16 b, u32 c, s32 d) {
+BOOL TrySendBlockMessage(u8 a, u16 b, u32 c, s32 d) {
     Unk020494f8 s;
     Unk0208b7c4 *g = gBlockSession;
     s.mUnk_00.f.mUnk_0a = a;
@@ -1852,7 +1852,7 @@ BOOL func_020494f8(u8 a, u16 b, u32 c, s32 d) {
     return TrySendBytes(b, &s, 9, (u32) ProcessSendBytesMessage);
 }
 
-void func_020492a0(void) {
+void SendNextPendingBlockMessage(void) {
     s32 c;
     Unk02048890E *f;
     s32 d;
@@ -1886,7 +1886,7 @@ void func_020492a0(void) {
         if (h->mUnk_3568 == 0) {
             return;
         }
-        if (func_020494f8(1, h->mUnk_3568, z, z) == 0) {
+        if (TrySendBlockMessage(1, h->mUnk_3568, z, z) == 0) {
             return;
         }
         h->mUnk_3554 = 1;
@@ -1943,7 +1943,7 @@ void func_020492a0(void) {
         h->mUnk_355c = h->mUnk_355c & ~a;
         break;
     }
-    if (func_020494f8(f->mUnk_00.f.mUnk_0a, a, f->mUnk_04, 1) == 0) {
+    if (TrySendBlockMessage(f->mUnk_00.f.mUnk_0a, a, f->mUnk_04, 1) == 0) {
         return;
     }
     h->mUnk_3554 = 1;
@@ -1972,7 +1972,7 @@ void RegisterBlockForNode(BlockRequestState *h, Unk02048890N *n, u32 k) {
             }
             a = c;
             WBT_RegisterBlock((WBTBlockInfoList *) &n->mUnk_04, a, (void *) gBlockRegisterZeroBytes, buf, len, 0);
-            func_02048fbc(h, n);
+            MoveBlockNodeToStateTwoList(h, n);
         }
         p = &n->mUnk_84;
         e = h->mUnk_0000;
@@ -1994,7 +1994,7 @@ void RegisterBlockForNode(BlockRequestState *h, Unk02048890N *n, u32 k) {
     OS_RestoreInterrupts(s);
 }
 
-Unk02048890N *func_0204916c(BlockRequestState *h, s32 a, s32 b) {
+Unk02048890N *FindStateTwoBlockNodeByRange(BlockRequestState *h, s32 a, s32 b) {
     Unk02048890N *n;
 
     for (n = h->mUnk_3544; n != 0; n = n->mUnk_00) {
@@ -2006,7 +2006,7 @@ Unk02048890N *func_0204916c(BlockRequestState *h, s32 a, s32 b) {
     return n;
 }
 
-Unk02048890N *func_020490f4(BlockRequestState *h, s32 a, s32 b) {
+Unk02048890N *FindOrTakeStateOneBlockNode(BlockRequestState *h, s32 a, s32 b) {
     Unk02048890N *n;
 
     for (n = h->mUnk_3548; n != 0; n = n->mUnk_00) {
@@ -2015,16 +2015,16 @@ Unk02048890N *func_020490f4(BlockRequestState *h, s32 a, s32 b) {
         }
     }
     if (n == 0) {
-        n = func_02048ff4(h);
+        n = TakeFreeBlockNode(h);
         n->mUnk_84 = 0;
         n->mUnk_90 = a;
         n->mUnk_94 = b;
-        func_02047e94();
+        WakeBlockReadThread();
     }
     return n;
 }
 
-Unk02048890N *func_020490bc(BlockRequestState *h, s32 a) {
+Unk02048890N *FindStateTwoBlockNodeByWord04(BlockRequestState *h, s32 a) {
     Unk02048890N *n;
 
     for (n = h->mUnk_3544; n != 0; n = n->mUnk_00) {
@@ -2035,7 +2035,7 @@ Unk02048890N *func_020490bc(BlockRequestState *h, s32 a) {
     return n;
 }
 
-void func_02049044(Unk02048890N **a, Unk02048890N **b, Unk02048890N *c) {
+void MoveBlockNodeBetweenLists(Unk02048890N **a, Unk02048890N **b, Unk02048890N *c) {
     u32 s;
     Unk02048890N *t;
 
@@ -2058,38 +2058,38 @@ void func_02049044(Unk02048890N **a, Unk02048890N **b, Unk02048890N *c) {
     OS_RestoreInterrupts(s);
 }
 
-Unk02048890N *func_02048ff4(BlockRequestState *h) {
+Unk02048890N *TakeFreeBlockNode(BlockRequestState *h) {
     Unk02048890N *n;
 
     n = h->mUnk_3540;
-    func_02049044(&h->mUnk_3540, &h->mUnk_3548, n);
+    MoveBlockNodeBetweenLists(&h->mUnk_3540, &h->mUnk_3548, n);
     n->mUnk_80 = 1;
     h->mUnk_3564 = h->mUnk_3564 + 1;
     return n;
 }
 
-void func_02048fbc(BlockRequestState *h, Unk02048890N *n) {
-    func_02049044(&h->mUnk_3548, &h->mUnk_3544, n);
+void MoveBlockNodeToStateTwoList(BlockRequestState *h, Unk02048890N *n) {
+    MoveBlockNodeBetweenLists(&h->mUnk_3548, &h->mUnk_3544, n);
     n->mUnk_80 = 2;
 }
 
-void func_02048f84(BlockRequestState *h, Unk02048890N *n) {
-    func_02049044(&h->mUnk_3544, &h->mUnk_3548, n);
+void MoveBlockNodeToStateThreeList(BlockRequestState *h, Unk02048890N *n) {
+    MoveBlockNodeBetweenLists(&h->mUnk_3544, &h->mUnk_3548, n);
     n->mUnk_80 = 3;
 }
 
-void func_02048f3c(BlockRequestState *h, Unk02048890N *n) {
-    func_02049044(&h->mUnk_3548, &h->mUnk_3540, n);
+void MoveBlockNodeToFreeList(BlockRequestState *h, Unk02048890N *n) {
+    MoveBlockNodeBetweenLists(&h->mUnk_3548, &h->mUnk_3540, n);
     n->mUnk_80 = 0;
     h->mUnk_3564 = h->mUnk_3564 - 1;
 }
 
-void func_02048ed4(Unk02048ed4 *a) {
+void ReallocBufferAndSendBlockMessage(Unk02048ed4 *a) {
     BlockRequestState *h = &gBlockSession->mUnk_440;
 
-    func_020487c0((Unk02048120 *)h, a->mUnk_38);
+    ReallocBlockSessionBuffer((Unk02048120 *)h, a->mUnk_38);
     gBlockSession->mUnk_1c = a;
-    if (func_020494f8(0, 1, h->mUnk_0b04 + a->mUnk_2c, a->mUnk_38) == 0) {
+    if (TrySendBlockMessage(0, 1, h->mUnk_0b04 + a->mUnk_2c, a->mUnk_38) == 0) {
         HaltWithRegisters();
     }
 }
@@ -2115,11 +2115,11 @@ void SendMpDataToPort(void) {
     } else {
         y = WBT_MpChildSendHook(b, x);
     }
-    g->mUnk_08 = WM_SetMPDataToPortEx((void (*)(void *)) func_02048db4, NULL, b, y, 0xffff, g->mUnk_30, 3) == 2;
+    g->mUnk_08 = WM_SetMPDataToPortEx((void (*)(void *)) SendNextPendingBlockMessageAndMpData, NULL, b, y, 0xffff, g->mUnk_30, 3) == 2;
     g->mUnk_04 = gBlockSession->mUnk_08 == 0;
 }
 
-void func_02048db4(void) {
+void SendNextPendingBlockMessageAndMpData(void) {
     Unk0208b7c4 *g = gBlockSession;
 
     if (g == 0) {
@@ -2129,7 +2129,7 @@ void func_02048db4(void) {
         return;
     }
     g->mUnk_04 = 1;
-    func_020492a0();
+    SendNextPendingBlockMessage();
     SendMpDataToPort();
 }
 
@@ -2236,14 +2236,14 @@ void ProcessBlockRequestMessage(Unk02048890M *p) {
                 state->mUnk_355c = state->mUnk_355c | (1 << index);
                 return;
             }
-            node = func_0204916c(state, word, bitsC);
+            node = FindStateTwoBlockNodeByRange(state, word, bitsC);
             if (node != 0) {
                 state->mUnk_354c = state->mUnk_354c | (1 << index);
                 (PTR_AT(Unk02048890E, state->mUnk_0000, entryOffset))->mUnk_04 = node->mUnk_8c;
                 node->mUnk_84 = node->mUnk_84 + 1;
                 mask = 1 << index;
             } else {
-                node = func_020490f4(state, word, bitsC);
+                node = FindOrTakeStateOneBlockNode(state, word, bitsC);
                 node->mUnk_88 = node->mUnk_88 | (1 << index);
                 mask = 1 << index;
             }
@@ -2253,14 +2253,14 @@ void ProcessBlockRequestMessage(Unk02048890M *p) {
             stateB = &gBlockSession->mUnk_440;
             irqState = OS_DisableInterrupts();
             stateB->mUnk_354c = stateB->mUnk_354c | (1 << index);
-            entryFound = func_020490bc(stateB, argsA->mUnk_04);
+            entryFound = FindStateTwoBlockNodeByWord04(stateB, argsA->mUnk_04);
             if (entryFound != 0) {
                 entryFound->mUnk_84 = entryFound->mUnk_84 - 1;
                 if (entryFound->mUnk_84 <= 0) {
                     entryFound->mUnk_88 = 0;
                     WBT_UnregisterBlock(argsA->mUnk_04);
-                    func_02048f84(stateB, entryFound);
-                    func_02047e94();
+                    MoveBlockNodeToStateThreeList(stateB, entryFound);
+                    WakeBlockReadThread();
                 }
             }
             OS_RestoreInterrupts(irqState);
@@ -2273,7 +2273,7 @@ void ProcessBlockRequestMessage(Unk02048890M *p) {
             u32 w = argsB->mUnk_00.w;
             state = &gBlockSession->mUnk_440;
             argsB->mUnk_08.w = 0;
-            target = func_020490bc(state, w);
+            target = FindStateTwoBlockNodeByWord04(state, w);
         }
         if (target == 0) {
             return;
@@ -2335,7 +2335,7 @@ void ProcessBlockRequestMessage(Unk02048890M *p) {
     }
 }
 
-void func_020487c0(Unk02048120 *a, s32 b) {
+void ReallocBlockSessionBuffer(Unk02048120 *a, s32 b) {
     u32 c;
     s32 d;
     u32 e;
@@ -2388,8 +2388,8 @@ void ProcessBlockReceiveMessage(Unk020484b0 *a) {
         if (gBlockSession->mUnk_1c == 0) {
             return;
         }
-        func_020487c0(d, -1);
-        func_02048ed4(gBlockSession->mUnk_1c);
+        ReallocBlockSessionBuffer(d, -1);
+        ReallocBufferAndSendBlockMessage(gBlockSession->mUnk_1c);
         return;
     case 6:
         c->mUnk_24 = d->mUnk_000[b]->mUnk_04;
@@ -2398,7 +2398,7 @@ void ProcessBlockReceiveMessage(Unk020484b0 *a) {
         f = gBlockSession->mUnk_14(gBlockSession->mUnk_18, h, 0);
         OS_RestoreInterrupts(e);
         gBlockSession->mUnk_20 = f;
-        func_020487c0(d, gBlockSession->mUnk_24);
+        ReallocBlockSessionBuffer(d, gBlockSession->mUnk_24);
         d->mUnk_040[b] = gBlockSession->mUnk_20;
         TryRequestBlockData(1, 0x20000, d->mUnk_040, gBlockSession->mUnk_24, d->mUnk_080,
                             (u32) ProcessBlockReceiveMessage);
@@ -2417,7 +2417,7 @@ void ProcessBlockReceiveMessage(Unk020484b0 *a) {
             gBlockSession->mUnk_10(0);
             return;
         }
-        if (func_020494f8(2, 1, d->mUnk_b0c, 1) == 0) {
+        if (TrySendBlockMessage(2, 1, d->mUnk_b0c, 1) == 0) {
             HaltWithRegisters();
         }
         return;
@@ -2537,14 +2537,14 @@ void StartParentBlockSession(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, vo
         WBT_RegisterBlock((WBTBlockInfoList *) l->mUnk_004, 0x20000, (void *) gBlockRegisterZeroBytes, i->mUnk_20,
                           gBlockSession->mUnk_24, 0);
         i->mUnk_0c = 1;
-        func_02047cf0();
+        StartBlockReadThread();
         return;
     }
     OS_RestoreInterrupts(h);
 }
 
 
-void func_02048120(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), void *d) {
+void StartChildBlockSession(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), void *d) {
     u32 e;
     Unk0208b7c4 *f;
     Unk02048120 *g;
@@ -2582,7 +2582,7 @@ void func_02048120(u16 a, void (*b)(s32 a), void *(*c)(void *, s32, void *), voi
     OS_RestoreInterrupts(e);
 }
 
-void func_020480a4(void) {
+void StartBlockSessionRoleAndSendMp(void) {
     Unk0208b7c4 *a;
     Unk02048120 *b;
 
@@ -2631,7 +2631,7 @@ void StopBlockSession(void) {
             }
             func_02047f30_inline(e->mUnk_b00);
         } else {
-            func_02047cac();
+            JoinBlockReadThread();
         }
         WBT_End();
         WM_SetPortCallback(gBlockSession->mUnk_30, (void (*)(void *)) 0, NULL);
@@ -2643,28 +2643,28 @@ void StopBlockSession(void) {
     OS_RestoreInterrupts(b);
 }
 
-u32 func_02047f14(void) {
+u32 GetBlockSessionState(void) {
     if (gBlockSession != 0) {
         return gBlockSession->mUnk_0c;
     }
     return 0;
 }
 
-u32 func_02047ed4(void) {
+u32 GetBlockSessionMask3558OrZero(void) {
     if (gBlockSessionActive == 0 || gBlockSession->mUnk_00 == 0) {
         return 0;
     }
     return gBlockSession->mUnk_440.mUnk_3558;
 }
 
-void func_02047ea8(u32 a) {
+void SetBlockSessionMask3550SansBitZero(u32 a) {
     u32 s = OS_DisableInterrupts();
 
     gBlockSession->mUnk_440.mUnk_3550 = a & ~1;
     OS_RestoreInterrupts(s);
 }
 
-void func_02047e94(void) {
+void WakeBlockReadThread(void) {
     OS_WakeupThreadDirect(&gBlockReadThreadWork.mUnk_400);
 }
 
@@ -2701,13 +2701,13 @@ void WorkerBlockReadLoop(void *a) {
         } else {
             FS_CloseFile(&r->mUnk_38);
             s = OS_DisableInterrupts();
-            func_02048f3c(q, r);
+            MoveBlockNodeToFreeList(q, r);
             OS_RestoreInterrupts(s);
         }
     }
 }
 
-void func_02047cf0(void) {
+void StartBlockReadThread(void) {
     Unk0208c3c0 *const p = &gBlockReadThreadWork;
     p->mUnk_4c4 = 0;
     p->mUnk_4c0 = p->mUnk_4c4;
@@ -2716,7 +2716,7 @@ void func_02047cf0(void) {
     OS_WakeupThreadDirect(&p->mUnk_400);
 }
 
-void func_02047cac(void) {
+void JoinBlockReadThread(void) {
     u8 *p = (u8 *)&gBlockReadThreadWork;
 
     if (OS_IsThreadTerminated((OSThread *) (p + 0x400)) == 0) {
@@ -2734,7 +2734,7 @@ void ProcessIndicationMessage(u16 *a) {
     }
 }
 
-void *func_02047c0c(void *a, s32 b, void *c) {
+void *AllocOrFreeBlockSessionBuffer(void *a, s32 b, void *c) {
     u32 s;
 
     s = ExchangeHeapBits(gSavedCurrentHeap, 0x8000);
@@ -2749,12 +2749,12 @@ void *func_02047c0c(void *a, s32 b, void *c) {
     return c;
 }
 
-void func_02047c00(void) {
-    func_02047f14();
+void DiscardBlockSessionState(void) {
+    GetBlockSessionState();
 }
 
-u32 func_02047bdc(u8 *a) {
-    return func_02049b5c(a + 10) != 0;
+u32 HasChildWithMacAddress(u8 *a) {
+    return FindChildIndexByMacAddress(a + 10) != 0;
 }
 
 u32 TryInitWirelessWithTimeout(s32 a) {
@@ -2768,11 +2768,11 @@ u32 TryInitWirelessWithTimeout(s32 a) {
     gParticipantCount = 1;
     gUnreadClearedByWirelessInit = 0;
     gUnreadStoredMessageField = 0;
-    if (func_0204abc0() == 0) {
+    if (ClearWirelessSizesAndInitialize() == 0) {
         return 0;
     }
     if (a != 0) {
-        func_0204a960((s32) func_02047bdc);
+        SetConnectMessageCallback((s32) HasChildWithMacAddress);
     }
     if (WM_SetIndCallback((void (*)(void *)) ProcessIndicationMessage) != 0) {
         TryShutDownWireless();
@@ -2794,7 +2794,7 @@ u32 TryMeasureChannelAndShutDown(void) {
     u32 r = 0;
     u64 t;
 
-    if (func_0204abc0() == 0) {
+    if (ClearWirelessSizesAndInitialize() == 0) {
         return 0;
     }
     t = OS_GetTick();
@@ -2809,16 +2809,16 @@ u32 TryMeasureChannelAndShutDown(void) {
             goto L_done;
         }
     }
-    gParentChannelValue = func_0204ad28();
+    gParentChannelValue = PickChannelFromLowestMeasured();
     r = 1;
 L_done:
-    func_0204a7bc();
+    EndConnectionByConnectionKind();
     n = 1;
     t = OS_GetTick();
     while (GetWirelessState() != 1) {
         if (func_020473bc_inline(t)) {
             if (n != 0) {
-                func_0204a8b0();
+                ResetWirelessOrSetStateTen();
                 n--;
                 t = OS_GetTick();
             } else {
@@ -2863,7 +2863,7 @@ void InitParentSessionState(u64 a) {
     gWirelessEnabledFlag = 0;
 }
 
-void func_02047750(u16 *a) {
+void ClearMpParameterFlagIfSecondHalfwordZero(u16 *a) {
     if (a[1] == 0) {
         gMpParameterFlag = 0;
     }
@@ -2871,16 +2871,16 @@ void func_02047750(u16 *a) {
 
 u32 TrySetMpParameterClearingFlag(void) {
     if (gUsesBlockSession != 0) {
-        func_02047ea8(0);
+        SetBlockSessionMask3550SansBitZero(0);
     }
-    if (SetMpParameterWithFrequency((void (*)(void *)) func_02047750, 1) != 2) {
+    if (SetMpParameterWithFrequency((void (*)(void *)) ClearMpParameterFlagIfSecondHalfwordZero, 1) != 2) {
         return 0;
     } else {
         return 1;
     }
 }
 
-void func_020476ec(u16 *a) {
+void SetMpParameterFlagIfSecondHalfwordZero(u16 *a) {
     if (a[1] == 0) {
         gMpParameterFlag = 1;
     }
@@ -2888,9 +2888,9 @@ void func_020476ec(u16 *a) {
 
 u32 TrySetMpParameterRaisingFlag(void) {
     if (gUsesBlockSession != 0) {
-        func_02047ea8(func_02047ed4());
+        SetBlockSessionMask3550SansBitZero(GetBlockSessionMask3558OrZero());
     }
-    if (SetMpParameterWithFrequency((void (*)(void *)) func_020476ec, 0) != 2) {
+    if (SetMpParameterWithFrequency((void (*)(void *)) SetMpParameterFlagIfSecondHalfwordZero, 0) != 2) {
         return 0;
     } else {
         return 1;
@@ -2931,14 +2931,14 @@ u32 TryStartParentWithUserGameInfo(u32 a, u8 b, u32 c, u16 d) {
     }
     if (gUsesBlockSession != 0) {
         t = OS_GetTick();
-        while (SetMpParameterWithFrequency((void (*)(void *)) func_020476ec, 0) != 2) {
+        while (SetMpParameterWithFrequency((void (*)(void *)) SetMpParameterFlagIfSecondHalfwordZero, 0) != 2) {
             if (func_020473bc_inline(t)) {
                 TryShutDownWireless();
                 return 0;
             }
         }
-        StartParentBlockSession(1, (void (*)(s32 a)) func_02047c00, func_02047c0c, NULL, 0xfc, 0, 1);
-        func_02047ea8(0);
+        StartParentBlockSession(1, (void (*)(s32 a)) DiscardBlockSessionState, AllocOrFreeBlockSessionBuffer, NULL, 0xfc, 0, 1);
+        SetBlockSessionMask3550SansBitZero(0);
         t = OS_GetTick();
         while (GetMpParameterFlag() == 0) {
             if (func_020473bc_inline(t)) {
@@ -2946,9 +2946,9 @@ u32 TryStartParentWithUserGameInfo(u32 a, u8 b, u32 c, u16 d) {
                 return 0;
             }
         }
-        func_020480a4();
+        StartBlockSessionRoleAndSendMp();
         t = OS_GetTick();
-        while (func_02047f14() != 2) {
+        while (GetBlockSessionState() != 2) {
             if (func_020473bc_inline(t)) {
                 TryShutDownWireless();
                 return 0;
@@ -2990,7 +2990,7 @@ u32 TryStartParentScan(u32 a, u8 *b) {
     if (TryInitWirelessWithTimeout(0) == 0) {
         return 0;
     }
-    func_0204b9fc();
+    SetScanGameInfoCheckFlag();
     t = OS_GetTick();
     if (GetWirelessState() != 1) {
         do {
@@ -3016,13 +3016,13 @@ u32 TryConnectToParentEntryOrShutDown(u32 a) {
     u32 r;
 
     t = OS_GetTick();
-    if (func_0204b710() == 0) {
+    if (MoveWirelessStateTwoToThree() == 0) {
         do {
             if (func_02046644_inline(t)) {
                 TryShutDownWireless();
                 return 0;
             }
-        } while (func_0204b710() == 0);
+        } while (MoveWirelessStateTwoToThree() == 0);
     }
     for (;;) {
         r = GetWirelessState();
@@ -3047,8 +3047,8 @@ u32 TryConnectToParentEntryOrShutDown(u32 a) {
             }
             gLinkLevelAvailable = 1;
             if (gUsesBlockSession != 0) {
-                func_02048120(1, (void (*)(s32 a))func_02047c00, (void * (*)(void *, s32, void *))func_02047c0c, NULL);
-                func_020480a4();
+                StartChildBlockSession(1, (void (*)(s32 a))DiscardBlockSessionState, (void * (*)(void *, s32, void *))AllocOrFreeBlockSessionBuffer, NULL);
+                StartBlockSessionRoleAndSendMp();
             }
             return 1;
         }
@@ -3059,8 +3059,8 @@ u32 TryConnectToParentEntryOrShutDown(u32 a) {
     return 0;
 }
 
-u32 func_02046f9c(void) {
-    if (gUsesBlockSession == 0 || func_02047f14() == 2) {
+u32 IsBlockSessionUnusedOrStateTwo(void) {
+    if (gUsesBlockSession == 0 || GetBlockSessionState() == 2) {
         return 1;
     }
     return 0;
@@ -3100,14 +3100,14 @@ u32 TryShutDownWireless(void) {
     u32 n;
 
     if (gWirelessSessionActive != 0) {
-        func_0204a7bc();
+        EndConnectionByConnectionKind();
         n = 1;
         t = OS_GetTick();
         if (GetWirelessState() != 1) {
             do {
                 if (func_02046644_inline(t)) {
                     if (n != 0) {
-                        func_0204a8b0();
+                        ResetWirelessOrSetStateTen();
                         n--;
                         t = OS_GetTick();
                     } else {
@@ -3171,7 +3171,7 @@ u32 GetParticipantCount(void) {
 }
 
 u16 GetOwnParticipantIndex(void) {
-    return func_0204a76c();
+    return GetConnectMessageValue();
 }
 
 u32 GetLinkLevel(void) {
@@ -3189,7 +3189,7 @@ u32 IsWirelessState8To10(void) {
 }
 
 u32 GetParticipantBitMask(void) {
-    return func_0204afdc();
+    return GetIndexBitMask();
 }
 
 u32 TryClearEntryFlag(void) {
@@ -3225,24 +3225,24 @@ u32 AdvanceMultiBootParentSession(u32 a) {
                 EndMultiBootToIdle();
                 gUsesBlockSession = 0;
             }
-            if (func_02049d80(2) != 0 || func_02049d80(3) != 0 || func_02049d80(4) != 0) {
+            if (GetParentStateFieldByIndex(2) != 0 || GetParentStateFieldByIndex(3) != 0 || GetParentStateFieldByIndex(4) != 0) {
                 if (a == 3) {
-                    func_0204a230();
+                    SetParentStateThreeDropStageOneChildren();
                 }
             }
             break;
         case 3:
             gLinkLevelAvailable = 1;
             if (AreMultiBootChildrenBootable() != 0) {
-                func_0204a0ec();
-            } else if (func_02049d80(2) == 0 && func_02049d80(3) == 0 && func_02049d80(4) == 0) {
+                ApplyPairThreeToMask0aChildren();
+            } else if (GetParentStateFieldByIndex(2) == 0 && GetParentStateFieldByIndex(3) == 0 && GetParentStateFieldByIndex(4) == 0) {
                 EndMultiBootToIdle();
                 gUsesBlockSession = 0;
             }
             break;
         case 4:
             gLinkLevelAvailable = 1;
-            if (func_02049d80(5) == 0 && func_02049d80(4) == 0) {
+            if (GetParentStateFieldByIndex(5) == 0 && GetParentStateFieldByIndex(4) == 0) {
                 EndMultiBootToIdle();
                 gUsesBlockSession = 0;
             }
@@ -3295,7 +3295,7 @@ u8 *FindChildMacAddressUnlessStage0Or1(u32 a) {
     u8 *p;
 
     if (r != 0 && r != 1) {
-        p = func_02049b20(a);
+        p = GetChildMacAddress(a);
         if (p == 0) {
             return 0;
         }

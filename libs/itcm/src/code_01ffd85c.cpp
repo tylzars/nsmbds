@@ -46,15 +46,15 @@ void StartDmaTransferAndChannel0DummyWithoutIrqDisable(u32 channelIndex, u32 sou
     reg_MI_DMA0SAD;
 }
 
-void func_01ffda6c(void) {
+void WaitForResetThenReadCardAndBoot(void) {
     while (OSi_IsResetOccurred == 0) {
     }
     reg_OS_IME = 0;
-    func_01ffd98c();
+    ReadHeaderAndTwoRegionsFromCard();
     OSi_DoBoot();
 }
 
-void func_01ffd98c(void) {
+void ReadHeaderAndTwoRegionsFromCard(void) {
     u32 a;
     u32 b;
     u32 c;
@@ -66,7 +66,7 @@ void func_01ffd98c(void) {
     u32 i;
     a = *((u32 *) 0x027ffc2c);
     if (a >= 0x8000) {
-        func_01ffd85c(a, (u8 *) 0x027ffe00, 0x160);
+        ReadCardBlocksToBuffer(a, (u8 *) 0x027ffe00, 0x160);
     }
     b = *((u32 *) 0x027ffe20);
     c = *((u32 *) 0x027ffe28);
@@ -76,7 +76,7 @@ void func_01ffd98c(void) {
     g = *((u32 *) 0x027ffe3c);
     h = OS_DisableInterrupts();
     DC_StoreAll();
-    func_02065c44();
+    InvalidateEntireDataCache();
     OS_RestoreInterrupts(h);
     IC_InvalidateAll();
     DC_WaitWriteBufferEmpty();
@@ -88,11 +88,11 @@ void func_01ffd98c(void) {
         d -= i;
         b = 0x8000;
     }
-    func_01ffd85c(b, (u8 *) c, d);
-    func_01ffd85c(e, (u8 *) f, g);
+    ReadCardBlocksToBuffer(b, (u8 *) c, d);
+    ReadCardBlocksToBuffer(e, (u8 *) f, g);
 }
 
-void func_01ffd85c(u32 a, u8 *b, s32 c) {
+void ReadCardBlocksToBuffer(u32 a, u8 *b, s32 c) {
     u32 d;
     s32 e;
     u32 f;

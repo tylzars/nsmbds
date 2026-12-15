@@ -9,7 +9,7 @@ typedef struct Unk0207e614F Unk0207e614F;
 extern "C" {
 #endif
 
-void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c);
+void RunCodeStreamCallbacks(Unk0207e614 *a, Unk0207e614F *b, u8 *c);
 
 #ifdef __cplusplus
 }

@@ -86,7 +86,7 @@ void NNS_SndPlayerPause(NNSSndHandle *a, s32 b) {
     NNSi_SndPlayerPause(a->mPlayer, b);
 }
 
-void func_0205dd5c(s32 a) {
+void SetAllPriorityListPlayersPaused(s32 a) {
     NNSSndSeqPlayer *p = NNS_FndGetNextListObject(&sPrioList, 0);
     NNSSndSeqPlayer *n;
 

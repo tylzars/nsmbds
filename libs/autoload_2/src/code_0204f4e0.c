@@ -114,7 +114,7 @@ void SPLManager_DoDraw(SPLManager *mgr) {
     }
 }
 
-void func_0204fd18(SPLManager *a, ParticleEmitter *b, ParticleList *c) {
+void EmitParticlesWithManagerArg(SPLManager *a, ParticleEmitter *b, ParticleList *c) {
     SPLEmitter_EmitParticles((Unk020539c4 *) b, c, a->mUnk_44);
 }
 

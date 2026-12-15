@@ -2819,15 +2819,15 @@ void ScrollingBackground::StopDmaAndFreeBuffers() {
         mBufferIndex = 0;
     }
     if (mFirstLineBuffer != NULL) {
-        func_0204c0ac(mFirstLineBuffer);
+        ForwardFreeToCurrentHeap(mFirstLineBuffer);
         mFirstLineBuffer = NULL;
     }
     if (mSecondLineBuffer != NULL) {
-        func_0204c0ac(mSecondLineBuffer);
+        ForwardFreeToCurrentHeap(mSecondLineBuffer);
         mSecondLineBuffer = NULL;
     }
     if (mTileData != NULL) {
-        func_0204c0ac(mTileData);
+        ForwardFreeToCurrentHeap(mTileData);
         mTileData = NULL;
     }
 }

@@ -27,7 +27,7 @@ public:
     BOOL DrawModel();
     BOOL TryInitModelAndAnimationByKind(s32 kind);
     static void *operator new(unsigned long size) {
-        return func_0204c0d0(size);
+        return ForwardAllocFromCurrentHeap(size);
     }
     static void operator delete(void *memory) {
         ::operator delete(memory);

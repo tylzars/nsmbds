@@ -1,19 +1,19 @@
     .text
-    .extern func_0207dd68
+    .extern CompareDoublesOrderedFlagsZeroAdd
     .arm
 
-// Entry to func_0207dd68 past its NaN tests.
-    .global func_0207ddfc
-    .type func_0207ddfc, @function
-func_0207ddfc:
+// Entry to CompareDoublesOrderedFlagsZeroAdd past its NaN tests.
+    .global CompareDoublesZeroAddNoNanTest
+    .type CompareDoublesZeroAddNoNanTest, @function
+CompareDoublesZeroAddNoNanTest:
     // func_0207dd68_compare
-    b func_0207dd68+0x14
-    .size func_0207ddfc, . - func_0207ddfc
+    b CompareDoublesOrderedFlagsZeroAdd+0x14
+    .size CompareDoublesZeroAddNoNanTest, . - CompareDoublesZeroAddNoNanTest
 
 // Double unordered test: 1 when either argument is a NaN, else 0.
-    .global func_0207de00
-    .type func_0207de00, @function
-func_0207de00:
+    .global DoublesAreUnordered
+    .type DoublesAreUnordered, @function
+DoublesAreUnordered:
     // ip = 0x00200000: cmn ip, hi << 1 carries when the exponent is all ones (infinity or NaN)
     mov ip, #2097152
     // a's exponent all ones?
@@ -45,12 +45,12 @@ func_0207de00_check_b_nan:
     movhi r0, #1
     bxhi lr
     b func_0207de00_ordered
-    .size func_0207de00, . - func_0207de00
+    .size DoublesAreUnordered, . - DoublesAreUnordered
 
 // Double ordered test: 0 when either argument is a NaN, else 1.
-    .global func_0207de50
-    .type func_0207de50, @function
-func_0207de50:
+    .global DoublesAreOrdered
+    .type DoublesAreOrdered, @function
+DoublesAreOrdered:
     // ip = 0x00200000: cmn ip, hi << 1 carries when the exponent is all ones (infinity or NaN)
     mov ip, #2097152
     // a's exponent all ones?
@@ -82,4 +82,4 @@ func_0207de50_check_b_nan:
     movhi r0, #0
     bxhi lr
     b func_0207de50_ordered
-    .size func_0207de50, . - func_0207de50
+    .size DoublesAreOrdered, . - DoublesAreOrdered

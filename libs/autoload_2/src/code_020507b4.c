@@ -14,7 +14,7 @@
 
 void (*gSplPlaneDrawFunctions[2])(s32 a, s32 b, s32 c, s32 d) = {SPLUtil_DrawXYPlane, SPLUtil_DrawXZPlane};
 void (*gSplRotateFunctions[3])(s32 a, s32 b, MtxFx43 *c) = {SPLUtil_RotateY, SPLUtil_RotateXYZ,
-                                                      (void (*)(s32, s32, MtxFx43 *)) func_02053484};
+                                                      (void (*)(s32, s32, MtxFx43 *)) RotateAroundFlagSelectedAxis};
 
 static inline void func_02050aa4_inline3(s32 x, s32 y, s32 z) {
     reg_G3_MTX_SCALE = x;

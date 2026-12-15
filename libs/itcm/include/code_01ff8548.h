@@ -13,7 +13,7 @@ void OS_WakeupThread(OSThreadQueue *queue);
 OSThread *OSi_RemoveLinkFromQueue(OSThreadQueue *queue);
 void OSi_RescheduleThread(void);
 OSThread *OS_SelectThread(void);
-void func_01ff8714(OSThreadQueue *a);
+void ClearFirstWord(OSThreadQueue *a);
 
 #ifdef __cplusplus
 }

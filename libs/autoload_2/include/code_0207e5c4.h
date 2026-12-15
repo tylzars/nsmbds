@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-u8 *func_0207e5c4(u8 *a);
+u8 *SkipExceptionRecordHeader(u8 *a);
 
 #ifdef __cplusplus
 }

@@ -71,24 +71,24 @@ typedef struct Unk02049db4 {
     /* 0a */ u8 mUnk_0a[6];
 } Unk02049db4;
 
-BOOL func_020494f8(u8 a, u16 b, u32 c, s32 d);
+BOOL TrySendBlockMessage(u8 a, u16 b, u32 c, s32 d);
 void ProcessSendBytesMessage(Unk02049578 *a);
 u32 ReloadRomArchiveFromBlock(u32 *a);
 void ReadHeaderRangesIntoBlock(FSFile *a, s32 b);
 s32 ProcessRomArchiveCommand(FSFile *a, u32 b);
 s32 ReloadRomArchiveWriteCallback(FSArchive *a, const void *b, u32 c, u32 d);
 s32 FSi_ReadMemoryCore(FSArchive *archive, void *dst, u32 pos, u32 size);
-u8 *func_02049b20(u32 a);
-u16 func_02049b5c(u8 *a);
+u8 *GetChildMacAddress(u32 a);
+u16 FindChildIndexByMacAddress(u8 *a);
 u8 *FindChildRecord(u32 childIndex);
 s32 GetChildStage(u32 childIndex);
-u16 func_02049d80(u32 a);
+u16 GetParentStateFieldByIndex(u32 a);
 u16 GetMultiBootParentState(void);
 void SetMultiBootParentState(u16 state);
 void ProcessMultiBootParentState(u32 a, u32 b, Unk02049db4 *c);
-void func_0204a090(void);
+void EndMultiBootIfStateFourMasksMatch(void);
 void EndMultiBootToIdle(void);
-void func_0204a0ec(void);
+void ApplyPairThreeToMask0aChildren(void);
 
 #ifdef __cplusplus
 }

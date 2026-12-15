@@ -557,15 +557,15 @@ void TileMapView::FreeBuffersAndLoadBgPalettes() {
     BackgroundEntry *backgroundEntry;
 
     if (gFirstPaletteTable != NULL) {
-        func_0204c0ac(gFirstPaletteTable);
+        ForwardFreeToCurrentHeap(gFirstPaletteTable);
         gFirstPaletteTable = NULL;
     }
     if (gPaletteCycleTable != NULL) {
-        func_0204c0ac(gPaletteCycleTable);
+        ForwardFreeToCurrentHeap(gPaletteCycleTable);
         gPaletteCycleTable = NULL;
     }
     if (gSecondPaletteTable != NULL) {
-        func_0204c0ac(gSecondPaletteTable);
+        ForwardFreeToCurrentHeap(gSecondPaletteTable);
         gSecondPaletteTable = NULL;
     }
     paletteBuffer = BG2_SCR_U8();
@@ -1109,63 +1109,63 @@ s32 TileMapViewProcess::Release() {
     }
     gBgScrollModeBits = 0;
     if (gFirstBg1LineScrollBuffer != NULL) {
-        func_0204c0ac(gFirstBg1LineScrollBuffer);
+        ForwardFreeToCurrentHeap(gFirstBg1LineScrollBuffer);
         gFirstBg1LineScrollBuffer = NULL;
     }
     if (gSecondBg1LineScrollBuffer != NULL) {
-        func_0204c0ac(gSecondBg1LineScrollBuffer);
+        ForwardFreeToCurrentHeap(gSecondBg1LineScrollBuffer);
         gSecondBg1LineScrollBuffer = NULL;
     }
     if (gFirstBg3LineScrollBuffer != NULL) {
-        func_0204c0ac(gFirstBg3LineScrollBuffer);
+        ForwardFreeToCurrentHeap(gFirstBg3LineScrollBuffer);
         gFirstBg3LineScrollBuffer = NULL;
     }
     if (gSecondBg3LineScrollBuffer != NULL) {
-        func_0204c0ac(gSecondBg3LineScrollBuffer);
+        ForwardFreeToCurrentHeap(gSecondBg3LineScrollBuffer);
         gSecondBg3LineScrollBuffer = NULL;
     }
     if (gSavedBg3ScreenBySlot[0] != NULL) {
-        func_0204c0ac(gSavedBg3ScreenBySlot[0]);
+        ForwardFreeToCurrentHeap(gSavedBg3ScreenBySlot[0]);
         gSavedBg3ScreenBySlot[0] = NULL;
     }
     if (gSavedBg3ScreenBySlot[1] != NULL) {
-        func_0204c0ac(gSavedBg3ScreenBySlot[1]);
+        ForwardFreeToCurrentHeap(gSavedBg3ScreenBySlot[1]);
         gSavedBg3ScreenBySlot[1] = NULL;
     }
     for (i = 0; i < 128; i++) {
         if (gTilePages[i] != NULL) {
-            func_0204c0ac(gTilePages[i]);
+            ForwardFreeToCurrentHeap(gTilePages[i]);
         }
         gTilePages[i] = NULL;
         if (i >= 6) {
             if (gAttributePages[i] != NULL) {
-                func_0204c0ac(gAttributePages[i]);
+                ForwardFreeToCurrentHeap(gAttributePages[i]);
             }
             gAttributePages[i] = NULL;
         }
     }
     if (gTileFlagTable != NULL) {
-        func_0204c0ac(gTileFlagTable);
+        ForwardFreeToCurrentHeap(gTileFlagTable);
         gTileFlagTable = NULL;
     }
     if (gTileImageFileBuffer != NULL) {
-        func_0204c0ac(gTileImageFileBuffer);
+        ForwardFreeToCurrentHeap(gTileImageFileBuffer);
         gTileImageFileBuffer = NULL;
     }
     if (gNeverAssignedBuffer != NULL) {
-        func_0204c0ac(gNeverAssignedBuffer);
+        ForwardFreeToCurrentHeap(gNeverAssignedBuffer);
         gNeverAssignedBuffer = NULL;
     }
     if (gFirstPaletteTable != NULL) {
-        func_0204c0ac(gFirstPaletteTable);
+        ForwardFreeToCurrentHeap(gFirstPaletteTable);
         gFirstPaletteTable = NULL;
     }
     if (gPaletteCycleTable != NULL) {
-        func_0204c0ac(gPaletteCycleTable);
+        ForwardFreeToCurrentHeap(gPaletteCycleTable);
         gPaletteCycleTable = NULL;
     }
     if (gSecondPaletteTable != NULL) {
-        func_0204c0ac(gSecondPaletteTable);
+        ForwardFreeToCurrentHeap(gSecondPaletteTable);
         gSecondPaletteTable = NULL;
     }
     return 1;
@@ -1432,7 +1432,7 @@ s32 TileMapViewProcess::AdvanceOnExecute() {
         return 1;
     }
     if (mMirrorBuffer != NULL) {
-        func_0204c0ac(mMirrorBuffer);
+        ForwardFreeToCurrentHeap(mMirrorBuffer);
         mMirrorBuffer = NULL;
     }
     {

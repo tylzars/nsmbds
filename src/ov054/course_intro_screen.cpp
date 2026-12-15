@@ -125,7 +125,7 @@ s32 CourseIntroScreen::TryInitOnCreate() {
     LoadCompressedFileInto(FILE_UISTUDIO_D_2D_UI_O_1P_COURSE_IN_DEMO_O_U_NCL_BIN, paletteBuffer);
     FlushCacheRangeOrAll(paletteBuffer, 0x200);
     GX_LoadOBJPltt(paletteBuffer, 0, 0x200);
-    func_0204c0ac(paletteBuffer);
+    ForwardFreeToCurrentHeap(paletteBuffer);
     GXS_LoadBGPltt(gCourseIntroSubBgPalette, 0, 2);
     mStartTick = OS_GetTick();
     gScreenTransitionHolder.mScreenTransition.DisableSubScreenBothSlots();

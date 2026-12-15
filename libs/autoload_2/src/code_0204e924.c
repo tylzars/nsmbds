@@ -78,7 +78,7 @@ ParticleEmitter *SPLManager_CreateEmitterWithCallback(SPLManager *mgr, s32 resou
 }
 
 void EmitParticlesFromManagerList(SPLManager *a, ParticleEmitter *b) {
-    func_0204fd18(a, b, &a->mUnk_1c);
+    EmitParticlesWithManagerArg(a, b, &a->mUnk_1c);
 }
 
 void InitSoundAndCreateHeap(void *a, s32 b) {
@@ -88,7 +88,7 @@ void InitSoundAndCreateHeap(void *a, s32 b) {
 }
 
 void InitSoundFromFileArchive(void) {
-    func_0204ef5c();
+    InitFileSoundState();
 }
 
 void InitSoundArcOnMemoryAndSlots(u8 *a) {
@@ -131,7 +131,7 @@ s32 LoadSeqAndSaveHeapState(s32 a) {
     return r;
 }
 
-void func_0204ef5c(void) {
+void InitFileSoundState(void) {
     s32 i;
     u32 *handles;
     SeqArcSlot *p;
@@ -157,7 +157,7 @@ void func_0204ef5c(void) {
     gSeqStartDelayCount = -1;
     gSoundCharacterIndex = 0;
     gTrackMuteFlag = 0;
-    func_0205f0c0(&gFileSndArc, gSoundDataPathPtr, gSndHeap, 1);
+    OpenAndSetupSoundArchiveFile(&gFileSndArc, gSoundDataPathPtr, gSndHeap, 1);
     NNS_SndArcPlayerSetup(gSndHeap);
     if (gSoundSetupDone != 0) {
         gCurrentSoundArchive = NNS_SndArcSetCurrent(&gOnMemorySndArc);
@@ -227,7 +227,7 @@ s32 LoadSoundGroupUnlessCurrent(s32 a) {
     }
     r = 1;
     if (gSndHeap != 0) {
-        r = func_0204ecbc(a);
+        r = LoadSoundGroupWithCharacterGroups(a);
     }
     if (r != 0) {
         gLoadedSoundGroup = a;
@@ -235,7 +235,7 @@ s32 LoadSoundGroupUnlessCurrent(s32 a) {
     return r;
 }
 
-s32 func_0204ecbc(s32 a) {
+s32 LoadSoundGroupWithCharacterGroups(s32 a) {
     if (a != 0 && a != 6 && a != 36 && a != 46 && a != 5 && a != 47 && a != 48 && a != 51 && a != 52) {
         if (gSoundCharacterIndex != 0) {
             NNS_SndArcLoadGroup(52, gSndHeap);
@@ -295,17 +295,17 @@ void UpdateSoundPlayers(void) {
     }
 
     if (gArc29Seq40StartedFlag != 0) {
-        if (func_0204e304(29, 40) == 0) {
+        if (FindPlayingSeqArcSlot(29, 40) == 0) {
             SetAndMovePlayerVolume(0x7f, 30);
             gArc29Seq40StartedFlag = 0;
         }
     }
     if (gArc25Seq10StartedFlagUpdateOnly != 0) {
-        if (func_0204e304(25, 11) == 0) {
+        if (FindPlayingSeqArcSlot(25, 11) == 0) {
             gArc25Seq10StartedFlagUpdateOnly = 0;
         }
     } else if (gArc25Seq11StartedFlag != 0) {
-        if (func_0204e304(25, 11) == 0) {
+        if (FindPlayingSeqArcSlot(25, 11) == 0) {
             SetAndMovePlayerVolume(0x7f, 30);
             gArc25Seq10StartedFlagStartAndUpdate = 0;
             gArc25Seq11StartedFlag = 0;

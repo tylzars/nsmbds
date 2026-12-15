@@ -31,7 +31,7 @@ void RunListNodeCallbacks(void) {
     }
 }
 
-Unk0207e614E *func_0207fbf0(Unk0207e614E *a, s32 b, u32 c) {
+Unk0207e614E *FindRecordCoveringAddress(Unk0207e614E *a, s32 b, u32 c) {
     s32 lo;
     s32 hi;
     s32 m;
@@ -53,7 +53,7 @@ Unk0207e614E *func_0207fbf0(Unk0207e614E *a, s32 b, u32 c) {
     return 0;
 }
 
-void func_0207fae0(u32 a, Unk0207e614F *b) {
+void FindExceptionRecordForAddress(u32 a, Unk0207e614F *b) {
     u32 c;
     u32 d;
     u32 e[3];
@@ -66,7 +66,7 @@ void func_0207fae0(u32 a, Unk0207e614F *b) {
     if (__FindExceptionTable(b, a) == 0) {
         return;
     }
-    p = func_0207fbf0(b->mUnk_0c, b->mUnk_10 - b->mUnk_0c, a);
+    p = FindRecordCoveringAddress(b->mUnk_0c, b->mUnk_10 - b->mUnk_0c, a);
     if (p == 0) {
         return;
     }
@@ -77,15 +77,15 @@ void func_0207fae0(u32 a, Unk0207e614F *b) {
     }
     b->mUnk_00 = p->mUnk_00;
     c = a - p->mUnk_00;
-    q = func_0207e5c4(b->mUnk_04);
+    q = SkipExceptionRecordHeader(b->mUnk_04);
     d = 0;
     for (;;) {
-        q = func_0207e7e8(q, &e[0]);
+        q = ReadUnsignedVariableLengthValue(q, &e[0]);
         if (e[0] == 0) {
             return;
         }
-        q = func_0207e7e8(q, &e[1]);
-        q = func_0207e7e8(q, &e[2]);
+        q = ReadUnsignedVariableLengthValue(q, &e[1]);
+        q = ReadUnsignedVariableLengthValue(q, &e[2]);
         f = d + e[0];
         if (c < f) {
             return;
@@ -98,7 +98,7 @@ void func_0207fae0(u32 a, Unk0207e614F *b) {
     b->mUnk_08 = b->mUnk_04 + e[2];
 }
 
-u8 func_0207fac4(Unk0207f730 *a) {
+u8 GetCurrentCode(Unk0207f730 *a) {
     return a->mUnk_00.mUnk_08 != 0 ? *a->mUnk_00.mUnk_08 & 0x1f : 0;
 }
 
@@ -106,7 +106,7 @@ static inline u8 func_0207f730_inline(Unk0207f730 *a) {
     return *a->mUnk_00.mUnk_08 & 0x1f;
 }
 
-u8 func_0207f730(Unk0207f730 *a) {
+u8 AdvanceToNextCode(Unk0207f730 *a) {
     u32 s[40];
     u8 *p;
     u8 *q;
@@ -117,11 +117,11 @@ u8 func_0207f730(Unk0207f730 *a) {
     for (;;) {
         p = a->mUnk_00.mUnk_08;
         if (p == 0 || (*p & 0x80) != 0) {
-            func_0207fae0(func_0207e6b4(c, &a->mUnk_00), &a->mUnk_00);
+            FindExceptionRecordForAddress(RestoreFrameRegistersFromStack(c, &a->mUnk_00), &a->mUnk_00);
             if (a->mUnk_00.mUnk_04 == 0) {
                 CTRDG_EraseAgbFlashChip();
             }
-            func_0207e614(c, &a->mUnk_00);
+            ParseExceptionFrameRecord(c, &a->mUnk_00);
             if (a->mUnk_00.mUnk_08 == 0) {
                 continue;
             }
@@ -143,8 +143,8 @@ u8 func_0207f730(Unk0207f730 *a) {
                 break;
             case 5:
                 q = ReadSignedVariableLengthValue(p + 1, &s[4]);
-                q = func_0207e7e8(q, &s[5]);
-                q = func_0207e7e8(q, &s[6]);
+                q = ReadUnsignedVariableLengthValue(q, &s[5]);
+                q = ReadUnsignedVariableLengthValue(q, &s[6]);
                 a->mUnk_00.mUnk_08 = q + 4;
                 break;
             case 6:
@@ -166,8 +166,8 @@ u8 func_0207f730(Unk0207f730 *a) {
             case 9:
                 q = ReadSignedVariableLengthValue(p + 1, &s[14]);
                 q = ReadSignedVariableLengthValue(q, &s[15]);
-                q = func_0207e7e8(q, &s[16]);
-                q = func_0207e7e8(q, &s[17]);
+                q = ReadUnsignedVariableLengthValue(q, &s[16]);
+                q = ReadUnsignedVariableLengthValue(q, &s[17]);
                 a->mUnk_00.mUnk_08 = q + 4;
                 break;
             case 10:
@@ -180,7 +180,7 @@ u8 func_0207f730(Unk0207f730 *a) {
                 a->mUnk_00.mUnk_08 = q + 4;
                 break;
             case 12:
-                q = func_0207e7e8(p + 5, &s[21]);
+                q = ReadUnsignedVariableLengthValue(p + 5, &s[21]);
                 q = ReadSignedVariableLengthValue(q, &s[22]);
                 a->mUnk_00.mUnk_08 = q;
                 break;
@@ -189,8 +189,8 @@ u8 func_0207f730(Unk0207f730 *a) {
                 a->mUnk_00.mUnk_08 = q;
                 break;
             case 15:
-                q = func_0207e7e8(p + 1, &s[24]);
-                q = func_0207e7e8(q, &s[25]);
+                q = ReadUnsignedVariableLengthValue(p + 1, &s[24]);
+                q = ReadUnsignedVariableLengthValue(q, &s[25]);
                 q = ReadSignedVariableLengthValue(q, &s[26]);
                 a->mUnk_00.mUnk_08 = q + s[24] * 4;
                 break;
@@ -211,7 +211,7 @@ u8 func_0207f730(Unk0207f730 *a) {
             case 18:
                 q = ReadSignedVariableLengthValue(p + 1, &s[35]);
                 q = ReadSignedVariableLengthValue(q + 1, &s[36]);
-                q = func_0207e7e8(q, &s[37]);
+                q = ReadUnsignedVariableLengthValue(q, &s[37]);
                 a->mUnk_00.mUnk_08 = q + 4;
                 break;
             case 19:

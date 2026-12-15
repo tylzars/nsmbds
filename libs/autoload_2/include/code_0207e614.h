@@ -43,8 +43,8 @@ typedef struct Unk0207e614 {
     /* 1c */ Unk0207e614R mUnk_1c;
 } Unk0207e614;
 
-u32 func_0207e6b4(Unk0207e614 *a, Unk0207e614F *b);
-void func_0207e614(Unk0207e614 *a, Unk0207e614F *b);
+u32 RestoreFrameRegistersFromStack(Unk0207e614 *a, Unk0207e614F *b);
+void ParseExceptionFrameRecord(Unk0207e614 *a, Unk0207e614F *b);
 
 #ifdef __cplusplus
 }

@@ -3,7 +3,7 @@
 #include "code_02056714.h"
 
 
-u32 func_02056694(NNSFndHeapHandle a, void *b, u32 c) {
+u32 ResizeFrameHeapHeadBlock(NNSFndHeapHandle a, void *b, u32 c) {
     NNSiFndFrmHeapHead *d;
     u8 *e;
     u8 *f;

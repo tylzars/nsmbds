@@ -1,11 +1,11 @@
     .text
-    .extern func_0207e954
+    .extern ContinueRethrowFromSavedFrame
     .arm
 
 // Restores r4-r11 and sp from the block at r0, lowers sp by one of its words and continues at r2.
-    .global func_0207e548
-    .type func_0207e548, @function
-func_0207e548:
+    .global RestoreSavedRegistersAndJump
+    .type RestoreSavedRegistersAndJump, @function
+RestoreSavedRegistersAndJump:
     // take back r4-r11 and sp
     ldr r4, [r0, #44]
     ldr r5, [r0, #48]
@@ -20,9 +20,9 @@ func_0207e548:
     ldr ip, [r0, #100]
     sub sp, sp, ip
     mov pc, r2
-    .size func_0207e548, . - func_0207e548
+    .size RestoreSavedRegistersAndJump, . - RestoreSavedRegistersAndJump
 
-// Saves r4-r11, sp and the return address in a block on the stack and continues in func_0207e954 with its address.
+// Saves r4-r11, sp and the return address in a block on the stack and continues in ContinueRethrowFromSavedFrame with its address.
     .global __rethrow
     .type __rethrow, @function
 __rethrow:
@@ -49,5 +49,5 @@ __rethrow:
     str ip, [sp, #8]
     // go on with the saved block as the argument; the block stays on the stack
     mov r0, sp
-    b func_0207e954
+    b ContinueRethrowFromSavedFrame
     .size __rethrow, . - __rethrow

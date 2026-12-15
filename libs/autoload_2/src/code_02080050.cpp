@@ -18,7 +18,7 @@ extern "C" void __cxa_vec_ctor(u8 *a, u32 b, u32 c, void (*d)(void *), void (*e)
                 p += c;
             } while (--b != 0);
         } catch (...) {
-            func_020801c4((u32) a, (u32) p, c, (void (*)(u32)) e);
+            CallOnRangeBackwards((u32) a, (u32) p, c, (void (*)(u32)) e);
             throw;
         }
         return;

@@ -117,7 +117,7 @@ void SPLUtil_DrawXZPlane(s32 texCoordU, s32 texCoordV, s32 centerX, s32 centerZ)
     reg_G3_END_VTXS = 0;
 }
 
-void func_02053484(s32 a, s32 b, Unk02053484 *c) {
+void RotateAroundFlagSelectedAxis(s32 a, s32 b, Unk02053484 *c) {
     Vec3 d;
     u32 e;
 

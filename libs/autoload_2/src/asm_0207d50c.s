@@ -2,9 +2,9 @@
     .arm
 
 // Float three-way compare: 0 equal, 1 less, 2 greater, 3 unordered.
-    .global func_0207d50c
-    .type func_0207d50c, @function
-func_0207d50c:
+    .global CompareFloatsThreeWay
+    .type CompareFloatsThreeWay, @function
+CompareFloatsThreeWay:
     // r3 = 0xff000000: a float shifted left by one is above this only when it is a NaN
     mov r3, #-16777216
     // is a a NaN? (carry clear: yes)
@@ -28,12 +28,12 @@ func_0207d50c:
     movlt r0, #1
     movgt r0, #2
     bx lr
-    .size func_0207d50c, . - func_0207d50c
+    .size CompareFloatsThreeWay, . - CompareFloatsThreeWay
 
-// Float three-way compare like func_0207d50c, with the two NaN tests merged (cmpcs).
-    .global func_0207d554
-    .type func_0207d554, @function
-func_0207d554:
+// Float three-way compare like CompareFloatsThreeWay, with the two NaN tests merged (cmpcs).
+    .global CompareFloatsThreeWayMerged
+    .type CompareFloatsThreeWayMerged, @function
+CompareFloatsThreeWayMerged:
     // r3 = 0xff000000: a float shifted left by one is above this only when it is a NaN
     mov r3, #-16777216
     // is a a NaN? (carry clear: yes)
@@ -55,7 +55,7 @@ func_0207d554:
     movlt r0, #1
     movgt r0, #2
     bx lr
-    .size func_0207d554, . - func_0207d554
+    .size CompareFloatsThreeWayMerged, . - CompareFloatsThreeWayMerged
 
 // Float a != b: 1 when unordered or different, 0 when equal (+0 and -0 equal).
     .global _fneq
@@ -112,9 +112,9 @@ _feq:
     .size _feq, . - _feq
 
 // Float equality into the Z flag; unordered sets ne (movs r2, #1).
-    .global func_0207d60c
-    .type func_0207d60c, @function
-func_0207d60c:
+    .global CompareFloatsEqualFlags
+    .type CompareFloatsEqualFlags, @function
+CompareFloatsEqualFlags:
     // r3 = 0xff000000: a float shifted left by one is above this only when it is a NaN
     mov r3, #-16777216
     // is a a NaN? (carry clear: yes)
@@ -138,7 +138,7 @@ func_0207d60c_compare:
     // compare the converted values
     cmp r0, r1
     bx lr
-    .size func_0207d60c, . - func_0207d60c
+    .size CompareFloatsEqualFlags, . - CompareFloatsEqualFlags
 
 // Float a < b: 1 or 0, 0 when unordered.
     .global _fls
@@ -193,9 +193,9 @@ _fleq:
     .size _fleq, . - _fleq
 
 // Float ordered compare into the flags; unordered sets the flags with adds (0xff000000 + 0x10000000).
-    .global func_0207d6bc
-    .type func_0207d6bc, @function
-func_0207d6bc:
+    .global CompareFloatsOrderedFlags
+    .type CompareFloatsOrderedFlags, @function
+CompareFloatsOrderedFlags:
     // r3 = 0xff000000: a float shifted left by one is above this only when it is a NaN
     mov r3, #-16777216
     // is a a NaN? (carry clear: yes)
@@ -222,7 +222,7 @@ func_0207d6bc_compare:
 func_0207d6bc_sign_set:
     cmp r1, r0
     bx lr
-    .size func_0207d6bc, . - func_0207d6bc
+    .size CompareFloatsOrderedFlags, . - CompareFloatsOrderedFlags
 
 // Float a > b: 1 or 0, 0 when unordered.
     .global _fgr
@@ -277,9 +277,9 @@ _fgeq:
     .size _fgeq, . - _fgeq
 
 // Float ordered compare into the flags; unordered returns the flags of the NaN test.
-    .global func_0207d778
-    .type func_0207d778, @function
-func_0207d778:
+    .global CompareFloatsOrderedFlagsKeepNanTest
+    .type CompareFloatsOrderedFlagsKeepNanTest, @function
+CompareFloatsOrderedFlagsKeepNanTest:
     // r3 = 0xff000000: a float shifted left by one is above this only when it is a NaN
     mov r3, #-16777216
     // is a a NaN? (carry clear: yes)
@@ -303,12 +303,12 @@ func_0207d778_compare:
 func_0207d778_sign_set:
     cmp r1, r0
     bx lr
-    .size func_0207d778, . - func_0207d778
+    .size CompareFloatsOrderedFlagsKeepNanTest, . - CompareFloatsOrderedFlagsKeepNanTest
 
 // Float unordered test: 1 when either argument is a NaN, else 0.
-    .global func_0207d7b4
-    .type func_0207d7b4, @function
-func_0207d7b4:
+    .global FloatsAreUnordered
+    .type FloatsAreUnordered, @function
+FloatsAreUnordered:
     // r3 = 0xff000000: a float shifted left by one is above this only when it is a NaN
     mov r3, #-16777216
     // is a a NaN? (carry clear: yes)
@@ -321,12 +321,12 @@ func_0207d7b4:
     bxcc lr
     mov r0, #0
     bx lr
-    .size func_0207d7b4, . - func_0207d7b4
+    .size FloatsAreUnordered, . - FloatsAreUnordered
 
 // Float ordered test: 0 when either argument is a NaN, else 1.
-    .global func_0207d7d8
-    .type func_0207d7d8, @function
-func_0207d7d8:
+    .global FloatsAreOrdered
+    .type FloatsAreOrdered, @function
+FloatsAreOrdered:
     // r3 = 0xff000000: a float shifted left by one is above this only when it is a NaN
     mov r3, #-16777216
     // is a a NaN? (carry clear: yes)
@@ -339,12 +339,12 @@ func_0207d7d8:
     bxcc lr
     mov r0, #1
     bx lr
-    .size func_0207d7d8, . - func_0207d7d8
+    .size FloatsAreOrdered, . - FloatsAreOrdered
 
 // Double three-way compare (r1:r0 against r3:r2): 0 equal, 1 less, 2 greater, 3 unordered.
-    .global func_0207d7fc
-    .type func_0207d7fc, @function
-func_0207d7fc:
+    .global CompareDoublesThreeWay
+    .type CompareDoublesThreeWay, @function
+CompareDoublesThreeWay:
     // ip = 0x00200000: cmn ip, hi << 1 carries when the exponent is all ones (infinity or NaN)
     mov ip, #2097152
     // a's exponent all ones?
@@ -397,12 +397,12 @@ func_0207d7fc_check_b_nan:
     movhi r0, #3
     bxhi lr
     b func_0207d7fc_compare
-    .size func_0207d7fc, . - func_0207d7fc
+    .size CompareDoublesThreeWay, . - CompareDoublesThreeWay
 
-// Double three-way compare, same as func_0207d7fc.
-    .global func_0207d88c
-    .type func_0207d88c, @function
-func_0207d88c:
+// Double three-way compare, same as CompareDoublesThreeWay.
+    .global CompareDoublesThreeWayCopy
+    .type CompareDoublesThreeWayCopy, @function
+CompareDoublesThreeWayCopy:
     // ip = 0x00200000: cmn ip, hi << 1 carries when the exponent is all ones (infinity or NaN)
     mov ip, #2097152
     // a's exponent all ones?
@@ -455,7 +455,7 @@ func_0207d88c_check_b_nan:
     movhi r0, #3
     bxhi lr
     b func_0207d88c_compare
-    .size func_0207d88c, . - func_0207d88c
+    .size CompareDoublesThreeWayCopy, . - CompareDoublesThreeWayCopy
 
 // Double a != b: 1 when unordered or different, 0 when equal.
     .global _dneq
@@ -574,9 +574,9 @@ func_0207d9a4_check_b_nan:
     .size _deq, . - _deq
 
 // Double equality into the Z flag; unordered sets ne (movs ip, #1).
-    .global func_0207da2c
-    .type func_0207da2c, @function
-func_0207da2c:
+    .global CompareDoublesEqualFlags
+    .type CompareDoublesEqualFlags, @function
+CompareDoublesEqualFlags:
     // ip = 0x00200000: cmn ip, hi << 1 carries when the exponent is all ones (infinity or NaN)
     mov ip, #2097152
     // a's exponent all ones?
@@ -632,4 +632,4 @@ func_0207da2c_b_low_word:
     // unordered: the flags say not equal
     movs ip, #1
     bx lr
-    .size func_0207da2c, . - func_0207da2c
+    .size CompareDoublesEqualFlags, . - CompareDoublesEqualFlags

@@ -1,7 +1,7 @@
 #include "code_0207ffb4.h"
 #include "code_0207fcd4.h"
 
-extern "C" void func_0207ffb4(void *a, u32 b, u32 c, void (*d)(void *)) {
+extern "C" void CallOnArrayElementsReverse(void *a, u32 b, u32 c, void (*d)(void *)) {
     u8 *e;
 
     if (d == NULL) {

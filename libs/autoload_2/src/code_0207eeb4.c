@@ -8,7 +8,7 @@ static inline u8 *func_0207eeb4_inline(u8 *p, u32 *v) {
     return p + 4;
 }
 
-void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
+void RunCodeStreamCallbacks(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
     u32 n2;
     u32 v;
     s32 z;
@@ -71,11 +71,11 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
     z = 0;
     for (;;) {
         if (b->mUnk_08 == 0) {
-            func_0207fae0(func_0207e6b4(a, b), b);
+            FindExceptionRecordForAddress(RestoreFrameRegistersFromStack(a, b), b);
             if (b->mUnk_04 == 0) {
                 CTRDG_EraseAgbFlashChip();
             }
-            func_0207e614(a, b);
+            ParseExceptionFrameRecord(a, b);
             if (b->mUnk_08 == 0) {
                 continue;
             }
@@ -114,8 +114,8 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 break;
             case 5:
                 r = ReadSignedVariableLengthValue(b->mUnk_08 + 1, &x28);
-                r = func_0207e7e8(r, &x32);
-                r = func_0207e7e8(r, &x36);
+                r = ReadUnsignedVariableLengthValue(r, &x32);
+                r = ReadUnsignedVariableLengthValue(r, &x36);
                 r = func_0207eeb4_inline(r, &v);
                 f = (void (*)(u32, s32)) (hd != 0 ? v : v);
                 q = a->mUnk_18 + x28;
@@ -160,7 +160,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
             case 9:
                 i = hd & 0x20;
                 r = ReadSignedVariableLengthValue(ReadSignedVariableLengthValue(b->mUnk_08 + 1, &x68), &x72);
-                r = func_0207e7e8(func_0207e7e8(r, &x76), &x80);
+                r = ReadUnsignedVariableLengthValue(ReadUnsignedVariableLengthValue(r, &x76), &x80);
                 r = func_0207eeb4_inline(r, &v);
                 f = (void (*)(u32, s32)) (i != 0 ? v : v);
                 if (i != 0) {
@@ -200,7 +200,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 if (c == b->mUnk_08) {
                     return;
                 }
-                r = func_0207e7e8(b->mUnk_08 + 5, &x96);
+                r = ReadUnsignedVariableLengthValue(b->mUnk_08 + 5, &x96);
                 b->mUnk_08 = ReadSignedVariableLengthValue(r, &x100);
                 break;
             case 13: {
@@ -221,8 +221,8 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 if (c == b->mUnk_08) {
                     return;
                 }
-                r = func_0207e7e8(b->mUnk_08 + 1, &x108);
-                r = func_0207e7e8(r, &x112);
+                r = ReadUnsignedVariableLengthValue(b->mUnk_08 + 1, &x108);
+                r = ReadUnsignedVariableLengthValue(r, &x112);
                 b->mUnk_08 = ReadSignedVariableLengthValue(r, &x116) + (x108 << 2);
                 break;
             case 16:
@@ -253,7 +253,7 @@ void func_0207eeb4(Unk0207e614 *a, Unk0207e614F *b, u8 *c) {
                 i = hd & 0x20;
                 r = ReadSignedVariableLengthValue(b->mUnk_08 + 1, &x152);
                 y = *r++ & 0x20;
-                r = func_0207e7e8(ReadSignedVariableLengthValue(r, &x156), &x160);
+                r = ReadUnsignedVariableLengthValue(ReadSignedVariableLengthValue(r, &x156), &x160);
                 r = func_0207eeb4_inline(r, &v);
                 f = (void (*)(u32, s32)) (i != 0 ? v : v);
                 if (i != 0) {

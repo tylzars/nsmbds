@@ -182,7 +182,7 @@ void SPLEmitter_EmitParticles(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                         v.x = a->mUnk_5c;
                         v.y = (a->mUnk_60 * (s32) (func_020539c4_inline() >> 23) - (a->mUnk_60 << 8)) >> 8;
                         v.z = (a->mUnk_64 * (s32) (func_020539c4_inline() >> 23) - (a->mUnk_64 << 8)) >> 8;
-                        func_02054a64(a->mUnk_a0, &p->mOffset, &v);
+                        RotateVectorAroundYAxis(a->mUnk_a0, &p->mOffset, &v);
                         break;
                     }
                     case 1: {
@@ -191,7 +191,7 @@ void SPLEmitter_EmitParticles(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                         v.x = -a->mUnk_5c;
                         v.y = (a->mUnk_60 * (s32) (func_020539c4_inline() >> 23) - (a->mUnk_60 << 8)) >> 8;
                         v.z = (a->mUnk_64 * (s32) (func_020539c4_inline() >> 23) - (a->mUnk_64 << 8)) >> 8;
-                        func_02054a64(a->mUnk_a0, &p->mOffset, &v);
+                        RotateVectorAroundYAxis(a->mUnk_a0, &p->mOffset, &v);
                         break;
                     }
                     case 2: {
@@ -200,7 +200,7 @@ void SPLEmitter_EmitParticles(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                         v.x = (a->mUnk_5c * (s32) (func_020539c4_inline() >> 23) - (a->mUnk_5c << 8)) >> 8;
                         v.y = (a->mUnk_60 * (s32) (func_020539c4_inline() >> 23) - (a->mUnk_60 << 8)) >> 8;
                         v.z = a->mUnk_64;
-                        func_02054a64(a->mUnk_a0, &p->mOffset, &v);
+                        RotateVectorAroundYAxis(a->mUnk_a0, &p->mOffset, &v);
                         break;
                     }
                     case 3: {
@@ -209,7 +209,7 @@ void SPLEmitter_EmitParticles(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                         v.x = (a->mUnk_5c * (s32) (func_020539c4_inline() >> 23) - (a->mUnk_5c << 8)) >> 8;
                         v.y = (a->mUnk_60 * (s32) (func_020539c4_inline() >> 23) - (a->mUnk_60 << 8)) >> 8;
                         v.z = -a->mUnk_64;
-                        func_02054a64(a->mUnk_a0, &p->mOffset, &v);
+                        RotateVectorAroundYAxis(a->mUnk_a0, &p->mOffset, &v);
                         break;
                     }
                     case 4: {
@@ -218,7 +218,7 @@ void SPLEmitter_EmitParticles(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                         v.x = (a->mUnk_5c * (s32) (func_020539c4_inline() >> 23) - (a->mUnk_5c << 8)) >> 8;
                         v.y = a->mUnk_60;
                         v.z = (a->mUnk_64 * (s32) (func_020539c4_inline() >> 23) - (a->mUnk_64 << 8)) >> 8;
-                        func_02054a64(a->mUnk_a0, &p->mOffset, &v);
+                        RotateVectorAroundYAxis(a->mUnk_a0, &p->mOffset, &v);
                         break;
                     }
                     case 5: {
@@ -227,7 +227,7 @@ void SPLEmitter_EmitParticles(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                         v.x = (a->mUnk_5c * (s32) (func_020539c4_inline() >> 23) - (a->mUnk_5c << 8)) >> 8;
                         v.y = -a->mUnk_60;
                         v.z = (a->mUnk_64 * (s32) (func_020539c4_inline() >> 23) - (a->mUnk_64 << 8)) >> 8;
-                        func_02054a64(a->mUnk_a0, &p->mOffset, &v);
+                        RotateVectorAroundYAxis(a->mUnk_a0, &p->mOffset, &v);
                         break;
                     }
                 }
@@ -238,7 +238,7 @@ void SPLEmitter_EmitParticles(Unk020539c4 *a, ParticleList *b, MtxFx43 *c) {
                 v.x = (a->mUnk_5c * (s32) (func_020539c4_inline() >> 23) - (a->mUnk_5c << 8)) >> 8;
                 v.y = (a->mUnk_60 * (s32) (func_020539c4_inline() >> 23) - (a->mUnk_60 << 8)) >> 8;
                 v.z = (a->mUnk_64 * (s32) (func_020539c4_inline() >> 23) - (a->mUnk_64 << 8)) >> 8;
-                func_02054a64(a->mUnk_a0, &p->mOffset, &v);
+                RotateVectorAroundYAxis(a->mUnk_a0, &p->mOffset, &v);
                 break;
             }
         }

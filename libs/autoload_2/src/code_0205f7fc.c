@@ -31,14 +31,14 @@ void ForceStopStrm_(NNSSndStrmPlayer *player) {
     if (player->mActiveFlag) {
         player->mUnk_16c(player);
     }
-    func_02060410(player);
+    ReleasePlayerAndItsCommands(player);
     OS_UnlockMutex(&data_02093c5c);
     if (sPrepareThread != 0) {
         OS_UnlockMutex((OSMutex *)(sPrepareThread + 0x4c8));
     }
 }
 
-void func_02060410(NNSSndStrmPlayer *a) {
+void ReleasePlayerAndItsCommands(NNSSndStrmPlayer *a) {
     if (!a->mActiveFlag) {
         return;
     }

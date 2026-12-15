@@ -41,12 +41,12 @@ void OSi_CommonCallback(u32 tag, u32 data) {
     HaltWithRegisters();
 }
 
-void func_02066728(u32 a) {
+void SendPxiWordUntilResultZero(u32 a) {
     while (PXI_SendWordByFifo(12, a << 8, 0) != 0) {
     }
 }
 
-void func_020666a8(u32 a) {
+void StopDmaSendPxiThenWaitForReset(u32 a) {
     if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == 2) {
         HaltWithRegisters();
     }
@@ -58,8 +58,8 @@ void func_020666a8(u32 a) {
     OS_SetIrqMask(0x40000);
     OS_ResetRequestIrqMask(-1);
     SYSTEM_WORK_PTR->mUnk_020 = a;
-    func_02066728(16);
-    func_01ffda6c();
+    SendPxiWordUntilResultZero(16);
+    WaitForResetThenReadCardAndBoot();
 }
 
 void OS_InitVAlarm(void) {
