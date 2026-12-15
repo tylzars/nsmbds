@@ -293,7 +293,7 @@ void Particle::DrawByKind() {
 }
 
 void Particle::DrawEntryByTimer() {
-    static void *entryLists[16] = {
+    static OamSourceEntry *entryLists[16] = {
         gParticleEntryLists[0], gParticleEntryLists[0], gParticleEntryLists[0], gParticleEntryLists[0],
         gParticleEntryLists[0], gParticleEntryLists[4], gParticleEntryLists[4], gParticleEntryLists[3],
         gParticleEntryLists[2], gParticleEntryLists[1], gParticleEntryLists[2], gParticleEntryLists[2],

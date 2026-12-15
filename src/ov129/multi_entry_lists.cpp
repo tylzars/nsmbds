@@ -1,38 +1,39 @@
+#include "main/sub_oam_entries.h"
 #include "ov129/data_ov129.h"
 #include "ov127/common.h"
 
-s32 gMultiEntryList29[2] = {0x41f800f8, -0x2d6c};
-s32 gMultiEntryList2[2] = {0x41f800f8, -0x1d76};
-s32 gMultiEntryList30[2] = {0x61f800f8, -0x2dec};
-s32 gMultiEntryList3[2] = {0x41f040fc, -0x7d6a};
-s32 gMultiEntryList4[2] = {-0x7e0fbf08, -0x1d24};
-s32 gMultiEntryList5[2] = {-0x7e0fbf08, -0x5d24};
-s32 gMultiEntryList28[2] = {0x1fc00fc, -0x2d0c};
-s32 gMultiEntryList7[2] = {0x41f800f8, -0x7d66};
-s32 gMultiEntryList8[2] = {0x41f800f8, -0x5d64};
-s32 gMultiEntryList9[2] = {0x41f800f8, -0x4d64};
-s32 gMultiEntryList10[2] = {0x41f800f8, -0x7d64};
-s32 gMultiEntryList11[2] = {0x41f800f8, -0x3d64};
-s32 gMultiEntryList12[2] = {0x41f800f8, -0x1d64};
-s32 gMultiEntryList13[2] = {0x41f800f8, -0x2d64};
-s32 gMultiEntryList14[2] = {0x41f800f8, -0x5d62};
-s32 gMultiEntryList15[2] = {0x41f800f8, -0x4d62};
-s32 gMultiEntryList16[2] = {0x41f800f8, -0x7d62};
-s32 gMultiEntryList17[2] = {0x41f800f8, -0x3d62};
-s32 gMultiEntryList18[2] = {0x41f800f8, -0x1d62};
-s32 gMultiEntryList19[2] = {0x41f800f8, -0x2d62};
-s32 gMultiEntryList0[2] = {0x41f800f8, -0x5de8};
-s32 gMultiEntryList22[2] = {0x41f800f8, -0x5de2};
-s32 gMultiEntryList23[2] = {0x41f800f8, -0x7d2b};
-s32 gMultiEntryList24[2] = {0x41f800f8, -0x2d2b};
-s32 gMultiEntryList25[2] = {0x1fc00fc, -0x7d2c};
-s32 gMultiEntryList26[2] = {0x1fc00fc, -0x7d0c};
-s32 gMultiEntryList27[2] = {0x1fc00fc, -0x2d2c};
-s32 gMultiEntryList1[2] = {0x41f800f8, -0x3dea};
-s32 gMultiEntryList6[4] = {-0x7ffdbf08, 0xe2dc, -0x7e1cbf08, -0x1d28};
-s32 gMultiEntryList20[4] = {0x41fb0006, 0xd214, -0x7e0fff10, -0x2df0};
-s32 gMultiEntryList21[6] = {0x41f90003, 0xd214, -0x7e0fbf10, 0xd210, -0x7e0fc000, -0x2df9};
-void *gMultiEntryLists[31] = {
+OamSourceEntry gMultiEntryList29[1] = {{0x41f800f8, 0xffffd294}};
+OamSourceEntry gMultiEntryList2[1] = {{0x41f800f8, 0xffffe28a}};
+OamSourceEntry gMultiEntryList30[1] = {{0x61f800f8, 0xffffd214}};
+OamSourceEntry gMultiEntryList3[1] = {{0x41f040fc, 0xffff8296}};
+OamSourceEntry gMultiEntryList4[1] = {{0x81f040f8, 0xffffe2dc}};
+OamSourceEntry gMultiEntryList5[1] = {{0x81f040f8, 0xffffa2dc}};
+OamSourceEntry gMultiEntryList28[1] = {{0x1fc00fc, 0xffffd2f4}};
+OamSourceEntry gMultiEntryList7[1] = {{0x41f800f8, 0xffff829a}};
+OamSourceEntry gMultiEntryList8[1] = {{0x41f800f8, 0xffffa29c}};
+OamSourceEntry gMultiEntryList9[1] = {{0x41f800f8, 0xffffb29c}};
+OamSourceEntry gMultiEntryList10[1] = {{0x41f800f8, 0xffff829c}};
+OamSourceEntry gMultiEntryList11[1] = {{0x41f800f8, 0xffffc29c}};
+OamSourceEntry gMultiEntryList12[1] = {{0x41f800f8, 0xffffe29c}};
+OamSourceEntry gMultiEntryList13[1] = {{0x41f800f8, 0xffffd29c}};
+OamSourceEntry gMultiEntryList14[1] = {{0x41f800f8, 0xffffa29e}};
+OamSourceEntry gMultiEntryList15[1] = {{0x41f800f8, 0xffffb29e}};
+OamSourceEntry gMultiEntryList16[1] = {{0x41f800f8, 0xffff829e}};
+OamSourceEntry gMultiEntryList17[1] = {{0x41f800f8, 0xffffc29e}};
+OamSourceEntry gMultiEntryList18[1] = {{0x41f800f8, 0xffffe29e}};
+OamSourceEntry gMultiEntryList19[1] = {{0x41f800f8, 0xffffd29e}};
+OamSourceEntry gMultiEntryList0[1] = {{0x41f800f8, 0xffffa218}};
+OamSourceEntry gMultiEntryList22[1] = {{0x41f800f8, 0xffffa21e}};
+OamSourceEntry gMultiEntryList23[1] = {{0x41f800f8, 0xffff82d5}};
+OamSourceEntry gMultiEntryList24[1] = {{0x41f800f8, 0xffffd2d5}};
+OamSourceEntry gMultiEntryList25[1] = {{0x1fc00fc, 0xffff82d4}};
+OamSourceEntry gMultiEntryList26[1] = {{0x1fc00fc, 0xffff82f4}};
+OamSourceEntry gMultiEntryList27[1] = {{0x1fc00fc, 0xffffd2d4}};
+OamSourceEntry gMultiEntryList1[1] = {{0x41f800f8, 0xffffc216}};
+OamSourceEntry gMultiEntryList6[2] = {{0x800240f8, 0xe2dc}, {0x81e340f8, 0xffffe2d8}};
+OamSourceEntry gMultiEntryList20[2] = {{0x41fb0006, 0xd214}, {0x81f000f0, 0xffffd210}};
+OamSourceEntry gMultiEntryList21[3] = {{0x41f90003, 0xd214}, {0x81f040f0, 0xd210}, {0x81f04000, 0xffffd207}};
+OamSourceEntry *gMultiEntryLists[31] = {
     gMultiEntryList0,  gMultiEntryList1,  gMultiEntryList2,  gMultiEntryList3,  gMultiEntryList4,  gMultiEntryList5,
     gMultiEntryList6,  gMultiEntryList7,  gMultiEntryList8,  gMultiEntryList9,  gMultiEntryList10, gMultiEntryList11,
     gMultiEntryList12, gMultiEntryList13, gMultiEntryList14, gMultiEntryList15, gMultiEntryList16, gMultiEntryList17,

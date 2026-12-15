@@ -1,20 +1,23 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gBonusSparkImages[];
+struct OamSourceEntry;
+extern OamSourceEntry *gBonusSparkImages[];
 
 // code_02120970_ov129
-extern s32 gBonusSparkImage11[];
+extern OamSourceEntry gBonusSparkImage11[];
 
-extern s32 gBonusSparkImage10[];
-extern s32 gBonusSparkImage9[];
-extern s32 gBonusSparkImage8[];
-extern s32 gBonusSparkImage7[];
-extern s32 gBonusSparkImage6[];
-extern s32 gBonusSparkImage5[];
-extern s32 gBonusSparkImage4[];
-extern s32 gBonusSparkImage3[];
-extern s32 gBonusSparkImage2[];
-extern s32 gBonusSparkImage1[];
-extern s32 gBonusSparkImage0[];
+extern OamSourceEntry gBonusSparkImage10[];
+extern OamSourceEntry gBonusSparkImage9[];
+extern OamSourceEntry gBonusSparkImage8[];
+extern OamSourceEntry gBonusSparkImage7[];
+extern OamSourceEntry gBonusSparkImage6[];
+extern OamSourceEntry gBonusSparkImage5[];
+extern OamSourceEntry gBonusSparkImage4[];
+extern OamSourceEntry gBonusSparkImage3[];
+extern OamSourceEntry gBonusSparkImage2[];
+extern OamSourceEntry gBonusSparkImage1[];
+extern OamSourceEntry gBonusSparkImage0[];

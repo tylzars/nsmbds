@@ -1,6 +1,9 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gFallOutsRemainingEntries;
-extern s32 gFallOutsRemainingEntriesArray[];
+struct OamSourceEntry;
+extern OamSourceEntry *gFallOutsRemainingEntries;
+extern OamSourceEntry gFallOutsRemainingEntriesArray[];

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
 struct FrameSequenceRow;
@@ -9,19 +11,19 @@ struct FrameSequenceTable;
 extern FrameSequenceTable gPieceImagesByKind[];
 
 // code_0211f638_ov129
-extern s32 gPieceKind1Frame1Image[];
+extern OamSourceEntry gPieceKind1Frame1Image[];
 
-extern s32 gPieceKind2Frame1Image[];
-extern s32 gPieceKind0Frame0Image[];
-extern s32 gPieceKind1Frame0Image[];
-extern s32 gPieceKind2Frame0Image[];
-extern s32 gPieceKind0Frame1Image[];
-extern s32 gHintMarkerFrame1Image[];
-extern s32 gHintMarkerFrame0Image[];
-extern s32 gPieceKind4Frame1Image[];
-extern s32 gPieceKind4Frame0Image[];
-extern s32 gPieceImageKind3Row1Entries[];
-extern s32 gPieceImageKind3Row0Entries[];
+extern OamSourceEntry gPieceKind2Frame1Image[];
+extern OamSourceEntry gPieceKind0Frame0Image[];
+extern OamSourceEntry gPieceKind1Frame0Image[];
+extern OamSourceEntry gPieceKind2Frame0Image[];
+extern OamSourceEntry gPieceKind0Frame1Image[];
+extern OamSourceEntry gHintMarkerFrame1Image[];
+extern OamSourceEntry gHintMarkerFrame0Image[];
+extern OamSourceEntry gPieceKind4Frame1Image[];
+extern OamSourceEntry gPieceKind4Frame0Image[];
+extern OamSourceEntry gPieceImageKind3Row1Entries[];
+extern OamSourceEntry gPieceImageKind3Row0Entries[];
 extern FrameSequenceRow gPieceImageRowsOfKind3[];
 extern FrameSequenceRow gPieceImageRowsOfKind4[];
 extern FrameSequenceRow gPieceImageRowsOfKind0[];

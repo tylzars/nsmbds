@@ -344,7 +344,7 @@ public:
     virtual u32 GetTextBufferSize();
     virtual u8 *GetTextBuffer();
 
-    /* 24 */ u8 mTextBuffer[0x16];
+    /* 24 */ u16 mTextBuffer[11];
 };
 
 class ArgumentText : public TextBuffer {
@@ -488,9 +488,9 @@ u32 ReadWord(void *source);
 
 u32 ReadWordReversed(void *source);
 
-void WriteText(void *destination, void *source, u32 length);
+void WriteText(NicknameText *destination, void *source, u32 length);
 
-void WriteOwnerNickname(void *destination);
+void WriteOwnerNickname(NicknameText *destination);
 
 u16 ReadPayloadHalfwordWrapper(TextCommand *command);
 

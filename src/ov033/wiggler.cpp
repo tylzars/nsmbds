@@ -82,14 +82,14 @@ BOOL Wiggler::TryCreateModelsOrLocateTexture() {
         if (mSegmentModels[i].TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
             return FALSE;
         }
-        void *texturePatternFile = FindSlotFileData(gTexturePatternAnimationFileIds[i]);
+        NNSG3dResFileHeader *texturePatternFile = FindSlotFileData(gTexturePatternAnimationFileIds[i]);
         if (((AnimationHolder *) &mTexturePatternAnimations[i])
                 ->InitAnimationObject(&segment->mRenderObject, texturePatternFile, 0,
                                       mSegmentModels[i].mTextureResource) == 0) {
             return FALSE;
         }
         mSegmentModels[i].StartAnimation(0, 0, 0x800, 0);
-        *mTexturePatternAnimations[i].mAnimationObject = 0;
+        mTexturePatternAnimations[i].mAnimationObject->mFrame = 0;
     }
     return TRUE;
 }
@@ -277,7 +277,7 @@ BOOL Wiggler::AdvanceAfterStomp() {
         mStateCounter = mStateCounter + 1;
         s32 segmentIndex = mStateCounter >> 1;
         if (segmentIndex < 5) {
-            *mTexturePatternAnimations[segmentIndex].mAnimationObject = 0x2000;
+            mTexturePatternAnimations[segmentIndex].mAnimationObject->mFrame = 0x2000;
         }
         if (mStateCounter > 0x60) {
             SetCurrentFunc(&Wiggler::AdvanceMoveAlongGround);
@@ -837,7 +837,7 @@ void Wiggler::ReactToGroundPoundDive() {
     if (mSpeedLevel < 1) {
         mSpeedLevel = mSpeedLevel + 1;
         for (s32 i = 0; i < 5; i++) {
-            *mTexturePatternAnimations[i].mAnimationObject = 0x2000;
+            mTexturePatternAnimations[i].mAnimationObject->mFrame = 0x2000;
         }
         SetCurrentFunc(&Wiggler::AdvanceFlipOver);
     }
@@ -859,7 +859,7 @@ s32 Wiggler::ReactToHazard() {
     if (mSpeedLevel < 1) {
         mSpeedLevel = mSpeedLevel + 1;
         for (s32 i = 0; i < 5; i++) {
-            *mTexturePatternAnimations[i].mAnimationObject = 0x2000;
+            mTexturePatternAnimations[i].mAnimationObject->mFrame = 0x2000;
         }
     }
     mAnimationSpeed = 0x2000;

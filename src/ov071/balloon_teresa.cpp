@@ -690,7 +690,7 @@ BOOL BalloonTeresa::TryCreateModelsOrLocateTexture() {
     if (mModel.TryInitModelAndAnm(nsbmdFileData, nsbcaFileData, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *nsbtpFileData = FindSlotFileData(FILE_ENEMY_BALLOON_TERESA_NSBTP);
+    NNSG3dResFileHeader *nsbtpFileData = FindSlotFileData(FILE_ENEMY_BALLOON_TERESA_NSBTP);
     if (mBalloonTeresaNsbtp.InitAnimationObjectAndCounter(&mModel.mRenderObject, nsbtpFileData, 0,
                                                           mModel.mTextureResource)) {
         return TRUE;

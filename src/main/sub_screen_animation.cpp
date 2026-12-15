@@ -158,23 +158,24 @@ void GetFirstLayoutEntryPos(CopyableS16Point *outPos, s32 entryIndex) {
     outPos->y = layoutEntries[entryIndex].mY;
 }
 
-void AddMainOamEntriesAtEntryPos(s32 entryIndex, void *sourceEntries, s32 flags, u8 addend, u8 listRecordIndex,
-                                 PlaneVector *scale, u16 angle, void *rotationCenter, u8 optionBits, s32 offsetX,
-                                 s32 offsetY) {
+void AddMainOamEntriesAtEntryPos(s32 entryIndex, OamSourceEntry *sourceEntries, s32 flags, u8 addend,
+                                 u8 listRecordIndex, PlaneVector *scale, u16 angle, RotationCenter *rotationCenter,
+                                 u8 optionBits, s32 offsetX, s32 offsetY) {
     LayoutEntry *layoutEntries = gLayoutFiles[0]->mEntries;
     s32 x = layoutEntries[entryIndex].mX;
     s32 y = layoutEntries[entryIndex].mY;
-    AddMainOamEntriesWithScale((OamSourceEntry *) sourceEntries, x + offsetX, y + offsetY, flags, addend,
-                               listRecordIndex, scale, angle, (RotationCenter *) rotationCenter, optionBits);
+    AddMainOamEntriesWithScale(sourceEntries, x + offsetX, y + offsetY, flags, addend, listRecordIndex,
+                               scale, angle, rotationCenter, optionBits);
 }
 
-void AddSubOamEntriesAtEntryPos(s32 entryIndex, void *sourceEntries, s32 flags, u8 addend, u8 listRecordIndex,
-                                s32 scale, u16 angle, void *rotationCenter, u8 stopBits, s32 offsetX, s32 offsetY) {
+void AddSubOamEntriesAtEntryPos(s32 entryIndex, OamSourceEntry *sourceEntries, s32 flags, u8 addend, u8 listRecordIndex,
+                                s32 scale, u16 angle, RotationCenter *rotationCenter, u8 stopBits, s32 offsetX,
+                                s32 offsetY) {
     LayoutEntry *layoutEntries = gLayoutFiles[1]->mEntries;
     s32 x = layoutEntries[entryIndex].mX;
     s32 y = layoutEntries[entryIndex].mY;
-    AddSubOamEntriesWithScale((OamSourceEntry *) sourceEntries, x + offsetX, y + offsetY, flags, addend,
-                              listRecordIndex, (s32 *) scale, angle, (RotationCenter *) rotationCenter, stopBits);
+    AddSubOamEntriesWithScale(sourceEntries, x + offsetX, y + offsetY, flags, addend, listRecordIndex, (s32 *) scale,
+                              angle, rotationCenter, stopBits);
 }
 
 void SubScreenAnimation::LoadSubScreen() {

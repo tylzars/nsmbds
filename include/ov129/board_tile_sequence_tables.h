@@ -1,5 +1,7 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
 struct FrameSequenceRow;
@@ -14,9 +16,9 @@ extern FrameSequenceTable gThirdTileSequenceTable;
 extern FrameSequenceRow gFirstTileSequenceRows[];
 
 extern FrameSequenceRow gSecondTileSequenceRows[];
-extern s32 gFirstTileImage1And3Entries[];
-extern s32 gFirstTileImage2Entries[];
-extern s32 gFirstTileImage0Entries[];
-extern s32 gSecondTileImage0And4Entries[];
-extern s32 gSecondTileImage1And3Entries[];
-extern s32 gSecondTileImage2Entries[];
+extern OamSourceEntry gFirstTileImage1And3Entries[];
+extern OamSourceEntry gFirstTileImage2Entries[];
+extern OamSourceEntry gFirstTileImage0Entries[];
+extern OamSourceEntry gSecondTileImage0And4Entries[];
+extern OamSourceEntry gSecondTileImage1And3Entries[];
+extern OamSourceEntry gSecondTileImage2Entries[];

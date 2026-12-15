@@ -335,7 +335,7 @@ BOOL WCannon::TryCreateModelsOrLocateTexture() {
     if (mWCannonNsbmdAndNsbca.TryInitModelAndAnm(nsbmdData, nsbcaData, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *nsbtpData = FindSlotFileData(FILE_ENEMY_W_CANNON_NSBTP);
+    NNSG3dResFileHeader *nsbtpData = FindSlotFileData(FILE_ENEMY_W_CANNON_NSBTP);
     return mWCannonNsbtp.InitAnimationObjectAndCounter(&mWCannonNsbmdAndNsbca.mRenderObject, nsbtpData, 0,
                                                        mWCannonNsbmdAndNsbca.mTextureResource) != 0;
 }

@@ -1,18 +1,21 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern s32 gDraggedActor2Entries[];
-extern s32 gDraggedActor0Entries[];
-extern s32 gDraggedActor1Entries[];
-extern s32 gDraggedActor10Entries[];
-extern s32 gDraggedActor8Entries[];
-extern s32 gDraggedActor7Entries[];
-extern s32 gDraggedActor6Entries[];
-extern s32 gDraggedActor5Entries[];
-extern s32 gDraggedActor4Entries[];
-extern s32 gDraggedActor3Entries[];
-extern s32 gDraggedActor9Entries[];
-extern void *gDraggedActorEntries[];
-extern s32 gDraggedActor11Entries[];
-extern s32 gDraggedActor12Entries[];
+struct OamSourceEntry;
+extern OamSourceEntry gDraggedActor2Entries[];
+extern OamSourceEntry gDraggedActor0Entries[];
+extern OamSourceEntry gDraggedActor1Entries[];
+extern OamSourceEntry gDraggedActor10Entries[];
+extern OamSourceEntry gDraggedActor8Entries[];
+extern OamSourceEntry gDraggedActor7Entries[];
+extern OamSourceEntry gDraggedActor6Entries[];
+extern OamSourceEntry gDraggedActor5Entries[];
+extern OamSourceEntry gDraggedActor4Entries[];
+extern OamSourceEntry gDraggedActor3Entries[];
+extern OamSourceEntry gDraggedActor9Entries[];
+extern OamSourceEntry *gDraggedActorEntries[];
+extern OamSourceEntry gDraggedActor11Entries[];
+extern OamSourceEntry gDraggedActor12Entries[];

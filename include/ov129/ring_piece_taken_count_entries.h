@@ -1,12 +1,15 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gTakenCountEntries[];
+struct OamSourceEntry;
+extern OamSourceEntry *gTakenCountEntries[];
 
 // code_02120d60_ov129
-extern s32 gTakenCount2Entries[];
+extern OamSourceEntry gTakenCount2Entries[];
 
-extern s32 gTakenCount1Entries[];
-extern s32 gTakenCount3Entries[];
-extern s32 gTakenCount0Entries[];
+extern OamSourceEntry gTakenCount1Entries[];
+extern OamSourceEntry gTakenCount3Entries[];
+extern OamSourceEntry gTakenCount0Entries[];

@@ -1,3 +1,4 @@
+#include "main/sub_oam_entries.h"
 #include "ov129/data_ov129.h"
 #include "ov129/board_frame_sequence_entries.h"
 #include "ov129/board_scene.h"
@@ -26,12 +27,12 @@
 #include "code_02057b94.h"
 #include "code_02057ec0.h"
 
-s32 data_ov129_0211f790[2] = {-0x7e0aff20, -0xaf7c};
+OamSourceEntry data_ov129_0211f790[1] = {{0x81f500e0, 0xffff5084}};
 FrameSequenceTable gBoardFixedPosSequenceTable = {gBoardFixedPosSequenceRows, 0x15};
-s32 data_ov129_0211f7a8[2] = {-0x7e0aff20, -0xaf78};
-s32 data_ov129_0211f7a0[2] = {-0x7e12ff20, -0xaf74};
-s32 data_ov129_0211f7b0[4] = {-0x7e1aff20, 0x5090, 0x400580e0, -0xaf6c};
-s32 data_ov129_0211f7c0[4] = {-0x7e1aff20, 0x5095, 0x400580e0, -0xaf67};
+OamSourceEntry data_ov129_0211f7a8[1] = {{0x81f500e0, 0xffff5088}};
+OamSourceEntry data_ov129_0211f7a0[1] = {{0x81ed00e0, 0xffff508c}};
+OamSourceEntry data_ov129_0211f7b0[2] = {{0x81e500e0, 0x5090}, {0x400580e0, 0xffff5094}};
+OamSourceEntry data_ov129_0211f7c0[2] = {{0x81e500e0, 0x5095}, {0x400580e0, 0xffff5099}};
 FrameSequenceRow gBoardFixedPosSequenceRows[21] = {
     data_ov129_0211f7b0, 5, 0, data_ov129_0211f7c0, 4, 0, data_ov129_0211f7b0, 2, 0, data_ov129_0211f7a0, 4, 0,
     data_ov129_0211f7c0, 4, 0, data_ov129_0211f7b0, 3, 0, data_ov129_0211f7c0, 4, 0, data_ov129_0211f7b0, 2, 0,

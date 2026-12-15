@@ -1,6 +1,9 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gPileTargetEntries;
-extern s32 gPileTargetEntriesArray[];
+struct OamSourceEntry;
+extern OamSourceEntry *gPileTargetEntries;
+extern OamSourceEntry gPileTargetEntriesArray[];

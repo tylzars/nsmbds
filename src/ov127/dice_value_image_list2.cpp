@@ -1,7 +1,8 @@
+#include "main/sub_oam_entries.h"
 #include "ov127/data_ov127.h"
 #include "ov127/dice_value_image_list2.h"
 
-void *gValueImageList2[3] = {gValueImageList2Entries0, gValueImageList2Entries1, gValueImageList2Entries2};
-s32 gValueImageList2Entries1[4] = {0x41f800f8, 0x10c0, -0x7e0fbf08, -0xdede};
-s32 gValueImageList2Entries0[4] = {0x41f800f8, 0x10c0, -0x7e0fbf08, -0xfede};
-s32 gValueImageList2Entries2[4] = {0x41f800f8, 0x10c0, -0x7e0fbf08, -0xeede};
+OamSourceEntry *gValueImageList2[3] = {gValueImageList2Entries0, gValueImageList2Entries1, gValueImageList2Entries2};
+OamSourceEntry gValueImageList2Entries1[2] = {{0x41f800f8, 0x10c0}, {0x81f040f8, 0xffff2122}};
+OamSourceEntry gValueImageList2Entries0[2] = {{0x41f800f8, 0x10c0}, {0x81f040f8, 0xffff0122}};
+OamSourceEntry gValueImageList2Entries2[2] = {{0x41f800f8, 0x10c0}, {0x81f040f8, 0xffff1122}};

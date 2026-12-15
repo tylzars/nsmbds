@@ -65,10 +65,11 @@ const u8 gEntryArchiveIndexByEntry[8] = {0x0, 0x1, 0x2, 0x3, 0x4, 0x0, 0x0, 0x0}
 ProcessKind gKindRecord5 = {CreateSettingsScreen, 5, 0xd};
 s32 gSecondRowLevelOamIndex[3] = {0x7, 0x8, 0x9};
 u8 gDecidedRoundCount;
-void *gManualSelectionOamEntries[2] = {gManualSelectionOamEntry0, gManualSelectionOamEntry1};
+OamSourceEntry *gManualSelectionOamEntries[2] = {gManualSelectionOamEntry0, gManualSelectionOamEntry1};
 s32 gManualSelectionOamIndex[2] = {0x10, 0x11};
-void *gSecondRowLevelOamEntries[3] = {gSecondRowLevelOamEntry0, gSecondRowLevelOamEntry1, gSecondRowLevelOamEntry2};
-void *gButtonOamEntries[2] = {gButtonOamEntry0, gButtonOamEntry1};
+OamSourceEntry *gSecondRowLevelOamEntries[3] = {gSecondRowLevelOamEntry0, gSecondRowLevelOamEntry1,
+                                                gSecondRowLevelOamEntry2};
+OamSourceEntry *gButtonOamEntries[2] = {gButtonOamEntry0, gButtonOamEntry1};
 Process *CreateSettingsScreen(void) {
     return new SettingsScreen();
 }
@@ -286,7 +287,8 @@ s32 SettingsScreen::AdvanceOnExecute() {
 
 const u16 gEntryOffsetX[6] = {0x14, 0x60, 0xac, 0x38, 0x88, 0x0};
 const u16 gEntryOffsetY[6] = {0x28, 0x28, 0x28, 0x70, 0x70, 0x0};
-void *gFirstRowLevelOamEntries[3] = {gFirstRowLevelOamEntry0, gFirstRowLevelOamEntry1, gFirstRowLevelOamEntry2};
+OamSourceEntry *gFirstRowLevelOamEntries[3] = {gFirstRowLevelOamEntry0, gFirstRowLevelOamEntry1,
+                                               gFirstRowLevelOamEntry2};
 void SettingsScreen::AdvanceSlideInUntilReady() {
     AdvanceSlideTowardZero();
     mDrawOffset.mX = mSlideOffset.mX;
@@ -787,25 +789,26 @@ s32 SettingsScreen::DrawObject() {
     return TRUE;
 }
 
-void *gDecidedRoundCountOamEntries[5] = {gDecidedRoundCountOamEntry0, gDecidedRoundCountOamEntry1,
-                                         gDecidedRoundCountOamEntry2, gDecidedRoundCountOamEntry3,
-                                         gDecidedRoundCountOamEntry4};
+OamSourceEntry *gDecidedRoundCountOamEntries[5] = {gDecidedRoundCountOamEntry0, gDecidedRoundCountOamEntry1,
+                                                   gDecidedRoundCountOamEntry2, gDecidedRoundCountOamEntry3,
+                                                   gDecidedRoundCountOamEntry4};
 const u8 gGoalWinCountByLevel[4] = {0x1, 0x2, 0x3, 0x0};
 u8 gManualSelection;
 s32 gButtonAnchorIndices[8] = {0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19};
 s32 gOwnTableAnchorIndices[2] = {10, 11};
-void *gOwnTableOamEntries[2] = {gOwnTableOamEntry0, gOwnTableOamEntry1};
+OamSourceEntry *gOwnTableOamEntries[2] = {gOwnTableOamEntry0, gOwnTableOamEntry1};
 u8 gSelectedEntry;
 ReservedByte data_ov052_0215c8ac;
 s32 gLivesLevelOamIndex[3] = {0xc, 0xd, 0xe};
-void *gEntryOamEntries[5] = {gEntryOamEntry0, gEntryOamEntry1, gEntryOamEntry2, gEntryOamEntry3, gEntryOamEntry4};
+OamSourceEntry *gEntryOamEntries[5] = {gEntryOamEntry0, gEntryOamEntry1, gEntryOamEntry2, gEntryOamEntry3,
+                                       gEntryOamEntry4};
 u8 gWinsBySlot[2];
 u8 gSecondRowLevel;
 u8 gLivesLevel;
 u8 gUsedEntryMask;
 u8 gFirstRowLevel;
 const u8 gGoalCountByLevel[4] = {0x3, 0x5, 0xa, 0x0};
-void *gLivesLevelOamEntries[3] = {gLivesLevelOamEntry0, gLivesLevelOamEntry1, gLivesLevelOamEntry2};
+OamSourceEntry *gLivesLevelOamEntries[3] = {gLivesLevelOamEntry0, gLivesLevelOamEntry1, gLivesLevelOamEntry2};
 void SettingsScreen::DrawRowsForSlideInUntilReady() {
     DrawRowsAndButtons();
 }
@@ -833,14 +836,14 @@ void SettingsScreen::DrawRowsAndButtons() {
     } else {
         selectionValue = 2;
     }
-    AddSubOamEntriesAtEntryPos(2, &gFirstRowOamEntries, 0, selectionValue, 0, 0, 0, NULL, 0, 0, z);
+    AddSubOamEntriesAtEntryPos(2, gFirstRowOamEntries, 0, selectionValue, 0, 0, 0, NULL, 0, 0, z);
     AddSubOamEntriesAtEntryPos(3, gFirstRowLevelOamEntries[gFirstRowLevel], 0, selectionValue, 0, 0, 0, NULL, 0, 0, z);
     if (mSelectedRow == 1) {
         selectionValue = 0;
     } else {
         selectionValue = 2;
     }
-    AddSubOamEntriesAtEntryPos(6, &gSecondRowOamEntries, 0, selectionValue, 0, 0, 0, NULL, 0, 0, z);
+    AddSubOamEntriesAtEntryPos(6, gSecondRowOamEntries, 0, selectionValue, 0, 0, 0, NULL, 0, 0, z);
     AddSubOamEntriesAtEntryPos(gSecondRowLevelOamIndex[gSecondRowLevel], gSecondRowLevelOamEntries[gSecondRowLevel], 0,
                                selectionValue, 0, 0, 0, NULL, 0, 0, z);
     if (mSelectedRow == 2) {
@@ -858,7 +861,7 @@ void SettingsScreen::DrawRowsAndButtons() {
     } else {
         selectionValue = 2;
     }
-    AddSubOamEntriesAtEntryPos(0xf, &gManualSelectionRowOamEntries, 0, selectionValue, 0, 0, 0, NULL, 0, 0, z);
+    AddSubOamEntriesAtEntryPos(0xf, gManualSelectionRowOamEntries, 0, selectionValue, 0, 0, 0, NULL, 0, 0, z);
     AddSubOamEntriesAtEntryPos(gManualSelectionOamIndex[gManualSelection], gManualSelectionOamEntries[gManualSelection],
                                0, selectionValue, 0, 0, 0, NULL, 0, 0, z);
     if (IsMultiBootParentActive() == 1) {
@@ -921,7 +924,7 @@ void SettingsScreen::DrawRowsAndButtons() {
         } else {
             lastRowValue = 2;
         }
-        AddSubOamEntriesAtEntryPos(1, &gLastRowOamEntries, 0, lastRowValue, 0, 0, 0, NULL, 0, x, y);
+        AddSubOamEntriesAtEntryPos(1, gLastRowOamEntries, 0, lastRowValue, 0, 0, 0, NULL, 0, x, y);
     }
     RequestSubBgScroll(1, -x, -y);
     RequestSubBgScroll(2, mSlideOffset.mX >> 12, -z);
@@ -964,7 +967,7 @@ void SettingsScreen::DrawEntriesAndBackButton() {
     mTextPanel.Draw();
     AddSubOamEntriesAtEntryPos(1, gDecidedRoundCountOamEntries[gDecidedRoundCount], 0, 0, 0, 0, 0, NULL, 0, 0,
                                verticalOffset);
-    AddSubOamEntriesAtEntryPos(0, &gEntriesFixedOamEntries, 0, 0, 0, 0, 0, NULL, 0, 0, verticalOffset);
+    AddSubOamEntriesAtEntryPos(0, gEntriesFixedOamEntries, 0, 0, 0, 0, 0, NULL, 0, 0, verticalOffset);
     s32 i;
     for (i = 0; i < 5; i++) {
         u8 isHighlighted;
@@ -982,7 +985,7 @@ void SettingsScreen::DrawEntriesAndBackButton() {
         } else {
             isBackHighlighted = 0;
         }
-        AddSubOamEntriesAtEntryPos(0xb, &gBackButtonOamEntries, 0, isBackHighlighted, 0, 0, 0, NULL, 0, 0,
+        AddSubOamEntriesAtEntryPos(0xb, gBackButtonOamEntries, 0, isBackHighlighted, 0, 0, 0, NULL, 0, 0,
                                    -verticalOffset);
     }
     RequestSubBgScroll(1, mDrawOffset.mX >> 12, mDrawOffset.mY >> 12);

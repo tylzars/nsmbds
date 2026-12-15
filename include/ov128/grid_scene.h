@@ -9,7 +9,7 @@ extern KindTableRecord gGridSceneRecord;
 
 extern s32 gGridSceneArchiveSlots[2];
 
-extern u16 gGridParticleEntry3[8];
+extern OamSourceEntry gGridParticleEntry3[2];
 
 extern u8 gPattern0Cells[16];
 
@@ -17,9 +17,9 @@ extern u8 gPattern1Cells[16];
 
 extern u8 gPattern2Cells[16];
 
-extern u16 gGridParticleEntry6[8];
+extern OamSourceEntry gGridParticleEntry6[2];
 
-extern u16 gGridParticleEntry5[12];
+extern OamSourceEntry gGridParticleEntry5[3];
 
 extern u8 gPattern4Cells[28];
 
@@ -49,29 +49,29 @@ extern u8 gPattern16Cells[36];
 
 extern u8 gPattern9Cells[36];
 
-extern u16 gGridParticleEntry1[20];
+extern OamSourceEntry gGridParticleEntry1[5];
 
-extern u16 gGridParticleEntry2[20];
+extern OamSourceEntry gGridParticleEntry2[5];
 
-extern u16 gGridParticleEntry4[20];
+extern OamSourceEntry gGridParticleEntry4[5];
 
 extern u16 gCellPosXGridFive[26];
 
 extern u16 gCellPosYGridFive[26];
 
-extern u16 gGridParticleEntry0[32];
+extern OamSourceEntry gGridParticleEntry0[8];
 
 extern u16 gCellPosXGridSix[36];
 
 extern u16 gCellPosYGridSix[36];
 
-extern u16 gGridParticleEntry7[4];
+extern OamSourceEntry gGridParticleEntry7[1];
 
 class GridScene;
 
 class Process;
 
-extern void *gParticleEntries[];
+extern OamSourceEntry *gParticleEntries[];
 
 typedef void (GridScene::*GridSceneVoidNoArgFn)();
 class GridScene : public ValueTableScene {
@@ -225,7 +225,7 @@ extern u8 *gPatternCells[];
 
 extern u8 gCellFlipEntryIndices[];
 
-extern void *gCellEntries[];
+extern OamSourceEntry *gCellEntries[];
 
 extern GridSceneIndexFn gGridOffsetStepAdvanceFuncs[];
 

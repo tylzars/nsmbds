@@ -1,10 +1,13 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gNextPlayerBoxEntries[];
+struct OamSourceEntry;
+extern OamSourceEntry *gNextPlayerBoxEntries[];
 
 // code_02120df0_ov129
-extern s32 gNextPlayerBoxFirstEntries[];
+extern OamSourceEntry gNextPlayerBoxFirstEntries[];
 
-extern s32 gNextPlayerBoxSecondEntries[];
+extern OamSourceEntry gNextPlayerBoxSecondEntries[];

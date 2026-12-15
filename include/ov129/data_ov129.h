@@ -1,4 +1,6 @@
 #pragma once
+
+#include "main/sub_oam_entries.h"
 #include "types.h"
 
 struct KindTableRecord;
@@ -116,15 +118,15 @@ extern const s32 gEllipseStartThreePlayers[];
 extern const s32 gTwoAngleStartFourPlayers[];
 extern const s32 gEllipseStartFourPlayers[];
 extern s32 gMultiGridSceneArchiveSlots[];
-extern u16 gMultiParticleEntry7[];
-extern s32 gMultiParticleEntry3[];
-extern s32 gMultiParticleEntry6[];
+extern OamSourceEntry gMultiParticleEntry7[];
+extern OamSourceEntry gMultiParticleEntry3[];
+extern OamSourceEntry gMultiParticleEntry6[];
 extern KindTableRecord gMultiGridSceneRecord;
-extern s32 gMultiParticleEntry5[];
-extern s32 gMultiParticleEntry1[];
-extern s32 gMultiParticleEntry2[];
-extern s32 gMultiParticleEntry4[];
-extern s32 gMultiParticleEntry0[];
+extern OamSourceEntry gMultiParticleEntry5[];
+extern OamSourceEntry gMultiParticleEntry1[];
+extern OamSourceEntry gMultiParticleEntry2[];
+extern OamSourceEntry gMultiParticleEntry4[];
+extern OamSourceEntry gMultiParticleEntry0[];
 extern u8 gMultiPatternCellsOfIndex2[];
 extern u8 gMultiPatternCellsOfIndex3[];
 extern u8 gMultiPatternCellsOfIndex4[];

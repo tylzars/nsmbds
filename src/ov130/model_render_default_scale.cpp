@@ -128,7 +128,7 @@ void FrameSequence::DrawImage(s32 column, s32 row) {
         return;
     }
     if (mIsEntryTransformKept == 0) {
-        *mOamEntries = (*mOamEntries & 0xc1fffcff) | 0x100;
+        mOamEntries->mUnk_00 = (mOamEntries->mUnk_00 & 0xc1fffcff) | 0x100;
     }
     if (mListIndex == 2) {
         AddOamEntriesWithScaleAndAngle(0, mOamEntries, column, row + (mScreenGap + 0xc0), mPaletteOverride,
@@ -146,7 +146,7 @@ BOOL FrameSequence::TryStartImage(s32 imageIndex) {
         return FALSE;
     }
     mImageIndex = imageIndex;
-    mOamEntries = (u32 *) mRows[imageIndex].mOamEntries;
+    mOamEntries = mRows[imageIndex].mOamEntries;
     mImageFrameCount = mRows[imageIndex].mFrameCount;
     mImageShownFrames = 0;
     return TRUE;

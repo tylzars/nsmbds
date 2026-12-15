@@ -1,9 +1,12 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern s32 gPileEntriesByIndexMod43[];
-extern s32 gPileEntriesByIndexMod42[];
-extern s32 gPileEntriesByIndexMod41[];
-extern s32 gPileEntriesByIndexMod40[];
-extern void *gPileEntriesByIndexMod4[];
+struct OamSourceEntry;
+extern OamSourceEntry gPileEntriesByIndexMod43[];
+extern OamSourceEntry gPileEntriesByIndexMod42[];
+extern OamSourceEntry gPileEntriesByIndexMod41[];
+extern OamSourceEntry gPileEntriesByIndexMod40[];
+extern OamSourceEntry *gPileEntriesByIndexMod4[];

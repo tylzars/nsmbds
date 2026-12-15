@@ -7,19 +7,20 @@ struct OamRecord;
 
 void DrawEachEntryOnLowerWithMatrix(OamSourceEntry *entries, s32 column, s32 row, void *matrix);
 s32 CopyEntriesWithTileOffset(OamSourceEntry *sourceEntries, OamSourceEntry *destEntries, s32 tileOffset);
-void DrawEntriesOnLower(void *entries, s32 column, s32 row, s32 paletteBank, s32 priority);
-void DrawMatrixEntryOnLower(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix);
-void DrawMatrixEntryOnLowerAsIs(void *entry, s32 column, s32 row, void *matrix);
-void DrawEntriesOnUpper(void *entries, s32 column, s32 row, s32 paletteBank, s32 priority);
-OamRecord *DrawScaledEntryOnUpper(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, s32 scale,
+void DrawEntriesOnLower(OamSourceEntry *entries, s32 column, s32 row, s32 paletteBank, s32 priority);
+void DrawMatrixEntryOnLower(OamSourceEntry *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix);
+void DrawMatrixEntryOnLowerAsIs(OamSourceEntry *entry, s32 column, s32 row, void *matrix);
+void DrawEntriesOnUpper(OamSourceEntry *entries, s32 column, s32 row, s32 paletteBank, s32 priority);
+OamRecord *DrawScaledEntryOnUpper(OamSourceEntry *entry, s32 column, s32 row, s32 paletteBank, s32 priority, s32 scale,
                                   u16 angle);
-void DrawMatrixEntryOnUpper(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix);
-void DrawMatrixEntryOnUpperAsIs(void *entry, s32 column, s32 row, void *matrix);
-void DrawEntriesOnBoth(void *entries, s32 column, s32 row, s32 paletteBank, s32 priority);
-OamRecord *DrawScaledEntryByRow(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, s32 scale, u16 angle);
-void DrawMatrixEntryOnBoth(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix);
-void DrawMatrixEntryOnBothPaletteOnly(void *entry, s32 column, s32 row, s32 paletteBank, void *matrix);
-void DrawMatrixEntryOnBothAsIs(void *entry, s32 column, s32 row, void *matrix);
+void DrawMatrixEntryOnUpper(OamSourceEntry *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix);
+void DrawMatrixEntryOnUpperAsIs(OamSourceEntry *entry, s32 column, s32 row, void *matrix);
+void DrawEntriesOnBoth(OamSourceEntry *entries, s32 column, s32 row, s32 paletteBank, s32 priority);
+OamRecord *DrawScaledEntryByRow(OamSourceEntry *entry, s32 column, s32 row, s32 paletteBank, s32 priority, s32 scale,
+                                u16 angle);
+void DrawMatrixEntryOnBoth(OamSourceEntry *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix);
+void DrawMatrixEntryOnBothPaletteOnly(OamSourceEntry *entry, s32 column, s32 row, s32 paletteBank, void *matrix);
+void DrawMatrixEntryOnBothAsIs(OamSourceEntry *entry, s32 column, s32 row, void *matrix);
 void ClearBgScrolls(void);
 void DisableAllVramBanks(void);
 void DrawTouchButtons(void);

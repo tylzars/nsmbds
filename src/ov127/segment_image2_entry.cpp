@@ -1,5 +1,6 @@
+#include "main/sub_oam_entries.h"
 #include "ov127/data_ov127.h"
 #include "ov127/segment_image2_entry.h"
 
-void *gSegmentImageEntry2Pointer = gSegmentImageEntry2;
-s32 gSegmentImageEntry2[2] = {-0x3e0f7f20, -0x10000};
+OamSourceEntry *gSegmentImageEntry2Pointer = gSegmentImageEntry2;
+OamSourceEntry gSegmentImageEntry2[1] = {{0xc1f080e0, 0xffff0000}};

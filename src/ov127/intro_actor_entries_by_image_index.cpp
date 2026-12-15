@@ -1,26 +1,27 @@
+#include "main/sub_oam_entries.h"
 #include "ov127/data_ov127.h"
 #include "ov127/intro_actor_entries_by_image_index.h"
 
-void *gIntroActorEntriesByImageIndex[5] = {gIntroActorEntriesForImageIndex0, gIntroActorEntriesForImageIndex1,
-                                           gIntroActorEntriesForImageIndex2, gIntroActorEntriesForImageIndex3,
-                                           gIntroActorEntriesForImageIndex4};
-s32 gIntroActorEntriesForImageIndex4[22] = {0x402300f1,  0x3106, 0x3380f1,    0x3108, 0x234001,    0x3146,
-                                            0x330001,    0x3148, -0x3e27ff2a, 0x3116, -0x7e27bfea, 0x310d,
-                                            -0x7e07bfea, 0x3111, 0x21d280f9,  0x31d4, -0x7fe77f2a, 0x311e,
-                                            -0x7fe77f0a, 0x319e, 0x40180016,  -0xceeb};
-s32 gIntroActorEntriesForImageIndex2[22] = {0x402300f4,  0x3103, 0x3380f4,    0x3105, 0x234004,    0x3143,
-                                            0x330004,    0x3145, -0x3e27ff28, 0x3116, -0x7fe77f28, 0x311e,
-                                            -0x7fe77f08, 0x319e, -0x7e27bfe8, 0x310d, -0x7e07bfe8, 0x3111,
-                                            0x40180018,  0x3115, 0x1d280f9,   -0xce2b};
-s32 gIntroActorEntriesForImageIndex3[22] = {0x402300f3,  0x3163, 0x3380f3,    0x3165, 0x234003,    0x31a3,
-                                            0x330003,    0x31a5, -0x3e27ff29, 0x3116, -0x7fe77f29, 0x311e,
-                                            -0x7fe77f09, 0x319e, -0x7e27bfe9, 0x310d, -0x7e07bfe9, 0x3111,
-                                            0x40180017,  0x3115, 0x21d280f9,  -0xce99};
-s32 gIntroActorEntriesForImageIndex0[22] = {0x402300f6,  0x3100, 0x3380f6,    0x3102, 0x234006,    0x3140,
-                                            0x330006,    0x3142, -0x3e27ff26, 0x3116, -0x7e27bfe6, 0x310d,
-                                            -0x7e07bfe6, 0x3111, 0x1d280fa,   0x31d4, -0x7fe77f26, 0x311e,
-                                            -0x7fe77f06, 0x319e, 0x4018001a,  -0xceeb};
-s32 gIntroActorEntriesForImageIndex1[22] = {0x402300f5,  0x3160, 0x3380f5,    0x3162, 0x234005,    0x31a0,
-                                            0x330005,    0x31a2, -0x3e27ff27, 0x3116, -0x7fe77f27, 0x311e,
-                                            -0x7fe77f07, 0x319e, -0x7e27bfe7, 0x310d, -0x7e07bfe7, 0x3111,
-                                            0x40180019,  0x3115, 0x1d280fb,   -0xce99};
+OamSourceEntry *gIntroActorEntriesByImageIndex[5] = {gIntroActorEntriesForImageIndex0, gIntroActorEntriesForImageIndex1,
+                                                     gIntroActorEntriesForImageIndex2, gIntroActorEntriesForImageIndex3,
+                                                     gIntroActorEntriesForImageIndex4};
+OamSourceEntry gIntroActorEntriesForImageIndex4[11] = {
+    {0x402300f1, 0x3106}, {0x3380f1, 0x3108},   {0x234001, 0x3146},      {0x330001, 0x3148},
+    {0xc1d800d6, 0x3116}, {0x81d84016, 0x310d}, {0x81f84016, 0x3111},    {0x21d280f9, 0x31d4},
+    {0x801880d6, 0x311e}, {0x801880f6, 0x319e}, {0x40180016, 0xffff3115}};
+OamSourceEntry gIntroActorEntriesForImageIndex2[11] = {
+    {0x402300f4, 0x3103}, {0x3380f4, 0x3105},   {0x234004, 0x3143},     {0x330004, 0x3145},
+    {0xc1d800d8, 0x3116}, {0x801880d8, 0x311e}, {0x801880f8, 0x319e},   {0x81d84018, 0x310d},
+    {0x81f84018, 0x3111}, {0x40180018, 0x3115}, {0x1d280f9, 0xffff31d5}};
+OamSourceEntry gIntroActorEntriesForImageIndex3[11] = {
+    {0x402300f3, 0x3163}, {0x3380f3, 0x3165},   {0x234003, 0x31a3},      {0x330003, 0x31a5},
+    {0xc1d800d7, 0x3116}, {0x801880d7, 0x311e}, {0x801880f7, 0x319e},    {0x81d84017, 0x310d},
+    {0x81f84017, 0x3111}, {0x40180017, 0x3115}, {0x21d280f9, 0xffff3167}};
+OamSourceEntry gIntroActorEntriesForImageIndex0[11] = {
+    {0x402300f6, 0x3100}, {0x3380f6, 0x3102},   {0x234006, 0x3140},      {0x330006, 0x3142},
+    {0xc1d800da, 0x3116}, {0x81d8401a, 0x310d}, {0x81f8401a, 0x3111},    {0x1d280fa, 0x31d4},
+    {0x801880da, 0x311e}, {0x801880fa, 0x319e}, {0x4018001a, 0xffff3115}};
+OamSourceEntry gIntroActorEntriesForImageIndex1[11] = {
+    {0x402300f5, 0x3160}, {0x3380f5, 0x3162},   {0x234005, 0x31a0},     {0x330005, 0x31a2},
+    {0xc1d800d9, 0x3116}, {0x801880d9, 0x311e}, {0x801880f9, 0x319e},   {0x81d84019, 0x310d},
+    {0x81f84019, 0x3111}, {0x40180019, 0x3115}, {0x1d280fb, 0xffff3167}};

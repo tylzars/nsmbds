@@ -439,9 +439,9 @@ void RoundResultScreen::DrawWinsAndButtons() {
         firstPaletteOffset = unselectedPaletteOffset;
         secondPaletteOffset = mSelectedPaletteOffset;
     }
-    AddSubOamEntriesAtEntryPos(0, &gFirstButtonOamEntries, 0, firstPaletteOffset, 0, 0, 0, NULL, 0,
+    AddSubOamEntriesAtEntryPos(0, gFirstButtonOamEntries, 0, firstPaletteOffset, 0, 0, 0, NULL, 0,
                                mButtonOffsets[0].mX >> 12, mButtonOffsets[0].mY >> 12);
-    AddSubOamEntriesAtEntryPos(1, &gSecondButtonOamEntries, 0, secondPaletteOffset, 0, 0, 0, NULL, 0,
+    AddSubOamEntriesAtEntryPos(1, gSecondButtonOamEntries, 0, secondPaletteOffset, 0, 0, 0, NULL, 0,
                                mButtonOffsets[1].mX >> 12, mButtonOffsets[1].mY >> 12);
 }
 

@@ -548,7 +548,7 @@ s32 gFallsRemaining;
 u16 gAmbientColorFirstCamera = 0x5ef7;
 const s32 *gCurrentCharacterPlayerIndices;
 s32 gAppearPosY = 0x100000;
-s32 *gIndicator = gIndicatorEntry;
+OamSourceEntry *gIndicator = gIndicatorEntry;
 s32 gStartPosXForSix[6] = {-0x48000, -0x2c000, -0x10000, 0x10000, 0x2c000, 0x48000};
 void (*gFallOutCallback)(MultiCharacter *character);
 ModelFile gModelFileForFirstPlayer(FILE_MARIO_MODEL_MG_MARIO_MODEL_MG_NSBMD);

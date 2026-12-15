@@ -1,10 +1,13 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gIntroActorEntriesByImageIndex[];
-extern s32 gIntroActorEntriesForImageIndex3[];
-extern s32 gIntroActorEntriesForImageIndex2[];
-extern s32 gIntroActorEntriesForImageIndex4[];
-extern s32 gIntroActorEntriesForImageIndex0[];
-extern s32 gIntroActorEntriesForImageIndex1[];
+struct OamSourceEntry;
+extern OamSourceEntry *gIntroActorEntriesByImageIndex[];
+extern OamSourceEntry gIntroActorEntriesForImageIndex3[];
+extern OamSourceEntry gIntroActorEntriesForImageIndex2[];
+extern OamSourceEntry gIntroActorEntriesForImageIndex4[];
+extern OamSourceEntry gIntroActorEntriesForImageIndex0[];
+extern OamSourceEntry gIntroActorEntriesForImageIndex1[];

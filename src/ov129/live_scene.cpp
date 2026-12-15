@@ -264,7 +264,7 @@ void DrawEntryByIndex(s32 entryIndex, s32 drawX, s32 drawY, s32 drawMode, s32 dr
 }
 
 void DrawNumberPlusOneAndEntry(s32 valueMinusOne, s32 drawX, s32 drawY, s32 drawMode, s32 drawArg) {
-    void *entry;
+    OamSourceEntry *entry;
     switch (LookupLevelNumber(gSelectedLevel)) {
         case 3:
             entry = gSelectedLevelEntries[0];

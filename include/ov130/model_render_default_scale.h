@@ -4,6 +4,8 @@
 #include "main/model_render.h"
 #include "main/plane_vector.h"
 
+struct OamSourceEntry;
+
 struct AnimationResource;
 
 struct MtxFx43;
@@ -23,7 +25,7 @@ public:
 };
 
 typedef struct FrameSequenceRow {
-    /* 00 */ void *mOamEntries;
+    /* 00 */ OamSourceEntry *mOamEntries;
     /* 04 */ s32 mFrameCount;
     /* 08 */ s32 mUnk_08;
 } FrameSequenceRow;
@@ -44,7 +46,7 @@ public:
     void SetupFromTable(FrameSequenceTable *table, s32 listIndex, u8 cycleCount, u8 isRunning, u8 isSequenceShown);
 
     /* 04 */ FrameSequenceRow *mRows;
-    /* 08 */ u32 *mOamEntries;
+    /* 08 */ OamSourceEntry *mOamEntries;
     /* 0c */ PlaneVector mScale;
     /* 18 */ s32 mRowCount;
     /* 1c */ s32 mImageIndex;

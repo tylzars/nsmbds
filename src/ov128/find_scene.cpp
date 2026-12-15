@@ -53,6 +53,7 @@
 #include "fixed12.h"
 #include "ov127/curtain_entries.h"
 #include "ov127/entries_by_kind_and_rising_gain_entries.h"
+#include "main/sub_oam_entries.h"
 
 enum {
     HANDLER_ENTER_MOVEMENT_BY_PATTERN,

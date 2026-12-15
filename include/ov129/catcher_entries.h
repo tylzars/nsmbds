@@ -1,12 +1,15 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gCatcherEntries[];
+struct OamSourceEntry;
+extern OamSourceEntry *gCatcherEntries[];
 
 // code_02120854_ov129
-extern s32 gCatcherEntry2[];
+extern OamSourceEntry gCatcherEntry2[];
 
-extern s32 gCatcherEntry1[];
-extern s32 gCatcherEntry3[];
-extern s32 gCatcherEntry0[];
+extern OamSourceEntry gCatcherEntry1[];
+extern OamSourceEntry gCatcherEntry3[];
+extern OamSourceEntry gCatcherEntry0[];

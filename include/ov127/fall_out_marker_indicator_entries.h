@@ -1,10 +1,13 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern s32 *gIndicatorEntry;
-extern s32 gIndicatorEntries[];
-extern void *gFallOutMarkerImages[];
-extern s32 gFallOutMarkerImage1Entries[];
-extern s32 gFallOutMarkerImage0Entries[];
-extern s32 gFallOutMarkerImage2Entries[];
+struct OamSourceEntry;
+extern OamSourceEntry *gIndicatorEntry;
+extern OamSourceEntry gIndicatorEntries[];
+extern OamSourceEntry *gFallOutMarkerImages[];
+extern OamSourceEntry gFallOutMarkerImage1Entries[];
+extern OamSourceEntry gFallOutMarkerImage0Entries[];
+extern OamSourceEntry gFallOutMarkerImage2Entries[];

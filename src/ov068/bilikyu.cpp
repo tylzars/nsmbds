@@ -84,7 +84,7 @@ BOOL Bilikyu::AdvanceElecShown(s32 funcArgument) {
         UpdateBobOffset();
         mBilikyuNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
         mElecNsbtp.AdvanceAnimationFrame();
-        *mElecNsbta.mAnimationObject = mElecNsbtp.mFrameCounter.mFramePosition;
+        mElecNsbta.mAnimationObject->mFrame = mElecNsbtp.mFrameCounter.mFramePosition;
     }
     return TRUE;
 }

@@ -158,7 +158,7 @@ void DrawNumberUncapped(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 drawA
 
 s32 GetMenuLevel(void);
 
-extern void *gMultiEntryLists[];
+extern OamSourceEntry *gMultiEntryLists[];
 extern TouchButton gButtons[6];
 extern u8 gTileSlotInUse[2][3];
 
@@ -218,15 +218,16 @@ BOOL TryStartJingleAndSetVolumeTargets(s32 jingleId, s32 musicVolumeTarget, s32 
 
 void StartMusicOrStopIfNegative(s32 musicId);
 
-void AddOamEntriesWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
-                                    s32 lowerField, s32 horizontalScale, s32 verticalScale, s32 angle,
+void AddOamEntriesWithScaleAndAngle(s32 listIndex, OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow,
+                                    s32 upperField, s32 lowerField, s32 horizontalScale, s32 verticalScale, s32 angle,
                                     s32 overrideField);
 
-void AddOamEntriesToSecondListEx(void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField, s32 lowerField);
+void AddOamEntriesToSecondListEx(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
+                                 s32 lowerField);
 
 struct OamRecord;
 
-void AddOamEntryWithMatrix(s32 listIndex, void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
+void AddOamEntryWithMatrix(s32 listIndex, OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
                            s32 lowerField, void *matrix);
 
 void WriteQuaternionBetweenVectors(Quaternion *quat, Vector *firstVector, Vector *secondVector);

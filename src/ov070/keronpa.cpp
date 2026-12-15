@@ -74,7 +74,7 @@ BOOL Keronpa::TryCreateModelsOrLocateTexture() {
                                   mKeronpaBodyNsbmd.mTextureResource) == 0) {
         return FALSE;
     }
-    *mKeronpaBodyNsbtp.mAnimationObject = 0;
+    mKeronpaBodyNsbtp.mAnimationObject->mFrame = 0;
     return TRUE;
 }
 
@@ -308,7 +308,7 @@ BOOL Keronpa::AdvanceNormalState() {
     }
     mKeronpaNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
     mBodyPatternFrames = mBodyPatternFrames + 1;
-    *mKeronpaBodyNsbtp.mAnimationObject = (mBodyPatternFrames & 7) << 12;
+    mKeronpaBodyNsbtp.mAnimationObject->mFrame = (mBodyPatternFrames & 7) << 12;
     u8 trailIndex = mTrailIndex;
     mTrailIndex = mTrailIndex + 1;
     PlaneVector *trailEntry = &mTrail[trailIndex & 0x3f];

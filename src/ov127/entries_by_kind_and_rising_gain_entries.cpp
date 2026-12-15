@@ -1,14 +1,15 @@
+#include "main/sub_oam_entries.h"
 #include "ov127/data_ov127.h"
 #include "ov127/entries_by_kind_and_rising_gain_entries.h"
 
-s32 gEntryOfKind1[2] = {-0x7e0fff10, -0xaf78};
-s32 gEntryOfKind0[2] = {-0x7e0fff10, -0xbf7c};
-s32 gEntryOfKind3[2] = {-0x7e0fff10, -0x8f80};
-s32 gEntryOfKind2[2] = {-0x7e0fff10, -0x9f74};
-void *gEntriesByKind[4] = {gEntryOfKind0, gEntryOfKind1, gEntryOfKind2, gEntryOfKind3};
-s32 gRisingGainPressedSecondEntries[4] = {-0x7e18c000, 0x45, 0x40070000, -0xffb7};
-s32 gRisingGainRiseSecondEntries[4] = {-0x7e13c000, 0x40, 0xc8000, -0xffbc};
-s32 gRisingGainPressedFirstEntries[4] = {-0x7e17bf10, 5, 0x400800f0, -0xfff7};
-s32 gRisingGainRiseFirstEntries[4] = {-0x7e13bf10, 0, 0xc80f0, -0xfffc};
+OamSourceEntry gEntryOfKind1[1] = {{0x81f000f0, 0xffff5088}};
+OamSourceEntry gEntryOfKind0[1] = {{0x81f000f0, 0xffff4084}};
+OamSourceEntry gEntryOfKind3[1] = {{0x81f000f0, 0xffff7080}};
+OamSourceEntry gEntryOfKind2[1] = {{0x81f000f0, 0xffff608c}};
+OamSourceEntry *gEntriesByKind[4] = {gEntryOfKind0, gEntryOfKind1, gEntryOfKind2, gEntryOfKind3};
+OamSourceEntry gRisingGainPressedSecondEntries[2] = {{0x81e74000, 0x45}, {0x40070000, 0xffff0049}};
+OamSourceEntry gRisingGainRiseSecondEntries[2] = {{0x81ec4000, 0x40}, {0xc8000, 0xffff0044}};
+OamSourceEntry gRisingGainPressedFirstEntries[2] = {{0x81e840f0, 0x5}, {0x400800f0, 0xffff0009}};
+OamSourceEntry gRisingGainRiseFirstEntries[2] = {{0x81ec40f0, 0x0}, {0xc80f0, 0xffff0004}};
 RisingGainEntries gRisingGainEntries = {gRisingGainRiseFirstEntries, gRisingGainRiseSecondEntries,
                                         gRisingGainPressedFirstEntries, gRisingGainPressedSecondEntries};

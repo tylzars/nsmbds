@@ -58,7 +58,7 @@ BOOL KeronpaBody::TryCreateModelsOrLocateTexture() {
                                   mKeronpaBodyNsbmd.mTextureResource) == 0) {
         return FALSE;
     }
-    *mKeronpaBodyNsbtp.mAnimationObject = 0;
+    mKeronpaBodyNsbtp.mAnimationObject->mFrame = 0;
     return TRUE;
 }
 
@@ -115,7 +115,7 @@ BOOL KeronpaBody::AdvanceNormalState() {
     mTargetVelocity.y = newVelocityY;
     AdvancePosByVelocity();
     mNsbtpFrames = mNsbtpFrames + 1;
-    *mKeronpaBodyNsbtp.mAnimationObject = (mNsbtpFrames & 7) << 12;
+    mKeronpaBodyNsbtp.mAnimationObject->mFrame = (mNsbtpFrames & 7) << 12;
     return TRUE;
 }
 

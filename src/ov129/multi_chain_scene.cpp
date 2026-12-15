@@ -126,18 +126,18 @@ s32 MultiChainScene::TryInitOnCreate() {
     gThirdKindX = 128;
     gThirdKindY = 160;
     ResetForStartCode(-1);
-    *gSegmentImageEntryTable[0] = (*gSegmentImageEntryTable[0] & 0xc1fffcff) | 0x100;
-    *gSegmentImageEntryTable[1] = (*gSegmentImageEntryTable[1] & 0xc1fffcff) | 0x100;
-    *gSegmentImageEntryTable[2] = (*gSegmentImageEntryTable[2] & 0xc1fffcff) | 0x100;
-    *gSegmentImageEntryTable[3] = (*gSegmentImageEntryTable[3] & 0xc1fffcff) | 0x100;
-    *gSegmentImageEntryTable[4] = (*gSegmentImageEntryTable[4] & 0xc1fffcff) | 0x100;
-    *gSegmentImageEntryTable[5] = (*gSegmentImageEntryTable[5] & 0xc1fffcff) | 0x100;
-    *gSegmentImageEntryTable[6] = (*gSegmentImageEntryTable[6] & 0xc1fffcff) | 0x100;
-    *gSegmentImageEntryTable[7] = (*gSegmentImageEntryTable[7] & 0xc1fffcff) | 0x100;
-    *gSegmentImageEntryTable[8] = (*gSegmentImageEntryTable[8] & 0xc1fffcff) | 0x100;
-    *gSegmentImageEntryTable[9] = (*gSegmentImageEntryTable[9] & 0xc1fffcff) | 0x100;
-    *gSegmentImageEntryTable[10] = (*gSegmentImageEntryTable[10] & 0xc1fffcff) | 0x100;
-    *gSegmentImageEntryTable[11] = (*gSegmentImageEntryTable[11] & 0xc1fffcff) | 0x100;
+    gSegmentImageEntryTable[0]->mUnk_00 = (gSegmentImageEntryTable[0]->mUnk_00 & 0xc1fffcff) | 0x100;
+    gSegmentImageEntryTable[1]->mUnk_00 = (gSegmentImageEntryTable[1]->mUnk_00 & 0xc1fffcff) | 0x100;
+    gSegmentImageEntryTable[2]->mUnk_00 = (gSegmentImageEntryTable[2]->mUnk_00 & 0xc1fffcff) | 0x100;
+    gSegmentImageEntryTable[3]->mUnk_00 = (gSegmentImageEntryTable[3]->mUnk_00 & 0xc1fffcff) | 0x100;
+    gSegmentImageEntryTable[4]->mUnk_00 = (gSegmentImageEntryTable[4]->mUnk_00 & 0xc1fffcff) | 0x100;
+    gSegmentImageEntryTable[5]->mUnk_00 = (gSegmentImageEntryTable[5]->mUnk_00 & 0xc1fffcff) | 0x100;
+    gSegmentImageEntryTable[6]->mUnk_00 = (gSegmentImageEntryTable[6]->mUnk_00 & 0xc1fffcff) | 0x100;
+    gSegmentImageEntryTable[7]->mUnk_00 = (gSegmentImageEntryTable[7]->mUnk_00 & 0xc1fffcff) | 0x100;
+    gSegmentImageEntryTable[8]->mUnk_00 = (gSegmentImageEntryTable[8]->mUnk_00 & 0xc1fffcff) | 0x100;
+    gSegmentImageEntryTable[9]->mUnk_00 = (gSegmentImageEntryTable[9]->mUnk_00 & 0xc1fffcff) | 0x100;
+    gSegmentImageEntryTable[10]->mUnk_00 = (gSegmentImageEntryTable[10]->mUnk_00 & 0xc1fffcff) | 0x100;
+    gSegmentImageEntryTable[11]->mUnk_00 = (gSegmentImageEntryTable[11]->mUnk_00 & 0xc1fffcff) | 0x100;
     return 1;
 }
 
@@ -324,17 +324,17 @@ void MultiChainScene::EnterReveal() {
 inline const MultiChainFn &MultiChain::AdvanceReactionStartTimerThenShrinkFunc() {
     return &MultiChain::AdvanceReactionStartTimerThenShrink;
 }
-void *gMultiSegmentImages[11] = {gSegmentImage0EntriesPointer,
-                                 gSegmentImage1EntriesPointer,
-                                 gSegmentImageEntry2Pointer,
-                                 gSegmentImage3EntryTable[0],
-                                 gSegmentImage4EntriesPointer,
-                                 gChainHeadShrinkEntries.mHeadMoveShrinkEntries,
-                                 gChainHeadShrinkEntries.mHeadReactionShrinkEntries,
-                                 gSegmentImageEntryTable[0],
-                                 gSegmentImageEntryTable[3],
-                                 gSegmentImageEntryTable[6],
-                                 gSegmentImageEntryTable[9]};
+OamSourceEntry *gMultiSegmentImages[11] = {gSegmentImage0EntriesPointer,
+                                           gSegmentImage1EntriesPointer,
+                                           gSegmentImageEntry2Pointer,
+                                           gSegmentImage3EntryTable[0],
+                                           gSegmentImage4EntriesPointer,
+                                           gChainHeadShrinkEntries.mHeadMoveShrinkEntries,
+                                           gChainHeadShrinkEntries.mHeadReactionShrinkEntries,
+                                           gSegmentImageEntryTable[0],
+                                           gSegmentImageEntryTable[3],
+                                           gSegmentImageEntryTable[6],
+                                           gSegmentImageEntryTable[9]};
 void MultiChainScene::AdvanceRevealThenEnterByTouch() {
     mTimer--;
     if (mTimer == 0) {

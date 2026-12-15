@@ -63,9 +63,9 @@
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
 
-void AddOamEntryWithMatrix(s32 listIndex, void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
+void AddOamEntryWithMatrix(s32 listIndex, OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
                            s32 lowerField, void *matrix) {
-    OamSourceEntry *v1 = (OamSourceEntry *) entries;
+    OamSourceEntry *v1 = entries;
     OamSourceEntry *o = (OamSourceEntry *) entries;
     OamRecord *record;
     s32 *usedMatrixCountPointer;
@@ -148,9 +148,9 @@ void AddOamEntryWithMatrix(s32 listIndex, void *entries, s32 anchorColumn, s32 a
     *recordCountPointer += 1;
 }
 
-OamRecord *AddOamEntryWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
-                                        s32 lowerField, s32 scale, u16 angle) {
-    OamSourceEntry *v1 = (OamSourceEntry *) entries;
+OamRecord *AddOamEntryWithScaleAndAngle(s32 listIndex, OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow,
+                                        s32 upperField, s32 lowerField, s32 scale, u16 angle) {
+    OamSourceEntry *v1 = entries;
     OamSourceEntry *o = (OamSourceEntry *) entries;
     s32 oamWidth;
     OamRecord *record;
@@ -266,18 +266,19 @@ OamRecord *AddOamEntryWithScaleAndAngle(s32 listIndex, void *entries, s32 anchor
     return record;
 }
 
-void AddOamEntriesToSecondListEx(void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField, s32 lowerField) {
+void AddOamEntriesToSecondListEx(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
+                                 s32 lowerField) {
     AddOamEntriesWithScaleAndAngle(1, entries, anchorColumn, anchorRow, upperField, lowerField, 0x1000, 0x1000, 0, -1);
 }
 
-void AddOamEntriesToSecondList(void *entries, s32 anchorColumn, s32 anchorRow) {
+void AddOamEntriesToSecondList(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow) {
     AddOamEntriesWithScaleAndAngle(1, entries, anchorColumn, anchorRow, -1, -1, 0x1000, 0x1000, 0, -1);
 }
 
-void AddOamEntriesWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
-                                    s32 lowerField, s32 horizontalScale, s32 verticalScale, s32 angle,
+void AddOamEntriesWithScaleAndAngle(s32 listIndex, OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow,
+                                    s32 upperField, s32 lowerField, s32 horizontalScale, s32 verticalScale, s32 angle,
                                     s32 overrideField) {
-    OamSourceEntry *entry = (OamSourceEntry *) entries;
+    OamSourceEntry *entry = entries;
     s32 *recordCountPtr;
     s32 *matrixUsedCountPtr;
     s32 matrixIndex;

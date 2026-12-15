@@ -208,12 +208,12 @@ s32 MultiDraggableCardScene::TryInitOnCreate() {
     FreeBlockIfNotNull(subObjectPaletteFile);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 1, 16, 8);
     reg_G2S_DB_BLDCNT = 0;
-    UpperEntryRecord *recordPtr = gUpperEntryRecordsPointer;
+    OamSourceEntry *recordPtr = gUpperEntryRecordsPointer;
     s32 endMarker;
     do {
         recordPtr->mUnk_00 = (recordPtr->mUnk_00 & ~0xc00) | 0x400;
-        recordPtr->mUnk_04 &= ~0xf000;
-        endMarker = recordPtr->mEndMarker;
+        recordPtr->mUnk_04h &= ~0xf000;
+        endMarker = recordPtr->mUnk_06;
         recordPtr++;
     } while (endMarker != 0xffff);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;

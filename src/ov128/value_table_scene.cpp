@@ -44,6 +44,7 @@
 #include "ov130/value_table_obj_palette.h"
 #include "timing.h"
 #include "main/display_and_geometry_init.h"
+#include "main/sub_oam_entries.h"
 
 ValueTableScene *gLiveObject;
 s32 gScaleCycleRemaining;

@@ -430,11 +430,11 @@ AnimationHolderBase::AnimationHolderBase() {
 
 AnimationHolderBase::~AnimationHolderBase() {}
 
-BOOL AnimationHolder::InitAnimationObject(NNSG3dRenderObj *renderObject, void *animationFileData, s32 animationIndex,
-                                          NNSG3dResTex *textureResource) {
+BOOL AnimationHolder::InitAnimationObject(NNSG3dRenderObj *renderObject, NNSG3dResFileHeader *animationFileData,
+                                          s32 animationIndex, NNSG3dResTex *textureResource) {
     AnimationResource *animationResource;
 
-    mAnimationFile = (NNSG3dResFileHeader *) animationFileData;
+    mAnimationFile = animationFileData;
     if (mAnimationFile == NULL) {
         return FALSE;
     }
@@ -446,14 +446,14 @@ BOOL AnimationHolder::InitAnimationObject(NNSG3dRenderObj *renderObject, void *a
     mModelResource = renderObject->mResMdl;
     mTextureResource = textureResource;
     mAnimationObject =
-        (u32 *) AllocBufferFromCurrentHeap(NNS_G3dAnmObjCalcSizeRequired(animationResource, mModelResource));
+        (NNSG3dAnmObj *) AllocBufferFromCurrentHeap(NNS_G3dAnmObjCalcSizeRequired(animationResource, mModelResource));
     if (mAnimationObject == NULL) {
         return FALSE;
     }
     mAnimationIndex = animationIndex;
-    NNS_G3dAnmObjInit((NNSG3dAnmObj *) mAnimationObject, animationResource, mModelResource, mTextureResource);
+    NNS_G3dAnmObjInit(mAnimationObject, animationResource, mModelResource, mTextureResource);
     mFrameCount = animationResource->mFrameCount;
-    NNS_G3dRenderObjAddAnmObj(mRenderObject, (NNSG3dAnmObj *) mAnimationObject);
+    NNS_G3dRenderObjAddAnmObj(mRenderObject, mAnimationObject);
     return TRUE;
 }
 
@@ -464,7 +464,7 @@ void AnimationHolder::SetupAnimationAndFrame(s32 animationIndex, s32 frame) {
             AddAnimationObject();
         }
     }
-    *mAnimationObject = frame << 12;
+    mAnimationObject->mFrame = frame << 12;
 }
 
 BOOL AnimationHolder::TryInitAnimationByIndex(s32 animationIndex) {
@@ -475,24 +475,24 @@ BOOL AnimationHolder::TryInitAnimationByIndex(s32 animationIndex) {
     if (animationResource == NULL) {
         return FALSE;
     }
-    NNS_G3dAnmObjInit((NNSG3dAnmObj *) mAnimationObject, animationResource, mModelResource, mTextureResource);
+    NNS_G3dAnmObjInit(mAnimationObject, animationResource, mModelResource, mTextureResource);
     mFrameCount = animationResource->mFrameCount;
     return TRUE;
 }
 
 void AnimationHolder::AddAnimationObject() {
-    NNS_G3dRenderObjAddAnmObj(mRenderObject, (NNSG3dAnmObj *) mAnimationObject);
+    NNS_G3dRenderObjAddAnmObj(mRenderObject, mAnimationObject);
 }
 
 void AnimationHolder::RemoveAnimationObject() {
-    NNS_G3dRenderObjRemoveAnmObj(mRenderObject, (NNSG3dAnmObj *) mAnimationObject);
+    NNS_G3dRenderObjRemoveAnmObj(mRenderObject, mAnimationObject);
 }
 
 AnimationHolder::AnimationHolder() {}
 
 AnimationHolder::~AnimationHolder() {}
 
-BOOL AnimationHolder::InitAnimationObjectAndCounter(NNSG3dRenderObj *renderObject, void *animationFile,
+BOOL AnimationHolder::InitAnimationObjectAndCounter(NNSG3dRenderObj *renderObject, NNSG3dResFileHeader *animationFile,
                                                     s32 animationIndex, NNSG3dResTex *textureResource) {
     if (!InitAnimationObject(renderObject, animationFile, animationIndex, textureResource)) {
         return FALSE;
@@ -516,12 +516,12 @@ void AnimationHolder::StartAnimation(s32 animationIndex, u32 counterFlags, s32 a
 
 void AnimationHolder::AdvanceAnimationFrame() {
     mFrameCounter.AdvanceFrame();
-    *mAnimationObject = mFrameCounter.mFramePosition;
+    mAnimationObject->mFrame = mFrameCounter.mFramePosition;
 }
 
 void AnimationHolder::SetFrameIndex(s32 frame) {
     mFrameCounter.mFramePosition = frame << 12;
-    *mAnimationObject = mFrameCounter.mFramePosition;
+    mAnimationObject->mFrame = mFrameCounter.mFramePosition;
 }
 
 TextureHolder::TextureHolder() {}

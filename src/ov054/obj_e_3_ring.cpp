@@ -242,7 +242,7 @@ s32 ObjE3Ring::TryInitOnCreate() {
         mPrevPlayerOffsets[i].mX = mPlayerOffsets[i].mX;
         mPrevPlayerOffsets[i].mY = mPlayerOffsets[i].mY;
     }
-    *mTexturePatternAnimation.mHolder.mAnimationObject = 0x1000;
+    mTexturePatternAnimation.mHolder.mAnimationObject->mFrame = 0x1000;
     SetCurrentFunc(&ObjE3Ring::AdvanceUntilPlayerInside, 0);
     return TRUE;
 }

@@ -1,3 +1,4 @@
+#include "main/sub_oam_entries.h"
 #include "ov129/data_ov129.h"
 #include "ov129/extra_entries_by_image_index.h"
 #include "ov129/multi_roamer_trap_scene.h"
@@ -11,16 +12,16 @@
 #include "main/byte_exchange.h"
 #include "ov127/data_ov127.h"
 
-void *gExtraEntriesByImageIndex[5] = {gExtraEntriesForImageIndex0, gExtraEntriesForImageIndex1,
-                                      gExtraEntriesForImageIndex2, gExtraEntriesForImageIndex3,
-                                      gExtraEntriesForImageIndex4};
-s32 gExtraEntriesForImageIndex4[8] = {0x51d800f8,  0x700e, 0x401800f8,  0x700e,
-                                      -0x2fff7f20, 0x7008, -0x3e1f7f20, -0x8ff8};
-s32 gExtraEntriesForImageIndex2[8] = {0x51d800f8,  0x708c, 0x401800f8,  0x708c,
-                                      -0x2fff7f20, 0x7008, -0x3e1f7f20, -0x8ff8};
-s32 gExtraEntriesForImageIndex3[8] = {0x51d800f8,  0x70cc, 0x401800f8,  0x70cc,
-                                      -0x2fff7f20, 0x7008, -0x3e1f7f20, -0x8ff8};
-s32 gExtraEntriesForImageIndex0[8] = {0x51d800f8,  0x700c, 0x401800f8,  0x700c,
-                                      -0x2fff7f20, 0x7008, -0x3e1f7f20, -0x8ff8};
-s32 gExtraEntriesForImageIndex1[8] = {0x51d800f8,  0x704c, 0x401800f8,  0x704c,
-                                      -0x2fff7f20, 0x7008, -0x3e1f7f20, -0x8ff8};
+OamSourceEntry *gExtraEntriesByImageIndex[5] = {gExtraEntriesForImageIndex0, gExtraEntriesForImageIndex1,
+                                                gExtraEntriesForImageIndex2, gExtraEntriesForImageIndex3,
+                                                gExtraEntriesForImageIndex4};
+OamSourceEntry gExtraEntriesForImageIndex4[4] = {
+    {0x51d800f8, 0x700e}, {0x401800f8, 0x700e}, {0xd00080e0, 0x7008}, {0xc1e080e0, 0xffff7008}};
+OamSourceEntry gExtraEntriesForImageIndex2[4] = {
+    {0x51d800f8, 0x708c}, {0x401800f8, 0x708c}, {0xd00080e0, 0x7008}, {0xc1e080e0, 0xffff7008}};
+OamSourceEntry gExtraEntriesForImageIndex3[4] = {
+    {0x51d800f8, 0x70cc}, {0x401800f8, 0x70cc}, {0xd00080e0, 0x7008}, {0xc1e080e0, 0xffff7008}};
+OamSourceEntry gExtraEntriesForImageIndex0[4] = {
+    {0x51d800f8, 0x700c}, {0x401800f8, 0x700c}, {0xd00080e0, 0x7008}, {0xc1e080e0, 0xffff7008}};
+OamSourceEntry gExtraEntriesForImageIndex1[4] = {
+    {0x51d800f8, 0x704c}, {0x401800f8, 0x704c}, {0xd00080e0, 0x7008}, {0xc1e080e0, 0xffff7008}};

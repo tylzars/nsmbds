@@ -1,16 +1,19 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
+struct OamSourceEntry;
 class Process;
 
 class MultiDraggableCardScene;
 
-extern void *gPlayableCardHintEntry;
+extern OamSourceEntry *gPlayableCardHintEntry;
 
 // code_02121404_ov129
-extern s32 gPlayableCardHintEntryArray[];
+extern OamSourceEntry gPlayableCardHintEntryArray[];
 
-extern s32 gAlternatingSecondEntries[];
-extern s32 gAlternatingFirstEntries[];
-extern s32 gTouchThirdEntries[];
+extern OamSourceEntry gAlternatingSecondEntries[];
+extern OamSourceEntry gAlternatingFirstEntries[];
+extern OamSourceEntry gTouchThirdEntries[];

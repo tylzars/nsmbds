@@ -124,7 +124,7 @@ BOOL Firebar1::TryCreateModelsOrLocateTexture() {
     if (mFirebar1Nsbmd.InitModelRenderObject(modelFileData, 0, 0) == 0) {
         return FALSE;
     }
-    void *patternFileData = FindSlotFileData(FILE_ENEMY_FIREBAR1_NSBTP);
+    NNSG3dResFileHeader *patternFileData = FindSlotFileData(FILE_ENEMY_FIREBAR1_NSBTP);
     if (mFirebar1Nsbtp.InitAnimationObjectAndCounter(&mFirebar1Nsbmd.mRenderObject, patternFileData, 0,
                                                      mFirebar1Nsbmd.mTextureResource) != 0) {
         return TRUE;

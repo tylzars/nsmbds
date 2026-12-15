@@ -1,7 +1,10 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gTouchCounterBesideNumberEntries[];
-extern s32 gTouchCounterBesideNumberEntries0[];
-extern s32 gTouchCounterBesideNumberEntries1[];
+struct OamSourceEntry;
+extern OamSourceEntry *gTouchCounterBesideNumberEntries[];
+extern OamSourceEntry gTouchCounterBesideNumberEntries0[];
+extern OamSourceEntry gTouchCounterBesideNumberEntries1[];

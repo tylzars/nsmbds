@@ -1,3 +1,4 @@
+#include "main/sub_oam_entries.h"
 #include "ov129/data_ov129.h"
 #include "ov129/board_queue_kind_elimination_drop_frame_images.h"
 #include "ov129/board_elimination_drop_queue_images.h"
@@ -28,14 +29,14 @@
 #include "code_02057ec0.h"
 
 FrameSequenceTable gEliminationDropImage = {gEliminationDropRows, 8};
-s32 gQueueKind0Frame5Image[10] = {0x41fc00ea, 0x404e,     0x400700f1, 6,          -0x7e11ff13,
-                                  0,          0x41f00006, 0xc,        0x41ff00fe, -0xfff2};
-s32 gQueueKind0Frame6Image[10] = {0x41fc00e9, 0x404e,     0x400700f1, 0x44,       -0x7e11ff14,
-                                  0,          0x41f20004, 0x48,       0x41fe00ff, -0xffb6};
-s32 gQueueKind1Frame0Image[10] = {0x400600f1, 0x1004,     0x41fc00e9, 0x404e,     -0x7e11ff14,
-                                  0x1000,     0x41fc0000, 0x100a,     0x41ed00fe, -0xeff8};
-s32 gQueueKind0Frame1Image[10] = {0x41fc00ea, 0x404e,     0x400700f1, 6,          -0x7e11ff13,
-                                  0,          0x41ff0001, 0xe,        0x41ef0001, -0xfff4};
+OamSourceEntry gQueueKind0Frame5Image[5] = {
+    {0x41fc00ea, 0x404e}, {0x400700f1, 0x6}, {0x81ee00ed, 0x0}, {0x41f00006, 0xc}, {0x41ff00fe, 0xffff000e}};
+OamSourceEntry gQueueKind0Frame6Image[5] = {
+    {0x41fc00e9, 0x404e}, {0x400700f1, 0x44}, {0x81ee00ec, 0x0}, {0x41f20004, 0x48}, {0x41fe00ff, 0xffff004a}};
+OamSourceEntry gQueueKind1Frame0Image[5] = {
+    {0x400600f1, 0x1004}, {0x41fc00e9, 0x404e}, {0x81ee00ec, 0x1000}, {0x41fc0000, 0x100a}, {0x41ed00fe, 0xffff1008}};
+OamSourceEntry gQueueKind0Frame1Image[5] = {
+    {0x41fc00ea, 0x404e}, {0x400700f1, 0x6}, {0x81ee00ed, 0x0}, {0x41ff0001, 0xe}, {0x41ef0001, 0xffff000c}};
 FrameSequenceRow gQueuePieceImagesByKind3[8] = {gQueueKind3Frame0Image, 4, 0, gQueueKind3Frame1Image, 4, 0,
                                                 gQueueKind3Frame2Image, 4, 0, gQueueKind3SharedImage, 4, 0,
                                                 gQueueKind3Frame4Image, 4, 0, gQueueKind3Frame5Image, 4, 0,

@@ -1366,7 +1366,7 @@ BOOL Kuribo::TryCreateModelsOrLocateTexture() {
     if (mModel.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *patternFileData = FindSlotFileData(FILE_ENEMY_KURIBO_NSBTP);
+    NNSG3dResFileHeader *patternFileData = FindSlotFileData(FILE_ENEMY_KURIBO_NSBTP);
     return mKuriboNsbtp.InitAnimationObjectAndCounter(&mModel.mRenderObject, patternFileData, 0,
                                                       mModel.mTextureResource) != 0;
 }

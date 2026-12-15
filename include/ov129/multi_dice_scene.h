@@ -6,6 +6,7 @@
 #include "ov129/common.h"
 #include "ov129/player_cycle.h"
 
+struct OamSourceEntry;
 typedef struct DieOrder {
     /* 00 */ s32 mIndices[5];
 } DieOrder;
@@ -22,13 +23,13 @@ extern const DieOrder gInitialDieOrder;
 
 extern s32 gMultiValueWeights[];
 
-extern void **gMultiValueImageLists[];
+extern OamSourceEntry **gMultiValueImageLists[];
 
 extern u16 gMultiDieImageIndices[];
 
 extern s32 gMultiReplacedValueCounts[];
 
-extern void *gMultiDieImages[];
+extern OamSourceEntry *gMultiDieImages[];
 
 u8 ComputeMultiValueAndLowerWeight(void);
 

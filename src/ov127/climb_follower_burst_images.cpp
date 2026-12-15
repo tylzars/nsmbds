@@ -1,23 +1,24 @@
+#include "main/sub_oam_entries.h"
 #include "ov127/data_ov127.h"
 #include "ov127/climb_follower_burst_images.h"
 
-s32 gFollowerBurstImage0[2] = {0x41f800f8, -0xfe33};
-s32 gFollowerBurstImage1[2] = {0x41f800f8, -0xfe2f};
-s32 gFollowerBurstImage2[2] = {0x41f800f8, -0xfe2d};
-s32 gFollowerBurstImage3[2] = {0x41f800f8, -0xfe2b};
-s32 gFollowerBurstImage4[2] = {0x41f800f8, -0xee33};
-s32 gFollowerBurstImage5[2] = {0x41f800f8, -0xee2f};
-s32 gFollowerBurstImage6[2] = {0x41f800f8, -0xee2d};
-s32 gFollowerBurstImage7[2] = {0x41f800f8, -0xee2b};
-s32 gFollowerBurstImage8[2] = {0x41f800f8, -0xde33};
-s32 gFollowerBurstImage9[2] = {0x41f800f8, -0xde2f};
-s32 gFollowerBurstImage10[2] = {0x41f800f8, -0xde2d};
-s32 gFollowerBurstImage11[2] = {0x41f800f8, -0xde2b};
-s32 gFollowerBurstImage12[2] = {0x41f800f8, -0xce33};
-s32 gFollowerBurstImage13[2] = {0x41f800f8, -0xce2f};
-s32 gFollowerBurstImage14[2] = {0x41f800f8, -0xce2d};
-s32 gFollowerBurstImage15[2] = {0x41f800f8, -0xce2b};
-void *gFollowerBurstImages[16] = {
+OamSourceEntry gFollowerBurstImage0[1] = {{0x41f800f8, 0xffff01cd}};
+OamSourceEntry gFollowerBurstImage1[1] = {{0x41f800f8, 0xffff01d1}};
+OamSourceEntry gFollowerBurstImage2[1] = {{0x41f800f8, 0xffff01d3}};
+OamSourceEntry gFollowerBurstImage3[1] = {{0x41f800f8, 0xffff01d5}};
+OamSourceEntry gFollowerBurstImage4[1] = {{0x41f800f8, 0xffff11cd}};
+OamSourceEntry gFollowerBurstImage5[1] = {{0x41f800f8, 0xffff11d1}};
+OamSourceEntry gFollowerBurstImage6[1] = {{0x41f800f8, 0xffff11d3}};
+OamSourceEntry gFollowerBurstImage7[1] = {{0x41f800f8, 0xffff11d5}};
+OamSourceEntry gFollowerBurstImage8[1] = {{0x41f800f8, 0xffff21cd}};
+OamSourceEntry gFollowerBurstImage9[1] = {{0x41f800f8, 0xffff21d1}};
+OamSourceEntry gFollowerBurstImage10[1] = {{0x41f800f8, 0xffff21d3}};
+OamSourceEntry gFollowerBurstImage11[1] = {{0x41f800f8, 0xffff21d5}};
+OamSourceEntry gFollowerBurstImage12[1] = {{0x41f800f8, 0xffff31cd}};
+OamSourceEntry gFollowerBurstImage13[1] = {{0x41f800f8, 0xffff31d1}};
+OamSourceEntry gFollowerBurstImage14[1] = {{0x41f800f8, 0xffff31d3}};
+OamSourceEntry gFollowerBurstImage15[1] = {{0x41f800f8, 0xffff31d5}};
+OamSourceEntry *gFollowerBurstImages[16] = {
     gFollowerBurstImage0,  gFollowerBurstImage1,  gFollowerBurstImage2,  gFollowerBurstImage3,
     gFollowerBurstImage4,  gFollowerBurstImage5,  gFollowerBurstImage6,  gFollowerBurstImage7,
     gFollowerBurstImage8,  gFollowerBurstImage9,  gFollowerBurstImage10, gFollowerBurstImage11,

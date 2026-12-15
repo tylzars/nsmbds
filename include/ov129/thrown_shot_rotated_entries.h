@@ -1,48 +1,51 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gShotImages[];
-extern void *gMultiThrownShotImageEntryLists[];
-extern void *gMultiThrownShotRotatedEntryLists[];
+struct OamSourceEntry;
+extern OamSourceEntry *gShotImages[];
+extern OamSourceEntry *gMultiThrownShotImageEntryLists[];
+extern OamSourceEntry *gMultiThrownShotRotatedEntryLists[];
 
 // code_02120338_ov129
-extern s32 gShotImageForPlayerIndex1[];
+extern OamSourceEntry gShotImageForPlayerIndex1[];
 
-extern s32 gShotImageForPlayerIndex0[];
-extern s32 gThrownShotRotatedEntriesKind3[];
-extern s32 gThrownShotRotatedEntriesKind2[];
-extern s32 gThrownShotRotatedEntriesKind1[];
-extern s32 gThrownShotRotatedEntriesKind0[];
-extern s32 gMultiThrownShotImageEntryList30[];
-extern s32 gMultiThrownShotImageEntryList24[];
-extern s32 gMultiThrownShotImageEntryList29[];
-extern s32 gMultiThrownShotImageEntryList31[];
-extern s32 gMultiThrownShotImageEntryList27[];
-extern s32 gMultiThrownShotImageEntryList26[];
-extern s32 gMultiThrownShotImageEntryList25[];
-extern s32 gMultiThrownShotImageEntryList12[];
-extern s32 gMultiThrownShotImageEntryList23[];
-extern s32 gMultiThrownShotImageEntryList22[];
-extern s32 gMultiThrownShotImageEntryList21[];
-extern s32 gMultiThrownShotImageEntryList19[];
-extern s32 gMultiThrownShotImageEntryList3[];
-extern s32 gMultiThrownShotImageEntryList18[];
-extern s32 gMultiThrownShotImageEntryList17[];
-extern s32 gMultiThrownShotImageEntryList16[];
-extern s32 gMultiThrownShotImageEntryList15[];
-extern s32 gMultiThrownShotImageEntryList14[];
-extern s32 gMultiThrownShotImageEntryList13[];
-extern s32 gMultiThrownShotImageEntryList4[];
-extern s32 gMultiThrownShotImageEntryList11[];
-extern s32 gMultiThrownShotImageEntryList10[];
-extern s32 gMultiThrownShotImageEntryList9[];
-extern s32 gMultiThrownShotImageEntryList8[];
-extern s32 gMultiThrownShotImageEntryList7[];
-extern s32 gMultiThrownShotImageEntryList6[];
-extern s32 gMultiThrownShotImageEntryList5[];
-extern s32 gMultiThrownShotImageEntryList20[];
-extern s32 gMultiThrownShotImageEntryList28[];
-extern s32 gMultiThrownShotImageEntryList2[];
-extern s32 gMultiThrownShotImageEntryList1[];
-extern s32 gMultiThrownShotImageEntryList0[];
+extern OamSourceEntry gShotImageForPlayerIndex0[];
+extern OamSourceEntry gThrownShotRotatedEntriesKind3[];
+extern OamSourceEntry gThrownShotRotatedEntriesKind2[];
+extern OamSourceEntry gThrownShotRotatedEntriesKind1[];
+extern OamSourceEntry gThrownShotRotatedEntriesKind0[];
+extern OamSourceEntry gMultiThrownShotImageEntryList30[];
+extern OamSourceEntry gMultiThrownShotImageEntryList24[];
+extern OamSourceEntry gMultiThrownShotImageEntryList29[];
+extern OamSourceEntry gMultiThrownShotImageEntryList31[];
+extern OamSourceEntry gMultiThrownShotImageEntryList27[];
+extern OamSourceEntry gMultiThrownShotImageEntryList26[];
+extern OamSourceEntry gMultiThrownShotImageEntryList25[];
+extern OamSourceEntry gMultiThrownShotImageEntryList12[];
+extern OamSourceEntry gMultiThrownShotImageEntryList23[];
+extern OamSourceEntry gMultiThrownShotImageEntryList22[];
+extern OamSourceEntry gMultiThrownShotImageEntryList21[];
+extern OamSourceEntry gMultiThrownShotImageEntryList19[];
+extern OamSourceEntry gMultiThrownShotImageEntryList3[];
+extern OamSourceEntry gMultiThrownShotImageEntryList18[];
+extern OamSourceEntry gMultiThrownShotImageEntryList17[];
+extern OamSourceEntry gMultiThrownShotImageEntryList16[];
+extern OamSourceEntry gMultiThrownShotImageEntryList15[];
+extern OamSourceEntry gMultiThrownShotImageEntryList14[];
+extern OamSourceEntry gMultiThrownShotImageEntryList13[];
+extern OamSourceEntry gMultiThrownShotImageEntryList4[];
+extern OamSourceEntry gMultiThrownShotImageEntryList11[];
+extern OamSourceEntry gMultiThrownShotImageEntryList10[];
+extern OamSourceEntry gMultiThrownShotImageEntryList9[];
+extern OamSourceEntry gMultiThrownShotImageEntryList8[];
+extern OamSourceEntry gMultiThrownShotImageEntryList7[];
+extern OamSourceEntry gMultiThrownShotImageEntryList6[];
+extern OamSourceEntry gMultiThrownShotImageEntryList5[];
+extern OamSourceEntry gMultiThrownShotImageEntryList20[];
+extern OamSourceEntry gMultiThrownShotImageEntryList28[];
+extern OamSourceEntry gMultiThrownShotImageEntryList2[];
+extern OamSourceEntry gMultiThrownShotImageEntryList1[];
+extern OamSourceEntry gMultiThrownShotImageEntryList0[];

@@ -1,27 +1,29 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
 // code_02120e88_ov129
-extern s32 gShadowEntryArray[];
+extern OamSourceEntry gShadowEntryArray[];
 
-extern s32 gBallImage35[];
-extern s32 gBallImage33[];
-extern s32 gBallImage34[];
-extern s32 gBallImage31[];
-extern s32 gBallImage36[];
-extern s32 gBallImage40[];
-extern s32 gBallImage32[];
-extern s32 gBallImage29[];
-extern s32 gBallImage30[];
-extern s32 gBallImage39[];
-extern s32 gBallImage37[];
-extern s32 gBallImage38[];
-extern s32 gBallImage41[];
-extern s32 gBallImage42[];
-extern s32 gBallImage46[];
-extern s32 gBallImage47[];
-extern s32 gBallImage27[];
-extern s32 gBallImage28[];
-extern s32 gBallImage24[];
-extern s32 gBallImage44[];
+extern OamSourceEntry gBallImage35[];
+extern OamSourceEntry gBallImage33[];
+extern OamSourceEntry gBallImage34[];
+extern OamSourceEntry gBallImage31[];
+extern OamSourceEntry gBallImage36[];
+extern OamSourceEntry gBallImage40[];
+extern OamSourceEntry gBallImage32[];
+extern OamSourceEntry gBallImage29[];
+extern OamSourceEntry gBallImage30[];
+extern OamSourceEntry gBallImage39[];
+extern OamSourceEntry gBallImage37[];
+extern OamSourceEntry gBallImage38[];
+extern OamSourceEntry gBallImage41[];
+extern OamSourceEntry gBallImage42[];
+extern OamSourceEntry gBallImage46[];
+extern OamSourceEntry gBallImage47[];
+extern OamSourceEntry gBallImage27[];
+extern OamSourceEntry gBallImage28[];
+extern OamSourceEntry gBallImage24[];
+extern OamSourceEntry gBallImage44[];

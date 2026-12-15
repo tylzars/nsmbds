@@ -1,3 +1,4 @@
+#include "main/sub_oam_entries.h"
 #include "ov129/data_ov129.h"
 #include "ov129/ring_piece_next_player_box_entries.h"
 #include "ov129/multi_drop_bin_scene.h"
@@ -24,10 +25,10 @@
 #include "ov129/player_cycle.h"
 #include "ov129/entries_and_counters.h"
 
-void *gNextPlayerBoxEntries[2] = {gNextPlayerBoxFirstEntries, gNextPlayerBoxSecondEntries};
-s32 gNextPlayerBoxFirstEntries[14] = {-0x7e1fbf08, 0x3194,      -0x7fffbf08, 0x3198,      -0x7feb7f10,
-                                      0x3112,      -0x7ff77f10, 0x3111,      -0x7e077f10, 0x3111,
-                                      -0x7e177f10, 0x3111,      -0x7e237f10, -0xcef0};
-s32 gNextPlayerBoxSecondEntries[14] = {-0x7e1fbf08, 0x71d4,      -0x7fffbf08, 0x71d8,      -0x7feb7f10,
-                                       0x6192,      -0x7ff77f10, 0x6191,      -0x7e077f10, 0x6191,
-                                       -0x7e177f10, 0x6191,      -0x7e237f10, -0x9e70};
+OamSourceEntry *gNextPlayerBoxEntries[2] = {gNextPlayerBoxFirstEntries, gNextPlayerBoxSecondEntries};
+OamSourceEntry gNextPlayerBoxFirstEntries[7] = {{0x81e040f8, 0x3194},    {0x800040f8, 0x3198}, {0x801480f0, 0x3112},
+                                                {0x800880f0, 0x3111},    {0x81f880f0, 0x3111}, {0x81e880f0, 0x3111},
+                                                {0x81dc80f0, 0xffff3110}};
+OamSourceEntry gNextPlayerBoxSecondEntries[7] = {{0x81e040f8, 0x71d4},    {0x800040f8, 0x71d8}, {0x801480f0, 0x6192},
+                                                 {0x800880f0, 0x6191},    {0x81f880f0, 0x6191}, {0x81e880f0, 0x6191},
+                                                 {0x81dc80f0, 0xffff6190}};

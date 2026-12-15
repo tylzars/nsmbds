@@ -1,8 +1,10 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gValueImageList4[];
-extern s32 gValueImage4Entry1[];
-extern s32 gValueImage4Entry0[];
-extern s32 gValueImage4Entry2[];
+extern OamSourceEntry *gValueImageList4[];
+extern OamSourceEntry gValueImage4Entry1[];
+extern OamSourceEntry gValueImage4Entry0[];
+extern OamSourceEntry gValueImage4Entry2[];

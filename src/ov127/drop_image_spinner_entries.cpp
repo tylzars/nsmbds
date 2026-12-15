@@ -1,14 +1,15 @@
+#include "main/sub_oam_entries.h"
 #include "ov127/data_ov127.h"
 #include "ov127/drop_image_spinner_entries.h"
 
-s32 gDropImageEntry0[2] = {-0x7e0fff10, -0xce7c};
-s32 gDropImageEntry1[2] = {-0x7e077f10, -0xce78};
-s32 gDropImageEntry2[2] = {0x41fc80f0, -0xce76};
-s32 gDropImageEntry3[2] = {0x41fc80f0, -0xce75};
-s32 gDropImageEntry4[2] = {0x51fc80f0, -0xce76};
-s32 gDropImageEntry5[2] = {-0x6e087f10, -0xce78};
-s32 gSpinnerImageEntry0[2] = {-0x7e0fff10, -0xde6c};
-s32 gSpinnerImageEntry1[2] = {-0x7e0fff10, -0xde70};
-void *gSpinnerImageEntries[2] = {gSpinnerImageEntry0, gSpinnerImageEntry1};
-void *gDropImageEntries[6] = {gDropImageEntry0, gDropImageEntry1, gDropImageEntry2,
-                              gDropImageEntry3, gDropImageEntry4, gDropImageEntry5};
+OamSourceEntry gDropImageEntry0[1] = {{0x81f000f0, 0xffff3184}};
+OamSourceEntry gDropImageEntry1[1] = {{0x81f880f0, 0xffff3188}};
+OamSourceEntry gDropImageEntry2[1] = {{0x41fc80f0, 0xffff318a}};
+OamSourceEntry gDropImageEntry3[1] = {{0x41fc80f0, 0xffff318b}};
+OamSourceEntry gDropImageEntry4[1] = {{0x51fc80f0, 0xffff318a}};
+OamSourceEntry gDropImageEntry5[1] = {{0x91f780f0, 0xffff3188}};
+OamSourceEntry gSpinnerImageEntry0[1] = {{0x81f000f0, 0xffff2194}};
+OamSourceEntry gSpinnerImageEntry1[1] = {{0x81f000f0, 0xffff2190}};
+OamSourceEntry *gSpinnerImageEntries[2] = {gSpinnerImageEntry0, gSpinnerImageEntry1};
+OamSourceEntry *gDropImageEntries[6] = {gDropImageEntry0, gDropImageEntry1, gDropImageEntry2,
+                                        gDropImageEntry3, gDropImageEntry4, gDropImageEntry5};

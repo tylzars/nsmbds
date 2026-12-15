@@ -1,14 +1,15 @@
+#include "main/sub_oam_entries.h"
 #include "ov127/data_ov127.h"
 #include "ov127/rising_penalty_entries.h"
 
-s32 gRisingPenaltyRiseFirstEntries[2] = {-0x7e0fbf20, -0xefe8};
-s32 gRisingPenaltyRiseSecondEntries[2] = {-0x7e0fbf10, -0xefa8};
-s32 gRisingPenaltyRiseThirdEntries[2] = {-0x7e0fbf10, -0xeff0};
-s32 gRisingPenaltyRiseFourthEntries[2] = {-0x7e0fc000, -0xefb0};
-s32 gRisingPenaltyPressedFirstEntries[2] = {-0x7e0fbf20, -0xefe4};
-s32 gRisingPenaltyPressedSecondEntries[2] = {-0x7e0fbf10, -0xefa4};
-s32 gRisingPenaltyPressedThirdEntries[2] = {-0x7e0ebf10, -0xefec};
-s32 gRisingPenaltyPressedFourthEntries[2] = {-0x7e0ec000, -0xefac};
+OamSourceEntry gRisingPenaltyRiseFirstEntries[1] = {{0x81f040e0, 0xffff1018}};
+OamSourceEntry gRisingPenaltyRiseSecondEntries[1] = {{0x81f040f0, 0xffff1058}};
+OamSourceEntry gRisingPenaltyRiseThirdEntries[1] = {{0x81f040f0, 0xffff1010}};
+OamSourceEntry gRisingPenaltyRiseFourthEntries[1] = {{0x81f04000, 0xffff1050}};
+OamSourceEntry gRisingPenaltyPressedFirstEntries[1] = {{0x81f040e0, 0xffff101c}};
+OamSourceEntry gRisingPenaltyPressedSecondEntries[1] = {{0x81f040f0, 0xffff105c}};
+OamSourceEntry gRisingPenaltyPressedThirdEntries[1] = {{0x81f140f0, 0xffff1014}};
+OamSourceEntry gRisingPenaltyPressedFourthEntries[1] = {{0x81f14000, 0xffff1054}};
 RisingPenaltyEntries gRisingPenaltyEntries = {gRisingPenaltyRiseFirstEntries,    gRisingPenaltyRiseSecondEntries,
                                               gRisingPenaltyRiseThirdEntries,    gRisingPenaltyRiseFourthEntries,
                                               gRisingPenaltyPressedFirstEntries, gRisingPenaltyPressedSecondEntries,

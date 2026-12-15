@@ -7,6 +7,7 @@
 #include "main/emitter_managers.h"
 #include "autoload_2/vector.h"
 
+struct OamSourceEntry;
 struct NNSG3dResFileHeader;
 
 extern OamSourceEntry *gDigitGlyphEntryLists[];
@@ -132,7 +133,7 @@ void EndJingleAndStartSceneMusic(void);
 void StopMusicOrStartSceneMusic(void);
 void StartJingle(s32 jingleId);
 void OpenButton(s32 kind, s32 column, s32 row, s32 screen, s32 priority, s16 entranceStyle);
-void DrawMatrixEntryOnLowerAsIs(void *entry, s32 column, s32 row, void *matrix);
+void DrawMatrixEntryOnLowerAsIs(OamSourceEntry *entry, s32 column, s32 row, void *matrix);
 s32 GetScreenGap(void);
 BOOL TryActivateButtonOfKind(s32 kind);
 void ResetButtonsParticlesAndTileSlots(void);
@@ -203,10 +204,10 @@ extern u16 gSubObjPalette[];
 
 extern u8 gValueTableCompressedObjHalfwords[];
 
-void DrawEntryOnScreenWithNullMatrix(void *entry, s32 column, s32 row, s32 screen, s32 priority);
-void DrawMatrixEntryOnScreen(void *entry, s32 column, s32 row, s32 screen, s32 priority, void *matrix);
+void DrawEntryOnScreenWithNullMatrix(OamSourceEntry *entry, s32 column, s32 row, s32 screen, s32 priority);
+void DrawMatrixEntryOnScreen(OamSourceEntry *entry, s32 column, s32 row, s32 screen, s32 priority, void *matrix);
 void SetScreenGap(s32 gap);
-void DrawMatrixEntryOnUpperAsIs(void *entry, s32 column, s32 row, void *matrix);
+void DrawMatrixEntryOnUpperAsIs(OamSourceEntry *entry, s32 column, s32 row, void *matrix);
 void DrawEachEntryOnLowerWithMatrix(OamSourceEntry *entries, s32 column, s32 row, void *matrix);
 void RequestNextScene(void);
 struct OamRecord;
@@ -804,7 +805,7 @@ extern s32 gPiecesToStartRemaining;
 extern u16 gPieceImageIndices[];
 extern s32 gPiecesPerKind;
 extern s32 gKindCount;
-extern void *gPieceImages[];
+extern OamSourceEntry *gPieceImages[];
 extern OamSourceEntry *gPieceSceneOamEntry;
 extern OamSourceEntry *gRockerOamEntry;
 extern const s32 gRockerX[];
@@ -1090,7 +1091,7 @@ extern u16 data_ov128_02105d20;
 extern u16 gSharedAppearanceBits;
 extern u16 gSharedAppearanceIndices[];
 extern u16 gAppearanceByIndex[];
-extern void *gSegmentImages[];
+extern OamSourceEntry *gSegmentImages[];
 
 class Chain {
 public:
@@ -1213,7 +1214,7 @@ typedef struct DropMarker {
 extern DropMarker gDropMarkers[];
 
 void StartSoundSeqArcAndSetTrackPan(s32 archiveIndex, s32 index, s32 tracks, s32 pan);
-void DrawMatrixEntryOnBothPaletteOnly(void *entry, s32 column, s32 row, s32 paletteBank, void *matrix);
+void DrawMatrixEntryOnBothPaletteOnly(OamSourceEntry *entry, s32 column, s32 row, s32 paletteBank, void *matrix);
 
 BOOL IsEveryCharacterHidden();
 BOOL IsEveryFloaterParked();

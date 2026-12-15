@@ -1,14 +1,16 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
 typedef struct CellZeroEntries {
-    /* 00 */ void *mStillEntries;
-    /* 04 */ void *mSecondFrameEntries;
-    /* 08 */ void *mThirdFrameEntries;
+    /* 00 */ OamSourceEntry *mStillEntries;
+    /* 04 */ OamSourceEntry *mSecondFrameEntries;
+    /* 08 */ OamSourceEntry *mThirdFrameEntries;
 } CellZeroEntries;
 
-extern s32 gCellZeroStillEntries[];
-extern s32 gCellZeroThirdFrameEntries[];
+extern OamSourceEntry gCellZeroStillEntries[];
+extern OamSourceEntry gCellZeroThirdFrameEntries[];
 extern CellZeroEntries gCellZeroEntries;
-extern s32 gCellZeroSecondFrameEntries[];
+extern OamSourceEntry gCellZeroSecondFrameEntries[];

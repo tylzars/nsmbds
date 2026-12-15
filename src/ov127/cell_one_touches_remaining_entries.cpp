@@ -1,14 +1,16 @@
+#include "main/sub_oam_entries.h"
 #include "ov127/data_ov127.h"
 #include "ov127/cell_one_touches_remaining_entries.h"
 
-s32 gCellOneStillEntries[2] = {-0x7e0fff10, -0xeff9};
-s32 gCellOneThirdFrameEntries[2] = {0x41fc80f0, -0xeffa};
+OamSourceEntry gCellOneStillEntries[1] = {{0x81f000f0, 0xffff1007}};
+OamSourceEntry gCellOneThirdFrameEntries[1] = {{0x41fc80f0, 0xffff1006}};
 CellOneEntries gCellOneEntries = {gCellOneStillEntries, gCellOneSecondFrameEntries, gCellOneThirdFrameEntries};
-s32 gTouchesRemaining4Entries[4] = {0x41f800f0, 0x14, -0x3e0f7f20, -0xffe4};
-s32 gTouchesRemaining3Entries[4] = {0x41f800f0, 0x12, -0x3e0f7f20, -0xffe4};
-s32 gTouchesRemaining2Entries[4] = {0x41f800f0, 0x10, -0x3e0f7f20, -0xffe4};
-s32 gTouchesRemaining0Entries[4] = {0x41f800f0, 0xd, -0x3e0f7f20, -0xffe4};
-s32 gCellOneSecondFrameEntries[4] = {-0x7e077f10, 0x100b, 0x400580f0, -0xeffa};
-s32 gTouchesRemaining1Entries[4] = {0x1fc80f0, 0xf, -0x3e0f7f20, -0xffe4};
-void *gTouchesRemainingEntries[5] = {gTouchesRemaining0Entries, gTouchesRemaining1Entries, gTouchesRemaining2Entries,
-                                     gTouchesRemaining3Entries, gTouchesRemaining4Entries};
+OamSourceEntry gTouchesRemaining4Entries[2] = {{0x41f800f0, 0x14}, {0xc1f080e0, 0xffff001c}};
+OamSourceEntry gTouchesRemaining3Entries[2] = {{0x41f800f0, 0x12}, {0xc1f080e0, 0xffff001c}};
+OamSourceEntry gTouchesRemaining2Entries[2] = {{0x41f800f0, 0x10}, {0xc1f080e0, 0xffff001c}};
+OamSourceEntry gTouchesRemaining0Entries[2] = {{0x41f800f0, 0xd}, {0xc1f080e0, 0xffff001c}};
+OamSourceEntry gCellOneSecondFrameEntries[2] = {{0x81f880f0, 0x100b}, {0x400580f0, 0xffff1006}};
+OamSourceEntry gTouchesRemaining1Entries[2] = {{0x1fc80f0, 0xf}, {0xc1f080e0, 0xffff001c}};
+OamSourceEntry *gTouchesRemainingEntries[5] = {gTouchesRemaining0Entries, gTouchesRemaining1Entries,
+                                               gTouchesRemaining2Entries, gTouchesRemaining3Entries,
+                                               gTouchesRemaining4Entries};

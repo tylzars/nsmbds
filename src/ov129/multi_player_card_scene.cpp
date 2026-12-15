@@ -262,7 +262,7 @@ void MultiPlayerCardScene::AdvanceFirstPlayerCycle() {
     StartArrival();
 }
 
-void **gCardImageEntryListsPointer = gCardImageEntryLists;
+OamSourceEntry **gCardImageEntryListsPointer = gCardImageEntryLists;
 
 void MultiPlayerCardScene::StartArrival() {
     mCardStartsRemaining = 0;
@@ -673,7 +673,7 @@ s32 MultiPlayerCardScene::DrawObject() {
         DrawMultiEntryList2(176, 184, 1, -1);
     }
     if (mIsPayoutShown != 0) {
-        void *payoutImage = gMultiEntryLists[10];
+        OamSourceEntry *payoutImage = gMultiEntryLists[10];
         s32 shownAmount = mPayoutAmount;
         if (shownAmount < 0) {
             payoutImage = gMultiEntryLists[16];

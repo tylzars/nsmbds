@@ -79,7 +79,7 @@ BOOL Kabochan::TryCreateModelsOrLocateTexture() {
     if (mKabochanNsbmdAndNsbca.TryInitModelAndAnm(nsbmdData, nsbcaData, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *nsbtpData = FindSlotFileData(FILE_ENEMY_KABOCHAN_NSBTP);
+    NNSG3dResFileHeader *nsbtpData = FindSlotFileData(FILE_ENEMY_KABOCHAN_NSBTP);
     return ((AnimationHolder *) &mKabochanNsbtp)
                ->InitAnimationObject(&mKabochanNsbmdAndNsbca.mRenderObject, nsbtpData, 0,
                                      mKabochanNsbmdAndNsbca.mTextureResource) != 0;
@@ -134,7 +134,7 @@ void Kabochan::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactive
         if (mStompsRemaining != 0) {
             mStompsRemaining = mStompsRemaining - 1;
         }
-        *mKabochanNsbtp.mAnimationObject = 0x1000;
+        mKabochanNsbtp.mAnimationObject->mFrame = 0x1000;
         if (mStompsRemaining == 0) {
             StartSoundId(SE_EMY_KABO_BREAK, &mPos);
             mPendingReactions = mPendingReactions | REACTIVE_OBJECT_REACTION_STOMP;
@@ -256,7 +256,7 @@ s32 Kabochan::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return 0;
     }
-    *mKabochanNsbtp.mAnimationObject = 0;
+    mKabochanNsbtp.mAnimationObject->mFrame = 0;
     mScale.x = 0x1200;
     mScale.y = 0x1200;
     mScale.z = 0x1200;

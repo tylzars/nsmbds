@@ -1493,7 +1493,7 @@ BOOL SandWorm::AdvanceDefeatFinish() {
         mCurrentFuncStep = currentFuncStep + 1;
     } else if (currentFuncStep != FUNC_STEP_EXIT) {
         UpdateDefeatParts();
-        *mSandWormNsbva.mAnimationObject = mVisibilityFrame;
+        mSandWormNsbva.mAnimationObject->mFrame = mVisibilityFrame;
         StartSoundAtFrame();
         if (mHandlerTimer == 0 && mDefeatPartCount >= 5) {
             Vector keyPosition(mAimNodePos);
@@ -1512,7 +1512,7 @@ BOOL SandWorm::TryCreateModelsOrLocateTexture() {
     if (!mModel.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0)) {
         return FALSE;
     }
-    void *secondAnimationFileData = FindSlotFileData(FILE_ENEMY_SAND_WORM_NSBVA);
+    NNSG3dResFileHeader *secondAnimationFileData = FindSlotFileData(FILE_ENEMY_SAND_WORM_NSBVA);
     if (!((AnimationHolder *) &mSandWormNsbva)
              ->InitAnimationObject(&mModel.mRenderObject, secondAnimationFileData, 0, 0)) {
         return FALSE;
@@ -1562,7 +1562,7 @@ s32 SandWorm::TryInitOnCreate() {
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
     mVisibilityFrame = 0;
-    *mSandWormNsbva.mAnimationObject = mVisibilityFrame;
+    mSandWormNsbva.mAnimationObject->mFrame = mVisibilityFrame;
     mPos.x += 0xa0000;
     mGroundModelPos.x = mPos.x - 0x80000;
     mGroundModelPos.y = mPos.y - 0x28000;

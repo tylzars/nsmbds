@@ -2,6 +2,7 @@
 
 #include "types.h"
 
+struct OamSourceEntry;
 struct KindTableRecord;
 
 // Results of ComputeRepeatKindAndTopValues from the counts of equal dice; the index of
@@ -22,7 +23,7 @@ struct KindTableRecord;
 
 extern u16 gDieImageIndices[];
 
-extern void *gDieImages[];
+extern OamSourceEntry *gDieImages[];
 
 u8 ComputeWeightedPickAndLowerWeight(void);
 
@@ -30,7 +31,7 @@ extern KindTableRecord gDiceSceneRecord;
 
 class Die;
 
-extern void **gValueImageLists[];
+extern OamSourceEntry **gValueImageLists[];
 
 extern s32 gValueWeights[];
 

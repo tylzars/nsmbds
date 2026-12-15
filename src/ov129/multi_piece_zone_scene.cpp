@@ -118,12 +118,12 @@ u8 *gSideZeroImageIndices[4] = {gSideZeroZoneImageIndices, gSideZeroMovingImageI
                                 gSideZeroRemovalImageIndices};
 u8 *gSideOneImageIndices[4] = {gSideOneZoneImageIndices, gSideOneMovingImageIndices, gSideOneExpiringImageIndices,
                                gSideOneRemovalImageIndices};
-void *gPieceImageTable[24] = {gPieceEntry0,         gPieceEntry1,         gPieceEntry2,         gPieceEntry3,
-                              gPieceEntry4,         gPieceEntry5,         gPieceEntry6,         gPieceEntry7,
-                              gPieceEntry8,         gPieceEntry9,         gPieceEntry10,        gPieceEntry11,
-                              gPieceEntry12,        gPieceEntry13,        gPieceEntry14,        gPieceEntry15,
-                              gPieceEntry16,        gPieceEntry17,        gPieceEntry18,        gPieceEntry19,
-                              gPieceImage20Entries, gPieceImage21Entries, gPieceImage22Entries, gPieceImage23Entries};
+OamSourceEntry *gPieceImageTable[24] = {
+    gPieceEntry0,         gPieceEntry1,         gPieceEntry2,         gPieceEntry3,        gPieceEntry4,
+    gPieceEntry5,         gPieceEntry6,         gPieceEntry7,         gPieceEntry8,        gPieceEntry9,
+    gPieceEntry10,        gPieceEntry11,        gPieceEntry12,        gPieceEntry13,       gPieceEntry14,
+    gPieceEntry15,        gPieceEntry16,        gPieceEntry17,        gPieceEntry18,       gPieceEntry19,
+    gPieceImage20Entries, gPieceImage21Entries, gPieceImage22Entries, gPieceImage23Entries};
 
 Process *CreateMultiPieceZoneScene(void) {
     return new MultiPieceZoneScene();
@@ -975,7 +975,7 @@ void MultiPieceZoneScene::DrawEntranceActors() {
             s32 column = mEntranceActors[i].mPosX >> 12;
             s32 line = mEntranceActors[i].mPosY >> 12;
             u8 imageIndex = mEntranceActors[i].mImageIndex;
-            void *image = ((i & 1) != 0) ? (gOddActorImages[imageIndex]) : (gEvenActorImages[imageIndex]);
+            OamSourceEntry *image = ((i & 1) != 0) ? (gOddActorImages[imageIndex]) : (gEvenActorImages[imageIndex]);
             s32 screenIndex;
             if (mPlayerSides[gOwnParticipantIndex] == 0) {
                 if (mEntranceActors[i].mPlayerSide == 0) {
@@ -1047,7 +1047,8 @@ void MultiPieceZoneScene::DrawCycleActors() {
             s32 column = mCycleActors[i].mPosX >> 12;
             s32 line = mCycleActors[i].mPosY >> 12;
             u8 imageIndex = mCycleActors[i].mImageIndex;
-            void *image = ((i & 1) != 0) ? (gOddCycleActorFrames[imageIndex]) : (gEvenCycleActorFrames[imageIndex]);
+            OamSourceEntry *image =
+                ((i & 1) != 0) ? (gOddCycleActorFrames[imageIndex]) : (gEvenCycleActorFrames[imageIndex]);
             s32 screenIndex;
             if (mPlayerSides[gOwnParticipantIndex] == 0) {
                 if (mCycleActors[i].mPlayerSide == 0) {

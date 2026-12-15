@@ -1,14 +1,17 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gOwnRankEntries[];
-extern void *gMultiPieceEntriesPointer;
+struct OamSourceEntry;
+extern OamSourceEntry *gOwnRankEntries[];
+extern OamSourceEntry *gMultiPieceEntriesPointer;
 
 // code_02120700_ov129
-extern s32 gMultiPieceEntries[];
+extern OamSourceEntry gMultiPieceEntries[];
 
-extern s32 gOwnRankEntry2[];
-extern s32 gOwnRankEntry1[];
-extern s32 gOwnRankEntry3[];
-extern s32 gOwnRankEntry0[];
+extern OamSourceEntry gOwnRankEntry2[];
+extern OamSourceEntry gOwnRankEntry1[];
+extern OamSourceEntry gOwnRankEntry3[];
+extern OamSourceEntry gOwnRankEntry0[];

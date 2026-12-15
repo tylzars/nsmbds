@@ -1,7 +1,8 @@
+#include "main/sub_oam_entries.h"
 #include "ov127/data_ov127.h"
 #include "ov127/cell_zero_entries.h"
 
-s32 gCellZeroStillEntries[2] = {-0x7e0fff10, -0xf000};
-s32 gCellZeroThirdFrameEntries[2] = {0x41fc80f0, -0xeffa};
+OamSourceEntry gCellZeroStillEntries[1] = {{0x81f000f0, 0xffff1000}};
+OamSourceEntry gCellZeroThirdFrameEntries[1] = {{0x41fc80f0, 0xffff1006}};
 CellZeroEntries gCellZeroEntries = {gCellZeroStillEntries, gCellZeroSecondFrameEntries, gCellZeroThirdFrameEntries};
-s32 gCellZeroSecondFrameEntries[4] = {-0x7e077f10, 0x1004, 0x400580f0, -0xeffa};
+OamSourceEntry gCellZeroSecondFrameEntries[2] = {{0x81f880f0, 0x1004}, {0x400580f0, 0xffff1006}};

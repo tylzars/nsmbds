@@ -1,5 +1,7 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
 struct FrameSequenceRow;
@@ -13,10 +15,10 @@ class MultiGridScene;
 extern FrameSequenceTable gNonHighestPieceImage;
 
 // code_0211ec68_ov129
-extern s32 gNonHighestPieceImageRow2Entries[];
+extern OamSourceEntry gNonHighestPieceImageRow2Entries[];
 
-extern s32 gNonHighestPieceImageRow0Entries[];
-extern s32 gNonHighestPieceImageRow1Entries[];
+extern OamSourceEntry gNonHighestPieceImageRow0Entries[];
+extern OamSourceEntry gNonHighestPieceImageRow1Entries[];
 extern FrameSequenceRow gNonHighestPieceImageRows[6];
-extern s32 gNonHighestPieceImageRow3Entries[];
-extern s32 gNonHighestPieceImageRow4Entries[];
+extern OamSourceEntry gNonHighestPieceImageRow3Entries[];
+extern OamSourceEntry gNonHighestPieceImageRow4Entries[];

@@ -1,22 +1,25 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gDropBinClearEntryTable[];
-extern s32 gDropBinClearEntryTable0[];
-extern s32 gDropBinActorImage13Entries[];
-extern s32 gDropBinActorImage14Entries[];
-extern s32 gDropBinActorImage12Entries[];
-extern s32 gDropBinActorImage5Entries[];
-extern s32 gDropBinActorImage6Entries[];
-extern s32 gDropBinActorImage7Entries[];
-extern s32 gDropBinActorImage8Entries[];
-extern s32 gDropBinActorImage9Entries[];
-extern s32 gDropBinActorImage10Entries[];
-extern s32 gDropBinActorImage2Entries[];
-extern s32 gDropBinActorImage4Entries[];
-extern s32 gDropBinActorImage3Entries[];
-extern s32 gDropBinActorImage11Entries[];
-extern s32 gDropBinActorImage1Entries[];
-extern s32 gDropBinActorImage0Entries[];
-extern void *gDropBinActorImageEntries[];
+struct OamSourceEntry;
+extern OamSourceEntry *gDropBinClearEntryTable[];
+extern OamSourceEntry gDropBinClearEntryTable0[];
+extern OamSourceEntry gDropBinActorImage13Entries[];
+extern OamSourceEntry gDropBinActorImage14Entries[];
+extern OamSourceEntry gDropBinActorImage12Entries[];
+extern OamSourceEntry gDropBinActorImage5Entries[];
+extern OamSourceEntry gDropBinActorImage6Entries[];
+extern OamSourceEntry gDropBinActorImage7Entries[];
+extern OamSourceEntry gDropBinActorImage8Entries[];
+extern OamSourceEntry gDropBinActorImage9Entries[];
+extern OamSourceEntry gDropBinActorImage10Entries[];
+extern OamSourceEntry gDropBinActorImage2Entries[];
+extern OamSourceEntry gDropBinActorImage4Entries[];
+extern OamSourceEntry gDropBinActorImage3Entries[];
+extern OamSourceEntry gDropBinActorImage11Entries[];
+extern OamSourceEntry gDropBinActorImage1Entries[];
+extern OamSourceEntry gDropBinActorImage0Entries[];
+extern OamSourceEntry *gDropBinActorImageEntries[];

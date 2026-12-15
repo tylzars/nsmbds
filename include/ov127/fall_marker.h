@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/plane_vector.h"
 
+struct OamSourceEntry;
 class PlaneVector;
 
 class FallMarker {
@@ -26,8 +27,8 @@ extern FallMarker gFallMarkers[3];
 
 void DrawFallMarkers();
 void AdvanceFallMarkers();
-void ResetFallMarkers(s32 fallOutCount, void **imageTable);
+void ResetFallMarkers(s32 fallOutCount, OamSourceEntry **imageTable);
 void AddFallMarker(s32 screenColumn, s32 screenRow);
 
 extern s32 gFallOutCount;
-extern void **gFallMarkerImages;
+extern OamSourceEntry **gFallMarkerImages;

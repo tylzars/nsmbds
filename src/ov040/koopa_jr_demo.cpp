@@ -102,7 +102,7 @@ BOOL KoopaJrDemo::TryCreateModelsOrLocateTexture() {
     if (mModel.TryInitModelAndAnm(modelFile, animationFile, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *visibilityFile = FindSlotFileData(FILE_ENEMY_KOOPAJR_DEMO_NSBVA);
+    NNSG3dResFileHeader *visibilityFile = FindSlotFileData(FILE_ENEMY_KOOPAJR_DEMO_NSBVA);
     return ((AnimationHolder *) &mVisibilityAnimation)
                ->InitAnimationObject(&mModel.mRenderObject, visibilityFile, 0, NULL) != 0;
 }
@@ -782,7 +782,7 @@ s32 KoopaJrDemo::TryInitOnCreate() {
         mRotation.mAngleY = 0;
     }
     mUnk_518 = 0;
-    *mVisibilityAnimation.mAnimationObject = mUnk_518;
+    mVisibilityAnimation.mAnimationObject->mFrame = mUnk_518;
     mMainTileContact.SetBoundsFromObject(this, &gZeroTileBoundsRecord, NULL, NULL, NULL);
     mEndBoundsSize.mX = 0x20;
     mEndBoundsSize.mY = 0x20;

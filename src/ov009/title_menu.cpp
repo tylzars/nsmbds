@@ -349,10 +349,11 @@ void TitleMenu::AdvanceMenu() {
     (this->*stepHandlers[mStep])();
 }
 
-void *gFirstRowLevelSourceEntries[3] = {gFirstRowValueOamEntry0, gFirstRowValueOamEntry1, gFirstRowValueOamEntry2};
-void *gSlotWorldSourceEntries[8] = {gSlotWorldSourceEntry0, gSlotWorldSourceEntry1, gSlotWorldSourceEntry2,
-                                    gSlotWorldSourceEntry3, gSlotWorldSourceEntry4, gSlotWorldSourceEntry5,
-                                    gSlotWorldSourceEntry6, gSlotWorldSourceEntry7};
+OamSourceEntry *gFirstRowLevelSourceEntries[3] = {gFirstRowValueOamEntry0, gFirstRowValueOamEntry1,
+                                                  gFirstRowValueOamEntry2};
+OamSourceEntry *gSlotWorldSourceEntries[8] = {gSlotWorldSourceEntry0, gSlotWorldSourceEntry1, gSlotWorldSourceEntry2,
+                                              gSlotWorldSourceEntry3, gSlotWorldSourceEntry4, gSlotWorldSourceEntry5,
+                                              gSlotWorldSourceEntry6, gSlotWorldSourceEntry7};
 u16 gTitleMenuBgPaletteSource[2];
 const u8 gOtherSlotsByFirstSlot[4][2] = {{1, 2}, {0, 2}, {0, 1}, {0, 0}};
 inline TitleLogoPartFn TitleLogoPart::HandlerForGroup1(s32 use) {
@@ -835,8 +836,8 @@ inline TitleMenuFn TitleMenu::HandlerForGroup1(s32 use) {
     return use == HANDLER_ADVANCE_SLOT_LIST_SLIDE_OUT_TO_MENU ? &TitleMenu::AdvanceSlotListSlideOutToMenu
                                                               : &TitleMenu::AdvanceSlotListSlideOutToExtra;
 }
-void *gMenuEntryOamSourceEntries[4] = {gMenuEntryOamSourceEntry0, gMenuEntryOamSourceEntry1, gMenuEntryOamSourceEntry2,
-                                       gMenuEntryOamSourceEntry3};
+OamSourceEntry *gMenuEntryOamSourceEntries[4] = {gMenuEntryOamSourceEntry0, gMenuEntryOamSourceEntry1,
+                                                 gMenuEntryOamSourceEntry2, gMenuEntryOamSourceEntry3};
 s32 gSecondRowFlagButtonEntryIndices[2][2] = {{10, 11}, {12, 13}};
 inline TitleSequenceFn TitleSequence::NopStateHandler6Func() {
     return &TitleSequence::NopStateHandler;
@@ -862,13 +863,13 @@ const LogoPartDrawEntry gLogoPartDrawEntries[3][2] = {
     {{0, gFileTableSlot4Tables0Entry2, 0, -13, 0}, {0, gFileTableSlot5Tables0Entry1, 0, -7, -3}},
 };
 s32 gSecondRowButtonEntryIndices[2] = {16, 17};
-void *gSlotPanelSourceEntries[3] = {gSlotPanelSourceEntry0, gSlotPanelSourceEntry1, gSlotPanelSourceEntry2};
+OamSourceEntry *gSlotPanelSourceEntries[3] = {gSlotPanelSourceEntry0, gSlotPanelSourceEntry1, gSlotPanelSourceEntry2};
 inline TitleMenuFn TitleMenu::HandlerForGroup3(s32 use) {
     return use == HANDLER_ADVANCE_SLOT_PAIR_SLIDE_THEN_SLOT_LIST ? &TitleMenu::AdvanceSlotPairSlideThenSlotList
                                                                  : &TitleMenu::AdvanceSlotPairSlideIn;
 }
 const s32 gTileImageByteOffsets[4] = {0, 0x800, 0x1000, 0x1800};
-void *gSecondRowFlagSourceEntries[2] = {gSecondRowValueOamEntry0, gSecondRowValueOamEntry1};
+OamSourceEntry *gSecondRowFlagSourceEntries[2] = {gSecondRowValueOamEntry0, gSecondRowValueOamEntry1};
 inline TitleMenuFn TitleMenu::HandlerForGroup4(s32 use) {
     return use == HANDLER_ADVANCE_SLOT_PAIR_BRANCH_ON_ENTRY ? &TitleMenu::AdvanceSlotPairBranchOnEntry
                                                             : &TitleMenu::AdvanceSlotPairSlideOutToSlotList;
@@ -878,7 +879,7 @@ inline TitleSequenceFn TitleSequence::NopStateHandler4Func() {
     return &TitleSequence::NopStateHandler;
 }
 u8 gIsMenuSelectionConfirmed;
-void *gSecondRowFlagButtonSourceEntries[2] = {gSecondRowValuePairOamEntry0, gSecondRowValuePairOamEntry1};
+OamSourceEntry *gSecondRowFlagButtonSourceEntries[2] = {gSecondRowValuePairOamEntry0, gSecondRowValuePairOamEntry1};
 inline TitleSequenceFn TitleSequence::ResetSceneAfterTransition2Func() {
     return &TitleSequence::ResetSceneAfterTransition;
 }
@@ -2145,7 +2146,7 @@ s32 TitleMenu::DrawObject() {
 inline TitleSequenceFn TitleSequence::StartLuigiMovingAfterFramesFunc() {
     return &TitleSequence::StartLuigiMovingAfterFrames;
 }
-void *gRowButtonSourceEntries[2] = {gRowPairOamEntry0, gRowPairOamEntry1};
+OamSourceEntry *gRowButtonSourceEntries[2] = {gRowPairOamEntry0, gRowPairOamEntry1};
 const u32 gTitleSceneGroupList[2] = {0x2e, 0x39};
 void *gKindRecord4[2] = {CreateTitleMenu, (void *) 0xc0004};
 s32 gFirstRowButtonEntryIndices[2] = {14, 15};
@@ -2187,7 +2188,8 @@ inline TitleLogoPartFn TitleLogoPart::SecondStartRiseFunc() {
 inline TitleMenuFn TitleMenu::AdvanceSingleSlotBranchOnEntryFunc() {
     return &TitleMenu::AdvanceSingleSlotBranchOnEntry;
 }
-void *gSlotStatusSourceEntries[3] = {gSlotStatusSourceEntry0, gSlotStatusSourceEntry1, gSlotStatusSourceEntry2};
+OamSourceEntry *gSlotStatusSourceEntries[3] = {gSlotStatusSourceEntry0, gSlotStatusSourceEntry1,
+                                               gSlotStatusSourceEntry2};
 TitleSequenceFn gStateHandlers[30] = {
     TitleSequence::HandlerForGroup5(HANDLER_SHOW_CHILDREN_WHEN_READY),
     &TitleSequence::StartSoundAfterFrames,

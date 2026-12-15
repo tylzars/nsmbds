@@ -1,11 +1,12 @@
+#include "main/sub_oam_entries.h"
 #include "ov127/data_ov127.h"
 #include "ov127/rising_target_particle_entries.h"
 
-void *gRisingTargetParticleEntries[1] = {gRisingTargetParticleEntries0};
-s32 gParticlePoolEntriesByImage1[2] = {0x41f800f8, -0xdf6d};
-s32 gParticlePoolEntriesByImage2[2] = {0x1fc00fc, -0xdf50};
-s32 gParticlePoolEntriesByImage3[2] = {0x1fc00fc, -0xdf70};
-s32 gRisingTargetParticleEntries0[2] = {0x41f800f8, -0xdf74};
-s32 gParticlePoolEntriesByImage0[2] = {0x41f800f8, -0xdf6f};
-void *gParticlePoolEntriesByImage[4] = {gParticlePoolEntriesByImage0, gParticlePoolEntriesByImage1,
-                                        gParticlePoolEntriesByImage2, gParticlePoolEntriesByImage3};
+OamSourceEntry *gRisingTargetParticleEntries[1] = {gRisingTargetParticleEntries0};
+OamSourceEntry gParticlePoolEntriesByImage1[1] = {{0x41f800f8, 0xffff2093}};
+OamSourceEntry gParticlePoolEntriesByImage2[1] = {{0x1fc00fc, 0xffff20b0}};
+OamSourceEntry gParticlePoolEntriesByImage3[1] = {{0x1fc00fc, 0xffff2090}};
+OamSourceEntry gRisingTargetParticleEntries0[1] = {{0x41f800f8, 0xffff208c}};
+OamSourceEntry gParticlePoolEntriesByImage0[1] = {{0x41f800f8, 0xffff2091}};
+OamSourceEntry *gParticlePoolEntriesByImage[4] = {gParticlePoolEntriesByImage0, gParticlePoolEntriesByImage1,
+                                                  gParticlePoolEntriesByImage2, gParticlePoolEntriesByImage3};

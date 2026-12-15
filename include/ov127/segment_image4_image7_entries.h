@@ -1,19 +1,21 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gSegmentImage4EntriesPointer;
-extern s32 gSegmentImage4Entries[];
-extern s32 gSegmentImage10Entries2[];
-extern s32 gSegmentImage10Entries1[];
-extern s32 gSegmentImage10Entries[];
-extern s32 gSegmentImageEntryTable8[];
-extern s32 gSegmentImageEntryTable7[];
-extern s32 gSegmentImageEntryTable6[];
-extern s32 gSegmentImage8Entries2[];
-extern s32 gSegmentImage8Entries1[];
-extern s32 gSegmentImage8Entries[];
-extern s32 gSegmentImage7Entries2[];
-extern s32 gSegmentImage7Entries1[];
-extern s32 gSegmentImage7Entries[];
-extern s32 *gSegmentImageEntryTable[];
+extern OamSourceEntry *gSegmentImage4EntriesPointer;
+extern OamSourceEntry gSegmentImage4Entries[];
+extern OamSourceEntry gSegmentImage10Entries2[];
+extern OamSourceEntry gSegmentImage10Entries1[];
+extern OamSourceEntry gSegmentImage10Entries[];
+extern OamSourceEntry gSegmentImageEntryTable8[];
+extern OamSourceEntry gSegmentImageEntryTable7[];
+extern OamSourceEntry gSegmentImageEntryTable6[];
+extern OamSourceEntry gSegmentImage8Entries2[];
+extern OamSourceEntry gSegmentImage8Entries1[];
+extern OamSourceEntry gSegmentImage8Entries[];
+extern OamSourceEntry gSegmentImage7Entries2[];
+extern OamSourceEntry gSegmentImage7Entries1[];
+extern OamSourceEntry gSegmentImage7Entries[];
+extern OamSourceEntry *gSegmentImageEntryTable[];

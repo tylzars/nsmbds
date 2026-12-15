@@ -1,6 +1,9 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gFallerEntryPointer;
-extern s32 gFallerEntry[];
+struct OamSourceEntry;
+extern OamSourceEntry *gFallerEntryPointer;
+extern OamSourceEntry gFallerEntry[];

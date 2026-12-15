@@ -1,18 +1,20 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern s32 gPieceEntry15[];
-extern s32 gPieceEntry14[];
-extern s32 gPieceEntry13[];
-extern s32 gPieceEntry12[];
-extern s32 gPieceEntry11[];
-extern s32 gPieceEntry10[];
-extern s32 gPieceEntry18[];
-extern s32 gPieceEntry16[];
-extern s32 gPieceEntry17[];
-extern s32 gPieceImage21Entries[];
-extern s32 gPieceEntry19[];
-extern s32 gPieceImage20Entries[];
-extern s32 gPieceImage22Entries[];
-extern s32 gPieceImage23Entries[];
+extern OamSourceEntry gPieceEntry15[];
+extern OamSourceEntry gPieceEntry14[];
+extern OamSourceEntry gPieceEntry13[];
+extern OamSourceEntry gPieceEntry12[];
+extern OamSourceEntry gPieceEntry11[];
+extern OamSourceEntry gPieceEntry10[];
+extern OamSourceEntry gPieceEntry18[];
+extern OamSourceEntry gPieceEntry16[];
+extern OamSourceEntry gPieceEntry17[];
+extern OamSourceEntry gPieceImage21Entries[];
+extern OamSourceEntry gPieceEntry19[];
+extern OamSourceEntry gPieceImage20Entries[];
+extern OamSourceEntry gPieceImage22Entries[];
+extern OamSourceEntry gPieceImage23Entries[];

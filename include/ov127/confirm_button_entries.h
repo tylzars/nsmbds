@@ -1,12 +1,15 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
+struct OamSourceEntry;
 typedef struct ConfirmButtonEntries {
-    /* 00 */ void *mNotAllDiceHomeEntries;
-    /* 04 */ void *mAllDiceHomeEntries;
+    /* 00 */ OamSourceEntry *mNotAllDiceHomeEntries;
+    /* 04 */ OamSourceEntry *mAllDiceHomeEntries;
 } ConfirmButtonEntries;
 
 extern ConfirmButtonEntries gConfirmButtonEntries;
-extern s32 gConfirmButtonNotAllDiceHomeEntries[];
-extern s32 gConfirmButtonAllDiceHomeEntries[];
+extern OamSourceEntry gConfirmButtonNotAllDiceHomeEntries[];
+extern OamSourceEntry gConfirmButtonAllDiceHomeEntries[];

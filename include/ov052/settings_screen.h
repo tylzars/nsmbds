@@ -2,6 +2,7 @@
 
 #include "types.h"
 
+struct OamSourceEntry;
 struct ProcessKind;
 
 struct LoadedFile;
@@ -20,31 +21,31 @@ Heap *GetArchiveHeap(void);
 
 void InitMainScreenVram(void);
 
-extern void *gDecidedRoundCountOamEntries[5];
+extern OamSourceEntry *gDecidedRoundCountOamEntries[5];
 
-extern void *gEntryOamEntries[5];
+extern OamSourceEntry *gEntryOamEntries[5];
 
-extern void *gFirstRowLevelOamEntries[3];
+extern OamSourceEntry *gFirstRowLevelOamEntries[3];
 
 extern s32 gSecondRowLevelOamIndex[3];
 
-extern void *gSecondRowLevelOamEntries[3];
+extern OamSourceEntry *gSecondRowLevelOamEntries[3];
 
 extern s32 gOwnTableAnchorIndices[2];
 
-extern void *gOwnTableOamEntries[2];
+extern OamSourceEntry *gOwnTableOamEntries[2];
 
 extern s32 gLivesLevelOamIndex[3];
 
-extern void *gLivesLevelOamEntries[3];
+extern OamSourceEntry *gLivesLevelOamEntries[3];
 
 extern s32 gManualSelectionOamIndex[2];
 
-extern void *gManualSelectionOamEntries[2];
+extern OamSourceEntry *gManualSelectionOamEntries[2];
 
 extern s32 gButtonAnchorIndices[8];
 
-extern void *gButtonOamEntries[2];
+extern OamSourceEntry *gButtonOamEntries[2];
 
 extern ProcessKind gKindRecord5;
 

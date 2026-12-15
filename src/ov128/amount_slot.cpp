@@ -87,7 +87,7 @@ void AdvanceSlotsAndHandlerFunc(void) {
 
 void DrawSignedNumber(s32 value) {
     s32 magnitude = value < 0 ? -value : value;
-    void *signEntry;
+    OamSourceEntry *signEntry;
     s32 glyphBase;
     if (value >= 0) {
         glyphBase = 20;

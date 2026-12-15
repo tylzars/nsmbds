@@ -1,69 +1,81 @@
+#include "main/sub_oam_entries.h"
 #include "ov127/data_ov127.h"
 #include "ov127/climb_image_entry_table0.h"
 
-s32 gImageEntryTable0Index17Entries[8] = {0x41f40009,  0x11a, 0x41ea400d,  0x109,
-                                          -0x7e00ff07, 0x18,  -0x3e1ebf08, -0xff6b};
-s32 gImageEntryTable0Index16Entries[8] = {0x41ef0004,  0x116, -0x7e077f06, 0xf0,
-                                          -0x7e00ff0f, 0x18,  -0x3e1fbf10, -0xff6b};
-s32 gImageEntryTable0Index15Entries[8] = {0x41f40009,  0x11a, 0x41ea400d,  0x109,
-                                          -0x7e00ff07, 0x1c,  -0x3e1ebf08, -0xff6b};
-s32 gImageEntryTable0Index11Entries[10] = {0x41f9000a, 0x197,       -0x4e0b7f0b, 0xf2,       -0x7e0bff0d,
-                                           0x14,       -0x7e0ffff7, 0x92,        0x41fd0008, -0xfe69};
-s32 gImageEntryTable0Index9Entries[10] = {0x41f80001, 0x197,       -0x4e0b7f16, 0xf2,       -0x7e0eff1c,
-                                          4,          -0x7e0fff02, 0x92,        0x41fd00ff, -0xfe69};
-s32 gImageEntryTable0Index10Entries[10] = {0x41f90000, 0x197,       -0x4e0a7f16, 0xf2,       -0x7e0fff1d,
-                                           4,          -0x7e10ff02, 0x92,        0x41fc0001, -0xfe69};
-s32 gImageEntryTable0Index3Entries[12] = {-0x7e037f0a, 0xf2, 0x41f30005, 0x116, -0x7e01ff1b, 0xc,
-                                          -0x7e0fff08, 0x8e, 0x41fa0003, 0x116, -0x7ffe7f0c, -0xff0e};
-s32 gImageEntryTable0Index7Entries[12] = {0x41fd0002,  0x11a, 0x51f940f9, 0x109, -0x7e0aff22, 8,
-                                          -0x7e0bff08, 0x92,  0x51ff40f8, 0x109, 0x400300fe,  -0xfee6};
-s32 gImageEntryTable0Index25Entries[12] = {-0x7e10ff0f, 0x8b,  0x41e70002, 0x10d, -0x7e067f03, 0x103,
-                                           -0x7e06bf07, 0x156, 0x51ee0004, 0x1d7, 0x40030004,  -0xfe29};
-s32 gImageEntryTable0Index24Entries[12] = {-0x7e01bf0c, 0x156, -0x7e0eff22, 0x83,  -0x7e0dff0c, 0x105,
-                                           0x51ee0004,  0x1d7, 0x40030004,  0x1d7, -0x7e1dbf11, -0xfeb6};
-s32 gImageEntryTable0Index12Entries[12] = {0x41fb0003,  0x11a, 0x71fe00f0, 0x10d, -0x7e0eff20, 8,
-                                           -0x7e0fff06, 0x92,  0x700100f1, 0x10d, 0x40000001,  -0xfee6};
-s32 gImageEntryTable0Index23Entries[12] = {-0x7e02bf15, 0x156, -0x7e0dff2c, 0x83,  -0x7e0dff15, 0x105,
-                                           -0x7e1fbf12, 0x18a, -0x6e107f0c, 0x199, -0x7ffd7f0c, -0xfe67};
-s32 gImageEntryTable0Index28Entries[12] = {-0x7e037f0c, 0xf2, 0x41f20004, 0x116, -0x7e00ff1f, 8,
-                                           -0x7e12ff07, 0x8e, 0x41f90003, 0x116, -0x7e007f0c, -0xff0e};
-s32 gImageEntryTable0Index6Entries[12] = {0x41ff0000,  0x114, -0x7e04ff1a, 0x14,  0x41f80005, 0x118,
-                                          -0x7e11ff08, 0x8e,  0x40000003,  0x118, 0x400300fc, -0xfeec};
-s32 gImageEntryTable0Index5Entries[12] = {-0x7e01ff1b, 0x14, -0x7e037f0a, 0xf2,  0x41f30005,  0x116,
-                                          -0x7e0fff08, 0x8e, 0x41fa0003,  0x116, -0x7ffe7f0c, -0xff0e};
-s32 gImageEntryTable0Index22Entries[12] = {-0x7e06ff3d, 0x87,  -0x7e077f28, 0x100, -0x7ffe7f21, 0x199,
-                                           -0x6e107f20, 0x199, 0x400500df,  0x15a, -0x7e0e7f39, -0xfe91};
-s32 gImageEntryTable0Index27Entries[12] = {-0x7e097f0d, 0xf2, 0x41f00004, 0x118, -0x7e0aff23, 4,
-                                           -0x7e18ff08, 0x8e, 0x41f60002, 0x118, -0x7e067f0d, -0xff0e};
-s32 gImageEntryTable0Index21Entries[12] = {-0x7e06ff3b, 0x87,  -0x7e077f26, 0x100, -0x7ffe7f1f, 0x199,
-                                           -0x6e107f1e, 0x199, 0x400500e1,  0x15a, -0x7e0e7f37, -0xfe91};
-s32 gImageEntryTable0Index20Entries[12] = {-0x7e02bf17, 0x156, -0x7e0eff2e, 0x83,  -0x7e0dff17, 0x105,
-                                           -0x7e1fbf14, 0x18a, -0x6e0f7f0d, 0x199, -0x7ffd7f0e, -0xfe67};
-s32 gImageEntryTable0Index19Entries[12] = {-0x7fffbf13, 0x173, -0x7e12ff21, 0x80,  -0x7e0dff0d, 0x105,
-                                           0x51ef0002,  0x118, 0x40010002,  0x118, -0x7e20bf08, -0xfe76};
-s32 gImageEntryTable0Index13Entries[12] = {0x41f600f6, 0x118, 0x51f940ea,  0x109, -0x7e08ff30, 4,
-                                           0x51fb40ec, 0x109, -0x7e16ff15, 0x8e,  0x41fc00f4,  -0xfee8};
-s32 gImageEntryTable0Index14Entries[12] = {0x41f000fc, 0x116, 0x51fb40f0,  0x109, -0x7e02ff27, 8,
-                                           0x51fd40f2, 0x109, -0x7e14ff0f, 0x8e,  0x41f700fb,  -0xfeea};
-s32 gImageEntryTable0Index4Entries[12] = {-0x7e01ff1b, 0x10, -0x7e037f0a, 0xf2,  0x41f30005,  0x116,
-                                          -0x7e0fff08, 0x8e, 0x41fa0003,  0x116, -0x7ffe7f0c, -0xff0e};
-s32 gImageEntryTable0Index26Entries[12] = {0x41f600f8,  0x114, 0x41f00004, 0x118, -0x7e11ff22, 4,
-                                           -0x7e1cff07, 0x8e,  0x41f60002, 0x118, 0x41f800f6,  -0xfeec};
-s32 gImageEntryTable0Index8Entries[12] = {0x41ff0000,  0x11a, 0x51f940f7, 0x109, -0x7e0bff21, 8,
-                                          -0x7e0aff07, 0x92,  0x51fe40fa, 0x109, 0x40050001,  -0xfee6};
-s32 gImageEntryTable0Index18Entries[14] = {0x41ff00f4, 0x173,       0xf80f4,     0x175,       0x40030004,
-                                           0x1d7,      -0x7e10ff18, 0x8b,        -0x7e077f08, 0x103,
-                                           0x51ee0004, 0x1d7,       -0x7e22bf02, -0xfe76};
-s32 gImageEntryTable0Index0Entries[16] = {0x1f400f7,   0x110, 0x41f400fe, 0x130,  0x41f20004,  0x1d7,
-                                          -0x7e0fff08, 0x92,  0x41f90004, 0x1d7,  -0x7e0b7f0f, 0xf2,
-                                          -0x7e0fff22, 0,     0x1fe80f7,  -0xfeeb};
-s32 gImageEntryTable0Index2Entries[16] = {0x1f400f8,   0x110, 0x41f400ff, 0x130,  0x41f20004,  0x1d7,
-                                          -0x7e0fff06, 0x92,  0x41f90004, 0x1d7,  -0x7e0b7f0f, 0xf2,
-                                          -0x7e0fff20, 0,     0x1fe80f8,  -0xfeeb};
-s32 gImageEntryTable0Index1Entries[16] = {0x1f400f8,   0x110, 0x41f400ff, 0x130,  0x41f20004,  0x1d7,
-                                          -0x7e0fff07, 0x92,  0x41f90004, 0x1d7,  -0x7e0b7f0f, 0xf2,
-                                          -0x7e0fff21, 0,     0x1fe80f8,  -0xfeeb};
-void *gImageEntryTable0[29] = {
+OamSourceEntry gImageEntryTable0Index17Entries[4] = {
+    {0x41f40009, 0x11a}, {0x41ea400d, 0x109}, {0x81ff00f9, 0x18}, {0xc1e140f8, 0xffff0095}};
+OamSourceEntry gImageEntryTable0Index16Entries[4] = {
+    {0x41ef0004, 0x116}, {0x81f880fa, 0xf0}, {0x81ff00f1, 0x18}, {0xc1e040f0, 0xffff0095}};
+OamSourceEntry gImageEntryTable0Index15Entries[4] = {
+    {0x41f40009, 0x11a}, {0x41ea400d, 0x109}, {0x81ff00f9, 0x1c}, {0xc1e140f8, 0xffff0095}};
+OamSourceEntry gImageEntryTable0Index11Entries[5] = {
+    {0x41f9000a, 0x197}, {0xb1f480f5, 0xf2}, {0x81f400f3, 0x14}, {0x81f00009, 0x92}, {0x41fd0008, 0xffff0197}};
+OamSourceEntry gImageEntryTable0Index9Entries[5] = {
+    {0x41f80001, 0x197}, {0xb1f480ea, 0xf2}, {0x81f100e4, 0x4}, {0x81f000fe, 0x92}, {0x41fd00ff, 0xffff0197}};
+OamSourceEntry gImageEntryTable0Index10Entries[5] = {
+    {0x41f90000, 0x197}, {0xb1f580ea, 0xf2}, {0x81f000e3, 0x4}, {0x81ef00fe, 0x92}, {0x41fc0001, 0xffff0197}};
+OamSourceEntry gImageEntryTable0Index3Entries[6] = {{0x81fc80f6, 0xf2}, {0x41f30005, 0x116}, {0x81fe00e5, 0xc},
+                                                    {0x81f000f8, 0x8e}, {0x41fa0003, 0x116}, {0x800180f4, 0xffff00f2}};
+OamSourceEntry gImageEntryTable0Index7Entries[6] = {{0x41fd0002, 0x11a}, {0x51f940f9, 0x109}, {0x81f500de, 0x8},
+                                                    {0x81f400f8, 0x92},  {0x51ff40f8, 0x109}, {0x400300fe, 0xffff011a}};
+OamSourceEntry gImageEntryTable0Index25Entries[6] = {{0x81ef00f1, 0x8b},  {0x41e70002, 0x10d},
+                                                     {0x81f980fd, 0x103}, {0x81f940f9, 0x156},
+                                                     {0x51ee0004, 0x1d7}, {0x40030004, 0xffff01d7}};
+OamSourceEntry gImageEntryTable0Index24Entries[6] = {{0x81fe40f4, 0x156}, {0x81f100de, 0x83},
+                                                     {0x81f200f4, 0x105}, {0x51ee0004, 0x1d7},
+                                                     {0x40030004, 0x1d7}, {0x81e240ef, 0xffff014a}};
+OamSourceEntry gImageEntryTable0Index12Entries[6] = {{0x41fb0003, 0x11a}, {0x71fe00f0, 0x10d},
+                                                     {0x81f100e0, 0x8},   {0x81f000fa, 0x92},
+                                                     {0x700100f1, 0x10d}, {0x40000001, 0xffff011a}};
+OamSourceEntry gImageEntryTable0Index23Entries[6] = {{0x81fd40eb, 0x156}, {0x81f200d4, 0x83},
+                                                     {0x81f200eb, 0x105}, {0x81e040ee, 0x18a},
+                                                     {0x91ef80f4, 0x199}, {0x800280f4, 0xffff0199}};
+OamSourceEntry gImageEntryTable0Index28Entries[6] = {{0x81fc80f4, 0xf2}, {0x41f20004, 0x116}, {0x81ff00e1, 0x8},
+                                                     {0x81ed00f9, 0x8e}, {0x41f90003, 0x116}, {0x81ff80f4, 0xffff00f2}};
+OamSourceEntry gImageEntryTable0Index6Entries[6] = {{0x41ff0000, 0x114}, {0x81fb00e6, 0x14},  {0x41f80005, 0x118},
+                                                    {0x81ee00f8, 0x8e},  {0x40000003, 0x118}, {0x400300fc, 0xffff0114}};
+OamSourceEntry gImageEntryTable0Index5Entries[6] = {{0x81fe00e5, 0x14}, {0x81fc80f6, 0xf2},  {0x41f30005, 0x116},
+                                                    {0x81f000f8, 0x8e}, {0x41fa0003, 0x116}, {0x800180f4, 0xffff00f2}};
+OamSourceEntry gImageEntryTable0Index22Entries[6] = {{0x81f900c3, 0x87},  {0x81f880d8, 0x100},
+                                                     {0x800180df, 0x199}, {0x91ef80e0, 0x199},
+                                                     {0x400500df, 0x15a}, {0x81f180c7, 0xffff016f}};
+OamSourceEntry gImageEntryTable0Index27Entries[6] = {{0x81f680f3, 0xf2}, {0x41f00004, 0x118}, {0x81f500dd, 0x4},
+                                                     {0x81e700f8, 0x8e}, {0x41f60002, 0x118}, {0x81f980f3, 0xffff00f2}};
+OamSourceEntry gImageEntryTable0Index21Entries[6] = {{0x81f900c5, 0x87},  {0x81f880da, 0x100},
+                                                     {0x800180e1, 0x199}, {0x91ef80e2, 0x199},
+                                                     {0x400500e1, 0x15a}, {0x81f180c9, 0xffff016f}};
+OamSourceEntry gImageEntryTable0Index20Entries[6] = {{0x81fd40e9, 0x156}, {0x81f100d2, 0x83},
+                                                     {0x81f200e9, 0x105}, {0x81e040ec, 0x18a},
+                                                     {0x91f080f3, 0x199}, {0x800280f2, 0xffff0199}};
+OamSourceEntry gImageEntryTable0Index19Entries[6] = {{0x800040ed, 0x173}, {0x81ed00df, 0x80},
+                                                     {0x81f200f3, 0x105}, {0x51ef0002, 0x118},
+                                                     {0x40010002, 0x118}, {0x81df40f8, 0xffff018a}};
+OamSourceEntry gImageEntryTable0Index13Entries[6] = {{0x41f600f6, 0x118}, {0x51f940ea, 0x109},
+                                                     {0x81f700d0, 0x4},   {0x51fb40ec, 0x109},
+                                                     {0x81e900eb, 0x8e},  {0x41fc00f4, 0xffff0118}};
+OamSourceEntry gImageEntryTable0Index14Entries[6] = {{0x41f000fc, 0x116}, {0x51fb40f0, 0x109},
+                                                     {0x81fd00d9, 0x8},   {0x51fd40f2, 0x109},
+                                                     {0x81eb00f1, 0x8e},  {0x41f700fb, 0xffff0116}};
+OamSourceEntry gImageEntryTable0Index4Entries[6] = {{0x81fe00e5, 0x10}, {0x81fc80f6, 0xf2},  {0x41f30005, 0x116},
+                                                    {0x81f000f8, 0x8e}, {0x41fa0003, 0x116}, {0x800180f4, 0xffff00f2}};
+OamSourceEntry gImageEntryTable0Index26Entries[6] = {{0x41f600f8, 0x114}, {0x41f00004, 0x118},
+                                                     {0x81ee00de, 0x4},   {0x81e300f9, 0x8e},
+                                                     {0x41f60002, 0x118}, {0x41f800f6, 0xffff0114}};
+OamSourceEntry gImageEntryTable0Index8Entries[6] = {{0x41ff0000, 0x11a}, {0x51f940f7, 0x109}, {0x81f400df, 0x8},
+                                                    {0x81f500f9, 0x92},  {0x51fe40fa, 0x109}, {0x40050001, 0xffff011a}};
+OamSourceEntry gImageEntryTable0Index18Entries[7] = {{0x41ff00f4, 0x173},     {0xf80f4, 0x175},    {0x40030004, 0x1d7},
+                                                     {0x81ef00e8, 0x8b},      {0x81f880f8, 0x103}, {0x51ee0004, 0x1d7},
+                                                     {0x81dd40fe, 0xffff018a}};
+OamSourceEntry gImageEntryTable0Index0Entries[8] = {{0x1f400f7, 0x110}, {0x41f400fe, 0x130},    {0x41f20004, 0x1d7},
+                                                    {0x81f000f8, 0x92}, {0x41f90004, 0x1d7},    {0x81f480f1, 0xf2},
+                                                    {0x81f000de, 0x0},  {0x1fe80f7, 0xffff0115}};
+OamSourceEntry gImageEntryTable0Index2Entries[8] = {{0x1f400f8, 0x110}, {0x41f400ff, 0x130},    {0x41f20004, 0x1d7},
+                                                    {0x81f000fa, 0x92}, {0x41f90004, 0x1d7},    {0x81f480f1, 0xf2},
+                                                    {0x81f000e0, 0x0},  {0x1fe80f8, 0xffff0115}};
+OamSourceEntry gImageEntryTable0Index1Entries[8] = {{0x1f400f8, 0x110}, {0x41f400ff, 0x130},    {0x41f20004, 0x1d7},
+                                                    {0x81f000f9, 0x92}, {0x41f90004, 0x1d7},    {0x81f480f1, 0xf2},
+                                                    {0x81f000df, 0x0},  {0x1fe80f8, 0xffff0115}};
+OamSourceEntry *gImageEntryTable0[29] = {
     gImageEntryTable0Index0Entries,  gImageEntryTable0Index1Entries,  gImageEntryTable0Index2Entries,
     gImageEntryTable0Index3Entries,  gImageEntryTable0Index4Entries,  gImageEntryTable0Index5Entries,
     gImageEntryTable0Index6Entries,  gImageEntryTable0Index7Entries,  gImageEntryTable0Index8Entries,

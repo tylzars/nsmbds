@@ -586,8 +586,7 @@ NicknameText::NicknameText() {}
 
 NicknameText::~NicknameText() {}
 
-void WriteOwnerNickname(void *destination) {
-    HalfwordTextBuffer *textTarget = (HalfwordTextBuffer *) destination;
+void WriteOwnerNickname(NicknameText *textTarget) {
     OwnerInfo info;
     u16 *nickname;
     u32 nicknameLength, bufferSize, i;
@@ -601,8 +600,7 @@ void WriteOwnerNickname(void *destination) {
     }
 }
 
-void WriteText(void *destination, void *source, u32 length) {
-    HalfwordTextBuffer *textTarget = (HalfwordTextBuffer *) destination;
+void WriteText(NicknameText *textTarget, void *source, u32 length) {
     u32 count, bufferSize, i;
     bufferSize = textTarget->GetTextBufferSize();
     MI_CpuFill8(textTarget->GetTextBuffer(), 0, bufferSize);
@@ -620,7 +618,7 @@ u32 NicknameText::GetTextBufferSize() {
 }
 
 u8 *NicknameText::GetTextBuffer() {
-    return mTextBuffer;
+    return (u8 *) mTextBuffer;
 }
 
 ArgumentText::ArgumentText() {}

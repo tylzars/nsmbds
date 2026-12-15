@@ -91,7 +91,7 @@ BOOL Bosspuku::TryCreateModelsOrLocateTexture() {
     if (mBosspukuNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *patternFileData = FindSlotFileData(FILE_ENEMY_BOSSPUKU_NSBTP);
+    NNSG3dResFileHeader *patternFileData = FindSlotFileData(FILE_ENEMY_BOSSPUKU_NSBTP);
     return mBosspukuNsbtp.InitAnimationObjectAndCounter(&mBosspukuNsbmdAndNsbca.mRenderObject, patternFileData, 0,
                                                         mBosspukuNsbmdAndNsbca.mTextureResource) != 0;
 }

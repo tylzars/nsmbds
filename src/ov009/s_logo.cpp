@@ -48,8 +48,8 @@ void ResetTitleSLogo(SLogo *logo) {
 }
 
 BOOL SLogo::TryCreateModelsOrLocateTexture() {
-    void *modelFileData = FindSlotFileData(FILE_ENEMY_S_LOGO_NSBMD);
-    return mSLogoNsbmd.InitModelRenderObject((NNSG3dResFileHeader *) modelFileData, 0, 0) != 0;
+    NNSG3dResFileHeader *modelFileData = FindSlotFileData(FILE_ENEMY_S_LOGO_NSBMD);
+    return mSLogoNsbmd.InitModelRenderObject(modelFileData, 0, 0) != 0;
 }
 
 s32 SLogo::Release() {

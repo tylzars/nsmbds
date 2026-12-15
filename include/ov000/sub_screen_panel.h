@@ -10,7 +10,7 @@ typedef void (SubScreenPanel::*SubScreenPanelIndexFn)(s32);
 
 extern OamSourceEntry *gLivesDigitEntriesByCharacter[];
 
-extern void *gProgressMarkerEntriesByCharacter[];
+extern OamSourceEntry *gProgressMarkerEntriesByCharacter[];
 
 extern const u16 gPickedCreateKinds[6];
 

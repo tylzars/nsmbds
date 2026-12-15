@@ -326,13 +326,13 @@ BOOL Hanabi::TryCreateModelsOrLocateTexture() {
     if (mHanabiNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *patternFileData = FindSlotFileData(FILE_ENEMY_HANABI_NSBTP);
+    NNSG3dResFileHeader *patternFileData = FindSlotFileData(FILE_ENEMY_HANABI_NSBTP);
     if (((AnimationHolder *) &mHanabiNsbtp)
             ->InitAnimationObject(&mHanabiNsbmdAndNsbca.mRenderObject, patternFileData, 0,
                                   mHanabiNsbmdAndNsbca.mTextureResource) == 0) {
         return FALSE;
     }
-    *mHanabiNsbtp.mAnimationObject = 0;
+    mHanabiNsbtp.mAnimationObject->mFrame = 0;
     return TRUE;
 }
 
@@ -365,17 +365,17 @@ BOOL Hanabi::AdvanceNormalState() {
         mTimer = mTimer - 1;
         if (mTimer > 0xe0) {
             if (gCourseFrames & 4) {
-                *mHanabiNsbtp.mAnimationObject = 0x1000;
+                mHanabiNsbtp.mAnimationObject->mFrame = 0x1000;
             } else {
-                *mHanabiNsbtp.mAnimationObject = 0;
+                mHanabiNsbtp.mAnimationObject->mFrame = 0;
             }
         } else if (mTimer > 0x30) {
-            *mHanabiNsbtp.mAnimationObject = 0x1000;
+            mHanabiNsbtp.mAnimationObject->mFrame = 0x1000;
         } else {
             if (gCourseFrames & 2) {
-                *mHanabiNsbtp.mAnimationObject = 0x1000;
+                mHanabiNsbtp.mAnimationObject->mFrame = 0x1000;
             } else {
-                *mHanabiNsbtp.mAnimationObject = 0;
+                mHanabiNsbtp.mAnimationObject->mFrame = 0;
             }
         }
     }

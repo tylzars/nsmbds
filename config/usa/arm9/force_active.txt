@@ -19,10 +19,10 @@ func_0207e534
 _ZTV24EndOnFailedCreateProcess
 NopWithArgument
 gKindRecord304
-gPieceSequence0Frame0ImageTail
 gUnusedZeroTextBytes
 func_0207daac
 func_0207dc54
 func_0207ddfc
 _Z22InitModelFileAndReturnPvj
 _Z28SetFileIdGlobalAndReturnFileP20ReferenceCountedFile
+gPieceSequence0Frame0ImageTail

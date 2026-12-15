@@ -256,9 +256,9 @@ gIsObjectRequestLocked kind:bss(size=0x1) addr:0x02088f34
 gRequestedKindParam kind:bss(size=0x4) addr:0x02088f38
 @1394 kind:bss(size=0xc) addr:0x02088f3c local
 gScreenTransitionHolder kind:bss(size=0x5c8) addr:0x02088f48
-@2429 kind:bss addr:0x02089518 local
-_ZGVhandlerTable$2376 kind:bss addr:0x02089510 local
-_ZGVhandlerTable$2152 kind:bss addr:0x02089514 local
+@2427 kind:bss addr:0x02089518 local
+_ZGVhandlerTable$2374 kind:bss addr:0x02089510 local
+_ZGVhandlerTable$2150 kind:bss addr:0x02089514 local
 gTextSystem kind:bss(size=0x1898) addr:0x02089524
 gMessageScreenPanel kind:bss addr:0x0208adbc
 @805 kind:bss addr:0x0208adc0 local

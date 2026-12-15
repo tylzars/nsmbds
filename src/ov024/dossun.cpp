@@ -273,7 +273,7 @@ BOOL Dossun::TryCreateModelsOrLocateTexture() {
     if (mModel.InitModelRenderObject(modelFileData, 0, 0) == 0) {
         return FALSE;
     }
-    void *nsbtpFileData = FindSlotFileData(FILE_ENEMY_DOSSUN_NSBTP);
+    NNSG3dResFileHeader *nsbtpFileData = FindSlotFileData(FILE_ENEMY_DOSSUN_NSBTP);
     if (mDossunNsbtp.InitAnimationObjectAndCounter(&mModel.mRenderObject, nsbtpFileData, 0, mModel.mTextureResource) !=
         0) {
         return TRUE;

@@ -53,7 +53,7 @@ void PlayerCounter::DrawMarkerAmountAndTally() {
             }
             DrawEntriesOnLower(gEntryListTriple.mThirdEntries, touchDrawX, touchDrawY, -1, -1);
         }
-        void *entry;
+        OamSourceEntry *entry;
         if (gRegionCode == REGION_CODE_J) {
             entry = gRegionJAndGiveUpEntryTable[2];
         } else if (mCanGiveUp == 0) {

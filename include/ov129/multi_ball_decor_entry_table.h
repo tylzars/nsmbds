@@ -1,10 +1,13 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gMultiBallDecorEntryTable[];
+struct OamSourceEntry;
+extern OamSourceEntry *gMultiBallDecorEntryTable[];
 
 // code_0211e5b4_ov129
-extern s32 gMultiBallDecorEntryTable0[];
+extern OamSourceEntry gMultiBallDecorEntryTable0[];
 
-extern s32 gMultiBallDecorEntryTable1[];
+extern OamSourceEntry gMultiBallDecorEntryTable1[];

@@ -1,3 +1,4 @@
+#include "main/sub_oam_entries.h"
 #include "ov129/data_ov129.h"
 #include "ov129/catcher_entries.h"
 #include "ov129/multi_catcher_scene.h"
@@ -7,12 +8,12 @@
 #include "ov129/multi_flyer_shot_scene.h"
 #include "ov127/data_ov127.h"
 
-void *gCatcherEntries[4] = {gCatcherEntry0, gCatcherEntry1, gCatcherEntry2, gCatcherEntry3};
-s32 gCatcherEntry1[10] = {-0x7ff80000, 0x1090,      -0x6e27bfff, 0x1090,      -0x7e27bfef,
-                          0x10d0,      -0x7e17ff0d, 0x301a,      -0x7ff77f0d, -0xcfe2};
-s32 gCatcherEntry2[10] = {-0x7ff80000, 0x1090,      -0x6e27bfff, 0x1090,      -0x7e27bfef,
-                          0x10d0,      -0x7e17ff0d, 0x201a,      -0x7ff77f0d, -0xdfe2};
-s32 gCatcherEntry3[10] = {-0x7ff80000, 0x1090,      -0x6e27bfff, 0x1090,      -0x7e27bfef,
-                          0x10d0,      -0x7e17ff0d, 0x401a,      -0x7ff77f0d, -0xbfe2};
-s32 gCatcherEntry0[10] = {-0x7ff80000, 0x1090,      -0x6e27bfff, 0x1090,      -0x7e27bfef,
-                          0x10d0,      -0x7e17ff0d, 0x701a,      -0x7ff77f0d, -0x8fe2};
+OamSourceEntry *gCatcherEntries[4] = {gCatcherEntry0, gCatcherEntry1, gCatcherEntry2, gCatcherEntry3};
+OamSourceEntry gCatcherEntry1[5] = {
+    {0x80080000, 0x1090}, {0x91d84001, 0x1090}, {0x81d84011, 0x10d0}, {0x81e800f3, 0x301a}, {0x800880f3, 0xffff301e}};
+OamSourceEntry gCatcherEntry2[5] = {
+    {0x80080000, 0x1090}, {0x91d84001, 0x1090}, {0x81d84011, 0x10d0}, {0x81e800f3, 0x201a}, {0x800880f3, 0xffff201e}};
+OamSourceEntry gCatcherEntry3[5] = {
+    {0x80080000, 0x1090}, {0x91d84001, 0x1090}, {0x81d84011, 0x10d0}, {0x81e800f3, 0x401a}, {0x800880f3, 0xffff401e}};
+OamSourceEntry gCatcherEntry0[5] = {
+    {0x80080000, 0x1090}, {0x91d84001, 0x1090}, {0x81d84011, 0x10d0}, {0x81e800f3, 0x701a}, {0x800880f3, 0xffff701e}};

@@ -367,8 +367,8 @@ extern const ButtonComboStep gButtonComboSteps[8];
 extern s8 gTouchedWorldIndex;
 extern u8 gMaxSelectedIndexByPanel[4];
 extern s32 gOamEntryPosByCourseBit[3];
-extern void *gStoredPowerSourceEntries[6];
-extern void *gWorldMapOamEntries[24];
+extern OamSourceEntry *gStoredPowerSourceEntries[6];
+extern OamSourceEntry *gWorldMapOamEntries[24];
 extern WorldPair gWorldPairs[9];
 
 #define WORLD_MAP_SCENE_MENU_STEP_GROW_WINDOW 0

@@ -102,7 +102,7 @@ BOOL Jugem::TryCreateModelsOrLocateTexture() {
     if (mJugemCloudAndBodyNsbmdAndNsbca[1].TryInitModelAndAnm(bodyModelFile, bodyAnimationFile, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *texturePatternFile = FindSlotFileData(FILE_ENEMY_JUGEM_WAIT_NSBTP);
+    NNSG3dResFileHeader *texturePatternFile = FindSlotFileData(FILE_ENEMY_JUGEM_WAIT_NSBTP);
     return mJugemWaitNsbtp.InitAnimationObjectAndCounter(&mJugemCloudAndBodyNsbmdAndNsbca[1].mRenderObject,
                                                          texturePatternFile, 0,
                                                          mJugemCloudAndBodyNsbmdAndNsbca[1].mTextureResource) != 0;

@@ -78,7 +78,7 @@ BOOL PotKoopaJr::TryCreateModelsOrLocateTexture() {
     if (mKoopaJrModel.TryInitModelAndAnm(koopaJrModelFileData, koopaJrAnimationFileData, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *koopaJrNsbvaFileData = FindSlotFileData(FILE_ENEMY_KOOPA_JR_NSBVA);
+    NNSG3dResFileHeader *koopaJrNsbvaFileData = FindSlotFileData(FILE_ENEMY_KOOPA_JR_NSBVA);
     if (((AnimationHolder *) &mKoopaJrNsbva)
             ->InitAnimationObject(&mKoopaJrModel.mRenderObject, koopaJrNsbvaFileData, 0, NULL) == 0) {
         return FALSE;
@@ -429,7 +429,7 @@ BOOL PotKoopaJr::AdvanceUntilSignaled(s32 funcArgument) {
         mKoopaJrModel.mFrameIndexCounter.AdvanceFrame();
         if ((u16) (mKoopaJrModel.mFrameIndexCounter.mFramePosition >> 12) == 9) {
             mVisibilityFrame = 0x1000;
-            *mKoopaJrNsbva.mAnimationObject = mVisibilityFrame;
+            mKoopaJrNsbva.mAnimationObject->mFrame = mVisibilityFrame;
         }
         if (mSignaled != 0) {
             SetCurrentFunc(&PotKoopaJr::AdvanceCreateKoopaJr, 0);
@@ -489,7 +489,7 @@ s32 PotKoopaJr::TryInitOnCreate() {
     mKoopaJrScale.y = 0x1000;
     mKoopaJrScale.z = 0x1000;
     mVisibilityFrame = 0;
-    *mKoopaJrNsbva.mAnimationObject = mVisibilityFrame;
+    mKoopaJrNsbva.mAnimationObject->mFrame = mVisibilityFrame;
     mMainTileContact.SetBoundsFromObject(this, &gTopBounds, NULL, NULL, NULL);
     for (s32 i = 0; i < 7; i++) {
         mBonePositions[i].x = mKoopaJrPos.x;

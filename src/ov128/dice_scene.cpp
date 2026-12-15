@@ -54,23 +54,23 @@ s32 gSlotCountMultiplierByRepeatKind[7] = {0, 2, 3, 4, 6, 8, 16};
 s32 gConfirmEvent;
 s32 data_ov128_02105c18;
 s32 gConfirmLatch;
-void *gDieImages[15] = {gImageEntryLists.mFirstFrameEntries,
-                        gImageEntryLists.mSecondFrameEntries,
-                        gImageEntryLists.mThirdFrameEntries,
-                        gImageEntryLists.mUnk_14,
-                        gImageEntryLists.mUnk_18,
-                        gImageEntryLists.mUnk_34,
-                        gImageEntryLists.mUnk_38,
-                        gImageEntryLists.mUnk_2c,
-                        gImageEntryLists.mUnk_30,
-                        gImageEntryLists.mUnk_1c,
-                        gImageEntryLists.mUnk_20,
-                        gImageEntryLists.mUnk_24,
-                        gImageEntryLists.mUnk_28,
-                        gImageEntryLists.mUnk_0c,
-                        gImageEntryLists.mUnk_10};
-void **gValueImageLists[6] = {gValueImageList0, gValueImageList1, gValueImageList2,
-                              gValueImageList3, gValueImageList4, gValueImageList5};
+OamSourceEntry *gDieImages[15] = {gImageEntryLists.mFirstFrameEntries,
+                                  gImageEntryLists.mSecondFrameEntries,
+                                  gImageEntryLists.mThirdFrameEntries,
+                                  gImageEntryLists.mUnk_14,
+                                  gImageEntryLists.mUnk_18,
+                                  gImageEntryLists.mUnk_34,
+                                  gImageEntryLists.mUnk_38,
+                                  gImageEntryLists.mUnk_2c,
+                                  gImageEntryLists.mUnk_30,
+                                  gImageEntryLists.mUnk_1c,
+                                  gImageEntryLists.mUnk_20,
+                                  gImageEntryLists.mUnk_24,
+                                  gImageEntryLists.mUnk_28,
+                                  gImageEntryLists.mUnk_0c,
+                                  gImageEntryLists.mUnk_10};
+OamSourceEntry **gValueImageLists[6] = {gValueImageList0, gValueImageList1, gValueImageList2,
+                                        gValueImageList3, gValueImageList4, gValueImageList5};
 
 static inline void ClearHalfwordsAtOffset(u16 fillValue, u8 *baseAddress, u32 byteOffset, u32 clearSize) {
     MIi_CpuClear16(fillValue, baseAddress + byteOffset, clearSize);
@@ -104,12 +104,12 @@ s32 DiceScene::TryInitOnCreate() {
     FreeBlockIfNotNull(subObjPalette);
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 0, 1, 16, 8);
     reg_G2S_DB_BLDCNT = 0;
-    UpperEntryRecord *entryRecord = gUpperEntryRecordsPointer;
+    OamSourceEntry *entryRecord = gUpperEntryRecordsPointer;
     s32 endMarker;
     do {
         entryRecord->mUnk_00 = (entryRecord->mUnk_00 & ~0xc00) | 0x400;
-        entryRecord->mUnk_04 &= ~0xf000;
-        endMarker = entryRecord->mEndMarker;
+        entryRecord->mUnk_04h &= ~0xf000;
+        endMarker = entryRecord->mUnk_06;
         entryRecord++;
     } while (endMarker != 0xffff);
     reg_G2_BG0CNT = (reg_G2_BG0CNT & ~3) | 1;

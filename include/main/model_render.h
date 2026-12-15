@@ -76,7 +76,7 @@ public:
     /* 08 */ NNSG3dResMdl *mModelResource;
     /* 0c */ NNSG3dResTex *mTextureResource;
     /* 10 */ NNSG3dResFileHeader *mAnimationFile;
-    /* 14 */ u32 *mAnimationObject;
+    /* 14 */ NNSG3dAnmObj *mAnimationObject;
 };
 
 class ModelRenderAnimation : public ModelRender {
@@ -106,13 +106,13 @@ public:
     void SetFrameIndex(s32 frame);
     void AdvanceAnimationFrame();
     void StartAnimation(s32 animationIndex, u32 counterFlags, s32 animationSpeed, u16 startFrame);
-    BOOL InitAnimationObjectAndCounter(NNSG3dRenderObj *renderObject, void *animationFile, s32 animationIndex,
-                                       NNSG3dResTex *textureResource);
+    BOOL InitAnimationObjectAndCounter(NNSG3dRenderObj *renderObject, NNSG3dResFileHeader *animationFile,
+                                       s32 animationIndex, NNSG3dResTex *textureResource);
     void RemoveAnimationObject();
     void AddAnimationObject();
     BOOL TryInitAnimationByIndex(s32 animationIndex);
     void SetupAnimationAndFrame(s32 animationIndex, s32 frame);
-    BOOL InitAnimationObject(NNSG3dRenderObj *renderObject, void *animationFileData, s32 animationIndex,
+    BOOL InitAnimationObject(NNSG3dRenderObj *renderObject, NNSG3dResFileHeader *animationFileData, s32 animationIndex,
                              NNSG3dResTex *textureResource);
 
     /* 18 */ s32 mAnimationIndex;

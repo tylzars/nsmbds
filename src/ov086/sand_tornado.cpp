@@ -121,7 +121,7 @@ BOOL SandTornado::TryCreateModelsOrLocateTexture() {
     if (mSandTornadoNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *patternFileData = FindSlotFileData(FILE_ENEMY_SAND_TORNADO_NSBTA);
+    NNSG3dResFileHeader *patternFileData = FindSlotFileData(FILE_ENEMY_SAND_TORNADO_NSBTA);
     return mSandTornadoNsbta.InitAnimationObjectAndCounter(&mSandTornadoNsbmdAndNsbca.mRenderObject, patternFileData, 0,
                                                            mSandTornadoNsbmdAndNsbca.mTextureResource) != 0;
 }

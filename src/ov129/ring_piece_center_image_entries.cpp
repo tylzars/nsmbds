@@ -1,3 +1,4 @@
+#include "main/sub_oam_entries.h"
 #include "ov129/data_ov129.h"
 #include "ov129/ring_piece_center_image_entries.h"
 #include "ov129/multi_drop_bin_scene.h"
@@ -24,10 +25,10 @@
 #include "ov129/player_cycle.h"
 #include "ov129/entries_and_counters.h"
 
-s32 gCenterImageEntry0[2] = {-0x3e1fff20, -0x10000};
-s32 gCenterImageEntry1[2] = {-0x3e1fff20, -0xfff8};
-s32 gCenterImageEntry2[2] = {-0x3e1fff20, -0xfff0};
-s32 gCenterImageEntry3[2] = {-0x3e1fff20, -0xefe8};
-s32 gCenterImageEntry4[2] = {-0x3e27ff20, -0xef00};
-void *gCenterImageEntries[5] = {gCenterImageEntry0, gCenterImageEntry1, gCenterImageEntry2, gCenterImageEntry3,
-                                gCenterImageEntry4};
+OamSourceEntry gCenterImageEntry0[1] = {{0xc1e000e0, 0xffff0000}};
+OamSourceEntry gCenterImageEntry1[1] = {{0xc1e000e0, 0xffff0008}};
+OamSourceEntry gCenterImageEntry2[1] = {{0xc1e000e0, 0xffff0010}};
+OamSourceEntry gCenterImageEntry3[1] = {{0xc1e000e0, 0xffff1018}};
+OamSourceEntry gCenterImageEntry4[1] = {{0xc1d800e0, 0xffff1100}};
+OamSourceEntry *gCenterImageEntries[5] = {gCenterImageEntry0, gCenterImageEntry1, gCenterImageEntry2,
+                                          gCenterImageEntry3, gCenterImageEntry4};

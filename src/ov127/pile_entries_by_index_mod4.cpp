@@ -1,9 +1,10 @@
+#include "main/sub_oam_entries.h"
 #include "ov127/data_ov127.h"
 #include "ov127/pile_entries_by_index_mod4.h"
 
-s32 gPileEntriesByIndexMod40[2] = {-0x7e0fbf08, -0xff80};
-s32 gPileEntriesByIndexMod41[2] = {-0x7e0fff10, -0xfff5};
-s32 gPileEntriesByIndexMod42[2] = {-0x7e0fbf08, -0xff7c};
-s32 gPileEntriesByIndexMod43[2] = {-0x7e0fbf08, -0xff78};
-void *gPileEntriesByIndexMod4[4] = {gPileEntriesByIndexMod40, gPileEntriesByIndexMod41, gPileEntriesByIndexMod42,
-                                    gPileEntriesByIndexMod43};
+OamSourceEntry gPileEntriesByIndexMod40[1] = {{0x81f040f8, 0xffff0080}};
+OamSourceEntry gPileEntriesByIndexMod41[1] = {{0x81f000f0, 0xffff000b}};
+OamSourceEntry gPileEntriesByIndexMod42[1] = {{0x81f040f8, 0xffff0084}};
+OamSourceEntry gPileEntriesByIndexMod43[1] = {{0x81f040f8, 0xffff0088}};
+OamSourceEntry *gPileEntriesByIndexMod4[4] = {gPileEntriesByIndexMod40, gPileEntriesByIndexMod41,
+                                              gPileEntriesByIndexMod42, gPileEntriesByIndexMod43};

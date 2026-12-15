@@ -1,3 +1,4 @@
+#include "main/sub_oam_entries.h"
 #include "ov129/data_ov129.h"
 #include "ov129/decor_kind_sequence_tables.h"
 #include "ov129/piece_sequence_frame_images.h"
@@ -28,16 +29,20 @@
 #include "code_02057ec0.h"
 #include "ov130/mgvs_sound_ids.h"
 
-void *gDecorKind0To2Image = gDecorKind0To2Entries;
-s32 gDecorKind0To2Entries[2] = {-0x3e0f7f20, -0xbffb};
+OamSourceEntry *gDecorKind0To2Image = gDecorKind0To2Entries;
+OamSourceEntry gDecorKind0To2Entries[1] = {{0xc1f080e0, 0xffff4005}};
 FrameSequenceTable gFirstAndSecondSequenceTables[2] = {gFirstSequenceTableRows, 6, gSecondSequenceTableRows, 6};
-s32 gFirstSequenceTableFrame5Image[4] = {0x401400fe, 0x584e, -0x3e1fbf0d, -0xa773};
-s32 gSecondSequenceTableFrame5Image[4] = {0x51dc00fe, 0x584e, -0x2e1fbf0d, -0xa773};
-s32 gFirstSequenceTableFrame4Image[6] = {0x400f00fa, 0x584e, -0x7e02ff0d, 0x5891, -0x7e1cff0d, -0xa773};
-s32 gSecondSequenceTableFrame4Image[6] = {0x51e100fa, 0x584e, -0x6e1cff0d, 0x5891, -0x6e02ff0d, -0xa773};
-s32 gFirstSequenceTableFrame3Image[6] = {0x400800f4, 0x584e, -0x7e04ff0f, 0x5891, -0x7e1aff0f, -0xa773};
-s32 gSecondSequenceTableFrame3Image[6] = {0x51e800f4, 0x584e, -0x6e1aff0f, 0x5891, -0x6e04ff0f, -0xa773};
-s32 gSecondSequenceTableFrame0Image[10] = {0x100480fc, 0x584d,      0x51fc00e8, 0x540d,      0x51f700d6,
-                                           0x544e,     -0x6e0fff23, 0x5409,     -0x6e0fff12, -0xa777};
-s32 gSecondSequenceTableFrame1Image[10] = {0x100480fc, 0x584d,      0x51fa00ec, 0x540d,      0x51f500da,
-                                           0x544e,     -0x6e11ff1f, 0x5809,     -0x6e0fff12, -0xa777};
+OamSourceEntry gFirstSequenceTableFrame5Image[2] = {{0x401400fe, 0x584e}, {0xc1e040f3, 0xffff588d}};
+OamSourceEntry gSecondSequenceTableFrame5Image[2] = {{0x51dc00fe, 0x584e}, {0xd1e040f3, 0xffff588d}};
+OamSourceEntry gFirstSequenceTableFrame4Image[3] = {
+    {0x400f00fa, 0x584e}, {0x81fd00f3, 0x5891}, {0x81e300f3, 0xffff588d}};
+OamSourceEntry gSecondSequenceTableFrame4Image[3] = {
+    {0x51e100fa, 0x584e}, {0x91e300f3, 0x5891}, {0x91fd00f3, 0xffff588d}};
+OamSourceEntry gFirstSequenceTableFrame3Image[3] = {
+    {0x400800f4, 0x584e}, {0x81fb00f1, 0x5891}, {0x81e500f1, 0xffff588d}};
+OamSourceEntry gSecondSequenceTableFrame3Image[3] = {
+    {0x51e800f4, 0x584e}, {0x91e500f1, 0x5891}, {0x91fb00f1, 0xffff588d}};
+OamSourceEntry gSecondSequenceTableFrame0Image[5] = {
+    {0x100480fc, 0x584d}, {0x51fc00e8, 0x540d}, {0x51f700d6, 0x544e}, {0x91f000dd, 0x5409}, {0x91f000ee, 0xffff5889}};
+OamSourceEntry gSecondSequenceTableFrame1Image[5] = {
+    {0x100480fc, 0x584d}, {0x51fa00ec, 0x540d}, {0x51f500da, 0x544e}, {0x91ee00e1, 0x5809}, {0x91f000ee, 0xffff5889}};

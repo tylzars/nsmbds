@@ -5,6 +5,7 @@
 #include "ov129/common.h"
 #include "ov129/player_cycle.h"
 
+struct OamSourceEntry;
 struct KindTableRecord;
 
 class Process;
@@ -13,7 +14,7 @@ typedef struct YByPlayerCountTable {
     /* 00 */ s32 mYByPlayerCount[3];
 } YByPlayerCountTable;
 
-extern void **gCardImageEntryListsPointer;
+extern OamSourceEntry **gCardImageEntryListsPointer;
 
 u8 TakeDeckIndex(void);
 

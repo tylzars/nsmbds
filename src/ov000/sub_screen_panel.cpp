@@ -156,13 +156,13 @@ static inline BOOL IsLinkSessionForSlotPanel(void) {
     return gLinkSessionKind ? TRUE : FALSE;
 }
 
-void *gBoxFrameEntries[2] = {gBoxFrameEntriesNoLink, gBoxFrameEntry1};
+OamSourceEntry *gBoxFrameEntries[2] = {gBoxFrameEntriesNoLink, gBoxFrameEntry1};
 inline SubScreenPanelVoidNoArgFn SubScreenPanel::HandlerForGroup1(s32 use) {
     return use == HANDLER_SHRINK_MOSAIC ? &SubScreenPanel::ShrinkMosaic : &SubScreenPanel::ReloadBg3ScreenAtFullMosaic;
 }
 u32 gBoxStateTimers[2];
 extern "C" const u16 gStoredPowerCreateKinds[6] = {0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x0};
-void *gSlotCharacterMarkerEntries[2] = {gSlotCharacterMarkerEntry0, gSlotCharacterMarkerEntry1};
+OamSourceEntry *gSlotCharacterMarkerEntries[2] = {gSlotCharacterMarkerEntry0, gSlotCharacterMarkerEntry1};
 extern "C" const u16 gPickedCreateKinds[6] = {0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f};
 extern "C" const u32 gStoredPowerCreateParams[5] = {0x1088, 0x1089, 0x108b, 0x1099, 0x1085};
 u32 gBoxStates[2];
@@ -539,7 +539,8 @@ void SubScreenPanel::DrawByButtonState(s32 slot) {
     (this->*drawHandlers[mButtonState[slot]])(slot);
 }
 
-void *gProgressMarkerEntriesByCharacter[2] = {gProgressMarkerEntriesCharacterZero, gProgressMarkerEntriesCharacterOne};
+OamSourceEntry *gProgressMarkerEntriesByCharacter[2] = {gProgressMarkerEntriesCharacterZero,
+                                                        gProgressMarkerEntriesCharacterOne};
 extern "C" const u32 gSubScreenPanelBg3FileIds[5] = {0x755, 0x757, 0x756, 0x758, 0x759};
 extern "C" const u32 gCollectiblePulseScales[20] = {0x10cc, 0x1198, 0x1264, 0x1330, 0x13fc, 0x14c8, 0x1594,
                                                     0x1660, 0x172c, 0x17f8, 0x17f8, 0x172c, 0x1660, 0x1594,

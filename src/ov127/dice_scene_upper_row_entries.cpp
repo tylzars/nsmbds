@@ -1,11 +1,13 @@
+#include "main/sub_oam_entries.h"
 #include "ov127/data_ov127.h"
 #include "ov127/dice_scene_upper_row_entries.h"
 
-s32 gDiceSceneUpperRowEntry0[4] = {-0x7e1fbf08, 0, -0x7fffbf08, -0xfffc};
-s32 gDiceSceneUpperRowEntry2[4] = {-0x7e1fbf08, 0x80, -0x7fffbf08, -0xff7c};
-s32 gDiceSceneUpperRowEntry1[4] = {-0x7e1fbf08, 0x40, -0x7fffbf08, -0xffbc};
-s32 gDiceSceneUpperRowEntry3[4] = {-0x7e1fbf08, 0xc0, -0x7fffbf08, -0xff3c};
-s32 gDiceSceneUpperRowEntry5[4] = {-0x7e1fbf08, 0x140, -0x7fffbf08, -0xfebc};
-s32 gDiceSceneUpperRowEntry4[4] = {-0x7e1fbf08, 0x100, -0x7fffbf08, -0xfefc};
-void *gDiceSceneUpperRowEntries[6] = {gDiceSceneUpperRowEntry0, gDiceSceneUpperRowEntry1, gDiceSceneUpperRowEntry2,
-                                      gDiceSceneUpperRowEntry3, gDiceSceneUpperRowEntry4, gDiceSceneUpperRowEntry5};
+OamSourceEntry gDiceSceneUpperRowEntry0[2] = {{0x81e040f8, 0x0}, {0x800040f8, 0xffff0004}};
+OamSourceEntry gDiceSceneUpperRowEntry2[2] = {{0x81e040f8, 0x80}, {0x800040f8, 0xffff0084}};
+OamSourceEntry gDiceSceneUpperRowEntry1[2] = {{0x81e040f8, 0x40}, {0x800040f8, 0xffff0044}};
+OamSourceEntry gDiceSceneUpperRowEntry3[2] = {{0x81e040f8, 0xc0}, {0x800040f8, 0xffff00c4}};
+OamSourceEntry gDiceSceneUpperRowEntry5[2] = {{0x81e040f8, 0x140}, {0x800040f8, 0xffff0144}};
+OamSourceEntry gDiceSceneUpperRowEntry4[2] = {{0x81e040f8, 0x100}, {0x800040f8, 0xffff0104}};
+OamSourceEntry *gDiceSceneUpperRowEntries[6] = {gDiceSceneUpperRowEntry0, gDiceSceneUpperRowEntry1,
+                                                gDiceSceneUpperRowEntry2, gDiceSceneUpperRowEntry3,
+                                                gDiceSceneUpperRowEntry4, gDiceSceneUpperRowEntry5};

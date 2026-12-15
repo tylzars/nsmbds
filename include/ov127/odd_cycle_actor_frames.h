@@ -1,11 +1,14 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gRoamerTrapMarkerEntriesPointer;
-extern s32 gRoamerTrapMarkerEntries[];
-extern void *gOddCycleActorFrames[];
-extern s32 gOddCycleActorFrame2[];
-extern s32 gOddCycleActorFrame1[];
-extern s32 gOddCycleActorFrame3[];
-extern s32 gOddCycleActorFrame0[];
+struct OamSourceEntry;
+extern OamSourceEntry *gRoamerTrapMarkerEntriesPointer;
+extern OamSourceEntry gRoamerTrapMarkerEntries[];
+extern OamSourceEntry *gOddCycleActorFrames[];
+extern OamSourceEntry gOddCycleActorFrame2[];
+extern OamSourceEntry gOddCycleActorFrame1[];
+extern OamSourceEntry gOddCycleActorFrame3[];
+extern OamSourceEntry gOddCycleActorFrame0[];

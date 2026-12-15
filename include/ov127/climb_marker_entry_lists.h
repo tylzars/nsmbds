@@ -1,9 +1,12 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern s32 gMarker3Entries[];
-extern s32 gMarker2Entries[];
-extern s32 gMarker1Entries[];
-extern s32 gMarker0Entries[];
-extern void *gMarkerEntryLists[];
+struct OamSourceEntry;
+extern OamSourceEntry gMarker3Entries[];
+extern OamSourceEntry gMarker2Entries[];
+extern OamSourceEntry gMarker1Entries[];
+extern OamSourceEntry gMarker0Entries[];
+extern OamSourceEntry *gMarkerEntryLists[];

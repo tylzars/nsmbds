@@ -63,7 +63,7 @@ s32 GetScreenGap(void) {
     return gScreenGap;
 }
 
-void DrawEntryOnScreenWithNullMatrix(void *entry, s32 column, s32 row, s32 screen, s32 priority) {
+void DrawEntryOnScreenWithNullMatrix(OamSourceEntry *entry, s32 column, s32 row, s32 screen, s32 priority) {
     if (screen == -1) {
         DrawMatrixEntryOnBoth(entry, column, row, -1, priority, NULL);
     } else if (screen == 0) {
@@ -73,7 +73,7 @@ void DrawEntryOnScreenWithNullMatrix(void *entry, s32 column, s32 row, s32 scree
     }
 }
 
-void DrawEntriesOnScreen(void *entries, s32 column, s32 row, s32 screen, s32 priority) {
+void DrawEntriesOnScreen(OamSourceEntry *entries, s32 column, s32 row, s32 screen, s32 priority) {
     if (screen == -1) {
         DrawEntriesOnBoth(entries, column, row, -1, priority);
     } else if (screen == 0) {
@@ -83,7 +83,7 @@ void DrawEntriesOnScreen(void *entries, s32 column, s32 row, s32 screen, s32 pri
     }
 }
 
-void DrawMatrixEntryOnScreen(void *entry, s32 column, s32 row, s32 screen, s32 priority, void *matrix) {
+void DrawMatrixEntryOnScreen(OamSourceEntry *entry, s32 column, s32 row, s32 screen, s32 priority, void *matrix) {
     if (screen == -1) {
         DrawMatrixEntryOnBoth(entry, column, row, -1, priority, matrix);
     } else if (screen == 0) {

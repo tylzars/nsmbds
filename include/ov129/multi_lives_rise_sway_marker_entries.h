@@ -1,10 +1,12 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
 // code_0211bd14_ov129
-extern s32 gRiseSwayMarkerEntry3[];
+extern OamSourceEntry gRiseSwayMarkerEntry3[];
 
-extern s32 gRiseSwayMarkerEntry1[];
-extern s32 gRiseSwayMarkerEntry2[];
-extern s32 gRiseSwayMarkerEntry0[];
+extern OamSourceEntry gRiseSwayMarkerEntry1[];
+extern OamSourceEntry gRiseSwayMarkerEntry2[];
+extern OamSourceEntry gRiseSwayMarkerEntry0[];

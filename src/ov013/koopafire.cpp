@@ -101,7 +101,7 @@ s32 Koopafire::TryCreateModelsOrLocateTexture() {
     if (mModel.InitModelRenderObject(FindSlotFileData(gModelFileIdByKind[kind]), 0, 0) == 0) {
         return 0;
     }
-    void *nsbtaFile = FindSlotFileData(gNsbtaFileIdByKind[kind]);
+    NNSG3dResFileHeader *nsbtaFile = FindSlotFileData(gNsbtaFileIdByKind[kind]);
     return mNsbtaAnimationObject.InitAnimationObjectAndCounter(&mModel.mRenderObject, nsbtaFile, 0,
                                                                mModel.mTextureResource) != 0;
 }

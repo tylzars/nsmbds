@@ -100,7 +100,7 @@ extern PairSceneIndexFn gPairIconStateAdvanceFuncs[];
 
 extern u16 gCardImageIndices[];
 
-extern void *gPairCardImageEntryLists[];
+extern OamSourceEntry *gPairCardImageEntryLists[];
 
 extern u16 gCardImageShownFrames[];
 

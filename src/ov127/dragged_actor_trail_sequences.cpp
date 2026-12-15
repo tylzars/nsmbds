@@ -1,3 +1,4 @@
+#include "main/sub_oam_entries.h"
 #include "ov127/data_ov127.h"
 #include "ov127/dragged_actor_trail_sequences.h"
 #include "ov130/model_render_default_scale.h"
@@ -15,20 +16,20 @@
 #include "code_02057b94.h"
 #include "code_02057ec0.h"
 
-void *gDraggedActorSingleEntryPointer = gDraggedActorSingleEntry;
-s32 gDraggedActorSingleEntry[2] = {0x1fc00fc, -0xaf64};
-s32 gTrailSequenceTable1Row4OamEntries[2] = {0x1f84000, -0xaf78};
-s32 gTrailSequenceTable4Row2OamEntries[2] = {0x11f84000, -0xaf7c};
-s32 gTrailSequenceTable1Row2OamEntries[2] = {0x1f84000, -0xaf7c};
-s32 gTrailSequenceTable1Row3OamEntries[2] = {0x1f84000, -0xaf7a};
-s32 gTrailSequence3Row1Entries[2] = {0x11f80000, -0xaf75};
-s32 gTrailSequenceTable4Row0OamEntries[2] = {0x11f84000, -0xaf80};
-s32 gTrailSequenceTable4Row1OamEntries[2] = {0x11f84000, -0xaf7e};
-s32 gTrailSequenceTable1Row0OamEntries[2] = {0x1f84000, -0xaf80};
-s32 gTrailSequenceTable4Row3OamEntries[2] = {0x11f84000, -0xaf7a};
-s32 gTrailSequenceTable4Row4OamEntries[2] = {0x11f84000, -0xaf78};
-s32 gTrailSequenceTable1Row1OamEntries[2] = {0x1f84000, -0xaf7e};
-s32 gTrailSequence0Row1Entries[2] = {0, -0xaf75};
+OamSourceEntry *gDraggedActorSingleEntryPointer = gDraggedActorSingleEntry;
+OamSourceEntry gDraggedActorSingleEntry[1] = {{0x1fc00fc, 0xffff509c}};
+OamSourceEntry gTrailSequenceTable1Row4OamEntries[1] = {{0x1f84000, 0xffff5088}};
+OamSourceEntry gTrailSequenceTable4Row2OamEntries[1] = {{0x11f84000, 0xffff5084}};
+OamSourceEntry gTrailSequenceTable1Row2OamEntries[1] = {{0x1f84000, 0xffff5084}};
+OamSourceEntry gTrailSequenceTable1Row3OamEntries[1] = {{0x1f84000, 0xffff5086}};
+OamSourceEntry gTrailSequence3Row1Entries[1] = {{0x11f80000, 0xffff508b}};
+OamSourceEntry gTrailSequenceTable4Row0OamEntries[1] = {{0x11f84000, 0xffff5080}};
+OamSourceEntry gTrailSequenceTable4Row1OamEntries[1] = {{0x11f84000, 0xffff5082}};
+OamSourceEntry gTrailSequenceTable1Row0OamEntries[1] = {{0x1f84000, 0xffff5080}};
+OamSourceEntry gTrailSequenceTable4Row3OamEntries[1] = {{0x11f84000, 0xffff5086}};
+OamSourceEntry gTrailSequenceTable4Row4OamEntries[1] = {{0x11f84000, 0xffff5088}};
+OamSourceEntry gTrailSequenceTable1Row1OamEntries[1] = {{0x1f84000, 0xffff5082}};
+OamSourceEntry gTrailSequence0Row1Entries[1] = {{0x0, 0xffff508b}};
 FrameSequenceRow gTrailSequenceTable3Rows[2] = {{NULL, 4, 0}, {gTrailSequence3Row1Entries, 4, 0}};
 FrameSequenceRow gTrailSequenceTable0Rows[2] = {{NULL, 4, 0}, {gTrailSequence0Row1Entries, 4, 0}};
 FrameSequenceRow gTrailSequenceTable5Rows[2] = {{gTrailSequence3Row1Entries, 4, 0}, {NULL, 4, 0}};

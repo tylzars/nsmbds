@@ -4,6 +4,7 @@
 #include "main/end_fade_process.h"
 #include "main/scene_hooks.h"
 
+struct OamSourceEntry;
 void NopVramHook(void);
 void ResetVramAllocators(void);
 
@@ -31,9 +32,9 @@ BOOL TryActivateButtonOfKind(s32 kind);
 
 void OpenButton(s32 kind, s32 column, s32 row, s32 screen, s32 priority, s16 entranceStyle);
 void ResetButtonsParticlesAndTileSlots(void);
-void DrawMatrixEntryOnScreen(void *entry, s32 column, s32 row, s32 screen, s32 priority, void *matrix);
-void DrawEntriesOnScreen(void *entries, s32 column, s32 row, s32 screen, s32 priority);
-void DrawEntryOnScreenWithNullMatrix(void *entry, s32 column, s32 row, s32 screen, s32 priority);
+void DrawMatrixEntryOnScreen(OamSourceEntry *entry, s32 column, s32 row, s32 screen, s32 priority, void *matrix);
+void DrawEntriesOnScreen(OamSourceEntry *entries, s32 column, s32 row, s32 screen, s32 priority);
+void DrawEntryOnScreenWithNullMatrix(OamSourceEntry *entry, s32 column, s32 row, s32 screen, s32 priority);
 
 s32 GetScreenGap(void);
 

@@ -1,20 +1,23 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
+struct OamSourceEntry;
 typedef struct CellOneEntries {
-    /* 00 */ void *mStillEntries;
-    /* 04 */ void *mSecondFrameEntries;
-    /* 08 */ void *mThirdFrameEntries;
+    /* 00 */ OamSourceEntry *mStillEntries;
+    /* 04 */ OamSourceEntry *mSecondFrameEntries;
+    /* 08 */ OamSourceEntry *mThirdFrameEntries;
 } CellOneEntries;
 
-extern s32 gCellOneStillEntries[];
-extern s32 gCellOneThirdFrameEntries[];
+extern OamSourceEntry gCellOneStillEntries[];
+extern OamSourceEntry gCellOneThirdFrameEntries[];
 extern CellOneEntries gCellOneEntries;
-extern s32 gCellOneSecondFrameEntries[];
-extern s32 gTouchesRemaining3Entries[];
-extern s32 gTouchesRemaining4Entries[];
-extern s32 gTouchesRemaining2Entries[];
-extern s32 gTouchesRemaining0Entries[];
-extern s32 gTouchesRemaining1Entries[];
-extern void *gTouchesRemainingEntries[];
+extern OamSourceEntry gCellOneSecondFrameEntries[];
+extern OamSourceEntry gTouchesRemaining3Entries[];
+extern OamSourceEntry gTouchesRemaining4Entries[];
+extern OamSourceEntry gTouchesRemaining2Entries[];
+extern OamSourceEntry gTouchesRemaining0Entries[];
+extern OamSourceEntry gTouchesRemaining1Entries[];
+extern OamSourceEntry *gTouchesRemainingEntries[];

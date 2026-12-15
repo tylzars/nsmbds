@@ -76,12 +76,12 @@ u8 *gPieceFrameLengths[4] = {gPieceZoneFrameLengths, gPieceMovingFrameLengths, g
 s32 gPieceZoneSceneArchiveSlots[2] = {12, 47};
 
 KindTableRecord gPieceZoneSceneRecord = {{CreatePieceZoneScene, 344, 344}, 1, 8, gPieceZoneSceneArchiveSlots};
-void *gPieceEntries[24] = {gPieceEntry0,         gPieceEntry1,         gPieceEntry2,         gPieceEntry3,
-                           gPieceEntry4,         gPieceEntry5,         gPieceEntry6,         gPieceEntry7,
-                           gPieceEntry8,         gPieceEntry9,         gPieceEntry10,        gPieceEntry11,
-                           gPieceEntry12,        gPieceEntry13,        gPieceEntry14,        gPieceEntry15,
-                           gPieceEntry16,        gPieceEntry17,        gPieceEntry18,        gPieceEntry19,
-                           gPieceImage20Entries, gPieceImage21Entries, gPieceImage22Entries, gPieceImage23Entries};
+OamSourceEntry *gPieceEntries[24] = {
+    gPieceEntry0,         gPieceEntry1,         gPieceEntry2,         gPieceEntry3,        gPieceEntry4,
+    gPieceEntry5,         gPieceEntry6,         gPieceEntry7,         gPieceEntry8,        gPieceEntry9,
+    gPieceEntry10,        gPieceEntry11,        gPieceEntry12,        gPieceEntry13,       gPieceEntry14,
+    gPieceEntry15,        gPieceEntry16,        gPieceEntry17,        gPieceEntry18,       gPieceEntry19,
+    gPieceImage20Entries, gPieceImage21Entries, gPieceImage22Entries, gPieceImage23Entries};
 
 Process *CreatePieceZoneScene(void) {
     return new PieceZoneScene();

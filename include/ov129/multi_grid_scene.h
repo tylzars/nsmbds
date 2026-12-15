@@ -8,7 +8,8 @@
 #include "code_02072498.h"
 #include "code_0206f3bc.h"
 
-extern void *gMultiParticleEntries[];
+struct OamSourceEntry;
+extern OamSourceEntry *gMultiParticleEntries[];
 
 #define MULTI_GRID_STATE_SHOW_CELLS 1
 
@@ -70,7 +71,7 @@ public:
     /* 24 */ PlaneVector mTargetPos;
 };
 
-extern void *gMultiCellEntries[];
+extern OamSourceEntry *gMultiCellEntries[];
 
 extern u8 gMultiCellFlipEntryIndices[];
 

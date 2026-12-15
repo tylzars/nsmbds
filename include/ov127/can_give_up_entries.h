@@ -1,7 +1,9 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gCanGiveUpEntryTable[];
-extern s32 gCanGiveUpEntries[];
-extern s32 gNoGiveUpEntries[];
+extern OamSourceEntry *gCanGiveUpEntryTable[];
+extern OamSourceEntry gCanGiveUpEntries[];
+extern OamSourceEntry gNoGiveUpEntries[];

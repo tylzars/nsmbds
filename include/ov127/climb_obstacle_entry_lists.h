@@ -1,29 +1,32 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern s32 gObstacle23Entries[];
-extern s32 gObstacle22Entries[];
-extern s32 gObstacle21Entries[];
-extern s32 gObstacle20Entries[];
-extern s32 gObstacle19Entries[];
-extern s32 gObstacle18Entries[];
-extern s32 gObstacle17Entries[];
-extern s32 gObstacle16Entries[];
-extern s32 gObstacle15Entries[];
-extern s32 gObstacle14Entries[];
-extern s32 gObstacle13Entries[];
-extern s32 gObstacle12Entries[];
-extern s32 gObstacle11Entries[];
-extern s32 gObstacle10Entries[];
-extern s32 gObstacle9Entries[];
-extern s32 gObstacle8Entries[];
-extern s32 gObstacle7Entries[];
-extern s32 gObstacle6Entries[];
-extern s32 gObstacle5Entries[];
-extern s32 gObstacle4Entries[];
-extern s32 gObstacle3Entries[];
-extern s32 gObstacle2Entries[];
-extern s32 gObstacle1Entries[];
-extern s32 gObstacle0Entries[];
-extern void *gObstacleEntryLists[];
+struct OamSourceEntry;
+extern OamSourceEntry gObstacle23Entries[];
+extern OamSourceEntry gObstacle22Entries[];
+extern OamSourceEntry gObstacle21Entries[];
+extern OamSourceEntry gObstacle20Entries[];
+extern OamSourceEntry gObstacle19Entries[];
+extern OamSourceEntry gObstacle18Entries[];
+extern OamSourceEntry gObstacle17Entries[];
+extern OamSourceEntry gObstacle16Entries[];
+extern OamSourceEntry gObstacle15Entries[];
+extern OamSourceEntry gObstacle14Entries[];
+extern OamSourceEntry gObstacle13Entries[];
+extern OamSourceEntry gObstacle12Entries[];
+extern OamSourceEntry gObstacle11Entries[];
+extern OamSourceEntry gObstacle10Entries[];
+extern OamSourceEntry gObstacle9Entries[];
+extern OamSourceEntry gObstacle8Entries[];
+extern OamSourceEntry gObstacle7Entries[];
+extern OamSourceEntry gObstacle6Entries[];
+extern OamSourceEntry gObstacle5Entries[];
+extern OamSourceEntry gObstacle4Entries[];
+extern OamSourceEntry gObstacle3Entries[];
+extern OamSourceEntry gObstacle2Entries[];
+extern OamSourceEntry gObstacle1Entries[];
+extern OamSourceEntry gObstacle0Entries[];
+extern OamSourceEntry *gObstacleEntryLists[];

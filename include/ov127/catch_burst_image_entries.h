@@ -1,9 +1,12 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gCatchBurstImageEntries[];
-extern s32 gCatchBurstImage2Entries[];
-extern s32 gCatchBurstImage3Entries[];
-extern s32 gCatchBurstImage1Entries[];
-extern s32 gCatchBurstImage0Entries[];
+struct OamSourceEntry;
+extern OamSourceEntry *gCatchBurstImageEntries[];
+extern OamSourceEntry gCatchBurstImage2Entries[];
+extern OamSourceEntry gCatchBurstImage3Entries[];
+extern OamSourceEntry gCatchBurstImage1Entries[];
+extern OamSourceEntry gCatchBurstImage0Entries[];

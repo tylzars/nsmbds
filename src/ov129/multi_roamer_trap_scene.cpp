@@ -872,7 +872,7 @@ void MultiRoamerTrapScene::DrawRoamers() {
         if (mRoamers[roamerIndex].mIsVisible != 0) {
             u32 drawArgument;
             s32 pixelRow;
-            void *imagePtr;
+            OamSourceEntry *imagePtr;
             s32 blendFlag;
             u32 ownIndex;
             s32 trapperIndex;
@@ -893,7 +893,7 @@ void MultiRoamerTrapScene::DrawRoamers() {
             drawArgument = mRoamers[roamerIndex].mPriority;
             if (trapperIndex != ownIndex && mState == MULTI_ROAMER_TRAP_SCENE_STATE_DRAWING_AND_COUNTDOWN) {
                 if (mRoamers[roamerIndex].mState == MULTI_ROAMER_STATE_TIMER_THEN_ADD_BURST_AND_REMOVE) {
-                    imagePtr = *(void **) ((u32) gRoamerBurstImages + tableOffset);
+                    imagePtr = *(OamSourceEntry **) ((u32) gRoamerBurstImages + tableOffset);
                 }
             }
             AddOamEntriesWithScaleAndAngle(1, imagePtr, pixelColumn, pixelRow, -1, drawArgument, 0x1000, 0x1000, 0,

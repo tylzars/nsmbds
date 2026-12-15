@@ -1,3 +1,4 @@
+#include "main/sub_oam_entries.h"
 #include "ov129/data_ov129.h"
 #include "ov129/multi_ball_drifter_start_pos_entries.h"
 #include "ov129/multi_ball_scene.h"
@@ -27,11 +28,11 @@
 #include "code_02057ec0.h"
 #include "ov130/mgvs_sound_ids.h"
 
-void *gStartPosEntryPointer = gStartPosEntry;
-s32 gDrifterImage1[2] = {0x1fc00fc, -0xff7f};
-s32 gDrifterImage2[2] = {0x1fc00fc, -0xff7e};
-s32 gDrifterImage3[2] = {0x1fc00fc, -0xff7d};
-s32 gDrifterImage4[2] = {0x1fc00fc, -0xff7c};
-s32 gStartPosEntry[2] = {-0x7e0fff10, -0xe000};
-s32 gDrifterImage0[2] = {0x1fc00fc, -0xff80};
-void *gDrifterImages[5] = {gDrifterImage0, gDrifterImage1, gDrifterImage2, gDrifterImage3, gDrifterImage4};
+OamSourceEntry *gStartPosEntryPointer = gStartPosEntry;
+OamSourceEntry gDrifterImage1[1] = {{0x1fc00fc, 0xffff0081}};
+OamSourceEntry gDrifterImage2[1] = {{0x1fc00fc, 0xffff0082}};
+OamSourceEntry gDrifterImage3[1] = {{0x1fc00fc, 0xffff0083}};
+OamSourceEntry gDrifterImage4[1] = {{0x1fc00fc, 0xffff0084}};
+OamSourceEntry gStartPosEntry[1] = {{0x81f000f0, 0xffff2000}};
+OamSourceEntry gDrifterImage0[1] = {{0x1fc00fc, 0xffff0080}};
+OamSourceEntry *gDrifterImages[5] = {gDrifterImage0, gDrifterImage1, gDrifterImage2, gDrifterImage3, gDrifterImage4};

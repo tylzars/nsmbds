@@ -1,3 +1,4 @@
+#include "main/sub_oam_entries.h"
 #include "ov129/data_ov129.h"
 #include "ov129/board_placed_cell_marker_images.h"
 #include "ov129/board_scene.h"
@@ -26,8 +27,8 @@
 #include "code_02057b94.h"
 #include "code_02057ec0.h"
 
-s32 gPlacedCellMarkerFirstImage[2] = {0x41f800f8, -0x2d60};
-s32 gPlacedCellMarkerSecondImage[2] = {0x41f800f8, -0x1d5a};
+OamSourceEntry gPlacedCellMarkerFirstImage[1] = {{0x41f800f8, 0xffffd2a0}};
+OamSourceEntry gPlacedCellMarkerSecondImage[1] = {{0x41f800f8, 0xffffe2a6}};
 FrameSequenceTable gPlacedCellMarkerImage = {gPlacedCellMarkerRows, 2};
 FrameSequenceRow gPlacedCellMarkerRows[2] = {gPlacedCellMarkerFirstImage,  0x78, 0,
                                              gPlacedCellMarkerSecondImage, 0xc,  0};

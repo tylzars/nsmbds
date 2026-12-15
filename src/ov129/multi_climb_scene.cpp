@@ -637,7 +637,7 @@ void MultiClimbScene::DrawPlayersAndFollowers() {
                 s32 playerColumn = mPlayers[i].mPosX >> 12;
                 s32 playerLine = (mPlayers[i].mPosY - mScrollY) >> 12;
                 u8 imageId = gMultiPlayerSequenceImages[mPlayers[i].mImageSequence][mPlayers[i].mImageIndex];
-                void *imageEntry;
+                OamSourceEntry *imageEntry;
                 if (i == 0) {
                     imageEntry = gImageEntryTable0[imageId];
                 } else if (i == 1) {

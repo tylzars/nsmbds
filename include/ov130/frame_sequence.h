@@ -4,6 +4,7 @@
 #include "main/screen_oam.h"
 #include "code_0206b1a8.h"
 
+struct OamSourceEntry;
 struct NNSG3dResFileHeader;
 
 struct NNSG3dResMdl;
@@ -12,14 +13,15 @@ struct NNSG3dResTex;
 
 s32 FindOrAddMatrix(OamRecord *records, s32 *usedCountPointer, s32 *matrix);
 
-void AddOamEntriesToSecondList(void *entries, s32 anchorColumn, s32 anchorRow);
+void AddOamEntriesToSecondList(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow);
 
-void AddOamEntriesToSecondListEx(void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField, s32 lowerField);
+void AddOamEntriesToSecondListEx(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
+                                 s32 lowerField);
 
-OamRecord *AddOamEntryWithScaleAndAngle(s32 listIndex, void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
-                                        s32 lowerField, s32 scale, u16 angle);
+OamRecord *AddOamEntryWithScaleAndAngle(s32 listIndex, OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow,
+                                        s32 upperField, s32 lowerField, s32 scale, u16 angle);
 
-void AddOamEntryWithMatrix(s32 listIndex, void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
+void AddOamEntryWithMatrix(s32 listIndex, OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
                            s32 lowerField, void *matrix);
 
 static inline void WriteOamRecordWords(OamRecord *record, s32 column, s32 row, s32 lowerField, u32 entryM, u32 f,

@@ -1,11 +1,14 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gCloudOamEntriesByImageIndex[];
-extern s32 gCloudOamEntryOfImageIndex1[];
-extern s32 gCloudOamEntryOfImageIndex0[];
-extern s32 gOamEntryOfImageIndex2[];
-extern s32 gOamEntryOfImageIndex1[];
-extern s32 gOamEntryOfImageIndex0[];
-extern void *gOamEntriesByImageIndex[];
+struct OamSourceEntry;
+extern OamSourceEntry *gCloudOamEntriesByImageIndex[];
+extern OamSourceEntry gCloudOamEntryOfImageIndex1[];
+extern OamSourceEntry gCloudOamEntryOfImageIndex0[];
+extern OamSourceEntry gOamEntryOfImageIndex2[];
+extern OamSourceEntry gOamEntryOfImageIndex1[];
+extern OamSourceEntry gOamEntryOfImageIndex0[];
+extern OamSourceEntry *gOamEntriesByImageIndex[];

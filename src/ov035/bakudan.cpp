@@ -53,13 +53,13 @@ BOOL Bakudan::TryCreateModelsOrLocateTexture() {
     if (mBakudanNsbmdAndNsbca.TryInitModelAndAnm(modelFileData, animationFileData, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *patternFileData = FindSlotFileData(FILE_ENEMY_BAKUDAN_NSBTP);
+    NNSG3dResFileHeader *patternFileData = FindSlotFileData(FILE_ENEMY_BAKUDAN_NSBTP);
     if (((AnimationHolder *) &mBakudanNsbtp)
             ->InitAnimationObject(&mBakudanNsbmdAndNsbca.mRenderObject, patternFileData, 0,
                                   mBakudanNsbmdAndNsbca.mTextureResource) == 0) {
         return FALSE;
     }
-    *mBakudanNsbtp.mAnimationObject = 0;
+    mBakudanNsbtp.mAnimationObject->mFrame = 0;
     return TRUE;
 }
 

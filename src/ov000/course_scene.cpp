@@ -123,23 +123,23 @@ void CourseScene::DrawCounters() {
                 mCounterOffset += 2;
             }
         }
-        AddMainOamEntriesAtEntryPos(0, &gCoinDigitEntries, 0, 0, 0, 0, 0, NULL, 0, 0, mCounterOffset);
-        AddMainOamEntriesAtEntryPos(1, &gSecondsDigitEntries, 0, 0, 0, 0, 0, NULL, 0, 0, mCounterOffset);
+        AddMainOamEntriesAtEntryPos(0, gCoinDigitEntries, 0, 0, 0, 0, 0, NULL, 0, 0, mCounterOffset);
+        AddMainOamEntriesAtEntryPos(1, gSecondsDigitEntries, 0, 0, 0, 0, 0, NULL, 0, 0, mCounterOffset);
         return;
     }
     if (gNodeKind != 23) {
         return;
     }
     s32 entryIndex;
-    void *entries;
+    OamSourceEntry *entries;
     if (gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) {
         entryIndex = 6;
-        entries = &gCourseValueSkipCountEntries;
+        entries = gCourseValueSkipCountEntries;
     } else if (mDisplayedValue < 100) {
-        entries = &gCourseValueTwoDigitEntries;
+        entries = gCourseValueTwoDigitEntries;
         entryIndex = 2;
     } else {
-        entries = &gCourseValueThreeDigitEntries;
+        entries = gCourseValueThreeDigitEntries;
         entryIndex = 2;
     }
     AddMainOamEntriesAtEntryPos(entryIndex, entries, 0, 0, 0, 0, 0, NULL, 0, 0, 0);

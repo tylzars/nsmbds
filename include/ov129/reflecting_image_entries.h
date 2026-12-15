@@ -1,8 +1,11 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gReflectingImageEntriesPointer;
+struct OamSourceEntry;
+extern OamSourceEntry *gReflectingImageEntriesPointer;
 
 // code_02120bcc_ov129
-extern s32 gReflectingImageEntries[];
+extern OamSourceEntry gReflectingImageEntries[];

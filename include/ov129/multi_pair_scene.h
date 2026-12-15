@@ -6,6 +6,7 @@
 #include "ov129/pen_markers.h"
 #include "ov129/player_cycle.h"
 
+struct OamSourceEntry;
 struct KindTableRecord;
 
 #define MULTI_PAIR_STATE_SETUP_CARDS 0
@@ -80,7 +81,7 @@ extern MultiPairSceneIndexFn gMultiPairCardStateAdvanceFuncs[];
 extern MultiPairSceneVoidNoArgFn gMultiPairResultStepAdvanceFuncs[];
 extern MultiPairSceneVoidNoArgFn gMultiPairStateAdvanceFuncs[];
 extern MultiPairSceneVoidNoArgFn gMultiPairDealStepAdvanceFuncs[];
-extern void *gMultiCardImages[];
+extern OamSourceEntry *gMultiCardImages[];
 extern const s32 gMultiThirdRowEndCounts[];
 extern const s32 gMultiFourthRowEndCounts[];
 extern const s32 gMultiFirstRowEndCounts[];

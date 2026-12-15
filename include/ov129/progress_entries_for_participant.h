@@ -1,12 +1,15 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gProgressEntriesByParticipant[];
+struct OamSourceEntry;
+extern OamSourceEntry *gProgressEntriesByParticipant[];
 
 // code_0211ea18_ov129
-extern s32 gProgressEntriesForParticipant3[];
+extern OamSourceEntry gProgressEntriesForParticipant3[];
 
-extern s32 gProgressEntriesForParticipant2[];
-extern s32 gProgressEntriesForParticipant1[];
-extern s32 gProgressEntriesForParticipant0[];
+extern OamSourceEntry gProgressEntriesForParticipant2[];
+extern OamSourceEntry gProgressEntriesForParticipant1[];
+extern OamSourceEntry gProgressEntriesForParticipant0[];

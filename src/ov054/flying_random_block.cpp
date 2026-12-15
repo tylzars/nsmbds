@@ -70,7 +70,7 @@ BOOL FlyingRandomBlock::TryCreateModelsOrLocateTexture() {
     if (mPataBlockNsbmdAndNsbca.TryInitModelAndAnm(nsbmdFileData, nsbcaFileData, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *nsbtpFileData = FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBTP);
+    NNSG3dResFileHeader *nsbtpFileData = FindSlotFileData(FILE_ENEMY_PATA_BLOCK_NSBTP);
     if (((AnimationHolder *) &mPataBlockNsbtp)
             ->InitAnimationObject(&mPataBlockNsbmdAndNsbca.mRenderObject, nsbtpFileData, 0,
                                   mPataBlockNsbmdAndNsbca.mTextureResource) == 0) {
@@ -289,7 +289,7 @@ s32 FlyingRandomBlock::TryInitOnCreate() {
     if (TryCreateFittedHeap(0x80, gProcessHeap) == 0) {
         return 0;
     }
-    *mPataBlockNsbtp.mHolder.mAnimationObject = 0x1000;
+    mPataBlockNsbtp.mHolder.mAnimationObject->mFrame = 0x1000;
     if (((mCreationParam >> 12) & 0xf) == 2) {
         mSavedVelocityX = 0;
         mVelocity.x = 0;

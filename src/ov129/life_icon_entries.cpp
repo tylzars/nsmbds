@@ -1,3 +1,4 @@
+#include "main/sub_oam_entries.h"
 #include "ov129/data_ov129.h"
 #include "ov129/life_icon_entries.h"
 #include "ov129/multi_dragged_actor_scene.h"
@@ -21,8 +22,8 @@
 #include "code_02057ec0.h"
 #include "ov127/data_ov127.h"
 
-s32 gLifeIcon0Entries[2] = {-0x7e077f18, -0xffe6};
-s32 gLifeIcon1Entries[2] = {-0x7e077f18, -0xbfe6};
-s32 gLifeIcon2Entries[2] = {-0x7e077f18, -0xcfe6};
-s32 gLifeIcon3Entries[2] = {-0x7e077f18, -0xdfe6};
-void *gLifeIconEntryLists[4] = {gLifeIcon0Entries, gLifeIcon1Entries, gLifeIcon2Entries, gLifeIcon3Entries};
+OamSourceEntry gLifeIcon0Entries[1] = {{0x81f880e8, 0xffff001a}};
+OamSourceEntry gLifeIcon1Entries[1] = {{0x81f880e8, 0xffff401a}};
+OamSourceEntry gLifeIcon2Entries[1] = {{0x81f880e8, 0xffff301a}};
+OamSourceEntry gLifeIcon3Entries[1] = {{0x81f880e8, 0xffff201a}};
+OamSourceEntry *gLifeIconEntryLists[4] = {gLifeIcon0Entries, gLifeIcon1Entries, gLifeIcon2Entries, gLifeIcon3Entries};

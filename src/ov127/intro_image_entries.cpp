@@ -1,6 +1,7 @@
+#include "main/sub_oam_entries.h"
 #include "ov127/data_ov127.h"
 #include "ov127/intro_image_entries.h"
 
-void *gIntroImageEntriesPointer = gIntroImageEntries;
-s32 gIntroImageEntries[12] = {-0x7e077ff8, 0x2149, -0x7e077fd8, 0x214b, 0x41f80048,  0x21cb,
-                              -0x7e077f18, 0x2149, -0x7e077f38, 0x2149, -0x7e077f58, -0xdeb7};
+OamSourceEntry *gIntroImageEntriesPointer = gIntroImageEntries;
+OamSourceEntry gIntroImageEntries[6] = {{0x81f88008, 0x2149}, {0x81f88028, 0x214b}, {0x41f80048, 0x21cb},
+                                        {0x81f880e8, 0x2149}, {0x81f880c8, 0x2149}, {0x81f880a8, 0xffff2149}};

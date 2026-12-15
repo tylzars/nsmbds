@@ -1,6 +1,9 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gTokenEntriesPointer;
-extern s32 gTokenEntries[];
+struct OamSourceEntry;
+extern OamSourceEntry *gTokenEntriesPointer;
+extern OamSourceEntry gTokenEntries[];

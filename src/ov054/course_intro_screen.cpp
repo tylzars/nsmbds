@@ -52,7 +52,7 @@ ProcessKind gCourseIntroScreenKind = {CreateCourseIntroScreen, 0xd, 0x14};
 OamSourceEntry *gDigitEntries[10] = {&gDigit0Entry, &gDigit1Entry, &gDigit2Entry, &gDigit3Entry, &gDigit4Entry,
                                      &gDigit5Entry, &gDigit6Entry, &gDigit7Entry, &gDigit8Entry, &gDigit9Entry};
 
-void *gCourseIntroEntriesByNodeKind[24] = {
+OamSourceEntry *gCourseIntroEntriesByNodeKind[24] = {
     gCourseIntroEntriesByNodeKind0,  gCourseIntroEntriesByNodeKind1,  gCourseIntroEntriesByNodeKind2,
     gCourseIntroEntriesByNodeKind3,  gCourseIntroEntriesByNodeKind4,  gCourseIntroEntriesByNodeKind5,
     gCourseIntroEntriesByNodeKind6,  gCourseIntroEntriesByNodeKind7,  gCourseIntroEntriesByNodeKind8,
@@ -154,24 +154,24 @@ s32 CourseIntroScreen::Release() {
 void CourseIntroScreen::NotifyEndRequested() {}
 
 s32 CourseIntroScreen::DrawObject() {
-    CourseIntroOamEntry entryCopy;
+    OamSourceEntry entryCopy[7];
     AddMainOamEntriesAtEntryPos(30, gCourseIntroEntriesByWorld[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     AddMainOamEntriesAtEntryPos(31, gCourseIntroEntriesByNodeKind[gNodeKind], 0, 0, 0, 0, 0, NULL, 0, 0, 0);
-    AddMainOamEntriesAtEntryPos(29, &gFileTableSlot2Tables0Entry26, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(29, gFileTableSlot2Tables0Entry26, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     OamSourceEntry *baseEntry = gCourseIntroEntriesDefault;
     if (GetSlotCharacter(0) == 1) {
         baseEntry = gCourseIntroEntriesCharacterOne;
     }
     s32 number = GetSlotLivesRemaining(0);
     s32 tensDigit = number / 10;
-    MI_CpuCopy8(baseEntry, &entryCopy, sizeof(CourseIntroOamEntry));
-    entryCopy.mUnk_04 = gDigitEntries[number % 10]->mT;
+    MI_CpuCopy8(baseEntry, entryCopy, sizeof(entryCopy));
+    entryCopy[0].mTh = gDigitEntries[number % 10]->mT;
     if (tensDigit > 0) {
-        entryCopy.mUnk_0c = gDigitEntries[tensDigit]->mT;
+        entryCopy[1].mTh = gDigitEntries[tensDigit]->mT;
     } else {
-        entryCopy.mUnk_0a = 0x100;
+        entryCopy[1].mXh = 0x100;
     }
-    AddMainOamEntriesAtEntryPos(32, &entryCopy, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
+    AddMainOamEntriesAtEntryPos(32, entryCopy, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     return 1;
 }
 

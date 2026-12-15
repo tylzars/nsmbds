@@ -779,12 +779,12 @@ WorldMapNodeRevealPosition gWorld2NodePositionsAndReveals[20] = {
     {{{0x0, 0x0, 0x0, 0x0}, {0x0, 0x0, 0x0, 0x0}}, {0, 0}, 0x220, 0x12, 0x40}};
 WorldMapNodeExit gWorld8Node1Exits[3] = {{0x0, 0x0, 0x43}, {0x2, 0x1, 0x1}, {0xff}};
 u8 gWorld3ScriptPair1[16] = {0x15, 0x18, 5, 0x20, 6, 0, 7, 0, 8, 0, 9, 0, 0x16, 6, 0xff};
-void *gStoredPowerSourceEntries[6] = {0,
-                                      &gStoredPowerSourceEntries1,
-                                      &gStoredPowerSourceEntries2,
-                                      &gStoredPowerSourceEntries3,
-                                      &gStoredPowerSourceEntries4,
-                                      &gStoredPowerSourceEntries5};
+OamSourceEntry *gStoredPowerSourceEntries[6] = {0,
+                                                &gStoredPowerSourceEntries1,
+                                                &gStoredPowerSourceEntries2,
+                                                &gStoredPowerSourceEntries3,
+                                                &gStoredPowerSourceEntries4,
+                                                &gStoredPowerSourceEntries5};
 WorldMapNodePosition gWorld7KinokoPositions[7] = {{0, -0x120000, 0, -0x1c000},
                                                   {11, -0xe0000, 0, -0x5c000},
                                                   {12, -0x60000, 0, -0x5c000},
@@ -987,7 +987,7 @@ WorldMapNodeExit gWorld8Node13Exits[2] = {{0x5, 0xc, 0x41}, {0xff, 0x0, 0x0}};
 WorldMapNodeExit gWorld7Node1Exits[4] = {{0x0, 0x0, 0x43}, {0x2, 0x1, 0x1}, {0xb, 0xa, 0x2}, {0xff}};
 WorldMapNodeExit gWorld7Node3Exits[4] = {{0x2, 0x2, 0x43}, {0x4, 0x3, 0x1}, {0xc, 0xb, 0x2}, {0xff}};
 WorldMapNodeExit gWorld3Node3Exits[4] = {{0x2, 0x2, 0x42}, {0x4, 0x3, 0x1}, {0xb, 0xc, 0x40}, {0xff}};
-void *gWorldMapOamEntries[24] = {
+OamSourceEntry *gWorldMapOamEntries[24] = {
     &gWorldMapOamEntries0,  gWorldMapOamEntries1,      gWorldMapOamEntries2,      gWorldMapOamEntries3,
     gWorldMapOamEntries4,   gWorldMapOamEntries5,      gWorldMapOamEntries6,      gWorldMapOamEntries7,
     gWorldMapOamEntries8,   gWorldMapOamEntries9,      gWorldMapOamEntries10,     gWorldMapOamEntries11,
@@ -1756,15 +1756,15 @@ s32 WorldMapScene::DrawObject() {
     }
     if (gDisplayedValueDrawMode != 0) {
         s32 valueEntryIdx;
-        void *valueEntries;
+        OamSourceEntry *valueEntries;
         if ((gSaveCache.mProgressFlags & SLOT_SAVE_PROGRESS_FLAG_SKIP_DISPLAYED_VALUE_COUNT) != 0) {
             valueEntryIdx = 12;
             valueEntries = gWorldMapValueSkipCountEntries;
         } else if (mDisplayedValue < 100) {
-            valueEntries = &gWorldMapValueTwoDigitEntries;
+            valueEntries = gWorldMapValueTwoDigitEntries;
             valueEntryIdx = 6;
         } else {
-            valueEntries = &gWorldMapValueThreeDigitEntries;
+            valueEntries = gWorldMapValueThreeDigitEntries;
             valueEntryIdx = 6;
         }
         if (gDisplayedValueDrawMode == 2) {
@@ -1795,7 +1795,7 @@ s32 WorldMapScene::DrawObject() {
             AddMainOamEntriesAtEntryPos(10, &gWorldMapPulseOamEntry, 0, 0, 0, &mDrawScale, 0, NULL, 0, 0, 0);
         }
     }
-    void *storedPowerEntry = gStoredPowerSourceEntries[GetSlotStoredPower(currentSlot)];
+    OamSourceEntry *storedPowerEntry = gStoredPowerSourceEntries[GetSlotStoredPower(currentSlot)];
     if (storedPowerEntry != NULL) {
         AddMainOamEntriesAtEntryPos(7, storedPowerEntry, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     }

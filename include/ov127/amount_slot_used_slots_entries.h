@@ -1,8 +1,11 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern s32 gUsedSlots0Entries[];
-extern s32 gUsedSlots1Entries[];
-extern void *gUsedSlotsEntries[];
-extern s32 gUsedSlots2Entries[];
+struct OamSourceEntry;
+extern OamSourceEntry gUsedSlots0Entries[];
+extern OamSourceEntry gUsedSlots1Entries[];
+extern OamSourceEntry *gUsedSlotsEntries[];
+extern OamSourceEntry gUsedSlots2Entries[];

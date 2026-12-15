@@ -6,22 +6,23 @@
 #include "main/byte_exchange.h"
 #include "main/emitter_managers.h"
 
+struct OamSourceEntry;
 extern s32 gFallOutsRemainingBySide[2];
-extern void *gLocalMarkerEntries[];
-extern void *gRankEntries[];
+extern OamSourceEntry *gLocalMarkerEntries[];
+extern OamSourceEntry *gRankEntries[];
 extern const Vec3 gObjectDrawScale;
 
 typedef struct EntryListPair {
-    /* 00 */ void *mFirstEntries;
-    /* 04 */ void *mSecondEntries;
+    /* 00 */ OamSourceEntry *mFirstEntries;
+    /* 04 */ OamSourceEntry *mSecondEntries;
 } EntryListPair;
 
 extern EntryListPair gEntryListPair;
 
 typedef struct EntryListTriple {
-    /* 00 */ void *mFirstEntries;
-    /* 04 */ void *mSecondEntries;
-    /* 08 */ void *mThirdEntries;
+    /* 00 */ OamSourceEntry *mFirstEntries;
+    /* 04 */ OamSourceEntry *mSecondEntries;
+    /* 08 */ OamSourceEntry *mThirdEntries;
 } EntryListTriple;
 
 extern EntryListTriple gEntryListTriple;
@@ -656,7 +657,7 @@ extern MultiPieceZoneSceneIndexFn gPieceStateFuncs[];
 extern MultiPieceZoneSceneVoidNoArgFn gPieceGameStateFuncs[];
 extern u8 *gSideZeroImageIndices[];
 extern u8 *gSideOneImageIndices[];
-extern void *gPieceImageTable[];
+extern OamSourceEntry *gPieceImageTable[];
 
 BOOL SetLowMusicTargetBigStepFlagOn(void);
 
@@ -845,12 +846,12 @@ extern const u16 *gTileCycleFrameCounts[];
 extern const u8 gPaletteCycleOrder[];
 extern const void *gPaletteTable[];
 extern const u16 gPaletteCycleFrameCounts[];
-extern void *gBallImageTable[];
-extern void *gShadowEntry;
+extern OamSourceEntry *gBallImageTable[];
+extern OamSourceEntry *gShadowEntry;
 extern PaddleBallSceneIndexFn gBallStepFuncs[];
 extern PaddleBallSceneIndexFn gPaddleStateFuncs[];
 extern PaddleBallSceneIndexFn gBallStateFuncs[];
-extern void *gPaddleEntries[];
+extern OamSourceEntry *gPaddleEntries[];
 extern u8 *gSecondSetImageIndices[];
 extern u8 *gFirstSetImageIndices[];
 extern u8 *gBallImageFrameCountsByGroup[];
@@ -1173,7 +1174,7 @@ extern u8 gIsCharacterIndicatorShown;
 extern u16 gCharacterIndicatorAngle;
 extern MultiCharacter *gCharacters;
 extern NNSG3dResFileHeader *gCharacterStruggleAnm;
-extern s32 *gIndicator;
+extern OamSourceEntry *gIndicator;
 extern void (*gFallOutCallback)(MultiCharacter *character);
 extern NNSG3dResFileHeader *gCharacterJumpAnm;
 extern NNSG3dResFileHeader *gCharacterRollJumpAnm;
@@ -1224,15 +1225,15 @@ class MultiChainScene;
 
 typedef void (MultiChainScene::*MultiChainSceneFn)();
 
-extern void *gRiseSwayMarkerEntries[];
-extern void *gIconEntryLists[];
+extern OamSourceEntry *gRiseSwayMarkerEntries[];
+extern OamSourceEntry *gIconEntryLists[];
 extern const s16 gMultiMoveKindByLatestValue[];
 extern const s32 gMultiChainCountByLatestValue[];
 extern u16 gUnreadMultiChainExecuteSum;
 extern u16 gMultiSharedAppearanceBits;
 extern u16 gMultiSharedAppearanceIndices[];
 extern u16 gMultiAppearanceByIndex[];
-extern void *gMultiSegmentImages[];
+extern OamSourceEntry *gMultiSegmentImages[];
 
 struct OamRecord;
 
@@ -1253,11 +1254,11 @@ extern AnimationFile gObjectFallOutAnmFile;
 extern AnimationFile gObjectRisingAnmFile;
 extern ModelFile gObjectModelFile;
 extern s32 gPlayerOrderIndex;
-extern void *gMultiPieceImages[];
-extern void *gMultiBallEntryLists[];
-extern void *gSelectedLevelEntries[];
-extern void *gCardImageEntryLists[];
-extern void *gMultiDigitGlyphEntryLists[];
+extern OamSourceEntry *gMultiPieceImages[];
+extern OamSourceEntry *gMultiBallEntryLists[];
+extern OamSourceEntry *gSelectedLevelEntries[];
+extern OamSourceEntry *gCardImageEntryLists[];
+extern OamSourceEntry *gMultiDigitGlyphEntryLists[];
 extern u16 gCurrentCameraIndex;
 
 void ResetVramAllocators(void);
@@ -1270,20 +1271,22 @@ void RemoveButtonsOfKind(s32 kind);
 void DisableAllVramBanks(void);
 void ClearBgScrolls(void);
 void ResetButtonsParticlesAndTileSlots(void);
-void DrawEntryOnScreenWithNullMatrix(void *entry, s32 column, s32 row, s32 screen, s32 priority);
+void DrawEntryOnScreenWithNullMatrix(OamSourceEntry *entry, s32 column, s32 row, s32 screen, s32 priority);
 
-OamRecord *DrawScaledEntryByRow(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, s32 scale, u16 angle);
+OamRecord *DrawScaledEntryByRow(OamSourceEntry *entry, s32 column, s32 row, s32 paletteBank, s32 priority, s32 scale,
+                                u16 angle);
 
-void AddOamEntriesToSecondList(void *entries, s32 anchorColumn, s32 anchorRow);
-void AddOamEntriesToSecondListEx(void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField, s32 lowerField);
-void DrawMatrixEntryOnScreen(void *entry, s32 column, s32 row, s32 screen, s32 priority, void *matrix);
-void DrawEntriesOnScreen(void *entries, s32 column, s32 row, s32 screen, s32 priority);
-void DrawMatrixEntryOnLowerAsIs(void *entry, s32 column, s32 row, void *matrix);
+void AddOamEntriesToSecondList(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow);
+void AddOamEntriesToSecondListEx(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
+                                 s32 lowerField);
+void DrawMatrixEntryOnScreen(OamSourceEntry *entry, s32 column, s32 row, s32 screen, s32 priority, void *matrix);
+void DrawEntriesOnScreen(OamSourceEntry *entries, s32 column, s32 row, s32 screen, s32 priority);
+void DrawMatrixEntryOnLowerAsIs(OamSourceEntry *entry, s32 column, s32 row, void *matrix);
 
-extern void *gCardHandSceneEntryTable[];
-extern void *gCardHandPlayerEntryPointer;
+extern OamSourceEntry *gCardHandSceneEntryTable[];
+extern OamSourceEntry *gCardHandPlayerEntryPointer;
 
-void DrawMatrixEntryOnUpperAsIs(void *entry, s32 column, s32 row, void *matrix);
+void DrawMatrixEntryOnUpperAsIs(OamSourceEntry *entry, s32 column, s32 row, void *matrix);
 
 s32 SetLowMusicTargetSmallStepFlagOff(void);
 s32 CountPlayingSeqsOfPlayerOne(void);
@@ -1302,8 +1305,8 @@ u32 AllocPaletteVramOffset(u32 size, u32 fromStart);
 void OpenButton(s32 kind, s32 column, s32 row, s32 screen, s32 priority, s16 entranceStyle);
 void SetScreenGap(s32 gap);
 
-extern void *gUpperWrongFigureImages[];
-extern void *gLowerWrongFigureImages[];
+extern OamSourceEntry *gUpperWrongFigureImages[];
+extern OamSourceEntry *gLowerWrongFigureImages[];
 
 void StopSeqsOfFivePlayers(s32 frameCount);
 void StartSound2(s32 soundId);
@@ -1322,8 +1325,8 @@ void StartParkedFloaterFromLateRecords(void);
 void ClearScoreAndStartFloaters(void *a, s32 layoutIndex);
 
 extern s32 gIsPressEnabled;
-extern void *gRegionJAndGiveUpEntryTable[];
+extern OamSourceEntry *gRegionJAndGiveUpEntryTable[];
 
 s32 GetScreenGap(void);
 
-void DrawMatrixEntryOnBothPaletteOnly(void *entry, s32 column, s32 row, s32 paletteBank, void *matrix);
+void DrawMatrixEntryOnBothPaletteOnly(OamSourceEntry *entry, s32 column, s32 row, s32 paletteBank, void *matrix);

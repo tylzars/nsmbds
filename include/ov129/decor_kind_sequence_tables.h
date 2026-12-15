@@ -1,20 +1,22 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
 struct FrameSequenceTable;
 
-extern void *gDecorKind0To2Image;
+extern OamSourceEntry *gDecorKind0To2Image;
 
 // code_0211e64c_ov129
-extern s32 gDecorKind0To2Entries[];
+extern OamSourceEntry gDecorKind0To2Entries[];
 
-extern s32 gSecondSequenceTableFrame5Image[];
-extern s32 gFirstSequenceTableFrame5Image[];
+extern OamSourceEntry gSecondSequenceTableFrame5Image[];
+extern OamSourceEntry gFirstSequenceTableFrame5Image[];
 extern FrameSequenceTable gFirstAndSecondSequenceTables[2];
-extern s32 gFirstSequenceTableFrame4Image[];
-extern s32 gSecondSequenceTableFrame3Image[];
-extern s32 gSecondSequenceTableFrame4Image[];
-extern s32 gFirstSequenceTableFrame3Image[];
-extern s32 gSecondSequenceTableFrame0Image[];
-extern s32 gSecondSequenceTableFrame1Image[];
+extern OamSourceEntry gFirstSequenceTableFrame4Image[];
+extern OamSourceEntry gSecondSequenceTableFrame3Image[];
+extern OamSourceEntry gSecondSequenceTableFrame4Image[];
+extern OamSourceEntry gFirstSequenceTableFrame3Image[];
+extern OamSourceEntry gSecondSequenceTableFrame0Image[];
+extern OamSourceEntry gSecondSequenceTableFrame1Image[];

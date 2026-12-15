@@ -533,7 +533,7 @@ void CardHandScene::DrawResultLinesAndNet() {
     DrawEntriesOnLower(gAfterLinesEntries, 128, lineRow - 10, -1, -1);
     DrawMultiEntryList2(144, lineRow + 4, -1, -1);
     s32 netAmount = mLocalNetAmount;
-    void *signEntry = gMultiEntryLists[10];
+    OamSourceEntry *signEntry = gMultiEntryLists[10];
     if (netAmount < 0) {
         netAmount = -netAmount;
         signEntry = gMultiEntryLists[16];
@@ -567,7 +567,7 @@ void CardHandScene::DrawNetAmountsByPlayer() {
             }
             s32 entryRow = ComputePlayerEntryPosY(i) / 4096 + 16;
             DrawMultiEntryList2(200, entryRow, -1, -1);
-            void *signEntry = gMultiEntryLists[10];
+            OamSourceEntry *signEntry = gMultiEntryLists[10];
             if (netAmount < 0) {
                 netAmount = -netAmount;
                 signEntry = gMultiEntryLists[16];

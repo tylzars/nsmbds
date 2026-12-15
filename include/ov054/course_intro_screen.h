@@ -5,6 +5,7 @@
 #include "ov010/model_object.h"
 #include "main/second_startup_screen.h"
 
+struct OamSourceEntry;
 class Process;
 
 struct ProcessKind;
@@ -94,18 +95,9 @@ public:
     /* 535 */ u8 pad_535[3];
 };
 
-struct CourseIntroOamEntry {
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ u16 mUnk_04 : 10;
-    /* 06 */ u8 pad_06[4];
-    /* 0a */ u16 mUnk_0a : 9;
-    /* 0c */ u16 mUnk_0c : 10;
-    /* 0e */ u8 pad_0e[0x2a];
-};
-
 extern OamSourceEntry *gDigitEntries[];
-extern void *gCourseIntroEntriesByNodeKind[];
-extern void *gCourseIntroEntriesByWorld[];
+extern OamSourceEntry *gCourseIntroEntriesByNodeKind[];
+extern OamSourceEntry *gCourseIntroEntriesByWorld[];
 extern BoundsRecord gRedCoinBoundsRecord;
 extern u16 gCourseIntroSubBgPalette[];
 extern u16 gCourseIntroMainBgPalette[];

@@ -1,3 +1,4 @@
+#include "main/sub_oam_entries.h"
 #include "ov129/data_ov129.h"
 #include "ov129/supply_sequence_images.h"
 #include "ov129/multi_missile_scene.h"
@@ -17,7 +18,7 @@
 #include "code_02057b94.h"
 #include "code_02057ec0.h"
 
-s32 gSupplySequenceSecondImage[2] = {-0x7e0fff10, -0xaf67};
-s32 gSupplySequenceFirstImage[2] = {-0x7e13ff0c, -0xaf67};
+OamSourceEntry gSupplySequenceSecondImage[1] = {{0x81f000f0, 0xffff5099}};
+OamSourceEntry gSupplySequenceFirstImage[1] = {{0x81ec00f4, 0xffff5099}};
 FrameSequenceTable gSupplySequenceTable = {gSupplySequenceRows, 2};
 FrameSequenceRow gSupplySequenceRows[2] = {gSupplySequenceFirstImage, 0x1e, 0, gSupplySequenceSecondImage, 0x1e, 0};

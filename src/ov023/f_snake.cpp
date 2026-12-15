@@ -62,7 +62,7 @@ BOOL FSnake::TryCreateModelsOrLocateTexture() {
                                   mFSnakeNsbmd.mTextureResource) == 0) {
         return FALSE;
     }
-    *mFSnakeNsbtp.mAnimationObject = 0;
+    mFSnakeNsbtp.mAnimationObject->mFrame = 0;
     if (mFBodyNsbmd.InitModelRenderObject(FindSlotFileData(FILE_ENEMY_F_BODY_NSBMD), 0, 0) == 0) {
         return FALSE;
     }
@@ -71,7 +71,7 @@ BOOL FSnake::TryCreateModelsOrLocateTexture() {
                                   mFBodyNsbmd.mTextureResource) == 0) {
         return FALSE;
     }
-    *mFBodyNsbtp.mAnimationObject = 0;
+    mFBodyNsbtp.mAnimationObject->mFrame = 0;
     return TRUE;
 }
 
@@ -309,8 +309,8 @@ BOOL FSnake::AdvanceNormalState() {
     UpdateRotationToNearest();
     mPatternFrames = mPatternFrames + 1;
     s32 patternFrame = (mPatternFrames & 7) << 12;
-    *mFSnakeNsbtp.mAnimationObject = patternFrame;
-    *mFBodyNsbtp.mAnimationObject = patternFrame;
+    mFSnakeNsbtp.mAnimationObject->mFrame = patternFrame;
+    mFBodyNsbtp.mAnimationObject->mFrame = patternFrame;
     UpdateTrail();
     ResetTrailColliderContacts();
     return TRUE;

@@ -1,19 +1,22 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern s32 gRoamerNotMovingRightImage6Entries[];
-extern s32 gRoamerMovingRightImage6Entries[];
-extern s32 gRoamerMovingRightImage1Entries[];
-extern s32 gRoamerMovingRightImage2Entries[];
-extern s32 gRoamerNotMovingRightImage1Entries[];
-extern s32 gRoamerNotMovingRightImage2Entries[];
-extern s32 gRoamerMovingRightImage0Entries[];
-extern s32 gRoamerNotMovingRightImage0Entries[];
-extern s32 gRoamerNotMovingRightImage4Entries[];
-extern s32 gRoamerMovingRightImage4Entries[];
-extern s32 gRoamerNotMovingRightImage3Entries[];
-extern s32 gRoamerNotMovingRightImage5Entries[];
-extern s32 gRoamerMovingRightImage5Entries[];
-extern s32 gRoamerMovingRightImage3Entries[];
-extern void *gRoamerEntriesByDirectionAndImage[];
+struct OamSourceEntry;
+extern OamSourceEntry gRoamerNotMovingRightImage6Entries[];
+extern OamSourceEntry gRoamerMovingRightImage6Entries[];
+extern OamSourceEntry gRoamerMovingRightImage1Entries[];
+extern OamSourceEntry gRoamerMovingRightImage2Entries[];
+extern OamSourceEntry gRoamerNotMovingRightImage1Entries[];
+extern OamSourceEntry gRoamerNotMovingRightImage2Entries[];
+extern OamSourceEntry gRoamerMovingRightImage0Entries[];
+extern OamSourceEntry gRoamerNotMovingRightImage0Entries[];
+extern OamSourceEntry gRoamerNotMovingRightImage4Entries[];
+extern OamSourceEntry gRoamerMovingRightImage4Entries[];
+extern OamSourceEntry gRoamerNotMovingRightImage3Entries[];
+extern OamSourceEntry gRoamerNotMovingRightImage5Entries[];
+extern OamSourceEntry gRoamerMovingRightImage5Entries[];
+extern OamSourceEntry gRoamerMovingRightImage3Entries[];
+extern OamSourceEntry *gRoamerEntriesByDirectionAndImage[];

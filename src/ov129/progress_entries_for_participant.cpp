@@ -1,3 +1,4 @@
+#include "main/sub_oam_entries.h"
 #include "ov129/data_ov129.h"
 #include "ov129/progress_entries_for_participant.h"
 #include "ov129/multi_ball_scene.h"
@@ -27,9 +28,9 @@
 #include "code_02057ec0.h"
 #include "ov130/mgvs_sound_ids.h"
 
-s32 gProgressEntriesForParticipant0[2] = {0x41f800f8, -0xdfae};
-s32 gProgressEntriesForParticipant1[2] = {0x41f800f8, -0xffae};
-s32 gProgressEntriesForParticipant2[2] = {0x41f800f8, -0x9fae};
-s32 gProgressEntriesForParticipant3[2] = {0x41f800f8, -0xcfae};
-void *gProgressEntriesByParticipant[4] = {gProgressEntriesForParticipant0, gProgressEntriesForParticipant1,
-                                          gProgressEntriesForParticipant2, gProgressEntriesForParticipant3};
+OamSourceEntry gProgressEntriesForParticipant0[1] = {{0x41f800f8, 0xffff2052}};
+OamSourceEntry gProgressEntriesForParticipant1[1] = {{0x41f800f8, 0xffff0052}};
+OamSourceEntry gProgressEntriesForParticipant2[1] = {{0x41f800f8, 0xffff6052}};
+OamSourceEntry gProgressEntriesForParticipant3[1] = {{0x41f800f8, 0xffff3052}};
+OamSourceEntry *gProgressEntriesByParticipant[4] = {gProgressEntriesForParticipant0, gProgressEntriesForParticipant1,
+                                                    gProgressEntriesForParticipant2, gProgressEntriesForParticipant3};

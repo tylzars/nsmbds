@@ -77,7 +77,7 @@ u8 *gSecondSetImageIndices[5] = {gSecondSetMovingImageIndices, gSecondSetImageIn
                                  gSecondSetImageIndicesOfGroup2, gSecondSetRemovalImageIndices,
                                  gSecondSetMissedImageIndices};
 u8 gFirstSetMovingImageIndices[4] = {0, 1, 0, 0};
-void *gBallImageTable[48] = {
+OamSourceEntry *gBallImageTable[48] = {
     gBallImage0,          gBallImage1,          gBallImage2,          gBallImage3,          gPieceEntry4,
     gPieceEntry5,         gPieceEntry6,         gPieceEntry7,         gPieceEntry8,         gPieceEntry9,
     gPieceEntry10,        gPieceEntry11,        gPieceEntry12,        gPieceEntry13,        gPieceEntry14,

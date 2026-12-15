@@ -1,14 +1,17 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gSpinnerImageEntries[];
-extern s32 gSpinnerImageEntry1[];
-extern s32 gSpinnerImageEntry0[];
-extern s32 gDropImageEntry5[];
-extern s32 gDropImageEntry4[];
-extern s32 gDropImageEntry3[];
-extern s32 gDropImageEntry2[];
-extern s32 gDropImageEntry1[];
-extern s32 gDropImageEntry0[];
-extern void *gDropImageEntries[];
+struct OamSourceEntry;
+extern OamSourceEntry *gSpinnerImageEntries[];
+extern OamSourceEntry gSpinnerImageEntry1[];
+extern OamSourceEntry gSpinnerImageEntry0[];
+extern OamSourceEntry gDropImageEntry5[];
+extern OamSourceEntry gDropImageEntry4[];
+extern OamSourceEntry gDropImageEntry3[];
+extern OamSourceEntry gDropImageEntry2[];
+extern OamSourceEntry gDropImageEntry1[];
+extern OamSourceEntry gDropImageEntry0[];
+extern OamSourceEntry *gDropImageEntries[];

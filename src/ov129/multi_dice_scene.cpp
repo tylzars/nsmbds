@@ -429,8 +429,8 @@ void MultiDiceScene::StartGroupsAtTargetsAfterConfirms() {
 }
 
 const YByPlayerCount gPayoutSpacingYByPlayerCount = {0, 0x40, 0x40};
-void **gMultiValueImageLists[6] = {gValueImageList0, gValueImageList1, gValueImageList2,
-                                   gValueImageList3, gValueImageList4, gValueImageList5};
+OamSourceEntry **gMultiValueImageLists[6] = {gValueImageList0, gValueImageList1, gValueImageList2,
+                                             gValueImageList3, gValueImageList4, gValueImageList5};
 const DieOrder gInitialDieOrder = {0, 1, 2, 3, 4};
 void MultiDiceScene::AdvanceGroupsAtTargetsAfterConfirms() {
     s32 i = 0;
@@ -648,21 +648,21 @@ void MultiDiceScene::StartPayoutTimers() {
     mHandlerFunc = &MultiDiceScene::AdvancePayoutAndSendDiceOffLeft;
 }
 
-void *gMultiDieImages[15] = {gImageEntryLists.mFirstFrameEntries,
-                             gImageEntryLists.mSecondFrameEntries,
-                             gImageEntryLists.mThirdFrameEntries,
-                             gImageEntryLists.mUnk_14,
-                             gImageEntryLists.mUnk_18,
-                             gImageEntryLists.mUnk_34,
-                             gImageEntryLists.mUnk_38,
-                             gImageEntryLists.mUnk_2c,
-                             gImageEntryLists.mUnk_30,
-                             gImageEntryLists.mUnk_1c,
-                             gImageEntryLists.mUnk_20,
-                             gImageEntryLists.mUnk_24,
-                             gImageEntryLists.mUnk_28,
-                             gImageEntryLists.mUnk_0c,
-                             gImageEntryLists.mUnk_10};
+OamSourceEntry *gMultiDieImages[15] = {gImageEntryLists.mFirstFrameEntries,
+                                       gImageEntryLists.mSecondFrameEntries,
+                                       gImageEntryLists.mThirdFrameEntries,
+                                       gImageEntryLists.mUnk_14,
+                                       gImageEntryLists.mUnk_18,
+                                       gImageEntryLists.mUnk_34,
+                                       gImageEntryLists.mUnk_38,
+                                       gImageEntryLists.mUnk_2c,
+                                       gImageEntryLists.mUnk_30,
+                                       gImageEntryLists.mUnk_1c,
+                                       gImageEntryLists.mUnk_20,
+                                       gImageEntryLists.mUnk_24,
+                                       gImageEntryLists.mUnk_28,
+                                       gImageEntryLists.mUnk_0c,
+                                       gImageEntryLists.mUnk_10};
 void MultiDiceScene::AdvancePayoutAndSendDiceOffLeft() {
     if (ApproachTargetValueHalfword(&mTimer, 0, 1) != 0) {
         if (mPlayerCounters->AdvanceTokenPayoutAndIsDone(&mPayoutStartTimer, &mPayoutTimer) != 0) {
@@ -828,7 +828,7 @@ s32 MultiDiceScene::DrawObject() {
             s32 drawY;
             s32 drawMode;
             s32 payoutAmount = mPayoutAmountByPlayer[i];
-            void *signImage = gMultiEntryLists[10];
+            OamSourceEntry *signImage = gMultiEntryLists[10];
             if (payoutAmount < 0) {
                 payoutAmount = -payoutAmount;
                 signImage = gMultiEntryLists[16];

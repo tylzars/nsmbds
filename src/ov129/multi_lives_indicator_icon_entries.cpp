@@ -1,3 +1,4 @@
+#include "main/sub_oam_entries.h"
 #include "ov129/data_ov129.h"
 #include "ov129/multi_lives_indicator_icon_entries.h"
 #include "ov129/multi_jump_scene.h"
@@ -28,8 +29,10 @@
 #include "ov127/common.h"
 #include "ov129/pen_markers.h"
 
-s32 *gMultiLivesIndicatorEntry = gMultiLivesIndicatorEntries;
-void *gIconEntryLists[2] = {gIconEvenEntries, gIconOddEntries};
-s32 gMultiLivesIndicatorEntries[2] = {0x41f800f8, -0xffe2};
-s32 gIconEvenEntries[8] = {0x41f100f4, 0x1015, 0x180f4, 0x1017, 0x1f14004, 0x1012, 0x10004, -0xefec};
-s32 gIconOddEntries[8] = {0x1f14004, 0x3032, 0x10004, 0x3034, 0x41f100f4, 0x300f, 0x180f4, -0xcfef};
+OamSourceEntry *gMultiLivesIndicatorEntry = gMultiLivesIndicatorEntries;
+OamSourceEntry *gIconEntryLists[2] = {gIconEvenEntries, gIconOddEntries};
+OamSourceEntry gMultiLivesIndicatorEntries[1] = {{0x41f800f8, 0xffff001e}};
+OamSourceEntry gIconEvenEntries[4] = {
+    {0x41f100f4, 0x1015}, {0x180f4, 0x1017}, {0x1f14004, 0x1012}, {0x10004, 0xffff1014}};
+OamSourceEntry gIconOddEntries[4] = {
+    {0x1f14004, 0x3032}, {0x10004, 0x3034}, {0x41f100f4, 0x300f}, {0x180f4, 0xffff3011}};

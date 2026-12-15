@@ -1377,7 +1377,7 @@ BOOL KoopaJr::AdvanceGuard() {
         }
         mAnimationFrame = roundedFramePosition;
         if (roundedFramePosition >= 0x7000) {
-            *mKoopaJrNsbva.mAnimationObject = 0x2000;
+            mKoopaJrNsbva.mAnimationObject->mFrame = 0x2000;
         }
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
             if (mGuardTimer == 0) {
@@ -1453,7 +1453,7 @@ BOOL KoopaJr::AdvanceGuardEnd() {
             }
         }
         if (roundedFramePosition < 0x7000) {
-            *mKoopaJrNsbva.mAnimationObject = mDefaultVisibilityFrame;
+            mKoopaJrNsbva.mAnimationObject->mFrame = mDefaultVisibilityFrame;
         }
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
             if (IsFuncEntryEqual(mCurrentFuncEntry, &gKoopaJrGuardEndEntry) != 0) {
@@ -1644,8 +1644,8 @@ BOOL KoopaJr::AdvanceDefeatGroundContacts() {
         mUnk_5b8 = 0;
         mGroundContactCount = 0;
         mThrowEntryActive = 0;
-        if (*mKoopaJrNsbva.mAnimationObject == 0x2000) {
-            *mKoopaJrNsbva.mAnimationObject = mDefaultVisibilityFrame;
+        if (mKoopaJrNsbva.mAnimationObject->mFrame == 0x2000) {
+            mKoopaJrNsbva.mAnimationObject->mFrame = mDefaultVisibilityFrame;
         }
         if (mScripted == 0) {
             gSharedSlotIndex = GetObjectBySlot(gCurrentSlot)->mOwnerSlot;
@@ -1889,7 +1889,7 @@ BOOL KoopaJr::AdvanceRunOffAndEnd() {
         mEndStep = KOOPA_JR_RUN_OFF_STEP_FIRST_WAIT;
         mModel.StartAnimation(7, 0, 0x2000, 0);
         mAttackTimer = KOOPA_JR_RUN_OFF_FIRST_WAIT_FRAMES;
-        *mKoopaJrNsbva.mAnimationObject = 0x1000;
+        mKoopaJrNsbva.mAnimationObject->mFrame = 0x1000;
     } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         if (mEndStep == KOOPA_JR_RUN_OFF_STEP_FIRST_WAIT) {
             if (mAttackTimer != 0) {
@@ -1967,7 +1967,7 @@ BOOL KoopaJr::TryCreateModelsOrLocateTexture() {
     if (mModel.TryInitModelAndAnm(nsbmdData, nsbcaData, 0, 0, 0) == 0) {
         return FALSE;
     }
-    void *nsbvaData = FindSlotFileData(FILE_ENEMY_KOOPA_JR_NSBVA);
+    NNSG3dResFileHeader *nsbvaData = FindSlotFileData(FILE_ENEMY_KOOPA_JR_NSBVA);
     return ((AnimationHolder *) &mKoopaJrNsbva)->InitAnimationObject(&mModel.mRenderObject, nsbvaData, 0, NULL) != 0;
 }
 
@@ -1990,7 +1990,7 @@ s32 KoopaJr::TryInitOnCreate() {
     mRotation.mAngleY = gFacingAngleY[mFacing];
     mUnk_58c = data_ov028_02140e84[mKind];
     mDefaultVisibilityFrame = gKoopaJrDefaultVisibilityFrames[mKind];
-    *mKoopaJrNsbva.mAnimationObject = mDefaultVisibilityFrame;
+    mKoopaJrNsbva.mAnimationObject->mFrame = mDefaultVisibilityFrame;
     mMainTileContact.SetBoundsFromObject(this, &gKoopaJrBoundsRecord, NULL, &gKoopaJrSideBounds, NULL);
     mCollider.SetupCollider(this, &gKoopaJrColliderParams, 0);
     s32 scaledAngleY = MUL_FIXED12_ROUNDED(mRotation.mAngleY, 0x800);

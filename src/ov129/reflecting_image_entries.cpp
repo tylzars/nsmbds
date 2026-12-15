@@ -1,3 +1,4 @@
+#include "main/sub_oam_entries.h"
 #include "ov129/data_ov129.h"
 #include "ov129/reflecting_image_entries.h"
 #include "ov129/multi_roamer_trap_scene.h"
@@ -11,5 +12,6 @@
 #include "main/byte_exchange.h"
 #include "ov127/data_ov127.h"
 
-void *gReflectingImageEntriesPointer = gReflectingImageEntries;
-s32 gReflectingImageEntries[8] = {-0x1e3ff800, 0x7000, -0xffff800, 0x7000, -0x2ffff740, 0x7000, -0x3e3ff740, -0x9000};
+OamSourceEntry *gReflectingImageEntriesPointer = gReflectingImageEntries;
+OamSourceEntry gReflectingImageEntries[4] = {
+    {0xe1c00800, 0x7000}, {0xf0000800, 0x7000}, {0xd00008c0, 0x7000}, {0xc1c008c0, 0xffff7000}};

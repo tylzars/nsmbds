@@ -6,6 +6,7 @@
 #include "code_0206f3bc.h"
 #include "code_02047f30.h"
 
+struct OamSourceEntry;
 class PieceZoneScene;
 
 struct KindTableRecord;
@@ -262,7 +263,7 @@ extern u8 *gPieceFrameLengths[];
 
 extern u8 gPieceFrameCounts[];
 
-extern void *gPieceEntries[];
+extern OamSourceEntry *gPieceEntries[];
 
 extern KindTableRecord gPieceZoneSceneRecord;
 

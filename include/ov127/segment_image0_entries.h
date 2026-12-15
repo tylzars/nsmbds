@@ -1,6 +1,8 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gSegmentImage0EntriesPointer;
-extern s32 gSegmentImage0Entries[];
+extern OamSourceEntry *gSegmentImage0EntriesPointer;
+extern OamSourceEntry gSegmentImage0Entries[];

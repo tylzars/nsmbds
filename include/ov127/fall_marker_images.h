@@ -1,8 +1,10 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gFallMarkerImageByImageIndex[];
-extern s32 gFallMarkerImageByImageIndex1[];
-extern s32 gFallMarkerImageByImageIndex0[];
-extern s32 gFallMarkerImageByImageIndex2[];
+extern OamSourceEntry *gFallMarkerImageByImageIndex[];
+extern OamSourceEntry gFallMarkerImageByImageIndex1[];
+extern OamSourceEntry gFallMarkerImageByImageIndex0[];
+extern OamSourceEntry gFallMarkerImageByImageIndex2[];

@@ -1,8 +1,10 @@
+#include "main/sub_oam_entries.h"
 #include "ov127/data_ov127.h"
 #include "ov127/touch_counter_beside_number_entries.h"
 
-void *gTouchCounterBesideNumberEntries[2] = {gTouchCounterBesideNumberEntries0, gTouchCounterBesideNumberEntries1};
-s32 gTouchCounterBesideNumberEntries0[8] = {-0x7e3fbf08, 0x80, -0x7e1fbf08, 0x84,
-                                            -0x7fffbf08, 0x88, -0x7fdfbf08, -0xff74};
-s32 gTouchCounterBesideNumberEntries1[8] = {-0x7e3fbf08, 0xc0, -0x7e1fbf08, 0xc4,
-                                            -0x7fffbf08, 0xc8, -0x7fdfbf08, -0xff34};
+OamSourceEntry *gTouchCounterBesideNumberEntries[2] = {gTouchCounterBesideNumberEntries0,
+                                                       gTouchCounterBesideNumberEntries1};
+OamSourceEntry gTouchCounterBesideNumberEntries0[4] = {
+    {0x81c040f8, 0x80}, {0x81e040f8, 0x84}, {0x800040f8, 0x88}, {0x802040f8, 0xffff008c}};
+OamSourceEntry gTouchCounterBesideNumberEntries1[4] = {
+    {0x81c040f8, 0xc0}, {0x81e040f8, 0xc4}, {0x800040f8, 0xc8}, {0x802040f8, 0xffff00cc}};

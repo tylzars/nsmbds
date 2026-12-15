@@ -1,10 +1,12 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
 // code_02121054_ov129
-extern s32 gBallImage26[];
+extern OamSourceEntry gBallImage26[];
 
-extern s32 gBallImage25[];
-extern s32 gBallImage45[];
-extern s32 gBallImage43[];
+extern OamSourceEntry gBallImage25[];
+extern OamSourceEntry gBallImage45[];
+extern OamSourceEntry gBallImage43[];

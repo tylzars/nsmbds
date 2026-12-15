@@ -2,11 +2,12 @@
 
 #include "types.h"
 
-extern void *gRowPairOamEntries[];
+struct OamSourceEntry;
+extern OamSourceEntry *gRowPairOamEntries[];
 
-extern void *gSecondRowValueOamEntries[];
+extern OamSourceEntry *gSecondRowValueOamEntries[];
 
-extern void *gSecondRowValuePairOamEntries[];
+extern OamSourceEntry *gSecondRowValuePairOamEntries[];
 
 extern s32 gSecondRowValuePosIndices[];
 
@@ -16,6 +17,6 @@ extern s32 gSecondRowPairPosIndices[];
 
 extern s32 gFirstRowValuePosIndices[];
 
-extern void *gFirstRowValueOamEntries[];
+extern OamSourceEntry *gFirstRowValueOamEntries[];
 
 extern s32 gSecondRowValuePairPosIndices[5][2];

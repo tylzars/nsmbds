@@ -12,7 +12,7 @@
 #include "ov127/fall_marker_images.h"
 
 s32 gFallOutCount;
-void **gFallMarkerImages;
+OamSourceEntry **gFallMarkerImages;
 FallMarker gFallMarkers[3];
 
 void AddFallMarker(s32 screenColumn, s32 screenRow) {
@@ -69,7 +69,7 @@ void FallMarker::AdvanceSwayAndRise() {
 }
 
 void FallMarker::DrawImage() {
-    void *image;
+    OamSourceEntry *image;
     if (mIsActive == 0) {
         return;
     }
@@ -83,7 +83,7 @@ void FallMarker::DrawImage() {
         mPos.mY >> 12, -1, -1);
 }
 
-void ResetFallMarkers(s32 fallOutCount, void **imageTable) {
+void ResetFallMarkers(s32 fallOutCount, OamSourceEntry **imageTable) {
     s32 i;
     for (i = 0; i < 3; i++) {
         gFallMarkers[i].ClearActive();

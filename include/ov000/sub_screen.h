@@ -2,6 +2,7 @@
 #include "types.h"
 #include "ov000/common.h"
 
+struct OamSourceEntry;
 class PlaneVector;
 
 struct SubScreenPanel;
@@ -21,10 +22,10 @@ extern const s32 gRememberedMarkerLinearCoefficients[3];
 extern const u16 gSubBg1CycleTiles[4];
 extern const u8 gSubBg1PaletteOffsets[28];
 extern const u32 gSubScreenPanelBg3FileIds[5];
-extern void *gSlotCharacterMarkerEntries[];
-extern void *gBoxContentEntries[12];
+extern OamSourceEntry *gSlotCharacterMarkerEntries[];
+extern OamSourceEntry *gBoxContentEntries[12];
 extern u32 gBoxContentEntryIndices[12];
-extern void *gBoxFrameEntries[];
+extern OamSourceEntry *gBoxFrameEntries[];
 extern u32 gBoxFrameEntryIndices[];
 extern s32 gProgressMarkerValues[];
 extern u8 gIsChorotankIntroActive;

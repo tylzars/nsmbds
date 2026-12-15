@@ -88,11 +88,11 @@ typedef void (CoinIcons::*CoinIconsVoidPlayerPanelS32ArgFn)(PlayerPanel *, s32);
 
 struct WinMarksLayout {
     /* 00 */ s32 mPlainImageIndex;
-    /* 04 */ void *mPlainImageRecord;
+    /* 04 */ OamSourceEntry *mPlainImageRecord;
     /* 08 */ s32 mPaletteImageIndex;
-    /* 0c */ void *mPaletteImageRecord;
+    /* 0c */ OamSourceEntry *mPaletteImageRecord;
     /* 10 */ s32 mMarkImageIndices[3][3];
-    /* 34 */ void *mMarkRecord;
+    /* 34 */ OamSourceEntry *mMarkRecord;
 };
 
 struct LifeIconsLayout {

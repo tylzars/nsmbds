@@ -92,8 +92,8 @@ static inline BOOL IsTouchJustPressed(u8 recordIndex) {
 
 u8 gPattern13Cells[36] = {0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0,
                           0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0};
-u16 gGridParticleEntry7[4] = {252, 508, 8345, 65535};
-u16 gGridParticleEntry6[8] = {248, 16888, 8378, 0, 243, 6, 8345, 65535};
+OamSourceEntry gGridParticleEntry7[1] = {{0x1fc00fc, 0xffff2099}};
+OamSourceEntry gGridParticleEntry6[2] = {{0x41f800f8, 0x20ba}, {0x600f3, 0xffff2099}};
 u8 gPattern14Cells[36] = {1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1,
                           1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1};
 u8 gLevelNewPatternValues[32] = {1, 0, 1, 0, 1, 2, 0, 2, 0, 2, 1, 0, 1, 0, 0, 2,
@@ -101,11 +101,11 @@ u8 gLevelNewPatternValues[32] = {1, 0, 1, 0, 1, 2, 0, 2, 0, 2, 1, 0, 1, 0, 0, 2,
 u8 gPattern7Cells[28];
 u16 gCellPosXGridSix[36] = {48, 80, 112, 144, 176, 208, 48, 80, 112, 144, 176, 208, 48, 80, 112, 144, 176, 208,
                             48, 80, 112, 144, 176, 208, 48, 80, 112, 144, 176, 208, 48, 80, 112, 144, 176, 208};
-u16 gGridParticleEntry2[20] = {239,  9, 8377, 0, 252,  493, 8377, 0,     241,  500,
-                               8313, 0, 255,  8, 8377, 0,   248,  16888, 8378, 65535};
-void *gCellEntries[6] = {gCellZeroEntries.mStillEntries,      gCellZeroEntries.mSecondFrameEntries,
-                         gCellZeroEntries.mThirdFrameEntries, gCellOneEntries.mStillEntries,
-                         gCellOneEntries.mSecondFrameEntries, gCellOneEntries.mThirdFrameEntries};
+OamSourceEntry gGridParticleEntry2[5] = {
+    {0x900ef, 0x20b9}, {0x1ed00fc, 0x20b9}, {0x1f400f1, 0x2079}, {0x800ff, 0x20b9}, {0x41f800f8, 0xffff20ba}};
+OamSourceEntry *gCellEntries[6] = {gCellZeroEntries.mStillEntries,      gCellZeroEntries.mSecondFrameEntries,
+                                   gCellZeroEntries.mThirdFrameEntries, gCellOneEntries.mStillEntries,
+                                   gCellOneEntries.mSecondFrameEntries, gCellOneEntries.mThirdFrameEntries};
 GridSceneVoidNoArgFn gGridStateAdvanceFuncs[8] = {
     GridScene::HandlerFor(HANDLER_START_TOUCH_COUNTER_AND_ENTER_NEXT_STATE),
     GridScene::HandlerFor(HANDLER_ADVANCE_TOUCH_COUNTER_STATE),
@@ -115,19 +115,20 @@ GridSceneVoidNoArgFn gGridStateAdvanceFuncs[8] = {
     &GridScene::AdvanceSolutionState,
     &GridScene::AdvanceResultState,
     GridScene::HandlerFor(HANDLER_ADVANCE_SLIDE_OUT_STATE)};
-u16 gGridParticleEntry4[20] = {242,  16881, 8378,  0,   243,  16885, 8217, 0, 33011, 5,
-                               8219, 0,     16387, 501, 8281, 0,     3,    5, 8283,  65535};
+OamSourceEntry gGridParticleEntry4[5] = {
+    {0x41f100f2, 0x20ba}, {0x41f500f3, 0x2019}, {0x580f3, 0x201b}, {0x1f54003, 0x2059}, {0x50003, 0xffff205b}};
 u16 gCellPosXGridFour[16] = {80, 112, 144, 176, 80, 112, 144, 176, 80, 112, 144, 176, 80, 112, 144, 176};
-u16 gGridParticleEntry1[20] = {238,  16877, 8378, 0,     3,    496, 8313, 0,     1,    9,
-                               8345, 0,     248,  16888, 8314, 0,   238,  28677, 8378, 65535};
+OamSourceEntry gGridParticleEntry1[5] = {
+    {0x41ed00ee, 0x20ba}, {0x1f00003, 0x2079}, {0x90001, 0x2099}, {0x41f800f8, 0x207a}, {0x700500ee, 0xffff20ba}};
 u8 gPattern4Cells[28] = {0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-u16 gGridParticleEntry0[32] = {245, 5, 8313, 0, 244, 16884, 8217, 0, 33012, 4,     8219, 0, 16388, 500,   8281, 0,
-                               4,   4, 8283, 0, 239, 16877, 8314, 0, 3,     16878, 8378, 0, 1,     16386, 8378, 65535};
+OamSourceEntry gGridParticleEntry0[8] = {{0x500f5, 0x2079},    {0x41f400f4, 0x2019},    {0x480f4, 0x201b},
+                                         {0x1f44004, 0x2059},  {0x40004, 0x205b},       {0x41ed00ef, 0x207a},
+                                         {0x41ee0003, 0x20ba}, {0x40020001, 0xffff20ba}};
 u16 gCellPosXGridFive[26] = {64,  96,  128, 160, 192, 64,  96,  128, 160, 192, 64,  96,  128,
                              160, 192, 64,  96,  128, 160, 192, 64,  96,  128, 160, 192, 0};
 const s32 gSmallStepOffsets[5] = {0x1, -0x1, 0x1, -0x1, 0x1};
 u8 gPattern5Cells[28] = {1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0};
-u16 gGridParticleEntry3[8] = {238, 496, 8377, 0, 252, 508, 8313, 65535};
+OamSourceEntry gGridParticleEntry3[2] = {{0x1f000ee, 0x20b9}, {0x1fc00fc, 0xffff2079}};
 u8 gPattern6Cells[28] = {0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0};
 u8 gCellFlipEntryIndices[12] = {3, 4, 5, 1, 0, 0, 1, 2, 4, 3, 0, 0};
 inline GridSceneVoidNoArgFn GridScene::HandlerFor(s32 use) {
@@ -146,7 +147,7 @@ inline GridSceneVoidNoArgFn GridScene::HandlerFor(s32 use) {
 u8 gPattern8Cells[28] = {1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0};
 u8 gPattern12Cells[36] = {0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0,
                           0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0};
-u16 gGridParticleEntry5[12] = {245, 5, 8313, 0, 248, 16888, 8314, 0, 245, 501, 8345, 65535};
+OamSourceEntry gGridParticleEntry5[3] = {{0x500f5, 0x2079}, {0x41f800f8, 0x207a}, {0x1f500f5, 0xffff2099}};
 s32 gGridSceneArchiveSlots[2] = {0x1e, 0x2f};
 u8 gGridSideByLevel[32] = {4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 4,
                            4, 4, 4, 4, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 0, 0};
@@ -195,8 +196,9 @@ u8 *gPatternCells[17] = {gPattern0Cells,  gPattern1Cells,  gPattern2Cells,  gPat
 GridSceneIndexFn gGridOffsetStepAdvanceFuncs[3] = {&GridScene::NopOffsetStepHandler,
                                                    &GridScene::AdvanceLargeOffsetStep,
                                                    &GridScene::AdvanceSmallOffsetStepThenFinish};
-void *gParticleEntries[8] = {gGridParticleEntry0, gGridParticleEntry1, gGridParticleEntry2, gGridParticleEntry3,
-                             gGridParticleEntry4, gGridParticleEntry5, gGridParticleEntry6, gGridParticleEntry7};
+OamSourceEntry *gParticleEntries[8] = {gGridParticleEntry0, gGridParticleEntry1, gGridParticleEntry2,
+                                       gGridParticleEntry3, gGridParticleEntry4, gGridParticleEntry5,
+                                       gGridParticleEntry6, gGridParticleEntry7};
 Process *CreateGridScene(void) {
     return new GridScene();
 }

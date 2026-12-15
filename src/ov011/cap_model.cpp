@@ -125,10 +125,10 @@ BOOL CapModel::Draw(BOOL drawFlag, u32 frameIndexFixed, u32 paletteRow, u32 diff
         case CAP_MODEL_KIND_KISS:
         case CAP_MODEL_KIND_SHY:
         case CAP_MODEL_KIND_ESCORT:
-            *mAnimation.mAnimationObject = frameIndexFixed;
+            mAnimation.mAnimationObject->mFrame = frameIndexFixed;
             break;
         default:
-            *mAnimation.mAnimationObject = mFrameCounter.mFramePosition;
+            mAnimation.mAnimationObject->mFrame = mFrameCounter.mFramePosition;
             mFrameCounter.AdvanceFrame();
             break;
     }

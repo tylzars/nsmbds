@@ -1,11 +1,14 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern void *gRisingTargetParticleEntries[];
-extern s32 gRisingTargetParticleEntries0[];
-extern s32 gParticlePoolEntriesByImage3[];
-extern s32 gParticlePoolEntriesByImage2[];
-extern s32 gParticlePoolEntriesByImage1[];
-extern s32 gParticlePoolEntriesByImage0[];
-extern void *gParticlePoolEntriesByImage[];
+struct OamSourceEntry;
+extern OamSourceEntry *gRisingTargetParticleEntries[];
+extern OamSourceEntry gRisingTargetParticleEntries0[];
+extern OamSourceEntry gParticlePoolEntriesByImage3[];
+extern OamSourceEntry gParticlePoolEntriesByImage2[];
+extern OamSourceEntry gParticlePoolEntriesByImage1[];
+extern OamSourceEntry gParticlePoolEntriesByImage0[];
+extern OamSourceEntry *gParticlePoolEntriesByImage[];

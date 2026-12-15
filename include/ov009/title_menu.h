@@ -11,7 +11,7 @@ struct OamSourceEntry;
 
 struct LogoPartDrawEntry {
     /* 00 */ s32 mEntryIndex;
-    /* 04 */ void *mOamEntries;
+    /* 04 */ OamSourceEntry *mOamEntries;
     /* 08 */ u8 mAddend;
     /* 09 */ s8 mOffsetX;
     /* 0a */ s8 mOffsetY;
@@ -244,11 +244,11 @@ extern const s32 gTileImageByteOffsets[];
 
 extern const s32 gBgIdentityMatrix[];
 
-extern void *gSlotPanelSourceEntries[];
+extern OamSourceEntry *gSlotPanelSourceEntries[];
 
-extern void *gSlotStatusSourceEntries[];
+extern OamSourceEntry *gSlotStatusSourceEntries[];
 
-extern void *gSlotWorldSourceEntries[];
+extern OamSourceEntry *gSlotWorldSourceEntries[];
 
 extern OamSourceEntry gBackButtonSourceEntries[];
 
@@ -258,25 +258,25 @@ void SetLightAndMaterialFromTable(u32 tableIndex);
 
 extern s32 gFirstRowLevelEntryIndices[];
 
-extern void *gFirstRowLevelSourceEntries[];
+extern OamSourceEntry *gFirstRowLevelSourceEntries[];
 
 extern s32 gFirstRowButtonEntryIndices[];
 
-extern void *gRowButtonSourceEntries[];
+extern OamSourceEntry *gRowButtonSourceEntries[];
 
-extern void *gSecondRowFlagSourceEntries[];
+extern OamSourceEntry *gSecondRowFlagSourceEntries[];
 
 extern s32 gSecondRowFlagEntryIndices[];
 
 extern s32 gSecondRowFlagButtonEntryIndices[][2];
 
-extern void *gSecondRowFlagButtonSourceEntries[];
+extern OamSourceEntry *gSecondRowFlagButtonSourceEntries[];
 
 extern s32 gSecondRowButtonEntryIndices[];
 
 extern s32 gMenuEntryOamEntryIndices[];
 
-extern void *gMenuEntryOamSourceEntries[];
+extern OamSourceEntry *gMenuEntryOamSourceEntries[];
 
 extern const u8 gOtherSlotsByFirstSlot[][2];
 

@@ -1,21 +1,24 @@
 #pragma once
 
+#include "main/sub_oam_entries.h"
+
 #include "types.h"
 
-extern s32 gFollowerBurstImage15[];
-extern s32 gFollowerBurstImage14[];
-extern s32 gFollowerBurstImage13[];
-extern s32 gFollowerBurstImage12[];
-extern s32 gFollowerBurstImage11[];
-extern s32 gFollowerBurstImage10[];
-extern s32 gFollowerBurstImage9[];
-extern s32 gFollowerBurstImage8[];
-extern s32 gFollowerBurstImage7[];
-extern s32 gFollowerBurstImage6[];
-extern s32 gFollowerBurstImage5[];
-extern s32 gFollowerBurstImage4[];
-extern s32 gFollowerBurstImage3[];
-extern s32 gFollowerBurstImage2[];
-extern s32 gFollowerBurstImage1[];
-extern s32 gFollowerBurstImage0[];
-extern void *gFollowerBurstImages[];
+struct OamSourceEntry;
+extern OamSourceEntry gFollowerBurstImage15[];
+extern OamSourceEntry gFollowerBurstImage14[];
+extern OamSourceEntry gFollowerBurstImage13[];
+extern OamSourceEntry gFollowerBurstImage12[];
+extern OamSourceEntry gFollowerBurstImage11[];
+extern OamSourceEntry gFollowerBurstImage10[];
+extern OamSourceEntry gFollowerBurstImage9[];
+extern OamSourceEntry gFollowerBurstImage8[];
+extern OamSourceEntry gFollowerBurstImage7[];
+extern OamSourceEntry gFollowerBurstImage6[];
+extern OamSourceEntry gFollowerBurstImage5[];
+extern OamSourceEntry gFollowerBurstImage4[];
+extern OamSourceEntry gFollowerBurstImage3[];
+extern OamSourceEntry gFollowerBurstImage2[];
+extern OamSourceEntry gFollowerBurstImage1[];
+extern OamSourceEntry gFollowerBurstImage0[];
+extern OamSourceEntry *gFollowerBurstImages[];
