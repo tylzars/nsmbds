@@ -89,7 +89,7 @@ gSceneStateFlags kind:bss addr:0x02085acc
 data_02085ad0 kind:bss addr:0x02085ad0
 gButtonLayouts kind:bss addr:0x02085ad4
 gUnreadBytes kind:bss addr:0x02085adc
-@8590 kind:bss addr:0x02085ae4 local
+@8571 kind:bss addr:0x02085ae4 local
 gSavedGameState kind:bss(size=0x20) addr:0x02085af0
 gActiveWindowSwitch kind:bss addr:0x02085b10
 gScreenTransition kind:bss addr:0x02085b14
