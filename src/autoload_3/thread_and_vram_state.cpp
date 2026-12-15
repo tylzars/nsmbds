@@ -8,7 +8,7 @@ void (*OSi_SystemCallbackInSwitchThread)(OSThread *, OSThread *);
 u32 OSi_ThreadIdCount;
 u32 OSi_RescheduleCount;
 u8 *OSi_StackForDestructor;
-u32 data_02094298;
+u32 gLockInitialized;
 s32 data_02094294;
 u32 sTexLCDCBlk2;
 u32 sTex;

@@ -288,7 +288,7 @@ void MB_DisconnectChild(u32 childIndex) {
 }
 
 void MBi_SetMaxScanTime(u16 a) {
-    data_02098060.mUnk_06 = a;
+    gScanParams.mUnk_06 = a;
 }
 
 s32 MBi_SetMPData(WirelessMessageCallback callback, u32 data, u16 dataSize, u16 unusedValue, u16 childMask) {

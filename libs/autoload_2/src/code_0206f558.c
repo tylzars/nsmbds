@@ -182,5 +182,5 @@ void WmReceiveFifo(u32 tag, Unk0206f558M *callback, s32 err) {
 u16 wmInitialized;
 WMArm9Buf *wm9buf;
 OSMessageQueue bufMsgQ;
-OSMessage data_02096b70[10];
+OSMessage bufMsg[10];
 Unk0206f558P data_02096b98;

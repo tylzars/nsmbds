@@ -6,5 +6,5 @@
 
 extern u16 gDmaNo;
 extern void *wmBuf;
-extern Unk02098060 data_02098060;
+extern Unk02098060 gScanParams;
 extern Unk0209804c *data_0209804c;

@@ -26,8 +26,8 @@ extern Unk02097edc *mbrsp;
 #include "code_0207e138.h"
 #include "autoload_2/multiboot_load_segments.h"
 
-Unk02076718L *data_0208574c = data_020848bc;
-u8 data_02085750[4] = {'r', 'o', 'm', 0};
+Unk02076718L *mbi_seg_header = data_020848bc;
+u8 gSegmentRomArchiveName[4] = {'r', 'o', 'm', 0};
 
 void MBi_CheckSeqNoFixed(s32 entryIndex) {
     if (brecvBuffp->mUnk_05 == mbrsp->mUnk_10[entryIndex].mUnk_4b3) {
@@ -267,7 +267,7 @@ s32 MB_ReadSegment(FSFile *a, Unk02076170B *b, u32 c) {
             }
             opened = 1;
             FS_InitFile(&file);
-            FS_OpenFileDirect(&file, FS_FindArchive(data_02085750, 3), 0, base + 136, -1);
+            FS_OpenFileDirect(&file, FS_FindArchive(gSegmentRomArchiveName, 3), 0, base + 136, -1);
             a = &file;
             off = a->mPosition - a->mProp.w.mUnk_04;
             MI_CpuCopy8(rom, b, 352);
@@ -337,7 +337,7 @@ s32 MB_ReadSegment(FSFile *a, Unk02076170B *b, u32 c) {
             if (ok != 0) {
                 r.mRomSrc = b->mUnk_020;
                 r.mMemSrc = (u8 *) (b->mUnk_028[0] - b->mUnk_020);
-                l = data_0208574c;
+                l = mbi_seg_header;
                 r.mMemDst = q->mUnk_48 - b->mUnk_020;
                 r.mLen = c;
                 MBi_ReadSegmentHeader(&r, 16384, 32768, 1);
@@ -428,7 +428,7 @@ s32 MB_RegisterFile(u8 *rangeTable, Unk02076170B *source) {
                      (struct MBGameRegistry *) rangeTable, &data_0209804c->mUnk_1300);
     data_0209804c->mUnk_1788[idx].mUnk_599 = idx;
     MB_AddGameInfo((struct GameInfoEntry *) (data_0209804c->mUnk_1788[idx].mUnk_0e4));
-    data_0209804c->mUnk_1788[idx].mUnk_597 = data_02097ecc++;
+    data_0209804c->mUnk_1788[idx].mUnk_597 = gNextSeqNoFixed++;
     data_0209804c->mUnk_1788[idx].mUnk_5c6 = 1;
     data_0209804c->mUnk_1788[idx].mUnk_5a4.mUnk_18 = source;
     data_0209804c->mUnk_1788[idx].mUnk_5cc = &source->mUnk_1e8;

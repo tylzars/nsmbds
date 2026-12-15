@@ -47,22 +47,22 @@ void MBi_ChildCallback(WirelessMessage *result) {
                 b->mUnk_51c(0x100, result);
                 return;
             }
-            data_02098060.mUnk_00 = b->mUnk_440;
-            if (data_02098060.mUnk_04 == 0) {
-                data_02098060.mUnk_04 = 1;
+            gScanParams.mUnk_00 = b->mUnk_440;
+            if (gScanParams.mUnk_04 == 0) {
+                gScanParams.mUnk_04 = 1;
             }
-            if (data_02098060.mUnk_06 == 0) {
-                data_02098060.mUnk_06 = 200;
+            if (gScanParams.mUnk_06 == 0) {
+                gScanParams.mUnk_06 = 200;
             }
-            data_02098060.mUnk_08 = 0xff;
-            data_02098060.mUnk_09 = 0xff;
-            data_02098060.mUnk_0a = 0xff;
-            data_02098060.mUnk_0b = 0xff;
-            data_02098060.mUnk_0c = 0xff;
-            data_02098060.mUnk_0d = 0xff;
+            gScanParams.mUnk_08 = 0xff;
+            gScanParams.mUnk_09 = 0xff;
+            gScanParams.mUnk_0a = 0xff;
+            gScanParams.mUnk_0b = 0xff;
+            gScanParams.mUnk_0c = 0xff;
+            gScanParams.mUnk_0d = 0xff;
             b->mUnk_5e4 = 1;
             b->mUnk_5e8 = 1;
-            MBi_CheckWmErrcode(10, WM_StartScan((void (*)(void *))MBi_ChildCallback, (Unk0207077c *)&data_02098060));
+            MBi_CheckWmErrcode(10, WM_StartScan((void (*)(void *))MBi_ChildCallback, (Unk0207077c *)&gScanParams));
             return;
         case 10:
             if (result->mResultCode != 0) {
@@ -105,12 +105,12 @@ void MBi_ChildCallback(WirelessMessage *result) {
                         return;
                     }
                     if (b->mUnk_5e8 != 0) {
-                        if (changeScanChannel((WMscanParam *) &data_02098060) == 0) {
+                        if (changeScanChannel((WMscanParam *) &gScanParams) == 0) {
                             MBi_CommEnd();
                         }
                     }
                     MBi_CheckWmErrcode(
-                        10, WM_StartScan((void (*)(void *))MBi_ChildCallback, (Unk0207077c *)&data_02098060));
+                        10, WM_StartScan((void (*)(void *))MBi_ChildCallback, (Unk0207077c *)&gScanParams));
                     return;
                 case 4:
                     b->mUnk_51c(5, result);
@@ -118,12 +118,12 @@ void MBi_ChildCallback(WirelessMessage *result) {
                         return;
                     }
                     if (b->mUnk_5e8 != 0) {
-                        if (changeScanChannel((WMscanParam *) &data_02098060) == 0) {
+                        if (changeScanChannel((WMscanParam *) &gScanParams) == 0) {
                             MBi_CommEnd();
                         }
                     }
                     MBi_CheckWmErrcode(
-                        10, WM_StartScan((void (*)(void *))MBi_ChildCallback, (Unk0207077c *)&data_02098060));
+                        10, WM_StartScan((void (*)(void *))MBi_ChildCallback, (Unk0207077c *)&gScanParams));
                     return;
                 default:
                     b->mUnk_51c(0x100, result);

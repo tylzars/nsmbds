@@ -1747,7 +1747,7 @@ data_02080224 kind:data(any) addr:0x02080224
 gNoRotationMatrix kind:data(any) addr:0x0208022c
 data_0208025c kind:data(any) addr:0x0208025c
 gLoopProcNames kind:data(any) addr:0x0208027c
-data_02080294 kind:data(byte[6]) addr:0x02080294
+gSplEmitterUpAxis kind:data(byte[6]) addr:0x02080294
 data_0208029c kind:data(any) addr:0x0208029c
 data_020802bc kind:data(any) addr:0x020802bc
 data_020802bd kind:data(any) addr:0x020802bd
@@ -1812,7 +1812,7 @@ data_02085344 kind:data(any) addr:0x02085344
 data_02085348 kind:data(any) addr:0x02085348
 data_02085350 kind:data(any) addr:0x02085350
 gFrmTexVramRanges kind:data(word[30]) addr:0x02085364
-data_020853dc kind:data(any) addr:0x020853dc
+NNS_G3dAnmFmtNum kind:data(any) addr:0x020853dc
 NNS_G3dFuncAnmVisNsBvaDefault kind:data(any) addr:0x020853e0
 NNS_G3dFuncAnmJntNsBcaDefault kind:data(any) addr:0x020853e4
 NNS_G3dFuncAnmMatNsBtaDefault kind:data(any) addr:0x020853e8
@@ -1835,7 +1835,7 @@ data_02085530 kind:data(any) addr:0x02085530
 data_02085578 kind:data(word[32]) addr:0x02085578
 data_020855f8 kind:data(any) addr:0x020855f8
 data_02085618 kind:data(word[8]) addr:0x02085618
-data_02085638 kind:data(word[54]) addr:0x02085638
+sCallbackInfo kind:data(word[54]) addr:0x02085638
 gDispOn kind:data(byte[2]) addr:0x02085710
 GXi_DmaId kind:data(word) addr:0x02085714
 OSi_ConsoleTypeCache kind:data(word) addr:0x02085718
@@ -1850,9 +1850,9 @@ data_02085738 kind:data(any) addr:0x02085738
 data_0208573c kind:data(any) addr:0x0208573c
 data_02085740 kind:data(any) addr:0x02085740
 data_02085744 kind:data(word) addr:0x02085744
-data_02085748 kind:data(byte[1]) addr:0x02085748
-data_0208574c kind:data(any) addr:0x0208574c
-data_02085750 kind:data(word) addr:0x02085750
+prev_fid kind:data(byte[1]) addr:0x02085748
+mbi_seg_header kind:data(any) addr:0x0208574c
+gSegmentRomArchiveName kind:data(word) addr:0x02085750
 mbi_life_frame kind:data(byte[2]) addr:0x02085754
 mbi_life_cam kind:data(byte[2]) addr:0x02085758
 mbi_life_mp kind:data(byte[2]) addr:0x0208575c
@@ -1860,7 +1860,7 @@ mbi_life_table_no kind:data(byte[2]) addr:0x02085760
 data_02085764 kind:data(word) addr:0x02085764
 data_02085768 kind:data(any) addr:0x02085768
 data_0208576c kind:data(word[5]) addr:0x0208576c
-data_02085780 kind:data(word[57]) addr:0x02085780
+gStdioFiles kind:data(word[57]) addr:0x02085780
 data_02085864 kind:data(word) addr:0x02085864
 gExpHeapSlotTable kind:data(any) addr:0x020850ec
 gFrameHeapSlotTable kind:data(any) addr:0x02085144

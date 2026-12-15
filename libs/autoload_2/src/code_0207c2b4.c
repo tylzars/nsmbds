@@ -57,9 +57,9 @@ void CTRDGi_SendtoPxi(u32 a) {
 }
 
 void MBi_SetChildMPMaxSize(s32 packetSize) {
-    data_02098098.mUnk_00 = packetSize - 2;
-    data_02098098.mUnk_04 = 30 / data_02098098.mUnk_00;
-    data_02098098.mUnk_08 = 30;
+    gPieceSizes.mUnk_00 = packetSize - 2;
+    gPieceSizes.mUnk_04 = 30 / gPieceSizes.mUnk_00;
+    gPieceSizes.mUnk_08 = 30;
 }
 
 void MBi_SetParentPieceBuffer(Unk0207c414 *buffer) {
@@ -108,10 +108,10 @@ void *MBi_SetRecvBufferFromChild(u8 *bytes, Unk0207c474 *message, s32 child) {
                 return &req_buf->mUnk_000[child - 1];
             }
             message->mUnk_02 = bytes[1];
-            if (message->mUnk_02 > data_02098098.mUnk_04) {
+            if (message->mUnk_02 > gPieceSizes.mUnk_04) {
                 return 0;
             }
-            MI_CpuCopy8(bytes + 2, message->mUnk_03, data_02098098.mUnk_00);
+            MI_CpuCopy8(bytes + 2, message->mUnk_03, gPieceSizes.mUnk_00);
             r = MBi_ReceiveRequestDataPiece(message, child);
             break;
         case 8:
@@ -123,8 +123,8 @@ void *MBi_SetRecvBufferFromChild(u8 *bytes, Unk0207c474 *message, s32 child) {
             r = bytes + 3;
             *(u16 *) &message->mUnk_02 = bytes[1] & 0xff;
             *(u16 *) &message->mUnk_02 = *(u16 *) &message->mUnk_02 | ((bytes[2] << 8) & 0xff00);
-            MI_CpuCopy8(r, &message->mUnk_03[1], data_02098098.mUnk_00);
-            r += data_02098098.mUnk_00;
+            MI_CpuCopy8(r, &message->mUnk_03[1], gPieceSizes.mUnk_00);
+            r += gPieceSizes.mUnk_00;
             break;
         default:
             return 0;
@@ -140,10 +140,10 @@ void *MBi_ReceiveRequestDataPiece(Unk0207c474 *message, s32 child) {
         return 0;
     }
     c = message->mUnk_02;
-    if (c > data_02098098.mUnk_04) {
+    if (c > gPieceSizes.mUnk_04) {
         return 0;
     }
-    MI_CpuCopy8(message->mUnk_03, (u8 *) &t->mUnk_000[child - 1] + c * data_02098098.mUnk_00, data_02098098.mUnk_00);
+    MI_CpuCopy8(message->mUnk_03, (u8 *) &t->mUnk_000[child - 1] + c * gPieceSizes.mUnk_00, gPieceSizes.mUnk_00);
     req_buf->mUnk_1e0[child - 1] |= 1 << c;
     if (IsGetAllRequestData(child) != 0) {
         return &req_buf->mUnk_000[child - 1];
@@ -154,7 +154,7 @@ void *MBi_ReceiveRequestDataPiece(Unk0207c474 *message, s32 child) {
 s32 IsGetAllRequestData(s32 child) {
     u16 i;
 
-    for (i = 0; i < data_02098098.mUnk_04; i++) {
+    for (i = 0; i < gPieceSizes.mUnk_04; i++) {
         if ((req_buf->mUnk_1e0[child - 1] & (1 << i)) == 0) {
             return 0;
         }
@@ -169,18 +169,18 @@ u8 *MBi_MakeChildSendBuffer(Unk0207c474 *message, u8 *buffer) {
     switch (message->mUnk_00) {
         case 7:
             *c++ = message->mUnk_02;
-            if (message->mUnk_02 > data_02098098.mUnk_04) {
+            if (message->mUnk_02 > gPieceSizes.mUnk_04) {
                 return 0;
             }
-            MI_CpuCopy8(message->mUnk_03, c, data_02098098.mUnk_00);
-            c += data_02098098.mUnk_00;
+            MI_CpuCopy8(message->mUnk_03, c, gPieceSizes.mUnk_00);
+            c += gPieceSizes.mUnk_00;
             break;
         case 9:
             *c = *(u16 *) &message->mUnk_02;
             c[1] = (*(u16 *) &message->mUnk_02 & 0xff00) >> 8;
             c += 2;
-            MI_CpuCopy8(&message->mUnk_03[1], c, data_02098098.mUnk_00);
-            c += data_02098098.mUnk_00;
+            MI_CpuCopy8(&message->mUnk_03[1], c, gPieceSizes.mUnk_00);
+            c += gPieceSizes.mUnk_00;
             break;
         case 8:
         case 10:
@@ -200,11 +200,11 @@ u8 *MBi_MakeChildSendBuffer(Unk0207c474 *message, u8 *buffer) {
 }
 
 u8 MBi_SendRequestDataPiece(void *output, void *pieces) {
-    data_02098090 = (data_02098090 + 1) % data_02098098.mUnk_04;
-    MI_CpuCopy8(pieces + data_02098090 * data_02098098.mUnk_00, output, data_02098098.mUnk_00);
-    return data_02098090;
+    gLastPieceIndex = (gLastPieceIndex + 1) % gPieceSizes.mUnk_04;
+    MI_CpuCopy8(pieces + gLastPieceIndex * gPieceSizes.mUnk_00, output, gPieceSizes.mUnk_00);
+    return gLastPieceIndex;
 }
 
-u8 data_02098090;
+u8 gLastPieceIndex;
 Unk0207c414 *req_buf;
-Unk0207c2b4 data_02098098;
+Unk0207c2b4 gPieceSizes;

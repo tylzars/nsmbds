@@ -106,22 +106,22 @@ void NNSi_SndInitResourceMgr(void) {
 }
 
 void NNS_SndInit(void) {
-    if (data_02092bc4 != 0) {
+    if (sNnsSndInitialized != 0) {
         return;
     }
-    data_02092bc4 = 1;
+    sNnsSndInitialized = 1;
     SND_Init();
-    data_02092bc8.mCallback = BeginSleep;
-    data_02092bc8.mArg = 0;
-    data_02092bd4.mCallback = EndSleep;
-    data_02092bd4.mArg = 0;
-    PM_PrependPreSleepCallback(&data_02092bc8);
-    PM_AppendPostSleepCallback(&data_02092bd4);
+    sPreSleepCallback.mCallback = BeginSleep;
+    sPreSleepCallback.mArg = 0;
+    sPostSleepCallback.mCallback = EndSleep;
+    sPostSleepCallback.mArg = 0;
+    PM_PrependPreSleepCallback(&sPreSleepCallback);
+    PM_AppendPostSleepCallback(&sPostSleepCallback);
     NNSi_SndInitResourceMgr();
     NNSi_SndCaptureInit();
     NNSi_SndPlayerInit();
-    data_02092bbc = -1;
-    data_02092bc0 = 1;
+    sCurDriverInfo = -1;
+    sDriverInfoFirstFlag = 1;
 }
 
 void NNS_SndMain(void) {
@@ -143,8 +143,8 @@ void BeginSleep(void *arg) {
     SND_WaitForCommandProc(t);
 }
 
-s32 data_02092bc0;
-s32 data_02092bc4;
-s8 data_02092bbc;
-PMSleepCallbackInfo data_02092bd4;
-PMSleepCallbackInfo data_02092bc8;
+s32 sDriverInfoFirstFlag;
+s32 sNnsSndInitialized;
+s8 sCurDriverInfo;
+PMSleepCallbackInfo sPostSleepCallback;
+PMSleepCallbackInfo sPreSleepCallback;

@@ -3,7 +3,7 @@
 #include "code_02077340.h"
 #include "code_02097ed8.h"
 
-u8 data_02097ecc;
+u8 gNextSeqNoFixed;
 Unk02097ed8 *brecvBuffp;
 void (*sUnlockFunc)(void);
 void (*sSendVolatCallback)(u32);

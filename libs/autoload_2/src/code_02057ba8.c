@@ -23,7 +23,7 @@ Unk02057e20A NNS_G3dAnmObjInitFuncArray[10] = {{0x4d, 0x4d41, (Unk02057e20Fn) NN
                                   {0x4d, 0x5441, (Unk02057e20Fn) NNSi_G3dAnmObjInitNsBta},
                                   {0x56, 0x5641, (Unk02057e20Fn) NNSi_G3dAnmObjInitNsBva},
                                   {0x4a, 0x4341, (Unk02057e20Fn) NNSi_G3dAnmObjInitNsBca}};
-u32 data_020853dc = 5;
+u32 NNS_G3dAnmFmtNum = 5;
 
 void NNS_G3dAnmObjInit(NNSG3dAnmObj *a, const NNSG3dResAnmHeader *b, const NNSG3dResMdl *c, const NNSG3dResTex *d) {
     u32 e;
@@ -34,7 +34,7 @@ void NNS_G3dAnmObjInit(NNSG3dAnmObj *a, const NNSG3dResAnmHeader *b, const NNSG3
     a->mPriority = 0x7f;
     a->mRatio = 0x1000;
     a->mResTex = d;
-    for (e = 0; e < data_020853dc; e++) {
+    for (e = 0; e < NNS_G3dAnmFmtNum; e++) {
         if (b->mCategory0 == NNS_G3dAnmObjInitFuncArray[e].mUnk_00 && b->mCategory1 == NNS_G3dAnmObjInitFuncArray[e].mUnk_02) {
             NNS_G3dAnmObjInitFuncArray[e].mUnk_04(a, b, c);
             return;

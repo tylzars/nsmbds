@@ -14,10 +14,10 @@
 void OS_InitLock(void) {
     OSLockWord *p;
 
-    if (data_02094298 != 0) {
+    if (gLockInitialized != 0) {
         return;
     }
-    data_02094298 = 1;
+    gLockInitialized = 1;
     ((OSSystemWork *) 0x027ffc00)->mLockInit.mLockFlag = 0;
     OS_LockByWord(0x7e, &((OSSystemWork *) 0x027ffc00)->mLockInit, 0);
     p = &((OSSystemWork *) 0x027ffc00)->mLockInit;

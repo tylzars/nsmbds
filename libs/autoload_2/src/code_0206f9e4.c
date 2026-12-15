@@ -84,8 +84,8 @@ s32 WmInitCore(void *wmSysBuf, u16 dmaNo, u32 bufSize) {
         WM_SetPortCallback(d, 0, 0);
     }
 
-    OS_InitMessageQueue(&bufMsgQ, data_02096b70, 10);
-    for (p = data_02096be0, i = 0; i < 10; i++, p++) {
+    OS_InitMessageQueue(&bufMsgQ, bufMsg, 10);
+    for (p = fifoBuf, i = 0; i < 10; i++, p++) {
         p->mUnk_00 = 0x8000;
         DC_StoreRange(p, 2);
         OS_SendMessage(&bufMsgQ, p, 1);
@@ -199,4 +199,4 @@ s32 WMi_CheckIdle(void) {
 }
 
 u32 data_02096bdc;
-Unk0206fae4 data_02096be0[10];
+Unk0206fae4 fifoBuf[10];

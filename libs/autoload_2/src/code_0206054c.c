@@ -11,7 +11,7 @@
 #include "code_0205d4b0.h"
 #include "code_02067510.h"
 #include "code_02066e98.h"
-Unk02085638 data_02085638 = {-1};
+Unk02085638 sCallbackInfo = {-1};
 
 extern s32 NNS_SndCaptureStartEffect(void *buffer, s32 bufSize, s32 format, s32 rate, s32 interval,
                                      void (*callback)(void *buffer, void *bufSize, s32 format, s32 rate,
@@ -21,11 +21,11 @@ extern s32 NNS_SndCaptureStartEffect(void *buffer, s32 bufSize, s32 format, s32 
 s32 NNS_SndCaptureStartOutputEffect(void *buffer, void *bufSize, s32 type) {
     NNS_SndCaptureChangeOutputEffect(type);
     return NNS_SndCaptureStartEffect(buffer, (s32) bufSize, 0, 32000, 2,
-                                     (void (*)(void *, void *, s32, s32, void *)) EffectCallback, &data_02085638);
+                                     (void (*)(void *, void *, s32, s32, void *)) EffectCallback, &sCallbackInfo);
 }
 
 void NNS_SndCaptureStopOutputEffect(void) {
-    if (data_02085638.mUnk_00 == 1) {
+    if (sCallbackInfo.mUnk_00 == 1) {
         SNDi_SetSurroundDecay(0);
     }
     NNS_SndCaptureStopEffect();
@@ -34,30 +34,30 @@ void NNS_SndCaptureStopOutputEffect(void) {
 void NNS_SndCaptureChangeOutputEffect(s32 type) {
     u32 s;
 
-    if (type == data_02085638.mUnk_00) {
+    if (type == sCallbackInfo.mUnk_00) {
         return;
     }
-    if (data_02085638.mUnk_00 == 1) {
+    if (sCallbackInfo.mUnk_00 == 1) {
         SNDi_SetSurroundDecay(0);
     }
     s = OS_DisableInterrupts();
-    MIi_CpuClear16(0, data_02085638.mUnk_18, 192);
-    data_02085638.mUnk_00 = type;
+    MIi_CpuClear16(0, sCallbackInfo.mUnk_18, 192);
+    sCallbackInfo.mUnk_00 = type;
     switch (type) {
         case 1:
-            data_02085638.mUnk_04 = SurroundProc;
+            sCallbackInfo.mUnk_04 = SurroundProc;
             break;
         case 2:
-            data_02085638.mUnk_04 = HeadphoneProc;
+            sCallbackInfo.mUnk_04 = HeadphoneProc;
             break;
         case 3:
-            data_02085638.mUnk_04 = MonoProc;
+            sCallbackInfo.mUnk_04 = MonoProc;
             break;
         case 0:
-            data_02085638.mUnk_04 = NothingProc;
+            sCallbackInfo.mUnk_04 = NothingProc;
             break;
         default:
-            data_02085638.mUnk_04 = NothingProc;
+            sCallbackInfo.mUnk_04 = NothingProc;
             break;
     }
     OS_RestoreInterrupts(s);

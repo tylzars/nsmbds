@@ -6,7 +6,7 @@
 #include "code_02055710.h"
 #include "autoload_2/sine_table.h"
 
-const Vec3s16 data_02080294 = {0, 0x1000, 0};
+const Vec3s16 gSplEmitterUpAxis = {0, 0x1000, 0};
 
 void SPLBehavior_ApplyGravity(Vec3s16 *a, void *b, Vec3 *c) {
     c->x += a->x;
@@ -226,7 +226,7 @@ void SPLEmitter_ComputeOrthogonalAxes(Unk02054c94 *emtr) {
     Vec3s16 c;
     s32 d;
 
-    b = data_02080294;
+    b = gSplEmitterUpAxis;
     switch ((*emtr->mUnk_20)->mUnk_00_6) {
     case 2:
         c.x = 0x1000;

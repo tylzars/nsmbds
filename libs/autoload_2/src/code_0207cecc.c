@@ -11,7 +11,7 @@
 #include "code_0207d1b8.h"
 #include "code_0207e53c.h"
 #include "code_0207f730.h"
-FILE data_02085780[3] = {{0,
+FILE gStdioFiles[3] = {{0,
                           0,
                           1,
                           1,
@@ -128,30 +128,30 @@ s32 FflushAll(void) {
 
     r = 0;
     i = 1;
-    p = data_02085780;
+    p = gStdioFiles;
     do {
         if (p->mKind != 0) {
             if (fflush(p) != 0) {
                 r = -1;
             }
         }
-        p = i < 3 ? &data_02085780[i++] : 0;
+        p = i < 3 ? &gStdioFiles[i++] : 0;
     } while (p != 0);
     return r;
 }
 
 void abort(void) {
     raise(1);
-    data_0209818c = 1;
+    gAborted = 1;
     exit(1);
 }
 
 void exit(s32 status) {
-    if (data_0209818c == 0) {
+    if (gAborted == 0) {
         RunListNodeCallbacks();
-        if (data_02098184 != 0) {
-            ((void (*)(void)) data_02098184)();
-            data_02098184 = 0;
+        if (gExitCallback != 0) {
+            ((void (*)(void)) gExitCallback)();
+            gExitCallback = 0;
         }
     }
     ExitTail(status);
@@ -183,7 +183,7 @@ void ExitTail(s32 status) {
 }
 
 s32 data_02098180;
-s32 data_0209818c;
-s32 data_02098184;
+s32 gAborted;
+s32 gExitCallback;
 s32 data_02098188;
 void (*data_02098190[64])(void);

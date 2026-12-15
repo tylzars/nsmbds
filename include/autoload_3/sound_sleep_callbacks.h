@@ -4,8 +4,8 @@
 
 typedef struct PMSleepCallbackInfo PMSleepCallbackInfo;
 
-extern s32 data_02092bc0;
-extern s32 data_02092bc4;
-extern s8 data_02092bbc;
-extern PMSleepCallbackInfo data_02092bc8;
-extern PMSleepCallbackInfo data_02092bd4;
+extern s32 sDriverInfoFirstFlag;
+extern s32 sNnsSndInitialized;
+extern s8 sCurDriverInfo;
+extern PMSleepCallbackInfo sPreSleepCallback;
+extern PMSleepCallbackInfo sPostSleepCallback;

@@ -7,7 +7,7 @@ extern u32 data_02097ec8;
 typedef struct Unk02097ed8 Unk02097ed8;
 typedef struct Unk02097ee8 Unk02097ee8;
 
-extern u8 data_02097ecc;
+extern u8 gNextSeqNoFixed;
 extern void (*sSendVolatCallback)(u32);
 extern void (*sUnlockFunc)(void);
 extern void (*sLockFunc)(void *a);

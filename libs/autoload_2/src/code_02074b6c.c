@@ -17,7 +17,7 @@
 
 #include "main/halt_with_registers.h"
 
-u8 data_02085748 = 0xff;
+u8 prev_fid = 0xff;
 
 void MBi_CommParentRecvData(void *header) {
     u16 i;
@@ -61,7 +61,7 @@ s32 MBi_CommParentSendDLFileInfo(void) {
             cnt[data_0209804c->mUnk_1526[i - 1]]++;
         }
     }
-    idx = data_02085748;
+    idx = prev_fid;
     for (j = 0; j < 16; j++) {
         idx = (idx + 1) % 16;
         if (data_0209804c->mUnk_1788[idx].mUnk_5ca != 0) {
@@ -74,7 +74,7 @@ s32 MBi_CommParentSendDLFileInfo(void) {
     if (sel == -1) {
         return 21;
     }
-    data_02085748 = sel;
+    prev_fid = sel;
     for (i = 1; i <= 15; i++) {
         if (data_0209804c->mUnk_14e8[i - 1] == 5) {
             if (sel == data_0209804c->mUnk_1526[i - 1]) {
