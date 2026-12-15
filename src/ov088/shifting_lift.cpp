@@ -157,13 +157,13 @@ BOOL ShiftingLift::AdvanceUntilEnoughRiders(s32 funcArgument) {
         mCurrentFuncStep = funcStep + 1;
         mDrawer.mSegmentTextureIndices[0] = 4;
         switch (mMoveKind) {
-            case SHIFTING_LIFT_MOVE_KIND_ADD_SPEED:
+            case SHIFTING_LIFT_MOVE_ADD_SPEED:
                 mDrawer.mSegmentTextureIndices[3] = 8;
                 break;
-            case SHIFTING_LIFT_MOVE_KIND_SUBTRACT_SPEED:
+            case SHIFTING_LIFT_MOVE_SUBTRACT_SPEED:
                 mDrawer.mSegmentTextureIndices[3] = 2;
                 break;
-            case SHIFTING_LIFT_MOVE_KIND_BY_MOVING_DOWN_FLAG:
+            case SHIFTING_LIFT_MOVE_BY_MOVING_DOWN_FLAG:
                 mDrawer.mSegmentTextureIndices[3] = (mIsMovingDown << 1) + 8;
                 break;
         }
@@ -185,13 +185,13 @@ BOOL ShiftingLift::AdvanceMoving(s32 funcArgument) {
         mCurrentFuncStep = funcStep + 1;
         mDrawer.mSegmentTextureIndices[0] = 3;
         switch (mMoveKind) {
-            case SHIFTING_LIFT_MOVE_KIND_ADD_SPEED:
+            case SHIFTING_LIFT_MOVE_ADD_SPEED:
                 mDrawer.mSegmentTextureIndices[3] = 7;
                 break;
-            case SHIFTING_LIFT_MOVE_KIND_SUBTRACT_SPEED:
+            case SHIFTING_LIFT_MOVE_SUBTRACT_SPEED:
                 mDrawer.mSegmentTextureIndices[3] = 1;
                 break;
-            case SHIFTING_LIFT_MOVE_KIND_BY_MOVING_DOWN_FLAG:
+            case SHIFTING_LIFT_MOVE_BY_MOVING_DOWN_FLAG:
                 mDrawer.mSegmentTextureIndices[3] = (mIsMovingDown << 1) + 7;
                 break;
         }
@@ -212,11 +212,11 @@ BOOL ShiftingLift::AdvanceMoving(s32 funcArgument) {
             mDrawer.mSegmentTextureIndices[6] = 6;
         }
         switch (mLifetimeKind) {
-            case SHIFTING_LIFT_LIFETIME_KIND_COUNT_DOWN:
+            case SHIFTING_LIFT_LIFETIME_COUNT_DOWN:
                 mLifetimeRemaining = mLifetimeRemaining - 1;
                 break;
-            case SHIFTING_LIFT_LIFETIME_KIND_RESET_WITH_ONE_RIDER:
-            case SHIFTING_LIFT_LIFETIME_KIND_RESET_WITH_ALL_RIDERS:
+            case SHIFTING_LIFT_LIFETIME_RESET_ONE_RIDER:
+            case SHIFTING_LIFT_LIFETIME_RESET_ALL_RIDERS:
                 if (riderCount < mRidersToKeep) {
                     mLifetimeRemaining = mLifetimeRemaining - 1;
                 } else {
@@ -237,13 +237,13 @@ BOOL ShiftingLift::AdvanceMoving(s32 funcArgument) {
         }
         mPos.x = mPos.x + shift;
         switch (mMoveKind) {
-            case SHIFTING_LIFT_MOVE_KIND_ADD_SPEED:
+            case SHIFTING_LIFT_MOVE_ADD_SPEED:
                 mPos.y = mPos.y + 0x400;
                 break;
-            case SHIFTING_LIFT_MOVE_KIND_SUBTRACT_SPEED:
+            case SHIFTING_LIFT_MOVE_SUBTRACT_SPEED:
                 mPos.y = mPos.y - 0x400;
                 break;
-            case SHIFTING_LIFT_MOVE_KIND_BY_MOVING_DOWN_FLAG:
+            case SHIFTING_LIFT_MOVE_BY_MOVING_DOWN_FLAG:
                 if ((contactFlags & 1) != 0) {
                     mIsMovingDown = 1;
                     mMovingDownTimer = 0x78;
@@ -283,13 +283,13 @@ BOOL ShiftingLift::AdvanceStopped(s32 funcArgument) {
         mCurrentFuncStep = funcStep + 1;
         mDrawer.mSegmentTextureIndices[0] = 4;
         switch (mMoveKind) {
-            case SHIFTING_LIFT_MOVE_KIND_ADD_SPEED:
+            case SHIFTING_LIFT_MOVE_ADD_SPEED:
                 mDrawer.mSegmentTextureIndices[3] = 8;
                 break;
-            case SHIFTING_LIFT_MOVE_KIND_SUBTRACT_SPEED:
+            case SHIFTING_LIFT_MOVE_SUBTRACT_SPEED:
                 mDrawer.mSegmentTextureIndices[3] = 2;
                 break;
-            case SHIFTING_LIFT_MOVE_KIND_BY_MOVING_DOWN_FLAG:
+            case SHIFTING_LIFT_MOVE_BY_MOVING_DOWN_FLAG:
                 mDrawer.mSegmentTextureIndices[3] = (mIsMovingDown << 1) + 8;
                 break;
         }
@@ -339,10 +339,10 @@ s32 ShiftingLift::TryInitOnCreate() {
     u32 lifetimeKind = (creationValue & 0x3000) >> 12;
     mLifetimeKind = lifetimeKind;
     switch (lifetimeKind) {
-        case SHIFTING_LIFT_LIFETIME_KIND_RESET_WITH_ONE_RIDER:
+        case SHIFTING_LIFT_LIFETIME_RESET_ONE_RIDER:
             mRidersToKeep = 1;
             break;
-        case SHIFTING_LIFT_LIFETIME_KIND_RESET_WITH_ALL_RIDERS:
+        case SHIFTING_LIFT_LIFETIME_RESET_ALL_RIDERS:
             mRidersToKeep = GetSlotCount();
             break;
     }

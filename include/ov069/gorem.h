@@ -15,9 +15,9 @@ class Collider;
 
 class Gorem;
 
-#define GOREM_REMOVE_ALL_HEADS_BY_GIANT 1
+#define GOREM_REMOVE_ALL_HEADS_GIANT 1
 
-#define GOREM_REMOVE_ALL_HEADS_BY_BLUE_SHELL_SLIDE 2
+#define GOREM_REMOVE_ALL_HEADS_BLUE_SHELL_SLIDE 2
 
 typedef BOOL (Gorem::*GoremFn)();
 

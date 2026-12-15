@@ -27,7 +27,7 @@ class ObjBellows;
 
 typedef BOOL (ObjBellows::*ObjBellowsFn)(s32);
 
-#define OBJ_BELLOWS_CONTACT_LEVEL_GROUND_POUND_DIVE 2
+#define OBJ_BELLOWS_CONTACT_GROUND_POUND_DIVE 2
 
 class ObjBellows : public ReactiveObject {
 public:

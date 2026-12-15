@@ -754,7 +754,7 @@ BOOL Wakaba::AdvanceCrawl() {
                     mAlignedFrames = mAlignedFrames + 1;
                     if (mAlignedFrames >= 26) {
                         mTimer = 5;
-                        mStep = WAKABA_CRAWL_STEP_APPROACH_BEND_ANGLE;
+                        mStep = WAKABA_CRAWL_STEP_APPROACH_BEND;
                         mUnk_17c4 = 0;
                         mTailCatchingUp = 1;
                         mStateCounter = 0;
@@ -776,7 +776,7 @@ BOOL Wakaba::AdvanceCrawl() {
                 }
                 break;
             }
-            case WAKABA_CRAWL_STEP_APPROACH_BEND_ANGLE:
+            case WAKABA_CRAWL_STEP_APPROACH_BEND:
                 if (mTailCatchingUp != 0) {
                     mStateCounter = mStateCounter + 1;
                     mUnk_1290 += mPathDirection;
@@ -793,12 +793,12 @@ BOOL Wakaba::AdvanceCrawl() {
                 }
                 if (mStateCounter >= 15) {
                     if (ApproachTargetAngle(&mRotation.mAngleZ, mBendAngle, 0x180) != 0) {
-                        mStep = WAKABA_CRAWL_STEP_HOLD_BEND_ANGLE;
+                        mStep = WAKABA_CRAWL_STEP_HOLD_BEND;
                         mTimer = 5;
                     }
                 }
                 break;
-            case WAKABA_CRAWL_STEP_HOLD_BEND_ANGLE:
+            case WAKABA_CRAWL_STEP_HOLD_BEND:
                 if (mTailCatchingUp != 0) {
                     mStateCounter = mStateCounter + 1;
                     mUnk_1290 += mPathDirection;
@@ -815,12 +815,12 @@ BOOL Wakaba::AdvanceCrawl() {
                 } else {
                     mTimer = mTimer - 1;
                     if (mTimer == 0) {
-                        mStep = WAKABA_CRAWL_STEP_APPROACH_STRAIGHT_ANGLE;
+                        mStep = WAKABA_CRAWL_STEP_APPROACH_STRAIGHT;
                         mTimer = 1;
                     }
                 }
                 break;
-            case WAKABA_CRAWL_STEP_APPROACH_STRAIGHT_ANGLE:
+            case WAKABA_CRAWL_STEP_APPROACH_STRAIGHT:
                 if (ApproachTargetAngle(&mRotation.mAngleZ, mStraightAngle, 0x180) != 0) {
                     mStep = WAKABA_CRAWL_STEP_CRAWL_ALONG_SURFACE;
                     mTimer = 0;

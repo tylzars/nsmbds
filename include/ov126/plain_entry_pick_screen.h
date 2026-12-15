@@ -45,19 +45,19 @@ public:
     /* 23a */ u8 pad_23a[2];
 };
 
-// BG_VBLANK_WRITE_*: values of mNextWrite for TryContinueVBlankWrite. SAVE_PALETTES_AND_CONTROL: copies the BG
-// palettes, uploads the sub BG palette, then does SAVE_CONTROL; SAVE_CONTROL: saves the sub BG2 control and rewrites
-// it; UPLOAD_PALETTES_AND_RESTORE_CONTROL: uploads the saved BG palettes, then does RESTORE_CONTROL; RESTORE_CONTROL:
+// VBLANK_WRITE_*: values of BgVBlankWriter::mNextWrite for TryContinueVBlankWrite. SAVE_PALETTES_AND_CONTROL: copies
+// the BG palettes, uploads the sub BG palette, then does SAVE_CONTROL; SAVE_CONTROL: saves the sub BG2 control and
+// rewrites it; RESTORE_PALETTES_CONTROL: uploads the saved BG palettes, then does RESTORE_CONTROL; RESTORE_CONTROL:
 // writes the saved sub BG2 control back; NONE: nothing requested.
-#define BG_VBLANK_WRITE_NONE -1
+#define VBLANK_WRITE_NONE -1
 
-#define BG_VBLANK_WRITE_SAVE_PALETTES_AND_CONTROL 0
+#define VBLANK_WRITE_SAVE_PALETTES_AND_CONTROL 0
 
-#define BG_VBLANK_WRITE_SAVE_CONTROL 1
+#define VBLANK_WRITE_SAVE_CONTROL 1
 
-#define BG_VBLANK_WRITE_UPLOAD_PALETTES_AND_RESTORE_CONTROL 2
+#define VBLANK_WRITE_RESTORE_PALETTES_CONTROL 2
 
-#define BG_VBLANK_WRITE_RESTORE_CONTROL 3
+#define VBLANK_WRITE_RESTORE_CONTROL 3
 
 // BgVBlankWriter: scene hook whose UpdateOnVBlank writes the sub BG0 and BG2 control registers when requested and whose
 // TryContinueVBlankWrite copies and uploads the BG palettes and rewrites the sub BG2 control.

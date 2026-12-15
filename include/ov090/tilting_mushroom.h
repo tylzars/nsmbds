@@ -57,9 +57,9 @@ public:
     /* 194 */ AngledCapDrawer mCapDrawer;
 };
 
-#define TILTING_MUSHROOM_SIDE_INCREASE_TILT_ANGLE 1
+#define TILTING_MUSHROOM_SIDE_INCREASE_ANGLE 1
 
-#define TILTING_MUSHROOM_SIDE_DECREASE_TILT_ANGLE 2
+#define TILTING_MUSHROOM_SIDE_DECREASE_ANGLE 2
 
 // TiltingMushroom: kinoko kuki is Japanese for mushroom stalk.
 class TiltingMushroom : public ReactiveObject {

@@ -191,31 +191,31 @@ void Floater::AdvanceApproachAtGameStart() {
             case 1:
                 StartWaveAcross();
                 break;
-            case FLOATER_PATTERN_KIND_REFLECT_VERTICALLY:
+            case FLOATER_PATTERN_REFLECT_VERTICALLY:
                 StartReflectVertically();
                 break;
-            case FLOATER_PATTERN_KIND_REFLECT_IN_FIXED_BOX:
+            case FLOATER_PATTERN_REFLECT_IN_FIXED_BOX:
                 StartReflectInFixedBox();
                 break;
-            case FLOATER_PATTERN_KIND_V_SHAPE_SHUTTLE:
+            case FLOATER_PATTERN_V_SHAPE_SHUTTLE:
                 StartVShapeShuttle();
                 break;
-            case FLOATER_PATTERN_KIND_REFLECT_IN_BOUNDS:
+            case FLOATER_PATTERN_REFLECT_IN_BOUNDS:
                 StartReflectInBounds();
                 break;
-            case FLOATER_PATTERN_KIND_DIAGONAL_SHUTTLE_FALLING:
+            case FLOATER_PATTERN_DIAGONAL_SHUTTLE_FALLING:
                 StartDiagonalShuttleFalling();
                 break;
-            case FLOATER_PATTERN_KIND_DIAGONAL_SHUTTLE_RISING:
+            case FLOATER_PATTERN_DIAGONAL_SHUTTLE_RISING:
                 StartDiagonalShuttleRising();
                 break;
-            case FLOATER_PATTERN_KIND_EDGES_CLOCKWISE:
+            case FLOATER_PATTERN_EDGES_CLOCKWISE:
                 StartEdgesClockwise();
                 break;
-            case FLOATER_PATTERN_KIND_EDGES_COUNTERCLOCKWISE:
+            case FLOATER_PATTERN_EDGES_COUNTERCLOCKWISE:
                 StartEdgesCounterclockwise();
                 break;
-            case FLOATER_PATTERN_KIND_DODGE:
+            case FLOATER_PATTERN_DODGE:
                 StartDodge();
                 break;
             default:
@@ -271,31 +271,31 @@ void Floater::AdvanceApproachDuringPlay() {
             case 1:
                 StartWaveAcross();
                 break;
-            case FLOATER_PATTERN_KIND_REFLECT_VERTICALLY:
+            case FLOATER_PATTERN_REFLECT_VERTICALLY:
                 StartReflectVertically();
                 break;
-            case FLOATER_PATTERN_KIND_REFLECT_IN_FIXED_BOX:
+            case FLOATER_PATTERN_REFLECT_IN_FIXED_BOX:
                 StartReflectInFixedBox();
                 break;
-            case FLOATER_PATTERN_KIND_V_SHAPE_SHUTTLE:
+            case FLOATER_PATTERN_V_SHAPE_SHUTTLE:
                 StartVShapeShuttle();
                 break;
-            case FLOATER_PATTERN_KIND_REFLECT_IN_BOUNDS:
+            case FLOATER_PATTERN_REFLECT_IN_BOUNDS:
                 StartReflectInBounds();
                 break;
-            case FLOATER_PATTERN_KIND_DIAGONAL_SHUTTLE_FALLING:
+            case FLOATER_PATTERN_DIAGONAL_SHUTTLE_FALLING:
                 StartDiagonalShuttleFalling();
                 break;
-            case FLOATER_PATTERN_KIND_DIAGONAL_SHUTTLE_RISING:
+            case FLOATER_PATTERN_DIAGONAL_SHUTTLE_RISING:
                 StartDiagonalShuttleRising();
                 break;
-            case FLOATER_PATTERN_KIND_EDGES_CLOCKWISE:
+            case FLOATER_PATTERN_EDGES_CLOCKWISE:
                 StartEdgesClockwise();
                 break;
-            case FLOATER_PATTERN_KIND_EDGES_COUNTERCLOCKWISE:
+            case FLOATER_PATTERN_EDGES_COUNTERCLOCKWISE:
                 StartEdgesCounterclockwise();
                 break;
-            case FLOATER_PATTERN_KIND_DODGE:
+            case FLOATER_PATTERN_DODGE:
                 StartDodge();
                 break;
             default:

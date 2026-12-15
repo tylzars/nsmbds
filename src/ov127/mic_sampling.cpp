@@ -98,13 +98,13 @@ u16 CopyMicSamples() {
                 byteDestination = (s8 *) gMicState.mCopyBuffer;
                 break;
 
-            case MICROPHONE_SAMPLE_TYPE_COPY_HALFWORDS_FIRST:
+            case MICROPHONE_SAMPLE_TYPE_HALFWORDS_FIRST:
 
-            case MICROPHONE_SAMPLE_TYPE_COPY_HALFWORDS_SECOND:
+            case MICROPHONE_SAMPLE_TYPE_HALFWORDS_SECOND:
 
-            case MICROPHONE_SAMPLE_TYPE_COPY_HALFWORDS_THIRD:
+            case MICROPHONE_SAMPLE_TYPE_HALFWORDS_THIRD:
 
-            case MICROPHONE_SAMPLE_TYPE_COPY_HALFWORDS_FOURTH:
+            case MICROPHONE_SAMPLE_TYPE_HALFWORDS_FOURTH:
                 halfwordDestination = (s16 *) gMicState.mCopyBuffer;
                 sourcePtrAddress = (s16 **) (&gMicReadPtr);
                 break;
@@ -119,13 +119,13 @@ u16 CopyMicSamples() {
                     sampleValue = *(byteDestination++);
                     break;
 
-                case MICROPHONE_SAMPLE_TYPE_COPY_HALFWORDS_FIRST:
+                case MICROPHONE_SAMPLE_TYPE_HALFWORDS_FIRST:
 
-                case MICROPHONE_SAMPLE_TYPE_COPY_HALFWORDS_SECOND:
+                case MICROPHONE_SAMPLE_TYPE_HALFWORDS_SECOND:
 
-                case MICROPHONE_SAMPLE_TYPE_COPY_HALFWORDS_THIRD:
+                case MICROPHONE_SAMPLE_TYPE_HALFWORDS_THIRD:
 
-                case MICROPHONE_SAMPLE_TYPE_COPY_HALFWORDS_FOURTH:
+                case MICROPHONE_SAMPLE_TYPE_HALFWORDS_FOURTH:
                     *halfwordDestination = *((*sourcePtrAddress)++);
                     sampleValue = *(halfwordDestination++);
                     break;

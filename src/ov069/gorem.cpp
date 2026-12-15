@@ -267,10 +267,10 @@ void RequestRemoveAllHeadsOnContact(Gorem *gorem, SlotPlayer *slotPlayer) {
     }
     s8 power = slotPlayer->mPower;
     if (power == 3) {
-        gorem->mRemoveAllHeadsRequested = GOREM_REMOVE_ALL_HEADS_BY_GIANT;
+        gorem->mRemoveAllHeadsRequested = GOREM_REMOVE_ALL_HEADS_GIANT;
     } else if (power == 5) {
         if (GetBlueShellSlideKind(slotPlayer) != 0) {
-            gorem->mRemoveAllHeadsRequested = GOREM_REMOVE_ALL_HEADS_BY_BLUE_SHELL_SLIDE;
+            gorem->mRemoveAllHeadsRequested = GOREM_REMOVE_ALL_HEADS_BLUE_SHELL_SLIDE;
         }
     }
 }

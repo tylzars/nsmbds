@@ -404,7 +404,7 @@ s32 PlainEntryPickScreen::DrawObject() {
 
 BgVBlankWriter::BgVBlankWriter() {
     mSubBgPalette = NULL;
-    mNextWrite = BG_VBLANK_WRITE_NONE;
+    mNextWrite = VBLANK_WRITE_NONE;
     mSubBgControlRequested = 0;
 }
 
@@ -440,7 +440,7 @@ void BgVBlankWriter::UploadMainAndSubBgPalettes() {
 
 void BgVBlankWriter::RequestVBlankWrite(s32 nextWrite) {
     mNextWrite = nextWrite;
-    if (nextWrite != BG_VBLANK_WRITE_SAVE_PALETTES_AND_CONTROL) {
+    if (nextWrite != VBLANK_WRITE_SAVE_PALETTES_AND_CONTROL) {
         return;
     }
     if (mSubBgPalette != NULL) {
@@ -456,24 +456,24 @@ static inline SubBg2Control ReadSubBg2Control() {
 
 BOOL BgVBlankWriter::TryContinueVBlankWrite() {
     switch (mNextWrite) {
-        case BG_VBLANK_WRITE_SAVE_PALETTES_AND_CONTROL:
+        case VBLANK_WRITE_SAVE_PALETTES_AND_CONTROL:
             CopyBgPalettesAndFlush();
             UploadSubBgPalette();
-        case BG_VBLANK_WRITE_SAVE_CONTROL:
+        case VBLANK_WRITE_SAVE_CONTROL:
             SubBg2Control subBg2Control = ReadSubBg2Control();
             mSavedSubBg2Control = subBg2Control;
             reg_G2S_DB_BG2CNT =
                 mSavedSubBg2Control.mUnk_07 << 7 | reg_G2S_DB_BG2CNT & 0x43 | 0x600 | mSavedSubBg2Control.mUnk_02 << 2;
             break;
-        case BG_VBLANK_WRITE_UPLOAD_PALETTES_AND_RESTORE_CONTROL:
+        case VBLANK_WRITE_RESTORE_PALETTES_CONTROL:
             UploadMainAndSubBgPalettes();
-        case BG_VBLANK_WRITE_RESTORE_CONTROL:
+        case VBLANK_WRITE_RESTORE_CONTROL:
             reg_G2S_DB_BG2CNT = mSavedSubBg2Control.mUnk_0e << 14 | reg_G2S_DB_BG2CNT & 0x43 |
                                 mSavedSubBg2Control.mUnk_07 << 7 | mSavedSubBg2Control.mUnk_08 << 8 |
                                 mSavedSubBg2Control.mUnk_02 << 2;
             break;
     }
-    mNextWrite = BG_VBLANK_WRITE_NONE;
+    mNextWrite = VBLANK_WRITE_NONE;
     return TRUE;
 }
 
@@ -720,7 +720,7 @@ void BgScrollPopupMenu::SaveScreenState() {
     mSavedSubDispcntFlags = gSubDispcntFlags;
     gMainDispcntFlags = 24;
     gSubDispcntFlags = 24;
-    gBgVBlankWriter.RequestVBlankWrite(BG_VBLANK_WRITE_SAVE_CONTROL);
+    gBgVBlankWriter.RequestVBlankWrite(VBLANK_WRITE_SAVE_CONTROL);
     mSavedMainBg2ScrollX = gMainBg2ScrollX;
     mSavedMainBg2ScrollY = gMainBg2ScrollY;
     mSavedMainBg3ScrollX = gMainBg3ScrollX;
@@ -737,7 +737,7 @@ void BgScrollPopupMenu::SaveScreenState() {
 }
 
 BOOL BgScrollPopupMenu::TryRestoreScreenState(s32 menuState) {
-    gBgVBlankWriter.RequestVBlankWrite(BG_VBLANK_WRITE_RESTORE_CONTROL);
+    gBgVBlankWriter.RequestVBlankWrite(VBLANK_WRITE_RESTORE_CONTROL);
     SetMainBg2Scroll(mSavedMainBg2ScrollX, mSavedMainBg2ScrollY);
     SetMainBg3Scroll(mSavedMainBg3ScrollX, mSavedMainBg3ScrollY);
     SetSubBg2Scroll(mSavedSubBg2ScrollX, mSavedSubBg2ScrollY);
@@ -777,13 +777,13 @@ void BgScrollPopupMenu::HideSubScreenMessage() {
 
 void PlainEntryPickPopupMenu::SaveScreenState() {
     BgScrollPopupMenu::SaveScreenState();
-    gBgVBlankWriter.RequestVBlankWrite(BG_VBLANK_WRITE_SAVE_PALETTES_AND_CONTROL);
+    gBgVBlankWriter.RequestVBlankWrite(VBLANK_WRITE_SAVE_PALETTES_AND_CONTROL);
     gUnreadIsPopupScreenSaved = 1;
 }
 
 BOOL PlainEntryPickPopupMenu::TryRestoreScreenState(s32 menuState) {
     BgScrollPopupMenu::TryRestoreScreenState(menuState);
-    gBgVBlankWriter.RequestVBlankWrite(BG_VBLANK_WRITE_UPLOAD_PALETTES_AND_RESTORE_CONTROL);
+    gBgVBlankWriter.RequestVBlankWrite(VBLANK_WRITE_RESTORE_PALETTES_CONTROL);
     gUnreadIsPopupScreenSaved = 0;
     return TRUE;
 }
