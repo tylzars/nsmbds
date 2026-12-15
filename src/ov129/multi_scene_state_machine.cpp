@@ -601,22 +601,22 @@ void InitSubOamGrid(void) {
         gSubOamCopy[clearIndex].mUnk_04 = 0;
     }
 
-    rowTop = 0, tileRow = 0;
-    if (rowTop < 192) {
+    rowTop = 0;
+    tileRow = 0;
+    do {
+        s32 tileColumn;
+        colLeft = 0;
+        tileColumn = 0;
         do {
-            s32 tileColumn;
-            colLeft = 0, tileColumn = 0;
-            if (colLeft < 256) {
-                do {
-                    gSubOamCopy[entryIndex].mUnk_00 = rowTop & 255 | 0xc0000c00 | (colLeft & 0x1ff) << 16;
-                    gSubOamCopy[entryIndex].mUnk_04h = tileColumn + ((u32) tileRow << 5) | 0xf000;
-                    colLeft += 64, tileColumn = tileColumn + 8;
-                    entryIndex++;
-                } while (colLeft < 256);
-            }
-            rowTop += 64, tileRow += 8;
-        } while (rowTop < 192);
-    }
+            gSubOamCopy[entryIndex].mUnk_00 = rowTop & 255 | 0xc0000c00 | (colLeft & 0x1ff) << 16;
+            gSubOamCopy[entryIndex].mUnk_04h = tileColumn + ((u32) tileRow << 5) | 0xf000;
+            colLeft += 64;
+            tileColumn = tileColumn + 8;
+            entryIndex++;
+        } while (colLeft < 256);
+        rowTop += 64;
+        tileRow += 8;
+    } while (rowTop < 192);
     FlushCacheRangeOrAll(gSubOamCopy, 1024);
     GXS_LoadOAM(gSubOamCopy, 0, 1024);
 }

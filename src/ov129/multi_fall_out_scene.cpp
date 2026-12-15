@@ -536,21 +536,19 @@ void MultiFallOutScene::StampLinePoint(s32 centerColumn, s32 centerRow, s32 colo
         do {
             j = 0;
             if (size > 0) {
-                if (j < size) {
-                    do {
-                        pixelColumn = j;
-                        pixelColumn += centerColumn - halfSize;
-                        if (pixelColumn >= 0 && pixelColumn < 256 && pixelRow >= 0 && pixelRow < 192) {
-                            rowPtr = charBase + (pixelRow / 8 * 32 + pixelColumn / 8) * 32;
-                            rowPtr += (pixelRow & 7) * 4;
-                            MIi_CpuCopy32(rowWordPtr = (u32 *) rowPtr, &gMultiPixelRowScratch, 4);
-                            s32 nibbleShift = (pixelColumn & 7) * 4;
-                            gMultiPixelRowScratch =
-                                gMultiPixelRowScratch & (-1 ^ 0xf << nibbleShift) | color << nibbleShift;
-                            MIi_CpuCopy32(&gMultiPixelRowScratch, rowWordPtr, 4);
-                        }
-                        j += 1;
-                    } while (j < size);
+                while (j < size) {
+                    pixelColumn = j;
+                    pixelColumn += centerColumn - halfSize;
+                    if (pixelColumn >= 0 && pixelColumn < 256 && pixelRow >= 0 && pixelRow < 192) {
+                        rowPtr = charBase + (pixelRow / 8 * 32 + pixelColumn / 8) * 32;
+                        rowPtr += (pixelRow & 7) * 4;
+                        MIi_CpuCopy32(rowWordPtr = (u32 *) rowPtr, &gMultiPixelRowScratch, 4);
+                        s32 nibbleShift = (pixelColumn & 7) * 4;
+                        gMultiPixelRowScratch =
+                            gMultiPixelRowScratch & (-1 ^ 0xf << nibbleShift) | color << nibbleShift;
+                        MIi_CpuCopy32(&gMultiPixelRowScratch, rowWordPtr, 4);
+                    }
+                    j += 1;
                 }
             }
             i++, pixelRow++;

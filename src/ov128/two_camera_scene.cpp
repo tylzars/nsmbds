@@ -89,15 +89,13 @@ void InitSubOamEntries(void) {
     for (rowTop = 0, tileRow = 0; rowTop < 192; rowTop += 64, tileRow += 8) {
         colLeft = 0;
         tileColumn = 0;
-        if (colLeft < 256) {
-            do {
-                gSceneSubOamCopy[entryIndex].mUnk_00 = rowTop & 0xff | 0xc0000c00 | (colLeft & 0x1ff) << 16;
-                gSceneSubOamCopy[entryIndex].mUnk_04h = tileColumn + ((u32) tileRow << 5) | 0xf000;
-                colLeft += 64;
-                tileColumn += 8;
-                entryIndex++;
-            } while (colLeft < 256);
-        }
+        do {
+            gSceneSubOamCopy[entryIndex].mUnk_00 = rowTop & 0xff | 0xc0000c00 | (colLeft & 0x1ff) << 16;
+            gSceneSubOamCopy[entryIndex].mUnk_04h = tileColumn + ((u32) tileRow << 5) | 0xf000;
+            colLeft += 64;
+            tileColumn += 8;
+            entryIndex++;
+        } while (colLeft < 256);
     }
 
     FlushCacheRangeOrAll(gSceneSubOamCopy, 1024);

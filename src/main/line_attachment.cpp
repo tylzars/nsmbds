@@ -1128,19 +1128,17 @@ void CircleLine::CarryRidersAlongLine() {
     } else {
         angleDelta = mAngle - mPrevAngle;
         attachment = mFirstRider;
-        if (attachment != NULL) {
-            do {
-                if ((u8) (attachment->mAttachFlags & LINE_ATTACHMENT_FLAG_NOT_CARRIED) == 0) {
-                    position = attachment->mPosition;
-                    ownerMovement =
-                        ComputeRotatedPair(attachment->mCenterOffset.mX, attachment->mCenterOffset.mY, angleDelta);
-                    position->x = ownerMovement.mX + mCenter.mX;
-                    if ((mLineFlags & POINT_LINE_FLAG_Y_NOT_CARRIED) == 0) {
-                        position->y = ownerMovement.mY + mCenter.mY;
-                    }
+        while (attachment != NULL) {
+            if ((u8) (attachment->mAttachFlags & LINE_ATTACHMENT_FLAG_NOT_CARRIED) == 0) {
+                position = attachment->mPosition;
+                ownerMovement =
+                    ComputeRotatedPair(attachment->mCenterOffset.mX, attachment->mCenterOffset.mY, angleDelta);
+                position->x = ownerMovement.mX + mCenter.mX;
+                if ((mLineFlags & POINT_LINE_FLAG_Y_NOT_CARRIED) == 0) {
+                    position->y = ownerMovement.mY + mCenter.mY;
                 }
-                attachment = attachment->mNextObject;
-            } while (attachment != NULL);
+            }
+            attachment = attachment->mNextObject;
         }
     }
 }

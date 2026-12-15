@@ -77,7 +77,7 @@ BOOL PlainRideHeightStalkBodyDrawer::TryLocateIKinokoKukiU3Texture() {
 void PlainRideHeightStalkBodyDrawer::SetupTextureParams() {
     u32 texImageParam = mTextureHolder.GetTexImageParam(0);
     mSecondQuadTexImageParam = texImageParam;
-    mFirstQuadTexImageParam = ((texImageParam & -0x3900000) | (((texImageParam & 0xffff) + 0x20) & 0xffff)) | 0x820000;
+    mFirstQuadTexImageParam = (texImageParam & -0x3900000) | (((texImageParam & 0xffff) + 0x20) & 0xffff) | 0x820000;
     mTexPlttBase = mTextureHolder.GetPlttBase(0);
 }
 

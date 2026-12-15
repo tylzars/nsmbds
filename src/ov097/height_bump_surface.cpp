@@ -123,25 +123,23 @@ BOOL HeightBumpSurface::TryCreateModelsOrLocateTexture() {
 
 void HeightBumpSurface::UpdateContactsAndStartBump() {
     TileContact *chain1Contact = mBounds.mAttachedContacts[1];
-    if (chain1Contact != NULL) {
-        do {
-            ReactiveObject *chain1Owner = chain1Contact->mOwner;
-            if (chain1Owner != NULL) {
-                if (IsObjectInGroupOne(chain1Owner)) {
-                    s32 contactOwnerSlot = chain1Contact->mOwnerSlot;
-                    if ((u32) contactOwnerSlot < 2) {
-                        s32 contactPosX = chain1Contact->mPosition->x;
-                        if (mBumps[0].TryStart(contactPosX + 0x3000 - mPos.x, contactOwnerSlot)) {
-                            mTileBoundsRecord.mFirst = contactPosX + 0x3000 - mPos.x;
-                            mMainTileContact.SetBoundsFromObject(this, NULL, &mTileBoundsRecord, NULL, NULL);
-                            mMainTileContact.mOwnerSlot = contactOwnerSlot;
-                            mOwnerSlot = contactOwnerSlot;
-                        }
+    while (chain1Contact != NULL) {
+        ReactiveObject *chain1Owner = chain1Contact->mOwner;
+        if (chain1Owner != NULL) {
+            if (IsObjectInGroupOne(chain1Owner)) {
+                s32 contactOwnerSlot = chain1Contact->mOwnerSlot;
+                if ((u32) contactOwnerSlot < 2) {
+                    s32 contactPosX = chain1Contact->mPosition->x;
+                    if (mBumps[0].TryStart(contactPosX + 0x3000 - mPos.x, contactOwnerSlot)) {
+                        mTileBoundsRecord.mFirst = contactPosX + 0x3000 - mPos.x;
+                        mMainTileContact.SetBoundsFromObject(this, NULL, &mTileBoundsRecord, NULL, NULL);
+                        mMainTileContact.mOwnerSlot = contactOwnerSlot;
+                        mOwnerSlot = contactOwnerSlot;
                     }
                 }
             }
-            chain1Contact = chain1Contact->mNextAttached[1];
-        } while (chain1Contact != NULL);
+        }
+        chain1Contact = chain1Contact->mNextAttached[1];
     }
     TileContact *chain0Contact = mBounds.mAttachedContacts[0];
     if (chain0Contact == NULL) {

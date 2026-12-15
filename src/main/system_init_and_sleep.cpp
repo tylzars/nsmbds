@@ -69,12 +69,10 @@ void ClearSleepStateDelayedUpdateLoop(void) {
 }
 
 void UpdateSleepWhileStateThenForward(u32 startupWord) {
-    if (gSleepState != 0) {
-        do {
-            UpdateSleep();
-            SuspendUntilIrqCountThenCallback();
-            gAfterIrqWaitHook();
-        } while (gSleepState != 0);
+    while (gSleepState != 0) {
+        UpdateSleep();
+        SuspendUntilIrqCountThenCallback();
+        gAfterIrqWaitHook();
     }
     func_020666a8(startupWord);
 }

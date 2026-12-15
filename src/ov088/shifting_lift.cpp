@@ -89,36 +89,34 @@ s32 ShiftingLift::ScanRidersAndDefeatGroupTwo(s32 *offsetSum, s32 *diveFlag, s32
     *contactFlags = 0;
     u8 diveTimer = mDiveTimer;
     LineAttachment *attachment = mLine.mFirstRider;
-    if (attachment != NULL) {
-        do {
-            ReactiveObject *owner = attachment->mOwner;
-            if (owner->mGroup == 1) {
-                *offsetSum = *offsetSum + (attachment->mLineDistance - 0x3c000);
-                riderCount++;
-                if (mIsMovingDown == 0) {
-                    if ((((SlotPlayer *) owner)->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) !=
-                        0) {
-                        diveTimer = 30;
-                        *contactFlags = *contactFlags | 1;
-                    }
-                }
-                if ((((SlotPlayer *) owner)->mContactFlags & SLOT_PLAYER_STATE_CONTACT_X_BLOCKED_MASK) != 0) {
-                    *contactFlags = *contactFlags | 2;
-                }
-                if (diveTimer == 0) {
-                    if ((((SlotPlayer *) owner)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
-                        diveTimer = 30;
-                        *diveFlag = 1;
-                    }
-                }
-            } else if (owner->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
-                if (owner->mMainTileContact.RefreshContactFlags(0) != 0) {
-                    owner->mContactSide = ((attachment->mLineDistance - 0x3c000) >> 31) & 1;
-                    DefeatAndAddScore(owner);
+    while (attachment != NULL) {
+        ReactiveObject *owner = attachment->mOwner;
+        if (owner->mGroup == 1) {
+            *offsetSum = *offsetSum + (attachment->mLineDistance - 0x3c000);
+            riderCount++;
+            if (mIsMovingDown == 0) {
+                if ((((SlotPlayer *) owner)->mContactFlags & SLOT_PLAYER_STATE_CONTACT_FLAG_POSITIVE_Y_BLOCKED) !=
+                    0) {
+                    diveTimer = 30;
+                    *contactFlags = *contactFlags | 1;
                 }
             }
-            attachment = attachment->mNextObject;
-        } while (attachment != NULL);
+            if ((((SlotPlayer *) owner)->mContactFlags & SLOT_PLAYER_STATE_CONTACT_X_BLOCKED_MASK) != 0) {
+                *contactFlags = *contactFlags | 2;
+            }
+            if (diveTimer == 0) {
+                if ((((SlotPlayer *) owner)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+                    diveTimer = 30;
+                    *diveFlag = 1;
+                }
+            }
+        } else if (owner->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
+            if (owner->mMainTileContact.RefreshContactFlags(0) != 0) {
+                owner->mContactSide = ((attachment->mLineDistance - 0x3c000) >> 31) & 1;
+                DefeatAndAddScore(owner);
+            }
+        }
+        attachment = attachment->mNextObject;
     }
     if (diveTimer != 0) {
         mDiveTimer = diveTimer - 1;

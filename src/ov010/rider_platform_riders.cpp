@@ -67,20 +67,18 @@ void RiderPlatform::UpdateRiders() {
     riderFlags[0] = 0;
     riderFlags[1] = 0;
     LineAttachment *entry = mLine.mFirstRider;
-    if (entry != NULL) {
-        do {
-            ReactiveObject *carried = entry->mOwner;
-            if (carried->mGroup == 1) {
-                s32 index = carried->mOwnerSlot;
-                if ((u32) index < 2) {
-                    mRiderFlags[index] = 1;
-                    offset = entry->mLineDistance - mLineHalfLength;
-                    offset = (u32) offset;
-                    mRiderOffsetSum += offset;
-                }
+    while (entry != NULL) {
+        ReactiveObject *carried = entry->mOwner;
+        if (carried->mGroup == 1) {
+            s32 index = carried->mOwnerSlot;
+            if ((u32) index < 2) {
+                mRiderFlags[index] = 1;
+                offset = entry->mLineDistance - mLineHalfLength;
+                offset = (u32) offset;
+                mRiderOffsetSum += offset;
             }
-            entry = entry->mNextObject;
-        } while (entry != NULL);
+        }
+        entry = entry->mNextObject;
     }
 }
 

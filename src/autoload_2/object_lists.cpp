@@ -254,14 +254,12 @@ ObjectTreeLink *ObjectTree::FindNextLinkOfKind(s32 kind, ObjectTreeLink *previou
     } else {
         link = previous->ComputeNextLinkDepthFirst();
     }
-    if (link != NULL) {
-        do {
-            isMatch = link->mOwner->mKindNumber == kind;
-            if (isMatch) {
-                return link;
-            }
-            link = link->ComputeNextLinkDepthFirst();
-        } while (link != NULL);
+    while (link != NULL) {
+        isMatch = link->mOwner->mKindNumber == kind;
+        if (isMatch) {
+            return link;
+        }
+        link = link->ComputeNextLinkDepthFirst();
     }
     return NULL;
 }
@@ -274,14 +272,12 @@ ObjectTreeLink *ObjectTree::FindNextLinkOfCategory(s32 category, ObjectTreeLink 
     } else {
         link = previous->ComputeNextLinkDepthFirst();
     }
-    if (link != NULL) {
-        do {
-            isMatch = link->mOwner->mCategory == category;
-            if (isMatch) {
-                return link;
-            }
-            link = link->ComputeNextLinkDepthFirst();
-        } while (link != NULL);
+    while (link != NULL) {
+        isMatch = link->mOwner->mCategory == category;
+        if (isMatch) {
+            return link;
+        }
+        link = link->ComputeNextLinkDepthFirst();
     }
     return NULL;
 }
@@ -379,14 +375,12 @@ BOOL ObjectPassList::RunHandlerOnAllObjects() {
 ObjectLink *LinkList::FindLinkByObjectId(s32 objectId) {
     ObjectLink *link = mUnk_00;
     u32 isMatch;
-    if (link != NULL) {
-        do {
-            isMatch = link->mOwner->mId == objectId;
-            if (isMatch) {
-                return link;
-            }
-            link = link->mNextLink;
-        } while (link != NULL);
+    while (link != NULL) {
+        isMatch = link->mOwner->mId == objectId;
+        if (isMatch) {
+            return link;
+        }
+        link = link->mNextLink;
     }
     return NULL;
 }

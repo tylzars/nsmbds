@@ -186,15 +186,11 @@ void SinkingSurface::ClampTargetsToSlope() {
         } while (leftIndex < leftEnd);
     }
     s32 rightBound = 0x10000;
-    u32 rightIndex = mLastSegmentIndex - 2;
-    if (rightIndex > 3) {
-        do {
-            rightBound -= 0xa000;
-            if (mSurfaceTargets[rightIndex] < rightBound) {
-                mSurfaceTargets[rightIndex] = rightBound;
-            }
-            rightIndex--;
-        } while (rightIndex > 3);
+    for (u32 rightIndex = mLastSegmentIndex - 2; rightIndex > 3; rightIndex--) {
+        rightBound -= 0xa000;
+        if (mSurfaceTargets[rightIndex] < rightBound) {
+            mSurfaceTargets[rightIndex] = rightBound;
+        }
     }
 }
 

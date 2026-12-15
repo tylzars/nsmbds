@@ -2292,24 +2292,22 @@ void TitleMenu::DrawMenu() {
     AddSubOamEntriesAtEntryPos(0, gMenuSlidingSourceEntries, 0, 0, 0, 0, 0, NULL, 0, 0, -(mSlideCounter << 6) / 12);
     slideX = mSlideCounter * 250 / 12;
     i = 0;
-    if (i < 4) {
-        do {
-            if (i == gMenuSelected) {
-                entryX = slideX + mMenuEntries[i].mOffsetX - (mMenuEntryOffset << 1);
-                if ((u8) (mStep + 253) <= 1) {
-                    entryImage = 1;
-                } else {
-                    entryImage = 0;
-                }
+    do {
+        if (i == gMenuSelected) {
+            entryX = slideX + mMenuEntries[i].mOffsetX - (mMenuEntryOffset << 1);
+            if ((u8) (mStep + 253) <= 1) {
+                entryImage = 1;
             } else {
-                entryX = slideX + (mMenuEntries[i].mOffsetX + 24);
-                entryImage = 2;
+                entryImage = 0;
             }
-            AddSubOamEntriesAtEntryPos(gMenuEntryOamEntryIndices[i], gMenuEntryOamSourceEntries[i], 0, entryImage, 0, 0,
-                                       0, NULL, 0, entryX, -4);
-            i++;
-        } while (i < 4);
-    }
+        } else {
+            entryX = slideX + (mMenuEntries[i].mOffsetX + 24);
+            entryImage = 2;
+        }
+        AddSubOamEntriesAtEntryPos(gMenuEntryOamEntryIndices[i], gMenuEntryOamSourceEntries[i], 0, entryImage, 0, 0,
+                                   0, NULL, 0, entryX, -4);
+        i++;
+    } while (i < 4);
 }
 
 void TitleMenu::DrawSlotList() {

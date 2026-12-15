@@ -292,11 +292,9 @@ u32 TileContact::ProbeTopTileSpan(const TileBoundsRecord *bounds, u32 requestFla
         result &= ~0x80000000;
     }
     pending.mStrikeTileBits = 0;
-    if (spanCursor < spanEnd) {
-        do {
-            result |= ProbeTopBumpTile(spanCursor, offsetY, requestFlags, &pending);
-            spanCursor += 0x10000;
-        } while (spanCursor < spanEnd);
+    while (spanCursor < spanEnd) {
+        result |= ProbeTopBumpTile(spanCursor, offsetY, requestFlags, &pending);
+        spanCursor += 0x10000;
     }
     result |= ProbeTopBumpTile(spanEnd, offsetY, requestFlags, &pending);
     if (pending.mStrikeTileBits != 0 && pending.mStrikeTileBits & TILE_VALUE_STRIKE_BLOCK) {
@@ -827,16 +825,14 @@ u32 TileContact::ProbeSideTileSpan(const TileBoundsRecord *bounds, u32 side, u32
     if (side == 1) {
         column = -0x1000 - column;
     }
-    if (rowStart < rowEnd) {
-        do {
-            sampleResult = ProbeSideTile(column, rowStart, requestFlags, side, side);
-            result |= sampleResult;
-            if (sampleResult & 0xc) {
-                fullCount++;
-            }
-            rowStart += 0x10000;
-            sampleCount++;
-        } while (rowStart < rowEnd);
+    while (rowStart < rowEnd) {
+        sampleResult = ProbeSideTile(column, rowStart, requestFlags, side, side);
+        result |= sampleResult;
+        if (sampleResult & 0xc) {
+            fullCount++;
+        }
+        rowStart += 0x10000;
+        sampleCount++;
     }
     sampleResult = ProbeSideTile(column, rowEnd, requestFlags, side, side);
     result |= sampleResult;
@@ -1075,52 +1071,50 @@ void RecordAllPairContacts(void) {
         secondCategoryBit = 1 << secondCategory;
         categoryMask = collider->mParams.mCategoryMask;
         secondCategoryMask = collider->mParams.mSecondCategoryMask;
-        if (otherCollider != NULL) {
-            do {
-                if ((u8) (collider->mDisabledBits & COLLIDER_DISABLED_ANY) == 0 &&
-                    (u8) (otherCollider->mDisabledBits & COLLIDER_DISABLED_ANY) == 0) {
-                    otherCategory = otherCollider->mParams.mCategory;
-                    otherCategoryBit = 1 << otherCategory;
-                    otherCategoryMask = otherCollider->mParams.mCategoryMask;
-                    if ((categoryMask & otherCategoryBit) != 0 && (otherCategoryMask & categoryBit) != 0) {
-                        k = collider->mDepthFilter;
-                        if (k == COLLIDER_DEPTH_FILTER_ANY ||
-                            otherCollider->mDepthFilter == COLLIDER_DEPTH_FILTER_ANY ||
-                            k == otherCollider->mDepthFilter) {
-                            if (gOverlapFuncs[(u8) (collider->mShapeKind + (otherCollider->mShapeKind << 2))](
-                                    collider, otherCollider) != 0) {
-                                collider->mContactCategoryBits |= otherCategoryBit;
-                                otherCollider->mContactCategoryBits |= categoryBit;
-                                if (secondCategory != 0) {
-                                    if ((otherCollider->mParams.mSecondCategoryMask & secondCategoryBit) != 0) {
-                                        otherCollider->mContactSecondCategoryBits =
-                                            otherCollider->mContactSecondCategoryBits | secondCategoryBit;
-                                    } else {
-                                        collider->mSecondMismatchBits |= COLLIDER_SECOND_MISMATCH_FIRST_BIT;
-                                        otherCollider->mSecondMismatchBits |= COLLIDER_SECOND_MISMATCH_SECOND_BIT;
-                                    }
+        while (otherCollider != NULL) {
+            if ((u8) (collider->mDisabledBits & COLLIDER_DISABLED_ANY) == 0 &&
+                (u8) (otherCollider->mDisabledBits & COLLIDER_DISABLED_ANY) == 0) {
+                otherCategory = otherCollider->mParams.mCategory;
+                otherCategoryBit = 1 << otherCategory;
+                otherCategoryMask = otherCollider->mParams.mCategoryMask;
+                if ((categoryMask & otherCategoryBit) != 0 && (otherCategoryMask & categoryBit) != 0) {
+                    k = collider->mDepthFilter;
+                    if (k == COLLIDER_DEPTH_FILTER_ANY ||
+                        otherCollider->mDepthFilter == COLLIDER_DEPTH_FILTER_ANY ||
+                        k == otherCollider->mDepthFilter) {
+                        if (gOverlapFuncs[(u8) (collider->mShapeKind + (otherCollider->mShapeKind << 2))](
+                                collider, otherCollider) != 0) {
+                            collider->mContactCategoryBits |= otherCategoryBit;
+                            otherCollider->mContactCategoryBits |= categoryBit;
+                            if (secondCategory != 0) {
+                                if ((otherCollider->mParams.mSecondCategoryMask & secondCategoryBit) != 0) {
+                                    otherCollider->mContactSecondCategoryBits =
+                                        otherCollider->mContactSecondCategoryBits | secondCategoryBit;
+                                } else {
+                                    collider->mSecondMismatchBits |= COLLIDER_SECOND_MISMATCH_FIRST_BIT;
+                                    otherCollider->mSecondMismatchBits |= COLLIDER_SECOND_MISMATCH_SECOND_BIT;
                                 }
-                                if (otherCollider->mParams.mSecondCategory != 0) {
-                                    k = 1 << otherCollider->mParams.mSecondCategory;
-                                    if ((secondCategoryMask & k) != 0) {
-                                        collider->mContactSecondCategoryBits |= k;
-                                    } else {
-                                        otherCollider->mSecondMismatchBits |= COLLIDER_SECOND_MISMATCH_FIRST_BIT;
-                                        collider->mSecondMismatchBits |= COLLIDER_SECOND_MISMATCH_SECOND_BIT;
-                                    }
+                            }
+                            if (otherCollider->mParams.mSecondCategory != 0) {
+                                k = 1 << otherCollider->mParams.mSecondCategory;
+                                if ((secondCategoryMask & k) != 0) {
+                                    collider->mContactSecondCategoryBits |= k;
+                                } else {
+                                    otherCollider->mSecondMismatchBits |= COLLIDER_SECOND_MISMATCH_FIRST_BIT;
+                                    collider->mSecondMismatchBits |= COLLIDER_SECOND_MISMATCH_SECOND_BIT;
                                 }
-                                if (collider->mParams.mContactCallback != NULL) {
-                                    collider->mParams.mContactCallback(collider, otherCollider);
-                                }
-                                if (otherCollider->mParams.mContactCallback != NULL) {
-                                    otherCollider->mParams.mContactCallback(otherCollider, collider);
-                                }
+                            }
+                            if (collider->mParams.mContactCallback != NULL) {
+                                collider->mParams.mContactCallback(collider, otherCollider);
+                            }
+                            if (otherCollider->mParams.mContactCallback != NULL) {
+                                otherCollider->mParams.mContactCallback(otherCollider, collider);
                             }
                         }
                     }
                 }
-                otherCollider = otherCollider->mNext;
-            } while (otherCollider != NULL);
+            }
+            otherCollider = otherCollider->mNext;
         }
         collider = collider->mNext;
     } while (collider != NULL);

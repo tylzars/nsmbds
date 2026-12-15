@@ -104,11 +104,9 @@ s32 Process::AdvanceListMembership() {
             gDeleteList.AddToFront(&mLinks.mFirstPriorityLink);
             mLifecycleState = 2;
             childLinks = (ObjectLinks *) mLinks.mFirstChild;
-            if (childLinks != NULL) {
-                do {
-                    childLinks->mOwner->RequestEnd();
-                    childLinks = (ObjectLinks *) childLinks->mNextSibling;
-                } while (childLinks != NULL);
+            while (childLinks != NULL) {
+                childLinks->mOwner->RequestEnd();
+                childLinks = (ObjectLinks *) childLinks->mNextSibling;
             }
             break;
 

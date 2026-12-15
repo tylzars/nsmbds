@@ -750,124 +750,122 @@ void CatcherScene::RefreshBandLines() {
         mThrownShots[shotIndex].mPosY != mThrownShots[shotIndex].mPrevPosY) {
         MIi_CpuClear16(0, G2S_GetBG2CharPtr(), 0x6000);
         bandIndex = 0;
-        if (bandIndex < 2) {
-            do {
-                if (bandIndex == 0) {
-                    cursorColumn = 108;
-                    cursorRow = 34;
-                    endColumn = mThrownShots[shotIndex].mPosX >> 12;
-                    pixelY = mThrownShots[shotIndex].mPosY >> 12;
-                    if (pixelY >= 34) {
-                        endRow = pixelY + 4;
-                    } else {
-                        endRow = pixelY - 4;
-                    }
-                    endColumn = endColumn - 4;
+        do {
+            if (bandIndex == 0) {
+                cursorColumn = 108;
+                cursorRow = 34;
+                endColumn = mThrownShots[shotIndex].mPosX >> 12;
+                pixelY = mThrownShots[shotIndex].mPosY >> 12;
+                if (pixelY >= 34) {
+                    endRow = pixelY + 4;
                 } else {
-                    cursorColumn = 148;
-                    cursorRow = 34;
-                    endColumn = mThrownShots[shotIndex].mPosX >> 12;
-                    pixelY = mThrownShots[shotIndex].mPosY >> 12;
-                    if (pixelY >= 34) {
-                        endRow = pixelY + 4;
-                    } else {
-                        endRow = pixelY - 4;
+                    endRow = pixelY - 4;
+                }
+                endColumn = endColumn - 4;
+            } else {
+                cursorColumn = 148;
+                cursorRow = 34;
+                endColumn = mThrownShots[shotIndex].mPosX >> 12;
+                pixelY = mThrownShots[shotIndex].mPosY >> 12;
+                if (pixelY >= 34) {
+                    endRow = pixelY + 4;
+                } else {
+                    endRow = pixelY - 4;
+                }
+                endColumn = endColumn + 4;
+            }
+            deltaColumn = endColumn - cursorColumn;
+            absDeltaColumn = deltaColumn;
+            if (deltaColumn < 0) {
+                absDeltaColumn = -deltaColumn;
+            }
+            deltaRow = endRow - cursorRow;
+            pixelY = deltaRow;
+            if (deltaRow < 0) {
+                pixelY = -deltaRow;
+            }
+            if (absDeltaColumn >= pixelY) {
+                mBandLineError = absDeltaColumn / 2;
+                while (1) {
+                    if (deltaColumn == 0) {
+                        PlotBg2Block2(cursorColumn, cursorRow, 2);
+                        break;
                     }
-                    endColumn = endColumn + 4;
-                }
-                deltaColumn = endColumn - cursorColumn;
-                absDeltaColumn = deltaColumn;
-                if (deltaColumn < 0) {
-                    absDeltaColumn = -deltaColumn;
-                }
-                deltaRow = endRow - cursorRow;
-                pixelY = deltaRow;
-                if (deltaRow < 0) {
-                    pixelY = -deltaRow;
-                }
-                if (absDeltaColumn >= pixelY) {
-                    mBandLineError = absDeltaColumn / 2;
-                    while (1) {
-                        if (deltaColumn == 0) {
-                            PlotBg2Block2(cursorColumn, cursorRow, 2);
+                    if (deltaColumn > 0) {
+                        cursorColumn++;
+                        mBandLineError += pixelY;
+                        if (mBandLineError > absDeltaColumn) {
+                            if (deltaRow >= 0) {
+                                cursorRow++;
+                            } else {
+                                cursorRow--;
+                            }
+                            mBandLineError -= absDeltaColumn;
+                        }
+                        PlotBg2Block2(cursorColumn, cursorRow, 2);
+                        if (cursorColumn == endColumn) {
                             break;
                         }
-                        if (deltaColumn > 0) {
-                            cursorColumn++;
-                            mBandLineError += pixelY;
-                            if (mBandLineError > absDeltaColumn) {
-                                if (deltaRow >= 0) {
-                                    cursorRow++;
-                                } else {
-                                    cursorRow--;
-                                }
-                                mBandLineError -= absDeltaColumn;
+                    } else {
+                        cursorColumn--;
+                        mBandLineError += pixelY;
+                        if (mBandLineError > absDeltaColumn) {
+                            if (deltaRow >= 0) {
+                                cursorRow++;
+                            } else {
+                                cursorRow--;
                             }
-                            PlotBg2Block2(cursorColumn, cursorRow, 2);
-                            if (cursorColumn == endColumn) {
-                                break;
-                            }
-                        } else {
-                            cursorColumn--;
-                            mBandLineError += pixelY;
-                            if (mBandLineError > absDeltaColumn) {
-                                if (deltaRow >= 0) {
-                                    cursorRow++;
-                                } else {
-                                    cursorRow--;
-                                }
-                                mBandLineError -= absDeltaColumn;
-                            }
-                            PlotBg2Block2(cursorColumn, cursorRow, 2);
-                            if (cursorColumn == endColumn) {
-                                break;
-                            }
+                            mBandLineError -= absDeltaColumn;
+                        }
+                        PlotBg2Block2(cursorColumn, cursorRow, 2);
+                        if (cursorColumn == endColumn) {
+                            break;
                         }
                     }
+                }
 
-                } else {
-                    mBandLineError = pixelY / 2;
-                    while (1) {
-                        if (deltaRow == 0) {
-                            PlotBg2Block2(cursorColumn, cursorRow, 2);
+            } else {
+                mBandLineError = pixelY / 2;
+                while (1) {
+                    if (deltaRow == 0) {
+                        PlotBg2Block2(cursorColumn, cursorRow, 2);
+                        break;
+                    }
+                    if (deltaRow > 0) {
+                        cursorRow++;
+                        mBandLineError += absDeltaColumn;
+                        if (mBandLineError > pixelY) {
+                            if (deltaColumn >= 0) {
+                                cursorColumn++;
+                            } else {
+                                cursorColumn--;
+                            }
+                            mBandLineError -= pixelY;
+                        }
+                        PlotBg2Block2(cursorColumn, cursorRow, 2);
+                        if (cursorRow == endRow) {
                             break;
                         }
-                        if (deltaRow > 0) {
-                            cursorRow++;
-                            mBandLineError += absDeltaColumn;
-                            if (mBandLineError > pixelY) {
-                                if (deltaColumn >= 0) {
-                                    cursorColumn++;
-                                } else {
-                                    cursorColumn--;
-                                }
-                                mBandLineError -= pixelY;
+                    } else {
+                        cursorRow--;
+                        mBandLineError += absDeltaColumn;
+                        if (mBandLineError > pixelY) {
+                            if (deltaColumn >= 0) {
+                                cursorColumn++;
+                            } else {
+                                cursorColumn--;
                             }
-                            PlotBg2Block2(cursorColumn, cursorRow, 2);
-                            if (cursorRow == endRow) {
-                                break;
-                            }
-                        } else {
-                            cursorRow--;
-                            mBandLineError += absDeltaColumn;
-                            if (mBandLineError > pixelY) {
-                                if (deltaColumn >= 0) {
-                                    cursorColumn++;
-                                } else {
-                                    cursorColumn--;
-                                }
-                                mBandLineError -= pixelY;
-                            }
-                            PlotBg2Block2(cursorColumn, cursorRow, 2);
-                            if (cursorRow == endRow) {
-                                break;
-                            }
+                            mBandLineError -= pixelY;
+                        }
+                        PlotBg2Block2(cursorColumn, cursorRow, 2);
+                        if (cursorRow == endRow) {
+                            break;
                         }
                     }
                 }
-                bandIndex++;
-            } while (bandIndex < 2);
-        }
+            }
+            bandIndex++;
+        } while (bandIndex < 2);
     }
     mThrownShots[shotIndex].mPrevPosX = mThrownShots[shotIndex].mPosX;
     mThrownShots[shotIndex].mPrevPosY = mThrownShots[shotIndex].mPosY;

@@ -886,19 +886,17 @@ void ClimbScene::AdvanceFollowers(s32 playerIndex) {
     s32 i;
     s32 notFollowingCountAfter = 0;
     i = 0;
-    if (i < 2) {
-        do {
-            if (mPlayers[playerIndex].mFollowerIsLive[i] != 0) {
-                (this->*gFollowerStateAdvanceFuncs[mPlayers[playerIndex].mFollowerState[i]])(playerIndex, i);
-                AdvanceFollowerBurst(playerIndex, i);
-                if (mPlayers[playerIndex].mFollowerState[i] != FOLLOWER_STATE_ENTER_MIC_STATE_OR_ADVANCE_OFFSETS) {
-                    notFollowingCountAfter = (s32) (notFollowingCountAfter + 1);
-                    notFollowingCountAfter = (u32) notFollowingCountAfter;
-                }
+    do {
+        if (mPlayers[playerIndex].mFollowerIsLive[i] != 0) {
+            (this->*gFollowerStateAdvanceFuncs[mPlayers[playerIndex].mFollowerState[i]])(playerIndex, i);
+            AdvanceFollowerBurst(playerIndex, i);
+            if (mPlayers[playerIndex].mFollowerState[i] != FOLLOWER_STATE_ENTER_MIC_STATE_OR_ADVANCE_OFFSETS) {
+                notFollowingCountAfter = (s32) (notFollowingCountAfter + 1);
+                notFollowingCountAfter = (u32) notFollowingCountAfter;
             }
-            i = i + 1;
-        } while (i < 2);
-    }
+        }
+        i = i + 1;
+    } while (i < 2);
     if (notFollowingCountAfter != 0) {
         return;
     }

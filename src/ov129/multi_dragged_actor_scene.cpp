@@ -804,62 +804,60 @@ void MultiDraggedActorScene::AdvanceRound() {
         mShotProgressPerCall = 400;
     }
     mShotProgress += mShotProgressPerCall;
-    if (mShotProgress >= 200) {
-        do {
-            mShotProgress -= 200;
-            for (s32 j = 0; j < 64; j++) {
-                if (mEdgeShots[j].mIsActive == 0) {
-                    s32 shotStartColumn;
-                    s32 shotStartRow;
-                    switch ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15) {
-                        case MULTI_DRAGGED_ACTOR_SCENE_SHOT_EDGE_TOP:
-                            shotStartColumn = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 0x120 >> 15;
-                            shotStartColumn -= 16;
-                            shotStartRow = -16;
-                            break;
-                        case MULTI_DRAGGED_ACTOR_SCENE_SHOT_EDGE_BOTTOM:
-                            shotStartColumn = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 0x120 >> 15;
-                            shotStartColumn -= 16;
-                            shotStartRow = 0xd0;
-                            break;
-                        case MULTI_DRAGGED_ACTOR_SCENE_SHOT_EDGE_LEFT:
-                            shotStartColumn = -16;
-                            shotStartRow = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 0xe0 >> 15;
-                            shotStartRow -= 16;
-                            break;
-                        case MULTI_DRAGGED_ACTOR_SCENE_SHOT_EDGE_RIGHT:
-                            shotStartColumn = 0x110;
-                            shotStartRow = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 0xe0 >> 15;
-                            shotStartRow -= 16;
-                            break;
-                    }
-                    shotStartColumn <<= 12;
-                    s32 factor = gPresentParticipantCount;
-                    shotStartRow <<= 12;
-                    u32 word = AdvanceRandomAndSetCaller();
-                    s32 targetActorIndex = (word >> 16 & 0x7fff) * factor >> 15;
-                    AdvanceRandomAndSetCaller();
-                    s32 shotSpeed = mRoundFrames + 0x1800;
-                    if (level == 0) {
-                        shotSpeed /= 4;
-                    } else if (level == 1) {
-                        shotSpeed /= 2;
-                    }
-                    PlaneVector shotVelocity;
-                    if (shotSpeed >= 0x8000) {
-                        shotSpeed = 0x8000;
-                    }
-                    s32 verticalDelta = mActors[targetActorIndex].mPos.mY - shotStartRow;
-                    shotVelocity.mX = mActors[targetActorIndex].mPos.mX - shotStartColumn;
-                    shotVelocity.mY = verticalDelta;
-                    if (shotVelocity.TryNormalize()) {
-                        shotVelocity.MultiplyInPlace(shotSpeed);
-                    }
-                    mEdgeShots[j].Start(&PlaneVector(shotStartColumn, shotStartRow), &shotVelocity);
-                    break;
+    while (mShotProgress >= 200) {
+        mShotProgress -= 200;
+        for (s32 j = 0; j < 64; j++) {
+            if (mEdgeShots[j].mIsActive == 0) {
+                s32 shotStartColumn;
+                s32 shotStartRow;
+                switch ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 4 >> 15) {
+                    case MULTI_DRAGGED_ACTOR_SCENE_SHOT_EDGE_TOP:
+                        shotStartColumn = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 0x120 >> 15;
+                        shotStartColumn -= 16;
+                        shotStartRow = -16;
+                        break;
+                    case MULTI_DRAGGED_ACTOR_SCENE_SHOT_EDGE_BOTTOM:
+                        shotStartColumn = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 0x120 >> 15;
+                        shotStartColumn -= 16;
+                        shotStartRow = 0xd0;
+                        break;
+                    case MULTI_DRAGGED_ACTOR_SCENE_SHOT_EDGE_LEFT:
+                        shotStartColumn = -16;
+                        shotStartRow = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 0xe0 >> 15;
+                        shotStartRow -= 16;
+                        break;
+                    case MULTI_DRAGGED_ACTOR_SCENE_SHOT_EDGE_RIGHT:
+                        shotStartColumn = 0x110;
+                        shotStartRow = (AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 0xe0 >> 15;
+                        shotStartRow -= 16;
+                        break;
                 }
+                shotStartColumn <<= 12;
+                s32 factor = gPresentParticipantCount;
+                shotStartRow <<= 12;
+                u32 word = AdvanceRandomAndSetCaller();
+                s32 targetActorIndex = (word >> 16 & 0x7fff) * factor >> 15;
+                AdvanceRandomAndSetCaller();
+                s32 shotSpeed = mRoundFrames + 0x1800;
+                if (level == 0) {
+                    shotSpeed /= 4;
+                } else if (level == 1) {
+                    shotSpeed /= 2;
+                }
+                PlaneVector shotVelocity;
+                if (shotSpeed >= 0x8000) {
+                    shotSpeed = 0x8000;
+                }
+                s32 verticalDelta = mActors[targetActorIndex].mPos.mY - shotStartRow;
+                shotVelocity.mX = mActors[targetActorIndex].mPos.mX - shotStartColumn;
+                shotVelocity.mY = verticalDelta;
+                if (shotVelocity.TryNormalize()) {
+                    shotVelocity.MultiplyInPlace(shotSpeed);
+                }
+                mEdgeShots[j].Start(&PlaneVector(shotStartColumn, shotStartRow), &shotVelocity);
+                break;
             }
-        } while (mShotProgress >= 200);
+        }
     }
     for (s32 j = 0; j < 64; j++) {
         mEdgeShots[j].Advance();

@@ -250,12 +250,10 @@ s32 ObjRotCannon::TryInitOnCreate() {
     mBounds.AddToList();
     mSegmentMask = 0;
     segmentIndex = 0;
-    if (segmentIndex < mSegmentCount) {
-        do {
-            SetCurrentFunc(&ObjRotCannon::AdvanceCreateShotThenRotate, segmentIndex);
-            mSegmentMask |= (u8) (1 << segmentIndex);
-            segmentIndex++;
-        } while (segmentIndex < mSegmentCount);
+    while (segmentIndex < mSegmentCount) {
+        SetCurrentFunc(&ObjRotCannon::AdvanceCreateShotThenRotate, segmentIndex);
+        mSegmentMask |= (u8) (1 << segmentIndex);
+        segmentIndex++;
     }
     mPendingReactions = 1;
     return 1;

@@ -123,21 +123,19 @@ void ThreePartHeightBand::DrawWithHeights(Vector *drawPos, s16 *heights, s32 col
         heights++;
         vertexX += 0x100;
         s32 texCoordSShifted = 0x4000;
-        if (heights < segmentEnd) {
-            do {
-                s32 height = heights[0];
-                s32 nextHeight = heights[1];
-                if (height != lastHeight || height != nextHeight) {
-                    func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0);
-                    func_ov097_021863d8_inline3(vertexX, height + 320);
-                    func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0x100);
-                    func_ov097_021863d8_inline3(vertexX, height - 704);
-                }
-                heights++;
-                lastHeight = height;
-                texCoordSShifted += 0x4000;
-                vertexX += 0x100;
-            } while (heights < segmentEnd);
+        while (heights < segmentEnd) {
+            s32 height = heights[0];
+            s32 nextHeight = heights[1];
+            if (height != lastHeight || height != nextHeight) {
+                func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0);
+                func_ov097_021863d8_inline3(vertexX, height + 320);
+                func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0x100);
+                func_ov097_021863d8_inline3(vertexX, height - 704);
+            }
+            heights++;
+            lastHeight = height;
+            texCoordSShifted += 0x4000;
+            vertexX += 0x100;
         }
         lastHeight = *heights;
         func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0);
@@ -158,21 +156,19 @@ void ThreePartHeightBand::DrawWithHeights(Vector *drawPos, s16 *heights, s32 col
         heights++;
         vertexX += 0x100;
         s32 texCoordSShifted = 0x4000;
-        if (heights < segmentEnd) {
-            do {
-                s32 height = heights[0];
-                s32 nextHeight = heights[1];
-                if (height != lastHeight || height != nextHeight) {
-                    func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0);
-                    func_ov097_021863d8_inline3(vertexX, height + 320);
-                    func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0x100);
-                    func_ov097_021863d8_inline3(vertexX, height - 704);
-                }
-                heights++;
-                lastHeight = height;
-                texCoordSShifted += 0x4000;
-                vertexX += 0x100;
-            } while (heights < segmentEnd);
+        while (heights < segmentEnd) {
+            s32 height = heights[0];
+            s32 nextHeight = heights[1];
+            if (height != lastHeight || height != nextHeight) {
+                func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0);
+                func_ov097_021863d8_inline3(vertexX, height + 320);
+                func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0x100);
+                func_ov097_021863d8_inline3(vertexX, height - 704);
+            }
+            heights++;
+            lastHeight = height;
+            texCoordSShifted += 0x4000;
+            vertexX += 0x100;
         }
         lastHeight = *heights;
         func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0);
@@ -193,21 +189,19 @@ void ThreePartHeightBand::DrawWithHeights(Vector *drawPos, s16 *heights, s32 col
         heights++;
         vertexX += 0x100;
         s32 texCoordSShifted = 0x4000;
-        if (heights < segmentEnd) {
-            do {
-                s32 height = heights[0];
-                s32 nextHeight = heights[1];
-                if (height != lastHeight || height != nextHeight) {
-                    func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0);
-                    func_ov097_021863d8_inline3(vertexX, height + 320);
-                    func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0x100);
-                    func_ov097_021863d8_inline3(vertexX, height - 704);
-                }
-                heights++;
-                lastHeight = height;
-                texCoordSShifted += 0x4000;
-                vertexX += 0x100;
-            } while (heights < segmentEnd);
+        while (heights < segmentEnd) {
+            s32 height = heights[0];
+            s32 nextHeight = heights[1];
+            if (height != lastHeight || height != nextHeight) {
+                func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0);
+                func_ov097_021863d8_inline3(vertexX, height + 320);
+                func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0x100);
+                func_ov097_021863d8_inline3(vertexX, height - 704);
+            }
+            heights++;
+            lastHeight = height;
+            texCoordSShifted += 0x4000;
+            vertexX += 0x100;
         }
         lastHeight = *heights;
         func_ov097_021863d8_inline1(texCoordSShifted >> 8, 0);

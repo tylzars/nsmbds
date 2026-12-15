@@ -227,12 +227,10 @@ void WriteTextureParams(TextureHolder *holder, TextureParams *record, u32 flags,
 }
 
 TextureParams *TextureHolder::WriteTextureParamsForRange(TextureParams *records, u32 flags, u32 index, u32 endIndex) {
-    if (index < endIndex) {
-        do {
-            WriteTextureParams(this, records, flags, index, index);
-            index++;
-            records++;
-        } while (index < endIndex);
+    while (index < endIndex) {
+        WriteTextureParams(this, records, flags, index, index);
+        index++;
+        records++;
     }
     return records;
 }

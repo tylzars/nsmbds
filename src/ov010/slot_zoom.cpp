@@ -346,13 +346,11 @@ void ClearZoomFactorCounts(s32 slot) {
     i = 0;
     zeroValue = (s64) i;
     i = zeroValue;
-    if (i < 4) {
-        do {
-            zeroByte = zeroValue;
-            i = i + 1;
-            *counts = zeroByte;
-            ++counts;
-        } while (i < 4);
+    while (i < 4) {
+        zeroByte = zeroValue;
+        i = i + 1;
+        *counts = zeroByte;
+        ++counts;
     }
 }
 

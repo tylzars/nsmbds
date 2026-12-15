@@ -890,22 +890,20 @@ void PairScene::DrawCards() {
     s32 imageEntryIndex;
     s32 priority;
     cardIndex = 0;
-    if (cardIndex < 20) {
-        do {
-            if (mCards[cardIndex].mIsVisible != 0) {
-                priority = 0;
-                if (mState != PAIR_STATE_CARDS_AND_RESOLVE_PAIR) {
-                    priority = 1;
-                }
-                DrawEntriesOnLower(
-                    gPairCardImageEntryLists[imageEntryIndex = *(
-                                                 (volatile u16 *) (&gCardImageIndices[mCards[cardIndex].mKind * 5 +
-                                                                                      mCards[cardIndex].mImageIndex]))],
-                    mCards[cardIndex].mPosX >> 12, mCards[cardIndex].mPosY >> 12, (-1), priority);
+    do {
+        if (mCards[cardIndex].mIsVisible != 0) {
+            priority = 0;
+            if (mState != PAIR_STATE_CARDS_AND_RESOLVE_PAIR) {
+                priority = 1;
             }
-            cardIndex++;
-        } while (cardIndex < 20);
-    }
+            DrawEntriesOnLower(
+                gPairCardImageEntryLists[imageEntryIndex = *(
+                                             (volatile u16 *) (&gCardImageIndices[mCards[cardIndex].mKind * 5 +
+                                                                                  mCards[cardIndex].mImageIndex]))],
+                mCards[cardIndex].mPosX >> 12, mCards[cardIndex].mPosY >> 12, (-1), priority);
+        }
+        cardIndex++;
+    } while (cardIndex < 20);
 }
 
 void PairScene::ResolveOpenedPair() {

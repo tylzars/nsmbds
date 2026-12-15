@@ -3546,12 +3546,10 @@ BOOL TileRunWriter::WriteRowBody() {
             return TRUE;
         }
     }
-    if (mTileCountRemaining > 1) {
-        do {
-            gTileMapView->WriteTileValueFromTable(mCoordColumn, mCoordRow, 122, 0);
-            mCoordColumn += 16;
-            mTileCountRemaining -= 1;
-        } while (mTileCountRemaining > 1);
+    while (mTileCountRemaining > 1) {
+        gTileMapView->WriteTileValueFromTable(mCoordColumn, mCoordRow, 122, 0);
+        mCoordColumn += 16;
+        mTileCountRemaining -= 1;
     }
     return FALSE;
 }

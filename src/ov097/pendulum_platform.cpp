@@ -95,24 +95,22 @@ s32 PendulumPlatform::ComputeRiderInputs(s32 *direction, s32 *directionInputCoun
     s32 directionCount = 0;
     s32 otherCount = 0;
     LineRider *rider = mLine.mFirstRider;
-    if (rider != NULL) {
-        do {
-            s32 ownerSlot = (rider->mObject)->mOwnerSlot;
-            if ((u32) ownerSlot < 2) {
-                u16 buttonBits = gSlotDownBits[ownerSlot];
-                riderCount++;
-                if ((buttonBits & 0x20) != 0) {
-                    directionCount++;
-                    directionSum--;
-                } else if ((buttonBits & 0x10) != 0) {
-                    directionCount++;
-                    directionSum++;
-                } else if ((buttonBits & 0x40) != 0 || (buttonBits & 0x80) != 0) {
-                    otherCount++;
-                }
+    while (rider != NULL) {
+        s32 ownerSlot = (rider->mObject)->mOwnerSlot;
+        if ((u32) ownerSlot < 2) {
+            u16 buttonBits = gSlotDownBits[ownerSlot];
+            riderCount++;
+            if ((buttonBits & 0x20) != 0) {
+                directionCount++;
+                directionSum--;
+            } else if ((buttonBits & 0x10) != 0) {
+                directionCount++;
+                directionSum++;
+            } else if ((buttonBits & 0x40) != 0 || (buttonBits & 0x80) != 0) {
+                otherCount++;
             }
-            rider = rider->mNext;
-        } while (rider != NULL);
+        }
+        rider = rider->mNext;
     }
     *direction = directionSum;
     *directionInputCount = directionCount;

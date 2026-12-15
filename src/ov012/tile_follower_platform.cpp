@@ -123,7 +123,7 @@ BOOL TileFollowerPlatform::AdvanceHiddenState(s32 funcArgument) {
         mLine.AddToList();
         StartScaleWave();
     } else if ((gFlags & mFlagMask) != 0) {
-        if (((mCreationParam & 0x100000) >> 20) != 0) {
+        if ((mCreationParam & 0x100000) >> 20 != 0) {
             SetCurrentFunc(&TileFollowerPlatform::AdvanceUntilRiddenThenFollow, 0);
         } else {
             SetCurrentFunc(&TileFollowerPlatform::AdvanceFollowTiles, 0);
@@ -189,7 +189,7 @@ s32 TileFollowerPlatform::TryInitOnCreate() {
         if ((gCreationFlagMask & gFlags) != 0) {
             mLine.AddToList();
             SetScaleFull();
-            if (((creationValue & 0x100000) >> 20) != 0) {
+            if ((creationValue & 0x100000) >> 20 != 0) {
                 SetCurrentFunc(&TileFollowerPlatform::AdvanceUntilRiddenThenFollow, 0);
             } else {
                 SetCurrentFunc(&TileFollowerPlatform::AdvanceFollowTiles, 0);
@@ -200,7 +200,7 @@ s32 TileFollowerPlatform::TryInitOnCreate() {
     } else {
         mLine.AddToList();
         SetScaleFull();
-        if (((creationValue & 0x100000) >> 20) != 0) {
+        if ((creationValue & 0x100000) >> 20 != 0) {
             SetCurrentFunc(&TileFollowerPlatform::AdvanceUntilRiddenThenFollow, 0);
         } else {
             SetCurrentFunc(&TileFollowerPlatform::AdvanceFollowTiles, 0);

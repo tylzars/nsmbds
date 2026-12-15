@@ -658,8 +658,8 @@ inline void Moray::InitBigMorayLayout(u32 params, u32 boundToRect) {
 
 inline void Moray::InitColliderOffsetsAndStartValues() {
     mCollider.SetupCollider(this, &gMorayColliderParams, 0);
-    mColliderOffsetX = (((s64) mScale.x << 13) + 0x800 >> 12);
-    mColliderOffsetY = (((s64) mScale.y << 13) + 0x800 >> 12);
+    mColliderOffsetX = ((s64) mScale.x << 13) + 0x800 >> 12;
+    mColliderOffsetY = ((s64) mScale.y << 13) + 0x800 >> 12;
     mColliderHalfWidth = ((s64) mScale.x * 0x5c000 + 0x800 >> 12);
     mColliderHalfHeight = ((s64) mScale.y * 0x8000 + 0x800 >> 12);
     mOffsetXPerRotation = -MUL_FIXED12_ROUNDED(mScale.z, 6);

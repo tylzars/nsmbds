@@ -64,7 +64,7 @@ void FallingBlock::UpdateContactTimerAndEnd() {
         mContactTimer -= 1;
         return;
     }
-    gTileMapView->WriteTileValueFromTable(((mPos.x - 0x8000) >> 12), (-((mPos.y + 0x10000) >> 12)), 9, 0);
+    gTileMapView->WriteTileValueFromTable((mPos.x - 0x8000) >> 12, -((mPos.y + 0x10000) >> 12), 9, 0);
     this->RequestEnd();
 }
 

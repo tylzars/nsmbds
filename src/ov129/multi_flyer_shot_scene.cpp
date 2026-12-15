@@ -966,48 +966,44 @@ void MultiFlyerShotScene::DrawScorePopups() {
             }
             s32 digitCount = 0;
             u32 remainingScore = score;
-            if (remainingScore != 0) {
-                do {
-                    remainingScore /= 10;
-                    digitCount = digitCount + 1u;
-                    digitCount = (s32) digitCount;
-                } while (remainingScore != 0);
+            while (remainingScore != 0) {
+                remainingScore /= 10;
+                digitCount = digitCount + 1u;
+                digitCount = (s32) digitCount;
             }
             s32 digitHorizontalOffset = (1 - digitCount) * -7;
-            if (score > 0) {
-                do {
-                    s32 digit = score % 10;
-                    if (digit == 1) {
-                        digitHorizontalOffset += 2;
-                    }
-                    s32 digitSetOffset;
-                    switch (mScorePopups[i].mPlayerIndex) {
-                        case 0:
-                            digitSetOffset = 20;
-                            break;
+            while (score > 0) {
+                s32 digit = score % 10;
+                if (digit == 1) {
+                    digitHorizontalOffset += 2;
+                }
+                s32 digitSetOffset;
+                switch (mScorePopups[i].mPlayerIndex) {
+                    case 0:
+                        digitSetOffset = 20;
+                        break;
 
-                        case 1:
-                            digitSetOffset = 80;
-                            break;
+                    case 1:
+                        digitSetOffset = 80;
+                        break;
 
-                        case 2:
-                            digitSetOffset = 0;
-                            break;
+                    case 2:
+                        digitSetOffset = 0;
+                        break;
 
-                        case 3:
-                            digitSetOffset = 40;
-                            break;
+                    case 3:
+                        digitSetOffset = 40;
+                        break;
 
-                        default:
-                            digitSetOffset = 60;
-                            break;
-                    }
+                    default:
+                        digitSetOffset = 60;
+                        break;
+                }
 
-                    DrawEntryOnScreenWithNullMatrix(gMultiDigitGlyphEntryLists[digit + digitSetOffset],
-                                                    drawHorizontal + digitHorizontalOffset, drawVertical, -1, 0);
-                    score /= 10;
-                    digitHorizontalOffset -= 14;
-                } while (score > 0);
+                DrawEntryOnScreenWithNullMatrix(gMultiDigitGlyphEntryLists[digit + digitSetOffset],
+                                                drawHorizontal + digitHorizontalOffset, drawVertical, -1, 0);
+                score /= 10;
+                digitHorizontalOffset -= 14;
             }
         }
     }

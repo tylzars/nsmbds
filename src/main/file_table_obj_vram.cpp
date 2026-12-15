@@ -33,15 +33,13 @@ void LoadFileTableToObjVram(FileTableEntry *table) {
     u32 loadedSize;
 
     offset = gObjVramLoadOffset;
-    if (table->mFileId != FILE_TABLE_ENTRY_END_FILE_ID) {
-        do {
-            if (offset < 0x20000) {
-                loadedSize = LoadCompressedFileInto(table->mFileId, (void *) (offset + 0x6400000));
-                RefreshTileIndicesForOffset(table, offset >> 7);
-            }
-            table++;
-            offset += loadedSize;
-        } while (table->mFileId != FILE_TABLE_ENTRY_END_FILE_ID);
+    while (table->mFileId != FILE_TABLE_ENTRY_END_FILE_ID) {
+        if (offset < 0x20000) {
+            loadedSize = LoadCompressedFileInto(table->mFileId, (void *) (offset + 0x6400000));
+            RefreshTileIndicesForOffset(table, offset >> 7);
+        }
+        table++;
+        offset += loadedSize;
     }
     gObjVramLoadOffset = offset;
 }
@@ -74,11 +72,9 @@ void LoadFileTableByIndex(s32 index) {
 }
 
 void LoadFileTableEntries(FileTableEntry *table) {
-    if (table->mFileId != FILE_TABLE_ENTRY_END_FILE_ID) {
-        do {
-            AcquireHeapFileInActiveSlots(table->mFileId, 1);
-            table++;
-        } while (table->mFileId != FILE_TABLE_ENTRY_END_FILE_ID);
+    while (table->mFileId != FILE_TABLE_ENTRY_END_FILE_ID) {
+        AcquireHeapFileInActiveSlots(table->mFileId, 1);
+        table++;
     }
 }
 

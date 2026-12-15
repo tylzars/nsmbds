@@ -515,14 +515,12 @@ void EndKp::AdvanceFollowPosAndTransition() {
         mTransitionStarted = 1;
         mTransition.mScreenTransition.mPlacementKind = SCREEN_TRANSITION_PLACEMENT_KIND_END_POSITION;
         u32 entryIndex = ComputeFirstFlaggedTextureEntry();
-        if (entryIndex != -1) {
-            do {
-                u32 bitIndex = entryIndex % 105;
-                if (bitIndex < 128) {
-                    gSaveCache.mStaffrollEntryFlags.mWords[bitIndex >> 5] |= 1 << (bitIndex & 31);
-                }
-                entryIndex = ComputeNextFlaggedTextureEntry(entryIndex);
-            } while (entryIndex != -1);
+        while (entryIndex != -1) {
+            u32 bitIndex = entryIndex % 105;
+            if (bitIndex < 128) {
+                gSaveCache.mStaffrollEntryFlags.mWords[bitIndex >> 5] |= 1 << (bitIndex & 31);
+            }
+            entryIndex = ComputeNextFlaggedTextureEntry(entryIndex);
         }
         SetSubBlendFadeRequested();
         StartSoundId(SE_SYS_WIPE_1, NULL);

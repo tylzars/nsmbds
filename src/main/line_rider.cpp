@@ -376,13 +376,11 @@ s32 LineRider::GetLineAngle() {
                 return line->GetAngle();
             case 1:
                 segmentIndex = mSegmentIndex;
-                if (((SegmentedLine *) line)->mLengths[segmentIndex] == 0) {
-                    do {
-                        if (segmentIndex == 0) {
-                            break;
-                        }
-                        segmentIndex--;
-                    } while (((SegmentedLine *) line)->mLengths[segmentIndex] == 0);
+                while (((SegmentedLine *) line)->mLengths[segmentIndex] == 0) {
+                    if (segmentIndex == 0) {
+                        break;
+                    }
+                    segmentIndex--;
                 }
                 return ((SegmentedLine *) line)->GetAngleAtIndex(segmentIndex);
         }
@@ -595,14 +593,12 @@ void SegmentedLine::CarryRiders() {
         s32 offsetX;
         segmentIndex = rider->mSegmentIndex;
         riderDistance = rider->mSegmentDistance;
-        if (mLengths[segmentIndex] == 0) {
-            do {
-                if (segmentIndex == 0) {
-                    break;
-                }
-                segmentIndex = segmentIndex - 1;
-                riderDistance = rider->mLineDistance;
-            } while (mLengths[segmentIndex] == 0);
+        while (mLengths[segmentIndex] == 0) {
+            if (segmentIndex == 0) {
+                break;
+            }
+            segmentIndex = segmentIndex - 1;
+            riderDistance = rider->mLineDistance;
         }
         tableIndex = (u16) GetAngleAtIndex(segmentIndex) >> 4;
         position = &rider->mObject->mPos;

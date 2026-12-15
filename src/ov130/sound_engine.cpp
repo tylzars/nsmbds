@@ -515,13 +515,11 @@ SoundEntry *SoundEntryPool::FindEntryById(s32 entryId) {
         return NULL;
     }
     entry = mBucketHeads[entryId & 15];
-    if (entry != NULL) {
-        do {
-            if (entryId == entry->mId) {
-                return entry;
-            }
-            entry = entry->mNext;
-        } while (entry != NULL);
+    while (entry != NULL) {
+        if (entryId == entry->mId) {
+            return entry;
+        }
+        entry = entry->mNext;
     }
     return NULL;
 }
