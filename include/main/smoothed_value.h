@@ -79,11 +79,6 @@ struct RectRecord : Rect {
     /* 0f */ u8 mPathId;
 };
 
-struct Unk0201dc04 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 class Vector;
 
 class SmoothedValue {

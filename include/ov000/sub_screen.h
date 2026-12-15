@@ -9,15 +9,6 @@ struct SubScreenPanel;
 
 typedef void (SubScreen::*SubScreenFn)(s32);
 
-class UnkStruct_020bdcc8 {
-public:
-    UnkStruct_020bdcc8();
-    virtual ~UnkStruct_020bdcc8();
-
-    /* 0x04 */ UnkStruct_020c0e18 mUnk_04;
-    /* 0xec */ u8 pad_ec[0x10];
-};
-
 extern const s32 gRememberedMarkerLinearCoefficients[3];
 extern const u16 gSubBg1CycleTiles[4];
 extern const u8 gSubBg1PaletteOffsets[28];

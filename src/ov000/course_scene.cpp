@@ -352,7 +352,7 @@ void CourseScene::NotifyEndRequested() {}
 s32 CourseScene::DrawObject() {
     RefreshZoomAndFourMatrices();
     DrawEmitterManagers();
-    ((SubScreen *) &mSubScreen)->DrawSubScreen();
+    mSubScreen.DrawSubScreen();
     gUnreadCoinBits = 0;
     (this->*gCourseSceneDrawHandlers[mState])();
     GetCurrentSlotObject();
@@ -414,7 +414,7 @@ s32 CourseScene::AdvanceOnExecute() {
     gCourseSceneFrames += 1;
     (this->*gCourseSceneAdvanceHandlers[mState])();
     RefreshCounterDigits();
-    ((SubScreen *) &mSubScreen)->AdvanceSubScreen();
+    mSubScreen.AdvanceSubScreen();
     return TRUE;
 }
 

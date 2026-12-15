@@ -64,17 +64,6 @@ struct EntrySize {
     /* 01 */ u8 mHeight;
 };
 
-struct Unk020883e0 {
-    /* 00 */ u32 mUnk_00;
-    union {
-        /* 04 */ u32 mUnk_04;
-        struct {
-            u16 mUnk_04h;
-            u16 mUnk_06;
-        };
-    };
-};
-
 struct OamMatrixRecord {
     /* 00 */ u32 mUnk_00;
     union {

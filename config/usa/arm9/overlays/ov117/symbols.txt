@@ -31,28 +31,28 @@ gListIndexByKind kind:data(word[2]) addr:0x0218de94
 gWBenFacing4ColliderParams kind:data(any) addr:0x0218de9c
 gWBenFacing6ColliderParams kind:data(any) addr:0x0218deb8
 gIDokanYajirushiRecord kind:data(any) addr:0x0218dee0 ambiguous
-@3401 kind:data(any) addr:0x0218e000 local
-@3329 kind:data(any) addr:0x0218e008 local
-@3413 kind:data(any) addr:0x0218e010 local
-@3462 kind:data(any) addr:0x0218e018 local
-@3013 kind:data(any) addr:0x0218e020 local
-@3395 kind:data(any) addr:0x0218e028 local
-@3389 kind:data(any) addr:0x0218e030 local
-@3383 kind:data(any) addr:0x0218e038 local
-@3377 kind:data(any) addr:0x0218e040 local
-@3407 kind:data(any) addr:0x0218e048 local
-@3419 kind:data(any) addr:0x0218e050 local
-@3241 kind:data(any) addr:0x0218e058 local
-@3235 kind:data(any) addr:0x0218e060 local
-@3229 kind:data(any) addr:0x0218e068 local
-@3223 kind:data(any) addr:0x0218e070 local
-@3217 kind:data(any) addr:0x0218e078 local
-@3211 kind:data(any) addr:0x0218e080 local
-@3205 kind:data(any) addr:0x0218e088 local
-@3199 kind:data(any) addr:0x0218e090 local
-@3175 kind:data(any) addr:0x0218e098 local
-@3044 kind:data(any) addr:0x0218e0a0 local
-@3349 kind:data(any) addr:0x0218e0a8 local
+@3395 kind:data(any) addr:0x0218e000 local
+@3323 kind:data(any) addr:0x0218e008 local
+@3407 kind:data(any) addr:0x0218e010 local
+@3456 kind:data(any) addr:0x0218e018 local
+@3007 kind:data(any) addr:0x0218e020 local
+@3389 kind:data(any) addr:0x0218e028 local
+@3383 kind:data(any) addr:0x0218e030 local
+@3377 kind:data(any) addr:0x0218e038 local
+@3371 kind:data(any) addr:0x0218e040 local
+@3401 kind:data(any) addr:0x0218e048 local
+@3413 kind:data(any) addr:0x0218e050 local
+@3235 kind:data(any) addr:0x0218e058 local
+@3229 kind:data(any) addr:0x0218e060 local
+@3223 kind:data(any) addr:0x0218e068 local
+@3217 kind:data(any) addr:0x0218e070 local
+@3211 kind:data(any) addr:0x0218e078 local
+@3205 kind:data(any) addr:0x0218e080 local
+@3199 kind:data(any) addr:0x0218e088 local
+@3193 kind:data(any) addr:0x0218e090 local
+@3169 kind:data(any) addr:0x0218e098 local
+@3038 kind:data(any) addr:0x0218e0a0 local
+@3343 kind:data(any) addr:0x0218e0a8 local
 gWBenRecord kind:data(any) addr:0x0218e0b0 ambiguous
 _ZTV4WBen kind:data(word[69]) addr:0x0218e0bc
 _ZTV15IDokanYajirushi kind:data(word[69]) addr:0x0218deec

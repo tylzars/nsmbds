@@ -79,9 +79,9 @@ static inline s32 GetLoopSlotCount(void) {
     return IsLinkSessionActive() ? 2 : 1;
 }
 
-UnkStruct_020bdcc8::UnkStruct_020bdcc8() {}
+SubScreen::SubScreen() {}
 
-UnkStruct_020bdcc8::~UnkStruct_020bdcc8() {}
+SubScreen::~SubScreen() {}
 
 void SubScreen::InitSubScreen() {
     s32 slot;

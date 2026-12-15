@@ -132,6 +132,7 @@ public:
 
 class SubScreen {
 public:
+    SubScreen();
     virtual ~SubScreen();
     void DrawSubScreen();
     void AdvanceButtonStateUnlessZero(s32 slot);
@@ -147,20 +148,6 @@ public:
     void DrawByButtonStateWrapper(s32 slot);
 
     /* 04 */ SubScreenPanel mPanel;
-};
-
-class UnkStruct_020c0e18 {
-public:
-    UnkStruct_020c0e18();
-    virtual ~UnkStruct_020c0e18();
-
-    /* 04 */ u8 pad_04[0x74];
-    /* 78 */ PlaneVector mUnk_78[2];
-    /* 90 */ PlaneVector mUnk_90[2];
-    /* a8 */ u8 pad_a8[0xc];
-    /* b4 */ PlaneVector mUnk_b4;
-    /* c0 */ u8 pad_c0[4];
-    /* c4 */ PlaneVector mUnk_c4[3];
 };
 
 extern u16 gFlaggedTileValues[];

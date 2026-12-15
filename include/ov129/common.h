@@ -1062,11 +1062,6 @@ public:
 
 class Thrower;
 
-struct Unk02125434A {
-    /* 00 */ u8 pad_00[0x1c];
-    /* 1c */ u16 mUnk_1c;
-};
-
 class Missile {
 public:
     Missile();

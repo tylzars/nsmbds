@@ -71,12 +71,6 @@ public:
     /* 04 */ u32 mReservedByteIndex;
 };
 
-class UnkStruct_02014100 {
-public:
-    UnkStruct_02014100();
-    virtual ~UnkStruct_02014100();
-};
-
 extern s32 gAllocTextureVramKeyFunc;
 extern s32 gAllocPaletteVramKeyFunc;
 extern u8 gUnreadSetupFlagCopy;

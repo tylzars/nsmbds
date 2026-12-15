@@ -83,13 +83,6 @@ extern const s32 gNetAttackBounds[4];
 
 extern const u16 gBodyOnNetSoundFrames[2][2];
 
-struct Unk0210e740A {
-    /* 00 */ u8 pad_00[4];
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-};
-
 extern const u32 gCarryThrowSoundIds[][2];
 
 extern const u32 gBuriedSoundIds[];

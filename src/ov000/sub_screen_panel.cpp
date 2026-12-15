@@ -178,9 +178,9 @@ extern "C" const s32 gPickLimitsEqualCoins[6] = {0x2, 0x9, 0xc, 0xd, 0x10, 0x10}
 extern "C" const u8 gSubBg1PaletteOffsets[28] = {0x0,  0x4,  0x6,  0x8,  0xa,  0xc,  0xe,  0x10, 0x12, 0x14,
                                                  0x16, 0x18, 0x1a, 0x1c, 0x1e, 0x1c, 0x1a, 0x18, 0x16, 0x14,
                                                  0x12, 0x10, 0xe,  0xc,  0xa,  0x8,  0x6,  0x4};
-UnkStruct_020c0e18::UnkStruct_020c0e18() {}
+SubScreenPanel::SubScreenPanel() {}
 
-UnkStruct_020c0e18::~UnkStruct_020c0e18() {}
+SubScreenPanel::~SubScreenPanel() {}
 
 void SubScreenPanel::LoadSubScreenGraphics(s32 slot) {
     void *paletteFile;
@@ -255,8 +255,8 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 slot) {
     mFallRate[slot] = 0;
     k = 0;
     for (i = 0; i < 3; i++) {
-        mCollectibleScales[i].mUnk_04 = 0x1000;
-        mCollectibleScales[i].mUnk_08 = 0x1000;
+        mCollectibleScales[i].mX = 0x1000;
+        mCollectibleScales[i].mY = 0x1000;
         mCollectiblePulseCount[i] = 0;
         if ((u8) (gPendingCourseLowBits & (1 << i)) != 0 || GetCurrentCourseLowBit(i) != 0) {
             mCollectiblePulseIndex[i] = 0xff;
@@ -282,11 +282,11 @@ void SubScreenPanel::LoadSubScreenGraphics(s32 slot) {
         mInitialWins[slot] = 0;
     }
     mIsContentShown[slot] = 1;
-    mPanelOffset[slot].mOffsetX = 0;
-    mPanelOffset[slot].mUnk_04 = 0;
-    mButtonOffset[slot].mOffsetX = 0x100000;
-    mButtonOffset[slot].mUnk_04 = 0;
-    MI_CpuFill8(&mButtonOffset[1].mUnk_08, 0, 4);
+    mPanelOffset[slot].mX = 0;
+    mPanelOffset[slot].mY = 0;
+    mButtonOffset[slot].mX = 0x100000;
+    mButtonOffset[slot].mY = 0;
+    MI_CpuFill8(mButtonTimer, 0, 4);
     mButtonAddend[0] = 0;
     mButtonAddend[1] = 0xfb;
     ResetMarkerPulse();
@@ -335,11 +335,11 @@ void SubScreenPanel::RefreshSlotPanel(s32 slot) {
             goalWinCount = GetGoalWinCount();
             if (slotWins == goalWinCount || otherSlotWins == goalWinCount) {
                 mButtonState[slot] = SUB_SCREEN_PANEL_BUTTON_CURRENT_FADE_OUT;
-                mButtonOffset[1].mUnk_08H[slot] = 300;
+                mButtonTimer[slot] = 300;
                 return;
             }
             mButtonState[slot] = SUB_SCREEN_PANEL_BUTTON_WAIT_MOVE;
-            mButtonOffset[1].mUnk_08H[slot] = 180;
+            mButtonTimer[slot] = 180;
             if (gBoxStates[slot] != 0) {
                 mIsContentShown[slot] = 0;
             }
@@ -419,12 +419,12 @@ void SubScreenPanel::MoveButtonAfterTimer(s32 slot) {
               SCREEN_TRANSITION_FLAGS_BUSY_OR_ENDED) == 0 &&
         (u8) (gScreenTransitionHolder.mScreenTransition.mLevelFlags[slot ^ 1] &
               SCREEN_TRANSITION_FLAGS_BUSY_OR_ENDED) == 0) {
-        timerPtr = &mButtonOffset[1].mUnk_08H[slot];
+        timerPtr = &mButtonTimer[slot];
         if (*timerPtr > 0) {
             *timerPtr = *timerPtr - 1;
         }
         if (*timerPtr == 0) {
-            if (ApproachTargetValueByFraction(&mPanelOffset[slot].mUnk_04, -0x100000, 0x200, 0x14000, 0x3000) == 0) {
+            if (ApproachTargetValueByFraction(&mPanelOffset[slot].mY, -0x100000, 0x200, 0x14000, 0x3000) == 0) {
                 mButtonState[slot] = SUB_SCREEN_PANEL_BUTTON_MOVE_IN;
             }
         }
@@ -433,7 +433,7 @@ void SubScreenPanel::MoveButtonAfterTimer(s32 slot) {
 }
 
 void SubScreenPanel::MoveButtonIn(s32 slot) {
-    if (ApproachTargetValueByFraction(&mButtonOffset[slot].mOffsetX, 0, 0x400, 0x28000, 0x5000) == 0) {
+    if (ApproachTargetValueByFraction(&mButtonOffset[slot].mX, 0, 0x400, 0x28000, 0x5000) == 0) {
         mButtonState[slot] = SUB_SCREEN_PANEL_BUTTON_WAIT_INPUT;
     }
 }
@@ -455,7 +455,7 @@ void SubScreenPanel::StartIfTouchedOrPressed(s32 slot) {
         return;
     }
     mButtonState[slot] = SUB_SCREEN_PANEL_BUTTON_GROW;
-    mButtonOffset[1].mUnk_08H[slot] = 3;
+    mButtonTimer[slot] = 3;
     if (slot == 0) {
         mButtonAddend[slot] = 3;
     }
@@ -463,34 +463,34 @@ void SubScreenPanel::StartIfTouchedOrPressed(s32 slot) {
 }
 
 void SubScreenPanel::GrowButtonScale(s32 slot) {
-    s32 offset = (3 - mButtonOffset[1].mUnk_08H[slot]) << 12;
+    s32 offset = (3 - mButtonTimer[slot]) << 12;
 
-    mButtonOffset[slot].mOffsetX = offset;
-    mButtonOffset[slot].mUnk_04 = offset;
-    mButtonOffset[1].mUnk_08H[slot]--;
-    if (mButtonOffset[1].mUnk_08H[slot] == 0) {
+    mButtonOffset[slot].mX = offset;
+    mButtonOffset[slot].mY = offset;
+    mButtonTimer[slot]--;
+    if (mButtonTimer[slot] == 0) {
         mButtonState[slot] = SUB_SCREEN_PANEL_BUTTON_SHRINK;
-        mButtonOffset[1].mUnk_08H[slot] = 3;
+        mButtonTimer[slot] = 3;
     }
 }
 
 void SubScreenPanel::ShrinkButtonScale(s32 slot) {
-    s32 offset = mButtonOffset[1].mUnk_08H[slot] << 12;
+    s32 offset = mButtonTimer[slot] << 12;
 
-    mButtonOffset[slot].mOffsetX = offset;
-    mButtonOffset[slot].mUnk_04 = offset;
-    mButtonOffset[1].mUnk_08H[slot]--;
-    if (mButtonOffset[1].mUnk_08H[slot] == 0) {
+    mButtonOffset[slot].mX = offset;
+    mButtonOffset[slot].mY = offset;
+    mButtonTimer[slot]--;
+    if (mButtonTimer[slot] == 0) {
         mButtonState[slot] = SUB_SCREEN_PANEL_BUTTON_FADE_OUT;
-        mButtonOffset[1].mUnk_08H[slot] = 30;
+        mButtonTimer[slot] = 30;
     }
 }
 
 void SubScreenPanel::AdvanceFadeOutAfterTimer(s32 slot) {
-    if (mButtonOffset[1].mUnk_08H[slot] > 0) {
-        mButtonOffset[1].mUnk_08H[slot]--;
+    if (mButtonTimer[slot] > 0) {
+        mButtonTimer[slot]--;
     }
-    if (mButtonOffset[1].mUnk_08H[slot] != 0) {
+    if (mButtonTimer[slot] != 0) {
         return;
     }
     RequestFadeOutAndEnableSubScreen(5, 0);
@@ -500,10 +500,10 @@ void SubScreenPanel::AdvanceCurrentSlotFadeOutAfterTimer(s32 slot) {
     if (slot != gCurrentSlot) {
         return;
     }
-    if (mButtonOffset[1].mUnk_08H[slot] > 0) {
-        mButtonOffset[1].mUnk_08H[slot]--;
+    if (mButtonTimer[slot] > 0) {
+        mButtonTimer[slot]--;
     }
-    if (mButtonOffset[1].mUnk_08H[slot] != 0) {
+    if (mButtonTimer[slot] != 0) {
         return;
     }
     RequestFadeOutAndEnableSubScreen(10, 0);
@@ -555,8 +555,8 @@ void SubScreenPanel::DrawBoxProgressAndScrollSubBgs(s32 slot) {
     s32 scrollX;
     s32 scrollY;
 
-    scrollX = mPanelOffset[slot].mOffsetX >> 12;
-    scrollY = mPanelOffset[slot].mUnk_04 >> 12;
+    scrollX = mPanelOffset[slot].mX >> 12;
+    scrollY = mPanelOffset[slot].mY >> 12;
     DrawBoxAndProgressBar(slot);
     RequestSubBgScroll(0, scrollX, scrollY);
     RequestSubBgScroll(1, scrollX, scrollY);
@@ -827,16 +827,16 @@ void SubScreenPanel::RefreshDigitsAndCollectibleScales(s32 slot) {
             continue;
         }
         pulseScale = gCollectiblePulseScales[mCollectiblePulseIndex[i]];
-        mCollectibleScales[i].mUnk_04 = pulseScale;
-        mCollectibleScales[i].mUnk_08 = pulseScale;
+        mCollectibleScales[i].mX = pulseScale;
+        mCollectibleScales[i].mY = pulseScale;
         mCollectiblePulseIndex[i]++;
         if (mCollectiblePulseIndex[i] == 20) {
             mCollectiblePulseCount[i]++;
             if (mCollectiblePulseCount[i] == 4) {
                 mCollectiblePulseCount[i] = 0;
                 mCollectiblePulseIndex[i] = 0xff;
-                mCollectibleScales[i].mUnk_04 = 0x1000;
-                mCollectibleScales[i].mUnk_08 = 0x1000;
+                mCollectibleScales[i].mX = 0x1000;
+                mCollectibleScales[i].mY = 0x1000;
             } else {
                 mCollectiblePulseIndex[i] = 1;
             }
@@ -1037,7 +1037,7 @@ void SubScreenPanel::DrawScoreDigits() {
 void SubScreenPanel::DrawCollectiblesAndStartPulses() {
     s32 i;
     s32 j;
-    Unk020c090cB *collectibleScale;
+    PlaneVector *collectibleScale;
     u8 entryAddend;
 
     if ((gSceneStateFlags & 0x20) != 0) {
@@ -1057,7 +1057,7 @@ void SubScreenPanel::DrawCollectiblesAndStartPulses() {
                 entryAddend = 10;
             }
         }
-        AddSubOamEntriesAtEntryPos(i + 11, &gCollectibleEntry, 0, entryAddend, 0, (PlaneVector *) collectibleScale, 0, NULL, 0,
+        AddSubOamEntriesAtEntryPos(i + 11, &gCollectibleEntry, 0, entryAddend, 0, collectibleScale, 0, NULL, 0,
                                    -gSubBgScrollHorizontal, 0);
     }
     for (j = 0; j < 3; j++) {
@@ -1079,8 +1079,8 @@ void SubScreenPanel::DrawBoxAndContent(s32 slot) {
     u8 entryAddend;
     s32 isLinkSession;
 
-    panelOffsetX = mPanelOffset[slot].mOffsetX >> 12;
-    panelOffsetY = mPanelOffset[slot].mUnk_04 >> 12;
+    panelOffsetX = mPanelOffset[slot].mX >> 12;
+    panelOffsetY = mPanelOffset[slot].mY >> 12;
     subBgScrollHorizontal = gSubBgScrollHorizontal;
     screenX = panelOffsetX - subBgScrollHorizontal;
     screenY = -panelOffsetY;
@@ -1127,7 +1127,7 @@ void SubScreenPanel::DrawBoxAndContent(s32 slot) {
 
 void SubScreenPanel::DrawBoxAndProgressBar(s32 slot) {
     DrawBoxAndContent(slot);
-    DrawProgressBar(mPanelOffset[slot].mOffsetX >> 12, -(mPanelOffset[slot].mUnk_04 >> 12));
+    DrawProgressBar(mPanelOffset[slot].mX >> 12, -(mPanelOffset[slot].mY >> 12));
 }
 
 void SubScreenPanel::DrawProgressBar(s32 originX, s32 originY) {
@@ -1183,13 +1183,13 @@ void SubScreenPanel::DrawProgressMarker(s32 originX, s32 originY) {
     if (gProgressMarkerPresent == 0) {
         return;
     }
-    AddSubOamEntriesAtEntryPos(2, gProgressMarkerSourceEntries, 0, 0, 0, (PlaneVector *) &mMarkerPulse, 0, NULL, 0,
+    AddSubOamEntriesAtEntryPos(2, gProgressMarkerSourceEntries, 0, 0, 0, &mMarkerPulse.mScale, 0, NULL, 0,
                                originX + gProgressMarkerValue * 209 / 4096, originY);
 }
 
 void SubScreenPanel::DrawButton(s32 slot) {
     AddSubOamEntriesAtEntryPos(11, gSubScreenPanelButtonEntries, 0, mButtonAddend[slot], 0, 0, 0, NULL, 0,
-                               mButtonOffset[slot].mOffsetX >> 12, mButtonOffset[slot].mUnk_04 >> 12);
+                               mButtonOffset[slot].mX >> 12, mButtonOffset[slot].mY >> 12);
 }
 
 s32 ComputeSavedProgressX(void) {
@@ -1390,8 +1390,8 @@ s32 SubScreenPanel::AdvanceRememberedMarkerOffsetY() {
 }
 
 void SubScreenPanel::ResetMarkerPulse() {
-    mMarkerPulse.mFirstScale = 0x1000;
-    mMarkerPulse.mSecondScale = 0x1000;
+    mMarkerPulse.mScale.mX = 0x1000;
+    mMarkerPulse.mScale.mY = 0x1000;
     mMarkerPulse.mAngle = 0;
     mMarkerPulse.mPrevMarkerPresent = 0;
     mMarkerPulse.mPulsesRemaining = 7;
@@ -1417,8 +1417,8 @@ void SubScreenPanel::AdvanceMarkerPulse() {
             if (angle > 0x8000 && pulse->mAngle < 0x8000) {
                 pulse->mPulsesRemaining--;
                 if (pulse->mPulsesRemaining == 0) {
-                    pulse->mFirstScale = 0x1000;
-                    pulse->mSecondScale = 0x1000;
+                    pulse->mScale.mX = 0x1000;
+                    pulse->mScale.mY = 0x1000;
                     pulse->mAngle = 0;
                 }
             }
@@ -1427,8 +1427,8 @@ void SubScreenPanel::AdvanceMarkerPulse() {
                 scale = data_02080304[(u16) ((s16) angle) >> 4 << 1];
                 amplitude = (angle < 0x8000) ? (0x1000) : (0x19a);
                 scale = (s32) ((s64) amplitude * scale + 0x800 >> 12) + 0x1000;
-                pulse->mFirstScale = scale;
-                pulse->mSecondScale = scale;
+                pulse->mScale.mX = scale;
+                pulse->mScale.mY = scale;
             }
         }
     } else if (pulse->mPrevMarkerPresent != 0) {

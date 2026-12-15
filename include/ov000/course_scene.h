@@ -176,7 +176,7 @@ public:
     void InitUpperFileIdSetup();
     void InitCourseSetup();
 
-    /* 0x0064 */ UnkStruct_020bdcc8 mSubScreen;
+    /* 0x0064 */ SubScreen mSubScreen;
     /* 0x0160 */ EmitterManagerHolder mEmitterManagers;
     /* 0x0954 */ FrameCycles mUnk_954;
     /* 0x0958 */ ProjectilePool mUnk_958;

@@ -75,10 +75,3 @@ extern TextPanel *gMessageScreenPanel;
 extern const OamSourceEntry gEmptyOamSourceEntry;
 extern const TileRecord gMainCanvasTileRecords[12];
 
-class UnkStruct_02016348 : public TextBuffer {
-public:
-    UnkStruct_02016348();
-    virtual ~UnkStruct_02016348();
-    virtual u32 GetTextBufferSize();
-    virtual u8 *GetTextBuffer();
-};

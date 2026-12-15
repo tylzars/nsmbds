@@ -4,7 +4,7 @@
 
 struct OamSourceEntry;
 
-struct SubScreenPanel;
+class SubScreenPanel;
 
 typedef void (SubScreenPanel::*SubScreenPanelIndexFn)(s32);
 
@@ -42,19 +42,8 @@ void CreatePickedProcessByCoinsAndSound(s32 slotIndex);
 
 void SetSlotPowerAndStartBoxState(s32 slot, u32 storedPower);
 
-struct Unk020c090cB {
-    /* 0 */ s32 mOffsetX;
-    /* 4 */ s32 mUnk_04;
-    union {
-        /* 8 */ s32 mUnk_08;
-        s16 mUnk_08H[2];
-    };
-};
-
 struct MarkerPulse {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mFirstScale;
-    /* 08 */ s32 mSecondScale;
+    /* 00 */ PlaneVector mScale;
     /* 0c */ u16 mAngle;
     /* 0e */ u8 mPrevMarkerPresent;
     /* 0f */ u8 mPulsesRemaining;
@@ -84,7 +73,10 @@ struct MarkerPulse {
 class SubScreenPanel;
 typedef void (SubScreenPanel::*SubScreenPanelIndexFn)(s32);
 typedef void (SubScreenPanel::*SubScreenPanelVoidNoArgFn)();
-struct SubScreenPanel {
+class SubScreenPanel {
+public:
+    SubScreenPanel();
+    virtual ~SubScreenPanel();
     s32 AdvanceRememberedMarkerOffsetY();
     void AdvanceMarkerPulse();
     void ResetMarkerPulse();
@@ -148,7 +140,6 @@ struct SubScreenPanel {
     static SubScreenPanelVoidNoArgFn HandlerForGroup1(s32 use);
     static SubScreenPanelIndexFn HandlerForGroup2(s32 use);
     static SubScreenPanelIndexFn HandlerForGroup3(s32 use);
-    /* 00 */ u8 pad_00[4];
     /* 04 */ s32 mRememberedMarkerPrevOffsetYFixed;
 // One per call of the function that steps the remembered marker offset; zero when the marker motion
 // starts and at each step of the coefficient index.
@@ -176,15 +167,16 @@ struct SubScreenPanel {
     /* 72 */ u8 mPaletteTimer;
     /* 73 */ u8 mRememberedMarkerState;
     /* 74 */ u8 mRememberedMarkerCoefficientIndex;
-    /* 75 */ u8 pad_75[0x7c - 0x75];
-    /* 7c */ Unk020c090cB mPanelOffset[2];
-    /* 94 */ Unk020c090cB mButtonOffset[2];
+    /* 75 */ u8 pad_75[0x78 - 0x75];
+    /* 78 */ PlaneVector mPanelOffset[2];
+    /* 90 */ PlaneVector mButtonOffset[2];
+    /* a8 */ s16 mButtonTimer[2];
     /* ac */ u8 mButtonState[2];
     /* ae */ u8 mInitialWins[2];
     /* b0 */ u8 mIsContentShown[2];
     /* b2 */ u8 mButtonAddend[2];
     /* b4 */ MarkerPulse mMarkerPulse;
-    /* c4 */ Unk020c090cB mCollectibleScales[3];
+    /* c4 */ PlaneVector mCollectibleScales[3];
     /* e8 */ s32 mCollectiblePulseIndex[3];
     /* f4 */ u8 mCollectiblePulseCount[3];
 };

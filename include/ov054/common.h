@@ -258,11 +258,6 @@ public:
     /* 70c */ Bounds mBounds;
 };
 
-struct Unk021700e8 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-};
-
 class EfWater : public WorldObject {
 public:
     EfWater();

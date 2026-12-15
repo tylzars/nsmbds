@@ -245,7 +245,7 @@ void CourseScene::InitCourseSetup() {
         reg_GX_POWCNT |= 0x8000;
         gSlotFlags[gCurrentSlot] &= ~1;
     }
-    ((SubScreen *) &mSubScreen)->InitSubScreen();
+    mSubScreen.InitSubScreen();
     u16 paletteColor = 0;
     GXS_LoadBGPltt(&paletteColor, 0, 2);
     gSceneDriver = (ReactiveObject *) CreateWithStartValues(PROCESS_KIND_SCENE_DRIVER, 0, NULL, NULL, NULL, NULL);
