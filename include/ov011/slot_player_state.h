@@ -79,6 +79,8 @@ class Tobira;
 #define SLOT_PLAYER_KIND_KNOCK_BACK_OR_E_SHOCK 4
 // Value of mKind set by AdvanceShootPose, AdvanceApproachTargetPosAndFlag and AdvanceApproachTargetVerticalOnly.
 #define SLOT_PLAYER_KIND_SHOOT_OR_APPROACH 7
+// Value of mKind while no special kind is set; SetCurrentFunc sets it when it switches the handler.
+#define SLOT_PLAYER_KIND_NONE 0
 #define SLOT_PLAYER_STATE_VIEW_CENTER_KIND_FOLLOW_PLAYER 0
 #define SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_ANCHOR_X 1
 #define SLOT_PLAYER_STATE_VIEW_CENTER_KIND_APPROACH_ANCHOR_XY 2
@@ -113,6 +115,19 @@ class Tobira;
 #define SLOT_PLAYER_CONTACT_NEGATIVE_X_BLOCKED 0x400
 #define SLOT_PLAYER_CONTACT_POSITIVE_X_BLOCKED 0x800
 #define SLOT_PLAYER_CONTACT_TOP 0x8000000
+// Bit of SlotPlayer.mContactFlags set by RefreshContactFlags on top contact with mVelocity.y <= 0 while the best tile
+// type is TILE_TYPE_ICE, and by AdvanceGoalJump, AdvanceRunToRight and AdvanceBDashToRight on any top contact under it.
+#define SLOT_PLAYER_CONTACT_ICE 0x4000
+// Bit of SlotPlayer.mContactFlags set by RefreshSurfaceFlags when IsInFlaggedTileOrBelowLimit holds at the position.
+#define SLOT_PLAYER_CONTACT_FLAG_TILE_OR_LIMIT 0x400000
+// Bit of SlotPlayer.mContactFlags set by RefreshContactFlags while the best tile type is TILE_TYPE_SINK_DRIFT.
+#define SLOT_PLAYER_CONTACT_BEST_SINK_DRIFT 0x10000
+// Bit of SlotPlayer.mContactFlags set by RefreshContactFlags while the tile kind at the center is TILE_TYPE_SINK_DRIFT.
+#define SLOT_PLAYER_CONTACT_CENTER_SINK_DRIFT 0x20000
+#define SLOT_PLAYER_CONTACT_SINK_DRIFT_MASK                                                                      \
+    (SLOT_PLAYER_CONTACT_BEST_SINK_DRIFT | SLOT_PLAYER_CONTACT_CENTER_SINK_DRIFT)
+// Bit of SlotPlayer.mContactFlags set by RefreshContactFlags when TryFindTileTopBelow finds a tile top.
+#define SLOT_PLAYER_CONTACT_TILE_TOP_BELOW 0x2000
 #define SLOT_PLAYER_CONTACT_X_BLOCKED_MASK                                                                       \
     (SLOT_PLAYER_CONTACT_NEGATIVE_X_BLOCKED | SLOT_PLAYER_CONTACT_POSITIVE_X_BLOCKED)
 #define SLOT_PLAYER_SURFACE_FLAG_UNDERSIDE_THIRD_UNDER_SURFACE 2

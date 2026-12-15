@@ -126,6 +126,14 @@ struct FixedTileBoundsRecord {
 // Rank whose gTileRankFunctions entry is ApplySinkDriftFunc.
 #define TILE_CONTACT_RANK_SINK_DRIFT 4
 
+// Value of GetBestTileType for the tile kind that gTileRankByKind ranks as TILE_CONTACT_RANK_SINK_DRIFT.
+#define TILE_TYPE_SINK_DRIFT 0x3000
+
+// Value of GetBestTileType for the tile type under which SlotPlayer sets SLOT_PLAYER_CONTACT_ICE on top contact and
+// plays SE_PLY_ICE_SLIP while its move speed and target speed differ in sign, and under which
+// ReactiveObject::RefreshSurfaceVelocity sets mUnk_3eb, which Donketu reads to use smaller mSpeedPerCall values.
+#define TILE_TYPE_ICE 0x1000
+
 #define TILE_CONTACT_CRAWL_SIDE_LEFT 3
 
 class TileContact {
