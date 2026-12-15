@@ -246,9 +246,7 @@ public:
     void AdvanceInput();
     void EnterInput();
     void AdvanceRoamingMove();
-    static WorldMapFn HandlerForGroup1(s32 use);
-    static WorldMapFn HandlerForGroup2(s32 use);
-    static WorldMapFn HandlerForGroup3(s32 use);
+    static WorldMapFn HandlerFor(s32 use);
 
     /* 120 */ WorldMapCharacterModel mCharacterModels[2];
     /* 8d0 */ RoamingModel mRoamingModels[2];

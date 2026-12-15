@@ -1739,24 +1739,24 @@ _ZTV11ModelRender kind:data(word[8]) addr:0x0203c514
 _ZTV13SegmentedLine kind:data(any) addr:0x0203c554
 _ZTV12StraightLine kind:data(any) addr:0x0203c568
 _ZTV4Line kind:data(word[5]) addr:0x0203c57c
-@2547 kind:data(any) addr:0x0203c590 local
-@2549 kind:data(any) addr:0x0203c598 local
-@2559 kind:data(any) addr:0x0203c5a0 local
-@2579 kind:data(any) addr:0x0203c5a8 local
-@2577 kind:data(any) addr:0x0203c5b0 local
-@2575 kind:data(any) addr:0x0203c5b8 local
-@2573 kind:data(any) addr:0x0203c5c0 local
-@2571 kind:data(any) addr:0x0203c5c8 local
-@2569 kind:data(any) addr:0x0203c5d0 local
-@2563 kind:data(any) addr:0x0203c5d8 local
-@2581 kind:data(any) addr:0x0203c5e0 local
-@2565 kind:data(any) addr:0x0203c5e8 local
-@2561 kind:data(any) addr:0x0203c5f0 local
-@2567 kind:data(any) addr:0x0203c5f8 local
-@2557 kind:data(any) addr:0x0203c600 local
-@2555 kind:data(any) addr:0x0203c608 local
-@2553 kind:data(any) addr:0x0203c610 local
-@2551 kind:data(any) addr:0x0203c618 local
+@2542 kind:data(any) addr:0x0203c590 local
+@2544 kind:data(any) addr:0x0203c598 local
+@2554 kind:data(any) addr:0x0203c5a0 local
+@2574 kind:data(any) addr:0x0203c5a8 local
+@2572 kind:data(any) addr:0x0203c5b0 local
+@2570 kind:data(any) addr:0x0203c5b8 local
+@2568 kind:data(any) addr:0x0203c5c0 local
+@2566 kind:data(any) addr:0x0203c5c8 local
+@2564 kind:data(any) addr:0x0203c5d0 local
+@2558 kind:data(any) addr:0x0203c5d8 local
+@2576 kind:data(any) addr:0x0203c5e0 local
+@2560 kind:data(any) addr:0x0203c5e8 local
+@2556 kind:data(any) addr:0x0203c5f0 local
+@2562 kind:data(any) addr:0x0203c5f8 local
+@2552 kind:data(any) addr:0x0203c600 local
+@2550 kind:data(any) addr:0x0203c608 local
+@2548 kind:data(any) addr:0x0203c610 local
+@2546 kind:data(any) addr:0x0203c618 local
 _ZTV14LineAttachment kind:data(any) addr:0x0203c620
 _ZTV10CircleLine kind:data(any) addr:0x0203c630
 _ZTV9AngleLine kind:data(any) addr:0x0203c64c

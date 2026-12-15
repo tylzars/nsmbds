@@ -32,6 +32,9 @@ struct MarkerPulse {
 #define SUB_SCREEN_PANEL_REMEMBERED_MARKER_STATE_ADVANCING_OFFSET_Y 1
 #define SUB_SCREEN_PANEL_REMEMBERED_MARKER_STATE_FIXED_OFFSET_Y 2
 
+class SubScreenPanel;
+typedef void (SubScreenPanel::*SubScreenPanelIndexFn)(s32);
+typedef void (SubScreenPanel::*SubScreenPanelVoidNoArgFn)();
 struct SubScreenPanel {
     void AdvanceMarkerPulse();
     void ResetMarkerPulse();
@@ -92,25 +95,9 @@ struct SubScreenPanel {
     void RefreshSlotPanel(s32 slot);
     void AdvanceButtonState(s32 slot);
     void LoadSubScreenGraphics(s32 slot);
-    static SubScreenPanelIndexFn GrowBoxScaleFromZeroFunc();
-    static SubScreenPanelIndexFn HandlerForGroup1(s32 use);
-    static SubScreenPanelIndexFn AdvanceFadeOutAfterTimerFunc();
+    static SubScreenPanelVoidNoArgFn HandlerForGroup1(s32 use);
     static SubScreenPanelIndexFn HandlerForGroup2(s32 use);
     static SubScreenPanelIndexFn HandlerForGroup3(s32 use);
-    static SubScreenPanelIndexFn HandlerForGroup4(s32 use);
-    static SubScreenPanelIndexFn HandlerForGroup5(s32 use);
-    static SubScreenPanelIndexFn DrawBoxProgressAndButtonFunc();
-    static SubScreenPanelIndexFn HandlerForGroup6(s32 use);
-    static SubScreenPanelIndexFn HandlerForGroup7(s32 use);
-    static SubScreenPanelIndexFn HandlerForGroup8(s32 use);
-    static SubScreenPanelIndexFn MoveButtonInFunc();
-    static SubScreenPanelIndexFn DrawBoxProgressAndButtonForStartFunc();
-    static SubScreenPanelIndexFn RefreshBoxScaleFromTableForBoxState0Func();
-    static SubScreenPanelIndexFn EnterNextBoxStateForBoxState0Func();
-    static SubScreenPanelIndexFn StartHintAndEnterNextBoxStateFunc();
-    static SubScreenPanelIndexFn AdvanceBoxFallFunc();
-    static SubScreenPanelIndexFn DrawPanelOrBoxAndProgressBarFunc();
-    static SubScreenPanelIndexFn ShrinkBoxScaleFromNormalFunc();
     /* 00 */ u8 pad_00[4];
     /* 04 */ s32 mRememberedMarkerPrevOffsetYFixed;
 // One per call of the function that steps the remembered marker offset; zero when the marker motion

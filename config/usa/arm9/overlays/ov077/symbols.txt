@@ -43,14 +43,14 @@ gBodyColliderParams kind:data(any) addr:0x0217c508
 __sinit_wakaba.cpp kind:function(arm,size=0x110) addr:0x0217c524 local
 .p__sinit_wakaba.cpp kind:data(word) addr:0x0217c634 local
 gLookAngleZByFacing kind:data(any) addr:0x0217c640
-@2881 kind:data(any) addr:0x0217c644 local
-@2875 kind:data(any) addr:0x0217c64c local
-@2877 kind:data(any) addr:0x0217c654 local
-@2883 kind:data(any) addr:0x0217c65c local
-@2885 kind:data(any) addr:0x0217c664 local
-@2873 kind:data(any) addr:0x0217c66c local
-@2879 kind:data(any) addr:0x0217c674 local
-@2871 kind:data(any) addr:0x0217c67c local
+@2876 kind:data(any) addr:0x0217c644 local
+@2870 kind:data(any) addr:0x0217c64c local
+@2872 kind:data(any) addr:0x0217c654 local
+@2878 kind:data(any) addr:0x0217c65c local
+@2880 kind:data(any) addr:0x0217c664 local
+@2868 kind:data(any) addr:0x0217c66c local
+@2874 kind:data(any) addr:0x0217c674 local
+@2866 kind:data(any) addr:0x0217c67c local
 gWakabaRecord kind:data(any) addr:0x0217c684 ambiguous
 gPathDirectionByFacing kind:data(word[8]) addr:0x0217c690
 data_ov077_0217c694 kind:data(word[7]) addr:0x0217c694
