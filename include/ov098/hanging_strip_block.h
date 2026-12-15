@@ -83,9 +83,9 @@ public:
     /* a9d */ u8 mSideContactCode;
     /* a9e */ u8 mUnk_a9e;
     /* a9f */ u8 pad_a9f[1];
-    static void RecordContactAndScoreChain(HangingStripBlock *self, ReactiveObject *contactObject);
-    static void RecordVerticalStrikeAndBreak(HangingStripBlock *self, ReactiveObject *contactObject);
-    static void RecordSideAndBreakOnGiant(HangingStripBlock *self, ReactiveObject *contactObject);
+    static void RecordContactAndScoreChain(HangingStripBlock *self, ColliderObject *contactObject);
+    static void RecordVerticalStrikeAndBreak(HangingStripBlock *self, ColliderObject *contactObject);
+    static void RecordSideAndBreakOnGiant(HangingStripBlock *self, ColliderObject *contactObject);
 };
 
 extern HangingStripBlockFn gStripStruckFuncEntry;

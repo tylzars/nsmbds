@@ -9,11 +9,11 @@ class PlaneVector;
 
 class BumpingBlock : public ReactiveObject {
 public:
-    static void RecordStrikerSlot(BumpingBlock *block, ReactiveObject *touchingObject);
-    static void RecordSideContact(BumpingBlock *block, ReactiveObject *touchingObject);
-    static void RecordStrikerSlotAndStartBump(BumpingBlock *block, ReactiveObject *touchingObject);
-    static void RecordContactSlotAndMarkContent(BumpingBlock *block, ReactiveObject *touchingObject);
-    static void RecordContactSlotAndStrikeObject(BumpingBlock *block, ReactiveObject *touchingObject);
+    static void RecordStrikerSlot(BumpingBlock *block, ColliderObject *touchingObject);
+    static void RecordSideContact(BumpingBlock *block, ColliderObject *touchingObject);
+    static void RecordStrikerSlotAndStartBump(BumpingBlock *block, ColliderObject *touchingObject);
+    static void RecordContactSlotAndMarkContent(BumpingBlock *block, ColliderObject *touchingObject);
+    static void RecordContactSlotAndStrikeObject(BumpingBlock *block, ColliderObject *touchingObject);
     BumpingBlock() {}
     virtual ~BumpingBlock() {}
     void ResetBumpState();

@@ -75,7 +75,7 @@ void CloudPlatform::UpdateSinkTargets() {
     do {
         LineAttachment *riderNode = mSegments[segmentIndex].mFirstRider;
         while (riderNode != NULL) {
-            ReactiveObject *riderObject = riderNode->mOwner;
+            ColliderObject *riderObject = riderNode->mOwner;
             SlotPlayerState *player = (SlotPlayerState *) riderObject;
             if (player->mGroup == 1) {
                 s8 power = player->mPower;

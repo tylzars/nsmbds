@@ -544,7 +544,7 @@ void Kuribo::ReactToPlayerAttack() {
 }
 
 void Kuribo::ReactToPowerThreeContact() {
-    ReactiveObject *ownerSlotObject = (ReactiveObject *) GetObjectBySlot(mOwnerSlot);
+    SlotPlayer *ownerSlotObject = GetObjectBySlot(mOwnerSlot);
     if (mRecoilTimer != 0) {
         return;
     }
@@ -563,7 +563,7 @@ void Kuribo::ReactToPowerThreeContact() {
     knockBackVector.mX = gKuriboKnockBackSpeed[nearestHorizontalSignBit];
     knockBackVector.mY = 0x2000;
     if (mKnockBackTimer == 0) {
-        ((SlotPlayer *) ownerSlotObject)->KnockBackOrNudgeLight(&knockBackVector);
+        ownerSlotObject->KnockBackOrNudgeLight(&knockBackVector);
         mKnockBackTimer = 0x10;
     }
     KuriboFn recoilFunc = HandlerFor(HANDLER_RECOIL_FROM_REACT_TO_POWER_THREE_CONTACT_CHECK);

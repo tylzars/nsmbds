@@ -63,17 +63,18 @@ Process *CreateBulgeCurveBlock(void) {
     return new BulgeCurveBlock();
 }
 
-void BulgeCurveBlock::RecordContactAndScoreChain(BulgeCurveBlock *self, ReactiveObject *contactObject) {
+void BulgeCurveBlock::RecordContactAndScoreChain(BulgeCurveBlock *self, ColliderObject *contactObject) {
     BOOL isPlayer = contactObject->mGroup == 1;
     if (isPlayer) {
+        SlotPlayerState *player = (SlotPlayerState *) contactObject;
         s8 contactSlot = contactObject->mOwnerSlot;
         self->mContactSlots[contactSlot] = contactSlot;
-        if (((SlotPlayerState *) contactObject)->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
+        if (player->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
             self->mBreakSlots[contactSlot] = contactSlot;
             self->mBreakCodes[contactSlot] = BLOCK_BREAK_CODE_CONTACT_BY_GIANT;
             self->mIsBreakPending = 1;
         }
-        if ((((SlotPlayerState *) contactObject)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+        if ((player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
             self->mStrikeKind = BLOCK_STRIKE_KIND_GROUND_POUND_DIVE;
         }
     }
@@ -81,18 +82,19 @@ void BulgeCurveBlock::RecordContactAndScoreChain(BulgeCurveBlock *self, Reactive
     if (!isKindTwo) {
         return;
     }
-    if (contactObject->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
+    ReactiveObject *reactiveObject = (ReactiveObject *) contactObject;
+    if (reactiveObject->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
         return;
     }
-    if (contactObject->mKindNumber == 250) {
+    if (reactiveObject->mKindNumber == 250) {
         return;
     }
     if (self->mIsVerticalContact == 0) {
         return;
     }
-    if ((contactObject->mFlags & 1) != 0) {
-        contactObject->mFlags = contactObject->mFlags & ~1;
-        u8 scoreKind = contactObject->mScoreKind;
+    if ((reactiveObject->mFlags & 1) != 0) {
+        reactiveObject->mFlags = reactiveObject->mFlags & ~1;
+        u8 scoreKind = reactiveObject->mScoreKind;
         u8 chainCount = self->mChainCount;
         if (scoreKind != 2) {
             if (scoreKind == 0) {
@@ -106,11 +108,11 @@ void BulgeCurveBlock::RecordContactAndScoreChain(BulgeCurveBlock *self, Reactive
         }
         self->mChainCount = chainCount;
     }
-    contactObject->mPendingReactions |= REACTIVE_OBJECT_REACTION_HAZARD;
-    contactObject->mHazardSide = ((contactObject->mPos.x - self->mPos.x) & 0x80000000) >> 31;
+    reactiveObject->mPendingReactions |= REACTIVE_OBJECT_REACTION_HAZARD;
+    reactiveObject->mHazardSide = ((reactiveObject->mPos.x - self->mPos.x) & 0x80000000) >> 31;
 }
 
-void BulgeCurveBlock::RecordVerticalStrikeAndBreak(BulgeCurveBlock *self, ReactiveObject *contactObject) {
+void BulgeCurveBlock::RecordVerticalStrikeAndBreak(BulgeCurveBlock *self, ColliderObject *contactObject) {
     BOOL isPlayer = contactObject->mGroup == 1;
     if (!isPlayer) {
         return;
@@ -126,7 +128,7 @@ void BulgeCurveBlock::RecordVerticalStrikeAndBreak(BulgeCurveBlock *self, Reacti
     self->mStrikeKind = BLOCK_STRIKE_KIND_VERTICAL_CONTACT;
 }
 
-void BulgeCurveBlock::RecordSideAndBreakOnGiant(BulgeCurveBlock *self, ReactiveObject *contactObject) {
+void BulgeCurveBlock::RecordSideAndBreakOnGiant(BulgeCurveBlock *self, ColliderObject *contactObject) {
     BOOL isPlayer = contactObject->mGroup == 1;
     if (!isPlayer) {
         return;

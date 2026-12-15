@@ -9,6 +9,7 @@ struct NNSG3dRS;
 class Process;
 
 class ReactiveObject;
+class ColliderObject;
 
 class WNegi;
 
@@ -19,11 +20,11 @@ void LoadObjLiftBlockNsbtx(void);
 BOOL TryLocateObjLiftBlockTexture(TextureHolder *holder);
 
 void WriteWNegiNodeRotationZ(NNSG3dRS *nodeCallbackState);
-void ResolveWNegiRightSideContact(WNegi *owner, ReactiveObject *reactiveObject);
-void ResolveWNegiLeftSideContact(WNegi *owner, ReactiveObject *reactiveObject);
-void ResolveWNegiFullWidthSideContact(WNegi *owner, ReactiveObject *reactiveObject);
-void ResolveWNegiUndersideContact(WNegi *owner, ReactiveObject *reactiveObject);
-void ResolveWNegiTopContact(WNegi *owner, ReactiveObject *reactiveObject);
+void ResolveWNegiRightSideContact(WNegi *owner, ColliderObject *reactiveObject);
+void ResolveWNegiLeftSideContact(WNegi *owner, ColliderObject *reactiveObject);
+void ResolveWNegiFullWidthSideContact(WNegi *owner, ColliderObject *reactiveObject);
+void ResolveWNegiUndersideContact(WNegi *owner, ColliderObject *reactiveObject);
+void ResolveWNegiTopContact(WNegi *owner, ColliderObject *reactiveObject);
 
 BOOL LoadWNegiFiles(void);
 

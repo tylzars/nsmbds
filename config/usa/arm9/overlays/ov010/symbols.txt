@@ -82,11 +82,11 @@ _ZN12BumpingBlock16JumpContactSlotsEv kind:function(arm,size=0x70) addr:0x020cee
 _ZN12BumpingBlock14JumpSlotPlayerEj kind:function(arm,size=0x98) addr:0x020cef38
 _ZN12BumpingBlock21KnockBackContactSlotsEv kind:function(arm,size=0x70) addr:0x020cefd0
 _ZN12BumpingBlock19KnockBackSlotPlayerEj kind:function(arm,size=0xb0) addr:0x020cf040
-_ZN12BumpingBlock17RecordSideContactEPS_P14ReactiveObject kind:function(arm,size=0xa4) addr:0x020cf0f0
-_ZN12BumpingBlock17RecordStrikerSlotEPS_P14ReactiveObject kind:function(arm,size=0x7c) addr:0x020cf194
-_ZN12BumpingBlock29RecordStrikerSlotAndStartBumpEPS_P14ReactiveObject kind:function(arm,size=0x80) addr:0x020cf210
-_ZN12BumpingBlock31RecordContactSlotAndMarkContentEPS_P14ReactiveObject kind:function(arm,size=0xf4) addr:0x020cf290
-_ZN12BumpingBlock32RecordContactSlotAndStrikeObjectEPS_P14ReactiveObject kind:function(arm,size=0x1c0) addr:0x020cf384
+_ZN12BumpingBlock17RecordSideContactEPS_P14ColliderObject kind:function(arm,size=0xa4) addr:0x020cf0f0
+_ZN12BumpingBlock17RecordStrikerSlotEPS_P14ColliderObject kind:function(arm,size=0x7c) addr:0x020cf194
+_ZN12BumpingBlock29RecordStrikerSlotAndStartBumpEPS_P14ColliderObject kind:function(arm,size=0x80) addr:0x020cf210
+_ZN12BumpingBlock31RecordContactSlotAndMarkContentEPS_P14ColliderObject kind:function(arm,size=0xf4) addr:0x020cf290
+_ZN12BumpingBlock32RecordContactSlotAndStrikeObjectEPS_P14ColliderObject kind:function(arm,size=0x1c0) addr:0x020cf384
 _ZN12ContentBlockD1Ev kind:function(arm,size=0x94) addr:0x020cf544 weak
 _ZN12ContentBlockD0Ev kind:function(arm,size=0x9c) addr:0x020cf5d8 weak
 _ZN12ContentBlock7ReleaseEv kind:function(arm,size=0x24) addr:0x020cf674
@@ -276,7 +276,7 @@ _ZN4Coin23AdvanceVisualsAfterMoveEv kind:function(arm,size=0x4) addr:0x020d8244
 _ZN4Coin10DrawObjectEv kind:function(arm,size=0x240) addr:0x020d8248
 _ZN4Coin14DrawExtraEntryEv kind:function(arm,size=0x64) addr:0x020d8488
 _ZN4Coin18AdvanceNormalStateEv kind:function(arm,size=0x7c) addr:0x020d84ec
-_ZN4Coin17RequestEndOnEventEP14ReactiveObject kind:function(arm,size=0x9c) addr:0x020d8568
+_ZN4Coin17RequestEndOnEventEP10SlotPlayer kind:function(arm,size=0x9c) addr:0x020d8568
 _ZN4Coin7ReleaseEv kind:function(arm,size=0x24) addr:0x020d8604
 _ZN4Coin15TryInitOnCreateEv kind:function(arm,size=0x518) addr:0x020d8628
 _ZN4Coin22InitPulseAndExtraScaleEv kind:function(arm,size=0x5c) addr:0x020d8b40
@@ -848,7 +848,7 @@ _Z16WriteCurvePointsR11PlaneVectorPS_S1_S1_ii kind:function(arm,size=0xf0) addr:
 _Z25ComputeAngleFromSineRatioii kind:function(arm,size=0x7c) addr:0x020f4984
 _ZN16TiledPartQuadBarD1Ev kind:function(arm,size=0x78) addr:0x020f4a00 weak
 _ZN16TiledPartQuadBarD0Ev kind:function(arm,size=0x80) addr:0x020f4a78 weak
-_ZN16TiledPartQuadBar17RequestEndOnEventEP14ReactiveObject kind:function(arm,size=0x24) addr:0x020f4af8
+_ZN16TiledPartQuadBar17RequestEndOnEventEP10SlotPlayer kind:function(arm,size=0x24) addr:0x020f4af8
 _ZN16TiledPartQuadBar7ReleaseEv kind:function(arm,size=0x20) addr:0x020f4b1c
 _ZN16TiledPartQuadBar15TryInitOnCreateEv kind:function(arm,size=0x5f8) addr:0x020f4b3c
 _ZN16TiledPartQuadBar10DrawObjectEv kind:function(arm,size=0x78) addr:0x020f5134
@@ -965,7 +965,7 @@ _ZN19PathProgressTracker19ClearProgressMarkerEv kind:function(arm,size=0x20) add
 _ZN19PathProgressTracker21RefreshProgressMarkerEi kind:function(arm,size=0x50) addr:0x020f9d84
 _ZN19PathProgressTracker17AddProgressMarkerEi kind:function(arm,size=0x58) addr:0x020f9dd4
 _ZN19PathProgressTracker19RefreshSlotProgressEv kind:function(arm,size=0x38) addr:0x020f9e2c
-_ZN19PathProgressTracker12InitForOwnerEP14ReactiveObject kind:function(arm,size=0x40) addr:0x020f9e64
+_ZN19PathProgressTracker12InitForOwnerEP14ColliderObject kind:function(arm,size=0x40) addr:0x020f9e64
 RefreshPathOffsetsAndTotal kind:function(arm,size=0x3c) addr:0x020f9ea4
 RefreshPathLengths kind:function(arm,size=0x70) addr:0x020f9ee0
 ResetPathProgress kind:function(arm,size=0x8c) addr:0x020f9f50
@@ -1174,7 +1174,7 @@ _ZN10SlotPlayer13TryTakeDamageEP14ColliderObjectiji kind:function(arm,size=0x1a8
 _ZN10SlotPlayer22TryStartDamageReactionEP14ColliderObjectiii kind:function(arm,size=0x228) addr:0x02104a74
 _ZN10SlotPlayer20UnlinkObjectIfLinkedEv kind:function(arm,size=0x30) addr:0x02104c9c
 _ZN10SlotPlayer12UnlinkObjectEv kind:function(arm,size=0x5c) addr:0x02104ccc
-_ZN10SlotPlayer14StartKnockBackEPS_ii kind:function(arm,size=0xa0) addr:0x02104d28
+_ZN10SlotPlayer14StartKnockBackEP14ColliderObjectii kind:function(arm,size=0xa0) addr:0x02104d28
 _ZN10SlotPlayer30RequestPowerOneForListedPowersEv kind:function(arm,size=0x58) addr:0x02104dc8
 _ZN10SlotPlayer18ClearRideIdAndFlagEv kind:function(arm,size=0x18) addr:0x02104e20
 _ZN10SlotPlayer27TryEnterGuidedByObjectStateEv kind:function(arm,size=0x34) addr:0x02104e38
@@ -1194,7 +1194,7 @@ _ZN10SlotPlayer23TryUnlinkFromMonkeyWaitEv kind:function(arm,size=0xa4) addr:0x0
 _ZN10SlotPlayer25TryLinkObjectToMonkeyWaitEP14ReactiveObject kind:function(arm,size=0x60) addr:0x02105890
 _ZN10SlotPlayer26TryUnlinkFromZeroAnimationEv kind:function(arm,size=0xa4) addr:0x021058f0
 _ZN10SlotPlayer28TryLinkObjectToZeroAnimationEP14ReactiveObject kind:function(arm,size=0x80) addr:0x02105994
-_ZN10SlotPlayer14TryCarryObjectEP14ReactiveObject kind:function(arm,size=0x468) addr:0x02105a14
+_ZN10SlotPlayer14TryCarryObjectEP14ColliderObject kind:function(arm,size=0x468) addr:0x02105a14
 _ZN10SlotPlayer24AdvanceFacingAngleTowardEii kind:function(arm,size=0x24) addr:0x02105e7c
 _ZN10SlotPlayer13UpdateGravityEv kind:function(arm,size=0x68) addr:0x02105ea0
 _ZN10SlotPlayer24UpdateGravityByFallLimitEv kind:function(arm,size=0x40) addr:0x02105f08
@@ -1322,7 +1322,7 @@ _ZN10SlotPlayer17AdvanceCarryThrowEi kind:function(arm,size=0x2b4) addr:0x0210e8
 _ZN10SlotPlayer18AdvancePaddleCarryEi kind:function(arm,size=0xbc) addr:0x0210eb10
 _ZN10SlotPlayer17AdvanceCarryStartEi kind:function(arm,size=0xc0) addr:0x0210ebcc
 _ZN10SlotPlayer18TryStartCarryThrowEv kind:function(arm,size=0x1b8) addr:0x0210ec8c
-_ZN10SlotPlayer23LinkObjectAndStartCarryEPS_i kind:function(arm,size=0x13c) addr:0x0210ee44
+_ZN10SlotPlayer23LinkObjectAndStartCarryEP14ColliderObjecti kind:function(arm,size=0x13c) addr:0x0210ee44
 _ZN10SlotPlayer24StartSwimOrGroundHandlerEv kind:function(arm,size=0x5c) addr:0x0210ef80
 _ZN10SlotPlayer11AdvanceSlipEi kind:function(arm,size=0x650) addr:0x0210efdc
 _ZN10SlotPlayer20StartSlipedAnimationEv kind:function(arm,size=0x5c) addr:0x0210f62c
@@ -2287,10 +2287,10 @@ gPartQuadBarLastPartKinds kind:data(any) addr:0x0212708c
 _ZTV16TiledPartQuadBar kind:data(word[69]) addr:0x021270c0
 @3342 kind:data(any) addr:0x021271d4 local
 gHiddenBlockRecord kind:data(word[3]) addr:0x021271dc
-@3728 kind:data(any) addr:0x021272fc local
-@3718 kind:data(any) addr:0x02127304 local
-@3733 kind:data(any) addr:0x0212730c local
-@3723 kind:data(any) addr:0x02127314 local
+@3729 kind:data(any) addr:0x021272fc local
+@3719 kind:data(any) addr:0x02127304 local
+@3734 kind:data(any) addr:0x0212730c local
+@3724 kind:data(any) addr:0x02127314 local
 _ZTV12SegmentChain kind:data(word[69]) addr:0x0212731c
 @4051 kind:data(any) addr:0x02127430 local
 @3906 kind:data(any) addr:0x02127438 local
@@ -2371,7 +2371,7 @@ _ZTV11RoundBanner kind:data(word[22]) addr:0x02127838
 @4993 kind:data(any) addr:0x02127968 local
 @7048 kind:data(any) addr:0x02127970 local
 @7108 kind:data(any) addr:0x02127978 local
-@15358 kind:data(any) addr:0x02127980 local
+@15361 kind:data(any) addr:0x02127980 local
 @5010 kind:data(any) addr:0x02127988 local
 @5015 kind:data(any) addr:0x02127990 local
 @5014 kind:data(any) addr:0x02127998 local
@@ -2502,7 +2502,7 @@ _ZTV11RoundBanner kind:data(word[22]) addr:0x02127838
 @6937 kind:data(any) addr:0x02127d80 local
 @7028 kind:data(any) addr:0x02127d88 local
 @6935 kind:data(any) addr:0x02127d90 local
-@11083 kind:data(any) addr:0x02127d98 local
+@11084 kind:data(any) addr:0x02127d98 local
 @7105 kind:data(any) addr:0x02127da0 local
 @4984 kind:data(any) addr:0x02127da8 local
 @7083 kind:data(any) addr:0x02127db0 local
@@ -2791,7 +2791,7 @@ gModelProjectileCollider kind:bss addr:0x0212a704
 gModelProjectileContact kind:bss(size=0xb8) addr:0x0212a7b4
 gTextureParamTable kind:bss(size=0x470) addr:0x0212a86c
 gDefaultCurrentFunc kind:bss(size=0x8) addr:0x0212acdc
-@3332 kind:bss addr:0x0212ace4 local
+@3333 kind:bss addr:0x0212ace4 local
 gDrawScale kind:bss(size=0x10) addr:0x0212acf0
 @3697 kind:bss addr:0x0212ad00 local
 gZeroTextureOffset kind:bss(size=0xc) addr:0x0212ad0c

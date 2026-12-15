@@ -98,7 +98,7 @@ void DamagingEdgeMover::AdvanceCurrentFunc(s32 funcArgument) {
 
 void ResolveEdgeColliderContact(Collider *ownCollider, Collider *otherCollider) {
     ReactiveObject *edgeMover = (ReactiveObject *) ownCollider->mOwner;
-    ReactiveObject *toucher = (ReactiveObject *) otherCollider->mOwner;
+    SlotPlayer *toucher = (SlotPlayer *) otherCollider->mOwner;
     if (toucher->mGroup != 1) {
         return;
     }
@@ -107,10 +107,10 @@ void ResolveEdgeColliderContact(Collider *ownCollider, Collider *otherCollider) 
     }
     s32 halfOverlap = ownCollider->mHalfOverlapColumns[0];
     if (halfOverlap > 0x4000 || halfOverlap < -0x4000) {
-        edgeMover->ResolveContactWithPlayer(ownCollider, (SlotPlayer *) toucher);
+        edgeMover->ResolveContactWithPlayer(ownCollider, toucher);
         return;
     }
-    TryAddClampedPosX((SlotPlayer *) toucher, -halfOverlap << 1);
+    TryAddClampedPosX(toucher, -halfOverlap << 1);
     toucher->mMoveSpeed = 0;
 }
 

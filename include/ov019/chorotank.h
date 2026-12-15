@@ -21,7 +21,7 @@ class Chorotank;
 
 typedef void (Chorotank::*ChorotankVoidNoArgFn)();
 typedef void (Chorotank::*ChorotankIndexFn)(s32);
-typedef void (*ChorotankSideContactFn)(Chorotank *, SlotPlayer *);
+typedef void (*ChorotankSideContactFn)(Chorotank *, ColliderObject *);
 
 struct ScrollLimitTracker {
     ScrollLimitTracker();
@@ -275,19 +275,19 @@ BOOL LoadBombheiFiles();
 
 extern const s32 gChorotankScrollOffsetsX[];
 
-void ResolveFirstShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlayer);
-void ResolveFirstBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer);
-void ResolveTireContact(Chorotank *chorotank, SlotPlayer *slotPlayer);
+void ResolveFirstShotColliderContact(Chorotank *chorotank, ColliderObject *contactObject);
+void ResolveFirstBodyContact(Chorotank *chorotank, ColliderObject *contactObject);
+void ResolveTireContact(Chorotank *chorotank, ColliderObject *contactObject);
 void ExplodeBombheiOnContact(Chorotank *chorotank, ReactiveObject *other);
-void ResolveBodyTopContact(Chorotank *chorotank, SlotPlayer *slotPlayer);
+void ResolveBodyTopContact(Chorotank *chorotank, ColliderObject *contactObject);
 void WriteTireNodeOffsetsAndRotations(NNSG3dRS *nodeCallbackState);
 void ConcatJointRotation(NNSG3dJntAnmResult *jointResult, Rotation *rotation);
 void SetJointTranslation(NNSG3dJntAnmResult *jointResult, ChorotankTireOffset *tireOffset);
 Process *CreateChorotank();
-void ResolveThirdShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlayer);
-void ResolveSecondShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlayer);
-void ResolveThirdBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer);
-void ResolveSecondBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer);
+void ResolveThirdShotColliderContact(Chorotank *chorotank, ColliderObject *contactObject);
+void ResolveSecondShotColliderContact(Chorotank *chorotank, ColliderObject *contactObject);
+void ResolveThirdBodyContact(Chorotank *chorotank, ColliderObject *contactObject);
+void ResolveSecondBodyContact(Chorotank *chorotank, ColliderObject *contactObject);
 BOOL LoadChorotankFiles(void);
 
 extern ProcessKindRecord gChorotankRecord;

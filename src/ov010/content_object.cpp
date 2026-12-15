@@ -20,7 +20,7 @@ static inline BOOL func_ov010_020cf0f0_inline(ReactiveObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
-static inline BOOL IsInReactiveObjectGroup(ReactiveObject *reactiveObject) {
+static inline BOOL IsInReactiveObjectGroup(ColliderObject *reactiveObject) {
     return reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
 }
 
@@ -222,9 +222,9 @@ BOOL LoadContentFiles(void) {
 
 void RecordSlotOrReverseVelocityX(Collider *self, Collider *other) {
     s8 slotIndex = -1;
-    ReactiveObject *collisionObject = NULL;
+    SlotPlayer *collisionObject = NULL;
     ContentObject *owner = (ContentObject *) self->mOwner;
-    ReactiveObject *otherOwner = (ReactiveObject *) other->mOwner;
+    WorldObject *otherOwner = other->mOwner;
     if (otherOwner->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if (otherOwner->mKindNumber != PROCESS_KIND_CONTENT_BLOCK) {
             return;
@@ -241,13 +241,13 @@ void RecordSlotOrReverseVelocityX(Collider *self, Collider *other) {
     }
     if (otherOwner->mGroup == 1) {
         slotIndex = otherOwner->mOwnerSlot;
-        collisionObject = otherOwner;
+        collisionObject = (SlotPlayer *) otherOwner;
     }
     owner->mCollisionSlotIndex = slotIndex;
     if (slotIndex == -1) {
         owner->mCollisionObject = NULL;
     } else {
-        owner->mCollisionObject = (SlotPlayer *) collisionObject;
+        owner->mCollisionObject = collisionObject;
     }
 }
 

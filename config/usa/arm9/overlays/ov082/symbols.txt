@@ -53,7 +53,7 @@ gGabonUndersideBounds kind:data(any) addr:0x0217b8cc
 gGabonTopBounds kind:data(any) addr:0x0217b8d8
 gGabonSideBounds kind:data(any) addr:0x0217b8e4
 gGabonColliderParams kind:data(any) addr:0x0217b8f0
-@3426 kind:data(any) addr:0x0217b920 local
+@3427 kind:data(any) addr:0x0217b920 local
 gIYukidamaRecord kind:data(any) addr:0x0217b928 ambiguous
 @3577 kind:data(any) addr:0x0217ba48 local
 @3463 kind:data(any) addr:0x0217ba50 local

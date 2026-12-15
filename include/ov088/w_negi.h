@@ -33,8 +33,8 @@ public:
     void RecordSlotCarried(u32 slot);
     void AdvanceCurrentFunc(s32 funcArgument);
     BOOL SetCurrentFunc(WNegiFn newFunc, s32 funcArgument);
-    void ResolveSideContact(ReactiveObject *reactiveObject, Bounds *bounds);
-    void RecordContactAndCarriedSlot(ReactiveObject *reactiveObject);
+    void ResolveSideContact(ColliderObject *reactiveObject, Bounds *bounds);
+    void RecordContactAndCarriedSlot(ColliderObject *reactiveObject);
 
     /* 3f4 */ ModelRender mWNegiNsbmd;
     /* 484 */ QuadDrawer mQuadDrawer;

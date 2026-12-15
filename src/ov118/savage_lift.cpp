@@ -64,7 +64,7 @@ void SavageLift::SetCurrentFunc(SavageLiftFn newFunc, s32 argument) {
 BOOL SavageLift::IsRiddenByGroupOne() {
     LineAttachment *attachment = mLine.mFirstRider;
     while (attachment != NULL) {
-        ReactiveObject *owner = attachment->mOwner;
+        ColliderObject *owner = attachment->mOwner;
         if (owner->mGroup == 1) {
             GetObjectBySlot(mCollider.mContactSlot);
             return TRUE;

@@ -50,11 +50,11 @@ static inline BOOL IsLinkSessionActive() {
     return gLinkSessionKind != 0;
 }
 
-static inline BOOL IsSlotPlayerGroupObject(ReactiveObject *reactiveObject) {
+static inline BOOL IsSlotPlayerGroupObject(ColliderObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
-static inline BOOL IsInReactiveObjectGroup(ReactiveObject *reactiveObject) {
+static inline BOOL IsInReactiveObjectGroup(ColliderObject *reactiveObject) {
     return reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
 }
 

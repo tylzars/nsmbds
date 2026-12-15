@@ -104,7 +104,7 @@ void FlagStrikeOrResetTimerUnlessBlocked(KillerCannon *cannon, SlotPlayer *other
         s8 slotIndex = other->mOwnerSlot;
         cannon->mIsStruck = 1;
         cannon->mStruckSlots[slotIndex] = slotIndex;
-        cannon->mIsRightOfPlayer = cannon->IsRightOfOther((ReactiveObject *) other);
+        cannon->mIsRightOfPlayer = cannon->IsRightOfOther(other);
     } else {
         cannon->mTimer = KILLER_CANNON_FIRE_INTERVAL_FRAMES;
     }
@@ -126,7 +126,7 @@ void FlagStrikeUnlessBlockedOrResetTimer(KillerCannon *cannon, SlotPlayer *other
         s8 slotIndex = other->mOwnerSlot;
         cannon->mStruckSlots[slotIndex] = slotIndex;
         cannon->mIsStruck = 1;
-        cannon->mIsRightOfPlayer = cannon->IsRightOfOther((ReactiveObject *) other);
+        cannon->mIsRightOfPlayer = cannon->IsRightOfOther(other);
     } else {
         cannon->mTimer = KILLER_CANNON_FIRE_INTERVAL_FRAMES;
     }

@@ -59,7 +59,7 @@ void WRift::UpdateAccelerationsFromRiders() {
     s32 offsetAccelerationDelta = 0;
     s32 angleAccelerationDelta = 0;
     while (attachment != NULL) {
-        ReactiveObject *owner = attachment->mOwner;
+        ColliderObject *owner = attachment->mOwner;
         if (owner->mGroup == 1) {
             s32 horizontalDelta = mPos.x - owner->mPos.x >> 12;
             angleAccelerationDelta = angleAccelerationDelta + (192 * horizontalDelta >> 8);

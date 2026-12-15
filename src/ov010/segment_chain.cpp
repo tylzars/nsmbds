@@ -126,7 +126,7 @@ static inline void SetTextureParamRegisters(TextureParams *textureParams) {
     reg_G3_TEXPLTT_BASE = textureParams->mTexPlttBase;
 }
 
-static inline BOOL IsSlotPlayerGroupObject(ReactiveObject *reactiveObject) {
+static inline BOOL IsSlotPlayerGroupObject(ColliderObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
@@ -140,7 +140,7 @@ BOOL SegmentChain::TryFindCarried() {
     BOOL kindMatches;
     s8 slot;
     s32 ownerX;
-    ReactiveObject *owner;
+    ColliderObject *owner;
 
     limitX = gViewLeft[(s8) gCurrentSlot] + 0xa000;
     if (limitX > mPos.x) {
@@ -152,6 +152,7 @@ BOOL SegmentChain::TryFindCarried() {
         if (owner != NULL) {
             kindMatches = IsSlotPlayerGroupObject(owner);
             if (kindMatches != 0) {
+                SlotPlayer *player = (SlotPlayer *) owner;
                 slot = boundsEntry->mOwnerSlot;
                 if ((u32) slot < 2) {
                     ownerX = owner->mPos.x;
@@ -159,10 +160,10 @@ BOOL SegmentChain::TryFindCarried() {
                     TryGetTopBounds(&owner->mMainTileContact, &ownerRange);
                     if (ownerX + ownerRange.x > mPos.x - 0x10000) {
                         if (ownerX + ownerRange.y < mPos.x + 0x10000) {
-                            if (((SlotPlayerState *) owner)->TryClaimForApproach() == 0) {
+                            if (player->TryClaimForApproach() == 0) {
                                 continue;
                             }
-                            mCarried = owner;
+                            mCarried = player;
                             mCarriedSlot = slot;
                             return TRUE;
                         }

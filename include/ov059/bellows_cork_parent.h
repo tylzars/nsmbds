@@ -39,7 +39,7 @@ public:
     /* 498 */ BellowsCorkParentFn mCurrentFunc;
     /* 4a0 */ ObjCork *mCork;
     /* 4a4 */ ObjBellows *mBellows;
-    /* 4a8 */ ReactiveObject *mLine;
+    /* 4a8 */ SlotPlayer *mLine;
     /* 4ac */ s32 mHeightPerCall;
     /* 4b0 */ s32 mHeight;
     /* 4b4 */ s8 mCurrentFuncStep;

@@ -303,7 +303,7 @@ void RefreshPathOffsetsAndTotal(void) {
     gPathTotalLength = runningOffset;
 }
 
-void PathProgressTracker::InitForOwner(ReactiveObject *owner) {
+void PathProgressTracker::InitForOwner(ColliderObject *owner) {
     mOwner = owner;
     mRectId = 0xff;
     mProgress = 0;

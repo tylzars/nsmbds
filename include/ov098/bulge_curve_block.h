@@ -78,9 +78,9 @@ public:
     /* 6fc */ u8 mSideContactCode;
     /* 6fd */ s8 mCurrentFuncStep;
     /* 6fe */ u8 pad_6fe[2];
-    static void RecordContactAndScoreChain(BulgeCurveBlock *self, ReactiveObject *contactObject);
-    static void RecordVerticalStrikeAndBreak(BulgeCurveBlock *self, ReactiveObject *contactObject);
-    static void RecordSideAndBreakOnGiant(BulgeCurveBlock *self, ReactiveObject *contactObject);
+    static void RecordContactAndScoreChain(BulgeCurveBlock *self, ColliderObject *contactObject);
+    static void RecordVerticalStrikeAndBreak(BulgeCurveBlock *self, ColliderObject *contactObject);
+    static void RecordSideAndBreakOnGiant(BulgeCurveBlock *self, ColliderObject *contactObject);
 };
 
 extern BulgeCurveBlockFn gCurveBrokenFuncEntry;

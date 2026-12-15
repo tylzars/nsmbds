@@ -21,7 +21,7 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 AdvanceOnExecute();
     BOOL AdvanceCreateWhileInRect();
-    s32 CreateChildAtViewEdgeAndSetBounds(ReactiveObject *slotObject);
+    s32 CreateChildAtViewEdgeAndSetBounds(SlotPlayer *slotObject);
     void AdvanceCurrentFunc();
     BOOL SetCurrentFunc(CrowCreatorFn newFunc);
 

@@ -291,13 +291,13 @@ BOOL SegmentChain::AdvanceUntilCarriedFound(s32 funcArgument) {
 BOOL SegmentChain::AdvanceUntilCarriedBitSet(s32 funcArgument) {
     if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         mCurrentFuncStep++;
-        SlotPlayer *carried = (SlotPlayer *) mCarried;
+        SlotPlayer *carried = mCarried;
         Vector carriedPos(mPos);
         carriedPos.y += 0x40000;
         carriedPos.z = -0x80000;
         carried->StartApproachTargetPosAndFlag(&carriedPos);
     } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
-        if ((((SlotPlayer *) mCarried)->mUnk_77c & PLAYER_FLAG_APPROACH_DONE) != 0) {
+        if ((mCarried->mUnk_77c & PLAYER_FLAG_APPROACH_DONE) != 0) {
             SetCurrentFunc(&SegmentChain::AdvanceCarryUntilTimer, 0);
         }
     }
@@ -314,7 +314,7 @@ BOOL SegmentChain::AdvanceCarryUntilTimer(s32 funcArgument) {
         Vector carryPos(mCarryOffset);
         carryPos.x += mPos.x;
         carryPos.y += mPos.y;
-        ((SlotPlayer *) mCarried)->TryEnterCarriedStateAtPoint(this, &carryPos, 0, mParams->mFacingAngle);
+        mCarried->TryEnterCarriedStateAtPoint(this, &carryPos, 0, mParams->mFacingAngle);
         mTimer--;
         if (mTimer == 0) {
             SetCurrentFunc(&SegmentChain::AdvanceCarryToTargetAngle, 0);
@@ -332,7 +332,7 @@ BOOL SegmentChain::AdvanceCarryToTargetAngle(s32 funcArgument) {
         UpdateTiltAngle();
         UpdateSegmentsAndOffsets();
         Vector carryPos(mCarryOffset);
-        SlotPlayer *carried = (SlotPlayer *) mCarried;
+        SlotPlayer *carried = mCarried;
         if (reached != 0) {
             SetCurrentFunc(&SegmentChain::AdvanceUntilZoomMatchesMinCalls, 0);
         } else {
@@ -355,7 +355,7 @@ BOOL SegmentChain::AdvanceUntilZoomMatchesMinCalls(s32 funcArgument) {
         UpdateSegmentsAndOffsets();
         Vector carryPos(mCarryOffset);
         u8 carriedSlot = mCarriedSlot;
-        SlotPlayer *carried = (SlotPlayer *) mCarried;
+        SlotPlayer *carried = mCarried;
         mTimer--;
         if ((gZoom[carriedSlot] == gPrevZoom[carriedSlot] || mTimer == 0) && mTimer <= 0x62) {
             carryPos.x += mPos.x;
@@ -380,7 +380,7 @@ BOOL SegmentChain::AdvanceSquashGrowth(s32 funcArgument) {
     } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
         UpdateSegmentsAndOffsets();
         Vector carryPos(mCarryOffset);
-        SlotPlayer *carried = (SlotPlayer *) mCarried;
+        SlotPlayer *carried = mCarried;
         mSquashAmount += 0x1000;
         mTimer--;
         if (mTimer == 0) {

@@ -71,7 +71,7 @@ BOOL Seesaw::TrySetAngleAccelerationFromRiders() {
     s32 acceleration = 0;
     LineAttachment *attachment = mLine.mFirstRider;
     while (attachment != NULL) {
-        ReactiveObject *rider = attachment->mOwner;
+        ColliderObject *rider = attachment->mOwner;
         if (rider->mGroup == 1) {
             if (rider->mPos.x < mPos.x) {
                 acceleration = acceleration + 2;

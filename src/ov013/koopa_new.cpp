@@ -335,14 +335,14 @@ BOOL KoopaNew::TryCreateModelsOrLocateTexture() {
 }
 
 BOOL KoopaNew::TryClaimContactFromPlayer(Collider *collider, Collider *otherCollider) {
-    ReactiveObject *otherObject = (ReactiveObject *) otherCollider->mOwner;
+    SlotPlayer *otherObject = (SlotPlayer *) otherCollider->mOwner;
     IsLeftOfOther(otherObject);
     if (otherObject->mGroup != 1) {
         return FALSE;
     }
     if (GetBlueShellSlideKind(otherObject) == 2) {
         if (TryRequestBlueShellSlide(otherObject) != 0) {
-            PushSlotObjectBack((SlotPlayer *) otherObject);
+            PushSlotObjectBack(otherObject);
             return TRUE;
         }
     }

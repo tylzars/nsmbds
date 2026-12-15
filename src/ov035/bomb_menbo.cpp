@@ -151,7 +151,7 @@ BOOL BombMenbo::AdvanceNormalState() {
 BOOL BombMenbo::AdvanceMoveThenPickNextFunc() {
     s32 nearestOffsetX;
     s32 nearestOffsetY;
-    ReactiveObject *nearestSlotObject;
+    SlotPlayer *nearestSlotObject;
     u32 isOutsideViewX = 0;
     nearestSlotObject = FindNearestSlotObjectAndOffsets(&nearestOffsetX, &nearestOffsetY);
     s8 ownerSlot = nearestSlotObject->mOwnerSlot;
@@ -273,7 +273,7 @@ BOOL BombMenbo::AdvanceCreateBakudanThenPickNextFunc() {
                 }
             } else {
                 u32 isOutsideViewX = 0;
-                ReactiveObject *nearestSlotObject = FindNearestSlotObjectAndOffsets(&nearestOffsetX, &nearestOffsetY);
+                SlotPlayer *nearestSlotObject = FindNearestSlotObjectAndOffsets(&nearestOffsetX, &nearestOffsetY);
                 s8 ownerSlot = nearestSlotObject->mOwnerSlot;
                 s32 viewLeft = gViewLeft[ownerSlot];
                 if (mPos.x < viewLeft || viewLeft + gViewWidth[ownerSlot] < mPos.x) {
@@ -307,8 +307,8 @@ BOOL BombMenbo::AdvanceCreateBakudanThenPickNextFunc() {
     return TRUE;
 }
 
-ReactiveObject *BombMenbo::FindNearestSlotObjectAndOffsets(s32 *outOffsetX, s32 *outOffsetY) {
-    ReactiveObject *nearestSlotObject = (ReactiveObject *) FindNearestSlotObject(NULL, NULL);
+SlotPlayer *BombMenbo::FindNearestSlotObjectAndOffsets(s32 *outOffsetX, s32 *outOffsetY) {
+    SlotPlayer *nearestSlotObject = FindNearestSlotObject(NULL, NULL);
     s32 posX = nearestSlotObject->mPos.x;
     s32 centerOffsetX = nearestSlotObject->mCenterOffset.x;
     s32 velocityX = nearestSlotObject->mVelocity.x;

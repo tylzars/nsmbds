@@ -2230,16 +2230,17 @@ void Chorotank::ReactToBlueShellSlide() {
     }
 }
 
-void ResolveBodyTopContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
+void ResolveBodyTopContact(Chorotank *chorotank, ColliderObject *contactObject) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (!IsValueEqual(slotPlayer->mGroup, 1)) {
+    if (!IsValueEqual(contactObject->mGroup, 1)) {
         return;
     }
+    SlotPlayer *slotPlayer = (SlotPlayer *) contactObject;
     if (IsValueEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
         if (slotPlayer->mVelocity.y >= 0) {
             return;
@@ -2284,14 +2285,15 @@ void ExplodeBombheiOnContact(Chorotank *chorotank, ReactiveObject *other) {
     ((Bombhei *) other)->ResetStateValueAndStartExplode();
 }
 
-void ResolveTireContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
+void ResolveTireContact(Chorotank *chorotank, ColliderObject *contactObject) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (IsValueEqual(slotPlayer->mGroup, 1)) {
+    if (IsValueEqual(contactObject->mGroup, 1)) {
+        SlotPlayer *slotPlayer = (SlotPlayer *) contactObject;
         PlaneVector speedVector;
         u8 deltaXSignBit = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
         if (IsValueEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
@@ -2308,30 +2310,32 @@ void ResolveTireContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
                 slotPlayer->mMoveSpeed = speedVector.mX;
             }
         }
-    } else if (IsValueEqual(slotPlayer->mGroup, 2)) {
-        if (slotPlayer->mKindNumber != PROCESS_KIND_BOMBHEI) {
+    } else if (IsValueEqual(contactObject->mGroup, 2)) {
+        ReactiveObject *object = (ReactiveObject *) contactObject;
+        if (object->mKindNumber != PROCESS_KIND_BOMBHEI) {
             return;
         }
-        if (((ReactiveObject *) slotPlayer)->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
+        if (object->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
             return;
         }
-        if ((slotPlayer->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
+        if ((object->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
             return;
         }
-        ((Bombhei *) slotPlayer)->ResetStateValueAndStartExplode();
+        ((Bombhei *) object)->ResetStateValueAndStartExplode();
     }
 }
 
-void ResolveFirstBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
+void ResolveFirstBodyContact(Chorotank *chorotank, ColliderObject *contactObject) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (!IsValueEqual(slotPlayer->mGroup, 1)) {
+    if (!IsValueEqual(contactObject->mGroup, 1)) {
         return;
     }
+    SlotPlayer *slotPlayer = (SlotPlayer *) contactObject;
     PlaneVector speedVector;
     u8 deltaXSignBit = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
     if (IsValueEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
@@ -2364,16 +2368,17 @@ void ResolveFirstBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     }
 }
 
-void ResolveSecondBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
+void ResolveSecondBodyContact(Chorotank *chorotank, ColliderObject *contactObject) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (!IsValueEqual(slotPlayer->mGroup, 1)) {
+    if (!IsValueEqual(contactObject->mGroup, 1)) {
         return;
     }
+    SlotPlayer *slotPlayer = (SlotPlayer *) contactObject;
     PlaneVector speedVector;
     u8 deltaXSignBit = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
     if (IsValueEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
@@ -2406,16 +2411,17 @@ void ResolveSecondBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     }
 }
 
-void ResolveThirdBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
+void ResolveThirdBodyContact(Chorotank *chorotank, ColliderObject *contactObject) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (!IsValueEqual(slotPlayer->mGroup, 1)) {
+    if (!IsValueEqual(contactObject->mGroup, 1)) {
         return;
     }
+    SlotPlayer *slotPlayer = (SlotPlayer *) contactObject;
     PlaneVector speedVector;
     u8 deltaXSignBit = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
     if (IsValueEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
@@ -2448,14 +2454,15 @@ void ResolveThirdBodyContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
     }
 }
 
-void ResolveFirstShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
+void ResolveFirstShotColliderContact(Chorotank *chorotank, ColliderObject *contactObject) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (IsValueEqual(slotPlayer->mGroup, 1)) {
+    if (IsValueEqual(contactObject->mGroup, 1)) {
+        SlotPlayer *slotPlayer = (SlotPlayer *) contactObject;
         PlaneVector speedVector;
         u8 deltaXSignBit = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
         if (IsValueEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
@@ -2488,30 +2495,32 @@ void ResolveFirstShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlaye
                 slotPlayer->mMoveSpeed = speedVector.mX;
             }
         }
-    } else if (IsValueEqual(slotPlayer->mGroup, 2)) {
-        if (slotPlayer->mKindNumber != PROCESS_KIND_BOMBHEI) {
+    } else if (IsValueEqual(contactObject->mGroup, 2)) {
+        ReactiveObject *object = (ReactiveObject *) contactObject;
+        if (object->mKindNumber != PROCESS_KIND_BOMBHEI) {
             return;
         }
-        if (((ReactiveObject *) slotPlayer)->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
+        if (object->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
             return;
         }
-        if ((slotPlayer->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
+        if ((object->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) == 0) {
             return;
         }
-        ((Bombhei *) slotPlayer)->ResetStateValueAndStartExplode();
+        ((Bombhei *) object)->ResetStateValueAndStartExplode();
     }
 }
 
-void ResolveSecondShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
+void ResolveSecondShotColliderContact(Chorotank *chorotank, ColliderObject *contactObject) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (!IsValueEqual(slotPlayer->mGroup, 1)) {
+    if (!IsValueEqual(contactObject->mGroup, 1)) {
         return;
     }
+    SlotPlayer *slotPlayer = (SlotPlayer *) contactObject;
     PlaneVector speedVector;
     u8 deltaXSignBit = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
     if (IsValueEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||
@@ -2546,16 +2555,17 @@ void ResolveSecondShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlay
     }
 }
 
-void ResolveThirdShotColliderContact(Chorotank *chorotank, SlotPlayer *slotPlayer) {
+void ResolveThirdShotColliderContact(Chorotank *chorotank, ColliderObject *contactObject) {
     if ((u8) (gExecuteBlockedMask & 4)) {
         return;
     }
     if (gCourseSceneFlags & 1) {
         return;
     }
-    if (!IsValueEqual(slotPlayer->mGroup, 1)) {
+    if (!IsValueEqual(contactObject->mGroup, 1)) {
         return;
     }
+    SlotPlayer *slotPlayer = (SlotPlayer *) contactObject;
     PlaneVector speedVector;
     u8 deltaXSignBit = ((slotPlayer->mPos.x - chorotank->mPos.x) & 0x80000000) >> 31;
     if (IsValueEqual(slotPlayer->mPower, SLOT_PLAYER_STATE_POWER_GIANT) ||

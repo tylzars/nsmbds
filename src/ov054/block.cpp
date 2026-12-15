@@ -130,12 +130,13 @@ void ResolveBlockSideContact(Block *block, ReactiveObject *other) {
     }
 }
 
-void ResolveBlockTopContact(Block *block, ReactiveObject *other) {
+void ResolveBlockTopContact(Block *block, ColliderObject *other) {
     BOOL isPlayer = other->mGroup == 1;
     if (isPlayer) {
+        SlotPlayer *player = (SlotPlayer *) other;
         s8 slot = other->mOwnerSlot;
         (&block->mTopContactSlotPlayerOne)[slot] = slot;
-        if ((((SlotPlayer *) other)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
+        if ((player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
             block->mUnk_5e1 = 2;
         }
     }
@@ -143,16 +144,17 @@ void ResolveBlockTopContact(Block *block, ReactiveObject *other) {
     if (!isEnemy) {
         return;
     }
-    if (other->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
+    ReactiveObject *enemy = (ReactiveObject *) other;
+    if (enemy->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
         return;
     }
     if (block->mHasBottomContact == 0) {
         return;
     }
-    u16 otherFlags = other->mFlags;
+    u16 otherFlags = enemy->mFlags;
     if ((otherFlags & 1) != 0) {
-        other->mFlags = otherFlags & ~1;
-        u8 scoreKind = other->mScoreKind;
+        enemy->mFlags = otherFlags & ~1;
+        u8 scoreKind = enemy->mScoreKind;
         u8 chainCount = block->mChainCount;
         if (scoreKind != REACTIVE_OBJECT_SCORE_KIND_NO_SCORE) {
             if (scoreKind == 0) {
@@ -166,8 +168,8 @@ void ResolveBlockTopContact(Block *block, ReactiveObject *other) {
         }
         block->mChainCount = chainCount;
     }
-    other->mPendingReactions |= REACTIVE_OBJECT_REACTION_HAZARD;
-    other->mHazardSide = ((other->mPos.x - block->mPos.x) & 0x80000000) >> 31;
+    enemy->mPendingReactions |= REACTIVE_OBJECT_REACTION_HAZARD;
+    enemy->mHazardSide = ((enemy->mPos.x - block->mPos.x) & 0x80000000) >> 31;
 }
 
 void ResolveBlockBottomContact(Block *block, ReactiveObject *other) {

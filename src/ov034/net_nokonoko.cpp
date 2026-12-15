@@ -414,7 +414,7 @@ void SetNetNokonokoTexPlttBase(ModelRenderAnimation *model, u32 materialIndex, u
 
 void ResolveNetNokonokoContact(Collider *ownCollider, Collider *otherCollider) {
     ReactiveObject *ownObject = (ReactiveObject *) ownCollider->mOwner;
-    ReactiveObject *otherObject = (ReactiveObject *) otherCollider->mOwner;
+    WorldObject *otherObject = otherCollider->mOwner;
     PlaneVector *ownBoxCenter = &ownCollider->mBoxCenter;
     PlaneVector *otherBoxCenter = &otherCollider->mBoxCenter;
     ownObject->mOwnContactPoint.mX = ownBoxCenter->mX;
@@ -426,12 +426,13 @@ void ResolveNetNokonokoContact(Collider *ownCollider, Collider *otherCollider) {
             ownCollider->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
             return;
         }
-        ownObject->ResolveEnemyContact(ownCollider, otherObject);
+        ownObject->ResolveEnemyContact(ownCollider, (ReactiveObject *) otherObject);
         return;
     }
     if (otherObject->mGroup != 1) {
         return;
     }
+    SlotPlayer *player = (SlotPlayer *) otherObject;
     if (IsColliderOffViewTop(ownObject->mPos.y, ownCollider, otherObject->mOwnerSlot)) {
         return;
     }
@@ -443,7 +444,7 @@ void ResolveNetNokonokoContact(Collider *ownCollider, Collider *otherCollider) {
         u8 depthFilter = ownCollider->mDepthFilter;
         BOOL isHalfTurnAtZeroDepthFilter = FALSE;
         if (depthFilter == 0) {
-            BOOL isRotationHalfTurn = ((SlotPlayer *) otherObject)->mRotationAngle == ANGLE_HALF_TURN;
+            BOOL isRotationHalfTurn = player->mRotationAngle == ANGLE_HALF_TURN;
             if (isRotationHalfTurn != 0) {
                 isHalfTurnAtZeroDepthFilter = TRUE;
             }
@@ -452,7 +453,7 @@ void ResolveNetNokonokoContact(Collider *ownCollider, Collider *otherCollider) {
             if (depthFilter != 1) {
                 return;
             }
-            BOOL isRotationZero = ((SlotPlayer *) otherObject)->mRotationAngle == 0;
+            BOOL isRotationZero = player->mRotationAngle == 0;
             if (isRotationZero == 0) {
                 return;
             }
@@ -465,5 +466,5 @@ void ResolveNetNokonokoContact(Collider *ownCollider, Collider *otherCollider) {
     if ((u16) (otherCollider->mContactCategoryBits & COLLIDER_CONTACT_CATEGORY_PLAYER_SECOND)) {
         return;
     }
-    ownObject->ResolveContactWithPlayer(ownCollider, (SlotPlayer *) otherObject);
+    ownObject->ResolveContactWithPlayer(ownCollider, player);
 }

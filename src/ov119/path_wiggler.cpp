@@ -264,7 +264,7 @@ BOOL PathWiggler::AdvanceNormalState() {
             mRiderCarryLines[i].mOffset.mX = offsetX;
             mRiderCarryLines[i].mOffset.mY = offsetY;
             for (rider = mRiderCarryLines[i].mFirstRider; rider != NULL; rider = rider->mNextObject) {
-                ReactiveObject *riderOwner = rider->mOwner;
+                ColliderObject *riderOwner = rider->mOwner;
                 if (riderOwner != NULL) {
                     s32 earlierIndexRaw = historyIndexForSegment - 8;
                     s32 earlierHistoryIndex = earlierIndexRaw;
@@ -310,7 +310,7 @@ BOOL PathWiggler::AdvanceNormalState() {
                 mRiderCarryLines[29].mOffset.mX = extraLineOffsetX;
                 mRiderCarryLines[29].mOffset.mY = extraLineOffsetY;
                 for (rider = mRiderCarryLines[29].mFirstRider; rider != NULL; rider = rider->mNextObject) {
-                    ReactiveObject *riderOwner = rider->mOwner;
+                    ColliderObject *riderOwner = rider->mOwner;
                     if (riderOwner != NULL) {
                         s32 earlierIndexRaw = historyIndexForSegment - 8;
                         s32 earlierHistoryIndex = earlierIndexRaw;

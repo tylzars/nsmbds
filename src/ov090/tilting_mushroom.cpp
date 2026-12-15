@@ -215,7 +215,7 @@ s32 MushroomCap::GetPlayerSideOnCap(s32 ownerX) {
     for (lineIndex = 0; lineIndex < 3; lineIndex++) {
         LineAttachment *lineAttachment = mLines[lineIndex].mFirstRider;
         while (lineAttachment != NULL) {
-            ReactiveObject *attachedObject = lineAttachment->mOwner;
+            ColliderObject *attachedObject = lineAttachment->mOwner;
             if (attachedObject->mGroup == 1) {
                 s32 distance = attachedObject->mPos.x - ownerX;
                 if (distance > 0xc000) {

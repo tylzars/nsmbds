@@ -30,7 +30,7 @@ public:
     virtual s32 Release();
     virtual BOOL AdvanceNormalState();
     virtual s32 ReactToHazard();
-    virtual void RequestEndOnEvent(ReactiveObject *taker);
+    virtual void RequestEndOnEvent(SlotPlayer *taker);
     void SetCreatorId(s32 creatorId);
     void StartDropFall(s32 facing, u8 unusedIndex);
     void DrawExtraEntry();

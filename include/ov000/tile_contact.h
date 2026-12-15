@@ -68,6 +68,7 @@ class TileMapView;
 struct Bounds;
 
 class ReactiveObject;
+class ColliderObject;
 
 struct UndersideStrikeRecord;
 
@@ -202,7 +203,7 @@ public:
     void NopHandler();
     BOOL TryStoreBestTileSevenAsZero(u32 tileValue);
     u32 GetSlopeSnapSkipBits(u32 tileValue, u32 requestFlags);
-    void SetBoundsFromObject(ReactiveObject *owner, const TileBoundsRecord *topBounds,
+    void SetBoundsFromObject(ColliderObject *owner, const TileBoundsRecord *topBounds,
                              const TileBoundsRecord *undersideBounds, const TileBoundsRecord *sideBounds,
                              const TileBoundsRecord *bodyBounds);
     void SetBoundsFromPointers(Vector *position, Vector *velocity, s8 *ownerSlotPtr, const TileBoundsRecord *topBounds,
@@ -240,7 +241,7 @@ public:
     static TileContactVoidNoArgFn HandlerForGroup1(s32 use);
     static TileContactU32NoArgFn HandlerForGroup2(s32 use);
 
-    /* 04 */ ReactiveObject *mOwner;
+    /* 04 */ ColliderObject *mOwner;
     /* 08 */ const TileBoundsRecord *mTopBounds;
     /* 0c */ const TileBoundsRecord *mUndersideBounds;
     /* 10 */ const TileBoundsRecord *mSideBounds;

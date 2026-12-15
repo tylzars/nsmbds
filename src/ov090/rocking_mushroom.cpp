@@ -125,7 +125,7 @@ BOOL RockingMushroom::IsPlayerOnLines() {
     do {
         LineAttachment *attachment = line->mFirstRider;
         while (attachment != NULL) {
-            ReactiveObject *owner = attachment->mOwner;
+            ColliderObject *owner = attachment->mOwner;
             if (owner->mGroup == 1) {
                 return TRUE;
             }

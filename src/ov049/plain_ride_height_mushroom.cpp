@@ -68,7 +68,7 @@ void PlainRideHeightMushroom::AdvanceCurrentFunc(s32 funcArgument) {
 }
 
 void ResolvePlainRideHeightPlayerContact(Collider *ownCollider, Collider *otherCollider) {
-    ReactiveObject *otherOwner = (ReactiveObject *) otherCollider->mOwner;
+    WorldObject *otherOwner = otherCollider->mOwner;
     ReactiveObject *ownOwner = (ReactiveObject *) ownCollider->mOwner;
     if (otherOwner->mGroup == 1) {
         ownOwner->ResolveContactWithPlayer(ownCollider, (SlotPlayer *) otherOwner);
@@ -155,7 +155,7 @@ s32 PlainRideHeightMushroom::GetRiderContactCode() {
     do {
         LineAttachment *attachment = line->mFirstRider;
         while (attachment != NULL) {
-            ReactiveObject *owner = attachment->mOwner;
+            ColliderObject *owner = attachment->mOwner;
             if (owner->mGroup == 1) {
                 if ((owner->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                     return 1;

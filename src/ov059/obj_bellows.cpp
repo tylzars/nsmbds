@@ -49,7 +49,7 @@ s32 ObjBellows::UpdateContactLevel() {
     s32 contactLevel = 0;
     TileContact *contact = mBounds.mAttachedContacts[0];
     while (contact != NULL) {
-        ReactiveObject *owner = contact->mOwner;
+        ColliderObject *owner = contact->mOwner;
         if (owner != NULL && owner->mGroup == 1) {
             if (owner != NULL) {
                 if ((((SlotPlayerState *) owner)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {

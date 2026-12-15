@@ -8,6 +8,7 @@
 #include "main/plane_vector.h"
 #include "ov100/common.h"
 #include "ov010/common.h"
+#include "ov010/slot_player.h"
 #include "main/smoothed_value.h"
 #include "ov100/lift_line_set.h"
 #include "ov100/lift.h"
@@ -148,8 +149,8 @@ void Lift::StartHide() {
 
 s32 Lift::GetSideBalance() {
     s32 balance = 0;
-    ReactiveObject **rider = UpdateRiders();
-    ReactiveObject **ridersEnd = rider + 2;
+    SlotPlayer **rider = UpdateRiders();
+    SlotPlayer **ridersEnd = rider + 2;
     do {
         if (*rider != NULL) {
             if ((*rider)->mPos.x - mPos.x < 0) {

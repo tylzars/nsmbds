@@ -503,7 +503,7 @@ BOOL Togezo::AdvanceMoveAlongCeiling() {
             PlaneVector firstNearestOffset;
             SlotPlayer *firstNearestObject = FindNearestSlotObject(&firstNearestOffset.mX, &firstNearestOffset.mY);
             if (mMainTileContact.RefreshContactFlags(0) == 0) {
-                StartSlideFromStriker((ReactiveObject *) firstNearestObject);
+                StartSlideFromStriker(firstNearestObject);
                 return TRUE;
             }
         }
@@ -553,7 +553,7 @@ BOOL Togezo::AdvanceMoveAlongCeiling() {
         PlaneVector secondNearestOffset;
         SlotPlayer *secondNearestObject = FindNearestSlotObject(&secondNearestOffset.mX, &secondNearestOffset.mY);
         if (secondNearestOffset.mX > -0x40 && secondNearestOffset.mX < 0x40) {
-            StartSlideFromStriker((ReactiveObject *) secondNearestObject);
+            StartSlideFromStriker(secondNearestObject);
             return TRUE;
         }
         mTogezoNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -561,7 +561,7 @@ BOOL Togezo::AdvanceMoveAlongCeiling() {
     return TRUE;
 }
 
-void Togezo::StartSlideFromStriker(ColliderObject *striker) {
+void Togezo::StartSlideFromStriker(SlotPlayer *striker) {
     TogezoFn upsideDownFunc = HandlerFor(HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_START_SLIDE_FROM_STRIKER);
     BOOL isUpsideDownFunc = mCurrentFunc == upsideDownFunc;
     if (isUpsideDownFunc != 0) {
@@ -1281,7 +1281,7 @@ void Togezo::ReactToRecordedContact() {
 void Togezo::ReactToGroundPoundDive() {
     SlotPlayer *slotObject = GetObjectBySlot(mOwnerSlot);
     Vector emitterPos;
-    u8 side = IsLeftOfOther((ReactiveObject *) slotObject);
+    u8 side = IsLeftOfOther(slotObject);
     TogezoFn upsideDownFunc = HandlerFor(HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_REACT_TO_GROUND_POUND_DIVE_CHECK);
     BOOL isUpsideDownFunc = mCurrentFunc == upsideDownFunc;
     if (isUpsideDownFunc != 0 || GetBlueShellSlideKind(slotObject) == 1 || mKindNumber == PROCESS_KIND_CEILING_TOGEZO) {
@@ -1303,7 +1303,7 @@ void Togezo::ReactToGroundPoundDive() {
         CreateEmitterAt(0xb9, &emitterPos);
         SetCurrentFunc(HandlerFor(HANDLER_UPSIDE_DOWN_UNTIL_RECOVERED_FROM_REACT_TO_GROUND_POUND_DIVE));
         mUnk_3df = 1;
-        StartSlideFromStriker((ReactiveObject *) slotObject);
+        StartSlideFromStriker(slotObject);
         mTargetVelocity.x = gStrikerSlideVelocityXByFacing[side];
         mVelocity.x = mTargetVelocity.x;
     } else {

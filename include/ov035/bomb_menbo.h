@@ -34,7 +34,7 @@ public:
     virtual void ReactToStomp();
     virtual void ReactToBlueShellSlide();
     virtual void ResolveContactWithPlayer(Collider *collider, SlotPlayer *reactiveObject);
-    ReactiveObject *FindNearestSlotObjectAndOffsets(s32 *outOffsetX, s32 *outOffsetY);
+    SlotPlayer *FindNearestSlotObjectAndOffsets(s32 *outOffsetX, s32 *outOffsetY);
     BOOL AdvanceCreateBakudanThenPickNextFunc();
     BOOL AdvanceFlipFacingYawThenEnterState();
     BOOL AdvanceMoveThenPickNextFunc();

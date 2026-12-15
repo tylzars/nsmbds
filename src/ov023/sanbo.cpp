@@ -552,7 +552,7 @@ s8 Sanbo::ComputeSegmentIndexOfCollider(Collider *collider) {
 
 void ResolveSegmentContact(Collider *ownCollider, Collider *otherCollider) {
     Sanbo *sanbo = (Sanbo *) ownCollider->mOwner;
-    SlotPlayer *otherObject = (SlotPlayer *) otherCollider->mOwner;
+    WorldObject *otherObject = otherCollider->mOwner;
     ownCollider->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
     if (otherObject->mGroup == 0) {
         if (otherCollider->mParams.mSecondCategory != 1) {
@@ -560,30 +560,31 @@ void ResolveSegmentContact(Collider *ownCollider, Collider *otherCollider) {
         }
         sanbo->TrySetContactSegment(ownCollider);
     } else if (otherObject->mGroup == 1) {
-        if (IsColliderOffViewTop(sanbo->mPos.y, ownCollider, otherObject->mOwnerSlot) != 0) {
+        SlotPlayer *player = (SlotPlayer *) otherObject;
+        if (IsColliderOffViewTop(sanbo->mPos.y, ownCollider, player->mOwnerSlot) != 0) {
             return;
         }
-        if (AreValuesEqual(otherObject->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
-            if (sanbo->TryRequestPowerThreeContact(otherObject) != 0) {
+        if (AreValuesEqual(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
+            if (sanbo->TryRequestPowerThreeContact(player) != 0) {
                 return;
             }
         }
-        if (IsInvincibleTimerSet(gInvincibleTimers[otherObject->mOwnerSlot])) {
-            if (sanbo->TryRequestPlayerAttack(otherObject) != 0) {
+        if (IsInvincibleTimerSet(gInvincibleTimers[player->mOwnerSlot])) {
+            if (sanbo->TryRequestPlayerAttack(player) != 0) {
                 return;
             }
         }
-        if (GetBlueShellSlideKind(otherObject) == 2) {
-            if (sanbo->TryRequestBlueShellSlide(otherObject) != 0) {
+        if (GetBlueShellSlideKind(player) == 2) {
+            if (sanbo->TryRequestBlueShellSlide(player) != 0) {
                 sanbo->TrySetContactSegment(ownCollider);
                 return;
             }
-        } else if (GetBlueShellSlideKind(otherObject) == 1) {
+        } else if (GetBlueShellSlideKind(player) == 1) {
             s32 halfOverlapColumn = ownCollider->mHalfOverlapColumns[0];
             u8 facing = sanbo->mFacing;
-            if ((halfOverlapColumn > 0 && otherObject->mMoveSpeed > 0) ||
-                (halfOverlapColumn < 0 && otherObject->mMoveSpeed < 0)) {
-                otherObject->mMoveSpeed = 0;
+            if ((halfOverlapColumn > 0 && player->mMoveSpeed > 0) ||
+                (halfOverlapColumn < 0 && player->mMoveSpeed < 0)) {
+                player->mMoveSpeed = 0;
             }
             if ((facing == 1 && halfOverlapColumn > 0) || (facing == 0 && halfOverlapColumn < 0)) {
                 u8 overlapSignBit = (halfOverlapColumn & 0x80000000) >> 31;
@@ -595,8 +596,8 @@ void ResolveSegmentContact(Collider *ownCollider, Collider *otherCollider) {
             }
             return;
         }
-        if (IsSlotPlayerSpinJumpBit2000Set(otherObject)) {
-            if (sanbo->TryRequestSpinJumpContact(otherObject) != 0) {
+        if (IsSlotPlayerSpinJumpBit2000Set(player)) {
+            if (sanbo->TryRequestSpinJumpContact(player) != 0) {
                 sanbo->TrySetContactSegment(ownCollider);
                 return;
             }
@@ -605,7 +606,7 @@ void ResolveSegmentContact(Collider *ownCollider, Collider *otherCollider) {
             sanbo->TrySetContactSegment(ownCollider);
             return;
         }
-        otherObject->TryTakeDamage(sanbo, 0, 0x4000, 0);
+        player->TryTakeDamage(sanbo, 0, 0x4000, 0);
     } else if (otherObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         if (otherCollider->mParams.mSecondCategory == COLLIDER_SECOND_CATEGORY_CARRIED_SLIDING) {
             sanbo->TrySetContactSegment(ownCollider);

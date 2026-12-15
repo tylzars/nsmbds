@@ -152,7 +152,7 @@ void PuyoLift::AdvanceLaunchPulseState() {
         if (mScale.y >= 0x1000) {
             TileContact *contact = mBounds.mAttachedContacts[0];
             while (contact != NULL) {
-                ReactiveObject *owner = contact->mOwner;
+                ColliderObject *owner = contact->mOwner;
                 u8 group = owner->mGroup;
                 BOOL isGroupOne = group == 1;
                 if (isGroupOne != 0) {

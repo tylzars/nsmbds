@@ -58,14 +58,14 @@
 const s16 gWNegiFollowerSpeeds[2][4] = {{0x1000, 0x1800, 0x2000, 0x3000}, {-0x1000, -0x1800, -0x2000, -0x3000}};
 const s16 gWNegiAnglesPerCall[2][4] = {{-0x800, -0xc00, -0x1000, -0x1800}, {0x800, 0xc00, 0x1000, 0x1800}};
 
-static inline BOOL IsReactiveGroupObject(ReactiveObject *reactiveObject) {
+static inline BOOL IsReactiveGroupObject(ColliderObject *reactiveObject) {
     if (reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_ov088_02181864_inline2(ReactiveObject *reactiveObject) {
+static inline BOOL func_ov088_02181864_inline2(ColliderObject *reactiveObject) {
     if (reactiveObject->mGroup == 1) {
         return TRUE;
     }
@@ -112,14 +112,14 @@ void WNegi::RecordSlotCarried(u32 slot) {
     }
 }
 
-void WNegi::RecordContactAndCarriedSlot(ReactiveObject *reactiveObject) {
+void WNegi::RecordContactAndCarriedSlot(ColliderObject *reactiveObject) {
     if (func_ov088_02181864_inline2(reactiveObject)) {
         mHasPlayerContact = 1;
         RecordSlotCarried(reactiveObject->mOwnerSlot);
     }
 }
 
-void ResolveWNegiTopContact(WNegi *owner, ReactiveObject *reactiveObject) {
+void ResolveWNegiTopContact(WNegi *owner, ColliderObject *reactiveObject) {
     if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
@@ -136,7 +136,7 @@ void ResolveWNegiTopContact(WNegi *owner, ReactiveObject *reactiveObject) {
     }
 }
 
-void ResolveWNegiUndersideContact(WNegi *owner, ReactiveObject *reactiveObject) {
+void ResolveWNegiUndersideContact(WNegi *owner, ColliderObject *reactiveObject) {
     if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
@@ -152,7 +152,7 @@ void ResolveWNegiUndersideContact(WNegi *owner, ReactiveObject *reactiveObject) 
     }
 }
 
-void WNegi::ResolveSideContact(ReactiveObject *reactiveObject, Bounds *bounds) {
+void WNegi::ResolveSideContact(ColliderObject *reactiveObject, Bounds *bounds) {
     if (IsReactiveGroupObject(reactiveObject)) {
         s32 localXSum = bounds->mLocalTopLeft.mX;
         localXSum += bounds->mLocalBottomRight.mX;
@@ -189,21 +189,21 @@ void WNegi::ResolveSideContact(ReactiveObject *reactiveObject, Bounds *bounds) {
     }
 }
 
-void ResolveWNegiFullWidthSideContact(WNegi *owner, ReactiveObject *reactiveObject) {
+void ResolveWNegiFullWidthSideContact(WNegi *owner, ColliderObject *reactiveObject) {
     if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
     owner->ResolveSideContact(reactiveObject, &owner->mFullWidthBounds);
 }
 
-void ResolveWNegiLeftSideContact(WNegi *owner, ReactiveObject *reactiveObject) {
+void ResolveWNegiLeftSideContact(WNegi *owner, ColliderObject *reactiveObject) {
     if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }
     owner->ResolveSideContact(reactiveObject, &owner->mLeftBounds);
 }
 
-void ResolveWNegiRightSideContact(WNegi *owner, ReactiveObject *reactiveObject) {
+void ResolveWNegiRightSideContact(WNegi *owner, ColliderObject *reactiveObject) {
     if ((gCourseEndFlags & COURSE_END_SLOT_BITS) != 0) {
         return;
     }

@@ -120,24 +120,24 @@ s32 SaggingRope::DrawObject() {
 }
 
 BOOL SaggingRope::AdvanceNormalState() {
-    ReactiveObject *contactObjects[2];
+    SlotPlayerState *contactObjects[2];
     s32 contactCount = 0;
     contactObjects[0] = NULL;
     contactObjects[1] = NULL;
     LineAttachment *contactNode = mCurve.mFirstRider;
     BOOL hasNoContact = TRUE;
     while (contactNode != NULL) {
-        ReactiveObject *contactObject = contactNode->mOwner;
+        ColliderObject *contactObject = contactNode->mOwner;
         BOOL isKindOne = contactObject->mGroup == 1;
         if (isKindOne) {
-            contactObjects[contactCount] = contactObject;
+            contactObjects[contactCount] = (SlotPlayerState *) contactObject;
             contactCount++;
         }
         contactNode = contactNode->mNextObject;
     }
     if (contactCount == 2) {
         if (contactObjects[0]->mPos.x > contactObjects[1]->mPos.x) {
-            ReactiveObject *first = contactObjects[0];
+            SlotPlayerState *first = contactObjects[0];
             contactObjects[0] = contactObjects[1];
             contactObjects[1] = first;
         }
@@ -182,7 +182,7 @@ BOOL SaggingRope::AdvanceNormalState() {
             }
             s32 halfFactor = (((s64) edgeFactor << 11) + 0x800 >> 12);
             s32 scaledSag = ((s64) sagRatio * (halfFactor + 0x800) + 0x800 >> 12);
-            ((SlotPlayerState *) contactObjects[contactIndex])->mNoGravityTimerMax = scaledSag * 22 >> 12;
+            contactObjects[contactIndex]->mNoGravityTimerMax = scaledSag * 22 >> 12;
             mPrevContactSlots |= slotBit;
         }
     }

@@ -76,7 +76,7 @@ void RiderPlatform::UpdateRiders() {
     riderFlags[1] = 0;
     LineAttachment *entry = mLine.mFirstRider;
     while (entry != NULL) {
-        ReactiveObject *carried = entry->mOwner;
+        ColliderObject *carried = entry->mOwner;
         if (carried->mGroup == 1) {
             s32 index = carried->mOwnerSlot;
             if ((u32) index < 2) {

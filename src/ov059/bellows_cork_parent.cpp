@@ -46,7 +46,7 @@ static inline void SetCurrentFuncMoveSpinAndEmit(ObjCork *cork) {
     cork->SetCurrentFunc(&ObjCork::AdvanceMoveSpinAndEmit, 0);
 }
 
-static inline BOOL IsSlotPlayerGroupObject(ReactiveObject *reactiveObject) {
+static inline BOOL IsSlotPlayerGroupObject(ColliderObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
@@ -88,8 +88,9 @@ BOOL BellowsCorkParent::TryClaimAttachedPlayer() {
     TileContact *contact = mBounds.mAttachedContacts[0];
     while (contact != NULL) {
         s32 ownerHorizontal;
-        ReactiveObject *owner = contact->mOwner;
+        ColliderObject *owner = contact->mOwner;
         if (owner != NULL && IsSlotPlayerGroupObject(owner)) {
+            SlotPlayer *player = (SlotPlayer *) owner;
             s8 ownerSlot = contact->mOwnerSlot;
             if ((u32) ownerSlot < 2) {
                 ownerHorizontal = owner->mPos.x;
@@ -98,8 +99,8 @@ BOOL BellowsCorkParent::TryClaimAttachedPlayer() {
                 s32 centerHorizontal = mPos.x;
                 if (ownerHorizontal + topBounds.x > centerHorizontal - 0x10000 &&
                     ownerHorizontal + topBounds.y < centerHorizontal + 0x10000) {
-                    if (((SlotPlayer *) owner)->TryClaimForApproach() != 0) {
-                        mLine = owner;
+                    if (player->TryClaimForApproach() != 0) {
+                        mLine = player;
                         mUnk_4b6 = ownerSlot;
                         return TRUE;
                     }
@@ -183,11 +184,11 @@ BOOL BellowsCorkParent::AdvanceUntilPlayerClaimed(s32 funcArgument) {
         mCurrentFuncStep = step + 1;
     } else if (step != FUNC_STEP_EXIT) {
         if (TryClaimAttachedPlayer() != 0) {
-            ReactiveObject *claimedPlayer = mLine;
+            SlotPlayer *claimedPlayer = mLine;
             Vector approachPos = mPos;
             approachPos.y += 0x30000;
             approachPos.z = -0x80000;
-            ((SlotPlayer *) claimedPlayer)->StartApproachTargetPosBelow(&approachPos);
+            claimedPlayer->StartApproachTargetPosBelow(&approachPos);
             SetFlatItemIndexAndEntryId(mEntryId, mItemHandle);
             SetSlotEntryById(gEntryId, claimedPlayer->mOwnerSlot);
         }

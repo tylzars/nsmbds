@@ -14,15 +14,16 @@ class PlaneVector;
 class Vector;
 class Rotation;
 class ReactiveObject;
+class SlotPlayer;
 
 struct PlayerContactRecord {
-    /* 00 */ ReactiveObject *mObject;
+    /* 00 */ SlotPlayer *mObject;
     /* 04 */ s32 mOffsetX;
     /* 08 */ s32 mOffsetY;
 };
 
 struct SecondContactRecord {
-    /* 00 */ ReactiveObject *mObject;
+    /* 00 */ SlotPlayer *mObject;
     /* 04 */ s32 mOffsetX;
     /* 08 */ s32 mOffsetY;
     /* 0c */ u16 mSecondCategoryBits;
@@ -164,7 +165,7 @@ public:
     virtual BOOL func_v34();
     virtual void StartBeingCarried();
     virtual void StopBeingCarried();
-    virtual void StartSlideFromStriker(ColliderObject *striker);
+    virtual void StartSlideFromStriker(SlotPlayer *striker);
     virtual void StartSlide();
     virtual void StopSlide();
     virtual void UpdateScalePulse();
@@ -181,7 +182,7 @@ public:
     virtual void ReactToBlueShellSlide();
     virtual void ReactToNetAttackContact();
     virtual void StartKnockedUpward();
-    virtual void RequestEndOnEvent(ReactiveObject *other);
+    virtual void RequestEndOnEvent(SlotPlayer *other);
     virtual void BurstAndRequestEnd();
     virtual void NudgeUpLight();
     virtual void NudgeUpHeavy();
@@ -196,7 +197,7 @@ public:
     virtual void StartPlayerStompJump(SlotPlayer *player, s32 extraJumpSpeed);
 
     BOOL IsObjectInRect(WorldObject *other, u32 rectId);
-    s32 ResolveBlueShellSlideContact(Collider *collider, ColliderObject *other);
+    s32 ResolveBlueShellSlideContact(Collider *collider, SlotPlayer *other);
     u8 ComputeStateDrawFlags(u32 rowOverride);
     void ClearIndexBit(u32 bitIndex);
     void SetIndexBit(u32 bitIndex);
@@ -206,7 +207,7 @@ public:
     s32 RefreshSideContactsByMove();
     s32 RefreshSurfaceVelocity();
     BOOL IsPushedIntoSurface();
-    BOOL TryRequestGroundPoundDive(ReactiveObject *other);
+    BOOL TryRequestGroundPoundDive(SlotPlayer *other);
     BOOL TryCreateEmittersAtEndPos(Vector *position);
     u32 RefreshTileContactsClearVelocityY();
     BOOL IsPlayerWithinXYDistance(s32 maxDistanceX, s32 maxDistanceY);
@@ -223,15 +224,15 @@ public:
     BOOL TryRequestPowerThreeContact(WorldObject *other);
     BOOL TryRequestPlayerAttack(WorldObject *other);
     BOOL TryRequestBlueShellSlide(WorldObject *other);
-    BOOL TryRequestMovingPlayer(ReactiveObject *other);
+    BOOL TryRequestMovingPlayer(SlotPlayer *other);
     BOOL TryRequestSpinJumpContact(WorldObject *other);
-    BOOL TryRequestNetAttackContact(ReactiveObject *other);
+    BOOL TryRequestNetAttackContact(SlotPlayer *other);
     BOOL RefreshFallSlowdown(Vector *position, s32 normalAcceleration);
     void RefreshFallSlowdownOrEnd(Vector *position, s32 normalAcceleration);
     void RefreshFallSlowdownAndAddRipple(s32 normalAcceleration);
     void AdvancePositionByAngle();
     void RequestStomp(ColliderObject *other);
-    BOOL TryRecordContactFromPlayer(ReactiveObject *other);
+    BOOL TryRecordContactFromPlayer(SlotPlayer *other);
     void CreateCoinAtCenter();
     u32 TryFollowCarrier(s32 depth, s32 vertical, s32 horizontal);
     BOOL RequestEndIfOutOfBounds(u32 checkFlags);
@@ -339,8 +340,8 @@ class SlotPlayer;
 u16 GetProcessKindByKindIndex(u32 index);
 u16 *GetObjectKindRecord(u32 index);
 s32 GetTileValueAtFixedPos(s32 posX, s32 posY);
-s32 GetBlueShellSlideKind(ColliderObject *collider);
-BOOL TryUnlinkObject(SlotPlayer *slotPlayer, ReactiveObject *reactiveObject);
+s32 GetBlueShellSlideKind(SlotPlayer *collider);
+BOOL TryUnlinkObject(SlotPlayer *slotPlayer, ColliderObject *reactiveObject);
 void CreateEmitters121And122At(Vector &position);
 void CreateEmitters161And162At(Vector &position);
 

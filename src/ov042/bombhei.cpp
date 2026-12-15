@@ -821,7 +821,7 @@ void ResolveExplosionContact(Collider *ownCollider, Collider *otherCollider) {
 
 void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
     Bombhei *bomb = (Bombhei *) ownCollider->mOwner;
-    ReactiveObject *other = (ReactiveObject *) otherCollider->mOwner;
+    WorldObject *other = otherCollider->mOwner;
     u8 side = bomb->IsLeftOfOther(other);
     PlaneVector *ownPointPtr = &ownCollider->mBoxCenter;
     PlaneVector *otherPointPtr;
@@ -831,6 +831,7 @@ void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
     bomb->mOtherContactPoint.mX = otherPointPtr->mX;
     bomb->mOtherContactPoint.mY = otherPointPtr->mY;
     if (other->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
+        ReactiveObject *reactiveObject = (ReactiveObject *) other;
         if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_SLIDING) == 0) {
             u8 colliderBit = ownCollider->mSecondMismatchBits & COLLIDER_SECOND_MISMATCH_FIRST_BIT;
             if (colliderBit == 0) {
@@ -853,23 +854,24 @@ void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
             StartSoundId(SE_OBJ_KOURA, &bomb->mPos);
             return;
         }
-        if (bomb->mHasCreatorBit != 0 && other->mKindNumber == PROCESS_KIND_CHOROTANK) {
+        if (bomb->mHasCreatorBit != 0 && reactiveObject->mKindNumber == PROCESS_KIND_CHOROTANK) {
             bomb->ResetStateValueAndStartExplode();
             return;
         }
-        other->mContactSide = side ^ 1;
-        other->SetOwnerSlot(bomb->mLastPlayerSlot);
-        other->mPendingReactions = other->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
-        if (other->mScoreKind != REACTIVE_OBJECT_SCORE_KIND_NO_SCORE) {
-            if (other->mScoreKind == 0) {
-                other->AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, bomb->mLastPlayerSlot);
-            } else if (other->mScoreKind == 1) {
-                other->AddScoreAtOffset(4, 0, 0x18000, bomb->mLastPlayerSlot);
+        reactiveObject->mContactSide = side ^ 1;
+        reactiveObject->SetOwnerSlot(bomb->mLastPlayerSlot);
+        reactiveObject->mPendingReactions = reactiveObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+        if (reactiveObject->mScoreKind != REACTIVE_OBJECT_SCORE_KIND_NO_SCORE) {
+            if (reactiveObject->mScoreKind == 0) {
+                reactiveObject->AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, bomb->mLastPlayerSlot);
+            } else if (reactiveObject->mScoreKind == 1) {
+                reactiveObject->AddScoreAtOffset(4, 0, 0x18000, bomb->mLastPlayerSlot);
             }
             StartSoundId(SE_EMY_KAME_KERU, &bomb->mPos);
         }
         ownCollider->mDisabledBits = ownCollider->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
     } else if (other->mGroup == 1) {
+        SlotPlayer *player = (SlotPlayer *) other;
         if (IsColliderOffViewTop(bomb->mPos.y, ownCollider, other->mOwnerSlot) != 0) {
             return;
         }
@@ -885,7 +887,7 @@ void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
         if (otherWordBit != 0) {
             return;
         }
-        if (GetBlueShellSlideKind(other) == 1) {
+        if (GetBlueShellSlideKind(player) == 1) {
             u32 velocitySignForKindOne = (bomb->mVelocity.x & 0x80000000) >> 31;
             if ((side ^ velocitySignForKindOne) != 0) {
                 bomb->mVelocity.x = -bomb->mVelocity.x;
@@ -893,13 +895,13 @@ void ResolveMovingContact(Collider *ownCollider, Collider *otherCollider) {
                 bomb->mFacing = side;
             }
         }
-        bomb->ResolveContactWithPlayer(ownCollider, (SlotPlayer *) other);
+        bomb->ResolveContactWithPlayer(ownCollider, player);
     }
 }
 
 void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
     Bombhei *bomb = (Bombhei *) ownCollider->mOwner;
-    ReactiveObject *other = (ReactiveObject *) otherCollider->mOwner;
+    WorldObject *other = otherCollider->mOwner;
     u8 side = bomb->IsLeftOfOther(other);
     PlaneVector *ownPointPtr = &ownCollider->mBoxCenter;
     PlaneVector *otherPointPtr = &otherCollider->mBoxCenter;
@@ -908,6 +910,7 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
     bomb->mOtherContactPoint.mX = otherPointPtr->mX;
     bomb->mOtherContactPoint.mY = otherPointPtr->mY;
     if (other->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
+        ReactiveObject *reactiveObject = (ReactiveObject *) other;
         if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_SLIDING) == 0) {
             u8 colliderBit = ownCollider->mSecondMismatchBits & COLLIDER_SECOND_MISMATCH_FIRST_BIT;
             if (colliderBit == 0) {
@@ -930,7 +933,7 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
             StartSoundId(SE_OBJ_KOURA, &bomb->mPos);
             return;
         }
-        if (bomb->mChainCount < other->mChainCount) {
+        if (bomb->mChainCount < reactiveObject->mChainCount) {
             return;
         }
         u16 colliderBits = ownCollider->mContactSecondCategoryBits & COLLIDER_NONZERO_SECOND_CATEGORY_BITS;
@@ -938,11 +941,11 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
             bomb->mContactSide = side;
             bomb->mPendingReactions = bomb->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
         }
-        other->mContactSide = side ^ 1;
-        other->SetOwnerSlot(bomb->mOwnerSlot);
-        other->mPendingReactions = other->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+        reactiveObject->mContactSide = side ^ 1;
+        reactiveObject->SetOwnerSlot(bomb->mOwnerSlot);
+        reactiveObject->mPendingReactions = reactiveObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
         ownCollider->mDisabledBits = ownCollider->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
-        if (other->mScoreKind == REACTIVE_OBJECT_SCORE_KIND_NO_SCORE) {
+        if (reactiveObject->mScoreKind == REACTIVE_OBJECT_SCORE_KIND_NO_SCORE) {
             return;
         }
         u8 chainCount = bomb->mChainCount;
@@ -950,10 +953,10 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
             chainCount = chainCount + 1;
         }
         bomb->mChainCount = chainCount;
-        if (other->mScoreKind == 0) {
-            other->AddScoreAtOffsetUnlessTwoSlots(chainCount, 0, 0x18000, bomb->mOwnerSlot);
-        } else if (other->mScoreKind == 1) {
-            other->AddScoreAtOffset(chainCount, 0, 0x18000, bomb->mOwnerSlot);
+        if (reactiveObject->mScoreKind == 0) {
+            reactiveObject->AddScoreAtOffsetUnlessTwoSlots(chainCount, 0, 0x18000, bomb->mOwnerSlot);
+        } else if (reactiveObject->mScoreKind == 1) {
+            reactiveObject->AddScoreAtOffset(chainCount, 0, 0x18000, bomb->mOwnerSlot);
         }
         if (chainCount < 8) {
             StartSoundId(SE_EMY_KAME_KERU + chainCount, &bomb->mPos);
@@ -961,6 +964,7 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
             StartSoundId(SE_EMY_KAME_HIT_7, &bomb->mPos);
         }
     } else if (other->mGroup == 1) {
+        SlotPlayer *player = (SlotPlayer *) other;
         if (IsColliderOffViewTop(bomb->mPos.y, ownCollider, other->mOwnerSlot) != 0) {
             return;
         }
@@ -976,7 +980,7 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
         if (otherWordBit != 0) {
             return;
         }
-        bomb->ResolveContactWithPlayer(ownCollider, (SlotPlayer *) other);
+        bomb->ResolveContactWithPlayer(ownCollider, player);
     }
 }
 

@@ -848,7 +848,7 @@ s32 Coin::Release() {
     return 1;
 }
 
-void Coin::RequestEndOnEvent(ReactiveObject *taker) {
+void Coin::RequestEndOnEvent(SlotPlayer *taker) {
     Vector &centerOffset = mCenterOffset;
     Vector centerPos(mPos);
     AddScoreAtOffsetUnlessTwoSlots(0, 0, 0x18000, taker->mOwnerSlot);

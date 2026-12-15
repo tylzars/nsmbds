@@ -507,7 +507,7 @@ Process *TryCreateWYouganWithSound(Vector &pos, u8 rectId) {
     return CreateWithStartValues(PROCESS_KIND_W_YOUGAN, 0, &pos, NULL, NULL, NULL);
 }
 
-void WYougan::RequestEndOnEvent(ReactiveObject *reactiveObject) {
+void WYougan::RequestEndOnEvent(SlotPlayer *reactiveObject) {
     s32 i;
     for (i = 0; i < 10; i++) {
         if ((u16) (mPresentMask & (u16) (1 << i)) != 0 && (u16) (mHiddenMask & (u16) (1 << i)) == 0) {

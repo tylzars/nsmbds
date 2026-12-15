@@ -62,7 +62,7 @@ public:
 
     /* 3f4 */ Vector mCarryOffset;
     /* 404 */ PlaneVector mTipOffset;
-    /* 410 */ ReactiveObject *mCarried;
+    /* 410 */ SlotPlayer *mCarried;
     /* 414 */ s32 mSquashAmount;
     /* 418 */ Bounds mBounds;
     /* 484 */ TextureParams mTextureParams[6];

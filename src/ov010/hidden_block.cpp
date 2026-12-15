@@ -53,7 +53,7 @@ Process *CreateHiddenBlock(void) {
 }
 
 void HiddenBlock::ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *otherCollider) {
-    ReactiveObject *other = (ReactiveObject *) otherCollider->mOwner;
+    SlotPlayer *other = (SlotPlayer *) otherCollider->mOwner;
     HiddenBlock *owner = (HiddenBlock *) self->mOwner;
     if (other->mGroup != 1) {
         return;
@@ -65,7 +65,7 @@ void HiddenBlock::ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *othe
     if (halfOverlap <= 0) {
         return;
     }
-    if (((SlotPlayer *) other)->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
+    if (other->mPower == SLOT_PLAYER_STATE_POWER_GIANT) {
         return;
     }
     if (owner->mOffsetTileFilled != 0) {

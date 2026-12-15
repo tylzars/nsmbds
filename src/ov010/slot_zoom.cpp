@@ -378,12 +378,12 @@ void UpdateSlotPositionsAndZoom(Vector &pos, u32 positionBits, u8 rectId) {
     u32 topBit = positionBits & 0x80000000;
     u32 bitZeroAndThree = positionBits & 9;
     s32 absoluteDifferenceX;
-    ReactiveObject *object;
+    SlotPlayer *object;
     u8 i;
     s32 differenceX;
     positionBits = positionBits & 8;
     for (i = 0; i < 2; i++) {
-        object = (ReactiveObject *) GetObjectBySlot(i);
+        object = GetObjectBySlot(i);
         if (object == NULL) {
             continue;
         }

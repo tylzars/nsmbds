@@ -28,8 +28,8 @@ LineAttachment::LineAttachment() {
 
 LineAttachment::~LineAttachment() {}
 
-void LineAttachment::InitOwner(WorldObject *owner, u8 layer) {
-    mOwner = (ReactiveObject *) owner;
+void LineAttachment::InitOwner(ColliderObject *owner, u8 layer) {
+    mOwner = owner;
     mPosition = &owner->mPos;
     mLayer = layer;
     mAttachFlags = 0;

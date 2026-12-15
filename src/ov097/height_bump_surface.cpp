@@ -105,11 +105,11 @@ static inline BOOL HasHeightBumpNopHandler(HeightBump *heightBump) {
     return heightBump->mHandlerFunc == &HeightBump::NopHandler;
 }
 
-static inline BOOL IsObjectInGroupOne(ReactiveObject *reactiveObject) {
+static inline BOOL IsObjectInGroupOne(ColliderObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
-static inline BOOL IsObjectInReactiveObjectGroup(ReactiveObject *reactiveObject) {
+static inline BOOL IsObjectInReactiveObjectGroup(ColliderObject *reactiveObject) {
     return reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
 }
 
@@ -130,7 +130,7 @@ BOOL HeightBumpSurface::TryCreateModelsOrLocateTexture() {
 void HeightBumpSurface::UpdateContactsAndStartBump() {
     TileContact *chain1Contact = mBounds.mAttachedContacts[1];
     while (chain1Contact != NULL) {
-        ReactiveObject *chain1Owner = chain1Contact->mOwner;
+        ColliderObject *chain1Owner = chain1Contact->mOwner;
         if (chain1Owner != NULL) {
             if (IsObjectInGroupOne(chain1Owner)) {
                 s32 contactOwnerSlot = chain1Contact->mOwnerSlot;
@@ -152,7 +152,7 @@ void HeightBumpSurface::UpdateContactsAndStartBump() {
         return;
     }
     do {
-        ReactiveObject *chain0Owner = chain0Contact->mOwner;
+        ColliderObject *chain0Owner = chain0Contact->mOwner;
         if (chain0Owner != NULL) {
             HeightBump *bump = mBumps;
             HeightBump *bumpEnd = &mBumps[1];
@@ -174,18 +174,19 @@ void HeightBumpSurface::UpdateContactsAndStartBump() {
                         }
                     } else {
                         if (IsObjectInReactiveObjectGroup(chain0Owner)) {
-                            s32 hazardDeltaX = chain0Owner->mPos.x - bumpWorldX;
+                            ReactiveObject *hazardObject = (ReactiveObject *) chain0Owner;
+                            s32 hazardDeltaX = hazardObject->mPos.x - bumpWorldX;
                             if (hazardDeltaX >= -0x10000 && hazardDeltaX < 0x10000 &&
-                                chain0Owner->mBehaviorState != REACTIVE_OBJECT_STATE_BEING_CARRIED &&
-                                chain0Owner->mKindNumber != PROCESS_KIND_COIN && chain0Owner->mHazardTimer == 0) {
-                                if ((chain0Owner->mFlags & 1) != 0) {
-                                    chain0Owner->mFlags = chain0Owner->mFlags & ~1;
+                                hazardObject->mBehaviorState != REACTIVE_OBJECT_STATE_BEING_CARRIED &&
+                                hazardObject->mKindNumber != PROCESS_KIND_COIN && hazardObject->mHazardTimer == 0) {
+                                if ((hazardObject->mFlags & 1) != 0) {
+                                    hazardObject->mFlags = hazardObject->mFlags & ~1;
                                 }
-                                chain0Owner->mHazardTimer = 8;
-                                chain0Owner->SetOwnerSlot(bump->mOwnerSlot);
-                                chain0Owner->mPendingReactions =
-                                    chain0Owner->mPendingReactions | REACTIVE_OBJECT_REACTION_HAZARD;
-                                chain0Owner->mHazardSide = (hazardDeltaX & 0x80000000) >> 31;
+                                hazardObject->mHazardTimer = 8;
+                                hazardObject->SetOwnerSlot(bump->mOwnerSlot);
+                                hazardObject->mPendingReactions =
+                                    hazardObject->mPendingReactions | REACTIVE_OBJECT_REACTION_HAZARD;
+                                hazardObject->mHazardSide = (hazardDeltaX & 0x80000000) >> 31;
                                 break;
                             }
                         }

@@ -45,7 +45,7 @@
 const TexturePatternRow *gTexturePatternRowsByCharacter[2] = {gTexturePatternRowsByCharacter0,
                                                               gTexturePatternRowsByCharacter1};
 
-static inline BOOL IsSlotPlayerGroupObject(ReactiveObject *reactiveObject) {
+static inline BOOL IsSlotPlayerGroupObject(ColliderObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
@@ -57,7 +57,7 @@ static inline BOOL IsKindEqual(u8 kind, s32 expectedKind) {
     return kind == expectedKind;
 }
 
-static inline BOOL IsSameReactiveObject(ReactiveObject *firstObject, ReactiveObject *secondObject) {
+static inline BOOL IsSameReactiveObject(ColliderObject *firstObject, ColliderObject *secondObject) {
     return firstObject == secondObject;
 }
 
@@ -380,7 +380,7 @@ BOOL SlotPlayerState::TryKnockBackLight(PlaneVector *knockBackVector) {
     return FALSE;
 }
 
-BOOL SlotPlayerState::TryCarryObject(ReactiveObject *objectToCarry) {
+BOOL SlotPlayerState::TryCarryObject(ColliderObject *objectToCarry) {
     return FALSE;
 }
 
@@ -568,7 +568,7 @@ BOOL SlotPlayerState::TryJumpWithSpeedAndFlagFastRise(s32 jumpSpeed, s16 noGravi
     return FALSE;
 }
 
-BOOL TryUnlinkObject(SlotPlayer *slotPlayer, ReactiveObject *reactiveObject) {
+BOOL TryUnlinkObject(SlotPlayer *slotPlayer, ColliderObject *reactiveObject) {
     slotPlayer->mUnk_77c &= ~PLAYER_FLAG_CARRYING;
     if (IsSameReactiveObject(slotPlayer->mLinkedObject, reactiveObject)) {
         slotPlayer->LinkObject(NULL);
@@ -649,8 +649,8 @@ void SlotPlayerState::ClearEShockFlag() {
     mUnk_780 &= ~0x200;
 }
 
-s32 GetBlueShellSlideKind(ColliderObject *collider) {
-    if (((SlotPlayer *) collider)->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) {
+s32 GetBlueShellSlideKind(SlotPlayer *collider) {
+    if (collider->mUnk_778 & PLAYER_FLAG_IN_BLUE_SHELL) {
         if (collider->mTargetSpeed != 0) {
             return 2;
         }
@@ -942,7 +942,7 @@ BOOL SlotPlayerState::RemoveLifeOnce() {
     return FALSE;
 }
 
-void SlotPlayer::LinkObject(ReactiveObject *object) {
+void SlotPlayer::LinkObject(ColliderObject *object) {
     mLinkedObject = object;
     if (mLinkedObject == NULL) {
         return;

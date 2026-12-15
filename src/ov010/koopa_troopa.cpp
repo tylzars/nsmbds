@@ -1009,7 +1009,7 @@ void KoopaTroopa::SetColliderFlag() {
 void KoopaTroopa::ReactToGroundPoundDive() {
     SlotPlayer *object = GetObjectBySlot(mOwnerSlot);
     Vector position;
-    u8 side = IsLeftOfOther((ReactiveObject *) object);
+    u8 side = IsLeftOfOther(object);
     if ((mCreationParam & 3) > 1) {
         mCollider.RemoveFromColliderList();
         AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, mOwnerSlot);
@@ -1034,7 +1034,7 @@ void KoopaTroopa::ReactToGroundPoundDive() {
         CreateEmitterAt(0xb9, &position);
         SetCurrentFunc(HandlerFor(HANDLER_UNTIL_COUNTER_ENDS_GROUND_POUND_DIVE));
         mUnk_3df = 1;
-        StartSlideFromStriker((ReactiveObject *) object);
+        StartSlideFromStriker(object);
         mTargetVelocity.x = gStrikerSlideVelocityXByFacing[side];
         mVelocity.x = mTargetVelocity.x;
     }

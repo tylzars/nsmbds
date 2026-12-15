@@ -53,7 +53,7 @@ void CrowCreator::AdvanceCurrentFunc() {
     (this->*mCurrentFunc)();
 }
 
-s32 CrowCreator::CreateChildAtViewEdgeAndSetBounds(ReactiveObject *slotObject) {
+s32 CrowCreator::CreateChildAtViewEdgeAndSetBounds(SlotPlayer *slotObject) {
     Vector createPos;
     s8 slotIndex = slotObject->mOwnerSlot;
     Vector *slotViewVelocity = &gSlotViewVelocity[slotIndex];
@@ -85,7 +85,7 @@ BOOL CrowCreator::AdvanceCreateWhileInRect() {
         mChildId = 0;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
-        ReactiveObject *slotObject = (ReactiveObject *) GetCurrentSlotObject();
+        SlotPlayer *slotObject = GetCurrentSlotObject();
         if (slotObject == NULL) {
             RequestEndAndAdjustEntry(0);
             return TRUE;

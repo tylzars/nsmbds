@@ -7079,7 +7079,7 @@ static inline BOOL IsGiantInFall(SlotPlayer *slotPlayer) {
     return slotPlayer->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
 }
 
-static inline BOOL IsReactiveObjectNotNull(ReactiveObject *reactiveObject) {
+static inline BOOL IsReactiveObjectNotNull(ColliderObject *reactiveObject) {
     return reactiveObject != NULL;
 }
 
@@ -8086,11 +8086,11 @@ BOOL SlotPlayer::AdvanceGroundPound(s32 startsAtHalt) {
     return TRUE;
 }
 
-static inline BOOL IsObjectNotNullForSquat(ReactiveObject *reactiveObject) {
+static inline BOOL IsObjectNotNullForSquat(ColliderObject *reactiveObject) {
     return reactiveObject != NULL;
 }
 
-static inline BOOL HasSlotPlayerGroupForSquat(ReactiveObject *reactiveObject) {
+static inline BOOL HasSlotPlayerGroupForSquat(ColliderObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
@@ -9499,11 +9499,11 @@ BOOL SlotPlayer::AdvanceSlip(s32 funcArgument) {
     return TRUE;
 }
 
-static inline BOOL HasSlotPlayerGroupForCarryStart(ReactiveObject *reactiveObject) {
+static inline BOOL HasSlotPlayerGroupForCarryStart(ColliderObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
-static inline BOOL IsObjectNotNullForCarryStart(ReactiveObject *reactiveObject) {
+static inline BOOL IsObjectNotNullForCarryStart(ColliderObject *reactiveObject) {
     return reactiveObject != NULL;
 }
 
@@ -9532,8 +9532,8 @@ void SlotPlayer::StartSwimOrGroundHandler() {
     SetCurrentFunc(&SlotPlayer::AdvanceGroundMove, 0);
 }
 
-void SlotPlayer::LinkObjectAndStartCarry(SlotPlayer *linkTarget, s32 carryMode) {
-    LinkObject((ReactiveObject *) linkTarget);
+void SlotPlayer::LinkObjectAndStartCarry(ColliderObject *linkTarget, s32 carryMode) {
+    LinkObject(linkTarget);
     mUnk_77c |= PLAYER_FLAG_CARRYING;
     if (carryMode != 0) {
         mUnk_778 |= 0x100;
@@ -9619,11 +9619,11 @@ BOOL SlotPlayer::AdvanceCarryStart(s32 funcArgument) {
     return TRUE;
 }
 
-static inline BOOL IsObjectNotNullForCarryThrow(ReactiveObject *reactiveObject) {
+static inline BOOL IsObjectNotNullForCarryThrow(ColliderObject *reactiveObject) {
     return reactiveObject != NULL;
 }
 
-static inline BOOL IsReactiveGroupForCarryThrow(ReactiveObject *reactiveObject) {
+static inline BOOL IsReactiveGroupForCarryThrow(ColliderObject *reactiveObject) {
     return reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
 }
 
@@ -9701,13 +9701,14 @@ BOOL SlotPlayer::AdvanceCarryThrow(s32 unusedArgument) {
                 mContactFlags &= ~SLOT_PLAYER_CONTACT_NEGATIVE_Y_BLOCKED;
             }
             if (GetAnimationFrame() >= mUnk_b50) {
-                ReactiveObject *linkedObject = mLinkedObject;
+                ColliderObject *linkedObject = mLinkedObject;
                 if (IsObjectNotNullForCarryThrow(linkedObject)) {
                     if (IsReactiveGroupForCarryThrow(linkedObject)) {
-                        linkedObject->mThrowRequestBits |= 1 | REACTIVE_OBJECT_THROW_REQUEST_SLIDE_AFTER;
-                        linkedObject->mUnk_32c = 0x3900;
-                        linkedObject->mThrowVelocityY = 0;
-                        linkedObject->mThrowFacing = mUnk_b52;
+                        ReactiveObject *thrownObject = (ReactiveObject *) linkedObject;
+                        thrownObject->mThrowRequestBits |= 1 | REACTIVE_OBJECT_THROW_REQUEST_SLIDE_AFTER;
+                        thrownObject->mUnk_32c = 0x3900;
+                        thrownObject->mThrowVelocityY = 0;
+                        thrownObject->mThrowFacing = mUnk_b52;
                     }
                     TryUnlinkObject(this, mLinkedObject);
                     mUnk_778 &= ~0x100;
@@ -12764,7 +12765,7 @@ void SlotPlayer::RefreshCollidersByAnimation(s32 approachKind) {
         mBodyBoundsThird = bodyThirdTarget;
     }
     mMainTileContact.SetBoundsFromObject(
-        (ReactiveObject *) this, (TileBoundsRecord *) &mTopBoundsFlags, (TileBoundsRecord *) &mUndersideBoundsFlags,
+        this, (TileBoundsRecord *) &mTopBoundsFlags, (TileBoundsRecord *) &mUndersideBoundsFlags,
         (TileBoundsRecord *) &mSideBoundsFlags, (TileBoundsRecord *) &mBodyBoundsFlags);
     ApproachTargetValueByFraction(&mDrawScaleXZFactor, mPowerRecord->mDrawScaleXZFactor, 0x100, 0x1000, 0x10);
     ApproachTargetValueByFraction(&mDrawScaleYFactor, mPowerRecord->mDrawScaleYFactor, 0x100, 0x1000, 0x10);
@@ -13889,7 +13890,7 @@ s32 SlotPlayer::AdvanceFacingAngleToward(s32 targetAngle, s32 rate) {
     return ApproachTargetAngleByDivisor(&mRotation.mAngleY, targetAngle, rate, 0x2000, 0x400);
 }
 
-BOOL SlotPlayer::TryCarryObject(ReactiveObject *objectToCarry) {
+BOOL SlotPlayer::TryCarryObject(ColliderObject *objectToCarry) {
     if (objectToCarry == NULL) {
         return FALSE;
     }
@@ -13898,8 +13899,9 @@ BOOL SlotPlayer::TryCarryObject(ReactiveObject *objectToCarry) {
         return FALSE;
     }
     if (IsSameValueForCarryObject(objectToCarry->mGroup, 1) != 0) {
-        if (IsSameValueForCarryObject(((SlotPlayer *) objectToCarry)->mKind, 0) == 0 &&
-            IsSameValueForCarryObject(((SlotPlayer *) objectToCarry)->mKind, SLOT_PLAYER_KIND_PUSH) == 0) {
+        SlotPlayer *carriedPlayer = (SlotPlayer *) objectToCarry;
+        if (IsSameValueForCarryObject(carriedPlayer->mKind, 0) == 0 &&
+            IsSameValueForCarryObject(carriedPlayer->mKind, SLOT_PLAYER_KIND_PUSH) == 0) {
             return FALSE;
         }
         if (IsSameValueForCarryObject(mKind, 0) == 0 && IsSameValueForCarryObject(mKind, SLOT_PLAYER_KIND_PUSH) == 0) {
@@ -13916,7 +13918,7 @@ BOOL SlotPlayer::TryCarryObject(ReactiveObject *objectToCarry) {
                     carryKeyState = IsCarryKeyDownSettingOneOrTwo();
                 }
                 if (carryKeyState != 0) {
-                    LinkObjectAndStartCarry((SlotPlayer *) objectToCarry, 0);
+                    LinkObjectAndStartCarry(objectToCarry, 0);
                     return TRUE;
                 }
             }
@@ -13926,7 +13928,7 @@ BOOL SlotPlayer::TryCarryObject(ReactiveObject *objectToCarry) {
             if (IsCurrentFuncEqualForCarry(this, HandlerForGroup7(HANDLER_ADVANCE_SWIM4))) {
                 if (IsSameValueForCarryObject(objectToCarry->mCarryKind, 2) == 0) {
                     if (IsCarryKeyDownSettingTwo() != 0) {
-                        LinkObjectAndStartCarry((SlotPlayer *) objectToCarry, 0);
+                        LinkObjectAndStartCarry(objectToCarry, 0);
                         return TRUE;
                     }
                 }
@@ -13935,7 +13937,7 @@ BOOL SlotPlayer::TryCarryObject(ReactiveObject *objectToCarry) {
                     IsCurrentFuncEqualForCarry(this, HandlerForGroup7(HANDLER_ADVANCE_PUSH2)) ||
                     IsCurrentFuncEqualForCarry(this, HandlerForGroup15(HANDLER_ADVANCE_FALL33))) {
                     if (IsCarryKeyDownSettingTwo() != 0) {
-                        LinkObjectAndStartCarry((SlotPlayer *) objectToCarry, 0);
+                        LinkObjectAndStartCarry(objectToCarry, 0);
                         return TRUE;
                     }
                 }
@@ -14222,7 +14224,7 @@ void SlotPlayer::RequestPowerOneForListedPowers() {
     }
 }
 
-BOOL SlotPlayer::StartKnockBack(SlotPlayer *other, s32 knockBackSpeedX, s32 knockBackSpeedY) {
+BOOL SlotPlayer::StartKnockBack(ColliderObject *other, s32 knockBackSpeedX, s32 knockBackSpeedY) {
     KnockBackStartParams record(knockBackSpeedX, knockBackSpeedY);
     if (other != NULL) {
         s32 distanceAhead = (other->mPos.x - mPos.x) * gSideSigns[mFacing];
@@ -14240,11 +14242,12 @@ BOOL SlotPlayer::StartKnockBack(SlotPlayer *other, s32 knockBackSpeedX, s32 knoc
 }
 
 void SlotPlayer::UnlinkObject() {
-    ReactiveObject *linkedObject = mLinkedObject;
+    ColliderObject *linkedObject = mLinkedObject;
     if (IsNonZeroForDamageChecks((s32) linkedObject) != 0) {
         if (IsSameValueForDamageChecks(linkedObject->mGroup, WORLD_OBJECT_GROUP_REACTIVE_OBJECT) != 0) {
-            linkedObject->mThrowRequestBits |= 1;
-            linkedObject->mThrowFacing = mFacing;
+            ReactiveObject *thrownObject = (ReactiveObject *) linkedObject;
+            thrownObject->mThrowRequestBits |= 1;
+            thrownObject->mThrowFacing = mFacing;
         }
         TryUnlinkObject(this, mLinkedObject);
     }
@@ -14289,7 +14292,7 @@ BOOL SlotPlayer::TryStartDamageReaction(ColliderObject *other, s32 knockBackSpee
                     RemoveCoinsCreateSecondPickupCoin(0, 0);
                     RequestPowerOneForListedPowers();
                     if (reactionKind == SLOT_PLAYER_REACTION_KNOCK_BACK) {
-                        StartKnockBack((SlotPlayer *) other, knockBackSpeedX, knockBackSpeedY);
+                        StartKnockBack(other, knockBackSpeedX, knockBackSpeedY);
                     } else {
                         mInvulnerableTimer = SLOT_PLAYER_POWER_LOSS_INVULNERABLE;
                         if (IsCurrentFuncEqualForDamageChecks(this, HandlerForGroup12(HANDLER_ADVANCE_BURIED)) !=
@@ -16441,7 +16444,7 @@ s32 SlotPlayer::TryInitOnCreate() {
     mSecondCollider.SetupCollider(this, &gSlotPlayerSecondColliderParams, 0);
     mLineRider.SetObjectAndLayer(this, 0);
     slotPlayer->mLifeRemoved = 0;
-    mPathProgressTracker.InitForOwner((ReactiveObject *) this);
+    mPathProgressTracker.InitForOwner(this);
     if (gInvincibleTimers[slotPlayer->mOwnerSlot] > 0x3c) {
         slotPlayer->RequestSoundForCurrentSlot(2);
         slotPlayer->SetInvincibleDrawFlag();

@@ -39,9 +39,9 @@ s32 LiftLineSet::TryInitOnCreate() {
     return TRUE;
 }
 
-ReactiveObject **LiftLineSet::UpdateRiders() {
-    ReactiveObject **rider = mRiders;
-    ReactiveObject **ridersEnd = rider + 2;
+SlotPlayer **LiftLineSet::UpdateRiders() {
+    SlotPlayer **rider = mRiders;
+    SlotPlayer **ridersEnd = rider + 2;
     do {
         *rider = NULL;
         rider++;
@@ -50,11 +50,11 @@ ReactiveObject **LiftLineSet::UpdateRiders() {
     AngleLine *linesEnd = line + mTable->mCount;
     for (; line < linesEnd; line++) {
         for (LineAttachment *attachment = line->mFirstRider; attachment != NULL; attachment = attachment->mNextObject) {
-            ReactiveObject *owner = attachment->mOwner;
+            ColliderObject *owner = attachment->mOwner;
             if (owner->mGroup == 1) {
                 u32 ownerSlot = owner->mOwnerSlot;
                 if (ownerSlot < 2) {
-                    mRiders[ownerSlot] = owner;
+                    mRiders[ownerSlot] = (SlotPlayer *) owner;
                 }
             }
         }

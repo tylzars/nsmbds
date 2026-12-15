@@ -13,6 +13,7 @@ class Vector;
 struct Path;
 
 class ReactiveObject;
+class ColliderObject;
 
 class PathProgressTracker {
 public:
@@ -23,9 +24,9 @@ public:
     void RefreshProgressMarker(s32 recompute);
     void AddProgressMarker(s32 recompute);
     void RefreshSlotProgress();
-    void InitForOwner(ReactiveObject *owner);
+    void InitForOwner(ColliderObject *owner);
 
-    /* 00 */ ReactiveObject *mOwner;
+    /* 00 */ ColliderObject *mOwner;
     /* 04 */ Path *mPath;
     /* 08 */ s32 mPathStartOffset;
     /* 0c */ s32 mSegmentStartOffset;

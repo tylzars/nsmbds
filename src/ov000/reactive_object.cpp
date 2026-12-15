@@ -1155,8 +1155,8 @@ BOOL ReactiveObject::AdvanceThrownReverseHalfSpeedState() {
     return TRUE;
 }
 
-void ReactiveObject::StartSlideFromStriker(ColliderObject *striker) {
-    SlotPlayer *strikerPlayer = (SlotPlayer *) striker;
+void ReactiveObject::StartSlideFromStriker(SlotPlayer *striker) {
+    SlotPlayer *strikerPlayer = striker;
     mOwnerSlot = striker->mOwnerSlot;
     if (strikerPlayer->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_LIMIT) {
         strikerPlayer->mStompChainCount++;
@@ -1809,7 +1809,7 @@ BOOL ReactiveObject::TryPassExecuteGate() {
     } else if ((globalReactionFlags & 0x100) && mDefeated == 0) {
         if (globalReactionFlags & endOnEventBit) {
             mPendingReactions &= ~REACTIVE_OBJECT_REACTION_END_ON_EVENT;
-            RequestEndOnEvent((ReactiveObject *) GetObjectBySlot(gSharedSlotIndex));
+            RequestEndOnEvent(GetObjectBySlot(gSharedSlotIndex));
         } else {
             if (mHazardTimer != 0) {
                 mHazardTimer--;
@@ -1961,7 +1961,7 @@ BOOL ReactiveObject::TryRequestPlayerAttack(WorldObject *other) {
     return TRUE;
 }
 
-BOOL ReactiveObject::TryRequestMovingPlayer(ReactiveObject *other) {
+BOOL ReactiveObject::TryRequestMovingPlayer(SlotPlayer *other) {
     if (mFlags & REACTIVE_OBJECT_FLAG_BLOCK_MOVING_PLAYER) {
         return FALSE;
     }
@@ -1972,7 +1972,7 @@ BOOL ReactiveObject::TryRequestMovingPlayer(ReactiveObject *other) {
     return TRUE;
 }
 
-BOOL ReactiveObject::TryRequestNetAttackContact(ReactiveObject *other) {
+BOOL ReactiveObject::TryRequestNetAttackContact(SlotPlayer *other) {
     if (!(mFlags & 0x800)) {
         return FALSE;
     }
@@ -2081,7 +2081,7 @@ void ReactiveObject::ReactToPowerThreeContact() {
     StartDefeatedFlightWithSound(flightVelocityX, 0x3000, -0x300);
 }
 
-BOOL ReactiveObject::TryRecordContactFromPlayer(ReactiveObject *other) {
+BOOL ReactiveObject::TryRecordContactFromPlayer(SlotPlayer *other) {
     if (mFlags & 0x40) {
         return FALSE;
     }
@@ -3462,7 +3462,7 @@ BOOL ReactiveObject::IsWithinStompReach(Collider *collider, SlotPlayer *player, 
 }
 
 u32 ReactiveObject::ResolvePlayerContactRecordOverlap(s32 usesDirectionFlag, u32 skipBits, s32 slot) {
-    ReactiveObject *other;
+    SlotPlayer *other;
     u8 yHit = 0;
     u8 xHit = 0;
     s32 selfX;
@@ -3544,9 +3544,9 @@ u32 ReactiveObject::ResolvePlayerContactRecordOverlap(s32 usesDirectionFlag, u32
     if (yHit != 0) {
         if (!(skipBits & 1)) {
             if (usesDirectionFlag == 0) {
-                TryAddClampedPosX((SlotPlayer *) other, -offsetX << 1);
+                TryAddClampedPosX(other, -offsetX << 1);
             } else {
-                TryAddPosXAndFlagDirection((SlotPlayer *) other, -offsetX << 1);
+                TryAddPosXAndFlagDirection(other, -offsetX << 1);
             }
             check = 0;
             if (offsetX < 0 && otherVelocity->x < 0) {
@@ -3614,11 +3614,11 @@ BOOL TryCreateTileRunProcess(s32 posX, s32 posY, u32 c, u32 d, u8 e, u8 f, s8 g)
 }
 
 void RecordPlayerContact(Collider *ownCollider, Collider *otherCollider) {
-    ReactiveObject *otherObject;
+    SlotPlayer *otherObject;
     ReactiveObject *ownObject;
     u8 i;
 
-    otherObject = (ReactiveObject *) otherCollider->mOwner;
+    otherObject = (SlotPlayer *) otherCollider->mOwner;
     if (otherObject->mGroup != 1) {
         return;
     }
@@ -3655,8 +3655,8 @@ void ResolveSlideOrThrownContact(Collider *ownCollider, Collider *otherCollider)
     PlaneVector *comparedVelocityPlane;
     ownObject = (ReactiveObject *) ownCollider->mOwner;
     otherObject = (SlotPlayer *) otherCollider->mOwner;
-    viewOfS = (ReactiveObject *) otherObject;
-    leftOfOtherFlag = ownObject->IsLeftOfOther((ReactiveObject *) otherCollider->mOwner);
+    viewOfS = (ReactiveObject *) otherCollider->mOwner;
+    leftOfOtherFlag = ownObject->IsLeftOfOther(otherCollider->mOwner);
     ownBoxCenter = &ownCollider->mBoxCenter;
     ownObject->mOwnContactPoint.mX = ownBoxCenter->mX;
     ownObject->mOwnContactPoint.mY = ownBoxCenter->mY;
@@ -4193,10 +4193,10 @@ static inline void AddVectorToPointerInPlace(Vector *position, Vector &offset) {
     *position += offset;
 }
 
-void ReactiveObject::RequestEndOnEvent(ReactiveObject *other) {
+void ReactiveObject::RequestEndOnEvent(SlotPlayer *other) {
     Vector posCopy = mPos;
     Vector &centerOffset = mCenterOffset;
-    SlotPlayer *aView = (SlotPlayer *) other;
+    SlotPlayer *aView = other;
     if (!(mFlags & REACTIVE_OBJECT_FLAG_BLOCK_END_ON_EVENT)) {
         if (aView->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_LIMIT) {
             aView->mStompChainCount = aView->mStompChainCount + 1;
@@ -4215,12 +4215,12 @@ void ReactiveObject::RequestEndOnEvent(ReactiveObject *other) {
     }
 }
 
-BOOL ReactiveObject::TryRequestGroundPoundDive(ReactiveObject *other) {
+BOOL ReactiveObject::TryRequestGroundPoundDive(SlotPlayer *other) {
     s32 difference = (mPos.x + mCenterOffset.x) - (other->mPos.x + other->mCenterOffset.x);
     if (mFlags & REACTIVE_OBJECT_FLAG_BLOCK_GROUND_POUND_DIVE) {
         return FALSE;
     }
-    if (((SlotPlayer *) other)->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
+    if (other->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
         return FALSE;
     }
     mOwnerSlot = other->mOwnerSlot;
@@ -4236,7 +4236,7 @@ BOOL IsColliderOffViewTop(s32 ownerY, Collider *collider, s32 slot) {
 void ResolveEnemyOrPlayerContact(Collider *ownCollider, Collider *otherCollider) {
     PlaneVector *ownBoxCenter = &ownCollider->mBoxCenter;
     ReactiveObject *owner = (ReactiveObject *) ownCollider->mOwner;
-    ReactiveObject *otherOwner = (ReactiveObject *) otherCollider->mOwner;
+    WorldObject *otherOwner = otherCollider->mOwner;
     PlaneVector *otherBoxCenter = &otherCollider->mBoxCenter;
     owner->mOwnContactPoint.mX = ownBoxCenter->mX;
     owner->mOwnContactPoint.mY = ownBoxCenter->mY;
@@ -4247,7 +4247,7 @@ void ResolveEnemyOrPlayerContact(Collider *ownCollider, Collider *otherCollider)
             ownCollider->mDisabledBits |= COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
             return;
         }
-        owner->ResolveEnemyContact(ownCollider, otherOwner);
+        owner->ResolveEnemyContact(ownCollider, (ReactiveObject *) otherOwner);
         return;
     }
     if (otherOwner->mGroup != 1) {
@@ -4280,13 +4280,12 @@ static inline BOOL IsSpinJumpAndBit2000Set(SlotPlayer *player) {
 }
 
 BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *ownCollider, Collider *otherCollider) {
-    ReactiveObject *otherObject = (ReactiveObject *) otherCollider->mOwner;
-    SlotPlayer *pView = (SlotPlayer *) otherObject;
+    SlotPlayer *otherObject = (SlotPlayer *) otherCollider->mOwner;
     IsLeftOfOther(otherObject);
     if (otherObject->mGroup != 1) {
         return FALSE;
     }
-    if (IsGiantPower(pView->mPower)) {
+    if (IsGiantPower(otherObject->mPower)) {
         if (TryRequestPowerThreeContact(otherObject)) {
             return TRUE;
         }
@@ -4296,7 +4295,7 @@ BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *ownCollider, Collider *
             return TRUE;
         }
     }
-    if (pView->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+    if (otherObject->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
         if (TryRequestGroundPoundDive(otherObject)) {
             return TRUE;
         }
@@ -4306,12 +4305,12 @@ BOOL ReactiveObject::TryClaimContactFromPlayer(Collider *ownCollider, Collider *
             return TRUE;
         }
     }
-    if ((pView->mUnk_77c & 0x10) && (u16) (ownCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_SLIP)) {
+    if ((otherObject->mUnk_77c & 0x10) && (u16) (ownCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_SLIP)) {
         if (TryRequestMovingPlayer(otherObject)) {
             return TRUE;
         }
     }
-    if (IsSpinJumpAndBit2000Set(pView)) {
+    if (IsSpinJumpAndBit2000Set(otherObject)) {
         if (TryRequestSpinJumpContact(otherObject)) {
             return TRUE;
         }
@@ -4346,7 +4345,7 @@ void ReactiveObject::ResolveContactWithPlayer(Collider *unusedOwnCollider, SlotP
     otherObject->TryTakeDamage(this, 0, 0x4000, 0);
 }
 
-s32 ReactiveObject::ResolveBlueShellSlideContact(Collider *collider, ColliderObject *other) {
+s32 ReactiveObject::ResolveBlueShellSlideContact(Collider *collider, SlotPlayer *other) {
     if (GetBlueShellSlideKind(other) == 1) {
         s32 overlapColumns = collider->mHalfOverlapColumns[0];
         if ((overlapColumns > 0 && other->mMoveSpeed > 0) || (overlapColumns < 0 && other->mMoveSpeed < 0)) {

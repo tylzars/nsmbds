@@ -146,7 +146,7 @@ BOOL IYukidama::AdvanceRollAndGrow(s32 funcArgument) {
 BOOL ResolveIYukidamaContact(Collider *ownerCollider, Collider *otherCollider) {
     ReactiveObject *ownerObject;
     u8 isRightOfOther;
-    ReactiveObject *otherObject = (ReactiveObject *) otherCollider->mOwner;
+    WorldObject *otherObject = otherCollider->mOwner;
     ownerObject = (ReactiveObject *) ownerCollider->mOwner;
     isRightOfOther = ownerObject->IsRightOfOther(otherObject);
     if (otherObject->mGroup == 1) {
@@ -163,10 +163,11 @@ BOOL ResolveIYukidamaContact(Collider *ownerCollider, Collider *otherCollider) {
             slotPlayer->TryTakeDamage(ownerObject, 0, 0x4000, 0);
         }
     } else if (otherObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT) {
+        ReactiveObject *reactiveObject = (ReactiveObject *) otherObject;
         if ((otherCollider->mParams.mSecondCategoryMask & COLLIDER_SECOND_BIT_CARRIED_SLIDING) != 0 ||
-            otherObject->mKindNumber == PROCESS_KIND_I_YUKIDAMA) {
-            otherObject->mContactSide = isRightOfOther;
-            otherObject->mPendingReactions = otherObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
+            reactiveObject->mKindNumber == PROCESS_KIND_I_YUKIDAMA) {
+            reactiveObject->mContactSide = isRightOfOther;
+            reactiveObject->mPendingReactions = reactiveObject->mPendingReactions | REACTIVE_OBJECT_REACTION_ENEMY_CONTACT;
             StartSoundId(SE_EMY_KAME_KERU, &ownerObject->mPos);
         }
     }

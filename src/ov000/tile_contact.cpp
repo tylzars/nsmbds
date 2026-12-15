@@ -253,7 +253,7 @@ void TileContact::ResetResult() {
     mSurfaceVelocity.z = 0;
 }
 
-void TileContact::SetBoundsFromObject(ReactiveObject *owner, const TileBoundsRecord *topBounds,
+void TileContact::SetBoundsFromObject(ColliderObject *owner, const TileBoundsRecord *topBounds,
                                       const TileBoundsRecord *undersideBounds, const TileBoundsRecord *sideBounds,
                                       const TileBoundsRecord *bodyBounds) {
     mOwner = owner;

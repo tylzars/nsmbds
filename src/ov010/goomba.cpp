@@ -179,11 +179,11 @@ void Goomba::StartPlayerStompJump(SlotPlayer *player, s32 inputAmount) {
 }
 
 BOOL Goomba::TryClaimContactFromPlayer(Collider *collider, Collider *otherCollider) {
-    ReactiveObject *other = (ReactiveObject *) otherCollider->mOwner;
+    SlotPlayer *other = (SlotPlayer *) otherCollider->mOwner;
     if (other->mGroup != 1) {
         return FALSE;
     }
-    if (mIsSmall != 0 && ((SlotPlayer *) other)->mPower != SLOT_PLAYER_STATE_POWER_TINY) {
+    if (mIsSmall != 0 && other->mPower != SLOT_PLAYER_STATE_POWER_TINY) {
         if (otherCollider->mParams.mCategory == 1) {
             if (TryRecordContactFromPlayer(other) != 0) {
                 return TRUE;

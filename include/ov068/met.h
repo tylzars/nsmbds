@@ -57,7 +57,7 @@ public:
     virtual void StopBeingThrown();
     virtual void StartBeingCarried();
     virtual void StopBeingCarried();
-    virtual void StartSlideFromStriker(ColliderObject *striker);
+    virtual void StartSlideFromStriker(SlotPlayer *striker);
     virtual void StartSlide();
     virtual void StopSlide();
     virtual s32 ReactToHazard();

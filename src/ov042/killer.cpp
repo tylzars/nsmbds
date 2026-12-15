@@ -132,13 +132,13 @@ void Killer::StartPlayerStompJump(SlotPlayer *player, s32 inputAmount) {
     gPostStompTimer = 4;
 }
 
-void Killer::RequestEndOnEvent(ReactiveObject *touchingObject) {
+void Killer::RequestEndOnEvent(SlotPlayer *touchingObject) {
     Vector burstPosition;
     burstPosition.x = mPos.x;
     burstPosition.y = mPos.y;
     Vector &centerOffset = mCenterOffset;
     burstPosition.z = mPos.z;
-    SlotPlayer *playerPtr = (SlotPlayer *) touchingObject;
+    SlotPlayer *playerPtr = touchingObject;
     if ((mFlags & REACTIVE_OBJECT_FLAG_BLOCK_END_ON_EVENT) == 0) {
         if (playerPtr->mStompChainCount < SLOT_PLAYER_STATE_STOMP_CHAIN_LIMIT) {
             playerPtr->mStompChainCount = playerPtr->mStompChainCount + 1;

@@ -165,7 +165,7 @@ public:
     virtual BOOL KnockBackOrNudgeHeavy(PlaneVector *knockBackVector);
     virtual BOOL TryKnockBackHeavy(PlaneVector *knockBackVector, s32 losesUpToThreeCoins);
     virtual BOOL TryKnockBackLight(PlaneVector *knockBackVector);
-    virtual BOOL TryCarryObject(ReactiveObject *objectToCarry);
+    virtual BOOL TryCarryObject(ColliderObject *objectToCarry);
     virtual BOOL TryLinkObjectToZeroAnimation(ReactiveObject *objectToLink);
     virtual BOOL TryUnlinkFromZeroAnimation();
     virtual BOOL TryLinkObjectToMonkeyWait(ReactiveObject *objectToLink);
@@ -280,7 +280,7 @@ public:
     void RefreshInputBits();
 
     /* 2c4 */ CharacterModel mCharacterModel;
-    /* 688 */ class ReactiveObject *mLinkedObject;
+    /* 688 */ class ColliderObject *mLinkedObject;
     /* 68c */ MtxFx43 mAttachMatrix;
     /* 6bc */ const PowerRecord *mPowerRecord;
     /* 6c0 */ BoundsRect mViewBounds;

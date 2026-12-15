@@ -16,14 +16,14 @@ public:
     virtual s32 TryInitOnCreate();
     virtual s32 Release();
     virtual BOOL AdvanceNormalState();
-    ReactiveObject **UpdateRiders();
+    SlotPlayer **UpdateRiders();
     void ClearLinesPointer();
     void SetupFromTable(const StopTable *table, AngleLine *line);
 
     /* 3f4 */ TileFollower mTileFollower;
     /* 468 */ const StopTable *mTable;
     /* 46c */ AngleLine *mLines;
-    /* 470 */ ReactiveObject *mRiders[2];
+    /* 470 */ SlotPlayer *mRiders[2];
     /* 478 */ u8 mRemoveFromListPending;
     /* 479 */ u8 mIsActive;
     /* 47a */ u8 pad_47a[2];

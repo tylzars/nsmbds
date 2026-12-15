@@ -514,14 +514,14 @@ s32 Gesso::Release() {
 
 void ResolveGessoContact(Collider *gessoCollider, Collider *otherCollider) {
     Gesso *gesso = (Gesso *) gessoCollider->mOwner;
-    ReactiveObject *other = (ReactiveObject *) otherCollider->mOwner;
+    SlotPlayer *other = (SlotPlayer *) otherCollider->mOwner;
     u8 segmentIndex = gessoCollider->mUnk_9c;
     gessoCollider->mDisabledBits = gessoCollider->mDisabledBits | COLLIDER_DISABLED_UNTIL_CONTACTS_CLEARED;
     if (other->mGroup == 1) {
         if (IsColliderOffViewTop(gesso->mPos.y, gessoCollider, other->mOwnerSlot) != 0) {
             return;
         }
-        BOOL isGiant = ((SlotPlayer *) other)->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
+        BOOL isGiant = other->mPower == SLOT_PLAYER_STATE_POWER_GIANT;
         if (isGiant != 0) {
             if (gesso->TryRequestPowerThreeContact(other) != 0) {
                 gesso->mContactSegmentIndex = segmentIndex;

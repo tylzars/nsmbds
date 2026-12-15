@@ -118,7 +118,7 @@ BOOL Met::AdvanceMoveOnGround(s32 funcArgument) {
     return TRUE;
 }
 
-void Met::StartSlideFromStriker(ColliderObject *striker) {
+void Met::StartSlideFromStriker(SlotPlayer *striker) {
     MetFn shellFunc = &Met::AdvanceUpsideDownUntilRecovered;
     BOOL isShellFunc = mCurrentFunc == shellFunc;
     if (isShellFunc != 0) {
@@ -186,7 +186,7 @@ BOOL Met::AdvanceMoveAlongCeiling(s32 funcArgument) {
                 SetCurrentFunc(&Met::AdvanceFlipFacingAndRotateYaw, 0);
                 return TRUE;
             }
-            StartSlideFromStriker((ReactiveObject *) nearestPlayer);
+            StartSlideFromStriker(nearestPlayer);
             return TRUE;
         }
         if ((mMainTileContact.mContactFlags & (TILE_CONTACT_SIDE_RIGHT_MASK << mFacing)) != 0) {
@@ -194,7 +194,7 @@ BOOL Met::AdvanceMoveAlongCeiling(s32 funcArgument) {
             return TRUE;
         }
         if (playerOffset.mX > -0x40 && playerOffset.mX < 0x40) {
-            StartSlideFromStriker((ReactiveObject *) nearestPlayer);
+            StartSlideFromStriker(nearestPlayer);
             return TRUE;
         }
         mMetBodyNsbmdAndMetNsbca.mFrameIndexCounter.AdvanceFrame();
@@ -641,7 +641,7 @@ void Met::ReactToGroundPoundDive() {
     CreateEmitterAt(0xb9, &contactPos);
     SetCurrentFunc(&Met::AdvanceUpsideDownUntilRecovered, 0);
     mUnk_3df = 1;
-    StartSlideFromStriker((ReactiveObject *) player);
+    StartSlideFromStriker(player);
     mTargetVelocity.x = gStrikerSlideVelocityXByFacing[isLeftOfPlayer];
     mVelocity.x = mTargetVelocity.x;
 }

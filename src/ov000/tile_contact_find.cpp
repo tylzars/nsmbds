@@ -28,7 +28,7 @@
 #include "ov011/data_ov011.h"
 #include "autoload_2/vector_arithmetic.h"
 
-static inline BOOL IsSlotPlayerGroupObject(ReactiveObject *reactiveObject) {
+static inline BOOL IsSlotPlayerGroupObject(ColliderObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
@@ -212,7 +212,7 @@ static inline BOOL IsSlotPlayerCurrentFunc(SlotPlayer *slotPlayer, SlotPlayerFn 
 
 static inline BOOL IsCurrentFuncAdvanceShootFlight(SlotPlayer *slotPlayer);
 
-static inline BOOL HasSlotPlayerGroup(ReactiveObject *reactiveObject) {
+static inline BOOL HasSlotPlayerGroup(ColliderObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
@@ -895,7 +895,7 @@ void Bounds::OffsetMembersByOwnerDelta() {
     s32 deltaX;
     TileContact *attachedContact;
     Vector *position;
-    ReactiveObject *owner;
+    ColliderObject *owner;
 
     deltaX = vectorDifference.x + mPendingShift.mX;
     for (attachedContact = mAttachedContacts[0]; attachedContact != NULL;

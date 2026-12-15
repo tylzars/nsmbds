@@ -171,7 +171,7 @@ s32 Dossy::Release() {
 
 void Dossy::NotifyEndRequested() {}
 
-static inline BOOL IsSlotPlayerGroupObject(ReactiveObject *reactiveObject) {
+static inline BOOL IsSlotPlayerGroupObject(ColliderObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 

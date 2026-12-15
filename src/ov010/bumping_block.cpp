@@ -42,17 +42,18 @@ static inline BOOL IsLinkSessionActive() {
     return gLinkSessionKind != 0;
 }
 
-static inline BOOL IsSlotPlayerGroupObject(ReactiveObject *reactiveObject) {
+static inline BOOL IsSlotPlayerGroupObject(ColliderObject *reactiveObject) {
     return reactiveObject->mGroup == 1;
 }
 
-static inline BOOL IsInReactiveObjectGroup(ReactiveObject *reactiveObject) {
+static inline BOOL IsInReactiveObjectGroup(ColliderObject *reactiveObject) {
     return reactiveObject->mGroup == WORLD_OBJECT_GROUP_REACTIVE_OBJECT;
 }
 
-void BumpingBlock::RecordContactSlotAndStrikeObject(BumpingBlock *block, ReactiveObject *touchingObject) {
+void BumpingBlock::RecordContactSlotAndStrikeObject(BumpingBlock *block, ColliderObject *touchingObject) {
     if (IsSlotPlayerGroupObject(touchingObject)) {
-        s8 power = ((SlotPlayer *) touchingObject)->mPower;
+        SlotPlayer *player = (SlotPlayer *) touchingObject;
+        s8 power = player->mPower;
         s8 slot = touchingObject->mOwnerSlot;
         if (power == 3) {
             u8 groupBits = gExecuteBlockedMask & 0x24;
@@ -66,14 +67,15 @@ void BumpingBlock::RecordContactSlotAndStrikeObject(BumpingBlock *block, Reactiv
         }
         block->mContactSlots[slot] = slot;
         block->mUnk_416[slot] = 1;
-        if (((SlotPlayer *) touchingObject)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+        if (player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
             block->mContactKind = BUMPING_BLOCK_CONTACT_GROUND_POUND_DIVE;
         }
     }
     if (!IsInReactiveObjectGroup(touchingObject)) {
         return;
     }
-    if (touchingObject->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
+    ReactiveObject *reactiveObject = (ReactiveObject *) touchingObject;
+    if (reactiveObject->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
         return;
     }
     if (block->mBumpDisabled != 0) {
@@ -82,9 +84,9 @@ void BumpingBlock::RecordContactSlotAndStrikeObject(BumpingBlock *block, Reactiv
     if (block->mBumpActive == 0) {
         return;
     }
-    if (touchingObject->mFlags & 1) {
-        touchingObject->mFlags = touchingObject->mFlags & ~1;
-        u8 scoreKind = touchingObject->mScoreKind;
+    if (reactiveObject->mFlags & 1) {
+        reactiveObject->mFlags = reactiveObject->mFlags & ~1;
+        u8 scoreKind = reactiveObject->mScoreKind;
         u8 chainCount = block->mChainCount;
         if (scoreKind != 2) {
             if (scoreKind == 0) {
@@ -98,21 +100,22 @@ void BumpingBlock::RecordContactSlotAndStrikeObject(BumpingBlock *block, Reactiv
         }
         block->mChainCount = chainCount;
     }
-    touchingObject->SetOwnerSlot(block->mOwnerSlot);
-    touchingObject->mPendingReactions = touchingObject->mPendingReactions | REACTIVE_OBJECT_REACTION_HAZARD;
-    touchingObject->mHazardSide = block->IsRightOfOther(touchingObject);
-    if (touchingObject->mKindNumber != PROCESS_KIND_CONTENT_OBJECT) {
+    reactiveObject->SetOwnerSlot(block->mOwnerSlot);
+    reactiveObject->mPendingReactions = reactiveObject->mPendingReactions | REACTIVE_OBJECT_REACTION_HAZARD;
+    reactiveObject->mHazardSide = block->IsRightOfOther(reactiveObject);
+    if (reactiveObject->mKindNumber != PROCESS_KIND_CONTENT_OBJECT) {
         return;
     }
-    u16 contentKind = ((ContentObject *) touchingObject)->mKind;
+    u16 contentKind = ((ContentObject *) reactiveObject)->mKind;
     if (contentKind == 8 || contentKind == 1) {
         block->mContentStruck = 1;
     }
 }
 
-void BumpingBlock::RecordContactSlotAndMarkContent(BumpingBlock *block, ReactiveObject *touchingObject) {
+void BumpingBlock::RecordContactSlotAndMarkContent(BumpingBlock *block, ColliderObject *touchingObject) {
     if (IsSlotPlayerGroupObject(touchingObject)) {
-        s8 power = ((SlotPlayer *) touchingObject)->mPower;
+        SlotPlayer *player = (SlotPlayer *) touchingObject;
+        s8 power = player->mPower;
         s8 slot = touchingObject->mOwnerSlot;
         if (power == 3) {
             u8 groupBits = gExecuteBlockedMask & 0x24;
@@ -126,14 +129,15 @@ void BumpingBlock::RecordContactSlotAndMarkContent(BumpingBlock *block, Reactive
         }
         block->mContactSlots[slot] = slot;
         block->mUnk_416[slot] = 1;
-        if (((SlotPlayer *) touchingObject)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
+        if (player->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) {
             block->mContactKind = BUMPING_BLOCK_CONTACT_GROUND_POUND_DIVE;
         }
     }
     if (!IsInReactiveObjectGroup(touchingObject)) {
         return;
     }
-    if (touchingObject->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
+    ReactiveObject *reactiveObject = (ReactiveObject *) touchingObject;
+    if (reactiveObject->mBehaviorState == REACTIVE_OBJECT_STATE_BEING_CARRIED) {
         return;
     }
     if (block->mBumpDisabled != 0) {
@@ -142,16 +146,16 @@ void BumpingBlock::RecordContactSlotAndMarkContent(BumpingBlock *block, Reactive
     if (block->mBumpActive == 0) {
         return;
     }
-    if (touchingObject->mKindNumber != PROCESS_KIND_CONTENT_OBJECT) {
+    if (reactiveObject->mKindNumber != PROCESS_KIND_CONTENT_OBJECT) {
         return;
     }
-    u16 contentKind = ((ContentObject *) touchingObject)->mKind;
+    u16 contentKind = ((ContentObject *) reactiveObject)->mKind;
     if (contentKind == 8 || contentKind == 1) {
         block->mContentStruck = 1;
     }
 }
 
-void BumpingBlock::RecordStrikerSlotAndStartBump(BumpingBlock *block, ReactiveObject *touchingObject) {
+void BumpingBlock::RecordStrikerSlotAndStartBump(BumpingBlock *block, ColliderObject *touchingObject) {
     if (!IsSlotPlayerGroupObject(touchingObject)) {
         return;
     }
@@ -172,7 +176,7 @@ void BumpingBlock::RecordStrikerSlotAndStartBump(BumpingBlock *block, ReactiveOb
     block->mContactKind = 1;
 }
 
-void BumpingBlock::RecordStrikerSlot(BumpingBlock *block, ReactiveObject *touchingObject) {
+void BumpingBlock::RecordStrikerSlot(BumpingBlock *block, ColliderObject *touchingObject) {
     if (!IsSlotPlayerGroupObject(touchingObject)) {
         return;
     }
@@ -192,7 +196,7 @@ void BumpingBlock::RecordStrikerSlot(BumpingBlock *block, ReactiveObject *touchi
     block->mContactKind = 1;
 }
 
-void BumpingBlock::RecordSideContact(BumpingBlock *block, ReactiveObject *touchingObject) {
+void BumpingBlock::RecordSideContact(BumpingBlock *block, ColliderObject *touchingObject) {
     if (!IsSlotPlayerGroupObject(touchingObject)) {
         return;
     }

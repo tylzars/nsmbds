@@ -47,7 +47,7 @@ void BalanceA::UpdateTiltSpeed() {
     s32 tiltSpeedDelta = 0;
     LineAttachment *riderAttachment = mRiderLine.mFirstRider;
     while (riderAttachment != NULL) {
-        ReactiveObject *riderObject = riderAttachment->mOwner;
+        ColliderObject *riderObject = riderAttachment->mOwner;
         LineAttachment *nextRiderAttachment = riderAttachment->mNextObject;
         if (riderObject->mGroup == 1) {
             tiltSpeedDelta = tiltSpeedDelta + ((mPos.x - riderObject->mPos.x) >> 13);

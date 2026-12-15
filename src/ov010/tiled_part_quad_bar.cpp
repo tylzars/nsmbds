@@ -449,7 +449,7 @@ s32 TiledPartQuadBar::Release() {
     return 1;
 }
 
-void TiledPartQuadBar::RequestEndOnEvent(ReactiveObject *other) {
+void TiledPartQuadBar::RequestEndOnEvent(SlotPlayer *other) {
     mBounds.RemoveFromList();
     mCollider.RemoveFromColliderList();
     this->RequestEnd();

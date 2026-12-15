@@ -171,7 +171,7 @@ extern BlockFn gBlockContactResponseFuncEntry;
 extern BlockFn gBlockHideUntilFlagClearFuncEntry;
 
 void ResolveBlockBottomContact(Block *block, ReactiveObject *other);
-void ResolveBlockTopContact(Block *block, ReactiveObject *other);
+void ResolveBlockTopContact(Block *block, ColliderObject *other);
 void ResolveBlockSideContact(Block *block, ReactiveObject *other);
 
 extern const BoundsContactFn gBlockBottomCallbackByOrientation[2];

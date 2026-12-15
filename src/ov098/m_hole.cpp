@@ -58,7 +58,7 @@ s32 MHole::ComputeContactKind() {
     LineAttachment *contactNode = mBounds.mFirstRider;
     s32 result = 0;
     while (contactNode != NULL) {
-        ReactiveObject *touching = contactNode->mOwner;
+        ColliderObject *touching = contactNode->mOwner;
         if (touching->mGroup == 1) {
             if ((((SlotPlayerState *) touching)->mUnk_778 & PLAYER_FLAG_GROUND_POUND_DIVE) != 0) {
                 return MHOLE_CONTACT_KIND_GROUND_POUND_DIVE;
@@ -296,7 +296,7 @@ s32 MHole::Release() {
 
 void FlagContact(Collider *ownerCollider, Collider *otherCollider) {
     MHole *owner = (MHole *) ownerCollider->mOwner;
-    ReactiveObject *touching = (ReactiveObject *) otherCollider->mOwner;
+    WorldObject *touching = otherCollider->mOwner;
     if (touching->mGroup != 1) {
         return;
     }

@@ -719,7 +719,7 @@ public:
     BOOL TryStartDamageReaction(ColliderObject *other, s32 knockBackSpeedX, s32 knockBackSpeedY, s32 reactionKind);
     void UnlinkObjectIfLinked();
     void UnlinkObject();
-    BOOL StartKnockBack(SlotPlayer *other, s32 knockBackSpeedX, s32 knockBackSpeedY);
+    BOOL StartKnockBack(ColliderObject *other, s32 knockBackSpeedX, s32 knockBackSpeedY);
     void RequestPowerOneForListedPowers();
     void ClearRideIdAndFlag();
     virtual BOOL TryEnterGuidedByObjectState();
@@ -740,7 +740,7 @@ public:
                                              s16 facingAngle);
     virtual BOOL TryUnlinkFromZeroAnimation();
     virtual BOOL TryLinkObjectToMonkeyWait(ReactiveObject *objectToLink);
-    virtual BOOL TryCarryObject(ReactiveObject *objectToCarry);
+    virtual BOOL TryCarryObject(ColliderObject *objectToCarry);
     virtual BOOL TryLinkObjectToZeroAnimation(ReactiveObject *objectToLink);
     s32 AdvanceFacingAngleToward(s32 targetAngle, s32 rate);
     void UpdateGravity();
@@ -861,7 +861,7 @@ public:
     BOOL AdvancePaddleCarry(s32 funcArgument);
     BOOL AdvanceCarryStart(s32 funcArgument);
     BOOL TryStartCarryThrow();
-    void LinkObjectAndStartCarry(SlotPlayer *linkTarget, s32 carryMode);
+    void LinkObjectAndStartCarry(ColliderObject *linkTarget, s32 carryMode);
     void StartSwimOrGroundHandler();
     BOOL AdvanceSlip(s32 funcArgument);
     void StartSlipedAnimation();
@@ -1127,7 +1127,7 @@ public:
     void StartAnm(s32 animationIndex, s32 blendFlag, s32 startFrameKind, s32 speed, u16 givenFrame);
     void SetSlotObject(s32 slotIndex);
     s32 ComputeScaleLevel();
-    void LinkObject(ReactiveObject *object);
+    void LinkObject(ColliderObject *object);
     BOOL TryJumpWithSpeedAlwaysRiseBands(s32 jumpSpeed, s16 noGravityFrames, u8 soundFlag, u8 refreshChain,
                                          s8 jumpKind);
     static SlotPlayerFn HandlerForGroup1(s32 use);

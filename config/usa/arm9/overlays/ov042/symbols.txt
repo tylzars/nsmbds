@@ -58,7 +58,7 @@ _ZN6Killer19ReactToEnemyContactEv kind:function(arm,size=0xc) addr:0x0214a358
 _ZN6Killer24ReactToPowerThreeContactEv kind:function(arm,size=0x58) addr:0x0214a364
 _ZN6Killer12ReactToStompEv kind:function(arm,size=0x90) addr:0x0214a3bc
 _ZN6Killer24ResolveContactWithPlayerEP8ColliderP10SlotPlayer kind:function(arm,size=0x104) addr:0x0214a44c
-_ZN6Killer17RequestEndOnEventEP14ReactiveObject kind:function(arm,size=0x118) addr:0x0214a550
+_ZN6Killer17RequestEndOnEventEP10SlotPlayer kind:function(arm,size=0x118) addr:0x0214a550
 _ZN6Killer20StartPlayerStompJumpEP10SlotPlayeri kind:function(arm,size=0x174) addr:0x0214a668
 _ZN6Killer27AdvanceCurrentFuncOrDefaultEv kind:function(arm,size=0x48) addr:0x0214a7dc
 _ZN6Killer14SetCurrentFuncEPMS_FivE kind:function(arm,size=0x8c) addr:0x0214a824
@@ -160,7 +160,7 @@ _ZN6Togezo9StopSlideEv kind:function(arm,size=0x98) addr:0x021501a4
 _ZN6Togezo10StartSlideEv kind:function(arm,size=0xa4) addr:0x0215023c
 _ZN6Togezo17AdvanceSlideStateEv kind:function(arm,size=0xe8) addr:0x021502e0
 _ZN6Togezo34AdvanceThrownReverseKeepSpeedStateEv kind:function(arm,size=0x64) addr:0x021503c8
-_ZN6Togezo21StartSlideFromStrikerEP14ColliderObject kind:function(arm,size=0x1f0) addr:0x0215042c
+_ZN6Togezo21StartSlideFromStrikerEP10SlotPlayer kind:function(arm,size=0x1f0) addr:0x0215042c
 _ZN6Togezo23AdvanceMoveAlongCeilingEv kind:function(arm,size=0x388) addr:0x0215061c
 _ZN6Togezo31AdvanceUpsideDownUntilRecoveredEv kind:function(arm,size=0x200) addr:0x021509a4
 _ZN6Togezo24AdvanceRecoveryCountdownEv kind:function(arm,size=0x98) addr:0x02150ba4
@@ -272,7 +272,7 @@ gObjRotCannonRecord kind:data(any) addr:0x02152238
 @4478 kind:data(any) addr:0x021523b8 local
 @4366 kind:data(any) addr:0x021523c0 local
 @4461 kind:data(any) addr:0x021523c8 local
-@4741 kind:data(any) addr:0x021523d0 local
+@4745 kind:data(any) addr:0x021523d0 local
 @4315 kind:data(any) addr:0x021523d8 local
 @4172 kind:data(any) addr:0x021523e0 local
 @4289 kind:data(any) addr:0x021523e8 local

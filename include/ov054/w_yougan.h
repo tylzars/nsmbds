@@ -51,7 +51,7 @@ public:
     virtual BOOL AdvanceNormalState();
     virtual BOOL IsOutsideView();
     virtual s32 ReactToHazard();
-    virtual void RequestEndOnEvent(ReactiveObject *reactiveObject);
+    virtual void RequestEndOnEvent(SlotPlayer *reactiveObject);
     s32 GetColliderSlotIndex(Collider *collider);
     void AddTransientAtSlot(s32 slotIndex);
     BOOL AdvanceDropFromViewTop();

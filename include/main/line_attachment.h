@@ -28,6 +28,7 @@ class LineAttachment;
 class TileContact;
 
 class ReactiveObject;
+class ColliderObject;
 
 class WorldObject;
 
@@ -47,7 +48,7 @@ class LineAttachment {
 public:
     LineAttachment();
     virtual ~LineAttachment();
-    void InitOwner(WorldObject *owner, u8 layer);
+    void InitOwner(ColliderObject *owner, u8 layer);
     void SetupPosition(Vector *position, u8 layer);
     void SetLine(PointLine *line);
     PointLine *GetLineOrFoundLine();
@@ -67,7 +68,7 @@ public:
     BOOL TrySnapToSlopedLine(PointLine *line, BOOL topResult, u32 lineFlags, BOOL wrapOffset, BOOL extendEnds);
     BOOL TrySnapToRotatedLine(PointLine *line, BOOL topResult, u32 lineFlags, BOOL wrapOffset, BOOL extendEnds);
 
-    /* 04 */ ReactiveObject *mOwner;
+    /* 04 */ ColliderObject *mOwner;
     /* 08 */ Vector *mPosition;
     /* 0c */ LineAttachment *mNextObject;
     /* 10 */ PointLine *mLine;
