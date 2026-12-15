@@ -363,12 +363,12 @@ s32 LobbyScreen::AdvanceOnExecute() {
                 if (IsConnectionLevelTwo() != 0) {
                     StopMusic(30);
                     gIsSoundGroupSetUp = 0;
-                    mState = LOBBY_SCREEN_STATE_COUNT_DOWN_THEN_STOP_AND_START_OUTPUT_EFFECT;
+                    mState = LOBBY_SCREEN_STATE_RESTART_OUTPUT_EFFECT;
                     mStateCounter = 32;
                 }
             }
             break;
-        case LOBBY_SCREEN_STATE_COUNT_DOWN_THEN_STOP_AND_START_OUTPUT_EFFECT:
+        case LOBBY_SCREEN_STATE_RESTART_OUTPUT_EFFECT:
             mStateCounter -= 1;
             if (mStateCounter == 0) {
                 StopAndStartOutputEffect();
@@ -420,7 +420,7 @@ s32 LobbyScreen::AdvanceOnExecute() {
             break;
     }
     if (mState >= LOBBY_SCREEN_STATE_RENEW_SOUND_UNTIL_START_FRAMES &&
-        mState < LOBBY_SCREEN_STATE_COUNT_DOWN_THEN_STOP_AND_START_OUTPUT_EFFECT) {
+        mState < LOBBY_SCREEN_STATE_RESTART_OUTPUT_EFFECT) {
         mStateCounter += 1;
         if (mStateCounter >= 0x1518) {
             gStatusBits |= 0x8000;
