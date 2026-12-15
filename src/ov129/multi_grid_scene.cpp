@@ -467,7 +467,7 @@ void MultiGridScene::AdvanceScrollThenShowRank() {
 }
 
 void MultiGridScene::AdvanceCellNoneState(s32 cell) {
-    mUnk_eca[cell] = 0;
+    mIsBelowCellHandled[cell] = 0;
 }
 
 void MultiGridScene::AdvanceCellFlip(s32 cell) {
@@ -480,7 +480,7 @@ void MultiGridScene::AdvanceCellFlip(s32 cell) {
         return;
     }
     mCellFrames[cell]++;
-    u32 framesPerStep = mUnk_eca[cell] != 0 ? 4 : 8;
+    u32 framesPerStep = mIsFastFlip[cell] != 0 ? 4 : 8;
     if (mCellFrames[cell] < framesPerStep) {
         return;
     }
@@ -513,7 +513,7 @@ void MultiGridScene::AdvanceCellSlide(s32 cell) {
         mCellStates[cell] = MULTI_GRID_CELL_STATE_NONE;
         mIsCellVisible[cell] = FALSE;
     }
-    if (mUnk_eca[cell] != 0) {
+    if (mIsBelowCellHandled[cell] != 0) {
         return;
     }
     s32 row = 0;
@@ -524,12 +524,12 @@ void MultiGridScene::AdvanceCellSlide(s32 cell) {
         row++;
     }
     if (row == gridSide - 1) {
-        mUnk_eca[cell] = 1;
+        mIsBelowCellHandled[cell] = 1;
         return;
     }
     s32 cellBelow = (row + 1) * gridSide + column;
     if ((mCellPosY[cellBelow] - mCellPosY[cell]) >> 12 <= 0) {
-        mUnk_eca[cell] = 1;
+        mIsBelowCellHandled[cell] = 1;
         mCellStates[cellBelow] = MULTI_GRID_CELL_STATE_SLIDE;
     }
 }
@@ -584,7 +584,7 @@ void MultiGridScene::ResetRoundState() {
         mCellStates[i] = MULTI_GRID_CELL_STATE_NONE;
         mTargetValues[i] = 0;
         mIsCellVisible[i] = FALSE;
-        mUnk_eca[i] = 0;
+        mIsFastFlip[i] = 0;
     }
     mState = MULTI_GRID_STATE_ENTER_SHOW_CELLS;
     mBusyCellCount = 0;
@@ -994,7 +994,7 @@ void MultiGridScene::UndoNextTouchOrEnterTouchState() {
             mCellStates[blockCell] = MULTI_GRID_CELL_STATE_FLIP;
             mCellValues[blockCell] ^= 1;
             mCellTimer[blockCell] = 8;
-            mUnk_eca[blockCell] = 1;
+            mIsFastFlip[blockCell] = 1;
         }
     }
     mCellTimer[touchedCell] = 0;

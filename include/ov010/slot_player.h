@@ -1244,13 +1244,45 @@ public:
     /* b40 */ u8 pad_b40[0xb48 - 0xb40];
     /* b48 */ s32 mLineAdvanceResult;
     /* b4c */ u8 pad_b4c[0xb50 - 0xb4c];
-    /* b50 */ s16 mUnk_b50;
-    /* b52 */ s16 mUnk_b52;
-    /* b54 */ s16 mUnk_b54;
-    /* b56 */ s16 mUnk_b56;
+    /* b50 */ union {
+        s16 mUnk_b50;
+        s16 mCurrentFuncTimer;
+        s16 mStartSlopeTiltAngle;
+        s16 mCurrentSpinAnglePerCall;
+        s16 mKnockBackVariant;
+        s16 mProjectileFacing;
+        s16 mThrowAnimationFrame;
+        s16 mIsOnNet;
+        s16 mIsNetAttackRepeat;
+        s16 mIsRidingLine;
+        s16 mIsPaddleStrokePending;
+    };
+    /* b52 */ union {
+        s16 mUnk_b52;
+        s16 mPreviousFacing;
+        s16 mCarryThrowFacing;
+        s16 mGroundPoundImpactCount;
+        s16 mWallHitDelayTimer;
+        s16 mIsJumpKeyLatched;
+        s16 mLineEndBits;
+        s16 mIsLandingHold;
+    };
+    /* b54 */ union {
+        s16 mUnk_b54;
+        s16 mContactRefreshDelayTimer;
+        s16 mLineKind;
+    };
+    /* b56 */ union {
+        s16 mDoesHoldVertically;
+        s16 mSignedLineValue;
+    };
     /* b58 */ s16 mIsQuarterAngleLaunch;
     /* b5a */ u8 pad_b5a[0xb60 - 0xb5a];
-    /* b60 */ s16 mUnk_b60;
+    /* b60 */ union {
+        s16 mActionFuncTimer;
+        s16 mTargetAngleY;
+        s16 mPathPointIndex;
+    };
     /* b62 */ s16 mUnk_b62;
     /* b64 */ u8 pad_b64[0xb68 - 0xb64];
     /* b68 */ s16 mUnk_b68;

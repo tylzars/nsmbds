@@ -1922,8 +1922,8 @@ void MultiFlyerShotScene::ClearBonusPuffs() {
     s32 i;
     for (i = 0; i < 64; i++) {
         mBonusPuffs[i].mIsActive = 0;
-        mBonusPuffs[i].mUnk_12 = 0;
-        mBonusPuffs[i].mUnk_11 = 0;
+        mBonusPuffs[i].mIsPuffShown = 0;
+        mBonusPuffs[i].mImageVariant = 0;
     }
 }
 
@@ -1941,7 +1941,7 @@ void MultiFlyerShotScene::AdvanceBonusPuffs() {
                 mBonusPuffs[i].mImageShownFrames = 0;
                 mBonusPuffs[i].mSequenceIndex++;
                 if (mBonusPuffs[i].mSequenceIndex >= 4) {
-                    mBonusPuffs[i].mUnk_12 = 0;
+                    mBonusPuffs[i].mIsPuffShown = 0;
                     mBonusPuffs[i].mIsActive = 0;
                 }
             }
@@ -1952,16 +1952,16 @@ void MultiFlyerShotScene::AdvanceBonusPuffs() {
 void MultiFlyerShotScene::DrawBonusPuffs() {
     s32 i;
     for (i = 0; i < 64; i++) {
-        if (mBonusPuffs[i].mUnk_12 != 0) {
+        if (mBonusPuffs[i].mIsPuffShown != 0) {
             s32 drawHorizontal = mBonusPuffs[i].mPosX >> 12;
             s32 drawVertical = mBonusPuffs[i].mPosY >> 12;
             if (gOwnParticipantIndex != 0) {
                 drawVertical = -(drawVertical + 32);
                 drawHorizontal = 256 - drawHorizontal;
             }
-            DrawEntriesOnBoth(
-                gBonusPuffImages[gBonusPuffImageIndices[mBonusPuffs[i].mSequenceIndex + (mBonusPuffs[i].mUnk_11 << 2)]],
-                drawHorizontal, drawVertical, -1, -1);
+            DrawEntriesOnBoth(gBonusPuffImages[gBonusPuffImageIndices[mBonusPuffs[i].mSequenceIndex +
+                                                                      (mBonusPuffs[i].mImageVariant << 2)]],
+                              drawHorizontal, drawVertical, -1, -1);
         }
     }
 }
@@ -1971,7 +1971,7 @@ void MultiFlyerShotScene::AddBonusPuff(s32 bonusIndex) {
     for (i = 0; i < 64; i++) {
         if (mBonusPuffs[i].mIsActive == 0) {
             mBonusPuffs[i].mIsActive = 1;
-            mBonusPuffs[i].mUnk_12 = 1;
+            mBonusPuffs[i].mIsPuffShown = 1;
             mBonusPuffs[i].mSequenceIndex = 0;
             mBonusPuffs[i].mImageShownFrames = 0;
             mBonusPuffs[i].mPosX = mBonuses[bonusIndex].mPosX;
@@ -1989,9 +1989,9 @@ void MultiFlyerShotScene::AddBonusPuff(s32 bonusIndex) {
                 mBonusPuffs[i].mPosY += ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15) << 11;
             }
             if (((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) * 8 >> 15 & 1) != 0) {
-                mBonusPuffs[i].mUnk_11 = 1;
+                mBonusPuffs[i].mImageVariant = 1;
             } else {
-                mBonusPuffs[i].mUnk_11 = 0;
+                mBonusPuffs[i].mImageVariant = 0;
             }
             return;
         }
@@ -2002,7 +2002,7 @@ void MultiFlyerShotScene::ClearContactSparks() {
     s32 i;
     for (i = 0; i < 64; i++) {
         mContactSparks[i].mIsActive = 0;
-        mContactSparks[i].mUnk_11 = 0;
+        mContactSparks[i].mIsSparkShown = 0;
     }
 }
 
@@ -2023,9 +2023,9 @@ void MultiFlyerShotScene::AdvanceContactSparks() {
                 mContactSparks[i].mSequenceIndex++;
                 if (mContactSparks[i].mSequenceIndex >= 4) {
                     mContactSparks[i].mIsActive = 0;
-                    mContactSparks[i].mUnk_11 = 0;
+                    mContactSparks[i].mIsSparkShown = 0;
                 } else {
-                    mContactSparks[i].mUnk_12 = gContactSparkImageIndices[mContactSparks[i].mSequenceIndex];
+                    mContactSparks[i].mImageIndex = gContactSparkImageIndices[mContactSparks[i].mSequenceIndex];
                 }
             }
         }
@@ -2035,14 +2035,14 @@ void MultiFlyerShotScene::AdvanceContactSparks() {
 void MultiFlyerShotScene::DrawContactSparks() {
     s32 i;
     for (i = 0; i < 64; i++) {
-        if (mContactSparks[i].mUnk_11 != 0) {
+        if (mContactSparks[i].mIsSparkShown != 0) {
             s32 drawHorizontal = mContactSparks[i].mPosX >> 12;
             s32 drawVertical = mContactSparks[i].mPosY >> 12;
             if (gOwnParticipantIndex != 0) {
                 drawVertical = -(drawVertical + 32);
                 drawHorizontal = 256 - drawHorizontal;
             }
-            DrawEntriesOnBoth(gContactSparkImages[mContactSparks[i].mUnk_12], drawHorizontal, drawVertical, -1, -1);
+            DrawEntriesOnBoth(gContactSparkImages[mContactSparks[i].mImageIndex], drawHorizontal, drawVertical, -1, -1);
         }
     }
 }
@@ -2056,9 +2056,9 @@ void MultiFlyerShotScene::AddContactSparks(s32 firstShotIndex, s32 secondShotInd
                 mContactSparks[j].mIsActive = 1;
                 mContactSparks[j].mPosX = (mShots[firstShotIndex].mPosX + mShots[secondShotIndex].mPosX) >> 1;
                 mContactSparks[j].mPosY = (mShots[firstShotIndex].mPosY + mShots[secondShotIndex].mPosY) >> 1;
-                mContactSparks[j].mUnk_11 = 1;
+                mContactSparks[j].mIsSparkShown = 1;
                 mContactSparks[j].mSequenceIndex = 0;
-                mContactSparks[j].mUnk_12 = 2;
+                mContactSparks[j].mImageIndex = 2;
                 mContactSparks[j].mImageShownFrames = 0;
                 mContactSparks[j].mSpeed = 0x1c00;
                 if (i == 0) {

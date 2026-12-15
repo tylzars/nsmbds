@@ -89,7 +89,7 @@ gSceneStateFlags kind:bss addr:0x02085acc
 gUnusedWord kind:bss addr:0x02085ad0
 gButtonLayouts kind:bss addr:0x02085ad4
 gUnreadBytes kind:bss addr:0x02085adc
-@11834 kind:bss addr:0x02085ae4 local
+@11860 kind:bss addr:0x02085ae4 local
 gSavedGameState kind:bss(size=0x20) addr:0x02085af0
 gActiveWindowSwitch kind:bss addr:0x02085b10
 gScreenTransition kind:bss addr:0x02085b14
@@ -352,7 +352,7 @@ gStripTextureCoords kind:bss addr:0x0208b498
 gStripTextureImageParam kind:bss addr:0x0208b49c
 gStripPointCount kind:bss addr:0x0208b4a0
 gStripTexturePaletteBase kind:bss addr:0x0208b4a4
-@3000 kind:bss addr:0x0208b4a8 local
+@3010 kind:bss addr:0x0208b4a8 local
 gStripScale kind:bss(size=0x10) addr:0x0208b4b4
 gTouchRecordIndex kind:bss(size=0x1) addr:0x0208b4c4
 gTouchRecords kind:bss addr:0x0208b4c8

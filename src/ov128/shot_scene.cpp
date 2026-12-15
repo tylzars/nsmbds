@@ -1171,7 +1171,7 @@ void ShotScene::ResetMovers() {
         mMovers[i].mIsActive = 1;
         mMovers[i].mIsShown = 0;
         mMovers[i].mState = MOVER_STATE_START_IN_RANDOM_DIRECTION;
-        mMovers[i].mUnk_14 = 0;
+        mMovers[i].mTurnPhase = 0;
         mMovers[i].mImageIndex = 0;
         mMovers[i].mImageShownFrames = 0;
         mMovers[i].mPosX = gMoverStartX[i] << 12;
@@ -1196,7 +1196,7 @@ void ShotScene::StartMoverInRandomDirection(s32 moverIndex) {
     mMovers[moverIndex].mState =
         gMoverDirectionStates[directionIndex =
                                   (AdvanceRandomState(&gTickSeededRandomState.mStateWord) >> 16 & 0x7fff) * 2 >> 15];
-    mMovers[moverIndex].mUnk_14 = 0;
+    mMovers[moverIndex].mTurnPhase = 0;
     if (mMovers[moverIndex].mState == MOVER_STATE_RIGHT_THEN_LEFT) {
         mMovers[moverIndex].mStartedMovingRight = 1;
         mMovers[moverIndex].mVelocityX = 0x1000;
@@ -1211,7 +1211,7 @@ void ShotScene::StartMoverInRandomDirection(s32 moverIndex) {
 
 void ShotScene::AdvanceMoverLeftThenRight(s32 moverIndex) {
     s32 column;
-    if (mMovers[moverIndex].mUnk_14 != 0) {
+    if (mMovers[moverIndex].mTurnPhase != 0) {
         mMovers[moverIndex].mImageShownFrames++;
         if (mMovers[moverIndex].mImageShownFrames < 4) {
             return;
@@ -1221,7 +1221,7 @@ void ShotScene::AdvanceMoverLeftThenRight(s32 moverIndex) {
         if (mMovers[moverIndex].mSequenceIndex >= 3) {
             mMovers[moverIndex].mSequenceIndex = 0;
             mMovers[moverIndex].mState = MOVER_STATE_RIGHT_THEN_LEFT;
-            mMovers[moverIndex].mUnk_14 = 0;
+            mMovers[moverIndex].mTurnPhase = 0;
             return;
         }
         mMovers[moverIndex].mImageIndex = gMoverLeftLimitImages[mMovers[moverIndex].mSequenceIndex];
@@ -1250,7 +1250,7 @@ void ShotScene::AdvanceMoverLeftThenRight(s32 moverIndex) {
     }
     mMovers[moverIndex].mPosX = gMoverLeftLimits[moverIndex] << 12;
     mMovers[moverIndex].mVelocityX = 0x1000;
-    mMovers[moverIndex].mUnk_14++;
+    mMovers[moverIndex].mTurnPhase++;
     mMovers[moverIndex].mImageShownFrames = 0;
     mMovers[moverIndex].mSequenceIndex = 0;
     mMovers[moverIndex].mImageIndex = gMoverLeftLimitImages[0];
@@ -1258,7 +1258,7 @@ void ShotScene::AdvanceMoverLeftThenRight(s32 moverIndex) {
 
 void ShotScene::AdvanceMoverRightThenLeft(s32 moverIndex) {
     s32 column;
-    if (mMovers[moverIndex].mUnk_14 != 0) {
+    if (mMovers[moverIndex].mTurnPhase != 0) {
         mMovers[moverIndex].mImageShownFrames++;
         if (mMovers[moverIndex].mImageShownFrames < 4) {
             return;
@@ -1268,7 +1268,7 @@ void ShotScene::AdvanceMoverRightThenLeft(s32 moverIndex) {
         if (mMovers[moverIndex].mSequenceIndex >= 3) {
             mMovers[moverIndex].mSequenceIndex = 0;
             mMovers[moverIndex].mState = MOVER_STATE_LEFT_THEN_RIGHT;
-            mMovers[moverIndex].mUnk_14 = 0;
+            mMovers[moverIndex].mTurnPhase = 0;
             return;
         }
         mMovers[moverIndex].mImageIndex = gMoverRightLimitImages[mMovers[moverIndex].mSequenceIndex];
@@ -1297,7 +1297,7 @@ void ShotScene::AdvanceMoverRightThenLeft(s32 moverIndex) {
     }
     mMovers[moverIndex].mPosX = gMoverRightLimits[moverIndex] << 12;
     mMovers[moverIndex].mVelocityX = -0x1000;
-    mMovers[moverIndex].mUnk_14++;
+    mMovers[moverIndex].mTurnPhase++;
     mMovers[moverIndex].mImageShownFrames = 0;
     mMovers[moverIndex].mSequenceIndex = 0;
     mMovers[moverIndex].mImageIndex = gMoverRightLimitImages[0];
@@ -1314,7 +1314,7 @@ void ShotScene::AdvanceMoverCycleThenRestart(s32 moverIndex) {
         }
         mMovers[moverIndex].mImageIndex = gMoverCycleImages[mMovers[moverIndex].mSequenceIndex];
     }
-    if (mMovers[moverIndex].mUnk_14 != 0) {
+    if (mMovers[moverIndex].mIsEndless != 0) {
         mMovers[moverIndex].mCycleCount = 0;
         return;
     }
@@ -1329,7 +1329,7 @@ void ShotScene::StartMoversCycle(s32 isEndless) {
         if (mMovers[i].mIsActive != 0) {
             mMovers[i].mState = MOVER_STATE_CYCLE_THEN_RESTART;
             mMovers[i].mCycleCount = 0;
-            mMovers[i].mUnk_14 = isEndless;
+            mMovers[i].mIsEndless = isEndless;
         }
     }
 }

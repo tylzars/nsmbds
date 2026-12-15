@@ -482,7 +482,7 @@ void GridScene::AdvanceSlideOutState() {
 }
 
 void GridScene::AdvanceCellNoneState(s32 cell) {
-    mUnk_2e4a[cell] = 0;
+    mIsBelowCellHandled[cell] = 0;
 }
 
 void GridScene::AdvanceCellFlip(s32 cell) {
@@ -496,7 +496,7 @@ void GridScene::AdvanceCellFlip(s32 cell) {
         return;
     }
     mCellFrames[cell]++;
-    if (mUnk_2e4a[cell] != 0) {
+    if (mIsFastFlip[cell] != 0) {
         framesPerStep = 4;
     } else {
         framesPerStep = 8;
@@ -536,7 +536,7 @@ void GridScene::AdvanceCellSlide(s32 cell) {
         mCellStates[cell] = GRID_CELL_STATE_NONE;
         mIsCellVisible[cell] = 0;
     }
-    if (mUnk_2e4a[cell] != 0) {
+    if (mIsBelowCellHandled[cell] != 0) {
         return;
     }
     gridSide = mGridSide;
@@ -547,14 +547,14 @@ void GridScene::AdvanceCellSlide(s32 cell) {
         row++;
     }
     if (row == gridSide - 1) {
-        mUnk_2e4a[cell] = 1;
+        mIsBelowCellHandled[cell] = 1;
         return;
     }
     cellBelow = (row + 1) * gridSide + column;
     if ((mCellPosY[cellBelow] - mCellPosY[cell]) >> 12 > 0) {
         return;
     }
-    mUnk_2e4a[cell] = 1;
+    mIsBelowCellHandled[cell] = 1;
     mCellStates[cellBelow] = GRID_CELL_STATE_SLIDE;
 }
 
@@ -577,7 +577,7 @@ void GridScene::ResetRoundState() {
         mCellStates[index] = 0;
         mTargetValues[index] = 0;
         mIsCellVisible[index] = 0;
-        mUnk_2e4a[index] = 0;
+        mIsFastFlip[index] = 0;
     }
     mState = GRID_STATE_START_TOUCH_COUNTER;
     mBusyCellCount = 0;
@@ -1049,7 +1049,7 @@ void GridScene::UndoNextTouchOrEnterTouchState() {
             mCellStates[blockCell] = GRID_CELL_STATE_FLIP;
             mCellValues[blockCell] ^= 1;
             mCellTimer[blockCell] = 8;
-            mUnk_2e4a[blockCell] = 1;
+            mIsFastFlip[blockCell] = 1;
         }
     }
     mCellTimer[touchedCell] = 0;
@@ -1110,7 +1110,7 @@ void GridScene::AdvanceToggleAllCells() {
     for (cell = 0; cell < mCellCount; cell++) {
         mCellStates[cell] = GRID_CELL_STATE_FLIP;
         mCellValues[cell] ^= 1;
-        mUnk_2e4a[cell] = 1;
+        mIsFastFlip[cell] = 1;
     }
     mSolutionStep = GRID_SOLUTION_STEP_REBUILD_SCRAMBLED;
     mSequenceTimer = 32;
@@ -1203,7 +1203,7 @@ void GridScene::AdvanceRebuildScrambledCells() {
         if (mCellValues[j] != scrambledValues[j]) {
             mCellStates[j] = GRID_CELL_STATE_FLIP;
             mCellValues[j] ^= 1;
-            mUnk_2e4a[j] = 1;
+            mIsFastFlip[j] = 1;
         }
     }
 

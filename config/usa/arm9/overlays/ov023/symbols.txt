@@ -64,18 +64,18 @@ gHopVelocityYByRandomBit kind:data(any) addr:0x0213eb84
 gFSnakeZeroBoundsRecord kind:data(any) addr:0x0213eb8c
 gFSnakeTrailColliderParams kind:data(any) addr:0x0213eb98
 gFSnakeColliderParams kind:data(any) addr:0x0213ebb4
-@3544 kind:data(any) addr:0x0213ebe0 local
-@3447 kind:data(any) addr:0x0213ebe8 local
+@3554 kind:data(any) addr:0x0213ebe0 local
+@3457 kind:data(any) addr:0x0213ebe8 local
 gSanboRecord kind:data(any) addr:0x0213ebf0
-@3244 kind:data(any) addr:0x0213ed10 local
-@3180 kind:data(any) addr:0x0213ed18 local
-@3214 kind:data(any) addr:0x0213ed20 local
-@3254 kind:data(any) addr:0x0213ed28 local
-@3195 kind:data(any) addr:0x0213ed30 local
+@3254 kind:data(any) addr:0x0213ed10 local
+@3190 kind:data(any) addr:0x0213ed18 local
+@3224 kind:data(any) addr:0x0213ed20 local
+@3264 kind:data(any) addr:0x0213ed28 local
+@3205 kind:data(any) addr:0x0213ed30 local
 gFirstFSnakeRecord kind:data(any) addr:0x0213ed38
 gSecondFSnakeRecord kind:data(any) addr:0x0213ed44
-_ZGVtrailScale$3144 kind:bss addr:0x0213ee80 local
-@3147 kind:bss addr:0x0213ee84 local
-trailScale$3144 kind:bss addr:0x0213ee90 local
+_ZGVtrailScale$3154 kind:bss addr:0x0213ee80 local
+@3157 kind:bss addr:0x0213ee84 local
+trailScale$3154 kind:bss addr:0x0213ee90 local
 _ZTV5Sanbo kind:data(word[69]) addr:0x0213ebfc
 _ZTV6FSnake kind:data(word[69]) addr:0x0213ed50

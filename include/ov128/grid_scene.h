@@ -198,7 +198,10 @@ public:
     /* 2dde */ u8 mCellValues[36];
     /* 2e02 */ u8 mTargetValues[36];
     /* 2e26 */ u8 mIsCellVisible[36];
-    /* 2e4a */ u8 mUnk_2e4a[36];
+    /* 2e4a */ union {
+        u8 mIsFastFlip[36];
+        u8 mIsBelowCellHandled[36];
+    };
     /* 2e6e */ u8 mScrambleCells[32];
     /* 2e8e */ u8 mTouchedCells[16];
     /* 2e9e */ u8 mScrambleCellCount;

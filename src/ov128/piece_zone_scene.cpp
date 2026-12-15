@@ -1312,7 +1312,7 @@ void PieceZoneScene::StartEntranceActor(s32 actorIndex) {
 void PieceZoneScene::ClearEntranceActorFlags() {
     for (s32 actorIndex = 0; actorIndex < 2; actorIndex++) {
         mEntranceActors[actorIndex].mIsActive = 0;
-        mEntranceActors[actorIndex].mUnk_0e = 0;
+        mEntranceActors[actorIndex].mIsShown = 0;
     }
 }
 
@@ -1322,9 +1322,9 @@ void PieceZoneScene::SetupEntranceActors() {
         mEntranceActors[actorIndex].mState = PIECE_ZONE_ACTOR_STATE_CLEAR_COUNTER;
         mEntranceActors[actorIndex].mPosX = gEntranceActorX[actorIndex] << 12;
         mEntranceActors[actorIndex].mPosY = gEntranceActorY[actorIndex] << 12;
-        mEntranceActors[actorIndex].mUnk_0f = 0;
+        mEntranceActors[actorIndex].mFrameIndex = 0;
         mEntranceActors[actorIndex].mCounter = 0;
-        mEntranceActors[actorIndex].mUnk_0e = 1;
+        mEntranceActors[actorIndex].mIsShown = 1;
     }
 }
 
@@ -1344,14 +1344,15 @@ void PieceZoneScene::AdvanceEntranceFrameUp(s32 actorIndex) {
     mEntranceActors[actorIndex].mCounter++;
     if (mEntranceActors[actorIndex].mCounter >= 5) {
         mEntranceActors[actorIndex].mCounter = 0;
-        mEntranceActors[actorIndex].mUnk_0f++;
-        if (actorIndex == 0 && (mEntranceActors[actorIndex].mUnk_0f == 2 || mEntranceActors[actorIndex].mUnk_0f == 4)) {
+        mEntranceActors[actorIndex].mFrameIndex++;
+        if (actorIndex == 0 &&
+            (mEntranceActors[actorIndex].mFrameIndex == 2 || mEntranceActors[actorIndex].mFrameIndex == 4)) {
             mCycleActors[0].mPosY += 0x8000;
         }
-        if (mEntranceActors[actorIndex].mUnk_0f == 3 && actorIndex == 1) {
+        if (mEntranceActors[actorIndex].mFrameIndex == 3 && actorIndex == 1) {
             StartCycleActor(actorIndex);
         }
-        if (mEntranceActors[actorIndex].mUnk_0f >= 4) {
+        if (mEntranceActors[actorIndex].mFrameIndex >= 4) {
             mEntranceActors[actorIndex].mState = PIECE_ZONE_ACTOR_STATE_FRAME_UP_HELD;
         }
     }
@@ -1360,11 +1361,11 @@ void PieceZoneScene::AdvanceEntranceFrameUp(s32 actorIndex) {
 void PieceZoneScene::NopEntranceActorStateHandler(s32 actorIndex) {}
 
 void PieceZoneScene::AdvanceEntranceFrameDown(s32 actorIndex) {
-    if (mEntranceActors[actorIndex].mUnk_0f != 0) {
+    if (mEntranceActors[actorIndex].mFrameIndex != 0) {
         mEntranceActors[actorIndex].mCounter++;
         if (mEntranceActors[actorIndex].mCounter >= 3) {
             mEntranceActors[actorIndex].mCounter = 0;
-            mEntranceActors[actorIndex].mUnk_0f--;
+            mEntranceActors[actorIndex].mFrameIndex--;
         }
     } else {
         mEntranceActors[actorIndex].mState = PIECE_ZONE_ACTOR_STATE_CLEAR_COUNTER;
@@ -1373,10 +1374,10 @@ void PieceZoneScene::AdvanceEntranceFrameDown(s32 actorIndex) {
 
 void PieceZoneScene::DrawEntranceActors() {
     for (s32 actorIndex = 0; actorIndex < 2; actorIndex++) {
-        if (mEntranceActors[actorIndex].mUnk_0e != 0) {
+        if (mEntranceActors[actorIndex].mIsShown != 0) {
             s32 drawX = mEntranceActors[actorIndex].mPosX >> 12;
             s32 drawY = mEntranceActors[actorIndex].mPosY >> 12;
-            u8 frameIndex = mEntranceActors[actorIndex].mUnk_0f;
+            u8 frameIndex = mEntranceActors[actorIndex].mFrameIndex;
             DrawEntriesOnLower(actorIndex == 0 ? gEvenActorImages[frameIndex] : gOddActorImages[frameIndex], drawX,
                                drawY, -1, 2);
         }
@@ -1386,7 +1387,7 @@ void PieceZoneScene::DrawEntranceActors() {
 void PieceZoneScene::ClearZoneActorFlags() {
     for (s32 actorIndex = 0; actorIndex < 2; actorIndex++) {
         mZoneActors[actorIndex].mIsActive = 0;
-        mZoneActors[actorIndex].mUnk_0e = 0;
+        mZoneActors[actorIndex].mIsShown = 0;
     }
 }
 
@@ -1407,10 +1408,10 @@ void PieceZoneScene::SetupZoneActors() {
     for (s32 actorIndex = 0; actorIndex < 2; actorIndex++) {
         mZoneActors[actorIndex].mIsActive = 1;
         mZoneActors[actorIndex].mState = PIECE_ZONE_ACTOR_STATE_CLEAR_COUNTER;
-        mZoneActors[actorIndex].mUnk_0e = 1;
+        mZoneActors[actorIndex].mIsShown = 1;
         mZoneActors[actorIndex].mPosX = gZoneActorX[actorIndex] << 12;
         mZoneActors[actorIndex].mPosY = gZoneActorY[actorIndex] << 12;
-        mZoneActors[actorIndex].mUnk_0f = 0;
+        mZoneActors[actorIndex].mFrameIndex = 0;
         mZoneActors[actorIndex].mCounter = 0;
     }
 }
@@ -1431,8 +1432,8 @@ void PieceZoneScene::AdvanceZoneFrameUpThenHold(s32 actorIndex) {
     mZoneActors[actorIndex].mCounter++;
     if (mZoneActors[actorIndex].mCounter >= 5) {
         mZoneActors[actorIndex].mCounter = 0;
-        mZoneActors[actorIndex].mUnk_0f++;
-        if (mZoneActors[actorIndex].mUnk_0f >= 4) {
+        mZoneActors[actorIndex].mFrameIndex++;
+        if (mZoneActors[actorIndex].mFrameIndex >= 4) {
             mZoneActors[actorIndex].mState = PIECE_ZONE_ACTOR_STATE_FRAME_UP_HELD;
             mZoneActors[actorIndex].mCounter = 32;
         }
@@ -1451,11 +1452,11 @@ void PieceZoneScene::AdvanceZoneHoldCounterDown(s32 actorIndex) {
 }
 
 void PieceZoneScene::AdvanceZoneFrameDown(s32 actorIndex) {
-    if (mZoneActors[actorIndex].mUnk_0f != 0) {
+    if (mZoneActors[actorIndex].mFrameIndex != 0) {
         mZoneActors[actorIndex].mCounter++;
         if (mZoneActors[actorIndex].mCounter >= 4) {
             mZoneActors[actorIndex].mCounter = 0;
-            mZoneActors[actorIndex].mUnk_0f--;
+            mZoneActors[actorIndex].mFrameIndex--;
         }
     } else {
         mZoneActors[actorIndex].mState = PIECE_ZONE_ACTOR_STATE_CLEAR_COUNTER;
@@ -1466,7 +1467,7 @@ void PieceZoneScene::DrawZoneActors() {
     for (s32 actorIndex = 0; actorIndex < 2; actorIndex++) {
         s32 drawX = mZoneActors[actorIndex].mPosX >> 12;
         s32 drawY = mZoneActors[actorIndex].mPosY >> 12;
-        s32 entryTableIndex = mZoneActors[actorIndex].mUnk_0f;
+        s32 entryTableIndex = mZoneActors[actorIndex].mFrameIndex;
         if (actorIndex != 0) {
             entryTableIndex += 5;
         }
@@ -1476,14 +1477,14 @@ void PieceZoneScene::DrawZoneActors() {
 
 void PieceZoneScene::ClearTopActorFlags() {
     mTopActor[0].mIsActive = 0;
-    mTopActor[0].mUnk_0f = 0;
+    mTopActor[0].mIsTopShown = 0;
 }
 
 void PieceZoneScene::SetupTopActor() {
     mTopActor[0].mIsActive = 1;
     mTopActor[0].mState = PIECE_ZONE_ACTOR_STATE_CLEAR_COUNTER;
-    mTopActor[0].mUnk_0e = 0;
-    mTopActor[0].mUnk_0f = 1;
+    mTopActor[0].mTopFrameIndex = 0;
+    mTopActor[0].mIsTopShown = 1;
     mTopActor[0].mCounter = 0;
     mTopActor[0].mPosX = 0x80000;
     mTopActor[0].mPosY = 0x8000;
@@ -1500,17 +1501,17 @@ void PieceZoneScene::ClearTopActorCounter(s32 actorIndex) {
 }
 
 void PieceZoneScene::AdvanceTopFrameUp(s32 actorIndex) {
-    if (mTopActor[actorIndex].mUnk_0e >= 4) {
-        mTopActor[actorIndex].mUnk_0e = 4;
+    if (mTopActor[actorIndex].mTopFrameIndex >= 4) {
+        mTopActor[actorIndex].mTopFrameIndex = 4;
         mTopActor[actorIndex].mState = PIECE_ZONE_ACTOR_STATE_FRAME_UP_HELD;
         return;
     }
     mTopActor[actorIndex].mCounter++;
     if (mTopActor[actorIndex].mCounter >= 3) {
         mTopActor[actorIndex].mCounter = 0;
-        mTopActor[actorIndex].mUnk_0e++;
-        if (mTopActor[actorIndex].mUnk_0e >= 4) {
-            mTopActor[actorIndex].mUnk_0e = 4;
+        mTopActor[actorIndex].mTopFrameIndex++;
+        if (mTopActor[actorIndex].mTopFrameIndex >= 4) {
+            mTopActor[actorIndex].mTopFrameIndex = 4;
             mTopActor[actorIndex].mState = PIECE_ZONE_ACTOR_STATE_FRAME_UP_HELD;
         }
     }
@@ -1519,11 +1520,11 @@ void PieceZoneScene::AdvanceTopFrameUp(s32 actorIndex) {
 void PieceZoneScene::NopTopActorStateHandler(s32 actorIndex) {}
 
 void PieceZoneScene::AdvanceTopFrameDown(s32 actorIndex) {
-    if (mTopActor[actorIndex].mUnk_0e != 0) {
+    if (mTopActor[actorIndex].mTopFrameIndex != 0) {
         mTopActor[actorIndex].mCounter++;
         if (mTopActor[actorIndex].mCounter >= 3) {
             mTopActor[actorIndex].mCounter = 0;
-            mTopActor[actorIndex].mUnk_0e--;
+            mTopActor[actorIndex].mTopFrameIndex--;
         }
     } else {
         mTopActor[actorIndex].mState = PIECE_ZONE_ACTOR_STATE_CLEAR_COUNTER;
@@ -1531,9 +1532,9 @@ void PieceZoneScene::AdvanceTopFrameDown(s32 actorIndex) {
 }
 
 void PieceZoneScene::DrawTopActor() {
-    if (mTopActor[0].mUnk_0f != 0) {
-        DrawEntriesOnUpper(gEvenActorImages[mTopActor[0].mUnk_0e], mTopActor[0].mPosX >> 12, mTopActor[0].mPosY >> 12,
-                           -1, 2);
+    if (mTopActor[0].mIsTopShown != 0) {
+        DrawEntriesOnUpper(gEvenActorImages[mTopActor[0].mTopFrameIndex], mTopActor[0].mPosX >> 12,
+                           mTopActor[0].mPosY >> 12, -1, 2);
     }
 }
 
@@ -1564,7 +1565,7 @@ void PieceZoneScene::StartCycleActor(s32 actorIndex) {
     mCycleActors[actorIndex].mPosX = 0x80000;
     mCycleActors[actorIndex].mPosY = gCycleActorY[actorIndex] << 12;
     mCycleActors[actorIndex].mCounter = 0;
-    mCycleActors[actorIndex].mUnk_0e = 0;
+    mCycleActors[actorIndex].mCycleFrameIndex = 0;
 }
 
 void PieceZoneScene::AdvanceCycleActors() {
@@ -1573,8 +1574,8 @@ void PieceZoneScene::AdvanceCycleActors() {
             mCycleActors[actorIndex].mCounter++;
             if (mCycleActors[actorIndex].mCounter >= 4) {
                 mCycleActors[actorIndex].mCounter = 0;
-                mCycleActors[actorIndex].mUnk_0e++;
-                mCycleActors[actorIndex].mUnk_0e &= 3;
+                mCycleActors[actorIndex].mCycleFrameIndex++;
+                mCycleActors[actorIndex].mCycleFrameIndex &= 3;
             }
         }
     }
@@ -1585,7 +1586,7 @@ void PieceZoneScene::DrawCycleActors() {
         if (mCycleActors[actorIndex].mIsActive != 0) {
             s32 drawX = mCycleActors[actorIndex].mPosX >> 12;
             s32 drawY = mCycleActors[actorIndex].mPosY >> 12;
-            u8 frameIndex = mCycleActors[actorIndex].mUnk_0e;
+            u8 frameIndex = mCycleActors[actorIndex].mCycleFrameIndex;
             DrawEntriesOnLower(actorIndex != 0 ? gOddCycleActorFrames[frameIndex] : gEvenCycleActorFrames[frameIndex],
                                drawX, drawY, -1, 1);
         }

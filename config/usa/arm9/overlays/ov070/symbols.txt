@@ -50,28 +50,28 @@ _Z20LoadKeronpaBodyFilesv kind:function(arm,size=0x34) addr:0x021773cc
 _Z17CreateKeronpaBodyv kind:function(arm,size=0x44) addr:0x02177400
 gKeronpaColliderParams kind:data(word[7]) addr:0x02177444
 gKeronpaBodyColliderParams kind:data(any) addr:0x02177460
-@3366 kind:data(any) addr:0x02177480 local
+@3376 kind:data(any) addr:0x02177480 local
 gKeronpaCreatorRecord kind:data(any) addr:0x02177488 ambiguous
-@3447 kind:data(any) addr:0x021775a8 local
-@3651 kind:data(any) addr:0x021775b0 local
-@3658 kind:data(any) addr:0x021775b8 local
-@3630 kind:data(any) addr:0x021775c0 local
-@3665 kind:data(any) addr:0x021775c8 local
-@3596 kind:data(any) addr:0x021775d0 local
-@3316 kind:data(any) addr:0x021775d8 local
-@3644 kind:data(any) addr:0x021775e0 local
-@3637 kind:data(any) addr:0x021775e8 local
-@3589 kind:data(any) addr:0x021775f0 local
-@3534 kind:data(any) addr:0x021775f8 local
-@3527 kind:data(any) addr:0x02177600 local
-@3510 kind:data(any) addr:0x02177608 local
-@3623 kind:data(any) addr:0x02177610 local
-@3453 kind:data(any) addr:0x02177618 local
+@3457 kind:data(any) addr:0x021775a8 local
+@3661 kind:data(any) addr:0x021775b0 local
+@3668 kind:data(any) addr:0x021775b8 local
+@3640 kind:data(any) addr:0x021775c0 local
+@3675 kind:data(any) addr:0x021775c8 local
+@3606 kind:data(any) addr:0x021775d0 local
+@3326 kind:data(any) addr:0x021775d8 local
+@3654 kind:data(any) addr:0x021775e0 local
+@3647 kind:data(any) addr:0x021775e8 local
+@3599 kind:data(any) addr:0x021775f0 local
+@3544 kind:data(any) addr:0x021775f8 local
+@3537 kind:data(any) addr:0x02177600 local
+@3520 kind:data(any) addr:0x02177608 local
+@3633 kind:data(any) addr:0x02177610 local
+@3463 kind:data(any) addr:0x02177618 local
 gKeronpaRecord kind:data(any) addr:0x02177620 ambiguous
 gKeronpaBodyRecord kind:data(any) addr:0x02177740 ambiguous
-_ZGVsegmentScale$3554 kind:bss addr:0x02177860 local
-@3557 kind:bss addr:0x02177864 local
-segmentScale$3554 kind:bss addr:0x02177870 local
+_ZGVsegmentScale$3564 kind:bss addr:0x02177860 local
+@3567 kind:bss addr:0x02177864 local
+segmentScale$3564 kind:bss addr:0x02177870 local
 _ZTV14KeronpaCreator kind:data(word[69]) addr:0x02177494
 _ZTV7Keronpa kind:data(word[69]) addr:0x0217762c
 _ZTV11KeronpaBody kind:data(any) addr:0x0217774c

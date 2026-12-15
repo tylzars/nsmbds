@@ -62,7 +62,11 @@ public:
     /* 6a4 */ u8 pad_6a4[4];
     /* 6a8 */ s32 mGravity;
     /* 6ac */ s32 mTimer;
-    /* 6b0 */ s32 mUnk_6b0;
+    /* 6b0 */ union {
+        s32 mEdaDelayTimer;
+        s32 mHoldTimer;
+        s32 mScaleStepCount;
+    };
     /* 6b4 */ s32 mSwayOffset;
     /* 6b8 */ MominokiFn mCurrentFunc;
     /* 6c0 */ s16 mCurrentFuncStep;

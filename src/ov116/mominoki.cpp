@@ -244,11 +244,11 @@ BOOL Mominoki::AdvanceFallState(s32 funcArgument) {
         mRotation.mAngleZ = 0;
         mVelocity.y = 0;
         mGravity = 0x300;
-        mUnk_6b0 = 14;
+        mEdaDelayTimer = 14;
         mEdaAngleZUnits = 0;
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
-        if (mUnk_6b0 == 0) {
+        if (mEdaDelayTimer == 0) {
             if (mEdaAngleZUnits < 13) {
                 mEdaAngleZUnits += 3;
                 if (mIsMirrored == 0) {
@@ -287,7 +287,7 @@ BOOL Mominoki::AdvanceFallState(s32 funcArgument) {
                 mTimer--;
             }
         } else {
-            mUnk_6b0--;
+            mEdaDelayTimer--;
         }
         if (mRotation.mAngleZ != 0) {
             if (mIsMirrored == 0) {
@@ -377,7 +377,7 @@ BOOL Mominoki::AdvanceShrinkYukiState(s32 funcArgument) {
         }
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
-        if (mUnk_6b0 == 0) {
+        if (mEdaDelayTimer == 0) {
             if (mEdaAngleZUnits < 13) {
                 mEdaAngleZUnits += 3;
                 if (mIsMirrored == 0) {
@@ -416,7 +416,7 @@ BOOL Mominoki::AdvanceShrinkYukiState(s32 funcArgument) {
                 mTimer--;
             }
         } else {
-            mUnk_6b0--;
+            mEdaDelayTimer--;
         }
         if (mScale.y > 0) {
             mScale.y -= 0x800;
@@ -435,9 +435,9 @@ BOOL Mominoki::AdvanceShrinkYukiState(s32 funcArgument) {
 BOOL Mominoki::AdvanceHoldThenNoYuki(s32 funcArgument) {
     if (mCurrentFuncStep == FUNC_STEP_ENTER) {
         if (mContactPlayer != NULL) {
-            mUnk_6b0 = 0;
+            mScaleStepCount = 0;
         } else {
-            mUnk_6b0 = 0xa0;
+            mHoldTimer = 0xa0;
         }
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != FUNC_STEP_EXIT) {
@@ -471,7 +471,7 @@ BOOL Mominoki::AdvanceHoldThenNoYuki(s32 funcArgument) {
             }
             mTimer--;
         }
-        if (mContactPlayer == NULL && mUnk_6b0 < 70 && mLandedYukiScale.y > 0) {
+        if (mContactPlayer == NULL && mHoldTimer < 70 && mLandedYukiScale.y > 0) {
             mLandedYukiScale.y -= 0x40;
             if (mLandedYukiScale.y < 0) {
                 mLandedYukiScale.y = 0;
@@ -483,23 +483,23 @@ BOOL Mominoki::AdvanceHoldThenNoYuki(s32 funcArgument) {
                 CreateEmitterAt(150, &emitterPos);
                 CreateEmitterAt(151, &emitterPos);
                 SetCurrentFunc(&Mominoki::AdvanceNoYukiState, 0);
-            } else if (mUnk_6b0 == 0) {
+            } else if (mScaleStepCount == 0) {
                 if ((mContactPlayer)->GetPressedDirectionJumpRunBits() != 0) {
-                    mUnk_6b0 = 1;
+                    mScaleStepCount = 1;
                 }
             } else {
-                if (mUnk_6b0 < 3) {
-                    mLandedYukiScale.y += mUnk_6b0 * 0xc0;
+                if (mScaleStepCount < 3) {
+                    mLandedYukiScale.y += mScaleStepCount * 0xc0;
                 } else {
-                    mLandedYukiScale.y -= (mUnk_6b0 - 3) * 0xc0;
+                    mLandedYukiScale.y -= (mScaleStepCount - 3) * 0xc0;
                 }
-                mUnk_6b0++;
-                if (mUnk_6b0 >= 6) {
-                    mUnk_6b0 = 0;
+                mScaleStepCount++;
+                if (mScaleStepCount >= 6) {
+                    mScaleStepCount = 0;
                 }
             }
-        } else if (mUnk_6b0 != 0) {
-            mUnk_6b0--;
+        } else if (mHoldTimer != 0) {
+            mHoldTimer--;
         } else {
             SetCurrentFunc(&Mominoki::AdvanceNoYukiState, 0);
         }

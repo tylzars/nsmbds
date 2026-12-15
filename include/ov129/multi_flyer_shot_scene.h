@@ -107,8 +107,14 @@ struct FlyerShotParticle {
     /* 0c */ u16 mImageShownFrames;
     /* 0e */ u16 mAngle;
     /* 10 */ u8 mIsActive;
-    /* 11 */ u8 mUnk_11;
-    /* 12 */ u8 mUnk_12;
+    /* 11 */ union {
+        u8 mImageVariant;
+        u8 mIsSparkShown;
+    };
+    /* 12 */ union {
+        u8 mIsPuffShown;
+        u8 mImageIndex;
+    };
     /* 13 */ u8 mSequenceIndex;
 };
 

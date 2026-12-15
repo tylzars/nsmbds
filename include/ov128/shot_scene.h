@@ -152,7 +152,10 @@ struct Mover {
     /* 10 */ u16 mImageShownFrames;
     /* 12 */ u8 mUnk_12;
     /* 13 */ u8 mState;
-    /* 14 */ u8 mUnk_14;
+    /* 14 */ union {
+        u8 mIsEndless;
+        u8 mTurnPhase;
+    };
     /* 15 */ u8 mImageIndex;
     /* 16 */ u8 mSequenceIndex;
     /* 17 */ u8 mIsActive;

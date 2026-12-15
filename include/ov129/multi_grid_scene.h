@@ -273,10 +273,10 @@ public:
     /* e5e */ u8 mCellValues[36];
     /* e82 */ u8 mTargetValues[36];
     /* ea6 */ u8 mIsCellVisible[36];
-    // MultiGridScene.mUnk_eca: cleared by AdvanceCellNoneState and ResetRoundState; set to 1 by AdvanceCellSlide and by
-    // UndoNextTouchOrEnterTouchState; AdvanceCellFlip steps the image every 4 frames while it is non-zero and every 8
-    // otherwise, and AdvanceCellSlide skips its check of the row below while it is non-zero.
-    /* eca */ u8 mUnk_eca[36];
+    /* eca */ union {
+        u8 mIsFastFlip[36];
+        u8 mIsBelowCellHandled[36];
+    };
     /* eee */ u8 mCellOwnerNumbers[36];
     /* f12 */ u8 mScrambleCells[32];
     /* f32 */ u8 mTouchedCells[16];

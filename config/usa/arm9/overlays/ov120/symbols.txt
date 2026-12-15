@@ -40,7 +40,7 @@ _Z21CreateITestKuiKind219v kind:function(arm,size=0x54) addr:0x0218d9dc
 _Z21CreateITestKuiKind218v kind:function(arm,size=0x54) addr:0x0218da30
 _Z21CreateITestKuiKind217v kind:function(arm,size=0x54) addr:0x0218da84
 _Z21CreateITestKuiKind216v kind:function(arm,size=0x54) addr:0x0218dad8
-__arraydtor$4101 kind:function(arm,size=0x24) addr:0x0218db2c local
+__arraydtor$4111 kind:function(arm,size=0x24) addr:0x0218db2c local
 gITestKuiCase0SecondColliderParams kind:data(any) addr:0x0218db50
 gITestKuiCase1FirstColliderParams kind:data(any) addr:0x0218db6c
 gITestKuiCase1SecondColliderParams kind:data(any) addr:0x0218db88
@@ -50,18 +50,18 @@ gITestKuiCase0FirstColliderParams kind:data(any) addr:0x0218dbdc
 gITestKuiCase3FirstColliderParams kind:data(any) addr:0x0218dbf8
 gITestKuiCase3SecondColliderParams kind:data(any) addr:0x0218dc14
 gShortEaseTable kind:data(any) addr:0x0218dc30
-@3838 kind:data(any) addr:0x0218dc68 local
+@3848 kind:data(any) addr:0x0218dc68 local
 gMediumEaseTable kind:data(any) addr:0x0218dca8
 gLongEaseTable kind:data(any) addr:0x0218dd08
 __sinit_i_test_kui.cpp kind:function(arm,size=0x50) addr:0x0218dde8 local
 .p__sinit_i_test_kui.cpp kind:data(word) addr:0x0218de38 local
 gLastUpdateStamp kind:data(any) addr:0x0218de40
-@4028 kind:data(any) addr:0x0218de44 local
-@4024 kind:data(any) addr:0x0218de4c local
-@4017 kind:data(any) addr:0x0218de54 local
-@4019 kind:data(any) addr:0x0218de5c local
-@4015 kind:data(any) addr:0x0218de64 local
-@4026 kind:data(any) addr:0x0218de6c local
+@4038 kind:data(any) addr:0x0218de44 local
+@4034 kind:data(any) addr:0x0218de4c local
+@4027 kind:data(any) addr:0x0218de54 local
+@4029 kind:data(any) addr:0x0218de5c local
+@4025 kind:data(any) addr:0x0218de64 local
+@4036 kind:data(any) addr:0x0218de6c local
 gKindRecord222 kind:data(any) addr:0x0218de74 ambiguous
 gKindRecord223 kind:data(any) addr:0x0218de80
 gKindRecord221 kind:data(any) addr:0x0218de8c
@@ -70,11 +70,11 @@ gKindRecord217 kind:data(any) addr:0x0218dea4 ambiguous
 gKindRecord218 kind:data(any) addr:0x0218deb0 ambiguous
 gKindRecord219 kind:data(any) addr:0x0218debc ambiguous
 gKindRecord216 kind:data(any) addr:0x0218dec8 ambiguous
-fallingCurves$4022 kind:data(any) addr:0x0218ded4 local
-risingCurves$4013 kind:data(any) addr:0x0218def8 local
+fallingCurves$4032 kind:data(any) addr:0x0218ded4 local
+risingCurves$4023 kind:data(any) addr:0x0218def8 local
 _ZTV8ITestKui kind:data(word[69]) addr:0x0218df1c
 gIsSoundStarted kind:bss(size=0x1) addr:0x0218e040
-_ZGVfallingCurves$4022 kind:bss addr:0x0218e044 local
-_ZGVrisingCurves$4013 kind:bss addr:0x0218e048 local
-@4102 kind:bss addr:0x0218e04c local
+_ZGVfallingCurves$4032 kind:bss addr:0x0218e044 local
+_ZGVrisingCurves$4023 kind:bss addr:0x0218e048 local
+@4112 kind:bss addr:0x0218e04c local
 gGroups kind:bss(size=0xa8) addr:0x0218e058

@@ -54,8 +54,8 @@ gWCannonFinalNodeAngleXTable kind:data(any) addr:0x0217f938
 gWCannonColliderParams kind:data(any) addr:0x0217f93c
 __sinit_w_cannon.cpp kind:function(arm,size=0xd0) addr:0x0217f958 local
 .p__sinit_w_cannon.cpp kind:data(word) addr:0x0217fa28 local
-@3117 kind:data(any) addr:0x0217fa40 local
-@3096 kind:data(any) addr:0x0217fa48 local
+@3127 kind:data(any) addr:0x0217fa40 local
+@3106 kind:data(any) addr:0x0217fa48 local
 gFallingQuadPlatformRecord kind:data(any) addr:0x0217fa50 ambiguous
 @2612 kind:data(any) addr:0x0217fb70 local
 @2635 kind:data(any) addr:0x0217fb78 local
@@ -64,12 +64,12 @@ gFallingQuadPlatformRecord kind:data(any) addr:0x0217fa50 ambiguous
 @2564 kind:data(any) addr:0x0217fb90 local
 @2556 kind:data(any) addr:0x0217fb98 local
 gSeesawRecord kind:data(any) addr:0x0217fba0 ambiguous
-@3895 kind:data(any) addr:0x0217fcc0 local
-@3889 kind:data(any) addr:0x0217fcc8 local
-@3888 kind:data(any) addr:0x0217fcd0 local
-@3887 kind:data(any) addr:0x0217fcd8 local
-@3881 kind:data(any) addr:0x0217fce0 local
-@3879 kind:data(any) addr:0x0217fce8 local
+@3905 kind:data(any) addr:0x0217fcc0 local
+@3899 kind:data(any) addr:0x0217fcc8 local
+@3898 kind:data(any) addr:0x0217fcd0 local
+@3897 kind:data(any) addr:0x0217fcd8 local
+@3891 kind:data(any) addr:0x0217fce0 local
+@3889 kind:data(any) addr:0x0217fce8 local
 gWCannonRecord kind:data(any) addr:0x0217fcf0 ambiguous
 gWCannonBoundsRecord kind:data(any) addr:0x0217fcfc
 gWCannonNodeAngleToLimitFuncEntry kind:bss addr:0x0217fe40

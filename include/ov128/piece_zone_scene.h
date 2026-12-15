@@ -22,8 +22,15 @@ typedef struct PieceZoneActor {
     /* 0a */ u8 pad_0a[0x2];
     /* 0c */ u8 mState;
     /* 0d */ u8 mIsActive;
-    /* 0e */ u8 mUnk_0e;
-    /* 0f */ u8 mUnk_0f;
+    /* 0e */ union {
+        u8 mIsShown;
+        u8 mTopFrameIndex;
+        u8 mCycleFrameIndex;
+    };
+    /* 0f */ union {
+        u8 mFrameIndex;
+        u8 mIsTopShown;
+    };
 } PieceZoneActor;
 
 #define PIECE_ZONE_PIECE_STATE_TIMER_THEN_SHOW 0
