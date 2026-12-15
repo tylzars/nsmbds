@@ -77,8 +77,8 @@ void NNS_G3dMdlSetMdlPolygonModeAll(NNSG3dResMdl *mdl, u32 polyMode) {
 extern void (*NNS_G3dSendTexSRT_FuncArray[])(Unk02059950T *a);
 extern void *(*gAllocTextureVramKeyFunc)(u32 a, u32 b, u32 c);
 extern void *(*gAllocPaletteVramKeyFunc)(u32 a, u32 b, u32 c);
-extern void (*data_02085344)(void *a);
-extern void (*data_0208533c)(void *a);
+extern void (*NNS_GfdDefaultFuncFreePlttVram)(void *a);
+extern void (*NNS_GfdDefaultFuncFreeTexVram)(void *a);
 
 void NNS_G3dMdlSetMdlPolygonIDAll(NNSG3dResMdl *mdl, u32 polygonId) {
     u32 i;
@@ -176,9 +176,9 @@ BOOL NNS_G3dResDefaultSetup(u32 *file) {
                     vl = 0;
                 }
                 if (!fb || !f9 || !f8) {
-                    data_02085344((void *) vl);
-                    data_0208533c((void *) v6);
-                    data_0208533c((void *) v7);
+                    NNS_GfdDefaultFuncFreePlttVram((void *) vl);
+                    NNS_GfdDefaultFuncFreeTexVram((void *) v6);
+                    NNS_GfdDefaultFuncFreeTexVram((void *) v7);
                     return 0;
                 }
                 NNS_G3dTexSetTexKey(tex, v7, v6);

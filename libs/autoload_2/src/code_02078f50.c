@@ -22,7 +22,7 @@ u16 mbi_life_table_no __attribute__((aligned(4))) = 0xffff;
 u16 mbi_life_mp __attribute__((aligned(4))) = 0x28;
 u16 mbi_life_cam __attribute__((aligned(4))) = 0x28;
 u16 mbi_life_frame __attribute__((aligned(4))) = 0xffff;
-u16 *data_02085764 = data_0208576c;
+u16 *gMultibootGameNameCursor = data_0208576c;
 
 void MBi_ChildCallback(WirelessMessage *result) {
     Unk02078f50 *b;
@@ -214,7 +214,7 @@ void MBi_ChildCallback(WirelessMessage *result) {
                 return;
             }
             b->mUnk_50d = 0;
-            data_0209804c->mUnk_1316 = 0;
+            mbc->mUnk_1316 = 0;
             b->mUnk_51c(17, result);
             return;
         case 21:

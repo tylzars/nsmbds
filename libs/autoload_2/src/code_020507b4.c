@@ -12,7 +12,7 @@
 #include "code_01ffbc3c.h"
 #include "autoload_2/sine_table.h"
 
-void (*data_02085324[2])(s32 a, s32 b, s32 c, s32 d) = {SPLUtil_DrawXYPlane, SPLUtil_DrawXZPlane};
+void (*gSplPlaneDrawFunctions[2])(s32 a, s32 b, s32 c, s32 d) = {SPLUtil_DrawXYPlane, SPLUtil_DrawXZPlane};
 void (*data_0208532c[3])(s32 a, s32 b, MtxFx43 *c) = {SPLUtil_RotateY, SPLUtil_RotateXYZ,
                                                       (void (*)(s32, s32, MtxFx43 *)) func_02053484};
 
@@ -94,7 +94,7 @@ void SPLDraw_Polygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
     d = mgr->mUnk_40->mUnk_76;
     reg_G3_COLOR = (u16) (((c & 0x1f) * (d & 0x1f) >> 5) | (((c & 0x3e0) * (d & 0x3e0) >> 15) << 5) |
                           (((c & 0x7c00) * (d & 0x7c00) >> 25) << 10));
-    data_02085324[mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_b19](mgr->mUnk_40->mUnk_7c, mgr->mUnk_40->mUnk_7e,
+    gSplPlaneDrawFunctions[mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_b19](mgr->mUnk_40->mUnk_7c, mgr->mUnk_40->mUnk_7e,
                                                                     mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_54,
                                                                     mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_56);
 }
@@ -161,7 +161,7 @@ void SPLDraw_Child_Polygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
     d = mgr->mUnk_40->mUnk_76;
     reg_G3_COLOR = (u16) (((c & 0x1f) * (d & 0x1f) >> 5) | (((c & 0x3e0) * (d & 0x3e0) >> 15) << 5) |
                           (((c & 0x7c00) * (d & 0x7c00) >> 25) << 10));
-    data_02085324[mgr->mUnk_40->mUnk_20->mUnk_14->mUnk_0d](mgr->mUnk_40->mUnk_80, mgr->mUnk_40->mUnk_82, 0, 0);
+    gSplPlaneDrawFunctions[mgr->mUnk_40->mUnk_20->mUnk_14->mUnk_0d](mgr->mUnk_40->mUnk_80, mgr->mUnk_40->mUnk_82, 0, 0);
 }
 
 void SPLDraw_DirectionalPolygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
@@ -260,7 +260,7 @@ void SPLDraw_DirectionalPolygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
     d = mgr->mUnk_40->mUnk_76;
     reg_G3_COLOR = (u16) (((c & 0x1f) * (d & 0x1f) >> 5) | (((c & 0x3e0) * (d & 0x3e0) >> 15) << 5) |
                           (((c & 0x7c00) * (d & 0x7c00) >> 25) << 10));
-    data_02085324[mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_b19](mgr->mUnk_40->mUnk_7c, mgr->mUnk_40->mUnk_7e,
+    gSplPlaneDrawFunctions[mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_00.mUnk_b19](mgr->mUnk_40->mUnk_7c, mgr->mUnk_40->mUnk_7e,
                                                                     mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_54,
                                                                     mgr->mUnk_40->mUnk_20->mUnk_00->mUnk_56);
 }
@@ -361,7 +361,7 @@ void SPLDraw_Child_DirectionalPolygon(SPLManager *mgr, Unk0204f4e0P *ptcl) {
     d = mgr->mUnk_40->mUnk_76;
     reg_G3_COLOR = (u16) (((c & 0x1f) * (d & 0x1f) >> 5) | (((c & 0x3e0) * (d & 0x3e0) >> 15) << 5) |
                           (((c & 0x7c00) * (d & 0x7c00) >> 25) << 10));
-    data_02085324[mgr->mUnk_40->mUnk_20->mUnk_14->mUnk_0d](mgr->mUnk_40->mUnk_80, mgr->mUnk_40->mUnk_82, 0, 0);
+    gSplPlaneDrawFunctions[mgr->mUnk_40->mUnk_20->mUnk_14->mUnk_0d](mgr->mUnk_40->mUnk_80, mgr->mUnk_40->mUnk_82, 0, 0);
 }
 
 void SPLUtil_SetTexture(ParticleTexture *tex) {

@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-extern void (*data_020986b0[7])(s32);
+extern void (*gRaiseHandlers[7])(s32);

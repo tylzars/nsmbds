@@ -14,7 +14,7 @@ extern Unk02078f50 *p_mbi_param;
 
 #include "main/halt_with_registers.h"
 
-u32 data_02085768 = 1;
+u32 mbi_power_save_mode = 1;
 u16 data_0208576c[10] = {'m', 'u', 'l', 't', 'i', 'b', 'o', 'o', 't', 0};
 
 void MBi_ParentCallback(WirelessMessage *a) {
@@ -45,7 +45,7 @@ void MBi_ParentCallback(WirelessMessage *a) {
                 p_mbi_param->mUnk_51c(0x100, a);
                 return;
             }
-            MBi_CheckWmErrcode(8, WMi_StartParentEx((void (*)(void *)) MBi_ParentCallback, data_02085768));
+            MBi_CheckWmErrcode(8, WMi_StartParentEx((void (*)(void *)) MBi_ParentCallback, mbi_power_save_mode));
             return;
         case 8:
             if (a->mResultCode != 0) {
@@ -63,8 +63,8 @@ void MBi_ParentCallback(WirelessMessage *a) {
                     }
                     p_mbi_param->mUnk_52a |= 1 << a->mLength;
                     p_mbi_param->mUnk_51c(0, a);
-                    if (p_mbi_param->mUnk_528 == 0 && data_0209804c->mUnk_131c == 0) {
-                        data_0209804c->mUnk_131c = 1;
+                    if (p_mbi_param->mUnk_528 == 0 && mbc->mUnk_131c == 0) {
+                        mbc->mUnk_131c = 1;
                         MBi_CheckWmErrcode(14, WM_StartMPEx((void (*)(void *)) MBi_ParentCallback,
                                                             p_mbi_param->mUnk_504, p_mbi_param->mUnk_51a,
                                                             (u32) p_mbi_param->mUnk_40, p_mbi_param->mUnk_518,
@@ -93,7 +93,7 @@ void MBi_ParentCallback(WirelessMessage *a) {
                     return;
             }
         case 14:
-            data_0209804c->mUnk_131c = 0;
+            mbc->mUnk_131c = 0;
             switch (a->mState) {
                 case 10:
                     p_mbi_param->mUnk_528 = 1;
@@ -107,9 +107,9 @@ void MBi_ParentCallback(WirelessMessage *a) {
                     return;
             }
         case 15:
-            if (data_0209804c->mUnk_74c8 != 0) {
+            if (mbc->mUnk_74c8 != 0) {
                 for (c = 0, b = 0; b < 15; b++) {
-                    if (data_0209804c->mUnk_14e8[b] != 0) {
+                    if (mbc->mUnk_14e8[b] != 0) {
                         c++;
                         if (c >= 2) {
                             break;
@@ -132,7 +132,7 @@ void MBi_ParentCallback(WirelessMessage *a) {
             }
             return;
         case 1:
-            if (data_0209804c->mUnk_1320 == 0) {
+            if (mbc->mUnk_1320 == 0) {
                 if (a->mResultCode != 0) {
                     p_mbi_param->mUnk_526 = 0;
                     p_mbi_param->mUnk_51c(0x100, a);
@@ -152,7 +152,7 @@ void MBi_ParentCallback(WirelessMessage *a) {
                 return;
             }
             p_mbi_param->mUnk_50d = 0;
-            data_0209804c->mUnk_1316 = 0;
+            mbc->mUnk_1316 = 0;
             p_mbi_param->mUnk_51c(17, a);
             return;
         case 13:

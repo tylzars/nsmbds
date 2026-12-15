@@ -52,7 +52,7 @@ s32 MB_Init(u32 buffer, MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo) {
     s32 i;
     u16 *k;
     u16 *m;
-    if (data_0209804c != 0 && data_0209804c->mUnk_1316 != 0) {
+    if (mbc != 0 && mbc->mUnk_1316 != 0) {
         return 2;
     }
     f = (Unk02098048 *) (buffer + 31 & ~31);
@@ -63,7 +63,7 @@ s32 MB_Init(u32 buffer, MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo) {
     h = OS_DisableInterrupts();
     gDmaNo = dmaNo;
     p_mbi_param = f;
-    data_0209804c = g;
+    mbc = g;
     MIi_CpuClear32(0, f, 0x1e00);
     MIi_CpuClear16(0, g, 0x1340);
     m = f->mUnk_530;
@@ -73,10 +73,10 @@ s32 MB_Init(u32 buffer, MBUserInfo *user, u32 ggid, u32 tgid, u32 dmaNo) {
 
     k = f->mUnk_538;
     for (i = 0; i < 16; i++) {
-        if (*data_02085764 == 0) {
+        if (*gMultibootGameNameCursor == 0) {
             break;
         }
-        *(k++) = *(data_02085764++);
+        *(k++) = *(gMultibootGameNameCursor++);
     }
 
     MI_CpuCopy8(user, &g->mUnk_1300, 22);
@@ -142,7 +142,7 @@ s32 MBi_StartCommon(void) {
     p_mbi_param->mUnk_526 = 0;
     p_mbi_param->mUnk_538[8] = 0;
     MBi_SetMaxScanTime(10);
-    if (data_0209804c->mUnk_1320 == 0) {
+    if (mbc->mUnk_1320 == 0) {
         do {
             a = WM_Initialize(wmBuf, p_mbi_param->mUnk_508, gDmaNo);
         } while (a == 4);
@@ -167,20 +167,20 @@ s32 MBi_StartParentCore(u16 channel) {
 
     b = OS_DisableInterrupts();
     p_mbi_param->mUnk_032 = channel;
-    wmBuf = (void *) (((u32) data_0209804c + 0x7d1f) & ~31);
-    c = (u32) data_0209804c->mUnk_14e4;
-    MIi_CpuClear16(0, data_0209804c->mUnk_1340, 0x69c0);
+    wmBuf = (void *) (((u32) mbc + 0x7d1f) & ~31);
+    c = (u32) mbc->mUnk_14e4;
+    MIi_CpuClear16(0, mbc->mUnk_1340, 0x69c0);
     MB_CommSetParentStateCallback((void (*)(s32, s32, s32))(c));
-    data_0209804c->mUnk_1318 = p_mbi_param->mUnk_500 - 6;
+    mbc->mUnk_1318 = p_mbi_param->mUnk_500 - 6;
     MBi_SetChildMPMaxSize(p_mbi_param->mUnk_502);
-    MBi_SetParentPieceBuffer(&data_0209804c->mUnk_1538);
+    MBi_SetParentPieceBuffer(&mbc->mUnk_1538);
     for (i = 0; i < 15; i++) {
-        data_0209804c->mUnk_14e8[i] = 0;
-        data_0209804c->mUnk_1526[i] = -1;
+        mbc->mUnk_14e8[i] = 0;
+        mbc->mUnk_1526[i] = -1;
     }
-    data_0209804c->mUnk_1524 = 0;
-    MIi_CpuClear16(0, data_0209804c->mUnk_1788, 0x5d40);
-    MI_CpuFill8(data_0209804c->mUnk_1754, 0, 30);
+    mbc->mUnk_1524 = 0;
+    MIi_CpuClear16(0, mbc->mUnk_1788, 0x5d40);
+    MI_CpuFill8(mbc->mUnk_1754, 0, 30);
     p_mbi_param->mUnk_524 = 1;
     p_mbi_param->mUnk_51c = (void (*)(u32, void *)) MBi_CommParentCallback;
     p_mbi_param->mUnk_508 = MBi_ParentCallback;
@@ -191,12 +191,12 @@ s32 MBi_StartParentCore(u16 channel) {
     MB_InitSendGameInfoStatus();
     d = MBi_StartCommon();
     OS_RestoreInterrupts(b);
-    data_0209804c->mUnk_74c8 = PXI_IsCallbackReady(15, 1);
+    mbc->mUnk_74c8 = PXI_IsCallbackReady(15, 1);
     return d;
 }
 
 s32 MB_StartParent(u16 a) {
-    data_0209804c->mUnk_1320 = 0;
+    mbc->mUnk_1320 = 0;
     return MBi_StartParentCore(a);
 }
 
@@ -239,7 +239,7 @@ void MB_EndToIdle(void) {
     u32 a;
 
     a = OS_DisableInterrupts();
-    if (data_0209804c->mUnk_1320 != 0) {
+    if (mbc->mUnk_1320 != 0) {
         HaltWithRegisters();
     }
     MBi_CommEnd();
@@ -263,28 +263,28 @@ void MB_DisconnectChild(u32 childIndex) {
     if (childIndex >= 16) {
         return;
     }
-    data_0209804c->mUnk_148a[(s32) (childIndex - 1)] = 0;
-    MI_CpuFill8(&data_0209804c->mUnk_14a8[(s32) (childIndex - 1)], 0, 4);
-    MI_CpuFill8(&data_0209804c->mUnk_1340[(s32) (childIndex - 1)], 0, 22);
+    mbc->mUnk_148a[(s32) (childIndex - 1)] = 0;
+    MI_CpuFill8(&mbc->mUnk_14a8[(s32) (childIndex - 1)], 0, 4);
+    MI_CpuFill8(&mbc->mUnk_1340[(s32) (childIndex - 1)], 0, 22);
     MBi_ClearParentPieceBuffer(childIndex);
-    data_0209804c->mUnk_1754[(s32) (childIndex - 1)] = 0;
-    d = data_0209804c->mUnk_1526[(s32) (childIndex - 1)];
+    mbc->mUnk_1754[(s32) (childIndex - 1)] = 0;
+    d = mbc->mUnk_1526[(s32) (childIndex - 1)];
     if (d != -1) {
         c = (u8) d;
-        e = data_0209804c->mUnk_1788[c].mUnk_5c6;
-        data_0209804c->mUnk_1788[(u8) d].mUnk_5c6 = e & ~(1 << childIndex);
-        data_0209804c->mUnk_1788[(u8) d].mUnk_5c8 =
-            data_0209804c->mUnk_1788[func_020785e8_inline(d)].mUnk_5c8 | 1 << childIndex;
-        data_0209804c->mUnk_1526[childIndex - 1] = -1;
-        f = data_0209804c->mUnk_1788[(u8) d].mUnk_5c4;
-        data_0209804c->mUnk_1788[c].mUnk_5c4 = f & ~(1 << childIndex);
+        e = mbc->mUnk_1788[c].mUnk_5c6;
+        mbc->mUnk_1788[(u8) d].mUnk_5c6 = e & ~(1 << childIndex);
+        mbc->mUnk_1788[(u8) d].mUnk_5c8 =
+            mbc->mUnk_1788[func_020785e8_inline(d)].mUnk_5c8 | 1 << childIndex;
+        mbc->mUnk_1526[childIndex - 1] = -1;
+        f = mbc->mUnk_1788[(u8) d].mUnk_5c4;
+        mbc->mUnk_1788[c].mUnk_5c4 = f & ~(1 << childIndex);
     }
     b = 1 << childIndex;
-    if (data_0209804c->mUnk_1536 & b) {
-        data_0209804c->mUnk_1535--;
-        data_0209804c->mUnk_1536 &= ~b;
+    if (mbc->mUnk_1536 & b) {
+        mbc->mUnk_1535--;
+        mbc->mUnk_1536 &= ~b;
     }
-    data_0209804c->mUnk_14e8[(s32) (childIndex - 1)] = 0;
+    mbc->mUnk_14e8[(s32) (childIndex - 1)] = 0;
 }
 
 void MBi_SetMaxScanTime(u16 a) {
@@ -515,7 +515,7 @@ u32 MBi_ReadyBeaconSendStatus(void) {
     a = mbss.mUnk_00;
     if (a == 0) {
         c = MBi_GetGgid();
-        WM_SetGameInfo(0, &data_02097f00, 0x70, c, MBi_GetTgid(), 8);
+        WM_SetGameInfo(0, &gGameInfoBlock, 0x70, c, MBi_GetTgid(), 8);
         return 0;
     }
     b = mbss.mUnk_04;
@@ -555,29 +555,29 @@ void MBi_SendFixedBeacon(u32 ggid, u16 tgid, u32 attr) {
     d = &mbss.mUnk_04->mUnk_358;
     e = mbss.mUnk_08;
     if (e + 0x62 <= d) {
-        data_02097f00.mUnk_0c.mB = 0x62;
+        gGameInfoBlock.mUnk_0c.mB = 0x62;
     } else {
-        data_02097f00.mUnk_0c.mB = d - e;
-        MIi_CpuClear16(0, (u8 *) &data_02097f00.mUnk_0e + data_02097f00.mUnk_0c.mB, 0x62 - data_02097f00.mUnk_0c.mB);
+        gGameInfoBlock.mUnk_0c.mB = d - e;
+        MIi_CpuClear16(0, (u8 *) &gGameInfoBlock.mUnk_0e + gGameInfoBlock.mUnk_0c.mB, 0x62 - gGameInfoBlock.mUnk_0c.mB);
     }
-    MIi_CpuCopy16(mbss.mUnk_08, &data_02097f00.mUnk_0e, data_02097f00.mUnk_0c.mB);
-    data_02097f00.mUnk_0a = mbss.mUnk_0f;
-    data_02097f00.mUnk_0b = mbss.mUnk_10;
-    data_02097f00.mUnk_04a = mbss.mUnk_04->mUnk_4b2;
-    data_02097f00.mUnk_05 = mbss.mUnk_04->mUnk_4b3;
-    data_02097f00.mUnk_06 = mbss.mUnk_0e;
-    data_02097f00.mUnk_00 = mbss.mUnk_04->mUnk_4b8;
-    data_02097f00.mUnk_04b = mbss.mUnk_04->mUnk_4b5;
-    data_02097f00.mUnk_07 = mbss.mUnk_11++;
-    data_02097f00.mUnk_08 = 0;
-    data_02097f00.mUnk_08 = MBi_calc_cksum(&data_02097f00.mUnk_08, 0x68);
+    MIi_CpuCopy16(mbss.mUnk_08, &gGameInfoBlock.mUnk_0e, gGameInfoBlock.mUnk_0c.mB);
+    gGameInfoBlock.mUnk_0a = mbss.mUnk_0f;
+    gGameInfoBlock.mUnk_0b = mbss.mUnk_10;
+    gGameInfoBlock.mUnk_04a = mbss.mUnk_04->mUnk_4b2;
+    gGameInfoBlock.mUnk_05 = mbss.mUnk_04->mUnk_4b3;
+    gGameInfoBlock.mUnk_06 = mbss.mUnk_0e;
+    gGameInfoBlock.mUnk_00 = mbss.mUnk_04->mUnk_4b8;
+    gGameInfoBlock.mUnk_04b = mbss.mUnk_04->mUnk_4b5;
+    gGameInfoBlock.mUnk_07 = mbss.mUnk_11++;
+    gGameInfoBlock.mUnk_08 = 0;
+    gGameInfoBlock.mUnk_08 = MBi_calc_cksum(&gGameInfoBlock.mUnk_08, 0x68);
     mbss.mUnk_0f++;
     if (mbss.mUnk_0f < mbss.mUnk_10) {
         mbss.mUnk_08 += 0x62;
     } else {
         mbss.mUnk_0c = 4;
     }
-    WM_SetGameInfo(0, &data_02097f00, 0x70, ggid, tgid, attr | 3);
+    WM_SetGameInfo(0, &gGameInfoBlock, 0x70, ggid, tgid, attr | 3);
 }
 
 void MBi_InitSendVolatBeacon(void) {
@@ -597,24 +597,24 @@ void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr) {
     if (mbss.mUnk_0e != mbss.mUnk_04->mUnk_4b4) {
         MBi_InitSendVolatBeacon();
     }
-    data_02097f00.mUnk_04a = 2;
-    data_02097f00.mUnk_05 = mbss.mUnk_04->mUnk_4b3;
-    data_02097f00.mUnk_06 = mbss.mUnk_0e;
-    data_02097f00.mUnk_00 = mbss.mUnk_04->mUnk_4b8;
-    data_02097f00.mUnk_04b = mbss.mUnk_04->mUnk_4b5;
-    data_02097f00.mUnk_07 = mbss.mUnk_11++;
-    data_02097f00.mUnk_0a = mbss.mUnk_04->mUnk_358;
-    data_02097f00.mUnk_0c.mH = mbss.mUnk_04->mUnk_35a;
-    data_02097f00.mUnk_0e = mbss.mUnk_04->mUnk_35c;
+    gGameInfoBlock.mUnk_04a = 2;
+    gGameInfoBlock.mUnk_05 = mbss.mUnk_04->mUnk_4b3;
+    gGameInfoBlock.mUnk_06 = mbss.mUnk_0e;
+    gGameInfoBlock.mUnk_00 = mbss.mUnk_04->mUnk_4b8;
+    gGameInfoBlock.mUnk_04b = mbss.mUnk_04->mUnk_4b5;
+    gGameInfoBlock.mUnk_07 = mbss.mUnk_11++;
+    gGameInfoBlock.mUnk_0a = mbss.mUnk_04->mUnk_358;
+    gGameInfoBlock.mUnk_0c.mH = mbss.mUnk_04->mUnk_35a;
+    gGameInfoBlock.mUnk_0e = mbss.mUnk_04->mUnk_35c;
     if (sSendVolatCallbackTimming == 0 && sSendVolatCallback != 0) {
         sSendVolatCallback(mbss.mUnk_04->mUnk_4b8);
     }
     for (i = 0; i < 8; i++) {
-        data_02097f00.mUnk_68[i] = mbss.mUnk_04->mUnk_4a8[i];
+        gGameInfoBlock.mUnk_68[i] = mbss.mUnk_04->mUnk_4a8[i];
     }
-    MIi_CpuClear16(0, data_02097f00.mUnk_10, 0x58);
+    MIi_CpuClear16(0, gGameInfoBlock.mUnk_10, 0x58);
     d = 0;
-    h = (Unk02097f10 *) data_02097f00.mUnk_10;
+    h = (Unk02097f10 *) gGameInfoBlock.mUnk_10;
     e = (u16) (mbss.mUnk_04->mUnk_4b0 ^ mbss.mUnk_04->mUnk_35a);
     i = 0;
     g = 0;
@@ -632,14 +632,14 @@ void MBi_SendVolatBeacon(u32 ggid, u16 tgid, u32 attr) {
         g += 22;
     }
     if (d < 4) {
-        ((Unk02097f10 *) data_02097f00.mUnk_10)[d].mUnk_00 &= ~0xf0;
+        ((Unk02097f10 *) gGameInfoBlock.mUnk_10)[d].mUnk_00 &= ~0xf0;
     }
-    data_02097f00.mUnk_08 = 0;
-    data_02097f00.mUnk_08 = MBi_calc_cksum(&data_02097f00.mUnk_08, 0x68);
+    gGameInfoBlock.mUnk_08 = 0;
+    gGameInfoBlock.mUnk_08 = MBi_calc_cksum(&gGameInfoBlock.mUnk_08, 0x68);
     if (mbss.mUnk_04->mUnk_4b0 == mbss.mUnk_04->mUnk_35a) {
         mbss.mUnk_0c = 1;
     }
-    WM_SetGameInfo(0, &data_02097f00, 0x70, ggid, tgid, attr | 3);
+    WM_SetGameInfo(0, &gGameInfoBlock, 0x70, ggid, tgid, attr | 3);
     if (sSendVolatCallbackTimming == 1 && sSendVolatCallback != 0) {
         sSendVolatCallback(mbss.mUnk_04->mUnk_4b8);
     }
@@ -656,9 +656,9 @@ u32 MB_RecvGameInfoBeacon(u32 a, u16 b, void *c) {
     if (MBi_CheckMBParent(c) == 0) {
         return 0;
     }
-    MIi_CpuCopy16(c, &data_02097f80, 0xc0);
+    MIi_CpuCopy16(c, &bssDescbuf, 0xc0);
     e = (Unk02097ed8 *) (&data_02097fd0);
-    c = &data_02097f80;
+    c = &bssDescbuf;
     brecvBuffp = &data_02097fd0;
     if (MBi_calc_cksum(&e->mUnk_08, 0x68) != 0) {
         return 0;

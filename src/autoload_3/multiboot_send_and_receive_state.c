@@ -11,5 +11,5 @@ void (*sLockFunc)(void *a);
 Unk02097edc *mbrsp;
 u32 sSendVolatCallbackTimming;
 Unk02097ee8 mbss;
-Unk02097ed8 data_02097f00 __attribute__((aligned(32)));
-Unk02077768 data_02097f80 __attribute__((aligned(32)));
+Unk02097ed8 gGameInfoBlock __attribute__((aligned(32)));
+Unk02077768 bssDescbuf __attribute__((aligned(32)));

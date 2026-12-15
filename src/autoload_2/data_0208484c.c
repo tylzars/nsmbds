@@ -8,7 +8,7 @@
 #include "code_02068edc.h"
 #include "code_02068e38.h"
 
-s32 (*data_0208484c[9])(FSFile *a) = {
+s32 (*fsi_default_command[9])(FSFile *a) = {
     FSi_ReadFileCommand,     FSi_WriteFileCommand,      FSi_SeekDirCommand,
     FSi_ReadDirCommand,      FSi_FindPathCommand,       FSi_GetPathCommand,
     FSi_OpenFileFastCommand, FSi_OpenFileDirectCommand, (s32(*)(FSFile * a)) FSi_CloseFileCommand,

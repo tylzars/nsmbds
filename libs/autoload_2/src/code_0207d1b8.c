@@ -80,9 +80,9 @@ s32 raise(s32 signalNumber) {
         data_02098290[7] = gThreadInfo.mUnk_04->mId;
         data_020982b4[7] = 1;
     }
-    f = data_020986b0[signalNumber - 1];
+    f = gRaiseHandlers[signalNumber - 1];
     if ((u32) f != 1) {
-        data_020986b0[signalNumber - 1] = 0;
+        gRaiseHandlers[signalNumber - 1] = 0;
     }
     if (--data_020982b4[7] == 0) {
         OS_UnlockMutex((OSMutex *)data_02098380);

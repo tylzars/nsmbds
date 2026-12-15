@@ -249,8 +249,8 @@ void AlarmCallback(void *alarmArg) {
     q = arg->mUnk_10 + off;
 
     if (sIsThreadCreated != 0) {
-        data_020935e4[data_027e0390].mUnk_00 = arg;
-        e = &data_020935e4[data_027e0390];
+        sEffectInfoBuffer[data_027e0390].mUnk_00 = arg;
+        e = &sEffectInfoBuffer[data_027e0390];
         e->mUnk_04 = n;
         e->mUnk_08 = off;
         e->mUnk_0c = p;
@@ -289,5 +289,5 @@ void func_0205e130(void) {
 OSMessage data_02093570[8];
 OSMessageQueue sMesgQ;
 Unk0205e464 sCapParam;
-Unk0205e19c data_020935e4[8];
+Unk0205e19c sEffectInfoBuffer[8];
 OSThread data_02093684;

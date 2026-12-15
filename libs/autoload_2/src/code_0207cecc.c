@@ -168,22 +168,22 @@ void ExitTail(s32 status) {
         data_02098290[0] = gThreadInfo.mUnk_04->mId;
         data_020982b4[0] = 1;
     }
-    while (data_02098188 > 0) {
-        data_02098190[--data_02098188]();
+    while (gExitFunctionCount > 0) {
+        gExitFunctions[--gExitFunctionCount]();
     }
     if (--data_020982b4[0] == 0) {
         OS_UnlockMutex((OSMutex *)data_020982d8);
     }
-    if (data_02098180 != 0) {
-        ((void (*)(void)) data_02098180)();
-        data_02098180 = 0;
+    if (gExitTailCallback != 0) {
+        ((void (*)(void)) gExitTailCallback)();
+        gExitTailCallback = 0;
     }
     fflush(0);
     ExitViaSwi();
 }
 
-s32 data_02098180;
+s32 gExitTailCallback;
 s32 gAborted;
 s32 gExitCallback;
-s32 data_02098188;
-void (*data_02098190[64])(void);
+s32 gExitFunctionCount;
+void (*gExitFunctions[64])(void);

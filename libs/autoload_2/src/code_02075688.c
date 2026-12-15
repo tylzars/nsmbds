@@ -396,17 +396,17 @@ s32 MB_RegisterFile(u8 *rangeTable, Unk02076170B *source) {
         OS_RestoreInterrupts(intr);
         return 0;
     }
-    if (data_0209804c->mUnk_1524 + 1 > 16) {
+    if (mbc->mUnk_1524 + 1 > 16) {
         OS_RestoreInterrupts(intr);
         return 0;
     }
     i = 0;
     do {
-        if (data_0209804c->mUnk_1788[i].mUnk_5a4.mUnk_14 == rangeTable) {
+        if (mbc->mUnk_1788[i].mUnk_5a4.mUnk_14 == rangeTable) {
             OS_RestoreInterrupts(intr);
             return 0;
         }
-        if (data_0209804c->mUnk_1788[i].mUnk_5ca == 0) {
+        if (mbc->mUnk_1788[i].mUnk_5ca == 0) {
             idx = i;
             break;
         }
@@ -416,31 +416,31 @@ s32 MB_RegisterFile(u8 *rangeTable, Unk02076170B *source) {
         OS_RestoreInterrupts(intr);
         return 0;
     }
-    data_0209804c->mUnk_1788[idx].mUnk_5a4.mUnk_14 = rangeTable;
-    e = &data_0209804c->mUnk_1788[idx];
+    mbc->mUnk_1788[idx].mUnk_5a4.mUnk_14 = rangeTable;
+    e = &mbc->mUnk_1788[idx];
     MBi_MakeDownloadFileInfo(e, source);
     MI_CpuCopy8(rangeTable + 28, e->mUnk_0c4, 32);
-    if (MBi_MakeBlockInfoTable(&data_0209804c->mUnk_1788[idx].mUnk_5a4, e) == 0) {
+    if (MBi_MakeBlockInfoTable(&mbc->mUnk_1788[idx].mUnk_5a4, e) == 0) {
         OS_RestoreInterrupts(intr);
         return 0;
     }
-    MBi_MakeGameInfo((struct GameInfoEntry *) (data_0209804c->mUnk_1788[idx].mUnk_0e4),
-                     (struct MBGameRegistry *) rangeTable, &data_0209804c->mUnk_1300);
-    data_0209804c->mUnk_1788[idx].mUnk_599 = idx;
-    MB_AddGameInfo((struct GameInfoEntry *) (data_0209804c->mUnk_1788[idx].mUnk_0e4));
-    data_0209804c->mUnk_1788[idx].mUnk_597 = gNextSeqNoFixed++;
-    data_0209804c->mUnk_1788[idx].mUnk_5c6 = 1;
-    data_0209804c->mUnk_1788[idx].mUnk_5a4.mUnk_18 = source;
-    data_0209804c->mUnk_1788[idx].mUnk_5cc = &source->mUnk_1e8;
-    data_0209804c->mUnk_1788[idx].mUnk_5d0 = source->mUnk_258;
-    if (data_0209804c->mUnk_1788[idx].mUnk_5cc->mUnk_30[3].mState != 0) {
+    MBi_MakeGameInfo((struct GameInfoEntry *) (mbc->mUnk_1788[idx].mUnk_0e4),
+                     (struct MBGameRegistry *) rangeTable, &mbc->mUnk_1300);
+    mbc->mUnk_1788[idx].mUnk_599 = idx;
+    MB_AddGameInfo((struct GameInfoEntry *) (mbc->mUnk_1788[idx].mUnk_0e4));
+    mbc->mUnk_1788[idx].mUnk_597 = gNextSeqNoFixed++;
+    mbc->mUnk_1788[idx].mUnk_5c6 = 1;
+    mbc->mUnk_1788[idx].mUnk_5a4.mUnk_18 = source;
+    mbc->mUnk_1788[idx].mUnk_5cc = &source->mUnk_1e8;
+    mbc->mUnk_1788[idx].mUnk_5d0 = source->mUnk_258;
+    if (mbc->mUnk_1788[idx].mUnk_5cc->mUnk_30[3].mState != 0) {
         if (MBi_IsTaskAvailable() == 0) {
-            MBi_InitTaskInfo(&data_0209804c->mUnk_7ce0);
-            MBi_InitTaskThread((struct Unk02098080 *) data_0209804c->mUnk_74e0, 2048);
+            MBi_InitTaskInfo(&mbc->mUnk_7ce0);
+            MBi_InitTaskThread((struct Unk02098080 *) mbc->mUnk_74e0, 2048);
         }
     }
-    data_0209804c->mUnk_1788[idx].mUnk_5ca = 1;
-    data_0209804c->mUnk_1524++;
+    mbc->mUnk_1788[idx].mUnk_5ca = 1;
+    mbc->mUnk_1524++;
     OS_RestoreInterrupts(intr);
     return 1;
 }
@@ -559,7 +559,7 @@ s32 MBi_MakeBlockInfoTable(Unk02074b6cA *a, Unk02074b6cE *b) {
     do {
         s = &b->mUnk_00c[i];
         v = h[i] +
-            (u16) _u32_div_f((sum = s->mUnk_08) + func_02076094_inline(data_0209804c) - 1, data_0209804c->mUnk_1318);
+            (u16) _u32_div_f((sum = s->mUnk_08) + func_02076094_inline(mbc) - 1, mbc->mUnk_1318);
         if (IsAbleToLoad(i, s->mUnk_04, sum) == 0) {
             return 0;
         }
@@ -594,11 +594,11 @@ s32 MBi_get_blockinfo(Unk02074b6cO *a, Unk02074b6cA *b, u32 c, Unk02074b6cE *d) 
         return 0;
     }
     t = c - b->mUnk_0c[i];
-    off = t * data_0209804c->mUnk_1318;
+    off = t * mbc->mUnk_1318;
     s = &d->mUnk_00c[i];
     a->mUnk_04 = s->mUnk_08 - off;
-    if (a->mUnk_04 > data_0209804c->mUnk_1318) {
-        a->mUnk_04 = data_0209804c->mUnk_1318;
+    if (a->mUnk_04 > mbc->mUnk_1318) {
+        a->mUnk_04 = mbc->mUnk_1318;
     }
     a->mUnk_08 = off + b->mUnk_00[i];
     a->mUnk_00 = off + s->mUnk_00;
@@ -675,7 +675,7 @@ void MB_CommSetParentStateCallback(void (*a)(s32, s32, s32)) {
     u32 intr;
 
     intr = OS_DisableInterrupts();
-    data_0209804c->mUnk_14e4 = a;
+    mbc->mUnk_14e4 = a;
     OS_RestoreInterrupts(intr);
 }
 
@@ -683,11 +683,11 @@ u8 *MB_CommGetChildUser(s32 child) {
     u32 intr;
 
     intr = OS_DisableInterrupts();
-    if (data_0209804c != 0) {
+    if (mbc != 0) {
         if (IsChildAidValid(child) != 0) {
-            MI_CpuCopy8(&data_0209804c->mUnk_1340[child - 1], data_0209804c->mUnk_1772, 22);
+            MI_CpuCopy8(&mbc->mUnk_1340[child - 1], mbc->mUnk_1772, 22);
             OS_RestoreInterrupts(intr);
-            return data_0209804c->mUnk_1772;
+            return mbc->mUnk_1772;
         }
     }
     OS_RestoreInterrupts(intr);
@@ -695,9 +695,9 @@ u8 *MB_CommGetChildUser(s32 child) {
 }
 
 s32 MB_CommIsBootable(s32 a) {
-    if (data_0209804c != 0) {
+    if (mbc != 0) {
         if (IsChildAidValid(a) != 0) {
-            if (data_0209804c->mUnk_14e8[a - 1] == 7) {
+            if (mbc->mUnk_14e8[a - 1] == 7) {
                 return 1;
             }
         }
@@ -732,10 +732,10 @@ s32 MB_CommResponseRequest(s32 child, s32 pairIndex) {
             OS_RestoreInterrupts(intr);
             return 0;
     }
-    if (data_0209804c != 0) {
+    if (mbc != 0) {
         if (IsChildAidValid(child) != 0) {
-            if (c == data_0209804c->mUnk_14e8[child - 1]) {
-                data_0209804c->mUnk_1754[child - 1] = y;
+            if (c == mbc->mUnk_14e8[child - 1]) {
+                mbc->mUnk_1754[child - 1] = y;
                 OS_RestoreInterrupts(intr);
                 return 1;
             }
@@ -747,14 +747,14 @@ s32 MB_CommResponseRequest(s32 child, s32 pairIndex) {
 
 void MBi_CommChangeParentState(s32 child, s32 value, s32 data) {
     if (IsChildAidValid(child) != 0) {
-        data_0209804c->mUnk_14e8[child - 1] = value;
+        mbc->mUnk_14e8[child - 1] = value;
     }
     MBi_CommChangeParentStateCallbackOnly(child, value, data);
 }
 
 s32 MBi_CommChangeParentStateCallbackOnly(s32 a, s32 b, s32 c) {
-    if (data_0209804c->mUnk_14e4 != 0) {
-        data_0209804c->mUnk_14e4(a, b, c);
+    if (mbc->mUnk_14e4 != 0) {
+        mbc->mUnk_14e4(a, b, c);
     }
 }
 
@@ -777,30 +777,30 @@ void MBi_CommParentCallback(s32 eventCode, Unk02075688M *eventData) {
             break;
         case 1:
             if (eventData->mUnk_10 != 0 && eventData->mUnk_10 < 16) {
-                data_0209804c->mUnk_148a[eventData->mUnk_10 - 1] = 0;
-                MI_CpuFill8(&data_0209804c->mUnk_14a8[eventData->mUnk_10 - 1], 0, 4);
-                MI_CpuFill8(&data_0209804c->mUnk_1340[eventData->mUnk_10 - 1], 0, 22);
+                mbc->mUnk_148a[eventData->mUnk_10 - 1] = 0;
+                MI_CpuFill8(&mbc->mUnk_14a8[eventData->mUnk_10 - 1], 0, 4);
+                MI_CpuFill8(&mbc->mUnk_1340[eventData->mUnk_10 - 1], 0, 22);
                 MBi_ClearParentPieceBuffer(eventData->mUnk_10);
-                data_0209804c->mUnk_1754[eventData->mUnk_10 - 1] = 0;
+                mbc->mUnk_1754[eventData->mUnk_10 - 1] = 0;
                 id = eventData->mUnk_10;
                 id1 = id - 1;
-                slot = data_0209804c->mUnk_1526[id1];
+                slot = mbc->mUnk_1526[id1];
                 if (slot != -1) {
                     k = slot;
                     UNK_ENTRY(k).mUnk_5c6 &= ~(1 << id);
                     UNK_ENTRY(k).mUnk_5c8 |= 1 << id;
-                    data_0209804c->mUnk_1526[id1] = -1;
+                    mbc->mUnk_1526[id1] = -1;
                     UNK_ENTRY(k).mUnk_5c4 &= ~(1 << id);
                 }
-                if (data_0209804c->mUnk_1536 & (1 << eventData->mUnk_10)) {
-                    data_0209804c->mUnk_1535--;
-                    data_0209804c->mUnk_1536 &= ~(1 << eventData->mUnk_10);
+                if (mbc->mUnk_1536 & (1 << eventData->mUnk_10)) {
+                    mbc->mUnk_1535--;
+                    mbc->mUnk_1536 &= ~(1 << eventData->mUnk_10);
                 }
-                if (data_0209804c->mUnk_14e8[eventData->mUnk_10 - 1] == 8) {
+                if (mbc->mUnk_14e8[eventData->mUnk_10 - 1] == 8) {
                     MBi_CommChangeParentState(eventData->mUnk_10, 9, 0);
                 }
                 MBi_CommChangeParentState(eventData->mUnk_10, 3, (s32) eventData);
-                data_0209804c->mUnk_14e8[eventData->mUnk_10 - 1] = 0;
+                mbc->mUnk_14e8[eventData->mUnk_10 - 1] = 0;
             }
             break;
         case 3:
@@ -811,11 +811,11 @@ void MBi_CommParentCallback(s32 eventCode, Unk02075688M *eventData) {
             break;
         case 28:
             for (k = 0; k < 16; k++) {
-                if (data_0209804c->mUnk_1788[k].mUnk_5ca != 0 && data_0209804c->mUnk_1788[k].mUnk_5c8 != 0) {
-                    MB_UpdateGameInfoMember((struct GameInfoEntry *) data_0209804c->mUnk_1788[k].mUnk_0e4,
-                                            data_0209804c->mUnk_1340, data_0209804c->mUnk_1788[k].mUnk_5c6,
-                                            data_0209804c->mUnk_1788[k].mUnk_5c8);
-                    data_0209804c->mUnk_1788[k].mUnk_5c8 = 0;
+                if (mbc->mUnk_1788[k].mUnk_5ca != 0 && mbc->mUnk_1788[k].mUnk_5c8 != 0) {
+                    MB_UpdateGameInfoMember((struct GameInfoEntry *) mbc->mUnk_1788[k].mUnk_0e4,
+                                            mbc->mUnk_1340, mbc->mUnk_1788[k].mUnk_5c6,
+                                            mbc->mUnk_1788[k].mUnk_5c8);
+                    mbc->mUnk_1788[k].mUnk_5c8 = 0;
                 }
             }
             MB_SendGameInfoBeacon(MBi_GetGgid(), MBi_GetTgid(), MBi_GetAttribute());
@@ -888,9 +888,9 @@ void MBi_CommParentCallback(s32 eventCode, Unk02075688M *eventData) {
             break;
     }
     if (eventCode == 17) {
-        cb = data_0209804c->mUnk_14e4;
-        MIi_CpuClearFast(0, data_0209804c, 32000);
-        data_0209804c = 0;
+        cb = mbc->mUnk_14e4;
+        MIi_CpuClearFast(0, mbc, 32000);
+        mbc = 0;
         if (cb != 0) {
             cb(0, 12, 0);
         }

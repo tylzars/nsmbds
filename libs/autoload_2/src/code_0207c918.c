@@ -15,9 +15,9 @@
 #include "code_02065c44.h"
 #include "main/halt_with_registers.h"
 
-Unk020980c0 data_020980c0 __attribute__((aligned(32)));
+Unk020980c0 gCartridgeHeaderCopy __attribute__((aligned(32)));
 u16 CTRDGi_Work[2];
-s32 data_020980a8;
+s32 gModuleInfoInitStarted;
 s32 ctrdg_already_pullout;
 s32 (*CTRDG_UserCallback)(s32);
 
@@ -46,10 +46,10 @@ void CTRDGi_InitModuleInfo(void) {
     u16 e;
     CTRDGModuleInfo *c;
     Unk020980c0 *d;
-    if (data_020980a8 != 0) {
+    if (gModuleInfoInitStarted != 0) {
         return;
     }
-    data_020980a8 = 1;
+    gModuleInfoInitStarted = 1;
     if ((reg_OS_PAUSE & 1) == 0) {
         return;
     }
@@ -60,13 +60,13 @@ void CTRDGi_InitModuleInfo(void) {
     x = (reg_MI_EXMEMCNT & 0x8000) >> 15;
     CTRDGi_ChangeLatestAccessCycle((Unk0207c89c *) &b);
     reg_MI_EXMEMCNT &= ~0x8000;
-    DC_InvalidateRange((u8 *) (&data_020980c0) + 0x80, 0x40);
-    MI_DmaCopy16(1, (void *) 0x08000080, (u8 *) (&data_020980c0) + 0x80, 0x40);
+    DC_InvalidateRange((u8 *) (&gCartridgeHeaderCopy) + 0x80, 0x40);
+    MI_DmaCopy16(1, (void *) 0x08000080, (u8 *) (&gCartridgeHeaderCopy) + 0x80, 0x40);
     reg_MI_EXMEMCNT = reg_MI_EXMEMCNT & ~0x8000 | x << 15;
     CTRDGi_RestoreAccessCycle((Unk0207c89c *) &b);
     CTRDGi_UnlockByProcessor(CTRDGi_Work[1], (Unk0207c81c *)&a);
     c = &((OSSystemWork *) 0x027ffc00)->mCartridgeModuleInfo;
-    d = &data_020980c0;
+    d = &gCartridgeHeaderCopy;
     c->mIdHalfword = d->mUnk_be;
     for (i = 0; i < 3; i++) {
         *((u8 *) (0x027ffc32 + i)) = d->mUnk_b5[i];
@@ -74,9 +74,9 @@ void CTRDGi_InitModuleInfo(void) {
 
     c->mMakerCode = d->mUnk_b0;
     c->mIdWord = d->mUnk_ac;
-    MIi_CpuCopy32((void *) 0xffff0020, data_020980c0.mUnk_04, 0x9c);
+    MIi_CpuCopy32((void *) 0xffff0020, gCartridgeHeaderCopy.mUnk_04, 0x9c);
     DC_FlushAll();
-    CTRDGi_SendtoPxi((u32) (&data_020980c0) - 0x2000000 >> 5 << 6 | 1);
+    CTRDGi_SendtoPxi((u32) (&gCartridgeHeaderCopy) - 0x2000000 >> 5 << 6 | 1);
     while (CTRDGi_Work[0] != 1) {
         WaitByLoop(1);
     }

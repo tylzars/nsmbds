@@ -15,9 +15,9 @@ extern Unk02097ed8 *brecvBuffp;
 extern u32 sSendVolatCallbackTimming;
 extern Unk02097ee8 mbss;
 
-extern Unk02097ed8 data_02097f00;
+extern Unk02097ed8 gGameInfoBlock;
 
 typedef struct Unk02077768 Unk02077768;
 
-extern Unk02077768 data_02097f80;
+extern Unk02077768 bssDescbuf;
 extern Unk02097ed8 data_02097fd0;

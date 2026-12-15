@@ -4,7 +4,7 @@
 #include "code_02074b6c.h"
 
 u16 gDmaNo;
-Unk0209804c *data_0209804c;
+Unk0209804c *mbc;
 void *wmBuf;
 Unk02098048 *p_mbi_param;
 Unk02098060 gScanParams __attribute__((aligned(32)));

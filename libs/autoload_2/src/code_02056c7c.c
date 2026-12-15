@@ -10,11 +10,11 @@ extern u32 (*gAllocTextureVramKeyFunc)(u32, u32);
 extern u32 (*gAllocPaletteVramKeyFunc)(u32, u32, u32);
 
 u32 (*gAllocTextureVramKeyFunc)(u32, u32) = (u32(*)(u32, u32)) func_02056c84;
-s32 (*data_0208533c)(void) = func_02056c7c;
-s32 (*data_02085344)(void) = func_02056c8c;
+s32 (*NNS_GfdDefaultFuncFreeTexVram)(void) = func_02056c7c;
+s32 (*NNS_GfdDefaultFuncFreePlttVram)(void) = func_02056c8c;
 u32 (*gAllocPaletteVramKeyFunc)(u32, u32, u32) = (u32(*)(u32, u32, u32)) func_02056c94;
 Unk02056c7cA *data_02085348[2] = {&gFrmTexVramRanges[0], &gFrmTexVramRanges[3]};
-Unk02056c7cA *data_02085350[5] = {&gFrmTexVramRanges[4], &gFrmTexVramRanges[3], &gFrmTexVramRanges[0],
+Unk02056c7cA *texNrmSearchArray_[5] = {&gFrmTexVramRanges[4], &gFrmTexVramRanges[3], &gFrmTexVramRanges[0],
                                   &gFrmTexVramRanges[2], &gFrmTexVramRanges[1]};
 Unk02056c7cA gFrmTexVramRanges[5] = {{-1, -1, 0, 0, 0, -1, 0},
                                      {-1, -1, 0, 1, 1, -1, 0x20000},
@@ -207,7 +207,7 @@ void NNS_GfdInitFrmPlttVramManager(u32 szByte, u32 useAsDefault) {
     NNS_GfdResetFrmPlttVramState();
     if (useAsDefault != 0) {
         gAllocPaletteVramKeyFunc = NNS_GfdAllocFrmPlttVram;
-        data_02085344 = NNS_GfdFreeFrmPlttVram;
+        NNS_GfdDefaultFuncFreePlttVram = NNS_GfdFreeFrmPlttVram;
     }
 }
 
@@ -303,11 +303,11 @@ void NNS_GfdResetFrmPlttVramState(void) {
 }
 
 void NNSi_GfdSetTexNrmSearchArray(u32 idx1st, u32 idx2nd, u32 idx3rd, u32 idx4th, u32 idx5th) {
-    data_02085350[0] = &gFrmTexVramRanges[idx1st];
-    data_02085350[1] = &gFrmTexVramRanges[idx2nd];
-    data_02085350[2] = &gFrmTexVramRanges[idx3rd];
-    data_02085350[3] = &gFrmTexVramRanges[idx4th];
-    data_02085350[4] = &gFrmTexVramRanges[idx5th];
+    texNrmSearchArray_[0] = &gFrmTexVramRanges[idx1st];
+    texNrmSearchArray_[1] = &gFrmTexVramRanges[idx2nd];
+    texNrmSearchArray_[2] = &gFrmTexVramRanges[idx3rd];
+    texNrmSearchArray_[3] = &gFrmTexVramRanges[idx4th];
+    texNrmSearchArray_[4] = &gFrmTexVramRanges[idx5th];
 }
 
 void NNS_GfdInitFrmTexVramManager(u32 numBanks, u32 useAsDefault) {
@@ -316,11 +316,11 @@ void NNS_GfdInitFrmTexVramManager(u32 numBanks, u32 useAsDefault) {
     } else {
         NNSi_GfdSetTexNrmSearchArray(4, 3, 0, 2, 1);
     }
-    data_0208fe9c = numBanks;
+    frmExVramMan_ = numBanks;
     NNS_GfdResetFrmTexVramState();
     if (useAsDefault != 0) {
         gAllocTextureVramKeyFunc = NNS_GfdAllocFrmTexVram;
-        data_0208533c = func_02056d34;
+        NNS_GfdDefaultFuncFreeTexVram = func_02056d34;
     }
 }
 
@@ -328,7 +328,7 @@ void NNS_GfdResetFrmTexVramState(void) {
     u32 a;
     s32 b;
 
-    a = data_0208fe9c;
+    a = frmExVramMan_;
     if (a > 1) {
         a++;
     }
@@ -396,7 +396,7 @@ static inline BOOL func_02056d3c_inline2(u32 *i, u32 c) {
     volatile Unk02056c7cA *f;
 
     for (e = 0; e < 5; e++) {
-        f = data_02085350[e];
+        f = texNrmSearchArray_[e];
         if (f->mUnk_08 == 0) {
             continue;
         }

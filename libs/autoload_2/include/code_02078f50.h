@@ -61,7 +61,7 @@ extern u16 mbi_life_table_no;
 extern u16 mbi_life_cam;
 extern u16 mbi_life_mp;
 extern u16 mbi_life_frame;
-extern u16 *data_02085764;
+extern u16 *gMultibootGameNameCursor;
 
 void MBi_ChildCallback(WirelessMessage *result);
 

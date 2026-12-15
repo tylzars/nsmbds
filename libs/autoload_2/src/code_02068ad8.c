@@ -47,7 +47,7 @@ s32 FSi_TranslateCommand(FSFile *file, u32 command) {
         e = 7;
     }
     if (e == 7) {
-        e = data_0208484c[command](file);
+        e = fsi_default_command[command](file);
     }
     if (e == 6) {
         if (IsFileSync_inline(file)) {

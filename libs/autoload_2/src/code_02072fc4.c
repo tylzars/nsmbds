@@ -10,7 +10,7 @@
 #include "code_020729fc.h"
 #include "code_02075688.h"
 #include "code_02074b6c.h"
-extern Unk0207495c *data_0209804c;
+extern Unk0207495c *mbc;
 
 s32 data_02085740 = 1;
 s32 data_0208573c = -1;
@@ -25,7 +25,7 @@ s32 MBi_CommParentSendData(void) {
     s32 r;
 
     MIi_CpuClear16(0, f, 10);
-    p = data_0209804c;
+    p = mbc;
     for (i = 1; i <= 15; i++) {
         switch (p->mUnk_14e8[i - 1]) {
         case 2:
@@ -72,7 +72,7 @@ void MBi_calc_sendblock(u32 a) {
     if (!(data_02097ec8 & (1 << a))) {
         return;
     }
-    e = (Unk0207495cE *) ((u8 *) data_0209804c + a * 0x5d4);
+    e = (Unk0207495cE *) ((u8 *) mbc + a * 0x5d4);
     if (e->mUnk_1d52 == 0) {
         return;
     }
