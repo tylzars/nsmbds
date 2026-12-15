@@ -99,10 +99,10 @@ void MultiJumpScene::ResetForStartCode(s32 startCode) {
     ResetCharacters();
     gFloaterCount = 3;
     ClearScoreAndStartFloaters(NULL, 0);
-    PTR_AT(LivePool, this, 0x2424)->ClearSlots();
-    PTR_AT(LivePool, this, 0x2530)->ClearSlots();
-    PTR_AT(LivePool, this, 0x263c)->ClearSlots();
-    PTR_AT(LivePool, this, 0x2748)->ClearSlots();
+    mCounterAddTokenPool.ClearSlots();
+    mContactAddTokenPool.ClearSlots();
+    mContactRemoveTokenPool.ClearSlots();
+    mFallOutRemoveTokenPool.ClearSlots();
     mEntriesAndCounters.ClearBlinkValuesAndOffset();
     mEntriesAndCounters.SetCounterAlignment(1, -1);
     mEntriesAndCounters.SetCounterMaxKind(3);
@@ -184,10 +184,10 @@ s32 MultiJumpScene::TryInitOnCreate() {
     if (!mFloaters->TryInitFloaters(6)) {
         return FALSE;
     }
-    PTR_AT(LivePool, this, 0x2424)->InitSlots(&mCounterAddTokens, 52, 16);
-    PTR_AT(LivePool, this, 0x2530)->InitSlots(&mContactAddTokens, 52, 8);
-    PTR_AT(LivePool, this, 0x263c)->InitSlots(&mContactRemoveTokens, 52, 8);
-    PTR_AT(LivePool, this, 0x2748)->InitSlots(&mFallOutRemoveTokens, 72, 8);
+    mCounterAddTokenPool.InitSlots(&mCounterAddTokens, 52, 16);
+    mContactAddTokenPool.InitSlots(&mContactAddTokens, 52, 8);
+    mContactRemoveTokenPool.InitSlots(&mContactRemoveTokens, 52, 8);
+    mFallOutRemoveTokenPool.InitSlots(&mFallOutRemoveTokens, 72, 8);
     mEntriesAndCounters.ResetAll();
     gIsScorePopupEnabled = 1;
     if (!mCharacters[0].TryInitCharacters(gPresentParticipantCount)) {
@@ -347,10 +347,10 @@ s32 MultiJumpScene::AdvanceOnExecute() {
         emitter->mUnk_70 = 16384;
         emitter->mUnk_84 = 44;
     }
-    PTR_AT(LivePool, this, 0x2424)->UpdateLiveItems();
-    PTR_AT(LivePool, this, 0x2530)->UpdateLiveItems();
-    PTR_AT(LivePool, this, 0x263c)->UpdateLiveItems();
-    PTR_AT(LivePool, this, 0x2748)->UpdateLiveItems();
+    mCounterAddTokenPool.UpdateLiveItems();
+    mContactAddTokenPool.UpdateLiveItems();
+    mContactRemoveTokenPool.UpdateLiveItems();
+    mFallOutRemoveTokenPool.UpdateLiveItems();
     mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
     mPenMarkers.AdvanceFollowPensWrapper();
     (this->*mHandlerFunc)();
@@ -378,10 +378,10 @@ s32 MultiJumpScene::DrawObject() {
     DrawMatrixEntryOnBothAsIs(gMultiEntryLists[3], secondsHorizontal, secondsVertical, NULL);
     DrawNumberByDivision(secondsHorizontal, secondsVertical + 16, mSecondsRemaining, -1, -1,
                          NUMBER_ALIGNMENT_CENTERED_ON_X, 0);
-    PTR_AT(LivePool, this, 0x2424)->DrawLiveItems();
-    PTR_AT(LivePool, this, 0x2530)->DrawLiveItems();
-    PTR_AT(LivePool, this, 0x263c)->DrawLiveItems();
-    PTR_AT(LivePool, this, 0x2748)->DrawLiveItems();
+    mCounterAddTokenPool.DrawLiveItems();
+    mContactAddTokenPool.DrawLiveItems();
+    mContactRemoveTokenPool.DrawLiveItems();
+    mFallOutRemoveTokenPool.DrawLiveItems();
     mEntriesAndCounters.DrawEntriesAndCounters();
     mPenMarkers.DrawMarkers();
     SetBothGlobalLights();
@@ -638,22 +638,26 @@ BOOL MultiJumpScene::TryContinueVBlankWrite() {
 
 void StartCounterAddToken(PlaneVector &pos, s16 playerIndex, s16 amount) {
     PlaneVector startPos = pos;
-    (PTR_AT(LivePool, gLiveScene, 0x2424))->StartFirstFreeSlotAtPosWithAmount(&startPos, playerIndex, amount);
+    MultiJumpScene *scene = (MultiJumpScene *) gLiveScene;
+    scene->mCounterAddTokenPool.StartFirstFreeSlotAtPosWithAmount(&startPos, playerIndex, amount);
 }
 
 void StartContactCounterAddToken(PlaneVector &pos, s16 playerIndex) {
     PlaneVector startPos = pos;
-    (PTR_AT(LivePool, gLiveScene, 0x2530))->StartFirstFreeSlotAtPosWithAmount(&startPos, playerIndex, 2);
+    MultiJumpScene *scene = (MultiJumpScene *) gLiveScene;
+    scene->mContactAddTokenPool.StartFirstFreeSlotAtPosWithAmount(&startPos, playerIndex, 2);
 }
 
 void StartContactCounterRemoveToken(PlaneVector &pos, s16 playerIndex) {
     PlaneVector startPos = pos;
-    (PTR_AT(LivePool, gLiveScene, 0x263c))->StartFirstFreeSlotAtPosWithAmount(&startPos, playerIndex, 2);
+    MultiJumpScene *scene = (MultiJumpScene *) gLiveScene;
+    scene->mContactRemoveTokenPool.StartFirstFreeSlotAtPosWithAmount(&startPos, playerIndex, 2);
 }
 
 void StartFallOutCounterRemoveToken(PlaneVector &pos, s16 playerIndex) {
     PlaneVector startPos = pos;
-    (PTR_AT(LivePool, gLiveScene, 0x2748))->StartFirstFreeSlotAtPos(&startPos, playerIndex);
+    MultiJumpScene *scene = (MultiJumpScene *) gLiveScene;
+    scene->mFallOutRemoveTokenPool.StartFirstFreeSlotAtPos(&startPos, playerIndex);
 }
 
 void PosAmountLiveItem::StartFromRecord(LiveItemStartRecord *request) {

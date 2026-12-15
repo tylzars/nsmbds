@@ -73,7 +73,7 @@ void InitTextRendering(void) {
     }
     lineBuffers = AllocFromCurrentHeap(lineBufferBlockCount << 6);
     gTopLineBuffer = (u32 *) lineBuffers;
-    gBottomLineBuffer = PTR_AT(u32, lineBuffers, lineBufferBlockCount * 32);
+    gBottomLineBuffer = gTopLineBuffer + lineBufferBlockCount * 8;
     gGlyphWidths = gGlyphWidthTable;
     FreeAndSetFontData(LoadFileToHeapAndStoreCache(FILE_MESSAGE_COMMON_USA_D_2D_MARIO_3DFONT_NCG_BIN));
     FreeAndSetTextData(LoadFileToHeapAndStoreCache(FILE_MESSAGE_COMMON_USA_MSG_DATA_BIN));
@@ -287,7 +287,7 @@ void AppendCommandGlyphs(u16 *command) {
 void AppendGlyph(u32 glyph, u32 maskSelect) {
     u32 mask = gGlyphMasks[maskSelect & 1];
     u32 *topSource = PTR_AT(u32, gFontData, ((glyph & 0x1f) + (glyph & 0x1e0) * 2) << 5);
-    u32 *bottomSource = PTR_AT(u32, topSource, 0x400);
+    u32 *bottomSource = topSource + 0x100;
     s32 i = 0;
     u32 shiftLeft;
     u32 shiftRight;

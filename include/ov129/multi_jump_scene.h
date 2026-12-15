@@ -120,7 +120,10 @@ public:
     /* 1ea4 */ MultiJumpContactAddToken mContactAddTokens[8];
     /* 2044 */ MultiJumpContactRemoveToken mContactRemoveTokens[8];
     /* 21e4 */ MultiJumpFallOutRemoveToken mFallOutRemoveTokens[8];
-    /* 2424 */ u8 pad_2424[0x430];
+    /* 2424 */ LivePool mCounterAddTokenPool;
+    /* 2530 */ LivePool mContactAddTokenPool;
+    /* 263c */ LivePool mContactRemoveTokenPool;
+    /* 2748 */ LivePool mFallOutRemoveTokenPool;
     /* 2854 */ EntriesAndCounters mEntriesAndCounters;
     /* 2950 */ PenMarkers mPenMarkers;
     /* 2990 */ ModelRenderDefaultScale mUnk_2990;

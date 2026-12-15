@@ -229,8 +229,8 @@ s32 MultiGridScene::TryInitOnCreate() {
     RemoveButtonsOfKind(47);
     mPenMarkers.ResetMarkers();
     mPenMarkers.SetKindForAllPlayers(2);
-    ((LivePool *) &pad_394[0])->InitSlots(mRisingTokens, 48, 4);
-    ((LivePool *) &pad_4a0[0])->InitSlots(mSinkingTokens, 48, 4);
+    mRisingTokenPool.InitSlots(mRisingTokens, 48, 4);
+    mSinkingTokenPool.InitSlots(mSinkingTokens, 48, 4);
     ResetRoundState();
     mEntriesAndCounters.ResetAll();
     mEntriesAndCounters.PlaceEntriesAndCountersAtFixedY();
@@ -257,8 +257,8 @@ s32 MultiGridScene::AdvanceOnExecute() {
     (this->*gMultiGridStateAdvanceFuncs[mState])();
     mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
     mPenMarkers.AdvanceFollowPensWrapper();
-    ((LivePool *) &pad_394[0])->UpdateLiveItems();
-    ((LivePool *) &pad_4a0[0])->UpdateLiveItems();
+    mRisingTokenPool.UpdateLiveItems();
+    mSinkingTokenPool.UpdateLiveItems();
     AdvanceOffsetStep();
     AdvanceParticles();
     AdvanceSecondsRemaining();
@@ -267,8 +267,8 @@ s32 MultiGridScene::AdvanceOnExecute() {
 
 s32 MultiGridScene::DrawObject() {
     DrawSecondsRemaining();
-    ((LivePool *) &pad_394[0])->DrawLiveItems();
-    ((LivePool *) &pad_4a0[0])->DrawLiveItems();
+    mRisingTokenPool.DrawLiveItems();
+    mSinkingTokenPool.DrawLiveItems();
     mEntriesAndCounters.DrawEntriesAndCounters();
     mPenMarkers.DrawMarkers();
     DrawParticles();
@@ -1392,7 +1392,7 @@ BOOL MultiGridScene::TryEnterRoundEndAndStartToken() {
     mState = MULTI_GRID_STATE_ROUND_END;
     PlaneVector tokenStart(mPenMarkers.mMarkers[solverIndex].mPosX << 12,
                            mPenMarkers.mMarkers[solverIndex].mPosY << 12);
-    StartFirstFreeSlotAtPosCopy(PTR_AT(LivePool, this, 0x394), &tokenStart, solverIndex);
+    StartFirstFreeSlotAtPosCopy(&mRisingTokenPool, &tokenStart, solverIndex);
     return TRUE;
 }
 
@@ -1437,7 +1437,7 @@ void MultiGridScene::StartSinkingTokensByPenaltyByte() {
         if (GetParticipantByte(playerIndex, mPenaltyByte.mReservedByteIndex)) {
             PlaneVector tokenStart(mPenMarkers.mMarkers[playerIndex].mPosX << 12,
                                    mPenMarkers.mMarkers[playerIndex].mPosY << 12);
-            StartFirstFreeSlotAtPosCopy(PTR_AT(LivePool, this, 0x4a0), &tokenStart, playerIndex);
+            StartFirstFreeSlotAtPosCopy(&mSinkingTokenPool, &tokenStart, playerIndex);
             mPenMarkers.HideMarkers(playerIndex);
             RemoveFromCounterIfLive(playerIndex, 1);
         }

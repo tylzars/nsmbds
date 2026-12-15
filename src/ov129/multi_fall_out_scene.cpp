@@ -188,7 +188,7 @@ s32 MultiFallOutScene::TryInitOnCreate() {
         return 0;
     }
     InitMultiRibbons(mRibbons, 6);
-    PTR_AT(LivePool, this, 0x28d4)->InitSlots(mMarkers, 72, 8);
+    mMarkerPool.InitSlots(mMarkers, 72, 8);
     SetScreenGap(16);
     ResetForStartCode(-1);
     return 1;
@@ -211,7 +211,7 @@ void MultiFallOutScene::ResetForStartCode(s32 startCode) {
     ResetEachObjectAndCounters(mRoundIndex);
     gObjectCount = 1;
     ClearMultiRibbonStatusesAndCounts(mRoundIndex);
-    PTR_AT(LivePool, this, 0x28d4)->ClearSlots();
+    mMarkerPool.ClearSlots();
     mTouchEnabled = 0;
     mIsObjectDrawHidden = 0;
     MIi_CpuClear16(0, G2_GetBG3CharPtr(), 0xc000);
@@ -346,7 +346,7 @@ void MultiFallOutScene::AdvanceSwipe() {
 }
 
 s32 MultiFallOutScene::AdvanceOnExecute() {
-    PTR_AT(LivePool, this, 0x28d4)->UpdateLiveItems();
+    mMarkerPool.UpdateLiveItems();
     (this->*mHandlerFunc)();
     AdvanceSwipe();
     return 1;
@@ -356,7 +356,7 @@ s32 gMultiFallOutSceneArchiveSlots[3] = {0x13, 0x1a, 0x2f};
 s32 gIsFrameStartBlockedByFade = 1;
 
 s32 MultiFallOutScene::DrawObject() {
-    PTR_AT(LivePool, this, 0x28d4)->DrawLiveItems();
+    mMarkerPool.DrawLiveItems();
     Vector lightDirection;
     lightDirection.x = 0;
     lightDirection.y = 0;
@@ -638,7 +638,7 @@ void StartFallOutMarker(PlaneVector &startPos, s16 markerIndex) {
     posCopy.mX = startPos.mX;
     posCopy.mY = startPos.mY;
     MultiFallOutScene *scene = (MultiFallOutScene *) gLiveScene;
-    ((LivePool *) scene->mMarkerPool)->StartFirstFreeSlotAtPos(&posCopy, markerIndex);
+    scene->mMarkerPool.StartFirstFreeSlotAtPos(&posCopy, markerIndex);
 }
 
 FallOutMarker::~FallOutMarker() {}

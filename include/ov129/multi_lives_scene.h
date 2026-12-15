@@ -57,7 +57,7 @@ public:
     /* f04 */ MultiLivesSceneHandlerFn mHandlerFunc;
     /* f0c */ MultiCharacter mCharacters[4];
     /* 136c */ RiseSwayMarker mMarkers[8];
-    /* 15ac */ u8 pad_15ac[0x10c];
+    /* 15ac */ LivePool mMarkerPool;
     /* 16b8 */ PenMarkers mPenMarkers;
     /* 16f8 */ s32 mScrollY;
     /* 16fc */ s32 mUnk_16fc;

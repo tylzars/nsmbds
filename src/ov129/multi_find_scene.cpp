@@ -254,8 +254,8 @@ s32 MultiFindScene::TryInitOnCreate() {
     SetScreenGap(48);
     mSecondsRemaining = 30;
     mSecondFrames = 0;
-    PTR_AT(LivePool, this, 0x504)->InitSlots(mCounterAddTokens, 48, 4);
-    PTR_AT(LivePool, this, 0x610)->InitSlots(mCounterRemoveTokens, 48, 4);
+    mCounterAddTokenPool.InitSlots(mCounterAddTokens, 48, 4);
+    mCounterRemoveTokenPool.InitSlots(mCounterRemoveTokens, 48, 4);
     gSlideSpeedPerCall = 8;
     return 1;
 }
@@ -263,15 +263,15 @@ s32 MultiFindScene::TryInitOnCreate() {
 s32 MultiFindScene::AdvanceOnExecute() {
     (this->*gMultiFindStateAdvanceFuncs[mState])();
     mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
-    PTR_AT(LivePool, this, 0x504)->UpdateLiveItems();
-    PTR_AT(LivePool, this, 0x610)->UpdateLiveItems();
+    mCounterAddTokenPool.UpdateLiveItems();
+    mCounterRemoveTokenPool.UpdateLiveItems();
     return 1;
 }
 
 s32 MultiFindScene::DrawObject() {
     NopBeforeDraw();
-    PTR_AT(LivePool, this, 0x504)->DrawLiveItems();
-    PTR_AT(LivePool, this, 0x610)->DrawLiveItems();
+    mCounterAddTokenPool.DrawLiveItems();
+    mCounterRemoveTokenPool.DrawLiveItems();
     DrawCurtains();
     mEntriesAndCounters.DrawEntriesAndCounters();
     DrawTargetKind();
@@ -727,7 +727,7 @@ void MultiFindScene::AdvancePieceTouch() {
             }
             StartSound(gMultiCorrectSoundIdsByTier[soundTier] + mTargetKind * 8);
             PlaneVector targetPos(mPosX[mTargetNumberOrPlacedCount - 1], mPosY[mTargetNumberOrPlacedCount - 1]);
-            StartFirstFreeSlotAtPosCopy(PTR_AT(LivePool, this, 0x504), &targetPos, playerIndex);
+            StartFirstFreeSlotAtPosCopy(&mCounterAddTokenPool, &targetPos, playerIndex);
             return;
         }
         for (s32 j = 0; j < 120; j++) {
@@ -756,7 +756,7 @@ void MultiFindScene::AdvancePieceTouch() {
             StartSound(NCS_SE_SYS_BUZZER);
             StartTouchLockout(gTouchRecords[playerIndex].mX, gTouchRecords[playerIndex].mY, playerIndex);
             PlaneVector piecePos(mPosX[j], mPosY[j]);
-            StartFirstFreeSlotAtPosCopy(PTR_AT(LivePool, this, 0x610), &piecePos, playerIndex);
+            StartFirstFreeSlotAtPosCopy(&mCounterRemoveTokenPool, &piecePos, playerIndex);
             break;
         }
     }

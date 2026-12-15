@@ -70,7 +70,7 @@ public:
     /* f0c */ MultiRibbonCharacter mSlots[3];
     /* 12e4 */ MultiRibbon mRibbons[6];
     /* 2694 */ FallOutMarker mMarkers[8];
-    /* 28d4 */ u8 mMarkerPool[0x10c];
+    /* 28d4 */ LivePool mMarkerPool;
     /* 29e0 */ s32 mTimer;
     /* 29e4 */ s32 mSwipeSoundHandle;
     /* 29e8 */ u8 pad_29e8[0xc];

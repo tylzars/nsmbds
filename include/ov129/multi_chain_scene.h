@@ -144,7 +144,8 @@ public:
     /* b01 */ u8 pad_0b01[0x3];
     /* b04 */ CounterAddToken mCounterAddTokens[4];
     /* bc4 */ CounterRemoveToken mCounterRemoveTokens[8];
-    /* d44 */ u8 pad_0d44[0x218];
+    /* d44 */ LivePool mCounterAddTokenPool;
+    /* e50 */ LivePool mCounterRemoveTokenPool;
     /* f5c */ EntriesAndCounters mEntriesAndCounters;
     /* 1058 */ u8 pad_1058[0x40];
 };

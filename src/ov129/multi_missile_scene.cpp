@@ -245,7 +245,7 @@ s32 MultiMissileScene::TryInitOnCreate() {
         mTeamScores[0].InitPosAndPlayerMask(&secondCameraOffset, firstTeamMask);
         mTeamScores[1].InitPosAndPlayerMask(&firstCameraOffset, secondTeamMask);
     }
-    PTR_AT(LivePool, this, 0x29b8)->InitSlots(mScoreTokens, 0x34, 8);
+    mScoreTokenPool.InitSlots(mScoreTokens, 0x34, 8);
     ResetForStartCode(-1);
     return 1;
 }
@@ -392,7 +392,7 @@ void MultiMissileScene::EnterResultState() {
 void MultiMissileScene::NopHandler() {}
 
 s32 MultiMissileScene::AdvanceOnExecute() {
-    PTR_AT(LivePool, this, 0x29b8)->UpdateLiveItems();
+    mScoreTokenPool.UpdateLiveItems();
     (this->*mHandlerFunc)();
     UpdateSupplies();
     UpdateMissiles();
@@ -428,7 +428,7 @@ s32 MultiMissileScene::DrawObject() {
     }
     NNS_G3dGlbLightVector(0, lightVector.x, lightVector.y, lightVector.z);
     NNS_G3dGlbLightColor(0, 0x7fff);
-    PTR_AT(LivePool, this, 0x29b8)->DrawLiveItems();
+    mScoreTokenPool.DrawLiveItems();
     DrawSupplies();
     DrawMissiles();
     DrawPlayers();
@@ -468,7 +468,7 @@ void MultiMissileScene::ResetForStartCode(s32 startCode) {
     gSecondKindY = 96;
     gTimerKindX = 128;
     gTimerKindY = 96;
-    PTR_AT(LivePool, this, 0x29b8)->ClearSlots();
+    mScoreTokenPool.ClearSlots();
     EnterRouletteOrCountdownState();
 }
 
@@ -540,7 +540,8 @@ void ScreenPoint::StartScoreToken(s16 playerIndex, s16 amount) {
     s32 fixedColumn = mPosX << 12;
     PlaneVector fixedPoint(fixedColumn, fixedRow);
     PlaneVector tokenPos(fixedColumn, fixedRow);
-    PTR_AT(LivePool, gLiveScene, 0x29b8)->StartFirstFreeSlotAtPosWithAmount2(&tokenPos, playerIndex, amount);
+    MultiMissileScene *scene = (MultiMissileScene *) gLiveScene;
+    scene->mScoreTokenPool.StartFirstFreeSlotAtPosWithAmount2(&tokenPos, playerIndex, amount);
 }
 
 void AddTeamScore(s32 playerIndex, s32 amount) {

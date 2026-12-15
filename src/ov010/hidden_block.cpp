@@ -58,7 +58,7 @@ void HiddenBlock::ShiftPlayerAndFlagUpwardContact(Collider *self, Collider *othe
     if (other->mGroup != 1) {
         return;
     }
-    s32 halfOverlap = *PTR_AT(s32, self, 0x64);
+    s32 halfOverlap = self->mHalfOverlapRows[0];
     if (other->mVelocity.y <= 0) {
         return;
     }

@@ -121,8 +121,8 @@ s32 MultiChainScene::TryInitOnCreate() {
     mEntriesAndCounters.ResetAll();
     mEntriesAndCounters.PlaceEntriesAndCountersAtFixedY();
     mEntriesAndCounters.mIsSigned = 1;
-    PTR_AT(LivePool, this, 0xd44)->InitSlots(&mCounterAddTokens, 48, 4);
-    PTR_AT(LivePool, this, 0xe50)->InitSlots(&mCounterRemoveTokens, 48, 8);
+    mCounterAddTokenPool.InitSlots(&mCounterAddTokens, 48, 4);
+    mCounterRemoveTokenPool.InitSlots(&mCounterRemoveTokens, 48, 8);
     gThirdKindX = 128;
     gThirdKindY = 160;
     ResetForStartCode(-1);
@@ -261,7 +261,7 @@ BOOL MultiChainScene::TryTargetChainTouchByPlayer(s32 playerIndex) {
             }
             {
                 PlaneVector tokenPos(headPos.mX, headPos.mY);
-                PTR_AT(LivePool, this, 0xd44)->StartFirstFreeSlotAtPos(&tokenPos, playerIndex);
+                mCounterAddTokenPool.StartFirstFreeSlotAtPos(&tokenPos, playerIndex);
             }
             EnterReveal();
             return TRUE;
@@ -277,7 +277,7 @@ BOOL MultiChainScene::TryTargetChainTouchByPlayer(s32 playerIndex) {
             StartSound(NCS_SE_SYS_BUZZER);
             mPlayerMissTimers[playerIndex] = 60;
             PlaneVector missPos(touchPos.mX, touchPos.mY);
-            PTR_AT(LivePool, this, 0xe50)->StartFirstFreeSlotAtPos(&missPos, playerIndex);
+            mCounterRemoveTokenPool.StartFirstFreeSlotAtPos(&missPos, playerIndex);
         }
     }
     return FALSE;
@@ -392,15 +392,15 @@ s32 MultiChainScene::AdvanceOnExecute() {
         mChains[i].AdvanceWaveAngle();
     }
     mEntriesAndCounters.AdvanceBlinkingAndOffsetMove();
-    PTR_AT(LivePool, this, 0xd44)->UpdateLiveItems();
-    PTR_AT(LivePool, this, 0xe50)->UpdateLiveItems();
+    mCounterAddTokenPool.UpdateLiveItems();
+    mCounterRemoveTokenPool.UpdateLiveItems();
     return 1;
 }
 
 s32 MultiChainScene::DrawObject() {
     mEntriesAndCounters.DrawEntriesAndCounters();
-    PTR_AT(LivePool, this, 0xd44)->DrawLiveItems();
-    PTR_AT(LivePool, this, 0xe50)->DrawLiveItems();
+    mCounterAddTokenPool.DrawLiveItems();
+    mCounterRemoveTokenPool.DrawLiveItems();
     if (mHandlerFunc == &MultiChainScene::AdvanceTouchOrCountdown) {
         for (s32 i = 0; i < gMultiChainCount; i++) {
             mChains[i].DrawSegments();

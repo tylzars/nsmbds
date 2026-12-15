@@ -49,11 +49,8 @@ public:
 
 class LivePool {
 public:
-    void AdvanceLiveListAndTimer();
     void StartToken(PlaneVector *pos, s16 playerIndex, s16 remainingSigned);
     void StartFirstFreeSlotAtPosWithAmount2(PlaneVector *posPtr, s16 playerIndex, s16 amount);
-    LivePool();
-    ~LivePool();
     void StartFirstFreeSlotAtPos(PlaneVector *position, s16 playerIndex);
     void DrawLiveItems();
     void UpdateLiveItems();
@@ -68,6 +65,14 @@ public:
     /* 04 */ LiveItem *mSlots[64];
     /* 104 */ u8 pad_104[0x4];
     /* 108 */ LiveItem *mActiveList;
+};
+
+class TimedLivePool : public LivePool {
+public:
+    TimedLivePool();
+    ~TimedLivePool();
+    void AdvanceLiveListAndTimer();
+
     /* 10c */ s32 mTimer;
 };
 
@@ -120,9 +125,7 @@ PlaneVector ComputeTallyPosOfPlayer(s32 playerIndex);
 
 PlaneVector ComputeAmountPosOfPlayer(s32 playerIndex);
 
-class LivePool;
-
-extern LivePool *gLivePool;
+extern TimedLivePool *gLivePool;
 extern s32 gTallyTotal;
 extern s32 gIsWinnerByPlayer[];
 extern s32 gHighestTally;

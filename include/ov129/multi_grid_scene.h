@@ -223,8 +223,8 @@ public:
     /* 1d4 */ PenMarkers mPenMarkers;
     /* 214 */ RisingToken mRisingTokens[4];
     /* 2d4 */ SinkingToken mSinkingTokens[4];
-    /* 394 */ u8 pad_394[0x10c];
-    /* 4a0 */ u8 pad_4a0[0x10c];
+    /* 394 */ LivePool mRisingTokenPool;
+    /* 4a0 */ LivePool mSinkingTokenPool;
     /* 5ac */ s32 mTouchCounterPosX;
     /* 5b0 */ s32 mTouchCounterPosY;
     /* 5b4 */ s32 mTouchCounterVelocityX;

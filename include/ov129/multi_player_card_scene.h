@@ -130,7 +130,7 @@ public:
     /* 97c */ MultiPlayerCardSceneFn mHandlerFunc;
     /* 984 */ u8 pad_984[0x8];
     /* 98c */ LiveToken mTokenSlots[32];
-    /* 118c */ LivePool mTokenPool;
+    /* 118c */ TimedLivePool mTokenPool;
     /* 129c */ PlayerCycle mPlayerCycle;
     /* 12b0 */ Dealer mDealer;
     /* 1620 */ PlayerCard mPlayerCards[5];

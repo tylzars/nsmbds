@@ -966,7 +966,7 @@ void TextRenderer::ClearArgumentTexts(s32 argumentIndex) {
 TextRenderer::TextRenderer()
     : mCurrentCanvas(NULL), mCursorColumn(0), mCursorRow(0), mPassColumnOffset(0), mPassRowOffset(0),
       mPassPixelValue(0), mColorIndex(0), mMeasurer(this) {
-    TextRenderCanvas *canvasEnd = PTR_AT(TextRenderCanvas, this, 0x15d8);
+    TextRenderCanvas *canvasEnd = mCanvases + 16;
     TextRenderCanvas *canvas = mCanvases;
     for (; canvas < canvasEnd; canvas++) {
         canvas->mMeasurer = &mMeasurer;

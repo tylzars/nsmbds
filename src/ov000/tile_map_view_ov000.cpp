@@ -6087,7 +6087,7 @@ void TileMapView::CopyColumnToBg2Screen(u16 screenX, u16 pixelY, u16 sourceX) {
     for (i = 0; i < 0x20; i++) {
         if (pixelY < 0x1000) {
             tileColumn = gTilePages[GetTilePageIndex(sourceX, pixelY)] + ((sourceX & 0xf0) >> 4);
-            entryOffset = *PTR_AT(u16, tileColumn, (pixelY & 0xf0) * 2);
+            entryOffset = tileColumn[pixelY & 0xf0];
             entryOffset = StoreQuadGridValueAndGetTile(entryOffset, sourceX, pixelY) << 2;
             MIi_CpuCopy16(screenEntries + entryOffset, GetBg2ScreenEntryPtr(screenX, pixelY), 4);
             MIi_CpuCopy16(screenEntries + (u16) (entryOffset + 2), GetBg2ScreenEntryPtr(screenX, pixelY + 8), 4);

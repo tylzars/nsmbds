@@ -143,7 +143,7 @@ public:
     /* 97c */ MultiDiceSceneFn mHandlerFunc;
     /* 984 */ u8 pad_984[0x8];
     /* 98c */ LiveToken mTokenSlots[32];
-    /* 118c */ LivePool mTokenPool;
+    /* 118c */ TimedLivePool mTokenPool;
     /* 129c */ Dealer mDealer;
     /* 160c */ PlayerCycle mPlayerCycle;
     /* 1620 */ MultiDie mDice[20];

@@ -19,7 +19,7 @@
 #include "ov127/can_give_up_entries.h"
 
 s32 gHighestTally;
-LivePool *gLivePool;
+TimedLivePool *gLivePool;
 s32 gConfirmedCount;
 s32 gTallyTotal;
 s32 gIsWinnerByPlayer[4];
@@ -268,12 +268,12 @@ void LiveToken::DrawLiveItem() {
     DrawMultiEntryList2(pos.mX >> 12, pos.mY >> 12, -1, -1);
 }
 
-LivePool::LivePool() {
+TimedLivePool::TimedLivePool() {
     mTimer = 0;
     gLivePool = this;
 }
 
-LivePool::~LivePool() {
+TimedLivePool::~TimedLivePool() {
     gLivePool = NULL;
 }
 
@@ -313,7 +313,7 @@ void StartTokenToAmount(PlaneVector &pos, s16 playerIndex, s32 count, s32 layer)
     gLivePool->mTimer = 33;
 }
 
-void LivePool::AdvanceLiveListAndTimer() {
+void TimedLivePool::AdvanceLiveListAndTimer() {
     UpdateLiveItems();
     ApproachTargetValue(&mTimer, 0, 1);
 }

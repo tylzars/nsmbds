@@ -135,7 +135,7 @@ public:
     /* 23d8 */ Supply mSupplies[6];
     /* 27e0 */ TeamScore mTeamScores[2];
     /* 2818 */ ScoreToken mScoreTokens[8];
-    /* 29b8 */ u8 pad_29b8[0x10c];
+    /* 29b8 */ LivePool mScoreTokenPool;
 };
 
 extern const s32 gTeamRowsThreePlayers[][4];

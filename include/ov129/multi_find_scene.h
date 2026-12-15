@@ -173,7 +173,8 @@ public:
     };
     /* 384 */ MultiFindCounterAddToken mCounterAddTokens[4];
     /* 444 */ MultiFindCounterRemoveToken mCounterRemoveTokens[4];
-    /* 504 */ u8 pad_504[0x218];
+    /* 504 */ LivePool mCounterAddTokenPool;
+    /* 610 */ LivePool mCounterRemoveTokenPool;
     /* 71c */ s32 mPosX[120];
     /* 8fc */ s32 mPosY[120];
     /* adc */ s32 mVelocityX[120];

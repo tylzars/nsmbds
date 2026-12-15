@@ -75,7 +75,7 @@ void MultiLivesScene::ResetForStartCode(s32 restartArg) {
     gFallOutCallback = RemoveLifeAndStartMarkerOfCharacter;
     gLaunchAtBottom = 1;
     gIndicator = gMultiLivesIndicatorEntry;
-    PTR_AT(LivePool, this, 0x15ac)->ClearSlots();
+    mMarkerPool.ClearSlots();
     mPenMarkers.ClearPositionsAndFlagsWrapper();
     for (s32 i = 0; i < 4; i++) {
         mLivesRemaining[i] = 3;
@@ -153,7 +153,7 @@ s32 MultiLivesScene::TryInitOnCreate() {
     secondCamera->mCamPos.z = cameraDepth;
     secondCamera->mFovAngle = 2048;
     secondCamera->RefreshMatrices();
-    PTR_AT(LivePool, this, 0x15ac)->InitSlots(&mMarkers, 72, 8);
+    mMarkerPool.InitSlots(&mMarkers, 72, 8);
     if (!mCharacters[0].TryInitCharacters(gPresentParticipantCount)) {
         return FALSE;
     }
@@ -320,7 +320,7 @@ void MultiLivesScene::NopHandler() {}
 
 s32 MultiLivesScene::AdvanceOnExecute() {
     AdvanceLifeLostTimersAndIcons();
-    PTR_AT(LivePool, this, 0x15ac)->UpdateLiveItems();
+    mMarkerPool.UpdateLiveItems();
     mPenMarkers.AdvanceFollowPensWrapper();
     (this->*mHandlerFunc)();
     return 1;
@@ -402,7 +402,7 @@ void MultiLivesScene::DrawLifeIcons() {
 
 s32 MultiLivesScene::DrawObject() {
     DrawLifeIcons();
-    PTR_AT(LivePool, this, 0x15ac)->DrawLiveItems();
+    mMarkerPool.DrawLiveItems();
     mPenMarkers.DrawMarkers();
     SetGlobalLight();
     DrawCharacters();
@@ -496,7 +496,7 @@ BOOL MultiLivesScene::TryContinueVBlankWrite() {
 
 void RemoveLifeAndStartMarkerAtPos(PlaneVector &pos, s16 playerIndex) {
     MultiLivesScene *scene = (MultiLivesScene *) gLiveScene;
-    LivePool *markerSlots = PTR_AT(LivePool, scene, 0x15ac);
+    LivePool *markerSlots = &scene->mMarkerPool;
     if (scene->mLivesRemaining[playerIndex] != 0) {
         scene->mLivesRemaining[playerIndex]--;
     }

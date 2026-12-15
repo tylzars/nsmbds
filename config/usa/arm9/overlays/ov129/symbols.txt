@@ -100,12 +100,12 @@ _ZN22MultiSceneStateMachine26AdvanceTimerAndHandlerFuncEv kind:function(arm,size
 _ZN22MultiSceneStateMachine10StartStateEi kind:function(arm,size=0x30c) addr:0x020bb650
 _ZN22MultiSceneStateMachineC1Ev kind:function(arm,size=0x30) addr:0x020bb95c
 _Z23ResetKindCoordsAndLayerv kind:function(arm,size=0xac) addr:0x020bb98c
-_ZN8LivePool23AdvanceLiveListAndTimerEv kind:function(arm,size=0x20) addr:0x020bba38
+_ZN13TimedLivePool23AdvanceLiveListAndTimerEv kind:function(arm,size=0x20) addr:0x020bba38
 _Z18StartTokenToAmountR11PlaneVectorsii kind:function(arm,size=0x90) addr:0x020bba58
 _Z27StartTokensToTallyWithSoundR11PlaneVectorssi kind:function(arm,size=0x94) addr:0x020bbae8
 _ZN8LivePool10StartTokenEP11PlaneVectorss kind:function(arm,size=0x44) addr:0x020bbb7c
-_ZN8LivePoolD1Ev kind:function(arm,size=0x14) addr:0x020bbbc0
-_ZN8LivePoolC1Ev kind:function(arm,size=0x18) addr:0x020bbbd4
+_ZN13TimedLivePoolD1Ev kind:function(arm,size=0x14) addr:0x020bbbc0
+_ZN13TimedLivePoolC1Ev kind:function(arm,size=0x18) addr:0x020bbbd4
 _ZN9LiveToken12DrawLiveItemEv kind:function(arm,size=0x48) addr:0x020bbbec
 _ZN9LiveToken14UpdateLiveItemEv kind:function(arm,size=0x154) addr:0x020bbc34
 _ZN9LiveToken15StartFromFieldsEP11PlaneVectorss kind:function(arm,size=0x118) addr:0x020bbd88
@@ -3813,7 +3813,7 @@ gMultiDrifterFastStepAdvanceFuncs kind:bss(size=0x20) addr:0x021224d0
 gPlayers kind:bss addr:0x021224f0
 gMissileCount kind:bss addr:0x021224f4
 gSupplies kind:bss addr:0x021224f8
-_ZGVdepthAxis$3576 kind:bss addr:0x021224fc local
+_ZGVdepthAxis$3577 kind:bss addr:0x021224fc local
 gModelTexPltt kind:bss(size=0x4) addr:0x02122500
 gMissiles kind:bss addr:0x02122504
 gPlayerCount kind:bss addr:0x02122508
@@ -3833,20 +3833,20 @@ gHeadAnmFile kind:bss addr:0x0212255c
 gStandAnmFile kind:bss addr:0x02122564
 gHeadModelFile kind:bss addr:0x0212256c
 gThrowAnmFile kind:bss addr:0x02122574
-@3593 kind:bss addr:0x0212257c local
-@3594 kind:bss addr:0x02122588 local
-@3595 kind:bss addr:0x02122594 local
-@3579 kind:bss addr:0x021225a0 local
-@3596 kind:bss addr:0x021225ac local
-@3597 kind:bss addr:0x021225b8 local
-@3598 kind:bss addr:0x021225c4 local
-@3565 kind:bss addr:0x021225d0 local
-@3566 kind:bss addr:0x021225dc local
-@3567 kind:bss addr:0x021225e8 local
-@3568 kind:bss addr:0x021225f4 local
-@3592 kind:bss addr:0x02122600 local
-@3599 kind:bss addr:0x0212260c local
-depthAxis$3576 kind:bss addr:0x02122618 local
+@3594 kind:bss addr:0x0212257c local
+@3595 kind:bss addr:0x02122588 local
+@3596 kind:bss addr:0x02122594 local
+@3580 kind:bss addr:0x021225a0 local
+@3597 kind:bss addr:0x021225ac local
+@3598 kind:bss addr:0x021225b8 local
+@3599 kind:bss addr:0x021225c4 local
+@3566 kind:bss addr:0x021225d0 local
+@3567 kind:bss addr:0x021225dc local
+@3568 kind:bss addr:0x021225e8 local
+@3569 kind:bss addr:0x021225f4 local
+@3593 kind:bss addr:0x02122600 local
+@3600 kind:bss addr:0x0212260c local
+depthAxis$3577 kind:bss addr:0x02122618 local
 gReflectingImageStateAdvanceFuncs kind:bss addr:0x02122628
 gMultiRoundStateAdvanceFuncs kind:bss addr:0x02122640
 gMultiIntroActorStateAdvanceFuncs kind:bss addr:0x02122668

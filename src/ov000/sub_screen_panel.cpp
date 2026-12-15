@@ -1078,13 +1078,11 @@ void SubScreenPanel::DrawBoxAndContent(s32 slot) {
     s32 contentIndex;
     s32 panelOffsetY;
     s32 subBgScrollHorizontal;
-    s32 slotByteOffset;
     u8 entryAddend;
     s32 isLinkSession;
 
-    slotByteOffset = slot * 12;
-    panelOffsetX = (PTR_AT(SubScreenPanel, this, slotByteOffset))->mPanelOffset[0].mOffsetX >> 12;
-    panelOffsetY = (PTR_AT(SubScreenPanel, this, slotByteOffset))->mPanelOffset[0].mUnk_04 >> 12;
+    panelOffsetX = mPanelOffset[slot].mOffsetX >> 12;
+    panelOffsetY = mPanelOffset[slot].mUnk_04 >> 12;
     subBgScrollHorizontal = gSubBgScrollHorizontal;
     screenX = panelOffsetX - subBgScrollHorizontal;
     screenY = -panelOffsetY;
@@ -1112,7 +1110,7 @@ void SubScreenPanel::DrawBoxAndContent(s32 slot) {
     }
     if (mIsContentShown[slot] != 0 && (s32) gBoxYOffsets[slot] > -192) {
         AddSubOamEntriesAtEntryPos(gBoxContentEntryIndices[contentIndex], gBoxContentEntries[contentIndex], 0,
-                                   entryAddend, 0, (s32) ((u8 *) gBoxScales + slotByteOffset), gBoxAngles[slot], NULL,
+                                   entryAddend, 0, (s32) &gBoxScales[slot], gBoxAngles[slot], NULL,
                                    0, screenX, screenY + gBoxYOffsets[slot]);
     }
     isLinkSession = IsLinkSessionActive();
@@ -1304,7 +1302,7 @@ void UploadSubObjPalettes(void *panel) {
     }
     if (((reg_GX_POWCNT & 0x8000) >> 15) == 0) {
         MIi_CpuCopyFast(gTenPaletteData, SUB_OBJ_PLTT_U8 + 0xa0, 0x20);
-        MIi_CpuCopyFast(PTR_AT(u32, gTenPaletteData, 0x80), SUB_OBJ_PLTT_U8 + 0x120, 0xa0);
+        MIi_CpuCopyFast(gTenPaletteData + 0x20, SUB_OBJ_PLTT_U8 + 0x120, 0xa0);
     } else {
         MIi_CpuCopyFast(gSubObjPaletteData + 0x28, SUB_OBJ_PLTT_U8 + 0xa0, 0x20);
         MIi_CpuCopyFast(gSubObjPaletteData + 0x48, SUB_OBJ_PLTT_U8 + 0x120, 0xa0);
