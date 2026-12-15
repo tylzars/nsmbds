@@ -248,10 +248,10 @@ u32 ComputeFileTableId(u32 fileId) {
     return (fileId >= 0x8000) ? ((u16) fileId) : ((u16) (gFileIdOffset + fileId));
 }
 
-u16 GetFileIdByPath(u32 path) {
+u16 GetFileIdByPath(const u8 *path) {
     FSFileID id;
 
-    ConvertPathToFileIdOrHalt(&id, (const u8 *) path);
+    ConvertPathToFileIdOrHalt(&id, path);
     return id.mFileId;
 }
 

@@ -4181,7 +4181,7 @@ void TileMapView::WriteRectFromBlocks(TileRectWriter *writer) {
 
     for (i = 0, offset = 0; i < 3; i++, offset += 0x100) {
         if (blocks[i].mRowCount > 0) {
-            blocks[i].mRowOffsets = (s32 *) writer + (s64) offset;
+            blocks[i].mRowOffsets = writer->mRowOffsetBuffers[0] + (s64) offset;
         }
     }
 

@@ -36,7 +36,7 @@ static inline void *GetObjVram() {
     return OBJ_VRAM_PTR;
 }
 
-static inline void *GetObjPlttCopy(ValueTableScene *scene) {
+static inline u8 *GetObjPlttCopy(ValueTableScene *scene) {
     return scene->mObjPlttCopy;
 }
 

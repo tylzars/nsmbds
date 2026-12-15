@@ -157,7 +157,7 @@ public:
     /* 14 */ s32 mExitSpeed;
     /* 18 */ s32 mHorizontalOffset;
     /* 1c */ s16 mAngle;
-    /* 1e */ s16 mLiftRemaining;
+    /* 1e */ u16 mLiftRemaining;
     /* 20 */ s8 mGuided;
     /* 21 */ u8 mContactThisCall;
     /* 22 */ s8 mUnk_22;

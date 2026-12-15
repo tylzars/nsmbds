@@ -149,7 +149,7 @@ public:
     u32 ProbeSideTile(s32 columnOffset, s32 rowOffset, u32 requestFlags, u32 side, u32 wallSide);
     u32 ProbeSideTileSpan(const TileBoundsRecord *bounds, u32 side, u32 requestFlags);
     u32 ProbeSideTilePoint(const TileBoundsRecord *bounds, u32 side, u32 requestFlags);
-    u32 RefreshSideContactFlags(u32 *velocityPtr, u32 extraFlags);
+    u32 RefreshSideContactFlags(s32 *velocityPtr, u32 extraFlags);
     u32 SnapToTopSlope(u32 requestFlags, s32 canRetryNeighbors);
     u32 ProbeTopBumpTile(s32 offsetX, s32 offsetY, u32 requestFlags, TileStrikeRecord *pending);
     u32 ProbeTopTile(s32 offsetX, s32 offsetY, u32 requestFlags);

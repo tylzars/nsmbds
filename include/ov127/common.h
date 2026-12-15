@@ -228,7 +228,7 @@ void AddOamEntriesToSecondListEx(OamSourceEntry *entries, s32 anchorColumn, s32 
 struct OamRecord;
 
 void AddOamEntryWithMatrix(s32 listIndex, OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
-                           s32 lowerField, void *matrix);
+                           s32 lowerField, s32 *matrix);
 
 void WriteQuaternionBetweenVectors(Quaternion *quat, Vector *firstVector, Vector *secondVector);
 void WriteRotationMatrixAtOrigin(Quaternion *quat, MtxFx43 *matrix);

@@ -184,7 +184,7 @@ void EntryMenuScreen::RefreshBg1Scr() {
     s32 textStartColumn = 0;
     s32 rowIndex;
     s32 entryCount;
-    s8 *buildtimeCursor;
+    char *buildtimeCursor;
     s32 buildtimeColumn;
     s32 selectedEntryIndex;
     if (mEntryCount <= 10) {
@@ -195,7 +195,7 @@ void EntryMenuScreen::RefreshBg1Scr() {
     for (rowIndex = 0; rowIndex < 24; rowIndex++) {
         if (rowIndex < 4) {
             if (rowIndex == 0) {
-                buildtimeCursor = (s8 *) gBuildtimeText;
+                buildtimeCursor = gBuildtimeText;
                 buildtimeColumn = buildtimeStartColumn;
                 do {
                     if (*buildtimeCursor != 0) {

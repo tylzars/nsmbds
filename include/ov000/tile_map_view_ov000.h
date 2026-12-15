@@ -481,7 +481,7 @@ struct PathScroll {
 extern u8 gAttributePageIndicesByTileValue[];
 
 struct TileRectWriter {
-    /* 000 */ u8 pad_000[0xc00];
+    /* 000 */ s32 mRowOffsetBuffers[3][0x100];
     /* c00 */ u8 *mEntries;
     /* c04 */ u8 mUnk_c04;
     /* c05 */ u8 mUnk_c05;

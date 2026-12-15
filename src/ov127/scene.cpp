@@ -83,7 +83,7 @@ void DrawEntriesOnScreen(OamSourceEntry *entries, s32 column, s32 row, s32 scree
     }
 }
 
-void DrawMatrixEntryOnScreen(OamSourceEntry *entry, s32 column, s32 row, s32 screen, s32 priority, void *matrix) {
+void DrawMatrixEntryOnScreen(OamSourceEntry *entry, s32 column, s32 row, s32 screen, s32 priority, s32 *matrix) {
     if (screen == -1) {
         DrawMatrixEntryOnBoth(entry, column, row, -1, priority, matrix);
     } else if (screen == 0) {

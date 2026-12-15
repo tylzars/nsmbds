@@ -32,7 +32,7 @@ BOOL TryActivateButtonOfKind(s32 kind);
 
 void OpenButton(s32 kind, s32 column, s32 row, s32 screen, s32 priority, s16 entranceStyle);
 void ResetButtonsParticlesAndTileSlots(void);
-void DrawMatrixEntryOnScreen(OamSourceEntry *entry, s32 column, s32 row, s32 screen, s32 priority, void *matrix);
+void DrawMatrixEntryOnScreen(OamSourceEntry *entry, s32 column, s32 row, s32 screen, s32 priority, s32 *matrix);
 void DrawEntriesOnScreen(OamSourceEntry *entries, s32 column, s32 row, s32 screen, s32 priority);
 void DrawEntryOnScreenWithNullMatrix(OamSourceEntry *entry, s32 column, s32 row, s32 screen, s32 priority);
 

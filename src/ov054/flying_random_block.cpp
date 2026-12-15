@@ -267,7 +267,7 @@ s32 FlyingRandomBlock::FindWallSide() {
     Vec3 sideBounds = gFlyingRandomWallSideBounds;
     for (s32 passIndex = 0; passIndex < 2; passIndex++) {
         tileContact.SetBoundsFromObject(this, NULL, NULL, (TileBoundsRecord *) &sideBounds, NULL);
-        u32 velocityX = -0x1000;
+        s32 velocityX = -0x1000;
         if (tileContact.RefreshSideContactFlags(&velocityX, 0) != 0) {
             return 0;
         }

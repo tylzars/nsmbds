@@ -202,17 +202,17 @@ void StartParentSessionStepTimer(void) {
     }
 }
 
-u8 *GetParentEntryInfo(u32 entryIndex) {
+ParticipantInfo *GetParentEntryInfo(u32 entryIndex) {
     u8 *parentEntry = (u8 *) FindParentEntry(entryIndex);
-    u8 *infoRecord;
+    ParticipantInfo *infoRecord;
 
     if (parentEntry != NULL) {
         if (IsFakeScanActive() == 0) {
-            infoRecord = parentEntry + 0x50;
+            infoRecord = (ParticipantInfo *) (parentEntry + 0x50);
         } else {
-            infoRecord = (u8 *) GetFakeParentGameInfoTable() + entryIndex * 0x4c0 + 0x220;
+            infoRecord = (ParticipantInfo *) ((u8 *) GetFakeParentGameInfoTable() + entryIndex * 0x4c0 + 0x220);
         }
-        if (infoRecord[1] != 0) {
+        if (infoRecord->mNickNameLength != 0) {
             return infoRecord;
         }
     }

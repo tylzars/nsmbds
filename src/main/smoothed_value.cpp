@@ -151,7 +151,7 @@ s32 SmoothedValue::AdvanceFractionToTarget(s32 target, s32 fraction, s32 maxStep
         mTarget = target;
         mReached = 0;
     }
-    if (ApproachTargetValueByFraction((s32 *) this, target, fraction, maxStep, minStep) == 0) {
+    if (ApproachTargetValueByFraction(&mValue, target, fraction, maxStep, minStep) == 0) {
         mReached = 1;
     }
     return mValue;

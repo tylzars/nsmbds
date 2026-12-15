@@ -64,7 +64,7 @@
 #include "itcm/irq_wake.h"
 
 void AddOamEntryWithMatrix(s32 listIndex, OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
-                           s32 lowerField, void *matrix) {
+                           s32 lowerField, s32 *matrix) {
     OamSourceEntry *v1 = entries;
     OamSourceEntry *o = (OamSourceEntry *) entries;
     OamRecord *record;
@@ -130,7 +130,7 @@ void AddOamEntryWithMatrix(s32 listIndex, OamSourceEntry *entries, s32 anchorCol
         lowerField = (v1->mUnk_04 << 20) >> 30;
     }
     if (matrix != NULL) {
-        matrixIndex = FindOrAddMatrix(record - *recordCountPointer, usedMatrixCountPointer, (s32 *) matrix);
+        matrixIndex = FindOrAddMatrix(record - *recordCountPointer, usedMatrixCountPointer, matrix);
         if (matrixIndex == -1) {
             return;
         }

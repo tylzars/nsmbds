@@ -2,9 +2,11 @@
 
 #include "types.h"
 
+struct ParticipantInfo;
+
 void ClearEntryResetStagesStartState5(void);
 u8 *GetParentEntryId(u32 entryIndex);
-u8 *GetParentEntryInfo(u32 entryIndex);
+ParticipantInfo *GetParentEntryInfo(u32 entryIndex);
 void StartParentSessionStepTimer(void);
 BOOL TryStartFakeScanConnection(void);
 void AdvanceParticipantConnection(void);

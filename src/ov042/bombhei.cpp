@@ -607,7 +607,7 @@ miss:
         BOOL isParamVelocity = mCurrentFunc == paramVelocityFunc;
         if (isParamVelocity) {
             sideValue = gSignByDirection[mFacing ^ 1];
-            mMainTileContact.RefreshSideContactFlags((u32 *) &sideValue, 0);
+            mMainTileContact.RefreshSideContactFlags(&sideValue, 0);
         }
         mVelocity.x = 0;
         mVelocity.y = 0;

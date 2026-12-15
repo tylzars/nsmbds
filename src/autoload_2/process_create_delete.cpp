@@ -423,7 +423,7 @@ u64 GetScaledTick(void) {
     return OS_GetTick() * 64000 / 0x82ea;
 }
 
-s32 InitBackupAndStoreString(void *backupType, u8 *sourceString) {
+s32 InitBackupAndStoreString(s32 backupType, u8 *sourceString) {
     s32 lockId;
     u32 i;
     u8 *writeCursor;
@@ -438,7 +438,7 @@ s32 InitBackupAndStoreString(void *backupType, u8 *sourceString) {
         return 1;
     }
     CARD_LockBackup(lockId);
-    if (CARD_IdentifyBackup((s32) backupType) == 0) {
+    if (CARD_IdentifyBackup(backupType) == 0) {
         CARD_UnlockBackup(lockId);
         OS_ReleaseLockID(lockId);
         return 1;

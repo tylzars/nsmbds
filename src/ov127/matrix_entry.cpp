@@ -129,7 +129,7 @@ void ClearBgScrolls(void) {
     SetSubBg3Scroll(0, 0);
 }
 
-void DrawMatrixEntryOnBothAsIs(OamSourceEntry *entry, s32 column, s32 row, void *matrix) {
+void DrawMatrixEntryOnBothAsIs(OamSourceEntry *entry, s32 column, s32 row, s32 *matrix) {
     if (gActiveScene == NULL) {
         return;
     }
@@ -137,7 +137,7 @@ void DrawMatrixEntryOnBothAsIs(OamSourceEntry *entry, s32 column, s32 row, void 
     AddOamEntryWithMatrix(1, entry, column, row, -1, -1, matrix);
 }
 
-void DrawMatrixEntryOnBothPaletteOnly(OamSourceEntry *entry, s32 column, s32 row, s32 paletteBank, void *matrix) {
+void DrawMatrixEntryOnBothPaletteOnly(OamSourceEntry *entry, s32 column, s32 row, s32 paletteBank, s32 *matrix) {
     if (gActiveScene == NULL) {
         return;
     }
@@ -145,7 +145,7 @@ void DrawMatrixEntryOnBothPaletteOnly(OamSourceEntry *entry, s32 column, s32 row
     AddOamEntryWithMatrix(1, entry, column, row, paletteBank, -1, matrix);
 }
 
-void DrawMatrixEntryOnBoth(OamSourceEntry *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix) {
+void DrawMatrixEntryOnBoth(OamSourceEntry *entry, s32 column, s32 row, s32 paletteBank, s32 priority, s32 *matrix) {
     if (gActiveScene == NULL) {
         return;
     }
@@ -177,14 +177,14 @@ void DrawEntriesOnBoth(OamSourceEntry *entries, s32 column, s32 row, s32 palette
     AddOamEntriesToSecondListEx(entries, column, row, paletteBank, priority);
 }
 
-void DrawMatrixEntryOnUpperAsIs(OamSourceEntry *entry, s32 column, s32 row, void *matrix) {
+void DrawMatrixEntryOnUpperAsIs(OamSourceEntry *entry, s32 column, s32 row, s32 *matrix) {
     if (gActiveScene == NULL) {
         return;
     }
     AddOamEntryWithMatrix(0, entry, column, row, -1, -1, matrix);
 }
 
-void DrawMatrixEntryOnUpper(OamSourceEntry *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix) {
+void DrawMatrixEntryOnUpper(OamSourceEntry *entry, s32 column, s32 row, s32 paletteBank, s32 priority, s32 *matrix) {
     if (gActiveScene == NULL) {
         return;
     }
@@ -206,14 +206,14 @@ void DrawEntriesOnUpper(OamSourceEntry *entries, s32 column, s32 row, s32 palett
     AddOamEntriesWithScaleAndAngle(0, entries, column, row, paletteBank, priority, 0x1000, 0x1000, 0, -1);
 }
 
-void DrawMatrixEntryOnLowerAsIs(OamSourceEntry *entry, s32 column, s32 row, void *matrix) {
+void DrawMatrixEntryOnLowerAsIs(OamSourceEntry *entry, s32 column, s32 row, s32 *matrix) {
     if (gActiveScene == NULL) {
         return;
     }
     AddOamEntryWithMatrix(1, entry, column, row, -1, -1, matrix);
 }
 
-void DrawMatrixEntryOnLower(OamSourceEntry *entry, s32 column, s32 row, s32 paletteBank, s32 priority, void *matrix) {
+void DrawMatrixEntryOnLower(OamSourceEntry *entry, s32 column, s32 row, s32 paletteBank, s32 priority, s32 *matrix) {
     if (gActiveScene == NULL) {
         return;
     }
@@ -249,7 +249,7 @@ s32 CopyEntriesWithTileOffset(OamSourceEntry *sourceEntries, OamSourceEntry *des
     return copiedCount;
 }
 
-void OamSourceEntry::DrawOnLowerWithMatrix(s32 column, s32 row, void *matrix) {
+void OamSourceEntry::DrawOnLowerWithMatrix(s32 column, s32 row, s32 *matrix) {
     OamSourceEntry entryCopy = *this;
     if (gActiveScene != NULL && gActiveScene->GetScreenMode() == 2) {
         entryCopy.mT = mT - 0x200 & 0x3ff;
@@ -257,7 +257,7 @@ void OamSourceEntry::DrawOnLowerWithMatrix(s32 column, s32 row, void *matrix) {
     DrawMatrixEntryOnScreen(&entryCopy, column, row, 0, -1, matrix);
 }
 
-void DrawEachEntryOnLowerWithMatrix(OamSourceEntry *entries, s32 column, s32 row, void *matrix) {
+void DrawEachEntryOnLowerWithMatrix(OamSourceEntry *entries, s32 column, s32 row, s32 *matrix) {
     do {
         entries->DrawOnLowerWithMatrix(column, row, matrix);
     } while ((entries++)->mUnk_06 != 0xffff);

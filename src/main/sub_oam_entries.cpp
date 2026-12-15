@@ -8,16 +8,17 @@
 #include "code_01ffaa50.h"
 #include "code_01ffc968.h"
 #include "fixed12.h"
+#include "main/plane_vector.h"
 
 BOOL AddSubOamEntriesWithScale(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, u32 flags, u8 addend,
-                               u8 listRecordIndex, s32 *scaleRecord, u16 angle, RotationCenter *center, u8 stopBits) {
+                               u8 listRecordIndex, PlaneVector *scaleRecord, u16 angle, RotationCenter *center, u8 stopBits) {
     MtxFx22 scaleMatrix;
     s32 absElement0;
     u16 flipBitsShifted;
     MTX_Identity22_(&scaleMatrix);
     if (scaleRecord != NULL) {
-        scaleMatrix.mElements[0] = FX_Div(scaleMatrix.mElements[0], scaleRecord[1]);
-        scaleMatrix.mElements[3] = FX_Div(scaleMatrix.mElements[3], scaleRecord[2]);
+        scaleMatrix.mElements[0] = FX_Div(scaleMatrix.mElements[0], scaleRecord->mX);
+        scaleMatrix.mElements[3] = FX_Div(scaleMatrix.mElements[3], scaleRecord->mY);
     }
     if (flags & 4 || scaleMatrix.mElements[0] == 0x1000 && scaleMatrix.mElements[3] == 0x1000 && angle == 0) {
         return AddSubOamEntriesUnscaled(entries, anchorColumn, anchorRow, flags, addend, listRecordIndex, stopBits);

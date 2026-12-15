@@ -194,7 +194,7 @@ public:
     MultiBallScene();
     virtual ~MultiBallScene();
     virtual s32 TryInitOnCreate();
-    void StartSoundByVerticalDistance(s32 soundId, s32 *positionPtr);
+    void StartSoundByVerticalDistance(s32 soundId, PlaneVector *positionPtr);
     void RefreshCamerasAndModelMatrices();
     void ResolvePlayerContacts();
     void WriteScreenEntryBuffer();

@@ -1059,7 +1059,7 @@ void SubScreenPanel::DrawCollectiblesAndStartPulses() {
                 entryAddend = 10;
             }
         }
-        AddSubOamEntriesAtEntryPos(i + 11, &gCollectibleEntry, 0, entryAddend, 0, (s32) collectibleScale, 0, NULL, 0,
+        AddSubOamEntriesAtEntryPos(i + 11, &gCollectibleEntry, 0, entryAddend, 0, (PlaneVector *) collectibleScale, 0, NULL, 0,
                                    -gSubBgScrollHorizontal, 0);
     }
     for (j = 0; j < 3; j++) {
@@ -1110,7 +1110,7 @@ void SubScreenPanel::DrawBoxAndContent(s32 slot) {
     }
     if (mIsContentShown[slot] != 0 && (s32) gBoxYOffsets[slot] > -192) {
         AddSubOamEntriesAtEntryPos(gBoxContentEntryIndices[contentIndex], gBoxContentEntries[contentIndex], 0,
-                                   entryAddend, 0, (s32) &gBoxScales[slot], gBoxAngles[slot], NULL,
+                                   entryAddend, 0, &gBoxScales[slot], gBoxAngles[slot], NULL,
                                    0, screenX, screenY + gBoxYOffsets[slot]);
     }
     isLinkSession = IsLinkSessionActive();
@@ -1185,7 +1185,7 @@ void SubScreenPanel::DrawProgressMarker(s32 originX, s32 originY) {
     if (gProgressMarkerPresent == 0) {
         return;
     }
-    AddSubOamEntriesAtEntryPos(2, gProgressMarkerSourceEntries, 0, 0, 0, (s32) &mMarkerPulse, 0, NULL, 0,
+    AddSubOamEntriesAtEntryPos(2, gProgressMarkerSourceEntries, 0, 0, 0, (PlaneVector *) &mMarkerPulse, 0, NULL, 0,
                                originX + gProgressMarkerValue * 209 / 4096, originY);
 }
 

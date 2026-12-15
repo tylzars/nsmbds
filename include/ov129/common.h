@@ -1279,14 +1279,14 @@ OamRecord *DrawScaledEntryByRow(OamSourceEntry *entry, s32 column, s32 row, s32 
 void AddOamEntriesToSecondList(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow);
 void AddOamEntriesToSecondListEx(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
                                  s32 lowerField);
-void DrawMatrixEntryOnScreen(OamSourceEntry *entry, s32 column, s32 row, s32 screen, s32 priority, void *matrix);
+void DrawMatrixEntryOnScreen(OamSourceEntry *entry, s32 column, s32 row, s32 screen, s32 priority, s32 *matrix);
 void DrawEntriesOnScreen(OamSourceEntry *entries, s32 column, s32 row, s32 screen, s32 priority);
-void DrawMatrixEntryOnLowerAsIs(OamSourceEntry *entry, s32 column, s32 row, void *matrix);
+void DrawMatrixEntryOnLowerAsIs(OamSourceEntry *entry, s32 column, s32 row, s32 *matrix);
 
 extern OamSourceEntry *gCardHandSceneEntryTable[];
 extern OamSourceEntry *gCardHandPlayerEntryPointer;
 
-void DrawMatrixEntryOnUpperAsIs(OamSourceEntry *entry, s32 column, s32 row, void *matrix);
+void DrawMatrixEntryOnUpperAsIs(OamSourceEntry *entry, s32 column, s32 row, s32 *matrix);
 
 s32 SetLowMusicTargetSmallStepFlagOff(void);
 s32 CountPlayingSeqsOfPlayerOne(void);
@@ -1329,4 +1329,4 @@ extern OamSourceEntry *gRegionJAndGiveUpEntryTable[];
 
 s32 GetScreenGap(void);
 
-void DrawMatrixEntryOnBothPaletteOnly(OamSourceEntry *entry, s32 column, s32 row, s32 paletteBank, void *matrix);
+void DrawMatrixEntryOnBothPaletteOnly(OamSourceEntry *entry, s32 column, s32 row, s32 paletteBank, s32 *matrix);

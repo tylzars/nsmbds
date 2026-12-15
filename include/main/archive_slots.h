@@ -65,7 +65,7 @@ BOOL TryLoadArchiveSlotNegativeAlignment(u32 slotIndex, Heap *heap);
 BOOL TryLoadArchiveSlot(u32 slotIndex, s32 alignmentSelector, Heap *heap);
 void UnloadArchiveAndFree(void *archive, Heap *heap);
 void *LoadArchiveFromFile(const char *archiveName, const char *filePath, Heap *heap, s32 alignment);
-u16 GetFileIdByPath(u32 path);
+u16 GetFileIdByPath(const u8 *path);
 u32 ComputeFileTableId(u32 fileId);
 void RefreshFileIdOffset(s32 fileIndex, s32 tableId);
 BOOL SetFileIdCount(u16 fileCount);

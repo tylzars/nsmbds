@@ -22,7 +22,7 @@ typedef struct ProcessKindRecord {
 
 s32 WriteBackupBlockToBothHalves(u8 *data, u32 dataSize, u32 unitIndex);
 
-s32 InitBackupAndStoreString(void *backupType, u8 *sourceString);
+s32 InitBackupAndStoreString(s32 backupType, u8 *sourceString);
 
 u64 GetScaledTick(void);
 

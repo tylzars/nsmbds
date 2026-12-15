@@ -54,7 +54,7 @@ static inline void *GetObjVram() {
     return OBJ_VRAM_PTR;
 }
 
-static inline void *GetObjPlttCopy(ValueTableScene *scene) {
+static inline u8 *GetObjPlttCopy(ValueTableScene *scene) {
     return scene->mObjPlttCopy;
 }
 
@@ -604,7 +604,7 @@ void ValueTableScene::SaveDisplayAndUploadPanelGraphics() {
     mSavedSubObjBank = GX_GetBankForSubOBJ();
     GX_SetBankForSubOBJ(256);
     MIi_CpuCopy32(OBJ_PLTT_U8 + 0x20, mObjPlttCopy, 480);
-    MIi_CpuCopy32(SUB_OBJ_PLTT_PTR, (u32 *) ((u8 *) GetObjPlttCopy(this) + 0x300), 64);
+    MIi_CpuCopy32(SUB_OBJ_PLTT_PTR, GetObjPlttCopy(this) + 0x300, 64);
     GX_LoadOBJPltt(gValueTableObjPltt, 32, 160);
     GXS_LoadOBJPltt(gSubObjPalette, 0, 64);
     MIi_CpuClear16(0, BG_PLTT_PTR, 2);
@@ -638,8 +638,8 @@ void ValueTableScene::RestoreDisplayAndObjCopies() {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | (gSubDispcntBits13to15 << 13);
     GX_SetBankForSubOBJ(mSavedSubObjBank);
     GX_LoadOBJPltt(mObjPlttCopy, 32, 480);
-    GXS_LoadOBJPltt((u8 *) GetObjPlttCopy(this) + 0x300, 0, 64);
-    MIi_CpuCopy32((u32 *) mObjVramCopy, OBJ_VRAM_PTR, 4096);
+    GXS_LoadOBJPltt(GetObjPlttCopy(this) + 0x300, 0, 64);
+    MIi_CpuCopy32(mObjVramCopy, OBJ_VRAM_PTR, 4096);
     gMainDispcntFlags = mSavedMainDispcntBits;
     gSubDispcntFlags = mSavedSubDispcntBits;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (gMainDispcntFlags << 8);

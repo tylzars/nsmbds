@@ -410,7 +410,7 @@ s32 MultiMissileScene::DrawObject() {
                                  NUMBER_ALIGNMENT_FIRST_DIGIT_AT_X, 0);
             DrawMatrixEntryOnLowerAsIs(gMultiEntryLists[1], 0xd5, 8, NULL);
             HalfScaleMatrix halfScaleMatrix = gHalfScaleMatrix;
-            DrawMatrixEntryOnLowerAsIs(gEntryListPair.mFirstEntries, 0xc5, 8, &halfScaleMatrix);
+            DrawMatrixEntryOnLowerAsIs(gEntryListPair.mFirstEntries, 0xc5, 8, halfScaleMatrix.mElements);
         }
     }
     DrawNumberByDivision(20, 18, mSecondsRemaining, 1, 0, 0, 0);

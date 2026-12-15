@@ -450,7 +450,7 @@ void OpponentSearchScreen::EnterThirdPage() {
 }
 
 void OpponentSearchScreen::AdvanceThirdPage() {
-    u8 *foundEntry;
+    ParticipantInfo *foundEntry;
     mTextPanel.AdvanceCycle();
     if (mFoundIdTimer > 0) {
         mFoundIdTimer--;
@@ -500,7 +500,7 @@ void OpponentSearchScreen::AdvanceThirdPage() {
         return;
     }
     RequestPageAndStartTimer(&gFourthPage, 1, 1);
-    WriteText(&gArgumentSourceText, foundEntry + 2, foundEntry[1]);
+    WriteText(&gArgumentSourceText, &foundEntry->mNickName, foundEntry->mNickNameLength);
     mTextPanel.StopCycle();
 }
 
@@ -931,11 +931,11 @@ BOOL OpponentSearchScreen::TryStartSearch() {
     return started;
 }
 
-u8 *OpponentSearchScreen::FindEntry() {
+ParticipantInfo *OpponentSearchScreen::FindEntry() {
     if (mSearchKind == OPPONENT_SEARCH_KIND_FIND_ENTRY) {
         s32 i;
         for (i = 0; i < 4; i++) {
-            u8 *candidateEntry = GetParentEntryInfo(i);
+            ParticipantInfo *candidateEntry = GetParentEntryInfo(i);
             if (candidateEntry != NULL) {
                 u8 *candidateId = GetParentEntryId(i);
                 if (mHasLastFoundId == 0 || memcmp(candidateId, mLastFoundId, 6) != 0) {
@@ -951,9 +951,9 @@ u8 *OpponentSearchScreen::FindEntry() {
         s32 i;
         for (i = 1; i < 4; i++) {
             ParticipantInfo *tableEntry = &gParticipantInfos[i];
-            u8 *flaggedEntry;
+            ParticipantInfo *flaggedEntry;
             if (tableEntry->mIsFilled != 0) {
-                flaggedEntry = (u8 *) tableEntry;
+                flaggedEntry = tableEntry;
             } else {
                 flaggedEntry = NULL;
             }

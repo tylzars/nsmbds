@@ -923,7 +923,7 @@ BOOL ReactiveObject::TryStartBeingCarriedBy(SlotPlayer *player) {
 
 BOOL ReactiveObject::RefreshSideContactAndIsCenterSolid() {
     s32 facingSign = gSignByDirection[mFacing];
-    mMainTileContact.RefreshSideContactFlags((u32 *) &facingSign, 0);
+    mMainTileContact.RefreshSideContactFlags(&facingSign, 0);
     if (mFlags & REACTIVE_OBJECT_FLAG_CHECK_CENTER_SOLID) {
         Vector centerPos(mPos);
         Vec3 *centerPtr = (Vec3 *) ((s32 *) &centerPos + 1);

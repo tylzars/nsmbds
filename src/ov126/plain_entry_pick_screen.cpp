@@ -431,7 +431,7 @@ void BgVBlankWriter::FreeSubBgPaletteAndClearPointer() {
 
 void BgVBlankWriter::CopyBgPalettesAndFlush() {
     MIi_CpuCopy32(BG_PLTT_PTR, mSavedBgPalettes, 0x200);
-    MIi_CpuCopy32(SUB_BG_PLTT_PTR, (u32 *) ((u8 *) mSavedBgPalettes + 0x200), 0x200);
+    MIi_CpuCopy32(SUB_BG_PLTT_PTR, (u8 *) mSavedBgPalettes + 0x200, 0x200);
     FlushCacheRangeOrAll(mSavedBgPalettes, 0x400);
 }
 

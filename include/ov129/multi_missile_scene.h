@@ -176,10 +176,7 @@ void ResetPlayers();
 void InitPlayers(Thrower *throwerPtr, s32 playerCount);
 
 struct HalfScaleMatrix {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 00 */ s32 mElements[4];
 };
 
 struct PoseOrder {

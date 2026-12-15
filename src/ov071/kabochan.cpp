@@ -218,7 +218,7 @@ BOOL Kabochan::AdvanceMoveUntilSideContact(s32 funcArgument) {
         AdvanceVelocityY();
         AdvancePositionByAngle();
         u32 topContact = mMainTileContact.RefreshTopContactWithLine();
-        u32 sideContactFlags = mMainTileContact.RefreshSideContactFlags((u32 *) &mVelocity.x, 0);
+        u32 sideContactFlags = mMainTileContact.RefreshSideContactFlags(&mVelocity.x, 0);
         if (topContact != 0) {
             mVelocity.y = 0;
         }

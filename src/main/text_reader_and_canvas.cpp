@@ -1,4 +1,5 @@
 #include "main/text_reader_and_canvas.h"
+#include "main/wireless_connection_stages.h"
 #include "main/text_panel.h"
 #include "main/system_init_and_sleep.h"
 #include "main/connection_callback_queue.h"
@@ -600,7 +601,7 @@ void WriteOwnerNickname(NicknameText *textTarget) {
     }
 }
 
-void WriteText(NicknameText *textTarget, void *source, u32 length) {
+void WriteText(NicknameText *textTarget, NickName *source, u32 length) {
     u32 count, bufferSize, i;
     bufferSize = textTarget->GetTextBufferSize();
     MI_CpuFill8(textTarget->GetTextBuffer(), 0, bufferSize);
@@ -609,7 +610,7 @@ void WriteText(NicknameText *textTarget, void *source, u32 length) {
         count = 10;
     }
     for (i = 0; i < count; i++) {
-        textTarget->mTextBuffer[i] = ((u16 *) source)[i];
+        textTarget->mTextBuffer[i] = source->mGlyphCodes[i];
     }
 }
 
@@ -1101,7 +1102,7 @@ void TextRenderer::DrawCharacter(DecodedCharacter *decodedCharacter) {
     GlyphSource glyph;
     glyph.mWidths = (GlyphWidth *) NNS_G2dFontGetCharWidthsFromIndex(font, glyphIndex);
     GlyphBitmapInfo *glyphTable = font->mUnk_00->mUnk_08;
-    glyph.mBitmap = (u8 *) glyphTable + 8 + glyphIndex * glyphTable->mGlyphByteSize;
+    glyph.mBitmap = glyphTable->mGlyphBitmaps + glyphIndex * glyphTable->mGlyphByteSize;
     BlitGlyph(&glyph);
     mCursorColumn += glyph.mWidths->mAdvance + mCurrentCanvas->mLetterSpacing;
 }

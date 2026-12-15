@@ -2,10 +2,12 @@
 
 #include "types.h"
 
+class PlaneVector;
+
 extern const s16 data_02080304[];
 
 struct OamSourceEntry {
-    void DrawOnLowerWithMatrix(s32 column, s32 row, void *matrix);
+    void DrawOnLowerWithMatrix(s32 column, s32 row, s32 *matrix);
     union {
         u32 mUnk_00;
         s8 mYSigned;
@@ -112,4 +114,4 @@ BOOL AddSubOamEntriesWithMatrix(OamSourceEntry *entries, s32 anchorColumn, s32 a
 BOOL AddSubOamEntriesUnscaled(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 flags, u8 addend,
                               u8 listRecordIndex, u8 stopBits);
 BOOL AddSubOamEntriesWithScale(OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, u32 flags, u8 addend,
-                               u8 listRecordIndex, s32 *scaleRecord, u16 angle, RotationCenter *center, u8 stopBits);
+                               u8 listRecordIndex, PlaneVector *scaleRecord, u16 angle, RotationCenter *center, u8 stopBits);

@@ -193,10 +193,10 @@ u32 Karon::RefreshContactBits() {
     } else {
         velocityIfNotMovingLeft = -1;
     }
-    if (mMainTileContact.RefreshSideContactFlags((u32 *) &velocityIfMovingLeft, 0) != 0) {
+    if (mMainTileContact.RefreshSideContactFlags(&velocityIfMovingLeft, 0) != 0) {
         contactBits |= 4;
     }
-    mMainTileContact.RefreshSideContactFlags((u32 *) &velocityIfNotMovingLeft, 0);
+    mMainTileContact.RefreshSideContactFlags(&velocityIfNotMovingLeft, 0);
     return contactBits;
 }
 

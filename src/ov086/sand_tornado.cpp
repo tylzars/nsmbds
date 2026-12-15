@@ -106,7 +106,7 @@ void ResolveSandTornadoContact(Collider *ownerCollider, Collider *otherCollider)
     } else {
         guidedState->mExitSpeed = 0x800;
     }
-    if (DecrementHalfwordUnlessZero((u16 *) &guidedState->mLiftRemaining) == 0) {
+    if (DecrementHalfwordUnlessZero(&guidedState->mLiftRemaining) == 0) {
         slotPlayer->mVelocity.y = 0x1000;
     }
 }

@@ -1,5 +1,6 @@
 #include "main/textured_strip.h"
 #include "main/file_slot.h"
+#include "ov010/slot_player.h"
 #include "registers.h"
 #include "autoload_3/scratch_matrix.h"
 #include "autoload_3/data_02085b10.h"
@@ -94,7 +95,7 @@ void SetNodeTranslationAndRotateZ(NNSG3dRS *renderState) {
     s32 nodeIndex;
     u16 *nodeRecord;
     NNSG3dJntAnmResult *nodeAnimResult;
-    u8 *userData;
+    SlotPlayer *userData;
     MtxFx43 rotationMatrix;
     NNSG3dResDict *dict = renderState->mResNodeInfo;
 
@@ -118,16 +119,16 @@ void SetNodeTranslationAndRotateZ(NNSG3dRS *renderState) {
     if (nodeIndex != 15) {
         return;
     }
-    userData = (u8 *) renderState->mRenderObj->mPtrUser;
+    userData = (SlotPlayer *) renderState->mRenderObj->mPtrUser;
     if (userData == NULL) {
         return;
     }
-    if (userData[0xbcb] == 0) {
+    if (userData->mIsAiming == 0) {
         return;
     }
     *nodeRecord &= ~2;
     MTX_Copy33To43_(&nodeAnimResult->mRot, &rotationMatrix);
-    WriteRotationMatrixZ(&gScratchMatrix, *(s16 *) (userData + 0xb98));
+    WriteRotationMatrixZ(&gScratchMatrix, userData->mAimAngle);
     MTX_Concat43(&rotationMatrix, &gScratchMatrix, &gScratchMatrix);
     CopyMatrix(gScratchMatrix.mAxes.mElements, nodeAnimResult->mRot.mElements);
 }

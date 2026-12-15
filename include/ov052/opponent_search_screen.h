@@ -4,6 +4,8 @@
 #include "main/second_startup_screen.h"
 #include "main/text_panel.h"
 
+struct ParticipantInfo;
+
 struct ProcessKind;
 
 void InitMainScreenThreadEntry(u32 unusedZero);
@@ -165,7 +167,7 @@ public:
 
     void DrawStartFailedPageCenterImage();
     void ReceiveSlotValue(s32 slotIndex);
-    u8 *FindEntry();
+    ParticipantInfo *FindEntry();
     BOOL TryStartSearch();
     void UpdateLabelPositions();
     void RefreshLabels();

@@ -606,13 +606,13 @@ BOOL SlotPlayerState::TryAddPosX(s32 delta, ...) {
         if (delta < 0) {
             if (!(mContactFlags & SLOT_PLAYER_CONTACT_NEGATIVE_X_BLOCKED)) {
                 mPos.x += delta;
-                mMainTileContact.RefreshSideContactFlags((u32 *) &delta, 0);
+                mMainTileContact.RefreshSideContactFlags(&delta, 0);
                 return TRUE;
             }
         } else if (delta > 0) {
             if (!(mContactFlags & SLOT_PLAYER_CONTACT_POSITIVE_X_BLOCKED)) {
                 mPos.x += delta;
-                mMainTileContact.RefreshSideContactFlags((u32 *) &delta, 0);
+                mMainTileContact.RefreshSideContactFlags(&delta, 0);
                 return TRUE;
             }
         }

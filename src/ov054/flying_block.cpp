@@ -385,9 +385,9 @@ u32 FlyingBlock::RefreshContactBits() {
     if (mTileContact.RefreshTopContactFlags(0) != 0) {
         contactBits |= 2;
     }
-    u32 *savedVelocityPtrOrNull;
+    s32 *savedVelocityPtrOrNull;
     if (mSavedVelocityX != 0) {
-        savedVelocityPtrOrNull = (u32 *) &mSavedVelocityX;
+        savedVelocityPtrOrNull = &mSavedVelocityX;
     } else {
         savedVelocityPtrOrNull = NULL;
     }

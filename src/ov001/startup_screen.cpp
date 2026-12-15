@@ -41,7 +41,7 @@ ProcessKind gStartupScreenRecord = {CreateStartupScreen, 0, 7};
 
 void InitFileIdRangeFromBuildtime(void) {
     SetFileIdCount(FILE_TABLE_ENTRY_END_FILE_ID);
-    u16 buildtimeFileId = GetFileIdByPath((u32) "/BUILDTIME");
+    u16 buildtimeFileId = GetFileIdByPath((const u8 *) "/BUILDTIME");
     u32 fileIdOffset = buildtimeFileId - 1;
     RefreshFileIdOffset(1, buildtimeFileId);
     for (u32 i = 0; i < FILE_TABLE_ENTRY_END_FILE_ID; i++) {

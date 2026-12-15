@@ -997,9 +997,9 @@ void FindScene::AdvancePenaltyPopups() {
 }
 
 void FindScene::DrawPenaltyPopups() {
-    void *leftMatrix = NULL;
-    void *middleMatrix = NULL;
-    void *rightMatrix = NULL;
+    s32 *leftMatrix = NULL;
+    s32 *middleMatrix = NULL;
+    s32 *rightMatrix = NULL;
     for (s32 popupIndex = 0; popupIndex < 16; popupIndex++) {
         if (mPenaltyPopups[popupIndex].mIsVisible != 0) {
             s32 drawX = mPenaltyPopups[popupIndex].mPosX >> 12;

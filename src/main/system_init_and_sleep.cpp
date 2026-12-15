@@ -136,7 +136,7 @@ void InitSystem(void) {
     NopBeforeResetDisplayRegisters();
     ResetDisplayRegisters();
     PM_Init();
-    InitBackupAndStoreString((void *) 0xd01, gMario2dBackupString);
+    InitBackupAndStoreString(0xd01, gMario2dBackupString);
     ClearSaveCache();
     InitFileSystem();
     LoadStartupArchiveSlotList();

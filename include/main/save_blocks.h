@@ -165,7 +165,7 @@ void PackTableValue(u32 tableIndex, s32 valueIndex, u32 value);
 
 u32 UnpackTableValue(u32 tableIndex, s32 valueIndex);
 u32 TryWriteValueTableBlock(ValueTableBlock *block);
-s32 ReadValueTableBlock(void *buffer);
+s32 ReadValueTableBlock(ValueTableBlock *buffer);
 void ResetValueTableBlock(ValueTableBlock *block);
 u32 TryResetAndWriteMarkedValueTable(void);
 s32 GetObjectId9(s32 selectedIndex);
@@ -188,7 +188,7 @@ s32 StoreIndexAndReadSlotSaveBlock(u32 slotIndex, SlotSaveBlock *block);
 void ResetSlotSaveBlock(SlotSaveBlock *block);
 u32 TryResetAndWriteSlotIndexBlock(SlotIndexBlock *block);
 u32 TryWriteMarkedSlotIndexBlock(SlotIndexBlock *block);
-s32 ReadSlotIndexBlock(void *buffer);
+s32 ReadSlotIndexBlock(SlotIndexBlock *buffer);
 void ResetSlotIndexBlock(SlotIndexBlock *block);
 u32 TryResetAndWriteMarkedSlotIndex(void);
 u32 TryResetAndWriteSlotAndValueBlocks(void);

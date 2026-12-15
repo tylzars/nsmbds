@@ -503,8 +503,8 @@ void EntryPickScreen::LoadWholeSubBgPalette() {
 }
 
 void EntryPickScreen::CopyBgPalettesAndFlush() {
-    MIi_CpuCopy32(BG_PLTT_PTR, (u32 *) mSavedPltt, 0x200);
-    MIi_CpuCopy32(SUB_BG_PLTT_PTR, (u32 *) ((u8 *) mSavedPltt + 0x200), 0x200);
+    MIi_CpuCopy32(BG_PLTT_PTR, mSavedPltt, 0x200);
+    MIi_CpuCopy32(SUB_BG_PLTT_PTR, (u8 *) mSavedPltt + 0x200, 0x200);
     FlushCacheRangeOrAll(mSavedPltt, 0x400);
 }
 

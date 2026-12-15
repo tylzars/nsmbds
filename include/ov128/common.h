@@ -133,7 +133,7 @@ void EndJingleAndStartSceneMusic(void);
 void StopMusicOrStartSceneMusic(void);
 void StartJingle(s32 jingleId);
 void OpenButton(s32 kind, s32 column, s32 row, s32 screen, s32 priority, s16 entranceStyle);
-void DrawMatrixEntryOnLowerAsIs(OamSourceEntry *entry, s32 column, s32 row, void *matrix);
+void DrawMatrixEntryOnLowerAsIs(OamSourceEntry *entry, s32 column, s32 row, s32 *matrix);
 s32 GetScreenGap(void);
 BOOL TryActivateButtonOfKind(s32 kind);
 void ResetButtonsParticlesAndTileSlots(void);
@@ -205,10 +205,10 @@ extern u16 gSubObjPalette[];
 extern u8 gValueTableCompressedObjHalfwords[];
 
 void DrawEntryOnScreenWithNullMatrix(OamSourceEntry *entry, s32 column, s32 row, s32 screen, s32 priority);
-void DrawMatrixEntryOnScreen(OamSourceEntry *entry, s32 column, s32 row, s32 screen, s32 priority, void *matrix);
+void DrawMatrixEntryOnScreen(OamSourceEntry *entry, s32 column, s32 row, s32 screen, s32 priority, s32 *matrix);
 void SetScreenGap(s32 gap);
-void DrawMatrixEntryOnUpperAsIs(OamSourceEntry *entry, s32 column, s32 row, void *matrix);
-void DrawEachEntryOnLowerWithMatrix(OamSourceEntry *entries, s32 column, s32 row, void *matrix);
+void DrawMatrixEntryOnUpperAsIs(OamSourceEntry *entry, s32 column, s32 row, s32 *matrix);
+void DrawEachEntryOnLowerWithMatrix(OamSourceEntry *entries, s32 column, s32 row, s32 *matrix);
 void RequestNextScene(void);
 struct OamRecord;
 void StartSound(s32 soundId);
@@ -1214,7 +1214,7 @@ typedef struct DropMarker {
 extern DropMarker gDropMarkers[];
 
 void StartSoundSeqArcAndSetTrackPan(s32 archiveIndex, s32 index, s32 tracks, s32 pan);
-void DrawMatrixEntryOnBothPaletteOnly(OamSourceEntry *entry, s32 column, s32 row, s32 paletteBank, void *matrix);
+void DrawMatrixEntryOnBothPaletteOnly(OamSourceEntry *entry, s32 column, s32 row, s32 paletteBank, s32 *matrix);
 
 BOOL IsEveryCharacterHidden();
 BOOL IsEveryFloaterParked();

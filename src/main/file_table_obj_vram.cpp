@@ -198,5 +198,5 @@ void EntryTableAnimation::AddCurrentRowSubOamEntries(s32 anchorColumn, s32 ancho
                                                      u8 listRecordIndex, PlaneVector *scale, u16 angle,
                                                      RotationCenter *rotationCenter, u8 stopBits) {
     AddSubOamEntriesWithScale(mTable[mTableIndex].mEntries, anchorColumn, anchorRow, flags, addend, listRecordIndex,
-                              (s32 *) scale, angle, rotationCenter, stopBits);
+                              scale, angle, rotationCenter, stopBits);
 }

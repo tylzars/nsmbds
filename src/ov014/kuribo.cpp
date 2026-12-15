@@ -233,9 +233,9 @@ void Kuribo::StartSquashAndRepelPlayerUp(SlotPlayer *player, BOOL isSmallJump) {
         }
     }
     player->mMoveSpeed = 0;
-    s32 *velocity = (s32 *) &player->mVelocity;
-    s32 velocityZ = velocity[3];
-    s32 velocityY = velocity[2];
+    Vector *velocity = &player->mVelocity;
+    s32 velocityZ = velocity->z;
+    s32 velocityY = velocity->y;
     player->mVelocity.x = 0;
     player->mVelocity.y = velocityY;
     player->mVelocity.z = velocityZ;
@@ -341,12 +341,12 @@ void Kuribo::ResolveBoundsContacts() {
                 if (riderPosition.x < mPos.x) {
                     moveSpeed = -moveSpeed;
                 }
-                s32 *velocity = (s32 *) &groupOneRider->mVelocity;
-                velocity[1] = moveSpeed;
+                Vector *velocity = &groupOneRider->mVelocity;
+                velocity->x = moveSpeed;
                 groupOneRider->mMoveSpeed = moveSpeed;
-                s32 velocityZ = velocity[3];
-                s32 velocityY = velocity[2];
-                s32 velocityX = velocity[1];
+                s32 velocityZ = velocity->z;
+                s32 velocityY = velocity->y;
+                s32 velocityX = velocity->x;
                 groupOneRider->mVelocity.x = velocityX;
                 groupOneRider->mVelocity.y = velocityY;
                 groupOneRider->mVelocity.z = velocityZ;

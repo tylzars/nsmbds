@@ -390,7 +390,7 @@ void CardHandScene::DrawHandsAndTotals() {
 }
 
 void CardHandScene::DrawPlayerEntriesAndScores() {
-    void *entryMatrix = NULL;
+    s32 *entryMatrix = NULL;
     s32 glyphBase = 0;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) && (i == gOwnParticipantIndex || mIsOtherPlayersShown != 0)) {
@@ -554,8 +554,8 @@ void CardHandScene::DrawTieResult() {
 
 void CardHandScene::DrawNetAmountsByPlayer() {
     s32 unusedValue = 0;
-    void *matrixAtColumn232 = NULL;
-    void *matrixAtColumn216 = NULL;
+    s32 *matrixAtColumn232 = NULL;
+    s32 *matrixAtColumn216 = NULL;
     s32 glyphBase = 0;
     for (s32 i = 0; i < 4; i++) {
         if ((gParticipantFlags[i] & 2) && i != gOwnParticipantIndex) {

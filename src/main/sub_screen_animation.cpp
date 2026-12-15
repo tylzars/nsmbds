@@ -143,7 +143,7 @@ void AddOamEntriesForLayoutEntry(LayoutEntry *layoutEntry, LayoutEntry *alternat
             AddMainOamEntriesWithScale(&oamSourceEntry, x, y, flags, addend, mainListRecordIndex, scale, angle,
                                        &rotationCenter, 1);
         } else {
-            AddSubOamEntriesWithScale(&oamSourceEntry, x, y, flags, addend, subListRecordIndex, (s32 *) scale, angle,
+            AddSubOamEntriesWithScale(&oamSourceEntry, x, y, flags, addend, subListRecordIndex, scale, angle,
                                       &rotationCenter, 1);
         }
         sourceRecord++;
@@ -169,12 +169,12 @@ void AddMainOamEntriesAtEntryPos(s32 entryIndex, OamSourceEntry *sourceEntries, 
 }
 
 void AddSubOamEntriesAtEntryPos(s32 entryIndex, OamSourceEntry *sourceEntries, s32 flags, u8 addend, u8 listRecordIndex,
-                                s32 scale, u16 angle, RotationCenter *rotationCenter, u8 stopBits, s32 offsetX,
+                                PlaneVector *scale, u16 angle, RotationCenter *rotationCenter, u8 stopBits, s32 offsetX,
                                 s32 offsetY) {
     LayoutEntry *layoutEntries = gLayoutFiles[1]->mEntries;
     s32 x = layoutEntries[entryIndex].mX;
     s32 y = layoutEntries[entryIndex].mY;
-    AddSubOamEntriesWithScale(sourceEntries, x + offsetX, y + offsetY, flags, addend, listRecordIndex, (s32 *) scale,
+    AddSubOamEntriesWithScale(sourceEntries, x + offsetX, y + offsetY, flags, addend, listRecordIndex, scale,
                               angle, rotationCenter, stopBits);
 }
 

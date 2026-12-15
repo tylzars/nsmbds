@@ -60,7 +60,7 @@ s32 NameplateScreen::TryInitOnCreate() {
     void *fileData;
     u32 *subBg3Destination;
 
-    ((void (*)(void *)) DisableEachVramBankWrapper)(this);
+    DisableEachVramBankWrapper();
     GX_SetBankForBG(1);
     GX_SetBankForOBJ(2);
     GX_SetBankForSubBG(4);

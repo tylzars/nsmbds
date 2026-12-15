@@ -174,7 +174,7 @@ _Z30AddOamEntriesWithScaleAndAngleiP14OamSourceEntryiiiiiiii kind:function(arm,s
 _Z25AddOamEntriesToSecondListP14OamSourceEntryii kind:function(arm,size=0x4c) addr:0x02126290
 _Z27AddOamEntriesToSecondListExP14OamSourceEntryiiii kind:function(arm,size=0x50) addr:0x021262dc
 _Z28AddOamEntryWithScaleAndAngleiP14OamSourceEntryiiiiit kind:function(arm,size=0x454) addr:0x0212632c
-_Z21AddOamEntryWithMatrixiP14OamSourceEntryiiiiPv kind:function(arm,size=0x2b8) addr:0x02126780
+_Z21AddOamEntryWithMatrixiP14OamSourceEntryiiiiPi kind:function(arm,size=0x2b8) addr:0x02126780
 _ZN15EntryMenuScreenD0Ev kind:function(arm,size=0x40) addr:0x02126a38
 _ZN15EntryMenuScreenD1Ev kind:function(arm,size=0x38) addr:0x02126a78
 _ZN15EntryMenuScreen18TryPassExecuteGateEv kind:function(arm,size=0x30) addr:0x02126ab0

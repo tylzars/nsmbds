@@ -1367,7 +1367,7 @@ u32 TileContact::RefreshTopContactWithLine() {
 
 u32 TileContact::RefreshSideContactFlagsAndStorePrev(s32 *velocityPtr, u32 extraFlags) {
     u32 result = 0;
-    result |= RefreshSideContactFlags((u32 *) velocityPtr, extraFlags);
+    result |= RefreshSideContactFlags(velocityPtr, extraFlags);
     mPrevPos.mX = mPosition->x;
     return result;
 }

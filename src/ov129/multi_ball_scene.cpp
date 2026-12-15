@@ -623,11 +623,11 @@ void MultiBall::UpdateTouchDragAndMove() {
         }
     } else {
         if (mRadius < 0x10000) {
-            mScene->StartSoundByVerticalDistance(NCS_SE_VS_SB_SMALL_RV, &mPos.mX - 1);
+            mScene->StartSoundByVerticalDistance(NCS_SE_VS_SB_SMALL_RV, &mPos);
         } else if (mRadius < 0x20000) {
-            mScene->StartSoundByVerticalDistance(NCS_SE_VS_SB_MEDIUM_RV, &mPos.mX - 1);
+            mScene->StartSoundByVerticalDistance(NCS_SE_VS_SB_MEDIUM_RV, &mPos);
         } else {
-            mScene->StartSoundByVerticalDistance(NCS_SE_VS_SB_LARGE_RV, &mPos.mX - 1);
+            mScene->StartSoundByVerticalDistance(NCS_SE_VS_SB_LARGE_RV, &mPos);
         }
     }
 }
@@ -753,7 +753,7 @@ void MultiBall::ResolveContacts() {
             if (mPlayerIndex == gOwnParticipantIndex) {
                 StartSoundWithPanFromFixedX(NCS_SE_MGM_SB_COL, contactPos.mX);
             } else {
-                scenePtr->StartSoundByVerticalDistance(NCS_SE_VS_SB_COL_RV, (s32 *) &contactPos);
+                scenePtr->StartSoundByVerticalDistance(NCS_SE_VS_SB_COL_RV, &contactPos);
             }
         }
     }
@@ -829,7 +829,7 @@ void MultiBall::ShrinkRadiusWithBurst(s32 shrinkAmount, PlaneVector *contactPosP
         if (mPlayerIndex == gOwnParticipantIndex) {
             StartSoundWithPanFromFixedX(NCS_SE_MGM_SB_CRASH, contactPosPtr->mX);
         } else {
-            mScene->StartSoundByVerticalDistance(NCS_SE_VS_SB_CRASH_RV, (s32 *) contactPosPtr);
+            mScene->StartSoundByVerticalDistance(NCS_SE_VS_SB_CRASH_RV, contactPosPtr);
         }
     }
 }
@@ -2113,12 +2113,12 @@ void MultiBallScene::RefreshCamerasAndModelMatrices() {
     }
 }
 
-void MultiBallScene::StartSoundByVerticalDistance(s32 soundId, s32 *positionPtr) {
-    PlaneVector offset = ComputePairDifference(&mPlayers[gOwnParticipantIndex]->mPos, positionPtr + 1);
+void MultiBallScene::StartSoundByVerticalDistance(s32 soundId, PlaneVector *positionPtr) {
+    PlaneVector offset = ComputePairDifference(&mPlayers[gOwnParticipantIndex]->mPos, &positionPtr->mX);
     offset.mX = 0;
     s32 volume = 127 - offset.ComputeLength() / 16384;
     if (volume <= 0) {
         return;
     }
-    StartSoundWithVolumeAndFixedXPan(soundId, positionPtr[1], volume);
+    StartSoundWithVolumeAndFixedXPan(soundId, positionPtr->mX, volume);
 }

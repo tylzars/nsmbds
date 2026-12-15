@@ -107,7 +107,7 @@ _ZN18SubScreenAnimation14ResetAnimationEv kind:function(arm,size=0xac) addr:0x02
 _ZN18SubScreenAnimation13DrawSubScreenEv kind:function(arm,size=0xb8) addr:0x02003e20
 _ZN18SubScreenAnimation15UpdateSubScreenEv kind:function(arm,size=0x64) addr:0x02003ed8
 _ZN18SubScreenAnimation13LoadSubScreenEv kind:function(arm,size=0x260) addr:0x02003f3c
-_Z26AddSubOamEntriesAtEntryPosiP14OamSourceEntryihhitP14RotationCenterhii kind:function(arm,size=0x80) addr:0x0200419c
+_Z26AddSubOamEntriesAtEntryPosiP14OamSourceEntryihhP11PlaneVectortP14RotationCenterhii kind:function(arm,size=0x80) addr:0x0200419c
 _Z27AddMainOamEntriesAtEntryPosiP14OamSourceEntryihhP11PlaneVectortP14RotationCenterhii kind:function(arm,size=0x80) addr:0x0200421c
 _Z22GetFirstLayoutEntryPosP16CopyableS16Pointi kind:function(arm,size=0x3c) addr:0x0200429c
 _Z27AddOamEntriesForLayoutEntryP11LayoutEntryS0_iP11PlaneVectortiihi kind:function(arm,size=0x28c) addr:0x020042d8
@@ -283,7 +283,7 @@ _Z35TryLoadArchiveSlotNegativeAlignmentjP4Heap kind:function(arm,size=0x14) addr
 _Z18TryLoadArchiveSlotjiP4Heap kind:function(arm,size=0xe4) addr:0x020091a4
 _Z20UnloadArchiveAndFreePvP4Heap kind:function(arm,size=0x28) addr:0x02009288
 _Z19LoadArchiveFromFilePKcS0_P4Heapi kind:function(arm,size=0xbc) addr:0x020092b0
-_Z15GetFileIdByPathj kind:function(arm,size=0x28) addr:0x0200936c
+_Z15GetFileIdByPathPKh kind:function(arm,size=0x28) addr:0x0200936c
 _Z18ComputeFileTableIdj kind:function(arm,size=0x64) addr:0x02009394
 _Z19RefreshFileIdOffsetii kind:function(arm,size=0x18) addr:0x020093f8
 _Z14SetFileIdCountt kind:function(arm,size=0x14) addr:0x02009410
@@ -378,7 +378,7 @@ _Z14CopyBoundsRectP10BoundsRectS0_ kind:function(arm,size=0x24) addr:0x0200b8a4
 _Z33AddSubOamEntriesWithScaleAndAngleP14OamSourceEntryiijhhPitP14RotationCenterh kind:function(arm,size=0x60c) addr:0x0200b8c8
 _Z26AddSubOamEntriesWithMatrixP14OamSourceEntryiijhhPih kind:function(arm,size=0x458) addr:0x0200bed4
 _Z24AddSubOamEntriesUnscaledP14OamSourceEntryiiihhh kind:function(arm,size=0x2d4) addr:0x0200c32c
-_Z25AddSubOamEntriesWithScaleP14OamSourceEntryiijhhPitP14RotationCenterh kind:function(arm,size=0x1d4) addr:0x0200c600
+_Z25AddSubOamEntriesWithScaleP14OamSourceEntryiijhhP11PlaneVectortP14RotationCenterh kind:function(arm,size=0x1d4) addr:0x0200c600
 _Z30AddMainOamEntriesRotatedScaledP14OamSourceEntryiiihhPiiiP14RotationCenterh kind:function(arm,size=0x63c) addr:0x0200c7d4
 _Z27AddMainOamEntriesWithMatrixP14OamSourceEntryiiihhPiih kind:function(arm,size=0x494) addr:0x0200ce10
 _Z25AddMainOamEntriesUnscaledP14OamSourceEntryiiihhh kind:function(arm,size=0x2d4) addr:0x0200d2a4
@@ -556,7 +556,7 @@ _Z24ResetCourseFrameCountersv kind:function(arm,size=0x20) addr:0x02012768
 _Z14PackTableValuejij kind:function(arm,size=0x9c) addr:0x02012788
 _Z16UnpackTableValueji kind:function(arm,size=0x78) addr:0x02012824
 _Z23TryWriteValueTableBlockP15ValueTableBlock kind:function(arm,size=0x28) addr:0x0201289c
-_Z19ReadValueTableBlockPv kind:function(arm,size=0x14) addr:0x020128c4
+_Z19ReadValueTableBlockP15ValueTableBlock kind:function(arm,size=0x14) addr:0x020128c4
 _Z20ResetValueTableBlockP15ValueTableBlock kind:function(arm,size=0x24) addr:0x020128d8
 _Z32TryResetAndWriteMarkedValueTablev kind:function(arm,size=0x38) addr:0x020128fc
 _Z12GetObjectId9i kind:function(arm,size=0x8) addr:0x02012934
@@ -579,7 +579,7 @@ _Z30StoreIndexAndReadSlotSaveBlockjP13SlotSaveBlock kind:function(arm,size=0x38)
 _Z18ResetSlotSaveBlockP13SlotSaveBlock kind:function(arm,size=0x54) addr:0x02012f9c
 _Z30TryResetAndWriteSlotIndexBlockP14SlotIndexBlock kind:function(arm,size=0x2c) addr:0x02012ff0
 _Z28TryWriteMarkedSlotIndexBlockP14SlotIndexBlock kind:function(arm,size=0x34) addr:0x0201301c
-_Z18ReadSlotIndexBlockPv kind:function(arm,size=0x14) addr:0x02013050
+_Z18ReadSlotIndexBlockP14SlotIndexBlock kind:function(arm,size=0x14) addr:0x02013050
 _Z19ResetSlotIndexBlockP14SlotIndexBlock kind:function(arm,size=0x2c) addr:0x02013064
 _Z31TryResetAndWriteMarkedSlotIndexv kind:function(arm,size=0x24) addr:0x02013090
 _Z34TryResetAndWriteSlotAndValueBlocksv kind:function(arm,size=0x4c) addr:0x020130b4
@@ -717,7 +717,7 @@ _ZN12ArgumentTextD1Ev kind:function(arm,size=0x20) addr:0x020163e8
 _ZN12ArgumentTextC1Ev kind:function(arm,size=0x20) addr:0x02016408
 _ZN12NicknameText13GetTextBufferEv kind:function(arm,size=0x8) addr:0x02016428
 _ZN12NicknameText17GetTextBufferSizeEv kind:function(arm,size=0x8) addr:0x02016430
-_Z9WriteTextP12NicknameTextPvj kind:function(arm,size=0x7c) addr:0x02016438
+_Z9WriteTextP12NicknameTextP8NickNamej kind:function(arm,size=0x7c) addr:0x02016438
 _Z18WriteOwnerNicknameP12NicknameText kind:function(arm,size=0x80) addr:0x020164b4
 _ZN12NicknameTextD0Ev kind:function(arm,size=0x28) addr:0x02016534
 _ZN12NicknameTextD1Ev kind:function(arm,size=0x20) addr:0x0201655c
@@ -1691,19 +1691,19 @@ gLinkLevel1Tiles0 kind:data(any) addr:0x0203bedc
 gLinkLevel0Tiles0 kind:data(any) addr:0x0203bf1c
 gLinkLevel3Tiles1 kind:data(word[16]) addr:0x0203bf5c
 gConnectionObjPalette kind:data(word[8]) addr:0x0203bf9c
-@2191 kind:data(any) addr:0x0203bfbc local
-@2416 kind:data(any) addr:0x0203bfc4 local
-@2426 kind:data(any) addr:0x0203bfcc local
-@2189 kind:data(any) addr:0x0203bfd4 local
-@2415 kind:data(any) addr:0x0203bfdc local
-@2424 kind:data(any) addr:0x0203bfe4 local
-@2425 kind:data(any) addr:0x0203bfec local
-@2156 kind:data(any) addr:0x0203bff4 local
-@2417 kind:data(any) addr:0x0203bffc local
-@2190 kind:data(any) addr:0x0203c004 local
-@2154 kind:data(any) addr:0x0203c00c local
-@2152 kind:data(any) addr:0x0203c014 local
-@2418 kind:data(any) addr:0x0203c01c local
+@2309 kind:data(any) addr:0x0203bfbc local
+@2534 kind:data(any) addr:0x0203bfc4 local
+@2544 kind:data(any) addr:0x0203bfcc local
+@2307 kind:data(any) addr:0x0203bfd4 local
+@2533 kind:data(any) addr:0x0203bfdc local
+@2542 kind:data(any) addr:0x0203bfe4 local
+@2543 kind:data(any) addr:0x0203bfec local
+@2274 kind:data(any) addr:0x0203bff4 local
+@2535 kind:data(any) addr:0x0203bffc local
+@2308 kind:data(any) addr:0x0203c004 local
+@2272 kind:data(any) addr:0x0203c00c local
+@2270 kind:data(any) addr:0x0203c014 local
+@2536 kind:data(any) addr:0x0203c01c local
 _ZTV11EntryParser kind:data(any) addr:0x0203c024
 _ZTV16TextRenderCanvas kind:data(any) addr:0x0203c034
 gOptionTileRecords kind:data(any) addr:0x0203c044
@@ -1715,9 +1715,9 @@ _ZTV12ArgumentText kind:data(any) addr:0x0203c0e4
 _ZTV10TextBuffer kind:data(any) addr:0x0203c10c
 _ZTV12NicknameText kind:data(any) addr:0x0203c134
 _ZTV10CanvasText kind:data(any) addr:0x0203c15c
-handlerTable$2150 kind:data(any) addr:0x0203c184 local
+handlerTable$2268 kind:data(any) addr:0x0203c184 local
 gLineTileRecords kind:data(any) addr:0x0203c1e4
-handlerTable$2374 kind:data(word[28]) addr:0x0203c244 local
+handlerTable$2492 kind:data(word[28]) addr:0x0203c244 local
 @819 kind:data(any) addr:0x0203c2b4 local
 @787 kind:data(any) addr:0x0203c2bc local
 @875 kind:data(any) addr:0x0203c2c4 local

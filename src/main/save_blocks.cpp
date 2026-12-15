@@ -39,7 +39,7 @@ void ResetSlotIndexBlock(SlotIndexBlock *block) {
     block->mButtonLayout = 1;
 }
 
-s32 ReadSlotIndexBlock(void *buffer) {
+s32 ReadSlotIndexBlock(SlotIndexBlock *buffer) {
     return ReadBackupBlockWithFallback((u8 *) buffer, 20, 17);
 }
 
@@ -246,7 +246,7 @@ void ResetValueTableBlock(ValueTableBlock *block) {
     block->mVersionTag = VALUE_TABLE_BLOCK_VERSION_TAG;
 }
 
-s32 ReadValueTableBlock(void *buffer) {
+s32 ReadValueTableBlock(ValueTableBlock *buffer) {
     return ReadBackupBlockWithFallback((u8 *) buffer, 244, 0);
 }
 

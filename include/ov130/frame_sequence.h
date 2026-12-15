@@ -22,7 +22,7 @@ OamRecord *AddOamEntryWithScaleAndAngle(s32 listIndex, OamSourceEntry *entries, 
                                         s32 upperField, s32 lowerField, s32 scale, u16 angle);
 
 void AddOamEntryWithMatrix(s32 listIndex, OamSourceEntry *entries, s32 anchorColumn, s32 anchorRow, s32 upperField,
-                           s32 lowerField, void *matrix);
+                           s32 lowerField, s32 *matrix);
 
 static inline void WriteOamRecordWords(OamRecord *record, s32 column, s32 row, s32 lowerField, u32 entryM, u32 f,
                                        s32 recordWordBits, u32 flagBits, u32 i, u32 j, s32 k, s32 matrixIndex) {

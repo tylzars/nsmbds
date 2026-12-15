@@ -739,7 +739,7 @@ fin:
     return resultBits;
 }
 
-u32 TileContact::RefreshSideContactFlags(u32 *velocityPtr, u32 extraFlags) {
+u32 TileContact::RefreshSideContactFlags(s32 *velocityPtr, u32 extraFlags) {
     u32 result;
     u32 requestFlags;
     s32 side;

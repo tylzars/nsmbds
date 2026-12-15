@@ -5606,7 +5606,7 @@ BOOL SlotPlayer::AdvanceRunToRight(s32 isBlueShell) {
                 break;
         }
     }
-    if (mMainTileContact.RefreshSideContactFlags((u32 *) &mMoveSpeed, 0) != 0) {
+    if (mMainTileContact.RefreshSideContactFlags(&mMoveSpeed, 0) != 0) {
         mDrawScaleFactor = 0x1000;
         mMoveSpeed = 0;
         mTargetSpeed = 0;

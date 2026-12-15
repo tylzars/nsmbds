@@ -95,7 +95,7 @@ void InitSystemBeforeMainLoop(void) {
     PXI_Init();
     InitTouchAndClearSourcePointers();
     InitConnectionState(4);
-    InitBackupAndStoreString((void *) 0xd01, gBackupString);
+    InitBackupAndStoreString(0xd01, gBackupString);
     InitFileSystem();
     LoadStartupArchiveSlotList();
     if (isMultiBootChild != 0) {

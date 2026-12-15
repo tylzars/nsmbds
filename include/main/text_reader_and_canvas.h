@@ -18,6 +18,8 @@ class WorldObject;
 
 class SlotPlayer;
 
+struct NickName;
+
 typedef void (SlotPlayer::*SlotPlayerVoidNoArgFn)();
 
 typedef BOOL (SlotPlayer::*SlotPlayerFn)(s32);
@@ -140,6 +142,8 @@ struct GlyphBitmapInfo {
     /* 00 */ u8 mCellWidth;
     /* 01 */ u8 mCellHeight;
     /* 02 */ u16 mGlyphByteSize;
+    /* 04 */ u8 pad_04[4];
+    /* 08 */ u8 mGlyphBitmaps[1];
 };
 
 extern TileRecord gOptionTileRecords[2];
@@ -488,7 +492,7 @@ u32 ReadWord(void *source);
 
 u32 ReadWordReversed(void *source);
 
-void WriteText(NicknameText *destination, void *source, u32 length);
+void WriteText(NicknameText *destination, NickName *source, u32 length);
 
 void WriteOwnerNickname(NicknameText *destination);
 

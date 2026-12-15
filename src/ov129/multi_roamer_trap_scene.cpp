@@ -1417,7 +1417,7 @@ void MultiRoamerTrapScene::StartReflectingImage() {
     mReflectingImages[0].mIsActive = 1;
     mReflectingImages[0].mIsVisible = 0;
     mReflectingImages[0].mState = ROAMER_TRAP_REFLECTING_IMAGE_STATE_START;
-    mReflectingImages[0].pad_13[0] = 0;
+    mReflectingImages[0].mClearedOnStart = 0;
     if ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 3 >> 15 & 1) {
         mReflectingImages[0].mPosX = ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 4 >> 15) << 16;
         if ((AdvanceRandomAndSetCaller() >> 16 & 0x7fff) << 3 >> 15 & 1) {

@@ -160,7 +160,7 @@ struct ReflectingImage {
     /* 10 */ u8 mIsActive;
     /* 11 */ u8 mState;
     /* 12 */ u8 mIsVisible;
-    /* 13 */ u8 pad_13[0x1];
+    /* 13 */ u8 mClearedOnStart;
 };
 
 typedef void (MultiRoamerTrapScene::*MultiRoamerTrapSceneVoidNoArgFn)();
