@@ -14,6 +14,7 @@
 #include "ov042/code_02148544.h"
 #include "code_02044cc8.h"
 #include "ov042/killer.h"
+#include "angle.h"
 
 KillerFn gAdvanceFlyAndCreateEmitterFunc = &Killer::AdvanceFlyAndCreateEmitter;
 
@@ -510,7 +511,7 @@ s32 Killer::TryInitOnCreate() {
         mTargetVelocity.x = (gVelocityXByFixedHeading - 2)[heading];
         mTargetVelocity.y = (gVelocityYByFixedHeading - 2)[heading];
         mTargetVelocity.z = 0;
-        mRotation.mAngleY = -0x4000;
+        mRotation.mAngleY = -ANGLE_QUARTER_TURN;
         mRotation.mAngleX = gPitchByFixedHeading[heading];
         mStartTimer = 0;
         mScale.z = mScale.y;

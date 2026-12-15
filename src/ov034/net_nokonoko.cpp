@@ -10,6 +10,7 @@
 #include "code_0205a050.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 const TileBoundsRecord gNetNokonokoUndersideBounds = {0, 0, 0xc000};
 u16 gNetNokonokoTexPlttBase;
@@ -422,7 +423,7 @@ void ResolveNetNokonokoContact(Collider *ownCollider, Collider *otherCollider) {
         u8 depthFilter = ownCollider->mDepthFilter;
         BOOL isHalfTurnAtZeroDepthFilter = FALSE;
         if (depthFilter == 0) {
-            BOOL isRotationHalfTurn = ((SlotPlayer *) otherObject)->mRotationAngle == 0x8000;
+            BOOL isRotationHalfTurn = ((SlotPlayer *) otherObject)->mRotationAngle == ANGLE_HALF_TURN;
             if (isRotationHalfTurn != 0) {
                 isHalfTurnAtZeroDepthFilter = TRUE;
             }

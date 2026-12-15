@@ -42,6 +42,7 @@
 #include "code_0207d1b8.h"
 #include "main/code_020a0edc.h"
 #include "main/input_repeat.h"
+#include "timing.h"
 
 ProcessKind gKindRecord6 = {CreateOpponentSearchScreen, 6, 0xe};
 
@@ -223,7 +224,7 @@ void OpponentSearchScreen::SetPage(Page *page) {
     s32 i;
     if (page == NULL) {
         RequestObjectAndFadeOut(4, 0);
-        StopSeqAndClearRequest(30);
+        StopSeqAndClearRequest(FRAMES_PER_SECOND / 2);
         return;
     }
     mPage = *page;
@@ -615,7 +616,7 @@ void OpponentSearchScreen::AdvanceFourthPage() {
             }
             gScreenTransitionHolder.mScreenTransition.DisableMainScreenBothSlots();
             gScreenTransitionHolder.mScreenTransition.RequestFadeOutBothSlots();
-            StopSeqAndClearRequest(30);
+            StopSeqAndClearRequest(FRAMES_PER_SECOND / 2);
             RequestPageAndStartTimer(&gConnectPage, 33, 0);
             break;
         case OPPONENT_SEARCH_FOURTH_PAGE_STEP_SHUT_DOWN_TO_THIRD_PAGE:
@@ -836,7 +837,7 @@ void OpponentSearchScreen::AdvanceConnectPage() {
                 ClearSeqIdOverride();
                 if (IsAnyParticipantMultiBootChild() == 0) {
                     RequestObjectAndFadeOut(5, 1);
-                    StopSeqAndClearRequest(30);
+                    StopSeqAndClearRequest(FRAMES_PER_SECOND / 2);
                 } else {
                     RequestObjectAndFadeOut(5, 0);
                 }

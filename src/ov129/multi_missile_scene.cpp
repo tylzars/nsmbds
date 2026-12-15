@@ -37,6 +37,7 @@
 #include "code_02067258.h"
 #include "code_01ff9010.h"
 #include "code_01ffc968.h"
+#include "angle.h"
 
 static inline void func_ov129_0210a924_inline(Vector *vector, const Vec3 &subtrahend) {
     VEC_Subtract(vector, &subtrahend, vector);
@@ -641,7 +642,7 @@ void Thrower::ResetPosAndAmmo() {
     if (GetTeamOfPlayer(gOwnParticipantIndex) != 0) {
         mRotation.mAngleX = 0x6000;
     } else {
-        mRotation.mAngleX = 0x2000;
+        mRotation.mAngleX = ANGLE_EIGHTH_TURN;
     }
     if (GetTeamOfPlayer(mPlayerIndex) != 0) {
         mRotation.mAngleY = 0;
@@ -649,7 +650,7 @@ void Thrower::ResetPosAndAmmo() {
             mPos.y += 0x60000;
         }
     } else {
-        mRotation.mAngleY = -0x8000;
+        mRotation.mAngleY = -ANGLE_HALF_TURN;
         if (gPresentParticipantCount != 2) {
             mPos.y -= 0x60000;
         }
@@ -873,7 +874,7 @@ void Thrower::EnterWinnerState() {
 void Thrower::AdvanceRotationToFront() {
     s16 targetAngle = 0;
     if (GetTeamOfPlayer(gOwnParticipantIndex) != 0) {
-        targetAngle = -0x8000;
+        targetAngle = -ANGLE_HALF_TURN;
     }
     ApproachTargetAngle(&mRotation.mAngleY, targetAngle, 0x800);
 }
@@ -899,7 +900,7 @@ void Thrower::EnterLoserState(s32 poseIndex) {
 void Thrower::AdvanceRotationToFrontInLoser() {
     s16 targetAngle = 0;
     if (GetTeamOfPlayer(gOwnParticipantIndex) != 0) {
-        targetAngle = -0x8000;
+        targetAngle = -ANGLE_HALF_TURN;
     }
     ApproachTargetAngle(&mRotation.mAngleY, targetAngle, 0x800);
 }

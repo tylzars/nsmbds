@@ -10,6 +10,7 @@
 #include "code_0204e924.h"
 #include "main/code_02006b64.h"
 #include "main/screen_transition_process.h"
+#include "timing.h"
 
 #define SOUND_HEAP_SIZE 0xc0000
 #define SOUND_CAPTURE_BUFFER_SIZE 0x1000
@@ -117,7 +118,7 @@ void UpdateSoundRequest(void) {
                         if (gForcedSeqStartCount != 0) {
                             gSoundRequest = gEndRequestedSoundId;
                         } else {
-                            StopSeqAndClearRequest(30);
+                            StopSeqAndClearRequest(FRAMES_PER_SECOND / 2);
                             gSeqResumeTimer = 60;
                         }
                     } else {

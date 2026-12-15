@@ -14,6 +14,7 @@
 #include "main/code_0200a6e4.h"
 #include "code_0204430c.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 inline void *KindModel::operator new(unsigned long size) {
     return func_0204c0d0(size);
@@ -68,7 +69,7 @@ BOOL ModelProjectile::AdvanceFirstKind() {
         mUnk_7c = 9;
         mUnk_88 = 0;
         mRotation.mAngleX = 0;
-        mRotation.mAngleY = 0x4000;
+        mRotation.mAngleY = ANGLE_QUARTER_TURN;
         mRotation.mAngleZ = 0;
     } else if (mCurrentFuncStep != -1) {
         if (mUnk_7c != 0) {

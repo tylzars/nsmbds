@@ -21,6 +21,7 @@
 #include "ov010/code_02108bec.h"
 #include "ov010/code_020e9620.h"
 #include "main/code_02005230.h"
+#include "angle.h"
 
 static inline s32 GetPlaneXVolatile(PlaneVector *planeVector) {
     return *((volatile s32 *) (&planeVector->mX));
@@ -1513,7 +1514,7 @@ BOOL TileFollower::StartRiseSegmentIfTileMatches() {
         StartSmallOrbitBottomRight();
         return FALSE;
     } else if (tileValue == 20) {
-        mAngle = 0xc000;
+        mAngle = ANGLE_THREE_QUARTER_TURN;
         StartSmallOrbitTopLeft();
         return FALSE;
     } else if (tileValue == 25) {
@@ -1524,7 +1525,7 @@ BOOL TileFollower::StartRiseSegmentIfTileMatches() {
     } else if (tileValue != 31) {
         return TRUE;
     }
-    mAngle = 0xc000;
+    mAngle = ANGLE_THREE_QUARTER_TURN;
     StartLargeOrbitTopLeft();
     return FALSE;
 }
@@ -1551,7 +1552,7 @@ BOOL TileFollower::StartLowerSegmentIfTileMatches() {
         StartSmallOrbitBottomLeft();
         return FALSE;
     } else if (tileValue == 19) {
-        mAngle = 0x8000;
+        mAngle = ANGLE_HALF_TURN;
         StartSmallOrbitTopRight();
         return FALSE;
     } else if (tileValue == 23) {
@@ -1566,7 +1567,7 @@ BOOL TileFollower::StartLowerSegmentIfTileMatches() {
     }
     lookupPos.mY -= 0x20000;
     mPos.mY = lookupPos.mY;
-    mAngle = 0x8000;
+    mAngle = ANGLE_HALF_TURN;
     StartLargeOrbitTopRight();
     return FALSE;
 }
@@ -1665,7 +1666,7 @@ void TileFollower::StartRiseThenLowerSegment() {
         StartSteepRiseRight();
     } else if (tileValue == 17) {
         ReverseSpeed();
-        mAngle = 0x4000;
+        mAngle = ANGLE_QUARTER_TURN;
         StartSmallOrbitBottomRight();
     } else if (tileValue == 20) {
         mAngle = 0xffff;
@@ -1676,7 +1677,7 @@ void TileFollower::StartRiseThenLowerSegment() {
         mPos.mX = lookupPos.mX;
         mPos.mY = lookupPos.mY;
         ReverseSpeed();
-        mAngle = 0x4000;
+        mAngle = ANGLE_QUARTER_TURN;
         StartLargeOrbitBottomRight();
     } else if (tileValue == 28) {
         lookupPos.mX -= 0x10000;
@@ -1797,7 +1798,7 @@ void TileFollower::StartLowerThenRiseSegmentLeft() {
                 StartSteepRiseRight();
             } else if (tileValue == 17) {
                 mPos.mX = lookupPos.mX;
-                mAngle = 0x4000;
+                mAngle = ANGLE_QUARTER_TURN;
                 StartSmallOrbitBottomRight();
             } else if (tileValue == 20) {
                 mPos.mX = lookupPos.mX;
@@ -1809,7 +1810,7 @@ void TileFollower::StartLowerThenRiseSegmentLeft() {
                 lookupPos.mY -= 0x20000;
                 mPos.mX = lookupPos.mX;
                 mPos.mY = lookupPos.mY;
-                mAngle = 0x4000;
+                mAngle = ANGLE_QUARTER_TURN;
                 StartLargeOrbitBottomRight();
             } else if (tileValue == 28) {
                 lookupPos.mX -= 0x10000;
@@ -1902,7 +1903,7 @@ void TileFollower::StartLowerThenRiseSegment() {
                 lookupPos.mY -= 0x10000;
                 mPos.mY = lookupPos.mY;
                 ReverseSpeed();
-                mAngle = 0x4000;
+                mAngle = ANGLE_QUARTER_TURN;
                 StartSmallOrbitBottomRight();
             } else if (tileValue == 20) {
                 lookupPos.mY -= 0x10000;
@@ -1915,7 +1916,7 @@ void TileFollower::StartLowerThenRiseSegment() {
                 mPos.mX = lookupPos.mX;
                 mPos.mY = lookupPos.mY;
                 ReverseSpeed();
-                mAngle = 0x4000;
+                mAngle = ANGLE_QUARTER_TURN;
                 StartLargeOrbitBottomRight();
             } else if (tileValue == 28) {
                 lookupPos.mX -= 0x10000;
@@ -1983,7 +1984,7 @@ void TileFollower::AdvanceOrbitBottomLeft(s32 radius, s32 angleFactor) {
                 exitPos.mY -= 0x10000;
                 mPos.mX = exitPos.mX;
                 mPos.mY = exitPos.mY;
-                mAngle = 0x4000;
+                mAngle = ANGLE_QUARTER_TURN;
                 mAngle = mAngle + signedAngle;
                 StartSmallOrbitBottomLeft();
             } else if (exitTile == TILE_FOLLOWER_TILE_SMALL_ORBIT_TOP_RIGHT) {
@@ -1998,7 +1999,7 @@ void TileFollower::AdvanceOrbitBottomLeft(s32 radius, s32 angleFactor) {
                 exitPos.mY -= 0x20000;
                 mPos.mX = exitPos.mX;
                 mPos.mY = exitPos.mY;
-                mAngle = 0x4000;
+                mAngle = ANGLE_QUARTER_TURN;
                 mAngle = mAngle + signedAngle;
                 StartLargeOrbitBottomLeft();
             } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_RIGHT_NO_SHIFT) {
@@ -2428,7 +2429,7 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                     exitPos.mY -= 0x10000;
                     mPos.mX = exitPos.mX;
                     mPos.mY = exitPos.mY;
-                    mAngle = 0x8000;
+                    mAngle = ANGLE_HALF_TURN;
                     mAngle = mAngle + (s16) (signedAngle - 0x4000);
                     StartSmallOrbitBottomRight();
                 } else if (exitTile == TILE_FOLLOWER_TILE_SMALL_ORBIT_TOP_LEFT) {
@@ -2443,7 +2444,7 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                     exitPos.mY -= 0x10000;
                     mPos.mX = exitPos.mX;
                     mPos.mY = exitPos.mY;
-                    mAngle = 0x8000;
+                    mAngle = ANGLE_HALF_TURN;
                     mAngle = mAngle + (s16) (signedAngle - 0x4000);
                     StartLargeOrbitBottomRight();
                 } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_TOP_LEFT_SHIFT_PLUS_Y) {
@@ -2597,7 +2598,7 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                     otherExitPos.mY -= 0x10000;
                     mPos.mX = otherExitPos.mX;
                     mPos.mY = otherExitPos.mY;
-                    mAngle = 0x4000;
+                    mAngle = ANGLE_QUARTER_TURN;
                     mAngle = mAngle + (s16) (signedAngle - 0x8000);
                     StartSmallOrbitBottomRight();
                 } else if (otherExitTile == 20) {
@@ -2613,7 +2614,7 @@ void TileFollower::AdvanceOrbitBottomRight(s32 radius, s32 angleFactor) {
                     otherExitPos.mY -= 0x20000;
                     mPos.mX = otherExitPos.mX;
                     mPos.mY = otherExitPos.mY;
-                    mAngle = 0x4000;
+                    mAngle = ANGLE_QUARTER_TURN;
                     mAngle = mAngle + (s16) (signedAngle - 0x8000);
                     StartLargeOrbitBottomRight();
                 } else if (otherExitTile == 28) {
@@ -2819,7 +2820,7 @@ void TileFollower::AdvanceOrbitTopRight(s32 radius, s32 angleFactor) {
                     exitPos.mY -= 0x10000;
                     mPos.mX = exitPos.mX;
                     mPos.mY = exitPos.mY;
-                    mAngle = 0xc000;
+                    mAngle = ANGLE_THREE_QUARTER_TURN;
                     mAngle = mAngle + (s16) (signedAngle - 0x8000);
                     StartSmallOrbitTopRight();
                 } else if (exitTile == TILE_FOLLOWER_TILE_LARGE_ORBIT_BOTTOM_LEFT_SHIFT_MINUS_X_PLUS_Y) {
@@ -2836,7 +2837,7 @@ void TileFollower::AdvanceOrbitTopRight(s32 radius, s32 angleFactor) {
                     exitPos.mY -= 0x10000;
                     mPos.mX = exitPos.mX;
                     mPos.mY = exitPos.mY;
-                    mAngle = 0xc000;
+                    mAngle = ANGLE_THREE_QUARTER_TURN;
                     mAngle = mAngle + (s16) (signedAngle - 0x8000);
                     StartLargeOrbitTopRight();
                 } else {
@@ -2976,7 +2977,7 @@ void TileFollower::AdvanceOrbitTopRight(s32 radius, s32 angleFactor) {
                     otherExitPos.mY -= 0x10000;
                     mPos.mX = otherExitPos.mX;
                     mPos.mY = otherExitPos.mY;
-                    mAngle = 0x8000;
+                    mAngle = ANGLE_HALF_TURN;
                     mAngle = mAngle + (s16) (signedAngle - 0xc000);
                     StartSmallOrbitTopRight();
                 } else if (otherExitTile == 23) {
@@ -2991,7 +2992,7 @@ void TileFollower::AdvanceOrbitTopRight(s32 radius, s32 angleFactor) {
                     otherExitPos.mY -= 0x20000;
                     mPos.mX = otherExitPos.mX;
                     mPos.mY = otherExitPos.mY;
-                    mAngle = 0x8000;
+                    mAngle = ANGLE_HALF_TURN;
                     mAngle = mAngle + (s16) (signedAngle - 0xc000);
                     StartLargeOrbitTopRight();
                 } else {
@@ -3371,7 +3372,7 @@ void TileFollower::AdvanceOrbitTopLeft(s32 radius, s32 angleFactor) {
                     otherExitPos.mY -= 0x10000;
                     mPos.mX = otherExitPos.mX;
                     mPos.mY = otherExitPos.mY;
-                    mAngle = 0xc000;
+                    mAngle = ANGLE_THREE_QUARTER_TURN;
                     mAngle = mAngle + (s16) (signedAngle - 0x10000);
                     StartSmallOrbitTopLeft();
                 } else if (otherExitTile == 25) {
@@ -3386,7 +3387,7 @@ void TileFollower::AdvanceOrbitTopLeft(s32 radius, s32 angleFactor) {
                     otherExitPos.mY -= 0x10000;
                     mPos.mX = otherExitPos.mX;
                     mPos.mY = otherExitPos.mY;
-                    mAngle = 0xc000;
+                    mAngle = ANGLE_THREE_QUARTER_TURN;
                     mAngle = mAngle + (s16) (signedAngle - 0x10000);
                     StartLargeOrbitTopLeft();
                 } else {
@@ -3659,7 +3660,7 @@ void TileFollower::AdvanceRightEdge() {
             } else if (tileValue == 17) {
                 mPos.mX = lookupPos.mX;
                 ReverseSpeed();
-                mAngle = 0x4000;
+                mAngle = ANGLE_QUARTER_TURN;
                 StartSmallOrbitBottomRight();
             } else if (tileValue == 20) {
                 mPos.mX = lookupPos.mX;
@@ -3671,7 +3672,7 @@ void TileFollower::AdvanceRightEdge() {
                 mPos.mX = lookupPos.mX;
                 mPos.mY = lookupPos.mY;
                 ReverseSpeed();
-                mAngle = 0x4000;
+                mAngle = ANGLE_QUARTER_TURN;
                 StartLargeOrbitBottomRight();
             } else if (tileValue == 28) {
                 lookupPos.mX -= 0x10000;
@@ -3697,7 +3698,7 @@ void TileFollower::AdvanceRightEdge() {
                     StartSmallOrbitBottomLeft();
                 } else if (tileValue == 19) {
                     ReverseSpeed();
-                    mAngle = 0x8000;
+                    mAngle = ANGLE_HALF_TURN;
                     StartSmallOrbitTopRight();
                 } else if (tileValue == 23) {
                     lookupPos.mY -= 0x20000;
@@ -3708,7 +3709,7 @@ void TileFollower::AdvanceRightEdge() {
                     lookupPos.mY -= 0x20000;
                     mPos.mY = lookupPos.mY;
                     ReverseSpeed();
-                    mAngle = 0x8000;
+                    mAngle = ANGLE_HALF_TURN;
                     StartLargeOrbitTopRight();
                 } else {
                     lookupPos.mY += 0x10000;
@@ -3742,13 +3743,13 @@ void TileFollower::AdvanceRightEdge() {
                         lookupPos.mY -= 0x10000;
                         mPos.mY = lookupPos.mY;
                         ReverseSpeed();
-                        mAngle = 0xc000;
+                        mAngle = ANGLE_THREE_QUARTER_TURN;
                         StartSmallOrbitTopLeft();
                     } else if (tileValue == 31) {
                         lookupPos.mY -= 0x10000;
                         mPos.mY = lookupPos.mY;
                         ReverseSpeed();
-                        mAngle = 0xc000;
+                        mAngle = ANGLE_THREE_QUARTER_TURN;
                         StartLargeOrbitTopLeft();
                     } else {
                         StartFall();

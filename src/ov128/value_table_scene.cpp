@@ -34,6 +34,7 @@
 #include "ov130/code_021226e0_ov130.h"
 #include "ov128/oam_source_entries.h"
 #include "ov130/value_table_obj_palette.h"
+#include "timing.h"
 
 ValueTableScene *gLiveObject;
 s32 gScaleCycleRemaining;
@@ -680,7 +681,7 @@ void ValueTableScene::AdvanceButtons() {
             gWindowFade.RequestFadeKind(1);
             RequestNextScene();
             if (mSecondButtonLatch == 0) {
-                StopSeqsOfFivePlayers(60);
+                StopSeqsOfFivePlayers(FRAMES_PER_SECOND);
                 mSecondButtonLatch = 1;
             }
             break;

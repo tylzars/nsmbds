@@ -18,6 +18,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "ov000/course_scene.h"
+#include "angle.h"
 
 // Not read. The data order of this file needs this object here; what it held is not known.
 static const s32 sUnreadPair[2] = {1, 2};
@@ -90,7 +91,7 @@ BOOL PeachAndSign::AdvanceOhCryThenFlipSign(s32 argument) {
             case PEACH_AND_SIGN_OH_CRY_STEP_WAIT_CRY_FLAG:
                 if ((gCourseEndFlags & 0x800000) != 0) {
                     mPeachNsbmdAndNsbca.StartAnimation(4, 0x40000000, 0x1000, 0);
-                    mRotation.mAngleY = 0x4000;
+                    mRotation.mAngleY = ANGLE_QUARTER_TURN;
                     mVelocity.x = 0x2000;
                     mVelocity.y = 0;
                     mStep = PEACH_AND_SIGN_OH_CRY_STEP_CRY_UNTIL_ANIMATION_END;
@@ -115,7 +116,7 @@ BOOL PeachAndSign::AdvanceOhCryThenFlipSign(s32 argument) {
                 if (gSaveCache.mWorldIndex == 1 || gSaveCache.mWorldIndex == 4) {
                     if (GetObjectBySlot(0)->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                         if (mUnk_564 == 0) {
-                            if (*(u16 *) &mW3SignOrW6SignRotation.mAngleY != 0x8000) {
+                            if (*(u16 *) &mW3SignOrW6SignRotation.mAngleY != ANGLE_HALF_TURN) {
                                 mW3SignOrW6SignRotation.mAngleY = mW3SignOrW6SignRotation.mAngleY + 0x800;
                             }
                         } else {
@@ -156,7 +157,7 @@ BOOL PeachAndSign::AdvanceOhCryFallThankYouAndKiss(s32 argument) {
                 if (mAdvanceRequested != 0) {
                     StartSoundId(SE_VOC_JRDM_PEACH_CRY, &mPos);
                     mPeachNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x1000, 0);
-                    mRotation.mAngleY = -0x4000;
+                    mRotation.mAngleY = -ANGLE_QUARTER_TURN;
                     mAdvanceRequested = 0;
                     mStep = PEACH_AND_SIGN_FALL_STEP_WAIT_ADVANCE_THEN_START_FIRST_ANIMATION;
                 }
@@ -177,7 +178,7 @@ BOOL PeachAndSign::AdvanceOhCryFallThankYouAndKiss(s32 argument) {
             case PEACH_AND_SIGN_FALL_STEP_FACE_FIRST_SLOT_OBJECT_UNTIL_ADVANCE:
                 if (mAdvanceRequested != 0) {
                     mPeachNsbmdAndNsbca.StartAnimation(6, 0, 0x1000, 0);
-                    mRotation.mAngleY = 0x2000;
+                    mRotation.mAngleY = ANGLE_EIGHTH_TURN;
                     mAdvanceRequested = 0;
                     mStep = PEACH_AND_SIGN_FALL_STEP_DECREASE_ANGLE_Y_UNTIL_ADVANCE;
                 } else {
@@ -258,7 +259,7 @@ BOOL PeachAndSign::AdvanceOhCryFallThankYouAndKiss(s32 argument) {
                 if (mUnk_564 == 0) {
                     mRotation.mAngleY = mRotation.mAngleY + 0x200;
                     mPos.x = mPos.x + 0x200;
-                    if (mRotation.mAngleY == 0x4000) {
+                    if (mRotation.mAngleY == ANGLE_QUARTER_TURN) {
                         mUnk_564 = 24;
                         mStep = PEACH_AND_SIGN_FALL_STEP_COUNT_DOWN_THEN_THANK_YOU_VOICE;
                     }
@@ -357,7 +358,7 @@ BOOL PeachAndSign::AdvanceFlipSignAfterRequest(s32 argument) {
                 if (gSaveCache.mWorldIndex == 1 || gSaveCache.mWorldIndex == 4) {
                     if (GetObjectBySlot(0)->mPower == SLOT_PLAYER_STATE_POWER_TINY) {
                         if (mUnk_564 == 0) {
-                            if (*(u16 *) &mW3SignOrW6SignRotation.mAngleY != 0x8000) {
+                            if (*(u16 *) &mW3SignOrW6SignRotation.mAngleY != ANGLE_HALF_TURN) {
                                 mW3SignOrW6SignRotation.mAngleY = mW3SignOrW6SignRotation.mAngleY + 0x800;
                             }
                         } else {

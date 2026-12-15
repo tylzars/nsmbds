@@ -10,6 +10,7 @@
 #include "ov128/unk_types.h"
 #include "ov130/unk_types.h"
 #include "ov128/oam_source_entries.h"
+#include "timing.h"
 
 s32 gOverridableKindY = 96;
 s32 gKind5ButtonColumn = 128;
@@ -288,7 +289,7 @@ void ValueTableSceneStateMachine::AdvanceButtonChoice() {
     SetActiveObjectFade(&gWindowFade);
     gWindowFade.RequestFadeKind(2);
     RequestNextScene();
-    StopSeqsOfFivePlayers(60);
+    StopSeqsOfFivePlayers(FRAMES_PER_SECOND);
 }
 
 void ValueTableSceneStateMachine::AdvanceShowButtons() {
@@ -425,7 +426,7 @@ void ValueTableSceneStateMachine::AdvanceShowKindThenSwitchFade() {
     SetActiveObjectFade(&gWindowFade);
     gWindowFade.RequestFadeKind(2);
     RequestNextScene();
-    StopSeqsOfFivePlayers(60);
+    StopSeqsOfFivePlayers(FRAMES_PER_SECOND);
 }
 
 void ValueTableSceneStateMachine::EnterKindWithSoundThenStop() {
@@ -578,7 +579,7 @@ void ValueTableSceneStateMachine::AdvanceButtonsFadeOutOrNextScene() {
     SetActiveObjectFade(&gWindowFade);
     gWindowFade.RequestFadeKind(2);
     RequestNextScene();
-    StopSeqsOfFivePlayers(60);
+    StopSeqsOfFivePlayers(FRAMES_PER_SECOND);
 }
 
 void ValueTableSceneStateMachine::EnterLatestValueCentered() {
@@ -643,7 +644,7 @@ void ValueTableSceneStateMachine::AdvanceShowButtonsThenChoice() {
         SetActiveObjectFade(&gWindowFade);
         gWindowFade.RequestFadeKind(2);
         RequestNextScene();
-        StopSeqsOfFivePlayers(60);
+        StopSeqsOfFivePlayers(FRAMES_PER_SECOND);
     } else {
         OpenButton(TOUCH_BUTTON_KIND_TITLE_BUTTON, gFirstButtonX, gFirstButtonY, -1, -1, 16);
         OpenButton(2, gSecondButtonX, gSecondButtonY, -1, -1, 16);

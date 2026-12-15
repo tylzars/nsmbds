@@ -23,6 +23,7 @@
 #include "code_02066e98.h"
 #include "main/input_repeat.h"
 #include "ov000/camera_process.h"
+#include "timing.h"
 
 Process *CreateWorldSelectScene(void) {
     return new WorldSelectScene();
@@ -144,7 +145,7 @@ s32 WorldSelectScene::AdvanceOnExecute() {
         DOWN_AND_PRESSED_BITS_SELECT_AND_START) {
         return 1;
     }
-    StopSeqAndClearRequest(0x1e);
+    StopSeqAndClearRequest(FRAMES_PER_SECOND / 2);
     RequestObjectAndFadeOut(PROCESS_KIND_ENTRY_MENU_PROCESS, 0);
     return 1;
 }

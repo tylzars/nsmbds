@@ -5,6 +5,7 @@
 #include "ov012/code_02130e10.h"
 #include "code_02044cc8.h"
 #include "ov012/yajirusi.h"
+#include "angle.h"
 
 inline ModelObject::~ModelObject() {}
 
@@ -85,7 +86,7 @@ s32 Yajirusi::TryInitOnCreate() {
         mScale.y = 0x900;
         mScale.z = 0x900;
         mRotationOffset.mX = 0;
-        mRotationOffset.mY = 0xc000;
+        mRotationOffset.mY = ANGLE_THREE_QUARTER_TURN;
         mDrawOffset.mX = 0;
         mDrawOffset.mY = 0;
     } else {

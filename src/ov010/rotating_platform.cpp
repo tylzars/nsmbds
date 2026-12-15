@@ -12,6 +12,7 @@
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
 #include "ov010/rotating_platform.h"
+#include "angle.h"
 
 static inline void SetPositionY(SlotPlayer *object, s32 newHeight) {
     Vector *positionPtr = &object->mPos;
@@ -118,7 +119,7 @@ BOOL RotatingPlatform::PlaceEachSlotObject() {
         } else {
             firstSineAngle = 0;
             if (firstHorizontalOffset < 0) {
-                firstSineAngle = -0x8000;
+                firstSineAngle = -ANGLE_HALF_TURN;
             }
         }
         if (IsObjectLinked(firstSlotObject) == 0) {
@@ -151,7 +152,7 @@ BOOL RotatingPlatform::PlaceEachSlotObject() {
         } else {
             secondSineAngle = 0;
             if (secondHorizontalOffset < 0) {
-                secondSineAngle = -0x8000;
+                secondSineAngle = -ANGLE_HALF_TURN;
             }
         }
         if (IsObjectLinked(secondSlotObject) == 0) {
@@ -352,7 +353,7 @@ s32 RotatingPlatform::TryInitOnCreate() {
     mPendingReactions = 1;
     mAnglePerCallRamp = 0;
     mRotationOffset.mX = 0;
-    mRotationOffset.mY = 0x8000;
+    mRotationOffset.mY = ANGLE_HALF_TURN;
     mDrawOffset.mX = 0;
     mDrawOffset.mY = 0x10000;
     mAlpha = 0xff;

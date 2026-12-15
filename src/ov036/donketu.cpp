@@ -8,6 +8,7 @@
 #include "main/code_02022a50.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 struct DonketuStartup {
     DonketuStartup();
@@ -619,7 +620,7 @@ BOOL Donketu::AdvanceRemoveColliderRotateXThenEnd() {
         mMainTileContact.RefreshSideContactFlags(NULL, 0);
         mRotation.mAngleX = mRotation.mAngleX - 0x400;
         if (mRotation.mAngleX <= -0x4000) {
-            mRotation.mAngleX = -0x4000;
+            mRotation.mAngleX = -ANGLE_QUARTER_TURN;
             RequestEndAndAdjustEntry(1);
         }
         mModel.mFrameIndexCounter.AdvanceFrame();

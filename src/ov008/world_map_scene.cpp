@@ -55,6 +55,8 @@
 #include "main/file_ids.h"
 #include "main/input_repeat.h"
 #include "ov000/camera_process.h"
+#include "timing.h"
+#include "angle.h"
 
 enum {
     HANDLER_ADVANCE_ROW_OFFSETS_OR_SCROLL_SHRINK_FOR_ADVANCE_SELECTION_STATE10,
@@ -96,7 +98,7 @@ void ScaleWave::StartWave(s32 mode) {
             break;
         default:
             mAmplitude = 0x333;
-            mWaveAngle = 0x8000;
+            mWaveAngle = ANGLE_HALF_TURN;
             break;
     }
 }
@@ -2500,7 +2502,7 @@ void DrawLinesAndOptionsByMode(s32 drawMode, s32 selectedIndex) {
 }
 
 void StopSeqAndRequestScene(u32 sceneNumber, u32 sceneValue) {
-    StopSeqAndClearRequest(0x1e);
+    StopSeqAndClearRequest(FRAMES_PER_SECOND / 2);
     RequestObjectAndFadeOut(sceneNumber, sceneValue);
 }
 

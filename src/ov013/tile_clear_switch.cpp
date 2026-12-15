@@ -16,6 +16,7 @@
 #include "ov013/code_02139138.h"
 #include "ov040/peach_and_sign.h"
 #include "ov000/course_scene.h"
+#include "timing.h"
 
 ProcessKindRecord gTileClearSwitchRecord = {{CreateTileClearSwitch, 0x109, 0x9b}, 0};
 
@@ -90,7 +91,7 @@ BOOL TileClearSwitch::AdvanceContactThenEnterClear(s32 handlerArg) {
         player->mStompChainCount = 0;
         gSharedSlotIndex = 0;
         gCourseEndFlags |= COURSE_END_SLOT0_BIT;
-        StopSeqAndClearRequest(0x3c);
+        StopSeqAndClearRequest(FRAMES_PER_SECOND);
         mIsExecuteHoldSkipped = 1;
         player->StartGoalJumpFacingAim();
         mTimerEndCount = 1;

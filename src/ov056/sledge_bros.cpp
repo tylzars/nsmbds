@@ -13,6 +13,7 @@
 #include "ov010/code_020f8464.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 struct SledgeBrosStartup {
     SledgeBrosStartup();
@@ -210,12 +211,12 @@ void SledgeBros::AdvanceThrow() {
         if (mFacing != FACING_RIGHT) {
             mProjectileRotation.mAngleZ -= 0x400;
             if (mProjectileRotation.mAngleZ <= -0x2000) {
-                mProjectileRotation.mAngleZ = -0x2000;
+                mProjectileRotation.mAngleZ = -ANGLE_EIGHTH_TURN;
             }
         } else {
             mProjectileRotation.mAngleZ += 0x400;
             if (mProjectileRotation.mAngleZ >= 0x2000) {
-                mProjectileRotation.mAngleZ = 0x2000;
+                mProjectileRotation.mAngleZ = ANGLE_EIGHTH_TURN;
             }
         }
         if (((mModel.mFrameIndexCounter.mFramePosition + 0x1000) & -0x1000) != 0xa000) {

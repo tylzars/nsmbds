@@ -11,6 +11,7 @@
 #include "ov010/code_02108bec.h"
 #include "registers.h"
 #include "ov010/code_020f8354.h"
+#include "angle.h"
 
 PlaneVector gZeroTextureOffset(0, 0);
 const ChainParams gChainParams[4] = {{0x8500, 0x2600, 0x4000, 6, 0},
@@ -379,7 +380,7 @@ BOOL SegmentChain::AdvanceSquashShrink(s32 funcArgument) {
 BOOL SegmentChain::AdvanceAngleToUpright(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        mTargetAngle = 0x4000;
+        mTargetAngle = ANGLE_QUARTER_TURN;
     } else if (mCurrentFuncStep != -1) {
         BOOL reached = AdvanceAngleToTarget();
         if (reached != 0) {

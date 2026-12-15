@@ -10,6 +10,7 @@
 #include "code_01ffc918.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 // KinojiEntry.mState: not drawn; the handler waits for the creator state and the entry's frame count, then starts the
 // jump.
@@ -197,7 +198,7 @@ void KinojiEntry::AdvanceRandomMotion() {
             mWaitFrames = 0;
             mState = KINOJI_ENTRY_STATE_TOWARD_POINT;
             mMotionKind = KINOJI_ENTRY_MOTION_KIND_SINE_X_THEN_SWAY;
-            mAngle = 0x4000;
+            mAngle = ANGLE_QUARTER_TURN;
             mWaitLimit = (AdvanceRandomAndSetCaller() >> 16 & 0xff) + 0x3c;
             mDirectionSign = mDirectionSign == 1 ? -1 : 1;
             gKinoji->mKinojiNsbmdAndNsbca.mFrameIndexCounter.mSpeedPerCall = 0x2000;
@@ -329,5 +330,5 @@ void KinojiEntry::InitFromTable(s32 tableIndex) {
     mMotionKind = KINOJI_ENTRY_MOTION_KIND_COSINE_X;
     mDirectionSign = 1;
     mAngleZ = 0;
-    mAngleZTarget = 0x2000;
+    mAngleZTarget = ANGLE_EIGHTH_TURN;
 }

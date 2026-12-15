@@ -46,6 +46,7 @@
 #include "ov000/world_object.h"
 #include "ov000/course_scene.h"
 #include "ov000/unk_types.h"
+#include "timing.h"
 
 static inline BOOL IsConnectionStateActiveNotState8(u8 connectionState) {
     return connectionState != 0 && connectionState != 9 && connectionState != 8;
@@ -923,7 +924,7 @@ void RequestFadeOutByFlags(u32 flags) {
             RequestFadeOutAndEnableSubScreen(9, fadeArgument);
         }
     }
-    StopSeqAndClearRequest(30);
+    StopSeqAndClearRequest(FRAMES_PER_SECOND / 2);
     gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
 }
 

@@ -18,6 +18,7 @@
 #include "code_02046644.h"
 #include "code_0205582c.h"
 #include "main/code_020a0edc.h"
+#include "main/sound_ids.h"
 
 extern OamSourceEntry gFirstPartEntries[2];
 

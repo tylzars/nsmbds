@@ -12,6 +12,7 @@
 #include "code_0205a050.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 Process *CreateThrowingBros(void) {
     return new ThrowingBros;
@@ -101,8 +102,8 @@ void ThrowingBros::ReactToStomp() {
 void ThrowingBros::AddPendingThrow(s32 delay) {
     if (FindPendingThrow() == -1) {
         mIsNodeAngleOverridden = 1;
-        mNodeAngle = 0x2000;
-        mNodeAngleAccumulated = 0x2000;
+        mNodeAngle = ANGLE_EIGHTH_TURN;
+        mNodeAngleAccumulated = ANGLE_EIGHTH_TURN;
     }
     for (u8 throwIndex = 0; throwIndex < 3; throwIndex++) {
         if (mThrowTimers[throwIndex] == 0) {
@@ -151,7 +152,7 @@ void ThrowingBros::AdvanceNodeAngle() {
     if (mNodeAngleStep == 1) {
         mNodeAngleAccumulated -= 0x1000;
         if (mNodeAngleAccumulated <= -0x8000) {
-            mNodeAngleAccumulated = -0x8000;
+            mNodeAngleAccumulated = -ANGLE_HALF_TURN;
             mNodeAngleStep = 2;
         }
         mNodeAngle = mNodeAngleAccumulated;
@@ -505,7 +506,7 @@ s32 ThrowingBros::TryInitOnCreate() {
     } else {
         s16 tiltAngle = gProjectileAngleZByFacing[mFacing];
         mProjectileRotation.mAngleX = 0;
-        mProjectileRotation.mAngleY = 0x4000;
+        mProjectileRotation.mAngleY = ANGLE_QUARTER_TURN;
         mProjectileRotation.mAngleZ = tiltAngle;
         SetCurrentFunc(&gMoveAndThrowBoomerangsFuncEntry);
     }

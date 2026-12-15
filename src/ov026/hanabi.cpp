@@ -12,6 +12,7 @@
 #include "main/code_02022a50.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "main/sound_ids.h"
 
 const TileBoundsRecord gHanabiTopBounds = {0, 0, 0};
 const TileBoundsRecord gHanabiSideBounds = {0, 0x6000, 0x6000};
@@ -520,7 +521,7 @@ void ResolveHanabiContact(Collider *ownCollider, Collider *otherCollider) {
             otherObject->AddScoreAtOffset(chainCount, 0, 0x18000, hanabi->mTargetSlot);
         }
         if (chainCount < 8) {
-            StartSoundId(0x70 + chainCount, &otherObject->mPos);
+            StartSoundId(SE_EMY_KAME_KERU + chainCount, &otherObject->mPos);
         } else {
             StartSoundId(SE_EMY_KAME_HIT_7, &otherObject->mPos);
         }

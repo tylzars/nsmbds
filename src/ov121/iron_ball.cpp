@@ -13,6 +13,7 @@
 #include "autoload_3/scratch_matrix.h"
 #include "main/smoothed_value.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 Process *CreateIronBall(void) {
     return new IronBall;
@@ -212,7 +213,7 @@ s32 IronBall::TryInitOnCreate() {
         }
     }
     mRotation.mAngleY = 0;
-    mRotation.mAngleZ = 0x2000;
+    mRotation.mAngleZ = ANGLE_EIGHTH_TURN;
     mDrawOffsetY = 0xc000;
     mGroupId = (mCreationParam & 0xf0000) >> 16;
     mVelocity.x = gVelocityXByIndexAndSide[mCreationParam & 3][mFacing];

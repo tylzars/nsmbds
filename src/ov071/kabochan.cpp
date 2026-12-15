@@ -17,6 +17,7 @@
 #include "code_0205a050.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 ProcessKindRecord gKabochanRecord = {{CreateKabochan, 0x7f, 0xb8}, LoadKabochanFilesAndTexPlttBase};
 const TileBoundsRecord gKabochanTopBounds = {0, 0, 0};
@@ -160,10 +161,10 @@ void Kabochan::ResolveContactWithPlayer(Collider *collider, ReactiveObject *reac
         if (isFlipping != 0) {
             mFacing = nearestHorizontalSignBit;
             if (gKabochanAngleYPerCallByFacing[nearestHorizontalSignBit] > 0) {
-                mRotation.mAngleY = 0x2000;
+                mRotation.mAngleY = ANGLE_EIGHTH_TURN;
                 mVelocity.x = 0x800;
             } else {
-                mRotation.mAngleY = -0x2000;
+                mRotation.mAngleY = -ANGLE_EIGHTH_TURN;
                 mVelocity.x = -0x800;
             }
         } else if (nearestHorizontalSignBit != previousFacing) {
@@ -241,12 +242,12 @@ s32 Kabochan::TryInitOnCreate() {
     mStompsRemaining = 2;
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
     if (mFacing == FACING_RIGHT) {
-        mRotation.mAngleY = 0x2000;
+        mRotation.mAngleY = ANGLE_EIGHTH_TURN;
         mVelocity.x = 0x800;
         mVelocity.y = 0;
         mVelocity.z = 0;
     } else {
-        mRotation.mAngleY = -0x2000;
+        mRotation.mAngleY = -ANGLE_EIGHTH_TURN;
         mVelocity.x = -0x800;
         mVelocity.y = 0;
         mVelocity.z = 0;

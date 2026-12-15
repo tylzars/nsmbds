@@ -8,6 +8,7 @@
 #include "ov009/title_menu.h"
 #include "ov009/code_020d48d8.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 ProcessKindRecord gShellGreenBRecord = {{CreateShellGreenB, 0x133, 0x12a}, LoadShellGreenBNsbmd};
 
@@ -31,7 +32,7 @@ void ResetTitleShellGreenB(ShellGreenB *shellGreenB) {
     shellGreenB->mPos.y = -0xa0000;
     shellGreenB->mPos.z = 0;
     shellGreenB->mRotation.mAngleX = 0;
-    shellGreenB->mRotation.mAngleY = -0x4000;
+    shellGreenB->mRotation.mAngleY = -ANGLE_QUARTER_TURN;
     shellGreenB->mRotation.mAngleZ = 0;
     shellGreenB->mScale.x = 0x1932;
     shellGreenB->mScale.y = 0x1932;
@@ -80,7 +81,7 @@ void ShellGreenB::MoveLeftOnCreatorState() {
     }
     mMoveSpeed = 0x3100;
     mMoveRotation.mAngleX = 0;
-    mMoveRotation.mAngleY = -0x4000;
+    mMoveRotation.mAngleY = -ANGLE_QUARTER_TURN;
     mMoveRotation.mAngleZ = 0;
     SetState(1);
 }

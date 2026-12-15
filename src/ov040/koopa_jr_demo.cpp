@@ -15,6 +15,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "ov000/course_scene.h"
+#include "timing.h"
 
 enum {
     HANDLER_ADVANCE_ANIMATION_ONCE,
@@ -155,7 +156,7 @@ BOOL KoopaJrDemo::AdvanceUntilPlayerNear() {
             if ((nearestPlayer->mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
                 nearestPlayer->StartGoalJumpSurpriseOrFacingZero(1);
                 gCourseGateFlags |= 1;
-                StopSeqAndClearRequest(30);
+                StopSeqAndClearRequest(FRAMES_PER_SECOND / 2);
                 gTimeRemainingGateFlags |= 0x10;
                 if (mKind == 5) {
                     ReactiveObject *chorotank = (ReactiveObject *) FindNextObjectOfKind(PROCESS_KIND_CHOROTANK, NULL);

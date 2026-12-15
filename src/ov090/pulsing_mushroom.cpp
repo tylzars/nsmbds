@@ -28,6 +28,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "ov090/unk_types.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
@@ -207,7 +208,7 @@ BOOL PulsingMushroom::AdvanceWiden() {
     if (funcStep == 0) {
         mCurrentFuncStep = funcStep + 1;
     } else if (funcStep == -1) {
-        mWidthAngle = -0x8000;
+        mWidthAngle = -ANGLE_HALF_TURN;
         mTimer = 80;
     } else {
         mTimer = mTimer - 1;
@@ -216,7 +217,7 @@ BOOL PulsingMushroom::AdvanceWiden() {
         } else {
             mWidthAngle = mWidthAngle + 712;
             if (mWidthAngle < 0) {
-                mWidthAngle = -0x8000;
+                mWidthAngle = -ANGLE_HALF_TURN;
             }
         }
         mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);
@@ -248,7 +249,7 @@ BOOL PulsingMushroom::AdvanceQuiverWidened() {
         mCurrentFuncStep = funcStep + 1;
         StartSoundId(SE_OBJ_YOKO_KINO_CONST, &mPos);
     } else if (funcStep == -1) {
-        mWidthAngle = -0x8000;
+        mWidthAngle = -ANGLE_HALF_TURN;
         mTimer = 16;
     } else {
         mTimer = mTimer - 1;
@@ -397,7 +398,7 @@ void PulsingMushroom::EnterStateByCyclePosition() {
         return;
     }
     if (cyclePosition < 254) {
-        mWidthAngle = -0x8000;
+        mWidthAngle = -ANGLE_HALF_TURN;
         mTimer = 254 - cyclePosition;
         SetCurrentFunc(&PulsingMushroom::AdvanceHoldWidened, 0);
         mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);
@@ -405,7 +406,7 @@ void PulsingMushroom::EnterStateByCyclePosition() {
         return;
     }
     if (cyclePosition < 286) {
-        mWidthAngle = -0x8000;
+        mWidthAngle = -ANGLE_HALF_TURN;
         mQuiverAngle = (cyclePosition - 254) << 11;
         quiverSine = data_02080304[(mQuiverAngle >> 4) * 2];
         mTimer = 286 - cyclePosition;
@@ -416,7 +417,7 @@ void PulsingMushroom::EnterStateByCyclePosition() {
         return;
     }
     if (cyclePosition < 302) {
-        mWidthAngle = -0x8000;
+        mWidthAngle = -ANGLE_HALF_TURN;
         mTimer = 302 - cyclePosition;
         SetCurrentFunc(&PulsingMushroom::AdvanceHoldAfterQuiverWidened, 0);
         mExtraWidth = ComputeExtraWidthAndSetCapThickness(mWidthAngle);

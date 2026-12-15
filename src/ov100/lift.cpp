@@ -4,6 +4,7 @@
 #include "main/code_0201cd7c.h"
 #include "ov100/unk_types.h"
 #include "types.h"
+#include "angle.h"
 
 BOOL Lift::SetCurrentFunc(LiftFn newFunc, s32 funcArgument) {
     if (mCurrentFunc != newFunc) {
@@ -68,7 +69,7 @@ void Lift::AdvanceScale() {
 void Lift::StartScaleWave() {
     mScaleFactor = 0;
     mScaleAmplitude = 0x1000;
-    mScaleAngle = 0x2000;
+    mScaleAngle = ANGLE_EIGHTH_TURN;
     mScaleState = 1;
 }
 

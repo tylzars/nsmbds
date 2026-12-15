@@ -15,6 +15,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "autoload_3/scratch_matrix.h"
+#include "angle.h"
 
 struct WCannonStartup {
     WCannonStartup();
@@ -165,7 +166,7 @@ BOOL WCannon::AdvanceRotateNodesState() {
         if (mTimer == 0) {
             mNodeAngleZ = mNodeAngleZ - 0x100;
             if (mNodeAngleZ <= -0x4000) {
-                mNodeAngleZ = -0x4000;
+                mNodeAngleZ = -ANGLE_QUARTER_TURN;
                 if (mIsTiltEndSoundStarted == 0) {
                     StartSoundId(SE_OBJ_WDOKAN_TILT_END, &mPos);
                     mIsTiltEndSoundStarted = 1;
@@ -324,7 +325,7 @@ s32 WCannon::TryInitOnCreate() {
     mNodeTranslation.y = 0;
     mNodeTranslation.z = 0;
     mAlwaysInView = 1;
-    mNodeAngleX = 0x4000;
+    mNodeAngleX = ANGLE_QUARTER_TURN;
     mUnk_6c8 = mPos.y + 0x20000;
     mScale.x = 0x1000;
     mScale.y = 0x1000;

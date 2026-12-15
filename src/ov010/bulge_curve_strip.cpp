@@ -6,6 +6,7 @@
 #include "main/code_0200da60.h"
 #include "code_02061d7c.h"
 #include "code_01ff9010.h"
+#include "angle.h"
 
 class PointValueStaticInitStub {
 public:
@@ -222,7 +223,7 @@ void BulgeCurveStrip::InitAtPosition(Vector *position, s32 startExtent, s32 maxE
     mWaveAnglePerCall = 0x100;
     mExtentAngle = 0;
     mPrevExtentAngle = 0;
-    mWaveEndAngle = 0xc000;
+    mWaveEndAngle = ANGLE_THREE_QUARTER_TURN;
     mWaveAmplitude = 0;
     mTargetPosY = mPosition.y + 0x10000;
     mFinished = 0;

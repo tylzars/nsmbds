@@ -13,6 +13,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "ov000/course_scene.h"
+#include "angle.h"
 
 const ColliderParams gGoalFlagBlockerColliderParams = {
     0x8000, 0x210000, 0x6000, 0x180000, 4, 0, 3, 0, 0, GoalFlag::StopPlayerAtGoalFlag};
@@ -314,7 +315,7 @@ s32 GoalFlag::TryInitOnCreate() {
     mScale.y = 0xb30;
     mScale.z = 0xb30;
 
-    mRotation.mAngleY = -0x4000;
+    mRotation.mAngleY = -ANGLE_QUARTER_TURN;
     gHorizontalLimit = mPos.x + 0x2000;
     SetCurrentFunc(&gGoalFlagUntilGrabbedFuncEntry);
     mModel.StartAnimation(0, 0, 0x800, 0);

@@ -13,6 +13,7 @@
 #include "code_02061ac4.h"
 #include "code_02066e98.h"
 #include "main/input_repeat.h"
+#include "timing.h"
 
 Process *CreateSoundStartScene(void) {
     return new SoundStartScene();
@@ -70,7 +71,7 @@ s32 SoundStartScene::AdvanceOnExecute() {
     }
     if ((u16) (gParticipantInputBits[gOwnParticipantInputIndex].mDownBits & DOWN_AND_PRESSED_BITS_SELECT_AND_START) ==
         DOWN_AND_PRESSED_BITS_SELECT_AND_START) {
-        StopSeqAndClearRequest(30);
+        StopSeqAndClearRequest(FRAMES_PER_SECOND / 2);
         RequestObjectAndFadeOut(2, 0);
     }
     MoveIndexByDownUpRepeat(&mSelectedIndex, 2);

@@ -12,6 +12,7 @@
 #include "main/code_02006b64.h"
 #include "ov000/course_scene.h"
 #include "main/code_02005eb0.h"
+#include "timing.h"
 
 extern "C" s32 gSeqIdOverride = 0x1e;
 extern "C" u8 gSlotSkipFlagMasks[4] = {4, 2, 0, 0};
@@ -225,7 +226,7 @@ u32 StopSeqAndRequestEntryFadeOut(void) {
         if (SplitFlatItemIndex(gFlatItemIndex, NULL, NULL, &itemInSubgroup)) {
             s32 tableValue = gItemSeqIds[itemInSubgroup];
             if (tableValue == 0xff || tableValue < 0x70 && tableValue != gRememberedSeqId) {
-                StopSeqIfNoRequestAndSetLoadPending(30);
+                StopSeqIfNoRequestAndSetLoadPending(FRAMES_PER_SECOND / 2);
             }
         }
     }

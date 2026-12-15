@@ -9,6 +9,7 @@
 #include "ov009/code_020d88c8.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 // TtlBirdEntry.mState: not drawn and not moved; the handler enters state 1 when the creator state is
 // TITLE_SEQUENCE_STATE_START_SOUND_AFTER_FRAMES.
@@ -145,7 +146,7 @@ void TtlBirdEntry::AdvanceUntilSurprise() {
         birdObject->mTtlBirdNsbmdAndNsbca.mFrameIndexCounter.mSpeedPerCall = 0x800;
         mState = TTL_BIRD_ENTRY_STATE_SHRINK_OFF_SCREEN;
         mAmplitudeX = 0x14cd;
-        mAngleY = 0x4000;
+        mAngleY = ANGLE_QUARTER_TURN;
         return;
     }
     ApproachTargetValue(&mAmplitudeX, 0x333, 4);
@@ -177,7 +178,7 @@ void TtlBirdEntry::InitFromTable(s32 tableIndex) {
     mTableIndex = tableIndex;
     mAmplitudeX = 0x733;
     mAmplitudeY = 0x400;
-    mAngleX = 0x4000;
+    mAngleX = ANGLE_QUARTER_TURN;
     mAngleY = tableIndex << 14;
     mScale = 0xc00;
 }

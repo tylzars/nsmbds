@@ -7,6 +7,7 @@
 #include "ov009/code_020d734c.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 ProcessKindRecord gPeachRecord = {{CreatePeach, 0x135, 0x12c}, LoadPeachFiles};
 
@@ -35,10 +36,10 @@ void ResetTitlePeach(Peach *peach) {
     peach->mPos.y = -0xa0000;
     peach->mPos.z = 0;
     peach->mRotation.mAngleX = 0;
-    peach->mRotation.mAngleY = 0x4000;
+    peach->mRotation.mAngleY = ANGLE_QUARTER_TURN;
     peach->mRotation.mAngleZ = 0;
     peach->mMoveRotation.mAngleX = 0;
-    peach->mMoveRotation.mAngleY = 0x4000;
+    peach->mMoveRotation.mAngleY = ANGLE_QUARTER_TURN;
     peach->mMoveRotation.mAngleZ = 0;
     peach->mScale.x = 0x1200;
     peach->mScale.y = 0x1200;
@@ -113,7 +114,7 @@ void Peach::StartAnimationOnCreatorSurprise() {
         return;
     }
     mRotation.mAngleX = 0;
-    mRotation.mAngleY = 0x4000;
+    mRotation.mAngleY = ANGLE_QUARTER_TURN;
     mRotation.mAngleZ = 0;
     mPeachNsbmdAndPeachTtlNsbca.StartAnimation(4, 0x40000000, 0x1000, 0);
     StartSoundId(SE_VOC_OPDM_PEACH_OH, &mPos);
@@ -133,7 +134,7 @@ void Peach::StartAnimationOnCreatorCatch() {
         return;
     }
     mRotation.mAngleX = 0;
-    mRotation.mAngleY = -0x8000;
+    mRotation.mAngleY = -ANGLE_HALF_TURN;
     mRotation.mAngleZ = 0;
     mPeachNsbmdAndPeachTtlNsbca.StartAnimation(5, 0x40000000, 0x1000, 0);
     StartSoundId(SE_VOC_OPDM_PEACH_CRY, &mPos);
@@ -144,14 +145,14 @@ void Peach::MoveAfterAnimationEnd() {
     if (mPeachNsbmdAndPeachTtlNsbca.mFrameIndexCounter.IsAtEnd()) {
         mMoveSpeed = 0x2300;
         mMoveRotation.mAngleX = 0;
-        mMoveRotation.mAngleY = -0x4000;
+        mMoveRotation.mAngleY = -ANGLE_QUARTER_TURN;
         mMoveRotation.mAngleZ = 0;
     }
     if (mCreator->mState != TITLE_SEQUENCE_STATE_WINDOW_DISABLED) {
         return;
     }
     mRotation.mAngleX = 0;
-    mRotation.mAngleY = 0x4000;
+    mRotation.mAngleY = ANGLE_QUARTER_TURN;
     mRotation.mAngleZ = 0;
     mPeachNsbmdAndPeachTtlNsbca.StartAnimation(6, 0, 0x1000, 0);
     mMoveSpeed = 0;
@@ -172,7 +173,7 @@ void Peach::FollowKoopajrAndStartSound() {
     mScale.y = 0x400;
     mScale.z = 0x400;
     mRotation.mAngleX = 0;
-    mRotation.mAngleY = -0x4000;
+    mRotation.mAngleY = -ANGLE_QUARTER_TURN;
     mRotation.mAngleZ = 0;
     SetState(8);
 }

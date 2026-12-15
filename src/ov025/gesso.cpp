@@ -13,6 +13,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "code_02059220.h"
+#include "angle.h"
 
 ProcessKindRecord gKindRecord143 = {{CreateGessoKind143, 0x8f, 0xa6}, LoadGessoFiles};
 ProcessKindRecord gKindRecord144 = {{CreateGessoKind144, 0x90, 0xa7}, LoadGessoFiles};
@@ -545,7 +546,7 @@ void Gesso::StartDefeatedFlight(s32 horizontalVelocity, s32 verticalVelocity, s3
     mTargetVelocity.y = -0x4000;
     mVerticalAcceleration = -0x300;
     mRotation.mAngleY = 0;
-    mRotation.mAngleX = -0x8000;
+    mRotation.mAngleX = -ANGLE_HALF_TURN;
 }
 
 void Gesso::StartDefeatedFlightWithSound(s32 horizontalVelocity, s32 verticalVelocity, s32 verticalAcceleration) {

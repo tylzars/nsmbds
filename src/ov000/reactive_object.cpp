@@ -29,6 +29,7 @@
 #include "ov000/world_object.h"
 #include "ov000/course_scene.h"
 #include "ov000/tile_map_view_ov000.h"
+#include "angle.h"
 
 const u16 gPlayerContactBitBySlot[2] = {1, 2};
 const s16 gSlideVelocityXHighByFacing[2] = {0x3000, -0x3000};
@@ -857,7 +858,7 @@ BOOL ReactiveObject::TryTakeDamage(ReactiveObject *a, s32 b, s32 c, s32 d) {
 
 void ReactiveObject::StartBeingCarried() {
     SlotPlayer *owner = GetObjectBySlot(mOwnerSlot);
-    BOOL isHalfTurnAngle = owner->mRotationAngle == 0x8000;
+    BOOL isHalfTurnAngle = owner->mRotationAngle == ANGLE_HALF_TURN;
     if (isHalfTurnAngle) {
         mDepthIndex = 0;
     } else {

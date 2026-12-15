@@ -13,6 +13,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "main/file_ids.h"
+#include "angle.h"
 
 ProcessKindRecord gWigglerRecord = {{CreateWiggler, 0x6f, 0x81}, LoadWigglerFiles};
 
@@ -183,13 +184,13 @@ BOOL Wiggler::AdvanceFlipOver() {
         }
         u16 flipAngle = (u16) mRotation.mAngleZ + 0x800;
         if (flipAngle >= 0x8000) {
-            flipAngle = 0x8000;
+            flipAngle = ANGLE_HALF_TURN;
         }
         mRotation.mAngleZ = flipAngle;
         if ((mMainTileContact.mContactFlags & TILE_CONTACT_TOP_MASK) != 0) {
             if (mStateCounter != 0) {
                 mStateCounter = mStateCounter - 1;
-            } else if (flipAngle == 0x8000) {
+            } else if (flipAngle == ANGLE_HALF_TURN) {
                 SetCurrentFunc(&Wiggler::AdvanceFlipBack);
                 return TRUE;
             }

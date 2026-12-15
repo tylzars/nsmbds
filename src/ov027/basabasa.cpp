@@ -11,6 +11,7 @@
 #include "ov000/code_020a6d3c.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 static inline BOOL func_ov027_0213bff8_inline(BasabasaFn *funcPtr, BasabasaFn otherFunc) {
     return *funcPtr == otherFunc;
@@ -222,8 +223,8 @@ s32 Basabasa::TryInitOnCreate() {
         mCenterOffset.z = 0;
     }
     mCollider.AddToColliderList();
-    mRotation.mAngleX = -0x8000;
-    mRotation.mAngleY = -0x8000;
+    mRotation.mAngleX = -ANGLE_HALF_TURN;
+    mRotation.mAngleY = -ANGLE_HALF_TURN;
     mRotation.mAngleZ = 0;
     mVelocity.x = 0;
     mVelocity.y = 0;

@@ -17,6 +17,7 @@
 #include "main/screen_transition_process.h"
 #include "ov000/world_object.h"
 #include "ov000/course_scene.h"
+#include "main/sound_ids.h"
 
 const TexturePatternRow *gTexturePatternRowsByCharacter[2] = {gTexturePatternRowsByCharacter0,
                                                               gTexturePatternRowsByCharacter1};
@@ -649,7 +650,7 @@ void SlotPlayerState::StartPowerTimerByPower() {
         case SLOT_PLAYER_STATE_POWER_TINY:
             SetColorTimer(mOwnerSlot, 0);
             gUnreadSlotValues[mOwnerSlot] = 0x168;
-            StartSoundStacked(0x167, &mPos);
+            StartSoundStacked(SE_PLY_CHANGE_MAME, &mPos);
             break;
         default:
             SetColorTimer(mOwnerSlot, 0);

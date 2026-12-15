@@ -13,6 +13,7 @@
 #include "main/code_0201cd7c.h"
 #include "code_02044cc8.h"
 #include "ov011/slot_player_state.h"
+#include "angle.h"
 
 ProcessKindRecord gMHoleRecord = {{CreateMHole, 0xbb, 0xe9}, LoadMHoleNsbmd};
 
@@ -246,7 +247,7 @@ s32 MHole::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mRotation.mAngleX = -0x4000;
+    mRotation.mAngleX = -ANGLE_QUARTER_TURN;
     mBounds.SetupFromArgs(this, 0, 0, 0x3000, 0x10000, -0x10000, 0, 0, NULL);
     mCollider.SetupCollider(this, &gMHoleColliderParams, 0);
     mCollider.AddToColliderList();

@@ -15,6 +15,7 @@
 #include "ov000/tile_contact_find.h"
 #include "ov000/code_020b2408.h"
 #include "ov010/code_020e6320.h"
+#include "angle.h"
 
 struct BlockStartup {
     BlockStartup();
@@ -247,7 +248,7 @@ void Block::StartBumpOrFlip() {
     if (mIsFlippable != 0) {
         if (bumpKind == 1) {
             mIsUpsideDown = 1;
-            mRotation.mAngleZ = -0x8000;
+            mRotation.mAngleZ = -ANGLE_HALF_TURN;
             mCallbackTimer = 4;
             StartObjectForm(0x8000);
             SetCurrentFunc(&gBlockFallUntilContactFuncEntry);
@@ -920,7 +921,7 @@ s32 Block::TryInitOnCreate() {
         if (mIsUpsideDown != 1) {
             mPos.y -= 0x1000;
         } else {
-            mRotation.mAngleZ = -0x8000;
+            mRotation.mAngleZ = -ANGLE_HALF_TURN;
             mPos.x -= 0x1000;
             mPos.y += 0x1000;
         }

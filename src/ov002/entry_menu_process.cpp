@@ -18,6 +18,7 @@
 #include "main/code_020119e8.h"
 #include "main/code_0201ff20.h"
 #include "main/input_repeat.h"
+#include "timing.h"
 
 char gEntryTableTextError[] = "ERROR";
 char gEntryTableTextCrsin[] = "CRSIN";
@@ -450,7 +451,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
             gSaveCache.mRoamingEntries.mEntries[0][1][1] = 1;
             break;
     }
-    StopSeqAndClearRequest(30);
+    StopSeqAndClearRequest(FRAMES_PER_SECOND / 2);
 }
 
 void EntryMenuProcess::AdvanceEntryGrid() {

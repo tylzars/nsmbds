@@ -15,6 +15,7 @@
 #include "main/code_02022a50.h"
 #include "code_02044cc8.h"
 #include "ov000/tile_map_view_ov000.h"
+#include "angle.h"
 
 const s16 gShortEaseTable[28] = {0x8,  0xf,  0x17, 0x20, 0x28, 0x31, 0x3a, 0x43, 0x4d, 0x56, 0x60,  0x6b,  0x75,  0x80,
                                  0x8b, 0x96, 0xa2, 0xad, 0xb9, 0xc6, 0xd2, 0xdf, 0xec, 0xf9, 0x100, 0x100, 0x100, 0x0};
@@ -517,13 +518,13 @@ s32 ITestKui::DrawObject() {
         drawRotation.mAngleZ = 0;
     } else if (mUnk_3f3 == 1) {
         drawPosition.y = drawPosition.y - 0xe0000;
-        drawRotation.mAngleZ = -0x8000;
+        drawRotation.mAngleZ = -ANGLE_HALF_TURN;
     } else if (mUnk_3f3 == 2) {
         drawPosition.x = drawPosition.x + 0xe0000;
-        drawRotation.mAngleZ = -0x4000;
+        drawRotation.mAngleZ = -ANGLE_QUARTER_TURN;
     } else if (mUnk_3f3 == 3) {
         drawPosition.x = drawPosition.x - 0xe0000;
-        drawRotation.mAngleZ = 0x4000;
+        drawRotation.mAngleZ = ANGLE_QUARTER_TURN;
     }
     WriteTranslationMatrix(&gScratchMatrix, drawPosition.x, drawPosition.y, drawPosition.z);
     ConcatRotationMatrixY(&gScratchMatrix, drawRotation.mAngleY);

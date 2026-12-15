@@ -27,6 +27,7 @@
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "ov127/matrix_entry.h"
 #include "fixed12.h"
+#include "angle.h"
 
 static inline s32 func_ov129_020f4128_inline1(s32 touchRecordIndex) {
     return gTouchRecords[touchRecordIndex].mX;
@@ -1336,7 +1337,7 @@ void MultiFlyerShotScene::StartOrbit(s32 flyerIndex) {
             StartSound2(NCS_SE_VS_JUGEM_STAR_APPEAR_L);
         }
         mFlyers[flyerIndex].mPosX = -0x10000;
-        mFlyers[flyerIndex].mAngle = 0x8000;
+        mFlyers[flyerIndex].mAngle = ANGLE_HALF_TURN;
         mFlyers[flyerIndex].mAngleStep = -angleStepMagnitude;
     } else {
         if (mFlyers[flyerIndex].mBonusIndex != MULTI_FLYER_BONUS_INDEX_NONE) {
@@ -1378,7 +1379,7 @@ void MultiFlyerShotScene::AdvanceOrbitUntilRepeatsEnd(s32 flyerIndex) {
     mFlyers[flyerIndex].mPosY = mFlyers[flyerIndex].mCenterPosY + (verticalOffset >> 2);
     u32 completionAngle = 0;
     if ((s16) mFlyers[flyerIndex].mAngleStep < 0) {
-        completionAngle = 0x8000;
+        completionAngle = ANGLE_HALF_TURN;
     }
     u16 *anglePtr = &mFlyers[flyerIndex].mAngle;
     if (completionAngle != *anglePtr) {

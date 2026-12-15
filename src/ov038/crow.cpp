@@ -11,6 +11,7 @@
 #include "main/code_02022a50.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 Process *CreateCrow(void) {
     return new Crow;
@@ -83,9 +84,9 @@ BOOL Crow::AdvanceArcThenPickDiveOrArcCapped() {
             return TRUE;
         }
         mRotation.mAngleY = gCrowAngleYByFacing[mFacing] + (mUnk_4d8 >> 12);
-        if (mRotation.mAngleZ != -0x4000) {
+        if (mRotation.mAngleZ != -ANGLE_QUARTER_TURN) {
             if (ApproachTargetAngleByDivisor(&mRotation.mAngleZ, -0x4000, 0x40, 0x200, 0x40) == 0) {
-                mRotation.mAngleZ = -0x4000;
+                mRotation.mAngleZ = -ANGLE_QUARTER_TURN;
             }
         }
         mCrowNsbmdAndNsbca.mFrameIndexCounter.AdvanceFrame();

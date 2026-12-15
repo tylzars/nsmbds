@@ -15,6 +15,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "ov000/tile_map_view_ov000.h"
+#include "angle.h"
 
 struct PukupukuStartup {
     PukupukuStartup();
@@ -720,7 +721,7 @@ s32 Pukupuku::TryInitOnCreate() {
         mPos.x = mPos.x + gPukupukuCrawlStartOffsetX[mCrawlSideIndex];
         mPos.y = mPos.y + gPukupukuCrawlStartOffsetY[mCrawlSideIndex];
         mRotationOffset.mX = 0;
-        mRotationOffset.mY = -0x8000;
+        mRotationOffset.mY = -ANGLE_HALF_TURN;
         mDrawOffset.mX = 0;
         mDrawOffset.mY = 0;
         mMainTileContact.SetBoundsFromObject(this, &gPukupukuCrawlTileBounds, &gPukupukuCrawlTileBounds,

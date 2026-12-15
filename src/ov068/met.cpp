@@ -17,6 +17,7 @@
 #include "autoload_3/scratch_matrix.h"
 #include "main/code_0201ff20.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 const TileBoundsRecord gMetUndersideBounds = {0x0, 0x0, 0xc000};
 const TileBoundsRecord gMetTopBounds = {0x0, 0x0, 0x0};
@@ -55,7 +56,7 @@ void Met::AdvanceUpsideDownPitchAndFunc(s32 funcArgument) {
     if (mIsUpsideDown != 0) {
         u16 nextAngle = (u16) mRotation.mAngleX + 0x800;
         if (nextAngle > 0x8000) {
-            nextAngle = 0x8000;
+            nextAngle = ANGLE_HALF_TURN;
         }
         mRotation.mAngleX = nextAngle;
     }
@@ -194,7 +195,7 @@ void Met::StartSlide() {
     }
     mFlags = mFlags | 1;
     if (mIsUpsideDown != 0) {
-        mRotation.mAngleX = -0x8000;
+        mRotation.mAngleX = -ANGLE_HALF_TURN;
     } else {
         mRotation.mAngleX = 0;
     }
@@ -253,7 +254,7 @@ void Met::StartBeingThrown() {
     mMainTileContact.mOwnerSlot = mOwnerSlot;
     mFlags = mFlags | 1;
     if (mIsUpsideDown != 0) {
-        mRotation.mAngleX = -0x8000;
+        mRotation.mAngleX = -ANGLE_HALF_TURN;
     } else {
         mRotation.mAngleX = 0;
     }
@@ -397,7 +398,7 @@ s32 Met::TryInitOnCreate() {
     mModelKind = mCreationParam & 3;
     if ((mModelKind & 1) != 0) {
         mIsUpsideDown = 1;
-        mRotation.mAngleX = -0x8000;
+        mRotation.mAngleX = -ANGLE_HALF_TURN;
         mRotation.mAngleY = gMetCeilingYawByFacing[mFacing];
     } else {
         mRotation.mAngleY = gFacingAngleY[mFacing];

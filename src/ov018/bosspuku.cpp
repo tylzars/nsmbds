@@ -24,6 +24,8 @@
 #include "code_02059220.h"
 #include "ov000/course_scene.h"
 #include "ov000/tile_map_view_ov000.h"
+#include "timing.h"
+#include "angle.h"
 
 static inline BOOL func_ov018_021318d8_inline(s32 firstValue, s32 secondValue) {
     return firstValue == secondValue;
@@ -529,7 +531,7 @@ BOOL Bosspuku::AdvanceDefeatSquash(s32 funcArgument) {
         GetObjectBySlot(0)->mStompChainCount = 0;
         gSharedSlotIndex = 0;
         gCourseEndFlags |= COURSE_END_SLOT0_BIT;
-        StopSeqAndClearRequest(60);
+        StopSeqAndClearRequest(FRAMES_PER_SECOND);
         mIsExecuteHoldSkipped = 1;
         CreateSecondEmitterAt(14, mPos);
         CreateSecondEmitterAt(15, mPos);
@@ -577,7 +579,7 @@ inline void Bosspuku::StartDefeatFog() {
     GetObjectBySlot(0)->mStompChainCount = 0;
     gSharedSlotIndex = 0;
     gCourseEndFlags |= COURSE_END_SLOT0_BIT;
-    StopSeqAndClearRequest(60);
+    StopSeqAndClearRequest(FRAMES_PER_SECOND);
     mIsExecuteHoldSkipped = 1;
     mCollider.RemoveFromColliderList();
     mUnk_579 = 0;
@@ -711,7 +713,7 @@ BOOL Bosspuku::AdvanceDefeatFog(s32 funcArgument) {
                 if ((u16) mRotation.mAngleZ < 0x8000) {
                     mRotation.mAngleZ += 0x450;
                     if ((u16) mRotation.mAngleZ >= 0x8000) {
-                        mRotation.mAngleZ = -0x8000;
+                        mRotation.mAngleZ = -ANGLE_HALF_TURN;
                     }
                 }
                 if (mPos.y < gSurfaceHeights[gCurrentSlot] && mDefeatStep == BOSSPUKU_DEFEAT_STEP_FALL) {

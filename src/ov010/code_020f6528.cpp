@@ -17,6 +17,7 @@
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
 #include "main/code_02006b64.h"
+#include "angle.h"
 
 const u8 gSingleMiddleParamIndices[2] __attribute__((aligned(4))) = {0x15, 0x17};
 const u8 gSingleLastKind0ParamIndices[2] __attribute__((aligned(4))) = {0x10, 0x14};
@@ -228,7 +229,7 @@ s32 SegmentChain::TryInitOnCreate() {
     }
     mPendingReactions = 1;
     mPos.z = 0;
-    mAngle = 0x4000;
+    mAngle = ANGLE_QUARTER_TURN;
     mSquashAmount = 0;
     UpdateSegmentsAndOffsets();
     mBounds.InitWithBounds(this, -0x10000, 0x40000, 0x10000, 0, NULL, NULL, NULL, 0, 0, NULL);

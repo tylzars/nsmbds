@@ -13,6 +13,7 @@
 #include "autoload_2/process_create_delete.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 Process *CreateHojiro() {
     return new Hojiro;
@@ -265,7 +266,7 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
                 if (mTiltDelayTimer == 0) {
                     mTiltAngleZ += 0x100;
                     if (mTiltAngleZ >= 0x4000) {
-                        mTiltAngleZ = 0x4000;
+                        mTiltAngleZ = ANGLE_QUARTER_TURN;
                         mStopTimer = 0;
                         mIsTilting = 0;
                     }
@@ -304,7 +305,7 @@ BOOL Hojiro::AdvanceStopThenAccelerate() {
             }
             if (mFacing != FACING_RIGHT) {
                 u8 isAtAngleCap = 0;
-                if (mTiltAngleZ == 0x4000) {
+                if (mTiltAngleZ == ANGLE_QUARTER_TURN) {
                     isAtAngleCap++;
                 }
                 mTargetVelocity.x += mSpeedPerCall;
@@ -413,7 +414,7 @@ s32 Hojiro::TryInitOnCreate() {
     }
     mCollider.AddToColliderList();
     mRotationOffset.mX = 0;
-    mRotationOffset.mY = 0x8000;
+    mRotationOffset.mY = ANGLE_HALF_TURN;
     mDrawOffset.mX = 0;
     mDrawOffset.mY = 0;
     mAlpha = 0xff;

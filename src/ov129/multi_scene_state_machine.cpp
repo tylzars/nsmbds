@@ -12,6 +12,7 @@
 #include "code_02060d30.h"
 #include "code_02063894.h"
 #include "code_02060f04.h"
+#include "timing.h"
 
 s32 gFirstKindX = 0x80;
 s32 gFirstKindY = 0x60;
@@ -459,7 +460,7 @@ void MultiSceneStateMachine::AdvanceStoreBytesThenFinish() {
             }
         }
         liveScene->func_v29();
-        StopSeqsOfFivePlayers(60);
+        StopSeqsOfFivePlayers(FRAMES_PER_SECOND);
         mTimer = 0;
         mState = -1;
         mStopped = 0;
@@ -497,7 +498,7 @@ void MultiSceneStateMachine::AdvanceStoreBytesThenFinish() {
         }
     }
     liveScene->func_v29();
-    StopSeqsOfFivePlayers(60);
+    StopSeqsOfFivePlayers(FRAMES_PER_SECOND);
     mTimer = 0;
     mState = -1;
     mStopped = 0;

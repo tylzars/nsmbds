@@ -17,6 +17,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "ov000/tile_map_view_ov000.h"
+#include "angle.h"
 
 const s32 gSurfaceJumperSpeedPerCallByLevel[3] = {0x100, 0x200, 0x400};
 const s32 gSurfaceJumperAngleYStepByLevel[3] = {0x400, 0x800, 0xc00};
@@ -435,9 +436,9 @@ BOOL SurfaceJumper::AdvanceDefeatedFall(s32 defeatKind) {
             mBehaviorState = 0;
             mVelocity.y = mVelocity.y >> 1;
             if (mRotation.mAngleY >= 0) {
-                mRotation.mAngleY = 0x4000;
+                mRotation.mAngleY = ANGLE_QUARTER_TURN;
             } else {
-                mRotation.mAngleY = -0x4000;
+                mRotation.mAngleY = -ANGLE_QUARTER_TURN;
             }
             mVelocity.x = 0;
             mCollider.RemoveFromColliderList();
@@ -459,7 +460,7 @@ BOOL SurfaceJumper::AdvanceDefeatedFall(s32 defeatKind) {
         if (mDefeatKind != 0) {
             mRotation.mAngleX = mRotation.mAngleX + 0x1000;
         } else {
-            if (*(u16 *) &mRotation.mAngleZ != 0x8000) {
+            if (*(u16 *) &mRotation.mAngleZ != ANGLE_HALF_TURN) {
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x1000;
             }
             if (mRotation.mAngleX != 0) {

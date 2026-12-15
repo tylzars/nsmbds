@@ -12,6 +12,7 @@
 #include "main/code_0201cd7c.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 Process *CreateSeesaw(void) {
     return new Seesaw;
@@ -99,10 +100,10 @@ BOOL Seesaw::AdvanceShownState(s32 funcArgument) {
         s32 newAngle = mRotation.mAngleZ + anglePerCall;
         if (newAngle > 0x2000) {
             anglePerCall = -(anglePerCall >> 1);
-            newAngle = 0x2000;
+            newAngle = ANGLE_EIGHTH_TURN;
         } else if (newAngle < -0x2000) {
             anglePerCall = -(anglePerCall >> 1);
-            newAngle = -0x2000;
+            newAngle = -ANGLE_EIGHTH_TURN;
         }
         if (TrySetAngleAccelerationFromRiders() == 0) {
             s32 acceleration;

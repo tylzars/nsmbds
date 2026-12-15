@@ -8,6 +8,7 @@
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
 #include "code_01ffcedc.h"
+#include "angle.h"
 
 struct WakabaStartup {
     WakabaStartup();
@@ -1030,9 +1031,9 @@ s32 Wakaba::DrawObject() {
     RefreshDrawScale();
     if (mReflectTimer != 0) {
         if (mRightOfPlayer == 0) {
-            drawRotation.mAngleY = 0x2000;
+            drawRotation.mAngleY = ANGLE_EIGHTH_TURN;
         } else {
-            drawRotation.mAngleY = -0x2000;
+            drawRotation.mAngleY = -ANGLE_EIGHTH_TURN;
         }
     }
     CallWrapPositionFunc(&drawPos, &drawRotation, 1);

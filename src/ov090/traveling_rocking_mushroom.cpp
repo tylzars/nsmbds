@@ -26,6 +26,7 @@
 #include "main/textured_strip.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov090/unk_types.h"
+#include "angle.h"
 
 inline ZIndexReactiveObject::~ZIndexReactiveObject() {}
 
@@ -63,7 +64,7 @@ BOOL TravelingRockingMushroom::AdvanceUntilRiddenThenTravel() {
         mDoubledAngleAmplitude = mAngleAmplitude << 1;
         mUnk_78c = mAngleAmplitude >> 1;
         mHeightAmplitude = mInitialHeightAmplitudeInteger << 12;
-        mWaveAngle = 0x8000;
+        mWaveAngle = ANGLE_HALF_TURN;
         RefreshFromWaveAngle();
     } else if (funcStep != -1) {
         if (IsPlayerOnLines() != 0) {

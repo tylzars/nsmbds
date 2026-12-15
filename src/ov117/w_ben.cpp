@@ -15,6 +15,7 @@
 #include "autoload_3/scratch_matrix.h"
 #include "main/code_0201ff20.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 // Not read. The data order of this file needs this object here; what it held is not known.
 static const s32 sUnreadTriple[3] = {1, 2, 3};
@@ -191,28 +192,28 @@ BOOL WBen::AdvanceRotateAway(s32 funcArgument) {
             case 0:
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x400;
                 if (mRotation.mAngleZ <= -0x4000) {
-                    mRotation.mAngleZ = -0x4000;
+                    mRotation.mAngleZ = -ANGLE_QUARTER_TURN;
                     SetCurrentFunc(&WBen::AdvanceUntilNearestOutOfRange, 0);
                 }
                 break;
             case 1:
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x400;
                 if (mRotation.mAngleZ >= 0x4000) {
-                    mRotation.mAngleZ = 0x4000;
+                    mRotation.mAngleZ = ANGLE_QUARTER_TURN;
                     SetCurrentFunc(&WBen::AdvanceUntilNearestOutOfRange, 0);
                 }
                 break;
             case 2:
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x400;
                 if (mRotation.mAngleZ >= -0x4000) {
-                    mRotation.mAngleZ = -0x4000;
+                    mRotation.mAngleZ = -ANGLE_QUARTER_TURN;
                     SetCurrentFunc(&WBen::AdvanceUntilNearestOutOfRange, 0);
                 }
                 break;
             case 3:
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x400;
                 if (mRotation.mAngleZ <= 0x4000) {
-                    mRotation.mAngleZ = 0x4000;
+                    mRotation.mAngleZ = ANGLE_QUARTER_TURN;
                     SetCurrentFunc(&WBen::AdvanceUntilNearestOutOfRange, 0);
                 }
                 break;
@@ -226,7 +227,7 @@ BOOL WBen::AdvanceRotateAway(s32 funcArgument) {
             case 5:
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
                 if ((u16) mRotation.mAngleZ <= 0x8000) {
-                    mRotation.mAngleZ = -0x8000;
+                    mRotation.mAngleZ = -ANGLE_HALF_TURN;
                     SetCurrentFunc(&WBen::AdvanceUntilNearestOutOfRange, 0);
                 }
                 break;
@@ -240,7 +241,7 @@ BOOL WBen::AdvanceRotateAway(s32 funcArgument) {
             case 7:
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
                 if ((u16) mRotation.mAngleZ >= 0x8000) {
-                    mRotation.mAngleZ = -0x8000;
+                    mRotation.mAngleZ = -ANGLE_HALF_TURN;
                     SetCurrentFunc(&WBen::AdvanceUntilNearestOutOfRange, 0);
                 }
                 break;
@@ -439,42 +440,42 @@ BOOL WBen::AdvanceRotateBack(s32 funcArgument) {
             case 2:
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
                 if ((u16) mRotation.mAngleZ <= 0x8000) {
-                    mRotation.mAngleZ = -0x8000;
+                    mRotation.mAngleZ = -ANGLE_HALF_TURN;
                     SetCurrentFunc(&WBen::AdvanceUntilContactThenRotate, 0);
                 }
                 break;
             case 3:
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
                 if ((u16) mRotation.mAngleZ >= 0x8000) {
-                    mRotation.mAngleZ = -0x8000;
+                    mRotation.mAngleZ = -ANGLE_HALF_TURN;
                     SetCurrentFunc(&WBen::AdvanceUntilContactThenRotate, 0);
                 }
                 break;
             case 4:
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
                 if (mRotation.mAngleZ <= -0x4000) {
-                    mRotation.mAngleZ = -0x4000;
+                    mRotation.mAngleZ = -ANGLE_QUARTER_TURN;
                     SetCurrentFunc(&WBen::AdvanceUntilContactThenRotate, 0);
                 }
                 break;
             case 5:
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
                 if (mRotation.mAngleZ >= -0x4000) {
-                    mRotation.mAngleZ = -0x4000;
+                    mRotation.mAngleZ = -ANGLE_QUARTER_TURN;
                     SetCurrentFunc(&WBen::AdvanceUntilContactThenRotate, 0);
                 }
                 break;
             case 6:
                 mRotation.mAngleZ = mRotation.mAngleZ + 0x800;
                 if (mRotation.mAngleZ >= 0x4000) {
-                    mRotation.mAngleZ = 0x4000;
+                    mRotation.mAngleZ = ANGLE_QUARTER_TURN;
                     SetCurrentFunc(&WBen::AdvanceUntilContactThenRotate, 0);
                 }
                 break;
             case 7:
                 mRotation.mAngleZ = mRotation.mAngleZ - 0x800;
                 if (mRotation.mAngleZ <= 0x4000) {
-                    mRotation.mAngleZ = 0x4000;
+                    mRotation.mAngleZ = ANGLE_QUARTER_TURN;
                     SetCurrentFunc(&WBen::AdvanceUntilContactThenRotate, 0);
                 }
                 break;
@@ -528,14 +529,14 @@ s32 WBen::TryInitOnCreate() {
             mBounds.InitWithBounds(this, -0x8000, 0, 0x8000, -0x28000, ResolveWBenTopContact,
                                    (BoundsContactFn) NopWBenUndersideContact, (BoundsContactFn) ResolveWBenSideContact,
                                    0, 0, NULL);
-            mRotation.mAngleZ = -0x8000;
+            mRotation.mAngleZ = -ANGLE_HALF_TURN;
             mModelIndex = (mFacing & 1) ^ 1;
             break;
         case 4:
             mBounds.InitWithBounds(this, 0, 0x8000, 0x2a000, 0x2000, ResolveWBenTopContact,
                                    (BoundsContactFn) NopWBenUndersideContact, (BoundsContactFn) ResolveWBenSideContact,
                                    0, 0, NULL);
-            mRotation.mAngleZ = -0x4000;
+            mRotation.mAngleZ = -ANGLE_QUARTER_TURN;
             mModelIndex = (mFacing & 1) ^ 1;
             break;
         case 5:
@@ -544,7 +545,7 @@ s32 WBen::TryInitOnCreate() {
                                    (BoundsContactFn) NopWBenUndersideContact, (BoundsContactFn) ResolveWBenSideContact,
                                    0, 0, NULL);
             mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_TOP_CONTACT_FLAGS;
-            mRotation.mAngleZ = -0x4000;
+            mRotation.mAngleZ = -ANGLE_QUARTER_TURN;
             mModelIndex = (mFacing & 1) ^ 1;
             break;
         case 6:
@@ -552,7 +553,7 @@ s32 WBen::TryInitOnCreate() {
             mBounds.InitWithBounds(this, -0x2a000, 0x8000, 0, 0x2000, ResolveWBenTopContact,
                                    (BoundsContactFn) NopWBenUndersideContact, (BoundsContactFn) ResolveWBenSideContact,
                                    0, 0, NULL);
-            mRotation.mAngleZ = 0x4000;
+            mRotation.mAngleZ = ANGLE_QUARTER_TURN;
             mModelIndex = mFacing & 1;
             break;
         case 7:
@@ -561,7 +562,7 @@ s32 WBen::TryInitOnCreate() {
                                    (BoundsContactFn) NopWBenUndersideContact, (BoundsContactFn) ResolveWBenSideContact,
                                    0, 0, NULL);
             mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_TOP_CONTACT_FLAGS;
-            mRotation.mAngleZ = 0x4000;
+            mRotation.mAngleZ = ANGLE_QUARTER_TURN;
             mModelIndex = mFacing & 1;
             break;
     }

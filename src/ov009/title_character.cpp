@@ -12,6 +12,7 @@
 #include "ov009/code_020d734c.h"
 #include "code_0204430c.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 ProcessKindRecord gTitleCharacterRecord = {{CreateTitleCharacter, 0x134, 0x12b}, LoadMatTextureParamsCallback};
 TitleCharacterFn gTitleCharacterStateHandlerTable[44] = {
@@ -74,10 +75,10 @@ void ResetTitleCharacter(TitleCharacter *titleCharacter) {
     titleCharacter->mPos.y = -0xa0000;
     titleCharacter->mPos.z = 0;
     titleCharacter->mRotation.mAngleX = 0;
-    titleCharacter->mRotation.mAngleY = 0x4000;
+    titleCharacter->mRotation.mAngleY = ANGLE_QUARTER_TURN;
     titleCharacter->mRotation.mAngleZ = 0;
     titleCharacter->mMoveRotation.mAngleX = 0;
-    titleCharacter->mMoveRotation.mAngleY = 0x4000;
+    titleCharacter->mMoveRotation.mAngleY = ANGLE_QUARTER_TURN;
     titleCharacter->mMoveRotation.mAngleZ = 0;
     titleCharacter->mScale.x = 0x2000;
     titleCharacter->mScale.y = 0x2000;
@@ -354,7 +355,7 @@ void TitleCharacter::GrowAndStopAfterFrames() {
     mMoveSpeed = 0;
     mSpeedPerCall = 0;
     mRotation.mAngleX = 0;
-    mRotation.mAngleY = -0x4000;
+    mRotation.mAngleY = -ANGLE_QUARTER_TURN;
     mRotation.mAngleZ = 0;
     mModel.StartAnimation(0xd, 0);
     SetState(TITLE_CHARACTER_STATE_START_MOVING_LEFT_AFTER_ANIMATION_FRAME);
@@ -370,7 +371,7 @@ void TitleCharacter::StartMovingLeftAfterAnimationFrame() {
     mTargetSpeed = 0x2300;
     mSpeedPerCall = 0x200;
     mMoveRotation.mAngleX = 0;
-    mMoveRotation.mAngleY = -0x4000;
+    mMoveRotation.mAngleY = -ANGLE_QUARTER_TURN;
     mMoveRotation.mAngleZ = 0;
     mModel.StartAnimation(1, 0);
     SetState(TITLE_CHARACTER_STATE_STOP_AT_LEFT_LIMIT_AND_NOTIFY_CREATOR);
@@ -403,10 +404,10 @@ void TitleCharacter::MoveRightFromEdgeOnCreator() {
     mPos.x = -0xa0000;
     mTargetSpeed = 0x2500;
     mMoveRotation.mAngleX = 0;
-    mMoveRotation.mAngleY = 0x4000;
+    mMoveRotation.mAngleY = ANGLE_QUARTER_TURN;
     mMoveRotation.mAngleZ = 0;
     mRotation.mAngleX = 0;
-    mRotation.mAngleY = 0x4000;
+    mRotation.mAngleY = ANGLE_QUARTER_TURN;
     mRotation.mAngleZ = 0;
     SetState(TITLE_CHARACTER_STATE_NOTIFY_CREATOR_AT_RIGHT_LIMIT);
 }
@@ -430,10 +431,10 @@ void TitleCharacter::MoveLeftOnCreatorState() {
     }
     mTargetSpeed = 0x2300;
     mMoveRotation.mAngleX = 0;
-    mMoveRotation.mAngleY = -0x4000;
+    mMoveRotation.mAngleY = -ANGLE_QUARTER_TURN;
     mMoveRotation.mAngleZ = 0;
     mRotation.mAngleX = 0;
-    mRotation.mAngleY = -0x4000;
+    mRotation.mAngleY = -ANGLE_QUARTER_TURN;
     mRotation.mAngleZ = 0;
     mModel.StartAnimation(2, 0);
     SetState(TITLE_CHARACTER_STATE_START_BRAKING_AT_LEFT_POSITION);
@@ -467,7 +468,7 @@ void TitleCharacter::FaceRightAfterAnimationEnd() {
     }
     StartSoundId(SE_VOC_OPDM_AWAWA_03, &mPos);
     mRotation.mAngleX = 0;
-    mRotation.mAngleY = 0x4000;
+    mRotation.mAngleY = ANGLE_QUARTER_TURN;
     mRotation.mAngleZ = 0;
     mCreator->SetState(TITLE_SEQUENCE_STATE_CHARACTER_MOVING_LEFT);
     mModel.StartAnimation(0xd, 0);
@@ -484,10 +485,10 @@ void TitleCharacter::StartMovingLeftWithRunAnimation() {
     mTargetSpeed = 0x2300;
     mSpeedPerCall = 0x200;
     mMoveRotation.mAngleX = 0;
-    mMoveRotation.mAngleY = -0x4000;
+    mMoveRotation.mAngleY = -ANGLE_QUARTER_TURN;
     mMoveRotation.mAngleZ = 0;
     mRotation.mAngleX = 0;
-    mRotation.mAngleY = -0x4000;
+    mRotation.mAngleY = -ANGLE_QUARTER_TURN;
     mRotation.mAngleZ = 0;
     mModel.StartAnimation(2, 0);
     SetState(TITLE_CHARACTER_STATE_RESET_SCALE_AT_LEFT_LIMIT);
@@ -513,10 +514,10 @@ void TitleCharacter::MoveRightOnCreatorState() {
     mTargetSpeed = 0x2300;
     mMoveSpeed = 0x2300;
     mMoveRotation.mAngleX = 0;
-    mMoveRotation.mAngleY = 0x4000;
+    mMoveRotation.mAngleY = ANGLE_QUARTER_TURN;
     mMoveRotation.mAngleZ = 0;
     mRotation.mAngleX = 0;
-    mRotation.mAngleY = 0x4000;
+    mRotation.mAngleY = ANGLE_QUARTER_TURN;
     mRotation.mAngleZ = 0;
     SetState(TITLE_CHARACTER_STATE_START_BRAKING_AT_RIGHT_POSITION);
 }
@@ -549,10 +550,10 @@ void TitleCharacter::FaceLeftAfterAnimationEnd() {
     }
     StartSoundId(SE_VOC_OPDM_UN_01, &mPos);
     mMoveRotation.mAngleX = 0;
-    mMoveRotation.mAngleY = -0x4000;
+    mMoveRotation.mAngleY = -ANGLE_QUARTER_TURN;
     mMoveRotation.mAngleZ = 0;
     mRotation.mAngleX = 0;
-    mRotation.mAngleY = -0x4000;
+    mRotation.mAngleY = -ANGLE_QUARTER_TURN;
     mRotation.mAngleZ = 0;
     mModel.StartAnimation(0xe, 0);
     SetState(TITLE_CHARACTER_STATE_START_JUMP_AFTER_FRAMES);
@@ -621,10 +622,10 @@ void TitleCharacter::FaceRightWhenStopped() {
         return;
     }
     mRotation.mAngleX = 0;
-    mRotation.mAngleY = 0x4000;
+    mRotation.mAngleY = ANGLE_QUARTER_TURN;
     mRotation.mAngleZ = 0;
     mMoveRotation.mAngleX = 0;
-    mMoveRotation.mAngleY = 0x4000;
+    mMoveRotation.mAngleY = ANGLE_QUARTER_TURN;
     mMoveRotation.mAngleZ = 0;
     mModel.StartAnimation(0xe, 0);
     SetState(TITLE_CHARACTER_STATE_START_MOVING_AFTER_FRAMES);
@@ -660,7 +661,7 @@ void TitleCharacter::StartCircleOnCreatorState() {
     mScale.y = 0x200;
     mScale.z = 0x200;
     mRotation.mAngleX = 0;
-    mRotation.mAngleY = -0x4000;
+    mRotation.mAngleY = -ANGLE_QUARTER_TURN;
     mRotation.mAngleZ = 0;
     SetState(TITLE_CHARACTER_STATE_AROUND_CIRCLE_AND_NOTIFY_CREATOR);
 }
@@ -668,7 +669,7 @@ void TitleCharacter::StartCircleOnCreatorState() {
 void TitleCharacter::AdvanceAroundCircleAndNotifyCreator() {
     mAngle += 0x20;
     if (mAngle >= 0xc000) {
-        mAngle = 0xc000;
+        mAngle = ANGLE_THREE_QUARTER_TURN;
         if (mCreator->mState < TITLE_SEQUENCE_STATE_REQUEST_TRANSITION_AFTER_FRAMES) {
             mCreator->SetState(TITLE_SEQUENCE_STATE_REQUEST_TRANSITION_AFTER_FRAMES);
         }
@@ -723,10 +724,10 @@ void TitleCharacter::StartMovingLeftLuigiRun() {
     mTargetSpeed = 0x2300;
     mSpeedPerCall = 0x200;
     mMoveRotation.mAngleX = 0;
-    mMoveRotation.mAngleY = -0x4000;
+    mMoveRotation.mAngleY = -ANGLE_QUARTER_TURN;
     mMoveRotation.mAngleZ = 0;
     mRotation.mAngleX = 0;
-    mRotation.mAngleY = -0x4000;
+    mRotation.mAngleY = -ANGLE_QUARTER_TURN;
     mRotation.mAngleZ = 0;
     mModel.StartAnimation(0xf, 0);
     SetState(TITLE_CHARACTER_STATE_STOP_AT_LEFT_LIMIT_AND_RESET_SCALE);
@@ -754,10 +755,10 @@ void TitleCharacter::MoveRightLuigiRunOnCreatorState() {
     mTargetSpeed = 0x2300;
     mMoveSpeed = 0x2300;
     mMoveRotation.mAngleX = 0;
-    mMoveRotation.mAngleY = 0x4000;
+    mMoveRotation.mAngleY = ANGLE_QUARTER_TURN;
     mMoveRotation.mAngleZ = 0;
     mRotation.mAngleX = 0;
-    mRotation.mAngleY = 0x4000;
+    mRotation.mAngleY = ANGLE_QUARTER_TURN;
     mRotation.mAngleZ = 0;
     mModel.StartAnimation(0xf, 0);
     StartSoundId(SE_VOC_OPDM_AWAWA_01_L, &mPos);
@@ -772,7 +773,7 @@ void TitleCharacter::StopAtRightLimitAndNotifyCreator() {
     mMoveSpeed = 0;
     mSpeedPerCall = 0;
     mRotation.mAngleX = 0;
-    mRotation.mAngleY = -0x4000;
+    mRotation.mAngleY = -ANGLE_QUARTER_TURN;
     mRotation.mAngleZ = 0;
     mModel.StartAnimation(0x10, 0);
     SetState(TITLE_CHARACTER_STATE_START_CIRCLE_LUIGI_RUN_ON_CREATOR_STATE);
@@ -788,7 +789,7 @@ void TitleCharacter::StartCircleLuigiRunOnCreatorState() {
     mScale.y = 0x200;
     mScale.z = 0x200;
     mRotation.mAngleX = 0;
-    mRotation.mAngleY = -0x4000;
+    mRotation.mAngleY = -ANGLE_QUARTER_TURN;
     mRotation.mAngleZ = 0;
     mModel.StartAnimation(0xf, 0);
     SetState(TITLE_CHARACTER_STATE_AROUND_CIRCLE);
@@ -797,7 +798,7 @@ void TitleCharacter::StartCircleLuigiRunOnCreatorState() {
 void TitleCharacter::AdvanceAroundCircle() {
     mAngle += 0x20;
     if (mAngle >= 0xc000) {
-        mAngle = 0xc000;
+        mAngle = ANGLE_THREE_QUARTER_TURN;
     }
     mPos.x = data_02080304[((u16) (s16) mAngle >> 4) * 2] * 0xf6 + 0xbb000;
     mPos.y = -(data_02080304[((u16) (s16) mAngle >> 4) * 2 + 1] * 0xf6 + 0x181000);

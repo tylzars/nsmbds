@@ -15,6 +15,7 @@
 #include "main/code_0200e73c.h"
 #include "main/code_020119e8.h"
 #include "ov000/world_object.h"
+#include "timing.h"
 
 static inline BOOL func_020137b8_inline5();
 
@@ -155,7 +156,7 @@ BOOL ScreenTransitionProcess::TryPassExecuteGate() {
                 gStatusBits |= 0x8000;
             } else {
                 gIsEndFadeBitsReleased = 0;
-                StopSeqAndClearRequest(30);
+                StopSeqAndClearRequest(FRAMES_PER_SECOND / 2);
                 gScreenTransitionHolder.mScreenTransition.EnableMainScreenBothSlots();
                 gScreenTransitionHolder.mScreenTransition.EnableSubScreenBothSlots();
                 RequestObjectAndFadeOut(4, 0);

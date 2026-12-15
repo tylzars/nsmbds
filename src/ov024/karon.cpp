@@ -15,6 +15,7 @@
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "ov000/world_object.h"
+#include "angle.h"
 
 static inline BOOL IsSameFuncEntry(KaronFn *funcEntry, KaronFn *otherFuncEntry) {
     if (funcEntry == otherFuncEntry) {
@@ -561,7 +562,7 @@ s32 Karon::TryInitOnCreate() {
         mScale.z = 0x1e00;
         mCollider.SetupCollider(this, &gKaronColliderParams, 0);
         mMainTileContact.SetBoundsFromObject(this, &gKaronMainTopBounds, NULL, &gKaronSmallSideBounds, NULL);
-        mHeadRotationOffsetY = 0x8000;
+        mHeadRotationOffsetY = ANGLE_HALF_TURN;
         mIsLarge = 0;
         mCenterOffset.x = 0;
         mCenterOffset.y = 0x8000;
@@ -603,7 +604,7 @@ s32 Karon::TryInitOnCreate() {
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = gKaronAngleYByFacing[mFacing];
     mRotationOffset.mX = 0;
-    mRotationOffset.mY = 0x8000;
+    mRotationOffset.mY = ANGLE_HALF_TURN;
     mDrawOffset.mX = 0;
     mDrawOffset.mY = 0;
     mVerticalAcceleration = -0x300;

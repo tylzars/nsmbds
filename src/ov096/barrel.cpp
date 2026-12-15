@@ -19,6 +19,7 @@
 #include "main/code_0201ff20.h"
 #include "code_02044cc8.h"
 #include "ov000/tile_map_view_ov000.h"
+#include "angle.h"
 
 static const s32 data_ov096_unused[2] = {0, 0};
 
@@ -436,8 +437,8 @@ s32 Barrel::TryInitOnCreate() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mRotation.mAngleX = 0x4000;
-    mRotation.mAngleZ = 0x4000;
+    mRotation.mAngleX = ANGLE_QUARTER_TURN;
+    mRotation.mAngleZ = ANGLE_QUARTER_TURN;
     mPos.z = 0x60000;
     mSurfaceY = gSurfaceHeights[gCurrentSlot];
     mLine.SetupFromArgs(this, 0, 0x10000, 0x4000, 0x1c000, -0x1c000, 0, 0, NULL);

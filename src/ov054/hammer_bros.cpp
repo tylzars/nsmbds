@@ -19,6 +19,7 @@
 #include "code_0205a050.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 ProcessKindRecord gHammerBrosRecord = {{CreateHammerBros, 0x45, 0x51}, LoadHammerBrosFilesAndTexPlttBase};
 
@@ -221,8 +222,8 @@ void HammerBros::CreateRandomContent() {
 void HammerBros::AddPendingThrow(s32 initialTimer) {
     if (FindPendingThrow() == -1) {
         mIsNodeAngleOverridden = 1;
-        mNodeAngle = 0x2000;
-        mNodeAngleAccumulated = 0x2000;
+        mNodeAngle = ANGLE_EIGHTH_TURN;
+        mNodeAngleAccumulated = ANGLE_EIGHTH_TURN;
     }
     for (u8 timerIndex = 0; timerIndex < 3; timerIndex++) {
         if (mThrowTimers[timerIndex] == 0) {
@@ -270,7 +271,7 @@ void HammerBros::AdvanceNodeAngle() {
     if (mNodeAngleStep == 1) {
         mNodeAngleAccumulated -= 0x1000;
         if (mNodeAngleAccumulated <= -0x8000) {
-            mNodeAngleAccumulated = -0x8000;
+            mNodeAngleAccumulated = -ANGLE_HALF_TURN;
             mNodeAngleStep = 2;
         }
         mNodeAngle = mNodeAngleAccumulated;

@@ -25,6 +25,7 @@
 #include "code_02044cc8.h"
 #include "code_02059220.h"
 #include "ov042/bombhei.h"
+#include "main/sound_ids.h"
 
 const TileBoundsRecord gBombheiUndersideBounds = {0, 0, 0x10000};
 const TileBoundsRecord gBombheiTopBounds = {0, 0, 0};
@@ -769,7 +770,7 @@ void ResolveExplosionContact(Collider *ownCollider, Collider *otherCollider) {
             }
         }
         if (chainCount < 8) {
-            StartSoundId(0x70 + chainCount, &other->mPos);
+            StartSoundId(SE_EMY_KAME_KERU + chainCount, &other->mPos);
         } else {
             StartSoundId(SE_EMY_KAME_HIT_7, &other->mPos);
         }
@@ -918,7 +919,7 @@ void ResolveSlidingContact(Collider *ownCollider, Collider *otherCollider) {
             other->AddScoreAtOffset(chainCount, 0, 0x18000, bomb->mOwnerSlot);
         }
         if (chainCount < 8) {
-            StartSoundId(0x70 + chainCount, &bomb->mPos);
+            StartSoundId(SE_EMY_KAME_KERU + chainCount, &bomb->mPos);
         } else {
             StartSoundId(SE_EMY_KAME_HIT_7, &bomb->mPos);
         }

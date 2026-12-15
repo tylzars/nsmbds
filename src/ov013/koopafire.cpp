@@ -13,6 +13,7 @@
 #include "ov013/code_02139138.h"
 #include "code_02044cc8.h"
 #include "code_02059220.h"
+#include "angle.h"
 
 s8 gLastPolygonIdOffset = -1;
 const s32 gVerticalOffsetsAndVelocities[4] = {-0xd0000, 0xd0000, 0x1400, -0x1400};
@@ -209,7 +210,7 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
         mSpeed = 0x3000;
         SetAimedEmitterIdsAtStart();
         ClearModelAngle();
-        mAngle = -0x8000;
+        mAngle = -ANGLE_HALF_TURN;
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         if (step == 1) {

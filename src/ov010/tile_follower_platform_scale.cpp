@@ -9,6 +9,7 @@
 #include "ov010/code_020d9fe4.h"
 #include "ov012/unk_types.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 BOOL LoadFileAndResetNextZIndex(void) {
     LoadFileById(0xc70b0596);
@@ -73,7 +74,7 @@ void ThreePartQuadObject::AdvanceScale() {
 void ThreePartQuadObject::StartScaleWave() {
     mScaleValue = 0;
     mAmplitude = 0x1000;
-    mWaveAngle = 0x2000;
+    mWaveAngle = ANGLE_EIGHTH_TURN;
     mScaleState = 1;
 }
 

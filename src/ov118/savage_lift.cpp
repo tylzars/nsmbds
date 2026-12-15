@@ -15,6 +15,7 @@
 #include "main/code_0201ff20.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 ProcessKindRecord gSavageLiftRecord = {{CreateSavageLift, 0xd7, 0x107}, LoadSavageLiftNsbmd};
 
@@ -206,11 +207,11 @@ BOOL SavageLift::AdvanceTiltWithSineHeight(s32 argument) {
         StartSoundIdUnlessRunning(SE_OBJ_LIFT_GATAGATA, &mPos);
         mRotation.mAngleZ = mRotation.mAngleZ + mTiltAnglePerFrame;
         if (mRotation.mAngleZ <= -0x2000) {
-            mRotation.mAngleZ = -0x2000;
+            mRotation.mAngleZ = -ANGLE_EIGHTH_TURN;
             mTiltAnglePerFrame = -mTiltAnglePerFrame;
             mTiltsRemaining = mTiltsRemaining - 1;
         } else if (mRotation.mAngleZ >= 0x2000) {
-            mRotation.mAngleZ = 0x2000;
+            mRotation.mAngleZ = ANGLE_EIGHTH_TURN;
             mTiltAnglePerFrame = -mTiltAnglePerFrame;
             mTiltsRemaining = mTiltsRemaining - 1;
         } else if (mRotation.mAngleZ == 0) {

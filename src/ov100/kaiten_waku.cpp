@@ -18,6 +18,7 @@
 #include "autoload_3/scratch_matrix.h"
 #include "main/code_0201ff20.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 static inline BOOL IsRotationAngleEqual(s32 value, s32 comparisonValue) {
     return value == comparisonValue;
@@ -344,7 +345,7 @@ BOOL KaitenWaku::AdvanceFlip() {
             }
         }
         if (isFlipDone != FALSE) {
-            mFlipAngle = -0x8000;
+            mFlipAngle = -ANGLE_HALF_TURN;
             mAngleTraveled = 0;
             EndPlayerRotations();
             EndCarry(mFlipAngle);
@@ -353,7 +354,7 @@ BOOL KaitenWaku::AdvanceFlip() {
                 angleYMagnitude = -angleYMagnitude;
             }
             if (angleYMagnitude >= 0x4000) {
-                mRotation.mAngleY = -0x8000;
+                mRotation.mAngleY = -ANGLE_HALF_TURN;
             } else {
                 mRotation.mAngleY = 0;
             }

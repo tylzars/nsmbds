@@ -21,6 +21,7 @@
 #include "ov066/jugem_creator.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "angle.h"
 
 ProcessKindRecord gJugemRecord = {{CreateJugem, 0x27, 0x35}, LoadJugemAndTogezoFiles};
 const ColliderParams gJugemColliderParams = {0, 0x8000, 0x8000, 0x8000, 4,
@@ -599,12 +600,12 @@ BOOL Jugem::AdvanceCarryRider(s32 funcArgument) {
         if (mFacing == FACING_LEFT) {
             mRotation.mAngleY = mRotation.mAngleY - 0x200;
             if (mRotation.mAngleY < -0x2000) {
-                mRotation.mAngleY = -0x2000;
+                mRotation.mAngleY = -ANGLE_EIGHTH_TURN;
             }
         } else {
             mRotation.mAngleY = mRotation.mAngleY + 0x200;
             if (mRotation.mAngleY > 0x2000) {
-                mRotation.mAngleY = 0x2000;
+                mRotation.mAngleY = ANGLE_EIGHTH_TURN;
             }
         }
         ApproachTargetVelocityX();

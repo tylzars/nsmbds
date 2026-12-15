@@ -20,6 +20,8 @@
 #include "code_02044cc8.h"
 #include "code_01ffc968.h"
 #include "ov000/course_scene.h"
+#include "timing.h"
+#include "angle.h"
 
 Process *CreatePotKoopaJr(void) {
     return new PotKoopaJr();
@@ -120,7 +122,7 @@ BOOL PotKoopaJr::AdvanceTiltBonesUntilPlayerNear(s32 funcArgument) {
                     nearestPlayerPtr->mUnk_784 = nearestPlayerPtr->mUnk_784 | 1;
                     nearestPlayerPtr->StartGoalJumpSurpriseOrFacingZero(1);
                     gCourseGateFlags = gCourseGateFlags | 1;
-                    StopSeqAndClearRequest(30);
+                    StopSeqAndClearRequest(FRAMES_PER_SECOND / 2);
                     gTimeRemainingGateFlags = gTimeRemainingGateFlags | 0x10;
                     gCourseSceneFlags = gCourseSceneFlags | COURSE_SCENE_FLAG_COUNTER_OFFSET;
                     s32 zoneRect[4];
@@ -377,7 +379,7 @@ BOOL PotKoopaJr::AdvanceRotateToSecondAngle(s32 funcArgument) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
     } else if (step != -1) {
         mKoopaJrRotation.mAngleY = mKoopaJrRotation.mAngleY + gRotateYawPerCallByFacing[1];
-        if (mKoopaJrRotation.mAngleY == -0x4000) {
+        if (mKoopaJrRotation.mAngleY == -ANGLE_QUARTER_TURN) {
             SetCurrentFunc(&PotKoopaJr::AdvanceUntilSignaled, 0);
         }
         mKoopaJrModel.mFrameIndexCounter.AdvanceFrame();

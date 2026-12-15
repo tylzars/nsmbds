@@ -14,6 +14,7 @@
 #include "main/smoothed_value.h"
 #include "code_02044cc8.h"
 #include "ov121/big_iron_ball.h"
+#include "angle.h"
 
 Process *CreateBigIronBall(void) {
     return new BigIronBall;
@@ -208,7 +209,7 @@ s32 BigIronBall::TryInitOnCreate() {
     mTargetVelocity.y = -0x4000;
     mTargetVelocity.z = 0;
     mRotation.mAngleY = 0;
-    mRotation.mAngleZ = 0x2000;
+    mRotation.mAngleZ = ANGLE_EIGHTH_TURN;
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;

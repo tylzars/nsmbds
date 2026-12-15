@@ -14,6 +14,7 @@
 #include "main/code_02025a44.h"
 #include "main/code_0201ff20.h"
 #include "code_02044cc8.h"
+#include "timing.h"
 
 Process *CreateChildBlockParent(void) {
     return new ChildBlockParent();
@@ -249,7 +250,7 @@ BOOL ChildBlockParent::AdvanceUntilRegisteredIdOrTimeout() {
             if (CountByRegisteredId(this, PROCESS_KIND_CONTENT_CHILD) != 0) {
                 SetCurrentFunc(&gChildMaskRepickFuncEntry);
             } else if (mFirstTimer == 0) {
-                StopSeqAndClearRequest(30);
+                StopSeqAndClearRequest(FRAMES_PER_SECOND / 2);
                 RequestFadeOutByFlags(1);
                 mTimeoutLatch = 1;
             }
@@ -351,7 +352,7 @@ BOOL ChildBlockParent::AdvanceRequestEndAfterFirstTimer() {
     } else if (funcStep != -1) {
         if (mFirstTimer == 0) {
             RequestEnd();
-            StopSeqAndClearRequest(30);
+            StopSeqAndClearRequest(FRAMES_PER_SECOND / 2);
             RequestFadeOutByFlags(2);
         }
     }
