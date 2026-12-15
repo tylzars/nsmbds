@@ -30,10 +30,72 @@
 #include "main/sound_ids.h"
 
 enum {
-    HANDLER_START_SECOND_ANIMATION,
-    HANDLER_NOP_TRY_ENTER_STATE,
+    HANDLER_START_FIRST_ANIMATION_ONCE_AND_SET_FLAG,
+    HANDLER_TRY_START_SECOND_ANIMATION_AND_SET_FLAG,
 };
 
+enum {
+    HANDLER_ADVANCE_MOVE_SOUND_AND_NEXT_STATE_WRAPPER,
+    HANDLER_ADVANCE_ANIMATION_AND_SOUND_UNTIL_END,
+};
+
+enum {
+    HANDLER_START_SECOND_ANIMATION_BLEND,
+    HANDLER_START_SECOND_ANIMATION,
+};
+
+enum {
+    HANDLER_ADVANCE_INITIAL_STATE,
+    HANDLER_ADVANCE_ANIMATION_UNTIL_FLAG_SET,
+};
+
+enum {
+    HANDLER_NOP_TRY_ENTER_STATE2,
+    HANDLER_INIT_MODEL_TEXTURE,
+};
+
+s32 gTextureCount = 0x69;
+inline EndKpjrBoolFn EndKpjr::HandlerForGroup1(s32 use) {
+    return use == HANDLER_START_FIRST_ANIMATION_ONCE_AND_SET_FLAG ? &EndKpjr::StartFirstAnimationOnceAndSetFlag
+           : &EndKpjr::TryStartSecondAnimationAndSetFlag;
+}
+inline EndKpjrVoidFn EndKpjr::HandlerForGroup2(s32 use) {
+    return use == HANDLER_ADVANCE_MOVE_SOUND_AND_NEXT_STATE_WRAPPER ? &EndKpjr::AdvanceMoveSoundAndNextStateWrapper
+           : &EndKpjr::AdvanceAnimationAndSoundUntilEnd;
+}
+Vector gInitialPos(0x3c000, -0xb0000, -0x64000);
+inline EndKpBoolFn EndKp::HandlerForGroup1(s32 use) {
+    return use == HANDLER_START_SECOND_ANIMATION_BLEND ? &EndKp::StartSecondAnimationBlend
+           : &EndKp::StartSecondAnimation;
+}
+const StaffrollTextureEntry gStaffrollTextureEntries[105] = {
+    {0x436, "W1_01", 0, 0, 1},  {0x437, "W1_02", 0, 0, 2},  {0x438, "W1_03", 0, 0, 3},  {0x439, "W1_TW", 0, 0, 4},
+    {0x43a, "W1_TW", 1, 0, 4},  {0x43b, "W1_DK", 0, 0, 9},  {0x43c, "W1_04", 0, 0, 5},  {0x43d, "W1_05", 0, 0, 6},
+    {0x43e, "W1_0A", 0, 0, 12}, {0x43f, "W1_SH", 0, 0, 7},  {0x440, "W1_SH", 1, 0, 7},  {0x441, "W2_01", 0, 1, 1},
+    {0x442, "W2_02", 0, 1, 2},  {0x443, "W2_03", 0, 1, 3},  {0x444, "W2_0A", 0, 1, 12}, {0x445, "W2_DK", 0, 1, 13},
+    {0x446, "W2_04", 0, 1, 4},  {0x447, "W2_TW", 0, 1, 5},  {0x448, "W2_TW", 1, 1, 5},  {0x449, "W2_05", 0, 1, 7},
+    {0x44a, "W2_06", 0, 1, 9},  {0x44b, "W2_SH", 0, 1, 10}, {0x44c, "W2_SH", 1, 1, 10}, {0x44d, "W3_01", 0, 2, 2},
+    {0x44e, "W3_0A", 0, 2, 11}, {0x44f, "W3_02", 0, 2, 4},  {0x450, "W3_TW", 0, 2, 5},  {0x451, "W3_TW", 1, 2, 5},
+    {0x452, "W3_03", 0, 2, 7},  {0x453, "W3_0B", 0, 2, 13}, {0x454, "W3_HH", 0, 2, 8},  {0x455, "W3_DK", 0, 2, 17},
+    {0x456, "W3_0C", 0, 2, 15}, {0x457, "W3_SH", 0, 2, 10}, {0x458, "W3_SH", 1, 2, 10}, {0x459, "W4_01", 0, 3, 1},
+    {0x45a, "W4_02", 0, 3, 2},  {0x45b, "W4_03", 0, 3, 3},  {0x45c, "W4_TW", 0, 3, 4},  {0x45d, "W4_TW", 1, 3, 4},
+    {0x45e, "W4_04", 0, 3, 6},  {0x45f, "W4_0A", 0, 3, 14}, {0x460, "W4_HH", 0, 3, 8},  {0x461, "W4_DK", 0, 3, 16},
+    {0x462, "W4_05", 0, 3, 9},  {0x463, "W4_06", 0, 3, 10}, {0x464, "W4_SH", 0, 3, 11}, {0x465, "W4_SH", 1, 3, 11},
+    {0x466, "W5_01", 0, 4, 1},  {0x467, "W5_02", 0, 4, 3},  {0x468, "W5_0A", 0, 4, 13}, {0x469, "W5_TW", 0, 4, 5},
+    {0x46a, "W5_TW", 1, 4, 5},  {0x46b, "W5_03", 0, 4, 7},  {0x46c, "W5_0B", 0, 4, 16}, {0x46d, "W5_HH", 0, 4, 8},
+    {0x46e, "W5_DK", 0, 4, 20}, {0x46f, "W5_0C", 0, 4, 18}, {0x470, "W5_04", 0, 4, 10}, {0x471, "W5_SH", 0, 4, 11},
+    {0x472, "W5_SH", 1, 4, 11}, {0x473, "W6_01", 0, 5, 2},  {0x474, "W6_0A", 0, 5, 13}, {0x475, "W6_02", 0, 5, 4},
+    {0x476, "W6_TW", 0, 5, 5},  {0x477, "W6_TW", 1, 5, 5},  {0x478, "W6_03", 0, 5, 6},  {0x479, "W6_04", 0, 5, 7},
+    {0x47a, "W6_T2", 0, 5, 8},  {0x47b, "W6_T2", 0, 5, 8},  {0x47c, "W6_05", 0, 5, 10}, {0x47d, "W6_0B", 0, 5, 19},
+    {0x47e, "W6_06", 0, 5, 11}, {0x47f, "W6_SH", 0, 5, 12}, {0x480, "W6_SH", 1, 5, 12}, {0x481, "W7_01", 0, 6, 1},
+    {0x482, "W7_HH", 0, 6, 2},  {0x483, "W7_02", 0, 6, 3},  {0x484, "W7_03", 0, 6, 4},  {0x485, "W7_TW", 0, 6, 5},
+    {0x486, "W7_TW", 1, 6, 5},  {0x487, "W7_04", 0, 6, 6},  {0x488, "W7_05", 0, 6, 7},  {0x489, "W7_06", 0, 6, 16},
+    {0x48a, "W7_0A", 0, 6, 8},  {0x48b, "W7_07", 0, 6, 17}, {0x48c, "W7_SH", 0, 6, 10}, {0x48d, "W7_SH", 1, 6, 10},
+    {0x48e, "W8_01", 0, 7, 1},  {0x48f, "W8_02", 0, 7, 2},  {0x490, "W8_TW", 0, 7, 3},  {0x491, "W8_TW", 1, 7, 3},
+    {0x492, "W8_03", 0, 7, 4},  {0x493, "W8_04", 0, 7, 5},  {0x494, "W8_SH", 0, 7, 6},  {0x495, "W8_SH", 1, 7, 6},
+    {0x496, "W8_05", 0, 7, 7},  {0x497, "W8_06", 0, 7, 8},  {0x498, "W8_07", 0, 7, 9},  {0x499, "W8_08", 0, 7, 10},
+    {0x49a, "W8_T2", 0, 7, 11}, {0x49b, "W8_T2", 1, 7, 11}, {0x49c, "W8_S2", 0, 7, 12}, {0x49d, "W8_S2", 1, 7, 12},
+    {0x49e, "W8_S2", 0, 7, 12}};
 BOOL StaffrollAndEnd::TryCreateModelsOrLocateTexture() {
     if (mStaffroll.TryInitModelsAndAnimations() == 0) {
         return FALSE;
@@ -105,56 +167,6 @@ BOOL Staffroll::AdvanceStateWrapper() {
     return TRUE;
 }
 
-s32 gTextureCount = 0x69;
-inline EndKpjrBoolFn EndKpjr::StartFirstAnimationOnceAndSetFlagFunc() {
-    return &EndKpjr::StartFirstAnimationOnceAndSetFlag;
-}
-inline EndKpVoidFn EndKp::AdvanceFollowPosAndTransitionFunc() {
-    return &EndKp::AdvanceFollowPosAndTransition;
-}
-inline EndKpjrBoolFn EndKpjr::TryStartSecondAnimationAndSetFlagFunc() {
-    return &EndKpjr::TryStartSecondAnimationAndSetFlag;
-}
-inline EndKpjrVoidFn EndKpjr::AdvanceAnimationAndSoundUntilEndFunc() {
-    return &EndKpjr::AdvanceAnimationAndSoundUntilEnd;
-}
-
-Vector gInitialPos(0x3c000, -0xb0000, -0x64000);
-inline EndKpVoidFn EndKp::AdvanceInitialStateFunc() {
-    return &EndKp::AdvanceInitialState;
-}
-const StaffrollTextureEntry gStaffrollTextureEntries[105] = {
-    {0x436, "W1_01", 0, 0, 1},  {0x437, "W1_02", 0, 0, 2},  {0x438, "W1_03", 0, 0, 3},  {0x439, "W1_TW", 0, 0, 4},
-    {0x43a, "W1_TW", 1, 0, 4},  {0x43b, "W1_DK", 0, 0, 9},  {0x43c, "W1_04", 0, 0, 5},  {0x43d, "W1_05", 0, 0, 6},
-    {0x43e, "W1_0A", 0, 0, 12}, {0x43f, "W1_SH", 0, 0, 7},  {0x440, "W1_SH", 1, 0, 7},  {0x441, "W2_01", 0, 1, 1},
-    {0x442, "W2_02", 0, 1, 2},  {0x443, "W2_03", 0, 1, 3},  {0x444, "W2_0A", 0, 1, 12}, {0x445, "W2_DK", 0, 1, 13},
-    {0x446, "W2_04", 0, 1, 4},  {0x447, "W2_TW", 0, 1, 5},  {0x448, "W2_TW", 1, 1, 5},  {0x449, "W2_05", 0, 1, 7},
-    {0x44a, "W2_06", 0, 1, 9},  {0x44b, "W2_SH", 0, 1, 10}, {0x44c, "W2_SH", 1, 1, 10}, {0x44d, "W3_01", 0, 2, 2},
-    {0x44e, "W3_0A", 0, 2, 11}, {0x44f, "W3_02", 0, 2, 4},  {0x450, "W3_TW", 0, 2, 5},  {0x451, "W3_TW", 1, 2, 5},
-    {0x452, "W3_03", 0, 2, 7},  {0x453, "W3_0B", 0, 2, 13}, {0x454, "W3_HH", 0, 2, 8},  {0x455, "W3_DK", 0, 2, 17},
-    {0x456, "W3_0C", 0, 2, 15}, {0x457, "W3_SH", 0, 2, 10}, {0x458, "W3_SH", 1, 2, 10}, {0x459, "W4_01", 0, 3, 1},
-    {0x45a, "W4_02", 0, 3, 2},  {0x45b, "W4_03", 0, 3, 3},  {0x45c, "W4_TW", 0, 3, 4},  {0x45d, "W4_TW", 1, 3, 4},
-    {0x45e, "W4_04", 0, 3, 6},  {0x45f, "W4_0A", 0, 3, 14}, {0x460, "W4_HH", 0, 3, 8},  {0x461, "W4_DK", 0, 3, 16},
-    {0x462, "W4_05", 0, 3, 9},  {0x463, "W4_06", 0, 3, 10}, {0x464, "W4_SH", 0, 3, 11}, {0x465, "W4_SH", 1, 3, 11},
-    {0x466, "W5_01", 0, 4, 1},  {0x467, "W5_02", 0, 4, 3},  {0x468, "W5_0A", 0, 4, 13}, {0x469, "W5_TW", 0, 4, 5},
-    {0x46a, "W5_TW", 1, 4, 5},  {0x46b, "W5_03", 0, 4, 7},  {0x46c, "W5_0B", 0, 4, 16}, {0x46d, "W5_HH", 0, 4, 8},
-    {0x46e, "W5_DK", 0, 4, 20}, {0x46f, "W5_0C", 0, 4, 18}, {0x470, "W5_04", 0, 4, 10}, {0x471, "W5_SH", 0, 4, 11},
-    {0x472, "W5_SH", 1, 4, 11}, {0x473, "W6_01", 0, 5, 2},  {0x474, "W6_0A", 0, 5, 13}, {0x475, "W6_02", 0, 5, 4},
-    {0x476, "W6_TW", 0, 5, 5},  {0x477, "W6_TW", 1, 5, 5},  {0x478, "W6_03", 0, 5, 6},  {0x479, "W6_04", 0, 5, 7},
-    {0x47a, "W6_T2", 0, 5, 8},  {0x47b, "W6_T2", 0, 5, 8},  {0x47c, "W6_05", 0, 5, 10}, {0x47d, "W6_0B", 0, 5, 19},
-    {0x47e, "W6_06", 0, 5, 11}, {0x47f, "W6_SH", 0, 5, 12}, {0x480, "W6_SH", 1, 5, 12}, {0x481, "W7_01", 0, 6, 1},
-    {0x482, "W7_HH", 0, 6, 2},  {0x483, "W7_02", 0, 6, 3},  {0x484, "W7_03", 0, 6, 4},  {0x485, "W7_TW", 0, 6, 5},
-    {0x486, "W7_TW", 1, 6, 5},  {0x487, "W7_04", 0, 6, 6},  {0x488, "W7_05", 0, 6, 7},  {0x489, "W7_06", 0, 6, 16},
-    {0x48a, "W7_0A", 0, 6, 8},  {0x48b, "W7_07", 0, 6, 17}, {0x48c, "W7_SH", 0, 6, 10}, {0x48d, "W7_SH", 1, 6, 10},
-    {0x48e, "W8_01", 0, 7, 1},  {0x48f, "W8_02", 0, 7, 2},  {0x490, "W8_TW", 0, 7, 3},  {0x491, "W8_TW", 1, 7, 3},
-    {0x492, "W8_03", 0, 7, 4},  {0x493, "W8_04", 0, 7, 5},  {0x494, "W8_SH", 0, 7, 6},  {0x495, "W8_SH", 1, 7, 6},
-    {0x496, "W8_05", 0, 7, 7},  {0x497, "W8_06", 0, 7, 8},  {0x498, "W8_07", 0, 7, 9},  {0x499, "W8_08", 0, 7, 10},
-    {0x49a, "W8_T2", 0, 7, 11}, {0x49b, "W8_T2", 1, 7, 11}, {0x49c, "W8_S2", 0, 7, 12}, {0x49d, "W8_S2", 1, 7, 12},
-    {0x49e, "W8_S2", 0, 7, 12}};
-inline StaffrollBoolFn Staffroll::EnterTextureStateFunc() {
-    return &Staffroll::EnterTextureState;
-}
-
 BOOL Staffroll::DrawQuadsOrModels() {
     if (mIsModelHidden == 0) {
         if (mUploadPending != 0) {
@@ -180,6 +192,13 @@ BOOL Staffroll::DrawQuadsOrModels() {
     return TRUE;
 }
 
+inline StaffrollBoolFn Staffroll::EnterTextureStateFunc() {
+    return &Staffroll::EnterTextureState;
+}
+const char gStaffrollMaterialName[11] = "mat_s_roll";
+inline EndKpBoolFn EndKp::StartFirstAnimationOnceFunc() {
+    return &EndKp::StartFirstAnimationOnce;
+}
 BOOL Staffroll::Release() {
     StaffrollClearQueuedUploads();
     FreeFileBufferAndClearPointer();
@@ -242,15 +261,9 @@ void Staffroll::CopyNewEnpgIntoFileBuffer() {
     }
 }
 
-const char gStaffrollMaterialName[11] = "mat_s_roll";
-u8 gTransitionFramesStarted __attribute__((aligned(4)));
-inline EndKpBoolFn EndKp::StartFirstAnimationOnceFunc() {
-    return &EndKp::StartFirstAnimationOnce;
-}
-
 BOOL Staffroll::TryEnterState(s32 state) {
-    static StaffrollBoolFn enterHandlers[3] = {Staffroll::InitModelTextureFunc(), Staffroll::EnterTextureStateFunc(),
-                                    Staffroll::NopTryEnterStateFunc()};
+    static StaffrollBoolFn enterHandlers[3] = {HandlerFor(HANDLER_INIT_MODEL_TEXTURE), EnterTextureStateFunc(),
+                                    HandlerFor(HANDLER_NOP_TRY_ENTER_STATE2)};
     if (state < 3) {
         if ((this->*enterHandlers[state])() != 0) {
             mState = state;
@@ -260,18 +273,11 @@ BOOL Staffroll::TryEnterState(s32 state) {
     return FALSE;
 }
 
-inline StaffrollBoolFn Staffroll::NopTryEnterStateFunc() {
-    return &Staffroll::NopTryEnterState;
-}
+const u32 gPaletteOffsets[2] = {0, 0x200};
 s32 gTextureFrameCount = 1;
-u8 gUnreadFirstAnimationStarted __attribute__((aligned(4)));
-inline StaffrollVoidFn Staffroll::NopStateHandlerFunc() {
-    return &Staffroll::NopStateHandler;
-}
-
 void Staffroll::AdvanceState() {
-    static StaffrollVoidFn stateHandlers[3] = {Staffroll::AdvanceInitialStateFunc(), Staffroll::AdvanceTextureStateFunc(),
-                                    Staffroll::NopStateHandlerFunc()};
+    static StaffrollVoidFn stateHandlers[3] = {&Staffroll::AdvanceInitialState, &Staffroll::AdvanceTextureState,
+                                    &Staffroll::NopStateHandler};
     if (mState < 3) {
         (this->*stateHandlers[mState])();
     }
@@ -421,14 +427,10 @@ BOOL EndKp::NopRelease() {
     return TRUE;
 }
 
-inline EndKpVoidFn EndKp::AdvanceAnimationUntilFlagSetFunc() {
-    return &EndKp::AdvanceAnimationUntilFlagSet;
-}
-
 BOOL EndKp::TryEnterState(s32 state) {
     static EndKpBoolFn enterHandlers[4] = {
-        EndKp::HandlerFor(HANDLER_NOP_TRY_ENTER_STATE), EndKp::HandlerFor(HANDLER_START_SECOND_ANIMATION),
-        EndKp::StartFirstAnimationOnceFunc(), EndKp::StartSecondAnimationBlendFunc()};
+        NopTryEnterStateFunc(), HandlerForGroup1(HANDLER_START_SECOND_ANIMATION),
+        StartFirstAnimationOnceFunc(), HandlerForGroup1(HANDLER_START_SECOND_ANIMATION_BLEND)};
     if (state < 4) {
         if ((this->*enterHandlers[state])() != 0) {
             mState = state;
@@ -438,24 +440,32 @@ BOOL EndKp::TryEnterState(s32 state) {
     return FALSE;
 }
 
-inline EndKpBoolFn EndKp::StartSecondAnimationBlendFunc() {
-    return &EndKp::StartSecondAnimationBlend;
+const u32 gTextureOffsets[2] = {0, 0x10000};
+inline EndKpVoidFn EndKp::HandlerForGroup2(s32 use) {
+    return use == HANDLER_ADVANCE_INITIAL_STATE ? &EndKp::AdvanceInitialState
+           : &EndKp::AdvanceAnimationUntilFlagSet;
 }
-inline EndKpjrVoidFn EndKpjr::AdvanceInitialStateFunc() {
+inline EndKpjrVoidFn EndKpjr::AdvanceInitialState2Func() {
     return &EndKpjr::AdvanceInitialState;
 }
-inline EndKpBoolFn EndKp::HandlerFor(s32 use) {
-    return use == HANDLER_START_SECOND_ANIMATION ? &EndKp::StartSecondAnimation : &EndKp::NopTryEnterState;
+inline EndKpBoolFn EndKp::NopTryEnterStateFunc() {
+    return &EndKp::NopTryEnterState;
 }
-const u32 gTextureOffsets[2] = {0, 0x10000};
 void EndKp::AdvanceState() {
-    static EndKpVoidFn stateHandlers[4] = {EndKp::AdvanceInitialStateFunc(), EndKp::AdvanceFollowPosUntilFlagClearFunc(),
-                                EndKp::AdvanceAnimationUntilFlagSetFunc(), EndKp::AdvanceFollowPosAndTransitionFunc()};
+    static EndKpVoidFn stateHandlers[4] = {HandlerForGroup2(HANDLER_ADVANCE_INITIAL_STATE), AdvanceFollowPosUntilFlagClearFunc(),
+                                HandlerForGroup2(HANDLER_ADVANCE_ANIMATION_UNTIL_FLAG_SET), AdvanceFollowPosAndTransitionFunc()};
     if (mState < 4) {
         (this->*stateHandlers[mState])();
     }
 }
 
+inline EndKpVoidFn EndKp::AdvanceFollowPosAndTransitionFunc() {
+    return &EndKp::AdvanceFollowPosAndTransition;
+}
+inline EndKpjrVoidFn EndKpjr::AdvanceMoveSoundAndNextStateFunc() {
+    return &EndKpjr::AdvanceMoveSoundAndNextState;
+}
+u8 gEndStateGateFlag __attribute__((aligned(4)));
 BOOL EndKp::NopTryEnterState() {
     return TRUE;
 }
@@ -590,24 +600,10 @@ BOOL EndKpjr::NopRelease() {
     return TRUE;
 }
 
-inline StaffrollVoidFn Staffroll::AdvanceTextureStateFunc() {
-    return &Staffroll::AdvanceTextureState;
-}
-inline EndKpjrVoidFn EndKpjr::AdvanceMoveSoundAndNextStateFunc() {
-    return &EndKpjr::AdvanceMoveSoundAndNextState;
-}
-inline StaffrollVoidFn Staffroll::AdvanceInitialStateFunc() {
-    return &Staffroll::AdvanceInitialState;
-}
-const u32 gPaletteOffsets[2] = {0, 0x200};
-inline EndKpjrBoolFn EndKpjr::StartSecondAnimationFunc() {
-    return &EndKpjr::StartSecondAnimation;
-}
-
 BOOL EndKpjr::TryEnterState(s32 state) {
-    static EndKpjrBoolFn enterHandlers[4] = {EndKpjr::NopTryEnterStateFunc(), EndKpjr::StartSecondAnimationFunc(),
-                                  EndKpjr::StartFirstAnimationOnceAndSetFlagFunc(),
-                                  EndKpjr::TryStartSecondAnimationAndSetFlagFunc()};
+    static EndKpjrBoolFn enterHandlers[4] = {&EndKpjr::NopTryEnterState, &EndKpjr::StartSecondAnimation,
+                                  HandlerForGroup1(HANDLER_START_FIRST_ANIMATION_ONCE_AND_SET_FLAG),
+                                  HandlerForGroup1(HANDLER_TRY_START_SECOND_ANIMATION_AND_SET_FLAG)};
     if (state < 4) {
         if ((this->*enterHandlers[state])() != 0) {
             mState = state;
@@ -618,26 +614,25 @@ BOOL EndKpjr::TryEnterState(s32 state) {
 }
 
 Vector gEndKpjrPos;
-u8 gEndStateGateFlag __attribute__((aligned(4)));
-inline StaffrollBoolFn Staffroll::InitModelTextureFunc() {
-    return &Staffroll::InitModelTexture;
+inline StaffrollBoolFn Staffroll::HandlerFor(s32 use) {
+    return use == HANDLER_NOP_TRY_ENTER_STATE2 ? &Staffroll::NopTryEnterState
+           : &Staffroll::InitModelTexture;
 }
-inline EndKpjrBoolFn EndKpjr::NopTryEnterStateFunc() {
-    return &EndKpjr::NopTryEnterState;
-}
+u8 gUnreadFirstAnimationStarted __attribute__((aligned(4)));
 inline EndKpVoidFn EndKp::AdvanceFollowPosUntilFlagClearFunc() {
     return &EndKp::AdvanceFollowPosUntilFlagClear;
 }
-
 void EndKpjr::AdvanceState() {
-    static EndKpjrVoidFn stateHandlers[4] = {EndKpjr::AdvanceInitialStateFunc(), EndKpjr::AdvanceMoveSoundAndNextStateFunc(),
-                                  EndKpjr::AdvanceAnimationAndSoundUntilEndFunc(),
-                                  EndKpjr::AdvanceMoveSoundAndNextStateWrapperFunc()};
+    static EndKpjrVoidFn stateHandlers[4] = {AdvanceInitialState2Func(), AdvanceMoveSoundAndNextStateFunc(),
+                                  HandlerForGroup2(HANDLER_ADVANCE_ANIMATION_AND_SOUND_UNTIL_END),
+                                  HandlerForGroup2(HANDLER_ADVANCE_MOVE_SOUND_AND_NEXT_STATE_WRAPPER)};
     if (mState < 4) {
         (this->*stateHandlers[mState])();
     }
 }
 
+u8 gTransitionFramesStarted __attribute__((aligned(4)));
+ProcessKindRecord gStaffrollAndEndRecord = {{CreateStaffrollAndEnd, 0x13a, 0x131}, NULL};
 BOOL EndKpjr::NopTryEnterState() {
     return TRUE;
 }
@@ -707,7 +702,3 @@ Vector *GetEndKpjrPos(void) {
     return &gEndKpjrPos;
 }
 
-inline EndKpjrVoidFn EndKpjr::AdvanceMoveSoundAndNextStateWrapperFunc() {
-    return &EndKpjr::AdvanceMoveSoundAndNextStateWrapper;
-}
-ProcessKindRecord gStaffrollAndEndRecord = {{CreateStaffrollAndEnd, 0x13a, 0x131}, NULL};

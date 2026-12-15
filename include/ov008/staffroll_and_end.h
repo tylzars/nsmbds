@@ -33,12 +33,11 @@ public:
     BOOL AdvanceStateWrapper();
     BOOL InitPosAndStartAnimation();
     BOOL TryInitModelAndAnmEntries();
-    static EndKpVoidFn AdvanceFollowPosAndTransitionFunc();
-    static EndKpVoidFn AdvanceInitialStateFunc();
+    static EndKpBoolFn HandlerForGroup1(s32 use);
     static EndKpBoolFn StartFirstAnimationOnceFunc();
-    static EndKpVoidFn AdvanceAnimationUntilFlagSetFunc();
-    static EndKpBoolFn StartSecondAnimationBlendFunc();
-    static EndKpBoolFn HandlerFor(s32 use);
+    static EndKpVoidFn HandlerForGroup2(s32 use);
+    static EndKpBoolFn NopTryEnterStateFunc();
+    static EndKpVoidFn AdvanceFollowPosAndTransitionFunc();
     static EndKpVoidFn AdvanceFollowPosUntilFlagClearFunc();
 
     /* 00 */ ModelRenderAnimationBlend mModelAndAnimation;
@@ -93,11 +92,7 @@ public:
     BOOL InitBuffersAndEnterState();
     BOOL TryInitModelsAndAnimations();
     static StaffrollBoolFn EnterTextureStateFunc();
-    static StaffrollBoolFn NopTryEnterStateFunc();
-    static StaffrollVoidFn NopStateHandlerFunc();
-    static StaffrollVoidFn AdvanceTextureStateFunc();
-    static StaffrollVoidFn AdvanceInitialStateFunc();
-    static StaffrollBoolFn InitModelTextureFunc();
+    static StaffrollBoolFn HandlerFor(s32 use);
 
     /* 00 */ ModelRenderAnimation mStaffrollNsbmdAndNsbca;
     /* a8 */ ModelRenderAnimation mStaffrollBackNsbmd;

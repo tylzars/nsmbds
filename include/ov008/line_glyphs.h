@@ -45,14 +45,10 @@ public:
     BOOL AdvanceStateAndSetPos();
     BOOL InitPosAndStartAnimation();
     BOOL TryInitModelAndAnmEntries();
-    static EndKpjrBoolFn StartFirstAnimationOnceAndSetFlagFunc();
-    static EndKpjrBoolFn TryStartSecondAnimationAndSetFlagFunc();
-    static EndKpjrVoidFn AdvanceAnimationAndSoundUntilEndFunc();
-    static EndKpjrVoidFn AdvanceInitialStateFunc();
+    static EndKpjrBoolFn HandlerForGroup1(s32 use);
+    static EndKpjrVoidFn HandlerForGroup2(s32 use);
+    static EndKpjrVoidFn AdvanceInitialState2Func();
     static EndKpjrVoidFn AdvanceMoveSoundAndNextStateFunc();
-    static EndKpjrBoolFn StartSecondAnimationFunc();
-    static EndKpjrBoolFn NopTryEnterStateFunc();
-    static EndKpjrVoidFn AdvanceMoveSoundAndNextStateWrapperFunc();
 
     /* 00 */ ModelRenderAnimationBlend mModelAndAnimation;
     /* c4 */ AnimationHolderBase mUnk_c4;

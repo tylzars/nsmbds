@@ -373,7 +373,7 @@ _Z15ResetGlyphStatev kind:function(arm,size=0x120) addr:0x020e023c
 _Z16ComputeTextWidthPhi kind:function(arm,size=0x54) addr:0x020e035c
 _Z13GetGlyphWidthj kind:function(arm,size=0x24) addr:0x020e03b0
 _Z17GetGlyphLeftShiftj kind:function(arm,size=0x18) addr:0x020e03d4
-__arraydtor$2181 kind:function(arm,size=0x24) addr:0x020e03ec local
+__arraydtor$2185 kind:function(arm,size=0x24) addr:0x020e03ec local
 _ZN15StaffrollAndEndD1Ev kind:function(arm,size=0x88) addr:0x020e0410 weak
 _ZN15StaffrollAndEndD0Ev kind:function(arm,size=0x90) addr:0x020e0498 weak
 GetEndKpjrPos kind:function(arm,size=0xc) addr:0x020e0528
@@ -1103,8 +1103,8 @@ _ZTV22WorldMapCharacterModel kind:data(word[4]) addr:0x020e9b68
 gStaffrollSceneGroupList kind:data(any) addr:0x020e9b78
 gStaffrollSceneSeqList kind:data(any) addr:0x020e9b80
 gStaffrollSceneRecord kind:data(any) addr:0x020e9b88
-@2265 kind:data(any) addr:0x020e9be0 local
-@2263 kind:data(any) addr:0x020e9be8 local
+@2269 kind:data(any) addr:0x020e9be0 local
+@2267 kind:data(any) addr:0x020e9be8 local
 gFixedOrthographicCameraRecord kind:data(any) addr:0x020e9bf0 ambiguous
 gSubBgPaletteValues kind:data(any) addr:0x020e9c48
 gLineEntry107TextBytes kind:data(any) addr:0x020e9c4c
@@ -1229,28 +1229,28 @@ gLineEntries kind:data(any) addr:0x020ea678
 gScreenSubObjGraphics kind:data(word[3584]) addr:0x020eaa10
 gTextureCount kind:data(any) addr:0x020ee210
 gTextureFrameCount kind:data(any) addr:0x020ee214
-@2505 kind:data(any) addr:0x020ee218 local
-@2466 kind:data(any) addr:0x020ee220 local
-@2010 kind:data(any) addr:0x020ee228 local
-@2596 kind:data(any) addr:0x020ee230 local
-@2313 kind:data(any) addr:0x020ee238 local
-@2017 kind:data(any) addr:0x020ee240 local
-@2319 kind:data(any) addr:0x020ee248 local
-@2326 kind:data(any) addr:0x020ee250 local
-@1992 kind:data(any) addr:0x020ee258 local
-@2325 kind:data(any) addr:0x020ee260 local
-@2004 kind:data(any) addr:0x020ee268 local
-@2511 kind:data(any) addr:0x020ee270 local
-@2281 kind:data(any) addr:0x020ee278 local
-@2023 kind:data(any) addr:0x020ee280 local
-@2156 kind:data(any) addr:0x020ee288 local
-@2448 kind:data(any) addr:0x020ee290 local
-@1998 kind:data(any) addr:0x020ee298 local
-@2150 kind:data(any) addr:0x020ee2a0 local
-@2454 kind:data(any) addr:0x020ee2a8 local
-@2460 kind:data(any) addr:0x020ee2b0 local
-@2120 kind:data(any) addr:0x020ee2b8 local
-@2499 kind:data(any) addr:0x020ee2c0 local
+@2443 kind:data(any) addr:0x020ee218 local
+@2445 kind:data(any) addr:0x020ee220 local
+@1962 kind:data(any) addr:0x020ee228 local
+@1961 kind:data(any) addr:0x020ee230 local
+@1969 kind:data(any) addr:0x020ee238 local
+@2294 kind:data(any) addr:0x020ee240 local
+@2301 kind:data(any) addr:0x020ee248 local
+@2307 kind:data(any) addr:0x020ee250 local
+@1954 kind:data(any) addr:0x020ee258 local
+@1970 kind:data(any) addr:0x020ee260 local
+@1955 kind:data(any) addr:0x020ee268 local
+@2475 kind:data(any) addr:0x020ee270 local
+@2295 kind:data(any) addr:0x020ee278 local
+@2045 kind:data(any) addr:0x020ee280 local
+@2154 kind:data(any) addr:0x020ee288 local
+@2152 kind:data(any) addr:0x020ee290 local
+@2336 kind:data(any) addr:0x020ee298 local
+@2468 kind:data(any) addr:0x020ee2a0 local
+@2342 kind:data(any) addr:0x020ee2a8 local
+@2150 kind:data(any) addr:0x020ee2b0 local
+@2051 kind:data(any) addr:0x020ee2b8 local
+@2469 kind:data(any) addr:0x020ee2c0 local
 gStaffrollAndEndRecord kind:data(any) addr:0x020ee2c8
 _ZTV15StaffrollAndEnd kind:data(word[22]) addr:0x020ee2d4
 data_ov008_020ee2dc kind:data(word[20]) addr:0x020ee2dc
@@ -1351,7 +1351,7 @@ gLineEntryCount kind:bss addr:0x020ee8c0
 gGlyphCount kind:bss addr:0x020ee8c4
 gGroupIndex kind:bss addr:0x020ee8c8
 gGroupCount kind:bss addr:0x020ee8cc
-@2182 kind:bss addr:0x020ee8d0 local
+@2186 kind:bss addr:0x020ee8d0 local
 gGlyphLines kind:bss addr:0x020ee8dc
 gGlyphReachTimers kind:bss addr:0x020ee924
 gGlyphLevels kind:bss addr:0x020ee9a4
@@ -1374,34 +1374,34 @@ gRippleGlyphDisplacements kind:bss(size=0x800) addr:0x020f0c64
 gTransitionFramesStarted kind:bss(size=0x1) addr:0x020f1464
 gUnreadFirstAnimationStarted kind:bss(size=0x1) addr:0x020f1468
 gEndStateGateFlag kind:bss(size=0x1) addr:0x020f146c
-_ZGVstateHandlers$2516 kind:bss addr:0x020f1470 local
-_ZGVstateHandlers$2161 kind:bss addr:0x020f1474 local
-_ZGVstateHandlers$2331 kind:bss addr:0x020f1478 local
-_ZGVenterHandlers$2126 kind:bss addr:0x020f147c local
-_ZGVbackModelPos$2037 kind:bss addr:0x020f1480 local
-_ZGVmodelPos$2033 kind:bss addr:0x020f1484 local
-_ZGVenterHandlers$2472 kind:bss addr:0x020f1488 local
-_ZGVenterHandlers$2287 kind:bss addr:0x020f148c local
-@2011 kind:bss addr:0x020f1490 local
-@2493 kind:bss addr:0x020f149c local
-@2036 kind:bss addr:0x020f14a8 local
-@2040 kind:bss addr:0x020f14b4 local
+_ZGVstateHandlers$2480 kind:bss addr:0x020f1470 local
+_ZGVstateHandlers$2148 kind:bss addr:0x020f1474 local
+_ZGVstateHandlers$2312 kind:bss addr:0x020f1478 local
+_ZGVenterHandlers$2125 kind:bss addr:0x020f147c local
+_ZGVbackModelPos$2030 kind:bss addr:0x020f1480 local
+_ZGVmodelPos$2026 kind:bss addr:0x020f1484 local
+_ZGVenterHandlers$2441 kind:bss addr:0x020f1488 local
+_ZGVenterHandlers$2268 kind:bss addr:0x020f148c local
+@1963 kind:bss addr:0x020f1490 local
+@2462 kind:bss addr:0x020f149c local
+@2029 kind:bss addr:0x020f14a8 local
+@2033 kind:bss addr:0x020f14b4 local
 gInitialPos kind:bss addr:0x020f14c0
-modelPos$2033 kind:bss addr:0x020f14d0 local
-backModelPos$2037 kind:bss addr:0x020f14e0 local
+modelPos$2026 kind:bss addr:0x020f14d0 local
+backModelPos$2030 kind:bss addr:0x020f14e0 local
 gEndKpjrPos kind:bss addr:0x020f14f0
-stateHandlers$2161 kind:bss addr:0x020f1500 local
-enterHandlers$2126 kind:bss addr:0x020f1518 local
-enterHandlers$2287 kind:bss addr:0x020f1530 local
-enterHandlers$2472 kind:bss addr:0x020f1550 local
-stateHandlers$2516 kind:bss addr:0x020f1570 local
-stateHandlers$2331 kind:bss addr:0x020f1590 local
+stateHandlers$2148 kind:bss addr:0x020f1500 local
+enterHandlers$2125 kind:bss addr:0x020f1518 local
+enterHandlers$2268 kind:bss addr:0x020f1530 local
+enterHandlers$2441 kind:bss addr:0x020f1550 local
+stateHandlers$2480 kind:bss addr:0x020f1570 local
+stateHandlers$2312 kind:bss addr:0x020f1590 local
 gSelectedOptionIndex kind:bss(size=0x1) addr:0x020f15b0
 gChoicePanelState kind:bss(size=0x1) addr:0x020f15b4
 gChoicePanelTimer kind:bss addr:0x020f15b8
 gFadeTimer kind:bss addr:0x020f15bc
 gMessageFileBlock kind:bss addr:0x020f15c0
-@2388 kind:bss addr:0x020f15c4 local
+@2392 kind:bss addr:0x020f15c4 local
 gOptionChoicePanel kind:bss(size=0x78) addr:0x020f15d0
 gQueuedUploadCount kind:bss addr:0x020f1648
 gQueuedUploads kind:bss(size=0xa0) addr:0x020f164c
