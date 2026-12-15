@@ -657,9 +657,9 @@ u32 MB_RecvGameInfoBeacon(u32 a, u16 b, void *c) {
         return 0;
     }
     MIi_CpuCopy16(c, &bssDescbuf, 0xc0);
-    e = (GameInfoBlock *) (&data_02097fd0);
+    e = (GameInfoBlock *) &bssDescbuf.mUnk_4c[4];
     c = &bssDescbuf;
-    brecvBuffp = &data_02097fd0;
+    brecvBuffp = (GameInfoBlock *) &bssDescbuf.mUnk_4c[4];
     if (MBi_calc_cksum(&e->mUnk_08, 0x68) != 0) {
         return 0;
     }

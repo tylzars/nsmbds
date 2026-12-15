@@ -23,7 +23,6 @@ typedef struct SlopeAngles {
 } SlopeAngles;
 
 extern const SlopeOrigin gSlopeOrigins[19];
-extern u8 data_020391e8[];
 
 #ifdef __cplusplus
 }

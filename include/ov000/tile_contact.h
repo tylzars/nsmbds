@@ -421,7 +421,6 @@ extern const UndersideSlopeProfile gForcedUndersideProfiles[19];
 
 extern const UndersideSlopeProfile gUndersideProfiles[19];
 
-extern u8 data_020391e8[];
 
 extern s32 gCurrentSlot;
 

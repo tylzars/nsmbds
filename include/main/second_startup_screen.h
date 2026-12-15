@@ -19,7 +19,6 @@ extern BOOL gIsSubScreenUpdateEnabled;
 extern ProcessKind gValueExchangeScreenRecord;
 extern ScreenTransitionHolder gScreenTransitionHolder;
 extern BOOL gAreMainScreenOverlaysLoaded;
-extern u8 data_020391e8[];
 
 extern "C" {
 void LoadOverlayAndSetHandlers(u32 isMultiBootChild);

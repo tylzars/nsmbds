@@ -20,4 +20,3 @@ extern GameInfoBlock gGameInfoBlock;
 typedef struct WMBssDesc WMBssDesc;
 
 extern WMBssDesc bssDescbuf;
-extern GameInfoBlock data_02097fd0;

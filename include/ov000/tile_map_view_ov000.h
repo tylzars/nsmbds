@@ -512,7 +512,6 @@ struct BgLayer {
     /* 0x08 */ s32 mVerticalOffset;
 };
 
-extern u8 data_020391e8[];
 
 extern u8 gFlagFadeMasks[];
 

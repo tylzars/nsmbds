@@ -27,7 +27,6 @@ struct TreeLink {
 };
 
 extern "C" {
-extern u8 data_020391e8[];
 extern u16 gAngleByRatioTable[];
 extern s32 gElapsedFrames;
 extern s32 gUnreadClearedWithElapsedFrames;

@@ -27,7 +27,6 @@ struct AnimationObjectEntry {
     /* 04 */ u8 mAdded;
 };
 
-extern u8 data_020391e8[];
 
 extern "C" {}
 

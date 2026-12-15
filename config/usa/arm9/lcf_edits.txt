@@ -352,7 +352,6 @@ alias gMicReadPtr gMicState 0x34
 
 
 inner gCourseIntroEntriesByNodeKind 0x60
-alias data_02097fd0 bssDescbuf 0x50
 inner gSubBg2ScrData 0x2b8
 inner ov018:@4509 8
 alias _ZN30WigglerTexturePatternAnimationC1Ev _ZN19AnimationHolderBaseC1Ev 0
