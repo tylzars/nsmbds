@@ -2726,8 +2726,8 @@ gStartAnimationTable kind:data(word[740]) addr:0x02128604
 gKindRecord267 kind:data(any) addr:0x021291bc
 _ZTV18GrowingPartQuadBar kind:data(any) addr:0x021291c8
 gPointValues kind:bss(size=0x100) addr:0x02129220
-data_ov010_02129320 kind:bss addr:0x02129320
-data_ov010_02129324 kind:bss addr:0x02129324
+gUnreadCameraInitFirst kind:bss addr:0x02129320
+gUnreadCameraInitSecond kind:bss addr:0x02129324
 gCameraStateEnterFuncs kind:bss addr:0x02129328
 gCameraStateAdvanceFuncs kind:bss(size=0x10) addr:0x02129338
 gBumpDownFuncEntry kind:bss addr:0x02129348

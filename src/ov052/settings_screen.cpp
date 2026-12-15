@@ -795,7 +795,7 @@ s32 gButtonAnchorIndices[8] = {0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19};
 s32 gOwnTableAnchorIndices[2] = {10, 11};
 OamSourceEntry *gOwnTableOamEntries[2] = {gOwnTableOamEntry0, gOwnTableOamEntry1};
 u8 gSelectedEntry;
-ReservedByte data_ov052_0215c8ac;
+ReservedByte gSettingsReservedByte;
 s32 gLivesLevelOamIndex[3] = {0xc, 0xd, 0xe};
 OamSourceEntry *gEntryOamEntries[5] = {gEntryOamEntry0, gEntryOamEntry1, gEntryOamEntry2, gEntryOamEntry3,
                                        gEntryOamEntry4};

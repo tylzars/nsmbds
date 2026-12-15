@@ -752,7 +752,7 @@ extern NNSG3dResFileHeader *gRibbonRollJumpEndAnimation;
 
 extern s32 gConfirmEvent;
 
-extern s32 data_ov128_02105c18;
+extern s32 gUnreadClearedWithConfirmLatch;
 
 extern s32 gConfirmLatch;
 
@@ -1098,7 +1098,7 @@ public:
 class Chain;
 typedef void (Chain::*ChainFn)();
 extern s32 gInitialTargetAmount;
-extern u16 data_ov128_02105d20;
+extern u16 gUnreadChainExecuteSum;
 extern u16 gSharedAppearanceBits;
 extern u16 gSharedAppearanceIndices[];
 extern u16 gAppearanceByIndex[];

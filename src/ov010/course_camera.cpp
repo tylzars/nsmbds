@@ -51,8 +51,8 @@ static inline Vec3 *GetVectorAsVec3(Vector *vector) {
 }
 
 ProcessKind gCourseCameraRecord = {CreateCourseCamera, 0x13c, 0x0};
-s32 data_ov010_02129320;
-s32 data_ov010_02129324;
+s32 gUnreadCameraInitFirst;
+s32 gUnreadCameraInitSecond;
 CameraLevelParams gCameraLevelParams[4] = {{0x25555, 0x15000, -0xf00, 0x38},
                                            {0x25555, 0x15000, -0xf00, 0x38},
                                            {0x2e555, 0x1c000, -0xf00, 0x2e},
@@ -85,8 +85,8 @@ s32 CourseCamera::TryInitOnCreate() {
     mRotation.mAngleX = 0;
     mRotation.mAngleY = 0;
     mRotation.mAngleZ = 0;
-    data_ov010_02129320 = 0;
-    data_ov010_02129324 = 0;
+    gUnreadCameraInitFirst = 0;
+    gUnreadCameraInitSecond = 0;
     NNS_G3dGlbPolygonAttr(0, 0, 2, 0, 0x1c, 0x800);
     SetState(0);
     gSwapBuffersBit0 = 1;

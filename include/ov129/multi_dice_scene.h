@@ -195,7 +195,7 @@ extern const YByPlayerCountTable gGroupStartPosYByPlayerCount;
 
 extern const YByPlayerCountTable gGroupSpacingYByPlayerCount;
 
-extern s32 data_ov129_02121d98;
+extern s32 gUnreadClearedAtStartCodeReset;
 
 Process *CreateMultiDiceScene(void);
 

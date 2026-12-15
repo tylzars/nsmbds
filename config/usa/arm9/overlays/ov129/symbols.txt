@@ -2128,7 +2128,7 @@ _ZTV22MultiSingleCameraScene kind:data(word[34]) addr:0x02118438
 _ZTV16MultiCameraScene kind:data(word[34]) addr:0x021184c0
 gTimerKindX kind:data(any) addr:0x02118548
 gTimerKindY kind:data(any) addr:0x0211854c
-data_ov129_02118550 kind:data(word) addr:0x02118550
+gUnreadSetWithKindCoordsReset kind:data(word) addr:0x02118550
 gFirstKindY kind:data(any) addr:0x02118554
 gKindLayer kind:data(any) addr:0x02118558
 gSecondKindX kind:data(any) addr:0x0211855c
@@ -3302,12 +3302,12 @@ gBannerImage kind:data(any) addr:0x0211f758
 gBannerEntries kind:data(any) addr:0x0211f75c
 gEliminatedRowImage kind:data(any) addr:0x0211f774
 gEliminatedRowEntries kind:data(any) addr:0x0211f778
-data_ov129_0211f790 kind:data(any) addr:0x0211f790
+gBoardFixedPosEntryListFirstInRow15 kind:data(any) addr:0x0211f790
 gBoardFixedPosSequenceTable kind:data(any) addr:0x0211f798
-data_ov129_0211f7a0 kind:data(any) addr:0x0211f7a0
-data_ov129_0211f7a8 kind:data(any) addr:0x0211f7a8
-data_ov129_0211f7b0 kind:data(any) addr:0x0211f7b0
-data_ov129_0211f7c0 kind:data(any) addr:0x0211f7c0
+gBoardFixedPosEntryListFirstInRow3 kind:data(any) addr:0x0211f7a0
+gBoardFixedPosEntryListFirstInRow8 kind:data(any) addr:0x0211f7a8
+gBoardFixedPosEntryListFirstInRow0 kind:data(any) addr:0x0211f7b0
+gBoardFixedPosEntryListFirstInRow1 kind:data(any) addr:0x0211f7c0
 gBoardFixedPosSequenceRows kind:data(any) addr:0x0211f7d0
 gThirdTileSequenceFrame1Image kind:data(any) addr:0x0211f8cc
 gThirdTileSequenceFrame0Image kind:data(any) addr:0x0211f8d4
@@ -3720,7 +3720,7 @@ gBallStepFuncs kind:bss addr:0x02121d38
 gPaddleStateFuncs kind:bss addr:0x02121d48
 gBallGameStateFuncs kind:bss addr:0x02121d58
 gBallStateFuncs kind:bss(size=0x28) addr:0x02121d70
-data_ov129_02121d98 kind:bss(size=0x4) addr:0x02121d98
+gUnreadClearedAtStartCodeReset kind:bss(size=0x4) addr:0x02121d98
 gPlayerOrderIndex kind:bss addr:0x02121d9c
 gMultiReplacedValueCounts kind:bss addr:0x02121da0
 gMultiDieImages kind:bss(size=0x3c) addr:0x02121db8

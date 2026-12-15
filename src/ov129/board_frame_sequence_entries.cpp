@@ -26,16 +26,16 @@
 #include "code_02057b94.h"
 #include "code_02057ec0.h"
 
-OamSourceEntry data_ov129_0211f790[1] = {{0x81f500e0, 0xffff5084}};
+OamSourceEntry gBoardFixedPosEntryListFirstInRow15[1] = {{0x81f500e0, 0xffff5084}};
 FrameSequenceTable gBoardFixedPosSequenceTable = {gBoardFixedPosSequenceRows, 0x15};
-OamSourceEntry data_ov129_0211f7a8[1] = {{0x81f500e0, 0xffff5088}};
-OamSourceEntry data_ov129_0211f7a0[1] = {{0x81ed00e0, 0xffff508c}};
-OamSourceEntry data_ov129_0211f7b0[2] = {{0x81e500e0, 0x5090}, {0x400580e0, 0xffff5094}};
-OamSourceEntry data_ov129_0211f7c0[2] = {{0x81e500e0, 0x5095}, {0x400580e0, 0xffff5099}};
+OamSourceEntry gBoardFixedPosEntryListFirstInRow8[1] = {{0x81f500e0, 0xffff5088}};
+OamSourceEntry gBoardFixedPosEntryListFirstInRow3[1] = {{0x81ed00e0, 0xffff508c}};
+OamSourceEntry gBoardFixedPosEntryListFirstInRow0[2] = {{0x81e500e0, 0x5090}, {0x400580e0, 0xffff5094}};
+OamSourceEntry gBoardFixedPosEntryListFirstInRow1[2] = {{0x81e500e0, 0x5095}, {0x400580e0, 0xffff5099}};
 FrameSequenceRow gBoardFixedPosSequenceRows[21] = {
-    data_ov129_0211f7b0, 5, 0, data_ov129_0211f7c0, 4, 0, data_ov129_0211f7b0, 2, 0, data_ov129_0211f7a0, 4, 0,
-    data_ov129_0211f7c0, 4, 0, data_ov129_0211f7b0, 3, 0, data_ov129_0211f7c0, 4, 0, data_ov129_0211f7b0, 2, 0,
-    data_ov129_0211f7a8, 3, 0, data_ov129_0211f7c0, 4, 0, data_ov129_0211f7b0, 5, 0, data_ov129_0211f7a0, 3, 0,
-    data_ov129_0211f7c0, 2, 0, data_ov129_0211f7a0, 4, 0, data_ov129_0211f7a8, 4, 0, data_ov129_0211f790, 4, 0,
-    data_ov129_0211f7a8, 4, 0, data_ov129_0211f790, 4, 0, data_ov129_0211f7a0, 4, 0, data_ov129_0211f7a8, 4, 0,
-    data_ov129_0211f790, 4, 0};
+    gBoardFixedPosEntryListFirstInRow0, 5, 0, gBoardFixedPosEntryListFirstInRow1, 4, 0, gBoardFixedPosEntryListFirstInRow0, 2, 0, gBoardFixedPosEntryListFirstInRow3, 4, 0,
+    gBoardFixedPosEntryListFirstInRow1, 4, 0, gBoardFixedPosEntryListFirstInRow0, 3, 0, gBoardFixedPosEntryListFirstInRow1, 4, 0, gBoardFixedPosEntryListFirstInRow0, 2, 0,
+    gBoardFixedPosEntryListFirstInRow8, 3, 0, gBoardFixedPosEntryListFirstInRow1, 4, 0, gBoardFixedPosEntryListFirstInRow0, 5, 0, gBoardFixedPosEntryListFirstInRow3, 3, 0,
+    gBoardFixedPosEntryListFirstInRow1, 2, 0, gBoardFixedPosEntryListFirstInRow3, 4, 0, gBoardFixedPosEntryListFirstInRow8, 4, 0, gBoardFixedPosEntryListFirstInRow15, 4, 0,
+    gBoardFixedPosEntryListFirstInRow8, 4, 0, gBoardFixedPosEntryListFirstInRow15, 4, 0, gBoardFixedPosEntryListFirstInRow3, 4, 0, gBoardFixedPosEntryListFirstInRow8, 4, 0,
+    gBoardFixedPosEntryListFirstInRow15, 4, 0};

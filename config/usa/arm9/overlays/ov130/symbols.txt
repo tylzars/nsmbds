@@ -592,12 +592,12 @@ gEntryCellRecords kind:data(word[90]) addr:0x02137df8
 gPlainEntryCells kind:data(word[396]) addr:0x02137f60
 gSavedJingleVolumeTarget kind:data(byte[1]) addr:0x02138590
 gSavedMusicVolumeTarget kind:data(byte[1]) addr:0x02138594
-data_ov130_02138598 kind:data(byte[1]) addr:0x02138598
+gUnreadSoundGroupSecondArg kind:data(byte[1]) addr:0x02138598
 gMusicVolumeTarget kind:data(byte[1]) addr:0x0213859c
-data_ov130_021385a0 kind:data(any) addr:0x021385a0
+gUnreadSetAtMusicJingleResetSecond kind:data(any) addr:0x021385a0
 gJingleId kind:data(any) addr:0x021385a4
 gLastStartedMusicId kind:data(any) addr:0x021385a8
-data_ov130_021385ac kind:data(any) addr:0x021385ac
+gUnreadSetAtMusicJingleResetFirst kind:data(any) addr:0x021385ac
 gPlayableSeqCounts kind:data(any) addr:0x021385b0
 @4188 kind:data(byte[22]) addr:0x02138660 local
 gRowSpacingByPlayerCount kind:data(any) addr:0x02138678
@@ -704,7 +704,7 @@ gPickedObjectId kind:bss(size=0x2) addr:0x021395ec
 gSelectedEntryGroup kind:bss addr:0x021395f0
 gPickedPlainEntryKind kind:bss addr:0x021395f4
 gCurrentEntryIndex kind:bss addr:0x021395f8
-data_ov130_021395fc kind:bss addr:0x021395fc
+gUnreadClearedAtMenuArchivesReset kind:bss addr:0x021395fc
 gSelectedLevel kind:bss(size=0x4) addr:0x02139600
 gPickedPlainEntryCell kind:bss(size=0x2c) addr:0x02139604
 gUnreadSoundEngine kind:bss(size=0x1) addr:0x02139630
@@ -712,7 +712,7 @@ gJingleVolumeTarget kind:bss(size=0x1) addr:0x02139634
 gIsVolumeMuted kind:bss(size=0x1) addr:0x02139638
 gLoadedGroupId kind:bss(size=0x1) addr:0x0213963c
 gMusicId kind:bss addr:0x02139640
-data_ov130_02139644 kind:bss addr:0x02139644
+gUnreadClearedAtMusicStart kind:bss addr:0x02139644
 gMusicVolume kind:bss addr:0x02139648
 gVolumeStep kind:bss addr:0x0213964c
 gSoundHeap kind:bss addr:0x02139650
@@ -728,7 +728,7 @@ gSoundEntryPool kind:bss(size=0x560) addr:0x02139700
 gCaptureBuffer kind:bss(size=0x1000) addr:0x02139c60
 gIsSoundGroupSetUp kind:bss(size=0x1) addr:0x0213ac60
 gHasReadBlocks kind:bss(size=0x1) addr:0x0213ac64
-data_ov130_0213ac68 kind:bss addr:0x0213ac68
+gUnreadFourWordTable kind:bss addr:0x0213ac68
 gBackgroundAffineWriter kind:bss(size=0x34) addr:0x0213ac78
 gCellUsedFlags kind:bss(size=0x8) addr:0x0213acac
 gRouletteNumberIndex kind:bss(size=0x1) addr:0x0213acb4

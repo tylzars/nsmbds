@@ -11,10 +11,10 @@ struct FrameSequenceTable;
 extern FrameSequenceTable gBoardFixedPosSequenceTable;
 
 // code_0211f790_ov129
-extern OamSourceEntry data_ov129_0211f790[];
+extern OamSourceEntry gBoardFixedPosEntryListFirstInRow15[];
 
-extern OamSourceEntry data_ov129_0211f7a0[];
-extern OamSourceEntry data_ov129_0211f7a8[];
-extern OamSourceEntry data_ov129_0211f7b0[];
-extern OamSourceEntry data_ov129_0211f7c0[];
+extern OamSourceEntry gBoardFixedPosEntryListFirstInRow3[];
+extern OamSourceEntry gBoardFixedPosEntryListFirstInRow8[];
+extern OamSourceEntry gBoardFixedPosEntryListFirstInRow0[];
+extern OamSourceEntry gBoardFixedPosEntryListFirstInRow1[];
 extern FrameSequenceRow gBoardFixedPosSequenceRows[];

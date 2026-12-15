@@ -522,7 +522,7 @@ gLivesLevel kind:bss(size=0x1) addr:0x0215c89c
 gWinsBySlot kind:bss(size=0x2) addr:0x0215c8a0
 _ZGVdrawHandlersByState$4072 kind:bss addr:0x0215c8a4 local
 _ZGVadvanceHandlersByState$3713 kind:bss addr:0x0215c8a8 local
-data_ov052_0215c8ac kind:bss addr:0x0215c8ac
+gSettingsReservedByte kind:bss addr:0x0215c8ac
 @4121 kind:bss addr:0x0215c8b4 local
 advanceHandlersByState$3713 kind:bss addr:0x0215c8c0 local
 drawHandlersByState$4072 kind:bss(size=0xa0) addr:0x0215c960 local

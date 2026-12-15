@@ -99,7 +99,7 @@ gKoopaJrJumpVelocityXOther kind:data(any) addr:0x02140e64
 gKoopaJrRunVelocityXKind03Level2 kind:data(any) addr:0x02140e6c
 gKoopaJrRunVelocityXKind03Level0 kind:data(any) addr:0x02140e74
 gKoopaJrRunVelocityXOtherMid kind:data(any) addr:0x02140e7c
-data_ov028_02140e84 kind:data(any) addr:0x02140e84
+gKoopaJrUnreadMemberValueByKind kind:data(any) addr:0x02140e84
 gKoopaJrKnockBackVelocityX kind:data(any) addr:0x02140e8c
 gKoopaJrStompEmitterOffsetX kind:data(any) addr:0x02140e94
 gKoopaJrKnockBackEmitterOffsetX kind:data(any) addr:0x02140e9c

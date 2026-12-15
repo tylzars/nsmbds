@@ -234,4 +234,4 @@ extern u8 gExitButtonImageIndices[];
 extern u8 gOffsetY[];
 extern u8 gSpacingY[];
 extern s32 gAmplitudeByDirection[];
-extern s32 data_ov130_0213ac68[4];
+extern s32 gUnreadFourWordTable[4];

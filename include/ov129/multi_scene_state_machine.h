@@ -15,4 +15,4 @@ extern s32 gSecondKindY;
 extern s32 gFirstKindX;
 extern s32 gThirdKindY;
 extern s32 gSeqStartedLatch;
-extern s32 data_ov129_02118550;
+extern s32 gUnreadSetWithKindCoordsReset;

@@ -52,7 +52,7 @@ u16 gDieImageIndices[36] = {0, 0, 0, 0, 0, 0,  1, 2, 4, 3, 0,  1,  2, 6, 5, 0,  
 s32 gValueWeights[6] = {5, 5, 5, 5, 5, 5};
 s32 gSlotCountMultiplierByRepeatKind[7] = {0, 2, 3, 4, 6, 8, 16};
 s32 gConfirmEvent;
-s32 data_ov128_02105c18;
+s32 gUnreadClearedWithConfirmLatch;
 s32 gConfirmLatch;
 OamSourceEntry *gDieImages[15] = {gImageEntryLists.mFirstFrameEntries,
                                   gImageEntryLists.mSecondFrameEntries,
@@ -159,7 +159,7 @@ void DiceScene::ResetForStartCode(s32 startCode) {
     gSignedNumberEnabled = 1;
     gConfirmEvent = 0;
     gConfirmLatch = 0;
-    data_ov128_02105c18 = 0;
+    gUnreadClearedWithConfirmLatch = 0;
     mUnk_33de = 0;
     gRerollsRemaining = 1;
     mState = DICE_SCENE_STATE_ENABLE_ENTRY;
@@ -408,7 +408,7 @@ void DiceScene::AdvanceStateAndDice() {
                 mState = DICE_SCENE_STATE_WAIT_FOR_CONFIRM;
                 gConfirmEvent = 0;
                 gConfirmLatch = 0;
-                data_ov128_02105c18 = 0;
+                gUnreadClearedWithConfirmLatch = 0;
                 break;
             }
             if (mDealer.IsReady() != 0) {
@@ -622,7 +622,7 @@ s32 DiceScene::DrawObject() {
 s32 DiceScene::Release() {
     gConfirmEvent = 0;
     gConfirmLatch = 0;
-    data_ov128_02105c18 = 0;
+    gUnreadClearedWithConfirmLatch = 0;
     return 1;
 }
 

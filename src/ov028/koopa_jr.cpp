@@ -106,7 +106,7 @@ const s32 gKoopaJrTileProbeOffsetX[2] = {0x58800, -0x58800};
 const s32 gKoopaJrKnockBackEmitterOffsetX[2] = {0x8000, -0x8000};
 const s32 gKoopaJrStompEmitterOffsetX[2] = {0xe000, -0xe000};
 const s32 gKoopaJrKnockBackVelocityX[2] = {0x2000, -0x2000};
-const u16 data_ov028_02140e84[4] = {1, 0, 0, 1};
+const u16 gKoopaJrUnreadMemberValueByKind[4] = {1, 0, 0, 1};
 const s32 gKoopaJrRunVelocityXOtherMid[2] = {0x2000, -0x2000};
 const s32 gKoopaJrRunVelocityXKind03Level0[2] = {0x2000, -0x2000};
 const s32 gKoopaJrRunVelocityXKind03Level2[2] = {0x2800, -0x2800};
@@ -1988,7 +1988,7 @@ s32 KoopaJr::TryInitOnCreate() {
     mRunSpeedKind = (parameterBits >> 8) & 0xf;
     mFacing = GetNearestHorizontalSignBit(this, &mPos);
     mRotation.mAngleY = gFacingAngleY[mFacing];
-    mUnk_58c = data_ov028_02140e84[mKind];
+    mUnk_58c = gKoopaJrUnreadMemberValueByKind[mKind];
     mDefaultVisibilityFrame = gKoopaJrDefaultVisibilityFrames[mKind];
     mKoopaJrNsbva.mAnimationObject->mFrame = mDefaultVisibilityFrame;
     mMainTileContact.SetBoundsFromObject(this, &gKoopaJrBoundsRecord, NULL, &gKoopaJrSideBounds, NULL);

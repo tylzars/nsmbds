@@ -2332,7 +2332,7 @@ gPieceStepAdvanceFuncs kind:bss addr:0x02105b8c
 gMainStateAdvanceFuncs kind:bss addr:0x02105bb4
 gPieceStateAdvanceFuncs kind:bss(size=0x38) addr:0x02105bdc
 gConfirmEvent kind:bss addr:0x02105c14
-data_ov128_02105c18 kind:bss addr:0x02105c18
+gUnreadClearedWithConfirmLatch kind:bss addr:0x02105c18
 gConfirmLatch kind:bss addr:0x02105c1c
 gDieImages kind:bss(size=0x3c) addr:0x02105c20
 gBinStateAdvanceFuncs kind:bss addr:0x02105c5c
@@ -2341,7 +2341,7 @@ gActorStateAdvanceFuncs kind:bss addr:0x02105c94
 gGameStateAdvanceFuncs kind:bss addr:0x02105cbc
 gDropStateAdvanceFuncs kind:bss(size=0x30) addr:0x02105cec
 gMoveKind kind:bss(size=0x2) addr:0x02105d1c
-data_ov128_02105d20 kind:bss(size=0x2) addr:0x02105d20
+gUnreadChainExecuteSum kind:bss(size=0x2) addr:0x02105d20
 gSharedAppearanceBits kind:bss(size=0x2) addr:0x02105d24
 gSharedAppearanceCount kind:bss(size=0x2) addr:0x02105d28
 gSharedAppearanceIndices kind:bss(size=0x8) addr:0x02105d2c

@@ -67,13 +67,13 @@ u8 gIsValueTableWriteRequested;
 s32 gPickedPlainEntryKind;
 s32 gSelectedEntryGroup;
 s32 gCurrentEntryIndex;
-s32 data_ov130_021395fc;
+s32 gUnreadClearedAtMenuArchivesReset;
 u16 gPickedObjectId;
 PlainEntryCell gPickedPlainEntryCell;
 s32 gSelectedLevel;
 
 void ResetMenuArchivesAndSound(void) {
-    data_ov130_021395fc = 0;
+    gUnreadClearedAtMenuArchivesReset = 0;
     gSelectedEntryGroup = 0;
     gPickedRecordIndex = -1;
     UnloadArchiveSlotsLoadedFromFile();

@@ -65,13 +65,13 @@ inline SoundEntryPool::SoundEntryPool() {
 }
 
 s8 gSavedMusicVolumeTarget = -1;
-u8 data_ov130_02138598 = 0xff;
+u8 gUnreadSoundGroupSecondArg = 0xff;
 s8 gSavedJingleVolumeTarget = -1;
 s8 gMusicVolumeTarget = 127;
-s32 data_ov130_021385ac = -1;
+s32 gUnreadSetAtMusicJingleResetFirst = -1;
 s32 gLastStartedMusicId = -1;
 s32 gJingleId = -1;
-s32 data_ov130_021385a0 = -1;
+s32 gUnreadSetAtMusicJingleResetSecond = -1;
 PlayableSeqCountRow gPlayableSeqCounts[22] = {
     {2, 4},  {3, 4},  {4, 1},  {5, 1},  {6, 1},  {7, 1},  {8, 1},  {9, 6},  {10, 3}, {11, 2}, {12, 2},
     {13, 3}, {14, 4}, {15, 2}, {16, 1}, {17, 2}, {19, 1}, {21, 2}, {24, 1}, {29, 2}, {30, 1}, {31, 1},
@@ -83,7 +83,7 @@ u8 gUnreadSoundEngine;
 u8 gIsVolumeMuted;
 NNSSndHeap *gSoundHeap;
 s32 gVolumeStep;
-s32 data_ov130_02139644;
+s32 gUnreadClearedAtMusicStart;
 NNSSndHandle gMusicHandle;
 NNSSndHandle gSoundHandle;
 s32 gUnreadLowMusicStepFlag;
@@ -151,7 +151,7 @@ void AdvanceSound(void) {
 
 void StartMusicOrStopIfNegative(s32 musicId) {
     gUnreadLowMusicStepFlag = 0;
-    data_ov130_02139644 = 0;
+    gUnreadClearedAtMusicStart = 0;
     if (musicId < 0) {
         NNS_SndPlayerStopSeq(&gMusicHandle, 0);
     } else {
@@ -345,7 +345,7 @@ void SetupSoundGroup(s32 groupId, u8 b) {
             return;
         }
         SetStatusBitsIfZero(LoadArcGroup(groupId, gSoundHeap));
-        data_ov130_02138598 = b;
+        gUnreadSoundGroupSecondArg = b;
         gLoadedGroupId = groupId;
         return;
     }
@@ -364,7 +364,7 @@ void SetupSoundGroup(s32 groupId, u8 b) {
         LoadArcGroup(groupId, gSoundHeap);
         gLaterGroupHeapState = NNS_SndHeapSaveState(gSoundHeap);
     }
-    data_ov130_02138598 = b;
+    gUnreadSoundGroupSecondArg = b;
     gLoadedGroupId = groupId;
     gUnreadSoundEngine = 0;
 }
@@ -424,8 +424,8 @@ void ResetMusicAndJingleState(void) {
         gJingleId = -1;
         NNS_SndPlayerStopSeq(&gJingleHandle, 0);
     }
-    data_ov130_021385ac = -1;
-    data_ov130_021385a0 = -1;
+    gUnreadSetAtMusicJingleResetFirst = -1;
+    gUnreadSetAtMusicJingleResetSecond = -1;
     gJingleVolume = 0;
     gJingleVolumeTarget = 0;
     gSavedMusicVolumeTarget = -1;

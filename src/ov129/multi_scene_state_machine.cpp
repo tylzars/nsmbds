@@ -25,7 +25,7 @@ s32 gTimerKindX = 0x80;
 s32 gTimerKindY = 0x58;
 s32 gThirdKindX = 0x80;
 s32 gThirdKindY = 0x60;
-s32 data_ov129_02118550 = 0x2f;
+s32 gUnreadSetWithKindCoordsReset = 0x2f;
 s32 gKindLayer = -1;
 s32 gSeqStartedLatch;
 
@@ -38,7 +38,7 @@ void ResetKindCoordsAndLayer(void) {
     gTimerKindY = 88;
     gThirdKindX = 128;
     gThirdKindY = 96;
-    data_ov129_02118550 = 47;
+    gUnreadSetWithKindCoordsReset = 47;
     gKindLayer = -1;
     gIsPressEnabled = 1;
 }

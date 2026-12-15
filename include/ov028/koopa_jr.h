@@ -217,7 +217,7 @@ void RequestEdgeZoom(s32 requestedX);
 void StartShakeOnMatchingSlots(s32 presetIndex, u8 matchValue);
 void SetAttackRaised(s32 value);
 
-extern const u16 data_ov028_02140e84[];
+extern const u16 gKoopaJrUnreadMemberValueByKind[];
 extern const TileBoundsRecord gKoopaJrBoundsRecord;
 extern const TileBoundsRecord gKoopaJrSideBounds;
 extern const s32 gKoopaJrDefaultVisibilityFrames[];

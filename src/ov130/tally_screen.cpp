@@ -778,7 +778,7 @@ void TallyScreen::DrawChoiceNotice() {
 void ClearFourWordTable(void) {
     s32 tableIndex;
     for (tableIndex = 0; tableIndex < 4; tableIndex++) {
-        data_ov130_0213ac68[tableIndex] = 0;
+        gUnreadFourWordTable[tableIndex] = 0;
     }
 }
 
@@ -1399,4 +1399,4 @@ u8 gContinueButtonImageIndices[2] = {0x8a, 0xc7};
 
 BackgroundAffineWriter gBackgroundAffineWriter;
 
-s32 data_ov130_0213ac68[4];
+s32 gUnreadFourWordTable[4];

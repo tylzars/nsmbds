@@ -173,7 +173,7 @@ void MultiDiceScene::ResetForStartCode(s32 startCode) {
         }
     }
     gPlayerOrderIndex = 0;
-    data_ov129_02121d98 = 0;
+    gUnreadClearedAtStartCodeReset = 0;
     LoadChangeIconsToSubObjVram();
     for (s32 j = 0; j < 4; j++) {
         PlaneVector zeroForShown(0, 0);
@@ -305,7 +305,7 @@ void MultiDiceScene::StartDiceArrival() {
 }
 
 s32 gPlayerOrderIndex;
-s32 data_ov129_02121d98;
+s32 gUnreadClearedAtStartCodeReset;
 u16 gMultiDieImageIndices[36] = {0, 0, 0, 0, 0, 0,   1, 2, 4, 3, 0,   1,   2, 6, 5, 0,   1,   2,
                                  8, 7, 0, 1, 2, 0xa, 9, 0, 1, 2, 0xc, 0xb, 0, 1, 2, 0xe, 0xd, 0};
 void MultiDiceScene::AdvanceDiceArrival() {

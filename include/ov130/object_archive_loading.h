@@ -18,4 +18,4 @@ extern u16 gObjectIdToRequest;
 extern u8 gIsValueTableWriteRequested;
 extern u16 gPickedObjectId;
 extern s32 gSelectedEntryGroup;
-extern s32 data_ov130_021395fc;
+extern s32 gUnreadClearedAtMenuArchivesReset;

@@ -29,8 +29,8 @@ void ApplyRectLighting(u32 rectId);
 void ApplyRectLightingIfCurrentSlot(u32 slotIndex);
 void SetLightAndMaterialFromTable(u32 tableIndex);
 
-extern s32 data_ov010_02129320;
-extern s32 data_ov010_02129324;
+extern s32 gUnreadCameraInitFirst;
+extern s32 gUnreadCameraInitSecond;
 extern ProcessKind gCourseCameraRecord;
 extern CameraLevelParams gCameraLevelParams[4];
 extern MtxFx44 gProjectionMatrix;

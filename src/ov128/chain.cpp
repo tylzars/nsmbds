@@ -63,7 +63,7 @@ const s16 gMoveKindByLatestValue[10] = {0x0, 0x0, 0x0, 0x1, 0x1, 0x2, 0x2, 0x2, 
 
 s32 gInitialTargetAmount = 10;
 
-u16 data_ov128_02105d20;
+u16 gUnreadChainExecuteSum;
 
 u16 gSharedAppearanceIndices[4];
 
@@ -398,7 +398,7 @@ void ChainScene::AdvanceUntilTimerOrTouch() {
 void ChainScene::NopHandler() {}
 
 s32 ChainScene::AdvanceOnExecute() {
-    data_ov128_02105d20 += 2048;
+    gUnreadChainExecuteSum += 2048;
     (this->*mHandlerFunc)();
     for (s32 i = 0; i < gChainCount; i++) {
         mChains[i].UpdateSpeedAndHandlerFunc();
