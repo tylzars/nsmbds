@@ -3,6 +3,7 @@
 #include "types.h"
 #include "main/second_startup_screen.h"
 #include "ov130/mgvs_sound_ids.h"
+#include "ov130/sound_engine.h"
 
 extern u8 gIsVolumeMuted;
 

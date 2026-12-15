@@ -19,10 +19,10 @@
 #include "main/sound_requests.h"
 #include "main/emitter_managers.h"
 #include "ov121/unk_types.h"
+#include "ov121/big_iron_ball.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/smoothed_value.h"
 #include "code_02044cc8.h"
-#include "ov121/big_iron_ball.h"
 #include "angle.h"
 #include "main/sound_ids.h"
 

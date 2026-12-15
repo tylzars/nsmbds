@@ -1,5 +1,4 @@
 #pragma once
-
 #include "types.h"
 #include "ov010/course_camera.h"
 #include "ov010/model_object.h"
@@ -100,9 +99,6 @@ public:
     /* 529 */ s8 mCurrentFuncStep;
 };
 
-extern const s32 gCrasherTargetVelocityXByFacing[2];
-extern const s32 gCrasherVelocityXByFacing[2];
-extern const ColliderParams gCrasherColliderParams;
 extern PendulumChainFn gCrasherDefaultFuncEntry;
 extern PendulumChainFn gCrasherStompedFuncEntry;
 extern PendulumChainFn gCrasherApproachVelocityFuncEntry;

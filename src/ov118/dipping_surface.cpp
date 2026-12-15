@@ -14,6 +14,7 @@
 #include "code_01ffef50.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov118/unk_types.h"
+#include "ov118/dipping_surface.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"
 #include "ov010/path_progress_tracker.h"
@@ -35,7 +36,6 @@
 #include "code_01ff9010.h"
 #include "code_02061d7c.h"
 #include "autoload_3/data_02085b10.h"
-#include "ov118/dipping_surface.h"
 
 void Dip::NopAdvance() {}
 

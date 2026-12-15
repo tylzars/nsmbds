@@ -1,6 +1,9 @@
 #include "ov011/file_table_slot_oam_entries.h"
 #include "ov052/slot_value_digit_oam_entries.h"
-#include "ov009/data_ov009.h"
+#include "ov009/file_table_slot4_slot5_entries.h"
+#include "types.h"
+#include "main/sub_oam_entries.h"
+#include "main/view_bounds_checks.h"
 
 OamSourceEntry gFileTableSlot9Tables6Entry18 = {0x71f820f8, 0xffff1008};
 OamSourceEntry gGoombaDrawEntry9 = {0x81f020e0, 0xffff2048};

@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/image_entry_lists.h"
 
 s32 gImageOpponentSecondFrameEntries[4] = {-0x4e077f08, 4, 0x71f800e8, -0xff7c};
 s32 gImageSecondFrameEntries[4] = {-0x7e077f18, 4, 0x41f80008, -0xff7c};

@@ -13,6 +13,7 @@
 #include "main/wireless_connection_stages.h"
 #include "main/sound_requests.h"
 #include "ov008/unk_types.h"
+#include "ov008/world_select_camera.h"
 #include "registers.h"
 #include "code_02060d30.h"
 #include "code_02061d7c.h"

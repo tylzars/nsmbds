@@ -6,6 +6,7 @@
 #include "main/line_attachment.h"
 #include "main/plane_vector.h"
 #include "ov100/unk_types.h"
+#include "ov100/lift_line_set.h"
 
 LiftLineSet::~LiftLineSet() {}
 

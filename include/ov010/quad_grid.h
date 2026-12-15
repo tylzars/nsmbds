@@ -11,6 +11,7 @@
 #include "ov000/reactive_object.h"
 #include "main/file_slot.h"
 #include "ov010/unk_types.h"
+#include "ov010/rotated_strip.h"
 
 class QuadGrid;
 

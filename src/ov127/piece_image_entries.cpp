@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/piece_image_entries.h"
 
 s32 gPieceEntry15[2] = {-0x7e0fff14, -0xdff4};
 s32 gPieceEntry14[2] = {-0x7e0fff14, -0xdff0};

@@ -6,7 +6,9 @@
 #include "code_02066e98.h"
 #include "code_02061d7c.h"
 #include "code_01ff9010.h"
-#include "ov091/unk_types.h"
+#include "ov091/sine_wave_surface.h"
+#include "types.h"
+#include "main/second_startup_screen.h"
 #include "autoload_2/process_create_delete.h"
 #include "autoload_3/data_02085b10.h"
 

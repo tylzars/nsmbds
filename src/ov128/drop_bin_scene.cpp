@@ -26,6 +26,9 @@
 #include "code_02067258.h"
 #include "ov128/oam_source_entries.h"
 #include "fixed12.h"
+#include "ov127/drop_bin_actor_image_clear_entries.h"
+#include "ov127/drop_bin_entries_by_image_index.h"
+#include "ov127/drop_image_spinner_entries.h"
 
 static inline void AddPlaneVectorInPlace(PlaneVector *destination, const PlaneVector &addend) {
     destination->mX += addend.mX;

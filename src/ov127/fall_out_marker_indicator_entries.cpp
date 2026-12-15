@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/fall_out_marker_indicator_entries.h"
 
 s32 *gIndicatorEntry = gIndicatorEntries;
 s32 gIndicatorEntries[2] = {0x41f800f8, -0xffe2};

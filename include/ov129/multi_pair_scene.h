@@ -10,6 +10,22 @@
 #include "code_02048890.h"
 #include "code_02097ed8.h"
 #include "code_02072498.h"
+#include "main/course_table.h"
+#include "ov130/model_render_default_scale.h"
+#include "main/plane_vector.h"
+#include "autoload_2/object_lists.h"
+#include "autoload_2/approach_target_values.h"
+#include "autoload_2/process_create_delete.h"
+#include "autoload_2/process_kinds.h"
+#include "itcm/irq_wake.h"
+#include "main/model_render.h"
+#include "code_0205339c.h"
+#include "main/frame_counter.h"
+#include "code_0205a390.h"
+#include "code_02057b94.h"
+#include "code_02057ec0.h"
+
+struct KindTableRecord;
 
 #define MULTI_PAIR_CARD_STATE_TO_SLOT 0
 
@@ -60,29 +76,17 @@ struct Unk020ead90B {
 typedef void (MultiPairScene::*MultiPairSceneVoidNoArgFn)();
 
 extern MultiPairSceneIndexFn gMultiPairCardStateAdvanceFuncs[];
-
 extern MultiPairSceneVoidNoArgFn gMultiPairResultStepAdvanceFuncs[];
-
 extern MultiPairSceneVoidNoArgFn gMultiPairStateAdvanceFuncs[];
-
 extern MultiPairSceneVoidNoArgFn gMultiPairDealStepAdvanceFuncs[];
-
 extern void *gMultiCardImages[];
-
 extern const s32 gMultiThirdRowEndCounts[];
-
 extern const s32 gMultiFourthRowEndCounts[];
-
 extern const s32 gMultiFirstRowEndCounts[];
-
 extern const s32 gMultiSecondRowEndCounts[];
-
 extern const s32 gMultiSlideRowLengths[];
-
 extern u16 gMultiCardImageShownFrames[];
-
 extern u16 *gMultiCardSlotTables[];
-
 extern u16 gMultiCardImageIndices[];
 
 class MultiPairScene : public MultiSingleCameraScene {
@@ -157,3 +161,9 @@ public:
 class Process;
 
 Process *CreateMultiPairScene(void);
+
+extern s32 gMultiPairSceneArchiveSlots[];
+extern KindTableRecord gMultiPairSceneRecord;
+extern u16 gMultiCardSlotsSixteen[];
+extern u16 gMultiCardSlotsEighteen[];
+extern u16 gMultiCardSlotsTwenty[];

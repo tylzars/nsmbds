@@ -4,6 +4,7 @@
 #include "code_02072498.h"
 #include "code_02070158.h"
 #include "code_0206b7b8.h"
+#include "ov010/rotated_strip.h"
 
 struct QuadPoint;
 

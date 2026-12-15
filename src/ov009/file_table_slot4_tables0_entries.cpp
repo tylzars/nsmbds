@@ -1,4 +1,7 @@
-#include "ov009/data_ov009.h"
+#include "ov009/file_table_slot4_tables0_entries.h"
+#include "types.h"
+#include "main/sub_oam_entries.h"
+#include "main/view_bounds_checks.h"
 
 OamSourceEntry gFileTableSlot4Tables0Entry4[1] = {{0x1f800f8, 0xffff0061}};
 OamSourceEntry gFileTableSlot4Tables0Entry8[1] = {{0x1f800f8, 0xffff00b3}};

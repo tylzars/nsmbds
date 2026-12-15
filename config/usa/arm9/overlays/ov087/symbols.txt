@@ -59,10 +59,10 @@ gSecondWaterCurrentRecord kind:data(any) addr:0x0217f738 ambiguous
 gFourthWaterCurrentRecord kind:data(any) addr:0x0217f744 ambiguous
 gThirdWaterCurrentRecord kind:data(any) addr:0x0217f750 ambiguous
 gFirstWaterCurrentRecord kind:data(any) addr:0x0217f75c ambiguous
-@4077 kind:data(any) addr:0x0217f87c local
-@4101 kind:data(any) addr:0x0217f884 local
-@4118 kind:data(any) addr:0x0217f88c local
-@4039 kind:data(any) addr:0x0217f894 local
+@4211 kind:data(any) addr:0x0217f87c local
+@4235 kind:data(any) addr:0x0217f884 local
+@4252 kind:data(any) addr:0x0217f88c local
+@4173 kind:data(any) addr:0x0217f894 local
 gWaterlandUzuRecord kind:data(any) addr:0x0217f89c ambiguous
 _ZTV7WMaruta kind:data(word[69]) addr:0x0217f624
 _ZTV12WaterCurrent kind:data(word[69]) addr:0x0217f768

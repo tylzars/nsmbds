@@ -19,6 +19,16 @@
 #include "main/slot_players.h"
 #include "main/second_startup_screen.h"
 #include "main/unk_types.h"
+#include "main/end_fade_process.h"
+#include "main/sub_oam_entries.h"
+#include "code_0204430c.h"
+#include "main/scene_hooks.h"
+#include "code_0206c648.h"
+#include "main/screen_oam.h"
+#include "ov130/mgvs_sound_ids.h"
+#include "ov127/data_ov127.h"
+
+struct Quaternion;
 
 struct NNSG3dResFileHeader;
 
@@ -44,6 +54,7 @@ public:
 };
 
 class PartDropper;
+
 typedef void (PartDropper::*PartDropperFn)();
 
 class PartDropper {
@@ -77,3 +88,7 @@ public:
 };
 
 extern const Vec3 gUpVector;
+
+struct MtxFx43;
+
+extern const MtxFx43 gFigureIdentityMatrix;

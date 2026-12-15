@@ -1,6 +1,7 @@
 #include "ov042/togezo.h"
 #include "ov017/unk_types.h"
 #include "ov066/unk_types.h"
+#include "ov066/jugem.h"
 #include "main/sound_requests.h"
 #include "ov000/collider.h"
 #include "types.h"

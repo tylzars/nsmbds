@@ -46,6 +46,12 @@
 #include "ov128/oam_source_entries.h"
 #include "fixed12.h"
 #include "timing.h"
+#include "ov127/chain_oam_entries_by_image_index.h"
+#include "ov127/flyer_entries_for_index.h"
+#include "ov127/segment_image0_entries.h"
+#include "ov127/segment_image1_image3_entries.h"
+#include "ov127/segment_image2_entry.h"
+#include "ov127/segment_image4_image7_entries.h"
 
 extern const s32 gChainCountByLatestValue[10];
 

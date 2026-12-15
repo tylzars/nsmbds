@@ -18,8 +18,20 @@
 #include "code_0205a390.h"
 #include "code_02057b94.h"
 #include "code_02057ec0.h"
+#include "main/end_fade_process.h"
+#include "main/sub_oam_entries.h"
+#include "code_0204430c.h"
+#include "main/scene_hooks.h"
+#include "code_0206c648.h"
+#include "main/screen_oam.h"
+#include "ov130/mgvs_sound_ids.h"
+#include "ov127/data_ov127.h"
+
+class AnimationFile;
+class ModelFile;
 
 class Character;
+
 typedef void (Character::*CharacterFn)();
 
 class Character : public ContactTarget {
@@ -74,18 +86,46 @@ typedef struct StartEntry {
     /* 04 */ s32 mPosX;
     /* 08 */ s32 mVelocityXFactor;
 } StartEntry;
-extern const StartEntry gStartTable[][3];
 
+extern const StartEntry gStartTable[][3];
 extern const Vec3 gModelDrawScale;
 extern u32 gStartCount;
 extern s32 gCharacterFallsRemaining;
 extern s32 gUnreadResetValue;
 extern u16 gCurrentCameraIndex;
-extern NNSG3dResFileHeader **gAnimationTable[];
 
 void ResetCharactersAndSpeeds(s32 startCount, s32 startTableIndex);
 void HideIndicator();
 void ShowIndicator();
+
 BOOL IsEveryCharacterHidden();
+
 void StartLowerCharactersOffscreen();
 void PlaceCharactersFromStartTable();
+
+struct NNSG3dResFileHeader;
+
+extern NNSG3dResFileHeader **gAnimationTable[];
+extern s32 gStartVelocityXFactor;
+extern s32 gLaunchVelocityXPerPixel;
+extern u8 gIsIndicatorShown;
+extern u16 gIndicatorAngle;
+extern s32 gStartTableIndex;
+extern NNSG3dResFileHeader *gAlternateJumpAnimation;
+extern NNSG3dResFileHeader *gWjmpAnimation;
+extern s32 gCharacterTotal;
+extern NNSG3dResFileHeader *gJumpAnimation;
+extern NNSG3dResFileHeader *gStruggleAnimation;
+extern NNSG3dResFileHeader *gSdownAnimation;
+extern NNSG3dResFileHeader *gRollJumpAnimation;
+extern s32 gLaunchVelocityY;
+extern s32 gRequestLaunchVelocityY;
+extern s32 gMaxFallVelocityY;
+extern s32 gFallGravity;
+extern ModelFile gModelFile;
+extern AnimationFile gJumpAnimationFile;
+extern AnimationFile gAlternateJumpAnimationFile;
+extern AnimationFile gRollJumpAnimationFile;
+extern AnimationFile gWjmpAnimationFile;
+extern AnimationFile gSdownAnimationFile;
+extern AnimationFile gStruggleAnimationFile;

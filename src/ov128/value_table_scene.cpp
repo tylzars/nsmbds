@@ -25,6 +25,7 @@
 #include "main/unk_types.h"
 #include "ov127/matrix_entry.h"
 #include "ov130/unk_types.h"
+#include "ov130/window_fade.h"
 #include "registers.h"
 #include "code_02060d30.h"
 #include "code_02061d7c.h"

@@ -43,6 +43,7 @@
 #include "ov000/tile_contact_find.h"
 #include "ov000/tile_map_view_ov000.h"
 #include "ov010/unk_types.h"
+#include "ov010/countdown_timer.h"
 #include "itcm/tile_contact_itcm.h"
 #include "ov010/model_projectile.h"
 #include "ov010/transient.h"

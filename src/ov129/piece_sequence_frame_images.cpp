@@ -1,4 +1,6 @@
 #include "ov129/data_ov129.h"
+#include "ov129/decor_kind_sequence_tables.h"
+#include "ov129/piece_sequence_frame_images.h"
 
 s32 gPieceSequence0Frame0Image[3] = {0x1f480fc, 0x584d, 0x41f400e8};
 s32 gPieceSequence0Frame0ImageTail[7] = {0x540d, 0x41f900d6, 0x544e, -0x7e0fff23, 0x5409, -0x7e0fff12, -0xa777};

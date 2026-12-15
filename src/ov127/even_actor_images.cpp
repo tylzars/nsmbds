@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/even_actor_images.h"
 
 s32 gEvenActorImage1[4] = {-0x7e177f0c, 0x3017, -0x6ff77f0c, -0xcfe9};
 void *gEvenActorImages[5] = {gEvenActorImage0, gEvenActorImage1, gEvenActorImage2, gEvenActorImage3, gEvenActorImage4};

@@ -3,6 +3,36 @@
 #include "types.h"
 #include "autoload_2/vector.h"
 #include "main/file_slot.h"
+#include "ov127/mic_sampling.h"
+#include "ov127/unk_types.h"
+#include "ov127/scene.h"
+#include "ov127/dealer.h"
+#include "main/byte_exchange.h"
+#include "main/emitter_managers.h"
+#include "main/textured_strip.h"
+#include "code_0204f4e0.h"
+#include "code_0204e924.h"
+#include "code_0204430c.h"
+#include "main/slot_players.h"
+#include "main/second_startup_screen.h"
+#include "code_0204baf0.h"
+#include "ov130/model_render_default_scale.h"
+#include "main/plane_vector.h"
+#include "autoload_2/object_lists.h"
+#include "autoload_2/approach_target_values.h"
+#include "autoload_2/process_create_delete.h"
+#include "autoload_2/process_kinds.h"
+#include "itcm/irq_wake.h"
+#include "main/model_render.h"
+#include "code_0205339c.h"
+#include "main/frame_counter.h"
+#include "code_0205a390.h"
+#include "code_02057b94.h"
+#include "code_02057ec0.h"
+#include "ov130/mgvs_sound_ids.h"
+#include "ov127/data_ov127.h"
+
+class Vector;
 
 class MultiRibbon;
 
@@ -15,21 +45,13 @@ class MultiRibbon;
 typedef void (MultiRibbon::*MultiRibbonFn)();
 
 extern MultiRibbon *gMultiRibbonSlots[];
-
 extern s32 gMultiRibbonApplySmallPitchEnd;
-
 extern s32 gMultiRibbonApplySmallPitchCenter;
-
 extern s32 gMultiRibbonApplyCrossedPitchEnd;
-
 extern s32 gMultiRibbonApplyCrossedPitchCenter;
-
 extern s32 gMultiRibbonSetupCrossedPitchCenter;
-
 extern s32 gMultiRibbonSetupSmallPitchCenter;
-
 extern s32 gMultiRibbonSetupSmallPitchEnd;
-
 extern s32 gMultiRibbonSetupCrossedPitchEnd;
 
 struct TouchPoint;
@@ -87,7 +109,6 @@ public:
 class MultiRibbon;
 
 extern u16 gMultiRibbonTextureImage[512];
-
 extern u16 gMultiRibbonTexPlttColors[16];
 
 #define TOKEN_DIRECTION_MINUS_X_MINUS_Y 0
@@ -115,11 +136,21 @@ extern u16 gMultiRibbonTexPlttColors[16];
 #define TOKEN_SCENE_STATE_COUNT_DOWN_AFTER_END 3
 
 void DrawMultiRibbons(void);
-
 void AdvanceMultiRibbons(void);
-
 void ClearMultiRibbonStatusesAndCounts(s32 i);
-
 void InitMultiRibbons(MultiRibbon *slots, s32 count);
 
 MultiRibbon *TryAllocMultiRibbonFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint, s32 isMirrored);
+
+class MultiRibbonCharacter;
+
+extern const s32 gMultiRibbonGridWeights[16];
+extern const u16 gMultiRibbonDiffuseColors[];
+extern const u16 gMultiRibbonAmbientColors[];
+extern const u32 gMultiRibbonTextureCoords[];
+extern s32 gMultiRibbonSlotCount;
+extern s32 gMultiUnmirroredRibbonCount;
+extern s32 gMultiMirroredRibbonCount;
+extern u32 gMultiRibbonTextureOffset;
+extern u32 gMultiRibbonTexPlttOffset;
+extern MultiRibbonCharacter *gMultiRibbonTargets[5];

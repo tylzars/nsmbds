@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/touch_button_title_button_entries.h"
 
 OamSourceEntry *gButtonEntryLists[4] = {gTitleButtonUnpressedEntries, gTitleButtonPressedEntries,
                                         gNonTitleButtonUnpressedEntries, gNonTitleButtonPressedEntries};

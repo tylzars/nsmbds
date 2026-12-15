@@ -9,6 +9,7 @@
 #include "main/unk_types.h"
 #include "ov000/tile_map_view_display_layers.h"
 #include "ov008/unk_types.h"
+#include "ov008/scripted_cursor.h"
 #include "code_02061d7c.h"
 #include "code_02066e98.h"
 #include "main/file_ids.h"

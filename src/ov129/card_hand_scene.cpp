@@ -19,6 +19,7 @@
 #include "main/unk_types.h"
 #include "ov127/matrix_entry.h"
 #include "timing.h"
+#include "ov129/multi_scene_state_machine.h"
 
 s32 gCardHandSceneArchiveSlots[5] = {0x12, 0xe, 0xd, 0x21, 0x2f};
 KindTableRecord gCardHandSceneRecord = {{CreateCardHandScene, 0x176, 0x176}, 2, 6, gCardHandSceneArchiveSlots};

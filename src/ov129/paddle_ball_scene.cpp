@@ -1,5 +1,8 @@
 #include "autoload_2/sine_table.h"
 #include "ov129/data_ov129.h"
+#include "ov129/paddle_ball_scene_entries.h"
+#include "ov129/paddle_ball_shadow_entries.h"
+#include "ov129/paddle_ball_ball_images.h"
 #include "ov129/multi_dice_scene.h"
 #include "ov129/paddle_ball_scene.h"
 #include "types.h"
@@ -39,6 +42,8 @@
 #include "code_02066e64.h"
 #include "code_02067258.h"
 #include "ov127/data_ov127.h"
+#include "ov127/piece_image_entries.h"
+#include "ov127/piece_burst_entries.h"
 #include "fixed12.h"
 
 PaddleBallSceneVoidNoArgFn gBallGameStateFuncs[3] = {

@@ -19,6 +19,7 @@
 #include "ov128/value_table_scene.h"
 #include "ov128/unk_types.h"
 #include "ov130/unk_types.h"
+#include "ov130/window_fade.h"
 #include "ov128/oam_source_entries.h"
 #include "timing.h"
 

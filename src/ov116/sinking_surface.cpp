@@ -23,6 +23,7 @@
 #include "code_01ff9010.h"
 #include "code_02061d7c.h"
 #include "ov116/unk_types.h"
+#include "ov116/sinking_surface.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"
 #include "ov010/path_progress_tracker.h"
@@ -49,7 +50,6 @@
 #include "autoload_3/data_02085b10.h"
 #include "main/line_attachment.h"
 #include "code_02044cc8.h"
-#include "ov116/sinking_surface.h"
 
 Process *CreateSinkingSurface(void) {
     return new SinkingSurface;

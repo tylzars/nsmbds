@@ -6,10 +6,10 @@
 #include "code_02066e98.h"
 #include "code_02061d7c.h"
 #include "code_01ff9010.h"
-#include "ov091/unk_types.h"
-#include "autoload_2/process_create_delete.h"
 #include "ov091/sine_wave_surface.h"
 #include "types.h"
+#include "main/second_startup_screen.h"
+#include "autoload_2/process_create_delete.h"
 
 inline WaveSurface::~WaveSurface() {}
 

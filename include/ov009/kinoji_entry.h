@@ -1,7 +1,24 @@
 #pragma once
 
 #include "types.h"
-#include "ov009/unk_types.h"
+#include "main/emitter_managers.h"
+#include "main/textured_strip.h"
+#include "code_0204f4e0.h"
+#include "code_0204e924.h"
+#include "ov000/unk_types.h"
+#include "ov000/camera_process.h"
+#include "main/slot_players.h"
+#include "main/file_slot.h"
+#include "main/second_startup_screen.h"
+#include "main/model_render.h"
+#include "code_0205339c.h"
+#include "main/frame_counter.h"
+#include "code_0205a390.h"
+#include "code_02057b94.h"
+#include "ov011/unk_types.h"
+#include "code_02057ec0.h"
+#include "code_0204baf0.h"
+#include "code_0206f3bc.h"
 
 class Kinoji;
 
@@ -11,10 +28,6 @@ extern ProcessKindRecord gKinojiRecord;
 
 class Process;
 
-extern KinojiEntryFn gKinojiEntryStateHandlers[];
-
-extern const KinojiEntryTableRow gKinojiEntryTable[];
-
 BOOL LoadKinojiFiles(void);
 
 void ResetTitleKinoji(Kinoji *kinoji);
@@ -22,5 +35,75 @@ void ResetTitleKinoji(Kinoji *kinoji);
 Process *CreateKinoji(void);
 
 void AddCosineScaledToValue(s32 *value, s32 factor, s16 angle);
-
 void AddSineScaledToValue(s32 *value, s32 factor, s16 angle);
+
+class KinojiEntry;
+
+class Kinoji;
+
+extern Kinoji *gKinoji;
+
+typedef void (KinojiEntry::*KinojiEntryFn)();
+
+extern KinojiEntryFn gKinojiEntryStateHandlers[];
+
+typedef struct KinojiEntryTableRow {
+    /* 00 */ u8 mStartX;
+    /* 01 */ u8 pad_01;
+    /* 02 */ s16 mStartY;
+    /* 04 */ u8 mTargetX;
+    /* 05 */ u8 pad_05;
+    /* 06 */ s16 mLandingY;
+    /* 08 */ s8 mSpeedPercent;
+    /* 09 */ u8 pad_09;
+} KinojiEntryTableRow;
+
+extern const KinojiEntryTableRow gKinojiEntryTable[];
+
+#define KINOJI_ENTRY_MOTION_KIND_VERTICAL_ONLY 0
+
+#define KINOJI_ENTRY_MOTION_KIND_COSINE_X 1
+
+#define KINOJI_ENTRY_MOTION_KIND_SINE_X_COSINE_Y 2
+
+#define KINOJI_ENTRY_MOTION_KIND_SINE_X 3
+
+#define KINOJI_ENTRY_MOTION_KIND_SINE_X_THEN_SWAY 4
+
+#define KINOJI_ENTRY_MOTION_KIND_TOWARD_POINT 5
+
+class KinojiEntry {
+public:
+    KinojiEntry();
+    ~KinojiEntry();
+    void InitFromTable(s32 tableIndex);
+    void ClampPosYToArea();
+    void ClampPosX();
+    void StartRandomMotion(s32 motionKind, s32 otherMotionKind, s32 linearCoefficient, u8 pickDirection);
+    void StartMotion(s32 motionKind, s32 linearCoefficient);
+    BOOL AdvanceVerticalMotion();
+    s16 ComputeAngleToPoint(Vector *fromPoint, Vector *toPoint);
+    void AdvanceTowardPoint();
+    void AdvanceRandomMotion();
+    void AdvanceJumpToTarget();
+    void StartJumpAfterFrames();
+    void AdvanceState();
+
+    /* 00 */ u8 mState;
+    /* 01 */ u8 mTableIndex;
+    /* 02 */ u16 mWaitLimit;
+    /* 04 */ s16 mAngle;
+    /* 06 */ s16 mAngleZ;
+    /* 08 */ s16 mAngleZTarget;
+    /* 0a */ s16 mTargetAngle;
+    /* 0c */ u8 mMotionKind;
+    /* 0d */ s8 mDirectionSign;
+    /* 0e */ u8 pad_0e[2];
+    /* 10 */ s32 mWaitFrames;
+    /* 14 */ s32 mMotionFrames;
+    /* 18 */ s32 mScale;
+    /* 1c */ s32 mMotionLinearCoefficient;
+    /* 20 */ s32 mLandingY;
+    /* 24 */ s32 mMotionQuadraticCoefficient;
+    /* 28 */ Vector mPos;
+};

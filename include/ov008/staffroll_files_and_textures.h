@@ -1,19 +1,24 @@
 #pragma once
 
 #include "types.h"
+#include "ov000/unk_types.h"
+#include "main/second_startup_screen.h"
+#include "main/file_slot.h"
+#include "main/slot_players.h"
+#include "main/model_render.h"
+#include "code_0205339c.h"
+#include "main/frame_counter.h"
+#include "code_0205a390.h"
+#include "code_02057b94.h"
 
 BOOL LoadStaffrollAndEndFiles(void);
 
 void DrawChoicePanelByState(void);
-
 void AdvanceFadeAndSelectionState(void);
-
 void FreeMessageFile(void);
-
 void InitStateAndLoadObjFiles(void);
 
 s32 ComputeFirstFlaggedTextureEntry(void);
-
 s32 ComputeNextFlaggedTextureEntry(s16 previousIndex);
 
 u8 ComputeFlaggedEntryParity(s16 rowIndex);
@@ -24,7 +29,6 @@ void UploadModelTextureAndPalette(NNSG3dResMdl *model, const char *materialName,
                                   u8 *plttData, s32 plttSize);
 
 void DrawQuadWithModelTexture(s32 zTranslation, NNSG3dResMdl *model, u32 textureOffset, u32 paletteOffset);
-
 void StartChoicePanelAndSetProgressFlag(void);
 
 class Process;
@@ -44,35 +48,24 @@ typedef struct QueuedUpload {
 } QueuedUpload;
 
 extern s32 gFadeTimer;
-
 extern ChoicePanel gOptionChoicePanel;
 
 s32 GetMaterialIndexByName(NNSG3dResMdl *model, const char *name);
-
 s32 GetDictionaryIndexByName(NNSG3dResDict *dict, const u8 *name);
 
 void UploadTexturePalette(const void *src, u32 offset, u32 size);
-
 void UploadTexture(const void *src, u32 offset, u32 size);
 
 BOOL IsTextureEntryFlagged(s32 rowIndex);
 
 void SetTextureEntryFlag(s32 rowIndex, s32 isSet);
-
 void SetTextureEntryFlagOn(s32 rowIndex);
-
 void SetTextureCountAndFrameCount(s32 count);
-
 void RefreshTextureCountsFromFlags(void);
-
 void CreateLinesCanvasWithLayout(s32 layoutId, s32 useOptionsLayout);
-
 void StartLinesWithTimer(void);
-
 void StartLinesWithTimerAndFlag(void);
-
 void StartOptionsWithSecondSelected(void);
-
 void StartOptionsWithFirstSelected(void);
 
 BOOL LoadEndKpjrFiles(void);
@@ -82,3 +75,21 @@ BOOL LoadEndKpFiles(void);
 BOOL LoadStaffrollFiles(void);
 
 Process *CreateStaffrollAndEnd(void);
+
+extern u8 gSelectedOptionIndex;
+
+#define CHOICE_PANEL_STATE_FADE_IN_UNTIL_TIMER 4
+
+#define CHOICE_PANEL_STATE_OPTIONS_STARTED_WITH_FIRST_SELECTED 5
+
+#define CHOICE_PANEL_STATE_OPTIONS_STARTED_WITH_SECOND_SELECTED 6
+
+#define CHOICE_PANEL_STATE_LINES_UNTIL_TIMER_WRITE_SLOT 7
+
+#define CHOICE_PANEL_STATE_LINES_UNTIL_TIMER_AND_PRESS 8
+
+#define CHOICE_PANEL_STATE_FADE_OUT_REQUESTED 9
+
+extern u8 gChoicePanelState;
+extern s32 gChoicePanelTimer;
+extern void *gMessageFileBlock;

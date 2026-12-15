@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/climb_follower_burst_images.h"
 
 s32 gFollowerBurstImage0[2] = {0x41f800f8, -0xfe33};
 s32 gFollowerBurstImage1[2] = {0x41f800f8, -0xfe2f};

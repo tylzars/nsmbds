@@ -1,4 +1,5 @@
 #include "ov129/data_ov129.h"
+#include "ov129/paddle_ball_shadow_entries.h"
 #include "ov129/unk_types.h"
 
 void *gShadowEntry = gShadowEntryArray;

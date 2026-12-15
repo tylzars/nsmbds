@@ -1,5 +1,4 @@
 #pragma once
-
 #include "types.h"
 #include "ov000/reactive_object.h"
 #include "ov000/tile_contact_find.h"
@@ -17,52 +16,10 @@
 #include "main/file_slot.h"
 #include "ov000/unk_types.h"
 #include "ov010/unk_types.h"
-
-class WPileQuad {
-public:
-    void DrawWithHeight(Vector *position, s32 height);
-    void InitTextureParams();
-    BOOL TryLocateWPileTexture();
-
-    /* 00 */ TextureHolder mWPileNsbtx;
-    /* 08 */ TextureParams mTextureParams;
-};
-
-class WanwanAnchor;
-typedef BOOL (WanwanAnchor::*WanwanAnchorFn)(s32);
-
-class WanwanAnchor : public ReactiveObject {
-public:
-    virtual ~WanwanAnchor() {}
-    virtual s32 TryInitOnCreate();
-    virtual s32 Release();
-    virtual s32 DrawObject();
-    virtual BOOL TryCreateModelsOrLocateTexture();
-    virtual BOOL AdvanceNormalState();
-    BOOL AdvanceSinkToTarget(s32 argument);
-    BOOL AdvanceUntilGroundPounded(s32 argument);
-    void RefreshBoundsFromHeight();
-    s32 ComputeGroundPoundLevel();
-    void StartWanwansMovingAway();
-    void RequestEndWanwans();
-    void CreateWanwans(s32 count);
-    void AdvanceCurrentFunc(s32 argument);
-    BOOL SetCurrentFunc(WanwanAnchorFn newFunc, s32 argument);
-
-    /* 3f4 */ Bounds mBounds;
-    /* 460 */ WPileQuad mQuad;
-    /* 470 */ s32 mWanwanId;
-    /* 474 */ s32 mWanwanCount;
-    /* 478 */ WanwanAnchorFn mCurrentFunc;
-    /* 480 */ s32 mHeight;
-    /* 484 */ s32 mTargetHeight;
-    /* 488 */ s8 mCurrentFuncStep;
-    /* 489 */ u8 mSinkCount;
-    /* 48a */ u8 mReleaseKind;
-    /* 48b */ u8 mIsGiantGroundPound;
-};
+#include "ov010/rotated_strip.h"
 
 class ChainLink;
+
 typedef void (ChainLink::*ChainLinkFn)();
 
 class ChainLink {
@@ -84,6 +41,7 @@ public:
 };
 
 class WanwanChain;
+
 typedef void (WanwanChain::*WanwanChainFn)(Vector *);
 
 class WanwanChain {
@@ -119,10 +77,8 @@ public:
     /* 3cf */ u8 pad_3cf[1];
 };
 
-extern const s32 gChainLinkScale;
-extern const s32 gChainTrailOffsetY;
-
 class Wanwan;
+
 typedef BOOL (Wanwan::*WanwanFn)(s32);
 
 class Collider;

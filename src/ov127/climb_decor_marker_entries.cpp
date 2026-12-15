@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/climb_decor_marker_entries.h"
 
 void *gDecorEntriesPointer = gDecorEntries;
 s32 gMarkerTable4Entries[2] = {0x41f800f8, -0x7daa};

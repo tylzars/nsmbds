@@ -7,6 +7,30 @@
 #include "autoload_2/process_create_delete.h"
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
+#include "ov127/mic_sampling.h"
+#include "main/file_slot.h"
+#include "ov127/unk_types.h"
+#include "ov127/scene.h"
+#include "ov127/dealer.h"
+#include "main/byte_exchange.h"
+#include "main/emitter_managers.h"
+#include "main/textured_strip.h"
+#include "code_0204f4e0.h"
+#include "code_0204e924.h"
+#include "code_0204430c.h"
+#include "main/slot_players.h"
+#include "main/second_startup_screen.h"
+#include "code_0204baf0.h"
+#include "ov130/model_render_default_scale.h"
+#include "main/model_render.h"
+#include "code_0205339c.h"
+#include "main/frame_counter.h"
+#include "code_0205a390.h"
+#include "code_02057b94.h"
+#include "code_02057ec0.h"
+#include "ov130/mgvs_sound_ids.h"
+#include "ov127/data_ov127.h"
+#include "code_02067510.h"
 
 class LiveItemStartRecord {
 public:
@@ -122,4 +146,13 @@ public:
 extern PlayerCounter *gPlayerCounters[];
 
 PlaneVector ComputeTallyPosOfPlayer(s32 playerIndex);
+
 PlaneVector ComputeAmountPosOfPlayer(s32 playerIndex);
+
+class LivePool;
+
+extern LivePool *gLivePool;
+extern s32 gTallyTotal;
+extern s32 gIsWinnerByPlayer[];
+extern s32 gHighestTally;
+extern s32 gConfirmedCount;

@@ -7,6 +7,7 @@
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
 #include "ov121/unk_types.h"
+#include "ov121/iron_ball.h"
 
 Process *CreateIronBallStarter(void) {
     return new IronBallStarter;

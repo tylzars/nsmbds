@@ -2,6 +2,7 @@
 #include "ov010/model_projectile.h"
 #include "ov010/model_projectile_third_kind_model.h"
 #include "ov010/unk_types.h"
+#include "ov010/boomerang_kind_model.h"
 #include "types.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"

@@ -6,6 +6,7 @@
 #include "main/file_slot.h"
 #include "main/halt_screen_and_irq_wait.h"
 #include "ov079/unk_types.h"
+#include "ov079/moray_part_collider_params.h"
 #include "main/sound_requests.h"
 #include "main/file_slot_loading.h"
 #include "main/rect_records.h"

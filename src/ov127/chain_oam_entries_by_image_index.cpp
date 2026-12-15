@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/chain_oam_entries_by_image_index.h"
 
 s32 gOamEntryOfImageIndex0[2] = {-0x7e0fff10, -0xcefc};
 s32 gOamEntryOfImageIndex1[2] = {0x41f800f8, -0xcfa2};

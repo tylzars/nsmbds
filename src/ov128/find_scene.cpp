@@ -49,6 +49,8 @@
 #include "code_01ffa438.h"
 #include "ov128/oam_source_entries.h"
 #include "fixed12.h"
+#include "ov127/curtain_entries.h"
+#include "ov127/entries_by_kind_and_rising_gain_entries.h"
 
 enum {
     HANDLER_ENTER_MOVEMENT_BY_PATTERN,

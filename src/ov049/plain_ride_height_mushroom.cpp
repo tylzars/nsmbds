@@ -1,5 +1,6 @@
 #include "ov049/plain_ride_height_drawer.h"
 #include "ov049/unk_types.h"
+#include "ov049/plain_ride_height_mushroom.h"
 #include "ov000/reactive_object.h"
 #include "autoload_2/process_create_delete.h"
 #include "types.h"
@@ -17,7 +18,6 @@
 #include "code_02061d7c.h"
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
-#include "ov049/plain_ride_height_mushroom.h"
 
 // Not read. An 8-byte object defined before every other object of this file gives its member-pointer
 // constants their order; the values are made up.

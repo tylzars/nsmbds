@@ -11,6 +11,7 @@
 #include "main/sub_oam_entries.h"
 #include "code_0204430c.h"
 #include "ov100/unk_types.h"
+#include "ov100/lift.h"
 #include "ov011/slot_player_state.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"

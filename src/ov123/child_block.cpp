@@ -36,6 +36,7 @@
 #include "autoload_2/vector_arithmetic.h"
 #include "code_01ffef50.h"
 #include "ov123/unk_types.h"
+#include "ov123/child_block_parent.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"
 #include "ov010/path_progress_tracker.h"

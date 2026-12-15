@@ -1,9 +1,9 @@
 #pragma once
-
 #include "types.h"
 #include "ov127/mic_sampling.h"
 #include "main/file_slot.h"
 #include "ov127/unk_types.h"
+#include "ov127/scene.h"
 #include "ov127/dealer.h"
 #include "main/byte_exchange.h"
 #include "main/emitter_managers.h"
@@ -31,24 +31,15 @@
 #include "ov127/data_ov127.h"
 
 extern s32 gFallOutsRemainingBySide[2];
-
-extern const s32 gMultiRibbonGridWeights[16];
-extern const u16 gMultiRibbonDiffuseColors[];
-extern const u16 gMultiRibbonAmbientColors[];
-extern const u32 gMultiRibbonTextureCoords[];
-
 extern void *gLocalMarkerEntries[];
-
 extern void *gRankEntries[];
-
-extern const s32 gRankRowLayoutYByCount[];
-
 extern const Vec3 gObjectDrawScale;
 
 typedef struct EntryListPair {
     /* 00 */ void *mFirstEntries;
     /* 04 */ void *mSecondEntries;
 } EntryListPair;
+
 extern EntryListPair gEntryListPair;
 
 typedef struct EntryListTriple {
@@ -56,15 +47,15 @@ typedef struct EntryListTriple {
     /* 04 */ void *mSecondEntries;
     /* 08 */ void *mThirdEntries;
 } EntryListTriple;
+
 extern EntryListTriple gEntryListTriple;
 
 class LiveScene;
-extern LiveScene *gLiveScene;
 
 class LivePool;
-extern LivePool *gLivePool;
 
 #include "ov130/animation_file.h"
+#include "ov129/rank_rows.h"
 
 extern AnimationFile gCharacterJumpAnmFile;
 extern ModelFile gModelFileForFirstPlayer;
@@ -76,24 +67,8 @@ extern ModelFile gModelFileForOtherPlayers;
 extern AnimationFile gCharacterStruggleAnmFile;
 extern AnimationFile gCharacterFirejmpAnmFile;
 
-extern u64 gDeckRefillMask;
-
-extern u64 gDeckAvailableMask;
-
-extern AnimationFile gWinnerAnmFile;
-extern AnimationFile gLoserFirstAnmFile;
-extern AnimationFile gLoserSecondAnmFile;
-extern AnimationFile gStruckAnmFile;
-extern ModelFile gMissileModelFile;
-extern AnimationFile gLoserThirdAnmFile;
-extern AnimationFile gRunAnmFile;
-extern ModelFile gBodyModelFile;
-extern AnimationFile gHeadAnmFile;
-extern AnimationFile gStandAnmFile;
-extern ModelFile gHeadModelFile;
-extern AnimationFile gThrowAnmFile;
-
 class MultiSceneStateMachine;
+
 typedef void (MultiSceneStateMachine::*MultiSceneStateMachineFn)();
 
 class MultiSceneStateMachine {
@@ -314,25 +289,6 @@ class RankRows;
 
 typedef void (RankRows::*RankRowsFn)();
 
-struct RankRow {
-    /* 00 */ s32 mValue;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mSecondValue;
-    /* 10 */ u16 mPosX;
-    /* 12 */ u16 mPosY;
-    /* 14 */ u8 mUnk_14;
-    /* 15 */ u8 mIsShown;
-    /* 16 */ u8 pad_16[0x1];
-    /* 17 */ u8 mRank;
-    /* 18 */ s8 mDrawMode;
-    /* 19 */ u8 mGlyphBase;
-    /* 1a */ s8 mDrawArg;
-    /* 1b */ u8 mAlignment;
-    /* 1c */ u8 mHasSecondValue;
-    /* 1d */ u8 pad_1d[0x3];
-};
-
 class RankRows {
 public:
     void AdvanceBlinkLocalRow();
@@ -365,32 +321,48 @@ public:
 };
 
 #define MULTI_CLIMB_STATE_START_COUNTDOWN_AND_LOCAL_MARKER 0
+
 #define MULTI_CLIMB_STATE_COUNTDOWN_THEN_START_RUN 1
+
 #define MULTI_CLIMB_STATE_ENTER_END_STATE_OR_ADVANCE_RUN 2
+
 #define MULTI_CLIMB_STATE_COUNTER_THEN_SHOW_RANK_MESSAGE 3
 
 #define MULTI_PLAYER_STATE_MIC_FLY_UNTIL_TOP 1
+
 #define MULTI_PLAYER_STATE_RISE_THEN_STAND_AT_TOP 2
+
 #define MULTI_PLAYER_STATE_ENTER_FLY_STATE_WHEN_HURT_IMAGES_END 3
+
 #define MULTI_PLAYER_STATE_FALL_UNTIL_GROUND 4
+
 #define MULTI_PLAYER_STATE_TIMER_THEN_SET_CRASH_END_IMAGES 5
 
 #define MULTI_FOLLOWER_STATE_ENTER_MIC_STATE_OR_ADVANCE_OFFSETS 1
+
 #define MULTI_FOLLOWER_STATE_MIC_STATE_STEPS 2
+
 // MultiPlayer.mFollowerStep in AdvanceMicStateSteps: raise the offset by the mic velocity until it passes the target.
 #define MULTI_FOLLOWER_MIC_STEP_RAISE_FIRST 0
+
 // MultiPlayer.mFollowerStep in AdvanceMicStateSteps: count the hold timer down, then lower the offset.
 #define MULTI_FOLLOWER_MIC_STEP_HOLD_THEN_LOWER 1
+
 // MultiPlayer.mFollowerStep in AdvanceMicStateSteps: raise the offset again until it passes the target.
 #define MULTI_FOLLOWER_MIC_STEP_RAISE_SECOND 2
 
 #define MULTI_OBSTACLE_STATE_TIMER_THEN_ENTER_MOVE_STATE 0
+
 #define MULTI_OBSTACLE_STATE_MOVE_TO_SIDE_EDGE 1
+
 #define MULTI_OBSTACLE_STATE_ORBIT 3
 
 class MultiClimbScene;
+
 typedef void (MultiClimbScene::*MultiClimbSceneIndexFn)(s32);
+
 typedef void (MultiClimbScene::*MultiClimbSceneVoidNoArgFn)();
+
 typedef void (MultiClimbScene::*MultiClimbSceneVoidS32S32ArgFn)(s32, s32);
 
 class MultiClimbScene : public LiveScene {
@@ -547,12 +519,19 @@ typedef struct ZoneTileBlock {
 } ZoneTileBlock;
 
 #define MULTI_ZONE_PIECE_STATE_DRAG_UNTIL_RELEASE 2
+
 #define MULTI_ZONE_PIECE_STATE_TIMER_THEN_START_REMOVAL 3
+
 #define MULTI_ZONE_PIECE_STATE_HOLD_ON_REMOVAL 4
+
 #define MULTI_ZONE_PIECE_STATE_MOVE_IN_ZONE 5
+
 #define MULTI_ZONE_PIECE_STATE_BY_STEP 6
+
 #define MULTI_ZONE_ENTRANCE_ACTOR_STATE_FRAME_UP_HELD 2
+
 #define MULTI_ZONE_PIECE_IMAGE_GROUP_EXPIRING 2
+
 #define MULTI_ZONE_PIECE_IMAGE_GROUP_REMOVAL 3
 
 typedef struct MultiZonePiece {
@@ -597,7 +576,9 @@ typedef struct MultiEntranceActor {
 } MultiEntranceActor;
 
 class MultiPieceZoneScene;
+
 typedef void (MultiPieceZoneScene::*MultiPieceZoneSceneIndexFn)(s32);
+
 typedef void (MultiPieceZoneScene::*MultiPieceZoneSceneVoidNoArgFn)();
 
 class MultiPieceZoneScene : public LiveScene {
@@ -683,7 +664,9 @@ extern MultiPieceZoneSceneVoidNoArgFn gPieceGameStateFuncs[];
 extern u8 *gSideZeroImageIndices[];
 extern u8 *gSideOneImageIndices[];
 extern void *gPieceImageTable[];
+
 BOOL SetLowMusicTargetBigStepFlagOn(void);
+
 extern MultiPieceZoneSceneIndexFn gZoneTileBlockStateFuncs[];
 extern MultiPieceZoneSceneIndexFn gEntranceActorStateFuncs[];
 extern MultiPieceZoneSceneIndexFn gPieceStepFuncs[];
@@ -766,12 +749,17 @@ typedef struct TileCycle {
 } TileCycle;
 
 #define PADDLE_BALL_SCENE_STATE_ENDED 2
+
 #define PADDLE_BALL_STATE_MOVE_AND_LAND 1
+
 #define PADDLE_BALL_STATE_HOLD 3
+
 #define PADDLE_BALL_STATE_BY_STEP 4
 
 class PaddleBallScene;
+
 typedef void (PaddleBallScene::*PaddleBallSceneVoidNoArgFn)();
+
 typedef void (PaddleBallScene::*PaddleBallSceneIndexFn)(s32);
 
 class PaddleBallScene : public LiveScene {
@@ -866,7 +854,6 @@ extern u8 *gSecondSetImageIndices[];
 extern u8 *gFirstSetImageIndices[];
 extern u8 *gBallImageFrameCountsByGroup[];
 extern u8 gBallImageCountByGroup[];
-
 extern MultiClimbSceneVoidNoArgFn gMultiClimbStateAdvanceFuncs[];
 extern MultiClimbSceneIndexFn gMultiPlayerStateAdvanceFuncs[];
 extern u8 *gMultiPlayerSequenceImages[];
@@ -875,12 +862,18 @@ extern const u16 gMultiLayerMapOffsets[];
 extern const u8 gZoneTileBlockSecondRowCounts[];
 extern const u16 *gZoneTileBlockTiles[];
 extern const u16 gZoneTileBlockFrameCounts[];
+
 u16 CopyMicSamples(void);
+
 void StopMicSampling(void);
+
 BOOL IsMicSampleAnalysisActive(void);
+
 void StopMicSampleAnalysis(void);
 void WriteMicAmpGain(u32 gain);
+
 u32 StartMicSampling(void);
+
 void InitMicHardware(void);
 void InitMicSampleAnalysisFromState(void);
 void SetMicLimitLevel(u8 limitLevel);
@@ -897,33 +890,48 @@ extern const s32 gMultiObstacleOrbitStartOffsetX[];
 extern const s32 gMultiObstacleOrbitStartOffsetY[];
 extern const u16 gMultiObstacleOrbitStartAngles[];
 extern const u8 gMultiObstacleOrbitStartDirections[];
+
 void SetButtonShownByKind(s32 kind, u8 shownValue);
 
 class PlayerDice;
 
 #define MULTI_DIE_STATE_SETTLE_AT_HOME_UNTIL_TAPPED 2
+
 #define MULTI_DIE_STATE_RAISED_UNTIL_CONFIRMED 3
+
 // Result of MultiDie.ComputeRepeatKindAndTopValues when no value is shown on two dice.
 #define MULTI_DIE_REPEAT_KIND_NONE 0
+
 // Result of MultiDie.ComputeRepeatKindAndTopValues when the most common value is shown on two dice and no second value
 // is.
 #define MULTI_DIE_REPEAT_KIND_ONE_PAIR 1
+
 // Result of MultiDie.ComputeRepeatKindAndTopValues when two different values are each shown on two dice.
 #define MULTI_DIE_REPEAT_KIND_TWO_PAIRS 2
+
 // Result of MultiDie.ComputeRepeatKindAndTopValues when one value is shown on three dice and no second value is shown
 // on two.
 #define MULTI_DIE_REPEAT_KIND_THREE_EQUAL 3
+
 // Result of MultiDie.ComputeRepeatKindAndTopValues when one value is shown on three dice and another on two.
 #define MULTI_DIE_REPEAT_KIND_THREE_AND_PAIR 4
+
 // Result of MultiDie.ComputeRepeatKindAndTopValues when one value is shown on four dice.
 #define MULTI_DIE_REPEAT_KIND_FOUR_EQUAL 5
+
 // Result of MultiDie.ComputeRepeatKindAndTopValues when one value is shown on all five dice.
 #define MULTI_DIE_REPEAT_KIND_FIVE_EQUAL 6
+
 #define MULTI_DIE_STATE_MOVE_OFFSCREEN_AND_REPLACE 4
+
 #define MULTI_DIE_STATE_RETURN_TO_HOME_THEN_SETTLE 5
+
 #define MULTI_DIE_STATE_REPLACED_OFFSCREEN 6
+
 #define MULTI_DIE_STATE_MOVE_TO_TARGET_COLUMN 7
+
 #define MULTI_DIE_STATE_MOVE_TO_ROW_Y 9
+
 #define MULTI_DIE_STATE_TIMER_THEN_MOVE_TO_TARGET_X 10
 
 class MultiDie {
@@ -961,16 +969,7 @@ public:
     /* 47 */ u8 mIsRepeated;
 };
 
-
 class PlayerPieces;
-
-#define MULTI_PIECE_SLOT_COUNT 20
-
-#define MULTI_PIECE_STATE_IN_SLOT 2
-#define MULTI_PIECE_STATE_TOUCHED 3
-#define MULTI_PIECE_STATE_MOVE_TO_SLOT 4
-#define MULTI_PIECE_STATE_TIMER_THEN_APPROACH_NEGATIVE_X 5
-#define MULTI_PIECE_STATE_FLY_TO_RESERVE_THEN_ADD 6
 
 class MultiPiece {
 public:
@@ -1001,9 +1000,10 @@ public:
     /* 3f */ u8 mIsOpponent;
 };
 
-
 class Missile;
+
 class Supply;
+
 typedef void (Supply::*SupplyFn)();
 
 struct ScreenPoint {
@@ -1100,6 +1100,7 @@ public:
 };
 
 class Thrower;
+
 typedef void (Thrower::*ThrowerFn)();
 
 class Thrower : public MissileTarget {
@@ -1156,154 +1157,66 @@ public:
 
 class MultiDropBinScene;
 
-extern s32 gTimerKindX;
-
-extern s32 gTimerKindY;
-
-extern s32 gFirstKindY;
-
-extern s32 gKindLayer;
-
-extern s32 gSecondKindX;
-
-extern s32 gThirdKindX;
-
-extern s32 gSecondKindY;
-
-extern s32 gFirstKindX;
-
-extern s32 gThirdKindY;
-
 extern s32 gCharacterGravityPerScale;
-
 extern s32 gBottomScreenY;
-
 extern s32 gCharacterLaunchVelocityXPerPixel;
-
-extern s32 gCurrentBannerId;
-
-extern s32 gScreenOffset;
-
-extern Camera *gCurrentCamera;
-extern Camera *gFirstCamera;
-extern Camera *gSecondCamera;
-
-extern s32 gSeqStartedLatch;
-
-extern s32 gTallyTotal;
-
-extern s32 gIsWinnerByPlayer[];
-
 extern u8 gIsEnding;
-
 extern u8 gLaunchAtBottom;
-
 extern u8 gIsCharacterIndicatorShown;
-
 extern u16 gCharacterIndicatorAngle;
-
 extern MultiCharacter *gCharacters;
-
 extern NNSG3dResFileHeader *gCharacterStruggleAnm;
-
 extern s32 *gIndicator;
-
 extern void (*gFallOutCallback)(MultiCharacter *character);
-
 extern NNSG3dResFileHeader *gCharacterJumpAnm;
-
 extern NNSG3dResFileHeader *gCharacterRollJumpAnm;
-
 extern NNSG3dResFileHeader *gCharacter2jmp1Anm;
-
 extern NNSG3dResFileHeader *gCharacterWjmpAnm;
-
 extern NNSG3dResFileHeader *gCharacterSdownAnm;
-
 extern NNSG3dResFileHeader *gCharacterFirejmpAnm;
-
 extern void (*gContactCallback)(MultiCharacter *upperCharacter, MultiCharacter *lowerCharacter);
-
 extern NNSG3dResFileHeader *gMultiRibbonUnreadLastAnimation;
-
 extern NNSG3dResFileHeader *gObjectWjmpAnmHeader;
-
 extern NNSG3dResFileHeader *gObjectFallOutAnmHeader;
-
 extern NNSG3dResFileHeader *gObject2jmp1AnmHeader;
-
 extern NNSG3dResFileHeader *gMultiRibbonUnreadJmpedAnimation;
-
 extern NNSG3dResFileHeader *gObjectRisingAnmHeader;
 
 class MultiRibbonCharacter;
+
 extern MultiRibbonCharacter *gObjectArray;
-
 extern NNSG3dResFileHeader *gObjectJumpAnmHeader;
-
 extern NNSG3dResFileHeader *gMultiRibbonUnreadAnimation;
-
 extern s32 gUnreadIsLaunchStarted;
-
 extern s32 gNextLaunchSide;
-
-extern s32 gMultiRibbonSlotCount;
-
-extern s32 gMultiUnmirroredRibbonCount;
-
-extern s32 gMultiMirroredRibbonCount;
-
 extern s16 gMultiSharedAppearanceCount;
 
 #define MULTI_MOVE_KIND_AT_ALTERNATING_SIDE 0
+
 #define MULTI_MOVE_KIND_ROW_WITH_RANDOM_TARGET_ANGLE 1
+
 #define MULTI_MOVE_KIND_RANDOM_POSITIONS 2
+
 #define MULTI_MOVE_KIND_THREE_COLUMN_GRID 3
 
 extern s16 gMultiMoveKind;
-
-extern s32 gMultiPiecesPerKind;
-
-extern s32 gMultiKindCount;
-
 extern u8 gIsSwitchSoundStarted;
-
-extern Thrower *gPlayers;
-
-extern s32 gPlayerCount;
-
-extern s32 gMissileCount;
-
-extern Supply *gSupplies;
-
-extern s32 gModelTexPltt;
-
-extern Missile *gMissiles;
-
-extern s32 gIsHintActive;
-
-extern s32 gSupplyCount;
-
-extern MissileTarget *gTargetListHead;
-
 extern s32 gCharacterRequestLaunchVelocityY;
-
 extern s32 gCharacterMaxFallVelocityY;
-
 extern s32 gCharacterLaunchVelocityY;
-
 extern s32 gCharacterGravity;
-
 extern s32 gUnreadCharacterScaleRootProduct;
-
 extern s32 gAppearPosY;
-
 extern s32 gMultiChainCount;
 
 class MultiChain;
+
 typedef void (MultiChain::*MultiChainFn)();
+
 class MultiChainScene;
+
 typedef void (MultiChainScene::*MultiChainSceneFn)();
+
 extern void *gRiseSwayMarkerEntries[];
 extern void *gIconEntryLists[];
 extern const s16 gMultiMoveKindByLatestValue[];
@@ -1313,26 +1226,16 @@ extern u16 gMultiSharedAppearanceBits;
 extern u16 gMultiSharedAppearanceIndices[];
 extern u16 gMultiAppearanceByIndex[];
 extern void *gMultiSegmentImages[];
+
 struct OamRecord;
 
 extern void *gObjPlttFile;
-
 extern void *gObjCharsFile;
-
-extern s32 gHighestTally;
-
-extern s32 gConfirmedCount;
-
 extern s32 gCharacterCount;
-
 extern s32 gCharacterOffscreenCount;
-
 extern s32 gObjectCountLimit;
-
 extern s32 gObjectCount;
-
 extern s32 gUnreadFallOutCounter;
-
 extern AnimationFile gObjectWjmpAnmFile;
 extern AnimationFile gObject2jmp2AnmFile;
 extern AnimationFile gObjectJmpedAnmFile;
@@ -1342,36 +1245,12 @@ extern AnimationFile gObjectJumpAnmFile;
 extern AnimationFile gObjectFallOutAnmFile;
 extern AnimationFile gObjectRisingAnmFile;
 extern ModelFile gObjectModelFile;
-
-extern u32 gMultiRibbonTextureOffset;
-
-extern u32 gMultiRibbonTexPlttOffset;
-
-extern MultiRibbonCharacter *gMultiRibbonTargets[5];
-
 extern s32 gPlayerOrderIndex;
-
-extern s32 gActedPlayerCount;
-
-extern s32 gPlayerOrderOffset;
-
-extern s32 gMultiPenaltyTouchCount;
 extern void *gMultiPieceImages[];
-extern u16 gMultiPieceImageIndices[];
-
-extern const s32 *gTeamRow;
-
-extern Vec3 gTeamStartPositions[];
-
 extern void *gMultiBallEntryLists[];
-extern const Vec3 gPlayerModelScale;
-extern const u16 gShadowVertices[];
-
-extern s32 gPlayerOrder[4];
 extern void *gSelectedLevelEntries[];
 extern void *gCardImageEntryLists[];
 extern void *gMultiDigitGlyphEntryLists[];
-extern const u8 gEightSoundIdOffsets[];
 extern u16 gCurrentCameraIndex;
 
 void ResetVramAllocators(void);
@@ -1385,19 +1264,24 @@ void DisableAllVramBanks(void);
 void ClearBgScrolls(void);
 void ResetButtonsParticlesAndTileSlots(void);
 void DrawEntryOnScreenWithNullMatrix(void *entry, s32 column, s32 row, s32 screen, s32 priority);
+
 OamRecord *DrawScaledEntryByRow(void *entry, s32 column, s32 row, s32 paletteBank, s32 priority, s32 scale, u16 angle);
+
 void AddOamEntriesToSecondList(void *entries, s32 anchorColumn, s32 anchorRow);
 void AddOamEntriesToSecondListEx(void *entries, s32 anchorColumn, s32 anchorRow, s32 upperField, s32 lowerField);
-extern const s32 gPaletteByPlayer[];
 void DrawMatrixEntryOnScreen(void *entry, s32 column, s32 row, s32 screen, s32 priority, void *matrix);
 void DrawEntriesOnScreen(void *entries, s32 column, s32 row, s32 screen, s32 priority);
 void DrawMatrixEntryOnLowerAsIs(void *entry, s32 column, s32 row, void *matrix);
+
 extern void *gCardHandSceneEntryTable[];
 extern void *gCardHandPlayerEntryPointer;
+
 void DrawMatrixEntryOnUpperAsIs(void *entry, s32 column, s32 row, void *matrix);
+
 s32 SetLowMusicTargetSmallStepFlagOff(void);
 s32 CountPlayingSeqsOfPlayerOne(void);
 s32 ComputeSoundPanFromFixedX(s32 positionX);
+
 void StartSoundWithPanFromFixedX(s32 soundId, s32 positionX);
 void StartSoundAndSetupTracks(s32 soundId, s32 flags, s32 volume, s32 pitch, s32 pan);
 void StartSoundSeqArcAndSetupTracks(s32 archiveIndex, s32 index, s32 flags, s32 volume, s32 pitch, s32 pan);
@@ -1405,32 +1289,34 @@ void ResetKindCoordsAndLayer(void);
 void SetupCaptureForSubObjBanks(void);
 void SetupCaptureForSubBgBanks(void);
 void StartJingle(s32 jingleId);
+
 u32 AllocPaletteVramOffset(u32 size, u32 fromStart);
+
 void OpenButton(s32 kind, s32 column, s32 row, s32 screen, s32 priority, s16 entranceStyle);
 void SetScreenGap(s32 gap);
+
 extern void *gUpperWrongFigureImages[];
 extern void *gLowerWrongFigureImages[];
 
-typedef struct MultiWrongFigureFrameOrder {
-    /* 00 */ s32 mImageIndices[13];
-} MultiWrongFigureFrameOrder;
-extern const MultiWrongFigureFrameOrder gMultiWrongFigureFrameOrder;
 void StopSeqsOfFivePlayers(s32 frameCount);
 void StartSound2(s32 soundId);
+
 s32 StartOrRenewEntryIdAndSetupTracks(s32 entryId, s32 archiveIndex, s32 index, s32 flags, s32 volume, s32 pitch,
                                       s32 pan, s16 frameCount);
+
 void StorePlayerRankOrLast(u8 playerIndex, u8 rank);
 void AdvanceFloatersAndPushApart(void);
 void DrawFloaters(void);
+
 BOOL IsEveryFloaterParked(void);
+
 void StartAllFloatersFlyAway(void);
 void StartParkedFloaterFromLateRecords(void);
 void ClearScoreAndStartFloaters(void *a, s32 layoutIndex);
 
-extern OamMatrixRecord gSubOamCopy[128];
-
-extern s32 data_ov129_02118550;
 extern s32 gIsPressEnabled;
 extern void *gRegionJAndGiveUpEntryTable[];
+
 s32 GetScreenGap(void);
+
 void DrawMatrixEntryOnBothPaletteOnly(void *entry, s32 column, s32 row, s32 paletteBank, void *matrix);

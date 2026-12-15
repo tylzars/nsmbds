@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/catch_burst_image_entries.h"
 
 void *gCatchBurstImageEntries[4] = {gCatchBurstImage0Entries, gCatchBurstImage1Entries, gCatchBurstImage2Entries,
                                     gCatchBurstImage3Entries};

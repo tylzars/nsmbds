@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/rising_penalty_entries.h"
 
 s32 gRisingPenaltyRiseFirstEntries[2] = {-0x7e0fbf20, -0xefe8};
 s32 gRisingPenaltyRiseSecondEntries[2] = {-0x7e0fbf10, -0xefa8};

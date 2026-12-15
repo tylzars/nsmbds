@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/drop_image_spinner_entries.h"
 
 s32 gDropImageEntry0[2] = {-0x7e0fff10, -0xce7c};
 s32 gDropImageEntry1[2] = {-0x7e077f10, -0xce78};

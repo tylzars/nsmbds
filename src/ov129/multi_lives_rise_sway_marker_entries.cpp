@@ -1,4 +1,5 @@
 #include "ov129/data_ov129.h"
+#include "ov129/multi_lives_rise_sway_marker_entries.h"
 #include "ov129/unk_types.h"
 
 s32 gRiseSwayMarkerEntry3[4] = {-0x7e1fbf08, 0, -0x7fffbf08, -0xfffc};

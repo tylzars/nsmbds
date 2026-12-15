@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/touch_button_particle_entry_lists.h"
 
 s32 gParticleEntryList0[2] = {0x1fc00fc, -0x1d50};
 s32 gParticleEntryList1[2] = {0x1fc00fc, -0x1d70};

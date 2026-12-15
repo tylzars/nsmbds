@@ -13,6 +13,7 @@
 #include "ov008/staffroll_queued_uploads.h"
 #include "main/second_startup_screen.h"
 #include "ov008/unk_types.h"
+#include "ov008/world_select_camera.h"
 #include "registers.h"
 #include "code_02061d7c.h"
 #include "code_02063894.h"

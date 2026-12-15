@@ -55,6 +55,7 @@
 #include "main/input_repeat.h"
 #include "timing.h"
 #include "ov130/entry_cell_tables.h"
+#include "ov130/window_fade.h"
 
 Process *CreatePlainEntryPickScreen(void) {
     return new PlainEntryPickScreen();

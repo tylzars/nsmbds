@@ -33,6 +33,7 @@
 #include "main/file_loading.h"
 #include "main/wireless_connection_stages.h"
 #include "ov130/unk_types.h"
+#include "ov130/quaternion.h"
 #include "code_02060d30.h"
 #include "code_02061d7c.h"
 #include "code_02063894.h"

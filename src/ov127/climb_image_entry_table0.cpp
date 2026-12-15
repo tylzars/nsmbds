@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/climb_image_entry_table0.h"
 
 s32 gImageEntryTable0Index17Entries[8] = {0x41f40009,  0x11a, 0x41ea400d,  0x109,
                                           -0x7e00ff07, 0x18,  -0x3e1ebf08, -0xff6b};

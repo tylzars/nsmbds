@@ -27,6 +27,12 @@
 #include "code_02067258.h"
 #include "fixed12.h"
 #include "ov127/data_ov127.h"
+#include "ov127/odd_cycle_actor_frames.h"
+#include "ov127/even_cycle_actor_frames.h"
+#include "ov127/piece_image_entries.h"
+#include "ov127/piece_burst_entries.h"
+#include "ov127/odd_actor_images.h"
+#include "ov127/even_actor_images.h"
 
 static inline s32 func_ov128_020ca088_inline(s32 multiplicand, s32 multiplier) {
     return ((s64) multiplicand * multiplier + 0x800) >> 12;

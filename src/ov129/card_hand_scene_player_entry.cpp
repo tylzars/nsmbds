@@ -1,4 +1,5 @@
 #include "ov129/data_ov129.h"
+#include "ov129/card_hand_scene_player_entry.h"
 #include "ov129/unk_types.h"
 
 void *gCardHandPlayerEntryPointer = gCardHandPlayerEntry;

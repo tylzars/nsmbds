@@ -4,6 +4,8 @@
 #include "types.h"
 #include "ov127/matrix_entry.h"
 #include "ov127/data_ov127.h"
+#include "ov127/cell_zero_entries.h"
+#include "ov127/cell_one_touches_remaining_entries.h"
 #include "ov129/multi_jump_scene.h"
 #include "main/wireless_connection_stages.h"
 #include "main/nameplate_screen.h"

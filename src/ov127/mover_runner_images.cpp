@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/mover_runner_images.h"
 
 s32 gMoverRunnerImage0[2] = {-0x7e0fff10, -0xfffc};
 s32 gMoverRunnerImage4[2] = {-0x7e0fff10, -0xff80};

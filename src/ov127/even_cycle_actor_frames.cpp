@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/even_cycle_actor_frames.h"
 
 void *gEvenCycleActorFrames[4] = {gEvenCycleActorFrame0, gEvenCycleActorFrame1, gEvenCycleActorFrame2,
                                   gEvenCycleActorFrame3};

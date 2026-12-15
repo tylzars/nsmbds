@@ -36,6 +36,7 @@
 #include "ov052/slot_value_digit_oam_entries.h"
 #include "timing.h"
 #include "main/sound_ids.h"
+#include "ov010/frame_cycles.h"
 
 static inline BOOL IsLinkSessionKindDifferent(s32 value, s32 comparedValue) {
     if (value != comparedValue) {

@@ -22,6 +22,7 @@
 #include "main/sub_oam_entries.h"
 #include "main/display_and_geometry_init.h"
 #include "ov129/unk_types.h"
+#include "ov129/rank_rows.h"
 #include "main/unk_types.h"
 #include "ov129/live_pool.h"
 #include "ov129/entries_and_counters.h"

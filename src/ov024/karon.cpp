@@ -21,6 +21,7 @@
 #include "main/second_startup_screen.h"
 #include "ov011/unk_types.h"
 #include "ov011/data_ov011.h"
+#include "ov011/slot_player_facing_power_acceleration.h"
 #include "ov024/dossun.h"
 #include "ov024/firebar_1.h"
 #include "autoload_3/scratch_matrix.h"

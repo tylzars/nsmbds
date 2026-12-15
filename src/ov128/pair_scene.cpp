@@ -17,6 +17,7 @@
 #include "code_02063894.h"
 #include "code_02067258.h"
 #include "fixed12.h"
+#include "ov127/image_entry_lists.h"
 
 inline PairSceneIndexFn PairScene::AdvanceCardUntilPressedFunc() {
     return &PairScene::AdvanceCardUntilPressed;

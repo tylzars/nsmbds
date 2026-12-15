@@ -57,6 +57,7 @@
 #include "code_0207d1b8.h"
 #include "autoload_3/data_02088b4c.h"
 #include "ov130/unk_types.h"
+#include "ov130/entry_menu_screen.h"
 #include "code_02061d7c.h"
 #include "code_02066e64.h"
 #include "registers.h"

@@ -11,6 +11,9 @@
 #include "main/slot_players.h"
 #include "main/file_slot.h"
 #include "main/second_startup_screen.h"
+#include "ov000/unk_types.h"
+
+class Vector;
 
 class TouchRipple;
 
@@ -83,35 +86,20 @@ public:
 };
 
 extern LineEntry gLineEntries[115];
-
 extern u8 gGlyphLeftShiftsByCode[0x68];
-
 extern u8 gGlyphWidthsByCode[0x68];
-
 extern u16 gScreenSubObjPalette[0x100];
-
 extern u16 gSubBgPaletteValues[2];
-
 extern OamSourceEntry gGlyphOamSource;
-
 extern u8 gScreenSubObjGraphics[0x3800];
-
 extern u16 gMainBgPaletteValue;
-
 extern s32 gSubScreenStateCounter;
-
 extern u8 gGlyphLevels[];
-
 extern u16 gGlyphAngles[];
-
 extern s32 gGlyphTileIndices[];
-
 extern s32 gGlyphWavePhaseOrSpeed[];
-
 extern s32 gGlyphWavePeriods[];
-
 extern s32 gGlyphDistances[];
-
 extern u8 gUnreadFirstAnimationStarted;
 
 void StartSubBlendFade(void);
@@ -121,7 +109,6 @@ BOOL AdvanceLinesFlyOff(void);
 BOOL AdvanceLineGlyphsFlyOff(s32 lineIndex);
 
 void StartLinesFlyOff(void);
-
 void ReduceLineGlyphDistances(s32 lineIndex, s32 amount);
 
 s32 ResetLineGlyphsAndGetMaxDistance(s32 lineIndex);
@@ -131,51 +118,58 @@ BOOL AdvanceLinesToHome(void);
 BOOL AdvanceLineGlyphsToHome(s32 lineIndex);
 
 void ResetGlyphState(void);
-
 void UpdateGlyphOffsetsAndLevel(s32 glyphIndex);
-
 void AddSineToLineGlyphOffsetY(s32 lineIndex, s32 isDistanceLimited);
 
 BOOL AdvanceToNextGroup(void);
 
 void StartGroupLines(s32 groupIndex);
-
 void AddLineGlyphs(s32 homeY, u8 *text, s32 unusedValue);
 
 s32 ComputeTextWidth(u8 *text, s32 count);
-
 s32 GetGlyphWidth(u32 code);
-
 s32 GetGlyphLeftShift(u32 code);
 
 extern TouchRipple gTouchRipples[4];
-
 extern GlyphLine gGlyphLines[6];
-
 extern u8 gGlyphReachTimers[];
-
 extern u8 gGlyphLineBytes[];
-
 extern s32 gGlyphHomeX[];
-
 extern s32 gGlyphHomeY[];
-
 extern s32 gGlyphOffsetX[];
-
 extern s32 gGlyphOffsetY[];
-
 extern s32 gGlyphRippleOffsetX[];
-
 extern s32 gGlyphRippleOffsetY[];
-
 extern u16 gRippleGlyphAngles[4][0x80];
-
 extern s32 gRippleGlyphSpeeds[4][0x80];
-
 extern s32 gRippleGlyphDisplacements[4][0x80];
 
 void AdvanceSubScreenState(void);
-
 void LoadScreenGraphics(void);
-
 void DrawGlyphs(void);
+
+extern s32 gScaledFramesPerLine;
+extern s32 gPrevLineFrameSum;
+extern s32 gAddedLineCount;
+extern s32 gFadeFrames;
+extern s32 gStateTimer;
+
+#define SUB_SCREEN_STATE_UNTIL_LINES_AT_HOME 2
+
+#define SUB_SCREEN_STATE_UNTIL_TIMER_START_FLY_OFF 3
+
+#define SUB_SCREEN_STATE_LINES_FLY_OFF 4
+
+#define SUB_SCREEN_STATE_UNTIL_TIMER_NEXT_GROUP 5
+
+#define SUB_SCREEN_STATE_UNTIL_BLEND_FADE_REQUEST 6
+
+#define SUB_SCREEN_STATE_BLEND_FADE_UNTIL_FRAMES 7
+
+#define SUB_SCREEN_STATE_AFTER_BLEND_FADE 8
+
+extern s32 gSubScreenState;
+extern s32 gLineEntryCount;
+extern s32 gGlyphCount;
+extern s32 gGroupIndex;
+extern s32 gGroupCount;

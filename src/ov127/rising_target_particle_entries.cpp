@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/rising_target_particle_entries.h"
 
 void *gRisingTargetParticleEntries[1] = {gRisingTargetParticleEntries0};
 s32 gParticlePoolEntriesByImage1[2] = {0x41f800f8, -0xdf6d};

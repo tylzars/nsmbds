@@ -1,5 +1,6 @@
 #include "ov018/bosspuku.h"
 #include "ov050/unk_types.h"
+#include "ov050/surface_jumper.h"
 #include "ov000/reactive_object.h"
 #include "main/sound_requests.h"
 #include "ov011/slot_player_state.h"

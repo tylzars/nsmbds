@@ -9,6 +9,11 @@
 #include "main/screen_transition.h"
 #include "main/file_slot.h"
 #include "code_0206f3bc.h"
+#include "ov000/unk_types.h"
+#include "main/second_startup_screen.h"
+#include "main/slot_players.h"
+
+class Vector;
 
 struct ProcessKindRecord;
 
@@ -125,15 +130,13 @@ public:
 };
 
 extern u8 gTransitionFramesStarted;
-
 extern const u32 gTextureOffsets[2];
-
 extern const u32 gPaletteOffsets[2];
-
 extern const char gStaffrollMaterialName[11];
-
 extern const StaffrollTextureEntry gStaffrollTextureEntries[105];
-
 extern ProcessKindRecord gStaffrollAndEndRecord;
-
 extern u8 gEndStateGateFlag;
+extern Vector gInitialPos;
+extern Vector gEndKpjrPos;
+extern s32 gTextureCount;
+extern s32 gTextureFrameCount;

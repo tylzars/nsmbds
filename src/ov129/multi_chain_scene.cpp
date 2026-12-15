@@ -44,6 +44,13 @@
 #define MULTI_CHAIN_ANCHOR_MIN_POS_Y 98304
 #include "code_01ffc968.h"
 #include "fixed12.h"
+#include "ov127/chain_oam_entries_by_image_index.h"
+#include "ov127/flyer_entries_for_index.h"
+#include "ov127/segment_image0_entries.h"
+#include "ov127/segment_image1_image3_entries.h"
+#include "ov127/segment_image2_entry.h"
+#include "ov127/segment_image4_image7_entries.h"
+#include "ov129/multi_scene_state_machine.h"
 
 static inline BOOL func_ov129_020e37f8_inline(s32 touchRecordIndex) {
     if (gTouchRecords[touchRecordIndex].mDown != 0 && gTouchRecords[touchRecordIndex].mDownChanged != 0) {

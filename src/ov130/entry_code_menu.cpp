@@ -40,6 +40,8 @@
 #include "autoload_2/process_create_delete.h"
 #include "main/remembered_game_state.h"
 #include "ov130/unk_types.h"
+#include "ov130/entry_cell_tables.h"
+#include "ov130/entry_menu_screen.h"
 
 ProcessKind gKindRecord338 = {CreateEntryCodeMenu, 0x152, 0x152};
 

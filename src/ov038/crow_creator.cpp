@@ -1,5 +1,6 @@
 #include "ov038/crow.h"
 #include "ov038/unk_types.h"
+#include "ov038/crow_creator.h"
 #include "ov000/reactive_object.h"
 #include "ov011/slot_player_state.h"
 #include "ov010/slot_player.h"
@@ -22,7 +23,6 @@
 #include "main/second_startup_screen.h"
 #include "ov011/unk_types.h"
 #include "ov011/data_ov011.h"
-#include "ov038/crow_creator.h"
 
 ProcessKindRecord gCrowCreatorRecord = {{CreateCrowCreator, 0x9a, 0xb3}, LoadCrowFilesWrapper};
 

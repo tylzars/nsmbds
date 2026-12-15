@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/entries_by_kind_and_rising_gain_entries.h"
 
 s32 gEntryOfKind1[2] = {-0x7e0fff10, -0xaf78};
 s32 gEntryOfKind0[2] = {-0x7e0fff10, -0xbf7c};

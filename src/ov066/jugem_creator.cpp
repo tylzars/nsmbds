@@ -1,6 +1,7 @@
 #include "ov066/jugem_creator.h"
 #include "main/sound_requests.h"
 #include "ov066/unk_types.h"
+#include "ov066/jugem.h"
 #include "ov011/slot_player_state.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"

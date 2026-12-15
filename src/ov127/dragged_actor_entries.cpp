@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/dragged_actor_entries.h"
 
 s32 gDraggedActor1Entries[2] = {-0x7e0fff10, -0xfff8};
 s32 gDraggedActor0Entries[2] = {-0x7e0fff10, -0xfffc};

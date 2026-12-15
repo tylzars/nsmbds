@@ -1,4 +1,6 @@
 #include "ov127/data_ov127.h"
+#include "ov127/touch_button_kind_entries.h"
+#include "ov127/touch_button_participant_kind_entry_lists.h"
 
 OamSourceEntry *gOtherParticipantEntryLists[4] = {gOtherParticipantEntryList0, gOtherParticipantEntryList1,
                                                   gOtherParticipantEntryList2, gOtherParticipant3Entries};

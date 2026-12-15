@@ -58,6 +58,9 @@
 #include "autoload_3/data_0208fb98.h"
 #include "autoload_3/data_02087650.h"
 #include "ov130/unk_types.h"
+#include "ov130/entry_cell_tables.h"
+#include "ov130/title_screen.h"
+#include "ov130/quaternion.h"
 
 u8 gUnreadIsPopupScreenSaved;
 u8 gPickedLevelImageGroupPlusOne;

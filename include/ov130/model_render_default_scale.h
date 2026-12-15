@@ -14,6 +14,19 @@
 #include "itcm/irq_wake.h"
 #include "code_0205803c.h"
 #include "code_02048890.h"
+#include "sub_bg2_control.h"
+#include "main/unk_types.h"
+#include "code_0205d4b0.h"
+#include "main/end_fade_process.h"
+#include "main/emitter_managers.h"
+#include "main/textured_strip.h"
+#include "code_0204f4e0.h"
+#include "code_0204e924.h"
+#include "main/scene_hooks.h"
+#include "main/screen_oam.h"
+#include "main/brightness_fade.h"
+#include "main/kind_overlays.h"
+#include "main/main_oam_entries.h"
 
 struct AnimationResource;
 
@@ -153,3 +166,7 @@ public:
 };
 
 NNSG3dResMdl *FindModelAndTextureUnguarded(NNSG3dResFileHeader *modelFile, s32 modelIndex, NNSG3dResTex **outTexture);
+
+extern const s32 gEntryCellRecordsByteSize;
+extern const Vec3 gDrawWithScaleAddressDefaultScale;
+extern const Vec3 gDrawWithScaleDefaultScale;

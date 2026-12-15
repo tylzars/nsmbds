@@ -9,6 +9,7 @@
 #include "main/file_slot.h"
 #include "main/second_startup_screen.h"
 #include "timing.h"
+#include "ov127/fall_marker_images.h"
 
 s32 gFallOutCount;
 void **gFallMarkerImages;

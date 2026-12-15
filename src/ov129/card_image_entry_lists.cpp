@@ -1,4 +1,5 @@
 #include "ov129/data_ov129.h"
+#include "ov129/card_image_entry_lists.h"
 #include "ov129/unk_types.h"
 
 s32 gCardImageEntryList2[4] = {0x41fc80e8, 6, 0x1fc8008, -0xff7a};

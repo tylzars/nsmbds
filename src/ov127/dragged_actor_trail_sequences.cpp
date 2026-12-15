@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/dragged_actor_trail_sequences.h"
 #include "ov130/model_render_default_scale.h"
 #include "types.h"
 #include "main/plane_vector.h"

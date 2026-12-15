@@ -1,4 +1,5 @@
 #include "ov129/data_ov129.h"
+#include "ov129/rank_entries.h"
 #include "ov129/unk_types.h"
 
 void *gRankEntries[4] = {gRank0Entries, gRank1Entries, gRank2Entries, gRank3Entries};

@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/drop_bin_entries_by_image_index.h"
 
 void *gEntriesByImageIndex[6] = {gEntriesForImageIndex0, gEntriesForImageIndex1, gEntriesForImageIndex2,
                                  gEntriesForImageIndex3, gEntriesForImageIndex4, gEntriesForImageIndex5};

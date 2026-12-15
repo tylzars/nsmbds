@@ -47,6 +47,7 @@
 #include "ov013/koopafire.h"
 #include "ov013/unk_types.h"
 #include "ov043/unk_types.h"
+#include "ov043/pot_koopa_jr.h"
 #include "code_01ffbcac.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"

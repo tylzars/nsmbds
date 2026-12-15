@@ -25,6 +25,7 @@
 #include "main/unk_types.h"
 #include "ov000/tile_contact_find.h"
 #include "ov010/unk_types.h"
+#include "ov010/rotated_strip.h"
 #include "itcm/tile_contact_itcm.h"
 #include "fixed12.h"
 #include "main/smoothed_value.h"

@@ -40,6 +40,7 @@
 #include "code_02044cc8.h"
 #include "code_0205a094.h"
 #include "angle.h"
+#include "ov010/frame_cycles.h"
 
 static inline void SetPositionY(SlotPlayer *object, s32 newHeight) {
     Vector *positionPtr = &object->mPos;

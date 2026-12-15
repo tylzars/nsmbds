@@ -2,6 +2,20 @@
 
 #include "types.h"
 #include "main/file_slot.h"
+#include "main/end_fade_process.h"
+#include "main/sub_oam_entries.h"
+#include "main/plane_vector.h"
+#include "autoload_2/object_lists.h"
+#include "autoload_2/approach_target_values.h"
+#include "autoload_2/process_create_delete.h"
+#include "autoload_2/process_kinds.h"
+#include "itcm/irq_wake.h"
+#include "code_0204430c.h"
+#include "main/scene_hooks.h"
+#include "code_0206c648.h"
+#include "main/screen_oam.h"
+#include "ov130/mgvs_sound_ids.h"
+#include "ov127/data_ov127.h"
 
 struct MicState;
 
@@ -58,3 +72,17 @@ void InitMicHardware();
 u8 ComputeMicLevel();
 
 void InitMicSampleAnalysisFromState();
+
+#define PEAK_FLAG_TRACK_INDEX 1
+
+#define PAUSE_REMAINING_NO_COUNTDOWN 255
+
+#define MICROPHONE_SAMPLE_TYPE_COPY_HALFWORDS_FIRST 1
+
+#define MICROPHONE_SAMPLE_TYPE_COPY_HALFWORDS_SECOND 3
+
+#define MICROPHONE_SAMPLE_TYPE_COPY_HALFWORDS_THIRD 4
+
+#define MICROPHONE_SAMPLE_TYPE_COPY_HALFWORDS_FOURTH 5
+
+extern s8 *gMicReadPtr;

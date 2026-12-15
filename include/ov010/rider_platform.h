@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "ov010/unk_types.h"
+#include "ov010/rider_platform_riders.h"
 
 struct ProcessKindRecord;
 

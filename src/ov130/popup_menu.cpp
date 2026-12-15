@@ -38,6 +38,7 @@
 #include "autoload_3/data_0208596c.h"
 #include "main/connection_callback_queue.h"
 #include "ov130/unk_types.h"
+#include "ov130/popup_menu.h"
 #include "main/oam_source_entry_tables.h"
 #include "ov130/entry_cell_tables.h"
 

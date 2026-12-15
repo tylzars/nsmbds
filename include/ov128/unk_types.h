@@ -3,6 +3,7 @@
 #include "types.h"
 #include "ov127/matrix_entry.h"
 #include "ov127/unk_types.h"
+#include "ov127/scene.h"
 #include "ov127/dealer.h"
 #include "ov130/model_render_default_scale.h"
 #include "main/plane_vector.h"

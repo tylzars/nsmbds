@@ -6,6 +6,8 @@
 #include "main/line_attachment.h"
 #include "main/plane_vector.h"
 #include "ov100/unk_types.h"
+#include "ov100/lift_line_set.h"
+#include "ov100/lift.h"
 #include "angle.h"
 
 BOOL Lift::SetCurrentFunc(LiftFn newFunc, s32 funcArgument) {

@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/odd_actor_images.h"
 
 void *gOddActorImages[5] = {gOddActorImage0, gOddActorImage1, gOddActorImage2, gOddActorImage3, gOddActorImage4};
 s32 gOddActorImage2[8] = {0x1e480f0, 0x301a, 0x1480f0, 0x301a, 0x1f040f8, 0xcc, 0x40f8, -0xff33};

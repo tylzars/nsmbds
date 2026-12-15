@@ -47,6 +47,7 @@
 #include "code_02066e98.h"
 #include "main/textured_strip.h"
 #include "ov054/unk_types.h"
+#include "ov054/curve_band.h"
 #include "ov090/unk_types.h"
 #include "main/file_ids.h"
 

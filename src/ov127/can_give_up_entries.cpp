@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/can_give_up_entries.h"
 
 void *gCanGiveUpEntryTable[2] = {gCanGiveUpEntries, gNoGiveUpEntries};
 s32 gCanGiveUpEntries[32] = {-0x7e1fbf08, 0x1c4, -0x7fffbf08, 0x1c8, 0x41c880f0, 0x106, 0x403080f0, 0x108,

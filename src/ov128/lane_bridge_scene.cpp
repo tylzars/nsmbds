@@ -20,6 +20,9 @@
 #include "code_02066e64.h"
 #include "fixed12.h"
 #include "timing.h"
+#include "ov127/correct_figure_frame_entries.h"
+#include "ov127/lane_edge_entries.h"
+#include "ov127/token_entries.h"
 
 static inline s32 func_ov128_020ca088_inline(s32 multiplicand, s32 multiplier) {
     return ((s64) multiplicand * multiplier + 0x800) >> 12;

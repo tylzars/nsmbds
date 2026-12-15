@@ -1,4 +1,5 @@
 #include "ov129/data_ov129.h"
+#include "ov129/live_scene_selected_level_entries.h"
 #include "ov129/unk_types.h"
 
 void *gSelectedLevelEntries[3] = {gSelectedLevelEntry0, gSelectedLevelEntry1, gSelectedLevelEntry2};

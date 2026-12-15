@@ -29,7 +29,7 @@
 #include "ov000/tile_contact_find.h"
 #include "ov000/tile_map_view_ov000.h"
 #include "fixed12.h"
-#include "ov040/unk_types.h"
+#include "ov040/position_marker.h"
 #include "main/display_and_geometry_init.h"
 #include "main/file_slot_loading.h"
 #include "main/rect_records.h"

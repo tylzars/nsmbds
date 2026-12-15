@@ -2,9 +2,16 @@
 #include "types.h"
 #include "main/file_slot.h"
 #include "ov000/tile_map_view_ov000.h"
-#include "ov099/unk_types.h"
-#include "autoload_2/process_create_delete.h"
+#include "ov099/puyo_lift.h"
+#include "ov000/reactive_object.h"
 #include "ov000/tile_contact_find.h"
+#include "main/plane_vector.h"
+#include "autoload_2/object_lists.h"
+#include "autoload_2/approach_target_values.h"
+#include "autoload_2/process_create_delete.h"
+#include "autoload_2/process_kinds.h"
+#include "itcm/irq_wake.h"
+#include "main/model_render.h"
 #include "timing.h"
 
 ProcessKindRecord gFlagRampRecord = {{CreateFlagRamp, 0xe5, 0xc0}, NopLoadFlagRampFiles};

@@ -1,5 +1,4 @@
 #pragma once
-
 #include "types.h"
 #include "main/file_slot.h"
 #include "ov000/reactive_object.h"
@@ -21,63 +20,28 @@
 #include "autoload_2/process_create_delete.h"
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
+#include "ov017/thunder_jugem_lightning.h"
 
 class Togezo;
+
 class ThunderJugem;
+
 class ThunderJugemLightning;
 
-typedef BOOL (ThunderJugemLightning::*ThunderJugemLightningFn)(s32);
-
-class ThunderJugemLightning : public ReactiveObject {
-public:
-    virtual ~ThunderJugemLightning() {}
-    virtual s32 TryInitOnCreate();
-    virtual s32 Release();
-    virtual s32 DrawObject();
-    virtual void NotifyEndRequested();
-    virtual BOOL AdvanceNormalState();
-    static void RecordContactByIndex(Collider *ownCollider, Collider *otherCollider);
-    BOOL AdvanceStrike(s32 funcArgument);
-    void AdvanceCurrentFunc(s32 funcArgument);
-    BOOL SetCurrentFunc(ThunderJugemLightningFn newFunc, s32 funcArgument);
-    void SetOwner(ThunderJugem *owner);
-
-    /* 3f4 */ ThunderJugemLightningFn mCurrentFunc;
-    /* 3fc */ ThunderJugem *mOwner;
-    /* 400 */ Vector mContactPositions[2];
-    /* 420 */ s32 mColliderOffsetX;
-    /* 424 */ s32 mColliderOffsetY;
-    /* 428 */ s32 mColliderHalfWidth;
-    /* 42c */ s32 mColliderHalfHeight;
-    /* 430 */ s32 mBarHalfHeight;
-    /* 434 */ s32 mBarOffsetBelow;
-    /* 438 */ s32 mFirstLightningEmitterEntry;
-    /* 43c */ s32 mSecondLightningEmitterEntry;
-    /* 440 */ s32 mThirdLightningEmitterEntry;
-    /* 444 */ s32 mFirstImpactEmitterEntry;
-    /* 448 */ s32 mSecondImpactEmitterEntry;
-    /* 44c */ s32 mThirdImpactEmitterEntry;
-    /* 450 */ u16 mEndTimer;
-    /* 452 */ u16 mImpactEmitterTimer;
-    /* 454 */ u16 mStrikeTimer;
-    /* 456 */ u16 mGrowTimer;
-    /* 458 */ u16 mShrinking;
-    /* 45a */ u8 mStrikeTimeout;
-    /* 45b */ u8 mEnding;
-    /* 45c */ u8 mActiveTimer;
-    /* 45d */ s8 mCurrentFuncStep;
-    /* 45e */ u8 mContactedSlots[2];
-};
-
 class ThunderJugem;
+
 struct Collider;
 
 typedef BOOL (ThunderJugem::*ThunderJugemFn)();
 
 #define THUNDER_JUGEM_FOG_STATE_PULSE_START 1
+
 #define THUNDER_JUGEM_FOG_STATE_PULSE 2
+
 #define THUNDER_JUGEM_FOG_STATE_RAMP 3
+
 #define THUNDER_JUGEM_FOG_STATE_HOLD_AFTER_RAMP 4
+
 class ThunderJugem : public AnimatedModelObject {
 public:
     virtual ~ThunderJugem() {}
@@ -210,8 +174,6 @@ public:
     /* 5ae */ u8 mFogState;
 };
 
-ThunderJugemLightning *CreateThunderJugemLightningObject(Vector *position);
-
 extern ThunderJugemFn gThunderJugemDefaultFuncEntry;
 extern ThunderJugemFn gCircleAndSwoopFuncEntry;
 extern ThunderJugemFn gDefeatFuncEntry;
@@ -219,11 +181,8 @@ extern ThunderJugemFn gSpinToHomeHeightFuncEntry;
 extern const TileBoundsRecord gThunderJugemTopBounds;
 extern const TileBoundsRecord gThunderJugemSideBounds;
 extern const ColliderParams gThunderJugemColliderParams;
-extern const ColliderParams gThunderJugemLightningColliderParams;
 extern const u8 gDefeatBounceVolumeByCount[4];
 extern const s16 gAngleYBySide[2];
 extern const s32 gDefeatVelocityXByIndex[2];
 extern const s32 gSpinTargetVelocityXByFacing[2];
 extern const s32 gTargetVelocityXByRightOfCenter[2];
-
-extern s32 gLightningContactSoundIdBySlot[2];

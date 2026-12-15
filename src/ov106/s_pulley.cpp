@@ -27,8 +27,8 @@
 #include "ov010/quad_grid.h"
 #include "ov010/tiled_part_quad_bar.h"
 #include "ov106/unk_types.h"
-#include "code_02044cc8.h"
 #include "ov106/s_pulley.h"
+#include "code_02044cc8.h"
 #include "timing.h"
 #include "main/sound_ids.h"
 

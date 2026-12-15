@@ -10,6 +10,7 @@
 #include "ov129/board_hint_marker_image.h"
 #include "ov129/board_queue_piece_images_by_kind.h"
 #include "ov129/unk_types.h"
+#include "ov129/multi_scene_state_machine.h"
 #include "ov129/entries_and_counters.h"
 #include "ov129/player_cycle.h"
 #include "ov130/model_render_default_scale.h"
@@ -49,7 +50,6 @@
 #include "ov129/board_non_highest_piece_images.h"
 #include "ov129/multi_grid_scene.h"
 #include "ov129/live_scene.h"
-#include "ov129/multi_scene_state_machine.h"
 #include "timing.h"
 
 s32 gBoardSceneArchiveSlots[2] = {0x28, 0x2f};

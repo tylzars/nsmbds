@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/cell_one_touches_remaining_entries.h"
 
 s32 gCellOneStillEntries[2] = {-0x7e0fff10, -0xeff9};
 s32 gCellOneThirdFrameEntries[2] = {0x41fc80f0, -0xeffa};

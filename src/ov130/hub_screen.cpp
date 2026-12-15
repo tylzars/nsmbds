@@ -37,6 +37,8 @@
 #include "main/file_loading.h"
 #include "main/text_rendering.h"
 #include "ov130/unk_types.h"
+#include "ov130/entry_menu_screen.h"
+#include "ov130/quaternion.h"
 #include "registers.h"
 #include "code_02060d78.h"
 #include "code_02061ac4.h"

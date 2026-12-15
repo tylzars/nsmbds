@@ -1,8 +1,8 @@
 #include "ov129/live_scene.h"
 #include "ov129/unk_types.h"
+#include "ov129/multi_scene_state_machine.h"
 #include "autoload_2/sine_table.h"
 #include "ov129/data_ov129.h"
-#include "ov129/multi_scene_state_machine.h"
 #include "types.h"
 #include "main/brightness_fade.h"
 #include "main/end_fade_process.h"
@@ -16,6 +16,7 @@
 #include "main/unk_types.h"
 #include "ov127/matrix_entry.h"
 #include "ov130/unk_types.h"
+#include "ov130/window_fade.h"
 #include "registers.h"
 #include "code_02060d30.h"
 #include "code_02061d7c.h"
@@ -30,6 +31,7 @@
 #include "ov130/sound_engine.h"
 #include "ov130/object_archive_loading.h"
 #include "ov130/mgvs_sound_ids.h"
+#include "ov127/climb_decor_marker_entries.h"
 
 static inline s32 LookupLevelNumber(s32 level) {
     s32 result = 3;

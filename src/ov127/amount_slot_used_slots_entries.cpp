@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/amount_slot_used_slots_entries.h"
 
 s32 gUsedSlots0Entries[2] = {-0x7e0fbf08, -0xeee8};
 s32 gUsedSlots1Entries[2] = {-0x7e0fbf08, -0xfee8};

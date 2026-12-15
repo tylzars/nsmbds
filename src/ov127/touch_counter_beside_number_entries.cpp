@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/touch_counter_beside_number_entries.h"
 
 void *gTouchCounterBesideNumberEntries[2] = {gTouchCounterBesideNumberEntries0, gTouchCounterBesideNumberEntries1};
 s32 gTouchCounterBesideNumberEntries0[8] = {-0x7e3fbf08, 0x80, -0x7e1fbf08, 0x84,

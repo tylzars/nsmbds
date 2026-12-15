@@ -1,5 +1,6 @@
 #include "types.h"
 #include "ov097/unk_types.h"
+#include "ov097/height_bump.h"
 
 static inline BOOL TryStartRiseIfNopHandler(HeightBump *heightBump, s32 bumpColumn, s32 ownerSlot) {
     BOOL hasNopHandler = heightBump->mUnk_00 == &HeightBump::NopHandler;

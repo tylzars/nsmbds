@@ -8,6 +8,8 @@
 #include "ov129/unk_types.h"
 #include "ov129/entries_and_counters.h"
 #include "ov127/data_ov127.h"
+#include "ov127/flyer_entries_for_index.h"
+#include "ov127/piece_burst_entries.h"
 #include "main/view_bounds_checks.h"
 #include "main/kind_overlays.h"
 #include "main/sub_oam_entries.h"

@@ -1,5 +1,6 @@
 #include "ov058/togepuku_creator.h"
 #include "ov058/unk_types.h"
+#include "ov058/togepuku.h"
 #include "ov000/reactive_object.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/slot_players.h"
@@ -22,7 +23,6 @@
 #include "main/second_startup_screen.h"
 #include "ov011/unk_types.h"
 #include "ov011/data_ov011.h"
-#include "ov058/togepuku.h"
 
 Process *CreateTogepukuCreator(void) {
     return new TogepukuCreator;

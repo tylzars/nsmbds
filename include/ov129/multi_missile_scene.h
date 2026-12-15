@@ -5,49 +5,67 @@
 #include "ov129/unk_types.h"
 #include "code_02048890.h"
 #include "code_02097ed8.h"
+#include "main/course_table.h"
+#include "ov130/model_render_default_scale.h"
+#include "main/plane_vector.h"
+#include "autoload_2/object_lists.h"
+#include "autoload_2/approach_target_values.h"
+#include "autoload_2/process_create_delete.h"
+#include "autoload_2/process_kinds.h"
+#include "itcm/irq_wake.h"
+#include "main/model_render.h"
+#include "code_0205339c.h"
+#include "main/frame_counter.h"
+#include "code_0205a390.h"
+#include "code_02057b94.h"
+#include "code_02057ec0.h"
+#include "ov127/mic_sampling.h"
+#include "main/file_slot.h"
+#include "ov127/unk_types.h"
+#include "ov127/scene.h"
+#include "ov127/dealer.h"
+#include "main/byte_exchange.h"
+#include "main/emitter_managers.h"
+#include "main/textured_strip.h"
+#include "code_0204f4e0.h"
+#include "code_0204e924.h"
+#include "code_0204430c.h"
+#include "main/slot_players.h"
+#include "main/second_startup_screen.h"
+#include "code_0204baf0.h"
+#include "ov130/mgvs_sound_ids.h"
+#include "ov127/data_ov127.h"
+
+class AnimationFile;
+class MissileTarget;
+class ModelFile;
+struct KindTableRecord;
 
 class LiveItemStartRecord;
+
 class Vector;
+
 struct ScreenPoint;
 
 extern SupplyFn gAdvanceTouchNearInMissileFunc;
-
 extern SupplyFn gSupplyNopHandlerFunc;
-
 extern SupplyFn gSupplyNopAfterBurstFunc;
-
 extern SupplyFn gSupplyNopAfterBurstCheckFunc;
-
 extern SupplyFn gAdvanceTouchNearInPushFunc;
-
 extern ThrowerFn gAdvanceRotationToFrontFunc;
-
 extern ThrowerFn gAdvanceRunToTargetInClampFunc;
-
 extern ThrowerFn gNopHandlerInClampFunc;
-
 extern SupplyFn gAdvanceScaleUpInDrawFunc;
-
 extern ThrowerFn gAdvanceRotationToFrontInLoserFunc;
-
 extern SupplyFn gAdvanceScaleUpFunc;
-
 extern ThrowerFn gNopHandlerInContactFunc;
-
 extern ThrowerFn gAdvanceThrowFunc;
-
 extern SupplyFn gAdvanceTouchNearThenEnterBurstFunc;
-
 extern ThrowerFn gAdvanceStruckFunc;
-
 extern ThrowerFn gAdvanceRunTowardTouchFunc;
-
 extern ThrowerFn gAdvanceTouchFunc;
-
 extern ThrowerFn gAdvanceRunToTargetFunc;
-
 extern ThrowerFn gNopHandlerInStandFunc;
-
 extern SupplyFn gAdvanceScaleDownThenEnterReadyFunc;
 
 class Process;
@@ -80,11 +98,8 @@ class TeamRoulette;
 typedef void (TeamRoulette::*TeamRouletteFn)();
 
 extern TeamRouletteFn gAdvanceSlideAndTickFunc;
-
 extern TeamRouletteFn gAdvanceHoldThenStartPlayersFunc;
-
 extern TeamRouletteFn gAdvanceTickThenEnterHoldStateFunc;
-
 extern TeamRouletteFn gAdvanceSlideAndTickInDrawFunc;
 
 class TeamRoulette {
@@ -113,13 +128,9 @@ class MultiMissileScene;
 typedef void (MultiMissileScene::*MultiMissileSceneFn)();
 
 extern MultiMissileSceneFn gAdvanceRouletteFunc;
-
 extern MultiMissileSceneFn gNopHandlerAfterResultFunc;
-
 extern MultiMissileSceneFn gAdvanceSecondsThenEnterEndFunc;
-
 extern MultiMissileSceneFn gAdvanceEndTimerThenEnterResultFunc;
-
 extern MultiMissileSceneFn gAdvanceCountdownThenEnterMainFunc;
 
 class MultiMissileScene : public MultiCameraScene {
@@ -160,11 +171,9 @@ public:
 };
 
 extern const s32 gTeamRowsThreePlayers[][4];
-
 extern const s32 gTeamRowsFourPlayers[][4];
 
 void EnterRunToTargetStateForPlayers();
-
 void AddTeamScore(s32 playerIndex, s32 amount);
 
 extern const Vec3 gMissileScale;
@@ -172,49 +181,30 @@ extern const Vec3 gMissileScale;
 s32 GetTeamOfPlayer(s32 playerIndex);
 
 void MirrorPointForSecondTeam(s32 playerIndex, ScreenPoint *screenPointPtr);
-
 void ConvertTeamPointToWorld(s32 playerIndex, ScreenPoint *screenPointPtr, Vector *worldPosPtr);
-
 void ConvertWorldToTeamPoint(s32 playerIndex, Vector *worldPosPtr, ScreenPoint *screenPointPtr);
-
 void MirrorPointForOpponent(s32 playerIndex, ScreenPoint *screenPointPtr);
 
 BOOL IsPlayerOnOpposingTeam(s32 playerIndex);
 
 void EnterNopStateForSupplies();
-
 void EnterReadyStateForSupplies();
-
 void HideHintOnLocalSideSupplies();
-
 void ShowHintOnLocalSideSupplies();
-
 void DrawSupplies();
-
 void UpdateSupplies();
-
 void ResetSupplies();
-
 void DrawMissiles();
-
 void UpdateMissiles();
-
 void ClearMissiles();
-
-void InitMissiles(Missile *missilePtr, s32 missileCount);
 
 class Thrower;
 
 void DrawPlayers();
-
 void UpdatePlayers();
-
 void EnterStandStateForPlayers();
-
 void EnterReadyStateForPlayers();
-
 void ResetPlayers();
-
 void InitPlayers(Thrower *throwerPtr, s32 playerCount);
 
 struct HalfScaleMatrix {
@@ -233,21 +223,52 @@ struct LoserPoseOrders {
 };
 
 extern const s32 gPlayerTexPlttOffsets[];
-
 extern const HalfScaleMatrix gHalfScaleMatrix;
-
 extern const LoserPoseOrders gLoserPoseOrders;
 
 void SetRenderCallbacks(NNSG3dRS *renderState);
-
 void SetMaterialPaletteWrapper(NNSG3dRS *renderState);
-
 void ApplyNodeScale(NNSG3dRS *renderState);
-
 void ConvertToScreenPoint(Vector *worldPosPtr, ScreenPoint *screenPointPtr);
-
 void MirrorPointForSecondTeam2(s32 playerIndex, ScreenPoint *screenPointPtr);
 
 extern const s32 gTeamRowTwoPlayers[];
 
 Process *CreateMultiMissileScene();
+
+class Thrower;
+
+class Supply;
+
+class Missile;
+
+void InitMissiles(Missile *missilePtr, s32 missileCount);
+
+extern s32 gMultiMissileSceneArchiveSlots[];
+extern KindTableRecord gMultiMissileSceneRecord;
+extern AnimationFile gWinnerAnmFile;
+extern AnimationFile gLoserFirstAnmFile;
+extern AnimationFile gLoserSecondAnmFile;
+extern AnimationFile gStruckAnmFile;
+extern ModelFile gMissileModelFile;
+extern AnimationFile gLoserThirdAnmFile;
+extern AnimationFile gRunAnmFile;
+extern ModelFile gBodyModelFile;
+extern AnimationFile gHeadAnmFile;
+extern AnimationFile gStandAnmFile;
+extern ModelFile gHeadModelFile;
+extern AnimationFile gThrowAnmFile;
+extern s32 gScreenOffset;
+extern Thrower *gPlayers;
+extern s32 gPlayerCount;
+extern s32 gMissileCount;
+extern Supply *gSupplies;
+extern s32 gModelTexPltt;
+extern Missile *gMissiles;
+extern s32 gIsHintActive;
+extern s32 gSupplyCount;
+extern MissileTarget *gTargetListHead;
+extern const s32 *gTeamRow;
+extern Vec3 gTeamStartPositions[];
+extern const Vec3 gPlayerModelScale;
+extern const u16 gShadowVertices[];

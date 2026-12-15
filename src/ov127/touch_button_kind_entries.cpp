@@ -1,4 +1,6 @@
 #include "ov127/data_ov127.h"
+#include "ov127/touch_button_kind_entries.h"
+#include "ov127/touch_button_participant_kind_entry_lists.h"
 
 OamSourceEntry *gKindEntryList6 = gKind6Entries;
 OamSourceEntry *gKindEntryList3 = gKind3Entries;

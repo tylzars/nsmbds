@@ -48,9 +48,12 @@
 #include "main/file_loading.h"
 #include "main/archive_slots.h"
 #include "ov130/unk_types.h"
+#include "ov130/entry_cell_tables.h"
+#include "ov130/window_fade.h"
+#include "ov130/hub_screen.h"
+#include "ov130/quaternion.h"
 #include "main/oam_source_entry_tables.h"
 #include "timing.h"
-#include "ov130/entry_cell_tables.h"
 
 static inline BOOL func_ov130_02131120_inline(s32 touchIndex) {
     BOOL isDownChanged;

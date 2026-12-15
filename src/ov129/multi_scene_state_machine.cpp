@@ -7,6 +7,7 @@
 #include "main/main_oam_entries.h"
 #include "ov129/multi_scene_state_machine.h"
 #include "ov129/unk_types.h"
+#include "ov129/live_scene.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/archive_slots.h"
 #include "main/minigames_text_screen.h"

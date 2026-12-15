@@ -19,6 +19,7 @@
 #include "main/second_startup_screen.h"
 #include "ov011/unk_types.h"
 #include "ov011/data_ov011.h"
+#include "ov011/slot_player_facing_power_acceleration.h"
 #include "autoload_3/data_02087660.h"
 #include "autoload_3/data_0208b320.h"
 #include "autoload_3/data_02085a04.h"

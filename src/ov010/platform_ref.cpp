@@ -30,6 +30,7 @@
 #include "ov010/platform_ref.h"
 #include "ov010/load_three_part_quad_texture_file.h"
 #include "ov010/unk_types.h"
+#include "ov010/rider_platform_riders.h"
 #include "main/halt_screen_and_irq_wait.h"
 
 void PlatformRef::SetPlatform(WavePlatform *platform) {

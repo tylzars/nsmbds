@@ -28,7 +28,7 @@
 #include "ov000/tile_contact_find.h"
 #include "ov000/tile_map_view_ov000.h"
 #include "fixed12.h"
-#include "ov040/unk_types.h"
+#include "ov040/position_marker.h"
 #include "autoload_3/scratch_matrix.h"
 #include "autoload_3/data_02085c24.h"
 #include "main/screen_transition.h"

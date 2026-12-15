@@ -3,6 +3,8 @@
 #include "main/nameplate_screen.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov130/unk_types.h"
+#include "ov130/entry_menu_screen.h"
+#include "ov130/quaternion.h"
 #include "ov130/sound_engine.h"
 #include "ov130/object_archive_loading.h"
 #include "ov130/mgvs_sound_ids.h"

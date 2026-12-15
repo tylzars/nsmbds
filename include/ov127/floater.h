@@ -3,6 +3,23 @@
 #include "types.h"
 #include "ov127/unk_types.h"
 #include "ov129/multi_ribbon_character.h"
+#include "main/end_fade_process.h"
+#include "main/sub_oam_entries.h"
+#include "main/plane_vector.h"
+#include "autoload_2/object_lists.h"
+#include "autoload_2/approach_target_values.h"
+#include "autoload_2/process_create_delete.h"
+#include "autoload_2/process_kinds.h"
+#include "itcm/irq_wake.h"
+#include "code_0204430c.h"
+#include "main/scene_hooks.h"
+#include "code_0206c648.h"
+#include "main/screen_oam.h"
+#include "ov130/mgvs_sound_ids.h"
+#include "ov127/data_ov127.h"
+
+class AnimationFile;
+class ModelFile;
 
 #define CONTACT_TARGET_REQUEST_CODE_RISE_WITH_SOUND 1
 
@@ -47,6 +64,37 @@ typedef void (Floater::*FloaterFn)();
 #define FLOATER_PATTERN_KIND_EDGES_COUNTERCLOCKWISE 9
 
 #define FLOATER_PATTERN_KIND_DODGE 10
+
+BOOL IsEveryFloaterParked();
+
+void StartAllFloatersFlyAway();
+void StartParkedFloaterFromEarlyRecords();
+void StartParkedFloaterFromLateRecords();
+void DrawFloaters();
+void AdvanceFloatersAndPushApart();
+void ClearScoreAndStartFloaters(void *a, s32 layoutIndex);
+void RefreshCharacterSpeedsFromSquared(s32 squared);
+void DrawCharactersAndFallMarkers();
+void AdvanceCharactersAndFallMarkers();
+
+class ContactTarget;
+
+class Floater;
+
+extern s32 gContactTargetCount;
+extern Floater *gFloaters;
+extern ContactTarget *gContactTargets[];
+extern s32 gStartLayoutIndex;
+extern void *gUnreadFloaterStartArgument;
+extern s32 gUsedStartRowIndices[];
+
+typedef struct FloaterParams {
+    /* 00 */ s32 mStartScale;
+    /* 04 */ Vec3 mStartVelocity;
+    /* 10 */ s32 mBounds[4];
+    /* 20 */ Vec3 mHomePos;
+    /* 2c */ s32 mPatternKind;
+} FloaterParams;
 
 class Floater : public FloaterParams {
 public:
@@ -125,22 +173,9 @@ public:
     /* 152 */ u8 pad_152[0x2];
 };
 
-BOOL IsEveryFloaterParked();
-
-void StartAllFloatersFlyAway();
-
-void StartParkedFloaterFromEarlyRecords();
-
-void StartParkedFloaterFromLateRecords();
-
-void DrawFloaters();
-
-void AdvanceFloatersAndPushApart();
-
-void ClearScoreAndStartFloaters(void *a, s32 layoutIndex);
-
-void RefreshCharacterSpeedsFromSquared(s32 squared);
-
-void DrawCharactersAndFallMarkers();
-
-void AdvanceCharactersAndFallMarkers();
+extern const FloaterParams gEarlyAppearRecords[][2];
+extern const FloaterParams gLateAppearRecords[][5];
+extern const FloaterParams gStartLayouts[][3];
+extern const FloaterParams gRandomStartRecords[][4];
+extern ModelFile gFloaterModelFile;
+extern AnimationFile gFloaterAnimationFile;

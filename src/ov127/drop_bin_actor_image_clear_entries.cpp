@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/drop_bin_actor_image_clear_entries.h"
 
 void *gDropBinClearEntryTable[1] = {gDropBinClearEntryTable0};
 s32 gDropBinClearEntryTable0[2] = {-0x7e0fff10, -0xbe80};

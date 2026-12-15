@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/flyer_entries_for_index.h"
 
 s32 gFlyerEntriesForIndex0[2] = {-0x7e0fff10, -0xef70};
 s32 gFlyerEntriesForIndex1[2] = {-0x6e0fff10, -0xef70};

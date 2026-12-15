@@ -30,6 +30,7 @@
 #include "ov010/platform_ref.h"
 #include "ov010/load_three_part_quad_texture_file.h"
 #include "ov010/unk_types.h"
+#include "ov010/rider_platform_riders.h"
 #include "ov010/rotating_platform.h"
 #include "ov010/three_part_quad.h"
 #include "ov010/tile_follower_platform_scale.h"

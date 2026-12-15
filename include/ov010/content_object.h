@@ -13,6 +13,7 @@
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
 #include "ov000/reactive_object.h"
+#include "ov123/child_block_parent.h"
 
 struct ColliderParams;
 

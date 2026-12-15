@@ -8,6 +8,7 @@
 #include "code_02057b94.h"
 #include "ov000/unk_types.h"
 #include "ov000/reactive_object.h"
+#include "ov050/surface_jumper.h"
 
 struct TileBoundsRecord;
 

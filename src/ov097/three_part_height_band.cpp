@@ -8,6 +8,7 @@
 #include "ov010/coin.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov097/unk_types.h"
+#include "ov097/three_part_height_band.h"
 #include "main/file_ids.h"
 
 static inline void func_ov097_021863d8_inline1(s16 horizontalTextureCoord, s16 verticalTextureCoord) {

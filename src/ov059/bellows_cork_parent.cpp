@@ -1,6 +1,9 @@
 #include "autoload_2/sine_table.h"
 #include "ov059/wave_quad_drawer.h"
 #include "ov059/unk_types.h"
+#include "ov059/bellows_cork_parent.h"
+#include "ov059/obj_bellows.h"
+#include "ov059/obj_cork.h"
 #include "autoload_3/data_02085b10.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/smoothed_value.h"
@@ -14,8 +17,6 @@
 #include "ov000/tile_contact.h"
 #include "main/save_blocks.h"
 #include "ov000/tile_map_view_ov000.h"
-#include "ov059/obj_bellows.h"
-#include "ov059/obj_cork.h"
 #include "code_02061d7c.h"
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
@@ -38,7 +39,6 @@
 #include "main/second_startup_screen.h"
 #include "ov011/unk_types.h"
 #include "ov011/data_ov011.h"
-#include "ov059/bellows_cork_parent.h"
 #include "timing.h"
 
 static inline void SetCurrentFuncMoveSpinAndEmit(ObjCork *cork) {

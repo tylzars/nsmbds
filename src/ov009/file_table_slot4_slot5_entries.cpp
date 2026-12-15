@@ -1,4 +1,8 @@
-#include "ov009/data_ov009.h"
+#include "ov009/file_table_slot4_slot5_entries.h"
+#include "ov009/file_table_slot4_tables0_entries.h"
+#include "types.h"
+#include "main/sub_oam_entries.h"
+#include "main/view_bounds_checks.h"
 
 OamSourceEntry *gFileTableSlot5Tables0[3] = {gFileTableSlot5Tables0Entry0, gFileTableSlot5Tables0Entry1,
                                              gFileTableSlot5Tables0Entry2};

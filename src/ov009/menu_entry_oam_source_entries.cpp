@@ -1,4 +1,7 @@
-#include "ov009/data_ov009.h"
+#include "ov009/menu_entry_oam_source_entries.h"
+#include "types.h"
+#include "main/sub_oam_entries.h"
+#include "main/view_bounds_checks.h"
 
 OamSourceEntry gMenuSlidingSourceEntries[9] = {{0x81b040f8, 0x10c0}, {0x81d040f8, 0x10c4}, {0x81f040f8, 0x10c8},
                                                {0x801040f8, 0x10cc}, {0x803040f8, 0x10d0}, {0xc04040f0, 0x1006},

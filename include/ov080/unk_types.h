@@ -1,5 +1,4 @@
 #pragma once
-
 #include "types.h"
 #include "ov010/course_camera.h"
 #include "ov010/model_object.h"
@@ -24,12 +23,8 @@
 #include "ov010/hanging_strip.h"
 
 class Gasagoso;
-class GasagosoCreator;
-class Gamaguchi;
 
 typedef BOOL (Gasagoso::*GasagosoFn)();
-typedef BOOL (GasagosoCreator::*GasagosoCreatorFn)();
-typedef BOOL (Gamaguchi::*GamaguchiFn)();
 
 class Process;
 
@@ -117,91 +112,8 @@ public:
     /* 607 */ s8 mCurrentFuncStep;
 };
 
-class GasagosoCreator : public ReactiveObject {
-public:
-    virtual ~GasagosoCreator() {}
-    virtual s32 TryInitOnCreate();
-    virtual s32 AdvanceOnExecute();
-    void RequestEndIfNoPlayerInZone();
-    BOOL AdvanceCreateWhileInRect();
-    void CreateChildPairWhenTimerEnds(SlotPlayer *player, s32 isSecondTimer);
-    Process *CreateChildPairNearPlayer(SlotPlayer *player);
-    BOOL IsInsideRect(SlotPlayer *slotPlayer);
-    void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(GasagosoCreatorFn *newFuncEntry);
-
-    /* 3f4 */ Vector mUnk_3f4;
-    /* 404 */ GasagosoCreatorFn *mCurrentFuncEntry;
-    /* 408 */ u16 mFirstCreateTimer;
-    /* 40a */ u16 mSecondCreateTimer;
-    /* 40c */ u16 mCreateCount;
-    /* 40e */ u8 pad_40e;
-    /* 40f */ u8 mIsSecondTimerUsed;
-    /* 410 */ u8 mRectId;
-    /* 411 */ u8 pad_411[2];
-    /* 413 */ s8 mCurrentFuncStep;
-};
-
 class Collider;
 
-// Gamaguchi: gama is Japanese for a toad and guchi for a mouth.
-class Gamaguchi : public AnimatedModelObject {
-public:
-    virtual ~Gamaguchi() {}
-    virtual s32 TryInitOnCreate();
-    virtual s32 DrawObject();
-    virtual BOOL TryCreateModelsOrLocateTexture();
-    virtual BOOL AdvanceNormalState();
-    virtual void ReactToProjectile();
-    virtual void ReactToStomp();
-    virtual void ReactToGroundPoundDive();
-    virtual void ResolveContactWithPlayer(Collider *collider, ReactiveObject *reactiveObject);
-    BOOL AdvanceCreateCoinsThenRequestEnd();
-    BOOL AdvanceHideThenEndWithContent();
-    BOOL AdvancePulseScaleYThenHop();
-    BOOL AdvanceHopWithSoundAndEmitters();
-    BOOL AdvanceFallUntilFirstTimerEnds();
-    BOOL AdvanceAnimationUntilPlayerWithin();
-    BOOL AdvanceUntilPlayerWithin();
-    void CreateCoinAtOffsetY();
-    void AdvanceCurrentFuncOrDefault();
-    BOOL SetCurrentFunc(GamaguchiFn *newFuncEntry);
-
-    /* 4bc */ GamaguchiFn *mCurrentFuncEntry;
-    /* 4c0 */ u8 pad_4c0[4];
-    /* 4c4 */ u16 mIsHopInPlace;
-    /* 4c6 */ u16 mCoinCreateCount;
-    /* 4c8 */ u16 mStompCount;
-    /* 4ca */ u16 mFogTimer;
-    /* 4cc */ u16 mPulseStepCount;
-    /* 4ce */ u16 mPulseIndex;
-    /* 4d0 */ u16 mIsPulseShrinking;
-    /* 4d2 */ u16 mPulseTimer;
-    /* 4d4 */ u16 mFaceNearestTimer;
-    /* 4d6 */ u16 mProjectileReactCount;
-    /* 4d8 */ u8 mHopStep;
-    /* 4d9 */ s8 mCurrentFuncStep;
-};
-
-extern const s32 gNearRangeByIndex[2];
-extern const s32 gMaxLengthSpeed[2];
-extern const s32 gFastTargetSpeedByFacing[2];
-extern const s32 gMoveTargetSpeedByFacing[2];
-extern const s32 gCurveLengthDownPerCall[2];
-extern const s32 gLengthAccelPerCall[2];
-extern const TileBoundsRecord gGasagosoTopBounds;
-extern const TileBoundsRecord gGasagosoSideBounds;
-extern const ColliderParams gGasagosoColliderParams;
-extern const s32 gGasagosoCreatorSecondChildY[4];
-extern const s32 gGasagosoCreatorFirstChildY[4];
-extern const u16 gGasagosoCreatorCreateTimers[8];
-extern const s32 gGamaguchiEmitterOffsetXByFacing[2];
-extern const s32 gGamaguchiHopVelocityXByFacing[2];
-extern const TileBoundsRecord gGamaguchiUndersideBounds;
-extern const TileBoundsRecord gGamaguchiSideBounds;
-extern const TileBoundsRecord gGamaguchiTopBounds;
-extern const s32 gGamaguchiScaleYPulseAmounts[4];
-extern const ColliderParams gGamaguchiColliderParams;
 extern GasagosoFn gUntilSlotObjectCloseFuncEntry;
 extern GasagosoFn gSquashThenEndFuncEntry;
 extern GasagosoFn gReverseFacingToMoveFuncEntry;
@@ -216,11 +128,3 @@ extern GasagosoFn gSpinWithOscillationFuncEntry;
 extern GasagosoFn gCountdownThenCurveFuncEntry;
 extern GasagosoFn gNearOrLengthDownFuncEntry;
 extern GasagosoFn gUntilSlotObjectNearFuncEntry;
-extern GasagosoCreatorFn gGasagosoCreatorInRectFuncEntry;
-extern GamaguchiFn gGamaguchiAnimationUntilWithinFuncEntry;
-extern GamaguchiFn gGamaguchiFallFuncEntry;
-extern GamaguchiFn gGamaguchiUntilWithinFuncEntry;
-extern GamaguchiFn gGamaguchiHandler;
-extern GamaguchiFn gGamaguchiHideThenEndFuncEntry;
-extern GamaguchiFn gPulseScaleYThenHopFuncEntry;
-extern GamaguchiFn gGamaguchiHopWithSoundFuncEntry;

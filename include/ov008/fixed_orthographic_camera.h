@@ -1,6 +1,18 @@
 #pragma once
 
 #include "types.h"
+#include "ov000/unk_types.h"
+#include "main/second_startup_screen.h"
+#include "main/file_slot.h"
+#include "main/slot_players.h"
+#include "main/model_render.h"
+#include "code_0205339c.h"
+#include "main/frame_counter.h"
+#include "code_0205a390.h"
+#include "code_02057b94.h"
+#include "code_0206f3bc.h"
+
+class Vector;
 
 class Process;
 
@@ -55,11 +67,8 @@ public:
 };
 
 extern const s32 gGlyphFirstSoundIds[26];
-
 extern const s32 gGlyphSecondSoundIds[22];
-
 extern const s32 gGlyphThirdSoundIds[7];
-
 extern ProcessKind gFixedOrthographicCameraRecord;
 
 Process *CreateFixedOrthographicCamera(void);
@@ -69,21 +78,36 @@ void StartSoundAtPoint(s32 pointX, s32 pointY, s32 soundId);
 s32 GetInactiveRippleIndex(void);
 
 void CombineLineIntoAllReachedMasks(s32 lineIndex);
-
 void ApplyRipplesToGlyph(s32 glyphIndex);
-
 void AdvanceLineGlyphRipples(s32 lineIndex);
-
 void AdvanceRippleRadii(void);
 
 BOOL IsGlyphBlinkOnInAnyRipple(s32 glyphIndex);
 
 void AdvanceRippleBlinkTimers(void);
-
 void AdvanceTouchRipples(void);
-
 void SetSubBlendFadeRequested(void);
 
 BOOL IsFlyOffStageNonZero(void);
 
 void DrawGlyphsIfStateInRange(void);
+
+class FixedOrthographicCamera : public CameraPose {
+public:
+    virtual ~FixedOrthographicCamera() {}
+    virtual s32 TryInitOnCreate();
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
+    Vector VectorWrapper(s32 valueX, s32 valueY, s32 valueZ);
+    void SetOrthoProjection(s32 top, s32 bottom, s32 left, s32 right);
+    void AdvanceState();
+    void SetState(s32 stateIndex);
+    void AdvanceOrthoView();
+    void NopStateHandler();
+
+    /* 108 */ void (FixedOrthographicCamera::*mStateFunc)();
+    /* 110 */ Vector mUnk_110;
+    /* 120 */ s32 mState;
+    /* 124 */ s32 mEnterPending;
+    /* 128 */ u8 pad_128[0x10];
+};

@@ -1,4 +1,7 @@
-#include "ov009/data_ov009.h"
+#include "ov009/slot_world_status_oam_entries.h"
+#include "types.h"
+#include "main/sub_oam_entries.h"
+#include "main/view_bounds_checks.h"
 
 OamSourceEntry gSubCanvasSettledSourceEntries[1] = {{0x41f800f8, 0xffff0000}};
 OamSourceEntry gIndicatorSourceEntries[1] = {{0x81f000f0, 0xffff00fa}};

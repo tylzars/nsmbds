@@ -42,6 +42,7 @@
 #include "ov010/bulge_curve_strip.h"
 #include "ov010/transient.h"
 #include "ov010/unk_types.h"
+#include "ov010/frame_cycles.h"
 #include "main/model_render.h"
 #include "code_0205339c.h"
 #include "main/frame_counter.h"

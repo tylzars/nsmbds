@@ -8,6 +8,8 @@
 #include "main/view_bounds_checks.h"
 #include "main/sub_oam_entries.h"
 #include "ov097/unk_types.h"
+#include "ov097/height_bump.h"
+#include "ov097/three_part_height_band.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"
 #include "ov010/path_progress_tracker.h"

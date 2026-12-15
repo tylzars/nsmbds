@@ -21,6 +21,7 @@
 #include "code_02061d7c.h"
 #include "code_0204430c.h"
 #include "ov088/unk_types.h"
+#include "ov088/w_negi.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"
 #include "ov010/path_progress_tracker.h"
@@ -50,7 +51,6 @@
 #include "autoload_3/scratch_matrix.h"
 #include "autoload_3/data_02085b10.h"
 #include "code_02044cc8.h"
-#include "ov088/w_negi.h"
 #include "ov000/course_scene.h"
 #include "timing.h"
 

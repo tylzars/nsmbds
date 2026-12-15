@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/roamer_entries_by_direction_and_image.h"
 
 s32 gRoamerMovingRightImage6Entries[4] = {0x41f600f8, 0x31ae, 0x680f8, -0xce50};
 s32 gRoamerNotMovingRightImage6Entries[4] = {0x51fa00f8, 0x31ae, 0x11f280f8, -0xce50};

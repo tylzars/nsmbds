@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/odd_cycle_actor_frames.h"
 
 void *gRoamerTrapMarkerEntriesPointer = gRoamerTrapMarkerEntries;
 void *gOddCycleActorFrames[4] = {gOddCycleActorFrame0, gOddCycleActorFrame1, gOddCycleActorFrame2,

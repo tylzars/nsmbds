@@ -30,6 +30,7 @@
 #include "ov010/platform_ref.h"
 #include "ov010/load_three_part_quad_texture_file.h"
 #include "ov010/unk_types.h"
+#include "ov010/rider_platform_riders.h"
 #include "autoload_3/data_02085b10.h"
 #include "main/line_attachment.h"
 #include "code_02061d7c.h"

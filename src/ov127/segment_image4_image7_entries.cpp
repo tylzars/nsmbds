@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/segment_image4_image7_entries.h"
 
 void *gSegmentImage4EntriesPointer = gSegmentImage4Entries;
 s32 gSegmentImage7Entries1[2] = {-0x7e0fff10, -0xbff4};

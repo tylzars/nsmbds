@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/dice_scene_upper_row_entries.h"
 
 s32 gDiceSceneUpperRowEntry0[4] = {-0x7e1fbf08, 0, -0x7fffbf08, -0xfffc};
 s32 gDiceSceneUpperRowEntry2[4] = {-0x7e1fbf08, 0x80, -0x7fffbf08, -0xff7c};

@@ -23,6 +23,7 @@
 #include "main/sub_oam_entries.h"
 #include "main/display_and_geometry_init.h"
 #include "ov129/unk_types.h"
+#include "ov129/live_scene.h"
 #include "main/unk_types.h"
 #include "ov129/live_pool.h"
 #include "ov129/entries_and_counters.h"
@@ -33,12 +34,12 @@
 #include "autoload_2/vector_arithmetic.h"
 #include "main/line_attachment.h"
 #include "ov127/matrix_entry.h"
-#include "ov129/live_scene.h"
 #include "code_01ffc918.h"
 #include "code_02059220.h"
 #include "code_0205a70c.h"
 #include "code_01ffc968.h"
 #include "fixed12.h"
+#include "ov127/fall_out_marker_indicator_entries.h"
 
 static inline BOOL IsTouchPressed(s32 playerIndex) {
     if (gTouchRecords[playerIndex].mDown != 0 && gTouchRecords[playerIndex].mDownChanged != 0) {

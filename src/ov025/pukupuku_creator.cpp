@@ -1,5 +1,6 @@
 #include "ov025/pukupuku_creator.h"
 #include "ov025/unk_types.h"
+#include "ov025/pukupuku.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"

@@ -1,6 +1,6 @@
 #include "ov129/data_ov129.h"
-#include "ov129/local_marker_hand_result_entries.h"
 #include "ov129/card_hand_scene_after_lines_entries.h"
+#include "ov129/local_marker_hand_result_entries.h"
 #include "types.h"
 
 void *gAfterLinesEntries = gAfterLinesEntriesArray;

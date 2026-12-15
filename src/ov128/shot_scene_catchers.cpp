@@ -5,6 +5,8 @@
 #include "ov128/attempts_remaining_entries.h"
 #include "ov128/unk_types.h"
 #include "ov127/data_ov127.h"
+#include "ov127/mover_runner_images.h"
+#include "ov127/catch_burst_image_entries.h"
 #include "ov128/shot_scene.h"
 #include "autoload_2/sine_table.h"
 #include "ov128/thrown_shot_piece_frame_entries.h"

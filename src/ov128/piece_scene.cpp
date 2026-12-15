@@ -4,6 +4,7 @@
 #include "ov128/digit_glyph_entries.h"
 #include "ov128/attempts_remaining_entries.h"
 #include "ov127/data_ov127.h"
+#include "ov127/image_entry_lists.h"
 #include "ov128/shot_scene_catchers.h"
 #include "ov128/unk_types.h"
 #include "ov128/shot_scene.h"

@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/correct_figure_frame_entries.h"
 
 s32 gCorrectFigureFrame0Entries[2] = {-0x7e0fff10, -0xef80};
 s32 gCorrectFigureFrame1Entries[2] = {-0x7e0fff10, -0xef7c};

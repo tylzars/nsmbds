@@ -31,6 +31,10 @@
 #include "main/display_and_geometry_init.h"
 #include "ov127/matrix_entry.h"
 #include "ov128/oam_source_entries.h"
+#include "ov127/climb_decor_marker_entries.h"
+#include "ov127/climb_follower_burst_images.h"
+#include "ov127/climb_image_entry_table1.h"
+#include "ov127/climb_obstacle_entry_lists.h"
 
 const s32 gObstacleOrbitStartOffsetX[4] = {112, 0, -112, 0};
 const u16 gLayerMapOffsets[4] = {28672, 22528, 16384, 0};

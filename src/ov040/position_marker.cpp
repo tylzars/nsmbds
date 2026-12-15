@@ -28,7 +28,6 @@
 #include "ov000/tile_contact_find.h"
 #include "ov000/tile_map_view_ov000.h"
 #include "fixed12.h"
-#include "ov040/unk_types.h"
 
 ProcessKindRecord gPositionMarkerRecord = {{CreatePositionMarker, 0x10a, 0x9c}, 0};
 

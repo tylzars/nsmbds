@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/climb_obstacle_entry_lists.h"
 
 s32 gObstacle0Entries[2] = {-0x7e07ff10, -0xfe80};
 s32 gObstacle1Entries[2] = {-0x7e0fff10, -0xfe7d};

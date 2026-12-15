@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/burst_entries_by_image_index.h"
 
 s32 gBurstEntriesForImageIndex0[2] = {0x41f800f8, -0xee37};
 s32 gBurstEntriesForImageIndex4[4] = {0x1f800f8, 0x11ef, 0x1fd0000, -0xee11};

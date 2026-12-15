@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/touch_image_entries.h"
 
 s32 gTouch0Image0Entries[2] = {-0x7e077f10, -0x10000};
 s32 gTouch0Image1Entries[2] = {-0x7e077f10, -0xfffe};

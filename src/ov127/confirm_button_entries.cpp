@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/confirm_button_entries.h"
 
 ConfirmButtonEntries gConfirmButtonEntries = {gConfirmButtonNotAllDiceHomeEntries, gConfirmButtonAllDiceHomeEntries};
 s32 gConfirmButtonNotAllDiceHomeEntries[44] = {

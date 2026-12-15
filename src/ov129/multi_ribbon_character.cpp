@@ -6,6 +6,7 @@
 #include "ov129/live_scene.h"
 #include "ov129/multi_character.h"
 #include "ov129/unk_types.h"
+#include "ov129/multi_ribbon.h"
 #include "registers.h"
 #include "code_01ffc918.h"
 #include "code_0205a340.h"

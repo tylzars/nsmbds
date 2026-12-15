@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/piece_burst_entries.h"
 
 s32 gPieceEntry1[2] = {-0x7e077f14, -0xf000};
 s32 gPieceEntry2[2] = {-0x7e077f14, -0xfffe};

@@ -1,5 +1,6 @@
 #include "ov057/wanwan_chain.h"
 #include "ov057/unk_types.h"
+#include "ov057/wanwan_anchor.h"
 #include "ov010/slot_player.h"
 #include "ov010/slot_zoom.h"
 #include "ov010/path_progress_tracker.h"

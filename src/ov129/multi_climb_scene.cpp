@@ -28,6 +28,14 @@
 #include "ov129/live_scene.h"
 #include "ov129/multi_scene_state_machine.h"
 #include "code_02066e64.h"
+#include "ov127/climb_decor_marker_entries.h"
+#include "ov127/climb_follower_burst_images.h"
+#include "ov127/climb_image_entry_table0.h"
+#include "ov127/climb_image_entry_table1.h"
+#include "ov127/climb_image_entry_table2.h"
+#include "ov127/climb_image_entry_table3.h"
+#include "ov127/climb_marker_entry_lists.h"
+#include "ov127/climb_obstacle_entry_lists.h"
 
 u8 gMultiFallImages[4] = {6, 7, 9, 0xa};
 const s32 gMultiFollowerTargetYTriple[3] = {-0x1c, -0x1e, -0x1c};

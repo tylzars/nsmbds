@@ -12,6 +12,7 @@
 #include "main/connection_callback_queue.h"
 #include "registers.h"
 #include "ov127/unk_types.h"
+#include "ov127/scene.h"
 #include "ov127/touch_button_kind_chars.h"
 #include "main/end_fade_process.h"
 #include "main/kind_overlays.h"
@@ -25,7 +26,6 @@
 #include "main/minigames_text_screen.h"
 #include "main/display_and_geometry_init.h"
 #include "main/unk_types.h"
-#include "ov127/scene.h"
 #include "code_02067258.h"
 #include "code_01ffc968.h"
 #include "main/slot_players.h"
@@ -34,6 +34,11 @@
 #include "fixed12.h"
 #include "ov130/window_fade.h"
 #include "ov128/oam_source_entries.h"
+#include "ov127/climb_decor_marker_entries.h"
+#include "ov127/touch_button_kind_entries.h"
+#include "ov127/touch_button_participant_kind_entry_lists.h"
+#include "ov127/touch_button_particle_entry_lists.h"
+#include "ov127/touch_button_title_button_entries.h"
 
 enum {
     HANDLER_ADVANCE_BETWEEN_POINTS,

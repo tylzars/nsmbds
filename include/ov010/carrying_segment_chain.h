@@ -16,6 +16,7 @@
 #include "code_0205a390.h"
 #include "code_02057b94.h"
 #include "ov010/unk_types.h"
+#include "ov010/rotated_strip.h"
 
 class ReactiveObject;
 

@@ -1,7 +1,7 @@
 #include "ov129/data_ov129.h"
+#include "ov129/ring_piece_sequence_tables.h"
 #include "ov129/multi_drop_bin_scene.h"
 #include "ov129/multi_ring_piece_scene.h"
-#include "ov129/ring_piece_sequence_tables.h"
 #include "ov129/ring_piece_next_player_box_entries.h"
 #include "ov129/ring_piece_taken_count_entries.h"
 #include "ov129/ring_piece_center_image_entries.h"

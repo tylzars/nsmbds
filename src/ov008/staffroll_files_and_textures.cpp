@@ -30,6 +30,7 @@
 #include "code_0205a390.h"
 #include "code_02057b94.h"
 #include "ov008/unk_types.h"
+#include "ov008/world_select_camera.h"
 #include "code_01ffbcac.h"
 #include "code_02061d7c.h"
 #include "code_0205a050.h"

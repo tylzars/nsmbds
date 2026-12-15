@@ -1,4 +1,5 @@
 #include "ov129/data_ov129.h"
+#include "ov129/multi_ball_entries.h"
 #include "ov129/unk_types.h"
 
 s32 gMultiBall0Entries[2] = {0x41f800f0, -0xdfe8};

@@ -28,6 +28,9 @@
 #include "code_02063894.h"
 #include "code_02066e64.h"
 #include "timing.h"
+#include "ov127/correct_figure_frame_entries.h"
+#include "ov127/lane_edge_entries.h"
+#include "ov127/token_entries.h"
 
 static inline void SetPlaneVector(PlaneVector *planeVector, s32 x, s32 y) {
     planeVector->mX = x;

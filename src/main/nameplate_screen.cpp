@@ -3,6 +3,8 @@
 #include "types.h"
 #include "ov130/mgvs_sound_ids.h"
 #include "ov130/unk_types.h"
+#include "ov130/menu_widgets.h"
+#include "ov130/quaternion.h"
 #include "main/nameplate_screen.h"
 #include "main/kind_overlays.h"
 #include "main/main_oam_entries.h"

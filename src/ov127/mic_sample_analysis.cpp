@@ -3,6 +3,7 @@
 #include "ov127/unk_types.h"
 #include "main/file_slot_loading.h"
 #include "main/frame_counter.h"
+#include "ov127/climb_decor_marker_entries.h"
 
 u32 ClampMicSample(u32 sample) {
     if (sample == 255) {

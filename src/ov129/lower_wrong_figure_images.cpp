@@ -1,4 +1,5 @@
 #include "ov129/data_ov129.h"
+#include "ov129/lower_wrong_figure_images.h"
 #include "ov129/unk_types.h"
 
 s32 gLowerWrongFigureImage0Entries[4] = {-0x7e10ff20, 0x3000, -0x7e0fc000, -0xdfa6};

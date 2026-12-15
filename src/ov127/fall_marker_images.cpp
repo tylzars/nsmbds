@@ -1,4 +1,5 @@
 #include "ov127/data_ov127.h"
+#include "ov127/fall_marker_images.h"
 
 void *gFallMarkerImageByImageIndex[3] = {gFallMarkerImageByImageIndex0, gFallMarkerImageByImageIndex1,
                                          gFallMarkerImageByImageIndex2};

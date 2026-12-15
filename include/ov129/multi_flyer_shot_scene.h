@@ -4,17 +4,30 @@
 #include "ov129/entries_and_counters.h"
 #include "ov129/unk_types.h"
 #include "code_0206f3bc.h"
+#include "main/course_table.h"
+#include "ov130/model_render_default_scale.h"
+#include "main/plane_vector.h"
+#include "autoload_2/object_lists.h"
+#include "autoload_2/approach_target_values.h"
+#include "autoload_2/process_create_delete.h"
+#include "autoload_2/process_kinds.h"
+#include "itcm/irq_wake.h"
+#include "main/model_render.h"
+#include "code_0205339c.h"
+#include "main/frame_counter.h"
+#include "code_0205a390.h"
+#include "code_02057b94.h"
+#include "code_02057ec0.h"
+
+struct KindTableRecord;
 
 class Process;
 
 class MultiPieceScene;
 
 extern const u8 gBonusSparkImageIndices[];
-
 extern const u16 gContactSparkImageFrameCounts[];
-
 extern const u8 gContactSparkImageIndices[];
-
 extern const u8 gBonusPuffImageIndices[];
 
 #define MULTI_FLYER_SHOT_SCENE_STATE_COUNT_END_TIMER 2
@@ -62,7 +75,6 @@ class MultiFlyerShotScene;
 typedef void (MultiFlyerShotScene::*MultiFlyerShotSceneFn)(s32);
 
 extern const s32 gBonusSparkVelocityXs[];
-
 extern const s32 gBonusSparkVelocityYs[];
 
 struct Bonus {
@@ -186,21 +198,13 @@ struct MultiBurstEntry {
 };
 
 extern MultiFlyerShotSceneFn gMultiFlyerMarkerStateAdvanceFuncs[];
-
 extern MultiFlyerShotSceneFn gMultiFlyerWaveStepAdvanceFuncs[];
-
 extern MultiFlyerShotSceneFn gMultiBonusStateAdvanceFuncs[];
-
 extern MultiFlyerShotSceneFn gMultiFlyerOrbitStepAdvanceFuncs[];
-
 extern MultiFlyerShotSceneFn gMultiFlyerStateAdvanceFuncs[];
-
 extern MultiFlyerShotSceneFn gMultiFlyerSweepStepAdvanceFuncs[];
-
 extern MultiFlyerShotSceneFn gMultiShotStateAdvanceFuncs[];
-
 extern const s32 gSweepRowPosYs[];
-
 extern const s32 gMultiScoreBySentAwayCount[];
 
 class MultiFlyerShotScene : public LiveScene {
@@ -314,3 +318,6 @@ public:
 };
 
 Process *CreateMultiFlyerShotScene(void);
+
+extern s32 gMultiFlyerShotSceneArchiveSlots[];
+extern KindTableRecord gMultiFlyerShotSceneRecord;

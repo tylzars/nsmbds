@@ -1,6 +1,6 @@
 #include "ov129/data_ov129.h"
-#include "ov129/multi_jump_scene.h"
 #include "ov129/multi_lives_indicator_icon_entries.h"
+#include "ov129/multi_jump_scene.h"
 #include "ov129/multi_lives_scene.h"
 #include "types.h"
 #include "ov129/unk_types.h"

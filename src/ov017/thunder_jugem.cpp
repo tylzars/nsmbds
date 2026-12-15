@@ -23,6 +23,7 @@
 #include "ov011/unk_types.h"
 #include "ov011/data_ov011.h"
 #include "ov017/unk_types.h"
+#include "ov017/thunder_jugem_lightning.h"
 #include "main/display_and_geometry_init.h"
 #include "main/file_slot_loading.h"
 #include "main/emitter_managers.h"

@@ -16,6 +16,7 @@
 #include "ov129/unk_types.h"
 #include "code_01ffc968.h"
 #include "timing.h"
+#include "ov127/can_give_up_entries.h"
 
 s32 gHighestTally;
 LivePool *gLivePool;

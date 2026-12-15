@@ -13,6 +13,17 @@
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
 #include "ov000/reactive_object.h"
+#include "ov000/unk_types.h"
+#include "ov011/unk_types.h"
+#include "ov010/slot_zoom.h"
+#include "ov010/round_banner.h"
+#include "main/second_startup_screen.h"
+#include "main/file_slot.h"
+#include "main/slot_players.h"
+#include "main/sub_oam_entries.h"
+#include "main/smoothed_value.h"
+#include "code_0204baf0.h"
+#include "ov011/data_ov011.h"
 
 class ReactiveObject;
 
@@ -41,3 +52,10 @@ public:
 Process *CreateSceneDriver(void);
 
 extern ProcessKindRecord gSceneDriverRecord;
+
+class SceneDriver : public WorldObject {
+public:
+    virtual ~SceneDriver() {}
+    virtual s32 AdvanceOnExecute();
+    virtual s32 DrawObject();
+};

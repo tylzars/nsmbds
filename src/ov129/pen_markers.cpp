@@ -13,6 +13,7 @@
 #include "itcm/irq_wake.h"
 #include "main/file_slot.h"
 #include "ov129/unk_types.h"
+#include "ov127/climb_decor_marker_entries.h"
 
 const s32 gPaletteByPlayer[4] = {0xa, 0xb, 8, 0xc};
 

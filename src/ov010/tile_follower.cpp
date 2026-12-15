@@ -25,6 +25,7 @@
 #include "code_01ff9010.h"
 #include "code_01ffc968.h"
 #include "ov010/unk_types.h"
+#include "ov010/tile_follower.h"
 #include "code_01ffcedc.h"
 #include "main/main_oam_entries.h"
 #include "ov010/model_projectile_fourth_kind_model.h"

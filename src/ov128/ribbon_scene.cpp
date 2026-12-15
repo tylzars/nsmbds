@@ -16,6 +16,8 @@
 #include "ov128/grid_scene.h"
 #include "autoload_2/vector.h"
 #include "ov127/data_ov127.h"
+#include "ov127/fall_out_marker_indicator_entries.h"
+#include "ov127/fall_outs_remaining_entries.h"
 #include "ov128/shot_scene_catchers.h"
 #include "autoload_3/data_0208b4c4.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"

@@ -31,6 +31,7 @@
 #include "code_0205a70c.h"
 #include "code_01ffc968.h"
 #include "timing.h"
+#include "ov127/fall_out_marker_indicator_entries.h"
 
 static inline BOOL IsEqual(u16 value, s32 expected) {
     return value == expected;

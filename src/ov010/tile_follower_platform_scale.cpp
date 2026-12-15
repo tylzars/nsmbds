@@ -44,7 +44,12 @@
 #include "main/file_slot_loading.h"
 #include "ov010/three_part_quad.h"
 #include "ov010/rotated_strip.h"
-#include "ov012/unk_types.h"
+#include "ov012/s_flag.h"
+#include "ov012/tile_follower_platform.h"
+#include "ov010/tile_follower.h"
+#include "code_0205339c.h"
+#include "main/frame_counter.h"
+#include "code_0205a390.h"
 #include "code_02044cc8.h"
 #include "angle.h"
 

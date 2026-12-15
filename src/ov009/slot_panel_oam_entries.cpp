@@ -1,4 +1,7 @@
-#include "ov009/data_ov009.h"
+#include "ov009/slot_panel_oam_entries.h"
+#include "types.h"
+#include "main/sub_oam_entries.h"
+#include "main/view_bounds_checks.h"
 
 OamSourceEntry gSlotPanelWrittenSourceEntries[4] = {
     {0x80004000, 0x87}, {0x40200000, 0x8f}, {0x80014001, 0x87}, {0x40210001, 0xffff008f}};

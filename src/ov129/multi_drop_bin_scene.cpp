@@ -52,6 +52,10 @@
 // MultiDropBinScene.mDrops[].mPosX: the drop reverses its mVelocityX at these side limits.
 #define MULTI_DROP_BIN_DROP_MAX_POS_X 0xf8000
 #include "code_02067258.h"
+#include "ov127/climb_decor_marker_entries.h"
+#include "ov127/drop_bin_actor_image_clear_entries.h"
+#include "ov127/drop_bin_entries_by_image_index.h"
+#include "ov127/drop_image_spinner_entries.h"
 
 static inline BOOL func_ov129_020dd614_inline1(s32 playerIndex) {
     BOOL result = FALSE;
