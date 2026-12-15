@@ -62,7 +62,7 @@
 #include "ov127/drop_bin_entries_by_image_index.h"
 #include "ov127/drop_image_spinner_entries.h"
 
-static inline BOOL func_ov129_020dd614_inline1(s32 playerIndex) {
+static inline BOOL IsTouchDownAndChanged(s32 playerIndex) {
     BOOL result = FALSE;
     if (gTouchRecords[playerIndex].mDown != 0 && gTouchRecords[playerIndex].mDownChanged != 0) {
         result = TRUE;
@@ -769,7 +769,7 @@ void MultiDropBinScene::AdvanceBinImageAndHandleTouch(s32 binIndex) {
         return;
     }
     u8 touchPlayer = mCurrentPlayer;
-    if (!func_ov129_020dd614_inline1(touchPlayer)) {
+    if (!IsTouchDownAndChanged(touchPlayer)) {
         return;
     }
     if ((gParticipantFlags[touchPlayer] & 2) == 0) {

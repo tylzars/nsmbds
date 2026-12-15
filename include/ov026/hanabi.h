@@ -61,8 +61,8 @@ public:
     /* 4f5 */ u8 pad_4f5[3];
 };
 
-static inline BOOL IsFuncEqual(HanabiFn *functionPointer, HanabiFn function) {
-    return *functionPointer == function;
+template <class T> static inline BOOL IsFuncEqual(T *firstFunc, T secondFunc) {
+    return *firstFunc == secondFunc;
 }
 
 void ResolveHanabiContact(Collider *ownCollider, Collider *otherCollider);

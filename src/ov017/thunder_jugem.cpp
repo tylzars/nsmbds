@@ -69,8 +69,8 @@ enum {
     HANDLER_ADVANCE_SQUASH,
 };
 
-static inline BOOL IsFuncEntryEqual(s32 first, s32 second) {
-    return first == second;
+template <class T> static inline BOOL IsFuncEntryEqual(T *firstEntry, T *secondEntry) {
+    return firstEntry == secondEntry;
 }
 
 static inline BOOL func_ov017_021325a4_inline(s32 first, s32 second) {
@@ -250,10 +250,10 @@ void ThunderJugem::ResolveContactWithPlayer(Collider *collider, SlotPlayer *reac
 }
 
 void ThunderJugem::ReactToStomp() {
-    if (func_ov017_021325a4_inline((s32) mCurrentFuncEntry, (s32) (&gHurtAfterStompFuncEntry))) {
+    if (IsFuncEntryEqual(mCurrentFuncEntry, &gHurtAfterStompFuncEntry)) {
         return;
     }
-    if (func_ov017_021325a4_inline((s32) mCurrentFuncEntry, (s32) (&gSpinToHomeHeightFuncEntry))) {
+    if (IsFuncEntryEqual(mCurrentFuncEntry, &gSpinToHomeHeightFuncEntry)) {
         return;
     }
     SlotPlayer *objectBySlot = GetObjectBySlot(mStomperSlot);
@@ -343,10 +343,10 @@ void ThunderJugem::ReactToRecordedContact() {}
 void ThunderJugem::ReactToPowerThreeContact() {}
 
 void ThunderJugem::ReactToGroundPoundDive() {
-    if (func_ov017_021325a4_inline((s32) mCurrentFuncEntry, (s32) &gHurtAfterStompFuncEntry)) {
+    if (IsFuncEntryEqual(mCurrentFuncEntry, &gHurtAfterStompFuncEntry)) {
         return;
     }
-    if (func_ov017_021325a4_inline((s32) mCurrentFuncEntry, (s32) &gSpinToHomeHeightFuncEntry)) {
+    if (IsFuncEntryEqual(mCurrentFuncEntry, &gSpinToHomeHeightFuncEntry)) {
         return;
     }
     SlotPlayer *objectBySlot = GetObjectBySlot(gCurrentSlot);
@@ -1631,8 +1631,8 @@ BOOL ThunderJugem::AdvanceNormalState() {
         if (mFlashRemaining == 1) {
             mUnk_572 = 0;
             mIsFogEnabled = 0;
-            if (!IsFuncEntryEqual((s32) mCurrentFuncEntry, (s32) &gSpinToHomeHeightFuncEntry) &&
-                !IsFuncEntryEqual((s32) mCurrentFuncEntry, (s32) &gDefeatFuncEntry)) {
+            if (!IsFuncEntryEqual(mCurrentFuncEntry, &gSpinToHomeHeightFuncEntry) &&
+                !IsFuncEntryEqual(mCurrentFuncEntry, &gDefeatFuncEntry)) {
                 mCollider.AddToColliderList();
             }
         }

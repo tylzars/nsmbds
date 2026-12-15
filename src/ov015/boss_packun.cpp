@@ -61,8 +61,8 @@ template <class T> static inline BOOL IsPowerEqual(T value, s32 comparand) {
     return value == comparand;
 }
 
-template <class T> static inline BOOL func_ov015_02132f80_inline_b(T *valuePtr, T *comparandPtr) {
-    return *valuePtr == *comparandPtr;
+template <class T> static inline BOOL IsFuncEqual(T *firstFunc, T secondFunc) {
+    return *firstFunc == secondFunc;
 }
 
 const Vec3 gBoundsAnchorOffset = {0x18000, 0, 0};
@@ -236,7 +236,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, SlotPlayer *oth
         player->mMoveSpeed = sidePushSpeed;
         if (IsPowerEqual(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             BossPackunFn fallFunc = &BossPackun::AdvanceFallThenSlam;
-            if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &fallFunc) &&
+            if (!IsFuncEqual(&mCurrentFunc, fallFunc) &&
                 mDamageableKind == BOSS_PACKUN_DAMAGEABLE_KIND_NOT_BY_STOMP && mScalePulseRemaining == 0) {
                 mScalePulseRemaining = 0x18;
                 Vector emitterPos(mColliderAnchorPos);
@@ -272,15 +272,15 @@ void BossPackun::ReactToProjectile() {
         return;
     }
     BossPackunFn untilBitSetFunc = &BossPackun::AdvanceUntilBitSet;
-    if (func_ov015_02132f80_inline_b(&mCurrentFunc, &untilBitSetFunc)) {
+    if (IsFuncEqual(&mCurrentFunc, untilBitSetFunc)) {
         return;
     }
     BossPackunFn introFunc = &BossPackun::AdvanceIntro;
-    if (func_ov015_02132f80_inline_b(&mCurrentFunc, &introFunc)) {
+    if (IsFuncEqual(&mCurrentFunc, introFunc)) {
         return;
     }
     BossPackunFn preludeFunc = &BossPackun::AdvanceIntroWithPrelude;
-    if (func_ov015_02132f80_inline_b(&mCurrentFunc, &preludeFunc)) {
+    if (IsFuncEqual(&mCurrentFunc, preludeFunc)) {
         return;
     }
     StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
@@ -294,7 +294,7 @@ void BossPackun::ReactToProjectile() {
         return;
     }
     BossPackunFn fallFunc = &BossPackun::AdvanceFallThenSlam;
-    if (func_ov015_02132f80_inline_b(&mCurrentFunc, &fallFunc)) {
+    if (IsFuncEqual(&mCurrentFunc, fallFunc)) {
         return;
     }
     SetCurrentFunc(&BossPackun::AdvanceFallThenSlam, 0);
@@ -324,13 +324,13 @@ void BossPackun::ReactToBlueShellSlide() {
             SetCurrentFunc(&BossPackun::AdvanceDefeatFog, 0);
         } else {
             BossPackunFn fallFunc = &BossPackun::AdvanceFallThenSlam;
-            if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &fallFunc)) {
+            if (!IsFuncEqual(&mCurrentFunc, fallFunc)) {
                 SetCurrentFunc(&BossPackun::AdvanceFallThenSlam, 0);
             }
         }
     } else {
         BossPackunFn otherFallFunc = &BossPackun::AdvanceFallThenSlam;
-        if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &otherFallFunc)) {
+        if (!IsFuncEqual(&mCurrentFunc, otherFallFunc)) {
             SetCurrentFunc(&BossPackun::AdvanceFallThenSlam, 0);
         }
     }
@@ -499,7 +499,7 @@ s32 BossPackun::ApplyBoundsContactDamage() {
         if (mDamageTaken < 0x5a) {
             BossPackunFn untilBitSetFunc = &BossPackun::AdvanceUntilBitSet;
             s32 speedAway;
-            if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &untilBitSetFunc)) {
+            if (!IsFuncEqual(&mCurrentFunc, untilBitSetFunc)) {
                 player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
                 if (playerPos.x < mBoundsAnchorPos.x) {
                     speedAway = -0x3000;
@@ -533,11 +533,11 @@ s32 BossPackun::ApplyBoundsContactDamage() {
         return -1;
     }
     BossPackunFn otherUntilBitSetFunc = &BossPackun::AdvanceUntilBitSet;
-    if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &otherUntilBitSetFunc)) {
+    if (!IsFuncEqual(&mCurrentFunc, otherUntilBitSetFunc)) {
         BossPackunFn introFunc = &BossPackun::AdvanceIntro;
-        if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &introFunc)) {
+        if (!IsFuncEqual(&mCurrentFunc, introFunc)) {
             BossPackunFn preludeFunc = &BossPackun::AdvanceIntroWithPrelude;
-            if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &preludeFunc)) {
+            if (!IsFuncEqual(&mCurrentFunc, preludeFunc)) {
                 StartSoundId(SE_EMY_BOSS_DAMAGE, &mPos);
                 AddDamageAndStartBlink(10);
                 if (mDamageTaken >= 0x5a) {

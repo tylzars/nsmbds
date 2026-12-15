@@ -57,7 +57,7 @@ static inline BOOL IsMoveStateNonzero(s32 moveState) {
     return moveState != 0;
 }
 
-static inline BOOL func_ov130_02133578_inlineB(s32 recordIndex) {
+static inline BOOL IsTouchDownAndChanged(s32 recordIndex) {
     BOOL isDownAndChanged = FALSE;
     if (gTouchRecords[recordIndex].mDown != 0) {
         if (gTouchRecords[recordIndex].mDownChanged != 0) {
@@ -390,7 +390,7 @@ s32 PickedEntryScreen::AdvanceOnExecute() {
                 RequestObjectIfChangedWithValue(0x153, 0, 0);
                 StartSound(NCS_SE_SYS_TITLE_RETBUTTON);
             } else {
-                BOOL isTouchStarted = func_ov130_02133578_inlineB(gTouchRecordIndex);
+                BOOL isTouchStarted = IsTouchDownAndChanged(gTouchRecordIndex);
                 if (isTouchStarted != 0) {
                     SetActiveObjectFade(&gWindowFade);
                     gWindowFade.RequestFadeKind(0);

@@ -36,11 +36,8 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
-static inline BOOL func_ov034_02144a6c_inline(BattanFn *firstEntry, BattanFn *secondEntry) {
-    if (firstEntry == secondEntry) {
-        return TRUE;
-    }
-    return FALSE;
+template <class T> static inline BOOL IsFuncEntryEqual(T *firstEntry, T *secondEntry) {
+    return firstEntry == secondEntry;
 }
 
 BattanFn gPatrolFlipOrMoveFastFuncEntry = &Battan::AdvancePatrolFlipOrMoveFast;
@@ -156,12 +153,12 @@ BOOL Battan::ResolveContactWithSlot(s32 slot) {
         } else if (mCurrentFuncEntry != &gTiltBackToZeroFuncEntry) {
             if (slotPlayer->TryTakeDamage(this, 0, 0x4000, 0) != 0) {
                 BattanFn *currentEntry = mCurrentFuncEntry;
-                if (func_ov034_02144a6c_inline(currentEntry, &gPatrolFlipOrMoveFastFuncEntry) != 0 ||
-                    func_ov034_02144a6c_inline(currentEntry, &gFlipFacingAndRotateYawFuncEntry) != 0 ||
-                    func_ov034_02144a6c_inline(currentEntry, &gMoveFastUntilPlayerNearFuncEntry) != 0 ||
-                    func_ov034_02144a6c_inline(currentEntry, &gJumpThenTiltToLimitFuncEntry) != 0) {
+                if (IsFuncEntryEqual(currentEntry, &gPatrolFlipOrMoveFastFuncEntry) != 0 ||
+                    IsFuncEntryEqual(currentEntry, &gFlipFacingAndRotateYawFuncEntry) != 0 ||
+                    IsFuncEntryEqual(currentEntry, &gMoveFastUntilPlayerNearFuncEntry) != 0 ||
+                    IsFuncEntryEqual(currentEntry, &gJumpThenTiltToLimitFuncEntry) != 0) {
                     mFacing = GetNearestHorizontalSignBit(this, &mPos);
-                    if (func_ov034_02144a6c_inline(mCurrentFuncEntry, &gFlipFacingAndRotateYawFuncEntry) != 0) {
+                    if (IsFuncEntryEqual(mCurrentFuncEntry, &gFlipFacingAndRotateYawFuncEntry) != 0) {
                         SetCurrentFunc(&gPatrolFlipOrMoveFastFuncEntry);
                     }
                     mRotation.mAngleY = gFacingAngleY[mFacing];

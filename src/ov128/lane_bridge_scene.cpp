@@ -51,7 +51,7 @@ static inline BOOL IsLineClearOfInk(LaneBridgeScene *scene, PlaneVector *firstPo
     return scene->DoesLineTouchInk(&firstPointCopy, &secondPointCopy) == 0;
 }
 
-static inline BOOL IsLineTouchingInk(LaneBridgeScene *scene, PlaneVector *firstPoint, PlaneVector *secondPoint) {
+template <class T> static inline BOOL IsLineTouchingInk(T *scene, PlaneVector *firstPoint, PlaneVector *secondPoint) {
     PlaneVector firstPointCopy;
     firstPointCopy.mX = firstPoint->mX;
     firstPointCopy.mY = firstPoint->mY;

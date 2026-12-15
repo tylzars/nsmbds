@@ -1126,15 +1126,15 @@ gCheckpointFlagOffsetYRecord kind:data(any) addr:0x0216ff58 ambiguous
 gCheckpointFlagOffsetXRecord kind:data(any) addr:0x0216ff64 ambiguous
 _ZTV14CheckpointFlag kind:data(word[69]) addr:0x0216ff70
 gEfWaterRecord kind:data(any) addr:0x02170084 ambiguous
-@4023 kind:data(any) addr:0x021700e8 local
-@3692 kind:data(any) addr:0x021700f0 local
-@3946 kind:data(any) addr:0x021700f8 local
-@3951 kind:data(any) addr:0x02170100 local
-@3778 kind:data(any) addr:0x02170108 local
-@3964 kind:data(any) addr:0x02170110 local
-@4028 kind:data(any) addr:0x02170118 local
-@3925 kind:data(any) addr:0x02170120 local
-@3739 kind:data(any) addr:0x02170128 local
+@4018 kind:data(any) addr:0x021700e8 local
+@3684 kind:data(any) addr:0x021700f0 local
+@3936 kind:data(any) addr:0x021700f8 local
+@3939 kind:data(any) addr:0x02170100 local
+@3770 kind:data(any) addr:0x02170108 local
+@3950 kind:data(any) addr:0x02170110 local
+@4021 kind:data(any) addr:0x02170118 local
+@3917 kind:data(any) addr:0x02170120 local
+@3731 kind:data(any) addr:0x02170128 local
 gWYouganRecord kind:data(any) addr:0x02170130 ambiguous
 @3236 kind:data(any) addr:0x02170250 local
 @3082 kind:data(any) addr:0x02170258 local

@@ -235,7 +235,7 @@ void MultiRibbonCharacter::StartSoundForLocalPlayer(s32 soundId, s32 centerOffse
     StartSoundWithPanFromX(soundId, centerOffset);
 }
 
-static inline void func_ov129_020c1ed0_inline(Vector *minuend, const Vec3 &subtrahend) {
+static inline void SubtractVectorInPlace(Vector *minuend, const Vec3 &subtrahend) {
     VEC_Subtract(minuend, &subtrahend, minuend);
 }
 
@@ -462,7 +462,7 @@ void MultiRibbonCharacter::StartImpulseMove() {
     s32 velocityAlongContact = ComputeDotProduct(&mVelocity, contactVector);
     {
         Vector removedPart = contactVector.ComputeMultiplied(MUL_FIXED12_ROUNDED(velocityAlongContact, 4608));
-        func_ov129_020c1ed0_inline(&mVelocity, removedPart);
+        SubtractVectorInPlace(&mVelocity, removedPart);
     }
     {
         Vector impulse = contactVector.ComputeMultiplied(
@@ -574,7 +574,7 @@ void MultiRibbonCharacter::StartImpulseMoveWithEmitters() {
     s32 velocityAlongContact = ComputeDotProduct(&mVelocity, contactVector);
     {
         Vector removedPart = contactVector.ComputeMultiplied(MUL_FIXED12_ROUNDED(velocityAlongContact, 5120));
-        func_ov129_020c1ed0_inline(&mVelocity, removedPart);
+        SubtractVectorInPlace(&mVelocity, removedPart);
     }
     {
         Vector impulse = contactVector.ComputeMultiplied(

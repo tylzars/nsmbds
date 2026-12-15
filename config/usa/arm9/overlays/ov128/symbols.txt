@@ -1261,7 +1261,7 @@ gRibbonTextureCoords kind:data(any) addr:0x020fb35c
 gRibbonGridWeights kind:data(word[16]) addr:0x020fb39c
 gWrongFigureFrameOrder kind:data(any) addr:0x020fb3dc
 gFigureShownFrameLimits kind:data(any) addr:0x020fb410
-@2829 kind:data(any) addr:0x020fb448 local
+@2823 kind:data(any) addr:0x020fb448 local
 gLayouts kind:data(word[70]) addr:0x020fb4a0
 gZoneActorY kind:data(any) addr:0x020fb5b8
 gZoneActorX kind:data(any) addr:0x020fb5c0

@@ -95,7 +95,7 @@ enum {
 
 extern u8 gMultiLayoutStylesLevelTwo[12];
 
-static inline BOOL func_ov129_020e933c_inline(s32 participantIndex) {
+static inline BOOL IsTouchDownAndChanged(s32 participantIndex) {
     if (gTouchRecords[participantIndex].mDown != 0 && gTouchRecords[participantIndex].mDownChanged != 0) {
         return TRUE;
     }
@@ -706,7 +706,7 @@ void MultiFindScene::AdvancePieceTouch() {
         if (mLockouts[playerIndex].mTimer != 0) {
             continue;
         }
-        if (!func_ov129_020e933c_inline(playerIndex) || (gParticipantFlags[playerIndex] & 2) == 0) {
+        if (!IsTouchDownAndChanged(playerIndex) || (gParticipantFlags[playerIndex] & 2) == 0) {
             continue;
         }
         s32 targetOffsetHorizontal = gTouchRecords[playerIndex].mX - (mPosX[mTargetNumberOrPlacedCount - 1] >> 12);

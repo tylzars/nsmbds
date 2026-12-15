@@ -53,21 +53,21 @@
 #include "ov127/segment_image4_image7_entries.h"
 #include "ov129/multi_scene_state_machine.h"
 
-static inline BOOL func_ov129_020e37f8_inline(s32 touchRecordIndex) {
+static inline BOOL IsTouchDownAndChanged(s32 touchRecordIndex) {
     if (gTouchRecords[touchRecordIndex].mDown != 0 && gTouchRecords[touchRecordIndex].mDownChanged != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline void func_ov129_020e2288_inline(PlaneVector *destPos, const PlaneVector &sourcePos) {
-    destPos->mX = sourcePos.mX;
-    destPos->mY = sourcePos.mY;
+static inline void CopyPlaneVector(PlaneVector *destination, const PlaneVector &source) {
+    destination->mX = source.mX;
+    destination->mY = source.mY;
 }
 
-static inline void func_ov129_020e0f44_inline(PlaneVector *accumPos, const PlaneVector &addendPos) {
-    accumPos->mX += addendPos.mX;
-    accumPos->mY += addendPos.mY;
+static inline void AddPlaneVectorInPlace(PlaneVector *destination, const PlaneVector &addend) {
+    destination->mX += addend.mX;
+    destination->mY += addend.mY;
 }
 
 MultiChain::MultiChain() {}
@@ -241,7 +241,7 @@ BOOL MultiChainScene::TryTargetChainTouchByPlayer(s32 playerIndex) {
     if (!ApproachTargetValue(&mPlayerMissTimers[playerIndex], 0, 1)) {
         return FALSE;
     }
-    if (func_ov129_020e37f8_inline(playerIndex)) {
+    if (IsTouchDownAndChanged(playerIndex)) {
         PlaneVector touchPos(gTouchRecords[playerIndex].mX << 12, gTouchRecords[playerIndex].mY << 12);
         PlaneVector headPos = *&mTargetChain->mSegmentPos[0];
         if (mTargetChain->IsTouchable() && mTargetChain->IsAnySegmentNearPoint(&touchPos)) {
@@ -491,13 +491,13 @@ void MultiChain::InitAtAlternatingSide(s32 chainIndex) {
         PlaneVector linkVector(0, (16 + i * 2) << 12);
         linkVector.Rotate((mSegmentAngle[j] + 8192));
         mSegmentAngle[i] = mSegmentAngle[j] + 8192;
-        func_ov129_020e2288_inline(&mSegmentPos[i], mSegmentPos[j].ComputeSum(&linkVector.mX));
+        CopyPlaneVector(&mSegmentPos[i], mSegmentPos[j].ComputeSum(&linkVector.mX));
     }
     RefreshSegmentsFromAnchor();
     PlaneVector headOffset(0, -65536);
     mSegmentAngle[0] = mTargetAngle - 8192;
     headOffset.Rotate(mSegmentAngle[0]);
-    func_ov129_020e2288_inline(&mSegmentPos[0], mSegmentPos[1].ComputeSum(&headOffset.mX));
+    CopyPlaneVector(&mSegmentPos[0], mSegmentPos[1].ComputeSum(&headOffset.mX));
     mHandlerFunc = &MultiChain::AdvanceHeadAngleToTargetAngle;
     mMoveHandlerFunc = mHandlerFunc;
 }
@@ -692,12 +692,12 @@ void MultiChain::RefreshSegmentsFromAnchor() {
             mSegmentAngle[i] = linkAngle;
             linkVector.Rotate(bendOverflow - (linkAngle - mSegmentAngle[i]));
         }
-        func_ov129_020e2288_inline(&mSegmentPos[i], (*(&mSegmentPos[0] + j)).ComputeSum(&linkVector.mX));
+        CopyPlaneVector(&mSegmentPos[i], (*(&mSegmentPos[0] + j)).ComputeSum(&linkVector.mX));
     }
     PlaneVector headOffset(0, -65536);
     mSegmentAngle[0] = mSegmentAngle[1] + (((mSegmentAngle[1] - mSegmentAngle[2]) << 14) >> 16);
     headOffset.Rotate(mSegmentAngle[0]);
-    func_ov129_020e2288_inline(&mSegmentPos[0], (*((PlaneVector *) &mSegmentPos[0] + 1)).ComputeSum(&headOffset.mX));
+    CopyPlaneVector(&mSegmentPos[0], (*((PlaneVector *) &mSegmentPos[0] + 1)).ComputeSum(&headOffset.mX));
 }
 
 void MultiChain::RefreshSegmentsFromTail() {
@@ -719,11 +719,11 @@ void MultiChain::RefreshSegmentsFromTail() {
             }
             linkVector.Rotate(bendOverflow - (linkAngle - mSegmentAngle[i]));
         }
-        func_ov129_020e2288_inline(&mSegmentPos[j], ComputePairDifference(&mSegmentPos[i], &linkVector.mX));
+        CopyPlaneVector(&mSegmentPos[j], ComputePairDifference(&mSegmentPos[i], &linkVector.mX));
     }
     PlaneVector headOffset(0, -65536);
     headOffset.Rotate(mSegmentAngle[0]);
-    func_ov129_020e2288_inline(&mSegmentPos[0], (*((PlaneVector *) &mSegmentPos[0] + 1)).ComputeSum(&headOffset.mX));
+    CopyPlaneVector(&mSegmentPos[0], (*((PlaneVector *) &mSegmentPos[0] + 1)).ComputeSum(&headOffset.mX));
 }
 
 void MultiChain::UpdateSegmentAngles() {
@@ -753,14 +753,14 @@ void MultiChain::UpdateSegmentAngles() {
             settledAngle = (s16) settledAngle;
             linkVector.Rotate(bendOverflow - (linkAngle - settledAngle));
         }
-        func_ov129_020e2288_inline(&mSegmentPos[i], (*((&mSegmentPos[j]))).ComputeSum(&linkVector.mX));
+        CopyPlaneVector(&mSegmentPos[i], (*((&mSegmentPos[j]))).ComputeSum(&linkVector.mX));
     }
 
     s16 targetDifference = mTargetAngle - mSegmentAngle[1];
     PlaneVector headOffset(0, -65536);
     ApproachTargetAngleByDivisorNoMin(&mSegmentAngle[0], (s16) (mSegmentAngle[1] + targetDifference), 8, 256);
     headOffset.Rotate(mSegmentAngle[0]);
-    func_ov129_020e2288_inline(&mSegmentPos[0], (*((PlaneVector *) (&mSegmentPos[0]) + 1)).ComputeSum(&headOffset.mX));
+    CopyPlaneVector(&mSegmentPos[0], (*((PlaneVector *) (&mSegmentPos[0]) + 1)).ComputeSum(&headOffset.mX));
 }
 
 u8 MultiChain::ClampAnchorPosAndGetEdges() {
@@ -1109,7 +1109,7 @@ void MultiChain::DrawSegments() {
         if (gMultiChainCount >= 6) {
             segmentAngle = (segmentAngle & 0xfc00);
         }
-        func_ov129_020e0f44_inline(&segmentPos,
+        AddPlaneVectorInPlace(&segmentPos,
                                    waveOffset.ComputeMultiplied(data_02080304[((u16) (waveAngle << 1) >> 4) * 2]));
         s32 drawArg = ComputeSegmentDrawArg(i);
         s32 screenVertical = segmentPos.mY >> 12;
@@ -1172,7 +1172,7 @@ void MultiChain::DrawSegmentsInRow() {
                 segmentAngle += (s16) ComputeFixed12ProductForSineTable(LookupSine(waveAngle), 6144 - i * 512);
             }
         }
-        func_ov129_020e0f44_inline(&segmentPos,
+        AddPlaneVectorInPlace(&segmentPos,
                                    waveOffset.ComputeMultiplied(data_02080304[((u16) (waveAngle << 1) >> 4) * 2]));
         s32 drawArg = ComputeSegmentDrawArg(i);
         s32 screenVertical = segmentPos.mY >> 12;

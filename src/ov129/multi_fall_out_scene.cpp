@@ -61,7 +61,7 @@ static inline s16 GetVolatileShort(volatile s16 *sourcePtr) {
     return *sourcePtr;
 }
 
-static inline BOOL func_ov129_02114414_inline(u32 touchIndex) {
+static inline BOOL IsTouchDownAndChangedByUnsignedIndex(u32 touchIndex) {
     if (gTouchRecords[touchIndex].mDown != 0 && gTouchRecords[touchIndex].mDownChanged != 0) {
         return TRUE;
     }
@@ -299,7 +299,7 @@ void MultiFallOutScene::AdvanceSwipe() {
                 mIsSwiping[i] = 0;
                 continue;
             }
-            BOOL isNewPress = func_ov129_02114414_inline(i);
+            BOOL isNewPress = IsTouchDownAndChangedByUnsignedIndex(i);
             if (isNewPress != 0) {
                 mTouchPos[i].x = gTouchRecords[i].mX;
                 mSwipeStartPos[i].x = mTouchPos[i].x;

@@ -56,12 +56,12 @@ static inline void SetVectorXyzForBurst(Vector *vector, s32 xValue, s32 yValue, 
     vector->z = zValue;
 }
 
-static inline BOOL func_ov013_02139290_inline(s16 timer) {
+static inline BOOL IsSignedTimerZero(s16 timer) {
     return timer == 0;
 }
 
-static inline BOOL IsTimerSet(s16 invincibleTimer) {
-    return invincibleTimer != 0;
+static inline BOOL IsSignedTimerSet(s16 timer) {
+    return timer != 0;
 }
 
 static inline BOOL IsPowerGiant(s8 power) {
@@ -137,7 +137,7 @@ BOOL Koopafire::AdvanceCurrentFunc(s32 funcArgument) {
 s32 Koopafire::ResolvePlayerContact() {
     if ((u16) (mCollider.mContactCategoryBits & 1) != 0) {
         SlotPlayer *touchedObject = GetContactSlotPlayer(&mCollider);
-        if (IsTimerSet(gInvincibleTimers[touchedObject->mOwnerSlot]) == 0) {
+        if (IsSignedTimerSet(gInvincibleTimers[touchedObject->mOwnerSlot]) == 0) {
             if (GetBlueShellSlideKind(touchedObject) == 1) {
                 StartSoundId(SE_OBJ_FIREBALL_DISAPP, &mPos);
                 return 1;
@@ -177,7 +177,7 @@ BOOL Koopafire::AdvanceConstantLeftVelocity(s32 handlerArg) {
         AdvancePosByVelocity();
         mNsbtaAnimationObject.AdvanceAnimationFrame();
         mTimer = mTimer - 1;
-        if (func_ov013_02139290_inline(mTimer) != 0) {
+        if (IsSignedTimerZero(mTimer) != 0) {
             Vector burstPos;
             SetVectorXyzForBurst(&burstPos, mPos.x, mPos.y, 0x101000);
             CreateEmitters121And122At(burstPos);
@@ -214,7 +214,7 @@ BOOL Koopafire::AdvanceReduceSpeedThenCoast(s32 handlerArg) {
         AdvancePosByVelocity();
         mNsbtaAnimationObject.AdvanceAnimationFrame();
         mTimer = mTimer - 1;
-        if (func_ov013_02139290_inline(mTimer) != 0) {
+        if (IsSignedTimerZero(mTimer) != 0) {
             Vector burstPos;
             SetVectorXyzForBurst(&burstPos, mPos.x, mPos.y, 0x101000);
             CreateEmitters121And122At(burstPos);
@@ -280,7 +280,7 @@ BOOL Koopafire::AdvanceMoveLeftThenAimAtPlayer(s32 handlerArg) {
             AdvancePositionByAngle();
             mNsbtaAnimationObject.AdvanceAnimationFrame();
             mTimer = mTimer - 1;
-            if (func_ov013_02139290_inline(mTimer) != 0) {
+            if (IsSignedTimerZero(mTimer) != 0) {
                 Vector burstPos;
                 SetVectorXyzForBurst(&burstPos, mPos.x, mPos.y, 0x101000);
                 CreateEmitters121And122At(burstPos);
@@ -354,7 +354,7 @@ BOOL Koopafire::AdvanceAimAtPointsThenAtPlayer(s32 handlerArg) {
             AdvancePositionByAngle();
             mNsbtaAnimationObject.AdvanceAnimationFrame();
             mTimer = mTimer - 1;
-            if (func_ov013_02139290_inline(mTimer) != 0) {
+            if (IsSignedTimerZero(mTimer) != 0) {
                 Vector burstPos;
                 SetVectorXyzForBurst(&burstPos, mPos.x, mPos.y, 0x101000);
                 CreateEmitters121And122At(burstPos);

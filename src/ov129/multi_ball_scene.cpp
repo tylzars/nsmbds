@@ -445,7 +445,7 @@ void MultiBallScene::DrawDrifters() {
     }
 }
 
-static inline BOOL func_ov129_021071e0_inline(s32 touchIndex) {
+static inline BOOL IsTouchDownAndChanged(s32 touchIndex) {
     BOOL result = FALSE;
     if (gTouchRecords[touchIndex].mDown != 0 && gTouchRecords[touchIndex].mDownChanged != 0) {
         result = TRUE;
@@ -534,7 +534,7 @@ void MultiBall::UpdateTouchDragAndMove() {
             mMaxSpeed = targetMaxSpeed;
         }
     }
-    if (func_ov129_021071e0_inline(mPlayerIndex) != 0) {
+    if (IsTouchDownAndChanged(mPlayerIndex) != 0) {
         s32 touchRow = gTouchRecords[mPlayerIndex].mY;
         mTouchPos.mX = gTouchRecords[mPlayerIndex].mX;
         touchRow = (u8) touchRow;
@@ -1937,9 +1937,9 @@ static inline void SetCameraPosXyz(Camera *camera, s32 posX, s32 posY, s32 posZ)
     camera->mCamPos.z = posZ;
 }
 
-static inline void func_ov129_021030ec_inline(PlaneVector &vector, const PlaneVector &addend) {
-    vector.mX += addend.mX;
-    vector.mY += addend.mY;
+static inline void AddPlaneVectorInPlace(PlaneVector *destination, const PlaneVector &addend) {
+    destination->mX += addend.mX;
+    destination->mY += addend.mY;
 }
 
 static inline void SubtractPlaneVectorInPlace(PlaneVector &vector, const PlaneVector &subtrahend) {
@@ -2061,7 +2061,7 @@ void MultiBallScene::ResolvePlayerContacts() {
                                 secondVelocity.Rotate(angle);
                                 if (offset.TryNormalize() != 0) {
                                     offset.MultiplyInPlace(offsetScale);
-                                    func_ov129_021030ec_inline(firstVelocity, offset);
+                                    AddPlaneVectorInPlace(&firstVelocity, offset);
                                     SubtractPlaneVectorInPlace(secondVelocity, offset);
                                 }
                                 if (mPlayers[i]->mPos.mY < mPlayers[otherIndex]->mPos.mY) {

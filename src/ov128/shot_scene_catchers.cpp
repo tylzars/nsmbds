@@ -58,7 +58,7 @@ static inline s32 GetTouchRecordYForThrownShot(s32 k) {
     return gTouchRecords[k].mY;
 }
 
-static inline BOOL IsTouchDownAndChanged(u8 recordIndex) {
+static inline BOOL IsTouchDownAndChanged(s32 recordIndex) {
     if (gTouchRecords[recordIndex].mDown != 0) {
         if (gTouchRecords[recordIndex].mDownChanged != 0) {
             return TRUE;

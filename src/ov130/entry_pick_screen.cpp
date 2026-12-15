@@ -74,7 +74,7 @@ static inline SubBg2Control ReadSubBg2Control() {
     return subBg2Control;
 }
 
-static inline BOOL func_ov130_02130680_inline(s32 touchIndex) {
+static inline BOOL IsTouchDownAndChanged(s32 touchIndex) {
     BOOL isDownChanged = FALSE;
     if (gTouchRecords[touchIndex].mDown != 0) {
         if (gTouchRecords[touchIndex].mDownChanged != 0) {
@@ -559,14 +559,14 @@ void EntryPickScreen::UpdateEntrySelection() {
             mSelectedTimer = FRAMES_PER_SECOND / 2;
         }
     }
-    if (func_ov130_02130680_inline(GetChoiceIndex()) ||
+    if (IsTouchDownAndChanged(GetChoiceIndex()) ||
         (mSelectedTimer <= 0 && gTouchRecords[GetChoiceIndex()].mDown != 0)) {
         for (s32 entryIndex = 0; entryIndex < 4; entryIndex++) {
             GetChoiceIndex();
             if (gTouchRecords[GetChoiceIndex()].mX <= 80 && gTouchRecords[GetChoiceIndex()].mY >= 2 + entryIndex * 48 &&
                 gTouchRecords[GetChoiceIndex()].mY <= 46 + entryIndex * 48) {
                 if (entryIndex == 3 && gPresentParticipantCount >= 3) {
-                    if (func_ov130_02130680_inline(GetChoiceIndex())) {
+                    if (IsTouchDownAndChanged(GetChoiceIndex())) {
                         ClearTimerAndPrintEntryMessage(entryIndex);
                         mTimer = 4 * FRAMES_PER_SECOND;
                         StartSound(NCS_SE_SYS_BUZZER);
@@ -615,13 +615,13 @@ void EntryPickScreen::UpdateCellPick() {
         return;
     }
     if (gSelectedEntryGroup == 3 && gPresentParticipantCount >= 3) {
-        if (func_ov130_02130680_inline(GetChoiceIndex())) {
+        if (IsTouchDownAndChanged(GetChoiceIndex())) {
             mIsPressedWhileCellPickBlocked = 1;
         }
         return;
     }
     recordIndex = -1;
-    if (func_ov130_02130680_inline(GetChoiceIndex())) {
+    if (IsTouchDownAndChanged(GetChoiceIndex())) {
         for (rowIndex = 0; rowIndex < 3; rowIndex++) {
             for (columnIndex = 0; columnIndex < 3; columnIndex++) {
                 if (gTouchRecords[GetChoiceIndex()].mX >= 88 + columnIndex * 56 &&

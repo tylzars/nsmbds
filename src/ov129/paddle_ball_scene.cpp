@@ -346,12 +346,12 @@ void PaddleBallScene::AddBall() {
     mAddTimer = 768;
 }
 
-static inline s32 func_ov129_020d3638_inline1(u32 touchIndex) {
-    return gTouchRecords[touchIndex].mX;
+static inline s32 GetTouchRecordXByUnsignedIndex(u32 touchRecordIndex) {
+    return gTouchRecords[touchRecordIndex].mX;
 }
 
-static inline s32 func_ov129_020d3638_inline2(u32 touchIndex) {
-    return gTouchRecords[touchIndex].mY;
+static inline s32 GetTouchRecordYByUnsignedIndex(u32 touchRecordIndex) {
+    return gTouchRecords[touchRecordIndex].mY;
 }
 
 void PaddleBallScene::AdvanceBalls() {
@@ -913,11 +913,11 @@ void PaddleBallScene::AdvanceDragUntilRelease(s32 paddleIndex) {
     mPaddles[paddleIndex].mPosX = column << 12;
     mPaddles[paddleIndex].mPosY = line << 12;
     if (paddleIndex == 0) {
-        column = func_ov129_020d3638_inline1(paddleIndex) - column;
-        line = func_ov129_020d3638_inline2(paddleIndex) - line;
+        column = GetTouchRecordXByUnsignedIndex(paddleIndex) - column;
+        line = GetTouchRecordYByUnsignedIndex(paddleIndex) - line;
     } else {
-        column = 256 - func_ov129_020d3638_inline1(paddleIndex) - column;
-        line = -32 - func_ov129_020d3638_inline2(paddleIndex) - line;
+        column = 256 - GetTouchRecordXByUnsignedIndex(paddleIndex) - column;
+        line = -32 - GetTouchRecordYByUnsignedIndex(paddleIndex) - line;
     }
     mPaddles[paddleIndex].mGrabOffsetX = column << 12;
     mPaddles[paddleIndex].mGrabOffsetY = line << 12;

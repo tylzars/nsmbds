@@ -56,7 +56,7 @@
 #define TALLY_SCREEN_RANK_DELAY_FRAMES 50
 #define TALLY_SCREEN_JINGLE_DELAY_FRAMES 80
 
-static inline BOOL func_ov130_0212bf6c_inline(s32 recordIndex) {
+static inline BOOL IsTouchDownAndChanged(s32 recordIndex) {
     BOOL isPressed = FALSE;
     if (gTouchRecords[recordIndex].mDown != 0) {
         if (gTouchRecords[recordIndex].mDownChanged != 0) {
@@ -346,7 +346,7 @@ s32 TallyScreen::AdvanceOnExecute() {
             break;
         case TALLY_SCREEN_STATE_RANK_BY_SCORE:
             for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
-                if (func_ov130_0212bf6c_inline(rowIndex)) {
+                if (IsTouchDownAndChanged(rowIndex)) {
                     StartSound(NCS_SE_SYS_DECIDE);
                     break;
                 }
@@ -406,7 +406,7 @@ s32 TallyScreen::AdvanceOnExecute() {
             break;
         case TALLY_SCREEN_STATE_PRESS_THEN_MOVE_BUTTONS:
             for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
-                if (func_ov130_0212bf6c_inline(rowIndex)) {
+                if (IsTouchDownAndChanged(rowIndex)) {
                     StartSound(NCS_SE_SYS_DECIDE);
                     break;
                 }
@@ -540,7 +540,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                 UpdateBackground();
                 if (GetRoundCount() == GetRoundIndex()) {
                     if (mIsLeaveStarted == 0) {
-                        if (!func_ov130_0212bf6c_inline(gTouchRecordIndex)) {
+                        if (!IsTouchDownAndChanged(gTouchRecordIndex)) {
                             break;
                         }
                         if ((u8) (gTouchRecords[gOwnParticipantIndex].mX - 88) >= 128) {
@@ -570,7 +570,7 @@ s32 TallyScreen::AdvanceOnExecute() {
                     }
                 } else {
                     for (rowIndex = 0; rowIndex < mCount; rowIndex++) {
-                        if (func_ov130_0212bf6c_inline(rowIndex)) {
+                        if (IsTouchDownAndChanged(rowIndex)) {
                             mIsLeaveStarted = 1;
                             StartSound(NCS_SE_SYS_DECIDE);
                             break;
@@ -588,7 +588,7 @@ s32 TallyScreen::AdvanceOnExecute() {
             } else if (mIsGoalReached != 0) {
                 UpdateBackground();
                 if (mIsLeaveStarted == 0) {
-                    if (!func_ov130_0212bf6c_inline(gTouchRecordIndex)) {
+                    if (!IsTouchDownAndChanged(gTouchRecordIndex)) {
                         break;
                     }
                     if ((u8) (gTouchRecords[gOwnParticipantIndex].mX - 88) >= 128) {

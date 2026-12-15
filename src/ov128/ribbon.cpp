@@ -29,8 +29,8 @@ s32 gSetupCrossedPitchEnd = -310;
 s32 gApplySmallOffsetPitchEnd = -310;
 s32 gApplySmallOffsetPitchCenter = 280;
 
-static inline void SubtractVec3FromVector(Vector *firstVec, const Vec3 &secondVec) {
-    VEC_Subtract(firstVec, &secondVec, firstVec);
+static inline void SubtractVectorInPlace(Vector *minuend, const Vec3 &subtrahend) {
+    VEC_Subtract(minuend, &subtrahend, minuend);
 }
 
 static inline s32 ComputeVectorDotProduct(Vector *firstVec, const Vec3 &secondVec) {
@@ -78,8 +78,8 @@ void Ribbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
     mCrossedVelocity.y = -mCrossDirection.y;
     mCrossedVelocity.z = -mCrossDirection.z;
     mCrossedVelocity.MultiplyInPlace(2048);
-    SubtractVec3FromVector(&firstVec, mCenter);
-    SubtractVec3FromVector(&secondVec, mCenter);
+    SubtractVectorInPlace(&firstVec, mCenter);
+    SubtractVectorInPlace(&secondVec, mCenter);
     s32 length = firstVec.ComputeDistanceTo(&secondVec);
     mHalfLength = length >> 1;
     s32 thirdLength = length / 3;
@@ -128,7 +128,7 @@ void Ribbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoint) {
         }
         Vector targetOffsetFromCenter(*gRibbonTargets[targetIndex]->GetPosition());
         Vector targetVelocity(*gRibbonTargets[targetIndex]->GetVelocity());
-        SubtractVec3FromVector(&targetOffsetFromCenter, mCenter);
+        SubtractVectorInPlace(&targetOffsetFromCenter, mCenter);
         s32 alongPosition = ComputeVectorDotProduct(&mDirection, targetOffsetFromCenter);
         s32 crossPosition = ComputeVectorDotProduct(&mCrossDirection, targetOffsetFromCenter);
         s32 crossSpeed = ComputeVectorDotProduct(&mCrossDirection, targetVelocity);

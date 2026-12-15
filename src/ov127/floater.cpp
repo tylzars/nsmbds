@@ -1094,8 +1094,8 @@ static inline void AddOffsetToVector(Vector *position, const Vec3 &offset) {
     VEC_Add(position, &offset, position);
 }
 
-static inline void func_ov127_020a0050_inlineB(Vector *position, const Vec3 &offset) {
-    VEC_Subtract(position, &offset, position);
+static inline void SubtractVectorInPlace(Vector *minuend, const Vec3 &subtrahend) {
+    VEC_Subtract(minuend, &subtrahend, minuend);
 }
 
 void Floater::StartSquashOrPushOnContact() {
@@ -1380,7 +1380,7 @@ void AdvanceFloatersAndPushApart() {
                 if (offset.ComputeLength() < 0x12000 && velocityDifference.ComputeLength() < 0x100 &&
                     offset.TryNormalize()) {
                     AddOffsetToVector(firstPos, offset);
-                    func_ov127_020a0050_inlineB(secondPos, offset);
+                    SubtractVectorInPlace(secondPos, offset);
                     gFloaters[k].mIsBumped = 1;
                     gFloaters[otherIndex].mIsBumped = 1;
                 }

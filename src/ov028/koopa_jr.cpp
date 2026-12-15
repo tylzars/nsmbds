@@ -81,11 +81,8 @@
 #define KOOPA_JR_RUN_OFF_FIRST_WAIT_FRAMES 0x20
 #define KOOPA_JR_RUN_OFF_SECOND_WAIT_FRAMES 0x28
 
-static inline BOOL func_ov028_0213c0f0_inline(KoopaJrFn *firstEntry, KoopaJrFn *secondEntry) {
-    if (firstEntry == secondEntry) {
-        return TRUE;
-    }
-    return FALSE;
+template <class T> static inline BOOL IsFuncEntryEqual(T *firstEntry, T *secondEntry) {
+    return firstEntry == secondEntry;
 }
 
 const u16 gKoopaJrAttackKind2Level1[2] = {1, 0};
@@ -276,21 +273,21 @@ void KoopaJr::ResolveContactKindZeroOrThree(Collider *collider, SlotPlayer *reac
     KoopaJrFn *currentFuncEntry = mCurrentFuncEntry;
     s32 shouldDamage = 1;
     s32 skipPushBack = 0;
-    BOOL isCurrentGuardEntry = func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrGuardEntry);
-    if (isCurrentGuardEntry != 0 || func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrGuardEndEntry) != 0) {
+    BOOL isCurrentGuardEntry = IsFuncEntryEqual(currentFuncEntry, &gKoopaJrGuardEntry);
+    if (isCurrentGuardEntry != 0 || IsFuncEntryEqual(currentFuncEntry, &gKoopaJrGuardEndEntry) != 0) {
         if (mAnimationFrame <= 0x5000) {
             checkStomp = 1;
         }
     }
-    BOOL isCurrentStunnedEntry = func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrStunnedEntry);
-    if (isCurrentStunnedEntry != 0 || func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrJumpThenRunEntry) != 0 ||
-        func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrJumpStartEntry) != 0 ||
-        func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrJumpAirborneEntry) != 0 ||
-        func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrJumpLandingEntry) != 0) {
+    BOOL isCurrentStunnedEntry = IsFuncEntryEqual(currentFuncEntry, &gKoopaJrStunnedEntry);
+    if (isCurrentStunnedEntry != 0 || IsFuncEntryEqual(currentFuncEntry, &gKoopaJrJumpThenRunEntry) != 0 ||
+        IsFuncEntryEqual(currentFuncEntry, &gKoopaJrJumpStartEntry) != 0 ||
+        IsFuncEntryEqual(currentFuncEntry, &gKoopaJrJumpAirborneEntry) != 0 ||
+        IsFuncEntryEqual(currentFuncEntry, &gKoopaJrJumpLandingEntry) != 0) {
         checkStomp = 1;
         skipPushBack = 1;
     }
-    if (func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrKnockedUpEntry) != 0 || isCurrentStunnedEntry != 0) {
+    if (IsFuncEntryEqual(currentFuncEntry, &gKoopaJrKnockedUpEntry) != 0 || isCurrentStunnedEntry != 0) {
         shouldDamage = 0;
         if (isCurrentStunnedEntry != 0) {
             skipPushBack = shouldDamage;
@@ -325,8 +322,8 @@ void KoopaJr::ResolveContactKindZeroOrThree(Collider *collider, SlotPlayer *reac
 void KoopaJr::ResolveContactKindOneOrTwo(Collider *collider, SlotPlayer *reactiveObject) {
     KoopaJrFn *currentFuncEntry = mCurrentFuncEntry;
     s32 checkStomp = 1;
-    BOOL isCurrentGuardEntry = func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrGuardEntry);
-    if (isCurrentGuardEntry != 0 || func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrGuardEndEntry) != 0) {
+    BOOL isCurrentGuardEntry = IsFuncEntryEqual(currentFuncEntry, &gKoopaJrGuardEntry);
+    if (isCurrentGuardEntry != 0 || IsFuncEntryEqual(currentFuncEntry, &gKoopaJrGuardEndEntry) != 0) {
         if (mAnimationFrame > 0x5000) {
             checkStomp = 0;
         }
@@ -393,10 +390,10 @@ void KoopaJr::ReactToStomp() {
     }
     if (giantContactResult == 2) {
         KoopaJrFn *currentFuncEntry = mCurrentFuncEntry;
-        if (func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrKnockedUpEntry) != 0) {
+        if (IsFuncEntryEqual(currentFuncEntry, &gKoopaJrKnockedUpEntry) != 0) {
             return;
         }
-        if (func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrStunnedEntry) != 0) {
+        if (IsFuncEntryEqual(currentFuncEntry, &gKoopaJrStunnedEntry) != 0) {
             return;
         }
         SetCurrentFunc(&gKoopaJrKnockedUpEntry);
@@ -428,9 +425,9 @@ void KoopaJr::ReactToStomp() {
 
 void KoopaJr::ReactToProjectile() {
     KoopaJrFn *currentFuncEntry = mCurrentFuncEntry;
-    BOOL isCurrentGuardEntry = func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrGuardEntry);
+    BOOL isCurrentGuardEntry = IsFuncEntryEqual(currentFuncEntry, &gKoopaJrGuardEntry);
     if (isCurrentGuardEntry == 0 &&
-        func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrAnimationThenReadyEntry) == 0) {
+        IsFuncEntryEqual(currentFuncEntry, &gKoopaJrAnimationThenReadyEntry) == 0) {
         mDamage = mDamage + 0x10;
         StartHurtOrDefeat(1);
         mIsFogEnabled = 1;
@@ -456,10 +453,10 @@ void KoopaJr::ReactToRecordedContact() {}
 
 void KoopaJr::ReactToEnemyContact() {
     KoopaJrFn *currentFuncEntry = mCurrentFuncEntry;
-    if (func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrKnockedUpEntry) != 0) {
+    if (IsFuncEntryEqual(currentFuncEntry, &gKoopaJrKnockedUpEntry) != 0) {
         return;
     }
-    if (func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrStunnedEntry) != 0) {
+    if (IsFuncEntryEqual(currentFuncEntry, &gKoopaJrStunnedEntry) != 0) {
         return;
     }
     SetCurrentFunc(&gKoopaJrKnockedUpEntry);
@@ -482,7 +479,7 @@ void KoopaJr::ReactToGroundPoundDive() {
     u8 damageApplied = 0;
     GetDamageLevel();
     if (mKind == 0 || mKind == 3) {
-        if (func_ov028_0213c0f0_inline(mCurrentFuncEntry, &gKoopaJrStunnedEntry) != 0) {
+        if (IsFuncEntryEqual(mCurrentFuncEntry, &gKoopaJrStunnedEntry) != 0) {
             if (mStompCount != 0) {
                 mDamage = 0x90;
             } else {
@@ -491,7 +488,7 @@ void KoopaJr::ReactToGroundPoundDive() {
             damageApplied = 1;
         }
     } else {
-        if (func_ov028_0213c0f0_inline(mCurrentFuncEntry, &gKoopaJrGuardEntry) == 0 && damageApplied == 0) {
+        if (IsFuncEntryEqual(mCurrentFuncEntry, &gKoopaJrGuardEntry) == 0 && damageApplied == 0) {
             if (mStompCount != 0) {
                 mDamage = 0x90;
             } else {
@@ -512,10 +509,10 @@ void KoopaJr::ReactToGroundPoundDive() {
 
 void KoopaJr::ReactToBlueShellSlide() {
     KoopaJrFn *currentFuncEntry = mCurrentFuncEntry;
-    if (func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrKnockedUpEntry) != 0) {
+    if (IsFuncEntryEqual(currentFuncEntry, &gKoopaJrKnockedUpEntry) != 0) {
         return;
     }
-    if (func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrStunnedEntry) != 0) {
+    if (IsFuncEntryEqual(currentFuncEntry, &gKoopaJrStunnedEntry) != 0) {
         return;
     }
     SetCurrentFunc(&gKoopaJrKnockedUpEntry);
@@ -744,7 +741,7 @@ BOOL KoopaJr::TryStartAttack() {
             }
         }
     }
-    if (func_ov028_0213c0f0_inline(mCurrentFuncEntry, &gKoopaJrReadyEntry) != 0) {
+    if (IsFuncEntryEqual(mCurrentFuncEntry, &gKoopaJrReadyEntry) != 0) {
         if (mAttackTimer == 0 && mRotating == 0) {
             u32 attackValue = AdvanceAttackIndex();
             if (attackValue == 2) {
@@ -1076,7 +1073,7 @@ BOOL KoopaJr::AdvanceRunTowardPlayer() {
                     }
                 }
             }
-            if (func_ov028_0213c0f0_inline(mCurrentFuncEntry, &gKoopaJrRunTowardPlayerEntry) != 0) {
+            if (IsFuncEntryEqual(mCurrentFuncEntry, &gKoopaJrRunTowardPlayerEntry) != 0) {
                 if (mRotating != 0) {
                     mSkidding = 1;
                     SetCurrentFunc(&gKoopaJrSlowToStopEntry);
@@ -1275,7 +1272,7 @@ BOOL KoopaJr::AdvanceProjectileHold() {
             } else {
                 SetCurrentFunc(&gKoopaJrProjectileThrowEntry);
             }
-        } else if (func_ov028_0213c0f0_inline(mCurrentFuncEntry, &gKoopaJrGuardEntry) != 0) {
+        } else if (IsFuncEntryEqual(mCurrentFuncEntry, &gKoopaJrGuardEntry) != 0) {
             CreateProjectile();
             mProjectileColliderTimer = 0x1c;
         }
@@ -1308,7 +1305,7 @@ BOOL KoopaJr::AdvanceProjectileThrow() {
                 SetCurrentFunc(&gKoopaJrReadyEntry);
                 mAttackTimer = 0x40;
             }
-        } else if (func_ov028_0213c0f0_inline(mCurrentFuncEntry, &gKoopaJrGuardEntry) != 0) {
+        } else if (IsFuncEntryEqual(mCurrentFuncEntry, &gKoopaJrGuardEntry) != 0) {
             CreateProjectile();
             mProjectileColliderTimer = 0x1c;
         }
@@ -1459,7 +1456,7 @@ BOOL KoopaJr::AdvanceGuardEnd() {
             *mKoopaJrNsbva.mAnimationObject = mDefaultVisibilityFrame;
         }
         if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
-            if (func_ov028_0213c0f0_inline(mCurrentFuncEntry, &gKoopaJrGuardEndEntry) != 0) {
+            if (IsFuncEntryEqual(mCurrentFuncEntry, &gKoopaJrGuardEndEntry) != 0) {
                 SetCurrentFunc(&gKoopaJrReadyEntry);
             }
         }
@@ -2108,24 +2105,24 @@ BOOL KoopaJr::AdvanceNormalState() {
         ClampPosXToObjectBounds();
     }
     KoopaJrFn *currentFuncEntry = mCurrentFuncEntry;
-    BOOL isCurrentReadyEntry = func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrReadyEntry);
-    if (isCurrentReadyEntry != 0 || func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrJumpThenRunEntry) != 0 ||
-        func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrRunAtFixedSpeedEntry) != 0 ||
-        func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrRunTowardPlayerEntry) != 0 ||
-        func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrSlowToStopEntry) != 0 ||
-        func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrJumpStartEntry) != 0 ||
-        func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrJumpAirborneEntry) != 0 ||
-        func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrJumpLandingEntry) != 0 ||
-        func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrProjectileBeginEntry) != 0 ||
-        func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrProjectileHoldEntry) != 0 ||
-        func_ov028_0213c0f0_inline(currentFuncEntry, &gKoopaJrProjectileThrowEntry) != 0 || isCurrentReadyEntry != 0) {
+    BOOL isCurrentReadyEntry = IsFuncEntryEqual(currentFuncEntry, &gKoopaJrReadyEntry);
+    if (isCurrentReadyEntry != 0 || IsFuncEntryEqual(currentFuncEntry, &gKoopaJrJumpThenRunEntry) != 0 ||
+        IsFuncEntryEqual(currentFuncEntry, &gKoopaJrRunAtFixedSpeedEntry) != 0 ||
+        IsFuncEntryEqual(currentFuncEntry, &gKoopaJrRunTowardPlayerEntry) != 0 ||
+        IsFuncEntryEqual(currentFuncEntry, &gKoopaJrSlowToStopEntry) != 0 ||
+        IsFuncEntryEqual(currentFuncEntry, &gKoopaJrJumpStartEntry) != 0 ||
+        IsFuncEntryEqual(currentFuncEntry, &gKoopaJrJumpAirborneEntry) != 0 ||
+        IsFuncEntryEqual(currentFuncEntry, &gKoopaJrJumpLandingEntry) != 0 ||
+        IsFuncEntryEqual(currentFuncEntry, &gKoopaJrProjectileBeginEntry) != 0 ||
+        IsFuncEntryEqual(currentFuncEntry, &gKoopaJrProjectileHoldEntry) != 0 ||
+        IsFuncEntryEqual(currentFuncEntry, &gKoopaJrProjectileThrowEntry) != 0 || isCurrentReadyEntry != 0) {
         mAimActive = 1;
         RefreshAimRotation();
     } else {
         mAimActive = 0;
         mAimRotation = -0x3000;
     }
-    if (func_ov028_0213c0f0_inline(mCurrentFuncEntry, &gKoopaJrIntroEntry) == 0 && mEdgeZoomOff == 0) {
+    if (IsFuncEntryEqual(mCurrentFuncEntry, &gKoopaJrIntroEntry) == 0 && mEdgeZoomOff == 0) {
         RequestEdgeZoom(mPos.x);
         mUnk_568 = mUnk_568 & ~4;
     }

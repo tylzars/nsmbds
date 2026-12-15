@@ -186,8 +186,8 @@ static inline void AddVectorInPlace(Vector *vector, Vec3 *addend) {
     VEC_Add(vector, addend, vector);
 }
 
-static inline void func_ov127_0209f240_inlineB(Vector *vector, Vec3 *subtrahend) {
-    VEC_Subtract(vector, subtrahend, vector);
+static inline void SubtractVectorInPlace(Vector *minuend, const Vec3 &subtrahend) {
+    VEC_Subtract(minuend, &subtrahend, minuend);
 }
 
 static inline s32 DotProductWith(Vector *vector, Vec3 *other) {
@@ -211,7 +211,7 @@ void FallingPart::AdvanceFallAndTumble() {
     facingDot = DotProductWith(&mUpAxis, &velocityWithWind);
     Vector dragVector = mUpAxis.ComputeMultiplied(facingDot);
     dragVector.MultiplyInPlace(0x300);
-    func_ov127_0209f240_inlineB(&mVelocity, &dragVector);
+    SubtractVectorInPlace(&mVelocity, dragVector);
     Vector airflowVector(velocityWithWind.x, velocityWithWind.y, velocityWithWind.z);
     if (airflowVector.TryNormalize()) {
         Quaternion airflowRotation;

@@ -57,8 +57,8 @@ const u16 gSlotOffsetX[60] = {0x80, 0xa0, 0x40, 0x70, 0xc0, 0x60, 0xb0, 0x30, 0x
                                          0x20, 0x40, 0xb0, 0xa0, 0x60, 0xf0, 0x30, 0xd0, 0xe0, 0x60, 0x30, 0x10};
 const TileBoundsRecord gWYouganKindMaskClearTopBounds = {0x86002000, 0, -32768};
 
-static inline BOOL func_ov054_02162c44_inline(WYouganFn *handlerPtr, WYouganFn handler) {
-    return *handlerPtr == handler;
+template <class T> static inline BOOL IsFuncEqual(T *firstFunc, T secondFunc) {
+    return *firstFunc == secondFunc;
 }
 
 static inline BOOL IsPlayerGiant(SlotPlayer *slotPlayer) {
@@ -448,10 +448,10 @@ s32 WYougan::DrawObject() {
     PlaneVector mainScroll;
     PlaneVector bg3Scroll;
     s32 currentSlot = gCurrentSlot;
-    if (func_ov054_02162c44_inline(&mCurrentFunc, &WYougan::AdvanceStartTimerThenStartDrop)) {
+    if (IsFuncEqual(&mCurrentFunc, &WYougan::AdvanceStartTimerThenStartDrop)) {
         return 1;
     }
-    if (func_ov054_02162c44_inline(&mCurrentFunc, &WYougan::AdvanceLaunchFromOwner)) {
+    if (IsFuncEqual(&mCurrentFunc, &WYougan::AdvanceLaunchFromOwner)) {
         mainScroll.mX = gHorizontalScrolls[currentSlot].mMainScroll;
         mainScroll.mY = gVerticalScrolls[currentSlot].mMainScroll;
         bg3Scroll.mX = gHorizontalScrolls[currentSlot].mBg3Scroll;
@@ -461,7 +461,7 @@ s32 WYougan::DrawObject() {
     for (i = 0; i < 10; i++) {
         u16 slotBit = 1 << i;
         if ((u16) (mHiddenMask & slotBit) == 0) {
-            if (func_ov054_02162c44_inline(&mCurrentFunc, &WYougan::AdvanceLaunchFromOwner)) {
+            if (IsFuncEqual(&mCurrentFunc, &WYougan::AdvanceLaunchFromOwner)) {
                 scrolledPos.mX = mSlotPositions[i].mX - bg3Scroll.mX + mainScroll.mX;
                 s32 k = mSlotPositions[i].mY;
                 scrolledPos.mY = -(mainScroll.mY - (k + bg3Scroll.mY));
@@ -526,13 +526,13 @@ void WYougan::AddTransientAtSlot(s32 slotIndex) {
     PlaneVector bg3Scroll;
     s32 currentSlot = gCurrentSlot;
     transientPos.z = 0x200000;
-    if (func_ov054_02162c44_inline(&mCurrentFunc, &WYougan::AdvanceLaunchFromOwner)) {
+    if (IsFuncEqual(&mCurrentFunc, &WYougan::AdvanceLaunchFromOwner)) {
         mainScroll.mX = gHorizontalScrolls[currentSlot].mMainScroll;
         mainScroll.mY = gVerticalScrolls[currentSlot].mMainScroll;
         bg3Scroll.mX = gHorizontalScrolls[currentSlot].mBg3Scroll;
         bg3Scroll.mY = gVerticalScrolls[currentSlot].mBg3Scroll;
     }
-    if (func_ov054_02162c44_inline(&mCurrentFunc, &WYougan::AdvanceLaunchFromOwner)) {
+    if (IsFuncEqual(&mCurrentFunc, &WYougan::AdvanceLaunchFromOwner)) {
         transientPos.x = mainScroll.mX + (mSlotPositions[slotIndex].mX - bg3Scroll.mX);
         s32 k = mSlotPositions[slotIndex].mY;
         transientPos.y = -(mainScroll.mY - (k + bg3Scroll.mY));

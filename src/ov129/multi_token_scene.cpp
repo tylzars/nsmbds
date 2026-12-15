@@ -53,24 +53,23 @@ static inline s32 IsLineNotTouchingInk(MultiTokenScene *multiTokenScene, PlaneVe
     return multiTokenScene->DoesLineTouchInk(&firstCopy, &secondCopy) == 0;
 }
 
-static inline s32 func_ov129_020c6b74_inline3(MultiTokenScene *multiTokenScene, PlaneVector *firstPoint,
-                                              PlaneVector *secondPoint) {
-    PlaneVector firstCopy;
-    firstCopy.mX = firstPoint->mX;
-    firstCopy.mY = firstPoint->mY;
-    PlaneVector secondCopy;
-    secondCopy.mX = secondPoint->mX;
-    secondCopy.mY = secondPoint->mY;
-    return multiTokenScene->DoesLineTouchInk(&firstCopy, &secondCopy) == 1;
+template <class T> static inline BOOL IsLineTouchingInk(T *scene, PlaneVector *firstPoint, PlaneVector *secondPoint) {
+    PlaneVector firstPointCopy;
+    firstPointCopy.mX = firstPoint->mX;
+    firstPointCopy.mY = firstPoint->mY;
+    PlaneVector secondPointCopy;
+    secondPointCopy.mX = secondPoint->mX;
+    secondPointCopy.mY = secondPoint->mY;
+    return scene->DoesLineTouchInk(&firstPointCopy, &secondPointCopy) == 1;
 }
 
-static inline s32 func_ov129_020c69f4_inline(s32 touchIndex) {
+static inline BOOL IsTouchDownAndChanged(s32 touchIndex) {
     if (gTouchRecords[touchIndex].mDown != 0) {
         if (gTouchRecords[touchIndex].mDownChanged != 0) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 const MultiWrongFigureFrameOrder gMultiWrongFigureFrameOrder = {0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 2, 1, 0};
@@ -1084,7 +1083,7 @@ void MultiTokenScene::AdvanceBridgeDrawing() {
                     insetFirstPoint.mX -= 2;
                     insetSecondPoint.mX += 2;
                 }
-                if (func_ov129_020c6b74_inline3(this, &insetFirstPoint, &insetSecondPoint) != 0) {
+                if (IsLineTouchingInk(this, &insetFirstPoint, &insetSecondPoint) != 0) {
                     if (mIsTouchInSpeedZoneByPlayer[i] == 0) {
                         StartSound(NCS_SE_SYS_BUZZER);
                     }
@@ -1162,7 +1161,7 @@ void MultiTokenScene::RefreshSpeedUpFromTouch() {
         if ((gParticipantFlags[i] & 2) == 0) {
             continue;
         }
-        if (func_ov129_020c69f4_inline((s64) i) != 0) {
+        if (IsTouchDownAndChanged((s64) i) != 0) {
             mIsTouchInSpeedZoneByPlayer[i] = 0;
             mSpeedUpHoldFramesByPlayer[i] = 0;
         }

@@ -564,7 +564,7 @@ gTitleButtonHalfSizes kind:data(any) addr:0x02137c18
 gTitleButtonImageIndices kind:data(any) addr:0x02137c1c
 gTitleButtonStartPositions kind:data(word[2]) addr:0x02137c20
 gLobbyKindButtonImageIndices kind:data(word) addr:0x02137c28
-@3224 kind:data(word) addr:0x02137c2c local
+@3208 kind:data(word) addr:0x02137c2c local
 gRankSoundIds kind:data(any) addr:0x02137c30
 gTiedRowPositions kind:data(any) addr:0x02137c40
 gLowerRowPositions kind:data(word[8]) addr:0x02137c60
@@ -572,7 +572,7 @@ gSubBgScrollYByEntry kind:data(any) addr:0x02137c80
 gPaletteFileIdByEntry kind:data(any) addr:0x02137c90
 gSubBgScrollXByEntry kind:data(word[4]) addr:0x02137ca0
 gEntryCounts kind:data(word[4]) addr:0x02137cb0
-@2370 kind:data(word[27]) addr:0x02137cc0 local
+@2354 kind:data(word[27]) addr:0x02137cc0 local
 gIdentityQuaternion kind:data(any) addr:0x02137d2c
 __sinit_sound_engine.cpp kind:function(arm,size=0x14) addr:0x02137d3c local
 __sinit_tally_screen.cpp kind:function(arm,size=0x24) addr:0x02137d50 local
@@ -599,7 +599,7 @@ gJingleId kind:data(any) addr:0x021385a4
 gLastStartedMusicId kind:data(any) addr:0x021385a8
 data_ov130_021385ac kind:data(any) addr:0x021385ac
 gPlayableSeqCounts kind:data(any) addr:0x021385b0
-@4184 kind:data(byte[22]) addr:0x02138660 local
+@4168 kind:data(byte[22]) addr:0x02138660 local
 gRowSpacingByPlayerCount kind:data(any) addr:0x02138678
 gFirstRowByPlayerCount kind:data(any) addr:0x0213867c
 gSlideRowByPlayerCountAndPlayer kind:data(any) addr:0x02138680
@@ -654,34 +654,34 @@ gHubButtonRows kind:data(byte[2]) addr:0x02138f84
 gHubButtonImageIndices kind:data(any) addr:0x02138f88
 gHubButtonStartColumns kind:data(any) addr:0x02138f8c
 gHubScreenRecord kind:data(any) addr:0x02138f90
-@2351 kind:data(byte[5]) addr:0x02139000 local
-@2346 kind:data(byte[5]) addr:0x02139008 local
-@2357 kind:data(byte[5]) addr:0x02139010 local
-@2353 kind:data(byte[6]) addr:0x02139018 local
-@2352 kind:data(byte[6]) addr:0x02139020 local
-@2369 kind:data(byte[6]) addr:0x02139028 local
-@2360 kind:data(byte[6]) addr:0x02139030 local
-@2356 kind:data(byte[6]) addr:0x02139038 local
-@2345 kind:data(byte[6]) addr:0x02139040 local
-@2347 kind:data(byte[7]) addr:0x02139048 local
-@2362 kind:data(byte[7]) addr:0x02139050 local
-@2354 kind:data(byte[7]) addr:0x02139058 local
-@2358 kind:data(byte[7]) addr:0x02139060 local
-@2368 kind:data(byte[7]) addr:0x02139068 local
-@2365 kind:data(any) addr:0x02139070 local
-@2366 kind:data(any) addr:0x02139078 local
-@2348 kind:data(any) addr:0x02139080 local
-@2367 kind:data(any) addr:0x02139088 local
-@2350 kind:data(any) addr:0x02139090 local
+@2335 kind:data(byte[5]) addr:0x02139000 local
+@2330 kind:data(byte[5]) addr:0x02139008 local
+@2341 kind:data(byte[5]) addr:0x02139010 local
+@2337 kind:data(byte[6]) addr:0x02139018 local
+@2336 kind:data(byte[6]) addr:0x02139020 local
+@2353 kind:data(byte[6]) addr:0x02139028 local
+@2344 kind:data(byte[6]) addr:0x02139030 local
+@2340 kind:data(byte[6]) addr:0x02139038 local
+@2329 kind:data(byte[6]) addr:0x02139040 local
+@2331 kind:data(byte[7]) addr:0x02139048 local
+@2346 kind:data(byte[7]) addr:0x02139050 local
+@2338 kind:data(byte[7]) addr:0x02139058 local
+@2342 kind:data(byte[7]) addr:0x02139060 local
+@2352 kind:data(byte[7]) addr:0x02139068 local
+@2349 kind:data(any) addr:0x02139070 local
+@2350 kind:data(any) addr:0x02139078 local
+@2332 kind:data(any) addr:0x02139080 local
+@2351 kind:data(any) addr:0x02139088 local
+@2334 kind:data(any) addr:0x02139090 local
 gKindRecord338 kind:data(any) addr:0x02139098
-@2343 kind:data(byte[9]) addr:0x021390a0 local
-@2344 kind:data(byte[9]) addr:0x021390ac local
-@2349 kind:data(byte[9]) addr:0x021390b8 local
-@2363 kind:data(byte[9]) addr:0x021390c4 local
-@2355 kind:data(byte[9]) addr:0x021390d0 local
-@2359 kind:data(byte[10]) addr:0x021390dc local
-@2364 kind:data(byte[11]) addr:0x021390e8 local
-@2361 kind:data(any) addr:0x021390f4 local
+@2327 kind:data(byte[9]) addr:0x021390a0 local
+@2328 kind:data(byte[9]) addr:0x021390ac local
+@2333 kind:data(byte[9]) addr:0x021390b8 local
+@2347 kind:data(byte[9]) addr:0x021390c4 local
+@2339 kind:data(byte[9]) addr:0x021390d0 local
+@2343 kind:data(byte[10]) addr:0x021390dc local
+@2348 kind:data(byte[11]) addr:0x021390e8 local
+@2345 kind:data(any) addr:0x021390f4 local
 gMenuEntryCodes kind:data(byte[54]) addr:0x02139100
 gFadeOutColorDefault kind:data(byte[2]) addr:0x02139194
 gFadeInColorDefault kind:data(byte[2]) addr:0x02139198
