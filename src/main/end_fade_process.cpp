@@ -218,7 +218,7 @@ Process *CreateRequestedObjectIfPending(void) {
     return NULL;
 }
 
-void SetActiveObjectFade(void *fade) {
+void SetActiveObjectFade(VirtualRoot *fade) {
     BrightnessFade *brightnessFade = (BrightnessFade *) fade;
     if (gLastSetObjectFade != NULL) {
         if (gLastSetObjectFade->IsFadeClear() != 0) {

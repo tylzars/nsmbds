@@ -6,6 +6,7 @@
 class BlendBrightnessFade;
 class BrightnessFade;
 class EndResetHook;
+class VirtualRoot;
 
 struct SoundEntryPool;
 
@@ -48,5 +49,5 @@ public:
 
 extern "C" {
 void SetObjectFadeActiveAndStopped(void);
-void SetActiveObjectFade(void *fade);
+void SetActiveObjectFade(VirtualRoot *fade);
 }

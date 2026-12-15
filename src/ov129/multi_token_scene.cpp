@@ -488,12 +488,12 @@ void MultiTokenScene::SaveBg0CharsOfCurrentPlayer() {
 
 void MultiTokenScene::SaveSubBg0Chars() {
     u8 *savedChars = SUB_BG0_CHAR_U8() + 0x6000;
-    MIi_CpuCopy16(G2S_GetBG0CharPtr(), (void *) savedChars, 0x6000);
+    MIi_CpuCopy16(G2S_GetBG0CharPtr(), savedChars, 0x6000);
 }
 
 void MultiTokenScene::SaveMainBg0Chars() {
     u8 *savedChars = BG0_CHAR_U8() + 0xc000;
-    MIi_CpuCopy16(G2_GetBG0CharPtr(), (void *) savedChars, 0x6000);
+    MIi_CpuCopy16(G2_GetBG0CharPtr(), savedChars, 0x6000);
 }
 
 void MultiTokenScene::RestoreBg0CharsOfCurrentPlayer() {
@@ -514,12 +514,12 @@ void MultiTokenScene::RestoreBg0CharsOfCurrentPlayer() {
 
 void MultiTokenScene::RestoreSubBg0Chars() {
     u8 *bg0Chars = SUB_BG0_CHAR_U8();
-    MIi_CpuCopy16(SUB_BG0_CHAR_U8() + 0x6000, (void *) bg0Chars, 0x6000);
+    MIi_CpuCopy16(SUB_BG0_CHAR_U8() + 0x6000, bg0Chars, 0x6000);
 }
 
 void MultiTokenScene::RestoreMainBg0Chars() {
     u8 *bg0Chars = BG0_CHAR_U8();
-    MIi_CpuCopy16(BG0_CHAR_U8() + 0xc000, (void *) bg0Chars, 0x6000);
+    MIi_CpuCopy16(BG0_CHAR_U8() + 0xc000, bg0Chars, 0x6000);
 }
 
 void MultiTokenScene::AdvanceToken(s32 tokenIndex) {
