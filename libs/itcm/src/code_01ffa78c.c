@@ -76,14 +76,14 @@ void OSi_EnterDmaCallback(u32 dmaNo, void (*callback)(u32), u32 arg) {
     s32 f;
     Unk027e0058 *g;
     Unk027e0058 *h;
-    h = data_027e0058;
+    h = OSi_IrqCallbackInfo;
     h += dmaNo;
-    g = &data_027e0058[dmaNo];
+    g = &OSi_IrqCallbackInfo[dmaNo];
     e = dmaNo;
     e += 8;
     h->mUnk_00 = callback;
-    data_027e0060[dmaNo].mUnk_00 = arg;
+    OSi_IrqCallbackInfo[dmaNo].mUnk_08 = arg;
     f = OS_EnableIrqMask(1 << e);
     d = f;
-    data_027e005c[dmaNo].mUnk_00 = d & 1 << e;
+    OSi_IrqCallbackInfo[dmaNo].mUnk_04 = d & 1 << e;
 }

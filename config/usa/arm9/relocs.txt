@@ -3276,14 +3276,14 @@ from:0x02019894 kind:arm_call to:0x02058120 module:autoload(2)
 from:0x020198a4 kind:arm_call to:0x020580f8 module:autoload(2)
 from:0x020198ac kind:arm_call to:0x02019928 module:main
 from:0x020198b4 kind:arm_call to:0x02019934 module:main
-from:0x020198bc kind:load to:0x027e0184 module:dtcm
+from:0x020198bc kind:load to:0x027e00c8 add:0xbc module:dtcm
 from:0x020198c0 kind:load to:0x027e00c8 module:dtcm
 from:0x020198dc kind:arm_call to:0x02066f7c module:autoload(2)
 from:0x020198f4 kind:arm_call to:0x02058120 module:autoload(2)
 from:0x02019904 kind:arm_call to:0x020580f8 module:autoload(2)
 from:0x0201990c kind:arm_call to:0x02019928 module:main
 from:0x02019914 kind:arm_call to:0x02019934 module:main
-from:0x02019920 kind:load to:0x027e0184 module:dtcm
+from:0x02019920 kind:load to:0x027e00c8 add:0xbc module:dtcm
 from:0x02019924 kind:load to:0x027e00c8 module:dtcm
 from:0x02019930 kind:load to:0x02058148 module:autoload(2)
 from:0x02019940 kind:load to:0x01ff8e44 module:itcm

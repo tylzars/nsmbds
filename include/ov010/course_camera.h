@@ -33,7 +33,6 @@ extern s32 gUnreadCameraInitFirst;
 extern s32 gUnreadCameraInitSecond;
 extern ProcessKind gCourseCameraRecord;
 extern CameraLevelParams gCameraLevelParams[4];
-extern MtxFx44 gProjectionMatrix;
 
 class CourseCamera : public CameraPose {
 public:

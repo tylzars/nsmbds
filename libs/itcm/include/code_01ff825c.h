@@ -12,16 +12,8 @@ typedef struct Unk027e0058 {
     /* 08 */ u32 mUnk_08;
 } Unk027e0058;
 
-typedef struct Unk027e005c {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
-} Unk027e005c;
-
 extern void (*gWordBase[22])(void);
-extern Unk027e0058 data_027e0058[];
-extern Unk027e005c data_027e005c[];
-extern Unk027e005c data_027e0060[];
+extern Unk027e0058 OSi_IrqCallbackInfo[];
 extern u16 OSi_IrqCallbackInfoIndex[];
 
 void OSi_IrqCallback(int index);

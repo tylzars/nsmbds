@@ -115,7 +115,7 @@ void ModelRender::FlushGlobalState() {
 }
 
 void ModelRender::DrawWithScale(Vec3 *scale) {
-    MI_Copy36B(&mDrawMatrix, &data_027e0184);
+    MI_Copy36B(&mDrawMatrix, &NNS_G3dGlb.mPrmBaseRot);
     NNS_G3dGlb.mFlag &= ~0xa4;
     NNS_G3dGlbSetBaseTrans(&mDrawMatrix.mRows[3]);
     if (scale != NULL) {
@@ -126,7 +126,7 @@ void ModelRender::DrawWithScale(Vec3 *scale) {
 }
 
 void ModelRender::DrawWithMatrixAndScale(MtxFx43 *matrix, Vec3 *scale) {
-    MI_Copy36B(matrix, &data_027e0184);
+    MI_Copy36B(matrix, &NNS_G3dGlb.mPrmBaseRot);
     NNS_G3dGlb.mFlag &= ~0xa4;
     NNS_G3dGlbSetBaseTrans(&matrix->mRows[3]);
     if (scale != NULL) {

@@ -14,14 +14,14 @@ void OSi_IrqCallback(int index) {
     u32 c;
     u32 *d;
     c = 1 << OSi_IrqCallbackInfoIndex[index];
-    b = data_027e0058[index].mUnk_00;
-    data_027e0058[index].mUnk_00 = 0;
+    b = OSi_IrqCallbackInfo[index].mUnk_00;
+    OSi_IrqCallbackInfo[index].mUnk_00 = 0;
     if (b != 0) {
-        b(data_027e0060[index].mUnk_00);
+        b(OSi_IrqCallbackInfo[index].mUnk_08);
     }
     d = (u32 *) gWordBase + 0xc00;
     d[0x3fe] |= c;
-    if (data_027e005c[index].mUnk_00 == 0) {
+    if (OSi_IrqCallbackInfo[index].mUnk_04 == 0) {
         OS_DisableIrqMask(c);
     }
 }

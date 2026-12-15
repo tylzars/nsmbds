@@ -188,17 +188,17 @@ src/autoload_3/irq_wait_and_sub_bg_scroll_state.cpp:
 // provisional: file name and boundaries
 src/autoload_3/data_02098290.cpp:
     complete
-    .bss        start:0x02098290 end:0x020982b0
+    .bss        start:0x02098290 end:0x020982b4
 
 // provisional: file name and boundaries
 src/autoload_3/data_020982b0.cpp:
     complete
-    .bss        start:0x020982b0 end:0x020982d4
+    .bss        start:0x020982b4 end:0x020982d8
 
 // provisional: file name and boundaries
 src/autoload_3/data_020982d4.cpp:
     complete
-    .bss        start:0x020982d4 end:0x02098380
+    .bss        start:0x020982d8 end:0x02098380
 
 // provisional: file name and boundaries
 src/autoload_3/sound_command_queue_and_shared_work_buffer.c:

@@ -8,11 +8,11 @@
 
 
 const u32 matColorMask_[8] = {0, 0x7fff, 0x7fff0000, 0x7fff7fff, 0x8000, 0xffff, 0x7fff8000, 0x7fffffff};
-const u8 data_020802bc[9][4] = {
+const u8 pivotUtil_[9][4] = {
     {4, 5, 7, 8}, {3, 5, 6, 8}, {3, 4, 6, 7}, {1, 2, 7, 8}, {0, 2, 6, 8},
     {0, 1, 6, 7}, {1, 2, 4, 5}, {0, 2, 3, 5}, {0, 1, 3, 4},
 };
-const u8 data_020802e0[9][4] = {
+const u8 gRotPivotIndices[9][4] = {
     {4, 5, 7, 8}, {3, 5, 6, 8}, {3, 4, 6, 7}, {1, 2, 7, 8}, {0, 2, 6, 8},
     {0, 1, 6, 7}, {1, 2, 4, 5}, {0, 2, 3, 5}, {0, 1, 3, 4},
 };
@@ -71,10 +71,10 @@ void getMdlRot_(NNSG3dJntAnmResult *out) {
             y = p[1];
             MI_Zero36B(&out->mRot);
             out->mRot.mElements[k] = (node->mFlag & 0x100) ? -0x1000 : 0x1000;
-            out->mRot.mElements[data_020802e0[k][0]] = x;
-            out->mRot.mElements[data_020802e1[k][0]] = y;
-            out->mRot.mElements[data_020802e2[k][0]] = (node->mFlag & 0x200) ? -y : y;
-            out->mRot.mElements[data_020802e3[k][0]] = (node->mFlag & 0x400) ? -x : x;
+            out->mRot.mElements[gRotPivotIndices[k][0]] = x;
+            out->mRot.mElements[gRotPivotIndices[k][1]] = y;
+            out->mRot.mElements[gRotPivotIndices[k][2]] = (node->mFlag & 0x200) ? -y : y;
+            out->mRot.mElements[gRotPivotIndices[k][3]] = (node->mFlag & 0x400) ? -x : x;
         } else {
             out->mRot.mElements[0] = node->mRotFirst;
             out->mRot.mElements[1] = p[0];

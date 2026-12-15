@@ -105,7 +105,7 @@ s32 CourseCamera::DrawObject() {
     NNS_G3dGlb.mCamPos = *cameraPos;
     NNS_G3dGlb.mCamUp = *cameraUp;
     NNS_G3dGlb.mCamTarget = *cameraTarget;
-    G3i_LookAt_(cameraPos, cameraUp, cameraTarget, 0, &gCameraMatrix);
+    G3i_LookAt_(cameraPos, cameraUp, cameraTarget, 0, &NNS_G3dGlb.mCameraMtx);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xe8;
     return CameraProcess::DrawObject();
 }
@@ -230,7 +230,7 @@ Vector CourseCamera::ComputeWrappedPosition(s32 horizontal, s32 vertical, s32 de
 
 void CourseCamera::SetOrthoProjection(s32 top, s32 bottom, s32 left, s32 right, s32 zoom) {
     G3i_OrthoW_(top, bottom, left, right, 0x1000, 0x800000, 0x80000, 1, NULL);
-    G3i_OrthoW_(top, bottom, left, right, 0x1000, 0x800000, 0x80000, 0, &gProjectionMatrix);
+    G3i_OrthoW_(top, bottom, left, right, 0x1000, 0x800000, 0x80000, 0, &NNS_G3dGlb.mProjMtx);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
     gCameraZoom = zoom;
 }

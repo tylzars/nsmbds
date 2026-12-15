@@ -86,7 +86,7 @@ s32 OrthographicCamera::DrawObject() {
     NNS_G3dGlb.mCamPos = *camPos;
     NNS_G3dGlb.mCamUp = *camUp;
     NNS_G3dGlb.mCamTarget = *camTarget;
-    G3i_LookAt_(camPos, camUp, camTarget, 0, &gCameraMatrix);
+    G3i_LookAt_(camPos, camUp, camTarget, 0, &NNS_G3dGlb.mCameraMtx);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xe8;
     return CameraProcess::DrawObject();
 }
@@ -107,6 +107,6 @@ s32 OrthographicCamera::AdvanceOnExecute() {
 
 void OrthographicCamera::SetOrthoProjection(s32 top, s32 bottom, s32 left, s32 right) {
     G3i_OrthoW_(top, bottom, left, right, 0x1000, 0x800000, 0x80000, 1, NULL);
-    G3i_OrthoW_(top, bottom, left, right, 0x1000, 0x800000, 0x80000, 0, &gProjectionMatrix);
+    G3i_OrthoW_(top, bottom, left, right, 0x1000, 0x800000, 0x80000, 0, &NNS_G3dGlb.mProjMtx);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
 }

@@ -27,20 +27,22 @@
 #include "code_02061d7c.h"
 #include "code_020580c4.h"
 
-extern s32 data_027e01a8[];
-
 s32 gPrjMapTexImageParamCommand[2] = {0x2a, 0};
 s32 gEnvMapTexImageParamCommand[2] = {0x2a, 0};
 void *NNS_G3dFuncSbcMatTable[4] = {NNSi_G3dFuncSbc_MAT_InternalDefault, NULL, NULL, NULL};
 s32 gPrjMapTextureMtx[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x10000, 0, 0, 0, 0, 0x10000};
 void *NNS_G3dFuncSbcShpTable[4] = {NNSi_G3dFuncSbc_SHP_InternalDefault, NULL, NULL, NULL};
-s32 data_020854e8[18] = {0x1b171012, 1, 2, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0, 0, 0};
-s32 data_02085530[18] = {0x1b171012, 1, 2, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0, 0, 0};
-void *NNS_G3dFuncSbcTable[32] = {NNSi_G3dFuncSbc_NOP,      NNSi_G3dFuncSbc_RET,    NNSi_G3dFuncSbc_NODE,
-                           NNSi_G3dFuncSbc_MTX,      NNSi_G3dFuncSbc_MAT,    NNSi_G3dFuncSbc_SHP,
-                           NNSi_G3dFuncSbc_NODEDESC, NNSi_G3dFuncSbc_BB,     NNSi_G3dFuncSbc_BBY,
-                           NNSi_G3dFuncSbc_NODEMIX,  NNSi_G3dFuncSbc_CALLDL, NNSi_G3dFuncSbc_POSSCALE,
-                           NNSi_G3dFuncSbc_ENVMAP,   NNSi_G3dFuncSbc_PRJMAP};
+
+extern s32 gSbcBillboardPackedOps[1];
+extern s32 gSbcBillboardOpArgs[2];
+extern s32 gSbcBillboardMatrix[9];
+extern s32 gSbcBillboardPosition[3];
+extern s32 gSbcBillboardScale[3];
+extern s32 gSbcBillboardYPackedOps[1];
+extern s32 gSbcBillboardYOpArgs[2];
+extern s32 gSbcBillboardYAxes[9];
+extern s32 gSbcBillboardYPosition[3];
+extern s32 gSbcBillboardYScale[3];
 
 void NNS_G3dMdlSetMdlDiffAll(NNSG3dResMdl *mdl, u32 color) {
     u32 i;
@@ -325,8 +327,8 @@ void NNSi_G3dFuncSbc_BB(Unk02058424 *state, u32 mode) {
     MtxFx44 t1;
     MtxFx44 t2;
     u32 n = 2;
-    s32 *g0 = (data_020854e8 + 12);
-    s32 *g1 = (data_020854e8 + 15);
+    s32 *g0 = gSbcBillboardPosition;
+    s32 *g1 = gSbcBillboardScale;
     u32 st;
     u32 f;
 
@@ -371,7 +373,7 @@ void NNSi_G3dFuncSbc_BB(Unk02058424 *state, u32 mode) {
             MTX_Copy43To44_(NNS_G3dGlbGetWV(), &t1);
             MTX_Concat44(&c, &t1, &c);
         } else if (NNS_G3dGlb.mFlag & 2) {
-            MTX_Copy43To44_(&gCameraMatrix, &t2);
+            MTX_Copy43To44_(&NNS_G3dGlb.mCameraMtx, &t2);
             MTX_Concat44(&c, &t2, &c);
         }
         g0[0] = c.mRows[3].x;
@@ -382,18 +384,18 @@ void NNSi_G3dFuncSbc_BB(Unk02058424 *state, u32 mode) {
         g1[2] = VEC_Mag((const Vec3 *) &c.mRows[2]);
         if (NNS_G3dGlb.mFlag & 1) {
             reg_G3X_GXFIFO = 0x171012;
-            MIi_CpuSend32(data_020854e8 + 1, &reg_G3X_GXFIFO, 8);
+            MIi_CpuSend32(gSbcBillboardOpArgs, &reg_G3X_GXFIFO, 8);
             MIi_CpuSend32(NNS_G3dGlbGetInvWV(), &reg_G3X_GXFIFO, 48);
             reg_G3X_GXFIFO = 0x1b19;
-            MIi_CpuSend32(data_020854e8 + 3, &reg_G3X_GXFIFO, 60);
+            MIi_CpuSend32(gSbcBillboardMatrix, &reg_G3X_GXFIFO, 60);
         } else if (NNS_G3dGlb.mFlag & 2) {
             reg_G3X_GXFIFO = 0x171012;
-            MIi_CpuSend32(data_020854e8 + 1, &reg_G3X_GXFIFO, 8);
+            MIi_CpuSend32(gSbcBillboardOpArgs, &reg_G3X_GXFIFO, 8);
             MIi_CpuSend32(NNS_G3dGlbGetInvV(), &reg_G3X_GXFIFO, 48);
             reg_G3X_GXFIFO = 0x1b19;
-            MIi_CpuSend32(data_020854e8 + 3, &reg_G3X_GXFIFO, 60);
+            MIi_CpuSend32(gSbcBillboardMatrix, &reg_G3X_GXFIFO, 60);
         } else {
-            MIi_CpuSend32(data_020854e8, &reg_G3X_GXFIFO, 72);
+            MIi_CpuSend32(gSbcBillboardPackedOps, &reg_G3X_GXFIFO, 72);
         }
     }
     if (st != 3) {
@@ -420,9 +422,9 @@ void NNSi_G3dFuncSbc_BBY(Unk02058424 *state, u32 mode) {
     MtxFx44 t1;
     MtxFx44 t2;
     u32 n = 2;
-    s32 *g0 = (data_02085530 + 12);
-    s32 *g1 = (data_02085530 + 15);
-    s32 *g2 = (data_02085530 + 3);
+    s32 *g0 = gSbcBillboardYPosition;
+    s32 *g1 = gSbcBillboardYScale;
+    s32 *g2 = gSbcBillboardYAxes;
     u32 st;
     u32 f;
 
@@ -467,7 +469,7 @@ void NNSi_G3dFuncSbc_BBY(Unk02058424 *state, u32 mode) {
             MTX_Copy43To44_(NNS_G3dGlbGetWV(), &t1);
             MTX_Concat44(&c, &t1, &c);
         } else if (NNS_G3dGlb.mFlag & 2) {
-            MTX_Copy43To44_(&gCameraMatrix, &t2);
+            MTX_Copy43To44_(&NNS_G3dGlb.mCameraMtx, &t2);
             MTX_Concat44(&c, &t2, &c);
         }
         g0[0] = c.mRows[3].x;
@@ -487,18 +489,18 @@ void NNSi_G3dFuncSbc_BBY(Unk02058424 *state, u32 mode) {
         }
         if (NNS_G3dGlb.mFlag & 1) {
             reg_G3X_GXFIFO = 0x171012;
-            MIi_CpuSend32(data_02085530 + 1, &reg_G3X_GXFIFO, 8);
+            MIi_CpuSend32(gSbcBillboardYOpArgs, &reg_G3X_GXFIFO, 8);
             MIi_CpuSend32(NNS_G3dGlbGetInvWV(), &reg_G3X_GXFIFO, 48);
             reg_G3X_GXFIFO = 0x1b19;
-            MIi_CpuSend32(data_02085530 + 3, &reg_G3X_GXFIFO, 60);
+            MIi_CpuSend32(gSbcBillboardYAxes, &reg_G3X_GXFIFO, 60);
         } else if (NNS_G3dGlb.mFlag & 2) {
             reg_G3X_GXFIFO = 0x171012;
-            MIi_CpuSend32(data_02085530 + 1, &reg_G3X_GXFIFO, 8);
+            MIi_CpuSend32(gSbcBillboardYOpArgs, &reg_G3X_GXFIFO, 8);
             MIi_CpuSend32(NNS_G3dGlbGetInvV(), &reg_G3X_GXFIFO, 48);
             reg_G3X_GXFIFO = 0x1b19;
-            MIi_CpuSend32(data_02085530 + 3, &reg_G3X_GXFIFO, 60);
+            MIi_CpuSend32(gSbcBillboardYAxes, &reg_G3X_GXFIFO, 60);
         } else {
-            MIi_CpuSend32(data_02085530, &reg_G3X_GXFIFO, 72);
+            MIi_CpuSend32(gSbcBillboardYPackedOps, &reg_G3X_GXFIFO, 72);
         }
     }
     if (st != 3) {
@@ -726,11 +728,11 @@ void NNSi_G3dFuncSbc_ENVMAP(Unk02058424 *state) {
             lc = 3;
             NNS_G3dGeBufferOP_N(16, &lc, 1);
             if (NNS_G3dGlb.mFlag & 1) {
-                NNS_G3dGeBufferOP_N(26, &gCameraMatrix, 9);
-                NNS_G3dGeBufferOP_N(26, &data_027e0184, 9);
+                NNS_G3dGeBufferOP_N(26, &NNS_G3dGlb.mCameraMtx, 9);
+                NNS_G3dGeBufferOP_N(26, &NNS_G3dGlb.mPrmBaseRot, 9);
                 NNS_G3dGeBufferOP_N(26, m, 9);
             } else if (NNS_G3dGlb.mFlag & 2) {
-                NNS_G3dGeBufferOP_N(26, &gCameraMatrix, 9);
+                NNS_G3dGeBufferOP_N(26, &NNS_G3dGlb.mCameraMtx, 9);
                 NNS_G3dGeBufferOP_N(26, m, 9);
             } else {
                 NNS_G3dGeBufferOP_N(26, m, 9);
@@ -817,8 +819,8 @@ void NNSi_G3dFuncSbc_PRJMAP(Unk02058424 *state) {
         }
         if (f == 0) {
             if (NNS_G3dGlb.mFlag & 1) {
-                NNS_G3dGeBufferOP_N(28, data_027e01a8, 3);
-                NNS_G3dGeBufferOP_N(26, &data_027e0184, 9);
+                NNS_G3dGeBufferOP_N(28, &NNS_G3dGlb.mPrmBaseTrans, 3);
+                NNS_G3dGeBufferOP_N(26, &NNS_G3dGlb.mPrmBaseRot, 9);
                 NNS_G3dGeBufferOP_N(25, m, 12);
             } else if (NNS_G3dGlb.mFlag & 2) {
                 NNS_G3dGeBufferOP_N(25, m, 12);

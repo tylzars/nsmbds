@@ -255,4 +255,3 @@ public:
     }
 };
 
-extern MtxFx44 gProjectionMatrix;

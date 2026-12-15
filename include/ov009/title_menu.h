@@ -291,7 +291,6 @@ extern const u32 gTitleSceneGroupList[];
 
 extern const u32 gTitleSceneSeqList[];
 
-extern MtxFx44 gProjectionMatrix;
 
 Process *CreateTitleMenu(void);
 

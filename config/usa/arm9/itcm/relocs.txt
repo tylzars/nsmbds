@@ -3,9 +3,9 @@ from:0x01ff8224 kind:load to:0x01ff806c module:itcm
 from:0x01ff82d4 kind:arm_call to:0x01ff80e0 module:itcm
 from:0x01ff82e4 kind:load to:0x027e0058 module:dtcm
 from:0x01ff82e8 kind:load to:0x027e00b8 module:dtcm
-from:0x01ff82ec kind:load to:0x027e0060 module:dtcm
+from:0x01ff82ec kind:load to:0x027e0058 add:0x8 module:dtcm
 from:0x01ff82f0 kind:load to:0x027e0000 module:dtcm
-from:0x01ff82f4 kind:load to:0x027e005c module:dtcm
+from:0x01ff82f4 kind:load to:0x027e0058 add:0x4 module:dtcm
 from:0x01ff8304 kind:load to:0x01ff825c module:itcm
 from:0x01ff8314 kind:load to:0x01ff825c module:itcm
 from:0x01ff8324 kind:load to:0x01ff825c module:itcm
@@ -104,9 +104,9 @@ from:0x01ff9978 kind:arm_call to:0x01ff8f20 module:itcm
 from:0x01ff9ad8 kind:arm_call_thumb to:0x020671ac module:autoload(2)
 from:0x01ff9cb0 kind:arm_call to:0x01ff8f20 module:itcm
 from:0x01ff9cc8 kind:load to:0x020802bc module:autoload(2)
-from:0x01ff9ccc kind:load to:0x020802bd module:autoload(2)
-from:0x01ff9cd0 kind:load to:0x020802be module:autoload(2)
-from:0x01ff9cd4 kind:load to:0x020802bf module:autoload(2)
+from:0x01ff9ccc kind:load to:0x020802bc add:0x1 module:autoload(2)
+from:0x01ff9cd0 kind:load to:0x020802bc add:0x2 module:autoload(2)
+from:0x01ff9cd4 kind:load to:0x020802bc add:0x3 module:autoload(2)
 from:0x01ff9d50 kind:arm_call to:0x01ff8f20 module:itcm
 from:0x01ff9e00 kind:load to:0x02085498 module:autoload(2)
 from:0x01ff9e80 kind:arm_call to:0x01ff9084 module:itcm
@@ -153,8 +153,8 @@ from:0x01ffa778 kind:load to:0x027e0000 module:dtcm
 from:0x01ffa77c kind:load to:0x027e0058 module:dtcm
 from:0x01ffa7b4 kind:arm_call to:0x01ff8128 module:itcm
 from:0x01ffa7cc kind:load to:0x027e0058 module:dtcm
-from:0x01ffa7d0 kind:load to:0x027e0060 module:dtcm
-from:0x01ffa7d4 kind:load to:0x027e005c module:dtcm
+from:0x01ffa7d0 kind:load to:0x027e0058 add:0x8 module:dtcm
+from:0x01ffa7d4 kind:load to:0x027e0058 add:0x4 module:dtcm
 from:0x01ffa7e0 kind:arm_call to:0x01ffa5ec module:itcm
 from:0x01ffa7e4 kind:arm_call to:0x01ffa6ac module:itcm
 from:0x01ffa82c kind:arm_call to:0x01ffa5c4 module:itcm
@@ -201,9 +201,9 @@ from:0x01ffb0d0 kind:arm_call to:0x0205ac2c module:autoload(2)
 from:0x01ffb114 kind:arm_call to:0x0205b280 module:autoload(2)
 from:0x01ffb158 kind:load to:0x0208feac module:autoload(3)
 from:0x01ffb2e4 kind:load to:0x020802e0 module:autoload(2)
-from:0x01ffb2e8 kind:load to:0x020802e1 module:autoload(2)
-from:0x01ffb2ec kind:load to:0x020802e2 module:autoload(2)
-from:0x01ffb2f0 kind:load to:0x020802e3 module:autoload(2)
+from:0x01ffb2e8 kind:load to:0x020802e0 add:0x1 module:autoload(2)
+from:0x01ffb2ec kind:load to:0x020802e0 add:0x2 module:autoload(2)
+from:0x01ffb2f0 kind:load to:0x020802e0 add:0x3 module:autoload(2)
 from:0x01ffb3ac kind:arm_call to:0x01ffb15c module:itcm
 from:0x01ffb3c8 kind:arm_call to:0x01ffb15c module:itcm
 from:0x01ffb43c kind:arm_call to:0x01ffcb30 module:itcm

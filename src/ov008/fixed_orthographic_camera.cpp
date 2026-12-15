@@ -404,7 +404,7 @@ s32 FixedOrthographicCamera::DrawObject() {
     NNS_G3dGlb.mCamPos = *cameraPosPtr;
     NNS_G3dGlb.mCamUp = *cameraUpPtr;
     NNS_G3dGlb.mCamTarget = *cameraTargetPtr;
-    G3i_LookAt_(cameraPosPtr, cameraUpPtr, cameraTargetPtr, 0, &gCameraMatrix);
+    G3i_LookAt_(cameraPosPtr, cameraUpPtr, cameraTargetPtr, 0, &NNS_G3dGlb.mCameraMtx);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xe8;
     return CameraProcess::DrawObject();
 }
@@ -458,7 +458,7 @@ Vector FixedOrthographicCamera::VectorWrapper(s32 valueX, s32 valueY, s32 valueZ
 
 void FixedOrthographicCamera::SetOrthoProjection(s32 top, s32 bottom, s32 left, s32 right) {
     G3i_OrthoW_(top, bottom, left, right, 0x1000, 0x800000, 0x80000, 1, NULL);
-    G3i_OrthoW_(top, bottom, left, right, 0x1000, 0x800000, 0x80000, 0, &gProjectionMatrix);
+    G3i_OrthoW_(top, bottom, left, right, 0x1000, 0x800000, 0x80000, 0, &NNS_G3dGlb.mProjMtx);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
 }
 

@@ -52,8 +52,6 @@ void NNS_G3dGlbMaterialColorDiffAmb(u32 diffuse, u32 ambient, u32 vtxColor);
 void NNS_G3dGlbLightColor(u32 lightId, u32 rgb);
 
 extern NNSG3dGlb NNS_G3dGlb;
-extern MtxFx43 gCameraMatrix;
-extern MtxFx33 data_027e0184;
 
 #ifdef __cplusplus
 }

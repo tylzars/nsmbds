@@ -108,5 +108,5 @@ void OSi_CountUpTick(void) {
         reg_OS_TM0CNT_H = 0xc1;
         OSi_NeedResetTimer = 0;
     }
-    OSi_EnterTimerCallback(0, (u32) OSi_CountUpTick, 0);
+    OSi_EnterTimerCallback(0, (void (*)(u32)) OSi_CountUpTick, 0);
 }

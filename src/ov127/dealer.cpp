@@ -775,12 +775,12 @@ void Camera::RefreshMatrices() {
                         0x1388000, 0x1000, 1, &mProjectionMatrix);
     G3i_LookAt_(&mCamPos, &upDirection, &mCamTarget, 1, &mViewMatrix);
     LoadOrWriteMatrix44(FX_SinIdx(mFovAngle), FX_CosIdx(mFovAngle), 0x1555, 0x1000,
-                        0x1388000, 0x1000, 0, &gProjectionMatrix);
+                        0x1388000, 0x1000, 0, &NNS_G3dGlb.mProjMtx);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
     NNS_G3dGlb.mCamPos = mCamPos;
     NNS_G3dGlb.mCamUp = *&upDirection;
     NNS_G3dGlb.mCamTarget = mCamTarget;
-    G3i_LookAt_(&mCamPos, &upDirection, &mCamTarget, 0, &gCameraMatrix);
+    G3i_LookAt_(&mCamPos, &upDirection, &mCamTarget, 0, &NNS_G3dGlb.mCameraMtx);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xe8;
     WriteMatrixAndInverse(&mViewMatrix);
 }

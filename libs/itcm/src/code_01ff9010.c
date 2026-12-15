@@ -20,9 +20,6 @@ extern void (*NNS_G3dFuncSbcMatTable[])(NNSG3dRS *a, void *b, NNSG3dResMatData *
 #include "code_02062530.h"
 #include "code_020671ac.h"
 #include "code_0205ae44.h"
-extern const u8 data_020802bd[][4];
-extern const u8 data_020802be[][4];
-extern const u8 data_020802bf[][4];
 
 void MI_SendGXCommandAsyncFast(u32 a, void *b, u32 c, void (*d)(u32), u32 e);
 struct MtxFx33;
@@ -129,16 +126,16 @@ void NNSi_G3dFuncSbc_NODEDESC(NNSG3dRS *renderState, u32 option) {
                     MI_Zero36B(r->mRot.mElements);
                     f += 2;
                     r->mRot.mElements[w] = (nd->mFlag & 0x100) ? (-0x1000) : (0x1000);
-                    r->mRot.mElements[data_020802bc[w][0]] = y;
-                    r->mRot.mElements[data_020802bd[w][0]] = z;
+                    r->mRot.mElements[pivotUtil_[w][0]] = y;
+                    r->mRot.mElements[pivotUtil_[w][1]] = z;
                     if (nd->mFlag & 0x200) {
                         z = -z;
                     }
-                    r->mRot.mElements[data_020802be[w][0]] = z;
+                    r->mRot.mElements[pivotUtil_[w][2]] = z;
                     if (nd->mFlag & 0x400) {
                         y = -y;
                     }
-                    r->mRot.mElements[data_020802bf[w][0]] = y;
+                    r->mRot.mElements[pivotUtil_[w][3]] = y;
                 } else {
                     r->mRot.mElements[0] = nd->mRotFirst;
                     r->mRot.mElements[1] = f[0];

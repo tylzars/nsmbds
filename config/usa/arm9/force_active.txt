@@ -7,8 +7,6 @@ gFileTableSlot12Table
 gFileTableSlot13Table
 gFileTableSlot10Table
 data_02096bdc
-data_020982b0
-data_020982d4
 data_02085ad0
 gArchiveHeap
 gUnusedZeroBytes

@@ -79,7 +79,7 @@ s32 WorldSelectCamera::DrawObject() {
     NNS_G3dGlb.mCamPos = *camPos;
     NNS_G3dGlb.mCamUp = *camUp;
     NNS_G3dGlb.mCamTarget = *camTarget;
-    G3i_LookAt_(camPos, camUp, camTarget, 0, &gCameraMatrix);
+    G3i_LookAt_(camPos, camUp, camTarget, 0, &NNS_G3dGlb.mCameraMtx);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0xe8;
     return CameraProcess::DrawObject();
 }
@@ -129,7 +129,7 @@ s32 WorldSelectCamera::AdvanceOnExecute() {
     rotatedDistance += zeroTarget;
     SetVectorXyz(&mCamPos, rotatedDistance.x, rotatedDistance.y, rotatedDistance.z);
     LoadOrWriteMatrix44(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 1, NULL);
-    LoadOrWriteMatrix44(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 0, &gProjectionMatrix);
+    LoadOrWriteMatrix44(0x2c7, 0xfc2, 0x1555, 0x1000, 0x800000, 0x1000, 0, &NNS_G3dGlb.mProjMtx);
     NNS_G3dGlb.mFlag = NNS_G3dGlb.mFlag & ~0x50;
     return 1;
 }

@@ -12,5 +12,5 @@ void (*gWordBase[22])(void) = {
 };
 
 #pragma explicit_zero_data on
-Unk027e0058 data_027e0058[8] = {0};
+Unk027e0058 OSi_IrqCallbackInfo[8] = {0};
 #pragma explicit_zero_data off

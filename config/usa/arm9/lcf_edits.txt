@@ -337,12 +337,6 @@ alias HaltWithRegisters _Z17HaltWithRegistersv 0
 
 
 alias gMicReadPtr gMicState 0x34
-alias data_020802bd data_020802bc 1
-alias data_020802be data_020802bc 2
-alias data_020802bf data_020802bc 3
-alias data_020802e1 data_020802e0 1
-alias data_020802e2 data_020802e0 2
-alias data_020802e3 data_020802e0 3
 
 
 
@@ -365,18 +359,6 @@ alias _ZN30WigglerTexturePatternAnimationC1Ev _ZN19AnimationHolderBaseC1Ev 0
 alias _ZN30WigglerTexturePatternAnimationD1Ev _ZN19AnimationHolderBaseD1Ev 0
 inner kindFuncs$3280 0x258
 alias data_027e0021 gWordBase 33
-alias data_027e005c data_027e0058 4
-alias data_027e0060 data_027e0058 8
-alias data_027e0088 data_027e0058 48
-alias data_027e008c data_027e0058 52
-alias data_027e0090 data_027e0058 56
-alias gProjectionMatrix NNS_G3dGlb 8
-alias gCameraMatrix NNS_G3dGlb 76
-alias data_027e0148 NNS_G3dGlb 128
-alias data_027e0170 NNS_G3dGlb 168
-alias data_027e0184 NNS_G3dGlb 188
-alias data_027e01a8 NNS_G3dGlb 224
-alias data_027e01b4 NNS_G3dGlb 236
 alias data_027e01c8 NNS_G3dGlb 256
 alias data_027e01f8 NNS_G3dGlb 304
 alias data_027e0228 NNS_G3dGlb 352

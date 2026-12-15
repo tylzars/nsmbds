@@ -198,7 +198,7 @@ void ModelRenderDefaultScale::FlushGlobalState() {
 }
 
 void ModelRenderDefaultScale::DrawWithScale(const Vec3 *scale) {
-    MI_Copy36B(&mDrawMatrix, &data_027e0184);
+    MI_Copy36B(&mDrawMatrix, &NNS_G3dGlb.mPrmBaseRot);
     NNS_G3dGlb.mFlag &= ~0xa4;
     NNS_G3dGlbSetBaseTrans(&mDrawMatrix.mRows[3]);
     if (scale != NULL) {
@@ -215,7 +215,7 @@ void ModelRenderDefaultScale::DrawWithoutTransformSetup() {
 }
 
 void ModelRenderDefaultScale::DrawWithScaleAddress(const Vec3 *scale) {
-    MI_Copy36B(&mDrawMatrix, &data_027e0184);
+    MI_Copy36B(&mDrawMatrix, &NNS_G3dGlb.mPrmBaseRot);
     NNS_G3dGlb.mFlag &= ~0xa4;
     NNS_G3dGlbSetBaseTrans(&mDrawMatrix.mRows[3]);
     if (scale != NULL) {
@@ -471,7 +471,7 @@ void MaterialShapeModel::LocateModelAndTex(NNSG3dResFileHeader *modelFile, s32 m
 
 void MaterialShapeModel::DrawMaterialShape(void *matrix, s32 sendMat, void *threeWords, s32 materialIndex,
                                            s32 shapeIndex) {
-    NNS_G3dGeBufferOP_N(0x17, &gCameraMatrix, 12);
+    NNS_G3dGeBufferOP_N(0x17, &NNS_G3dGlb.mCameraMtx, 12);
     NNS_G3dGeBufferOP_N(0x19, matrix, 12);
     if (threeWords != NULL) {
         NNS_G3dGeBufferOP_N(0x1b, threeWords, 3);

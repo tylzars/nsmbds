@@ -158,16 +158,16 @@ BOOL getRotDataByIdx_(MtxFx33 *out, const s16 *rot3, const s16 *rot5, u32 info) 
         g = p[2];
         h = i & 15;
         out->mElements[h] = (i & 0x10) ? (-0x1000) : (0x1000);
-        out->mElements[data_020802e0[h][0]] = f;
-        out->mElements[data_020802e1[h][0]] = g;
+        out->mElements[gRotPivotIndices[h][0]] = f;
+        out->mElements[gRotPivotIndices[h][1]] = g;
         if (p[0] & 0x20) {
             g = -g;
         }
-        out->mElements[data_020802e2[h][0]] = g;
+        out->mElements[gRotPivotIndices[h][2]] = g;
         if (p[0] & 0x40) {
             f = -f;
         }
-        out->mElements[data_020802e3[h][0]] = f;
+        out->mElements[gRotPivotIndices[h][3]] = f;
         return 0;
     }
     info &= 0x7fff;
