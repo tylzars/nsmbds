@@ -1,7 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_0201cd7c.h"
+#include "main/line_attachment.h"
+#include "main/plane_vector.h"
 
 class TileContact;
 

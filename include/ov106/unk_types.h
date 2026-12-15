@@ -2,7 +2,10 @@
 
 #include "types.h"
 #include "main/model_render.h"
-#include "main/code_02018fb8.h"
+#include "code_0205339c.h"
+#include "main/frame_counter.h"
+#include "code_0205a390.h"
+#include "code_02057b94.h"
 #include "ov010/unk_types.h"
 #include "ov010/rider_platform.h"
 #include "ov010/platform_ref.h"

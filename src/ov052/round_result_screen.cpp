@@ -6,16 +6,16 @@
 #include "autoload_3/data_02085c24.h"
 #include "autoload_3/data_0208b4e8.h"
 #include "autoload_3/data_02087650.h"
-#include "main/code_02025a44.h"
+#include "main/display_and_geometry_init.h"
 #include "main/connection_callback_queue.h"
 #include "ov000/sub_screen.h"
-#include "main/display_and_geometry_init.h"
 #include "main/screen_transition.h"
 #include "main/file_loading.h"
 #include "main/file_slot_loading.h"
 #include "main/wireless_connection_stages.h"
 #include "main/sound_requests.h"
-#include "main/code_02019c88.h"
+#include "main/line_rider.h"
+#include "main/plane_vector.h"
 #include "main/textured_strip.h"
 #include "ov052/two_player_course_intro_screen.h"
 #include "ov052/unk_types.h"
@@ -29,6 +29,7 @@
 #include "code_02060f04.h"
 #include "code_02061ac4.h"
 #include "code_02066e98.h"
+#include "main/sound_ids.h"
 
 enum {
     HANDLER_ADVANCE_BUTTON_OFFSET_SHRINK,

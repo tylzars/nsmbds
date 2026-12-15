@@ -2,15 +2,14 @@
 #include "main/smoothed_value.h"
 #include "autoload_3/course_tables_rect_entries.h"
 #include "autoload_3/data_0208fb98.h"
-#include "main/code_0201f624.h"
+#include "types.h"
 #include "autoload_3/data_02085a04.h"
-#include "main/code_02025a44.h"
+#include "main/display_and_geometry_init.h"
 #include "ov000/reactive_object.h"
 #include "main/file_slot_loading.h"
-#include "main/code_0201e64c.h"
+#include "main/rect_records.h"
 #include "main/frame_counter.h"
 #include "main/file_ids.h"
-#include "main/display_and_geometry_init.h"
 
 u16 gCourseTablesRoamingValues[2] = {0x45, 0x105};
 char gWorldFiveTag[8] = "E W5-";

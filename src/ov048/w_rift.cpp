@@ -3,7 +3,9 @@
 #include "autoload_2/process_create_delete.h"
 #include "autoload_3/scratch_matrix.h"
 #include "main/file_slot_loading.h"
-#include "main/code_0201cd7c.h"
+#include "main/line_attachment.h"
+#include "types.h"
+#include "main/plane_vector.h"
 #include "code_02044cc8.h"
 
 Process *CreateWRift(void) {

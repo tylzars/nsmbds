@@ -1,7 +1,8 @@
 #include "main/archive_slots.h"
 #include "main/file_loading.h"
 #include "autoload_3/data_02085cfc.h"
-#include "main/code_02025a44.h"
+#include "main/display_and_geometry_init.h"
+#include "types.h"
 #include "main/file_slot_loading.h"
 #include "code_0206a300.h"
 #include "code_0206a778.h"
@@ -14,7 +15,6 @@
 #include "code_0206a230.h"
 #include "code_0206a7a8.h"
 #include "code_0207d1b8.h"
-#include "main/display_and_geometry_init.h"
 
 s8 gLookupLoadedArchiveSlot = -1;
 char gVsTamaireArchiveName[] = "m20";

@@ -1,7 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02022a50.h"
+#include "main/emitter_managers.h"
+#include "main/textured_strip.h"
+#include "code_0204f4e0.h"
+#include "code_0204e924.h"
 #include "code_0206b7b8.h"
 
 class Vector;

@@ -4,6 +4,7 @@
 #include "main/file_slot_loading.h"
 #include "main/sound_requests.h"
 #include "code_0205a340.h"
+#include "main/sound_ids.h"
 
 const u32 gTobiraSecondSoundIds[4] = {0xd, 0xd, 0xf, 0x1a4};
 const u32 gTobiraFirstSoundIds[4] = {0xc, 0xc, 0xe, 0x1a2};

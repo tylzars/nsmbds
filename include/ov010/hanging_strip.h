@@ -2,7 +2,12 @@
 
 #include "types.h"
 #include "main/file_slot.h"
-#include "main/code_020030d8.h"
+#include "main/plane_vector.h"
+#include "autoload_2/object_lists.h"
+#include "autoload_2/approach_target_values.h"
+#include "autoload_2/process_create_delete.h"
+#include "autoload_2/process_kinds.h"
+#include "itcm/irq_wake.h"
 #include "fixed12.h"
 
 class HangingStrip;

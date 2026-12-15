@@ -13,11 +13,18 @@
 #include "ov129/entries_and_counters.h"
 #include "ov129/player_cycle.h"
 #include "ov130/model_render_default_scale.h"
-#include "main/code_020030d8.h"
-#include "main/code_02018fb8.h"
-#include "main/code_0201fe74.h"
-#include "code_02057b94.h"
+#include "main/plane_vector.h"
+#include "autoload_2/object_lists.h"
+#include "autoload_2/approach_target_values.h"
+#include "autoload_2/process_create_delete.h"
+#include "autoload_2/process_kinds.h"
+#include "itcm/irq_wake.h"
+#include "main/model_render.h"
 #include "code_0205339c.h"
+#include "main/frame_counter.h"
+#include "code_0205a390.h"
+#include "code_02057b94.h"
+#include "code_02057ec0.h"
 
 s32 gPlacedCellMarkerFirstImage[2] = {0x41f800f8, -0x2d60};
 s32 gPlacedCellMarkerSecondImage[2] = {0x41f800f8, -0x1d5a};

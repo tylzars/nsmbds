@@ -1,6 +1,9 @@
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
 #include "main/scene_hooks.h"
-#include "main/code_02025f50.h"
+#include "main/brightness_fade.h"
+#include "types.h"
+#include "main/kind_overlays.h"
+#include "main/main_oam_entries.h"
 
 u8 gIsBufferSwappedThisVBlank;
 u8 gSubDispcntBits13to15;

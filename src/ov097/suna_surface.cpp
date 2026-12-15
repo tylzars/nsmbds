@@ -2,13 +2,13 @@
 #include "code_01ff9010.h"
 #include "main/halt_screen_and_irq_wait.h"
 #include "main/display_and_geometry_init.h"
-#include "main/code_0200da60.h"
+#include "main/kind_overlays.h"
+#include "types.h"
+#include "main/sub_oam_entries.h"
 #include "main/file_slot_loading.h"
 #include "main/textured_strip.h"
 #include "ov097/unk_types.h"
 #include "autoload_2/process_create_delete.h"
-#include "types.h"
-#include "main/code_02025a44.h"
 #include "code_02044cc8.h"
 
 const PointRecord gPointsNegativeY[12] = {{0x0, 0x0, 0x0},          {0x20000, 0x0, -0x10000}, {0x40000, 0x0, -0x30000},

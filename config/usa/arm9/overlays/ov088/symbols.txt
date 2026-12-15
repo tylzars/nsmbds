@@ -135,52 +135,52 @@ gWNegiAnglesPerCall kind:data(any) addr:0x02181d30
 gWNegiFollowerSpeeds kind:data(any) addr:0x02181d40
 __sinit_mirrored_line_pair.cpp kind:function(arm,size=0x140) addr:0x02181d50 local
 .p__sinit_mirrored_line_pair.cpp kind:data(word) addr:0x02181e90 local
-@3829 kind:data(any) addr:0x02181ea0 local
-@3819 kind:data(any) addr:0x02181ea8 local
-@3825 kind:data(any) addr:0x02181eb0 local
-@3823 kind:data(any) addr:0x02181eb8 local
-@3821 kind:data(any) addr:0x02181ec0 local
-@3827 kind:data(any) addr:0x02181ec8 local
-@3807 kind:data(any) addr:0x02181ed0 local
-@3817 kind:data(any) addr:0x02181ed8 local
-@3815 kind:data(any) addr:0x02181ee0 local
-@3813 kind:data(any) addr:0x02181ee8 local
-@3811 kind:data(any) addr:0x02181ef0 local
-@3809 kind:data(any) addr:0x02181ef8 local
+@4436 kind:data(any) addr:0x02181ea0 local
+@4426 kind:data(any) addr:0x02181ea8 local
+@4432 kind:data(any) addr:0x02181eb0 local
+@4430 kind:data(any) addr:0x02181eb8 local
+@4428 kind:data(any) addr:0x02181ec0 local
+@4434 kind:data(any) addr:0x02181ec8 local
+@4414 kind:data(any) addr:0x02181ed0 local
+@4424 kind:data(any) addr:0x02181ed8 local
+@4422 kind:data(any) addr:0x02181ee0 local
+@4420 kind:data(any) addr:0x02181ee8 local
+@4418 kind:data(any) addr:0x02181ef0 local
+@4416 kind:data(any) addr:0x02181ef8 local
 gMirroredLinePairRecord kind:data(any) addr:0x02181f00 ambiguous
 gMirroredLinePairLineRecords kind:data(any) addr:0x02181f0c
 _ZTV16MirroredLinePair kind:data(word[69]) addr:0x02181f3c
 gSwingRecord kind:data(any) addr:0x02182050 ambiguous
-@4001 kind:data(any) addr:0x02182170 local
-@3992 kind:data(any) addr:0x02182178 local
-@4017 kind:data(any) addr:0x02182180 local
-@3982 kind:data(any) addr:0x02182188 local
-@3974 kind:data(any) addr:0x02182190 local
-@4021 kind:data(any) addr:0x02182198 local
+@4608 kind:data(any) addr:0x02182170 local
+@4599 kind:data(any) addr:0x02182178 local
+@4624 kind:data(any) addr:0x02182180 local
+@4589 kind:data(any) addr:0x02182188 local
+@4581 kind:data(any) addr:0x02182190 local
+@4628 kind:data(any) addr:0x02182198 local
 gAJikuRecord kind:data(any) addr:0x021821a0 ambiguous
-@4201 kind:data(any) addr:0x021822c0 local
-@4205 kind:data(any) addr:0x021822c8 local
-@4160 kind:data(any) addr:0x021822d0 local
-@4095 kind:data(any) addr:0x021822d8 local
+@4648 kind:data(any) addr:0x021822c0 local
+@4652 kind:data(any) addr:0x021822c8 local
+@4607 kind:data(any) addr:0x021822d0 local
+@4542 kind:data(any) addr:0x021822d8 local
 gShiftingLiftRecord kind:data(any) addr:0x021822e0 ambiguous
-@3894 kind:data(any) addr:0x02182400 local
-@3984 kind:data(any) addr:0x02182408 local
-@3958 kind:data(any) addr:0x02182410 local
-@3988 kind:data(any) addr:0x02182418 local
-@3927 kind:data(any) addr:0x02182420 local
-@3921 kind:data(any) addr:0x02182428 local
-@3912 kind:data(any) addr:0x02182430 local
-@3902 kind:data(any) addr:0x02182438 local
+@4479 kind:data(any) addr:0x02182400 local
+@4569 kind:data(any) addr:0x02182408 local
+@4543 kind:data(any) addr:0x02182410 local
+@4573 kind:data(any) addr:0x02182418 local
+@4512 kind:data(any) addr:0x02182420 local
+@4506 kind:data(any) addr:0x02182428 local
+@4497 kind:data(any) addr:0x02182430 local
+@4487 kind:data(any) addr:0x02182438 local
 gRiderStartedQuadRecord kind:data(any) addr:0x02182440 ambiguous
-@4173 kind:data(any) addr:0x02182560 local
-@4213 kind:data(any) addr:0x02182568 local
-@4217 kind:data(any) addr:0x02182570 local
+@4788 kind:data(any) addr:0x02182560 local
+@4828 kind:data(any) addr:0x02182568 local
+@4832 kind:data(any) addr:0x02182570 local
 gWNegiRecord kind:data(any) addr:0x02182578 ambiguous
 gMirroredLinePairStateEnterFuncs kind:bss addr:0x021826a0
 gMirroredLinePairStateAdvanceFuncs kind:bss(size=0x30) addr:0x021826d0
-_ZGVquadOffset$3922 kind:bss addr:0x02182700 local
-@3925 kind:bss addr:0x02182704 local
-quadOffset$3922 kind:bss addr:0x02182710 local
+_ZGVquadOffset$4529 kind:bss addr:0x02182700 local
+@4532 kind:bss addr:0x02182704 local
+quadOffset$4529 kind:bss addr:0x02182710 local
 _ZTV5Swing kind:data(word[69]) addr:0x0218205c
 _ZTV5AJiku kind:data(word[69]) addr:0x021821ac
 _ZTV12ShiftingLift kind:data(word[69]) addr:0x021822ec

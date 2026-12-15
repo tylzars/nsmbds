@@ -11,6 +11,7 @@
 #include "code_02044cc8.h"
 #include "angle.h"
 #include "timing.h"
+#include "main/sound_ids.h"
 
 ProcessKindRecord gPeachRecord = {{CreatePeach, 0x135, 0x12c}, LoadPeachFiles};
 

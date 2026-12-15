@@ -9,7 +9,7 @@
 #include "types.h"
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
-#include "main/code_0202614c.h"
+#include "main/process_lists.h"
 #include "code_02063ff8.h"
 #include "code_0204430c.h"
 #include "code_0205d4b0.h"

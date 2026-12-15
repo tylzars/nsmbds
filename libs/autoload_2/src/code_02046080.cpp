@@ -11,7 +11,8 @@
 #include "autoload_3/data_0208b788.h"
 #include "autoload_3/data_0208c7c0.h"
 #include "autoload_3/data_0208e7e0.h"
-#include "main/code_02026100.h"
+#include "main/zero_rotation.h"
+#include "types.h"
 
 static inline BOOL func_02046090_inline(u64 a) {
     BOOL b;

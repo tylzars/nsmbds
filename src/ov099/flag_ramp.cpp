@@ -1,8 +1,9 @@
 #include "ov099/flag_ramp.h"
-#include "ov000/code_020bb6f0.h"
+#include "types.h"
+#include "main/file_slot.h"
+#include "ov000/tile_map_view_ov000.h"
 #include "ov099/unk_types.h"
 #include "autoload_2/process_create_delete.h"
-#include "types.h"
 #include "ov000/tile_contact_find.h"
 #include "timing.h"
 

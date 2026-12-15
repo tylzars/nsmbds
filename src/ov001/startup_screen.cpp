@@ -12,7 +12,7 @@
 #include "autoload_3/data_0208b4c4.h"
 #include "autoload_3/data_02087630.h"
 #include "autoload_3/data_02087650.h"
-#include "main/code_02025a44.h"
+#include "main/display_and_geometry_init.h"
 #include "main/save_blocks.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/second_startup_screen.h"
@@ -33,6 +33,7 @@
 #include "code_02067258.h"
 #include "main/input_repeat.h"
 #include "timing.h"
+#include "main/sound_ids.h"
 
 u8 gStartupThreadDone;
 

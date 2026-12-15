@@ -1,6 +1,7 @@
 #include "ov054/entrance_collider_pch.h"
 #include "ov000/course_scene.h"
 #include "timing.h"
+#include "main/sound_ids.h"
 
 ProcessKindRecord gEntranceColliderRecord = {{CreateEntranceCollider, 0x57, 0x6e}, NULL};
 

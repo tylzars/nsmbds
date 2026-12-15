@@ -15,7 +15,8 @@
 #include "code_02055f6c.h"
 #include "code_02056694.h"
 #include "code_020567a4.h"
-#include "main/code_02026074.h"
+#include "main/zero_vector.h"
+#include "types.h"
 
 extern "C" {
 

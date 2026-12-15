@@ -10,6 +10,7 @@
 #include "code_01ffcedc.h"
 #include "angle.h"
 #include "timing.h"
+#include "main/sound_ids.h"
 
 struct WakabaStartup {
     WakabaStartup();

@@ -2,7 +2,18 @@
 
 #include "types.h"
 #include "ov000/unk_types.h"
-#include "ov000/code_020a6c28.h"
+#include "ov000/tile_contact.h"
+#include "ov000/tile_contact_find.h"
+#include "main/line_attachment.h"
+#include "main/plane_vector.h"
+#include "main/file_slot.h"
+#include "autoload_2/object_lists.h"
+#include "autoload_2/approach_target_values.h"
+#include "autoload_2/process_create_delete.h"
+#include "autoload_2/process_kinds.h"
+#include "itcm/irq_wake.h"
+#include "code_0204baf0.h"
+#include "itcm/tile_contact_itcm.h"
 #include "ov010/horizontal_mover.h"
 
 struct ProcessKindRecord;

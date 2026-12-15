@@ -10,7 +10,7 @@
 #include "registers.h"
 #include "types.h"
 #include "autoload_2/vector.h"
-#include "main/code_02025f18.h"
+#include "main/display_and_geometry_init.h"
 #include "code_02063894.h"
 #include "code_020659f8.h"
 #include "code_0204430c.h"

@@ -4,16 +4,17 @@
 #include "autoload_3/scratch_matrix.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/file_slot_loading.h"
-#include "main/code_0201b518.h"
-#include "main/code_02021d78.h"
+#include "main/line_attachment.h"
+#include "types.h"
+#include "main/emitter_managers.h"
 #include "ov009/title_menu.h"
 #include "ov009/title_flasher.h"
 #include "ov009/shell_green_b.h"
 #include "ov009/title_character.h"
-#include "types.h"
 #include "fixed12.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
+#include "main/sound_ids.h"
 
 const u16 gTitleKoopajrFirstSoundFrames[8] = {0xa, 0x28, 0x50, 0x71, 0x9a, 0xb9, 0xffff, 0x0};
 const u16 gTitleKoopajrSecondSoundFrames[6] = {0x7, 0x14, 0x1e, 0x27, 0xffff, 0x0};

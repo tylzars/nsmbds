@@ -21,7 +21,7 @@ src/ov000/world_object.cpp:
     .bss        start:0x020ca84c end:0x020ca86c
 
 // provisional: file name and boundaries
-src/ov000/code_020a10f0.cpp:
+src/ov000/collider_object.cpp:
     complete
     .text       start:0x020a10f0 end:0x020a12dc
     .init       start:0x020c2fd8 end:0x020c2fdc
@@ -109,7 +109,7 @@ src/ov000/sub_screen_panel.cpp:
     .bss        start:0x020cc0b4 end:0x020cc2b4
 
 // provisional: file name and boundaries
-src/ov000/code_020c0fa0.cpp:
+src/ov000/selection_rows.cpp:
     complete
     .text       start:0x020c0fa0 end:0x020c1f38
     .bss        start:0x020cc2b4 end:0x020cc2e0

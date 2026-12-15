@@ -5,9 +5,10 @@
 #include "autoload_3/data_02085cf8.h"
 #include "autoload_3/data_02085cfc.h"
 #include "autoload_3/data_02085a04.h"
-#include "main/code_02025a44.h"
 #include "main/display_and_geometry_init.h"
-#include "main/code_0200da60.h"
+#include "types.h"
+#include "main/kind_overlays.h"
+#include "main/sub_oam_entries.h"
 #include "main/screen_transition_process.h"
 #include "main/screen_transition.h"
 #include "code_0206a300.h"
@@ -21,7 +22,8 @@
 #include "code_02067258.h"
 #include "code_0206a2f0.h"
 #include "code_0206af5c.h"
-#include "main/code_020a0edc.h"
+#include "main/slot_players.h"
+#include "main/second_startup_screen.h"
 #include "timing.h"
 
 char gOpenFileFunctionName[] = "dFS_OpenFile";

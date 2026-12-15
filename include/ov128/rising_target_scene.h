@@ -1,10 +1,16 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020030d8.h"
+#include "main/plane_vector.h"
+#include "autoload_2/object_lists.h"
+#include "autoload_2/approach_target_values.h"
+#include "autoload_2/process_create_delete.h"
+#include "autoload_2/process_kinds.h"
+#include "itcm/irq_wake.h"
 #include "ov128/unk_types.h"
 #include "code_0206f53c.h"
 #include "code_0206f3bc.h"
+#include "main/smoothed_value.h"
 
 #define RISING_TARGET_STATE_GAIN_RISE 1
 

@@ -1,10 +1,13 @@
 #include "ov127/fall_marker.h"
-#include "main/code_02019c88.h"
-#include "ov127/matrix_entry.h"
+#include "main/line_rider.h"
 #include "types.h"
+#include "main/plane_vector.h"
+#include "ov127/matrix_entry.h"
 #include "fixed12.h"
 #include "ov127/unk_types.h"
-#include "main/code_020a0edc.h"
+#include "main/slot_players.h"
+#include "main/file_slot.h"
+#include "main/second_startup_screen.h"
 #include "timing.h"
 
 s32 gFallOutCount;

@@ -2,8 +2,13 @@
 
 #include "types.h"
 #include "ov054/unk_types.h"
-#include "main/code_020030d8.h"
-#include "main/code_02019c88.h"
+#include "main/plane_vector.h"
+#include "autoload_2/object_lists.h"
+#include "autoload_2/approach_target_values.h"
+#include "autoload_2/process_create_delete.h"
+#include "autoload_2/process_kinds.h"
+#include "itcm/irq_wake.h"
+#include "main/line_rider.h"
 #include "main/file_slot.h"
 #include "ov000/reactive_object.h"
 

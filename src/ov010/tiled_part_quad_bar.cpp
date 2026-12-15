@@ -1,9 +1,10 @@
 #include "ov010/tiled_part_quad_bar.h"
 #include "main/sound_requests.h"
-#include "ov000/code_020a3e04.h"
+#include "ov000/collider.h"
+#include "ov000/tile_contact.h"
+#include "types.h"
 #include "ov010/model_projectile.h"
 #include "ov010/transient.h"
-#include "types.h"
 #include "ov010/quad_grid.h"
 #include "autoload_3/data_02085b10.h"
 #include "code_02061d7c.h"
@@ -11,6 +12,7 @@
 #include "ov010/curve_weight.h"
 #include "ov010/hanging_strip.h"
 #include "code_02044cc8.h"
+#include "main/sound_ids.h"
 
 const ColliderParams gTiledPartQuadBarColliderParams = {0, 0, 0x10000, 0x10000, 4,
                                                         7, 2, 0x18,    0,       ResolveEnemyOrPlayerContact};

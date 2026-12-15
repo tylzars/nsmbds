@@ -32,7 +32,7 @@
 #include "main/file_loading.h"
 #include "main/connection_callback_queue.h"
 #include "main/random_init_from_ticks.h"
-#include "main/code_02025f18.h"
+#include "main/display_and_geometry_init.h"
 #include "ov127/matrix_entry.h"
 #include "ov128/value_table_scene.h"
 #include "registers.h"

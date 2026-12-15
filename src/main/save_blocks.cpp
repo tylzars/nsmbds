@@ -2,7 +2,8 @@
 #include "main/second_startup_screen.h"
 #include "autoload_3/data_02088b4c.h"
 #include "autoload_3/data_0208596c.h"
-#include "main/code_02025a44.h"
+#include "main/display_and_geometry_init.h"
+#include "types.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/screen_transition.h"
 #include "main/archive_slots.h"
@@ -11,7 +12,6 @@
 #include "code_0204baf0.h"
 #include "code_02060f04.h"
 #include "code_02066e98.h"
-#include "main/display_and_geometry_init.h"
 
 void ClearSaveCache(void) {
     MI_CpuFill8(&gSaveCache, 0, sizeof(gSaveCache));

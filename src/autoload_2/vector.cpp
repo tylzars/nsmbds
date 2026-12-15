@@ -1,10 +1,16 @@
 #include "autoload_2/vector.h"
 #include "autoload_2/vector_arithmetic.h"
 #include "types.h"
-#include "main/code_020030d8.h"
+#include "main/plane_vector.h"
+#include "autoload_2/object_lists.h"
+#include "autoload_2/approach_target_values.h"
+#include "autoload_2/process_create_delete.h"
+#include "autoload_2/process_kinds.h"
+#include "itcm/irq_wake.h"
 #include "main/file_slot.h"
 #include "code_01ffc968.h"
-#include "main/code_020a0edc.h"
+#include "main/slot_players.h"
+#include "main/second_startup_screen.h"
 #include "fixed12.h"
 
 u32 AdvanceRandomState(u32 *state) {

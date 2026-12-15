@@ -9,6 +9,7 @@
 #include "code_02057b94.h"
 #include "code_0205a050.h"
 #include "code_0205a340.h"
+#include "code_02055adc.h"
 
 s32 LoadFilesAndSetMatTexParams(void) {
     NNSG3dResMat *materialTable = NULL;

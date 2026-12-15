@@ -1,15 +1,17 @@
 #include "autoload_2/approach_target_values.h"
 #include "types.h"
 #include "autoload_2/vector_arithmetic.h"
-#include "main/code_020030d8.h"
-#include "main/file_slot.h"
+#include "main/plane_vector.h"
 #include "autoload_2/object_lists.h"
 #include "autoload_2/process_create_delete.h"
 #include "autoload_2/process_kinds.h"
 #include "itcm/irq_wake.h"
-#include "main/code_02026014.h"
+#include "main/file_slot.h"
+#include "main/s16_point_xy.h"
+#include "main/sub_screen_animation.h"
 #include "code_01ffc968.h"
-#include "main/code_020a0edc.h"
+#include "main/slot_players.h"
+#include "main/second_startup_screen.h"
 
 void ApproachTargetPairByFractionNoMin(PlaneVector *position, PlaneVector *target, s32 fraction, s32 maxLength) {
     PlaneVector offset;

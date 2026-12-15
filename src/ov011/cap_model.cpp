@@ -10,6 +10,7 @@
 #include "code_0205a340.h"
 #include "code_02059220.h"
 #include "code_0205a094.h"
+#include "code_02055adc.h"
 
 const u32 gCapModelFileIdByCharacter[2] = {0xc51c06cf, 0xc52106d0};
 const CapKindRow gCapKindRows[9] = {

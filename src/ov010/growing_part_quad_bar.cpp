@@ -8,6 +8,7 @@
 #include "code_02061d7c.h"
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
+#include "main/sound_ids.h"
 
 ProcessKindRecord gKindRecord267 = {{CreateGrowingPartQuadBar, 0x10b, 0x110}, LoadPartQuadBarFilesWrapper};
 

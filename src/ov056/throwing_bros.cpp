@@ -6,15 +6,18 @@
 #include "autoload_3/scratch_matrix.h"
 #include "main/file_slot_loading.h"
 #include "main/view_bounds_checks.h"
-#include "main/code_0200da60.h"
+#include "main/kind_overlays.h"
+#include "types.h"
+#include "main/sub_oam_entries.h"
+#include "main/display_and_geometry_init.h"
 #include "main/slot_players.h"
 #include "ov010/model_projectile.h"
 #include "ov010/transient.h"
-#include "types.h"
 #include "code_0205a050.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 #include "angle.h"
+#include "main/sound_ids.h"
 
 Process *CreateThrowingBros(void) {
     return new ThrowingBros;

@@ -1,8 +1,10 @@
 #include "types.h"
 #include "autoload_2/process_create_delete.h"
 #include "ov000/reactive_object.h"
-#include "main/code_02003bf8.h"
-#include "main/code_0201cd7c.h"
+#include "main/sub_screen_animation.h"
+#include "main/file_slot.h"
+#include "main/line_attachment.h"
+#include "main/plane_vector.h"
 #include "ov100/unk_types.h"
 
 LiftLineSet::~LiftLineSet() {}

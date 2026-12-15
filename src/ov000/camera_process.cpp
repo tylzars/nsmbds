@@ -1,8 +1,11 @@
 #include "ov000/camera_process.h"
 #include "main/second_startup_screen.h"
-#include "main/code_02013c00.h"
+#include "main/text_reader_and_canvas.h"
+#include "main/sub_oam_entries.h"
+#include "types.h"
 #include "main/display_and_geometry_init.h"
-#include "main/code_020a0edc.h"
+#include "main/slot_players.h"
+#include "main/file_slot.h"
 #include "ov000/unk_types.h"
 #include "code_020580c4.h"
 

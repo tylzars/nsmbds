@@ -5,7 +5,8 @@
 #include "autoload_2/process_create_delete.h"
 #include "autoload_2/object_lists.h"
 #include "autoload_2/process_kinds.h"
-#include "main/code_0202614c.h"
+#include "main/process_lists.h"
+#include "main/second_startup_screen.h"
 
 #pragma define_section ITCM ".text" ".bss" abs32 RWX
 #pragma section ITCM begin

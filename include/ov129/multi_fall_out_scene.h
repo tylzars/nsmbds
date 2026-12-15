@@ -5,7 +5,8 @@
 #include "ov129/multi_ribbon.h"
 #include "ov129/multi_ribbon_character.h"
 #include "ov129/live_pool.h"
-#include "main/code_02026014.h"
+#include "main/s16_point_xy.h"
+#include "main/sub_screen_animation.h"
 
 class MultiRibbon;
 

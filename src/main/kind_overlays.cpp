@@ -1,10 +1,12 @@
-#include "main/code_0200da60.h"
+#include "main/kind_overlays.h"
+#include "main/main_oam_entries.h"
+#include "types.h"
+#include "main/sub_oam_entries.h"
+#include "main/display_and_geometry_init.h"
 #include "main/unk_types.h"
 #include "autoload_3/data_02087630.h"
 #include "autoload_3/data_020887e0.h"
-#include "main/code_02025a44.h"
 #include "main/connection_callback_queue.h"
-#include "types.h"
 #include "overlay_ids.h"
 #include "ov055/file_buffer_array.h"
 #include "autoload_2/vector.h"
@@ -12,8 +14,10 @@
 #include "main/archive_slots.h"
 #include "main/file_slot_loading.h"
 #include "main/byte_exchange.h"
-#include "main/code_02022a50.h"
-#include "main/code_02025f18.h"
+#include "main/emitter_managers.h"
+#include "main/textured_strip.h"
+#include "code_0204f4e0.h"
+#include "code_0204e924.h"
 
 const u8 gOverlayIdRowOrder[16] = {15, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14};
 

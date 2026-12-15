@@ -1,6 +1,7 @@
 #include "main/random_init_from_ticks.h"
 #include "main/save_blocks.h"
-#include "main/code_02025f18.h"
+#include "main/display_and_geometry_init.h"
+#include "types.h"
 #include "code_01ffa9a0.h"
 
 void InitRandomFromTicks(void) {

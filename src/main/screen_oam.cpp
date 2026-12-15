@@ -4,7 +4,9 @@
 #include "code_02063894.h"
 #include "code_0204430c.h"
 #include "registers.h"
-#include "main/code_02025f50.h"
+#include "types.h"
+#include "main/kind_overlays.h"
+#include "main/main_oam_entries.h"
 #include "main/archive_slots.h"
 
 #pragma thumb on

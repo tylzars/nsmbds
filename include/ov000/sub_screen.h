@@ -1,8 +1,23 @@
 #pragma once
-
 #include "types.h"
 #include "ov000/unk_types.h"
-#include "main/code_020030d8.h"
+#include "code_0204baf0.h"
+#include "main/second_startup_screen.h"
+#include "main/file_slot.h"
+#include "code_01ffc378.h"
+#include "code_01ffbbe0.h"
+#include "main/plane_vector.h"
+#include "autoload_2/object_lists.h"
+#include "autoload_2/approach_target_values.h"
+#include "autoload_2/process_create_delete.h"
+#include "autoload_2/process_kinds.h"
+#include "itcm/irq_wake.h"
+#include "code_0205803c.h"
+#include "code_0205339c.h"
+#include "ov000/sub_screen_panel.h"
+#include "ov000/sub_screen_panel_entries.h"
+
+class PlaneVector;
 
 struct SubScreenPanel;
 
@@ -44,4 +59,17 @@ extern PlaneVector gBoxScales[2];
 extern u8 gWinsBySlot[2];
 
 void UploadSubObjPalettes(void *panel);
+
 s32 ComputeSavedProgressX(void);
+
+extern u32 gTenPaletteSize;
+extern u32 gSubObjGraphicsSize;
+extern u32 gMenuOptionGraphicsSize;
+extern u32 gMenuOptionPaletteSize;
+extern u32 *gSubObjGraphicsData;
+extern u32 *gMenuOptionPaletteData;
+extern u32 *gSubObjPaletteData;
+extern u32 gSubObjPaletteSize;
+extern u32 *gTenPaletteData;
+extern u32 *gMenuOptionGraphicsData;
+extern s32 gSubScreenStateBySlot[];

@@ -4,16 +4,17 @@
 #include "autoload_3/scratch_matrix.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/file_slot_loading.h"
-#include "main/code_02021d78.h"
+#include "main/emitter_managers.h"
+#include "types.h"
 #include "ov009/title_menu.h"
 #include "ov009/title_flasher.h"
 #include "ov009/title_koopajr.h"
 #include "ov009/title_character.h"
-#include "types.h"
 #include "fixed12.h"
 #include "code_02044cc8.h"
 #include "angle.h"
 #include "timing.h"
+#include "main/sound_ids.h"
 
 ProcessKindRecord gShellGreenBRecord = {{CreateShellGreenB, 0x133, 0x12a}, LoadShellGreenBNsbmd};
 

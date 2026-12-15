@@ -6,7 +6,10 @@
 #include "main/second_startup_screen.h"
 #include "main/file_slot.h"
 #include "main/model_render.h"
-#include "main/code_02018fb8.h"
+#include "code_0205339c.h"
+#include "main/frame_counter.h"
+#include "code_0205a390.h"
+#include "code_02057b94.h"
 
 class SandTornado;
 

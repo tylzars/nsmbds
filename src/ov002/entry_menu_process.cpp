@@ -13,7 +13,7 @@
 #include "autoload_3/data_0208b4e8.h"
 #include "autoload_3/data_02085a04.h"
 #include "autoload_3/data_02087650.h"
-#include "main/code_02025a44.h"
+#include "types.h"
 #include "main/screen_transition.h"
 #include "main/sound_requests.h"
 #include "main/slot_players.h"

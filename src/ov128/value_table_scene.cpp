@@ -12,7 +12,10 @@
 #include "autoload_3/data_0208fb98.h"
 #include "main/connection_callback_queue.h"
 #include "autoload_3/bg_scroll_dispcnt_fades_scene_hooks.h"
-#include "main/code_02025f50.h"
+#include "main/brightness_fade.h"
+#include "main/end_fade_process.h"
+#include "main/kind_overlays.h"
+#include "main/main_oam_entries.h"
 #include "autoload_3/data_02087650.h"
 #include "main/remembered_game_state.h"
 #include "main/file_loading.h"
@@ -39,6 +42,7 @@
 #include "ov128/oam_source_entries.h"
 #include "ov130/value_table_obj_palette.h"
 #include "timing.h"
+#include "main/display_and_geometry_init.h"
 
 ValueTableScene *gLiveObject;
 s32 gScaleCycleRemaining;

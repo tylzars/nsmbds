@@ -4,10 +4,12 @@
 #include "autoload_3/scratch_matrix.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/file_slot_loading.h"
-#include "main/code_02021d78.h"
+#include "main/emitter_managers.h"
+#include "types.h"
 #include "code_02044cc8.h"
 #include "code_01ffc968.h"
 #include "ov011/slot_player_state.h"
+#include "main/sound_ids.h"
 
 ProcessKindRecord gObjBellowsRecord = {{CreateObjBellows, 0xcb, 0xfa}, LoadObjBellowsNsbmd};
 

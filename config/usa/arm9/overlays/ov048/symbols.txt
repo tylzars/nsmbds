@@ -55,13 +55,13 @@ gSurfaceRebounderImageIndices kind:data(any) addr:0x02148720
 gSurfaceRebounderLaunchValues kind:data(any) addr:0x02148740
 __sinit_surface_rebounder.cpp kind:function(arm,size=0x24) addr:0x021487a4 local
 .p__sinit_surface_rebounder.cpp kind:data(word) addr:0x021487c8 local
-@2348 kind:data(any) addr:0x021487e0 local
+@2592 kind:data(any) addr:0x021487e0 local
 gWRiftRecord kind:data(any) addr:0x021487e8
-@2331 kind:data(any) addr:0x02148908 local
-@2304 kind:data(any) addr:0x02148910 local
-@2298 kind:data(any) addr:0x02148918 local
+@2575 kind:data(any) addr:0x02148908 local
+@2548 kind:data(any) addr:0x02148910 local
+@2542 kind:data(any) addr:0x02148918 local
 gBalanceARecord kind:data(any) addr:0x02148920
-@3372 kind:data(any) addr:0x02148a40 local
+@3855 kind:data(any) addr:0x02148a40 local
 gSurfaceRebounderRecord kind:data(any) addr:0x02148a48 ambiguous
 gSurfaceRebounderDefaultFuncEntry kind:bss(size=0x8) addr:0x02148b80
 _ZTV5WRift kind:data(word[69]) addr:0x021487f4

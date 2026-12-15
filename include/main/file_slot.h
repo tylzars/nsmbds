@@ -149,7 +149,7 @@ public:
     virtual ~Rotation() {}
 };
 
-#include "main/code_020030d8.h"
+#include "main/plane_vector.h"
 
 s32 AddCrossingRippleAndEmitters(Vector &pos, Vector *prevPos, s32 rippleAmplitudeIndex, BOOL startSpraySound);
 BOOL TryFindTileTopBelow(Vector &pos, Vector *out);

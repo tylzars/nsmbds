@@ -407,12 +407,12 @@ alias data_02097fd0 data_02097f80 0x50
 inner gSubBg2ScrData 0x2b8
 alias data_ov002_020cd2b8 _ZTV16EntryMenuProcess 8
 alias data_ov097_02188844 _ZTV11SunaSurface 8
-inner ov018:@4781 8
+inner ov018:@5040 8
 alias _ZN30WigglerTexturePatternAnimationC1Ev _ZN19AnimationHolderBaseC1Ev 0
 alias _ZN30WigglerTexturePatternAnimationD1Ev _ZN19AnimationHolderBaseD1Ev 0
 alias data_ov010_02126a0c _ZTV13TransientPool 8
 alias data_ov010_02126a2c _ZTV9Transient 8
-inner kindFuncs$3855 0x258
+inner kindFuncs$4014 0x258
 alias data_027e0021 gWordBase 33
 alias data_027e005c data_027e0058 4
 alias data_027e0060 data_027e0058 8

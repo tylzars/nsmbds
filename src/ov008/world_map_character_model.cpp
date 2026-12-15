@@ -6,6 +6,7 @@
 #include "ov011/cap_model.h"
 #include "types.h"
 #include "ov011/slot_player_state.h"
+#include "code_0205a70c.h"
 
 const s32 gThirdRecordEntryByCharacter[2] = {0, 6};
 const s32 gSecondRecordEntryByCharacter[2] = {2, 8};

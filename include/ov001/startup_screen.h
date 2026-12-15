@@ -1,9 +1,14 @@
 #pragma once
-
 #include "types.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/second_startup_screen.h"
 #include "code_0206f3bc.h"
+#include "main/screen_oam.h"
+#include "main/brightness_fade.h"
+#include "main/end_fade_process.h"
+#include "main/kind_overlays.h"
+#include "main/main_oam_entries.h"
+#include "ov001/no_level_fade.h"
 
 struct ProcessKind;
 
@@ -52,3 +57,20 @@ Process *CreateStartupScreen(void);
 extern "C" {
 void InitFileIdRangeFromBuildtime(void);
 }
+
+class SecondStartupScreen : public EndFadeProcess {
+public:
+    SecondStartupScreen() {}
+    virtual s32 TryInitOnCreate();
+    virtual void ProcessDeleteResult(s32 deleteResult);
+    virtual s32 AdvanceOnExecute();
+
+    /* 64 */ u16 mTimer;
+    /* 66 */ u16 mUnk_66;
+    /* 68 */ u8 pad_68[0x4];
+    /* 6c */ u8 mState;
+    /* 6d */ u8 pad_6d[0x3];
+    /* 70 */ NoLevelFade mFade;
+};
+
+extern u8 gStartupThreadDone;

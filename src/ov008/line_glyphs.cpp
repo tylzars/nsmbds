@@ -1,17 +1,16 @@
 #include "ov008/line_glyphs.h"
 #include "main/sound_requests.h"
-#include "main/code_02025a44.h"
-#include "main/remembered_game_state.h"
 #include "main/display_and_geometry_init.h"
+#include "types.h"
+#include "main/remembered_game_state.h"
 #include "main/file_loading.h"
 #include "main/file_slot_loading.h"
 #include "main/sub_oam_entries.h"
-#include "main/code_0201b518.h"
+#include "main/line_attachment.h"
 #include "ov008/fixed_orthographic_camera.h"
 #include "ov008/staffroll_scene.h"
 #include "ov008/staffroll_files_and_textures.h"
 #include "ov008/staffroll_queued_uploads.h"
-#include "types.h"
 #include "main/second_startup_screen.h"
 #include "ov008/unk_types.h"
 #include "registers.h"
@@ -20,6 +19,7 @@
 #include "code_02055adc.h"
 #include "code_0206320c.h"
 #include "code_01ffcedc.h"
+#include "main/sound_ids.h"
 
 u8 gLineEntry107TextBytes[4] = {0x12, 0x11, 3, 0x69};
 u16 gSubBgPaletteValues[2] = {0xffff, 0};

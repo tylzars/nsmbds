@@ -1,4 +1,5 @@
-#include "ov000/code_020c0fa0.h"
+#include "ov000/row_value_oam_entries.h"
+#include "types.h"
 #include "ov054/row_entries_at_entry_pos.h"
 
 void *gRowPairOamEntries[2] = {gRowPairOamEntry0, gRowPairOamEntry1};

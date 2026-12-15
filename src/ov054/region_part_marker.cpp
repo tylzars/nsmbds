@@ -2,7 +2,18 @@
 #include "ov054/unk_types.h"
 #include "ov000/reactive_object.h"
 #include "autoload_2/process_create_delete.h"
-#include "ov000/code_020b2408.h"
+#include "ov000/tile_map_view_ov000.h"
+#include "types.h"
+#include "ov000/tile_contact_find.h"
+#include "ov010/unk_types.h"
+#include "itcm/tile_contact_itcm.h"
+#include "main/second_startup_screen.h"
+#include "main/plane_vector.h"
+#include "autoload_2/object_lists.h"
+#include "autoload_2/approach_target_values.h"
+#include "autoload_2/process_kinds.h"
+#include "itcm/irq_wake.h"
+#include "main/file_slot.h"
 
 ProcessKindRecord gRegionPartMarkerRecord = {{CreateRegionPartMarker, 0x11d, 0x121}, 0};
 ProcessKindRecord gRegionPartEntryMarkerRecord = {{CreateRegionPartEntryMarker, 0x11e, 0x122}, 0};

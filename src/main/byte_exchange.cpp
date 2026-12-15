@@ -1,19 +1,16 @@
-#include "main/code_02011938.h"
 #include "main/byte_exchange.h"
+#include "types.h"
 #include "main/second_startup_screen.h"
 #include "main/unk_types.h"
 #include "autoload_3/data_02088adc.h"
 #include "autoload_3/data_02088b4c.h"
-#include "main/code_02025a44.h"
+#include "main/display_and_geometry_init.h"
 #include "main/connection_callback_queue.h"
-#include "types.h"
 #include "autoload_2/vector.h"
 #include "main/wireless_connection_stages.h"
 #include "main/save_blocks.h"
-#include "main/code_02025f18.h"
 #include "code_0204baf0.h"
 #include "code_0204e924.h"
-#include "main/display_and_geometry_init.h"
 
 extern "C" u16 gExchangeHandlerMask = 1;
 

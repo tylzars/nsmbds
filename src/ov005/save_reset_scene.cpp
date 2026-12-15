@@ -2,9 +2,9 @@
 #include "autoload_2/process_create_delete.h"
 #include "autoload_3/data_02087630.h"
 #include "autoload_3/data_0208596c.h"
-#include "main/code_02025a44.h"
-#include "main/file_slot_loading.h"
 #include "main/display_and_geometry_init.h"
+#include "types.h"
+#include "main/file_slot_loading.h"
 #include "autoload_3/data_02087650.h"
 #include "main/halt_snapshot.h"
 #include "main/remembered_game_state.h"
@@ -12,8 +12,11 @@
 #include "main/file_loading.h"
 #include "main/view_bounds_checks.h"
 #include "main/sound_requests.h"
-#include "main/code_02015590.h"
-#include "main/code_02016e98.h"
+#include "main/text_reader_and_canvas.h"
+#include "main/system_init_and_sleep.h"
+#include "code_02056c7c.h"
+#include "main/file_slot.h"
+#include "main/sub_oam_entries.h"
 #include "registers.h"
 #include "code_02060d78.h"
 #include "code_02060f04.h"
@@ -21,6 +24,7 @@
 #include "main/input_repeat.h"
 #include "main/screen_transition_process.h"
 #include "timing.h"
+#include "main/sound_ids.h"
 
 const s32 gEntryValues[4] = {1, 2, 3, 4};
 const u32 gEntryMaskBits[4] = {SAVE_RESET_SCENE_ENTRY_SLOT_SAVE_FIRST, 0x200, 0x400,

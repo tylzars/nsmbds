@@ -1,10 +1,10 @@
 #include "main/view_bounds_checks.h"
 #include "fixed12.h"
 #include "autoload_3/course_tables_rect_entries.h"
-#include "main/code_02025a44.h"
+#include "main/display_and_geometry_init.h"
+#include "types.h"
 #include "ov000/tile_contact_find.h"
 #include "main/frame_counter.h"
-#include "main/display_and_geometry_init.h"
 #include "ov000/course_scene.h"
 #include "main/file_slot.h"
 #include "autoload_3/data_02087660.h"
@@ -12,7 +12,8 @@
 #include "autoload_3/data_020876b0.h"
 #include "autoload_2/vector_arithmetic.h"
 #include "code_01ffc968.h"
-#include "main/code_020a0edc.h"
+#include "main/slot_players.h"
+#include "main/second_startup_screen.h"
 
 void InitSlotInput(void) {
     s32 i;

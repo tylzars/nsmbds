@@ -1,6 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02011938.h"
+#include "main/byte_exchange.h"
 
 extern ExchangeHandler gExchangeHandlers[4];

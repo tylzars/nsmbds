@@ -1,9 +1,14 @@
-#include "main/code_02018fb8.h"
-#include "main/file_slot.h"
 #include "main/model_render.h"
+#include "types.h"
+#include "code_0205339c.h"
+#include "main/frame_counter.h"
+#include "code_0205a390.h"
+#include "code_02057b94.h"
+#include "main/file_slot.h"
 #include "ov052/settings_screen.h"
 #include "main/archive_slots.h"
-#include "main/code_02019c88.h"
+#include "main/line_rider.h"
+#include "main/plane_vector.h"
 #include "ov052/two_player_course_intro_screen.h"
 #include "code_01ffbcac.h"
 #include "code_0205803c.h"
@@ -19,6 +24,7 @@
 #include "code_01ff8be0.h"
 #include "code_01ff8f20.h"
 #include "code_01ffc968.h"
+#include "code_0205a70c.h"
 
 ModelRenderBase::ModelRenderBase() {}
 

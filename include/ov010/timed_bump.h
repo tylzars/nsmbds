@@ -1,7 +1,13 @@
 #pragma once
 
 #include "types.h"
-#include "ov000/code_020abcfc.h"
+#include "ov000/tile_contact_find.h"
+#include "main/plane_vector.h"
+#include "autoload_2/object_lists.h"
+#include "autoload_2/approach_target_values.h"
+#include "autoload_2/process_create_delete.h"
+#include "autoload_2/process_kinds.h"
+#include "itcm/irq_wake.h"
 #include "ov010/bumping_block.h"
 #include "ov010/content_object.h"
 

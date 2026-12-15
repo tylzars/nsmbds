@@ -78,19 +78,19 @@ __sinit_throwing_bros.cpp kind:function(arm,size=0x68) addr:0x0217532c local
 __sinit_sledge_bros.cpp kind:function(arm,size=0xb0) addr:0x02175394 local
 .p__sinit_throwing_bros.cpp kind:data(word) addr:0x02175444 local
 .p__sinit_sledge_bros.cpp kind:data(word) addr:0x02175448 local
-@3477 kind:data(any) addr:0x02175460 local
-@3473 kind:data(any) addr:0x02175468 local
-@3475 kind:data(any) addr:0x02175470 local
+@3685 kind:data(any) addr:0x02175460 local
+@3681 kind:data(any) addr:0x02175468 local
+@3683 kind:data(any) addr:0x02175470 local
 gThrowingBrosRecord kind:data(any) addr:0x02175478 ambiguous
 gFireBrosRecord kind:data(any) addr:0x02175484 ambiguous
 gBoomerangBrosRecord kind:data(any) addr:0x02175490 ambiguous
 _ZTV13BoomerangBros kind:data(any) addr:0x021755b8 weak
 _ZTV8FireBros kind:data(word[71]) addr:0x021756d4 weak
-@3855 kind:data(any) addr:0x021757f0 local
-@3861 kind:data(any) addr:0x021757f8 local
-@3859 kind:data(any) addr:0x02175800 local
-@3857 kind:data(any) addr:0x02175808 local
-@3853 kind:data(any) addr:0x02175810 local
+@4103 kind:data(any) addr:0x021757f0 local
+@4109 kind:data(any) addr:0x021757f8 local
+@4107 kind:data(any) addr:0x02175800 local
+@4105 kind:data(any) addr:0x02175808 local
+@4101 kind:data(any) addr:0x02175810 local
 gSledgeBrosRecord kind:data(any) addr:0x02175818 ambiguous
 _ZTV10SledgeBros kind:data(any) addr:0x02175824
 gAllKindsPaletteBase kind:bss(size=0x2) addr:0x02175940

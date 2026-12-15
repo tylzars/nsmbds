@@ -3,19 +3,19 @@
 #include "autoload_3/data_02085b10.h"
 #include "autoload_3/data_02087630.h"
 #include "autoload_3/data_0208596c.h"
-#include "main/code_02025a44.h"
+#include "main/display_and_geometry_init.h"
+#include "types.h"
 #include "main/connection_callback_queue.h"
 #include "main/system_init_and_sleep.h"
-#include "main/display_and_geometry_init.h"
-#include "ov000/code_020a0500.h"
+#include "ov000/world_object.h"
 #include "main/halt_screen_and_irq_wait.h"
 #include "main/remembered_game_state.h"
 #include "main/screen_transition.h"
 #include "main/file_slot_loading.h"
 #include "main/wireless_connection_stages.h"
 #include "main/sound_requests.h"
-#include "ov000/world_object.h"
 #include "timing.h"
+#include "ov052/two_player_course_intro_screen.h"
 
 static inline BOOL func_020137b8_inline5();
 

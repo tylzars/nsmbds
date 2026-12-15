@@ -4,9 +4,10 @@
 #include "ov000/reactive_object.h"
 #include "types.h"
 #include "autoload_2/process_create_delete.h"
-#include "main/code_02021d78.h"
+#include "main/emitter_managers.h"
 #include "ov015/boss_packun.h"
 #include "timing.h"
+#include "main/sound_ids.h"
 
 Process *CreateThunderJugemLightning(void) {
     return new ThunderJugemLightning();

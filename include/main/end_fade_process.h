@@ -1,10 +1,18 @@
 #pragma once
-
 #include "types.h"
-#include "main/second_startup_screen.h"
+#include "main/brightness_fade.h"
+#include "main/kind_overlays.h"
+#include "autoload_2/process_create_delete.h"
+#include "main/text_reader_and_canvas.h"
+#include "ov011/data_ov011.h"
+#include "ov127/data_ov127.h"
+
+class Process;
 
 class BlendBrightnessFade;
+
 class BrightnessFade;
+
 class EndResetHook;
 class VirtualRoot;
 
@@ -20,13 +28,15 @@ void ResetMenuArchivesAndSound(void);
 void RemoveAllSoundEntries(SoundEntryPool *soundEntryPool);
 void ResetMusicAndJingleState(void);
 void StopAndResetWindowFade(void);
-
 void ResetDisplayRegistersWrapper(void);
 void DisableEachVramBankWrapper(void);
 void ResetDisplayAndSetupG3xLight(void);
+
 BOOL RequestObjectIfChanged(u32 objectId, u32 objectArgument);
+
 void RequestObjectIfChangedWithValue(u32 objectId, u32 objectArgument, u32 value);
 void StartDisplayAndRequestObject(void);
+
 Process *CreateRequestedObjectIfPending(void);
 
 class EndFadeProcess : public EndOnFailedCreateProcess {
@@ -51,3 +61,26 @@ extern "C" {
 void SetObjectFadeActiveAndStopped(void);
 void SetActiveObjectFade(VirtualRoot *fade);
 }
+
+class BlendBrightnessFade : public BrightnessFade {
+public:
+    BlendBrightnessFade();
+    virtual ~BlendBrightnessFade();
+    virtual void UpdateFade();
+
+    /* 0c */ u16 mIsPositiveBrightness;
+};
+
+class EndResetHook : public EndHook {
+public:
+    EndResetHook();
+    virtual ~EndResetHook();
+    virtual void NotifyEndFadeRequestCleared();
+
+    u32 mUnk_04;
+};
+
+extern BrightnessFade *gLastSetObjectFade;
+extern u32 gRequestedObjectArgument;
+extern Process *gEndFadeProcess;
+extern u16 gRequestedObjectId;

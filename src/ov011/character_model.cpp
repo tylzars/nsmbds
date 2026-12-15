@@ -16,6 +16,7 @@
 #include "code_01ff8f20.h"
 #include "code_01ffbbe0.h"
 #include "code_01ffc968.h"
+#include "code_02055adc.h"
 
 inline void *ModelRender::operator new(unsigned long size) {
     return func_0204c0d0(size);
