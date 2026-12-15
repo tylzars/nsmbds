@@ -27,7 +27,7 @@ static inline void SetPlaneVector(PlaneVector *planeVector, s32 x, s32 y) {
     planeVector->mY = y;
 }
 
-static inline s32 func_ov129_020c6b74_inline(s32 value) {
+static inline s32 AbsoluteValue(s32 value) {
     return value < 0 ? -value : value;
 }
 
@@ -954,8 +954,8 @@ void MultiTokenScene::AdvanceBridgeDrawing() {
         if (isReleased != 0) {
             if (mStrokeStarts[i].mX != -1 && mStrokeStarts[i].mY != -1 && previousColumn != -1 && previousRow != -1) {
                 if (mHasBridgeFirstByPlayer[i] == 0) {
-                    if (func_ov129_020c6b74_inline(previousColumn - mStrokeStarts[i].mX) >= 16 ||
-                        func_ov129_020c6b74_inline(previousRow - mStrokeStarts[i].mY) >= 16) {
+                    if (AbsoluteValue(previousColumn - mStrokeStarts[i].mX) >= 16 ||
+                        AbsoluteValue(previousRow - mStrokeStarts[i].mY) >= 16) {
                         if (previousColumn >= 33 && previousColumn <= 63) {
                             if (mStrokeStarts[i].mX >= 65 && mStrokeStarts[i].mX <= 95) {
                                 mBridgeFirstPoints[i].mX = 96;
@@ -1008,11 +1008,11 @@ void MultiTokenScene::AdvanceBridgeDrawing() {
                         }
                     }
                 } else if (mHasBridgeSecondByPlayer[i] == 0) {
-                    s32 lastColumnDistance = func_ov129_020c6b74_inline(previousColumn - mBridgeFirstPoints[i].mX);
+                    s32 lastColumnDistance = AbsoluteValue(previousColumn - mBridgeFirstPoints[i].mX);
                     s32 startColumnDistance =
-                        func_ov129_020c6b74_inline(mStrokeStarts[i].mX - mBridgeFirstPoints[i].mX);
+                        AbsoluteValue(mStrokeStarts[i].mX - mBridgeFirstPoints[i].mX);
                     if (lastColumnDistance >= startColumnDistance) {
-                        if (func_ov129_020c6b74_inline(previousColumn - mBridgeFirstPoints[i].mX) >= 32) {
+                        if (AbsoluteValue(previousColumn - mBridgeFirstPoints[i].mX) >= 32) {
                             if (previousColumn < mBridgeFirstPoints[i].mX) {
                                 mBridgeSecondPoints[i].mX = mBridgeFirstPoints[i].mX - 64;
                             } else {
@@ -1022,7 +1022,7 @@ void MultiTokenScene::AdvanceBridgeDrawing() {
                             mBridgeSecondPoints[i].mY = mLastTouchPoints[i].mY;
                         }
                     } else {
-                        if (func_ov129_020c6b74_inline(mStrokeStarts[i].mX - mBridgeFirstPoints[i].mX) >= 32) {
+                        if (AbsoluteValue(mStrokeStarts[i].mX - mBridgeFirstPoints[i].mX) >= 32) {
                             if (mStrokeStarts[i].mX < mBridgeFirstPoints[i].mX) {
                                 mBridgeSecondPoints[i].mX = mBridgeFirstPoints[i].mX - 64;
                             } else {

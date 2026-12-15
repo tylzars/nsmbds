@@ -426,7 +426,7 @@ void LoadSlotSeqIfPending(void) {
     gCurrentGroupId = 57;
 }
 
-static inline BOOL func_020119e8_inline(void) {
+static inline BOOL IsLinkSessionActive(void) {
     return gLinkSessionKind != 0;
 }
 
@@ -446,7 +446,7 @@ void CreatePlayerHeapOrLoadSequences(void) {
             LoadSeqAndSaveHeapState(2);
             LoadSeqAndSaveHeapState(3);
             LoadSeqAndSaveHeapState(18);
-            if (func_020119e8_inline()) {
+            if (IsLinkSessionActive()) {
                 LoadSeqAndSaveHeapState(8);
             }
         }

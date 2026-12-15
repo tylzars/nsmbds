@@ -48,7 +48,7 @@ static inline BOOL IsWirelessStageOrStatusBitSet(void) {
     return (gCurrentStage != 0 && IsWirelessState8To10() != 0) || (gStatusBits & 0x2000) != 0;
 }
 
-static inline BOOL func_0200e198_inline(void) {
+static inline BOOL IsLinkSessionActive(void) {
     return gLinkSessionKind != 0;
 }
 
@@ -228,7 +228,7 @@ s32 LoadOverlaysForLowKind(s32 kindNumber) {
         if (overlayId == (s32) SDK_OVERLAY_OV010_ID || overlayId == (s32) SDK_OVERLAY_OV009_ID ||
             overlayId == (s32) SDK_OVERLAY_OV005_ID || overlayId == (s32) SDK_OVERLAY_OV008_ID) {
             TryLoadOverlayUnlessNone((s32) SDK_OVERLAY_OV011_ID);
-            if (func_0200e198_inline()) {
+            if (IsLinkSessionActive()) {
                 TryLoadOverlayUnlessNone((s32) SDK_OVERLAY_OV052_ID);
             } else {
                 TryLoadOverlayUnlessNone((s32) SDK_OVERLAY_OV054_ID);
@@ -250,7 +250,7 @@ void ReleaseOverlaysForLowKind(s32 kindNumber) {
     DecrementOverlayCountUnlessNone(overlayId);
     if (overlayId == (s32) SDK_OVERLAY_OV010_ID || overlayId == (s32) SDK_OVERLAY_OV009_ID ||
         overlayId == (s32) SDK_OVERLAY_OV005_ID || overlayId == (s32) SDK_OVERLAY_OV008_ID) {
-        if (func_0200e198_inline()) {
+        if (IsLinkSessionActive()) {
             DecrementOverlayCountUnlessNone((s32) SDK_OVERLAY_OV052_ID);
         } else {
             DecrementOverlayCountUnlessNone((s32) SDK_OVERLAY_OV054_ID);

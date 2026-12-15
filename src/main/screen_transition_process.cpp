@@ -112,12 +112,12 @@ static inline BOOL IsLinkSessionKindNonZero(s32 linkSessionKind) {
     return linkSessionKind != 0;
 }
 
-static inline BOOL func_020137b8_inline4() {
+static inline BOOL IsConnectionActive() {
     return gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN;
 }
 
 static inline BOOL func_020137b8_inline5() {
-    return func_020137b8_inline4() && gConnectionState != CONNECTION_STATE_NOP_HANDLER;
+    return IsConnectionActive() && gConnectionState != CONNECTION_STATE_NOP_HANDLER;
 }
 
 BOOL ScreenTransitionProcess::TryPassExecuteGate() {

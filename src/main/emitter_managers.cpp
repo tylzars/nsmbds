@@ -21,7 +21,7 @@ const SecondResourceRow gSecondResourceRows[9] = {{0x6c2, 0x13}, {0x6c3, 0x2a}, 
 
 u8 gEmitterAdvanceAllowed = 1;
 
-static inline BOOL func_02022c3c_inline(void) {
+static inline BOOL IsLinkSessionActive(void) {
     return gLinkSessionKind != 0;
 }
 
@@ -152,7 +152,7 @@ void EmitterManagerHolder::InitEmitterManagers(s32 resourceFileIndex) {
         SPLManager_UploadTexturesEx(mFirstEmitterManager, (s32(*)(s32, s32)) AllocTextureOffsetFromEndCallback);
         SPLManager_UploadPalettesEx(mFirstEmitterManager, (s32(*)(s32, s32)) RefreshRectIdAtWrapper);
     }
-    if (GetMainFunctionIndex() == 0 && !func_02022c3c_inline()) {
+    if (GetMainFunctionIndex() == 0 && !IsLinkSessionActive()) {
         u32 currentHeap = (u32) gCurrentHeap;
         s32 blockSize = mFirstResourceFile->mUnk_18;
         GetHeapBlockSizeWrapper((Heap *) currentHeap);
@@ -208,7 +208,7 @@ void EmitterManagerHolder::InitSecondEmitterManager() {
 }
 
 void EmitterManagerHolder::AdvanceEmitterManagers() {
-    if (gEmitterAdvanceAllowed != 0 || (GetMainFunctionIndex() == 0 && func_02022c3c_inline())) {
+    if (gEmitterAdvanceAllowed != 0 || (GetMainFunctionIndex() == 0 && IsLinkSessionActive())) {
         RemoveDiscardedEmitterEntries(&mEntryTable);
         SPLManager_Update(mFirstEmitterManager);
         if (mSecondEmitterManager != NULL) {

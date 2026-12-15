@@ -30,15 +30,15 @@ static inline s32 ComputeAbsoluteShortFromPtr(s16 *valuePtr) {
     return magnitude;
 }
 
-static inline void func_ov129_020c4ea8_inline(Vector *vector, const Vec3 &subtrahend) {
+static inline void SubtractVectorInPlace(Vector *vector, const Vec3 &subtrahend) {
     VEC_Subtract(vector, &subtrahend, vector);
 }
 
-static inline s32 func_ov129_020c4ea8_inlineB(Vector *vector, const Vec3 &other) {
+static inline s32 DotProductWith(Vector *vector, const Vec3 &other) {
     return VEC_DotProduct(vector, &other);
 }
 
-static inline s32 func_ov129_020c4ea8_inline2(s32 value) {
+static inline s32 AbsoluteValue(s32 value) {
     return value < 0 ? -value : value;
 }
 
@@ -287,8 +287,8 @@ void MultiRibbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoin
     mCrossedVelocity.y = -mCrossDirection.y;
     mCrossedVelocity.z = -mCrossDirection.z;
     mCrossedVelocity.MultiplyInPlace(0x800);
-    func_ov129_020c4ea8_inline(&firstVec, mCenter);
-    func_ov129_020c4ea8_inline(&secondVec, mCenter);
+    SubtractVectorInPlace(&firstVec, mCenter);
+    SubtractVectorInPlace(&secondVec, mCenter);
     s32 length = firstVec.ComputeDistanceTo(&secondVec);
     s32 scaleFactor = 0x1000;
     if (length > 0x80000) {
@@ -310,8 +310,8 @@ void MultiRibbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoin
             s32 columnWeight = j * 0x555;
             s32 columnOffset = j * 256 - 384;
             s32 complement = 4096 - columnWeight;
-            s32 columnFactor = 4096 - (384 - func_ov129_020c4ea8_inline2(columnOffset));
-            s32 rowFactor = 4096 - (384 - func_ov129_020c4ea8_inline2(rowOffset));
+            s32 columnFactor = 4096 - (384 - AbsoluteValue(columnOffset));
+            s32 rowFactor = 4096 - (384 - AbsoluteValue(rowOffset));
             s32 factorProduct = MUL_FIXED12_ROUNDED(columnFactor, rowFactor);
             s32 secondWeight = MUL_FIXED12_ROUNDED(columnWeight, factorProduct);
             gridPoint->x = MUL_FIXED12_ROUNDED(secondVec.x, secondWeight);
@@ -348,11 +348,11 @@ void MultiRibbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoin
         }
         Vector targetPos(*gMultiRibbonTargets[i]->GetPosition());
         Vector targetVelocity(*gMultiRibbonTargets[i]->GetVelocity());
-        func_ov129_020c4ea8_inline(&targetPos, mCenter);
-        s32 alongOffset = func_ov129_020c4ea8_inlineB(&mDirection, targetPos);
-        s32 acrossOffset = func_ov129_020c4ea8_inlineB(&mCrossDirection, targetPos);
-        s32 acrossSpeed = func_ov129_020c4ea8_inlineB(&mCrossDirection, targetVelocity);
-        func_ov129_020c4ea8_inlineB(&mDirection, targetVelocity);
+        SubtractVectorInPlace(&targetPos, mCenter);
+        s32 alongOffset = DotProductWith(&mDirection, targetPos);
+        s32 acrossOffset = DotProductWith(&mCrossDirection, targetPos);
+        s32 acrossSpeed = DotProductWith(&mCrossDirection, targetVelocity);
+        DotProductWith(&mDirection, targetVelocity);
         if (acrossSpeed < 256 && acrossOffset <= bestAcrossOffset && acrossOffset > -0x24000 &&
             alongOffset > -mHalfLength && alongOffset < mHalfLength) {
             bestTargetPos.x = targetPos.x;
@@ -373,8 +373,8 @@ void MultiRibbon::SetupFromPoints(TouchPoint *firstPoint, TouchPoint *secondPoin
         mCrossedVelocity.x = bestTargetVelocity.x;
         mCrossedVelocity.y = bestTargetVelocity.y;
         mCrossedVelocity.z = bestTargetVelocity.z;
-        s32 lengthRatio = FX_Div(func_ov129_020c4ea8_inline2(bestAlongOffset), mHalfLength);
-        if (func_ov129_020c4ea8_inline3(func_ov129_020c4ea8_inline2(bestAlongOffset), mHalfLength) < 0x400000) {
+        s32 lengthRatio = FX_Div(AbsoluteValue(bestAlongOffset), mHalfLength);
+        if (func_ov129_020c4ea8_inline3(AbsoluteValue(bestAlongOffset), mHalfLength) < 0x400000) {
             crossedTarget->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_CROSSED_SMALL_OFFSET;
             StartSoundWithPitchAndPanFromX(NCS_SE_MGS_TRP_SUPER, mCenter.x,
                                            (gMultiRibbonSetupSmallPitchEnd * lengthRatio +
@@ -411,15 +411,15 @@ BOOL MultiRibbon::ApplyCrossedTargets() {
             Vector position = *gMultiRibbonTargets[i]->GetPosition();
             Vector prevPosition = *gMultiRibbonTargets[i]->GetPrevPosition();
             Vector movement = ComputeVectorDifference(position, prevPosition);
-            func_ov129_020c4ea8_inline(&position, mCenter);
-            func_ov129_020c4ea8_inline(&prevPosition, mCenter);
+            SubtractVectorInPlace(&position, mCenter);
+            SubtractVectorInPlace(&prevPosition, mCenter);
             BOOL didCross;
-            s32 alongOffset = func_ov129_020c4ea8_inlineB(&mDirection, position);
-            s32 acrossOffset = func_ov129_020c4ea8_inlineB(&mCrossDirection, position);
-            s32 prevAlongOffset = func_ov129_020c4ea8_inlineB(&mDirection, prevPosition);
-            s32 prevAcrossOffset = func_ov129_020c4ea8_inlineB(&mCrossDirection, prevPosition);
-            func_ov129_020c4ea8_inlineB(&mCrossDirection, movement);
-            func_ov129_020c4ea8_inlineB(&mDirection, movement);
+            s32 alongOffset = DotProductWith(&mDirection, position);
+            s32 acrossOffset = DotProductWith(&mCrossDirection, position);
+            s32 prevAlongOffset = DotProductWith(&mDirection, prevPosition);
+            s32 prevAcrossOffset = DotProductWith(&mCrossDirection, prevPosition);
+            DotProductWith(&mCrossDirection, movement);
+            DotProductWith(&mDirection, movement);
             PlaneVector prevPlanePoint(prevAlongOffset, prevAcrossOffset);
             PlaneVector planePoint(alongOffset, acrossOffset);
             PlaneVector lineStart(-mHalfLength, 0);
@@ -467,8 +467,8 @@ BOOL MultiRibbon::ApplyCrossedTargets() {
                 mCrossedVelocity.x = movement.x;
                 mCrossedVelocity.y = movement.y;
                 mCrossedVelocity.z = movement.z;
-                s32 lengthRatio = FX_Div(func_ov129_020c4ea8_inline2(alongOffset), mHalfLength);
-                if (func_ov129_020c4ea8_inline3(func_ov129_020c4ea8_inline2(alongOffset), mHalfLength) < 0x400000) {
+                s32 lengthRatio = FX_Div(AbsoluteValue(alongOffset), mHalfLength);
+                if (func_ov129_020c4ea8_inline3(AbsoluteValue(alongOffset), mHalfLength) < 0x400000) {
                     gMultiRibbonTargets[i]->mRibbonContactKind = RIBBON_TARGET_CONTACT_KIND_CROSSED_SMALL_OFFSET;
                     StartSoundWithPitchAndPanFromX(NCS_SE_MGS_TRP_SUPER, mCenter.x,
                                                    (gMultiRibbonApplySmallPitchEnd * lengthRatio +

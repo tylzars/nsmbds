@@ -54,7 +54,7 @@
 #include "angle.h"
 #include "timing.h"
 
-static inline void func_ov129_0210a924_inline(Vector *vector, const Vec3 &subtrahend) {
+static inline void SubtractVectorInPlace(Vector *vector, const Vec3 &subtrahend) {
     VEC_Subtract(vector, &subtrahend, vector);
 }
 
@@ -1130,7 +1130,7 @@ void UpdatePlayers() {
                     if (offset.TryNormalize() != 0) {
                         offset.MultiplyInPlace(pushAmount);
                         firstThrowerPtr->mPos += offset;
-                        func_ov129_0210a924_inline(&otherThrowerPtr->mPos, offset);
+                        SubtractVectorInPlace(&otherThrowerPtr->mPos, offset);
                     }
                 }
             }

@@ -79,7 +79,7 @@ static inline PlaneVector *GetPosPtr(MultiDraggedActor *multiDraggedActor) {
     return &multiDraggedActor->mPos;
 }
 
-static inline void func_ov129_0210a924_inline(Vector *vector, const Vec3 &subtrahend) {
+static inline void SubtractVectorInPlace(Vector *vector, const Vec3 &subtrahend) {
     VEC_Subtract(vector, &subtrahend, vector);
 }
 

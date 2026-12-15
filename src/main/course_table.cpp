@@ -237,7 +237,7 @@ u32 gCourseTableFileIds[185] = {
     0xc4020420, 0xc6010422, 0xc3020424,
 };
 
-static inline s32 func_0201f624_inline(void) {
+static inline s32 IsLinkSessionActive(void) {
     return gLinkSessionKind != 0 ? 1 : 0;
 }
 
@@ -281,7 +281,7 @@ void LoadAndSetupCourseTables(s32 flatIndex, s32 doEntryAndPathWork) {
     for (i = 0; i < 2; i++) {
         roamingValues[i] = 0;
     }
-    if (func_0201f624_inline() == 0) {
+    if (IsLinkSessionActive() == 0) {
         for (i = 0; i < 2; i++) {
             if ((gSaveCache.mCourseIndex & 0xff) == gSaveCache.mRoamingEntries.mEntries[gSaveCache.mWorldIndex][i][0]) {
                 roamingValues[i] =
@@ -329,7 +329,7 @@ void LoadAndSetupCourseTables(s32 flatIndex, s32 doEntryAndPathWork) {
             }
             if (gKindIndexRows[objectCursor->mKindIndex].mExtraFlags &
                 OBJECT_KIND_ROW_EXTRA_FLAG_SKIP_IN_LINK_SESSION) {
-                if (func_0201f624_inline() != 0) {
+                if (IsLinkSessionActive() != 0) {
                     *keyCursor = 0xff;
                     objectCursor->mKindIndex = OBJECT_ENTRY_KIND_INDEX_LIST_END;
                     continue;
@@ -337,7 +337,7 @@ void LoadAndSetupCourseTables(s32 flatIndex, s32 doEntryAndPathWork) {
             }
             if (gKindIndexRows[objectCursor->mKindIndex].mExtraFlags &
                 OBJECT_KIND_ROW_EXTRA_FLAG_SKIP_OUTSIDE_LINK_SESSION) {
-                if (func_0201f624_inline() == 0) {
+                if (IsLinkSessionActive() == 0) {
                     *keyCursor = 0xff;
                     objectCursor->mKindIndex = OBJECT_ENTRY_KIND_INDEX_LIST_END;
                     continue;

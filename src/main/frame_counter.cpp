@@ -95,7 +95,7 @@ BOOL FrameCounter::DoesStepPassFrame(s32 frameValue) {
     return FALSE;
 }
 
-static inline BOOL func_0201fbfc_inline(void) {
+static inline BOOL IsLinkSessionActive(void) {
     return gLinkSessionKind != 0;
 }
 
@@ -112,7 +112,7 @@ s32 FillSubgroupTableAndFindRemembered(s32 a) {
         gItemSeqIds[i] = 0x70;
     }
     ResetPathProgress();
-    if (func_0201fbfc_inline()) {
+    if (IsLinkSessionActive()) {
         return a;
     }
     if (SplitFlatItemIndex(a, &group, &subgroup, &itemInSubgroup) != 0) {

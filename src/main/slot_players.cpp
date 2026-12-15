@@ -339,7 +339,7 @@ u32 GetCoinCount(s32 slotIndex) {
     return gCoinCounts[slotIndex];
 }
 
-static inline BOOL func_02020354_inline(void) {
+static inline BOOL IsLinkSessionActive(void) {
     return gLinkSessionKind != 0;
 }
 
@@ -347,7 +347,7 @@ BOOL TryAddCoin(s32 slotIndex) {
     if (slotIndex < 0 || slotIndex >= 2) {
         return FALSE;
     }
-    if (func_02020354_inline()) {
+    if (IsLinkSessionActive()) {
         if (gCoinCounts[slotIndex] != 7) {
             gCoinCounts[slotIndex]++;
         } else {

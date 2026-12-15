@@ -7,7 +7,7 @@ static inline BOOL IsConnectionInitBitsSet(void) {
     return gConnectionInitBits == 6;
 }
 
-static inline BOOL func_02001000_inline_b(void) {
+static inline BOOL IsConnectionActive(void) {
     BOOL result = FALSE;
     if (gConnectionState != 0 && gConnectionState != CONNECTION_STATE_SHUT_DOWN) {
         result = TRUE;
@@ -132,7 +132,7 @@ BOOL TryCreateMessageThread(void) {
     if (!IsConnectionInitBitsSet()) {
         return FALSE;
     }
-    if (func_02001000_inline_b() && gConnectionState != CONNECTION_STATE_PARENT_SESSION_STEP) {
+    if (IsConnectionActive() && gConnectionState != CONNECTION_STATE_PARENT_SESSION_STEP) {
         return FALSE;
     }
     TryDisableWirelessOutsideConnection();
@@ -159,7 +159,7 @@ BOOL TryStartParentSessionWithInfo(ParentSessionInfo *parentInfo) {
     if (!IsConnectionInitBitsSet()) {
         return FALSE;
     }
-    if (func_02001000_inline_b()) {
+    if (IsConnectionActive()) {
         return FALSE;
     }
     TryDisableWirelessOutsideConnection();
@@ -179,7 +179,7 @@ BOOL TryStartFakeScanConnection(void) {
     if (!IsConnectionInitBitsSet()) {
         return FALSE;
     }
-    if (func_02001000_inline_b()) {
+    if (IsConnectionActive()) {
         return FALSE;
     }
     TryDisableWirelessOutsideConnection();

@@ -50,11 +50,11 @@
 #include "angle.h"
 #include "timing.h"
 
-static inline s32 func_ov129_020f4128_inline1(s32 touchRecordIndex) {
+static inline s32 GetTouchX(s32 touchRecordIndex) {
     return gTouchRecords[touchRecordIndex].mX;
 }
 
-static inline s32 func_ov129_020f4128_inline2(s32 touchRecordIndex) {
+static inline s32 GetTouchY(s32 touchRecordIndex) {
     return gTouchRecords[touchRecordIndex].mY;
 }
 
@@ -476,11 +476,11 @@ void MultiFlyerShotScene::AdvanceDragThenLaunchOnRelease(s32 shotIndex) {
         s32 grabOffsetRow;
         s32 grabOffsetColumn;
         if (mShots[shotIndex].mPlayerIndex == 0) {
-            grabOffsetColumn = func_ov129_020f4128_inline1(playerIndex) - (mShots[shotIndex].mPosX >> 12);
-            grabOffsetRow = func_ov129_020f4128_inline2(playerIndex) - (mShots[shotIndex].mPosY >> 12);
+            grabOffsetColumn = GetTouchX(playerIndex) - (mShots[shotIndex].mPosX >> 12);
+            grabOffsetRow = GetTouchY(playerIndex) - (mShots[shotIndex].mPosY >> 12);
         } else {
-            grabOffsetColumn = (256 - func_ov129_020f4128_inline1(playerIndex)) - (mShots[shotIndex].mPosX >> 12);
-            grabOffsetRow = (-32 - func_ov129_020f4128_inline2(playerIndex)) - (mShots[shotIndex].mPosY >> 12);
+            grabOffsetColumn = (256 - GetTouchX(playerIndex)) - (mShots[shotIndex].mPosX >> 12);
+            grabOffsetRow = (-32 - GetTouchY(playerIndex)) - (mShots[shotIndex].mPosY >> 12);
         }
         mShots[shotIndex].mGrabOffsetX = grabOffsetColumn << 12;
         mShots[shotIndex].mGrabOffsetY = grabOffsetRow << 12;
