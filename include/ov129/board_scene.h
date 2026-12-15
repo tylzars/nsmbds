@@ -122,7 +122,7 @@ public:
 
     /* c0 */ BoardSceneFn mHandlerFunc;
     /* c8 */ s32 mCurrentPlayer;
-    /* cc */ s32 mUnk_cc;
+    /* cc */ s32 mPromptPlayerIndex;
     /* d0 */ s32 mPieceKindByPlayer[4];
     /* e0 */ s32 mSideCellCount;
     /* e4 */ s32 mBoardPosX;

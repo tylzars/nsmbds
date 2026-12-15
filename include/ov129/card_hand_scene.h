@@ -143,7 +143,7 @@ public:
     /* 8341 */ u8 mIsTie;
     /* 8342 */ u8 mIsRoundNumberVisible;
     /* 8343 */ u8 pad_8343[0x1];
-    /* 8344 */ s16 mUnk_8344;
+    /* 8344 */ s16 mHasLocalNetAmount;
     /* 8346 */ s16 mLocalNetAmount;
     /* 8348 */ CardHandSceneFn mHandlerFunc;
 };

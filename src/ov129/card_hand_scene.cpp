@@ -846,7 +846,7 @@ void CardHandScene::RefreshWinnersAndAmounts() {
                 }
             }
 
-            mUnk_8344 = 1;
+            mHasLocalNetAmount = 1;
             mLocalNetAmount = netAmount;
         } else {
             for (winnerIndex = 0; winnerIndex < 4; winnerIndex++) {
@@ -857,7 +857,7 @@ void CardHandScene::RefreshWinnersAndAmounts() {
                 }
             }
 
-            mUnk_8344 = 1;
+            mHasLocalNetAmount = 1;
             mLocalNetAmount = -netAmount;
         }
     } else {
@@ -1013,7 +1013,7 @@ void CardHandScene::AdvanceTimersThenNextRoundOrEnd() {
     if (mTimer > 0) {
         mTimer--;
         if (mTimer <= 0) {
-            mUnk_8344 = 0;
+            mHasLocalNetAmount = 0;
         }
         return;
     }

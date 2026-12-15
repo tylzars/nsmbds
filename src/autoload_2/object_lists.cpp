@@ -190,7 +190,7 @@ void SetTrackMuteByFlag(s32 flag) {
     }
 }
 
-void Unk0204d82c::RunV3OnEntriesInReverse() {
+void EntrySequence::RunV3OnEntriesInReverse() {
     if (mUnk_08 == NULL) {
         return;
     }
@@ -204,7 +204,7 @@ void Unk0204d82c::RunV3OnEntriesInReverse() {
     }
 }
 
-s16 Unk0204d82c::AdvanceEntries(s32 advanceAll) {
+s16 EntrySequence::AdvanceEntries(s32 advanceAll) {
     if (mUnk_08 == NULL || mUnk_04 == 2) {
         return 2;
     }
@@ -221,7 +221,7 @@ s16 Unk0204d82c::AdvanceEntries(s32 advanceAll) {
     return mUnk_04;
 }
 
-BOOL Unk0204d82c::AdvanceIfState1ThenIsNotState1() {
+BOOL EntrySequence::AdvanceIfState1ThenIsNotState1() {
     if (mUnk_04 == 1) {
         mUnk_04 = AdvanceEntries(0);
     }
@@ -385,12 +385,12 @@ ObjectLink *LinkList::FindLinkByObjectId(s32 objectId) {
     return NULL;
 }
 
-inline ObjectTree::ObjectTree(const Unk0204d46cM &handlerFunc) {
+inline ObjectTree::ObjectTree(const ProcessS32NoArgFn &handlerFunc) {
     mRootLink = NULL;
     mHandlerFunc = handlerFunc;
 }
 
-inline ObjectPassList::ObjectPassList(const Unk0204d46cM &handlerFunc) {
+inline ObjectPassList::ObjectPassList(const ProcessS32NoArgFn &handlerFunc) {
     mUnk_00 = NULL;
     mLastLink = NULL;
     mHandlerFunc = handlerFunc;

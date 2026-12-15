@@ -112,7 +112,7 @@ public:
     /* 535 */ u8 pad_535[3];
 };
 
-struct Unk0216efe4 {
+struct CourseIntroOamEntry {
     /* 00 */ u8 pad_00[4];
     /* 04 */ u16 mUnk_04 : 10;
     /* 06 */ u8 pad_06[4];

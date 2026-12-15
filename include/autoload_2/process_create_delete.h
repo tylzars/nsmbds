@@ -48,7 +48,7 @@ extern u16 gCreatingObjectId;
 
 extern u16 gPendingKindNumber;
 
-class Unk0204d82c;
+class EntrySequence;
 
 class Process;
 
@@ -98,7 +98,7 @@ public:
     /* 12 */ u8 mCategory;
     /* 13 */ u8 mGateBlockFlags;
     /* 14 */ ObjectLinks mLinks;
-    /* 54 */ Unk0204d82c *mUnk_54;
+    /* 54 */ EntrySequence *mUnk_54;
     /* 58 */ Heap *mHeap;
 };
 

@@ -20,11 +20,10 @@
 #include "ov000/sub_screen_panel.h"
 #include "ov000/sub_screen_panel_entries.h"
 
-struct Unk020a3a0c;
-
+struct CourseSceneKind;
 struct LayoutFile;
 
-extern Unk020a3a0c gCourseSceneRecord;
+extern CourseSceneKind gCourseSceneRecord;
 extern u8 gMenuOpen;
 extern u8 gFadeOutRequestedSlotBits;
 extern s32 gTimeRemaining;

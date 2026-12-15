@@ -336,7 +336,7 @@ void MultiRingPieceScene::ResetForStartCode(s32 restartArg) {
     }
     mShownKind = -1;
     mPiecesTakenCount = 0;
-    mUnk_2430 = 0;
+    mResultKind = 0;
     mIsNextPlayerBoxOn = 0;
     mIsCurrentPlayerStarted = 0;
     mIsResultShown = 0;
@@ -607,12 +607,12 @@ void MultiRingPieceScene::AdvanceDraggingAndTakePieces() {
                 mCenterImageIndex = 0;
                 ReplaceShownKind(18);
                 StartSound2(NCS_SE_MGH_HANA_SUKI);
-                mUnk_2430 = 2;
+                mResultKind = 2;
             } else {
                 mCenterImageIndex = 4;
                 ReplaceShownKind(17);
                 StartSound2(NCS_SE_MGH_HANA_KIRAI2);
-                mUnk_2430 = 3;
+                mResultKind = 3;
             }
             mResultTimer = FRAMES_PER_SECOND;
         }

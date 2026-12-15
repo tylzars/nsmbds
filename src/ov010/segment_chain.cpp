@@ -90,7 +90,7 @@ static inline S32PointXY &AddToXYPair(S32PointXY &a, s32 deltaX, s32 deltaY) {
     return a;
 }
 
-static inline S32PointXY &AddToXYPair(S32PointXY &a, const Unk020f73d8B &b) {
+static inline S32PointXY &AddToXYPair(S32PointXY &a, const S32Point &b) {
     a.mX += b.mX;
     a.mY += b.mY;
     return a;
@@ -411,7 +411,7 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
     s16 plusCosine = data_02080304[(((u16) (segmentAngle + 0x4000) >> 4) << 1) + 1];
     s16 minusSine = data_02080304[((u16) (segmentAngle - 0x4000) >> 4) << 1];
     s16 minusCosine = data_02080304[(((u16) (segmentAngle - 0x4000) >> 4) << 1) + 1];
-    Unk020f73d8B arcPosition;
+    S32Point arcPosition;
     do {
         s32 arcSine = data_02080304[(arcAngle >> 4) << 1];
         s32 arcCosine = data_02080304[((arcAngle >> 4) << 1) + 1];
@@ -462,7 +462,7 @@ void DrawSegmentChain(TextureParams *textureParams, ChainSegment *segment, Chain
         arcStepCount++;
         remainingLength = arcRemainingLength;
     } while (arcStepCount < 4);
-    Unk020f73d8B endPosition;
+    S32Point endPosition;
     {
         S32PointXY scaledVector((s64) lastCosine, (s64) lastSine);
         S32PointXY pointVector;

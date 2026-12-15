@@ -152,7 +152,7 @@ s32 CourseIntroScreen::Release() {
 void CourseIntroScreen::NotifyEndRequested() {}
 
 s32 CourseIntroScreen::DrawObject() {
-    Unk0216efe4 entryCopy;
+    CourseIntroOamEntry entryCopy;
     AddMainOamEntriesAtEntryPos(30, gCourseIntroEntriesByWorld[gSaveCache.mWorldIndex], 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     AddMainOamEntriesAtEntryPos(31, gCourseIntroEntriesByNodeKind[gNodeKind], 0, 0, 0, 0, 0, NULL, 0, 0, 0);
     AddMainOamEntriesAtEntryPos(29, &gFileTableSlot2Tables0Entry26, 0, 0, 0, 0, 0, NULL, 0, 0, 0);
@@ -162,7 +162,7 @@ s32 CourseIntroScreen::DrawObject() {
     }
     s32 number = GetSlotLivesRemaining(0);
     s32 tensDigit = number / 10;
-    MI_CpuCopy8(baseEntry, &entryCopy, sizeof(Unk0216efe4));
+    MI_CpuCopy8(baseEntry, &entryCopy, sizeof(CourseIntroOamEntry));
     entryCopy.mUnk_04 = gDigitEntries[number % 10]->mT;
     if (tensDigit > 0) {
         entryCopy.mUnk_0c = gDigitEntries[tensDigit]->mT;

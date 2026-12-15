@@ -53,12 +53,12 @@ struct ChainPoint {
     s16 mY;
 };
 
-struct Unk020f73d8B {
+struct S32Point {
     s32 mX;
     s32 mY;
 };
 
-struct S32PointXY : public Unk020f73d8B {
+struct S32PointXY : public S32Point {
     S32PointXY() {}
     S32PointXY(s32 a, s32 b) {
         mX = a;

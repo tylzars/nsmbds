@@ -61,7 +61,7 @@ public:
     /* 2428 */ s32 mNextPlayerTimer;
     /* 242c */ u16 mWaveAngle;
     /* 242e */ s16 mCycleCount;
-    /* 2430 */ u8 mUnk_2430;
+    /* 2430 */ u8 mResultKind;
     /* 2431 */ u8 pad_2431[0x3];
     /* 2434 */ s32 mUnk_2434[4];
     /* 2444 */ u8 mUnk_2444[4];

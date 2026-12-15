@@ -227,14 +227,14 @@ void EntriesAndCounters::SetEntryPosYAndDrawMode(s32 position, s32 drawMode, s32
             mEntries[i].mPosY = position;
             mEntries[i].mDrawMode = drawMode;
             if (i == gOwnParticipantIndex) {
-                mUnk_d8 = position;
+                mMarkerLeftPosY = position;
             }
         }
     } else {
         mEntries[playerIndex].mPosY = position;
         mEntries[playerIndex].mDrawMode = drawMode;
         if (playerIndex == gOwnParticipantIndex) {
-            mUnk_d8 = position;
+            mMarkerLeftPosY = position;
         }
     }
 }
@@ -245,14 +245,14 @@ void EntriesAndCounters::SetCounterPosYAndDrawMode(s32 position, s32 drawMode, s
             mCounters[i].mPosY = position;
             mCounters[i].mDrawMode = drawMode;
             if (i == gOwnParticipantIndex) {
-                mUnk_e0 = position;
+                mMarkerRightPosY = position;
             }
         }
     } else {
         mCounters[playerIndex].mPosY = position;
         mCounters[playerIndex].mDrawMode = drawMode;
         if (playerIndex == gOwnParticipantIndex) {
-            mUnk_e0 = position;
+            mMarkerRightPosY = position;
         }
     }
 }
@@ -407,9 +407,9 @@ void EntriesAndCounters::SetupEntriesAndCounters() {
     mIsMarkerShown = 1;
     s32 localPlayer = gOwnParticipantIndex;
     mMarkerLeftPosX = mEntries[localPlayer].mPosX;
-    mUnk_d8 = mEntries[localPlayer].mPosY;
+    mMarkerLeftPosY = mEntries[localPlayer].mPosY;
     mMarkerRightPosX = mCounters[localPlayer].mPosX;
-    mUnk_e0 = mCounters[localPlayer].mPosY;
+    mMarkerRightPosY = mCounters[localPlayer].mPosY;
     mLocalAlignment = 0;
 }
 

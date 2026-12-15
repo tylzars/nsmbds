@@ -83,9 +83,9 @@ public:
     /* d1 */ s8 mLocalEntryDrawMode;
     /* d2 */ u8 pad_d2[0x2];
     /* d4 */ s32 mMarkerLeftPosX;
-    /* d8 */ s32 mUnk_d8;
+    /* d8 */ s32 mMarkerLeftPosY;
     /* dc */ s32 mMarkerRightPosX;
-    /* e0 */ s32 mUnk_e0;
+    /* e0 */ s32 mMarkerRightPosY;
     /* e4 */ s32 mLocalAlignment;
     /* e8 */ u16 mMarkerFrames;
     /* ea */ u8 pad_ea[0x2];

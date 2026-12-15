@@ -1110,7 +1110,7 @@ void UnblockExecuteAndSetUnblockedFlag(void) {
 #include "autoload_3/data_02087660.h"
 #include "autoload_3/data_02085b10.h"
 
-struct Unk020a3a0c {
+struct CourseSceneKind {
     CourseScene *(*mUnk_00)(void);
     u16 mUnk_04;
     u16 mUnk_06;
@@ -1172,7 +1172,7 @@ CourseSceneFn gCourseSceneAdvanceHandlers[4] = {
     &CourseScene::AdvancePauseMenuState,
     &CourseScene::AdvanceCourseEndState,
 };
-Unk020a3a0c gCourseSceneRecord = {CreateCourseScene, 3, 0xa};
+CourseSceneKind gCourseSceneRecord = {CreateCourseScene, 3, 0xa};
 u8 gFadeOutRequestedSlotBits;
 u8 gUnreadEntranceSlotMask;
 u8 gUnreadSetupFlagCopy;

@@ -74,7 +74,7 @@ public:
     /* 000 */ PlaneVector mPositions[40];
     /* 1e0 */ PlaneVector mTargetPositions[40];
     /* 3c0 */ PlaneVector mVelocities[40];
-    /* 5a0 */ s32 mUnk_5a0[40];
+    /* 5a0 */ s32 mDropOrderBySlot[40];
     /* 640 */ u8 mActiveFlags[40];
     /* 668 */ u8 mLandedFlags[40];
     /* 690 */ u8 mVanishFlags[40];

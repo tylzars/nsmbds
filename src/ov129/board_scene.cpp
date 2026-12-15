@@ -506,7 +506,7 @@ void BoardScene::ResetForStartCode(s32 startCode) {
             break;
     }
     mCurrentPlayer = mFirstPlayer - 1;
-    mUnk_cc = mFirstPlayer - 1;
+    mPromptPlayerIndex = mFirstPlayer - 1;
     mConsecutivePassCount = 0;
     mNextPlayerTimer = 0;
     mEndTimer = 0;
@@ -862,13 +862,13 @@ void BoardScene::AdvanceQueue() {
 }
 
 void BoardScene::ShowPlayerPrompt(s32 playerIndex) {
-    mUnk_cc = playerIndex;
+    mPromptPlayerIndex = playerIndex;
     RemoveButtonsOfKind(47);
     OpenButton(mCurrentPlayer + TOUCH_BUTTON_KIND_PARTICIPANT_FIRST, 128, 184, 0, -1, 4);
 }
 
 void BoardScene::ShowPassPrompt(s32 playerIndex) {
-    mUnk_cc = playerIndex;
+    mPromptPlayerIndex = playerIndex;
     RemoveButtonsOfKind(47);
     OpenButton(TOUCH_BUTTON_KIND_PLAYER_PASS, 128, 184, 0, -1, 4);
 }

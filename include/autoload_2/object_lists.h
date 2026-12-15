@@ -4,6 +4,7 @@
 #include "autoload_2/approach_target_values.h"
 #include "code_02048890.h"
 #include "code_02097ed8.h"
+#include "itcm/irq_wake.h"
 
 struct TreeLink;
 
@@ -19,7 +20,7 @@ class Heap;
 
 class Process;
 
-class Unk0204d82c;
+class EntrySequence;
 
 struct ObjectLink {
     ObjectLink() {}
@@ -64,27 +65,25 @@ struct ObjectLinks : public ObjectTreeLink {
 
 #define PROCESS_FLAG_BLOCK_DRAW 8
 
-typedef s32 (Process::*Unk0204d46cM)();
-
 typedef struct ObjectPassList : public LinkList {
-    ObjectPassList(const Unk0204d46cM &handlerFunc);
+    ObjectPassList(const ProcessS32NoArgFn &handlerFunc);
     BOOL RunHandlerOnAllObjects();
     BOOL InsertByPriority(ObjectPriorityLink *newLink);
-    /* 08 */ Unk0204d46cM mHandlerFunc;
+    /* 08 */ ProcessS32NoArgFn mHandlerFunc;
 } ObjectPassList;
 
 typedef struct ObjectTree {
-    ObjectTree(const Unk0204d46cM &handlerFunc);
+    ObjectTree(const ProcessS32NoArgFn &handlerFunc);
     BOOL TryRemoveLeafTreeLink(TreeLink *link);
     BOOL AddTreeLinkAsLastChildOrRoot(ObjectTreeLink *link, TreeLink *parent);
     ObjectTreeLink *FindNextLinkOfCategory(s32 category, ObjectTreeLink *previous);
     ObjectTreeLink *FindNextLinkOfKind(s32 kind, ObjectTreeLink *previous);
     BOOL RunHandlerOnAllObjects();
     /* 00 */ ObjectTreeLink *mRootLink;
-    /* 04 */ Unk0204d46cM mHandlerFunc;
+    /* 04 */ ProcessS32NoArgFn mHandlerFunc;
 } ObjectTree;
 
-class Unk0204d82c {
+class EntrySequence {
 public:
     virtual void func_v0();
     virtual void func_v1();

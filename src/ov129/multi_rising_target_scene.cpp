@@ -449,7 +449,7 @@ void MultiPile::Clear() {
         mActiveFlags[i] = 0;
         mLandedFlags[i] = 0;
         mVanishFlags[i] = 0;
-        mUnk_5a0[i] = 0;
+        mDropOrderBySlot[i] = 0;
     }
     mDropCount = 0;
 }
@@ -516,7 +516,7 @@ void MultiPile::AddDrop() {
             mVelocities[i].mY = 0;
             mActiveFlags[i] = 1;
             mVanishFlags[i] = 0;
-            mUnk_5a0[i] = mDropCount;
+            mDropOrderBySlot[i] = mDropCount;
             s32 dropCountCopy = mDropCount;
             if (dropCountCopy > 5) {
                 if (dropCountCopy <= 15) {
