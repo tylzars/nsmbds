@@ -7,7 +7,11 @@
 #include "main/code_0201b518.h"
 #include "main/code_02021d78.h"
 #include "ov009/title_menu.h"
-#include "ov009/code_020d48d8.h"
+#include "ov009/title_flasher.h"
+#include "ov009/shell_green_b.h"
+#include "ov009/title_character.h"
+#include "types.h"
+#include "fixed12.h"
 #include "code_0205a340.h"
 #include "code_02044cc8.h"
 

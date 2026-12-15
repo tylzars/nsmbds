@@ -5,3 +5,7 @@
 struct ProcessKind;
 
 extern ProcessKind gOrthographicCameraRecord;
+
+class Process;
+
+Process *CreateOrthographicCamera(void);

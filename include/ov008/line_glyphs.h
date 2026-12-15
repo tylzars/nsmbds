@@ -1,12 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "main/screen_transition.h"
-#include "main/file_slot.h"
-#include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
+#include "ov008/staffroll_and_end.h"
+#include "ov008/fixed_orthographic_camera.h"
 #include "main/code_020a0edc.h"
-#include "ov008/code_020e0634.h"
+
+class TouchRipple;
 
 struct OamSourceEntry;
 
@@ -19,7 +19,9 @@ typedef struct LineEntry {
 } LineEntry;
 
 class EndKpjr;
+
 typedef BOOL (EndKpjr::*EndKpjrBoolFn)();
+
 typedef void (EndKpjr::*EndKpjrVoidFn)();
 
 // EndKpjr: a model with its animation file, a position and a four-entry state table; each execute call runs the state
@@ -75,36 +77,99 @@ public:
 };
 
 extern LineEntry gLineEntries[115];
+
 extern u8 gGlyphLeftShiftsByCode[0x68];
+
 extern u8 gGlyphWidthsByCode[0x68];
+
 extern u16 gScreenSubObjPalette[0x100];
+
 extern u16 gSubBgPaletteValues[2];
+
 extern OamSourceEntry gGlyphOamSource;
+
 extern u8 gScreenSubObjGraphics[0x3800];
+
 extern u16 gMainBgPaletteValue;
+
 extern s32 gSubScreenStateCounter;
+
 extern u8 gGlyphLevels[];
+
 extern u16 gGlyphAngles[];
+
 extern s32 gGlyphTileIndices[];
+
 extern s32 gGlyphWavePhaseOrSpeed[];
+
 extern s32 gGlyphWavePeriods[];
+
 extern s32 gGlyphDistances[];
+
 extern u8 gUnreadFirstAnimationStarted;
 
 void StartSubBlendFade(void);
+
 BOOL AdvanceLinesFlyOff(void);
+
 BOOL AdvanceLineGlyphsFlyOff(s32 lineIndex);
+
 void StartLinesFlyOff(void);
+
 void ReduceLineGlyphDistances(s32 lineIndex, s32 amount);
+
 s32 ResetLineGlyphsAndGetMaxDistance(s32 lineIndex);
+
 BOOL AdvanceLinesToHome(void);
+
 BOOL AdvanceLineGlyphsToHome(s32 lineIndex);
+
 void ResetGlyphState(void);
+
 void UpdateGlyphOffsetsAndLevel(s32 glyphIndex);
+
 void AddSineToLineGlyphOffsetY(s32 lineIndex, s32 isDistanceLimited);
+
 BOOL AdvanceToNextGroup(void);
+
 void StartGroupLines(s32 groupIndex);
+
 void AddLineGlyphs(s32 homeY, u8 *text, s32 unusedValue);
+
 s32 ComputeTextWidth(u8 *text, s32 count);
+
 s32 GetGlyphWidth(u32 code);
+
 s32 GetGlyphLeftShift(u32 code);
+
+extern TouchRipple gTouchRipples[4];
+
+extern GlyphLine gGlyphLines[6];
+
+extern u8 gGlyphReachTimers[];
+
+extern u8 gGlyphLineBytes[];
+
+extern s32 gGlyphHomeX[];
+
+extern s32 gGlyphHomeY[];
+
+extern s32 gGlyphOffsetX[];
+
+extern s32 gGlyphOffsetY[];
+
+extern s32 gGlyphRippleOffsetX[];
+
+extern s32 gGlyphRippleOffsetY[];
+
+extern u16 gRippleGlyphAngles[4][0x80];
+
+extern s32 gRippleGlyphSpeeds[4][0x80];
+
+extern s32 gRippleGlyphDisplacements[4][0x80];
+
+void AdvanceSubScreenState(void);
+
+void LoadScreenGraphics(void);
+
+void DrawGlyphs(void);

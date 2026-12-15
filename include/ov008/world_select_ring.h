@@ -5,3 +5,7 @@
 struct ProcessKindRecord;
 
 extern ProcessKindRecord gWorldSelectRingRecord;
+
+class Process;
+
+Process *CreateWorldSelectRing(void);

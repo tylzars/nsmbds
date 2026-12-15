@@ -4,7 +4,11 @@
 #include "types.h"
 #include "autoload_2/process_create_delete.h"
 #include "main/code_0200c7d4.h"
-#include "ov010/code_020ced44.h"
+#include "ov010/content_block.h"
+#include "ov010/bumping_block.h"
+#include "ov000/code_020abcfc.h"
+#include "main/code_020030d8.h"
+#include "main/file_slot.h"
 
 FlagToggleBlockFn gFlagToggleBlockTrackFlagFuncEntry = &FlagToggleBlock::AdvanceTrackFlag;
 FlagToggleBlockFn gFlagToggleBlockBumpUpFuncEntry = &FlagToggleBlock::AdvanceBumpUp;

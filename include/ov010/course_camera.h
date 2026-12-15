@@ -1,0 +1,45 @@
+#pragma once
+
+#include "types.h"
+#include "ov010/unk_types.h"
+#include "code_0206b7b8.h"
+
+class Process;
+
+#define POINT_VALUE_FLAG_TABLE_INDEX_UNUSED 0xffff
+
+struct PointValue {
+    /* 00 */ u16 mFlagTableIndex;
+    /* 02 */ u16 mX;
+    /* 04 */ u16 mY;
+    /* 06 */ u16 mValue;
+};
+
+struct CameraLevelParams {
+    /* 00 */ s32 mHalfWidth;
+    /* 04 */ s32 mHeightOffset;
+    /* 08 */ s16 mTiltAngle;
+    /* 0a */ s16 mUnk_0a;
+};
+
+Process *CreateCourseCamera(void);
+
+void ApplyRectLighting(u32 rectId);
+
+void ApplyRectLightingIfCurrentSlot(u32 slotIndex);
+
+void SetLightAndMaterialFromTable(u32 tableIndex);
+
+extern s32 data_ov010_02129320;
+
+extern s32 data_ov010_02129324;
+
+extern void (CourseCamera::*gCameraStateEnterFuncs[])();
+
+extern void (CourseCamera::*gCameraStateAdvanceFuncs[])();
+
+extern ProcessKind gCourseCameraRecord;
+
+extern CameraLevelParams gCameraLevelParams[4];
+
+extern MtxFx44 gProjectionMatrix;

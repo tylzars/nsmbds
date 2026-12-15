@@ -1,6 +1,14 @@
-#include "ov010/code_020d0288.h"
-#include "ov010/code_020d0da4.h"
-#include "ov010/code_020d141c.h"
+#include "ov010/content_object.h"
+#include "ov010/content_block.h"
+#include "ov010/content_object_value_tables.h"
+#include "ov000/reactive_object.h"
+#include "main/code_02018fb8.h"
+#include "main/code_020030d8.h"
+#include "main/file_slot.h"
+#include "ov000/code_020a6c28.h"
+#include "types.h"
+#include "autoload_2/process_kinds.h"
+#include "ov011/data_ov011.h"
 
 const u16 gTileTrailValues[2] = {7, 8};
 const u8 gDrawToggleValues[4] = {0, 1, 0, 0};

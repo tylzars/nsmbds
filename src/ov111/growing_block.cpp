@@ -5,7 +5,13 @@
 #include "main/code_0200c7d4.h"
 #include "main/unk_types.h"
 #include "ov000/code_020b2408.h"
-#include "ov010/code_020ced44.h"
+#include "ov010/content_block.h"
+#include "ov010/bumping_block.h"
+#include "ov000/reactive_object.h"
+#include "ov000/code_020abcfc.h"
+#include "main/code_020030d8.h"
+#include "main/file_slot.h"
+#include "types.h"
 
 inline BOOL GrowingBlock::func_ov111_0218a1b4_inline(GrowingBlockFn *funcEntry) {
     return mCurrentFuncEntry == funcEntry;

@@ -4,13 +4,19 @@
 #include "autoload_3/data_02085b10.h"
 #include "main/code_02005230.h"
 #include "main/code_02009560.h"
-#include "ov010/code_020d9fe4.h"
+#include "ov010/rotating_platform.h"
+#include "ov010/three_part_quad.h"
+#include "ov010/tile_follower_platform_scale.h"
+#include "ov010/rotated_strip.h"
+#include "ov010/coin.h"
+#include "types.h"
 #include "ov011/slot_player_state.h"
 #include "registers.h"
 #include "code_02061d7c.h"
 #include "code_02044cc8.h"
 #include "code_01ff9010.h"
 #include "ov057/wanwan_anchor.h"
+#include "ov098/unk_types.h"
 
 ProcessKindRecord gWanwanAnchorRecord = {{CreateWanwanAnchor, 0x2c, 0x3a}, LoadWPileNsbtxAndWanwanFiles};
 

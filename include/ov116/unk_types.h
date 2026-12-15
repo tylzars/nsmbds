@@ -1,16 +1,24 @@
 #pragma once
 
 #include "types.h"
-#include "ov010/code_02108bec.h"
-#include "ov000/reactive_object.h"
+#include "ov010/slot_player.h"
+#include "ov010/slot_zoom.h"
+#include "ov010/path_progress_tracker.h"
+#include "ov010/slot_shakes.h"
 #include "ov000/unk_types.h"
+#include "ov011/slot_player_state.h"
+#include "main/file_slot.h"
+#include "main/code_02013c00.h"
+#include "main/code_020030d8.h"
+#include "main/code_02019c88.h"
+#include "main/code_020a0edc.h"
+#include "ov011/unk_types.h"
+#include "ov011/data_ov011.h"
+#include "ov000/reactive_object.h"
 #include "ov010/unk_types.h"
 #include "main/second_startup_screen.h"
-#include "main/file_slot.h"
 #include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
-#include "main/code_020a0edc.h"
-#include "main/code_020030d8.h"
 
 class Mominoki;
 class Collider;

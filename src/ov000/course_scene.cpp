@@ -14,7 +14,18 @@
 #include "ov000/code_020a0500.h"
 #include "main/code_020a0edc.h"
 #include "ov011/slot_player_state.h"
-#include "ov010/code_02108bec.h"
+#include "ov010/slot_player.h"
+#include "ov010/slot_zoom.h"
+#include "ov010/path_progress_tracker.h"
+#include "ov010/slot_shakes.h"
+#include "ov000/unk_types.h"
+#include "main/file_slot.h"
+#include "main/code_02013c00.h"
+#include "main/code_020030d8.h"
+#include "main/code_02019c88.h"
+#include "ov011/unk_types.h"
+#include "types.h"
+#include "ov011/data_ov011.h"
 #include "ov052/file_table_slot8_oam_entries.h"
 #include "ov054/counter_digit_gauge_cell_oam_entries.h"
 #include "autoload_3/data_02087650.h"
@@ -45,7 +56,6 @@
 #include "autoload_3/data_0208596c.h"
 #include "ov000/world_object.h"
 #include "ov000/course_scene.h"
-#include "ov000/unk_types.h"
 #include "timing.h"
 
 static inline BOOL IsConnectionStateActiveNotState8(u8 connectionState) {
@@ -1081,14 +1091,10 @@ void UnblockExecuteAndSetUnblockedFlag(void) {
     gCourseSceneFlags &= ~4;
 }
 
-#include "main/code_02013c00.h"
-#include "main/file_slot.h"
 #include "ov000/code_020bec0c.h"
 #include "main/second_startup_screen.h"
 #include "autoload_3/data_02087660.h"
 #include "autoload_3/data_02085b10.h"
-#include "autoload_3/data_0208596c.h"
-#include "ov000/course_scene.h"
 
 struct Unk020a3a0c {
     CourseScene *(*mUnk_00)(void);

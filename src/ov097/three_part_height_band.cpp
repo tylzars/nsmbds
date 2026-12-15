@@ -1,7 +1,12 @@
 #include "types.h"
 #include "registers.h"
 #include "main/code_02009560.h"
-#include "ov010/code_020d9fe4.h"
+#include "ov010/rotating_platform.h"
+#include "ov010/three_part_quad.h"
+#include "ov010/tile_follower_platform_scale.h"
+#include "ov010/rotated_strip.h"
+#include "ov010/coin.h"
+#include "autoload_2/process_create_delete.h"
 #include "ov097/unk_types.h"
 #include "main/file_ids.h"
 

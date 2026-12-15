@@ -4,7 +4,10 @@
 #include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
 #include "ov010/unk_types.h"
-#include "ov010/code_020e9620.h"
+#include "ov010/rider_platform.h"
+#include "ov010/platform_ref.h"
+#include "ov010/load_three_part_quad_texture_file.h"
+#include "autoload_2/process_create_delete.h"
 #include "main/file_slot.h"
 
 class WavePlatform;

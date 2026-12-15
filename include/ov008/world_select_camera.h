@@ -5,3 +5,7 @@
 struct ProcessKind;
 
 extern ProcessKind gWorldSelectCameraRecord;
+
+class WorldMapScene;
+
+extern void (WorldMapScene::*gStateHandlerTable[])();

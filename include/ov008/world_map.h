@@ -1,16 +1,15 @@
 #pragma once
 
 #include "types.h"
-#include "ov011/unk_types.h"
-#include "main/code_020a0edc.h"
-#include "main/code_020030d8.h"
-#include "main/file_slot.h"
-#include "main/code_02018b1c.h"
 #include "main/code_02018fb8.h"
+#include "ov011/unk_types.h"
 #include "ov008/unk_types.h"
+#include "code_0206f3bc.h"
 
 class WorldMap;
+
 typedef void (WorldMap::*WorldMapFn)();
+
 struct ProcessKindRecord;
 
 typedef struct RevealObject {
@@ -39,72 +38,140 @@ public:
 };
 
 #define WORLD_MAP_STATE_INPUT 0
+
 #define WORLD_MAP_STATE_LEAVE_TIMER 1
+
 #define WORLD_MAP_STATE_TRAVEL 2
+
 #define WORLD_MAP_STATE_SCRIPTED_TRAVEL 4
+
 #define WORLD_MAP_STATE_BUILDING_ENTRY 5
+
 #define WORLD_MAP_STATE_NODE_OPEN 6
+
 #define WORLD_MAP_STATE_ROAMING_MOVE 7
+
 #define WORLD_MAP_STATE_REVEAL_PATHS 9
+
 #define WORLD_MAP_STATE_REMOVE_KINOKO 10
+
 #define WORLD_MAP_STATE_APPEAR_KINOKO 11
+
 #define WORLD_MAP_STATE_SCROLL_VIEW 12
+
 #define WORLD_MAP_STATE_APPROACH_CURSOR 13
+
 #define WORLD_MAP_STATE_SCRIPTED_CURSOR 14
+
 #define WORLD_MAP_STATE_SCRIPTED_TRAVEL_TIMER 15
+
 #define WORLD_MAP_STATE_REMOVE_DRAGON 16
+
 #define WORLD_MAP_STATE_REQUIREMENT_MESSAGE 17
+
 #define WORLD_MAP_STATE_BRIDGE 18
+
 #define WORLD_MAP_STATE_BLINK_FANFARE_AND_PULSE_SCALE 19
+
 #define WORLD_MAP_SCRIPTED_TRAVEL_STEP_START_BUILDING_ANIMATION 0
+
 #define WORLD_MAP_SCRIPTED_TRAVEL_STEP_FOLLOW_SCRIPT_PATH 1
+
 #define WORLD_MAP_SCRIPTED_TRAVEL_STEP_DONE 2
+
 #define WORLD_MAP_BUILDING_ENTRY_STEP_UNTIL_JUMP_TIMER 0
+
 #define WORLD_MAP_BUILDING_ENTRY_STEP_JUMP_ALONG_PATH 1
+
 #define WORLD_MAP_BUILDING_ENTRY_STEP_UNTIL_END_TIMER 2
+
 #define WORLD_MAP_REVEAL_PATHS_STEP_APPROACH_CAMERA_TARGET 0
+
 #define WORLD_MAP_REVEAL_PATHS_STEP_UPDATE_REVEAL_OBJECTS 1
+
 #define WORLD_MAP_REVEAL_PATHS_STEP_UNTIL_NEW_ROAD_TIMER 2
+
 #define WORLD_MAP_REVEAL_PATHS_STEP_ADVANCE_PATH_REVEAL 3
+
 #define WORLD_MAP_REVEAL_PATHS_STEP_UNTIL_PATH_REVEAL_TIMER 4
+
 #define WORLD_MAP_REVEAL_PATHS_STEP_APPROACH_CURSOR_CAMERA 5
+
 #define WORLD_MAP_REMOVE_KINOKO_STEP_UNTIL_REMOVE_TIMER 0
+
 #define WORLD_MAP_REMOVE_KINOKO_STEP_SHRINK_BY_CURVE 1
+
 #define WORLD_MAP_REMOVE_KINOKO_STEP_UNTIL_END_TIMER 2
+
 #define WORLD_MAP_APPEAR_KINOKO_STEP_UNTIL_START_TIMER 0
+
 #define WORLD_MAP_APPEAR_KINOKO_STEP_APPROACH_KINOKO_CAMERA 1
+
 #define WORLD_MAP_APPEAR_KINOKO_STEP_UNTIL_EMITTER_TIMER 2
+
 #define WORLD_MAP_APPEAR_KINOKO_STEP_GROW_BY_CURVE 3
+
 #define WORLD_MAP_APPEAR_KINOKO_STEP_REFRESH_NODES_UNTIL_TIMER 4
+
 #define WORLD_MAP_APPEAR_KINOKO_STEP_APPROACH_CURSOR_CAMERA 5
+
 #define WORLD_MAP_APPEAR_KINOKO_STEP_UNTIL_END_TIMER 6
+
 #define WORLD_MAP_REMOVE_DRAGON_STEP_UNTIL_FLAGS_TIMER 0
+
 #define WORLD_MAP_REMOVE_DRAGON_STEP_UNTIL_CAMERA_TIMER 1
+
 #define WORLD_MAP_REMOVE_DRAGON_STEP_APPROACH_CAMERA_TARGET 2
+
 #define WORLD_MAP_REMOVE_DRAGON_STEP_PLAY_DRAGON_ANIMATION 3
+
 #define WORLD_MAP_REMOVE_DRAGON_STEP_UPDATE_REVEAL_OBJECTS 4
+
 #define WORLD_MAP_REMOVE_DRAGON_STEP_UNTIL_NEW_ROAD_TIMER 5
+
 #define WORLD_MAP_REMOVE_DRAGON_STEP_ADVANCE_PATH_REVEAL 6
+
 #define WORLD_MAP_REMOVE_DRAGON_STEP_UNTIL_PATH_REVEAL_TIMER 7
+
 #define WORLD_MAP_REMOVE_DRAGON_STEP_APPROACH_CURSOR_CAMERA 8
+
 #define WORLD_MAP_REQUIREMENT_MESSAGE_STEP_UNTIL_OPEN_TIMER 0
+
 #define WORLD_MAP_REQUIREMENT_MESSAGE_STEP_GROW_WINDOW 1
+
 #define WORLD_MAP_REQUIREMENT_MESSAGE_STEP_UNTIL_ANSWERED 2
+
 #define WORLD_MAP_REQUIREMENT_MESSAGE_STEP_SHRINK_WINDOW 3
+
 #define WORLD_MAP_BRIDGE_STEP_UNTIL_START_TIMER 0
+
 #define WORLD_MAP_BRIDGE_STEP_RAISE_SHAKE_UNTIL_TIMER 1
+
 #define WORLD_MAP_BRIDGE_STEP_ADVANCE_CAMERA_UNTIL_LIMIT 2
+
 #define WORLD_MAP_BRIDGE_STEP_UNTIL_BRIDGE_ANIMATION_END 3
+
 #define WORLD_MAP_BRIDGE_STEP_LOWER_SHAKE_UNTIL_TIMER 4
+
 #define WORLD_MAP_BRIDGE_STEP_PAN_CAMERA_TO_CURSOR 5
+
 #define WORLD_MAP_BRIDGE_STEP_UNTIL_END_TIMER 6
+
 #define WORLD_MAP_BLINK_FANFARE_STEP_BLINK_UNTIL_TIMER 0
+
 #define WORLD_MAP_BLINK_FANFARE_STEP_APPROACH_CAMERA_TARGET 1
+
 #define WORLD_MAP_BLINK_FANFARE_STEP_UNTIL_FANFARE_TIMER 2
+
 #define WORLD_MAP_BLINK_FANFARE_STEP_GROW_VALUE_SCALE 4
+
 #define WORLD_MAP_BLINK_FANFARE_STEP_SHRINK_VALUE_SCALE 5
+
 #define WORLD_MAP_BLINK_FANFARE_STEP_UNTIL_HOLD_TIMER 6
+
 #define WORLD_MAP_BLINK_FANFARE_STEP_APPROACH_CURSOR_CAMERA 7
+
+struct WorldMapNodeExit;
 
 // WorldMap: the object of process kind 0x13f; it loads the world's map, character and cursor models and runs one of
 // twenty state handlers chosen by mState through gWorldMapStateEnterFuncs and gWorldMapStateAdvanceFuncs.
@@ -322,17 +389,23 @@ public:
 };
 
 extern WorldMapFn gWorldMapStateEnterFuncs[];
+
 extern WorldMapFn gWorldMapStateAdvanceFuncs[];
 
 void ApplyPathAlphaAndPolygonIdWrapper(NNSG3dRS *renderState);
+
 extern u32 gOnGroundObjectKinds[2];
+
 extern u32 gInAirEmitterKinds[2];
+
 extern ProcessKindRecord gWorldMapRecord;
 
 class Process;
 
 struct ProcessKindRecord;
+
 class WorldMap;
+
 class ScriptedCursor;
 
 typedef struct CursorFilePairParam {
@@ -361,18 +434,73 @@ typedef struct CursorFilePair {
 } CursorFilePair;
 
 extern const u16 gTexturePaletteOffsetByKind[2];
+
 extern ProcessKindRecord gScriptedCursorRecord;
+
 extern CursorFilePair gCursorFilePairs[2];
+
 extern s32 gSecondAnimationIndices[2];
+
 extern s32 gBodyAnimationIndices[2][2];
 
 void PickRandomRoamingExit(u8 *exitIndices, s32 roamingIndex, u8 *exitTable, u8 *recordedExitNodes, s32 *roamingNodes,
                            s32 avoidOtherRoaming);
+
 void WriteRoamingExit(u8 *exitIndices, s32 roamingIndex, s32 recordedExitIndex, u8 *exitTable, u8 *recordedExitNodes,
                       s32 *roamingNodes, s32 avoidOtherRoaming);
+
 s32 ComputeExitTableIndex(s32 roamingIndex, s32 recordedExitIndex, s32 pairIndex);
+
 BOOL IsNodeOfOtherRoaming(s32 node, s32 roamingIndex, s32 *roamingNodes);
+
 Process *CreateWorldMap(void);
+
 BOOL AcquireScriptedCursorFiles(void);
+
 Process *CreateScriptedCursor(void);
+
 BOOL LoadFilesAndTexPlttBase(void);
+
+extern u32 gBuildingEmitterKinds[];
+
+extern u32 gBridgeEmitterKinds[];
+
+extern u32 gKinokoEmitterKinds[][3];
+
+extern s32 gKinokoRemoveScales[];
+
+extern s32 gCurveHorizontalValues[];
+
+extern s32 gCurveYValues[];
+
+extern const u8 gPathRevealAlphas[16];
+
+extern s32 gCharacterScaleByPower[];
+
+extern u32 gAnimationFrameSoundByWorld[];
+
+extern u32 gExitDirectionBits[];
+
+extern u32 gFixedObjectKinds[];
+
+extern Vector gFixedObjectPositions[2];
+
+extern s32 gFacingAxes[][9];
+
+extern s32 gKinokoFileColumns[];
+
+extern s32 gObjectKindsByWorld[8][2];
+
+extern s32 gMapEmitterKindByWorld[];
+
+extern const u8 *gMaterialNames[][2];
+
+extern const u8 gBridgeBlockedNodes[8];
+
+u8 ComputeRandomChoice(void);
+
+BOOL IsEntryEligibleForRandomChoice(s32 currentWorldIndex, s32 worldIndex, s32 entryIndex);
+
+BOOL IsExitEligibleForRandomChoice(s32 worldIndex, WorldMapNodeExit *worldMapNodeExit);
+
+BOOL IsExitDestinationEligible(s32 worldIndex, WorldMapNodeExit *worldMapNodeExit);

@@ -8,7 +8,17 @@
 #include "types.h"
 #include "main/code_02013c00.h"
 #include "main/code_02025a44.h"
-#include "ov010/code_02108bec.h"
+#include "ov010/slot_player.h"
+#include "ov010/slot_zoom.h"
+#include "ov010/path_progress_tracker.h"
+#include "ov010/slot_shakes.h"
+#include "ov000/unk_types.h"
+#include "main/file_slot.h"
+#include "main/code_020030d8.h"
+#include "main/code_02019c88.h"
+#include "main/code_020a0edc.h"
+#include "ov011/unk_types.h"
+#include "ov011/data_ov011.h"
 #include "autoload_2/code_02045760.h"
 
 static inline BOOL func_ov000_020ac7bc_inline1(ReactiveObject *object) {

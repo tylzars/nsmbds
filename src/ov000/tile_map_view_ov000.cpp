@@ -1,11 +1,24 @@
 #include "autoload_3/course_tables_rect_entries.h"
 #include "ov000/code_020b8e44.h"
 #include "ov011/slot_player_state.h"
-#include "ov010/code_02108bec.h"
+#include "ov010/slot_player.h"
+#include "ov010/slot_zoom.h"
+#include "ov010/path_progress_tracker.h"
+#include "ov010/slot_shakes.h"
+#include "ov000/unk_types.h"
+#include "main/file_slot.h"
+#include "main/code_02013c00.h"
+#include "main/code_020030d8.h"
+#include "main/code_02019c88.h"
+#include "main/code_020a0edc.h"
+#include "ov011/unk_types.h"
+#include "types.h"
+#include "ov011/data_ov011.h"
 #include "ov000/code_020b7f28.h"
 #include "ov000/code_020b73d4.h"
 #include "ov000/code_020b5e8c.h"
-#include "ov010/code_020f9900.h"
+#include "main/code_0201f624.h"
+#include "main/unk_types.h"
 #include "ov000/code_020b3924.h"
 #include "ov000/code_020b2408.h"
 #include "ov000/code_020b16a0.h"
@@ -6406,9 +6419,6 @@ BOOL TileMapView::UpdateStuckWatch() {
     return FALSE;
 }
 
-#include "autoload_3/data_02085bc0.h"
-#include "types.h"
-#include "autoload_3/data_02085a04.h"
 #include "main/code_02025a44.h"
 
 enum {

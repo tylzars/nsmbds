@@ -1,4 +1,5 @@
-#include "ov009/code_020d3eac_ov009.h"
+#include "ov009/load_mat_texture_params.h"
+#include "types.h"
 #include "code_02055adc.h"
 #include "code_0205a050.h"
 #include "ov011/code_0212d6a0.h"
