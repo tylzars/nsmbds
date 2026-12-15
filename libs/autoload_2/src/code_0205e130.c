@@ -47,7 +47,7 @@ void NNS_SndCaptureCreateThread(s32 a) {
     if (sIsThreadCreated != 0) {
         return;
     }
-    data_027e0390 = 0;
+    sCurEffectInfo = 0;
     OS_InitMessageQueue(&sMesgQ, gCaptureMessageSlots, 8);
     OS_CreateThread(&gCaptureThread, (void (*)(u32)) func_0205e130, 0, gCaptureThreadStack + sizeof(gCaptureThreadStack),
                     sizeof(gCaptureThreadStack), a);
@@ -249,16 +249,16 @@ void AlarmCallback(void *alarmArg) {
     q = arg->mUnk_10 + off;
 
     if (sIsThreadCreated != 0) {
-        sEffectInfoBuffer[data_027e0390].mUnk_00 = arg;
-        e = &sEffectInfoBuffer[data_027e0390];
+        sEffectInfoBuffer[sCurEffectInfo].mUnk_00 = arg;
+        e = &sEffectInfoBuffer[sCurEffectInfo];
         e->mUnk_04 = n;
         e->mUnk_08 = off;
         e->mUnk_0c = p;
         e->mUnk_10 = q;
         OS_SendMessage(&sMesgQ, e, 0);
-        data_027e0390++;
-        if (data_027e0390 >= 8) {
-            data_027e0390 = 0;
+        sCurEffectInfo++;
+        if (sCurEffectInfo >= 8) {
+            sCurEffectInfo = 0;
         }
     } else {
         DC_InvalidateRange(p, n);

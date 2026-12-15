@@ -17,9 +17,9 @@ typedef struct Unk027e0414 {
     /* 1c */ void (*mUnk_1c)(u32 a);
 } Unk027e0414;
 
-extern Unk027e0414 data_027e0414;
+extern Unk027e0414 MIi_GXDmaParams;
 extern u8 gCaptureThreadStack[1024];
-extern s32 data_027e0390;
+extern s32 sCurEffectInfo;
 extern s32 sIsThreadCreated;
 extern void (*FifoRecvCallbackTable[])(u32 a, u32 b, u32 c);
 

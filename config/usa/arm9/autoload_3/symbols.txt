@@ -739,8 +739,8 @@ gExitCallback kind:bss addr:0x02098184
 gExitFunctionCount kind:bss addr:0x02098188
 gAborted kind:bss addr:0x0209818c
 gExitFunctions kind:bss(size=0x100) addr:0x02098190
-data_02098290 kind:bss(size=0x20) addr:0x02098290
-data_020982b4 kind:bss(size=0x20) addr:0x020982b4
+gLockOwnerThreadIds kind:bss(size=0x20) addr:0x02098290
+gLockHoldCounts kind:bss(size=0x20) addr:0x020982b4
 data_020982d8 kind:bss(size=0xa8) addr:0x020982d8
 data_02098380 kind:bss addr:0x02098380
 gStdioFile2Buffer kind:bss addr:0x020983b0

@@ -13,21 +13,21 @@ void MI_SendGXCommandAsync(u32 dmaNo, const void *src, u32 commandLength, void (
         }
         return;
     }
-    while (data_027e0414.mUnk_00 != 0) {
+    while (MIi_GXDmaParams.mUnk_00 != 0) {
     }
     while ((((reg_G3X_GXSTAT & 0x7000000) >> 24) & 2) == 0) {
     }
-    data_027e0414.mUnk_10 = callback;
-    data_027e0414.mUnk_00 = 1;
-    data_027e0414.mUnk_04 = dmaNo;
-    data_027e0414.mUnk_08 = src;
-    data_027e0414.mUnk_0c = commandLength;
-    data_027e0414.mUnk_14 = arg;
+    MIi_GXDmaParams.mUnk_10 = callback;
+    MIi_GXDmaParams.mUnk_00 = 1;
+    MIi_GXDmaParams.mUnk_04 = dmaNo;
+    MIi_GXDmaParams.mUnk_08 = src;
+    MIi_GXDmaParams.mUnk_0c = commandLength;
+    MIi_GXDmaParams.mUnk_14 = arg;
     MIi_CheckDma0SourceAddress(dmaNo, src, commandLength, 0);
     MI_WaitDma(dmaNo);
     f = OS_DisableInterrupts();
-    data_027e0414.mUnk_18 = (reg_G3X_GXSTAT & 0xc0000000) >> 30;
-    data_027e0414.mUnk_1c = OS_GetIrqFunction(0x200000);
+    MIi_GXDmaParams.mUnk_18 = (reg_G3X_GXSTAT & 0xc0000000) >> 30;
+    MIi_GXDmaParams.mUnk_1c = OS_GetIrqFunction(0x200000);
     reg_G3X_GXSTAT = (reg_G3X_GXSTAT & ~0xc0000000) | 0x40000000;
     OS_SetIrqFunction(0x200000, MIi_FIFOCallback);
     MIi_FIFOCallback(OS_EnableIrqMask(0x200000));

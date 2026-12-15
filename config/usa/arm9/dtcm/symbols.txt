@@ -20,9 +20,9 @@ data_027e01f8 kind:data(any) addr:0x027e01f8
 data_027e0228 kind:data(any) addr:0x027e0228
 sCallbackTable kind:data(any) addr:0x027e032c
 sIsThreadCreated kind:data(any) addr:0x027e038c
-data_027e0390 kind:data(any) addr:0x027e0390
+sCurEffectInfo kind:data(any) addr:0x027e0390
 FifoRecvCallbackTable kind:data(any) addr:0x027e0394
-data_027e0414 kind:data(any) addr:0x027e0414
+MIi_GXDmaParams kind:data(any) addr:0x027e0414
 gCaptureThreadStack kind:data(any) addr:0x027e0434
 OSi_IrqThreadQueue kind:data(any) addr:0x027e0834
 data_027e083c kind:data(any) addr:0x027e083c
