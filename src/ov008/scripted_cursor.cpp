@@ -35,8 +35,7 @@ void (ScriptedCursor::*gScriptedCursorStateFuncs[])() = {
     &ScriptedCursor::AdvanceHideTimer, &ScriptedCursor::AdvanceEndTimer};
 
 void RoamingModel::DrawModelsWithTexPlttBase(MtxFx43 *drawMatrix, Vector *scale, Vector *roamingOffset) {
-    u16 tableValue = gTexturePaletteOffsetByKind[mKind];
-    if (tableValue != 0xffff) {
+    if (gTexturePaletteOffsetByKind[mKind] != 0xffff) {
         NNSG3dResMatData *material = mBodyNsbmdAndNsbca.GetMatData(0);
         u16 texturePaletteOffsetByKind = gTexturePaletteOffsetByKind[mKind];
         material->mTexPlttBase = texturePaletteOffsetByKind + gTexPlttBase;

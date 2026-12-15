@@ -455,8 +455,7 @@ void EntryMenuProcess::AdvanceRowMenu() {
 }
 
 void EntryMenuProcess::AdvanceEntryGrid() {
-    u32 inputIndex = gOwnParticipantInputIndex;
-    if ((gParticipantInputBits[inputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_SELECT) != 0) {
+    if ((gParticipantInputBits[gOwnParticipantInputIndex].mPressedBits & DOWN_AND_PRESSED_BITS_SELECT) != 0) {
         mUnk_1d8 = 0;
         return;
     }

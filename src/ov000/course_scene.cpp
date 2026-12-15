@@ -463,8 +463,7 @@ void CourseScene::AdvanceActiveState() {
                         TrySetTempoRatio(0x100);
                     }
                 } else {
-                    s32 timeLeft = gTimeRemaining;
-                    if (timeLeft != 0) {
+                    if (gTimeRemaining != 0) {
                         if (gTimeRemainingGateFlags == 0) {
                             gTimeRemaining -= 0x5c;
                             if (gTimeRemaining <= 0) {

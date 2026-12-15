@@ -276,11 +276,9 @@ u32 TileContact::ProbeTopTileSpan(const TileBoundsRecord *bounds, u32 requestFla
     }
     probeOffset = spanCursor;
     offsetY = bounds->mThirdValues[0];
-    if (spanCursor < spanEnd) {
-        do {
-            result |= ProbeTopTile(probeOffset, offsetY, requestFlags);
-            probeOffset += 0x10000;
-        } while (probeOffset < spanEnd);
+    while (probeOffset < spanEnd) {
+        result |= ProbeTopTile(probeOffset, offsetY, requestFlags);
+        probeOffset += 0x10000;
     }
     result |= ProbeTopTile(spanEnd, offsetY, requestFlags);
     gLastTileBlockRow = 0xffff;

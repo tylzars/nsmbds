@@ -797,11 +797,9 @@ void AdvanceCharactersAndContacts(void) {
 
 void DrawCharacters(void) {
     s32 characterIndex = 0;
-    if (gCharacterCount > 0) {
-        do {
-            gCharacters[characterIndex].DrawModelAndIndicator();
-            characterIndex++;
-        } while (characterIndex < gCharacterCount);
+    while (characterIndex < gCharacterCount) {
+        gCharacters[characterIndex].DrawModelAndIndicator();
+        characterIndex++;
     }
 }
 

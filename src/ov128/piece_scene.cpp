@@ -192,14 +192,12 @@ BOOL PieceScene::TryAllowSceneFinish(s32 callerState) {
                     stepsBack = mDealSequenceCount;
                     piece = gLastVisiblePiece;
                     stepIndex = 0;
-                    if (stepsBack > 0) {
-                        do {
-                            if (piece == NULL) {
-                                break;
-                            }
-                            stepIndex++;
-                            piece = piece->mPrevPiece;
-                        } while (stepIndex < stepsBack);
+                    while (stepIndex < stepsBack) {
+                        if (piece == NULL) {
+                            break;
+                        }
+                        stepIndex++;
+                        piece = piece->mPrevPiece;
                     }
                     if (piece != NULL) {
                         piece->mIsShown = 0;

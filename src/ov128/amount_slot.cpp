@@ -410,7 +410,8 @@ void AdvanceMoveGridToCorner(void) {
             startPoint.mY += rowOffset;
             gSlots[index].StartMoveToCorner(&startPoint);
             gSlots[index].mTimer += j;
-            index++, j += delayStep;
+            index++;
+            j += delayStep;
         } while (index < shownCount);
     }
     gTimer = 0;
@@ -448,7 +449,8 @@ void AdvanceMoveNextGridToCorner(void) {
                 startPos.mY += rowOffset;
                 gSlots[index].StartMoveToCorner(&startPos);
                 gSlots[index].mTimer = i;
-                index++, i += delayStep;
+                index++;
+                i += delayStep;
             } while (index < moveCount);
         }
         gTimer = 0;

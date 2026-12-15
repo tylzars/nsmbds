@@ -281,11 +281,9 @@ void DrawNumberByDivision(s32 drawX, s32 drawY, s32 value, s32 drawMode, s32 dra
     s32 digitCount;
     s32 offset;
     digitCount = 0;
-    if (value != 0) {
-        do {
-            rest /= 10;
-            digitCount++;
-        } while (rest != 0);
+    while (rest != 0) {
+        rest /= 10;
+        digitCount++;
     }
     offset = 0;
     switch (alignment) {

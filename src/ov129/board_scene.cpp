@@ -1005,8 +1005,6 @@ void BoardScene::StartPlacement() {
 }
 
 void BoardScene::AdvancePlacement() {
-    s32 yCopy;
-    s32 y;
     if (mPlacementFrames < 3 * FRAMES_PER_SECOND) {
         mPlacementFrames++;
     }
@@ -1028,7 +1026,7 @@ void BoardScene::AdvancePlacement() {
             }
 
             SetCellKindAndStartSwitch(cell.mX, cell.mY, mPieceKindByPlayer[mCurrentPlayer], 96);
-            y = centerPos.mY;
+            s32 y = centerPos.mY;
             mPlacedCellPos.mX = centerPos.mX - 8;
             mPlacedCellPos.mY = y - 8;
             for (s32 i = 0; i < 2; i++) {
@@ -1042,7 +1040,7 @@ void BoardScene::AdvancePlacement() {
             mPlacedCellMarker.mIsRunning = 1;
             mHasSavedTiles = 1;
             mDroppingPiece.SetupFromTable(&gPieceImagesByKind[mPieceKindByPlayer[mCurrentPlayer]], 1, 0, 1, 1);
-            yCopy = centerPos.mY;
+            s32 yCopy = centerPos.mY;
             mDropPos.mX = centerPos.mX;
             mDropPos.mY = yCopy;
             mDropTimer = 96;

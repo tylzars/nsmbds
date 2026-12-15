@@ -515,8 +515,7 @@ void DropBinScene::AdvanceDropSeekBin(s32 dropIndex) {
             }
         }
     }
-    s32 posY = mDrops[dropIndex].mPosY;
-    if (posY != (gSeekRowY[targetRow] - gSeekRowExtent[targetRow]) << 12) {
+    if (mDrops[dropIndex].mPosY != (gSeekRowY[targetRow] - gSeekRowExtent[targetRow]) << 12) {
         return;
     }
     s32 firstBinIndex = (targetRow - 3) << 3;

@@ -1949,8 +1949,7 @@ void SlotPlayer::StartPowerModelChange() {
 BOOL SlotPlayer::AdvancePowerModelChange() {
     if (mPowerChangeTimer == 0) {
         mShellModelShown = mPower == SLOT_PLAYER_STATE_POWER_BLUE_SHELL;
-        s8 power = mPower;
-        const PowerRow *powerRow = &gPowerTable[power];
+        const PowerRow *powerRow = &gPowerTable[mPower];
         TransferAnimationBetweenModels(mModelIndex, powerRow->mModelIndex);
         mModelIndex = powerRow->mModelIndex;
         mCharacterModel.mBodyIndex = mModelIndex;
@@ -7034,8 +7033,7 @@ static inline u32 GetXBlockedContactFlags(SlotPlayer *slotPlayer) {
 }
 
 BOOL SlotPlayer::AdvanceHang(s32 funcArgument) {
-    s8 step = mCurrentFuncStep;
-    switch (step) {
+    switch (mCurrentFuncStep) {
         case 0:
             mCurrentFuncStep++;
             UnlinkObjectIfLinked();
@@ -8364,8 +8362,7 @@ BOOL SlotPlayer::AdvanceGroundPound(s32 startsAtHalt) {
                                 mMoveSpeed = ComputeInputDirectionSpeed((u8) mMainTileContact.GetSlopeSide()) >> 1;
                             }
                             if (IsPowerEqualForGroundPound(this, SLOT_PLAYER_STATE_POWER_BLUE_SHELL)) {
-                                s32 currentMoveSpeed = mMoveSpeed;
-                                mMoveSpeed = currentMoveSpeed < 0 ? -0x2c00 : 0x2c00;
+                                mMoveSpeed = mMoveSpeed < 0 ? -0x2c00 : 0x2c00;
                                 SetCurrentFunc(HandlerForGroup24(HANDLER_ADVANCE_BLUE_SHELL_SLIDE_FROM_ADVANCE_GROUND_POUND_DIVE_STEP), 0);
                             } else {
                                 SetCurrentFunc(HandlerForGroup24(HANDLER_ADVANCE_SLIP_FROM_ADVANCE_GROUND_POUND_DIVE_STEP), 0);
@@ -8428,8 +8425,7 @@ BOOL SlotPlayer::AdvanceGroundPound(s32 startsAtHalt) {
                                 mUnk_778 &= ~PLAYER_FLAG_GROUND_POUND_DIVE;
                                 mMoveSpeed = ComputeInputDirectionSpeed((u8) mMainTileContact.GetSlopeSide()) >> 1;
                                 if (IsPowerEqualForGroundPound(this, SLOT_PLAYER_STATE_POWER_BLUE_SHELL)) {
-                                    s32 currentMoveSpeed = mMoveSpeed;
-                                    mMoveSpeed = currentMoveSpeed < 0 ? -0x2c00 : 0x2c00;
+                                    mMoveSpeed = mMoveSpeed < 0 ? -0x2c00 : 0x2c00;
                                     SetCurrentFunc(HandlerForGroup24(HANDLER_ADVANCE_BLUE_SHELL_SLIDE_FROM_ADVANCE_GROUND_POUND_STOP_STEP_ON_SLIDE_SLOPE),
                                                    0);
                                 } else {

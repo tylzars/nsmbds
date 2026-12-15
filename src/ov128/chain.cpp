@@ -201,7 +201,8 @@ void ChainScene::InitChainsAndTarget() {
         chain = mChains;
         do {
             chain->InitForMoveKind(i, mRoundIndex);
-            i++, chain++;
+            i++;
+            chain++;
         } while (i < (roundIndex = gChainCount));
     }
     randomValue = AdvanceRandomAndSetCallerShifted();

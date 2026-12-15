@@ -1290,7 +1290,8 @@ void SubScreenPanel::CycleSubBg1ScreenAndPalette() {
             if (mTileFrameIndex == 5) {
                 mTileFrameIndex = 0;
             }
-            i = (j = 0);
+            j = 0;
+            i = 0;
             tileTable = gSubBg1CycleTiles;
             mTileFrameTimer = 6;
             tileTopLeft = tileTable[0];

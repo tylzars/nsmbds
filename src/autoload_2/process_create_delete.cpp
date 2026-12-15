@@ -482,13 +482,11 @@ s32 WriteBackupBlockToBothHalves(u8 *data, u32 dataSize, u32 unitIndex) {
         mixedSum += gBackupBlockString[stringIndex];
     }
 
-    i = 0;
-    while (i < dataSize) {
+    for (i = 0; i < dataSize; i++) {
         mixedSum = (mixedSum << 1 & 0xfffe) | (mixedSum >> 15 & 1);
         dataPtr = data;
         dataPtr += i;
         mixedSum = mixedSum ^ *dataPtr & 0xff;
-        i++;
     }
 
     header[0] = mixedSum;

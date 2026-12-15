@@ -164,8 +164,7 @@ BOOL ResolveBigIronBallContact(Collider *selfCollider, Collider *otherCollider) 
             otherObject->mKindNumber == PROCESS_KIND_IRON_BALL) {
             if (otherObject->mKindNumber == PROCESS_KIND_BIG_IRON_BALL) {
                 ball->mFacing = rightOfOther ^ 1;
-                s32 velocityX = ball->mVelocity.x;
-                ball->mVelocity.x = -velocityX;
+                ball->mVelocity.x = -ball->mVelocity.x;
                 StartSoundId(SE_OBJ_BIG_ROCK_CRASH, &ball->mPos);
             } else {
                 otherObject->mContactSide = rightOfOther;

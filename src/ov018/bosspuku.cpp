@@ -301,7 +301,7 @@ void Bosspuku::ReactToGroundPoundDive() {
 }
 
 BOOL Bosspuku::SetCurrentFunc(BosspukuFn newFunc, s32 funcArgument) {
-    if (!(mCurrentFunc == newFunc)) {
+    if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != 0) {
             mCurrentFuncStep = -1;
             (this->*mCurrentFunc)(funcArgument);

@@ -248,8 +248,7 @@ s32 StartupScreen::AdvanceOnExecute() {
                 mState = STARTUP_SCREEN_STATE_UNTIL_SELECTION_AFTER_SECOND_INDEX;
                 break;
             case STARTUP_SCREEN_STATE_START_BACKGROUND_CONTROL_WRITE: {
-                u16 backgroundControl = reg_G2S_DB_BG1CNT;
-                reg_G2S_DB_BG1CNT = (backgroundControl & 0x43) | 0x218;
+                reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x218;
                 mDispcntTimer = 2 * FRAMES_PER_SECOND;
                 mState = STARTUP_SCREEN_STATE_UNTIL_DISPCNT_TIMER;
                 break;

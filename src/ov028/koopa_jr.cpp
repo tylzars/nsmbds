@@ -457,8 +457,7 @@ void KoopaJr::ReactToGroundPoundDive() {
             damageApplied = 1;
         }
     } else {
-        if (func_ov028_0213c0f0_inline(mCurrentFuncEntry, &gKoopaJrGuardEntry) != 0 || damageApplied != 0) {
-        } else {
+        if (func_ov028_0213c0f0_inline(mCurrentFuncEntry, &gKoopaJrGuardEntry) == 0 && damageApplied == 0) {
             if (mStompCount != 0) {
                 mDamage = 0x90;
             } else {

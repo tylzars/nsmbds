@@ -249,11 +249,9 @@ s32 ObjRotCannon::TryInitOnCreate() {
     mBounds.mOptionFlags = BOUNDS_OPTION_FLAG_NO_BUMP;
     mBounds.AddToList();
     mSegmentMask = 0;
-    segmentIndex = 0;
-    while (segmentIndex < mSegmentCount) {
+    for (segmentIndex = 0; segmentIndex < mSegmentCount; segmentIndex++) {
         SetCurrentFunc(&ObjRotCannon::AdvanceCreateShotThenRotate, segmentIndex);
         mSegmentMask |= (u8) (1 << segmentIndex);
-        segmentIndex++;
     }
     mPendingReactions = 1;
     return 1;

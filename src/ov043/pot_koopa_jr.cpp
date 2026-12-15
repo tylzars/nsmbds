@@ -583,8 +583,7 @@ BOOL ParabolaSet::AdvanceParabola(Vector *position, s32 index) {
         s32 elapsedFrames = mElapsedFrames[index];
         s32 heightOffset =
             MUL_FIXED12_ROUNDED(mHeightFactor[index], (elapsedFrames * (mFrameCounts[index] - elapsedFrames)) << 12);
-        s32 horizontalSpeed = mHorizontalSpeedPerCall[index];
-        ApproachTargetValue2(&position->x, mTarget.x, horizontalSpeed);
+        ApproachTargetValue2(&position->x, mTarget.x, mHorizontalSpeedPerCall[index]);
         position->y = position->y - mLastHeight[index];
         ApproachTargetValue2(&position->y, mTarget.y, mVerticalSpeedPerCall[index]);
         position->y = position->y + heightOffset;

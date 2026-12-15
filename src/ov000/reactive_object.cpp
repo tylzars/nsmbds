@@ -1249,8 +1249,7 @@ BOOL ReactiveObject::AdvanceSlideState() {
     RefreshSurfaceVelocity();
     mMainTileContact.RefreshContactFlags(mMainTileContact.mContactFlags);
     if (IsPushedIntoSurface()) {
-        s32 ownerSlot = mOwnerSlot;
-        AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, ownerSlot);
+        AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, mOwnerSlot);
         BurstAndRequestEnd();
         return TRUE;
     }

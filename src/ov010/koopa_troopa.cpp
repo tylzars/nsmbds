@@ -1047,8 +1047,7 @@ void KoopaTroopa::ReactToGroundPoundDive() {
     u8 side = IsLeftOfOther((ReactiveObject *) object);
     if ((mCreationParam & 3) > 1) {
         mCollider.RemoveFromColliderList();
-        s8 slotIndex = mOwnerSlot;
-        AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, slotIndex);
+        AddScoreAtOffsetUnlessTwoSlots(4, 0, 0x18000, mOwnerSlot);
         if (IsPowerValueEqual(object->mPower, SLOT_PLAYER_STATE_POWER_BLUE_SHELL) != 0) {
             SetSlotPowerAndStartBoxState(mOwnerSlot, 3);
         } else {

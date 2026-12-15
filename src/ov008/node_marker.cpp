@@ -283,8 +283,7 @@ BOOL PlayerNodeMarker::EnterSlowState(BlinkTimers *timers) {
 }
 
 void PlayerNodeMarker::AdvanceSlowState(BlinkTimers *timers) {
-    u8 savedNode = gSaveCache.mRoamingEntries.mEntries[gSaveCache.mWorldIndex][mPlayerIndex][0];
-    if (savedNode != 0xff) {
+    if (gSaveCache.mRoamingEntries.mEntries[gSaveCache.mWorldIndex][mPlayerIndex][0] != 0xff) {
         if (mNodeIndex != 0xff) {
             if ((gWorldMapFlags & 0x40) == 0) {
                 return;

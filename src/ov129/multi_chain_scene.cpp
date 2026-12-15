@@ -194,7 +194,8 @@ void MultiChainScene::InitChainsAndTarget() {
         chain = mChains;
         do {
             chain->InitForMoveKind(i, mRoundIndex);
-            i++, chain++;
+            i++;
+            chain++;
         } while (i < (chainCount = gMultiChainCount));
     }
     randomValue = AdvanceRandomAndSetCallerShifted();

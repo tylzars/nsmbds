@@ -1444,14 +1444,13 @@ void FindScene::RefreshCircleWindowEdges(s32 windowIndex) {
     tableIndex = (gShownWindowEdgeTableIndex == 0) ? (1) : (0);
     radiusPixels = mCircleWindow[windowIndex].mRadius >> 12;
     WindowEdgeRow *edgeRows = gWindowEdgeTables[tableIndex];
-    lineIndex = 0;
-    while (lineIndex < 96) {
+    for (lineIndex = 0; lineIndex < 96; lineIndex++) {
         i = 96 - radiusPixels;
         diameter = radiusPixels * 2;
         if (i <= lineIndex) {
-            leftEdge = (mCircleCenterX >> 12) -
-                       (halfWidth = ComputeSquareRoot(
-                            (s64) ((diameter - (lineOffset = lineIndex - 96 + radiusPixels)) * lineOffset)));
+            lineOffset = lineIndex - 96 + radiusPixels;
+            halfWidth = ComputeSquareRoot((s64) ((diameter - lineOffset) * lineOffset));
+            leftEdge = (mCircleCenterX >> 12) - halfWidth;
             rightEdge = halfWidth + (mCircleCenterX >> 12);
             if (leftEdge < 0) {
                 leftEdge = 0;
@@ -1465,7 +1464,6 @@ void FindScene::RefreshCircleWindowEdges(s32 windowIndex) {
             edgeRows[lineIndex].mFirstRightEdge = 0;
             edgeRows[lineIndex].mFirstLeftEdge = 0;
         }
-        lineIndex++;
     }
 
     mirrorLine = 95;

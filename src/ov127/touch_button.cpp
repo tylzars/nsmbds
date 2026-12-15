@@ -1040,11 +1040,9 @@ void TouchButton::DrawEntriesAndNumber() {
     numberColumn = mPos.mColumn + numberColumn + 16;
     numberWidth = 16;
     power = 1;
-    if (number > 1) {
-        do {
-            power = power * 10;
-            numberWidth += 16;
-        } while (power < number);
+    while (power < number) {
+        power = power * 10;
+        numberWidth += 16;
     }
     numberColumn -= numberWidth >> 1;
     labelColumn = currentColumn - (numberWidth >> 1);

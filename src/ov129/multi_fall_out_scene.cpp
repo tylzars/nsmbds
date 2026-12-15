@@ -551,7 +551,8 @@ void MultiFallOutScene::StampLinePoint(s32 centerColumn, s32 centerRow, s32 colo
                     j += 1;
                 }
             }
-            i++, pixelRow++;
+            i++;
+            pixelRow++;
         } while (i < size);
     }
 }

@@ -151,7 +151,7 @@ BOOL Kuribo::LoadKuriboFiles() {
 }
 
 BOOL Kuribo::SetCurrentFunc(KuriboFn newFunc, s32 funcArgument) {
-    if (!(mCurrentFunc == newFunc)) {
+    if (mCurrentFunc != newFunc) {
         if (mCurrentFunc != NULL) {
             mCurrentFuncStep = -1;
             (this->*mCurrentFunc)(funcArgument);

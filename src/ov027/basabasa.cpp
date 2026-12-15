@@ -93,8 +93,7 @@ BOOL Basabasa::AdvanceInitialState() {
         SlotPlayer *nearestSlotObject = FindNearestSlotObject(&nearestOffsetX, &nearestOffsetY);
         if (IsSolidAtWrappedPosition(mPos.x, mPos.y + 0x11000) == 0) {
             mFacing = (((nearestOffsetX & 0x80000000) >> 31)) ^ 1;
-            s8 nearestOwnerSlot = nearestSlotObject->mOwnerSlot;
-            AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, nearestOwnerSlot);
+            AddScoreAtOffsetUnlessTwoSlots(1, 0, 0x18000, nearestSlotObject->mOwnerSlot);
             StartSoundId(SE_EMY_KAME_KERU, &mPos);
             mTargetVelocity.y = -0x4000;
             StartDefeatedFlight(gSideVelocityX[mFacing], 0, -0x300, 0);

@@ -1150,16 +1150,14 @@ u32 TileContact::RefreshPlayerSideContacts(SlotPlayer *player) {
     } else if (mPosDelta.mX == 0) {
         wallSide = 2;
     }
-    if (spanStart < spanEnd) {
-        do {
-            probeResult = ProbeSideTile(columnOffset, probeOffset, probeFlags, side, wallSide);
-            sideContacts |= probeResult;
-            probeOffset += 0x10000;
-            sideProbeCount++;
-            if (probeResult & 12) {
-                hitCount++;
-            }
-        } while (probeOffset < spanEnd);
+    while (probeOffset < spanEnd) {
+        probeResult = ProbeSideTile(columnOffset, probeOffset, probeFlags, side, wallSide);
+        sideContacts |= probeResult;
+        probeOffset += 0x10000;
+        sideProbeCount++;
+        if (probeResult & 12) {
+            hitCount++;
+        }
     }
     probeResult = ProbeSideTile(columnOffset, spanEnd, probeFlags, side, wallSide);
     if (probeResult & 12) {
@@ -2459,24 +2457,22 @@ u32 GetTileBitsAlongDirection(s32 startX, s32 startY, s32 length, s32 directionI
     cursorY = startY;
     testMask = gTestMasksByDirection[directionIndex].mUnk_04;
     i = 0;
-    if (length > 0) {
-        do {
-            x = cursorX >> 12;
-            y = cursorY >> 12;
-            tileValue = GetTileValueAt(x, y);
-            if (tileValue & 0x8000000) {
-                u32 selectedBits = tileValue & (1 << ((x & 8) >> 3) + ((y & 8) >> 2));
-                if (selectedBits) {
-                    return selectedBits;
-                }
-            } else if (tileValue & testMask) {
-                return tileValue;
+    while (i < length) {
+        x = cursorX >> 12;
+        y = cursorY >> 12;
+        tileValue = GetTileValueAt(x, y);
+        if (tileValue & 0x8000000) {
+            u32 selectedBits = tileValue & (1 << ((x & 8) >> 3) + ((y & 8) >> 2));
+            if (selectedBits) {
+                return selectedBits;
             }
-            i += 0x10000;
-            cursorX += gCursorStepByDirection[directionIndex].mUnk_00 << 16;
-            cursorY += gCursorStepByDirection[directionIndex].mUnk_04 << 16;
-            testMask = gTestMasksByDirection[directionIndex].mUnk_00;
-        } while (i < length);
+        } else if (tileValue & testMask) {
+            return tileValue;
+        }
+        i += 0x10000;
+        cursorX += gCursorStepByDirection[directionIndex].mUnk_00 << 16;
+        cursorY += gCursorStepByDirection[directionIndex].mUnk_04 << 16;
+        testMask = gTestMasksByDirection[directionIndex].mUnk_00;
     }
     endColumn = (length * gCursorStepByDirection[directionIndex].mUnk_00 + startX) >> 12;
     endRow = (length * gCursorStepByDirection[directionIndex].mUnk_04 + startY) >> 12;

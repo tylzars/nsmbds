@@ -1264,9 +1264,8 @@ void TileMapView::RefreshBg1HorizontalAutoScroll(s32 slotIndex) {
     }
     speed = mAutoScrollSpeed[slotIndex];
     if (gIsAutoScrollActive[slotIndex] != 0) {
-        if ((speed = speed + 0x1000) < 0x8000) {
-            speed = speed;
-        } else {
+        speed = speed + 0x1000;
+        if (speed >= 0x8000) {
             speed = 0x8000;
         }
     } else if (speed != 0) {
@@ -3300,11 +3299,9 @@ void TileMapView::AdvanceToNextPathPoint(Vector *position, s32 slot) {
                 loopStartIndex = mPathScroll[slot].mLoopStartIndex;
                 nextPoint = mPathScroll[slot].mFirstPoint;
                 pointIndex = 0;
-                if (loopStartIndex != 0) {
-                    do {
-                        pointIndex = (u16) (pointIndex + 1);
-                        nextPoint += 1;
-                    } while (pointIndex != loopStartIndex);
+                while (pointIndex != loopStartIndex) {
+                    pointIndex = (u16) (pointIndex + 1);
+                    nextPoint += 1;
                 }
                 *pointIndexPtr = pointIndex;
                 break;
@@ -5080,23 +5077,21 @@ u8 TileMapView::InsertEmptyAttributeRect(AttributeRect *rect, u32 listIndex, u32
         i = 0;
     }
     j = 15;
-    if (i != 15) {
-        do {
-            destRect = &mAttributeRects[containingRectId][listIndex][j];
-            j--;
-            existingRect = &mAttributeRects[containingRectId][listIndex][j];
-            destRect->mLeft = existingRect->mLeft;
-            destRect->mRight = existingRect->mRight;
-            destRect->mTop = existingRect->mTop;
-            destRect->mBottom = existingRect->mBottom;
-            destRect->mFillTop = existingRect->mFillTop;
-            destRect->mFillBottom = existingRect->mFillBottom;
-            destRect->mContainingTop = existingRect->mContainingTop;
-            destRect->mContainingBottom = existingRect->mContainingBottom;
-            destRect->mContainingLeft = existingRect->mContainingLeft;
-            destRect->mContainingRight = existingRect->mContainingRight;
-            destRect->mFlags = existingRect->mFlags;
-        } while (j != i);
+    while (j != i) {
+        destRect = &mAttributeRects[containingRectId][listIndex][j];
+        j--;
+        existingRect = &mAttributeRects[containingRectId][listIndex][j];
+        destRect->mLeft = existingRect->mLeft;
+        destRect->mRight = existingRect->mRight;
+        destRect->mTop = existingRect->mTop;
+        destRect->mBottom = existingRect->mBottom;
+        destRect->mFillTop = existingRect->mFillTop;
+        destRect->mFillBottom = existingRect->mFillBottom;
+        destRect->mContainingTop = existingRect->mContainingTop;
+        destRect->mContainingBottom = existingRect->mContainingBottom;
+        destRect->mContainingLeft = existingRect->mContainingLeft;
+        destRect->mContainingRight = existingRect->mContainingRight;
+        destRect->mFlags = existingRect->mFlags;
     }
     existingRect->mLeft = 0;
     existingRect->mRight = 0;

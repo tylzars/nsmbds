@@ -1384,8 +1384,7 @@ void MultiFindScene::RefreshCircleWindowEdges(s32 windowIndex) {
     bufferIndex = (gShownWindowEdgeTableIndex == 0) ? (1) : (0);
     radius = mCircleWindow[windowIndex].mRadius >> 12;
     WindowEdgeRow *edges = gWindowEdgeTables[bufferIndex];
-    line = 0;
-    while (line < 96) {
+    for (line = 0; line < 96; line++) {
         firstLineStored = 96 - radius;
         firstLine = firstLineStored;
         diameter = radius * 2;
@@ -1406,7 +1405,6 @@ void MultiFindScene::RefreshCircleWindowEdges(s32 windowIndex) {
             edges[line].mFirstRightEdge = 0;
             edges[line].mFirstLeftEdge = 0;
         }
-        line++;
     }
 
     mirrorLine = 95;
