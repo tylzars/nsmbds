@@ -158,7 +158,7 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
     }
     s32 contactResult = ResolveStompContact(ownCollider, contactFlags, 0, 1);
     mStompSoundId = savedValue;
-    if (mDamageableKind == 1) {
+    if (mDamageableKind == BOSS_PACKUN_DAMAGEABLE_KIND_BY_STOMP) {
         if (contactResult == 1) {
             if (IsPowerEqual(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
                 StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
@@ -236,8 +236,8 @@ void BossPackun::ResolveContactWithPlayer(Collider *ownCollider, ReactiveObject 
         player->mMoveSpeed = sidePushSpeed;
         if (IsPowerEqual(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             BossPackunFn fallFunc = &BossPackun::AdvanceFallThenSlam;
-            if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &fallFunc) && mDamageableKind == 0 &&
-                mScalePulseRemaining == 0) {
+            if (!func_ov015_02132f80_inline_b(&mCurrentFunc, &fallFunc) &&
+                mDamageableKind == BOSS_PACKUN_DAMAGEABLE_KIND_NOT_BY_STOMP && mScalePulseRemaining == 0) {
                 mScalePulseRemaining = 0x18;
                 Vector emitterPos(mColliderAnchorPos);
                 emitterPos.y += 0x10000;
@@ -289,7 +289,7 @@ void BossPackun::ReactToProjectile() {
         return;
     }
     StartSoundId(SE_EMY_KAME_KERU, &mPos);
-    if (mDamageableKind == 1) {
+    if (mDamageableKind == BOSS_PACKUN_DAMAGEABLE_KIND_BY_STOMP) {
         SetCurrentFunc(&BossPackun::AdvanceDefeatFog, 0);
         return;
     }
@@ -320,7 +320,7 @@ void BossPackun::ReactToBlueShellSlide() {
     player->TryJumpWithSpeed(0x4480, 0, 0, 1, 0);
     if (mDamageTaken >= 0x5a) {
         StartSoundId(SE_EMY_KAME_KERU, &mPos);
-        if (mDamageableKind == 1) {
+        if (mDamageableKind == BOSS_PACKUN_DAMAGEABLE_KIND_BY_STOMP) {
             SetCurrentFunc(&BossPackun::AdvanceDefeatFog, 0);
         } else {
             BossPackunFn fallFunc = &BossPackun::AdvanceFallThenSlam;
@@ -346,7 +346,7 @@ void BossPackun::ReactToGroundPoundDive() {
     playerPos.x = playerPosPtr->x;
     playerPos.y = playerPosPtr->y;
     playerPos.z = playerPosPtr->z;
-    if (mDamageableKind == 1) {
+    if (mDamageableKind == BOSS_PACKUN_DAMAGEABLE_KIND_BY_STOMP) {
         if (IsPowerEqual(player->mPower, SLOT_PLAYER_STATE_POWER_GIANT)) {
             StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
             StartSoundId(SE_PLY_HIP_ATTACK_H, &mPos);
@@ -416,7 +416,7 @@ void BossPackun::ReactToPlayerAttack() {
 }
 
 s32 BossPackun::ApplyBoundsContactDamage() {
-    if (mBlinkTimer != 0 || mDamageableKind != 1) {
+    if (mBlinkTimer != 0 || mDamageableKind != BOSS_PACKUN_DAMAGEABLE_KIND_BY_STOMP) {
         return 0;
     }
     s32 result = 0;
@@ -569,7 +569,7 @@ BOOL BossPackun::AdvanceUntilBitSet(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mAnimationIndex = 7;
         mModelAndAnimation.StartAnimationBlend(7, 0, 0, 0x800, 0);
-        mDamageableKind = 0;
+        mDamageableKind = BOSS_PACKUN_DAMAGEABLE_KIND_NOT_BY_STOMP;
         mCounter = 0;
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
@@ -656,8 +656,8 @@ BOOL BossPackun::AdvanceIntroWithPrelude(s32 funcArgument) {
         mZoneRight = zoneRect[0] + zoneRect[2];
         gCourseGateFlags |= 1;
         GetObjectBySlot(0)->mUnk_77c |= 0x80;
-        mJointOverrideKind = 0;
-        mYawKind = 0;
+        mJointOverrideKind = BOSS_PACKUN_OVERRIDE_NONE;
+        mYawKind = BOSS_PACKUN_YAW_KIND_NONE;
         mStep = BOSS_PACKUN_INTRO_STEP_UNTIL_BLEND_FRAME;
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
@@ -736,7 +736,7 @@ void BossPackun::ResetChaseParams() {
     mAnimationIndex = 4;
     mModelAndAnimation.StartAnimationBlend(4, 10, 0, mAnimationSpeed, 0);
     mModelAndAnimation.mFrameIndexCounter.mFramePosition = 0x17000;
-    mYawKind = 0;
+    mYawKind = BOSS_PACKUN_YAW_KIND_NONE;
     mHasPlayerContact = 0;
 }
 
@@ -744,10 +744,10 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
     if (mCurrentFuncStep == 0) {
         ResetChaseParams();
         if (startKind == 2) {
-            mYawKind = 1;
+            mYawKind = BOSS_PACKUN_YAW_KIND_TURN_AROUND;
         }
         if (startKind == 3) {
-            mYawKind = 2;
+            mYawKind = BOSS_PACKUN_YAW_KIND_TURN_TO_FACING;
         }
         mStep = BOSS_PACKUN_CHASE_STEP_RAMP_ANIMATION_SPEED;
         mCurrentFuncStep++;
@@ -795,7 +795,7 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                     StartSoundId(SE_EMY_BP_FLAP, &mPos);
                 }
                 BOOL isLeapStart = FALSE;
-                if (mIsEntryCounted == 0 && mYawKind == 0) {
+                if (mIsEntryCounted == 0 && mYawKind == BOSS_PACKUN_YAW_KIND_NONE) {
                     if (mFacing == FACING_RIGHT) {
                         if (mNearestPlayerOffset.mX >= 32 && mNearestPlayerOffset.mX <= mChaseDistance) {
                             mIsEntryCounted = 1;
@@ -848,10 +848,10 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                     mSpeedPerCall = mStartAccelerationX;
                     mFacing ^= 1;
                     mTargetVelocity.x = gTargetVelocityXByTierAndFacing[mDamageTaken / 30][mFacing];
-                    mYawKind = 1;
+                    mYawKind = BOSS_PACKUN_YAW_KIND_TURN_AROUND;
                     mYawSpeed = 0x40;
                 }
-                if (mYawKind != 0) {
+                if (mYawKind != BOSS_PACKUN_YAW_KIND_NONE) {
                     if (mYawSpeed < 0x400) {
                         mYawSpeed += mYawSpeedPerCall;
                     }
@@ -859,14 +859,14 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                         mRotation.mAngleY = mRotation.mAngleY + mYawSpeed;
                         if (mRotation.mAngleY >= 0x2800) {
                             mRotation.mAngleY = 0x2800;
-                            mYawKind = 0;
+                            mYawKind = BOSS_PACKUN_YAW_KIND_NONE;
                             mIsEntryCounted = 0;
                         }
                     } else {
                         mRotation.mAngleY = mRotation.mAngleY - mYawSpeed;
                         if (mRotation.mAngleY <= -0x2800) {
                             mRotation.mAngleY = -0x2800;
-                            mYawKind = 0;
+                            mYawKind = BOSS_PACKUN_YAW_KIND_NONE;
                             mIsEntryCounted = 0;
                         }
                     }
@@ -946,13 +946,13 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                 mModelAndAnimation.AdvanceAnimationBlend();
                 break;
             case BOSS_PACKUN_CHASE_STEP_RAMP_ANIMATION_SPEED: {
-                if (mYawKind == 1) {
+                if (mYawKind == BOSS_PACKUN_YAW_KIND_TURN_AROUND) {
                     mRotation.mAngleY += gBossPackunAngleYPerCallByFacing[mFacing];
                     if (mRotation.mAngleY == gBossPackunAngleYLimitByFacing[mFacing]) {
                         mFacing ^= 1;
-                        mYawKind = 0;
+                        mYawKind = BOSS_PACKUN_YAW_KIND_NONE;
                     }
-                } else if (mYawKind == 2) {
+                } else if (mYawKind == BOSS_PACKUN_YAW_KIND_TURN_TO_FACING) {
                     if (mYawSpeed < 0x400) {
                         mYawSpeed += mYawSpeedPerCall;
                     }
@@ -960,14 +960,14 @@ BOOL BossPackun::AdvanceChaseThenLeap(s32 startKind) {
                         mRotation.mAngleY = mRotation.mAngleY + mYawSpeed;
                         if (mRotation.mAngleY >= 0x2800) {
                             mRotation.mAngleY = 0x2800;
-                            mYawKind = 0;
+                            mYawKind = BOSS_PACKUN_YAW_KIND_NONE;
                             mIsEntryCounted = 0;
                         }
                     } else {
                         mRotation.mAngleY = mRotation.mAngleY - mYawSpeed;
                         if (mRotation.mAngleY <= -0x2800) {
                             mRotation.mAngleY = -0x2800;
-                            mYawKind = 0;
+                            mYawKind = BOSS_PACKUN_YAW_KIND_NONE;
                             mIsEntryCounted = 0;
                         }
                     }
@@ -1045,8 +1045,8 @@ BOOL BossPackun::AdvanceSlamAndCreateEmitters(s32 funcArgument) {
                 CreateSecondEmitterAt(22, mPos);
                 CreateSecondEmitterAt(23, mPos);
             }
-        } else if (mDamageableKind != 1 && (u16) frameNumber == 31) {
-            mDamageableKind = 1;
+        } else if (mDamageableKind != BOSS_PACKUN_DAMAGEABLE_KIND_BY_STOMP && (u16) frameNumber == 31) {
+            mDamageableKind = BOSS_PACKUN_DAMAGEABLE_KIND_BY_STOMP;
             StartSoundId(SE_EMY_BP_UPSIDE_DOWN, &mPos);
             StartShakeOnMatchingSlots(6, mContainingRectId);
             if (mFacing != FACING_RIGHT) {
@@ -1139,7 +1139,7 @@ BOOL BossPackun::AdvanceAnimationThenResume(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mAnimationIndex = 2;
         mModelAndAnimation.StartAnimationBlend(2, 0, 0x40000000, 0x800, 0);
-        mDamageableKind = 0;
+        mDamageableKind = BOSS_PACKUN_DAMAGEABLE_KIND_NOT_BY_STOMP;
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         mModelAndAnimation.AdvanceAnimationBlend();
@@ -1160,7 +1160,7 @@ BOOL BossPackun::AdvanceAnimationThenJumpOrChase(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
         mAnimationIndex = 11;
         mModelAndAnimation.StartAnimationBlend(11, 10, 0x40000000, 0x800, 0);
-        mDamageableKind = 0;
+        mDamageableKind = BOSS_PACKUN_DAMAGEABLE_KIND_NOT_BY_STOMP;
         mCurrentFuncStep++;
     } else if (mCurrentFuncStep != -1) {
         mModelAndAnimation.AdvanceAnimationBlend();
@@ -1189,10 +1189,10 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
         mModelAndAnimation.StartAnimationBlend(4, 10, 0, 0x800, 0);
         mVelocity.x = 0;
         mHasPlayerContact = 0;
-        mDamageableKind = 0;
-        mJointOverrideKind = 1;
+        mDamageableKind = BOSS_PACKUN_DAMAGEABLE_KIND_NOT_BY_STOMP;
+        mJointOverrideKind = BOSS_PACKUN_OVERRIDE_FIRST_SECOND;
         if (startKind == 2) {
-            mYawKind = 1;
+            mYawKind = BOSS_PACKUN_YAW_KIND_TURN_AROUND;
         }
         mStep = BOSS_PACKUN_JUMP_STEP_LOWER_FIRST_JOINT_ANGLE;
         mCurrentFuncStep++;
@@ -1215,18 +1215,18 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                 }
                 break;
             case BOSS_PACKUN_JUMP_STEP_RAISE_FIRST_JOINT_ANGLE:
-                if (mYawKind != 0) {
+                if (mYawKind != BOSS_PACKUN_YAW_KIND_NONE) {
                     mRotation.mAngleY += gBossPackunYawPerCallByFacing[mFacing];
                     if (mRotation.mAngleY == gBossPackunYawTargetByFacing[mFacing]) {
                         mFacing ^= 1;
-                        mYawKind = 0;
+                        mYawKind = BOSS_PACKUN_YAW_KIND_NONE;
                     }
                 }
                 mPos.y += 0x2000;
                 mFirstJointRotation.mAngleY += 0x1000;
                 mSecondJointRotation.mAngleY -= 0x1000;
                 if (mFirstJointRotation.mAngleY == 0) {
-                    mJointOverrideKind = 0;
+                    mJointOverrideKind = BOSS_PACKUN_OVERRIDE_NONE;
                     mHasPlayerContact = 0;
                     mVelocity.y = 0x4800;
                     mVerticalAcceleration = -0x200;
@@ -1235,11 +1235,11 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                 }
                 break;
             case BOSS_PACKUN_JUMP_STEP_FLY_UNTIL_LANDED: {
-                if (mYawKind != 0) {
+                if (mYawKind != BOSS_PACKUN_YAW_KIND_NONE) {
                     mRotation.mAngleY += gBossPackunYawPerCallByFacing[mFacing];
                     if (mRotation.mAngleY == gBossPackunYawTargetByFacing[mFacing]) {
                         mFacing ^= 1;
-                        mYawKind = 0;
+                        mYawKind = BOSS_PACKUN_YAW_KIND_NONE;
                     }
                 }
                 AdvanceVelocityY();
@@ -1260,7 +1260,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                     }
                     mVelocity.y = 0x4800;
                     mCounter = (u8) (((AdvanceRandomAndSetCaller() & 0x1000) >> 12) + 1);
-                    mDamageableKind = 0;
+                    mDamageableKind = BOSS_PACKUN_DAMAGEABLE_KIND_NOT_BY_STOMP;
                     mHasPlayerContact = 0;
                     StartSoundId(SE_EMY_BP_FLAP, &mPos);
                     mStep = BOSS_PACKUN_JUMP_STEP_HOP_UNTIL_COUNTER_OR_CONTACT;
@@ -1285,7 +1285,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                     CreateSecondEmitterAt(0x11, mPos);
                     if (mHasPlayerContact != 0 || mCounter == 0) {
                         mStep = BOSS_PACKUN_JUMP_STEP_UNTIL_FACING_FRAME;
-                        mDamageableKind = 0;
+                        mDamageableKind = BOSS_PACKUN_DAMAGEABLE_KIND_NOT_BY_STOMP;
                     } else {
                         mCounter--;
                         mVelocity.y = 0x4800;
@@ -1294,14 +1294,14 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                 } else if (mFacing == FACING_RIGHT) {
                     if (mPos.x >= gRightScrollBounds[0] - 0x10000) {
                         mVelocity.x = -mVelocity.x;
-                        mYawKind = 1;
+                        mYawKind = BOSS_PACKUN_YAW_KIND_TURN_AROUND;
                         mYawSpeed = 0x80;
                         mFacing ^= 1;
                     }
                 } else {
                     if (mPos.x <= gLeftScrollBounds[0] + 0x10000) {
                         mVelocity.x = -mVelocity.x;
-                        mYawKind = 1;
+                        mYawKind = BOSS_PACKUN_YAW_KIND_TURN_AROUND;
                         mYawSpeed = 0x80;
                         mFacing ^= 1;
                     }
@@ -1314,7 +1314,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
             }
             case BOSS_PACKUN_JUMP_STEP_UNTIL_FACING_FRAME:
                 mModelAndAnimation.AdvanceAnimationBlend();
-                if (mYawKind == 0 &&
+                if (mYawKind == BOSS_PACKUN_YAW_KIND_NONE &&
                     ((((u32) mModelAndAnimation.mFrameIndexCounter.mFramePosition) << 4) >> 16) == 25) {
                     if (mFacing != GetNearestHorizontalSignBit(this, &mPos)) {
                         mStep = BOSS_PACKUN_JUMP_STEP_ROTATE_FACING;
@@ -1345,7 +1345,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                 break;
         }
         if (mStep >= BOSS_PACKUN_JUMP_STEP_HOP_UNTIL_COUNTER_OR_CONTACT &&
-            mStep <= BOSS_PACKUN_JUMP_STEP_UNTIL_FACING_FRAME && mYawKind != 0) {
+            mStep <= BOSS_PACKUN_JUMP_STEP_UNTIL_FACING_FRAME && mYawKind != BOSS_PACKUN_YAW_KIND_NONE) {
             if (mYawSpeed < 0x400) {
                 mYawSpeed += 0x80;
             }
@@ -1353,13 +1353,13 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
                 mRotation.mAngleY = mRotation.mAngleY + mYawSpeed;
                 if (mRotation.mAngleY >= 0x2800) {
                     mRotation.mAngleY = 0x2800;
-                    mYawKind = 0;
+                    mYawKind = BOSS_PACKUN_YAW_KIND_NONE;
                 }
             } else {
                 mRotation.mAngleY = mRotation.mAngleY - mYawSpeed;
                 if (mRotation.mAngleY <= -0x2800) {
                     mRotation.mAngleY = -0x2800;
-                    mYawKind = 0;
+                    mYawKind = BOSS_PACKUN_YAW_KIND_NONE;
                 }
             }
         }
@@ -1369,7 +1369,7 @@ BOOL BossPackun::AdvanceJumpAndLand(s32 startKind) {
 
 BOOL BossPackun::AdvanceFallThenSlam(s32 funcArgument) {
     if (mCurrentFuncStep == 0) {
-        mDamageableKind = 2;
+        mDamageableKind = BOSS_PACKUN_DAMAGEABLE_KIND_FALL_SLAM;
         mSpeedPerCall = 0;
         mVelocity.x = 0;
         mStep = BOSS_PACKUN_FALL_STEP_UNTIL_ANIMATION_END;
@@ -1657,7 +1657,7 @@ BOOL BossPackun::AdvanceNormalState() {
         boundsPtr->RefreshPointsFromOwner();
         boundsPtr = &mMiddleBounds;
         boundsPtr->RefreshPointsFromOwner();
-    } else if (mDamageableKind == 1) {
+    } else if (mDamageableKind == BOSS_PACKUN_DAMAGEABLE_KIND_BY_STOMP) {
         if (mFacing == FACING_RIGHT) {
             s32 firstBoundsOffset = mBoundsAnchorPos.x - mPos.x - 0x14000;
             PlaceAndAddFirstBounds(firstBoundsOffset, 0x18000, 0x2000);
@@ -1716,22 +1716,22 @@ void BossPackun::SetCallbackUser(void *user) {
 
 void ApplyJointRotations(NNSG3dRS *renderState) {
     BossPackun *boss = (BossPackun *) renderState->mRenderObj->mPtrUser;
-    if (boss->mJointOverrideKind == 1) {
+    if (boss->mJointOverrideKind == BOSS_PACKUN_OVERRIDE_FIRST_SECOND) {
         if (renderState->mC[1] == BOSS_PACKUN_ROTATED_JOINT_FIRST) {
             renderState->mJntAnmResult->mFlag &= ~2;
             WriteRotationMatrixZ(&gScratchMatrix, boss->mFirstJointRotation.mAngleZ);
             ConcatRotationMatrixY(&gScratchMatrix, boss->mFirstJointRotation.mAngleY);
             ConcatRotationMatrixX(&gScratchMatrix, boss->mFirstJointRotation.mAngleX);
             CopyMatrix(gScratchMatrix.mAxes.mElements, renderState->mJntAnmResult->mRot.mElements);
-        } else if (renderState->mC[1] == 2) {
+        } else if (renderState->mC[1] == BOSS_PACKUN_ROTATED_JOINT_SECOND) {
             renderState->mJntAnmResult->mFlag &= ~2;
             WriteRotationMatrixZ(&gScratchMatrix, boss->mSecondJointRotation.mAngleZ);
             ConcatRotationMatrixY(&gScratchMatrix, boss->mSecondJointRotation.mAngleY);
             ConcatRotationMatrixX(&gScratchMatrix, boss->mSecondJointRotation.mAngleX);
             CopyMatrix(gScratchMatrix.mAxes.mElements, renderState->mJntAnmResult->mRot.mElements);
         }
-    } else if (boss->mJointOverrideKind == 2) {
-        if (renderState->mC[1] == 4) {
+    } else if (boss->mJointOverrideKind == BOSS_PACKUN_OVERRIDE_THIRD) {
+        if (renderState->mC[1] == BOSS_PACKUN_ROTATED_JOINT_THIRD) {
             renderState->mJntAnmResult->mFlag &= ~2;
             WriteRotationMatrixZ(&gScratchMatrix, boss->mThirdJointRotation.mAngleZ);
             ConcatRotationMatrixY(&gScratchMatrix, boss->mThirdJointRotation.mAngleY);
@@ -1818,8 +1818,8 @@ s32 BossPackun::TryInitOnCreate() {
     mThirdJointRotation.mAngleZ = 0x2000;
     mDamageTaken = 0;
     mHasPlayerContact = 0;
-    mDamageableKind = 1;
-    mJointOverrideKind = 0;
+    mDamageableKind = BOSS_PACKUN_DAMAGEABLE_KIND_BY_STOMP;
+    mJointOverrideKind = BOSS_PACKUN_OVERRIDE_NONE;
     mUnk_6e4 = 0;
     mUnk_6ec = 0;
     mUnk_6e6 = 0;

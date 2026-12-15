@@ -55,6 +55,15 @@ Process *CreatePickupCoin() {
     return new PickupCoin;
 }
 
+#define PICKUP_COIN_PULSE_STAGE_SHRINK_SLOW 0
+#define PICKUP_COIN_PULSE_STAGE_SHRINK_FAST 1
+#define PICKUP_COIN_PULSE_STAGE_GROW_FAST 2
+#define PICKUP_COIN_PULSE_STAGE_GROW_SLOW 3
+
+#define PICKUP_COIN_GROW_STAGE_OVERSHOOT 0
+#define PICKUP_COIN_GROW_STAGE_SETTLE 1
+#define PICKUP_COIN_GROW_STAGE_PULSE 2
+
 BOOL PickupCoin::SetCurrentFunc(const PickupCoinFn *newFuncEntry) {
     if (mCurrentFuncEntry != newFuncEntry) {
         if (mCurrentFuncEntry != NULL) {
@@ -76,7 +85,7 @@ void PickupCoin::AdvanceCurrentFuncOrDefault() {
 }
 
 void PickupCoin::AddCoinAndRequestEnd(SlotPlayer *player, s32 slotIndex) {
-    if (mKind == 2 || mKind == 3) {
+    if (mKind == PICKUP_COIN_KIND_DROPPED || mKind == PICKUP_COIN_KIND_DROPPED_EXTRA) {
         if (player->mUnk_77c & PLAYER_FLAG_HEAVY_KNOCK_BACK) {
             return;
         }
@@ -91,7 +100,7 @@ void PickupCoin::AddCoinAndRequestEnd(SlotPlayer *player, s32 slotIndex) {
     if (coinCount >= GetGoalCount()) {
         RequestEnd();
     } else {
-        if (mKind != 2 && mKind != 3) {
+        if (mKind != PICKUP_COIN_KIND_DROPPED && mKind != PICKUP_COIN_KIND_DROPPED_EXTRA) {
             gIsTilePageRestoreRequested = 1;
         }
         RequestEnd();
@@ -139,29 +148,29 @@ void PickupCoin::ReactToBlueShellSlide() {
 s32 PickupCoin::ReactToHazard() {}
 
 void PickupCoin::AdvancePulseScale() {
-    if (mPulseStage == 0) {
+    if (mPulseStage == PICKUP_COIN_PULSE_STAGE_SHRINK_SLOW) {
         mScale.x = mScale.x - 0x52;
         if (mScale.x <= 0xe66) {
             mScale.x = 0xe66;
-            mPulseStage = 1;
+            mPulseStage = PICKUP_COIN_PULSE_STAGE_SHRINK_FAST;
         }
-    } else if (mPulseStage == 1) {
+    } else if (mPulseStage == PICKUP_COIN_PULSE_STAGE_SHRINK_FAST) {
         mScale.x = mScale.x - 0x82;
         if (mScale.x <= 0xccc) {
             mScale.x = 0xccc;
-            mPulseStage = 2;
+            mPulseStage = PICKUP_COIN_PULSE_STAGE_GROW_FAST;
         }
-    } else if (mPulseStage == 2) {
+    } else if (mPulseStage == PICKUP_COIN_PULSE_STAGE_GROW_FAST) {
         mScale.x = mScale.x + 0x82;
         if (mScale.x >= 0xe66) {
             mScale.x = 0xe66;
-            mPulseStage = 3;
+            mPulseStage = PICKUP_COIN_PULSE_STAGE_GROW_SLOW;
         }
     } else {
         mScale.x = mScale.x + 0x52;
         if (mScale.x >= 0x1000) {
             mScale.x = 0x1000;
-            mPulseStage = 0;
+            mPulseStage = PICKUP_COIN_PULSE_STAGE_SHRINK_SLOW;
         }
     }
     mScale.y = mScale.x;
@@ -292,21 +301,21 @@ BOOL PickupCoin::AdvanceCreatePlacedCoinsState() {
 BOOL PickupCoin::AdvancePlacedCoinState() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        mGrowStage = 0;
+        mGrowStage = PICKUP_COIN_GROW_STAGE_OVERSHOOT;
     } else if (mCurrentFuncStep != -1) {
-        if (mGrowStage == 0) {
+        if (mGrowStage == PICKUP_COIN_GROW_STAGE_OVERSHOOT) {
             mScale.x = mScale.x + 0x200;
             if (mScale.x >= 0x1800) {
                 mScale.x = 0x1800;
-                mGrowStage = 1;
+                mGrowStage = PICKUP_COIN_GROW_STAGE_SETTLE;
                 mCollider.AddToColliderList();
             }
             mScale.y = mScale.x;
-        } else if (mGrowStage == 1) {
+        } else if (mGrowStage == PICKUP_COIN_GROW_STAGE_SETTLE) {
             mScale.x = mScale.x - 0x200;
             if (mScale.x <= 0x1000) {
                 mScale.x = 0x1000;
-                mGrowStage = 2;
+                mGrowStage = PICKUP_COIN_GROW_STAGE_PULSE;
             }
             mScale.y = mScale.x;
         } else {
@@ -319,7 +328,7 @@ BOOL PickupCoin::AdvancePlacedCoinState() {
 BOOL PickupCoin::AdvanceDroppedCoinState() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep++;
-        if (mKind == 3) {
+        if (mKind == PICKUP_COIN_KIND_DROPPED_EXTRA) {
             mVelocity.x = gExtraVelocityXByFacing[mFacing];
             mVelocity.y = 0x6000;
         } else {
@@ -454,7 +463,7 @@ s32 PickupCoin::TryInitOnCreate() {
     mContactHandled = 0;
     mColliderTimer = 0;
     mPendingReactions = mPendingReactions & ~6;
-    if (mKind == 0) {
+    if (mKind == PICKUP_COIN_KIND_CREATOR) {
         if (TryCountAndSortPositions() == FALSE) {
             return FALSE;
         }
@@ -464,7 +473,7 @@ s32 PickupCoin::TryInitOnCreate() {
         gProgressMarkerCount = 0;
         CreatePlacedCoin(0);
         SetCurrentFunc(&gCreatePlacedCoinsFuncEntry);
-    } else if (mKind == 1) {
+    } else if (mKind == PICKUP_COIN_KIND_PLACED) {
         SetCurrentFunc(&gPlacedCoinFuncEntry);
     } else {
         mFacing = ((mCreationParam >> 31) & 0xff) ^ 1;
@@ -475,8 +484,8 @@ s32 PickupCoin::TryInitOnCreate() {
         StartSoundId(SE_SYS_VS_STAR_APP, &mPos);
         SetCurrentFunc(&gDroppedCoinFuncEntry);
     }
-    if (mKind != 0) {
-        if (mKind == 1) {
+    if (mKind != PICKUP_COIN_KIND_CREATOR) {
+        if (mKind == PICKUP_COIN_KIND_PLACED) {
             mScale.x = 0x100;
             mScale.y = 0x100;
             mScale.z = 0x100;
@@ -491,7 +500,7 @@ s32 PickupCoin::TryInitOnCreate() {
         mCenterOffset.z = 0;
         mRotation.mAngleY = gSpinRotation.mAngleY;
         mPos.z = 0x180000;
-        mPulseStage = 0;
+        mPulseStage = PICKUP_COIN_PULSE_STAGE_SHRINK_SLOW;
         mUnk_4d0 = 5;
         mEndBoundsSize.mX = 0x20;
         mEndBoundsSize.mY = 0x20;
@@ -501,7 +510,7 @@ s32 PickupCoin::TryInitOnCreate() {
         mBoundsOffset.mY = 0x10;
         mPathProgressTracker.InitForOwner(this);
         mAlwaysInView = 1;
-        if (mKind == 1) {
+        if (mKind == PICKUP_COIN_KIND_PLACED) {
             mPathProgressTracker.RefreshProgressMarker(1);
         } else {
             mPathProgressTracker.AddProgressMarker(1);
@@ -529,10 +538,10 @@ s32 PickupCoin::TryInitOnCreate() {
 BOOL PickupCoin::AdvanceNormalState() {
     AdvanceCurrentFuncOrDefault();
     CreateExtraCoin();
-    if (mKind != 0) {
+    if (mKind != PICKUP_COIN_KIND_CREATOR) {
         mRotation.mAngleY = gSpinRotation.mAngleY;
     }
-    if (mKind == 2 || mKind == 3) {
+    if (mKind == PICKUP_COIN_KIND_DROPPED || mKind == PICKUP_COIN_KIND_DROPPED_EXTRA) {
         if (mVelocity.x < 0) {
             mRotation.mAngleX = mRotation.mAngleX - 0x100;
         } else {
@@ -582,7 +591,7 @@ s32 PickupCoin::DrawObject() {
 }
 
 s32 PickupCoin::Release() {
-    if (mKind == 1) {
+    if (mKind == PICKUP_COIN_KIND_PLACED) {
         mPathProgressTracker.ClearProgressMarker();
     }
     return TRUE;

@@ -15,9 +15,28 @@ class Collider;
 
 // BossPackun.mJointOverrideKind: which joint rotations ApplyJointRotations writes into the model; the third-joint value
 // is only tested, nothing in the tree stores it.
+#define BOSS_PACKUN_OVERRIDE_NONE 0
+
 #define BOSS_PACKUN_OVERRIDE_FIRST_SECOND 1
 
 #define BOSS_PACKUN_OVERRIDE_THIRD 2
+
+// BossPackun.mYawKind: nonzero while mRotation.mAngleY is turning; 1 turns the boss around (mFacing flips when the
+// turn ends, or was flipped when a bounce started it), 2 turns toward the current mFacing without flipping.
+#define BOSS_PACKUN_YAW_KIND_NONE 0
+
+#define BOSS_PACKUN_YAW_KIND_TURN_AROUND 1
+
+#define BOSS_PACKUN_YAW_KIND_TURN_TO_FACING 2
+
+// BossPackun.mDamageableKind: 1 is the only kind where stomps, ground pounds and bounds contacts damage it (projectiles
+// and blue shells damage it in every kind); 2 is set by AdvanceFallThenSlam and stays until the slam's upside-down
+// frame sets 1.
+#define BOSS_PACKUN_DAMAGEABLE_KIND_NOT_BY_STOMP 0
+
+#define BOSS_PACKUN_DAMAGEABLE_KIND_BY_STOMP 1
+
+#define BOSS_PACKUN_DAMAGEABLE_KIND_FALL_SLAM 2
 
 // NNSG3dRS.mC[1] values 1, 2, 4 pick the joint ApplyJointRotations writes (1 and 2 for kind 1, 4 for kind 2).
 #define BOSS_PACKUN_ROTATED_JOINT_FIRST 1

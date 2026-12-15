@@ -59,6 +59,27 @@
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
 
+#define KOOPA_JR_FLASH_INTERVAL_FRAMES 8
+#define KOOPA_JR_GUARD_FRAMES 0x40
+#define KOOPA_JR_FACING_LOCK_FRAMES 0x60
+#define KOOPA_JR_PLAYER_RELEASE_FRAMES 4
+
+#define KOOPA_JR_DEFEAT_STEP_FULL_SPIN 0
+#define KOOPA_JR_DEFEAT_STEP_BOUNCE 1
+#define KOOPA_JR_DEFEAT_STEP_UNTIL_ANIMATION_END 2
+#define KOOPA_JR_DEFEAT_STEP_HOLD_THEN_END 3
+#define KOOPA_JR_DEFEAT_HOLD_FRAMES 0xb4
+
+#define KOOPA_JR_AFTER_SIGNAL_STEP_WAIT 0
+#define KOOPA_JR_AFTER_SIGNAL_STEP_ANIMATION_END 1
+#define KOOPA_JR_AFTER_SIGNAL_WAIT_FRAMES 4
+
+#define KOOPA_JR_RUN_OFF_STEP_FIRST_WAIT 0
+#define KOOPA_JR_RUN_OFF_STEP_SECOND_WAIT 1
+#define KOOPA_JR_RUN_OFF_STEP_MOVE 2
+#define KOOPA_JR_RUN_OFF_FIRST_WAIT_FRAMES 0x20
+#define KOOPA_JR_RUN_OFF_SECOND_WAIT_FRAMES 0x28
+
 static inline BOOL func_ov028_0213c0f0_inline(KoopaJrFn *firstEntry, KoopaJrFn *secondEntry) {
     if (firstEntry == secondEntry) {
         return TRUE;
@@ -175,7 +196,7 @@ void KoopaJr::UpdateFlash() {
     } else {
         mIsFogEnabled = 0;
     }
-    mFlashIntervalTimer = 8;
+    mFlashIntervalTimer = KOOPA_JR_FLASH_INTERVAL_FRAMES;
 }
 
 void KoopaJr::DamageOrKnockBackPlayer(ReactiveObject *reactiveObject) {
@@ -716,7 +737,7 @@ BOOL KoopaJr::TryStartAttack() {
             if (isSurfaceHigher == 0) {
                 SetCurrentFunc(&gKoopaJrGuardEntry);
                 if (mDamageLevel != 2) {
-                    mGuardTimer = 0x40;
+                    mGuardTimer = KOOPA_JR_GUARD_FRAMES;
                 }
                 return TRUE;
             }
@@ -1033,7 +1054,7 @@ BOOL KoopaJr::AdvanceRunTowardPlayer() {
             if (mSecondBoundsObjectFound == 0) {
                 s32 heightDifference = mPos.y - GetObjectBySlot(0)->mPos.y;
                 if (heightDifference > 0) {
-                    mFacingLockTimer = 0x60;
+                    mFacingLockTimer = KOOPA_JR_FACING_LOCK_FRAMES;
                 } else {
                     mFacingLockTimer = 0;
                 }
@@ -1050,7 +1071,7 @@ BOOL KoopaJr::AdvanceRunTowardPlayer() {
                 if (mTargetVelocity.x == mVelocity.x) {
                     SetCurrentFunc(&gKoopaJrGuardEntry);
                     if (mDamageLevel != 2) {
-                        mGuardTimer = 0x40;
+                        mGuardTimer = KOOPA_JR_GUARD_FRAMES;
                     }
                 }
             }
@@ -1520,7 +1541,7 @@ BOOL KoopaJr::AdvanceHurtAfterStomp() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mModel.StartAnimation(8, 0, 0x800, 0);
         mAnimationSpeed = 0x800;
-        mPlayerReleaseTimer = 4;
+        mPlayerReleaseTimer = KOOPA_JR_PLAYER_RELEASE_FRAMES;
         if (mKind == 0 || mKind == 3) {
             mHurtTimer = 0x60;
         } else {
@@ -1582,7 +1603,7 @@ BOOL KoopaJr::AdvanceHurtAfterStomp() {
                 SetCurrentFunc(&gKoopaJrGuardEntry);
             }
             if (mDamageLevel != 2) {
-                mGuardTimer = 0x40;
+                mGuardTimer = KOOPA_JR_GUARD_FRAMES;
             }
         }
         if (mPlayerReleaseTimer <= 1) {
@@ -1621,7 +1642,7 @@ BOOL KoopaJr::AdvanceDefeatGroundContacts() {
         mVelocity.y = 0x6000;
         mCollider.RemoveFromColliderList();
         mSpinAngle = 0;
-        mEndStep = 0;
+        mEndStep = KOOPA_JR_DEFEAT_STEP_FULL_SPIN;
         mUnk_5b8 = 0;
         mGroundContactCount = 0;
         mThrowEntryActive = 0;
@@ -1640,12 +1661,12 @@ BOOL KoopaJr::AdvanceDefeatGroundContacts() {
         if (mSpinAngle >= 0x10000) {
             mSpinAngle = 0x10000;
         }
-        if (mEndStep == 0) {
+        if (mEndStep == KOOPA_JR_DEFEAT_STEP_FULL_SPIN) {
             if (mSpinAngle >= 0x10000) {
-                mEndStep = 1;
+                mEndStep = KOOPA_JR_DEFEAT_STEP_BOUNCE;
                 mModel.StartAnimation(0xc, 0x40000000, 0x800, 0);
             }
-        } else if (mEndStep == 1) {
+        } else if (mEndStep == KOOPA_JR_DEFEAT_STEP_BOUNCE) {
             if ((RefreshTileContactsClearVelocityY() & 1) != 0) {
                 if (mGroundContactCount == 0) {
                     mVelocity.y = 0x3000;
@@ -1653,20 +1674,20 @@ BOOL KoopaJr::AdvanceDefeatGroundContacts() {
                     mVelocity.y = 0x1000;
                 } else {
                     mVelocity.y = 0x800;
-                    mEndStep = 2;
+                    mEndStep = KOOPA_JR_DEFEAT_STEP_UNTIL_ANIMATION_END;
                     mModel.mFrameIndexCounter.ReplaceClampBits(0x40000000);
                 }
                 if (mScripted != 0) {
-                    mEndStep = 3;
+                    mEndStep = KOOPA_JR_DEFEAT_STEP_HOLD_THEN_END;
                     SetAttackRaised(1);
-                    mHoldTimer = 0xb4;
+                    mHoldTimer = KOOPA_JR_DEFEAT_HOLD_FRAMES;
                     mRotationOffset.mY = 0xe000;
                 }
                 StartSoundId(SE_EMY_KPJR_LAND, &mPos);
                 CreateEmitterAt(0x51, &mPos);
                 mGroundContactCount = mGroundContactCount + 1;
             }
-        } else if (mEndStep == 2) {
+        } else if (mEndStep == KOOPA_JR_DEFEAT_STEP_UNTIL_ANIMATION_END) {
             if ((RefreshTileContactsClearVelocityY() & 1) != 0) {
                 if (mModel.mFrameIndexCounter.IsAtEnd() != 0) {
                     finished = 1;
@@ -1690,7 +1711,7 @@ BOOL KoopaJr::AdvanceDefeatGroundContacts() {
         if (finished != 0) {
             SetCurrentFunc(&gKoopaJrUntilPlayerSignalEntry);
         }
-        if (mEndStep != 3) {
+        if (mEndStep != KOOPA_JR_DEFEAT_STEP_HOLD_THEN_END) {
             mRotation.mAngleX = mSpinAngle;
         }
         mModel.mFrameIndexCounter.AdvanceFrame();
@@ -1726,8 +1747,8 @@ BOOL KoopaJr::AdvanceAnimationAfterSignal() {
     }
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mAttackTimer = 4;
-        mEndStep = 0;
+        mAttackTimer = KOOPA_JR_AFTER_SIGNAL_WAIT_FRAMES;
+        mEndStep = KOOPA_JR_AFTER_SIGNAL_STEP_WAIT;
         gCourseSceneFlags = gCourseSceneFlags | COURSE_SCENE_FLAG_COUNTER_OFFSET;
     } else if (mCurrentFuncStep != -1) {
         AdvanceVelocityY();
@@ -1736,10 +1757,10 @@ BOOL KoopaJr::AdvanceAnimationAfterSignal() {
         if (mAttackTimer != 0) {
             mAttackTimer = mAttackTimer - 1;
         }
-        if (mEndStep == 0) {
+        if (mEndStep == KOOPA_JR_AFTER_SIGNAL_STEP_WAIT) {
             if (mAttackTimer == 0) {
                 mModel.StartAnimation(0xd, 0x40000000, 0x1000, 0);
-                mEndStep = 1;
+                mEndStep = KOOPA_JR_AFTER_SIGNAL_STEP_ANIMATION_END;
                 StartSoundId(SE_EMY_KPJR_UH, &mPos);
             }
         } else {
@@ -1867,25 +1888,25 @@ BOOL KoopaJr::AdvanceRunOffAndEnd() {
         mCurrentFuncStep = mCurrentFuncStep + 1;
         mVelocity.x = 0;
         mVelocity.y = 0;
-        mEndStep = 0;
+        mEndStep = KOOPA_JR_RUN_OFF_STEP_FIRST_WAIT;
         mModel.StartAnimation(7, 0, 0x2000, 0);
-        mAttackTimer = 0x20;
+        mAttackTimer = KOOPA_JR_RUN_OFF_FIRST_WAIT_FRAMES;
         *mKoopaJrNsbva.mAnimationObject = 0x1000;
     } else if (mCurrentFuncStep != -1) {
-        if (mEndStep == 0) {
+        if (mEndStep == KOOPA_JR_RUN_OFF_STEP_FIRST_WAIT) {
             if (mAttackTimer != 0) {
                 mAttackTimer = mAttackTimer - 1;
             }
             if (mAttackTimer == 0) {
-                mEndStep = 1;
-                mAttackTimer = 0x28;
+                mEndStep = KOOPA_JR_RUN_OFF_STEP_SECOND_WAIT;
+                mAttackTimer = KOOPA_JR_RUN_OFF_SECOND_WAIT_FRAMES;
             }
-        } else if (mEndStep == 1) {
+        } else if (mEndStep == KOOPA_JR_RUN_OFF_STEP_SECOND_WAIT) {
             if (mAttackTimer != 0) {
                 mAttackTimer = mAttackTimer - 1;
             }
             if (mAttackTimer == 0) {
-                mEndStep = 2;
+                mEndStep = KOOPA_JR_RUN_OFF_STEP_MOVE;
             }
         } else {
             AdvanceVelocityY();

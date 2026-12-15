@@ -36,6 +36,14 @@ extern PickupCoinFn gPlacedCoinFuncEntry;
 extern PickupCoinFn gCreatePlacedCoinsFuncEntry;
 
 // PickupCoin: mKind 0 creates the placed coins, 1 is a placed coin, 2 and 3 are dropped coins.
+#define PICKUP_COIN_KIND_CREATOR 0
+
+#define PICKUP_COIN_KIND_PLACED 1
+
+#define PICKUP_COIN_KIND_DROPPED 2
+
+#define PICKUP_COIN_KIND_DROPPED_EXTRA 3
+
 class PickupCoin : public ReactiveObject {
 public:
     PickupCoin() {}

@@ -62,6 +62,18 @@
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
 
+#define CHOROTANK_FOG_STATE_NONE 0
+#define CHOROTANK_FOG_STATE_PULSE_RAISE 1
+#define CHOROTANK_FOG_STATE_PULSE_LOWER 2
+#define CHOROTANK_FOG_STATE_RAISE_TO_FULL 3
+#define CHOROTANK_FOG_STATE_HOLD_AFTER_FULL 4
+
+#define CHOROTANK_FOG_PULSE_RAISE_FRAMES 6
+#define CHOROTANK_FOG_PULSE_LOWER_FRAMES 4
+#define CHOROTANK_FOG_START_FRAMES 0x60
+#define CHOROTANK_DEFEAT_HOLD_FRAMES 0x50
+#define CHOROTANK_HURT_FRAMES 0x28
+
 enum {
     HANDLER_ADVANCE_CHOROPU_JUMP_LAND,
     HANDLER_ADVANCE_ATTACK,
@@ -611,9 +623,9 @@ void Chorotank::AdvanceDefeatFog() {
     if (mCurrentFuncStep == 0) {
         mDefeatActive = 1;
         mDefeatFogRunning = 1;
-        mDefeatEndTimer = 0x50;
+        mDefeatEndTimer = CHOROTANK_DEFEAT_HOLD_FRAMES;
         mVelocity.x = 0;
-        mFogStartTimer = 0x60;
+        mFogStartTimer = CHOROTANK_FOG_START_FRAMES;
         StopSoundId(SE_EMY_CHORO_BOUSOU);
         StopSoundId(SE_AMB_CHORO_MOVE);
         mCurrentFuncStep++;
@@ -621,7 +633,7 @@ void Chorotank::AdvanceDefeatFog() {
         mDefeatFogRunning = 0;
         mScrollLimitTracker.Halt();
         ClearSecondManagerPolygonAttrBits();
-        mFogState = 0;
+        mFogState = CHOROTANK_FOG_STATE_NONE;
     } else {
         mTireCollider.RefreshBounds();
         for (s32 i = 0; i <= mLastBodyIndex; i++) {
@@ -631,23 +643,23 @@ void Chorotank::AdvanceDefeatFog() {
         if (mHurtTimer != 0) {
             return;
         }
-        if (mFogState == 0) {
+        if (mFogState == CHOROTANK_FOG_STATE_NONE) {
             ResetFogTable();
         }
         if (mFogStartTimer != 0) {
             mFogStartTimer--;
             if (mFogStartTimer == 0) {
                 mFogPulseStarted = 1;
-                mFogPulseTimer = 6;
+                mFogPulseTimer = CHOROTANK_FOG_PULSE_RAISE_FRAMES;
                 SetSecondManagerPolygonAttrBits(0x8000);
                 StartSoundId(SE_EMY_BOSS_DEATH, &mPos);
             }
-        } else if (mFogState == 1) {
+        } else if (mFogState == CHOROTANK_FOG_STATE_PULSE_RAISE) {
             mFogTableByte += 12;
             mFogPulseTimer--;
             if (mFogPulseTimer == 0) {
-                mFogPulseTimer = 4;
-                mFogState = 2;
+                mFogPulseTimer = CHOROTANK_FOG_PULSE_LOWER_FRAMES;
+                mFogState = CHOROTANK_FOG_STATE_PULSE_LOWER;
             }
             u32 fogTableByte = mFogTableByte;
             u32 fogWord = fogTableByte << 24 | fogTableByte << 16 | fogTableByte << 8 | fogTableByte;
@@ -655,15 +667,15 @@ void Chorotank::AdvanceDefeatFog() {
                 mFogTable[i] = fogWord;
             }
             G3X_SetFogTable(&mFogTable);
-        } else if (mFogState == 2) {
+        } else if (mFogState == CHOROTANK_FOG_STATE_PULSE_LOWER) {
             mFogTableByte -= 12;
             mFogPulseTimer--;
             if (mFogPulseTimer == 0) {
-                mFogPulseTimer = 6;
-                mFogState = 1;
+                mFogPulseTimer = CHOROTANK_FOG_PULSE_RAISE_FRAMES;
+                mFogState = CHOROTANK_FOG_STATE_PULSE_RAISE;
                 mFogPulseCount++;
                 if (mFogPulseCount == 2) {
-                    mFogState = 3;
+                    mFogState = CHOROTANK_FOG_STATE_RAISE_TO_FULL;
                 }
             }
             u32 fogTableByte = mFogTableByte;
@@ -672,11 +684,11 @@ void Chorotank::AdvanceDefeatFog() {
                 mFogTable[i] = fogWord;
             }
             G3X_SetFogTable(&mFogTable);
-        } else if (mFogState == 3) {
+        } else if (mFogState == CHOROTANK_FOG_STATE_RAISE_TO_FULL) {
             if (mFogTableByte < 0xff) {
                 if (mFogTableByte >= 0xf8) {
                     mFogTableByte = 0xff;
-                    mFogState = 4;
+                    mFogState = CHOROTANK_FOG_STATE_HOLD_AFTER_FULL;
                 } else {
                     mFogTableByte += 8;
                 }
@@ -890,7 +902,7 @@ s32 Chorotank::TryInitOnCreate() {
     }
     mPlayerOnTopFrames = 0;
     mDefeatedByGiant = 0;
-    mFogState = 0;
+    mFogState = CHOROTANK_FOG_STATE_NONE;
     mScoreKind = REACTIVE_OBJECT_SCORE_KIND_NO_SCORE;
     SetCurrentFunc(&Chorotank::AdvanceUntilFlag);
     mPendingReactions = 1;
@@ -1605,7 +1617,7 @@ void Chorotank::AdvanceChoropuHurtNewLevel() {
     if (mChoropuCurrentFuncStep == 0) {
         mChoropuModel.StartAnimation(7, 0x40000000, 0x800, 0);
         mChoropuModel.mFrameIndexCounter.mFramePosition = 0;
-        mHurtTimer = 0x28;
+        mHurtTimer = CHOROTANK_HURT_FRAMES;
         mPendingActivations = (mDamage >> 12) - mLastBodyIndex;
         mCollider.RemoveFromColliderList();
         mChoropuCurrentFuncStep++;
@@ -1624,7 +1636,7 @@ void Chorotank::AdvanceChoropuHurtSameLevel() {
     if (mChoropuCurrentFuncStep == 0) {
         mChoropuModel.StartAnimation(7, 0x40000000, 0x800, 0);
         mChoropuModel.mFrameIndexCounter.mFramePosition = 0;
-        mHurtTimer = 0x28;
+        mHurtTimer = CHOROTANK_HURT_FRAMES;
         mCollider.mParams.mSecondCategoryMask = 0;
         mChoropuVelocity.y = 0x2000;
         mChoropuCurrentFuncStep++;
@@ -1723,7 +1735,7 @@ void Chorotank::AdvanceChoropuDefeatFall() {
         mChoropuVelocity.z = 0;
         mChoropuGravity = -0x200;
         mChoropuSpinSpeed = 0;
-        mHurtTimer = 0x28;
+        mHurtTimer = CHOROTANK_HURT_FRAMES;
         mChoropuCurrentFuncStep++;
     } else if (mChoropuCurrentFuncStep != -1) {
         if (mChoropuModel.mAnimationIndex == 7) {
@@ -1840,7 +1852,7 @@ s32 Chorotank::DrawObject() {
         WriteTranslationMatrix(&gScratchMatrix, position.x, position.y, position.z);
         ConcatRotationsYXZ(&gScratchMatrix, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);
         mTireModel.mDrawMatrix = gScratchMatrix;
-        if (mFogState != 0) {
+        if (mFogState != CHOROTANK_FOG_STATE_NONE) {
             NNS_G3dMdlSetMdlFogEnableFlagAll(mTireModel.mModelResource, 1);
             mTireModel.DrawWithScale(&mScale);
             NNS_G3dMdlSetMdlFogEnableFlagAll(mTireModel.mModelResource, 0);
@@ -1859,7 +1871,7 @@ s32 Chorotank::DrawObject() {
             WriteTranslationMatrix(&gScratchMatrix, position.x, position.y, position.z);
             ConcatRotationsYXZ(&gScratchMatrix, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);
             mBodyModels[i].mDrawMatrix = gScratchMatrix;
-            if (mFogState != 0) {
+            if (mFogState != CHOROTANK_FOG_STATE_NONE) {
                 NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModels[i].mModelResource, 1);
                 mBodyModels[i].DrawWithScale(&mScale);
                 NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModels[i].mModelResource, 0);
@@ -1877,7 +1889,7 @@ s32 Chorotank::DrawObject() {
         WriteTranslationMatrix(&gScratchMatrix, position.x, position.y, position.z);
         ConcatRotationsYXZ(&gScratchMatrix, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);
         mChoropuModel.mDrawMatrix = gScratchMatrix;
-        if (mFogState != 0) {
+        if (mFogState != CHOROTANK_FOG_STATE_NONE) {
             NNS_G3dMdlSetMdlFogEnableFlagAll(mChoropuModel.mModelResource, 1);
             mChoropuModel.DrawWithScale(&mDrawScale);
             NNS_G3dMdlSetMdlFogEnableFlagAll(mChoropuModel.mModelResource, 0);
@@ -1897,7 +1909,7 @@ s32 Chorotank::DrawObject() {
     WriteTranslationMatrix(&gScratchMatrix, position.x, position.y, position.z);
     ConcatRotationsYXZ(&gScratchMatrix, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);
     mTireModel.mDrawMatrix = gScratchMatrix;
-    if (mFogState != 0) {
+    if (mFogState != CHOROTANK_FOG_STATE_NONE) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mTireModel.mModelResource, 1);
         mTireModel.DrawWithScale(&mScale);
         NNS_G3dMdlSetMdlFogEnableFlagAll(mTireModel.mModelResource, 0);
@@ -1924,7 +1936,7 @@ s32 Chorotank::DrawObject() {
             WriteTranslationMatrix(&gScratchMatrix, position.x, position.y, position.z);
             ConcatRotationsYXZ(&gScratchMatrix, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);
             mBodyModels[i].mDrawMatrix = gScratchMatrix;
-            if (mFogState != 0) {
+            if (mFogState != CHOROTANK_FOG_STATE_NONE) {
                 NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModels[i].mModelResource, 1);
                 mBodyModels[i].DrawWithScale(&mScale);
                 NNS_G3dMdlSetMdlFogEnableFlagAll(mBodyModels[i].mModelResource, 0);
@@ -1960,7 +1972,7 @@ s32 Chorotank::DrawObject() {
     WriteTranslationMatrix(&gScratchMatrix, position.x, position.y, position.z);
     ConcatRotationsYXZ(&gScratchMatrix, rotation.mAngleX, rotation.mAngleY, rotation.mAngleZ);
     mChoropuModel.mDrawMatrix = gScratchMatrix;
-    if (mFogState != 0 || (mHurtTimer & 4) != 0) {
+    if (mFogState != CHOROTANK_FOG_STATE_NONE || (mHurtTimer & 4) != 0) {
         NNS_G3dMdlSetMdlFogEnableFlagAll(mChoropuModel.mModelResource, 1);
         mChoropuModel.DrawWithScale(&mDrawScale);
         NNS_G3dMdlSetMdlFogEnableFlagAll(mChoropuModel.mModelResource, 0);
@@ -2589,7 +2601,7 @@ void Chorotank::ResetFogTable() {
     }
     G3X_SetFogTable(&mFogTable);
     reg_G3X_FOG_COLOR = 0x1f7fff;
-    mFogState = 1;
+    mFogState = CHOROTANK_FOG_STATE_PULSE_RAISE;
 }
 
 void Chorotank::NudgeUpLight() {

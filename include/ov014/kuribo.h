@@ -22,6 +22,8 @@ typedef BOOL (Kuribo::*KuriboFn)(s32);
 
 #define KURIBO_FOG_STATE_HOLD_AFTER_FULL 4
 
+#define KURIBO_FOG_STATE_DONE 5
+
 #define KURIBO_FOG_PULSE_RAISE 1
 
 #define KURIBO_FOG_PULSE_LOWER 2

@@ -62,6 +62,12 @@
 #include "code_0205a094.h"
 #include "main/sound_ids.h"
 
+#define SAND_WORM_SQUASH_STEP_FLATTEN 0
+#define SAND_WORM_SQUASH_STEP_HOLD 1
+#define SAND_WORM_SQUASH_STEP_RESTORE 2
+
+#define SAND_WORM_SQUASH_HOLD_FRAMES 0x20
+
 const s16 gSandWormFlipLimitFacingZero[2] = {0, -20480};
 const s16 gSandWormFlipPerCallFacingNonZero[2] = {-1024, 0x400};
 const s16 gSandWormFlipLimitFacingNonZero[2] = {0, 0x5000};
@@ -1277,7 +1283,7 @@ BOOL SandWorm::AdvanceSquash() {
         mVelocity.x = 0;
         mVelocity.y = -0x3000;
         mSquashHoldTimer = 0x3c;
-        mSquashStep = 0;
+        mSquashStep = SAND_WORM_SQUASH_STEP_FLATTEN;
         mCarryStartPosY = mPos.y;
         SlotPlayer *slotPlayer = GetObjectBySlot(mGrabbedSlot);
         ((void (*)(SlotPlayer *, s32))(*(void ***) slotPlayer)[45])(slotPlayer, 1);
@@ -1298,15 +1304,15 @@ BOOL SandWorm::AdvanceSquash() {
         if (mPos.y <= mCarryStartPosY - 0x8000) {
             mPos.y = mCarryStartPosY - 0x8000;
         }
-        if (mSquashStep == 0) {
+        if (mSquashStep == SAND_WORM_SQUASH_STEP_FLATTEN) {
             mScale.y -= 0x100;
             mScale.x += 0x100;
             if (mScale.x >= 0x1800) {
                 mScale.x = 0x1800;
-                mSquashHoldTimer = 0x20;
+                mSquashHoldTimer = SAND_WORM_SQUASH_HOLD_FRAMES;
                 mSquashStep++;
             }
-        } else if (mSquashStep == 1) {
+        } else if (mSquashStep == SAND_WORM_SQUASH_STEP_HOLD) {
             if (mSquashHoldTimer != 0) {
                 mSquashHoldTimer--;
             }

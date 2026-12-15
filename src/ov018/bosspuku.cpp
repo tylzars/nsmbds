@@ -46,6 +46,9 @@
 #include "angle.h"
 #include "main/sound_ids.h"
 
+#define BOSSPUKU_FOG_PULSE_RAISE_FRAMES 6
+#define BOSSPUKU_FOG_PULSE_LOWER_FRAMES 4
+
 static inline BOOL AreValuesEqual(s32 firstValue, s32 secondValue) {
     return firstValue == secondValue;
 }
@@ -624,7 +627,7 @@ inline void Bosspuku::StartFogPulseOnAnimationEnd() {
         mBosspukuNsbmdAndNsbca.StartAnimation(1, 0x40000000, 0x800, 0);
         mBosspukuNsbtp.StartAnimation(1, 0x40000000, 0x800, 0);
         mFogState = BOSSPUKU_FOG_STATE_PULSE_RAISE;
-        mFogPulseTimer = 6;
+        mFogPulseTimer = BOSSPUKU_FOG_PULSE_RAISE_FRAMES;
         mUnk_543 = 0;
         mFogPulseCount = 0;
         G3X_SetFog(1, 0, 2, 0x1800);
@@ -662,14 +665,14 @@ inline void Bosspuku::AdvanceFogTableAndDefeatEmitters() {
                 mFogTableByte += 12;
                 mFogPulseTimer--;
                 if (mFogPulseTimer == 0) {
-                    mFogPulseTimer = 4;
+                    mFogPulseTimer = BOSSPUKU_FOG_PULSE_LOWER_FRAMES;
                     mFogState = BOSSPUKU_FOG_STATE_PULSE_LOWER;
                 }
             } else if (mFogState == BOSSPUKU_FOG_STATE_PULSE_LOWER) {
                 mFogTableByte -= 12;
                 mFogPulseTimer--;
                 if (mFogPulseTimer == 0) {
-                    mFogPulseTimer = 6;
+                    mFogPulseTimer = BOSSPUKU_FOG_PULSE_RAISE_FRAMES;
                     mFogState = BOSSPUKU_FOG_STATE_PULSE_RAISE;
                     mFogPulseCount++;
                     if (mFogPulseCount == 2) {
@@ -684,7 +687,7 @@ inline void Bosspuku::AdvanceFogTableAndDefeatEmitters() {
                         mFogTableByte += 8;
                     }
                 } else {
-                    mFogState = 4;
+                    mFogState = BOSSPUKU_FOG_STATE_HOLD_AFTER_FULL;
                 }
             }
             u32 fogByte = mFogTableByte;
@@ -973,7 +976,7 @@ s32 Bosspuku::TryInitOnCreate() {
     mSquashScale.x = 0x1000;
     mSquashScale.y = 0x1000;
     mSquashScale.z = 0x1000;
-    mFogState = 0;
+    mFogState = BOSSPUKU_FOG_STATE_NONE;
     mKnockBackTimer = 0;
     SetCurrentFunc(&Bosspuku::AdvanceUntilBitSet, 0);
     mPendingReactions = 1;
@@ -981,7 +984,7 @@ s32 Bosspuku::TryInitOnCreate() {
 }
 
 void Bosspuku::UpdateFlash() {
-    if (mFogState != 0) {
+    if (mFogState != BOSSPUKU_FOG_STATE_NONE) {
         return;
     }
     if (mFlashRemaining <= 0) {

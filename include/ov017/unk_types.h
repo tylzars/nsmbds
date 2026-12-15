@@ -14,6 +14,8 @@ struct Collider;
 
 typedef BOOL (ThunderJugem::*ThunderJugemFn)();
 
+#define THUNDER_JUGEM_FOG_STATE_START_FOG 0
+
 #define THUNDER_JUGEM_FOG_STATE_PULSE_START 1
 
 #define THUNDER_JUGEM_FOG_STATE_PULSE 2
@@ -21,6 +23,19 @@ typedef BOOL (ThunderJugem::*ThunderJugemFn)();
 #define THUNDER_JUGEM_FOG_STATE_RAMP 3
 
 #define THUNDER_JUGEM_FOG_STATE_HOLD_AFTER_RAMP 4
+
+#define THUNDER_JUGEM_FOG_STATE_DONE 5
+
+#define THUNDER_JUGEM_FOG_PULSE_RAISE 1
+
+#define THUNDER_JUGEM_FOG_PULSE_LOWER 2
+
+// ThunderJugem.mGiantContactResult: set by the giant-power contact, consumed in ReactToStomp (squash or knock back).
+#define THUNDER_JUGEM_GIANT_CONTACT_NONE 0
+
+#define THUNDER_JUGEM_GIANT_CONTACT_SQUASH 1
+
+#define THUNDER_JUGEM_GIANT_CONTACT_KNOCK_BACK 2
 
 class ThunderJugem : public AnimatedModelObject {
 public:

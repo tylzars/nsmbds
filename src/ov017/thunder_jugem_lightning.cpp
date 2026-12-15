@@ -10,6 +10,13 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+#define THUNDER_LIGHTNING_ACTIVE_FRAMES 16
+#define THUNDER_LIGHTNING_END_FRAMES 11
+#define THUNDER_LIGHTNING_COLLIDER_OFF_TIMER 4
+#define THUNDER_LIGHTNING_IMPACT_EMITTER_DELAY 7
+#define THUNDER_LIGHTNING_STRIKE_DELAY_FRAMES 9
+#define THUNDER_LIGHTNING_GROW_DELAY_FRAMES 3
+
 Process *CreateThunderJugemLightning(void) {
     return new ThunderJugemLightning();
 }
@@ -46,11 +53,11 @@ BOOL ThunderJugemLightning::AdvanceStrike(s32 funcArgument) {
         mCollider.mParams.mHalfWidth = mColliderHalfWidth;
         mCollider.mParams.mHalfHeight = mColliderHalfHeight;
         mCollider.AddToColliderList();
-        mActiveTimer = 16;
+        mActiveTimer = THUNDER_LIGHTNING_ACTIVE_FRAMES;
         mEnding = 0;
-        mImpactEmitterTimer = 7;
-        mStrikeTimer = 9;
-        mGrowTimer = 3;
+        mImpactEmitterTimer = THUNDER_LIGHTNING_IMPACT_EMITTER_DELAY;
+        mStrikeTimer = THUNDER_LIGHTNING_STRIKE_DELAY_FRAMES;
+        mGrowTimer = THUNDER_LIGHTNING_GROW_DELAY_FRAMES;
         mShrinking = 0;
         StartSoundId(SE_AMB_THUNDER, &mPos);
         mCurrentFuncStep = mCurrentFuncStep + 1;
@@ -68,13 +75,13 @@ BOOL ThunderJugemLightning::AdvanceStrike(s32 funcArgument) {
                 TryStopEmitInSecondManager(mSecondLightningEmitterEntry);
                 TryStopEmitInSecondManager(mThirdLightningEmitterEntry);
                 mEnding = 1;
-                mEndTimer = 11;
+                mEndTimer = THUNDER_LIGHTNING_END_FRAMES;
             }
         } else {
             if (mEndTimer != 0) {
                 mEndTimer--;
             }
-            if (mEndTimer == 4) {
+            if (mEndTimer == THUNDER_LIGHTNING_COLLIDER_OFF_TIMER) {
                 mCollider.RemoveFromColliderList();
             }
             if (mEndTimer == 0) {

@@ -30,7 +30,12 @@
 #include "main/rect_records.h"
 #include "timing.h"
 
-const u8 gPukupukuCreatorChildKinds[] = {6, 7, 0, 0};
+#define PUKUPUKU_CREATOR_CHILD_KIND_IN_RECT 6
+
+#define PUKUPUKU_CREATOR_START_DELAY_FRAMES 8
+#define PUKUPUKU_CREATOR_CREATE_INTERVAL_FRAMES 0x1f
+
+const u8 gPukupukuCreatorChildKinds[] = {PUKUPUKU_CREATOR_CHILD_KIND_IN_RECT, 7, 0, 0};
 const u16 gPukupukuCreatorLastCreateTimers[] = {0x38, 0x18, 0x28, 8};
 const u32 gPukupukuCreatorCreateYOffsets[] = {0x10000, 0, 0, 0xffff0000};
 
@@ -137,7 +142,7 @@ s32 PukupukuCreator::FindEmptyChildIndexAndClearEnded() {
 BOOL PukupukuCreator::AdvanceCreateWhileInRect() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mTimer = 8;
+        mTimer = PUKUPUKU_CREATOR_START_DELAY_FRAMES;
     } else if (mCurrentFuncStep != -1) {
         SlotPlayer *player = GetCurrentSlotObject();
         if (IsInsideRect(player) != 0) {
@@ -145,7 +150,7 @@ BOOL PukupukuCreator::AdvanceCreateWhileInRect() {
                 mTimer = mTimer - 1;
             }
             if (mTimer == 0) {
-                mTimer = 0x1f;
+                mTimer = PUKUPUKU_CREATOR_CREATE_INTERVAL_FRAMES;
                 s32 childIndex = FindEmptyChildIndexAndClearEnded();
                 if (childIndex < 2) {
                     CreateChildAtRightEdge(player, childIndex);
@@ -198,7 +203,7 @@ void PukupukuCreator::CreateNextRunChild(SlotPlayer *player) {
             }
         }
     }
-    if (mChildKind != 6) {
+    if (mChildKind != PUKUPUKU_CREATOR_CHILD_KIND_IN_RECT) {
         if (facing != 0) {
             facingBit = 0;
             createPos.x = gViewLeft[slotIndex] - 0x10000 - (column << 16);
@@ -340,7 +345,7 @@ void PukupukuCreator::AddPlayerTravelInRect() {
 BOOL PukupukuCreator::AdvanceCreateRuns() {
     if (mCurrentFuncStep == 0) {
         mCurrentFuncStep = mCurrentFuncStep + 1;
-        mTimer = 8;
+        mTimer = PUKUPUKU_CREATOR_START_DELAY_FRAMES;
         mTravelDistance = 0;
         mLastCreateTimer = 0;
     } else if (mCurrentFuncStep != -1) {
@@ -374,7 +379,7 @@ BOOL PukupukuCreator::AdvanceCreateRuns() {
             }
         }
         s32 travelLimit;
-        if (mChildKind != 6) {
+        if (mChildKind != PUKUPUKU_CREATOR_CHILD_KIND_IN_RECT) {
             travelLimit = 0x80000;
         } else {
             travelLimit = 0xc0000;
@@ -387,7 +392,7 @@ BOOL PukupukuCreator::AdvanceCreateRuns() {
             if (mTimer == 0) {
                 timerExpired += 1;
             }
-            if (mChildKind != 6) {
+            if (mChildKind != PUKUPUKU_CREATOR_CHILD_KIND_IN_RECT) {
                 mTimer = (AdvanceRandomAndSetCallerWrapper() >> 16 & 0x3f) + 0x140;
             } else {
                 mTimer = (AdvanceRandomAndSetCallerWrapper() >> 16 & 0x1f) + 0x240;
@@ -404,7 +409,7 @@ BOOL PukupukuCreator::AdvanceCreateRuns() {
                 }
                 if (isStartAllowed != 0) {
                     if (IsInsideRect(firstPlayer) != 0) {
-                        if (mChildKind != 6) {
+                        if (mChildKind != PUKUPUKU_CREATOR_CHILD_KIND_IN_RECT) {
                             if ((mRunCount & 7) == 5) {
                                 mCreateRemaining = 2;
                             } else {
@@ -454,7 +459,7 @@ BOOL PukupukuCreator::AdvanceCreateRuns() {
                         if (insideMask == 2) {
                             firstPlayer = secondPlayer;
                         }
-                        if (mChildKind != 6) {
+                        if (mChildKind != PUKUPUKU_CREATOR_CHILD_KIND_IN_RECT) {
                             if ((mRunCount & 7) == 5) {
                                 mCreateRemaining = 2;
                             } else {
@@ -498,7 +503,7 @@ s32 PukupukuCreator::TryInitOnCreate() {
     }
     mVisible = 0;
     mPendingReactions = 1;
-    if (mChildKind == 6) {
+    if (mChildKind == PUKUPUKU_CREATOR_CHILD_KIND_IN_RECT) {
         SetCurrentFunc(&gPukupukuCreatorInRectFuncEntry);
     } else {
         SetCurrentFunc(&gPukupukuCreatorRunsFuncEntry);

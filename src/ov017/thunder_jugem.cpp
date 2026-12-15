@@ -44,6 +44,22 @@
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
 
+#define THUNDER_JUGEM_HURT_FRAMES 0x20
+#define THUNDER_JUGEM_FOG_PULSE_FRAMES 12
+#define THUNDER_JUGEM_CHARGE_FRAMES 0x40
+#define THUNDER_JUGEM_CHARGE_EMITTER_FRAMES 0x4f
+#define THUNDER_JUGEM_STRIKE_EMITTER_FRAMES 15
+#define THUNDER_JUGEM_CHARGE_STRIKE_START_TIMER 15
+#define THUNDER_JUGEM_CHARGE_STRIKE_STOP_TIMER 14
+#define THUNDER_JUGEM_CHARGE_RELEASE_TIMER 1
+#define THUNDER_JUGEM_DEFEAT_FRAMES 0x60
+#define THUNDER_JUGEM_DEFEAT_FOG_START_TIMER 0x51
+#define THUNDER_JUGEM_DEFEAT_EMITTER_START_TIMER 0x50
+
+#define THUNDER_JUGEM_DEFEAT_STEP_FALL 0
+#define THUNDER_JUGEM_DEFEAT_STEP_BOUNCE 1
+#define THUNDER_JUGEM_DEFEAT_STEP_COUNT_DOWN 2
+
 enum {
     HANDLER_ADVANCE_SPIN_TO_HOME_HEIGHT,
     HANDLER_ADVANCE_INTRO_END,
@@ -184,9 +200,9 @@ void ThunderJugem::ResolveContactWithPlayer(Collider *collider, ReactiveObject *
         mOwnerSlot = reactiveObject->mOwnerSlot;
         RequestStomp(reactiveObject);
         if (ResolveStompContact(collider, 0x480, 1, 1) != 0) {
-            mGiantContactResult = 1;
+            mGiantContactResult = THUNDER_JUGEM_GIANT_CONTACT_SQUASH;
         } else {
-            mGiantContactResult = 2;
+            mGiantContactResult = THUNDER_JUGEM_GIANT_CONTACT_KNOCK_BACK;
         }
         return;
     }
@@ -241,15 +257,15 @@ void ThunderJugem::ReactToStomp() {
         return;
     }
     SlotPlayer *objectBySlot = GetObjectBySlot(mStomperSlot);
-    if (mGiantContactResult == 1) {
-        mGiantContactResult = 0;
+    if (mGiantContactResult == THUNDER_JUGEM_GIANT_CONTACT_SQUASH) {
+        mGiantContactResult = THUNDER_JUGEM_GIANT_CONTACT_NONE;
         AddScoreAtOffsetUnlessTwoSlots(6, 0, 0x18000, mOwnerSlot);
         AddGaugeValueClamped(mOwnerSlot, 10);
         StartSoundId(SE_EMY_BOSS_FUMARE, &mPos);
         SetCurrentFunc(&gSquashFuncEntry);
         return;
-    } else if (mGiantContactResult == 2) {
-        mGiantContactResult = 0;
+    } else if (mGiantContactResult == THUNDER_JUGEM_GIANT_CONTACT_KNOCK_BACK) {
+        mGiantContactResult = THUNDER_JUGEM_GIANT_CONTACT_NONE;
         mSavedFuncEntry = mCurrentFuncEntry;
         SetCurrentFunc(&gKnockBackSpinFuncEntry);
         s32 signBit = GetNearestHorizontalSignBit(this, &mPos);
@@ -318,7 +334,7 @@ void ThunderJugem::ReactToStomp() {
     if (StartHurtOrDefeat() == 0) {
         AddScoreAtOffsetUnlessTwoSlots(gScoreIndexByDamageLevel[damageLevel], 0, 0x18000, mOwnerSlot);
     }
-    mHurtTimer = 0x20;
+    mHurtTimer = THUNDER_JUGEM_HURT_FRAMES;
     mStompCount++;
 }
 
@@ -450,8 +466,8 @@ void ThunderJugem::AdvanceFogTable() {
     u32 fogByte;
     u32 packedFogEntry;
     switch (mFogState) {
-        case 0:
-            mFogDirection = 1;
+        case THUNDER_JUGEM_FOG_STATE_START_FOG:
+            mFogDirection = THUNDER_JUGEM_FOG_PULSE_RAISE;
             mUnk_5ab = 0;
             G3X_SetFog(1, 0, 2, 0x1800);
             mFogTableByte = 0x80;
@@ -468,25 +484,25 @@ void ThunderJugem::AdvanceFogTable() {
             break;
         case THUNDER_JUGEM_FOG_STATE_PULSE_START:
             mUnk_5ab = 1;
-            mFogPulseTimer = 12;
+            mFogPulseTimer = THUNDER_JUGEM_FOG_PULSE_FRAMES;
             mFogState = THUNDER_JUGEM_FOG_STATE_PULSE;
             mUnk_5a9 = 0;
             SetSecondManagerPolygonAttrBits(0x8000);
             break;
         case THUNDER_JUGEM_FOG_STATE_PULSE:
-            if (mFogDirection == 1) {
+            if (mFogDirection == THUNDER_JUGEM_FOG_PULSE_RAISE) {
                 mFogTableByte += 0x20;
                 mFogPulseTimer--;
                 if (mFogPulseTimer == 0) {
-                    mFogPulseTimer = 12;
-                    mFogDirection = 2;
+                    mFogPulseTimer = THUNDER_JUGEM_FOG_PULSE_FRAMES;
+                    mFogDirection = THUNDER_JUGEM_FOG_PULSE_LOWER;
                 }
-            } else if (mFogDirection == 2) {
+            } else if (mFogDirection == THUNDER_JUGEM_FOG_PULSE_LOWER) {
                 mFogTableByte -= 0x20;
                 mFogPulseTimer--;
                 if (mFogPulseTimer == 0) {
-                    mFogPulseTimer = 12;
-                    mFogDirection = 1;
+                    mFogPulseTimer = THUNDER_JUGEM_FOG_PULSE_FRAMES;
+                    mFogDirection = THUNDER_JUGEM_FOG_PULSE_RAISE;
                     mFogPulseCount++;
                     if (mFogPulseCount == 2) {
                         mFogState = THUNDER_JUGEM_FOG_STATE_RAMP;
@@ -520,7 +536,7 @@ void ThunderJugem::AdvanceFogTable() {
             break;
         case THUNDER_JUGEM_FOG_STATE_HOLD_AFTER_RAMP:
             if (mUnk_5a9 >= 0x50) {
-                mFogState = 5;
+                mFogState = THUNDER_JUGEM_FOG_STATE_DONE;
             }
             break;
     }
@@ -792,8 +808,8 @@ BOOL ThunderJugem::AdvanceIntroLightning() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mChargeTimer = 0x40;
-        mChargeEmitterTimer = 0x4f;
+        mChargeTimer = THUNDER_JUGEM_CHARGE_FRAMES;
+        mChargeEmitterTimer = THUNDER_JUGEM_CHARGE_EMITTER_FRAMES;
         mStrikeEmitterTimer = 0;
         mModel.StartAnimation(4, 0x40000000, 0x800, 0);
         KeepChargeEmitters();
@@ -811,16 +827,16 @@ BOOL ThunderJugem::AdvanceIntroLightning() {
         if (mChargeEmitterTimer != 0) {
             KeepChargeEmitters();
         }
-        if (mChargeTimer == 15) {
-            mStrikeEmitterTimer = 15;
+        if (mChargeTimer == THUNDER_JUGEM_CHARGE_STRIKE_START_TIMER) {
+            mStrikeEmitterTimer = THUNDER_JUGEM_STRIKE_EMITTER_FRAMES;
         }
-        if (mChargeTimer == 14) {
+        if (mChargeTimer == THUNDER_JUGEM_CHARGE_STRIKE_STOP_TIMER) {
             StopStrikeEmitters();
         }
         if (mStrikeEmitterTimer != 0) {
             KeepStrikeEmitters();
         }
-        if (mChargeTimer == 1) {
+        if (mChargeTimer == THUNDER_JUGEM_CHARGE_RELEASE_TIMER) {
             mModel.StartAnimation(5, 0x40000000, 0x800, 0);
             StopChargeEmitters();
             Vector lightningPosition(mPos);
@@ -1155,8 +1171,8 @@ BOOL ThunderJugem::AdvanceFlyAndCreateLightning() {
             }
         } else if (mFirstTimer == 0) {
             if (mChargeTimer == 0) {
-                mChargeTimer = 0x40;
-                mChargeEmitterTimer = 0x4f;
+                mChargeTimer = THUNDER_JUGEM_CHARGE_FRAMES;
+                mChargeEmitterTimer = THUNDER_JUGEM_CHARGE_EMITTER_FRAMES;
                 mStrikeEmitterTimer = 0;
                 mModel.StartAnimation(4, 0x40000000, 0x800, 0);
                 KeepChargeEmitters();
@@ -1175,16 +1191,16 @@ BOOL ThunderJugem::AdvanceFlyAndCreateLightning() {
         if (mChargeEmitterTimer != 0) {
             KeepChargeEmitters();
         }
-        if (mChargeTimer == 15) {
-            mStrikeEmitterTimer = 15;
+        if (mChargeTimer == THUNDER_JUGEM_CHARGE_STRIKE_START_TIMER) {
+            mStrikeEmitterTimer = THUNDER_JUGEM_STRIKE_EMITTER_FRAMES;
         }
-        if (mChargeTimer == 14) {
+        if (mChargeTimer == THUNDER_JUGEM_CHARGE_STRIKE_STOP_TIMER) {
             StopStrikeEmitters();
         }
         if (mStrikeEmitterTimer != 0) {
             KeepStrikeEmitters();
         }
-        if (mChargeTimer == 1) {
+        if (mChargeTimer == THUNDER_JUGEM_CHARGE_RELEASE_TIMER) {
             mModel.StartAnimation(5, 0x40000000, 0x800, 0);
             StopChargeEmitters();
             Vector lightningPosition(mPos);
@@ -1415,7 +1431,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
     s8 step = mCurrentFuncStep;
     if (step == 0) {
         mCurrentFuncStep = step + 1;
-        mDefeatTimer = 0x60;
+        mDefeatTimer = THUNDER_JUGEM_DEFEAT_FRAMES;
         mUnk_564 = 0x10;
         mUnk_566 = 0;
         mModel.StartAnimation(6, 0x40000000, 0x800, 0);
@@ -1425,12 +1441,12 @@ BOOL ThunderJugem::AdvanceDefeat() {
         mIsExecuteHoldSkipped = 1;
         GetObjectBySlot(gSharedSlotIndex)->mStompChainCount = 0;
         mMainTileContact.SetBoundsFromObject(this, &gThunderJugemTopBounds, NULL, &gThunderJugemSideBounds, NULL);
-        mDefeatStep = 0;
+        mDefeatStep = THUNDER_JUGEM_DEFEAT_STEP_FALL;
         mDefeatStartHeight = mPos.y;
         mVerticalAcceleration = 0;
         mVelocity.y = -0x3000;
         mVelocity.x = 0;
-        mFogState = 0;
+        mFogState = THUNDER_JUGEM_FOG_STATE_START_FOG;
         mGroundContactHeight = 0;
         mEdgeZoomActive = 0;
         mUnk_534 |= 8;
@@ -1439,11 +1455,11 @@ BOOL ThunderJugem::AdvanceDefeat() {
     } else if (step != -1) {
         this->AdvanceVelocityY();
         this->AdvancePositionByAngle();
-        if (mDefeatStep == 0) {
+        if (mDefeatStep == THUNDER_JUGEM_DEFEAT_STEP_FALL) {
             s32 targetHeight = mDefeatStartHeight - 0x18000;
             if (mPos.y <= targetHeight) {
                 mPos.y = targetHeight;
-                mDefeatStep = 1;
+                mDefeatStep = THUNDER_JUGEM_DEFEAT_STEP_BOUNCE;
                 s32 distanceFromViewLeft = mPos.x - gViewLeft[0];
                 s32 i = 1;
                 if (distanceFromViewLeft <= 0x40000) {
@@ -1457,7 +1473,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
                 mGroundContactCount = 0;
                 mVerticalAcceleration = -0x300;
             }
-        } else if (mDefeatStep == 1) {
+        } else if (mDefeatStep == THUNDER_JUGEM_DEFEAT_STEP_BOUNCE) {
             if (mPos.x <= 0x200000) {
                 mPos.x = 0x200000;
                 mVelocity.x = -mVelocity.x;
@@ -1488,7 +1504,7 @@ BOOL ThunderJugem::AdvanceDefeat() {
                 if (mGroundContactCount >= 3) {
                     mVelocity.x = 0;
                     mVelocity.y = 0;
-                    mDefeatStep = 2;
+                    mDefeatStep = THUNDER_JUGEM_DEFEAT_STEP_COUNT_DOWN;
                     mModel.StartAnimation(7, 0x40000000, 0x800, 0);
                 }
             }
@@ -1515,9 +1531,9 @@ BOOL ThunderJugem::AdvanceDefeat() {
                 CreateSecondEmitterAt(4, emitterPos);
                 CreateSecondEmitterAt(5, emitterPos);
                 RequestEndAndAdjustEntry(1);
-            } else if (mDefeatTimer == 0x51) {
+            } else if (mDefeatTimer == THUNDER_JUGEM_DEFEAT_FOG_START_TIMER) {
                 AdvanceFogTable();
-            } else if (mDefeatTimer <= 0x50) {
+            } else if (mDefeatTimer <= THUNDER_JUGEM_DEFEAT_EMITTER_START_TIMER) {
                 if (mFirstDefeatEmitterEntry == 0) {
                     StartSoundId(SE_EMY_BOSS_DEATH, &emitterPos);
                 }
@@ -1564,7 +1580,7 @@ s32 ThunderJugem::TryInitOnCreate() {
     mEdgeZoomActive = 0;
     mGroundPoundCount = 0;
     mStompCount = 0;
-    mGiantContactResult = 0;
+    mGiantContactResult = THUNDER_JUGEM_GIANT_CONTACT_NONE;
     mUnk_583 = 0;
     mFlightEmitterEntry = 0;
     mFirstChargeEmitterEntry = 0;

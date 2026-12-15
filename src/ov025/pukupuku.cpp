@@ -42,6 +42,12 @@
 #include "timing.h"
 #include "main/sound_ids.h"
 
+#define PUKUPUKU_CHASE_STEP_CRUISE 0
+#define PUKUPUKU_CHASE_STEP_HOME_IN 1
+#define PUKUPUKU_CHASE_STEP_TURN_BACK 2
+
+#define PUKUPUKU_CHASE_DELAY_FRAMES 8
+
 PukupukuFn gPukupukuBobFuncEntry = &Pukupuku::AdvanceBobAndRotateToVelocity;
 const s32 gPukupukuBobKindNonzeroStepY[] = {-0x20, 0x20};
 const s32 gPukupukuBobStepY[] = {-0x1c0, 0x1c0};
@@ -264,7 +270,7 @@ BOOL Pukupuku::AdvanceDefeatedFlightState() {
 }
 
 void Pukupuku::SetFrameSpeedByUzuContact() {
-    if (mChaseStep != 1) {
+    if (mChaseStep != PUKUPUKU_CHASE_STEP_HOME_IN) {
         if (mHasUzuContact != 0) {
             mModel.mFrameIndexCounter.mSpeedPerCall = 0x2000;
         } else {
@@ -325,7 +331,7 @@ BOOL Pukupuku::AdvanceBobAndRotateToVelocity() {
                 mVelocity.y = 0;
             }
         }
-        if (mChaseStep == 0) {
+        if (mChaseStep == PUKUPUKU_CHASE_STEP_CRUISE) {
             Vector velocityDirection(mVelocity);
             velocityDirection.z = 0;
             {
@@ -360,11 +366,11 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
         mChaseDelayTimer = 0;
     } else if (mCurrentFuncStep != -1) {
         SlotPlayer *slotObject = FindNearestSlotObject(NULL, NULL);
-        if (mChaseStep == 0 || mChaseStep == 2) {
+        if (mChaseStep == PUKUPUKU_CHASE_STEP_CRUISE || mChaseStep == PUKUPUKU_CHASE_STEP_TURN_BACK) {
             if (mChaseDelayTimer != 0) {
                 mChaseDelayTimer = mChaseDelayTimer - 1;
             }
-            if (mChaseStep == 2) {
+            if (mChaseStep == PUKUPUKU_CHASE_STEP_TURN_BACK) {
                 Vector velocityDirection(mVelocity);
                 velocityDirection.z = 0;
                 velocityDirection = NormalizeUnlessZero(velocityDirection);
@@ -375,7 +381,7 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
                     velocityAngle = ComputeAngleFromComponents(velocityDirection.x, velocityDirection.y) - 0x4000;
                 }
                 if (ApproachTargetAngle(&mRotation.mAngleX, velocityAngle, 0x100) != 0) {
-                    mChaseStep = 0;
+                    mChaseStep = PUKUPUKU_CHASE_STEP_CRUISE;
                 }
             }
             Vector boxCornerMaxXMinY(0, mPos.y - 0x60000, 0);
@@ -391,7 +397,7 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
             if (boxCornerMaxXMinY.x >= slotObjectPosPtr->x && boxCornerMinXMaxY.x <= slotObjectPosPtr->x &&
                 boxCornerMaxXMinY.y <= slotObjectPosPtr->y && boxCornerMinXMaxY.y >= slotObjectPosPtr->y &&
                 mChaseDelayTimer == 0) {
-                mChaseStep = 1;
+                mChaseStep = PUKUPUKU_CHASE_STEP_HOME_IN;
                 mModel.StartAnimation(0, 0, 0x2000, 0);
             }
             AdvanceBobAndRotateToVelocity();
@@ -427,20 +433,20 @@ BOOL Pukupuku::AdvanceChaseSlotObject() {
             }
             absDistance.mY = verticalDistance;
             if (absDistance.mX < 0x2000 && absDistance.mY < 0x2000) {
-                mChaseDelayTimer = 8;
-                mChaseStep = 2;
+                mChaseDelayTimer = PUKUPUKU_CHASE_DELAY_FRAMES;
+                mChaseStep = PUKUPUKU_CHASE_STEP_TURN_BACK;
             }
             TryClampPosY();
             if (mFacing == FACING_RIGHT) {
                 if (mPos.x + 0xd000 >= slotObjectPos.x) {
-                    mChaseStep = 2;
+                    mChaseStep = PUKUPUKU_CHASE_STEP_TURN_BACK;
                 }
             } else {
                 if (mPos.x - 0xd000 < slotObjectPos.x) {
-                    mChaseStep = 2;
+                    mChaseStep = PUKUPUKU_CHASE_STEP_TURN_BACK;
                 }
             }
-            if (mChaseStep == 2) {
+            if (mChaseStep == PUKUPUKU_CHASE_STEP_TURN_BACK) {
                 mVelocity.x = gPukupukuVelocityXByFacing[mFacing];
                 mVelocity.y = 0;
                 mVelocity.z = 0;
@@ -706,7 +712,7 @@ s32 Pukupuku::TryInitOnCreate() {
     mBobTableIndex = 0;
     mHasResetDefeatFlight = 0;
     mHasCoinTrail = 0;
-    mChaseStep = 0;
+    mChaseStep = PUKUPUKU_CHASE_STEP_CRUISE;
     mTexPlttIndex = 0;
     mHasUzuContact = 0;
     if (mVariant == 0) {

@@ -50,6 +50,9 @@
 #include "code_02044cc8.h"
 #include "main/sound_ids.h"
 
+#define KURIBO_FOG_PULSE_RAISE_FRAMES 6
+#define KURIBO_FOG_PULSE_LOWER_FRAMES 4
+
 enum {
     HANDLER_DEFEAT_WITHOUT_PLAYER_FROM_SPIN_THEN_DEFEAT,
     HANDLER_RECOIL_FROM_RECOIL,
@@ -616,7 +619,7 @@ void Kuribo::AdvanceFogTable() {
         }
         case KURIBO_FOG_STATE_START_PULSE:
             mUnk_7db = 1;
-            mFogPulseTimer = 6;
+            mFogPulseTimer = KURIBO_FOG_PULSE_RAISE_FRAMES;
             mFogState = KURIBO_FOG_STATE_PULSE_FOG;
             mUnk_7d9 = 0;
             SetSecondManagerPolygonAttrBits(0x8000);
@@ -626,14 +629,14 @@ void Kuribo::AdvanceFogTable() {
                 mFogTableByte += 12;
                 mFogPulseTimer--;
                 if (mFogPulseTimer == 0) {
-                    mFogPulseTimer = 4;
+                    mFogPulseTimer = KURIBO_FOG_PULSE_LOWER_FRAMES;
                     mFogPulseDirection = KURIBO_FOG_PULSE_LOWER;
                 }
             } else if (mFogPulseDirection == KURIBO_FOG_PULSE_LOWER) {
                 mFogTableByte -= 12;
                 mFogPulseTimer--;
                 if (mFogPulseTimer == 0) {
-                    mFogPulseTimer = 6;
+                    mFogPulseTimer = KURIBO_FOG_PULSE_RAISE_FRAMES;
                     mFogPulseDirection = KURIBO_FOG_PULSE_RAISE;
                     mFogPulseCount++;
                     if (mFogPulseCount == 2) {
@@ -670,7 +673,7 @@ void Kuribo::AdvanceFogTable() {
         }
         case KURIBO_FOG_STATE_HOLD_AFTER_FULL:
             if (mUnk_7d9 >= 0x50) {
-                mFogState = 5;
+                mFogState = KURIBO_FOG_STATE_DONE;
             }
             break;
     }
