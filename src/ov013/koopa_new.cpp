@@ -2566,25 +2566,25 @@ BOOL KoopaNew::AdvanceJumpCycle() {
                 mVelocity.x = 0;
                 mVelocity.y = 0x1100;
                 mVelocity.z = 0;
-                mJumpCycleStep = KOOPA_NEW_JUMP_CYCLE_STEP_POSITIVE_VELOCITY_UNTIL_CRY;
+                mJumpCycleStep = KOOPA_NEW_JUMP_RISE_UNTIL_CRY;
             }
             break;
-        case KOOPA_NEW_JUMP_CYCLE_STEP_POSITIVE_VELOCITY_UNTIL_CRY:
+        case KOOPA_NEW_JUMP_RISE_UNTIL_CRY:
             AdvancePositionByAngle();
             if (mPos.y + 0x50000 > groundHeight) {
                 mRotation.mAngleY = gFacingAngleByDirection[GetNearestHorizontalSignBit(this, &mPos)];
                 StartSoundId(SE_EMY_OLKP_CRY, &mPos);
-                mJumpCycleStep = KOOPA_NEW_JUMP_CYCLE_STEP_POSITIVE_VELOCITY_UNTIL_SECOND_LIMIT;
+                mJumpCycleStep = KOOPA_NEW_JUMP_RISE_UNTIL_SECOND_LIMIT;
             }
             break;
-        case KOOPA_NEW_JUMP_CYCLE_STEP_POSITIVE_VELOCITY_UNTIL_SECOND_LIMIT:
+        case KOOPA_NEW_JUMP_RISE_UNTIL_SECOND_LIMIT:
             AdvancePositionByAngle();
             if (mPos.y + 0x40000 > groundHeight + 0x20000) {
                 mTimer = 14;
-                mJumpCycleStep = KOOPA_NEW_JUMP_CYCLE_STEP_TIMER_THEN_NEGATIVE_VELOCITY;
+                mJumpCycleStep = KOOPA_NEW_JUMP_COUNTDOWN_THEN_FALL;
             }
             break;
-        case KOOPA_NEW_JUMP_CYCLE_STEP_TIMER_THEN_NEGATIVE_VELOCITY:
+        case KOOPA_NEW_JUMP_COUNTDOWN_THEN_FALL:
             if (mTimer != 0) {
                 mTimer--;
             }
@@ -2592,10 +2592,10 @@ BOOL KoopaNew::AdvanceJumpCycle() {
                 mVelocity.x = 0;
                 mVelocity.y = -0xd00;
                 mVelocity.z = 0;
-                mJumpCycleStep = KOOPA_NEW_JUMP_CYCLE_STEP_NEGATIVE_VELOCITY_UNTIL_LIMIT;
+                mJumpCycleStep = KOOPA_NEW_JUMP_FALL_UNTIL_LIMIT;
             }
             break;
-        case KOOPA_NEW_JUMP_CYCLE_STEP_NEGATIVE_VELOCITY_UNTIL_LIMIT:
+        case KOOPA_NEW_JUMP_FALL_UNTIL_LIMIT:
             AdvancePositionByAngle();
             if (mPos.y + 0x50000 < groundHeight - 0x4000) {
                 mTimer = 14;
