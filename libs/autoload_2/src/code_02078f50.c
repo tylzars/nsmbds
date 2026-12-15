@@ -47,12 +47,12 @@ void MBi_ChildCallback(WirelessMessage *result) {
                 b->mUnk_51c(0x100, result);
                 return;
             }
-            gScanParams.mUnk_00 = b->mUnk_440;
-            if (gScanParams.mUnk_04 == 0) {
-                gScanParams.mUnk_04 = 1;
+            gScanParams.mScanBuf = b->mUnk_440;
+            if (gScanParams.mChannel == 0) {
+                gScanParams.mChannel = 1;
             }
-            if (gScanParams.mUnk_06 == 0) {
-                gScanParams.mUnk_06 = 200;
+            if (gScanParams.mMaxChannelTime == 0) {
+                gScanParams.mMaxChannelTime = 200;
             }
             gScanParams.mUnk_08 = 0xff;
             gScanParams.mUnk_09 = 0xff;

@@ -51,7 +51,7 @@ void NNS_SndStrmSetVolume(NNSSndStrm *stream, s32 volume) {
     stream->mVolume = volume;
     for (i = 0; i < stream->mNumChannels; i++) {
         c = stream->mChannelNo[i];
-        v = SND_CalcChannelVolume(stream->mVolume + sStrmChannel[c].mUnk_04);
+        v = SND_CalcChannelVolume(stream->mVolume + sStrmChannel[c].mVolume);
         SND_SetChannelVolume(1 << c, v & 255, v >> 8);
     }
 }

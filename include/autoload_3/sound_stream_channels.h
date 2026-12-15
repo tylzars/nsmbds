@@ -5,8 +5,8 @@
 typedef struct NNSFndList NNSFndList;
 
 typedef struct NNSSndStrmChannel {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ s32 mBuffer;
+    /* 04 */ s32 mVolume;
 } NNSSndStrmChannel;
 
 extern NNSFndList sStrmList;

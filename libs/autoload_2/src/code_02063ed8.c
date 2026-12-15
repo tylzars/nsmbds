@@ -9,10 +9,10 @@
 #include "autoload_3/thread_and_vram_state.h"
 
 void OSi_EnterTimerCallback(s32 timerNo, void (*callback)(u32), s32 arg) {
-    (OSi_IrqCallbackInfo + 4)[timerNo].mUnk_00 = callback;
-    (OSi_IrqCallbackInfo + 4)[timerNo].mUnk_08 = arg;
+    (OSi_IrqCallbackInfo + 4)[timerNo].mFunc = callback;
+    (OSi_IrqCallbackInfo + 4)[timerNo].mArg = arg;
     OS_EnableIrqMask(1 << (timerNo + 3));
-    (OSi_IrqCallbackInfo + 4)[timerNo].mUnk_04 = 1;
+    (OSi_IrqCallbackInfo + 4)[timerNo].mEnable = 1;
 }
 
 extern void SDK_IRQ_STACKSIZE(void);

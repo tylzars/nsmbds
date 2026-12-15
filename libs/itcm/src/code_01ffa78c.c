@@ -81,9 +81,9 @@ void OSi_EnterDmaCallback(u32 dmaNo, void (*callback)(u32), u32 arg) {
     g = &OSi_IrqCallbackInfo[dmaNo];
     e = dmaNo;
     e += 8;
-    h->mUnk_00 = callback;
-    OSi_IrqCallbackInfo[dmaNo].mUnk_08 = arg;
+    h->mFunc = callback;
+    OSi_IrqCallbackInfo[dmaNo].mArg = arg;
     f = OS_EnableIrqMask(1 << e);
     d = f;
-    OSi_IrqCallbackInfo[dmaNo].mUnk_04 = d & 1 << e;
+    OSi_IrqCallbackInfo[dmaNo].mEnable = d & 1 << e;
 }

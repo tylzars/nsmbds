@@ -7,9 +7,9 @@ extern "C" {
 #endif
 
 typedef struct OSIrqCallbackInfo {
-    /* 00 */ void (*mUnk_00)(u32);
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
+    /* 00 */ void (*mFunc)(u32);
+    /* 04 */ u32 mEnable;
+    /* 08 */ u32 mArg;
 } OSIrqCallbackInfo;
 
 extern void (*gWordBase[22])(void);

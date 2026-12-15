@@ -35,7 +35,7 @@ void NNS_G3dAnmObjInit(NNSG3dAnmObj *a, const NNSG3dResAnmHeader *b, const NNSG3
     a->mRatio = 0x1000;
     a->mResTex = d;
     for (e = 0; e < NNS_G3dAnmFmtNum; e++) {
-        if (b->mCategory0 == NNS_G3dAnmObjInitFuncArray[e].mUnk_00 && b->mCategory1 == NNS_G3dAnmObjInitFuncArray[e].mUnk_02) {
+        if (b->mCategory0 == NNS_G3dAnmObjInitFuncArray[e].mUnk_00 && b->mCategory1 == NNS_G3dAnmObjInitFuncArray[e].mCategory1) {
             NNS_G3dAnmObjInitFuncArray[e].mUnk_04(a, b, c);
             return;
         }

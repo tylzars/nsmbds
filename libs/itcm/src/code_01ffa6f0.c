@@ -20,9 +20,9 @@ void OS_SetIrqFunction(u32 intrBit, void (*function)(u32)) {
                 ((void (**)(u32)) gWordBase)[i] = function;
             }
             if (p != 0) {
-                p->mUnk_00 = function;
-                p->mUnk_08 = 0;
-                p->mUnk_04 = 1;
+                p->mFunc = function;
+                p->mArg = 0;
+                p->mEnable = 1;
             }
         }
     }

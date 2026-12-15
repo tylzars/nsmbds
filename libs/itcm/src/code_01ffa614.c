@@ -9,10 +9,10 @@ void (*OS_GetIrqFunction(u32 a))(u32) {
     for (i = 0; i < 22; i++, a >>= 1, p++) {
         if ((a & 1) != 0) {
             if (i >= 8 && i <= 11) {
-                return OSi_IrqCallbackInfo[i - 8].mUnk_00;
+                return OSi_IrqCallbackInfo[i - 8].mFunc;
             }
             if (i >= 3 && i <= 6) {
-                return OSi_IrqCallbackInfo[i + 1].mUnk_00;
+                return OSi_IrqCallbackInfo[i + 1].mFunc;
             }
             return (void (*)(u32)) *p;
         }

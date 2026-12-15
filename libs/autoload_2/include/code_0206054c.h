@@ -12,12 +12,12 @@ typedef struct Unk0206054cE {
 } Unk0206054cE;
 
 typedef struct CallbackInfo {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ void (*mUnk_04)();
-    /* 08 */ void (*mUnk_08)();
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ void (*mUnk_10)();
-    /* 14 */ s32 mUnk_14;
+    /* 00 */ s32 mType;
+    /* 04 */ void (*mEffectFunc)();
+    /* 08 */ void (*mCbFunc)();
+    /* 0c */ s32 mCbArg;
+    /* 10 */ void (*mCbPostFunc)();
+    /* 14 */ s32 mCbPostArg;
     union {
         /* 18 */ Unk0206054cE mUnk_18[24];
         /* 18 */ s32 mUnk_18_w[48];

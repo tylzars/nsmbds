@@ -288,7 +288,7 @@ void MB_DisconnectChild(u32 childIndex) {
 }
 
 void MBi_SetMaxScanTime(u16 a) {
-    gScanParams.mUnk_06 = a;
+    gScanParams.mMaxChannelTime = a;
 }
 
 s32 MBi_SetMPData(WirelessMessageCallback callback, u32 data, u16 dataSize, u16 unusedValue, u16 childMask) {
@@ -680,7 +680,7 @@ u32 MBi_CheckMBParent(WMBssDesc *scanBlock) {
 }
 
 void MBi_SetSSIDToBssDesc(WMBssDesc *a, u32 b) {
-    a->mUnk_0a = 0x20;
+    a->mSsidLength = 0x20;
     a->mUnk_0c = b;
     a->mUnk_0e = (b & -0x10000) >> 16;
     a->mUnk_10 = a->mUnk_48;
@@ -697,10 +697,10 @@ s32 MBi_GetStoreElement(WMBssDesc *a, void (*b)(s32, void *, s32)) {
     e = c->mUnk_00;
     f = c->mUnk_10;
     for (i = 0; i < 16; f++, i++) {
-        if (e & 1 << i && f->mUnk_4b8 == brecvBuffp->mUnk_00 && f->mUnk_4c0.mUnk_04[0] == a->mUnk_04[0] &&
-            f->mUnk_4c0.mUnk_04[1] == a->mUnk_04[1] && f->mUnk_4c0.mUnk_04[2] == a->mUnk_04[2] &&
-            f->mUnk_4c0.mUnk_04[3] == a->mUnk_04[3] && f->mUnk_4c0.mUnk_04[4] == a->mUnk_04[4] &&
-            f->mUnk_4c0.mUnk_04[5] == a->mUnk_04[5] && c->mUnk_10[i].mUnk_4b5 == d->mUnk_04b) {
+        if (e & 1 << i && f->mUnk_4b8 == brecvBuffp->mUnk_00 && f->mUnk_4c0.mBssid[0] == a->mBssid[0] &&
+            f->mUnk_4c0.mBssid[1] == a->mBssid[1] && f->mUnk_4c0.mBssid[2] == a->mBssid[2] &&
+            f->mUnk_4c0.mBssid[3] == a->mBssid[3] && f->mUnk_4c0.mBssid[4] == a->mBssid[4] &&
+            f->mUnk_4c0.mBssid[5] == a->mBssid[5] && c->mUnk_10[i].mUnk_4b5 == d->mUnk_04b) {
             if ((c->mUnk_04 & 1 << i) == 0) {
                 MBi_LockScanTarget(i);
             }
@@ -811,7 +811,7 @@ void MBi_AnalyzeBeacon(WMBssDesc *scanBlock, s32 entryIndex, u16 value) {
         d->mUnk_58f++;
         if (d->mUnk_58f > 3) {
             d->mUnk_58a = 0;
-            MBi_InvalidateGameInfoBssID(d->mUnk_4c0.mUnk_04);
+            MBi_InvalidateGameInfoBssID(d->mUnk_4c0.mBssid);
             return;
         }
     } else {

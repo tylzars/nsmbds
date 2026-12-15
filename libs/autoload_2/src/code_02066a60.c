@@ -12,12 +12,12 @@ void MI_SendGXCommandAsyncFast(u32 dmaNo, void *src, u32 commandLength, void (*c
         }
         return;
     }
-    while (MIi_GXDmaParams.mUnk_00 != 0) {
+    while (MIi_GXDmaParams.mIsBusy != 0) {
     }
-    MIi_GXDmaParams.mUnk_00 = 1;
-    MIi_GXDmaParams.mUnk_04 = dmaNo;
-    MIi_GXDmaParams.mUnk_10 = callback;
-    MIi_GXDmaParams.mUnk_14 = arg;
+    MIi_GXDmaParams.mIsBusy = 1;
+    MIi_GXDmaParams.mDmaNo = dmaNo;
+    MIi_GXDmaParams.mCallback = callback;
+    MIi_GXDmaParams.mArg = arg;
     MIi_CheckAnotherAutoDMA(dmaNo, 0x38000000);
     MIi_CheckDma0SourceAddress(dmaNo, src, commandLength, 0);
     MI_WaitDma(dmaNo);
@@ -27,12 +27,12 @@ void MI_SendGXCommandAsyncFast(u32 dmaNo, void *src, u32 commandLength, void (*c
 
 void MIi_DMAFastCallback(u32 arg) {
     u32 b;
-    MIi_GXDmaParams.mUnk_00 = 0;
-    b = MIi_GXDmaParams.mUnk_14;
-    if (MIi_GXDmaParams.mUnk_10 == 0) {
+    MIi_GXDmaParams.mIsBusy = 0;
+    b = MIi_GXDmaParams.mArg;
+    if (MIi_GXDmaParams.mCallback == 0) {
         return;
     }
-    MIi_GXDmaParams.mUnk_10(b);
+    MIi_GXDmaParams.mCallback(b);
 }
 
 void MI_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size) {

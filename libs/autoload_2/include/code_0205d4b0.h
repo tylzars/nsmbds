@@ -69,32 +69,32 @@ typedef enum { UNK_0205E464_A_0, UNK_0205E464_A_1 } Unk0205e464A;
 typedef enum { UNK_0205E464_B_0, UNK_0205E464_B_1 } Unk0205e464B;
 
 typedef struct CaptureParam {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ void *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ void (*mUnk_34)(void *a, void *b, s32 c, s32 d, void *e);
-    /* 38 */ void *mUnk_38;
-    /* 3c */ NNSSndFader mUnk_3c;
-    /* 4c */ s32 mUnk_4c;
-    /* 50 */ s32 mUnk_50;
+    /* 00 */ s32 mActiveFlag;
+    /* 04 */ s32 mType;
+    /* 08 */ s32 mFormat;
+    /* 0c */ void *mBufferL;
+    /* 10 */ void *mBufferR;
+    /* 14 */ s32 mBufLen;
+    /* 18 */ s32 mBlockSize;
+    /* 1c */ s32 mCurBuffer;
+    /* 20 */ s32 mChBitMask;
+    /* 24 */ s32 mPlayChBitMask;
+    /* 28 */ s32 mCapBitMask;
+    /* 2c */ s32 mAlarmNo;
+    /* 30 */ s32 mInterval;
+    /* 34 */ void (*mCallback)(void *a, void *b, s32 c, s32 d, void *e);
+    /* 38 */ void *mCallbackArg;
+    /* 3c */ NNSSndFader mFader;
+    /* 4c */ s32 mFadeOutFlag;
+    /* 50 */ s32 mVolume;
 } CaptureParam;
 
 typedef struct EffectInfo {
-    /* 00 */ CaptureParam *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ void *mUnk_10;
+    /* 00 */ CaptureParam *mCap;
+    /* 04 */ s32 mBlockSize;
+    /* 08 */ s32 mOffset;
+    /* 0c */ void *mBufferL;
+    /* 10 */ void *mBufferR;
 } EffectInfo;
 
 NNSSndSeqPlayer *AllocSeqPlayer(s32 priority);

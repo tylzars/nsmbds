@@ -45,16 +45,16 @@ typedef struct Unk02078f50 {
 } Unk02078f50;
 
 typedef struct ScanParam {
-    /* 00 */ u8 *mUnk_00;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
+    /* 00 */ u8 *mScanBuf;
+    /* 04 */ u16 mChannel;
+    /* 06 */ u16 mMaxChannelTime;
     /* 08 */ u8 mUnk_08;
     /* 09 */ u8 mUnk_09;
     /* 0a */ u8 mUnk_0a;
     /* 0b */ u8 mUnk_0b;
     /* 0c */ u8 mUnk_0c;
     /* 0d */ u8 mUnk_0d;
-    /* 0e */ u8 mUnk_0e[18];
+    /* 0e */ u8 mReserved[18];
 } ScanParam;
 
 extern u16 mbi_life_table_no;

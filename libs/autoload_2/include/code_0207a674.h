@@ -145,9 +145,9 @@ typedef struct Unk0207c414 {
 } Unk0207c414;
 
 typedef struct PieceSizes {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 00 */ s32 mPieceSize;
+    /* 04 */ s32 mPieceCount;
+    /* 08 */ s32 mBufSize;
 } PieceSizes;
 
 typedef struct Unk0207c81c {

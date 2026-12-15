@@ -25,7 +25,7 @@ s32 NNS_SndCaptureStartOutputEffect(void *buffer, void *bufSize, s32 type) {
 }
 
 void NNS_SndCaptureStopOutputEffect(void) {
-    if (sCallbackInfo.mUnk_00 == 1) {
+    if (sCallbackInfo.mType == 1) {
         SNDi_SetSurroundDecay(0);
     }
     NNS_SndCaptureStopEffect();
@@ -34,30 +34,30 @@ void NNS_SndCaptureStopOutputEffect(void) {
 void NNS_SndCaptureChangeOutputEffect(s32 type) {
     u32 s;
 
-    if (type == sCallbackInfo.mUnk_00) {
+    if (type == sCallbackInfo.mType) {
         return;
     }
-    if (sCallbackInfo.mUnk_00 == 1) {
+    if (sCallbackInfo.mType == 1) {
         SNDi_SetSurroundDecay(0);
     }
     s = OS_DisableInterrupts();
     MIi_CpuClear16(0, sCallbackInfo.mUnk_18, 192);
-    sCallbackInfo.mUnk_00 = type;
+    sCallbackInfo.mType = type;
     switch (type) {
         case 1:
-            sCallbackInfo.mUnk_04 = SurroundProc;
+            sCallbackInfo.mEffectFunc = SurroundProc;
             break;
         case 2:
-            sCallbackInfo.mUnk_04 = HeadphoneProc;
+            sCallbackInfo.mEffectFunc = HeadphoneProc;
             break;
         case 3:
-            sCallbackInfo.mUnk_04 = MonoProc;
+            sCallbackInfo.mEffectFunc = MonoProc;
             break;
         case 0:
-            sCallbackInfo.mUnk_04 = NothingProc;
+            sCallbackInfo.mEffectFunc = NothingProc;
             break;
         default:
-            sCallbackInfo.mUnk_04 = NothingProc;
+            sCallbackInfo.mEffectFunc = NothingProc;
             break;
     }
     OS_RestoreInterrupts(s);
@@ -68,12 +68,12 @@ void NNS_SndCaptureChangeOutputEffect(s32 type) {
 }
 
 void EffectCallback(void *bufferL, void *bufferR, s32 len, s32 format, CallbackInfo *arg) {
-    if (arg->mUnk_08 != 0) {
-        arg->mUnk_08(bufferL, bufferR, len, format, arg->mUnk_0c);
+    if (arg->mCbFunc != 0) {
+        arg->mCbFunc(bufferL, bufferR, len, format, arg->mCbArg);
     }
-    arg->mUnk_04(bufferL, bufferR, len, arg);
-    if (arg->mUnk_10 != 0) {
-        arg->mUnk_10(bufferL, bufferR, len, format, arg->mUnk_14);
+    arg->mEffectFunc(bufferL, bufferR, len, arg);
+    if (arg->mCbPostFunc != 0) {
+        arg->mCbPostFunc(bufferL, bufferR, len, format, arg->mCbPostArg);
     }
     DC_FlushRange(bufferL, len);
     DC_FlushRange(bufferR, len);

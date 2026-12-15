@@ -203,7 +203,7 @@ Unk02057210A *FindPartByTag(NNSiFndArchiveHeader *a, u32 b) {
 }
 
 void NNS_GfdInitFrmPlttVramManager(u32 szByte, u32 useAsDefault) {
-    s_managerState_.mUnk_08 = szByte;
+    s_managerState_.mSzTotal = szByte;
     NNS_GfdResetFrmPlttVramState();
     if (useAsDefault != 0) {
         gAllocPaletteVramKeyFunc = NNS_GfdAllocFrmPlttVram;
@@ -216,19 +216,19 @@ static inline BOOL func_0205708c_inline(u32 a, u32 b, u32 *d) {
     s32 f;
     s32 g;
     u32 e;
-    e = s_managerState_.mUnk_00;
+    e = s_managerState_.mLoAddr;
     if (b != 0) {
         g = (8 - (e & 7)) & 7;
     } else {
         g = (16 - (e & 15)) & 15;
     }
     f = a + g;
-    if (s_managerState_.mUnk_04 - e >= f) {
+    if (s_managerState_.mHiAddr - e >= f) {
         j = e + f;
         if (b != 0 && j > 0x10000) {
             return 0;
         }
-        s_managerState_.mUnk_00 += f;
+        s_managerState_.mLoAddr += f;
         *d = e + g;
         return 1;
     }
@@ -240,7 +240,7 @@ static inline BOOL func_0205708c_inline2(u32 a, u32 b, u32 *d) {
     s32 g;
     s32 f;
     u32 e;
-    e = s_managerState_.mUnk_04;
+    e = s_managerState_.mHiAddr;
     if (e >= a) {
         i = e - a;
         if (b != 0) {
@@ -249,12 +249,12 @@ static inline BOOL func_0205708c_inline2(u32 a, u32 b, u32 *d) {
             g = i & 15;
         }
         f = a + g;
-        if (e - s_managerState_.mUnk_00 >= f) {
+        if (e - s_managerState_.mLoAddr >= f) {
             if (b != 0 && e > 0x10000) {
                 return 0;
             }
-            s_managerState_.mUnk_04 -= f;
-            *d = s_managerState_.mUnk_04;
+            s_managerState_.mHiAddr -= f;
+            *d = s_managerState_.mHiAddr;
             return 1;
         }
     }
@@ -288,18 +288,18 @@ s32 NNS_GfdFreeFrmPlttVram(void) {
 }
 
 void NNS_GfdGetFrmPlttVramState(u32 *a) {
-    a[0] = s_managerState_.mUnk_00;
-    a[1] = s_managerState_.mUnk_04;
+    a[0] = s_managerState_.mLoAddr;
+    a[1] = s_managerState_.mHiAddr;
 }
 
 void NNS_GfdSetFrmPlttVramState(u32 *a) {
-    s_managerState_.mUnk_00 = a[0];
-    s_managerState_.mUnk_04 = a[1];
+    s_managerState_.mLoAddr = a[0];
+    s_managerState_.mHiAddr = a[1];
 }
 
 void NNS_GfdResetFrmPlttVramState(void) {
-    s_managerState_.mUnk_00 = 0;
-    s_managerState_.mUnk_04 = s_managerState_.mUnk_08;
+    s_managerState_.mLoAddr = 0;
+    s_managerState_.mHiAddr = s_managerState_.mSzTotal;
 }
 
 void NNSi_GfdSetTexNrmSearchArray(u32 idx1st, u32 idx2nd, u32 idx3rd, u32 idx4th, u32 idx5th) {

@@ -7,14 +7,14 @@ extern "C" {
 #endif
 
 typedef struct MIiGXDmaParams {
-    /* 00 */ vu32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u8 *mUnk_08;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ void (*mUnk_10)(u32 a);
-    /* 14 */ u32 mUnk_14;
-    /* 18 */ u32 mUnk_18;
-    /* 1c */ void (*mUnk_1c)(u32 a);
+    /* 00 */ vu32 mIsBusy;
+    /* 04 */ u32 mDmaNo;
+    /* 08 */ u8 *mSrc;
+    /* 0c */ u32 mLength;
+    /* 10 */ void (*mCallback)(u32 a);
+    /* 14 */ u32 mArg;
+    /* 18 */ u32 mFifoCond;
+    /* 1c */ void (*mFifoFunc)(u32 a);
 } MIiGXDmaParams;
 
 extern MIiGXDmaParams MIi_GXDmaParams;

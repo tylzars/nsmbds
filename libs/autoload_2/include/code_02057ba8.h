@@ -12,7 +12,7 @@ extern "C" {
 
 typedef struct NNSG3dAnmObjInitFunc {
     /* 00 */ u8 mUnk_00;
-    /* 02 */ u16 mUnk_02;
+    /* 02 */ u16 mCategory1;
     /* 04 */ void (*mUnk_04)(NNSG3dAnmObj *, const NNSG3dResAnmHeader *, const NNSG3dResMdl *);
 } NNSG3dAnmObjInitFunc;
 
